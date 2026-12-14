@@ -49,6 +49,7 @@ public import TopologyByExample.Spaces.ConcentricCircles
 public import TopologyByExample.Spaces.ConeLexicographicSquare
 public import TopologyByExample.Spaces.ConvergingSequenceNonHausdorff
 public import TopologyByExample.Spaces.CorkscrewDispersionTreeUnit
+public import TopologyByExample.Spaces.CuratedPruningPass3Spaces
 public import TopologyByExample.Spaces.DiscreteNat
 public import TopologyByExample.Spaces.DomainFullT4
 public import TopologyByExample.Spaces.DomainTheoryFrontierSpaces
@@ -152,6 +153,7 @@ public import TopologyByExample.Theorems.CountableEndomorphisms
 public import TopologyByExample.Theorems.CoverMore
 public import TopologyByExample.Theorems.CozeroComplements
 public import TopologyByExample.Theorems.CozeroMore
+public import TopologyByExample.Theorems.CuratedHundredResolutions
 public import TopologyByExample.Theorems.CutMore
 public import TopologyByExample.Theorems.CutPoints
 public import TopologyByExample.Theorems.DenseFilterExpansion
@@ -269,6 +271,7 @@ public import TopologyByExample.Theorems.SequentialInverseLimit
 public import TopologyByExample.Theorems.SigmaDiscreteBase
 public import TopologyByExample.Theorems.SigmaLocallyFiniteBase
 public import TopologyByExample.Theorems.SingularHomologyMayerVietoris
+public import TopologyByExample.Theorems.SizeTwoGapResolutions
 public import TopologyByExample.Theorems.SlitCompletion
 public import TopologyByExample.Theorems.SmallCardinalities
 public import TopologyByExample.Theorems.SmallClasses
@@ -1250,6 +1253,36 @@ example : ¬(TopologyByExample.HasCountableDispersionSet (WithTopology (ℝ) ⊤
 -- indiscrete-reals: locally-arc-connected = true
 example : TopologyByExample.LocallyArcConnectedSpace (WithTopology (ℝ) ⊤) :=
     TopologyByExample.ArcExampleCoverage.indiscrete_local
+-- indiscrete-supercontinuum
+noncomputable example : TopologicalSpace (WithTopology TopologyByExample.SizeTwoGapResolutions.SuperContinuum ⊤) := inferInstance
+-- member indiscrete-supercontinuum of indiscrete-spaces: hypothesis nontrivial; witness X := WithTopology TopologyByExample.SizeTwoGapResolutions.SuperContinuum ⊤
+noncomputable example : TopologicalSpace (WithTopology TopologyByExample.SizeTwoGapResolutions.SuperContinuum ⊤) := inferInstance
+noncomputable example : IndiscreteTopology (WithTopology TopologyByExample.SizeTwoGapResolutions.SuperContinuum ⊤) := inferInstance
+example : Nontrivial (WithTopology TopologyByExample.SizeTwoGapResolutions.SuperContinuum ⊤) :=
+    TopologyByExample.SizeTwoGapResolutions.indiscreteSuperContinuum_nontrivial
+-- indiscrete-supercontinuum: compact = true, from indiscrete-spaces/compact, for every parameter of the hypothesis
+example (X : Type u) [TopologicalSpace X] [IndiscreteTopology X] [h_nontrivial : Nontrivial X] :
+    CompactSpace X := by
+  exact inferInstance
+-- indiscrete-supercontinuum: indiscrete = true, from indiscrete-spaces/indiscrete, for every parameter of the hypothesis
+example (X : Type u) [TopologicalSpace X] [IndiscreteTopology X] [h_nontrivial : Nontrivial X] :
+    IndiscreteTopology X := by
+  exact inferInstance
+-- indiscrete-supercontinuum: nonempty = true, from indiscrete-spaces/nonempty, for every parameter of the hypothesis
+example (X : Type u) [TopologicalSpace X] [IndiscreteTopology X] [h_nontrivial : Nontrivial X] :
+    Nonempty X := by
+  exact inferInstance
+-- indiscrete-supercontinuum: subsingleton = false, from indiscrete-spaces/nontrivial, for every parameter of the hypothesis
+example (X : Type u) [TopologicalSpace X] [IndiscreteTopology X] [h_nontrivial : Nontrivial X] :
+    ¬(Subsingleton X) := by
+  exact not_subsingleton X
+-- indiscrete-supercontinuum: second-countable = true, from indiscrete-spaces/second-countable, for every parameter of the hypothesis
+example (X : Type u) [TopologicalSpace X] [IndiscreteTopology X] [h_nontrivial : Nontrivial X] :
+    SecondCountableTopology X := by
+  exact inferInstance
+-- indiscrete-supercontinuum: cardinality-at-most-2-to-c = false
+example : ¬(Cardinal.mk (WithTopology TopologyByExample.SizeTwoGapResolutions.SuperContinuum ⊤) ≤ 2 ^ Cardinal.continuum) :=
+    TopologyByExample.SizeTwoGapResolutions.indiscreteSuperContinuum_not_cardinalityAtMostTwoToContinuum
 -- indiscrete-three
 noncomputable example : TopologicalSpace (WithTopology (Fin 3) ⊤) := inferInstance
 -- member indiscrete-three of indiscrete-spaces: hypothesis nontrivial; witness X := WithTopology (Fin 3) ⊤
@@ -1595,6 +1628,9 @@ example : LocallyPathConnectedSpace TopologyByExample.LeftRay :=
 -- left-ray-omega-one: path-connected = true
 example : TopologyByExample.PathPreconnectedSpace TopologyByExample.LeftRay :=
     TopologyByExample.LeftRay.instPathPreconnectedSpace
+-- left-ray-omega-one: rigid = true
+example : TopologyByExample.RigidSpace TopologyByExample.LeftRay :=
+    TopologyByExample.leftRayOmegaOne_rigidSpace
 -- left-ray-omega-one: scattered = true
 example : TopologyByExample.ScatteredSpace TopologyByExample.LeftRay :=
     TopologyByExample.LeftRay.scatteredSpace
@@ -2203,6 +2239,29 @@ example : TopologyByExample.UniquelyHomogeneousSpace (TopologyByExample.Cofinite
 -- Condition nonempty of refined-real-layers
 example : Nonempty (TopologyByExample.CofiniteRefinement TopologyByExample.Spaces.RealLayeredSpace.X) :=
     ⟨⟨⟨0, 0⟩⟩⟩
+-- rigid-beta-nat
+noncomputable example : TopologicalSpace TopologyByExample.RigidBetaNat := inferInstance
+-- rigid-beta-nat: connected = false
+example : ¬(PreconnectedSpace TopologyByExample.RigidBetaNat) :=
+    TopologyByExample.RigidBetaNat.not_preconnectedSpace
+-- rigid-beta-nat: contains-beta-nat = true
+example : TopologyByExample.ContainsBetaNat TopologyByExample.RigidBetaNat :=
+    inferInstance
+-- rigid-beta-nat: rigid = true
+example : TopologyByExample.RigidSpace TopologyByExample.RigidBetaNat :=
+    inferInstance
+-- rigid-beta-nat: t0 = true
+example : T0Space TopologyByExample.RigidBetaNat :=
+    inferInstance
+-- rigid-beta-nat: t1 = false
+example : ¬(T1Space TopologyByExample.RigidBetaNat) :=
+    TopologyByExample.RigidBetaNat.not_t1Space
+-- Condition nonempty of rigid-beta-nat
+example : Nonempty TopologyByExample.RigidBetaNat :=
+    TopologyByExample.RigidBetaNat.instNonempty
+-- Condition nontrivial of rigid-beta-nat
+example : Nontrivial TopologyByExample.RigidBetaNat :=
+    TopologyByExample.RigidBetaNat.instNontrivial
 -- roy-lattice-subspace
 noncomputable example : TopologicalSpace TopologyByExample.RoyLattice.Point := inferInstance
 -- roy-lattice-subspace: countable = true

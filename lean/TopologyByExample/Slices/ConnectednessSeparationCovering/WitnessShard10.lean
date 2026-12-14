@@ -2226,10 +2226,10 @@ private theorem factFFG65AUEBKI2 : ¬(PreconnectedSpace TopologyByExample.Balogh
   propLogicT6Q6UI2ZKA6R _ _ _ Shared01.factJ73EJ66CVQYK factLTJR3VTYN4CI (fun _ _ ↦ «conditional_rule.connected-zero-dimensional-implies-indiscrete» (X := (TopologyByExample.Balogh.Space)))
 private theorem factYIMU3O27KNX7 : ¬(TopologyByExample.PathPreconnectedSpace TopologyByExample.Balogh.Space) :=
   propLogicBTI3WTX5LYSO _ _ factFFG65AUEBKI2 (fun _ ↦ «conditional_rule.path-connected-implies-connected» (X := (TopologyByExample.Balogh.Space)))
-private theorem fact7QJCXUTYNGAV : ¬(TopologyByExample.DyadicSpace TopologyByExample.Balogh.Space) :=
-  propLogicBTI3WTX5LYSO _ _ factLN26L2GMRZJC (fun _ ↦ «conditional_rule.dyadic-implies-ccc» (X := (TopologyByExample.Balogh.Space)))
+private theorem fact2YO3FJP4EJMF : ¬(TopologicalSpace.NoetherianSpace TopologyByExample.Balogh.Space) :=
+  propLogicBTI3WTX5LYSO _ _ factLN26L2GMRZJC (fun _ ↦ «conditional_rule.noetherian-implies-ccc» (X := (TopologyByExample.Balogh.Space)))
 private theorem factFESYC4TAGXKR : ¬(Finite TopologyByExample.Balogh.Space) :=
-  propLogic4UB2S7LKD7V7 _ _ _ Shared01.fact7KA5K5LAAZDF fact7QJCXUTYNGAV (fun _ _ ↦ «conditional_rule.finite-t2-implies-dyadic» (X := (TopologyByExample.Balogh.Space)))
+  propLogicHSOW4744KAQM _ _ fact2YO3FJP4EJMF (fun _ ↦ «conditional_rule.finite-implies-noetherian» (X := (TopologyByExample.Balogh.Space)))
 private theorem factSPWJNUZYE7F4 : ¬(Subsingleton TopologyByExample.Balogh.Space) :=
   propLogicBTI3WTX5LYSO _ _ factFESYC4TAGXKR (fun _ ↦ «conditional_rule.subsingleton-implies-finite» (X := (TopologyByExample.Balogh.Space)))
 private theorem fact7DLH35NPDQTP : ¬(TopologyByExample.ArcConnectedSpace TopologyByExample.Balogh.Space) :=

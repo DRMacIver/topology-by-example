@@ -1,17 +1,16 @@
 ---
-name: A one-point compactification preserves cardinality smaller than continuum
+name: One-point compactifications and cardinality less than $\mathfrak{c}$
 kind: transfer
 operator: one-point-compactification
-rule: all-implies
+rule: iff-all
 property: cardinality-less-than-c
 status: lean
-lean: TopologyByExample.ExactCardinalityTransfers.onePoint_less
-lean_proof: TopologyByExample.ExactCardinalityTransfers.onePoint_less h1
+lean: TopologyByExample.GapTransfers.cardinalityLessThanContinuum_onePoint_iff
 ---
 ## Statement
 
-The [one-point compactification](../operators/one-point-compactification.md) of a space of [cardinality less than $\mathfrak{c}$](../properties/cardinality-less-than-c.md) also has cardinality less than $\mathfrak{c}$.
+The [one-point compactification](../operators/one-point-compactification.md) of $X$ has [cardinality less than $\mathfrak{c}$](../properties/cardinality-less-than-c.md) if and only if $X$ does.
 
 ## Proof
 
-The one-point compactification adds a single point. For every cardinal $\kappa < \mathfrak{c}$, we have $\kappa + 1 < \mathfrak{c}$: it is finite if $\kappa$ is finite, and equals $\kappa$ if $\kappa$ is infinite. $\blacksquare$
+Adjoining the point at infinity does not affect whether the cardinality is strictly less than the infinite cardinal $\mathfrak{c}$. $\blacksquare$

@@ -711,16 +711,17 @@ private theorem factUN4LFD4IJ5BR : CompletelyNormalSpace TopologyByExample.Lexic
     exact h342
 private theorem fact534F4K33FASK : ¬(TopologyByExample.ContainsBetaNat TopologyByExample.LexicographicCubeKappa.Space) :=
   propLogicMWKKQGY7A2YT _ _ factUN4LFD4IJ5BR (fun _ ↦ «conditional_rule.contains-beta-nat-implies-not-completely-normal» (X := (TopologyByExample.LexicographicCubeKappa.Space)))
-private theorem factAZYMLBUTRFSL : CompletelyNormalSpace TopologyByExample.AlexandroffDuplicateCantor.Space :=
-  propLogicKYWSBY647C7G _ _ Shared00.factKSLWHEGVZ7VW («conditional_rule.alexandroff-duplicate-completely-normal» (X := (ℕ → Bool)))
+private theorem factUXZWPT4YHREO : TopologyByExample.HereditarilyParacompactSpace TopologyByExample.AlexandroffDuplicateCantor.Space := TopologyByExample.AlexandroffDuplicateCantor.hereditarilyParacompactSpace
 private theorem factRN5UJCZS4F4E : ¬(TopologyByExample.ContainsBetaNat TopologyByExample.AlexandroffDuplicateCantor.Space) :=
-  propLogicMWKKQGY7A2YT _ _ factAZYMLBUTRFSL (fun _ ↦ «conditional_rule.contains-beta-nat-implies-not-completely-normal» (X := (TopologyByExample.AlexandroffDuplicateCantor.Space)))
+  propLogic2LID34P6SCUI _ _ factUXZWPT4YHREO (fun _ ↦ «conditional_rule.contains-beta-nat-implies-not-hereditarily-paracompact» (X := (TopologyByExample.AlexandroffDuplicateCantor.Space)))
 private theorem factPRTYGRNDRIGZ : ¬(TopologyByExample.ContainsBetaNat (sp6HMY2CAORQRZ)) :=
   propLogicSDYYPOFVIXUN _ _ _ fact534F4K33FASK factRN5UJCZS4F4E («conditional_rule.sum-contains-beta-nat» (X := (TopologyByExample.LexicographicCubeKappa.Space)) (Y := (TopologyByExample.AlexandroffDuplicateCantor.Space)))
 private theorem factAXKLMIYLXDAB : ¬(PerfectlyNormalSpace (sp6HMY2CAORQRZ)) :=
   propLogicEORSNBC7IGRK _ _ _ Shared00.factM4TM5SNPEIIX («conditional_rule.sum-perfectly-normal» (X := (TopologyByExample.LexicographicCubeKappa.Space)) (Y := (TopologyByExample.AlexandroffDuplicateCantor.Space)))
 private theorem fact7R2WNB5KG6JN : ¬(TopologyByExample.HereditarilyParacompactSpace (sp6HMY2CAORQRZ)) :=
   propLogic6LDRQV7FJAA5 _ _ _ fact33MYMUEDRXB4 («conditional_rule.sum-hereditarily-paracompact» (X := (TopologyByExample.LexicographicCubeKappa.Space)) (Y := (TopologyByExample.AlexandroffDuplicateCantor.Space)))
+private theorem factAZYMLBUTRFSL : CompletelyNormalSpace TopologyByExample.AlexandroffDuplicateCantor.Space :=
+  propLogicKYWSBY647C7G _ _ Shared00.factKSLWHEGVZ7VW («conditional_rule.alexandroff-duplicate-completely-normal» (X := (ℕ → Bool)))
 private theorem fact4NGLLIC5PSVZ : CompletelyNormalSpace (sp6HMY2CAORQRZ) :=
   propLogicWZFWVUAVDWQS _ _ _ factUN4LFD4IJ5BR factAZYMLBUTRFSL («conditional_rule.sum-completely-normal» (X := (TopologyByExample.LexicographicCubeKappa.Space)) (Y := (TopologyByExample.AlexandroffDuplicateCantor.Space)))
 private theorem factB2DZIIQZA7MV : ¬(TopologyByExample.HereditarilySeparableSpace (sp6HMY2CAORQRZ)) :=
@@ -790,7 +791,6 @@ private theorem factBUTW5X3UF4G7 : ¬(TopologyByExample.ContainsBetaNat (spRPCXN
   propLogicJZ4QQWTL2QRT _ _ _ factRN5UJCZS4F4E Shared00.factVF3U2OJLET55 («conditional_rule.sum-contains-beta-nat» (X := (TopologyByExample.AlexandroffDuplicateCantor.Space)) (Y := (TopologyByExample.DoubleArrow)))
 private theorem fact6OM2OODDIDNY : ¬(PerfectlyNormalSpace (spRPCXNACGJ3HX)) :=
   propLogic6X4LPGK4BAIJ _ _ _ Shared00.factM4TM5SNPEIIX («conditional_rule.sum-perfectly-normal» (X := (TopologyByExample.AlexandroffDuplicateCantor.Space)) (Y := (TopologyByExample.DoubleArrow)))
-private theorem factUXZWPT4YHREO : TopologyByExample.HereditarilyParacompactSpace TopologyByExample.AlexandroffDuplicateCantor.Space := TopologyByExample.AlexandroffDuplicateCantor.hereditarilyParacompactSpace
 private theorem factGKWT6EZHNQW7 : TopologyByExample.HereditarilyParacompactSpace (spRPCXNACGJ3HX) :=
   propLogicEZ2KJRZJYXM4 _ _ _ factUXZWPT4YHREO Shared00.fact3PCUU5SJFOXK («conditional_rule.sum-hereditarily-paracompact» (X := (TopologyByExample.AlexandroffDuplicateCantor.Space)) (Y := (TopologyByExample.DoubleArrow)))
 private theorem factUFTQKIFBD5UY : CompletelyNormalSpace (spRPCXNACGJ3HX) :=
@@ -1311,10 +1311,8 @@ private theorem fact532YZLVRQHP5 : ¬(SequentialSpace (spIL6IXJGNXIYF)) :=
   propLogicEVT3ASG3S7OF _ _ _ _ _ factO5XEWV4DIB7B factDRFDCZSWNH3S factVHOKMJST4BVF («conditional_rule.wedge-sequential» (X := (TopologyByExample.ConnectedLexicographicCubeKappa.Space)) (Y := (TopologyByExample.SineInsertionConstruction.Space)))
 private theorem factYXOWGKMK2DP5 : ¬(TopologyByExample.CountablyTightSpace (spIL6IXJGNXIYF)) :=
   propLogicWUR73UHCHVX7 _ _ _ _ _ factO5XEWV4DIB7B factDRFDCZSWNH3S factA3POXPTCVWTW («conditional_rule.wedge-countable-tightness» (X := (TopologyByExample.ConnectedLexicographicCubeKappa.Space)) (Y := (TopologyByExample.SineInsertionConstruction.Space)))
-private theorem factOEBXAOVA6WNF : FirstCountableTopology TopologyByExample.SineInsertionConstruction.Space :=
-  propLogicOVQ5B3QYRHE2 _ _ Shared00.factAUU37Q44PXNP (fun _ ↦ «conditional_rule.second-countable-implies-first-countable» (X := (TopologyByExample.SineInsertionConstruction.Space)))
 private theorem fact2JFR54UJWDLG : FrechetUrysohnSpace TopologyByExample.SineInsertionConstruction.Space :=
-  propLogic2ONNXVYZFURY _ _ factOEBXAOVA6WNF (fun _ ↦ «conditional_rule.first-countable-implies-frechet-urysohn» (X := (TopologyByExample.SineInsertionConstruction.Space)))
+  propLogic2ONNXVYZFURY _ _ Shared00.factOEBXAOVA6WNF (fun _ ↦ «conditional_rule.first-countable-implies-frechet-urysohn» (X := (TopologyByExample.SineInsertionConstruction.Space)))
 private theorem factMIGPFN257GJM : TopologyByExample.RadialSpace TopologyByExample.SineInsertionConstruction.Space :=
   propLogic2ONNXVYZFURY _ _ fact2JFR54UJWDLG (fun _ ↦ «conditional_rule.frechet-urysohn-implies-radial» (X := (TopologyByExample.SineInsertionConstruction.Space)))
 private theorem factL3XZ6XRRMQHD : TopologyByExample.RadialSpace (spIL6IXJGNXIYF) :=
@@ -1329,18 +1327,20 @@ private theorem factHYJONOEL6472 : SeqCompactSpace (spIL6IXJGNXIYF) :=
   propLogicO7CHVQ2DCDCU _ _ _ _ _ factO5XEWV4DIB7B factDRFDCZSWNH3S factRUDVX2XWP7NH fact7BGJC4P2JQRJ («conditional_rule.wedge-sequentially-compact» (X := (TopologyByExample.ConnectedLexicographicCubeKappa.Space)) (Y := (TopologyByExample.SineInsertionConstruction.Space)))
 private theorem fact4LVV6QAURRDB : TopologyByExample.HasNontrivialConvergentSequence (spIL6IXJGNXIYF) :=
   propLogic3X2FMZ5RTIFW _ _ _ _ _ factO5XEWV4DIB7B factDRFDCZSWNH3S Shared00.fact564KUAYGATCE («conditional_rule.wedge-has-nontrivial-convergent-sequence» (X := (TopologyByExample.ConnectedLexicographicCubeKappa.Space)) (Y := (TopologyByExample.SineInsertionConstruction.Space)))
-private theorem factR4DOXS2NIMO6 : PerfectlyNormalSpace TopologyByExample.SineInsertionConstruction.Space :=
-  propLogic2ONNXVYZFURY _ _ Shared00.factYCSOWUEIGPXK (fun _ ↦ «conditional_rule.metrizable-implies-perfectly-normal» (X := (TopologyByExample.SineInsertionConstruction.Space)))
-private theorem factFY3A2XKDUN2A : CompletelyNormalSpace TopologyByExample.SineInsertionConstruction.Space :=
-  propLogicOVQ5B3QYRHE2 _ _ factR4DOXS2NIMO6 (fun _ ↦ «conditional_rule.perfectly-normal-implies-completely-normal» (X := (TopologyByExample.SineInsertionConstruction.Space)))
+private theorem factTZRBOBIJUKCR : HereditarilyLindelofSpace TopologyByExample.SineInsertionConstruction.Space :=
+  propLogicOVQ5B3QYRHE2 _ _ Shared00.factAUU37Q44PXNP (fun _ ↦ «conditional_rule.second-countable-implies-hereditarily-lindelof» (X := (TopologyByExample.SineInsertionConstruction.Space)))
 private theorem factVYR42JETGJLU : ¬(TopologyByExample.ContainsBetaNat TopologyByExample.SineInsertionConstruction.Space) :=
-  propLogicMWKKQGY7A2YT _ _ factFY3A2XKDUN2A (fun _ ↦ «conditional_rule.contains-beta-nat-implies-not-completely-normal» (X := (TopologyByExample.SineInsertionConstruction.Space)))
+  propLogic2LID34P6SCUI _ _ factTZRBOBIJUKCR (fun _ ↦ «conditional_rule.contains-beta-nat-implies-not-hereditarily-lindelof» (X := (TopologyByExample.SineInsertionConstruction.Space)))
 private theorem fact2XYGMQIJ4QGZ : ¬(TopologyByExample.ContainsBetaNat (spIL6IXJGNXIYF)) :=
   propLogic67LCN257G4DQ _ _ _ _ _ factO5XEWV4DIB7B factDRFDCZSWNH3S factIJWHCSJEM36Z factVYR42JETGJLU («conditional_rule.wedge-contains-beta-nat» (X := (TopologyByExample.ConnectedLexicographicCubeKappa.Space)) (Y := (TopologyByExample.SineInsertionConstruction.Space)))
 private theorem factTA7KVBTS22JD : ¬(PerfectlyNormalSpace (spIL6IXJGNXIYF)) :=
   propLogicEVT3ASG3S7OF _ _ _ _ _ factO5XEWV4DIB7B factDRFDCZSWNH3S factDMH6IDG2GQAE («conditional_rule.wedge-perfectly-normal» (X := (TopologyByExample.ConnectedLexicographicCubeKappa.Space)) (Y := (TopologyByExample.SineInsertionConstruction.Space)))
 private theorem factV7WL5QB35K2V : ¬(TopologyByExample.HereditarilyParacompactSpace (spIL6IXJGNXIYF)) :=
   propLogicEVT3ASG3S7OF _ _ _ _ _ factO5XEWV4DIB7B factDRFDCZSWNH3S factDKX5JIFSMUDW («conditional_rule.wedge-hereditarily-paracompact» (X := (TopologyByExample.ConnectedLexicographicCubeKappa.Space)) (Y := (TopologyByExample.SineInsertionConstruction.Space)))
+private theorem factR4DOXS2NIMO6 : PerfectlyNormalSpace TopologyByExample.SineInsertionConstruction.Space :=
+  propLogic2ONNXVYZFURY _ _ Shared00.factYCSOWUEIGPXK (fun _ ↦ «conditional_rule.metrizable-implies-perfectly-normal» (X := (TopologyByExample.SineInsertionConstruction.Space)))
+private theorem factFY3A2XKDUN2A : CompletelyNormalSpace TopologyByExample.SineInsertionConstruction.Space :=
+  propLogicOVQ5B3QYRHE2 _ _ factR4DOXS2NIMO6 (fun _ ↦ «conditional_rule.perfectly-normal-implies-completely-normal» (X := (TopologyByExample.SineInsertionConstruction.Space)))
 private theorem factOZMHTCMZ63OC : CompletelyNormalSpace (spIL6IXJGNXIYF) :=
   propLogicE6IMU72RJ7XM _ _ _ _ _ factO5XEWV4DIB7B factDRFDCZSWNH3S factAZAAIK7ETHTV factFY3A2XKDUN2A («conditional_rule.wedge-completely-normal» (X := (TopologyByExample.ConnectedLexicographicCubeKappa.Space)) (Y := (TopologyByExample.SineInsertionConstruction.Space)))
 private theorem fact5G2TYG6HNGFB : ¬(TopologyByExample.HereditarilySeparableSpace (spIL6IXJGNXIYF)) :=

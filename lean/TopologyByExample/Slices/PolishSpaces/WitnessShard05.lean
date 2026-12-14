@@ -429,7 +429,7 @@ private theorem factPJDFFQCFCWDS : ¬(TopologyByExample.HasCountableDispersionSe
   have _h177 : Nonempty TopologyByExample.HilbertCubeWithTail := conditionMQBCPGBLNGCM
   propLogicYVBQRYXDBRBZ _ _ _ Shared00.factJX4DDLKSAYFF («conditional_rule.product-has-countable-dispersion-set-factors» (X := (ℕ → ℕ)) (Y := (TopologyByExample.HilbertCubeWithTail)))
 private theorem factDUINIUEK3D2S : ¬(ContractibleSpace (ℕ → ℕ)) :=
-  propLogicAHLBXSEGHYIE _ _ Shared00.fact4LFCQEDUHDVY («conditional_rule.countable-power-contractible-reflection» (X := (ℕ)))
+  propLogicNKU4AAMQSKQG _ _ Shared00.fact4LFCQEDUHDVY («conditional_rule.countable-power-contractible» (X := (ℕ)))
 private theorem factKFPAWDFAWBND : ¬(ContractibleSpace (spIMBBHTWK7KJV)) :=
   propLogic6LDRQV7FJAA5 _ _ _ factDUINIUEK3D2S («conditional_rule.product-contractible» (X := (ℕ → ℕ)) (Y := (TopologyByExample.HilbertCubeWithTail)))
 private theorem factOSOOI27CLHLC : ¬(TopologyByExample.FixedPointProperty (ℕ → ℕ)) :=

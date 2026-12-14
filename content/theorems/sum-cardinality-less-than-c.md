@@ -1,17 +1,16 @@
 ---
-name: Finite sums preserve cardinality smaller than continuum
+name: Disjoint sums and cardinality less than $\mathfrak{c}$
 kind: transfer
 operator: sum
-rule: all-implies
+rule: iff-all
 property: cardinality-less-than-c
 status: lean
-lean: TopologyByExample.ExactCardinalityTransfers.sum_less
-lean_proof: TopologyByExample.ExactCardinalityTransfers.sum_less h1 h2
+lean: TopologyByExample.GapTransfers.cardinalityLessThanContinuum_sum_iff
 ---
 ## Statement
 
-If $X$ and $Y$ each have [cardinality less than $\mathfrak{c}$](../properties/cardinality-less-than-c.md), then their disjoint sum $X \sqcup Y$ has cardinality less than $\mathfrak{c}$.
+The [disjoint sum](../operators/sum.md) $X \oplus Y$ has [cardinality less than $\mathfrak{c}$](../properties/cardinality-less-than-c.md) if and only if both $X$ and $Y$ do.
 
 ## Proof
 
-If both $|X|$ and $|Y|$ are finite, then $|X \sqcup Y| = |X| + |Y|$ is finite and hence less than $\mathfrak{c}$. Otherwise at least one of $|X|, |Y|$ is infinite, so $|X \sqcup Y| = |X| + |Y| = \max(|X|, |Y|) < \mathfrak{c}$. $\blacksquare$
+Each summand injects into $X \oplus Y$, and the sum of two cardinals strictly less than the infinite cardinal $\mathfrak{c}$ is strictly less than $\mathfrak{c}$. $\blacksquare$

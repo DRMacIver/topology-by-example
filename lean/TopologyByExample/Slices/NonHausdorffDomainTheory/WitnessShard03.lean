@@ -4406,8 +4406,12 @@ private theorem factWBTXLWOGDHUZ : ¬(BaireSpace (spI3GOFNBXM3HZ)) :=
   propLogic6LDRQV7FJAA5 _ _ _ fact3Z7XQN6HBKSC («conditional_rule.sum-baire» (X := (TopologyByExample.CofinitePoint TopologyByExample.CodedCylinderSpace.Point)) (Y := (Circle)))
 private theorem factKKWGE4IQZCYB : T0Space (spI3GOFNBXM3HZ) :=
   propLogicWZFWVUAVDWQS _ _ _ Shared00.factY2BFAKPTCYRN Shared00.factHJL5TOA66M42 («conditional_rule.sum-t0» (X := (TopologyByExample.CofinitePoint TopologyByExample.CodedCylinderSpace.Point)) (Y := (Circle)))
+private theorem factDEUSEK3E5APF : WeaklyLocallyCompactSpace TopologyByExample.CofiniteLeftRayRat :=
+  propLogic2ONNXVYZFURY _ _ Shared00.factDAYIMUNXQU66 (fun _ ↦ «conditional_rule.locally-compact-implies-weakly-locally-compact» (X := (TopologyByExample.CofiniteLeftRayRat)))
+private theorem factZTUHQT52LNQL : ¬(TopologyByExample.LocallyRelativelyCompactSpace TopologyByExample.CofiniteLeftRayRat) :=
+  propLogicHXGCY2TARWSJ _ _ _ Shared00.factUTGUPILGW2GE Shared00.factYPE2EYQDQS5Q (fun _ _ ↦ «conditional_rule.hyperconnected-locally-relatively-compact-implies-compact» (X := (TopologyByExample.CofiniteLeftRayRat)))
 private theorem factMQ544XZOQE4D : ¬(TopologyByExample.KCSpace TopologyByExample.CofiniteLeftRayRat) :=
-  propLogicHSOW4744KAQM _ _ Shared00.fact5KRYXAUPCZJE (fun _ ↦ «conditional_rule.kc-implies-well-filtered» (X := (TopologyByExample.CofiniteLeftRayRat)))
+  propLogicNDFIW4KYMVYV _ _ _ factDEUSEK3E5APF factZTUHQT52LNQL (fun _ _ ↦ «conditional_rule.weakly-locally-compact-kc-implies-locally-relatively-compact» (X := (TopologyByExample.CofiniteLeftRayRat)))
 private theorem fact6IQ6HWR2G75E : ¬(TopologyByExample.KCSpace (spA76NWGYAVLOM)) :=
   propLogic65OWCPMFE6TS _ _ factMQ544XZOQE4D («conditional_rule.alexandroff-duplicate-kc-space» (X := (TopologyByExample.CofiniteLeftRayRat)))
 private theorem factPXWWZ6SF3M2O : ¬(T2Space TopologyByExample.CofiniteLeftRayRat) :=
@@ -4561,15 +4565,15 @@ private theorem factUGNBREKW77IP : T0Space (sp6ZWHPIKBMDRU) :=
 private theorem factXE2Y6QS4BX7I : ¬(TopologyByExample.TDSpace (spTSGK3GBOVVSH)) :=
   propLogicFV2LFWBCLOWO _ _ _ Shared00.factI2B5UCXSD645 («conditional_rule.sum-t-d» (X := ((TopologyByExample.NatTopScottSpace) ⊕ ((TopologyByExample.NatUpperSpace) ⊕ ((TopologyByExample.KhalimskyLine) × (TopologyByExample.NonCoherentAlexandrovSpace))))) (Y := (Topology.WithUpper (Icc (0 : ℚ) 1))))
 private theorem factPCDW2KFWFVKT : ¬ IsMeagre (Set.univ : Set (Topology.WithUpper (Icc (0 : ℚ) 1))) :=
-  have h4133 : ∃ x : (Icc (0 : ℚ) 1), IsTop x := ⟨⊤, isTop_top⟩
-  have h4134 : ∀ s : Set (Icc (0 : ℚ) 1), s.Countable → BddAbove s := (by
+  have h4137 : ∃ x : (Icc (0 : ℚ) 1), IsTop x := ⟨⊤, isTop_top⟩
+  have h4138 : ∀ s : Set (Icc (0 : ℚ) 1), s.Countable → BddAbove s := (by
     let X := Icc (0 : ℚ) 1
-    let h_has_top := h4133
+    let h_has_top := h4137
     exact (by solve_by_elim only [Nonempty.intro h_has_top.choose, TopologyByExample.RightOrderTopologies.countableBounded_of_isTop h_has_top]))
   (by
     let X := Icc (0 : ℚ) 1
-    let h_has_top := h4133
-    let h_countable_bounded := h4134
+    let h_has_top := h4137
+    let h_countable_bounded := h4138
     exact (TopologyByExample.RightOrderTopologies.not_isMeagre_univ h_countable_bounded))
 private theorem factRHTVDKGUJ6D3 : ¬(TopologyByExample.HasIsolatedPoint (Topology.WithUpper (Icc (0 : ℚ) 1))) := TopologyByExample.IsolatedMore.rat
 private theorem factSTHM4VNLMP3B : ¬(T1Space (Topology.WithUpper (Icc (0 : ℚ) 1))) :=

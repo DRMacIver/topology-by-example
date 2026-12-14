@@ -138,6 +138,7 @@ public import TopologyByExample.Theorems.CoverGames
 public import TopologyByExample.Theorems.CoverMorePara
 public import TopologyByExample.Theorems.CozeroComplements
 public import TopologyByExample.Theorems.CozeroMore
+public import TopologyByExample.Theorems.CuratedHundredResolutions
 public import TopologyByExample.Theorems.CutMore
 public import TopologyByExample.Theorems.CutPoints
 public import TopologyByExample.Theorems.DeletedDiscArcs
@@ -2819,6 +2820,9 @@ example : ¬(TopologyByExample.LocallyArcConnectedSpace (Topology.WithUpper Topo
 -- right-order-omega-one: noetherian = true
 example : TopologicalSpace.NoetherianSpace (Topology.WithUpper TopologyByExample.OmegaOne) :=
     TopologyByExample.NoetherianValues.upper TopologyByExample.OmegaOne
+-- right-order-omega-one: rigid = true
+example : TopologyByExample.RigidSpace (Topology.WithUpper TopologyByExample.OmegaOne) :=
+    TopologyByExample.rightOrderOmegaOne_rigidSpace
 -- right-order-omega-one: toronto = false
 example : ¬(TopologyByExample.TorontoSpace (Topology.WithUpper TopologyByExample.OmegaOne)) :=
     TopologyByExample.RightOrderTopologies.omegaOne_not_toronto

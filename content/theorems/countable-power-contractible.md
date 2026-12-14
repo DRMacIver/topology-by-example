@@ -1,16 +1,16 @@
 ---
-name: Countable power of a contractible space is contractible
+name: Countable powers and contractibility
 kind: transfer
 operator: countable-power
-rule: all-implies
+rule: iff-all
 property: contractible
 status: lean
-lean: TopologyByExample.PolishSpaces.piNat_contractible
+lean: TopologyByExample.GapTransfers.contractibleSpace_power_iff
 ---
 ## Statement
 
-If $X$ is [contractible](../properties/contractible.md), then $X^{\mathbb{N}}$ is contractible.
+The [countable power](../operators/countable-power.md) $X^{\mathbb{N}}$ is [contractible](../properties/contractible.md) if and only if $X$ is.
 
 ## Proof
 
-Applying a contraction of $X$ simultaneously in every coordinate contracts $X^{\mathbb{N}}$ to a constant sequence. $\blacksquare$
+Applying a contracting homotopy of $X$ coordinatewise contracts $X^{\mathbb{N}}$. Conversely, $X$ is a retract of $X^{\mathbb{N}}$ via the constant-sequence inclusion and the projection onto coordinate $0$, so any contracting homotopy of $X^{\mathbb{N}}$ restricts to one of $X$. $\blacksquare$

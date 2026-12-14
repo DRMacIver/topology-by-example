@@ -38,6 +38,7 @@ public import TopologyByExample.Spaces.CompleteErdosSpace
 public import TopologyByExample.Spaces.ConcentricCircles
 public import TopologyByExample.Spaces.ConvergentRows
 public import TopologyByExample.Spaces.CorkscrewFunctions
+public import TopologyByExample.Spaces.CuratedPruningPass2Spaces
 public import TopologyByExample.Spaces.DeletedCorkscrewBernsteinSpace
 public import TopologyByExample.Spaces.DeletedDieudonnePlank
 public import TopologyByExample.Spaces.DeletedRatNiemytzkiHomeomorphisms
@@ -2352,6 +2353,38 @@ example : Nonempty TopologyByExample.RigidHilbertCube :=
 -- Condition nontrivial of rigid-hilbert-cube
 example : Nontrivial TopologyByExample.RigidHilbertCube :=
     TopologyByExample.RigidHilbertCube.nontrivial
+-- rigid-supercontinuum-upper-set-sum
+noncomputable example : TopologicalSpace TopologyByExample.RigidSupercontinuumUpperSetSum := inferInstance
+-- rigid-supercontinuum-upper-set-sum: alexandrov = true
+example : AlexandrovDiscrete TopologyByExample.RigidSupercontinuumUpperSetSum :=
+    inferInstance
+-- rigid-supercontinuum-upper-set-sum: cardinality-at-most-2-to-c = false
+example : ¬(Cardinal.mk TopologyByExample.RigidSupercontinuumUpperSetSum ≤ 2 ^ Cardinal.continuum) :=
+    TopologyByExample.RigidSupercontinuumUpperSetSum.not_cardinalityAtMostTwoToContinuum
+-- rigid-supercontinuum-upper-set-sum: connected = false
+example : ¬(PreconnectedSpace TopologyByExample.RigidSupercontinuumUpperSetSum) :=
+    TopologyByExample.RigidSupercontinuumUpperSetSum.not_preconnectedSpace
+-- rigid-supercontinuum-upper-set-sum: countable-chain-condition = false
+example : ¬(∀ S : Set (Set TopologyByExample.RigidSupercontinuumUpperSetSum), (∀ s ∈ S, IsOpen s ∧ s.Nonempty) → S.PairwiseDisjoint id → S.Countable) :=
+    TopologyByExample.RigidSupercontinuumUpperSetSum.not_countableChainCondition
+-- rigid-supercontinuum-upper-set-sum: rigid = true
+example : TopologyByExample.RigidSpace TopologyByExample.RigidSupercontinuumUpperSetSum :=
+    inferInstance
+-- rigid-supercontinuum-upper-set-sum: t0 = true
+example : T0Space TopologyByExample.RigidSupercontinuumUpperSetSum :=
+    inferInstance
+-- rigid-supercontinuum-upper-set-sum: t1 = false
+example : ¬(T1Space TopologyByExample.RigidSupercontinuumUpperSetSum) :=
+    TopologyByExample.RigidSupercontinuumUpperSetSum.not_t1Space
+-- rigid-supercontinuum-upper-set-sum: weight-at-most-c = false
+example : ¬(TopologyByExample.WeightAtMostContinuum TopologyByExample.RigidSupercontinuumUpperSetSum) :=
+    TopologyByExample.RigidSupercontinuumUpperSetSum.not_weightAtMostContinuum
+-- Condition nonempty of rigid-supercontinuum-upper-set-sum
+example : Nonempty TopologyByExample.RigidSupercontinuumUpperSetSum :=
+    TopologyByExample.RigidSupercontinuumUpperSetSum.instNonempty
+-- Condition nontrivial of rigid-supercontinuum-upper-set-sum
+example : Nontrivial TopologyByExample.RigidSupercontinuumUpperSetSum :=
+    TopologyByExample.RigidSupercontinuumUpperSetSum.instNontrivial
 -- sequential-fan-times-continuum-fan
 noncomputable example : TopologicalSpace (TopologyByExample.SequentialFan × TopologyByExample.CoreProductTransfers.ContinuumSequentialFan) := inferInstance
 -- sequential-fan-times-continuum-fan: countable-tightness = false

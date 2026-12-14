@@ -238,6 +238,7 @@ public import TopologyByExample.Theorems.Realcompact
 public import TopologyByExample.Theorems.RearrangementNumber.Riemann
 public import TopologyByExample.Theorems.RightOrderOmegaOneTailBounded
 public import TopologyByExample.Theorems.RightOrderOmegaOneTailClosures
+public import TopologyByExample.Theorems.SampleTrivialResolutions
 public import TopologyByExample.Theorems.Separation
 public import TopologyByExample.Theorems.SeparationQuotient
 public import TopologyByExample.Theorems.SeparationVariants
@@ -2303,5 +2304,25 @@ example : ¬(TopologyByExample.CountableDenseHomogeneousSpace ((unitInterval ⊕
 -- Result three-closed-intervals/closure-interior-closure: The corresponding closure–complement subset is a finite interval sum
 noncomputable example := @TopologyByExample.FiniteRealIntervalSums.closureInteriorClosureHomeomorph
 assert_standard_axioms TopologyByExample.FiniteRealIntervalSums.closureInteriorClosureHomeomorph
+-- two-point-indiscrete
+noncomputable example : TopologicalSpace TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete := inferInstance
+-- two-point-indiscrete: abelian-homeomorphism-group = true
+example : TopologyByExample.AbelianHomeomorphismGroup TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete :=
+    TopologyByExample.SampleTrivialResolutions.twoPointIndiscrete_abelianHomeo
+-- two-point-indiscrete: finite = true
+example : Finite TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete :=
+    inferInstance
+-- two-point-indiscrete: indiscrete = true
+example : IndiscreteTopology TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete :=
+    inferInstance
+-- two-point-indiscrete: uniquely-homogeneous = true
+example : TopologyByExample.UniquelyHomogeneousSpace TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete :=
+    TopologyByExample.SampleTrivialResolutions.twoPointIndiscrete_uniquelyHomogeneous
+-- Condition nonempty of two-point-indiscrete
+example : Nonempty TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete :=
+    ⟨(WithTopology.equiv Bool ⊤).symm false⟩
+-- Condition nontrivial of two-point-indiscrete
+example : Nontrivial TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete :=
+    ⟨(WithTopology.equiv Bool ⊤).symm false, (WithTopology.equiv Bool ⊤).symm true, fun h ↦ Bool.false_ne_true ((WithTopology.equiv Bool ⊤).symm.injective h)⟩
 
 end TopologyByExample.Generated.ContentCheck.Spaces09

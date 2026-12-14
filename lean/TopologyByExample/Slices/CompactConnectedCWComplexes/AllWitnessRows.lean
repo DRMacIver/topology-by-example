@@ -35,11 +35,19 @@ public import TopologyByExample.Operators.CofinitePoint
 public import TopologyByExample.Operators.CofiniteRefinement
 public import TopologyByExample.Operators.CofiniteSober
 public import TopologyByExample.Operators.CoherentRetract
+public import TopologyByExample.Operators.CoreCardinalityTransfers
+public import TopologyByExample.Operators.CoreDuplicateTransfers
+public import TopologyByExample.Operators.CoreExtensionTransfers
+public import TopologyByExample.Operators.CoreOnePointTransfers
+public import TopologyByExample.Operators.CorePowerTransfers
+public import TopologyByExample.Operators.CoreProductTransfers
+public import TopologyByExample.Operators.CoreSumTransfers
 public import TopologyByExample.Operators.CountablePower
 public import TopologyByExample.Operators.DomainPowers
 public import TopologyByExample.Operators.DuplicateKC
 public import TopologyByExample.Operators.DuplicateSeparation
 public import TopologyByExample.Operators.DuplicateTransfers
+public import TopologyByExample.Operators.GapTransfers
 public import TopologyByExample.Operators.OnePoint
 public import TopologyByExample.Operators.OpenExtension
 public import TopologyByExample.Operators.PointBlowUp
@@ -58,6 +66,7 @@ public import TopologyByExample.Operators.Wedge
 public import TopologyByExample.Operators.WedgeAt
 public import TopologyByExample.Operators.WedgeBlowUpCovering
 public import TopologyByExample.Operators.WedgeDomain
+public import TopologyByExample.Spaces.AgostiniMediniZdomskyyGroup
 public import TopologyByExample.Spaces.AlexandroffPlank
 public import TopologyByExample.Spaces.AlexandroffSquare
 public import TopologyByExample.Spaces.AlteredLongRay
@@ -100,6 +109,7 @@ public import TopologyByExample.Spaces.CWManifoldLandmarks
 public import TopologyByExample.Spaces.CWStar
 public import TopologyByExample.Spaces.CWWedgeLandmarks
 public import TopologyByExample.Spaces.CantorSet
+public import TopologyByExample.Spaces.CarvalhoRodriguesDowker
 public import TopologyByExample.Spaces.ChenCapacity
 public import TopologyByExample.Spaces.ChenCore
 public import TopologyByExample.Spaces.ChenDcpo
@@ -144,6 +154,7 @@ public import TopologyByExample.Spaces.CollapsedSpine
 public import TopologyByExample.Spaces.ColumnLimitGrid
 public import TopologyByExample.Spaces.ColumnLimitProfile
 public import TopologyByExample.Spaces.CombSpace
+public import TopologyByExample.Spaces.CompactBooleanHomeoSpace
 public import TopologyByExample.Spaces.CompactCantorBiconnected
 public import TopologyByExample.Spaces.CompactComplement
 public import TopologyByExample.Spaces.CompactHausdorffBatch10NSVGammaN
@@ -230,6 +241,8 @@ public import TopologyByExample.Spaces.CrossFan
 public import TopologyByExample.Spaces.CubeCovering
 public import TopologyByExample.Spaces.CubeIsolatedPoint
 public import TopologyByExample.Spaces.CubeOrbitExamples
+public import TopologyByExample.Spaces.CuratedPruningPass2Spaces
+public import TopologyByExample.Spaces.CuratedPruningPass3Spaces
 public import TopologyByExample.Spaces.DeletedCorkscrewBernsteinSpace
 public import TopologyByExample.Spaces.DeletedDiameter
 public import TopologyByExample.Spaces.DeletedDieudonnePlank
@@ -308,6 +321,7 @@ public import TopologyByExample.Spaces.FanCardinality
 public import TopologyByExample.Spaces.FedorchukSpine
 public import TopologyByExample.Spaces.FilippovDisk
 public import TopologyByExample.Spaces.FiniteOrbitExamples
+public import TopologyByExample.Spaces.FinitePresentation22851dff
 public import TopologyByExample.Spaces.FiniteRSW
 public import TopologyByExample.Spaces.FiniteRSWProfile
 public import TopologyByExample.Spaces.FiniteRSWSum
@@ -320,6 +334,7 @@ public import TopologyByExample.Spaces.FitzpatrickZhouCdhMetric.Scale
 public import TopologyByExample.Spaces.FortissimoCardinalities
 public import TopologyByExample.Spaces.FortissimoSierpinski
 public import TopologyByExample.Spaces.FourteenRealSubsets
+public import TopologyByExample.Spaces.FragaRodriguesWallace
 public import TopologyByExample.Spaces.FranklinRajagopalan
 public import TopologyByExample.Spaces.FranklinRajagopalanInitial
 public import TopologyByExample.Spaces.FranklinRajagopalanPlank
@@ -343,6 +358,7 @@ public import TopologyByExample.Spaces.GoodManifoldPart05
 public import TopologyByExample.Spaces.Gustin
 public import TopologyByExample.Spaces.HalfDisc
 public import TopologyByExample.Spaces.HalfOpenInterval
+public import TopologyByExample.Spaces.HartInfiniteLibrary
 public import TopologyByExample.Spaces.HartModifiedCocountable
 public import TopologyByExample.Spaces.HartModifiedProperties
 public import TopologyByExample.Spaces.HartModifiedSubspaces
@@ -396,6 +412,7 @@ public import TopologyByExample.Spaces.InfiniteCage
 public import TopologyByExample.Spaces.InjectiveMAD
 public import TopologyByExample.Spaces.InjectiveMADCompact
 public import TopologyByExample.Spaces.IntegerBroom
+public import TopologyByExample.Spaces.IntegerShiftRigidSpace
 public import TopologyByExample.Spaces.InterlaceCompact
 public import TopologyByExample.Spaces.InterlockingInterval
 public import TopologyByExample.Spaces.IntervalTwoPoints
@@ -559,6 +576,7 @@ public import TopologyByExample.Spaces.OpenNatIndiscreteLoopCube
 public import TopologyByExample.Spaces.OpenNatKhalimskyOmegaOne
 public import TopologyByExample.Spaces.OpenNatSierpinskiCircle
 public import TopologyByExample.Spaces.OpenNatTychonoffPlank
+public import TopologyByExample.Spaces.OpenOrbitsInfinitelyManyNonCompactOpenSpace
 public import TopologyByExample.Spaces.OpenProblemFrontierSpaces
 public import TopologyByExample.Spaces.OpenProblemLiteratureSpaces
 public import TopologyByExample.Spaces.OrdinalFan
@@ -625,6 +643,7 @@ public import TopologyByExample.Spaces.ReverseNatExtensionOmegaOne
 public import TopologyByExample.Spaces.RightOrderOmegaOneTailSpaces
 public import TopologyByExample.Spaces.RigidAttachments
 public import TopologyByExample.Spaces.RigidCompactCombAttachment
+public import TopologyByExample.Spaces.RigidContinuumCube
 public import TopologyByExample.Spaces.RigidDendrite
 public import TopologyByExample.Spaces.RigidNowhereLocallyCompactPolish
 public import TopologyByExample.Spaces.RoyLattice
@@ -688,6 +707,8 @@ public import TopologyByExample.Spaces.Swingle
 public import TopologyByExample.Spaces.SwingleProfiles
 public import TopologyByExample.Spaces.T1CoreCompactCopies
 public import TopologyByExample.Spaces.T1NonLocallyConnectedBiconnected
+public import TopologyByExample.Spaces.T2CyclicTorsionNonCompactOpenSpace
+public import TopologyByExample.Spaces.T2TorsionNonCompactOpenSpace
 public import TopologyByExample.Spaces.Tangora
 public import TopologyByExample.Spaces.TangoraConnected
 public import TopologyByExample.Spaces.TangoraProperties
@@ -745,6 +766,35 @@ public import TopologyByExample.Spaces.VanMillPolBaire.Basic
 public import TopologyByExample.Spaces.VanMillPolBaire.Product
 public import TopologyByExample.Spaces.VaughanLocalCountability
 public import TopologyByExample.Spaces.VaughanSpace
+public import TopologyByExample.Spaces.Wallace.BlockFilters
+public import TopologyByExample.Spaces.Wallace.BlockLimit
+public import TopologyByExample.Spaces.Wallace.BoundedIndependentMap
+public import TopologyByExample.Spaces.Wallace.ConcreteClosure
+public import TopologyByExample.Spaces.Wallace.ConcreteData
+public import TopologyByExample.Spaces.Wallace.ConcreteFusionRun
+public import TopologyByExample.Spaces.Wallace.ConcreteLocalSetup
+public import TopologyByExample.Spaces.Wallace.CountableClosure
+public import TopologyByExample.Spaces.Wallace.CountableDisjointization
+public import TopologyByExample.Spaces.Wallace.FiniteCombinatorics
+public import TopologyByExample.Spaces.Wallace.FullTopology
+public import TopologyByExample.Spaces.Wallace.FullTopologyMain
+public import TopologyByExample.Spaces.Wallace.FusionLimit
+public import TopologyByExample.Spaces.Wallace.FusionSchedule
+public import TopologyByExample.Spaces.Wallace.FusionStage
+public import TopologyByExample.Spaces.Wallace.GlobalAssembly
+public import TopologyByExample.Spaces.Wallace.InitialCharacter
+public import TopologyByExample.Spaces.Wallace.LocalEnumeration
+public import TopologyByExample.Spaces.Wallace.LocalFusion
+public import TopologyByExample.Spaces.Wallace.Main
+public import TopologyByExample.Spaces.Wallace.MathlibFoundations
+public import TopologyByExample.Spaces.Wallace.NoOmegaBounded
+public import TopologyByExample.Spaces.Wallace.NontrivialSequences
+public import TopologyByExample.Spaces.Wallace.Result
+public import TopologyByExample.Spaces.Wallace.SeparationInterface
+public import TopologyByExample.Spaces.Wallace.TransfiniteExtension
+public import TopologyByExample.Spaces.Wallace.TriangularPreprocess
+public import TopologyByExample.Spaces.Wallace.TychonoffWallace
+public import TopologyByExample.Spaces.Wallace.UniformKronecker
 public import TopologyByExample.Spaces.WeakHilbert
 public import TopologyByExample.Spaces.WeakPPointDeletion
 public import TopologyByExample.Spaces.WheelAdditionalProperties
@@ -762,6 +812,7 @@ public import TopologyByExample.Theorems.AlexandroffCountablyMetacompact
 public import TopologyByExample.Theorems.AlexandroffMetacompact
 public import TopologyByExample.Theorems.AlexandrovSpaces
 public import TopologyByExample.Theorems.AlmostDisjointFamily
+public import TopologyByExample.Theorems.AlmostDisjointnessPrinciples
 public import TopologyByExample.Theorems.AlphaProperties
 public import TopologyByExample.Theorems.AlternatingReciprocals
 public import TopologyByExample.Theorems.AntiSequential
@@ -791,6 +842,7 @@ public import TopologyByExample.Theorems.ArithmeticProgressionBiconnected
 public import TopologyByExample.Theorems.AuxiliaryStudyTheorems
 public import TopologyByExample.Theorems.AvoidingFibreRecursion
 public import TopologyByExample.Theorems.BaireRealEmbedding
+public import TopologyByExample.Theorems.BaloghCantorBouquetMainClosures
 public import TopologyByExample.Theorems.BaloghCatalogue
 public import TopologyByExample.Theorems.BaloghDiagonal
 public import TopologyByExample.Theorems.BelowMeasurable
@@ -799,6 +851,7 @@ public import TopologyByExample.Theorems.BernsteinRecursion
 public import TopologyByExample.Theorems.BetaNatRemainder
 public import TopologyByExample.Theorems.BiconnectedBridge
 public import TopologyByExample.Theorems.BiconnectedBridgeCover
+public import TopologyByExample.Theorems.BiconnectedBridgeMainClosures
 public import TopologyByExample.Theorems.BiconnectedBridgeParacompact
 public import TopologyByExample.Theorems.BiconnectedBridgeTransfers
 public import TopologyByExample.Theorems.BiconnectedBridgeTransfersAux
@@ -860,13 +913,16 @@ public import TopologyByExample.Theorems.CardinalInvariantDefinitions
 public import TopologyByExample.Theorems.CardinalityAlephOne
 public import TopologyByExample.Theorems.CardinalityBoundCoverage
 public import TopologyByExample.Theorems.CardinalityBounds
+public import TopologyByExample.Theorems.CardinalityOnlyMainClosures
 public import TopologyByExample.Theorems.CardinalitySpaceCoverage
 public import TopologyByExample.Theorems.CardinalityTransfers
+public import TopologyByExample.Theorems.CascadeCountablyCompact
 public import TopologyByExample.Theorems.Category
 public import TopologyByExample.Theorems.CauchySequenceCompletion
 public import TopologyByExample.Theorems.CccSigmaLocallyFiniteBase
 public import TopologyByExample.Theorems.CdhComponents
 public import TopologyByExample.Theorems.CdhGerms
+public import TopologyByExample.Theorems.CdhInterpolation
 public import TopologyByExample.Theorems.CdhLocalConnectedness
 public import TopologyByExample.Theorems.CdhOrbits
 public import TopologyByExample.Theorems.CdhSigmaCompactLocallyCompact
@@ -1028,12 +1084,14 @@ public import TopologyByExample.Theorems.ContinuousMapSecondCountable
 public import TopologyByExample.Theorems.ContinuousSelections
 public import TopologyByExample.Theorems.ContinuumArcs
 public import TopologyByExample.Theorems.ContinuumwiseDenseSets
+public import TopologyByExample.Theorems.ConvergentFreeSequence
 public import TopologyByExample.Theorems.ConvexLocalArcs
 public import TopologyByExample.Theorems.CoordinateCardinalities
 public import TopologyByExample.Theorems.CoreCompactPower
 public import TopologyByExample.Theorems.CoreCompactTransfers
 public import TopologyByExample.Theorems.CorkscrewDispersionTree
 public import TopologyByExample.Theorems.CorkscrewDispersionTreeSeparation
+public import TopologyByExample.Theorems.CorkscrewMillerMainClosures
 public import TopologyByExample.Theorems.CorkscrewTreeHomeoFixed
 public import TopologyByExample.Theorems.CountableBaireCoherence
 public import TopologyByExample.Theorems.CountableChainCondition
@@ -1085,6 +1143,10 @@ public import TopologyByExample.Theorems.CriticalSelection
 public import TopologyByExample.Theorems.CrookedPlaneRefinement
 public import TopologyByExample.Theorems.CrookedWalkRealization
 public import TopologyByExample.Theorems.CrookedWalks
+public import TopologyByExample.Theorems.CuratedHundredResolutions
+public import TopologyByExample.Theorems.CuratedPruningPass1
+public import TopologyByExample.Theorems.CuratedPruningPass2
+public import TopologyByExample.Theorems.CuratedPruningPass3
 public import TopologyByExample.Theorems.CutMore
 public import TopologyByExample.Theorems.CutPointProduct
 public import TopologyByExample.Theorems.CutPoints
@@ -1149,9 +1211,11 @@ public import TopologyByExample.Theorems.DiscreteOpenRefinements
 public import TopologyByExample.Theorems.DiscreteTraceExtensions
 public import TopologyByExample.Theorems.DispersionCriteria
 public import TopologyByExample.Theorems.DispersionExamples
+public import TopologyByExample.Theorems.DispersionFedorchukMainClosures
 public import TopologyByExample.Theorems.DispersionHomeoFixed
 public import TopologyByExample.Theorems.DispersionLocallyConnectedObstructions
 public import TopologyByExample.Theorems.DispersionPoint
+public import TopologyByExample.Theorems.DispersionSetOnlyMainClosures
 public import TopologyByExample.Theorems.DispersionT0
 public import TopologyByExample.Theorems.DispersionTail
 public import TopologyByExample.Theorems.DistanceRamsey
@@ -1159,6 +1223,7 @@ public import TopologyByExample.Theorems.DomainProducts
 public import TopologyByExample.Theorems.DomainTheoryCore
 public import TopologyByExample.Theorems.DomainTheoryFrontierTheorems
 public import TopologyByExample.Theorems.DomainTheoryLandmarks
+public import TopologyByExample.Theorems.DomainTheoryMainClosures
 public import TopologyByExample.Theorems.DomainTheoryOperatorTransfers
 public import TopologyByExample.Theorems.DomainTheoryProperties
 public import TopologyByExample.Theorems.DomainTheorySeedValues
@@ -1207,6 +1272,7 @@ public import TopologyByExample.Theorems.ExtensionHSpace
 public import TopologyByExample.Theorems.ExtensionTransfers
 public import TopologyByExample.Theorems.ExtremallyDisconnectedDense
 public import TopologyByExample.Theorems.FactorTransfers
+public import TopologyByExample.Theorems.FamilyMainClosures
 public import TopologyByExample.Theorems.FanCardinality
 public import TopologyByExample.Theorems.FewOrbitActions
 public import TopologyByExample.Theorems.FilterAttachment
@@ -1373,6 +1439,16 @@ public import TopologyByExample.Theorems.MathiasCones
 public import TopologyByExample.Theorems.MathiasDecision
 public import TopologyByExample.Theorems.MathiasEnvelope
 public import TopologyByExample.Theorems.MathiasSigma
+public import TopologyByExample.Theorems.MediumCluster10MainClosures
+public import TopologyByExample.Theorems.MediumCluster1MainClosures
+public import TopologyByExample.Theorems.MediumCluster2MainClosures
+public import TopologyByExample.Theorems.MediumCluster3MainClosures
+public import TopologyByExample.Theorems.MediumCluster4MainClosures
+public import TopologyByExample.Theorems.MediumCluster5MainClosures
+public import TopologyByExample.Theorems.MediumCluster6MainClosures
+public import TopologyByExample.Theorems.MediumCluster7MainClosures
+public import TopologyByExample.Theorems.MediumCluster8MainClosures
+public import TopologyByExample.Theorems.MediumCluster9MainClosures
 public import TopologyByExample.Theorems.MengerErdos
 public import TopologyByExample.Theorems.MengerIntervals
 public import TopologyByExample.Theorems.MengerNotHurewicz
@@ -1487,6 +1563,7 @@ public import TopologyByExample.Theorems.NetworkRadial
 public import TopologyByExample.Theorems.NetworkSquare
 public import TopologyByExample.Theorems.NetworkValues
 public import TopologyByExample.Theorems.Networks
+public import TopologyByExample.Theorems.NewHelperBaseMainClosures
 public import TopologyByExample.Theorems.NoetherianAction
 public import TopologyByExample.Theorems.NoetherianCountability
 public import TopologyByExample.Theorems.NoetherianParacompact
@@ -1510,6 +1587,7 @@ public import TopologyByExample.Theorems.OKPoints
 public import TopologyByExample.Theorems.OKUltrafilters
 public import TopologyByExample.Theorems.OmegaBounded
 public import TopologyByExample.Theorems.OmegaEnumeration
+public import TopologyByExample.Theorems.OmegaOneFiniteAvoidance
 public import TopologyByExample.Theorems.OmegaRothberger
 public import TopologyByExample.Theorems.OmegaSmallSelection
 public import TopologyByExample.Theorems.OnePointCompactification
@@ -1528,6 +1606,7 @@ public import TopologyByExample.Theorems.OpenOrbitSeparation
 public import TopologyByExample.Theorems.OpenPartCompactMetacompact
 public import TopologyByExample.Theorems.OpenPartMetacompact
 public import TopologyByExample.Theorems.OpenProblemSpaceProperties
+public import TopologyByExample.Theorems.OpenProblemSpacesMainClosures
 public import TopologyByExample.Theorems.OpenProblemTheorems
 public import TopologyByExample.Theorems.OpenRefinementMetacompact
 public import TopologyByExample.Theorems.OrdConnectedCofinal
@@ -1707,6 +1786,33 @@ public import TopologyByExample.Theorems.RealStoneCechSequences
 public import TopologyByExample.Theorems.RealSubspaceEmbeddings
 public import TopologyByExample.Theorems.RealUltrafilters
 public import TopologyByExample.Theorems.Realcompact
+public import TopologyByExample.Theorems.RearrangementNumber.BlockAnalysis
+public import TopologyByExample.Theorems.RearrangementNumber.Bounding
+public import TopologyByExample.Theorems.RearrangementNumber.Catalogue
+public import TopologyByExample.Theorems.RearrangementNumber.Category
+public import TopologyByExample.Theorems.RearrangementNumber.CategoryBlocks
+public import TopologyByExample.Theorems.RearrangementNumber.CategoryBound
+public import TopologyByExample.Theorems.RearrangementNumber.CategoryReduction
+public import TopologyByExample.Theorems.RearrangementNumber.CategoryTransfer
+public import TopologyByExample.Theorems.RearrangementNumber.Construction
+public import TopologyByExample.Theorems.RearrangementNumber.FiniteAnalytic
+public import TopologyByExample.Theorems.RearrangementNumber.FiniteEmbedding
+public import TopologyByExample.Theorems.RearrangementNumber.FiniteVectors
+public import TopologyByExample.Theorems.RearrangementNumber.GapBounding
+public import TopologyByExample.Theorems.RearrangementNumber.LowerBound
+public import TopologyByExample.Theorems.RearrangementNumber.Main
+public import TopologyByExample.Theorems.RearrangementNumber.Morphism
+public import TopologyByExample.Theorems.RearrangementNumber.Padding
+public import TopologyByExample.Theorems.RearrangementNumber.PermutationBounds
+public import TopologyByExample.Theorems.RearrangementNumber.Relations
+public import TopologyByExample.Theorems.RearrangementNumber.Riemann
+public import TopologyByExample.Theorems.RearrangementNumber.RiemannBaire
+public import TopologyByExample.Theorems.RearrangementNumber.Selection
+public import TopologyByExample.Theorems.RearrangementNumber.Series
+public import TopologyByExample.Theorems.RearrangementNumber.SlalomBound
+public import TopologyByExample.Theorems.RearrangementNumber.SlalomCoding
+public import TopologyByExample.Theorems.RearrangementNumber.Slaloms
+public import TopologyByExample.Theorems.RearrangementNumber.Walsh
 public import TopologyByExample.Theorems.ReciprocalMetricExamples
 public import TopologyByExample.Theorems.ReciprocalSubsets
 public import TopologyByExample.Theorems.RectangleChains
@@ -1722,9 +1828,11 @@ public import TopologyByExample.Theorems.RetractMetacompactness
 public import TopologyByExample.Theorems.RightOrderLeftRay
 public import TopologyByExample.Theorems.RightOrderOmegaOneTail
 public import TopologyByExample.Theorems.RightOrderOmegaOneTailBounded
+public import TopologyByExample.Theorems.RightOrderOmegaOneTailClosures
 public import TopologyByExample.Theorems.RightOrderSourceRepresentatives
 public import TopologyByExample.Theorems.RightOrderTopologies
 public import TopologyByExample.Theorems.RightRayArcs
+public import TopologyByExample.Theorems.SampleTrivialResolutions
 public import TopologyByExample.Theorems.Sapirovskii.Basic
 public import TopologyByExample.Theorems.Sapirovskii.Converse
 public import TopologyByExample.Theorems.Sapirovskii.Dyadic
@@ -1812,11 +1920,15 @@ public import TopologyByExample.Theorems.SineResolutionSelectedSets
 public import TopologyByExample.Theorems.SinglePointBoundaries
 public import TopologyByExample.Theorems.SinglePointUnique
 public import TopologyByExample.Theorems.SingularHomologyMayerVietoris
+public import TopologyByExample.Theorems.SizeThreeGapResolutions
+public import TopologyByExample.Theorems.SizeTwoGapResolutions
 public import TopologyByExample.Theorems.SlitCompletion
 public import TopologyByExample.Theorems.SlitCompletionContinuity
 public import TopologyByExample.Theorems.SmallCardinalities
 public import TopologyByExample.Theorems.SmallClasses
 public import TopologyByExample.Theorems.SmallCountablyCompact
+public import TopologyByExample.Theorems.SmallDiagonal
+public import TopologyByExample.Theorems.SmallDiagonalReflection
 public import TopologyByExample.Theorems.SmallFiberEmbeddings
 public import TopologyByExample.Theorems.SmallSelection
 public import TopologyByExample.Theorems.SoberAndWellFiltered
@@ -1880,10 +1992,14 @@ public import TopologyByExample.Theorems.SuslinCarrier
 public import TopologyByExample.Theorems.SuslinTreeCompletion
 public import TopologyByExample.Theorems.SuslinTreeOrder
 public import TopologyByExample.Theorems.SwingleComposants
+public import TopologyByExample.Theorems.SwingleMillerMainClosures
 public import TopologyByExample.Theorems.T0BiconnectedNoDispersionObstructions
+public import TopologyByExample.Theorems.T1BiconnectedBingMainClosures
 public import TopologyByExample.Theorems.T1BiconnectedTPD
 public import TopologyByExample.Theorems.TaggedCantor
 public import TopologyByExample.Theorems.TailActions
+public import TopologyByExample.Theorems.TailCleanup2MainClosures
+public import TopologyByExample.Theorems.TailCleanupMainClosures
 public import TopologyByExample.Theorems.TailCompactness
 public import TopologyByExample.Theorems.TailHomeoFixed
 public import TopologyByExample.Theorems.TangentDiscArcs
@@ -1951,6 +2067,7 @@ public import TopologyByExample.Theorems.WellFilteredKC
 public import TopologyByExample.Theorems.WellFoundedCoherentChoice
 public import TopologyByExample.Theorems.WellOrder
 public import TopologyByExample.Theorems.WithTopology
+public import TopologyByExample.Theorems.YokoyamaDeGrootDual
 public import TopologyByExample.Theorems.ZeroSetCompactness
 public import TopologyByExample.Theorems.ZeroSetExtension
 public import TopologyByExample.Theorems.ZeroSets
@@ -2040,6 +2157,13 @@ set_option maxHeartbeats 0 in
 @[nolint unusedArguments]
 private abbrev «conditional_rule.admits-topological-group-structure-fixed-point-property-implies-subsingleton» :=
   fun (X : Type _) [TopologicalSpace X] [TopologyByExample.AdmitsTopologicalGroupStructure X] [TopologyByExample.FixedPointProperty X] ↦ (TopologyByExample.PolishSpaces.admitsTopologicalGroupStructure_fixedPointProperty_subsingleton : Subsingleton X)
+
+-- Retain uniform template binders, including unused topology instances for cardinality rules.
+set_option maxHeartbeats 0 in
+-- The generated table or proof scales with the selected finite theory and witness inventory.
+@[nolint unusedArguments]
+private abbrev «conditional_rule.admits-topological-group-structure-implies-abelian-fundamental-group» :=
+  fun (X : Type _) [TopologicalSpace X] [TopologyByExample.AdmitsTopologicalGroupStructure X] ↦ (TopologyByExample.admitsTopologicalGroupStructure_abelianFundamentalGroup : TopologyByExample.AbelianFundamentalGroupSpace X)
 
 -- Retain uniform template binders, including unused topology instances for cardinality rules.
 set_option maxHeartbeats 0 in
@@ -2194,6 +2318,20 @@ set_option maxHeartbeats 0 in
 @[nolint unusedArguments]
 private abbrev «conditional_rule.homogeneous-implies-finitely-many-orbits» :=
   fun (X : Type _) [TopologicalSpace X] [TopologyByExample.HomogeneousSpace X] ↦ (TopologyByExample.HomeoGroups.homogeneous_finitelyManyOrbits : TopologyByExample.FinitelyManyOrbitsSpace X)
+
+-- Retain uniform template binders, including unused topology instances for cardinality rules.
+set_option maxHeartbeats 0 in
+-- The generated table or proof scales with the selected finite theory and witness inventory.
+@[nolint unusedArguments]
+private abbrev «conditional_rule.linearly-orderable-implies-abelian-fundamental-group» :=
+  fun (X : Type _) [TopologicalSpace X] (h1 : ∃ o : LinearOrder X, @OrderTopology X _ o.toPreorder) ↦ (TopologyByExample.linearlyOrderable_abelianFundamentalGroup h1 : TopologyByExample.AbelianFundamentalGroupSpace X)
+
+-- Retain uniform template binders, including unused topology instances for cardinality rules.
+set_option maxHeartbeats 0 in
+-- The generated table or proof scales with the selected finite theory and witness inventory.
+@[nolint unusedArguments]
+private abbrev «conditional_rule.linearly-orderable-implies-torsion-free-fundamental-group» :=
+  fun (X : Type _) [TopologicalSpace X] (h1 : ∃ o : LinearOrder X, @OrderTopology X _ o.toPreorder) ↦ (TopologyByExample.linearlyOrderable_torsionFreeFundamentalGroup h1 : TopologyByExample.TorsionFreeFundamentalGroupSpace X)
 
 -- Retain uniform template binders, including unused topology instances for cardinality rules.
 set_option maxHeartbeats 0 in
@@ -2619,107 +2757,107 @@ private theorem propLogic4 (P1 P2 P3 : Prop) : (¬(P1)) → (((P2) ↔ (P1) ∧ 
   tauto
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
-private theorem propLogic5 (P1 P2 : Prop) : (P1) → ((P1) → (P2)) → (P2) := by
+private theorem propLogic5 (P1 P2 P3 : Prop) : (P1) → (P3) → (((P2) ↔ (P1) ∧ (P3))) → (P2) := by
   classical
   tauto
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
-private theorem propLogic6 (P1 P2 P3 : Prop) : (P3) → (P2) → ((P3) → (P2) → (P1)) → (P1) := by
+private theorem propLogic6 (P1 P2 P3 : Prop) : (¬(P3)) → (((P2) ↔ (P1) ∧ (P3))) → (¬(P2)) := by
   classical
   tauto
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
-private theorem propLogic7 (P1 P2 P3 : Prop) : (P1) → (P3) → (((P2) ↔ (P1) ∧ (P3))) → (P2) := by
+private theorem propLogic7 (P1 P2 : Prop) : (P1) → ((P1) → (P2)) → (P2) := by
   classical
   tauto
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
-private theorem propLogic8 (P1 P2 P3 : Prop) : (¬(P3)) → (((P2) ↔ (P1) ∧ (P3))) → (¬(P2)) := by
+private theorem propLogic8 (P1 P2 P3 : Prop) : (¬(P1)) → ((((P2) → (P1)) ∧ ((P2) → (P3)))) → (¬(P2)) := by
   classical
   tauto
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
-private theorem propLogic9 (P1 P2 P3 : Prop) : (¬(P1)) → ((((P2) → (P1)) ∧ ((P2) → (P3)))) → (¬(P2)) := by
+private theorem propLogic9 (P1 P2 P3 : Prop) : (¬(P3)) → ((((P2) → (P1)) ∧ ((P2) → (P3)))) → (¬(P2)) := by
   classical
   tauto
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
-private theorem propLogic10 (P1 P2 P3 : Prop) : (¬(P3)) → ((((P2) → (P1)) ∧ ((P2) → (P3)))) → (¬(P2)) := by
+private theorem propLogic10 (P1 P2 P3 : Prop) : (P1) → (¬(P3)) → ((P1) → (P2) → (P3)) → (¬(P2)) := by
   classical
   tauto
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
-private theorem propLogic11 (P1 P2 P3 : Prop) : (P1) → (¬(P3)) → ((P1) → (P2) → (P3)) → (¬(P2)) := by
+private theorem propLogic11 (P1 P2 : Prop) : (¬(P1)) → ((((P2) → (P1)))) → (¬(P2)) := by
   classical
   tauto
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
-private theorem propLogic12 (P1 P2 : Prop) : (¬(P1)) → ((((P2) → (P1)))) → (¬(P2)) := by
+private theorem propLogic12 (P1 P2 P3 : Prop) : (P1) → (P3) → ((P1) → (P3) → (P2)) → (P2) := by
   classical
   tauto
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
-private theorem propLogic13 (P1 P2 P3 : Prop) : (P1) → (P3) → ((P1) → (P3) → (P2)) → (P2) := by
+private theorem propLogic13 (P1 P2 P3 P4 : Prop) : (P2) → (P1) → (P3) → ((P2) → (P1) → (P3) → (P4)) → (P4) := by
   classical
   tauto
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
-private theorem propLogic14 (P1 P2 P3 P4 : Prop) : (P2) → (P1) → (P3) → ((P2) → (P1) → (P3) → (P4)) → (P4) := by
+private theorem propLogic14 (P1 P2 P3 : Prop) : (P3) → (P1) → ((P3) → (P1) → (P2)) → (P2) := by
   classical
   tauto
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
-private theorem propLogic15 (P1 P2 P3 : Prop) : (P3) → (P1) → ((P3) → (P1) → (P2)) → (P2) := by
+private theorem propLogic15 (P1 P2 P3 : Prop) : (P2) → (P1) → ((P2) → (P1) → (P3)) → (P3) := by
   classical
   tauto
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
-private theorem propLogic16 (P1 P2 P3 : Prop) : (P2) → (P1) → ((P2) → (P1) → (P3)) → (P3) := by
+private theorem propLogic16 (P1 P2 P3 P4 P5 : Prop) : (P1) → (P3) → (P4) → ((((P1) → (P3) → (P4) → (P2)) ∧ ((P1) → (P3) → (P5) → (P2)))) → (P2) := by
   classical
   tauto
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
-private theorem propLogic17 (P1 P2 P3 P4 P5 : Prop) : (P1) → (P3) → (P4) → ((((P1) → (P3) → (P4) → (P2)) ∧ ((P1) → (P3) → (P5) → (P2)))) → (P2) := by
+private theorem propLogic17 (P1 P2 : Prop) : (P1) → ((P2) → (¬(P1))) → (¬(P2)) := by
   classical
   tauto
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
-private theorem propLogic18 (P1 P2 : Prop) : (P1) → ((P2) → (¬(P1))) → (¬(P2)) := by
+private theorem propLogic18 (P1 P2 P3 P4 P5 : Prop) : (P2) → (P3) → ((((P2) → (P3) → (P4)) ∧ ((P2) → (P4) → (P3)) ∧ ((P1) → (P5) → (P4)) ∧ ((P1) → (P4) → (P5)))) → (P4) := by
   classical
   tauto
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
-private theorem propLogic19 (P1 P2 P3 P4 P5 : Prop) : (P2) → (P3) → ((((P2) → (P3) → (P4)) ∧ ((P2) → (P4) → (P3)) ∧ ((P1) → (P5) → (P4)) ∧ ((P1) → (P4) → (P5)))) → (P4) := by
+private theorem propLogic19 (P1 P2 P3 : Prop) : (P2) → (¬(P3)) → ((P1) → (P2) → (P3)) → (¬(P1)) := by
   classical
   tauto
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
-private theorem propLogic20 (P1 P2 P3 : Prop) : (P2) → (¬(P3)) → ((P1) → (P2) → (P3)) → (¬(P1)) := by
+private theorem propLogic20 (P1 P2 : Prop) : (¬(P1)) → (((P2) ↔ (P1) ∧ (P1))) → (¬(P2)) := by
   classical
   tauto
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
-private theorem propLogic21 (P1 P2 : Prop) : (¬(P1)) → (((P2) ↔ (P1) ∧ (P1))) → (¬(P2)) := by
+private theorem propLogic21 (P1 P2 : Prop) : (P1) → (P1) → (((P2) ↔ (P1) ∧ (P1))) → (P2) := by
   classical
   tauto
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
-private theorem propLogic22 (P1 P2 : Prop) : (P1) → (P1) → (((P2) ↔ (P1) ∧ (P1))) → (P2) := by
+private theorem propLogic22 (P1 P2 : Prop) : (¬(P1)) → ((((P2) → (P1)) ∧ ((P2) → (P1)))) → (¬(P2)) := by
   classical
   tauto
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
-private theorem propLogic23 (P1 P2 : Prop) : (¬(P1)) → ((((P2) → (P1)) ∧ ((P2) → (P1)))) → (¬(P2)) := by
+private theorem propLogic23 (P1 P2 : Prop) : (P1) → (P1) → ((P1) → (P1) → (P2)) → (P2) := by
   classical
   tauto
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
-private theorem propLogic24 (P1 P2 : Prop) : (P1) → (P1) → ((P1) → (P1) → (P2)) → (P2) := by
+private theorem propLogic24 (P1 P2 P3 : Prop) : (P1) → (P1) → (P3) → ((((P1) → (P1) → (P3) → (P2)) ∧ ((P1) → (P1) → (P3) → (P2)))) → (P2) := by
   classical
   tauto
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
-private theorem propLogic25 (P1 P2 P3 : Prop) : (P1) → (P1) → (P3) → ((((P1) → (P1) → (P3) → (P2)) ∧ ((P1) → (P1) → (P3) → (P2)))) → (P2) := by
+private theorem propLogic25 (P1 P2 P3 : Prop) : (P3) → (P2) → ((P3) → (P2) → (P1)) → (P1) := by
   classical
   tauto
 set_option maxHeartbeats 0 in
@@ -2870,13 +3008,13 @@ theorem fact17 : ¬(TopologyByExample.HomogeneousSpace TopologyByExample.FigureE
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
 theorem fact18 : ¬(TopologyByExample.AdmitsTopologicalGroupStructure TopologyByExample.FigureEight) := by
-  have h14 : (TopologyByExample.AdmitsTopologicalGroupStructure TopologyByExample.FigureEight) → (TopologyByExample.AdmitsHSpaceStructure TopologyByExample.FigureEight) := by
+  have h14 : (TopologyByExample.AdmitsTopologicalGroupStructure TopologyByExample.FigureEight) → (TopologyByExample.AbelianFundamentalGroupSpace TopologyByExample.FigureEight) := by
     clear * -
     let X : Type _ := TopologyByExample.FigureEight
     intro h1
     let : TopologyByExample.AdmitsTopologicalGroupStructure TopologyByExample.FigureEight := h1
-    exact («conditional_rule.admits-group-implies-h-space» (X := X) : TopologyByExample.AdmitsHSpaceStructure TopologyByExample.FigureEight)
-  have h13 : ¬(TopologyByExample.AdmitsTopologicalGroupStructure TopologyByExample.FigureEight) := propLogic0 (TopologyByExample.AdmitsTopologicalGroupStructure TopologyByExample.FigureEight) (TopologyByExample.AdmitsHSpaceStructure TopologyByExample.FigureEight) fact8 h14
+    exact («conditional_rule.admits-topological-group-structure-implies-abelian-fundamental-group» (X := X) : TopologyByExample.AbelianFundamentalGroupSpace TopologyByExample.FigureEight)
+  have h13 : ¬(TopologyByExample.AdmitsTopologicalGroupStructure TopologyByExample.FigureEight) := propLogic1 (TopologyByExample.AbelianFundamentalGroupSpace TopologyByExample.FigureEight) (TopologyByExample.AdmitsTopologicalGroupStructure TopologyByExample.FigureEight) fact2 h14
   exact h13
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
@@ -2941,343 +3079,324 @@ theorem fact28 : ¬(SimplyConnectedSpace (Circle × TopologyByExample.RealProjec
   exact h19
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
-theorem fact29 : TopologyByExample.ArcConnectedSpace Circle := TopologyByExample.arcConnectedSpace_circle
+theorem fact29 : TopologyByExample.AdmitsTopologicalGroupStructure Circle := TopologyByExample.PolishSpaces.circle_admitsTopologicalGroupStructure
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
-theorem fact30 : TopologyByExample.PathPreconnectedSpace Circle := by
-  have h26 : (TopologyByExample.ArcConnectedSpace Circle) → (TopologyByExample.PathPreconnectedSpace Circle) := by
+theorem fact30 : TopologyByExample.AbelianFundamentalGroupSpace Circle := by
+  have h25 : (TopologyByExample.AdmitsTopologicalGroupStructure Circle) → (TopologyByExample.AbelianFundamentalGroupSpace Circle) := by
     clear * -
     let X : Type _ := Circle
     intro h1
-    let : TopologyByExample.ArcConnectedSpace Circle := h1
-    exact («conditional_rule.arc-connected-implies-path-connected» (X := X) : TopologyByExample.PathPreconnectedSpace Circle)
-  have h25 : TopologyByExample.PathPreconnectedSpace Circle := propLogic5 (TopologyByExample.ArcConnectedSpace Circle) (TopologyByExample.PathPreconnectedSpace Circle) fact29 h26
-  exact h25
+    let : TopologyByExample.AdmitsTopologicalGroupStructure Circle := h1
+    exact («conditional_rule.admits-topological-group-structure-implies-abelian-fundamental-group» (X := X) : TopologyByExample.AbelianFundamentalGroupSpace Circle)
+  have h24 : TopologyByExample.AbelianFundamentalGroupSpace Circle := propLogic3 (TopologyByExample.AbelianFundamentalGroupSpace Circle) (TopologyByExample.AdmitsTopologicalGroupStructure Circle) fact29 h25
+  exact h24
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
-theorem fact31 : TopologyByExample.AdmitsTopologicalGroupStructure Circle := TopologyByExample.PolishSpaces.circle_admitsTopologicalGroupStructure
+theorem fact31 : TopologyByExample.AdmitsTopologicalGroupStructure TopologyByExample.RealProjectiveThreeSpace := TopologyByExample.CWManifolds.realProjectiveThreeSpace_admitsTopologicalGroupStructure
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
-theorem fact32 : TopologyByExample.AdmitsHSpaceStructure Circle := by
-  have h28 : (TopologyByExample.AdmitsTopologicalGroupStructure Circle) → (TopologyByExample.AdmitsHSpaceStructure Circle) := by
+theorem fact32 : TopologyByExample.AbelianFundamentalGroupSpace TopologyByExample.RealProjectiveThreeSpace := by
+  have h27 : (TopologyByExample.AdmitsTopologicalGroupStructure TopologyByExample.RealProjectiveThreeSpace) → (TopologyByExample.AbelianFundamentalGroupSpace TopologyByExample.RealProjectiveThreeSpace) := by
+    clear * -
+    let X : Type _ := TopologyByExample.RealProjectiveThreeSpace
+    intro h1
+    let : TopologyByExample.AdmitsTopologicalGroupStructure TopologyByExample.RealProjectiveThreeSpace := h1
+    exact («conditional_rule.admits-topological-group-structure-implies-abelian-fundamental-group» (X := X) : TopologyByExample.AbelianFundamentalGroupSpace TopologyByExample.RealProjectiveThreeSpace)
+  have h26 : TopologyByExample.AbelianFundamentalGroupSpace TopologyByExample.RealProjectiveThreeSpace := propLogic3 (TopologyByExample.AbelianFundamentalGroupSpace TopologyByExample.RealProjectiveThreeSpace) (TopologyByExample.AdmitsTopologicalGroupStructure TopologyByExample.RealProjectiveThreeSpace) fact31 h27
+  exact h26
+set_option maxHeartbeats 0 in
+-- The generated table or proof scales with the selected finite theory and witness inventory.
+theorem condition33 : Nonempty Circle := by
+  have h28 : Nonempty Circle := TopologyByExample.Circle.nonempty
+  exact h28
+set_option maxHeartbeats 0 in
+-- The generated table or proof scales with the selected finite theory and witness inventory.
+theorem condition34 : Nonempty TopologyByExample.RealProjectiveThreeSpace := by
+  have h30 : Nonempty TopologyByExample.RealProjectiveThreeSpace := inferInstance
+  exact h30
+set_option maxHeartbeats 0 in
+-- The generated table or proof scales with the selected finite theory and witness inventory.
+theorem fact35 : TopologyByExample.AbelianFundamentalGroupSpace (Circle × TopologyByExample.RealProjectiveThreeSpace) := by
+  have h29 : Nonempty Circle := condition33
+  have h31 : Nonempty TopologyByExample.RealProjectiveThreeSpace := condition34
+  have h32 : ((TopologyByExample.AbelianFundamentalGroupSpace (Circle × TopologyByExample.RealProjectiveThreeSpace)) ↔ (TopologyByExample.AbelianFundamentalGroupSpace Circle) ∧ (TopologyByExample.AbelianFundamentalGroupSpace TopologyByExample.RealProjectiveThreeSpace)) := by
+    clear * - h29 h31
+    let X : Type _ := Circle
+    let Y : Type _ := TopologyByExample.RealProjectiveThreeSpace
+    let : Nonempty Circle := h29
+    let : Nonempty TopologyByExample.RealProjectiveThreeSpace := h31
+    exact («conditional_rule.product-abelian-fundamental-group» (X := X) (Y := Y) : (TopologyByExample.AbelianFundamentalGroupSpace (Circle × TopologyByExample.RealProjectiveThreeSpace)) ↔ (TopologyByExample.AbelianFundamentalGroupSpace Circle) ∧ (TopologyByExample.AbelianFundamentalGroupSpace TopologyByExample.RealProjectiveThreeSpace))
+  have h23 : TopologyByExample.AbelianFundamentalGroupSpace (Circle × TopologyByExample.RealProjectiveThreeSpace) := propLogic5 (TopologyByExample.AbelianFundamentalGroupSpace Circle) (TopologyByExample.AbelianFundamentalGroupSpace (Circle × TopologyByExample.RealProjectiveThreeSpace)) (TopologyByExample.AbelianFundamentalGroupSpace TopologyByExample.RealProjectiveThreeSpace) fact30 fact32 h32
+  exact h23
+set_option maxHeartbeats 0 in
+-- The generated table or proof scales with the selected finite theory and witness inventory.
+theorem fact36 : ¬(TopologyByExample.FiniteFundamentalGroupSpace (Circle × TopologyByExample.RealProjectiveThreeSpace)) := by
+  have h34 : Nonempty Circle := condition33
+  have h35 : Nonempty TopologyByExample.RealProjectiveThreeSpace := condition34
+  have h36 : ((TopologyByExample.FiniteFundamentalGroupSpace (Circle × TopologyByExample.RealProjectiveThreeSpace)) ↔ (TopologyByExample.FiniteFundamentalGroupSpace Circle) ∧ (TopologyByExample.FiniteFundamentalGroupSpace TopologyByExample.RealProjectiveThreeSpace)) := by
+    clear * - h34 h35
+    let X : Type _ := Circle
+    let Y : Type _ := TopologyByExample.RealProjectiveThreeSpace
+    let : Nonempty Circle := h34
+    let : Nonempty TopologyByExample.RealProjectiveThreeSpace := h35
+    exact («conditional_rule.product-finite-fundamental-group» (X := X) (Y := Y) : (TopologyByExample.FiniteFundamentalGroupSpace (Circle × TopologyByExample.RealProjectiveThreeSpace)) ↔ (TopologyByExample.FiniteFundamentalGroupSpace Circle) ∧ (TopologyByExample.FiniteFundamentalGroupSpace TopologyByExample.RealProjectiveThreeSpace))
+  have h33 : ¬(TopologyByExample.FiniteFundamentalGroupSpace (Circle × TopologyByExample.RealProjectiveThreeSpace)) := propLogic4 (TopologyByExample.FiniteFundamentalGroupSpace Circle) (TopologyByExample.FiniteFundamentalGroupSpace (Circle × TopologyByExample.RealProjectiveThreeSpace)) (TopologyByExample.FiniteFundamentalGroupSpace TopologyByExample.RealProjectiveThreeSpace) fact26 h36
+  exact h33
+set_option maxHeartbeats 0 in
+-- The generated table or proof scales with the selected finite theory and witness inventory.
+theorem fact37 : ¬(TopologyByExample.TorsionFreeFundamentalGroupSpace TopologyByExample.RealProjectiveThreeSpace) := TopologyByExample.CWManifolds.realProjectiveThreeSpace_not_torsionFreeFundamentalGroup
+set_option maxHeartbeats 0 in
+-- The generated table or proof scales with the selected finite theory and witness inventory.
+theorem fact38 : ¬(TopologyByExample.TorsionFreeFundamentalGroupSpace (Circle × TopologyByExample.RealProjectiveThreeSpace)) := by
+  have h38 : Nonempty Circle := condition33
+  have h39 : Nonempty TopologyByExample.RealProjectiveThreeSpace := condition34
+  have h40 : ((TopologyByExample.TorsionFreeFundamentalGroupSpace (Circle × TopologyByExample.RealProjectiveThreeSpace)) ↔ (TopologyByExample.TorsionFreeFundamentalGroupSpace Circle) ∧ (TopologyByExample.TorsionFreeFundamentalGroupSpace TopologyByExample.RealProjectiveThreeSpace)) := by
+    clear * - h38 h39
+    let X : Type _ := Circle
+    let Y : Type _ := TopologyByExample.RealProjectiveThreeSpace
+    let : Nonempty Circle := h38
+    let : Nonempty TopologyByExample.RealProjectiveThreeSpace := h39
+    exact («conditional_rule.product-torsion-free-fundamental-group» (X := X) (Y := Y) : (TopologyByExample.TorsionFreeFundamentalGroupSpace (Circle × TopologyByExample.RealProjectiveThreeSpace)) ↔ (TopologyByExample.TorsionFreeFundamentalGroupSpace Circle) ∧ (TopologyByExample.TorsionFreeFundamentalGroupSpace TopologyByExample.RealProjectiveThreeSpace))
+  have h37 : ¬(TopologyByExample.TorsionFreeFundamentalGroupSpace (Circle × TopologyByExample.RealProjectiveThreeSpace)) := propLogic6 (TopologyByExample.TorsionFreeFundamentalGroupSpace Circle) (TopologyByExample.TorsionFreeFundamentalGroupSpace (Circle × TopologyByExample.RealProjectiveThreeSpace)) (TopologyByExample.TorsionFreeFundamentalGroupSpace TopologyByExample.RealProjectiveThreeSpace) fact37 h40
+  exact h37
+set_option maxHeartbeats 0 in
+-- The generated table or proof scales with the selected finite theory and witness inventory.
+theorem fact39 : ¬(TopologyByExample.AsphericalSpace TopologyByExample.RealProjectiveThreeSpace) := TopologyByExample.CWManifolds.realProjectiveThreeSpace_not_aspherical
+set_option maxHeartbeats 0 in
+-- The generated table or proof scales with the selected finite theory and witness inventory.
+theorem fact40 : ¬(TopologyByExample.AsphericalSpace (Circle × TopologyByExample.RealProjectiveThreeSpace)) := by
+  have h42 : Nonempty Circle := condition33
+  have h43 : Nonempty TopologyByExample.RealProjectiveThreeSpace := condition34
+  have h44 : ((TopologyByExample.AsphericalSpace (Circle × TopologyByExample.RealProjectiveThreeSpace)) ↔ (TopologyByExample.AsphericalSpace Circle) ∧ (TopologyByExample.AsphericalSpace TopologyByExample.RealProjectiveThreeSpace)) := by
+    clear * - h42 h43
+    let X : Type _ := Circle
+    let Y : Type _ := TopologyByExample.RealProjectiveThreeSpace
+    let : Nonempty Circle := h42
+    let : Nonempty TopologyByExample.RealProjectiveThreeSpace := h43
+    exact («conditional_rule.product-aspherical» (X := X) (Y := Y) : (TopologyByExample.AsphericalSpace (Circle × TopologyByExample.RealProjectiveThreeSpace)) ↔ (TopologyByExample.AsphericalSpace Circle) ∧ (TopologyByExample.AsphericalSpace TopologyByExample.RealProjectiveThreeSpace))
+  have h41 : ¬(TopologyByExample.AsphericalSpace (Circle × TopologyByExample.RealProjectiveThreeSpace)) := propLogic6 (TopologyByExample.AsphericalSpace Circle) (TopologyByExample.AsphericalSpace (Circle × TopologyByExample.RealProjectiveThreeSpace)) (TopologyByExample.AsphericalSpace TopologyByExample.RealProjectiveThreeSpace) fact39 h44
+  exact h41
+set_option maxHeartbeats 0 in
+-- The generated table or proof scales with the selected finite theory and witness inventory.
+theorem fact41 : TopologyByExample.AdmitsHSpaceStructure Circle := by
+  have h47 : (TopologyByExample.AdmitsTopologicalGroupStructure Circle) → (TopologyByExample.AdmitsHSpaceStructure Circle) := by
     clear * -
     let X : Type _ := Circle
     intro h1
     let : TopologyByExample.AdmitsTopologicalGroupStructure Circle := h1
     exact («conditional_rule.admits-group-implies-h-space» (X := X) : TopologyByExample.AdmitsHSpaceStructure Circle)
-  have h27 : TopologyByExample.AdmitsHSpaceStructure Circle := propLogic5 (TopologyByExample.AdmitsTopologicalGroupStructure Circle) (TopologyByExample.AdmitsHSpaceStructure Circle) fact31 h28
-  exact h27
+  have h46 : TopologyByExample.AdmitsHSpaceStructure Circle := propLogic7 (TopologyByExample.AdmitsTopologicalGroupStructure Circle) (TopologyByExample.AdmitsHSpaceStructure Circle) fact29 h47
+  exact h46
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
-theorem fact33 : TopologyByExample.AbelianFundamentalGroupSpace Circle := by
-  have h29 : (TopologyByExample.PathPreconnectedSpace Circle) → (TopologyByExample.AdmitsHSpaceStructure Circle) → (TopologyByExample.AbelianFundamentalGroupSpace Circle) := by
-    clear * -
-    let X : Type _ := Circle
-    intro h1 h2
-    let : TopologyByExample.PathPreconnectedSpace Circle := h1
-    let : TopologyByExample.AdmitsHSpaceStructure Circle := h2
-    exact («conditional_rule.path-connected-h-space-implies-abelian-fundamental-group» (X := X) : TopologyByExample.AbelianFundamentalGroupSpace Circle)
-  have h24 : TopologyByExample.AbelianFundamentalGroupSpace Circle := propLogic6 (TopologyByExample.AbelianFundamentalGroupSpace Circle) (TopologyByExample.AdmitsHSpaceStructure Circle) (TopologyByExample.PathPreconnectedSpace Circle) fact30 fact32 h29
-  exact h24
-set_option maxHeartbeats 0 in
--- The generated table or proof scales with the selected finite theory and witness inventory.
-theorem fact34 : TopologyByExample.PathPreconnectedSpace TopologyByExample.RealProjectiveThreeSpace := TopologyByExample.pathPreconnectedSpace_iff_isEmpty_or_pathConnectedSpace.mpr (Or.inr TopologyByExample.CWManifolds.realProjectiveThreeSpace_pathConnectedSpace)
-set_option maxHeartbeats 0 in
--- The generated table or proof scales with the selected finite theory and witness inventory.
-theorem fact35 : TopologyByExample.AdmitsTopologicalGroupStructure TopologyByExample.RealProjectiveThreeSpace := TopologyByExample.CWManifolds.realProjectiveThreeSpace_admitsTopologicalGroupStructure
-set_option maxHeartbeats 0 in
--- The generated table or proof scales with the selected finite theory and witness inventory.
-theorem fact36 : TopologyByExample.AdmitsHSpaceStructure TopologyByExample.RealProjectiveThreeSpace := by
-  have h32 : (TopologyByExample.AdmitsTopologicalGroupStructure TopologyByExample.RealProjectiveThreeSpace) → (TopologyByExample.AdmitsHSpaceStructure TopologyByExample.RealProjectiveThreeSpace) := by
+theorem fact42 : TopologyByExample.AdmitsHSpaceStructure TopologyByExample.RealProjectiveThreeSpace := by
+  have h49 : (TopologyByExample.AdmitsTopologicalGroupStructure TopologyByExample.RealProjectiveThreeSpace) → (TopologyByExample.AdmitsHSpaceStructure TopologyByExample.RealProjectiveThreeSpace) := by
     clear * -
     let X : Type _ := TopologyByExample.RealProjectiveThreeSpace
     intro h1
     let : TopologyByExample.AdmitsTopologicalGroupStructure TopologyByExample.RealProjectiveThreeSpace := h1
     exact («conditional_rule.admits-group-implies-h-space» (X := X) : TopologyByExample.AdmitsHSpaceStructure TopologyByExample.RealProjectiveThreeSpace)
-  have h31 : TopologyByExample.AdmitsHSpaceStructure TopologyByExample.RealProjectiveThreeSpace := propLogic5 (TopologyByExample.AdmitsTopologicalGroupStructure TopologyByExample.RealProjectiveThreeSpace) (TopologyByExample.AdmitsHSpaceStructure TopologyByExample.RealProjectiveThreeSpace) fact35 h32
-  exact h31
+  have h48 : TopologyByExample.AdmitsHSpaceStructure TopologyByExample.RealProjectiveThreeSpace := propLogic7 (TopologyByExample.AdmitsTopologicalGroupStructure TopologyByExample.RealProjectiveThreeSpace) (TopologyByExample.AdmitsHSpaceStructure TopologyByExample.RealProjectiveThreeSpace) fact31 h49
+  exact h48
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
-theorem fact37 : TopologyByExample.AbelianFundamentalGroupSpace TopologyByExample.RealProjectiveThreeSpace := by
-  have h33 : (TopologyByExample.PathPreconnectedSpace TopologyByExample.RealProjectiveThreeSpace) → (TopologyByExample.AdmitsHSpaceStructure TopologyByExample.RealProjectiveThreeSpace) → (TopologyByExample.AbelianFundamentalGroupSpace TopologyByExample.RealProjectiveThreeSpace) := by
-    clear * -
-    let X : Type _ := TopologyByExample.RealProjectiveThreeSpace
-    intro h1 h2
-    let : TopologyByExample.PathPreconnectedSpace TopologyByExample.RealProjectiveThreeSpace := h1
-    let : TopologyByExample.AdmitsHSpaceStructure TopologyByExample.RealProjectiveThreeSpace := h2
-    exact («conditional_rule.path-connected-h-space-implies-abelian-fundamental-group» (X := X) : TopologyByExample.AbelianFundamentalGroupSpace TopologyByExample.RealProjectiveThreeSpace)
-  have h30 : TopologyByExample.AbelianFundamentalGroupSpace TopologyByExample.RealProjectiveThreeSpace := propLogic6 (TopologyByExample.AbelianFundamentalGroupSpace TopologyByExample.RealProjectiveThreeSpace) (TopologyByExample.AdmitsHSpaceStructure TopologyByExample.RealProjectiveThreeSpace) (TopologyByExample.PathPreconnectedSpace TopologyByExample.RealProjectiveThreeSpace) fact34 fact36 h33
-  exact h30
-set_option maxHeartbeats 0 in
--- The generated table or proof scales with the selected finite theory and witness inventory.
-theorem condition38 : Nonempty Circle := by
-  have h34 : Nonempty Circle := TopologyByExample.Circle.nonempty
-  exact h34
-set_option maxHeartbeats 0 in
--- The generated table or proof scales with the selected finite theory and witness inventory.
-theorem condition39 : Nonempty TopologyByExample.RealProjectiveThreeSpace := by
-  have h36 : Nonempty TopologyByExample.RealProjectiveThreeSpace := inferInstance
-  exact h36
-set_option maxHeartbeats 0 in
--- The generated table or proof scales with the selected finite theory and witness inventory.
-theorem fact40 : TopologyByExample.AbelianFundamentalGroupSpace (Circle × TopologyByExample.RealProjectiveThreeSpace) := by
-  have h35 : Nonempty Circle := condition38
-  have h37 : Nonempty TopologyByExample.RealProjectiveThreeSpace := condition39
-  have h38 : ((TopologyByExample.AbelianFundamentalGroupSpace (Circle × TopologyByExample.RealProjectiveThreeSpace)) ↔ (TopologyByExample.AbelianFundamentalGroupSpace Circle) ∧ (TopologyByExample.AbelianFundamentalGroupSpace TopologyByExample.RealProjectiveThreeSpace)) := by
-    clear * - h35 h37
-    let X : Type _ := Circle
-    let Y : Type _ := TopologyByExample.RealProjectiveThreeSpace
-    let : Nonempty Circle := h35
-    let : Nonempty TopologyByExample.RealProjectiveThreeSpace := h37
-    exact («conditional_rule.product-abelian-fundamental-group» (X := X) (Y := Y) : (TopologyByExample.AbelianFundamentalGroupSpace (Circle × TopologyByExample.RealProjectiveThreeSpace)) ↔ (TopologyByExample.AbelianFundamentalGroupSpace Circle) ∧ (TopologyByExample.AbelianFundamentalGroupSpace TopologyByExample.RealProjectiveThreeSpace))
-  have h23 : TopologyByExample.AbelianFundamentalGroupSpace (Circle × TopologyByExample.RealProjectiveThreeSpace) := propLogic7 (TopologyByExample.AbelianFundamentalGroupSpace Circle) (TopologyByExample.AbelianFundamentalGroupSpace (Circle × TopologyByExample.RealProjectiveThreeSpace)) (TopologyByExample.AbelianFundamentalGroupSpace TopologyByExample.RealProjectiveThreeSpace) fact33 fact37 h38
-  exact h23
-set_option maxHeartbeats 0 in
--- The generated table or proof scales with the selected finite theory and witness inventory.
-theorem fact41 : ¬(TopologyByExample.FiniteFundamentalGroupSpace (Circle × TopologyByExample.RealProjectiveThreeSpace)) := by
-  have h40 : Nonempty Circle := condition38
-  have h41 : Nonempty TopologyByExample.RealProjectiveThreeSpace := condition39
-  have h42 : ((TopologyByExample.FiniteFundamentalGroupSpace (Circle × TopologyByExample.RealProjectiveThreeSpace)) ↔ (TopologyByExample.FiniteFundamentalGroupSpace Circle) ∧ (TopologyByExample.FiniteFundamentalGroupSpace TopologyByExample.RealProjectiveThreeSpace)) := by
-    clear * - h40 h41
-    let X : Type _ := Circle
-    let Y : Type _ := TopologyByExample.RealProjectiveThreeSpace
-    let : Nonempty Circle := h40
-    let : Nonempty TopologyByExample.RealProjectiveThreeSpace := h41
-    exact («conditional_rule.product-finite-fundamental-group» (X := X) (Y := Y) : (TopologyByExample.FiniteFundamentalGroupSpace (Circle × TopologyByExample.RealProjectiveThreeSpace)) ↔ (TopologyByExample.FiniteFundamentalGroupSpace Circle) ∧ (TopologyByExample.FiniteFundamentalGroupSpace TopologyByExample.RealProjectiveThreeSpace))
-  have h39 : ¬(TopologyByExample.FiniteFundamentalGroupSpace (Circle × TopologyByExample.RealProjectiveThreeSpace)) := propLogic4 (TopologyByExample.FiniteFundamentalGroupSpace Circle) (TopologyByExample.FiniteFundamentalGroupSpace (Circle × TopologyByExample.RealProjectiveThreeSpace)) (TopologyByExample.FiniteFundamentalGroupSpace TopologyByExample.RealProjectiveThreeSpace) fact26 h42
-  exact h39
-set_option maxHeartbeats 0 in
--- The generated table or proof scales with the selected finite theory and witness inventory.
-theorem fact42 : ¬(TopologyByExample.TorsionFreeFundamentalGroupSpace TopologyByExample.RealProjectiveThreeSpace) := TopologyByExample.CWManifolds.realProjectiveThreeSpace_not_torsionFreeFundamentalGroup
-set_option maxHeartbeats 0 in
--- The generated table or proof scales with the selected finite theory and witness inventory.
-theorem fact43 : ¬(TopologyByExample.TorsionFreeFundamentalGroupSpace (Circle × TopologyByExample.RealProjectiveThreeSpace)) := by
-  have h44 : Nonempty Circle := condition38
-  have h45 : Nonempty TopologyByExample.RealProjectiveThreeSpace := condition39
-  have h46 : ((TopologyByExample.TorsionFreeFundamentalGroupSpace (Circle × TopologyByExample.RealProjectiveThreeSpace)) ↔ (TopologyByExample.TorsionFreeFundamentalGroupSpace Circle) ∧ (TopologyByExample.TorsionFreeFundamentalGroupSpace TopologyByExample.RealProjectiveThreeSpace)) := by
-    clear * - h44 h45
-    let X : Type _ := Circle
-    let Y : Type _ := TopologyByExample.RealProjectiveThreeSpace
-    let : Nonempty Circle := h44
-    let : Nonempty TopologyByExample.RealProjectiveThreeSpace := h45
-    exact («conditional_rule.product-torsion-free-fundamental-group» (X := X) (Y := Y) : (TopologyByExample.TorsionFreeFundamentalGroupSpace (Circle × TopologyByExample.RealProjectiveThreeSpace)) ↔ (TopologyByExample.TorsionFreeFundamentalGroupSpace Circle) ∧ (TopologyByExample.TorsionFreeFundamentalGroupSpace TopologyByExample.RealProjectiveThreeSpace))
-  have h43 : ¬(TopologyByExample.TorsionFreeFundamentalGroupSpace (Circle × TopologyByExample.RealProjectiveThreeSpace)) := propLogic8 (TopologyByExample.TorsionFreeFundamentalGroupSpace Circle) (TopologyByExample.TorsionFreeFundamentalGroupSpace (Circle × TopologyByExample.RealProjectiveThreeSpace)) (TopologyByExample.TorsionFreeFundamentalGroupSpace TopologyByExample.RealProjectiveThreeSpace) fact42 h46
-  exact h43
-set_option maxHeartbeats 0 in
--- The generated table or proof scales with the selected finite theory and witness inventory.
-theorem fact44 : ¬(TopologyByExample.AsphericalSpace TopologyByExample.RealProjectiveThreeSpace) := TopologyByExample.CWManifolds.realProjectiveThreeSpace_not_aspherical
-set_option maxHeartbeats 0 in
--- The generated table or proof scales with the selected finite theory and witness inventory.
-theorem fact45 : ¬(TopologyByExample.AsphericalSpace (Circle × TopologyByExample.RealProjectiveThreeSpace)) := by
-  have h48 : Nonempty Circle := condition38
-  have h49 : Nonempty TopologyByExample.RealProjectiveThreeSpace := condition39
-  have h50 : ((TopologyByExample.AsphericalSpace (Circle × TopologyByExample.RealProjectiveThreeSpace)) ↔ (TopologyByExample.AsphericalSpace Circle) ∧ (TopologyByExample.AsphericalSpace TopologyByExample.RealProjectiveThreeSpace)) := by
-    clear * - h48 h49
-    let X : Type _ := Circle
-    let Y : Type _ := TopologyByExample.RealProjectiveThreeSpace
-    let : Nonempty Circle := h48
-    let : Nonempty TopologyByExample.RealProjectiveThreeSpace := h49
-    exact («conditional_rule.product-aspherical» (X := X) (Y := Y) : (TopologyByExample.AsphericalSpace (Circle × TopologyByExample.RealProjectiveThreeSpace)) ↔ (TopologyByExample.AsphericalSpace Circle) ∧ (TopologyByExample.AsphericalSpace TopologyByExample.RealProjectiveThreeSpace))
-  have h47 : ¬(TopologyByExample.AsphericalSpace (Circle × TopologyByExample.RealProjectiveThreeSpace)) := propLogic8 (TopologyByExample.AsphericalSpace Circle) (TopologyByExample.AsphericalSpace (Circle × TopologyByExample.RealProjectiveThreeSpace)) (TopologyByExample.AsphericalSpace TopologyByExample.RealProjectiveThreeSpace) fact44 h50
-  exact h47
-set_option maxHeartbeats 0 in
--- The generated table or proof scales with the selected finite theory and witness inventory.
-theorem fact46 : TopologyByExample.AdmitsHSpaceStructure (Circle × TopologyByExample.RealProjectiveThreeSpace) := by
-  have h52 : ((TopologyByExample.AdmitsHSpaceStructure (Circle × TopologyByExample.RealProjectiveThreeSpace)) ↔ (TopologyByExample.AdmitsHSpaceStructure Circle) ∧ (TopologyByExample.AdmitsHSpaceStructure TopologyByExample.RealProjectiveThreeSpace)) := by
+theorem fact43 : TopologyByExample.AdmitsHSpaceStructure (Circle × TopologyByExample.RealProjectiveThreeSpace) := by
+  have h50 : ((TopologyByExample.AdmitsHSpaceStructure (Circle × TopologyByExample.RealProjectiveThreeSpace)) ↔ (TopologyByExample.AdmitsHSpaceStructure Circle) ∧ (TopologyByExample.AdmitsHSpaceStructure TopologyByExample.RealProjectiveThreeSpace)) := by
     clear * -
     let X : Type _ := Circle
     let Y : Type _ := TopologyByExample.RealProjectiveThreeSpace
     exact («conditional_rule.product-h-space» (X := X) (Y := Y) : (TopologyByExample.AdmitsHSpaceStructure (Circle × TopologyByExample.RealProjectiveThreeSpace)) ↔ (TopologyByExample.AdmitsHSpaceStructure Circle) ∧ (TopologyByExample.AdmitsHSpaceStructure TopologyByExample.RealProjectiveThreeSpace))
-  have h51 : TopologyByExample.AdmitsHSpaceStructure (Circle × TopologyByExample.RealProjectiveThreeSpace) := propLogic7 (TopologyByExample.AdmitsHSpaceStructure Circle) (TopologyByExample.AdmitsHSpaceStructure (Circle × TopologyByExample.RealProjectiveThreeSpace)) (TopologyByExample.AdmitsHSpaceStructure TopologyByExample.RealProjectiveThreeSpace) fact32 fact36 h52
-  exact h51
+  have h45 : TopologyByExample.AdmitsHSpaceStructure (Circle × TopologyByExample.RealProjectiveThreeSpace) := propLogic5 (TopologyByExample.AdmitsHSpaceStructure Circle) (TopologyByExample.AdmitsHSpaceStructure (Circle × TopologyByExample.RealProjectiveThreeSpace)) (TopologyByExample.AdmitsHSpaceStructure TopologyByExample.RealProjectiveThreeSpace) fact41 fact42 h50
+  exact h45
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
-theorem fact47 : ¬(TopologyByExample.AcyclicSpace (Circle × TopologyByExample.RealProjectiveThreeSpace)) := by
-  have h54 : (TopologyByExample.AcyclicSpace (Circle × TopologyByExample.RealProjectiveThreeSpace)) → (TopologyByExample.RationallyAcyclicSpace (Circle × TopologyByExample.RealProjectiveThreeSpace)) := by
+theorem fact44 : ¬(TopologyByExample.AcyclicSpace (Circle × TopologyByExample.RealProjectiveThreeSpace)) := by
+  have h52 : (TopologyByExample.AcyclicSpace (Circle × TopologyByExample.RealProjectiveThreeSpace)) → (TopologyByExample.RationallyAcyclicSpace (Circle × TopologyByExample.RealProjectiveThreeSpace)) := by
     clear * -
     let X : Type _ := Circle × TopologyByExample.RealProjectiveThreeSpace
     intro h1
     let : TopologyByExample.AcyclicSpace (Circle × TopologyByExample.RealProjectiveThreeSpace) := h1
     exact («conditional_rule.acyclic-implies-rationally-acyclic» (X := X) : TopologyByExample.RationallyAcyclicSpace (Circle × TopologyByExample.RealProjectiveThreeSpace))
-  have h53 : ¬(TopologyByExample.AcyclicSpace (Circle × TopologyByExample.RealProjectiveThreeSpace)) := propLogic0 (TopologyByExample.AcyclicSpace (Circle × TopologyByExample.RealProjectiveThreeSpace)) (TopologyByExample.RationallyAcyclicSpace (Circle × TopologyByExample.RealProjectiveThreeSpace)) fact24 h54
+  have h51 : ¬(TopologyByExample.AcyclicSpace (Circle × TopologyByExample.RealProjectiveThreeSpace)) := propLogic0 (TopologyByExample.AcyclicSpace (Circle × TopologyByExample.RealProjectiveThreeSpace)) (TopologyByExample.RationallyAcyclicSpace (Circle × TopologyByExample.RealProjectiveThreeSpace)) fact24 h52
+  exact h51
+set_option maxHeartbeats 0 in
+-- The generated table or proof scales with the selected finite theory and witness inventory.
+theorem fact45 : ¬(TopologyByExample.TrivialFirstHomologySpace Circle) := TopologyByExample.CWManifolds.circle_not_trivialFirstHomology
+set_option maxHeartbeats 0 in
+-- The generated table or proof scales with the selected finite theory and witness inventory.
+theorem fact46 : ¬(TopologyByExample.TrivialFirstHomologySpace (Circle × TopologyByExample.RealProjectiveThreeSpace)) := by
+  have h54 : Nonempty Circle := condition33
+  have h55 : Nonempty TopologyByExample.RealProjectiveThreeSpace := condition34
+  have h56 : (((TopologyByExample.TrivialFirstHomologySpace (Circle × TopologyByExample.RealProjectiveThreeSpace)) → (TopologyByExample.TrivialFirstHomologySpace Circle)) ∧ ((TopologyByExample.TrivialFirstHomologySpace (Circle × TopologyByExample.RealProjectiveThreeSpace)) → (TopologyByExample.TrivialFirstHomologySpace TopologyByExample.RealProjectiveThreeSpace))) := by
+    clear * - h54 h55
+    let X : Type _ := Circle
+    let Y : Type _ := TopologyByExample.RealProjectiveThreeSpace
+    let : Nonempty Circle := h54
+    let : Nonempty TopologyByExample.RealProjectiveThreeSpace := h55
+    exact («conditional_rule.product-trivial-first-homology-reflects» (X := X) (Y := Y) : ((TopologyByExample.TrivialFirstHomologySpace (Circle × TopologyByExample.RealProjectiveThreeSpace)) → (TopologyByExample.TrivialFirstHomologySpace Circle)) ∧ ((TopologyByExample.TrivialFirstHomologySpace (Circle × TopologyByExample.RealProjectiveThreeSpace)) → (TopologyByExample.TrivialFirstHomologySpace TopologyByExample.RealProjectiveThreeSpace)))
+  have h53 : ¬(TopologyByExample.TrivialFirstHomologySpace (Circle × TopologyByExample.RealProjectiveThreeSpace)) := propLogic8 (TopologyByExample.TrivialFirstHomologySpace Circle) (TopologyByExample.TrivialFirstHomologySpace (Circle × TopologyByExample.RealProjectiveThreeSpace)) (TopologyByExample.TrivialFirstHomologySpace TopologyByExample.RealProjectiveThreeSpace) fact45 h56
   exact h53
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
-theorem fact48 : ¬(TopologyByExample.TrivialFirstHomologySpace Circle) := TopologyByExample.CWManifolds.circle_not_trivialFirstHomology
+theorem fact47 : ¬(TopologyByExample.TorsionFreeHomologySpace TopologyByExample.RealProjectiveThreeSpace) := TopologyByExample.CWManifolds.realProjectiveThreeSpace_not_torsionFreeHomology
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
-theorem fact49 : ¬(TopologyByExample.TrivialFirstHomologySpace (Circle × TopologyByExample.RealProjectiveThreeSpace)) := by
-  have h56 : Nonempty Circle := condition38
-  have h57 : Nonempty TopologyByExample.RealProjectiveThreeSpace := condition39
-  have h58 : (((TopologyByExample.TrivialFirstHomologySpace (Circle × TopologyByExample.RealProjectiveThreeSpace)) → (TopologyByExample.TrivialFirstHomologySpace Circle)) ∧ ((TopologyByExample.TrivialFirstHomologySpace (Circle × TopologyByExample.RealProjectiveThreeSpace)) → (TopologyByExample.TrivialFirstHomologySpace TopologyByExample.RealProjectiveThreeSpace))) := by
-    clear * - h56 h57
+theorem fact48 : ¬(TopologyByExample.TorsionFreeHomologySpace (Circle × TopologyByExample.RealProjectiveThreeSpace)) := by
+  have h58 : Nonempty Circle := condition33
+  have h59 : Nonempty TopologyByExample.RealProjectiveThreeSpace := condition34
+  have h60 : (((TopologyByExample.TorsionFreeHomologySpace (Circle × TopologyByExample.RealProjectiveThreeSpace)) → (TopologyByExample.TorsionFreeHomologySpace Circle)) ∧ ((TopologyByExample.TorsionFreeHomologySpace (Circle × TopologyByExample.RealProjectiveThreeSpace)) → (TopologyByExample.TorsionFreeHomologySpace TopologyByExample.RealProjectiveThreeSpace))) := by
+    clear * - h58 h59
     let X : Type _ := Circle
     let Y : Type _ := TopologyByExample.RealProjectiveThreeSpace
-    let : Nonempty Circle := h56
-    let : Nonempty TopologyByExample.RealProjectiveThreeSpace := h57
-    exact («conditional_rule.product-trivial-first-homology-reflects» (X := X) (Y := Y) : ((TopologyByExample.TrivialFirstHomologySpace (Circle × TopologyByExample.RealProjectiveThreeSpace)) → (TopologyByExample.TrivialFirstHomologySpace Circle)) ∧ ((TopologyByExample.TrivialFirstHomologySpace (Circle × TopologyByExample.RealProjectiveThreeSpace)) → (TopologyByExample.TrivialFirstHomologySpace TopologyByExample.RealProjectiveThreeSpace)))
-  have h55 : ¬(TopologyByExample.TrivialFirstHomologySpace (Circle × TopologyByExample.RealProjectiveThreeSpace)) := propLogic9 (TopologyByExample.TrivialFirstHomologySpace Circle) (TopologyByExample.TrivialFirstHomologySpace (Circle × TopologyByExample.RealProjectiveThreeSpace)) (TopologyByExample.TrivialFirstHomologySpace TopologyByExample.RealProjectiveThreeSpace) fact48 h58
-  exact h55
-set_option maxHeartbeats 0 in
--- The generated table or proof scales with the selected finite theory and witness inventory.
-theorem fact50 : ¬(TopologyByExample.TorsionFreeHomologySpace TopologyByExample.RealProjectiveThreeSpace) := TopologyByExample.CWManifolds.realProjectiveThreeSpace_not_torsionFreeHomology
-set_option maxHeartbeats 0 in
--- The generated table or proof scales with the selected finite theory and witness inventory.
-theorem fact51 : ¬(TopologyByExample.TorsionFreeHomologySpace (Circle × TopologyByExample.RealProjectiveThreeSpace)) := by
-  have h60 : Nonempty Circle := condition38
-  have h61 : Nonempty TopologyByExample.RealProjectiveThreeSpace := condition39
-  have h62 : (((TopologyByExample.TorsionFreeHomologySpace (Circle × TopologyByExample.RealProjectiveThreeSpace)) → (TopologyByExample.TorsionFreeHomologySpace Circle)) ∧ ((TopologyByExample.TorsionFreeHomologySpace (Circle × TopologyByExample.RealProjectiveThreeSpace)) → (TopologyByExample.TorsionFreeHomologySpace TopologyByExample.RealProjectiveThreeSpace))) := by
-    clear * - h60 h61
-    let X : Type _ := Circle
-    let Y : Type _ := TopologyByExample.RealProjectiveThreeSpace
-    let : Nonempty Circle := h60
-    let : Nonempty TopologyByExample.RealProjectiveThreeSpace := h61
+    let : Nonempty Circle := h58
+    let : Nonempty TopologyByExample.RealProjectiveThreeSpace := h59
     exact («conditional_rule.product-torsion-free-homology-reflects» (X := X) (Y := Y) : ((TopologyByExample.TorsionFreeHomologySpace (Circle × TopologyByExample.RealProjectiveThreeSpace)) → (TopologyByExample.TorsionFreeHomologySpace Circle)) ∧ ((TopologyByExample.TorsionFreeHomologySpace (Circle × TopologyByExample.RealProjectiveThreeSpace)) → (TopologyByExample.TorsionFreeHomologySpace TopologyByExample.RealProjectiveThreeSpace)))
-  have h59 : ¬(TopologyByExample.TorsionFreeHomologySpace (Circle × TopologyByExample.RealProjectiveThreeSpace)) := propLogic10 (TopologyByExample.TorsionFreeHomologySpace Circle) (TopologyByExample.TorsionFreeHomologySpace (Circle × TopologyByExample.RealProjectiveThreeSpace)) (TopologyByExample.TorsionFreeHomologySpace TopologyByExample.RealProjectiveThreeSpace) fact50 h62
-  exact h59
+  have h57 : ¬(TopologyByExample.TorsionFreeHomologySpace (Circle × TopologyByExample.RealProjectiveThreeSpace)) := propLogic9 (TopologyByExample.TorsionFreeHomologySpace Circle) (TopologyByExample.TorsionFreeHomologySpace (Circle × TopologyByExample.RealProjectiveThreeSpace)) (TopologyByExample.TorsionFreeHomologySpace TopologyByExample.RealProjectiveThreeSpace) fact47 h60
+  exact h57
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
-theorem fact52 : TopologyByExample.EulerCharacteristicZeroSpace (Circle × TopologyByExample.RealProjectiveThreeSpace) := TopologyByExample.circleCrossRP3_eulerCharacteristicZero
+theorem fact49 : TopologyByExample.EulerCharacteristicZeroSpace (Circle × TopologyByExample.RealProjectiveThreeSpace) := TopologyByExample.circleCrossRP3_eulerCharacteristicZero
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
-theorem fact53 : ¬(ContractibleSpace Circle) := TopologyByExample.PolishSpaces.circle_not_contractible
+theorem fact50 : ¬(ContractibleSpace Circle) := TopologyByExample.PolishSpaces.circle_not_contractible
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
-theorem fact54 : ¬(Subsingleton Circle) := by
-  have h66 : Nonempty Circle := condition38
-  have h67 : (Subsingleton Circle) → (ContractibleSpace Circle) := by
-    clear * - h66
+theorem fact51 : ¬(Subsingleton Circle) := by
+  have h64 : Nonempty Circle := condition33
+  have h65 : (Subsingleton Circle) → (ContractibleSpace Circle) := by
+    clear * - h64
     let X : Type _ := Circle
-    let : Nonempty Circle := h66
+    let : Nonempty Circle := h64
     intro h1
     let : Subsingleton Circle := h1
     exact («conditional_rule.nonempty-subsingleton-implies-contractible» (X := X) : ContractibleSpace Circle)
-  have h65 : ¬(Subsingleton Circle) := propLogic1 (ContractibleSpace Circle) (Subsingleton Circle) fact53 h67
-  exact h65
+  have h63 : ¬(Subsingleton Circle) := propLogic1 (ContractibleSpace Circle) (Subsingleton Circle) fact50 h65
+  exact h63
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
-theorem fact55 : ¬(TopologyByExample.FixedPointProperty Circle) := by
-  have h68 : (TopologyByExample.AdmitsTopologicalGroupStructure Circle) → (TopologyByExample.FixedPointProperty Circle) → (Subsingleton Circle) := by
+theorem fact52 : ¬(TopologyByExample.FixedPointProperty Circle) := by
+  have h66 : (TopologyByExample.AdmitsTopologicalGroupStructure Circle) → (TopologyByExample.FixedPointProperty Circle) → (Subsingleton Circle) := by
     clear * -
     let X : Type _ := Circle
     intro h1 h2
     let : TopologyByExample.AdmitsTopologicalGroupStructure Circle := h1
     let : TopologyByExample.FixedPointProperty Circle := h2
     exact («conditional_rule.admits-topological-group-structure-fixed-point-property-implies-subsingleton» (X := X) : Subsingleton Circle)
-  have h64 : ¬(TopologyByExample.FixedPointProperty Circle) := propLogic11 (TopologyByExample.AdmitsTopologicalGroupStructure Circle) (TopologyByExample.FixedPointProperty Circle) (Subsingleton Circle) fact31 fact54 h68
-  exact h64
+  have h62 : ¬(TopologyByExample.FixedPointProperty Circle) := propLogic10 (TopologyByExample.AdmitsTopologicalGroupStructure Circle) (TopologyByExample.FixedPointProperty Circle) (Subsingleton Circle) fact29 fact51 h66
+  exact h62
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
-theorem fact56 : ¬(TopologyByExample.FixedPointProperty (Circle × TopologyByExample.RealProjectiveThreeSpace)) := by
-  have h69 : (((TopologyByExample.FixedPointProperty (Circle × TopologyByExample.RealProjectiveThreeSpace)) → (TopologyByExample.FixedPointProperty Circle)) ∧ ((TopologyByExample.FixedPointProperty (Circle × TopologyByExample.RealProjectiveThreeSpace)) → (TopologyByExample.FixedPointProperty TopologyByExample.RealProjectiveThreeSpace))) := by
+theorem fact53 : ¬(TopologyByExample.FixedPointProperty (Circle × TopologyByExample.RealProjectiveThreeSpace)) := by
+  have h67 : (((TopologyByExample.FixedPointProperty (Circle × TopologyByExample.RealProjectiveThreeSpace)) → (TopologyByExample.FixedPointProperty Circle)) ∧ ((TopologyByExample.FixedPointProperty (Circle × TopologyByExample.RealProjectiveThreeSpace)) → (TopologyByExample.FixedPointProperty TopologyByExample.RealProjectiveThreeSpace))) := by
     clear * -
     let X : Type _ := Circle
     let Y : Type _ := TopologyByExample.RealProjectiveThreeSpace
     exact («conditional_rule.product-not-fixed-point-property-clauses» (X := X) (Y := Y) : ((TopologyByExample.FixedPointProperty (Circle × TopologyByExample.RealProjectiveThreeSpace)) → (TopologyByExample.FixedPointProperty Circle)) ∧ ((TopologyByExample.FixedPointProperty (Circle × TopologyByExample.RealProjectiveThreeSpace)) → (TopologyByExample.FixedPointProperty TopologyByExample.RealProjectiveThreeSpace)))
-  have h63 : ¬(TopologyByExample.FixedPointProperty (Circle × TopologyByExample.RealProjectiveThreeSpace)) := propLogic9 (TopologyByExample.FixedPointProperty Circle) (TopologyByExample.FixedPointProperty (Circle × TopologyByExample.RealProjectiveThreeSpace)) (TopologyByExample.FixedPointProperty TopologyByExample.RealProjectiveThreeSpace) fact55 h69
-  exact h63
+  have h61 : ¬(TopologyByExample.FixedPointProperty (Circle × TopologyByExample.RealProjectiveThreeSpace)) := propLogic8 (TopologyByExample.FixedPointProperty Circle) (TopologyByExample.FixedPointProperty (Circle × TopologyByExample.RealProjectiveThreeSpace)) (TopologyByExample.FixedPointProperty TopologyByExample.RealProjectiveThreeSpace) fact52 h67
+  exact h61
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
-theorem fact57 : ¬(∃ o : LinearOrder Circle, @OrderTopology Circle _ o.toPreorder) := TopologyByExample.CompactHausdorff.circle_not_linearlyOrderable
+theorem fact54 : ¬(∃ o : LinearOrder Circle, @OrderTopology Circle _ o.toPreorder) := TopologyByExample.CompactHausdorff.circle_not_linearlyOrderable
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
-theorem fact58 : ¬(DiscreteTopology Circle) := by
-  have h73 : (DiscreteTopology Circle) → (∃ o : LinearOrder Circle, @OrderTopology Circle _ o.toPreorder) := by
+theorem fact55 : ¬(DiscreteTopology Circle) := by
+  have h71 : (DiscreteTopology Circle) → (∃ o : LinearOrder Circle, @OrderTopology Circle _ o.toPreorder) := by
     clear * -
     let X : Type _ := Circle
     intro h1
     let : DiscreteTopology Circle := h1
     exact («conditional_rule.discrete-implies-linearly-orderable» (X := X) : ∃ o : LinearOrder Circle, @OrderTopology Circle _ o.toPreorder)
-  have h72 : ¬(DiscreteTopology Circle) := propLogic0 (DiscreteTopology Circle) (∃ o : LinearOrder Circle, @OrderTopology Circle _ o.toPreorder) fact57 h73
-  exact h72
+  have h70 : ¬(DiscreteTopology Circle) := propLogic0 (DiscreteTopology Circle) (∃ o : LinearOrder Circle, @OrderTopology Circle _ o.toPreorder) fact54 h71
+  exact h70
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
-theorem fact59 : ¬(DiscreteTopology (Circle × TopologyByExample.RealProjectiveThreeSpace)) := by
-  have h74 : Nonempty TopologyByExample.RealProjectiveThreeSpace := condition39
-  have h75 : (((DiscreteTopology (Circle × TopologyByExample.RealProjectiveThreeSpace)) → (DiscreteTopology Circle))) := by
-    clear * - h74
+theorem fact56 : ¬(DiscreteTopology (Circle × TopologyByExample.RealProjectiveThreeSpace)) := by
+  have h72 : Nonempty TopologyByExample.RealProjectiveThreeSpace := condition34
+  have h73 : (((DiscreteTopology (Circle × TopologyByExample.RealProjectiveThreeSpace)) → (DiscreteTopology Circle))) := by
+    clear * - h72
     let X : Type _ := Circle
     let Y : Type _ := TopologyByExample.RealProjectiveThreeSpace
-    let : Nonempty TopologyByExample.RealProjectiveThreeSpace := h74
+    let : Nonempty TopologyByExample.RealProjectiveThreeSpace := h72
     exact («conditional_rule.product-discrete-first-factor» (X := X) (Y := Y) : ((DiscreteTopology (Circle × TopologyByExample.RealProjectiveThreeSpace)) → (DiscreteTopology Circle)))
-  have h71 : ¬(DiscreteTopology (Circle × TopologyByExample.RealProjectiveThreeSpace)) := propLogic12 (DiscreteTopology Circle) (DiscreteTopology (Circle × TopologyByExample.RealProjectiveThreeSpace)) fact58 h75
-  exact h71
+  have h69 : ¬(DiscreteTopology (Circle × TopologyByExample.RealProjectiveThreeSpace)) := propLogic11 (DiscreteTopology Circle) (DiscreteTopology (Circle × TopologyByExample.RealProjectiveThreeSpace)) fact55 h73
+  exact h69
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
-theorem fact60 : ¬(Subsingleton (Circle × TopologyByExample.RealProjectiveThreeSpace)) := by
-  have h76 : (Subsingleton (Circle × TopologyByExample.RealProjectiveThreeSpace)) → (DiscreteTopology (Circle × TopologyByExample.RealProjectiveThreeSpace)) := by
+theorem fact57 : ¬(Subsingleton (Circle × TopologyByExample.RealProjectiveThreeSpace)) := by
+  have h74 : (Subsingleton (Circle × TopologyByExample.RealProjectiveThreeSpace)) → (DiscreteTopology (Circle × TopologyByExample.RealProjectiveThreeSpace)) := by
     clear * -
     let X : Type _ := Circle × TopologyByExample.RealProjectiveThreeSpace
     intro h1
     let : Subsingleton (Circle × TopologyByExample.RealProjectiveThreeSpace) := h1
     exact («conditional_rule.subsingleton-implies-discrete» (X := X) : DiscreteTopology (Circle × TopologyByExample.RealProjectiveThreeSpace))
-  have h70 : ¬(Subsingleton (Circle × TopologyByExample.RealProjectiveThreeSpace)) := propLogic1 (DiscreteTopology (Circle × TopologyByExample.RealProjectiveThreeSpace)) (Subsingleton (Circle × TopologyByExample.RealProjectiveThreeSpace)) fact59 h76
-  exact h70
+  have h68 : ¬(Subsingleton (Circle × TopologyByExample.RealProjectiveThreeSpace)) := propLogic1 (DiscreteTopology (Circle × TopologyByExample.RealProjectiveThreeSpace)) (Subsingleton (Circle × TopologyByExample.RealProjectiveThreeSpace)) fact56 h74
+  exact h68
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
-theorem fact61 : ¬(TopologyByExample.DimAtMostOneSpace TopologyByExample.RealProjectiveThreeSpace) := TopologyByExample.CWManifolds.realProjectiveThreeSpace_not_dimAtMostOne
+theorem fact58 : ¬(TopologyByExample.DimAtMostOneSpace TopologyByExample.RealProjectiveThreeSpace) := TopologyByExample.CWManifolds.realProjectiveThreeSpace_not_dimAtMostOne
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
-theorem fact62 : ¬(TopologyByExample.DimAtMostOneSpace (Circle × TopologyByExample.RealProjectiveThreeSpace)) := by
-  have h78 : Nonempty Circle := condition38
-  have h79 : Nonempty TopologyByExample.RealProjectiveThreeSpace := condition39
-  have h80 : (((TopologyByExample.DimAtMostOneSpace (Circle × TopologyByExample.RealProjectiveThreeSpace)) → (TopologyByExample.DimAtMostOneSpace Circle)) ∧ ((TopologyByExample.DimAtMostOneSpace (Circle × TopologyByExample.RealProjectiveThreeSpace)) → (TopologyByExample.DimAtMostOneSpace TopologyByExample.RealProjectiveThreeSpace))) := by
-    clear * - h78 h79
+theorem fact59 : ¬(TopologyByExample.DimAtMostOneSpace (Circle × TopologyByExample.RealProjectiveThreeSpace)) := by
+  have h76 : Nonempty Circle := condition33
+  have h77 : Nonempty TopologyByExample.RealProjectiveThreeSpace := condition34
+  have h78 : (((TopologyByExample.DimAtMostOneSpace (Circle × TopologyByExample.RealProjectiveThreeSpace)) → (TopologyByExample.DimAtMostOneSpace Circle)) ∧ ((TopologyByExample.DimAtMostOneSpace (Circle × TopologyByExample.RealProjectiveThreeSpace)) → (TopologyByExample.DimAtMostOneSpace TopologyByExample.RealProjectiveThreeSpace))) := by
+    clear * - h76 h77
     let X : Type _ := Circle
     let Y : Type _ := TopologyByExample.RealProjectiveThreeSpace
-    let : Nonempty Circle := h78
-    let : Nonempty TopologyByExample.RealProjectiveThreeSpace := h79
+    let : Nonempty Circle := h76
+    let : Nonempty TopologyByExample.RealProjectiveThreeSpace := h77
     exact («conditional_rule.product-dim-at-most-one-reflects» (X := X) (Y := Y) : ((TopologyByExample.DimAtMostOneSpace (Circle × TopologyByExample.RealProjectiveThreeSpace)) → (TopologyByExample.DimAtMostOneSpace Circle)) ∧ ((TopologyByExample.DimAtMostOneSpace (Circle × TopologyByExample.RealProjectiveThreeSpace)) → (TopologyByExample.DimAtMostOneSpace TopologyByExample.RealProjectiveThreeSpace)))
-  have h77 : ¬(TopologyByExample.DimAtMostOneSpace (Circle × TopologyByExample.RealProjectiveThreeSpace)) := propLogic10 (TopologyByExample.DimAtMostOneSpace Circle) (TopologyByExample.DimAtMostOneSpace (Circle × TopologyByExample.RealProjectiveThreeSpace)) (TopologyByExample.DimAtMostOneSpace TopologyByExample.RealProjectiveThreeSpace) fact61 h80
-  exact h77
+  have h75 : ¬(TopologyByExample.DimAtMostOneSpace (Circle × TopologyByExample.RealProjectiveThreeSpace)) := propLogic9 (TopologyByExample.DimAtMostOneSpace Circle) (TopologyByExample.DimAtMostOneSpace (Circle × TopologyByExample.RealProjectiveThreeSpace)) (TopologyByExample.DimAtMostOneSpace TopologyByExample.RealProjectiveThreeSpace) fact58 h78
+  exact h75
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
-theorem fact63 : TopologyByExample.BihomogeneousSpace Circle := by
-  have h84 : (TopologyByExample.AdmitsTopologicalGroupStructure Circle) → (TopologyByExample.BihomogeneousSpace Circle) := by
+theorem fact60 : TopologyByExample.BihomogeneousSpace Circle := by
+  have h82 : (TopologyByExample.AdmitsTopologicalGroupStructure Circle) → (TopologyByExample.BihomogeneousSpace Circle) := by
     clear * -
     let X : Type _ := Circle
     intro h1
     let : TopologyByExample.AdmitsTopologicalGroupStructure Circle := h1
     exact («conditional_rule.admits-topological-group-structure-implies-bihomogeneous» (X := X) : TopologyByExample.BihomogeneousSpace Circle)
-  have h83 : TopologyByExample.BihomogeneousSpace Circle := propLogic5 (TopologyByExample.AdmitsTopologicalGroupStructure Circle) (TopologyByExample.BihomogeneousSpace Circle) fact31 h84
-  exact h83
+  have h81 : TopologyByExample.BihomogeneousSpace Circle := propLogic7 (TopologyByExample.AdmitsTopologicalGroupStructure Circle) (TopologyByExample.BihomogeneousSpace Circle) fact29 h82
+  exact h81
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
-theorem fact64 : TopologyByExample.HomogeneousSpace Circle := by
-  have h85 : (TopologyByExample.BihomogeneousSpace Circle) → (TopologyByExample.HomogeneousSpace Circle) := by
+theorem fact61 : TopologyByExample.HomogeneousSpace Circle := by
+  have h83 : (TopologyByExample.BihomogeneousSpace Circle) → (TopologyByExample.HomogeneousSpace Circle) := by
     clear * -
     let X : Type _ := Circle
     intro h1
     let : TopologyByExample.BihomogeneousSpace Circle := h1
     exact («conditional_rule.bihomogeneous-implies-homogeneous» (X := X) : TopologyByExample.HomogeneousSpace Circle)
-  have h82 : TopologyByExample.HomogeneousSpace Circle := propLogic5 (TopologyByExample.BihomogeneousSpace Circle) (TopologyByExample.HomogeneousSpace Circle) fact63 h85
-  exact h82
+  have h80 : TopologyByExample.HomogeneousSpace Circle := propLogic7 (TopologyByExample.BihomogeneousSpace Circle) (TopologyByExample.HomogeneousSpace Circle) fact60 h83
+  exact h80
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
-theorem fact65 : TopologyByExample.BihomogeneousSpace TopologyByExample.RealProjectiveThreeSpace := by
-  have h88 : (TopologyByExample.AdmitsTopologicalGroupStructure TopologyByExample.RealProjectiveThreeSpace) → (TopologyByExample.BihomogeneousSpace TopologyByExample.RealProjectiveThreeSpace) := by
+theorem fact62 : TopologyByExample.BihomogeneousSpace TopologyByExample.RealProjectiveThreeSpace := by
+  have h86 : (TopologyByExample.AdmitsTopologicalGroupStructure TopologyByExample.RealProjectiveThreeSpace) → (TopologyByExample.BihomogeneousSpace TopologyByExample.RealProjectiveThreeSpace) := by
     clear * -
     let X : Type _ := TopologyByExample.RealProjectiveThreeSpace
     intro h1
     let : TopologyByExample.AdmitsTopologicalGroupStructure TopologyByExample.RealProjectiveThreeSpace := h1
     exact («conditional_rule.admits-topological-group-structure-implies-bihomogeneous» (X := X) : TopologyByExample.BihomogeneousSpace TopologyByExample.RealProjectiveThreeSpace)
-  have h87 : TopologyByExample.BihomogeneousSpace TopologyByExample.RealProjectiveThreeSpace := propLogic5 (TopologyByExample.AdmitsTopologicalGroupStructure TopologyByExample.RealProjectiveThreeSpace) (TopologyByExample.BihomogeneousSpace TopologyByExample.RealProjectiveThreeSpace) fact35 h88
-  exact h87
+  have h85 : TopologyByExample.BihomogeneousSpace TopologyByExample.RealProjectiveThreeSpace := propLogic7 (TopologyByExample.AdmitsTopologicalGroupStructure TopologyByExample.RealProjectiveThreeSpace) (TopologyByExample.BihomogeneousSpace TopologyByExample.RealProjectiveThreeSpace) fact31 h86
+  exact h85
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
-theorem fact66 : TopologyByExample.HomogeneousSpace TopologyByExample.RealProjectiveThreeSpace := by
-  have h89 : (TopologyByExample.BihomogeneousSpace TopologyByExample.RealProjectiveThreeSpace) → (TopologyByExample.HomogeneousSpace TopologyByExample.RealProjectiveThreeSpace) := by
+theorem fact63 : TopologyByExample.HomogeneousSpace TopologyByExample.RealProjectiveThreeSpace := by
+  have h87 : (TopologyByExample.BihomogeneousSpace TopologyByExample.RealProjectiveThreeSpace) → (TopologyByExample.HomogeneousSpace TopologyByExample.RealProjectiveThreeSpace) := by
     clear * -
     let X : Type _ := TopologyByExample.RealProjectiveThreeSpace
     intro h1
     let : TopologyByExample.BihomogeneousSpace TopologyByExample.RealProjectiveThreeSpace := h1
     exact («conditional_rule.bihomogeneous-implies-homogeneous» (X := X) : TopologyByExample.HomogeneousSpace TopologyByExample.RealProjectiveThreeSpace)
-  have h86 : TopologyByExample.HomogeneousSpace TopologyByExample.RealProjectiveThreeSpace := propLogic5 (TopologyByExample.BihomogeneousSpace TopologyByExample.RealProjectiveThreeSpace) (TopologyByExample.HomogeneousSpace TopologyByExample.RealProjectiveThreeSpace) fact65 h89
-  exact h86
+  have h84 : TopologyByExample.HomogeneousSpace TopologyByExample.RealProjectiveThreeSpace := propLogic7 (TopologyByExample.BihomogeneousSpace TopologyByExample.RealProjectiveThreeSpace) (TopologyByExample.HomogeneousSpace TopologyByExample.RealProjectiveThreeSpace) fact62 h87
+  exact h84
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
-theorem fact67 : TopologyByExample.HomogeneousSpace (Circle × TopologyByExample.RealProjectiveThreeSpace) := by
-  have h90 : (TopologyByExample.HomogeneousSpace Circle) → (TopologyByExample.HomogeneousSpace TopologyByExample.RealProjectiveThreeSpace) → (TopologyByExample.HomogeneousSpace (Circle × TopologyByExample.RealProjectiveThreeSpace)) := by
+theorem fact64 : TopologyByExample.HomogeneousSpace (Circle × TopologyByExample.RealProjectiveThreeSpace) := by
+  have h88 : (TopologyByExample.HomogeneousSpace Circle) → (TopologyByExample.HomogeneousSpace TopologyByExample.RealProjectiveThreeSpace) → (TopologyByExample.HomogeneousSpace (Circle × TopologyByExample.RealProjectiveThreeSpace)) := by
     clear * -
     let X : Type _ := Circle
     let Y : Type _ := TopologyByExample.RealProjectiveThreeSpace
@@ -3285,12 +3404,12 @@ theorem fact67 : TopologyByExample.HomogeneousSpace (Circle × TopologyByExample
     let : TopologyByExample.HomogeneousSpace Circle := h1
     let : TopologyByExample.HomogeneousSpace TopologyByExample.RealProjectiveThreeSpace := h2
     exact («conditional_rule.product-homogeneous» (X := X) (Y := Y) : TopologyByExample.HomogeneousSpace (Circle × TopologyByExample.RealProjectiveThreeSpace))
-  have h81 : TopologyByExample.HomogeneousSpace (Circle × TopologyByExample.RealProjectiveThreeSpace) := propLogic13 (TopologyByExample.HomogeneousSpace Circle) (TopologyByExample.HomogeneousSpace (Circle × TopologyByExample.RealProjectiveThreeSpace)) (TopologyByExample.HomogeneousSpace TopologyByExample.RealProjectiveThreeSpace) fact64 fact66 h90
-  exact h81
+  have h79 : TopologyByExample.HomogeneousSpace (Circle × TopologyByExample.RealProjectiveThreeSpace) := propLogic12 (TopologyByExample.HomogeneousSpace Circle) (TopologyByExample.HomogeneousSpace (Circle × TopologyByExample.RealProjectiveThreeSpace)) (TopologyByExample.HomogeneousSpace TopologyByExample.RealProjectiveThreeSpace) fact61 fact63 h88
+  exact h79
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
-theorem fact68 : TopologyByExample.AdmitsTopologicalGroupStructure (Circle × TopologyByExample.RealProjectiveThreeSpace) := by
-  have h92 : (TopologyByExample.AdmitsTopologicalGroupStructure Circle) → (TopologyByExample.AdmitsTopologicalGroupStructure TopologyByExample.RealProjectiveThreeSpace) → (TopologyByExample.AdmitsTopologicalGroupStructure (Circle × TopologyByExample.RealProjectiveThreeSpace)) := by
+theorem fact65 : TopologyByExample.AdmitsTopologicalGroupStructure (Circle × TopologyByExample.RealProjectiveThreeSpace) := by
+  have h90 : (TopologyByExample.AdmitsTopologicalGroupStructure Circle) → (TopologyByExample.AdmitsTopologicalGroupStructure TopologyByExample.RealProjectiveThreeSpace) → (TopologyByExample.AdmitsTopologicalGroupStructure (Circle × TopologyByExample.RealProjectiveThreeSpace)) := by
     clear * -
     let X : Type _ := Circle
     let Y : Type _ := TopologyByExample.RealProjectiveThreeSpace
@@ -3298,21 +3417,21 @@ theorem fact68 : TopologyByExample.AdmitsTopologicalGroupStructure (Circle × To
     let : TopologyByExample.AdmitsTopologicalGroupStructure Circle := h1
     let : TopologyByExample.AdmitsTopologicalGroupStructure TopologyByExample.RealProjectiveThreeSpace := h2
     exact («conditional_rule.product-admits-topological-group-structure» (X := X) (Y := Y) : TopologyByExample.AdmitsTopologicalGroupStructure (Circle × TopologyByExample.RealProjectiveThreeSpace))
-  have h91 : TopologyByExample.AdmitsTopologicalGroupStructure (Circle × TopologyByExample.RealProjectiveThreeSpace) := propLogic13 (TopologyByExample.AdmitsTopologicalGroupStructure Circle) (TopologyByExample.AdmitsTopologicalGroupStructure (Circle × TopologyByExample.RealProjectiveThreeSpace)) (TopologyByExample.AdmitsTopologicalGroupStructure TopologyByExample.RealProjectiveThreeSpace) fact31 fact35 h92
-  exact h91
+  have h89 : TopologyByExample.AdmitsTopologicalGroupStructure (Circle × TopologyByExample.RealProjectiveThreeSpace) := propLogic12 (TopologyByExample.AdmitsTopologicalGroupStructure Circle) (TopologyByExample.AdmitsTopologicalGroupStructure (Circle × TopologyByExample.RealProjectiveThreeSpace)) (TopologyByExample.AdmitsTopologicalGroupStructure TopologyByExample.RealProjectiveThreeSpace) fact29 fact31 h90
+  exact h89
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
-theorem fact69 : TopologyByExample.CWComplexSpace Circle := TopologyByExample.CWManifolds.circle_cwComplexSpace
+theorem fact66 : TopologyByExample.CWComplexSpace Circle := TopologyByExample.CWManifolds.circle_cwComplexSpace
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
-theorem fact70 : CompactSpace Circle := TopologyByExample.Circle.compactSpace
+theorem fact67 : CompactSpace Circle := TopologyByExample.Circle.compactSpace
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
-theorem fact71 : TopologyByExample.DimAtMostOneSpace Circle := TopologyByExample.CWManifolds.circle_dimAtMostOne
+theorem fact68 : TopologyByExample.DimAtMostOneSpace Circle := TopologyByExample.CWManifolds.circle_dimAtMostOne
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
-theorem fact72 : TopologyByExample.FinitelyManyOrbitsSpace Circle := by
-  have h95 : (TopologyByExample.CWComplexSpace Circle) → (CompactSpace Circle) → (TopologyByExample.DimAtMostOneSpace Circle) → (TopologyByExample.FinitelyManyOrbitsSpace Circle) := by
+theorem fact69 : TopologyByExample.FinitelyManyOrbitsSpace Circle := by
+  have h93 : (TopologyByExample.CWComplexSpace Circle) → (CompactSpace Circle) → (TopologyByExample.DimAtMostOneSpace Circle) → (TopologyByExample.FinitelyManyOrbitsSpace Circle) := by
     clear * -
     let X : Type _ := Circle
     intro h1 h2 h3
@@ -3320,41 +3439,41 @@ theorem fact72 : TopologyByExample.FinitelyManyOrbitsSpace Circle := by
     let : CompactSpace Circle := h2
     let : TopologyByExample.DimAtMostOneSpace Circle := h3
     exact («conditional_rule.cw-compact-dim1-implies-finitely-many-orbits» (X := X) : TopologyByExample.FinitelyManyOrbitsSpace Circle)
-  have h94 : TopologyByExample.FinitelyManyOrbitsSpace Circle := propLogic14 (CompactSpace Circle) (TopologyByExample.CWComplexSpace Circle) (TopologyByExample.DimAtMostOneSpace Circle) (TopologyByExample.FinitelyManyOrbitsSpace Circle) fact69 fact70 fact71 h95
-  exact h94
+  have h92 : TopologyByExample.FinitelyManyOrbitsSpace Circle := propLogic13 (CompactSpace Circle) (TopologyByExample.CWComplexSpace Circle) (TopologyByExample.DimAtMostOneSpace Circle) (TopologyByExample.FinitelyManyOrbitsSpace Circle) fact66 fact67 fact68 h93
+  exact h92
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
-theorem fact73 : TopologyByExample.StronglyLocallyHomogeneousSpace TopologyByExample.RealProjectiveThreeSpace := TopologyByExample.CWManifolds.realProjectiveThreeSpace_stronglyLocallyHomogeneous
+theorem fact70 : TopologyByExample.StronglyLocallyHomogeneousSpace TopologyByExample.RealProjectiveThreeSpace := TopologyByExample.CWManifolds.realProjectiveThreeSpace_stronglyLocallyHomogeneous
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
-theorem fact74 : TopologyByExample.OpenOrbitsSpace TopologyByExample.RealProjectiveThreeSpace := by
-  have h98 : (TopologyByExample.StronglyLocallyHomogeneousSpace TopologyByExample.RealProjectiveThreeSpace) → (TopologyByExample.OpenOrbitsSpace TopologyByExample.RealProjectiveThreeSpace) := by
+theorem fact71 : TopologyByExample.OpenOrbitsSpace TopologyByExample.RealProjectiveThreeSpace := by
+  have h96 : (TopologyByExample.StronglyLocallyHomogeneousSpace TopologyByExample.RealProjectiveThreeSpace) → (TopologyByExample.OpenOrbitsSpace TopologyByExample.RealProjectiveThreeSpace) := by
     clear * -
     let X : Type _ := TopologyByExample.RealProjectiveThreeSpace
     intro h1
     let : TopologyByExample.StronglyLocallyHomogeneousSpace TopologyByExample.RealProjectiveThreeSpace := h1
     exact («conditional_rule.slh-implies-open-orbits» (X := X) : TopologyByExample.OpenOrbitsSpace TopologyByExample.RealProjectiveThreeSpace)
-  have h97 : TopologyByExample.OpenOrbitsSpace TopologyByExample.RealProjectiveThreeSpace := propLogic3 (TopologyByExample.OpenOrbitsSpace TopologyByExample.RealProjectiveThreeSpace) (TopologyByExample.StronglyLocallyHomogeneousSpace TopologyByExample.RealProjectiveThreeSpace) fact73 h98
-  exact h97
+  have h95 : TopologyByExample.OpenOrbitsSpace TopologyByExample.RealProjectiveThreeSpace := propLogic3 (TopologyByExample.OpenOrbitsSpace TopologyByExample.RealProjectiveThreeSpace) (TopologyByExample.StronglyLocallyHomogeneousSpace TopologyByExample.RealProjectiveThreeSpace) fact70 h96
+  exact h95
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
-theorem fact75 : CompactSpace TopologyByExample.RealProjectiveThreeSpace := TopologyByExample.CWManifolds.realProjectiveThreeSpace_compactSpace
+theorem fact72 : CompactSpace TopologyByExample.RealProjectiveThreeSpace := TopologyByExample.CWManifolds.realProjectiveThreeSpace_compactSpace
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
-theorem fact76 : TopologyByExample.FinitelyManyOrbitsSpace TopologyByExample.RealProjectiveThreeSpace := by
-  have h99 : (TopologyByExample.OpenOrbitsSpace TopologyByExample.RealProjectiveThreeSpace) → (CompactSpace TopologyByExample.RealProjectiveThreeSpace) → (TopologyByExample.FinitelyManyOrbitsSpace TopologyByExample.RealProjectiveThreeSpace) := by
+theorem fact73 : TopologyByExample.FinitelyManyOrbitsSpace TopologyByExample.RealProjectiveThreeSpace := by
+  have h97 : (TopologyByExample.OpenOrbitsSpace TopologyByExample.RealProjectiveThreeSpace) → (CompactSpace TopologyByExample.RealProjectiveThreeSpace) → (TopologyByExample.FinitelyManyOrbitsSpace TopologyByExample.RealProjectiveThreeSpace) := by
     clear * -
     let X : Type _ := TopologyByExample.RealProjectiveThreeSpace
     intro h1 h2
     let : TopologyByExample.OpenOrbitsSpace TopologyByExample.RealProjectiveThreeSpace := h1
     let : CompactSpace TopologyByExample.RealProjectiveThreeSpace := h2
     exact («conditional_rule.open-orbits-compact-implies-finitely-many-orbits» (X := X) : TopologyByExample.FinitelyManyOrbitsSpace TopologyByExample.RealProjectiveThreeSpace)
-  have h96 : TopologyByExample.FinitelyManyOrbitsSpace TopologyByExample.RealProjectiveThreeSpace := propLogic15 (CompactSpace TopologyByExample.RealProjectiveThreeSpace) (TopologyByExample.FinitelyManyOrbitsSpace TopologyByExample.RealProjectiveThreeSpace) (TopologyByExample.OpenOrbitsSpace TopologyByExample.RealProjectiveThreeSpace) fact74 fact75 h99
-  exact h96
+  have h94 : TopologyByExample.FinitelyManyOrbitsSpace TopologyByExample.RealProjectiveThreeSpace := propLogic14 (CompactSpace TopologyByExample.RealProjectiveThreeSpace) (TopologyByExample.FinitelyManyOrbitsSpace TopologyByExample.RealProjectiveThreeSpace) (TopologyByExample.OpenOrbitsSpace TopologyByExample.RealProjectiveThreeSpace) fact71 fact72 h97
+  exact h94
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
-theorem fact77 : TopologyByExample.FinitelyManyOrbitsSpace (Circle × TopologyByExample.RealProjectiveThreeSpace) := by
-  have h100 : (TopologyByExample.FinitelyManyOrbitsSpace Circle) → (TopologyByExample.FinitelyManyOrbitsSpace TopologyByExample.RealProjectiveThreeSpace) → (TopologyByExample.FinitelyManyOrbitsSpace (Circle × TopologyByExample.RealProjectiveThreeSpace)) := by
+theorem fact74 : TopologyByExample.FinitelyManyOrbitsSpace (Circle × TopologyByExample.RealProjectiveThreeSpace) := by
+  have h98 : (TopologyByExample.FinitelyManyOrbitsSpace Circle) → (TopologyByExample.FinitelyManyOrbitsSpace TopologyByExample.RealProjectiveThreeSpace) → (TopologyByExample.FinitelyManyOrbitsSpace (Circle × TopologyByExample.RealProjectiveThreeSpace)) := by
     clear * -
     let X : Type _ := Circle
     let Y : Type _ := TopologyByExample.RealProjectiveThreeSpace
@@ -3362,70 +3481,87 @@ theorem fact77 : TopologyByExample.FinitelyManyOrbitsSpace (Circle × TopologyBy
     let : TopologyByExample.FinitelyManyOrbitsSpace Circle := h1
     let : TopologyByExample.FinitelyManyOrbitsSpace TopologyByExample.RealProjectiveThreeSpace := h2
     exact («conditional_rule.product-finitely-many-orbits» (X := X) (Y := Y) : TopologyByExample.FinitelyManyOrbitsSpace (Circle × TopologyByExample.RealProjectiveThreeSpace))
-  have h93 : TopologyByExample.FinitelyManyOrbitsSpace (Circle × TopologyByExample.RealProjectiveThreeSpace) := propLogic13 (TopologyByExample.FinitelyManyOrbitsSpace Circle) (TopologyByExample.FinitelyManyOrbitsSpace (Circle × TopologyByExample.RealProjectiveThreeSpace)) (TopologyByExample.FinitelyManyOrbitsSpace TopologyByExample.RealProjectiveThreeSpace) fact72 fact76 h100
-  exact h93
+  have h91 : TopologyByExample.FinitelyManyOrbitsSpace (Circle × TopologyByExample.RealProjectiveThreeSpace) := propLogic12 (TopologyByExample.FinitelyManyOrbitsSpace Circle) (TopologyByExample.FinitelyManyOrbitsSpace (Circle × TopologyByExample.RealProjectiveThreeSpace)) (TopologyByExample.FinitelyManyOrbitsSpace TopologyByExample.RealProjectiveThreeSpace) fact69 fact73 h98
+  exact h91
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
-theorem fact78 : ¬(TopologyByExample.HomeomorphismFixedPointProperty Circle) := by
-  have h103 : (TopologyByExample.AdmitsTopologicalGroupStructure Circle) → (TopologyByExample.HomeomorphismFixedPointProperty Circle) → (Subsingleton Circle) := by
+theorem fact75 : ¬(TopologyByExample.HomeomorphismFixedPointProperty Circle) := by
+  have h101 : (TopologyByExample.AdmitsTopologicalGroupStructure Circle) → (TopologyByExample.HomeomorphismFixedPointProperty Circle) → (Subsingleton Circle) := by
     clear * -
     let X : Type _ := Circle
     intro h1 h2
     let : TopologyByExample.AdmitsTopologicalGroupStructure Circle := h1
     let : TopologyByExample.HomeomorphismFixedPointProperty Circle := h2
     exact («conditional_rule.admits-group-hfpp-implies-subsingleton» (X := X) : Subsingleton Circle)
-  have h102 : ¬(TopologyByExample.HomeomorphismFixedPointProperty Circle) := propLogic11 (TopologyByExample.AdmitsTopologicalGroupStructure Circle) (TopologyByExample.HomeomorphismFixedPointProperty Circle) (Subsingleton Circle) fact31 fact54 h103
-  exact h102
+  have h100 : ¬(TopologyByExample.HomeomorphismFixedPointProperty Circle) := propLogic10 (TopologyByExample.AdmitsTopologicalGroupStructure Circle) (TopologyByExample.HomeomorphismFixedPointProperty Circle) (Subsingleton Circle) fact29 fact51 h101
+  exact h100
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
-theorem fact79 : ¬(TopologyByExample.HomeomorphismFixedPointProperty (Circle × TopologyByExample.RealProjectiveThreeSpace)) := by
-  have h104 : Nonempty Circle := condition38
-  have h105 : Nonempty TopologyByExample.RealProjectiveThreeSpace := condition39
-  have h106 : (((TopologyByExample.HomeomorphismFixedPointProperty (Circle × TopologyByExample.RealProjectiveThreeSpace)) → (TopologyByExample.HomeomorphismFixedPointProperty Circle)) ∧ ((TopologyByExample.HomeomorphismFixedPointProperty (Circle × TopologyByExample.RealProjectiveThreeSpace)) → (TopologyByExample.HomeomorphismFixedPointProperty TopologyByExample.RealProjectiveThreeSpace))) := by
-    clear * - h104 h105
+theorem fact76 : ¬(TopologyByExample.HomeomorphismFixedPointProperty (Circle × TopologyByExample.RealProjectiveThreeSpace)) := by
+  have h102 : Nonempty Circle := condition33
+  have h103 : Nonempty TopologyByExample.RealProjectiveThreeSpace := condition34
+  have h104 : (((TopologyByExample.HomeomorphismFixedPointProperty (Circle × TopologyByExample.RealProjectiveThreeSpace)) → (TopologyByExample.HomeomorphismFixedPointProperty Circle)) ∧ ((TopologyByExample.HomeomorphismFixedPointProperty (Circle × TopologyByExample.RealProjectiveThreeSpace)) → (TopologyByExample.HomeomorphismFixedPointProperty TopologyByExample.RealProjectiveThreeSpace))) := by
+    clear * - h102 h103
     let X : Type _ := Circle
     let Y : Type _ := TopologyByExample.RealProjectiveThreeSpace
-    let : Nonempty Circle := h104
-    let : Nonempty TopologyByExample.RealProjectiveThreeSpace := h105
+    let : Nonempty Circle := h102
+    let : Nonempty TopologyByExample.RealProjectiveThreeSpace := h103
     exact («conditional_rule.product-hfpp-reflects» (X := X) (Y := Y) : ((TopologyByExample.HomeomorphismFixedPointProperty (Circle × TopologyByExample.RealProjectiveThreeSpace)) → (TopologyByExample.HomeomorphismFixedPointProperty Circle)) ∧ ((TopologyByExample.HomeomorphismFixedPointProperty (Circle × TopologyByExample.RealProjectiveThreeSpace)) → (TopologyByExample.HomeomorphismFixedPointProperty TopologyByExample.RealProjectiveThreeSpace)))
-  have h101 : ¬(TopologyByExample.HomeomorphismFixedPointProperty (Circle × TopologyByExample.RealProjectiveThreeSpace)) := propLogic9 (TopologyByExample.HomeomorphismFixedPointProperty Circle) (TopologyByExample.HomeomorphismFixedPointProperty (Circle × TopologyByExample.RealProjectiveThreeSpace)) (TopologyByExample.HomeomorphismFixedPointProperty TopologyByExample.RealProjectiveThreeSpace) fact78 h106
-  exact h101
+  have h99 : ¬(TopologyByExample.HomeomorphismFixedPointProperty (Circle × TopologyByExample.RealProjectiveThreeSpace)) := propLogic8 (TopologyByExample.HomeomorphismFixedPointProperty Circle) (TopologyByExample.HomeomorphismFixedPointProperty (Circle × TopologyByExample.RealProjectiveThreeSpace)) (TopologyByExample.HomeomorphismFixedPointProperty TopologyByExample.RealProjectiveThreeSpace) fact75 h104
+  exact h99
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
-theorem fact80 : TopologyByExample.CWComplexSpace TopologyByExample.RealProjectiveThreeSpace := TopologyByExample.CWManifolds.realProjectiveThreeSpace_cwComplexSpace
+theorem fact77 : TopologyByExample.CWComplexSpace TopologyByExample.RealProjectiveThreeSpace := TopologyByExample.CWManifolds.realProjectiveThreeSpace_cwComplexSpace
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
-theorem fact81 : LocallyCompactSpace Circle := by
-  have h109 : (TopologyByExample.CWComplexSpace Circle) → (CompactSpace Circle) → (LocallyCompactSpace Circle) := by
+theorem fact78 : LocallyCompactSpace Circle := by
+  have h107 : (TopologyByExample.CWComplexSpace Circle) → (CompactSpace Circle) → (LocallyCompactSpace Circle) := by
     clear * -
     let X : Type _ := Circle
     intro h1 h2
     let : TopologyByExample.CWComplexSpace Circle := h1
     let : CompactSpace Circle := h2
     exact («conditional_rule.cw-complex-compact-implies-locally-compact» (X := X) : LocallyCompactSpace Circle)
-  have h108 : LocallyCompactSpace Circle := propLogic16 (CompactSpace Circle) (TopologyByExample.CWComplexSpace Circle) (LocallyCompactSpace Circle) fact69 fact70 h109
-  exact h108
+  have h106 : LocallyCompactSpace Circle := propLogic15 (CompactSpace Circle) (TopologyByExample.CWComplexSpace Circle) (LocallyCompactSpace Circle) fact66 fact67 h107
+  exact h106
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
-theorem fact82 : TopologyByExample.CWComplexSpace (Circle × TopologyByExample.RealProjectiveThreeSpace) := by
-  have h110 : (((TopologyByExample.CWComplexSpace Circle) → (TopologyByExample.CWComplexSpace TopologyByExample.RealProjectiveThreeSpace) → (LocallyCompactSpace Circle) → (TopologyByExample.CWComplexSpace (Circle × TopologyByExample.RealProjectiveThreeSpace))) ∧ ((TopologyByExample.CWComplexSpace Circle) → (TopologyByExample.CWComplexSpace TopologyByExample.RealProjectiveThreeSpace) → (LocallyCompactSpace TopologyByExample.RealProjectiveThreeSpace) → (TopologyByExample.CWComplexSpace (Circle × TopologyByExample.RealProjectiveThreeSpace)))) := by
+theorem fact79 : TopologyByExample.CWComplexSpace (Circle × TopologyByExample.RealProjectiveThreeSpace) := by
+  have h108 : (((TopologyByExample.CWComplexSpace Circle) → (TopologyByExample.CWComplexSpace TopologyByExample.RealProjectiveThreeSpace) → (LocallyCompactSpace Circle) → (TopologyByExample.CWComplexSpace (Circle × TopologyByExample.RealProjectiveThreeSpace))) ∧ ((TopologyByExample.CWComplexSpace Circle) → (TopologyByExample.CWComplexSpace TopologyByExample.RealProjectiveThreeSpace) → (LocallyCompactSpace TopologyByExample.RealProjectiveThreeSpace) → (TopologyByExample.CWComplexSpace (Circle × TopologyByExample.RealProjectiveThreeSpace)))) := by
     clear * -
     let X : Type _ := Circle
     let Y : Type _ := TopologyByExample.RealProjectiveThreeSpace
     exact («conditional_rule.product-cw-complex-locally-compact» (X := X) (Y := Y) : ((TopologyByExample.CWComplexSpace Circle) → (TopologyByExample.CWComplexSpace TopologyByExample.RealProjectiveThreeSpace) → (LocallyCompactSpace Circle) → (TopologyByExample.CWComplexSpace (Circle × TopologyByExample.RealProjectiveThreeSpace))) ∧ ((TopologyByExample.CWComplexSpace Circle) → (TopologyByExample.CWComplexSpace TopologyByExample.RealProjectiveThreeSpace) → (LocallyCompactSpace TopologyByExample.RealProjectiveThreeSpace) → (TopologyByExample.CWComplexSpace (Circle × TopologyByExample.RealProjectiveThreeSpace))))
-  have h107 : TopologyByExample.CWComplexSpace (Circle × TopologyByExample.RealProjectiveThreeSpace) := propLogic17 (TopologyByExample.CWComplexSpace Circle) (TopologyByExample.CWComplexSpace (Circle × TopologyByExample.RealProjectiveThreeSpace)) (TopologyByExample.CWComplexSpace TopologyByExample.RealProjectiveThreeSpace) (LocallyCompactSpace Circle) (LocallyCompactSpace TopologyByExample.RealProjectiveThreeSpace) fact69 fact80 fact81 h110
-  exact h107
+  have h105 : TopologyByExample.CWComplexSpace (Circle × TopologyByExample.RealProjectiveThreeSpace) := propLogic16 (TopologyByExample.CWComplexSpace Circle) (TopologyByExample.CWComplexSpace (Circle × TopologyByExample.RealProjectiveThreeSpace)) (TopologyByExample.CWComplexSpace TopologyByExample.RealProjectiveThreeSpace) (LocallyCompactSpace Circle) (LocallyCompactSpace TopologyByExample.RealProjectiveThreeSpace) fact66 fact77 fact78 h108
+  exact h105
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
-theorem fact83 : PreconnectedSpace Circle := by
+theorem fact80 : TopologyByExample.ArcConnectedSpace Circle := TopologyByExample.arcConnectedSpace_circle
+set_option maxHeartbeats 0 in
+-- The generated table or proof scales with the selected finite theory and witness inventory.
+theorem fact81 : TopologyByExample.PathPreconnectedSpace Circle := by
+  have h112 : (TopologyByExample.ArcConnectedSpace Circle) → (TopologyByExample.PathPreconnectedSpace Circle) := by
+    clear * -
+    let X : Type _ := Circle
+    intro h1
+    let : TopologyByExample.ArcConnectedSpace Circle := h1
+    exact («conditional_rule.arc-connected-implies-path-connected» (X := X) : TopologyByExample.PathPreconnectedSpace Circle)
+  have h111 : TopologyByExample.PathPreconnectedSpace Circle := propLogic7 (TopologyByExample.ArcConnectedSpace Circle) (TopologyByExample.PathPreconnectedSpace Circle) fact80 h112
+  exact h111
+set_option maxHeartbeats 0 in
+-- The generated table or proof scales with the selected finite theory and witness inventory.
+theorem fact82 : PreconnectedSpace Circle := by
   have h113 : (TopologyByExample.PathPreconnectedSpace Circle) → (PreconnectedSpace Circle) := by
     clear * -
     let X : Type _ := Circle
     intro h1
     let : TopologyByExample.PathPreconnectedSpace Circle := h1
     exact («conditional_rule.path-connected-implies-connected» (X := X) : PreconnectedSpace Circle)
-  have h112 : PreconnectedSpace Circle := propLogic3 (PreconnectedSpace Circle) (TopologyByExample.PathPreconnectedSpace Circle) fact30 h113
-  exact h112
+  have h110 : PreconnectedSpace Circle := propLogic3 (PreconnectedSpace Circle) (TopologyByExample.PathPreconnectedSpace Circle) fact81 h113
+  exact h110
+set_option maxHeartbeats 0 in
+-- The generated table or proof scales with the selected finite theory and witness inventory.
+theorem fact83 : TopologyByExample.PathPreconnectedSpace TopologyByExample.RealProjectiveThreeSpace := TopologyByExample.pathPreconnectedSpace_iff_isEmpty_or_pathConnectedSpace.mpr (Or.inr TopologyByExample.CWManifolds.realProjectiveThreeSpace_pathConnectedSpace)
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
 theorem fact84 : PreconnectedSpace TopologyByExample.RealProjectiveThreeSpace := by
@@ -3435,7 +3571,7 @@ theorem fact84 : PreconnectedSpace TopologyByExample.RealProjectiveThreeSpace :=
     intro h1
     let : TopologyByExample.PathPreconnectedSpace TopologyByExample.RealProjectiveThreeSpace := h1
     exact («conditional_rule.path-connected-implies-connected» (X := X) : PreconnectedSpace TopologyByExample.RealProjectiveThreeSpace)
-  have h114 : PreconnectedSpace TopologyByExample.RealProjectiveThreeSpace := propLogic3 (PreconnectedSpace TopologyByExample.RealProjectiveThreeSpace) (TopologyByExample.PathPreconnectedSpace TopologyByExample.RealProjectiveThreeSpace) fact34 h115
+  have h114 : PreconnectedSpace TopologyByExample.RealProjectiveThreeSpace := propLogic3 (PreconnectedSpace TopologyByExample.RealProjectiveThreeSpace) (TopologyByExample.PathPreconnectedSpace TopologyByExample.RealProjectiveThreeSpace) fact83 h115
   exact h114
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
@@ -3448,8 +3584,8 @@ theorem fact85 : PreconnectedSpace (Circle × TopologyByExample.RealProjectiveTh
     let : PreconnectedSpace Circle := h1
     let : PreconnectedSpace TopologyByExample.RealProjectiveThreeSpace := h2
     exact («conditional_rule.product-connected.forward» (X := X) (Y := Y) : PreconnectedSpace (Circle × TopologyByExample.RealProjectiveThreeSpace))
-  have h111 : PreconnectedSpace (Circle × TopologyByExample.RealProjectiveThreeSpace) := propLogic13 (PreconnectedSpace Circle) (PreconnectedSpace (Circle × TopologyByExample.RealProjectiveThreeSpace)) (PreconnectedSpace TopologyByExample.RealProjectiveThreeSpace) fact83 fact84 h116
-  exact h111
+  have h109 : PreconnectedSpace (Circle × TopologyByExample.RealProjectiveThreeSpace) := propLogic12 (PreconnectedSpace Circle) (PreconnectedSpace (Circle × TopologyByExample.RealProjectiveThreeSpace)) (PreconnectedSpace TopologyByExample.RealProjectiveThreeSpace) fact82 fact84 h116
+  exact h109
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
 theorem fact86 : CompactSpace (Circle × TopologyByExample.RealProjectiveThreeSpace) := by
@@ -3461,7 +3597,7 @@ theorem fact86 : CompactSpace (Circle × TopologyByExample.RealProjectiveThreeSp
     let : CompactSpace Circle := h1
     let : CompactSpace TopologyByExample.RealProjectiveThreeSpace := h2
     exact («conditional_rule.product-compact.forward» (X := X) (Y := Y) : CompactSpace (Circle × TopologyByExample.RealProjectiveThreeSpace))
-  have h117 : CompactSpace (Circle × TopologyByExample.RealProjectiveThreeSpace) := propLogic13 (CompactSpace Circle) (CompactSpace (Circle × TopologyByExample.RealProjectiveThreeSpace)) (CompactSpace TopologyByExample.RealProjectiveThreeSpace) fact70 fact75 h118
+  have h117 : CompactSpace (Circle × TopologyByExample.RealProjectiveThreeSpace) := propLogic12 (CompactSpace Circle) (CompactSpace (Circle × TopologyByExample.RealProjectiveThreeSpace)) (CompactSpace TopologyByExample.RealProjectiveThreeSpace) fact67 fact72 h118
   exact h117
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
@@ -3489,17 +3625,17 @@ theorem fact89 : ¬(SimplyConnectedSpace (Circle × TopologyByExample.ThreeSpher
   exact h121
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
-theorem fact90 : SimplyConnectedSpace TopologyByExample.ThreeSphere := TopologyByExample.CWManifolds.threeSphere_simplyConnected
+theorem fact90 : TopologyByExample.AdmitsTopologicalGroupStructure TopologyByExample.ThreeSphere := TopologyByExample.CWManifolds.threeSphere_admitsTopologicalGroupStructure
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
 theorem fact91 : TopologyByExample.AbelianFundamentalGroupSpace TopologyByExample.ThreeSphere := by
-  have h125 : (SimplyConnectedSpace TopologyByExample.ThreeSphere) → (TopologyByExample.AbelianFundamentalGroupSpace TopologyByExample.ThreeSphere) := by
+  have h125 : (TopologyByExample.AdmitsTopologicalGroupStructure TopologyByExample.ThreeSphere) → (TopologyByExample.AbelianFundamentalGroupSpace TopologyByExample.ThreeSphere) := by
     clear * -
     let X : Type _ := TopologyByExample.ThreeSphere
     intro h1
-    let : SimplyConnectedSpace TopologyByExample.ThreeSphere := h1
-    exact («conditional_rule.simply-connected-implies-abelian-fundamental-group» (X := X) : TopologyByExample.AbelianFundamentalGroupSpace TopologyByExample.ThreeSphere)
-  have h124 : TopologyByExample.AbelianFundamentalGroupSpace TopologyByExample.ThreeSphere := propLogic3 (TopologyByExample.AbelianFundamentalGroupSpace TopologyByExample.ThreeSphere) (SimplyConnectedSpace TopologyByExample.ThreeSphere) fact90 h125
+    let : TopologyByExample.AdmitsTopologicalGroupStructure TopologyByExample.ThreeSphere := h1
+    exact («conditional_rule.admits-topological-group-structure-implies-abelian-fundamental-group» (X := X) : TopologyByExample.AbelianFundamentalGroupSpace TopologyByExample.ThreeSphere)
+  have h124 : TopologyByExample.AbelianFundamentalGroupSpace TopologyByExample.ThreeSphere := propLogic3 (TopologyByExample.AbelianFundamentalGroupSpace TopologyByExample.ThreeSphere) (TopologyByExample.AdmitsTopologicalGroupStructure TopologyByExample.ThreeSphere) fact90 h125
   exact h124
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
@@ -3509,7 +3645,7 @@ theorem condition92 : Nonempty TopologyByExample.ThreeSphere := by
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
 theorem fact93 : TopologyByExample.AbelianFundamentalGroupSpace (Circle × TopologyByExample.ThreeSphere) := by
-  have h126 : Nonempty Circle := condition38
+  have h126 : Nonempty Circle := condition33
   have h128 : Nonempty TopologyByExample.ThreeSphere := condition92
   have h129 : ((TopologyByExample.AbelianFundamentalGroupSpace (Circle × TopologyByExample.ThreeSphere)) ↔ (TopologyByExample.AbelianFundamentalGroupSpace Circle) ∧ (TopologyByExample.AbelianFundamentalGroupSpace TopologyByExample.ThreeSphere)) := by
     clear * - h126 h128
@@ -3518,12 +3654,12 @@ theorem fact93 : TopologyByExample.AbelianFundamentalGroupSpace (Circle × Topol
     let : Nonempty Circle := h126
     let : Nonempty TopologyByExample.ThreeSphere := h128
     exact («conditional_rule.product-abelian-fundamental-group» (X := X) (Y := Y) : (TopologyByExample.AbelianFundamentalGroupSpace (Circle × TopologyByExample.ThreeSphere)) ↔ (TopologyByExample.AbelianFundamentalGroupSpace Circle) ∧ (TopologyByExample.AbelianFundamentalGroupSpace TopologyByExample.ThreeSphere))
-  have h123 : TopologyByExample.AbelianFundamentalGroupSpace (Circle × TopologyByExample.ThreeSphere) := propLogic7 (TopologyByExample.AbelianFundamentalGroupSpace Circle) (TopologyByExample.AbelianFundamentalGroupSpace (Circle × TopologyByExample.ThreeSphere)) (TopologyByExample.AbelianFundamentalGroupSpace TopologyByExample.ThreeSphere) fact33 fact91 h129
+  have h123 : TopologyByExample.AbelianFundamentalGroupSpace (Circle × TopologyByExample.ThreeSphere) := propLogic5 (TopologyByExample.AbelianFundamentalGroupSpace Circle) (TopologyByExample.AbelianFundamentalGroupSpace (Circle × TopologyByExample.ThreeSphere)) (TopologyByExample.AbelianFundamentalGroupSpace TopologyByExample.ThreeSphere) fact30 fact91 h129
   exact h123
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
 theorem fact94 : ¬(TopologyByExample.FiniteFundamentalGroupSpace (Circle × TopologyByExample.ThreeSphere)) := by
-  have h131 : Nonempty Circle := condition38
+  have h131 : Nonempty Circle := condition33
   have h132 : Nonempty TopologyByExample.ThreeSphere := condition92
   have h133 : ((TopologyByExample.FiniteFundamentalGroupSpace (Circle × TopologyByExample.ThreeSphere)) ↔ (TopologyByExample.FiniteFundamentalGroupSpace Circle) ∧ (TopologyByExample.FiniteFundamentalGroupSpace TopologyByExample.ThreeSphere)) := by
     clear * - h131 h132
@@ -3539,19 +3675,22 @@ set_option maxHeartbeats 0 in
 theorem fact95 : TopologyByExample.TorsionFreeFundamentalGroupSpace Circle := TopologyByExample.CWManifolds.circle_torsionFreeFundamentalGroup
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
-theorem fact96 : TopologyByExample.TorsionFreeFundamentalGroupSpace TopologyByExample.ThreeSphere := by
+theorem fact96 : SimplyConnectedSpace TopologyByExample.ThreeSphere := TopologyByExample.CWManifolds.threeSphere_simplyConnected
+set_option maxHeartbeats 0 in
+-- The generated table or proof scales with the selected finite theory and witness inventory.
+theorem fact97 : TopologyByExample.TorsionFreeFundamentalGroupSpace TopologyByExample.ThreeSphere := by
   have h136 : (SimplyConnectedSpace TopologyByExample.ThreeSphere) → (TopologyByExample.TorsionFreeFundamentalGroupSpace TopologyByExample.ThreeSphere) := by
     clear * -
     let X : Type _ := TopologyByExample.ThreeSphere
     intro h1
     let : SimplyConnectedSpace TopologyByExample.ThreeSphere := h1
     exact («conditional_rule.simply-connected-implies-torsion-free-fundamental-group» (X := X) : TopologyByExample.TorsionFreeFundamentalGroupSpace TopologyByExample.ThreeSphere)
-  have h135 : TopologyByExample.TorsionFreeFundamentalGroupSpace TopologyByExample.ThreeSphere := propLogic5 (SimplyConnectedSpace TopologyByExample.ThreeSphere) (TopologyByExample.TorsionFreeFundamentalGroupSpace TopologyByExample.ThreeSphere) fact90 h136
+  have h135 : TopologyByExample.TorsionFreeFundamentalGroupSpace TopologyByExample.ThreeSphere := propLogic7 (SimplyConnectedSpace TopologyByExample.ThreeSphere) (TopologyByExample.TorsionFreeFundamentalGroupSpace TopologyByExample.ThreeSphere) fact96 h136
   exact h135
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
-theorem fact97 : TopologyByExample.TorsionFreeFundamentalGroupSpace (Circle × TopologyByExample.ThreeSphere) := by
-  have h137 : Nonempty Circle := condition38
+theorem fact98 : TopologyByExample.TorsionFreeFundamentalGroupSpace (Circle × TopologyByExample.ThreeSphere) := by
+  have h137 : Nonempty Circle := condition33
   have h138 : Nonempty TopologyByExample.ThreeSphere := condition92
   have h139 : ((TopologyByExample.TorsionFreeFundamentalGroupSpace (Circle × TopologyByExample.ThreeSphere)) ↔ (TopologyByExample.TorsionFreeFundamentalGroupSpace Circle) ∧ (TopologyByExample.TorsionFreeFundamentalGroupSpace TopologyByExample.ThreeSphere)) := by
     clear * - h137 h138
@@ -3560,15 +3699,15 @@ theorem fact97 : TopologyByExample.TorsionFreeFundamentalGroupSpace (Circle × T
     let : Nonempty Circle := h137
     let : Nonempty TopologyByExample.ThreeSphere := h138
     exact («conditional_rule.product-torsion-free-fundamental-group» (X := X) (Y := Y) : (TopologyByExample.TorsionFreeFundamentalGroupSpace (Circle × TopologyByExample.ThreeSphere)) ↔ (TopologyByExample.TorsionFreeFundamentalGroupSpace Circle) ∧ (TopologyByExample.TorsionFreeFundamentalGroupSpace TopologyByExample.ThreeSphere))
-  have h134 : TopologyByExample.TorsionFreeFundamentalGroupSpace (Circle × TopologyByExample.ThreeSphere) := propLogic7 (TopologyByExample.TorsionFreeFundamentalGroupSpace Circle) (TopologyByExample.TorsionFreeFundamentalGroupSpace (Circle × TopologyByExample.ThreeSphere)) (TopologyByExample.TorsionFreeFundamentalGroupSpace TopologyByExample.ThreeSphere) fact95 fact96 h139
+  have h134 : TopologyByExample.TorsionFreeFundamentalGroupSpace (Circle × TopologyByExample.ThreeSphere) := propLogic5 (TopologyByExample.TorsionFreeFundamentalGroupSpace Circle) (TopologyByExample.TorsionFreeFundamentalGroupSpace (Circle × TopologyByExample.ThreeSphere)) (TopologyByExample.TorsionFreeFundamentalGroupSpace TopologyByExample.ThreeSphere) fact95 fact97 h139
   exact h134
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
-theorem fact98 : ¬(TopologyByExample.AsphericalSpace TopologyByExample.ThreeSphere) := TopologyByExample.CWManifolds.threeSphere_not_aspherical
+theorem fact99 : ¬(TopologyByExample.AsphericalSpace TopologyByExample.ThreeSphere) := TopologyByExample.CWManifolds.threeSphere_not_aspherical
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
-theorem fact99 : ¬(TopologyByExample.AsphericalSpace (Circle × TopologyByExample.ThreeSphere)) := by
-  have h141 : Nonempty Circle := condition38
+theorem fact100 : ¬(TopologyByExample.AsphericalSpace (Circle × TopologyByExample.ThreeSphere)) := by
+  have h141 : Nonempty Circle := condition33
   have h142 : Nonempty TopologyByExample.ThreeSphere := condition92
   have h143 : ((TopologyByExample.AsphericalSpace (Circle × TopologyByExample.ThreeSphere)) ↔ (TopologyByExample.AsphericalSpace Circle) ∧ (TopologyByExample.AsphericalSpace TopologyByExample.ThreeSphere)) := by
     clear * - h141 h142
@@ -3577,11 +3716,8 @@ theorem fact99 : ¬(TopologyByExample.AsphericalSpace (Circle × TopologyByExamp
     let : Nonempty Circle := h141
     let : Nonempty TopologyByExample.ThreeSphere := h142
     exact («conditional_rule.product-aspherical» (X := X) (Y := Y) : (TopologyByExample.AsphericalSpace (Circle × TopologyByExample.ThreeSphere)) ↔ (TopologyByExample.AsphericalSpace Circle) ∧ (TopologyByExample.AsphericalSpace TopologyByExample.ThreeSphere))
-  have h140 : ¬(TopologyByExample.AsphericalSpace (Circle × TopologyByExample.ThreeSphere)) := propLogic8 (TopologyByExample.AsphericalSpace Circle) (TopologyByExample.AsphericalSpace (Circle × TopologyByExample.ThreeSphere)) (TopologyByExample.AsphericalSpace TopologyByExample.ThreeSphere) fact98 h143
+  have h140 : ¬(TopologyByExample.AsphericalSpace (Circle × TopologyByExample.ThreeSphere)) := propLogic6 (TopologyByExample.AsphericalSpace Circle) (TopologyByExample.AsphericalSpace (Circle × TopologyByExample.ThreeSphere)) (TopologyByExample.AsphericalSpace TopologyByExample.ThreeSphere) fact99 h143
   exact h140
-set_option maxHeartbeats 0 in
--- The generated table or proof scales with the selected finite theory and witness inventory.
-theorem fact100 : TopologyByExample.AdmitsTopologicalGroupStructure TopologyByExample.ThreeSphere := TopologyByExample.CWManifolds.threeSphere_admitsTopologicalGroupStructure
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
 theorem fact101 : TopologyByExample.AdmitsHSpaceStructure TopologyByExample.ThreeSphere := by
@@ -3591,7 +3727,7 @@ theorem fact101 : TopologyByExample.AdmitsHSpaceStructure TopologyByExample.Thre
     intro h1
     let : TopologyByExample.AdmitsTopologicalGroupStructure TopologyByExample.ThreeSphere := h1
     exact («conditional_rule.admits-group-implies-h-space» (X := X) : TopologyByExample.AdmitsHSpaceStructure TopologyByExample.ThreeSphere)
-  have h145 : TopologyByExample.AdmitsHSpaceStructure TopologyByExample.ThreeSphere := propLogic5 (TopologyByExample.AdmitsTopologicalGroupStructure TopologyByExample.ThreeSphere) (TopologyByExample.AdmitsHSpaceStructure TopologyByExample.ThreeSphere) fact100 h146
+  have h145 : TopologyByExample.AdmitsHSpaceStructure TopologyByExample.ThreeSphere := propLogic7 (TopologyByExample.AdmitsTopologicalGroupStructure TopologyByExample.ThreeSphere) (TopologyByExample.AdmitsHSpaceStructure TopologyByExample.ThreeSphere) fact90 h146
   exact h145
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
@@ -3601,7 +3737,7 @@ theorem fact102 : TopologyByExample.AdmitsHSpaceStructure (Circle × TopologyByE
     let X : Type _ := Circle
     let Y : Type _ := TopologyByExample.ThreeSphere
     exact («conditional_rule.product-h-space» (X := X) (Y := Y) : (TopologyByExample.AdmitsHSpaceStructure (Circle × TopologyByExample.ThreeSphere)) ↔ (TopologyByExample.AdmitsHSpaceStructure Circle) ∧ (TopologyByExample.AdmitsHSpaceStructure TopologyByExample.ThreeSphere))
-  have h144 : TopologyByExample.AdmitsHSpaceStructure (Circle × TopologyByExample.ThreeSphere) := propLogic7 (TopologyByExample.AdmitsHSpaceStructure Circle) (TopologyByExample.AdmitsHSpaceStructure (Circle × TopologyByExample.ThreeSphere)) (TopologyByExample.AdmitsHSpaceStructure TopologyByExample.ThreeSphere) fact32 fact101 h147
+  have h144 : TopologyByExample.AdmitsHSpaceStructure (Circle × TopologyByExample.ThreeSphere) := propLogic5 (TopologyByExample.AdmitsHSpaceStructure Circle) (TopologyByExample.AdmitsHSpaceStructure (Circle × TopologyByExample.ThreeSphere)) (TopologyByExample.AdmitsHSpaceStructure TopologyByExample.ThreeSphere) fact41 fact101 h147
   exact h144
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
@@ -3617,7 +3753,7 @@ theorem fact103 : ¬(TopologyByExample.AcyclicSpace (Circle × TopologyByExample
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
 theorem fact104 : ¬(TopologyByExample.TrivialFirstHomologySpace (Circle × TopologyByExample.ThreeSphere)) := by
-  have h151 : Nonempty Circle := condition38
+  have h151 : Nonempty Circle := condition33
   have h152 : Nonempty TopologyByExample.ThreeSphere := condition92
   have h153 : (((TopologyByExample.TrivialFirstHomologySpace (Circle × TopologyByExample.ThreeSphere)) → (TopologyByExample.TrivialFirstHomologySpace Circle)) ∧ ((TopologyByExample.TrivialFirstHomologySpace (Circle × TopologyByExample.ThreeSphere)) → (TopologyByExample.TrivialFirstHomologySpace TopologyByExample.ThreeSphere))) := by
     clear * - h151 h152
@@ -3626,7 +3762,7 @@ theorem fact104 : ¬(TopologyByExample.TrivialFirstHomologySpace (Circle × Topo
     let : Nonempty Circle := h151
     let : Nonempty TopologyByExample.ThreeSphere := h152
     exact («conditional_rule.product-trivial-first-homology-reflects» (X := X) (Y := Y) : ((TopologyByExample.TrivialFirstHomologySpace (Circle × TopologyByExample.ThreeSphere)) → (TopologyByExample.TrivialFirstHomologySpace Circle)) ∧ ((TopologyByExample.TrivialFirstHomologySpace (Circle × TopologyByExample.ThreeSphere)) → (TopologyByExample.TrivialFirstHomologySpace TopologyByExample.ThreeSphere)))
-  have h150 : ¬(TopologyByExample.TrivialFirstHomologySpace (Circle × TopologyByExample.ThreeSphere)) := propLogic9 (TopologyByExample.TrivialFirstHomologySpace Circle) (TopologyByExample.TrivialFirstHomologySpace (Circle × TopologyByExample.ThreeSphere)) (TopologyByExample.TrivialFirstHomologySpace TopologyByExample.ThreeSphere) fact48 h153
+  have h150 : ¬(TopologyByExample.TrivialFirstHomologySpace (Circle × TopologyByExample.ThreeSphere)) := propLogic8 (TopologyByExample.TrivialFirstHomologySpace Circle) (TopologyByExample.TrivialFirstHomologySpace (Circle × TopologyByExample.ThreeSphere)) (TopologyByExample.TrivialFirstHomologySpace TopologyByExample.ThreeSphere) fact45 h153
   exact h150
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
@@ -3642,7 +3778,7 @@ theorem fact107 : ¬(TopologyByExample.FixedPointProperty (Circle × TopologyByE
     let X : Type _ := Circle
     let Y : Type _ := TopologyByExample.ThreeSphere
     exact («conditional_rule.product-not-fixed-point-property-clauses» (X := X) (Y := Y) : ((TopologyByExample.FixedPointProperty (Circle × TopologyByExample.ThreeSphere)) → (TopologyByExample.FixedPointProperty Circle)) ∧ ((TopologyByExample.FixedPointProperty (Circle × TopologyByExample.ThreeSphere)) → (TopologyByExample.FixedPointProperty TopologyByExample.ThreeSphere)))
-  have h154 : ¬(TopologyByExample.FixedPointProperty (Circle × TopologyByExample.ThreeSphere)) := propLogic9 (TopologyByExample.FixedPointProperty Circle) (TopologyByExample.FixedPointProperty (Circle × TopologyByExample.ThreeSphere)) (TopologyByExample.FixedPointProperty TopologyByExample.ThreeSphere) fact55 h155
+  have h154 : ¬(TopologyByExample.FixedPointProperty (Circle × TopologyByExample.ThreeSphere)) := propLogic8 (TopologyByExample.FixedPointProperty Circle) (TopologyByExample.FixedPointProperty (Circle × TopologyByExample.ThreeSphere)) (TopologyByExample.FixedPointProperty TopologyByExample.ThreeSphere) fact52 h155
   exact h154
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
@@ -3654,7 +3790,7 @@ theorem fact108 : ¬(DiscreteTopology (Circle × TopologyByExample.ThreeSphere))
     let Y : Type _ := TopologyByExample.ThreeSphere
     let : Nonempty TopologyByExample.ThreeSphere := h158
     exact («conditional_rule.product-discrete-first-factor» (X := X) (Y := Y) : ((DiscreteTopology (Circle × TopologyByExample.ThreeSphere)) → (DiscreteTopology Circle)))
-  have h157 : ¬(DiscreteTopology (Circle × TopologyByExample.ThreeSphere)) := propLogic12 (DiscreteTopology Circle) (DiscreteTopology (Circle × TopologyByExample.ThreeSphere)) fact58 h159
+  have h157 : ¬(DiscreteTopology (Circle × TopologyByExample.ThreeSphere)) := propLogic11 (DiscreteTopology Circle) (DiscreteTopology (Circle × TopologyByExample.ThreeSphere)) fact55 h159
   exact h157
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
@@ -3673,7 +3809,7 @@ theorem fact110 : ¬(TopologyByExample.DimAtMostOneSpace TopologyByExample.Three
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
 theorem fact111 : ¬(TopologyByExample.DimAtMostOneSpace (Circle × TopologyByExample.ThreeSphere)) := by
-  have h162 : Nonempty Circle := condition38
+  have h162 : Nonempty Circle := condition33
   have h163 : Nonempty TopologyByExample.ThreeSphere := condition92
   have h164 : (((TopologyByExample.DimAtMostOneSpace (Circle × TopologyByExample.ThreeSphere)) → (TopologyByExample.DimAtMostOneSpace Circle)) ∧ ((TopologyByExample.DimAtMostOneSpace (Circle × TopologyByExample.ThreeSphere)) → (TopologyByExample.DimAtMostOneSpace TopologyByExample.ThreeSphere))) := by
     clear * - h162 h163
@@ -3682,7 +3818,7 @@ theorem fact111 : ¬(TopologyByExample.DimAtMostOneSpace (Circle × TopologyByEx
     let : Nonempty Circle := h162
     let : Nonempty TopologyByExample.ThreeSphere := h163
     exact («conditional_rule.product-dim-at-most-one-reflects» (X := X) (Y := Y) : ((TopologyByExample.DimAtMostOneSpace (Circle × TopologyByExample.ThreeSphere)) → (TopologyByExample.DimAtMostOneSpace Circle)) ∧ ((TopologyByExample.DimAtMostOneSpace (Circle × TopologyByExample.ThreeSphere)) → (TopologyByExample.DimAtMostOneSpace TopologyByExample.ThreeSphere)))
-  have h161 : ¬(TopologyByExample.DimAtMostOneSpace (Circle × TopologyByExample.ThreeSphere)) := propLogic10 (TopologyByExample.DimAtMostOneSpace Circle) (TopologyByExample.DimAtMostOneSpace (Circle × TopologyByExample.ThreeSphere)) (TopologyByExample.DimAtMostOneSpace TopologyByExample.ThreeSphere) fact110 h164
+  have h161 : ¬(TopologyByExample.DimAtMostOneSpace (Circle × TopologyByExample.ThreeSphere)) := propLogic9 (TopologyByExample.DimAtMostOneSpace Circle) (TopologyByExample.DimAtMostOneSpace (Circle × TopologyByExample.ThreeSphere)) (TopologyByExample.DimAtMostOneSpace TopologyByExample.ThreeSphere) fact110 h164
   exact h161
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
@@ -3693,7 +3829,7 @@ theorem fact112 : TopologyByExample.BihomogeneousSpace TopologyByExample.ThreeSp
     intro h1
     let : TopologyByExample.AdmitsTopologicalGroupStructure TopologyByExample.ThreeSphere := h1
     exact («conditional_rule.admits-topological-group-structure-implies-bihomogeneous» (X := X) : TopologyByExample.BihomogeneousSpace TopologyByExample.ThreeSphere)
-  have h167 : TopologyByExample.BihomogeneousSpace TopologyByExample.ThreeSphere := propLogic5 (TopologyByExample.AdmitsTopologicalGroupStructure TopologyByExample.ThreeSphere) (TopologyByExample.BihomogeneousSpace TopologyByExample.ThreeSphere) fact100 h168
+  have h167 : TopologyByExample.BihomogeneousSpace TopologyByExample.ThreeSphere := propLogic7 (TopologyByExample.AdmitsTopologicalGroupStructure TopologyByExample.ThreeSphere) (TopologyByExample.BihomogeneousSpace TopologyByExample.ThreeSphere) fact90 h168
   exact h167
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
@@ -3704,7 +3840,7 @@ theorem fact113 : TopologyByExample.HomogeneousSpace TopologyByExample.ThreeSphe
     intro h1
     let : TopologyByExample.BihomogeneousSpace TopologyByExample.ThreeSphere := h1
     exact («conditional_rule.bihomogeneous-implies-homogeneous» (X := X) : TopologyByExample.HomogeneousSpace TopologyByExample.ThreeSphere)
-  have h166 : TopologyByExample.HomogeneousSpace TopologyByExample.ThreeSphere := propLogic5 (TopologyByExample.BihomogeneousSpace TopologyByExample.ThreeSphere) (TopologyByExample.HomogeneousSpace TopologyByExample.ThreeSphere) fact112 h169
+  have h166 : TopologyByExample.HomogeneousSpace TopologyByExample.ThreeSphere := propLogic7 (TopologyByExample.BihomogeneousSpace TopologyByExample.ThreeSphere) (TopologyByExample.HomogeneousSpace TopologyByExample.ThreeSphere) fact112 h169
   exact h166
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
@@ -3717,7 +3853,7 @@ theorem fact114 : TopologyByExample.HomogeneousSpace (Circle × TopologyByExampl
     let : TopologyByExample.HomogeneousSpace Circle := h1
     let : TopologyByExample.HomogeneousSpace TopologyByExample.ThreeSphere := h2
     exact («conditional_rule.product-homogeneous» (X := X) (Y := Y) : TopologyByExample.HomogeneousSpace (Circle × TopologyByExample.ThreeSphere))
-  have h165 : TopologyByExample.HomogeneousSpace (Circle × TopologyByExample.ThreeSphere) := propLogic13 (TopologyByExample.HomogeneousSpace Circle) (TopologyByExample.HomogeneousSpace (Circle × TopologyByExample.ThreeSphere)) (TopologyByExample.HomogeneousSpace TopologyByExample.ThreeSphere) fact64 fact113 h170
+  have h165 : TopologyByExample.HomogeneousSpace (Circle × TopologyByExample.ThreeSphere) := propLogic12 (TopologyByExample.HomogeneousSpace Circle) (TopologyByExample.HomogeneousSpace (Circle × TopologyByExample.ThreeSphere)) (TopologyByExample.HomogeneousSpace TopologyByExample.ThreeSphere) fact61 fact113 h170
   exact h165
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
@@ -3730,7 +3866,7 @@ theorem fact115 : TopologyByExample.AdmitsTopologicalGroupStructure (Circle × T
     let : TopologyByExample.AdmitsTopologicalGroupStructure Circle := h1
     let : TopologyByExample.AdmitsTopologicalGroupStructure TopologyByExample.ThreeSphere := h2
     exact («conditional_rule.product-admits-topological-group-structure» (X := X) (Y := Y) : TopologyByExample.AdmitsTopologicalGroupStructure (Circle × TopologyByExample.ThreeSphere))
-  have h171 : TopologyByExample.AdmitsTopologicalGroupStructure (Circle × TopologyByExample.ThreeSphere) := propLogic13 (TopologyByExample.AdmitsTopologicalGroupStructure Circle) (TopologyByExample.AdmitsTopologicalGroupStructure (Circle × TopologyByExample.ThreeSphere)) (TopologyByExample.AdmitsTopologicalGroupStructure TopologyByExample.ThreeSphere) fact31 fact100 h172
+  have h171 : TopologyByExample.AdmitsTopologicalGroupStructure (Circle × TopologyByExample.ThreeSphere) := propLogic12 (TopologyByExample.AdmitsTopologicalGroupStructure Circle) (TopologyByExample.AdmitsTopologicalGroupStructure (Circle × TopologyByExample.ThreeSphere)) (TopologyByExample.AdmitsTopologicalGroupStructure TopologyByExample.ThreeSphere) fact29 fact90 h172
   exact h171
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
@@ -3759,7 +3895,7 @@ theorem fact119 : TopologyByExample.FinitelyManyOrbitsSpace TopologyByExample.Th
     let : TopologyByExample.OpenOrbitsSpace TopologyByExample.ThreeSphere := h1
     let : CompactSpace TopologyByExample.ThreeSphere := h2
     exact («conditional_rule.open-orbits-compact-implies-finitely-many-orbits» (X := X) : TopologyByExample.FinitelyManyOrbitsSpace TopologyByExample.ThreeSphere)
-  have h174 : TopologyByExample.FinitelyManyOrbitsSpace TopologyByExample.ThreeSphere := propLogic15 (CompactSpace TopologyByExample.ThreeSphere) (TopologyByExample.FinitelyManyOrbitsSpace TopologyByExample.ThreeSphere) (TopologyByExample.OpenOrbitsSpace TopologyByExample.ThreeSphere) fact117 fact118 h177
+  have h174 : TopologyByExample.FinitelyManyOrbitsSpace TopologyByExample.ThreeSphere := propLogic14 (CompactSpace TopologyByExample.ThreeSphere) (TopologyByExample.FinitelyManyOrbitsSpace TopologyByExample.ThreeSphere) (TopologyByExample.OpenOrbitsSpace TopologyByExample.ThreeSphere) fact117 fact118 h177
   exact h174
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
@@ -3772,12 +3908,12 @@ theorem fact120 : TopologyByExample.FinitelyManyOrbitsSpace (Circle × TopologyB
     let : TopologyByExample.FinitelyManyOrbitsSpace Circle := h1
     let : TopologyByExample.FinitelyManyOrbitsSpace TopologyByExample.ThreeSphere := h2
     exact («conditional_rule.product-finitely-many-orbits» (X := X) (Y := Y) : TopologyByExample.FinitelyManyOrbitsSpace (Circle × TopologyByExample.ThreeSphere))
-  have h173 : TopologyByExample.FinitelyManyOrbitsSpace (Circle × TopologyByExample.ThreeSphere) := propLogic13 (TopologyByExample.FinitelyManyOrbitsSpace Circle) (TopologyByExample.FinitelyManyOrbitsSpace (Circle × TopologyByExample.ThreeSphere)) (TopologyByExample.FinitelyManyOrbitsSpace TopologyByExample.ThreeSphere) fact72 fact119 h178
+  have h173 : TopologyByExample.FinitelyManyOrbitsSpace (Circle × TopologyByExample.ThreeSphere) := propLogic12 (TopologyByExample.FinitelyManyOrbitsSpace Circle) (TopologyByExample.FinitelyManyOrbitsSpace (Circle × TopologyByExample.ThreeSphere)) (TopologyByExample.FinitelyManyOrbitsSpace TopologyByExample.ThreeSphere) fact69 fact119 h178
   exact h173
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
 theorem fact121 : ¬(TopologyByExample.HomeomorphismFixedPointProperty (Circle × TopologyByExample.ThreeSphere)) := by
-  have h180 : Nonempty Circle := condition38
+  have h180 : Nonempty Circle := condition33
   have h181 : Nonempty TopologyByExample.ThreeSphere := condition92
   have h182 : (((TopologyByExample.HomeomorphismFixedPointProperty (Circle × TopologyByExample.ThreeSphere)) → (TopologyByExample.HomeomorphismFixedPointProperty Circle)) ∧ ((TopologyByExample.HomeomorphismFixedPointProperty (Circle × TopologyByExample.ThreeSphere)) → (TopologyByExample.HomeomorphismFixedPointProperty TopologyByExample.ThreeSphere))) := by
     clear * - h180 h181
@@ -3786,7 +3922,7 @@ theorem fact121 : ¬(TopologyByExample.HomeomorphismFixedPointProperty (Circle �
     let : Nonempty Circle := h180
     let : Nonempty TopologyByExample.ThreeSphere := h181
     exact («conditional_rule.product-hfpp-reflects» (X := X) (Y := Y) : ((TopologyByExample.HomeomorphismFixedPointProperty (Circle × TopologyByExample.ThreeSphere)) → (TopologyByExample.HomeomorphismFixedPointProperty Circle)) ∧ ((TopologyByExample.HomeomorphismFixedPointProperty (Circle × TopologyByExample.ThreeSphere)) → (TopologyByExample.HomeomorphismFixedPointProperty TopologyByExample.ThreeSphere)))
-  have h179 : ¬(TopologyByExample.HomeomorphismFixedPointProperty (Circle × TopologyByExample.ThreeSphere)) := propLogic9 (TopologyByExample.HomeomorphismFixedPointProperty Circle) (TopologyByExample.HomeomorphismFixedPointProperty (Circle × TopologyByExample.ThreeSphere)) (TopologyByExample.HomeomorphismFixedPointProperty TopologyByExample.ThreeSphere) fact78 h182
+  have h179 : ¬(TopologyByExample.HomeomorphismFixedPointProperty (Circle × TopologyByExample.ThreeSphere)) := propLogic8 (TopologyByExample.HomeomorphismFixedPointProperty Circle) (TopologyByExample.HomeomorphismFixedPointProperty (Circle × TopologyByExample.ThreeSphere)) (TopologyByExample.HomeomorphismFixedPointProperty TopologyByExample.ThreeSphere) fact75 h182
   exact h179
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
@@ -3799,7 +3935,7 @@ theorem fact123 : TopologyByExample.CWComplexSpace (Circle × TopologyByExample.
     let X : Type _ := Circle
     let Y : Type _ := TopologyByExample.ThreeSphere
     exact («conditional_rule.product-cw-complex-locally-compact» (X := X) (Y := Y) : ((TopologyByExample.CWComplexSpace Circle) → (TopologyByExample.CWComplexSpace TopologyByExample.ThreeSphere) → (LocallyCompactSpace Circle) → (TopologyByExample.CWComplexSpace (Circle × TopologyByExample.ThreeSphere))) ∧ ((TopologyByExample.CWComplexSpace Circle) → (TopologyByExample.CWComplexSpace TopologyByExample.ThreeSphere) → (LocallyCompactSpace TopologyByExample.ThreeSphere) → (TopologyByExample.CWComplexSpace (Circle × TopologyByExample.ThreeSphere))))
-  have h183 : TopologyByExample.CWComplexSpace (Circle × TopologyByExample.ThreeSphere) := propLogic17 (TopologyByExample.CWComplexSpace Circle) (TopologyByExample.CWComplexSpace (Circle × TopologyByExample.ThreeSphere)) (TopologyByExample.CWComplexSpace TopologyByExample.ThreeSphere) (LocallyCompactSpace Circle) (LocallyCompactSpace TopologyByExample.ThreeSphere) fact69 fact122 fact81 h184
+  have h183 : TopologyByExample.CWComplexSpace (Circle × TopologyByExample.ThreeSphere) := propLogic16 (TopologyByExample.CWComplexSpace Circle) (TopologyByExample.CWComplexSpace (Circle × TopologyByExample.ThreeSphere)) (TopologyByExample.CWComplexSpace TopologyByExample.ThreeSphere) (LocallyCompactSpace Circle) (LocallyCompactSpace TopologyByExample.ThreeSphere) fact66 fact122 fact78 h184
   exact h183
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
@@ -3810,7 +3946,7 @@ theorem fact124 : PreconnectedSpace TopologyByExample.ThreeSphere := by
     intro h1
     let : SimplyConnectedSpace TopologyByExample.ThreeSphere := h1
     exact («conditional_rule.simply-connected-implies-connected» (X := X) : PreconnectedSpace TopologyByExample.ThreeSphere)
-  have h186 : PreconnectedSpace TopologyByExample.ThreeSphere := propLogic3 (PreconnectedSpace TopologyByExample.ThreeSphere) (SimplyConnectedSpace TopologyByExample.ThreeSphere) fact90 h187
+  have h186 : PreconnectedSpace TopologyByExample.ThreeSphere := propLogic3 (PreconnectedSpace TopologyByExample.ThreeSphere) (SimplyConnectedSpace TopologyByExample.ThreeSphere) fact96 h187
   exact h186
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
@@ -3823,7 +3959,7 @@ theorem fact125 : PreconnectedSpace (Circle × TopologyByExample.ThreeSphere) :=
     let : PreconnectedSpace Circle := h1
     let : PreconnectedSpace TopologyByExample.ThreeSphere := h2
     exact («conditional_rule.product-connected.forward» (X := X) (Y := Y) : PreconnectedSpace (Circle × TopologyByExample.ThreeSphere))
-  have h185 : PreconnectedSpace (Circle × TopologyByExample.ThreeSphere) := propLogic13 (PreconnectedSpace Circle) (PreconnectedSpace (Circle × TopologyByExample.ThreeSphere)) (PreconnectedSpace TopologyByExample.ThreeSphere) fact83 fact124 h188
+  have h185 : PreconnectedSpace (Circle × TopologyByExample.ThreeSphere) := propLogic12 (PreconnectedSpace Circle) (PreconnectedSpace (Circle × TopologyByExample.ThreeSphere)) (PreconnectedSpace TopologyByExample.ThreeSphere) fact82 fact124 h188
   exact h185
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
@@ -3836,7 +3972,7 @@ theorem fact126 : CompactSpace (Circle × TopologyByExample.ThreeSphere) := by
     let : CompactSpace Circle := h1
     let : CompactSpace TopologyByExample.ThreeSphere := h2
     exact («conditional_rule.product-compact.forward» (X := X) (Y := Y) : CompactSpace (Circle × TopologyByExample.ThreeSphere))
-  have h189 : CompactSpace (Circle × TopologyByExample.ThreeSphere) := propLogic13 (CompactSpace Circle) (CompactSpace (Circle × TopologyByExample.ThreeSphere)) (CompactSpace TopologyByExample.ThreeSphere) fact70 fact118 h190
+  have h189 : CompactSpace (Circle × TopologyByExample.ThreeSphere) := propLogic12 (CompactSpace Circle) (CompactSpace (Circle × TopologyByExample.ThreeSphere)) (CompactSpace TopologyByExample.ThreeSphere) fact67 fact118 h190
   exact h189
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
@@ -3846,7 +3982,7 @@ theorem fact127 : ¬(ContractibleSpace (Circle × unitInterval)) := by
     let X : Type _ := Circle
     let Y : Type _ := unitInterval
     exact («conditional_rule.product-contractible» (X := X) (Y := Y) : (ContractibleSpace (Circle × unitInterval)) ↔ (ContractibleSpace Circle) ∧ (ContractibleSpace unitInterval))
-  have h191 : ¬(ContractibleSpace (Circle × unitInterval)) := propLogic4 (ContractibleSpace Circle) (ContractibleSpace (Circle × unitInterval)) (ContractibleSpace unitInterval) fact53 h192
+  have h191 : ¬(ContractibleSpace (Circle × unitInterval)) := propLogic4 (ContractibleSpace Circle) (ContractibleSpace (Circle × unitInterval)) (ContractibleSpace unitInterval) fact50 h192
   exact h191
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
@@ -3860,251 +3996,251 @@ theorem fact128 : ¬(SimplyConnectedSpace (Circle × unitInterval)) := by
   exact h193
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
-theorem fact129 : ContractibleSpace unitInterval := TopologyByExample.PolishSpaces.unitInterval_contractible
+theorem fact129 : ∃ o : LinearOrder unitInterval, @OrderTopology unitInterval _ o.toPreorder := TopologyByExample.CompactHausdorff.unitInterval_linearlyOrderable
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
-theorem fact130 : SimplyConnectedSpace unitInterval := by
-  have h198 : (ContractibleSpace unitInterval) → (SimplyConnectedSpace unitInterval) := by
-    clear * -
-    let X : Type _ := unitInterval
-    intro h1
-    let : ContractibleSpace unitInterval := h1
-    exact («conditional_rule.contractible-implies-simply-connected» (X := X) : SimplyConnectedSpace unitInterval)
-  have h197 : SimplyConnectedSpace unitInterval := propLogic5 (ContractibleSpace unitInterval) (SimplyConnectedSpace unitInterval) fact129 h198
-  exact h197
+theorem fact130 : TopologyByExample.AbelianFundamentalGroupSpace unitInterval := by
+  first
+  | infer_instance
+  |
+    have h197 : (∃ o : LinearOrder unitInterval, @OrderTopology unitInterval _ o.toPreorder) → (TopologyByExample.AbelianFundamentalGroupSpace unitInterval) := by
+      clear * -
+      let X : Type _ := unitInterval
+      intro h1
+      first
+      | exact («conditional_rule.linearly-orderable-implies-abelian-fundamental-group» (X := X) (h1 := h1) : TopologyByExample.AbelianFundamentalGroupSpace unitInterval)
+      | exact («conditional_rule.linearly-orderable-implies-abelian-fundamental-group» (X := X) (h1 := ⟨inferInstance, h1.choose_spec⟩) : TopologyByExample.AbelianFundamentalGroupSpace unitInterval)
+    have h196 : TopologyByExample.AbelianFundamentalGroupSpace unitInterval := propLogic3 (TopologyByExample.AbelianFundamentalGroupSpace unitInterval) (∃ o : LinearOrder unitInterval, @OrderTopology unitInterval _ o.toPreorder) fact129 h197
+    exact h196
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
-theorem fact131 : TopologyByExample.AbelianFundamentalGroupSpace unitInterval := by
-  have h199 : (SimplyConnectedSpace unitInterval) → (TopologyByExample.AbelianFundamentalGroupSpace unitInterval) := by
-    clear * -
-    let X : Type _ := unitInterval
-    intro h1
-    let : SimplyConnectedSpace unitInterval := h1
-    exact («conditional_rule.simply-connected-implies-abelian-fundamental-group» (X := X) : TopologyByExample.AbelianFundamentalGroupSpace unitInterval)
-  have h196 : TopologyByExample.AbelianFundamentalGroupSpace unitInterval := propLogic3 (TopologyByExample.AbelianFundamentalGroupSpace unitInterval) (SimplyConnectedSpace unitInterval) fact130 h199
-  exact h196
+theorem condition131 : Nonempty unitInterval := by
+  have h199 : Nonempty unitInterval := inferInstance
+  exact h199
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
-theorem condition132 : Nonempty unitInterval := by
-  have h201 : Nonempty unitInterval := inferInstance
-  exact h201
-set_option maxHeartbeats 0 in
--- The generated table or proof scales with the selected finite theory and witness inventory.
-theorem fact133 : TopologyByExample.AbelianFundamentalGroupSpace (Circle × unitInterval) := by
-  have h200 : Nonempty Circle := condition38
-  have h202 : Nonempty unitInterval := condition132
-  have h203 : ((TopologyByExample.AbelianFundamentalGroupSpace (Circle × unitInterval)) ↔ (TopologyByExample.AbelianFundamentalGroupSpace Circle) ∧ (TopologyByExample.AbelianFundamentalGroupSpace unitInterval)) := by
-    clear * - h200 h202
+theorem fact132 : TopologyByExample.AbelianFundamentalGroupSpace (Circle × unitInterval) := by
+  have h198 : Nonempty Circle := condition33
+  have h200 : Nonempty unitInterval := condition131
+  have h201 : ((TopologyByExample.AbelianFundamentalGroupSpace (Circle × unitInterval)) ↔ (TopologyByExample.AbelianFundamentalGroupSpace Circle) ∧ (TopologyByExample.AbelianFundamentalGroupSpace unitInterval)) := by
+    clear * - h198 h200
     let X : Type _ := Circle
     let Y : Type _ := unitInterval
-    let : Nonempty Circle := h200
-    let : Nonempty unitInterval := h202
+    let : Nonempty Circle := h198
+    let : Nonempty unitInterval := h200
     exact («conditional_rule.product-abelian-fundamental-group» (X := X) (Y := Y) : (TopologyByExample.AbelianFundamentalGroupSpace (Circle × unitInterval)) ↔ (TopologyByExample.AbelianFundamentalGroupSpace Circle) ∧ (TopologyByExample.AbelianFundamentalGroupSpace unitInterval))
-  have h195 : TopologyByExample.AbelianFundamentalGroupSpace (Circle × unitInterval) := propLogic7 (TopologyByExample.AbelianFundamentalGroupSpace Circle) (TopologyByExample.AbelianFundamentalGroupSpace (Circle × unitInterval)) (TopologyByExample.AbelianFundamentalGroupSpace unitInterval) fact33 fact131 h203
+  have h195 : TopologyByExample.AbelianFundamentalGroupSpace (Circle × unitInterval) := propLogic5 (TopologyByExample.AbelianFundamentalGroupSpace Circle) (TopologyByExample.AbelianFundamentalGroupSpace (Circle × unitInterval)) (TopologyByExample.AbelianFundamentalGroupSpace unitInterval) fact30 fact130 h201
   exact h195
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
-theorem fact134 : ¬(TopologyByExample.FiniteFundamentalGroupSpace (Circle × unitInterval)) := by
-  have h205 : Nonempty Circle := condition38
-  have h206 : Nonempty unitInterval := condition132
-  have h207 : ((TopologyByExample.FiniteFundamentalGroupSpace (Circle × unitInterval)) ↔ (TopologyByExample.FiniteFundamentalGroupSpace Circle) ∧ (TopologyByExample.FiniteFundamentalGroupSpace unitInterval)) := by
-    clear * - h205 h206
+theorem fact133 : ¬(TopologyByExample.FiniteFundamentalGroupSpace (Circle × unitInterval)) := by
+  have h203 : Nonempty Circle := condition33
+  have h204 : Nonempty unitInterval := condition131
+  have h205 : ((TopologyByExample.FiniteFundamentalGroupSpace (Circle × unitInterval)) ↔ (TopologyByExample.FiniteFundamentalGroupSpace Circle) ∧ (TopologyByExample.FiniteFundamentalGroupSpace unitInterval)) := by
+    clear * - h203 h204
     let X : Type _ := Circle
     let Y : Type _ := unitInterval
-    let : Nonempty Circle := h205
-    let : Nonempty unitInterval := h206
+    let : Nonempty Circle := h203
+    let : Nonempty unitInterval := h204
     exact («conditional_rule.product-finite-fundamental-group» (X := X) (Y := Y) : (TopologyByExample.FiniteFundamentalGroupSpace (Circle × unitInterval)) ↔ (TopologyByExample.FiniteFundamentalGroupSpace Circle) ∧ (TopologyByExample.FiniteFundamentalGroupSpace unitInterval))
-  have h204 : ¬(TopologyByExample.FiniteFundamentalGroupSpace (Circle × unitInterval)) := propLogic4 (TopologyByExample.FiniteFundamentalGroupSpace Circle) (TopologyByExample.FiniteFundamentalGroupSpace (Circle × unitInterval)) (TopologyByExample.FiniteFundamentalGroupSpace unitInterval) fact26 h207
-  exact h204
+  have h202 : ¬(TopologyByExample.FiniteFundamentalGroupSpace (Circle × unitInterval)) := propLogic4 (TopologyByExample.FiniteFundamentalGroupSpace Circle) (TopologyByExample.FiniteFundamentalGroupSpace (Circle × unitInterval)) (TopologyByExample.FiniteFundamentalGroupSpace unitInterval) fact26 h205
+  exact h202
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
-theorem fact135 : TopologyByExample.TorsionFreeFundamentalGroupSpace unitInterval := by
-  have h210 : (SimplyConnectedSpace unitInterval) → (TopologyByExample.TorsionFreeFundamentalGroupSpace unitInterval) := by
-    clear * -
-    let X : Type _ := unitInterval
-    intro h1
-    let : SimplyConnectedSpace unitInterval := h1
-    exact («conditional_rule.simply-connected-implies-torsion-free-fundamental-group» (X := X) : TopologyByExample.TorsionFreeFundamentalGroupSpace unitInterval)
-  have h209 : TopologyByExample.TorsionFreeFundamentalGroupSpace unitInterval := propLogic5 (SimplyConnectedSpace unitInterval) (TopologyByExample.TorsionFreeFundamentalGroupSpace unitInterval) fact130 h210
-  exact h209
+theorem fact134 : TopologyByExample.TorsionFreeFundamentalGroupSpace unitInterval := by
+  first
+  | infer_instance
+  |
+    have h208 : (∃ o : LinearOrder unitInterval, @OrderTopology unitInterval _ o.toPreorder) → (TopologyByExample.TorsionFreeFundamentalGroupSpace unitInterval) := by
+      clear * -
+      let X : Type _ := unitInterval
+      intro h1
+      first
+      | exact («conditional_rule.linearly-orderable-implies-torsion-free-fundamental-group» (X := X) (h1 := h1) : TopologyByExample.TorsionFreeFundamentalGroupSpace unitInterval)
+      | exact («conditional_rule.linearly-orderable-implies-torsion-free-fundamental-group» (X := X) (h1 := ⟨inferInstance, h1.choose_spec⟩) : TopologyByExample.TorsionFreeFundamentalGroupSpace unitInterval)
+    have h207 : TopologyByExample.TorsionFreeFundamentalGroupSpace unitInterval := propLogic7 (∃ o : LinearOrder unitInterval, @OrderTopology unitInterval _ o.toPreorder) (TopologyByExample.TorsionFreeFundamentalGroupSpace unitInterval) fact129 h208
+    exact h207
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
-theorem fact136 : TopologyByExample.TorsionFreeFundamentalGroupSpace (Circle × unitInterval) := by
-  have h211 : Nonempty Circle := condition38
-  have h212 : Nonempty unitInterval := condition132
-  have h213 : ((TopologyByExample.TorsionFreeFundamentalGroupSpace (Circle × unitInterval)) ↔ (TopologyByExample.TorsionFreeFundamentalGroupSpace Circle) ∧ (TopologyByExample.TorsionFreeFundamentalGroupSpace unitInterval)) := by
-    clear * - h211 h212
+theorem fact135 : TopologyByExample.TorsionFreeFundamentalGroupSpace (Circle × unitInterval) := by
+  have h209 : Nonempty Circle := condition33
+  have h210 : Nonempty unitInterval := condition131
+  have h211 : ((TopologyByExample.TorsionFreeFundamentalGroupSpace (Circle × unitInterval)) ↔ (TopologyByExample.TorsionFreeFundamentalGroupSpace Circle) ∧ (TopologyByExample.TorsionFreeFundamentalGroupSpace unitInterval)) := by
+    clear * - h209 h210
     let X : Type _ := Circle
     let Y : Type _ := unitInterval
-    let : Nonempty Circle := h211
-    let : Nonempty unitInterval := h212
+    let : Nonempty Circle := h209
+    let : Nonempty unitInterval := h210
     exact («conditional_rule.product-torsion-free-fundamental-group» (X := X) (Y := Y) : (TopologyByExample.TorsionFreeFundamentalGroupSpace (Circle × unitInterval)) ↔ (TopologyByExample.TorsionFreeFundamentalGroupSpace Circle) ∧ (TopologyByExample.TorsionFreeFundamentalGroupSpace unitInterval))
-  have h208 : TopologyByExample.TorsionFreeFundamentalGroupSpace (Circle × unitInterval) := propLogic7 (TopologyByExample.TorsionFreeFundamentalGroupSpace Circle) (TopologyByExample.TorsionFreeFundamentalGroupSpace (Circle × unitInterval)) (TopologyByExample.TorsionFreeFundamentalGroupSpace unitInterval) fact95 fact135 h213
-  exact h208
+  have h206 : TopologyByExample.TorsionFreeFundamentalGroupSpace (Circle × unitInterval) := propLogic5 (TopologyByExample.TorsionFreeFundamentalGroupSpace Circle) (TopologyByExample.TorsionFreeFundamentalGroupSpace (Circle × unitInterval)) (TopologyByExample.TorsionFreeFundamentalGroupSpace unitInterval) fact95 fact134 h211
+  exact h206
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
-theorem fact137 : TopologyByExample.AsphericalSpace Circle := TopologyByExample.CWManifolds.circle_aspherical
+theorem fact136 : TopologyByExample.AsphericalSpace Circle := TopologyByExample.CWManifolds.circle_aspherical
+set_option maxHeartbeats 0 in
+-- The generated table or proof scales with the selected finite theory and witness inventory.
+theorem fact137 : ContractibleSpace unitInterval := TopologyByExample.PolishSpaces.unitInterval_contractible
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
 theorem fact138 : TopologyByExample.AsphericalSpace unitInterval := by
-  have h216 : (ContractibleSpace unitInterval) → (TopologyByExample.AsphericalSpace unitInterval) := by
+  have h214 : (ContractibleSpace unitInterval) → (TopologyByExample.AsphericalSpace unitInterval) := by
     clear * -
     let X : Type _ := unitInterval
     intro h1
     let : ContractibleSpace unitInterval := h1
     exact («conditional_rule.contractible-implies-aspherical» (X := X) : TopologyByExample.AsphericalSpace unitInterval)
-  have h215 : TopologyByExample.AsphericalSpace unitInterval := propLogic3 (TopologyByExample.AsphericalSpace unitInterval) (ContractibleSpace unitInterval) fact129 h216
-  exact h215
+  have h213 : TopologyByExample.AsphericalSpace unitInterval := propLogic3 (TopologyByExample.AsphericalSpace unitInterval) (ContractibleSpace unitInterval) fact137 h214
+  exact h213
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
 theorem fact139 : TopologyByExample.AsphericalSpace (Circle × unitInterval) := by
-  have h217 : Nonempty Circle := condition38
-  have h218 : Nonempty unitInterval := condition132
-  have h219 : ((TopologyByExample.AsphericalSpace (Circle × unitInterval)) ↔ (TopologyByExample.AsphericalSpace Circle) ∧ (TopologyByExample.AsphericalSpace unitInterval)) := by
-    clear * - h217 h218
+  have h215 : Nonempty Circle := condition33
+  have h216 : Nonempty unitInterval := condition131
+  have h217 : ((TopologyByExample.AsphericalSpace (Circle × unitInterval)) ↔ (TopologyByExample.AsphericalSpace Circle) ∧ (TopologyByExample.AsphericalSpace unitInterval)) := by
+    clear * - h215 h216
     let X : Type _ := Circle
     let Y : Type _ := unitInterval
-    let : Nonempty Circle := h217
-    let : Nonempty unitInterval := h218
+    let : Nonempty Circle := h215
+    let : Nonempty unitInterval := h216
     exact («conditional_rule.product-aspherical» (X := X) (Y := Y) : (TopologyByExample.AsphericalSpace (Circle × unitInterval)) ↔ (TopologyByExample.AsphericalSpace Circle) ∧ (TopologyByExample.AsphericalSpace unitInterval))
-  have h214 : TopologyByExample.AsphericalSpace (Circle × unitInterval) := propLogic7 (TopologyByExample.AsphericalSpace Circle) (TopologyByExample.AsphericalSpace (Circle × unitInterval)) (TopologyByExample.AsphericalSpace unitInterval) fact137 fact138 h219
-  exact h214
+  have h212 : TopologyByExample.AsphericalSpace (Circle × unitInterval) := propLogic5 (TopologyByExample.AsphericalSpace Circle) (TopologyByExample.AsphericalSpace (Circle × unitInterval)) (TopologyByExample.AsphericalSpace unitInterval) fact136 fact138 h217
+  exact h212
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
 theorem fact140 : TopologyByExample.AdmitsHSpaceStructure unitInterval := TopologyByExample.CWManifolds.unitInterval_admitsHSpaceStructure
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
 theorem fact141 : TopologyByExample.AdmitsHSpaceStructure (Circle × unitInterval) := by
-  have h221 : ((TopologyByExample.AdmitsHSpaceStructure (Circle × unitInterval)) ↔ (TopologyByExample.AdmitsHSpaceStructure Circle) ∧ (TopologyByExample.AdmitsHSpaceStructure unitInterval)) := by
+  have h219 : ((TopologyByExample.AdmitsHSpaceStructure (Circle × unitInterval)) ↔ (TopologyByExample.AdmitsHSpaceStructure Circle) ∧ (TopologyByExample.AdmitsHSpaceStructure unitInterval)) := by
     clear * -
     let X : Type _ := Circle
     let Y : Type _ := unitInterval
     exact («conditional_rule.product-h-space» (X := X) (Y := Y) : (TopologyByExample.AdmitsHSpaceStructure (Circle × unitInterval)) ↔ (TopologyByExample.AdmitsHSpaceStructure Circle) ∧ (TopologyByExample.AdmitsHSpaceStructure unitInterval))
-  have h220 : TopologyByExample.AdmitsHSpaceStructure (Circle × unitInterval) := propLogic7 (TopologyByExample.AdmitsHSpaceStructure Circle) (TopologyByExample.AdmitsHSpaceStructure (Circle × unitInterval)) (TopologyByExample.AdmitsHSpaceStructure unitInterval) fact32 fact140 h221
-  exact h220
+  have h218 : TopologyByExample.AdmitsHSpaceStructure (Circle × unitInterval) := propLogic5 (TopologyByExample.AdmitsHSpaceStructure Circle) (TopologyByExample.AdmitsHSpaceStructure (Circle × unitInterval)) (TopologyByExample.AdmitsHSpaceStructure unitInterval) fact41 fact140 h219
+  exact h218
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
 theorem fact142 : ¬(TopologyByExample.AcyclicSpace Circle) := by
-  have h224 : (TopologyByExample.AcyclicSpace Circle) → (TopologyByExample.TrivialFirstHomologySpace Circle) := by
+  have h222 : (TopologyByExample.AcyclicSpace Circle) → (TopologyByExample.TrivialFirstHomologySpace Circle) := by
     clear * -
     let X : Type _ := Circle
     intro h1
     let : TopologyByExample.AcyclicSpace Circle := h1
     exact («conditional_rule.acyclic-implies-trivial-first-homology» (X := X) : TopologyByExample.TrivialFirstHomologySpace Circle)
-  have h223 : ¬(TopologyByExample.AcyclicSpace Circle) := propLogic0 (TopologyByExample.AcyclicSpace Circle) (TopologyByExample.TrivialFirstHomologySpace Circle) fact48 h224
-  exact h223
+  have h221 : ¬(TopologyByExample.AcyclicSpace Circle) := propLogic0 (TopologyByExample.AcyclicSpace Circle) (TopologyByExample.TrivialFirstHomologySpace Circle) fact45 h222
+  exact h221
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
 theorem fact143 : ¬(TopologyByExample.AcyclicSpace (Circle × unitInterval)) := by
-  have h225 : Nonempty Circle := condition38
-  have h226 : Nonempty unitInterval := condition132
-  have h227 : (((TopologyByExample.AcyclicSpace (Circle × unitInterval)) → (TopologyByExample.AcyclicSpace Circle)) ∧ ((TopologyByExample.AcyclicSpace (Circle × unitInterval)) → (TopologyByExample.AcyclicSpace unitInterval))) := by
-    clear * - h225 h226
+  have h223 : Nonempty Circle := condition33
+  have h224 : Nonempty unitInterval := condition131
+  have h225 : (((TopologyByExample.AcyclicSpace (Circle × unitInterval)) → (TopologyByExample.AcyclicSpace Circle)) ∧ ((TopologyByExample.AcyclicSpace (Circle × unitInterval)) → (TopologyByExample.AcyclicSpace unitInterval))) := by
+    clear * - h223 h224
     let X : Type _ := Circle
     let Y : Type _ := unitInterval
-    let : Nonempty Circle := h225
-    let : Nonempty unitInterval := h226
+    let : Nonempty Circle := h223
+    let : Nonempty unitInterval := h224
     exact («conditional_rule.product-acyclic-reflects» (X := X) (Y := Y) : ((TopologyByExample.AcyclicSpace (Circle × unitInterval)) → (TopologyByExample.AcyclicSpace Circle)) ∧ ((TopologyByExample.AcyclicSpace (Circle × unitInterval)) → (TopologyByExample.AcyclicSpace unitInterval)))
-  have h222 : ¬(TopologyByExample.AcyclicSpace (Circle × unitInterval)) := propLogic9 (TopologyByExample.AcyclicSpace Circle) (TopologyByExample.AcyclicSpace (Circle × unitInterval)) (TopologyByExample.AcyclicSpace unitInterval) fact142 h227
-  exact h222
+  have h220 : ¬(TopologyByExample.AcyclicSpace (Circle × unitInterval)) := propLogic8 (TopologyByExample.AcyclicSpace Circle) (TopologyByExample.AcyclicSpace (Circle × unitInterval)) (TopologyByExample.AcyclicSpace unitInterval) fact142 h225
+  exact h220
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
 theorem fact144 : TopologyByExample.EulerCharacteristicZeroSpace Circle := TopologyByExample.CWManifolds.circle_eulerCharacteristicZero
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
 theorem fact145 : ¬(TopologyByExample.RationallyAcyclicSpace Circle) := by
-  have h230 : (TopologyByExample.RationallyAcyclicSpace Circle) → (¬(TopologyByExample.EulerCharacteristicZeroSpace Circle)) := by
+  have h228 : (TopologyByExample.RationallyAcyclicSpace Circle) → (¬(TopologyByExample.EulerCharacteristicZeroSpace Circle)) := by
     clear * -
     let X : Type _ := Circle
     intro h1
     let : TopologyByExample.RationallyAcyclicSpace Circle := h1
     exact («conditional_rule.rationally-acyclic-implies-not-euler-characteristic-zero» (X := X) : ¬(TopologyByExample.EulerCharacteristicZeroSpace Circle))
-  have h229 : ¬(TopologyByExample.RationallyAcyclicSpace Circle) := propLogic18 (TopologyByExample.EulerCharacteristicZeroSpace Circle) (TopologyByExample.RationallyAcyclicSpace Circle) fact144 h230
-  exact h229
+  have h227 : ¬(TopologyByExample.RationallyAcyclicSpace Circle) := propLogic17 (TopologyByExample.EulerCharacteristicZeroSpace Circle) (TopologyByExample.RationallyAcyclicSpace Circle) fact144 h228
+  exact h227
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
 theorem fact146 : ¬(TopologyByExample.RationallyAcyclicSpace (Circle × unitInterval)) := by
-  have h231 : Nonempty Circle := condition38
-  have h232 : Nonempty unitInterval := condition132
-  have h233 : (((TopologyByExample.RationallyAcyclicSpace (Circle × unitInterval)) → (TopologyByExample.RationallyAcyclicSpace Circle)) ∧ ((TopologyByExample.RationallyAcyclicSpace (Circle × unitInterval)) → (TopologyByExample.RationallyAcyclicSpace unitInterval))) := by
-    clear * - h231 h232
+  have h229 : Nonempty Circle := condition33
+  have h230 : Nonempty unitInterval := condition131
+  have h231 : (((TopologyByExample.RationallyAcyclicSpace (Circle × unitInterval)) → (TopologyByExample.RationallyAcyclicSpace Circle)) ∧ ((TopologyByExample.RationallyAcyclicSpace (Circle × unitInterval)) → (TopologyByExample.RationallyAcyclicSpace unitInterval))) := by
+    clear * - h229 h230
     let X : Type _ := Circle
     let Y : Type _ := unitInterval
-    let : Nonempty Circle := h231
-    let : Nonempty unitInterval := h232
+    let : Nonempty Circle := h229
+    let : Nonempty unitInterval := h230
     exact («conditional_rule.product-rationally-acyclic-reflects» (X := X) (Y := Y) : ((TopologyByExample.RationallyAcyclicSpace (Circle × unitInterval)) → (TopologyByExample.RationallyAcyclicSpace Circle)) ∧ ((TopologyByExample.RationallyAcyclicSpace (Circle × unitInterval)) → (TopologyByExample.RationallyAcyclicSpace unitInterval)))
-  have h228 : ¬(TopologyByExample.RationallyAcyclicSpace (Circle × unitInterval)) := propLogic9 (TopologyByExample.RationallyAcyclicSpace Circle) (TopologyByExample.RationallyAcyclicSpace (Circle × unitInterval)) (TopologyByExample.RationallyAcyclicSpace unitInterval) fact145 h233
-  exact h228
+  have h226 : ¬(TopologyByExample.RationallyAcyclicSpace (Circle × unitInterval)) := propLogic8 (TopologyByExample.RationallyAcyclicSpace Circle) (TopologyByExample.RationallyAcyclicSpace (Circle × unitInterval)) (TopologyByExample.RationallyAcyclicSpace unitInterval) fact145 h231
+  exact h226
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
 theorem fact147 : ¬(TopologyByExample.TrivialFirstHomologySpace (Circle × unitInterval)) := by
-  have h235 : Nonempty Circle := condition38
-  have h236 : Nonempty unitInterval := condition132
-  have h237 : (((TopologyByExample.TrivialFirstHomologySpace (Circle × unitInterval)) → (TopologyByExample.TrivialFirstHomologySpace Circle)) ∧ ((TopologyByExample.TrivialFirstHomologySpace (Circle × unitInterval)) → (TopologyByExample.TrivialFirstHomologySpace unitInterval))) := by
-    clear * - h235 h236
+  have h233 : Nonempty Circle := condition33
+  have h234 : Nonempty unitInterval := condition131
+  have h235 : (((TopologyByExample.TrivialFirstHomologySpace (Circle × unitInterval)) → (TopologyByExample.TrivialFirstHomologySpace Circle)) ∧ ((TopologyByExample.TrivialFirstHomologySpace (Circle × unitInterval)) → (TopologyByExample.TrivialFirstHomologySpace unitInterval))) := by
+    clear * - h233 h234
     let X : Type _ := Circle
     let Y : Type _ := unitInterval
-    let : Nonempty Circle := h235
-    let : Nonempty unitInterval := h236
+    let : Nonempty Circle := h233
+    let : Nonempty unitInterval := h234
     exact («conditional_rule.product-trivial-first-homology-reflects» (X := X) (Y := Y) : ((TopologyByExample.TrivialFirstHomologySpace (Circle × unitInterval)) → (TopologyByExample.TrivialFirstHomologySpace Circle)) ∧ ((TopologyByExample.TrivialFirstHomologySpace (Circle × unitInterval)) → (TopologyByExample.TrivialFirstHomologySpace unitInterval)))
-  have h234 : ¬(TopologyByExample.TrivialFirstHomologySpace (Circle × unitInterval)) := propLogic9 (TopologyByExample.TrivialFirstHomologySpace Circle) (TopologyByExample.TrivialFirstHomologySpace (Circle × unitInterval)) (TopologyByExample.TrivialFirstHomologySpace unitInterval) fact48 h237
-  exact h234
+  have h232 : ¬(TopologyByExample.TrivialFirstHomologySpace (Circle × unitInterval)) := propLogic8 (TopologyByExample.TrivialFirstHomologySpace Circle) (TopologyByExample.TrivialFirstHomologySpace (Circle × unitInterval)) (TopologyByExample.TrivialFirstHomologySpace unitInterval) fact45 h235
+  exact h232
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
 theorem fact148 : TopologyByExample.TorsionFreeHomologySpace Circle := TopologyByExample.CWManifolds.circle_torsionFreeHomology
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
 theorem fact149 : TopologyByExample.TorsionFreeHomologySpace (Circle × unitInterval) := by
-  have h239 : (((ContractibleSpace unitInterval) → (TopologyByExample.TorsionFreeHomologySpace Circle) → (TopologyByExample.TorsionFreeHomologySpace (Circle × unitInterval))) ∧ ((ContractibleSpace unitInterval) → (TopologyByExample.TorsionFreeHomologySpace (Circle × unitInterval)) → (TopologyByExample.TorsionFreeHomologySpace Circle)) ∧ ((ContractibleSpace Circle) → (TopologyByExample.TorsionFreeHomologySpace unitInterval) → (TopologyByExample.TorsionFreeHomologySpace (Circle × unitInterval))) ∧ ((ContractibleSpace Circle) → (TopologyByExample.TorsionFreeHomologySpace (Circle × unitInterval)) → (TopologyByExample.TorsionFreeHomologySpace unitInterval))) := by
+  have h237 : (((ContractibleSpace unitInterval) → (TopologyByExample.TorsionFreeHomologySpace Circle) → (TopologyByExample.TorsionFreeHomologySpace (Circle × unitInterval))) ∧ ((ContractibleSpace unitInterval) → (TopologyByExample.TorsionFreeHomologySpace (Circle × unitInterval)) → (TopologyByExample.TorsionFreeHomologySpace Circle)) ∧ ((ContractibleSpace Circle) → (TopologyByExample.TorsionFreeHomologySpace unitInterval) → (TopologyByExample.TorsionFreeHomologySpace (Circle × unitInterval))) ∧ ((ContractibleSpace Circle) → (TopologyByExample.TorsionFreeHomologySpace (Circle × unitInterval)) → (TopologyByExample.TorsionFreeHomologySpace unitInterval))) := by
     clear * -
     let X : Type _ := Circle
     let Y : Type _ := unitInterval
     exact («conditional_rule.product-torsion-free-homology-contractible-factor» (X := X) (Y := Y) : ((ContractibleSpace unitInterval) → (TopologyByExample.TorsionFreeHomologySpace Circle) → (TopologyByExample.TorsionFreeHomologySpace (Circle × unitInterval))) ∧ ((ContractibleSpace unitInterval) → (TopologyByExample.TorsionFreeHomologySpace (Circle × unitInterval)) → (TopologyByExample.TorsionFreeHomologySpace Circle)) ∧ ((ContractibleSpace Circle) → (TopologyByExample.TorsionFreeHomologySpace unitInterval) → (TopologyByExample.TorsionFreeHomologySpace (Circle × unitInterval))) ∧ ((ContractibleSpace Circle) → (TopologyByExample.TorsionFreeHomologySpace (Circle × unitInterval)) → (TopologyByExample.TorsionFreeHomologySpace unitInterval)))
-  have h238 : TopologyByExample.TorsionFreeHomologySpace (Circle × unitInterval) := propLogic19 (ContractibleSpace Circle) (ContractibleSpace unitInterval) (TopologyByExample.TorsionFreeHomologySpace Circle) (TopologyByExample.TorsionFreeHomologySpace (Circle × unitInterval)) (TopologyByExample.TorsionFreeHomologySpace unitInterval) fact129 fact148 h239
-  exact h238
+  have h236 : TopologyByExample.TorsionFreeHomologySpace (Circle × unitInterval) := propLogic18 (ContractibleSpace Circle) (ContractibleSpace unitInterval) (TopologyByExample.TorsionFreeHomologySpace Circle) (TopologyByExample.TorsionFreeHomologySpace (Circle × unitInterval)) (TopologyByExample.TorsionFreeHomologySpace unitInterval) fact137 fact148 h237
+  exact h236
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
 theorem fact150 : TopologyByExample.EulerCharacteristicZeroSpace (Circle × unitInterval) := by
-  have h241 : (((ContractibleSpace unitInterval) → (TopologyByExample.EulerCharacteristicZeroSpace Circle) → (TopologyByExample.EulerCharacteristicZeroSpace (Circle × unitInterval))) ∧ ((ContractibleSpace unitInterval) → (TopologyByExample.EulerCharacteristicZeroSpace (Circle × unitInterval)) → (TopologyByExample.EulerCharacteristicZeroSpace Circle)) ∧ ((ContractibleSpace Circle) → (TopologyByExample.EulerCharacteristicZeroSpace unitInterval) → (TopologyByExample.EulerCharacteristicZeroSpace (Circle × unitInterval))) ∧ ((ContractibleSpace Circle) → (TopologyByExample.EulerCharacteristicZeroSpace (Circle × unitInterval)) → (TopologyByExample.EulerCharacteristicZeroSpace unitInterval))) := by
+  have h239 : (((ContractibleSpace unitInterval) → (TopologyByExample.EulerCharacteristicZeroSpace Circle) → (TopologyByExample.EulerCharacteristicZeroSpace (Circle × unitInterval))) ∧ ((ContractibleSpace unitInterval) → (TopologyByExample.EulerCharacteristicZeroSpace (Circle × unitInterval)) → (TopologyByExample.EulerCharacteristicZeroSpace Circle)) ∧ ((ContractibleSpace Circle) → (TopologyByExample.EulerCharacteristicZeroSpace unitInterval) → (TopologyByExample.EulerCharacteristicZeroSpace (Circle × unitInterval))) ∧ ((ContractibleSpace Circle) → (TopologyByExample.EulerCharacteristicZeroSpace (Circle × unitInterval)) → (TopologyByExample.EulerCharacteristicZeroSpace unitInterval))) := by
     clear * -
     let X : Type _ := Circle
     let Y : Type _ := unitInterval
     exact («conditional_rule.product-euler-characteristic-zero-contractible-factor» (X := X) (Y := Y) : ((ContractibleSpace unitInterval) → (TopologyByExample.EulerCharacteristicZeroSpace Circle) → (TopologyByExample.EulerCharacteristicZeroSpace (Circle × unitInterval))) ∧ ((ContractibleSpace unitInterval) → (TopologyByExample.EulerCharacteristicZeroSpace (Circle × unitInterval)) → (TopologyByExample.EulerCharacteristicZeroSpace Circle)) ∧ ((ContractibleSpace Circle) → (TopologyByExample.EulerCharacteristicZeroSpace unitInterval) → (TopologyByExample.EulerCharacteristicZeroSpace (Circle × unitInterval))) ∧ ((ContractibleSpace Circle) → (TopologyByExample.EulerCharacteristicZeroSpace (Circle × unitInterval)) → (TopologyByExample.EulerCharacteristicZeroSpace unitInterval)))
-  have h240 : TopologyByExample.EulerCharacteristicZeroSpace (Circle × unitInterval) := propLogic19 (ContractibleSpace Circle) (ContractibleSpace unitInterval) (TopologyByExample.EulerCharacteristicZeroSpace Circle) (TopologyByExample.EulerCharacteristicZeroSpace (Circle × unitInterval)) (TopologyByExample.EulerCharacteristicZeroSpace unitInterval) fact129 fact144 h241
-  exact h240
+  have h238 : TopologyByExample.EulerCharacteristicZeroSpace (Circle × unitInterval) := propLogic18 (ContractibleSpace Circle) (ContractibleSpace unitInterval) (TopologyByExample.EulerCharacteristicZeroSpace Circle) (TopologyByExample.EulerCharacteristicZeroSpace (Circle × unitInterval)) (TopologyByExample.EulerCharacteristicZeroSpace unitInterval) fact137 fact144 h239
+  exact h238
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
 theorem fact151 : ¬(TopologyByExample.FixedPointProperty (Circle × unitInterval)) := by
-  have h243 : (((TopologyByExample.FixedPointProperty (Circle × unitInterval)) → (TopologyByExample.FixedPointProperty Circle)) ∧ ((TopologyByExample.FixedPointProperty (Circle × unitInterval)) → (TopologyByExample.FixedPointProperty unitInterval))) := by
+  have h241 : (((TopologyByExample.FixedPointProperty (Circle × unitInterval)) → (TopologyByExample.FixedPointProperty Circle)) ∧ ((TopologyByExample.FixedPointProperty (Circle × unitInterval)) → (TopologyByExample.FixedPointProperty unitInterval))) := by
     clear * -
     let X : Type _ := Circle
     let Y : Type _ := unitInterval
     exact («conditional_rule.product-not-fixed-point-property-clauses» (X := X) (Y := Y) : ((TopologyByExample.FixedPointProperty (Circle × unitInterval)) → (TopologyByExample.FixedPointProperty Circle)) ∧ ((TopologyByExample.FixedPointProperty (Circle × unitInterval)) → (TopologyByExample.FixedPointProperty unitInterval)))
-  have h242 : ¬(TopologyByExample.FixedPointProperty (Circle × unitInterval)) := propLogic9 (TopologyByExample.FixedPointProperty Circle) (TopologyByExample.FixedPointProperty (Circle × unitInterval)) (TopologyByExample.FixedPointProperty unitInterval) fact55 h243
-  exact h242
+  have h240 : ¬(TopologyByExample.FixedPointProperty (Circle × unitInterval)) := propLogic8 (TopologyByExample.FixedPointProperty Circle) (TopologyByExample.FixedPointProperty (Circle × unitInterval)) (TopologyByExample.FixedPointProperty unitInterval) fact52 h241
+  exact h240
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
 theorem fact152 : ¬(DiscreteTopology (Circle × unitInterval)) := by
-  have h246 : Nonempty unitInterval := condition132
-  have h247 : (((DiscreteTopology (Circle × unitInterval)) → (DiscreteTopology Circle))) := by
-    clear * - h246
+  have h244 : Nonempty unitInterval := condition131
+  have h245 : (((DiscreteTopology (Circle × unitInterval)) → (DiscreteTopology Circle))) := by
+    clear * - h244
     let X : Type _ := Circle
     let Y : Type _ := unitInterval
-    let : Nonempty unitInterval := h246
+    let : Nonempty unitInterval := h244
     exact («conditional_rule.product-discrete-first-factor» (X := X) (Y := Y) : ((DiscreteTopology (Circle × unitInterval)) → (DiscreteTopology Circle)))
-  have h245 : ¬(DiscreteTopology (Circle × unitInterval)) := propLogic12 (DiscreteTopology Circle) (DiscreteTopology (Circle × unitInterval)) fact58 h247
-  exact h245
+  have h243 : ¬(DiscreteTopology (Circle × unitInterval)) := propLogic11 (DiscreteTopology Circle) (DiscreteTopology (Circle × unitInterval)) fact55 h245
+  exact h243
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
 theorem fact153 : ¬(Subsingleton (Circle × unitInterval)) := by
-  have h248 : (Subsingleton (Circle × unitInterval)) → (DiscreteTopology (Circle × unitInterval)) := by
+  have h246 : (Subsingleton (Circle × unitInterval)) → (DiscreteTopology (Circle × unitInterval)) := by
     clear * -
     let X : Type _ := Circle × unitInterval
     intro h1
     let : Subsingleton (Circle × unitInterval) := h1
     exact («conditional_rule.subsingleton-implies-discrete» (X := X) : DiscreteTopology (Circle × unitInterval))
-  have h244 : ¬(Subsingleton (Circle × unitInterval)) := propLogic1 (DiscreteTopology (Circle × unitInterval)) (Subsingleton (Circle × unitInterval)) fact152 h248
-  exact h244
+  have h242 : ¬(Subsingleton (Circle × unitInterval)) := propLogic1 (DiscreteTopology (Circle × unitInterval)) (Subsingleton (Circle × unitInterval)) fact152 h246
+  exact h242
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
 theorem fact154 : ¬(TopologyByExample.DimAtMostOneSpace (Circle × unitInterval)) := TopologyByExample.circle_prod_unitInterval_not_dimAtMostOne
@@ -4114,73 +4250,73 @@ theorem fact155 : ¬(TopologyByExample.HomogeneousSpace (Circle × unitInterval)
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
 theorem fact156 : ¬(TopologyByExample.BihomogeneousSpace (Circle × unitInterval)) := by
-  have h251 : (TopologyByExample.BihomogeneousSpace (Circle × unitInterval)) → (TopologyByExample.HomogeneousSpace (Circle × unitInterval)) := by
+  have h249 : (TopologyByExample.BihomogeneousSpace (Circle × unitInterval)) → (TopologyByExample.HomogeneousSpace (Circle × unitInterval)) := by
     clear * -
     let X : Type _ := Circle × unitInterval
     intro h1
     let : TopologyByExample.BihomogeneousSpace (Circle × unitInterval) := h1
     exact («conditional_rule.bihomogeneous-implies-homogeneous» (X := X) : TopologyByExample.HomogeneousSpace (Circle × unitInterval))
-  have h250 : ¬(TopologyByExample.BihomogeneousSpace (Circle × unitInterval)) := propLogic0 (TopologyByExample.BihomogeneousSpace (Circle × unitInterval)) (TopologyByExample.HomogeneousSpace (Circle × unitInterval)) fact155 h251
-  exact h250
+  have h248 : ¬(TopologyByExample.BihomogeneousSpace (Circle × unitInterval)) := propLogic0 (TopologyByExample.BihomogeneousSpace (Circle × unitInterval)) (TopologyByExample.HomogeneousSpace (Circle × unitInterval)) fact155 h249
+  exact h248
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
 theorem fact157 : ¬(TopologyByExample.AdmitsTopologicalGroupStructure (Circle × unitInterval)) := by
-  have h252 : (TopologyByExample.AdmitsTopologicalGroupStructure (Circle × unitInterval)) → (TopologyByExample.BihomogeneousSpace (Circle × unitInterval)) := by
+  have h250 : (TopologyByExample.AdmitsTopologicalGroupStructure (Circle × unitInterval)) → (TopologyByExample.BihomogeneousSpace (Circle × unitInterval)) := by
     clear * -
     let X : Type _ := Circle × unitInterval
     intro h1
     let : TopologyByExample.AdmitsTopologicalGroupStructure (Circle × unitInterval) := h1
     exact («conditional_rule.admits-topological-group-structure-implies-bihomogeneous» (X := X) : TopologyByExample.BihomogeneousSpace (Circle × unitInterval))
-  have h249 : ¬(TopologyByExample.AdmitsTopologicalGroupStructure (Circle × unitInterval)) := propLogic0 (TopologyByExample.AdmitsTopologicalGroupStructure (Circle × unitInterval)) (TopologyByExample.BihomogeneousSpace (Circle × unitInterval)) fact156 h252
-  exact h249
+  have h247 : ¬(TopologyByExample.AdmitsTopologicalGroupStructure (Circle × unitInterval)) := propLogic0 (TopologyByExample.AdmitsTopologicalGroupStructure (Circle × unitInterval)) (TopologyByExample.BihomogeneousSpace (Circle × unitInterval)) fact156 h250
+  exact h247
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
 theorem fact158 : TopologyByExample.FinitelyManyOrbitsSpace (Circle × unitInterval) := TopologyByExample.circle_prod_unitInterval_finitelyManyOrbits
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
 theorem fact159 : ¬(TopologyByExample.HomeomorphismFixedPointProperty (Circle × unitInterval)) := by
-  have h254 : Nonempty Circle := condition38
-  have h255 : Nonempty unitInterval := condition132
-  have h256 : (((TopologyByExample.HomeomorphismFixedPointProperty (Circle × unitInterval)) → (TopologyByExample.HomeomorphismFixedPointProperty Circle)) ∧ ((TopologyByExample.HomeomorphismFixedPointProperty (Circle × unitInterval)) → (TopologyByExample.HomeomorphismFixedPointProperty unitInterval))) := by
-    clear * - h254 h255
+  have h252 : Nonempty Circle := condition33
+  have h253 : Nonempty unitInterval := condition131
+  have h254 : (((TopologyByExample.HomeomorphismFixedPointProperty (Circle × unitInterval)) → (TopologyByExample.HomeomorphismFixedPointProperty Circle)) ∧ ((TopologyByExample.HomeomorphismFixedPointProperty (Circle × unitInterval)) → (TopologyByExample.HomeomorphismFixedPointProperty unitInterval))) := by
+    clear * - h252 h253
     let X : Type _ := Circle
     let Y : Type _ := unitInterval
-    let : Nonempty Circle := h254
-    let : Nonempty unitInterval := h255
+    let : Nonempty Circle := h252
+    let : Nonempty unitInterval := h253
     exact («conditional_rule.product-hfpp-reflects» (X := X) (Y := Y) : ((TopologyByExample.HomeomorphismFixedPointProperty (Circle × unitInterval)) → (TopologyByExample.HomeomorphismFixedPointProperty Circle)) ∧ ((TopologyByExample.HomeomorphismFixedPointProperty (Circle × unitInterval)) → (TopologyByExample.HomeomorphismFixedPointProperty unitInterval)))
-  have h253 : ¬(TopologyByExample.HomeomorphismFixedPointProperty (Circle × unitInterval)) := propLogic9 (TopologyByExample.HomeomorphismFixedPointProperty Circle) (TopologyByExample.HomeomorphismFixedPointProperty (Circle × unitInterval)) (TopologyByExample.HomeomorphismFixedPointProperty unitInterval) fact78 h256
-  exact h253
+  have h251 : ¬(TopologyByExample.HomeomorphismFixedPointProperty (Circle × unitInterval)) := propLogic8 (TopologyByExample.HomeomorphismFixedPointProperty Circle) (TopologyByExample.HomeomorphismFixedPointProperty (Circle × unitInterval)) (TopologyByExample.HomeomorphismFixedPointProperty unitInterval) fact75 h254
+  exact h251
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
 theorem fact160 : TopologyByExample.CWComplexSpace unitInterval := TopologyByExample.CWManifolds.unitInterval_cwComplexSpace
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
 theorem fact161 : TopologyByExample.CWComplexSpace (Circle × unitInterval) := by
-  have h258 : (((TopologyByExample.CWComplexSpace Circle) → (TopologyByExample.CWComplexSpace unitInterval) → (LocallyCompactSpace Circle) → (TopologyByExample.CWComplexSpace (Circle × unitInterval))) ∧ ((TopologyByExample.CWComplexSpace Circle) → (TopologyByExample.CWComplexSpace unitInterval) → (LocallyCompactSpace unitInterval) → (TopologyByExample.CWComplexSpace (Circle × unitInterval)))) := by
+  have h256 : (((TopologyByExample.CWComplexSpace Circle) → (TopologyByExample.CWComplexSpace unitInterval) → (LocallyCompactSpace Circle) → (TopologyByExample.CWComplexSpace (Circle × unitInterval))) ∧ ((TopologyByExample.CWComplexSpace Circle) → (TopologyByExample.CWComplexSpace unitInterval) → (LocallyCompactSpace unitInterval) → (TopologyByExample.CWComplexSpace (Circle × unitInterval)))) := by
     clear * -
     let X : Type _ := Circle
     let Y : Type _ := unitInterval
     exact («conditional_rule.product-cw-complex-locally-compact» (X := X) (Y := Y) : ((TopologyByExample.CWComplexSpace Circle) → (TopologyByExample.CWComplexSpace unitInterval) → (LocallyCompactSpace Circle) → (TopologyByExample.CWComplexSpace (Circle × unitInterval))) ∧ ((TopologyByExample.CWComplexSpace Circle) → (TopologyByExample.CWComplexSpace unitInterval) → (LocallyCompactSpace unitInterval) → (TopologyByExample.CWComplexSpace (Circle × unitInterval))))
-  have h257 : TopologyByExample.CWComplexSpace (Circle × unitInterval) := propLogic17 (TopologyByExample.CWComplexSpace Circle) (TopologyByExample.CWComplexSpace (Circle × unitInterval)) (TopologyByExample.CWComplexSpace unitInterval) (LocallyCompactSpace Circle) (LocallyCompactSpace unitInterval) fact69 fact160 fact81 h258
-  exact h257
+  have h255 : TopologyByExample.CWComplexSpace (Circle × unitInterval) := propLogic16 (TopologyByExample.CWComplexSpace Circle) (TopologyByExample.CWComplexSpace (Circle × unitInterval)) (TopologyByExample.CWComplexSpace unitInterval) (LocallyCompactSpace Circle) (LocallyCompactSpace unitInterval) fact66 fact160 fact78 h256
+  exact h255
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
 theorem fact162 : TopologyByExample.FixedPointProperty unitInterval := TopologyByExample.PolishSpaces.unitInterval_fixedPointProperty
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
 theorem fact163 : PreconnectedSpace unitInterval := by
-  have h261 : (TopologyByExample.FixedPointProperty unitInterval) → (PreconnectedSpace unitInterval) := by
+  have h259 : (TopologyByExample.FixedPointProperty unitInterval) → (PreconnectedSpace unitInterval) := by
     clear * -
     let X : Type _ := unitInterval
     intro h1
     let : TopologyByExample.FixedPointProperty unitInterval := h1
     exact («conditional_rule.fixed-point-property-implies-connected» (X := X) : PreconnectedSpace unitInterval)
-  have h260 : PreconnectedSpace unitInterval := propLogic3 (PreconnectedSpace unitInterval) (TopologyByExample.FixedPointProperty unitInterval) fact162 h261
-  exact h260
+  have h258 : PreconnectedSpace unitInterval := propLogic3 (PreconnectedSpace unitInterval) (TopologyByExample.FixedPointProperty unitInterval) fact162 h259
+  exact h258
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
 theorem fact164 : PreconnectedSpace (Circle × unitInterval) := by
-  have h262 : (PreconnectedSpace Circle) → (PreconnectedSpace unitInterval) → (PreconnectedSpace (Circle × unitInterval)) := by
+  have h260 : (PreconnectedSpace Circle) → (PreconnectedSpace unitInterval) → (PreconnectedSpace (Circle × unitInterval)) := by
     clear * -
     let X : Type _ := Circle
     let Y : Type _ := unitInterval
@@ -4188,15 +4324,15 @@ theorem fact164 : PreconnectedSpace (Circle × unitInterval) := by
     let : PreconnectedSpace Circle := h1
     let : PreconnectedSpace unitInterval := h2
     exact («conditional_rule.product-connected.forward» (X := X) (Y := Y) : PreconnectedSpace (Circle × unitInterval))
-  have h259 : PreconnectedSpace (Circle × unitInterval) := propLogic13 (PreconnectedSpace Circle) (PreconnectedSpace (Circle × unitInterval)) (PreconnectedSpace unitInterval) fact83 fact163 h262
-  exact h259
+  have h257 : PreconnectedSpace (Circle × unitInterval) := propLogic12 (PreconnectedSpace Circle) (PreconnectedSpace (Circle × unitInterval)) (PreconnectedSpace unitInterval) fact82 fact163 h260
+  exact h257
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
 theorem fact165 : CompactSpace unitInterval := TopologyByExample.UnitInterval.compactSpace
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
 theorem fact166 : CompactSpace (Circle × unitInterval) := by
-  have h264 : (CompactSpace Circle) → (CompactSpace unitInterval) → (CompactSpace (Circle × unitInterval)) := by
+  have h262 : (CompactSpace Circle) → (CompactSpace unitInterval) → (CompactSpace (Circle × unitInterval)) := by
     clear * -
     let X : Type _ := Circle
     let Y : Type _ := unitInterval
@@ -4204,22 +4340,22 @@ theorem fact166 : CompactSpace (Circle × unitInterval) := by
     let : CompactSpace Circle := h1
     let : CompactSpace unitInterval := h2
     exact («conditional_rule.product-compact.forward» (X := X) (Y := Y) : CompactSpace (Circle × unitInterval))
-  have h263 : CompactSpace (Circle × unitInterval) := propLogic13 (CompactSpace Circle) (CompactSpace (Circle × unitInterval)) (CompactSpace unitInterval) fact70 fact165 h264
-  exact h263
+  have h261 : CompactSpace (Circle × unitInterval) := propLogic12 (CompactSpace Circle) (CompactSpace (Circle × unitInterval)) (CompactSpace unitInterval) fact67 fact165 h262
+  exact h261
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
 theorem fact167 : ¬(SimplyConnectedSpace TopologyByExample.TorusStick) := TopologyByExample.torusStick_not_simplyConnected
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
 theorem fact168 : ¬(ContractibleSpace TopologyByExample.TorusStick) := by
-  have h266 : (ContractibleSpace TopologyByExample.TorusStick) → (SimplyConnectedSpace TopologyByExample.TorusStick) := by
+  have h264 : (ContractibleSpace TopologyByExample.TorusStick) → (SimplyConnectedSpace TopologyByExample.TorusStick) := by
     clear * -
     let X : Type _ := TopologyByExample.TorusStick
     intro h1
     let : ContractibleSpace TopologyByExample.TorusStick := h1
     exact («conditional_rule.contractible-implies-simply-connected» (X := X) : SimplyConnectedSpace TopologyByExample.TorusStick)
-  have h265 : ¬(ContractibleSpace TopologyByExample.TorusStick) := propLogic0 (ContractibleSpace TopologyByExample.TorusStick) (SimplyConnectedSpace TopologyByExample.TorusStick) fact167 h266
-  exact h265
+  have h263 : ¬(ContractibleSpace TopologyByExample.TorusStick) := propLogic0 (ContractibleSpace TopologyByExample.TorusStick) (SimplyConnectedSpace TopologyByExample.TorusStick) fact167 h264
+  exact h263
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
 theorem fact169 : TopologyByExample.AbelianFundamentalGroupSpace TopologyByExample.TorusStick := TopologyByExample.torusStick_abelianFundamentalGroup
@@ -4241,28 +4377,28 @@ theorem fact174 : ¬(TopologyByExample.TrivialFirstHomologySpace TopologyByExamp
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
 theorem fact175 : ¬(TopologyByExample.AcyclicSpace TopologyByExample.TorusStick) := by
-  have h268 : (TopologyByExample.AcyclicSpace TopologyByExample.TorusStick) → (TopologyByExample.TrivialFirstHomologySpace TopologyByExample.TorusStick) := by
+  have h266 : (TopologyByExample.AcyclicSpace TopologyByExample.TorusStick) → (TopologyByExample.TrivialFirstHomologySpace TopologyByExample.TorusStick) := by
     clear * -
     let X : Type _ := TopologyByExample.TorusStick
     intro h1
     let : TopologyByExample.AcyclicSpace TopologyByExample.TorusStick := h1
     exact («conditional_rule.acyclic-implies-trivial-first-homology» (X := X) : TopologyByExample.TrivialFirstHomologySpace TopologyByExample.TorusStick)
-  have h267 : ¬(TopologyByExample.AcyclicSpace TopologyByExample.TorusStick) := propLogic0 (TopologyByExample.AcyclicSpace TopologyByExample.TorusStick) (TopologyByExample.TrivialFirstHomologySpace TopologyByExample.TorusStick) fact174 h268
-  exact h267
+  have h265 : ¬(TopologyByExample.AcyclicSpace TopologyByExample.TorusStick) := propLogic0 (TopologyByExample.AcyclicSpace TopologyByExample.TorusStick) (TopologyByExample.TrivialFirstHomologySpace TopologyByExample.TorusStick) fact174 h266
+  exact h265
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
 theorem fact176 : TopologyByExample.EulerCharacteristicZeroSpace TopologyByExample.TorusStick := TopologyByExample.torusStick_eulerCharacteristicZero
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
 theorem fact177 : ¬(TopologyByExample.RationallyAcyclicSpace TopologyByExample.TorusStick) := by
-  have h270 : (TopologyByExample.RationallyAcyclicSpace TopologyByExample.TorusStick) → (¬(TopologyByExample.EulerCharacteristicZeroSpace TopologyByExample.TorusStick)) := by
+  have h268 : (TopologyByExample.RationallyAcyclicSpace TopologyByExample.TorusStick) → (¬(TopologyByExample.EulerCharacteristicZeroSpace TopologyByExample.TorusStick)) := by
     clear * -
     let X : Type _ := TopologyByExample.TorusStick
     intro h1
     let : TopologyByExample.RationallyAcyclicSpace TopologyByExample.TorusStick := h1
     exact («conditional_rule.rationally-acyclic-implies-not-euler-characteristic-zero» (X := X) : ¬(TopologyByExample.EulerCharacteristicZeroSpace TopologyByExample.TorusStick))
-  have h269 : ¬(TopologyByExample.RationallyAcyclicSpace TopologyByExample.TorusStick) := propLogic18 (TopologyByExample.EulerCharacteristicZeroSpace TopologyByExample.TorusStick) (TopologyByExample.RationallyAcyclicSpace TopologyByExample.TorusStick) fact176 h270
-  exact h269
+  have h267 : ¬(TopologyByExample.RationallyAcyclicSpace TopologyByExample.TorusStick) := propLogic17 (TopologyByExample.EulerCharacteristicZeroSpace TopologyByExample.TorusStick) (TopologyByExample.RationallyAcyclicSpace TopologyByExample.TorusStick) fact176 h268
+  exact h267
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
 theorem fact178 : TopologyByExample.TorsionFreeHomologySpace TopologyByExample.TorusStick := TopologyByExample.torusStick_torsionFreeHomology
@@ -4284,15 +4420,15 @@ theorem fact183 : TopologyByExample.HomeomorphismFixedPointProperty TopologyByEx
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
 theorem fact184 : ¬(TopologyByExample.AdmitsTopologicalGroupStructure TopologyByExample.TorusStick) := by
-  have h272 : (TopologyByExample.AdmitsTopologicalGroupStructure TopologyByExample.TorusStick) → (TopologyByExample.HomeomorphismFixedPointProperty TopologyByExample.TorusStick) → (Subsingleton TopologyByExample.TorusStick) := by
+  have h270 : (TopologyByExample.AdmitsTopologicalGroupStructure TopologyByExample.TorusStick) → (TopologyByExample.HomeomorphismFixedPointProperty TopologyByExample.TorusStick) → (Subsingleton TopologyByExample.TorusStick) := by
     clear * -
     let X : Type _ := TopologyByExample.TorusStick
     intro h1 h2
     let : TopologyByExample.AdmitsTopologicalGroupStructure TopologyByExample.TorusStick := h1
     let : TopologyByExample.HomeomorphismFixedPointProperty TopologyByExample.TorusStick := h2
     exact («conditional_rule.admits-group-hfpp-implies-subsingleton» (X := X) : Subsingleton TopologyByExample.TorusStick)
-  have h271 : ¬(TopologyByExample.AdmitsTopologicalGroupStructure TopologyByExample.TorusStick) := propLogic20 (TopologyByExample.AdmitsTopologicalGroupStructure TopologyByExample.TorusStick) (TopologyByExample.HomeomorphismFixedPointProperty TopologyByExample.TorusStick) (Subsingleton TopologyByExample.TorusStick) fact183 fact180 h272
-  exact h271
+  have h269 : ¬(TopologyByExample.AdmitsTopologicalGroupStructure TopologyByExample.TorusStick) := propLogic19 (TopologyByExample.AdmitsTopologicalGroupStructure TopologyByExample.TorusStick) (TopologyByExample.HomeomorphismFixedPointProperty TopologyByExample.TorusStick) (Subsingleton TopologyByExample.TorusStick) fact183 fact180 h270
+  exact h269
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
 theorem fact185 : TopologyByExample.FinitelyManyOrbitsSpace TopologyByExample.TorusStick := TopologyByExample.torusStick_finitelyManyOrbits
@@ -4311,111 +4447,108 @@ theorem fact189 : ¬(ContractibleSpace (Circle × Circle)) := TopologyByExample.
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
 theorem fact190 : ¬(SimplyConnectedSpace (Circle × Circle)) := by
-  have h274 : ((SimplyConnectedSpace (Circle × Circle)) ↔ (SimplyConnectedSpace Circle) ∧ (SimplyConnectedSpace Circle)) := by
+  have h272 : ((SimplyConnectedSpace (Circle × Circle)) ↔ (SimplyConnectedSpace Circle) ∧ (SimplyConnectedSpace Circle)) := by
     clear * -
     let X : Type _ := Circle
     let Y : Type _ := Circle
     exact («conditional_rule.product-simply-connected» (X := X) (Y := Y) : (SimplyConnectedSpace (Circle × Circle)) ↔ (SimplyConnectedSpace Circle) ∧ (SimplyConnectedSpace Circle))
-  have h273 : ¬(SimplyConnectedSpace (Circle × Circle)) := propLogic21 (SimplyConnectedSpace Circle) (SimplyConnectedSpace (Circle × Circle)) fact27 h274
+  have h271 : ¬(SimplyConnectedSpace (Circle × Circle)) := propLogic20 (SimplyConnectedSpace Circle) (SimplyConnectedSpace (Circle × Circle)) fact27 h272
+  exact h271
+set_option maxHeartbeats 0 in
+-- The generated table or proof scales with the selected finite theory and witness inventory.
+theorem fact191 : TopologyByExample.AdmitsTopologicalGroupStructure (Circle × Circle) := TopologyByExample.PolishSpaces.torus_admitsTopologicalGroupStructure
+set_option maxHeartbeats 0 in
+-- The generated table or proof scales with the selected finite theory and witness inventory.
+theorem fact192 : TopologyByExample.AbelianFundamentalGroupSpace (Circle × Circle) := by
+  have h274 : (TopologyByExample.AdmitsTopologicalGroupStructure (Circle × Circle)) → (TopologyByExample.AbelianFundamentalGroupSpace (Circle × Circle)) := by
+    clear * -
+    let X : Type _ := Circle × Circle
+    intro h1
+    let : TopologyByExample.AdmitsTopologicalGroupStructure (Circle × Circle) := h1
+    exact («conditional_rule.admits-topological-group-structure-implies-abelian-fundamental-group» (X := X) : TopologyByExample.AbelianFundamentalGroupSpace (Circle × Circle))
+  have h273 : TopologyByExample.AbelianFundamentalGroupSpace (Circle × Circle) := propLogic3 (TopologyByExample.AbelianFundamentalGroupSpace (Circle × Circle)) (TopologyByExample.AdmitsTopologicalGroupStructure (Circle × Circle)) fact191 h274
   exact h273
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
-theorem fact191 : TopologyByExample.AbelianFundamentalGroupSpace (Circle × Circle) := by
-  have h276 : Nonempty Circle := condition38
-  have h277 : Nonempty Circle := condition38
-  have h278 : ((TopologyByExample.AbelianFundamentalGroupSpace (Circle × Circle)) ↔ (TopologyByExample.AbelianFundamentalGroupSpace Circle) ∧ (TopologyByExample.AbelianFundamentalGroupSpace Circle)) := by
+theorem fact193 : ¬(TopologyByExample.FiniteFundamentalGroupSpace (Circle × Circle)) := by
+  have h276 : Nonempty Circle := condition33
+  have h277 : Nonempty Circle := condition33
+  have h278 : ((TopologyByExample.FiniteFundamentalGroupSpace (Circle × Circle)) ↔ (TopologyByExample.FiniteFundamentalGroupSpace Circle) ∧ (TopologyByExample.FiniteFundamentalGroupSpace Circle)) := by
     clear * - h276 h277
     let X : Type _ := Circle
     let Y : Type _ := Circle
     let : Nonempty Circle := h276
     let : Nonempty Circle := h277
-    exact («conditional_rule.product-abelian-fundamental-group» (X := X) (Y := Y) : (TopologyByExample.AbelianFundamentalGroupSpace (Circle × Circle)) ↔ (TopologyByExample.AbelianFundamentalGroupSpace Circle) ∧ (TopologyByExample.AbelianFundamentalGroupSpace Circle))
-  have h275 : TopologyByExample.AbelianFundamentalGroupSpace (Circle × Circle) := propLogic22 (TopologyByExample.AbelianFundamentalGroupSpace Circle) (TopologyByExample.AbelianFundamentalGroupSpace (Circle × Circle)) fact33 fact33 h278
+    exact («conditional_rule.product-finite-fundamental-group» (X := X) (Y := Y) : (TopologyByExample.FiniteFundamentalGroupSpace (Circle × Circle)) ↔ (TopologyByExample.FiniteFundamentalGroupSpace Circle) ∧ (TopologyByExample.FiniteFundamentalGroupSpace Circle))
+  have h275 : ¬(TopologyByExample.FiniteFundamentalGroupSpace (Circle × Circle)) := propLogic20 (TopologyByExample.FiniteFundamentalGroupSpace Circle) (TopologyByExample.FiniteFundamentalGroupSpace (Circle × Circle)) fact26 h278
   exact h275
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
-theorem fact192 : ¬(TopologyByExample.FiniteFundamentalGroupSpace (Circle × Circle)) := by
-  have h280 : Nonempty Circle := condition38
-  have h281 : Nonempty Circle := condition38
-  have h282 : ((TopologyByExample.FiniteFundamentalGroupSpace (Circle × Circle)) ↔ (TopologyByExample.FiniteFundamentalGroupSpace Circle) ∧ (TopologyByExample.FiniteFundamentalGroupSpace Circle)) := by
+theorem fact194 : TopologyByExample.TorsionFreeFundamentalGroupSpace (Circle × Circle) := by
+  have h280 : Nonempty Circle := condition33
+  have h281 : Nonempty Circle := condition33
+  have h282 : ((TopologyByExample.TorsionFreeFundamentalGroupSpace (Circle × Circle)) ↔ (TopologyByExample.TorsionFreeFundamentalGroupSpace Circle) ∧ (TopologyByExample.TorsionFreeFundamentalGroupSpace Circle)) := by
     clear * - h280 h281
     let X : Type _ := Circle
     let Y : Type _ := Circle
     let : Nonempty Circle := h280
     let : Nonempty Circle := h281
-    exact («conditional_rule.product-finite-fundamental-group» (X := X) (Y := Y) : (TopologyByExample.FiniteFundamentalGroupSpace (Circle × Circle)) ↔ (TopologyByExample.FiniteFundamentalGroupSpace Circle) ∧ (TopologyByExample.FiniteFundamentalGroupSpace Circle))
-  have h279 : ¬(TopologyByExample.FiniteFundamentalGroupSpace (Circle × Circle)) := propLogic21 (TopologyByExample.FiniteFundamentalGroupSpace Circle) (TopologyByExample.FiniteFundamentalGroupSpace (Circle × Circle)) fact26 h282
+    exact («conditional_rule.product-torsion-free-fundamental-group» (X := X) (Y := Y) : (TopologyByExample.TorsionFreeFundamentalGroupSpace (Circle × Circle)) ↔ (TopologyByExample.TorsionFreeFundamentalGroupSpace Circle) ∧ (TopologyByExample.TorsionFreeFundamentalGroupSpace Circle))
+  have h279 : TopologyByExample.TorsionFreeFundamentalGroupSpace (Circle × Circle) := propLogic21 (TopologyByExample.TorsionFreeFundamentalGroupSpace Circle) (TopologyByExample.TorsionFreeFundamentalGroupSpace (Circle × Circle)) fact95 fact95 h282
   exact h279
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
-theorem fact193 : TopologyByExample.TorsionFreeFundamentalGroupSpace (Circle × Circle) := by
-  have h284 : Nonempty Circle := condition38
-  have h285 : Nonempty Circle := condition38
-  have h286 : ((TopologyByExample.TorsionFreeFundamentalGroupSpace (Circle × Circle)) ↔ (TopologyByExample.TorsionFreeFundamentalGroupSpace Circle) ∧ (TopologyByExample.TorsionFreeFundamentalGroupSpace Circle)) := by
+theorem fact195 : TopologyByExample.AsphericalSpace (Circle × Circle) := by
+  have h284 : Nonempty Circle := condition33
+  have h285 : Nonempty Circle := condition33
+  have h286 : ((TopologyByExample.AsphericalSpace (Circle × Circle)) ↔ (TopologyByExample.AsphericalSpace Circle) ∧ (TopologyByExample.AsphericalSpace Circle)) := by
     clear * - h284 h285
     let X : Type _ := Circle
     let Y : Type _ := Circle
     let : Nonempty Circle := h284
     let : Nonempty Circle := h285
-    exact («conditional_rule.product-torsion-free-fundamental-group» (X := X) (Y := Y) : (TopologyByExample.TorsionFreeFundamentalGroupSpace (Circle × Circle)) ↔ (TopologyByExample.TorsionFreeFundamentalGroupSpace Circle) ∧ (TopologyByExample.TorsionFreeFundamentalGroupSpace Circle))
-  have h283 : TopologyByExample.TorsionFreeFundamentalGroupSpace (Circle × Circle) := propLogic22 (TopologyByExample.TorsionFreeFundamentalGroupSpace Circle) (TopologyByExample.TorsionFreeFundamentalGroupSpace (Circle × Circle)) fact95 fact95 h286
+    exact («conditional_rule.product-aspherical» (X := X) (Y := Y) : (TopologyByExample.AsphericalSpace (Circle × Circle)) ↔ (TopologyByExample.AsphericalSpace Circle) ∧ (TopologyByExample.AsphericalSpace Circle))
+  have h283 : TopologyByExample.AsphericalSpace (Circle × Circle) := propLogic21 (TopologyByExample.AsphericalSpace Circle) (TopologyByExample.AsphericalSpace (Circle × Circle)) fact136 fact136 h286
   exact h283
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
-theorem fact194 : TopologyByExample.AsphericalSpace (Circle × Circle) := by
-  have h288 : Nonempty Circle := condition38
-  have h289 : Nonempty Circle := condition38
-  have h290 : ((TopologyByExample.AsphericalSpace (Circle × Circle)) ↔ (TopologyByExample.AsphericalSpace Circle) ∧ (TopologyByExample.AsphericalSpace Circle)) := by
-    clear * - h288 h289
-    let X : Type _ := Circle
-    let Y : Type _ := Circle
-    let : Nonempty Circle := h288
-    let : Nonempty Circle := h289
-    exact («conditional_rule.product-aspherical» (X := X) (Y := Y) : (TopologyByExample.AsphericalSpace (Circle × Circle)) ↔ (TopologyByExample.AsphericalSpace Circle) ∧ (TopologyByExample.AsphericalSpace Circle))
-  have h287 : TopologyByExample.AsphericalSpace (Circle × Circle) := propLogic22 (TopologyByExample.AsphericalSpace Circle) (TopologyByExample.AsphericalSpace (Circle × Circle)) fact137 fact137 h290
-  exact h287
-set_option maxHeartbeats 0 in
--- The generated table or proof scales with the selected finite theory and witness inventory.
-theorem fact195 : TopologyByExample.AdmitsTopologicalGroupStructure (Circle × Circle) := TopologyByExample.PolishSpaces.torus_admitsTopologicalGroupStructure
-set_option maxHeartbeats 0 in
--- The generated table or proof scales with the selected finite theory and witness inventory.
 theorem fact196 : TopologyByExample.AdmitsHSpaceStructure (Circle × Circle) := by
-  have h292 : (TopologyByExample.AdmitsTopologicalGroupStructure (Circle × Circle)) → (TopologyByExample.AdmitsHSpaceStructure (Circle × Circle)) := by
+  have h288 : (TopologyByExample.AdmitsTopologicalGroupStructure (Circle × Circle)) → (TopologyByExample.AdmitsHSpaceStructure (Circle × Circle)) := by
     clear * -
     let X : Type _ := Circle × Circle
     intro h1
     let : TopologyByExample.AdmitsTopologicalGroupStructure (Circle × Circle) := h1
     exact («conditional_rule.admits-group-implies-h-space» (X := X) : TopologyByExample.AdmitsHSpaceStructure (Circle × Circle))
-  have h291 : TopologyByExample.AdmitsHSpaceStructure (Circle × Circle) := propLogic5 (TopologyByExample.AdmitsTopologicalGroupStructure (Circle × Circle)) (TopologyByExample.AdmitsHSpaceStructure (Circle × Circle)) fact195 h292
-  exact h291
+  have h287 : TopologyByExample.AdmitsHSpaceStructure (Circle × Circle) := propLogic7 (TopologyByExample.AdmitsTopologicalGroupStructure (Circle × Circle)) (TopologyByExample.AdmitsHSpaceStructure (Circle × Circle)) fact191 h288
+  exact h287
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
 theorem fact197 : ¬(TopologyByExample.TrivialFirstHomologySpace (Circle × Circle)) := TopologyByExample.CWManifolds.torus_not_trivialFirstHomology
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
 theorem fact198 : ¬(TopologyByExample.AcyclicSpace (Circle × Circle)) := by
-  have h294 : (TopologyByExample.AcyclicSpace (Circle × Circle)) → (TopologyByExample.TrivialFirstHomologySpace (Circle × Circle)) := by
+  have h290 : (TopologyByExample.AcyclicSpace (Circle × Circle)) → (TopologyByExample.TrivialFirstHomologySpace (Circle × Circle)) := by
     clear * -
     let X : Type _ := Circle × Circle
     intro h1
     let : TopologyByExample.AcyclicSpace (Circle × Circle) := h1
     exact («conditional_rule.acyclic-implies-trivial-first-homology» (X := X) : TopologyByExample.TrivialFirstHomologySpace (Circle × Circle))
-  have h293 : ¬(TopologyByExample.AcyclicSpace (Circle × Circle)) := propLogic0 (TopologyByExample.AcyclicSpace (Circle × Circle)) (TopologyByExample.TrivialFirstHomologySpace (Circle × Circle)) fact197 h294
-  exact h293
+  have h289 : ¬(TopologyByExample.AcyclicSpace (Circle × Circle)) := propLogic0 (TopologyByExample.AcyclicSpace (Circle × Circle)) (TopologyByExample.TrivialFirstHomologySpace (Circle × Circle)) fact197 h290
+  exact h289
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
 theorem fact199 : ¬(TopologyByExample.RationallyAcyclicSpace (Circle × Circle)) := by
-  have h296 : Nonempty Circle := condition38
-  have h297 : Nonempty Circle := condition38
-  have h298 : (((TopologyByExample.RationallyAcyclicSpace (Circle × Circle)) → (TopologyByExample.RationallyAcyclicSpace Circle)) ∧ ((TopologyByExample.RationallyAcyclicSpace (Circle × Circle)) → (TopologyByExample.RationallyAcyclicSpace Circle))) := by
-    clear * - h296 h297
+  have h292 : Nonempty Circle := condition33
+  have h293 : Nonempty Circle := condition33
+  have h294 : (((TopologyByExample.RationallyAcyclicSpace (Circle × Circle)) → (TopologyByExample.RationallyAcyclicSpace Circle)) ∧ ((TopologyByExample.RationallyAcyclicSpace (Circle × Circle)) → (TopologyByExample.RationallyAcyclicSpace Circle))) := by
+    clear * - h292 h293
     let X : Type _ := Circle
     let Y : Type _ := Circle
-    let : Nonempty Circle := h296
-    let : Nonempty Circle := h297
+    let : Nonempty Circle := h292
+    let : Nonempty Circle := h293
     exact («conditional_rule.product-rationally-acyclic-reflects» (X := X) (Y := Y) : ((TopologyByExample.RationallyAcyclicSpace (Circle × Circle)) → (TopologyByExample.RationallyAcyclicSpace Circle)) ∧ ((TopologyByExample.RationallyAcyclicSpace (Circle × Circle)) → (TopologyByExample.RationallyAcyclicSpace Circle)))
-  have h295 : ¬(TopologyByExample.RationallyAcyclicSpace (Circle × Circle)) := propLogic23 (TopologyByExample.RationallyAcyclicSpace Circle) (TopologyByExample.RationallyAcyclicSpace (Circle × Circle)) fact145 h298
-  exact h295
+  have h291 : ¬(TopologyByExample.RationallyAcyclicSpace (Circle × Circle)) := propLogic22 (TopologyByExample.RationallyAcyclicSpace Circle) (TopologyByExample.RationallyAcyclicSpace (Circle × Circle)) fact145 h294
+  exact h291
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
 theorem fact200 : TopologyByExample.TorsionFreeHomologySpace (Circle × Circle) := TopologyByExample.CWManifolds.torus_torsionFreeHomology
@@ -4425,42 +4558,42 @@ theorem fact201 : TopologyByExample.EulerCharacteristicZeroSpace (Circle × Circ
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
 theorem fact202 : ¬(TopologyByExample.FixedPointProperty (Circle × Circle)) := by
-  have h300 : (((TopologyByExample.FixedPointProperty (Circle × Circle)) → (TopologyByExample.FixedPointProperty Circle)) ∧ ((TopologyByExample.FixedPointProperty (Circle × Circle)) → (TopologyByExample.FixedPointProperty Circle))) := by
+  have h296 : (((TopologyByExample.FixedPointProperty (Circle × Circle)) → (TopologyByExample.FixedPointProperty Circle)) ∧ ((TopologyByExample.FixedPointProperty (Circle × Circle)) → (TopologyByExample.FixedPointProperty Circle))) := by
     clear * -
     let X : Type _ := Circle
     let Y : Type _ := Circle
     exact («conditional_rule.product-not-fixed-point-property-clauses» (X := X) (Y := Y) : ((TopologyByExample.FixedPointProperty (Circle × Circle)) → (TopologyByExample.FixedPointProperty Circle)) ∧ ((TopologyByExample.FixedPointProperty (Circle × Circle)) → (TopologyByExample.FixedPointProperty Circle)))
-  have h299 : ¬(TopologyByExample.FixedPointProperty (Circle × Circle)) := propLogic23 (TopologyByExample.FixedPointProperty Circle) (TopologyByExample.FixedPointProperty (Circle × Circle)) fact55 h300
-  exact h299
+  have h295 : ¬(TopologyByExample.FixedPointProperty (Circle × Circle)) := propLogic22 (TopologyByExample.FixedPointProperty Circle) (TopologyByExample.FixedPointProperty (Circle × Circle)) fact52 h296
+  exact h295
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
 theorem condition203 : Nonempty (Circle × Circle) := by
-  have h303 : Nonempty Circle := condition38
-  let : Nonempty Circle := h303
-  have h304 : Nonempty Circle := condition38
-  let : Nonempty Circle := h304
-  have h302 : Nonempty (Circle × Circle) := inferInstance
-  exact h302
+  have h299 : Nonempty Circle := condition33
+  let : Nonempty Circle := h299
+  have h300 : Nonempty Circle := condition33
+  let : Nonempty Circle := h300
+  have h298 : Nonempty (Circle × Circle) := inferInstance
+  exact h298
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
 theorem fact204 : ¬(Subsingleton (Circle × Circle)) := by
-  have h305 : Nonempty (Circle × Circle) := condition203
-  have h306 : (Subsingleton (Circle × Circle)) → (ContractibleSpace (Circle × Circle)) := by
-    clear * - h305
+  have h301 : Nonempty (Circle × Circle) := condition203
+  have h302 : (Subsingleton (Circle × Circle)) → (ContractibleSpace (Circle × Circle)) := by
+    clear * - h301
     let X : Type _ := Circle × Circle
-    let : Nonempty (Circle × Circle) := h305
+    let : Nonempty (Circle × Circle) := h301
     intro h1
     let : Subsingleton (Circle × Circle) := h1
     exact («conditional_rule.nonempty-subsingleton-implies-contractible» (X := X) : ContractibleSpace (Circle × Circle))
-  have h301 : ¬(Subsingleton (Circle × Circle)) := propLogic1 (ContractibleSpace (Circle × Circle)) (Subsingleton (Circle × Circle)) fact189 h306
-  exact h301
+  have h297 : ¬(Subsingleton (Circle × Circle)) := propLogic1 (ContractibleSpace (Circle × Circle)) (Subsingleton (Circle × Circle)) fact189 h302
+  exact h297
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
 theorem fact205 : ¬(TopologyByExample.DimAtMostOneSpace (Circle × Circle)) := TopologyByExample.PolishSpaces.not_dimAtMostOneSpace_torus
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
 theorem fact206 : TopologyByExample.HomogeneousSpace (Circle × Circle) := by
-  have h308 : (TopologyByExample.HomogeneousSpace Circle) → (TopologyByExample.HomogeneousSpace Circle) → (TopologyByExample.HomogeneousSpace (Circle × Circle)) := by
+  have h304 : (TopologyByExample.HomogeneousSpace Circle) → (TopologyByExample.HomogeneousSpace Circle) → (TopologyByExample.HomogeneousSpace (Circle × Circle)) := by
     clear * -
     let X : Type _ := Circle
     let Y : Type _ := Circle
@@ -4468,12 +4601,12 @@ theorem fact206 : TopologyByExample.HomogeneousSpace (Circle × Circle) := by
     let : TopologyByExample.HomogeneousSpace Circle := h1
     let : TopologyByExample.HomogeneousSpace Circle := h2
     exact («conditional_rule.product-homogeneous» (X := X) (Y := Y) : TopologyByExample.HomogeneousSpace (Circle × Circle))
-  have h307 : TopologyByExample.HomogeneousSpace (Circle × Circle) := propLogic24 (TopologyByExample.HomogeneousSpace Circle) (TopologyByExample.HomogeneousSpace (Circle × Circle)) fact64 fact64 h308
-  exact h307
+  have h303 : TopologyByExample.HomogeneousSpace (Circle × Circle) := propLogic23 (TopologyByExample.HomogeneousSpace Circle) (TopologyByExample.HomogeneousSpace (Circle × Circle)) fact61 fact61 h304
+  exact h303
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
 theorem fact207 : TopologyByExample.FinitelyManyOrbitsSpace (Circle × Circle) := by
-  have h310 : (TopologyByExample.FinitelyManyOrbitsSpace Circle) → (TopologyByExample.FinitelyManyOrbitsSpace Circle) → (TopologyByExample.FinitelyManyOrbitsSpace (Circle × Circle)) := by
+  have h306 : (TopologyByExample.FinitelyManyOrbitsSpace Circle) → (TopologyByExample.FinitelyManyOrbitsSpace Circle) → (TopologyByExample.FinitelyManyOrbitsSpace (Circle × Circle)) := by
     clear * -
     let X : Type _ := Circle
     let Y : Type _ := Circle
@@ -4481,36 +4614,36 @@ theorem fact207 : TopologyByExample.FinitelyManyOrbitsSpace (Circle × Circle) :
     let : TopologyByExample.FinitelyManyOrbitsSpace Circle := h1
     let : TopologyByExample.FinitelyManyOrbitsSpace Circle := h2
     exact («conditional_rule.product-finitely-many-orbits» (X := X) (Y := Y) : TopologyByExample.FinitelyManyOrbitsSpace (Circle × Circle))
-  have h309 : TopologyByExample.FinitelyManyOrbitsSpace (Circle × Circle) := propLogic24 (TopologyByExample.FinitelyManyOrbitsSpace Circle) (TopologyByExample.FinitelyManyOrbitsSpace (Circle × Circle)) fact72 fact72 h310
-  exact h309
+  have h305 : TopologyByExample.FinitelyManyOrbitsSpace (Circle × Circle) := propLogic23 (TopologyByExample.FinitelyManyOrbitsSpace Circle) (TopologyByExample.FinitelyManyOrbitsSpace (Circle × Circle)) fact69 fact69 h306
+  exact h305
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
 theorem fact208 : ¬(TopologyByExample.HomeomorphismFixedPointProperty (Circle × Circle)) := by
-  have h312 : Nonempty Circle := condition38
-  have h313 : Nonempty Circle := condition38
-  have h314 : (((TopologyByExample.HomeomorphismFixedPointProperty (Circle × Circle)) → (TopologyByExample.HomeomorphismFixedPointProperty Circle)) ∧ ((TopologyByExample.HomeomorphismFixedPointProperty (Circle × Circle)) → (TopologyByExample.HomeomorphismFixedPointProperty Circle))) := by
-    clear * - h312 h313
+  have h308 : Nonempty Circle := condition33
+  have h309 : Nonempty Circle := condition33
+  have h310 : (((TopologyByExample.HomeomorphismFixedPointProperty (Circle × Circle)) → (TopologyByExample.HomeomorphismFixedPointProperty Circle)) ∧ ((TopologyByExample.HomeomorphismFixedPointProperty (Circle × Circle)) → (TopologyByExample.HomeomorphismFixedPointProperty Circle))) := by
+    clear * - h308 h309
     let X : Type _ := Circle
     let Y : Type _ := Circle
-    let : Nonempty Circle := h312
-    let : Nonempty Circle := h313
+    let : Nonempty Circle := h308
+    let : Nonempty Circle := h309
     exact («conditional_rule.product-hfpp-reflects» (X := X) (Y := Y) : ((TopologyByExample.HomeomorphismFixedPointProperty (Circle × Circle)) → (TopologyByExample.HomeomorphismFixedPointProperty Circle)) ∧ ((TopologyByExample.HomeomorphismFixedPointProperty (Circle × Circle)) → (TopologyByExample.HomeomorphismFixedPointProperty Circle)))
-  have h311 : ¬(TopologyByExample.HomeomorphismFixedPointProperty (Circle × Circle)) := propLogic23 (TopologyByExample.HomeomorphismFixedPointProperty Circle) (TopologyByExample.HomeomorphismFixedPointProperty (Circle × Circle)) fact78 h314
-  exact h311
+  have h307 : ¬(TopologyByExample.HomeomorphismFixedPointProperty (Circle × Circle)) := propLogic22 (TopologyByExample.HomeomorphismFixedPointProperty Circle) (TopologyByExample.HomeomorphismFixedPointProperty (Circle × Circle)) fact75 h310
+  exact h307
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
 theorem fact209 : TopologyByExample.CWComplexSpace (Circle × Circle) := by
-  have h316 : (((TopologyByExample.CWComplexSpace Circle) → (TopologyByExample.CWComplexSpace Circle) → (LocallyCompactSpace Circle) → (TopologyByExample.CWComplexSpace (Circle × Circle))) ∧ ((TopologyByExample.CWComplexSpace Circle) → (TopologyByExample.CWComplexSpace Circle) → (LocallyCompactSpace Circle) → (TopologyByExample.CWComplexSpace (Circle × Circle)))) := by
+  have h312 : (((TopologyByExample.CWComplexSpace Circle) → (TopologyByExample.CWComplexSpace Circle) → (LocallyCompactSpace Circle) → (TopologyByExample.CWComplexSpace (Circle × Circle))) ∧ ((TopologyByExample.CWComplexSpace Circle) → (TopologyByExample.CWComplexSpace Circle) → (LocallyCompactSpace Circle) → (TopologyByExample.CWComplexSpace (Circle × Circle)))) := by
     clear * -
     let X : Type _ := Circle
     let Y : Type _ := Circle
     exact («conditional_rule.product-cw-complex-locally-compact» (X := X) (Y := Y) : ((TopologyByExample.CWComplexSpace Circle) → (TopologyByExample.CWComplexSpace Circle) → (LocallyCompactSpace Circle) → (TopologyByExample.CWComplexSpace (Circle × Circle))) ∧ ((TopologyByExample.CWComplexSpace Circle) → (TopologyByExample.CWComplexSpace Circle) → (LocallyCompactSpace Circle) → (TopologyByExample.CWComplexSpace (Circle × Circle))))
-  have h315 : TopologyByExample.CWComplexSpace (Circle × Circle) := propLogic25 (TopologyByExample.CWComplexSpace Circle) (TopologyByExample.CWComplexSpace (Circle × Circle)) (LocallyCompactSpace Circle) fact69 fact69 fact81 h316
-  exact h315
+  have h311 : TopologyByExample.CWComplexSpace (Circle × Circle) := propLogic24 (TopologyByExample.CWComplexSpace Circle) (TopologyByExample.CWComplexSpace (Circle × Circle)) (LocallyCompactSpace Circle) fact66 fact66 fact78 h312
+  exact h311
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
 theorem fact210 : PreconnectedSpace (Circle × Circle) := by
-  have h318 : (PreconnectedSpace Circle) → (PreconnectedSpace Circle) → (PreconnectedSpace (Circle × Circle)) := by
+  have h314 : (PreconnectedSpace Circle) → (PreconnectedSpace Circle) → (PreconnectedSpace (Circle × Circle)) := by
     clear * -
     let X : Type _ := Circle
     let Y : Type _ := Circle
@@ -4518,12 +4651,12 @@ theorem fact210 : PreconnectedSpace (Circle × Circle) := by
     let : PreconnectedSpace Circle := h1
     let : PreconnectedSpace Circle := h2
     exact («conditional_rule.product-connected.forward» (X := X) (Y := Y) : PreconnectedSpace (Circle × Circle))
-  have h317 : PreconnectedSpace (Circle × Circle) := propLogic24 (PreconnectedSpace Circle) (PreconnectedSpace (Circle × Circle)) fact83 fact83 h318
-  exact h317
+  have h313 : PreconnectedSpace (Circle × Circle) := propLogic23 (PreconnectedSpace Circle) (PreconnectedSpace (Circle × Circle)) fact82 fact82 h314
+  exact h313
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
 theorem fact211 : CompactSpace (Circle × Circle) := by
-  have h320 : (CompactSpace Circle) → (CompactSpace Circle) → (CompactSpace (Circle × Circle)) := by
+  have h316 : (CompactSpace Circle) → (CompactSpace Circle) → (CompactSpace (Circle × Circle)) := by
     clear * -
     let X : Type _ := Circle
     let Y : Type _ := Circle
@@ -4531,47 +4664,47 @@ theorem fact211 : CompactSpace (Circle × Circle) := by
     let : CompactSpace Circle := h1
     let : CompactSpace Circle := h2
     exact («conditional_rule.product-compact.forward» (X := X) (Y := Y) : CompactSpace (Circle × Circle))
-  have h319 : CompactSpace (Circle × Circle) := propLogic24 (CompactSpace Circle) (CompactSpace (Circle × Circle)) fact70 fact70 h320
-  exact h319
+  have h315 : CompactSpace (Circle × Circle) := propLogic23 (CompactSpace Circle) (CompactSpace (Circle × Circle)) fact67 fact67 h316
+  exact h315
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
 theorem fact212 : ¬(TopologyByExample.TrivialFirstHomologySpace TopologyByExample.Tadpole) := TopologyByExample.Tadpole.not_trivialFirstHomologySpace
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
 theorem fact213 : ¬(TopologyByExample.AcyclicSpace TopologyByExample.Tadpole) := by
-  have h323 : (TopologyByExample.AcyclicSpace TopologyByExample.Tadpole) → (TopologyByExample.TrivialFirstHomologySpace TopologyByExample.Tadpole) := by
+  have h319 : (TopologyByExample.AcyclicSpace TopologyByExample.Tadpole) → (TopologyByExample.TrivialFirstHomologySpace TopologyByExample.Tadpole) := by
     clear * -
     let X : Type _ := TopologyByExample.Tadpole
     intro h1
     let : TopologyByExample.AcyclicSpace TopologyByExample.Tadpole := h1
     exact («conditional_rule.acyclic-implies-trivial-first-homology» (X := X) : TopologyByExample.TrivialFirstHomologySpace TopologyByExample.Tadpole)
-  have h322 : ¬(TopologyByExample.AcyclicSpace TopologyByExample.Tadpole) := propLogic0 (TopologyByExample.AcyclicSpace TopologyByExample.Tadpole) (TopologyByExample.TrivialFirstHomologySpace TopologyByExample.Tadpole) fact212 h323
-  exact h322
+  have h318 : ¬(TopologyByExample.AcyclicSpace TopologyByExample.Tadpole) := propLogic0 (TopologyByExample.AcyclicSpace TopologyByExample.Tadpole) (TopologyByExample.TrivialFirstHomologySpace TopologyByExample.Tadpole) fact212 h319
+  exact h318
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
 theorem fact214 : ¬(ContractibleSpace TopologyByExample.Tadpole) := by
-  have h324 : (ContractibleSpace TopologyByExample.Tadpole) → (TopologyByExample.AcyclicSpace TopologyByExample.Tadpole) := by
+  have h320 : (ContractibleSpace TopologyByExample.Tadpole) → (TopologyByExample.AcyclicSpace TopologyByExample.Tadpole) := by
     clear * -
     let X : Type _ := TopologyByExample.Tadpole
     intro h1
     let : ContractibleSpace TopologyByExample.Tadpole := h1
     exact («conditional_rule.contractible-implies-acyclic» (X := X) : TopologyByExample.AcyclicSpace TopologyByExample.Tadpole)
-  have h321 : ¬(ContractibleSpace TopologyByExample.Tadpole) := propLogic1 (TopologyByExample.AcyclicSpace TopologyByExample.Tadpole) (ContractibleSpace TopologyByExample.Tadpole) fact213 h324
-  exact h321
+  have h317 : ¬(ContractibleSpace TopologyByExample.Tadpole) := propLogic1 (TopologyByExample.AcyclicSpace TopologyByExample.Tadpole) (ContractibleSpace TopologyByExample.Tadpole) fact213 h320
+  exact h317
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
 theorem fact215 : ¬(TopologyByExample.FiniteFundamentalGroupSpace TopologyByExample.Tadpole) := TopologyByExample.Tadpole.not_finiteFundamentalGroupSpace
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
 theorem fact216 : ¬(SimplyConnectedSpace TopologyByExample.Tadpole) := by
-  have h326 : (SimplyConnectedSpace TopologyByExample.Tadpole) → (TopologyByExample.FiniteFundamentalGroupSpace TopologyByExample.Tadpole) := by
+  have h322 : (SimplyConnectedSpace TopologyByExample.Tadpole) → (TopologyByExample.FiniteFundamentalGroupSpace TopologyByExample.Tadpole) := by
     clear * -
     let X : Type _ := TopologyByExample.Tadpole
     intro h1
     let : SimplyConnectedSpace TopologyByExample.Tadpole := h1
     exact («conditional_rule.simply-connected-implies-finite-fundamental-group» (X := X) : TopologyByExample.FiniteFundamentalGroupSpace TopologyByExample.Tadpole)
-  have h325 : ¬(SimplyConnectedSpace TopologyByExample.Tadpole) := propLogic1 (TopologyByExample.FiniteFundamentalGroupSpace TopologyByExample.Tadpole) (SimplyConnectedSpace TopologyByExample.Tadpole) fact215 h326
-  exact h325
+  have h321 : ¬(SimplyConnectedSpace TopologyByExample.Tadpole) := propLogic1 (TopologyByExample.FiniteFundamentalGroupSpace TopologyByExample.Tadpole) (SimplyConnectedSpace TopologyByExample.Tadpole) fact215 h322
+  exact h321
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
 theorem fact217 : TopologyByExample.PathPreconnectedSpace TopologyByExample.Tadpole := inferInstance
@@ -4581,15 +4714,15 @@ theorem fact218 : TopologyByExample.AdmitsHSpaceStructure TopologyByExample.Tadp
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
 theorem fact219 : TopologyByExample.AbelianFundamentalGroupSpace TopologyByExample.Tadpole := by
-  have h328 : (TopologyByExample.PathPreconnectedSpace TopologyByExample.Tadpole) → (TopologyByExample.AdmitsHSpaceStructure TopologyByExample.Tadpole) → (TopologyByExample.AbelianFundamentalGroupSpace TopologyByExample.Tadpole) := by
+  have h324 : (TopologyByExample.PathPreconnectedSpace TopologyByExample.Tadpole) → (TopologyByExample.AdmitsHSpaceStructure TopologyByExample.Tadpole) → (TopologyByExample.AbelianFundamentalGroupSpace TopologyByExample.Tadpole) := by
     clear * -
     let X : Type _ := TopologyByExample.Tadpole
     intro h1 h2
     let : TopologyByExample.PathPreconnectedSpace TopologyByExample.Tadpole := h1
     let : TopologyByExample.AdmitsHSpaceStructure TopologyByExample.Tadpole := h2
     exact («conditional_rule.path-connected-h-space-implies-abelian-fundamental-group» (X := X) : TopologyByExample.AbelianFundamentalGroupSpace TopologyByExample.Tadpole)
-  have h327 : TopologyByExample.AbelianFundamentalGroupSpace TopologyByExample.Tadpole := propLogic6 (TopologyByExample.AbelianFundamentalGroupSpace TopologyByExample.Tadpole) (TopologyByExample.AdmitsHSpaceStructure TopologyByExample.Tadpole) (TopologyByExample.PathPreconnectedSpace TopologyByExample.Tadpole) fact217 fact218 h328
-  exact h327
+  have h323 : TopologyByExample.AbelianFundamentalGroupSpace TopologyByExample.Tadpole := propLogic25 (TopologyByExample.AbelianFundamentalGroupSpace TopologyByExample.Tadpole) (TopologyByExample.AdmitsHSpaceStructure TopologyByExample.Tadpole) (TopologyByExample.PathPreconnectedSpace TopologyByExample.Tadpole) fact217 fact218 h324
+  exact h323
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
 theorem fact220 : TopologyByExample.TorsionFreeFundamentalGroupSpace TopologyByExample.Tadpole := TopologyByExample.Tadpole.torsionFreeFundamentalGroupSpace
@@ -4602,14 +4735,14 @@ theorem fact222 : TopologyByExample.EulerCharacteristicZeroSpace TopologyByExamp
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
 theorem fact223 : ¬(TopologyByExample.RationallyAcyclicSpace TopologyByExample.Tadpole) := by
-  have h330 : (TopologyByExample.RationallyAcyclicSpace TopologyByExample.Tadpole) → (¬(TopologyByExample.EulerCharacteristicZeroSpace TopologyByExample.Tadpole)) := by
+  have h326 : (TopologyByExample.RationallyAcyclicSpace TopologyByExample.Tadpole) → (¬(TopologyByExample.EulerCharacteristicZeroSpace TopologyByExample.Tadpole)) := by
     clear * -
     let X : Type _ := TopologyByExample.Tadpole
     intro h1
     let : TopologyByExample.RationallyAcyclicSpace TopologyByExample.Tadpole := h1
     exact («conditional_rule.rationally-acyclic-implies-not-euler-characteristic-zero» (X := X) : ¬(TopologyByExample.EulerCharacteristicZeroSpace TopologyByExample.Tadpole))
-  have h329 : ¬(TopologyByExample.RationallyAcyclicSpace TopologyByExample.Tadpole) := propLogic18 (TopologyByExample.EulerCharacteristicZeroSpace TopologyByExample.Tadpole) (TopologyByExample.RationallyAcyclicSpace TopologyByExample.Tadpole) fact222 h330
-  exact h329
+  have h325 : ¬(TopologyByExample.RationallyAcyclicSpace TopologyByExample.Tadpole) := propLogic17 (TopologyByExample.EulerCharacteristicZeroSpace TopologyByExample.Tadpole) (TopologyByExample.RationallyAcyclicSpace TopologyByExample.Tadpole) fact222 h326
+  exact h325
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
 theorem fact224 : TopologyByExample.TorsionFreeHomologySpace TopologyByExample.Tadpole := TopologyByExample.Tadpole.torsionFreeHomologySpace
@@ -4619,21 +4752,21 @@ theorem fact225 : ¬(TopologyByExample.FixedPointProperty TopologyByExample.Tadp
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
 theorem condition226 : Nonempty TopologyByExample.Tadpole := by
-  have h332 : Nonempty TopologyByExample.Tadpole := inferInstance
-  exact h332
+  have h328 : Nonempty TopologyByExample.Tadpole := inferInstance
+  exact h328
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
 theorem fact227 : ¬(Subsingleton TopologyByExample.Tadpole) := by
-  have h333 : Nonempty TopologyByExample.Tadpole := condition226
-  have h334 : (Subsingleton TopologyByExample.Tadpole) → (TopologyByExample.FixedPointProperty TopologyByExample.Tadpole) := by
-    clear * - h333
+  have h329 : Nonempty TopologyByExample.Tadpole := condition226
+  have h330 : (Subsingleton TopologyByExample.Tadpole) → (TopologyByExample.FixedPointProperty TopologyByExample.Tadpole) := by
+    clear * - h329
     let X : Type _ := TopologyByExample.Tadpole
-    let : Nonempty TopologyByExample.Tadpole := h333
+    let : Nonempty TopologyByExample.Tadpole := h329
     intro h1
     let : Subsingleton TopologyByExample.Tadpole := h1
     exact («conditional_rule.nonempty-subsingleton-implies-fixed-point-property» (X := X) : TopologyByExample.FixedPointProperty TopologyByExample.Tadpole)
-  have h331 : ¬(Subsingleton TopologyByExample.Tadpole) := propLogic1 (TopologyByExample.FixedPointProperty TopologyByExample.Tadpole) (Subsingleton TopologyByExample.Tadpole) fact225 h334
-  exact h331
+  have h327 : ¬(Subsingleton TopologyByExample.Tadpole) := propLogic1 (TopologyByExample.FixedPointProperty TopologyByExample.Tadpole) (Subsingleton TopologyByExample.Tadpole) fact225 h330
+  exact h327
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
 theorem fact228 : TopologyByExample.DimAtMostOneSpace TopologyByExample.Tadpole := TopologyByExample.Tadpole.dimAtMostOneSpace
@@ -4643,25 +4776,25 @@ theorem fact229 : ¬(TopologyByExample.HomogeneousSpace TopologyByExample.Tadpol
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
 theorem fact230 : ¬(TopologyByExample.BihomogeneousSpace TopologyByExample.Tadpole) := by
-  have h337 : (TopologyByExample.BihomogeneousSpace TopologyByExample.Tadpole) → (TopologyByExample.HomogeneousSpace TopologyByExample.Tadpole) := by
+  have h333 : (TopologyByExample.BihomogeneousSpace TopologyByExample.Tadpole) → (TopologyByExample.HomogeneousSpace TopologyByExample.Tadpole) := by
     clear * -
     let X : Type _ := TopologyByExample.Tadpole
     intro h1
     let : TopologyByExample.BihomogeneousSpace TopologyByExample.Tadpole := h1
     exact («conditional_rule.bihomogeneous-implies-homogeneous» (X := X) : TopologyByExample.HomogeneousSpace TopologyByExample.Tadpole)
-  have h336 : ¬(TopologyByExample.BihomogeneousSpace TopologyByExample.Tadpole) := propLogic0 (TopologyByExample.BihomogeneousSpace TopologyByExample.Tadpole) (TopologyByExample.HomogeneousSpace TopologyByExample.Tadpole) fact229 h337
-  exact h336
+  have h332 : ¬(TopologyByExample.BihomogeneousSpace TopologyByExample.Tadpole) := propLogic0 (TopologyByExample.BihomogeneousSpace TopologyByExample.Tadpole) (TopologyByExample.HomogeneousSpace TopologyByExample.Tadpole) fact229 h333
+  exact h332
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
 theorem fact231 : ¬(TopologyByExample.AdmitsTopologicalGroupStructure TopologyByExample.Tadpole) := by
-  have h338 : (TopologyByExample.AdmitsTopologicalGroupStructure TopologyByExample.Tadpole) → (TopologyByExample.BihomogeneousSpace TopologyByExample.Tadpole) := by
+  have h334 : (TopologyByExample.AdmitsTopologicalGroupStructure TopologyByExample.Tadpole) → (TopologyByExample.BihomogeneousSpace TopologyByExample.Tadpole) := by
     clear * -
     let X : Type _ := TopologyByExample.Tadpole
     intro h1
     let : TopologyByExample.AdmitsTopologicalGroupStructure TopologyByExample.Tadpole := h1
     exact («conditional_rule.admits-topological-group-structure-implies-bihomogeneous» (X := X) : TopologyByExample.BihomogeneousSpace TopologyByExample.Tadpole)
-  have h335 : ¬(TopologyByExample.AdmitsTopologicalGroupStructure TopologyByExample.Tadpole) := propLogic0 (TopologyByExample.AdmitsTopologicalGroupStructure TopologyByExample.Tadpole) (TopologyByExample.BihomogeneousSpace TopologyByExample.Tadpole) fact230 h338
-  exact h335
+  have h331 : ¬(TopologyByExample.AdmitsTopologicalGroupStructure TopologyByExample.Tadpole) := propLogic0 (TopologyByExample.AdmitsTopologicalGroupStructure TopologyByExample.Tadpole) (TopologyByExample.BihomogeneousSpace TopologyByExample.Tadpole) fact230 h334
+  exact h331
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
 theorem fact232 : TopologyByExample.FinitelyManyOrbitsSpace TopologyByExample.Tadpole := TopologyByExample.Tadpole.finitelyManyOrbitsSpace
@@ -4674,14 +4807,14 @@ theorem fact234 : TopologyByExample.CWComplexSpace TopologyByExample.Tadpole := 
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
 theorem fact235 : PreconnectedSpace TopologyByExample.Tadpole := by
-  have h340 : (TopologyByExample.PathPreconnectedSpace TopologyByExample.Tadpole) → (PreconnectedSpace TopologyByExample.Tadpole) := by
+  have h336 : (TopologyByExample.PathPreconnectedSpace TopologyByExample.Tadpole) → (PreconnectedSpace TopologyByExample.Tadpole) := by
     clear * -
     let X : Type _ := TopologyByExample.Tadpole
     intro h1
     let : TopologyByExample.PathPreconnectedSpace TopologyByExample.Tadpole := h1
     exact («conditional_rule.path-connected-implies-connected» (X := X) : PreconnectedSpace TopologyByExample.Tadpole)
-  have h339 : PreconnectedSpace TopologyByExample.Tadpole := propLogic3 (PreconnectedSpace TopologyByExample.Tadpole) (TopologyByExample.PathPreconnectedSpace TopologyByExample.Tadpole) fact217 h340
-  exact h339
+  have h335 : PreconnectedSpace TopologyByExample.Tadpole := propLogic3 (PreconnectedSpace TopologyByExample.Tadpole) (TopologyByExample.PathPreconnectedSpace TopologyByExample.Tadpole) fact217 h336
+  exact h335
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
 theorem fact236 : CompactSpace TopologyByExample.Tadpole := TopologyByExample.Tadpole.compactSpace
@@ -4691,14 +4824,14 @@ theorem fact237 : ¬(TopologyByExample.AsphericalSpace TopologyByExample.RP3Stic
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
 theorem fact238 : ¬(ContractibleSpace TopologyByExample.RP3Stick) := by
-  have h342 : (ContractibleSpace TopologyByExample.RP3Stick) → (TopologyByExample.AsphericalSpace TopologyByExample.RP3Stick) := by
+  have h338 : (ContractibleSpace TopologyByExample.RP3Stick) → (TopologyByExample.AsphericalSpace TopologyByExample.RP3Stick) := by
     clear * -
     let X : Type _ := TopologyByExample.RP3Stick
     intro h1
     let : ContractibleSpace TopologyByExample.RP3Stick := h1
     exact («conditional_rule.contractible-implies-aspherical» (X := X) : TopologyByExample.AsphericalSpace TopologyByExample.RP3Stick)
-  have h341 : ¬(ContractibleSpace TopologyByExample.RP3Stick) := propLogic1 (TopologyByExample.AsphericalSpace TopologyByExample.RP3Stick) (ContractibleSpace TopologyByExample.RP3Stick) fact237 h342
-  exact h341
+  have h337 : ¬(ContractibleSpace TopologyByExample.RP3Stick) := propLogic1 (TopologyByExample.AsphericalSpace TopologyByExample.RP3Stick) (ContractibleSpace TopologyByExample.RP3Stick) fact237 h338
+  exact h337
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
 theorem fact239 : ¬(SimplyConnectedSpace TopologyByExample.RP3Stick) := TopologyByExample.rp3Stick_not_simplyConnected
@@ -4720,7 +4853,7 @@ theorem fact244 : ¬(Subsingleton TopologyByExample.RP3Stick) := TopologyByExamp
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
 theorem fact245 : ¬(TopologyByExample.TorsionFreeFundamentalGroupSpace TopologyByExample.RP3Stick) := by
-  have h344 : (TopologyByExample.CWComplexSpace TopologyByExample.RP3Stick) → (PreconnectedSpace TopologyByExample.RP3Stick) → (TopologyByExample.FiniteFundamentalGroupSpace TopologyByExample.RP3Stick) → (TopologyByExample.TorsionFreeFundamentalGroupSpace TopologyByExample.RP3Stick) → (¬(Subsingleton TopologyByExample.RP3Stick)) → (SimplyConnectedSpace TopologyByExample.RP3Stick) := by
+  have h340 : (TopologyByExample.CWComplexSpace TopologyByExample.RP3Stick) → (PreconnectedSpace TopologyByExample.RP3Stick) → (TopologyByExample.FiniteFundamentalGroupSpace TopologyByExample.RP3Stick) → (TopologyByExample.TorsionFreeFundamentalGroupSpace TopologyByExample.RP3Stick) → (¬(Subsingleton TopologyByExample.RP3Stick)) → (SimplyConnectedSpace TopologyByExample.RP3Stick) := by
     clear * -
     let X : Type _ := TopologyByExample.RP3Stick
     intro h1 h2 h3 h4 h5
@@ -4729,8 +4862,8 @@ theorem fact245 : ¬(TopologyByExample.TorsionFreeFundamentalGroupSpace Topology
     let : TopologyByExample.FiniteFundamentalGroupSpace TopologyByExample.RP3Stick := h3
     let : TopologyByExample.TorsionFreeFundamentalGroupSpace TopologyByExample.RP3Stick := h4
     exact («conditional_rule.cw-connected-finite-torsion-free-not-subsingleton-implies-simply-connected» (X := X) (h5 := h5) : SimplyConnectedSpace TopologyByExample.RP3Stick)
-  have h343 : ¬(TopologyByExample.TorsionFreeFundamentalGroupSpace TopologyByExample.RP3Stick) := propLogic26 (PreconnectedSpace TopologyByExample.RP3Stick) (TopologyByExample.CWComplexSpace TopologyByExample.RP3Stick) (TopologyByExample.FiniteFundamentalGroupSpace TopologyByExample.RP3Stick) (SimplyConnectedSpace TopologyByExample.RP3Stick) (Subsingleton TopologyByExample.RP3Stick) (TopologyByExample.TorsionFreeFundamentalGroupSpace TopologyByExample.RP3Stick) fact242 fact243 fact241 fact244 fact239 h344
-  exact h343
+  have h339 : ¬(TopologyByExample.TorsionFreeFundamentalGroupSpace TopologyByExample.RP3Stick) := propLogic26 (PreconnectedSpace TopologyByExample.RP3Stick) (TopologyByExample.CWComplexSpace TopologyByExample.RP3Stick) (TopologyByExample.FiniteFundamentalGroupSpace TopologyByExample.RP3Stick) (SimplyConnectedSpace TopologyByExample.RP3Stick) (Subsingleton TopologyByExample.RP3Stick) (TopologyByExample.TorsionFreeFundamentalGroupSpace TopologyByExample.RP3Stick) fact242 fact243 fact241 fact244 fact239 h340
+  exact h339
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
 theorem fact246 : TopologyByExample.AdmitsHSpaceStructure TopologyByExample.RP3Stick := TopologyByExample.rp3Stick_admitsHSpaceStructure
@@ -4740,29 +4873,29 @@ theorem fact247 : TopologyByExample.EulerCharacteristicZeroSpace TopologyByExamp
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
 theorem fact248 : ¬(TopologyByExample.RationallyAcyclicSpace TopologyByExample.RP3Stick) := by
-  have h347 : (TopologyByExample.RationallyAcyclicSpace TopologyByExample.RP3Stick) → (¬(TopologyByExample.EulerCharacteristicZeroSpace TopologyByExample.RP3Stick)) := by
+  have h343 : (TopologyByExample.RationallyAcyclicSpace TopologyByExample.RP3Stick) → (¬(TopologyByExample.EulerCharacteristicZeroSpace TopologyByExample.RP3Stick)) := by
     clear * -
     let X : Type _ := TopologyByExample.RP3Stick
     intro h1
     let : TopologyByExample.RationallyAcyclicSpace TopologyByExample.RP3Stick := h1
     exact («conditional_rule.rationally-acyclic-implies-not-euler-characteristic-zero» (X := X) : ¬(TopologyByExample.EulerCharacteristicZeroSpace TopologyByExample.RP3Stick))
-  have h346 : ¬(TopologyByExample.RationallyAcyclicSpace TopologyByExample.RP3Stick) := propLogic18 (TopologyByExample.EulerCharacteristicZeroSpace TopologyByExample.RP3Stick) (TopologyByExample.RationallyAcyclicSpace TopologyByExample.RP3Stick) fact247 h347
-  exact h346
+  have h342 : ¬(TopologyByExample.RationallyAcyclicSpace TopologyByExample.RP3Stick) := propLogic17 (TopologyByExample.EulerCharacteristicZeroSpace TopologyByExample.RP3Stick) (TopologyByExample.RationallyAcyclicSpace TopologyByExample.RP3Stick) fact247 h343
+  exact h342
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
 theorem fact249 : ¬(TopologyByExample.AcyclicSpace TopologyByExample.RP3Stick) := by
-  have h348 : (TopologyByExample.AcyclicSpace TopologyByExample.RP3Stick) → (TopologyByExample.RationallyAcyclicSpace TopologyByExample.RP3Stick) := by
+  have h344 : (TopologyByExample.AcyclicSpace TopologyByExample.RP3Stick) → (TopologyByExample.RationallyAcyclicSpace TopologyByExample.RP3Stick) := by
     clear * -
     let X : Type _ := TopologyByExample.RP3Stick
     intro h1
     let : TopologyByExample.AcyclicSpace TopologyByExample.RP3Stick := h1
     exact («conditional_rule.acyclic-implies-rationally-acyclic» (X := X) : TopologyByExample.RationallyAcyclicSpace TopologyByExample.RP3Stick)
-  have h345 : ¬(TopologyByExample.AcyclicSpace TopologyByExample.RP3Stick) := propLogic0 (TopologyByExample.AcyclicSpace TopologyByExample.RP3Stick) (TopologyByExample.RationallyAcyclicSpace TopologyByExample.RP3Stick) fact248 h348
-  exact h345
+  have h341 : ¬(TopologyByExample.AcyclicSpace TopologyByExample.RP3Stick) := propLogic0 (TopologyByExample.AcyclicSpace TopologyByExample.RP3Stick) (TopologyByExample.RationallyAcyclicSpace TopologyByExample.RP3Stick) fact248 h344
+  exact h341
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
 theorem fact250 : ¬(TopologyByExample.TrivialFirstHomologySpace TopologyByExample.RP3Stick) := by
-  have h350 : (TopologyByExample.CWComplexSpace TopologyByExample.RP3Stick) → (PreconnectedSpace TopologyByExample.RP3Stick) → (TopologyByExample.AbelianFundamentalGroupSpace TopologyByExample.RP3Stick) → (TopologyByExample.TrivialFirstHomologySpace TopologyByExample.RP3Stick) → (¬(Subsingleton TopologyByExample.RP3Stick)) → (SimplyConnectedSpace TopologyByExample.RP3Stick) := by
+  have h346 : (TopologyByExample.CWComplexSpace TopologyByExample.RP3Stick) → (PreconnectedSpace TopologyByExample.RP3Stick) → (TopologyByExample.AbelianFundamentalGroupSpace TopologyByExample.RP3Stick) → (TopologyByExample.TrivialFirstHomologySpace TopologyByExample.RP3Stick) → (¬(Subsingleton TopologyByExample.RP3Stick)) → (SimplyConnectedSpace TopologyByExample.RP3Stick) := by
     clear * -
     let X : Type _ := TopologyByExample.RP3Stick
     intro h1 h2 h3 h4 h5
@@ -4771,12 +4904,12 @@ theorem fact250 : ¬(TopologyByExample.TrivialFirstHomologySpace TopologyByExamp
     let : TopologyByExample.AbelianFundamentalGroupSpace TopologyByExample.RP3Stick := h3
     let : TopologyByExample.TrivialFirstHomologySpace TopologyByExample.RP3Stick := h4
     exact («conditional_rule.cw-connected-abelian-pi1-trivial-h1-not-subsingleton-implies-simply-connected» (X := X) (h5 := h5) : SimplyConnectedSpace TopologyByExample.RP3Stick)
-  have h349 : ¬(TopologyByExample.TrivialFirstHomologySpace TopologyByExample.RP3Stick) := propLogic27 (TopologyByExample.AbelianFundamentalGroupSpace TopologyByExample.RP3Stick) (PreconnectedSpace TopologyByExample.RP3Stick) (TopologyByExample.CWComplexSpace TopologyByExample.RP3Stick) (SimplyConnectedSpace TopologyByExample.RP3Stick) (Subsingleton TopologyByExample.RP3Stick) (TopologyByExample.TrivialFirstHomologySpace TopologyByExample.RP3Stick) fact242 fact243 fact240 fact244 fact239 h350
-  exact h349
+  have h345 : ¬(TopologyByExample.TrivialFirstHomologySpace TopologyByExample.RP3Stick) := propLogic27 (TopologyByExample.AbelianFundamentalGroupSpace TopologyByExample.RP3Stick) (PreconnectedSpace TopologyByExample.RP3Stick) (TopologyByExample.CWComplexSpace TopologyByExample.RP3Stick) (SimplyConnectedSpace TopologyByExample.RP3Stick) (Subsingleton TopologyByExample.RP3Stick) (TopologyByExample.TrivialFirstHomologySpace TopologyByExample.RP3Stick) fact242 fact243 fact240 fact244 fact239 h346
+  exact h345
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
 theorem fact251 : ¬(TopologyByExample.TorsionFreeHomologySpace TopologyByExample.RP3Stick) := by
-  have h352 : (TopologyByExample.CWComplexSpace TopologyByExample.RP3Stick) → (PreconnectedSpace TopologyByExample.RP3Stick) → (TopologyByExample.AbelianFundamentalGroupSpace TopologyByExample.RP3Stick) → (TopologyByExample.TorsionFreeHomologySpace TopologyByExample.RP3Stick) → (¬(Subsingleton TopologyByExample.RP3Stick)) → (TopologyByExample.TorsionFreeFundamentalGroupSpace TopologyByExample.RP3Stick) := by
+  have h348 : (TopologyByExample.CWComplexSpace TopologyByExample.RP3Stick) → (PreconnectedSpace TopologyByExample.RP3Stick) → (TopologyByExample.AbelianFundamentalGroupSpace TopologyByExample.RP3Stick) → (TopologyByExample.TorsionFreeHomologySpace TopologyByExample.RP3Stick) → (¬(Subsingleton TopologyByExample.RP3Stick)) → (TopologyByExample.TorsionFreeFundamentalGroupSpace TopologyByExample.RP3Stick) := by
     clear * -
     let X : Type _ := TopologyByExample.RP3Stick
     intro h1 h2 h3 h4 h5
@@ -4785,8 +4918,8 @@ theorem fact251 : ¬(TopologyByExample.TorsionFreeHomologySpace TopologyByExampl
     let : TopologyByExample.AbelianFundamentalGroupSpace TopologyByExample.RP3Stick := h3
     let : TopologyByExample.TorsionFreeHomologySpace TopologyByExample.RP3Stick := h4
     exact («conditional_rule.cw-connected-abelian-pi1-torsion-free-homology-not-subsingleton-implies-torsion-free-pi1» (X := X) (h5 := h5) : TopologyByExample.TorsionFreeFundamentalGroupSpace TopologyByExample.RP3Stick)
-  have h351 : ¬(TopologyByExample.TorsionFreeHomologySpace TopologyByExample.RP3Stick) := propLogic28 (TopologyByExample.AbelianFundamentalGroupSpace TopologyByExample.RP3Stick) (PreconnectedSpace TopologyByExample.RP3Stick) (TopologyByExample.CWComplexSpace TopologyByExample.RP3Stick) (Subsingleton TopologyByExample.RP3Stick) (TopologyByExample.TorsionFreeFundamentalGroupSpace TopologyByExample.RP3Stick) (TopologyByExample.TorsionFreeHomologySpace TopologyByExample.RP3Stick) fact242 fact243 fact240 fact244 fact245 h352
-  exact h351
+  have h347 : ¬(TopologyByExample.TorsionFreeHomologySpace TopologyByExample.RP3Stick) := propLogic28 (TopologyByExample.AbelianFundamentalGroupSpace TopologyByExample.RP3Stick) (PreconnectedSpace TopologyByExample.RP3Stick) (TopologyByExample.CWComplexSpace TopologyByExample.RP3Stick) (Subsingleton TopologyByExample.RP3Stick) (TopologyByExample.TorsionFreeFundamentalGroupSpace TopologyByExample.RP3Stick) (TopologyByExample.TorsionFreeHomologySpace TopologyByExample.RP3Stick) fact242 fact243 fact240 fact244 fact245 h348
+  exact h347
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
 theorem fact252 : ¬(TopologyByExample.FixedPointProperty TopologyByExample.RP3Stick) := TopologyByExample.rp3Stick_not_fixedPointProperty
@@ -4802,15 +4935,15 @@ theorem fact255 : TopologyByExample.HomeomorphismFixedPointProperty TopologyByEx
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
 theorem fact256 : ¬(TopologyByExample.AdmitsTopologicalGroupStructure TopologyByExample.RP3Stick) := by
-  have h354 : (TopologyByExample.AdmitsTopologicalGroupStructure TopologyByExample.RP3Stick) → (TopologyByExample.HomeomorphismFixedPointProperty TopologyByExample.RP3Stick) → (Subsingleton TopologyByExample.RP3Stick) := by
+  have h350 : (TopologyByExample.AdmitsTopologicalGroupStructure TopologyByExample.RP3Stick) → (TopologyByExample.HomeomorphismFixedPointProperty TopologyByExample.RP3Stick) → (Subsingleton TopologyByExample.RP3Stick) := by
     clear * -
     let X : Type _ := TopologyByExample.RP3Stick
     intro h1 h2
     let : TopologyByExample.AdmitsTopologicalGroupStructure TopologyByExample.RP3Stick := h1
     let : TopologyByExample.HomeomorphismFixedPointProperty TopologyByExample.RP3Stick := h2
     exact («conditional_rule.admits-group-hfpp-implies-subsingleton» (X := X) : Subsingleton TopologyByExample.RP3Stick)
-  have h353 : ¬(TopologyByExample.AdmitsTopologicalGroupStructure TopologyByExample.RP3Stick) := propLogic20 (TopologyByExample.AdmitsTopologicalGroupStructure TopologyByExample.RP3Stick) (TopologyByExample.HomeomorphismFixedPointProperty TopologyByExample.RP3Stick) (Subsingleton TopologyByExample.RP3Stick) fact255 fact244 h354
-  exact h353
+  have h349 : ¬(TopologyByExample.AdmitsTopologicalGroupStructure TopologyByExample.RP3Stick) := propLogic19 (TopologyByExample.AdmitsTopologicalGroupStructure TopologyByExample.RP3Stick) (TopologyByExample.HomeomorphismFixedPointProperty TopologyByExample.RP3Stick) (Subsingleton TopologyByExample.RP3Stick) fact255 fact244 h350
+  exact h349
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
 theorem fact257 : TopologyByExample.FinitelyManyOrbitsSpace TopologyByExample.RP3Stick := TopologyByExample.rp3Stick_finitelyManyOrbits
@@ -4820,53 +4953,53 @@ theorem fact258 : CompactSpace TopologyByExample.RP3Stick := TopologyByExample.r
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
 theorem fact259 : ¬(ContractibleSpace TopologyByExample.RealProjectiveThreeSpace) := by
-  have h356 : (ContractibleSpace TopologyByExample.RealProjectiveThreeSpace) → (TopologyByExample.AsphericalSpace TopologyByExample.RealProjectiveThreeSpace) := by
+  have h352 : (ContractibleSpace TopologyByExample.RealProjectiveThreeSpace) → (TopologyByExample.AsphericalSpace TopologyByExample.RealProjectiveThreeSpace) := by
     clear * -
     let X : Type _ := TopologyByExample.RealProjectiveThreeSpace
     intro h1
     let : ContractibleSpace TopologyByExample.RealProjectiveThreeSpace := h1
     exact («conditional_rule.contractible-implies-aspherical» (X := X) : TopologyByExample.AsphericalSpace TopologyByExample.RealProjectiveThreeSpace)
-  have h355 : ¬(ContractibleSpace TopologyByExample.RealProjectiveThreeSpace) := propLogic1 (TopologyByExample.AsphericalSpace TopologyByExample.RealProjectiveThreeSpace) (ContractibleSpace TopologyByExample.RealProjectiveThreeSpace) fact44 h356
-  exact h355
+  have h351 : ¬(ContractibleSpace TopologyByExample.RealProjectiveThreeSpace) := propLogic1 (TopologyByExample.AsphericalSpace TopologyByExample.RealProjectiveThreeSpace) (ContractibleSpace TopologyByExample.RealProjectiveThreeSpace) fact39 h352
+  exact h351
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
 theorem fact260 : ¬(SimplyConnectedSpace TopologyByExample.RealProjectiveThreeSpace) := by
-  have h358 : (SimplyConnectedSpace TopologyByExample.RealProjectiveThreeSpace) → (TopologyByExample.TorsionFreeFundamentalGroupSpace TopologyByExample.RealProjectiveThreeSpace) := by
+  have h354 : (SimplyConnectedSpace TopologyByExample.RealProjectiveThreeSpace) → (TopologyByExample.TorsionFreeFundamentalGroupSpace TopologyByExample.RealProjectiveThreeSpace) := by
     clear * -
     let X : Type _ := TopologyByExample.RealProjectiveThreeSpace
     intro h1
     let : SimplyConnectedSpace TopologyByExample.RealProjectiveThreeSpace := h1
     exact («conditional_rule.simply-connected-implies-torsion-free-fundamental-group» (X := X) : TopologyByExample.TorsionFreeFundamentalGroupSpace TopologyByExample.RealProjectiveThreeSpace)
-  have h357 : ¬(SimplyConnectedSpace TopologyByExample.RealProjectiveThreeSpace) := propLogic0 (SimplyConnectedSpace TopologyByExample.RealProjectiveThreeSpace) (TopologyByExample.TorsionFreeFundamentalGroupSpace TopologyByExample.RealProjectiveThreeSpace) fact42 h358
-  exact h357
+  have h353 : ¬(SimplyConnectedSpace TopologyByExample.RealProjectiveThreeSpace) := propLogic0 (SimplyConnectedSpace TopologyByExample.RealProjectiveThreeSpace) (TopologyByExample.TorsionFreeFundamentalGroupSpace TopologyByExample.RealProjectiveThreeSpace) fact37 h354
+  exact h353
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
 theorem fact261 : TopologyByExample.FiniteFundamentalGroupSpace TopologyByExample.RealProjectiveThreeSpace := TopologyByExample.CWManifolds.realProjectiveThreeSpace_finiteFundamentalGroup
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
 theorem fact262 : ¬(TopologyByExample.AcyclicSpace TopologyByExample.RealProjectiveThreeSpace) := by
-  have h360 : (TopologyByExample.AcyclicSpace TopologyByExample.RealProjectiveThreeSpace) → (TopologyByExample.TorsionFreeHomologySpace TopologyByExample.RealProjectiveThreeSpace) := by
+  have h356 : (TopologyByExample.AcyclicSpace TopologyByExample.RealProjectiveThreeSpace) → (TopologyByExample.TorsionFreeHomologySpace TopologyByExample.RealProjectiveThreeSpace) := by
     clear * -
     let X : Type _ := TopologyByExample.RealProjectiveThreeSpace
     intro h1
     let : TopologyByExample.AcyclicSpace TopologyByExample.RealProjectiveThreeSpace := h1
     exact («conditional_rule.acyclic-implies-torsion-free-homology» (X := X) : TopologyByExample.TorsionFreeHomologySpace TopologyByExample.RealProjectiveThreeSpace)
-  have h359 : ¬(TopologyByExample.AcyclicSpace TopologyByExample.RealProjectiveThreeSpace) := propLogic0 (TopologyByExample.AcyclicSpace TopologyByExample.RealProjectiveThreeSpace) (TopologyByExample.TorsionFreeHomologySpace TopologyByExample.RealProjectiveThreeSpace) fact50 h360
-  exact h359
+  have h355 : ¬(TopologyByExample.AcyclicSpace TopologyByExample.RealProjectiveThreeSpace) := propLogic0 (TopologyByExample.AcyclicSpace TopologyByExample.RealProjectiveThreeSpace) (TopologyByExample.TorsionFreeHomologySpace TopologyByExample.RealProjectiveThreeSpace) fact47 h356
+  exact h355
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
 theorem fact263 : TopologyByExample.EulerCharacteristicZeroSpace TopologyByExample.RealProjectiveThreeSpace := TopologyByExample.CWManifolds.realProjectiveThreeSpace_eulerCharacteristicZero
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
 theorem fact264 : ¬(TopologyByExample.RationallyAcyclicSpace TopologyByExample.RealProjectiveThreeSpace) := by
-  have h362 : (TopologyByExample.RationallyAcyclicSpace TopologyByExample.RealProjectiveThreeSpace) → (¬(TopologyByExample.EulerCharacteristicZeroSpace TopologyByExample.RealProjectiveThreeSpace)) := by
+  have h358 : (TopologyByExample.RationallyAcyclicSpace TopologyByExample.RealProjectiveThreeSpace) → (¬(TopologyByExample.EulerCharacteristicZeroSpace TopologyByExample.RealProjectiveThreeSpace)) := by
     clear * -
     let X : Type _ := TopologyByExample.RealProjectiveThreeSpace
     intro h1
     let : TopologyByExample.RationallyAcyclicSpace TopologyByExample.RealProjectiveThreeSpace := h1
     exact («conditional_rule.rationally-acyclic-implies-not-euler-characteristic-zero» (X := X) : ¬(TopologyByExample.EulerCharacteristicZeroSpace TopologyByExample.RealProjectiveThreeSpace))
-  have h361 : ¬(TopologyByExample.RationallyAcyclicSpace TopologyByExample.RealProjectiveThreeSpace) := propLogic18 (TopologyByExample.EulerCharacteristicZeroSpace TopologyByExample.RealProjectiveThreeSpace) (TopologyByExample.RationallyAcyclicSpace TopologyByExample.RealProjectiveThreeSpace) fact263 h362
-  exact h361
+  have h357 : ¬(TopologyByExample.RationallyAcyclicSpace TopologyByExample.RealProjectiveThreeSpace) := propLogic17 (TopologyByExample.EulerCharacteristicZeroSpace TopologyByExample.RealProjectiveThreeSpace) (TopologyByExample.RationallyAcyclicSpace TopologyByExample.RealProjectiveThreeSpace) fact263 h358
+  exact h357
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
 theorem fact265 : ¬(TopologyByExample.TrivialFirstHomologySpace TopologyByExample.RealProjectiveThreeSpace) := TopologyByExample.CWManifolds.realProjectiveThreeSpace_not_trivialFirstHomology
@@ -4876,25 +5009,25 @@ theorem fact266 : ¬(TopologyByExample.HomeomorphismFixedPointProperty TopologyB
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
 theorem fact267 : ¬(TopologyByExample.FixedPointProperty TopologyByExample.RealProjectiveThreeSpace) := by
-  have h364 : (TopologyByExample.FixedPointProperty TopologyByExample.RealProjectiveThreeSpace) → (TopologyByExample.HomeomorphismFixedPointProperty TopologyByExample.RealProjectiveThreeSpace) := by
+  have h360 : (TopologyByExample.FixedPointProperty TopologyByExample.RealProjectiveThreeSpace) → (TopologyByExample.HomeomorphismFixedPointProperty TopologyByExample.RealProjectiveThreeSpace) := by
     clear * -
     let X : Type _ := TopologyByExample.RealProjectiveThreeSpace
     intro h1
     let : TopologyByExample.FixedPointProperty TopologyByExample.RealProjectiveThreeSpace := h1
     exact («conditional_rule.fixed-point-property-implies-hfpp» (X := X) : TopologyByExample.HomeomorphismFixedPointProperty TopologyByExample.RealProjectiveThreeSpace)
-  have h363 : ¬(TopologyByExample.FixedPointProperty TopologyByExample.RealProjectiveThreeSpace) := propLogic0 (TopologyByExample.FixedPointProperty TopologyByExample.RealProjectiveThreeSpace) (TopologyByExample.HomeomorphismFixedPointProperty TopologyByExample.RealProjectiveThreeSpace) fact266 h364
-  exact h363
+  have h359 : ¬(TopologyByExample.FixedPointProperty TopologyByExample.RealProjectiveThreeSpace) := propLogic0 (TopologyByExample.FixedPointProperty TopologyByExample.RealProjectiveThreeSpace) (TopologyByExample.HomeomorphismFixedPointProperty TopologyByExample.RealProjectiveThreeSpace) fact266 h360
+  exact h359
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
 theorem fact268 : ¬(Subsingleton TopologyByExample.RealProjectiveThreeSpace) := by
-  have h366 : (Subsingleton TopologyByExample.RealProjectiveThreeSpace) → (TopologyByExample.AsphericalSpace TopologyByExample.RealProjectiveThreeSpace) := by
+  have h362 : (Subsingleton TopologyByExample.RealProjectiveThreeSpace) → (TopologyByExample.AsphericalSpace TopologyByExample.RealProjectiveThreeSpace) := by
     clear * -
     let X : Type _ := TopologyByExample.RealProjectiveThreeSpace
     intro h1
     let : Subsingleton TopologyByExample.RealProjectiveThreeSpace := h1
     exact («conditional_rule.subsingleton-implies-aspherical» (X := X) : TopologyByExample.AsphericalSpace TopologyByExample.RealProjectiveThreeSpace)
-  have h365 : ¬(Subsingleton TopologyByExample.RealProjectiveThreeSpace) := propLogic1 (TopologyByExample.AsphericalSpace TopologyByExample.RealProjectiveThreeSpace) (Subsingleton TopologyByExample.RealProjectiveThreeSpace) fact44 h366
-  exact h365
+  have h361 : ¬(Subsingleton TopologyByExample.RealProjectiveThreeSpace) := propLogic1 (TopologyByExample.AsphericalSpace TopologyByExample.RealProjectiveThreeSpace) (Subsingleton TopologyByExample.RealProjectiveThreeSpace) fact39 h362
+  exact h361
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
 theorem fact269 : ¬(ContractibleSpace Empty) := TopologyByExample.PolishSpaces.empty_not_contractible
@@ -4904,130 +5037,130 @@ theorem fact270 : IsEmpty Empty := inferInstance
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
 theorem fact271 : ¬(SimplyConnectedSpace Empty) := by
-  have h368 : (SimplyConnectedSpace Empty) → (¬(IsEmpty Empty)) := by
+  have h364 : (SimplyConnectedSpace Empty) → (¬(IsEmpty Empty)) := by
     clear * -
     let X : Type _ := Empty
     intro h1
     let : SimplyConnectedSpace Empty := h1
     exact («conditional_rule.simply-connected-implies-nonempty» (X := X) : ¬(IsEmpty Empty))
-  have h367 : ¬(SimplyConnectedSpace Empty) := propLogic18 (IsEmpty Empty) (SimplyConnectedSpace Empty) fact270 h368
-  exact h367
+  have h363 : ¬(SimplyConnectedSpace Empty) := propLogic17 (IsEmpty Empty) (SimplyConnectedSpace Empty) fact270 h364
+  exact h363
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
 theorem fact272 : Subsingleton Empty := inferInstance
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
 theorem fact273 : TopologyByExample.AbelianFundamentalGroupSpace Empty := by
-  have h370 : (Subsingleton Empty) → (TopologyByExample.AbelianFundamentalGroupSpace Empty) := by
+  have h366 : (Subsingleton Empty) → (TopologyByExample.AbelianFundamentalGroupSpace Empty) := by
     clear * -
     let X : Type _ := Empty
     intro h1
     let : Subsingleton Empty := h1
     exact («conditional_rule.subsingleton-implies-abelian-fundamental-group» (X := X) : TopologyByExample.AbelianFundamentalGroupSpace Empty)
-  have h369 : TopologyByExample.AbelianFundamentalGroupSpace Empty := propLogic3 (TopologyByExample.AbelianFundamentalGroupSpace Empty) (Subsingleton Empty) fact272 h370
-  exact h369
+  have h365 : TopologyByExample.AbelianFundamentalGroupSpace Empty := propLogic3 (TopologyByExample.AbelianFundamentalGroupSpace Empty) (Subsingleton Empty) fact272 h366
+  exact h365
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
 theorem fact274 : TopologyByExample.FiniteFundamentalGroupSpace Empty := by
-  have h372 : (Subsingleton Empty) → (TopologyByExample.FiniteFundamentalGroupSpace Empty) := by
+  have h368 : (Subsingleton Empty) → (TopologyByExample.FiniteFundamentalGroupSpace Empty) := by
     clear * -
     let X : Type _ := Empty
     intro h1
     let : Subsingleton Empty := h1
     exact («conditional_rule.subsingleton-implies-finite-fundamental-group» (X := X) : TopologyByExample.FiniteFundamentalGroupSpace Empty)
-  have h371 : TopologyByExample.FiniteFundamentalGroupSpace Empty := propLogic3 (TopologyByExample.FiniteFundamentalGroupSpace Empty) (Subsingleton Empty) fact272 h372
-  exact h371
+  have h367 : TopologyByExample.FiniteFundamentalGroupSpace Empty := propLogic3 (TopologyByExample.FiniteFundamentalGroupSpace Empty) (Subsingleton Empty) fact272 h368
+  exact h367
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
 theorem fact275 : TopologyByExample.TorsionFreeFundamentalGroupSpace Empty := by
-  have h374 : (Subsingleton Empty) → (TopologyByExample.TorsionFreeFundamentalGroupSpace Empty) := by
+  have h370 : (Subsingleton Empty) → (TopologyByExample.TorsionFreeFundamentalGroupSpace Empty) := by
     clear * -
     let X : Type _ := Empty
     intro h1
     let : Subsingleton Empty := h1
     exact («conditional_rule.subsingleton-implies-torsion-free-fundamental-group» (X := X) : TopologyByExample.TorsionFreeFundamentalGroupSpace Empty)
-  have h373 : TopologyByExample.TorsionFreeFundamentalGroupSpace Empty := propLogic5 (Subsingleton Empty) (TopologyByExample.TorsionFreeFundamentalGroupSpace Empty) fact272 h374
-  exact h373
+  have h369 : TopologyByExample.TorsionFreeFundamentalGroupSpace Empty := propLogic7 (Subsingleton Empty) (TopologyByExample.TorsionFreeFundamentalGroupSpace Empty) fact272 h370
+  exact h369
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
 theorem fact276 : TopologyByExample.AsphericalSpace Empty := by
-  have h376 : (Subsingleton Empty) → (TopologyByExample.AsphericalSpace Empty) := by
+  have h372 : (Subsingleton Empty) → (TopologyByExample.AsphericalSpace Empty) := by
     clear * -
     let X : Type _ := Empty
     intro h1
     let : Subsingleton Empty := h1
     exact («conditional_rule.subsingleton-implies-aspherical» (X := X) : TopologyByExample.AsphericalSpace Empty)
-  have h375 : TopologyByExample.AsphericalSpace Empty := propLogic3 (TopologyByExample.AsphericalSpace Empty) (Subsingleton Empty) fact272 h376
-  exact h375
+  have h371 : TopologyByExample.AsphericalSpace Empty := propLogic3 (TopologyByExample.AsphericalSpace Empty) (Subsingleton Empty) fact272 h372
+  exact h371
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
 theorem fact277 : ¬(TopologyByExample.AdmitsHSpaceStructure Empty) := by
-  have h378 : (Subsingleton Empty) → (TopologyByExample.AdmitsHSpaceStructure Empty) → (ContractibleSpace Empty) := by
+  have h374 : (Subsingleton Empty) → (TopologyByExample.AdmitsHSpaceStructure Empty) → (ContractibleSpace Empty) := by
     clear * -
     let X : Type _ := Empty
     intro h1 h2
     let : Subsingleton Empty := h1
     let : TopologyByExample.AdmitsHSpaceStructure Empty := h2
     exact («conditional_rule.subsingleton-h-space-implies-contractible» (X := X) : ContractibleSpace Empty)
-  have h377 : ¬(TopologyByExample.AdmitsHSpaceStructure Empty) := propLogic2 (ContractibleSpace Empty) (TopologyByExample.AdmitsHSpaceStructure Empty) (Subsingleton Empty) fact272 fact269 h378
-  exact h377
+  have h373 : ¬(TopologyByExample.AdmitsHSpaceStructure Empty) := propLogic2 (ContractibleSpace Empty) (TopologyByExample.AdmitsHSpaceStructure Empty) (Subsingleton Empty) fact272 fact269 h374
+  exact h373
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
 theorem fact278 : ¬(TopologyByExample.AcyclicSpace Empty) := by
-  have h380 : (Subsingleton Empty) → (TopologyByExample.AcyclicSpace Empty) → (ContractibleSpace Empty) := by
+  have h376 : (Subsingleton Empty) → (TopologyByExample.AcyclicSpace Empty) → (ContractibleSpace Empty) := by
     clear * -
     let X : Type _ := Empty
     intro h1 h2
     let : Subsingleton Empty := h1
     let : TopologyByExample.AcyclicSpace Empty := h2
     exact («conditional_rule.subsingleton-acyclic-implies-contractible» (X := X) : ContractibleSpace Empty)
-  have h379 : ¬(TopologyByExample.AcyclicSpace Empty) := propLogic29 (TopologyByExample.AcyclicSpace Empty) (ContractibleSpace Empty) (Subsingleton Empty) fact272 fact269 h380
-  exact h379
+  have h375 : ¬(TopologyByExample.AcyclicSpace Empty) := propLogic29 (TopologyByExample.AcyclicSpace Empty) (ContractibleSpace Empty) (Subsingleton Empty) fact272 fact269 h376
+  exact h375
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
 theorem fact279 : ¬(TopologyByExample.RationallyAcyclicSpace Empty) := by
-  have h382 : (Subsingleton Empty) → (TopologyByExample.RationallyAcyclicSpace Empty) → (ContractibleSpace Empty) := by
+  have h378 : (Subsingleton Empty) → (TopologyByExample.RationallyAcyclicSpace Empty) → (ContractibleSpace Empty) := by
     clear * -
     let X : Type _ := Empty
     intro h1 h2
     let : Subsingleton Empty := h1
     let : TopologyByExample.RationallyAcyclicSpace Empty := h2
     exact («conditional_rule.subsingleton-rationally-acyclic-implies-contractible» (X := X) : ContractibleSpace Empty)
-  have h381 : ¬(TopologyByExample.RationallyAcyclicSpace Empty) := propLogic2 (ContractibleSpace Empty) (TopologyByExample.RationallyAcyclicSpace Empty) (Subsingleton Empty) fact272 fact269 h382
-  exact h381
+  have h377 : ¬(TopologyByExample.RationallyAcyclicSpace Empty) := propLogic2 (ContractibleSpace Empty) (TopologyByExample.RationallyAcyclicSpace Empty) (Subsingleton Empty) fact272 fact269 h378
+  exact h377
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
 theorem fact280 : TopologyByExample.TrivialFirstHomologySpace Empty := by
-  have h384 : (Subsingleton Empty) → (TopologyByExample.TrivialFirstHomologySpace Empty) := by
+  have h380 : (Subsingleton Empty) → (TopologyByExample.TrivialFirstHomologySpace Empty) := by
     clear * -
     let X : Type _ := Empty
     intro h1
     let : Subsingleton Empty := h1
     exact («conditional_rule.subsingleton-implies-trivial-first-homology» (X := X) : TopologyByExample.TrivialFirstHomologySpace Empty)
-  have h383 : TopologyByExample.TrivialFirstHomologySpace Empty := propLogic5 (Subsingleton Empty) (TopologyByExample.TrivialFirstHomologySpace Empty) fact272 h384
-  exact h383
+  have h379 : TopologyByExample.TrivialFirstHomologySpace Empty := propLogic7 (Subsingleton Empty) (TopologyByExample.TrivialFirstHomologySpace Empty) fact272 h380
+  exact h379
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
 theorem fact281 : TopologyByExample.TorsionFreeHomologySpace Empty := by
-  have h386 : (Subsingleton Empty) → (TopologyByExample.TorsionFreeHomologySpace Empty) := by
+  have h382 : (Subsingleton Empty) → (TopologyByExample.TorsionFreeHomologySpace Empty) := by
     clear * -
     let X : Type _ := Empty
     intro h1
     let : Subsingleton Empty := h1
     exact («conditional_rule.subsingleton-implies-torsion-free-homology» (X := X) : TopologyByExample.TorsionFreeHomologySpace Empty)
-  have h385 : TopologyByExample.TorsionFreeHomologySpace Empty := propLogic5 (Subsingleton Empty) (TopologyByExample.TorsionFreeHomologySpace Empty) fact272 h386
-  exact h385
+  have h381 : TopologyByExample.TorsionFreeHomologySpace Empty := propLogic7 (Subsingleton Empty) (TopologyByExample.TorsionFreeHomologySpace Empty) fact272 h382
+  exact h381
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
 theorem fact282 : TopologyByExample.EulerCharacteristicZeroSpace Empty := by
-  have h388 : (Subsingleton Empty) → (¬(ContractibleSpace Empty)) → (TopologyByExample.EulerCharacteristicZeroSpace Empty) := by
+  have h384 : (Subsingleton Empty) → (¬(ContractibleSpace Empty)) → (TopologyByExample.EulerCharacteristicZeroSpace Empty) := by
     clear * -
     let X : Type _ := Empty
     intro h1 h2
     let : Subsingleton Empty := h1
     exact («conditional_rule.subsingleton-not-contractible-implies-euler-characteristic-zero» (X := X) (h2 := h2) : TopologyByExample.EulerCharacteristicZeroSpace Empty)
-  have h387 : TopologyByExample.EulerCharacteristicZeroSpace Empty := propLogic30 (ContractibleSpace Empty) (TopologyByExample.EulerCharacteristicZeroSpace Empty) (Subsingleton Empty) fact272 fact269 h388
-  exact h387
+  have h383 : TopologyByExample.EulerCharacteristicZeroSpace Empty := propLogic30 (ContractibleSpace Empty) (TopologyByExample.EulerCharacteristicZeroSpace Empty) (Subsingleton Empty) fact272 fact269 h384
+  exact h383
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
 theorem fact283 : ¬(TopologyByExample.FixedPointProperty Empty) := TopologyByExample.PolishSpaces.empty_not_fixedPointProperty
@@ -5037,14 +5170,14 @@ theorem fact284 : TopologyByExample.EmbeddableInRealLine Empty := TopologyByExam
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
 theorem fact285 : TopologyByExample.DimAtMostOneSpace Empty := by
-  have h390 : (TopologyByExample.EmbeddableInRealLine Empty) → (TopologyByExample.DimAtMostOneSpace Empty) := by
+  have h386 : (TopologyByExample.EmbeddableInRealLine Empty) → (TopologyByExample.DimAtMostOneSpace Empty) := by
     clear * -
     let X : Type _ := Empty
     intro h1
     let : TopologyByExample.EmbeddableInRealLine Empty := h1
     exact («conditional_rule.embeddable-in-real-line-implies-dim-at-most-one» (X := X) : TopologyByExample.DimAtMostOneSpace Empty)
-  have h389 : TopologyByExample.DimAtMostOneSpace Empty := propLogic3 (TopologyByExample.DimAtMostOneSpace Empty) (TopologyByExample.EmbeddableInRealLine Empty) fact284 h390
-  exact h389
+  have h385 : TopologyByExample.DimAtMostOneSpace Empty := propLogic3 (TopologyByExample.DimAtMostOneSpace Empty) (TopologyByExample.EmbeddableInRealLine Empty) fact284 h386
+  exact h385
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
 theorem fact286 : TopologyByExample.HomogeneousSpace Empty := TopologyByExample.PolishSpaces.homogeneous_of_isEmpty
@@ -5054,73 +5187,73 @@ theorem fact287 : ¬(TopologyByExample.AdmitsTopologicalGroupStructure Empty) :=
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
 theorem fact288 : TopologyByExample.FinitelyManyOrbitsSpace Empty := by
-  have h392 : (TopologyByExample.HomogeneousSpace Empty) → (TopologyByExample.FinitelyManyOrbitsSpace Empty) := by
+  have h388 : (TopologyByExample.HomogeneousSpace Empty) → (TopologyByExample.FinitelyManyOrbitsSpace Empty) := by
     clear * -
     let X : Type _ := Empty
     intro h1
     let : TopologyByExample.HomogeneousSpace Empty := h1
     exact («conditional_rule.homogeneous-implies-finitely-many-orbits» (X := X) : TopologyByExample.FinitelyManyOrbitsSpace Empty)
-  have h391 : TopologyByExample.FinitelyManyOrbitsSpace Empty := propLogic3 (TopologyByExample.FinitelyManyOrbitsSpace Empty) (TopologyByExample.HomogeneousSpace Empty) fact286 h392
-  exact h391
+  have h387 : TopologyByExample.FinitelyManyOrbitsSpace Empty := propLogic3 (TopologyByExample.FinitelyManyOrbitsSpace Empty) (TopologyByExample.HomogeneousSpace Empty) fact286 h388
+  exact h387
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
 theorem fact289 : ¬(TopologyByExample.HomeomorphismFixedPointProperty Empty) := by
-  have h394 : (Subsingleton Empty) → (TopologyByExample.HomeomorphismFixedPointProperty Empty) → (TopologyByExample.AdmitsTopologicalGroupStructure Empty) := by
+  have h390 : (Subsingleton Empty) → (TopologyByExample.HomeomorphismFixedPointProperty Empty) → (TopologyByExample.AdmitsTopologicalGroupStructure Empty) := by
     clear * -
     let X : Type _ := Empty
     intro h1 h2
     let : Subsingleton Empty := h1
     let : TopologyByExample.HomeomorphismFixedPointProperty Empty := h2
     exact («conditional_rule.subsingleton-hfpp-implies-admits-group» (X := X) : TopologyByExample.AdmitsTopologicalGroupStructure Empty)
-  have h393 : ¬(TopologyByExample.HomeomorphismFixedPointProperty Empty) := propLogic2 (TopologyByExample.AdmitsTopologicalGroupStructure Empty) (TopologyByExample.HomeomorphismFixedPointProperty Empty) (Subsingleton Empty) fact272 fact287 h394
-  exact h393
+  have h389 : ¬(TopologyByExample.HomeomorphismFixedPointProperty Empty) := propLogic2 (TopologyByExample.AdmitsTopologicalGroupStructure Empty) (TopologyByExample.HomeomorphismFixedPointProperty Empty) (Subsingleton Empty) fact272 fact287 h390
+  exact h389
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
 theorem fact290 : TopologyByExample.CWComplexSpace Empty := TopologyByExample.empty_cwComplexSpace
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
 theorem fact291 : TopologyByExample.BiconnectedSpace Empty := by
-  have h397 : (Subsingleton Empty) → (TopologyByExample.BiconnectedSpace Empty) := by
+  have h393 : (Subsingleton Empty) → (TopologyByExample.BiconnectedSpace Empty) := by
     clear * -
     let X : Type _ := Empty
     intro h1
     let : Subsingleton Empty := h1
     exact («conditional_rule.subsingleton-implies-biconnected» (X := X) : TopologyByExample.BiconnectedSpace Empty)
-  have h396 : TopologyByExample.BiconnectedSpace Empty := propLogic3 (TopologyByExample.BiconnectedSpace Empty) (Subsingleton Empty) fact272 h397
-  exact h396
+  have h392 : TopologyByExample.BiconnectedSpace Empty := propLogic3 (TopologyByExample.BiconnectedSpace Empty) (Subsingleton Empty) fact272 h393
+  exact h392
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
 theorem fact292 : PreconnectedSpace Empty := by
-  have h398 : (TopologyByExample.BiconnectedSpace Empty) → (PreconnectedSpace Empty) := by
+  have h394 : (TopologyByExample.BiconnectedSpace Empty) → (PreconnectedSpace Empty) := by
     clear * -
     let X : Type _ := Empty
     intro h1
     let : TopologyByExample.BiconnectedSpace Empty := h1
     exact («conditional_rule.biconnected-implies-connected» (X := X) : PreconnectedSpace Empty)
-  have h395 : PreconnectedSpace Empty := propLogic5 (TopologyByExample.BiconnectedSpace Empty) (PreconnectedSpace Empty) fact291 h398
-  exact h395
+  have h391 : PreconnectedSpace Empty := propLogic7 (TopologyByExample.BiconnectedSpace Empty) (PreconnectedSpace Empty) fact291 h394
+  exact h391
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
 theorem fact293 : Finite Empty := by
-  have h401 : (Subsingleton Empty) → (Finite Empty) := by
+  have h397 : (Subsingleton Empty) → (Finite Empty) := by
     clear * -
     let X : Type _ := Empty
     intro h1
     let : Subsingleton Empty := h1
     exact («conditional_rule.subsingleton-implies-finite» (X := X) : Finite Empty)
-  have h400 : Finite Empty := propLogic3 (Finite Empty) (Subsingleton Empty) fact272 h401
-  exact h400
+  have h396 : Finite Empty := propLogic3 (Finite Empty) (Subsingleton Empty) fact272 h397
+  exact h396
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
 theorem fact294 : CompactSpace Empty := by
-  have h402 : (Finite Empty) → (CompactSpace Empty) := by
+  have h398 : (Finite Empty) → (CompactSpace Empty) := by
     clear * -
     let X : Type _ := Empty
     intro h1
     let : Finite Empty := h1
     exact («conditional_rule.finite-implies-compact» (X := X) : CompactSpace Empty)
-  have h399 : CompactSpace Empty := propLogic3 (CompactSpace Empty) (Finite Empty) fact293 h402
-  exact h399
+  have h395 : CompactSpace Empty := propLogic3 (CompactSpace Empty) (Finite Empty) fact293 h398
+  exact h395
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
 theorem fact295 : ¬(ContractibleSpace TopologyByExample.ThreeSphereStick) := TopologyByExample.threeSphereStick_not_contractible
@@ -5130,36 +5263,36 @@ theorem fact296 : SimplyConnectedSpace TopologyByExample.ThreeSphereStick := Top
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
 theorem fact297 : TopologyByExample.AbelianFundamentalGroupSpace TopologyByExample.ThreeSphereStick := by
-  have h404 : (SimplyConnectedSpace TopologyByExample.ThreeSphereStick) → (TopologyByExample.AbelianFundamentalGroupSpace TopologyByExample.ThreeSphereStick) := by
+  have h400 : (SimplyConnectedSpace TopologyByExample.ThreeSphereStick) → (TopologyByExample.AbelianFundamentalGroupSpace TopologyByExample.ThreeSphereStick) := by
     clear * -
     let X : Type _ := TopologyByExample.ThreeSphereStick
     intro h1
     let : SimplyConnectedSpace TopologyByExample.ThreeSphereStick := h1
     exact («conditional_rule.simply-connected-implies-abelian-fundamental-group» (X := X) : TopologyByExample.AbelianFundamentalGroupSpace TopologyByExample.ThreeSphereStick)
-  have h403 : TopologyByExample.AbelianFundamentalGroupSpace TopologyByExample.ThreeSphereStick := propLogic3 (TopologyByExample.AbelianFundamentalGroupSpace TopologyByExample.ThreeSphereStick) (SimplyConnectedSpace TopologyByExample.ThreeSphereStick) fact296 h404
-  exact h403
+  have h399 : TopologyByExample.AbelianFundamentalGroupSpace TopologyByExample.ThreeSphereStick := propLogic3 (TopologyByExample.AbelianFundamentalGroupSpace TopologyByExample.ThreeSphereStick) (SimplyConnectedSpace TopologyByExample.ThreeSphereStick) fact296 h400
+  exact h399
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
 theorem fact298 : TopologyByExample.FiniteFundamentalGroupSpace TopologyByExample.ThreeSphereStick := by
-  have h406 : (SimplyConnectedSpace TopologyByExample.ThreeSphereStick) → (TopologyByExample.FiniteFundamentalGroupSpace TopologyByExample.ThreeSphereStick) := by
+  have h402 : (SimplyConnectedSpace TopologyByExample.ThreeSphereStick) → (TopologyByExample.FiniteFundamentalGroupSpace TopologyByExample.ThreeSphereStick) := by
     clear * -
     let X : Type _ := TopologyByExample.ThreeSphereStick
     intro h1
     let : SimplyConnectedSpace TopologyByExample.ThreeSphereStick := h1
     exact («conditional_rule.simply-connected-implies-finite-fundamental-group» (X := X) : TopologyByExample.FiniteFundamentalGroupSpace TopologyByExample.ThreeSphereStick)
-  have h405 : TopologyByExample.FiniteFundamentalGroupSpace TopologyByExample.ThreeSphereStick := propLogic3 (TopologyByExample.FiniteFundamentalGroupSpace TopologyByExample.ThreeSphereStick) (SimplyConnectedSpace TopologyByExample.ThreeSphereStick) fact296 h406
-  exact h405
+  have h401 : TopologyByExample.FiniteFundamentalGroupSpace TopologyByExample.ThreeSphereStick := propLogic3 (TopologyByExample.FiniteFundamentalGroupSpace TopologyByExample.ThreeSphereStick) (SimplyConnectedSpace TopologyByExample.ThreeSphereStick) fact296 h402
+  exact h401
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
 theorem fact299 : TopologyByExample.TorsionFreeFundamentalGroupSpace TopologyByExample.ThreeSphereStick := by
-  have h408 : (SimplyConnectedSpace TopologyByExample.ThreeSphereStick) → (TopologyByExample.TorsionFreeFundamentalGroupSpace TopologyByExample.ThreeSphereStick) := by
+  have h404 : (SimplyConnectedSpace TopologyByExample.ThreeSphereStick) → (TopologyByExample.TorsionFreeFundamentalGroupSpace TopologyByExample.ThreeSphereStick) := by
     clear * -
     let X : Type _ := TopologyByExample.ThreeSphereStick
     intro h1
     let : SimplyConnectedSpace TopologyByExample.ThreeSphereStick := h1
     exact («conditional_rule.simply-connected-implies-torsion-free-fundamental-group» (X := X) : TopologyByExample.TorsionFreeFundamentalGroupSpace TopologyByExample.ThreeSphereStick)
-  have h407 : TopologyByExample.TorsionFreeFundamentalGroupSpace TopologyByExample.ThreeSphereStick := propLogic5 (SimplyConnectedSpace TopologyByExample.ThreeSphereStick) (TopologyByExample.TorsionFreeFundamentalGroupSpace TopologyByExample.ThreeSphereStick) fact296 h408
-  exact h407
+  have h403 : TopologyByExample.TorsionFreeFundamentalGroupSpace TopologyByExample.ThreeSphereStick := propLogic7 (SimplyConnectedSpace TopologyByExample.ThreeSphereStick) (TopologyByExample.TorsionFreeFundamentalGroupSpace TopologyByExample.ThreeSphereStick) fact296 h404
+  exact h403
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
 theorem fact300 : ¬(TopologyByExample.AsphericalSpace TopologyByExample.ThreeSphereStick) := TopologyByExample.threeSphereStick_not_aspherical
@@ -5172,36 +5305,36 @@ theorem fact302 : TopologyByExample.EulerCharacteristicZeroSpace TopologyByExamp
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
 theorem fact303 : ¬(TopologyByExample.RationallyAcyclicSpace TopologyByExample.ThreeSphereStick) := by
-  have h411 : (TopologyByExample.RationallyAcyclicSpace TopologyByExample.ThreeSphereStick) → (¬(TopologyByExample.EulerCharacteristicZeroSpace TopologyByExample.ThreeSphereStick)) := by
+  have h407 : (TopologyByExample.RationallyAcyclicSpace TopologyByExample.ThreeSphereStick) → (¬(TopologyByExample.EulerCharacteristicZeroSpace TopologyByExample.ThreeSphereStick)) := by
     clear * -
     let X : Type _ := TopologyByExample.ThreeSphereStick
     intro h1
     let : TopologyByExample.RationallyAcyclicSpace TopologyByExample.ThreeSphereStick := h1
     exact («conditional_rule.rationally-acyclic-implies-not-euler-characteristic-zero» (X := X) : ¬(TopologyByExample.EulerCharacteristicZeroSpace TopologyByExample.ThreeSphereStick))
-  have h410 : ¬(TopologyByExample.RationallyAcyclicSpace TopologyByExample.ThreeSphereStick) := propLogic18 (TopologyByExample.EulerCharacteristicZeroSpace TopologyByExample.ThreeSphereStick) (TopologyByExample.RationallyAcyclicSpace TopologyByExample.ThreeSphereStick) fact302 h411
-  exact h410
+  have h406 : ¬(TopologyByExample.RationallyAcyclicSpace TopologyByExample.ThreeSphereStick) := propLogic17 (TopologyByExample.EulerCharacteristicZeroSpace TopologyByExample.ThreeSphereStick) (TopologyByExample.RationallyAcyclicSpace TopologyByExample.ThreeSphereStick) fact302 h407
+  exact h406
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
 theorem fact304 : ¬(TopologyByExample.AcyclicSpace TopologyByExample.ThreeSphereStick) := by
-  have h412 : (TopologyByExample.AcyclicSpace TopologyByExample.ThreeSphereStick) → (TopologyByExample.RationallyAcyclicSpace TopologyByExample.ThreeSphereStick) := by
+  have h408 : (TopologyByExample.AcyclicSpace TopologyByExample.ThreeSphereStick) → (TopologyByExample.RationallyAcyclicSpace TopologyByExample.ThreeSphereStick) := by
     clear * -
     let X : Type _ := TopologyByExample.ThreeSphereStick
     intro h1
     let : TopologyByExample.AcyclicSpace TopologyByExample.ThreeSphereStick := h1
     exact («conditional_rule.acyclic-implies-rationally-acyclic» (X := X) : TopologyByExample.RationallyAcyclicSpace TopologyByExample.ThreeSphereStick)
-  have h409 : ¬(TopologyByExample.AcyclicSpace TopologyByExample.ThreeSphereStick) := propLogic0 (TopologyByExample.AcyclicSpace TopologyByExample.ThreeSphereStick) (TopologyByExample.RationallyAcyclicSpace TopologyByExample.ThreeSphereStick) fact303 h412
-  exact h409
+  have h405 : ¬(TopologyByExample.AcyclicSpace TopologyByExample.ThreeSphereStick) := propLogic0 (TopologyByExample.AcyclicSpace TopologyByExample.ThreeSphereStick) (TopologyByExample.RationallyAcyclicSpace TopologyByExample.ThreeSphereStick) fact303 h408
+  exact h405
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
 theorem fact305 : TopologyByExample.TrivialFirstHomologySpace TopologyByExample.ThreeSphereStick := by
-  have h414 : (SimplyConnectedSpace TopologyByExample.ThreeSphereStick) → (TopologyByExample.TrivialFirstHomologySpace TopologyByExample.ThreeSphereStick) := by
+  have h410 : (SimplyConnectedSpace TopologyByExample.ThreeSphereStick) → (TopologyByExample.TrivialFirstHomologySpace TopologyByExample.ThreeSphereStick) := by
     clear * -
     let X : Type _ := TopologyByExample.ThreeSphereStick
     intro h1
     let : SimplyConnectedSpace TopologyByExample.ThreeSphereStick := h1
     exact («conditional_rule.simply-connected-implies-trivial-first-homology» (X := X) : TopologyByExample.TrivialFirstHomologySpace TopologyByExample.ThreeSphereStick)
-  have h413 : TopologyByExample.TrivialFirstHomologySpace TopologyByExample.ThreeSphereStick := propLogic5 (SimplyConnectedSpace TopologyByExample.ThreeSphereStick) (TopologyByExample.TrivialFirstHomologySpace TopologyByExample.ThreeSphereStick) fact296 h414
-  exact h413
+  have h409 : TopologyByExample.TrivialFirstHomologySpace TopologyByExample.ThreeSphereStick := propLogic7 (SimplyConnectedSpace TopologyByExample.ThreeSphereStick) (TopologyByExample.TrivialFirstHomologySpace TopologyByExample.ThreeSphereStick) fact296 h410
+  exact h409
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
 theorem fact306 : TopologyByExample.TorsionFreeHomologySpace TopologyByExample.ThreeSphereStick := TopologyByExample.threeSphereStick_torsionFreeHomology
@@ -5223,15 +5356,15 @@ theorem fact311 : TopologyByExample.HomeomorphismFixedPointProperty TopologyByEx
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
 theorem fact312 : ¬(TopologyByExample.AdmitsTopologicalGroupStructure TopologyByExample.ThreeSphereStick) := by
-  have h416 : (TopologyByExample.AdmitsTopologicalGroupStructure TopologyByExample.ThreeSphereStick) → (TopologyByExample.HomeomorphismFixedPointProperty TopologyByExample.ThreeSphereStick) → (Subsingleton TopologyByExample.ThreeSphereStick) := by
+  have h412 : (TopologyByExample.AdmitsTopologicalGroupStructure TopologyByExample.ThreeSphereStick) → (TopologyByExample.HomeomorphismFixedPointProperty TopologyByExample.ThreeSphereStick) → (Subsingleton TopologyByExample.ThreeSphereStick) := by
     clear * -
     let X : Type _ := TopologyByExample.ThreeSphereStick
     intro h1 h2
     let : TopologyByExample.AdmitsTopologicalGroupStructure TopologyByExample.ThreeSphereStick := h1
     let : TopologyByExample.HomeomorphismFixedPointProperty TopologyByExample.ThreeSphereStick := h2
     exact («conditional_rule.admits-group-hfpp-implies-subsingleton» (X := X) : Subsingleton TopologyByExample.ThreeSphereStick)
-  have h415 : ¬(TopologyByExample.AdmitsTopologicalGroupStructure TopologyByExample.ThreeSphereStick) := propLogic20 (TopologyByExample.AdmitsTopologicalGroupStructure TopologyByExample.ThreeSphereStick) (TopologyByExample.HomeomorphismFixedPointProperty TopologyByExample.ThreeSphereStick) (Subsingleton TopologyByExample.ThreeSphereStick) fact311 fact308 h416
-  exact h415
+  have h411 : ¬(TopologyByExample.AdmitsTopologicalGroupStructure TopologyByExample.ThreeSphereStick) := propLogic19 (TopologyByExample.AdmitsTopologicalGroupStructure TopologyByExample.ThreeSphereStick) (TopologyByExample.HomeomorphismFixedPointProperty TopologyByExample.ThreeSphereStick) (Subsingleton TopologyByExample.ThreeSphereStick) fact311 fact308 h412
+  exact h411
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
 theorem fact313 : TopologyByExample.FinitelyManyOrbitsSpace TopologyByExample.ThreeSphereStick := TopologyByExample.threeSphereStick_finitelyManyOrbits
@@ -5247,61 +5380,61 @@ theorem fact316 : CompactSpace TopologyByExample.ThreeSphereStick := TopologyByE
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
 theorem fact317 : ¬(ContractibleSpace TopologyByExample.ThreeSphere) := by
-  have h418 : (ContractibleSpace TopologyByExample.ThreeSphere) → (TopologyByExample.AsphericalSpace TopologyByExample.ThreeSphere) := by
+  have h414 : (ContractibleSpace TopologyByExample.ThreeSphere) → (TopologyByExample.AsphericalSpace TopologyByExample.ThreeSphere) := by
     clear * -
     let X : Type _ := TopologyByExample.ThreeSphere
     intro h1
     let : ContractibleSpace TopologyByExample.ThreeSphere := h1
     exact («conditional_rule.contractible-implies-aspherical» (X := X) : TopologyByExample.AsphericalSpace TopologyByExample.ThreeSphere)
-  have h417 : ¬(ContractibleSpace TopologyByExample.ThreeSphere) := propLogic1 (TopologyByExample.AsphericalSpace TopologyByExample.ThreeSphere) (ContractibleSpace TopologyByExample.ThreeSphere) fact98 h418
-  exact h417
+  have h413 : ¬(ContractibleSpace TopologyByExample.ThreeSphere) := propLogic1 (TopologyByExample.AsphericalSpace TopologyByExample.ThreeSphere) (ContractibleSpace TopologyByExample.ThreeSphere) fact99 h414
+  exact h413
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
 theorem fact318 : TopologyByExample.FiniteFundamentalGroupSpace TopologyByExample.ThreeSphere := by
-  have h420 : (SimplyConnectedSpace TopologyByExample.ThreeSphere) → (TopologyByExample.FiniteFundamentalGroupSpace TopologyByExample.ThreeSphere) := by
+  have h416 : (SimplyConnectedSpace TopologyByExample.ThreeSphere) → (TopologyByExample.FiniteFundamentalGroupSpace TopologyByExample.ThreeSphere) := by
     clear * -
     let X : Type _ := TopologyByExample.ThreeSphere
     intro h1
     let : SimplyConnectedSpace TopologyByExample.ThreeSphere := h1
     exact («conditional_rule.simply-connected-implies-finite-fundamental-group» (X := X) : TopologyByExample.FiniteFundamentalGroupSpace TopologyByExample.ThreeSphere)
-  have h419 : TopologyByExample.FiniteFundamentalGroupSpace TopologyByExample.ThreeSphere := propLogic3 (TopologyByExample.FiniteFundamentalGroupSpace TopologyByExample.ThreeSphere) (SimplyConnectedSpace TopologyByExample.ThreeSphere) fact90 h420
-  exact h419
+  have h415 : TopologyByExample.FiniteFundamentalGroupSpace TopologyByExample.ThreeSphere := propLogic3 (TopologyByExample.FiniteFundamentalGroupSpace TopologyByExample.ThreeSphere) (SimplyConnectedSpace TopologyByExample.ThreeSphere) fact96 h416
+  exact h415
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
 theorem fact319 : TopologyByExample.EulerCharacteristicZeroSpace TopologyByExample.ThreeSphere := TopologyByExample.CWManifolds.threeSphere_eulerCharacteristicZero
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
 theorem fact320 : ¬(TopologyByExample.RationallyAcyclicSpace TopologyByExample.ThreeSphere) := by
-  have h423 : (TopologyByExample.RationallyAcyclicSpace TopologyByExample.ThreeSphere) → (¬(TopologyByExample.EulerCharacteristicZeroSpace TopologyByExample.ThreeSphere)) := by
+  have h419 : (TopologyByExample.RationallyAcyclicSpace TopologyByExample.ThreeSphere) → (¬(TopologyByExample.EulerCharacteristicZeroSpace TopologyByExample.ThreeSphere)) := by
     clear * -
     let X : Type _ := TopologyByExample.ThreeSphere
     intro h1
     let : TopologyByExample.RationallyAcyclicSpace TopologyByExample.ThreeSphere := h1
     exact («conditional_rule.rationally-acyclic-implies-not-euler-characteristic-zero» (X := X) : ¬(TopologyByExample.EulerCharacteristicZeroSpace TopologyByExample.ThreeSphere))
-  have h422 : ¬(TopologyByExample.RationallyAcyclicSpace TopologyByExample.ThreeSphere) := propLogic18 (TopologyByExample.EulerCharacteristicZeroSpace TopologyByExample.ThreeSphere) (TopologyByExample.RationallyAcyclicSpace TopologyByExample.ThreeSphere) fact319 h423
-  exact h422
+  have h418 : ¬(TopologyByExample.RationallyAcyclicSpace TopologyByExample.ThreeSphere) := propLogic17 (TopologyByExample.EulerCharacteristicZeroSpace TopologyByExample.ThreeSphere) (TopologyByExample.RationallyAcyclicSpace TopologyByExample.ThreeSphere) fact319 h419
+  exact h418
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
 theorem fact321 : ¬(TopologyByExample.AcyclicSpace TopologyByExample.ThreeSphere) := by
-  have h424 : (TopologyByExample.AcyclicSpace TopologyByExample.ThreeSphere) → (TopologyByExample.RationallyAcyclicSpace TopologyByExample.ThreeSphere) := by
+  have h420 : (TopologyByExample.AcyclicSpace TopologyByExample.ThreeSphere) → (TopologyByExample.RationallyAcyclicSpace TopologyByExample.ThreeSphere) := by
     clear * -
     let X : Type _ := TopologyByExample.ThreeSphere
     intro h1
     let : TopologyByExample.AcyclicSpace TopologyByExample.ThreeSphere := h1
     exact («conditional_rule.acyclic-implies-rationally-acyclic» (X := X) : TopologyByExample.RationallyAcyclicSpace TopologyByExample.ThreeSphere)
-  have h421 : ¬(TopologyByExample.AcyclicSpace TopologyByExample.ThreeSphere) := propLogic0 (TopologyByExample.AcyclicSpace TopologyByExample.ThreeSphere) (TopologyByExample.RationallyAcyclicSpace TopologyByExample.ThreeSphere) fact320 h424
-  exact h421
+  have h417 : ¬(TopologyByExample.AcyclicSpace TopologyByExample.ThreeSphere) := propLogic0 (TopologyByExample.AcyclicSpace TopologyByExample.ThreeSphere) (TopologyByExample.RationallyAcyclicSpace TopologyByExample.ThreeSphere) fact320 h420
+  exact h417
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
 theorem fact322 : TopologyByExample.TrivialFirstHomologySpace TopologyByExample.ThreeSphere := by
-  have h426 : (SimplyConnectedSpace TopologyByExample.ThreeSphere) → (TopologyByExample.TrivialFirstHomologySpace TopologyByExample.ThreeSphere) := by
+  have h422 : (SimplyConnectedSpace TopologyByExample.ThreeSphere) → (TopologyByExample.TrivialFirstHomologySpace TopologyByExample.ThreeSphere) := by
     clear * -
     let X : Type _ := TopologyByExample.ThreeSphere
     intro h1
     let : SimplyConnectedSpace TopologyByExample.ThreeSphere := h1
     exact («conditional_rule.simply-connected-implies-trivial-first-homology» (X := X) : TopologyByExample.TrivialFirstHomologySpace TopologyByExample.ThreeSphere)
-  have h425 : TopologyByExample.TrivialFirstHomologySpace TopologyByExample.ThreeSphere := propLogic5 (SimplyConnectedSpace TopologyByExample.ThreeSphere) (TopologyByExample.TrivialFirstHomologySpace TopologyByExample.ThreeSphere) fact90 h426
-  exact h425
+  have h421 : TopologyByExample.TrivialFirstHomologySpace TopologyByExample.ThreeSphere := propLogic7 (SimplyConnectedSpace TopologyByExample.ThreeSphere) (TopologyByExample.TrivialFirstHomologySpace TopologyByExample.ThreeSphere) fact96 h422
+  exact h421
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
 theorem fact323 : TopologyByExample.TorsionFreeHomologySpace TopologyByExample.ThreeSphere := TopologyByExample.CWManifolds.threeSphere_torsionFreeHomology
@@ -5311,192 +5444,203 @@ theorem fact324 : ¬(TopologyByExample.HomeomorphismFixedPointProperty TopologyB
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
 theorem fact325 : ¬(TopologyByExample.FixedPointProperty TopologyByExample.ThreeSphere) := by
-  have h428 : (TopologyByExample.FixedPointProperty TopologyByExample.ThreeSphere) → (TopologyByExample.HomeomorphismFixedPointProperty TopologyByExample.ThreeSphere) := by
+  have h424 : (TopologyByExample.FixedPointProperty TopologyByExample.ThreeSphere) → (TopologyByExample.HomeomorphismFixedPointProperty TopologyByExample.ThreeSphere) := by
     clear * -
     let X : Type _ := TopologyByExample.ThreeSphere
     intro h1
     let : TopologyByExample.FixedPointProperty TopologyByExample.ThreeSphere := h1
     exact («conditional_rule.fixed-point-property-implies-hfpp» (X := X) : TopologyByExample.HomeomorphismFixedPointProperty TopologyByExample.ThreeSphere)
-  have h427 : ¬(TopologyByExample.FixedPointProperty TopologyByExample.ThreeSphere) := propLogic0 (TopologyByExample.FixedPointProperty TopologyByExample.ThreeSphere) (TopologyByExample.HomeomorphismFixedPointProperty TopologyByExample.ThreeSphere) fact324 h428
-  exact h427
+  have h423 : ¬(TopologyByExample.FixedPointProperty TopologyByExample.ThreeSphere) := propLogic0 (TopologyByExample.FixedPointProperty TopologyByExample.ThreeSphere) (TopologyByExample.HomeomorphismFixedPointProperty TopologyByExample.ThreeSphere) fact324 h424
+  exact h423
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
 theorem fact326 : ¬(Subsingleton TopologyByExample.ThreeSphere) := by
-  have h430 : (Subsingleton TopologyByExample.ThreeSphere) → (TopologyByExample.AsphericalSpace TopologyByExample.ThreeSphere) := by
+  have h426 : (Subsingleton TopologyByExample.ThreeSphere) → (TopologyByExample.AsphericalSpace TopologyByExample.ThreeSphere) := by
     clear * -
     let X : Type _ := TopologyByExample.ThreeSphere
     intro h1
     let : Subsingleton TopologyByExample.ThreeSphere := h1
     exact («conditional_rule.subsingleton-implies-aspherical» (X := X) : TopologyByExample.AsphericalSpace TopologyByExample.ThreeSphere)
-  have h429 : ¬(Subsingleton TopologyByExample.ThreeSphere) := propLogic1 (TopologyByExample.AsphericalSpace TopologyByExample.ThreeSphere) (Subsingleton TopologyByExample.ThreeSphere) fact98 h430
-  exact h429
+  have h425 : ¬(Subsingleton TopologyByExample.ThreeSphere) := propLogic1 (TopologyByExample.AsphericalSpace TopologyByExample.ThreeSphere) (Subsingleton TopologyByExample.ThreeSphere) fact99 h426
+  exact h425
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
 theorem fact327 : ContractibleSpace (unitInterval × unitInterval) := by
-  have h432 : ((ContractibleSpace (unitInterval × unitInterval)) ↔ (ContractibleSpace unitInterval) ∧ (ContractibleSpace unitInterval)) := by
+  have h428 : ((ContractibleSpace (unitInterval × unitInterval)) ↔ (ContractibleSpace unitInterval) ∧ (ContractibleSpace unitInterval)) := by
     clear * -
     let X : Type _ := unitInterval
     let Y : Type _ := unitInterval
     exact («conditional_rule.product-contractible» (X := X) (Y := Y) : (ContractibleSpace (unitInterval × unitInterval)) ↔ (ContractibleSpace unitInterval) ∧ (ContractibleSpace unitInterval))
-  have h431 : ContractibleSpace (unitInterval × unitInterval) := propLogic22 (ContractibleSpace unitInterval) (ContractibleSpace (unitInterval × unitInterval)) fact129 fact129 h432
-  exact h431
+  have h427 : ContractibleSpace (unitInterval × unitInterval) := propLogic21 (ContractibleSpace unitInterval) (ContractibleSpace (unitInterval × unitInterval)) fact137 fact137 h428
+  exact h427
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
-theorem fact328 : SimplyConnectedSpace (unitInterval × unitInterval) := by
-  have h434 : ((SimplyConnectedSpace (unitInterval × unitInterval)) ↔ (SimplyConnectedSpace unitInterval) ∧ (SimplyConnectedSpace unitInterval)) := by
+theorem fact328 : SimplyConnectedSpace unitInterval := by
+  have h431 : (ContractibleSpace unitInterval) → (SimplyConnectedSpace unitInterval) := by
+    clear * -
+    let X : Type _ := unitInterval
+    intro h1
+    let : ContractibleSpace unitInterval := h1
+    exact («conditional_rule.contractible-implies-simply-connected» (X := X) : SimplyConnectedSpace unitInterval)
+  have h430 : SimplyConnectedSpace unitInterval := propLogic7 (ContractibleSpace unitInterval) (SimplyConnectedSpace unitInterval) fact137 h431
+  exact h430
+set_option maxHeartbeats 0 in
+-- The generated table or proof scales with the selected finite theory and witness inventory.
+theorem fact329 : SimplyConnectedSpace (unitInterval × unitInterval) := by
+  have h432 : ((SimplyConnectedSpace (unitInterval × unitInterval)) ↔ (SimplyConnectedSpace unitInterval) ∧ (SimplyConnectedSpace unitInterval)) := by
     clear * -
     let X : Type _ := unitInterval
     let Y : Type _ := unitInterval
     exact («conditional_rule.product-simply-connected» (X := X) (Y := Y) : (SimplyConnectedSpace (unitInterval × unitInterval)) ↔ (SimplyConnectedSpace unitInterval) ∧ (SimplyConnectedSpace unitInterval))
-  have h433 : SimplyConnectedSpace (unitInterval × unitInterval) := propLogic22 (SimplyConnectedSpace unitInterval) (SimplyConnectedSpace (unitInterval × unitInterval)) fact130 fact130 h434
+  have h429 : SimplyConnectedSpace (unitInterval × unitInterval) := propLogic21 (SimplyConnectedSpace unitInterval) (SimplyConnectedSpace (unitInterval × unitInterval)) fact328 fact328 h432
+  exact h429
+set_option maxHeartbeats 0 in
+-- The generated table or proof scales with the selected finite theory and witness inventory.
+theorem fact330 : TopologyByExample.AbelianFundamentalGroupSpace (unitInterval × unitInterval) := by
+  have h434 : Nonempty unitInterval := condition131
+  have h435 : Nonempty unitInterval := condition131
+  have h436 : ((TopologyByExample.AbelianFundamentalGroupSpace (unitInterval × unitInterval)) ↔ (TopologyByExample.AbelianFundamentalGroupSpace unitInterval) ∧ (TopologyByExample.AbelianFundamentalGroupSpace unitInterval)) := by
+    clear * - h434 h435
+    let X : Type _ := unitInterval
+    let Y : Type _ := unitInterval
+    let : Nonempty unitInterval := h434
+    let : Nonempty unitInterval := h435
+    exact («conditional_rule.product-abelian-fundamental-group» (X := X) (Y := Y) : (TopologyByExample.AbelianFundamentalGroupSpace (unitInterval × unitInterval)) ↔ (TopologyByExample.AbelianFundamentalGroupSpace unitInterval) ∧ (TopologyByExample.AbelianFundamentalGroupSpace unitInterval))
+  have h433 : TopologyByExample.AbelianFundamentalGroupSpace (unitInterval × unitInterval) := propLogic21 (TopologyByExample.AbelianFundamentalGroupSpace unitInterval) (TopologyByExample.AbelianFundamentalGroupSpace (unitInterval × unitInterval)) fact130 fact130 h436
   exact h433
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
-theorem fact329 : TopologyByExample.AbelianFundamentalGroupSpace (unitInterval × unitInterval) := by
-  have h436 : Nonempty unitInterval := condition132
-  have h437 : Nonempty unitInterval := condition132
-  have h438 : ((TopologyByExample.AbelianFundamentalGroupSpace (unitInterval × unitInterval)) ↔ (TopologyByExample.AbelianFundamentalGroupSpace unitInterval) ∧ (TopologyByExample.AbelianFundamentalGroupSpace unitInterval)) := by
-    clear * - h436 h437
-    let X : Type _ := unitInterval
-    let Y : Type _ := unitInterval
-    let : Nonempty unitInterval := h436
-    let : Nonempty unitInterval := h437
-    exact («conditional_rule.product-abelian-fundamental-group» (X := X) (Y := Y) : (TopologyByExample.AbelianFundamentalGroupSpace (unitInterval × unitInterval)) ↔ (TopologyByExample.AbelianFundamentalGroupSpace unitInterval) ∧ (TopologyByExample.AbelianFundamentalGroupSpace unitInterval))
-  have h435 : TopologyByExample.AbelianFundamentalGroupSpace (unitInterval × unitInterval) := propLogic22 (TopologyByExample.AbelianFundamentalGroupSpace unitInterval) (TopologyByExample.AbelianFundamentalGroupSpace (unitInterval × unitInterval)) fact131 fact131 h438
-  exact h435
-set_option maxHeartbeats 0 in
--- The generated table or proof scales with the selected finite theory and witness inventory.
-theorem fact330 : TopologyByExample.FiniteFundamentalGroupSpace unitInterval := by
-  have h441 : (SimplyConnectedSpace unitInterval) → (TopologyByExample.FiniteFundamentalGroupSpace unitInterval) := by
+theorem fact331 : TopologyByExample.FiniteFundamentalGroupSpace unitInterval := by
+  have h439 : (SimplyConnectedSpace unitInterval) → (TopologyByExample.FiniteFundamentalGroupSpace unitInterval) := by
     clear * -
     let X : Type _ := unitInterval
     intro h1
     let : SimplyConnectedSpace unitInterval := h1
     exact («conditional_rule.simply-connected-implies-finite-fundamental-group» (X := X) : TopologyByExample.FiniteFundamentalGroupSpace unitInterval)
-  have h440 : TopologyByExample.FiniteFundamentalGroupSpace unitInterval := propLogic3 (TopologyByExample.FiniteFundamentalGroupSpace unitInterval) (SimplyConnectedSpace unitInterval) fact130 h441
-  exact h440
+  have h438 : TopologyByExample.FiniteFundamentalGroupSpace unitInterval := propLogic3 (TopologyByExample.FiniteFundamentalGroupSpace unitInterval) (SimplyConnectedSpace unitInterval) fact328 h439
+  exact h438
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
-theorem fact331 : TopologyByExample.FiniteFundamentalGroupSpace (unitInterval × unitInterval) := by
-  have h442 : Nonempty unitInterval := condition132
-  have h443 : Nonempty unitInterval := condition132
-  have h444 : ((TopologyByExample.FiniteFundamentalGroupSpace (unitInterval × unitInterval)) ↔ (TopologyByExample.FiniteFundamentalGroupSpace unitInterval) ∧ (TopologyByExample.FiniteFundamentalGroupSpace unitInterval)) := by
-    clear * - h442 h443
+theorem fact332 : TopologyByExample.FiniteFundamentalGroupSpace (unitInterval × unitInterval) := by
+  have h440 : Nonempty unitInterval := condition131
+  have h441 : Nonempty unitInterval := condition131
+  have h442 : ((TopologyByExample.FiniteFundamentalGroupSpace (unitInterval × unitInterval)) ↔ (TopologyByExample.FiniteFundamentalGroupSpace unitInterval) ∧ (TopologyByExample.FiniteFundamentalGroupSpace unitInterval)) := by
+    clear * - h440 h441
     let X : Type _ := unitInterval
     let Y : Type _ := unitInterval
-    let : Nonempty unitInterval := h442
-    let : Nonempty unitInterval := h443
+    let : Nonempty unitInterval := h440
+    let : Nonempty unitInterval := h441
     exact («conditional_rule.product-finite-fundamental-group» (X := X) (Y := Y) : (TopologyByExample.FiniteFundamentalGroupSpace (unitInterval × unitInterval)) ↔ (TopologyByExample.FiniteFundamentalGroupSpace unitInterval) ∧ (TopologyByExample.FiniteFundamentalGroupSpace unitInterval))
-  have h439 : TopologyByExample.FiniteFundamentalGroupSpace (unitInterval × unitInterval) := propLogic22 (TopologyByExample.FiniteFundamentalGroupSpace unitInterval) (TopologyByExample.FiniteFundamentalGroupSpace (unitInterval × unitInterval)) fact330 fact330 h444
-  exact h439
+  have h437 : TopologyByExample.FiniteFundamentalGroupSpace (unitInterval × unitInterval) := propLogic21 (TopologyByExample.FiniteFundamentalGroupSpace unitInterval) (TopologyByExample.FiniteFundamentalGroupSpace (unitInterval × unitInterval)) fact331 fact331 h442
+  exact h437
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
-theorem fact332 : TopologyByExample.TorsionFreeFundamentalGroupSpace (unitInterval × unitInterval) := by
-  have h446 : Nonempty unitInterval := condition132
-  have h447 : Nonempty unitInterval := condition132
-  have h448 : ((TopologyByExample.TorsionFreeFundamentalGroupSpace (unitInterval × unitInterval)) ↔ (TopologyByExample.TorsionFreeFundamentalGroupSpace unitInterval) ∧ (TopologyByExample.TorsionFreeFundamentalGroupSpace unitInterval)) := by
-    clear * - h446 h447
+theorem fact333 : TopologyByExample.TorsionFreeFundamentalGroupSpace (unitInterval × unitInterval) := by
+  have h444 : Nonempty unitInterval := condition131
+  have h445 : Nonempty unitInterval := condition131
+  have h446 : ((TopologyByExample.TorsionFreeFundamentalGroupSpace (unitInterval × unitInterval)) ↔ (TopologyByExample.TorsionFreeFundamentalGroupSpace unitInterval) ∧ (TopologyByExample.TorsionFreeFundamentalGroupSpace unitInterval)) := by
+    clear * - h444 h445
     let X : Type _ := unitInterval
     let Y : Type _ := unitInterval
-    let : Nonempty unitInterval := h446
-    let : Nonempty unitInterval := h447
+    let : Nonempty unitInterval := h444
+    let : Nonempty unitInterval := h445
     exact («conditional_rule.product-torsion-free-fundamental-group» (X := X) (Y := Y) : (TopologyByExample.TorsionFreeFundamentalGroupSpace (unitInterval × unitInterval)) ↔ (TopologyByExample.TorsionFreeFundamentalGroupSpace unitInterval) ∧ (TopologyByExample.TorsionFreeFundamentalGroupSpace unitInterval))
-  have h445 : TopologyByExample.TorsionFreeFundamentalGroupSpace (unitInterval × unitInterval) := propLogic22 (TopologyByExample.TorsionFreeFundamentalGroupSpace unitInterval) (TopologyByExample.TorsionFreeFundamentalGroupSpace (unitInterval × unitInterval)) fact135 fact135 h448
-  exact h445
+  have h443 : TopologyByExample.TorsionFreeFundamentalGroupSpace (unitInterval × unitInterval) := propLogic21 (TopologyByExample.TorsionFreeFundamentalGroupSpace unitInterval) (TopologyByExample.TorsionFreeFundamentalGroupSpace (unitInterval × unitInterval)) fact134 fact134 h446
+  exact h443
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
-theorem fact333 : TopologyByExample.AsphericalSpace (unitInterval × unitInterval) := by
-  have h450 : Nonempty unitInterval := condition132
-  have h451 : Nonempty unitInterval := condition132
-  have h452 : ((TopologyByExample.AsphericalSpace (unitInterval × unitInterval)) ↔ (TopologyByExample.AsphericalSpace unitInterval) ∧ (TopologyByExample.AsphericalSpace unitInterval)) := by
-    clear * - h450 h451
+theorem fact334 : TopologyByExample.AsphericalSpace (unitInterval × unitInterval) := by
+  have h448 : Nonempty unitInterval := condition131
+  have h449 : Nonempty unitInterval := condition131
+  have h450 : ((TopologyByExample.AsphericalSpace (unitInterval × unitInterval)) ↔ (TopologyByExample.AsphericalSpace unitInterval) ∧ (TopologyByExample.AsphericalSpace unitInterval)) := by
+    clear * - h448 h449
     let X : Type _ := unitInterval
     let Y : Type _ := unitInterval
-    let : Nonempty unitInterval := h450
-    let : Nonempty unitInterval := h451
+    let : Nonempty unitInterval := h448
+    let : Nonempty unitInterval := h449
     exact («conditional_rule.product-aspherical» (X := X) (Y := Y) : (TopologyByExample.AsphericalSpace (unitInterval × unitInterval)) ↔ (TopologyByExample.AsphericalSpace unitInterval) ∧ (TopologyByExample.AsphericalSpace unitInterval))
-  have h449 : TopologyByExample.AsphericalSpace (unitInterval × unitInterval) := propLogic22 (TopologyByExample.AsphericalSpace unitInterval) (TopologyByExample.AsphericalSpace (unitInterval × unitInterval)) fact138 fact138 h452
-  exact h449
+  have h447 : TopologyByExample.AsphericalSpace (unitInterval × unitInterval) := propLogic21 (TopologyByExample.AsphericalSpace unitInterval) (TopologyByExample.AsphericalSpace (unitInterval × unitInterval)) fact138 fact138 h450
+  exact h447
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
-theorem fact334 : TopologyByExample.AdmitsHSpaceStructure (unitInterval × unitInterval) := by
-  have h454 : ((TopologyByExample.AdmitsHSpaceStructure (unitInterval × unitInterval)) ↔ (TopologyByExample.AdmitsHSpaceStructure unitInterval) ∧ (TopologyByExample.AdmitsHSpaceStructure unitInterval)) := by
+theorem fact335 : TopologyByExample.AdmitsHSpaceStructure (unitInterval × unitInterval) := by
+  have h452 : ((TopologyByExample.AdmitsHSpaceStructure (unitInterval × unitInterval)) ↔ (TopologyByExample.AdmitsHSpaceStructure unitInterval) ∧ (TopologyByExample.AdmitsHSpaceStructure unitInterval)) := by
     clear * -
     let X : Type _ := unitInterval
     let Y : Type _ := unitInterval
     exact («conditional_rule.product-h-space» (X := X) (Y := Y) : (TopologyByExample.AdmitsHSpaceStructure (unitInterval × unitInterval)) ↔ (TopologyByExample.AdmitsHSpaceStructure unitInterval) ∧ (TopologyByExample.AdmitsHSpaceStructure unitInterval))
-  have h453 : TopologyByExample.AdmitsHSpaceStructure (unitInterval × unitInterval) := propLogic22 (TopologyByExample.AdmitsHSpaceStructure unitInterval) (TopologyByExample.AdmitsHSpaceStructure (unitInterval × unitInterval)) fact140 fact140 h454
-  exact h453
+  have h451 : TopologyByExample.AdmitsHSpaceStructure (unitInterval × unitInterval) := propLogic21 (TopologyByExample.AdmitsHSpaceStructure unitInterval) (TopologyByExample.AdmitsHSpaceStructure (unitInterval × unitInterval)) fact140 fact140 h452
+  exact h451
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
-theorem fact335 : TopologyByExample.AcyclicSpace unitInterval := by
-  have h457 : (ContractibleSpace unitInterval) → (TopologyByExample.AcyclicSpace unitInterval) := by
+theorem fact336 : TopologyByExample.AcyclicSpace unitInterval := by
+  have h455 : (ContractibleSpace unitInterval) → (TopologyByExample.AcyclicSpace unitInterval) := by
     clear * -
     let X : Type _ := unitInterval
     intro h1
     let : ContractibleSpace unitInterval := h1
     exact («conditional_rule.contractible-implies-acyclic» (X := X) : TopologyByExample.AcyclicSpace unitInterval)
-  have h456 : TopologyByExample.AcyclicSpace unitInterval := propLogic3 (TopologyByExample.AcyclicSpace unitInterval) (ContractibleSpace unitInterval) fact129 h457
-  exact h456
+  have h454 : TopologyByExample.AcyclicSpace unitInterval := propLogic3 (TopologyByExample.AcyclicSpace unitInterval) (ContractibleSpace unitInterval) fact137 h455
+  exact h454
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
-theorem fact336 : TopologyByExample.AcyclicSpace (unitInterval × unitInterval) := by
-  have h458 : (((ContractibleSpace unitInterval) → (TopologyByExample.AcyclicSpace unitInterval) → (TopologyByExample.AcyclicSpace (unitInterval × unitInterval))) ∧ ((ContractibleSpace unitInterval) → (TopologyByExample.AcyclicSpace (unitInterval × unitInterval)) → (TopologyByExample.AcyclicSpace unitInterval)) ∧ ((ContractibleSpace unitInterval) → (TopologyByExample.AcyclicSpace unitInterval) → (TopologyByExample.AcyclicSpace (unitInterval × unitInterval))) ∧ ((ContractibleSpace unitInterval) → (TopologyByExample.AcyclicSpace (unitInterval × unitInterval)) → (TopologyByExample.AcyclicSpace unitInterval))) := by
+theorem fact337 : TopologyByExample.AcyclicSpace (unitInterval × unitInterval) := by
+  have h456 : (((ContractibleSpace unitInterval) → (TopologyByExample.AcyclicSpace unitInterval) → (TopologyByExample.AcyclicSpace (unitInterval × unitInterval))) ∧ ((ContractibleSpace unitInterval) → (TopologyByExample.AcyclicSpace (unitInterval × unitInterval)) → (TopologyByExample.AcyclicSpace unitInterval)) ∧ ((ContractibleSpace unitInterval) → (TopologyByExample.AcyclicSpace unitInterval) → (TopologyByExample.AcyclicSpace (unitInterval × unitInterval))) ∧ ((ContractibleSpace unitInterval) → (TopologyByExample.AcyclicSpace (unitInterval × unitInterval)) → (TopologyByExample.AcyclicSpace unitInterval))) := by
     clear * -
     let X : Type _ := unitInterval
     let Y : Type _ := unitInterval
     exact («conditional_rule.product-acyclic-contractible-factor» (X := X) (Y := Y) : ((ContractibleSpace unitInterval) → (TopologyByExample.AcyclicSpace unitInterval) → (TopologyByExample.AcyclicSpace (unitInterval × unitInterval))) ∧ ((ContractibleSpace unitInterval) → (TopologyByExample.AcyclicSpace (unitInterval × unitInterval)) → (TopologyByExample.AcyclicSpace unitInterval)) ∧ ((ContractibleSpace unitInterval) → (TopologyByExample.AcyclicSpace unitInterval) → (TopologyByExample.AcyclicSpace (unitInterval × unitInterval))) ∧ ((ContractibleSpace unitInterval) → (TopologyByExample.AcyclicSpace (unitInterval × unitInterval)) → (TopologyByExample.AcyclicSpace unitInterval)))
-  have h455 : TopologyByExample.AcyclicSpace (unitInterval × unitInterval) := propLogic31 (TopologyByExample.AcyclicSpace unitInterval) (TopologyByExample.AcyclicSpace (unitInterval × unitInterval)) (ContractibleSpace unitInterval) fact129 fact335 h458
-  exact h455
+  have h453 : TopologyByExample.AcyclicSpace (unitInterval × unitInterval) := propLogic31 (TopologyByExample.AcyclicSpace unitInterval) (TopologyByExample.AcyclicSpace (unitInterval × unitInterval)) (ContractibleSpace unitInterval) fact137 fact336 h456
+  exact h453
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
-theorem fact337 : TopologyByExample.RationallyAcyclicSpace unitInterval := by
-  have h461 : (ContractibleSpace unitInterval) → (TopologyByExample.RationallyAcyclicSpace unitInterval) := by
+theorem fact338 : TopologyByExample.RationallyAcyclicSpace unitInterval := by
+  have h459 : (ContractibleSpace unitInterval) → (TopologyByExample.RationallyAcyclicSpace unitInterval) := by
     clear * -
     let X : Type _ := unitInterval
     intro h1
     let : ContractibleSpace unitInterval := h1
     exact («conditional_rule.contractible-implies-rationally-acyclic» (X := X) : TopologyByExample.RationallyAcyclicSpace unitInterval)
-  have h460 : TopologyByExample.RationallyAcyclicSpace unitInterval := propLogic5 (ContractibleSpace unitInterval) (TopologyByExample.RationallyAcyclicSpace unitInterval) fact129 h461
-  exact h460
+  have h458 : TopologyByExample.RationallyAcyclicSpace unitInterval := propLogic7 (ContractibleSpace unitInterval) (TopologyByExample.RationallyAcyclicSpace unitInterval) fact137 h459
+  exact h458
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
-theorem fact338 : TopologyByExample.RationallyAcyclicSpace (unitInterval × unitInterval) := by
-  have h462 : (((ContractibleSpace unitInterval) → (TopologyByExample.RationallyAcyclicSpace unitInterval) → (TopologyByExample.RationallyAcyclicSpace (unitInterval × unitInterval))) ∧ ((ContractibleSpace unitInterval) → (TopologyByExample.RationallyAcyclicSpace (unitInterval × unitInterval)) → (TopologyByExample.RationallyAcyclicSpace unitInterval)) ∧ ((ContractibleSpace unitInterval) → (TopologyByExample.RationallyAcyclicSpace unitInterval) → (TopologyByExample.RationallyAcyclicSpace (unitInterval × unitInterval))) ∧ ((ContractibleSpace unitInterval) → (TopologyByExample.RationallyAcyclicSpace (unitInterval × unitInterval)) → (TopologyByExample.RationallyAcyclicSpace unitInterval))) := by
+theorem fact339 : TopologyByExample.RationallyAcyclicSpace (unitInterval × unitInterval) := by
+  have h460 : (((ContractibleSpace unitInterval) → (TopologyByExample.RationallyAcyclicSpace unitInterval) → (TopologyByExample.RationallyAcyclicSpace (unitInterval × unitInterval))) ∧ ((ContractibleSpace unitInterval) → (TopologyByExample.RationallyAcyclicSpace (unitInterval × unitInterval)) → (TopologyByExample.RationallyAcyclicSpace unitInterval)) ∧ ((ContractibleSpace unitInterval) → (TopologyByExample.RationallyAcyclicSpace unitInterval) → (TopologyByExample.RationallyAcyclicSpace (unitInterval × unitInterval))) ∧ ((ContractibleSpace unitInterval) → (TopologyByExample.RationallyAcyclicSpace (unitInterval × unitInterval)) → (TopologyByExample.RationallyAcyclicSpace unitInterval))) := by
     clear * -
     let X : Type _ := unitInterval
     let Y : Type _ := unitInterval
     exact («conditional_rule.product-rationally-acyclic-contractible-factor» (X := X) (Y := Y) : ((ContractibleSpace unitInterval) → (TopologyByExample.RationallyAcyclicSpace unitInterval) → (TopologyByExample.RationallyAcyclicSpace (unitInterval × unitInterval))) ∧ ((ContractibleSpace unitInterval) → (TopologyByExample.RationallyAcyclicSpace (unitInterval × unitInterval)) → (TopologyByExample.RationallyAcyclicSpace unitInterval)) ∧ ((ContractibleSpace unitInterval) → (TopologyByExample.RationallyAcyclicSpace unitInterval) → (TopologyByExample.RationallyAcyclicSpace (unitInterval × unitInterval))) ∧ ((ContractibleSpace unitInterval) → (TopologyByExample.RationallyAcyclicSpace (unitInterval × unitInterval)) → (TopologyByExample.RationallyAcyclicSpace unitInterval)))
-  have h459 : TopologyByExample.RationallyAcyclicSpace (unitInterval × unitInterval) := propLogic32 (ContractibleSpace unitInterval) (TopologyByExample.RationallyAcyclicSpace unitInterval) (TopologyByExample.RationallyAcyclicSpace (unitInterval × unitInterval)) fact129 fact337 h462
-  exact h459
+  have h457 : TopologyByExample.RationallyAcyclicSpace (unitInterval × unitInterval) := propLogic32 (ContractibleSpace unitInterval) (TopologyByExample.RationallyAcyclicSpace unitInterval) (TopologyByExample.RationallyAcyclicSpace (unitInterval × unitInterval)) fact137 fact338 h460
+  exact h457
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
-theorem fact339 : TopologyByExample.TrivialFirstHomologySpace unitInterval := by
-  have h465 : (TopologyByExample.AcyclicSpace unitInterval) → (TopologyByExample.TrivialFirstHomologySpace unitInterval) := by
+theorem fact340 : TopologyByExample.TrivialFirstHomologySpace unitInterval := by
+  have h463 : (TopologyByExample.AcyclicSpace unitInterval) → (TopologyByExample.TrivialFirstHomologySpace unitInterval) := by
     clear * -
     let X : Type _ := unitInterval
     intro h1
     let : TopologyByExample.AcyclicSpace unitInterval := h1
     exact («conditional_rule.acyclic-implies-trivial-first-homology» (X := X) : TopologyByExample.TrivialFirstHomologySpace unitInterval)
-  have h464 : TopologyByExample.TrivialFirstHomologySpace unitInterval := propLogic5 (TopologyByExample.AcyclicSpace unitInterval) (TopologyByExample.TrivialFirstHomologySpace unitInterval) fact335 h465
-  exact h464
+  have h462 : TopologyByExample.TrivialFirstHomologySpace unitInterval := propLogic7 (TopologyByExample.AcyclicSpace unitInterval) (TopologyByExample.TrivialFirstHomologySpace unitInterval) fact336 h463
+  exact h462
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
-theorem fact340 : TopologyByExample.TrivialFirstHomologySpace (unitInterval × unitInterval) := by
-  have h466 : (((ContractibleSpace unitInterval) → (TopologyByExample.TrivialFirstHomologySpace unitInterval) → (TopologyByExample.TrivialFirstHomologySpace (unitInterval × unitInterval))) ∧ ((ContractibleSpace unitInterval) → (TopologyByExample.TrivialFirstHomologySpace (unitInterval × unitInterval)) → (TopologyByExample.TrivialFirstHomologySpace unitInterval)) ∧ ((ContractibleSpace unitInterval) → (TopologyByExample.TrivialFirstHomologySpace unitInterval) → (TopologyByExample.TrivialFirstHomologySpace (unitInterval × unitInterval))) ∧ ((ContractibleSpace unitInterval) → (TopologyByExample.TrivialFirstHomologySpace (unitInterval × unitInterval)) → (TopologyByExample.TrivialFirstHomologySpace unitInterval))) := by
+theorem fact341 : TopologyByExample.TrivialFirstHomologySpace (unitInterval × unitInterval) := by
+  have h464 : (((ContractibleSpace unitInterval) → (TopologyByExample.TrivialFirstHomologySpace unitInterval) → (TopologyByExample.TrivialFirstHomologySpace (unitInterval × unitInterval))) ∧ ((ContractibleSpace unitInterval) → (TopologyByExample.TrivialFirstHomologySpace (unitInterval × unitInterval)) → (TopologyByExample.TrivialFirstHomologySpace unitInterval)) ∧ ((ContractibleSpace unitInterval) → (TopologyByExample.TrivialFirstHomologySpace unitInterval) → (TopologyByExample.TrivialFirstHomologySpace (unitInterval × unitInterval))) ∧ ((ContractibleSpace unitInterval) → (TopologyByExample.TrivialFirstHomologySpace (unitInterval × unitInterval)) → (TopologyByExample.TrivialFirstHomologySpace unitInterval))) := by
     clear * -
     let X : Type _ := unitInterval
     let Y : Type _ := unitInterval
     exact («conditional_rule.product-trivial-first-homology-contractible-factor» (X := X) (Y := Y) : ((ContractibleSpace unitInterval) → (TopologyByExample.TrivialFirstHomologySpace unitInterval) → (TopologyByExample.TrivialFirstHomologySpace (unitInterval × unitInterval))) ∧ ((ContractibleSpace unitInterval) → (TopologyByExample.TrivialFirstHomologySpace (unitInterval × unitInterval)) → (TopologyByExample.TrivialFirstHomologySpace unitInterval)) ∧ ((ContractibleSpace unitInterval) → (TopologyByExample.TrivialFirstHomologySpace unitInterval) → (TopologyByExample.TrivialFirstHomologySpace (unitInterval × unitInterval))) ∧ ((ContractibleSpace unitInterval) → (TopologyByExample.TrivialFirstHomologySpace (unitInterval × unitInterval)) → (TopologyByExample.TrivialFirstHomologySpace unitInterval)))
-  have h463 : TopologyByExample.TrivialFirstHomologySpace (unitInterval × unitInterval) := propLogic32 (ContractibleSpace unitInterval) (TopologyByExample.TrivialFirstHomologySpace unitInterval) (TopologyByExample.TrivialFirstHomologySpace (unitInterval × unitInterval)) fact129 fact339 h466
-  exact h463
+  have h461 : TopologyByExample.TrivialFirstHomologySpace (unitInterval × unitInterval) := propLogic32 (ContractibleSpace unitInterval) (TopologyByExample.TrivialFirstHomologySpace unitInterval) (TopologyByExample.TrivialFirstHomologySpace (unitInterval × unitInterval)) fact137 fact340 h464
+  exact h461
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
-theorem fact341 : TopologyByExample.DimAtMostOneSpace unitInterval := TopologyByExample.PolishSpaces.unitInterval_dimAtMostOne
+theorem fact342 : TopologyByExample.DimAtMostOneSpace unitInterval := TopologyByExample.PolishSpaces.unitInterval_dimAtMostOne
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
-theorem fact342 : TopologyByExample.TorsionFreeHomologySpace unitInterval := by
-  have h469 : (TopologyByExample.CWComplexSpace unitInterval) → (CompactSpace unitInterval) → (TopologyByExample.DimAtMostOneSpace unitInterval) → (TopologyByExample.TorsionFreeHomologySpace unitInterval) := by
+theorem fact343 : TopologyByExample.TorsionFreeHomologySpace unitInterval := by
+  have h467 : (TopologyByExample.CWComplexSpace unitInterval) → (CompactSpace unitInterval) → (TopologyByExample.DimAtMostOneSpace unitInterval) → (TopologyByExample.TorsionFreeHomologySpace unitInterval) := by
     clear * -
     let X : Type _ := unitInterval
     intro h1 h2 h3
@@ -5504,147 +5648,147 @@ theorem fact342 : TopologyByExample.TorsionFreeHomologySpace unitInterval := by
     let : CompactSpace unitInterval := h2
     let : TopologyByExample.DimAtMostOneSpace unitInterval := h3
     exact («conditional_rule.cw-compact-dim1-implies-torsion-free-homology» (X := X) : TopologyByExample.TorsionFreeHomologySpace unitInterval)
-  have h468 : TopologyByExample.TorsionFreeHomologySpace unitInterval := propLogic14 (CompactSpace unitInterval) (TopologyByExample.CWComplexSpace unitInterval) (TopologyByExample.DimAtMostOneSpace unitInterval) (TopologyByExample.TorsionFreeHomologySpace unitInterval) fact160 fact165 fact341 h469
-  exact h468
+  have h466 : TopologyByExample.TorsionFreeHomologySpace unitInterval := propLogic13 (CompactSpace unitInterval) (TopologyByExample.CWComplexSpace unitInterval) (TopologyByExample.DimAtMostOneSpace unitInterval) (TopologyByExample.TorsionFreeHomologySpace unitInterval) fact160 fact165 fact342 h467
+  exact h466
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
-theorem fact343 : TopologyByExample.TorsionFreeHomologySpace (unitInterval × unitInterval) := by
-  have h470 : (((ContractibleSpace unitInterval) → (TopologyByExample.TorsionFreeHomologySpace unitInterval) → (TopologyByExample.TorsionFreeHomologySpace (unitInterval × unitInterval))) ∧ ((ContractibleSpace unitInterval) → (TopologyByExample.TorsionFreeHomologySpace (unitInterval × unitInterval)) → (TopologyByExample.TorsionFreeHomologySpace unitInterval)) ∧ ((ContractibleSpace unitInterval) → (TopologyByExample.TorsionFreeHomologySpace unitInterval) → (TopologyByExample.TorsionFreeHomologySpace (unitInterval × unitInterval))) ∧ ((ContractibleSpace unitInterval) → (TopologyByExample.TorsionFreeHomologySpace (unitInterval × unitInterval)) → (TopologyByExample.TorsionFreeHomologySpace unitInterval))) := by
+theorem fact344 : TopologyByExample.TorsionFreeHomologySpace (unitInterval × unitInterval) := by
+  have h468 : (((ContractibleSpace unitInterval) → (TopologyByExample.TorsionFreeHomologySpace unitInterval) → (TopologyByExample.TorsionFreeHomologySpace (unitInterval × unitInterval))) ∧ ((ContractibleSpace unitInterval) → (TopologyByExample.TorsionFreeHomologySpace (unitInterval × unitInterval)) → (TopologyByExample.TorsionFreeHomologySpace unitInterval)) ∧ ((ContractibleSpace unitInterval) → (TopologyByExample.TorsionFreeHomologySpace unitInterval) → (TopologyByExample.TorsionFreeHomologySpace (unitInterval × unitInterval))) ∧ ((ContractibleSpace unitInterval) → (TopologyByExample.TorsionFreeHomologySpace (unitInterval × unitInterval)) → (TopologyByExample.TorsionFreeHomologySpace unitInterval))) := by
     clear * -
     let X : Type _ := unitInterval
     let Y : Type _ := unitInterval
     exact («conditional_rule.product-torsion-free-homology-contractible-factor» (X := X) (Y := Y) : ((ContractibleSpace unitInterval) → (TopologyByExample.TorsionFreeHomologySpace unitInterval) → (TopologyByExample.TorsionFreeHomologySpace (unitInterval × unitInterval))) ∧ ((ContractibleSpace unitInterval) → (TopologyByExample.TorsionFreeHomologySpace (unitInterval × unitInterval)) → (TopologyByExample.TorsionFreeHomologySpace unitInterval)) ∧ ((ContractibleSpace unitInterval) → (TopologyByExample.TorsionFreeHomologySpace unitInterval) → (TopologyByExample.TorsionFreeHomologySpace (unitInterval × unitInterval))) ∧ ((ContractibleSpace unitInterval) → (TopologyByExample.TorsionFreeHomologySpace (unitInterval × unitInterval)) → (TopologyByExample.TorsionFreeHomologySpace unitInterval)))
-  have h467 : TopologyByExample.TorsionFreeHomologySpace (unitInterval × unitInterval) := propLogic32 (ContractibleSpace unitInterval) (TopologyByExample.TorsionFreeHomologySpace unitInterval) (TopologyByExample.TorsionFreeHomologySpace (unitInterval × unitInterval)) fact129 fact342 h470
-  exact h467
+  have h465 : TopologyByExample.TorsionFreeHomologySpace (unitInterval × unitInterval) := propLogic32 (ContractibleSpace unitInterval) (TopologyByExample.TorsionFreeHomologySpace unitInterval) (TopologyByExample.TorsionFreeHomologySpace (unitInterval × unitInterval)) fact137 fact343 h468
+  exact h465
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
-theorem fact344 : ¬(TopologyByExample.EulerCharacteristicZeroSpace unitInterval) := by
-  have h473 : (TopologyByExample.RationallyAcyclicSpace unitInterval) → (¬(TopologyByExample.EulerCharacteristicZeroSpace unitInterval)) := by
+theorem fact345 : ¬(TopologyByExample.EulerCharacteristicZeroSpace unitInterval) := by
+  have h471 : (TopologyByExample.RationallyAcyclicSpace unitInterval) → (¬(TopologyByExample.EulerCharacteristicZeroSpace unitInterval)) := by
     clear * -
     let X : Type _ := unitInterval
     intro h1
     let : TopologyByExample.RationallyAcyclicSpace unitInterval := h1
     exact («conditional_rule.rationally-acyclic-implies-not-euler-characteristic-zero» (X := X) : ¬(TopologyByExample.EulerCharacteristicZeroSpace unitInterval))
-  have h472 : ¬(TopologyByExample.EulerCharacteristicZeroSpace unitInterval) := propLogic33 (TopologyByExample.EulerCharacteristicZeroSpace unitInterval) (TopologyByExample.RationallyAcyclicSpace unitInterval) fact337 h473
-  exact h472
+  have h470 : ¬(TopologyByExample.EulerCharacteristicZeroSpace unitInterval) := propLogic33 (TopologyByExample.EulerCharacteristicZeroSpace unitInterval) (TopologyByExample.RationallyAcyclicSpace unitInterval) fact338 h471
+  exact h470
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
-theorem fact345 : ¬(TopologyByExample.EulerCharacteristicZeroSpace (unitInterval × unitInterval)) := by
-  have h474 : (((ContractibleSpace unitInterval) → (TopologyByExample.EulerCharacteristicZeroSpace unitInterval) → (TopologyByExample.EulerCharacteristicZeroSpace (unitInterval × unitInterval))) ∧ ((ContractibleSpace unitInterval) → (TopologyByExample.EulerCharacteristicZeroSpace (unitInterval × unitInterval)) → (TopologyByExample.EulerCharacteristicZeroSpace unitInterval)) ∧ ((ContractibleSpace unitInterval) → (TopologyByExample.EulerCharacteristicZeroSpace unitInterval) → (TopologyByExample.EulerCharacteristicZeroSpace (unitInterval × unitInterval))) ∧ ((ContractibleSpace unitInterval) → (TopologyByExample.EulerCharacteristicZeroSpace (unitInterval × unitInterval)) → (TopologyByExample.EulerCharacteristicZeroSpace unitInterval))) := by
+theorem fact346 : ¬(TopologyByExample.EulerCharacteristicZeroSpace (unitInterval × unitInterval)) := by
+  have h472 : (((ContractibleSpace unitInterval) → (TopologyByExample.EulerCharacteristicZeroSpace unitInterval) → (TopologyByExample.EulerCharacteristicZeroSpace (unitInterval × unitInterval))) ∧ ((ContractibleSpace unitInterval) → (TopologyByExample.EulerCharacteristicZeroSpace (unitInterval × unitInterval)) → (TopologyByExample.EulerCharacteristicZeroSpace unitInterval)) ∧ ((ContractibleSpace unitInterval) → (TopologyByExample.EulerCharacteristicZeroSpace unitInterval) → (TopologyByExample.EulerCharacteristicZeroSpace (unitInterval × unitInterval))) ∧ ((ContractibleSpace unitInterval) → (TopologyByExample.EulerCharacteristicZeroSpace (unitInterval × unitInterval)) → (TopologyByExample.EulerCharacteristicZeroSpace unitInterval))) := by
     clear * -
     let X : Type _ := unitInterval
     let Y : Type _ := unitInterval
     exact («conditional_rule.product-euler-characteristic-zero-contractible-factor» (X := X) (Y := Y) : ((ContractibleSpace unitInterval) → (TopologyByExample.EulerCharacteristicZeroSpace unitInterval) → (TopologyByExample.EulerCharacteristicZeroSpace (unitInterval × unitInterval))) ∧ ((ContractibleSpace unitInterval) → (TopologyByExample.EulerCharacteristicZeroSpace (unitInterval × unitInterval)) → (TopologyByExample.EulerCharacteristicZeroSpace unitInterval)) ∧ ((ContractibleSpace unitInterval) → (TopologyByExample.EulerCharacteristicZeroSpace unitInterval) → (TopologyByExample.EulerCharacteristicZeroSpace (unitInterval × unitInterval))) ∧ ((ContractibleSpace unitInterval) → (TopologyByExample.EulerCharacteristicZeroSpace (unitInterval × unitInterval)) → (TopologyByExample.EulerCharacteristicZeroSpace unitInterval)))
-  have h471 : ¬(TopologyByExample.EulerCharacteristicZeroSpace (unitInterval × unitInterval)) := propLogic34 (ContractibleSpace unitInterval) (TopologyByExample.EulerCharacteristicZeroSpace unitInterval) (TopologyByExample.EulerCharacteristicZeroSpace (unitInterval × unitInterval)) fact129 fact344 h474
-  exact h471
+  have h469 : ¬(TopologyByExample.EulerCharacteristicZeroSpace (unitInterval × unitInterval)) := propLogic34 (ContractibleSpace unitInterval) (TopologyByExample.EulerCharacteristicZeroSpace unitInterval) (TopologyByExample.EulerCharacteristicZeroSpace (unitInterval × unitInterval)) fact137 fact345 h472
+  exact h469
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
-theorem fact346 : TopologyByExample.FixedPointProperty (unitInterval × unitInterval) := TopologyByExample.unitInterval_sq_fixedPointProperty
+theorem fact347 : TopologyByExample.FixedPointProperty (unitInterval × unitInterval) := TopologyByExample.unitInterval_sq_fixedPointProperty
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
-theorem fact347 : ¬(TopologyByExample.CountableDenseHomogeneousSpace unitInterval) := TopologyByExample.PolishSpaces.unitInterval_not_countableDenseHomogeneous
+theorem fact348 : ¬(TopologyByExample.CountableDenseHomogeneousSpace unitInterval) := TopologyByExample.PolishSpaces.unitInterval_not_countableDenseHomogeneous
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
-theorem fact348 : ¬(DiscreteTopology unitInterval) := by
-  have h478 : (DiscreteTopology unitInterval) → (TopologyByExample.CountableDenseHomogeneousSpace unitInterval) := by
+theorem fact349 : ¬(DiscreteTopology unitInterval) := by
+  have h476 : (DiscreteTopology unitInterval) → (TopologyByExample.CountableDenseHomogeneousSpace unitInterval) := by
     clear * -
     let X : Type _ := unitInterval
     intro h1
     let : DiscreteTopology unitInterval := h1
     exact («conditional_rule.discrete-implies-countable-dense-homogeneous» (X := X) : TopologyByExample.CountableDenseHomogeneousSpace unitInterval)
-  have h477 : ¬(DiscreteTopology unitInterval) := propLogic1 (TopologyByExample.CountableDenseHomogeneousSpace unitInterval) (DiscreteTopology unitInterval) fact347 h478
-  exact h477
+  have h475 : ¬(DiscreteTopology unitInterval) := propLogic1 (TopologyByExample.CountableDenseHomogeneousSpace unitInterval) (DiscreteTopology unitInterval) fact348 h476
+  exact h475
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
-theorem fact349 : ¬(DiscreteTopology (unitInterval × unitInterval)) := by
-  have h479 : Nonempty unitInterval := condition132
-  have h480 : (((DiscreteTopology (unitInterval × unitInterval)) → (DiscreteTopology unitInterval))) := by
-    clear * - h479
+theorem fact350 : ¬(DiscreteTopology (unitInterval × unitInterval)) := by
+  have h477 : Nonempty unitInterval := condition131
+  have h478 : (((DiscreteTopology (unitInterval × unitInterval)) → (DiscreteTopology unitInterval))) := by
+    clear * - h477
     let X : Type _ := unitInterval
     let Y : Type _ := unitInterval
-    let : Nonempty unitInterval := h479
+    let : Nonempty unitInterval := h477
     exact («conditional_rule.product-discrete-first-factor» (X := X) (Y := Y) : ((DiscreteTopology (unitInterval × unitInterval)) → (DiscreteTopology unitInterval)))
-  have h476 : ¬(DiscreteTopology (unitInterval × unitInterval)) := propLogic12 (DiscreteTopology unitInterval) (DiscreteTopology (unitInterval × unitInterval)) fact348 h480
-  exact h476
+  have h474 : ¬(DiscreteTopology (unitInterval × unitInterval)) := propLogic11 (DiscreteTopology unitInterval) (DiscreteTopology (unitInterval × unitInterval)) fact349 h478
+  exact h474
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
-theorem fact350 : ¬(Subsingleton (unitInterval × unitInterval)) := by
-  have h481 : (Subsingleton (unitInterval × unitInterval)) → (DiscreteTopology (unitInterval × unitInterval)) := by
+theorem fact351 : ¬(Subsingleton (unitInterval × unitInterval)) := by
+  have h479 : (Subsingleton (unitInterval × unitInterval)) → (DiscreteTopology (unitInterval × unitInterval)) := by
     clear * -
     let X : Type _ := unitInterval × unitInterval
     intro h1
     let : Subsingleton (unitInterval × unitInterval) := h1
     exact («conditional_rule.subsingleton-implies-discrete» (X := X) : DiscreteTopology (unitInterval × unitInterval))
-  have h475 : ¬(Subsingleton (unitInterval × unitInterval)) := propLogic1 (DiscreteTopology (unitInterval × unitInterval)) (Subsingleton (unitInterval × unitInterval)) fact349 h481
-  exact h475
+  have h473 : ¬(Subsingleton (unitInterval × unitInterval)) := propLogic1 (DiscreteTopology (unitInterval × unitInterval)) (Subsingleton (unitInterval × unitInterval)) fact350 h479
+  exact h473
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
-theorem fact351 : ¬(TopologyByExample.DimAtMostOneSpace (unitInterval × unitInterval)) := TopologyByExample.PolishSpaces.not_dimAtMostOneSpace_unitInterval_sq
+theorem fact352 : ¬(TopologyByExample.DimAtMostOneSpace (unitInterval × unitInterval)) := TopologyByExample.PolishSpaces.not_dimAtMostOneSpace_unitInterval_sq
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
-theorem fact352 : ¬(TopologyByExample.HomogeneousSpace (unitInterval × unitInterval)) := TopologyByExample.unitInterval_sq_not_homogeneous
+theorem fact353 : ¬(TopologyByExample.HomogeneousSpace (unitInterval × unitInterval)) := TopologyByExample.unitInterval_sq_not_homogeneous
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
-theorem fact353 : ¬(TopologyByExample.BihomogeneousSpace (unitInterval × unitInterval)) := by
-  have h484 : (TopologyByExample.BihomogeneousSpace (unitInterval × unitInterval)) → (TopologyByExample.HomogeneousSpace (unitInterval × unitInterval)) := by
+theorem fact354 : ¬(TopologyByExample.BihomogeneousSpace (unitInterval × unitInterval)) := by
+  have h482 : (TopologyByExample.BihomogeneousSpace (unitInterval × unitInterval)) → (TopologyByExample.HomogeneousSpace (unitInterval × unitInterval)) := by
     clear * -
     let X : Type _ := unitInterval × unitInterval
     intro h1
     let : TopologyByExample.BihomogeneousSpace (unitInterval × unitInterval) := h1
     exact («conditional_rule.bihomogeneous-implies-homogeneous» (X := X) : TopologyByExample.HomogeneousSpace (unitInterval × unitInterval))
-  have h483 : ¬(TopologyByExample.BihomogeneousSpace (unitInterval × unitInterval)) := propLogic0 (TopologyByExample.BihomogeneousSpace (unitInterval × unitInterval)) (TopologyByExample.HomogeneousSpace (unitInterval × unitInterval)) fact352 h484
-  exact h483
+  have h481 : ¬(TopologyByExample.BihomogeneousSpace (unitInterval × unitInterval)) := propLogic0 (TopologyByExample.BihomogeneousSpace (unitInterval × unitInterval)) (TopologyByExample.HomogeneousSpace (unitInterval × unitInterval)) fact353 h482
+  exact h481
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
-theorem fact354 : ¬(TopologyByExample.AdmitsTopologicalGroupStructure (unitInterval × unitInterval)) := by
-  have h485 : (TopologyByExample.AdmitsTopologicalGroupStructure (unitInterval × unitInterval)) → (TopologyByExample.BihomogeneousSpace (unitInterval × unitInterval)) := by
+theorem fact355 : ¬(TopologyByExample.AdmitsTopologicalGroupStructure (unitInterval × unitInterval)) := by
+  have h483 : (TopologyByExample.AdmitsTopologicalGroupStructure (unitInterval × unitInterval)) → (TopologyByExample.BihomogeneousSpace (unitInterval × unitInterval)) := by
     clear * -
     let X : Type _ := unitInterval × unitInterval
     intro h1
     let : TopologyByExample.AdmitsTopologicalGroupStructure (unitInterval × unitInterval) := h1
     exact («conditional_rule.admits-topological-group-structure-implies-bihomogeneous» (X := X) : TopologyByExample.BihomogeneousSpace (unitInterval × unitInterval))
-  have h482 : ¬(TopologyByExample.AdmitsTopologicalGroupStructure (unitInterval × unitInterval)) := propLogic0 (TopologyByExample.AdmitsTopologicalGroupStructure (unitInterval × unitInterval)) (TopologyByExample.BihomogeneousSpace (unitInterval × unitInterval)) fact353 h485
-  exact h482
+  have h480 : ¬(TopologyByExample.AdmitsTopologicalGroupStructure (unitInterval × unitInterval)) := propLogic0 (TopologyByExample.AdmitsTopologicalGroupStructure (unitInterval × unitInterval)) (TopologyByExample.BihomogeneousSpace (unitInterval × unitInterval)) fact354 h483
+  exact h480
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
-theorem fact355 : TopologyByExample.FinitelyManyOrbitsSpace (unitInterval × unitInterval) := TopologyByExample.unitInterval_sq_finitelyManyOrbits
+theorem fact356 : TopologyByExample.FinitelyManyOrbitsSpace (unitInterval × unitInterval) := TopologyByExample.unitInterval_sq_finitelyManyOrbits
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
-theorem fact356 : TopologyByExample.HomeomorphismFixedPointProperty (unitInterval × unitInterval) := by
-  have h487 : (TopologyByExample.FixedPointProperty (unitInterval × unitInterval)) → (TopologyByExample.HomeomorphismFixedPointProperty (unitInterval × unitInterval)) := by
+theorem fact357 : TopologyByExample.HomeomorphismFixedPointProperty (unitInterval × unitInterval) := by
+  have h485 : (TopologyByExample.FixedPointProperty (unitInterval × unitInterval)) → (TopologyByExample.HomeomorphismFixedPointProperty (unitInterval × unitInterval)) := by
     clear * -
     let X : Type _ := unitInterval × unitInterval
     intro h1
     let : TopologyByExample.FixedPointProperty (unitInterval × unitInterval) := h1
     exact («conditional_rule.fixed-point-property-implies-hfpp» (X := X) : TopologyByExample.HomeomorphismFixedPointProperty (unitInterval × unitInterval))
-  have h486 : TopologyByExample.HomeomorphismFixedPointProperty (unitInterval × unitInterval) := propLogic5 (TopologyByExample.FixedPointProperty (unitInterval × unitInterval)) (TopologyByExample.HomeomorphismFixedPointProperty (unitInterval × unitInterval)) fact346 h487
-  exact h486
+  have h484 : TopologyByExample.HomeomorphismFixedPointProperty (unitInterval × unitInterval) := propLogic7 (TopologyByExample.FixedPointProperty (unitInterval × unitInterval)) (TopologyByExample.HomeomorphismFixedPointProperty (unitInterval × unitInterval)) fact347 h485
+  exact h484
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
-theorem fact357 : LocallyCompactSpace unitInterval := by
-  have h490 : (TopologyByExample.CWComplexSpace unitInterval) → (CompactSpace unitInterval) → (LocallyCompactSpace unitInterval) := by
+theorem fact358 : LocallyCompactSpace unitInterval := by
+  have h488 : (TopologyByExample.CWComplexSpace unitInterval) → (CompactSpace unitInterval) → (LocallyCompactSpace unitInterval) := by
     clear * -
     let X : Type _ := unitInterval
     intro h1 h2
     let : TopologyByExample.CWComplexSpace unitInterval := h1
     let : CompactSpace unitInterval := h2
     exact («conditional_rule.cw-complex-compact-implies-locally-compact» (X := X) : LocallyCompactSpace unitInterval)
-  have h489 : LocallyCompactSpace unitInterval := propLogic16 (CompactSpace unitInterval) (TopologyByExample.CWComplexSpace unitInterval) (LocallyCompactSpace unitInterval) fact160 fact165 h490
-  exact h489
+  have h487 : LocallyCompactSpace unitInterval := propLogic15 (CompactSpace unitInterval) (TopologyByExample.CWComplexSpace unitInterval) (LocallyCompactSpace unitInterval) fact160 fact165 h488
+  exact h487
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
-theorem fact358 : TopologyByExample.CWComplexSpace (unitInterval × unitInterval) := by
-  have h491 : (((TopologyByExample.CWComplexSpace unitInterval) → (TopologyByExample.CWComplexSpace unitInterval) → (LocallyCompactSpace unitInterval) → (TopologyByExample.CWComplexSpace (unitInterval × unitInterval))) ∧ ((TopologyByExample.CWComplexSpace unitInterval) → (TopologyByExample.CWComplexSpace unitInterval) → (LocallyCompactSpace unitInterval) → (TopologyByExample.CWComplexSpace (unitInterval × unitInterval)))) := by
+theorem fact359 : TopologyByExample.CWComplexSpace (unitInterval × unitInterval) := by
+  have h489 : (((TopologyByExample.CWComplexSpace unitInterval) → (TopologyByExample.CWComplexSpace unitInterval) → (LocallyCompactSpace unitInterval) → (TopologyByExample.CWComplexSpace (unitInterval × unitInterval))) ∧ ((TopologyByExample.CWComplexSpace unitInterval) → (TopologyByExample.CWComplexSpace unitInterval) → (LocallyCompactSpace unitInterval) → (TopologyByExample.CWComplexSpace (unitInterval × unitInterval)))) := by
     clear * -
     let X : Type _ := unitInterval
     let Y : Type _ := unitInterval
     exact («conditional_rule.product-cw-complex-locally-compact» (X := X) (Y := Y) : ((TopologyByExample.CWComplexSpace unitInterval) → (TopologyByExample.CWComplexSpace unitInterval) → (LocallyCompactSpace unitInterval) → (TopologyByExample.CWComplexSpace (unitInterval × unitInterval))) ∧ ((TopologyByExample.CWComplexSpace unitInterval) → (TopologyByExample.CWComplexSpace unitInterval) → (LocallyCompactSpace unitInterval) → (TopologyByExample.CWComplexSpace (unitInterval × unitInterval))))
-  have h488 : TopologyByExample.CWComplexSpace (unitInterval × unitInterval) := propLogic25 (TopologyByExample.CWComplexSpace unitInterval) (TopologyByExample.CWComplexSpace (unitInterval × unitInterval)) (LocallyCompactSpace unitInterval) fact160 fact160 fact357 h491
-  exact h488
+  have h486 : TopologyByExample.CWComplexSpace (unitInterval × unitInterval) := propLogic24 (TopologyByExample.CWComplexSpace unitInterval) (TopologyByExample.CWComplexSpace (unitInterval × unitInterval)) (LocallyCompactSpace unitInterval) fact160 fact160 fact358 h489
+  exact h486
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
-theorem fact359 : PreconnectedSpace (unitInterval × unitInterval) := by
-  have h493 : (PreconnectedSpace unitInterval) → (PreconnectedSpace unitInterval) → (PreconnectedSpace (unitInterval × unitInterval)) := by
+theorem fact360 : PreconnectedSpace (unitInterval × unitInterval) := by
+  have h491 : (PreconnectedSpace unitInterval) → (PreconnectedSpace unitInterval) → (PreconnectedSpace (unitInterval × unitInterval)) := by
     clear * -
     let X : Type _ := unitInterval
     let Y : Type _ := unitInterval
@@ -5652,12 +5796,12 @@ theorem fact359 : PreconnectedSpace (unitInterval × unitInterval) := by
     let : PreconnectedSpace unitInterval := h1
     let : PreconnectedSpace unitInterval := h2
     exact («conditional_rule.product-connected.forward» (X := X) (Y := Y) : PreconnectedSpace (unitInterval × unitInterval))
-  have h492 : PreconnectedSpace (unitInterval × unitInterval) := propLogic24 (PreconnectedSpace unitInterval) (PreconnectedSpace (unitInterval × unitInterval)) fact163 fact163 h493
-  exact h492
+  have h490 : PreconnectedSpace (unitInterval × unitInterval) := propLogic23 (PreconnectedSpace unitInterval) (PreconnectedSpace (unitInterval × unitInterval)) fact163 fact163 h491
+  exact h490
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
-theorem fact360 : CompactSpace (unitInterval × unitInterval) := by
-  have h495 : (CompactSpace unitInterval) → (CompactSpace unitInterval) → (CompactSpace (unitInterval × unitInterval)) := by
+theorem fact361 : CompactSpace (unitInterval × unitInterval) := by
+  have h493 : (CompactSpace unitInterval) → (CompactSpace unitInterval) → (CompactSpace (unitInterval × unitInterval)) := by
     clear * -
     let X : Type _ := unitInterval
     let Y : Type _ := unitInterval
@@ -5665,278 +5809,278 @@ theorem fact360 : CompactSpace (unitInterval × unitInterval) := by
     let : CompactSpace unitInterval := h1
     let : CompactSpace unitInterval := h2
     exact («conditional_rule.product-compact.forward» (X := X) (Y := Y) : CompactSpace (unitInterval × unitInterval))
-  have h494 : CompactSpace (unitInterval × unitInterval) := propLogic24 (CompactSpace unitInterval) (CompactSpace (unitInterval × unitInterval)) fact165 fact165 h495
-  exact h494
+  have h492 : CompactSpace (unitInterval × unitInterval) := propLogic23 (CompactSpace unitInterval) (CompactSpace (unitInterval × unitInterval)) fact165 fact165 h493
+  exact h492
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
-theorem fact361 : ¬(TopologyByExample.AbelianHomeomorphismGroup unitInterval) := TopologyByExample.HomeoGroups.unitInterval_not_abelian
+theorem fact362 : ¬(TopologyByExample.AbelianHomeomorphismGroup unitInterval) := TopologyByExample.HomeoGroups.unitInterval_not_abelian
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
-theorem fact362 : ¬(Subsingleton unitInterval) := by
-  have h497 : (Subsingleton unitInterval) → (TopologyByExample.AbelianHomeomorphismGroup unitInterval) := by
+theorem fact363 : ¬(Subsingleton unitInterval) := by
+  have h495 : (Subsingleton unitInterval) → (TopologyByExample.AbelianHomeomorphismGroup unitInterval) := by
     clear * -
     let X : Type _ := unitInterval
     intro h1
     let : Subsingleton unitInterval := h1
     exact («conditional_rule.subsingleton-implies-abelian-homeomorphism-group» (X := X) : TopologyByExample.AbelianHomeomorphismGroup unitInterval)
-  have h496 : ¬(Subsingleton unitInterval) := propLogic1 (TopologyByExample.AbelianHomeomorphismGroup unitInterval) (Subsingleton unitInterval) fact361 h497
-  exact h496
+  have h494 : ¬(Subsingleton unitInterval) := propLogic1 (TopologyByExample.AbelianHomeomorphismGroup unitInterval) (Subsingleton unitInterval) fact362 h495
+  exact h494
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
-theorem fact363 : ¬(TopologyByExample.HomogeneousSpace unitInterval) := TopologyByExample.PolishSpaces.unitInterval_not_homogeneous
+theorem fact364 : ¬(TopologyByExample.HomogeneousSpace unitInterval) := TopologyByExample.PolishSpaces.unitInterval_not_homogeneous
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
-theorem fact364 : ¬(TopologyByExample.BihomogeneousSpace unitInterval) := by
-  have h500 : (TopologyByExample.BihomogeneousSpace unitInterval) → (TopologyByExample.HomogeneousSpace unitInterval) := by
+theorem fact365 : ¬(TopologyByExample.BihomogeneousSpace unitInterval) := by
+  have h498 : (TopologyByExample.BihomogeneousSpace unitInterval) → (TopologyByExample.HomogeneousSpace unitInterval) := by
     clear * -
     let X : Type _ := unitInterval
     intro h1
     let : TopologyByExample.BihomogeneousSpace unitInterval := h1
     exact («conditional_rule.bihomogeneous-implies-homogeneous» (X := X) : TopologyByExample.HomogeneousSpace unitInterval)
-  have h499 : ¬(TopologyByExample.BihomogeneousSpace unitInterval) := propLogic0 (TopologyByExample.BihomogeneousSpace unitInterval) (TopologyByExample.HomogeneousSpace unitInterval) fact363 h500
-  exact h499
+  have h497 : ¬(TopologyByExample.BihomogeneousSpace unitInterval) := propLogic0 (TopologyByExample.BihomogeneousSpace unitInterval) (TopologyByExample.HomogeneousSpace unitInterval) fact364 h498
+  exact h497
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
-theorem fact365 : ¬(TopologyByExample.AdmitsTopologicalGroupStructure unitInterval) := by
-  have h501 : (TopologyByExample.AdmitsTopologicalGroupStructure unitInterval) → (TopologyByExample.BihomogeneousSpace unitInterval) := by
+theorem fact366 : ¬(TopologyByExample.AdmitsTopologicalGroupStructure unitInterval) := by
+  have h499 : (TopologyByExample.AdmitsTopologicalGroupStructure unitInterval) → (TopologyByExample.BihomogeneousSpace unitInterval) := by
     clear * -
     let X : Type _ := unitInterval
     intro h1
     let : TopologyByExample.AdmitsTopologicalGroupStructure unitInterval := h1
     exact («conditional_rule.admits-topological-group-structure-implies-bihomogeneous» (X := X) : TopologyByExample.BihomogeneousSpace unitInterval)
-  have h498 : ¬(TopologyByExample.AdmitsTopologicalGroupStructure unitInterval) := propLogic0 (TopologyByExample.AdmitsTopologicalGroupStructure unitInterval) (TopologyByExample.BihomogeneousSpace unitInterval) fact364 h501
-  exact h498
+  have h496 : ¬(TopologyByExample.AdmitsTopologicalGroupStructure unitInterval) := propLogic0 (TopologyByExample.AdmitsTopologicalGroupStructure unitInterval) (TopologyByExample.BihomogeneousSpace unitInterval) fact365 h499
+  exact h496
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
-theorem fact366 : TopologyByExample.FinitelyManyOrbitsSpace unitInterval := TopologyByExample.HomeoGroups.unitInterval_finitelyManyOrbits
+theorem fact367 : TopologyByExample.FinitelyManyOrbitsSpace unitInterval := TopologyByExample.HomeoGroups.unitInterval_finitelyManyOrbits
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
-theorem fact367 : TopologyByExample.HomeomorphismFixedPointProperty unitInterval := by
-  have h503 : (TopologyByExample.FixedPointProperty unitInterval) → (TopologyByExample.HomeomorphismFixedPointProperty unitInterval) := by
+theorem fact368 : TopologyByExample.HomeomorphismFixedPointProperty unitInterval := by
+  have h501 : (TopologyByExample.FixedPointProperty unitInterval) → (TopologyByExample.HomeomorphismFixedPointProperty unitInterval) := by
     clear * -
     let X : Type _ := unitInterval
     intro h1
     let : TopologyByExample.FixedPointProperty unitInterval := h1
     exact («conditional_rule.fixed-point-property-implies-hfpp» (X := X) : TopologyByExample.HomeomorphismFixedPointProperty unitInterval)
-  have h502 : TopologyByExample.HomeomorphismFixedPointProperty unitInterval := propLogic5 (TopologyByExample.FixedPointProperty unitInterval) (TopologyByExample.HomeomorphismFixedPointProperty unitInterval) fact162 h503
-  exact h502
+  have h500 : TopologyByExample.HomeomorphismFixedPointProperty unitInterval := propLogic7 (TopologyByExample.FixedPointProperty unitInterval) (TopologyByExample.HomeomorphismFixedPointProperty unitInterval) fact162 h501
+  exact h500
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
-theorem fact368 : ContractibleSpace Unit := TopologyByExample.PolishSpaces.unit_contractible
+theorem fact369 : ContractibleSpace Unit := TopologyByExample.PolishSpaces.unit_contractible
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
-theorem fact369 : SimplyConnectedSpace Unit := by
-  have h505 : (ContractibleSpace Unit) → (SimplyConnectedSpace Unit) := by
+theorem fact370 : SimplyConnectedSpace Unit := by
+  have h503 : (ContractibleSpace Unit) → (SimplyConnectedSpace Unit) := by
     clear * -
     let X : Type _ := Unit
     intro h1
     let : ContractibleSpace Unit := h1
     exact («conditional_rule.contractible-implies-simply-connected» (X := X) : SimplyConnectedSpace Unit)
-  have h504 : SimplyConnectedSpace Unit := propLogic5 (ContractibleSpace Unit) (SimplyConnectedSpace Unit) fact368 h505
-  exact h504
+  have h502 : SimplyConnectedSpace Unit := propLogic7 (ContractibleSpace Unit) (SimplyConnectedSpace Unit) fact369 h503
+  exact h502
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
-theorem fact370 : Subsingleton Unit := inferInstance
+theorem fact371 : TopologyByExample.AdmitsTopologicalGroupStructure Unit := TopologyByExample.PolishSpaces.admitsTopologicalGroupStructure_of_unique
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
-theorem fact371 : TopologyByExample.AbelianFundamentalGroupSpace Unit := by
-  have h507 : (Subsingleton Unit) → (TopologyByExample.AbelianFundamentalGroupSpace Unit) := by
+theorem fact372 : TopologyByExample.AbelianFundamentalGroupSpace Unit := by
+  have h505 : (TopologyByExample.AdmitsTopologicalGroupStructure Unit) → (TopologyByExample.AbelianFundamentalGroupSpace Unit) := by
     clear * -
     let X : Type _ := Unit
     intro h1
-    let : Subsingleton Unit := h1
-    exact («conditional_rule.subsingleton-implies-abelian-fundamental-group» (X := X) : TopologyByExample.AbelianFundamentalGroupSpace Unit)
-  have h506 : TopologyByExample.AbelianFundamentalGroupSpace Unit := propLogic3 (TopologyByExample.AbelianFundamentalGroupSpace Unit) (Subsingleton Unit) fact370 h507
-  exact h506
+    let : TopologyByExample.AdmitsTopologicalGroupStructure Unit := h1
+    exact («conditional_rule.admits-topological-group-structure-implies-abelian-fundamental-group» (X := X) : TopologyByExample.AbelianFundamentalGroupSpace Unit)
+  have h504 : TopologyByExample.AbelianFundamentalGroupSpace Unit := propLogic3 (TopologyByExample.AbelianFundamentalGroupSpace Unit) (TopologyByExample.AdmitsTopologicalGroupStructure Unit) fact371 h505
+  exact h504
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
-theorem fact372 : TopologyByExample.FiniteFundamentalGroupSpace Unit := by
-  have h509 : (Subsingleton Unit) → (TopologyByExample.FiniteFundamentalGroupSpace Unit) := by
+theorem fact373 : Subsingleton Unit := inferInstance
+set_option maxHeartbeats 0 in
+-- The generated table or proof scales with the selected finite theory and witness inventory.
+theorem fact374 : TopologyByExample.FiniteFundamentalGroupSpace Unit := by
+  have h507 : (Subsingleton Unit) → (TopologyByExample.FiniteFundamentalGroupSpace Unit) := by
     clear * -
     let X : Type _ := Unit
     intro h1
     let : Subsingleton Unit := h1
     exact («conditional_rule.subsingleton-implies-finite-fundamental-group» (X := X) : TopologyByExample.FiniteFundamentalGroupSpace Unit)
-  have h508 : TopologyByExample.FiniteFundamentalGroupSpace Unit := propLogic3 (TopologyByExample.FiniteFundamentalGroupSpace Unit) (Subsingleton Unit) fact370 h509
-  exact h508
+  have h506 : TopologyByExample.FiniteFundamentalGroupSpace Unit := propLogic3 (TopologyByExample.FiniteFundamentalGroupSpace Unit) (Subsingleton Unit) fact373 h507
+  exact h506
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
-theorem fact373 : TopologyByExample.TorsionFreeFundamentalGroupSpace Unit := by
-  have h511 : (Subsingleton Unit) → (TopologyByExample.TorsionFreeFundamentalGroupSpace Unit) := by
+theorem fact375 : TopologyByExample.TorsionFreeFundamentalGroupSpace Unit := by
+  have h509 : (Subsingleton Unit) → (TopologyByExample.TorsionFreeFundamentalGroupSpace Unit) := by
     clear * -
     let X : Type _ := Unit
     intro h1
     let : Subsingleton Unit := h1
     exact («conditional_rule.subsingleton-implies-torsion-free-fundamental-group» (X := X) : TopologyByExample.TorsionFreeFundamentalGroupSpace Unit)
-  have h510 : TopologyByExample.TorsionFreeFundamentalGroupSpace Unit := propLogic5 (Subsingleton Unit) (TopologyByExample.TorsionFreeFundamentalGroupSpace Unit) fact370 h511
-  exact h510
+  have h508 : TopologyByExample.TorsionFreeFundamentalGroupSpace Unit := propLogic7 (Subsingleton Unit) (TopologyByExample.TorsionFreeFundamentalGroupSpace Unit) fact373 h509
+  exact h508
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
-theorem fact374 : TopologyByExample.AsphericalSpace Unit := by
-  have h513 : (ContractibleSpace Unit) → (TopologyByExample.AsphericalSpace Unit) := by
+theorem fact376 : TopologyByExample.AsphericalSpace Unit := by
+  have h511 : (ContractibleSpace Unit) → (TopologyByExample.AsphericalSpace Unit) := by
     clear * -
     let X : Type _ := Unit
     intro h1
     let : ContractibleSpace Unit := h1
     exact («conditional_rule.contractible-implies-aspherical» (X := X) : TopologyByExample.AsphericalSpace Unit)
-  have h512 : TopologyByExample.AsphericalSpace Unit := propLogic3 (TopologyByExample.AsphericalSpace Unit) (ContractibleSpace Unit) fact368 h513
-  exact h512
+  have h510 : TopologyByExample.AsphericalSpace Unit := propLogic3 (TopologyByExample.AsphericalSpace Unit) (ContractibleSpace Unit) fact369 h511
+  exact h510
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
-theorem fact375 : TopologyByExample.AdmitsTopologicalGroupStructure Unit := TopologyByExample.PolishSpaces.admitsTopologicalGroupStructure_of_unique
-set_option maxHeartbeats 0 in
--- The generated table or proof scales with the selected finite theory and witness inventory.
-theorem fact376 : TopologyByExample.AdmitsHSpaceStructure Unit := by
-  have h515 : (TopologyByExample.AdmitsTopologicalGroupStructure Unit) → (TopologyByExample.AdmitsHSpaceStructure Unit) := by
+theorem fact377 : TopologyByExample.AdmitsHSpaceStructure Unit := by
+  have h513 : (TopologyByExample.AdmitsTopologicalGroupStructure Unit) → (TopologyByExample.AdmitsHSpaceStructure Unit) := by
     clear * -
     let X : Type _ := Unit
     intro h1
     let : TopologyByExample.AdmitsTopologicalGroupStructure Unit := h1
     exact («conditional_rule.admits-group-implies-h-space» (X := X) : TopologyByExample.AdmitsHSpaceStructure Unit)
-  have h514 : TopologyByExample.AdmitsHSpaceStructure Unit := propLogic5 (TopologyByExample.AdmitsTopologicalGroupStructure Unit) (TopologyByExample.AdmitsHSpaceStructure Unit) fact375 h515
-  exact h514
+  have h512 : TopologyByExample.AdmitsHSpaceStructure Unit := propLogic7 (TopologyByExample.AdmitsTopologicalGroupStructure Unit) (TopologyByExample.AdmitsHSpaceStructure Unit) fact371 h513
+  exact h512
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
-theorem fact377 : TopologyByExample.AcyclicSpace Unit := by
-  have h517 : (ContractibleSpace Unit) → (TopologyByExample.AcyclicSpace Unit) := by
+theorem fact378 : TopologyByExample.AcyclicSpace Unit := by
+  have h515 : (ContractibleSpace Unit) → (TopologyByExample.AcyclicSpace Unit) := by
     clear * -
     let X : Type _ := Unit
     intro h1
     let : ContractibleSpace Unit := h1
     exact («conditional_rule.contractible-implies-acyclic» (X := X) : TopologyByExample.AcyclicSpace Unit)
-  have h516 : TopologyByExample.AcyclicSpace Unit := propLogic3 (TopologyByExample.AcyclicSpace Unit) (ContractibleSpace Unit) fact368 h517
-  exact h516
+  have h514 : TopologyByExample.AcyclicSpace Unit := propLogic3 (TopologyByExample.AcyclicSpace Unit) (ContractibleSpace Unit) fact369 h515
+  exact h514
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
-theorem fact378 : TopologyByExample.RationallyAcyclicSpace Unit := by
-  have h519 : (ContractibleSpace Unit) → (TopologyByExample.RationallyAcyclicSpace Unit) := by
+theorem fact379 : TopologyByExample.RationallyAcyclicSpace Unit := by
+  have h517 : (ContractibleSpace Unit) → (TopologyByExample.RationallyAcyclicSpace Unit) := by
     clear * -
     let X : Type _ := Unit
     intro h1
     let : ContractibleSpace Unit := h1
     exact («conditional_rule.contractible-implies-rationally-acyclic» (X := X) : TopologyByExample.RationallyAcyclicSpace Unit)
-  have h518 : TopologyByExample.RationallyAcyclicSpace Unit := propLogic5 (ContractibleSpace Unit) (TopologyByExample.RationallyAcyclicSpace Unit) fact368 h519
-  exact h518
+  have h516 : TopologyByExample.RationallyAcyclicSpace Unit := propLogic7 (ContractibleSpace Unit) (TopologyByExample.RationallyAcyclicSpace Unit) fact369 h517
+  exact h516
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
-theorem fact379 : TopologyByExample.TrivialFirstHomologySpace Unit := by
-  have h521 : (Subsingleton Unit) → (TopologyByExample.TrivialFirstHomologySpace Unit) := by
+theorem fact380 : TopologyByExample.TrivialFirstHomologySpace Unit := by
+  have h519 : (Subsingleton Unit) → (TopologyByExample.TrivialFirstHomologySpace Unit) := by
     clear * -
     let X : Type _ := Unit
     intro h1
     let : Subsingleton Unit := h1
     exact («conditional_rule.subsingleton-implies-trivial-first-homology» (X := X) : TopologyByExample.TrivialFirstHomologySpace Unit)
-  have h520 : TopologyByExample.TrivialFirstHomologySpace Unit := propLogic5 (Subsingleton Unit) (TopologyByExample.TrivialFirstHomologySpace Unit) fact370 h521
-  exact h520
+  have h518 : TopologyByExample.TrivialFirstHomologySpace Unit := propLogic7 (Subsingleton Unit) (TopologyByExample.TrivialFirstHomologySpace Unit) fact373 h519
+  exact h518
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
-theorem fact380 : TopologyByExample.TorsionFreeHomologySpace Unit := by
-  have h523 : (Subsingleton Unit) → (TopologyByExample.TorsionFreeHomologySpace Unit) := by
+theorem fact381 : TopologyByExample.TorsionFreeHomologySpace Unit := by
+  have h521 : (Subsingleton Unit) → (TopologyByExample.TorsionFreeHomologySpace Unit) := by
     clear * -
     let X : Type _ := Unit
     intro h1
     let : Subsingleton Unit := h1
     exact («conditional_rule.subsingleton-implies-torsion-free-homology» (X := X) : TopologyByExample.TorsionFreeHomologySpace Unit)
-  have h522 : TopologyByExample.TorsionFreeHomologySpace Unit := propLogic5 (Subsingleton Unit) (TopologyByExample.TorsionFreeHomologySpace Unit) fact370 h523
-  exact h522
+  have h520 : TopologyByExample.TorsionFreeHomologySpace Unit := propLogic7 (Subsingleton Unit) (TopologyByExample.TorsionFreeHomologySpace Unit) fact373 h521
+  exact h520
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
-theorem fact381 : ¬(TopologyByExample.EulerCharacteristicZeroSpace Unit) := by
-  have h525 : (TopologyByExample.RationallyAcyclicSpace Unit) → (¬(TopologyByExample.EulerCharacteristicZeroSpace Unit)) := by
+theorem fact382 : ¬(TopologyByExample.EulerCharacteristicZeroSpace Unit) := by
+  have h523 : (TopologyByExample.RationallyAcyclicSpace Unit) → (¬(TopologyByExample.EulerCharacteristicZeroSpace Unit)) := by
     clear * -
     let X : Type _ := Unit
     intro h1
     let : TopologyByExample.RationallyAcyclicSpace Unit := h1
     exact («conditional_rule.rationally-acyclic-implies-not-euler-characteristic-zero» (X := X) : ¬(TopologyByExample.EulerCharacteristicZeroSpace Unit))
-  have h524 : ¬(TopologyByExample.EulerCharacteristicZeroSpace Unit) := propLogic33 (TopologyByExample.EulerCharacteristicZeroSpace Unit) (TopologyByExample.RationallyAcyclicSpace Unit) fact378 h525
-  exact h524
+  have h522 : ¬(TopologyByExample.EulerCharacteristicZeroSpace Unit) := propLogic33 (TopologyByExample.EulerCharacteristicZeroSpace Unit) (TopologyByExample.RationallyAcyclicSpace Unit) fact379 h523
+  exact h522
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
-theorem fact382 : TopologyByExample.FixedPointProperty Unit := TopologyByExample.PolishSpaces.fixedPointProperty_of_unique
+theorem fact383 : TopologyByExample.FixedPointProperty Unit := TopologyByExample.PolishSpaces.fixedPointProperty_of_unique
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
-theorem fact383 : TopologyByExample.EmbeddableInRealLine Unit := TopologyByExample.PolishSpaces.embeddableInRealLine_of_subsingleton
+theorem fact384 : TopologyByExample.EmbeddableInRealLine Unit := TopologyByExample.PolishSpaces.embeddableInRealLine_of_subsingleton
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
-theorem fact384 : TopologyByExample.DimAtMostOneSpace Unit := by
-  have h527 : (TopologyByExample.EmbeddableInRealLine Unit) → (TopologyByExample.DimAtMostOneSpace Unit) := by
+theorem fact385 : TopologyByExample.DimAtMostOneSpace Unit := by
+  have h525 : (TopologyByExample.EmbeddableInRealLine Unit) → (TopologyByExample.DimAtMostOneSpace Unit) := by
     clear * -
     let X : Type _ := Unit
     intro h1
     let : TopologyByExample.EmbeddableInRealLine Unit := h1
     exact («conditional_rule.embeddable-in-real-line-implies-dim-at-most-one» (X := X) : TopologyByExample.DimAtMostOneSpace Unit)
-  have h526 : TopologyByExample.DimAtMostOneSpace Unit := propLogic3 (TopologyByExample.DimAtMostOneSpace Unit) (TopologyByExample.EmbeddableInRealLine Unit) fact383 h527
-  exact h526
+  have h524 : TopologyByExample.DimAtMostOneSpace Unit := propLogic3 (TopologyByExample.DimAtMostOneSpace Unit) (TopologyByExample.EmbeddableInRealLine Unit) fact384 h525
+  exact h524
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
-theorem fact385 : TopologyByExample.BihomogeneousSpace Unit := by
-  have h530 : (TopologyByExample.AdmitsTopologicalGroupStructure Unit) → (TopologyByExample.BihomogeneousSpace Unit) := by
+theorem fact386 : TopologyByExample.BihomogeneousSpace Unit := by
+  have h528 : (TopologyByExample.AdmitsTopologicalGroupStructure Unit) → (TopologyByExample.BihomogeneousSpace Unit) := by
     clear * -
     let X : Type _ := Unit
     intro h1
     let : TopologyByExample.AdmitsTopologicalGroupStructure Unit := h1
     exact («conditional_rule.admits-topological-group-structure-implies-bihomogeneous» (X := X) : TopologyByExample.BihomogeneousSpace Unit)
-  have h529 : TopologyByExample.BihomogeneousSpace Unit := propLogic5 (TopologyByExample.AdmitsTopologicalGroupStructure Unit) (TopologyByExample.BihomogeneousSpace Unit) fact375 h530
-  exact h529
+  have h527 : TopologyByExample.BihomogeneousSpace Unit := propLogic7 (TopologyByExample.AdmitsTopologicalGroupStructure Unit) (TopologyByExample.BihomogeneousSpace Unit) fact371 h528
+  exact h527
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
-theorem fact386 : TopologyByExample.HomogeneousSpace Unit := by
-  have h531 : (TopologyByExample.BihomogeneousSpace Unit) → (TopologyByExample.HomogeneousSpace Unit) := by
+theorem fact387 : TopologyByExample.HomogeneousSpace Unit := by
+  have h529 : (TopologyByExample.BihomogeneousSpace Unit) → (TopologyByExample.HomogeneousSpace Unit) := by
     clear * -
     let X : Type _ := Unit
     intro h1
     let : TopologyByExample.BihomogeneousSpace Unit := h1
     exact («conditional_rule.bihomogeneous-implies-homogeneous» (X := X) : TopologyByExample.HomogeneousSpace Unit)
-  have h528 : TopologyByExample.HomogeneousSpace Unit := propLogic5 (TopologyByExample.BihomogeneousSpace Unit) (TopologyByExample.HomogeneousSpace Unit) fact385 h531
-  exact h528
+  have h526 : TopologyByExample.HomogeneousSpace Unit := propLogic7 (TopologyByExample.BihomogeneousSpace Unit) (TopologyByExample.HomogeneousSpace Unit) fact386 h529
+  exact h526
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
-theorem fact387 : TopologyByExample.FinitelyManyOrbitsSpace Unit := by
-  have h533 : (Subsingleton Unit) → (TopologyByExample.FinitelyManyOrbitsSpace Unit) := by
+theorem fact388 : TopologyByExample.FinitelyManyOrbitsSpace Unit := by
+  have h531 : (Subsingleton Unit) → (TopologyByExample.FinitelyManyOrbitsSpace Unit) := by
     clear * -
     let X : Type _ := Unit
     intro h1
     let : Subsingleton Unit := h1
     exact («conditional_rule.subsingleton-implies-finitely-many-orbits» (X := X) : TopologyByExample.FinitelyManyOrbitsSpace Unit)
-  have h532 : TopologyByExample.FinitelyManyOrbitsSpace Unit := propLogic3 (TopologyByExample.FinitelyManyOrbitsSpace Unit) (Subsingleton Unit) fact370 h533
-  exact h532
+  have h530 : TopologyByExample.FinitelyManyOrbitsSpace Unit := propLogic3 (TopologyByExample.FinitelyManyOrbitsSpace Unit) (Subsingleton Unit) fact373 h531
+  exact h530
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
-theorem fact388 : TopologyByExample.HomeomorphismFixedPointProperty Unit := by
-  have h535 : (TopologyByExample.FixedPointProperty Unit) → (TopologyByExample.HomeomorphismFixedPointProperty Unit) := by
+theorem fact389 : TopologyByExample.HomeomorphismFixedPointProperty Unit := by
+  have h533 : (TopologyByExample.FixedPointProperty Unit) → (TopologyByExample.HomeomorphismFixedPointProperty Unit) := by
     clear * -
     let X : Type _ := Unit
     intro h1
     let : TopologyByExample.FixedPointProperty Unit := h1
     exact («conditional_rule.fixed-point-property-implies-hfpp» (X := X) : TopologyByExample.HomeomorphismFixedPointProperty Unit)
-  have h534 : TopologyByExample.HomeomorphismFixedPointProperty Unit := propLogic5 (TopologyByExample.FixedPointProperty Unit) (TopologyByExample.HomeomorphismFixedPointProperty Unit) fact382 h535
-  exact h534
+  have h532 : TopologyByExample.HomeomorphismFixedPointProperty Unit := propLogic7 (TopologyByExample.FixedPointProperty Unit) (TopologyByExample.HomeomorphismFixedPointProperty Unit) fact383 h533
+  exact h532
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
-theorem fact389 : TopologyByExample.CWComplexSpace Unit := TopologyByExample.CWManifolds.unit_cwComplexSpace
+theorem fact390 : TopologyByExample.CWComplexSpace Unit := TopologyByExample.CWManifolds.unit_cwComplexSpace
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
-theorem fact390 : PreconnectedSpace Unit := by
-  have h537 : (TopologyByExample.FixedPointProperty Unit) → (PreconnectedSpace Unit) := by
+theorem fact391 : PreconnectedSpace Unit := by
+  have h535 : (TopologyByExample.FixedPointProperty Unit) → (PreconnectedSpace Unit) := by
     clear * -
     let X : Type _ := Unit
     intro h1
     let : TopologyByExample.FixedPointProperty Unit := h1
     exact («conditional_rule.fixed-point-property-implies-connected» (X := X) : PreconnectedSpace Unit)
-  have h536 : PreconnectedSpace Unit := propLogic3 (PreconnectedSpace Unit) (TopologyByExample.FixedPointProperty Unit) fact382 h537
-  exact h536
+  have h534 : PreconnectedSpace Unit := propLogic3 (PreconnectedSpace Unit) (TopologyByExample.FixedPointProperty Unit) fact383 h535
+  exact h534
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
-theorem fact391 : CompactSpace Unit := by
-  have h539 : (TopologyByExample.FixedPointProperty Unit) → (TopologyByExample.EmbeddableInRealLine Unit) → (CompactSpace Unit) := by
+theorem fact392 : CompactSpace Unit := by
+  have h537 : (TopologyByExample.FixedPointProperty Unit) → (TopologyByExample.EmbeddableInRealLine Unit) → (CompactSpace Unit) := by
     clear * -
     let X : Type _ := Unit
     intro h1 h2
     let : TopologyByExample.FixedPointProperty Unit := h1
     let : TopologyByExample.EmbeddableInRealLine Unit := h2
     exact («conditional_rule.fixed-point-property-embeddable-in-real-line-implies-compact» (X := X) : CompactSpace Unit)
-  have h538 : CompactSpace Unit := propLogic6 (CompactSpace Unit) (TopologyByExample.EmbeddableInRealLine Unit) (TopologyByExample.FixedPointProperty Unit) fact382 fact383 h539
-  exact h538
+  have h536 : CompactSpace Unit := propLogic25 (CompactSpace Unit) (TopologyByExample.EmbeddableInRealLine Unit) (TopologyByExample.FixedPointProperty Unit) fact383 fact384 h537
+  exact h536
 -- 0000110000100010011: figure-eight
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
@@ -5957,28 +6101,28 @@ theorem existsRow0 : ∃ X : Type, ∃ t : TopologicalSpace X, @ambient X t ∧ 
 -- 0010001000010001110: circle-cross-rp3
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
-theorem witness1 : (¬(ContractibleSpace (Circle × TopologyByExample.RealProjectiveThreeSpace))) ∧ (¬(SimplyConnectedSpace (Circle × TopologyByExample.RealProjectiveThreeSpace))) ∧ (TopologyByExample.AbelianFundamentalGroupSpace (Circle × TopologyByExample.RealProjectiveThreeSpace)) ∧ (¬(TopologyByExample.FiniteFundamentalGroupSpace (Circle × TopologyByExample.RealProjectiveThreeSpace))) ∧ (¬(TopologyByExample.TorsionFreeFundamentalGroupSpace (Circle × TopologyByExample.RealProjectiveThreeSpace))) ∧ (¬(TopologyByExample.AsphericalSpace (Circle × TopologyByExample.RealProjectiveThreeSpace))) ∧ (TopologyByExample.AdmitsHSpaceStructure (Circle × TopologyByExample.RealProjectiveThreeSpace)) ∧ (¬(TopologyByExample.AcyclicSpace (Circle × TopologyByExample.RealProjectiveThreeSpace))) ∧ (¬(TopologyByExample.RationallyAcyclicSpace (Circle × TopologyByExample.RealProjectiveThreeSpace))) ∧ (¬(TopologyByExample.TrivialFirstHomologySpace (Circle × TopologyByExample.RealProjectiveThreeSpace))) ∧ (¬(TopologyByExample.TorsionFreeHomologySpace (Circle × TopologyByExample.RealProjectiveThreeSpace))) ∧ (TopologyByExample.EulerCharacteristicZeroSpace (Circle × TopologyByExample.RealProjectiveThreeSpace)) ∧ (¬(TopologyByExample.FixedPointProperty (Circle × TopologyByExample.RealProjectiveThreeSpace))) ∧ (¬(Subsingleton (Circle × TopologyByExample.RealProjectiveThreeSpace))) ∧ (¬(TopologyByExample.DimAtMostOneSpace (Circle × TopologyByExample.RealProjectiveThreeSpace))) ∧ (TopologyByExample.HomogeneousSpace (Circle × TopologyByExample.RealProjectiveThreeSpace)) ∧ (TopologyByExample.AdmitsTopologicalGroupStructure (Circle × TopologyByExample.RealProjectiveThreeSpace)) ∧ (TopologyByExample.FinitelyManyOrbitsSpace (Circle × TopologyByExample.RealProjectiveThreeSpace)) ∧ (¬(TopologyByExample.HomeomorphismFixedPointProperty (Circle × TopologyByExample.RealProjectiveThreeSpace))) := ⟨fact25, fact28, fact40, fact41, fact43, fact45, fact46, fact47, fact24, fact49, fact51, fact52, fact56, fact60, fact62, fact67, fact68, fact77, fact79⟩
+theorem witness1 : (¬(ContractibleSpace (Circle × TopologyByExample.RealProjectiveThreeSpace))) ∧ (¬(SimplyConnectedSpace (Circle × TopologyByExample.RealProjectiveThreeSpace))) ∧ (TopologyByExample.AbelianFundamentalGroupSpace (Circle × TopologyByExample.RealProjectiveThreeSpace)) ∧ (¬(TopologyByExample.FiniteFundamentalGroupSpace (Circle × TopologyByExample.RealProjectiveThreeSpace))) ∧ (¬(TopologyByExample.TorsionFreeFundamentalGroupSpace (Circle × TopologyByExample.RealProjectiveThreeSpace))) ∧ (¬(TopologyByExample.AsphericalSpace (Circle × TopologyByExample.RealProjectiveThreeSpace))) ∧ (TopologyByExample.AdmitsHSpaceStructure (Circle × TopologyByExample.RealProjectiveThreeSpace)) ∧ (¬(TopologyByExample.AcyclicSpace (Circle × TopologyByExample.RealProjectiveThreeSpace))) ∧ (¬(TopologyByExample.RationallyAcyclicSpace (Circle × TopologyByExample.RealProjectiveThreeSpace))) ∧ (¬(TopologyByExample.TrivialFirstHomologySpace (Circle × TopologyByExample.RealProjectiveThreeSpace))) ∧ (¬(TopologyByExample.TorsionFreeHomologySpace (Circle × TopologyByExample.RealProjectiveThreeSpace))) ∧ (TopologyByExample.EulerCharacteristicZeroSpace (Circle × TopologyByExample.RealProjectiveThreeSpace)) ∧ (¬(TopologyByExample.FixedPointProperty (Circle × TopologyByExample.RealProjectiveThreeSpace))) ∧ (¬(Subsingleton (Circle × TopologyByExample.RealProjectiveThreeSpace))) ∧ (¬(TopologyByExample.DimAtMostOneSpace (Circle × TopologyByExample.RealProjectiveThreeSpace))) ∧ (TopologyByExample.HomogeneousSpace (Circle × TopologyByExample.RealProjectiveThreeSpace)) ∧ (TopologyByExample.AdmitsTopologicalGroupStructure (Circle × TopologyByExample.RealProjectiveThreeSpace)) ∧ (TopologyByExample.FinitelyManyOrbitsSpace (Circle × TopologyByExample.RealProjectiveThreeSpace)) ∧ (¬(TopologyByExample.HomeomorphismFixedPointProperty (Circle × TopologyByExample.RealProjectiveThreeSpace))) := ⟨fact25, fact28, fact35, fact36, fact38, fact40, fact43, fact44, fact24, fact46, fact48, fact49, fact53, fact57, fact59, fact64, fact65, fact74, fact76⟩
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
 theorem realises1 : studyRow (Circle × TopologyByExample.RealProjectiveThreeSpace) = (fun i ↦ (231492 : Nat).testBit i.val) :=
-  mk_realises 231492 (dec_false fact25) (dec_false fact28) (dec_true fact40) (dec_false fact41) (dec_false fact43) (dec_false fact45) (dec_true fact46) (dec_false fact47) (dec_false fact24) (dec_false fact49) (dec_false fact51) (dec_true fact52) (dec_false fact56) (dec_false fact60) (dec_false fact62) (dec_true fact67) (dec_true fact68) (dec_true fact77) (dec_false fact79)
+  mk_realises 231492 (dec_false fact25) (dec_false fact28) (dec_true fact35) (dec_false fact36) (dec_false fact38) (dec_false fact40) (dec_true fact43) (dec_false fact44) (dec_false fact24) (dec_false fact46) (dec_false fact48) (dec_true fact49) (dec_false fact53) (dec_false fact57) (dec_false fact59) (dec_true fact64) (dec_true fact65) (dec_true fact74) (dec_false fact76)
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
 theorem existsRow1 : ∃ X : Type, ∃ t : TopologicalSpace X, @ambient X t ∧ @studyRow X t = (fun i ↦ (231492 : Nat).testBit i.val) := by
   first
-  | exact ⟨(Circle × TopologyByExample.RealProjectiveThreeSpace), inferInstance, ⟨fact82, fact85, fact86⟩, realises1⟩
+  | exact ⟨(Circle × TopologyByExample.RealProjectiveThreeSpace), inferInstance, ⟨fact79, fact85, fact86⟩, realises1⟩
   | let smallEquiv := (equivShrink.{0} (Circle × TopologyByExample.RealProjectiveThreeSpace)).symm
     let := smallEquiv.topologicalSpace
     refine ⟨Shrink.{0} (Circle × TopologyByExample.RealProjectiveThreeSpace), inferInstance, ?_⟩
-    exact ⟨⟨((TopologyByExample.Homeomorph.cwComplexSpace_iff smallEquiv.homeomorph).mpr fact82), ((TopologyByExample.Homeomorph.preconnectedSpace_iff smallEquiv.homeomorph).mpr fact85), ((TopologyByExample.Homeomorph.compactSpace_iff smallEquiv.homeomorph).mpr fact86)⟩, mk_realises 231492 (dec_false ((not_congr (TopologyByExample.Homeomorph.contractibleSpace_iff smallEquiv.homeomorph)).mpr fact25)) (dec_false ((not_congr (TopologyByExample.Homeomorph.simplyConnectedSpace_iff smallEquiv.homeomorph)).mpr fact28)) (dec_true ((TopologyByExample.Homeomorph.abelianFundamentalGroupSpace_iff smallEquiv.homeomorph).mpr fact40)) (dec_false ((not_congr (TopologyByExample.Homeomorph.finiteFundamentalGroupSpace_iff smallEquiv.homeomorph)).mpr fact41)) (dec_false ((not_congr (TopologyByExample.Homeomorph.torsionFreeFundamentalGroupSpace_iff smallEquiv.homeomorph)).mpr fact43)) (dec_false ((not_congr (TopologyByExample.Homeomorph.asphericalSpace_iff smallEquiv.homeomorph)).mpr fact45)) (dec_true ((TopologyByExample.Homeomorph.admitsHSpaceStructure_iff smallEquiv.homeomorph).mpr fact46)) (dec_false ((not_congr (TopologyByExample.Homeomorph.acyclicSpace_iff smallEquiv.homeomorph)).mpr fact47)) (dec_false ((not_congr (TopologyByExample.Homeomorph.rationallyAcyclicSpace_iff smallEquiv.homeomorph)).mpr fact24)) (dec_false ((not_congr (TopologyByExample.Homeomorph.trivialFirstHomologySpace_iff smallEquiv.homeomorph)).mpr fact49)) (dec_false ((not_congr (TopologyByExample.Homeomorph.torsionFreeHomologySpace_iff smallEquiv.homeomorph)).mpr fact51)) (dec_true ((TopologyByExample.Homeomorph.eulerCharacteristicZeroSpace_iff smallEquiv.homeomorph).mpr fact52)) (dec_false ((not_congr (TopologyByExample.Homeomorph.fixedPointProperty_iff smallEquiv.homeomorph)).mpr fact56)) (dec_false ((not_congr (TopologyByExample.Homeomorph.subsingleton_iff smallEquiv.homeomorph)).mpr fact60)) (dec_false ((not_congr (TopologyByExample.Homeomorph.dimAtMostOneSpace_iff smallEquiv.homeomorph)).mpr fact62)) (dec_true ((TopologyByExample.Homeomorph.homogeneousSpace_iff smallEquiv.homeomorph).mpr fact67)) (dec_true ((TopologyByExample.Homeomorph.admitsTopologicalGroupStructure_iff smallEquiv.homeomorph).mpr fact68)) (dec_true ((TopologyByExample.Homeomorph.finitelyManyOrbitsSpace_iff smallEquiv.homeomorph).mpr fact77)) (dec_false ((not_congr (TopologyByExample.Homeomorph.homeomorphismFixedPointProperty_iff smallEquiv.homeomorph)).mpr fact79))⟩
+    exact ⟨⟨((TopologyByExample.Homeomorph.cwComplexSpace_iff smallEquiv.homeomorph).mpr fact79), ((TopologyByExample.Homeomorph.preconnectedSpace_iff smallEquiv.homeomorph).mpr fact85), ((TopologyByExample.Homeomorph.compactSpace_iff smallEquiv.homeomorph).mpr fact86)⟩, mk_realises 231492 (dec_false ((not_congr (TopologyByExample.Homeomorph.contractibleSpace_iff smallEquiv.homeomorph)).mpr fact25)) (dec_false ((not_congr (TopologyByExample.Homeomorph.simplyConnectedSpace_iff smallEquiv.homeomorph)).mpr fact28)) (dec_true ((TopologyByExample.Homeomorph.abelianFundamentalGroupSpace_iff smallEquiv.homeomorph).mpr fact35)) (dec_false ((not_congr (TopologyByExample.Homeomorph.finiteFundamentalGroupSpace_iff smallEquiv.homeomorph)).mpr fact36)) (dec_false ((not_congr (TopologyByExample.Homeomorph.torsionFreeFundamentalGroupSpace_iff smallEquiv.homeomorph)).mpr fact38)) (dec_false ((not_congr (TopologyByExample.Homeomorph.asphericalSpace_iff smallEquiv.homeomorph)).mpr fact40)) (dec_true ((TopologyByExample.Homeomorph.admitsHSpaceStructure_iff smallEquiv.homeomorph).mpr fact43)) (dec_false ((not_congr (TopologyByExample.Homeomorph.acyclicSpace_iff smallEquiv.homeomorph)).mpr fact44)) (dec_false ((not_congr (TopologyByExample.Homeomorph.rationallyAcyclicSpace_iff smallEquiv.homeomorph)).mpr fact24)) (dec_false ((not_congr (TopologyByExample.Homeomorph.trivialFirstHomologySpace_iff smallEquiv.homeomorph)).mpr fact46)) (dec_false ((not_congr (TopologyByExample.Homeomorph.torsionFreeHomologySpace_iff smallEquiv.homeomorph)).mpr fact48)) (dec_true ((TopologyByExample.Homeomorph.eulerCharacteristicZeroSpace_iff smallEquiv.homeomorph).mpr fact49)) (dec_false ((not_congr (TopologyByExample.Homeomorph.fixedPointProperty_iff smallEquiv.homeomorph)).mpr fact53)) (dec_false ((not_congr (TopologyByExample.Homeomorph.subsingleton_iff smallEquiv.homeomorph)).mpr fact57)) (dec_false ((not_congr (TopologyByExample.Homeomorph.dimAtMostOneSpace_iff smallEquiv.homeomorph)).mpr fact59)) (dec_true ((TopologyByExample.Homeomorph.homogeneousSpace_iff smallEquiv.homeomorph).mpr fact64)) (dec_true ((TopologyByExample.Homeomorph.admitsTopologicalGroupStructure_iff smallEquiv.homeomorph).mpr fact65)) (dec_true ((TopologyByExample.Homeomorph.finitelyManyOrbitsSpace_iff smallEquiv.homeomorph).mpr fact74)) (dec_false ((not_congr (TopologyByExample.Homeomorph.homeomorphismFixedPointProperty_iff smallEquiv.homeomorph)).mpr fact76))⟩
 -- 0010101000110001110: circle-cross-three-sphere
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
-theorem witness2 : (¬(ContractibleSpace (Circle × TopologyByExample.ThreeSphere))) ∧ (¬(SimplyConnectedSpace (Circle × TopologyByExample.ThreeSphere))) ∧ (TopologyByExample.AbelianFundamentalGroupSpace (Circle × TopologyByExample.ThreeSphere)) ∧ (¬(TopologyByExample.FiniteFundamentalGroupSpace (Circle × TopologyByExample.ThreeSphere))) ∧ (TopologyByExample.TorsionFreeFundamentalGroupSpace (Circle × TopologyByExample.ThreeSphere)) ∧ (¬(TopologyByExample.AsphericalSpace (Circle × TopologyByExample.ThreeSphere))) ∧ (TopologyByExample.AdmitsHSpaceStructure (Circle × TopologyByExample.ThreeSphere)) ∧ (¬(TopologyByExample.AcyclicSpace (Circle × TopologyByExample.ThreeSphere))) ∧ (¬(TopologyByExample.RationallyAcyclicSpace (Circle × TopologyByExample.ThreeSphere))) ∧ (¬(TopologyByExample.TrivialFirstHomologySpace (Circle × TopologyByExample.ThreeSphere))) ∧ (TopologyByExample.TorsionFreeHomologySpace (Circle × TopologyByExample.ThreeSphere)) ∧ (TopologyByExample.EulerCharacteristicZeroSpace (Circle × TopologyByExample.ThreeSphere)) ∧ (¬(TopologyByExample.FixedPointProperty (Circle × TopologyByExample.ThreeSphere))) ∧ (¬(Subsingleton (Circle × TopologyByExample.ThreeSphere))) ∧ (¬(TopologyByExample.DimAtMostOneSpace (Circle × TopologyByExample.ThreeSphere))) ∧ (TopologyByExample.HomogeneousSpace (Circle × TopologyByExample.ThreeSphere)) ∧ (TopologyByExample.AdmitsTopologicalGroupStructure (Circle × TopologyByExample.ThreeSphere)) ∧ (TopologyByExample.FinitelyManyOrbitsSpace (Circle × TopologyByExample.ThreeSphere)) ∧ (¬(TopologyByExample.HomeomorphismFixedPointProperty (Circle × TopologyByExample.ThreeSphere))) := ⟨fact88, fact89, fact93, fact94, fact97, fact99, fact102, fact103, fact87, fact104, fact105, fact106, fact107, fact109, fact111, fact114, fact115, fact120, fact121⟩
+theorem witness2 : (¬(ContractibleSpace (Circle × TopologyByExample.ThreeSphere))) ∧ (¬(SimplyConnectedSpace (Circle × TopologyByExample.ThreeSphere))) ∧ (TopologyByExample.AbelianFundamentalGroupSpace (Circle × TopologyByExample.ThreeSphere)) ∧ (¬(TopologyByExample.FiniteFundamentalGroupSpace (Circle × TopologyByExample.ThreeSphere))) ∧ (TopologyByExample.TorsionFreeFundamentalGroupSpace (Circle × TopologyByExample.ThreeSphere)) ∧ (¬(TopologyByExample.AsphericalSpace (Circle × TopologyByExample.ThreeSphere))) ∧ (TopologyByExample.AdmitsHSpaceStructure (Circle × TopologyByExample.ThreeSphere)) ∧ (¬(TopologyByExample.AcyclicSpace (Circle × TopologyByExample.ThreeSphere))) ∧ (¬(TopologyByExample.RationallyAcyclicSpace (Circle × TopologyByExample.ThreeSphere))) ∧ (¬(TopologyByExample.TrivialFirstHomologySpace (Circle × TopologyByExample.ThreeSphere))) ∧ (TopologyByExample.TorsionFreeHomologySpace (Circle × TopologyByExample.ThreeSphere)) ∧ (TopologyByExample.EulerCharacteristicZeroSpace (Circle × TopologyByExample.ThreeSphere)) ∧ (¬(TopologyByExample.FixedPointProperty (Circle × TopologyByExample.ThreeSphere))) ∧ (¬(Subsingleton (Circle × TopologyByExample.ThreeSphere))) ∧ (¬(TopologyByExample.DimAtMostOneSpace (Circle × TopologyByExample.ThreeSphere))) ∧ (TopologyByExample.HomogeneousSpace (Circle × TopologyByExample.ThreeSphere)) ∧ (TopologyByExample.AdmitsTopologicalGroupStructure (Circle × TopologyByExample.ThreeSphere)) ∧ (TopologyByExample.FinitelyManyOrbitsSpace (Circle × TopologyByExample.ThreeSphere)) ∧ (¬(TopologyByExample.HomeomorphismFixedPointProperty (Circle × TopologyByExample.ThreeSphere))) := ⟨fact88, fact89, fact93, fact94, fact98, fact100, fact102, fact103, fact87, fact104, fact105, fact106, fact107, fact109, fact111, fact114, fact115, fact120, fact121⟩
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
 theorem realises2 : studyRow (Circle × TopologyByExample.ThreeSphere) = (fun i ↦ (232532 : Nat).testBit i.val) :=
-  mk_realises 232532 (dec_false fact88) (dec_false fact89) (dec_true fact93) (dec_false fact94) (dec_true fact97) (dec_false fact99) (dec_true fact102) (dec_false fact103) (dec_false fact87) (dec_false fact104) (dec_true fact105) (dec_true fact106) (dec_false fact107) (dec_false fact109) (dec_false fact111) (dec_true fact114) (dec_true fact115) (dec_true fact120) (dec_false fact121)
+  mk_realises 232532 (dec_false fact88) (dec_false fact89) (dec_true fact93) (dec_false fact94) (dec_true fact98) (dec_false fact100) (dec_true fact102) (dec_false fact103) (dec_false fact87) (dec_false fact104) (dec_true fact105) (dec_true fact106) (dec_false fact107) (dec_false fact109) (dec_false fact111) (dec_true fact114) (dec_true fact115) (dec_true fact120) (dec_false fact121)
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
 theorem existsRow2 : ∃ X : Type, ∃ t : TopologicalSpace X, @ambient X t ∧ @studyRow X t = (fun i ↦ (232532 : Nat).testBit i.val) := by
@@ -5987,15 +6131,15 @@ theorem existsRow2 : ∃ X : Type, ∃ t : TopologicalSpace X, @ambient X t ∧ 
   | let smallEquiv := (equivShrink.{0} (Circle × TopologyByExample.ThreeSphere)).symm
     let := smallEquiv.topologicalSpace
     refine ⟨Shrink.{0} (Circle × TopologyByExample.ThreeSphere), inferInstance, ?_⟩
-    exact ⟨⟨((TopologyByExample.Homeomorph.cwComplexSpace_iff smallEquiv.homeomorph).mpr fact123), ((TopologyByExample.Homeomorph.preconnectedSpace_iff smallEquiv.homeomorph).mpr fact125), ((TopologyByExample.Homeomorph.compactSpace_iff smallEquiv.homeomorph).mpr fact126)⟩, mk_realises 232532 (dec_false ((not_congr (TopologyByExample.Homeomorph.contractibleSpace_iff smallEquiv.homeomorph)).mpr fact88)) (dec_false ((not_congr (TopologyByExample.Homeomorph.simplyConnectedSpace_iff smallEquiv.homeomorph)).mpr fact89)) (dec_true ((TopologyByExample.Homeomorph.abelianFundamentalGroupSpace_iff smallEquiv.homeomorph).mpr fact93)) (dec_false ((not_congr (TopologyByExample.Homeomorph.finiteFundamentalGroupSpace_iff smallEquiv.homeomorph)).mpr fact94)) (dec_true ((TopologyByExample.Homeomorph.torsionFreeFundamentalGroupSpace_iff smallEquiv.homeomorph).mpr fact97)) (dec_false ((not_congr (TopologyByExample.Homeomorph.asphericalSpace_iff smallEquiv.homeomorph)).mpr fact99)) (dec_true ((TopologyByExample.Homeomorph.admitsHSpaceStructure_iff smallEquiv.homeomorph).mpr fact102)) (dec_false ((not_congr (TopologyByExample.Homeomorph.acyclicSpace_iff smallEquiv.homeomorph)).mpr fact103)) (dec_false ((not_congr (TopologyByExample.Homeomorph.rationallyAcyclicSpace_iff smallEquiv.homeomorph)).mpr fact87)) (dec_false ((not_congr (TopologyByExample.Homeomorph.trivialFirstHomologySpace_iff smallEquiv.homeomorph)).mpr fact104)) (dec_true ((TopologyByExample.Homeomorph.torsionFreeHomologySpace_iff smallEquiv.homeomorph).mpr fact105)) (dec_true ((TopologyByExample.Homeomorph.eulerCharacteristicZeroSpace_iff smallEquiv.homeomorph).mpr fact106)) (dec_false ((not_congr (TopologyByExample.Homeomorph.fixedPointProperty_iff smallEquiv.homeomorph)).mpr fact107)) (dec_false ((not_congr (TopologyByExample.Homeomorph.subsingleton_iff smallEquiv.homeomorph)).mpr fact109)) (dec_false ((not_congr (TopologyByExample.Homeomorph.dimAtMostOneSpace_iff smallEquiv.homeomorph)).mpr fact111)) (dec_true ((TopologyByExample.Homeomorph.homogeneousSpace_iff smallEquiv.homeomorph).mpr fact114)) (dec_true ((TopologyByExample.Homeomorph.admitsTopologicalGroupStructure_iff smallEquiv.homeomorph).mpr fact115)) (dec_true ((TopologyByExample.Homeomorph.finitelyManyOrbitsSpace_iff smallEquiv.homeomorph).mpr fact120)) (dec_false ((not_congr (TopologyByExample.Homeomorph.homeomorphismFixedPointProperty_iff smallEquiv.homeomorph)).mpr fact121))⟩
+    exact ⟨⟨((TopologyByExample.Homeomorph.cwComplexSpace_iff smallEquiv.homeomorph).mpr fact123), ((TopologyByExample.Homeomorph.preconnectedSpace_iff smallEquiv.homeomorph).mpr fact125), ((TopologyByExample.Homeomorph.compactSpace_iff smallEquiv.homeomorph).mpr fact126)⟩, mk_realises 232532 (dec_false ((not_congr (TopologyByExample.Homeomorph.contractibleSpace_iff smallEquiv.homeomorph)).mpr fact88)) (dec_false ((not_congr (TopologyByExample.Homeomorph.simplyConnectedSpace_iff smallEquiv.homeomorph)).mpr fact89)) (dec_true ((TopologyByExample.Homeomorph.abelianFundamentalGroupSpace_iff smallEquiv.homeomorph).mpr fact93)) (dec_false ((not_congr (TopologyByExample.Homeomorph.finiteFundamentalGroupSpace_iff smallEquiv.homeomorph)).mpr fact94)) (dec_true ((TopologyByExample.Homeomorph.torsionFreeFundamentalGroupSpace_iff smallEquiv.homeomorph).mpr fact98)) (dec_false ((not_congr (TopologyByExample.Homeomorph.asphericalSpace_iff smallEquiv.homeomorph)).mpr fact100)) (dec_true ((TopologyByExample.Homeomorph.admitsHSpaceStructure_iff smallEquiv.homeomorph).mpr fact102)) (dec_false ((not_congr (TopologyByExample.Homeomorph.acyclicSpace_iff smallEquiv.homeomorph)).mpr fact103)) (dec_false ((not_congr (TopologyByExample.Homeomorph.rationallyAcyclicSpace_iff smallEquiv.homeomorph)).mpr fact87)) (dec_false ((not_congr (TopologyByExample.Homeomorph.trivialFirstHomologySpace_iff smallEquiv.homeomorph)).mpr fact104)) (dec_true ((TopologyByExample.Homeomorph.torsionFreeHomologySpace_iff smallEquiv.homeomorph).mpr fact105)) (dec_true ((TopologyByExample.Homeomorph.eulerCharacteristicZeroSpace_iff smallEquiv.homeomorph).mpr fact106)) (dec_false ((not_congr (TopologyByExample.Homeomorph.fixedPointProperty_iff smallEquiv.homeomorph)).mpr fact107)) (dec_false ((not_congr (TopologyByExample.Homeomorph.subsingleton_iff smallEquiv.homeomorph)).mpr fact109)) (dec_false ((not_congr (TopologyByExample.Homeomorph.dimAtMostOneSpace_iff smallEquiv.homeomorph)).mpr fact111)) (dec_true ((TopologyByExample.Homeomorph.homogeneousSpace_iff smallEquiv.homeomorph).mpr fact114)) (dec_true ((TopologyByExample.Homeomorph.admitsTopologicalGroupStructure_iff smallEquiv.homeomorph).mpr fact115)) (dec_true ((TopologyByExample.Homeomorph.finitelyManyOrbitsSpace_iff smallEquiv.homeomorph).mpr fact120)) (dec_false ((not_congr (TopologyByExample.Homeomorph.homeomorphismFixedPointProperty_iff smallEquiv.homeomorph)).mpr fact121))⟩
 -- 0010111000110000010: closed-annulus
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
-theorem witness3 : (¬(ContractibleSpace (Circle × unitInterval))) ∧ (¬(SimplyConnectedSpace (Circle × unitInterval))) ∧ (TopologyByExample.AbelianFundamentalGroupSpace (Circle × unitInterval)) ∧ (¬(TopologyByExample.FiniteFundamentalGroupSpace (Circle × unitInterval))) ∧ (TopologyByExample.TorsionFreeFundamentalGroupSpace (Circle × unitInterval)) ∧ (TopologyByExample.AsphericalSpace (Circle × unitInterval)) ∧ (TopologyByExample.AdmitsHSpaceStructure (Circle × unitInterval)) ∧ (¬(TopologyByExample.AcyclicSpace (Circle × unitInterval))) ∧ (¬(TopologyByExample.RationallyAcyclicSpace (Circle × unitInterval))) ∧ (¬(TopologyByExample.TrivialFirstHomologySpace (Circle × unitInterval))) ∧ (TopologyByExample.TorsionFreeHomologySpace (Circle × unitInterval)) ∧ (TopologyByExample.EulerCharacteristicZeroSpace (Circle × unitInterval)) ∧ (¬(TopologyByExample.FixedPointProperty (Circle × unitInterval))) ∧ (¬(Subsingleton (Circle × unitInterval))) ∧ (¬(TopologyByExample.DimAtMostOneSpace (Circle × unitInterval))) ∧ (¬(TopologyByExample.HomogeneousSpace (Circle × unitInterval))) ∧ (¬(TopologyByExample.AdmitsTopologicalGroupStructure (Circle × unitInterval))) ∧ (TopologyByExample.FinitelyManyOrbitsSpace (Circle × unitInterval)) ∧ (¬(TopologyByExample.HomeomorphismFixedPointProperty (Circle × unitInterval))) := ⟨fact127, fact128, fact133, fact134, fact136, fact139, fact141, fact143, fact146, fact147, fact149, fact150, fact151, fact153, fact154, fact155, fact157, fact158, fact159⟩
+theorem witness3 : (¬(ContractibleSpace (Circle × unitInterval))) ∧ (¬(SimplyConnectedSpace (Circle × unitInterval))) ∧ (TopologyByExample.AbelianFundamentalGroupSpace (Circle × unitInterval)) ∧ (¬(TopologyByExample.FiniteFundamentalGroupSpace (Circle × unitInterval))) ∧ (TopologyByExample.TorsionFreeFundamentalGroupSpace (Circle × unitInterval)) ∧ (TopologyByExample.AsphericalSpace (Circle × unitInterval)) ∧ (TopologyByExample.AdmitsHSpaceStructure (Circle × unitInterval)) ∧ (¬(TopologyByExample.AcyclicSpace (Circle × unitInterval))) ∧ (¬(TopologyByExample.RationallyAcyclicSpace (Circle × unitInterval))) ∧ (¬(TopologyByExample.TrivialFirstHomologySpace (Circle × unitInterval))) ∧ (TopologyByExample.TorsionFreeHomologySpace (Circle × unitInterval)) ∧ (TopologyByExample.EulerCharacteristicZeroSpace (Circle × unitInterval)) ∧ (¬(TopologyByExample.FixedPointProperty (Circle × unitInterval))) ∧ (¬(Subsingleton (Circle × unitInterval))) ∧ (¬(TopologyByExample.DimAtMostOneSpace (Circle × unitInterval))) ∧ (¬(TopologyByExample.HomogeneousSpace (Circle × unitInterval))) ∧ (¬(TopologyByExample.AdmitsTopologicalGroupStructure (Circle × unitInterval))) ∧ (TopologyByExample.FinitelyManyOrbitsSpace (Circle × unitInterval)) ∧ (¬(TopologyByExample.HomeomorphismFixedPointProperty (Circle × unitInterval))) := ⟨fact127, fact128, fact132, fact133, fact135, fact139, fact141, fact143, fact146, fact147, fact149, fact150, fact151, fact153, fact154, fact155, fact157, fact158, fact159⟩
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
 theorem realises3 : studyRow (Circle × unitInterval) = (fun i ↦ (134260 : Nat).testBit i.val) :=
-  mk_realises 134260 (dec_false fact127) (dec_false fact128) (dec_true fact133) (dec_false fact134) (dec_true fact136) (dec_true fact139) (dec_true fact141) (dec_false fact143) (dec_false fact146) (dec_false fact147) (dec_true fact149) (dec_true fact150) (dec_false fact151) (dec_false fact153) (dec_false fact154) (dec_false fact155) (dec_false fact157) (dec_true fact158) (dec_false fact159)
+  mk_realises 134260 (dec_false fact127) (dec_false fact128) (dec_true fact132) (dec_false fact133) (dec_true fact135) (dec_true fact139) (dec_true fact141) (dec_false fact143) (dec_false fact146) (dec_false fact147) (dec_true fact149) (dec_true fact150) (dec_false fact151) (dec_false fact153) (dec_false fact154) (dec_false fact155) (dec_false fact157) (dec_true fact158) (dec_false fact159)
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
 theorem existsRow3 : ∃ X : Type, ∃ t : TopologicalSpace X, @ambient X t ∧ @studyRow X t = (fun i ↦ (134260 : Nat).testBit i.val) := by
@@ -6004,7 +6148,7 @@ theorem existsRow3 : ∃ X : Type, ∃ t : TopologicalSpace X, @ambient X t ∧ 
   | let smallEquiv := (equivShrink.{0} (Circle × unitInterval)).symm
     let := smallEquiv.topologicalSpace
     refine ⟨Shrink.{0} (Circle × unitInterval), inferInstance, ?_⟩
-    exact ⟨⟨((TopologyByExample.Homeomorph.cwComplexSpace_iff smallEquiv.homeomorph).mpr fact161), ((TopologyByExample.Homeomorph.preconnectedSpace_iff smallEquiv.homeomorph).mpr fact164), ((TopologyByExample.Homeomorph.compactSpace_iff smallEquiv.homeomorph).mpr fact166)⟩, mk_realises 134260 (dec_false ((not_congr (TopologyByExample.Homeomorph.contractibleSpace_iff smallEquiv.homeomorph)).mpr fact127)) (dec_false ((not_congr (TopologyByExample.Homeomorph.simplyConnectedSpace_iff smallEquiv.homeomorph)).mpr fact128)) (dec_true ((TopologyByExample.Homeomorph.abelianFundamentalGroupSpace_iff smallEquiv.homeomorph).mpr fact133)) (dec_false ((not_congr (TopologyByExample.Homeomorph.finiteFundamentalGroupSpace_iff smallEquiv.homeomorph)).mpr fact134)) (dec_true ((TopologyByExample.Homeomorph.torsionFreeFundamentalGroupSpace_iff smallEquiv.homeomorph).mpr fact136)) (dec_true ((TopologyByExample.Homeomorph.asphericalSpace_iff smallEquiv.homeomorph).mpr fact139)) (dec_true ((TopologyByExample.Homeomorph.admitsHSpaceStructure_iff smallEquiv.homeomorph).mpr fact141)) (dec_false ((not_congr (TopologyByExample.Homeomorph.acyclicSpace_iff smallEquiv.homeomorph)).mpr fact143)) (dec_false ((not_congr (TopologyByExample.Homeomorph.rationallyAcyclicSpace_iff smallEquiv.homeomorph)).mpr fact146)) (dec_false ((not_congr (TopologyByExample.Homeomorph.trivialFirstHomologySpace_iff smallEquiv.homeomorph)).mpr fact147)) (dec_true ((TopologyByExample.Homeomorph.torsionFreeHomologySpace_iff smallEquiv.homeomorph).mpr fact149)) (dec_true ((TopologyByExample.Homeomorph.eulerCharacteristicZeroSpace_iff smallEquiv.homeomorph).mpr fact150)) (dec_false ((not_congr (TopologyByExample.Homeomorph.fixedPointProperty_iff smallEquiv.homeomorph)).mpr fact151)) (dec_false ((not_congr (TopologyByExample.Homeomorph.subsingleton_iff smallEquiv.homeomorph)).mpr fact153)) (dec_false ((not_congr (TopologyByExample.Homeomorph.dimAtMostOneSpace_iff smallEquiv.homeomorph)).mpr fact154)) (dec_false ((not_congr (TopologyByExample.Homeomorph.homogeneousSpace_iff smallEquiv.homeomorph)).mpr fact155)) (dec_false ((not_congr (TopologyByExample.Homeomorph.admitsTopologicalGroupStructure_iff smallEquiv.homeomorph)).mpr fact157)) (dec_true ((TopologyByExample.Homeomorph.finitelyManyOrbitsSpace_iff smallEquiv.homeomorph).mpr fact158)) (dec_false ((not_congr (TopologyByExample.Homeomorph.homeomorphismFixedPointProperty_iff smallEquiv.homeomorph)).mpr fact159))⟩
+    exact ⟨⟨((TopologyByExample.Homeomorph.cwComplexSpace_iff smallEquiv.homeomorph).mpr fact161), ((TopologyByExample.Homeomorph.preconnectedSpace_iff smallEquiv.homeomorph).mpr fact164), ((TopologyByExample.Homeomorph.compactSpace_iff smallEquiv.homeomorph).mpr fact166)⟩, mk_realises 134260 (dec_false ((not_congr (TopologyByExample.Homeomorph.contractibleSpace_iff smallEquiv.homeomorph)).mpr fact127)) (dec_false ((not_congr (TopologyByExample.Homeomorph.simplyConnectedSpace_iff smallEquiv.homeomorph)).mpr fact128)) (dec_true ((TopologyByExample.Homeomorph.abelianFundamentalGroupSpace_iff smallEquiv.homeomorph).mpr fact132)) (dec_false ((not_congr (TopologyByExample.Homeomorph.finiteFundamentalGroupSpace_iff smallEquiv.homeomorph)).mpr fact133)) (dec_true ((TopologyByExample.Homeomorph.torsionFreeFundamentalGroupSpace_iff smallEquiv.homeomorph).mpr fact135)) (dec_true ((TopologyByExample.Homeomorph.asphericalSpace_iff smallEquiv.homeomorph).mpr fact139)) (dec_true ((TopologyByExample.Homeomorph.admitsHSpaceStructure_iff smallEquiv.homeomorph).mpr fact141)) (dec_false ((not_congr (TopologyByExample.Homeomorph.acyclicSpace_iff smallEquiv.homeomorph)).mpr fact143)) (dec_false ((not_congr (TopologyByExample.Homeomorph.rationallyAcyclicSpace_iff smallEquiv.homeomorph)).mpr fact146)) (dec_false ((not_congr (TopologyByExample.Homeomorph.trivialFirstHomologySpace_iff smallEquiv.homeomorph)).mpr fact147)) (dec_true ((TopologyByExample.Homeomorph.torsionFreeHomologySpace_iff smallEquiv.homeomorph).mpr fact149)) (dec_true ((TopologyByExample.Homeomorph.eulerCharacteristicZeroSpace_iff smallEquiv.homeomorph).mpr fact150)) (dec_false ((not_congr (TopologyByExample.Homeomorph.fixedPointProperty_iff smallEquiv.homeomorph)).mpr fact151)) (dec_false ((not_congr (TopologyByExample.Homeomorph.subsingleton_iff smallEquiv.homeomorph)).mpr fact153)) (dec_false ((not_congr (TopologyByExample.Homeomorph.dimAtMostOneSpace_iff smallEquiv.homeomorph)).mpr fact154)) (dec_false ((not_congr (TopologyByExample.Homeomorph.homogeneousSpace_iff smallEquiv.homeomorph)).mpr fact155)) (dec_false ((not_congr (TopologyByExample.Homeomorph.admitsTopologicalGroupStructure_iff smallEquiv.homeomorph)).mpr fact157)) (dec_true ((TopologyByExample.Homeomorph.finitelyManyOrbitsSpace_iff smallEquiv.homeomorph).mpr fact158)) (dec_false ((not_congr (TopologyByExample.Homeomorph.homeomorphismFixedPointProperty_iff smallEquiv.homeomorph)).mpr fact159))⟩
 -- 0010111000110000011: torus-stick
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
@@ -6025,11 +6169,11 @@ theorem existsRow4 : ∃ X : Type, ∃ t : TopologicalSpace X, @ambient X t ∧ 
 -- 0010111000110001110: torus
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
-theorem witness5 : (¬(ContractibleSpace (Circle × Circle))) ∧ (¬(SimplyConnectedSpace (Circle × Circle))) ∧ (TopologyByExample.AbelianFundamentalGroupSpace (Circle × Circle)) ∧ (¬(TopologyByExample.FiniteFundamentalGroupSpace (Circle × Circle))) ∧ (TopologyByExample.TorsionFreeFundamentalGroupSpace (Circle × Circle)) ∧ (TopologyByExample.AsphericalSpace (Circle × Circle)) ∧ (TopologyByExample.AdmitsHSpaceStructure (Circle × Circle)) ∧ (¬(TopologyByExample.AcyclicSpace (Circle × Circle))) ∧ (¬(TopologyByExample.RationallyAcyclicSpace (Circle × Circle))) ∧ (¬(TopologyByExample.TrivialFirstHomologySpace (Circle × Circle))) ∧ (TopologyByExample.TorsionFreeHomologySpace (Circle × Circle)) ∧ (TopologyByExample.EulerCharacteristicZeroSpace (Circle × Circle)) ∧ (¬(TopologyByExample.FixedPointProperty (Circle × Circle))) ∧ (¬(Subsingleton (Circle × Circle))) ∧ (¬(TopologyByExample.DimAtMostOneSpace (Circle × Circle))) ∧ (TopologyByExample.HomogeneousSpace (Circle × Circle)) ∧ (TopologyByExample.AdmitsTopologicalGroupStructure (Circle × Circle)) ∧ (TopologyByExample.FinitelyManyOrbitsSpace (Circle × Circle)) ∧ (¬(TopologyByExample.HomeomorphismFixedPointProperty (Circle × Circle))) := ⟨fact189, fact190, fact191, fact192, fact193, fact194, fact196, fact198, fact199, fact197, fact200, fact201, fact202, fact204, fact205, fact206, fact195, fact207, fact208⟩
+theorem witness5 : (¬(ContractibleSpace (Circle × Circle))) ∧ (¬(SimplyConnectedSpace (Circle × Circle))) ∧ (TopologyByExample.AbelianFundamentalGroupSpace (Circle × Circle)) ∧ (¬(TopologyByExample.FiniteFundamentalGroupSpace (Circle × Circle))) ∧ (TopologyByExample.TorsionFreeFundamentalGroupSpace (Circle × Circle)) ∧ (TopologyByExample.AsphericalSpace (Circle × Circle)) ∧ (TopologyByExample.AdmitsHSpaceStructure (Circle × Circle)) ∧ (¬(TopologyByExample.AcyclicSpace (Circle × Circle))) ∧ (¬(TopologyByExample.RationallyAcyclicSpace (Circle × Circle))) ∧ (¬(TopologyByExample.TrivialFirstHomologySpace (Circle × Circle))) ∧ (TopologyByExample.TorsionFreeHomologySpace (Circle × Circle)) ∧ (TopologyByExample.EulerCharacteristicZeroSpace (Circle × Circle)) ∧ (¬(TopologyByExample.FixedPointProperty (Circle × Circle))) ∧ (¬(Subsingleton (Circle × Circle))) ∧ (¬(TopologyByExample.DimAtMostOneSpace (Circle × Circle))) ∧ (TopologyByExample.HomogeneousSpace (Circle × Circle)) ∧ (TopologyByExample.AdmitsTopologicalGroupStructure (Circle × Circle)) ∧ (TopologyByExample.FinitelyManyOrbitsSpace (Circle × Circle)) ∧ (¬(TopologyByExample.HomeomorphismFixedPointProperty (Circle × Circle))) := ⟨fact189, fact190, fact192, fact193, fact194, fact195, fact196, fact198, fact199, fact197, fact200, fact201, fact202, fact204, fact205, fact206, fact191, fact207, fact208⟩
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
 theorem realises5 : studyRow (Circle × Circle) = (fun i ↦ (232564 : Nat).testBit i.val) :=
-  mk_realises 232564 (dec_false fact189) (dec_false fact190) (dec_true fact191) (dec_false fact192) (dec_true fact193) (dec_true fact194) (dec_true fact196) (dec_false fact198) (dec_false fact199) (dec_false fact197) (dec_true fact200) (dec_true fact201) (dec_false fact202) (dec_false fact204) (dec_false fact205) (dec_true fact206) (dec_true fact195) (dec_true fact207) (dec_false fact208)
+  mk_realises 232564 (dec_false fact189) (dec_false fact190) (dec_true fact192) (dec_false fact193) (dec_true fact194) (dec_true fact195) (dec_true fact196) (dec_false fact198) (dec_false fact199) (dec_false fact197) (dec_true fact200) (dec_true fact201) (dec_false fact202) (dec_false fact204) (dec_false fact205) (dec_true fact206) (dec_true fact191) (dec_true fact207) (dec_false fact208)
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
 theorem existsRow5 : ∃ X : Type, ∃ t : TopologicalSpace X, @ambient X t ∧ @studyRow X t = (fun i ↦ (232564 : Nat).testBit i.val) := by
@@ -6038,7 +6182,7 @@ theorem existsRow5 : ∃ X : Type, ∃ t : TopologicalSpace X, @ambient X t ∧ 
   | let smallEquiv := (equivShrink.{0} (Circle × Circle)).symm
     let := smallEquiv.topologicalSpace
     refine ⟨Shrink.{0} (Circle × Circle), inferInstance, ?_⟩
-    exact ⟨⟨((TopologyByExample.Homeomorph.cwComplexSpace_iff smallEquiv.homeomorph).mpr fact209), ((TopologyByExample.Homeomorph.preconnectedSpace_iff smallEquiv.homeomorph).mpr fact210), ((TopologyByExample.Homeomorph.compactSpace_iff smallEquiv.homeomorph).mpr fact211)⟩, mk_realises 232564 (dec_false ((not_congr (TopologyByExample.Homeomorph.contractibleSpace_iff smallEquiv.homeomorph)).mpr fact189)) (dec_false ((not_congr (TopologyByExample.Homeomorph.simplyConnectedSpace_iff smallEquiv.homeomorph)).mpr fact190)) (dec_true ((TopologyByExample.Homeomorph.abelianFundamentalGroupSpace_iff smallEquiv.homeomorph).mpr fact191)) (dec_false ((not_congr (TopologyByExample.Homeomorph.finiteFundamentalGroupSpace_iff smallEquiv.homeomorph)).mpr fact192)) (dec_true ((TopologyByExample.Homeomorph.torsionFreeFundamentalGroupSpace_iff smallEquiv.homeomorph).mpr fact193)) (dec_true ((TopologyByExample.Homeomorph.asphericalSpace_iff smallEquiv.homeomorph).mpr fact194)) (dec_true ((TopologyByExample.Homeomorph.admitsHSpaceStructure_iff smallEquiv.homeomorph).mpr fact196)) (dec_false ((not_congr (TopologyByExample.Homeomorph.acyclicSpace_iff smallEquiv.homeomorph)).mpr fact198)) (dec_false ((not_congr (TopologyByExample.Homeomorph.rationallyAcyclicSpace_iff smallEquiv.homeomorph)).mpr fact199)) (dec_false ((not_congr (TopologyByExample.Homeomorph.trivialFirstHomologySpace_iff smallEquiv.homeomorph)).mpr fact197)) (dec_true ((TopologyByExample.Homeomorph.torsionFreeHomologySpace_iff smallEquiv.homeomorph).mpr fact200)) (dec_true ((TopologyByExample.Homeomorph.eulerCharacteristicZeroSpace_iff smallEquiv.homeomorph).mpr fact201)) (dec_false ((not_congr (TopologyByExample.Homeomorph.fixedPointProperty_iff smallEquiv.homeomorph)).mpr fact202)) (dec_false ((not_congr (TopologyByExample.Homeomorph.subsingleton_iff smallEquiv.homeomorph)).mpr fact204)) (dec_false ((not_congr (TopologyByExample.Homeomorph.dimAtMostOneSpace_iff smallEquiv.homeomorph)).mpr fact205)) (dec_true ((TopologyByExample.Homeomorph.homogeneousSpace_iff smallEquiv.homeomorph).mpr fact206)) (dec_true ((TopologyByExample.Homeomorph.admitsTopologicalGroupStructure_iff smallEquiv.homeomorph).mpr fact195)) (dec_true ((TopologyByExample.Homeomorph.finitelyManyOrbitsSpace_iff smallEquiv.homeomorph).mpr fact207)) (dec_false ((not_congr (TopologyByExample.Homeomorph.homeomorphismFixedPointProperty_iff smallEquiv.homeomorph)).mpr fact208))⟩
+    exact ⟨⟨((TopologyByExample.Homeomorph.cwComplexSpace_iff smallEquiv.homeomorph).mpr fact209), ((TopologyByExample.Homeomorph.preconnectedSpace_iff smallEquiv.homeomorph).mpr fact210), ((TopologyByExample.Homeomorph.compactSpace_iff smallEquiv.homeomorph).mpr fact211)⟩, mk_realises 232564 (dec_false ((not_congr (TopologyByExample.Homeomorph.contractibleSpace_iff smallEquiv.homeomorph)).mpr fact189)) (dec_false ((not_congr (TopologyByExample.Homeomorph.simplyConnectedSpace_iff smallEquiv.homeomorph)).mpr fact190)) (dec_true ((TopologyByExample.Homeomorph.abelianFundamentalGroupSpace_iff smallEquiv.homeomorph).mpr fact192)) (dec_false ((not_congr (TopologyByExample.Homeomorph.finiteFundamentalGroupSpace_iff smallEquiv.homeomorph)).mpr fact193)) (dec_true ((TopologyByExample.Homeomorph.torsionFreeFundamentalGroupSpace_iff smallEquiv.homeomorph).mpr fact194)) (dec_true ((TopologyByExample.Homeomorph.asphericalSpace_iff smallEquiv.homeomorph).mpr fact195)) (dec_true ((TopologyByExample.Homeomorph.admitsHSpaceStructure_iff smallEquiv.homeomorph).mpr fact196)) (dec_false ((not_congr (TopologyByExample.Homeomorph.acyclicSpace_iff smallEquiv.homeomorph)).mpr fact198)) (dec_false ((not_congr (TopologyByExample.Homeomorph.rationallyAcyclicSpace_iff smallEquiv.homeomorph)).mpr fact199)) (dec_false ((not_congr (TopologyByExample.Homeomorph.trivialFirstHomologySpace_iff smallEquiv.homeomorph)).mpr fact197)) (dec_true ((TopologyByExample.Homeomorph.torsionFreeHomologySpace_iff smallEquiv.homeomorph).mpr fact200)) (dec_true ((TopologyByExample.Homeomorph.eulerCharacteristicZeroSpace_iff smallEquiv.homeomorph).mpr fact201)) (dec_false ((not_congr (TopologyByExample.Homeomorph.fixedPointProperty_iff smallEquiv.homeomorph)).mpr fact202)) (dec_false ((not_congr (TopologyByExample.Homeomorph.subsingleton_iff smallEquiv.homeomorph)).mpr fact204)) (dec_false ((not_congr (TopologyByExample.Homeomorph.dimAtMostOneSpace_iff smallEquiv.homeomorph)).mpr fact205)) (dec_true ((TopologyByExample.Homeomorph.homogeneousSpace_iff smallEquiv.homeomorph).mpr fact206)) (dec_true ((TopologyByExample.Homeomorph.admitsTopologicalGroupStructure_iff smallEquiv.homeomorph).mpr fact191)) (dec_true ((TopologyByExample.Homeomorph.finitelyManyOrbitsSpace_iff smallEquiv.homeomorph).mpr fact207)) (dec_false ((not_congr (TopologyByExample.Homeomorph.homeomorphismFixedPointProperty_iff smallEquiv.homeomorph)).mpr fact208))⟩
 -- 0010111000110010011: tadpole
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
@@ -6059,20 +6203,20 @@ theorem existsRow6 : ∃ X : Type, ∃ t : TopologicalSpace X, @ambient X t ∧ 
 -- 0010111000110011110: circle
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
-theorem witness7 : (¬(ContractibleSpace Circle)) ∧ (¬(SimplyConnectedSpace Circle)) ∧ (TopologyByExample.AbelianFundamentalGroupSpace Circle) ∧ (¬(TopologyByExample.FiniteFundamentalGroupSpace Circle)) ∧ (TopologyByExample.TorsionFreeFundamentalGroupSpace Circle) ∧ (TopologyByExample.AsphericalSpace Circle) ∧ (TopologyByExample.AdmitsHSpaceStructure Circle) ∧ (¬(TopologyByExample.AcyclicSpace Circle)) ∧ (¬(TopologyByExample.RationallyAcyclicSpace Circle)) ∧ (¬(TopologyByExample.TrivialFirstHomologySpace Circle)) ∧ (TopologyByExample.TorsionFreeHomologySpace Circle) ∧ (TopologyByExample.EulerCharacteristicZeroSpace Circle) ∧ (¬(TopologyByExample.FixedPointProperty Circle)) ∧ (¬(Subsingleton Circle)) ∧ (TopologyByExample.DimAtMostOneSpace Circle) ∧ (TopologyByExample.HomogeneousSpace Circle) ∧ (TopologyByExample.AdmitsTopologicalGroupStructure Circle) ∧ (TopologyByExample.FinitelyManyOrbitsSpace Circle) ∧ (¬(TopologyByExample.HomeomorphismFixedPointProperty Circle)) := ⟨fact53, fact27, fact33, fact26, fact95, fact137, fact32, fact142, fact145, fact48, fact148, fact144, fact55, fact54, fact71, fact64, fact31, fact72, fact78⟩
+theorem witness7 : (¬(ContractibleSpace Circle)) ∧ (¬(SimplyConnectedSpace Circle)) ∧ (TopologyByExample.AbelianFundamentalGroupSpace Circle) ∧ (¬(TopologyByExample.FiniteFundamentalGroupSpace Circle)) ∧ (TopologyByExample.TorsionFreeFundamentalGroupSpace Circle) ∧ (TopologyByExample.AsphericalSpace Circle) ∧ (TopologyByExample.AdmitsHSpaceStructure Circle) ∧ (¬(TopologyByExample.AcyclicSpace Circle)) ∧ (¬(TopologyByExample.RationallyAcyclicSpace Circle)) ∧ (¬(TopologyByExample.TrivialFirstHomologySpace Circle)) ∧ (TopologyByExample.TorsionFreeHomologySpace Circle) ∧ (TopologyByExample.EulerCharacteristicZeroSpace Circle) ∧ (¬(TopologyByExample.FixedPointProperty Circle)) ∧ (¬(Subsingleton Circle)) ∧ (TopologyByExample.DimAtMostOneSpace Circle) ∧ (TopologyByExample.HomogeneousSpace Circle) ∧ (TopologyByExample.AdmitsTopologicalGroupStructure Circle) ∧ (TopologyByExample.FinitelyManyOrbitsSpace Circle) ∧ (¬(TopologyByExample.HomeomorphismFixedPointProperty Circle)) := ⟨fact50, fact27, fact30, fact26, fact95, fact136, fact41, fact142, fact145, fact45, fact148, fact144, fact52, fact51, fact68, fact61, fact29, fact69, fact75⟩
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
 theorem realises7 : studyRow (Circle) = (fun i ↦ (248948 : Nat).testBit i.val) :=
-  mk_realises 248948 (dec_false fact53) (dec_false fact27) (dec_true fact33) (dec_false fact26) (dec_true fact95) (dec_true fact137) (dec_true fact32) (dec_false fact142) (dec_false fact145) (dec_false fact48) (dec_true fact148) (dec_true fact144) (dec_false fact55) (dec_false fact54) (dec_true fact71) (dec_true fact64) (dec_true fact31) (dec_true fact72) (dec_false fact78)
+  mk_realises 248948 (dec_false fact50) (dec_false fact27) (dec_true fact30) (dec_false fact26) (dec_true fact95) (dec_true fact136) (dec_true fact41) (dec_false fact142) (dec_false fact145) (dec_false fact45) (dec_true fact148) (dec_true fact144) (dec_false fact52) (dec_false fact51) (dec_true fact68) (dec_true fact61) (dec_true fact29) (dec_true fact69) (dec_false fact75)
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
 theorem existsRow7 : ∃ X : Type, ∃ t : TopologicalSpace X, @ambient X t ∧ @studyRow X t = (fun i ↦ (248948 : Nat).testBit i.val) := by
   first
-  | exact ⟨(Circle), inferInstance, ⟨fact69, fact83, fact70⟩, realises7⟩
+  | exact ⟨(Circle), inferInstance, ⟨fact66, fact82, fact67⟩, realises7⟩
   | let smallEquiv := (equivShrink.{0} (Circle)).symm
     let := smallEquiv.topologicalSpace
     refine ⟨Shrink.{0} (Circle), inferInstance, ?_⟩
-    exact ⟨⟨((TopologyByExample.Homeomorph.cwComplexSpace_iff smallEquiv.homeomorph).mpr fact69), ((TopologyByExample.Homeomorph.preconnectedSpace_iff smallEquiv.homeomorph).mpr fact83), ((TopologyByExample.Homeomorph.compactSpace_iff smallEquiv.homeomorph).mpr fact70)⟩, mk_realises 248948 (dec_false ((not_congr (TopologyByExample.Homeomorph.contractibleSpace_iff smallEquiv.homeomorph)).mpr fact53)) (dec_false ((not_congr (TopologyByExample.Homeomorph.simplyConnectedSpace_iff smallEquiv.homeomorph)).mpr fact27)) (dec_true ((TopologyByExample.Homeomorph.abelianFundamentalGroupSpace_iff smallEquiv.homeomorph).mpr fact33)) (dec_false ((not_congr (TopologyByExample.Homeomorph.finiteFundamentalGroupSpace_iff smallEquiv.homeomorph)).mpr fact26)) (dec_true ((TopologyByExample.Homeomorph.torsionFreeFundamentalGroupSpace_iff smallEquiv.homeomorph).mpr fact95)) (dec_true ((TopologyByExample.Homeomorph.asphericalSpace_iff smallEquiv.homeomorph).mpr fact137)) (dec_true ((TopologyByExample.Homeomorph.admitsHSpaceStructure_iff smallEquiv.homeomorph).mpr fact32)) (dec_false ((not_congr (TopologyByExample.Homeomorph.acyclicSpace_iff smallEquiv.homeomorph)).mpr fact142)) (dec_false ((not_congr (TopologyByExample.Homeomorph.rationallyAcyclicSpace_iff smallEquiv.homeomorph)).mpr fact145)) (dec_false ((not_congr (TopologyByExample.Homeomorph.trivialFirstHomologySpace_iff smallEquiv.homeomorph)).mpr fact48)) (dec_true ((TopologyByExample.Homeomorph.torsionFreeHomologySpace_iff smallEquiv.homeomorph).mpr fact148)) (dec_true ((TopologyByExample.Homeomorph.eulerCharacteristicZeroSpace_iff smallEquiv.homeomorph).mpr fact144)) (dec_false ((not_congr (TopologyByExample.Homeomorph.fixedPointProperty_iff smallEquiv.homeomorph)).mpr fact55)) (dec_false ((not_congr (TopologyByExample.Homeomorph.subsingleton_iff smallEquiv.homeomorph)).mpr fact54)) (dec_true ((TopologyByExample.Homeomorph.dimAtMostOneSpace_iff smallEquiv.homeomorph).mpr fact71)) (dec_true ((TopologyByExample.Homeomorph.homogeneousSpace_iff smallEquiv.homeomorph).mpr fact64)) (dec_true ((TopologyByExample.Homeomorph.admitsTopologicalGroupStructure_iff smallEquiv.homeomorph).mpr fact31)) (dec_true ((TopologyByExample.Homeomorph.finitelyManyOrbitsSpace_iff smallEquiv.homeomorph).mpr fact72)) (dec_false ((not_congr (TopologyByExample.Homeomorph.homeomorphismFixedPointProperty_iff smallEquiv.homeomorph)).mpr fact78))⟩
+    exact ⟨⟨((TopologyByExample.Homeomorph.cwComplexSpace_iff smallEquiv.homeomorph).mpr fact66), ((TopologyByExample.Homeomorph.preconnectedSpace_iff smallEquiv.homeomorph).mpr fact82), ((TopologyByExample.Homeomorph.compactSpace_iff smallEquiv.homeomorph).mpr fact67)⟩, mk_realises 248948 (dec_false ((not_congr (TopologyByExample.Homeomorph.contractibleSpace_iff smallEquiv.homeomorph)).mpr fact50)) (dec_false ((not_congr (TopologyByExample.Homeomorph.simplyConnectedSpace_iff smallEquiv.homeomorph)).mpr fact27)) (dec_true ((TopologyByExample.Homeomorph.abelianFundamentalGroupSpace_iff smallEquiv.homeomorph).mpr fact30)) (dec_false ((not_congr (TopologyByExample.Homeomorph.finiteFundamentalGroupSpace_iff smallEquiv.homeomorph)).mpr fact26)) (dec_true ((TopologyByExample.Homeomorph.torsionFreeFundamentalGroupSpace_iff smallEquiv.homeomorph).mpr fact95)) (dec_true ((TopologyByExample.Homeomorph.asphericalSpace_iff smallEquiv.homeomorph).mpr fact136)) (dec_true ((TopologyByExample.Homeomorph.admitsHSpaceStructure_iff smallEquiv.homeomorph).mpr fact41)) (dec_false ((not_congr (TopologyByExample.Homeomorph.acyclicSpace_iff smallEquiv.homeomorph)).mpr fact142)) (dec_false ((not_congr (TopologyByExample.Homeomorph.rationallyAcyclicSpace_iff smallEquiv.homeomorph)).mpr fact145)) (dec_false ((not_congr (TopologyByExample.Homeomorph.trivialFirstHomologySpace_iff smallEquiv.homeomorph)).mpr fact45)) (dec_true ((TopologyByExample.Homeomorph.torsionFreeHomologySpace_iff smallEquiv.homeomorph).mpr fact148)) (dec_true ((TopologyByExample.Homeomorph.eulerCharacteristicZeroSpace_iff smallEquiv.homeomorph).mpr fact144)) (dec_false ((not_congr (TopologyByExample.Homeomorph.fixedPointProperty_iff smallEquiv.homeomorph)).mpr fact52)) (dec_false ((not_congr (TopologyByExample.Homeomorph.subsingleton_iff smallEquiv.homeomorph)).mpr fact51)) (dec_true ((TopologyByExample.Homeomorph.dimAtMostOneSpace_iff smallEquiv.homeomorph).mpr fact68)) (dec_true ((TopologyByExample.Homeomorph.homogeneousSpace_iff smallEquiv.homeomorph).mpr fact61)) (dec_true ((TopologyByExample.Homeomorph.admitsTopologicalGroupStructure_iff smallEquiv.homeomorph).mpr fact29)) (dec_true ((TopologyByExample.Homeomorph.finitelyManyOrbitsSpace_iff smallEquiv.homeomorph).mpr fact69)) (dec_false ((not_congr (TopologyByExample.Homeomorph.homeomorphismFixedPointProperty_iff smallEquiv.homeomorph)).mpr fact75))⟩
 -- 0011001000010000011: rp3-stick
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
@@ -6093,20 +6237,20 @@ theorem existsRow8 : ∃ X : Type, ∃ t : TopologicalSpace X, @ambient X t ∧ 
 -- 0011001000010001110: real-projective-three-space
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
-theorem witness9 : (¬(ContractibleSpace TopologyByExample.RealProjectiveThreeSpace)) ∧ (¬(SimplyConnectedSpace TopologyByExample.RealProjectiveThreeSpace)) ∧ (TopologyByExample.AbelianFundamentalGroupSpace TopologyByExample.RealProjectiveThreeSpace) ∧ (TopologyByExample.FiniteFundamentalGroupSpace TopologyByExample.RealProjectiveThreeSpace) ∧ (¬(TopologyByExample.TorsionFreeFundamentalGroupSpace TopologyByExample.RealProjectiveThreeSpace)) ∧ (¬(TopologyByExample.AsphericalSpace TopologyByExample.RealProjectiveThreeSpace)) ∧ (TopologyByExample.AdmitsHSpaceStructure TopologyByExample.RealProjectiveThreeSpace) ∧ (¬(TopologyByExample.AcyclicSpace TopologyByExample.RealProjectiveThreeSpace)) ∧ (¬(TopologyByExample.RationallyAcyclicSpace TopologyByExample.RealProjectiveThreeSpace)) ∧ (¬(TopologyByExample.TrivialFirstHomologySpace TopologyByExample.RealProjectiveThreeSpace)) ∧ (¬(TopologyByExample.TorsionFreeHomologySpace TopologyByExample.RealProjectiveThreeSpace)) ∧ (TopologyByExample.EulerCharacteristicZeroSpace TopologyByExample.RealProjectiveThreeSpace) ∧ (¬(TopologyByExample.FixedPointProperty TopologyByExample.RealProjectiveThreeSpace)) ∧ (¬(Subsingleton TopologyByExample.RealProjectiveThreeSpace)) ∧ (¬(TopologyByExample.DimAtMostOneSpace TopologyByExample.RealProjectiveThreeSpace)) ∧ (TopologyByExample.HomogeneousSpace TopologyByExample.RealProjectiveThreeSpace) ∧ (TopologyByExample.AdmitsTopologicalGroupStructure TopologyByExample.RealProjectiveThreeSpace) ∧ (TopologyByExample.FinitelyManyOrbitsSpace TopologyByExample.RealProjectiveThreeSpace) ∧ (¬(TopologyByExample.HomeomorphismFixedPointProperty TopologyByExample.RealProjectiveThreeSpace)) := ⟨fact259, fact260, fact37, fact261, fact42, fact44, fact36, fact262, fact264, fact265, fact50, fact263, fact267, fact268, fact61, fact66, fact35, fact76, fact266⟩
+theorem witness9 : (¬(ContractibleSpace TopologyByExample.RealProjectiveThreeSpace)) ∧ (¬(SimplyConnectedSpace TopologyByExample.RealProjectiveThreeSpace)) ∧ (TopologyByExample.AbelianFundamentalGroupSpace TopologyByExample.RealProjectiveThreeSpace) ∧ (TopologyByExample.FiniteFundamentalGroupSpace TopologyByExample.RealProjectiveThreeSpace) ∧ (¬(TopologyByExample.TorsionFreeFundamentalGroupSpace TopologyByExample.RealProjectiveThreeSpace)) ∧ (¬(TopologyByExample.AsphericalSpace TopologyByExample.RealProjectiveThreeSpace)) ∧ (TopologyByExample.AdmitsHSpaceStructure TopologyByExample.RealProjectiveThreeSpace) ∧ (¬(TopologyByExample.AcyclicSpace TopologyByExample.RealProjectiveThreeSpace)) ∧ (¬(TopologyByExample.RationallyAcyclicSpace TopologyByExample.RealProjectiveThreeSpace)) ∧ (¬(TopologyByExample.TrivialFirstHomologySpace TopologyByExample.RealProjectiveThreeSpace)) ∧ (¬(TopologyByExample.TorsionFreeHomologySpace TopologyByExample.RealProjectiveThreeSpace)) ∧ (TopologyByExample.EulerCharacteristicZeroSpace TopologyByExample.RealProjectiveThreeSpace) ∧ (¬(TopologyByExample.FixedPointProperty TopologyByExample.RealProjectiveThreeSpace)) ∧ (¬(Subsingleton TopologyByExample.RealProjectiveThreeSpace)) ∧ (¬(TopologyByExample.DimAtMostOneSpace TopologyByExample.RealProjectiveThreeSpace)) ∧ (TopologyByExample.HomogeneousSpace TopologyByExample.RealProjectiveThreeSpace) ∧ (TopologyByExample.AdmitsTopologicalGroupStructure TopologyByExample.RealProjectiveThreeSpace) ∧ (TopologyByExample.FinitelyManyOrbitsSpace TopologyByExample.RealProjectiveThreeSpace) ∧ (¬(TopologyByExample.HomeomorphismFixedPointProperty TopologyByExample.RealProjectiveThreeSpace)) := ⟨fact259, fact260, fact32, fact261, fact37, fact39, fact42, fact262, fact264, fact265, fact47, fact263, fact267, fact268, fact58, fact63, fact31, fact73, fact266⟩
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
 theorem realises9 : studyRow (TopologyByExample.RealProjectiveThreeSpace) = (fun i ↦ (231500 : Nat).testBit i.val) :=
-  mk_realises 231500 (dec_false fact259) (dec_false fact260) (dec_true fact37) (dec_true fact261) (dec_false fact42) (dec_false fact44) (dec_true fact36) (dec_false fact262) (dec_false fact264) (dec_false fact265) (dec_false fact50) (dec_true fact263) (dec_false fact267) (dec_false fact268) (dec_false fact61) (dec_true fact66) (dec_true fact35) (dec_true fact76) (dec_false fact266)
+  mk_realises 231500 (dec_false fact259) (dec_false fact260) (dec_true fact32) (dec_true fact261) (dec_false fact37) (dec_false fact39) (dec_true fact42) (dec_false fact262) (dec_false fact264) (dec_false fact265) (dec_false fact47) (dec_true fact263) (dec_false fact267) (dec_false fact268) (dec_false fact58) (dec_true fact63) (dec_true fact31) (dec_true fact73) (dec_false fact266)
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
 theorem existsRow9 : ∃ X : Type, ∃ t : TopologicalSpace X, @ambient X t ∧ @studyRow X t = (fun i ↦ (231500 : Nat).testBit i.val) := by
   first
-  | exact ⟨(TopologyByExample.RealProjectiveThreeSpace), inferInstance, ⟨fact80, fact84, fact75⟩, realises9⟩
+  | exact ⟨(TopologyByExample.RealProjectiveThreeSpace), inferInstance, ⟨fact77, fact84, fact72⟩, realises9⟩
   | let smallEquiv := (equivShrink.{0} (TopologyByExample.RealProjectiveThreeSpace)).symm
     let := smallEquiv.topologicalSpace
     refine ⟨Shrink.{0} (TopologyByExample.RealProjectiveThreeSpace), inferInstance, ?_⟩
-    exact ⟨⟨((TopologyByExample.Homeomorph.cwComplexSpace_iff smallEquiv.homeomorph).mpr fact80), ((TopologyByExample.Homeomorph.preconnectedSpace_iff smallEquiv.homeomorph).mpr fact84), ((TopologyByExample.Homeomorph.compactSpace_iff smallEquiv.homeomorph).mpr fact75)⟩, mk_realises 231500 (dec_false ((not_congr (TopologyByExample.Homeomorph.contractibleSpace_iff smallEquiv.homeomorph)).mpr fact259)) (dec_false ((not_congr (TopologyByExample.Homeomorph.simplyConnectedSpace_iff smallEquiv.homeomorph)).mpr fact260)) (dec_true ((TopologyByExample.Homeomorph.abelianFundamentalGroupSpace_iff smallEquiv.homeomorph).mpr fact37)) (dec_true ((TopologyByExample.Homeomorph.finiteFundamentalGroupSpace_iff smallEquiv.homeomorph).mpr fact261)) (dec_false ((not_congr (TopologyByExample.Homeomorph.torsionFreeFundamentalGroupSpace_iff smallEquiv.homeomorph)).mpr fact42)) (dec_false ((not_congr (TopologyByExample.Homeomorph.asphericalSpace_iff smallEquiv.homeomorph)).mpr fact44)) (dec_true ((TopologyByExample.Homeomorph.admitsHSpaceStructure_iff smallEquiv.homeomorph).mpr fact36)) (dec_false ((not_congr (TopologyByExample.Homeomorph.acyclicSpace_iff smallEquiv.homeomorph)).mpr fact262)) (dec_false ((not_congr (TopologyByExample.Homeomorph.rationallyAcyclicSpace_iff smallEquiv.homeomorph)).mpr fact264)) (dec_false ((not_congr (TopologyByExample.Homeomorph.trivialFirstHomologySpace_iff smallEquiv.homeomorph)).mpr fact265)) (dec_false ((not_congr (TopologyByExample.Homeomorph.torsionFreeHomologySpace_iff smallEquiv.homeomorph)).mpr fact50)) (dec_true ((TopologyByExample.Homeomorph.eulerCharacteristicZeroSpace_iff smallEquiv.homeomorph).mpr fact263)) (dec_false ((not_congr (TopologyByExample.Homeomorph.fixedPointProperty_iff smallEquiv.homeomorph)).mpr fact267)) (dec_false ((not_congr (TopologyByExample.Homeomorph.subsingleton_iff smallEquiv.homeomorph)).mpr fact268)) (dec_false ((not_congr (TopologyByExample.Homeomorph.dimAtMostOneSpace_iff smallEquiv.homeomorph)).mpr fact61)) (dec_true ((TopologyByExample.Homeomorph.homogeneousSpace_iff smallEquiv.homeomorph).mpr fact66)) (dec_true ((TopologyByExample.Homeomorph.admitsTopologicalGroupStructure_iff smallEquiv.homeomorph).mpr fact35)) (dec_true ((TopologyByExample.Homeomorph.finitelyManyOrbitsSpace_iff smallEquiv.homeomorph).mpr fact76)) (dec_false ((not_congr (TopologyByExample.Homeomorph.homeomorphismFixedPointProperty_iff smallEquiv.homeomorph)).mpr fact266))⟩
+    exact ⟨⟨((TopologyByExample.Homeomorph.cwComplexSpace_iff smallEquiv.homeomorph).mpr fact77), ((TopologyByExample.Homeomorph.preconnectedSpace_iff smallEquiv.homeomorph).mpr fact84), ((TopologyByExample.Homeomorph.compactSpace_iff smallEquiv.homeomorph).mpr fact72)⟩, mk_realises 231500 (dec_false ((not_congr (TopologyByExample.Homeomorph.contractibleSpace_iff smallEquiv.homeomorph)).mpr fact259)) (dec_false ((not_congr (TopologyByExample.Homeomorph.simplyConnectedSpace_iff smallEquiv.homeomorph)).mpr fact260)) (dec_true ((TopologyByExample.Homeomorph.abelianFundamentalGroupSpace_iff smallEquiv.homeomorph).mpr fact32)) (dec_true ((TopologyByExample.Homeomorph.finiteFundamentalGroupSpace_iff smallEquiv.homeomorph).mpr fact261)) (dec_false ((not_congr (TopologyByExample.Homeomorph.torsionFreeFundamentalGroupSpace_iff smallEquiv.homeomorph)).mpr fact37)) (dec_false ((not_congr (TopologyByExample.Homeomorph.asphericalSpace_iff smallEquiv.homeomorph)).mpr fact39)) (dec_true ((TopologyByExample.Homeomorph.admitsHSpaceStructure_iff smallEquiv.homeomorph).mpr fact42)) (dec_false ((not_congr (TopologyByExample.Homeomorph.acyclicSpace_iff smallEquiv.homeomorph)).mpr fact262)) (dec_false ((not_congr (TopologyByExample.Homeomorph.rationallyAcyclicSpace_iff smallEquiv.homeomorph)).mpr fact264)) (dec_false ((not_congr (TopologyByExample.Homeomorph.trivialFirstHomologySpace_iff smallEquiv.homeomorph)).mpr fact265)) (dec_false ((not_congr (TopologyByExample.Homeomorph.torsionFreeHomologySpace_iff smallEquiv.homeomorph)).mpr fact47)) (dec_true ((TopologyByExample.Homeomorph.eulerCharacteristicZeroSpace_iff smallEquiv.homeomorph).mpr fact263)) (dec_false ((not_congr (TopologyByExample.Homeomorph.fixedPointProperty_iff smallEquiv.homeomorph)).mpr fact267)) (dec_false ((not_congr (TopologyByExample.Homeomorph.subsingleton_iff smallEquiv.homeomorph)).mpr fact268)) (dec_false ((not_congr (TopologyByExample.Homeomorph.dimAtMostOneSpace_iff smallEquiv.homeomorph)).mpr fact58)) (dec_true ((TopologyByExample.Homeomorph.homogeneousSpace_iff smallEquiv.homeomorph).mpr fact63)) (dec_true ((TopologyByExample.Homeomorph.admitsTopologicalGroupStructure_iff smallEquiv.homeomorph).mpr fact31)) (dec_true ((TopologyByExample.Homeomorph.finitelyManyOrbitsSpace_iff smallEquiv.homeomorph).mpr fact73)) (dec_false ((not_congr (TopologyByExample.Homeomorph.homeomorphismFixedPointProperty_iff smallEquiv.homeomorph)).mpr fact266))⟩
 -- 0011110001110111010: empty-space
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
@@ -6144,11 +6288,11 @@ theorem existsRow11 : ∃ X : Type, ∃ t : TopologicalSpace X, @ambient X t ∧
 -- 0111101001110001110: three-sphere
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
-theorem witness12 : (¬(ContractibleSpace TopologyByExample.ThreeSphere)) ∧ (SimplyConnectedSpace TopologyByExample.ThreeSphere) ∧ (TopologyByExample.AbelianFundamentalGroupSpace TopologyByExample.ThreeSphere) ∧ (TopologyByExample.FiniteFundamentalGroupSpace TopologyByExample.ThreeSphere) ∧ (TopologyByExample.TorsionFreeFundamentalGroupSpace TopologyByExample.ThreeSphere) ∧ (¬(TopologyByExample.AsphericalSpace TopologyByExample.ThreeSphere)) ∧ (TopologyByExample.AdmitsHSpaceStructure TopologyByExample.ThreeSphere) ∧ (¬(TopologyByExample.AcyclicSpace TopologyByExample.ThreeSphere)) ∧ (¬(TopologyByExample.RationallyAcyclicSpace TopologyByExample.ThreeSphere)) ∧ (TopologyByExample.TrivialFirstHomologySpace TopologyByExample.ThreeSphere) ∧ (TopologyByExample.TorsionFreeHomologySpace TopologyByExample.ThreeSphere) ∧ (TopologyByExample.EulerCharacteristicZeroSpace TopologyByExample.ThreeSphere) ∧ (¬(TopologyByExample.FixedPointProperty TopologyByExample.ThreeSphere)) ∧ (¬(Subsingleton TopologyByExample.ThreeSphere)) ∧ (¬(TopologyByExample.DimAtMostOneSpace TopologyByExample.ThreeSphere)) ∧ (TopologyByExample.HomogeneousSpace TopologyByExample.ThreeSphere) ∧ (TopologyByExample.AdmitsTopologicalGroupStructure TopologyByExample.ThreeSphere) ∧ (TopologyByExample.FinitelyManyOrbitsSpace TopologyByExample.ThreeSphere) ∧ (¬(TopologyByExample.HomeomorphismFixedPointProperty TopologyByExample.ThreeSphere)) := ⟨fact317, fact90, fact91, fact318, fact96, fact98, fact101, fact321, fact320, fact322, fact323, fact319, fact325, fact326, fact110, fact113, fact100, fact119, fact324⟩
+theorem witness12 : (¬(ContractibleSpace TopologyByExample.ThreeSphere)) ∧ (SimplyConnectedSpace TopologyByExample.ThreeSphere) ∧ (TopologyByExample.AbelianFundamentalGroupSpace TopologyByExample.ThreeSphere) ∧ (TopologyByExample.FiniteFundamentalGroupSpace TopologyByExample.ThreeSphere) ∧ (TopologyByExample.TorsionFreeFundamentalGroupSpace TopologyByExample.ThreeSphere) ∧ (¬(TopologyByExample.AsphericalSpace TopologyByExample.ThreeSphere)) ∧ (TopologyByExample.AdmitsHSpaceStructure TopologyByExample.ThreeSphere) ∧ (¬(TopologyByExample.AcyclicSpace TopologyByExample.ThreeSphere)) ∧ (¬(TopologyByExample.RationallyAcyclicSpace TopologyByExample.ThreeSphere)) ∧ (TopologyByExample.TrivialFirstHomologySpace TopologyByExample.ThreeSphere) ∧ (TopologyByExample.TorsionFreeHomologySpace TopologyByExample.ThreeSphere) ∧ (TopologyByExample.EulerCharacteristicZeroSpace TopologyByExample.ThreeSphere) ∧ (¬(TopologyByExample.FixedPointProperty TopologyByExample.ThreeSphere)) ∧ (¬(Subsingleton TopologyByExample.ThreeSphere)) ∧ (¬(TopologyByExample.DimAtMostOneSpace TopologyByExample.ThreeSphere)) ∧ (TopologyByExample.HomogeneousSpace TopologyByExample.ThreeSphere) ∧ (TopologyByExample.AdmitsTopologicalGroupStructure TopologyByExample.ThreeSphere) ∧ (TopologyByExample.FinitelyManyOrbitsSpace TopologyByExample.ThreeSphere) ∧ (¬(TopologyByExample.HomeomorphismFixedPointProperty TopologyByExample.ThreeSphere)) := ⟨fact317, fact96, fact91, fact318, fact97, fact99, fact101, fact321, fact320, fact322, fact323, fact319, fact325, fact326, fact110, fact113, fact90, fact119, fact324⟩
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
 theorem realises12 : studyRow (TopologyByExample.ThreeSphere) = (fun i ↦ (233054 : Nat).testBit i.val) :=
-  mk_realises 233054 (dec_false fact317) (dec_true fact90) (dec_true fact91) (dec_true fact318) (dec_true fact96) (dec_false fact98) (dec_true fact101) (dec_false fact321) (dec_false fact320) (dec_true fact322) (dec_true fact323) (dec_true fact319) (dec_false fact325) (dec_false fact326) (dec_false fact110) (dec_true fact113) (dec_true fact100) (dec_true fact119) (dec_false fact324)
+  mk_realises 233054 (dec_false fact317) (dec_true fact96) (dec_true fact91) (dec_true fact318) (dec_true fact97) (dec_false fact99) (dec_true fact101) (dec_false fact321) (dec_false fact320) (dec_true fact322) (dec_true fact323) (dec_true fact319) (dec_false fact325) (dec_false fact326) (dec_false fact110) (dec_true fact113) (dec_true fact90) (dec_true fact119) (dec_false fact324)
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
 theorem existsRow12 : ∃ X : Type, ∃ t : TopologicalSpace X, @ambient X t ∧ @studyRow X t = (fun i ↦ (233054 : Nat).testBit i.val) := by
@@ -6157,32 +6301,32 @@ theorem existsRow12 : ∃ X : Type, ∃ t : TopologicalSpace X, @ambient X t ∧
   | let smallEquiv := (equivShrink.{0} (TopologyByExample.ThreeSphere)).symm
     let := smallEquiv.topologicalSpace
     refine ⟨Shrink.{0} (TopologyByExample.ThreeSphere), inferInstance, ?_⟩
-    exact ⟨⟨((TopologyByExample.Homeomorph.cwComplexSpace_iff smallEquiv.homeomorph).mpr fact122), ((TopologyByExample.Homeomorph.preconnectedSpace_iff smallEquiv.homeomorph).mpr fact124), ((TopologyByExample.Homeomorph.compactSpace_iff smallEquiv.homeomorph).mpr fact118)⟩, mk_realises 233054 (dec_false ((not_congr (TopologyByExample.Homeomorph.contractibleSpace_iff smallEquiv.homeomorph)).mpr fact317)) (dec_true ((TopologyByExample.Homeomorph.simplyConnectedSpace_iff smallEquiv.homeomorph).mpr fact90)) (dec_true ((TopologyByExample.Homeomorph.abelianFundamentalGroupSpace_iff smallEquiv.homeomorph).mpr fact91)) (dec_true ((TopologyByExample.Homeomorph.finiteFundamentalGroupSpace_iff smallEquiv.homeomorph).mpr fact318)) (dec_true ((TopologyByExample.Homeomorph.torsionFreeFundamentalGroupSpace_iff smallEquiv.homeomorph).mpr fact96)) (dec_false ((not_congr (TopologyByExample.Homeomorph.asphericalSpace_iff smallEquiv.homeomorph)).mpr fact98)) (dec_true ((TopologyByExample.Homeomorph.admitsHSpaceStructure_iff smallEquiv.homeomorph).mpr fact101)) (dec_false ((not_congr (TopologyByExample.Homeomorph.acyclicSpace_iff smallEquiv.homeomorph)).mpr fact321)) (dec_false ((not_congr (TopologyByExample.Homeomorph.rationallyAcyclicSpace_iff smallEquiv.homeomorph)).mpr fact320)) (dec_true ((TopologyByExample.Homeomorph.trivialFirstHomologySpace_iff smallEquiv.homeomorph).mpr fact322)) (dec_true ((TopologyByExample.Homeomorph.torsionFreeHomologySpace_iff smallEquiv.homeomorph).mpr fact323)) (dec_true ((TopologyByExample.Homeomorph.eulerCharacteristicZeroSpace_iff smallEquiv.homeomorph).mpr fact319)) (dec_false ((not_congr (TopologyByExample.Homeomorph.fixedPointProperty_iff smallEquiv.homeomorph)).mpr fact325)) (dec_false ((not_congr (TopologyByExample.Homeomorph.subsingleton_iff smallEquiv.homeomorph)).mpr fact326)) (dec_false ((not_congr (TopologyByExample.Homeomorph.dimAtMostOneSpace_iff smallEquiv.homeomorph)).mpr fact110)) (dec_true ((TopologyByExample.Homeomorph.homogeneousSpace_iff smallEquiv.homeomorph).mpr fact113)) (dec_true ((TopologyByExample.Homeomorph.admitsTopologicalGroupStructure_iff smallEquiv.homeomorph).mpr fact100)) (dec_true ((TopologyByExample.Homeomorph.finitelyManyOrbitsSpace_iff smallEquiv.homeomorph).mpr fact119)) (dec_false ((not_congr (TopologyByExample.Homeomorph.homeomorphismFixedPointProperty_iff smallEquiv.homeomorph)).mpr fact324))⟩
+    exact ⟨⟨((TopologyByExample.Homeomorph.cwComplexSpace_iff smallEquiv.homeomorph).mpr fact122), ((TopologyByExample.Homeomorph.preconnectedSpace_iff smallEquiv.homeomorph).mpr fact124), ((TopologyByExample.Homeomorph.compactSpace_iff smallEquiv.homeomorph).mpr fact118)⟩, mk_realises 233054 (dec_false ((not_congr (TopologyByExample.Homeomorph.contractibleSpace_iff smallEquiv.homeomorph)).mpr fact317)) (dec_true ((TopologyByExample.Homeomorph.simplyConnectedSpace_iff smallEquiv.homeomorph).mpr fact96)) (dec_true ((TopologyByExample.Homeomorph.abelianFundamentalGroupSpace_iff smallEquiv.homeomorph).mpr fact91)) (dec_true ((TopologyByExample.Homeomorph.finiteFundamentalGroupSpace_iff smallEquiv.homeomorph).mpr fact318)) (dec_true ((TopologyByExample.Homeomorph.torsionFreeFundamentalGroupSpace_iff smallEquiv.homeomorph).mpr fact97)) (dec_false ((not_congr (TopologyByExample.Homeomorph.asphericalSpace_iff smallEquiv.homeomorph)).mpr fact99)) (dec_true ((TopologyByExample.Homeomorph.admitsHSpaceStructure_iff smallEquiv.homeomorph).mpr fact101)) (dec_false ((not_congr (TopologyByExample.Homeomorph.acyclicSpace_iff smallEquiv.homeomorph)).mpr fact321)) (dec_false ((not_congr (TopologyByExample.Homeomorph.rationallyAcyclicSpace_iff smallEquiv.homeomorph)).mpr fact320)) (dec_true ((TopologyByExample.Homeomorph.trivialFirstHomologySpace_iff smallEquiv.homeomorph).mpr fact322)) (dec_true ((TopologyByExample.Homeomorph.torsionFreeHomologySpace_iff smallEquiv.homeomorph).mpr fact323)) (dec_true ((TopologyByExample.Homeomorph.eulerCharacteristicZeroSpace_iff smallEquiv.homeomorph).mpr fact319)) (dec_false ((not_congr (TopologyByExample.Homeomorph.fixedPointProperty_iff smallEquiv.homeomorph)).mpr fact325)) (dec_false ((not_congr (TopologyByExample.Homeomorph.subsingleton_iff smallEquiv.homeomorph)).mpr fact326)) (dec_false ((not_congr (TopologyByExample.Homeomorph.dimAtMostOneSpace_iff smallEquiv.homeomorph)).mpr fact110)) (dec_true ((TopologyByExample.Homeomorph.homogeneousSpace_iff smallEquiv.homeomorph).mpr fact113)) (dec_true ((TopologyByExample.Homeomorph.admitsTopologicalGroupStructure_iff smallEquiv.homeomorph).mpr fact90)) (dec_true ((TopologyByExample.Homeomorph.finitelyManyOrbitsSpace_iff smallEquiv.homeomorph).mpr fact119)) (dec_false ((not_congr (TopologyByExample.Homeomorph.homeomorphismFixedPointProperty_iff smallEquiv.homeomorph)).mpr fact324))⟩
 -- 1111111111101000011: closed-square
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
-theorem witness13 : (ContractibleSpace (unitInterval × unitInterval)) ∧ (SimplyConnectedSpace (unitInterval × unitInterval)) ∧ (TopologyByExample.AbelianFundamentalGroupSpace (unitInterval × unitInterval)) ∧ (TopologyByExample.FiniteFundamentalGroupSpace (unitInterval × unitInterval)) ∧ (TopologyByExample.TorsionFreeFundamentalGroupSpace (unitInterval × unitInterval)) ∧ (TopologyByExample.AsphericalSpace (unitInterval × unitInterval)) ∧ (TopologyByExample.AdmitsHSpaceStructure (unitInterval × unitInterval)) ∧ (TopologyByExample.AcyclicSpace (unitInterval × unitInterval)) ∧ (TopologyByExample.RationallyAcyclicSpace (unitInterval × unitInterval)) ∧ (TopologyByExample.TrivialFirstHomologySpace (unitInterval × unitInterval)) ∧ (TopologyByExample.TorsionFreeHomologySpace (unitInterval × unitInterval)) ∧ (¬(TopologyByExample.EulerCharacteristicZeroSpace (unitInterval × unitInterval))) ∧ (TopologyByExample.FixedPointProperty (unitInterval × unitInterval)) ∧ (¬(Subsingleton (unitInterval × unitInterval))) ∧ (¬(TopologyByExample.DimAtMostOneSpace (unitInterval × unitInterval))) ∧ (¬(TopologyByExample.HomogeneousSpace (unitInterval × unitInterval))) ∧ (¬(TopologyByExample.AdmitsTopologicalGroupStructure (unitInterval × unitInterval))) ∧ (TopologyByExample.FinitelyManyOrbitsSpace (unitInterval × unitInterval)) ∧ (TopologyByExample.HomeomorphismFixedPointProperty (unitInterval × unitInterval)) := ⟨fact327, fact328, fact329, fact331, fact332, fact333, fact334, fact336, fact338, fact340, fact343, fact345, fact346, fact350, fact351, fact352, fact354, fact355, fact356⟩
+theorem witness13 : (ContractibleSpace (unitInterval × unitInterval)) ∧ (SimplyConnectedSpace (unitInterval × unitInterval)) ∧ (TopologyByExample.AbelianFundamentalGroupSpace (unitInterval × unitInterval)) ∧ (TopologyByExample.FiniteFundamentalGroupSpace (unitInterval × unitInterval)) ∧ (TopologyByExample.TorsionFreeFundamentalGroupSpace (unitInterval × unitInterval)) ∧ (TopologyByExample.AsphericalSpace (unitInterval × unitInterval)) ∧ (TopologyByExample.AdmitsHSpaceStructure (unitInterval × unitInterval)) ∧ (TopologyByExample.AcyclicSpace (unitInterval × unitInterval)) ∧ (TopologyByExample.RationallyAcyclicSpace (unitInterval × unitInterval)) ∧ (TopologyByExample.TrivialFirstHomologySpace (unitInterval × unitInterval)) ∧ (TopologyByExample.TorsionFreeHomologySpace (unitInterval × unitInterval)) ∧ (¬(TopologyByExample.EulerCharacteristicZeroSpace (unitInterval × unitInterval))) ∧ (TopologyByExample.FixedPointProperty (unitInterval × unitInterval)) ∧ (¬(Subsingleton (unitInterval × unitInterval))) ∧ (¬(TopologyByExample.DimAtMostOneSpace (unitInterval × unitInterval))) ∧ (¬(TopologyByExample.HomogeneousSpace (unitInterval × unitInterval))) ∧ (¬(TopologyByExample.AdmitsTopologicalGroupStructure (unitInterval × unitInterval))) ∧ (TopologyByExample.FinitelyManyOrbitsSpace (unitInterval × unitInterval)) ∧ (TopologyByExample.HomeomorphismFixedPointProperty (unitInterval × unitInterval)) := ⟨fact327, fact329, fact330, fact332, fact333, fact334, fact335, fact337, fact339, fact341, fact344, fact346, fact347, fact351, fact352, fact353, fact355, fact356, fact357⟩
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
 theorem realises13 : studyRow (unitInterval × unitInterval) = (fun i ↦ (399359 : Nat).testBit i.val) :=
-  mk_realises 399359 (dec_true fact327) (dec_true fact328) (dec_true fact329) (dec_true fact331) (dec_true fact332) (dec_true fact333) (dec_true fact334) (dec_true fact336) (dec_true fact338) (dec_true fact340) (dec_true fact343) (dec_false fact345) (dec_true fact346) (dec_false fact350) (dec_false fact351) (dec_false fact352) (dec_false fact354) (dec_true fact355) (dec_true fact356)
+  mk_realises 399359 (dec_true fact327) (dec_true fact329) (dec_true fact330) (dec_true fact332) (dec_true fact333) (dec_true fact334) (dec_true fact335) (dec_true fact337) (dec_true fact339) (dec_true fact341) (dec_true fact344) (dec_false fact346) (dec_true fact347) (dec_false fact351) (dec_false fact352) (dec_false fact353) (dec_false fact355) (dec_true fact356) (dec_true fact357)
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
 theorem existsRow13 : ∃ X : Type, ∃ t : TopologicalSpace X, @ambient X t ∧ @studyRow X t = (fun i ↦ (399359 : Nat).testBit i.val) := by
   first
-  | exact ⟨(unitInterval × unitInterval), inferInstance, ⟨fact358, fact359, fact360⟩, realises13⟩
+  | exact ⟨(unitInterval × unitInterval), inferInstance, ⟨fact359, fact360, fact361⟩, realises13⟩
   | let smallEquiv := (equivShrink.{0} (unitInterval × unitInterval)).symm
     let := smallEquiv.topologicalSpace
     refine ⟨Shrink.{0} (unitInterval × unitInterval), inferInstance, ?_⟩
-    exact ⟨⟨((TopologyByExample.Homeomorph.cwComplexSpace_iff smallEquiv.homeomorph).mpr fact358), ((TopologyByExample.Homeomorph.preconnectedSpace_iff smallEquiv.homeomorph).mpr fact359), ((TopologyByExample.Homeomorph.compactSpace_iff smallEquiv.homeomorph).mpr fact360)⟩, mk_realises 399359 (dec_true ((TopologyByExample.Homeomorph.contractibleSpace_iff smallEquiv.homeomorph).mpr fact327)) (dec_true ((TopologyByExample.Homeomorph.simplyConnectedSpace_iff smallEquiv.homeomorph).mpr fact328)) (dec_true ((TopologyByExample.Homeomorph.abelianFundamentalGroupSpace_iff smallEquiv.homeomorph).mpr fact329)) (dec_true ((TopologyByExample.Homeomorph.finiteFundamentalGroupSpace_iff smallEquiv.homeomorph).mpr fact331)) (dec_true ((TopologyByExample.Homeomorph.torsionFreeFundamentalGroupSpace_iff smallEquiv.homeomorph).mpr fact332)) (dec_true ((TopologyByExample.Homeomorph.asphericalSpace_iff smallEquiv.homeomorph).mpr fact333)) (dec_true ((TopologyByExample.Homeomorph.admitsHSpaceStructure_iff smallEquiv.homeomorph).mpr fact334)) (dec_true ((TopologyByExample.Homeomorph.acyclicSpace_iff smallEquiv.homeomorph).mpr fact336)) (dec_true ((TopologyByExample.Homeomorph.rationallyAcyclicSpace_iff smallEquiv.homeomorph).mpr fact338)) (dec_true ((TopologyByExample.Homeomorph.trivialFirstHomologySpace_iff smallEquiv.homeomorph).mpr fact340)) (dec_true ((TopologyByExample.Homeomorph.torsionFreeHomologySpace_iff smallEquiv.homeomorph).mpr fact343)) (dec_false ((not_congr (TopologyByExample.Homeomorph.eulerCharacteristicZeroSpace_iff smallEquiv.homeomorph)).mpr fact345)) (dec_true ((TopologyByExample.Homeomorph.fixedPointProperty_iff smallEquiv.homeomorph).mpr fact346)) (dec_false ((not_congr (TopologyByExample.Homeomorph.subsingleton_iff smallEquiv.homeomorph)).mpr fact350)) (dec_false ((not_congr (TopologyByExample.Homeomorph.dimAtMostOneSpace_iff smallEquiv.homeomorph)).mpr fact351)) (dec_false ((not_congr (TopologyByExample.Homeomorph.homogeneousSpace_iff smallEquiv.homeomorph)).mpr fact352)) (dec_false ((not_congr (TopologyByExample.Homeomorph.admitsTopologicalGroupStructure_iff smallEquiv.homeomorph)).mpr fact354)) (dec_true ((TopologyByExample.Homeomorph.finitelyManyOrbitsSpace_iff smallEquiv.homeomorph).mpr fact355)) (dec_true ((TopologyByExample.Homeomorph.homeomorphismFixedPointProperty_iff smallEquiv.homeomorph).mpr fact356))⟩
+    exact ⟨⟨((TopologyByExample.Homeomorph.cwComplexSpace_iff smallEquiv.homeomorph).mpr fact359), ((TopologyByExample.Homeomorph.preconnectedSpace_iff smallEquiv.homeomorph).mpr fact360), ((TopologyByExample.Homeomorph.compactSpace_iff smallEquiv.homeomorph).mpr fact361)⟩, mk_realises 399359 (dec_true ((TopologyByExample.Homeomorph.contractibleSpace_iff smallEquiv.homeomorph).mpr fact327)) (dec_true ((TopologyByExample.Homeomorph.simplyConnectedSpace_iff smallEquiv.homeomorph).mpr fact329)) (dec_true ((TopologyByExample.Homeomorph.abelianFundamentalGroupSpace_iff smallEquiv.homeomorph).mpr fact330)) (dec_true ((TopologyByExample.Homeomorph.finiteFundamentalGroupSpace_iff smallEquiv.homeomorph).mpr fact332)) (dec_true ((TopologyByExample.Homeomorph.torsionFreeFundamentalGroupSpace_iff smallEquiv.homeomorph).mpr fact333)) (dec_true ((TopologyByExample.Homeomorph.asphericalSpace_iff smallEquiv.homeomorph).mpr fact334)) (dec_true ((TopologyByExample.Homeomorph.admitsHSpaceStructure_iff smallEquiv.homeomorph).mpr fact335)) (dec_true ((TopologyByExample.Homeomorph.acyclicSpace_iff smallEquiv.homeomorph).mpr fact337)) (dec_true ((TopologyByExample.Homeomorph.rationallyAcyclicSpace_iff smallEquiv.homeomorph).mpr fact339)) (dec_true ((TopologyByExample.Homeomorph.trivialFirstHomologySpace_iff smallEquiv.homeomorph).mpr fact341)) (dec_true ((TopologyByExample.Homeomorph.torsionFreeHomologySpace_iff smallEquiv.homeomorph).mpr fact344)) (dec_false ((not_congr (TopologyByExample.Homeomorph.eulerCharacteristicZeroSpace_iff smallEquiv.homeomorph)).mpr fact346)) (dec_true ((TopologyByExample.Homeomorph.fixedPointProperty_iff smallEquiv.homeomorph).mpr fact347)) (dec_false ((not_congr (TopologyByExample.Homeomorph.subsingleton_iff smallEquiv.homeomorph)).mpr fact351)) (dec_false ((not_congr (TopologyByExample.Homeomorph.dimAtMostOneSpace_iff smallEquiv.homeomorph)).mpr fact352)) (dec_false ((not_congr (TopologyByExample.Homeomorph.homogeneousSpace_iff smallEquiv.homeomorph)).mpr fact353)) (dec_false ((not_congr (TopologyByExample.Homeomorph.admitsTopologicalGroupStructure_iff smallEquiv.homeomorph)).mpr fact355)) (dec_true ((TopologyByExample.Homeomorph.finitelyManyOrbitsSpace_iff smallEquiv.homeomorph).mpr fact356)) (dec_true ((TopologyByExample.Homeomorph.homeomorphismFixedPointProperty_iff smallEquiv.homeomorph).mpr fact357))⟩
 -- 1111111111101010011: unit-interval
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
-theorem witness14 : (ContractibleSpace unitInterval) ∧ (SimplyConnectedSpace unitInterval) ∧ (TopologyByExample.AbelianFundamentalGroupSpace unitInterval) ∧ (TopologyByExample.FiniteFundamentalGroupSpace unitInterval) ∧ (TopologyByExample.TorsionFreeFundamentalGroupSpace unitInterval) ∧ (TopologyByExample.AsphericalSpace unitInterval) ∧ (TopologyByExample.AdmitsHSpaceStructure unitInterval) ∧ (TopologyByExample.AcyclicSpace unitInterval) ∧ (TopologyByExample.RationallyAcyclicSpace unitInterval) ∧ (TopologyByExample.TrivialFirstHomologySpace unitInterval) ∧ (TopologyByExample.TorsionFreeHomologySpace unitInterval) ∧ (¬(TopologyByExample.EulerCharacteristicZeroSpace unitInterval)) ∧ (TopologyByExample.FixedPointProperty unitInterval) ∧ (¬(Subsingleton unitInterval)) ∧ (TopologyByExample.DimAtMostOneSpace unitInterval) ∧ (¬(TopologyByExample.HomogeneousSpace unitInterval)) ∧ (¬(TopologyByExample.AdmitsTopologicalGroupStructure unitInterval)) ∧ (TopologyByExample.FinitelyManyOrbitsSpace unitInterval) ∧ (TopologyByExample.HomeomorphismFixedPointProperty unitInterval) := ⟨fact129, fact130, fact131, fact330, fact135, fact138, fact140, fact335, fact337, fact339, fact342, fact344, fact162, fact362, fact341, fact363, fact365, fact366, fact367⟩
+theorem witness14 : (ContractibleSpace unitInterval) ∧ (SimplyConnectedSpace unitInterval) ∧ (TopologyByExample.AbelianFundamentalGroupSpace unitInterval) ∧ (TopologyByExample.FiniteFundamentalGroupSpace unitInterval) ∧ (TopologyByExample.TorsionFreeFundamentalGroupSpace unitInterval) ∧ (TopologyByExample.AsphericalSpace unitInterval) ∧ (TopologyByExample.AdmitsHSpaceStructure unitInterval) ∧ (TopologyByExample.AcyclicSpace unitInterval) ∧ (TopologyByExample.RationallyAcyclicSpace unitInterval) ∧ (TopologyByExample.TrivialFirstHomologySpace unitInterval) ∧ (TopologyByExample.TorsionFreeHomologySpace unitInterval) ∧ (¬(TopologyByExample.EulerCharacteristicZeroSpace unitInterval)) ∧ (TopologyByExample.FixedPointProperty unitInterval) ∧ (¬(Subsingleton unitInterval)) ∧ (TopologyByExample.DimAtMostOneSpace unitInterval) ∧ (¬(TopologyByExample.HomogeneousSpace unitInterval)) ∧ (¬(TopologyByExample.AdmitsTopologicalGroupStructure unitInterval)) ∧ (TopologyByExample.FinitelyManyOrbitsSpace unitInterval) ∧ (TopologyByExample.HomeomorphismFixedPointProperty unitInterval) := ⟨fact137, fact328, fact130, fact331, fact134, fact138, fact140, fact336, fact338, fact340, fact343, fact345, fact162, fact363, fact342, fact364, fact366, fact367, fact368⟩
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
 theorem realises14 : studyRow (unitInterval) = (fun i ↦ (415743 : Nat).testBit i.val) :=
-  mk_realises 415743 (dec_true fact129) (dec_true fact130) (dec_true fact131) (dec_true fact330) (dec_true fact135) (dec_true fact138) (dec_true fact140) (dec_true fact335) (dec_true fact337) (dec_true fact339) (dec_true fact342) (dec_false fact344) (dec_true fact162) (dec_false fact362) (dec_true fact341) (dec_false fact363) (dec_false fact365) (dec_true fact366) (dec_true fact367)
+  mk_realises 415743 (dec_true fact137) (dec_true fact328) (dec_true fact130) (dec_true fact331) (dec_true fact134) (dec_true fact138) (dec_true fact140) (dec_true fact336) (dec_true fact338) (dec_true fact340) (dec_true fact343) (dec_false fact345) (dec_true fact162) (dec_false fact363) (dec_true fact342) (dec_false fact364) (dec_false fact366) (dec_true fact367) (dec_true fact368)
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
 theorem existsRow14 : ∃ X : Type, ∃ t : TopologicalSpace X, @ambient X t ∧ @studyRow X t = (fun i ↦ (415743 : Nat).testBit i.val) := by
@@ -6191,24 +6335,24 @@ theorem existsRow14 : ∃ X : Type, ∃ t : TopologicalSpace X, @ambient X t ∧
   | let smallEquiv := (equivShrink.{0} (unitInterval)).symm
     let := smallEquiv.topologicalSpace
     refine ⟨Shrink.{0} (unitInterval), inferInstance, ?_⟩
-    exact ⟨⟨((TopologyByExample.Homeomorph.cwComplexSpace_iff smallEquiv.homeomorph).mpr fact160), ((TopologyByExample.Homeomorph.preconnectedSpace_iff smallEquiv.homeomorph).mpr fact163), ((TopologyByExample.Homeomorph.compactSpace_iff smallEquiv.homeomorph).mpr fact165)⟩, mk_realises 415743 (dec_true ((TopologyByExample.Homeomorph.contractibleSpace_iff smallEquiv.homeomorph).mpr fact129)) (dec_true ((TopologyByExample.Homeomorph.simplyConnectedSpace_iff smallEquiv.homeomorph).mpr fact130)) (dec_true ((TopologyByExample.Homeomorph.abelianFundamentalGroupSpace_iff smallEquiv.homeomorph).mpr fact131)) (dec_true ((TopologyByExample.Homeomorph.finiteFundamentalGroupSpace_iff smallEquiv.homeomorph).mpr fact330)) (dec_true ((TopologyByExample.Homeomorph.torsionFreeFundamentalGroupSpace_iff smallEquiv.homeomorph).mpr fact135)) (dec_true ((TopologyByExample.Homeomorph.asphericalSpace_iff smallEquiv.homeomorph).mpr fact138)) (dec_true ((TopologyByExample.Homeomorph.admitsHSpaceStructure_iff smallEquiv.homeomorph).mpr fact140)) (dec_true ((TopologyByExample.Homeomorph.acyclicSpace_iff smallEquiv.homeomorph).mpr fact335)) (dec_true ((TopologyByExample.Homeomorph.rationallyAcyclicSpace_iff smallEquiv.homeomorph).mpr fact337)) (dec_true ((TopologyByExample.Homeomorph.trivialFirstHomologySpace_iff smallEquiv.homeomorph).mpr fact339)) (dec_true ((TopologyByExample.Homeomorph.torsionFreeHomologySpace_iff smallEquiv.homeomorph).mpr fact342)) (dec_false ((not_congr (TopologyByExample.Homeomorph.eulerCharacteristicZeroSpace_iff smallEquiv.homeomorph)).mpr fact344)) (dec_true ((TopologyByExample.Homeomorph.fixedPointProperty_iff smallEquiv.homeomorph).mpr fact162)) (dec_false ((not_congr (TopologyByExample.Homeomorph.subsingleton_iff smallEquiv.homeomorph)).mpr fact362)) (dec_true ((TopologyByExample.Homeomorph.dimAtMostOneSpace_iff smallEquiv.homeomorph).mpr fact341)) (dec_false ((not_congr (TopologyByExample.Homeomorph.homogeneousSpace_iff smallEquiv.homeomorph)).mpr fact363)) (dec_false ((not_congr (TopologyByExample.Homeomorph.admitsTopologicalGroupStructure_iff smallEquiv.homeomorph)).mpr fact365)) (dec_true ((TopologyByExample.Homeomorph.finitelyManyOrbitsSpace_iff smallEquiv.homeomorph).mpr fact366)) (dec_true ((TopologyByExample.Homeomorph.homeomorphismFixedPointProperty_iff smallEquiv.homeomorph).mpr fact367))⟩
+    exact ⟨⟨((TopologyByExample.Homeomorph.cwComplexSpace_iff smallEquiv.homeomorph).mpr fact160), ((TopologyByExample.Homeomorph.preconnectedSpace_iff smallEquiv.homeomorph).mpr fact163), ((TopologyByExample.Homeomorph.compactSpace_iff smallEquiv.homeomorph).mpr fact165)⟩, mk_realises 415743 (dec_true ((TopologyByExample.Homeomorph.contractibleSpace_iff smallEquiv.homeomorph).mpr fact137)) (dec_true ((TopologyByExample.Homeomorph.simplyConnectedSpace_iff smallEquiv.homeomorph).mpr fact328)) (dec_true ((TopologyByExample.Homeomorph.abelianFundamentalGroupSpace_iff smallEquiv.homeomorph).mpr fact130)) (dec_true ((TopologyByExample.Homeomorph.finiteFundamentalGroupSpace_iff smallEquiv.homeomorph).mpr fact331)) (dec_true ((TopologyByExample.Homeomorph.torsionFreeFundamentalGroupSpace_iff smallEquiv.homeomorph).mpr fact134)) (dec_true ((TopologyByExample.Homeomorph.asphericalSpace_iff smallEquiv.homeomorph).mpr fact138)) (dec_true ((TopologyByExample.Homeomorph.admitsHSpaceStructure_iff smallEquiv.homeomorph).mpr fact140)) (dec_true ((TopologyByExample.Homeomorph.acyclicSpace_iff smallEquiv.homeomorph).mpr fact336)) (dec_true ((TopologyByExample.Homeomorph.rationallyAcyclicSpace_iff smallEquiv.homeomorph).mpr fact338)) (dec_true ((TopologyByExample.Homeomorph.trivialFirstHomologySpace_iff smallEquiv.homeomorph).mpr fact340)) (dec_true ((TopologyByExample.Homeomorph.torsionFreeHomologySpace_iff smallEquiv.homeomorph).mpr fact343)) (dec_false ((not_congr (TopologyByExample.Homeomorph.eulerCharacteristicZeroSpace_iff smallEquiv.homeomorph)).mpr fact345)) (dec_true ((TopologyByExample.Homeomorph.fixedPointProperty_iff smallEquiv.homeomorph).mpr fact162)) (dec_false ((not_congr (TopologyByExample.Homeomorph.subsingleton_iff smallEquiv.homeomorph)).mpr fact363)) (dec_true ((TopologyByExample.Homeomorph.dimAtMostOneSpace_iff smallEquiv.homeomorph).mpr fact342)) (dec_false ((not_congr (TopologyByExample.Homeomorph.homogeneousSpace_iff smallEquiv.homeomorph)).mpr fact364)) (dec_false ((not_congr (TopologyByExample.Homeomorph.admitsTopologicalGroupStructure_iff smallEquiv.homeomorph)).mpr fact366)) (dec_true ((TopologyByExample.Homeomorph.finitelyManyOrbitsSpace_iff smallEquiv.homeomorph).mpr fact367)) (dec_true ((TopologyByExample.Homeomorph.homeomorphismFixedPointProperty_iff smallEquiv.homeomorph).mpr fact368))⟩
 -- 1111111111101111111: one-point-space
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
-theorem witness15 : (ContractibleSpace Unit) ∧ (SimplyConnectedSpace Unit) ∧ (TopologyByExample.AbelianFundamentalGroupSpace Unit) ∧ (TopologyByExample.FiniteFundamentalGroupSpace Unit) ∧ (TopologyByExample.TorsionFreeFundamentalGroupSpace Unit) ∧ (TopologyByExample.AsphericalSpace Unit) ∧ (TopologyByExample.AdmitsHSpaceStructure Unit) ∧ (TopologyByExample.AcyclicSpace Unit) ∧ (TopologyByExample.RationallyAcyclicSpace Unit) ∧ (TopologyByExample.TrivialFirstHomologySpace Unit) ∧ (TopologyByExample.TorsionFreeHomologySpace Unit) ∧ (¬(TopologyByExample.EulerCharacteristicZeroSpace Unit)) ∧ (TopologyByExample.FixedPointProperty Unit) ∧ (Subsingleton Unit) ∧ (TopologyByExample.DimAtMostOneSpace Unit) ∧ (TopologyByExample.HomogeneousSpace Unit) ∧ (TopologyByExample.AdmitsTopologicalGroupStructure Unit) ∧ (TopologyByExample.FinitelyManyOrbitsSpace Unit) ∧ (TopologyByExample.HomeomorphismFixedPointProperty Unit) := ⟨fact368, fact369, fact371, fact372, fact373, fact374, fact376, fact377, fact378, fact379, fact380, fact381, fact382, fact370, fact384, fact386, fact375, fact387, fact388⟩
+theorem witness15 : (ContractibleSpace Unit) ∧ (SimplyConnectedSpace Unit) ∧ (TopologyByExample.AbelianFundamentalGroupSpace Unit) ∧ (TopologyByExample.FiniteFundamentalGroupSpace Unit) ∧ (TopologyByExample.TorsionFreeFundamentalGroupSpace Unit) ∧ (TopologyByExample.AsphericalSpace Unit) ∧ (TopologyByExample.AdmitsHSpaceStructure Unit) ∧ (TopologyByExample.AcyclicSpace Unit) ∧ (TopologyByExample.RationallyAcyclicSpace Unit) ∧ (TopologyByExample.TrivialFirstHomologySpace Unit) ∧ (TopologyByExample.TorsionFreeHomologySpace Unit) ∧ (¬(TopologyByExample.EulerCharacteristicZeroSpace Unit)) ∧ (TopologyByExample.FixedPointProperty Unit) ∧ (Subsingleton Unit) ∧ (TopologyByExample.DimAtMostOneSpace Unit) ∧ (TopologyByExample.HomogeneousSpace Unit) ∧ (TopologyByExample.AdmitsTopologicalGroupStructure Unit) ∧ (TopologyByExample.FinitelyManyOrbitsSpace Unit) ∧ (TopologyByExample.HomeomorphismFixedPointProperty Unit) := ⟨fact369, fact370, fact372, fact374, fact375, fact376, fact377, fact378, fact379, fact380, fact381, fact382, fact383, fact373, fact385, fact387, fact371, fact388, fact389⟩
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
 theorem realises15 : studyRow (Unit) = (fun i ↦ (522239 : Nat).testBit i.val) :=
-  mk_realises 522239 (dec_true fact368) (dec_true fact369) (dec_true fact371) (dec_true fact372) (dec_true fact373) (dec_true fact374) (dec_true fact376) (dec_true fact377) (dec_true fact378) (dec_true fact379) (dec_true fact380) (dec_false fact381) (dec_true fact382) (dec_true fact370) (dec_true fact384) (dec_true fact386) (dec_true fact375) (dec_true fact387) (dec_true fact388)
+  mk_realises 522239 (dec_true fact369) (dec_true fact370) (dec_true fact372) (dec_true fact374) (dec_true fact375) (dec_true fact376) (dec_true fact377) (dec_true fact378) (dec_true fact379) (dec_true fact380) (dec_true fact381) (dec_false fact382) (dec_true fact383) (dec_true fact373) (dec_true fact385) (dec_true fact387) (dec_true fact371) (dec_true fact388) (dec_true fact389)
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
 theorem existsRow15 : ∃ X : Type, ∃ t : TopologicalSpace X, @ambient X t ∧ @studyRow X t = (fun i ↦ (522239 : Nat).testBit i.val) := by
   first
-  | exact ⟨(Unit), inferInstance, ⟨fact389, fact390, fact391⟩, realises15⟩
+  | exact ⟨(Unit), inferInstance, ⟨fact390, fact391, fact392⟩, realises15⟩
   | let smallEquiv := (equivShrink.{0} (Unit)).symm
     let := smallEquiv.topologicalSpace
     refine ⟨Shrink.{0} (Unit), inferInstance, ?_⟩
-    exact ⟨⟨((TopologyByExample.Homeomorph.cwComplexSpace_iff smallEquiv.homeomorph).mpr fact389), ((TopologyByExample.Homeomorph.preconnectedSpace_iff smallEquiv.homeomorph).mpr fact390), ((TopologyByExample.Homeomorph.compactSpace_iff smallEquiv.homeomorph).mpr fact391)⟩, mk_realises 522239 (dec_true ((TopologyByExample.Homeomorph.contractibleSpace_iff smallEquiv.homeomorph).mpr fact368)) (dec_true ((TopologyByExample.Homeomorph.simplyConnectedSpace_iff smallEquiv.homeomorph).mpr fact369)) (dec_true ((TopologyByExample.Homeomorph.abelianFundamentalGroupSpace_iff smallEquiv.homeomorph).mpr fact371)) (dec_true ((TopologyByExample.Homeomorph.finiteFundamentalGroupSpace_iff smallEquiv.homeomorph).mpr fact372)) (dec_true ((TopologyByExample.Homeomorph.torsionFreeFundamentalGroupSpace_iff smallEquiv.homeomorph).mpr fact373)) (dec_true ((TopologyByExample.Homeomorph.asphericalSpace_iff smallEquiv.homeomorph).mpr fact374)) (dec_true ((TopologyByExample.Homeomorph.admitsHSpaceStructure_iff smallEquiv.homeomorph).mpr fact376)) (dec_true ((TopologyByExample.Homeomorph.acyclicSpace_iff smallEquiv.homeomorph).mpr fact377)) (dec_true ((TopologyByExample.Homeomorph.rationallyAcyclicSpace_iff smallEquiv.homeomorph).mpr fact378)) (dec_true ((TopologyByExample.Homeomorph.trivialFirstHomologySpace_iff smallEquiv.homeomorph).mpr fact379)) (dec_true ((TopologyByExample.Homeomorph.torsionFreeHomologySpace_iff smallEquiv.homeomorph).mpr fact380)) (dec_false ((not_congr (TopologyByExample.Homeomorph.eulerCharacteristicZeroSpace_iff smallEquiv.homeomorph)).mpr fact381)) (dec_true ((TopologyByExample.Homeomorph.fixedPointProperty_iff smallEquiv.homeomorph).mpr fact382)) (dec_true ((TopologyByExample.Homeomorph.subsingleton_iff smallEquiv.homeomorph).mpr fact370)) (dec_true ((TopologyByExample.Homeomorph.dimAtMostOneSpace_iff smallEquiv.homeomorph).mpr fact384)) (dec_true ((TopologyByExample.Homeomorph.homogeneousSpace_iff smallEquiv.homeomorph).mpr fact386)) (dec_true ((TopologyByExample.Homeomorph.admitsTopologicalGroupStructure_iff smallEquiv.homeomorph).mpr fact375)) (dec_true ((TopologyByExample.Homeomorph.finitelyManyOrbitsSpace_iff smallEquiv.homeomorph).mpr fact387)) (dec_true ((TopologyByExample.Homeomorph.homeomorphismFixedPointProperty_iff smallEquiv.homeomorph).mpr fact388))⟩
+    exact ⟨⟨((TopologyByExample.Homeomorph.cwComplexSpace_iff smallEquiv.homeomorph).mpr fact390), ((TopologyByExample.Homeomorph.preconnectedSpace_iff smallEquiv.homeomorph).mpr fact391), ((TopologyByExample.Homeomorph.compactSpace_iff smallEquiv.homeomorph).mpr fact392)⟩, mk_realises 522239 (dec_true ((TopologyByExample.Homeomorph.contractibleSpace_iff smallEquiv.homeomorph).mpr fact369)) (dec_true ((TopologyByExample.Homeomorph.simplyConnectedSpace_iff smallEquiv.homeomorph).mpr fact370)) (dec_true ((TopologyByExample.Homeomorph.abelianFundamentalGroupSpace_iff smallEquiv.homeomorph).mpr fact372)) (dec_true ((TopologyByExample.Homeomorph.finiteFundamentalGroupSpace_iff smallEquiv.homeomorph).mpr fact374)) (dec_true ((TopologyByExample.Homeomorph.torsionFreeFundamentalGroupSpace_iff smallEquiv.homeomorph).mpr fact375)) (dec_true ((TopologyByExample.Homeomorph.asphericalSpace_iff smallEquiv.homeomorph).mpr fact376)) (dec_true ((TopologyByExample.Homeomorph.admitsHSpaceStructure_iff smallEquiv.homeomorph).mpr fact377)) (dec_true ((TopologyByExample.Homeomorph.acyclicSpace_iff smallEquiv.homeomorph).mpr fact378)) (dec_true ((TopologyByExample.Homeomorph.rationallyAcyclicSpace_iff smallEquiv.homeomorph).mpr fact379)) (dec_true ((TopologyByExample.Homeomorph.trivialFirstHomologySpace_iff smallEquiv.homeomorph).mpr fact380)) (dec_true ((TopologyByExample.Homeomorph.torsionFreeHomologySpace_iff smallEquiv.homeomorph).mpr fact381)) (dec_false ((not_congr (TopologyByExample.Homeomorph.eulerCharacteristicZeroSpace_iff smallEquiv.homeomorph)).mpr fact382)) (dec_true ((TopologyByExample.Homeomorph.fixedPointProperty_iff smallEquiv.homeomorph).mpr fact383)) (dec_true ((TopologyByExample.Homeomorph.subsingleton_iff smallEquiv.homeomorph).mpr fact373)) (dec_true ((TopologyByExample.Homeomorph.dimAtMostOneSpace_iff smallEquiv.homeomorph).mpr fact385)) (dec_true ((TopologyByExample.Homeomorph.homogeneousSpace_iff smallEquiv.homeomorph).mpr fact387)) (dec_true ((TopologyByExample.Homeomorph.admitsTopologicalGroupStructure_iff smallEquiv.homeomorph).mpr fact371)) (dec_true ((TopologyByExample.Homeomorph.finitelyManyOrbitsSpace_iff smallEquiv.homeomorph).mpr fact388)) (dec_true ((TopologyByExample.Homeomorph.homeomorphismFixedPointProperty_iff smallEquiv.homeomorph).mpr fact389))⟩
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
 /-- The study assignments realised by topological spaces with carriers in `Type`. -/
