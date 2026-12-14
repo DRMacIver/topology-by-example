@@ -1945,7 +1945,7 @@ axiom at `ℵ₁` (`MartinAxiomAleph1.lean`, using the reduction of Martin's axi
 equivalent to the Lean proposition, and packages the library's countable transitive models as
 `IndependentOfZFC` certificates for those propositions; `Joint.lean` gives two joint
 `ConsistentWithZFC` certificates, `BinarySouslinTree.lean` three more and
-`MartinAxiomAleph1.lean` three more. `SmallPowerAboveContinuum.lean` gives an `IndependentOfZFC`
+`MartinAxiomAleph1.lean` three more. `DiamondStatGch.lean` certifies diamond for stationary systems jointly with GCH (Model 1, `L`). `SmallPowerAboveContinuum.lean` gives an `IndependentOfZFC`
 certificate for "some cardinal `κ < 𝔠` has `𝔠 < 2 ^ κ`", which fails under the continuum
 hypothesis and holds when `ℵ₁ < 𝔠 < 2 ^ ℵ₁`. A certificate concerns the sentence only: a Lean proof of `H → P` is not a ZFC
 derivation, and no topological statement is certified independent of ZFC.

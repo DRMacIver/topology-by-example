@@ -9,6 +9,7 @@ public import TopologyByExample.Axioms.Independence.Club
 public import TopologyByExample.Axioms.Independence.ClubGuessingStar
 public import TopologyByExample.Axioms.Independence.Diamond
 public import TopologyByExample.Axioms.Independence.DiamondStat
+public import TopologyByExample.Axioms.Independence.DiamondStatGch
 public import TopologyByExample.Axioms.Independence.Joint
 public import TopologyByExample.Axioms.Independence.MartinAxiomAleph1
 public import TopologyByExample.Axioms.Independence.MartinsAxiomFull
