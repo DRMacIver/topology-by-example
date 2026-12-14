@@ -463,6 +463,7 @@ public import TopologyByExample.Spaces.PsiSpaceFrechetGroup
 public import TopologyByExample.Spaces.RigidCubeQuotient.Properties
 public import TopologyByExample.Spaces.RigidCubeQuotient.Puncture
 public import TopologyByExample.Spaces.RigidTreeProperties
+public import TopologyByExample.Spaces.RudinBoxHomeomorphisms
 public import TopologyByExample.Spaces.RudinTree
 public import TopologyByExample.Spaces.SigmaProduct.Basic
 public import TopologyByExample.Spaces.SigmaProduct.Extent
@@ -858,6 +859,7 @@ public import TopologyByExample.Theorems.AnticompactCoherent
 public import TopologyByExample.Theorems.AlmostDisjointFamily
 public import TopologyByExample.Theorems.AlmostDisjointnessPrinciples
 public import TopologyByExample.Theorems.AlternatingReciprocals
+public import TopologyByExample.Theorems.AnticompactHomeoGroups
 public import TopologyByExample.Theorems.ArcAttachmentMaps
 public import TopologyByExample.Theorems.ArcAttachmentPorts
 public import TopologyByExample.Theorems.ArcCircleGluing
