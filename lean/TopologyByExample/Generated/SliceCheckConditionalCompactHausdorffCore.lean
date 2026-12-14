@@ -34,6 +34,7 @@ public import TopologyByExample.Theorems.ArcConnectedness
 public import TopologyByExample.Theorems.ArcScattered
 public import TopologyByExample.Theorems.ArcTransfers
 public import TopologyByExample.Theorems.BinaryCW
+public import TopologyByExample.Theorems.BlockPermutations
 public import TopologyByExample.Theorems.BoundedClosedHausdorff
 public import TopologyByExample.Theorems.CWComplexExclusions
 public import TopologyByExample.Theorems.CWComplexProperties

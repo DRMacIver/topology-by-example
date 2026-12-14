@@ -36,6 +36,7 @@ public import TopologyByExample.Theorems.BiconnectedSmallNormal
 public import TopologyByExample.Theorems.BiconnectedStrong
 public import TopologyByExample.Theorems.BiconnectedT0
 public import TopologyByExample.Theorems.BinaryCW
+public import TopologyByExample.Theorems.BlockPermutations
 public import TopologyByExample.Theorems.BoundedClosedHausdorff
 public import TopologyByExample.Theorems.CWComplexExclusions
 public import TopologyByExample.Theorems.CWComplexProperties
