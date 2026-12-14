@@ -1054,6 +1054,7 @@ public import TopologyByExample.Theorems.CpOmegaOnePlusOne.StepApprox
 public import TopologyByExample.Theorems.DispersionFedorchukMainClosures
 public import TopologyByExample.Theorems.DispersionSetOnlyMainClosures
 public import TopologyByExample.Theorems.DomainTheoryMainClosures
+public import TopologyByExample.Theorems.DyadicCardinalCriteria
 public import TopologyByExample.Theorems.EllentuckCountableMetacompactness
 public import TopologyByExample.Theorems.ErdosFamilyCompleteness
 public import TopologyByExample.Theorems.FamilyMainClosures
