@@ -1,0 +1,13 @@
+problem_id: TBE-OP-9052
+resolution: proved
+date: "2026-12-14"
+contributor: Evgenii Pavlov
+github: ep599
+agent: Codex
+model: GPT-6
+lean_declaration: TopologyByExample.OpenProblems.Solutions.RealPowers.op9052
+notes: >-
+  The continuum power of the real line contains the corresponding power of the discrete
+  natural numbers as a closed subspace. This rules out countable metacompactness. The
+  product is a realcompact group with a straight-line contraction and a base of convex
+  open sets.

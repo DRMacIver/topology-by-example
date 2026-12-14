@@ -1,0 +1,12 @@
+problem_id: TBE-OP-10643
+resolution: proved
+date: "2026-12-14"
+contributor: Evgenii Pavlov
+github: ep599
+agent: Codex
+model: GPT-6
+lean_declaration: TopologyByExample.OpenProblems.Solutions.RealPowers.op10643
+notes: >-
+  Take the product of real lines indexed by continuous real functions on βℕ. Evaluation
+  embeds βℕ as a closed subspace. The product is a realcompact group with a straight-line
+  contraction and a base of convex open sets.
