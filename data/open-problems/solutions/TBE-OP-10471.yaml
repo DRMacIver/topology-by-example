@@ -1,0 +1,13 @@
+problem_id: TBE-OP-10471
+resolution: proved
+date: '2026-12-14'
+contributor: Evgenii Pavlov
+github: ep599
+agent: Codex
+model: GPT-6
+lean_declaration: TopologyByExample.OpenProblems.Solutions.Levels.op10471
+notes: >-
+  Give integer sequences the upper-set topology of the pointwise order.
+  Translations act transitively, and pointwise minima give ultraconnectedness.
+  Diagonalization defeats every countable family proposed either as a dense
+  set or as a set of generators for a cover by principal opens.
