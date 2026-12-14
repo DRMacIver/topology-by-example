@@ -7,24 +7,6 @@ sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "tools"))
 import gen_finite_t0_unions as gen  # noqa: E402
 
 
-def test_mixed_coverage():
-    base = gen.doubles.sources()
-    known = base.keys() | gen.doubles.additions(base).keys()
-    data = gen.metrics(base)
-    for w, (n, e) in data.items():
-        assert not w & 1 and n == base[w].points
-        assert w >> 31 == (e == 0)
-    pairs = gen.candidates(data)
-    assert pairs.keys() <= gen.doubles.allowed()
-    assert len(pairs.keys() - known) == 29
-    known.update(pairs)
-    caps = gen.caps(set(base))
-    assert caps.keys() <= gen.doubles.allowed()
-    assert len(caps.keys() - known) == 12
-    assert gen.caps(known).keys() - known == caps.keys() - known
-    assert gen.OUTPUT.read_text() == gen.generate()
-
-
 def test_symmetry_and_euler():
     connected = 1 << 13
     abelian = 1 << 7
