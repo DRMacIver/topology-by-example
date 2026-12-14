@@ -25,9 +25,9 @@ near `x`, `d` an isolated point near `x` outside `K ∪ K₀`, and `b ∈ U'` an
 * `TopologyByExample.HomeoGroups.isolatedSwap`: the transposition of two isolated points.
 * `TopologyByExample.HomeoGroups.not_compactOpenHomeoGroup_of_isolated_escape`: the general
   criterion described above.
-* `TopologyByExample.HomeoGroups.not_compactOpenHomeoGroup_of_dense_isolated`: a first-countable
-  Hausdorff space with a dense set of isolated points and two distinct points without compact
-  neighbourhoods.
+* `TopologyByExample.HomeoGroups.not_compactOpenHomeoGroup_of_dense_isolated_of_ne`: a
+  first-countable Hausdorff space with a dense set of isolated points and two distinct points
+  without compact neighbourhoods.
 * `TopologyByExample.HomeoGroups.not_compactOpenHomeoGroup_of_dense_isolated_not_sigmaCompact`:
   a second-countable Hausdorff space with a dense set of isolated points that is not
   `σ`-compact.
@@ -148,7 +148,7 @@ theorem exists_isolated_mem_not_mem_of_dense_isolated
 /-- A first-countable Hausdorff space with a dense set of isolated points and two distinct points
 without compact neighbourhoods does not have a topological homeomorphism group in the compact-open
 topology. -/
-theorem not_compactOpenHomeoGroup_of_dense_isolated [FirstCountableTopology X]
+theorem not_compactOpenHomeoGroup_of_dense_isolated_of_ne [FirstCountableTopology X]
     (hdense : Dense {z : X | IsOpen ({z} : Set X)}) {x x' : X} (hxx' : x ≠ x')
     (hx : ∀ K : Set X, IsCompact K → K ∉ 𝓝 x) (hx' : ∀ K : Set X, IsCompact K → K ∉ 𝓝 x') :
     ¬ CompactOpenHomeoGroup X := by
@@ -202,6 +202,6 @@ theorem not_compactOpenHomeoGroup_of_dense_isolated_not_sigmaCompact [SecondCoun
     ¬ CompactOpenHomeoGroup X := by
   obtain ⟨x, -, hx⟩ := exists_not_mem_nhds_compact_of_not_sigmaCompact hσ finite_empty
   obtain ⟨x', hx's, hx'⟩ := exists_not_mem_nhds_compact_of_not_sigmaCompact hσ (finite_singleton x)
-  exact not_compactOpenHomeoGroup_of_dense_isolated hdense (Ne.symm hx's) hx hx'
+  exact not_compactOpenHomeoGroup_of_dense_isolated_of_ne hdense (Ne.symm hx's) hx hx'
 
 end TopologyByExample.HomeoGroups
