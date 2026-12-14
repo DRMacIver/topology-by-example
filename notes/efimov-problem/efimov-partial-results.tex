@@ -29,7 +29,7 @@
 
 \title{Partial results on Efimov's problem}
 \author{David R. MacIver\thanks{See the note on authorship at the end.}}
-\date{13 December 2026}
+\date{14 December 2026}
 
 \begin{document}
 \maketitle
@@ -47,9 +47,12 @@ ZFC that convergent sequences cannot always be destroyed by further scattered or
 analyses the game of Dow and Shelah in topological form, showing that Player I can be stuck only at or
 after a limit stage of uncountable cofinality at which a certain invariant first fails. For stage $\omega_1$ it shows that
 an attack on a strategy through a Mathias real for an ultrafilter succeeds exactly when certain germs are cofinal
-modulo the ultrafilter (given a dominating family that stays unbounded), and gives a model of $\bb=\omega_1<\cc=\omega_2$
-in which Player I has no winning strategy in the S-game, conditional on a hypothesis that we could
-not prove (and on a preservation theorem whose exact hypotheses we have not verified). Several of these results coincide with published ones; we identify those we know of. The
+modulo the ultrafilter (given a dominating family that stays unbounded). It also records, from a second
+separate manuscript (checked here, with its main results reproved and its further results stated without
+proof), a rule in ZFC by which Player I always has a legal move at
+stage $\omega_1$. Along plays of this rule the germs are bounded, which refutes the hypothesis $(A^*)$ of a
+conditional construction, also given here, of a model of $\bb=\omega_1<\cc=\omega_2$ without winning
+S-strategies; that conditional statement is therefore vacuous. Several of these results coincide with published ones; we identify those we know of. The
 problem remains open.
 \end{abstract}
 
@@ -108,10 +111,13 @@ ZFC, a minimally generated algebra with a convergent sequence and no proper scat
 $\mathcal P(D)$.
 Section~\ref{sec:irred-omega} shows that the weight bound used for uncountable $\kappa$ fails for
 $\kappa=\omega$ for abstract Boolean algebras. Section~\ref{sec:game} restates the game of~\cite{DS} topologically and proves partial
-results for both players; its last subsection, on stage $\omega_1$, gives a dichotomy for attacks through Mathias reals
-and a model of $\bb=\omega_1<\cc=\omega_2$ without winning S-strategies that is conditional on an unproved hypothesis
-$(A^*)$. Section~\ref{sec:status} states where the attempt stopped. Nothing here is
-claimed to be new.
+results for both players. Its subsection on stage $\omega_1$ gives a dichotomy for attacks through Mathias reals
+and a model of $\bb=\omega_1<\cc=\omega_2$ without winning S-strategies that is conditional on a hypothesis
+$(A^*)$; its last subsection presents results of a second separate manuscript, also written by another AI
+agent and supplied to us by David R. MacIver, which names no author, again checked independently, with
+the proofs of its main results rewritten and its further results stated without proof: in ZFC, Player I has a rule by which he always has a legal move at stage $\omega_1$, and
+$(A^*)$ holds in no model, so the conditional model theorem is vacuous. Section~\ref{sec:status} states where
+the attempt stopped. Nothing here is claimed to be new.
 
 \section{Preliminaries}\label{sec:prelim}
 
@@ -2280,7 +2286,8 @@ without a maximal stage does not force $X_\cc$ to have no infinite closed discre
 the equivalence ``Player I wins if and only if he can always move'' in the adversarial game needs plays
 longer than $\cc$: a strictly increasing chain of subalgebras of $\mathcal P(\omega)$ has length $<\cc^+$,
 so if Player I can always move, a play of unbounded length below $\cc^+$ reaches a maximal stage. Plays
-in~\cite{DS} have length at most $\cc$, and we do not know whether the equivalence holds for them. Nothing
+in~\cite{DS} have length at most $\cc$, and we do not know whether the equivalence holds for them. Apart from
+the continuations beyond stage $\cc$ mentioned in Subsection~\ref{ss:partitions} when $\bb=\cc$, nothing
 below depends on plays longer than $\cc$.
 \end{remark}
 
@@ -3165,7 +3172,9 @@ are complementary. If some $f\in M$ bounds the germs modulo $\mathcal U$, then $
 germs are $\mathcal U$-cofinal over a directed family $\mathcal B$ of non-decreasing functions, dominating in $M$, that
 stays unbounded, then $Z$ is unsplittable; and for such $\mathcal B$, cofinality over $\mathcal B$ is the same as
 cofinality over $\omega^\omega\cap M$, since every $f\in M$ is below some member of $\mathcal B$ modulo finite. So this
-way of defeating a strategy works only when the germs along the branch are cofinal modulo the ultrafilter.
+way of defeating a strategy works only when the germs along the branch are cofinal modulo the ultrafilter. Along
+the plays of the coherent-partition rule of Subsection~\ref{ss:partitions} they never are: a single function of
+the ground model bounds them, off a finite set, for every ultrafilter (Corollary~\ref{cor:rule-germs}).
 
 \paragraph{A conditional model.} For a filter $\mathcal F$ on a countable set $P$, the Mathias--Prikry forcing $\mathbb
 M(\mathcal F)$ has conditions $(s,A)$ with $s\subseteq P$ finite and $A\in\mathcal F$, ordered by $(s',A')\le(s,A)$ if
@@ -3205,9 +3214,13 @@ $\omega_1$, the germs are $\mathcal U$-cofinal over $\mathcal B$.
 \end{definition}
 
 The hypothesis quantifies over all move functions, that is over all assignments of clopen partitions into two
-non-compact halves to the countable nodes, and involves no enumeration of $[\cc]^\omega$. \textbf{We do not know
-whether $(A^*)$ holds in any model}; the theorem below is a conditional statement, and no model without a winning
-S-strategy is claimed. Let $S^{\omega_2}_{\omega_1}=\{\gamma<\omega_2:\operatorname{cf}\gamma=\omega_1\}$.
+non-compact halves to the countable nodes, and involves no enumeration of $[\cc]^\omega$. \textbf{$(A^*)$ holds in
+no model:} by Corollary~\ref{cor:rule-germs} in Subsection~\ref{ss:partitions}, a move function that follows the
+coherent-partition rule of Theorem~\ref{thm:rule} keeps all germs bounded, and so witnesses the failure of
+$(A^*)$ in every model of ZFC and CH and for every $\mathcal B$ as above. The theorem below is kept as a record
+of the construction; its part (3), whose hypothesis is $(A^*)$, is therefore true but vacuous, parts (1) and (2)
+are unaffected (Remark~\ref{rem:conditional-vacuous}), and no model without a winning S-strategy is obtained.
+Let $S^{\omega_2}_{\omega_1}=\{\gamma<\omega_2:\operatorname{cf}\gamma=\omega_1\}$.
 
 \begin{theorem}[a conditional model]\label{thm:conditional-model}
 Assume GCH and $\diamondsuit(S^{\omega_2}_{\omega_1})$, and let $\mathcal B=\langle b_\eta:\eta<\omega_1\rangle$ be a
@@ -3304,7 +3317,9 @@ Theorem~\ref{thm:stuck}. Either way we have a
 contradiction.
 \end{proof}
 
-\paragraph{Simple plays.} The following results test $(A^*)$ on simple plays, without settling it.
+\paragraph{Simple plays.} The following results describe the graze germs, and the clopen sets, along some
+simple plays. They were written to test $(A^*)$, which fails (Corollary~\ref{cor:rule-germs});
+they remain true as statements about these plays.
 
 \begin{lemma}\label{lem:integer-discards}
 Consider a play up to $\lambda$ in which every discarded side $F_\eta$ is a set of integers.
@@ -3421,8 +3436,10 @@ meets each $K_\gamma=F_\gamma\cup\{\gamma\}$ in at most one point, so $\{\omega+
 in $X_{\omega_1}$ (Proposition~\ref{prop:positions}(3)). Under CH it is $S_i$ for some $i<\cc=\omega_1$, so by
 Lemma~\ref{lem:killing} some move of Player I below $\omega_1$ is not legal. The proposition is therefore about
 plays of move functions in a model of CH, such as the intermediate models of
-Theorem~\ref{thm:conditional-model}. We have not shown that the P-point can be chosen $\mathcal B$-Canjar, so
-$(A^*)$ is not established even for these plays.
+Theorem~\ref{thm:conditional-model}. We have not shown that the P-point can be chosen $\mathcal B$-Canjar. In any
+case these plays do not follow the coherent-partition rule, since along plays of that rule a single function
+bounds the germs modulo every ultrafilter (Corollary~\ref{cor:rule-germs}), while here they are cofinal over all
+functions.
 
 \begin{proposition}[a metric shadow]\label{prop:tree-shadow}
 Identify $\omega$ with $2^{<\omega}$, and give $2^{\le\omega}=2^{<\omega}\cup2^\omega$ its usual compact metric topology, in which the
@@ -3498,16 +3515,352 @@ closed discrete sets of this position only with clopen sets whose traces are new
 every outer model as soon as a function of the ground model bounds the graze germs
 (Corollary~\ref{cor:germ-split}), and it is unsplittable whenever the germs are cofinal over a directed family of
 non-decreasing functions that remains unbounded (Lemma~\ref{lem:germ-cofinal}). So, given a dominating family that
-stays unbounded, the ultrafilter route defeats a strategy exactly when the germs are cofinal, and Theorem~\ref{thm:conditional-model} turns this into a model of
-$\bb=\omega_1<\cc=\omega_2$ without winning S-strategies, provided that $(A^*)$ holds and that the
-preservation theorem used in its proof holds in the form stated there. For the plays of
+stays unbounded, the ultrafilter route defeats a strategy exactly when the germs are cofinal.
+Theorem~\ref{thm:conditional-model} would turn this into a model of $\bb=\omega_1<\cc=\omega_2$ without winning
+S-strategies if every move function admitted an ultrafilter as in $(A^*)$; but that hypothesis fails, so the
+theorem yields no such model (Subsection~\ref{ss:partitions}). For the plays of
 Proposition~\ref{prop:ppoint-germs} (plays of move functions whose discarded sides form a maximal almost
 disjoint family of sets of integers, which under CH are never S-game plays with legal moves) the germs are
 cofinal for a P-point, but we do not know whether it can be chosen
-$\mathcal B$-Canjar; for the plays of Proposition~\ref{prop:tree-shadow} they are bounded for every ultrafilter. Whether
-every move function, or every strategy, admits an ultrafilter with cofinal germs (let alone a $\mathcal B$-Canjar one),
-and whether some strategy keeps all germs bounded, are both open here; Lemmas~\ref{lem:no-cores}
-and~\ref{lem:killing-branch} are constraints that any strategy passing stage $\omega_1$ in such models must respect.
+$\mathcal B$-Canjar; for the plays of Proposition~\ref{prop:tree-shadow} they are bounded for every ultrafilter.
+Not every move function admits an ultrafilter with cofinal germs: by Corollary~\ref{cor:rule-germs}, a move
+function following the coherent-partition rule keeps all germs bounded, by one function for all ultrafilters.
+Lemmas~\ref{lem:no-cores} and~\ref{lem:killing-branch} are constraints that any strategy passing stage
+$\omega_1$ must respect; the rule of Theorem~\ref{thm:rule} passes stage $\omega_1$ in ZFC.
+
+\subsection{\texorpdfstring{Coherent partitions: passing stage $\omega_1$, and the failure of $(A^*)$}{Coherent partitions: passing stage omega-1, and the failure of (A*)}}\label{ss:partitions}
+
+The results of this subsection come from a separate manuscript, \emph{Coherent partitions in the Dow--Shelah
+game}, dated 14 December 2026~\cite{CP}, written by another AI agent and supplied to us by David R.
+MacIver; the manuscript names no author. It works with the topological form of the game used in this
+section and cites Subsection~\ref{ss:germs}. Its statements and proofs were checked independently here,
+and the proofs below are rewritten in the notation of this note. The main results are a rule, in ZFC, by
+which Player I always has a legal move at stage $\omega_1$ (Theorem~\ref{thm:rule}), and the fact that
+the hypothesis $(A^*)$ of Subsection~\ref{ss:germs} holds in no model (Corollary~\ref{cor:rule-germs}).
+
+\paragraph{Partitions.} In Definition~\ref{def:partitions} and Lemmas~\ref{lem:exhaust}
+and~\ref{lem:good-expand}, $X$ is a locally compact zero-dimensional Hausdorff space; in the applications it is
+a position. In such a space every compact
+set lies in a compact open set, so a family of subsets of $X$ is locally finite if and only if every
+compact open set meets only finitely many of its members.
+
+\begin{definition}\label{def:partitions}
+A \emph{partition} in $X$ is a family $\mathcal Q$ of pairwise disjoint non-empty compact open subsets of
+$X$, its \emph{blocks}; its \emph{domain} $\dom\mathcal Q=\bigcup\mathcal Q$ is open, and may be a proper
+subset of $X$. A set $A$ \emph{cuts} a block $B$ if $A$ meets $B$ and does not contain it. A partition
+$\mathcal Q$ is \emph{good} in $X$ if every compact open subset of $X$ cuts only finitely many blocks of
+$\mathcal Q$. For partitions $\mathcal Q,\mathcal R$ in $X$ we write $\mathcal Q\preceq\mathcal R$, and say
+that $\mathcal R$ \emph{almost coarsens} $\mathcal Q$, if $\dom\mathcal Q\subseteq\dom\mathcal R$ and all but
+finitely many blocks of $\mathcal Q$ are each contained in a single block of $\mathcal R$; the others are
+the \emph{exceptional} blocks. The space $X$ has property \textup{(Coh)} if there are partitions $\mathcal
+Q_\xi$ ($\xi<\omega_1$), each good in $X$, with $\mathcal Q_\xi\preceq\mathcal Q_\eta$ for $\xi<\eta<\omega_1$
+and $\bigcup_{\xi<\omega_1}\dom\mathcal Q_\xi=X$. It has property \textup{(Exp)} if every countable closed
+discrete $D\subseteq X$ has pairwise disjoint compact open neighbourhoods $V_d\ni d$ ($d\in D$) such that
+the family $(V_d)_{d\in D}$ is locally finite in $X$.
+\end{definition}
+
+In a position every partition is countable (Lemma~\ref{lem:F21}). A partition $\mathcal Q$ with $\dom\mathcal
+Q=X$ is good in $X$, since a compact open set is covered by finitely many blocks. A compact open set may
+contain infinitely many blocks of a good partition; goodness limits only the blocks that it cuts. The
+relation $\preceq$ need not be transitive, and nothing below uses transitivity. Under (Coh) the domains
+increase with $\xi$, so every compact set, being covered by the increasing open domains, lies in a single
+domain, and since $\operatorname{cf}\omega_1>\omega$ so does every countable union of compact sets.
+
+\begin{lemma}[simultaneous exhaustion]\label{lem:exhaust}
+Let $Y\subseteq X$ be open and $\sigma$-compact, and let $\mathcal Q_i$ ($i\in I$) be countably many
+partitions, each good in $X$ and with $\dom\mathcal Q_i\subseteq Y$, where $I$ is linearly ordered and
+$\mathcal Q_i\preceq\mathcal Q_j$ whenever $i<j$ in $I$. Then there is a partition $\mathcal R$ in $X$ with
+$\dom\mathcal R=Y$ and $\mathcal Q_i\preceq\mathcal R$ for every $i\in I$, such that every compact subset of
+$Y$ meets only finitely many blocks of $\mathcal R$. In particular, if $Y=X$, then $\mathcal R$ is good in
+$X$.
+\end{lemma}
+
+\begin{proof}
+\emph{The finite case.} Let $i_1<\dots<i_k$ be finitely many indices and $L\subseteq Y$ compact. We find a
+compact open $M\subseteq Y$ with $L\subseteq M$ that cuts no block of $\mathcal Q_{i_1},\dots,\mathcal
+Q_{i_k}$. Every point of the open set $Y$ has a compact open neighbourhood inside $Y$, so every compact
+subset of $Y$ lies in a compact open subset of $Y$. If $k=0$, take such a set containing $L$. Otherwise let
+$M_0\subseteq Y$ be compact open and contain $L$ and the finitely many exceptional blocks of $\mathcal
+Q_{i_j}$ for $\mathcal Q_{i_j}\preceq\mathcal Q_{i_k}$, for every $j<k$. As $\mathcal Q_{i_k}$ is good in
+$X$, $M_0$ cuts only finitely many of its blocks; let $M$ be the union of $M_0$ and these blocks, a compact
+open subset of $Y$. Then $M$ cuts no block $B$ of $\mathcal Q_{i_k}$: if $M_0$ cuts $B$ or contains it, then
+$B\subseteq M$, and otherwise $B$ misses $M_0$ and the added blocks, so it misses $M$. For $j<k$, $M$ cuts no
+block $B$ of $\mathcal Q_{i_j}$: an exceptional block lies in $M_0$, and any other lies in a block of
+$\mathcal Q_{i_k}$, which $M$ contains or misses.
+
+\emph{The general case.} Enumerate $I$ as $i(0),i(1),\dots$ (finitely many terms if $I$ is finite), and
+write $Y=\bigcup_nL_n$ with $L_n$ compact. Recursively choose compact open $M_n\subseteq Y$ containing
+$M_{n-1}\cup L_n$ (with $M_{-1}=\emptyset$) that cut no block of the partitions $\mathcal Q_{i(m)}$, $m<n$,
+using the finite case for these indices in the order of $I$. Let $\mathcal R$ consist of the non-empty sets
+$M_n\sm M_{n-1}$. They are compact open, pairwise disjoint, and their union is $Y$. Fix $m$ and a block
+$B$ of $\mathcal Q_{i(m)}$ that is cut by none of $M_0,\dots,M_m$; as $M_n$ cuts no block of $\mathcal
+Q_{i(m)}$ for $n>m$, $B$ is contained in or disjoint from every $M_n$. Being compact and contained in
+$Y=\bigcup_nM_n$, it lies in some $M_n$; for the least such $n$, $B$ misses $M_{n-1}$, so $B\subseteq M_n\sm
+M_{n-1}$, a single block of $\mathcal R$. Since $\mathcal Q_{i(m)}$ is good in $X$, each of $M_0,\dots,M_m$
+cuts only finitely many of its blocks, so $\mathcal Q_{i(m)}\preceq\mathcal R$. Finally a compact subset of
+$Y$ lies in some $M_N$ and so meets only the finitely many blocks of $\mathcal R$ with $n\le N$; if $Y=X$,
+every compact open subset of $X$ is such a set, and $\mathcal R$ is good in $X$.
+\end{proof}
+
+\begin{lemma}[preservation of goodness]\label{lem:good-preserve}
+Consider a play, and let $\mathcal Q$ be a partition in $X_\alpha$.
+\begin{enumerate}
+\item If $\mathcal Q$ is good in $X_\alpha$ and the discarded side $F_\alpha$ cuts only finitely many blocks
+of $\mathcal Q$, then $\mathcal Q$ is good in $X_{\alpha+1}$.
+\item If $\lambda>\alpha$ is a limit and $\mathcal Q$ is good in $X_\beta$ for every $\beta$ in a final
+segment of $\lambda$, then $\mathcal Q$ is good in $X_\lambda$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+The blocks are compact open in $X_\alpha$, which is open in every later position, so $\mathcal Q$ is a
+partition there. (1) Let $C\subseteq X_{\alpha+1}$ be compact open. If $\alpha\notin C$, then $C$ is a
+compact open subset of $X_\alpha$. Otherwise $C\mathbin\triangle K_\alpha$ is compact open (the set $K_\alpha$
+is compact open, hence clopen) and misses the point $\alpha$, so it is a compact open subset of $X_\alpha$.
+Let $B$ be a block cut by $C$ but not by $K_\alpha$. If $B\subseteq K_\alpha$, then $(C\mathbin\triangle
+K_\alpha)\cap B=B\sm C$, and if $B\cap K_\alpha=\emptyset$, then $(C\mathbin\triangle K_\alpha)\cap B=C\cap B$;
+in both cases $C\mathbin\triangle K_\alpha$ cuts $B$. So every block cut by $C$ is cut by $K_\alpha$ or by the
+compact open subset $C\mathbin\triangle K_\alpha$ of $X_\alpha$. Since $K_\alpha\cap X_\alpha=F_\alpha$ and
+the blocks lie in $X_\alpha$, the set $K_\alpha$ cuts the same blocks as $F_\alpha$, finitely many. (2) A
+compact open subset of $X_\lambda$ lies in one of the increasing open sets $X_\beta$, $\beta<\lambda$, and
+then in every later one; take $\beta$ in the final segment.
+\end{proof}
+
+\begin{lemma}[good partitions and closed discrete sets]\label{lem:good-expand}
+Let $\mathcal Q$ be good in $X$ and $D\subseteq\dom\mathcal Q$ closed discrete in $X$. Then each block of
+$\mathcal Q$ meets $D$ in a finite set, the blocks meeting $D$ form a locally finite family, and there are
+pairwise disjoint compact open $V_d\ni d$ ($d\in D$), each inside a block of $\mathcal Q$, forming a locally
+finite family; for every $D'\subseteq D$ the set $\bigcup_{d\in D'}V_d$ is clopen and meets $D$ in $D'$.
+Consequently \textup{(Coh)} implies \textup{(Exp)}, and in a position with \textup{(Coh)} every subset of a
+countable closed discrete set is the trace of a clopen set and every infinite closed discrete set is
+split by a clopen set; so such a position has \textup{(Sp)}.
+\end{lemma}
+
+\begin{proof}
+A block is compact, so it meets the closed discrete set $D$ finitely. Let $C$ be compact open. The blocks
+meeting $C$ and $D$ are either cut by $C$, finitely many, or contained in $C$; those of the second kind
+meet the finite set $C\cap D$ and are pairwise disjoint, so there are finitely many of them. Inside each
+block $B$, separate the finitely many points of $D\cap B$ by pairwise disjoint compact open subsets of $B$
+(possible in a zero-dimensional Hausdorff space). A compact open set meets only the sets $V_d$ lying in
+blocks that meet both it and $D$; there are finitely many such blocks, each containing finitely many $V_d$; so
+$(V_d)$ is locally finite, and a
+union of a locally finite family of closed sets is closed. Since $V_d\cap D=\{d\}$, the trace of
+$\bigcup_{d\in D'}V_d$ on $D$ is $D'$. Under (Coh), a countable $D$ lies in a single domain $\dom\mathcal
+Q_\xi$ by the remark after Definition~\ref{def:partitions}. An infinite closed discrete set contains a
+countably infinite one, $D_0$; a clopen set meeting $D_0$ in an infinite and co-infinite subset splits both
+$D_0$ and the original set.
+\end{proof}
+
+\paragraph{The rule.} In a play, Player I \emph{follows the rule} at a stage $\alpha$ with
+$\omega\le\alpha<\omega_1$ if he chooses a partition $\mathcal Q_\alpha$ in $X_\alpha$ with $\dom\mathcal
+Q_\alpha=X_\alpha$ and $\mathcal Q_\gamma\preceq\mathcal Q_\alpha$ for every $\gamma\in[\omega,\alpha)$, where
+$\mathcal Q_\gamma$ is the partition chosen at stage $\gamma$, and plays a union $V$ of blocks of $\mathcal
+Q_\alpha$ that splits the presented target or, if no target is presented, such that infinitely many blocks
+lie in $V$ and infinitely many outside it. The partitions are Player I's own bookkeeping and are not part
+of the play. A play \emph{follows the rule} if Player I follows it at every countable stage of the play.
+
+\begin{theorem}[Player I passes stage $\omega_1$]\label{thm:rule}
+The following hold in ZFC.
+\begin{enumerate}
+\item At every stage $\alpha<\omega_1$ of a play that follows the rule before $\alpha$, a partition as
+required by the rule exists, every target presented at $\alpha$ is split by a union of its blocks, and
+there is a union of its blocks with infinitely many blocks inside and infinitely many outside; such a union
+is a clopen set with two non-compact halves. So a player following the rule is never without a legal move
+below $\omega_1$, against any presented target.
+\item If a play that follows the rule reaches $\omega_1$, then $X_{\omega_1}$ has \textup{(Coh)}, witnessed
+by the chosen partitions; hence it has \textup{(Exp)}, and every infinite closed discrete subset of
+$X_{\omega_1}$ is split by a clopen set. So if stage $\omega_1$ is not maximal, Player I has a legal move
+there, whatever sequence is presented.
+\end{enumerate}
+The rule refers only to the position, the earlier chosen partitions and the presented target. It therefore
+works against arbitrarily presented targets in the adversarial game, hence in the S-game for every
+enumeration of $[\cc]^\omega$, and without targets it gives moves with two non-compact halves, as move
+functions require.
+\end{theorem}
+
+\begin{proof}
+For $\omega\le\alpha\le\omega_1$ let $(H_\alpha)$ be the statement that, along the play, $\mathcal
+Q_\gamma\preceq\mathcal Q_\delta$ for $\omega\le\gamma<\delta<\alpha$ and every $\mathcal Q_\gamma$,
+$\gamma<\alpha$, is good in $X_\alpha$; $(H_\omega)$ is empty. We show that $(H_\alpha)$ holds at every
+stage reached and that the rule can be followed at every countable stage.
+
+Let $\alpha<\omega_1$ and assume $(H_\alpha)$. The position $X_\alpha$ is countable and each of its points
+has a compact open neighbourhood, so it is $\sigma$-compact. Lemma~\ref{lem:exhaust}, with $Y=X=X_\alpha$
+and the countably many partitions $\mathcal Q_\gamma$ ($\omega\le\gamma<\alpha$), good in $X_\alpha$ by
+$(H_\alpha)$ and ordered by their indices, gives a partition as the rule requires. Any such $\mathcal
+Q_\alpha$ is good in $X_\alpha$, as its domain is $X_\alpha$; and it is infinite, since $X_\alpha$ is not
+compact (see the beginning of Subsection~\ref{ss:germs}). A union of blocks is open, and so is its
+complement, the union of the other blocks; so it is clopen. A target $S$ meets each compact block finitely,
+hence meets infinitely many blocks; dividing these into two infinite subfamilies and taking the union of
+one of them gives a clopen set splitting $S$. Without a target, divide $\mathcal Q_\alpha$ itself into two
+infinite subfamilies; each half is the union of infinitely many pairwise disjoint non-empty open sets,
+which cover it without a finite subcover, so it is not compact. This proves (1).
+
+Whichever side is discarded, $F_\alpha$ is a union of blocks of $\mathcal Q_\alpha$. So it cuts no block of
+$\mathcal Q_\alpha$, and for $\gamma<\alpha$ it cuts at most the finitely many exceptional blocks of
+$\mathcal Q_\gamma$ for $\mathcal Q_\gamma\preceq\mathcal Q_\alpha$, because any other block of $\mathcal
+Q_\gamma$ lies in a block of $\mathcal Q_\alpha$, which is contained in $F_\alpha$ or disjoint from it. By
+Lemma~\ref{lem:good-preserve}(1) every $\mathcal Q_\gamma$, $\gamma\le\alpha$, is good in $X_{\alpha+1}$,
+which gives $(H_{\alpha+1})$. At a limit $\lambda\le\omega_1$, if $(H_\delta)$ holds for all
+$\delta<\lambda$, then each $\mathcal Q_\gamma$ with $\gamma<\lambda$ is good in every $X_\delta$ with
+$\gamma<\delta<\lambda$, hence in $X_\lambda$ by Lemma~\ref{lem:good-preserve}(2); the relations $\preceq$
+concern the partitions alone. So $(H_\lambda)$ holds.
+
+By $(H_{\omega_1})$ the partitions $\mathcal Q_\alpha$ ($\omega\le\alpha<\omega_1$) are good in
+$X_{\omega_1}$ and form a $\preceq$-chain indexed by an ordinal of order type $\omega_1$, and their domains
+$X_\alpha$ cover $X_{\omega_1}$ (Proposition~\ref{prop:positions}(1)). This is (Coh), and
+Lemma~\ref{lem:good-expand} gives the rest of (2). The last paragraph of the statement holds because the
+argument used nothing about where the target came from.
+\end{proof}
+
+At stage $\omega_1$ the rule cannot be continued in the same form, since $X_{\omega_1}$ is not a union of
+pairwise disjoint compact open sets (Lemma~\ref{lem:E31}), so no partition in $X_{\omega_1}$ has domain
+$X_{\omega_1}$; what (Coh) gives at that stage, by Lemma~\ref{lem:good-expand}, is a legal move.
+
+\begin{corollary}[graze germs along the rule]\label{cor:rule-germs}
+Let $t$ be a node of countable height $\beta$ of a play that follows the rule, $\mathcal Q_\beta$ the
+partition chosen at $t$, and $P\subseteq X_\beta$ separated by compact open sets $O_z^k$. For $z\in P$ let
+$f(z)$ be the least $k$ such that $O_z^k$ lies in the block of $\mathcal Q_\beta$ containing $z$. Then along
+every play extending $t$ that follows the rule (with $\mathcal Q_\beta$ chosen at $t$), whatever Player II
+discards, for every stage $\xi\ge\beta$ of the play below $\omega_1$,
+\[g_\xi^\emptyset(z)\le f(z)\quad\text{for all but finitely many }z\in P\sm F_\xi.\]
+Consequently, let $\sigma$ be a move function that follows the rule at every node it reaches (such move
+functions exist; see the proof). For every node $t$ reached by $\sigma$, every such $P$ and $(O_z^k)$, every
+enumeration of $P$ and every non-principal ultrafilter $\mathcal U$ on $P$, the function $f$ bounds the
+germs modulo $\mathcal U$ along the $\mathcal U$-branch of $\sigma$ from $t$, and if $\mathcal U$ is
+$\mathcal B$-Canjar for a $\le^*$-directed family $\mathcal B$ of non-decreasing functions, the germs are
+not $\mathcal U$-cofinal over $\mathcal B$. Hence $(A^*)$ fails in every model of ZFC and CH containing
+$\mathcal B$, for every $\mathcal B$ allowed by its definition; the move function $\sigma$ constructed in
+that model witnesses the failure.
+\end{corollary}
+
+\begin{proof}
+\emph{The bound.} Each block of $\mathcal Q_\beta$ is a compact subset of $X_\beta$, so it meets the closed
+discrete set $P$ finitely. Let $\xi\ge\beta$ be a stage of the play. If $\xi=\beta$, then $F_\beta$ is a union
+of blocks of $\mathcal Q_\beta$ and cuts none of them. If $\xi>\beta$, then $F_\xi$ is a union of blocks of
+$\mathcal Q_\xi$ and $\mathcal Q_\beta\preceq\mathcal Q_\xi$, so $F_\xi$ cuts only exceptional blocks of
+$\mathcal Q_\beta$, finitely many. So the set $E_\xi$ of $z\in P$ whose $\mathcal Q_\beta$-block is cut by
+$F_\xi$ is finite. For $z\in P\sm(F_\xi\cup E_\xi)$, the block of $z$ is not cut by $F_\xi$ and contains the
+point $z\notin F_\xi$, so it misses $F_\xi$; hence $O_z^{f(z)}\cap F_\xi=\emptyset$ and $g_\xi^\emptyset(z)\le
+f(z)$.
+
+\emph{A move function.} Define $\sigma$, together with partitions $\mathcal Q_t$, by recursion on the height
+$\alpha\ge\omega$ of nodes $t$. If $t$ is reached by $\sigma$ (which depends only on the values of $\sigma$
+at the nodes below $t$), let $\mathcal Q_t$ be a partition with domain $X_t$ almost coarsening $\mathcal
+Q_{t|\gamma}$ for every $\gamma\in[\omega,\alpha)$, and $\sigma(t)$ a union of infinitely many of its blocks
+whose complement contains infinitely many blocks; both exist by Theorem~\ref{thm:rule}(1), as the play
+along $t$ follows the rule. At other nodes let $\sigma(t)$ be any clopen set with two non-compact halves,
+which exists by the remarks at the beginning of Subsection~\ref{ss:germs}. Every play along $\sigma$ follows
+the rule, and so does the $\mathcal U$-branch of $\sigma$ from a node reached by $\sigma$.
+
+\emph{Bounded germs.} Along the $\mathcal U$-branch of $\sigma$ from $t$ we have $P\sm F_\xi\in\mathcal U$ for
+$\xi\in[\beta,\omega_1)$. By the bound, the set of $z\in P\sm F_\xi$ with $g_\xi^\emptyset(z)\le f(z)$ is a
+cofinite subset of $P\sm F_\xi$, so it is in the non-principal ultrafilter $\mathcal U$; thus $C_\xi=\emptyset$
+witnesses that $f$ bounds the germs modulo $\mathcal U$. (If some $b\in\mathcal B$ satisfies $b\ge^*f$, for
+instance if $\mathcal B$ is dominating, this already shows that the germs never exceed $b$ modulo $\mathcal
+U$, by the remark at the end of the paragraph on graze germs; no forcing is needed.)
+
+\emph{The general case.} Suppose that $\mathcal U$ is $\mathcal B$-Canjar and that the germs are $\mathcal
+U$-cofinal over $\mathcal B$ along this branch, computed in the model $M$ under consideration. Let $N=M[Z]$
+be a generic extension of $M$ by $\mathbb M(\mathcal U)$, with generic real $Z$; then $Z$ is an infinite
+subset of $P$ with $Z\As A$ for every $A\in\mathcal U$, and $\mathcal B$ is unbounded in $N$. By
+Corollary~\ref{cor:germ-split}, applied with the bound $f\in M$, in $N$ the set $Z$ is closed discrete in
+$X_{\omega_1}$ and split by a clopen set. By Lemma~\ref{lem:germ-cofinal}, applied with the directed family
+$\mathcal B$ of non-decreasing functions, in $N$ no clopen set splits $Z$. This contradiction shows that the
+germs are not $\mathcal U$-cofinal over $\mathcal B$ when $\mathcal U$ is $\mathcal B$-Canjar.
+
+\emph{$(A^*)$.} In the definition of $(A^*)$, $\mathcal B$ is a $\le^*$-increasing sequence of
+non-decreasing functions, hence directed. Given a model $M$ of ZFC and CH containing $\mathcal B$, construct
+$\sigma$ in $M$ as above. Then no node $t$ reached by $\sigma$, set $P$, separation, enumeration and
+$\mathcal B$-Canjar ultrafilter $\mathcal U$ have the germs $\mathcal U$-cofinal over $\mathcal B$ along the
+$\mathcal U$-branch of $\sigma$ from $t$, so $(A^*)$ fails in $M$. Neither CH nor the special form of
+$\mathcal B$ beyond directedness and monotonicity was used. (If $\mathcal B$ is bounded in $M$, no filter is
+$\mathcal B$-Canjar, since a bound in $M$ remains a bound in every extension.)
+\end{proof}
+
+\begin{remark}[the conditional model]\label{rem:conditional-vacuous}
+Part (3) of Theorem~\ref{thm:conditional-model} remains true but is vacuous: each model
+$V[G_\gamma]$ satisfies ZFC and CH and contains $\mathcal B$, so by Corollary~\ref{cor:rule-germs} it does
+not satisfy $(A^*)$, and the hypothesis of (3) never holds. The theorem therefore gives no model without
+winning S-strategies, and the Reflection and Defeat steps of its proof, though valid, are never applied.
+Parts (1) and (2) do not involve $(A^*)$ and are unaffected; part (2) still rests on the preservation theorem
+whose hypotheses we have not fully verified. The construction is also unaffected: at a stage at which the
+reflected move function admits an ultrafilter as in $(A^*)$, Mathias forcing is still used. The other results
+of Subsection~\ref{ss:germs} are unaffected. Along an ultrafilter branch of a move function that follows the rule, the hypotheses of
+Lemma~\ref{lem:germ-cofinal} are never all satisfied, since Corollary~\ref{cor:germ-split}, applied with the bound
+of Corollary~\ref{cor:rule-germs}, would split the set $Z$ that the lemma makes unsplittable;
+in particular the plays of Proposition~\ref{prop:ppoint-germs}, along which the germs are cofinal over all
+functions modulo a P-point, are not plays that follow the rule.
+\end{remark}
+
+\begin{remark}[outer models]\label{rem:outer-coherent}
+Let $M\subseteq N$ be transitive models of ZFC, and in $M$ let a play of length $\omega_1^M$ follow the rule.
+If $\omega_1^M$ has uncountable cofinality in $N$, then in $N$ the position $X_{\omega_1^M}$ of this play has
+(Exp); so every infinite closed discrete subset of it in $N$, including sets not in $M$, is split by a clopen
+set of $N$. Indeed, by the paragraph on outer models in Subsection~\ref{ss:germs}, the positions computed in
+$N$ have the same points and the same base of compact open sets $[b]$, $b\in B_\alpha\sm u_\alpha$, as in $M$;
+a compact open set of $N$ is a finite union of these, hence one of them, so the positions have the same
+compact open sets in $M$ and in $N$. The blocks of the chosen partitions therefore remain compact open, and
+goodness, the relations $\preceq$ and the covering of the position by the domains $X_\alpha$ are the same
+statements in both models. A countable closed discrete $D\in N$ lies in $X_\alpha$ for some $\alpha<\omega_1^M$,
+since its points lie in the sets $X_\alpha$ and $\operatorname{cf}^N\omega_1^M>\omega$; and
+Lemma~\ref{lem:good-expand}, applied in $N$ to $\mathcal Q_\alpha$, gives the expansion. This agrees with
+Corollary~\ref{cor:germ-split}, which splits the Mathias reals for ultrafilters along such plays.
+\end{remark}
+
+\paragraph{Further results of the same manuscript.} The manuscript proves more. We checked these further
+proofs independently as well, but we only state the results here and do not reproduce the arguments. For a
+position $X$ let $\mathcal D_X$ be the family of sets $A\subseteq\omega$ that are closed discrete in $X$
+(equivalently, by Proposition~\ref{prop:positions}(3), $A\cap F_\gamma$ is finite for every earlier
+discarded side $F_\gamma$); it is a \emph{P-ideal} if every countable subfamily has an upper bound in
+$\mathcal D_X$ modulo finite sets. A \emph{continuation} of $X$ is a play from $X$ in which every move is a
+clopen set with two non-compact halves; it is \emph{restricted} if at every move at least one of the two
+halves is $\sigma$-compact, whichever half is discarded.
+\begin{enumerate}
+\item (An exact test.) If $X$ has (Coh), then $\mathcal D_X$ is a P-ideal if and only if every restricted
+continuation of $X$ of countable length ends in a position with (Exp). When $\mathcal D_X$ is not a P-ideal,
+a continuation of length $\omega$ whose discarded sides are pairwise disjoint $\sigma$-compact clopen subsets
+of $X$ ends without (Exp); its moves are chosen by Player I (they can be made legal for suitably presented
+targets), so it is a bad play, not a strategy for Player II.
+\item (Another $\omega_1$ moves.) If $X$ has (Coh) and $\mathcal D_X$ is a P-ideal, then from $X$ Player I
+can answer arbitrary targets at each of the next $\omega_1$ moves (unless a maximal stage occurs earlier),
+and the position after these $\omega_1$ moves again has (Coh), so he has a legal move there too. It is not
+shown that the corresponding family is again a P-ideal at that position.
+\item (When $\bb>\omega_1$.) If $\bb>\omega_1$, then for every play that follows the rule and reaches
+$\omega_1$, $\mathcal D_{X_{\omega_1}}$ is a P-ideal, so the previous item applies and Player I can answer
+arbitrary targets through stage $\omega_1\cdot2$. This consequence is not stated in the manuscript; it follows from its remark that
+fewer than $\bb$ compact open sets suffice, and directly as follows. Every compact open subset of
+$X_{\omega_1}$ lies in a countable position (Lemma~\ref{lem:sigma}(3)), which has only countably many compact
+open sets, so $X_{\omega_1}$ has at most $\aleph_1<\bb$ of them. Given $A_n\in\mathcal D_{X_{\omega_1}}$,
+choose $g\in\omega^\omega$ with $\max(A_n\cap C)\le g(n)$ for all but finitely many $n$, for each compact
+open $C$; then $\bigcup_n(A_n\sm(g(n)+1))$ meets every compact open set finitely and almost contains every
+$A_n$.
+\item (A losing position at stage $\bb$.) Identify $\omega$ with $\omega\times\omega$, with rows
+$R_n=\{n\}\times\omega$, and let $(f_\xi)_{\xi<\bb}$ be an unbounded family of non-decreasing functions in
+$\omega^\omega$ with $f_\eta<^*f_\xi$ for $\eta<\xi$. There is a play of length $\bb$ from $X_\omega$, with
+moves having two non-compact halves, whose discarded side at the $\xi$-th move is the strip
+$\{(n,j):j\le f_\xi(n)\}$ together with all points added at earlier moves. The position $X$ it reaches at
+stage $\bb$ has (Exp); $\mathcal D_X$ consists of the sets of integers meeting only finitely many rows, so it
+is not a P-ideal; and for every clopen $V\subseteq X$ exactly one of $V$ and $X\sm V$, its \emph{small} side, meets the set of
+added points in a bounded set and is the union of a compact open set and a set of integers lying in finitely
+many rows. Suppose that from $X$ on Player II always discards the side whose trace on $X$ is small. In the
+adversarial game, with Player II presenting the targets, this yields within $\omega+1$ further moves an
+unsplittable target: Player I can answer the targets of the first $\omega$ further moves, but not the one
+presented after them. If $\bb=\cc$, the position $X$ lies at stage $\cc$, and these further moves, which go
+beyond the plays of length at most $\cc$ considered here, are moves of the topological play. In the S-game, if $\bb<\cc$ and the play up to $X$ is legal for the enumeration, no
+strategy of Player I for which $X$ is a $\sigma$-node is a winning S-strategy for that enumeration; when $\bb<\cc$ the strip play is legal for some enumeration fitted to the play, which lists first, in the order of $\xi$, the sets $\{(n,f_\xi(n)),(n,f_\xi(n)+1):n<\omega\}$, each split by the $\xi$-th move. When $\bb=\omega_1$, the
+functions $f_\xi$ can be chosen so that the play up to $X=X_{\omega_1}$, against these targets or without targets, follows the rule of
+Theorem~\ref{thm:rule}; so a position reached by the rule, which has (Coh) and (Exp), can be one from which
+Player II wins the adversarial game (in the topological sense of the previous sentence if
+$\bb=\omega_1=\cc$), and these properties at stage $\omega_1$ are not an invariant that
+guarantees a win. The weight $\bb$ of $X$ is the least possible: in the adversarial game, from a position
+with (Exp) and weight less than $\bb$, Player I can answer arbitrary targets for any countable number of
+further moves.
+\end{enumerate}
+The position $X$ of the last item arises from Player I's own choices, since the strips are his moves, and in
+the S-game the enumeration is fitted to the play. Nothing here gives Player II a way to force a play to reach
+$X$, or a position like it, against a given strategy of Player I, and nothing here shows that Player I has
+no winning strategy in either game.
 
 \section{Status}\label{sec:status}
 
@@ -3547,8 +3900,11 @@ reaches carries an unsplittable set, and then along a single forced continuation
 (Theorems~\ref{thm:stuck} and~\ref{thm:target}). Player I is never stuck before the first stage at which
 property (P) fails, and that stage, if it exists, is a limit of uncountable cofinality, so at least
 $\omega_1$ (Corollaries~\ref{cor:F24} and~\ref{cor:E5}); in positions $X_\lambda$ with $|\lambda|<\bb$,
-sequences of points of countable character can be split (Proposition~\ref{prop:E51}). The first stage at
-which Player I might be stuck is therefore $\omega_1$. At stage $\omega_1$ the position is not paracompact
+sequences of points of countable character can be split (Proposition~\ref{prop:E51}). So no strategy
+is stuck before stage $\omega_1$. But Player I has a rule in ZFC, the coherent-partition rule
+of Theorem~\ref{thm:rule}, under which every play that reaches $\omega_1$ has there the properties (Coh) and
+(Exp) of Subsection~\ref{ss:partitions}; then every target at stage $\omega_1$ is split by a clopen set, so
+Player I passes stage $\omega_1$, against arbitrary targets and in the S-game for every enumeration. At stage $\omega_1$ the position is not paracompact
 (Lemma~\ref{lem:E31}) and admits no compact-fibred map to an ordinal (Proposition~\ref{prop:E42}), and if
 $\mathfrak p>\omega_1$ (which implies $\bb>\omega_1$) it is not a sum of countably compact clopen pieces
 (Proposition~\ref{prop:F26}); a configuration of weight $\aleph_1$ that no extension with a one-point split
@@ -3556,10 +3912,19 @@ set can split exists in ZFC (Theorem~\ref{thm:plank}). Under a $P_\cc$-point, Pl
 which some target survives at every stage below $\cc$ (Theorem~\ref{thm:H4}). At stage $\omega_1$, a Mathias real for an
 ultrafilter along a branch is split as soon as a ground-model function bounds the graze germs, and is unsplittable when
 the germs are cofinal over a dominating family that stays unbounded (Corollary~\ref{cor:germ-split},
-Lemma~\ref{lem:germ-cofinal}); this gives a model of $\bb=\omega_1<\cc=\omega_2$ without winning S-strategies, but only
-under the hypothesis $(A^*)$, which we could not prove, and assuming a preservation theorem whose exact
-hypotheses we have not verified (Theorem~\ref{thm:conditional-model}). We know neither a strategy
-for Player I that passes stage $\omega_1$ when $\bb=\omega_1<\cc$ nor a way to defeat every strategy.
+Lemma~\ref{lem:germ-cofinal}). Theorem~\ref{thm:conditional-model} turns this into a model of
+$\bb=\omega_1<\cc=\omega_2$ without winning S-strategies under the hypothesis $(A^*)$; but $(A^*)$ is false in
+every model, since along plays of the rule one ground-model function bounds all the germs
+(Corollary~\ref{cor:rule-germs}), so that part of the theorem is vacuous and gives no model. So having a
+legal move at the first uncountable stage is no longer an obstacle; the further results of the manuscript
+stated in Subsection~\ref{ss:partitions} concern what comes after it. When $\bb>\omega_1$, plays of the rule can be continued against arbitrary targets
+through stage $\omega_1\cdot2$. One difficulty appears when the discarded sides trace an unbounded
+scale at an uncountable limit: discards following an unbounded $\le^*$-increasing family of length $\bb$ give a
+position at stage $\bb$ with (Exp) from which Player II, presenting the targets, forces an unsplittable target
+within $\omega+1$ moves (if $\bb=\cc$, in the topological play beyond stage $\cc$), and which, when $\bb<\cc$ and the play to it is legal for the enumeration, no winning
+S-strategy can pass through; when $\bb=\omega_1$ it is reached by a play of the rule. That position arises from
+Player I's own choices, and we know neither a winning strategy for Player I when $\bb<\cc$ nor a way to defeat
+every strategy.
 
 Efimov's problem remains open: this note gives neither an Efimov space in ZFC nor a model of set theory
 without Efimov spaces.
@@ -3571,6 +3936,10 @@ without Efimov spaces.
 
 \bibitem{BD} W.~Brian and A.~Dow, Small cardinals and small Efimov spaces, arXiv:1901.06055 (2019).
 (Checked against the arXiv version only; journal details not checked.)
+
+\bibitem{CP} \emph{Coherent partitions in the Dow--Shelah game}, manuscript dated 14 December 2026, written by
+another AI agent and supplied by David R.~MacIver; it names no author. (Unpublished; its statements and proofs
+were checked independently here.)
 
 \bibitem{Dow05} A.~Dow, Efimov spaces and the splitting number, \emph{Topology Proc.} 29 (2005)
 105--113. (Not checked against the original.)
