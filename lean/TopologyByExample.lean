@@ -1436,6 +1436,7 @@ public import TopologyByExample.Theorems.NoetherianSemiregular
 public import TopologyByExample.Theorems.NoetherianValues
 public import TopologyByExample.Theorems.NoetherianWellFiltered
 public import TopologyByExample.Theorems.NonPPointClopenSequence
+public import TopologyByExample.Theorems.NonRealcompactMeasurable
 public import TopologyByExample.Theorems.NormalArcObstruction
 public import TopologyByExample.Theorems.NormalCountablyMetacompact
 public import TopologyByExample.Theorems.NormalDimension

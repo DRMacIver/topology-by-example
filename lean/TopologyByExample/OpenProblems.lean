@@ -5,6 +5,7 @@ Authors: David R. MacIver
 -/
 module
 
+public import TopologyByExample.OpenProblems.Conditional.MeasurableCardinal
 public import TopologyByExample.OpenProblems.Conditional.Splits
 public import TopologyByExample.OpenProblems.Conditional.UnderDiamond
 public import TopologyByExample.OpenProblems.Conditional.UnderMartinsAxiom
