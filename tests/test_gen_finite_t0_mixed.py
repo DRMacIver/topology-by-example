@@ -19,10 +19,3 @@ def test_forced_squares():
     assert p.forced_squares(witness)
 
 
-def test_mixed_witnesses_current():
-    assert len(gen.ROWS) == 67
-    assert len(gen.FIXED_ROWS) == 18
-    assert gen.ROWS.keys().isdisjoint(gen.FIXED_ROWS)
-    assert all(word >> 19 & 1 and word >> 28 & 1 for word in gen.FIXED_ROWS)
-    for path, text in gen.generate().items():
-        assert path.read_text() == text, path

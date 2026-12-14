@@ -553,42 +553,18 @@ def _resolve_contributor_names(records: list[SolutionRecord]) -> list[SolutionRe
 
 def load_solutions(path: Path | None) -> list[SolutionRecord]:
     """Parse and validate verified resolutions from a per-problem directory
-    (``data/open-problems/solutions/*.yaml``) or a legacy single ``solutions.yaml`` file."""
+    (``data/open-problems/solutions/*.yaml``)."""
     if path is None or not path.exists():
         return []
+    if not path.is_dir():
+        raise ValueError(f"{path}: expected a directory of per-problem solution files")
     out: list[SolutionRecord] = []
     seen_ids: set[str] = set()
-    if path.is_dir():
-        yaml_files = sorted(
-            p for p in path.iterdir() if p.is_file() and p.suffix in (".yaml", ".yml")
-        )
-        for f in yaml_files:
-            raw = safe_load_yaml(f.read_text(encoding="utf-8"))
-            if raw is None:
-                raise ValueError(f"{f}: empty solution file")
-            out.append(
-                _parse_solution_entry(
-                    raw,
-                    source=str(f),
-                    seen_ids=seen_ids,
-                    expected_pid=f.stem,
-                )
-            )
-        return _resolve_contributor_names(out)
-    if not path.is_file():
-        return []
-    raw = safe_load_yaml(path.read_text(encoding="utf-8"))
-    if raw is None:
-        return []
-    if not isinstance(raw, dict):
-        raise ValueError(f"{path}: expected a YAML mapping with a 'solutions' list")
-    items = raw.get("solutions")
-    if items is None:
-        return []
-    if not isinstance(items, list):
-        raise ValueError(f"{path}: 'solutions' must be a list")
-    for idx, entry in enumerate(items, 1):
-        out.append(_parse_solution_entry(entry, source=f"{path}: solutions[{idx}]", seen_ids=seen_ids))
+    for f in sorted(p for p in path.iterdir() if p.is_file() and p.suffix in (".yaml", ".yml")):
+        raw = safe_load_yaml(f.read_text(encoding="utf-8"))
+        if raw is None:
+            raise ValueError(f"{f}: empty solution file")
+        out.append(_parse_solution_entry(raw, source=str(f), seen_ids=seen_ids, expected_pid=f.stem))
     return _resolve_contributor_names(out)
 
 

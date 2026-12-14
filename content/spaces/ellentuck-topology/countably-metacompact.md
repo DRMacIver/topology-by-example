@@ -1,7 +1,18 @@
 ---
-value: unknown
-problem: ellentuck-countable-metacompactness
+value: false
+status: lean
+lean: TopologyByExample.Ellentuck.not_countablyMetacompactSpace
 ---
-Countable metacompactness of the Ellentuck space is
-[equivalent to that of van Douwen's space $\Omega$](results/van-douwen-omega.md),
-the subject of a [question of van Douwen and Scott](../../problems/ellentuck-countable-metacompactness.md).
+Identify $\mathbb{N}$ with $\mathbb{N} \times \mathbb{N}$ by a pairing function, so that for $f : \mathbb{N} \to \mathbb{N}$ and $k \in \mathbb{N}$ the tail $\{(i, f(i)) : i \ge k\}$ of the graph of $f$ is an infinite subset of $\mathbb{N}$. Call $A \subseteq \mathbb{N}$ a *partial graph* if it never contains two pairs $(i, j)$ and $(i, j')$ with $j \ne j'$.
+
+*Colours.* Identify $\mathbb{N}$ with $\mathbb{Z}$ by a bijection. Call $f, g \in \mathbb{N}^{\mathbb{N}}$ equivalent if $f(i) - g(i)$ is eventually equal to a constant integer, fix a representative $\bar f$ of each class, and let $C_k$, for $k \in \mathbb{Z}$, be the set of $f$ with $f(i) = \bar f(i) + k$ for all large $i$. The sets $C_k$ cover Baire space $\mathbb{N}^{\mathbb{N}}$, and adding $k - j$ to every coordinate is a homeomorphism carrying $C_j$ into $C_k$; since $\mathbb{N}^{\mathbb{N}}$ is not meagre in itself, no $C_k$ is meagre. Two functions in different classes $C_k$ never agree eventually. Re-index the classes by $\mathbb{N}$.
+
+*The closed sets.* Let $F_n$ be the set of partial graphs that contain a tail of the graph of some $f \in C_m$ with $m \ge n$. The sets $F_n$ decrease. Each is closed: a point that is not a partial graph has a basic neighbourhood, with a stem of two conflicting pairs, consisting of non-partial-graphs; and if a partial graph $A$ is not in $F_n$, no infinite subset of $A$ is in $F_n$ either, so $[\emptyset, A]$ misses $F_n$. The intersection is empty: a partial graph containing tails of the graphs of $f \in C_m$ and $g \in C_l$ forces $f$ and $g$ to agree eventually, so $m = l$, and $A$ cannot lie in $F_{m+1}$.
+
+*No open enlargements with empty intersection.* Let open sets $U_n \supseteq F_n$ be given. For a stage $n$, a finite partial graph $p$ (the stem) and a cutoff $i$ above all elements of $p$, every $f \in C_n$ gives the point $p \cup \{(j, f(j)) : j \ge i\}$ of $F_n \subseteq U_n$, so some basic neighbourhood of it lies in $U_n$. Since $C_n$ is nonmeagre and there are only countably many finite blocks, one finite nonempty block $b$ works for a nonmeagre set of $f$: $b$ lies in the tail of the graph of $f$ from $i$ on, and every infinite $B$ with $p \cup b \subseteq B \subseteq p \cup \{(j, f(j)) : j \ge i\}$ lies in $U_n$. Fix such a block $b(n, p, i)$ for every triple.
+
+Now build stems $p_0 \subseteq p_1 \subseteq \cdots$ and reservoirs $S_0 \supseteq S_1 \supseteq \cdots$, with $p_n \subseteq S_n$, keeping the invariant that for every $n$ and $p$ infinitely many of the blocks $b(n, p, i)$ lie inside the current reservoir. Start with $p_0 = \emptyset$ and $S_0 = \mathbb{N}$. At stage $n$, choose a cutoff $i$ above $p_n$ and above $n$ with $b(n, p_n, i) \subseteq S_n$. By a Baire category argument in $\mathbb{N}^{\mathbb{N}}$, a residual set of $f$ match infinitely many of the blocks in each of the countably many supplies, so the invariant survives intersecting the reservoir with a tail of the graph of a generic $f$; as the good functions for $b(n, p_n, i)$ form a nonmeagre set, one such $f$ is also generic. Put $p_{n+1} = p_n \cup b(n, p_n, i)$ and $S_{n+1} = S_n \cap (p_n \cup \{(j, f(j)) : j \ge i\})$. Then every infinite set between $p_{n+1}$ and $S_{n+1}$ lies in $U_n$, and $p_{n+1}$ has an element above $n$.
+
+The union $Y$ of the stems is infinite, and for each $n$ it lies between $p_{n+1}$ and $S_{n+1}$, so $Y \in U_n$. Hence $\bigcap_n U_n \ne \emptyset$, and the space is not countably metacompact by the [characterisation through decreasing closed sets](../../theorems/countably-metacompact-decreasing-closed-sets.md). $\blacksquare$
+
+By the [equivalence with van Douwen's space](results/van-douwen-omega.md), $\Omega$ is not countably metacompact either.

@@ -7,7 +7,8 @@ module
 
 public import TopologyByExample.Axioms.Independence.CH
 public import TopologyByExample.Axioms.Independence.MartinAxiomAleph1
-public import TopologyByExample.OpenProblems.Solutions.CompactAbelian.DeterminedIffMetrizable
+public import TopologyByExample.OpenProblems.Opit2Ch38To55
+public import TopologyByExample.Theorems.CompactAbelian.DeterminedIffMetrizable
 public import TopologyByExample.OpenProblems.Solutions.TbeOp2831.NullSets
 public import TopologyByExample.OpenProblems.Solutions.TbeOp2831.ProductWeight
 

@@ -1,0 +1,16 @@
+problem_id: TBE-OP-5963
+resolution: disproved
+date: '2026-12-14'
+contributor: David R. MacIver
+github: DRMacIver
+agent: Claude Code
+model: Claude Opus 5.5
+lean_declaration: TopologyByExample.OpenProblems.Solutions.TbeOp5963.disproved
+notes: >-
+  No: composition is discontinuous. Conditional coordinate swaps of complete
+  dyadic Erdős space (exchange two coordinates exactly when they carry two given
+  nonzero values) are norm-preserving homeomorphisms and extend over the point at
+  infinity. A swap of two far coordinates is uniformly small; a swap of the first
+  coordinate with a far one fixes the bounded part of a given compact set and
+  moves points near infinity only slightly; their composite moves a fixed point
+  a definite distance.
