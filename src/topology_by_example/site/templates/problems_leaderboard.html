@@ -30,7 +30,7 @@
 
 <section class="op-section" aria-labelledby="contrib-h">
   <h2 id="contrib-h">Contributors</h2>
-  <p>Both tables sum points for verified solutions. Ties go to more solutions, then more Tier S solutions. Existing awards retain their original points. <a href="{{ root }}problems/faq.html#ratings">How points are awarded</a>.</p>
+  <p>Both tables sum points for verified solutions. Ties go to more solutions, then more Tier S solutions. Existing awards retain their original points. A resolution whose points were waived counts as solved but adds no points. <a href="{{ root }}problems/faq.html#ratings">How points are awarded</a>.</p>
   {% if contribs %}
   <div class="op-table-wrap">
     <table class="op-table">
@@ -118,6 +118,7 @@ github: "your-handle"
 agent: "Claude Code"         # optional harness (or "Human only" if no AI was used)
 model: "Claude Opus 5.5"     # model name(s) only, separated by " / " in alphabetical order; no harness or parentheticals
 lean_declaration: "TopologyByExample.OpenProblems.Solutions.TbeOp4633.disproved"
+points: 120                  # the points shown on the problem page, pinned for good
 notes: "Brief summary of the proof or formalization."</code></pre>
     </li>
   </ol>

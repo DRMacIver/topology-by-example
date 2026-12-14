@@ -41,7 +41,7 @@
         <td class="op-cell-id"><a href="{{ root }}{{ p.page_path }}"><code>{{ p.id }}</code></a></td>
         <td><span class="op-pill op-pill-tier op-tier-{{ p.tier|lower }}">{{ p.tier }}</span></td>
         <td>{{ p.difficulty if p.difficulty != "unknown" else "Unrated" }}</td>
-        <td>{{ p.points }}</td>
+        <td>{{ "waived" if p.points_waived else p.points }}</td>
         <td><a href="{{ root }}{{ p.page_path }}">{{ p.title|notation }}</a>{% if p.origin_authors %}<span class="op-authors"> — {{ p.origin_authors|join(", ") }}</span>{% endif %}</td>
         <td><span class="op-pill op-pill-type">{{ p.logical_type }}</span></td>
         <td>{{ p.provenance_label }}</td>

@@ -38,7 +38,12 @@ lean_declaration: "TopologyByExample.OpenProblems.Solutions.TbeOp4633.disproved"
 forcing_declaration: ""          # optional; required for non-ZFC consistency/independence resolutions
 pr_url: "https://github.com/..." # optional
 notes: "Short description of the proof or formalization."
+points: 120                      # the award, pinned when solved; see "Leaderboard points"
+points_waived: false             # optional; see below
 ```
+
+With `points_waived: true` the problem is marked solved everywhere, but the resolution adds 0 points to
+every leaderboard total (contributor and model boards); its page shows the resolution with points waived.
 
 The filename stem must match `problem_id` exactly (`TBE-OP-4633.yaml` ↔ `problem_id: TBE-OP-4633`).
 The site build, leaderboard, and `tools/pick_problem.py` aggregate every `*.yaml` file in this directory automatically.
@@ -47,9 +52,16 @@ The site build, leaderboard, and `tools/pick_problem.py` aggregate every `*.yaml
 
 The problem page shows the award for a verified resolution. The
 [rating rubric](../../../notes/open-problems-survey/README.md#rating-an-open-problem)
-explains how importance and mathematical difficulty determine it. Leave ratings
-and points out of solution submissions. Both leaderboards use the same award,
-including the original points for solutions recorded before the scoring change.
+explains how importance and mathematical difficulty determine it. Leave ratings out
+of solution submissions. Each record pins its award in `points`: the problem's
+rating in the catalogue as it stands before the change that solves it (the points
+shown on the problem page). Awards never change afterwards, whatever happens to
+the rating; solutions recorded before the scoring change keep their original
+points through the catalogue's `legacy_points` and need no `points` key. On pull
+requests CI runs `tools/check_solution_points.py --base <base>`, which fails if an
+existing award changes or a new record's pin differs from the base catalogue's
+rating (so re-rating a problem in the change that solves it gains nothing). Both
+leaderboards use the same award.
 
 ### Formatting the `model` field
 

@@ -73,6 +73,16 @@ jobs:
       - name: Tests
         run: uv run pytest
 
+      # Open-problem awards are pinned when a problem is solved: no existing award may change,
+      # and a new solution pins the rating of the base catalogue (data/open-problems/solutions/).
+      - name: Solution awards pinned against the base
+        if: github.event_name == 'pull_request'
+        run: |
+          # The checkout is the shallow merge commit; its first parent is the base branch tip.
+          base=$(git cat-file -p HEAD | sed -n 's/^parent //p' | head -n 1)
+          git fetch --no-tags --depth=1 origin "$base"
+          uv run tools/check_solution_points.py --base "$base"
+
   lean:
     name: Lean (lake build --wfail, lake lint)
     runs-on: ubuntu-latest

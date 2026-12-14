@@ -13,3 +13,4 @@ notes: >-
   Remove their pairwise intersections within each family to obtain a Gδ
   subspace containing the given subspace. Restrict the disjoint open
   expansions there to the original subspace.
+points: 20

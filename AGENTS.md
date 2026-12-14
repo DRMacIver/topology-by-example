@@ -126,7 +126,8 @@ conventions for disclosure and is transparent wherever a convention is unclear.
 - **Open-problems leaderboard credit (`data/open-problems/solutions/<PROBLEM-ID>.yaml`)**: whenever work in
   this repository (external contributor PRs, or in-house monographs/constructions/theorems) resolves an open
   problem listed in `notes/open-problems-survey/catalogue.json`, add a per-problem YAML file
-  `data/open-problems/solutions/<PROBLEM-ID>.yaml` (see `data/open-problems/solutions/README.md`). Put the Lean
+  `data/open-problems/solutions/<PROBLEM-ID>.yaml` (see `data/open-problems/solutions/README.md`), pinning
+  its award in `points` (the problem's rating before the change; never edit an existing award). Put the Lean
   proof under `lean/TopologyByExample/OpenProblems/Solutions/` — do **not** edit `lean/TopologyByExample.lean`
   or `lean/TopologyByExample/OpenProblems/Solutions.lean`, as `lean/lakefile.toml` builds all modules under
   `OpenProblems/Solutions/` automatically via `globs`, keeping concurrent PRs conflict-free. The main library and generated checks must never import

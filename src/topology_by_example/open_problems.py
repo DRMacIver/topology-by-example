@@ -111,6 +111,11 @@ class SolutionRecord:
     forcing_declaration: str = ""
     pr_url: str = ""
     notes: str = ""
+    # The problem counts as solved, but the resolution earns no leaderboard points.
+    points_waived: bool = False
+    # The award pinned when the problem was solved (``points`` in the YAML); ``None`` only for a
+    # waived record or a problem whose award is frozen in the catalogue's ``legacy_points``.
+    points: int | None = None
 
     @property
     def resolution_label(self) -> str:
@@ -182,8 +187,28 @@ class OpenProblemEntry:
 
     @property
     def points(self) -> int:
-        if self.is_solved and self.legacy_points is not None:
+        """The award: pinned in the solution record once solved (0 when waived, the frozen
+        ``legacy_points`` award for early solutions), otherwise the live catalogue rating."""
+        if self.solution is None:
+            return problem_points(self.tier, self.difficulty)
+        if self.solution.points_waived:
+            return 0
+        if self.legacy_points is not None:
             return self.legacy_points
+        assert self.solution.points is not None  # enforced by load_open_problems_catalogue
+        return self.solution.points
+
+    @property
+    def points_waived(self) -> bool:
+        return self.solution is not None and self.solution.points_waived
+
+    @property
+    def nominal_points(self) -> int:
+        """The award the problem would carry if its points were not waived."""
+        if self.solution is not None and self.legacy_points is not None:
+            return self.legacy_points
+        if self.solution is not None and self.solution.points is not None:
+            return self.solution.points
         return problem_points(self.tier, self.difficulty)
 
     @property
@@ -520,6 +545,14 @@ def _parse_solution_entry(
         raise ValueError(f"{source} ({pid}): missing contributor")
     if not decl:
         raise ValueError(f"{source} ({pid}): missing lean_declaration")
+    waived = entry.get("points_waived", False)
+    if not isinstance(waived, bool):
+        raise ValueError(f"{source} ({pid}): points_waived must be true or false")
+    pinned = entry.get("points")
+    if pinned is not None and (type(pinned) is not int or pinned < 0):
+        raise ValueError(f"{source} ({pid}): points must be a non-negative integer")
+    if waived and pinned not in (None, 0):
+        raise ValueError(f"{source} ({pid}): a record with points_waived pins 0 points")
     return SolutionRecord(
         problem_id=pid,
         resolution=res,
@@ -532,6 +565,8 @@ def _parse_solution_entry(
         forcing_declaration=str(entry.get("forcing_declaration") or "").strip(),
         pr_url=str(entry.get("pr_url") or "").strip(),
         notes=str(entry.get("notes") or "").strip(),
+        points_waived=waived,
+        points=pinned,
     )
 
 
@@ -658,6 +693,17 @@ def load_open_problems_catalogue(
 
     if unknown_awards := sorted(set(legacy) - set(by_id)):
         raise ValueError(f"legacy_points references unknown problem IDs {unknown_awards}")
+    for sol in solutions_list:
+        frozen = legacy.get(sol.problem_id)
+        if frozen is not None and sol.points is not None and not sol.points_waived and sol.points != frozen:
+            raise ValueError(
+                f"{sol.problem_id}: pinned points {sol.points} differ from the frozen legacy award {frozen}"
+            )
+        if frozen is None and sol.points is None and not sol.points_waived:
+            raise ValueError(
+                f"{sol.problem_id}: solution record must pin its award (`points: N`, the problem's "
+                "rating when solved) or set `points_waived: true`"
+            )
     unknown_sols = sorted(set(sol_by_id) - set(by_id))
     if unknown_sols:
         raise ValueError(f"solutions ledger references unknown problem_id(s): {', '.join(unknown_sols)}")
