@@ -21,6 +21,7 @@ If every translation caused a contact, a free ultrafilter on the varying
 factor `z` would select a pair for each multiplier. No pair can be selected
 twice, contradicting finiteness of the patterns.
 
+The subgroup and exclusion refinements are by Codex (OpenAI GPT-6).
 This file was written by Codex (OpenAI GPT-6.3 Astra) under the direction of Evgenii Pavlov.
 -/
 
@@ -88,21 +89,25 @@ private theorem common_contacts {a b : M.G} (hab : a ≠ b) (x y : V M A)
     | block _ => simp [shift, Touch]
     | leaf v => exact he u v
 
-/-- A translate of one finite pattern of ordinary vertices avoids all contacts
-with another, including coincidences of vertices. -/
-public theorem avoid (D E : Set (V M A)) (hd : D.Finite) (he : E.Finite)
-    (hd' : ∀ a, V.apex a ∉ D) (he' : ∀ a, V.apex a ∉ E) :
-    ∃ g : M.G, ∀ x ∈ D, ∀ y ∈ E, ¬ Touch (shift g x) y := by
+private theorem avoid_in (H : Subgroup M.G) [Infinite H]
+    (D E : Set (V M A)) (hd : D.Finite) (he : E.Finite)
+    (hd' : ∀ a, V.apex a ∉ D) (he' : ∀ a, V.apex a ∉ E)
+    (K : Set M.G) (hk : K.Finite) :
+    ∃ g : M.G, g ∈ H ∧ g ∉ K ∧ ∀ x ∈ D, ∀ y ∈ E, ¬ Touch (shift g x) y := by
   by_contra h
   push Not at h
   let : Finite D := hd.to_subtype
   let : Finite E := he.to_subtype
-  have select (a : M.G) : ∃ p : ↥D × ↥E,
-      ∀ᶠ z in hyperfilter M.G, Touch (shift (a * z) p.1.val) p.2.val := by
-    apply (Ultrafilter.eventually_exists_iff (f := hyperfilter M.G)
-      (P := fun (p : ↥D × ↥E) z ↦ Touch (shift (a * z) p.1.val) p.2.val)).mp
-    refine Eventually.of_forall fun z ↦ ?_
-    obtain ⟨x, hx, y, hy, hxy⟩ := h (a * z)
+  have select (a : H) : ∃ p : ↥D × ↥E,
+      ∀ᶠ (z : H) in hyperfilter H, Touch (shift (a.val * z.val) p.1.val) p.2.val := by
+    apply (Ultrafilter.eventually_exists_iff (f := hyperfilter H)
+      (P := fun (p : ↥D × ↥E) (z : H) ↦ Touch (shift (a.val * z.val) p.1.val) p.2.val)).mp
+    have hinj : Function.Injective (fun z : H ↦ a.val * z.val) :=
+      fun _ _ e ↦ Subtype.ext (mul_left_cancel e)
+    have hK : ∀ᶠ (z : H) in hyperfilter H, a.val * z.val ∉ K :=
+      Ultrafilter.compl_mem_iff_notMem.mpr (hk.preimage hinj.injOn).notMem_hyperfilter
+    filter_upwards [hK] with z hz
+    obtain ⟨x, hx, y, hy, hxy⟩ := h (a.val * z.val) (H.mul_mem a.property z.property) hz
     exact ⟨(⟨x, hx⟩, ⟨y, hy⟩), hxy⟩
   choose p hp using select
   apply not_injective_infinite_finite p
@@ -112,6 +117,26 @@ public theorem avoid (D E : Set (V M A)) (hd : D.Finite) (he : E.Finite)
   rw [heq] at ha
   have hx (c : A) : (p b).1.val ≠ V.apex c := fun h ↦ hd' c (h ▸ (p b).1.property)
   have hy (c : A) : (p b).2.val ≠ V.apex c := fun h ↦ he' c (h ▸ (p b).2.property)
-  exact (common_contacts hab _ _ hx hy).notMem_hyperfilter (ha.and (hp b))
+  have hf := common_contacts (a := a.val) (b := b.val) (fun e ↦ hab (Subtype.ext e)) _ _ hx hy
+  exact (hf.preimage (Subtype.val_injective (p := (· ∈ H))).injOn).notMem_hyperfilter
+    (ha.and (hp b))
+
+/-- A translate of one finite pattern of ordinary vertices avoids all contacts
+with another, including coincidences of vertices. -/
+public theorem avoid (D E : Set (V M A)) (hd : D.Finite) (he : E.Finite)
+    (hd' : ∀ a, V.apex a ∉ D) (he' : ∀ a, V.apex a ∉ E) :
+    ∃ g : M.G, ∀ x ∈ D, ∀ y ∈ E, ¬ Touch (shift g x) y := by
+  let : Infinite (⊤ : Subgroup M.G) := Infinite.of_injective
+    (fun g : M.G ↦ (⟨g, trivial⟩ : (⊤ : Subgroup M.G))) (fun _ _ h ↦ congrArg Subtype.val h)
+  obtain ⟨g, _, _, hg⟩ := avoid_in ⊤ D E hd he hd' he' ∅ finite_empty
+  exact ⟨g, hg⟩
+
+/-- An infinite centre supplies translates commuting with all neighbourhood tests. -/
+public theorem avoid_center [Infinite (Subgroup.center M.G)]
+    (D E : Set (V M A)) (hd : D.Finite) (he : E.Finite)
+    (hd' : ∀ a, V.apex a ∉ D) (he' : ∀ a, V.apex a ∉ E)
+    (K : Set M.G) (hk : K.Finite) :
+    ∃ g : M.G, g ∈ Subgroup.center M.G ∧ g ∉ K ∧ ∀ x ∈ D, ∀ y ∈ E, ¬ Touch (shift g x) y :=
+  avoid_in _ D E hd he hd' he' K hk
 
 end TopologyByExample.Spaces.ContactGraph
