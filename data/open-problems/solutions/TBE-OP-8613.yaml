@@ -4,6 +4,7 @@ date: "2026-12-14"
 contributor: David R. MacIver
 github: DRMacIver
 agent: Claude Code
+model: "Claude"
 lean_declaration: TopologyByExample.OpenProblems.Solutions.TbeOp8613.op8613
 notes: >-
   The space has a lower and an upper point for each natural number n, forming the n-th
