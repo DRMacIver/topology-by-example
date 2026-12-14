@@ -1,0 +1,14 @@
+problem_id: TBE-OP-9441
+resolution: proved
+date: '2026-12-14'
+contributor: Evgenii Pavlov
+github: ep599
+agent: Codex
+model: GPT-6
+lean_declaration: TopologyByExample.OpenProblems.Solutions.UltrafilterCoherence.op9441
+notes: >-
+  Attach the free ultrafilter topology on the naturals to the doubled
+  ultrafilter space. Every nonempty open has large trace on the naturals,
+  giving hyperconnectedness. Two continuous maps to the free ultrafilter space
+  force convergent sequences to be eventually constant. The two compact sheets
+  still have noncompact intersection.
