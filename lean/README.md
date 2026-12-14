@@ -1297,6 +1297,18 @@ arc connectedness of indiscrete locally arc-connected spaces.
 - `TopologyByExample/Theorems/NormalCountablyMetacompact.lean`: normal countably
   metacompact spaces are countably paracompact, by shrinking open supersets of
   decreasing closed sets.
+- `TopologyByExample/Theorems/OrderCountablyMetacompact.lean`: a space in which
+  increasing countable open covers shrink to closed covers is countably
+  metacompact; linearly ordered spaces have such shrinkings, so they are
+  countably metacompact and countably paracompact.
+- `TopologyByExample/Theorems/CompletelyNormalCoherent.lean`: a space in which
+  points without disjoint neighbourhoods are comparable in the specialisation
+  preorder is coherent; in particular completely normal spaces (with no
+  separation axiom) and R₁ spaces are coherent.
+- `TopologyByExample/Theorems/SmallCardinalityLargeWeight.lean`: a space with fewer
+  than continuum many points and no base of at most continuum many sets exists
+  exactly when some cardinal `κ < 𝔠` has `𝔠 < 2 ^ κ`; the example is an independent
+  family of `2 ^ κ` sets on `κ` points, taken as a subbase.
 - `TopologyByExample/Theorems/CountableExtentRemainders.lean`,
   `CountableExtentSum.lean` and `PositiveExtentExamples.lean`: Lindelöf remainders,
   disjoint sums and positive extent results for long rays and planks.
@@ -1911,7 +1923,9 @@ axiom at `ℵ₁` (`MartinAxiomAleph1.lean`, using the reduction of Martin's axi
 equivalent to the Lean proposition, and packages the library's countable transitive models as
 `IndependentOfZFC` certificates for those propositions; `Joint.lean` gives two joint
 `ConsistentWithZFC` certificates, `BinarySouslinTree.lean` three more and
-`MartinAxiomAleph1.lean` three more. A certificate concerns the sentence only: a Lean proof of `H → P` is not a ZFC
+`MartinAxiomAleph1.lean` three more. `SmallPowerAboveContinuum.lean` gives an `IndependentOfZFC`
+certificate for "some cardinal `κ < 𝔠` has `𝔠 < 2 ^ κ`", which fails under the continuum
+hypothesis and holds when `ℵ₁ < 𝔠 < 2 ^ ℵ₁`. A certificate concerns the sentence only: a Lean proof of `H → P` is not a ZFC
 derivation, and no topological statement is certified independent of ZFC.
 
 `Axioms/PseudoIntersectionAlephOne.lean` proves that `MA(ℵ₁)` gives `ℵ₁ < 𝔭`.

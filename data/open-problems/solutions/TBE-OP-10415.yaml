@@ -1,0 +1,14 @@
+problem_id: TBE-OP-10415
+resolution: disproved
+date: "2026-12-14"
+contributor: David R. MacIver
+github: DRMacIver
+agent: Claude Code
+lean_declaration: TopologyByExample.OpenProblems.Solutions.TbeOp10415.op10415
+notes: >-
+  Every completely normal space is coherent, with no separation axiom assumed. An
+  ultrafilter on the intersection of two compact saturated sets converges to a point a
+  of the first and a point b of the second. These have no disjoint neighbourhoods, so
+  the singletons are not separated and one of the points lies in the closure of the
+  other. The larger one in the specialisation preorder lies in both sets, because each
+  is saturated. The same argument shows that R1 spaces are coherent.
