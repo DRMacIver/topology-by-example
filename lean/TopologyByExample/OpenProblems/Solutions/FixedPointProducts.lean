@@ -41,7 +41,7 @@ public import TopologyByExample.Theorems.PolishSpacesSphereRP2
 A retraction preserves asphericity and torsion freeness of the fundamental
 group. The arguments use the same homotopy constructions as the proofs for
 stick spaces in `Spaces.CWCompactLandmarks` and the retraction argument of
-`Wip.FiniteT0FullAsphericalCertRetract` in this library.
+`FiniteT0FullAsphericalCertRetract` in this library.
 
 For products of two spaces with the fixed point property, it suffices for the
 second coordinate of a self-map to be constant on each copy of the first
