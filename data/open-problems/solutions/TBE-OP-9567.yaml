@@ -1,0 +1,12 @@
+problem_id: TBE-OP-9567
+resolution: proved
+date: "2026-12-13"
+contributor: "Deklan Webster"
+github: deklanw
+agent: Codex
+model: "Claude Opus 5.5 / GPT-6.3 Astra"
+lean_declaration: TopologyByExample.OpenProblems.Solutions.TbeOp6683.IntervalCases.op9567
+notes: >-
+  Adjoin to the unit interval a disjoint copy of the power set of the power set of the reals. A
+  nonempty set is open if it has open trace on the interval and cocountable trace on the added
+  set. Every compact subspace meets the added set in only finitely many points.

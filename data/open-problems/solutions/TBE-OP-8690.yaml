@@ -1,0 +1,12 @@
+problem_id: TBE-OP-8690
+resolution: disproved
+date: "2026-12-13"
+contributor: "Deklan Webster"
+github: deklanw
+agent: Codex
+model: "Claude Opus 5.5 / GPT-6.3 Astra"
+lean_declaration: TopologyByExample.OpenProblems.Solutions.TbeOp6683.op8690
+notes: >-
+  With unique sequential limits, a path joining distinct points yields an injective path by
+  passing to the Hausdorff quotient of the interval by equality of path values. This requires at
+  least continuum many points.
