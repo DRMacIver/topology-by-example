@@ -88,6 +88,7 @@ public import TopologyByExample.Theorems.CWComplexExclusions
 public import TopologyByExample.Theorems.CWComplexOperators
 public import TopologyByExample.Theorems.CWComplexProperties
 public import TopologyByExample.Theorems.CWNormal
+public import TopologyByExample.Theorems.CWWhiteheadContractible
 public import TopologyByExample.Theorems.CantorBendixsonRank
 public import TopologyByExample.Theorems.CardinalArithmeticCases
 public import TopologyByExample.Theorems.CardinalityAlephOne
@@ -1276,6 +1277,10 @@ example (X : Type u) [TopologicalSpace X] [TopologyByExample.CWComplexSpace X] [
 example (X : Type u) [TopologicalSpace X] [TopologyByExample.CWComplexSpace X] [CompactSpace X] [TopologyByExample.DimAtMostOneSpace X] :
     TopologyByExample.TorsionFreeHomologySpace X :=
     TopologyByExample.CWComplexes.cw_compact_dimAtMostOne_torsionFreeHomology
+-- cw-compact-simply-connected-aspherical-implies-contractible: Compact simply connected aspherical CW-complexes are contractible
+example (X : Type u) [TopologicalSpace X] [TopologyByExample.CWComplexSpace X] [CompactSpace X] [SimplyConnectedSpace X] [TopologyByExample.AsphericalSpace X] :
+    ContractibleSpace X :=
+    TopologyByExample.CWComplexes.cw_compact_simplyConnected_aspherical_contractible
 -- cw-complex-compact-implies-finite-dimensional: Compact CW-complexes are finite-dimensional
 example (X : Type u) [TopologicalSpace X] [TopologyByExample.CWComplexSpace X] [CompactSpace X] :
     TopologyByExample.FiniteDimensionalSpace X :=

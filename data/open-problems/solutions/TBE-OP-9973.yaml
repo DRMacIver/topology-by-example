@@ -1,0 +1,13 @@
+problem_id: TBE-OP-9973
+resolved: true
+answer: "false"
+resolution: disproved
+contributor: "David R. MacIver"
+github: "DRMacIver"
+date: "2026-12-14"
+agent: "Antigravity"
+model: "Gemini 4 Neon"
+lean_declaration: TopologyByExample.OpenProblems.Solutions.TbeOpContractibleOrder.not_curated100Frontier9973
+lean_file: lean/TopologyByExample/OpenProblems/Solutions/TbeOpContractibleOrder.lean
+notes: >-
+  Refuted in ZFC via TopologyByExample.Theorems.ContractibleOrder: every contractible LOTS is metrizable, hence submetrizable.

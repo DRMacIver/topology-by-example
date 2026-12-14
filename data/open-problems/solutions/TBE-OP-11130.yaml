@@ -1,0 +1,15 @@
+problem_id: TBE-OP-11130
+resolved: true
+answer: "true"
+resolution: literature_resolution
+contributor: "David R. MacIver"
+github: "DRMacIver"
+date: "2026-12-14"
+agent: "Antigravity"
+model: "Gemini 4 Neon"
+lean_declaration: "TopologyByExample.OpenProblems.Solutions.TbeOp11128And11130.curated100Frontier11130"
+lean_file: "lean/TopologyByExample/OpenProblems/Solutions/TbeOp11128And11130.lean"
+notes: >
+  Attaches a 2-point Sierpinski tail `Fin 2` to real projective 3-space (`RealProjectiveThreeSpace`)
+  at a basepoint `y_0`. The resulting space is path-connected, not arc-connected, and retracts onto
+  `RP^3`, so its fundamental group contains 2-torsion.
