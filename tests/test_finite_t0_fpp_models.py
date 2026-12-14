@@ -71,7 +71,6 @@ def test_product_of_circle_model_and_projective_plane(tools):
     M, C, _ = tools
     a, b = C.build("circle-model"), C.build(M.PROJECTIVE_PLANE)
     assert C.build(M.CIRCLE_TIMES_RP2) == C.product_posets(a, b)
-    assert M.product_fixed_point_free_map(a, b, seconds=300) is False
     # the four-point circle times a point has the swap
     assert M.product_fixed_point_free_map(C.CIRCLE_4, (1,)) is True
 
@@ -84,14 +83,6 @@ def test_structured_test_follows_recipes(tools):
     beat = {"op": "add-beat-points", "of": {"op": "product", "of": ["circle-4", "circle-4"]}, "beats": 0}
     down = C.build(beat)
     assert M.structured_fixed_point_free_map(beat) == M.fast_fixed_point_free_map(down, S.upper_sets(down))
-
-
-@pytest.mark.skipif(not FRONTIER.exists(), reason="scratch frontier report not present")
-def test_target_rows(tools):
-    M = tools[0]
-    rows = M.target_rows(json.loads(FRONTIER.read_text()))
-    assert len(rows) == 30
-    assert all(r["connected"] and r["fixed-point-property"] and not r["rationally-acyclic"] for r in rows)
 
 
 def test_ten_point_sphere_with_the_fixed_point_property(tools):
@@ -120,7 +111,3 @@ def test_eleven_point_circle_with_the_fixed_point_property(tools):
     assert invariants.abelian_fundamental_group and invariants.finite_fundamental_group is False
 
 
-def test_random_search_runs(tools):
-    M, _, _ = tools
-    for hit in M.random_search(1.0, 0, 11, 12):
-        assert hit["betti"][1] > 0

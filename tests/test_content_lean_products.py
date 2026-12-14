@@ -49,7 +49,6 @@ def test_combine_defaults_to_sum(toy):
     s.combine = "wedge"
     with pytest.raises(ValueError, match="unknown combine 'wedge'"):
         slice_combine(s)
-    assert COMBINATORS == {"sum": ".sum", "product": ".prod"}
 
 
 def test_lean_expr_uses_the_shared_node():

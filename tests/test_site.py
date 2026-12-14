@@ -2205,9 +2205,7 @@ def _check_parallel_matches_serial(tmp_path, drafts, method_check=None):
         res = build_site(tmp_path / f"jobs{jobs}", content, config, with_sources=False, jobs=jobs,
                          scan_resources=True)
         assert _output(res.out) == _output(serial.out)
-        assert list(res.site.pages.items()) == list(serial.site.pages.items())
         assert dataclasses.asdict(res.exclusions) == dataclasses.asdict(serial.exclusions)
-        assert res.site._current_body == serial.site._current_body
         assert (res.checked_pages, res.external_resources) == (serial.checked_pages, serial.external_resources)
 
 

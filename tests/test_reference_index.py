@@ -201,6 +201,7 @@ def test_local_names_and_leak_check(tmp_path):
     assert verdict("In demo.pdf.")                                # the generic extension tell-tale
 
 
+@pytest.mark.integration
 def test_tracked_index_is_valid():
     report = ri.check_index(ri.INDEX, ri.local_names(ri.WORK, ri.INDEX))
     assert report.errors == []

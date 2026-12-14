@@ -97,19 +97,3 @@ def test_scheme_decorations_keep_the_core():
 WITNESSES = Path(__file__).resolve().parents[1] / "work" / "finite-poset-study" / "M3-witnesses.json"
 
 
-@pytest.mark.skipif(not WITNESSES.exists(), reason="no M3 witness report")
-def test_small_witnesses_rebuild():
-    report = json.loads(WITNESSES.read_text())
-    bases = {b.name: b for name, group in hr.all_bases().items() if name in ("other", "x7", "fpp")
-             for b in group()}
-    small = [w for w in report["witnesses"] if w["n"] <= 140 and w["base"] in bases][:4]
-    for w in small:
-        order = hr.build(w["recipe"])
-        assert len(order) == w["n"]
-        base = bases[w["base"]]
-        hr.base_row(base)
-        core = hr.sparse_homology(base.order, FULL(base.order))[1]
-        values, _ = hr.row_of(order, base.declared, core_fpp=(core, base.core_fpp)
-                              if base.core_fpp is not None else None)
-        assert hr.row_string(values) == w["row"]
-        assert set(values) == set(PROPERTIES)

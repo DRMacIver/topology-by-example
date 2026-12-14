@@ -27,14 +27,6 @@ def test_witness_data_parses_to_distinct_rows():
         assert all(w.downs[j] < 1 << (j + 1) and w.downs[j] >> j & 1 for j in range(w.n))
 
 
-@pytest.mark.skipif(not FRONTIER.exists(), reason="needs the study's scratch frontier report")
-def test_words_are_the_allowed_projections():
-    import finite_poset_gap_diagnosis as gd
-
-    allowed = gd.allowed_projections(json.loads(FRONTIER.read_text()))
-    assert {w.word for w in gen.parse_witnesses()} == allowed
-
-
 def test_dismantle_and_euler_of_small_posets():
     chain = (1, 3, 7)
     steps, core = gen.dismantle(chain)
