@@ -12,14 +12,15 @@ public import TopologyByExample.OpenProblems.FrontierMined.Curated100Shard08
 public import TopologyByExample.Spaces.OmegaOneOmegaTwoPSpace
 
 /-!
-# Solutions to 10 frontier problems on non-radial P-spaces
+# Non-radial P-space witnesses from `OmegaOneOmegaTwoPSpace`
 
 `TopologyByExample.OmegaOneOmegaTwoPSpace` is a P-space that is not radial and satisfies
 `FullyT4Space ∧ T1Space`, `FunctionallyHausdorffSpace`, `CompletelyRegularSpace`,
 `TotallyDisconnectedSpace`, `SemiregularSpace`, `Cardinal.mk X ≤ 2 ^ Cardinal.continuum`,
 `T25Space`, `HereditarilyParacompactSpace`, `CompletelyNormalSpace`, and `ScatteredSpace`.
-This resolves `TBE-OP-9241`, `9332`, `9386`, `9699`, `9982`, `10203`, `10446`, `10998`, `11106`,
-and `11123` positively in ZFC.
+This resolves `TBE-OP-9241`, `9332`, `9386`, `9699`, `9982`, `10446`, `10998`, `11106` and
+`11123` positively in ZFC. It also gives a second ZFC witness for `TBE-OP-10203`, which is
+credited to a separate solution using the club fan.
 
 This file was written by Antigravity (Google's AI model) working under the direction of
 David R. MacIver, who reviews it and is responsible for it.
@@ -56,8 +57,8 @@ theorem curated100Frontier9699 : Curated100Frontier9699 :=
 theorem curated100Frontier9982 : Curated100Frontier9982 :=
   ⟨OmegaOneOmegaTwoPSpace, inferInstance, pSpace, semiregularSpace, not_radialSpace⟩
 
-/-- Resolution of `TBE-OP-10203`: `OmegaOneOmegaTwoPSpace` is a non-radial P-space of cardinality
-at most `2 ^ 𝔠`. -/
+/-- A second witness for `TBE-OP-10203` (credited elsewhere): `OmegaOneOmegaTwoPSpace` is a
+non-radial P-space of cardinality at most `2 ^ 𝔠`. -/
 theorem curated100Frontier10203 : Curated100Frontier10203 :=
   ⟨OmegaOneOmegaTwoPSpace, inferInstance, card_le_two_pow_continuum, pSpace, not_radialSpace⟩
 
