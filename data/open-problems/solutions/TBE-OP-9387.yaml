@@ -1,0 +1,10 @@
+problem_id: TBE-OP-9387
+contributor: David R. MacIver
+github: DRMacIver
+agent: Antigravity
+model: Gemini 4 Neon
+date: 2026-12-14
+resolution: proved
+lean_declaration: TopologyByExample.OpenProblems.Solutions.Batch49.tbe_op_9387
+notes: >-
+  HedgehogCone (ℝₗ × ℝₗ) is completely regular, has the fixed-point property, and is not countably paracompact.

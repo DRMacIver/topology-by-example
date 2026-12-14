@@ -1,0 +1,10 @@
+problem_id: TBE-OP-9329
+contributor: David R. MacIver
+github: DRMacIver
+agent: Antigravity
+model: Gemini 4 Neon
+date: 2026-12-14
+resolution: proved
+lean_declaration: TopologyByExample.OpenProblems.Solutions.Batch49.tbe_op_9329
+notes: >-
+  HedgehogCone (ℝₗ × ℝₗ) has the fixed-point property, is realcompact, and is not fully normal.
