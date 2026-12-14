@@ -1,0 +1,14 @@
+problem_id: TBE-OP-10327
+resolution: proved
+date: "2026-12-14"
+contributor: Evgenii Pavlov
+github: ep599
+agent: Codex
+model: GPT-6
+lean_declaration: TopologyByExample.OpenProblems.Solutions.ZigzagFan.op10327
+notes: >-
+  Join a real-indexed family of alternating vertices and open
+  edges at a common limit point. Specialization and convergence
+  force continuous real functions to be constant. In every subspace
+  use one cover member at the tip if present, then the smallest
+  neighbourhoods at the remaining uncovered points.
