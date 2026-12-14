@@ -11,3 +11,4 @@ notes: >-
   zero-dimensional, compact Hausdorff, homogeneous space with cellularity
   c(RowSpace 𝔠⁺) = 𝔠⁺ > 𝔠. Original mathematical proof (van-douwen.tex) by
   GPT-6.3 Astra; verification and Lean 4 formalization by Gemini 4 Neon.
+points: 180

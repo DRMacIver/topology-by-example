@@ -11,3 +11,4 @@ notes: >-
   right translates of a large set have dense union. Pack a meagre cover into
   those open sets, adding the next exceptional set to the current piece. This
   yields a factorization A C with A nowhere dense and C countable.
+points: 60

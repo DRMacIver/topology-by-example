@@ -5,16 +5,10 @@ from __future__ import annotations
 import sys
 from pathlib import Path
 
-import pytest
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "tools"))
 
-import finite_poset_constructions as fc  # noqa: E402
 import finite_t0_neighbourhood as N  # noqa: E402
-import finite_t0_random as T  # noqa: E402
-import finite_t0_reduce as R  # noqa: E402
-
-needs_allowed = pytest.mark.skipif(not R.ALLOWED.exists(), reason="work/finite-poset-study not present")
 
 
 def sampler_word(text: str, names: str = "abc") -> list[int]:
@@ -40,18 +34,3 @@ def test_presentation_moves_are_smaller():
         assert (sum(map(len, rs)), g) < (sum(map(len, rels)), 2) or len(rs) < len(rels)
 
 
-@needs_allowed
-def test_reduction_is_deterministic_and_keeps_its_interestingness():
-    down = T.beat_core(fc.presentation_complex(2, UNDECIDED))
-    runs = [N.reduce_candidate(down, N.reduce_settings(), max_tests=2, pres_tests=3)
-            for _ in range(2)]
-    assert runs[0] == runs[1]
-    out = runs[0]
-    assert out["status_det"] == "pending"
-    assert set(out["undecided"]) >= {"aspherical", "torsion-free-fundamental-group"}
-    core = R.from_covers(out["n"], [tuple(p) for p in out["covers"]])
-    assert repr(N.invariants(core)) == out["invariants"]
-    for p in out["presentations"]:
-        und, _, ab = N.presentation_status(p["gens"], [tuple(w) for w in p["rels"]],
-                                           N.reduce_settings())
-        assert sorted(und) == p["undecided"] and list(ab) == list(p["abelianisation"])

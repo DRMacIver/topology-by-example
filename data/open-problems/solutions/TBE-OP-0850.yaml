@@ -13,3 +13,4 @@ notes: >-
   argument in DiscreteCpStability. The obstruction for a compact target also follows from
   t-invariance of discreteness, attributed to Tkachuk by Gul’ko and Khmyleva (1986), p. 896. Claude
   Opus 5.5 reviewed the Lean proof.
+points: 180

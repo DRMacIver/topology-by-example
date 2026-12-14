@@ -1,0 +1,17 @@
+problem_id: TBE-OP-0530
+resolution: literature_resolution
+date: '2026-12-14'
+contributor: Evgenii Pavlov
+github: ep599
+agent: Codex
+model: GPT-6
+lean_declaration: TopologyByExample.OpenProblems.Solutions.Toronto.op0530
+notes: >-
+  Formalize the countable ω-Toronto construction of Gruenhage and Moore,
+  Countable Toronto spaces, Fund. Math. 163 (2000), 143–162, §§2–3,
+  Theorems 2.10 and 3.1 and Corollary 3.2. At each finite successor level,
+  neighbourhoods of the new point contain whole branches outside an index
+  set of order type less than ω^ω. Decompose subspaces into pieces of
+  finite rank. At rank ω the heights are unbounded, so the resulting sum
+  and the original space each absorb the other.
+points: 180
