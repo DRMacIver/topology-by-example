@@ -131,12 +131,12 @@ theorem dSpace_of_t1Space [T1Space X] : DSpace X where
     rw [mem_singleton_iff.1 hd]
     exact specLE_refl x
 
-/-- Rudin/Zorn minimality lemma: if `𝒦` is a nonempty filtered family of compact saturated sets
-and `F` is a closed set meeting every `K ∈ 𝒦`, then there exists a minimal closed subset `A ⊆ F`
-meeting every `K ∈ 𝒦`, and `A` is irreducible. -/
-theorem exists_irreducible_closed_inter_nonempty
+/-- Rudin/Zorn minimality lemma: if `𝒦` is a nonempty filtered family of compact sets and `F` is
+a closed set meeting every `K ∈ 𝒦`, then there exists a minimal closed subset `A ⊆ F` meeting
+every `K ∈ 𝒦`, and `A` is irreducible. -/
+theorem exists_irreducible_closed_inter_nonempty_of_isCompact
     {𝒦 : Set (Set X)} (h𝒦ne : 𝒦.Nonempty) (h𝒦dir : DirectedOn (· ⊇ ·) 𝒦)
-    (h𝒦 : ∀ K ∈ 𝒦, IsCompact K ∧ IsSaturated K)
+    (h𝒦 : ∀ K ∈ 𝒦, IsCompact K)
     {F : Set X} (hF : IsClosed F) (hmeet : ∀ K ∈ 𝒦, (K ∩ F).Nonempty) :
     ∃ A : Set X, A ⊆ F ∧ IsClosed A ∧ IsIrreducible A ∧ ∀ K ∈ 𝒦, (K ∩ A).Nonempty := by
   let P : Set (Set X) := {A : Set X | A ⊆ F ∧ IsClosed A ∧ ∀ K ∈ 𝒦, (K ∩ A).Nonempty}
@@ -148,7 +148,7 @@ theorem exists_irreducible_closed_inter_nonempty
         fun A hA ↦ sInter_subset_of_mem hA⟩
       · obtain ⟨A₀, hA₀⟩ := hcne
         exact (sInter_subset_of_mem hA₀).trans (hc hA₀).1
-      · have hKcomp : IsCompact K := (h𝒦 K hK).1
+      · have hKcomp : IsCompact K := h𝒦 K hK
         have hfip : ∀ t : Finset c, (K ∩ ⋂ A ∈ t, A.val).Nonempty := by
           intro t
           by_cases ht : t.Nonempty
@@ -216,6 +216,16 @@ theorem exists_irreducible_closed_inter_nonempty
     rcases hcov hxA with hxZ₁ | hxZ₂
     · exact hne1 ⟨x, h31 hxK₃, hxA, hxZ₁⟩
     · exact hne2 ⟨x, h32 hxK₃, hxA, hxZ₂⟩
+
+/-- The Rudin/Zorn minimality lemma for a nonempty filtered family of compact saturated sets:
+a closed set meeting every member contains an irreducible closed set meeting every member. -/
+theorem exists_irreducible_closed_inter_nonempty
+    {𝒦 : Set (Set X)} (h𝒦ne : 𝒦.Nonempty) (h𝒦dir : DirectedOn (· ⊇ ·) 𝒦)
+    (h𝒦 : ∀ K ∈ 𝒦, IsCompact K ∧ IsSaturated K)
+    {F : Set X} (hF : IsClosed F) (hmeet : ∀ K ∈ 𝒦, (K ∩ F).Nonempty) :
+    ∃ A : Set X, A ⊆ F ∧ IsClosed A ∧ IsIrreducible A ∧ ∀ K ∈ 𝒦, (K ∩ A).Nonempty :=
+  exists_irreducible_closed_inter_nonempty_of_isCompact h𝒦ne h𝒦dir (fun K hK ↦ (h𝒦 K hK).1) hF
+    hmeet
 
 /-- Every sober space is well-filtered. -/
 theorem wellFilteredSpace_of_soberSpace [SoberSpace X] : WellFilteredSpace X where
