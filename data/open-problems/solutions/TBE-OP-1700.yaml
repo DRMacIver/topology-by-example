@@ -1,21 +1,42 @@
 problem_id: TBE-OP-1700
-resolution: literature_resolution
-side: consistent_not
-date: "2026-12-14"
-contributor: "David R. MacIver"
-github: "DRMacIver"
-agent: "Claude Code"
-model: "Claude Fable 5.2 / Claude Opus"
-lean_declaration: "TopologyByExample.OpenProblems.Solutions.NiemytzkiQSet.not_op1700"
-forcing_declaration: "TopologyByExample.Forcing.model7aConsistentWithZFC"
-points: 0
-points_waived: true
-notes: >-
-  From the Type B literature closure, following the leaderboard-exploit audit. The classical
-  Niemytzki plane over a Q-set: under MA(sigma-centred) + not CH every set of reals of size
-  aleph_1 is a Q-set (Silver), and the Niemytzki plane over such a set is perfectly normal, hence
-  normal and countably paracompact, separable and first countable, with its x-axis a closed
-  discrete set of size aleph_1 that no disjoint open family separates. This gives a separable first-countable countably paracompact Hausdorff space that is not collectionwise Hausdorff, so the
-  negation of the statement is consistent (half award, certified by Model 7a); the other
-  direction is still open. Main-library construction:
-  TopologyByExample.NiemytzkiOver (TopologyByExample/Spaces/NiemytzkiOver.lean).
+awards:
+  - resolution: literature_resolution
+    side: consistent_not
+    date: "2026-12-14"
+    contributor: "David R. MacIver"
+    github: "DRMacIver"
+    agent: "Claude Code"
+    model: "Claude Fable 5.2 / Claude Opus"
+    lean_declaration: "TopologyByExample.OpenProblems.Solutions.NiemytzkiQSet.not_op1700"
+    forcing_declaration: "TopologyByExample.Forcing.model7aConsistentWithZFC"
+    points: 0
+    points_waived: true
+    notes: >-
+      From the Type B literature closure, following the leaderboard-exploit audit. The classical
+      Niemytzki plane over a Q-set: under MA(sigma-centred) + not CH every set of reals of size
+      aleph_1 is a Q-set (Silver), and the Niemytzki plane over such a set is perfectly normal, hence
+      normal and countably paracompact, separable and first countable, with its x-axis a closed
+      discrete set of size aleph_1 that no disjoint open family separates. This gives a separable first-countable countably paracompact Hausdorff space that is not collectionwise Hausdorff, so the
+      negation of the statement is consistent (half award, certified by Model 7a); the other
+      direction is the second award below. Main-library construction:
+      TopologyByExample.NiemytzkiOver (TopologyByExample/Spaces/NiemytzkiOver.lean).
+  - resolution: literature_resolution
+    side: consistent
+    date: "2026-12-14"
+    contributor: "David R. MacIver"
+    github: "DRMacIver"
+    agent: "Claude Code"
+    model: "Claude Fable 5.2 / Claude Opus"
+    lean_declaration: "TopologyByExample.OpenProblems.Solutions.FleissnerSeparableCountablyParacompact.op1700"
+    forcing_declaration: "TopologyByExample.Forcing.chIndependentOfZFC"
+    points: 0
+    points_waived: true
+    notes: >-
+      From the Type B literature closure. Fleissner (1978, as reported by Watson in Open Problems
+      in Topology, ch. 4, Problem 26): under CH a separable countably paracompact space has no
+      uncountable closed discrete set. Formalised from Fleissner's lemma (no separable countably
+      paracompact space has a closed discrete set of size c, already in the library) and the
+      separation of countable closed discrete sets in Hausdorff countably paracompact spaces, as
+      TopologyByExample.CountablyParacompactSpace.exists_pairwise_disjoint_of_separableSpace_of_ch
+      (TopologyByExample/Theorems/CountablyParacompactSeparation.lean). First countability is not
+      used. With the first award the statement is independent.
