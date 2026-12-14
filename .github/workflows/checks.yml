@@ -72,6 +72,12 @@ jobs:
       # CLI commands. Skips only the Mathlib Counterexamples check, which needs lean/.lake below.
       - name: Tests
         run: uv run pytest
+        # pytest-xdist already keeps every CPU of the runner busy, and inside an xdist worker a
+        # site build spawns its render processes and sends each a pickled copy of the site. One
+        # render process per build cut the suite's peak memory to about a third, at no cost in
+        # time with four workers; without it the runner ran out of memory and cancelled the step.
+        env:
+          TBX_SITE_JOBS: "1"
 
   lean:
     name: Lean (lake build --wfail, lake lint)

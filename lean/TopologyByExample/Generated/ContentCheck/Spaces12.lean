@@ -61,9 +61,14 @@ public import TopologyByExample.Spaces.DispersionCardinality
 public import TopologyByExample.Spaces.DomainFullT4
 public import TopologyByExample.Spaces.DomainTheorySpaces
 public import TopologyByExample.Spaces.ExtensionCardinality
+public import TopologyByExample.Spaces.FiniteSupportCocountable
+public import TopologyByExample.Spaces.FiniteSupportExtension
+public import TopologyByExample.Spaces.FiniteSupportFilters
+public import TopologyByExample.Spaces.FiniteSupportPaths
 public import TopologyByExample.Spaces.FranklinRajagopalan
 public import TopologyByExample.Spaces.FranklinRajagopalanPowerNormal
 public import TopologyByExample.Spaces.FranklinRajagopalanSums
+public import TopologyByExample.Spaces.FreeUltrafilterTopology
 public import TopologyByExample.Spaces.HausdorffNormalCompactParacompactSpaces
 public import TopologyByExample.Spaces.IndiscretePair
 public import TopologyByExample.Spaces.IrrationalCoordinateArcs
@@ -86,6 +91,8 @@ public import TopologyByExample.Spaces.RationalIntervalsUpperSetSpace
 public import TopologyByExample.Spaces.ReverseNatExtensionOmegaOne
 public import TopologyByExample.Spaces.RightOrderOmegaOneTailSpaces
 public import TopologyByExample.Spaces.RigidContinuumCube
+public import TopologyByExample.Spaces.RigidTreeRefinement
+public import TopologyByExample.Spaces.RudinBoxHomeomorphisms
 public import TopologyByExample.Spaces.RudinPart01
 public import TopologyByExample.Spaces.RudinPart02
 public import TopologyByExample.Spaces.RudinPart03
@@ -131,6 +138,7 @@ public import TopologyByExample.Theorems.CofiniteTopology
 public import TopologyByExample.Theorems.CoherentOpenUnion
 public import TopologyByExample.Theorems.Collectionwise
 public import TopologyByExample.Theorems.CollectionwiseNormal
+public import TopologyByExample.Theorems.CompactAbelian.ProductChars
 public import TopologyByExample.Theorems.CompactHausdorffBatch3Harvest
 public import TopologyByExample.Theorems.CompactHausdorffExamples
 public import TopologyByExample.Theorems.CompactHausdorffProperties
@@ -237,6 +245,7 @@ public import TopologyByExample.Theorems.Realcompact
 public import TopologyByExample.Theorems.RearrangementNumber.Riemann
 public import TopologyByExample.Theorems.ReciprocalSubsets
 public import TopologyByExample.Theorems.Refinements
+public import TopologyByExample.Theorems.RegularOpenAlgebra
 public import TopologyByExample.Theorems.ResidualContinuumCardinalities
 public import TopologyByExample.Theorems.RightOrderOmegaOneTailBounded
 public import TopologyByExample.Theorems.RightOrderOmegaOneTailClosures
@@ -1418,6 +1427,26 @@ example : ¬(TopologyByExample.TrivialFirstHomologySpace TopologyByExample.Figur
 -- Condition nonempty of figure-eight
 example : Nonempty TopologyByExample.FigureEight :=
     inferInstance
+-- finite-support-extension-crowded-ultrafilter
+noncomputable example : TopologicalSpace TopologyByExample.FiniteSupportExtension.CrowdedFilter := inferInstance
+-- finite-support-extension-crowded-ultrafilter: anticompact = true
+example : TopologyByExample.AnticompactSpace TopologyByExample.FiniteSupportExtension.CrowdedFilter :=
+    TopologyByExample.FiniteSupportExtension.CrowdedFilter.anticompactSpace
+-- finite-support-extension-crowded-ultrafilter: baire = false
+example : ¬(BaireSpace TopologyByExample.FiniteSupportExtension.CrowdedFilter) :=
+    TopologyByExample.FiniteSupportExtension.CrowdedFilter.not_baireSpace
+-- finite-support-extension-crowded-ultrafilter: countable = true
+example : Countable TopologyByExample.FiniteSupportExtension.CrowdedFilter :=
+    inferInstance
+-- finite-support-extension-crowded-ultrafilter: ultraconnected = true
+example : TopologyByExample.UltraconnectedSpace TopologyByExample.FiniteSupportExtension.CrowdedFilter :=
+    inferInstance
+-- Condition nonempty of finite-support-extension-crowded-ultrafilter
+example : Nonempty TopologyByExample.FiniteSupportExtension.CrowdedFilter :=
+    inferInstance
+-- Condition nontrivial of finite-support-extension-crowded-ultrafilter
+example : Nontrivial TopologyByExample.FiniteSupportExtension.CrowdedFilter :=
+    ⟨⟨TopologyByExample.FiniteSupportExtension.vertex ∅, TopologyByExample.FiniteSupportExtension.vertex {(TopologyByExample.UltrafilterTopology.equivNat _).symm 0}, by simp⟩⟩
 -- franklin-rajagopalan-space
 noncomputable example : TopologicalSpace TopologyByExample.FranklinRajagopalan := inferInstance
 -- franklin-rajagopalan-space: cardinality-at-most-c = true
@@ -2241,6 +2270,32 @@ assert_standard_axioms TopologyByExample.BookIllustrations.reciprocal_accumulati
 -- Result reciprocal-sequence-and-interval/separated-sum: The reciprocal sequence and distant interval form a topological sum
 noncomputable example := @TopologyByExample.ReciprocalSubsets.intervalUnionHomeomorph
 assert_standard_axioms TopologyByExample.ReciprocalSubsets.intervalUnionHomeomorph
+-- refined-rigid-tree
+noncomputable example : TopologicalSpace TopologyByExample.RigidTreeRefinement.X := inferInstance
+-- refined-rigid-tree: countable = true
+example : Countable TopologyByExample.RigidTreeRefinement.X :=
+    TopologyByExample.RigidTreeRefinement.countableX
+-- refined-rigid-tree: extremally-disconnected = true
+example : ExtremallyDisconnected TopologyByExample.RigidTreeRefinement.X :=
+    TopologyByExample.RigidTreeRefinement.extremallyDisconnected
+-- refined-rigid-tree: has-isolated-point = false
+example : ¬(TopologyByExample.HasIsolatedPoint TopologyByExample.RigidTreeRefinement.X) :=
+    TopologyByExample.RigidTreeRefinement.not_hasIsolatedPoint
+-- refined-rigid-tree: rigid = true
+example : TopologyByExample.RigidSpace TopologyByExample.RigidTreeRefinement.X :=
+    TopologyByExample.RigidTreeRefinement.rigid
+-- refined-rigid-tree: semiregular = false
+example : ¬(TopologyByExample.SemiregularSpace TopologyByExample.RigidTreeRefinement.X) :=
+    TopologyByExample.RigidTreeRefinement.not_semiregular
+-- refined-rigid-tree: totally-separated = true
+example : TotallySeparatedSpace TopologyByExample.RigidTreeRefinement.X :=
+    TopologyByExample.RigidTreeRefinement.totallySeparated
+-- Condition nonempty of refined-rigid-tree
+example : Nonempty TopologyByExample.RigidTreeRefinement.X :=
+    inferInstance
+-- Condition nontrivial of refined-rigid-tree
+example : Nontrivial TopologyByExample.RigidTreeRefinement.X :=
+    inferInstance
 -- reverse-nat-extension-omega-one
 noncomputable example : TopologicalSpace TopologyByExample.ReverseNatExtensionOmegaOne := inferInstance
 -- reverse-nat-extension-omega-one: biconnected = false
@@ -2337,6 +2392,9 @@ example : (¬(Cardinal.aleph.{0} Ordinal.omega0 ≤ Cardinal.continuum)) → (¬
 -- rudin-dowker-space: cardinality-less-than-c = false
 example : ¬(Cardinal.mk TopologyByExample.RudinDowker.Space < Cardinal.continuum) :=
     TopologyByExample.RudinDowker.not_cardinality_less_than_continuum
+-- rudin-dowker-space: compact-open-homeo-group = false
+example : ¬(TopologyByExample.CompactOpenHomeoGroup TopologyByExample.RudinDowker.Space) :=
+    TopologyByExample.RudinDowker.not_compactOpenHomeoGroup
 -- rudin-dowker-space: completely-normal = false
 example : ¬(CompletelyNormalSpace TopologyByExample.RudinDowker.Space) :=
     TopologyByExample.RudinDowker.not_completelyNormalSpace

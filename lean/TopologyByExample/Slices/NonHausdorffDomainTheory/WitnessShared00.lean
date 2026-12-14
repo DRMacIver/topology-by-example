@@ -47,6 +47,7 @@ public import TopologyByExample.Spaces.CofiniteReal
 public import TopologyByExample.Spaces.CollapsedBernstein
 public import TopologyByExample.Spaces.CollapsedErdosInfinity
 public import TopologyByExample.Spaces.CompactHausdorffHighWeightSpaces
+public import TopologyByExample.Spaces.CompleteErdosHomeomorphisms
 public import TopologyByExample.Spaces.CompleteErdosInfinity
 public import TopologyByExample.Spaces.CompleteErdosSpace
 public import TopologyByExample.Spaces.ConcentricCircles
@@ -111,6 +112,7 @@ public import TopologyByExample.Spaces.TangoraProperties
 public import TopologyByExample.Spaces.Telophase
 public import TopologyByExample.Spaces.ThomasPlank
 public import TopologyByExample.Spaces.Torus
+public import TopologyByExample.Spaces.TsabanDSpace
 public import TopologyByExample.Spaces.TwoLimitSequence
 public import TopologyByExample.Spaces.VanDouwenCompact
 public import TopologyByExample.Spaces.VanDouwenFrechet
@@ -133,6 +135,7 @@ import TopologyByExample.Theorems.CocountableTopology
 import TopologyByExample.Theorems.CofiniteTopology
 import TopologyByExample.Theorems.CoherentOpenUnion
 import TopologyByExample.Theorems.CollectionwiseNormal
+import TopologyByExample.Theorems.CompactAbelian.ProductChars
 public import TopologyByExample.Theorems.CompactHausdorffExamples
 public import TopologyByExample.Theorems.CompactHausdorffProperties
 public import TopologyByExample.Theorems.CompactOrbitExamples
@@ -234,6 +237,7 @@ import TopologyByExample.Theorems.PrueferPart01
 import TopologyByExample.Theorems.RayExtensions
 import TopologyByExample.Theorems.Realcompact
 import TopologyByExample.Theorems.RearrangementNumber.Riemann
+import TopologyByExample.Theorems.RegularOpenAlgebra
 public import TopologyByExample.Theorems.RightOrderSourceRepresentatives
 import TopologyByExample.Theorems.RightOrderTopologies
 public import TopologyByExample.Theorems.ScatteredGaps
@@ -3560,6 +3564,7 @@ theorem factVISSPXTVLOQ6 : ¬(TopologyByExample.CSpace TopologyByExample.ErdosSp
   propLogicHSOW4744KAQM _ _ factL52YPKDKKKMP (fun _ ↦ «conditional_rule.c-space-implies-locally-compact» (X := (TopologyByExample.ErdosSpace)))
 theorem factLBLU6FKBRBJT : ¬(CompactSpace TopologyByExample.ErdosSpace) :=
   propLogicHSOW4744KAQM _ _ factFKLEQJRJA3F3 (fun _ ↦ «conditional_rule.compact-implies-sigma-compact» (X := (TopologyByExample.ErdosSpace)))
+theorem factXPJWU63IWFTE : ¬(TopologyByExample.CompactOpenHomeoGroup TopologyByExample.ErdosSpace) := TopologyByExample.ErdosSpace.not_compactOpenHomeoGroup
 theorem factO6TLJBDYEAWD : TopologyByExample.SoberSpace TopologyByExample.ErdosSpace :=
   propLogicOVQ5B3QYRHE2 _ _ factT2QERHATSCMW (fun _ ↦ «conditional_rule.t2-implies-sober» (X := (TopologyByExample.ErdosSpace)))
 theorem factXDNXWLG46QDB : ¬(TopologyByExample.CoreCompactSpace TopologyByExample.ErdosSpace) :=
@@ -3569,7 +3574,7 @@ theorem factLW7G2PWH5DPB : ¬(Countable TopologyByExample.ErdosSpace) :=
 theorem fact73IAPPSU6OQP : TopologyByExample.DSpace TopologyByExample.ErdosSpace :=
   propLogicOVQ5B3QYRHE2 _ _ factFIDZEJQSDJSK (fun _ ↦ «conditional_rule.t1-implies-d-space» (X := (TopologyByExample.ErdosSpace)))
 theorem factH6AQYJPBRQIH : ¬(Finite TopologyByExample.ErdosSpace) :=
-  propLogicBTI3WTX5LYSO _ _ factLBLU6FKBRBJT (fun _ ↦ «conditional_rule.finite-implies-compact» (X := (TopologyByExample.ErdosSpace)))
+  propLogicBTI3WTX5LYSO _ _ factXPJWU63IWFTE (fun _ ↦ «conditional_rule.finite-implies-compact-open-homeo-group» (X := (TopologyByExample.ErdosSpace)))
 theorem factTIJMYTRFM26F : FirstCountableTopology TopologyByExample.ErdosSpace :=
   propLogicOVQ5B3QYRHE2 _ _ factQ4F6J7ASWAYT (fun _ ↦ «conditional_rule.second-countable-implies-first-countable» (X := (TopologyByExample.ErdosSpace)))
 theorem fact33GUQXTNEKIN : TopologyByExample.KCSpace TopologyByExample.ErdosSpace :=
@@ -3986,16 +3991,9 @@ theorem factOWQSMVHRJSY4 : ¬(CountablyCompactSpace TopologyByExample.MisraE0) :
   propLogicHSOW4744KAQM _ _ factFGLCU23ZVHX6 (fun _ ↦ «conditional_rule.countably-compact-implies-countably-paracompact» (X := (TopologyByExample.MisraE0)))
 theorem factB3NRUSPI5VWI : ¬(CompactSpace TopologyByExample.MisraE0) :=
   propLogicHSOW4744KAQM _ _ factOWQSMVHRJSY4 (fun _ ↦ «conditional_rule.compact-implies-countably-compact» (X := (TopologyByExample.MisraE0)))
-theorem factPLX2ME2FSNKI : TopologyByExample.SoberSpace TopologyByExample.MisraE0 :=
-  propLogicOVQ5B3QYRHE2 _ _ factK2ZAVYZX2ZNH (fun _ ↦ «conditional_rule.t2-implies-sober» (X := (TopologyByExample.MisraE0)))
-theorem factKH7XJNAEATAC : ¬(RegularSpace TopologyByExample.MisraE0) :=
-  propLogicNXLAYIACK4BU _ _ _ factI2UPJAW7WTKR fact3RSHP3GTWZVP (fun _ _ ↦ «conditional_rule.t0-regular-implies-urysohn» (X := (TopologyByExample.MisraE0)))
-theorem factEPCPNCWPBCWS : ¬(WeaklyLocallyCompactSpace TopologyByExample.MisraE0) :=
-  propLogicHXGCY2TARWSJ _ _ _ factK2ZAVYZX2ZNH factKH7XJNAEATAC (fun _ _ ↦ «conditional_rule.t2-weakly-locally-compact-implies-regular» (X := (TopologyByExample.MisraE0)))
-theorem factR2S2EH7QEQIL : ¬(LocallyCompactSpace TopologyByExample.MisraE0) :=
-  propLogicHSOW4744KAQM _ _ factEPCPNCWPBCWS (fun _ ↦ «conditional_rule.locally-compact-implies-weakly-locally-compact» (X := (TopologyByExample.MisraE0)))
+theorem factPFYMA7LE35VW : TopologyByExample.PSpace TopologyByExample.MisraE0 := inferInstance
 theorem fact464TV6R6SVFU : ¬(TopologyByExample.CoreCompactSpace TopologyByExample.MisraE0) :=
-  propLogicNDFIW4KYMVYV _ _ _ factPLX2ME2FSNKI factR2S2EH7QEQIL (fun _ _ ↦ «conditional_rule.sober-core-compact-implies-locally-compact» (X := (TopologyByExample.MisraE0)))
+  propLogicDYFBLI66A5FD _ _ _ _ factPFYMA7LE35VW factKCYQ4WTUEYT4 factCR55KR2CPQPJ (fun _ _ _ ↦ «conditional_rule.core-compact-t1-p-space-implies-discrete» (X := (TopologyByExample.MisraE0)))
 theorem factZOTRHFZ2E6D2 : ¬(Countable TopologyByExample.MisraE0) :=
   propLogic5WFBFOOQH3TN _ _ factYE6SD6IV2NUZ (fun h1 ↦ «conditional_rule.cardinality-aleph-one-implies-uncountable» (X := (TopologyByExample.MisraE0)) (h1 := h1))
 theorem factWSD6UDE3OG57 : ¬(∀ S : Set (Set TopologyByExample.MisraE0), (∀ s ∈ S, IsOpen s ∧ s.Nonempty) → S.PairwiseDisjoint id → S.Countable) := TopologyByExample.MisraE0.not_countableChainCondition
@@ -4003,9 +4001,14 @@ theorem factQ45FHWH6SX5J : TopologyByExample.DSpace TopologyByExample.MisraE0 :=
   propLogicOVQ5B3QYRHE2 _ _ factKCYQ4WTUEYT4 (fun _ ↦ «conditional_rule.t1-implies-d-space» (X := (TopologyByExample.MisraE0)))
 theorem factCHCKGNLQQDY5 : ¬(Finite TopologyByExample.MisraE0) :=
   propLogicBTI3WTX5LYSO _ _ factZOTRHFZ2E6D2 (fun _ ↦ «conditional_rule.finite-implies-countable» (X := (TopologyByExample.MisraE0)))
-theorem factPFYMA7LE35VW : TopologyByExample.PSpace TopologyByExample.MisraE0 := inferInstance
 theorem factMZKAN66ZIP57 : ¬(FirstCountableTopology TopologyByExample.MisraE0) :=
   propLogic2I2ZZXXGPT5M _ _ _ _ factPFYMA7LE35VW factKCYQ4WTUEYT4 factCR55KR2CPQPJ (fun _ _ _ ↦ «conditional_rule.p-space-first-countable-discrete» (X := (TopologyByExample.MisraE0)))
+theorem factKH7XJNAEATAC : ¬(RegularSpace TopologyByExample.MisraE0) :=
+  propLogicNXLAYIACK4BU _ _ _ factI2UPJAW7WTKR fact3RSHP3GTWZVP (fun _ _ ↦ «conditional_rule.t0-regular-implies-urysohn» (X := (TopologyByExample.MisraE0)))
+theorem factEPCPNCWPBCWS : ¬(WeaklyLocallyCompactSpace TopologyByExample.MisraE0) :=
+  propLogicHXGCY2TARWSJ _ _ _ factK2ZAVYZX2ZNH factKH7XJNAEATAC (fun _ _ ↦ «conditional_rule.t2-weakly-locally-compact-implies-regular» (X := (TopologyByExample.MisraE0)))
+theorem factR2S2EH7QEQIL : ¬(LocallyCompactSpace TopologyByExample.MisraE0) :=
+  propLogicHSOW4744KAQM _ _ factEPCPNCWPBCWS (fun _ ↦ «conditional_rule.locally-compact-implies-weakly-locally-compact» (X := (TopologyByExample.MisraE0)))
 theorem factTX6G5MF35KFU : ¬(TopologicalSpace.NoetherianSpace TopologyByExample.MisraE0) :=
   propLogicBTI3WTX5LYSO _ _ factWSD6UDE3OG57 (fun _ ↦ «conditional_rule.noetherian-implies-ccc» (X := (TopologyByExample.MisraE0)))
 theorem fact5KX5UV2ZEZYJ : ¬(TopologyByExample.ScottTopologySpace TopologyByExample.MisraE0) :=
@@ -4014,6 +4017,8 @@ theorem factRIW5SYPI4UC6 : ¬(TopologicalSpace.SeparableSpace TopologyByExample.
   propLogicBTI3WTX5LYSO _ _ factWSD6UDE3OG57 (fun _ ↦ «conditional_rule.separable-implies-countable-chain-condition» (X := (TopologyByExample.MisraE0)))
 theorem factQANU6NBWRGCJ : ¬(SecondCountableTopology TopologyByExample.MisraE0) :=
   propLogicHSOW4744KAQM _ _ factRIW5SYPI4UC6 (fun _ ↦ «conditional_rule.second-countable-implies-separable» (X := (TopologyByExample.MisraE0)))
+theorem factPLX2ME2FSNKI : TopologyByExample.SoberSpace TopologyByExample.MisraE0 :=
+  propLogicOVQ5B3QYRHE2 _ _ factK2ZAVYZX2ZNH (fun _ ↦ «conditional_rule.t2-implies-sober» (X := (TopologyByExample.MisraE0)))
 theorem factG7ZLIX7MAVND : TopologyByExample.WellFilteredSpace TopologyByExample.MisraE0 :=
   propLogic2ONNXVYZFURY _ _ factVK3MIINR3FXC (fun _ ↦ «conditional_rule.kc-implies-well-filtered» (X := (TopologyByExample.MisraE0)))
 theorem fact5UM4TTQW5FL6 : ¬(AlexandrovDiscrete TopologyByExample.NatTopScottSpace) :=

@@ -203,6 +203,24 @@ def test_implications_page(built, content):
                 assert a != b and not any(b in graph[mid] for mid in graph[a])
 
 
+def _study_card_counts(block: str) -> dict[str, int]:
+    """The resolution counts stated on a sparse study's card."""
+    text = re.sub(r"<[^>]+>", " ", block)
+    def count(pattern: str) -> int:
+        m = re.search(pattern, text)
+        return int(m.group(1)) if m else 0
+    counts = {
+        "zfc": count(r"(\d+) combinations have examples in ZFC"),
+        "conditional": count(r"(\d+) further combinations have conditional examples"),
+        "independent": count(r"(\d+) combinations? ha(?:s|ve) opposite answers under different axioms"),
+        "refuted": count(r"(\d+) further combinations are conditionally impossible"),
+        "unresolved": count(r"(\d+) candidates remain unresolved"),
+    }
+    assert re.search(r"\d+ combinations have examples in ZFC", text)
+    assert re.search(r"\d+ candidates remain unresolved", text)
+    return counts
+
+
 @pytest.mark.integration
 def test_front_page_lists(built, content):
     """The front page introduces the site (from content/home.md), features its chosen items, and
@@ -232,54 +250,19 @@ def test_front_page_lists(built, content):
         assert (f'id="monograph-{mono.id}"' in html) == (mono.status != "wip")
         page = (built.out / mono.page_href).read_text(encoding="utf-8")
         occ = re.findall(rf'<li id="c-{sid}-([01]+)" data-combo="\1"', page)
-        if sid == SPARSE_STUDY:
-            assert "1448 combinations have examples in ZFC" in block
-            assert "19 further combinations have conditional examples" in block
-            assert "0 candidates remain unresolved" in block
-            assert "Incomplete classification" not in block
-        elif sid == COMPACT_HAUSDORFF_STUDY:
-            assert "179 combinations have examples in ZFC" in block
-            assert "259 further combinations have conditional examples" in block
-            assert "160 candidates remain unresolved" in block
-            assert "Incomplete classification" in block
-        elif sid == POLISH_SPACES_STUDY:
-            assert "262 combinations have examples in ZFC" in block
-            assert "2398 candidates remain unresolved" in block
-            assert "Incomplete classification" in block
-        elif sid == HOMEO_GROUPS_STUDY:
-            assert "203 combinations have examples in ZFC" in block
-            assert "3054 candidates remain unresolved" in block
-            assert "Incomplete classification" in block
-        elif sid == BICONNECTED_POLISH_STUDY:
-            assert "1 combinations have examples in ZFC" in block
-            assert "0 further combinations have conditional examples" in block
-            assert "124 candidates remain unresolved" in block
-            assert "Incomplete classification" in block
-        elif sid == COMPACT_CW_STUDY:
-            assert "87 combinations have examples in ZFC" in block
-            assert "414 candidates remain unresolved" in block
-            assert "Incomplete classification" in block
-        elif sid == LIPHAM_SPACES_STUDY:
-            assert "24 combinations have examples in ZFC" in block
-            assert "5 further combinations have conditional examples" in block
-            assert "842 candidates remain unresolved" in block
-            assert "Incomplete classification" in block
-        elif sid == DOMAIN_THEORY_STUDY:
-            assert "1426 combinations have examples in ZFC" in block
-            assert "0 further combinations have conditional examples" in block
-            assert "84 candidates remain unresolved" in block
-            assert "Incomplete classification" in block
-        elif sid == WEAK_STUDY:
-            assert "218 combinations have examples in ZFC" in block
-            assert "21 further combinations have conditional examples" in block
-            assert "0 candidates remain unresolved" in block
-            assert "Incomplete classification" not in block
-            assert "10 combinations have opposite answers under different axioms" in block
-        else:
-            assert "3171 combinations have examples in ZFC" in block
-            assert "51 further combinations have conditional examples" in block
-            assert "2004 candidates remain unresolved" in block
-            assert "Incomplete classification" in block
+        counts = _study_card_counts(block)
+        # The card's numbers are the sizes of the lists on the study page, and those lists
+        # partition the candidates.
+        assert counts["zfc"] == len(occ)
+        assert counts["conditional"] == len(re.findall(rf'<li id="conditional-{sid}-[01]+"', page))
+        assert counts["independent"] == len(re.findall(rf'<li id="i-{sid}-[01]+"', page))
+        assert counts["refuted"] == len(re.findall(rf'<li id="conditional-refutation-{sid}-[01]+"', page))
+        assert counts["unresolved"] == len(re.findall(rf'<li id="o-{sid}-[01]+"', page))
+        assert sum(counts.values()) == len(s.sparse.candidates)
+        assert ("Incomplete classification" in block) == (counts["unresolved"] > 0)
+        if sid in (SPARSE_STUDY, WEAK_STUDY):
+            # These studies are completely classified; a regression would reopen candidates.
+            assert counts["unresolved"] == 0
         assert sorted(occ) == sorted(w['pattern'] for w in s.sparse.manifest['witnesses'])
         assert 'class="decide' in page and "decide-data" in page
         assert built.site.decide_mode(sid) == "sparse"

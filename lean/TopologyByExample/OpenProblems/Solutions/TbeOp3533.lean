@@ -5,7 +5,9 @@ Authors: Lucas Wiman
 -/
 module
 
-public import TopologyByExample.OpenProblems.Solutions.CpOrdinal.Main
+public import TopologyByExample.OpenProblems.TkachukCpOpenProblems
+public import TopologyByExample.Theorems.CpOmegaOnePlusOne.SigmaMetacompact
+public import TopologyByExample.Theorems.CpOmegaOnePlusOne.NotLindelof
 
 /-!
 # TBE-OP-3533: `C_p(ω₁ + 1)` is `σ`-metacompact

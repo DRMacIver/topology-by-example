@@ -11,6 +11,8 @@ lean:
   module: TopologyByExample.Spaces.BingPart01
 references:
   - {source: bing-1951-metrization, locator: "Example H, pp. 185–186"}
+forms:
+  subject: Bing's Example H
 ---
 ## Definition
 
