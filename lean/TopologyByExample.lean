@@ -874,6 +874,7 @@ public import TopologyByExample.Theorems.BanachCK.Complemented
 public import TopologyByExample.Theorems.BanachCK.ContinuousFunctions
 public import TopologyByExample.Theorems.BanachCK.Decomposition
 public import TopologyByExample.Theorems.BanachCK.MilutinDigits
+public import TopologyByExample.Theorems.BanachCK.OnePointProduct
 public import TopologyByExample.Theorems.BanachCategory
 public import TopologyByExample.Theorems.BernsteinMeagreReservoir
 public import TopologyByExample.Theorems.BernsteinRecursion
