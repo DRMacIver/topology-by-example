@@ -1297,6 +1297,14 @@ arc connectedness of indiscrete locally arc-connected spaces.
 - `TopologyByExample/Theorems/NormalCountablyMetacompact.lean`: normal countably
   metacompact spaces are countably paracompact, by shrinking open supersets of
   decreasing closed sets.
+- `TopologyByExample/Theorems/OrderCountablyMetacompact.lean`: a space in which
+  increasing countable open covers shrink to closed covers is countably
+  metacompact; linearly ordered spaces have such shrinkings, so they are
+  countably metacompact and countably paracompact.
+- `TopologyByExample/Theorems/CompletelyNormalCoherent.lean`: a space in which
+  points without disjoint neighbourhoods are comparable in the specialisation
+  preorder is coherent; in particular completely normal spaces (with no
+  separation axiom) and R₁ spaces are coherent.
 - `TopologyByExample/Theorems/CountableExtentRemainders.lean`,
   `CountableExtentSum.lean` and `PositiveExtentExamples.lean`: Lindelöf remainders,
   disjoint sums and positive extent results for long rays and planks.
