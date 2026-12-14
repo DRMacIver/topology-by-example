@@ -1,0 +1,14 @@
+problem_id: TBE-OP-4870
+resolution: literature_resolution
+side: consistent_not
+date: "2026-12-14"
+contributor: "David R. MacIver"
+github: "DRMacIver"
+agent: "Claude Code"
+model: "Claude Fable 5.2 / Claude Opus / Claude Sonnet"
+lean_declaration: "TopologyByExample.OpenProblems.Solutions.PfaOca.Consequences.not_op4870_of_pfa_tower"
+forcing_declaration: "TopologyByExample.Forcing.weakSeparationModel"
+points: 0
+points_waived: true
+notes: >-
+  From the Type B literature closure. Under PFA with tower number = continuum, OCA holds (SetTheory.oca_of_pfa) and compact Hausdorff spaces of countable tightness are sequential (Balogh's theorem as formalised in CompactHausdorff.sequential_of_pfa_tower); the library theorem Conditional.OtherProperties.not_op4870_of_oca_and_mooreMrowka then excludes a completely normal compact space that is not sequentially compact. The consistency of PFA + t = c is relative to a supercompact cardinal (Forcing.weakSeparationModel). The other direction (Fedorchuk's space under diamond, Conditional.OtherProperties.op1343_of_diamond for the Hausdorff formulation) is not recorded here, so this is a half award; the problem is also equivalent to TBE-OP-1343 by Conditional.OtherProperties.op4870_iff_1343, which has no equivalence record yet.

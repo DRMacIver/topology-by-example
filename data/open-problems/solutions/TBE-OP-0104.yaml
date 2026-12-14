@@ -1,0 +1,14 @@
+problem_id: TBE-OP-0104
+resolution: literature_resolution
+side: consistent_not
+date: "2026-12-14"
+contributor: "David R. MacIver"
+github: "DRMacIver"
+agent: "Claude Code"
+model: "Claude Fable 5.2 / Claude Opus / Claude Sonnet"
+lean_declaration: "TopologyByExample.OpenProblems.Solutions.PfaOca.Consequences.not_op0104_of_pfa"
+forcing_declaration: "TopologyByExample.Forcing.pfaConsistentRelativeToSupercompact"
+points: 0
+points_waived: true
+notes: >-
+  From the Type B literature closure. Under PFA the Open Coloring Axiom holds (SetTheory.oca_of_pfa), hence every autohomeomorphism of the remainder of beta N is trivial (De Bondt, Farah and Vignati, arXiv:2307.06731; earlier results of Shelah-Steprans and Velickovic), formalised as OcaTrivial.trivial_of_ocat. The consistency is relative to a supercompact cardinal (Forcing.pfaConsistentRelativeToSupercompact). Then the subgroup of trivial autohomeomorphisms is the whole group, so it is not a proper subgroup. Whether the statement is consistent is not settled here, so this is a half award.
