@@ -1074,6 +1074,7 @@ public import TopologyByExample.Theorems.ConnectednessExtremes
 public import TopologyByExample.Theorems.ContinuousMapSecondCountable
 public import TopologyByExample.Theorems.ContinuumArcs
 public import TopologyByExample.Theorems.ContinuumwiseDenseSets
+public import TopologyByExample.Theorems.ContractibleOrder
 public import TopologyByExample.Theorems.ConvergentFreeSequence
 public import TopologyByExample.Theorems.ConvexLocalArcs
 public import TopologyByExample.Theorems.CoordinateCardinalities
