@@ -20,6 +20,7 @@ public import TopologyByExample.Axioms.Independence.PFA
 public import TopologyByExample.Axioms.Independence.SigmaCentred
 public import TopologyByExample.Axioms.Independence.SmallPowerAboveContinuum
 public import TopologyByExample.Axioms.MartinsAxiomSmallPosets
+public import TopologyByExample.Axioms.OCAReduction
 public import TopologyByExample.Axioms.PFAConsequences
 public import TopologyByExample.Axioms.ProperForcingAxiom
 public import TopologyByExample.Axioms.PseudoIntersectionAlephOne
