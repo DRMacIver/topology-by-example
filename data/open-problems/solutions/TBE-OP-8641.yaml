@@ -4,6 +4,7 @@ date: "2026-12-14"
 contributor: David R. MacIver
 github: DRMacIver
 agent: Claude Code
+model: "Claude Fable 5.2"
 lean_declaration: TopologyByExample.OpenProblems.Solutions.TbeOp8641.op8641
 notes: >-
   Every biconnected space is well-filtered. Given a filtered family of compact
