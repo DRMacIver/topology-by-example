@@ -1,0 +1,14 @@
+problem_id: TBE-OP-3366
+resolution: equivalent
+equivalent_to: TBE-OP-2041
+date: "2026-12-14"
+contributor: "David R. MacIver"
+github: "DRMacIver"
+agent: "Claude Code"
+model: "Claude Opus"
+lean_declaration: "TopologyByExample.OpenProblems.Solutions.ExploitAudit.Equivalences.lewis170_iff_charatonik"
+points: 0
+points_waived: true
+notes: >-
+  From the leaderboard-exploit audit. Exploit class: duplicate catalogue entries. This problem is
+  the same question (a hereditarily indecomposable metric continuum, surjectively homogeneous but not homogeneous), recorded from two sources with conjuncts in a different order. Merged into the higher-rated (or, on a tie, earlier) TBE-OP-2041.

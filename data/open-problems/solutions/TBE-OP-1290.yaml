@@ -1,0 +1,14 @@
+problem_id: TBE-OP-1290
+resolution: equivalent
+equivalent_to: TBE-OP-1267
+date: "2026-12-14"
+contributor: "David R. MacIver"
+github: "DRMacIver"
+agent: "Claude Code"
+model: "Claude Opus"
+lean_declaration: "TopologyByExample.OpenProblems.Solutions.ExploitAudit.Equivalences.davisSymmetrizableDowker_iff"
+points: 0
+points_waived: true
+notes: >-
+  From the leaderboard-exploit audit. Exploit class: duplicate catalogue entries. This problem is
+  the same question (a symmetrizable Dowker space), recorded from two sources with conjuncts, and the axioms of the local symmetrizability definitions, in a different order. Merged into the higher-rated (or, on a tie, earlier) TBE-OP-1267.
