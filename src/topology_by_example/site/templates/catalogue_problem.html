@@ -41,7 +41,7 @@
   <p>On <strong>{{ sol.date }}</strong> this problem was shown equivalent to {% if sol.negated %}the negation of {% endif %}<a href="{{ root }}{{ direct.page_path }}"><code>{{ direct.id }}</code>: {{ direct.title|notation }}</a>, {{ award_credit(sol) }} ({{ award_points(sol) }}). Its answer is that problem's{% if p.survivor != p.merged_into %}, which in turn is merged into <a href="{{ root }}{{ surv.page_path }}"><code>{{ surv.id }}</code></a>{% endif %}.</p>
   <p>The surviving problem <a href="{{ root }}{{ surv.page_path }}"><code>{{ surv.id }}</code></a> is <strong>{{ surv.status_label|lower }}</strong>{% if p.survivor_sides %}; as seen from this problem it is known: {{ p.survivor_sides|map("side_label")|join("; ") }}{% endif %}.</p>
   {% else %}
-  <h2 id="solved-h">Verified resolution: {{ "Independent of ZFC (both directions consistent)" if sol.is_half else sol.resolution_label }}</h2>
+  <h2 id="solved-h">Verified resolution: {% if sol.is_half and p.is_model_question %}{{ "A model in which the statement fails" if sol.side == "consistent_not" else "A model in which the statement holds" }}{% elif sol.is_half %}Independent of ZFC (both directions consistent){% else %}{{ sol.resolution_label }}{% endif %}</h2>
   <p>Resolved on <strong>{{ sol.date }}</strong> {{ award_credit(sol) }}.</p>
   {% endif %}
   <p>{{ award_lean(sol) }}</p>
@@ -98,6 +98,11 @@
 <section class="op-section" aria-labelledby="statement-h">
   <h2 id="statement-h">Mathematical statement</h2>
   <p class="op-statement-prose">{{ p.statement_prose|notation }}</p>
+  {% if p.model_question == "consistent_not" %}
+  <p class="op-forcing-note"><strong>What answers it:</strong> this question asks for a model. It is answered by a model of ZFC in which the statement fails: a hypothesis shown consistent with ZFC that implies the negation of the statement (for a question whether one axiom implies a conclusion, a consistent hypothesis implying the axiom together with the failure of the conclusion). A proof or a refutation of the statement in ZFC also answers it. A model in which the statement holds does not; see <a href="{{ root }}problems/faq.html#ratings">how problems are scored</a>.</p>
+  {% elif p.model_question == "consistent" %}
+  <p class="op-forcing-note"><strong>What answers it:</strong> this question asks for a model. It is answered by a model of ZFC in which the statement holds: a hypothesis shown consistent with ZFC that implies the statement. A proof or a refutation of the statement in ZFC also answers it. A model in which the statement fails does not; see <a href="{{ root }}problems/faq.html#ratings">how problems are scored</a>.</p>
+  {% endif %}
   <dl class="facts">
     {% if p.difficulty_reason %}
     <div><dt>Difficulty estimate</dt><dd>{{ p.difficulty_reason|notation }}</dd></div>
@@ -177,7 +182,13 @@ theorem {{ p.short_lean_name }}_proved :
 -- Or disprove the statement:
 theorem {{ p.short_lean_name }}_disproved :
     ¬ {{ p.lean_name }} := by
-  sorry</code></pre>
+  sorry{% if p.model_question %}
+
+-- Or answer the question with a model: for a hypothesis `H`
+-- with a consistency certificate (ConsistentWithZFC H or the like),
+theorem {{ p.short_lean_name }}_model :
+    H → {% if p.model_question == "consistent_not" %}¬ {% endif %}{{ p.lean_name }} := by
+  sorry{% endif %}</code></pre>
   </details>
 </section>
 

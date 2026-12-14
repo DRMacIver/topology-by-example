@@ -134,7 +134,9 @@ conventions for disclosure and is transparent wherever a convention is unclear.
   (`ConsistentWithZFC`, or `H → P` with a certificate for `H`) is a half award (half the rating, rounded down)
   that leaves it open, whatever completes it pays the current rating minus what was paid, and an equivalence
   `P ↔ Q` with another open problem closes the lower-rated one; one file may hold several awards (`awards:`).
-  Owner-issued bonuses live in `data/open-problems/bonuses/`. Regenerate the link check with
+  A model question (catalogue `model_question: consistent_not` or `consistent`, e.g. "does A imply Q?" stated
+  as `A → Q`, answered by a certified countermodel) is closed in full by its named side alone; the opposite
+  side and equivalences are rejected. Owner-issued bonuses live in `data/open-problems/bonuses/`. Regenerate the link check with
   `tools/gen_open_problem_solution_check.py`; its `--orphans` report lists unawarded problems that a
   solution theorem seems to settle, for the owner to credit. Put the Lean
   proof under `lean/TopologyByExample/OpenProblems/Solutions/` — do **not** edit `lean/TopologyByExample.lean`
