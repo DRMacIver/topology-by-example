@@ -2209,3 +2209,6 @@ remaining separable question.
   fibre that is infinite below some limit (Fodor's lemma).
 - `Theorems/Lawrence/Coding.lean`: the coding of neighbourhoods by uncountable (resp. countably
   infinite, under `2 ^ ℵ₁ = 𝔠`) subsets of `ω₁`, by fresh selection.
+- `Theorems/Lawrence/Code.lean`: codes `(γ, r, u)`, their order and equivalence, the point `pt` of a
+  code in the box product, chains of codes, least disagreement of incomparable codes, and the facts
+  about points of successor codes.
