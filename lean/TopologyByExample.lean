@@ -21,6 +21,7 @@ public import TopologyByExample.Axioms.ProperForcingAxiom
 public import TopologyByExample.Axioms.PseudoIntersectionAlephOne
 public import TopologyByExample.Axioms.SetTheoryFoundation
 public import TopologyByExample.Axioms.TowerNumber
+public import TopologyByExample.BooleanAlgebra.MinimalExtension
 public import TopologyByExample.Cardinals.Basic
 public import TopologyByExample.Cardinals.ClassicSix
 public import TopologyByExample.Cardinals.ClassicSixWitnesses
@@ -677,6 +678,7 @@ public import TopologyByExample.Spaces.NyikosPart03
 public import TopologyByExample.Spaces.OddEven
 public import TopologyByExample.Spaces.OmegaOne
 public import TopologyByExample.Spaces.OmegaOneOmegaTwoPGroup
+public import TopologyByExample.Spaces.OmegaOneOmegaTwoPSpace
 public import TopologyByExample.Spaces.OmegaOnePlusOne
 public import TopologyByExample.Spaces.OmegaOnePlusOneDoubledEndpoint
 public import TopologyByExample.Spaces.OmegaOnePlusOnePlusReverseOmega

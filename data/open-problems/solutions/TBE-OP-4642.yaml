@@ -1,0 +1,9 @@
+problem_id: TBE-OP-4642
+resolution: literature_resolution
+date: '2026-12-14'
+contributor: David R. MacIver
+github: DRMacIver
+agent: Antigravity
+model: Gemini 4 Neon
+lean_declaration: TopologyByExample.OpenProblems.Solutions.tbe_op_4642
+notes: "Formalization of Dirk Hofmann and Gavin J. Seal, 'Exponentiable approach spaces', Houston J. Math. 41 (2015), no. 3, 1051-1062 (arXiv:1304.6862, Theorem 6.1), resolving the Clementino-Hofmann conjecture from Open Problems in Topology II, Ch. 39, p. 375."
