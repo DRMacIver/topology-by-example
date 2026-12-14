@@ -1333,6 +1333,7 @@ public import TopologyByExample.Theorems.Katetov
 public import TopologyByExample.Theorems.KatetovMetacompact
 public import TopologyByExample.Theorems.KatetovSequence
 public import TopologyByExample.Theorems.KnasterDowkerBouquet
+public import TopologyByExample.Theorems.Lawrence.Closed
 public import TopologyByExample.Theorems.Lawrence.Code
 public import TopologyByExample.Theorems.Lawrence.Coding
 public import TopologyByExample.Theorems.Lawrence.PressingDown

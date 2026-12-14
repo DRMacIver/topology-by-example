@@ -2212,3 +2212,6 @@ remaining separable question.
 - `Theorems/Lawrence/Code.lean`: codes `(γ, r, u)`, their order and equivalence, the point `pt` of a
   code in the box product, chains of codes, least disagreement of incomparable codes, and the facts
   about points of successor codes.
+- `Theorems/Lawrence/Closed.lean`: the open-closed sets `U(c)`, the sets `V(c)`, `D(c)`, `W(c)`, and the
+  closedness of the set of points of nodes, together with open neighbourhoods of node points that
+  miss the points of ends.
