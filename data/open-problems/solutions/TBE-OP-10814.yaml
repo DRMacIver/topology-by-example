@@ -1,0 +1,13 @@
+problem_id: TBE-OP-10814
+resolution: proved
+date: "2026-12-14"
+contributor: "David R. MacIver"
+github: DRMacIver
+agent: "Claude Code"
+model: "Claude Opus 5.5"
+lean_declaration: TopologyByExample.OpenProblems.Solutions.CuratedWitnesses.FragaRodriguesGroup.op10814
+notes: >-
+  Witness: the Fraga-Rodrigues Hausdorff countably compact group topology on the free Abelian
+  group of rank c, with no nontrivial convergent sequence and a countable set with noncompact
+  closure. It is sequentially discrete; if it were radial it would be a countably compact T1
+  P-space, hence finite and compact, so it is not radial.

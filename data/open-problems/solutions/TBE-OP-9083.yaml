@@ -1,0 +1,13 @@
+problem_id: TBE-OP-9083
+resolution: proved
+date: "2026-12-14"
+contributor: "David R. MacIver"
+github: DRMacIver
+agent: "Claude Code"
+model: "Claude Opus 5.5"
+lean_declaration: TopologyByExample.OpenProblems.Solutions.CuratedWitnesses.RigidCardinalTreeDensePointExtension.op9083
+notes: >-
+  Witness: the rigid cardinal tree with one point added whose neighbourhoods are the sets with
+  nowhere dense complement. It is rigid, connected, sequentially discrete and has the fixed
+  point property, but is meagre in itself, not Lindelof, not normal and fails the countable
+  chain condition. A fully T4 space is normal.

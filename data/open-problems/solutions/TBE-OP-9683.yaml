@@ -1,0 +1,13 @@
+problem_id: TBE-OP-9683
+resolution: proved
+date: "2026-12-14"
+contributor: "David R. MacIver"
+github: DRMacIver
+agent: "Claude Code"
+model: "Claude Opus 5.5"
+lean_declaration: TopologyByExample.OpenProblems.Solutions.CuratedWitnesses.UltrafilterDiscreteExtension.op9683
+notes: >-
+  Witness: N disjoint union omega_1, where a nonempty set is open when its trace on N lies in a
+  fixed free ultrafilter. It is T1, hyperconnected, locally connected, biconnected, separable
+  and countable dense homogeneous, but neither Hausdorff nor Lindelof. A hereditarily Lindelof
+  space is Lindelof.
