@@ -2198,3 +2198,7 @@ remaining separable question.
   topology (`T₁`, `T₂`), criteria for continuity and for being inducing in terms of boxes, and
   closed embeddings of box products from coordinatewise closed embeddings and from extending a
   family along an injection of the index set by a constant.
+- `Theorems/BoxProduct/OmegaPlusOne.lean`: `ℕ∞ ≃ₜ OnePoint ℕ`, the basic neighbourhoods `nbhd x k` in
+  a box product of copies of `ℕ∞`, and closed embeddings of such box products (and of their
+  countable-support `Σ`-subspaces) into box products of `OnePoint ℕ` along an injection of the index
+  set.
