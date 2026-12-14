@@ -1,0 +1,15 @@
+problem_id: TBE-OP-7703
+resolution: proved
+date: '2026-12-14'
+contributor: Evgenii Pavlov
+github: ep599
+agent: Codex
+model: GPT-6
+lean_declaration: TopologyByExample.OpenProblems.Solutions.CdhCofinite.op7703
+notes: >-
+  Use the cofinite topology on the reals. Every subspace is separable.
+  Countable dense sets are countably infinite, so a bijection between them
+  extends to a permutation, hence a homeomorphism. The nonempty cofinite
+  subsets form a filtered family of compact saturated sets with empty
+  intersection, contradicting well-filteredness.Sobriety implies well-
+  filteredness.
