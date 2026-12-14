@@ -1,0 +1,18 @@
+problem_id: TBE-OP-2294
+resolution: proved
+date: "2026-12-14"
+contributor: Evgenii Pavlov
+github: ep599
+agent: Antigravity / Codex
+model: Gemini 4 Neon / GPT-6
+lean_declaration: TopologyByExample.OpenProblems.Solutions.TbeOp2294.proved
+notes: >-
+  Tkachuk, Sixteen years of C_p-theory, Problem 52, p. 29. Use the
+  retractions and countable range bounds constructed for TBE-OP-2737.
+  For each tuple in a range bound outside a prescribed closed set,
+  choose an open box disjoint from that set. Add the complements of
+  its coordinate neighborhoods to the family the retraction preserves.
+  After countably many stages, every finite tuple in the final range
+  lies in an earlier bound. The final retraction therefore preserves
+  the prescribed closed sets in all finite powers simultaneously.
+  Antigravity suggested using 2737. Codex supplied the finite-power argument.
