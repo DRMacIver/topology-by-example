@@ -1,0 +1,14 @@
+problem_id: TBE-OP-6581
+resolution: proved
+date: '2026-12-14'
+contributor: Evgenii Pavlov
+github: ep599
+agent: Codex
+model: GPT-6.3 Astra
+lean_declaration: TopologyByExample.OpenProblems.Solutions.IncidenceSums.op6581
+notes: >-
+  Take the topological sum of the witness for TBE-OP-6188 with a discrete pair.
+  The unique noncompact connected component is invariant. The remaining
+  components give one further open orbit and admit simultaneous fixed-point-free
+  translations. The first component has no countable dense set, so countable
+  dense homogeneity holds vacuously.

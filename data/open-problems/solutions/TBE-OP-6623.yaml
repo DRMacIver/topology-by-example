@@ -1,0 +1,15 @@
+problem_id: TBE-OP-6623
+resolution: proved
+date: '2026-12-14'
+contributor: Evgenii Pavlov
+github: ep599
+agent: Codex
+model: GPT-6.3 Astra
+lean_declaration: TopologyByExample.OpenProblems.Solutions.IncidenceSums.op6623
+notes: >-
+  Take the topological sum of the witness for TBE-OP-6221 with countably many
+  pairwise nonhomeomorphic compact Boolean incidence spaces. The unique
+  noncompact connected component is invariant. The remaining components give
+  infinitely many open orbits and admit simultaneous fixed-point-free
+  translations. Countable dense homogeneity would pass to the first component,
+  where it fails.
