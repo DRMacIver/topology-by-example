@@ -89,6 +89,15 @@ _CONTRADICTORY = (
 NEGATED_SIDE = {"proved": "disproved", "disproved": "proved", "consistent": "consistent_not",
                 "consistent_not": "consistent", "independent": "independent", "resolved": "resolved"}
 
+# A model question names the one consistency side that answers it (``model_question`` in the
+# catalogue): "does A imply Q?" is the statement ``A → Q`` with ``consistent_not`` (a certified
+# countermodel), "is it consistent that X exists?" ``∃ X`` with ``consistent``. An award on the
+# named side closes it in full; the opposite side is rejected, and so are equivalences.
+MODEL_QUESTION_LABELS = {
+    "consistent": "Answered by a model of the statement",
+    "consistent_not": "Answered by a countermodel",
+}
+
 # Problem states derived from the set of awards.
 STATE_LABELS = {"open": "Open", "half": "Half solved", "solved": "Solved", "merged": "Merged"}
 
@@ -285,6 +294,8 @@ class OpenProblemEntry:
     legacy_points: int | None = None
     # ``open`` | ``half`` | ``solved`` | ``merged``, derived from the awards (``derive_state``).
     state: str = "open"
+    # For a model question: the consistency side that answers it (``MODEL_QUESTION_LABELS``).
+    model_question: str = ""
     # For a merged problem: the problem it was merged into, the end of the chain of merges (the
     # survivor), whether an odd number of the equivalences on the way are negated, and the
     # survivor's state and sides as seen from this problem (flipped when negated).
@@ -341,6 +352,9 @@ class OpenProblemEntry:
 
     @property
     def half_awards(self) -> tuple[SolutionRecord, ...]:
+        """Awards for one consistent direction (none on a model question, which has no half state)."""
+        if self.is_model_question:
+            return ()
         return tuple(a for a in self.awards if a.is_half)
 
     @property
@@ -374,6 +388,10 @@ class OpenProblemEntry:
     @property
     def is_merged(self) -> bool:
         return self.state == "merged"
+
+    @property
+    def is_model_question(self) -> bool:
+        return bool(self.model_question)
 
     @property
     def known_sides(self) -> tuple[str, ...]:
@@ -908,13 +926,14 @@ def load_bonuses(path: Path | None) -> list[BonusEvent]:
     return out
 
 
-def derive_state(awards: Iterable[SolutionRecord]) -> str:
+def derive_state(awards: Iterable[SolutionRecord], model_question: str = "") -> str:
     """A problem's own state from its awards: ``solved`` once ``P`` is proved or refuted in
-    ZFC or both directions are shown consistent; else ``merged`` after an equivalence award;
-    else ``half`` with one consistent direction; else ``open``."""
+    ZFC or both directions are shown consistent (for a model question, once its named side is);
+    else ``merged`` after an equivalence award; else ``half`` with one consistent direction; else
+    ``open``."""
     awards = list(awards)
     sides = {a.side for a in awards if not a.is_equivalence}
-    if sides & FULL_SIDES or HALF_SIDES <= sides:
+    if sides & FULL_SIDES or HALF_SIDES <= sides or model_question in sides:
         return "solved"
     if any(a.is_equivalence for a in awards):
         return "merged"
@@ -923,10 +942,16 @@ def derive_state(awards: Iterable[SolutionRecord]) -> str:
     return "open"
 
 
-def validate_awards(pid: str, awards: list[SolutionRecord]) -> list[str]:
+def validate_awards(pid: str, awards: list[SolutionRecord], model_question: str = "") -> list[str]:
     """Structural problems with one problem's awards, in the order recorded."""
     errors = []
     sides = [a.side for a in awards]
+    if model_question:
+        if NEGATED_SIDE[model_question] in sides:
+            errors.append(f"{pid}: a model question is answered only by `{model_question}` (or a ZFC "
+                          f"proof or refutation); a `{NEGATED_SIDE[model_question]}` award does not count")
+        if "equivalent" in sides:
+            errors.append(f"{pid}: a model question cannot be merged by an equivalence")
     for a, b in _CONTRADICTORY:
         if a in sides and b in sides:
             errors.append(f"{pid}: awards for both `{a}` and `{b}` contradict each other")
@@ -934,7 +959,7 @@ def validate_awards(pid: str, awards: list[SolutionRecord]) -> list[str]:
         if sides.count(side) > 1:
             errors.append(f"{pid}: more than one `{side}` award")
     for i in range(1, len(awards)):
-        if derive_state(awards[:i]) in ("solved", "merged"):
+        if derive_state(awards[:i], model_question) in ("solved", "merged"):
             errors.append(f"{pid}: award {i + 1} follows the award that closed the problem")
             break
     return errors
@@ -970,6 +995,13 @@ def load_open_problems_catalogue(
     raw_by_id = {str(raw["id"]).strip(): raw for raw in data.get("problems", [])}
 
     errors: list[str] = []
+    model_questions: dict[str, str] = {}
+    for pid, raw in raw_by_id.items():
+        mq = str(raw.get("model_question") or "").strip()
+        if mq and mq not in HALF_SIDES:
+            errors.append(f"{pid}: model_question must be `consistent` or `consistent_not`, not {mq!r}")
+        elif mq:
+            model_questions[pid] = mq
     if unknown_sols := sorted(set(awards_by_id) - set(raw_by_id)):
         raise ValueError(f"solutions ledger references unknown problem_id(s): {', '.join(unknown_sols)}")
     if unknown_awards := sorted(set(legacy) - set(raw_by_id)):
@@ -980,8 +1012,8 @@ def load_open_problems_catalogue(
     own_state: dict[str, str] = {}
     edges: dict[str, tuple[str, bool]] = {}
     for pid, awards in awards_by_id.items():
-        errors += validate_awards(pid, awards)
-        own_state[pid] = derive_state(awards)
+        errors += validate_awards(pid, awards, model_questions.get(pid, ""))
+        own_state[pid] = derive_state(awards, model_questions.get(pid, ""))
         frozen = legacy.get(pid)
         unpinned = [a for a in awards if a.points is None and not a.points_waived]
         for sol in awards:
@@ -998,6 +1030,9 @@ def load_open_problems_catalogue(
             if sol.is_equivalence:
                 if sol.equivalent_to not in raw_by_id:
                     errors.append(f"{pid}: equivalent_to names unknown problem {sol.equivalent_to!r}")
+                elif sol.equivalent_to in model_questions:
+                    errors.append(f"{pid}: equivalent_to names the model question {sol.equivalent_to}, "
+                                  "which no problem can be merged into")
                 else:
                     edges[pid] = (sol.equivalent_to, sol.negated)
     # Follow chains of merges to their survivor; reject cycles.
@@ -1073,6 +1108,7 @@ def load_open_problems_catalogue(
             difficulty_reason=raw.get("difficulty_reason", "").strip(),
             legacy_points=legacy.get(pid),
             state=state,
+            model_question=model_questions.get(pid, ""),
             **merge,
         )
         entries.append(entry)
@@ -1430,6 +1466,21 @@ def sample_problems(
     return [p for _, p in keyed[:k]]
 
 
+def model_question_sentence(entry: OpenProblemEntry) -> str:
+    """What answers a model question, in plain words."""
+    if entry.model_question == "consistent_not":
+        return (
+            "it is answered by a model of ZFC in which the statement fails (a proof of `H → ¬ P` "
+            "for a hypothesis `H` certified consistent), or by a proof or refutation in ZFC; either "
+            "closes it for the full rating. A model in which the statement holds does not count."
+        )
+    return (
+        "it is answered by a model of ZFC in which the statement holds (a proof of `H → P` for a "
+        "hypothesis `H` certified consistent), or by a proof or refutation in ZFC; either closes it "
+        "for the full rating. A model in which the statement fails does not count."
+    )
+
+
 def format_agent_prompt(
     entry: OpenProblemEntry,
     citation: SourceCitation,
@@ -1452,6 +1503,9 @@ def format_agent_prompt(
             "other direction's consistency, or a ZFC proof or refutation, completes it for the "
             f"remaining {entry.remaining_points} points.\n"
         )
+    model_line = ""
+    if entry.is_model_question:
+        model_line = f"- **Model question**: {model_question_sentence(entry)}\n"
     forcing_line = ""
     if entry.type_slug in ("conditional", "consistency"):
         forcing_line = (
@@ -1469,6 +1523,7 @@ def format_agent_prompt(
         f"- **Origin**: {citation.formatted(entry.locator)}\n"
         f"{follow_up_line}"
         f"{half_line}"
+        f"{model_line}"
         f"- **Lean declaration**: `{entry.lean_name}` (`{entry.lean_file}` line {entry.lean_line})\n"
         f"{forcing_line}\n"
         f"## Mathematical Statement\n\n{entry.statement_prose}\n\n"

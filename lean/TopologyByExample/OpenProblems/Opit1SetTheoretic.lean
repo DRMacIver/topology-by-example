@@ -356,6 +356,16 @@ def TallSeparableCountablyParacompactCwn : Prop :=
     T2Space X → SeparableSpace X → FirstCountableTopology X → CountablyParacompactSpace X →
     IsCollectionwiseHausdorff X
 
+/-- Jones's lemma for separable first-countable countably paracompact spaces
+[van-mill-reed-1990-open-problems, Ch. 3 (Tall), Question D6, p. 27; Ch. 4 (Watson), Problem 26, p.
+47; Type B (Conditional)]. Does `2^{ℵ₀} < 2^{ℵ₁}` imply that every separable, first-countable,
+countably paracompact Hausdorff space is collectionwise Hausdorff? This is the question as the
+source poses it, under 2^ℵ₀ < 2^ℵ₁; TBE-OP-1700 states the conclusion alone. It is a model question:
+a model of 2^ℵ₀ < 2^ℵ₁ in which the conclusion fails answers it. -/
+def TallSeparableCountablyParacompactCwnConditional : Prop :=
+  (2 : Cardinal.{0}) ^ (ℵ₀ : Cardinal.{0}) < (2 : Cardinal.{0}) ^ (ℵ₁ : Cardinal.{0}) →
+    TallSeparableCountablyParacompactCwn
+
 /-- Laver-Comfort dominating family problem on `ℕ^{ω₁}` [van-mill-reed-1990-open-problems, Ch. 3
 (Tall), Question D7, p. 27; Ch. 11 (Vaughan), Problem 2.16, p. 201; Type C (Consistency)]. Is it
 consistent that some family of fewer than `2^{ℵ₁}` functions dominates every function `ω₁ → ℕ`? -/
@@ -449,6 +459,21 @@ def WatsonDiamondAllStationaryNormalFcAlephOneCwh : Prop :=
       ∃ U : D → Set X, (∀ x : D, IsOpen (U x) ∧ x.val ∈ U x) ∧
         Pairwise (fun x y => Disjoint (U x) (U y))
 
+/-- Does `◇_S` for all stationary `S ⊆ ω₁` imply `ℵ₁`-CWH for normal first-countable spaces?
+[van-mill-reed-1990-open-problems, Ch. 4 (Watson), Problem 6, p. 39; Type B (Conditional)]. This is
+the question as the source poses it, under ◇_S for every stationary S ⊆ ω₁; TBE-OP-3688 states the
+conclusion alone. It is a model question: a model of ◇_S for every stationary S ⊆ ω₁ in which the
+conclusion fails answers it. -/
+def WatsonDiamondAllStationaryNormalFcAlephOneCwhConditional : Prop :=
+  (∀ S : Set TopologyByExample.OmegaOne,
+    (∀ C : Set TopologyByExample.OmegaOne, IsClosed C → (∀ α, ∃ β ∈ C, α ≤ β) → (S ∩ C).Nonempty) →
+    ∃ A : TopologyByExample.OmegaOne → Set TopologyByExample.OmegaOne,
+      (∀ α, A α ⊆ Iio α) ∧
+      ∀ X : Set TopologyByExample.OmegaOne,
+        ∀ C : Set TopologyByExample.OmegaOne, IsClosed C → (∀ α, ∃ β ∈ C, α ≤ β) →
+          ∃ α ∈ S ∩ C, A α = X ∩ Iio α) →
+    WatsonDiamondAllStationaryNormalFcAlephOneCwh
+
 /-- Fleissner's GCH reflection question for normal first-countable spaces
 [van-mill-reed-1990-open-problems, Ch. 4 (Watson), Problem 8, p. 40; Type C (Consistency)]. Does GCH
 imply that every normal, first-countable, `T₁`, `ℵ₁`-collectionwise Hausdorff space is
@@ -460,6 +485,16 @@ def WatsonGchNormalFcAlephOneCwhImpliesCwh : Prop :=
       ∃ U : D → Set X, (∀ x : D, IsOpen (U x) ∧ x.val ∈ U x) ∧
         Pairwise (fun x y => Disjoint (U x) (U y))) →
     IsCollectionwiseHausdorff X
+
+/-- Fleissner's GCH reflection question for normal first-countable spaces
+[van-mill-reed-1990-open-problems, Ch. 4 (Watson), Problem 8, p. 40; Type B (Conditional)]. Does GCH
+imply that every normal, first-countable, `T₁`, `ℵ₁`-collectionwise Hausdorff space is
+collectionwise Hausdorff? This is the question as the source poses it, under GCH; TBE-OP-2571 states
+the conclusion alone. It is a model question: a model of GCH in which the conclusion fails answers
+it. -/
+def WatsonGchNormalFcAlephOneCwhImpliesCwhConditional : Prop :=
+  (∀ κ : Cardinal.{0}, (ℵ₀ : Cardinal.{0}) ≤ κ → (2 : Cardinal.{0}) ^ κ = Order.succ κ) →
+    WatsonGchNormalFcAlephOneCwhImpliesCwh
 
 /-- Weak `ℵ₂`-collectionwise Hausdorffness under CH [van-mill-reed-1990-open-problems, Ch. 4
 (Watson), Problem 10, p. 40; Type B (Conditional)]. Does CH imply that every normal first-countable
@@ -551,6 +586,16 @@ def WatsonSpecialAronszajnTreeNotCountablyParacompact : Prop :=
     (∃ A : ℕ → Set T, (⋃ n, A n = univ) ∧ ∀ n, ∀ x ∈ A n, ∀ y ∈ A n, x ≤ y → x = y) →
     (∀ U : Set T, IsOpen U ↔ ∀ t ∈ U, (∀ s, ¬ s < t) ∨ ∃ s < t, {x : T | s < x ∧ x ≤ t} ⊆ U) →
     ¬ CountablyParacompactSpace T
+
+/-- Non-countable-paracompactness of special Aronszajn trees under `2^{ℵ₀} < 2^{ℵ₁}`
+[van-mill-reed-1990-open-problems, Ch. 4 (Watson), Problem 27, p. 46; Type B (Conditional)]. Does
+`2^{ℵ₀} < 2^{ℵ₁}` imply that no special Aronszajn tree with the tree topology is countably
+paracompact? This is the question as the source poses it, under 2^ℵ₀ < 2^ℵ₁; TBE-OP-2576 states the
+conclusion alone. It is a model question: a model of 2^ℵ₀ < 2^ℵ₁ in which the conclusion fails
+answers it. -/
+def WatsonSpecialAronszajnTreeNotCountablyParacompactConditional : Prop :=
+  (2 : Cardinal.{0}) ^ (ℵ₀ : Cardinal.{0}) < (2 : Cardinal.{0}) ^ (ℵ₁ : Cardinal.{0}) →
+    WatsonSpecialAronszajnTreeNotCountablyParacompact
 
 /-- Shapirovskii-Tall extent bound for countably paracompact first-countable spaces
 [van-mill-reed-1990-open-problems, Ch. 4 (Watson), Problem 28, p. 46; Type C (Consistency)]. If `κ ↦
@@ -1516,6 +1561,15 @@ def ReedMaNotChMooreNotUnionFewMetrizable : Prop :=
   ∃ (X : Type) (_ : TopologicalSpace X), IsMooreSpace X ∧
     ¬ ∃ ℱ : Set (Set X), #ℱ < (𝔠 : Cardinal.{0}) ∧
       (∀ M ∈ ℱ, MetrizableSpace M) ∧ ⋃₀ ℱ = univ
+
+/-- Covering Moore spaces by fewer than `𝔠` metrizable subspaces under `MA + ¬CH`
+[van-mill-reed-1990-open-problems, Ch. 9 (Reed), Problem 5.4, p. 173; Type B (Conditional)]. Does
+`MA + ¬CH` yield a Moore space not covered by fewer than `𝔠` metrizable subspaces? This is the
+question as the source poses it, under MA + ¬CH; TBE-OP-4074 states the conclusion alone. It is a
+model question: a model of MA + ¬CH in which the conclusion fails answers it. -/
+def ReedMaNotChMooreNotUnionFewMetrizableConditional : Prop :=
+  MartinsAxiom ∧ Cardinal.continuum.{0} ≠ (ℵ₁ : Cardinal.{0}) →
+    ReedMaNotChMooreNotUnionFewMetrizable
 
 /-- Point-countable bases in Moore spaces with a weakly uniform base
 [van-mill-reed-1990-open-problems, Ch. 9 (Reed), Problem 6.1, p. 174; Type C (Consistency)]. Is it

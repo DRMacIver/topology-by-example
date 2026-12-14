@@ -114,6 +114,7 @@ import TopologyByExample.Spaces.MisraPart02
 import TopologyByExample.Spaces.MisraPart03
 import TopologyByExample.Spaces.MisraPart04
 import TopologyByExample.Spaces.MisraPart05
+import TopologyByExample.Spaces.NiemytzkiOver
 import TopologyByExample.Spaces.NiemytzkiPlane
 import TopologyByExample.Spaces.OmegaOne
 import TopologyByExample.Spaces.OmegaOnePower

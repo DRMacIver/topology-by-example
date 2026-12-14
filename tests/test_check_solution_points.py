@@ -143,6 +143,29 @@ def test_new_pins_use_the_rating_formula_as_it_is_at_the_base():
     assert tool.base_formula(None)[1].startswith("working tree")
 
 
+def test_a_model_question_pays_the_full_rating_on_its_named_side_only():
+    base_cat = _cat(("P1", "B", "unknown"), ("P2", "B", "unknown"))  # 60 each
+    base_cat["problems"][0]["model_question"] = "consistent_not"
+    lit = {"resolution": "literature_resolution"}
+    good = {"P1": _rec("P1", side="consistent_not", points=60, **lit)}
+    assert tool.check({}, base_cat, good, base_cat) == ([], [])
+    [error], _ = tool.check({}, base_cat, {"P1": _rec("P1", side="consistent_not", points=30, **lit)}, base_cat)
+    assert "as a full award" in error
+    for rec in (_rec("P1", side="consistent", points=30, **lit),
+                _rec("P1", resolution="equivalent", equivalent_to="P2", points=60)):
+        [error], _ = tool.check({}, base_cat, {"P1": rec}, base_cat)
+        assert "answered only by `consistent_not`" in error
+    [error], _ = tool.check({}, base_cat, {"P2": _rec("P2", resolution="equivalent", equivalent_to="P1",
+                                                       points=60)}, base_cat)
+    assert "no problem can be merged into" in error
+    # The base catalogue decides: making a problem a model question in the change that pays it fails.
+    plain = _cat(("P1", "B", "unknown"), ("P2", "B", "unknown"))
+    errors, _ = tool.check({}, plain, good, base_cat)
+    assert any("model_question changed" in e for e in errors)
+    assert tool.check({}, plain, {"P1": _rec("P1", side="consistent_not", points_waived=True, **lit)},
+                      base_cat) == ([], [])
+
+
 def test_a_credit_change_at_the_same_value_is_reported_not_failed():
     cat = _catalogue()
     base = {"P1": _rec("P1", points=30, contributor="A", model="M")}

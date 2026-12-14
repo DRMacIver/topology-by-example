@@ -2139,6 +2139,15 @@ def TallDominatingAlephOneImpliesProductivelyLindelofSigmaCompact : Prop :=
   ∀ (X : Type) [TopologicalSpace X],
     MetrizableSpace X → IsProductivelyLindelof X → SigmaCompactSpace X
 
+/-- Does `𝔡 = ℵ₁` imply productively Lindelöf metrizable spaces are `σ`-compact
+[qagt-v29n2-p91-tall, Problem 3.13 (part 1), p. 6; Type B (Conditional)]. Does `𝔡 = ℵ₁` imply that
+every productively Lindelöf metrizable space is `σ`-compact? This is the question as the source
+poses it, under 𝔡 = ℵ₁; TBE-OP-1715 states the conclusion alone. It is a model question: a model of
+𝔡 = ℵ₁ in which the conclusion fails answers it. -/
+def TallDominatingAlephOneImpliesProductivelyLindelofSigmaCompactConditional : Prop :=
+  dominatingNumber = (Cardinal.aleph 1 : Cardinal.{0}) →
+    TallDominatingAlephOneImpliesProductivelyLindelofSigmaCompact
+
 /-- Does a Michael space imply productively Lindelöf metrizable spaces are Hurewicz
 [qagt-v29n2-p91-tall, Problem 3.13 (part 2), p. 6; Type B (Conditional)]. Does the existence of
 a Michael space imply that every productively Lindelöf metrizable space is Hurewicz? -/

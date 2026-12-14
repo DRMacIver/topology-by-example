@@ -1214,6 +1214,16 @@ def ArhangelskiiS16WeakChImpliesLSpacePointCountableBase : Prop :=
     RegularSpace X ∧ T1Space X ∧ HereditarilyLindelofSpace X ∧
     ¬ SeparableSpace X ∧ HasPointCountableBase X
 
+/-- Does `2^{ℵ₀} < 2^{ℵ₁}` imply an L-space with a point-countable base?
+[pearl-2003-topology-proceedings-problems, Arhangel'skii Survey, From §1.6, p. 125; Type B
+(Conditional)]. Does `2^{ℵ₀} < 2^{ℵ₁}` imply the existence of a regular `T₁` hereditarily Lindelöf
+nonseparable space with a point-countable base? This is the question as the source poses it, under
+2^ℵ₀ < 2^ℵ₁; TBE-OP-2130 states the conclusion alone. It is a model question: a model of 2^ℵ₀ < 2^ℵ₁
+in which the conclusion fails answers it. -/
+def ArhangelskiiS16WeakChImpliesLSpacePointCountableBaseConditional : Prop :=
+  ((2 : Cardinal.{0}) ^ (ℵ₀ : Cardinal.{0})) < ((2 : Cardinal.{0}) ^ (ℵ₁ : Cardinal.{0})) →
+    ArhangelskiiS16WeakChImpliesLSpacePointCountableBase
+
 /-- Does `2^{ℵ₀} < 2^{ℵ₁}` imply a nonseparable perfectly normal compactum?
 [pearl-2003-topology-proceedings-problems, Arhangel'skii Survey, From §1.6, p. 125;
 Type B (Conditional)]. Does `2^{ℵ₀} < 2^{ℵ₁}` imply the existence of a nonseparable perfectly
@@ -1320,6 +1330,16 @@ def ArhangelskiiS32MaNotChLindelofCccPSpaceCountablyTightSeparable : Prop :=
   ∀ (X : Type) [TopologicalSpace X],
     LindelofSpace X → IsParacompactPSpace X →
     topCellularity X ≤ (ℵ₀ : Cardinal.{0}) → CountablyTightSpace X → SeparableSpace X
+
+/-- Separability of Lindelöf ccc countably tight `p`-spaces under `MA + ¬CH`
+[pearl-2003-topology-proceedings-problems, Arhangel'skii Survey, From §3.2, p. 126; Type B
+(Conditional)]. Does `MA + ¬CH` imply that every Lindelöf ccc `p`-space of countable tightness is
+separable? This is the question as the source poses it, under MA + ¬CH; TBE-OP-3412 states the
+conclusion alone. It is a model question: a model of MA + ¬CH in which the conclusion fails answers
+it. -/
+def ArhangelskiiS32MaNotChLindelofCccPSpaceCountablyTightSeparableConditional : Prop :=
+  MartinsAxiom → (𝔠 : Cardinal.{0}) ≠ (ℵ₁ : Cardinal.{0}) →
+    ArhangelskiiS32MaNotChLindelofCccPSpaceCountablyTightSeparable
 
 /-- Infinite extremally disconnected compacta of constant character
 [pearl-2003-topology-proceedings-problems, Arhangel'skii Survey, From §3.3, p. 126;
@@ -1680,6 +1700,16 @@ def OxfordHart3OcaImpliesNoBorelLiftingMeasureAlgebra : Prop :=
     L ∅ = ∅ ∧ L univ = univ ∧
     (∀ A ∈ RealBorelSets, L Aᶜ = (L A)ᶜ) ∧
     (∀ A ∈ RealBorelSets, ∀ B ∈ RealBorelSets, L (A ∩ B) = L A ∩ L B)
+
+/-- Todorčević's OCA problem on Borel liftings of the measure algebra
+[pearl-2003-topology-proceedings-problems, Oxford 2000 (Hart), Problem 3, p. 157; Type B
+(Conditional)]. Does the Open Coloring Axiom `OCA` imply that there is no Borel lifting for the
+Lebesgue measure algebra `Bor(ℝ) / 𝒩`? This is the question as the source poses it, under OCA;
+TBE-OP-0994 states the conclusion alone. It is a model question: a model of OCA in which the
+conclusion fails answers it. -/
+def OxfordHart3OcaImpliesNoBorelLiftingMeasureAlgebraConditional : Prop :=
+  OpenColoringAxiom →
+    OxfordHart3OcaImpliesNoBorelLiftingMeasureAlgebra
 
 /-- Ludwig's Question 2 on normal right-separated spaces with smaller hereditary density
 [pearl-2003-topology-proceedings-problems, Oxford 2000 (Ludwig), Question 2, p. 157;
