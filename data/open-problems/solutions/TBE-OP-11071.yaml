@@ -1,0 +1,13 @@
+problem_id: TBE-OP-11071
+resolution: disproved
+date: '2026-12-14'
+contributor: Evgenii Pavlov
+github: ep599
+agent: Codex
+model: GPT-6
+lean_declaration: TopologyByExample.OpenProblems.Solutions.CompactLayers.op11071
+notes: >-
+  Anticompactness makes each compact closed neighbourhood finite. Hence every
+  point has a least open neighbourhood. The family of all least open
+  neighbourhoods is locally finite, giving a locally finite base. The finite
+  closed neighbourhoods also pass to subspaces.
