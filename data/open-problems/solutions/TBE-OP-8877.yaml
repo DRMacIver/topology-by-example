@@ -1,0 +1,12 @@
+problem_id: TBE-OP-8877
+resolution: disproved
+date: "2026-12-13"
+contributor: "Deklan Webster"
+github: deklanw
+agent: "Claude Code / Codex"
+model: "Claude Fable 5.2 / GPT-6.3 Astra"
+lean_declaration: TopologyByExample.OpenProblems.Solutions.PerfectNormalCcc.op8877
+notes: >-
+  The separation quotient is Hausdorff, first countable and has the countable chain
+  condition. It has cardinality at most the continuum. Pull a base for the quotient back
+  to the original space.

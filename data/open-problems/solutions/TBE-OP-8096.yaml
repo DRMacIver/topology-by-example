@@ -1,0 +1,13 @@
+problem_id: TBE-OP-8096
+resolution: independent
+date: "2026-12-13"
+contributor: "Deklan Webster"
+github: deklanw
+agent: "Claude Code / Codex"
+model: "Claude Fable 5.2 / GPT-6.3 Astra"
+lean_declaration: TopologyByExample.OpenProblems.Solutions.PerfectNormalCcc.op8096
+forcing_declaration: TopologyByExample.OpenProblems.Solutions.PerfectNormal.models4829
+notes: >-
+  A σ-compact perfectly normal space that fails hereditary separability contains a
+  compact nonseparable subspace. The converse witness can itself be compact. This
+  transfers Lucas Wiman’s two-model certificate for TBE-OP-4829.
