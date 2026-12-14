@@ -34,10 +34,10 @@ lean:
   coverage: TopologyByExample.Slices.CompactConnectedCWComplexes.Classification.topology_cover
   bounds: TopologyByExample.Slices.CompactConnectedCWComplexes.Classification.bounds
 ---
-This work-in-progress collection investigates nineteen algebraic, dimensional, and
+This page classifies the combinations of nineteen algebraic, dimensional and
 symmetry properties of [compact](../properties/compact.md) [connected](../properties/connected.md)
-[CW-complexes](../properties/cw-complex.md) (equivalently, finite connected CW-complexes),
-organised into three groups:
+[CW-complexes](../properties/cw-complex.md) (equivalently, finite connected CW-complexes).
+The properties fall into three groups:
 
 - seven homotopy and fundamental-group properties:
   [contractible](../properties/contractible.md),
@@ -62,22 +62,20 @@ organised into three groups:
   [finitely many orbits](../properties/finitely-many-orbits.md), and
   [homeomorphism fixed-point property](../properties/homeomorphism-fixed-point-property.md).
 
-Several further properties are completely resolved by the compact connected CW-complex
-ambient hypothesis itself — including local compactness, normality, and the compact-open
-topological homeomorphism group property (inherited from compact Hausdorff spaces), as
-well as separability, complete metrizability, finite covering dimension, finitely
+Several further properties are settled by compactness, connectedness and the CW structure alone: local compactness, normality, and the compact-open
+topological homeomorphism group property (inherited from compact Hausdorff spaces),
+separability, complete metrizability, finite covering dimension, finitely
 generated fundamental group, finitely generated homology, the equivalence of rigidity
 with having at most one point, and the equivalence of strong local homogeneity with
-homogeneity — and are therefore omitted from the nineteen-property classification.
+homogeneity. They are therefore not among the nineteen.
 
-The nineteen properties give $2^{19}$ possible truth assignments. The known
-implications leave 501 candidates. Examples in ZFC realise 87 distinct
-combinations, so the number of realisable combinations is between **87 and 501**.
-The remaining 414 candidates have neither an example nor an exclusion here.
+The known implications between the nineteen properties allow 501 combinations.
+Examples realise 87 of them, so the number of combinations that occur is between
+**87 and 501**. For the remaining 414 there is neither an example nor an exclusion.
 
 ## Covering dimension at most one
 
-All eight combinations in this range are realised. They include the
+Among complexes of covering dimension at most one, all eight combinations that the implications allow are realised. They include the
 [empty space](../spaces/empty-space/index.md), the
 [one-point space](../spaces/one-point-space/index.md), the
 [closed interval](../spaces/unit-interval/index.md) and the
@@ -101,6 +99,6 @@ characteristic and fail to be contractible. Neither can be an H-space, since
 The [oscillating mapping cylinder](../spaces/oscillating-cylinder/index.md)
 has a finite cell structure and infinitely many homeomorphism orbits.
 Attaching it to a [torus](../spaces/torus/index.md) at a single point gives
-[a space of the same homotopy type](../spaces/torus-oscillating-wedge/index.md)
+[a space homotopy equivalent to the torus](../spaces/torus-oscillating-wedge/index.md)
 in which every homeomorphism fixes the attachment point, but some continuous
 self-maps have no fixed point.

@@ -11,9 +11,12 @@ forms:
 ---
 ## Definition
 
-Choose a vertex in a finite CW structure on the
-[product of the figure-eight and the three-sphere](../figure-eight-cross-three-sphere/index.md).
-Identify it with one endpoint of a closed interval, using the quotient topology.
+Let $X$ be the
+[product of the figure-eight and the three-sphere](../figure-eight-cross-three-sphere/index.md),
+and fix a point $v$ of $X$ that is a vertex of some finite CW structure on $X$.
+The space is the union of $X$ and the closed unit interval $I$ with $0 \in I$
+identified with $v$, carrying the quotient topology of $X \sqcup I$. Every
+value on these pages holds whichever such vertex $v$ is used.
 
 ## Description
 

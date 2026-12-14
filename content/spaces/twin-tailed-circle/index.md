@@ -12,7 +12,7 @@ forms:
 ## Definition
 
 Take a circle and two disjoint copies of $[0,1]$. Identify the two copies of $0$
-with distinct antipodal points of the circle. The **twin-tailed circle** is the
+with two antipodal points of the circle, one for each copy. The **twin-tailed circle** is the
 resulting quotient space.
 
 ## Description

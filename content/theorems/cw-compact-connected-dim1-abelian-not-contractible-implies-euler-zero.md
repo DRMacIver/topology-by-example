@@ -23,7 +23,7 @@ unless it is [contractible](../properties/contractible.md).
 
 ## Proof
 
-The empty space has zero homology in every degree. In the nonempty case the
+The empty space has zero homology in every degree, so its Euler characteristic is zero. In the nonempty case the
 space is a finite connected graph. Collapsing a spanning tree gives a homotopy
 equivalence with a bouquet of circles. Its fundamental group is free on the
 circles, so abelianness allows at most one circle. Noncontractibility rules out

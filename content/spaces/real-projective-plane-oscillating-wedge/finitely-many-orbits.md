@@ -8,7 +8,8 @@ so removing a point leaves it connected. The same holds for the
 oscillating cylinder. Removing a point above height zero leaves the
 image of a square minus one point. Removing a base point leaves a set
 containing the connected region of positive height as a dense subset.
-Thus the common vertex is the unique cut point of the wedge.
+Thus the common vertex is the unique cut point of the wedge, and every
+homeomorphism fixes it.
 
 Deleting this vertex separates the wedge into two connected components.
 A homeomorphism taking a point of the punctured cylinder to another

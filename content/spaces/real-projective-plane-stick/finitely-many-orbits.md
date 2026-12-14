@@ -3,9 +3,18 @@ value: true
 status: lean
 lean: TopologyByExample.RP2Stick.finitelyManyOrbits
 ---
-The punctured real projective plane is connected, being the image of a sphere with two antipodal points removed.
-Small homeomorphisms supported in coordinate discs act transitively there,
-by moving a point along successive discs of a path. They extend by the
-identity over the interval. Reparametrisations fixing the two endpoints
-act transitively on the interior of the interval. Together with the
-endpoints this gives at most four orbits. $\blacksquare$
+Write $X$ for the [real projective plane](../real-projective-plane/index.md), $v$ for the attachment point, and identify the attached
+interval with $I$, with $0 = v$. The set $X \setminus \{v\}$ is connected, being the image of the two-sphere with two antipodal points removed.
+
+Let $G$ be the group of homeomorphisms of $X$ fixing $v$; each extends by the
+identity on $I$ to a homeomorphism of the whole space. The space $X$ is a manifold
+of dimension at least two, so every point of $X \setminus \{v\}$ has a coordinate
+ball neighbourhood missing $v$, and homeomorphisms of $X$ supported in such a ball
+move its centre to any point of the open ball. Hence every orbit of $G$ meets
+$X \setminus \{v\}$ in an open set; these sets partition the connected set
+$X \setminus \{v\}$, so it lies in a single orbit. Homeomorphisms of $I$ fixing $0$ and
+$1$, extended by the identity on $X$, act transitively on $(0,1)$.
+
+So every point lies in the orbit of $v$, of a point of $X \setminus \{v\}$, of a
+point of $(0,1)$, or of the free end $1$, and the space has at most four orbits.
+$\blacksquare$

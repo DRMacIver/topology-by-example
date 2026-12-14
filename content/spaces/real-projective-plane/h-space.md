@@ -16,8 +16,9 @@ endpoint lifts agree with the identity at $e$, so they agree everywhere.
 These homotopies fix both points over the unit, by uniqueness of path
 lifting. In particular $m(-e,e)=-e$. The maps $m(-e,-)$ and $-m(e,-)$
 are lifts of the same map and agree at $e$, so they coincide. Moving $e$
-to $-e$ along a path in the first argument now gives a homotopy between
-the identity and the antipodal map.
+to $-e$ along a path in the first argument gives a homotopy from $m(e,-)$
+to $m(-e,-)=-m(e,-)$. Since $m(e,-)$ is homotopic to the identity, the
+identity is homotopic to the antipodal map.
 
 *Transport along the homotopy.* Regard $S^2$ as the unit imaginary
 quaternions. For nearby points $u,v$ the quaternion $a=1-vu$ is nonzero

@@ -11,11 +11,13 @@ forms:
 ---
 ## Definition
 
-Take the product of the [product of the Klein bottle and the two-sphere](../klein-bottle-cross-sphere/index.md)
-with the [closed unit interval](../unit-interval/index.md).
+Let $B$ be the [product of the Klein bottle and the two-sphere](../klein-bottle-cross-sphere/index.md). The cylinder is $B\times I$, where $I$ is the
+[closed unit interval](../unit-interval/index.md).
 
 ## Description
 
-Sliding the interval coordinate to zero deformation retracts the cylinder
-onto its base. Points on the ends can be omitted by arbitrarily small
-perturbations of the identity, so the cylinder is [not homogeneous](homogeneous.md).
+The maps $(x,s)\mapsto(x,(1-t)s)$, $t\in I$, deformation retract the cylinder
+onto its lower end $B\times\{0\}$, a copy of $B$. Every map $(x,s)\mapsto(x,\max(s,t))$
+with $t>0$ misses the lower end, while every deformation of the identity reaches
+each interior point at some positive time, so the cylinder is
+[not homogeneous](homogeneous.md).

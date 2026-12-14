@@ -15,7 +15,7 @@ and at least two points [admits an H-space structure](../properties/h-space.md).
 
 ## Proof
 
-Choose a vertex $e$ of the complex $X$.
+Having at least two points, the complex $X$ is nonempty. Choose a vertex $e$ of $X$.
 Take a [homotopy equivalence to a torus](cw-abelian-aspherical-torus.md)
 $f:X\to T$ with homotopy inverse $g$. Translate $f$ so that $f(e)$ is the identity
 and adjust $g$ by the inverse translation. The multiplication

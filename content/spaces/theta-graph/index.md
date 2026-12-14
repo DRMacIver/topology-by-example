@@ -20,6 +20,7 @@ endpoints to a second vertex.
 
 Collapsing one of the three edges gives the [figure-eight](../figure-eight/index.md)
 up to homotopy. Both graphs have [nonabelian fundamental group](abelian-fundamental-group.md).
-Every homeomorphism of the figure-eight fixes its branch point. On the theta
+Every homeomorphism of the figure-eight
+[fixes its branch point](../figure-eight/homeomorphism-fixed-point-property.md). On the theta
 graph one can exchange the vertices and cycle the edges, giving a
 [homeomorphism without a fixed point](homeomorphism-fixed-point-property.md).

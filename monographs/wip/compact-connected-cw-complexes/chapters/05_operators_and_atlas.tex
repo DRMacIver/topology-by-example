@@ -1,10 +1,10 @@
-\chapter{Operator Calculus and Landmark Spaces}
+\chapter{Constructions and Examples}
 \label{chap:atlas}
 
-To realise distinct profiles inside the \CwCandCount-element candidate cover, our formalisation
-combines a reusable calculus of CW-complex constructions with a curated atlas of compact connected
-CW landmarks. Every space and operator transfer in this chapter is backed by a complete,
-axiom-free Lean~4 proof.
+To realise the \CwCandCount\ allowed combinations of properties, this chapter combines
+constructions on CW-complexes, with their effect on the properties, with a list of compact
+connected CW-complexes serving as examples. Each statement in this chapter has a complete
+Lean~4 proof using only Lean's standard axioms.
 
 \section{Whitehead's Product Theorem and Homotopy--Homology Transfers}
 
@@ -44,7 +44,7 @@ Let $X$ and $Y$ be topological spaces.
 
 \section{The Cut-Point Stick Construction $X \vee [0, 1]$}
 
-A striking geometric tool for separating algebraic topology from autohomeomorphism symmetry is the
+A geometric tool for separating algebraic topology from autohomeomorphism symmetry is the
 generic stick-attachment construction $\mathrm{CWStick}(X, x_0) = X \vee_{x_0 \sim 0} [0, 1]$
 attaching a closed unit interval to a basepoint $x_0$ of a compact connected CW-complex $X$:
 
@@ -69,9 +69,9 @@ $X \vee [0, 1]$ is a compact connected CW-complex satisfying:
 \end{enumerate}
 \end{theorem}
 
-\section{The Compact Connected CW Landmark Atlas}
+\section{Examples of Compact Connected CW-Complexes}
 
-The \CwZfcCount\ profiles in \Cref{app:zfc} illustrate three ways in which
+The \CwZfcCount\ combinations realised in \Cref{app:zfc} illustrate three ways in which
 the algebraic and symmetry properties can vary independently.
 
 \paragraph{Graphs.}
@@ -80,8 +80,8 @@ one profile. A circle with a single tail has a unique branch point.
 Attaching tails at opposite points instead permits a half-turn exchanging
 the tails. For nonabelian fundamental groups, the figure-eight has a unique
 branch point, whereas the theta graph admits a homeomorphism exchanging its
-vertices and cyclically permuting its three edges. These eight examples exhaust
-the candidates of covering dimension at most one.
+vertices and cyclically permuting its three edges. These eight examples realise every combination of properties that the implications allow
+in covering dimension at most one.
 
 \paragraph{Manifolds and products.}
 The two-sphere and real projective plane are homogeneous and have nonzero

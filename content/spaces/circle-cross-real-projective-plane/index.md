@@ -16,5 +16,5 @@ and the [real projective plane](../real-projective-plane/index.md) the product t
 
 ## Description
 
-Rotation in the circle coordinate gives a fixed-point-free homeomorphism.
+A nontrivial rotation of the circle coordinate is a fixed-point-free homeomorphism.
 The [Euler characteristic vanishes](euler-characteristic-zero.md).

@@ -13,6 +13,10 @@ forms:
 
 Identify a point of the [product of the Klein bottle and the two-sphere](../klein-bottle-cross-sphere/index.md)
 with one endpoint of a closed unit interval, using the quotient topology.
+The [Klein bottle](../klein-bottle/homogeneous.md) and the [two-sphere](../sphere/bihomogeneous.md)
+are [homogeneous](../../theorems/bihomogeneous-implies-homogeneous.md), so their product is
+[homogeneous](../../theorems/product-homogeneous.md), and up to homeomorphism the space does
+not depend on the point chosen.
 
 ## Description
 

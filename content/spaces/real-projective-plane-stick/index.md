@@ -13,6 +13,9 @@ forms:
 
 Identify one endpoint of a closed interval with a point of the
 [real projective plane](../real-projective-plane/index.md) and give the union the quotient topology.
+The real projective plane is [bihomogeneous](../real-projective-plane/bihomogeneous.md), hence
+[homogeneous](../../theorems/bihomogeneous-implies-homogeneous.md), so up to homeomorphism
+the space does not depend on the point chosen.
 
 ## Description
 

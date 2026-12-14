@@ -11,7 +11,7 @@ forms:
 ---
 ## Definition
 
-Let $I=[0,1]$, put $K=\{0\}\cup\{2^{-n}:n=1,2,\ldots\}$ and define
+Let $I=[0,1]$, put $K=\{0\}\cup\{2^{-n}:n=1,2,\dots\}$ and define
 $f(t)=2\operatorname{dist}(t,K)$. This continuous map carries $I$ into
 itself and fixes both endpoints. Form its mapping cylinder by identifying
 each $(t,0)$ in a square $I^2$ with $f(t)$ in a separate copy of $I$, the

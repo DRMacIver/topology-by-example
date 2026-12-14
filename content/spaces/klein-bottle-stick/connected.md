@@ -3,5 +3,5 @@ value: true
 status: lean
 lean: TopologyByExample.CWKleinBottle.Stick.connected
 ---
-The [summands](index.md) are connected, and each attachment meets the
-original space. $\blacksquare$
+The Klein bottle and the interval are connected, and they meet at the
+[attachment point](index.md). $\blacksquare$

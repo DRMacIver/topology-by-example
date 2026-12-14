@@ -3,5 +3,5 @@ value: false
 status: lean
 lean: TopologyByExample.Wild.PSphere.euler
 ---
-The [Euler characteristic of the prism](../sphere/euler-characteristic-zero.md)
-is two and is preserved by the [deformation retraction](index.md). $\blacksquare$
+The [deformation retraction](index.md) onto $X$ at height zero preserves
+the Euler characteristic, which is [two for the sphere](../sphere/euler-characteristic-zero.md). $\blacksquare$

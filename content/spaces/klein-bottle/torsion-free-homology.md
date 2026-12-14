@@ -8,6 +8,5 @@ The first integral homology group is the abelianization of the
 of transformations, $bab^{-1}=a^{-1}$, so the class of $a$ in the
 abelianization is killed by two. It is nonzero because the rule
 $a^m b^n\mapsto m\bmod 2$ defines a homomorphism to $\mathbb Z/2$
-taking $a$ to the nonzero class. Indeed, multiplication changes the
-horizontal exponent of the second factor at most by a sign before
-adding it to the first. $\blacksquare$
+taking $a$ to the nonzero class. Indeed, the rule respects products because
+$a^m b^n\cdot a^{m'} b^{n'}=a^{m+(-1)^n m'}b^{n+n'}$ and $(-1)^n m'\equiv m'\pmod 2$. $\blacksquare$

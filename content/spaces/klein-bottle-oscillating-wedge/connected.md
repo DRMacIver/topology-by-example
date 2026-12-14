@@ -3,5 +3,5 @@ value: true
 status: lean
 lean: TopologyByExample.CWKleinBottle.Single.connected
 ---
-The [summands](index.md) are connected, and each attachment meets the
-original space. $\blacksquare$
+The Klein bottle and the oscillating cylinder are connected, and they meet at the
+[common vertex](index.md). $\blacksquare$

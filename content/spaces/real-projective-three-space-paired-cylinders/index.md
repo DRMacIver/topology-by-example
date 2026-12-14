@@ -21,7 +21,7 @@ that point. Give the union the quotient topology.
 ## Description
 
 Shrink both attached cylinders vertically to their bases, then contract
-each base interval to its left endpoint. This leaves the prism, which
-deformation retracts onto $X$ at height zero. The union has
+each base interval to its left endpoint. This is a deformation retraction onto the prism fixing the prism pointwise, and the
+prism deformation retracts onto $X \times \{0\}$. The union has
 [infinitely many homeomorphism orbits](finitely-many-orbits.md) and a
 [fixed-point-free homeomorphism](homeomorphism-fixed-point-property.md).
