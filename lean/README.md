@@ -2205,3 +2205,7 @@ remaining separable question.
 - `Theorems/Lawrence/Regressive.lean`: pure ordinal combinatorics of gap-preserving regressive
   functions on the limits below a limit ordinal (finiteness of the finite-fibre data, the sequence
   `σ` and the set `τ`, the successor extension, and the structure of an "end" with an infinite fibre).
+- `Theorems/Lawrence/PressingDown.lean`: a regressive function on the limits below `ω₁` has a
+  fibre that is infinite below some limit (Fodor's lemma).
+- `Theorems/Lawrence/Coding.lean`: the coding of neighbourhoods by uncountable (resp. countably
+  infinite, under `2 ^ ℵ₁ = 𝔠`) subsets of `ω₁`, by fresh selection.
