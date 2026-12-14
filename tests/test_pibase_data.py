@@ -13,12 +13,11 @@ from topology_by_example.compare_pibase import (
     computed_disagreements,
     entry_key,
     load_pinned,
-    main,
     strip_ours,
 )
 from topology_by_example.crosswalk import STEEN_SEEBACH_PIBASE, load_crosswalk, validate_crosswalk
 from topology_by_example.pibase import load_pibase, validate_pibase
-from topology_by_example.sources import PIBASE_KIND, load_source, source_ids
+from topology_by_example.sources import load_source
 
 pytestmark = pytest.mark.integration
 

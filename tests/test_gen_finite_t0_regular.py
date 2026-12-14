@@ -1,6 +1,5 @@
 """Verify the finite nonabelian targets and the fixed-point decompositions."""
 
-from collections import Counter
 from pathlib import Path
 import sys
 

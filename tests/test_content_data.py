@@ -23,21 +23,16 @@ from topology_by_example.content_lean import (
     GENERATOR,
     SLICE_GENERATED,
     SLICE_GENERATED_MODULE,
-    render,
     render_content_files,
     render_slice_files,
-    slice_module_path,
 )
 from topology_by_example.mathlib_crosswalk import LEAN_DIR
 from topology_by_example.slices import (
     check_slice,
     compare_pinned,
-    decide,
     load_pinned,
-    parse_row,
     pibase_crosscheck,
     source_differences,
-    status_rollup,
 )
 
 pytestmark = pytest.mark.integration

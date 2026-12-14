@@ -7,18 +7,13 @@ import json
 import pytest
 
 from topology_by_example.forcing_discovery import (
-    AXIOM_BY_ID,
     FORCING_AXIOMS,
-    FORCING_MODELS,
-    build_problem_dossier,
     detect_axioms_in_text,
     main,
     parse_frontier_literals,
     query_joint_consistency,
     run_discovery,
-    run_frontier_crossjoin,
     scan_axiom_bridges,
-    scan_existing_lean_certificates,
 )
 
 

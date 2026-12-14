@@ -6,7 +6,6 @@ the canonical library build checks the generated proofs and exact interfaces.
 
 import hashlib
 import importlib.util
-import json
 from pathlib import Path
 
 import pytest

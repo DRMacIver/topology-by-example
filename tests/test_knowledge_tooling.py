@@ -3,14 +3,12 @@
 from __future__ import annotations
 
 from dataclasses import replace
-import json
 from pathlib import Path
 
 import pytest
 import yaml
 
-from topology_by_example.content import CONTENT_DIR, Theorem, load_content
-from topology_by_example.field_guides import generate_all_guides
+from topology_by_example.content import CONTENT_DIR, load_content
 from topology_by_example.lean_index import (
     ConceptRegistry,
     LeanIndex,
@@ -21,7 +19,6 @@ from topology_by_example.lean_index import (
 )
 from topology_by_example.mine_conjectures import (
     mine_implication_conjectures,
-    mine_transfer_conjectures,
 )
 from topology_by_example.neighborhood import (
     cross_join_target,

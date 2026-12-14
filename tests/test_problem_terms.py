@@ -1,8 +1,7 @@
-from hashlib import sha256
 
 import pytest
 
-from topology_by_example.problem_terms import Dictionary, audit_cohort, lower
+from topology_by_example.problem_terms import Dictionary, lower
 
 
 def exists(domain, body):

@@ -1,6 +1,5 @@
 """Check shared graph certificates and the complete finite T₀ words that use them."""
 
-from collections import Counter
 from pathlib import Path
 import sys
 

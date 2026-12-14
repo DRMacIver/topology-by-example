@@ -14,7 +14,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "tools"))
 
 import finite_poset_constructions as fc  # noqa: E402
 import finite_t0_reduce as R  # noqa: E402
-from finite_poset_search import PROPERTIES, evaluate, posets_by_size, upper_sets  # noqa: E402
+from finite_poset_search import evaluate, posets_by_size, upper_sets  # noqa: E402
 
 
 def random_poset(n: int, p: float, rng: random.Random) -> tuple[int, ...]:

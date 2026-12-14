@@ -11,14 +11,12 @@ import sys
 from pathlib import Path
 
 import pytest
-import yaml
 
 from topology_by_example.open_problems import (
     DEFAULT_CATALOGUE_PATH,
     DEFAULT_SOLUTIONS_PATH,
     compute_weights,
     problem_points,
-    describe_history_and_significance,
     filter_problems,
     load_open_problems_catalogue,
     load_solutions,

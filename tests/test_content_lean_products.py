@@ -14,7 +14,6 @@ import pytest
 
 from topology_by_example.content import load_content
 from topology_by_example.content_lean import (
-    COMBINATORS,
     _expr_leaves,
     _lean_expr,
     _render_slice,

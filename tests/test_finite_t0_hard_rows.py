@@ -2,18 +2,15 @@
 
 from __future__ import annotations
 
-import json
 from pathlib import Path
 import random
 import sys
 
-import pytest
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "tools"))
 
 import finite_t0_hard_rows as hr  # noqa: E402
 from finite_poset_constructions import computed_components, relabel  # noqa: E402
-from finite_poset_search import PROPERTIES  # noqa: E402
 
 FULL = lambda order: (1 << len(order)) - 1  # noqa: E731
 

@@ -16,7 +16,6 @@ sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "tools"))
 import finite_poset_constructions as fc  # noqa: E402
 import finite_t0_random as T  # noqa: E402
 import finite_t0_reduce as R  # noqa: E402
-from finite_poset_search import upper_sets  # noqa: E402
 
 
 def w(text: str, names: str = "abcdef") -> tuple[int, ...]:

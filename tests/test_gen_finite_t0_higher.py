@@ -1,6 +1,5 @@
 """Check the larger finite and free fundamental group certificates."""
 
-from collections import Counter
 from pathlib import Path
 import sys
 

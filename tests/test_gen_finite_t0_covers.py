@@ -1,6 +1,5 @@
 """Check finite permutation actions with integer translation weights."""
 
-from collections import Counter
 from pathlib import Path
 import sys
 

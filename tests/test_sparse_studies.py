@@ -1,7 +1,6 @@
 """Sparse studies bind exact data to proofs and never expand the Boolean cube."""
 from copy import deepcopy
 from dataclasses import replace
-import hashlib
 import importlib.util
 import json
 from pathlib import Path

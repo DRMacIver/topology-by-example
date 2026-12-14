@@ -5,14 +5,10 @@ from __future__ import annotations
 import sys
 from pathlib import Path
 
-import pytest
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "tools"))
 
-import finite_poset_constructions as fc  # noqa: E402
 import finite_t0_neighbourhood as N  # noqa: E402
-import finite_t0_random as T  # noqa: E402
-import finite_t0_reduce as R  # noqa: E402
 
 
 def sampler_word(text: str, names: str = "abc") -> list[int]:
