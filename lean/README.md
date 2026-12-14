@@ -2202,3 +2202,6 @@ remaining separable question.
   a box product of copies of `ℕ∞`, and closed embeddings of such box products (and of their
   countable-support `Σ`-subspaces) into box products of `OnePoint ℕ` along an injection of the index
   set.
+- `Theorems/Lawrence/Regressive.lean`: pure ordinal combinatorics of gap-preserving regressive
+  functions on the limits below a limit ordinal (finiteness of the finite-fibre data, the sequence
+  `σ` and the set `τ`, the successor extension, and the structure of an "end" with an infinite fibre).
