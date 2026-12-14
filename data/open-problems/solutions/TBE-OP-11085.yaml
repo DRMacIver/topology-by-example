@@ -1,0 +1,15 @@
+problem_id: TBE-OP-11085
+resolution: proved
+date: '2026-12-13'
+contributor: Deklan Webster
+github: deklanw
+agent: Claude Code
+model: Claude Fable 5.2 / Claude Opus 5.5
+lean_declaration: TopologyByExample.OpenProblems.Solutions.CantorSpikeSweep.op11085
+notes: >-
+  The witness is the Cantor spike space (the Cantor set with the points of a countable dense set D
+  removed from the neighbourhoods of all other points, and a sequence of isolated points converging
+  to each point of D). It is semiregular and totally separated. It is not regular: the closure of
+  every neighbourhood of a point of D contains other points of D, while some neighbourhood of a
+  point of D contains no other point of D. Claude Fable 5.2 wrote the proof and Claude Opus 5.5
+  reviewed the mathematics and the Lean independently.

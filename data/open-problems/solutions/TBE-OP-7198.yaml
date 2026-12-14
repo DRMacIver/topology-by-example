@@ -1,0 +1,20 @@
+problem_id: TBE-OP-7198
+resolution: independent
+date: '2026-12-13'
+contributor: Deklan Webster
+github: deklanw
+agent: Claude Code
+model: Claude Fable 5.2 / Claude Opus 5.5
+lean_declaration: TopologyByExample.OpenProblems.Solutions.CorsonCcc.independent7198
+forcing_declaration: TopologyByExample.Forcing.existsCccComplexIndependentOfZFC
+notes: >-
+  Independent of ZFC; this formalizes published mathematics. The certificate's sentence is the
+  negation of the small precaliber principle, a statement about ccc partial orders of size at most
+  ℵ₁. Read in Lean's universe of sets it is proved equivalent to the existence of a Corson compact
+  space with the countable chain condition that is not metrizable, through the existence of a ccc
+  complex on an uncountable set. It holds in the constructible model, which has a Souslin tree, and
+  fails in the finite-support iteration model of Martin's axiom at ℵ₁. Leiderman, Spadaro and
+  Todorcevic (Proc. Amer. Math. Soc. 150 (2022), 3177–3187) show that such a space exists exactly
+  when Martin's axiom at ℵ₁ fails, using Todorčević and Veličković (Compositio Math. 63 (1987),
+  391–408). Nothing here is claimed as new. Claude Fable 5.2 wrote the proof and Claude Opus 5.5
+  reviewed the mathematics and the Lean independently.

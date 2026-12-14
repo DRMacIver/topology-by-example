@@ -1,0 +1,15 @@
+problem_id: TBE-OP-7466
+resolution: proved
+date: '2026-12-13'
+contributor: Deklan Webster
+github: deklanw
+agent: Claude Code
+model: Claude Fable 5.2 / Claude Opus 5.5
+lean_declaration: TopologyByExample.OpenProblems.Solutions.BranchSpaceSweep.op7466
+notes: >-
+  The witness is the branch space over ω₁ (finite binary strings, isolated, together with the
+  countable ordinals, where a neighbourhood of an ordinal contains all smaller ordinals and a tail
+  of its branch). It is hereditarily separable and semiregular, and it is not hereditarily Lindelöf
+  because it is not Lindelöf. A totally separated example is the Hausdorff branch space
+  (BranchSpaceSweep.op7466_hausdorff). Claude Fable 5.2 wrote the proof and Claude Opus 5.5 reviewed
+  the mathematics and the Lean independently.
