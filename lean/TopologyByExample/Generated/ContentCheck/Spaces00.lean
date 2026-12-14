@@ -86,6 +86,7 @@ public import TopologyByExample.Spaces.MisraPart03
 public import TopologyByExample.Spaces.MisraPart04
 public import TopologyByExample.Spaces.MisraPart05
 public import TopologyByExample.Spaces.ModifiedTelophase
+public import TopologyByExample.Spaces.NiemytzkiOver
 public import TopologyByExample.Spaces.NiemytzkiPlane
 public import TopologyByExample.Spaces.NovakCofiniteExtension
 public import TopologyByExample.Spaces.NovakCompleteNormal

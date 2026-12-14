@@ -92,6 +92,7 @@ import TopologyByExample.Spaces.MisraPart04
 import TopologyByExample.Spaces.MisraPart05
 import TopologyByExample.Spaces.ModifiedFort
 import TopologyByExample.Spaces.ModifiedTelophase
+import TopologyByExample.Spaces.NiemytzkiOver
 import TopologyByExample.Spaces.NiemytzkiPlane
 import TopologyByExample.Spaces.NovakCompleteNormal
 import TopologyByExample.Spaces.NovakPair
