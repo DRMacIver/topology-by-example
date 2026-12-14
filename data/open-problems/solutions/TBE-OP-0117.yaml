@@ -1,0 +1,16 @@
+problem_id: TBE-OP-0117
+resolution: literature_resolution
+date: "2026-12-14"
+contributor: Evgenii Pavlov
+github: ep599
+agent: Codex
+model: GPT-6
+lean_declaration: TopologyByExample.OpenProblems.Solutions.Projective.op0117
+notes: >-
+  Positive by Longyun Ding, On surjectively universal Polish groups
+  (arXiv:1109.2283). This proof uses a variant of the countable group
+  construction of Pestov and Uspenskij, Projectively universal countable
+  metrizable groups (arXiv:1409.4108, sections 2 and 3). Give a free
+  group a countable neighbourhood basis and take its two-sided completion.
+  For each Polish target the map from the free group extends to an open
+  surjection by a nested open set argument.
