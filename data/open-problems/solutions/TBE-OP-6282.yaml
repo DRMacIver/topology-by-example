@@ -1,0 +1,13 @@
+problem_id: TBE-OP-6282
+resolution: disproved
+date: '2026-12-14'
+contributor: Evgenii Pavlov
+github: ep599
+agent: Codex
+model: GPT-6.3 Astra
+lean_declaration: TopologyByExample.OpenProblems.Solutions.SmallTranslations.not_6282
+notes: >-
+  No. Disconnectedness and strong 2-homogeneity give total separation. On a
+  nondiscrete metrizable group of this kind, small translations on clopen pieces
+  yield a single homeomorphism of infinite order. In the discrete case torsion
+  forces finiteness. Both contradict the profile.

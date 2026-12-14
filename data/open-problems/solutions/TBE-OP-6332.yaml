@@ -1,0 +1,14 @@
+problem_id: TBE-OP-6332
+resolution: disproved
+date: '2026-12-14'
+contributor: Evgenii Pavlov
+github: ep599
+agent: Codex
+model: GPT-6.3 Astra
+lean_declaration: TopologyByExample.OpenProblems.Solutions.CompactOpenTranslates.op6332
+notes: >-
+  No. Total separation and strong local homogeneity give a clopen basis.
+  Continuous compact-open group operations then force local compactness. The
+  translates of a compact open neighbourhood label a clopen partition whose
+  permutations lift to homeomorphisms. Torsion forces finitely many labels and
+  thus compactness.
