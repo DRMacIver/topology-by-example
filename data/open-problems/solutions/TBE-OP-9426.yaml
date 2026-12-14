@@ -1,0 +1,14 @@
+problem_id: TBE-OP-9426
+resolution: proved
+date: "2026-12-14"
+contributor: David R. MacIver
+github: DRMacIver
+agent: Claude Code
+model: Claude Fable 5.2 / Claude Opus 5.5
+lean_declaration: TopologyByExample.OpenProblems.Solutions.NoetherianSemiregularNotNormal.op9426
+notes: >-
+  Take the five-point poset with minimal points a, b and maximal points c1, c2, c3, where
+  a < c1, a < c2, b < c2 and b < c3, with the topology of upper sets. It is finite, hence
+  Noetherian. The smallest neighbourhood of each point is regular open, so the space is
+  semiregular. The points a and b are closed, but every open set containing either of them
+  contains c2, so they have no disjoint neighbourhoods and the space is not normal.

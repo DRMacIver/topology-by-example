@@ -1,0 +1,13 @@
+problem_id: TBE-OP-10228
+resolution: disproved
+date: "2026-12-14"
+contributor: David R. MacIver
+github: DRMacIver
+agent: Claude Code
+model: "Claude Fable 5.2 / Claude Opus 5.5"
+lean_declaration: TopologyByExample.OpenProblems.Solutions.NoetherianSemiregular.op10228
+notes: >-
+  In a Noetherian space the closure of an open set is the union of the finitely
+  many irreducible components it meets, so there are only finitely many regular
+  open sets. When these form a base, every open set is a union of them, so the
+  topology is finite. Such a space is radial, being Fréchet–Urysohn.
