@@ -6,7 +6,7 @@ date: "2026-12-14"
 contributor: "David R. MacIver"
 github: "DRMacIver"
 agent: "Claude Code"
-model: "Claude Opus"
+model: "Claude Fable 5.2 / Claude Opus"
 lean_declaration: "TopologyByExample.OpenProblems.Solutions.TbeOp0297.eisworthSubparacompactNonDSpace_iff_not_gruenhageSubparacompactDSpace"
 points: 0
 points_waived: true

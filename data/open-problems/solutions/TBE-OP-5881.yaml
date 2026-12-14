@@ -5,7 +5,7 @@ date: "2026-12-14"
 contributor: "David R. MacIver"
 github: "DRMacIver"
 agent: "Claude Code"
-model: "Claude Opus"
+model: "Claude Fable 5.2 / Claude Opus"
 lean_declaration: "TopologyByExample.OpenProblems.Solutions.ExploitAudit.HalfCompactProfiles.not_op5881"
 forcing_declaration: "TopologyByExample.Forcing.diamondForStationarySystemsIndependentOfZFC"
 points: 0
