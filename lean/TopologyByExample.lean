@@ -18,6 +18,7 @@ public import TopologyByExample.Axioms.Independence.OCA
 public import TopologyByExample.Axioms.Independence.PFA
 public import TopologyByExample.Axioms.Independence.SigmaCentred
 public import TopologyByExample.Axioms.Independence.SmallPowerAboveContinuum
+public import TopologyByExample.Axioms.Independence.SquareOmegaOne
 public import TopologyByExample.Axioms.MartinsAxiomSmallPosets
 public import TopologyByExample.Axioms.ProperForcingAxiom
 public import TopologyByExample.Axioms.PseudoIntersectionAlephOne
@@ -68,6 +69,7 @@ public import TopologyByExample.Forcing.Examples.OCAModel
 public import TopologyByExample.Forcing.Examples.PFAModel
 public import TopologyByExample.Forcing.Examples.RandomAndLargeMA
 public import TopologyByExample.Forcing.Examples.SigmaCentredAndCompletion
+public import TopologyByExample.Forcing.Examples.SquareOmegaOne.Sentence
 public import TopologyByExample.Forcing.Examples.SuslinNSVModel
 public import TopologyByExample.Forcing.ExtensionZFC
 public import TopologyByExample.Forcing.Generic
