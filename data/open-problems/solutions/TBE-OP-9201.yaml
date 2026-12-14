@@ -1,0 +1,14 @@
+problem_id: TBE-OP-9201
+resolved: true
+answer: "true"
+resolution: proved
+contributor: "David R. MacIver"
+github: "DRMacIver"
+date: "2026-12-14"
+agent: "Antigravity"
+model: "Gemini 4 Neon"
+lean_declaration: TopologyByExample.OpenProblems.Solutions.TbeOpFirstCountableGroupAndStoneGroup.curated100Frontier9201
+lean_file: lean/TopologyByExample/OpenProblems/Solutions/TbeOpFirstCountableGroupAndStoneGroup.lean
+notes: >-
+  Witnessed in ZFC by R^(omega_1), which is a contractible abelian topological group that is not normal
+  by Stone's theorem (TopologyByExample.countable_non_countablyCompact_factors_of_normal_pi).

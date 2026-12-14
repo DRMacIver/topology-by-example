@@ -1322,6 +1322,7 @@ public import TopologyByExample.Theorems.FiniteSupportKernel
 public import TopologyByExample.Theorems.FiniteKrullDimension
 public import TopologyByExample.Theorems.FiniteT0
 public import TopologyByExample.Theorems.FiniteZeroCover
+public import TopologyByExample.Theorems.FirstCountableGroup
 public import TopologyByExample.Theorems.FirstCountableWellFilteredSober
 public import TopologyByExample.Theorems.FirstLocalOrder
 public import TopologyByExample.Theorems.FortSpaces
