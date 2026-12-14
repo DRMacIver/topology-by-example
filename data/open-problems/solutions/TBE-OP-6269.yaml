@@ -1,0 +1,14 @@
+problem_id: TBE-OP-6269
+resolution: disproved
+date: '2026-12-14'
+contributor: Evgenii Pavlov
+github: ep599
+agent: Codex
+model: GPT-6.3 Astra
+lean_declaration: TopologyByExample.OpenProblems.Solutions.SeparableProfiles.op6269
+notes: >-
+  Failure of countable dense homogeneity implies separability. In an uncountable
+  second countable homogeneous totally separated space, matching neighbourhoods
+  allow one to combine clopen cycles of unbounded lengths into a homeomorphism
+  of infinite order. A countable metrizable homogeneous space is strongly
+  locally homogeneous.
