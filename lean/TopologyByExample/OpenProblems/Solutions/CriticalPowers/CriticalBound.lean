@@ -82,7 +82,8 @@ private def extend (f : G →* K) (I : Type) : (I → G) →* (I → K) where
   map_one' := funext fun _ ↦ map_one f
   map_mul' x y := funext fun i ↦ map_mul f (x i) (y i)
 
-private theorem small_failure (f : G →* K) (hf : IsEmbedding f) (hd : DenseRange f)
+/-- Nonminimality is witnessed on at most continuum many coordinates. -/
+theorem small_failure (f : G →* K) (hf : IsEmbedding f) (hd : DenseRange f)
     (I : Type) (h : ¬ IsMinimalGroup (I → G)) :
     ∃ J : Type, #J ≤ 𝔠 ∧ ¬ IsMinimalGroup (J → G) := by
   have he : IsEmbedding (extend f I) :=
