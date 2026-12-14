@@ -12,3 +12,4 @@ notes: >-
   compact topology and hence bounded. At a point of the reserved dense set
   every regular open neighbourhood contains an old neighbourhood, but the
   complement of the other points of this dense set does not.
+points: 10
