@@ -1721,6 +1721,7 @@ public import TopologyByExample.Theorems.StoneFiniteCode
 public import TopologyByExample.Theorems.StoneMetricProducts
 public import TopologyByExample.Theorems.StonePower
 public import TopologyByExample.Theorems.Submetrizable
+public import TopologyByExample.Theorems.SubmetrizableCccCard
 public import TopologyByExample.Theorems.SuccessorCardinalStages
 public import TopologyByExample.Theorems.SumCountablyMetacompact
 public import TopologyByExample.Theorems.SumLocalArcs

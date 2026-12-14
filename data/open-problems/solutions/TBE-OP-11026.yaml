@@ -1,0 +1,16 @@
+problem_id: TBE-OP-11026
+resolved: true
+answer: "false"
+resolution: literature_resolution
+contributor: "David R. MacIver"
+github: "DRMacIver"
+date: "2026-12-14"
+agent: "Antigravity"
+model: "Gemini 4 Neon"
+lean_declaration: "TopologyByExample.OpenProblems.Solutions.TbeOp11026.not_curated100Frontier11026"
+lean_file: "lean/TopologyByExample/OpenProblems/Solutions/TbeOp11026.lean"
+notes: >
+  Proves that every ccc submetrizable space has cardinality at most `c` (and hence at most `2^c`):
+  a coarser metrizable topology inherits the countable chain condition, is Hausdorff and
+  first-countable, and therefore has cardinality at most `c` by the Hajnal-Juhasz inequality.
+  Reusable theorem in `TopologyByExample.Theorems.SubmetrizableCccCard`.

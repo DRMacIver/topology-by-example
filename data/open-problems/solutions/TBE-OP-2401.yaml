@@ -1,0 +1,15 @@
+problem_id: TBE-OP-2401
+resolved: true
+answer: "false"
+resolution: disproved
+contributor: "David R. MacIver"
+github: "DRMacIver"
+date: "2026-12-14"
+agent: "Antigravity"
+model: "Gemini 4 Neon"
+lean_declaration: "TopologyByExample.OpenProblems.Solutions.TbeOp1972And2401.not_dikranjanShakhmatovUniversalAbelianGroupWeightTauDimN"
+lean_file: "lean/TopologyByExample/OpenProblems/Solutions/TbeOp1972And2401.lean"
+notes: >
+  General weight-tau abelian counterpart of TBE-OP-0478 (Dikranjan-Shakhmatov Question 7,
+  OPIT II Ch. 41 p. 390), refuted at tau = aleph_0, n = 1 by the same Stone-Cech covering
+  dimension and [0,1]^2 closed-embedding obstruction as TBE-OP-1972.
