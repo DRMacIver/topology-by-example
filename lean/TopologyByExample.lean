@@ -878,6 +878,16 @@ public import TopologyByExample.Theorems.ArithmeticProgressionBiconnected
 public import TopologyByExample.Theorems.AuxiliaryStudyTheorems
 public import TopologyByExample.Theorems.AvoidingFibreRecursion
 public import TopologyByExample.Theorems.BaloghCantorBouquetMainClosures
+public import TopologyByExample.Theorems.BanachCK.C0Sum
+public import TopologyByExample.Theorems.BanachCK.Complemented
+public import TopologyByExample.Theorems.BanachCK.ContinuousFunctions
+public import TopologyByExample.Theorems.BanachCK.Decomposition
+public import TopologyByExample.Theorems.BanachCK.ExtensionOperator
+public import TopologyByExample.Theorems.BanachCK.Miljutin
+public import TopologyByExample.Theorems.BanachCK.MilutinAveraging
+public import TopologyByExample.Theorems.BanachCK.MilutinDigits
+public import TopologyByExample.Theorems.BanachCK.MilutinStages
+public import TopologyByExample.Theorems.BanachCK.OnePointProduct
 public import TopologyByExample.Theorems.BanachCategory
 public import TopologyByExample.Theorems.BernsteinMeagreReservoir
 public import TopologyByExample.Theorems.BernsteinRecursion
@@ -1132,6 +1142,7 @@ public import TopologyByExample.Theorems.CountableExtentEmbeddings
 public import TopologyByExample.Theorems.CountableExtentRemainders
 public import TopologyByExample.Theorems.CountableExtentSum
 public import TopologyByExample.Theorems.CountableLocalOrder
+public import TopologyByExample.Theorems.CountableMetrizableTotallyDisconnected
 public import TopologyByExample.Theorems.CountableOpenOrbits
 public import TopologyByExample.Theorems.CountableOrdinalSpaces
 public import TopologyByExample.Theorems.CountableRemainderMetacompact

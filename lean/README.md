@@ -844,6 +844,15 @@ it depends only on `propext`, `Classical.choice` and `Quot.sound`.
   paths.
 - `TopologyByExample/Theorems/CountableChainCondition.lean`: the countable chain condition;
   separable spaces satisfy it; continuous images and open subspaces inherit it.
+- `TopologyByExample/Theorems/BanachCK/`: Miljutin's theorem that `C(K, ℝ) ≃L C(ℕ → Bool, ℝ)` for every
+  uncountable compact metrizable `K` (`Miljutin.lean`), an elementary write-up of the classical
+  argument: complemented embeddings and the Pełczyński decomposition method (`Complemented.lean`,
+  `Decomposition.lean`), the `c₀` calculus (`C0Sum.lean`, `OnePointProduct.lean`), functoriality
+  of `C(K)` (`ContinuousFunctions.lean`), a Dugundji-type extension operator
+  (`ExtensionOperator.lean`) and Miljutin's averaging operator built from redundant binary
+  expansions with digits `{0, 1, 2}` (`MilutinDigits.lean`, `MilutinStages.lean`,
+  `MilutinAveraging.lean`). `Theorems/CountableMetrizableTotallyDisconnected.lean` shows countable
+  metrizable spaces are totally disconnected.
 - `TopologyByExample/Theorems/GridProperties.lean`: the definitions of the grid's later properties
   that Mathlib lacks (functionally Hausdorff, semiregular, pseudocompact, locally relatively
   compact, countably paracompact, ultraconnected, strongly connected, totally path disconnected,
