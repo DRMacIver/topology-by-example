@@ -9,5 +9,5 @@ awards:
   date: '2026-12-15'
   points: 180
   lean_declaration: TopologyByExample.OpenProblems.Solutions.AgyProfilesEquiv5.op0835_iff_op0210
-  summary: >-
+  notes: >-
     Proves ConvexCompactPerfectlyNormalMetrizable is equivalent to MacGibbonPerfectlyNormalCompactConvexMetrizable by bundling the unbundled real vector space operations into AddCommGroup and Module R instances.

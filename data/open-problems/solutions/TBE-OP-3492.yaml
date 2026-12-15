@@ -9,5 +9,5 @@ awards:
   date: '2026-12-15'
   points: 60
   lean_declaration: TopologyByExample.OpenProblems.Solutions.AgyProfilesEquiv5.op3492_iff_op1721
-  summary: >-
+  notes: >-
     Proves KodamaZfcNonNormalSigmaProductLasnevSpaces is definitionally equivalent to GruenhageKodamaZfcNonNormalSigmaProductLasnevSpaces.
