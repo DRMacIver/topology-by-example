@@ -191,6 +191,16 @@ wheels = [
 ]
 
 [[package]]
+name = "pycmsgen"
+version = "6.1.1"
+source = { registry = "https://pypi.org/simple" }
+sdist = { url = "https://files.pythonhosted.org/packages/94/65/04400fa5e4dc87a5548b98ba4e056aa24b13bbcaf7a07d95ce0a096b2618/pycmsgen-6.1.1.tar.gz", hash = "sha256:b1625d20d29d43cbe562b72c1656a6156ec59648a962005f761833a6e4833537", size = 247305, upload-time = "2025-04-19T19:19:37.384Z" }
+wheels = [
+    { url = "https://files.pythonhosted.org/packages/e0/b9/b5dc064ac9934d7744db4e6bcbb3d76aee05be7139bd036959c77da052a2/pycmsgen-6.1.1-cp312-cp312-win_amd64.whl", hash = "sha256:ce29ccdc1469c219d1e9b100ff1e62523e1b440f0b1e1791d867d07c0dbb42fd", size = 262294, upload-time = "2025-04-19T19:28:07.584Z" },
+    { url = "https://files.pythonhosted.org/packages/f3/b0/863c320184e7c44da34e7c7b307c618ac098cd6dbea8052e027173206b40/pycmsgen-6.1.1-cp313-cp313-win_amd64.whl", hash = "sha256:1203bb6ee7c80b2a7e9ad5ce66ffc50ca3d760118d08116ec36df803ca3241b4", size = 258096, upload-time = "2025-04-23T21:18:01.82Z" },
+]
+
+[[package]]
 name = "pygments"
 version = "2.21.0"
 source = { registry = "https://pypi.org/simple" }
@@ -370,6 +380,11 @@ dependencies = [
     { name = "pyyaml" },
 ]
 
+[package.optional-dependencies]
+sampling = [
+    { name = "pycmsgen" },
+]
+
 [package.dev-dependencies]
 dev = [
     { name = "pytest" },
@@ -381,10 +396,12 @@ requires-dist = [
     { name = "jinja2", specifier = ">=3.1.6" },
     { name = "latex2mathml", specifier = ">=3.81.1" },
     { name = "markdown", specifier = ">=3.11.4" },
+    { name = "pycmsgen", marker = "extra == 'sampling'", specifier = ">=6.1.1" },
     { name = "pygments", specifier = ">=2.21.0" },
     { name = "python-sat", specifier = ">=1.9.dev25" },
     { name = "pyyaml", specifier = ">=6.0" },
 ]
+provides-extras = ["sampling"]
 
 [package.metadata.requires-dev]
 dev = [

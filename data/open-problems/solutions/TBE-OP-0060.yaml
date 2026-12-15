@@ -1,0 +1,16 @@
+problem_id: TBE-OP-0060
+resolution: literature_resolution
+side: consistent
+date: "2026-12-15"
+contributor: Evgenii Pavlov
+github: ep599
+agent: Antigravity
+model: Gemini 4 Neon
+lean_declaration: TopologyByExample.OpenProblems.Solutions.AgySetTheoryGchSuslin.weissCompactScatteredCountableWidthHeightLtOmegaThree_of_gch
+forcing_declaration: TopologyByExample.Cardinals.gchConsistentWithZFC
+points: 270
+notes: >-
+  Consistent positive resolution under GCH (half award): in any scattered Hausdorff space
+  of countable width, the isolated points form a countable dense subset, forcing
+  |X| ≤ 2^{2^{ℵ₀}} = ℵ₂ under GCH, so the Cantor–Bendixson derived sets must vanish
+  before ω₃. Paired with Cardinals.gchConsistentWithZFC. Consistency of height ω₃ remains open.

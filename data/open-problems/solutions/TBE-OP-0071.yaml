@@ -1,0 +1,16 @@
+problem_id: TBE-OP-0071
+resolution: literature_resolution
+side: consistent
+date: "2026-12-15"
+contributor: Evgenii Pavlov
+github: ep599
+agent: Antigravity
+model: Gemini 4 Neon
+lean_declaration: TopologyByExample.OpenProblems.Solutions.AgySetTheoryGchSuslin.boundingAndSplittingAlephOneImpliesAlmostDisjointAlephOne_of_ch
+forcing_declaration: TopologyByExample.Forcing.chIndependentOfZFC
+points: 270
+notes: >-
+  Consistent positive resolution under CH (half award): under CH,
+  almostDisjointNumber = ℵ₁ (almostDisjointNumber_eq_aleph_one_of_ch), so
+  𝔟 = ℵ₁ ∧ 𝔰 = ℵ₁ → 𝔞 = ℵ₁ holds. Paired with Forcing.chIndependentOfZFC.
+  ZFC provability remains open.

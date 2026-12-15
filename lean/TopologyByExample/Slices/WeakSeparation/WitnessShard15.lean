@@ -41,10 +41,12 @@ import TopologyByExample.Theorems.CocountableTopology
 import TopologyByExample.Theorems.CofiniteTopology
 import TopologyByExample.Theorems.CoherentOpenUnion
 import TopologyByExample.Theorems.CollectionwiseNormal
+import TopologyByExample.Theorems.CompactAbelian.ProductChars
 public import TopologyByExample.Theorems.CompactHausdorffProperties
 import TopologyByExample.Theorems.CompactPathlessCone
 import TopologyByExample.Theorems.CompactnessVariants
-import TopologyByExample.Theorems.ComplementTopologyDispersion
+import TopologyByExample.Theorems.CompletelyNormalCoherent
+import TopologyByExample.Theorems.ConeIntegers
 import TopologyByExample.Theorems.Connectedness
 import TopologyByExample.Theorems.ConnectednessExtremes
 import TopologyByExample.Theorems.CountableDispersionSet
@@ -63,6 +65,7 @@ import TopologyByExample.Theorems.DowkerAlephTwo.Ordinals
 import TopologyByExample.Theorems.DowkerAlephTwo.Topology
 import TopologyByExample.Theorems.Effros
 import TopologyByExample.Theorems.ExcludedPointTopologies
+import TopologyByExample.Theorems.ExtremallyDisconnectedOrder
 import TopologyByExample.Theorems.FilterAttachment
 import TopologyByExample.Theorems.FortSpaces
 import TopologyByExample.Theorems.FortissimoSpaces
@@ -89,10 +92,13 @@ import TopologyByExample.Theorems.Morita.BingH
 import TopologyByExample.Theorems.Morita.ChibaPrzymusinskiRudin.BingSpace
 import TopologyByExample.Theorems.Morita.MichaelType
 import TopologyByExample.Theorems.OnePointWithTop
+import TopologyByExample.Theorems.OpenExtensionNetworkTransfers
 import TopologyByExample.Theorems.OpenNatExtension
+import TopologyByExample.Theorems.OrderCountablyMetacompact
 import TopologyByExample.Theorems.PSpaces
 import TopologyByExample.Theorems.PSpacesPermanence
 import TopologyByExample.Theorems.Paracompactness
+import TopologyByExample.Theorems.PiBases
 import TopologyByExample.Theorems.PolishBiconnectedDispersion
 import TopologyByExample.Theorems.PolishBiconnectedVL.JumpStrip
 import TopologyByExample.Theorems.PolishBiconnectedVL.MarkedPoints
@@ -104,6 +110,7 @@ import TopologyByExample.Theorems.PrueferPart01
 import TopologyByExample.Theorems.RayExtensions
 import TopologyByExample.Theorems.Realcompact
 import TopologyByExample.Theorems.RearrangementNumber.Riemann
+import TopologyByExample.Theorems.RegularOpenAlgebra
 import TopologyByExample.Theorems.Separation
 import TopologyByExample.Theorems.SeparationQuotient
 import TopologyByExample.Theorems.SeparationVariants
@@ -113,6 +120,7 @@ import TopologyByExample.Theorems.SigmaDiscreteBase
 import TopologyByExample.Theorems.SigmaLocallyFiniteBase
 import TopologyByExample.Theorems.SingularHomologyMayerVietoris
 import TopologyByExample.Theorems.SlitCompletion
+import TopologyByExample.Theorems.SmallCardinalityLargeWeight
 public import TopologyByExample.Theorems.SmallClasses
 import TopologyByExample.Theorems.StationaryGraphTail
 import TopologyByExample.Theorems.StationaryGraphTopology
@@ -441,21 +449,11 @@ private theorem factVNYYN6UG2NXT : ¬(SequentialSpace (spHQZ5DPMU75A6)) :=
   propLogic4UB2S7LKD7V7 _ _ _ factBAD5PRSVZHWW fact4VAROYV3DAA4 (fun _ _ ↦ «conditional_rule.sequential-sequentially-discrete-implies-discrete» (X := (spHQZ5DPMU75A6)))
 private theorem factCMWXDFZ3N6AG : ¬(FrechetUrysohnSpace (spHQZ5DPMU75A6)) :=
   propLogic7P4VMALEVM6E _ _ _ factBAD5PRSVZHWW fact4VAROYV3DAA4 (fun _ _ ↦ «conditional_rule.sequentially-discrete-frechet-urysohn-implies-discrete» (X := (spHQZ5DPMU75A6)))
-private theorem factA5OMXNTZPDZ4 : PreirreducibleSpace (spHQZ5DPMU75A6) := TopologyByExample.UltrafilterTopology.preirreducibleSpace_hyperfilter
-private theorem fact2ITMFWQEXL3M : LocallyConnectedSpace (spHQZ5DPMU75A6) :=
-  propLogic2ONNXVYZFURY _ _ factA5OMXNTZPDZ4 (fun _ ↦ «conditional_rule.open-sets-meet-locally-connected» (X := (spHQZ5DPMU75A6)))
-private theorem factDNQCQGA23IWS : TopologyByExample.BiconnectedSpace (spHQZ5DPMU75A6) := TopologyByExample.UltrafilterTopology.biconnectedSpace
-private theorem fact2A5BSOWGYA3D : ¬(TopologyByExample.HasDispersionPoint (spHQZ5DPMU75A6)) := TopologyByExample.UltrafilterTopology.not_hasDispersionPoint Filter.hyperfilter_le_cofinite
-set_option maxHeartbeats 0 in
--- The generated table or proof scales with the selected finite theory and witness inventory.
-private theorem conditionC7MFWB5R5L4I : Nonempty (spHQZ5DPMU75A6) := by
-  have h271 : Nonempty (spHQZ5DPMU75A6) := by nonempty_of_literal (TopologyByExample.UltrafilterTopology.not_weaklyLocallyCompactSpace_hyperfilter)
-  exact h271
-private theorem factMDSV6PMOG7KW : ¬(Subsingleton (spHQZ5DPMU75A6)) :=
-  have _h272 : Nonempty (spHQZ5DPMU75A6) := conditionC7MFWB5R5L4I
-  propLogicBTI3WTX5LYSO _ _ fact2A5BSOWGYA3D (fun _ ↦ «conditional_rule.nonempty-subsingleton-implies-dispersion-point» (X := (spHQZ5DPMU75A6)))
+private theorem factXNJQMGAK5ONM : ¬(TopologyByExample.CountablePiWeight (spHQZ5DPMU75A6)) := TopologyByExample.SatX3.not_countablePiWeight_hyperfilter
+private theorem factRBSZQML6OLQC : ¬(SecondCountableTopology (spHQZ5DPMU75A6)) :=
+  propLogicBTI3WTX5LYSO _ _ factXNJQMGAK5ONM (fun _ ↦ «conditional_rule.second-countable-implies-countable-pi-weight» (X := (spHQZ5DPMU75A6)))
 private theorem factTWDGKMLI7HJG : ¬(FirstCountableTopology (spHQZ5DPMU75A6)) :=
-  propLogicPRSNDL374LIW _ _ _ _ _ fact2ITMFWQEXL3M fact2Y726P2DAOQN factDNQCQGA23IWS factMDSV6PMOG7KW (fun _ _ _ _ ↦ «conditional_rule.first-countable-locally-connected-t1-biconnected-implies-subsingleton» (X := (spHQZ5DPMU75A6)))
+  propLogicZZGHTQPGM6GV _ _ _ factWA3DVWK7R46Y factRBSZQML6OLQC (fun _ _ ↦ «conditional_rule.countable-first-countable-implies-second-countable» (X := (spHQZ5DPMU75A6)))
 private theorem factOE33SVRFDBQK : TopologyByExample.HereditarilySeparableSpace (spHQZ5DPMU75A6) :=
   propLogic2ONNXVYZFURY _ _ factWA3DVWK7R46Y (fun _ ↦ «conditional_rule.countable-implies-hereditarily-separable» (X := (spHQZ5DPMU75A6)))
 private theorem factH3UKT65DGZIB : TopologyByExample.CountablyTightSpace (spHQZ5DPMU75A6) :=
@@ -467,15 +465,15 @@ private theorem factPYMMTAOSJD4X : T2Space TopologyByExample.LexicographicIntege
   first
   | infer_instance
   |
-    have h281 : (∃ o : LinearOrder TopologyByExample.LexicographicIntegerOmegaOne, @OrderTopology TopologyByExample.LexicographicIntegerOmegaOne _ o.toPreorder) → (T2Space TopologyByExample.LexicographicIntegerOmegaOne) := by
+    have h277 : (∃ o : LinearOrder TopologyByExample.LexicographicIntegerOmegaOne, @OrderTopology TopologyByExample.LexicographicIntegerOmegaOne _ o.toPreorder) → (T2Space TopologyByExample.LexicographicIntegerOmegaOne) := by
       clear * -
       let X : Type _ := TopologyByExample.LexicographicIntegerOmegaOne
       intro h1
       first
       | exact («conditional_rule.linearly-orderable-implies-t2» (X := X) (h1 := h1) : T2Space TopologyByExample.LexicographicIntegerOmegaOne)
       | exact («conditional_rule.linearly-orderable-implies-t2» (X := X) (h1 := ⟨inferInstance, h1.choose_spec⟩) : T2Space TopologyByExample.LexicographicIntegerOmegaOne)
-    have h280 : T2Space TopologyByExample.LexicographicIntegerOmegaOne := propLogic2ONNXVYZFURY (∃ o : LinearOrder TopologyByExample.LexicographicIntegerOmegaOne, @OrderTopology TopologyByExample.LexicographicIntegerOmegaOne _ o.toPreorder) (T2Space TopologyByExample.LexicographicIntegerOmegaOne) factFEDJ3AUGZU7A h281
-    exact h280
+    have h276 : T2Space TopologyByExample.LexicographicIntegerOmegaOne := propLogic2ONNXVYZFURY (∃ o : LinearOrder TopologyByExample.LexicographicIntegerOmegaOne, @OrderTopology TopologyByExample.LexicographicIntegerOmegaOne _ o.toPreorder) (T2Space TopologyByExample.LexicographicIntegerOmegaOne) factFEDJ3AUGZU7A h277
+    exact h276
 private theorem factGCEMSM67NJ3Q : T1Space TopologyByExample.LexicographicIntegerOmegaOne :=
   propLogicOVQ5B3QYRHE2 _ _ factPYMMTAOSJD4X (fun _ ↦ «conditional_rule.t2-implies-t1» (X := (TopologyByExample.LexicographicIntegerOmegaOne)))
 private theorem factYEPFAUMJXVMC : TopologyByExample.KCSpace TopologyByExample.LexicographicIntegerOmegaOne :=
@@ -511,7 +509,7 @@ private theorem factR4ALYU5ZCTNT : TopologyByExample.SequentiallyDiscreteSpace T
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
 private theorem factHFFSEQ5BJSAW : ¬(TopologyByExample.CountablyTightSpace TopologyByExample.LexicographicIntegerOmegaOne) := by
-  have h310 : (∃ o : LinearOrder TopologyByExample.LexicographicIntegerOmegaOne, @OrderTopology TopologyByExample.LexicographicIntegerOmegaOne _ o.toPreorder) → (TopologyByExample.CountablyTightSpace TopologyByExample.LexicographicIntegerOmegaOne) → (FirstCountableTopology TopologyByExample.LexicographicIntegerOmegaOne) := by
+  have h306 : (∃ o : LinearOrder TopologyByExample.LexicographicIntegerOmegaOne, @OrderTopology TopologyByExample.LexicographicIntegerOmegaOne _ o.toPreorder) → (TopologyByExample.CountablyTightSpace TopologyByExample.LexicographicIntegerOmegaOne) → (FirstCountableTopology TopologyByExample.LexicographicIntegerOmegaOne) := by
     clear * -
     let X : Type _ := TopologyByExample.LexicographicIntegerOmegaOne
     intro h1 h2
@@ -519,15 +517,16 @@ private theorem factHFFSEQ5BJSAW : ¬(TopologyByExample.CountablyTightSpace Topo
     first
     | exact («conditional_rule.linearly-orderable-countable-tightness-implies-first-countable» (X := X) (h1 := h1) : FirstCountableTopology TopologyByExample.LexicographicIntegerOmegaOne)
     | exact («conditional_rule.linearly-orderable-countable-tightness-implies-first-countable» (X := X) (h1 := ⟨inferInstance, h1.choose_spec⟩) : FirstCountableTopology TopologyByExample.LexicographicIntegerOmegaOne)
-  have h309 : ¬(TopologyByExample.CountablyTightSpace TopologyByExample.LexicographicIntegerOmegaOne) := propLogicNDFIW4KYMVYV (TopologyByExample.CountablyTightSpace TopologyByExample.LexicographicIntegerOmegaOne) (FirstCountableTopology TopologyByExample.LexicographicIntegerOmegaOne) (∃ o : LinearOrder TopologyByExample.LexicographicIntegerOmegaOne, @OrderTopology TopologyByExample.LexicographicIntegerOmegaOne _ o.toPreorder) factFEDJ3AUGZU7A fact6WZSMD3ZKTPV h310
-  exact h309
+  have h305 : ¬(TopologyByExample.CountablyTightSpace TopologyByExample.LexicographicIntegerOmegaOne) := propLogicNDFIW4KYMVYV (TopologyByExample.CountablyTightSpace TopologyByExample.LexicographicIntegerOmegaOne) (FirstCountableTopology TopologyByExample.LexicographicIntegerOmegaOne) (∃ o : LinearOrder TopologyByExample.LexicographicIntegerOmegaOne, @OrderTopology TopologyByExample.LexicographicIntegerOmegaOne _ o.toPreorder) factFEDJ3AUGZU7A fact6WZSMD3ZKTPV h306
+  exact h305
 private theorem factY6J4IOC6DBAT : TopologyByExample.UniqueSequentialLimitsSpace (spD2RF22KCW3X2) :=
   propLogicDA662PRTXB2T _ _ Shared01.factDFBC6VVNNVOY («conditional_rule.one-point-compactification-kc-implies-unique-sequential-limits» (X := (TopologyByExample.OpenLongRay)))
 private theorem factDKR2ACZWJNJ2 : FirstCountableTopology TopologyByExample.OpenLongRay := TopologyByExample.OpenLongRay.instFirstCountableTopology
 private theorem factMYOXJE346TKI : TopologyByExample.KCSpace (spD2RF22KCW3X2) :=
   propLogic5Y3DNIZ7PJOH _ _ _ _ _ _ _ _ _ _ Shared01.factHRVL7DIBQ5TE factDKR2ACZWJNJ2 («conditional_rule.one-point-compactification-domain-transfers» (X := (TopologyByExample.OpenLongRay)))
+private theorem factSSSCJYWGMKME : WeaklyLocallyCompactSpace TopologyByExample.OpenLongRay := TopologyByExample.OpenLongRay.instWeaklyLocallyCompactSpace
 private theorem factCPTUS6S7DHNH : T2Space (spD2RF22KCW3X2) :=
-  propLogicEKXBWKHCEO2D _ _ _ Shared01.factHRVL7DIBQ5TE Shared01.factSSSCJYWGMKME («conditional_rule.one-point-compactification-t2» (X := (TopologyByExample.OpenLongRay)))
+  propLogicEKXBWKHCEO2D _ _ _ Shared01.factHRVL7DIBQ5TE factSSSCJYWGMKME («conditional_rule.one-point-compactification-t2» (X := (TopologyByExample.OpenLongRay)))
 private theorem factVQPGCVYLRCRH : TopologyByExample.KCSquare (spD2RF22KCW3X2) :=
   propLogicOVQ5B3QYRHE2 _ _ factCPTUS6S7DHNH (fun _ ↦ «conditional_rule.t2-implies-kc-square» (X := (spD2RF22KCW3X2)))
 private theorem factOUEST6CZUD25 : TopologyByExample.HasCofiniteTopology Bool :=
