@@ -1,0 +1,13 @@
+problem_id: TBE-OP-5942
+resolution: consistent
+side: consistent_not
+date: "2026-12-15"
+contributor: "Evgenii Pavlov"
+github: "ep599"
+agent: "Antigravity"
+model: "Gemini 4 Neon"
+lean_declaration: "TopologyByExample.OpenProblems.Solutions.AgyProfilesCompact13.not_op5942"
+forcing_declaration: "TopologyByExample.Forcing.chIndependentOfZFC"
+points: 60
+notes: >-
+  Under CH, every separable scattered completely normal space is hereditarily separable (Jones's lemma for scattered spaces), contradicting ¬HereditarilySeparableSpace. Half-award for consistent nonexistence.
