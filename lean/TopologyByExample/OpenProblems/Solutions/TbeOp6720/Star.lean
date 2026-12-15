@@ -5,7 +5,7 @@ Authors: Deklan Webster
 -/
 module
 
-public import TopologyByExample.OpenProblems.Solutions.TbeOp6720
+public import TopologyByExample.Spaces.DiscreteErdosStars
 public import TopologyByExample.OpenProblems.FrontierMined.Curated100Shard01
 public import TopologyByExample.OpenProblems.FrontierMined.Curated100Shard02
 public import TopologyByExample.OpenProblems.FrontierMined.Curated100Shard03
@@ -46,14 +46,17 @@ namespace TopologyByExample.OpenProblems.Solutions.TbeOp6720.Star
 
 open FrontierMined
 
+/-- The Erdős star over the discrete double power set of the reals. -/
+private abbrev LargeStar := DoublePowerSetErdosStar
+
 private theorem has_metrizable : MetrizableSpace LargeStar := by
-  have := LargeStar.isCompletelyMetrizableSpace
+  have := DoublePowerSetErdosStar.isCompletelyMetrizableSpace
   exact metrizableSpace_of_isCompletelyMetrizableSpace
 
 private theorem no_separable : ¬(SeparableSpace LargeStar) := by
   intro h
   have := h
-  apply LargeStar.not_ccc
+  apply DoublePowerSetErdosStar.not_ccc
   exact countableChainCondition_of_separableSpace
 
 private theorem no_lindelof : ¬(LindelofSpace LargeStar) := by
@@ -70,7 +73,7 @@ private theorem no_secondCountable : ¬(SecondCountableTopology LargeStar) := by
   exact inferInstance
 
 private theorem has_biconnected : BiconnectedSpace LargeStar := by
-  have := LargeStar.hasDispersionPoint
+  have := DoublePowerSetErdosStar.hasDispersionPoint
   exact inferInstance
 
 private theorem has_sigmaLocallyFiniteBase : SigmaLocallyFiniteBase LargeStar := by
@@ -78,14 +81,14 @@ private theorem has_sigmaLocallyFiniteBase : SigmaLocallyFiniteBase LargeStar :=
   exact sigmaLocallyFiniteBase_of_metrizableSpace
 
 private theorem has_t0 : T0Space LargeStar := by
-  have := LargeStar.fixedPointProperty
+  have := DoublePowerSetErdosStar.fixedPointProperty
   exact fixedPointProperty_t0Space
 
 private theorem no_weightAtMostC : ¬(WeightAtMostContinuum LargeStar) := by
   intro h
   have := has_t0
   have := h
-  apply LargeStar.not_cardinal_le
+  apply DoublePowerSetErdosStar.not_cardinal_le
   exact CompactHausdorff.weightAtMostContinuum_t0_cardinalityAtMostTwoToContinuum
 
 private theorem has_submetrizable : SubmetrizableSpace LargeStar := by
@@ -101,7 +104,7 @@ private theorem no_hereditarilySeparable : ¬(HereditarilySeparableSpace LargeSt
 private theorem no_hereditarilyLindelof : ¬(HereditarilyLindelofSpace LargeStar) := by
   intro h
   have := h
-  apply LargeStar.not_ccc
+  apply DoublePowerSetErdosStar.not_ccc
   exact countableChainCondition_of_hereditarilyLindelofSpace
 
 private theorem has_t2 : T2Space LargeStar := by
@@ -130,7 +133,7 @@ private theorem has_uniqueSequentialLimits : UniqueSequentialLimitsSpace LargeSt
   exact uniqueSequentialLimitsSpace_of_kcSpace
 
 private theorem has_dieudonneComplete : DieudonneCompleteSpace LargeStar := by
-  have := LargeStar.isCompletelyMetrizableSpace
+  have := DoublePowerSetErdosStar.isCompletelyMetrizableSpace
   exact dieudonneComplete_of_completelyMetrizable
 
 private theorem has_completelyRegular : CompletelyRegularSpace LargeStar := by
@@ -180,66 +183,72 @@ private theorem has_totallyPathDisconnected : TotallyPathDisconnectedSpace Large
 
 /-- TBE-OP-6681 follows from the large Erdős star. -/
 theorem op6681 : Curated100Frontier6681 :=
-  ⟨LargeStar, inferInstance, LargeStar.isCompletelyMetrizableSpace,
-    LargeStar.hasDispersionPoint, no_lindelof⟩
+  ⟨LargeStar, inferInstance, DoublePowerSetErdosStar.isCompletelyMetrizableSpace,
+    DoublePowerSetErdosStar.hasDispersionPoint, no_lindelof⟩
 
 /-- TBE-OP-6682 follows from the large Erdős star. -/
 theorem op6682 : Curated100Frontier6682 :=
-  ⟨LargeStar, inferInstance, LargeStar.hasDispersionPoint, has_metrizable, no_secondCountable⟩
+  ⟨LargeStar, inferInstance, DoublePowerSetErdosStar.hasDispersionPoint, has_metrizable,
+    no_secondCountable⟩
 
 /-- TBE-OP-6844 follows from the large Erdős star. -/
 theorem op6844 : Curated100Frontier6844 :=
   ⟨LargeStar, inferInstance, has_biconnected,
-    LargeStar.isCompletelyMetrizableSpace, LargeStar.not_ccc⟩
+    DoublePowerSetErdosStar.isCompletelyMetrizableSpace, DoublePowerSetErdosStar.not_ccc⟩
 
 /-- TBE-OP-6845 follows from the large Erdős star. -/
 theorem op6845 : Curated100Frontier6845 :=
-  ⟨LargeStar, inferInstance, LargeStar.hasDispersionPoint, has_sigmaLocallyFiniteBase, no_lindelof⟩
+  ⟨LargeStar, inferInstance, DoublePowerSetErdosStar.hasDispersionPoint,
+    has_sigmaLocallyFiniteBase, no_lindelof⟩
 
 /-- TBE-OP-7041 follows from the large Erdős star. -/
 theorem op7041 : Curated100Frontier7041 :=
-  ⟨LargeStar, inferInstance, LargeStar.isCompletelyMetrizableSpace,
-    LargeStar.hasDispersionPoint, LargeStar.not_cardinal_le⟩
+  ⟨LargeStar, inferInstance, DoublePowerSetErdosStar.isCompletelyMetrizableSpace,
+    DoublePowerSetErdosStar.hasDispersionPoint, DoublePowerSetErdosStar.not_cardinal_le⟩
 
 /-- TBE-OP-7061 follows from the large Erdős star. -/
 theorem op7061 : Curated100Frontier7061 :=
-  ⟨LargeStar, inferInstance, LargeStar.hasDispersionPoint,
-    has_metrizable, LargeStar.not_cardinal_le⟩
+  ⟨LargeStar, inferInstance, DoublePowerSetErdosStar.hasDispersionPoint,
+    has_metrizable, DoublePowerSetErdosStar.not_cardinal_le⟩
 
 /-- TBE-OP-7283 follows from the large Erdős star. -/
 theorem op7283 : Curated100Frontier7283 :=
   ⟨LargeStar, inferInstance, has_biconnected,
-    LargeStar.isCompletelyMetrizableSpace, LargeStar.not_cardinal_le⟩
+    DoublePowerSetErdosStar.isCompletelyMetrizableSpace, DoublePowerSetErdosStar.not_cardinal_le⟩
 
 /-- TBE-OP-7299 follows from the large Erdős star. -/
 theorem op7299 : Curated100Frontier7299 :=
-  ⟨LargeStar, inferInstance, has_biconnected, has_metrizable, LargeStar.not_cardinal_le⟩
+  ⟨LargeStar, inferInstance, has_biconnected, has_metrizable,
+    DoublePowerSetErdosStar.not_cardinal_le⟩
 
 /-- TBE-OP-7302 follows from the large Erdős star. -/
 theorem op7302 : Curated100Frontier7302 :=
-  ⟨LargeStar, inferInstance, LargeStar.isCompletelyMetrizableSpace,
-    LargeStar.fixedPointProperty, no_lindelof⟩
+  ⟨LargeStar, inferInstance, DoublePowerSetErdosStar.isCompletelyMetrizableSpace,
+    DoublePowerSetErdosStar.fixedPointProperty, no_lindelof⟩
 
 /-- TBE-OP-7310 follows from the large Erdős star. -/
 theorem op7310 : Curated100Frontier7310 :=
-  ⟨LargeStar, inferInstance, LargeStar.fixedPointProperty, has_metrizable, no_secondCountable⟩
+  ⟨LargeStar, inferInstance, DoublePowerSetErdosStar.fixedPointProperty, has_metrizable,
+    no_secondCountable⟩
 
 /-- TBE-OP-7345 follows from the large Erdős star. -/
 theorem op7345 : Curated100Frontier7345 :=
-  ⟨LargeStar, inferInstance, LargeStar.isCompletelyMetrizableSpace,
-    LargeStar.hasDispersionPoint, no_weightAtMostC⟩
+  ⟨LargeStar, inferInstance, DoublePowerSetErdosStar.isCompletelyMetrizableSpace,
+    DoublePowerSetErdosStar.hasDispersionPoint, no_weightAtMostC⟩
 
 /-- TBE-OP-7367 follows from the large Erdős star. -/
 theorem op7367 : Curated100Frontier7367 :=
-  ⟨LargeStar, inferInstance, LargeStar.hasDispersionPoint, has_metrizable, no_weightAtMostC⟩
+  ⟨LargeStar, inferInstance, DoublePowerSetErdosStar.hasDispersionPoint, has_metrizable,
+    no_weightAtMostC⟩
 
 /-- TBE-OP-7424 follows from the large Erdős star. -/
 theorem op7424 : Curated100Frontier7424 :=
-  ⟨LargeStar, inferInstance, LargeStar.fixedPointProperty, has_sigmaLocallyFiniteBase, no_lindelof⟩
+  ⟨LargeStar, inferInstance, DoublePowerSetErdosStar.fixedPointProperty,
+    has_sigmaLocallyFiniteBase, no_lindelof⟩
 
 /-- TBE-OP-7507 follows from the large Erdős star. -/
 theorem op7507 : Curated100Frontier7507 :=
-  ⟨LargeStar, inferInstance, has_biconnected, has_submetrizable, LargeStar.not_ccc⟩
+  ⟨LargeStar, inferInstance, has_biconnected, has_submetrizable, DoublePowerSetErdosStar.not_ccc⟩
 
 /-- TBE-OP-7591 follows from the large Erdős star. -/
 theorem op7591 : Curated100Frontier7591 :=
@@ -264,7 +273,7 @@ theorem op7638 : Curated100Frontier7638 :=
 /-- TBE-OP-7664 follows from the large Erdős star. -/
 theorem op7664 : Curated100Frontier7664 :=
   ⟨LargeStar, inferInstance, has_biconnected,
-    LargeStar.isCompletelyMetrizableSpace, no_weightAtMostC⟩
+    DoublePowerSetErdosStar.isCompletelyMetrizableSpace, no_weightAtMostC⟩
 
 /-- TBE-OP-7702 follows from the large Erdős star. -/
 theorem op7702 : Curated100Frontier7702 :=
@@ -272,109 +281,123 @@ theorem op7702 : Curated100Frontier7702 :=
 
 /-- TBE-OP-7740 follows from the large Erdős star. -/
 theorem op7740 : Curated100Frontier7740 :=
-  ⟨LargeStar, inferInstance, LargeStar.hasDispersionPoint,
-    has_sigmaLocallyFiniteBase, LargeStar.not_cardinal_le⟩
+  ⟨LargeStar, inferInstance, DoublePowerSetErdosStar.hasDispersionPoint,
+    has_sigmaLocallyFiniteBase, DoublePowerSetErdosStar.not_cardinal_le⟩
 
 /-- TBE-OP-7773 follows from the large Erdős star. -/
 theorem op7773 : Curated100Frontier7773 :=
-  ⟨LargeStar, inferInstance, LargeStar.isCompletelyMetrizableSpace,
-    LargeStar.fixedPointProperty, LargeStar.not_cardinal_le⟩
+  ⟨LargeStar, inferInstance, DoublePowerSetErdosStar.isCompletelyMetrizableSpace,
+    DoublePowerSetErdosStar.fixedPointProperty, DoublePowerSetErdosStar.not_cardinal_le⟩
 
 /-- TBE-OP-7789 follows from the large Erdős star. -/
 theorem op7789 : Curated100Frontier7789 :=
-  ⟨LargeStar, inferInstance, LargeStar.fixedPointProperty,
-    has_metrizable, LargeStar.not_cardinal_le⟩
+  ⟨LargeStar, inferInstance, DoublePowerSetErdosStar.fixedPointProperty,
+    has_metrizable, DoublePowerSetErdosStar.not_cardinal_le⟩
 
 /-- TBE-OP-7868 follows from the large Erdős star. -/
 theorem op7868 : Curated100Frontier7868 :=
-  ⟨LargeStar, inferInstance, LargeStar.hasDispersionPoint, has_submetrizable, LargeStar.not_ccc⟩
+  ⟨LargeStar, inferInstance, DoublePowerSetErdosStar.hasDispersionPoint, has_submetrizable,
+    DoublePowerSetErdosStar.not_ccc⟩
 
 /-- TBE-OP-7937 follows from the large Erdős star. -/
 theorem op7937 : Curated100Frontier7937 :=
-  ⟨LargeStar, inferInstance, LargeStar.hasDispersionPoint, has_submetrizable, no_secondCountable⟩
+  ⟨LargeStar, inferInstance, DoublePowerSetErdosStar.hasDispersionPoint, has_submetrizable,
+    no_secondCountable⟩
 
 /-- TBE-OP-7945 follows from the large Erdős star. -/
 theorem op7945 : Curated100Frontier7945 :=
-  ⟨LargeStar, inferInstance, LargeStar.isCompletelyMetrizableSpace,
-    LargeStar.fixedPointProperty, no_weightAtMostC⟩
+  ⟨LargeStar, inferInstance, DoublePowerSetErdosStar.isCompletelyMetrizableSpace,
+    DoublePowerSetErdosStar.fixedPointProperty, no_weightAtMostC⟩
 
 /-- TBE-OP-7978 follows from the large Erdős star. -/
 theorem op7978 : Curated100Frontier7978 :=
-  ⟨LargeStar, inferInstance, LargeStar.fixedPointProperty, has_metrizable, no_weightAtMostC⟩
+  ⟨LargeStar, inferInstance, DoublePowerSetErdosStar.fixedPointProperty, has_metrizable,
+    no_weightAtMostC⟩
 
 /-- TBE-OP-7983 follows from the large Erdős star. -/
 theorem op7983 : Curated100Frontier7983 :=
-  ⟨LargeStar, inferInstance, LargeStar.hasDispersionPoint,
+  ⟨LargeStar, inferInstance, DoublePowerSetErdosStar.hasDispersionPoint,
     has_submetrizable, no_hereditarilySeparable⟩
 
 /-- TBE-OP-7992 follows from the large Erdős star. -/
 theorem op7992 : Curated100Frontier7992 :=
-  ⟨LargeStar, inferInstance, LargeStar.hasDispersionPoint,
+  ⟨LargeStar, inferInstance, DoublePowerSetErdosStar.hasDispersionPoint,
     has_submetrizable, no_hereditarilyLindelof⟩
 
 /-- TBE-OP-7999 follows from the large Erdős star. -/
 theorem op7999 : Curated100Frontier7999 :=
-  ⟨LargeStar, inferInstance, LargeStar.hasDispersionPoint, has_submetrizable, no_separable⟩
+  ⟨LargeStar, inferInstance, DoublePowerSetErdosStar.hasDispersionPoint, has_submetrizable,
+    no_separable⟩
 
 /-- TBE-OP-8005 follows from the large Erdős star. -/
 theorem op8005 : Curated100Frontier8005 :=
-  ⟨LargeStar, inferInstance, LargeStar.hasDispersionPoint, has_submetrizable, no_lindelof⟩
+  ⟨LargeStar, inferInstance, DoublePowerSetErdosStar.hasDispersionPoint, has_submetrizable,
+    no_lindelof⟩
 
 /-- TBE-OP-8077 follows from the large Erdős star. -/
 theorem op8077 : Curated100Frontier8077 :=
-  ⟨LargeStar, inferInstance, has_biconnected, has_sigmaLocallyFiniteBase, LargeStar.not_cardinal_le⟩
+  ⟨LargeStar, inferInstance, has_biconnected, has_sigmaLocallyFiniteBase,
+    DoublePowerSetErdosStar.not_cardinal_le⟩
 
 /-- TBE-OP-8112 follows from the large Erdős star. -/
 theorem op8112 : Curated100Frontier8112 :=
-  ⟨LargeStar, inferInstance, LargeStar.fixedPointProperty, has_submetrizable, no_secondCountable⟩
+  ⟨LargeStar, inferInstance, DoublePowerSetErdosStar.fixedPointProperty, has_submetrizable,
+    no_secondCountable⟩
 
 /-- TBE-OP-8163 follows from the large Erdős star. -/
 theorem op8163 : Curated100Frontier8163 :=
-  ⟨LargeStar, inferInstance, LargeStar.fixedPointProperty, has_submetrizable, no_separable⟩
+  ⟨LargeStar, inferInstance, DoublePowerSetErdosStar.fixedPointProperty, has_submetrizable,
+    no_separable⟩
 
 /-- TBE-OP-8177 follows from the large Erdős star. -/
 theorem op8177 : Curated100Frontier8177 :=
-  ⟨LargeStar, inferInstance, LargeStar.fixedPointProperty, has_submetrizable, no_lindelof⟩
+  ⟨LargeStar, inferInstance, DoublePowerSetErdosStar.fixedPointProperty, has_submetrizable,
+    no_lindelof⟩
 
 /-- TBE-OP-8192 follows from the large Erdős star. -/
 theorem op8192 : Curated100Frontier8192 :=
-  ⟨LargeStar, inferInstance, LargeStar.fixedPointProperty, has_submetrizable, LargeStar.not_ccc⟩
+  ⟨LargeStar, inferInstance, DoublePowerSetErdosStar.fixedPointProperty, has_submetrizable,
+    DoublePowerSetErdosStar.not_ccc⟩
 
 /-- TBE-OP-8209 follows from the large Erdős star. -/
 theorem op8209 : Curated100Frontier8209 :=
-  ⟨LargeStar, inferInstance, LargeStar.fixedPointProperty, has_kcSquare, LargeStar.not_cardinal_le⟩
+  ⟨LargeStar, inferInstance, DoublePowerSetErdosStar.fixedPointProperty, has_kcSquare,
+    DoublePowerSetErdosStar.not_cardinal_le⟩
 
 /-- TBE-OP-8219 follows from the large Erdős star. -/
 theorem op8219 : Curated100Frontier8219 :=
-  ⟨LargeStar, inferInstance, LargeStar.fixedPointProperty, has_t2, LargeStar.not_cardinal_le⟩
+  ⟨LargeStar, inferInstance, DoublePowerSetErdosStar.fixedPointProperty, has_t2,
+    DoublePowerSetErdosStar.not_cardinal_le⟩
 
 /-- TBE-OP-8230 follows from the large Erdős star. -/
 theorem op8230 : Curated100Frontier8230 :=
-  ⟨LargeStar, inferInstance, LargeStar.hasDispersionPoint,
+  ⟨LargeStar, inferInstance, DoublePowerSetErdosStar.hasDispersionPoint,
     has_sigmaLocallyFiniteBase, no_weightAtMostC⟩
 
 /-- TBE-OP-8236 follows from the large Erdős star. -/
 theorem op8236 : Curated100Frontier8236 :=
-  ⟨LargeStar, inferInstance, LargeStar.fixedPointProperty, has_urysohn, LargeStar.not_cardinal_le⟩
+  ⟨LargeStar, inferInstance, DoublePowerSetErdosStar.fixedPointProperty, has_urysohn,
+    DoublePowerSetErdosStar.not_cardinal_le⟩
 
 /-- TBE-OP-8331 follows from the large Erdős star. -/
 theorem op8331 : Curated100Frontier8331 :=
-  ⟨LargeStar, inferInstance, LargeStar.fixedPointProperty,
+  ⟨LargeStar, inferInstance, DoublePowerSetErdosStar.fixedPointProperty,
     has_submetrizable, no_hereditarilySeparable⟩
 
 /-- TBE-OP-8340 follows from the large Erdős star. -/
 theorem op8340 : Curated100Frontier8340 :=
-  ⟨LargeStar, inferInstance, LargeStar.fixedPointProperty,
+  ⟨LargeStar, inferInstance, DoublePowerSetErdosStar.fixedPointProperty,
     has_submetrizable, no_hereditarilyLindelof⟩
 
 /-- TBE-OP-8347 follows from the large Erdős star. -/
 theorem op8347 : Curated100Frontier8347 :=
-  ⟨LargeStar, inferInstance, LargeStar.fixedPointProperty,
-    has_uniqueSequentialLimits, LargeStar.not_cardinal_le⟩
+  ⟨LargeStar, inferInstance, DoublePowerSetErdosStar.fixedPointProperty,
+    has_uniqueSequentialLimits, DoublePowerSetErdosStar.not_cardinal_le⟩
 
 /-- TBE-OP-8373 follows from the large Erdős star. -/
 theorem op8373 : Curated100Frontier8373 :=
-  ⟨LargeStar, inferInstance, LargeStar.fixedPointProperty, has_kcSpace, LargeStar.not_cardinal_le⟩
+  ⟨LargeStar, inferInstance, DoublePowerSetErdosStar.fixedPointProperty, has_kcSpace,
+    DoublePowerSetErdosStar.not_cardinal_le⟩
 
 /-- TBE-OP-8434 follows from the large Erdős star. -/
 theorem op8434 : Curated100Frontier8434 :=
@@ -382,45 +405,48 @@ theorem op8434 : Curated100Frontier8434 :=
 
 /-- TBE-OP-8449 follows from the large Erdős star. -/
 theorem op8449 : Curated100Frontier8449 :=
-  ⟨LargeStar, inferInstance, LargeStar.fixedPointProperty,
-    has_functionallyHausdorff, LargeStar.not_cardinal_le⟩
+  ⟨LargeStar, inferInstance, DoublePowerSetErdosStar.fixedPointProperty,
+    has_functionallyHausdorff, DoublePowerSetErdosStar.not_cardinal_le⟩
 
 /-- TBE-OP-8461 follows from the large Erdős star. -/
 theorem op8461 : Curated100Frontier8461 :=
-  ⟨LargeStar, inferInstance, LargeStar.fixedPointProperty, has_regular, LargeStar.not_cardinal_le⟩
+  ⟨LargeStar, inferInstance, DoublePowerSetErdosStar.fixedPointProperty, has_regular,
+    DoublePowerSetErdosStar.not_cardinal_le⟩
 
 /-- TBE-OP-8471 follows from the large Erdős star. -/
 theorem op8471 : Curated100Frontier8471 :=
   ⟨LargeStar, inferInstance, has_completelyRegular,
-    LargeStar.fixedPointProperty, LargeStar.not_cardinal_le⟩
+    DoublePowerSetErdosStar.fixedPointProperty, DoublePowerSetErdosStar.not_cardinal_le⟩
 
 /-- TBE-OP-8521 follows from the large Erdős star. -/
 theorem op8521 : Curated100Frontier8521 :=
-  ⟨LargeStar, inferInstance, LargeStar.fixedPointProperty, has_t1, LargeStar.not_cardinal_le⟩
+  ⟨LargeStar, inferInstance, DoublePowerSetErdosStar.fixedPointProperty, has_t1,
+    DoublePowerSetErdosStar.not_cardinal_le⟩
 
 /-- TBE-OP-8569 follows from the large Erdős star. -/
 theorem op8569 : Curated100Frontier8569 :=
-  ⟨LargeStar, inferInstance, LargeStar.fixedPointProperty,
-    has_submetrizable, LargeStar.not_cardinal_le⟩
+  ⟨LargeStar, inferInstance, DoublePowerSetErdosStar.fixedPointProperty,
+    has_submetrizable, DoublePowerSetErdosStar.not_cardinal_le⟩
 
 /-- TBE-OP-8570 follows from the large Erdős star. -/
 theorem op8570 : Curated100Frontier8570 :=
-  ⟨LargeStar, inferInstance, LargeStar.hasDispersionPoint,
-    has_submetrizable, LargeStar.not_cardinal_le⟩
+  ⟨LargeStar, inferInstance, DoublePowerSetErdosStar.hasDispersionPoint,
+    has_submetrizable, DoublePowerSetErdosStar.not_cardinal_le⟩
 
 /-- TBE-OP-8606 follows from the large Erdős star. -/
 theorem op8606 : Curated100Frontier8606 :=
-  ⟨LargeStar, inferInstance, LargeStar.fixedPointProperty,
-    has_perfectlyNormal, LargeStar.not_cardinal_le⟩
+  ⟨LargeStar, inferInstance, DoublePowerSetErdosStar.fixedPointProperty,
+    has_perfectlyNormal, DoublePowerSetErdosStar.not_cardinal_le⟩
 
 /-- TBE-OP-8630 follows from the large Erdős star. -/
 theorem op8630 : Curated100Frontier8630 :=
-  ⟨LargeStar, inferInstance, LargeStar.fixedPointProperty, has_fullyNormal,
-    LargeStar.not_cardinal_le⟩
+  ⟨LargeStar, inferInstance, DoublePowerSetErdosStar.fixedPointProperty, has_fullyNormal,
+    DoublePowerSetErdosStar.not_cardinal_le⟩
 
 /-- TBE-OP-8725 follows from the large Erdős star. -/
 theorem op8725 : Curated100Frontier8725 :=
-  ⟨LargeStar, inferInstance, LargeStar.hasDispersionPoint, has_hereditarilyParacompact, no_lindelof⟩
+  ⟨LargeStar, inferInstance, DoublePowerSetErdosStar.hasDispersionPoint,
+    has_hereditarilyParacompact, no_lindelof⟩
 
 /-- TBE-OP-8788 follows from the large Erdős star. -/
 theorem op8788 : Curated100Frontier8788 :=
@@ -428,21 +454,23 @@ theorem op8788 : Curated100Frontier8788 :=
 
 /-- TBE-OP-8946 follows from the large Erdős star. -/
 theorem op8946 : Curated100Frontier8946 :=
-  ⟨LargeStar, inferInstance, has_biconnected, has_fullyNormal, LargeStar.not_cardinal_le⟩
+  ⟨LargeStar, inferInstance, has_biconnected, has_fullyNormal,
+    DoublePowerSetErdosStar.not_cardinal_le⟩
 
 /-- TBE-OP-9148 follows from the large Erdős star. -/
 theorem op9148 : Curated100Frontier9148 :=
-  ⟨LargeStar, inferInstance, has_biconnected, has_submetrizable, LargeStar.not_cardinal_le⟩
+  ⟨LargeStar, inferInstance, has_biconnected, has_submetrizable,
+    DoublePowerSetErdosStar.not_cardinal_le⟩
 
 /-- TBE-OP-9150 follows from the large Erdős star. -/
 theorem op9150 : Curated100Frontier9150 :=
-  ⟨LargeStar, inferInstance, LargeStar.fixedPointProperty,
+  ⟨LargeStar, inferInstance, DoublePowerSetErdosStar.fixedPointProperty,
     has_sigmaLocallyFiniteBase, no_weightAtMostC⟩
 
 /-- TBE-OP-9193 follows from the large Erdős star. -/
 theorem op9193 : Curated100Frontier9193 :=
-  ⟨LargeStar, inferInstance, has_fullyNormal, LargeStar.hasDispersionPoint,
-    LargeStar.not_cardinal_le⟩
+  ⟨LargeStar, inferInstance, has_fullyNormal, DoublePowerSetErdosStar.hasDispersionPoint,
+    DoublePowerSetErdosStar.not_cardinal_le⟩
 
 /-- TBE-OP-9228 follows from the large Erdős star. -/
 theorem op9228 : Curated100Frontier9228 :=
@@ -450,34 +478,37 @@ theorem op9228 : Curated100Frontier9228 :=
 
 /-- TBE-OP-9307 follows from the large Erdős star. -/
 theorem op9307 : Curated100Frontier9307 :=
-  ⟨LargeStar, inferInstance, LargeStar.fixedPointProperty,
-    has_sigmaLocallyFiniteBase, LargeStar.not_cardinal_le⟩
+  ⟨LargeStar, inferInstance, DoublePowerSetErdosStar.fixedPointProperty,
+    has_sigmaLocallyFiniteBase, DoublePowerSetErdosStar.not_cardinal_le⟩
 
 /-- TBE-OP-9406 follows from the large Erdős star. -/
 theorem op9406 : Curated100Frontier9406 :=
-  ⟨LargeStar, inferInstance, LargeStar.hasDispersionPoint, has_submetrizable, no_weightAtMostC⟩
+  ⟨LargeStar, inferInstance, DoublePowerSetErdosStar.hasDispersionPoint, has_submetrizable,
+    no_weightAtMostC⟩
 
 /-- TBE-OP-9792 follows from the large Erdős star. -/
 theorem op9792 : Curated100Frontier9792 :=
-  ⟨LargeStar, inferInstance, LargeStar.fixedPointProperty, has_perfectlyNormal, no_weightAtMostC⟩
+  ⟨LargeStar, inferInstance, DoublePowerSetErdosStar.fixedPointProperty, has_perfectlyNormal,
+    no_weightAtMostC⟩
 
 /-- TBE-OP-9853 follows from the large Erdős star. -/
 theorem op9853 : Curated100Frontier9853 :=
-  ⟨LargeStar, inferInstance, LargeStar.fixedPointProperty, has_submetrizable, no_weightAtMostC⟩
+  ⟨LargeStar, inferInstance, DoublePowerSetErdosStar.fixedPointProperty, has_submetrizable,
+    no_weightAtMostC⟩
 
 /-- TBE-OP-9858 follows from the large Erdős star. -/
 theorem op9858 : Curated100Frontier9858 :=
-  ⟨LargeStar, inferInstance, has_fullyNormal, LargeStar.hasDispersionPoint,
+  ⟨LargeStar, inferInstance, has_fullyNormal, DoublePowerSetErdosStar.hasDispersionPoint,
     no_weightAtMostC⟩
 
 /-- TBE-OP-10587 follows from the large Erdős star. -/
 theorem op10587 : Curated100Frontier10587 :=
-  ⟨LargeStar, inferInstance, LargeStar.fixedPointProperty,
+  ⟨LargeStar, inferInstance, DoublePowerSetErdosStar.fixedPointProperty,
     has_totallyPathDisconnected, no_weightAtMostC⟩
 
 /-- TBE-OP-10689 follows from the large Erdős star. -/
 theorem op10689 : Curated100Frontier10689 :=
-  ⟨LargeStar, inferInstance, LargeStar.fixedPointProperty,
-    has_totallyPathDisconnected, LargeStar.not_cardinal_le⟩
+  ⟨LargeStar, inferInstance, DoublePowerSetErdosStar.fixedPointProperty,
+    has_totallyPathDisconnected, DoublePowerSetErdosStar.not_cardinal_le⟩
 
 end TopologyByExample.OpenProblems.Solutions.TbeOp6720.Star

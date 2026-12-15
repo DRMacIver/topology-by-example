@@ -11,3 +11,4 @@ notes: >-
   which is at most ℵ₁. Transport the discrete family of size ℵ₂ in the square to the two-element
   indexed power. This ZFC counterexample to the higher-cardinal assertion leaves the countable case
   open. Claude Opus 5.5 reviewed the Lean proof.
+points: 60

@@ -13,3 +13,4 @@ notes: >-
   to the vertex forces the row indices to stay bounded, while convergence to the zero sequence
   forces them to escape every finite set. This answers Nyikos, Proximal and semi-proximal spaces,
   Problem 18 as printed. Claude Opus 5.5 reviewed the Lean proof.
+points: 180

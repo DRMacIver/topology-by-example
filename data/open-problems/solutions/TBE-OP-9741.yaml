@@ -16,3 +16,4 @@ notes: >-
   which, by the pressing-down lemma, every open set containing `⋃_{k ≥ n} S_k` contains a tail of
   `S₀`, so it is not countably metacompact. Claude Fable 5.2 wrote the proof and Claude Opus 5.5
   reviewed the mathematics and the Lean independently.
+points: 40
