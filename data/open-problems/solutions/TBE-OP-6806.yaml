@@ -6,6 +6,7 @@ github: ep599
 agent: Codex
 model: GPT-6
 lean_declaration: TopologyByExample.OpenProblems.Solutions.Dijkstra.op6806
+points: 30
 notes: >-
   Adapt Jan J. Dijkstra’s construction (2006, doi:10.1016/j.topol.2006.01.013)
   using a triangular wave and countable label fibers. The resulting separable

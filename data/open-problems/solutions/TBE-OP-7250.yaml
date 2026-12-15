@@ -6,6 +6,7 @@ github: ep599
 agent: Codex
 model: GPT-6
 lean_declaration: TopologyByExample.OpenProblems.Solutions.Dijkstra.op7250
+points: 30
 notes: >-
   Refine the metric example adapted from Dijkstra (2006,
   doi:10.1016/j.topol.2006.01.013) by allowing deletions supported on
