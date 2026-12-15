@@ -551,6 +551,9 @@ example : Nontrivial TopologyByExample.AlexandroffDuplicateCantor.Space :=
     TopologyByExample.AlexandroffDuplicateCantor.nontrivial
 -- babel-cube
 noncomputable example : TopologicalSpace TopologyByExample.BabelCube := inferInstance
+-- babel-cube: baire = true
+example : BaireSpace TopologyByExample.BabelCube :=
+    TopologyByExample.BabelCube.baireSpace
 -- babel-cube: cardinality-c = true
 example : Cardinal.mk TopologyByExample.BabelCube = Cardinal.continuum :=
     TopologyByExample.BabelCube.mk_eq_continuum
@@ -578,9 +581,6 @@ example : ¬(LocallyConnectedSpace TopologyByExample.BabelCube) :=
 -- babel-cube: normal = false
 example : ¬(NormalSpace TopologyByExample.BabelCube) :=
     TopologyByExample.BabelCube.not_normalSpace
--- babel-cube: second-category = true
-example : ¬ IsMeagre (Set.univ : Set TopologyByExample.BabelCube) :=
-    TopologyByExample.BabelCube.not_isMeagre_univ
 -- babel-cube: second-countable = true
 example : SecondCountableTopology TopologyByExample.BabelCube :=
     TopologyByExample.BabelCube.secondCountableTopology

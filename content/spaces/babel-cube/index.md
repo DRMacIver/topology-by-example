@@ -38,7 +38,7 @@ space shows that it is [not T₀](t0.md), the discrete two-point space that it i
 [not semiregular](semiregular.md) and [not extremally disconnected](extremally-disconnected.md).
 Infinitely many of its factors are disconnected, so it is
 [not locally connected](locally-connected.md). It is [coherent](coherent.md) and
-[of second category](second-category.md), and it has
+[a Baire space](baire.md), and it has
 [no countable dispersion set](has-countable-dispersion-set.md).
 
 The Babel cube is strongly self-similar. It is

@@ -1,17 +1,21 @@
 ---
-name: Universal for second-countable spaces of size at most the continuum
+name: The subspaces are the second-countable spaces of size at most the continuum
 status: lean
-lean: TopologyByExample.ConnectedBabelCube.exists_isEmbedding
+lean: TopologyByExample.ConnectedBabelCube.nonempty_isEmbedding_iff
 order: 2
 ---
 ## Statement
 
-Every second-countable space $X$ with $|X| \leq \mathfrak{c}$ is homeomorphic to a subspace of
-$\mathcal{C}$.
+A space $X$ is homeomorphic to a subspace of $\mathcal{C}$ if and only if it is second countable
+and $|X| \leq \mathfrak{c}$.
 
 ## Proof
 
-Let $S$ be the Sierpiński space on $\{0, 1\}$, whose open sets are $\emptyset$, $\{1\}$ and
+*Subspaces.* Every subspace of $\mathcal{C}$ is second countable, since $\mathcal{C}$ is
+[second countable](../second-countable.md), and has at most $\mathfrak{c}$ points, since
+$\mathcal{C}$ [has cardinality $\mathfrak{c}$](../cardinality-c.md).
+
+*Embeddings.* Conversely let $X$ be second countable with $|X| \leq \mathfrak{c}$. Let $S$ be the Sierpiński space on $\{0, 1\}$, whose open sets are $\emptyset$, $\{1\}$ and
 $\{0, 1\}$, and $I_2$ the indiscrete two-point space. Both are connected finite spaces.
 
 *The basis map.* Let $(B_k)_{k \in K}$ be a countable base of $X$ and define

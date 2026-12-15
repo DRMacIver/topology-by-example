@@ -824,6 +824,9 @@ noncomputable example : TopologicalSpace TopologyByExample.ConnectedBabelCube :=
 -- connected-babel-cube: arc-connected = true
 example : TopologyByExample.ArcConnectedSpace TopologyByExample.ConnectedBabelCube :=
     TopologyByExample.ConnectedBabelCube.arcConnectedSpace
+-- connected-babel-cube: baire = true
+example : BaireSpace TopologyByExample.ConnectedBabelCube :=
+    TopologyByExample.ConnectedBabelCube.baireSpace
 -- connected-babel-cube: cardinality-c = true
 example : Cardinal.mk TopologyByExample.ConnectedBabelCube = Cardinal.continuum :=
     TopologyByExample.ConnectedBabelCube.mk_eq_continuum
@@ -854,9 +857,6 @@ example : ¬(NormalSpace TopologyByExample.ConnectedBabelCube) :=
 -- connected-babel-cube: path-connected = true
 example : TopologyByExample.PathPreconnectedSpace TopologyByExample.ConnectedBabelCube :=
     TopologyByExample.ConnectedBabelCube.pathPreconnectedSpace
--- connected-babel-cube: second-category = true
-example : ¬ IsMeagre (Set.univ : Set TopologyByExample.ConnectedBabelCube) :=
-    TopologyByExample.ConnectedBabelCube.not_isMeagre_univ
 -- connected-babel-cube: second-countable = true
 example : SecondCountableTopology TopologyByExample.ConnectedBabelCube :=
     TopologyByExample.ConnectedBabelCube.secondCountableTopology
@@ -881,9 +881,9 @@ assert_standard_axioms TopologyByExample.ConnectedBabelCube.eq_of_t1Space
 -- Result connected-babel-cube/finite-retracts: Every nonempty connected finite space is a retract
 noncomputable example := @TopologyByExample.ConnectedBabelCube.exists_retract
 assert_standard_axioms TopologyByExample.ConnectedBabelCube.exists_retract
--- Result connected-babel-cube/universal-embedding: Universal for second-countable spaces of size at most the continuum
-noncomputable example := @TopologyByExample.ConnectedBabelCube.exists_isEmbedding
-assert_standard_axioms TopologyByExample.ConnectedBabelCube.exists_isEmbedding
+-- Result connected-babel-cube/universal-embedding: The subspaces are the second-countable spaces of size at most the continuum
+noncomputable example := @TopologyByExample.ConnectedBabelCube.nonempty_isEmbedding_iff
+assert_standard_axioms TopologyByExample.ConnectedBabelCube.nonempty_isEmbedding_iff
 -- Result connected-babel-cube/interval-image: A continuous image of the unit interval
 noncomputable example := @TopologyByExample.ConnectedBabelCube.exists_surjective_path
 assert_standard_axioms TopologyByExample.ConnectedBabelCube.exists_surjective_path

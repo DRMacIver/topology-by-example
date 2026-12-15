@@ -3,5 +3,6 @@ value: true
 status: lean
 lean: TopologyByExample.ConnectedBabelCube.coherentSpace
 ---
-The proof that [the Babel cube is coherent](../babel-cube/coherent.md) applies to every product of
-finite spaces. $\blacksquare$
+It is a product of finite spaces, and
+[every product of finite spaces is coherent](../../theorems/finite-products-coherent.md).
+$\blacksquare$

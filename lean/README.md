@@ -305,6 +305,7 @@ and have a non-Menger square.
   gives decidable order tests for fixed points and symmetry.
   `Theorems/FiniteKrullDimension.lean` relates Krull dimension to the specialization
   order and characterizes dimensions at most zero and at most one by singleton tests.
+  `Theorems/FiniteProducts.lean`: every product of finite spaces is Baire and coherent.
 - `TopologyByExample/Slices/FiniteT0/` also holds the finite T₀ witness and bound programme
   over the 23 projected coordinates (those not about the fundamental group or homology):
   - `Constructions*.lean`: the non-Hausdorff suspension, disjoint unions and

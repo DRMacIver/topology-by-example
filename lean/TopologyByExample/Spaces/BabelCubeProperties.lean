@@ -11,6 +11,9 @@ public import TopologyByExample.Theorems.GridProperties
 public import TopologyByExample.Theorems.CountableDispersionSet
 public import TopologyByExample.Theorems.ArcConnectedness
 public import Mathlib.Analysis.Real.Cardinality
+public import TopologyByExample.Theorems.FiniteProducts
+public import TopologyByExample.Theorems.HomeomorphInvariance
+public import TopologyByExample.Operators.ProductTransfers
 
 /-!
 # More properties of the Babel cubes
@@ -20,7 +23,8 @@ Further values of `TopologyByExample.BabelCube` and `TopologyByExample.Connected
 ## The values
 
 * both are coherent (`coherentSpace`) and Baire, hence of the second category in themselves
-  (`baireSpace`, `not_isMeagre_univ`): general facts about products of finite spaces;
+  (`baireSpace`, `not_isMeagre_univ`): general facts about products of finite spaces
+  (`TopologyByExample.coherentSpace_pi_of_finite`, `TopologyByExample.baireSpace_pi_of_finite`);
 * neither is semiregular nor extremally disconnected (`not_semiregularSpace`,
   `not_extremallyDisconnected`): the pseudocircle is a factor;
 * neither has a countable dispersion set (`not_hasCountableDispersionSet`): the indiscrete
@@ -31,8 +35,6 @@ Further values of `TopologyByExample.BabelCube` and `TopologyByExample.Connected
 
 ## Results
 
-* `BabelCube.coherentSpace_pi`, `BabelCube.baireSpace_pi`: every product of finite spaces is
-  coherent and Baire;
 * `BabelCube.not_semiregularSpace_pi`, `BabelCube.not_extremallyDisconnected_pi`,
   `BabelCube.not_hasCountableDispersionSet_pi`: obstructions coming from one factor;
 * `BabelCube.arcConnectedSpace_pi`, `BabelCube.locallyArcConnectedSpace_pi`: products of path
@@ -56,14 +58,6 @@ section Extremal
 
 variable {X Y : Type*} [TopologicalSpace X] [TopologicalSpace Y]
 
-/-- Extremal disconnectedness passes to images under continuous open surjections. -/
-theorem extremallyDisconnected_of_isOpenMap {f : X → Y} (hf : Continuous f) (ho : IsOpenMap f)
-    (hs : Surjective f) [ExtremallyDisconnected X] : ExtremallyDisconnected Y where
-  open_closure U hU := by
-    have h := ExtremallyDisconnected.open_closure _ (hU.preimage hf)
-    rw [← ho.preimage_closure_eq_closure_preimage hf] at h
-    simpa [hs.image_preimage] using ho _ h
-
 /-- The pseudocircle is not extremally disconnected: the closure of `{b₀}` is `{a₀, a₁, b₀}`,
 which is not open. -/
 theorem not_extremallyDisconnected_pseudocircle : ¬ExtremallyDisconnected Pseudocircle := by
@@ -80,12 +74,13 @@ theorem not_extremallyDisconnected_pseudocircle : ¬ExtremallyDisconnected Pseud
   exact absurd hle (by decide)
 
 /-- A product of nonempty spaces with a factor that is not extremally disconnected is not
-extremally disconnected. -/
+extremally disconnected: the product splits as that factor times a nonempty space. -/
 theorem not_extremallyDisconnected_pi {ι : Type*} {Z : ι → Type*} [∀ i, TopologicalSpace (Z i)]
     [∀ i, Nonempty (Z i)] (j : ι) (h : ¬ExtremallyDisconnected (Z j)) :
-    ¬ExtremallyDisconnected (∀ i, Z i) := fun _ ↦ h <|
-  extremallyDisconnected_of_isOpenMap (continuous_apply j) (isOpenMap_eval j)
-    (surjective_eval j)
+    ¬ExtremallyDisconnected (∀ i, Z i) := fun hX ↦ by
+  classical
+  have := (Homeomorph.extremallyDisconnected_iff (Homeomorph.piSplitAt j Z)).1 hX
+  exact h (extremallyDisconnected_of_prod_left (Y := ∀ i : {i // i ≠ j}, Z i))
 
 end Extremal
 
@@ -194,122 +189,11 @@ theorem not_hasCountableDispersionSet_pi (j : ι) [Finite (Z j)] {a b : Z j} (ha
 
 end Dispersion
 
-/-! ### The Baire property -/
-
-section Baire
-
-/-- A decreasing sequence of nonempty subsets of a finite type has nonempty intersection. -/
-theorem nonempty_iInter_of_antitone_of_finite {α : Type*} [Finite α] {s : ℕ → Set α}
-    (hs : Antitone s) (hne : ∀ n, (s n).Nonempty) : (⋂ n, s n).Nonempty := by
-  by_contra h
-  rw [not_nonempty_iff_eq_empty, iInter_eq_empty_iff] at h
-  choose N hN using h
-  have := Fintype.ofFinite α
-  obtain ⟨x, hx⟩ := hne (Finset.univ.sup N)
-  exact hN x (hs (Finset.le_sup (Finset.mem_univ x)) hx)
-
-variable {ι : Type*} {Z : ι → Type*} [∀ i, TopologicalSpace (Z i)]
-
-/-- Every nonempty open set of a product contains a nonempty open box. -/
-theorem exists_univ_pi_subset {U : Set (∀ i, Z i)} (hU : IsOpen U) (hne : U.Nonempty) :
-    ∃ B : ∀ i, Set (Z i), IsOpen (univ.pi B) ∧ (univ.pi B).Nonempty ∧ univ.pi B ⊆ U := by
-  classical
-  obtain ⟨x, hx⟩ := hne
-  obtain ⟨I, u, hu, hIU⟩ := isOpen_pi_iff.1 hU x hx
-  refine ⟨fun i ↦ if i ∈ (I : Set ι) then u i else univ, ?_, ⟨x, fun i _ ↦ ?_⟩, ?_⟩
-  · rw [univ_pi_ite]
-    exact isOpen_set_pi I.finite_toSet fun i hi ↦ (hu i hi).1
-  · by_cases hi : i ∈ (I : Set ι)
-    · simpa [hi] using (hu i hi).2
-    · simp [hi]
-  · rwa [univ_pi_ite]
-
-/-- A product of finite spaces is a Baire space: a decreasing sequence of nonempty open boxes
-meeting the dense open sets in turn has, in each coordinate, a decreasing sequence of nonempty
-finite sets, and a point chosen in each of their intersections lies in all the boxes. -/
-theorem baireSpace_pi [∀ i, Finite (Z i)] : BaireSpace (∀ i, Z i) := by
-  refine ⟨fun D hDo hDd ↦ ?_⟩
-  rw [dense_iff_inter_open]
-  intro O hO hOne
-  let S := {A : ∀ i, Set (Z i) // IsOpen (univ.pi A) ∧ (univ.pi A).Nonempty}
-  choose B hBo hBne hBsub using
-    fun (U : Set (∀ i, Z i)) (hU : IsOpen U) (hne : U.Nonempty) ↦ exists_univ_pi_subset hU hne
-  let next : ℕ → S → S := fun n A ↦
-    ⟨B _ (A.property.1.inter (hDo n)) ((hDd n).inter_open_nonempty _ A.property.1 A.property.2),
-      hBo _ _ _, hBne _ _ _⟩
-  let seq : ℕ → S := fun n ↦ Nat.rec ⟨B O hO hOne, hBo _ _ _, hBne _ _ _⟩ next n
-  have hsucc : ∀ n, univ.pi (seq (n + 1)).val ⊆ univ.pi (seq n).val ∩ D n := fun n ↦
-    hBsub _ _ _
-  have hzero : univ.pi (seq 0).val ⊆ O := hBsub _ _ _
-  have hcoord : ∀ n i, (seq (n + 1)).val i ⊆ (seq n).val i := fun n ↦
-    ((univ_pi_subset_univ_pi_iff.1 ((hsucc n).trans inter_subset_left)).resolve_right
-      fun ⟨i, hi⟩ ↦ by
-        have := (seq (n + 1)).property.2
-        rw [univ_pi_eq_empty hi] at this
-        exact not_nonempty_empty this)
-  have hy : ∀ i, (⋂ n, (seq n).val i).Nonempty := fun i ↦
-    nonempty_iInter_of_antitone_of_finite (antitone_nat_of_succ_le fun n ↦ hcoord n i)
-      fun n ↦ univ_pi_nonempty_iff.1 (seq n).property.2 i
-  choose y hy using hy
-  have hmem : ∀ n, y ∈ univ.pi (seq n).val := fun n i _ ↦ mem_iInter.1 (hy i) n
-  exact ⟨y, hzero (hmem 0), mem_iInter.2 fun n ↦ ((hsucc n) (hmem (n + 1))).2⟩
-
-/-- A product of finite spaces is of the second category in itself, if nonempty. -/
-theorem not_isMeagre_univ_pi [∀ i, Finite (Z i)] [∀ i, Nonempty (Z i)] :
-    ¬IsMeagre (univ : Set (∀ i, Z i)) := by
-  have := baireSpace_pi (Z := Z)
+/-- A product of nonempty finite spaces is of the second category in itself. -/
+theorem not_isMeagre_univ_pi {ι : Type*} {Z : ι → Type*} [∀ i, TopologicalSpace (Z i)]
+    [∀ i, Finite (Z i)] [∀ i, Nonempty (Z i)] : ¬IsMeagre (univ : Set (∀ i, Z i)) := by
+  have := baireSpace_pi_of_finite (Z := Z)
   exact not_isMeagre_of_isOpen isOpen_univ univ_nonempty
-
-end Baire
-
-/-! ### Coherence -/
-
-section Coherent
-
-variable {ι : Type*} {Z : ι → Type*} [∀ i, TopologicalSpace (Z i)]
-
-/-- In a product, let `z` be the coordinatewise limit of an ultrafilter `F` (each coordinate
-image of `F` is principal at `z i`). Then `z` lies in every compact saturated set `K` in `F`: an
-open set containing `K` contains finitely many basic neighbourhoods covering `K`, one of which
-lies in `F`, and so contains `z`. -/
-theorem mem_of_isCompact_of_isSaturated {K : Set (∀ i, Z i)} (hK : IsCompact K)
-    (hS : IsSaturated K) (F : Ultrafilter (∀ i, Z i)) (hF : K ∈ F) {z : ∀ i, Z i}
-    (hz : ∀ i, F.map (eval i) = pure (z i)) : z ∈ K := by
-  rw [← hS]
-  rintro U ⟨hU, hKU⟩
-  have hcyl : ∀ x ∈ K, ∃ I : Set ι, I.Finite ∧ ∃ t : ∀ i, Set (Z i),
-      (∀ i, t i ∈ 𝓝 (x i)) ∧ I.pi t ⊆ U := fun x hx ↦ by
-    have := hU.mem_nhds (hKU hx)
-    rw [nhds_pi, Filter.mem_pi] at this
-    exact this
-  choose! I hI t ht hIU using hcyl
-  obtain ⟨s, hsK, hKs⟩ := hK.elim_nhds_subcover (fun x ↦ (I x).pi (t x))
-    fun x hx ↦ set_pi_mem_nhds (hI x hx) fun i _ ↦ ht x hx i
-  have hmem : (⋃ x ∈ (s : Set (∀ i, Z i)), (I x).pi (t x)) ∈ F :=
-    Filter.mem_of_superset hF (by simpa using hKs)
-  obtain ⟨x, hxs, hxF⟩ := (Ultrafilter.finite_biUnion_mem_iff s.finite_toSet).1 hmem
-  refine hIU x (hsK x hxs) fun i hi ↦ ?_
-  have : t x i ∈ F.map (eval i) :=
-    Ultrafilter.mem_map.2 (Filter.mem_of_superset hxF fun w hw ↦ hw i hi)
-  rw [hz i] at this
-  exact this
-
-/-- A product of finite spaces is coherent: an ultrafilter containing the intersection of two
-compact saturated sets converges to its coordinatewise limit, which lies in both. -/
-theorem coherentSpace_pi [∀ i, Finite (Z i)] : CoherentSpace (∀ i, Z i) := by
-  refine ⟨fun K₁ K₂ h₁ s₁ h₂ s₂ ↦ isCompact_iff_ultrafilter_le_nhds.2 fun F hF ↦ ?_⟩
-  have hF' : K₁ ∩ K₂ ∈ F := le_principal_iff.1 hF
-  choose z hz using fun i ↦ (F.map (eval i)).eq_pure_of_finite
-  refine ⟨z, ⟨mem_of_isCompact_of_isSaturated h₁ s₁ F (Filter.mem_of_superset hF'
-    inter_subset_left) hz, mem_of_isCompact_of_isSaturated h₂ s₂ F (Filter.mem_of_superset hF'
-    inter_subset_right) hz⟩, ?_⟩
-  rw [nhds_pi, Filter.le_pi]
-  intro i
-  have : (F.map (eval i) : Filter (Z i)) = pure (z i) := congrArg _ (hz i)
-  rw [Tendsto, ← Ultrafilter.coe_map, this]
-  exact pure_le_nhds _
-
-end Coherent
 
 /-! ### Arc connectedness -/
 
@@ -490,7 +374,7 @@ theorem not_extremallyDisconnected : ¬ExtremallyDisconnected BabelCube := by
   obtain ⟨j, ⟨e⟩⟩ := exists_homeomorph Pseudocircle
   refine not_extremallyDisconnected_pi (Z := Factor) j fun h ↦ ?_
   exact not_extremallyDisconnected_pseudocircle
-    (extremallyDisconnected_of_isOpenMap e.symm.continuous e.symm.isOpenMap e.symm.surjective)
+    ((Homeomorph.extremallyDisconnected_iff e).2 h)
 
 /-- The Babel cube is not semiregular: the pseudocircle is a factor. -/
 theorem not_semiregularSpace : ¬SemiregularSpace BabelCube := by
@@ -514,13 +398,13 @@ theorem not_hasCountableDispersionSet : ¬HasCountableDispersionSet BabelCube :=
     not_countable
 
 /-- The Babel cube is a Baire space. -/
-theorem baireSpace : BaireSpace BabelCube := baireSpace_pi (Z := Factor)
+theorem baireSpace : BaireSpace BabelCube := baireSpace_pi_of_finite (Z := Factor)
 
 /-- The Babel cube is of the second category in itself. -/
 theorem not_isMeagre_univ : ¬IsMeagre (univ : Set BabelCube) := not_isMeagre_univ_pi (Z := Factor)
 
 /-- The Babel cube is coherent. -/
-theorem coherentSpace : CoherentSpace BabelCube := coherentSpace_pi (Z := Factor)
+theorem coherentSpace : CoherentSpace BabelCube := coherentSpace_pi_of_finite (Z := Factor)
 
 end BabelCube
 
@@ -536,7 +420,7 @@ theorem not_extremallyDisconnected : ¬ExtremallyDisconnected ConnectedBabelCube
   refine not_extremallyDisconnected_pi (Z := fun i : ConnectedIndex ↦ Factor i.val)
     ⟨j, connectedSpace_of_homeomorph e⟩ fun h ↦ ?_
   exact not_extremallyDisconnected_pseudocircle
-    (extremallyDisconnected_of_isOpenMap e.symm.continuous e.symm.isOpenMap e.symm.surjective)
+    ((Homeomorph.extremallyDisconnected_iff e).2 h)
 
 /-- The connected Babel cube is not semiregular: the pseudocircle is a factor. -/
 theorem not_semiregularSpace : ¬SemiregularSpace ConnectedBabelCube := by
@@ -563,7 +447,7 @@ theorem not_hasCountableDispersionSet : ¬HasCountableDispersionSet ConnectedBab
 
 /-- The connected Babel cube is a Baire space. -/
 theorem baireSpace : BaireSpace ConnectedBabelCube :=
-  baireSpace_pi (Z := fun i : ConnectedIndex ↦ Factor i.val)
+  baireSpace_pi_of_finite (Z := fun i : ConnectedIndex ↦ Factor i.val)
 
 /-- The connected Babel cube is of the second category in itself. -/
 theorem not_isMeagre_univ : ¬IsMeagre (univ : Set ConnectedBabelCube) :=
@@ -571,7 +455,7 @@ theorem not_isMeagre_univ : ¬IsMeagre (univ : Set ConnectedBabelCube) :=
 
 /-- The connected Babel cube is coherent. -/
 theorem coherentSpace : CoherentSpace ConnectedBabelCube :=
-  coherentSpace_pi (Z := fun i : ConnectedIndex ↦ Factor i.val)
+  coherentSpace_pi_of_finite (Z := fun i : ConnectedIndex ↦ Factor i.val)
 
 /-- Infinitely many factors of the connected Babel cube are indiscrete with at least two
 points. -/

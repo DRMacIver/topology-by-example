@@ -37,11 +37,11 @@ space is [a retract of it](results/finite-retracts.md). So it is [not T₀](t0.m
 neighbourhood all of whose loops are nullhomotopic in the whole space.
 
 It is [arc connected](arc-connected.md) and [locally arc connected](locally-arc-connected.md),
-[coherent](coherent.md) and [of second category](second-category.md), but
+[coherent](coherent.md) and [a Baire space](baire.md), but
 [not semiregular](semiregular.md), and it has
 [no countable dispersion set](has-countable-dispersion-set.md). It is
 [a continuous image of the unit interval](results/interval-image.md), and
-[every second-countable space with at most $\mathfrak{c}$ points embeds in it](results/universal-embedding.md).
+[its subspaces are, up to homeomorphism, exactly the second-countable spaces with at most $\mathfrak{c}$ points](results/universal-embedding.md).
 
 Like the Babel cube it is self-similar: it is
 [homeomorphic to its countable power](results/power.md) and to

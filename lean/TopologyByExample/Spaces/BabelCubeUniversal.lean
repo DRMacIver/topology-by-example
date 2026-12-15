@@ -118,6 +118,23 @@ theorem exists_isEmbedding (X : Type) [TopologicalSpace X] [SecondCountableTopol
   refine ⟨fun x ↦ e₂ (u (g x), q x), ?_⟩
   exact e₂.isEmbedding.comp ((hu.prodMap IsEmbedding.id).comp hf)
 
+/-- A space that embeds in the connected Babel cube is second countable and has at most
+continuum many points. -/
+theorem secondCountableTopology_and_mk_le_of_isEmbedding {X : Type} [TopologicalSpace X]
+    {f : X → ConnectedBabelCube} (hf : IsEmbedding f) :
+    SecondCountableTopology X ∧ Cardinal.mk X ≤ Cardinal.continuum := by
+  have := secondCountableTopology
+  exact ⟨hf.isInducing.secondCountableTopology,
+    (Cardinal.mk_le_of_injective hf.injective).trans mk_eq_continuum.le⟩
+
+/-- The spaces that embed in the connected Babel cube are exactly the second-countable spaces
+with at most continuum many points. -/
+theorem nonempty_isEmbedding_iff (X : Type) [TopologicalSpace X] :
+    (∃ f : X → ConnectedBabelCube, IsEmbedding f) ↔
+      SecondCountableTopology X ∧ Cardinal.mk X ≤ Cardinal.continuum :=
+  ⟨fun ⟨_, hf⟩ ↦ secondCountableTopology_and_mk_le_of_isEmbedding hf,
+    fun ⟨_, h⟩ ↦ exists_isEmbedding X h⟩
+
 end ConnectedBabelCube
 
 end TopologyByExample

@@ -189,6 +189,7 @@ public import TopologyByExample.Theorems.FactorTransfers
 public import TopologyByExample.Theorems.FiniteArcCovers
 public import TopologyByExample.Theorems.FiniteDimensionalSobriety
 public import TopologyByExample.Theorems.FiniteOrbitsRank
+public import TopologyByExample.Theorems.FiniteProducts
 public import TopologyByExample.Theorems.FiniteSupportKernel
 public import TopologyByExample.Theorems.FixedMore
 public import TopologyByExample.Theorems.FullNormalCountableParacompact
@@ -1571,6 +1572,12 @@ example (X : Type u) [TopologicalSpace X] [Finite X] :
 example (X : Type u) [TopologicalSpace X] [Finite X] :
     SecondCountableTopology X :=
     inferInstance
+-- finite-products-baire: Every product of finite spaces is a Baire space
+noncomputable example := @TopologyByExample.baireSpace_pi_of_finite
+assert_standard_axioms TopologyByExample.baireSpace_pi_of_finite
+-- finite-products-coherent: Every product of finite spaces is coherent
+noncomputable example := @TopologyByExample.coherentSpace_pi_of_finite
+assert_standard_axioms TopologyByExample.coherentSpace_pi_of_finite
 -- finite-support-kernel: A finite kernel for an uncountable family of finite sets
 noncomputable example := @TopologyByExample.finiteSupportKernel
 assert_standard_axioms TopologyByExample.finiteSupportKernel
