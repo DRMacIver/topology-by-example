@@ -166,6 +166,8 @@ This order-invariant equivalence relation partitions $\max(F \times P)$ into the
 To prove that $Q_2$ is rigid, let $\sigma \in \Aut(Q_2)$. Every old maximum $(f, p) \in \max(F \times P)$ still has at least two lower covers in $Q_1$, so the upper leaves of $Q_2$ are uniquely characterised as the down-beat maximal elements; hence $\sigma$ restricts to $\sigma_1 \in \Aut(Q_1)$. In $Q_1$, every original minimal element $(a, p)$ of $F \times P$ has at least two incomparable upper covers in $F \times P$ (since every minimal element of $F \in \{C_4, \Sigma C_4\}$ has two upper covers in $F$), so its strict upper set has no least element. By contrast, each lower leaf $b_z$ is a minimal element of $Q_1$ whose strict upper set $\up{z}$ has the unique least element $z$. Therefore $\sigma_1$ preserves $\{b_z : z \in M\}$ setwise, hence preserves $M$ setwise and restricts to $\sigma_0 \in \Aut(F \times P)$. By part (a), $\sigma_0$ fixes the second coordinate $p$ of every point and acts on each fibre $F \times \{p\}$ by level swaps; since $\sigma_0(M) = M$ and $M$ meets every level pair $\{(a, p), (\iota(a), p)\}$ in a single point, $\sigma_0$ cannot swap any pair. Thus $\sigma_0 = \mathrm{id}_{F \times P}$, which forces $\sigma_1 = \mathrm{id}_{Q_1}$ and $\sigma = \mathrm{id}_{Q_2}$.
 \end{proof}
 
+\input{chapters/06_refinement}
+
 \section{Non-Hausdorff Suspension and Maximal-Point Wedges}
 \label{sec:op-susp-wedge}
 
@@ -379,7 +381,7 @@ While the operators of Sections~\ref{sec:op-sum}--\ref{sec:op-beat-symmetry} ass
 
 \begin{construction}[Finite presentation complex]
 \label{const:pres-complex}
-Let $\mathcal{P} = \langle g_1, \dots, g_m \mid r_1, \dots, r_k \rangle$ be a finite group presentation in which each relator $r_j$ is a nonempty word of length $L_j \ge 1$ in $\{g_1^{\pm 1}, \dots, g_m^{\pm 1}\}$. Construct a finite poset $X(\mathcal{P})$ of height $2$ as follows:
+Let $\mathcal{P} = \langle g_1, \dots, g_m \mid r_1, \dots, r_k \rangle$ be a finite group presentation in which each relator $r_j$ is a nonempty word of length $L_j \ge 1$ in $\{g_1^{\pm 1}, \dots, g_m^{\pm 1}\}$. Construct a finite poset $X(\mathcal{P})$ of height at most $2$ as follows:
 \begin{enumerate}[leftmargin=1.8em,itemsep=2pt]
   \item \textbf{1-skeleton (bouquet of $m$ circles):} Form the wedge $\bigvee_{i=1}^m C_4$ of $m$ copies of the $4$-point circle $C_4$ at a shared minimal basepoint $v_0$: each petal $i \in \{1, \dots, m\}$ consists of $v_0$, one antipodal minimal point $a_i$, and two upper points $u_i^+, u_i^-$ lying above both $v_0$ and $a_i$. This height-$1$ poset has $1 + 3m$ points and $|\Ord(\bigvee_{i=1}^m C_4)| \cong \bigvee_{i=1}^m S^1$.
   \item \textbf{Relator crowns:} For each relator $r_j$ of length $L_j$, form a $4L_j$-point crown $C_{4L_j}$ consisting of $2L_j$ minimal points $b_{j,0}, \dots, b_{j,2L_j-1}$ and $2L_j$ upper points $e_{j,0}, \dots, e_{j,2L_j-1}$, with $b_{j,s} < e_{j,s}$ and $b_{j,(s+1)\bmod 2L_j} < e_{j,s}$. Each single letter $g_i^{\pm 1}$ of $r_j$ occupies two consecutive crown steps (four edges in the order complex), tracing the $4$-edge loop $v_0 < u_i^+ > a_i < u_i^- > v_0$ (for $g_i$) or its reverse $v_0 < u_i^- > a_i < u_i^+ > v_0$ (for $g_i^{-1}$). This defines an order-preserving attaching map $\varphi_j \colon C_{4L_j} \to \bigvee_{i=1}^m C_4$.
@@ -392,9 +394,17 @@ Let $\mathcal{P} = \langle g_1, \dots, g_m \mid r_1, \dots, r_k \rangle$ be a fi
 The resulting finite $T_0$ space $X(\mathcal{P})$ has cardinality $1 + 3m + \sum_{j=1}^k (4L_j + 1)$.
 \end{construction}
 
+Rold\'an, Mora and Becerra \cite[Theorems~3.5--3.6]{roldan2020}
+obtain the same count and fundamental group for their reduced presentations
+by taking orbits of chains in a Cayley complex. Here the count refers to
+the words as supplied, including any uncancelled inverse pairs. For
+example an inserted $gg^{-1}$ costs eight points without changing the
+group. The argument below identifies the homotopy type directly and
+requires no identification of the two posets.
+
 \begin{theorem}[Homotopy type of finite presentation complexes \cite{barmak2011}]
 \label{thm:pres-complex}
-For any finite presentation $\mathcal{P} = \langle g_1, \dots, g_m \mid r_1, \dots, r_k \rangle$, the order complex $|\Ord(X(\mathcal{P}))|$ is homotopy equivalent to the classical $2$-dimensional CW presentation complex $K(\mathcal{P})$ of $\mathcal{P}$. In particular,
+For any presentation as in \cref{const:pres-complex}, $\mathcal{P} = \langle g_1, \dots, g_m \mid r_1, \dots, r_k \rangle$, the order complex $|\Ord(X(\mathcal{P}))|$ is homotopy equivalent to the classical $2$-dimensional CW presentation complex $K(\mathcal{P})$ of $\mathcal{P}$. In particular,
 \[
   \pi_1(X(\mathcal{P})) \;\cong\; \langle g_1, \dots, g_m \mid r_1, \dots, r_k \rangle,
   \qquad
@@ -416,11 +426,16 @@ For $\mathcal{P} = \langle a \mid a^2 \rangle$ ($m = 1, k = 1, L_1 = 2$), \cref{
 
 \begin{construction}[Finite graph of spaces]
 \label{const:graph-of-spaces}
-Let $\Gamma = (V, E)$ be a finite undirected graph (possibly with loops and multiple edges). Suppose we are given a finite poset $V_v$ for each vertex $v \in V$, a finite poset $E_e$ for each edge $e \in E$, and for each edge $e$ with endpoints $v, w$ a pair of order-preserving attaching maps $f_e \colon E_e \to V_v$ and $g_e \colon E_e \to V_w$. Form the \emph{finite graph of spaces}
+Let $\Gamma = (V, E)$ be a finite undirected graph (parallel edges allowed, with loops subdivided as below). Suppose we are given a finite poset $V_v$ for each vertex $v \in V$, a finite poset $E_e$ for each edge $e \in E$, and for each edge $e$ with endpoints $v, w$ a pair of order-preserving attaching maps $f_e \colon E_e \to V_v$ and $g_e \colon E_e \to V_w$. Form the \emph{finite graph of spaces}
 \[
   \mathcal{G}(\Gamma; \{V_v\}, \{E_e\}) \;=\; \Bigl(\bigsqcup_{v \in V} V_v\Bigr) \sqcup \Bigl(\bigsqcup_{e \in E} E_e\Bigr)
 \]
-equipped with the partial order retaining the internal orders of each $V_v$ and $E_e$ and adjoining $x < y$ whenever $x \in E_e$ and either $y \in V_v$ with $f_e(x) \le_{V_v} y$ or $y \in V_w$ with $g_e(x) \le_{V_w} y$. (No transitive closure beyond this is needed, since no vertex element lies below any edge element.)
+equipped with the partial order retaining the internal orders of each $V_v$ and $E_e$ and adjoining $x < y$ whenever $x \in E_e$ and either $y \in V_v$ with $f_e(x) \le_{V_v} y$ or $y \in V_w$ with $g_e(x) \le_{V_w} y$. For a loop first insert a vertex carrying a copy of $E_e$ and replace the loop
+by two edges carrying $E_e$, each attached by the identity at the inserted
+vertex and by the respective original map at the old vertex. This subdivides
+the topological cylinder without changing its quotient. The two ends must
+be kept distinct in the order construction: two identity attachments at a
+single point would otherwise turn a circle into a two-point chain.
 \end{construction}
 
 \begin{theorem}[Whitehead asphericity and Bass--Serre transfer for finite graphs of spaces]

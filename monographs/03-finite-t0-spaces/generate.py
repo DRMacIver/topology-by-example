@@ -107,7 +107,7 @@ def build_properties_table() -> str:
         ]),
     ]
     lines = [
-        r"\begin{longtable}{rlll}",
+        r"\begingroup\small\setlength{\tabcolsep}{3pt}\begin{longtable}{@{}rll>{\raggedright\arraybackslash}p{0.50\linewidth}@{}}",
         r"\caption{The thirty-two properties of the finite $T_0$ classification, organised into five mathematical families.}\label{tab:properties-32}\\",
         r"\toprule",
         r"\# & Property & Symbol & Order / Topological Characterisation \\",
@@ -131,7 +131,7 @@ def build_properties_table() -> str:
         lines.append(r"\midrule")
         for idx, name, sym, desc in rows:
             lines.append(f"{idx} & {name} & {sym} & {desc} \\\\")
-    lines.append(r"\end{longtable}")
+    lines.append(r"\end{longtable}\endgroup")
     return "\n".join(lines) + "\n"
 
 
@@ -142,8 +142,8 @@ def build_operator_table() -> str:
         ("Normal ($T_4^*$)", r"$\leftrightarrow$", r"$\leftrightarrow$", r"$\mathbf{F}^*$ ", r"$\leftrightarrow$", r"$\leftrightarrow$", r"$\leftrightarrow$", r"$\mathbf{F}^*$"),
         ("Semiregular", r"$\leftrightarrow$", r"$\leftrightarrow$", r"$\mathbf{F}$", r"$\ast$", r"$\mathbf{T}$", r"$\ast$", r"$\mathbf{F}$"),
         (r"$\dim \le 1$", r"$\leftrightarrow$", r"$\ast$", r"$\ast$", r"$\leftrightarrow$", r"$\leftrightarrow$", r"$\leftrightarrow$", r"$\ast$"),
-        (r"Rigid", r"$\ast$", r"$\ast$", r"$\mathbf{F}$", r"$\ast$", r"$\leftrightarrow^*$", r"$\mathbf{F}_{r\ge 2}$", r"$\mathbf{T}$"),
-        (r"Abelian $\Aut$", r"$\ast$", r"$\ast$", r"$\ast$", r"$\ast$", r"$\leftrightarrow^*$", r"$\mathbf{F}_{r=3}$", r"$\mathbf{T}$"),
+        (r"Rigid", r"$\ast$", r"$\dagger$", r"$\mathbf{F}$", r"$\ast$", r"$\leftrightarrow^*$", r"$\mathbf{F}_{r\ge 2}$", r"$\mathbf{T}$"),
+        (r"Abelian $\Aut$", r"$\ast$", r"$\dagger$", r"$\ast$", r"$\ast$", r"$\leftrightarrow^*$", r"$\mathbf{F}_{r=3}$", r"$\mathbf{T}$"),
         (r"$\FPP$", r"$\mathbf{F}$", r"$\ast$", r"$\Rightarrow$", r"$\leftrightarrow$", r"$\leftrightarrow$", r"$\leftrightarrow$", r"$\leftrightarrow$"),
         (r"$H$-space", r"$\vee$", r"$\leftrightarrow$", r"$\ast$", r"$\leftrightarrow$", r"$\leftrightarrow$", r"$\leftrightarrow$", r"$\leftrightarrow$"),
         (r"$\chi = 0$", r"$\chi_1+\chi_2$", r"$\chi_1\chi_2$", r"$2-\chi$", r"$\chi_1+\chi_2-1$", r"$\leftrightarrow$", r"$\leftrightarrow$", r"$\leftrightarrow$"),
@@ -160,7 +160,7 @@ def build_operator_table() -> str:
     lines = [
         r"\begin{table}[htbp]",
         r"\centering",
-        r"\caption{Master transfer behaviour of the principal finite-poset operators (for nonempty inputs). Symbols: $\mathbf{T}$/$\mathbf{F}$ forced true/false, $\leftrightarrow$ preserved and reflected, $\Rightarrow$ preserved, $\vee$ holds iff some factor has it, $\ast$ conditional on auxiliary structure.}\label{tab:operator-transfers}",
+        r"\caption{Master transfer behaviour of the principal finite-poset operators (for nonempty inputs). Symbols: $\mathbf{T}$/$\mathbf{F}$ forced true/false, $\leftrightarrow$ preserved and reflected, $\Rightarrow$ preserved, $\vee$ holds iff some factor has it, $\ast$ conditional on auxiliary structure. For $\dagger$ use the factor multiplicities in \cref{cor:product-aut}, componentwise for disconnected products.}\label{tab:operator-transfers}",
         r"\small",
         r"\begin{tabular}{lccccccc}",
         r"\toprule",
@@ -316,7 +316,7 @@ def build_summary_tables() -> str:
         r"\caption{Deduction ladder for the 32-property finite $T_0$ upper bound.}\label{tab:bound-ladder-32}",
         r"\begin{tabular}{lr}",
         r"\toprule",
-        r"Obstruction Layer Added & Remaining Consistent Profiles \\",
+        r"Obstruction Layer Added & Profiles left \\",
         r"\midrule",
         r"Point-set, order, symmetry, and elementary algebraic obstructions & 19,051 \\",
         r"+ Standard homology and homotopy implications & 4,620 \\",
@@ -400,6 +400,41 @@ def build_references_bib(generated_tex: dict[str, str]) -> str:
     return "\n\n".join(blocks) + "\n"
 
 
+def build_operator_counts() -> str:
+    """Count the last construction used for each witness in the selected plan."""
+    p, costs = _load_plan()
+    groups = [
+        (p.direct, "Direct seeds", r"Base spaces (Part~\ref{part:atlas})"),
+        (p.pairs, "Distinct disjoint pairs", r"$P\sqcup Q$ with non-isomorphic components"),
+        (p.fans, "Largest-ideal fans", r"$\operatorname{Fan}_r(P)$ controls symmetry"),
+        (p.copies, "Self-unions", r"$P\sqcup P$ gives a free involution and doubles $\chi$"),
+        (p.caps, "Semiregular caps", r"Sparse semiregular completion"),
+        (p.twins, "Twin decorations", r"Beat-point twins control symmetry and $\HFPP$"),
+        (p.spheres, "Sphere products", r"$(\Sigma C_4)\times P$ preserves $\pi_1$ and destroys asphericity"),
+        (p.circles, "Circle products", r"$C_4\times P$ forces $\chi=0$ and adds a $\Z$ factor to $\pi_1$"),
+        (p.rigid, "Rigidifications", "Leaves break automorphisms"),
+        (p.fences, "Zigzag fences", "Rigid semiregular decorations"),
+    ]
+    total = len(costs)
+    assert sum(len(group) for group, _, _ in groups) == total
+    lines = [
+        r"\begin{center}\small",
+        r"\begin{tabular}{@{}l>{\raggedright\arraybackslash}p{0.54\linewidth}r@{}}",
+        r"\toprule",
+        r"Operator family & Action on finite posets & Profiles \\",
+        r"\midrule",
+    ]
+    for group, name, action in groups:
+        lines.append(rf"{name} & {action} & {len(group):,} \\")
+    lines.extend([
+        r"\midrule",
+        rf"\textbf{{Total}} & {len(p.direct)} seeds and {total-len(p.direct):,} derived profiles & \textbf{{{total:,}}} \\",
+        r"\bottomrule",
+        r"\end{tabular}\end{center}",
+    ])
+    return "\n".join(lines) + "\n"
+
+
 def build_regime_table() -> str:
     """Data-backed regime decomposition table of all 2,260 realised profiles."""
     p, costs = _load_plan()
@@ -409,9 +444,9 @@ def build_regime_table() -> str:
         r"\centering",
         r"\caption{Macro-regime decomposition of the 2,260 realised finite $T_0$ profiles, showing direct seed counts, operator-derived counts, and maximum witness cardinality per regime.}\label{tab:regimes}",
         r"\small",
-        r"\begin{tabular}{llrrrr}",
+        r"\begin{tabular}{@{}l>{\raggedright\arraybackslash}p{0.48\linewidth}rrrr@{}}",
         r"\toprule",
-        r"Regime & Description & Profiles & Seeds & Operator-derived & Max $|X|$ \\",
+        r"Regime & Description & Profiles & Seeds & Derived & Max $|X|$ \\",
         r"\midrule",
     ]
     tot_p = tot_s = tot_o = max_all = 0
@@ -598,12 +633,14 @@ def build_appendix_combinations() -> str:
         if w in p.twins:
             x = p.twins[w]
             return f"Twin decoration $\\mathrm{{Twin}}$(\\#{word_to_idx[x]})"
-        if w in p.spheres:
-            x = p.spheres[w]
-            return f"$S^2 \\times$ \\#{word_to_idx[x]}"
-        if w in p.circles:
-            x = p.circles[w]
-            return f"$C_4 \\times$ \\#{word_to_idx[x]}"
+        if w in p.spheres or w in p.circles:
+            factor, x = (r"\Sigma C_4", p.spheres[w]) if w in p.spheres else ("C_4", p.circles[w])
+            suffix = ""
+            if w & 64:
+                suffix = " (one marked fibre)"
+            elif w & x & 1024 and (x & 64 or not x & 128):
+                suffix = " (sparse)"
+            return rf"${factor} \times$ \#{word_to_idx[x]}{suffix}"
         if w in p.rigid:
             x = p.rigid[w]
             return f"Rigidification $\\mathrm{{Rig}}$(\\#{word_to_idx[x]})"
@@ -618,8 +655,8 @@ def build_appendix_combinations() -> str:
         r"Size/Separation~(9: $\emptyset,|X|=1,\mathrm{Ind},\mathrm{Disc},\mathrm{ADisc},T_4^*,T_5^*,\mathrm{SR},\mathrm{ED}$),",
         r"Connectedness/Dimension~(7: $\mathrm{C},\mathrm{HC},\mathrm{Hyp},\mathrm{Ult},\mathrm{Bic},\mathrm{DP},\dim\le 1$),",
         r"Symmetry/Fixed Points~(5: $\mathrm{UH},\mathrm{Rig},\mathrm{AbAut},\HFPP,\FPP$),",
-        r"Homotopy/$\pi_1$~(6: $H\text{-sp.},\mathrm{SC},\mathrm{Asph},\mathrm{Ab}\pi_1,\mathrm{Fin}\pi_1,\mathrm{TF}\pi_1$), and",
-        r"Homology/$\chi$~(5: $\mathrm{Acyc},\Q\text{-Acyc},\mathrm{TF}H,H_1=0,\chi=0$).",
+        r"Homotopy (6: $H\text{-sp.},\mathrm{SC},\mathrm{Asph},\mathrm{Ab}\pi_1,\mathrm{Fin}\pi_1,\mathrm{TF}\pi_1$), and",
+        r"Homology (5: $\mathrm{Acyc},\Q\text{-Acyc},\mathrm{TF}H,H_1=0,\chi=0$).",
         "",
     ]
     for rid, title in REGIME_SPECS:
@@ -661,6 +698,7 @@ def build_all() -> dict[str, str]:
     out["properties_table.tex"] = build_properties_table()
     out["operator_table.tex"] = build_operator_table()
     out["summary_tables.tex"] = build_summary_tables()
+    out["operator_counts.tex"] = build_operator_counts()
     out["regime_table.tex"] = build_regime_table()
     out["base_spaces_table.tex"] = build_base_spaces_table()
     out["appendix_theorems.tex"] = build_appendix_theorems()
