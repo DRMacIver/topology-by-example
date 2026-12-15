@@ -1,0 +1,15 @@
+problem_id: TBE-OP-10307
+resolution: proved
+date: '2026-12-14'
+contributor: Evgenii Pavlov
+github: ep599
+agent: Codex
+model: GPT-6
+lean_declaration: TopologyByExample.OpenProblems.Solutions.SubmetricBouquets.op10307
+points: 10
+notes: >-
+  Delete √2 + ℚ from the countable complement extension of the real line to
+  get D. Index copies of the unit interval by D × ℚ and identify their zero
+  endpoints. Off the common point a product neighbourhood has D as a factor.
+  Regular open sets in D come from ordinary open sets, so semiregularity
+  fails.

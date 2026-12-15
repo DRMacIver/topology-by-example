@@ -13,3 +13,4 @@ notes: >
   Adjoins an open specializing point `none` to `S^2` at a basepoint `x_0`. The resulting space is
   homotopy equivalent to `S^2` (hence simply connected and not aspherical) but not arc-connected
   since `{none}` is open and `{0}` is not open in `[0, 1]`.
+points: 10

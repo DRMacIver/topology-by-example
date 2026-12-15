@@ -987,6 +987,11 @@ theorem seqCompact_infinite_hasNontrivialConvergentSequence [SeqCompactSpace X]
   obtain ⟨x, -, φ, hφ, hx⟩ := SeqCompactSpace.isSeqCompact_univ (x := g) (fun _ ↦ mem_univ _)
   exact ⟨g ∘ φ, x, g.injective.comp hφ.injective, hx⟩⟩
 
+/-- A sequentially compact space with no nontrivial convergent sequence is finite. -/
+theorem finite_of_seqCompact_not_hasNontrivialConvergentSequence [SeqCompactSpace X]
+    (h : ¬ HasNontrivialConvergentSequence X) : Finite X :=
+  not_not.1 fun hinf ↦ h (seqCompact_infinite_hasNontrivialConvergentSequence hinf)
+
 /-- No finite space has a nontrivial convergent sequence. -/
 theorem finite_not_hasNontrivialConvergentSequence [Finite X] :
     ¬ HasNontrivialConvergentSequence X := by

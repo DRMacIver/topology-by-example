@@ -5,7 +5,7 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Spaces.HomogeneousCellularity.Properties
+public import TopologyByExample.Spaces.HomogeneousCellularity.CardinalInvariants
 public import TopologyByExample.OpenProblems.SetTheoreticFlagship
 public import TopologyByExample.OpenProblems.TopologicalGroups
 public import TopologyByExample.OpenProblems.CompactaAndHomogeneity
@@ -16,7 +16,8 @@ public import TopologyByExample.OpenProblems.PearlTopologyProceedings1
 
 For every infinite cardinal `κ`, the space `RowSpace κ` constructed in
 `TopologyByExample.Spaces.HomogeneousCellularity` is a compact Hausdorff, zero-dimensional,
-homogeneous, strongly 2-homogeneous space of cellularity `κ` and weight `2^κ`.
+homogeneous, strongly 2-homogeneous space of cellularity `κ` and weight `2^κ`
+(`TopologyByExample.HomogeneousCellularity.exists_homogeneous_compact_cellularity`).
 
 This resolves four ZFC open problems in `TopologyByExample.OpenProblems`:
 
@@ -42,58 +43,6 @@ open Set TopologyByExample.HomogeneousCellularity TopologyByExample.OpenProblems
 open scoped Cardinal
 
 namespace TopologyByExample.OpenProblems.Solutions.HomogeneousCellularity
-
-/-- The topological weight of `RowSpace κ` is `2^κ`. -/
-theorem topWeight_rowSpace {κ : Cardinal.{0}} (hκ : ℵ₀ ≤ κ) :
-    topWeight (RowSpace κ) = (2 : Cardinal.{0}) ^ κ := by
-  apply le_antisymm
-  · obtain ⟨ℬ, hℬ_basis, _, hℬ_card⟩ := exists_clopen_basis_rowSpace hκ
-    have hmem : #ℬ ∈ {c : Cardinal.{0} |
-        ∃ ℬ' : Set (Set (RowSpace κ)), TopologicalSpace.IsTopologicalBasis ℬ' ∧ #ℬ' = c} :=
-      ⟨ℬ, hℬ_basis, rfl⟩
-    exact (csInf_le (OrderBot.bddBelow _) hmem).trans hℬ_card
-  · apply le_csInf
-    · refine ⟨#({U : Set (RowSpace κ) | IsOpen U}), {U : Set (RowSpace κ) | IsOpen U}, ?_, rfl⟩
-      refine TopologicalSpace.isTopologicalBasis_of_isOpen_of_nhds (fun _ h => h) ?_
-      intro x u hx hu
-      exact ⟨u, hu, hx, Subset.rfl⟩
-    · rintro c ⟨ℬ, hℬ_basis, rfl⟩
-      exact weight_basis_ge_lambda hκ hℬ_basis
-
-/-- The cellularity of `RowSpace κ` is `κ`. -/
-theorem topCellularity_rowSpace {κ : Cardinal.{0}} (hκ : ℵ₀ ≤ κ) :
-    topCellularity (RowSpace κ) = κ := by
-  apply le_antisymm
-  · apply csSup_le
-    · exact ⟨0, ∅, by simp, by simp, by simp⟩
-    · rintro c ⟨𝒰, hne, hdisj, rfl⟩
-      exact cellularity_le_kappa hκ hne hdisj
-  · obtain ⟨𝒰, hne, hdisj, hcard⟩ := exists_pairwiseDisjoint_open_kappa hκ
-    have hmem : #𝒰 ∈ {c : Cardinal.{0} |
-        ∃ 𝒰' : Set (Set (RowSpace κ)), (∀ U ∈ 𝒰', IsOpen U ∧ U.Nonempty) ∧
-          𝒰'.PairwiseDisjoint id ∧ #𝒰' = c} :=
-      ⟨𝒰, hne, hdisj, rfl⟩
-    have hbdd : BddAbove {c : Cardinal.{0} |
-        ∃ 𝒰' : Set (Set (RowSpace κ)), (∀ U ∈ 𝒰', IsOpen U ∧ U.Nonempty) ∧
-          𝒰'.PairwiseDisjoint id ∧ #𝒰' = c} := by
-      refine ⟨#(Set (RowSpace κ)), ?_⟩
-      rintro c ⟨𝒰', _, _, rfl⟩
-      exact Cardinal.mk_subtype_le _
-    exact hcard.ge.trans (le_csSup hbdd hmem)
-
-/-- Main theorem: for every infinite cardinal `κ`, there exists a zero-dimensional homogeneous
-(in fact, strongly 2-homogeneous) compact Hausdorff space of cellularity `κ` and weight `2^κ`. -/
-theorem exists_homogeneous_compact_cellularity (κ : Cardinal.{0}) (hκ : ℵ₀ ≤ κ) :
-    ∃ (X : Type) (_ : TopologicalSpace X),
-      CompactSpace X ∧ T2Space X ∧
-      IsHomogeneousSpace X ∧
-      PearlTopologyProceedings1.IsTwoHomogeneous X ∧
-      topCellularity X = κ ∧
-      topWeight X = (2 : Cardinal.{0}) ^ κ := by
-  refine ⟨RowSpace κ, inferInstance, inferInstance, inferInstance, ?_, ?_,
-    topCellularity_rowSpace hκ, topWeight_rowSpace hκ⟩
-  · exact (homogeneousSpace_rowSpace hκ).out
-  · exact (stronglyTwoHomogeneousSpace_rowSpace hκ).out
 
 /-- **Resolution of `TBE-OP-0021` (disproved in ZFC):**
 van Douwen's conjecture that every compact Hausdorff homogeneous space has cellularity at most

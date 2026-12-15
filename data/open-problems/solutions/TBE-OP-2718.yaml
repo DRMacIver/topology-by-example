@@ -10,3 +10,4 @@ notes: >-
   Every real-valued continuous function takes the net of initial segment indicators to a Cauchy net.
   Their evaluations have a limit outside the image, since the indicators form a closed discrete
   family. Claude Opus 5.5 reviewed the Lean proof.
+points: 60

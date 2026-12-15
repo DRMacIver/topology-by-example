@@ -11,3 +11,4 @@ notes: >-
   3.1, p. 719, verify the defining metric and vector operations. Averages of small coordinate
   vectors witness failure of local convexity, so the compact-domain obstruction applies. Claude Opus
   5.5 reviewed the Lean proof.
+points: 60

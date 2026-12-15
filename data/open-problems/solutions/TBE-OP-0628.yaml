@@ -10,3 +10,4 @@ notes: >-
   Every countable family of countable ordinals is bounded, so the endpoint witnesses failure of
   countable tightness. Finite cut tests give metacompactness of the function space. Claude Opus 5.5
   reviewed the Lean proof.
+points: 180

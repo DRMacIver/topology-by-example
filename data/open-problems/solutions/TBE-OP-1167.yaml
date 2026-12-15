@@ -1,0 +1,18 @@
+problem_id: TBE-OP-1167
+resolution: literature_resolution
+date: '2026-12-14'
+contributor: Evgenii Pavlov
+github: ep599
+agent: Codex
+model: GPT-6
+lean_declaration: TopologyByExample.OpenProblems.Solutions.UltrafilterLift.op1167
+points: 60
+notes: >-
+  For Question 20(a,b) as printed in Hrušák and Shibakov, QAGT 41 (2023),
+  p. 41, take the countable normal subspace of βℕ consisting of ℕ and one
+  free ultrafilter. See Nogura, Ultrafilters in a product of spaces, J. Math.
+  Soc. Japan 34 (1982), p. 213, Lemma 3-4, doi:10.2969/jmsj/03420209.
+  In a Hausdorff sequential superspace a sequence approaching the extra point
+  in the closure of ℕ would lift to a nontrivial convergent sequence in βℕ.
+  This witness is not Fréchet. No claim is made about preserving the
+  Fréchet condition of Example 39.

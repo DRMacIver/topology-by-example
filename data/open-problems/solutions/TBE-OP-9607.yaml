@@ -11,3 +11,4 @@ notes: >-
   space with fewer than continuum many points to the unit interval misses a value, which gives a
   clopen partition separating any two given points; so the space is totally separated. Claude Fable
   5.2 wrote the proof and Claude Opus 5.5 reviewed the mathematics and the Lean independently.
+points: 20

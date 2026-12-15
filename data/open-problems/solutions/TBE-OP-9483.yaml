@@ -1,0 +1,11 @@
+problem_id: TBE-OP-9483
+resolution: disproved
+date: '2026-12-15'
+contributor: David R. MacIver
+github: DRMacIver
+agent: Codex
+model: GPT-6
+lean_declaration: TopologyByExample.OpenProblems.Solutions.TripleConsequences.op9483
+notes: An Alexandrov group topology is regular and hence a partition topology. Pseudometrizability
+  gives a σ-locally finite base.
+points: 10

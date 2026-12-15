@@ -126,6 +126,48 @@ the comparison agrees, add its id to the member's `cross_ids.pi-base` list; it t
 longer listed), otherwise it needs a new member. Source values are predictions to verify;
 the tool never writes `content/`. Tests: `tests/test_remaining.py`.
 
+## Random-row sampling
+
+`python -m topology_by_example.sampling` (needs the optional dependency `pycmsgen`: `uv sync --extra sampling`) is the frontier's sampling
+counterpart, for the whole property set at once. It draws random rows (complete true/false assignments)
+with CMSGen from the theory (the frontier's Lean-status ZFC implication clauses, plus the ledger's ZFC
+theorems) and the **excluded** clauses (open problems' combinations, the ledger's open and independent
+entries, and every ledger entry with `zfc: false`), and lists each row's minimal unwitnessed
+sub-combinations up to `--max-size` (default 3). Witnesses are the content's ZFC spaces (conditional
+recipes excluded), the ledger's ZFC spaces (`ledger:<id>`) and a construction closure:
+`--closure partners` (default) applies every unary operator to every space and every binary operator to a
+space and a partner (`--partners`, default the one-point, two-point indiscrete, Sierpiński, countable
+discrete spaces and the rationals), `--depth` levels (default 1); `--closure full` is `frontier.closure`
+(every pair; on the real content one level takes minutes and hits its node cap), `--closure none` recorded
+spaces only. The witnesses are cached in `work/sampling/cache/` keyed by a fingerprint of the content's
+mathematical records, the evaluator's sources and the options. Properties never seen both ways are dropped
+(listed in the report).
+
+- `sample -n N --seed S [-o DIR] [--max-size 3] [--gap-ratio 0.05] [--ledger FILE]` writes `report.json`
+  and `report.md`: per-row counts; every distinct minimal combination ranked by how strongly the data
+  says "impossible" (gap ratio `gap_spaces / (gap_spaces + min_support)`, then support; `gap_spaces`
+  counts recorded spaces with every other literal and this one unknown); the **theorem candidates** (gap
+  ratio at most `--gap-ratio`) and **data gaps** (the rest, aggregated by cell: per property and
+  recorded space, how many combinations deciding that cell would witness); the **transfer gaps** (per
+  operator and property, the combinations a constructed space of that root operator misses only through
+  that unknown property: missing transfer theorems); and **clusters** of theorem candidates (triples
+  sharing two literals, pairs one, greedily by the most common shared part).
+- `query LIT...` (`p`, `not-p`, `~p`): consistency with the theory and with the excluded clauses, the
+  recorded and constructed spaces with every literal, and per literal those with all the others and this
+  one opposite or unknown.
+- `briefs DIR [-o OUTDIR] [--top K] [--results-dir R]`: one solver brief per top cluster (a citation
+  alone is not accepted, anything beyond ZFC is marked, no result is called new) and the referee
+  instructions `CHECK.md`.
+- `ingest RESULT.md [--skip i ...]`: the claims of `RESULT.md` that `RESULT.check.md` confirms or
+  repairs go into the ledger (default `notes/sat-sampling/ledger.jsonl`), each with `zfc` from the
+  referee; `prune [--with-content]` drops open entries a ZFC ledger space or theorem (or the content)
+  settles since.
+- `progress REPORT_DIR...`: every combination of a saved report classified against the current theory,
+  ledger and witnesses (witnessed, impossible, excluded, unresolved), by stratum and size: the
+  like-for-like progress measure, since new clauses change which rows are sampled.
+
+Outputs go under `work/sampling/` (gitignored). Tests: `tests/test_sampling.py` (synthetic content).
+
 ## Study inventories and small frontiers
 
 Use `tools/study_update.py` for the resumable study workflow: current canonical
@@ -433,20 +475,17 @@ rule out parallelism, or to run a single test or a small file without starting a
 core). To run with xdist not loaded at all, `-p no:xdist` also needs `-o addopts="-ra"` (or
 other options without `-n`/`--dist`). `tests/conftest.py`
 supplies the scheduler: each group of tests runs in one worker, a test's group is its file (so
-a module-scoped fixture is built once), except that the published-build and drafts-build tests
-of `test_site_data.py` form two groups (so the two builds run in parallel) and a few single
-slow tests get groups of their own; the heavy groups start first. (`xdist_group` marks have no
+a module-scoped fixture is built once), except that a few single slow tests get groups of
+their own; the heavy groups start first. (`xdist_group` marks have no
 effect: xdist 3.8 cannot tag pytest 9.2's node ids.)
 
-The full suite includes real-data frontier enumeration, one strict published site build and
-one complete drafts build; keep both modes. Each build checks every page and link (the builder
-fails on any problem; `BuildResult.checked_pages` is the number of pages its check resolved);
-the published build, with `scan_resources=True`, makes the external-resource scan from the same
-parse. (A partial drafts fixture, without the Lean pages, was tried on 2026-12-05 and reverted:
-the drafts Lean pages differ from the published ones, and with the parallel build the complete
-drafts build cost no suite wall time: 90.4 s vs 89.3 s with `-n auto`, 96.2 s vs 97.4 s with
-`-n 4`.) Site builds started from the tests use `$TBX_SITE_JOBS` processes; under xdist
-`tests/conftest.py` sets it, unless set, to a third of the CPUs (at least 2). The suite
+The full suite includes one strict build of the published site (`tests/test_site_data.py`). The
+build checks every page and link (the builder fails on any problem; `BuildResult.checked_pages`
+is the number of pages its check resolved) and, with `scan_resources=True`, makes the
+external-resource scan from the same parse. The draft mode is tested on the synthetic fixture
+only. Site builds started from the tests use `$TBX_SITE_JOBS` processes; under xdist
+`tests/conftest.py` sets it, unless set, to 1, because each render process holds its own copy
+of the site (about 3 GB). The suite
 also covers canonical validation, the grid, all study checks, pinned source
 differences, and exact bytes for ContentCheck, SliceCheck and MathlibCheck. A passing full
 run supplies those local gates without rerunning the equivalent standalone commands on

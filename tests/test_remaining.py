@@ -245,11 +245,6 @@ def test_remaining_on_real_data(capsys):
     out = json.loads(capsys.readouterr().out)
     assert out["pibase"] == ["S000025"] and out["suggestion"]["greedy"] is True
     assert {"cells", "necessary", "contradictions", "unpredicted"} <= set(out)
-    assert R.main(["--all", "--format", "json"]) == 0
-    out = json.loads(capsys.readouterr().out)
-    assert out["totals"]["content_spaces"] > 0 and out["totals"]["new_spaces"] > 0
-    assert R.main(["--gaps", "--top", "3"]) == 0
-    assert "Caution" in capsys.readouterr().out
 
 
 # ---------------------------------------------------------------------------

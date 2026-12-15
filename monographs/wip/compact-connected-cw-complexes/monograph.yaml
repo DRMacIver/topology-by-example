@@ -3,7 +3,7 @@ series: Topology by Example
 status: wip
 title: Compact Connected CW-Complexes
 subtitle: A Work-in-Progress Partial Classification of Nineteen Algebraic, Dimensional, and Symmetry Properties of Finite Connected CW-Complexes
-version: "0.2.0"
+version: "0.2.1"
 date: "2026-12-14"
 slice: compact-connected-cw-complexes
 summary: >-

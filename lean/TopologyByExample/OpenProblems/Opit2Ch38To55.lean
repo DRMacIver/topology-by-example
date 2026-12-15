@@ -11,6 +11,7 @@ public import Mathlib.Analysis.InnerProductSpace.PiL2
 public import Mathlib.Analysis.Normed.Lp.lpSpace
 public import Mathlib.Analysis.SpecialFunctions.Complex.Circle
 public import TopologyByExample.Theorems.Metacompactness
+public import TopologyByExample.Theorems.CompactAbelian.Determined
 
 /-!
 # Open Problems in Topology II (Chapters 38--44, 52--53, and 55)
@@ -195,17 +196,12 @@ abbrev IsOmegaBoundedSpace (X : Type u) [TopologicalSpace X] : Prop :=
 
 /-- The Pontryagin character dual of an abelian topological group with compact-open topology. -/
 abbrev CharDual (G : Type u) [CommGroup G] [TopologicalSpace G] : Type u :=
-  {χ : C(G, Circle) // ∀ x y : G, χ (x * y) = χ x * χ y}
+  TopologyByExample.CharDual G
 
 /-- A Hausdorff abelian topological group `G` is *determined* if restriction `G^ → D^` is a
 homeomorphism for every dense subgroup `D ≤ G`. -/
 abbrev IsDeterminedAbelianGroup (G : Type) [CommGroup G] [TopologicalSpace G] : Prop :=
-  IsTopologicalGroup G ∧ T2Space G ∧
-  ∀ D : Subgroup G, Dense (D : Set G) →
-    let res : CharDual G → CharDual D := fun χ =>
-      ⟨⟨fun d => χ.val d.val, χ.val.continuous.comp continuous_subtypeVal⟩,
-        fun x y => χ.property x.val y.val⟩
-    Bijective res ∧ Continuous res ∧ IsOpenMap res
+  TopologyByExample.IsDeterminedAbelianGroup G
 
 /-- A subset `N ⊆ ℝ` has *Lebesgue measure zero* (outer measure zero). -/
 abbrev IsLebesgueNullReal (N : Set ℝ) : Prop :=

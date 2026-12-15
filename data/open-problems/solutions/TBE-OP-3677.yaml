@@ -12,3 +12,4 @@ notes: >-
   answering Reed's Problem 5.2 (OPIT I, 1990) affirmatively in ZFC. Builds an ω-tree of maximal
   pairwise essentially disjoint admissible discrete open families via Zorn's lemma and adjoins its
   branches to obtain an open dense embedding into a feebly compact (hence pseudocompact) Moore space.
+points: 60
