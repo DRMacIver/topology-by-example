@@ -56,7 +56,7 @@ theorem isSigmaCompact_level (K : Type) (a : WithTop I) : IsSigmaCompact (level 
 /-- A countable family of basic cylinders refining a cover mentions only countably
 many coordinates. Consequently it covers all points agreeing on those coordinates
 with some point of the given Lindelöf set. -/
-private theorem cover_on_coordinates {ι : Type} {s : Set (J → Bool)} (hs : IsLindelof s)
+theorem cover_on_coordinates {ι : Type} {s : Set (J → Bool)} (hs : IsLindelof s)
     (U : ι → Set (J → Bool)) (hU : ∀ i, IsOpen (U i)) (hcov : s ⊆ ⋃ i, U i) :
     ∃ t : Set ι, t.Countable ∧ ∃ S : Set J, S.Countable ∧
       ∀ x ∈ s, ∀ y, EqOn y x S → y ∈ ⋃ i ∈ t, U i := by
