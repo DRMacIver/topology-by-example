@@ -15,6 +15,7 @@ public import TopologyByExample.Cardinals.StandardCountAppert
 public import TopologyByExample.Cardinals.StandardCountDensityZero
 public import TopologyByExample.Cardinals.StandardQualitative
 public import TopologyByExample.Operators.ClosedExtension
+public import TopologyByExample.Operators.CocountableRefinement
 public import TopologyByExample.Operators.CountablePower
 public import TopologyByExample.Operators.HedgehogCone
 public import TopologyByExample.Operators.OnePoint

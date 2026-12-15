@@ -20,6 +20,7 @@ public import TopologyByExample.Cardinals.StandardNovakDouble
 public import TopologyByExample.Cardinals.StandardSimpleProducts
 public import TopologyByExample.Cardinals.StandardTailExamples
 public import TopologyByExample.Operators.ClosedExtension
+public import TopologyByExample.Operators.CocountableRefinement
 public import TopologyByExample.Operators.CoreOnePointTransfers
 public import TopologyByExample.Operators.CountablePower
 public import TopologyByExample.Operators.HedgehogCone
@@ -50,6 +51,7 @@ public import TopologyByExample.Spaces.CWWildCylinder
 public import TopologyByExample.Spaces.CWWildOrbits
 public import TopologyByExample.Spaces.CWWildPaired
 public import TopologyByExample.Spaces.CWWildProfiles
+public import TopologyByExample.Spaces.CircleHalfPlaneClusterSequence
 public import TopologyByExample.Spaces.ClosureComplementChart
 public import TopologyByExample.Spaces.ClosureComplementOriginal
 public import TopologyByExample.Spaces.ClosureComplementSubsets
@@ -85,6 +87,7 @@ public import TopologyByExample.Spaces.HewittCondensedCorkscrew
 public import TopologyByExample.Spaces.HewittCondensedRudinArc
 public import TopologyByExample.Spaces.HewittNeighbourhoods
 public import TopologyByExample.Spaces.HewittOpenSets
+public import TopologyByExample.Spaces.HilbertSpaceCountableComplement
 public import TopologyByExample.Spaces.IndecomposableExamples
 public import TopologyByExample.Spaces.KnasterKuratowskiFan
 public import TopologyByExample.Spaces.KnasterOmegaOneDispersionSpaces
@@ -191,6 +194,7 @@ public import TopologyByExample.Theorems.Dowker
 public import TopologyByExample.Theorems.DowkerAlephTwo.Ordinals
 public import TopologyByExample.Theorems.DowkerAlephTwo.Topology
 public import TopologyByExample.Theorems.Effros
+public import TopologyByExample.Theorems.EmbeddedArcs
 public import TopologyByExample.Theorems.EuclideanCharts
 public import TopologyByExample.Theorems.EuclideanEmbedding
 public import TopologyByExample.Theorems.ExcludedPointTopologies
@@ -673,6 +677,38 @@ example : Nonempty TopologyByExample.BridgeProfiles.OrdinalSeed :=
     inferInstance
 -- Condition nontrivial of bridge-tree-ordinal
 example : Nontrivial TopologyByExample.BridgeProfiles.OrdinalSeed :=
+    inferInstance
+-- circle-half-plane-cluster-sequence
+noncomputable example : TopologicalSpace TopologyByExample.CircleHalfPlaneCluster.Space := inferInstance
+-- circle-half-plane-cluster-sequence: embedded-arc-connected = true
+example : TopologyByExample.EmbeddedArcs.Connected TopologyByExample.CircleHalfPlaneCluster.Space :=
+    TopologyByExample.CircleHalfPlaneCluster.Space.embeddedArcConnected
+-- circle-half-plane-cluster-sequence: first-countable = false
+example : ¬(FirstCountableTopology TopologyByExample.CircleHalfPlaneCluster.Space) :=
+    TopologyByExample.CircleHalfPlaneCluster.Space.not_firstCountableTopology
+-- circle-half-plane-cluster-sequence: homogeneous = false
+example : ¬(TopologyByExample.HomogeneousSpace TopologyByExample.CircleHalfPlaneCluster.Space) :=
+    TopologyByExample.CircleHalfPlaneCluster.Space.not_homogeneousSpace
+-- circle-half-plane-cluster-sequence: k2-hausdorff = false
+example : ¬(TopologyByExample.CompactTests.KTwoHausdorff TopologyByExample.CircleHalfPlaneCluster.Space) :=
+    TopologyByExample.CircleHalfPlaneCluster.Space.not_kTwoHausdorff
+-- circle-half-plane-cluster-sequence: locally-hausdorff = false
+example : ¬(TopologyByExample.LocallyHausdorffSpace TopologyByExample.CircleHalfPlaneCluster.Space) :=
+    TopologyByExample.CircleHalfPlaneCluster.Space.not_locallyHausdorffSpace
+-- circle-half-plane-cluster-sequence: semiregular = true
+example : TopologyByExample.SemiregularSpace TopologyByExample.CircleHalfPlaneCluster.Space :=
+    TopologyByExample.CircleHalfPlaneCluster.Space.semiregularSpace
+-- circle-half-plane-cluster-sequence: sober = false
+example : ¬(TopologyByExample.SoberSpace TopologyByExample.CircleHalfPlaneCluster.Space) :=
+    TopologyByExample.CircleHalfPlaneCluster.Space.not_soberSpace
+-- circle-half-plane-cluster-sequence: trivial-first-homology = false
+example : ¬(TopologyByExample.TrivialFirstHomologySpace TopologyByExample.CircleHalfPlaneCluster.Space) :=
+    TopologyByExample.CircleHalfPlaneCluster.Space.not_trivialFirstHomologySpace
+-- circle-half-plane-cluster-sequence: weak-hausdorff = false
+example : ¬(TopologyByExample.WeakHausdorffSpace TopologyByExample.CircleHalfPlaneCluster.Space) :=
+    TopologyByExample.CircleHalfPlaneCluster.Space.not_weakHausdorffSpace
+-- Condition nonempty of circle-half-plane-cluster-sequence
+example : Nonempty TopologyByExample.CircleHalfPlaneCluster.Space :=
     inferInstance
 -- complete-metric-biconnected-space
 noncomputable example (required_pos_ch : Cardinal.continuum.{0} = Cardinal.aleph 1) : TopologicalSpace (TopologyByExample.CompleteMetricBiconnected.Space required_pos_ch) := inferInstance
@@ -1358,6 +1394,38 @@ example : Nonempty TopologyByExample.HewittCondensedRudinArc :=
     inferInstance
 -- Condition nontrivial of hewitt-condensed-rudin-arc
 example : Nontrivial TopologyByExample.HewittCondensedRudinArc :=
+    inferInstance
+-- hilbert-space-countable-complement-topology
+noncomputable example : TopologicalSpace TopologyByExample.HilbertCountableComplement := inferInstance
+-- hilbert-space-countable-complement-topology: arc-connected = true
+example : TopologyByExample.ArcConnectedSpace TopologyByExample.HilbertCountableComplement :=
+    inferInstance
+-- hilbert-space-countable-complement-topology: embedded-arc-connected = false
+example : ¬(TopologyByExample.EmbeddedArcs.Connected TopologyByExample.HilbertCountableComplement) :=
+    TopologyByExample.HilbertCountableComplement.not_embeddedArcConnected
+-- hilbert-space-countable-complement-topology: hyperconnected = true
+example : PreirreducibleSpace TopologyByExample.HilbertCountableComplement :=
+    inferInstance
+-- hilbert-space-countable-complement-topology: locally-arc-connected = true
+example : TopologyByExample.LocallyArcConnectedSpace TopologyByExample.HilbertCountableComplement :=
+    inferInstance
+-- hilbert-space-countable-complement-topology: nondegenerate = true
+example : Nontrivial TopologyByExample.HilbertCountableComplement :=
+    inferInstance
+-- hilbert-space-countable-complement-topology: sigma-compact = false
+example : ¬(SigmaCompactSpace TopologyByExample.HilbertCountableComplement) :=
+    TopologyByExample.HilbertCountableComplement.not_sigmaCompactSpace
+-- hilbert-space-countable-complement-topology: strategically-rothberger = true
+example : TopologyByExample.CoverGames.Wins .point .one .history TopologyByExample.HilbertCountableComplement :=
+    TopologyByExample.HilbertCountableComplement.wins_history
+-- hilbert-space-countable-complement-topology: t1 = true
+example : T1Space TopologyByExample.HilbertCountableComplement :=
+    inferInstance
+-- hilbert-space-countable-complement-topology: weakly-locally-compact = false
+example : ¬(WeaklyLocallyCompactSpace TopologyByExample.HilbertCountableComplement) :=
+    TopologyByExample.HilbertCountableComplement.not_weaklyLocallyCompactSpace
+-- Condition nonempty of hilbert-space-countable-complement-topology
+example : Nonempty TopologyByExample.HilbertCountableComplement :=
     inferInstance
 -- hofmann-lawson-space
 noncomputable example : TopologicalSpace TopologyByExample.HofmannLawsonSpace := inferInstance

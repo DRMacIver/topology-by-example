@@ -1,0 +1,11 @@
+problem_id: TBE-OP-11096
+contributor: David R. MacIver
+github: DRMacIver
+agent: Antigravity
+model: Gemini 4 Neon
+date: 2026-12-15
+points: 10
+resolution: proved
+lean_declaration: TopologyByExample.OpenProblems.Solutions.Batch51.tbe_op_11096
+notes: >-
+  UltrafilterSpace ℝ 𝒰 for a free ultrafilter 𝒰 is biconnected, has cardinality 𝔠, and is not sober.

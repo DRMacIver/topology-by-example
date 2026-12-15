@@ -35,6 +35,7 @@ public import TopologyByExample.Cardinals.StandardWedge
 public import TopologyByExample.ForbiddenTriples.Cardinals
 public import TopologyByExample.ForbiddenTriples.LocalCharts
 public import TopologyByExample.Operators.ClosedExtension
+public import TopologyByExample.Operators.CocountableRefinement
 public import TopologyByExample.Operators.CofinitePoint
 public import TopologyByExample.Operators.CoreOnePointTransfers
 public import TopologyByExample.Operators.CorePowerTransfers
@@ -105,6 +106,7 @@ public import TopologyByExample.Spaces.HyperbolicRegionProperties
 public import TopologyByExample.Spaces.IncidenceBases
 public import TopologyByExample.Spaces.IndiscretePair
 public import TopologyByExample.Spaces.IntegerShiftRigidSpace
+public import TopologyByExample.Spaces.IntervalWithAbsorbingTails
 public import TopologyByExample.Spaces.KhalimskyOmegaOneOpen
 public import TopologyByExample.Spaces.KnasterNonUrysohnBouquet
 public import TopologyByExample.Spaces.LeftRay
@@ -169,6 +171,7 @@ public import TopologyByExample.Spaces.UniformCorkscrewCone
 public import TopologyByExample.Spaces.UniformUltrafilterDoubledCantor
 public import TopologyByExample.Spaces.UniformUltrafilterOmegaOne
 public import TopologyByExample.Spaces.UnitInterval
+public import TopologyByExample.Spaces.UpperTopologyLexDirectSum
 public import TopologyByExample.Spaces.WeakPPointDeletion
 public import TopologyByExample.Theorems.AlexandrovSpaces
 public import TopologyByExample.Theorems.AlphaProperties
@@ -234,6 +237,7 @@ public import TopologyByExample.Theorems.Dowker
 public import TopologyByExample.Theorems.DowkerAlephTwo.Ordinals
 public import TopologyByExample.Theorems.DowkerAlephTwo.Topology
 public import TopologyByExample.Theorems.Effros
+public import TopologyByExample.Theorems.EmbeddedArcs
 public import TopologyByExample.Theorems.EuclideanCharts
 public import TopologyByExample.Theorems.EventualBounds
 public import TopologyByExample.Theorems.ExcludedPointTopologies
@@ -1198,6 +1202,26 @@ example : Nonempty TopologyByExample.Spaces.IntegerShiftRigidSpace.Point :=
     inferInstance
 -- Condition nontrivial of integer-shift-rigid-space
 example : Nontrivial TopologyByExample.Spaces.IntegerShiftRigidSpace.Point :=
+    inferInstance
+-- interval-with-absorbing-tails-xq
+noncomputable example : TopologicalSpace TopologyByExample.IntervalAbsorbingTails := inferInstance
+-- interval-with-absorbing-tails-xq: arc-connected = true
+example : TopologyByExample.ArcConnectedSpace TopologyByExample.IntervalAbsorbingTails :=
+    inferInstance
+-- interval-with-absorbing-tails-xq: embedded-arc-connected = false
+example : ¬(TopologyByExample.EmbeddedArcs.Connected TopologyByExample.IntervalAbsorbingTails) :=
+    TopologyByExample.IntervalAbsorbingTails.not_embeddedArcConnected
+-- interval-with-absorbing-tails-xq: locally-arc-connected = true
+example : TopologyByExample.LocallyArcConnectedSpace TopologyByExample.IntervalAbsorbingTails :=
+    inferInstance
+-- interval-with-absorbing-tails-xq: locally-embedded-arc-connected = false
+example : ¬(TopologyByExample.EmbeddedArcs.Local TopologyByExample.IntervalAbsorbingTails) :=
+    TopologyByExample.IntervalAbsorbingTails.not_locallyEmbeddedArcConnected
+-- interval-with-absorbing-tails-xq: semi-hausdorff = true
+example : TopologyByExample.SemiHausdorffSpace TopologyByExample.IntervalAbsorbingTails :=
+    inferInstance
+-- Condition nonempty of interval-with-absorbing-tails-xq
+example : Nonempty TopologyByExample.IntervalAbsorbingTails :=
     inferInstance
 -- irred-suslin-fedorchuk-77
 noncomputable example (required_pos_binary_2d_souslin_2d_tree : TopologyByExample.SuslinLine.ExistsBinarySouslinTree) (required_pos_continuum_2d_power_2d_aleph_2d_one : 2 ^ (Cardinal.aleph 1 : Cardinal.{0}) = Cardinal.continuum) (required_pos_splitting_2d_number_2d_aleph_2d_one : TopologyByExample.CardinalCharacteristics.splittingNumber = Cardinal.aleph 1) : TopologicalSpace (TopologyByExample.IrredSuslinFedorchuk77.Space required_pos_binary_2d_souslin_2d_tree required_pos_splitting_2d_number_2d_aleph_2d_one required_pos_continuum_2d_power_2d_aleph_2d_one) := inferInstance
@@ -3241,6 +3265,26 @@ example : Nonempty TopologyByExample.UniformUltrafilterOmegaOne :=
 -- Condition nontrivial of uniform-ultrafilter-omega1
 example : Nontrivial TopologyByExample.UniformUltrafilterOmegaOne :=
     TopologyByExample.UniformUltrafilterOmegaOne.nontrivial
+-- upper-topology-lex-direct-sum-omega-one-z
+noncomputable example : TopologicalSpace TopologyByExample.SatW2UpperLexSum.Space := inferInstance
+-- upper-topology-lex-direct-sum-omega-one-z: compact = false
+example : ¬(CompactSpace TopologyByExample.SatW2UpperLexSum.Space) :=
+    TopologyByExample.SatW2UpperLexSum.not_compactSpace
+-- upper-topology-lex-direct-sum-omega-one-z: open-orbits = true
+example : TopologyByExample.OpenOrbitsSpace TopologyByExample.SatW2UpperLexSum.Space :=
+    inferInstance
+-- upper-topology-lex-direct-sum-omega-one-z: r0 = false
+example : ¬(R0Space TopologyByExample.SatW2UpperLexSum.Space) :=
+    TopologyByExample.SatW2UpperLexSum.not_r0Space
+-- upper-topology-lex-direct-sum-omega-one-z: sequentially-compact = true
+example : SeqCompactSpace TopologyByExample.SatW2UpperLexSum.Space :=
+    inferInstance
+-- Condition nonempty of upper-topology-lex-direct-sum-omega-one-z
+example : Nonempty TopologyByExample.SatW2UpperLexSum.Space :=
+    inferInstance
+-- Condition nontrivial of upper-topology-lex-direct-sum-omega-one-z
+example : Nontrivial TopologyByExample.SatW2UpperLexSum.Space :=
+    inferInstance
 -- weak-p-point-deletion
 noncomputable example : TopologicalSpace TopologyByExample.WeakPPointDeletion := inferInstance
 -- weak-p-point-deletion: cardinality-at-most-2-to-c = true

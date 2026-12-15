@@ -30,6 +30,7 @@ public import TopologyByExample.Cardinals.StandardStoneValues
 public import TopologyByExample.Cardinals.StandardTail
 public import TopologyByExample.Cardinals.StandardTailExamples
 public import TopologyByExample.Operators.ClosedExtension
+public import TopologyByExample.Operators.CocountableRefinement
 public import TopologyByExample.Operators.CoreOnePointTransfers
 public import TopologyByExample.Operators.CorePowerTransfers
 public import TopologyByExample.Operators.CountablePower
@@ -138,6 +139,7 @@ public import TopologyByExample.Spaces.TychonoffCorkscrew
 public import TopologyByExample.Spaces.UniformCorkscrewCone
 public import TopologyByExample.Spaces.UnitInterval
 public import TopologyByExample.Spaces.UniversalDendrite
+public import TopologyByExample.Spaces.WalledTwoEndedQuadrant
 public import TopologyByExample.Spaces.WheelAdditionalProperties
 public import TopologyByExample.Theorems.AlexandrovSpaces
 public import TopologyByExample.Theorems.AlphaProperties
@@ -4390,6 +4392,23 @@ example : Nonempty TopologyByExample.UltrafilterHalfCompactExtension :=
 -- Condition nontrivial of ultrafilter-half-compact-extension
 example : Nontrivial TopologyByExample.UltrafilterHalfCompactExtension :=
     TopologyByExample.UltrafilterHalfCompactExtension.nontrivial
+-- walled-two-ended-quadrant
+noncomputable example : TopologicalSpace TopologyByExample.WalledQuadrant := inferInstance
+-- walled-two-ended-quadrant: closed-retracts = true
+example : TopologyByExample.ClosedRetracts TopologyByExample.WalledQuadrant :=
+    TopologyByExample.WalledQuadrant.closedRetracts
+-- walled-two-ended-quadrant: path-connected = false
+example : ¬(TopologyByExample.PathPreconnectedSpace TopologyByExample.WalledQuadrant) :=
+    TopologyByExample.WalledQuadrant.not_pathPreconnectedSpace
+-- walled-two-ended-quadrant: semiregular = true
+example : TopologyByExample.SemiregularSpace TopologyByExample.WalledQuadrant :=
+    TopologyByExample.WalledQuadrant.semiregularSpace
+-- walled-two-ended-quadrant: unique-sequential-limits = false
+example : ¬(TopologyByExample.UniqueSequentialLimitsSpace TopologyByExample.WalledQuadrant) :=
+    TopologyByExample.WalledQuadrant.not_uniqueSequentialLimitsSpace
+-- Condition nonempty of walled-two-ended-quadrant
+example : Nonempty TopologyByExample.WalledQuadrant :=
+    inferInstance
 -- wazewski-universal-dendrite
 noncomputable example : TopologicalSpace TopologyByExample.UniversalDendriteConstruction.Space := inferInstance
 -- wazewski-universal-dendrite: arc-connected = true
