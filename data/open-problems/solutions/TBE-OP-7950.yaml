@@ -13,3 +13,4 @@ notes: >-
   starting points are cofinal in `S` and a sequence of them converges to `x` without reaching it;
   both are impossible, so `s` is open and a radial sequentially discrete space is a P-space. Claude
   Fable 5.2 wrote the proof and Claude Opus 5.5 reviewed the mathematics and the Lean independently.
+points: 20

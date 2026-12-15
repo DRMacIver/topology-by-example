@@ -12,3 +12,4 @@ lean_file: lean/TopologyByExample/OpenProblems/Solutions/TbeOpExtremallyDisconne
 notes: >-
   Refuted in ZFC via TopologyByExample.discreteTopology_of_extremallyDisconnected_orderTopology:
   every extremally disconnected linearly ordered topological space is discrete, hence submetrizable.
+points: 10

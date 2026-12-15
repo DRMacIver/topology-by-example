@@ -10,3 +10,4 @@ notes: >-
   Take the two-element indexed product of the Fréchet–Urysohn group of TBE-OP-0473. Its product
   topology is homeomorphic to the ordinary square, where countable o-tightness fails. Claude Opus
   5.5 reviewed the Lean proof.
+points: 60

@@ -1,0 +1,12 @@
+problem_id: TBE-OP-9082
+resolution: proved
+date: "2026-12-14"
+contributor: "David R. MacIver"
+github: DRMacIver
+agent: "Claude Code"
+model: "Claude Opus 5.5"
+lean_declaration: TopologyByExample.OpenProblems.Solutions.CuratedWitnesses.HomogeneousCellularityAlephOne.op9082
+notes: >-
+  Witness: a homogeneous compact Hausdorff space with an uncountable family of pairwise disjoint
+  nonempty open sets. Compact spaces are sigma-compact and weakly locally compact.
+points: 5

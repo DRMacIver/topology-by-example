@@ -1,0 +1,162 @@
+"""Unit tests for tools/check_solution_points.py (pure logic; no git)."""
+
+from __future__ import annotations
+
+import importlib.util
+import sys
+from pathlib import Path
+
+from topology_by_example.open_problems import problem_points
+
+_SCRIPT = Path(__file__).parents[1] / "tools" / "check_solution_points.py"
+_spec = importlib.util.spec_from_file_location("check_solution_points", _SCRIPT)
+tool = importlib.util.module_from_spec(_spec)
+sys.modules["check_solution_points"] = tool
+_spec.loader.exec_module(tool)
+
+
+def _catalogue(difficulty: str = "D2", legacy: dict | None = None, extra: tuple[str, ...] = ()):
+    problems = [{"id": pid, "tier": "B", "difficulty": difficulty} for pid in ("P1", "P2", "P3", *extra)]
+    return {"problems": problems, "legacy_points": legacy or {}}
+
+
+def _rec(pid: str, **kw):
+    return {"problem_id": pid, **kw}
+
+
+def test_existing_awards_must_not_change():
+    base = {"P1": _rec("P1", points=30), "P2": _rec("P2"), "P3": _rec("P3")}
+    cat = _catalogue(legacy={"P3": 70})
+    rated = problem_points("B", "D2")
+    ok = {"P1": _rec("P1", points=30), "P2": _rec("P2", points=rated), "P3": _rec("P3")}
+    assert tool.check(base, cat, ok, cat) == ([], [])
+    # Raising a pin, changing a legacy award, or waiving an existing award all change it.
+    bad = {"P1": _rec("P1", points=31), "P2": _rec("P2", points_waived=True), "P3": _rec("P3")}
+    errors, _ = tool.check(base, cat, bad, _catalogue(legacy={"P3": 71}))
+    assert len(errors) == 3
+    # A removed record is reported, not failed.
+    errors, notes = tool.check(base, cat, {"P1": ok["P1"], "P3": ok["P3"]}, cat)
+    assert errors == [] and notes == ["P2: solution record removed since the base"]
+
+
+def test_new_records_pin_the_base_rating():
+    base_cat = _catalogue("D2")
+    rerated = _catalogue("D5", extra=("P4",))
+    good = {"P1": _rec("P1", points=problem_points("B", "D2")), "P2": _rec("P2", points_waived=True)}
+    assert tool.check({}, base_cat, good, rerated) == ([], [])
+    # Re-rating in the same change gains nothing; nor can a newly admitted problem be solved.
+    errors, _ = tool.check({}, base_cat, {"P1": _rec("P1", points=problem_points("B", "D5")),
+                                         "P4": _rec("P4", points=5),
+                                         "P3": _rec("P3", points_waived=True, points=9)}, rerated)
+    assert [e.split(":")[0] for e in errors] == ["P1", "P3", "P4"]
+    assert "not in the base catalogue" in errors[2]
+
+
+def _cat(*rated: tuple[str, str, str]):
+    return {"problems": [{"id": pid, "tier": t, "difficulty": d} for pid, t, d in rated], "legacy_points": {}}
+
+
+def test_half_awards_pin_half_the_base_rating_rounded_down():
+    base_cat = _cat(("P1", "B", "unknown"), ("P2", "C", "D1"))  # 60 and 5
+    good = {"P1": _rec("P1", side="consistent", resolution="literature_resolution", points=30),
+            "P2": _rec("P2", side="consistent_not", resolution="literature_resolution", points=2)}
+    assert tool.check({}, base_cat, good, base_cat) == ([], [])
+    bad = {"P1": _rec("P1", side="consistent", resolution="literature_resolution", points=60)}
+    [error], _ = tool.check({}, base_cat, bad, base_cat)
+    assert "as a half award" in error and error.endswith("rates it 30")
+
+
+def test_completing_award_pays_base_rating_minus_paid():
+    half = {"problem_id": "P1", "resolution": "literature_resolution", "side": "consistent", "points": 30}
+    base = {"P1": half}
+    # Re-rated (at the base) between the halves: the completion pays the new rating minus 30.
+    base_cat = _cat(("P1", "B", "D4"))  # 120
+    done = {"P1": {"problem_id": "P1", "awards": [
+        half, {"resolution": "literature_resolution", "side": "consistent_not", "points": 90}]}}
+    assert tool.check(base, base_cat, done, base_cat) == ([], [])
+    # Re-rating in the same change gains nothing: the base rating decides.
+    rerated = _cat(("P1", "B", "D5"))
+    bigger = {"P1": {"problem_id": "P1", "awards": [
+        half, {"resolution": "proved", "points": 210}]}}
+    [error], _ = tool.check(base, base_cat, bigger, rerated)
+    assert "P1 award 2" in error and "120 minus 30 paid" in error and error.endswith("rates it 90")
+    # Nothing remains when the base rating does not exceed what was paid.
+    [error], _ = tool.check(base, _cat(("P1", "B", "D2")), done, base_cat)
+    assert "does not exceed the 30 already paid" in error
+    # A waived completion is always allowed; a closed problem takes no further award.
+    waived = {"P1": {"problem_id": "P1", "awards": [half, {"resolution": "proved", "points_waived": True}]}}
+    assert tool.check(base, base_cat, waived, base_cat)[0] == []
+    closed = {"P1": {"problem_id": "P1", "awards": [{"resolution": "proved", "points": 120},
+                                                     {"resolution": "proved", "points_waived": True}]}}
+    errors, _ = tool.check({"P1": closed["P1"]["awards"][0] | {"problem_id": "P1"}}, base_cat, closed, base_cat)
+    assert any("already closed" in e for e in errors)
+
+
+def test_equivalence_awards_merge_the_lower_problem():
+    base_cat = _cat(("P1", "A", "unknown"), ("P2", "B", "unknown"), ("P3", "B", "unknown"))  # 180, 60, 60
+    eq = lambda pid, target, pts: {pid: _rec(pid, resolution="equivalent", equivalent_to=target, points=pts)}
+    assert tool.check({}, base_cat, eq("P2", "P1", 60), base_cat) == ([], [])
+    errors, _ = tool.check({}, base_cat, eq("P1", "P2", 180), base_cat)
+    assert any("record it on P2" in e for e in errors)
+    # Tie: the later-numbered problem is the one merged.
+    assert tool.check({}, base_cat, eq("P3", "P2", 60), base_cat) == ([], [])
+    errors, _ = tool.check({}, base_cat, eq("P2", "P3", 60), base_cat)
+    assert any("record it on P3" in e for e in errors)
+    # The pin is the merged problem's own base rating; the survivor must be open at the base.
+    errors, _ = tool.check({}, base_cat, eq("P2", "P1", 180), base_cat)
+    assert any("rates it 60" in e for e in errors)
+    solved_target = {"P1": _rec("P1", resolution="proved", points=180)}
+    errors, _ = tool.check(solved_target, base_cat, {**solved_target, **eq("P2", "P1", 60)}, base_cat)
+    assert any("already closed at the base" in e for e in errors)
+
+
+def test_bonuses_are_immutable_noted_and_cover_reductions():
+    base_cat = _cat(("P1", "A", "unknown"))
+    full = {"P1": _rec("P1", resolution="literature_resolution", contributor="Ada", model="M", points=180)}
+    half = {"P1": _rec("P1", resolution="literature_resolution", side="consistent_not", contributor="Ada",
+                       model="M", points=90)}
+    bonus = {"B1": {"contributor": "Ada", "model": "M", "points": 90, "problem_ids": ["P1"], "note": "Reopened."}}
+    errors, notes = tool.check(full, base_cat, half, base_cat, bonuses=bonus)
+    assert errors == [] and any(n.startswith("NEW BONUS B1: 90 points to Ada") for n in notes)
+    # Without the bonus, or with one crediting someone else, the reduction is an error.
+    assert tool.check(full, base_cat, half, base_cat)[0]
+    other = {"B1": {**bonus["B1"], "contributor": "Bob"}}
+    assert tool.check(full, base_cat, half, base_cat, bonuses=other)[0]
+    # A new bonus needs a note; an existing one may not change.
+    errors, _ = tool.check({}, base_cat, {}, base_cat, bonuses={"B2": {"contributor": "Ada", "points": 5}})
+    assert any("needs a note" in e for e in errors)
+    errors, _ = tool.check({}, base_cat, {}, base_cat, base_bonuses=bonus,
+                           bonuses={"B1": {**bonus["B1"], "points": 91}})
+    assert errors == ["B1: bonus changed from 90 to 91"]
+
+
+def test_new_pins_use_the_rating_formula_as_it_is_at_the_base():
+    source = (Path(tool.__file__).parents[1] / "src" / "topology_by_example" / "open_problems.py").read_text()
+    formula, origin = tool.base_formula(source)
+    assert origin == "base" and formula("B", "D2") == problem_points("B", "D2")
+    doubled, _ = tool.base_formula(source.replace('"B": 60,', '"B": 120,'))
+    assert doubled("B", "D2") == 2 * problem_points("B", "D2")
+    base_cat = _cat(("P1", "B", "D2"))
+    new = {"P1": _rec("P1", resolution="proved", points=2 * problem_points("B", "D2"))}
+    assert tool.check({}, base_cat, new, base_cat)[0]  # the working tree's weights do not count
+    assert tool.check({}, base_cat, new, base_cat, formula=doubled) == ([], [])
+    assert tool.base_formula(None)[1].startswith("working tree")
+
+
+def test_a_credit_change_at_the_same_value_is_reported_not_failed():
+    cat = _catalogue()
+    base = {"P1": _rec("P1", points=30, contributor="A", model="M")}
+    now = {"P1": _rec("P1", points=30, contributor="B", model="N")}
+    errors, notes = tool.check(base, cat, now, cat)
+    assert errors == [] and notes == ["P1: credit changed from A (M) to B (N) at 30 points"]
+
+
+def test_a_record_merged_unpinned_is_noted_but_a_new_one_must_pin():
+    cat = _catalogue()
+    rated = problem_points("B", "D2")
+    # Unpinned on the base and unchanged (its pull request predates pinning): a note, not an error.
+    errors, notes = tool.check({"P1": _rec("P1")}, cat, {"P1": _rec("P1")}, cat)
+    assert errors == [] and any("unpinned" in n and str(rated) in n for n in notes)
+    # A record new in this change must pin its award.
+    errors, _ = tool.check({}, cat, {"P1": _rec("P1")}, cat)
+    assert len(errors) == 1

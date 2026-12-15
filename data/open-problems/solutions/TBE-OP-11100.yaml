@@ -15,3 +15,4 @@ notes: >
   `#X = c`, `X` is sequentially discrete as a subspace of the extremally disconnected space
   `beta N`, and `X` is not countable dense homogeneous since `N` consists of isolated points while
   `N u {p}` contains a non-isolated branch ultrafilter `p`.
+points: 10

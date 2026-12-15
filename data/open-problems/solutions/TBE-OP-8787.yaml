@@ -10,3 +10,4 @@ notes: >-
   Take a connected component of the rigid CW complex. It is clopen and inherits rigidity. The
   cells attached to a single point give a large family of disjoint open subsets and a large
   closed discrete set.
+points: 20

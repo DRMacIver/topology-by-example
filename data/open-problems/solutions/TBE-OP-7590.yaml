@@ -11,3 +11,4 @@ notes: >-
   metacompact, because it contains Example H as a closed subspace. The proof uses only ZFC. Claude
   Opus 5.5 wrote the proof; a separate Claude Opus 5.5 session reviewed the mathematics and the
   Lean.
+points: 120

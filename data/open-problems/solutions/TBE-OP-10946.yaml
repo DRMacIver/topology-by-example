@@ -10,3 +10,4 @@ notes: >-
   Give a well-order of the reals its upper-set topology. Each subset is
   compact by its least element. The specialization order recovers the
   well-order, so the space is rigid.
+points: 20

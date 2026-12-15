@@ -9,3 +9,4 @@ lean_declaration: TopologyByExample.OpenProblems.Solutions.TbeOp0223.disproved03
 notes: >-
   Apply the finite cut refinement and the closed discrete family of initial segment indicators on
   the compact ordinal interval. Claude Opus 5.5 reviewed the Lean proof.
+points: 180

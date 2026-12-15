@@ -14,3 +14,4 @@ notes: >-
   intersection consists of closed sets, while by the Baire category theorem any open sets containing
   them have a common point. Claude Fable 5.2 wrote the proof and Claude Opus 5.5 reviewed the
   mathematics and the Lean independently.
+points: 10

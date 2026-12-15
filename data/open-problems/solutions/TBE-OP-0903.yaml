@@ -12,3 +12,4 @@ notes: >-
   fixed-point theorem. A fixed-point-free cone map would give positive separation for pairs at equal
   height. A sufficiently close approximation through the Hilbert cube, tapered near the vertex,
   contradicts that separation. Claude Opus 5.5 reviewed the Lean proof.
+points: 180

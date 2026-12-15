@@ -1,0 +1,19 @@
+problem_id: TBE-OP-2275
+resolution: disproved
+date: '2026-12-14'
+contributor: David R. MacIver
+github: DRMacIver
+agent: Claude Code
+model: Claude Opus 5.5
+lean_declaration: TopologyByExample.OpenProblems.Solutions.TbeOp2275.disproved
+notes: >-
+  Tkachuk (Sixteen years of C_p-theory, Questions Answers Gen. Topology 35 (2017); also A
+  C_p-Theory Problem Book, Vol. 2) asks whether a meta-Lindelöf C_p(X) must be Lindelöf. No. The
+  witness is X = ω₁ + 1. Its function space C_p(ω₁ + 1) is metacompact (the TBE-OP-0223 resolution,
+  whose proof is due to Deklan Webster's Codex session) and is not Lindelöf, since the indicators of
+  the initial intervals [0, i], i < ω₁, form an uncountable closed discrete set. A point-finite open
+  refinement is point-countable, so a metacompact space is meta-Lindelöf. This weakening of
+  TBE-OP-0111 follows at once from the same witness; no published source recording it was found,
+  and it is not claimed as new. The source papers were not consulted; the question is taken from
+  the catalogue's statement.
+points: 60

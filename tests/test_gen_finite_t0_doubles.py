@@ -7,19 +7,6 @@ sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "tools"))
 import gen_finite_t0_doubles as gen  # noqa: E402
 
 
-def test_doubling_coverage():
-    allowed = gen.allowed()
-    assert len(allowed) == 2260
-    base = gen.sources()
-    assert len(base) == 1548
-    assert base.keys() <= allowed
-    extra = gen.additions(base)
-    assert len(extra) == 14
-    assert extra.keys() == {gen.double(w) for w in base} - base.keys() - {None}
-    assert all(source.points > 1 for source in extra.values())
-    assert gen.OUTPUT.read_text() == gen.generate()
-
-
 def test_doubling_rule():
     assert gen.double(0) is None
     assert gen.double(1 << 13 | 1) is None

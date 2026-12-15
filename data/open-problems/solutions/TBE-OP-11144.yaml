@@ -14,3 +14,4 @@ notes: >
   sequentially discrete space, every countable dense subset equals `Set.univ` (since a countable
   well-ordered set has cofinality 1 or omega, yielding a convergent sequence to any closure point),
   so the space is vacuously countable dense homogeneous.
+points: 10

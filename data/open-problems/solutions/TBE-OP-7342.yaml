@@ -11,3 +11,4 @@ notes: >-
   not metacompact, because Example H is a closed subspace and is not metacompact. The proof combines
   existing library theorems with no set-theoretic hypothesis. Claude Opus 5.5 wrote the proof; a
   separate Claude Opus 5.5 session reviewed the mathematics and the Lean.
+points: 120
