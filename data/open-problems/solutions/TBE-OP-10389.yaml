@@ -1,0 +1,16 @@
+problem_id: TBE-OP-10389
+resolution: proved
+date: '2026-12-14'
+contributor: Evgenii Pavlov
+github: ep599
+agent: Codex
+model: GPT-6
+lean_declaration: TopologyByExample.OpenProblems.Solutions.PuncturedSquare.op10389
+points: 10
+notes: >-
+  Delete a point p from the square of βℕ and use the traces of open
+  neighbourhoods of p as the nonempty opens. The traces of closed
+  neighbourhoods form a filtered family of compact sets with empty
+  intersection. Every convergent sequence is eventually constant. Unions of
+  pairs of basic opens of the original square give a base of size at most
+  continuum.

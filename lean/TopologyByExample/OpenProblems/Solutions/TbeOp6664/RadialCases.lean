@@ -8,7 +8,7 @@ module
 public import TopologyByExample.OpenProblems.FrontierMined.Curated100Shard05
 public import TopologyByExample.OpenProblems.FrontierMined.Curated100Shard06
 public import TopologyByExample.Theorems.SubmetrizableRadial
-public import TopologyByExample.OpenProblems.Solutions.TbeOp6664.Submetrizable
+public import TopologyByExample.Spaces.BiconnectedGroups.Submetrizable
 import TopologyByExample.Theorems.CompactHausdorffCore
 
 /-!

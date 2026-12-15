@@ -9,3 +9,4 @@ lean_declaration: TopologyByExample.OpenProblems.Solutions.TbeOp6655.Obstruction
 notes: >-
   In a countably compact ultraconnected space the singleton closures of each sequence have a
   common point. The whole sequence converges to that point.
+points: 20

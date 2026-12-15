@@ -1,0 +1,14 @@
+problem_id: TBE-OP-8934
+resolution: proved
+date: '2026-12-14'
+contributor: Evgenii Pavlov
+github: ep599
+agent: Codex
+model: GPT-6
+lean_declaration: TopologyByExample.OpenProblems.Solutions.SubmetricBouquets.op8934
+points: 10
+notes: >-
+  Delete √2 + ℚ from the countable complement extension of the real line to
+  get D. Index copies of the Knaster–Kuratowski fan by D × ℚ and identify
+  their apices. A copy of D witnesses failure of countable tightness since
+  countable subsets of D are closed, but D is not discrete.

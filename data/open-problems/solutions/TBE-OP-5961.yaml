@@ -1,0 +1,17 @@
+problem_id: TBE-OP-5961
+resolution: disproved
+date: '2026-12-14'
+contributor: David R. MacIver
+github: DRMacIver
+agent: Claude Code
+model: Claude Opus 5.5
+lean_declaration: TopologyByExample.OpenProblems.Solutions.TbeOp5961.disproved
+notes: >-
+  No: composition is discontinuous. Away from infinity the collapsed closed
+  discrete set has bounded norm, so conditional coordinate swaps restricted to
+  points whose coordinates 1..M all equal one (M large) fix it pointwise and
+  descend to the collapse. The composition argument for the complete Erdős
+  dispersion space then applies, with compact sets in the collapse split into a
+  part near infinity, a part where the swaps are the identity, and a compact
+  remainder.
+points: 20

@@ -1,0 +1,15 @@
+problem_id: TBE-OP-8547
+resolution: proved
+date: '2026-12-14'
+contributor: Evgenii Pavlov
+github: ep599
+agent: Codex
+model: GPT-6
+lean_declaration: TopologyByExample.OpenProblems.Solutions.OrderedBlocks.op8547
+points: 10
+notes: >-
+  Take integer blocks indexed by ordinals below ω₂, deleting the negative
+  integers exactly at indices of uncountable cofinality. Countable
+  intersections of neighbourhoods still contain a neighbourhood. A point-
+  finite refinement of the bounded initial segments would give bounds at the
+  block zeros contradicted at the supremum of an increasing ω₁-sequence.

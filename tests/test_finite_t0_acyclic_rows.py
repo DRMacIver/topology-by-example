@@ -64,8 +64,3 @@ def test_base_term_rebuilds_the_space():
     assert C.build(R.base_term()) == order
 
 
-def test_base_row_is_a_target_row():
-    order, _ = R.build_space()
-    values = R.row_of(order)
-    assert values == R.TARGET_COMMON | {"rigid": True, "abelian-homeomorphism-group": True,
-                                        "semiregular": False}

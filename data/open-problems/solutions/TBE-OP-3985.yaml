@@ -1,0 +1,14 @@
+problem_id: TBE-OP-3985
+resolution: proved
+date: '2026-12-14'
+contributor: Evgenii Pavlov
+github: ep599
+agent: Codex
+model: GPT-6
+lean_declaration: TopologyByExample.OpenProblems.Solutions.HomogeneousSquare.op3985
+points: 60
+notes: >-
+  Label a free group so that its translation orbit in a power of the given
+  space is countably compact. A finite set of labels controls each pair of
+  distinct columns, allowing simultaneous ultrafilter limits. The initial
+  generators give a continuous section of evaluation at the identity.

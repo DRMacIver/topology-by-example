@@ -14,3 +14,4 @@ notes: >-
   component. A coarsening using continuous characters then forces its powers to have compact
   closure. The group has no small subgroups, so even allowing a locally compact minimal ambient
   group in Question 5.26(b) does not suffice. Claude Opus 5.5 reviewed the Lean proof.
+points: 60
