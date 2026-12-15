@@ -42,6 +42,7 @@ public import TopologyByExample.Spaces.OmegaOnePower
 public import TopologyByExample.Spaces.PosetTwoZeros
 public import TopologyByExample.Spaces.SequentialFan
 public import TopologyByExample.Spaces.Telophase
+public import TopologyByExample.Spaces.TsabanDSpace
 import TopologyByExample.Theorems.AlexandrovSpaces
 import TopologyByExample.Theorems.ArcConnectedness
 import TopologyByExample.Theorems.ArcTransfers
@@ -53,9 +54,12 @@ import TopologyByExample.Theorems.CocountableTopology
 import TopologyByExample.Theorems.CofiniteTopology
 import TopologyByExample.Theorems.CoherentOpenUnion
 import TopologyByExample.Theorems.CollectionwiseNormal
+import TopologyByExample.Theorems.CompactAbelian.ProductChars
 public import TopologyByExample.Theorems.CompactHausdorffProperties
 import TopologyByExample.Theorems.CompactPathlessCone
 import TopologyByExample.Theorems.CompactnessVariants
+import TopologyByExample.Theorems.CompletelyNormalCoherent
+import TopologyByExample.Theorems.ConeIntegers
 import TopologyByExample.Theorems.Connectedness
 import TopologyByExample.Theorems.ConnectednessExtremes
 import TopologyByExample.Theorems.CountableDispersionSet
@@ -73,6 +77,7 @@ import TopologyByExample.Theorems.DowkerAlephTwo.Ordinals
 import TopologyByExample.Theorems.DowkerAlephTwo.Topology
 import TopologyByExample.Theorems.Effros
 import TopologyByExample.Theorems.ExcludedPointTopologies
+import TopologyByExample.Theorems.ExtremallyDisconnectedOrder
 import TopologyByExample.Theorems.FilterAttachment
 import TopologyByExample.Theorems.FortSpaces
 import TopologyByExample.Theorems.FortissimoSpaces
@@ -100,10 +105,14 @@ import TopologyByExample.Theorems.Morita.ChibaPrzymusinskiRudin.BingSpace
 import TopologyByExample.Theorems.Morita.MichaelType
 import TopologyByExample.Theorems.OnePointWithTop
 import TopologyByExample.Theorems.OpenNatExtension
+import TopologyByExample.Theorems.OrderCountablyMetacompact
 import TopologyByExample.Theorems.PSpaces
 import TopologyByExample.Theorems.PSpacesPermanence
 import TopologyByExample.Theorems.Paracompactness
 import TopologyByExample.Theorems.PolishBiconnectedDispersion
+import TopologyByExample.Theorems.PolishBiconnectedVL.JumpStrip
+import TopologyByExample.Theorems.PolishBiconnectedVL.MarkedPoints
+import TopologyByExample.Theorems.PolishBiconnectedVL.Suspension
 import TopologyByExample.Theorems.PolishSpacesBrouwerDim
 import TopologyByExample.Theorems.PortAdjunction
 import TopologyByExample.Theorems.ProdLex
@@ -111,6 +120,7 @@ import TopologyByExample.Theorems.PrueferPart01
 import TopologyByExample.Theorems.RayExtensions
 import TopologyByExample.Theorems.Realcompact
 import TopologyByExample.Theorems.RearrangementNumber.Riemann
+import TopologyByExample.Theorems.RegularOpenAlgebra
 import TopologyByExample.Theorems.Separation
 import TopologyByExample.Theorems.SeparationQuotient
 import TopologyByExample.Theorems.SeparationVariants
@@ -120,6 +130,7 @@ import TopologyByExample.Theorems.SigmaDiscreteBase
 import TopologyByExample.Theorems.SigmaLocallyFiniteBase
 import TopologyByExample.Theorems.SingularHomologyMayerVietoris
 import TopologyByExample.Theorems.SlitCompletion
+import TopologyByExample.Theorems.SmallCardinalityLargeWeight
 public import TopologyByExample.Theorems.SmallClasses
 import TopologyByExample.Theorems.StationaryGraphTail
 import TopologyByExample.Theorems.StationaryGraphTopology
@@ -584,8 +595,10 @@ private theorem fact3UGRX3NPBY7Z : TopologyByExample.WellFilteredSpace TopologyB
   propLogic2ONNXVYZFURY _ _ fact3IX6WUVIN7O3 (fun _ ↦ «conditional_rule.regular-implies-well-filtered» (X := (TopologyByExample.SequentialFan)))
 private theorem factSYMHWZRBI6QK : ¬(LocallyCompactSpace TopologyByExample.SequentialFan) :=
   propLogicJ54KLJ3CLPXU _ _ _ _ factAUKOIR2JRCIU fact3UGRX3NPBY7Z factJCWRB6YLN6OK (fun _ _ _ ↦ «conditional_rule.countable-well-filtered-locally-compact-implies-first-countable» (X := (TopologyByExample.SequentialFan)))
+private theorem factYOTXNGBWS3DH : CompletelyNormalSpace TopologyByExample.SequentialFan :=
+  propLogic2ONNXVYZFURY _ _ factE6GN5GQETROK (fun _ ↦ «conditional_rule.almost-discrete-implies-completely-normal» (X := (TopologyByExample.SequentialFan)))
 private theorem factKDCRV3TUHVF6 : TopologyByExample.CoherentSpace TopologyByExample.SequentialFan :=
-  propLogicOVQ5B3QYRHE2 _ _ fact3IX6WUVIN7O3 (fun _ ↦ «conditional_rule.regular-implies-coherent» (X := (TopologyByExample.SequentialFan)))
+  propLogicOVQ5B3QYRHE2 _ _ factYOTXNGBWS3DH (fun _ ↦ «conditional_rule.completely-normal-implies-coherent» (X := (TopologyByExample.SequentialFan)))
 private theorem factXYJF4BDGUGK2 : ¬(DiscreteTopology TopologyByExample.SequentialFan) :=
   propLogic5WFBFOOQH3TN _ _ factE6GN5GQETROK (fun _ ↦ «conditional_rule.almost-discrete-implies-not-discrete» (X := (TopologyByExample.SequentialFan)))
 private theorem factFRIHUPFCH5AV : ¬(TopologyByExample.SequentiallyDiscreteSpace TopologyByExample.SequentialFan) :=

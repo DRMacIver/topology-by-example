@@ -1,0 +1,15 @@
+problem_id: TBE-OP-0106
+resolution: literature_resolution
+side: consistent_not
+date: "2026-12-15"
+contributor: Evgenii Pavlov
+github: ep599
+agent: Antigravity
+model: Gemini 4 Neon
+lean_declaration: TopologyByExample.OpenProblems.Solutions.AgySetTheoryGchSuslin.not_ultrafilterAlephOneLessThanAlmostDisjoint_of_ch
+forcing_declaration: TopologyByExample.Forcing.chIndependentOfZFC
+points: 90
+notes: >-
+  Consistent negative resolution under CH (half award): under CH,
+  almostDisjointNumber = ℵ₁, refuting 𝔲 = ℵ₁ ∧ ℵ₁ < 𝔞. Paired with
+  Forcing.chIndependentOfZFC.

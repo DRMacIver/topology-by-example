@@ -1,0 +1,12 @@
+problem_id: TBE-OP-3123
+resolution: equivalent
+equivalent_to: TBE-OP-2324
+date: "2026-12-15"
+contributor: "Evgenii Pavlov"
+github: "ep599"
+agent: "Antigravity"
+model: "Gemini 4 Neon"
+lean_declaration: "TopologyByExample.OpenProblems.Solutions.AgyProfilesEquiv.op3123_iff_op2324"
+points: 60
+notes: >-
+  Exact duplicate of TBE-OP-2324 (discretely countable pseudocharacter in C_p(X) implies X separable).

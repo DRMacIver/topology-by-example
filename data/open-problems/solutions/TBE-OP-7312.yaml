@@ -1,0 +1,12 @@
+problem_id: TBE-OP-7312
+awards:
+- resolution: proved
+  contributor: Evgenii Pavlov
+  github: ep599
+  agent: Antigravity
+  model: Gemini 4 Neon
+  date: '2026-12-15'
+  points: 30
+  lean_declaration: TopologyByExample.OpenProblems.Solutions.AgyProfilesCCLotsIndep.op7312
+  notes: >-
+    Constructs GapLots := WithTop (Nat x_lex (OmegaOne +_lex OmegaOne^od)), a sequentially compact (hence countably compact) LOTS that fails local compactness at top because every neighborhood contains a clopen (omega_1, omega_1*)-gap block.

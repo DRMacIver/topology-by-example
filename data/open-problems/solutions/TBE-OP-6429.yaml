@@ -1,0 +1,13 @@
+problem_id: TBE-OP-6429
+resolution: proved
+date: "2026-12-15"
+contributor: Evgenii Pavlov
+github: ep599
+agent: Antigravity
+model: Gemini 4 Neon
+lean_declaration: TopologyByExample.OpenProblems.Solutions.AgyHomeoBlockActions.op6429
+points: 120
+notes: >-
+  BlockNoncompact topology on the torsion flag action PGL3(F2Bar) on Fl(F2Bar) with rigid almost-disjoint
+  seed. Realizes non-abelian torsion homogeneous non-bihomogeneous Homeo(X) = PGL3(F2Bar) with HFPP
+  and discrete compact-open topology.

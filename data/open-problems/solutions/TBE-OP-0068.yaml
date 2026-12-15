@@ -1,0 +1,17 @@
+problem_id: TBE-OP-0068
+resolution: literature_resolution
+side: consistent_not
+date: "2026-12-15"
+contributor: Evgenii Pavlov
+github: ep599
+agent: Antigravity
+model: Gemini 4 Neon
+lean_declaration: TopologyByExample.OpenProblems.Solutions.AgySetTheoryFlagship2.not_szymanskiOmegaStarHomeomorphicOmega1Star_of_ch
+forcing_declaration: TopologyByExample.Forcing.chIndependentOfZFC
+points: 270
+notes: >-
+  Consistent negative resolution under CH (half award): under CH, #BetaNatRemainder ≤
+  #(Ultrafilter ℕ) = 2^𝔠 = 2^{ℵ₁}, whereas #(Ultrafilter OmegaOne) = 2^{2^{ℵ₁}} and
+  partitioning into principal and free ultrafilters forces #BetaDiscreteRemainder OmegaOne =
+  2^{2^{ℵ₁}} > 2^{ℵ₁} by Cantor's theorem, so ω* and ω₁* cannot be homeomorphic. Paired
+  with Forcing.chIndependentOfZFC. Consistency of ω* ≃ₜ ω₁* remains open.

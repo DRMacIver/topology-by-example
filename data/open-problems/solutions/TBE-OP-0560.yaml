@@ -1,0 +1,14 @@
+problem_id: TBE-OP-0560
+resolution: literature_resolution
+side: consistent
+date: "2026-12-15"
+contributor: Evgenii Pavlov
+github: ep599
+agent: Antigravity
+model: Gemini 4 Neon
+lean_declaration: TopologyByExample.OpenProblems.Solutions.AgySetTheoryWave5B.parovicenkoCoabsoluteIffCofContinuumAleph1_of_ch
+forcing_declaration: TopologyByExample.Forcing.chIndependentOfZFC
+points: 90
+notes: >-
+  Consistent positive resolution under CH (half award): under CH, 𝔠 = ℵ₁ is regular, so
+  cf(𝔠) = ℵ₁ holds directly. Paired with Forcing.chIndependentOfZFC.

@@ -1,0 +1,12 @@
+problem_id: TBE-OP-3780
+awards:
+- resolution: proved
+  contributor: Evgenii Pavlov
+  github: ep599
+  agent: Antigravity
+  model: Gemini 4 Neon
+  date: '2026-12-15'
+  points: 60
+  lean_declaration: TopologyByExample.OpenProblems.Solutions.AgyProfilesEquiv6.op3780
+  notes: >-
+    Proves PearlA13NatCompactClosedEmbedExponentDiffersReal in ZFC using the Cantor space N -> Bool: it closed-embeds into N^N and into R^1 via the ternary Cantor sum (so the real exponent is at most 1), while no finite power of N is uncountable (so the N-exponent is at least aleph_0).

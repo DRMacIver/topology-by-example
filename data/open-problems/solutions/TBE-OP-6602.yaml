@@ -1,0 +1,13 @@
+problem_id: TBE-OP-6602
+resolution: proved
+date: "2026-12-15"
+contributor: Evgenii Pavlov
+github: ep599
+agent: Antigravity
+model: Gemini 4 Neon
+lean_declaration: TopologyByExample.OpenProblems.Solutions.AgyHomeoNonMetrizableGroups.op6602
+points: 60
+notes: >-
+  Disjoint union (Fin 3 x H 0) + (Sigma (r : R \ {0}), H r + Unit). Non-separable (vacuously CDH),
+  with non-abelian torsion compact-open homeomorphism group, HFPP from the fixed isolated point,
+  continuum many open orbits, and failure of SLH.
