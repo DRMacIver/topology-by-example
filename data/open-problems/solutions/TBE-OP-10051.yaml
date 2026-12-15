@@ -6,6 +6,7 @@ github: ep599
 agent: Codex
 model: GPT-6
 lean_declaration: TopologyByExample.OpenProblems.Solutions.RealPowers.op10051
+points: 10
 notes: >-
   Take the product of real lines indexed by continuous real functions on βℕ. Evaluation
   embeds βℕ as a closed subspace. The product is a realcompact group with a straight-line

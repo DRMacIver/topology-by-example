@@ -6,6 +6,7 @@ github: ep599
 agent: Codex
 model: GPT-6
 lean_declaration: TopologyByExample.OpenProblems.Solutions.RealPowers.op8970
+points: 10
 notes: >-
   The continuum power of the real line contains the corresponding power of the discrete
   natural numbers as a closed subspace. This rules out countable metacompactness. The
