@@ -1,0 +1,18 @@
+problem_id: TBE-OP-10289
+resolution: proved
+date: '2026-12-15'
+contributor: Deklan Webster
+github: deklanw
+agent: Claude Code
+model: Claude Opus 5.5 / GPT-6.3 Astra
+lean_declaration: TopologyByExample.OpenProblems.Solutions.TbeOp10289.curated100Frontier10289
+notes: >-
+  The closed extension of OmegaOneInitialCantor (ω₁ embedded in the Cantor set, with the initial
+  segments made open), in which a new point is added to every nonempty open set. The base space is
+  totally separated, hereditarily separable and not Lindelöf; the closed extension of a totally
+  disconnected space has a dispersion point, so it is biconnected, and it is hereditarily separable
+  and not Lindelöf exactly when the base space is. The proof uses no hypothesis beyond ZFC. Not
+  claimed as new. GPT-6.3 Astra wrote an unreviewed natural-language resolution; Claude Opus 5.5
+  formalized it, following Astra's witness, realised as the closed extension of the library space
+  OmegaOneInitialCantor. Separate Claude Opus 5.5 sessions reviewed the Lean.
+points: 10

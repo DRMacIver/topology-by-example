@@ -1,0 +1,17 @@
+problem_id: TBE-OP-9100
+resolution: proved
+date: '2026-12-15'
+contributor: Deklan Webster
+github: deklanw
+agent: Claude Code
+model: Claude Opus 5.5 / GPT-6.3 Astra
+lean_declaration: TopologyByExample.OpenProblems.Solutions.TbeOp9100.curated100Frontier9100
+notes: >-
+  The countable ordinals, where the closed sets are the whole space and the closed sets of the order
+  topology with finitely many accumulation points. The final segments are compact and decreasing
+  with empty intersection, so the space is not well-filtered; sequential limits are unique; and
+  closures are reached by countable sets, so the space is countably tight. The proof uses no
+  hypothesis beyond ZFC. Not claimed as new. GPT-6.3 Astra wrote an unreviewed natural-language
+  resolution; Claude Opus 5.5 formalized it, following Astra's witness. Separate Claude Opus 5.5
+  sessions reviewed the Lean.
+points: 10

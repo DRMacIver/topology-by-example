@@ -1,0 +1,20 @@
+problem_id: TBE-OP-8422
+resolution: proved
+date: '2026-12-15'
+contributor: Deklan Webster
+github: deklanw
+agent: Claude Code
+model: Claude Opus 5.5 / GPT-6.3 Astra
+lean_declaration: TopologyByExample.OpenProblems.Solutions.TbeOp8422.curated100Frontier8422
+notes: >-
+  Let κ be the least cardinal with 2^κ > 𝔠. The binary tree of height κ has at most 𝔠 nodes, so it
+  injects into the Cantor space; refine the induced topology by declaring open the complement of
+  each of the 2^κ branches. Branches meet in initial segments, so each branch, and then the whole
+  space, is hereditarily Lindelöf; the space refines a subspace of the Cantor space, so it is
+  Hausdorff and totally disconnected; and a base of size at most 𝔠 would give at most 𝔠 open sets in
+  a hereditarily Lindelöf space, while the branch complements are 2^κ > 𝔠 distinct open sets. The
+  proof uses no hypothesis beyond ZFC. Not claimed as new. GPT-6.3 Astra wrote an unreviewed
+  natural-language resolution; Claude Opus 5.5 formalized it, following Astra's witness, with the
+  tree injected into the Cantor space instead of ℝ. Separate Claude Opus 5.5 sessions reviewed the
+  Lean.
+points: 10

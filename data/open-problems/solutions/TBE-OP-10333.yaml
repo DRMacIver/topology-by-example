@@ -1,0 +1,19 @@
+problem_id: TBE-OP-10333
+resolution: proved
+date: '2026-12-15'
+contributor: Deklan Webster
+github: deklanw
+agent: Claude Code
+model: Claude Opus 5.5 / GPT-6.3 Astra
+lean_declaration: TopologyByExample.OpenProblems.Solutions.TbeOp10333.curated100Frontier10333
+notes: >-
+  The rationals with the topology whose nonempty open sets are the usual open sets with compact
+  complement. Homeomorphisms of the rationals remain homeomorphisms, so the space is homogeneous; it
+  is compact, since a nonempty member of an open cover leaves a compact set to cover, hence
+  σ-compact and weakly locally compact; and it is not locally compact at 0, since a sequence in a
+  neighbourhood of 0 converging to 1 in the usual sense has no cluster point in a neighbourhood
+  avoiding 1. The proof uses no hypothesis beyond ZFC. Not claimed as new. GPT-6.3 Astra wrote an
+  unreviewed natural-language resolution with a different witness (a Boolean group with a translated
+  closed subbasis); Claude Opus 5.5 repaired it with the witness above and formalized it. Separate
+  Claude Opus 5.5 sessions reviewed the Lean.
+points: 10

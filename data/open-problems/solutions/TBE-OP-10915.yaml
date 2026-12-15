@@ -1,0 +1,19 @@
+problem_id: TBE-OP-10915
+resolution: proved
+date: '2026-12-15'
+contributor: Deklan Webster
+github: deklanw
+agent: Claude Code
+model: Claude Opus 5.5 / GPT-6.3 Astra
+lean_declaration: TopologyByExample.OpenProblems.Solutions.TbeOp10915.curated100Frontier10915
+notes: >-
+  The direct sum of countably many real lines, with the inductive-limit topology of its
+  finite-dimensional subspaces, is a topological group and a CW-complex. It is not countable dense
+  homogeneous: the finitely supported rational vectors form a countable dense set D₁ in which every
+  point is a sequential limit, while the vectors d of D₁ having a coordinate k with m·|d_k| ≥ 1
+  whenever d vanishes from coordinate m on form a countable dense set D₂ with no sequence converging
+  to 0, since a convergent sequence lies in one finite stage. The proof uses no hypothesis beyond
+  ZFC. Not claimed as new. GPT-6.3 Astra wrote an unreviewed natural-language resolution; Claude
+  Opus 5.5 formalized it, following Astra's witness, with a simpler second dense set. Separate
+  Claude Opus 5.5 sessions reviewed the Lean.
+points: 10
