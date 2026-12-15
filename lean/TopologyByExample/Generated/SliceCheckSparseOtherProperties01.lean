@@ -101,6 +101,7 @@ import TopologyByExample.Spaces.KirchSpace
 import TopologyByExample.Spaces.LambdaMetacompactness
 import TopologyByExample.Spaces.LambdaPseudocompact
 import TopologyByExample.Spaces.LambdaRemainder
+import TopologyByExample.Spaces.LayerPsi
 import TopologyByExample.Spaces.LeftRay
 import TopologyByExample.Spaces.LexicographicHilbertCube
 import TopologyByExample.Spaces.LexicographicSquare

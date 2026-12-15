@@ -102,6 +102,7 @@ public import TopologyByExample.Spaces.OmegaOnePlusOne
 public import TopologyByExample.Spaces.OmegaOnePower
 public import TopologyByExample.Spaces.OpenNatBernsteinIndiscrete
 public import TopologyByExample.Spaces.OpenNatIndiscreteLoopCircle
+public import TopologyByExample.Spaces.OpenSpectrum
 public import TopologyByExample.Spaces.OscillatoryGraph
 public import TopologyByExample.Spaces.OscillatoryHomeoFixed
 public import TopologyByExample.Spaces.PuncturedFedorchuk
@@ -1096,6 +1097,14 @@ example : Nonempty TopologyByExample.ConnectedEberleinComb.Space :=
 -- Condition nontrivial of connected-eberlein-comb
 example : Nontrivial TopologyByExample.ConnectedEberleinComb.Space :=
     TopologyByExample.ConnectedEberleinComb.nontrivial
+-- countable-power-figure-eight
+noncomputable example : TopologicalSpace (ℕ → TopologyByExample.FigureEight) := inferInstance
+-- Condition nonempty of countable-power-figure-eight
+example : Nonempty (ℕ → TopologyByExample.FigureEight) :=
+    inferInstance
+-- Condition nontrivial of countable-power-figure-eight
+example : Nontrivial (ℕ → TopologyByExample.FigureEight) :=
+    TopologyByExample.FigureEightSpectrum.nontrivial_power
 -- countable-star
 noncomputable example : TopologicalSpace TopologyByExample.CountableStar := inferInstance
 -- countable-star: compact-open-homeo-group = true

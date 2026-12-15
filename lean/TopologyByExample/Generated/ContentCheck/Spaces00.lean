@@ -93,6 +93,7 @@ public import TopologyByExample.Spaces.KnasterKuratowskiFan
 public import TopologyByExample.Spaces.KnasterOmegaOneDispersionSpaces
 public import TopologyByExample.Spaces.KuleszaComplete
 public import TopologyByExample.Spaces.KuleszaComposition
+public import TopologyByExample.Spaces.LayerPsi
 public import TopologyByExample.Spaces.LeftRay
 public import TopologyByExample.Spaces.ListWedge
 public import TopologyByExample.Spaces.LongCircle

@@ -185,6 +185,7 @@ public import TopologyByExample.Theorems.ExcludedPointTopologies
 public import TopologyByExample.Theorems.ExtremallyDisconnectedOrder
 public import TopologyByExample.Theorems.FanCardinality
 public import TopologyByExample.Theorems.FilterAttachment
+public import TopologyByExample.Theorems.FiniteCovers
 public import TopologyByExample.Theorems.FixedFree
 public import TopologyByExample.Theorems.FixedPlanes
 public import TopologyByExample.Theorems.FortSpaces
@@ -210,6 +211,7 @@ public import TopologyByExample.Theorems.KappaDowker.Normal
 public import TopologyByExample.Theorems.LinesWithOrigins
 public import TopologyByExample.Theorems.LinkedFilterRecursion
 public import TopologyByExample.Theorems.LiphamSeedProfiles
+public import TopologyByExample.Theorems.LocalHomotopy
 public import TopologyByExample.Theorems.LocalMoreCompact
 public import TopologyByExample.Theorems.LocalMoreMetric
 public import TopologyByExample.Theorems.LocalOrder
@@ -306,6 +308,7 @@ public import TopologyByExample.Theorems.TwinPoints
 public import TopologyByExample.Theorems.UltraconnectedMetacompact
 public import TopologyByExample.Theorems.UniformCone
 public import TopologyByExample.Theorems.UniqueSequentialLimits
+public import TopologyByExample.Theorems.WeakSphere
 public import TopologyByExample.Theorems.WeaklyLindelof
 public import TopologyByExample.Theorems.WeightBounds
 public import TopologyByExample.Theorems.WeightExamples
@@ -1527,6 +1530,9 @@ example : SeqCompactSpace TopologyByExample.LongRay :=
 -- long-ray: simply-connected = true
 example : SimplyConnectedSpace TopologyByExample.LongRay :=
     TopologyByExample.HomotopyMore.longRaySimple
+-- long-ray: weakly-contractible = true
+example : TopologyByExample.LocalHomotopy.WeakContractible (TopologyByExample.LongRay) :=
+    TopologyByExample.LocalHomotopy.longRay_weak
 -- long-ray: weakly-lindelof = false
 example : ¬(TopologyByExample.WeaklyLindelofSpace TopologyByExample.LongRay) :=
     TopologyByExample.WeaklyLindelofSpace.not_of_bounded TopologyByExample.LongRay.bddAbove_of_countable
@@ -1958,6 +1964,9 @@ example : Nonempty (OnePoint (TopologyByExample.LeftRay ⊕ TopologyByExample.Le
     inferInstance
 -- pseudocircle
 noncomputable example : TopologicalSpace TopologyByExample.Pseudocircle := inferInstance
+-- pseudocircle: abelian-fundamental-group = true
+example : TopologyByExample.AbelianFundamentalGroupSpace TopologyByExample.Pseudocircle :=
+    TopologyByExample.Pseudocircle.abelian
 -- pseudocircle: alexandrov = true
 example : AlexandrovDiscrete TopologyByExample.Pseudocircle :=
     inferInstance
@@ -1970,6 +1979,12 @@ example : ¬(TopologyByExample.BiconnectedSpace TopologyByExample.Pseudocircle) 
 -- pseudocircle: connected = true
 example : PreconnectedSpace TopologyByExample.Pseudocircle :=
     TopologyByExample.Pseudocircle.preconnectedSpace
+-- pseudocircle: euler-characteristic-zero = true
+example : TopologyByExample.EulerCharacteristicZeroSpace TopologyByExample.Pseudocircle :=
+    TopologyByExample.Pseudocircle.eulerZero
+-- pseudocircle: finite-fundamental-group = false
+example : ¬(TopologyByExample.FiniteFundamentalGroupSpace TopologyByExample.Pseudocircle) :=
+    TopologyByExample.Pseudocircle.not_finite
 -- pseudocircle: finite = true
 example : Finite TopologyByExample.Pseudocircle :=
     inferInstance
@@ -1994,9 +2009,27 @@ example : ¬(SimplyConnectedSpace TopologyByExample.Pseudocircle) :=
 -- pseudocircle: t0 = true
 example : T0Space TopologyByExample.Pseudocircle :=
     inferInstance
+-- pseudocircle: torsion-free-fundamental-group = true
+example : TopologyByExample.TorsionFreeFundamentalGroupSpace TopologyByExample.Pseudocircle :=
+    TopologyByExample.Pseudocircle.torsionFree
+-- pseudocircle: torsion-free-homology = true
+example : TopologyByExample.TorsionFreeHomologySpace TopologyByExample.Pseudocircle :=
+    TopologyByExample.Pseudocircle.torsionFreeHomology
+-- pseudocircle: trivial-first-homology = false
+example : ¬(TopologyByExample.TrivialFirstHomologySpace TopologyByExample.Pseudocircle) :=
+    TopologyByExample.Pseudocircle.not_trivialFirst
 -- Result pseudocircle/quotient-of-circle: A quotient of the circle
 noncomputable example := @TopologyByExample.Pseudocircle.isQuotientMap_ofCircle
 assert_standard_axioms TopologyByExample.Pseudocircle.isQuotientMap_ofCircle
+-- Result pseudocircle/first-homology: The first homology group has rank one
+noncomputable example := @TopologyByExample.Pseudocircle.h1
+assert_standard_axioms TopologyByExample.Pseudocircle.h1
+-- Result pseudocircle/higher-homology: Homology vanishes above degree one
+noncomputable example := @TopologyByExample.Pseudocircle.higher
+assert_standard_axioms TopologyByExample.Pseudocircle.higher
+-- Result pseudocircle/fundamental-group: The fundamental group is infinite cyclic
+noncomputable example := @TopologyByExample.Pseudocircle.fundamentalGroup
+assert_standard_axioms TopologyByExample.Pseudocircle.fundamentalGroup
 -- Condition nonempty of pseudocircle
 example : Nonempty TopologyByExample.Pseudocircle :=
     inferInstance

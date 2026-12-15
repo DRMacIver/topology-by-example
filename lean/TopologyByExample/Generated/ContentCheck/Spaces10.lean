@@ -78,12 +78,14 @@ public import TopologyByExample.Spaces.DomainTheoryFrontierSpaces
 public import TopologyByExample.Spaces.DomainTheorySpaces
 public import TopologyByExample.Spaces.DuplicateBranchSpace
 public import TopologyByExample.Spaces.ErdosStars
+public import TopologyByExample.Spaces.FiniteNonabelian
 public import TopologyByExample.Spaces.FortissimoCardinalities
 public import TopologyByExample.Spaces.GapGrid
 public import TopologyByExample.Spaces.Gustin
 public import TopologyByExample.Spaces.HausdorffNormalCompactParacompactSpaces
 public import TopologyByExample.Spaces.Helly
 public import TopologyByExample.Spaces.HewittTelophase
+public import TopologyByExample.Spaces.HyperKannan
 public import TopologyByExample.Spaces.IntervalTwoPoints
 public import TopologyByExample.Spaces.MichaelLine
 public import TopologyByExample.Spaces.MillerAttachmentSpaces
@@ -98,6 +100,7 @@ public import TopologyByExample.Spaces.OpenNatIndiscreteLoopCircle
 public import TopologyByExample.Spaces.OpenNatIndiscreteLoopCube
 public import TopologyByExample.Spaces.OpenNatSierpinskiCircle
 public import TopologyByExample.Spaces.OpenProblemFrontierSpaces
+public import TopologyByExample.Spaces.OpenSpectrum
 public import TopologyByExample.Spaces.ParacompactCantorChains
 public import TopologyByExample.Spaces.PolishLineGap
 public import TopologyByExample.Spaces.RadialMetric
@@ -165,6 +168,7 @@ public import TopologyByExample.Theorems.ConnectednessExtremes
 public import TopologyByExample.Theorems.CorkscrewMillerMainClosures
 public import TopologyByExample.Theorems.CorkscrewTreeHomeoFixed
 public import TopologyByExample.Theorems.CountableDispersionSet
+public import TopologyByExample.Theorems.CountableEndomorphisms
 public import TopologyByExample.Theorems.CountableOrdinalSpaces
 public import TopologyByExample.Theorems.CountableSpread
 public import TopologyByExample.Theorems.CoverMore
@@ -1734,6 +1738,17 @@ example : TopologyByExample.TorsionFreeHomologySpace (TopologyByExample.FigureEi
 -- figure-eight-cross-three-sphere: trivial-first-homology = false
 example : ¬(TopologyByExample.TrivialFirstHomologySpace (TopologyByExample.FigureEight × TopologyByExample.ThreeSphere)) :=
     TopologyByExample.GraphProducts.ThreeSphere.firstHomology
+-- figure-eight-spectrum
+noncomputable example : TopologicalSpace TopologyByExample.FigureEightSpectrum.Space := inferInstance
+-- Result figure-eight-spectrum/figure-eight: The figure-eight as a retract
+noncomputable example := @TopologyByExample.FigureEightSpectrum.figure_eight_retract
+assert_standard_axioms TopologyByExample.FigureEightSpectrum.figure_eight_retract
+-- Condition nonempty of figure-eight-spectrum
+example : Nonempty TopologyByExample.FigureEightSpectrum.Space :=
+    inferInstance
+-- Condition nontrivial of figure-eight-spectrum
+example : Nontrivial TopologyByExample.FigureEightSpectrum.Space :=
+    inferInstance
 -- gustin-sequence-space
 noncomputable example : TopologicalSpace TopologyByExample.Gustin := inferInstance
 -- gustin-sequence-space: biconnected = false
@@ -1883,6 +1898,26 @@ example : Nonempty TopologyByExample.HewittTelophase :=
     inferInstance
 -- Condition nontrivial of hewitt-telophase
 example : Nontrivial TopologyByExample.HewittTelophase :=
+    inferInstance
+-- hyper-kannan
+noncomputable example : TopologicalSpace TopologyByExample.HyperKannan.Space := inferInstance
+-- hyper-kannan: countable-endomorphisms = true
+example : TopologyByExample.CountableEndomorphisms TopologyByExample.HyperKannan.Space :=
+    TopologyByExample.HyperKannan.countableMaps
+-- hyper-kannan: hyperconnected = true
+example : PreirreducibleSpace TopologyByExample.HyperKannan.Space :=
+    TopologyByExample.HyperKannan.hyperconnected
+-- hyper-kannan: t1 = true
+example : T1Space TopologyByExample.HyperKannan.Space :=
+    inferInstance
+-- Result hyper-kannan/self-maps: Self-maps after coarsening the topology
+noncomputable example := @TopologyByExample.HyperKannan.rigid
+assert_standard_axioms TopologyByExample.HyperKannan.rigid
+-- Condition nonempty of hyper-kannan
+example : Nonempty TopologyByExample.HyperKannan.Space :=
+    inferInstance
+-- Condition nontrivial of hyper-kannan
+example : Nontrivial TopologyByExample.HyperKannan.Space :=
     inferInstance
 -- indiscrete-three-open-extension
 noncomputable example : TopologicalSpace (TopologyByExample.OpenExtension (WithTopology (Fin 3) ⊤)) := inferInstance
@@ -3004,6 +3039,38 @@ example : ¬(T25Space TopologyByExample.OpenProblemFrontierSpaces.SeqCompactNonU
 -- Condition nonempty of seq-compact-non-urysohn-hausdorff
 example : Nonempty TopologyByExample.OpenProblemFrontierSpaces.SeqCompactNonUrysohnHausdorff :=
     by nonempty_of_literal (TopologyByExample.OpenProblemFrontierSpaces.seqCompactNonUrysohnHausdorff_not_urysohn)
+-- sign-triple-symmetry-quotient
+noncomputable example : TopologicalSpace TopologyByExample.SignSymmetries.Space := inferInstance
+-- sign-triple-symmetry-quotient: abelian-fundamental-group = false
+example : ¬(TopologyByExample.AbelianFundamentalGroupSpace TopologyByExample.SignSymmetries.Space) :=
+    TopologyByExample.SignSymmetries.not_abelian
+-- sign-triple-symmetry-quotient: aspherical = false
+example : ¬(TopologyByExample.AsphericalSpace TopologyByExample.SignSymmetries.Space) :=
+    TopologyByExample.SignSymmetries.not_aspherical
+-- sign-triple-symmetry-quotient: finite-fundamental-group = true
+example : TopologyByExample.FiniteFundamentalGroupSpace TopologyByExample.SignSymmetries.Space :=
+    TopologyByExample.SignSymmetries.finiteFundamentalGroup
+-- sign-triple-symmetry-quotient: finite = true
+example : Finite TopologyByExample.SignSymmetries.Space :=
+    TopologyByExample.SignSymmetries.finite
+-- sign-triple-symmetry-quotient: path-connected = true
+example : TopologyByExample.PathPreconnectedSpace TopologyByExample.SignSymmetries.Space :=
+    TopologyByExample.SignSymmetries.path_connected
+-- sign-triple-symmetry-quotient: t0 = true
+example : T0Space TopologyByExample.SignSymmetries.Space :=
+    TopologyByExample.SignSymmetries.t0
+-- Result sign-triple-symmetry-quotient/covering: The action gives an eight-sheeted covering
+noncomputable example := @TopologyByExample.SignSymmetries.covering
+assert_standard_axioms TopologyByExample.SignSymmetries.covering
+-- Result sign-triple-symmetry-quotient/fundamental-group: The fundamental group is dihedral of order eight
+noncomputable example := @TopologyByExample.SignSymmetries.fundamentalGroup
+assert_standard_axioms TopologyByExample.SignSymmetries.fundamentalGroup
+-- Condition nonempty of sign-triple-symmetry-quotient
+example : Nonempty TopologyByExample.SignSymmetries.Space :=
+    TopologyByExample.SignSymmetries.nonempty
+-- Condition nontrivial of sign-triple-symmetry-quotient
+example : Nontrivial TopologyByExample.SignSymmetries.Space :=
+    TopologyByExample.SignSymmetries.nontrivial
 -- spec-reals
 noncomputable example : TopologicalSpace TopologyByExample.SpecRealSpace := inferInstance
 -- spec-reals: arc-connected = true

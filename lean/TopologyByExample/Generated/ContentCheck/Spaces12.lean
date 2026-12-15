@@ -76,6 +76,7 @@ public import TopologyByExample.Spaces.IrrationalCoordinateArcs
 public import TopologyByExample.Spaces.IrrationalCoordinateCategory
 public import TopologyByExample.Spaces.IrrationalCoordinatePlane
 public import TopologyByExample.Spaces.IrrationalCoordinateProperties
+public import TopologyByExample.Spaces.KannanBranches
 public import TopologyByExample.Spaces.LeftRay
 public import TopologyByExample.Spaces.LevelledHullCodedCylinder
 public import TopologyByExample.Spaces.LexicographicSquare
@@ -155,6 +156,7 @@ public import TopologyByExample.Theorems.CoordinateCardinalities
 public import TopologyByExample.Theorems.CountableComplementExtensionBiconnected
 public import TopologyByExample.Theorems.CountableComplementMetacompact
 public import TopologyByExample.Theorems.CountableDispersionSet
+public import TopologyByExample.Theorems.CountableEndomorphisms
 public import TopologyByExample.Theorems.CoverGames
 public import TopologyByExample.Theorems.CoverMore
 public import TopologyByExample.Theorems.CozeroComplements
@@ -1702,6 +1704,32 @@ example (required_pos_diamond : TopologyByExample.OrdinalCombinatorics.Diamond) 
 -- Condition nontrivial of ivanov-zd-square
 example (required_pos_diamond : TopologyByExample.OrdinalCombinatorics.Diamond) : Nontrivial (TopologyByExample.IvanovZdSquare.Space required_pos_diamond) :=
     TopologyByExample.IvanovZdSquare.nontrivial
+-- kannan-branches
+noncomputable example : TopologicalSpace TopologyByExample.KannanBranches.Space := inferInstance
+-- kannan-branches: countable-endomorphisms = true
+example : TopologyByExample.CountableEndomorphisms TopologyByExample.KannanBranches.Space :=
+    inferInstance
+-- kannan-branches: countable = true
+example : Countable TopologyByExample.KannanBranches.Space :=
+    inferInstance
+-- kannan-branches: k-lindelof = false
+example : ¬(TopologyByExample.CoverGames.CountableSubcover .compact TopologyByExample.KannanBranches.Space) :=
+    TopologyByExample.KannanBranches.not_kLindelof
+-- kannan-branches: t2 = true
+example : T2Space TopologyByExample.KannanBranches.Space :=
+    inferInstance
+-- Result kannan-branches/closed-fan: A closed copy of the branching fan
+noncomputable example := @TopologyByExample.KannanBranches.closed_embedding
+assert_standard_axioms TopologyByExample.KannanBranches.closed_embedding
+-- Result kannan-branches/self-maps: The only continuous self-maps are the identity and constants
+noncomputable example := @TopologyByExample.KannanBranches.rigid
+assert_standard_axioms TopologyByExample.KannanBranches.rigid
+-- Condition nonempty of kannan-branches
+example : Nonempty TopologyByExample.KannanBranches.Space :=
+    inferInstance
+-- Condition nontrivial of kannan-branches
+example : Nontrivial TopologyByExample.KannanBranches.Space :=
+    inferInstance
 -- klein-bottle-cross-sphere-stick
 noncomputable example : TopologicalSpace TopologyByExample.KleinProducts.Sphere.Stick := inferInstance
 -- klein-bottle-cross-sphere-stick: abelian-fundamental-group = false

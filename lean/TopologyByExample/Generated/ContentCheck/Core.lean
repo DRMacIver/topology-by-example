@@ -55,6 +55,7 @@ public import TopologyByExample.Operators.Wedge
 public import TopologyByExample.Spaces.CompactHausdorffBatch10NSVGammaN
 public import TopologyByExample.Spaces.CompactHausdorffBatch13SuslinNSV
 public import TopologyByExample.Spaces.ConcentricCircles
+public import TopologyByExample.Spaces.OpenSpectrum
 public import TopologyByExample.Theorems.AlexandrovSpaces
 public import TopologyByExample.Theorems.AlphaProperties
 public import TopologyByExample.Theorems.ArcConnectedness
@@ -3056,6 +3057,10 @@ example (X : Type u) [TopologicalSpace X] :
 -- pointwise-function-space
 example (X Y : Type u) [TopologicalSpace X] [TopologicalSpace Y] :
     TopologicalSpace (TopologyByExample.PointwiseFunctionSpace X Y) :=
+    inferInstance
+-- prime-open-filters
+example (X : Type u) [TopologicalSpace X] :
+    TopologicalSpace (TopologyByExample.OpenSpectrum X) :=
     inferInstance
 -- product
 example (X Y : Type u) [TopologicalSpace X] [TopologicalSpace Y] :

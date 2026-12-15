@@ -58,6 +58,7 @@ public import TopologyByExample.Spaces.HomeomorphismGroupSpaces
 public import TopologyByExample.Spaces.IndiscretePair
 public import TopologyByExample.Spaces.IrregularLattice
 public import TopologyByExample.Spaces.IrregularLatticeBernsteinSpace
+public import TopologyByExample.Spaces.KannanGrid
 public import TopologyByExample.Spaces.KatetovSubspace
 public import TopologyByExample.Spaces.KhalimskyOmegaOne
 public import TopologyByExample.Spaces.KnasterNyikosBouquet
@@ -98,6 +99,7 @@ public import TopologyByExample.Theorems.ArcConnectedness
 public import TopologyByExample.Theorems.ArcTransfers
 public import TopologyByExample.Theorems.BaloghCantorBouquetMainClosures
 public import TopologyByExample.Theorems.BelowMeasurable
+public import TopologyByExample.Theorems.BetaPairs
 public import TopologyByExample.Theorems.BingExampleGShrinking
 public import TopologyByExample.Theorems.BingSupport
 public import TopologyByExample.Theorems.BoundedClosedHausdorff
@@ -931,6 +933,9 @@ noncomputable example : TopologicalSpace TopologyByExample.FortTwoToC.Space := i
 -- fort-two-to-c: almost-discrete = true
 example : TopologyByExample.AlmostDiscreteSpace TopologyByExample.FortTwoToC.Space :=
     TopologyByExample.HomeoGroups.fortTwoToC_almostDiscrete
+-- fort-two-to-c: cardinality-2-to-c = true
+example : Cardinal.mk TopologyByExample.FortTwoToC.Space = 2 ^ Cardinal.continuum :=
+    TopologyByExample.FortTwoToC.cardinality
 -- fort-two-to-c: cardinality-at-most-2-to-c = true
 example : Cardinal.mk TopologyByExample.FortTwoToC.Space ≤ 2 ^ Cardinal.continuum :=
     TopologyByExample.CardinalityOnlyMainClosures.fortTwoToC_cardinalityAtMostTwoToC
@@ -1075,6 +1080,26 @@ example : TotallySeparatedSpace TopologyByExample.IrregularLattice :=
 -- Condition nonempty of irregular-lattice
 example : Nonempty TopologyByExample.IrregularLattice :=
     ⟨TopologyByExample.IrregularLattice.corner⟩
+-- kannan-grid
+noncomputable example : TopologicalSpace TopologyByExample.KannanGrid.Space := inferInstance
+-- kannan-grid: countable-endomorphisms = true
+example : TopologyByExample.CountableEndomorphisms TopologyByExample.KannanGrid.Space :=
+    TopologyByExample.KannanGrid.countableMaps
+-- kannan-grid: t2 = true
+example : T2Space TopologyByExample.KannanGrid.Space :=
+    inferInstance
+-- kannan-grid: torsion-homeomorphism-group = false
+example : ¬(TopologyByExample.TorsionHomeomorphismGroup TopologyByExample.KannanGrid.Space) :=
+    TopologyByExample.KannanGrid.not_torsion
+-- Result kannan-grid/self-maps: Continuous self-maps of the grid
+noncomputable example := @TopologyByExample.KannanGrid.continuous_iff
+assert_standard_axioms TopologyByExample.KannanGrid.continuous_iff
+-- Condition nonempty of kannan-grid
+example : Nonempty TopologyByExample.KannanGrid.Space :=
+    inferInstance
+-- Condition nontrivial of kannan-grid
+example : Nontrivial TopologyByExample.KannanGrid.Space :=
+    inferInstance
 -- kannan-limits
 noncomputable example : TopologicalSpace TopologyByExample.KannanLimits.Space := inferInstance
 -- kannan-limits: countable-endomorphisms = true

@@ -41,6 +41,7 @@ public import TopologyByExample.Spaces.CWWild
 public import TopologyByExample.Spaces.CWWildCylinder
 public import TopologyByExample.Spaces.CWWildOrbits
 public import TopologyByExample.Spaces.ClosureComplementOriginal
+public import TopologyByExample.Spaces.CocountableBouquet
 public import TopologyByExample.Spaces.CocountableRealCone
 public import TopologyByExample.Spaces.CocountableReals
 public import TopologyByExample.Spaces.CofiniteChains
@@ -87,6 +88,7 @@ public import TopologyByExample.Spaces.InterlaceCompact
 public import TopologyByExample.Spaces.IrrationalSlope
 public import TopologyByExample.Spaces.KnasterDeletedCorkscrewBouquet
 public import TopologyByExample.Spaces.KnasterRudinBouquet
+public import TopologyByExample.Spaces.LayerPsi
 public import TopologyByExample.Spaces.LeftRay
 public import TopologyByExample.Spaces.LexicographicDowkerCone
 public import TopologyByExample.Spaces.LexicographicHilbertCube
@@ -153,6 +155,7 @@ public import TopologyByExample.Theorems.BouquetClassical
 public import TopologyByExample.Theorems.BouquetClassicalProfiles
 public import TopologyByExample.Theorems.BroomOrbits
 public import TopologyByExample.Theorems.CWComplexProperties
+public import TopologyByExample.Theorems.CantorBendixsonRank
 public import TopologyByExample.Theorems.CardinalityAlephOne
 public import TopologyByExample.Theorems.CardinalityBoundCoverage
 public import TopologyByExample.Theorems.CardinalityOnlyMainClosures
@@ -174,6 +177,7 @@ public import TopologyByExample.Theorems.CompactOrbitExamples
 public import TopologyByExample.Theorems.CompactParacompactProfiles
 public import TopologyByExample.Theorems.CompactPathlessCone
 public import TopologyByExample.Theorems.CompactnessVariants
+public import TopologyByExample.Theorems.CompleteProperties
 public import TopologyByExample.Theorems.CompletelyNormalCoherent
 public import TopologyByExample.Theorems.ConeIntegers
 public import TopologyByExample.Theorems.Connectedness
@@ -240,6 +244,7 @@ public import TopologyByExample.Theorems.KappaDowker.Cardinals
 public import TopologyByExample.Theorems.KappaDowker.Normal
 public import TopologyByExample.Theorems.LinesWithOrigins
 public import TopologyByExample.Theorems.LinkedFilterRecursion
+public import TopologyByExample.Theorems.LocalHomotopy
 public import TopologyByExample.Theorems.LocalMoreBoundary
 public import TopologyByExample.Theorems.LocalMoreMetric
 public import TopologyByExample.Theorems.LocalProperties
@@ -723,6 +728,38 @@ example : Nonempty TopologyByExample.ClosedLongRayCPlus.Space :=
 -- Condition nontrivial of closed-long-ray-c-plus
 example : Nontrivial TopologyByExample.ClosedLongRayCPlus.Space :=
     TopologyByExample.ClosedLongRayCPlus.nontrivial
+-- cocountable-bouquet
+noncomputable example : TopologicalSpace TopologyByExample.CocountableBouquet.Space := inferInstance
+-- cocountable-bouquet: finitely-generated-fundamental-group = false
+example : ¬(TopologyByExample.FinitelyGeneratedFundamentalGroupSpace TopologyByExample.CocountableBouquet.Space) :=
+    TopologyByExample.CocountableBouquet.not_fg
+-- cocountable-bouquet: finitely-generated-homology = false
+example : ¬(TopologyByExample.FinitelyGeneratedHomologySpace TopologyByExample.CocountableBouquet.Space) :=
+    TopologyByExample.CocountableBouquet.not_fgHomology
+-- cocountable-bouquet: has-nontrivial-convergent-sequence = false
+example : ¬(TopologyByExample.HasNontrivialConvergentSequence TopologyByExample.CocountableBouquet.Space) :=
+    TopologyByExample.CocountableBouquet.not_sequence
+-- cocountable-bouquet: p-space = true
+example : TopologyByExample.PSpace TopologyByExample.CocountableBouquet.Space :=
+    TopologyByExample.CocountableBouquet.pSpace
+-- cocountable-bouquet: path-connected = true
+example : TopologyByExample.PathPreconnectedSpace TopologyByExample.CocountableBouquet.Space :=
+    TopologyByExample.CocountableBouquet.pathConnected
+-- cocountable-bouquet: semilocally-simply-connected = false
+example : ¬(TopologyByExample.LocalHomotopy.SemiSimple (TopologyByExample.CocountableBouquet.Space)) :=
+    TopologyByExample.CocountableBouquet.not_semiSimple
+-- cocountable-bouquet: trivial-first-homology = false
+example : ¬(TopologyByExample.TrivialFirstHomologySpace TopologyByExample.CocountableBouquet.Space) :=
+    TopologyByExample.CocountableBouquet.not_trivialFirstHomology
+-- Result cocountable-bouquet/characters: Infinitely many characters of the fundamental group
+noncomputable example := @TopologyByExample.CocountableBouquet.infinite_characters
+assert_standard_axioms TopologyByExample.CocountableBouquet.infinite_characters
+-- Condition nonempty of cocountable-bouquet
+example : Nonempty TopologyByExample.CocountableBouquet.Space :=
+    inferInstance
+-- Condition nontrivial of cocountable-bouquet
+example : Nontrivial TopologyByExample.CocountableBouquet.Space :=
+    inferInstance
 -- cofinite-real-chain
 noncomputable example : TopologicalSpace TopologyByExample.CofiniteRealChain := inferInstance
 -- cofinite-real-chain: arc-connected = true
@@ -1712,6 +1749,47 @@ example (required_pos_ch : Cardinal.continuum.{0} = Cardinal.aleph 1) : Nonempty
 -- Condition nontrivial of kunen-ch-corson-compactum
 example (required_pos_ch : Cardinal.continuum.{0} = Cardinal.aleph 1) : Nontrivial (TopologyByExample.KunenChCorson.Space required_pos_ch) :=
     TopologyByExample.KunenChCorson.nontrivial
+-- layer-psi
+noncomputable example : TopologicalSpace TopologyByExample.LayerPsi.Space := inferInstance
+-- layer-psi: compact-open-basis = true
+example : PrespectralSpace TopologyByExample.LayerPsi.Space :=
+    inferInstance
+-- layer-psi: finite-cantor-bendixson-rank = true
+example : TopologyByExample.FiniteCantorBendixsonRankSpace TopologyByExample.LayerPsi.Space :=
+    TopologyByExample.LayerPsi.finite_rank
+-- layer-psi: first-countable = true
+example : FirstCountableTopology TopologyByExample.LayerPsi.Space :=
+    inferInstance
+-- layer-psi: locally-countable = true
+example : TopologyByExample.LocallyCountableSpace TopologyByExample.LayerPsi.Space :=
+    inferInstance
+-- layer-psi: separable = true
+example : TopologicalSpace.SeparableSpace TopologyByExample.LayerPsi.Space :=
+    inferInstance
+-- layer-psi: strongly-zero-dimensional = false
+example : ¬(TopologyByExample.StronglyZeroDimensionalSpace TopologyByExample.LayerPsi.Space) :=
+    TopologyByExample.LayerPsi.not_strong
+-- layer-psi: t2 = true
+example : T2Space TopologyByExample.LayerPsi.Space :=
+    inferInstance
+-- layer-psi: zero-dimensional = true
+example : ZeroDimensionalSpace TopologyByExample.LayerPsi.Space :=
+    inferInstance
+-- Result layer-psi/adjacent-pairs: Oppositely coloured pairs with a common limiting height
+noncomputable example := @TopologyByExample.LayerPsi.track_exists
+assert_standard_axioms TopologyByExample.LayerPsi.track_exists
+-- Result layer-psi/almost-disjoint: Almost disjointness of the chosen sets
+noncomputable example := @TopologyByExample.LayerPsi.almost_disjoint
+assert_standard_axioms TopologyByExample.LayerPsi.almost_disjoint
+-- Result layer-psi/height: Continuous extension of height
+noncomputable example := @TopologyByExample.LayerPsi.continuous_height
+assert_standard_axioms TopologyByExample.LayerPsi.continuous_height
+-- Condition nonempty of layer-psi
+example : Nonempty TopologyByExample.LayerPsi.Space :=
+    inferInstance
+-- Condition nontrivial of layer-psi
+example : Nontrivial TopologyByExample.LayerPsi.Space :=
+    inferInstance
 -- left-ray-omega-one
 noncomputable example : TopologicalSpace TopologyByExample.LeftRay := inferInstance
 -- left-ray-omega-one: arc-connected = false

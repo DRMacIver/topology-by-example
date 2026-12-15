@@ -238,6 +238,7 @@ public import TopologyByExample.Theorems.KappaDowker.Normal
 public import TopologyByExample.Theorems.LinesWithOrigins
 public import TopologyByExample.Theorems.LinkedFilterRecursion
 public import TopologyByExample.Theorems.LiphamZfcHarvest
+public import TopologyByExample.Theorems.LocalHomotopy
 public import TopologyByExample.Theorems.LocalMoreCircle
 public import TopologyByExample.Theorems.LocalMoreCompact
 public import TopologyByExample.Theorems.LocalMoreMetric
@@ -245,6 +246,7 @@ public import TopologyByExample.Theorems.LocalMorePlanks
 public import TopologyByExample.Theorems.LocalOrder
 public import TopologyByExample.Theorems.LocalProperties
 public import TopologyByExample.Theorems.LongOrderArcs
+public import TopologyByExample.Theorems.LongPowerHomotopy
 public import TopologyByExample.Theorems.LowerSetTopology
 public import TopologyByExample.Theorems.MadPsiDevelopable
 public import TopologyByExample.Theorems.MediumCluster10MainClosures
@@ -1522,6 +1524,23 @@ example : Nonempty TopologyByExample.CountableDeletionApex :=
     inferInstance
 -- Condition nontrivial of countable-deletion-apex
 example : Nontrivial TopologyByExample.CountableDeletionApex :=
+    inferInstance
+-- countable-power-long-ray
+noncomputable example : TopologicalSpace (ℕ → TopologyByExample.LongRay) := inferInstance
+-- countable-power-long-ray: locally-simply-connected = true
+example : TopologyByExample.LocalHomotopy.LocalSimple ((ℕ → TopologyByExample.LongRay)) :=
+    TopologyByExample.LocalHomotopy.longRay_power_local
+-- countable-power-long-ray: semilocally-contractible = false
+example : ¬(TopologyByExample.LocalHomotopy.SemiContractible ((ℕ → TopologyByExample.LongRay))) :=
+    TopologyByExample.LocalHomotopy.longRay_power_not_semi
+-- countable-power-long-ray: weakly-contractible = true
+example : TopologyByExample.LocalHomotopy.WeakContractible ((ℕ → TopologyByExample.LongRay)) :=
+    TopologyByExample.LocalHomotopy.longRay_power_weak
+-- Condition nonempty of countable-power-long-ray
+example : Nonempty (ℕ → TopologyByExample.LongRay) :=
+    inferInstance
+-- Condition nontrivial of countable-power-long-ray
+example : Nontrivial (ℕ → TopologyByExample.LongRay) :=
     inferInstance
 -- countable-power-real-cofinite-fan
 noncomputable example : TopologicalSpace (ℕ → TopologyByExample.CorePowerTransfers.RealCofiniteFan) := inferInstance
