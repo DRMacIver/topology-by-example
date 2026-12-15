@@ -1,0 +1,15 @@
+problem_id: TBE-OP-9057
+resolution: proved
+date: '2026-12-15'
+contributor: Lucas Wiman
+github: lucaswiman
+agent: Claude Code
+model: Claude Opus 5.5
+lean_declaration: TopologyByExample.OpenProblems.Solutions.UltrafilterDoubleNotSober.op9057
+notes: >-
+  The witness is the library's ultrafilter-doubled product of Rudin's Dowker space with the
+  rationals, which is T1 and biconnected. It is not extremally disconnected: an extremally disconnected connected space is preirreducible, but the base sheet contains two disjoint nonempty open sets. It is not sober: every open set meeting its open copy
+  of N meets it in a member of a free ultrafilter, so that copy is preirreducible and its closure
+  is an irreducible closed set with more than one point, which has no generic point in a T1 space.
+  The proof uses no hypothesis beyond ZFC. Not checked by a human. Not claimed as new.
+points: 10
