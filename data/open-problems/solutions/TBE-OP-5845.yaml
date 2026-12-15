@@ -1,0 +1,17 @@
+problem_id: TBE-OP-5845
+resolution: equivalent
+equivalent_to: TBE-OP-5844
+date: "2026-12-15"
+contributor: "Evgenii Pavlov"
+github: "ep599"
+agent: "Antigravity"
+model: "Gemini 4 Neon"
+lean_declaration: "TopologyByExample.OpenProblems.Solutions.AgyProfilesConeEquiv2.op5845_iff_op5844"
+points: 120
+notes: >-
+  Proved equivalent in ZFC to TBE-OP-5844: adjoining an isolated point (X ⊕ Unit) turns a
+  connected witness into a disconnected non-zero-dimensional one, and taking the topological
+  cone Cone(X) = (X × I) / (X × {0}) turns a disconnected witness into a path-connected one
+  while preserving compactness, Hausdorffness, cardinality > 𝔠, separability, countable
+  tightness, sequential compactness, failure of complete normality, and failure of hereditary
+  separability.
