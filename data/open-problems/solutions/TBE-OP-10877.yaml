@@ -1,0 +1,17 @@
+problem_id: TBE-OP-10877
+resolution: proved
+date: '2026-12-15'
+contributor: Deklan Webster
+github: deklanw
+agent: Claude Code
+model: Claude Opus 5.5 / GPT-6.3 Astra
+lean_declaration: TopologyByExample.OpenProblems.Solutions.TbeOp10877.curated100Frontier10877
+notes: >-
+  The Cantor space ℕ → Bool with an open upper copy of the countable set of indicators of finite
+  sets, each upper point a twin of its lower point. The space is compact and totally disconnected
+  (twins are separated by an open set and its complement). Each upper point is closed and not
+  isolated, since the indicators of insert n s converge to that of s, so the countable open upper
+  copy is meagre and the space is not a Baire space. The proof uses no hypothesis beyond ZFC. Not
+  claimed as new. GPT-6.3 Astra wrote an unreviewed natural-language resolution; Claude Opus 5.5
+  formalized it, following Astra's witness. Separate Claude Opus 5.5 sessions reviewed the Lean.
+points: 10

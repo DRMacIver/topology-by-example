@@ -1,16 +1,19 @@
 ---
-name: Under CH a space of size continuum has cardinality $\aleph_1$
+name: Under CH every space of cardinality continuum has cardinality $\aleph_1$
 kind: implication
+axioms: [ch]
 hypotheses: [cardinality-c]
 conclusion: cardinality-aleph-one
-axioms: [ch]
 status: lean
-lean: TopologyByExample.Cardinals.mk_eq_aleph_one_of_ch
+lean: TopologyByExample.ForbiddenTriples.aleph_one_of_ch
+lean_proof: TopologyByExample.ForbiddenTriples.aleph_one_of_ch _ a1 h1
 ---
 ## Statement
 
-Assume the [continuum hypothesis](../axioms/ch.md). If $|X|=\mathfrak c$, then $|X|=\aleph_1$.
+Under the [continuum hypothesis](../axioms/ch.md), every space of
+[cardinality continuum](../properties/cardinality-c.md) has
+[cardinality $\aleph_1$](../properties/cardinality-aleph-one.md).
 
 ## Proof
 
-Substitute $\aleph_1$ for $\mathfrak c$ using the continuum hypothesis. $\blacksquare$
+Substitute $\mathfrak c=\aleph_1$ in $|X|=\mathfrak c$. $\blacksquare$

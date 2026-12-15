@@ -25,7 +25,7 @@ A tilde negates a property. The columns `ab`, `ac`, `bc` name spaces for the
 corresponding pairs of columns `a`, `b`, `c`. The same pair always uses the
 same space. Across the whole table there are 157 different space identifiers.
 
-For **T020** the assertion is that every pseudocompact Dieudonné-complete
+For [T020](../../content/theorems/dieudonne-complete-pseudocompact-implies-compact.md) the assertion is that every pseudocompact Dieudonné-complete
 space is compact. In a compatible complete uniformity, failure of total
 boundedness would allow an infinite separated sequence and hence an
 unbounded continuous function. The three ways to omit a condition are
@@ -56,7 +56,7 @@ orderability and local path connectedness).
   There are 82 such lemmas in 50 groups. Many different rows use the same
   mathematics with different ways of recognizing the hypotheses.
 * The [search record](leads.md) gives counterexamples, replacements,
-  the Menger product question and further formalization leads.
+  the Menger product question and four further results.
 
 ## How the models enter
 
@@ -128,19 +128,32 @@ From the repository root, with dependencies and the pinned Lean cache available,
 run
 
 ```sh
+uv run notes/forbidden-triples/publication.py --explain T020
 uv run notes/forbidden-triples/generate.py --check
 (cd lean && lake build --wfail TopologyByExample.ForbiddenTriples.Generated.Sharpness)
 uv run notes/forbidden-triples/audit.py --lean --explain T016
 ```
+
+[The publication check](publication.py) looks up each exclusion, including
+its exact signs and assumptions, in the **current** theorem records. The
+878 triples and 82 auxiliary results share 35 statements, giving 925
+distinct pages. Six of these already existed when the results were added.
+Use `--explain` with a row number or an auxiliary name such as `k6_1` to
+find its page. The check also verifies each named pair, each full example
+under CH, the additional space facts and the counterexamples in the search
+record against the current Lean-backed space profiles.
 
 [The audit](audit.py) rechecks the selection by SAT, checks the pair facts
 and spanning tree, and recomputes connectivity after deleting conditional
 rows. With `--lean` it also checks the exported statements directly
 against the Lean expressions in the property records. This gives 1,778
 type checks independent of the proof generator. Omit `--lean` to run
-without a Lean build and `--explain` for summary statistics. The audit reads the live
-content and catalogue, so future additions may make the comparison stricter.
-Use this revision to reproduce the counts.
+without a Lean build and `--explain` for summary statistics. The audit and proof generator
+read the [original inputs](baseline.py) from Git at
+`da64afa008eb2d7b49fa74125888501e4e11dec1`, before the implications were
+published. This keeps the new theorems out of their own proofs and novelty
+checks. If the commit is unavailable in a shallow clone, pass
+`--baseline PATH` pointing at a checkout of that revision.
 
 [The generator](generate.py) separately constructs proof terms from the
 canonical statements and the [subject modules](../../lean/TopologyByExample/ForbiddenTriples/).

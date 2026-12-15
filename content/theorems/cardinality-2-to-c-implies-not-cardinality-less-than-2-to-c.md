@@ -1,15 +1,18 @@
 ---
-name: Cardinality $2^{\mathfrak c}$ excludes a strict bound by $2^{\mathfrak c}$
+name: A space that has cardinality equal to $2^{\mathfrak c}$ does not have cardinality less than $2^{\mathfrak c}$
 kind: implication
-hypotheses: [cardinality-2-to-c]
+hypotheses:
+- cardinality-2-to-c
 conclusion: ~cardinality-less-than-2-to-c
 status: lean
-lean: TopologyByExample.Cardinals.power_not_lt_of_eq
+lean: TopologyByExample.ForbiddenTriples.c1_3
+lean_proof: (fun hn ↦ @TopologyByExample.ForbiddenTriples.c1_3 _ h1 hn)
 ---
 ## Statement
 
-If $|X|=2^{\mathfrak c}$, then $|X|<2^{\mathfrak c}$ is impossible.
+If a space $X$ [has cardinality equal to $2^{\mathfrak c}$](../properties/cardinality-2-to-c.md), then $X$ [does not have cardinality less than $2^{\mathfrak c}$](../properties/cardinality-less-than-2-to-c.md).
 
 ## Proof
 
-A cardinal cannot be strictly smaller than itself. $\blacksquare$
+If $|X|=2^{\mathfrak{c}}$, then $|X|<2^{\mathfrak{c}}$ would make
+a cardinal strictly smaller than itself. $\blacksquare$

@@ -356,19 +356,19 @@ set_option maxHeartbeats 0 in
 /-- The truth values of the full Boolean theory on a topological space. -/
 noncomputable def topologyRow (X : Type u) [TopologicalSpace X] : Row 307 := TopologyByExample.Generated.StudyTheory.topologyRow X
 end
-private theorem satisfies1955 (X : Type u) [TopologicalSpace X] (h_amb : TopologyByExample.CWComplexSpace X) : Satisfies [(⟨77, of_decide_eq_true rfl⟩, true)] (topologyRow X) :=
+private theorem satisfies2881 (X : Type u) [TopologicalSpace X] (h_amb : TopologyByExample.CWComplexSpace X) : Satisfies [(⟨77, of_decide_eq_true rfl⟩, true)] (topologyRow X) :=
   Satisfies.singleton_true (P := proposition X) (h_amb)
-private theorem satisfies1956 (X : Type u) [TopologicalSpace X] (h_amb : PreconnectedSpace X) : Satisfies [(⟨50, of_decide_eq_true rfl⟩, true)] (topologyRow X) :=
+private theorem satisfies2882 (X : Type u) [TopologicalSpace X] (h_amb : PreconnectedSpace X) : Satisfies [(⟨50, of_decide_eq_true rfl⟩, true)] (topologyRow X) :=
   Satisfies.singleton_true (P := proposition X) (h_amb)
-private theorem satisfies1957 (X : Type u) [TopologicalSpace X] (h_amb : CompactSpace X) : Satisfies [(⟨43, of_decide_eq_true rfl⟩, true)] (topologyRow X) :=
+private theorem satisfies2883 (X : Type u) [TopologicalSpace X] (h_amb : CompactSpace X) : Satisfies [(⟨43, of_decide_eq_true rfl⟩, true)] (topologyRow X) :=
   Satisfies.singleton_true (P := proposition X) (h_amb)
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
 theorem topology_satisfies (X : Type u) [TopologicalSpace X] (h_amb_0 : TopologyByExample.CWComplexSpace X) (h_amb_1 : PreconnectedSpace X) (h_amb_2 : CompactSpace X) : ∀ i, Satisfies (clauses i) (topologyRow X) := fun i ↦
-  if h : i.val < 1955 then by
+  if h : i.val < 2881 then by
     rw [clauses, dite_eq_left h]
     exact TopologyByExample.Generated.StudyTheory.topology_satisfies X ⟨i.val, h⟩
-  else if h0 : i.val < 1956 then Eq.subst (motive := fun j ↦ Satisfies (clauses j) (topologyRow X)) (Fin.ext (Nat.le_antisymm (Nat.le_of_lt_succ h0) (Nat.not_lt.mp h)) : i = ⟨1955, of_decide_eq_true rfl⟩).symm (satisfies1955 X h_amb_0) else if h1 : i.val < 1957 then Eq.subst (motive := fun j ↦ Satisfies (clauses j) (topologyRow X)) (Fin.ext (Nat.le_antisymm (Nat.le_of_lt_succ h1) (Nat.not_lt.mp h0)) : i = ⟨1956, of_decide_eq_true rfl⟩).symm (satisfies1956 X h_amb_1) else Eq.subst (motive := fun j ↦ Satisfies (clauses j) (topologyRow X)) (Fin.ext (Nat.le_antisymm (Nat.le_of_lt_succ i.isLt) (Nat.not_lt.mp h1)) : i = ⟨1957, of_decide_eq_true rfl⟩).symm (satisfies1957 X h_amb_2)
+  else if h0 : i.val < 2882 then Eq.subst (motive := fun j ↦ Satisfies (clauses j) (topologyRow X)) (Fin.ext (Nat.le_antisymm (Nat.le_of_lt_succ h0) (Nat.not_lt.mp h)) : i = ⟨2881, of_decide_eq_true rfl⟩).symm (satisfies2881 X h_amb_0) else if h1 : i.val < 2883 then Eq.subst (motive := fun j ↦ Satisfies (clauses j) (topologyRow X)) (Fin.ext (Nat.le_antisymm (Nat.le_of_lt_succ h1) (Nat.not_lt.mp h0)) : i = ⟨2882, of_decide_eq_true rfl⟩).symm (satisfies2882 X h_amb_1) else Eq.subst (motive := fun j ↦ Satisfies (clauses j) (topologyRow X)) (Fin.ext (Nat.le_antisymm (Nat.le_of_lt_succ i.isLt) (Nat.not_lt.mp h1)) : i = ⟨2883, of_decide_eq_true rfl⟩).symm (satisfies2883 X h_amb_2)
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
 theorem topology_coverage (X : Type u) [TopologicalSpace X] (h_amb_0 : TopologyByExample.CWComplexSpace X) (h_amb_1 : PreconnectedSpace X) (h_amb_2 : CompactSpace X) : ∃ j, (fun i ↦ topologyRow X (projection i)) = candidates j :=

@@ -11,6 +11,7 @@ public import TopologyByExample.Axioms.Diamond
 public import TopologyByExample.Axioms.SetTheoryFoundation
 public import TopologyByExample.Axioms.TowerNumber
 public import TopologyByExample.Cardinals.Sizes
+public import TopologyByExample.ForbiddenTriples.LocalCharts
 public import TopologyByExample.Operators.ClosedExtension
 public import TopologyByExample.Operators.CofinitePoint
 public import TopologyByExample.Operators.CofiniteRefinement
@@ -2345,6 +2346,9 @@ example : TopologyByExample.RigidSpace Unit :=
 -- one-point-space: subsingleton = true
 example : Subsingleton Unit :=
     inferInstance
+-- one-point-space: topological-manifold-with-boundary = true
+example : TopologyByExample.LocalModels.Manifold true Unit :=
+    TopologyByExample.ForbiddenTriples.point_manifold
 -- Condition nonempty of one-point-space
 example : Nonempty Unit :=
     inferInstance

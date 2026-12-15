@@ -76,8 +76,10 @@ SPACE_SHARD_COUNT = 16
 GENERATOR = "tools/gen_content_check.py"
 SLICE_GENERATED = LEAN_DIR / "TopologyByExample" / "Generated" / "SliceCheck.lean"
 SLICE_GENERATED_MODULE = "TopologyByExample.Generated.SliceCheck"
-#: Hand-written Lean directories to index for the generated imports.
-HAND_WRITTEN_DIRS = ("Axioms", "Cardinals", "Operators", "Spaces", "Theorems")
+#: Hand-written Lean the content may name: every module under these directories is imported.
+# The triple proofs include generated corollaries. Like the hand-written
+# lemmas they use, these are upstream of the canonical content checks.
+HAND_WRITTEN_DIRS = ("Axioms", "Cardinals", "ForbiddenTriples", "Operators", "Spaces", "Theorems")
 #: Mathlib's per-command style linters for hand-written source, switched off in large generated
 #: modules: over thousands of generated declarations they are a large share of elaboration
 #: (``dupNamespace`` rescans every declaration range in the file, so it is quadratic). Generated
@@ -994,9 +996,13 @@ def render_content_files(
     if any(ln.startswith("example ") for ln in derived_lines):
         derived_mod = f"{GENERATED_MODULE}.DerivedCases"
         derived_extra: set[str] = set()
-        derived_text = "\n".join(derived_lines)
-        for sid, sp in c.spaces.items():
-            if sp.lean and sp.lean.get("module") and f"Derived case of {sid}/" in derived_text:
+        # The proof text can be many megabytes. Index the case headers once.
+        prefix = "-- Derived case of "
+        derived_spaces = {line[len(prefix):].partition("/")[0]
+                          for line in derived_lines if line.startswith(prefix)}
+        for sid in sorted(derived_spaces):
+            sp = c.spaces[sid]
+            if sp.lean and sp.lean.get("module"):
                 derived_extra.add(sp.lean["module"])
                 for arg in sp.args:
                     asp = c.spaces[arg]

@@ -1,0 +1,21 @@
+problem_id: TBE-OP-9814
+resolution: proved
+date: '2026-12-15'
+contributor: Deklan Webster
+github: deklanw
+agent: Claude Code
+model: Claude Opus 5.5 / GPT-6.3 Astra
+lean_declaration: TopologyByExample.OpenProblems.Solutions.TbeOp9814.curated100Frontier9814
+notes: >-
+  The Cantor set ℕ → Bool with the countable-complement extension of its topology: a set is open
+  when each of its points has a Cantor neighbourhood contained in it up to countably many points.
+  Clopen cylinders stay clopen, so the space is totally separated. An open cover of a subset
+  reduces, through the corresponding Cantor neighbourhoods, to a countable subcover up to a
+  countable remainder, so the space is hereditarily Lindelöf. Countable sets are closed and Cantor
+  neighbourhoods are uncountable, so a point lies in the closure of its complement but not in the
+  closure of any countable part of it: the tightness is not countable. The proof uses no hypothesis
+  beyond ZFC. Not claimed as new. GPT-6.3 Astra wrote an unreviewed natural-language resolution with
+  a different witness (countably many copies of Moore's L-space with an added point); Claude Opus
+  5.5 found the witness above as a repair and formalized it. Separate Claude Opus 5.5 sessions
+  reviewed the Lean.
+points: 10

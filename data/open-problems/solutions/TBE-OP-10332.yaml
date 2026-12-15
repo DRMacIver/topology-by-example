@@ -1,0 +1,18 @@
+problem_id: TBE-OP-10332
+resolution: proved
+date: '2026-12-15'
+contributor: Deklan Webster
+github: deklanw
+agent: Claude Code
+model: Claude Opus 5.5 / GPT-6.3 Astra
+lean_declaration: TopologyByExample.OpenProblems.Solutions.TbeOp10332.curated100Frontier10332
+notes: >-
+  The rationals with the empty set and the sets whose complement is compact in the usual topology as
+  open sets. Every open set is usually open, so the space is compact; translations are
+  homeomorphisms, so it is homogeneous and, being compact, locally relatively compact. A compact
+  subset is closed in the usual topology, so a compact neighbourhood of 0 missing 1 would make 1 an
+  interior point of a usually compact set of rationals, which has empty interior: the space is not
+  locally compact. The proof uses no hypothesis beyond ZFC. Not claimed as new. GPT-6.3 Astra wrote
+  an unreviewed natural-language resolution; Claude Opus 5.5 formalized it, following Astra's
+  witness. Separate Claude Opus 5.5 sessions reviewed the Lean.
+points: 10

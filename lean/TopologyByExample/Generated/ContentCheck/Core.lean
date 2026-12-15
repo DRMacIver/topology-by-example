@@ -1189,7 +1189,7 @@ example (X : Type u) [TopologicalSpace X] : Prop :=
     T25Space X
 -- van-douwen-d-space
 example (X : Type u) [TopologicalSpace X] : Prop :=
-    TopologyByExample.VanDouwenDSpace X
+    TopologyByExample.VanDouwenDSpace (X)
 -- w-space
 example (X : Type u) [TopologicalSpace X] : Prop :=
     TopologyByExample.WSpace X
