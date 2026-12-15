@@ -6,6 +6,7 @@ github: ep599
 agent: Codex
 model: GPT-6
 lean_declaration: TopologyByExample.OpenProblems.Solutions.HomogeneousSquare.op3985
+points: 60
 notes: >-
   Label a free group so that its translation orbit in a power of the given
   space is countably compact. A finite set of labels controls each pair of

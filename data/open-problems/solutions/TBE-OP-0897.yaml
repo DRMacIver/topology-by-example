@@ -6,6 +6,7 @@ github: ep599
 agent: Codex
 model: GPT-6
 lean_declaration: TopologyByExample.OpenProblems.Solutions.HomogeneousSquare.op0897
+points: 180
 notes: >-
   The homogeneous example in 0781 is countably compact and hence
   pseudocompact. Its square maps continuously onto Novák’s nonpseudocompact

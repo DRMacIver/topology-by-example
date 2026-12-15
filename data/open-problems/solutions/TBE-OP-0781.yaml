@@ -6,6 +6,7 @@ github: ep599
 agent: Codex
 model: GPT-6
 lean_declaration: TopologyByExample.OpenProblems.Solutions.HomogeneousSquare.op0781
+points: 180
 notes: >-
   Apply the homogeneous retraction theorem of 3985 to Novák’s countably
   compact space. The square of the resulting homogeneous space maps
