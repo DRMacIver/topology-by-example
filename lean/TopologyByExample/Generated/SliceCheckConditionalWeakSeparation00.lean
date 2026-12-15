@@ -32,6 +32,8 @@ public import TopologyByExample.Spaces.CWWildOrbits
 public import TopologyByExample.Spaces.CollapsedBernstein
 public import TopologyByExample.Spaces.OpenNatBernsteinIndiscrete
 public import TopologyByExample.Spaces.Plane
+public import TopologyByExample.Spaces.Presentation.Cells
+public import TopologyByExample.Spaces.Presentation.ConeHomology
 public import TopologyByExample.Spaces.PuncturedFedorchuk
 public import TopologyByExample.Spaces.RayExtensionBernsteinCone
 public import TopologyByExample.Spaces.RealLine

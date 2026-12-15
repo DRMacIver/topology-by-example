@@ -55,6 +55,7 @@ import TopologyByExample.Spaces.NoetherianTests
 import TopologyByExample.Spaces.OmegaOne
 import TopologyByExample.Spaces.OmegaOnePower
 import TopologyByExample.Spaces.OpenNatIndiscreteLoopCube
+import TopologyByExample.Spaces.Presentation.Cells
 import TopologyByExample.Spaces.RationalSequence
 import TopologyByExample.Spaces.RationalSequenceCompactification
 import TopologyByExample.Spaces.RigidContinuumCube

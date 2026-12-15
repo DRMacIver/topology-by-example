@@ -98,6 +98,7 @@ import TopologyByExample.Spaces.OpenNatIndiscreteLoopCube
 import TopologyByExample.Spaces.OpenNatSierpinskiCircle
 import TopologyByExample.Spaces.OverlappingInterval
 import TopologyByExample.Spaces.PosetTwoZeros
+import TopologyByExample.Spaces.Presentation.Cells
 import TopologyByExample.Spaces.PseudoArc
 import TopologyByExample.Spaces.Pseudocircle
 import TopologyByExample.Spaces.PuncturedFanUltrafilterAttachment

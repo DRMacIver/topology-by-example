@@ -17,14 +17,14 @@
 - id: metric
   name: Other metrizable spaces
   spaces: [rationals, cantor-set, real-power, punctured-real-power, antipodal-sequences, hilbert-cube, rationals-power, baire-space,
-           baire-metric-c, finite-support-sequences, special-luzin-set, generic-luzin-set, reciprocal-sequence-and-interval, punctured-open-interval, three-real-lines, four-real-lines, two-closed-intervals, three-closed-intervals, two-closed-rays-and-interval, two-closed-rays-and-two-intervals, two-closed-rays-interval-and-point, closure-fourteen-set-example, fourteen-set-original, fourteen-set-complement, closed-interval-two-points, duncan-space, irrational-coordinate-plane, hyperbolic-region, real-line-plus-point, real-line-times-naturals, rationals-times-discrete-reals]
+           baire-metric-c, finite-support-sequences, special-luzin-set, generic-luzin-set, refined-generic-luzin, paired-luzin, reciprocal-sequence-and-interval, punctured-open-interval, three-real-lines, four-real-lines, two-closed-intervals, three-closed-intervals, two-closed-rays-and-interval, two-closed-rays-and-two-intervals, two-closed-rays-interval-and-point, closure-fourteen-set-example, fourteen-set-original, fourteen-set-complement, closed-interval-two-points, duncan-space, irrational-coordinate-plane, hyperbolic-region, real-line-plus-point, real-line-times-naturals, rationals-times-discrete-reals]
 - id: continuum-products
   name: Infinite products and subspaces
   spaces: [sigma-product-real-lines, countable-box-product-reals, naturals-continuum-power, naturals-supercontinuum-power, continuum-cube, cantor-cube-two-to-c, large-cantor-cube, tychonoff-cube-two-to-c, helly-space, omega-one-times-continuum-cube, long-ray-times-continuum-cube, countable-power-long-ray, countable-power-figure-eight]
 - id: set-topologies
   name: Discrete, indiscrete, cofinite and cocountable
   spaces: [discrete-spaces, indiscrete-spaces, finite-block-partition, sum-finite-stars, odd-even, deleted-integer, doubled-discrete-reals, double-pointed-reals, countable-sum-sierpinski,
-           cofinite-topology, cocountable-topology, singular-toronto, double-pointed-cocountable, hart-modified-cocountable,
+           cofinite-topology, cocountable-topology, singular-toronto, toronto-rows, lower-toronto, double-pointed-cocountable, hart-modified-cocountable,
            uniform-cone-cocountable-reals]
 - id: point-topologies
   name: Particular point, excluded point and Fort spaces
@@ -103,8 +103,8 @@
            nested-angles, infinite-cage, wheel-detached-spokes, integer-broom, bernstein-connected-set]
 - id: counterexamples
   name: Other counterexamples
-  spaces: [kannan-rajagopalan-hart, kannan-fan, kannan-limits, kannan-branches, kannan-grid, forward-grid, hyper-kannan, few-maps-limits, homogeneous-block-tree, homogeneous-star-extension, large-block-tree-power, large-block-tree-double-power, marked-block-tree, rigid-block-tree, fan-block-tree, branching-line, scheduled-line, incidence-chain, incidence-cycles, two-limit-sequence, twin-ultrafilter-limits, two-limit-lattice, converging-sequence-non-hausdorff, mysior-space, mysior-plane, solomon-scattered,
-           vaughan-space, todorcevic-strong-s-space, todorcevic-corson-compact, ellentuck-topology, gao-space, mad-psi-space, layer-psi, stone-cech-remainder, weak-p-point-deletion, gillman-jerison-lambda, complete-erdos-space, weak-hilbert-space, erdos-space, bing-example-g, bing-example-h, michael-bing-subspace, rudin-dowker-space, rudin-dowker-sum-bing-g, carvalho-rodrigues-dowker-p-space, nyikos-diamond-dowker, good-dowker-manifold, rudin-realcompactification, fraga-rodrigues-countably-compact-group, fraga-rodrigues-wallace-semigroup,
+  spaces: [kannan-rajagopalan-hart, kannan-fan, kannan-limits, kannan-branches, kannan-grid, forward-grid, hyper-kannan, few-maps-limits, homogeneous-block-tree, homogeneous-star-extension, paired-plane, paired-plane-tree, large-block-tree-power, large-block-tree-double-power, marked-block-tree, rigid-block-tree, fan-block-tree, branching-line, scheduled-line, incidence-chain, incidence-cycles, two-limit-sequence, twin-ultrafilter-limits, two-limit-lattice, converging-sequence-non-hausdorff, mysior-space, mysior-plane, solomon-scattered,
+           vaughan-space, todorcevic-strong-s-space, todorcevic-corson-compact, ellentuck-topology, gao-space, mad-psi-space, layer-psi, stone-cech-remainder, weak-p-point-deletion, gillman-jerison-lambda, complete-erdos-space, weak-hilbert-space, branch-vectors, erdos-space, bing-example-g, bing-example-h, michael-bing-subspace, rudin-dowker-space, rudin-dowker-sum-bing-g, carvalho-rodrigues-dowker-p-space, nyikos-diamond-dowker, good-dowker-manifold, rudin-realcompactification, fraga-rodrigues-countably-compact-group, fraga-rodrigues-wallace-semigroup,
            power-set-erdos-star, double-power-set-erdos-star, rudin-cyclic-monotonically-normal-space, tsaban-space, uniform-cone-bing-example-h, marked-word-space]
 - id: franklin-rajagopalan
   name: Franklin–Rajagopalan spaces
@@ -150,7 +150,7 @@
 - id: domains-and-non-hausdorff
   name: Domains, Scott topologies, and non-Hausdorff $T_0$ spaces
   spaces: [hofmann-lawson-space, johnstone-dcpo, nat-top-scott, omega-one-succ-scott,
-           finite-support-scott, power-nat-scott, sierpinski-continuum-power, real-scott, unit-interval-scott, two-chains-top-scott, two-chain-scott-circles, descending-circles,
+           finite-support-scott, power-nat-scott, sierpinski-continuum-power, real-scott, unit-interval-scott, two-chains-top-scott, two-chain-scott-circles, descending-circles, point-star-real-projective-plane, projective-plane-star-plus-figure-eight, cocountable-copies-circle, cocountable-copies-real-projective-plane,
            two-omega-one-top-scott, omega-one-top-noetherian, nat-upper-alexandrov, nat-upper-closed-extension,
            nat-two-tops-alexandrov, omega-one-two-copies-alexandrov, non-coherent-alexandrov,
            almost-disjoint-noetherian-nat, selector-topology, spec-reals, figure-eight-spectrum, khalimsky-omega-one,

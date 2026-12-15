@@ -97,6 +97,8 @@ public import TopologyByExample.Spaces.OmegaOneTimesSuccessor
 public import TopologyByExample.Spaces.OpcHewittCondensations
 public import TopologyByExample.Spaces.OpenNatBernsteinIndiscrete
 public import TopologyByExample.Spaces.PowerCardinalities
+public import TopologyByExample.Spaces.Presentation.Cells
+public import TopologyByExample.Spaces.Presentation.ConeHomology
 public import TopologyByExample.Spaces.PuncturedFanUltrafilterAttachment
 public import TopologyByExample.Spaces.PuncturedInterval
 public import TopologyByExample.Spaces.RationalAffinePlaneCoLineSpace
@@ -114,6 +116,7 @@ public import TopologyByExample.Spaces.StarMetrization
 public import TopologyByExample.Spaces.SuslinCantorCone
 public import TopologyByExample.Spaces.SuslinLine
 public import TopologyByExample.Spaces.SwingleProfiles
+public import TopologyByExample.Spaces.TorontoRows
 public import TopologyByExample.Spaces.TsabanDSpace
 public import TopologyByExample.Spaces.UltrafilterCorkscrewTreeSpaces
 public import TopologyByExample.Spaces.VanMill.All
@@ -182,6 +185,7 @@ public import TopologyByExample.Theorems.DispersionSetOnlyMainClosures
 public import TopologyByExample.Theorems.DomainTheoryMainClosures
 public import TopologyByExample.Theorems.DomainTheoryOperatorTransfers
 public import TopologyByExample.Theorems.DomainTheoryProperties
+public import TopologyByExample.Theorems.Door
 public import TopologyByExample.Theorems.DoubleJones
 public import TopologyByExample.Theorems.Dowker
 public import TopologyByExample.Theorems.DowkerAlephTwo.Ordinals
@@ -2512,6 +2516,29 @@ example : TopologyByExample.TorsionFreeHomologySpace TopologyByExample.ThreeSphe
     TopologyByExample.CWManifolds.threeSphere_torsionFreeHomology
 -- Condition nonempty of three-sphere
 example : Nonempty TopologyByExample.ThreeSphere :=
+    inferInstance
+-- toronto-rows
+noncomputable example : TopologicalSpace TopologyByExample.TorontoRows.Space := inferInstance
+-- toronto-rows: alpha-4 = false
+example : ¬(TopologyByExample.Alpha.Space .four TopologyByExample.TorontoRows.Space) :=
+    TopologyByExample.TorontoRows.not_alpha_four
+-- toronto-rows: t1 = true
+example : T1Space TopologyByExample.TorontoRows.Space :=
+    inferInstance
+-- toronto-rows: toronto = true
+example : TopologyByExample.TorontoSpace TopologyByExample.TorontoRows.Space :=
+    TopologyByExample.TorontoRows.toronto
+-- Result toronto-rows/cardinality: Cardinality of the union of the rows
+noncomputable example := @TopologyByExample.TorontoRows.size
+assert_standard_axioms TopologyByExample.TorontoRows.size
+-- Result toronto-rows/convergence: Convergence and the number of occupied rows
+noncomputable example := @TopologyByExample.TorontoRows.converges_iff
+assert_standard_axioms TopologyByExample.TorontoRows.converges_iff
+-- Condition nonempty of toronto-rows
+example : Nonempty TopologyByExample.TorontoRows.Space :=
+    inferInstance
+-- Condition nontrivial of toronto-rows
+example : Nontrivial TopologyByExample.TorontoRows.Space :=
     inferInstance
 -- ultrafilter-baire-extension
 noncomputable example : TopologicalSpace TopologyByExample.UltrafilterBaireExtension := inferInstance

@@ -48,6 +48,7 @@ public import TopologyByExample.Spaces.Circle
 public import TopologyByExample.Spaces.CircleTwoOrigins
 public import TopologyByExample.Spaces.ClosureComplementOriginal
 public import TopologyByExample.Spaces.CocountableAttachment
+public import TopologyByExample.Spaces.CocountableCopies
 public import TopologyByExample.Spaces.CocountableFibreProperties
 public import TopologyByExample.Spaces.CocountableFibreSpace
 public import TopologyByExample.Spaces.CofiniteNat
@@ -120,6 +121,8 @@ public import TopologyByExample.Spaces.OmegaOnePower
 public import TopologyByExample.Spaces.OpenNatBernsteinIndiscrete
 public import TopologyByExample.Spaces.OpenNatIndiscreteLoopCircle
 public import TopologyByExample.Spaces.PowerCardinalities
+public import TopologyByExample.Spaces.Presentation.Cells
+public import TopologyByExample.Spaces.Presentation.ConeHomology
 public import TopologyByExample.Spaces.PuncturedInterval
 public import TopologyByExample.Spaces.RayExtensionBernsteinCone
 public import TopologyByExample.Spaces.RealExtensions
@@ -678,6 +681,11 @@ example : Nonempty TopologyByExample.ClosedOrdinalCPlus.Space :=
 -- Condition nontrivial of closed-ordinal-c-plus
 example : Nontrivial TopologyByExample.ClosedOrdinalCPlus.Space :=
     TopologyByExample.ClosedOrdinalCPlus.nontrivial
+-- cocountable-copies-real-projective-plane
+noncomputable example : TopologicalSpace (TopologyByExample.CocountableCopies (TopologyByExample.RealProjectivePlane)) := inferInstance
+-- Condition nonempty of cocountable-copies-real-projective-plane
+example : Nonempty (TopologyByExample.CocountableCopies (TopologyByExample.RealProjectivePlane)) :=
+    inferInstance
 -- cocountable-fibre-attachment
 noncomputable example : TopologicalSpace TopologyByExample.CocountableFibre.RealSpace := inferInstance
 -- cocountable-fibre-attachment: anticompact = true

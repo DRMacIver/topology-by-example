@@ -126,6 +126,7 @@ import TopologyByExample.Spaces.OpenNatBernsteinIndiscrete
 import TopologyByExample.Spaces.OpenNatIndiscreteLoopCube
 import TopologyByExample.Spaces.OpenProblemFrontierSpaces
 import TopologyByExample.Spaces.ParacompactCantorChains
+import TopologyByExample.Spaces.Presentation.Cells
 import TopologyByExample.Spaces.RadialMetric
 import TopologyByExample.Spaces.RadialPlane
 import TopologyByExample.Spaces.RationalSequence

@@ -37,6 +37,7 @@ public import TopologyByExample.Operators.WedgeBlowUpCovering
 public import TopologyByExample.Operators.WedgeDomain
 public import TopologyByExample.Spaces.AntipodalSequences
 public import TopologyByExample.Spaces.BlockTrees
+public import TopologyByExample.Spaces.BranchVectors
 public import TopologyByExample.Spaces.CWCompactLandmarks
 public import TopologyByExample.Spaces.CWManifoldLandmarks
 public import TopologyByExample.Spaces.CWThetaProductsCircle
@@ -44,6 +45,7 @@ public import TopologyByExample.Spaces.CWWild
 public import TopologyByExample.Spaces.CWWildCylinder
 public import TopologyByExample.Spaces.CWWildOrbits
 public import TopologyByExample.Spaces.CocountableBouquet
+public import TopologyByExample.Spaces.CocountableCopies
 public import TopologyByExample.Spaces.CofiniteSigns
 public import TopologyByExample.Spaces.ColumnLimitProfile
 public import TopologyByExample.Spaces.CompactHausdorffBatch4Independence
@@ -65,7 +67,10 @@ public import TopologyByExample.Spaces.MisraPart04
 public import TopologyByExample.Spaces.MisraPart05
 public import TopologyByExample.Spaces.OpenSpectrum
 public import TopologyByExample.Spaces.OrbitPairs
+public import TopologyByExample.Spaces.PointStar
 public import TopologyByExample.Spaces.PowerCardinalities
+public import TopologyByExample.Spaces.Presentation.Cells
+public import TopologyByExample.Spaces.Presentation.ConeHomology
 public import TopologyByExample.Spaces.PsiPseudocompact
 public import TopologyByExample.Spaces.PuncturedTori
 public import TopologyByExample.Spaces.RealExtensions
@@ -145,6 +150,7 @@ public import TopologyByExample.Theorems.ChoquetPairs
 public import TopologyByExample.Theorems.ClopenComposition
 public import TopologyByExample.Theorems.ClopenExamples
 public import TopologyByExample.Theorems.ClopenLocalization
+public import TopologyByExample.Theorems.ClosedCompactTests
 public import TopologyByExample.Theorems.ClosedCoverTransfers
 public import TopologyByExample.Theorems.ClosedDiscreteContinuum
 public import TopologyByExample.Theorems.ClosedDiscreteNaturals
@@ -293,6 +299,7 @@ public import TopologyByExample.Theorems.GenericPoints
 public import TopologyByExample.Theorems.GoSpaceAndStronglyParacompact
 public import TopologyByExample.Theorems.GoodManifoldPairs
 public import TopologyByExample.Theorems.GridProperties
+public import TopologyByExample.Theorems.GroupPowerCharts
 public import TopologyByExample.Theorems.HSpaceProducts
 public import TopologyByExample.Theorems.HalfLineCharts
 public import TopologyByExample.Theorems.HarvestedImplications
@@ -1077,6 +1084,25 @@ assert_standard_axioms TopologyByExample.RadialMore.Pseudo.of_closedEmbedding
 -- closure-cardinality-character: Closure cardinality from local character
 noncomputable example := @TopologyByExample.CardinalFunctions.cardinal_closure_le_power
 assert_standard_axioms TopologyByExample.CardinalFunctions.cardinal_closure_le_power
+-- cocountable-copies-finite-fundamental-group: Finiteness of fundamental groups of cocountable copies
+example (X : Type u) [TopologicalSpace X] :
+    ((TopologyByExample.FiniteFundamentalGroupSpace (TopologyByExample.CocountableCopies X)) → (TopologyByExample.FiniteFundamentalGroupSpace X)) ∧ ((TopologyByExample.FiniteFundamentalGroupSpace X) → (TopologyByExample.FiniteFundamentalGroupSpace (TopologyByExample.CocountableCopies X))) :=
+    ⟨TopologyByExample.CocountableCopies.finite_iff.mp, TopologyByExample.CocountableCopies.finite_iff.mpr⟩
+-- cocountable-copies-finitely-generated-homology: Finite generation of total homology of cocountable copies
+example (X : Type u) [TopologicalSpace X] :
+    ((TopologyByExample.FinitelyGeneratedHomologySpace (TopologyByExample.CocountableCopies X)) → (TopologyByExample.FinitelyGeneratedHomologySpace X)) ∧ ((TopologyByExample.FinitelyGeneratedHomologySpace X) → (TopologyByExample.FinitelyGeneratedHomologySpace (TopologyByExample.CocountableCopies X))) :=
+    ⟨TopologyByExample.CocountableCopies.fg_iff.mp, TopologyByExample.CocountableCopies.fg_iff.mpr⟩
+-- cocountable-copies-projection: Projection of separable maps into cocountable copies
+noncomputable example := @TopologyByExample.CocountableCopies.read_cont
+assert_standard_axioms TopologyByExample.CocountableCopies.read_cont
+-- cocountable-copies-semilocally-simply-connected: Semilocal simple connectivity of cocountable copies
+example (X : Type u) [TopologicalSpace X] :
+    ((TopologyByExample.LocalHomotopy.SemiSimple ((TopologyByExample.CocountableCopies X))) → (TopologyByExample.FiniteFundamentalGroupSpace X)) ∧ ((TopologyByExample.LocalHomotopy.SemiSimple ((TopologyByExample.CocountableCopies X))) → (TopologyByExample.TorsionFreeFundamentalGroupSpace X)) ∧ ((TopologyByExample.FiniteFundamentalGroupSpace X) → (TopologyByExample.TorsionFreeFundamentalGroupSpace X) → (TopologyByExample.LocalHomotopy.SemiSimple ((TopologyByExample.CocountableCopies X)))) :=
+    ⟨fun h ↦ (TopologyByExample.CocountableCopies.semi_iff.mp h).1, fun h ↦ (TopologyByExample.CocountableCopies.semi_iff.mp h).2, fun h g ↦ TopologyByExample.CocountableCopies.semi_iff.mpr ⟨h, g⟩⟩
+-- cocountable-copies-torsion-free-homology: Torsion-freeness of homology of cocountable copies
+example (X : Type u) [TopologicalSpace X] :
+    ((TopologyByExample.TorsionFreeHomologySpace (TopologyByExample.CocountableCopies X)) → (TopologyByExample.TorsionFreeHomologySpace X)) ∧ ((TopologyByExample.TorsionFreeHomologySpace X) → (TopologyByExample.TorsionFreeHomologySpace (TopologyByExample.CocountableCopies X))) :=
+    ⟨TopologyByExample.CocountableCopies.torsionFree_iff.mp, TopologyByExample.CocountableCopies.torsionFree_iff.mpr⟩
 -- cofinite-implies-strongly-2-homogeneous: Cofinite spaces are strongly 2-homogeneous
 example (X : Type u) [TopologicalSpace X] [TopologyByExample.HasCofiniteTopology X] :
     TopologyByExample.StronglyTwoHomogeneousSpace X :=
@@ -1878,6 +1904,9 @@ example (X : Type u) [TopologicalSpace X] [Finite X] :
 example (X : Type u) [TopologicalSpace X] [Finite X] :
     TopologyByExample.TorontoSpace X :=
     TopologyByExample.TorontoSpace.of_finite
+-- finite-powers-locally-euclidean: Finite powers of locally Euclidean spaces
+noncomputable example := @TopologyByExample.GroupPowerCharts.finitePower
+assert_standard_axioms TopologyByExample.GroupPowerCharts.finitePower
 -- finite-support-extension-compact-subsets: A compact subset of a finite support extension meets only finitely many vertices
 noncomputable example := @TopologyByExample.FiniteSupportExtension.finite_vertices
 assert_standard_axioms TopologyByExample.FiniteSupportExtension.finite_vertices
@@ -2412,6 +2441,9 @@ example (X : Type u) [TopologicalSpace X] (h1 : TopologyByExample.LocalHomotopy.
 -- lower-set-lindelof-iff: A lower set topology is Lindelöf iff the preorder has a countable cofinal subset
 noncomputable example := @Topology.IsLowerSet.lindelofSpace_iff
 assert_standard_axioms Topology.IsLowerSet.lindelofSpace_iff
+-- ma-aleph-one-dense-open-intersection: Meeting $\aleph_1$ dense open sets in a compact second countable Hausdorff space
+noncomputable example := @TopologyByExample.BranchVectors.meet_dense
+assert_standard_axioms TopologyByExample.BranchVectors.meet_dense
 -- mad-psi-pseudocompact: Maximal almost-disjoint family spaces are pseudocompact
 noncomputable example := @TopologyByExample.PsiSpace.pseudocompactSpace
 assert_standard_axioms TopologyByExample.PsiSpace.pseudocompactSpace
@@ -2955,6 +2987,10 @@ assert_standard_axioms TopologyByExample.ArcLike.exists_approximating_plane_char
 -- plane-dense-closed-sequence-not-countably-metacompact: Dense closed sequences obstruct countable metacompactness in plane topologies
 noncomputable example := @TopologyByExample.not_countablyMetacompactSpace_of_plane_dense_closed_sets
 assert_standard_axioms TopologyByExample.not_countablyMetacompactSpace_of_plane_dense_closed_sets
+-- point-star-finitely-generated-fundamental-group: Finitely generated fundamental groups on a star force trivial first homology on each branch
+example (X : Type u) [TopologicalSpace X] [Nonempty X] :
+    ((TopologyByExample.PathPreconnectedSpace X) → (TopologyByExample.FinitelyGeneratedFundamentalGroupSpace (TopologyByExample.PointStar X)) → (TopologyByExample.TrivialFirstHomologySpace X)) :=
+    fun hp ↦ by let := hp; exact TopologyByExample.PointStar.trivial_of_fg_pi1
 -- pointwise-function-space-completely-regular: Pointwise function space into a completely regular space is completely regular
 example (X Y : Type u) [TopologicalSpace X] [TopologicalSpace Y] :
     ((CompletelyRegularSpace Y) → (CompletelyRegularSpace (TopologyByExample.PointwiseFunctionSpace X Y))) :=
@@ -3411,6 +3447,10 @@ example (X : Type u) [TopologicalSpace X] [TopologicalSpace.PseudoMetrizableSpac
 example (X : Type u) [TopologicalSpace X] [TopologicalSpace.PseudoMetrizableSpace X] :
     ParacompactSpace X :=
     TopologyByExample.paracompactSpace_of_pseudoMetrizableSpace
+-- punctiform-implies-well-filtered: Punctiform spaces are well-filtered
+example (X : Type u) [TopologicalSpace X] [TopologyByExample.PunctiformSpace X] :
+    TopologyByExample.WellFilteredSpace X :=
+    TopologyByExample.wellFiltered_of_punctiform
 -- quasi-sober-t0-implies-sober: Quasi-sober T₀ spaces are sober
 example (X : Type u) [TopologicalSpace X] [QuasiSober X] [T0Space X] :
     TopologyByExample.SoberSpace X :=
@@ -7158,19 +7198,20 @@ example (X : Type u) [TopologicalSpace X] [Subsingleton X] :
 example (X : Type u) [TopologicalSpace X] [Subsingleton X] :
     TopologyByExample.DSpace X := by
   have s1 : TopologyByExample.DSpace Empty := by
-    have v_cw_complex : TopologyByExample.CWComplexSpace Empty := TopologyByExample.empty_cwComplexSpace
-    have i_1 : (TopologyByExample.CWComplexSpace Empty) → T2Space Empty := by
+    have v_rigid : TopologyByExample.RigidSpace Empty := TopologyByExample.PolishSpaces.rigid_of_isEmpty
+    have i_1 : (TopologyByExample.RigidSpace Empty) → T0Space Empty := by
       intro h1
-      exact (TopologyByExample.CWComplexes.cw_t2 : T2Space Empty)
-    have v_t2 : T2Space Empty := (i_1 v_cw_complex)
-    have i_2 : (T2Space Empty) → T1Space Empty := by
+      exact (TopologyByExample.rigid_t0Space : T0Space Empty)
+    have v_t0 : T0Space Empty := (i_1 v_rigid)
+    have v_punctiform : TopologyByExample.PunctiformSpace Empty := TopologyByExample.PolishSpaces.punctiform_of_isEmpty
+    have i_2 : (TopologyByExample.PunctiformSpace Empty) → TopologyByExample.WellFilteredSpace Empty := by
       intro h1
-      exact (inferInstance : T1Space Empty)
-    have v_t1 : T1Space Empty := (i_2 v_t2)
-    have i_3 : (T1Space Empty) → TopologyByExample.DSpace Empty := by
-      intro h1
-      exact (TopologyByExample.dSpace_of_t1Space : TopologyByExample.DSpace Empty)
-    have v_d_space : TopologyByExample.DSpace Empty := (i_3 v_t1)
+      exact (TopologyByExample.wellFiltered_of_punctiform : TopologyByExample.WellFilteredSpace Empty)
+    have v_well_filtered : TopologyByExample.WellFilteredSpace Empty := (i_2 v_punctiform)
+    have i_3 : (T0Space Empty) → (TopologyByExample.WellFilteredSpace Empty) → TopologyByExample.DSpace Empty := by
+      intro h1 h2
+      exact (TopologyByExample.dSpace_of_wellFilteredSpace : TopologyByExample.DSpace Empty)
+    have v_d_space : TopologyByExample.DSpace Empty := (i_3 v_t0 v_well_filtered)
     exact v_d_space
   have s2 : TopologyByExample.DSpace Unit := by
     have v_cw_complex : TopologyByExample.CWComplexSpace Unit := TopologyByExample.CWManifolds.unit_cwComplexSpace
@@ -14019,15 +14060,11 @@ example (X : Type u) [TopologicalSpace X] [Subsingleton X] :
 example (X : Type u) [TopologicalSpace X] [Subsingleton X] :
     TopologyByExample.WellFilteredSpace X := by
   have s1 : TopologyByExample.WellFilteredSpace Empty := by
-    have v_subsingleton : Subsingleton Empty := inferInstance
-    have i_1 : (Subsingleton Empty) → TopologyByExample.BiconnectedSpace Empty := by
+    have v_punctiform : TopologyByExample.PunctiformSpace Empty := TopologyByExample.PolishSpaces.punctiform_of_isEmpty
+    have i_1 : (TopologyByExample.PunctiformSpace Empty) → TopologyByExample.WellFilteredSpace Empty := by
       intro h1
-      exact (inferInstance : TopologyByExample.BiconnectedSpace Empty)
-    have v_biconnected : TopologyByExample.BiconnectedSpace Empty := (i_1 v_subsingleton)
-    have i_2 : (TopologyByExample.BiconnectedSpace Empty) → TopologyByExample.WellFilteredSpace Empty := by
-      intro h1
-      exact (TopologyByExample.BiconnectedSpace.wellFilteredSpace : TopologyByExample.WellFilteredSpace Empty)
-    have v_well_filtered : TopologyByExample.WellFilteredSpace Empty := (i_2 v_biconnected)
+      exact (TopologyByExample.wellFiltered_of_punctiform : TopologyByExample.WellFilteredSpace Empty)
+    have v_well_filtered : TopologyByExample.WellFilteredSpace Empty := (i_1 v_punctiform)
     exact v_well_filtered
   have s2 : TopologyByExample.WellFilteredSpace Unit := by
     have v_subsingleton : Subsingleton Unit := inferInstance

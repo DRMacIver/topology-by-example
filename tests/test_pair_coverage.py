@@ -4,12 +4,13 @@ import csv
 from contextlib import closing
 from itertools import product
 from pathlib import Path
+from types import SimpleNamespace
 
 import pytest
 
 from topology_by_example.content import load_content
 from topology_by_example.pair_coverage import (
-    Answer, Theory, _consistency, assignments, canonical_rules,
+    Answer, Theory, _consistency, _extra_facts, link_open_questions, assignments, canonical_rules,
     constructions, record, write_csv,
 )
 
@@ -101,4 +102,36 @@ def test_report_preserves_false_and_missing(tmp_path):
     assert rows[0]['a_true'] == '0' and rows[0]['b_true'] == ''
     assert rows[1]['examples_by_assumption'] == '{"ch": "example"}'
     write_csv(file, answers, missing_only=True)
-    assert file.read_text().splitlines()[1:] == ['a,0,,,missing,{},{}']
+    assert file.read_text().splitlines()[1:] == ['a,0,,,missing,{},{},']
+
+
+def test_only_unresolved_exact_questions_are_linked(tmp_path):
+    answers = {(A, B): Answer(), (A, NB): Answer(), (B, C): Answer({'ch': 'model'}),
+               (NA, C): Answer(), (NB, C): Answer()}
+    problems = [SimpleNamespace(id='first', combinations=[(B, A), (B, C)], status='open'),
+                SimpleNamespace(id='second', combinations=[(A, B), (NA, C, B)], status='open'),
+                SimpleNamespace(id='solved', combinations=[(NB, C)], status='solved-here')]
+    link_open_questions(answers, problems)
+    assert answers[A, B].status == 'open'
+    assert answers[A, B].open_problems == ('first', 'second')
+    assert answers[B, C].status == 'conditional witness'
+    assert not answers[B, C].open_problems
+    assert {q for q, a in answers.items() if a.status == 'missing'} == {(A, NB), (NA, C), (NB, C)}
+    file = tmp_path / 'gaps.csv'
+    write_csv(file, answers, missing_only=True)
+    with file.open() as stream:
+        rows = list(csv.DictReader(stream))
+    assert len(rows) == 4 and rows[0]['open_problems'] == 'first second'
+
+
+def test_one_sided_result_requires_exact_evidence():
+    r = SimpleNamespace(lean='TopologyByExample.BranchVectors.not_cozero',
+                        axioms=('martins-axiom-aleph-one',), status='lean')
+    space = SimpleNamespace(id='branch-vectors', results={'cozero': r})
+    assert list(_extra_facts(space)) == [(r.axioms, ('cozero-complemented', False))]
+    r.status = 'draft'
+    assert not list(_extra_facts(space))
+    r.status = 'lean'
+    r.axioms = ()
+    with pytest.raises(ValueError, match='signed conclusion'):
+        list(_extra_facts(space))

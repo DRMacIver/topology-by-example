@@ -38,6 +38,7 @@ import TopologyByExample.Spaces.IntegerBroom
 import TopologyByExample.Spaces.IntervalTwoPoints
 import TopologyByExample.Spaces.PolishInterlace
 import TopologyByExample.Spaces.PolishLineGap
+import TopologyByExample.Spaces.Presentation.Cells
 import TopologyByExample.Spaces.RSWPol
 import TopologyByExample.Spaces.RigidAttachments
 import TopologyByExample.Spaces.RigidContinuumCube

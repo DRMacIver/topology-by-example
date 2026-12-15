@@ -102,6 +102,8 @@ public import TopologyByExample.Spaces.OpenNatBernsteinIndiscrete
 public import TopologyByExample.Spaces.PolishLineGap
 public import TopologyByExample.Spaces.PolishLineGapCompact
 public import TopologyByExample.Spaces.PosetTwoZeros
+public import TopologyByExample.Spaces.Presentation.Cells
+public import TopologyByExample.Spaces.Presentation.ConeHomology
 public import TopologyByExample.Spaces.PuncturedInterval
 public import TopologyByExample.Spaces.RayExtensionBernsteinCone
 public import TopologyByExample.Spaces.RealLine
@@ -131,6 +133,7 @@ public import TopologyByExample.Theorems.BlockPermutations
 public import TopologyByExample.Theorems.BoundedClosedHausdorff
 public import TopologyByExample.Theorems.BouquetClassical
 public import TopologyByExample.Theorems.BouquetClassicalProfiles
+public import TopologyByExample.Theorems.BoxCozero
 public import TopologyByExample.Theorems.BridgeClassical
 public import TopologyByExample.Theorems.BridgeClassicalProfiles
 public import TopologyByExample.Theorems.BridgeTreeHomeoFixed
@@ -755,6 +758,9 @@ example : ¬(∀ S : Set (Set TopologyByExample.BoxRealPower.Space), (∀ s ∈ 
 -- countable-box-product-reals: countable-tightness = false
 example : ¬(TopologyByExample.CountablyTightSpace TopologyByExample.BoxRealPower.Space) :=
     TopologyByExample.BoxRealPower.not_tight
+-- countable-box-product-reals: cozero-complemented = false
+example : ¬(TopologyByExample.CozeroComplementedSpace TopologyByExample.BoxRealPower.Space) :=
+    TopologyByExample.BoxRealPower.not_cozero
 -- countable-box-product-reals: first-countable = false
 example : ¬(FirstCountableTopology TopologyByExample.BoxRealPower.Space) :=
     TopologyByExample.BoxRealPower.not_firstCountable

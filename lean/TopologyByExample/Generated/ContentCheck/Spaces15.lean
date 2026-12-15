@@ -74,6 +74,7 @@ public import TopologyByExample.Spaces.FranklinRajagopalan
 public import TopologyByExample.Spaces.FranklinRajagopalanInitial
 public import TopologyByExample.Spaces.FranklinRajagopalanPowerNormal
 public import TopologyByExample.Spaces.FranklinRajagopalanSums
+public import TopologyByExample.Spaces.GenericLuzinSpace
 public import TopologyByExample.Spaces.HomogeneousCellularity.CardinalInvariants
 public import TopologyByExample.Spaces.HomogeneousCellularity.Properties
 public import TopologyByExample.Spaces.IncidenceChain
@@ -85,6 +86,7 @@ public import TopologyByExample.Spaces.LexicographicPlaneGroup
 public import TopologyByExample.Spaces.ListWedge
 public import TopologyByExample.Spaces.LongCircle
 public import TopologyByExample.Spaces.LongRay
+public import TopologyByExample.Spaces.LuzinDeletion
 public import TopologyByExample.Spaces.ManyChainsTop
 public import TopologyByExample.Spaces.ManyChainsTop.Basic
 public import TopologyByExample.Spaces.MisraPart03
@@ -104,6 +106,8 @@ public import TopologyByExample.Spaces.OpenNatIndiscreteLoopCircle
 public import TopologyByExample.Spaces.OpenProblemFrontierSpaces
 public import TopologyByExample.Spaces.Plane
 public import TopologyByExample.Spaces.PowerCardinalities
+public import TopologyByExample.Spaces.Presentation.Cells
+public import TopologyByExample.Spaces.Presentation.ConeHomology
 public import TopologyByExample.Spaces.PuncturedFanUltrafilterAttachment
 public import TopologyByExample.Spaces.PuncturedInterval
 public import TopologyByExample.Spaces.RSWHomeoGroup
@@ -2363,6 +2367,23 @@ example : Nonempty TopologyByExample.RayExtensionComb :=
 -- Condition nontrivial of ray-extension-comb
 example : Nontrivial TopologyByExample.RayExtensionComb :=
     TopologyByExample.RayExtensionComb.nontrivial
+-- refined-generic-luzin
+noncomputable example (required_pos_ch : Cardinal.continuum.{0} = Cardinal.aleph 1) : TopologicalSpace TopologyByExample.LuzinDeletion.Space := inferInstance
+-- refined-generic-luzin: countable-sets-closed = true
+example (required_pos_ch : Cardinal.continuum.{0} = Cardinal.aleph 1) : TopologyByExample.CountableSetsClosed TopologyByExample.LuzinDeletion.Space :=
+    TopologyByExample.LuzinDeletion.closed
+-- refined-generic-luzin: omega-rothberger = true
+example (required_pos_ch : Cardinal.continuum.{0} = Cardinal.aleph 1) : TopologyByExample.CoverGames.Wins .omega .one .sequence TopologyByExample.LuzinDeletion.Space :=
+    TopologyByExample.LuzinDeletion.omega required_pos_ch
+-- refined-generic-luzin: strategically-menger = false
+example (required_pos_ch : Cardinal.continuum.{0} = Cardinal.aleph 1) : ¬(TopologyByExample.CoverGames.Wins .point .fin .history TopologyByExample.LuzinDeletion.Space) :=
+    TopologyByExample.LuzinDeletion.not_strategic required_pos_ch
+-- Condition nonempty of refined-generic-luzin
+example (required_pos_ch : Cardinal.continuum.{0} = Cardinal.aleph 1) : Nonempty TopologyByExample.LuzinDeletion.Space :=
+    TopologyByExample.GenericLuzinSpace.nonempty required_pos_ch
+-- Condition nontrivial of refined-generic-luzin
+example (required_pos_ch : Cardinal.continuum.{0} = Cardinal.aleph 1) : Nontrivial TopologyByExample.LuzinDeletion.Space :=
+    TopologyByExample.GenericLuzinSpace.nontrivial required_pos_ch
 -- rsw-space
 noncomputable example : TopologicalSpace TopologyByExample.RSWSpace := inferInstance
 -- rsw-space: compact-open-homeo-group = false

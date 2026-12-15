@@ -126,6 +126,7 @@ import TopologyByExample.Spaces.OpenNatBernsteinIndiscrete
 import TopologyByExample.Spaces.OpenNatIndiscreteLoopCube
 import TopologyByExample.Spaces.OpenProblemFrontierSpaces
 import TopologyByExample.Spaces.PosetTwoZeros
+import TopologyByExample.Spaces.Presentation.Cells
 import TopologyByExample.Spaces.RadialInterval
 import TopologyByExample.Spaces.RadialMetric
 import TopologyByExample.Spaces.RadialPlane

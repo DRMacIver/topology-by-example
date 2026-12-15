@@ -79,6 +79,7 @@ import TopologyByExample.Spaces.OmegaOnePlusOneDoubledEndpoint
 import TopologyByExample.Spaces.OmegaOnePower
 import TopologyByExample.Spaces.OrdinalFan
 import TopologyByExample.Spaces.PosetTwoZeros
+import TopologyByExample.Spaces.Presentation.Cells
 import TopologyByExample.Spaces.Pseudocircle
 import TopologyByExample.Spaces.PuncturedFedorchuk
 import TopologyByExample.Spaces.RankExtension

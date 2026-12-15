@@ -53,6 +53,7 @@ public import TopologyByExample.Operators.SmythPowerdomain.Basic
 public import TopologyByExample.Operators.SmythPowerdomain.Rat
 public import TopologyByExample.Operators.Sum
 public import TopologyByExample.Operators.Wedge
+public import TopologyByExample.Spaces.CocountableCopies
 public import TopologyByExample.Spaces.CompactHausdorffBatch10NSVGammaN
 public import TopologyByExample.Spaces.CompactHausdorffBatch13SuslinNSV
 public import TopologyByExample.Spaces.ConcentricCircles
@@ -60,6 +61,7 @@ public import TopologyByExample.Spaces.FiniteSupportCocountable
 public import TopologyByExample.Spaces.FiniteSupportExtension
 public import TopologyByExample.Spaces.FiniteSupportPaths
 public import TopologyByExample.Spaces.OpenSpectrum
+public import TopologyByExample.Spaces.PointStar
 public import TopologyByExample.Spaces.TwoPoleExtension
 public import TopologyByExample.Theorems.AlexandrovSpaces
 public import TopologyByExample.Theorems.AlphaProperties
@@ -3029,6 +3031,10 @@ example (X : Type u) [TopologicalSpace X] :
 example (X : Type u) [TopologicalSpace X] :
     TopologicalSpace (TopologyByExample.ClosedExtension X) :=
     inferInstance
+-- cocountable-copies
+example (X : Type u) [TopologicalSpace X] :
+    TopologicalSpace (TopologyByExample.CocountableCopies X) :=
+    inferInstance
 -- cofinite-point
 example (X : Type u) [TopologicalSpace X] :
     TopologicalSpace (TopologyByExample.CofinitePoint X) :=
@@ -3064,6 +3070,10 @@ example (X : Type u) [TopologicalSpace X] :
 -- pathless-cone
 example (X : Type u) [TopologicalSpace X] :
     TopologicalSpace (TopologyByExample.PathlessCone X) :=
+    inferInstance
+-- point-star
+example (X : Type u) [TopologicalSpace X] :
+    TopologicalSpace (TopologyByExample.PointStar X) :=
     inferInstance
 -- pointwise-function-space
 example (X Y : Type u) [TopologicalSpace X] [TopologicalSpace Y] :

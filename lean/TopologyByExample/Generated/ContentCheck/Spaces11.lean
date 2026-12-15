@@ -70,6 +70,7 @@ public import TopologyByExample.Spaces.ExtensionCardinality
 public import TopologyByExample.Spaces.FanCardinality
 public import TopologyByExample.Spaces.ForkPower
 public import TopologyByExample.Spaces.FortRows
+public import TopologyByExample.Spaces.FortSeparation
 public import TopologyByExample.Spaces.FortissimoCardinalities
 public import TopologyByExample.Spaces.FortissimoTwoToC
 public import TopologyByExample.Spaces.FranklinRajagopalanPowerNormal
@@ -107,6 +108,8 @@ public import TopologyByExample.Spaces.OpenNatIndiscreteLoopCircle
 public import TopologyByExample.Spaces.OpenSpectrum
 public import TopologyByExample.Spaces.OscillatoryGraph
 public import TopologyByExample.Spaces.OscillatoryHomeoFixed
+public import TopologyByExample.Spaces.Presentation.Cells
+public import TopologyByExample.Spaces.Presentation.ConeHomology
 public import TopologyByExample.Spaces.PuncturedFedorchuk
 public import TopologyByExample.Spaces.RankExtension
 public import TopologyByExample.Spaces.RayExtensionBernsteinCone
@@ -1565,6 +1568,9 @@ example : TopologyByExample.CountableSetsClosed TopologyByExample.FortRows.Space
 -- fort-rows: cozero-complemented = false
 example : ¬(TopologyByExample.CozeroComplementedSpace TopologyByExample.FortRows.Space) :=
     TopologyByExample.FortRows.not_cozero
+-- fort-rows: f-space = false
+example : ¬(TopologyByExample.FSpace TopologyByExample.FortRows.Space) :=
+    TopologyByExample.FortRows.not_f_space
 -- Condition nonempty of fort-rows
 example : Nonempty TopologyByExample.FortRows.Space :=
     inferInstance

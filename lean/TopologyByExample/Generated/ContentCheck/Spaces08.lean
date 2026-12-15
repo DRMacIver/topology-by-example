@@ -39,6 +39,7 @@ public import TopologyByExample.Spaces.CWKleinHomology
 public import TopologyByExample.Spaces.CWKleinMotion
 public import TopologyByExample.Spaces.CWThetaProductsCircle
 public import TopologyByExample.Spaces.CWThetaProductsTubes
+public import TopologyByExample.Spaces.CWWedgeLandmarks
 public import TopologyByExample.Spaces.CWWild
 public import TopologyByExample.Spaces.CWWildCylinder
 public import TopologyByExample.Spaces.CWWildOrbits
@@ -102,10 +103,13 @@ public import TopologyByExample.Spaces.OpenProblemLiteratureSpaces
 public import TopologyByExample.Spaces.ParacompactCantorChains
 public import TopologyByExample.Spaces.PeriodicComponents
 public import TopologyByExample.Spaces.PeriodicSpectrum
+public import TopologyByExample.Spaces.PointStar
 public import TopologyByExample.Spaces.PolishBiconnectedVL
 public import TopologyByExample.Spaces.PolishLineGap
 public import TopologyByExample.Spaces.PolishLineGapCompact
 public import TopologyByExample.Spaces.PostOfficeMetric
+public import TopologyByExample.Spaces.Presentation.Cells
+public import TopologyByExample.Spaces.Presentation.ConeHomology
 public import TopologyByExample.Spaces.PseudoArc
 public import TopologyByExample.Spaces.PseudoArcNotPseudoContractible
 public import TopologyByExample.Spaces.PuncturedInterval
@@ -2030,6 +2034,14 @@ example : ZeroDimensionalSpace TopologyByExample.PostOfficeMetric :=
     TopologyByExample.PostOfficeMetric.zeroDimensionalSpace
 -- Condition nonempty of post-office-metric
 example : Nonempty TopologyByExample.PostOfficeMetric :=
+    inferInstance
+-- projective-plane-star-plus-figure-eight
+noncomputable example : TopologicalSpace (TopologyByExample.PointStar (TopologyByExample.RealProjectivePlane) ⊕ TopologyByExample.FigureEight) := inferInstance
+-- projective-plane-star-plus-figure-eight: euler-characteristic-zero = true
+example : TopologyByExample.EulerCharacteristicZeroSpace (TopologyByExample.PointStar (TopologyByExample.RealProjectivePlane) ⊕ TopologyByExample.FigureEight) :=
+    TopologyByExample.PointStar.euler
+-- Condition nonempty of projective-plane-star-plus-figure-eight
+example : Nonempty (TopologyByExample.PointStar (TopologyByExample.RealProjectivePlane) ⊕ TopologyByExample.FigureEight) :=
     inferInstance
 -- pseudo-arc
 noncomputable example : TopologicalSpace TopologyByExample.PseudoArcConstruction.Space := inferInstance

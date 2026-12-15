@@ -57,6 +57,7 @@ public import TopologyByExample.Spaces.CompactHausdorffBatch8EfimovDiversity2
 public import TopologyByExample.Spaces.CompactHausdorffBatch8Fedorchuk77
 public import TopologyByExample.Spaces.CompactT1HomogeneousInt.Basic
 public import TopologyByExample.Spaces.CountableMetricHedgehog
+public import TopologyByExample.Spaces.CozeroStarTree
 public import TopologyByExample.Spaces.CuratedPruningPass2Spaces
 public import TopologyByExample.Spaces.DeletedIntegerContinuum
 public import TopologyByExample.Spaces.DiscreteAlephOmega
@@ -98,6 +99,8 @@ public import TopologyByExample.Spaces.OpenNatIndiscreteLoopCircle
 public import TopologyByExample.Spaces.OpenProblemFrontierSpaces
 public import TopologyByExample.Spaces.OrderedRigidity
 public import TopologyByExample.Spaces.OrderedTree
+public import TopologyByExample.Spaces.Presentation.Cells
+public import TopologyByExample.Spaces.Presentation.ConeHomology
 public import TopologyByExample.Spaces.RealExtensions
 public import TopologyByExample.Spaces.RealLayeredSpace
 public import TopologyByExample.Spaces.RightOrderOmegaOneTailSpaces
@@ -3554,6 +3557,20 @@ example : Nonempty (OnePoint ℚ) :=
 -- Condition nontrivial of opc-rationals
 example : Nontrivial (OnePoint ℚ) :=
     TopologyByExample.OpcRationals.nontrivial
+-- paired-plane-tree
+noncomputable example : TopologicalSpace TopologyByExample.PairedPlane.Stars.Example := inferInstance
+-- paired-plane-tree: cozero-complemented = false
+example : ¬(TopologyByExample.CozeroComplementedSpace TopologyByExample.PairedPlane.Stars.Example) :=
+    TopologyByExample.PairedPlane.Stars.failure
+-- paired-plane-tree: uniquely-homogeneous = true
+example : TopologyByExample.UniquelyHomogeneousSpace TopologyByExample.PairedPlane.Stars.Example :=
+    TopologyByExample.PairedPlane.Stars.unique
+-- Condition nonempty of paired-plane-tree
+example : Nonempty TopologyByExample.PairedPlane.Stars.Example :=
+    inferInstance
+-- Condition nontrivial of paired-plane-tree
+example : Nontrivial TopologyByExample.PairedPlane.Stars.Example :=
+    inferInstance
 -- rationals-plus-point
 noncomputable example : TopologicalSpace (ℚ ⊕ Unit) := inferInstance
 -- real-layered-space

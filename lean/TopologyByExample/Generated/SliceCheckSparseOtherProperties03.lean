@@ -108,6 +108,7 @@ import TopologyByExample.Spaces.OpenNatIndiscreteLoopCube
 import TopologyByExample.Spaces.OpenProblemFrontierSpaces
 import TopologyByExample.Spaces.OverlappingInterval
 import TopologyByExample.Spaces.PosetTwoZeros
+import TopologyByExample.Spaces.Presentation.Cells
 import TopologyByExample.Spaces.RSWPol
 import TopologyByExample.Spaces.RadialInterval
 import TopologyByExample.Spaces.RadialMetric

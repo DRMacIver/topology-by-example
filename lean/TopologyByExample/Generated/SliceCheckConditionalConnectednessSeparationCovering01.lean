@@ -53,6 +53,8 @@ public import TopologyByExample.Spaces.NovakPair
 public import TopologyByExample.Spaces.NovakProperties
 public import TopologyByExample.Spaces.NyikosPart03
 public import TopologyByExample.Spaces.OddEven
+public import TopologyByExample.Spaces.Presentation.Cells
+public import TopologyByExample.Spaces.Presentation.ConeHomology
 public import TopologyByExample.Spaces.RigidContinuumCube
 public import TopologyByExample.Spaces.SierpinskiCircle
 public import TopologyByExample.Spaces.SplitIntervalPseudoArc

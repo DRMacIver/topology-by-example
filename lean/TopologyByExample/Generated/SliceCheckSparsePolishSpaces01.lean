@@ -39,6 +39,7 @@ import TopologyByExample.Spaces.FiniteRSWSum
 import TopologyByExample.Spaces.HighDimDispersionPolishSpace
 import TopologyByExample.Spaces.IntegerBroom
 import TopologyByExample.Spaces.MetricFan
+import TopologyByExample.Spaces.Presentation.Cells
 import TopologyByExample.Spaces.PseudoArc
 import TopologyByExample.Spaces.RSWPol
 import TopologyByExample.Spaces.RealExtensions

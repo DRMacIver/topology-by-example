@@ -38,6 +38,8 @@ import TopologyByExample.Spaces.IncidenceExamples
 import TopologyByExample.Spaces.LexicographicIntegerOmegaOne
 import TopologyByExample.Spaces.PeriodicComponents
 import TopologyByExample.Spaces.PostOfficeMetric
+import TopologyByExample.Spaces.Presentation.Cells
+import TopologyByExample.Spaces.Presentation.ConeHomology
 import TopologyByExample.Spaces.RealProjectivePlane
 import TopologyByExample.Spaces.RigidContinuumCube
 import TopologyByExample.Spaces.RigidDendrite

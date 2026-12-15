@@ -39,15 +39,19 @@ public import TopologyByExample.Spaces.CWWild
 public import TopologyByExample.Spaces.CWWildCylinder
 public import TopologyByExample.Spaces.CWWildOrbits
 public import TopologyByExample.Spaces.CWWildPaired
+public import TopologyByExample.Spaces.Circle
+public import TopologyByExample.Spaces.CircleTwoOrigins
 public import TopologyByExample.Spaces.ClosedRealRayProperties
 public import TopologyByExample.Spaces.ClosedRealRaySums
 public import TopologyByExample.Spaces.CoCompact
+public import TopologyByExample.Spaces.CocountableCopies
 public import TopologyByExample.Spaces.CofiniteLeftRayRat
 public import TopologyByExample.Spaces.CofiniteSigns
 public import TopologyByExample.Spaces.CombCylinderFixedPoint
 public import TopologyByExample.Spaces.CompactHausdorffBatch12ConnectedT5
 public import TopologyByExample.Spaces.CompactHausdorffBatch6SLSpaces
 public import TopologyByExample.Spaces.CompactHausdorffHighWeightSpaces
+public import TopologyByExample.Spaces.CozeroStarTree
 public import TopologyByExample.Spaces.DiscreteNat
 public import TopologyByExample.Spaces.DuncanSpace
 public import TopologyByExample.Spaces.FiniteRSWProfile
@@ -85,9 +89,12 @@ public import TopologyByExample.Spaces.NovakProperties
 public import TopologyByExample.Spaces.NyikosPart03
 public import TopologyByExample.Spaces.OpenNatBernsteinIndiscrete
 public import TopologyByExample.Spaces.OpenNatHewittStar
+public import TopologyByExample.Spaces.OpenNatIndiscreteLoopCircle
 public import TopologyByExample.Spaces.OpenOrbitsInfinitelyManyNonCompactOpenSpace
 public import TopologyByExample.Spaces.PolishInterlace
 public import TopologyByExample.Spaces.PolishInterlaceExamples
+public import TopologyByExample.Spaces.Presentation.Cells
+public import TopologyByExample.Spaces.Presentation.ConeHomology
 public import TopologyByExample.Spaces.PuncturedFedorchuk
 public import TopologyByExample.Spaces.RationalSequence
 public import TopologyByExample.Spaces.RationalSequenceCompactification
@@ -104,6 +111,7 @@ public import TopologyByExample.Spaces.SwingleProfiles
 public import TopologyByExample.Spaces.TwoLimitLattice
 public import TopologyByExample.Spaces.UltraconnectedSupports
 public import TopologyByExample.Spaces.UltrafilterCofinite
+public import TopologyByExample.Spaces.WheelAdditionalProperties
 public import TopologyByExample.Theorems.AlexandrovSpaces
 public import TopologyByExample.Theorems.ArcConnectedness
 public import TopologyByExample.Theorems.ArcTransfers
@@ -823,6 +831,11 @@ example : ¬(TopologicalSpace.SeparableSpace TopologyByExample.CoWeakPPointDelet
 -- co-weak-p-point-deletion: sequentially-discrete = true
 example : TopologyByExample.SequentiallyDiscreteSpace TopologyByExample.CoWeakPPointDeletion :=
     TopologyByExample.CoWeakPPointDeletion.sequentiallyDiscreteSpace
+-- cocountable-copies-circle
+noncomputable example : TopologicalSpace (TopologyByExample.CocountableCopies (Circle)) := inferInstance
+-- Condition nonempty of cocountable-copies-circle
+example : Nonempty (TopologyByExample.CocountableCopies (Circle)) :=
+    inferInstance
 -- cofinite-point-cofinite-left-ray-rationals
 noncomputable example : TopologicalSpace (TopologyByExample.CofinitePoint TopologyByExample.CofiniteLeftRayRat) := inferInstance
 -- Condition nonempty of cofinite-point-cofinite-left-ray-rationals
@@ -1920,6 +1933,29 @@ example : Nonempty TopologyByExample.Spaces.OpenOrbitsInfinitelyManyNonCompactOp
     inferInstance
 -- Condition nontrivial of open-orbits-infinitely-many-non-compact-open-space
 example : Nontrivial TopologyByExample.Spaces.OpenOrbitsInfinitelyManyNonCompactOpenSpace.Point :=
+    inferInstance
+-- paired-plane
+noncomputable example : TopologicalSpace TopologyByExample.PairedPlane.Space := inferInstance
+-- paired-plane: connected = true
+example : PreconnectedSpace TopologyByExample.PairedPlane.Space :=
+    inferInstance
+-- paired-plane: cozero-complemented = false
+example : ¬(TopologyByExample.CozeroComplementedSpace TopologyByExample.PairedPlane.Space) :=
+    TopologyByExample.PairedPlane.failure
+-- paired-plane: has-cut-point = false
+example : ¬(TopologyByExample.HasCutPoint TopologyByExample.PairedPlane.Space) :=
+    TopologyByExample.PairedPlane.no_cut
+-- paired-plane: rigid = true
+example : TopologyByExample.RigidSpace TopologyByExample.PairedPlane.Space :=
+    inferInstance
+-- paired-plane: t1 = true
+example : T1Space TopologyByExample.PairedPlane.Space :=
+    inferInstance
+-- Condition nonempty of paired-plane
+example : Nonempty TopologyByExample.PairedPlane.Space :=
+    inferInstance
+-- Condition nontrivial of paired-plane
+example : Nontrivial TopologyByExample.PairedPlane.Space :=
     inferInstance
 -- rational-sequence-topology
 noncomputable example : TopologicalSpace TopologyByExample.RationalSequence := inferInstance

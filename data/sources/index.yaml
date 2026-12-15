@@ -2913,3 +2913,11 @@
   publisher: MathOverflow
   year: 2026
   url: https://mathoverflow.net/a/510750
+- id: clontz-dow-2018-almost-compatible
+  kind: reference
+  authors: [Steven Clontz, Alan Dow]
+  title: Almost compatible functions and infinite length games
+  year: 2018
+  journal: Rocky Mountain Journal of Mathematics
+  doi: 10.1216/RMJ-2018-48-2-463
+  url: https://webpages.charlotte.edu/adow/InfiniteGames.pdf

@@ -34,6 +34,7 @@ def assignments(properties):
 class Answer:
     examples: dict[str, str] = field(default_factory=dict)
     refutations: dict[str, tuple[str, ...]] = field(default_factory=dict)
+    open_problems: tuple[str, ...] = ()
 
     @property
     def status(self):
@@ -51,7 +52,19 @@ class Answer:
             return 'conditional witness'
         if self.refutations:
             return 'conditional exclusion'
-        return 'missing'
+        return 'open' if self.open_problems else 'missing'
+
+
+def link_open_questions(answers, problems):
+    """Match exact signed assignments. A question about a stronger hypothesis won't do."""
+    index = defaultdict(set)
+    for problem in problems:
+        if problem.status == 'open':
+            for combination in problem.combinations:
+                index[frozenset(combination)].add(problem.id)
+    for q, result in answers.items():
+        if not (result.examples or result.refutations):
+            result.open_problems = tuple(sorted(index.get(frozenset(q), ())))
 
 
 class Theory:
@@ -326,6 +339,24 @@ def constructions(content, theory, profiles, expressions, axioms=()):
             for key in sorted(expressions, key=lambda s: (s.count('('), len(s), s))}
 
 
+# A single conditional result does not establish independence of a cell.
+# Identify its signed conclusion from the checked space theorem instead.
+_CONDITIONAL_RESULTS = {
+    ('branch-vectors', 'cozero'): ('TopologyByExample.BranchVectors.not_cozero',
+                                   ('martins-axiom-aleph-one',), ('cozero-complemented', False)),
+}
+
+
+def _extra_facts(space):
+    for result_id, result in space.results.items():
+        entry = _CONDITIONAL_RESULTS.get((space.id, result_id))
+        if entry and result.status == 'lean':
+            lean, axioms, literal = entry
+            if (result.lean, result.axioms) != (lean, axioms):
+                raise ValueError(f'Check the signed conclusion of {space.id}/{result_id}')
+            yield axioms, literal
+
+
 def conditional_profiles(content):
     from .content import axiom_closure, consistency_covered
     profiles = defaultdict(dict)
@@ -334,15 +365,19 @@ def conditional_profiles(content):
             continue
         req = set(space_requirements(content, key))
         contexts = {tuple(sorted(req))} if req else set()
+        extra = list(_extra_facts(space))
+        contexts.update(tuple(sorted(req.union(assumptions))) for assumptions, _ in extra)
         for value in space.values.values():
             contexts.update(tuple(sorted(req.union(case.axioms))) for case in value.cases)
         for context in sorted(contexts):
             if not context or not consistency_covered(content, context):
                 continue
-            row = space_row(content, key, axioms=axiom_closure(content, context))
+            assumptions = axiom_closure(content, context)
+            row = space_row(content, key, axioms=assumptions)
             if row.contradictions:
                 raise ValueError(f'Contradiction on {key} under {context}')
             facts = set(_row_bool_map(row).items())
+            facts.update(literal for required, literal in extra if set(required) <= assumptions)
             facts.update(('?' + cid, True) for cid, status in established_conditions(content, key).items()
                          if status == 'lean')
             profiles[context][key] = facts
@@ -446,6 +481,7 @@ def coverage(content, *, extra=(), progress=lambda _: None):
             # A guarded rule can strengthen even a completely unconditional profile.
             support = available if context in {('ch',), ('~ch',)} else changed
             record(remaining, sub, support | built, ','.join(context), check_exclusions=bool(more))
+    link_open_questions(remaining, content.open_problems.values())
     return answers
 
 
@@ -455,14 +491,15 @@ def write_csv(path, answers, *, missing_only=False):
     with path.open('w', encoding='utf-8', newline='') as stream:
         writer = csv.writer(stream)
         writer.writerow(['property_a', 'a_true', 'property_b', 'b_true', 'status',
-                         'examples_by_assumption', 'exclusions_by_assumption'])
+                         'examples_by_assumption', 'exclusions_by_assumption', 'open_problems'])
         for q, answer in answers.items():
-            if missing_only and answer.status != 'missing':
+            if missing_only and answer.status not in ('open', 'missing'):
                 continue
             fields = [x for p, yes in q for x in (p, int(yes))]
             writer.writerow([*fields, *(['', ''] if len(q) == 1 else []), answer.status,
                              json.dumps(answer.examples, sort_keys=True),
-                             json.dumps(answer.refutations, sort_keys=True)])
+                             json.dumps(answer.refutations, sort_keys=True),
+                             ' '.join(answer.open_problems)])
 
 
 def main():
@@ -487,7 +524,8 @@ def main():
     for n in (1, 2):
         counts = Counter(a.status for q, a in answers.items() if len(q) == n)
         print(f'{sum(counts.values())} assignments of size {n}', dict(counts))
-    missing = {tuple(p for p, _ in q) for q, a in answers.items() if len(q) == 2 and a.status == 'missing'}
+    missing = {tuple(p for p, _ in q) for q, a in answers.items()
+               if len(q) == 2 and a.status in ('open', 'missing')}
     print(f'{len(missing)} incomplete squares')
 
 

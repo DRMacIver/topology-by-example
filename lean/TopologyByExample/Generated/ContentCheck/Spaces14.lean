@@ -95,6 +95,9 @@ public import TopologyByExample.Spaces.OpenNatIndiscreteLoopCube
 public import TopologyByExample.Spaces.OpenProblemFrontierSpaces
 public import TopologyByExample.Spaces.OpenProblemLiteratureSpaces
 public import TopologyByExample.Spaces.OrdinalSupportHomeo
+public import TopologyByExample.Spaces.PairedLuzin
+public import TopologyByExample.Spaces.Presentation.Cells
+public import TopologyByExample.Spaces.Presentation.ConeHomology
 public import TopologyByExample.Spaces.Pseudocircle
 public import TopologyByExample.Spaces.PuncturedFanUltrafilterAttachment
 public import TopologyByExample.Spaces.RayExtensionBernsteinCone
@@ -1992,6 +1995,26 @@ example : TopologyByExample.UltraconnectedSpace (OnePoint (TopologyByExample.Lef
     TopologyByExample.CoreOnePointTransfers.ultraconnectedSpace_onePoint_two_leftRay
 -- Condition nonempty of opc-two-left-ray-omega-one
 example : Nonempty (OnePoint (TopologyByExample.LeftRay ⊕ TopologyByExample.LeftRay)) :=
+    inferInstance
+-- paired-luzin
+noncomputable example (required_pos_ch : Cardinal.continuum.{0} = Cardinal.aleph 1) : TopologicalSpace TopologyByExample.PairedLuzin.Point := inferInstance
+-- paired-luzin: omega-lindelof = false
+example (required_pos_ch : Cardinal.continuum.{0} = Cardinal.aleph 1) : ¬(TopologyByExample.CoverGames.CountableSubcover .omega TopologyByExample.PairedLuzin.Point) :=
+    TopologyByExample.PairedLuzin.not_omegaLindelof required_pos_ch
+-- paired-luzin: rothberger = true
+example (required_pos_ch : Cardinal.continuum.{0} = Cardinal.aleph 1) : TopologyByExample.CoverGames.Wins .point .one .sequence TopologyByExample.PairedLuzin.Point :=
+    TopologyByExample.PairedLuzin.rothberger required_pos_ch
+-- Result paired-luzin/concentration: Concentration on the two dense sets of parameters
+noncomputable example := @TopologyByExample.PairedLuzin.concentrated
+assert_standard_axioms TopologyByExample.PairedLuzin.concentrated
+-- Result paired-luzin/finite-pairs: Neighbourhoods containing finitely many matched pairs
+noncomputable example := @TopologyByExample.PairedLuzin.finite_pairs
+assert_standard_axioms TopologyByExample.PairedLuzin.finite_pairs
+-- Condition nonempty of paired-luzin
+example (required_pos_ch : Cardinal.continuum.{0} = Cardinal.aleph 1) : Nonempty TopologyByExample.PairedLuzin.Point :=
+    inferInstance
+-- Condition nontrivial of paired-luzin
+example (required_pos_ch : Cardinal.continuum.{0} = Cardinal.aleph 1) : Nontrivial TopologyByExample.PairedLuzin.Point :=
     inferInstance
 -- pseudocircle
 noncomputable example : TopologicalSpace TopologyByExample.Pseudocircle := inferInstance

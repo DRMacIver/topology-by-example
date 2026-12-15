@@ -40,6 +40,7 @@ public import TopologyByExample.Spaces.CWThetaProductsCircle
 public import TopologyByExample.Spaces.CWWild
 public import TopologyByExample.Spaces.CWWildCylinder
 public import TopologyByExample.Spaces.CWWildOrbits
+public import TopologyByExample.Spaces.CocountableCopies
 public import TopologyByExample.Spaces.CofiniteSuspension
 public import TopologyByExample.Spaces.CompactHausdorffBatch10NSVGammaN
 public import TopologyByExample.Spaces.CompactHausdorffBatch4Independence
@@ -62,6 +63,9 @@ public import TopologyByExample.Spaces.MisraPart04
 public import TopologyByExample.Spaces.MisraPart05
 public import TopologyByExample.Spaces.OpenSpectrum
 public import TopologyByExample.Spaces.OrbitPairs
+public import TopologyByExample.Spaces.PointStar
+public import TopologyByExample.Spaces.Presentation.Cells
+public import TopologyByExample.Spaces.Presentation.ConeHomology
 public import TopologyByExample.Spaces.PuncturedFanUltrafilterAttachment
 public import TopologyByExample.Spaces.QuasicomponentPairs
 public import TopologyByExample.Spaces.RationalsPower
@@ -952,6 +956,18 @@ assert_standard_axioms TopologyByExample.CompactTests.coherent_closed
 -- closures-of-open-sets-meet: If the closures of any two nonempty open sets meet, the space is connected and is Urysohn only if it has at most one point
 noncomputable example := @TopologyByExample.preconnectedSpace_and_not_t25_of_closure_inter_closure
 assert_standard_axioms TopologyByExample.preconnectedSpace_and_not_t25_of_closure_inter_closure
+-- cocountable-copies-acyclic: Acyclicity of cocountable copies
+example (X : Type u) [TopologicalSpace X] :
+    ((TopologyByExample.AcyclicSpace (TopologyByExample.CocountableCopies X)) → (TopologyByExample.AcyclicSpace X)) ∧ ((TopologyByExample.AcyclicSpace X) → (TopologyByExample.AcyclicSpace (TopologyByExample.CocountableCopies X))) :=
+    ⟨TopologyByExample.CocountableCopies.acyclic_iff.mp, TopologyByExample.CocountableCopies.acyclic_iff.mpr⟩
+-- cocountable-copies-rationally-acyclic: Rational acyclicity of cocountable copies
+example (X : Type u) [TopologicalSpace X] :
+    ((TopologyByExample.RationallyAcyclicSpace (TopologyByExample.CocountableCopies X)) → (TopologyByExample.RationallyAcyclicSpace X)) ∧ ((TopologyByExample.RationallyAcyclicSpace X) → (TopologyByExample.RationallyAcyclicSpace (TopologyByExample.CocountableCopies X))) :=
+    ⟨TopologyByExample.CocountableCopies.rational_iff.mp, TopologyByExample.CocountableCopies.rational_iff.mpr⟩
+-- cocountable-copies-trivial-first-homology: Triviality of first homology of cocountable copies
+example (X : Type u) [TopologicalSpace X] :
+    ((TopologyByExample.TrivialFirstHomologySpace (TopologyByExample.CocountableCopies X)) → (TopologyByExample.TrivialFirstHomologySpace X)) ∧ ((TopologyByExample.TrivialFirstHomologySpace X) → (TopologyByExample.TrivialFirstHomologySpace (TopologyByExample.CocountableCopies X))) :=
+    ⟨TopologyByExample.CocountableCopies.trivialFirst_iff.mp, TopologyByExample.CocountableCopies.trivialFirst_iff.mpr⟩
 -- cofinite-closed-retracts-implies-finite: An infinite cofinite space has a nonclosed retract
 example (X : Type u) [TopologicalSpace X] [TopologyByExample.HasCofiniteTopology X] [TopologyByExample.ClosedRetracts X] :
     Finite X :=
@@ -2874,6 +2890,18 @@ assert_standard_axioms TopologyByExample.LocallyOrderableSpace.not_of_plane
 -- plane-open-separation-continuum: A continuum outside two disjoint plane opens
 noncomputable example := @TopologyByExample.PlaneRectangle.exists_compact_connected_outside
 assert_standard_axioms TopologyByExample.PlaneRectangle.exists_compact_connected_outside
+-- point-star-acyclic: Acyclicity of a star of pointed copies
+example (X : Type u) [TopologicalSpace X] :
+    ((TopologyByExample.AcyclicSpace X) → (TopologyByExample.AcyclicSpace (TopologyByExample.PointStar X))) :=
+    fun h ↦ by let := h; exact TopologyByExample.PointStar.acyclic
+-- point-star-finitely-generated-homology-iff-acyclic: Finite generation on a star characterises acyclicity of a path connected branch
+example (X : Type u) [TopologicalSpace X] [Nonempty X] :
+    ((TopologyByExample.PathPreconnectedSpace X) → (TopologyByExample.FinitelyGeneratedHomologySpace (TopologyByExample.PointStar X)) → (TopologyByExample.AcyclicSpace X)) ∧ ((TopologyByExample.PathPreconnectedSpace X) → (TopologyByExample.AcyclicSpace X) → (TopologyByExample.FinitelyGeneratedHomologySpace (TopologyByExample.PointStar X))) :=
+    ⟨fun hp ↦ by let := hp; exact TopologyByExample.PointStar.fg_iff.mp, fun hp ↦ by let := hp; exact TopologyByExample.PointStar.fg_iff.mpr⟩
+-- point-star-trivial-first-homology: Trivial first homology of a star of pointed copies
+example (X : Type u) [TopologicalSpace X] [Nonempty X] :
+    ((TopologyByExample.TrivialFirstHomologySpace X) → (TopologyByExample.TrivialFirstHomologySpace (TopologyByExample.PointStar X))) :=
+    fun h ↦ by let := h; exact TopologyByExample.PointStar.trivialFirst
 -- pointwise-function-space-functionally-hausdorff: The pointwise function space with a functionally Hausdorff target is functionally Hausdorff
 example (X Y : Type u) [TopologicalSpace X] [TopologicalSpace Y] :
     ((TopologyByExample.FunctionallyHausdorffSpace Y) → (TopologyByExample.FunctionallyHausdorffSpace (TopologyByExample.PointwiseFunctionSpace X Y))) :=

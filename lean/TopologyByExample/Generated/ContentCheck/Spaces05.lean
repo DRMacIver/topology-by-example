@@ -101,10 +101,14 @@ public import TopologyByExample.Spaces.OpenNatIndiscreteLoopCircle
 public import TopologyByExample.Spaces.OpenNatIndiscreteLoopCube
 public import TopologyByExample.Spaces.OpenProblemFrontierSpaces
 public import TopologyByExample.Spaces.PengWu
+public import TopologyByExample.Spaces.PointStar
+public import TopologyByExample.Spaces.Presentation.Cells
+public import TopologyByExample.Spaces.Presentation.ConeHomology
 public import TopologyByExample.Spaces.Pseudocircle
 public import TopologyByExample.Spaces.RationalTangentDisc
 public import TopologyByExample.Spaces.RayExtensionBernsteinCone
 public import TopologyByExample.Spaces.RealLine
+public import TopologyByExample.Spaces.RealProjectivePlane
 public import TopologyByExample.Spaces.RightOrderOmegaOneTailSpaces
 public import TopologyByExample.Spaces.RigidContinuumCube
 public import TopologyByExample.Spaces.RigidCubeQuotient.Puncture
@@ -198,6 +202,7 @@ public import TopologyByExample.Theorems.FortSpaces
 public import TopologyByExample.Theorems.FortissimoSpaces
 public import TopologyByExample.Theorems.FullNormality
 public import TopologyByExample.Theorems.GridProperties
+public import TopologyByExample.Theorems.GroupPowerCharts
 public import TopologyByExample.Theorems.HasClosedPoint
 public import TopologyByExample.Theorems.HewittRealcompactification
 public import TopologyByExample.Theorems.HomeomorphismGroupExamples
@@ -909,6 +914,14 @@ example : Nonempty TopologyByExample.Spaces.CompactBooleanHomeoSpace.Point :=
 -- Condition nontrivial of compact-boolean-homeo-space
 example : Nontrivial TopologyByExample.Spaces.CompactBooleanHomeoSpace.Point :=
     inferInstance
+-- countable-power-circle
+noncomputable example : TopologicalSpace (ℕ → Circle) := inferInstance
+-- Condition nonempty of countable-power-circle
+example : Nonempty (ℕ → Circle) :=
+    inferInstance
+-- Condition nontrivial of countable-power-circle
+example : Nontrivial (ℕ → Circle) :=
+    TopologyByExample.GroupPowerCharts.torus_nontrivial
 -- cross-fan
 noncomputable example : TopologicalSpace TopologyByExample.CrossFan := inferInstance
 -- cross-fan: cardinality-c = true
@@ -2027,6 +2040,14 @@ example : ¬(TopologicalSpace.SeparableSpace TopologyByExample.PengWu.Space) :=
     TopologyByExample.PengWu.not_separable
 -- Condition nonempty of peng-wu-group
 example : Nonempty TopologyByExample.PengWu.Space :=
+    inferInstance
+-- point-star-real-projective-plane
+noncomputable example : TopologicalSpace (TopologyByExample.PointStar (TopologyByExample.RealProjectivePlane)) := inferInstance
+-- Condition nonempty of point-star-real-projective-plane
+example : Nonempty (TopologyByExample.PointStar (TopologyByExample.RealProjectivePlane)) :=
+    inferInstance
+-- Condition nontrivial of point-star-real-projective-plane
+example : Nontrivial (TopologyByExample.PointStar (TopologyByExample.RealProjectivePlane)) :=
     inferInstance
 -- pseudocircle-cofinite-extension
 noncomputable example : TopologicalSpace (TopologyByExample.Pseudocircle × TopologyByExample.CofinitePoint (TopologyByExample.OpenExtension (CofiniteTopology ℕ))) := inferInstance

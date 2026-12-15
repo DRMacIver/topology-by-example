@@ -41,6 +41,8 @@ import TopologyByExample.Spaces.IntegerBroom
 import TopologyByExample.Spaces.IrrationalCoordinateArcs
 import TopologyByExample.Spaces.IrrationalCoordinatePlane
 import TopologyByExample.Spaces.MetricFan
+import TopologyByExample.Spaces.Presentation.Cells
+import TopologyByExample.Spaces.Presentation.ConeHomology
 import TopologyByExample.Spaces.PseudoArc
 import TopologyByExample.Spaces.RationalTangentDisc
 import TopologyByExample.Spaces.RealExtensions

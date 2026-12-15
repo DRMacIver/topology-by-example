@@ -43,10 +43,12 @@ public import TopologyByExample.Spaces.CWThetaProductsCircle
 public import TopologyByExample.Spaces.CWWild
 public import TopologyByExample.Spaces.CWWildCylinder
 public import TopologyByExample.Spaces.CWWildOrbits
+public import TopologyByExample.Spaces.CocountableCopies
 public import TopologyByExample.Spaces.CompactHausdorffBatch4Independence
 public import TopologyByExample.Spaces.CompactHausdorffBatch6ZfcEdF
 public import TopologyByExample.Spaces.CompactHausdorffBatch7Track1
 public import TopologyByExample.Spaces.ConcentricCircles
+public import TopologyByExample.Spaces.CozeroStarTree
 public import TopologyByExample.Spaces.DoorPairs
 public import TopologyByExample.Spaces.EulerComponents
 public import TopologyByExample.Spaces.FiniteSupportCocountable
@@ -57,6 +59,9 @@ public import TopologyByExample.Spaces.HewittBands
 public import TopologyByExample.Spaces.KannanBranches
 public import TopologyByExample.Spaces.LargeBlockTrees
 public import TopologyByExample.Spaces.OpenSpectrum
+public import TopologyByExample.Spaces.PointStar
+public import TopologyByExample.Spaces.Presentation.Cells
+public import TopologyByExample.Spaces.Presentation.ConeHomology
 public import TopologyByExample.Spaces.RigidCozero
 public import TopologyByExample.Spaces.StarMetrization
 public import TopologyByExample.Spaces.UltraconnectedSupports
@@ -106,6 +111,7 @@ public import TopologyByExample.Theorems.ChainFullNormality
 public import TopologyByExample.Theorems.ChartCardinality
 public import TopologyByExample.Theorems.ChoquetPairs
 public import TopologyByExample.Theorems.ClopenHSpace
+public import TopologyByExample.Theorems.ClosedCompactTests
 public import TopologyByExample.Theorems.ClosedCoverTransfers
 public import TopologyByExample.Theorems.ClosedDiscreteContinuum
 public import TopologyByExample.Theorems.ClosedExtensionObstructions
@@ -1004,6 +1010,28 @@ assert_standard_axioms Topology.IsClosedEmbedding.paracompactSpace
 -- closure-neighbourhood-regular-open: If the closure of every neighbourhood of $x$ is a neighbourhood of $y$, every regular open set containing $x$ contains $y$
 noncomputable example := @TopologyByExample.closure_mem_nhds_consequences
 assert_standard_axioms TopologyByExample.closure_mem_nhds_consequences
+-- cocountable-copies-euler-characteristic-zero: Vanishing Euler characteristic of cocountable copies
+example (X : Type u) [TopologicalSpace X] :
+    ((TopologyByExample.EulerCharacteristicZeroSpace (TopologyByExample.CocountableCopies X)) → (TopologyByExample.EulerCharacteristicZeroSpace X)) ∧ ((TopologyByExample.EulerCharacteristicZeroSpace X) → (TopologyByExample.EulerCharacteristicZeroSpace (TopologyByExample.CocountableCopies X))) :=
+    ⟨TopologyByExample.CocountableCopies.euler_iff.mp, TopologyByExample.CocountableCopies.euler_iff.mpr⟩
+-- cocountable-copies-fixed-point-property: Fixed points on cocountable copies of separable T₁ spaces
+example (X : Type u) [TopologicalSpace X] :
+    ((TopologicalSpace.SeparableSpace X) → (T1Space X) → (TopologyByExample.FixedPointProperty X) → (TopologyByExample.FixedPointProperty (TopologyByExample.CocountableCopies X))) :=
+    fun hs ht hf ↦ by let := hs; let := ht; let := hf; exact TopologyByExample.CocountableCopies.fixedPoint
+-- cocountable-copies-fundamental-groups: Fundamental groups of cocountable copies
+noncomputable example := @TopologyByExample.CocountableCopies.fundamental
+assert_standard_axioms TopologyByExample.CocountableCopies.fundamental
+-- cocountable-copies-homology: Singular homology of cocountable copies
+noncomputable example := @TopologyByExample.CocountableCopies.homology
+assert_standard_axioms TopologyByExample.CocountableCopies.homology
+-- cocountable-copies-path-connected: Path connectedness of cocountable copies
+example (X : Type u) [TopologicalSpace X] :
+    ((TopologyByExample.PathPreconnectedSpace (TopologyByExample.CocountableCopies X)) → (TopologyByExample.PathPreconnectedSpace X)) ∧ ((TopologyByExample.PathPreconnectedSpace X) → (TopologyByExample.PathPreconnectedSpace (TopologyByExample.CocountableCopies X))) :=
+    ⟨TopologyByExample.CocountableCopies.pathConnected_iff.mp, TopologyByExample.CocountableCopies.pathConnected_iff.mpr⟩
+-- cocountable-copies-torsion-free-fundamental-group: Torsion-freeness of fundamental groups of cocountable copies
+example (X : Type u) [TopologicalSpace X] :
+    ((TopologyByExample.TorsionFreeFundamentalGroupSpace (TopologyByExample.CocountableCopies X)) → (TopologyByExample.TorsionFreeFundamentalGroupSpace X)) ∧ ((TopologyByExample.TorsionFreeFundamentalGroupSpace X) → (TopologyByExample.TorsionFreeFundamentalGroupSpace (TopologyByExample.CocountableCopies X))) :=
+    ⟨TopologyByExample.CocountableCopies.torsionFreeFundamental_iff.mp, TopologyByExample.CocountableCopies.torsionFreeFundamental_iff.mpr⟩
 -- cofinite-point-baire: A cofinite-point extension is Baire iff the space is
 example (X : Type u) [TopologicalSpace X] :
     (BaireSpace (TopologyByExample.CofinitePoint X)) ↔ (BaireSpace X) :=
@@ -1970,6 +1998,9 @@ assert_standard_axioms TopologyByExample.BelowMeasurable.exists_not_below_iff
 -- fan-obstructs-alpha-4: Convergent sequences whose diagonals avoid the limit obstruct $\alpha_{4}$
 noncomputable example := @TopologyByExample.Alpha.not_four_of_fan
 assert_standard_axioms TopologyByExample.Alpha.not_four_of_fan
+-- figure-eight-sum-rationally-acyclic: Euler characteristic of a figure-eight plus a rationally acyclic space
+noncomputable example := @TopologyByExample.PointStar.figureEight_sum
+assert_standard_axioms TopologyByExample.PointStar.figureEight_sum
 -- finite-cantor-bendixson-rank-implies-countable-dimensional: Spaces of finite Cantor–Bendixson rank are countable-dimensional
 example (X : Type u) [TopologicalSpace X] [TopologyByExample.FiniteCantorBendixsonRankSpace X] :
     TopologyByExample.CountableDimensionalSpace X :=
@@ -2377,6 +2408,10 @@ example (X : Type u) [TopologicalSpace X] [TopologyByExample.CompactTests.KTwoHa
 example (X : Type u) [TopologicalSpace X] [CompactlyGeneratedSpace X] :
     CompactlyCoherentSpace X :=
     TopologyByExample.CompactTests.two_one
+-- k3-weak-hausdorff-implies-kc: Weak Hausdorff $k_3$-spaces are KC
+example (X : Type u) [TopologicalSpace X] [TopologyByExample.CompactTests.KThree X] [TopologyByExample.WeakHausdorffSpace X] :
+    TopologyByExample.KCSpace X :=
+    TopologyByExample.kc_of_three_weak
 -- katetov-theorem: Katětov's theorem on completely normal products
 noncomputable example := @TopologyByExample.isGδ_of_completelyNormalSpace_prod
 assert_standard_axioms TopologyByExample.isGδ_of_completelyNormalSpace_prod
@@ -3168,6 +3203,15 @@ assert_standard_axioms TopologyByExample.CompactHausdorff.pfa_compact_t2_countab
 -- plane-horizontal-vertical-baire: A topology on the plane finer than the Euclidean one, in which horizontal and vertical lines are continuous, is Baire
 noncomputable example := @TopologyByExample.baireSpace_of_continuous_horizontal_vertical
 assert_standard_axioms TopologyByExample.baireSpace_of_continuous_horizontal_vertical
+-- point-star-finite-generation: Finite generation of homology in a star forces vanishing on each branch
+noncomputable example := @TopologyByExample.PointStar.trivial_of_finite
+assert_standard_axioms TopologyByExample.PointStar.trivial_of_finite
+-- point-star-retract: Every branch is a retract of the star
+noncomputable example := @TopologyByExample.PointStar.leftInverse
+assert_standard_axioms TopologyByExample.PointStar.leftInverse
+-- point-star-vanishing: Vanishing of homology in a star of pointed copies
+noncomputable example := @TopologyByExample.PointStar.vanish
+assert_standard_axioms TopologyByExample.PointStar.vanish
 -- pointwise-function-space-reflects-functionally-hausdorff: A functionally Hausdorff pointwise function space on a nonempty domain has a functionally Hausdorff target
 example (X Y : Type u) [TopologicalSpace X] [TopologicalSpace Y] [Nonempty X] :
     ((TopologyByExample.FunctionallyHausdorffSpace (TopologyByExample.PointwiseFunctionSpace X Y)) → (TopologyByExample.FunctionallyHausdorffSpace Y)) :=
@@ -3630,6 +3674,9 @@ assert_standard_axioms TopologyByExample.RigidRetraction.isolated_of_cozero
 example (X : Type u) [TopologicalSpace X] [TopologyByExample.RigidSpace X] :
     T0Space X :=
     TopologyByExample.rigid_t0Space
+-- rigid-stars-without-cut-points: Trees of rigid stars without cut points
+noncomputable example := @TopologyByExample.RigidStarTree.noCutUnique
+assert_standard_axioms TopologyByExample.RigidStarTree.noCutUnique
 -- scattered-ccc-implies-separable: Scattered spaces with the countable chain condition are separable
 example (X : Type u) [TopologicalSpace X] [TopologyByExample.ScatteredSpace X] (h2 : ∀ S : Set (Set X), (∀ s ∈ S, IsOpen s ∧ s.Nonempty) → S.PairwiseDisjoint id → S.Countable) :
     TopologicalSpace.SeparableSpace X :=
@@ -3711,6 +3758,9 @@ example (X : Type u) [TopologicalSpace X] [TopologicalSpace.SeparableSpace X] [P
 example (X : Type u) [TopologicalSpace X] [TopologicalSpace.SeparableSpace X] [LocallyConnectedSpace X] [T1Space X] [Nontrivial X] [TopologyByExample.BiconnectedSpace X] :
     TopologyByExample.HasCountableDispersionSet X :=
     TopologyByExample.hasCountableDispersionSet_of_separable_locallyConnected_t1_biconnected
+-- separable-support-singular-homology: Singular homology classes have separable support
+noncomputable example := @TopologyByExample.CocountableCopies.separable_support
+assert_standard_axioms TopologyByExample.CocountableCopies.separable_support
 -- separated-crossing-paths: Paths across a separated overlap
 noncomputable example := @TopologyByExample.HomotopyMore.obstruct
 assert_standard_axioms TopologyByExample.HomotopyMore.obstruct
@@ -4383,6 +4433,9 @@ example (X : Type u) [TopologicalSpace X] :
 example (X : Type u) [TopologicalSpace X] [TopologyByExample.UniquelyHomogeneousSpace X] [TopologyByExample.AdmitsTopologicalGroupStructure X] :
     TopologyByExample.CompactOpenHomeoGroup X :=
     TopologyByExample.compactOpenHomeoGroup_of_unique_group
+-- vanishing-on-two-open-sets-meeting-in-a-point: Vanishing homology on two open sets meeting in one point
+noncomputable example := @TopologyByExample.PointStar.union_vanish
+assert_standard_axioms TopologyByExample.PointStar.union_vanish
 -- vector-directional-regularization: Regularising a scalar function along a line
 noncomputable example := @TopologyByExample.RealVectorTopologySpace.regularize
 assert_standard_axioms TopologyByExample.RealVectorTopologySpace.regularize

@@ -33,6 +33,7 @@ public import TopologyByExample.Spaces.BernsteinTPDCorkscrew
 public import TopologyByExample.Spaces.BiconnectedBridgeParacompactProfiles
 public import TopologyByExample.Spaces.BiconnectedBridgeProfiles
 public import TopologyByExample.Spaces.BingPart02
+public import TopologyByExample.Spaces.BranchVectors
 public import TopologyByExample.Spaces.CWCylinderExamples
 public import TopologyByExample.Spaces.CWGraphManifoldSticks
 public import TopologyByExample.Spaces.CWManifoldLandmarks
@@ -88,6 +89,7 @@ public import TopologyByExample.Spaces.KnasterNonUrysohnBouquet
 public import TopologyByExample.Spaces.LargeBlockTrees
 public import TopologyByExample.Spaces.LeftRay
 public import TopologyByExample.Spaces.LongCircle
+public import TopologyByExample.Spaces.LowerToronto
 public import TopologyByExample.Spaces.MarkedWordSpace
 public import TopologyByExample.Spaces.MillerCorkscrewAttachments
 public import TopologyByExample.Spaces.MillerNyikosBlowUpSpaces
@@ -124,6 +126,8 @@ public import TopologyByExample.Spaces.PolBaire
 public import TopologyByExample.Spaces.PolLocalMetric
 public import TopologyByExample.Spaces.PolSpace
 public import TopologyByExample.Spaces.PowerCardinalities
+public import TopologyByExample.Spaces.Presentation.Cells
+public import TopologyByExample.Spaces.Presentation.ConeHomology
 public import TopologyByExample.Spaces.PuncturedFedorchuk
 public import TopologyByExample.Spaces.PuncturedRigidSquareSum
 public import TopologyByExample.Spaces.RationalSequence
@@ -429,6 +433,26 @@ noncomputable example := @TopologyByExample.BaireSpace.nonempty_homeomorph_int_p
 assert_standard_axioms TopologyByExample.BaireSpace.nonempty_homeomorph_int_pi_int
 -- Condition nonempty of baire-space
 example : Nonempty (ℕ → ℕ) :=
+    inferInstance
+-- branch-vectors
+noncomputable example : TopologicalSpace TopologyByExample.BranchVectors.Space := inferInstance
+-- branch-vectors: has-cut-point = false
+example : ¬(TopologyByExample.HasCutPoint TopologyByExample.BranchVectors.Space) :=
+    TopologyByExample.BranchVectors.no_cut
+-- branch-vectors: real-tvs-topology = true
+example : TopologyByExample.RealVectorTopologySpace TopologyByExample.BranchVectors.Space :=
+    TopologyByExample.BranchVectors.tvs
+-- branch-vectors: t2 = true
+example : T2Space TopologyByExample.BranchVectors.Space :=
+    inferInstance
+-- Result branch-vectors/cozero: Failure of cozero complementation under Martin's axiom at $\aleph_1$
+noncomputable example := @TopologyByExample.BranchVectors.not_cozero
+assert_standard_axioms TopologyByExample.BranchVectors.not_cozero
+-- Condition nonempty of branch-vectors
+example : Nonempty TopologyByExample.BranchVectors.Space :=
+    inferInstance
+-- Condition nontrivial of branch-vectors
+example : Nontrivial TopologyByExample.BranchVectors.Space :=
     inferInstance
 -- cantor-cube-omega-one
 noncomputable example : TopologicalSpace TopologyByExample.CantorCubeOmegaOne.Space := inferInstance
@@ -1402,6 +1426,35 @@ example : Nonempty (TopologyByExample.LargeBlockTrees.Tree TopologyByExample.Lar
     inferInstance
 -- Condition nontrivial of large-block-tree-power
 example : Nontrivial (TopologyByExample.LargeBlockTrees.Tree TopologyByExample.LargeBlockTrees.Power) :=
+    inferInstance
+-- lower-toronto
+noncomputable example : TopologicalSpace TopologyByExample.LowerToronto.Space := inferInstance
+-- lower-toronto: coherent = false
+example : ¬(TopologyByExample.CoherentSpace TopologyByExample.LowerToronto.Space) :=
+    TopologyByExample.LowerToronto.not_coherent
+-- lower-toronto: f-space = false
+example : ¬(TopologyByExample.FSpace TopologyByExample.LowerToronto.Space) :=
+    TopologyByExample.LowerToronto.not_f_space
+-- lower-toronto: scattered = true
+example : TopologyByExample.ScatteredSpace TopologyByExample.LowerToronto.Space :=
+    TopologyByExample.LowerToronto.scattered
+-- lower-toronto: t1 = true
+example : T1Space TopologyByExample.LowerToronto.Space :=
+    inferInstance
+-- lower-toronto: toronto = true
+example : TopologyByExample.TorontoSpace TopologyByExample.LowerToronto.Space :=
+    TopologyByExample.LowerToronto.toronto
+-- Result lower-toronto/finite-ordinals: Finite ordinals are isolated
+noncomputable example := @TopologyByExample.LowerToronto.clopen_fin
+assert_standard_axioms TopologyByExample.LowerToronto.clopen_fin
+-- Result lower-toronto/convergence: Simultaneous limits of the finite ordinals
+noncomputable example := @TopologyByExample.LowerToronto.tendsto_fin
+assert_standard_axioms TopologyByExample.LowerToronto.tendsto_fin
+-- Condition nonempty of lower-toronto
+example : Nonempty TopologyByExample.LowerToronto.Space :=
+    inferInstance
+-- Condition nontrivial of lower-toronto
+example : Nontrivial TopologyByExample.LowerToronto.Space :=
     inferInstance
 -- marked-word-space
 noncomputable example : TopologicalSpace TopologyByExample.MarkedWordSpace := inferInstance

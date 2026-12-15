@@ -33,6 +33,9 @@ award alone. No two such models are combined.
   negative answer under another. **Conditional witness** and **conditional
   exclusion** record evidence for just one direction. The requested count
   accepts each of these. These labels alone make no claim of independence.
+* **Open** means that the exact assignment appears in a recorded open
+  problem, listed in the `open_problems` column. Both open and missing
+  entries remain in `gaps.csv`.
 * **Missing** means that the search has yet to find an answer. A singleton
   needs an actual example of its sign. In particular an exclusion alone
   would leave the corresponding example request unsatisfied.
@@ -60,6 +63,12 @@ satisfying truth assignment as a space. A second solver extracts and checks
 the rule sets for exclusions. The audit is a calculation over formal results.
 The CSV itself is not a collection of compiled Lean declarations. Content
 entries and open-problem awards require their own checked proofs.
+
+One-sided conditional results also count. For example, the verified
+failure of cozero complementation in [the branch vector space](../../content/spaces/branch-vectors/results/cozero.md)
+under Martin's axiom at $\aleph_1$ supplies a negative sign under that
+hypothesis. The audit checks the declaration and hypothesis against the
+space record before using it.
 
 The two cases for measurable cardinals use
 `BelowMeasurable.iff_no_measurable_subset`. Without a measurable cardinal

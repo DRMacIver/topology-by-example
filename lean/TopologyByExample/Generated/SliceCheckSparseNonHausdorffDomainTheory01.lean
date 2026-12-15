@@ -72,6 +72,7 @@ import TopologyByExample.Spaces.OmegaOne
 import TopologyByExample.Spaces.OmegaOnePower
 import TopologyByExample.Spaces.OpenProblemLiteratureSpaces
 import TopologyByExample.Spaces.PosetTwoZeros
+import TopologyByExample.Spaces.Presentation.Cells
 import TopologyByExample.Spaces.SequentialFan
 import TopologyByExample.Spaces.Tangora
 import TopologyByExample.Spaces.TangoraConnected

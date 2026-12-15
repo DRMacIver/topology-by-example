@@ -39,6 +39,8 @@ import TopologyByExample.Spaces.InfiniteCage
 import TopologyByExample.Spaces.IntegerBroom
 import TopologyByExample.Spaces.IntervalTwoPoints
 import TopologyByExample.Spaces.MetricFan
+import TopologyByExample.Spaces.Presentation.Cells
+import TopologyByExample.Spaces.Presentation.ConeHomology
 import TopologyByExample.Spaces.PseudoArc
 import TopologyByExample.Spaces.RationalTangentDisc
 import TopologyByExample.Spaces.RigidAttachments
