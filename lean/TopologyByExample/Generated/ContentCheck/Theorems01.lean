@@ -8,6 +8,22 @@ module
 public import TopologyByExample.Prelude
 public import TopologyByExample.Axioms.SetTheoryFoundation
 public import TopologyByExample.Axioms.TowerNumber
+public import TopologyByExample.ForbiddenTriples.Cardinals
+public import TopologyByExample.ForbiddenTriples.Games
+public import TopologyByExample.ForbiddenTriples.GamesCompact
+public import TopologyByExample.ForbiddenTriples.GamesFinite
+public import TopologyByExample.ForbiddenTriples.GamesMenger
+public import TopologyByExample.ForbiddenTriples.Generated.Exclusions0
+public import TopologyByExample.ForbiddenTriples.Generated.Exclusions1
+public import TopologyByExample.ForbiddenTriples.Generated.Exclusions2
+public import TopologyByExample.ForbiddenTriples.Generated.Exclusions3
+public import TopologyByExample.ForbiddenTriples.LocalChains
+public import TopologyByExample.ForbiddenTriples.LocalCharts
+public import TopologyByExample.ForbiddenTriples.LocalPaths
+public import TopologyByExample.ForbiddenTriples.LocalSpheres
+public import TopologyByExample.ForbiddenTriples.LocalTransitive
+public import TopologyByExample.ForbiddenTriples.Orbits
+public import TopologyByExample.ForbiddenTriples.Separation
 public import TopologyByExample.Operators.ClosedExtension
 public import TopologyByExample.Operators.CofinitePoint
 public import TopologyByExample.Operators.CofiniteRefinement
@@ -234,6 +250,7 @@ public import TopologyByExample.Theorems.FullNormality
 public import TopologyByExample.Theorems.FullNormalityTransfers
 public import TopologyByExample.Theorems.GDeltaProperties
 public import TopologyByExample.Theorems.GammaSelections
+public import TopologyByExample.Theorems.GeneralTopologyDefinitions
 public import TopologyByExample.Theorems.GenericPoints
 public import TopologyByExample.Theorems.GoSpaceAndStronglyParacompact
 public import TopologyByExample.Theorems.GoSpaceMonotonicallyNormal
@@ -376,6 +393,7 @@ public import TopologyByExample.Theorems.SizeTwoGapResolutions
 public import TopologyByExample.Theorems.SmallCardinalities
 public import TopologyByExample.Theorems.SmallClasses
 public import TopologyByExample.Theorems.SmallFiberEmbeddings
+public import TopologyByExample.Theorems.SpecialLuzinProduct
 public import TopologyByExample.Theorems.SpecialPoints
 public import TopologyByExample.Theorems.StoneCechClosedCopies
 public import TopologyByExample.Theorems.StoneCechZeroSetPresentation
@@ -398,6 +416,9 @@ public import TopologyByExample.Theorems.TriageBatch4Theorems
 public import TopologyByExample.Theorems.TriageBatch5Theorems
 public import TopologyByExample.Theorems.TriageBatch6Theorems
 public import TopologyByExample.Theorems.TriageBatch9Theorems
+public import TopologyByExample.Theorems.TripleCW
+public import TopologyByExample.Theorems.TripleCuts
+public import TopologyByExample.Theorems.TripleSpheres
 public import TopologyByExample.Theorems.TwinPoints
 public import TopologyByExample.Theorems.TwoOmegaSum
 public import TopologyByExample.Theorems.UltraconnectedBiconnected
@@ -457,6 +478,18 @@ namespace TopologyByExample.Generated.ContentCheck.Theorems01
 
 /-! ## Theorems and induced clauses with status `lean` -/
 
+-- 2-markov-menger-locally-n-euclidean-implies-sigma-compact: A space that is 2-Markov Menger and locally $n$-Euclidean is σ-compact
+example (X : Type u) [TopologicalSpace X] (h1 : TopologyByExample.CoverGames.Wins .point .fin .two X) (h2 : TopologyByExample.LocalModels.Fixed false X) :
+    SigmaCompactSpace X :=
+    Classical.byContradiction (fun hn ↦ @TopologyByExample.ForbiddenTriples.T292 _ _ h1 h2 hn)
+-- acyclic-countable-sets-closed-implies-not-nowhere-locally-compact: A space that is acyclic and has all countable subsets closed is not nowhere locally compact
+example (X : Type u) [TopologicalSpace X] [TopologyByExample.AcyclicSpace X] [TopologyByExample.CountableSetsClosed X] :
+    ¬(TopologyByExample.NowhereLocallyCompactSpace X) :=
+    (fun hn ↦ @TopologyByExample.ForbiddenTriples.T271 _ _ inferInstance inferInstance hn)
+-- acyclic-countable-sets-closed-implies-second-category: A space that is acyclic and has all countable subsets closed is of second category
+example (X : Type u) [TopologicalSpace X] [TopologyByExample.AcyclicSpace X] [TopologyByExample.CountableSetsClosed X] :
+    ¬ IsMeagre (Set.univ : Set X) :=
+    Classical.byContradiction (fun hn ↦ @TopologyByExample.ForbiddenTriples.T410 _ _ inferInstance inferInstance hn)
 -- acyclic-implies-connected: Acyclic spaces are connected
 example (X : Type u) [TopologicalSpace X] [TopologyByExample.AcyclicSpace X] :
     PreconnectedSpace X :=
@@ -469,13 +502,33 @@ example (X : Type u) [TopologicalSpace X] [TopologyByExample.AdmitsTopologicalGr
 example (X : Type u) [TopologicalSpace X] [TopologyByExample.AdmitsTopologicalGroupStructure X] :
     TopologyByExample.AdmitsHSpaceStructure X :=
     TopologyByExample.CWComplexes.admitsTopologicalGroupStructure_admitsHSpaceStructure
+-- admits-topological-group-structure-alexandrov-implies-ultranormal: A space that admits a topological group structure and is Alexandrov is ultranormal
+example (X : Type u) [TopologicalSpace X] [TopologyByExample.AdmitsTopologicalGroupStructure X] [AlexandrovDiscrete X] :
+    TopologyByExample.UltranormalSpace X :=
+    Classical.byContradiction (fun hn ↦ @TopologyByExample.ForbiddenTriples.T150 _ _ inferInstance inferInstance hn)
+-- admits-topological-group-structure-countable-implies-ultranormal: A space that admits a topological group structure and is countable is ultranormal
+example (X : Type u) [TopologicalSpace X] [TopologyByExample.AdmitsTopologicalGroupStructure X] [Countable X] :
+    TopologyByExample.UltranormalSpace X :=
+    Classical.byContradiction (fun hn ↦ @TopologyByExample.ForbiddenTriples.T302 _ _ inferInstance inferInstance hn)
 -- adp2-equals-ap: The asymmetric almost disjointness principle cardinal $\mathfrak{adp}_2$ equals $\mathfrak{ap}$
 noncomputable example := @TopologyByExample.AlmostDisjointnessPrinciples.adp2_eq_ap
 assert_standard_axioms TopologyByExample.AlmostDisjointnessPrinciples.adp2_eq_ap
+-- aleph-zero-space-cech-complete-implies-embeds-in-w-group: A space that is an $\aleph_0$-space and Čech complete embeds in a topological $W$-group
+example (X : Type u) [TopologicalSpace X] (h1 : (RegularSpace X ∧ T2Space X) ∧ TopologyByExample.CountableKNetwork X) [TopologyByExample.CechCompleteSpace X] :
+    TopologyByExample.EmbedsInWGroup X :=
+    Classical.byContradiction (fun hn ↦ @TopologyByExample.ForbiddenTriples.T651 _ _ h1 inferInstance hn)
+-- aleph-zero-space-core-compact-implies-polish: A space that is an $\aleph_0$-space and core-compact is Polish
+example (X : Type u) [TopologicalSpace X] (h1 : (RegularSpace X ∧ T2Space X) ∧ TopologyByExample.CountableKNetwork X) [TopologyByExample.CoreCompactSpace X] :
+    TopologicalSpace.SeparableSpace X ∧ TopologicalSpace.IsCompletelyMetrizableSpace X :=
+    Classical.byContradiction (fun hn ↦ @TopologyByExample.ForbiddenTriples.T106 _ _ h1 inferInstance hn)
 -- aleph-zero-space-implies-countable-k-network: $\aleph_0$-spaces have a countable $k$-network
 example (X : Type u) [TopologicalSpace X] (h1 : (RegularSpace X ∧ T2Space X) ∧ TopologyByExample.CountableKNetwork X) :
     TopologyByExample.CountableKNetwork X :=
     TopologyByExample.Networks.AlephZero.network h1
+-- aleph-zero-space-lc-implies-locally-arc-connected: A space that is an $\aleph_0$-space and $LC$ is locally arc connected
+example (X : Type u) [TopologicalSpace X] (h1 : (RegularSpace X ∧ T2Space X) ∧ TopologyByExample.CountableKNetwork X) (h2 : LocallyContractibleSpace (X)) :
+    TopologyByExample.LocallyArcConnectedSpace X :=
+    Classical.byContradiction (fun hn ↦ @TopologyByExample.ForbiddenTriples.T344 _ _ h1 h2 hn)
 -- alexandroff-duplicate-anticompact: Anticompactness and Alexandroff duplicates
 example (X : Type u) [TopologicalSpace X] :
     (TopologyByExample.AnticompactSpace (TopologyByExample.AlexandroffDuplicate X)) ↔ (TopologyByExample.AnticompactSpace X) :=
@@ -560,6 +613,10 @@ example (X : Type u) [TopologicalSpace X] :
 example (X : Type u) [TopologicalSpace X] :
     ((TopologyByExample.WeightAtMostContinuum (TopologyByExample.AlexandroffDuplicate X)) → (TopologyByExample.WeightAtMostContinuum X)) :=
     fun _ ↦ TopologyByExample.AlexandroffDuplicate.weight_reflect
+-- alexandrov-dieudonne-complete-implies-ultranormal: A space that is Alexandrov and Dieudonné complete is ultranormal
+example (X : Type u) [TopologicalSpace X] [AlexandrovDiscrete X] [TopologyByExample.DieudonneCompleteSpace X] :
+    TopologyByExample.UltranormalSpace X :=
+    Classical.byContradiction (fun hn ↦ @TopologyByExample.ForbiddenTriples.T328 _ _ inferInstance inferInstance hn)
 -- alexandrov-implies-b-space: Alexandrov spaces are $B$-spaces
 example (X : Type u) [TopologicalSpace X] [AlexandrovDiscrete X] :
     TopologyByExample.BSpace X :=
@@ -584,6 +641,14 @@ example (X : Type u) [TopologicalSpace X] [TopologyByExample.AlmostDiscreteSpace
 example (X : Type u) [TopologicalSpace X] [TopologyByExample.AlmostDiscreteSpace X] :
     TopologyByExample.StronglyChoquetSpace X :=
     TopologyByExample.StronglyChoquetSpace.almost_discrete
+-- almost-discrete-r0-implies-not-semilocally-contractible: A space that is almost discrete and R₀ is not semilocally contractible
+example (X : Type u) [TopologicalSpace X] [TopologyByExample.AlmostDiscreteSpace X] [R0Space X] :
+    ¬(TopologyByExample.LocalHomotopy.SemiContractible (X)) :=
+    (fun hn ↦ @TopologyByExample.ForbiddenTriples.T365 _ _ inferInstance inferInstance hn)
+-- almost-discrete-sequentially-discrete-implies-not-semilocally-contractible: A space that is almost discrete and sequentially discrete is not semilocally contractible
+example (X : Type u) [TopologicalSpace X] [TopologyByExample.AlmostDiscreteSpace X] [TopologyByExample.SequentiallyDiscreteSpace X] :
+    ¬(TopologyByExample.LocalHomotopy.SemiContractible (X)) :=
+    (fun hn ↦ @TopologyByExample.ForbiddenTriples.T800 _ _ inferInstance hn inferInstance)
 -- almost-discrete-t1-implies-strongly-kc: Almost discrete T₁ spaces are strongly KC
 example (X : Type u) [TopologicalSpace X] [TopologyByExample.AlmostDiscreteSpace X] [T1Space X] :
     TopologyByExample.StronglyKCSpace X :=
@@ -606,6 +671,26 @@ example (X : Type u) [TopologicalSpace X] [TopologyByExample.AnticompactSpace X]
 example (X : Type u) [TopologicalSpace X] [TopologyByExample.AnticompactSpace X] [CompactSpace X] :
     Finite X :=
     TopologyByExample.AnticompactSpace.finite
+-- anticompact-k-omega-1-space-implies-countable-spread: A space that is anticompact and a $k_{\omega,1}$-space has countable spread
+example (X : Type u) [TopologicalSpace X] [TopologyByExample.AnticompactSpace X] (h2 : TopologyByExample.CompactTests.KOmega false X) :
+    TopologyByExample.CountableSpread X :=
+    Classical.byContradiction (fun hn ↦ @TopologyByExample.ForbiddenTriples.T427 _ _ inferInstance hn h2)
+-- anticompact-k-omega-1-space-implies-not-cardinality-c: A space that is anticompact and a $k_{\omega,1}$-space does not have cardinality equal to $\mathfrak{c}$
+example (X : Type u) [TopologicalSpace X] [TopologyByExample.AnticompactSpace X] (h2 : TopologyByExample.CompactTests.KOmega false X) :
+    ¬(Cardinal.mk X = Cardinal.continuum) :=
+    (fun hn ↦ @TopologyByExample.ForbiddenTriples.T440 _ _ inferInstance hn h2)
+-- anticompact-k-omega-1-space-implies-separable: A space that is anticompact and a $k_{\omega,1}$-space is separable
+example (X : Type u) [TopologicalSpace X] [TopologyByExample.AnticompactSpace X] (h2 : TopologyByExample.CompactTests.KOmega false X) :
+    TopologicalSpace.SeparableSpace X :=
+    Classical.byContradiction (fun hn ↦ @TopologyByExample.ForbiddenTriples.T429 _ _ inferInstance h2 hn)
+-- anticompact-locally-pseudometrizable-implies-ultranormal: A space that is anticompact and locally pseudometrizable is ultranormal
+example (X : Type u) [TopologicalSpace X] [TopologyByExample.AnticompactSpace X] [TopologyByExample.LocallyPseudoMetrizableSpace X] :
+    TopologyByExample.UltranormalSpace X :=
+    Classical.byContradiction (fun hn ↦ @TopologyByExample.ForbiddenTriples.T459 _ _ inferInstance inferInstance hn)
+-- anticompact-markov-k-rothberger-implies-separable: A space that is anticompact and Markov k-Rothberger is separable
+example (X : Type u) [TopologicalSpace X] [TopologyByExample.AnticompactSpace X] (h2 : TopologyByExample.CoverGames.Wins .compact .one .current X) :
+    TopologicalSpace.SeparableSpace X :=
+    Classical.byContradiction (fun hn ↦ @TopologyByExample.ForbiddenTriples.T513 _ _ inferInstance h2 hn)
 -- anticompact-sigma-locally-finite-network-implies-sigma-locally-finite-k-network: In an anticompact space a σ-locally finite network is a σ-locally finite $k$-network
 example (X : Type u) [TopologicalSpace X] [TopologyByExample.AnticompactSpace X] [TopologyByExample.SigmaLocallyFiniteNetwork X] :
     TopologyByExample.SigmaLocallyFiniteKNetwork X :=
@@ -618,6 +703,10 @@ example (X : Type u) [TopologicalSpace X] [T1Space X] [TopologyByExample.Anticom
 example (X : Type u) [TopologicalSpace X] [TopologyByExample.AnticompactSpace X] [T1Space X] :
     TopologyByExample.SequentiallyDiscreteSpace X :=
     TopologyByExample.AnticompactSpace.sequentiallyDiscreteSpace
+-- arc-connected-countable-sets-closed-implies-indiscrete: A space that is arc connected and has all countable subsets closed is indiscrete
+example (X : Type u) [TopologicalSpace X] [TopologyByExample.ArcConnectedSpace X] [TopologyByExample.CountableSetsClosed X] :
+    IndiscreteTopology X :=
+    Classical.byContradiction (fun hn ↦ @TopologyByExample.ForbiddenTriples.T237 _ _ inferInstance inferInstance hn)
 -- arc-connected-locally-countable-implies-subsingleton: Arc-connected locally countable spaces have at most one point
 example (X : Type u) [TopologicalSpace X] [TopologyByExample.ArcConnectedSpace X] [TopologyByExample.LocallyCountableSpace X] :
     Subsingleton X :=
@@ -675,10 +764,50 @@ example (X : Type u) [TopologicalSpace X] [T1Space X] [BaireSpace X] [TopologyBy
 example (X : Type u) [TopologicalSpace X] [TopologyByExample.BasicallyDisconnectedSpace X] [CompletelyRegularSpace X] :
     ZeroDimensionalSpace X :=
     TopologyByExample.SatC.zeroDimensional_of_basicallyDisconnected
+-- basically-disconnected-fully-normal-implies-has-countable-dispersion-set: A space that is basically disconnected and fully normal has a countable dispersion set
+example (X : Type u) [TopologicalSpace X] [TopologyByExample.BasicallyDisconnectedSpace X] (h2 : TopologyByExample.FullyT4Space X ∧ T1Space X) :
+    TopologyByExample.HasCountableDispersionSet X :=
+    Classical.byContradiction (fun hn ↦ @TopologyByExample.ForbiddenTriples.T627 _ _ inferInstance h2 hn)
+-- basically-disconnected-k-omega-3-space-implies-countable-dimensional: A space that is basically disconnected and a $k_{\omega,3}$-space is countable-dimensional
+example (X : Type u) [TopologicalSpace X] [TopologyByExample.BasicallyDisconnectedSpace X] (h2 : TopologyByExample.CompactTests.KOmega true X) :
+    TopologyByExample.CountableDimensionalSpace X :=
+    Classical.byContradiction (fun hn ↦ @TopologyByExample.ForbiddenTriples.T105 _ _ inferInstance hn h2)
+-- basically-disconnected-k-omega-3-space-implies-totally-disconnected: A space that is basically disconnected and a $k_{\omega,3}$-space is totally disconnected
+example (X : Type u) [TopologicalSpace X] [TopologyByExample.BasicallyDisconnectedSpace X] (h2 : TopologyByExample.CompactTests.KOmega true X) :
+    TotallyDisconnectedSpace X :=
+    Classical.byContradiction (fun hn ↦ @TopologyByExample.ForbiddenTriples.T812 _ _ inferInstance h2 hn)
+-- basically-disconnected-realcompact-implies-countable-dimensional: A space that is basically disconnected and realcompact is countable-dimensional
+example (X : Type u) [TopologicalSpace X] [TopologyByExample.BasicallyDisconnectedSpace X] [TopologyByExample.RealcompactSpace X] :
+    TopologyByExample.CountableDimensionalSpace X :=
+    Classical.byContradiction (fun hn ↦ @TopologyByExample.ForbiddenTriples.T473 _ _ inferInstance hn inferInstance)
+-- biconnected-hereditarily-connected-implies-omega-rothberger: A space that is biconnected and hereditarily connected is ω-Rothberger
+example (X : Type u) [TopologicalSpace X] [TopologyByExample.BiconnectedSpace X] [TopologyByExample.HereditarilyConnectedSpace X] :
+    TopologyByExample.CoverGames.Wins .omega .one .sequence X :=
+    Classical.byContradiction (fun hn ↦ @TopologyByExample.ForbiddenTriples.T746 _ _ inferInstance inferInstance hn)
 -- biconnected-implies-well-filtered: Biconnected spaces are well-filtered
 example (X : Type u) [TopologicalSpace X] [TopologyByExample.BiconnectedSpace X] :
     TopologyByExample.WellFilteredSpace X :=
     TopologyByExample.BiconnectedSpace.wellFilteredSpace
+-- biconnected-k-omega-3-space-implies-locally-contractible: A space that is biconnected and a $k_{\omega,3}$-space is locally contractible
+example (X : Type u) [TopologicalSpace X] [TopologyByExample.BiconnectedSpace X] (h2 : TopologyByExample.CompactTests.KOmega true X) :
+    TopologyByExample.LocalHomotopy.LocalContractible (X) :=
+    Classical.byContradiction (fun hn ↦ @TopologyByExample.ForbiddenTriples.T754 _ _ inferInstance h2 hn)
+-- biconnected-k-omega-3-space-implies-not-cardinality-2-to-c: A space that is biconnected and a $k_{\omega,3}$-space does not have cardinality equal to $2^{\mathfrak c}$
+example (X : Type u) [TopologicalSpace X] [TopologyByExample.BiconnectedSpace X] (h2 : TopologyByExample.CompactTests.KOmega true X) :
+    ¬(Cardinal.mk X = 2 ^ Cardinal.continuum) :=
+    (fun hn ↦ @TopologyByExample.ForbiddenTriples.T671 _ _ inferInstance hn h2)
+-- biconnected-k-omega-3-space-implies-not-cardinality-c: A space that is biconnected and a $k_{\omega,3}$-space does not have cardinality equal to $\mathfrak{c}$
+example (X : Type u) [TopologicalSpace X] [TopologyByExample.BiconnectedSpace X] (h2 : TopologyByExample.CompactTests.KOmega true X) :
+    ¬(Cardinal.mk X = Cardinal.continuum) :=
+    (fun hn ↦ @TopologyByExample.ForbiddenTriples.T275 _ _ inferInstance hn h2)
+-- biconnected-k-omega-3-space-implies-separable-compression: A space that is biconnected and a $k_{\omega,3}$-space has a separable metrizable compression
+example (X : Type u) [TopologicalSpace X] [TopologyByExample.BiconnectedSpace X] (h2 : TopologyByExample.CompactTests.KOmega true X) :
+    TopologyByExample.SeparableCompression X :=
+    Classical.byContradiction (fun hn ↦ @TopologyByExample.ForbiddenTriples.T790 _ _ inferInstance h2 hn)
+-- biconnected-locally-euclidean-implies-omega-menger: A space that is biconnected and locally Euclidean is ω-Menger
+example (X : Type u) [TopologicalSpace X] [TopologyByExample.BiconnectedSpace X] (h2 : TopologyByExample.LocalModels.Variable false X) :
+    TopologyByExample.CoverGames.Wins .omega .fin .sequence X :=
+    Classical.byContradiction (fun hn ↦ @TopologyByExample.ForbiddenTriples.T759 _ _ inferInstance h2 hn)
 -- biconnected-not-dispersion-scattered-implies-locally-connected: Dispersion-free biconnected scattered spaces are locally connected
 example (X : Type u) [TopologicalSpace X] [TopologyByExample.BiconnectedSpace X] (h2 : ¬(TopologyByExample.HasDispersionPoint X)) [TopologyByExample.ScatteredSpace X] :
     LocallyConnectedSpace X :=
@@ -691,6 +820,26 @@ example (X : Type u) [TopologicalSpace X] [TopologyByExample.BiconnectedSpace X]
 example (X Y : Type u) [TopologicalSpace X] [TopologicalSpace Y] :
     ((TopologyByExample.BiconnectedSpace (X × Y)) → (Subsingleton X) ∨ (Subsingleton Y)) :=
     fun _ ↦ TopologyByExample.subsingleton_or_subsingleton_of_biconnected_prod
+-- biconnected-topological-manifold-with-boundary-implies-compact: A space that is biconnected and a topological manifold with boundary is compact
+example (X : Type u) [TopologicalSpace X] [TopologyByExample.BiconnectedSpace X] (h2 : TopologyByExample.LocalModels.Manifold true X) :
+    CompactSpace X :=
+    Classical.byContradiction (fun hn ↦ @TopologyByExample.ForbiddenTriples.T661 _ _ inferInstance hn h2)
+-- biconnected-topological-manifold-with-boundary-implies-countable: A space that is biconnected and a topological manifold with boundary is countable
+example (X : Type u) [TopologicalSpace X] [TopologyByExample.BiconnectedSpace X] (h2 : TopologyByExample.LocalModels.Manifold true X) :
+    Countable X :=
+    Classical.byContradiction (fun hn ↦ @TopologyByExample.ForbiddenTriples.T665 _ _ inferInstance hn h2)
+-- biconnected-topological-manifold-with-boundary-implies-omega-rothberger: A space that is biconnected and a topological manifold with boundary is ω-Rothberger
+example (X : Type u) [TopologicalSpace X] [TopologyByExample.BiconnectedSpace X] (h2 : TopologyByExample.LocalModels.Manifold true X) :
+    TopologyByExample.CoverGames.Wins .omega .one .sequence X :=
+    Classical.byContradiction (fun hn ↦ @TopologyByExample.ForbiddenTriples.T709 _ _ inferInstance hn h2)
+-- biconnected-topological-manifold-with-boundary-implies-strongly-zero-dimensional: A space that is biconnected and a topological manifold with boundary is strongly zero-dimensional
+example (X : Type u) [TopologicalSpace X] [TopologyByExample.BiconnectedSpace X] (h2 : TopologyByExample.LocalModels.Manifold true X) :
+    TopologyByExample.StronglyZeroDimensionalSpace X :=
+    Classical.byContradiction (fun hn ↦ @TopologyByExample.ForbiddenTriples.T820 _ _ inferInstance hn h2)
+-- biconnected-weakly-contractible-implies-weakly-lindelof: A space that is biconnected and weakly contractible is weakly Lindelöf
+example (X : Type u) [TopologicalSpace X] [TopologyByExample.BiconnectedSpace X] (h2 : TopologyByExample.LocalHomotopy.WeakContractible (X)) :
+    TopologyByExample.WeaklyLindelofSpace X :=
+    Classical.byContradiction (fun hn ↦ @TopologyByExample.ForbiddenTriples.T540 _ _ inferInstance h2 hn)
 -- bing-sigma-discrete-metrization: Bing’s sigma-discrete basis criterion
 noncomputable example := @TopologyByExample.metrizableSpace_iff_sigmaDiscreteBase
 assert_standard_axioms TopologyByExample.metrizableSpace_iff_sigmaDiscreteBase
@@ -727,6 +876,14 @@ assert_standard_axioms TopologyByExample.HomeoGroups.power_aleph0_le_pointwiseSt
 example (X : Type u) [TopologicalSpace X] [TopologyByExample.CechCompleteSpace X] :
     CompletelyRegularSpace X ∧ T2Space X :=
     TopologyByExample.tychonoff_of_cech
+-- cech-complete-markov-rothberger-implies-embeds-in-w-group: A space that is Čech complete and Markov Rothberger embeds in a topological $W$-group
+example (X : Type u) [TopologicalSpace X] [TopologyByExample.CechCompleteSpace X] (h2 : TopologyByExample.CoverGames.Wins .point .one .current X) :
+    TopologyByExample.EmbedsInWGroup X :=
+    Classical.byContradiction (fun hn ↦ @TopologyByExample.ForbiddenTriples.T876 _ _ inferInstance hn h2)
+-- cech-complete-markov-rothberger-implies-finite-dimensional: A space that is Čech complete and Markov Rothberger is finite-dimensional
+example (X : Type u) [TopologicalSpace X] [TopologyByExample.CechCompleteSpace X] (h2 : TopologyByExample.CoverGames.Wins .point .one .current X) :
+    TopologyByExample.FiniteDimensionalSpace X :=
+    Classical.byContradiction (fun hn ↦ @TopologyByExample.ForbiddenTriples.T877 _ _ inferInstance hn h2)
 -- cgwh-implies-k2-space: CGWH spaces are compactly generated
 example (X : Type u) [TopologicalSpace X] (h1 : CompactlyGeneratedSpace X ∧ TopologyByExample.WeakHausdorffSpace X) :
     CompactlyGeneratedSpace X :=
@@ -735,6 +892,18 @@ example (X : Type u) [TopologicalSpace X] (h1 : CompactlyGeneratedSpace X ∧ To
 example (X : Type u) [TopologicalSpace X] (h1 : CompactlyGeneratedSpace X ∧ TopologyByExample.WeakHausdorffSpace X) :
     TopologyByExample.WeakHausdorffSpace X :=
     TopologyByExample.weakHausdorff_of_cgwh h1
+-- cgwh-noetherian-implies-well-based: A space that is CGWH and Noetherian is well-based
+example (X : Type u) [TopologicalSpace X] (h1 : CompactlyGeneratedSpace X ∧ TopologyByExample.WeakHausdorffSpace X) [TopologicalSpace.NoetherianSpace X] :
+    TopologyByExample.RadialMore.WellBased X :=
+    Classical.byContradiction (fun hn ↦ @TopologyByExample.ForbiddenTriples.T227 _ _ h1 inferInstance hn)
+-- cgwh-ultraparacompact-implies-functionally-hausdorff: A space that is CGWH and ultraparacompact is functionally Hausdorff
+example (X : Type u) [TopologicalSpace X] (h1 : CompactlyGeneratedSpace X ∧ TopologyByExample.WeakHausdorffSpace X) [TopologyByExample.UltraparacompactSpace X] :
+    TopologyByExample.FunctionallyHausdorffSpace X :=
+    Classical.byContradiction (fun hn ↦ @TopologyByExample.ForbiddenTriples.T474 _ _ h1 hn inferInstance)
+-- cgwh-ultraparacompact-implies-totally-path-disconnected: A space that is CGWH and ultraparacompact is totally path disconnected
+example (X : Type u) [TopologicalSpace X] (h1 : CompactlyGeneratedSpace X ∧ TopologyByExample.WeakHausdorffSpace X) [TopologyByExample.UltraparacompactSpace X] :
+    TopologyByExample.TotallyPathDisconnectedSpace X :=
+    Classical.byContradiction (fun hn ↦ @TopologyByExample.ForbiddenTriples.T846 _ _ h1 hn inferInstance)
 -- ch-compact-t2-card-at-most-c-implies-sequentially-compact: Under CH, compact Hausdorff spaces of cardinality at most continuum are sequentially compact
 noncomputable example := @TopologyByExample.CompactHausdorff.ch_compact_t2_cardAtMostContinuum_sequentiallyCompact
 assert_standard_axioms TopologyByExample.CompactHausdorff.ch_compact_t2_cardAtMostContinuum_sequentiallyCompact
@@ -753,6 +922,9 @@ assert_standard_axioms TopologyByExample.ClosedSetCollapse.exists_homeomorph_rem
 -- ch-puncture-nonnormality: Every punctured remainder is nonnormal under CH
 noncomputable example := @TopologyByExample.StoneCechRemainder.not_normalSpace_puncture_of_ch
 assert_standard_axioms TopologyByExample.StoneCechRemainder.not_normalSpace_puncture_of_ch
+-- ch-rothberger-real-non-menger-square: Under CH a Rothberger set of reals can have a non-Menger square
+noncomputable example := @TopologyByExample.ForbiddenTriples.special_luzin_real_counter
+assert_standard_axioms TopologyByExample.ForbiddenTriples.special_luzin_real_counter
 -- closed-discrete-locally-compact-complement-implies-countably-metacompact: A locally compact second countable open part with closed discrete remainder gives countable metacompactness
 noncomputable example := @TopologyByExample.countablyMetacompactSpace_of_closed_discrete_locallyCompact_compl
 assert_standard_axioms TopologyByExample.countablyMetacompactSpace_of_closed_discrete_locallyCompact_compl
@@ -868,6 +1040,10 @@ assert_standard_axioms TopologyByExample.not_perfectlyNormalSpace_of_isClosed
 -- closed-ordinal-embeds-continuum-cube: The closed first uncountable ordinal embeds in the continuum cube
 noncomputable example := @TopologyByExample.ContinuumCubeProducts.exists_isClosedEmbedding_ordinal
 assert_standard_axioms TopologyByExample.ContinuumCubeProducts.exists_isClosedEmbedding_ordinal
+-- closed-retracts-ultraparacompact-implies-tychonoff-space: A space that has closed retracts and is ultraparacompact is Tychonoff
+example (X : Type u) [TopologicalSpace X] [TopologyByExample.ClosedRetracts X] [TopologyByExample.UltraparacompactSpace X] :
+    CompletelyRegularSpace X ∧ T2Space X :=
+    Classical.byContradiction (fun hn ↦ @TopologyByExample.ForbiddenTriples.T492 _ _ inferInstance hn inferInstance)
 -- closed-subspace-countably-metacompact: Closed subspaces of countably metacompact spaces are countably metacompact
 noncomputable example := @Topology.IsClosedEmbedding.countablyMetacompactSpace
 assert_standard_axioms Topology.IsClosedEmbedding.countablyMetacompactSpace
@@ -991,6 +1167,10 @@ example (X : Type u) [TopologicalSpace X] [CompactSpace X] [PreconnectedSpace X]
 example (X : Type u) [TopologicalSpace X] [CompactSpace X] [Countable X] :
     SeqCompactSpace X :=
     TopologyByExample.seqCompactSpace_of_compactSpace_of_countable
+-- compact-homogeneous-implies-no-cut-point: Compact homogeneous spaces have no cut points
+example (X : Type u) [TopologicalSpace X] [CompactSpace X] [TopologyByExample.HomogeneousSpace X] :
+    ¬(TopologyByExample.HasCutPoint X) :=
+    TopologyByExample.ForbiddenTriples.noCutPoint_of_compact_homogeneous
 -- compact-implies-sigma-compact: Compact spaces are σ-compact
 example (X : Type u) [TopologicalSpace X] [CompactSpace X] :
     SigmaCompactSpace X :=
@@ -1007,6 +1187,18 @@ example (X : Type u) [TopologicalSpace X] [CompactSpace X] (h2 : ∃ o : LinearO
 example (X : Type u) [TopologicalSpace X] [CompactSpace X] [TopologicalSpace.MetrizableSpace X] [TopologyByExample.UniquelyHomogeneousSpace X] :
     DiscreteTopology X :=
     TopologyByExample.HomeoGroups.compact_metrizable_uniquelyHomogeneous_discrete
+-- compact-open-basis-cosmic-implies-locally-orderable: A space that has a basis of compact open sets and is cosmic is locally orderable
+example (X : Type u) [TopologicalSpace X] [PrespectralSpace X] (h2 : (RegularSpace X ∧ T2Space X) ∧ TopologyByExample.CountableNetwork X) :
+    TopologyByExample.LocallyOrderableSpace X :=
+    Classical.byContradiction (fun hn ↦ @TopologyByExample.ForbiddenTriples.T300 _ _ inferInstance h2 hn)
+-- compact-open-basis-cosmic-implies-semimetrizable: A space that has a basis of compact open sets and is cosmic is semimetrizable
+example (X : Type u) [TopologicalSpace X] [PrespectralSpace X] (h2 : (RegularSpace X ∧ T2Space X) ∧ TopologyByExample.CountableNetwork X) :
+    TopologyByExample.Develop.Semi X :=
+    Classical.byContradiction (fun hn ↦ @TopologyByExample.ForbiddenTriples.T165 _ _ inferInstance h2 hn)
+-- compact-open-basis-cosmic-implies-ultranormal: A space that has a basis of compact open sets and is cosmic is ultranormal
+example (X : Type u) [TopologicalSpace X] [PrespectralSpace X] (h2 : (RegularSpace X ∧ T2Space X) ∧ TopologyByExample.CountableNetwork X) :
+    TopologyByExample.UltranormalSpace X :=
+    Classical.byContradiction (fun hn ↦ @TopologyByExample.ForbiddenTriples.T766 _ _ inferInstance h2 hn)
 -- compact-open-basis-regular-implies-zero-dimensional: Every regular space with a basis of compact open sets is zero-dimensional
 example (X : Type u) [TopologicalSpace X] [PrespectralSpace X] [RegularSpace X] :
     ZeroDimensionalSpace X :=
@@ -1045,6 +1237,10 @@ example (X : Type u) [TopologicalSpace X] [CompactSpace X] [T2Space X] [Topology
 example (X : Type u) [TopologicalSpace X] [CompactSpace X] [TopologyByExample.UltraconnectedSpace X] :
     SeqCompactSpace X :=
     TopologyByExample.seqCompactSpace_of_compactSpace_of_ultraconnectedSpace
+-- complete-linearly-orderable-countable-sets-closed-implies-compact-open-basis: A space that is completely linearly orderable and has all countable subsets closed has a basis of compact open sets
+example (X : Type u) [TopologicalSpace X] (h1 : ∃ o : CompleteLinearOrder X, letI := o; OrderTopology X) [TopologyByExample.CountableSetsClosed X] :
+    PrespectralSpace X :=
+    Classical.byContradiction (fun hn ↦ @TopologyByExample.ForbiddenTriples.T873 _ _ hn h1 inferInstance)
 -- complete-linearly-orderable-implies-h-space: Completely linearly orderable spaces admit H-space structures
 example (X : Type u) [TopologicalSpace X] (h1 : ∃ o : CompleteLinearOrder X, letI := o; OrderTopology X) :
     TopologyByExample.AdmitsHSpaceStructure X :=
@@ -1053,6 +1249,10 @@ example (X : Type u) [TopologicalSpace X] (h1 : ∃ o : CompleteLinearOrder X, l
 example (X : Type u) [TopologicalSpace X] (h1 : ∃ o : CompleteLinearOrder X, letI := o; OrderTopology X) :
     ∃ o : LinearOrder X, @OrderTopology X _ o.toPreorder :=
     TopologyByExample.exists_linearOrder_of_exists_completeLinearOrder h1
+-- completely-metrizable-density-at-most-c-implies-weight-at-most-c: A space that is completely metrizable and has density at most continuum has weight at most $\mathfrak{c}$
+example (X : Type u) [TopologicalSpace X] [TopologicalSpace.IsCompletelyMetrizableSpace X] (h2 : TopologyByExample.Cardinals.density X ≤ Cardinal.continuum) :
+    TopologyByExample.WeightAtMostContinuum X :=
+    Classical.byContradiction (fun hn ↦ @TopologyByExample.ForbiddenTriples.T104 _ _ inferInstance h2 hn)
 -- completely-metrizable-implies-cech-complete: Completely metrizable spaces are Čech complete
 example (X : Type u) [TopologicalSpace X] [TopologicalSpace.IsCompletelyMetrizableSpace X] :
     TopologyByExample.CechCompleteSpace X :=
@@ -1100,6 +1300,10 @@ example (X : Type u) [TopologicalSpace X] [PreconnectedSpace X] (h2 : ∃ o : Li
 example (X : Type u) [TopologicalSpace X] [PreconnectedSpace X] [TopologyByExample.LocallyArcConnectedSpace X] [T2Space X] :
     TopologyByExample.ArcConnectedSpace X :=
     TopologyByExample.arcConnectedSpace_of_preconnected_locallyArcConnected
+-- connected-locally-euclidean-half-space-implies-path-connected: A space that is connected and locally a Euclidean half-space is path connected
+example (X : Type u) [TopologicalSpace X] [PreconnectedSpace X] (h2 : TopologyByExample.LocalModels.Variable true X) :
+    TopologyByExample.PathPreconnectedSpace X :=
+    Classical.byContradiction (fun hn ↦ @TopologyByExample.ForbiddenTriples.T183 _ _ inferInstance h2 hn)
 -- connected-nonempty-linearly-orderable-separable-implies-contractible: Every nonempty connected separable linearly orderable space is contractible
 example (X : Type u) [TopologicalSpace X] [PreconnectedSpace X] (h2 : ∃ o : LinearOrder X, @OrderTopology X _ o.toPreorder) [TopologicalSpace.SeparableSpace X] [Nonempty X] :
     ContractibleSpace X :=
@@ -1129,6 +1333,10 @@ assert_standard_axioms Continuous.normalSpace_of_disjoint_closure_image
 -- continuum-power-aleph-one-implies-not-ch: If $2^{\aleph_1}=\mathfrak c$, then CH fails.
 noncomputable example := @TopologyByExample.CardinalArithmeticCases.power_aleph_one_implies_not_ch
 assert_standard_axioms TopologyByExample.CardinalArithmeticCases.power_aleph_one_implies_not_ch
+-- continuum-space-locally-pseudometrizable-implies-not-cardinality-2-to-c: A space that is a continuum and locally pseudometrizable does not have cardinality equal to $2^{\mathfrak c}$
+example (X : Type u) [TopologicalSpace X] (h1 : CompactSpace X ∧ T2Space X ∧ PreconnectedSpace X) [TopologyByExample.LocallyPseudoMetrizableSpace X] :
+    ¬(Cardinal.mk X = 2 ^ Cardinal.continuum) :=
+    (fun hn ↦ @TopologyByExample.ForbiddenTriples.T615 _ _ hn h1 inferInstance)
 -- contractible-implies-aspherical: Contractible spaces are aspherical
 example (X : Type u) [TopologicalSpace X] [ContractibleSpace X] :
     TopologyByExample.AsphericalSpace X :=
@@ -1149,6 +1357,14 @@ example (X : Type u) [TopologicalSpace X] [TopologyByExample.CorsonCompactSpace 
 example (X : Type u) [TopologicalSpace X] [TopologyByExample.CorsonCompactSpace X] (h2 : ∃ o : LinearOrder X, @OrderTopology X _ o.toPreorder) :
     TopologicalSpace.MetrizableSpace X :=
     TopologyByExample.CompactHausdorff.corsonCompact_linearlyOrderable_metrizable h2
+-- corson-compact-markov-rothberger-implies-finite-dimensional: A space that is Corson compact and Markov Rothberger is finite-dimensional
+example (X : Type u) [TopologicalSpace X] [TopologyByExample.CorsonCompactSpace X] (h2 : TopologyByExample.CoverGames.Wins .point .one .current X) :
+    TopologyByExample.FiniteDimensionalSpace X :=
+    Classical.byContradiction (fun hn ↦ @TopologyByExample.ForbiddenTriples.T752 _ _ inferInstance hn h2)
+-- corson-compact-markov-rothberger-implies-well-based: A space that is Corson compact and Markov Rothberger is well-based
+example (X : Type u) [TopologicalSpace X] [TopologyByExample.CorsonCompactSpace X] (h2 : TopologyByExample.CoverGames.Wins .point .one .current X) :
+    TopologyByExample.RadialMore.WellBased X :=
+    Classical.byContradiction (fun hn ↦ @TopologyByExample.ForbiddenTriples.T751 _ _ inferInstance h2 hn)
 -- corson-compact-scattered-implies-eberlein-compact: Scattered Corson compacta are Eberlein compact
 example (X : Type u) [TopologicalSpace X] [TopologyByExample.CorsonCompactSpace X] [TopologyByExample.ScatteredSpace X] :
     TopologyByExample.EberleinCompactSpace X :=
@@ -1157,6 +1373,10 @@ example (X : Type u) [TopologicalSpace X] [TopologyByExample.CorsonCompactSpace 
 example (X : Type u) [TopologicalSpace X] [TopologyByExample.CorsonCompactSpace X] [TopologicalSpace.SeparableSpace X] :
     TopologicalSpace.MetrizableSpace X :=
     TopologyByExample.CompactHausdorff.corsonCompact_separable_metrizable
+-- corson-compact-weakly-contractible-implies-continuum-space: A space that is Corson compact and weakly contractible is a continuum
+example (X : Type u) [TopologicalSpace X] [TopologyByExample.CorsonCompactSpace X] (h2 : TopologyByExample.LocalHomotopy.WeakContractible (X)) :
+    CompactSpace X ∧ T2Space X ∧ PreconnectedSpace X :=
+    Classical.byContradiction (fun hn ↦ @TopologyByExample.ForbiddenTriples.T472 _ _ hn inferInstance h2)
 -- cosmic-implies-countable-network: Cosmic spaces have a countable network
 example (X : Type u) [TopologicalSpace X] (h1 : (RegularSpace X ∧ T2Space X) ∧ TopologyByExample.CountableNetwork X) :
     TopologyByExample.CountableNetwork X :=
@@ -1184,6 +1404,22 @@ example (X : Type u) [TopologicalSpace X] [TopologyByExample.CountableEndomorphi
 example (X : Type u) [TopologicalSpace X] [TopologyByExample.CountableEndomorphisms X] :
     Countable X :=
     TopologyByExample.countable_of_countableEndomorphisms
+-- countable-endomorphisms-locally-euclidean-half-space-implies-finite: A space that has countably many continuous self-maps and is locally a Euclidean half-space is finite
+example (X : Type u) [TopologicalSpace X] [TopologyByExample.CountableEndomorphisms X] (h2 : TopologyByExample.LocalModels.Variable true X) :
+    Finite X :=
+    Classical.byContradiction (fun hn ↦ @TopologyByExample.ForbiddenTriples.T552 _ _ inferInstance hn h2)
+-- countable-endomorphisms-normal-hausdorff-implies-ultranormal: A space that has countably many continuous self-maps and is normal Hausdorff is ultranormal
+example (X : Type u) [TopologicalSpace X] [TopologyByExample.CountableEndomorphisms X] (h2 : NormalSpace X ∧ T2Space X) :
+    TopologyByExample.UltranormalSpace X :=
+    Classical.byContradiction (fun hn ↦ @TopologyByExample.ForbiddenTriples.T482 _ _ inferInstance h2 hn)
+-- countable-endomorphisms-not-t0-implies-compact: A space that has countably many continuous self-maps and is not T₀ is compact
+example (X : Type u) [TopologicalSpace X] [TopologyByExample.CountableEndomorphisms X] (h2 : ¬(T0Space X)) :
+    CompactSpace X :=
+    Classical.byContradiction (fun hn ↦ @TopologyByExample.ForbiddenTriples.T713 _ _ hn inferInstance h2)
+-- countable-endomorphisms-topological-manifold-implies-embeddable-in-real-line: A space that has countably many continuous self-maps and is a topological manifold is embeddable in the real line
+example (X : Type u) [TopologicalSpace X] [TopologyByExample.CountableEndomorphisms X] (h2 : TopologyByExample.LocalModels.Manifold false X) :
+    TopologyByExample.EmbeddableInRealLine X :=
+    Classical.byContradiction (fun hn ↦ @TopologyByExample.ForbiddenTriples.T779 _ _ inferInstance hn h2)
 -- countable-homeo-finitely-many-orbits-implies-countable: Spaces with countable homeomorphism group and finitely many orbits are countable
 example (X : Type u) [TopologicalSpace X] [TopologyByExample.CountableHomeomorphismGroup X] [TopologyByExample.FinitelyManyOrbitsSpace X] :
     Countable X :=
@@ -1215,9 +1451,21 @@ example (X : Type u) [TopologicalSpace X] [Countable X] (h2 : ¬(Finite X)) :
 -- countable-initial-segments-first-countable: Linear orders with successors and countable initial segments are first countable
 noncomputable example := @TopologyByExample.firstCountableTopology_of_countable_Iio
 assert_standard_axioms TopologyByExample.firstCountableTopology_of_countable_Iio
+-- countable-k-network-k-omega-3-space-implies-gdelta-diagonal: A space that has a countable $k$-network and is a $k_{\omega,3}$-space has a $G_\delta$-diagonal
+example (X : Type u) [TopologicalSpace X] [TopologyByExample.CountableKNetwork X] (h2 : TopologyByExample.CompactTests.KOmega true X) :
+    IsGδ (Set.diagonal X) :=
+    Classical.byContradiction (fun hn ↦ @TopologyByExample.ForbiddenTriples.T137 _ _ inferInstance hn h2)
+-- countable-k-network-k-omega-3-space-implies-separable-compression: A space that has a countable $k$-network and is a $k_{\omega,3}$-space has a separable metrizable compression
+example (X : Type u) [TopologicalSpace X] [TopologyByExample.CountableKNetwork X] (h2 : TopologyByExample.CompactTests.KOmega true X) :
+    TopologyByExample.SeparableCompression X :=
+    Classical.byContradiction (fun hn ↦ @TopologyByExample.ForbiddenTriples.T789 _ _ inferInstance h2 hn)
 -- countable-linear-cover-continuumwise-dense: Countable linear covers give continuumwise-dense sets
 noncomputable example := @TopologyByExample.CountableLinearCover.exists_countable_meets_subcontinua
 assert_standard_axioms TopologyByExample.CountableLinearCover.exists_countable_meets_subcontinua
+-- countable-network-linearly-orderable-implies-gdelta-diagonal: A space that has a countable network and is linearly orderable has a $G_\delta$-diagonal
+example (X : Type u) [TopologicalSpace X] [TopologyByExample.CountableNetwork X] (h2 : ∃ o : LinearOrder X, @OrderTopology X _ o.toPreorder) :
+    IsGδ (Set.diagonal X) :=
+    Classical.byContradiction (fun hn ↦ @TopologyByExample.ForbiddenTriples.T495 _ _ inferInstance hn h2)
 -- countable-power-b-space: A countable power is a $B$-space iff its factor is a compact ultraconnected $B$-space
 example (X : Type u) [TopologicalSpace X] :
     ((TopologyByExample.BSpace (ℕ → X)) → (TopologyByExample.BSpace X)) ∧ ((TopologyByExample.BSpace (ℕ → X)) → (CompactSpace X)) ∧ ((TopologyByExample.BSpace (ℕ → X)) → (TopologyByExample.UltraconnectedSpace X)) ∧ ((TopologyByExample.BSpace X) → (CompactSpace X) → (TopologyByExample.UltraconnectedSpace X) → (TopologyByExample.BSpace (ℕ → X))) :=
@@ -1317,6 +1565,58 @@ assert_standard_axioms TopologyByExample.CountableScott.finite_approximation
 example (X : Type u) [TopologicalSpace X] [Countable X] [TopologyByExample.ScottTopologySpace X] :
     SequentialSpace X :=
     TopologyByExample.ScottCompleteLattice.sequential_of_countable_scott
+-- countable-sets-closed-finitely-generated-homology-implies-strategically-menger: A space that has all countable subsets closed and has finitely generated total homology is strategically Menger
+example (X : Type u) [TopologicalSpace X] [TopologyByExample.CountableSetsClosed X] [TopologyByExample.FinitelyGeneratedHomologySpace X] :
+    TopologyByExample.CoverGames.Wins .point .fin .history X :=
+    Classical.byContradiction (fun hn ↦ @TopologyByExample.ForbiddenTriples.T611 _ _ inferInstance inferInstance hn)
+-- countable-sets-closed-frechet-urysohn-implies-lc-one: A space that has all countable subsets closed and is Fréchet–Urysohn is $LC^1$
+example (X : Type u) [TopologicalSpace X] [TopologyByExample.CountableSetsClosed X] [FrechetUrysohnSpace X] :
+    TopologyByExample.LocalHomotopy.LCOne (X) :=
+    Classical.byContradiction (fun hn ↦ @TopologyByExample.ForbiddenTriples.T059 _ _ inferInstance inferInstance hn)
+-- countable-sets-closed-frechet-urysohn-implies-scattered: A space that has all countable subsets closed and is Fréchet–Urysohn is scattered
+example (X : Type u) [TopologicalSpace X] [TopologyByExample.CountableSetsClosed X] [FrechetUrysohnSpace X] :
+    TopologyByExample.ScatteredSpace X :=
+    Classical.byContradiction (fun hn ↦ @TopologyByExample.ForbiddenTriples.T249 _ _ inferInstance inferInstance hn)
+-- countable-sets-closed-not-has-closed-point-implies-lc-one: A space that has all countable subsets closed and has no closed point is $LC^1$
+example (X : Type u) [TopologicalSpace X] [TopologyByExample.CountableSetsClosed X] (h2 : ¬(TopologyByExample.HasClosedPoint X)) :
+    TopologyByExample.LocalHomotopy.LCOne (X) :=
+    Classical.byContradiction (fun hn ↦ @TopologyByExample.ForbiddenTriples.T697 _ _ inferInstance h2 hn)
+-- countable-sets-closed-rationally-acyclic-implies-door: A space that has all countable subsets closed and is rationally acyclic is a door space
+example (X : Type u) [TopologicalSpace X] [TopologyByExample.CountableSetsClosed X] [TopologyByExample.RationallyAcyclicSpace X] :
+    TopologyByExample.DoorSpace X :=
+    Classical.byContradiction (fun hn ↦ @TopologyByExample.ForbiddenTriples.T630 _ _ inferInstance hn inferInstance)
+-- countable-sets-closed-sequential-implies-w-space: A space that has all countable subsets closed and is sequential is a $W$-space
+example (X : Type u) [TopologicalSpace X] [TopologyByExample.CountableSetsClosed X] [SequentialSpace X] :
+    TopologyByExample.WSpace X :=
+    Classical.byContradiction (fun hn ↦ @TopologyByExample.ForbiddenTriples.T409 _ _ inferInstance inferInstance hn)
+-- countable-sets-closed-sequentially-compact-implies-normal: A space that has all countable subsets closed and is sequentially compact is normal
+example (X : Type u) [TopologicalSpace X] [TopologyByExample.CountableSetsClosed X] [SeqCompactSpace X] :
+    NormalSpace X :=
+    Classical.byContradiction (fun hn ↦ @TopologyByExample.ForbiddenTriples.T582 _ _ inferInstance hn inferInstance)
+-- countable-sets-closed-sequentially-compact-implies-omega-lindelof: A space that has all countable subsets closed and is sequentially compact is ω-Lindelöf
+example (X : Type u) [TopologicalSpace X] [TopologyByExample.CountableSetsClosed X] [SeqCompactSpace X] :
+    TopologyByExample.CoverGames.CountableSubcover .omega X :=
+    Classical.byContradiction (fun hn ↦ @TopologyByExample.ForbiddenTriples.T783 _ _ inferInstance hn inferInstance)
+-- countable-sets-closed-simply-connected-implies-homeomorphism-fixed-point-property: A space that has all countable subsets closed and is simply connected has the homeomorphism fixed-point property
+example (X : Type u) [TopologicalSpace X] [TopologyByExample.CountableSetsClosed X] [SimplyConnectedSpace X] :
+    TopologyByExample.HomeomorphismFixedPointProperty X :=
+    Classical.byContradiction (fun hn ↦ @TopologyByExample.ForbiddenTriples.T404 _ _ inferInstance hn inferInstance)
+-- countable-sets-closed-simply-connected-implies-not-nowhere-locally-compact: A space that has all countable subsets closed and is simply connected is not nowhere locally compact
+example (X : Type u) [TopologicalSpace X] [TopologyByExample.CountableSetsClosed X] [SimplyConnectedSpace X] :
+    ¬(TopologyByExample.NowhereLocallyCompactSpace X) :=
+    (fun hn ↦ @TopologyByExample.ForbiddenTriples.T436 _ _ inferInstance hn inferInstance)
+-- countable-sets-closed-simply-connected-implies-second-category: A space that has all countable subsets closed and is simply connected is of second category
+example (X : Type u) [TopologicalSpace X] [TopologyByExample.CountableSetsClosed X] [SimplyConnectedSpace X] :
+    ¬ IsMeagre (Set.univ : Set X) :=
+    Classical.byContradiction (fun hn ↦ @TopologyByExample.ForbiddenTriples.T568 _ _ inferInstance hn inferInstance)
+-- countable-sets-closed-unique-path-class-implies-lc-one: A space that has all countable subsets closed and has a unique path class for each pair of points is $LC^1$
+example (X : Type u) [TopologicalSpace X] [TopologyByExample.CountableSetsClosed X] (h2 : IsEmpty X ∨ SimplyConnectedSpace X) :
+    TopologyByExample.LocalHomotopy.LCOne (X) :=
+    Classical.byContradiction (fun hn ↦ @TopologyByExample.ForbiddenTriples.T145 _ _ inferInstance hn h2)
+-- countable-sets-closed-weakly-contractible-implies-door: A space that has all countable subsets closed and is weakly contractible is a door space
+example (X : Type u) [TopologicalSpace X] [TopologyByExample.CountableSetsClosed X] (h2 : TopologyByExample.LocalHomotopy.WeakContractible (X)) :
+    TopologyByExample.DoorSpace X :=
+    Classical.byContradiction (fun hn ↦ @TopologyByExample.ForbiddenTriples.T609 _ _ inferInstance hn h2)
 -- countable-spread-implies-countable-chain-condition: Countable spread implies the countable chain condition
 example (X : Type u) [TopologicalSpace X] [TopologyByExample.CountableSpread X] :
     ∀ S : Set (Set X), (∀ s ∈ S, IsOpen s ∧ s.Nonempty) → S.PairwiseDisjoint id → S.Countable :=
@@ -1329,6 +1629,10 @@ example (X : Type u) [TopologicalSpace X] [Countable X] [T1Space X] [Topological
 example (X : Type u) [TopologicalSpace X] [Countable X] [T2Space X] [TopologyByExample.StronglyLocallyHomogeneousSpace X] [TopologyByExample.TorsionHomeomorphismGroup X] :
     Finite X :=
     TopologyByExample.HomeoGroups.finite_of_countable_slh_torsion X
+-- countable-zero-dimensional-implies-ultranormal: A space that is countable and zero-dimensional is ultranormal
+example (X : Type u) [TopologicalSpace X] [Countable X] [ZeroDimensionalSpace X] :
+    TopologyByExample.UltranormalSpace X :=
+    Classical.byContradiction (fun hn ↦ @TopologyByExample.ForbiddenTriples.T786 _ _ inferInstance hn inferInstance)
 -- countably-compact-gdelta-diagonal-implies-compact: Countably compact spaces with a $G_\delta$-diagonal are compact
 example (X : Type u) [TopologicalSpace X] [CountablyCompactSpace X] (h2 : IsGδ (Set.diagonal X)) :
     CompactSpace X :=
@@ -1337,6 +1641,10 @@ example (X : Type u) [TopologicalSpace X] [CountablyCompactSpace X] (h2 : IsGδ 
 example (X : Type u) [TopologicalSpace X] [CountablyCompactSpace X] [TopologyByExample.SigmaLocallyFiniteNetwork X] :
     TopologyByExample.CountableNetwork X :=
     TopologyByExample.SigmaLocallyFiniteNetwork.countable_of_countablyCompact
+-- countably-compact-strategically-k-rothberger-implies-locally-relatively-compact: A space that is countably compact and strategically k-Rothberger is locally relatively compact
+example (X : Type u) [TopologicalSpace X] [CountablyCompactSpace X] (h2 : TopologyByExample.CoverGames.Wins .compact .one .history X) :
+    TopologyByExample.LocallyRelativelyCompactSpace X :=
+    Classical.byContradiction (fun hn ↦ @TopologyByExample.ForbiddenTriples.T496 _ _ inferInstance hn h2)
 -- countably-compact-submetacompact-implies-compact: Countably compact submetacompact spaces are compact
 example (X : Type u) [TopologicalSpace X] [CountablyCompactSpace X] [TopologyByExample.SubmetacompactSpace X] :
     CompactSpace X :=
@@ -1345,9 +1653,17 @@ example (X : Type u) [TopologicalSpace X] [CountablyCompactSpace X] [TopologyByE
 example (X : Type u) [TopologicalSpace X] (h1 : Cardinal.mk X = Cardinal.aleph0) :
     Countable X :=
     TopologyByExample.countable_of_cardinalityAleph0 h1
+-- countably-infinite-kc-space-implies-not-weakly-contractible: A space that is countably infinite and KC is not weakly contractible
+example (X : Type u) [TopologicalSpace X] (h1 : Cardinal.mk X = Cardinal.aleph0) [TopologyByExample.KCSpace X] :
+    ¬(TopologyByExample.LocalHomotopy.WeakContractible (X)) :=
+    (fun hn ↦ @TopologyByExample.ForbiddenTriples.T135 _ _ h1 inferInstance hn)
 -- countably-metacompact-decreasing-closed-sets: Open supersets of decreasing closed sets in countably metacompact spaces
 noncomputable example := @TopologyByExample.exists_open_supersets_of_countablyMetacompactSpace
 assert_standard_axioms TopologyByExample.exists_open_supersets_of_countablyMetacompactSpace
+-- countably-paracompact-k-omega-1-space-implies-paracompact: A space that is countably paracompact and a $k_{\omega,1}$-space is paracompact
+example (X : Type u) [TopologicalSpace X] [TopologyByExample.CountablyParacompactSpace X] (h2 : TopologyByExample.CompactTests.KOmega false X) :
+    ParacompactSpace X :=
+    Classical.byContradiction (fun hn ↦ @TopologyByExample.ForbiddenTriples.T119 _ _ inferInstance h2 hn)
 -- crowded-punctiform-abelian-homeo-implies-nowhere-locally-compact: Local compactness in crowded second-countable Hausdorff punctiform spaces with an abelian homeomorphism group
 example (X : Type u) [TopologicalSpace X] [TopologyByExample.PunctiformSpace X] [T2Space X] [SecondCountableTopology X] [TopologyByExample.AbelianHomeomorphismGroup X] (h5 : ¬(TopologyByExample.HasIsolatedPoint X)) :
     TopologyByExample.NowhereLocallyCompactSpace X :=
@@ -1383,14 +1699,34 @@ example (X : Type u) [TopologicalSpace X] [TopologyByExample.CWComplexSpace X] [
 example (X : Type u) [TopologicalSpace X] [TopologyByExample.CWComplexSpace X] [CompactSpace X] :
     TopologyByExample.FiniteDimensionalSpace X :=
     TopologyByExample.CWComplexes.cw_compact_finiteDimensional
+-- cw-complex-countable-extent-implies-countable-k-network: CW-complexes of countable extent have a countable $k$-network
+example (X : Type u) [TopologicalSpace X] [TopologyByExample.CWComplexSpace X] (h2 : ∀ s : Set X, ¬ s.Countable → ∃ x, AccPt x (𝓟 s)) :
+    TopologyByExample.CountableKNetwork X :=
+    TopologyByExample.CWComplexes.cw_countableExtent_countableKNetwork h2
 -- cw-complex-countable-extent-implies-separable: CW-complexes of countable extent are separable
 example (X : Type u) [TopologicalSpace X] [TopologyByExample.CWComplexSpace X] (h2 : ∀ s : Set X, ¬ s.Countable → ∃ x, AccPt x (𝓟 s)) :
     TopologicalSpace.SeparableSpace X :=
     TopologyByExample.CWComplexes.cw_countableExtent_separable h2
+-- cw-complex-omega-rothberger-implies-alpha-1-5: A space that is a CW-complex and ω-Rothberger is $\alpha_{1.5}$
+example (X : Type u) [TopologicalSpace X] [TopologyByExample.CWComplexSpace X] (h2 : TopologyByExample.CoverGames.Wins .omega .one .sequence X) :
+    TopologyByExample.Alpha.Space .half X :=
+    Classical.byContradiction (fun hn ↦ @TopologyByExample.ForbiddenTriples.T192 _ _ hn inferInstance h2)
+-- cw-complex-omega-rothberger-implies-hemicompact: A space that is a CW-complex and ω-Rothberger is hemicompact
+example (X : Type u) [TopologicalSpace X] [TopologyByExample.CWComplexSpace X] (h2 : TopologyByExample.CoverGames.Wins .omega .one .sequence X) :
+    TopologyByExample.CompactTests.Hemicompact X :=
+    Classical.byContradiction (fun hn ↦ @TopologyByExample.ForbiddenTriples.T461 _ _ inferInstance hn h2)
 -- cw-complex-separable-implies-sigma-compact: Separable CW-complexes are σ-compact
 example (X : Type u) [TopologicalSpace X] [TopologyByExample.CWComplexSpace X] [TopologicalSpace.SeparableSpace X] :
     SigmaCompactSpace X :=
     TopologyByExample.CWComplexes.cw_separable_sigmaCompact
+-- cw-complex-sigma-compact-implies-hemicompact: $\sigma$-compact CW-complexes are hemicompact
+example (X : Type u) [TopologicalSpace X] [TopologyByExample.CWComplexSpace X] [SigmaCompactSpace X] :
+    TopologyByExample.CompactTests.Hemicompact X :=
+    TopologyByExample.CWComplexes.cw_sigmaCompact_hemicompact
+-- cw-complex-ultraparacompact-implies-alpha-1-5: A space that is a CW-complex and ultraparacompact is $\alpha_{1.5}$
+example (X : Type u) [TopologicalSpace X] [TopologyByExample.CWComplexSpace X] [TopologyByExample.UltraparacompactSpace X] :
+    TopologyByExample.Alpha.Space .half X :=
+    Classical.byContradiction (fun hn ↦ @TopologyByExample.ForbiddenTriples.T068 _ _ hn inferInstance inferInstance)
 -- cw-connected-finite-pi1-torsion-free-homology-not-subsingleton-implies-trivial-h1: Connected CW-complexes with finite fundamental group and torsion-free homology have trivial first homology
 example (X : Type u) [TopologicalSpace X] [TopologyByExample.CWComplexSpace X] [PreconnectedSpace X] [TopologyByExample.FiniteFundamentalGroupSpace X] [TopologyByExample.TorsionFreeHomologySpace X] (h5 : ¬(Subsingleton X)) :
     TopologyByExample.TrivialFirstHomologySpace X :=
@@ -1421,6 +1757,10 @@ assert_standard_axioms TopologyByExample.CutMore.dense
 -- dense-traces-preserve-connected-open-intervals: Connected open intervals in refinements of the Euclidean topology
 noncomputable example := @TopologyByExample.RealExtension.DenseTrace.isPreconnected_preimage_of_isOpen
 assert_standard_axioms TopologyByExample.RealExtension.DenseTrace.isPreconnected_preimage_of_isOpen
+-- density-at-most-c-ultrametrizable-implies-not-cardinality-2-to-c: A space that has density at most continuum and is ultrametrizable does not have cardinality equal to $2^{\mathfrak c}$
+example (X : Type u) [TopologicalSpace X] (h1 : TopologyByExample.Cardinals.density X ≤ Cardinal.continuum) [TopologyByExample.UltrametrizableSpace X] :
+    ¬(Cardinal.mk X = 2 ^ Cardinal.continuum) :=
+    (fun hn ↦ @TopologyByExample.ForbiddenTriples.T517 _ _ hn h1 inferInstance)
 -- diamond-delayed-strip-enumeration: A delayed enumeration of countable ordinal-strip subsets
 noncomputable example := @TopologyByExample.OrdinalCombinatorics.Diamond.stripEnumeration
 assert_standard_axioms TopologyByExample.OrdinalCombinatorics.Diamond.stripEnumeration
@@ -1430,6 +1770,22 @@ assert_standard_axioms TopologyByExample.OrdinalCombinatorics.Diamond.guessing_l
 -- diamond-stat-eberlein-completely-normal-hereditarily-paracompact: Under $\diamondsuit_{\mathrm{stat}}$, completely normal Eberlein compacta are hereditarily paracompact
 noncomputable example := @TopologyByExample.CompactHausdorff.diamondStat_eberleinCompact_completelyNormal_hereditarilyParacompact
 assert_standard_axioms TopologyByExample.CompactHausdorff.diamondStat_eberleinCompact_completelyNormal_hereditarilyParacompact
+-- dieudonne-complete-has-focal-point-implies-locally-simply-connected: A space that is Dieudonné complete and has a focal point is locally simply connected
+example (X : Type u) [TopologicalSpace X] [TopologyByExample.DieudonneCompleteSpace X] [TopologyByExample.HasFocalPoint X] :
+    TopologyByExample.LocalHomotopy.LocalSimple (X) :=
+    Classical.byContradiction (fun hn ↦ @TopologyByExample.ForbiddenTriples.T285 _ _ inferInstance inferInstance hn)
+-- dieudonne-complete-omega-bounded-implies-omega-lindelof: A space that is Dieudonné complete and ω-bounded is ω-Lindelöf
+example (X : Type u) [TopologicalSpace X] [TopologyByExample.DieudonneCompleteSpace X] (h2 : ∀ s : Set X, s.Countable → IsCompact (closure s)) :
+    TopologyByExample.CoverGames.CountableSubcover .omega X :=
+    Classical.byContradiction (fun hn ↦ @TopologyByExample.ForbiddenTriples.T795 _ _ inferInstance h2 hn)
+-- dieudonne-complete-pseudocompact-implies-k-menger: A space that is Dieudonné complete and pseudocompact is k-Menger
+example (X : Type u) [TopologicalSpace X] [TopologyByExample.DieudonneCompleteSpace X] [TopologyByExample.PseudocompactSpace X] :
+    TopologyByExample.CoverGames.Wins .compact .fin .sequence X :=
+    Classical.byContradiction (fun hn ↦ @TopologyByExample.ForbiddenTriples.T707 _ _ inferInstance hn inferInstance)
+-- dieudonne-complete-pseudocompact-implies-omega-lindelof: A space that is Dieudonné complete and pseudocompact is ω-Lindelöf
+example (X : Type u) [TopologicalSpace X] [TopologyByExample.DieudonneCompleteSpace X] [TopologyByExample.PseudocompactSpace X] :
+    TopologyByExample.CoverGames.CountableSubcover .omega X :=
+    Classical.byContradiction (fun hn ↦ @TopologyByExample.ForbiddenTriples.T841 _ _ inferInstance hn inferInstance)
 -- dim-at-most-one-implies-finite-dimensional: Spaces of dimension at most one are finite-dimensional
 example (X : Type u) [TopologicalSpace X] [TopologyByExample.DimAtMostOneSpace X] :
     TopologyByExample.FiniteDimensionalSpace X :=
@@ -1474,6 +1830,10 @@ example (X : Type u) [TopologicalSpace X] [DiscreteTopology X] :
 example (X : Type u) [TopologicalSpace X] [DiscreteTopology X] :
     TopologyByExample.ScatteredSpace X :=
     inferInstance
+-- discrete-lindelof-implies-omega-lindelof: A space that is discrete and Lindelöf is ω-Lindelöf
+example (X : Type u) [TopologicalSpace X] [DiscreteTopology X] [LindelofSpace X] :
+    TopologyByExample.CoverGames.CountableSubcover .omega X :=
+    Classical.byContradiction (fun hn ↦ @TopologyByExample.ForbiddenTriples.T426 _ _ inferInstance inferInstance hn)
 -- discrete-naturals-power-ccc: Every power of the discrete naturals satisfies the countable chain condition
 noncomputable example := @TopologyByExample.DiscreteNaturalsPower.countableChainCondition
 assert_standard_axioms TopologyByExample.DiscreteNaturalsPower.countableChainCondition
@@ -1522,6 +1882,10 @@ example (X : Type u) [TopologicalSpace X] [TopologyByExample.DyadicSpace X] [Top
 example (X : Type u) [TopologicalSpace X] [TopologyByExample.EberleinCompactSpace X] (h2 : ∀ S : Set (Set X), (∀ s ∈ S, IsOpen s ∧ s.Nonempty) → S.PairwiseDisjoint id → S.Countable) :
     TopologicalSpace.MetrizableSpace X :=
     TopologyByExample.CompactHausdorff.eberleinCompact_ccc_metrizable h2
+-- eberlein-compact-lc-implies-locally-arc-connected: A space that is Eberlein compact and $LC$ is locally arc connected
+example (X : Type u) [TopologicalSpace X] [TopologyByExample.EberleinCompactSpace X] (h2 : LocallyContractibleSpace (X)) :
+    TopologyByExample.LocallyArcConnectedSpace X :=
+    Classical.byContradiction (fun hn ↦ @TopologyByExample.ForbiddenTriples.T307 _ _ inferInstance h2 hn)
 -- embeddable-in-real-line-homogeneous-not-td-implies-locally-compact: Homogeneous non-totally-disconnected subspaces of the real line are locally compact
 example (X : Type u) [TopologicalSpace X] [TopologyByExample.EmbeddableInRealLine X] [TopologyByExample.HomogeneousSpace X] (h3 : ¬(TotallyDisconnectedSpace X)) :
     LocallyCompactSpace X :=
@@ -1542,6 +1906,14 @@ example (X : Type u) [TopologicalSpace X] [TopologyByExample.EmbeddableInRealLin
 example (X : Type u) [TopologicalSpace X] [TopologyByExample.EmbeddableInRealLine X] [TopologyByExample.PunctiformSpace X] :
     ZeroDimensionalSpace X :=
     TopologyByExample.PolishSpaces.embeddableInRealLine_punctiform_zeroDimensional
+-- embedded-arc-connected-has-isolated-point-implies-markov-k-menger: A space that is connected by embedded arcs and has an isolated point is Markov k-Menger
+example (X : Type u) [TopologicalSpace X] [TopologyByExample.EmbeddedArcs.Connected X] [TopologyByExample.HasIsolatedPoint X] :
+    TopologyByExample.CoverGames.Wins .compact .fin .current X :=
+    Classical.byContradiction (fun hn ↦ @TopologyByExample.ForbiddenTriples.T387 _ _ inferInstance inferInstance hn)
+-- embedded-arc-connected-ultraparacompact-implies-omega-menger: A space that is connected by embedded arcs and ultraparacompact is ω-Menger
+example (X : Type u) [TopologicalSpace X] [TopologyByExample.EmbeddedArcs.Connected X] [TopologyByExample.UltraparacompactSpace X] :
+    TopologyByExample.CoverGames.Wins .omega .fin .sequence X :=
+    Classical.byContradiction (fun hn ↦ @TopologyByExample.ForbiddenTriples.T749 _ _ inferInstance hn inferInstance)
 -- empty-implies-unique-path-class: Empty spaces have a unique path class for each pair of points
 example (X : Type u) [TopologicalSpace X] [IsEmpty X] :
     IsEmpty X ∨ SimplyConnectedSpace X :=
@@ -1558,16 +1930,36 @@ example (X : Type u) [TopologicalSpace X] [ExtremallyDisconnected X] [TopologyBy
 example (X : Type u) [TopologicalSpace X] [ExtremallyDisconnected X] [T2Space X] :
     TopologyByExample.SequentiallyDiscreteSpace X :=
     TopologyByExample.SequentiallyDiscreteSpace.of_extremallyDisconnected
+-- extremally-disconnected-weakly-contractible-implies-countable-chain-condition: A space that is extremally disconnected and weakly contractible satisfies the countable chain condition
+example (X : Type u) [TopologicalSpace X] [ExtremallyDisconnected X] (h2 : TopologyByExample.LocalHomotopy.WeakContractible (X)) :
+    ∀ S : Set (Set X), (∀ s ∈ S, IsOpen s ∧ s.Nonempty) → S.PairwiseDisjoint id → S.Countable :=
+    Classical.byContradiction (fun hn ↦ @TopologyByExample.ForbiddenTriples.T435 _ _ hn inferInstance h2)
+-- extremally-disconnected-weakly-contractible-implies-locally-connected: A space that is extremally disconnected and weakly contractible is locally connected
+example (X : Type u) [TopologicalSpace X] [ExtremallyDisconnected X] (h2 : TopologyByExample.LocalHomotopy.WeakContractible (X)) :
+    LocallyConnectedSpace X :=
+    Classical.byContradiction (fun hn ↦ @TopologyByExample.ForbiddenTriples.T397 _ _ inferInstance hn h2)
 -- f-space-compact-t2-infinite-implies-contains-beta-nat: Infinite compact Hausdorff F-spaces contain a copy of $\beta\mathbb{N}$
 example (X : Type u) [TopologicalSpace X] [TopologyByExample.FSpace X] [CompactSpace X] [T2Space X] (h4 : ¬(Finite X)) :
     TopologyByExample.ContainsBetaNat X :=
     TopologyByExample.CompactHausdorff.fSpace_compact_t2_infinite_containsBetaNat h4
+-- f-space-k-omega-3-space-implies-sequentially-discrete: A space that is an F-space and a $k_{\omega,3}$-space is sequentially discrete
+example (X : Type u) [TopologicalSpace X] [TopologyByExample.FSpace X] (h2 : TopologyByExample.CompactTests.KOmega true X) :
+    TopologyByExample.SequentiallyDiscreteSpace X :=
+    Classical.byContradiction (fun hn ↦ @TopologyByExample.ForbiddenTriples.T717 _ _ inferInstance h2 hn)
 -- finite-arc-hull-approximation: Finite arc hulls approximate a dendrite uniformly
 noncomputable example := @TopologyByExample.DendriteTheory.exists_finiteTreeRetraction_close
 assert_standard_axioms TopologyByExample.DendriteTheory.exists_finiteTreeRetraction_close
 -- finite-complement-open-sets-obstruct-biconnectedness: Finite complements of open sets obstruct biconnectedness
 noncomputable example := @TopologyByExample.not_biconnected_of_finite_complements
 assert_standard_axioms TopologyByExample.not_biconnected_of_finite_complements
+-- finite-homeomorphism-group-partition-topology-implies-k-menger: A space that has a finite homeomorphism group and is a partition space is k-Menger
+example (X : Type u) [TopologicalSpace X] [TopologyByExample.FiniteHomeomorphismGroup X] [TopologyByExample.PartitionTopologySpace X] :
+    TopologyByExample.CoverGames.Wins .compact .fin .sequence X :=
+    Classical.byContradiction (fun hn ↦ @TopologyByExample.ForbiddenTriples.T762 _ _ inferInstance hn inferInstance)
+-- finite-homeomorphism-group-partition-topology-implies-not-cardinality-2-to-c: A space that has a finite homeomorphism group and is a partition space does not have cardinality equal to $2^{\mathfrak c}$
+example (X : Type u) [TopologicalSpace X] [TopologyByExample.FiniteHomeomorphismGroup X] [TopologyByExample.PartitionTopologySpace X] :
+    ¬(Cardinal.mk X = 2 ^ Cardinal.continuum) :=
+    (fun hn ↦ @TopologyByExample.ForbiddenTriples.T108 _ _ hn inferInstance inferInstance)
 -- finite-implies-compact-open-homeo-group: Finite spaces have a compact-open topological homeomorphism group
 example (X : Type u) [TopologicalSpace X] [Finite X] :
     TopologyByExample.CompactOpenHomeoGroup X :=
@@ -1619,10 +2011,26 @@ example (X : Type u) [TopologicalSpace X] [FirstCountableTopology X] [LocallyCon
 example (X : Type u) [TopologicalSpace X] [FirstCountableTopology X] [TopologyByExample.PSpace X] :
     LocallyCompactSpace X :=
     TopologyByExample.firstCountable_pSpace_locallyCompactSpace
+-- first-countable-regular-k-menger-implies-weakly-locally-compact: First-countable regular $k$-Menger spaces are weakly locally compact
+example (X : Type u) [TopologicalSpace X] [FirstCountableTopology X] [RegularSpace X] (h3 : TopologyByExample.CoverGames.Wins .compact .fin .sequence X) :
+    WeaklyLocallyCompactSpace X :=
+    TopologyByExample.ForbiddenTriples.weaklyLocallyCompact_of_kMenger _ h3
 -- first-countable-t2-countably-compact-implies-regular: First countable, countably compact Hausdorff spaces are regular
 example (X : Type u) [TopologicalSpace X] [FirstCountableTopology X] [T2Space X] [CountablyCompactSpace X] :
     RegularSpace X :=
     TopologyByExample.regularSpace_of_firstCountableTopology_of_countablyCompactSpace
+-- first-countable-weak-hausdorff-implies-closed-retracts: A space that is first countable and weak Hausdorff has closed retracts
+example (X : Type u) [TopologicalSpace X] [FirstCountableTopology X] [TopologyByExample.WeakHausdorffSpace X] :
+    TopologyByExample.ClosedRetracts X :=
+    Classical.byContradiction (fun hn ↦ @TopologyByExample.ForbiddenTriples.T419 _ _ hn inferInstance inferInstance)
+-- first-countable-weak-hausdorff-implies-k3-space: A space that is first countable and weak Hausdorff is a $k_3$-space
+example (X : Type u) [TopologicalSpace X] [FirstCountableTopology X] [TopologyByExample.WeakHausdorffSpace X] :
+    TopologyByExample.CompactTests.KThree X :=
+    Classical.byContradiction (fun hn ↦ @TopologyByExample.ForbiddenTriples.T578 _ _ inferInstance hn inferInstance)
+-- first-countable-weak-hausdorff-implies-sober: A space that is first countable and weak Hausdorff is sober
+example (X : Type u) [TopologicalSpace X] [FirstCountableTopology X] [TopologyByExample.WeakHausdorffSpace X] :
+    TopologyByExample.SoberSpace X :=
+    Classical.byContradiction (fun hn ↦ @TopologyByExample.ForbiddenTriples.T097 _ _ inferInstance hn inferInstance)
 -- first-countable-well-filtered-t0-implies-sober: First-countable well-filtered $T_0$ spaces are sober
 example (X : Type u) [TopologicalSpace X] [T0Space X] [FirstCountableTopology X] [TopologyByExample.WellFilteredSpace X] :
     TopologyByExample.SoberSpace X :=
@@ -1631,10 +2039,18 @@ example (X : Type u) [TopologicalSpace X] [T0Space X] [FirstCountableTopology X]
 example (X : Type u) [TopologicalSpace X] [TopologyByExample.FixedPointProperty X] :
     PreconnectedSpace X :=
     TopologyByExample.PolishSpaces.fixedPointProperty_preconnected
+-- fixed-point-property-topological-manifold-with-boundary-implies-pseudocompact: A space that has the fixed-point property and is a topological manifold with boundary is pseudocompact
+example (X : Type u) [TopologicalSpace X] [TopologyByExample.FixedPointProperty X] (h2 : TopologyByExample.LocalModels.Manifold true X) :
+    TopologyByExample.PseudocompactSpace X :=
+    Classical.byContradiction (fun hn ↦ @TopologyByExample.ForbiddenTriples.T843 _ _ inferInstance hn h2)
 -- frechet-urysohn-implies-radial: Fréchet–Urysohn spaces are radial
 example (X : Type u) [TopologicalSpace X] [FrechetUrysohnSpace X] :
     TopologyByExample.RadialSpace X :=
     TopologyByExample.CompactHausdorff.frechetUrysohn_radial
+-- frechet-urysohn-kc-square-implies-k3-space: A space that is Fréchet–Urysohn and has a KC square is a $k_3$-space
+example (X : Type u) [TopologicalSpace X] [FrechetUrysohnSpace X] [TopologyByExample.KCSquare X] :
+    TopologyByExample.CompactTests.KThree X :=
+    Classical.byContradiction (fun hn ↦ @TopologyByExample.ForbiddenTriples.T368 _ _ inferInstance hn inferInstance)
 -- frechet-weighted-product-metric: The Fréchet weighted metric induces the countable product topology
 noncomputable example := @TopologyByExample.FrechetProductMetric.metric_spec
 assert_standard_axioms TopologyByExample.FrechetProductMetric.metric_spec
@@ -1646,6 +2062,18 @@ example (X : Type u) [TopologicalSpace X] [TopologyByExample.FunctionallyHausdor
 example (X : Type u) [TopologicalSpace X] (h1 : IsGδ (Set.diagonal X)) :
     ∀ x : X, IsGδ ({x} : Set X) :=
     TopologyByExample.gdeltaPoints_of_gdeltaDiagonal h1
+-- gdelta-space-k-omega-1-space-implies-metacompact: A space that is a $G_\delta$ space and a $k_{\omega,1}$-space is metacompact
+example (X : Type u) [TopologicalSpace X] [TopologyByExample.GDeltaSpace X] (h2 : TopologyByExample.CompactTests.KOmega false X) :
+    TopologyByExample.MetacompactSpace X :=
+    Classical.byContradiction (fun hn ↦ @TopologyByExample.ForbiddenTriples.T283 _ _ inferInstance h2 hn)
+-- gdelta-space-k-rothberger-implies-metacompact: A space that is a $G_\delta$ space and k-Rothberger is metacompact
+example (X : Type u) [TopologicalSpace X] [TopologyByExample.GDeltaSpace X] (h2 : TopologyByExample.CoverGames.Wins .compact .one .sequence X) :
+    TopologyByExample.MetacompactSpace X :=
+    Classical.byContradiction (fun hn ↦ @TopologyByExample.ForbiddenTriples.T770 _ _ inferInstance h2 hn)
+-- gdelta-space-ultraparacompact-implies-completely-normal: A space that is a $G_\delta$ space and ultraparacompact is completely normal
+example (X : Type u) [TopologicalSpace X] [TopologyByExample.GDeltaSpace X] [TopologyByExample.UltraparacompactSpace X] :
+    CompletelyNormalSpace X :=
+    Classical.byContradiction (fun hn ↦ @TopologyByExample.ForbiddenTriples.T574 _ _ hn inferInstance inferInstance)
 -- go-space-implies-t2: Every GO-space is Hausdorff
 example (X : Type u) [TopologicalSpace X] [TopologyByExample.GeneralizedOrderedSpace X] :
     T2Space X :=
@@ -1658,6 +2086,18 @@ example (X : Type u) [TopologicalSpace X] [TopologyByExample.HasCofiniteTopology
 example (X : Type u) [TopologicalSpace X] [TopologyByExample.HasDispersionPoint X] :
     TopologyByExample.HasCountableDispersionSet X :=
     TopologyByExample.PolishSpaces.hasDispersionPoint_hasCountableDispersionSet
+-- has-dispersion-point-k-omega-3-space-implies-alpha-2: A space that has a dispersion point and is a $k_{\omega,3}$-space is $\alpha_{2}$
+example (X : Type u) [TopologicalSpace X] [TopologyByExample.HasDispersionPoint X] (h2 : TopologyByExample.CompactTests.KOmega true X) :
+    TopologyByExample.Alpha.Space .two X :=
+    Classical.byContradiction (fun hn ↦ @TopologyByExample.ForbiddenTriples.T066 _ _ hn inferInstance h2)
+-- has-dispersion-point-k-omega-3-space-implies-compact-open-homeo-group: A space that has a dispersion point and is a $k_{\omega,3}$-space has a compact-open topological homeomorphism group
+example (X : Type u) [TopologicalSpace X] [TopologyByExample.HasDispersionPoint X] (h2 : TopologyByExample.CompactTests.KOmega true X) :
+    TopologyByExample.CompactOpenHomeoGroup X :=
+    Classical.byContradiction (fun hn ↦ @TopologyByExample.ForbiddenTriples.T086 _ _ hn inferInstance h2)
+-- has-dispersion-point-k-omega-3-space-implies-locally-simply-connected: A space that has a dispersion point and is a $k_{\omega,3}$-space is locally simply connected
+example (X : Type u) [TopologicalSpace X] [TopologyByExample.HasDispersionPoint X] (h2 : TopologyByExample.CompactTests.KOmega true X) :
+    TopologyByExample.LocalHomotopy.LocalSimple (X) :=
+    Classical.byContradiction (fun hn ↦ @TopologyByExample.ForbiddenTriples.T736 _ _ inferInstance h2 hn)
 -- has-focal-point-implies-compact: Every space with a focal point is compact
 example (X : Type u) [TopologicalSpace X] [TopologyByExample.HasFocalPoint X] :
     CompactSpace X :=
@@ -1681,6 +2121,10 @@ example (X : Type u) [TopologicalSpace X] [T2Space X] [LocallyPathConnectedSpace
 -- hausdorff-path-contains-arc: A Hausdorff path contains an arc between its endpoints
 noncomputable example := @TopologyByExample.PathLoopErasure.path_contains_injective
 assert_standard_axioms TopologyByExample.PathLoopErasure.path_contains_injective
+-- hemicompact-implies-markov-k-rothberger: A space that is hemicompact is Markov k-Rothberger
+example (X : Type u) [TopologicalSpace X] [TopologyByExample.CompactTests.Hemicompact X] :
+    TopologyByExample.CoverGames.Wins .compact .one .current X :=
+    Classical.byContradiction (fun hn ↦ @TopologyByExample.ForbiddenTriples.k1_1 _ _ inferInstance hn)
 -- hereditarily-collectionwise-normal-implies-collectionwise-normal: Hereditarily collectionwise normal spaces are collectionwise normal
 example (X : Type u) [TopologicalSpace X] [TopologyByExample.HereditarilyCollectionwiseNormalSpace X] :
     TopologyByExample.CollectionwiseNormalSpace X :=
@@ -1697,6 +2141,18 @@ example (X : Type u) [TopologicalSpace X] [TopologyByExample.HereditarilyConnect
 example (X : Type u) [TopologicalSpace X] [TopologyByExample.HereditarilyConnectedSpace X] :
     ¬(TopologyByExample.HasCutPoint X) :=
     TopologyByExample.HereditarilyConnectedSpace.not_hasCutPoint
+-- hereditarily-connected-not-empty-space-property-implies-contractible: A space that is hereditarily connected and nonempty is contractible
+example (X : Type u) [TopologicalSpace X] [TopologyByExample.HereditarilyConnectedSpace X] (h2 : ¬(IsEmpty X)) :
+    ContractibleSpace X :=
+    Classical.byContradiction (fun hn ↦ @TopologyByExample.ForbiddenTriples.a8_1 _ _ inferInstance h2 hn)
+-- hereditarily-connected-not-empty-space-property-implies-h-space: A space that is hereditarily connected and nonempty admits an H-space structure
+example (X : Type u) [TopologicalSpace X] [TopologyByExample.HereditarilyConnectedSpace X] (h2 : ¬(IsEmpty X)) :
+    TopologyByExample.AdmitsHSpaceStructure X :=
+    Classical.byContradiction (fun hn ↦ @TopologyByExample.ForbiddenTriples.a8_2 _ _ inferInstance h2 hn)
+-- hereditarily-connected-simply-connected-implies-h-space: A space that is hereditarily connected and simply connected admits an H-space structure
+example (X : Type u) [TopologicalSpace X] [TopologyByExample.HereditarilyConnectedSpace X] [SimplyConnectedSpace X] :
+    TopologyByExample.AdmitsHSpaceStructure X :=
+    Classical.byContradiction (fun hn ↦ @TopologyByExample.ForbiddenTriples.T672 _ _ hn inferInstance inferInstance)
 -- hereditarily-separable-implies-countable-tightness: Hereditarily separable spaces have countable tightness
 example (X : Type u) [TopologicalSpace X] [TopologyByExample.HereditarilySeparableSpace X] :
     TopologyByExample.CountablyTightSpace X :=
@@ -1704,6 +2160,10 @@ example (X : Type u) [TopologicalSpace X] [TopologyByExample.HereditarilySeparab
 -- hereditary-unicoherence-inverse-limits: Hereditary unicoherence of inverse limits
 noncomputable example := @TopologyByExample.SequentialInverseLimit.hereditarilyUnicoherentSpace
 assert_standard_axioms TopologyByExample.SequentialInverseLimit.hereditarilyUnicoherentSpace
+-- homeomorphism-fixed-point-property-has-cofinite-topology-implies-not-nondegenerate: A space that has the homeomorphism fixed-point property and has the cofinite topology is degenerate
+example (X : Type u) [TopologicalSpace X] [TopologyByExample.HomeomorphismFixedPointProperty X] [TopologyByExample.HasCofiniteTopology X] :
+    ¬(Nontrivial X) :=
+    (fun hn ↦ @TopologyByExample.ForbiddenTriples.s11_1 _ _ inferInstance inferInstance hn)
 -- homogeneous-has-dispersion-point-t1-implies-subsingleton: Homogeneous T₁ spaces with a dispersion point have at most one point
 example (X : Type u) [TopologicalSpace X] [TopologyByExample.HomogeneousSpace X] [TopologyByExample.HasDispersionPoint X] [T1Space X] :
     Subsingleton X :=
@@ -1878,10 +2338,42 @@ example (X : Type u) [TopologicalSpace X] (h1 : ¬(Finite X)) :
 -- joining-arcs-in-hausdorff-spaces: Joining arcs in Hausdorff spaces
 noncomputable example := @TopologyByExample.ArcJoined.trans
 assert_standard_axioms TopologyByExample.ArcJoined.trans
+-- k-lindelof-sequentially-compact-implies-markov-menger: A space that is k-Lindelöf and sequentially compact is Markov Menger
+example (X : Type u) [TopologicalSpace X] (h1 : TopologyByExample.CoverGames.CountableSubcover .compact X) [SeqCompactSpace X] :
+    TopologyByExample.CoverGames.Wins .point .fin .current X :=
+    Classical.byContradiction (fun hn ↦ @TopologyByExample.ForbiddenTriples.T641 _ _ h1 hn inferInstance)
+-- k-omega-1-space-kc-square-implies-cgwh: A space that is a $k_{\omega,1}$-space and has a KC square is CGWH
+example (X : Type u) [TopologicalSpace X] (h1 : TopologyByExample.CompactTests.KOmega false X) [TopologyByExample.KCSquare X] :
+    CompactlyGeneratedSpace X ∧ TopologyByExample.WeakHausdorffSpace X :=
+    Classical.byContradiction (fun hn ↦ @TopologyByExample.ForbiddenTriples.T801 _ _ hn h1 inferInstance)
+-- k-omega-1-space-kc-square-implies-functionally-hausdorff: A space that is a $k_{\omega,1}$-space and has a KC square is functionally Hausdorff
+example (X : Type u) [TopologicalSpace X] (h1 : TopologyByExample.CompactTests.KOmega false X) [TopologyByExample.KCSquare X] :
+    TopologyByExample.FunctionallyHausdorffSpace X :=
+    Classical.byContradiction (fun hn ↦ @TopologyByExample.ForbiddenTriples.T816 _ _ hn h1 inferInstance)
+-- k-omega-1-space-locally-countable-implies-cardinality-less-than-2-to-c: A space that is a $k_{\omega,1}$-space and locally countable has cardinality less than $2^{\mathfrak c}$
+example (X : Type u) [TopologicalSpace X] (h1 : TopologyByExample.CompactTests.KOmega false X) [TopologyByExample.LocallyCountableSpace X] :
+    Cardinal.mk X < 2 ^ Cardinal.continuum :=
+    Classical.byContradiction (fun hn ↦ @TopologyByExample.ForbiddenTriples.T572 _ _ hn h1 inferInstance)
+-- k-omega-1-space-locally-finite-implies-countable-spread: A space that is a $k_{\omega,1}$-space and locally finite has countable spread
+example (X : Type u) [TopologicalSpace X] (h1 : TopologyByExample.CompactTests.KOmega false X) [TopologyByExample.LocallyFiniteSpace X] :
+    TopologyByExample.CountableSpread X :=
+    Classical.byContradiction (fun hn ↦ @TopologyByExample.ForbiddenTriples.T179 _ _ hn h1 inferInstance)
+-- k-omega-1-space-locally-finite-implies-sigma-locally-compact: A space that is a $k_{\omega,1}$-space and locally finite is σ-locally compact
+example (X : Type u) [TopologicalSpace X] (h1 : TopologyByExample.CompactTests.KOmega false X) [TopologyByExample.LocallyFiniteSpace X] :
+    SigmaCompactSpace X ∧ WeaklyLocallyCompactSpace X :=
+    Classical.byContradiction (fun hn ↦ @TopologyByExample.ForbiddenTriples.T824 _ _ h1 inferInstance hn)
 -- k-omega-1-space-locally-pseudometrizable-implies-baire: Locally pseudometrizable $k_{\omega,1}$-spaces are Baire spaces
 example (X : Type u) [TopologicalSpace X] (h1 : TopologyByExample.CompactTests.KOmega false X) [TopologyByExample.LocallyPseudoMetrizableSpace X] :
     BaireSpace X :=
     TopologyByExample.SatK.baireSpace_of_kOmega h1
+-- k-omega-1-space-totally-separated-implies-pseudonormal: A space that is a $k_{\omega,1}$-space and totally separated is pseudonormal
+example (X : Type u) [TopologicalSpace X] (h1 : TopologyByExample.CompactTests.KOmega false X) [TotallySeparatedSpace X] :
+    TopologyByExample.PseudonormalSpace X :=
+    Classical.byContradiction (fun hn ↦ @TopologyByExample.ForbiddenTriples.T769 _ _ h1 hn inferInstance)
+-- k-omega-1-space-zero-dimensional-implies-ultranormal: A space that is a $k_{\omega,1}$-space and zero-dimensional is ultranormal
+example (X : Type u) [TopologicalSpace X] (h1 : TopologyByExample.CompactTests.KOmega false X) [ZeroDimensionalSpace X] :
+    TopologyByExample.UltranormalSpace X :=
+    Classical.byContradiction (fun hn ↦ @TopologyByExample.ForbiddenTriples.T055 _ _ h1 hn inferInstance)
 -- k-omega-3-space-implies-normal: Every $k_{\omega,3}$-space is normal
 example (X : Type u) [TopologicalSpace X] (h1 : TopologyByExample.CompactTests.KOmega true X) :
     NormalSpace X :=
@@ -1890,6 +2382,50 @@ example (X : Type u) [TopologicalSpace X] (h1 : TopologyByExample.CompactTests.K
 example (X : Type u) [TopologicalSpace X] (h1 : TopologyByExample.CompactTests.KOmega true X) :
     T2Space X :=
     TopologyByExample.SatA.omega_t2 h1
+-- k-omega-3-space-markov-rothberger-implies-finite-dimensional: A space that is a $k_{\omega,3}$-space and Markov Rothberger is finite-dimensional
+example (X : Type u) [TopologicalSpace X] (h1 : TopologyByExample.CompactTests.KOmega true X) (h2 : TopologyByExample.CoverGames.Wins .point .one .current X) :
+    TopologyByExample.FiniteDimensionalSpace X :=
+    Classical.byContradiction (fun hn ↦ @TopologyByExample.ForbiddenTriples.T102 _ _ hn h1 h2)
+-- k-omega-3-space-omega-rothberger-implies-totally-path-disconnected: A space that is a $k_{\omega,3}$-space and ω-Rothberger is totally path disconnected
+example (X : Type u) [TopologicalSpace X] (h1 : TopologyByExample.CompactTests.KOmega true X) (h2 : TopologyByExample.CoverGames.Wins .omega .one .sequence X) :
+    TopologyByExample.TotallyPathDisconnectedSpace X :=
+    Classical.byContradiction (fun hn ↦ @TopologyByExample.ForbiddenTriples.T805 _ _ h1 h2 hn)
+-- k-omega-3-space-scattered-implies-dim-at-most-one: A space that is a $k_{\omega,3}$-space and scattered has dimension at most one
+example (X : Type u) [TopologicalSpace X] (h1 : TopologyByExample.CompactTests.KOmega true X) [TopologyByExample.ScatteredSpace X] :
+    TopologyByExample.DimAtMostOneSpace X :=
+    Classical.byContradiction (fun hn ↦ @TopologyByExample.ForbiddenTriples.T411 _ _ hn h1 inferInstance)
+-- k-omega-3-space-scattered-implies-strongly-zero-dimensional: A space that is a $k_{\omega,3}$-space and scattered is strongly zero-dimensional
+example (X : Type u) [TopologicalSpace X] (h1 : TopologyByExample.CompactTests.KOmega true X) [TopologyByExample.ScatteredSpace X] :
+    TopologyByExample.StronglyZeroDimensionalSpace X :=
+    Classical.byContradiction (fun hn ↦ @TopologyByExample.ForbiddenTriples.T774 _ _ h1 inferInstance hn)
+-- k-omega-3-space-sequentially-compact-implies-core-compact: A space that is a $k_{\omega,3}$-space and sequentially compact is core-compact
+example (X : Type u) [TopologicalSpace X] (h1 : TopologyByExample.CompactTests.KOmega true X) [SeqCompactSpace X] :
+    TopologyByExample.CoreCompactSpace X :=
+    Classical.byContradiction (fun hn ↦ @TopologyByExample.ForbiddenTriples.T560 _ _ hn h1 inferInstance)
+-- k-omega-3-space-sigma-locally-finite-network-implies-sequential: A space that is a $k_{\omega,3}$-space and has a σ-locally finite network is sequential
+example (X : Type u) [TopologicalSpace X] (h1 : TopologyByExample.CompactTests.KOmega true X) [TopologyByExample.SigmaLocallyFiniteNetwork X] :
+    SequentialSpace X :=
+    Classical.byContradiction (fun hn ↦ @TopologyByExample.ForbiddenTriples.T290 _ _ h1 hn inferInstance)
+-- k-omega-3-space-sigma-locally-finite-network-implies-weight-at-most-c: A space that is a $k_{\omega,3}$-space and has a σ-locally finite network has weight at most $\mathfrak{c}$
+example (X : Type u) [TopologicalSpace X] (h1 : TopologyByExample.CompactTests.KOmega true X) [TopologyByExample.SigmaLocallyFiniteNetwork X] :
+    TopologyByExample.WeightAtMostContinuum X :=
+    Classical.byContradiction (fun hn ↦ @TopologyByExample.ForbiddenTriples.T400 _ _ h1 inferInstance hn)
+-- k-omega-3-space-sigma-space-implies-not-cardinality-2-to-c: A space that is a $k_{\omega,3}$-space and a σ-space does not have cardinality equal to $2^{\mathfrak c}$
+example (X : Type u) [TopologicalSpace X] (h1 : TopologyByExample.CompactTests.KOmega true X) (h2 : (RegularSpace X ∧ T2Space X) ∧ TopologyByExample.SigmaLocallyFiniteNetwork X) :
+    ¬(Cardinal.mk X = 2 ^ Cardinal.continuum) :=
+    (fun hn ↦ @TopologyByExample.ForbiddenTriples.T813 _ _ hn h1 h2)
+-- k-omega-3-space-simply-connected-implies-embedded-arc-connected: A space that is a $k_{\omega,3}$-space and simply connected is connected by embedded arcs
+example (X : Type u) [TopologicalSpace X] (h1 : TopologyByExample.CompactTests.KOmega true X) [SimplyConnectedSpace X] :
+    TopologyByExample.EmbeddedArcs.Connected X :=
+    Classical.byContradiction (fun hn ↦ @TopologyByExample.ForbiddenTriples.T323 _ _ hn h1 inferInstance)
+-- k-omega-3-space-ultraparacompact-implies-totally-separated: A space that is a $k_{\omega,3}$-space and ultraparacompact is totally separated
+example (X : Type u) [TopologicalSpace X] (h1 : TopologyByExample.CompactTests.KOmega true X) [TopologyByExample.UltraparacompactSpace X] :
+    TotallySeparatedSpace X :=
+    Classical.byContradiction (fun hn ↦ @TopologyByExample.ForbiddenTriples.T815 _ _ h1 hn inferInstance)
+-- k-omega-3-space-zero-set-f-space-implies-alpha-4: A space that is a $k_{\omega,3}$-space and an F-space in the zero-set sense is $\alpha_{4}$
+example (X : Type u) [TopologicalSpace X] (h1 : TopologyByExample.CompactTests.KOmega true X) [TopologyByExample.ZeroSetFSpace X] :
+    TopologyByExample.Alpha.Space .four X :=
+    Classical.byContradiction (fun hn ↦ @TopologyByExample.ForbiddenTriples.T064 _ _ hn h1 inferInstance)
 -- k-rothberger-implies-k-menger: k-Rothberger spaces are k-Menger
 example (X : Type u) [TopologicalSpace X] (h1 : TopologyByExample.CoverGames.Wins .compact .one .sequence X) :
     TopologyByExample.CoverGames.Wins .compact .fin .sequence X :=
@@ -1898,10 +2434,22 @@ example (X : Type u) [TopologicalSpace X] (h1 : TopologyByExample.CoverGames.Win
 example (X : Type u) [TopologicalSpace X] [TopologyByExample.CompactTests.KOneHausdorff X] :
     TopologyByExample.KCSpace X :=
     TopologyByExample.CompactTests.k1h_kc
+-- k1-hausdorff-implies-kc-square: A space that is $k_1$-Hausdorff has a KC square
+example (X : Type u) [TopologicalSpace X] [TopologyByExample.CompactTests.KOneHausdorff X] :
+    TopologyByExample.KCSquare X :=
+    Classical.byContradiction (fun hn ↦ @TopologyByExample.ForbiddenTriples.r7_1 _ _ inferInstance hn)
+-- k1-hausdorff-k1-space-implies-closed-retracts: A space that is $k_1$-Hausdorff and a $k_1$-space has closed retracts
+example (X : Type u) [TopologicalSpace X] [TopologyByExample.CompactTests.KOneHausdorff X] [CompactlyCoherentSpace X] :
+    TopologyByExample.ClosedRetracts X :=
+    Classical.byContradiction (fun hn ↦ @TopologyByExample.ForbiddenTriples.f18_1 _ _ inferInstance inferInstance hn)
 -- k1-space-submetrizable-implies-sequential: Submetrizable $k_1$-spaces are sequential
 example (X : Type u) [TopologicalSpace X] [CompactlyCoherentSpace X] [TopologyByExample.SubmetrizableSpace X] :
     SequentialSpace X :=
     TopologyByExample.CompactTests.one_submetric_seq
+-- k2-hausdorff-k2-space-implies-closed-retracts: A space that is $k_2$-Hausdorff and compactly generated has closed retracts
+example (X : Type u) [TopologicalSpace X] [TopologyByExample.CompactTests.KTwoHausdorff X] [CompactlyGeneratedSpace X] :
+    TopologyByExample.ClosedRetracts X :=
+    Classical.byContradiction (fun hn ↦ @TopologyByExample.ForbiddenTriples.f19_1 _ _ inferInstance inferInstance hn)
 -- k3-space-implies-k2-space: Every $k_3$-space is a $k_2$-space
 example (X : Type u) [TopologicalSpace X] [TopologyByExample.CompactTests.KThree X] :
     CompactlyGeneratedSpace X :=
@@ -1923,10 +2471,46 @@ assert_standard_axioms SeparationQuotient.normalSpace_iff
 -- large-continuum-implies-large-power-continuum: $\aleph_\omega\leq\mathfrak c$ implies $\aleph_\omega\leq2^{\mathfrak c}$
 noncomputable example := @TopologyByExample.alephOmega_le_power_continuum_of_le_continuum
 assert_standard_axioms TopologyByExample.alephOmega_le_power_continuum_of_le_continuum
+-- lc-implies-lc-one: A space that is $LC$ is $LC^1$
+example (X : Type u) [TopologicalSpace X] (h1 : LocallyContractibleSpace (X)) :
+    TopologyByExample.LocalHomotopy.LCOne (X) :=
+    Classical.byContradiction (fun hn ↦ @TopologyByExample.ForbiddenTriples.a5_3 _ _ h1 hn)
+-- lc-implies-locally-path-connected: A space that is $LC$ is locally path connected
+example (X : Type u) [TopologicalSpace X] (h1 : LocallyContractibleSpace (X)) :
+    LocallyPathConnectedSpace X :=
+    Classical.byContradiction (fun hn ↦ @TopologyByExample.ForbiddenTriples.a5_2 _ _ h1 hn)
 -- lc-implies-semilocally-contractible: $LC$ spaces are semilocally contractible
 example (X : Type u) [TopologicalSpace X] (h1 : LocallyContractibleSpace (X)) :
     TopologyByExample.LocalHomotopy.SemiContractible (X) :=
     TopologyByExample.LocalHomotopy.semi_of_lc h1
+-- lc-totally-disconnected-implies-paracompact: A space that is $LC$ and totally disconnected is paracompact
+example (X : Type u) [TopologicalSpace X] (h1 : LocallyContractibleSpace (X)) [TotallyDisconnectedSpace X] :
+    ParacompactSpace X :=
+    Classical.byContradiction (fun hn ↦ @TopologyByExample.ForbiddenTriples.T621 _ _ h1 hn inferInstance)
+-- lc-totally-path-disconnected-implies-locally-arc-connected: A space that is $LC$ and totally path disconnected is locally arc connected
+example (X : Type u) [TopologicalSpace X] (h1 : LocallyContractibleSpace (X)) [TopologyByExample.TotallyPathDisconnectedSpace X] :
+    TopologyByExample.LocallyArcConnectedSpace X :=
+    Classical.byContradiction (fun hn ↦ @TopologyByExample.ForbiddenTriples.T814 _ _ h1 hn inferInstance)
+-- lc-totally-path-disconnected-implies-strongly-collectionwise-normal: A space that is $LC$ and totally path disconnected is strongly collectionwise normal
+example (X : Type u) [TopologicalSpace X] (h1 : LocallyContractibleSpace (X)) [TopologyByExample.TotallyPathDisconnectedSpace X] :
+    TopologyByExample.StronglyCollectionwiseNormalSpace X :=
+    Classical.byContradiction (fun hn ↦ @TopologyByExample.ForbiddenTriples.T282 _ _ h1 hn inferInstance)
+-- lc-totally-path-disconnected-implies-weakly-infinite-dimensional: A space that is $LC$ and totally path disconnected is weakly infinite-dimensional
+example (X : Type u) [TopologicalSpace X] (h1 : LocallyContractibleSpace (X)) [TopologyByExample.TotallyPathDisconnectedSpace X] :
+    TopologyByExample.WeaklyInfiniteDimensionalSpace X :=
+    Classical.byContradiction (fun hn ↦ @TopologyByExample.ForbiddenTriples.T564 _ _ h1 inferInstance hn)
+-- lc-zero-dimensional-implies-embeds-in-w-group: A space that is $LC$ and zero-dimensional embeds in a topological $W$-group
+example (X : Type u) [TopologicalSpace X] (h1 : LocallyContractibleSpace (X)) [ZeroDimensionalSpace X] :
+    TopologyByExample.EmbedsInWGroup X :=
+    Classical.byContradiction (fun hn ↦ @TopologyByExample.ForbiddenTriples.T490 _ _ hn h1 inferInstance)
+-- lc-zero-dimensional-implies-metacompact: A space that is $LC$ and zero-dimensional is metacompact
+example (X : Type u) [TopologicalSpace X] (h1 : LocallyContractibleSpace (X)) [ZeroDimensionalSpace X] :
+    TopologyByExample.MetacompactSpace X :=
+    Classical.byContradiction (fun hn ↦ @TopologyByExample.ForbiddenTriples.T153 _ _ h1 hn inferInstance)
+-- lc-zero-dimensional-implies-weakly-infinite-dimensional: A space that is $LC$ and zero-dimensional is weakly infinite-dimensional
+example (X : Type u) [TopologicalSpace X] (h1 : LocallyContractibleSpace (X)) [ZeroDimensionalSpace X] :
+    TopologyByExample.WeaklyInfiniteDimensionalSpace X :=
+    Classical.byContradiction (fun hn ↦ @TopologyByExample.ForbiddenTriples.T244 _ _ h1 hn inferInstance)
 -- lindelof-countably-compact-implies-compact: Countably compact Lindelöf spaces are compact
 example (X : Type u) [TopologicalSpace X] [LindelofSpace X] [CountablyCompactSpace X] :
     CompactSpace X :=
@@ -1991,10 +2575,38 @@ example (X : Type u) [TopologicalSpace X] [TopologyByExample.LocallyCountableSpa
 example (X : Type u) [TopologicalSpace X] (h1 : TopologyByExample.LocalModels.Variable true X) :
     TopologyByExample.LocallyMetrizableSpace X :=
     TopologyByExample.LocalModels.Variable.local_metric_space h1
+-- locally-euclidean-half-space-implies-weakly-locally-compact: A space that is locally a Euclidean half-space is weakly locally compact
+example (X : Type u) [TopologicalSpace X] (h1 : TopologyByExample.LocalModels.Variable true X) :
+    WeaklyLocallyCompactSpace X :=
+    Classical.byContradiction (fun hn ↦ @TopologyByExample.ForbiddenTriples.a11_2 _ _ h1 hn)
+-- locally-euclidean-half-space-real-tvs-topology-implies-sigma-locally-compact: A space that is locally a Euclidean half-space and has a real TVS topology is σ-locally compact
+example (X : Type u) [TopologicalSpace X] (h1 : TopologyByExample.LocalModels.Variable true X) [TopologyByExample.RealVectorTopologySpace X] :
+    SigmaCompactSpace X ∧ WeaklyLocallyCompactSpace X :=
+    Classical.byContradiction (fun hn ↦ @TopologyByExample.ForbiddenTriples.T212 _ _ h1 inferInstance hn)
+-- locally-euclidean-half-space-scattered-implies-b-space: A space that is locally a Euclidean half-space and scattered is a $B$-space
+example (X : Type u) [TopologicalSpace X] (h1 : TopologyByExample.LocalModels.Variable true X) [TopologyByExample.ScatteredSpace X] :
+    TopologyByExample.BSpace X :=
+    Classical.byContradiction (fun hn ↦ @TopologyByExample.ForbiddenTriples.T631 _ _ hn h1 inferInstance)
+-- locally-euclidean-real-tvs-topology-implies-sigma-locally-compact: A space that is locally Euclidean and has a real TVS topology is σ-locally compact
+example (X : Type u) [TopologicalSpace X] (h1 : TopologyByExample.LocalModels.Variable false X) [TopologyByExample.RealVectorTopologySpace X] :
+    SigmaCompactSpace X ∧ WeaklyLocallyCompactSpace X :=
+    Classical.byContradiction (fun hn ↦ @TopologyByExample.ForbiddenTriples.T083 _ _ h1 inferInstance hn)
+-- locally-finite-weakly-infinite-dimensional-implies-ultranormal: A space that is locally finite and weakly infinite-dimensional is ultranormal
+example (X : Type u) [TopologicalSpace X] [TopologyByExample.LocallyFiniteSpace X] [TopologyByExample.WeaklyInfiniteDimensionalSpace X] :
+    TopologyByExample.UltranormalSpace X :=
+    Classical.byContradiction (fun hn ↦ @TopologyByExample.ForbiddenTriples.T856 _ _ inferInstance hn inferInstance)
 -- locally-half-line-implies-locally-n-euclidean-half-space: A space locally modelled on the half-line has half-space charts of fixed dimension
 example (X : Type u) [TopologicalSpace X] (h1 : TopologyByExample.LocalModels.Charts X (Set.Ici (0 : ℝ))) :
     TopologyByExample.LocalModels.Fixed true X :=
     TopologyByExample.LocalModels.half_fixed h1
+-- locally-half-line-second-countable-implies-sigma-compact: A space that is locally a Euclidean half-line and second countable is σ-compact
+example (X : Type u) [TopologicalSpace X] (h1 : TopologyByExample.LocalModels.Charts X (Set.Ici (0 : ℝ))) [SecondCountableTopology X] :
+    SigmaCompactSpace X :=
+    Classical.byContradiction (fun hn ↦ @TopologyByExample.ForbiddenTriples.T465 _ _ h1 inferInstance hn)
+-- locally-half-line-weak-hausdorff-implies-r1: A space that is locally a Euclidean half-line and weak Hausdorff is R₁
+example (X : Type u) [TopologicalSpace X] (h1 : TopologyByExample.LocalModels.Charts X (Set.Ici (0 : ℝ))) [TopologyByExample.WeakHausdorffSpace X] :
+    R1Space X :=
+    Classical.byContradiction (fun hn ↦ @TopologyByExample.ForbiddenTriples.T151 _ _ h1 hn inferInstance)
 -- locally-hausdorff-implies-t1: Locally Hausdorff spaces are T₁
 example (X : Type u) [TopologicalSpace X] [TopologyByExample.LocallyHausdorffSpace X] :
     T1Space X :=
@@ -2003,14 +2615,38 @@ example (X : Type u) [TopologicalSpace X] [TopologyByExample.LocallyHausdorffSpa
 example (X : Type u) [TopologicalSpace X] [TopologyByExample.LocallyMetrizableSpace X] :
     TopologyByExample.LocallyHausdorffSpace X :=
     TopologyByExample.LocallyMetrizableSpace.locally_hausdorff
+-- locally-metrizable-ultraparacompact-implies-urysohn: A space that is locally metrizable and ultraparacompact is Urysohn
+example (X : Type u) [TopologicalSpace X] [TopologyByExample.LocallyMetrizableSpace X] [TopologyByExample.UltraparacompactSpace X] :
+    T25Space X :=
+    Classical.byContradiction (fun hn ↦ @TopologyByExample.ForbiddenTriples.T157 _ _ inferInstance inferInstance hn)
+-- locally-n-euclidean-half-space-markov-rothberger-implies-hemicompact: A space that is locally an $n$-dimensional Euclidean half-space and Markov Rothberger is hemicompact
+example (X : Type u) [TopologicalSpace X] (h1 : TopologyByExample.LocalModels.Fixed true X) (h2 : TopologyByExample.CoverGames.Wins .point .one .current X) :
+    TopologyByExample.CompactTests.Hemicompact X :=
+    Classical.byContradiction (fun hn ↦ @TopologyByExample.ForbiddenTriples.T681 _ _ hn h1 h2)
 -- locally-n-euclidean-half-space-t2-second-countable-implies-topological-manifold-with-boundary: A Hausdorff second-countable space that is locally an n-dimensional Euclidean half-space is a topological manifold with boundary
 example (X : Type u) [TopologicalSpace X] (h1 : TopologyByExample.LocalModels.Fixed true X) [T2Space X] [SecondCountableTopology X] :
     TopologyByExample.LocalModels.Manifold true X :=
     TopologyByExample.LocalModels.manifold h1
+-- locally-n-euclidean-real-tvs-topology-implies-k-menger: A space that is locally $n$-Euclidean and has a real TVS topology is k-Menger
+example (X : Type u) [TopologicalSpace X] (h1 : TopologyByExample.LocalModels.Fixed false X) [TopologyByExample.RealVectorTopologySpace X] :
+    TopologyByExample.CoverGames.Wins .compact .fin .sequence X :=
+    Classical.byContradiction (fun hn ↦ @TopologyByExample.ForbiddenTriples.T538 _ _ hn h1 inferInstance)
+-- locally-n-euclidean-ultraparacompact-implies-completely-normal: A space that is locally $n$-Euclidean and ultraparacompact is completely normal
+example (X : Type u) [TopologicalSpace X] (h1 : TopologyByExample.LocalModels.Fixed false X) [TopologyByExample.UltraparacompactSpace X] :
+    CompletelyNormalSpace X :=
+    Classical.byContradiction (fun hn ↦ @TopologyByExample.ForbiddenTriples.T865 _ _ hn h1 inferInstance)
 -- locally-one-euclidean-implies-not-has-isolated-point: Locally 1-Euclidean spaces have no isolated points
 example (X : Type u) [TopologicalSpace X] (h1 : TopologyByExample.LocalModels.Charts X ℝ) :
     ¬(TopologyByExample.HasIsolatedPoint X) :=
     TopologyByExample.SatV3.not_hasIsolatedPoint_of_charts h1
+-- locally-one-euclidean-weak-hausdorff-implies-semiregular: A space that is locally 1-Euclidean and weak Hausdorff is semiregular
+example (X : Type u) [TopologicalSpace X] (h1 : TopologyByExample.LocalModels.Charts X ℝ) [TopologyByExample.WeakHausdorffSpace X] :
+    TopologyByExample.SemiregularSpace X :=
+    Classical.byContradiction (fun hn ↦ @TopologyByExample.ForbiddenTriples.T775 _ _ h1 hn inferInstance)
+-- locally-orderable-ultraparacompact-implies-kc-space: A space that is locally orderable and ultraparacompact is KC
+example (X : Type u) [TopologicalSpace X] [TopologyByExample.LocallyOrderableSpace X] [TopologyByExample.UltraparacompactSpace X] :
+    TopologyByExample.KCSpace X :=
+    Classical.byContradiction (fun hn ↦ @TopologyByExample.ForbiddenTriples.T599 _ _ hn inferInstance inferInstance)
 -- locally-relatively-compact-implies-weakly-locally-compact: Locally relatively compact spaces are weakly locally compact
 example (X : Type u) [TopologicalSpace X] [TopologyByExample.LocallyRelativelyCompactSpace X] :
     WeaklyLocallyCompactSpace X :=
@@ -2025,10 +2661,26 @@ assert_standard_axioms Topology.IsLowerSet.lindelofSpace_iff
 -- mad-psi-pseudocompact: Maximal almost-disjoint family spaces are pseudocompact
 noncomputable example := @TopologyByExample.PsiSpace.pseudocompactSpace
 assert_standard_axioms TopologyByExample.PsiSpace.pseudocompactSpace
+-- markov-k-menger-moore-space-implies-strongly-collectionwise-normal: A space that is Markov k-Menger and a Moore space is strongly collectionwise normal
+example (X : Type u) [TopologicalSpace X] (h1 : TopologyByExample.CoverGames.Wins .compact .fin .current X) [TopologyByExample.Develop.Moore X] :
+    TopologyByExample.StronglyCollectionwiseNormalSpace X :=
+    Classical.byContradiction (fun hn ↦ @TopologyByExample.ForbiddenTriples.T730 _ _ h1 inferInstance hn)
+-- markov-k-menger-pseudometrizable-implies-hereditarily-separable: A space that is Markov k-Menger and pseudometrizable is hereditarily separable
+example (X : Type u) [TopologicalSpace X] (h1 : TopologyByExample.CoverGames.Wins .compact .fin .current X) [TopologicalSpace.PseudoMetrizableSpace X] :
+    TopologyByExample.HereditarilySeparableSpace X :=
+    Classical.byContradiction (fun hn ↦ @TopologyByExample.ForbiddenTriples.T618 _ _ hn h1 inferInstance)
+-- markov-k-rothberger-regular-implies-strongly-paracompact: A space that is Markov k-Rothberger and regular is strongly paracompact
+example (X : Type u) [TopologicalSpace X] (h1 : TopologyByExample.CoverGames.Wins .compact .one .current X) [RegularSpace X] :
+    TopologyByExample.StronglyParacompactSpace X :=
+    Classical.byContradiction (fun hn ↦ @TopologyByExample.ForbiddenTriples.T181 _ _ h1 inferInstance hn)
 -- markov-rothberger-implies-markov-menger: Markov Rothberger spaces are Markov Menger
 example (X : Type u) [TopologicalSpace X] (h1 : TopologyByExample.CoverGames.Wins .point .one .current X) :
     TopologyByExample.CoverGames.Wins .point .fin .current X :=
     TopologyByExample.CoverGames.Wins.finite h1
+-- markov-rothberger-pseudometrizable-implies-second-countable: A space that is Markov Rothberger and pseudometrizable is second countable
+example (X : Type u) [TopologicalSpace X] (h1 : TopologyByExample.CoverGames.Wins .point .one .current X) [TopologicalSpace.PseudoMetrizableSpace X] :
+    SecondCountableTopology X :=
+    Classical.byContradiction (fun hn ↦ @TopologyByExample.ForbiddenTriples.T741 _ _ h1 inferInstance hn)
 -- martins-axiom-sigma-centred-implies-p-eq-c: Martin’s axiom for $\sigma$-centred posets implies $\mathfrak{p} = \mathfrak{c}$
 noncomputable example := @TopologyByExample.SetTheory.pseudoIntersectionNumber_eq_continuum_of_maSigmaCentred
 assert_standard_axioms TopologyByExample.SetTheory.pseudoIntersectionNumber_eq_continuum_of_maSigmaCentred
@@ -2170,6 +2822,38 @@ example (X : Type u) [TopologicalSpace X] [NormalSpace X] [TopologyByExample.Pse
 example (X : Type u) [TopologicalSpace X] [NormalSpace X] [R0Space X] :
     CompletelyRegularSpace X :=
     inferInstance
+-- not-abelian-homeomorphism-group-countable-sets-closed-implies-not-euler-characteristic-zero: A space that does not have an abelian homeomorphism group and has all countable subsets closed does not have vanishing Euler characteristic
+example (X : Type u) [TopologicalSpace X] (h1 : ¬(TopologyByExample.AbelianHomeomorphismGroup X)) [TopologyByExample.CountableSetsClosed X] :
+    ¬(TopologyByExample.EulerCharacteristicZeroSpace X) :=
+    (fun hn ↦ @TopologyByExample.ForbiddenTriples.T802 _ _ h1 inferInstance hn)
+-- not-ch-cardinality-aleph-one-implies-cardinality-less-than-c: Under failure of CH, a space that has cardinality equal to $\aleph_1$ has cardinality less than $\mathfrak{c}$
+example (a1 : ¬(Cardinal.continuum.{0} = Cardinal.aleph 1)) (X : Type u) [TopologicalSpace X] (h1 : Cardinal.mk X = Cardinal.aleph 1) :
+    Cardinal.mk X < Cardinal.continuum :=
+    Classical.byContradiction (fun hn ↦ @TopologyByExample.ForbiddenTriples.m3_1 _ a1 h1 hn)
+-- not-ch-cardinality-aleph-one-t2-implies-abelian-fundamental-group: Under failure of CH, a space that has cardinality equal to $\aleph_1$ and is Hausdorff has an abelian fundamental group
+example (a1 : ¬(Cardinal.continuum.{0} = Cardinal.aleph 1)) (X : Type u) [TopologicalSpace X] (h1 : Cardinal.mk X = Cardinal.aleph 1) [T2Space X] :
+    TopologyByExample.AbelianFundamentalGroupSpace X :=
+    Classical.byContradiction (fun hn ↦ @TopologyByExample.ForbiddenTriples.T005 _ _ a1 hn h1 inferInstance)
+-- not-ch-cardinality-aleph-one-t2-implies-semilocally-simply-connected: Under failure of CH, a space that has cardinality equal to $\aleph_1$ and is Hausdorff is semilocally simply connected
+example (a1 : ¬(Cardinal.continuum.{0} = Cardinal.aleph 1)) (X : Type u) [TopologicalSpace X] (h1 : Cardinal.mk X = Cardinal.aleph 1) [T2Space X] :
+    TopologyByExample.LocalHomotopy.SemiSimple (X) :=
+    Classical.byContradiction (fun hn ↦ @TopologyByExample.ForbiddenTriples.T008 _ _ a1 h1 hn inferInstance)
+-- not-ch-topological-manifold-with-boundary-implies-not-cardinality-aleph-one: Under failure of CH, a space that is a topological manifold with boundary does not have cardinality equal to $\aleph_1$
+example (a1 : ¬(Cardinal.continuum.{0} = Cardinal.aleph 1)) (X : Type u) [TopologicalSpace X] (h1 : TopologyByExample.LocalModels.Manifold true X) :
+    ¬(Cardinal.mk X = Cardinal.aleph 1) :=
+    (fun hn ↦ @TopologyByExample.ForbiddenTriples.m2_1 _ _ a1 h1 hn)
+-- not-completely-regular-ultraparacompact-implies-not-strongly-2-homogeneous: A space that is not completely regular and is ultraparacompact is not strongly 2-homogeneous
+example (X : Type u) [TopologicalSpace X] (h1 : ¬(CompletelyRegularSpace X)) [TopologyByExample.UltraparacompactSpace X] :
+    ¬(TopologyByExample.StronglyTwoHomogeneousSpace X) :=
+    (fun hn ↦ @TopologyByExample.ForbiddenTriples.T483 _ _ h1 hn inferInstance)
+-- not-connected-uniquely-homogeneous-implies-omega-rothberger: A space that is not connected and is uniquely homogeneous is ω-Rothberger
+example (X : Type u) [TopologicalSpace X] (h1 : ¬(PreconnectedSpace X)) [TopologyByExample.UniquelyHomogeneousSpace X] :
+    TopologyByExample.CoverGames.Wins .omega .one .sequence X :=
+    Classical.byContradiction (fun hn ↦ @TopologyByExample.ForbiddenTriples.T390 _ _ h1 hn inferInstance)
+-- not-dispersion-free-weakly-contractible-implies-pseudocompact: A space that has a dispersion point and is weakly contractible is pseudocompact
+example (X : Type u) [TopologicalSpace X] (h1 : ¬(¬ TopologyByExample.HasDispersionPoint X)) (h2 : TopologyByExample.LocalHomotopy.WeakContractible (X)) :
+    TopologyByExample.PseudocompactSpace X :=
+    Classical.byContradiction (fun hn ↦ @TopologyByExample.ForbiddenTriples.T511 _ _ h1 hn h2)
 -- not-has-nontrivial-convergent-sequence-t1-implies-sequentially-discrete: T₁ spaces with no nontrivial convergent sequence are sequentially discrete
 example (X : Type u) [TopologicalSpace X] [T1Space X] (h2 : ¬(TopologyByExample.HasNontrivialConvergentSequence X)) :
     TopologyByExample.SequentiallyDiscreteSpace X :=
@@ -2191,6 +2875,14 @@ assert_standard_axioms TopologyByExample.CompactHausdorff.separable_scattered_co
 -- oca-compact-t2-separable-completely-normal-countably-tight: Under $\mathsf{OCA}$, separable completely normal compact Hausdorff spaces are countably tight
 noncomputable example := @TopologyByExample.CompactHausdorff.oca_compact_t2_separable_completelyNormal_countablyTight
 assert_standard_axioms TopologyByExample.CompactHausdorff.oca_compact_t2_separable_completelyNormal_countablyTight
+-- omega-lindelof-implies-lindelof: A space that is ω-Lindelöf is Lindelöf
+example (X : Type u) [TopologicalSpace X] (h1 : TopologyByExample.CoverGames.CountableSubcover .omega X) :
+    LindelofSpace X :=
+    Classical.byContradiction (fun hn ↦ @TopologyByExample.ForbiddenTriples.k2_2 _ _ h1 hn)
+-- omega-rothberger-rationally-acyclic-implies-strongly-connected: A space that is ω-Rothberger and rationally acyclic is strongly connected
+example (X : Type u) [TopologicalSpace X] (h1 : TopologyByExample.CoverGames.Wins .omega .one .sequence X) [TopologyByExample.RationallyAcyclicSpace X] :
+    TopologyByExample.StronglyConnectedSpace X :=
+    Classical.byContradiction (fun hn ↦ @TopologyByExample.ForbiddenTriples.T161 _ _ h1 inferInstance hn)
 -- omega-selection-finite-powers: Omega selection and Rothberger finite powers
 noncomputable example := @TopologyByExample.SelectionPrinciples.rothberger_finite_power_of_sOne_omega_omega
 assert_standard_axioms TopologyByExample.SelectionPrinciples.rothberger_finite_power_of_sOne_omega_omega
@@ -2285,6 +2977,14 @@ example (X : Type u) [TopologicalSpace X] :
 example (X : Type u) [TopologicalSpace X] :
     ((TopologyByExample.WeightAtMostContinuum (OnePoint X)) → (TopologyByExample.WeightAtMostContinuum X)) :=
     fun _ ↦ TopologyByExample.OnePointTransfers.weight_reflect
+-- open-components-stone-space-implies-toronto: A space that has open components and is a Stone space is Toronto
+example (X : Type u) [TopologicalSpace X] (h1 : TopologyByExample.LocalHomotopy.OpenComponents (X)) (h2 : CompactSpace X ∧ T2Space X ∧ TotallyDisconnectedSpace X) :
+    TopologyByExample.TorontoSpace X :=
+    Classical.byContradiction (fun hn ↦ @TopologyByExample.ForbiddenTriples.T082 _ _ h1 h2 hn)
+-- open-components-ultrametrizable-implies-locally-compact: A space that has open components and is ultrametrizable is locally compact
+example (X : Type u) [TopologicalSpace X] (h1 : TopologyByExample.LocalHomotopy.OpenComponents (X)) [TopologyByExample.UltrametrizableSpace X] :
+    LocallyCompactSpace X :=
+    Classical.byContradiction (fun hn ↦ @TopologyByExample.ForbiddenTriples.T607 _ _ hn h1 inferInstance)
 -- open-extension-alexandrov: An open extension is Alexandrov iff the space is
 example (X : Type u) [TopologicalSpace X] :
     (AlexandrovDiscrete (TopologyByExample.OpenExtension X)) ↔ (AlexandrovDiscrete X) :=
@@ -2414,6 +3114,30 @@ assert_standard_axioms TopologyByExample.HomeoGroups.localize_clopen
 example (X : Type u) [TopologicalSpace X] [TopologyByExample.OpenOrbitsSpace X] [TopologyByExample.TorsionHomeomorphismGroup X] :
     R0Space X :=
     TopologyByExample.r0Space_of_openOrbits_torsion
+-- open-path-components-sequentially-discrete-implies-collectionwise-hausdorff: A space that has open path components and is sequentially discrete is collectionwise Hausdorff
+example (X : Type u) [TopologicalSpace X] (h1 : TopologyByExample.LocalHomotopy.OpenPathComponents (X)) [TopologyByExample.SequentiallyDiscreteSpace X] :
+    TopologyByExample.CollectionwiseHausdorffSpace X :=
+    Classical.byContradiction (fun hn ↦ @TopologyByExample.ForbiddenTriples.T359 _ _ hn h1 inferInstance)
+-- open-path-components-sequentially-discrete-implies-cozero-complemented: A space that has open path components and is sequentially discrete is cozero complemented
+example (X : Type u) [TopologicalSpace X] (h1 : TopologyByExample.LocalHomotopy.OpenPathComponents (X)) [TopologyByExample.SequentiallyDiscreteSpace X] :
+    TopologyByExample.CozeroComplementedSpace X :=
+    Classical.byContradiction (fun hn ↦ @TopologyByExample.ForbiddenTriples.T351 _ _ hn h1 inferInstance)
+-- open-path-components-sequentially-discrete-implies-submetacompact: A space that has open path components and is sequentially discrete is submetacompact
+example (X : Type u) [TopologicalSpace X] (h1 : TopologyByExample.LocalHomotopy.OpenPathComponents (X)) [TopologyByExample.SequentiallyDiscreteSpace X] :
+    TopologyByExample.SubmetacompactSpace X :=
+    Classical.byContradiction (fun hn ↦ @TopologyByExample.ForbiddenTriples.T373 _ _ h1 inferInstance hn)
+-- open-path-components-totally-separated-implies-open-orbits: A space that has open path components and is totally separated has open homeomorphism orbits
+example (X : Type u) [TopologicalSpace X] (h1 : TopologyByExample.LocalHomotopy.OpenPathComponents (X)) [TotallySeparatedSpace X] :
+    TopologyByExample.OpenOrbitsSpace X :=
+    Classical.byContradiction (fun hn ↦ @TopologyByExample.ForbiddenTriples.T265 _ _ hn h1 inferInstance)
+-- open-path-components-totally-separated-implies-pseudoradial: A space that has open path components and is totally separated is pseudoradial
+example (X : Type u) [TopologicalSpace X] (h1 : TopologyByExample.LocalHomotopy.OpenPathComponents (X)) [TotallySeparatedSpace X] :
+    TopologyByExample.RadialMore.Pseudo X :=
+    Classical.byContradiction (fun hn ↦ @TopologyByExample.ForbiddenTriples.T541 _ _ h1 hn inferInstance)
+-- open-path-components-ultrametrizable-implies-scott: A space that has open path components and is ultrametrizable has the Scott topology
+example (X : Type u) [TopologicalSpace X] (h1 : TopologyByExample.LocalHomotopy.OpenPathComponents (X)) [TopologyByExample.UltrametrizableSpace X] :
+    TopologyByExample.ScottTopologySpace X :=
+    Classical.byContradiction (fun hn ↦ @TopologyByExample.ForbiddenTriples.T141 _ _ h1 hn inferInstance)
 -- orbit-obstruction-compact-open-homeo-group: An orbit escaping compact sets obstructs continuity of composition
 noncomputable example := @TopologyByExample.HomeoGroups.not_compactOpenHomeoGroup_of_escaping_orbit
 assert_standard_axioms TopologyByExample.HomeoGroups.not_compactOpenHomeoGroup_of_escaping_orbit
@@ -2455,6 +3179,10 @@ assert_standard_axioms TopologyByExample.PSpace.of_isQuotientMap
 example (X : Type u) [TopologicalSpace X] [TopologyByExample.PSpace X] [RegularSpace X] :
     ZeroDimensionalSpace X :=
     TopologyByExample.PSpace.zeroDimensionalSpace
+-- p-space-totally-path-disconnected-implies-k2-hausdorff: A space that is a P-space and totally path disconnected is $k_2$-Hausdorff
+example (X : Type u) [TopologicalSpace X] [TopologyByExample.PSpace X] [TopologyByExample.TotallyPathDisconnectedSpace X] :
+    TopologyByExample.CompactTests.KTwoHausdorff X :=
+    Classical.byContradiction (fun hn ↦ @TopologyByExample.ForbiddenTriples.T133 _ _ hn inferInstance inferInstance)
 -- paracompact-dense-compact-subset: Paracompact spaces with dense compact subsets are compact
 noncomputable example := @TopologyByExample.compactSpace_of_dense_compact
 assert_standard_axioms TopologyByExample.compactSpace_of_dense_compact
@@ -2462,6 +3190,18 @@ assert_standard_axioms TopologyByExample.compactSpace_of_dense_compact
 example (X : Type u) [TopologicalSpace X] [ParacompactSpace X] [T2Space X] :
     TopologyByExample.DieudonneCompleteSpace X :=
     TopologyByExample.SatC.dieudonneComplete_of_paracompact_t2
+-- partition-topology-rigid-implies-k-menger: A space that is a partition space and rigid is k-Menger
+example (X : Type u) [TopologicalSpace X] [TopologyByExample.PartitionTopologySpace X] [TopologyByExample.RigidSpace X] :
+    TopologyByExample.CoverGames.Wins .compact .fin .sequence X :=
+    Classical.byContradiction (fun hn ↦ @TopologyByExample.ForbiddenTriples.T835 _ _ hn inferInstance inferInstance)
+-- partition-topology-weakly-contractible-implies-bihomogeneous: A space that is a partition space and weakly contractible is bihomogeneous
+example (X : Type u) [TopologicalSpace X] [TopologyByExample.PartitionTopologySpace X] (h2 : TopologyByExample.LocalHomotopy.WeakContractible (X)) :
+    TopologyByExample.BihomogeneousSpace X :=
+    Classical.byContradiction (fun hn ↦ @TopologyByExample.ForbiddenTriples.T506 _ _ hn inferInstance h2)
+-- partition-topology-weakly-contractible-implies-finitely-many-open-sets: A space that is a partition space and weakly contractible has finitely many open sets
+example (X : Type u) [TopologicalSpace X] [TopologyByExample.PartitionTopologySpace X] (h2 : TopologyByExample.LocalHomotopy.WeakContractible (X)) :
+    Finite (TopologicalSpace.Opens X) :=
+    Classical.byContradiction (fun hn ↦ @TopologyByExample.ForbiddenTriples.T230 _ _ hn inferInstance h2)
 -- patch-topology-stably-compact: Patch topology of a stably compact space is compact Hausdorff
 noncomputable example := @TopologyByExample.patchTopology_compact_t2
 assert_standard_axioms TopologyByExample.patchTopology_compact_t2
@@ -2934,10 +3674,42 @@ assert_standard_axioms TopologyByExample.finite_nonempty_locallyFinite_open
 example (X : Type u) [TopologicalSpace X] [TopologicalSpace.PseudoMetrizableSpace X] :
     TopologyByExample.EmbedsInWGroup X :=
     TopologyByExample.PointGames.pseudometrizable_group
+-- pseudometrizable-implies-hereditarily-paracompact: A space that is pseudometrizable is hereditarily paracompact
+example (X : Type u) [TopologicalSpace X] [TopologicalSpace.PseudoMetrizableSpace X] :
+    TopologyByExample.HereditarilyParacompactSpace X :=
+    Classical.byContradiction (fun hn ↦ @TopologyByExample.ForbiddenTriples.f11_3 _ _ inferInstance hn)
 -- pseudometrizable-implies-paracompact: Pseudometrizable spaces are paracompact
 example (X : Type u) [TopologicalSpace X] [TopologicalSpace.PseudoMetrizableSpace X] :
     ParacompactSpace X :=
     TopologyByExample.paracompactSpace_of_pseudoMetrizableSpace
+-- pseudometrizable-implies-perfectly-normal: A space that is pseudometrizable is perfectly normal
+example (X : Type u) [TopologicalSpace X] [TopologicalSpace.PseudoMetrizableSpace X] :
+    PerfectlyNormalSpace X :=
+    Classical.byContradiction (fun hn ↦ @TopologyByExample.ForbiddenTriples.f11_1 _ _ inferInstance hn)
+-- punctiform-semilocally-contractible-implies-locally-hausdorff: A space that is punctiform and semilocally contractible is locally Hausdorff
+example (X : Type u) [TopologicalSpace X] [TopologyByExample.PunctiformSpace X] (h2 : TopologyByExample.LocalHomotopy.SemiContractible (X)) :
+    TopologyByExample.LocallyHausdorffSpace X :=
+    Classical.byContradiction (fun hn ↦ @TopologyByExample.ForbiddenTriples.T584 _ _ hn inferInstance h2)
+-- punctiform-weakly-contractible-implies-alpha-3: A space that is punctiform and weakly contractible is $\alpha_{3}$
+example (X : Type u) [TopologicalSpace X] [TopologyByExample.PunctiformSpace X] (h2 : TopologyByExample.LocalHomotopy.WeakContractible (X)) :
+    TopologyByExample.Alpha.Space .three X :=
+    Classical.byContradiction (fun hn ↦ @TopologyByExample.ForbiddenTriples.T356 _ _ hn inferInstance h2)
+-- punctiform-weakly-contractible-implies-coherent: A space that is punctiform and weakly contractible is coherent
+example (X : Type u) [TopologicalSpace X] [TopologyByExample.PunctiformSpace X] (h2 : TopologyByExample.LocalHomotopy.WeakContractible (X)) :
+    TopologyByExample.CoherentSpace X :=
+    Classical.byContradiction (fun hn ↦ @TopologyByExample.ForbiddenTriples.T379 _ _ hn inferInstance h2)
+-- punctiform-weakly-contractible-implies-not-contains-beta-nat: A space that is punctiform and weakly contractible does not contain a copy of $\beta\mathbb{N}$
+example (X : Type u) [TopologicalSpace X] [TopologyByExample.PunctiformSpace X] (h2 : TopologyByExample.LocalHomotopy.WeakContractible (X)) :
+    ¬(TopologyByExample.ContainsBetaNat X) :=
+    (fun hn ↦ @TopologyByExample.ForbiddenTriples.T360 _ _ hn inferInstance h2)
+-- punctiform-weakly-locally-simply-connected-implies-coherent: A space that is punctiform and weakly locally simply connected is coherent
+example (X : Type u) [TopologicalSpace X] [TopologyByExample.PunctiformSpace X] (h2 : TopologyByExample.LocalHomotopy.WeakLocalSimple (X)) :
+    TopologyByExample.CoherentSpace X :=
+    Classical.byContradiction (fun hn ↦ @TopologyByExample.ForbiddenTriples.T213 _ _ hn inferInstance h2)
+-- punctiform-weakly-locally-simply-connected-implies-collectionwise-hausdorff: A space that is punctiform and weakly locally simply connected is collectionwise Hausdorff
+example (X : Type u) [TopologicalSpace X] [TopologyByExample.PunctiformSpace X] (h2 : TopologyByExample.LocalHomotopy.WeakLocalSimple (X)) :
+    TopologyByExample.CollectionwiseHausdorffSpace X :=
+    Classical.byContradiction (fun hn ↦ @TopologyByExample.ForbiddenTriples.T525 _ _ hn inferInstance h2)
 -- quasi-sober-t0-implies-sober: Quasi-sober T₀ spaces are sober
 example (X : Type u) [TopologicalSpace X] [QuasiSober X] [T0Space X] :
     TopologyByExample.SoberSpace X :=
@@ -3023,6 +3795,10 @@ example (X : Type u) [TopologicalSpace X] [RegularSpace X] [TopologyByExample.Si
 example (X : Type u) [TopologicalSpace X] [RegularSpace X] [TopologyByExample.SigmaLocallyFiniteNetwork X] :
     TopologyByExample.GDeltaSpace X :=
     TopologyByExample.GDeltaSpace.of_network
+-- regular-strategically-k-rothberger-implies-collectionwise-normal: A space that is regular and strategically k-Rothberger is collectionwise normal
+example (X : Type u) [TopologicalSpace X] [RegularSpace X] (h2 : TopologyByExample.CoverGames.Wins .compact .one .history X) :
+    TopologyByExample.CollectionwiseNormalSpace X :=
+    Classical.byContradiction (fun hn ↦ @TopologyByExample.ForbiddenTriples.T597 _ _ hn inferInstance h2)
 -- regular-t2-second-countable-implies-metrizable: Regular Hausdorff second countable spaces are metrizable
 example (X : Type u) [TopologicalSpace X] [RegularSpace X] [T2Space X] [SecondCountableTopology X] :
     TopologicalSpace.MetrizableSpace X :=
@@ -3060,6 +3836,10 @@ example (X : Type u) [TopologicalSpace X] [TopologyByExample.RigidSpace X] (h2 :
 example (X : Type u) [TopologicalSpace X] (h1 : TopologyByExample.CoverGames.Wins .point .one .sequence X) :
     TopologyByExample.CoverGames.Wins .point .fin .sequence X :=
     TopologyByExample.CoverGames.Wins.finite h1
+-- rothberger-topological-manifold-implies-embeddable-in-real-line: A space that is Rothberger and a topological manifold is embeddable in the real line
+example (X : Type u) [TopologicalSpace X] (h1 : TopologyByExample.CoverGames.Wins .point .one .sequence X) (h2 : TopologyByExample.LocalModels.Manifold false X) :
+    TopologyByExample.EmbeddableInRealLine X :=
+    Classical.byContradiction (fun hn ↦ @TopologyByExample.ForbiddenTriples.T347 _ _ hn h1 h2)
 -- scattered-implies-t-d: Scattered spaces are $T_D$
 example (X : Type u) [TopologicalSpace X] [TopologyByExample.ScatteredSpace X] :
     TopologyByExample.TDSpace X :=
@@ -3087,6 +3867,10 @@ example (X : Type u) [TopologicalSpace X] [TopologyByExample.ScatteredSpace X] (
 example (X : Type u) [TopologicalSpace X] [TopologyByExample.ScatteredSpace X] [TopologicalSpace.SeparableSpace X] :
     TopologyByExample.CountablePiWeight X :=
     TopologyByExample.CountablePiWeight.of_scattered
+-- scattered-simply-connected-implies-strongly-zero-dimensional: A space that is scattered and simply connected is strongly zero-dimensional
+example (X : Type u) [TopologicalSpace X] [TopologyByExample.ScatteredSpace X] [SimplyConnectedSpace X] :
+    TopologyByExample.StronglyZeroDimensionalSpace X :=
+    Classical.byContradiction (fun hn ↦ @TopologyByExample.ForbiddenTriples.T168 _ _ inferInstance inferInstance hn)
 -- scattered-t1-finite-homeo-implies-finite: Scattered T₁ spaces with a finite homeomorphism group are finite
 example (X : Type u) [TopologicalSpace X] [TopologyByExample.ScatteredSpace X] [T1Space X] [TopologyByExample.FiniteHomeomorphismGroup X] :
     Finite X :=
@@ -3125,6 +3909,38 @@ assert_standard_axioms TopologyByExample.UltrafilterProperties.isSelective_iff_f
 -- selective-ultrafilter-p-point: Selective ultrafilters are P-points of the remainder
 noncomputable example := @TopologyByExample.UltrafilterProperties.IsSelective.isPPoint
 assert_standard_axioms TopologyByExample.UltrafilterProperties.IsSelective.isPPoint
+-- semi-hausdorff-ultraparacompact-implies-urysohn: A space that is semi-Hausdorff and ultraparacompact is Urysohn
+example (X : Type u) [TopologicalSpace X] [TopologyByExample.SemiHausdorffSpace X] [TopologyByExample.UltraparacompactSpace X] :
+    T25Space X :=
+    Classical.byContradiction (fun hn ↦ @TopologyByExample.ForbiddenTriples.T138 _ _ inferInstance inferInstance hn)
+-- semilocally-contractible-sequentially-discrete-implies-fully-t4: A space that is semilocally contractible and sequentially discrete is fully T₄
+example (X : Type u) [TopologicalSpace X] (h1 : TopologyByExample.LocalHomotopy.SemiContractible (X)) [TopologyByExample.SequentiallyDiscreteSpace X] :
+    TopologyByExample.FullyT4Space X :=
+    Classical.byContradiction (fun hn ↦ @TopologyByExample.ForbiddenTriples.T304 _ _ hn h1 inferInstance)
+-- semilocally-contractible-stone-space-implies-cardinality-at-most-2-to-c: A space that is semilocally contractible and a Stone space has cardinality at most $2^{\mathfrak{c}}$
+example (X : Type u) [TopologicalSpace X] (h1 : TopologyByExample.LocalHomotopy.SemiContractible (X)) (h2 : CompactSpace X ∧ T2Space X ∧ TotallyDisconnectedSpace X) :
+    Cardinal.mk X ≤ 2 ^ Cardinal.continuum :=
+    Classical.byContradiction (fun hn ↦ @TopologyByExample.ForbiddenTriples.T561 _ _ hn h1 h2)
+-- semilocally-contractible-totally-disconnected-implies-alpha-2: A space that is semilocally contractible and totally disconnected is $\alpha_{2}$
+example (X : Type u) [TopologicalSpace X] (h1 : TopologyByExample.LocalHomotopy.SemiContractible (X)) [TotallyDisconnectedSpace X] :
+    TopologyByExample.Alpha.Space .two X :=
+    Classical.byContradiction (fun hn ↦ @TopologyByExample.ForbiddenTriples.T523 _ _ hn h1 inferInstance)
+-- semilocally-contractible-totally-path-disconnected-implies-alpha-4: A space that is semilocally contractible and totally path disconnected is $\alpha_{4}$
+example (X : Type u) [TopologicalSpace X] (h1 : TopologyByExample.LocalHomotopy.SemiContractible (X)) [TopologyByExample.TotallyPathDisconnectedSpace X] :
+    TopologyByExample.Alpha.Space .four X :=
+    Classical.byContradiction (fun hn ↦ @TopologyByExample.ForbiddenTriples.T521 _ _ hn h1 inferInstance)
+-- semilocally-contractible-totally-path-disconnected-implies-well-filtered: A space that is semilocally contractible and totally path disconnected is well-filtered
+example (X : Type u) [TopologicalSpace X] (h1 : TopologyByExample.LocalHomotopy.SemiContractible (X)) [TopologyByExample.TotallyPathDisconnectedSpace X] :
+    TopologyByExample.WellFilteredSpace X :=
+    Classical.byContradiction (fun hn ↦ @TopologyByExample.ForbiddenTriples.T361 _ _ h1 inferInstance hn)
+-- semilocally-contractible-totally-separated-implies-compact-open-homeo-group: A space that is semilocally contractible and totally separated has a compact-open topological homeomorphism group
+example (X : Type u) [TopologicalSpace X] (h1 : TopologyByExample.LocalHomotopy.SemiContractible (X)) [TotallySeparatedSpace X] :
+    TopologyByExample.CompactOpenHomeoGroup X :=
+    Classical.byContradiction (fun hn ↦ @TopologyByExample.ForbiddenTriples.T381 _ _ hn h1 inferInstance)
+-- semilocally-contractible-ultrametrizable-implies-scott: A space that is semilocally contractible and ultrametrizable has the Scott topology
+example (X : Type u) [TopologicalSpace X] (h1 : TopologyByExample.LocalHomotopy.SemiContractible (X)) [TopologyByExample.UltrametrizableSpace X] :
+    TopologyByExample.ScottTopologySpace X :=
+    Classical.byContradiction (fun hn ↦ @TopologyByExample.ForbiddenTriples.T288 _ _ hn h1 inferInstance)
 -- semimetrizable-collectionwise-normal-implies-paracompact: Collectionwise normal semimetrizable spaces are paracompact
 example (X : Type u) [TopologicalSpace X] [TopologyByExample.CollectionwiseNormalSpace X] [TopologyByExample.Develop.Semi X] :
     ParacompactSpace X :=
@@ -3137,6 +3953,10 @@ example (X : Type u) [TopologicalSpace X] [TopologyByExample.Develop.Semi X] :
 example (X : Type u) [TopologicalSpace X] [NormalSpace X] [TopologyByExample.Develop.Semi X] :
     PerfectlyNormalSpace X :=
     TopologyByExample.SatD.semi_normal_perfectlyNormal
+-- semimetrizable-ultraparacompact-implies-has-countable-dispersion-set: A space that is semimetrizable and ultraparacompact has a countable dispersion set
+example (X : Type u) [TopologicalSpace X] [TopologyByExample.Develop.Semi X] [TopologyByExample.UltraparacompactSpace X] :
+    TopologyByExample.HasCountableDispersionSet X :=
+    Classical.byContradiction (fun hn ↦ @TopologyByExample.ForbiddenTriples.T588 _ _ hn inferInstance inferInstance)
 -- separable-cdh-abelian-implies-countable: Separable countable dense homogeneous spaces with abelian homeomorphism group are countable
 example (X : Type u) [TopologicalSpace X] [TopologicalSpace.SeparableSpace X] [TopologyByExample.CountableDenseHomogeneousSpace X] [TopologyByExample.AbelianHomeomorphismGroup X] :
     Countable X :=
@@ -3184,6 +4004,38 @@ example (X : Type u) [TopologicalSpace X] [SequentialSpace X] (h2 : ¬(TopologyB
 example (X : Type u) [TopologicalSpace X] [TopologyByExample.SequentiallyDiscreteSpace X] [SeqCompactSpace X] :
     Finite X :=
     TopologyByExample.SequentiallyDiscreteSpace.finite
+-- sequentially-discrete-weakly-contractible-implies-core-compact: A space that is sequentially discrete and weakly contractible is core-compact
+example (X : Type u) [TopologicalSpace X] [TopologyByExample.SequentiallyDiscreteSpace X] (h2 : TopologyByExample.LocalHomotopy.WeakContractible (X)) :
+    TopologyByExample.CoreCompactSpace X :=
+    Classical.byContradiction (fun hn ↦ @TopologyByExample.ForbiddenTriples.T401 _ _ hn inferInstance h2)
+-- sequentially-discrete-weakly-contractible-implies-countable-extent: A space that is sequentially discrete and weakly contractible has countable extent
+example (X : Type u) [TopologicalSpace X] [TopologyByExample.SequentiallyDiscreteSpace X] (h2 : TopologyByExample.LocalHomotopy.WeakContractible (X)) :
+    ∀ s : Set X, ¬ s.Countable → ∃ x, AccPt x (𝓟 s) :=
+    Classical.byContradiction (fun hn ↦ @TopologyByExample.ForbiddenTriples.T187 _ _ hn inferInstance h2)
+-- sequentially-discrete-weakly-contractible-implies-door: A space that is sequentially discrete and weakly contractible is a door space
+example (X : Type u) [TopologicalSpace X] [TopologyByExample.SequentiallyDiscreteSpace X] (h2 : TopologyByExample.LocalHomotopy.WeakContractible (X)) :
+    TopologyByExample.DoorSpace X :=
+    Classical.byContradiction (fun hn ↦ @TopologyByExample.ForbiddenTriples.T453 _ _ hn inferInstance h2)
+-- sequentially-discrete-weakly-contractible-implies-not-contains-beta-nat: A space that is sequentially discrete and weakly contractible does not contain a copy of $\beta\mathbb{N}$
+example (X : Type u) [TopologicalSpace X] [TopologyByExample.SequentiallyDiscreteSpace X] (h2 : TopologyByExample.LocalHomotopy.WeakContractible (X)) :
+    ¬(TopologyByExample.ContainsBetaNat X) :=
+    (fun hn ↦ @TopologyByExample.ForbiddenTriples.T194 _ _ hn inferInstance h2)
+-- sequentially-discrete-weakly-contractible-implies-para-lindelof: A space that is sequentially discrete and weakly contractible is para-Lindelöf
+example (X : Type u) [TopologicalSpace X] [TopologyByExample.SequentiallyDiscreteSpace X] (h2 : TopologyByExample.LocalHomotopy.WeakContractible (X)) :
+    TopologyByExample.ParaLindelofSpace X :=
+    Classical.byContradiction (fun hn ↦ @TopologyByExample.ForbiddenTriples.T374 _ _ hn inferInstance h2)
+-- sequentially-discrete-weakly-contractible-implies-sigma-locally-finite-k-network: A space that is sequentially discrete and weakly contractible has a σ-locally finite $k$-network
+example (X : Type u) [TopologicalSpace X] [TopologyByExample.SequentiallyDiscreteSpace X] (h2 : TopologyByExample.LocalHomotopy.WeakContractible (X)) :
+    TopologyByExample.SigmaLocallyFiniteKNetwork X :=
+    Classical.byContradiction (fun hn ↦ @TopologyByExample.ForbiddenTriples.T614 _ _ inferInstance hn h2)
+-- sequentially-discrete-weakly-contractible-implies-well-filtered: A space that is sequentially discrete and weakly contractible is well-filtered
+example (X : Type u) [TopologicalSpace X] [TopologyByExample.SequentiallyDiscreteSpace X] (h2 : TopologyByExample.LocalHomotopy.WeakContractible (X)) :
+    TopologyByExample.WellFilteredSpace X :=
+    Classical.byContradiction (fun hn ↦ @TopologyByExample.ForbiddenTriples.T071 _ _ inferInstance h2 hn)
+-- sequentially-discrete-weakly-locally-simply-connected-implies-locally-relatively-compact: A space that is sequentially discrete and weakly locally simply connected is locally relatively compact
+example (X : Type u) [TopologicalSpace X] [TopologyByExample.SequentiallyDiscreteSpace X] (h2 : TopologyByExample.LocalHomotopy.WeakLocalSimple (X)) :
+    TopologyByExample.LocallyRelativelyCompactSpace X :=
+    Classical.byContradiction (fun hn ↦ @TopologyByExample.ForbiddenTriples.T493 _ _ hn inferInstance h2)
 -- sigma-compact-baire-punctiform-countable-homeo-implies-finite: Second-countable Hausdorff σ-compact punctiform Baire spaces with a countable homeomorphism group are finite
 example (X : Type u) [TopologicalSpace X] [TopologyByExample.PunctiformSpace X] [T2Space X] [SecondCountableTopology X] [BaireSpace X] [SigmaCompactSpace X] [TopologyByExample.CountableHomeomorphismGroup X] :
     Finite X :=
@@ -3215,6 +4067,10 @@ example (X : Type u) [TopologicalSpace X] [TopologyByExample.SigmaLocallyFiniteB
 example (X : Type u) [TopologicalSpace X] [TopologyByExample.SigmaLocallyFiniteKNetwork X] [LindelofSpace X] :
     TopologyByExample.CountableKNetwork X :=
     TopologyByExample.SigmaLocallyFiniteKNetwork.countable_of_lindelof
+-- simply-connected-aspherical-implies-weakly-contractible: Simply connected aspherical spaces are weakly contractible
+example (X : Type u) [TopologicalSpace X] [SimplyConnectedSpace X] [TopologyByExample.AsphericalSpace X] :
+    TopologyByExample.LocalHomotopy.WeakContractible (X) :=
+    TopologyByExample.ForbiddenTriples.weakContractible_of_simplyConnected_aspherical
 -- simply-connected-implies-finite-fundamental-group: Simply connected spaces have finite fundamental group
 example (X : Type u) [TopologicalSpace X] [SimplyConnectedSpace X] :
     TopologyByExample.FiniteFundamentalGroupSpace X :=
@@ -3293,6 +4149,18 @@ assert_standard_axioms TopologyByExample.TodorcevicStrongS.exists_strong_refinem
 example (X : Type u) [TopologicalSpace X] [TopologyByExample.StronglyTwoHomogeneousSpace X] (h2 : ¬(TopologyByExample.PathPreconnectedSpace X)) :
     TopologyByExample.TotallyPathDisconnectedSpace X :=
     TopologyByExample.HomeoGroups.stronglyTwoHomogeneous_not_pathPreconnected_totallyPathDisconnected h2
+-- strongly-2-homogeneous-not-t-d-implies-markov-k-menger: A space that is strongly 2-homogeneous and not $T_D$ is Markov k-Menger
+example (X : Type u) [TopologicalSpace X] [TopologyByExample.StronglyTwoHomogeneousSpace X] (h2 : ¬(TopologyByExample.TDSpace X)) :
+    TopologyByExample.CoverGames.Wins .compact .fin .current X :=
+    Classical.byContradiction (fun hn ↦ @TopologyByExample.ForbiddenTriples.T218 _ _ hn inferInstance h2)
+-- strongly-2-homogeneous-not-t1-implies-not-has-closed-point: A space that is strongly 2-homogeneous and not T₁ has no closed point
+example (X : Type u) [TopologicalSpace X] [TopologyByExample.StronglyTwoHomogeneousSpace X] (h2 : ¬(T1Space X)) :
+    ¬(TopologyByExample.HasClosedPoint X) :=
+    (fun hn ↦ @TopologyByExample.ForbiddenTriples.T719 _ _ hn inferInstance h2)
+-- strongly-2-homogeneous-not-t1-implies-semiregular: A space that is strongly 2-homogeneous and not T₁ is semiregular
+example (X : Type u) [TopologicalSpace X] [TopologyByExample.StronglyTwoHomogeneousSpace X] (h2 : ¬(T1Space X)) :
+    TopologyByExample.SemiregularSpace X :=
+    Classical.byContradiction (fun hn ↦ @TopologyByExample.ForbiddenTriples.T690 _ _ hn inferInstance h2)
 -- strongly-connected-completely-regular-implies-indiscrete: Strongly connected completely regular spaces are indiscrete
 example (X : Type u) [TopologicalSpace X] [TopologyByExample.StronglyConnectedSpace X] [CompletelyRegularSpace X] :
     IndiscreteTopology X :=
@@ -3573,6 +4441,10 @@ example (X : Type u) [TopologicalSpace X] [T1Space X] :
 example (X : Type u) [TopologicalSpace X] [T1Space X] (h2 : ∀ s : Set X, s.Infinite → ∃ x, AccPt x (𝓟 s)) :
     CountablyCompactSpace X :=
     TopologyByExample.countablyCompactSpace_of_limitPointCompact h2
+-- t1-menger-implies-van-douwen-d-space: A space that is T₁ and Menger is a D-space in the sense of van Douwen
+example (X : Type u) [TopologicalSpace X] [T1Space X] (h2 : TopologyByExample.CoverGames.Wins .point .fin .sequence X) :
+    TopologyByExample.VanDouwenDSpace (X) :=
+    Classical.byContradiction (fun hn ↦ @TopologyByExample.ForbiddenTriples.k6_1 _ _ inferInstance h2 hn)
 -- t1-p-space-implies-countable-dense-homogeneous: T₁ P-spaces are countable dense homogeneous
 example (X : Type u) [TopologicalSpace X] [T1Space X] [TopologyByExample.PSpace X] :
     TopologyByExample.CountableDenseHomogeneousSpace X :=
@@ -3625,6 +4497,30 @@ example (X : Type u) [TopologicalSpace X] [TotallyDisconnectedSpace X] [Topology
 example (X : Type u) [TopologicalSpace X] [TotallyDisconnectedSpace X] :
     TopologyByExample.TotallyPathDisconnectedSpace X :=
     inferInstance
+-- totally-disconnected-weakly-contractible-implies-k2-space: A space that is totally disconnected and weakly contractible is compactly generated
+example (X : Type u) [TopologicalSpace X] [TotallyDisconnectedSpace X] (h2 : TopologyByExample.LocalHomotopy.WeakContractible (X)) :
+    CompactlyGeneratedSpace X :=
+    Classical.byContradiction (fun hn ↦ @TopologyByExample.ForbiddenTriples.T366 _ _ hn inferInstance h2)
+-- totally-disconnected-weakly-contractible-implies-meta-lindelof: A space that is totally disconnected and weakly contractible is meta-Lindelöf
+example (X : Type u) [TopologicalSpace X] [TotallyDisconnectedSpace X] (h2 : TopologyByExample.LocalHomotopy.WeakContractible (X)) :
+    TopologyByExample.MetaLindelofSpace X :=
+    Classical.byContradiction (fun hn ↦ @TopologyByExample.ForbiddenTriples.T209 _ _ hn inferInstance h2)
+-- totally-disconnected-weakly-contractible-implies-rigid: A space that is totally disconnected and weakly contractible is rigid
+example (X : Type u) [TopologicalSpace X] [TotallyDisconnectedSpace X] (h2 : TopologyByExample.LocalHomotopy.WeakContractible (X)) :
+    TopologyByExample.RigidSpace X :=
+    Classical.byContradiction (fun hn ↦ @TopologyByExample.ForbiddenTriples.T245 _ _ hn inferInstance h2)
+-- totally-disconnected-weakly-contractible-implies-strategically-k-menger: A space that is totally disconnected and weakly contractible is strategically k-Menger
+example (X : Type u) [TopologicalSpace X] [TotallyDisconnectedSpace X] (h2 : TopologyByExample.LocalHomotopy.WeakContractible (X)) :
+    TopologyByExample.CoverGames.Wins .compact .fin .history X :=
+    Classical.byContradiction (fun hn ↦ @TopologyByExample.ForbiddenTriples.T859 _ _ hn inferInstance h2)
+-- totally-disconnected-weakly-contractible-implies-submetacompact: A space that is totally disconnected and weakly contractible is submetacompact
+example (X : Type u) [TopologicalSpace X] [TotallyDisconnectedSpace X] (h2 : TopologyByExample.LocalHomotopy.WeakContractible (X)) :
+    TopologyByExample.SubmetacompactSpace X :=
+    Classical.byContradiction (fun hn ↦ @TopologyByExample.ForbiddenTriples.T207 _ _ hn inferInstance h2)
+-- totally-disconnected-weakly-locally-contractible-implies-radial: A space that is totally disconnected and weakly locally contractible is radial
+example (X : Type u) [TopologicalSpace X] [TotallyDisconnectedSpace X] (h2 : TopologyByExample.LocalHomotopy.WeakLocalContractible (X)) :
+    TopologyByExample.RadialSpace X :=
+    Classical.byContradiction (fun hn ↦ @TopologyByExample.ForbiddenTriples.T217 _ _ hn inferInstance h2)
 -- totally-path-disconnected-implies-aspherical: Totally path disconnected spaces are aspherical
 example (X : Type u) [TopologicalSpace X] [TopologyByExample.TotallyPathDisconnectedSpace X] :
     TopologyByExample.AsphericalSpace X :=
@@ -3637,10 +4533,22 @@ example (X : Type u) [TopologicalSpace X] [TopologyByExample.TotallyPathDisconne
 example (X : Type u) [TopologicalSpace X] [TopologyByExample.TotallyPathDisconnectedSpace X] [TopologyByExample.PathPreconnectedSpace X] :
     Subsingleton X :=
     TopologyByExample.TotallyPathDisconnectedSpace.subsingleton
+-- totally-path-disconnected-weakly-contractible-implies-not-has-cut-point: A space that is totally path disconnected and weakly contractible has no cut point
+example (X : Type u) [TopologicalSpace X] [TopologyByExample.TotallyPathDisconnectedSpace X] (h2 : TopologyByExample.LocalHomotopy.WeakContractible (X)) :
+    ¬(TopologyByExample.HasCutPoint X) :=
+    (fun hn ↦ @TopologyByExample.ForbiddenTriples.T546 _ _ hn inferInstance h2)
 -- totally-separated-implies-urysohn: Totally separated spaces are Urysohn
 example (X : Type u) [TopologicalSpace X] [TotallySeparatedSpace X] :
     T25Space X :=
     inferInstance
+-- totally-separated-weakly-contractible-implies-finite-dimensional: A space that is totally separated and weakly contractible is finite-dimensional
+example (X : Type u) [TopologicalSpace X] [TotallySeparatedSpace X] (h2 : TopologyByExample.LocalHomotopy.WeakContractible (X)) :
+    TopologyByExample.FiniteDimensionalSpace X :=
+    Classical.byContradiction (fun hn ↦ @TopologyByExample.ForbiddenTriples.T799 _ _ hn inferInstance h2)
+-- totally-separated-weakly-contractible-implies-not-nondegenerate: A space that is totally separated and weakly contractible is degenerate
+example (X : Type u) [TopologicalSpace X] [TotallySeparatedSpace X] (h2 : TopologyByExample.LocalHomotopy.WeakContractible (X)) :
+    ¬(Nontrivial X) :=
+    (fun hn ↦ @TopologyByExample.ForbiddenTriples.T197 _ _ hn inferInstance h2)
 -- tower-number-regular: The tower number is a regular cardinal
 noncomputable example := @TopologyByExample.isRegular_towerNumber
 assert_standard_axioms TopologyByExample.isRegular_towerNumber
@@ -3686,6 +4594,10 @@ example (X : Type u) [TopologicalSpace X] [TopologyByExample.UltrametrizableSpac
 example (X : Type u) [TopologicalSpace X] [TopologyByExample.UltranormalSpace X] :
     TopologyByExample.StronglyZeroDimensionalSpace X :=
     TopologyByExample.strong_of_ultranormal
+-- ultraparacompact-unique-sequential-limits-implies-has-countable-dispersion-set: A space that is ultraparacompact and has unique sequential limits has a countable dispersion set
+example (X : Type u) [TopologicalSpace X] [TopologyByExample.UltraparacompactSpace X] [TopologyByExample.UniqueSequentialLimitsSpace X] :
+    TopologyByExample.HasCountableDispersionSet X :=
+    Classical.byContradiction (fun hn ↦ @TopologyByExample.ForbiddenTriples.T266 _ _ hn inferInstance inferInstance)
 -- uncountable-naturals-power-not-countably-metacompact: Uncountable powers of the discrete naturals are not countably metacompact
 noncomputable example := @TopologyByExample.NaturalsPowerMetacompact.not_countablyMetacompactSpace_of_embedding
 assert_standard_axioms TopologyByExample.NaturalsPowerMetacompact.not_countablyMetacompactSpace_of_embedding
@@ -3764,14 +4676,42 @@ example (X : Type u) [TopologicalSpace X] [TopologyByExample.UniqueSequentialLim
 example (X : Type u) [TopologicalSpace X] [TopologyByExample.UniquelyHomogeneousSpace X] [TopologyByExample.BihomogeneousSpace X] :
     TopologyByExample.AbelianHomeomorphismGroup X :=
     TopologyByExample.HomeoGroups.uniquelyHomogeneous_bihomogeneous_abelian
+-- uniquely-homogeneous-not-t0-implies-not-at-least-three-points: A space that is uniquely homogeneous and not T₀ has fewer than three points
+example (X : Type u) [TopologicalSpace X] [TopologyByExample.UniquelyHomogeneousSpace X] (h2 : ¬(T0Space X)) :
+    ¬(3 ≤ Cardinal.mk X) :=
+    (fun hn ↦ @TopologyByExample.ForbiddenTriples.s2_2 _ _ inferInstance h2 hn)
 -- urysohn-implies-t2: Urysohn spaces are Hausdorff
 example (X : Type u) [TopologicalSpace X] [T25Space X] :
     T2Space X :=
     inferInstance
+-- weak-hausdorff-implies-k2-hausdorff: A space that is weak Hausdorff is $k_2$-Hausdorff
+example (X : Type u) [TopologicalSpace X] [TopologyByExample.WeakHausdorffSpace X] :
+    TopologyByExample.CompactTests.KTwoHausdorff X :=
+    Classical.byContradiction (fun hn ↦ @TopologyByExample.ForbiddenTriples.f15_1 _ _ inferInstance hn)
 -- weak-hausdorff-implies-t1: Weak Hausdorff spaces are T₁
 example (X : Type u) [TopologicalSpace X] [TopologyByExample.WeakHausdorffSpace X] :
     T1Space X :=
     TopologyByExample.t1_of_weakHausdorff
+-- weakly-contractible-implies-path-connected: A space that is weakly contractible is path connected
+example (X : Type u) [TopologicalSpace X] (h1 : TopologyByExample.LocalHomotopy.WeakContractible (X)) :
+    TopologyByExample.PathPreconnectedSpace X :=
+    Classical.byContradiction (fun hn ↦ @TopologyByExample.ForbiddenTriples.a12_1 _ _ h1 hn)
+-- weakly-contractible-zero-dimensional-implies-omega-lindelof: A space that is weakly contractible and zero-dimensional is ω-Lindelöf
+example (X : Type u) [TopologicalSpace X] (h1 : TopologyByExample.LocalHomotopy.WeakContractible (X)) [ZeroDimensionalSpace X] :
+    TopologyByExample.CoverGames.CountableSubcover .omega X :=
+    Classical.byContradiction (fun hn ↦ @TopologyByExample.ForbiddenTriples.T750 _ _ hn h1 inferInstance)
+-- weakly-contractible-zero-dimensional-implies-para-lindelof: A space that is weakly contractible and zero-dimensional is para-Lindelöf
+example (X : Type u) [TopologicalSpace X] (h1 : TopologyByExample.LocalHomotopy.WeakContractible (X)) [ZeroDimensionalSpace X] :
+    TopologyByExample.ParaLindelofSpace X :=
+    Classical.byContradiction (fun hn ↦ @TopologyByExample.ForbiddenTriples.T208 _ _ hn h1 inferInstance)
+-- weakly-contractible-zero-dimensional-implies-subparacompact: A space that is weakly contractible and zero-dimensional is subparacompact
+example (X : Type u) [TopologicalSpace X] (h1 : TopologyByExample.LocalHomotopy.WeakContractible (X)) [ZeroDimensionalSpace X] :
+    TopologyByExample.SubparacompactSpace X :=
+    Classical.byContradiction (fun hn ↦ @TopologyByExample.ForbiddenTriples.T198 _ _ hn h1 inferInstance)
+-- weakly-contractible-zero-dimensional-implies-w-space: A space that is weakly contractible and zero-dimensional is a $W$-space
+example (X : Type u) [TopologicalSpace X] (h1 : TopologyByExample.LocalHomotopy.WeakContractible (X)) [ZeroDimensionalSpace X] :
+    TopologyByExample.WSpace X :=
+    Classical.byContradiction (fun hn ↦ @TopologyByExample.ForbiddenTriples.T247 _ _ hn h1 inferInstance)
 -- weakly-lindelof-locally-finite-countable: Locally finite families of nonempty open sets in weakly Lindelöf spaces are countable
 noncomputable example := @TopologyByExample.WeaklyLindelofSpace.countable_nonempty
 assert_standard_axioms TopologyByExample.WeaklyLindelofSpace.countable_nonempty
@@ -3938,46 +4878,52 @@ example (X : Type u) [TopologicalSpace X] [TopologyByExample.ZeroSetFSpace X] :
 example (X : Type u) [TopologicalSpace X] [Subsingleton X] :
     TopologyByExample.CoverGames.Wins .point .fin .two X := by
   have s1 : TopologyByExample.CoverGames.Wins .point .fin .two Empty := by
+    have v_embeddable_in_real_line : TopologyByExample.EmbeddableInRealLine Empty := TopologyByExample.PolishSpaces.embeddableInRealLine_of_isEmpty
+    have i_1 : (TopologyByExample.EmbeddableInRealLine Empty) → SecondCountableTopology Empty := by
+      intro h1
+      exact (TopologyByExample.embeddableInRealLine_secondCountable : SecondCountableTopology Empty)
+    have v_second_countable : SecondCountableTopology Empty := (i_1 v_embeddable_in_real_line)
+    have i_2 : (SecondCountableTopology Empty) → TopologyByExample.CoverGames.CountableSubcover .compact Empty := by
+      intro h1
+      exact (Classical.byContradiction (fun hn ↦ @TopologyByExample.ForbiddenTriples.k4_1 _ _ inferInstance hn) : TopologyByExample.CoverGames.CountableSubcover .compact Empty)
+    have v_k_lindelof : TopologyByExample.CoverGames.CountableSubcover .compact Empty := (i_2 v_second_countable)
     have v_subsingleton : Subsingleton Empty := inferInstance
-    have i_1 : (Subsingleton Empty) → Finite Empty := by
+    have i_3 : (Subsingleton Empty) → IndiscreteTopology Empty := by
       intro h1
-      exact (inferInstance : Finite Empty)
-    have v_finite : Finite Empty := (i_1 v_subsingleton)
-    have i_2 : (Finite Empty) → Countable Empty := by
+      exact (inferInstance : IndiscreteTopology Empty)
+    have v_indiscrete : IndiscreteTopology Empty := (i_3 v_subsingleton)
+    have i_4 : (IndiscreteTopology Empty) → SeqCompactSpace Empty := by
       intro h1
-      exact (inferInstance : Countable Empty)
-    have v_countable : Countable Empty := (i_2 v_finite)
-    have i_3 : (Countable Empty) → TopologyByExample.CoverGames.Wins .point .one .current Empty := by
-      intro h1
-      exact (TopologyByExample.CoverGames.markov_of_countable : TopologyByExample.CoverGames.Wins .point .one .current Empty)
-    have v_markov_rothberger : TopologyByExample.CoverGames.Wins .point .one .current Empty := (i_3 v_countable)
-    have i_4 : (TopologyByExample.CoverGames.Wins .point .one .current Empty) → TopologyByExample.CoverGames.Wins .point .fin .current Empty := by
-      intro h1
-      exact (TopologyByExample.CoverGames.Wins.finite h1 : TopologyByExample.CoverGames.Wins .point .fin .current Empty)
-    have v_markov_menger : TopologyByExample.CoverGames.Wins .point .fin .current Empty := (i_4 v_markov_rothberger)
-    have i_5 : (TopologyByExample.CoverGames.Wins .point .fin .current Empty) → TopologyByExample.CoverGames.Wins .point .fin .two Empty := by
+      exact (inferInstance : SeqCompactSpace Empty)
+    have v_sequentially_compact : SeqCompactSpace Empty := (i_4 v_indiscrete)
+    have i_5 : (TopologyByExample.CoverGames.CountableSubcover .compact Empty) → (SeqCompactSpace Empty) → TopologyByExample.CoverGames.Wins .point .fin .current Empty := by
+      intro h1 h2
+      exact (Classical.byContradiction (fun hn ↦ @TopologyByExample.ForbiddenTriples.T641 _ _ h1 hn inferInstance) : TopologyByExample.CoverGames.Wins .point .fin .current Empty)
+    have v_markov_menger : TopologyByExample.CoverGames.Wins .point .fin .current Empty := (i_5 v_k_lindelof v_sequentially_compact)
+    have i_6 : (TopologyByExample.CoverGames.Wins .point .fin .current Empty) → TopologyByExample.CoverGames.Wins .point .fin .two Empty := by
       intro h1
       exact (TopologyByExample.CoverGames.Wins.two h1 : TopologyByExample.CoverGames.Wins .point .fin .two Empty)
-    have v_2_markov_menger : TopologyByExample.CoverGames.Wins .point .fin .two Empty := (i_5 v_markov_menger)
+    have v_2_markov_menger : TopologyByExample.CoverGames.Wins .point .fin .two Empty := (i_6 v_markov_menger)
     exact v_2_markov_menger
   have s2 : TopologyByExample.CoverGames.Wins .point .fin .two Unit := by
     have v_subsingleton : Subsingleton Unit := inferInstance
-    have i_1 : (Subsingleton Unit) → Finite Unit := by
+    have i_1 : (Subsingleton Unit) → TopologyByExample.BiconnectedSpace Unit := by
       intro h1
-      exact (inferInstance : Finite Unit)
-    have v_finite : Finite Unit := (i_1 v_subsingleton)
-    have i_2 : (Finite Unit) → Countable Unit := by
+      exact (inferInstance : TopologyByExample.BiconnectedSpace Unit)
+    have v_biconnected : TopologyByExample.BiconnectedSpace Unit := (i_1 v_subsingleton)
+    have v_locally_n_euclidean : TopologyByExample.LocalModels.Fixed false Unit := TopologyByExample.LocalModels.point
+    have i_2 : (TopologyByExample.LocalModels.Fixed false Unit) → TopologyByExample.LocalModels.Variable false Unit := by
       intro h1
-      exact (inferInstance : Countable Unit)
-    have v_countable : Countable Unit := (i_2 v_finite)
-    have i_3 : (Countable Unit) → TopologyByExample.CoverGames.Wins .point .one .current Unit := by
+      exact (TopologyByExample.LocalModels.Fixed.variable h1 : TopologyByExample.LocalModels.Variable false Unit)
+    have v_locally_euclidean : TopologyByExample.LocalModels.Variable false Unit := (i_2 v_locally_n_euclidean)
+    have i_3 : (TopologyByExample.BiconnectedSpace Unit) → (TopologyByExample.LocalModels.Variable false Unit) → TopologyByExample.CoverGames.SigmaRelative Unit := by
+      intro h1 h2
+      exact (Classical.byContradiction (fun hn ↦ @TopologyByExample.ForbiddenTriples.T874 _ _ inferInstance h2 hn) : TopologyByExample.CoverGames.SigmaRelative Unit)
+    have v_sigma_relatively_compact : TopologyByExample.CoverGames.SigmaRelative Unit := (i_3 v_biconnected v_locally_euclidean)
+    have i_4 : (TopologyByExample.CoverGames.SigmaRelative Unit) → TopologyByExample.CoverGames.Wins .point .fin .current Unit := by
       intro h1
-      exact (TopologyByExample.CoverGames.markov_of_countable : TopologyByExample.CoverGames.Wins .point .one .current Unit)
-    have v_markov_rothberger : TopologyByExample.CoverGames.Wins .point .one .current Unit := (i_3 v_countable)
-    have i_4 : (TopologyByExample.CoverGames.Wins .point .one .current Unit) → TopologyByExample.CoverGames.Wins .point .fin .current Unit := by
-      intro h1
-      exact (TopologyByExample.CoverGames.Wins.finite h1 : TopologyByExample.CoverGames.Wins .point .fin .current Unit)
-    have v_markov_menger : TopologyByExample.CoverGames.Wins .point .fin .current Unit := (i_4 v_markov_rothberger)
+      exact (TopologyByExample.CoverGames.markov_of_sigmaRelative : TopologyByExample.CoverGames.Wins .point .fin .current Unit)
+    have v_markov_menger : TopologyByExample.CoverGames.Wins .point .fin .current Unit := (i_4 v_sigma_relatively_compact)
     have i_5 : (TopologyByExample.CoverGames.Wins .point .fin .current Unit) → TopologyByExample.CoverGames.Wins .point .fin .two Unit := by
       intro h1
       exact (TopologyByExample.CoverGames.Wins.two h1 : TopologyByExample.CoverGames.Wins .point .fin .two Unit)
@@ -4066,41 +5012,37 @@ example (X : Type u) [TopologicalSpace X] [Subsingleton X] :
     have v_aleph_space : (RegularSpace Empty ∧ T2Space Empty) ∧ TopologyByExample.SigmaLocallyFiniteKNetwork Empty := (i_8 v_regular_hausdorff v_sigma_locally_finite_k_network)
     exact v_aleph_space
   have s2 : (RegularSpace Unit ∧ T2Space Unit) ∧ TopologyByExample.SigmaLocallyFiniteKNetwork Unit := by
-    have v_admits_topological_group_structure : TopologyByExample.AdmitsTopologicalGroupStructure Unit := TopologyByExample.PolishSpaces.admitsTopologicalGroupStructure_of_unique
-    have i_1 : (TopologyByExample.AdmitsTopologicalGroupStructure Unit) → CompletelyRegularSpace Unit := by
-      intro h1
-      exact (TopologyByExample.completelyRegularSpace_of_admitsGroup : CompletelyRegularSpace Unit)
-    have v_completely_regular : CompletelyRegularSpace Unit := (i_1 v_admits_topological_group_structure)
-    have i_2 : (CompletelyRegularSpace Unit) → RegularSpace Unit := by
-      intro h1
-      exact (inferInstance : RegularSpace Unit)
-    have v_regular : RegularSpace Unit := (i_2 v_completely_regular)
-    have v_cw_complex : TopologyByExample.CWComplexSpace Unit := TopologyByExample.CWManifolds.unit_cwComplexSpace
-    have i_3 : (TopologyByExample.CWComplexSpace Unit) → T2Space Unit := by
-      intro h1
-      exact (TopologyByExample.CWComplexes.cw_t2 : T2Space Unit)
-    have v_t2 : T2Space Unit := (i_3 v_cw_complex)
-    have i_4 : (RegularSpace Unit) → (T2Space Unit) → RegularSpace Unit ∧ T2Space Unit := by
-      intro h1 h2
-      exact (TopologyByExample.PropertyCombinations.RegularHausdorff.intro : RegularSpace Unit ∧ T2Space Unit)
-    have v_regular_hausdorff : RegularSpace Unit ∧ T2Space Unit := (i_4 v_regular v_t2)
     have v_embeddable_in_real_line : TopologyByExample.EmbeddableInRealLine Unit := TopologyByExample.PolishSpaces.embeddableInRealLine_of_subsingleton
-    have i_5 : (TopologyByExample.EmbeddableInRealLine Unit) → SecondCountableTopology Unit := by
+    have v_rigid : TopologyByExample.RigidSpace Unit := TopologyByExample.PolishSpaces.rigid_of_subsingleton
+    have i_1 : (TopologyByExample.EmbeddableInRealLine Unit) → (¬(TopologyByExample.PunctiformSpace Unit)) → ¬(TopologyByExample.RigidSpace Unit) := by
+      intro h1 h2
+      exact (TopologyByExample.PolishSpaces.embeddableInRealLine_not_punctiform_not_rigid h2 : ¬(TopologyByExample.RigidSpace Unit))
+    have v_punctiform : TopologyByExample.PunctiformSpace Unit := Classical.byContradiction fun hj ↦ (i_1 v_embeddable_in_real_line hj) v_rigid
+    have v_contractible : ContractibleSpace Unit := TopologyByExample.PolishSpaces.unit_contractible
+    have i_2 : (ContractibleSpace Unit) → TopologyByExample.LocalHomotopy.WeakLocalContractible (Unit) := by
+      intro h1
+      exact (TopologyByExample.LocalHomotopy.weak_of_contractible : TopologyByExample.LocalHomotopy.WeakLocalContractible (Unit))
+    have v_weakly_locally_contractible : TopologyByExample.LocalHomotopy.WeakLocalContractible (Unit) := (i_2 v_contractible)
+    have i_3 : (TopologyByExample.PunctiformSpace Unit) → (TopologyByExample.LocalHomotopy.WeakLocalContractible (Unit)) → RegularSpace Unit ∧ T2Space Unit := by
+      intro h1 h2
+      exact (Classical.byContradiction (fun hn ↦ @TopologyByExample.ForbiddenTriples.T643 _ _ inferInstance hn h2) : RegularSpace Unit ∧ T2Space Unit)
+    have v_regular_hausdorff : RegularSpace Unit ∧ T2Space Unit := (i_3 v_punctiform v_weakly_locally_contractible)
+    have i_4 : (TopologyByExample.EmbeddableInRealLine Unit) → SecondCountableTopology Unit := by
       intro h1
       exact (TopologyByExample.embeddableInRealLine_secondCountable : SecondCountableTopology Unit)
-    have v_second_countable : SecondCountableTopology Unit := (i_5 v_embeddable_in_real_line)
-    have i_6 : (SecondCountableTopology Unit) → TopologyByExample.SigmaLocallyFiniteBase Unit := by
+    have v_second_countable : SecondCountableTopology Unit := (i_4 v_embeddable_in_real_line)
+    have i_5 : (SecondCountableTopology Unit) → TopologyByExample.SigmaLocallyFiniteBase Unit := by
       intro h1
       exact (inferInstance : TopologyByExample.SigmaLocallyFiniteBase Unit)
-    have v_sigma_locally_finite_base : TopologyByExample.SigmaLocallyFiniteBase Unit := (i_6 v_second_countable)
-    have i_7 : (TopologyByExample.SigmaLocallyFiniteBase Unit) → TopologyByExample.SigmaLocallyFiniteKNetwork Unit := by
+    have v_sigma_locally_finite_base : TopologyByExample.SigmaLocallyFiniteBase Unit := (i_5 v_second_countable)
+    have i_6 : (TopologyByExample.SigmaLocallyFiniteBase Unit) → TopologyByExample.SigmaLocallyFiniteKNetwork Unit := by
       intro h1
       exact (TopologyByExample.SigmaLocallyFiniteKNetwork.of_basis : TopologyByExample.SigmaLocallyFiniteKNetwork Unit)
-    have v_sigma_locally_finite_k_network : TopologyByExample.SigmaLocallyFiniteKNetwork Unit := (i_7 v_sigma_locally_finite_base)
-    have i_8 : (RegularSpace Unit ∧ T2Space Unit) → (TopologyByExample.SigmaLocallyFiniteKNetwork Unit) → (RegularSpace Unit ∧ T2Space Unit) ∧ TopologyByExample.SigmaLocallyFiniteKNetwork Unit := by
+    have v_sigma_locally_finite_k_network : TopologyByExample.SigmaLocallyFiniteKNetwork Unit := (i_6 v_sigma_locally_finite_base)
+    have i_7 : (RegularSpace Unit ∧ T2Space Unit) → (TopologyByExample.SigmaLocallyFiniteKNetwork Unit) → (RegularSpace Unit ∧ T2Space Unit) ∧ TopologyByExample.SigmaLocallyFiniteKNetwork Unit := by
       intro h1 h2
       exact (TopologyByExample.Networks.Aleph.intro h1 : (RegularSpace Unit ∧ T2Space Unit) ∧ TopologyByExample.SigmaLocallyFiniteKNetwork Unit)
-    have v_aleph_space : (RegularSpace Unit ∧ T2Space Unit) ∧ TopologyByExample.SigmaLocallyFiniteKNetwork Unit := (i_8 v_regular_hausdorff v_sigma_locally_finite_k_network)
+    have v_aleph_space : (RegularSpace Unit ∧ T2Space Unit) ∧ TopologyByExample.SigmaLocallyFiniteKNetwork Unit := (i_7 v_regular_hausdorff v_sigma_locally_finite_k_network)
     exact v_aleph_space
   rcases TopologyByExample.nonempty_homeomorph_empty_or_unit_of_subsingleton (X := X) with h | h
   · exact (TopologyByExample.Networks.Aleph.invariant h.some).2 s1
@@ -4141,37 +5083,33 @@ example (X : Type u) [TopologicalSpace X] [Subsingleton X] :
     have v_aleph_zero_space : (RegularSpace Empty ∧ T2Space Empty) ∧ TopologyByExample.CountableKNetwork Empty := (i_7 v_regular_hausdorff v_countable_k_network)
     exact v_aleph_zero_space
   have s2 : (RegularSpace Unit ∧ T2Space Unit) ∧ TopologyByExample.CountableKNetwork Unit := by
-    have v_admits_topological_group_structure : TopologyByExample.AdmitsTopologicalGroupStructure Unit := TopologyByExample.PolishSpaces.admitsTopologicalGroupStructure_of_unique
-    have i_1 : (TopologyByExample.AdmitsTopologicalGroupStructure Unit) → CompletelyRegularSpace Unit := by
-      intro h1
-      exact (TopologyByExample.completelyRegularSpace_of_admitsGroup : CompletelyRegularSpace Unit)
-    have v_completely_regular : CompletelyRegularSpace Unit := (i_1 v_admits_topological_group_structure)
-    have i_2 : (CompletelyRegularSpace Unit) → RegularSpace Unit := by
-      intro h1
-      exact (inferInstance : RegularSpace Unit)
-    have v_regular : RegularSpace Unit := (i_2 v_completely_regular)
-    have v_cw_complex : TopologyByExample.CWComplexSpace Unit := TopologyByExample.CWManifolds.unit_cwComplexSpace
-    have i_3 : (TopologyByExample.CWComplexSpace Unit) → T2Space Unit := by
-      intro h1
-      exact (TopologyByExample.CWComplexes.cw_t2 : T2Space Unit)
-    have v_t2 : T2Space Unit := (i_3 v_cw_complex)
-    have i_4 : (RegularSpace Unit) → (T2Space Unit) → RegularSpace Unit ∧ T2Space Unit := by
-      intro h1 h2
-      exact (TopologyByExample.PropertyCombinations.RegularHausdorff.intro : RegularSpace Unit ∧ T2Space Unit)
-    have v_regular_hausdorff : RegularSpace Unit ∧ T2Space Unit := (i_4 v_regular v_t2)
     have v_embeddable_in_real_line : TopologyByExample.EmbeddableInRealLine Unit := TopologyByExample.PolishSpaces.embeddableInRealLine_of_subsingleton
-    have i_5 : (TopologyByExample.EmbeddableInRealLine Unit) → SecondCountableTopology Unit := by
+    have v_rigid : TopologyByExample.RigidSpace Unit := TopologyByExample.PolishSpaces.rigid_of_subsingleton
+    have i_1 : (TopologyByExample.EmbeddableInRealLine Unit) → (¬(TopologyByExample.PunctiformSpace Unit)) → ¬(TopologyByExample.RigidSpace Unit) := by
+      intro h1 h2
+      exact (TopologyByExample.PolishSpaces.embeddableInRealLine_not_punctiform_not_rigid h2 : ¬(TopologyByExample.RigidSpace Unit))
+    have v_punctiform : TopologyByExample.PunctiformSpace Unit := Classical.byContradiction fun hj ↦ (i_1 v_embeddable_in_real_line hj) v_rigid
+    have v_contractible : ContractibleSpace Unit := TopologyByExample.PolishSpaces.unit_contractible
+    have i_2 : (ContractibleSpace Unit) → TopologyByExample.LocalHomotopy.WeakLocalContractible (Unit) := by
+      intro h1
+      exact (TopologyByExample.LocalHomotopy.weak_of_contractible : TopologyByExample.LocalHomotopy.WeakLocalContractible (Unit))
+    have v_weakly_locally_contractible : TopologyByExample.LocalHomotopy.WeakLocalContractible (Unit) := (i_2 v_contractible)
+    have i_3 : (TopologyByExample.PunctiformSpace Unit) → (TopologyByExample.LocalHomotopy.WeakLocalContractible (Unit)) → RegularSpace Unit ∧ T2Space Unit := by
+      intro h1 h2
+      exact (Classical.byContradiction (fun hn ↦ @TopologyByExample.ForbiddenTriples.T643 _ _ inferInstance hn h2) : RegularSpace Unit ∧ T2Space Unit)
+    have v_regular_hausdorff : RegularSpace Unit ∧ T2Space Unit := (i_3 v_punctiform v_weakly_locally_contractible)
+    have i_4 : (TopologyByExample.EmbeddableInRealLine Unit) → SecondCountableTopology Unit := by
       intro h1
       exact (TopologyByExample.embeddableInRealLine_secondCountable : SecondCountableTopology Unit)
-    have v_second_countable : SecondCountableTopology Unit := (i_5 v_embeddable_in_real_line)
-    have i_6 : (SecondCountableTopology Unit) → TopologyByExample.CountableKNetwork Unit := by
+    have v_second_countable : SecondCountableTopology Unit := (i_4 v_embeddable_in_real_line)
+    have i_5 : (SecondCountableTopology Unit) → TopologyByExample.CountableKNetwork Unit := by
       intro h1
       exact (TopologyByExample.CountableKNetwork.of_secondCountable : TopologyByExample.CountableKNetwork Unit)
-    have v_countable_k_network : TopologyByExample.CountableKNetwork Unit := (i_6 v_second_countable)
-    have i_7 : (RegularSpace Unit ∧ T2Space Unit) → (TopologyByExample.CountableKNetwork Unit) → (RegularSpace Unit ∧ T2Space Unit) ∧ TopologyByExample.CountableKNetwork Unit := by
+    have v_countable_k_network : TopologyByExample.CountableKNetwork Unit := (i_5 v_second_countable)
+    have i_6 : (RegularSpace Unit ∧ T2Space Unit) → (TopologyByExample.CountableKNetwork Unit) → (RegularSpace Unit ∧ T2Space Unit) ∧ TopologyByExample.CountableKNetwork Unit := by
       intro h1 h2
       exact (TopologyByExample.Networks.AlephZero.intro h1 : (RegularSpace Unit ∧ T2Space Unit) ∧ TopologyByExample.CountableKNetwork Unit)
-    have v_aleph_zero_space : (RegularSpace Unit ∧ T2Space Unit) ∧ TopologyByExample.CountableKNetwork Unit := (i_7 v_regular_hausdorff v_countable_k_network)
+    have v_aleph_zero_space : (RegularSpace Unit ∧ T2Space Unit) ∧ TopologyByExample.CountableKNetwork Unit := (i_6 v_regular_hausdorff v_countable_k_network)
     exact v_aleph_zero_space
   rcases TopologyByExample.nonempty_homeomorph_empty_or_unit_of_subsingleton (X := X) with h | h
   · exact (TopologyByExample.Networks.AlephZero.invariant h.some).2 s1
@@ -4261,23 +5199,21 @@ example (X : Type u) [TopologicalSpace X] [Subsingleton X] :
     have v_alpha_1_5 : TopologyByExample.Alpha.Space .half Empty := (i_4 v_alpha_1)
     exact v_alpha_1_5
   have s2 : TopologyByExample.Alpha.Space .half Unit := by
-    have v_embeddable_in_real_line : TopologyByExample.EmbeddableInRealLine Unit := TopologyByExample.PolishSpaces.embeddableInRealLine_of_subsingleton
-    have i_1 : (TopologyByExample.EmbeddableInRealLine Unit) → SecondCountableTopology Unit := by
+    have v_cw_complex : TopologyByExample.CWComplexSpace Unit := TopologyByExample.CWManifolds.unit_cwComplexSpace
+    have v_subsingleton : Subsingleton Unit := inferInstance
+    have i_1 : (Subsingleton Unit) → TopologyByExample.BiconnectedSpace Unit := by
       intro h1
-      exact (TopologyByExample.embeddableInRealLine_secondCountable : SecondCountableTopology Unit)
-    have v_second_countable : SecondCountableTopology Unit := (i_1 v_embeddable_in_real_line)
-    have i_2 : (SecondCountableTopology Unit) → FirstCountableTopology Unit := by
-      intro h1
-      exact (inferInstance : FirstCountableTopology Unit)
-    have v_first_countable : FirstCountableTopology Unit := (i_2 v_second_countable)
-    have i_3 : (FirstCountableTopology Unit) → TopologyByExample.Alpha.Space .one Unit := by
-      intro h1
-      exact (TopologyByExample.Alpha.firstCountable : TopologyByExample.Alpha.Space .one Unit)
-    have v_alpha_1 : TopologyByExample.Alpha.Space .one Unit := (i_3 v_first_countable)
-    have i_4 : (TopologyByExample.Alpha.Space .one Unit) → TopologyByExample.Alpha.Space .half Unit := by
-      intro h1
-      exact (TopologyByExample.Alpha.one_half h1 : TopologyByExample.Alpha.Space .half Unit)
-    have v_alpha_1_5 : TopologyByExample.Alpha.Space .half Unit := (i_4 v_alpha_1)
+      exact (inferInstance : TopologyByExample.BiconnectedSpace Unit)
+    have v_biconnected : TopologyByExample.BiconnectedSpace Unit := (i_1 v_subsingleton)
+    have v_topological_manifold_with_boundary : TopologyByExample.LocalModels.Manifold true Unit := TopologyByExample.ForbiddenTriples.point_manifold
+    have i_2 : (TopologyByExample.BiconnectedSpace Unit) → (TopologyByExample.LocalModels.Manifold true Unit) → TopologyByExample.CoverGames.Wins .omega .one .sequence Unit := by
+      intro h1 h2
+      exact (Classical.byContradiction (fun hn ↦ @TopologyByExample.ForbiddenTriples.T709 _ _ inferInstance hn h2) : TopologyByExample.CoverGames.Wins .omega .one .sequence Unit)
+    have v_omega_rothberger : TopologyByExample.CoverGames.Wins .omega .one .sequence Unit := (i_2 v_biconnected v_topological_manifold_with_boundary)
+    have i_3 : (TopologyByExample.CWComplexSpace Unit) → (TopologyByExample.CoverGames.Wins .omega .one .sequence Unit) → TopologyByExample.Alpha.Space .half Unit := by
+      intro h1 h2
+      exact (Classical.byContradiction (fun hn ↦ @TopologyByExample.ForbiddenTriples.T192 _ _ hn inferInstance h2) : TopologyByExample.Alpha.Space .half Unit)
+    have v_alpha_1_5 : TopologyByExample.Alpha.Space .half Unit := (i_3 v_cw_complex v_omega_rothberger)
     exact v_alpha_1_5
   rcases TopologyByExample.nonempty_homeomorph_empty_or_unit_of_subsingleton (X := X) with h | h
   · exact (TopologyByExample.Alpha.space_iff h.some).2 s1
@@ -4322,50 +5258,72 @@ example (X : Type u) [TopologicalSpace X] [Subsingleton X] :
 example (X : Type u) [TopologicalSpace X] [Subsingleton X] :
     TopologyByExample.Alpha.Space .two X := by
   have s1 : TopologyByExample.Alpha.Space .two Empty := by
+    have v_subsingleton : Subsingleton Empty := inferInstance
+    have i_1 : (Subsingleton Empty) → TopologyByExample.ArcConnectedSpace Empty := by
+      intro h1
+      exact (inferInstance : TopologyByExample.ArcConnectedSpace Empty)
+    have v_arc_connected : TopologyByExample.ArcConnectedSpace Empty := (i_1 v_subsingleton)
+    have v_cw_complex : TopologyByExample.CWComplexSpace Empty := TopologyByExample.empty_cwComplexSpace
+    have i_2 : (TopologyByExample.CWComplexSpace Empty) → T2Space Empty := by
+      intro h1
+      exact (TopologyByExample.CWComplexes.cw_t2 : T2Space Empty)
+    have v_t2 : T2Space Empty := (i_2 v_cw_complex)
+    have i_3 : (TopologyByExample.ArcConnectedSpace Empty) → (T2Space Empty) → TopologyByExample.EmbeddedArcs.Connected Empty := by
+      intro h1 h2
+      exact (TopologyByExample.EmbeddedArcs.of_arc : TopologyByExample.EmbeddedArcs.Connected Empty)
+    have v_embedded_arc_connected : TopologyByExample.EmbeddedArcs.Connected Empty := (i_3 v_arc_connected v_t2)
     have v_embeddable_in_real_line : TopologyByExample.EmbeddableInRealLine Empty := TopologyByExample.PolishSpaces.embeddableInRealLine_of_isEmpty
-    have i_1 : (TopologyByExample.EmbeddableInRealLine Empty) → SecondCountableTopology Empty := by
+    have v_nowhere_locally_compact : TopologyByExample.NowhereLocallyCompactSpace Empty := TopologyByExample.PolishSpaces.nowhereLocallyCompact_of_isEmpty
+    have i_4 : (TopologyByExample.EmbeddableInRealLine Empty) → (TopologyByExample.NowhereLocallyCompactSpace Empty) → ZeroDimensionalSpace Empty := by
+      intro h1 h2
+      exact (TopologyByExample.PolishSpaces.embeddableInRealLine_nowhereLocallyCompact_zeroDimensional : ZeroDimensionalSpace Empty)
+    have v_zero_dimensional : ZeroDimensionalSpace Empty := (i_4 v_embeddable_in_real_line v_nowhere_locally_compact)
+    have i_5 : (TopologyByExample.EmbeddableInRealLine Empty) → SecondCountableTopology Empty := by
       intro h1
       exact (TopologyByExample.embeddableInRealLine_secondCountable : SecondCountableTopology Empty)
-    have v_second_countable : SecondCountableTopology Empty := (i_1 v_embeddable_in_real_line)
-    have i_2 : (SecondCountableTopology Empty) → FirstCountableTopology Empty := by
+    have v_second_countable : SecondCountableTopology Empty := (i_5 v_embeddable_in_real_line)
+    have i_6 : (SecondCountableTopology Empty) → LindelofSpace Empty := by
       intro h1
-      exact (inferInstance : FirstCountableTopology Empty)
-    have v_first_countable : FirstCountableTopology Empty := (i_2 v_second_countable)
-    have i_3 : (FirstCountableTopology Empty) → TopologyByExample.Alpha.Space .one Empty := by
-      intro h1
-      exact (TopologyByExample.Alpha.firstCountable : TopologyByExample.Alpha.Space .one Empty)
-    have v_alpha_1 : TopologyByExample.Alpha.Space .one Empty := (i_3 v_first_countable)
-    have i_4 : (TopologyByExample.Alpha.Space .one Empty) → TopologyByExample.Alpha.Space .half Empty := by
-      intro h1
-      exact (TopologyByExample.Alpha.one_half h1 : TopologyByExample.Alpha.Space .half Empty)
-    have v_alpha_1_5 : TopologyByExample.Alpha.Space .half Empty := (i_4 v_alpha_1)
-    have i_5 : (TopologyByExample.Alpha.Space .half Empty) → TopologyByExample.Alpha.Space .two Empty := by
-      intro h1
-      exact (TopologyByExample.Alpha.half_two h1 : TopologyByExample.Alpha.Space .two Empty)
-    have v_alpha_2 : TopologyByExample.Alpha.Space .two Empty := (i_5 v_alpha_1_5)
+      exact (inferInstance : LindelofSpace Empty)
+    have v_lindelof : LindelofSpace Empty := (i_6 v_second_countable)
+    have i_7 : (ZeroDimensionalSpace Empty) → (LindelofSpace Empty) → TopologyByExample.UltraparacompactSpace Empty := by
+      intro h1 h2
+      exact (TopologyByExample.ultra_of_zero_lindelof : TopologyByExample.UltraparacompactSpace Empty)
+    have v_ultraparacompact : TopologyByExample.UltraparacompactSpace Empty := (i_7 v_zero_dimensional v_lindelof)
+    have i_8 : (TopologyByExample.EmbeddedArcs.Connected Empty) → (TopologyByExample.UltraparacompactSpace Empty) → TopologyByExample.Alpha.Space .two Empty := by
+      intro h1 h2
+      exact (Classical.byContradiction (fun hn ↦ @TopologyByExample.ForbiddenTriples.T190 _ _ hn inferInstance inferInstance) : TopologyByExample.Alpha.Space .two Empty)
+    have v_alpha_2 : TopologyByExample.Alpha.Space .two Empty := (i_8 v_embedded_arc_connected v_ultraparacompact)
     exact v_alpha_2
   have s2 : TopologyByExample.Alpha.Space .two Unit := by
+    have v_contractible : ContractibleSpace Unit := TopologyByExample.PolishSpaces.unit_contractible
+    have i_1 : (ContractibleSpace Unit) → TopologyByExample.LocalHomotopy.WeakLocalContractible (Unit) := by
+      intro h1
+      exact (TopologyByExample.LocalHomotopy.weak_of_contractible : TopologyByExample.LocalHomotopy.WeakLocalContractible (Unit))
+    have v_weakly_locally_contractible : TopologyByExample.LocalHomotopy.WeakLocalContractible (Unit) := (i_1 v_contractible)
+    have i_2 : (TopologyByExample.LocalHomotopy.WeakLocalContractible (Unit)) → TopologyByExample.LocalHomotopy.SemiContractible (Unit) := by
+      intro h1
+      exact (TopologyByExample.LocalHomotopy.semi_of_weak h1 : TopologyByExample.LocalHomotopy.SemiContractible (Unit))
+    have v_semilocally_contractible : TopologyByExample.LocalHomotopy.SemiContractible (Unit) := (i_2 v_weakly_locally_contractible)
+    have v_fixed_point_property : TopologyByExample.FixedPointProperty Unit := TopologyByExample.PolishSpaces.fixedPointProperty_of_unique
     have v_embeddable_in_real_line : TopologyByExample.EmbeddableInRealLine Unit := TopologyByExample.PolishSpaces.embeddableInRealLine_of_subsingleton
-    have i_1 : (TopologyByExample.EmbeddableInRealLine Unit) → SecondCountableTopology Unit := by
-      intro h1
-      exact (TopologyByExample.embeddableInRealLine_secondCountable : SecondCountableTopology Unit)
-    have v_second_countable : SecondCountableTopology Unit := (i_1 v_embeddable_in_real_line)
-    have i_2 : (SecondCountableTopology Unit) → FirstCountableTopology Unit := by
-      intro h1
-      exact (inferInstance : FirstCountableTopology Unit)
-    have v_first_countable : FirstCountableTopology Unit := (i_2 v_second_countable)
-    have i_3 : (FirstCountableTopology Unit) → TopologyByExample.Alpha.Space .one Unit := by
-      intro h1
-      exact (TopologyByExample.Alpha.firstCountable : TopologyByExample.Alpha.Space .one Unit)
-    have v_alpha_1 : TopologyByExample.Alpha.Space .one Unit := (i_3 v_first_countable)
-    have i_4 : (TopologyByExample.Alpha.Space .one Unit) → TopologyByExample.Alpha.Space .half Unit := by
-      intro h1
-      exact (TopologyByExample.Alpha.one_half h1 : TopologyByExample.Alpha.Space .half Unit)
-    have v_alpha_1_5 : TopologyByExample.Alpha.Space .half Unit := (i_4 v_alpha_1)
-    have i_5 : (TopologyByExample.Alpha.Space .half Unit) → TopologyByExample.Alpha.Space .two Unit := by
-      intro h1
-      exact (TopologyByExample.Alpha.half_two h1 : TopologyByExample.Alpha.Space .two Unit)
-    have v_alpha_2 : TopologyByExample.Alpha.Space .two Unit := (i_5 v_alpha_1_5)
+    have i_3 : (TopologyByExample.FixedPointProperty Unit) → (TopologyByExample.EmbeddableInRealLine Unit) → CompactSpace Unit := by
+      intro h1 h2
+      exact (TopologyByExample.PolishSpaces.fixedPointProperty_embeddableInRealLine_compact : CompactSpace Unit)
+    have v_compact : CompactSpace Unit := (i_3 v_fixed_point_property v_embeddable_in_real_line)
+    have v_rigid : TopologyByExample.RigidSpace Unit := TopologyByExample.PolishSpaces.rigid_of_subsingleton
+    have i_4 : (TopologyByExample.EmbeddableInRealLine Unit) → (¬(TopologyByExample.PunctiformSpace Unit)) → ¬(TopologyByExample.RigidSpace Unit) := by
+      intro h1 h2
+      exact (TopologyByExample.PolishSpaces.embeddableInRealLine_not_punctiform_not_rigid h2 : ¬(TopologyByExample.RigidSpace Unit))
+    have v_punctiform : TopologyByExample.PunctiformSpace Unit := Classical.byContradiction fun hj ↦ (i_4 v_embeddable_in_real_line hj) v_rigid
+    have i_5 : (CompactSpace Unit) → (TopologyByExample.PunctiformSpace Unit) → TotallyDisconnectedSpace Unit := by
+      intro h1 h2
+      exact (TopologyByExample.compact_punctiform_totallyDisconnected : TotallyDisconnectedSpace Unit)
+    have v_totally_disconnected : TotallyDisconnectedSpace Unit := (i_5 v_compact v_punctiform)
+    have i_6 : (TopologyByExample.LocalHomotopy.SemiContractible (Unit)) → (TotallyDisconnectedSpace Unit) → TopologyByExample.Alpha.Space .two Unit := by
+      intro h1 h2
+      exact (Classical.byContradiction (fun hn ↦ @TopologyByExample.ForbiddenTriples.T523 _ _ hn h1 inferInstance) : TopologyByExample.Alpha.Space .two Unit)
+    have v_alpha_2 : TopologyByExample.Alpha.Space .two Unit := (i_6 v_semilocally_contractible v_totally_disconnected)
     exact v_alpha_2
   rcases TopologyByExample.nonempty_homeomorph_empty_or_unit_of_subsingleton (X := X) with h | h
   · exact (TopologyByExample.Alpha.space_iff h.some).2 s1
@@ -4374,58 +5332,51 @@ example (X : Type u) [TopologicalSpace X] [Subsingleton X] :
 example (X : Type u) [TopologicalSpace X] [Subsingleton X] :
     TopologyByExample.Alpha.Space .three X := by
   have s1 : TopologyByExample.Alpha.Space .three Empty := by
+    have v_cw_complex : TopologyByExample.CWComplexSpace Empty := TopologyByExample.empty_cwComplexSpace
+    have i_1 : (TopologyByExample.CWComplexSpace Empty) → LocallyPathConnectedSpace Empty := by
+      intro h1
+      exact (TopologyByExample.CWComplexes.cw_locallyPathConnected : LocallyPathConnectedSpace Empty)
+    have v_locally_path_connected : LocallyPathConnectedSpace Empty := (i_1 v_cw_complex)
+    have i_2 : (LocallyPathConnectedSpace Empty) → TopologyByExample.LocalHomotopy.OpenPathComponents (Empty) := by
+      intro h1
+      exact (TopologyByExample.LocalHomotopy.paths_of_local : TopologyByExample.LocalHomotopy.OpenPathComponents (Empty))
+    have v_open_path_components : TopologyByExample.LocalHomotopy.OpenPathComponents (Empty) := (i_2 v_locally_path_connected)
     have v_embeddable_in_real_line : TopologyByExample.EmbeddableInRealLine Empty := TopologyByExample.PolishSpaces.embeddableInRealLine_of_isEmpty
-    have i_1 : (TopologyByExample.EmbeddableInRealLine Empty) → SecondCountableTopology Empty := by
+    have v_nowhere_locally_compact : TopologyByExample.NowhereLocallyCompactSpace Empty := TopologyByExample.PolishSpaces.nowhereLocallyCompact_of_isEmpty
+    have i_3 : (TopologyByExample.EmbeddableInRealLine Empty) → (TopologyByExample.NowhereLocallyCompactSpace Empty) → ZeroDimensionalSpace Empty := by
+      intro h1 h2
+      exact (TopologyByExample.PolishSpaces.embeddableInRealLine_nowhereLocallyCompact_zeroDimensional : ZeroDimensionalSpace Empty)
+    have v_zero_dimensional : ZeroDimensionalSpace Empty := (i_3 v_embeddable_in_real_line v_nowhere_locally_compact)
+    have v_rigid : TopologyByExample.RigidSpace Empty := TopologyByExample.PolishSpaces.rigid_of_isEmpty
+    have i_4 : (TopologyByExample.RigidSpace Empty) → T0Space Empty := by
       intro h1
-      exact (TopologyByExample.embeddableInRealLine_secondCountable : SecondCountableTopology Empty)
-    have v_second_countable : SecondCountableTopology Empty := (i_1 v_embeddable_in_real_line)
-    have i_2 : (SecondCountableTopology Empty) → FirstCountableTopology Empty := by
-      intro h1
-      exact (inferInstance : FirstCountableTopology Empty)
-    have v_first_countable : FirstCountableTopology Empty := (i_2 v_second_countable)
-    have i_3 : (FirstCountableTopology Empty) → TopologyByExample.Alpha.Space .one Empty := by
-      intro h1
-      exact (TopologyByExample.Alpha.firstCountable : TopologyByExample.Alpha.Space .one Empty)
-    have v_alpha_1 : TopologyByExample.Alpha.Space .one Empty := (i_3 v_first_countable)
-    have i_4 : (TopologyByExample.Alpha.Space .one Empty) → TopologyByExample.Alpha.Space .half Empty := by
-      intro h1
-      exact (TopologyByExample.Alpha.one_half h1 : TopologyByExample.Alpha.Space .half Empty)
-    have v_alpha_1_5 : TopologyByExample.Alpha.Space .half Empty := (i_4 v_alpha_1)
-    have i_5 : (TopologyByExample.Alpha.Space .half Empty) → TopologyByExample.Alpha.Space .two Empty := by
-      intro h1
-      exact (TopologyByExample.Alpha.half_two h1 : TopologyByExample.Alpha.Space .two Empty)
-    have v_alpha_2 : TopologyByExample.Alpha.Space .two Empty := (i_5 v_alpha_1_5)
-    have i_6 : (TopologyByExample.Alpha.Space .two Empty) → TopologyByExample.Alpha.Space .three Empty := by
-      intro h1
-      exact (TopologyByExample.Alpha.two_three h1 : TopologyByExample.Alpha.Space .three Empty)
-    have v_alpha_3 : TopologyByExample.Alpha.Space .three Empty := (i_6 v_alpha_2)
+      exact (TopologyByExample.rigid_t0Space : T0Space Empty)
+    have v_t0 : T0Space Empty := (i_4 v_rigid)
+    have i_5 : (ZeroDimensionalSpace Empty) → (T0Space Empty) → TotallySeparatedSpace Empty := by
+      intro h1 h2
+      exact (inferInstance : TotallySeparatedSpace Empty)
+    have v_totally_separated : TotallySeparatedSpace Empty := (i_5 v_zero_dimensional v_t0)
+    have i_6 : (TopologyByExample.LocalHomotopy.OpenPathComponents (Empty)) → (TotallySeparatedSpace Empty) → TopologyByExample.Alpha.Space .three Empty := by
+      intro h1 h2
+      exact (Classical.byContradiction (fun hn ↦ @TopologyByExample.ForbiddenTriples.T189 _ _ hn h1 inferInstance) : TopologyByExample.Alpha.Space .three Empty)
+    have v_alpha_3 : TopologyByExample.Alpha.Space .three Empty := (i_6 v_open_path_components v_totally_separated)
     exact v_alpha_3
   have s2 : TopologyByExample.Alpha.Space .three Unit := by
     have v_embeddable_in_real_line : TopologyByExample.EmbeddableInRealLine Unit := TopologyByExample.PolishSpaces.embeddableInRealLine_of_subsingleton
-    have i_1 : (TopologyByExample.EmbeddableInRealLine Unit) → SecondCountableTopology Unit := by
+    have v_rigid : TopologyByExample.RigidSpace Unit := TopologyByExample.PolishSpaces.rigid_of_subsingleton
+    have i_1 : (TopologyByExample.EmbeddableInRealLine Unit) → (¬(TopologyByExample.PunctiformSpace Unit)) → ¬(TopologyByExample.RigidSpace Unit) := by
+      intro h1 h2
+      exact (TopologyByExample.PolishSpaces.embeddableInRealLine_not_punctiform_not_rigid h2 : ¬(TopologyByExample.RigidSpace Unit))
+    have v_punctiform : TopologyByExample.PunctiformSpace Unit := Classical.byContradiction fun hj ↦ (i_1 v_embeddable_in_real_line hj) v_rigid
+    have v_contractible : ContractibleSpace Unit := TopologyByExample.PolishSpaces.unit_contractible
+    have i_2 : (ContractibleSpace Unit) → TopologyByExample.LocalHomotopy.WeakContractible (Unit) := by
       intro h1
-      exact (TopologyByExample.embeddableInRealLine_secondCountable : SecondCountableTopology Unit)
-    have v_second_countable : SecondCountableTopology Unit := (i_1 v_embeddable_in_real_line)
-    have i_2 : (SecondCountableTopology Unit) → FirstCountableTopology Unit := by
-      intro h1
-      exact (inferInstance : FirstCountableTopology Unit)
-    have v_first_countable : FirstCountableTopology Unit := (i_2 v_second_countable)
-    have i_3 : (FirstCountableTopology Unit) → TopologyByExample.Alpha.Space .one Unit := by
-      intro h1
-      exact (TopologyByExample.Alpha.firstCountable : TopologyByExample.Alpha.Space .one Unit)
-    have v_alpha_1 : TopologyByExample.Alpha.Space .one Unit := (i_3 v_first_countable)
-    have i_4 : (TopologyByExample.Alpha.Space .one Unit) → TopologyByExample.Alpha.Space .half Unit := by
-      intro h1
-      exact (TopologyByExample.Alpha.one_half h1 : TopologyByExample.Alpha.Space .half Unit)
-    have v_alpha_1_5 : TopologyByExample.Alpha.Space .half Unit := (i_4 v_alpha_1)
-    have i_5 : (TopologyByExample.Alpha.Space .half Unit) → TopologyByExample.Alpha.Space .two Unit := by
-      intro h1
-      exact (TopologyByExample.Alpha.half_two h1 : TopologyByExample.Alpha.Space .two Unit)
-    have v_alpha_2 : TopologyByExample.Alpha.Space .two Unit := (i_5 v_alpha_1_5)
-    have i_6 : (TopologyByExample.Alpha.Space .two Unit) → TopologyByExample.Alpha.Space .three Unit := by
-      intro h1
-      exact (TopologyByExample.Alpha.two_three h1 : TopologyByExample.Alpha.Space .three Unit)
-    have v_alpha_3 : TopologyByExample.Alpha.Space .three Unit := (i_6 v_alpha_2)
+      exact (TopologyByExample.LocalHomotopy.weakContractible_of_contractible : TopologyByExample.LocalHomotopy.WeakContractible (Unit))
+    have v_weakly_contractible : TopologyByExample.LocalHomotopy.WeakContractible (Unit) := (i_2 v_contractible)
+    have i_3 : (TopologyByExample.PunctiformSpace Unit) → (TopologyByExample.LocalHomotopy.WeakContractible (Unit)) → TopologyByExample.Alpha.Space .three Unit := by
+      intro h1 h2
+      exact (Classical.byContradiction (fun hn ↦ @TopologyByExample.ForbiddenTriples.T356 _ _ hn inferInstance h2) : TopologyByExample.Alpha.Space .three Unit)
+    have v_alpha_3 : TopologyByExample.Alpha.Space .three Unit := (i_3 v_punctiform v_weakly_contractible)
     exact v_alpha_3
   rcases TopologyByExample.nonempty_homeomorph_empty_or_unit_of_subsingleton (X := X) with h | h
   · exact (TopologyByExample.Alpha.space_iff h.some).2 s1
@@ -4434,31 +5385,34 @@ example (X : Type u) [TopologicalSpace X] [Subsingleton X] :
 example (X : Type u) [TopologicalSpace X] [Subsingleton X] :
     TopologyByExample.Alpha.Space .four X := by
   have s1 : TopologyByExample.Alpha.Space .four Empty := by
+    have v_cw_complex : TopologyByExample.CWComplexSpace Empty := TopologyByExample.empty_cwComplexSpace
+    have i_1 : (TopologyByExample.CWComplexSpace Empty) → LocallyPathConnectedSpace Empty := by
+      intro h1
+      exact (TopologyByExample.CWComplexes.cw_locallyPathConnected : LocallyPathConnectedSpace Empty)
+    have v_locally_path_connected : LocallyPathConnectedSpace Empty := (i_1 v_cw_complex)
+    have i_2 : (LocallyPathConnectedSpace Empty) → TopologyByExample.LocalHomotopy.OpenPathComponents (Empty) := by
+      intro h1
+      exact (TopologyByExample.LocalHomotopy.paths_of_local : TopologyByExample.LocalHomotopy.OpenPathComponents (Empty))
+    have v_open_path_components : TopologyByExample.LocalHomotopy.OpenPathComponents (Empty) := (i_2 v_locally_path_connected)
     have v_embeddable_in_real_line : TopologyByExample.EmbeddableInRealLine Empty := TopologyByExample.PolishSpaces.embeddableInRealLine_of_isEmpty
-    have i_1 : (TopologyByExample.EmbeddableInRealLine Empty) → SecondCountableTopology Empty := by
+    have v_nowhere_locally_compact : TopologyByExample.NowhereLocallyCompactSpace Empty := TopologyByExample.PolishSpaces.nowhereLocallyCompact_of_isEmpty
+    have i_3 : (TopologyByExample.EmbeddableInRealLine Empty) → (TopologyByExample.NowhereLocallyCompactSpace Empty) → ZeroDimensionalSpace Empty := by
+      intro h1 h2
+      exact (TopologyByExample.PolishSpaces.embeddableInRealLine_nowhereLocallyCompact_zeroDimensional : ZeroDimensionalSpace Empty)
+    have v_zero_dimensional : ZeroDimensionalSpace Empty := (i_3 v_embeddable_in_real_line v_nowhere_locally_compact)
+    have v_rigid : TopologyByExample.RigidSpace Empty := TopologyByExample.PolishSpaces.rigid_of_isEmpty
+    have i_4 : (TopologyByExample.RigidSpace Empty) → T0Space Empty := by
       intro h1
-      exact (TopologyByExample.embeddableInRealLine_secondCountable : SecondCountableTopology Empty)
-    have v_second_countable : SecondCountableTopology Empty := (i_1 v_embeddable_in_real_line)
-    have i_2 : (SecondCountableTopology Empty) → FirstCountableTopology Empty := by
-      intro h1
-      exact (inferInstance : FirstCountableTopology Empty)
-    have v_first_countable : FirstCountableTopology Empty := (i_2 v_second_countable)
-    have i_3 : (FirstCountableTopology Empty) → TopologyByExample.Alpha.Space .one Empty := by
-      intro h1
-      exact (TopologyByExample.Alpha.firstCountable : TopologyByExample.Alpha.Space .one Empty)
-    have v_alpha_1 : TopologyByExample.Alpha.Space .one Empty := (i_3 v_first_countable)
-    have i_4 : (TopologyByExample.Alpha.Space .one Empty) → TopologyByExample.Alpha.Space .half Empty := by
-      intro h1
-      exact (TopologyByExample.Alpha.one_half h1 : TopologyByExample.Alpha.Space .half Empty)
-    have v_alpha_1_5 : TopologyByExample.Alpha.Space .half Empty := (i_4 v_alpha_1)
-    have i_5 : (TopologyByExample.Alpha.Space .half Empty) → TopologyByExample.Alpha.Space .two Empty := by
-      intro h1
-      exact (TopologyByExample.Alpha.half_two h1 : TopologyByExample.Alpha.Space .two Empty)
-    have v_alpha_2 : TopologyByExample.Alpha.Space .two Empty := (i_5 v_alpha_1_5)
-    have i_6 : (TopologyByExample.Alpha.Space .two Empty) → TopologyByExample.Alpha.Space .three Empty := by
-      intro h1
-      exact (TopologyByExample.Alpha.two_three h1 : TopologyByExample.Alpha.Space .three Empty)
-    have v_alpha_3 : TopologyByExample.Alpha.Space .three Empty := (i_6 v_alpha_2)
+      exact (TopologyByExample.rigid_t0Space : T0Space Empty)
+    have v_t0 : T0Space Empty := (i_4 v_rigid)
+    have i_5 : (ZeroDimensionalSpace Empty) → (T0Space Empty) → TotallySeparatedSpace Empty := by
+      intro h1 h2
+      exact (inferInstance : TotallySeparatedSpace Empty)
+    have v_totally_separated : TotallySeparatedSpace Empty := (i_5 v_zero_dimensional v_t0)
+    have i_6 : (TopologyByExample.LocalHomotopy.OpenPathComponents (Empty)) → (TotallySeparatedSpace Empty) → TopologyByExample.Alpha.Space .three Empty := by
+      intro h1 h2
+      exact (Classical.byContradiction (fun hn ↦ @TopologyByExample.ForbiddenTriples.T189 _ _ hn h1 inferInstance) : TopologyByExample.Alpha.Space .three Empty)
+    have v_alpha_3 : TopologyByExample.Alpha.Space .three Empty := (i_6 v_open_path_components v_totally_separated)
     have i_7 : (TopologyByExample.Alpha.Space .three Empty) → TopologyByExample.Alpha.Space .four Empty := by
       intro h1
       exact (TopologyByExample.Alpha.three_four h1 : TopologyByExample.Alpha.Space .four Empty)
@@ -4466,34 +5420,24 @@ example (X : Type u) [TopologicalSpace X] [Subsingleton X] :
     exact v_alpha_4
   have s2 : TopologyByExample.Alpha.Space .four Unit := by
     have v_embeddable_in_real_line : TopologyByExample.EmbeddableInRealLine Unit := TopologyByExample.PolishSpaces.embeddableInRealLine_of_subsingleton
-    have i_1 : (TopologyByExample.EmbeddableInRealLine Unit) → SecondCountableTopology Unit := by
+    have v_rigid : TopologyByExample.RigidSpace Unit := TopologyByExample.PolishSpaces.rigid_of_subsingleton
+    have i_1 : (TopologyByExample.EmbeddableInRealLine Unit) → (¬(TopologyByExample.PunctiformSpace Unit)) → ¬(TopologyByExample.RigidSpace Unit) := by
+      intro h1 h2
+      exact (TopologyByExample.PolishSpaces.embeddableInRealLine_not_punctiform_not_rigid h2 : ¬(TopologyByExample.RigidSpace Unit))
+    have v_punctiform : TopologyByExample.PunctiformSpace Unit := Classical.byContradiction fun hj ↦ (i_1 v_embeddable_in_real_line hj) v_rigid
+    have v_contractible : ContractibleSpace Unit := TopologyByExample.PolishSpaces.unit_contractible
+    have i_2 : (ContractibleSpace Unit) → TopologyByExample.LocalHomotopy.WeakContractible (Unit) := by
       intro h1
-      exact (TopologyByExample.embeddableInRealLine_secondCountable : SecondCountableTopology Unit)
-    have v_second_countable : SecondCountableTopology Unit := (i_1 v_embeddable_in_real_line)
-    have i_2 : (SecondCountableTopology Unit) → FirstCountableTopology Unit := by
-      intro h1
-      exact (inferInstance : FirstCountableTopology Unit)
-    have v_first_countable : FirstCountableTopology Unit := (i_2 v_second_countable)
-    have i_3 : (FirstCountableTopology Unit) → TopologyByExample.Alpha.Space .one Unit := by
-      intro h1
-      exact (TopologyByExample.Alpha.firstCountable : TopologyByExample.Alpha.Space .one Unit)
-    have v_alpha_1 : TopologyByExample.Alpha.Space .one Unit := (i_3 v_first_countable)
-    have i_4 : (TopologyByExample.Alpha.Space .one Unit) → TopologyByExample.Alpha.Space .half Unit := by
-      intro h1
-      exact (TopologyByExample.Alpha.one_half h1 : TopologyByExample.Alpha.Space .half Unit)
-    have v_alpha_1_5 : TopologyByExample.Alpha.Space .half Unit := (i_4 v_alpha_1)
-    have i_5 : (TopologyByExample.Alpha.Space .half Unit) → TopologyByExample.Alpha.Space .two Unit := by
-      intro h1
-      exact (TopologyByExample.Alpha.half_two h1 : TopologyByExample.Alpha.Space .two Unit)
-    have v_alpha_2 : TopologyByExample.Alpha.Space .two Unit := (i_5 v_alpha_1_5)
-    have i_6 : (TopologyByExample.Alpha.Space .two Unit) → TopologyByExample.Alpha.Space .three Unit := by
-      intro h1
-      exact (TopologyByExample.Alpha.two_three h1 : TopologyByExample.Alpha.Space .three Unit)
-    have v_alpha_3 : TopologyByExample.Alpha.Space .three Unit := (i_6 v_alpha_2)
-    have i_7 : (TopologyByExample.Alpha.Space .three Unit) → TopologyByExample.Alpha.Space .four Unit := by
+      exact (TopologyByExample.LocalHomotopy.weakContractible_of_contractible : TopologyByExample.LocalHomotopy.WeakContractible (Unit))
+    have v_weakly_contractible : TopologyByExample.LocalHomotopy.WeakContractible (Unit) := (i_2 v_contractible)
+    have i_3 : (TopologyByExample.PunctiformSpace Unit) → (TopologyByExample.LocalHomotopy.WeakContractible (Unit)) → TopologyByExample.Alpha.Space .three Unit := by
+      intro h1 h2
+      exact (Classical.byContradiction (fun hn ↦ @TopologyByExample.ForbiddenTriples.T356 _ _ hn inferInstance h2) : TopologyByExample.Alpha.Space .three Unit)
+    have v_alpha_3 : TopologyByExample.Alpha.Space .three Unit := (i_3 v_punctiform v_weakly_contractible)
+    have i_4 : (TopologyByExample.Alpha.Space .three Unit) → TopologyByExample.Alpha.Space .four Unit := by
       intro h1
       exact (TopologyByExample.Alpha.three_four h1 : TopologyByExample.Alpha.Space .four Unit)
-    have v_alpha_4 : TopologyByExample.Alpha.Space .four Unit := (i_7 v_alpha_3)
+    have v_alpha_4 : TopologyByExample.Alpha.Space .four Unit := (i_4 v_alpha_3)
     exact v_alpha_4
   rcases TopologyByExample.nonempty_homeomorph_empty_or_unit_of_subsingleton (X := X) with h | h
   · exact (TopologyByExample.Alpha.space_iff h.some).2 s1
@@ -4878,26 +5822,57 @@ example (X : Type u) [TopologicalSpace X] [Subsingleton X] :
     exact v_c_space
   have s2 : TopologyByExample.CSpace Unit := by
     have v_subsingleton : Subsingleton Unit := inferInstance
-    have i_1 : (Subsingleton Unit) → Finite Unit := by
+    have i_1 : (Subsingleton Unit) → TopologyByExample.BiconnectedSpace Unit := by
       intro h1
-      exact (inferInstance : Finite Unit)
-    have v_finite : Finite Unit := (i_1 v_subsingleton)
-    have i_2 : (Finite Unit) → AlexandrovDiscrete Unit := by
-      intro h1
-      exact (Finite.toAlexandrovDiscrete : AlexandrovDiscrete Unit)
-    have v_alexandrov : AlexandrovDiscrete Unit := (i_2 v_finite)
-    have i_3 : (AlexandrovDiscrete Unit) → TopologyByExample.BSpace Unit := by
-      intro h1
-      exact (TopologyByExample.bSpace_of_alexandrovDiscrete : TopologyByExample.BSpace Unit)
-    have v_b_space : TopologyByExample.BSpace Unit := (i_3 v_alexandrov)
-    have i_4 : (TopologyByExample.BSpace Unit) → TopologyByExample.CSpace Unit := by
-      intro h1
-      exact (TopologyByExample.cSpace_of_bSpace : TopologyByExample.CSpace Unit)
-    have v_c_space : TopologyByExample.CSpace Unit := (i_4 v_b_space)
+      exact (inferInstance : TopologyByExample.BiconnectedSpace Unit)
+    have v_biconnected : TopologyByExample.BiconnectedSpace Unit := (i_1 v_subsingleton)
+    have v_topological_manifold_with_boundary : TopologyByExample.LocalModels.Manifold true Unit := TopologyByExample.ForbiddenTriples.point_manifold
+    have i_2 : (TopologyByExample.BiconnectedSpace Unit) → (TopologyByExample.LocalModels.Manifold true Unit) → TopologyByExample.CoverGames.Wins .omega .one .sequence Unit := by
+      intro h1 h2
+      exact (Classical.byContradiction (fun hn ↦ @TopologyByExample.ForbiddenTriples.T709 _ _ inferInstance hn h2) : TopologyByExample.CoverGames.Wins .omega .one .sequence Unit)
+    have v_omega_rothberger : TopologyByExample.CoverGames.Wins .omega .one .sequence Unit := (i_2 v_biconnected v_topological_manifold_with_boundary)
+    have i_3 : (TopologyByExample.CoverGames.Wins .omega .one .sequence Unit) → (TopologyByExample.LocalModels.Manifold true Unit) → TopologyByExample.CSpace Unit := by
+      intro h1 h2
+      exact (Classical.byContradiction (fun hn ↦ @TopologyByExample.ForbiddenTriples.T629 _ _ hn h1 h2) : TopologyByExample.CSpace Unit)
+    have v_c_space : TopologyByExample.CSpace Unit := (i_3 v_omega_rothberger v_topological_manifold_with_boundary)
     exact v_c_space
   rcases TopologyByExample.nonempty_homeomorph_empty_or_unit_of_subsingleton (X := X) with h | h
   · exact (TopologyByExample.Homeomorph.cSpace_iff h.some).2 s1
   · exact (TopologyByExample.Homeomorph.cSpace_iff h.some).2 s2
+-- subsingleton-characterisation ⇒ ~cardinality-2-to-c
+example (X : Type u) [TopologicalSpace X] [Subsingleton X] :
+    ¬(Cardinal.mk X = 2 ^ Cardinal.continuum) := by
+  have s1 : ¬(Cardinal.mk Empty = 2 ^ Cardinal.continuum) := by
+    have v_homogeneous : TopologyByExample.HomogeneousSpace Empty := TopologyByExample.PolishSpaces.homogeneous_of_isEmpty
+    have i_1 : (TopologyByExample.HomogeneousSpace Empty) → TopologyByExample.FinitelyManyOrbitsSpace Empty := by
+      intro h1
+      exact (TopologyByExample.HomeoGroups.homogeneous_finitelyManyOrbits : TopologyByExample.FinitelyManyOrbitsSpace Empty)
+    have v_finitely_many_orbits : TopologyByExample.FinitelyManyOrbitsSpace Empty := (i_1 v_homogeneous)
+    have v_rigid : TopologyByExample.RigidSpace Empty := TopologyByExample.PolishSpaces.rigid_of_isEmpty
+    have i_2 : (TopologyByExample.FinitelyManyOrbitsSpace Empty) → (TopologyByExample.RigidSpace Empty) → ¬(Cardinal.mk Empty = 2 ^ Cardinal.continuum) := by
+      intro h1 h2
+      exact ((fun hn ↦ @TopologyByExample.ForbiddenTriples.T407 _ _ hn inferInstance inferInstance) : ¬(Cardinal.mk Empty = 2 ^ Cardinal.continuum))
+    have v_cardinality_2_to_c : ¬(Cardinal.mk Empty = 2 ^ Cardinal.continuum) := (i_2 v_finitely_many_orbits v_rigid)
+    exact v_cardinality_2_to_c
+  have s2 : ¬(Cardinal.mk Unit = 2 ^ Cardinal.continuum) := by
+    have v_subsingleton : Subsingleton Unit := inferInstance
+    have i_1 : (Subsingleton Unit) → TopologyByExample.BiconnectedSpace Unit := by
+      intro h1
+      exact (inferInstance : TopologyByExample.BiconnectedSpace Unit)
+    have v_biconnected : TopologyByExample.BiconnectedSpace Unit := (i_1 v_subsingleton)
+    have v_locally_n_euclidean : TopologyByExample.LocalModels.Fixed false Unit := TopologyByExample.LocalModels.point
+    have i_2 : (TopologyByExample.LocalModels.Fixed false Unit) → TopologyByExample.LocalModels.Variable false Unit := by
+      intro h1
+      exact (TopologyByExample.LocalModels.Fixed.variable h1 : TopologyByExample.LocalModels.Variable false Unit)
+    have v_locally_euclidean : TopologyByExample.LocalModels.Variable false Unit := (i_2 v_locally_n_euclidean)
+    have i_3 : (TopologyByExample.BiconnectedSpace Unit) → (TopologyByExample.LocalModels.Variable false Unit) → ¬(Cardinal.mk Unit = 2 ^ Cardinal.continuum) := by
+      intro h1 h2
+      exact ((fun hn ↦ @TopologyByExample.ForbiddenTriples.T822 _ _ inferInstance hn h2) : ¬(Cardinal.mk Unit = 2 ^ Cardinal.continuum))
+    have v_cardinality_2_to_c : ¬(Cardinal.mk Unit = 2 ^ Cardinal.continuum) := (i_3 v_biconnected v_locally_euclidean)
+    exact v_cardinality_2_to_c
+  rcases TopologyByExample.nonempty_homeomorph_empty_or_unit_of_subsingleton (X := X) with h | h
+  · exact fun hx ↦ s1 ((TopologyByExample.Homeomorph.powerContinuum_iff h.some).1 hx)
+  · exact fun hx ↦ s2 ((TopologyByExample.Homeomorph.powerContinuum_iff h.some).1 hx)
 -- subsingleton-characterisation ⇒ ~cardinality-aleph-one
 example (X : Type u) [TopologicalSpace X] [Subsingleton X] :
     ¬(Cardinal.mk X = Cardinal.aleph 1) := by
@@ -5038,18 +6013,24 @@ example (X : Type u) [TopologicalSpace X] [Subsingleton X] :
       intro h1
       exact (inferInstance : Finite Unit)
     have v_finite : Finite Unit := (i_1 v_subsingleton)
-    have i_2 : (Finite Unit) → Countable Unit := by
+    have i_2 : (Finite Unit) → TopologyByExample.AnticompactSpace Unit := by
       intro h1
-      exact (inferInstance : Countable Unit)
-    have v_countable : Countable Unit := (i_2 v_finite)
-    have i_3 : (Countable Unit) → Cardinal.mk Unit < Cardinal.continuum := by
+      exact (TopologyByExample.AnticompactSpace.of_finite : TopologyByExample.AnticompactSpace Unit)
+    have v_anticompact : TopologyByExample.AnticompactSpace Unit := (i_2 v_finite)
+    have v_fixed_point_property : TopologyByExample.FixedPointProperty Unit := TopologyByExample.PolishSpaces.fixedPointProperty_of_unique
+    have v_embeddable_in_real_line : TopologyByExample.EmbeddableInRealLine Unit := TopologyByExample.PolishSpaces.embeddableInRealLine_of_subsingleton
+    have i_3 : (TopologyByExample.FixedPointProperty Unit) → (TopologyByExample.EmbeddableInRealLine Unit) → CompactSpace Unit := by
+      intro h1 h2
+      exact (TopologyByExample.PolishSpaces.fixedPointProperty_embeddableInRealLine_compact : CompactSpace Unit)
+    have v_compact : CompactSpace Unit := (i_3 v_fixed_point_property v_embeddable_in_real_line)
+    have i_4 : (CompactSpace Unit) → TopologyByExample.CompactTests.KOmega false Unit := by
       intro h1
-      exact (TopologyByExample.countable_cardinalityLessThanContinuum : Cardinal.mk Unit < Cardinal.continuum)
-    have v_cardinality_less_than_c : Cardinal.mk Unit < Cardinal.continuum := (i_3 v_countable)
-    have i_4 : (Cardinal.mk Unit = Cardinal.continuum) → ¬(Cardinal.mk Unit < Cardinal.continuum) := by
-      intro h1
-      exact (TopologyByExample.cardinalityContinuum_not_less h1 : ¬(Cardinal.mk Unit < Cardinal.continuum))
-    have v_cardinality_c : ¬(Cardinal.mk Unit = Cardinal.continuum) := fun hj ↦ (i_4 hj) v_cardinality_less_than_c
+      exact (TopologyByExample.CompactTests.compact_omega : TopologyByExample.CompactTests.KOmega false Unit)
+    have v_k_omega_1_space : TopologyByExample.CompactTests.KOmega false Unit := (i_4 v_compact)
+    have i_5 : (TopologyByExample.AnticompactSpace Unit) → (TopologyByExample.CompactTests.KOmega false Unit) → ¬(Cardinal.mk Unit = Cardinal.continuum) := by
+      intro h1 h2
+      exact ((fun hn ↦ @TopologyByExample.ForbiddenTriples.T440 _ _ inferInstance hn h2) : ¬(Cardinal.mk Unit = Cardinal.continuum))
+    have v_cardinality_c : ¬(Cardinal.mk Unit = Cardinal.continuum) := (i_5 v_anticompact v_k_omega_1_space)
     exact v_cardinality_c
   rcases TopologyByExample.nonempty_homeomorph_empty_or_unit_of_subsingleton (X := X) with h | h
   · exact fun hx ↦ s1 ((TopologyByExample.cardinalityContinuum_iff h.some).1 hx)
@@ -5176,58 +6157,57 @@ example (X : Type u) [TopologicalSpace X] [Subsingleton X] :
 example (X : Type u) [TopologicalSpace X] [Subsingleton X] :
     CompactlyGeneratedSpace X ∧ TopologyByExample.WeakHausdorffSpace X := by
   have s1 : CompactlyGeneratedSpace Empty ∧ TopologyByExample.WeakHausdorffSpace Empty := by
+    have v_subsingleton : Subsingleton Empty := inferInstance
+    have i_1 : (Subsingleton Empty) → Finite Empty := by
+      intro h1
+      exact (inferInstance : Finite Empty)
+    have v_finite : Finite Empty := (i_1 v_subsingleton)
+    have i_2 : (Finite Empty) → CompactSpace Empty := by
+      intro h1
+      exact (Finite.compactSpace : CompactSpace Empty)
+    have v_compact : CompactSpace Empty := (i_2 v_finite)
+    have i_3 : (CompactSpace Empty) → TopologyByExample.CompactTests.KOmega false Empty := by
+      intro h1
+      exact (TopologyByExample.CompactTests.compact_omega : TopologyByExample.CompactTests.KOmega false Empty)
+    have v_k_omega_1_space : TopologyByExample.CompactTests.KOmega false Empty := (i_3 v_compact)
     have v_cw_complex : TopologyByExample.CWComplexSpace Empty := TopologyByExample.empty_cwComplexSpace
-    have i_1 : (TopologyByExample.CWComplexSpace Empty) → SequentialSpace Empty := by
-      intro h1
-      exact (TopologyByExample.CWComplexes.cw_sequential : SequentialSpace Empty)
-    have v_sequential : SequentialSpace Empty := (i_1 v_cw_complex)
-    have i_2 : (SequentialSpace Empty) → CompactlyGeneratedSpace Empty := by
-      intro h1
-      exact (TopologyByExample.compactlyGenerated_of_sequential : CompactlyGeneratedSpace Empty)
-    have v_k2_space : CompactlyGeneratedSpace Empty := (i_2 v_sequential)
-    have i_3 : (TopologyByExample.CWComplexSpace Empty) → T2Space Empty := by
+    have i_4 : (TopologyByExample.CWComplexSpace Empty) → T2Space Empty := by
       intro h1
       exact (TopologyByExample.CWComplexes.cw_t2 : T2Space Empty)
-    have v_t2 : T2Space Empty := (i_3 v_cw_complex)
-    have i_4 : (T2Space Empty) → TopologyByExample.KCSpace Empty := by
+    have v_t2 : T2Space Empty := (i_4 v_cw_complex)
+    have i_5 : (T2Space Empty) → TopologyByExample.KCSquare Empty := by
       intro h1
-      exact (TopologyByExample.kcSpace_of_t2Space : TopologyByExample.KCSpace Empty)
-    have v_kc_space : TopologyByExample.KCSpace Empty := (i_4 v_t2)
-    have i_5 : (TopologyByExample.KCSpace Empty) → TopologyByExample.WeakHausdorffSpace Empty := by
-      intro h1
-      exact (TopologyByExample.weakHausdorff_of_kc : TopologyByExample.WeakHausdorffSpace Empty)
-    have v_weak_hausdorff : TopologyByExample.WeakHausdorffSpace Empty := (i_5 v_kc_space)
-    have i_6 : (CompactlyGeneratedSpace Empty) → (TopologyByExample.WeakHausdorffSpace Empty) → CompactlyGeneratedSpace Empty ∧ TopologyByExample.WeakHausdorffSpace Empty := by
+      exact (TopologyByExample.kcSquare_of_t2Space : TopologyByExample.KCSquare Empty)
+    have v_kc_square : TopologyByExample.KCSquare Empty := (i_5 v_t2)
+    have i_6 : (TopologyByExample.CompactTests.KOmega false Empty) → (TopologyByExample.KCSquare Empty) → CompactlyGeneratedSpace Empty ∧ TopologyByExample.WeakHausdorffSpace Empty := by
       intro h1 h2
-      exact (TopologyByExample.cgwh_of_compactlyGenerated_weakHausdorff : CompactlyGeneratedSpace Empty ∧ TopologyByExample.WeakHausdorffSpace Empty)
-    have v_cgwh : CompactlyGeneratedSpace Empty ∧ TopologyByExample.WeakHausdorffSpace Empty := (i_6 v_k2_space v_weak_hausdorff)
+      exact (Classical.byContradiction (fun hn ↦ @TopologyByExample.ForbiddenTriples.T801 _ _ hn h1 inferInstance) : CompactlyGeneratedSpace Empty ∧ TopologyByExample.WeakHausdorffSpace Empty)
+    have v_cgwh : CompactlyGeneratedSpace Empty ∧ TopologyByExample.WeakHausdorffSpace Empty := (i_6 v_k_omega_1_space v_kc_square)
     exact v_cgwh
   have s2 : CompactlyGeneratedSpace Unit ∧ TopologyByExample.WeakHausdorffSpace Unit := by
+    have v_fixed_point_property : TopologyByExample.FixedPointProperty Unit := TopologyByExample.PolishSpaces.fixedPointProperty_of_unique
+    have v_embeddable_in_real_line : TopologyByExample.EmbeddableInRealLine Unit := TopologyByExample.PolishSpaces.embeddableInRealLine_of_subsingleton
+    have i_1 : (TopologyByExample.FixedPointProperty Unit) → (TopologyByExample.EmbeddableInRealLine Unit) → CompactSpace Unit := by
+      intro h1 h2
+      exact (TopologyByExample.PolishSpaces.fixedPointProperty_embeddableInRealLine_compact : CompactSpace Unit)
+    have v_compact : CompactSpace Unit := (i_1 v_fixed_point_property v_embeddable_in_real_line)
+    have i_2 : (CompactSpace Unit) → TopologyByExample.CompactTests.KOmega false Unit := by
+      intro h1
+      exact (TopologyByExample.CompactTests.compact_omega : TopologyByExample.CompactTests.KOmega false Unit)
+    have v_k_omega_1_space : TopologyByExample.CompactTests.KOmega false Unit := (i_2 v_compact)
     have v_cw_complex : TopologyByExample.CWComplexSpace Unit := TopologyByExample.CWManifolds.unit_cwComplexSpace
-    have i_1 : (TopologyByExample.CWComplexSpace Unit) → SequentialSpace Unit := by
-      intro h1
-      exact (TopologyByExample.CWComplexes.cw_sequential : SequentialSpace Unit)
-    have v_sequential : SequentialSpace Unit := (i_1 v_cw_complex)
-    have i_2 : (SequentialSpace Unit) → CompactlyGeneratedSpace Unit := by
-      intro h1
-      exact (TopologyByExample.compactlyGenerated_of_sequential : CompactlyGeneratedSpace Unit)
-    have v_k2_space : CompactlyGeneratedSpace Unit := (i_2 v_sequential)
     have i_3 : (TopologyByExample.CWComplexSpace Unit) → T2Space Unit := by
       intro h1
       exact (TopologyByExample.CWComplexes.cw_t2 : T2Space Unit)
     have v_t2 : T2Space Unit := (i_3 v_cw_complex)
-    have i_4 : (T2Space Unit) → TopologyByExample.KCSpace Unit := by
+    have i_4 : (T2Space Unit) → TopologyByExample.KCSquare Unit := by
       intro h1
-      exact (TopologyByExample.kcSpace_of_t2Space : TopologyByExample.KCSpace Unit)
-    have v_kc_space : TopologyByExample.KCSpace Unit := (i_4 v_t2)
-    have i_5 : (TopologyByExample.KCSpace Unit) → TopologyByExample.WeakHausdorffSpace Unit := by
-      intro h1
-      exact (TopologyByExample.weakHausdorff_of_kc : TopologyByExample.WeakHausdorffSpace Unit)
-    have v_weak_hausdorff : TopologyByExample.WeakHausdorffSpace Unit := (i_5 v_kc_space)
-    have i_6 : (CompactlyGeneratedSpace Unit) → (TopologyByExample.WeakHausdorffSpace Unit) → CompactlyGeneratedSpace Unit ∧ TopologyByExample.WeakHausdorffSpace Unit := by
+      exact (TopologyByExample.kcSquare_of_t2Space : TopologyByExample.KCSquare Unit)
+    have v_kc_square : TopologyByExample.KCSquare Unit := (i_4 v_t2)
+    have i_5 : (TopologyByExample.CompactTests.KOmega false Unit) → (TopologyByExample.KCSquare Unit) → CompactlyGeneratedSpace Unit ∧ TopologyByExample.WeakHausdorffSpace Unit := by
       intro h1 h2
-      exact (TopologyByExample.cgwh_of_compactlyGenerated_weakHausdorff : CompactlyGeneratedSpace Unit ∧ TopologyByExample.WeakHausdorffSpace Unit)
-    have v_cgwh : CompactlyGeneratedSpace Unit ∧ TopologyByExample.WeakHausdorffSpace Unit := (i_6 v_k2_space v_weak_hausdorff)
+      exact (Classical.byContradiction (fun hn ↦ @TopologyByExample.ForbiddenTriples.T801 _ _ hn h1 inferInstance) : CompactlyGeneratedSpace Unit ∧ TopologyByExample.WeakHausdorffSpace Unit)
+    have v_cgwh : CompactlyGeneratedSpace Unit ∧ TopologyByExample.WeakHausdorffSpace Unit := (i_5 v_k_omega_1_space v_kc_square)
     exact v_cgwh
   rcases TopologyByExample.nonempty_homeomorph_empty_or_unit_of_subsingleton (X := X) with h | h
   · exact (TopologyByExample.Homeomorph.cgwh_iff h.some).2 s1
@@ -5342,19 +6322,21 @@ example (X : Type u) [TopologicalSpace X] [Subsingleton X] :
     have v_coherent : TopologyByExample.CoherentSpace Empty := (i_3 v_regular)
     exact v_coherent
   have s2 : TopologyByExample.CoherentSpace Unit := by
-    have v_admits_topological_group_structure : TopologyByExample.AdmitsTopologicalGroupStructure Unit := TopologyByExample.PolishSpaces.admitsTopologicalGroupStructure_of_unique
-    have i_1 : (TopologyByExample.AdmitsTopologicalGroupStructure Unit) → CompletelyRegularSpace Unit := by
+    have v_embeddable_in_real_line : TopologyByExample.EmbeddableInRealLine Unit := TopologyByExample.PolishSpaces.embeddableInRealLine_of_subsingleton
+    have v_rigid : TopologyByExample.RigidSpace Unit := TopologyByExample.PolishSpaces.rigid_of_subsingleton
+    have i_1 : (TopologyByExample.EmbeddableInRealLine Unit) → (¬(TopologyByExample.PunctiformSpace Unit)) → ¬(TopologyByExample.RigidSpace Unit) := by
+      intro h1 h2
+      exact (TopologyByExample.PolishSpaces.embeddableInRealLine_not_punctiform_not_rigid h2 : ¬(TopologyByExample.RigidSpace Unit))
+    have v_punctiform : TopologyByExample.PunctiformSpace Unit := Classical.byContradiction fun hj ↦ (i_1 v_embeddable_in_real_line hj) v_rigid
+    have v_contractible : ContractibleSpace Unit := TopologyByExample.PolishSpaces.unit_contractible
+    have i_2 : (ContractibleSpace Unit) → TopologyByExample.LocalHomotopy.WeakContractible (Unit) := by
       intro h1
-      exact (TopologyByExample.completelyRegularSpace_of_admitsGroup : CompletelyRegularSpace Unit)
-    have v_completely_regular : CompletelyRegularSpace Unit := (i_1 v_admits_topological_group_structure)
-    have i_2 : (CompletelyRegularSpace Unit) → RegularSpace Unit := by
-      intro h1
-      exact (inferInstance : RegularSpace Unit)
-    have v_regular : RegularSpace Unit := (i_2 v_completely_regular)
-    have i_3 : (RegularSpace Unit) → TopologyByExample.CoherentSpace Unit := by
-      intro h1
-      exact (TopologyByExample.SizeTwoGapResolutions.coherentSpace_of_regular : TopologyByExample.CoherentSpace Unit)
-    have v_coherent : TopologyByExample.CoherentSpace Unit := (i_3 v_regular)
+      exact (TopologyByExample.LocalHomotopy.weakContractible_of_contractible : TopologyByExample.LocalHomotopy.WeakContractible (Unit))
+    have v_weakly_contractible : TopologyByExample.LocalHomotopy.WeakContractible (Unit) := (i_2 v_contractible)
+    have i_3 : (TopologyByExample.PunctiformSpace Unit) → (TopologyByExample.LocalHomotopy.WeakContractible (Unit)) → TopologyByExample.CoherentSpace Unit := by
+      intro h1 h2
+      exact (Classical.byContradiction (fun hn ↦ @TopologyByExample.ForbiddenTriples.T379 _ _ hn inferInstance h2) : TopologyByExample.CoherentSpace Unit)
+    have v_coherent : TopologyByExample.CoherentSpace Unit := (i_3 v_punctiform v_weakly_contractible)
     exact v_coherent
   rcases TopologyByExample.nonempty_homeomorph_empty_or_unit_of_subsingleton (X := X) with h | h
   · exact (TopologyByExample.Homeomorph.coherentSpace_iff h.some).2 s1
@@ -5363,50 +6345,55 @@ example (X : Type u) [TopologicalSpace X] [Subsingleton X] :
 example (X : Type u) [TopologicalSpace X] [Subsingleton X] :
     TopologyByExample.CollectionwiseHausdorffSpace X := by
   have s1 : TopologyByExample.CollectionwiseHausdorffSpace Empty := by
+    have v_cw_complex : TopologyByExample.CWComplexSpace Empty := TopologyByExample.empty_cwComplexSpace
+    have i_1 : (TopologyByExample.CWComplexSpace Empty) → LocallyPathConnectedSpace Empty := by
+      intro h1
+      exact (TopologyByExample.CWComplexes.cw_locallyPathConnected : LocallyPathConnectedSpace Empty)
+    have v_locally_path_connected : LocallyPathConnectedSpace Empty := (i_1 v_cw_complex)
+    have i_2 : (LocallyPathConnectedSpace Empty) → TopologyByExample.LocalHomotopy.OpenPathComponents (Empty) := by
+      intro h1
+      exact (TopologyByExample.LocalHomotopy.paths_of_local : TopologyByExample.LocalHomotopy.OpenPathComponents (Empty))
+    have v_open_path_components : TopologyByExample.LocalHomotopy.OpenPathComponents (Empty) := (i_2 v_locally_path_connected)
     have v_embeddable_in_real_line : TopologyByExample.EmbeddableInRealLine Empty := TopologyByExample.PolishSpaces.embeddableInRealLine_of_isEmpty
-    have i_1 : (TopologyByExample.EmbeddableInRealLine Empty) → TopologicalSpace.MetrizableSpace Empty := by
+    have v_nowhere_locally_compact : TopologyByExample.NowhereLocallyCompactSpace Empty := TopologyByExample.PolishSpaces.nowhereLocallyCompact_of_isEmpty
+    have i_3 : (TopologyByExample.EmbeddableInRealLine Empty) → (TopologyByExample.NowhereLocallyCompactSpace Empty) → ZeroDimensionalSpace Empty := by
+      intro h1 h2
+      exact (TopologyByExample.PolishSpaces.embeddableInRealLine_nowhereLocallyCompact_zeroDimensional : ZeroDimensionalSpace Empty)
+    have v_zero_dimensional : ZeroDimensionalSpace Empty := (i_3 v_embeddable_in_real_line v_nowhere_locally_compact)
+    have v_rigid : TopologyByExample.RigidSpace Empty := TopologyByExample.PolishSpaces.rigid_of_isEmpty
+    have i_4 : (TopologyByExample.RigidSpace Empty) → T0Space Empty := by
       intro h1
-      exact (TopologyByExample.embeddableInRealLine_metrizable : TopologicalSpace.MetrizableSpace Empty)
-    have v_metrizable : TopologicalSpace.MetrizableSpace Empty := (i_1 v_embeddable_in_real_line)
-    have i_2 : (TopologicalSpace.MetrizableSpace Empty) → TopologyByExample.MonotonicallyNormalSpace Empty := by
-      intro h1
-      exact (TopologyByExample.monotoneNormal_of_metrizable : TopologyByExample.MonotonicallyNormalSpace Empty)
-    have v_monotonically_normal : TopologyByExample.MonotonicallyNormalSpace Empty := (i_2 v_metrizable)
-    have i_3 : (TopologyByExample.MonotonicallyNormalSpace Empty) → TopologyByExample.HereditarilyCollectionwiseNormalSpace Empty := by
-      intro h1
-      exact (TopologyByExample.hereditaryCollectionwise_of_monotoneNormal : TopologyByExample.HereditarilyCollectionwiseNormalSpace Empty)
-    have v_hereditarily_collectionwise_normal : TopologyByExample.HereditarilyCollectionwiseNormalSpace Empty := (i_3 v_monotonically_normal)
-    have i_4 : (TopologyByExample.HereditarilyCollectionwiseNormalSpace Empty) → TopologyByExample.CollectionwiseNormalSpace Empty := by
-      intro h1
-      exact (TopologyByExample.collectionwise_of_hereditary : TopologyByExample.CollectionwiseNormalSpace Empty)
-    have v_collectionwise_normal : TopologyByExample.CollectionwiseNormalSpace Empty := (i_4 v_hereditarily_collectionwise_normal)
-    have i_5 : (TopologyByExample.CollectionwiseNormalSpace Empty) → TopologyByExample.CollectionwiseHausdorffSpace Empty := by
-      intro h1
-      exact (TopologyByExample.collectionwiseHausdorff_of_collectionwise : TopologyByExample.CollectionwiseHausdorffSpace Empty)
-    have v_collectionwise_hausdorff : TopologyByExample.CollectionwiseHausdorffSpace Empty := (i_5 v_collectionwise_normal)
+      exact (TopologyByExample.rigid_t0Space : T0Space Empty)
+    have v_t0 : T0Space Empty := (i_4 v_rigid)
+    have i_5 : (ZeroDimensionalSpace Empty) → (T0Space Empty) → TotallySeparatedSpace Empty := by
+      intro h1 h2
+      exact (inferInstance : TotallySeparatedSpace Empty)
+    have v_totally_separated : TotallySeparatedSpace Empty := (i_5 v_zero_dimensional v_t0)
+    have i_6 : (TopologyByExample.LocalHomotopy.OpenPathComponents (Empty)) → (TotallySeparatedSpace Empty) → TopologyByExample.CollectionwiseHausdorffSpace Empty := by
+      intro h1 h2
+      exact (Classical.byContradiction (fun hn ↦ @TopologyByExample.ForbiddenTriples.T193 _ _ hn h1 inferInstance) : TopologyByExample.CollectionwiseHausdorffSpace Empty)
+    have v_collectionwise_hausdorff : TopologyByExample.CollectionwiseHausdorffSpace Empty := (i_6 v_open_path_components v_totally_separated)
     exact v_collectionwise_hausdorff
   have s2 : TopologyByExample.CollectionwiseHausdorffSpace Unit := by
     have v_embeddable_in_real_line : TopologyByExample.EmbeddableInRealLine Unit := TopologyByExample.PolishSpaces.embeddableInRealLine_of_subsingleton
-    have i_1 : (TopologyByExample.EmbeddableInRealLine Unit) → TopologicalSpace.MetrizableSpace Unit := by
+    have v_rigid : TopologyByExample.RigidSpace Unit := TopologyByExample.PolishSpaces.rigid_of_subsingleton
+    have i_1 : (TopologyByExample.EmbeddableInRealLine Unit) → (¬(TopologyByExample.PunctiformSpace Unit)) → ¬(TopologyByExample.RigidSpace Unit) := by
+      intro h1 h2
+      exact (TopologyByExample.PolishSpaces.embeddableInRealLine_not_punctiform_not_rigid h2 : ¬(TopologyByExample.RigidSpace Unit))
+    have v_punctiform : TopologyByExample.PunctiformSpace Unit := Classical.byContradiction fun hj ↦ (i_1 v_embeddable_in_real_line hj) v_rigid
+    have v_contractible : ContractibleSpace Unit := TopologyByExample.PolishSpaces.unit_contractible
+    have i_2 : (ContractibleSpace Unit) → TopologyByExample.LocalHomotopy.WeakLocalContractible (Unit) := by
       intro h1
-      exact (TopologyByExample.embeddableInRealLine_metrizable : TopologicalSpace.MetrizableSpace Unit)
-    have v_metrizable : TopologicalSpace.MetrizableSpace Unit := (i_1 v_embeddable_in_real_line)
-    have i_2 : (TopologicalSpace.MetrizableSpace Unit) → TopologyByExample.MonotonicallyNormalSpace Unit := by
+      exact (TopologyByExample.LocalHomotopy.weak_of_contractible : TopologyByExample.LocalHomotopy.WeakLocalContractible (Unit))
+    have v_weakly_locally_contractible : TopologyByExample.LocalHomotopy.WeakLocalContractible (Unit) := (i_2 v_contractible)
+    have i_3 : (TopologyByExample.LocalHomotopy.WeakLocalContractible (Unit)) → TopologyByExample.LocalHomotopy.SemiContractible (Unit) := by
       intro h1
-      exact (TopologyByExample.monotoneNormal_of_metrizable : TopologyByExample.MonotonicallyNormalSpace Unit)
-    have v_monotonically_normal : TopologyByExample.MonotonicallyNormalSpace Unit := (i_2 v_metrizable)
-    have i_3 : (TopologyByExample.MonotonicallyNormalSpace Unit) → TopologyByExample.HereditarilyCollectionwiseNormalSpace Unit := by
-      intro h1
-      exact (TopologyByExample.hereditaryCollectionwise_of_monotoneNormal : TopologyByExample.HereditarilyCollectionwiseNormalSpace Unit)
-    have v_hereditarily_collectionwise_normal : TopologyByExample.HereditarilyCollectionwiseNormalSpace Unit := (i_3 v_monotonically_normal)
-    have i_4 : (TopologyByExample.HereditarilyCollectionwiseNormalSpace Unit) → TopologyByExample.CollectionwiseNormalSpace Unit := by
-      intro h1
-      exact (TopologyByExample.collectionwise_of_hereditary : TopologyByExample.CollectionwiseNormalSpace Unit)
-    have v_collectionwise_normal : TopologyByExample.CollectionwiseNormalSpace Unit := (i_4 v_hereditarily_collectionwise_normal)
-    have i_5 : (TopologyByExample.CollectionwiseNormalSpace Unit) → TopologyByExample.CollectionwiseHausdorffSpace Unit := by
-      intro h1
-      exact (TopologyByExample.collectionwiseHausdorff_of_collectionwise : TopologyByExample.CollectionwiseHausdorffSpace Unit)
-    have v_collectionwise_hausdorff : TopologyByExample.CollectionwiseHausdorffSpace Unit := (i_5 v_collectionwise_normal)
+      exact (TopologyByExample.LocalHomotopy.semi_of_weak h1 : TopologyByExample.LocalHomotopy.SemiContractible (Unit))
+    have v_semilocally_contractible : TopologyByExample.LocalHomotopy.SemiContractible (Unit) := (i_3 v_weakly_locally_contractible)
+    have i_4 : (TopologyByExample.PunctiformSpace Unit) → (TopologyByExample.LocalHomotopy.SemiContractible (Unit)) → TopologyByExample.CollectionwiseHausdorffSpace Unit := by
+      intro h1 h2
+      exact (Classical.byContradiction (fun hn ↦ @TopologyByExample.ForbiddenTriples.T069 _ _ hn inferInstance h2) : TopologyByExample.CollectionwiseHausdorffSpace Unit)
+    have v_collectionwise_hausdorff : TopologyByExample.CollectionwiseHausdorffSpace Unit := (i_4 v_punctiform v_semilocally_contractible)
     exact v_collectionwise_hausdorff
   rcases TopologyByExample.nonempty_homeomorph_empty_or_unit_of_subsingleton (X := X) with h | h
   · exact (TopologyByExample.Homeomorph.collectionwiseHausdorff_iff h.some).2 s1
@@ -5434,23 +6421,26 @@ example (X : Type u) [TopologicalSpace X] [Subsingleton X] :
     have v_collectionwise_normal : TopologyByExample.CollectionwiseNormalSpace Empty := (i_4 v_hereditarily_collectionwise_normal)
     exact v_collectionwise_normal
   have s2 : TopologyByExample.CollectionwiseNormalSpace Unit := by
+    have v_locally_n_euclidean : TopologyByExample.LocalModels.Fixed false Unit := TopologyByExample.LocalModels.point
+    have v_fixed_point_property : TopologyByExample.FixedPointProperty Unit := TopologyByExample.PolishSpaces.fixedPointProperty_of_unique
     have v_embeddable_in_real_line : TopologyByExample.EmbeddableInRealLine Unit := TopologyByExample.PolishSpaces.embeddableInRealLine_of_subsingleton
-    have i_1 : (TopologyByExample.EmbeddableInRealLine Unit) → TopologicalSpace.MetrizableSpace Unit := by
-      intro h1
-      exact (TopologyByExample.embeddableInRealLine_metrizable : TopologicalSpace.MetrizableSpace Unit)
-    have v_metrizable : TopologicalSpace.MetrizableSpace Unit := (i_1 v_embeddable_in_real_line)
-    have i_2 : (TopologicalSpace.MetrizableSpace Unit) → TopologyByExample.MonotonicallyNormalSpace Unit := by
-      intro h1
-      exact (TopologyByExample.monotoneNormal_of_metrizable : TopologyByExample.MonotonicallyNormalSpace Unit)
-    have v_monotonically_normal : TopologyByExample.MonotonicallyNormalSpace Unit := (i_2 v_metrizable)
-    have i_3 : (TopologyByExample.MonotonicallyNormalSpace Unit) → TopologyByExample.HereditarilyCollectionwiseNormalSpace Unit := by
-      intro h1
-      exact (TopologyByExample.hereditaryCollectionwise_of_monotoneNormal : TopologyByExample.HereditarilyCollectionwiseNormalSpace Unit)
-    have v_hereditarily_collectionwise_normal : TopologyByExample.HereditarilyCollectionwiseNormalSpace Unit := (i_3 v_monotonically_normal)
-    have i_4 : (TopologyByExample.HereditarilyCollectionwiseNormalSpace Unit) → TopologyByExample.CollectionwiseNormalSpace Unit := by
-      intro h1
-      exact (TopologyByExample.collectionwise_of_hereditary : TopologyByExample.CollectionwiseNormalSpace Unit)
-    have v_collectionwise_normal : TopologyByExample.CollectionwiseNormalSpace Unit := (i_4 v_hereditarily_collectionwise_normal)
+    have i_1 : (TopologyByExample.FixedPointProperty Unit) → (TopologyByExample.EmbeddableInRealLine Unit) → CompactSpace Unit := by
+      intro h1 h2
+      exact (TopologyByExample.PolishSpaces.fixedPointProperty_embeddableInRealLine_compact : CompactSpace Unit)
+    have v_compact : CompactSpace Unit := (i_1 v_fixed_point_property v_embeddable_in_real_line)
+    have v_rigid : TopologyByExample.RigidSpace Unit := TopologyByExample.PolishSpaces.rigid_of_subsingleton
+    have i_2 : (TopologyByExample.EmbeddableInRealLine Unit) → (¬(TopologyByExample.PunctiformSpace Unit)) → ¬(TopologyByExample.RigidSpace Unit) := by
+      intro h1 h2
+      exact (TopologyByExample.PolishSpaces.embeddableInRealLine_not_punctiform_not_rigid h2 : ¬(TopologyByExample.RigidSpace Unit))
+    have v_punctiform : TopologyByExample.PunctiformSpace Unit := Classical.byContradiction fun hj ↦ (i_2 v_embeddable_in_real_line hj) v_rigid
+    have i_3 : (CompactSpace Unit) → (TopologyByExample.PunctiformSpace Unit) → TotallyDisconnectedSpace Unit := by
+      intro h1 h2
+      exact (TopologyByExample.compact_punctiform_totallyDisconnected : TotallyDisconnectedSpace Unit)
+    have v_totally_disconnected : TotallyDisconnectedSpace Unit := (i_3 v_compact v_punctiform)
+    have i_4 : (TopologyByExample.LocalModels.Fixed false Unit) → (TotallyDisconnectedSpace Unit) → TopologyByExample.CollectionwiseNormalSpace Unit := by
+      intro h1 h2
+      exact (Classical.byContradiction (fun hn ↦ @TopologyByExample.ForbiddenTriples.T442 _ _ hn h1 inferInstance) : TopologyByExample.CollectionwiseNormalSpace Unit)
+    have v_collectionwise_normal : TopologyByExample.CollectionwiseNormalSpace Unit := (i_4 v_locally_n_euclidean v_totally_disconnected)
     exact v_collectionwise_normal
   rcases TopologyByExample.nonempty_homeomorph_empty_or_unit_of_subsingleton (X := X) with h | h
   · exact (TopologyByExample.Homeomorph.collectionwiseNormal_iff h.some).2 s1
@@ -5946,41 +6936,38 @@ example (X : Type u) [TopologicalSpace X] [Subsingleton X] :
     have v_cosmic : (RegularSpace Empty ∧ T2Space Empty) ∧ TopologyByExample.CountableNetwork Empty := (i_8 v_regular_hausdorff v_countable_network)
     exact v_cosmic
   have s2 : (RegularSpace Unit ∧ T2Space Unit) ∧ TopologyByExample.CountableNetwork Unit := by
-    have v_admits_topological_group_structure : TopologyByExample.AdmitsTopologicalGroupStructure Unit := TopologyByExample.PolishSpaces.admitsTopologicalGroupStructure_of_unique
-    have i_1 : (TopologyByExample.AdmitsTopologicalGroupStructure Unit) → CompletelyRegularSpace Unit := by
-      intro h1
-      exact (TopologyByExample.completelyRegularSpace_of_admitsGroup : CompletelyRegularSpace Unit)
-    have v_completely_regular : CompletelyRegularSpace Unit := (i_1 v_admits_topological_group_structure)
-    have i_2 : (CompletelyRegularSpace Unit) → RegularSpace Unit := by
-      intro h1
-      exact (inferInstance : RegularSpace Unit)
-    have v_regular : RegularSpace Unit := (i_2 v_completely_regular)
-    have v_cw_complex : TopologyByExample.CWComplexSpace Unit := TopologyByExample.CWManifolds.unit_cwComplexSpace
-    have i_3 : (TopologyByExample.CWComplexSpace Unit) → T2Space Unit := by
-      intro h1
-      exact (TopologyByExample.CWComplexes.cw_t2 : T2Space Unit)
-    have v_t2 : T2Space Unit := (i_3 v_cw_complex)
-    have i_4 : (RegularSpace Unit) → (T2Space Unit) → RegularSpace Unit ∧ T2Space Unit := by
+    have v_embeddable_in_real_line : TopologyByExample.EmbeddableInRealLine Unit := TopologyByExample.PolishSpaces.embeddableInRealLine_of_subsingleton
+    have v_rigid : TopologyByExample.RigidSpace Unit := TopologyByExample.PolishSpaces.rigid_of_subsingleton
+    have i_1 : (TopologyByExample.EmbeddableInRealLine Unit) → (¬(TopologyByExample.PunctiformSpace Unit)) → ¬(TopologyByExample.RigidSpace Unit) := by
       intro h1 h2
-      exact (TopologyByExample.PropertyCombinations.RegularHausdorff.intro : RegularSpace Unit ∧ T2Space Unit)
-    have v_regular_hausdorff : RegularSpace Unit ∧ T2Space Unit := (i_4 v_regular v_t2)
+      exact (TopologyByExample.PolishSpaces.embeddableInRealLine_not_punctiform_not_rigid h2 : ¬(TopologyByExample.RigidSpace Unit))
+    have v_punctiform : TopologyByExample.PunctiformSpace Unit := Classical.byContradiction fun hj ↦ (i_1 v_embeddable_in_real_line hj) v_rigid
+    have v_contractible : ContractibleSpace Unit := TopologyByExample.PolishSpaces.unit_contractible
+    have i_2 : (ContractibleSpace Unit) → TopologyByExample.LocalHomotopy.WeakLocalContractible (Unit) := by
+      intro h1
+      exact (TopologyByExample.LocalHomotopy.weak_of_contractible : TopologyByExample.LocalHomotopy.WeakLocalContractible (Unit))
+    have v_weakly_locally_contractible : TopologyByExample.LocalHomotopy.WeakLocalContractible (Unit) := (i_2 v_contractible)
+    have i_3 : (TopologyByExample.PunctiformSpace Unit) → (TopologyByExample.LocalHomotopy.WeakLocalContractible (Unit)) → RegularSpace Unit ∧ T2Space Unit := by
+      intro h1 h2
+      exact (Classical.byContradiction (fun hn ↦ @TopologyByExample.ForbiddenTriples.T643 _ _ inferInstance hn h2) : RegularSpace Unit ∧ T2Space Unit)
+    have v_regular_hausdorff : RegularSpace Unit ∧ T2Space Unit := (i_3 v_punctiform v_weakly_locally_contractible)
     have v_subsingleton : Subsingleton Unit := inferInstance
-    have i_5 : (Subsingleton Unit) → Finite Unit := by
+    have i_4 : (Subsingleton Unit) → Finite Unit := by
       intro h1
       exact (inferInstance : Finite Unit)
-    have v_finite : Finite Unit := (i_5 v_subsingleton)
-    have i_6 : (Finite Unit) → Countable Unit := by
+    have v_finite : Finite Unit := (i_4 v_subsingleton)
+    have i_5 : (Finite Unit) → Countable Unit := by
       intro h1
       exact (inferInstance : Countable Unit)
-    have v_countable : Countable Unit := (i_6 v_finite)
-    have i_7 : (Countable Unit) → TopologyByExample.CountableNetwork Unit := by
+    have v_countable : Countable Unit := (i_5 v_finite)
+    have i_6 : (Countable Unit) → TopologyByExample.CountableNetwork Unit := by
       intro h1
       exact (TopologyByExample.CountableNetwork.of_countable : TopologyByExample.CountableNetwork Unit)
-    have v_countable_network : TopologyByExample.CountableNetwork Unit := (i_7 v_countable)
-    have i_8 : (RegularSpace Unit ∧ T2Space Unit) → (TopologyByExample.CountableNetwork Unit) → (RegularSpace Unit ∧ T2Space Unit) ∧ TopologyByExample.CountableNetwork Unit := by
+    have v_countable_network : TopologyByExample.CountableNetwork Unit := (i_6 v_countable)
+    have i_7 : (RegularSpace Unit ∧ T2Space Unit) → (TopologyByExample.CountableNetwork Unit) → (RegularSpace Unit ∧ T2Space Unit) ∧ TopologyByExample.CountableNetwork Unit := by
       intro h1 h2
       exact (TopologyByExample.Networks.Cosmic.intro h1 : (RegularSpace Unit ∧ T2Space Unit) ∧ TopologyByExample.CountableNetwork Unit)
-    have v_cosmic : (RegularSpace Unit ∧ T2Space Unit) ∧ TopologyByExample.CountableNetwork Unit := (i_8 v_regular_hausdorff v_countable_network)
+    have v_cosmic : (RegularSpace Unit ∧ T2Space Unit) ∧ TopologyByExample.CountableNetwork Unit := (i_7 v_regular_hausdorff v_countable_network)
     exact v_cosmic
   rcases TopologyByExample.nonempty_homeomorph_empty_or_unit_of_subsingleton (X := X) with h | h
   · exact (TopologyByExample.Networks.Cosmic.invariant h.some).2 s1
@@ -6583,34 +7570,48 @@ example (X : Type u) [TopologicalSpace X] [Subsingleton X] :
     ¬(TopologyByExample.CutPointSpace X) := by
   have s1 : ¬(TopologyByExample.CutPointSpace Empty) := by
     have v_subsingleton : Subsingleton Empty := inferInstance
-    have i_1 : (Subsingleton Empty) → TopologyByExample.BiconnectedSpace Empty := by
+    have i_1 : (Subsingleton Empty) → Finite Empty := by
       intro h1
-      exact (inferInstance : TopologyByExample.BiconnectedSpace Empty)
-    have v_biconnected : TopologyByExample.BiconnectedSpace Empty := (i_1 v_subsingleton)
-    have v_has_dispersion_point : ¬(TopologyByExample.HasDispersionPoint Empty) := TopologyByExample.not_hasDispersionPoint_of_isEmpty
-    have i_2 : (TopologyByExample.BiconnectedSpace Empty) → (TopologyByExample.HasCutPoint Empty) → TopologyByExample.HasDispersionPoint Empty := by
+      exact (inferInstance : Finite Empty)
+    have v_finite : Finite Empty := (i_1 v_subsingleton)
+    have i_2 : (Finite Empty) → CompactSpace Empty := by
+      intro h1
+      exact (Finite.compactSpace : CompactSpace Empty)
+    have v_compact : CompactSpace Empty := (i_2 v_finite)
+    have v_cw_complex : TopologyByExample.CWComplexSpace Empty := TopologyByExample.empty_cwComplexSpace
+    have i_3 : (TopologyByExample.CWComplexSpace Empty) → T2Space Empty := by
+      intro h1
+      exact (TopologyByExample.CWComplexes.cw_t2 : T2Space Empty)
+    have v_t2 : T2Space Empty := (i_3 v_cw_complex)
+    have i_4 : (T2Space Empty) → T1Space Empty := by
+      intro h1
+      exact (inferInstance : T1Space Empty)
+    have v_t1 : T1Space Empty := (i_4 v_t2)
+    have i_5 : (CompactSpace Empty) → (T1Space Empty) → ¬(TopologyByExample.CutPointSpace Empty) := by
       intro h1 h2
-      exact (TopologyByExample.BiconnectedSpace.hasDispersionPoint_of_hasCutPoint : TopologyByExample.HasDispersionPoint Empty)
-    have v_has_cut_point : ¬(TopologyByExample.HasCutPoint Empty) := fun hj ↦ v_has_dispersion_point (i_2 v_biconnected hj)
-    have i_3 : (TopologyByExample.CutPointSpace Empty) → TopologyByExample.HasCutPoint Empty := by
-      intro h1
-      exact (TopologyByExample.CutPointSpace.hasCutPoint : TopologyByExample.HasCutPoint Empty)
-    have v_cut_point_space : ¬(TopologyByExample.CutPointSpace Empty) := fun hj ↦ v_has_cut_point (i_3 hj)
+      exact (TopologyByExample.ForbiddenTriples.not_cutPointSpace_of_compact_t1 : ¬(TopologyByExample.CutPointSpace Empty))
+    have v_cut_point_space : ¬(TopologyByExample.CutPointSpace Empty) := (i_5 v_compact v_t1)
     exact v_cut_point_space
   have s2 : ¬(TopologyByExample.CutPointSpace Unit) := by
-    have v_subsingleton : Subsingleton Unit := inferInstance
-    have i_1 : (3 ≤ Cardinal.mk Unit) → ¬(Subsingleton Unit) := by
+    have v_fixed_point_property : TopologyByExample.FixedPointProperty Unit := TopologyByExample.PolishSpaces.fixedPointProperty_of_unique
+    have v_embeddable_in_real_line : TopologyByExample.EmbeddableInRealLine Unit := TopologyByExample.PolishSpaces.embeddableInRealLine_of_subsingleton
+    have i_1 : (TopologyByExample.FixedPointProperty Unit) → (TopologyByExample.EmbeddableInRealLine Unit) → CompactSpace Unit := by
+      intro h1 h2
+      exact (TopologyByExample.PolishSpaces.fixedPointProperty_embeddableInRealLine_compact : CompactSpace Unit)
+    have v_compact : CompactSpace Unit := (i_1 v_fixed_point_property v_embeddable_in_real_line)
+    have v_cw_complex : TopologyByExample.CWComplexSpace Unit := TopologyByExample.CWManifolds.unit_cwComplexSpace
+    have i_2 : (TopologyByExample.CWComplexSpace Unit) → T2Space Unit := by
       intro h1
-      exact (TopologyByExample.SmallCardinalities.not_subsingleton h1 : ¬(Subsingleton Unit))
-    have v_at_least_three_points : ¬(3 ≤ Cardinal.mk Unit) := fun hj ↦ (i_1 hj) v_subsingleton
-    have i_2 : (TopologyByExample.HasCutPoint Unit) → 3 ≤ Cardinal.mk Unit := by
+      exact (TopologyByExample.CWComplexes.cw_t2 : T2Space Unit)
+    have v_t2 : T2Space Unit := (i_2 v_cw_complex)
+    have i_3 : (T2Space Unit) → T1Space Unit := by
       intro h1
-      exact (TopologyByExample.SmallCardinalities.three_of_hasCutPoint : 3 ≤ Cardinal.mk Unit)
-    have v_has_cut_point : ¬(TopologyByExample.HasCutPoint Unit) := fun hj ↦ v_at_least_three_points (i_2 hj)
-    have i_3 : (TopologyByExample.CutPointSpace Unit) → TopologyByExample.HasCutPoint Unit := by
-      intro h1
-      exact (TopologyByExample.CutPointSpace.hasCutPoint : TopologyByExample.HasCutPoint Unit)
-    have v_cut_point_space : ¬(TopologyByExample.CutPointSpace Unit) := fun hj ↦ v_has_cut_point (i_3 hj)
+      exact (inferInstance : T1Space Unit)
+    have v_t1 : T1Space Unit := (i_3 v_t2)
+    have i_4 : (CompactSpace Unit) → (T1Space Unit) → ¬(TopologyByExample.CutPointSpace Unit) := by
+      intro h1 h2
+      exact (TopologyByExample.ForbiddenTriples.not_cutPointSpace_of_compact_t1 : ¬(TopologyByExample.CutPointSpace Unit))
+    have v_cut_point_space : ¬(TopologyByExample.CutPointSpace Unit) := (i_4 v_compact v_t1)
     exact v_cut_point_space
   rcases TopologyByExample.nonempty_homeomorph_empty_or_unit_of_subsingleton (X := X) with h | h
   · exact fun hx ↦ s1 ((TopologyByExample.Homeomorph.cutPointSpace_iff h.some).1 hx)
@@ -7749,31 +8750,25 @@ example (X : Type u) [TopologicalSpace X] [Subsingleton X] :
 example (X : Type u) [TopologicalSpace X] [Subsingleton X] :
     TopologyByExample.CompactTests.Hemicompact X := by
   have s1 : TopologyByExample.CompactTests.Hemicompact Empty := by
-    have v_subsingleton : Subsingleton Empty := inferInstance
-    have i_1 : (Subsingleton Empty) → DiscreteTopology Empty := by
+    have v_homogeneous : TopologyByExample.HomogeneousSpace Empty := TopologyByExample.PolishSpaces.homogeneous_of_isEmpty
+    have i_1 : (TopologyByExample.HomogeneousSpace Empty) → TopologyByExample.FinitelyManyOrbitsSpace Empty := by
       intro h1
-      exact (inferInstance : DiscreteTopology Empty)
-    have v_discrete : DiscreteTopology Empty := (i_1 v_subsingleton)
-    have i_2 : (DiscreteTopology Empty) → WeaklyLocallyCompactSpace Empty := by
-      intro h1
-      exact (inferInstance : WeaklyLocallyCompactSpace Empty)
-    have v_weakly_locally_compact : WeaklyLocallyCompactSpace Empty := (i_2 v_discrete)
-    have i_3 : (Subsingleton Empty) → Finite Empty := by
-      intro h1
-      exact (inferInstance : Finite Empty)
-    have v_finite : Finite Empty := (i_3 v_subsingleton)
-    have i_4 : (Finite Empty) → CompactSpace Empty := by
-      intro h1
-      exact (Finite.compactSpace : CompactSpace Empty)
-    have v_compact : CompactSpace Empty := (i_4 v_finite)
-    have i_5 : (CompactSpace Empty) → SigmaCompactSpace Empty := by
-      intro h1
-      exact (inferInstance : SigmaCompactSpace Empty)
-    have v_sigma_compact : SigmaCompactSpace Empty := (i_5 v_compact)
-    have i_6 : (WeaklyLocallyCompactSpace Empty) → (SigmaCompactSpace Empty) → TopologyByExample.CompactTests.Hemicompact Empty := by
+      exact (TopologyByExample.HomeoGroups.homogeneous_finitelyManyOrbits : TopologyByExample.FinitelyManyOrbitsSpace Empty)
+    have v_finitely_many_orbits : TopologyByExample.FinitelyManyOrbitsSpace Empty := (i_1 v_homogeneous)
+    have v_rigid : TopologyByExample.RigidSpace Empty := TopologyByExample.PolishSpaces.rigid_of_isEmpty
+    have i_2 : (TopologyByExample.FinitelyManyOrbitsSpace Empty) → (TopologyByExample.RigidSpace Empty) → TopologyByExample.CoverGames.Wins .compact .fin .sequence Empty := by
       intro h1 h2
-      exact (TopologyByExample.CompactTests.weak_sigma_hemi : TopologyByExample.CompactTests.Hemicompact Empty)
-    have v_hemicompact : TopologyByExample.CompactTests.Hemicompact Empty := (i_6 v_weakly_locally_compact v_sigma_compact)
+      exact (Classical.byContradiction (fun hn ↦ @TopologyByExample.ForbiddenTriples.T834 _ _ inferInstance hn inferInstance) : TopologyByExample.CoverGames.Wins .compact .fin .sequence Empty)
+    have v_k_menger : TopologyByExample.CoverGames.Wins .compact .fin .sequence Empty := (i_2 v_finitely_many_orbits v_rigid)
+    have v_embeddable_in_real_line : TopologyByExample.EmbeddableInRealLine Empty := TopologyByExample.PolishSpaces.embeddableInRealLine_of_isEmpty
+    have i_3 : (TopologyByExample.EmbeddableInRealLine Empty) → TopologicalSpace.MetrizableSpace Empty := by
+      intro h1
+      exact (TopologyByExample.embeddableInRealLine_metrizable : TopologicalSpace.MetrizableSpace Empty)
+    have v_metrizable : TopologicalSpace.MetrizableSpace Empty := (i_3 v_embeddable_in_real_line)
+    have i_4 : (TopologyByExample.CoverGames.Wins .compact .fin .sequence Empty) → (TopologicalSpace.MetrizableSpace Empty) → TopologyByExample.CompactTests.Hemicompact Empty := by
+      intro h1 h2
+      exact (Classical.byContradiction (fun hn ↦ @TopologyByExample.ForbiddenTriples.T018 _ _ hn h1 inferInstance) : TopologyByExample.CompactTests.Hemicompact Empty)
+    have v_hemicompact : TopologyByExample.CompactTests.Hemicompact Empty := (i_4 v_k_menger v_metrizable)
     exact v_hemicompact
   have s2 : TopologyByExample.CompactTests.Hemicompact Unit := by
     have v_fixed_point_property : TopologyByExample.FixedPointProperty Unit := TopologyByExample.PolishSpaces.fixedPointProperty_of_unique
@@ -8110,6 +9105,64 @@ example (X : Type u) [TopologicalSpace X] [Subsingleton X] :
   rcases TopologyByExample.nonempty_homeomorph_empty_or_unit_of_subsingleton (X := X) with h | h
   · exact (TopologyByExample.Homeomorph.indiscreteTopology_iff h.some).2 s1
   · exact (TopologyByExample.Homeomorph.indiscreteTopology_iff h.some).2 s2
+-- subsingleton-characterisation ⇒ k-lindelof
+example (X : Type u) [TopologicalSpace X] [Subsingleton X] :
+    TopologyByExample.CoverGames.CountableSubcover .compact X := by
+  have s1 : TopologyByExample.CoverGames.CountableSubcover .compact Empty := by
+    have v_embeddable_in_real_line : TopologyByExample.EmbeddableInRealLine Empty := TopologyByExample.PolishSpaces.embeddableInRealLine_of_isEmpty
+    have i_1 : (TopologyByExample.EmbeddableInRealLine Empty) → SecondCountableTopology Empty := by
+      intro h1
+      exact (TopologyByExample.embeddableInRealLine_secondCountable : SecondCountableTopology Empty)
+    have v_second_countable : SecondCountableTopology Empty := (i_1 v_embeddable_in_real_line)
+    have i_2 : (SecondCountableTopology Empty) → TopologyByExample.CoverGames.CountableSubcover .compact Empty := by
+      intro h1
+      exact (Classical.byContradiction (fun hn ↦ @TopologyByExample.ForbiddenTriples.k4_1 _ _ inferInstance hn) : TopologyByExample.CoverGames.CountableSubcover .compact Empty)
+    have v_k_lindelof : TopologyByExample.CoverGames.CountableSubcover .compact Empty := (i_2 v_second_countable)
+    exact v_k_lindelof
+  have s2 : TopologyByExample.CoverGames.CountableSubcover .compact Unit := by
+    have v_embeddable_in_real_line : TopologyByExample.EmbeddableInRealLine Unit := TopologyByExample.PolishSpaces.embeddableInRealLine_of_subsingleton
+    have i_1 : (TopologyByExample.EmbeddableInRealLine Unit) → SecondCountableTopology Unit := by
+      intro h1
+      exact (TopologyByExample.embeddableInRealLine_secondCountable : SecondCountableTopology Unit)
+    have v_second_countable : SecondCountableTopology Unit := (i_1 v_embeddable_in_real_line)
+    have i_2 : (SecondCountableTopology Unit) → TopologyByExample.CoverGames.CountableSubcover .compact Unit := by
+      intro h1
+      exact (Classical.byContradiction (fun hn ↦ @TopologyByExample.ForbiddenTriples.k4_1 _ _ inferInstance hn) : TopologyByExample.CoverGames.CountableSubcover .compact Unit)
+    have v_k_lindelof : TopologyByExample.CoverGames.CountableSubcover .compact Unit := (i_2 v_second_countable)
+    exact v_k_lindelof
+  rcases TopologyByExample.nonempty_homeomorph_empty_or_unit_of_subsingleton (X := X) with h | h
+  · exact (TopologyByExample.CoverGames.countableSubcover_iff h.some).2 s1
+  · exact (TopologyByExample.CoverGames.countableSubcover_iff h.some).2 s2
+-- subsingleton-characterisation ⇒ k-menger
+example (X : Type u) [TopologicalSpace X] [Subsingleton X] :
+    TopologyByExample.CoverGames.Wins .compact .fin .sequence X := by
+  have s1 : TopologyByExample.CoverGames.Wins .compact .fin .sequence Empty := by
+    have v_homogeneous : TopologyByExample.HomogeneousSpace Empty := TopologyByExample.PolishSpaces.homogeneous_of_isEmpty
+    have i_1 : (TopologyByExample.HomogeneousSpace Empty) → TopologyByExample.FinitelyManyOrbitsSpace Empty := by
+      intro h1
+      exact (TopologyByExample.HomeoGroups.homogeneous_finitelyManyOrbits : TopologyByExample.FinitelyManyOrbitsSpace Empty)
+    have v_finitely_many_orbits : TopologyByExample.FinitelyManyOrbitsSpace Empty := (i_1 v_homogeneous)
+    have v_rigid : TopologyByExample.RigidSpace Empty := TopologyByExample.PolishSpaces.rigid_of_isEmpty
+    have i_2 : (TopologyByExample.FinitelyManyOrbitsSpace Empty) → (TopologyByExample.RigidSpace Empty) → TopologyByExample.CoverGames.Wins .compact .fin .sequence Empty := by
+      intro h1 h2
+      exact (Classical.byContradiction (fun hn ↦ @TopologyByExample.ForbiddenTriples.T834 _ _ inferInstance hn inferInstance) : TopologyByExample.CoverGames.Wins .compact .fin .sequence Empty)
+    have v_k_menger : TopologyByExample.CoverGames.Wins .compact .fin .sequence Empty := (i_2 v_finitely_many_orbits v_rigid)
+    exact v_k_menger
+  have s2 : TopologyByExample.CoverGames.Wins .compact .fin .sequence Unit := by
+    have v_subsingleton : Subsingleton Unit := inferInstance
+    have i_1 : (Subsingleton Unit) → TopologyByExample.BiconnectedSpace Unit := by
+      intro h1
+      exact (inferInstance : TopologyByExample.BiconnectedSpace Unit)
+    have v_biconnected : TopologyByExample.BiconnectedSpace Unit := (i_1 v_subsingleton)
+    have v_locally_n_euclidean : TopologyByExample.LocalModels.Fixed false Unit := TopologyByExample.LocalModels.point
+    have i_2 : (TopologyByExample.BiconnectedSpace Unit) → (TopologyByExample.LocalModels.Fixed false Unit) → TopologyByExample.CoverGames.Wins .compact .fin .sequence Unit := by
+      intro h1 h2
+      exact (Classical.byContradiction (fun hn ↦ @TopologyByExample.ForbiddenTriples.T829 _ _ inferInstance hn h2) : TopologyByExample.CoverGames.Wins .compact .fin .sequence Unit)
+    have v_k_menger : TopologyByExample.CoverGames.Wins .compact .fin .sequence Unit := (i_2 v_biconnected v_locally_n_euclidean)
+    exact v_k_menger
+  rcases TopologyByExample.nonempty_homeomorph_empty_or_unit_of_subsingleton (X := X) with h | h
+  · exact (TopologyByExample.CoverGames.wins_iff h.some).2 s1
+  · exact (TopologyByExample.CoverGames.wins_iff h.some).2 s2
 -- subsingleton-characterisation ⇒ k-omega-1-space
 example (X : Type u) [TopologicalSpace X] [Subsingleton X] :
     TopologyByExample.CompactTests.KOmega false X := by
@@ -8202,6 +9255,59 @@ example (X : Type u) [TopologicalSpace X] [Subsingleton X] :
   rcases TopologyByExample.nonempty_homeomorph_empty_or_unit_of_subsingleton (X := X) with h | h
   · exact (TopologyByExample.CompactTests.omega_iff h.some).2 s1
   · exact (TopologyByExample.CompactTests.omega_iff h.some).2 s2
+-- subsingleton-characterisation ⇒ k-rothberger
+example (X : Type u) [TopologicalSpace X] [Subsingleton X] :
+    TopologyByExample.CoverGames.Wins .compact .one .sequence X := by
+  have s1 : TopologyByExample.CoverGames.Wins .compact .one .sequence Empty := by
+    have v_subsingleton : Subsingleton Empty := inferInstance
+    have i_1 : (Subsingleton Empty) → Finite Empty := by
+      intro h1
+      exact (inferInstance : Finite Empty)
+    have v_finite : Finite Empty := (i_1 v_subsingleton)
+    have i_2 : (Finite Empty) → TopologyByExample.AnticompactSpace Empty := by
+      intro h1
+      exact (TopologyByExample.AnticompactSpace.of_finite : TopologyByExample.AnticompactSpace Empty)
+    have v_anticompact : TopologyByExample.AnticompactSpace Empty := (i_2 v_finite)
+    have i_3 : (Finite Empty) → Countable Empty := by
+      intro h1
+      exact (inferInstance : Countable Empty)
+    have v_countable : Countable Empty := (i_3 v_finite)
+    have i_4 : (Countable Empty) → TopologyByExample.CoverGames.Wins .omega .one .sequence Empty := by
+      intro h1
+      exact (Classical.byContradiction (fun hn ↦ @TopologyByExample.ForbiddenTriples.k3_1 _ _ inferInstance hn) : TopologyByExample.CoverGames.Wins .omega .one .sequence Empty)
+    have v_omega_rothberger : TopologyByExample.CoverGames.Wins .omega .one .sequence Empty := (i_4 v_countable)
+    have i_5 : (TopologyByExample.AnticompactSpace Empty) → (TopologyByExample.CoverGames.Wins .omega .one .sequence Empty) → TopologyByExample.CoverGames.Wins .compact .one .sequence Empty := by
+      intro h1 h2
+      exact (Classical.byContradiction (fun hn ↦ @TopologyByExample.ForbiddenTriples.k13_2 _ _ inferInstance h2 hn) : TopologyByExample.CoverGames.Wins .compact .one .sequence Empty)
+    have v_k_rothberger : TopologyByExample.CoverGames.Wins .compact .one .sequence Empty := (i_5 v_anticompact v_omega_rothberger)
+    exact v_k_rothberger
+  have s2 : TopologyByExample.CoverGames.Wins .compact .one .sequence Unit := by
+    have v_subsingleton : Subsingleton Unit := inferInstance
+    have i_1 : (Subsingleton Unit) → Finite Unit := by
+      intro h1
+      exact (inferInstance : Finite Unit)
+    have v_finite : Finite Unit := (i_1 v_subsingleton)
+    have i_2 : (Finite Unit) → TopologyByExample.AnticompactSpace Unit := by
+      intro h1
+      exact (TopologyByExample.AnticompactSpace.of_finite : TopologyByExample.AnticompactSpace Unit)
+    have v_anticompact : TopologyByExample.AnticompactSpace Unit := (i_2 v_finite)
+    have i_3 : (Subsingleton Unit) → TopologyByExample.BiconnectedSpace Unit := by
+      intro h1
+      exact (inferInstance : TopologyByExample.BiconnectedSpace Unit)
+    have v_biconnected : TopologyByExample.BiconnectedSpace Unit := (i_3 v_subsingleton)
+    have v_topological_manifold_with_boundary : TopologyByExample.LocalModels.Manifold true Unit := TopologyByExample.ForbiddenTriples.point_manifold
+    have i_4 : (TopologyByExample.BiconnectedSpace Unit) → (TopologyByExample.LocalModels.Manifold true Unit) → TopologyByExample.CoverGames.Wins .omega .one .sequence Unit := by
+      intro h1 h2
+      exact (Classical.byContradiction (fun hn ↦ @TopologyByExample.ForbiddenTriples.T709 _ _ inferInstance hn h2) : TopologyByExample.CoverGames.Wins .omega .one .sequence Unit)
+    have v_omega_rothberger : TopologyByExample.CoverGames.Wins .omega .one .sequence Unit := (i_4 v_biconnected v_topological_manifold_with_boundary)
+    have i_5 : (TopologyByExample.AnticompactSpace Unit) → (TopologyByExample.CoverGames.Wins .omega .one .sequence Unit) → TopologyByExample.CoverGames.Wins .compact .one .sequence Unit := by
+      intro h1 h2
+      exact (Classical.byContradiction (fun hn ↦ @TopologyByExample.ForbiddenTriples.k13_2 _ _ inferInstance h2 hn) : TopologyByExample.CoverGames.Wins .compact .one .sequence Unit)
+    have v_k_rothberger : TopologyByExample.CoverGames.Wins .compact .one .sequence Unit := (i_5 v_anticompact v_omega_rothberger)
+    exact v_k_rothberger
+  rcases TopologyByExample.nonempty_homeomorph_empty_or_unit_of_subsingleton (X := X) with h | h
+  · exact (TopologyByExample.CoverGames.wins_iff h.some).2 s1
+  · exact (TopologyByExample.CoverGames.wins_iff h.some).2 s2
 -- subsingleton-characterisation ⇒ k1-hausdorff
 example (X : Type u) [TopologicalSpace X] [Subsingleton X] :
     TopologyByExample.CompactTests.KOneHausdorff X := by
@@ -8335,31 +9441,32 @@ example (X : Type u) [TopologicalSpace X] [Subsingleton X] :
 example (X : Type u) [TopologicalSpace X] [Subsingleton X] :
     TopologyByExample.CompactTests.KThree X := by
   have s1 : TopologyByExample.CompactTests.KThree Empty := by
+    have v_embeddable_in_real_line : TopologyByExample.EmbeddableInRealLine Empty := TopologyByExample.PolishSpaces.embeddableInRealLine_of_isEmpty
+    have i_1 : (TopologyByExample.EmbeddableInRealLine Empty) → SecondCountableTopology Empty := by
+      intro h1
+      exact (TopologyByExample.embeddableInRealLine_secondCountable : SecondCountableTopology Empty)
+    have v_second_countable : SecondCountableTopology Empty := (i_1 v_embeddable_in_real_line)
+    have i_2 : (SecondCountableTopology Empty) → FirstCountableTopology Empty := by
+      intro h1
+      exact (inferInstance : FirstCountableTopology Empty)
+    have v_first_countable : FirstCountableTopology Empty := (i_2 v_second_countable)
+    have i_3 : (FirstCountableTopology Empty) → FrechetUrysohnSpace Empty := by
+      intro h1
+      exact (inferInstance : FrechetUrysohnSpace Empty)
+    have v_frechet_urysohn : FrechetUrysohnSpace Empty := (i_3 v_first_countable)
     have v_cw_complex : TopologyByExample.CWComplexSpace Empty := TopologyByExample.empty_cwComplexSpace
-    have i_1 : (TopologyByExample.CWComplexSpace Empty) → SequentialSpace Empty := by
-      intro h1
-      exact (TopologyByExample.CWComplexes.cw_sequential : SequentialSpace Empty)
-    have v_sequential : SequentialSpace Empty := (i_1 v_cw_complex)
-    have i_2 : (SequentialSpace Empty) → CompactlyGeneratedSpace Empty := by
-      intro h1
-      exact (TopologyByExample.compactlyGenerated_of_sequential : CompactlyGeneratedSpace Empty)
-    have v_k2_space : CompactlyGeneratedSpace Empty := (i_2 v_sequential)
-    have i_3 : (CompactlyGeneratedSpace Empty) → CompactlyCoherentSpace Empty := by
-      intro h1
-      exact (TopologyByExample.CompactTests.two_one : CompactlyCoherentSpace Empty)
-    have v_k1_space : CompactlyCoherentSpace Empty := (i_3 v_k2_space)
     have i_4 : (TopologyByExample.CWComplexSpace Empty) → T2Space Empty := by
       intro h1
       exact (TopologyByExample.CWComplexes.cw_t2 : T2Space Empty)
     have v_t2 : T2Space Empty := (i_4 v_cw_complex)
-    have i_5 : (T2Space Empty) → TopologyByExample.CompactTests.KOneHausdorff Empty := by
+    have i_5 : (T2Space Empty) → TopologyByExample.KCSquare Empty := by
       intro h1
-      exact (TopologyByExample.CompactTests.t2_k1h : TopologyByExample.CompactTests.KOneHausdorff Empty)
-    have v_k1_hausdorff : TopologyByExample.CompactTests.KOneHausdorff Empty := (i_5 v_t2)
-    have i_6 : (CompactlyCoherentSpace Empty) → (TopologyByExample.CompactTests.KOneHausdorff Empty) → TopologyByExample.CompactTests.KThree Empty := by
+      exact (TopologyByExample.kcSquare_of_t2Space : TopologyByExample.KCSquare Empty)
+    have v_kc_square : TopologyByExample.KCSquare Empty := (i_5 v_t2)
+    have i_6 : (FrechetUrysohnSpace Empty) → (TopologyByExample.KCSquare Empty) → TopologyByExample.CompactTests.KThree Empty := by
       intro h1 h2
-      exact (TopologyByExample.CompactTests.one_three : TopologyByExample.CompactTests.KThree Empty)
-    have v_k3_space : TopologyByExample.CompactTests.KThree Empty := (i_6 v_k1_space v_k1_hausdorff)
+      exact (Classical.byContradiction (fun hn ↦ @TopologyByExample.ForbiddenTriples.T368 _ _ inferInstance hn inferInstance) : TopologyByExample.CompactTests.KThree Empty)
+    have v_k3_space : TopologyByExample.CompactTests.KThree Empty := (i_6 v_frechet_urysohn v_kc_square)
     exact v_k3_space
   have s2 : TopologyByExample.CompactTests.KThree Unit := by
     have v_fixed_point_property : TopologyByExample.FixedPointProperty Unit := TopologyByExample.PolishSpaces.fixedPointProperty_of_unique
@@ -8377,18 +9484,14 @@ example (X : Type u) [TopologicalSpace X] [Subsingleton X] :
       intro h1
       exact (TopologyByExample.CWComplexes.cw_t2 : T2Space Unit)
     have v_t2 : T2Space Unit := (i_3 v_cw_complex)
-    have i_4 : (T2Space Unit) → TopologyByExample.CompactTests.KOneHausdorff Unit := by
+    have i_4 : (T2Space Unit) → TopologyByExample.KCSquare Unit := by
       intro h1
-      exact (TopologyByExample.CompactTests.t2_k1h : TopologyByExample.CompactTests.KOneHausdorff Unit)
-    have v_k1_hausdorff : TopologyByExample.CompactTests.KOneHausdorff Unit := (i_4 v_t2)
-    have i_5 : (TopologyByExample.CompactTests.KOmega false Unit) → (TopologyByExample.CompactTests.KOneHausdorff Unit) → TopologyByExample.CompactTests.KOmega true Unit := by
+      exact (TopologyByExample.kcSquare_of_t2Space : TopologyByExample.KCSquare Unit)
+    have v_kc_square : TopologyByExample.KCSquare Unit := (i_4 v_t2)
+    have i_5 : (TopologyByExample.CompactTests.KOmega false Unit) → (TopologyByExample.KCSquare Unit) → TopologyByExample.CompactTests.KThree Unit := by
       intro h1 h2
-      exact (TopologyByExample.CompactTests.omega_strong h1 : TopologyByExample.CompactTests.KOmega true Unit)
-    have v_k_omega_3_space : TopologyByExample.CompactTests.KOmega true Unit := (i_5 v_k_omega_1_space v_k1_hausdorff)
-    have i_6 : (TopologyByExample.CompactTests.KOmega true Unit) → TopologyByExample.CompactTests.KThree Unit := by
-      intro h1
-      exact (TopologyByExample.CompactTests.omega_three h1 : TopologyByExample.CompactTests.KThree Unit)
-    have v_k3_space : TopologyByExample.CompactTests.KThree Unit := (i_6 v_k_omega_3_space)
+      exact (Classical.byContradiction (fun hn ↦ @TopologyByExample.ForbiddenTriples.T202 _ _ h1 hn inferInstance) : TopologyByExample.CompactTests.KThree Unit)
+    have v_k3_space : TopologyByExample.CompactTests.KThree Unit := (i_5 v_k_omega_1_space v_kc_square)
     exact v_k3_space
   rcases TopologyByExample.nonempty_homeomorph_empty_or_unit_of_subsingleton (X := X) with h | h
   · exact (TopologyByExample.CompactTests.three_iff h.some).2 s1
@@ -8449,6 +9552,102 @@ example (X : Type u) [TopologicalSpace X] [Subsingleton X] :
   rcases TopologyByExample.nonempty_homeomorph_empty_or_unit_of_subsingleton (X := X) with h | h
   · exact (TopologyByExample.Homeomorph.kcSquare_iff h.some).2 s1
   · exact (TopologyByExample.Homeomorph.kcSquare_iff h.some).2 s2
+-- subsingleton-characterisation ⇒ lc-one
+example (X : Type u) [TopologicalSpace X] [Subsingleton X] :
+    TopologyByExample.LocalHomotopy.LCOne (X) := by
+  have s1 : TopologyByExample.LocalHomotopy.LCOne (Empty) := by
+    have v_subsingleton : Subsingleton Empty := inferInstance
+    have i_1 : (Subsingleton Empty) → TopologyByExample.ArcConnectedSpace Empty := by
+      intro h1
+      exact (inferInstance : TopologyByExample.ArcConnectedSpace Empty)
+    have v_arc_connected : TopologyByExample.ArcConnectedSpace Empty := (i_1 v_subsingleton)
+    have v_embeddable_in_real_line : TopologyByExample.EmbeddableInRealLine Empty := TopologyByExample.PolishSpaces.embeddableInRealLine_of_isEmpty
+    have v_nowhere_locally_compact : TopologyByExample.NowhereLocallyCompactSpace Empty := TopologyByExample.PolishSpaces.nowhereLocallyCompact_of_isEmpty
+    have i_2 : (TopologyByExample.EmbeddableInRealLine Empty) → (TopologyByExample.NowhereLocallyCompactSpace Empty) → ZeroDimensionalSpace Empty := by
+      intro h1 h2
+      exact (TopologyByExample.PolishSpaces.embeddableInRealLine_nowhereLocallyCompact_zeroDimensional : ZeroDimensionalSpace Empty)
+    have v_zero_dimensional : ZeroDimensionalSpace Empty := (i_2 v_embeddable_in_real_line v_nowhere_locally_compact)
+    have i_3 : (TopologyByExample.ArcConnectedSpace Empty) → (ZeroDimensionalSpace Empty) → TopologyByExample.LocalHomotopy.LocalSimple (Empty) := by
+      intro h1 h2
+      exact (Classical.byContradiction (fun hn ↦ @TopologyByExample.ForbiddenTriples.T656 _ _ inferInstance hn inferInstance) : TopologyByExample.LocalHomotopy.LocalSimple (Empty))
+    have v_locally_simply_connected : TopologyByExample.LocalHomotopy.LocalSimple (Empty) := (i_3 v_arc_connected v_zero_dimensional)
+    have i_4 : (TopologyByExample.LocalHomotopy.LocalSimple (Empty)) → TopologyByExample.LocalHomotopy.LCOne (Empty) := by
+      intro h1
+      exact (TopologyByExample.LocalHomotopy.one_of_simple h1 : TopologyByExample.LocalHomotopy.LCOne (Empty))
+    have v_lc_one : TopologyByExample.LocalHomotopy.LCOne (Empty) := (i_4 v_locally_simply_connected)
+    exact v_lc_one
+  have s2 : TopologyByExample.LocalHomotopy.LCOne (Unit) := by
+    have v_subsingleton : Subsingleton Unit := inferInstance
+    have c_nonempty : Nonempty Unit := inferInstance
+    have i_1 : (Subsingleton Unit) → (Nonempty Unit) → TopologyByExample.HasDispersionPoint Unit := by
+      intro h1 c1
+      exact (inferInstance : TopologyByExample.HasDispersionPoint Unit)
+    have v_has_dispersion_point : TopologyByExample.HasDispersionPoint Unit := (i_1 v_subsingleton c_nonempty)
+    have i_2 : (Subsingleton Unit) → TopologyByExample.StronglyTwoHomogeneousSpace Unit := by
+      intro h1
+      exact (TopologyByExample.HomeoGroups.subsingleton_stronglyTwoHomogeneousSpace : TopologyByExample.StronglyTwoHomogeneousSpace Unit)
+    have v_strongly_2_homogeneous : TopologyByExample.StronglyTwoHomogeneousSpace Unit := (i_2 v_subsingleton)
+    have i_3 : (TopologyByExample.HasDispersionPoint Unit) → (TopologyByExample.StronglyTwoHomogeneousSpace Unit) → TopologyByExample.LocalHomotopy.LCOne (Unit) := by
+      intro h1 h2
+      exact (Classical.byContradiction (fun hn ↦ @TopologyByExample.ForbiddenTriples.T744 _ _ inferInstance hn inferInstance) : TopologyByExample.LocalHomotopy.LCOne (Unit))
+    have v_lc_one : TopologyByExample.LocalHomotopy.LCOne (Unit) := (i_3 v_has_dispersion_point v_strongly_2_homogeneous)
+    exact v_lc_one
+  rcases TopologyByExample.nonempty_homeomorph_empty_or_unit_of_subsingleton (X := X) with h | h
+  · exact (TopologyByExample.LocalHomotopy.LCOne.congr h.some).2 s1
+  · exact (TopologyByExample.LocalHomotopy.LCOne.congr h.some).2 s2
+-- subsingleton-characterisation ⇒ lc
+example (X : Type u) [TopologicalSpace X] [Subsingleton X] :
+    LocallyContractibleSpace (X) := by
+  have s1 : LocallyContractibleSpace (Empty) := by
+    have v_subsingleton : Subsingleton Empty := inferInstance
+    have i_1 : (Subsingleton Empty) → IndiscreteTopology Empty := by
+      intro h1
+      exact (inferInstance : IndiscreteTopology Empty)
+    have v_indiscrete : IndiscreteTopology Empty := (i_1 v_subsingleton)
+    have i_2 : (IndiscreteTopology Empty) → PreirreducibleSpace Empty := by
+      intro h1
+      exact (TopologyByExample.preirreducibleSpace_of_indiscreteTopology : PreirreducibleSpace Empty)
+    have v_hyperconnected : PreirreducibleSpace Empty := (i_2 v_indiscrete)
+    have v_cw_complex : TopologyByExample.CWComplexSpace Empty := TopologyByExample.empty_cwComplexSpace
+    have i_3 : (TopologyByExample.CWComplexSpace Empty) → PerfectlyNormalSpace Empty := by
+      intro h1
+      exact (TopologyByExample.CWComplexes.cw_perfectlyNormal : PerfectlyNormalSpace Empty)
+    have v_perfectly_normal : PerfectlyNormalSpace Empty := (i_3 v_cw_complex)
+    have i_4 : (PerfectlyNormalSpace Empty) → CompletelyNormalSpace Empty := by
+      intro h1
+      exact (inferInstance : CompletelyNormalSpace Empty)
+    have v_completely_normal : CompletelyNormalSpace Empty := (i_4 v_perfectly_normal)
+    have i_5 : (PreirreducibleSpace Empty) → (CompletelyNormalSpace Empty) → TopologyByExample.HereditarilyConnectedSpace Empty := by
+      intro h1 h2
+      exact (TopologyByExample.hereditarilyConnectedSpace_of_preirreducibleSpace_of_completelyNormalSpace : TopologyByExample.HereditarilyConnectedSpace Empty)
+    have v_hereditarily_connected : TopologyByExample.HereditarilyConnectedSpace Empty := (i_5 v_hyperconnected v_completely_normal)
+    have i_6 : (TopologyByExample.HereditarilyConnectedSpace Empty) → TopologyByExample.LocalHomotopy.LocalContractible (Empty) := by
+      intro h1
+      exact (Classical.byContradiction (fun hn ↦ @TopologyByExample.ForbiddenTriples.a8_3 _ _ inferInstance hn) : TopologyByExample.LocalHomotopy.LocalContractible (Empty))
+    have v_locally_contractible : TopologyByExample.LocalHomotopy.LocalContractible (Empty) := (i_6 v_hereditarily_connected)
+    have i_7 : (TopologyByExample.LocalHomotopy.LocalContractible (Empty)) → LocallyContractibleSpace (Empty) := by
+      intro h1
+      exact (TopologyByExample.LocalHomotopy.lc_of_local h1 : LocallyContractibleSpace (Empty))
+    have v_lc : LocallyContractibleSpace (Empty) := (i_7 v_locally_contractible)
+    exact v_lc
+  have s2 : LocallyContractibleSpace (Unit) := by
+    have v_locally_n_euclidean : TopologyByExample.LocalModels.Fixed false Unit := TopologyByExample.LocalModels.point
+    have i_1 : (TopologyByExample.LocalModels.Fixed false Unit) → TopologyByExample.LocalModels.Variable false Unit := by
+      intro h1
+      exact (TopologyByExample.LocalModels.Fixed.variable h1 : TopologyByExample.LocalModels.Variable false Unit)
+    have v_locally_euclidean : TopologyByExample.LocalModels.Variable false Unit := (i_1 v_locally_n_euclidean)
+    have i_2 : (TopologyByExample.LocalModels.Variable false Unit) → TopologyByExample.LocalHomotopy.LocalContractible (Unit) := by
+      intro h1
+      exact (Classical.byContradiction (fun hn ↦ @TopologyByExample.ForbiddenTriples.a11_3 _ _ h1 hn) : TopologyByExample.LocalHomotopy.LocalContractible (Unit))
+    have v_locally_contractible : TopologyByExample.LocalHomotopy.LocalContractible (Unit) := (i_2 v_locally_euclidean)
+    have i_3 : (TopologyByExample.LocalHomotopy.LocalContractible (Unit)) → LocallyContractibleSpace (Unit) := by
+      intro h1
+      exact (TopologyByExample.LocalHomotopy.lc_of_local h1 : LocallyContractibleSpace (Unit))
+    have v_lc : LocallyContractibleSpace (Unit) := (i_3 v_locally_contractible)
+    exact v_lc
+  rcases TopologyByExample.nonempty_homeomorph_empty_or_unit_of_subsingleton (X := X) with h | h
+  · exact (TopologyByExample.LocalHomotopy.lc_iff h.some).2 s1
+  · exact (TopologyByExample.LocalHomotopy.lc_iff h.some).2 s2
 -- subsingleton-characterisation ⇒ limit-point-compact
 example (X : Type u) [TopologicalSpace X] [Subsingleton X] :
     ∀ s : Set X, s.Infinite → ∃ x, AccPt x (𝓟 s) := by
@@ -8621,6 +9820,51 @@ example (X : Type u) [TopologicalSpace X] [Subsingleton X] :
   rcases TopologyByExample.nonempty_homeomorph_empty_or_unit_of_subsingleton (X := X) with h | h
   · exact (TopologyByExample.Homeomorph.locallyConnectedSpace_iff h.some).2 s1
   · exact (TopologyByExample.Homeomorph.locallyConnectedSpace_iff h.some).2 s2
+-- subsingleton-characterisation ⇒ locally-contractible
+example (X : Type u) [TopologicalSpace X] [Subsingleton X] :
+    TopologyByExample.LocalHomotopy.LocalContractible (X) := by
+  have s1 : TopologyByExample.LocalHomotopy.LocalContractible (Empty) := by
+    have v_subsingleton : Subsingleton Empty := inferInstance
+    have i_1 : (Subsingleton Empty) → IndiscreteTopology Empty := by
+      intro h1
+      exact (inferInstance : IndiscreteTopology Empty)
+    have v_indiscrete : IndiscreteTopology Empty := (i_1 v_subsingleton)
+    have i_2 : (IndiscreteTopology Empty) → PreirreducibleSpace Empty := by
+      intro h1
+      exact (TopologyByExample.preirreducibleSpace_of_indiscreteTopology : PreirreducibleSpace Empty)
+    have v_hyperconnected : PreirreducibleSpace Empty := (i_2 v_indiscrete)
+    have v_cw_complex : TopologyByExample.CWComplexSpace Empty := TopologyByExample.empty_cwComplexSpace
+    have i_3 : (TopologyByExample.CWComplexSpace Empty) → PerfectlyNormalSpace Empty := by
+      intro h1
+      exact (TopologyByExample.CWComplexes.cw_perfectlyNormal : PerfectlyNormalSpace Empty)
+    have v_perfectly_normal : PerfectlyNormalSpace Empty := (i_3 v_cw_complex)
+    have i_4 : (PerfectlyNormalSpace Empty) → CompletelyNormalSpace Empty := by
+      intro h1
+      exact (inferInstance : CompletelyNormalSpace Empty)
+    have v_completely_normal : CompletelyNormalSpace Empty := (i_4 v_perfectly_normal)
+    have i_5 : (PreirreducibleSpace Empty) → (CompletelyNormalSpace Empty) → TopologyByExample.HereditarilyConnectedSpace Empty := by
+      intro h1 h2
+      exact (TopologyByExample.hereditarilyConnectedSpace_of_preirreducibleSpace_of_completelyNormalSpace : TopologyByExample.HereditarilyConnectedSpace Empty)
+    have v_hereditarily_connected : TopologyByExample.HereditarilyConnectedSpace Empty := (i_5 v_hyperconnected v_completely_normal)
+    have i_6 : (TopologyByExample.HereditarilyConnectedSpace Empty) → TopologyByExample.LocalHomotopy.LocalContractible (Empty) := by
+      intro h1
+      exact (Classical.byContradiction (fun hn ↦ @TopologyByExample.ForbiddenTriples.a8_3 _ _ inferInstance hn) : TopologyByExample.LocalHomotopy.LocalContractible (Empty))
+    have v_locally_contractible : TopologyByExample.LocalHomotopy.LocalContractible (Empty) := (i_6 v_hereditarily_connected)
+    exact v_locally_contractible
+  have s2 : TopologyByExample.LocalHomotopy.LocalContractible (Unit) := by
+    have v_locally_n_euclidean : TopologyByExample.LocalModels.Fixed false Unit := TopologyByExample.LocalModels.point
+    have i_1 : (TopologyByExample.LocalModels.Fixed false Unit) → TopologyByExample.LocalModels.Variable false Unit := by
+      intro h1
+      exact (TopologyByExample.LocalModels.Fixed.variable h1 : TopologyByExample.LocalModels.Variable false Unit)
+    have v_locally_euclidean : TopologyByExample.LocalModels.Variable false Unit := (i_1 v_locally_n_euclidean)
+    have i_2 : (TopologyByExample.LocalModels.Variable false Unit) → TopologyByExample.LocalHomotopy.LocalContractible (Unit) := by
+      intro h1
+      exact (Classical.byContradiction (fun hn ↦ @TopologyByExample.ForbiddenTriples.a11_3 _ _ h1 hn) : TopologyByExample.LocalHomotopy.LocalContractible (Unit))
+    have v_locally_contractible : TopologyByExample.LocalHomotopy.LocalContractible (Unit) := (i_2 v_locally_euclidean)
+    exact v_locally_contractible
+  rcases TopologyByExample.nonempty_homeomorph_empty_or_unit_of_subsingleton (X := X) with h | h
+  · exact (TopologyByExample.LocalHomotopy.LocalContractible.congr h.some).2 s1
+  · exact (TopologyByExample.LocalHomotopy.LocalContractible.congr h.some).2 s2
 -- subsingleton-characterisation ⇒ locally-countable
 example (X : Type u) [TopologicalSpace X] [Subsingleton X] :
     TopologyByExample.LocallyCountableSpace X := by
@@ -8912,46 +10156,206 @@ example (X : Type u) [TopologicalSpace X] [Subsingleton X] :
   rcases TopologyByExample.nonempty_homeomorph_empty_or_unit_of_subsingleton (X := X) with h | h
   · exact (TopologyByExample.Homeomorph.locallyRelativelyCompactSpace_iff h.some).2 s1
   · exact (TopologyByExample.Homeomorph.locallyRelativelyCompactSpace_iff h.some).2 s2
+-- subsingleton-characterisation ⇒ locally-simply-connected
+example (X : Type u) [TopologicalSpace X] [Subsingleton X] :
+    TopologyByExample.LocalHomotopy.LocalSimple (X) := by
+  have s1 : TopologyByExample.LocalHomotopy.LocalSimple (Empty) := by
+    have v_subsingleton : Subsingleton Empty := inferInstance
+    have i_1 : (Subsingleton Empty) → TopologyByExample.ArcConnectedSpace Empty := by
+      intro h1
+      exact (inferInstance : TopologyByExample.ArcConnectedSpace Empty)
+    have v_arc_connected : TopologyByExample.ArcConnectedSpace Empty := (i_1 v_subsingleton)
+    have v_embeddable_in_real_line : TopologyByExample.EmbeddableInRealLine Empty := TopologyByExample.PolishSpaces.embeddableInRealLine_of_isEmpty
+    have v_nowhere_locally_compact : TopologyByExample.NowhereLocallyCompactSpace Empty := TopologyByExample.PolishSpaces.nowhereLocallyCompact_of_isEmpty
+    have i_2 : (TopologyByExample.EmbeddableInRealLine Empty) → (TopologyByExample.NowhereLocallyCompactSpace Empty) → ZeroDimensionalSpace Empty := by
+      intro h1 h2
+      exact (TopologyByExample.PolishSpaces.embeddableInRealLine_nowhereLocallyCompact_zeroDimensional : ZeroDimensionalSpace Empty)
+    have v_zero_dimensional : ZeroDimensionalSpace Empty := (i_2 v_embeddable_in_real_line v_nowhere_locally_compact)
+    have i_3 : (TopologyByExample.ArcConnectedSpace Empty) → (ZeroDimensionalSpace Empty) → TopologyByExample.LocalHomotopy.LocalSimple (Empty) := by
+      intro h1 h2
+      exact (Classical.byContradiction (fun hn ↦ @TopologyByExample.ForbiddenTriples.T656 _ _ inferInstance hn inferInstance) : TopologyByExample.LocalHomotopy.LocalSimple (Empty))
+    have v_locally_simply_connected : TopologyByExample.LocalHomotopy.LocalSimple (Empty) := (i_3 v_arc_connected v_zero_dimensional)
+    exact v_locally_simply_connected
+  have s2 : TopologyByExample.LocalHomotopy.LocalSimple (Unit) := by
+    have v_subsingleton : Subsingleton Unit := inferInstance
+    have c_nonempty : Nonempty Unit := inferInstance
+    have i_1 : (Subsingleton Unit) → (Nonempty Unit) → TopologyByExample.HasDispersionPoint Unit := by
+      intro h1 c1
+      exact (inferInstance : TopologyByExample.HasDispersionPoint Unit)
+    have v_has_dispersion_point : TopologyByExample.HasDispersionPoint Unit := (i_1 v_subsingleton c_nonempty)
+    have i_2 : (Subsingleton Unit) → TopologyByExample.StronglyTwoHomogeneousSpace Unit := by
+      intro h1
+      exact (TopologyByExample.HomeoGroups.subsingleton_stronglyTwoHomogeneousSpace : TopologyByExample.StronglyTwoHomogeneousSpace Unit)
+    have v_strongly_2_homogeneous : TopologyByExample.StronglyTwoHomogeneousSpace Unit := (i_2 v_subsingleton)
+    have i_3 : (TopologyByExample.HasDispersionPoint Unit) → (TopologyByExample.StronglyTwoHomogeneousSpace Unit) → TopologyByExample.LocalHomotopy.LocalSimple (Unit) := by
+      intro h1 h2
+      exact (Classical.byContradiction (fun hn ↦ @TopologyByExample.ForbiddenTriples.T735 _ _ inferInstance hn inferInstance) : TopologyByExample.LocalHomotopy.LocalSimple (Unit))
+    have v_locally_simply_connected : TopologyByExample.LocalHomotopy.LocalSimple (Unit) := (i_3 v_has_dispersion_point v_strongly_2_homogeneous)
+    exact v_locally_simply_connected
+  rcases TopologyByExample.nonempty_homeomorph_empty_or_unit_of_subsingleton (X := X) with h | h
+  · exact (TopologyByExample.LocalHomotopy.LocalSimple.congr h.some).2 s1
+  · exact (TopologyByExample.LocalHomotopy.LocalSimple.congr h.some).2 s2
+-- subsingleton-characterisation ⇒ markov-k-menger
+example (X : Type u) [TopologicalSpace X] [Subsingleton X] :
+    TopologyByExample.CoverGames.Wins .compact .fin .current X := by
+  have s1 : TopologyByExample.CoverGames.Wins .compact .fin .current Empty := by
+    have v_homogeneous : TopologyByExample.HomogeneousSpace Empty := TopologyByExample.PolishSpaces.homogeneous_of_isEmpty
+    have i_1 : (TopologyByExample.HomogeneousSpace Empty) → TopologyByExample.FinitelyManyOrbitsSpace Empty := by
+      intro h1
+      exact (TopologyByExample.HomeoGroups.homogeneous_finitelyManyOrbits : TopologyByExample.FinitelyManyOrbitsSpace Empty)
+    have v_finitely_many_orbits : TopologyByExample.FinitelyManyOrbitsSpace Empty := (i_1 v_homogeneous)
+    have v_rigid : TopologyByExample.RigidSpace Empty := TopologyByExample.PolishSpaces.rigid_of_isEmpty
+    have i_2 : (TopologyByExample.FinitelyManyOrbitsSpace Empty) → (TopologyByExample.RigidSpace Empty) → TopologyByExample.CoverGames.Wins .compact .fin .sequence Empty := by
+      intro h1 h2
+      exact (Classical.byContradiction (fun hn ↦ @TopologyByExample.ForbiddenTriples.T834 _ _ inferInstance hn inferInstance) : TopologyByExample.CoverGames.Wins .compact .fin .sequence Empty)
+    have v_k_menger : TopologyByExample.CoverGames.Wins .compact .fin .sequence Empty := (i_2 v_finitely_many_orbits v_rigid)
+    have v_embeddable_in_real_line : TopologyByExample.EmbeddableInRealLine Empty := TopologyByExample.PolishSpaces.embeddableInRealLine_of_isEmpty
+    have i_3 : (TopologyByExample.EmbeddableInRealLine Empty) → TopologicalSpace.MetrizableSpace Empty := by
+      intro h1
+      exact (TopologyByExample.embeddableInRealLine_metrizable : TopologicalSpace.MetrizableSpace Empty)
+    have v_metrizable : TopologicalSpace.MetrizableSpace Empty := (i_3 v_embeddable_in_real_line)
+    have i_4 : (TopologyByExample.CoverGames.Wins .compact .fin .sequence Empty) → (TopologicalSpace.MetrizableSpace Empty) → TopologyByExample.CompactTests.Hemicompact Empty := by
+      intro h1 h2
+      exact (Classical.byContradiction (fun hn ↦ @TopologyByExample.ForbiddenTriples.T018 _ _ hn h1 inferInstance) : TopologyByExample.CompactTests.Hemicompact Empty)
+    have v_hemicompact : TopologyByExample.CompactTests.Hemicompact Empty := (i_4 v_k_menger v_metrizable)
+    have i_5 : (TopologyByExample.CompactTests.Hemicompact Empty) → TopologyByExample.CoverGames.Wins .compact .one .current Empty := by
+      intro h1
+      exact (Classical.byContradiction (fun hn ↦ @TopologyByExample.ForbiddenTriples.k1_1 _ _ inferInstance hn) : TopologyByExample.CoverGames.Wins .compact .one .current Empty)
+    have v_markov_k_rothberger : TopologyByExample.CoverGames.Wins .compact .one .current Empty := (i_5 v_hemicompact)
+    have i_6 : (TopologyByExample.CoverGames.Wins .compact .one .current Empty) → TopologyByExample.CoverGames.Wins .compact .fin .current Empty := by
+      intro h1
+      exact (TopologyByExample.CoverGames.Wins.finite h1 : TopologyByExample.CoverGames.Wins .compact .fin .current Empty)
+    have v_markov_k_menger : TopologyByExample.CoverGames.Wins .compact .fin .current Empty := (i_6 v_markov_k_rothberger)
+    exact v_markov_k_menger
+  have s2 : TopologyByExample.CoverGames.Wins .compact .fin .current Unit := by
+    have v_subsingleton : Subsingleton Unit := inferInstance
+    have i_1 : (Subsingleton Unit) → TopologyByExample.ArcConnectedSpace Unit := by
+      intro h1
+      exact (inferInstance : TopologyByExample.ArcConnectedSpace Unit)
+    have v_arc_connected : TopologyByExample.ArcConnectedSpace Unit := (i_1 v_subsingleton)
+    have v_cw_complex : TopologyByExample.CWComplexSpace Unit := TopologyByExample.CWManifolds.unit_cwComplexSpace
+    have i_2 : (TopologyByExample.CWComplexSpace Unit) → T2Space Unit := by
+      intro h1
+      exact (TopologyByExample.CWComplexes.cw_t2 : T2Space Unit)
+    have v_t2 : T2Space Unit := (i_2 v_cw_complex)
+    have i_3 : (TopologyByExample.ArcConnectedSpace Unit) → (T2Space Unit) → TopologyByExample.EmbeddedArcs.Connected Unit := by
+      intro h1 h2
+      exact (TopologyByExample.EmbeddedArcs.of_arc : TopologyByExample.EmbeddedArcs.Connected Unit)
+    have v_embedded_arc_connected : TopologyByExample.EmbeddedArcs.Connected Unit := (i_3 v_arc_connected v_t2)
+    have c_nonempty : Nonempty Unit := inferInstance
+    have i_4 : (Subsingleton Unit) → (Nonempty Unit) → TopologyByExample.HasIsolatedPoint Unit := by
+      intro h1 c1
+      exact (TopologyByExample.PolishSpaces.nonempty_subsingleton_hasIsolatedPoint : TopologyByExample.HasIsolatedPoint Unit)
+    have v_has_isolated_point : TopologyByExample.HasIsolatedPoint Unit := (i_4 v_subsingleton c_nonempty)
+    have i_5 : (TopologyByExample.EmbeddedArcs.Connected Unit) → (TopologyByExample.HasIsolatedPoint Unit) → TopologyByExample.CoverGames.Wins .compact .fin .current Unit := by
+      intro h1 h2
+      exact (Classical.byContradiction (fun hn ↦ @TopologyByExample.ForbiddenTriples.T387 _ _ inferInstance inferInstance hn) : TopologyByExample.CoverGames.Wins .compact .fin .current Unit)
+    have v_markov_k_menger : TopologyByExample.CoverGames.Wins .compact .fin .current Unit := (i_5 v_embedded_arc_connected v_has_isolated_point)
+    exact v_markov_k_menger
+  rcases TopologyByExample.nonempty_homeomorph_empty_or_unit_of_subsingleton (X := X) with h | h
+  · exact (TopologyByExample.CoverGames.wins_iff h.some).2 s1
+  · exact (TopologyByExample.CoverGames.wins_iff h.some).2 s2
+-- subsingleton-characterisation ⇒ markov-k-rothberger
+example (X : Type u) [TopologicalSpace X] [Subsingleton X] :
+    TopologyByExample.CoverGames.Wins .compact .one .current X := by
+  have s1 : TopologyByExample.CoverGames.Wins .compact .one .current Empty := by
+    have v_homogeneous : TopologyByExample.HomogeneousSpace Empty := TopologyByExample.PolishSpaces.homogeneous_of_isEmpty
+    have i_1 : (TopologyByExample.HomogeneousSpace Empty) → TopologyByExample.FinitelyManyOrbitsSpace Empty := by
+      intro h1
+      exact (TopologyByExample.HomeoGroups.homogeneous_finitelyManyOrbits : TopologyByExample.FinitelyManyOrbitsSpace Empty)
+    have v_finitely_many_orbits : TopologyByExample.FinitelyManyOrbitsSpace Empty := (i_1 v_homogeneous)
+    have v_rigid : TopologyByExample.RigidSpace Empty := TopologyByExample.PolishSpaces.rigid_of_isEmpty
+    have i_2 : (TopologyByExample.FinitelyManyOrbitsSpace Empty) → (TopologyByExample.RigidSpace Empty) → TopologyByExample.CoverGames.Wins .compact .fin .sequence Empty := by
+      intro h1 h2
+      exact (Classical.byContradiction (fun hn ↦ @TopologyByExample.ForbiddenTriples.T834 _ _ inferInstance hn inferInstance) : TopologyByExample.CoverGames.Wins .compact .fin .sequence Empty)
+    have v_k_menger : TopologyByExample.CoverGames.Wins .compact .fin .sequence Empty := (i_2 v_finitely_many_orbits v_rigid)
+    have v_embeddable_in_real_line : TopologyByExample.EmbeddableInRealLine Empty := TopologyByExample.PolishSpaces.embeddableInRealLine_of_isEmpty
+    have i_3 : (TopologyByExample.EmbeddableInRealLine Empty) → TopologicalSpace.MetrizableSpace Empty := by
+      intro h1
+      exact (TopologyByExample.embeddableInRealLine_metrizable : TopologicalSpace.MetrizableSpace Empty)
+    have v_metrizable : TopologicalSpace.MetrizableSpace Empty := (i_3 v_embeddable_in_real_line)
+    have i_4 : (TopologyByExample.CoverGames.Wins .compact .fin .sequence Empty) → (TopologicalSpace.MetrizableSpace Empty) → TopologyByExample.CompactTests.Hemicompact Empty := by
+      intro h1 h2
+      exact (Classical.byContradiction (fun hn ↦ @TopologyByExample.ForbiddenTriples.T018 _ _ hn h1 inferInstance) : TopologyByExample.CompactTests.Hemicompact Empty)
+    have v_hemicompact : TopologyByExample.CompactTests.Hemicompact Empty := (i_4 v_k_menger v_metrizable)
+    have i_5 : (TopologyByExample.CompactTests.Hemicompact Empty) → TopologyByExample.CoverGames.Wins .compact .one .current Empty := by
+      intro h1
+      exact (Classical.byContradiction (fun hn ↦ @TopologyByExample.ForbiddenTriples.k1_1 _ _ inferInstance hn) : TopologyByExample.CoverGames.Wins .compact .one .current Empty)
+    have v_markov_k_rothberger : TopologyByExample.CoverGames.Wins .compact .one .current Empty := (i_5 v_hemicompact)
+    exact v_markov_k_rothberger
+  have s2 : TopologyByExample.CoverGames.Wins .compact .one .current Unit := by
+    have v_fixed_point_property : TopologyByExample.FixedPointProperty Unit := TopologyByExample.PolishSpaces.fixedPointProperty_of_unique
+    have v_embeddable_in_real_line : TopologyByExample.EmbeddableInRealLine Unit := TopologyByExample.PolishSpaces.embeddableInRealLine_of_subsingleton
+    have i_1 : (TopologyByExample.FixedPointProperty Unit) → (TopologyByExample.EmbeddableInRealLine Unit) → CompactSpace Unit := by
+      intro h1 h2
+      exact (TopologyByExample.PolishSpaces.fixedPointProperty_embeddableInRealLine_compact : CompactSpace Unit)
+    have v_compact : CompactSpace Unit := (i_1 v_fixed_point_property v_embeddable_in_real_line)
+    have i_2 : (CompactSpace Unit) → WeaklyLocallyCompactSpace Unit := by
+      intro h1
+      exact (inferInstance : WeaklyLocallyCompactSpace Unit)
+    have v_weakly_locally_compact : WeaklyLocallyCompactSpace Unit := (i_2 v_compact)
+    have i_3 : (CompactSpace Unit) → SigmaCompactSpace Unit := by
+      intro h1
+      exact (inferInstance : SigmaCompactSpace Unit)
+    have v_sigma_compact : SigmaCompactSpace Unit := (i_3 v_compact)
+    have i_4 : (WeaklyLocallyCompactSpace Unit) → (SigmaCompactSpace Unit) → TopologyByExample.CompactTests.Hemicompact Unit := by
+      intro h1 h2
+      exact (TopologyByExample.CompactTests.weak_sigma_hemi : TopologyByExample.CompactTests.Hemicompact Unit)
+    have v_hemicompact : TopologyByExample.CompactTests.Hemicompact Unit := (i_4 v_weakly_locally_compact v_sigma_compact)
+    have i_5 : (TopologyByExample.CompactTests.Hemicompact Unit) → TopologyByExample.CoverGames.Wins .compact .one .current Unit := by
+      intro h1
+      exact (Classical.byContradiction (fun hn ↦ @TopologyByExample.ForbiddenTriples.k1_1 _ _ inferInstance hn) : TopologyByExample.CoverGames.Wins .compact .one .current Unit)
+    have v_markov_k_rothberger : TopologyByExample.CoverGames.Wins .compact .one .current Unit := (i_5 v_hemicompact)
+    exact v_markov_k_rothberger
+  rcases TopologyByExample.nonempty_homeomorph_empty_or_unit_of_subsingleton (X := X) with h | h
+  · exact (TopologyByExample.CoverGames.wins_iff h.some).2 s1
+  · exact (TopologyByExample.CoverGames.wins_iff h.some).2 s2
 -- subsingleton-characterisation ⇒ markov-menger
 example (X : Type u) [TopologicalSpace X] [Subsingleton X] :
     TopologyByExample.CoverGames.Wins .point .fin .current X := by
   have s1 : TopologyByExample.CoverGames.Wins .point .fin .current Empty := by
+    have v_embeddable_in_real_line : TopologyByExample.EmbeddableInRealLine Empty := TopologyByExample.PolishSpaces.embeddableInRealLine_of_isEmpty
+    have i_1 : (TopologyByExample.EmbeddableInRealLine Empty) → SecondCountableTopology Empty := by
+      intro h1
+      exact (TopologyByExample.embeddableInRealLine_secondCountable : SecondCountableTopology Empty)
+    have v_second_countable : SecondCountableTopology Empty := (i_1 v_embeddable_in_real_line)
+    have i_2 : (SecondCountableTopology Empty) → TopologyByExample.CoverGames.CountableSubcover .compact Empty := by
+      intro h1
+      exact (Classical.byContradiction (fun hn ↦ @TopologyByExample.ForbiddenTriples.k4_1 _ _ inferInstance hn) : TopologyByExample.CoverGames.CountableSubcover .compact Empty)
+    have v_k_lindelof : TopologyByExample.CoverGames.CountableSubcover .compact Empty := (i_2 v_second_countable)
     have v_subsingleton : Subsingleton Empty := inferInstance
-    have i_1 : (Subsingleton Empty) → Finite Empty := by
+    have i_3 : (Subsingleton Empty) → IndiscreteTopology Empty := by
       intro h1
-      exact (inferInstance : Finite Empty)
-    have v_finite : Finite Empty := (i_1 v_subsingleton)
-    have i_2 : (Finite Empty) → Countable Empty := by
+      exact (inferInstance : IndiscreteTopology Empty)
+    have v_indiscrete : IndiscreteTopology Empty := (i_3 v_subsingleton)
+    have i_4 : (IndiscreteTopology Empty) → SeqCompactSpace Empty := by
       intro h1
-      exact (inferInstance : Countable Empty)
-    have v_countable : Countable Empty := (i_2 v_finite)
-    have i_3 : (Countable Empty) → TopologyByExample.CoverGames.Wins .point .one .current Empty := by
-      intro h1
-      exact (TopologyByExample.CoverGames.markov_of_countable : TopologyByExample.CoverGames.Wins .point .one .current Empty)
-    have v_markov_rothberger : TopologyByExample.CoverGames.Wins .point .one .current Empty := (i_3 v_countable)
-    have i_4 : (TopologyByExample.CoverGames.Wins .point .one .current Empty) → TopologyByExample.CoverGames.Wins .point .fin .current Empty := by
-      intro h1
-      exact (TopologyByExample.CoverGames.Wins.finite h1 : TopologyByExample.CoverGames.Wins .point .fin .current Empty)
-    have v_markov_menger : TopologyByExample.CoverGames.Wins .point .fin .current Empty := (i_4 v_markov_rothberger)
+      exact (inferInstance : SeqCompactSpace Empty)
+    have v_sequentially_compact : SeqCompactSpace Empty := (i_4 v_indiscrete)
+    have i_5 : (TopologyByExample.CoverGames.CountableSubcover .compact Empty) → (SeqCompactSpace Empty) → TopologyByExample.CoverGames.Wins .point .fin .current Empty := by
+      intro h1 h2
+      exact (Classical.byContradiction (fun hn ↦ @TopologyByExample.ForbiddenTriples.T641 _ _ h1 hn inferInstance) : TopologyByExample.CoverGames.Wins .point .fin .current Empty)
+    have v_markov_menger : TopologyByExample.CoverGames.Wins .point .fin .current Empty := (i_5 v_k_lindelof v_sequentially_compact)
     exact v_markov_menger
   have s2 : TopologyByExample.CoverGames.Wins .point .fin .current Unit := by
     have v_subsingleton : Subsingleton Unit := inferInstance
-    have i_1 : (Subsingleton Unit) → Finite Unit := by
+    have i_1 : (Subsingleton Unit) → TopologyByExample.BiconnectedSpace Unit := by
       intro h1
-      exact (inferInstance : Finite Unit)
-    have v_finite : Finite Unit := (i_1 v_subsingleton)
-    have i_2 : (Finite Unit) → Countable Unit := by
+      exact (inferInstance : TopologyByExample.BiconnectedSpace Unit)
+    have v_biconnected : TopologyByExample.BiconnectedSpace Unit := (i_1 v_subsingleton)
+    have v_locally_n_euclidean : TopologyByExample.LocalModels.Fixed false Unit := TopologyByExample.LocalModels.point
+    have i_2 : (TopologyByExample.LocalModels.Fixed false Unit) → TopologyByExample.LocalModels.Variable false Unit := by
       intro h1
-      exact (inferInstance : Countable Unit)
-    have v_countable : Countable Unit := (i_2 v_finite)
-    have i_3 : (Countable Unit) → TopologyByExample.CoverGames.Wins .point .one .current Unit := by
+      exact (TopologyByExample.LocalModels.Fixed.variable h1 : TopologyByExample.LocalModels.Variable false Unit)
+    have v_locally_euclidean : TopologyByExample.LocalModels.Variable false Unit := (i_2 v_locally_n_euclidean)
+    have i_3 : (TopologyByExample.BiconnectedSpace Unit) → (TopologyByExample.LocalModels.Variable false Unit) → TopologyByExample.CoverGames.SigmaRelative Unit := by
+      intro h1 h2
+      exact (Classical.byContradiction (fun hn ↦ @TopologyByExample.ForbiddenTriples.T874 _ _ inferInstance h2 hn) : TopologyByExample.CoverGames.SigmaRelative Unit)
+    have v_sigma_relatively_compact : TopologyByExample.CoverGames.SigmaRelative Unit := (i_3 v_biconnected v_locally_euclidean)
+    have i_4 : (TopologyByExample.CoverGames.SigmaRelative Unit) → TopologyByExample.CoverGames.Wins .point .fin .current Unit := by
       intro h1
-      exact (TopologyByExample.CoverGames.markov_of_countable : TopologyByExample.CoverGames.Wins .point .one .current Unit)
-    have v_markov_rothberger : TopologyByExample.CoverGames.Wins .point .one .current Unit := (i_3 v_countable)
-    have i_4 : (TopologyByExample.CoverGames.Wins .point .one .current Unit) → TopologyByExample.CoverGames.Wins .point .fin .current Unit := by
-      intro h1
-      exact (TopologyByExample.CoverGames.Wins.finite h1 : TopologyByExample.CoverGames.Wins .point .fin .current Unit)
-    have v_markov_menger : TopologyByExample.CoverGames.Wins .point .fin .current Unit := (i_4 v_markov_rothberger)
+      exact (TopologyByExample.CoverGames.markov_of_sigmaRelative : TopologyByExample.CoverGames.Wins .point .fin .current Unit)
+    have v_markov_menger : TopologyByExample.CoverGames.Wins .point .fin .current Unit := (i_4 v_sigma_relatively_compact)
     exact v_markov_menger
   rcases TopologyByExample.nonempty_homeomorph_empty_or_unit_of_subsingleton (X := X) with h | h
   · exact (TopologyByExample.CoverGames.wins_iff h.some).2 s1
@@ -9005,49 +10409,38 @@ example (X : Type u) [TopologicalSpace X] [Subsingleton X] :
       intro h1
       exact (inferInstance : Countable Empty)
     have v_countable : Countable Empty := (i_2 v_finite)
-    have i_3 : (Countable Empty) → TopologyByExample.CoverGames.Wins .point .one .current Empty := by
+    have i_3 : (Countable Empty) → TopologyByExample.CoverGames.Wins .omega .one .sequence Empty := by
       intro h1
-      exact (TopologyByExample.CoverGames.markov_of_countable : TopologyByExample.CoverGames.Wins .point .one .current Empty)
-    have v_markov_rothberger : TopologyByExample.CoverGames.Wins .point .one .current Empty := (i_3 v_countable)
-    have i_4 : (TopologyByExample.CoverGames.Wins .point .one .current Empty) → TopologyByExample.CoverGames.Wins .point .one .history Empty := by
+      exact (Classical.byContradiction (fun hn ↦ @TopologyByExample.ForbiddenTriples.k3_1 _ _ inferInstance hn) : TopologyByExample.CoverGames.Wins .omega .one .sequence Empty)
+    have v_omega_rothberger : TopologyByExample.CoverGames.Wins .omega .one .sequence Empty := (i_3 v_countable)
+    have i_4 : (TopologyByExample.CoverGames.Wins .omega .one .sequence Empty) → TopologyByExample.CoverGames.Wins .point .one .sequence Empty := by
       intro h1
-      exact (TopologyByExample.CoverGames.Wins.strategic h1 : TopologyByExample.CoverGames.Wins .point .one .history Empty)
-    have v_strategically_rothberger : TopologyByExample.CoverGames.Wins .point .one .history Empty := (i_4 v_markov_rothberger)
-    have i_5 : (TopologyByExample.CoverGames.Wins .point .one .history Empty) → TopologyByExample.CoverGames.Wins .point .one .sequence Empty := by
-      intro h1
-      exact (TopologyByExample.CoverGames.Wins.selection h1 : TopologyByExample.CoverGames.Wins .point .one .sequence Empty)
-    have v_rothberger : TopologyByExample.CoverGames.Wins .point .one .sequence Empty := (i_5 v_strategically_rothberger)
-    have i_6 : (TopologyByExample.CoverGames.Wins .point .one .sequence Empty) → TopologyByExample.CoverGames.Wins .point .fin .sequence Empty := by
+      exact (Classical.byContradiction (fun hn ↦ @TopologyByExample.ForbiddenTriples.k13_4 _ _ h1 hn) : TopologyByExample.CoverGames.Wins .point .one .sequence Empty)
+    have v_rothberger : TopologyByExample.CoverGames.Wins .point .one .sequence Empty := (i_4 v_omega_rothberger)
+    have i_5 : (TopologyByExample.CoverGames.Wins .point .one .sequence Empty) → TopologyByExample.CoverGames.Wins .point .fin .sequence Empty := by
       intro h1
       exact (TopologyByExample.CoverGames.Wins.finite h1 : TopologyByExample.CoverGames.Wins .point .fin .sequence Empty)
-    have v_menger : TopologyByExample.CoverGames.Wins .point .fin .sequence Empty := (i_6 v_rothberger)
+    have v_menger : TopologyByExample.CoverGames.Wins .point .fin .sequence Empty := (i_5 v_rothberger)
     exact v_menger
   have s2 : TopologyByExample.CoverGames.Wins .point .fin .sequence Unit := by
     have v_subsingleton : Subsingleton Unit := inferInstance
-    have i_1 : (Subsingleton Unit) → Finite Unit := by
+    have i_1 : (Subsingleton Unit) → TopologyByExample.BiconnectedSpace Unit := by
       intro h1
-      exact (inferInstance : Finite Unit)
-    have v_finite : Finite Unit := (i_1 v_subsingleton)
-    have i_2 : (Finite Unit) → Countable Unit := by
+      exact (inferInstance : TopologyByExample.BiconnectedSpace Unit)
+    have v_biconnected : TopologyByExample.BiconnectedSpace Unit := (i_1 v_subsingleton)
+    have v_topological_manifold_with_boundary : TopologyByExample.LocalModels.Manifold true Unit := TopologyByExample.ForbiddenTriples.point_manifold
+    have i_2 : (TopologyByExample.BiconnectedSpace Unit) → (TopologyByExample.LocalModels.Manifold true Unit) → TopologyByExample.CoverGames.Wins .omega .one .sequence Unit := by
+      intro h1 h2
+      exact (Classical.byContradiction (fun hn ↦ @TopologyByExample.ForbiddenTriples.T709 _ _ inferInstance hn h2) : TopologyByExample.CoverGames.Wins .omega .one .sequence Unit)
+    have v_omega_rothberger : TopologyByExample.CoverGames.Wins .omega .one .sequence Unit := (i_2 v_biconnected v_topological_manifold_with_boundary)
+    have i_3 : (TopologyByExample.CoverGames.Wins .omega .one .sequence Unit) → TopologyByExample.CoverGames.Wins .point .one .sequence Unit := by
       intro h1
-      exact (inferInstance : Countable Unit)
-    have v_countable : Countable Unit := (i_2 v_finite)
-    have i_3 : (Countable Unit) → TopologyByExample.CoverGames.Wins .point .one .current Unit := by
-      intro h1
-      exact (TopologyByExample.CoverGames.markov_of_countable : TopologyByExample.CoverGames.Wins .point .one .current Unit)
-    have v_markov_rothberger : TopologyByExample.CoverGames.Wins .point .one .current Unit := (i_3 v_countable)
-    have i_4 : (TopologyByExample.CoverGames.Wins .point .one .current Unit) → TopologyByExample.CoverGames.Wins .point .one .history Unit := by
-      intro h1
-      exact (TopologyByExample.CoverGames.Wins.strategic h1 : TopologyByExample.CoverGames.Wins .point .one .history Unit)
-    have v_strategically_rothberger : TopologyByExample.CoverGames.Wins .point .one .history Unit := (i_4 v_markov_rothberger)
-    have i_5 : (TopologyByExample.CoverGames.Wins .point .one .history Unit) → TopologyByExample.CoverGames.Wins .point .one .sequence Unit := by
-      intro h1
-      exact (TopologyByExample.CoverGames.Wins.selection h1 : TopologyByExample.CoverGames.Wins .point .one .sequence Unit)
-    have v_rothberger : TopologyByExample.CoverGames.Wins .point .one .sequence Unit := (i_5 v_strategically_rothberger)
-    have i_6 : (TopologyByExample.CoverGames.Wins .point .one .sequence Unit) → TopologyByExample.CoverGames.Wins .point .fin .sequence Unit := by
+      exact (Classical.byContradiction (fun hn ↦ @TopologyByExample.ForbiddenTriples.k13_4 _ _ h1 hn) : TopologyByExample.CoverGames.Wins .point .one .sequence Unit)
+    have v_rothberger : TopologyByExample.CoverGames.Wins .point .one .sequence Unit := (i_3 v_omega_rothberger)
+    have i_4 : (TopologyByExample.CoverGames.Wins .point .one .sequence Unit) → TopologyByExample.CoverGames.Wins .point .fin .sequence Unit := by
       intro h1
       exact (TopologyByExample.CoverGames.Wins.finite h1 : TopologyByExample.CoverGames.Wins .point .fin .sequence Unit)
-    have v_menger : TopologyByExample.CoverGames.Wins .point .fin .sequence Unit := (i_6 v_rothberger)
+    have v_menger : TopologyByExample.CoverGames.Wins .point .fin .sequence Unit := (i_4 v_rothberger)
     exact v_menger
   rcases TopologyByExample.nonempty_homeomorph_empty_or_unit_of_subsingleton (X := X) with h | h
   · exact (TopologyByExample.CoverGames.wins_iff h.some).2 s1
@@ -9196,37 +10589,33 @@ example (X : Type u) [TopologicalSpace X] [Subsingleton X] :
     have v_moore_space : TopologyByExample.Develop.Moore Empty := (i_6 v_regular_hausdorff v_developable)
     exact v_moore_space
   have s2 : TopologyByExample.Develop.Moore Unit := by
-    have v_admits_topological_group_structure : TopologyByExample.AdmitsTopologicalGroupStructure Unit := TopologyByExample.PolishSpaces.admitsTopologicalGroupStructure_of_unique
-    have i_1 : (TopologyByExample.AdmitsTopologicalGroupStructure Unit) → CompletelyRegularSpace Unit := by
-      intro h1
-      exact (TopologyByExample.completelyRegularSpace_of_admitsGroup : CompletelyRegularSpace Unit)
-    have v_completely_regular : CompletelyRegularSpace Unit := (i_1 v_admits_topological_group_structure)
-    have i_2 : (CompletelyRegularSpace Unit) → RegularSpace Unit := by
-      intro h1
-      exact (inferInstance : RegularSpace Unit)
-    have v_regular : RegularSpace Unit := (i_2 v_completely_regular)
-    have v_cw_complex : TopologyByExample.CWComplexSpace Unit := TopologyByExample.CWManifolds.unit_cwComplexSpace
-    have i_3 : (TopologyByExample.CWComplexSpace Unit) → T2Space Unit := by
-      intro h1
-      exact (TopologyByExample.CWComplexes.cw_t2 : T2Space Unit)
-    have v_t2 : T2Space Unit := (i_3 v_cw_complex)
-    have i_4 : (RegularSpace Unit) → (T2Space Unit) → RegularSpace Unit ∧ T2Space Unit := by
-      intro h1 h2
-      exact (TopologyByExample.PropertyCombinations.RegularHausdorff.intro : RegularSpace Unit ∧ T2Space Unit)
-    have v_regular_hausdorff : RegularSpace Unit ∧ T2Space Unit := (i_4 v_regular v_t2)
     have v_embeddable_in_real_line : TopologyByExample.EmbeddableInRealLine Unit := TopologyByExample.PolishSpaces.embeddableInRealLine_of_subsingleton
-    have i_5 : (TopologyByExample.EmbeddableInRealLine Unit) → TopologicalSpace.MetrizableSpace Unit := by
+    have v_rigid : TopologyByExample.RigidSpace Unit := TopologyByExample.PolishSpaces.rigid_of_subsingleton
+    have i_1 : (TopologyByExample.EmbeddableInRealLine Unit) → (¬(TopologyByExample.PunctiformSpace Unit)) → ¬(TopologyByExample.RigidSpace Unit) := by
+      intro h1 h2
+      exact (TopologyByExample.PolishSpaces.embeddableInRealLine_not_punctiform_not_rigid h2 : ¬(TopologyByExample.RigidSpace Unit))
+    have v_punctiform : TopologyByExample.PunctiformSpace Unit := Classical.byContradiction fun hj ↦ (i_1 v_embeddable_in_real_line hj) v_rigid
+    have v_contractible : ContractibleSpace Unit := TopologyByExample.PolishSpaces.unit_contractible
+    have i_2 : (ContractibleSpace Unit) → TopologyByExample.LocalHomotopy.WeakLocalContractible (Unit) := by
+      intro h1
+      exact (TopologyByExample.LocalHomotopy.weak_of_contractible : TopologyByExample.LocalHomotopy.WeakLocalContractible (Unit))
+    have v_weakly_locally_contractible : TopologyByExample.LocalHomotopy.WeakLocalContractible (Unit) := (i_2 v_contractible)
+    have i_3 : (TopologyByExample.PunctiformSpace Unit) → (TopologyByExample.LocalHomotopy.WeakLocalContractible (Unit)) → RegularSpace Unit ∧ T2Space Unit := by
+      intro h1 h2
+      exact (Classical.byContradiction (fun hn ↦ @TopologyByExample.ForbiddenTriples.T643 _ _ inferInstance hn h2) : RegularSpace Unit ∧ T2Space Unit)
+    have v_regular_hausdorff : RegularSpace Unit ∧ T2Space Unit := (i_3 v_punctiform v_weakly_locally_contractible)
+    have i_4 : (TopologyByExample.EmbeddableInRealLine Unit) → TopologicalSpace.MetrizableSpace Unit := by
       intro h1
       exact (TopologyByExample.embeddableInRealLine_metrizable : TopologicalSpace.MetrizableSpace Unit)
-    have v_metrizable : TopologicalSpace.MetrizableSpace Unit := (i_5 v_embeddable_in_real_line)
-    have i_6 : (TopologicalSpace.MetrizableSpace Unit) → TopologyByExample.Develop.Developable Unit := by
+    have v_metrizable : TopologicalSpace.MetrizableSpace Unit := (i_4 v_embeddable_in_real_line)
+    have i_5 : (TopologicalSpace.MetrizableSpace Unit) → TopologyByExample.Develop.Developable Unit := by
       intro h1
       exact (TopologyByExample.Develop.metric : TopologyByExample.Develop.Developable Unit)
-    have v_developable : TopologyByExample.Develop.Developable Unit := (i_6 v_metrizable)
-    have i_7 : (RegularSpace Unit ∧ T2Space Unit) → (TopologyByExample.Develop.Developable Unit) → TopologyByExample.Develop.Moore Unit := by
+    have v_developable : TopologyByExample.Develop.Developable Unit := (i_5 v_metrizable)
+    have i_6 : (RegularSpace Unit ∧ T2Space Unit) → (TopologyByExample.Develop.Developable Unit) → TopologyByExample.Develop.Moore Unit := by
       intro h1 h2
       exact (TopologyByExample.Develop.moore h1 : TopologyByExample.Develop.Moore Unit)
-    have v_moore_space : TopologyByExample.Develop.Moore Unit := (i_7 v_regular_hausdorff v_developable)
+    have v_moore_space : TopologyByExample.Develop.Moore Unit := (i_6 v_regular_hausdorff v_developable)
     exact v_moore_space
   rcases TopologyByExample.nonempty_homeomorph_empty_or_unit_of_subsingleton (X := X) with h | h
   · exact (TopologyByExample.Develop.moore_iff h.some).2 s1
@@ -9396,6 +10785,116 @@ example (X : Type u) [TopologicalSpace X] [Subsingleton X] :
   rcases TopologyByExample.nonempty_homeomorph_empty_or_unit_of_subsingleton (X := X) with h | h
   · exact (TopologyByExample.Homeomorph.omegaBounded_iff h.some).2 s1
   · exact (TopologyByExample.Homeomorph.omegaBounded_iff h.some).2 s2
+-- subsingleton-characterisation ⇒ omega-lindelof
+example (X : Type u) [TopologicalSpace X] [Subsingleton X] :
+    TopologyByExample.CoverGames.CountableSubcover .omega X := by
+  have s1 : TopologyByExample.CoverGames.CountableSubcover .omega Empty := by
+    have v_subsingleton : Subsingleton Empty := inferInstance
+    have i_1 : (Subsingleton Empty) → TopologyByExample.CountableHomeomorphismGroup Empty := by
+      intro h1
+      exact (TopologyByExample.HomeoGroups.subsingleton_countableHomeomorphismGroup : TopologyByExample.CountableHomeomorphismGroup Empty)
+    have v_countable_homeomorphism_group : TopologyByExample.CountableHomeomorphismGroup Empty := (i_1 v_subsingleton)
+    have v_homogeneous : TopologyByExample.HomogeneousSpace Empty := TopologyByExample.PolishSpaces.homogeneous_of_isEmpty
+    have i_2 : (TopologyByExample.HomogeneousSpace Empty) → TopologyByExample.OpenOrbitsSpace Empty := by
+      intro h1
+      exact (TopologyByExample.HomeoGroups.homogeneous_openOrbits : TopologyByExample.OpenOrbitsSpace Empty)
+    have v_open_orbits : TopologyByExample.OpenOrbitsSpace Empty := (i_2 v_homogeneous)
+    have i_3 : (TopologyByExample.CountableHomeomorphismGroup Empty) → (TopologyByExample.OpenOrbitsSpace Empty) → TopologyByExample.CoverGames.CountableSubcover .omega Empty := by
+      intro h1 h2
+      exact (Classical.byContradiction (fun hn ↦ @TopologyByExample.ForbiddenTriples.T545 _ _ inferInstance hn inferInstance) : TopologyByExample.CoverGames.CountableSubcover .omega Empty)
+    have v_omega_lindelof : TopologyByExample.CoverGames.CountableSubcover .omega Empty := (i_3 v_countable_homeomorphism_group v_open_orbits)
+    exact v_omega_lindelof
+  have s2 : TopologyByExample.CoverGames.CountableSubcover .omega Unit := by
+    have v_subsingleton : Subsingleton Unit := inferInstance
+    have i_1 : (Subsingleton Unit) → DiscreteTopology Unit := by
+      intro h1
+      exact (inferInstance : DiscreteTopology Unit)
+    have v_discrete : DiscreteTopology Unit := (i_1 v_subsingleton)
+    have v_fixed_point_property : TopologyByExample.FixedPointProperty Unit := TopologyByExample.PolishSpaces.fixedPointProperty_of_unique
+    have v_topological_manifold_with_boundary : TopologyByExample.LocalModels.Manifold true Unit := TopologyByExample.ForbiddenTriples.point_manifold
+    have i_2 : (TopologyByExample.FixedPointProperty Unit) → (TopologyByExample.LocalModels.Manifold true Unit) → TopologyByExample.PseudocompactSpace Unit := by
+      intro h1 h2
+      exact (Classical.byContradiction (fun hn ↦ @TopologyByExample.ForbiddenTriples.T843 _ _ inferInstance hn h2) : TopologyByExample.PseudocompactSpace Unit)
+    have v_pseudocompact : TopologyByExample.PseudocompactSpace Unit := (i_2 v_fixed_point_property v_topological_manifold_with_boundary)
+    have i_3 : (DiscreteTopology Unit) → (TopologyByExample.PseudocompactSpace Unit) → TopologyByExample.CoverGames.CountableSubcover .omega Unit := by
+      intro h1 h2
+      exact (Classical.byContradiction (fun hn ↦ @TopologyByExample.ForbiddenTriples.T840 _ _ inferInstance hn inferInstance) : TopologyByExample.CoverGames.CountableSubcover .omega Unit)
+    have v_omega_lindelof : TopologyByExample.CoverGames.CountableSubcover .omega Unit := (i_3 v_discrete v_pseudocompact)
+    exact v_omega_lindelof
+  rcases TopologyByExample.nonempty_homeomorph_empty_or_unit_of_subsingleton (X := X) with h | h
+  · exact (TopologyByExample.CoverGames.countableSubcover_iff h.some).2 s1
+  · exact (TopologyByExample.CoverGames.countableSubcover_iff h.some).2 s2
+-- subsingleton-characterisation ⇒ omega-menger
+example (X : Type u) [TopologicalSpace X] [Subsingleton X] :
+    TopologyByExample.CoverGames.Wins .omega .fin .sequence X := by
+  have s1 : TopologyByExample.CoverGames.Wins .omega .fin .sequence Empty := by
+    have v_homogeneous : TopologyByExample.HomogeneousSpace Empty := TopologyByExample.PolishSpaces.homogeneous_of_isEmpty
+    have i_1 : (TopologyByExample.HomogeneousSpace Empty) → TopologyByExample.FinitelyManyOrbitsSpace Empty := by
+      intro h1
+      exact (TopologyByExample.HomeoGroups.homogeneous_finitelyManyOrbits : TopologyByExample.FinitelyManyOrbitsSpace Empty)
+    have v_finitely_many_orbits : TopologyByExample.FinitelyManyOrbitsSpace Empty := (i_1 v_homogeneous)
+    have v_rigid : TopologyByExample.RigidSpace Empty := TopologyByExample.PolishSpaces.rigid_of_isEmpty
+    have i_2 : (TopologyByExample.FinitelyManyOrbitsSpace Empty) → (TopologyByExample.RigidSpace Empty) → TopologyByExample.CoverGames.Wins .compact .fin .sequence Empty := by
+      intro h1 h2
+      exact (Classical.byContradiction (fun hn ↦ @TopologyByExample.ForbiddenTriples.T834 _ _ inferInstance hn inferInstance) : TopologyByExample.CoverGames.Wins .compact .fin .sequence Empty)
+    have v_k_menger : TopologyByExample.CoverGames.Wins .compact .fin .sequence Empty := (i_2 v_finitely_many_orbits v_rigid)
+    have i_3 : (TopologyByExample.CoverGames.Wins .compact .fin .sequence Empty) → TopologyByExample.CoverGames.Wins .omega .fin .sequence Empty := by
+      intro h1
+      exact (Classical.byContradiction (fun hn ↦ @TopologyByExample.ForbiddenTriples.k14_1 _ _ h1 hn) : TopologyByExample.CoverGames.Wins .omega .fin .sequence Empty)
+    have v_omega_menger : TopologyByExample.CoverGames.Wins .omega .fin .sequence Empty := (i_3 v_k_menger)
+    exact v_omega_menger
+  have s2 : TopologyByExample.CoverGames.Wins .omega .fin .sequence Unit := by
+    have v_subsingleton : Subsingleton Unit := inferInstance
+    have i_1 : (Subsingleton Unit) → TopologyByExample.BiconnectedSpace Unit := by
+      intro h1
+      exact (inferInstance : TopologyByExample.BiconnectedSpace Unit)
+    have v_biconnected : TopologyByExample.BiconnectedSpace Unit := (i_1 v_subsingleton)
+    have v_locally_n_euclidean : TopologyByExample.LocalModels.Fixed false Unit := TopologyByExample.LocalModels.point
+    have i_2 : (TopologyByExample.LocalModels.Fixed false Unit) → TopologyByExample.LocalModels.Variable false Unit := by
+      intro h1
+      exact (TopologyByExample.LocalModels.Fixed.variable h1 : TopologyByExample.LocalModels.Variable false Unit)
+    have v_locally_euclidean : TopologyByExample.LocalModels.Variable false Unit := (i_2 v_locally_n_euclidean)
+    have i_3 : (TopologyByExample.BiconnectedSpace Unit) → (TopologyByExample.LocalModels.Variable false Unit) → TopologyByExample.CoverGames.Wins .omega .fin .sequence Unit := by
+      intro h1 h2
+      exact (Classical.byContradiction (fun hn ↦ @TopologyByExample.ForbiddenTriples.T759 _ _ inferInstance h2 hn) : TopologyByExample.CoverGames.Wins .omega .fin .sequence Unit)
+    have v_omega_menger : TopologyByExample.CoverGames.Wins .omega .fin .sequence Unit := (i_3 v_biconnected v_locally_euclidean)
+    exact v_omega_menger
+  rcases TopologyByExample.nonempty_homeomorph_empty_or_unit_of_subsingleton (X := X) with h | h
+  · exact (TopologyByExample.CoverGames.wins_iff h.some).2 s1
+  · exact (TopologyByExample.CoverGames.wins_iff h.some).2 s2
+-- subsingleton-characterisation ⇒ omega-rothberger
+example (X : Type u) [TopologicalSpace X] [Subsingleton X] :
+    TopologyByExample.CoverGames.Wins .omega .one .sequence X := by
+  have s1 : TopologyByExample.CoverGames.Wins .omega .one .sequence Empty := by
+    have v_subsingleton : Subsingleton Empty := inferInstance
+    have i_1 : (Subsingleton Empty) → Finite Empty := by
+      intro h1
+      exact (inferInstance : Finite Empty)
+    have v_finite : Finite Empty := (i_1 v_subsingleton)
+    have i_2 : (Finite Empty) → Countable Empty := by
+      intro h1
+      exact (inferInstance : Countable Empty)
+    have v_countable : Countable Empty := (i_2 v_finite)
+    have i_3 : (Countable Empty) → TopologyByExample.CoverGames.Wins .omega .one .sequence Empty := by
+      intro h1
+      exact (Classical.byContradiction (fun hn ↦ @TopologyByExample.ForbiddenTriples.k3_1 _ _ inferInstance hn) : TopologyByExample.CoverGames.Wins .omega .one .sequence Empty)
+    have v_omega_rothberger : TopologyByExample.CoverGames.Wins .omega .one .sequence Empty := (i_3 v_countable)
+    exact v_omega_rothberger
+  have s2 : TopologyByExample.CoverGames.Wins .omega .one .sequence Unit := by
+    have v_subsingleton : Subsingleton Unit := inferInstance
+    have i_1 : (Subsingleton Unit) → TopologyByExample.BiconnectedSpace Unit := by
+      intro h1
+      exact (inferInstance : TopologyByExample.BiconnectedSpace Unit)
+    have v_biconnected : TopologyByExample.BiconnectedSpace Unit := (i_1 v_subsingleton)
+    have v_topological_manifold_with_boundary : TopologyByExample.LocalModels.Manifold true Unit := TopologyByExample.ForbiddenTriples.point_manifold
+    have i_2 : (TopologyByExample.BiconnectedSpace Unit) → (TopologyByExample.LocalModels.Manifold true Unit) → TopologyByExample.CoverGames.Wins .omega .one .sequence Unit := by
+      intro h1 h2
+      exact (Classical.byContradiction (fun hn ↦ @TopologyByExample.ForbiddenTriples.T709 _ _ inferInstance hn h2) : TopologyByExample.CoverGames.Wins .omega .one .sequence Unit)
+    have v_omega_rothberger : TopologyByExample.CoverGames.Wins .omega .one .sequence Unit := (i_2 v_biconnected v_topological_manifold_with_boundary)
+    exact v_omega_rothberger
+  rcases TopologyByExample.nonempty_homeomorph_empty_or_unit_of_subsingleton (X := X) with h | h
+  · exact (TopologyByExample.CoverGames.wins_iff h.some).2 s1
+  · exact (TopologyByExample.CoverGames.wins_iff h.some).2 s2
 -- subsingleton-characterisation ⇒ open-components
 example (X : Type u) [TopologicalSpace X] [Subsingleton X] :
     TopologyByExample.LocalHomotopy.OpenComponents (X) := by
@@ -9779,19 +11278,11 @@ example (X : Type u) [TopologicalSpace X] [Subsingleton X] :
     exact v_pseudocompact
   have s2 : TopologyByExample.PseudocompactSpace Unit := by
     have v_fixed_point_property : TopologyByExample.FixedPointProperty Unit := TopologyByExample.PolishSpaces.fixedPointProperty_of_unique
-    have v_embeddable_in_real_line : TopologyByExample.EmbeddableInRealLine Unit := TopologyByExample.PolishSpaces.embeddableInRealLine_of_subsingleton
-    have i_1 : (TopologyByExample.FixedPointProperty Unit) → (TopologyByExample.EmbeddableInRealLine Unit) → CompactSpace Unit := by
+    have v_topological_manifold_with_boundary : TopologyByExample.LocalModels.Manifold true Unit := TopologyByExample.ForbiddenTriples.point_manifold
+    have i_1 : (TopologyByExample.FixedPointProperty Unit) → (TopologyByExample.LocalModels.Manifold true Unit) → TopologyByExample.PseudocompactSpace Unit := by
       intro h1 h2
-      exact (TopologyByExample.PolishSpaces.fixedPointProperty_embeddableInRealLine_compact : CompactSpace Unit)
-    have v_compact : CompactSpace Unit := (i_1 v_fixed_point_property v_embeddable_in_real_line)
-    have i_2 : (CompactSpace Unit) → CountablyCompactSpace Unit := by
-      intro h1
-      exact (inferInstance : CountablyCompactSpace Unit)
-    have v_countably_compact : CountablyCompactSpace Unit := (i_2 v_compact)
-    have i_3 : (CountablyCompactSpace Unit) → TopologyByExample.PseudocompactSpace Unit := by
-      intro h1
-      exact (inferInstance : TopologyByExample.PseudocompactSpace Unit)
-    have v_pseudocompact : TopologyByExample.PseudocompactSpace Unit := (i_3 v_countably_compact)
+      exact (Classical.byContradiction (fun hn ↦ @TopologyByExample.ForbiddenTriples.T843 _ _ inferInstance hn h2) : TopologyByExample.PseudocompactSpace Unit)
+    have v_pseudocompact : TopologyByExample.PseudocompactSpace Unit := (i_1 v_fixed_point_property v_topological_manifold_with_boundary)
     exact v_pseudocompact
   rcases TopologyByExample.nonempty_homeomorph_empty_or_unit_of_subsingleton (X := X) with h | h
   · exact (TopologyByExample.Homeomorph.pseudocompactSpace_iff h.some).2 s1
@@ -9935,18 +11426,19 @@ example (X : Type u) [TopologicalSpace X] [Subsingleton X] :
     exact v_quasi_sober
   have s2 : QuasiSober Unit := by
     have v_subsingleton : Subsingleton Unit := inferInstance
-    have i_1 : (Subsingleton Unit) → DiscreteTopology Unit := by
+    have i_1 : (Subsingleton Unit) → TopologyByExample.BiconnectedSpace Unit := by
       intro h1
-      exact (inferInstance : DiscreteTopology Unit)
-    have v_discrete : DiscreteTopology Unit := (i_1 v_subsingleton)
-    have i_2 : (DiscreteTopology Unit) → TopologyByExample.LocallyFiniteSpace Unit := by
+      exact (inferInstance : TopologyByExample.BiconnectedSpace Unit)
+    have v_biconnected : TopologyByExample.BiconnectedSpace Unit := (i_1 v_subsingleton)
+    have v_contractible : ContractibleSpace Unit := TopologyByExample.PolishSpaces.unit_contractible
+    have i_2 : (ContractibleSpace Unit) → TopologyByExample.LocalHomotopy.WeakContractible (Unit) := by
       intro h1
-      exact (TopologyByExample.LocallyFiniteSpace.of_discrete : TopologyByExample.LocallyFiniteSpace Unit)
-    have v_locally_finite : TopologyByExample.LocallyFiniteSpace Unit := (i_2 v_discrete)
-    have i_3 : (TopologyByExample.LocallyFiniteSpace Unit) → QuasiSober Unit := by
-      intro h1
-      exact (TopologyByExample.LocallyFiniteSpace.quasiSober : QuasiSober Unit)
-    have v_quasi_sober : QuasiSober Unit := (i_3 v_locally_finite)
+      exact (TopologyByExample.LocalHomotopy.weakContractible_of_contractible : TopologyByExample.LocalHomotopy.WeakContractible (Unit))
+    have v_weakly_contractible : TopologyByExample.LocalHomotopy.WeakContractible (Unit) := (i_2 v_contractible)
+    have i_3 : (TopologyByExample.BiconnectedSpace Unit) → (¬(QuasiSober Unit)) → ¬(TopologyByExample.LocalHomotopy.WeakContractible (Unit)) := by
+      intro h1 h2
+      exact ((fun hn ↦ @TopologyByExample.ForbiddenTriples.T532 _ _ inferInstance h2 hn) : ¬(TopologyByExample.LocalHomotopy.WeakContractible (Unit)))
+    have v_quasi_sober : QuasiSober Unit := Classical.byContradiction fun hj ↦ (i_3 v_biconnected hj) v_weakly_contractible
     exact v_quasi_sober
   rcases TopologyByExample.nonempty_homeomorph_empty_or_unit_of_subsingleton (X := X) with h | h
   · exact (TopologyByExample.Homeomorph.quasiSober_iff h.some).2 s1
@@ -10110,24 +11602,21 @@ example (X : Type u) [TopologicalSpace X] [Subsingleton X] :
     have v_regular_hausdorff : RegularSpace Empty ∧ T2Space Empty := (i_4 v_regular v_t2)
     exact v_regular_hausdorff
   have s2 : RegularSpace Unit ∧ T2Space Unit := by
-    have v_admits_topological_group_structure : TopologyByExample.AdmitsTopologicalGroupStructure Unit := TopologyByExample.PolishSpaces.admitsTopologicalGroupStructure_of_unique
-    have i_1 : (TopologyByExample.AdmitsTopologicalGroupStructure Unit) → CompletelyRegularSpace Unit := by
-      intro h1
-      exact (TopologyByExample.completelyRegularSpace_of_admitsGroup : CompletelyRegularSpace Unit)
-    have v_completely_regular : CompletelyRegularSpace Unit := (i_1 v_admits_topological_group_structure)
-    have i_2 : (CompletelyRegularSpace Unit) → RegularSpace Unit := by
-      intro h1
-      exact (inferInstance : RegularSpace Unit)
-    have v_regular : RegularSpace Unit := (i_2 v_completely_regular)
-    have v_cw_complex : TopologyByExample.CWComplexSpace Unit := TopologyByExample.CWManifolds.unit_cwComplexSpace
-    have i_3 : (TopologyByExample.CWComplexSpace Unit) → T2Space Unit := by
-      intro h1
-      exact (TopologyByExample.CWComplexes.cw_t2 : T2Space Unit)
-    have v_t2 : T2Space Unit := (i_3 v_cw_complex)
-    have i_4 : (RegularSpace Unit) → (T2Space Unit) → RegularSpace Unit ∧ T2Space Unit := by
+    have v_embeddable_in_real_line : TopologyByExample.EmbeddableInRealLine Unit := TopologyByExample.PolishSpaces.embeddableInRealLine_of_subsingleton
+    have v_rigid : TopologyByExample.RigidSpace Unit := TopologyByExample.PolishSpaces.rigid_of_subsingleton
+    have i_1 : (TopologyByExample.EmbeddableInRealLine Unit) → (¬(TopologyByExample.PunctiformSpace Unit)) → ¬(TopologyByExample.RigidSpace Unit) := by
       intro h1 h2
-      exact (TopologyByExample.PropertyCombinations.RegularHausdorff.intro : RegularSpace Unit ∧ T2Space Unit)
-    have v_regular_hausdorff : RegularSpace Unit ∧ T2Space Unit := (i_4 v_regular v_t2)
+      exact (TopologyByExample.PolishSpaces.embeddableInRealLine_not_punctiform_not_rigid h2 : ¬(TopologyByExample.RigidSpace Unit))
+    have v_punctiform : TopologyByExample.PunctiformSpace Unit := Classical.byContradiction fun hj ↦ (i_1 v_embeddable_in_real_line hj) v_rigid
+    have v_contractible : ContractibleSpace Unit := TopologyByExample.PolishSpaces.unit_contractible
+    have i_2 : (ContractibleSpace Unit) → TopologyByExample.LocalHomotopy.WeakLocalContractible (Unit) := by
+      intro h1
+      exact (TopologyByExample.LocalHomotopy.weak_of_contractible : TopologyByExample.LocalHomotopy.WeakLocalContractible (Unit))
+    have v_weakly_locally_contractible : TopologyByExample.LocalHomotopy.WeakLocalContractible (Unit) := (i_2 v_contractible)
+    have i_3 : (TopologyByExample.PunctiformSpace Unit) → (TopologyByExample.LocalHomotopy.WeakLocalContractible (Unit)) → RegularSpace Unit ∧ T2Space Unit := by
+      intro h1 h2
+      exact (Classical.byContradiction (fun hn ↦ @TopologyByExample.ForbiddenTriples.T643 _ _ inferInstance hn h2) : RegularSpace Unit ∧ T2Space Unit)
+    have v_regular_hausdorff : RegularSpace Unit ∧ T2Space Unit := (i_3 v_punctiform v_weakly_locally_contractible)
     exact v_regular_hausdorff
   rcases TopologyByExample.nonempty_homeomorph_empty_or_unit_of_subsingleton (X := X) with h | h
   · exact (TopologyByExample.PropertyCombinations.RegularHausdorff.invariant h.some).2 s1
@@ -10185,41 +11674,30 @@ example (X : Type u) [TopologicalSpace X] [Subsingleton X] :
       intro h1
       exact (inferInstance : Countable Empty)
     have v_countable : Countable Empty := (i_2 v_finite)
-    have i_3 : (Countable Empty) → TopologyByExample.CoverGames.Wins .point .one .current Empty := by
+    have i_3 : (Countable Empty) → TopologyByExample.CoverGames.Wins .omega .one .sequence Empty := by
       intro h1
-      exact (TopologyByExample.CoverGames.markov_of_countable : TopologyByExample.CoverGames.Wins .point .one .current Empty)
-    have v_markov_rothberger : TopologyByExample.CoverGames.Wins .point .one .current Empty := (i_3 v_countable)
-    have i_4 : (TopologyByExample.CoverGames.Wins .point .one .current Empty) → TopologyByExample.CoverGames.Wins .point .one .history Empty := by
+      exact (Classical.byContradiction (fun hn ↦ @TopologyByExample.ForbiddenTriples.k3_1 _ _ inferInstance hn) : TopologyByExample.CoverGames.Wins .omega .one .sequence Empty)
+    have v_omega_rothberger : TopologyByExample.CoverGames.Wins .omega .one .sequence Empty := (i_3 v_countable)
+    have i_4 : (TopologyByExample.CoverGames.Wins .omega .one .sequence Empty) → TopologyByExample.CoverGames.Wins .point .one .sequence Empty := by
       intro h1
-      exact (TopologyByExample.CoverGames.Wins.strategic h1 : TopologyByExample.CoverGames.Wins .point .one .history Empty)
-    have v_strategically_rothberger : TopologyByExample.CoverGames.Wins .point .one .history Empty := (i_4 v_markov_rothberger)
-    have i_5 : (TopologyByExample.CoverGames.Wins .point .one .history Empty) → TopologyByExample.CoverGames.Wins .point .one .sequence Empty := by
-      intro h1
-      exact (TopologyByExample.CoverGames.Wins.selection h1 : TopologyByExample.CoverGames.Wins .point .one .sequence Empty)
-    have v_rothberger : TopologyByExample.CoverGames.Wins .point .one .sequence Empty := (i_5 v_strategically_rothberger)
+      exact (Classical.byContradiction (fun hn ↦ @TopologyByExample.ForbiddenTriples.k13_4 _ _ h1 hn) : TopologyByExample.CoverGames.Wins .point .one .sequence Empty)
+    have v_rothberger : TopologyByExample.CoverGames.Wins .point .one .sequence Empty := (i_4 v_omega_rothberger)
     exact v_rothberger
   have s2 : TopologyByExample.CoverGames.Wins .point .one .sequence Unit := by
     have v_subsingleton : Subsingleton Unit := inferInstance
-    have i_1 : (Subsingleton Unit) → Finite Unit := by
+    have i_1 : (Subsingleton Unit) → TopologyByExample.BiconnectedSpace Unit := by
       intro h1
-      exact (inferInstance : Finite Unit)
-    have v_finite : Finite Unit := (i_1 v_subsingleton)
-    have i_2 : (Finite Unit) → Countable Unit := by
+      exact (inferInstance : TopologyByExample.BiconnectedSpace Unit)
+    have v_biconnected : TopologyByExample.BiconnectedSpace Unit := (i_1 v_subsingleton)
+    have v_topological_manifold_with_boundary : TopologyByExample.LocalModels.Manifold true Unit := TopologyByExample.ForbiddenTriples.point_manifold
+    have i_2 : (TopologyByExample.BiconnectedSpace Unit) → (TopologyByExample.LocalModels.Manifold true Unit) → TopologyByExample.CoverGames.Wins .omega .one .sequence Unit := by
+      intro h1 h2
+      exact (Classical.byContradiction (fun hn ↦ @TopologyByExample.ForbiddenTriples.T709 _ _ inferInstance hn h2) : TopologyByExample.CoverGames.Wins .omega .one .sequence Unit)
+    have v_omega_rothberger : TopologyByExample.CoverGames.Wins .omega .one .sequence Unit := (i_2 v_biconnected v_topological_manifold_with_boundary)
+    have i_3 : (TopologyByExample.CoverGames.Wins .omega .one .sequence Unit) → TopologyByExample.CoverGames.Wins .point .one .sequence Unit := by
       intro h1
-      exact (inferInstance : Countable Unit)
-    have v_countable : Countable Unit := (i_2 v_finite)
-    have i_3 : (Countable Unit) → TopologyByExample.CoverGames.Wins .point .one .current Unit := by
-      intro h1
-      exact (TopologyByExample.CoverGames.markov_of_countable : TopologyByExample.CoverGames.Wins .point .one .current Unit)
-    have v_markov_rothberger : TopologyByExample.CoverGames.Wins .point .one .current Unit := (i_3 v_countable)
-    have i_4 : (TopologyByExample.CoverGames.Wins .point .one .current Unit) → TopologyByExample.CoverGames.Wins .point .one .history Unit := by
-      intro h1
-      exact (TopologyByExample.CoverGames.Wins.strategic h1 : TopologyByExample.CoverGames.Wins .point .one .history Unit)
-    have v_strategically_rothberger : TopologyByExample.CoverGames.Wins .point .one .history Unit := (i_4 v_markov_rothberger)
-    have i_5 : (TopologyByExample.CoverGames.Wins .point .one .history Unit) → TopologyByExample.CoverGames.Wins .point .one .sequence Unit := by
-      intro h1
-      exact (TopologyByExample.CoverGames.Wins.selection h1 : TopologyByExample.CoverGames.Wins .point .one .sequence Unit)
-    have v_rothberger : TopologyByExample.CoverGames.Wins .point .one .sequence Unit := (i_5 v_strategically_rothberger)
+      exact (Classical.byContradiction (fun hn ↦ @TopologyByExample.ForbiddenTriples.k13_4 _ _ h1 hn) : TopologyByExample.CoverGames.Wins .point .one .sequence Unit)
+    have v_rothberger : TopologyByExample.CoverGames.Wins .point .one .sequence Unit := (i_3 v_omega_rothberger)
     exact v_rothberger
   rcases TopologyByExample.nonempty_homeomorph_empty_or_unit_of_subsingleton (X := X) with h | h
   · exact (TopologyByExample.CoverGames.wins_iff h.some).2 s1
@@ -10328,6 +11806,59 @@ example (X : Type u) [TopologicalSpace X] [Subsingleton X] :
   rcases TopologyByExample.nonempty_homeomorph_empty_or_unit_of_subsingleton (X := X) with h | h
   · exact (TopologyByExample.SemiHausdorffSpace.invariant h.some).2 s1
   · exact (TopologyByExample.SemiHausdorffSpace.invariant h.some).2 s2
+-- subsingleton-characterisation ⇒ semilocally-contractible
+example (X : Type u) [TopologicalSpace X] [Subsingleton X] :
+    TopologyByExample.LocalHomotopy.SemiContractible (X) := by
+  have s1 : TopologyByExample.LocalHomotopy.SemiContractible (Empty) := by
+    have v_subsingleton : Subsingleton Empty := inferInstance
+    have i_1 : (Subsingleton Empty) → IndiscreteTopology Empty := by
+      intro h1
+      exact (inferInstance : IndiscreteTopology Empty)
+    have v_indiscrete : IndiscreteTopology Empty := (i_1 v_subsingleton)
+    have i_2 : (IndiscreteTopology Empty) → PreirreducibleSpace Empty := by
+      intro h1
+      exact (TopologyByExample.preirreducibleSpace_of_indiscreteTopology : PreirreducibleSpace Empty)
+    have v_hyperconnected : PreirreducibleSpace Empty := (i_2 v_indiscrete)
+    have v_cw_complex : TopologyByExample.CWComplexSpace Empty := TopologyByExample.empty_cwComplexSpace
+    have i_3 : (TopologyByExample.CWComplexSpace Empty) → PerfectlyNormalSpace Empty := by
+      intro h1
+      exact (TopologyByExample.CWComplexes.cw_perfectlyNormal : PerfectlyNormalSpace Empty)
+    have v_perfectly_normal : PerfectlyNormalSpace Empty := (i_3 v_cw_complex)
+    have i_4 : (PerfectlyNormalSpace Empty) → CompletelyNormalSpace Empty := by
+      intro h1
+      exact (inferInstance : CompletelyNormalSpace Empty)
+    have v_completely_normal : CompletelyNormalSpace Empty := (i_4 v_perfectly_normal)
+    have i_5 : (PreirreducibleSpace Empty) → (CompletelyNormalSpace Empty) → TopologyByExample.HereditarilyConnectedSpace Empty := by
+      intro h1 h2
+      exact (TopologyByExample.hereditarilyConnectedSpace_of_preirreducibleSpace_of_completelyNormalSpace : TopologyByExample.HereditarilyConnectedSpace Empty)
+    have v_hereditarily_connected : TopologyByExample.HereditarilyConnectedSpace Empty := (i_5 v_hyperconnected v_completely_normal)
+    have i_6 : (TopologyByExample.HereditarilyConnectedSpace Empty) → TopologyByExample.LocalHomotopy.LocalContractible (Empty) := by
+      intro h1
+      exact (Classical.byContradiction (fun hn ↦ @TopologyByExample.ForbiddenTriples.a8_3 _ _ inferInstance hn) : TopologyByExample.LocalHomotopy.LocalContractible (Empty))
+    have v_locally_contractible : TopologyByExample.LocalHomotopy.LocalContractible (Empty) := (i_6 v_hereditarily_connected)
+    have i_7 : (TopologyByExample.LocalHomotopy.LocalContractible (Empty)) → LocallyContractibleSpace (Empty) := by
+      intro h1
+      exact (TopologyByExample.LocalHomotopy.lc_of_local h1 : LocallyContractibleSpace (Empty))
+    have v_lc : LocallyContractibleSpace (Empty) := (i_7 v_locally_contractible)
+    have i_8 : (LocallyContractibleSpace (Empty)) → TopologyByExample.LocalHomotopy.SemiContractible (Empty) := by
+      intro h1
+      exact (TopologyByExample.LocalHomotopy.semi_of_lc h1 : TopologyByExample.LocalHomotopy.SemiContractible (Empty))
+    have v_semilocally_contractible : TopologyByExample.LocalHomotopy.SemiContractible (Empty) := (i_8 v_lc)
+    exact v_semilocally_contractible
+  have s2 : TopologyByExample.LocalHomotopy.SemiContractible (Unit) := by
+    have v_contractible : ContractibleSpace Unit := TopologyByExample.PolishSpaces.unit_contractible
+    have i_1 : (ContractibleSpace Unit) → TopologyByExample.LocalHomotopy.WeakLocalContractible (Unit) := by
+      intro h1
+      exact (TopologyByExample.LocalHomotopy.weak_of_contractible : TopologyByExample.LocalHomotopy.WeakLocalContractible (Unit))
+    have v_weakly_locally_contractible : TopologyByExample.LocalHomotopy.WeakLocalContractible (Unit) := (i_1 v_contractible)
+    have i_2 : (TopologyByExample.LocalHomotopy.WeakLocalContractible (Unit)) → TopologyByExample.LocalHomotopy.SemiContractible (Unit) := by
+      intro h1
+      exact (TopologyByExample.LocalHomotopy.semi_of_weak h1 : TopologyByExample.LocalHomotopy.SemiContractible (Unit))
+    have v_semilocally_contractible : TopologyByExample.LocalHomotopy.SemiContractible (Unit) := (i_2 v_weakly_locally_contractible)
+    exact v_semilocally_contractible
+  rcases TopologyByExample.nonempty_homeomorph_empty_or_unit_of_subsingleton (X := X) with h | h
+  · exact (TopologyByExample.LocalHomotopy.SemiContractible.congr h.some).2 s1
+  · exact (TopologyByExample.LocalHomotopy.SemiContractible.congr h.some).2 s2
 -- subsingleton-characterisation ⇒ semilocally-simply-connected
 example (X : Type u) [TopologicalSpace X] [Subsingleton X] :
     TopologyByExample.LocalHomotopy.SemiSimple (X) := by
@@ -10438,19 +11969,20 @@ example (X : Type u) [TopologicalSpace X] [Subsingleton X] :
     have v_semiregular : TopologyByExample.SemiregularSpace Empty := (i_3 v_regular)
     exact v_semiregular
   have s2 : TopologyByExample.SemiregularSpace Unit := by
-    have v_admits_topological_group_structure : TopologyByExample.AdmitsTopologicalGroupStructure Unit := TopologyByExample.PolishSpaces.admitsTopologicalGroupStructure_of_unique
-    have i_1 : (TopologyByExample.AdmitsTopologicalGroupStructure Unit) → CompletelyRegularSpace Unit := by
+    have v_topological_manifold_with_boundary : TopologyByExample.LocalModels.Manifold true Unit := TopologyByExample.ForbiddenTriples.point_manifold
+    have i_1 : (TopologyByExample.LocalModels.Manifold true Unit) → TopologyByExample.LocalModels.Fixed true Unit := by
       intro h1
-      exact (TopologyByExample.completelyRegularSpace_of_admitsGroup : CompletelyRegularSpace Unit)
-    have v_completely_regular : CompletelyRegularSpace Unit := (i_1 v_admits_topological_group_structure)
-    have i_2 : (CompletelyRegularSpace Unit) → RegularSpace Unit := by
+      exact (TopologyByExample.LocalModels.dimension h1 : TopologyByExample.LocalModels.Fixed true Unit)
+    have v_locally_n_euclidean_half_space : TopologyByExample.LocalModels.Fixed true Unit := (i_1 v_topological_manifold_with_boundary)
+    have v_subsingleton : Subsingleton Unit := inferInstance
+    have i_2 : (Subsingleton Unit) → TopologyByExample.StronglyTwoHomogeneousSpace Unit := by
       intro h1
-      exact (inferInstance : RegularSpace Unit)
-    have v_regular : RegularSpace Unit := (i_2 v_completely_regular)
-    have i_3 : (RegularSpace Unit) → TopologyByExample.SemiregularSpace Unit := by
-      intro h1
-      exact (inferInstance : TopologyByExample.SemiregularSpace Unit)
-    have v_semiregular : TopologyByExample.SemiregularSpace Unit := (i_3 v_regular)
+      exact (TopologyByExample.HomeoGroups.subsingleton_stronglyTwoHomogeneousSpace : TopologyByExample.StronglyTwoHomogeneousSpace Unit)
+    have v_strongly_2_homogeneous : TopologyByExample.StronglyTwoHomogeneousSpace Unit := (i_2 v_subsingleton)
+    have i_3 : (TopologyByExample.LocalModels.Fixed true Unit) → (¬(TopologyByExample.SemiregularSpace Unit)) → ¬(TopologyByExample.StronglyTwoHomogeneousSpace Unit) := by
+      intro h1 h2
+      exact ((fun hn ↦ @TopologyByExample.ForbiddenTriples.T691 _ _ h1 h2 hn) : ¬(TopologyByExample.StronglyTwoHomogeneousSpace Unit))
+    have v_semiregular : TopologyByExample.SemiregularSpace Unit := Classical.byContradiction fun hj ↦ (i_3 v_locally_n_euclidean_half_space hj) v_strongly_2_homogeneous
     exact v_semiregular
   rcases TopologyByExample.nonempty_homeomorph_empty_or_unit_of_subsingleton (X := X) with h | h
   · exact (TopologyByExample.Homeomorph.semiregularSpace_iff h.some).2 s1
@@ -10777,24 +12309,20 @@ example (X : Type u) [TopologicalSpace X] [Subsingleton X] :
     have v_sigma_locally_compact : SigmaCompactSpace Empty ∧ WeaklyLocallyCompactSpace Empty := (i_6 v_sigma_compact v_weakly_locally_compact)
     exact v_sigma_locally_compact
   have s2 : SigmaCompactSpace Unit ∧ WeaklyLocallyCompactSpace Unit := by
-    have v_fixed_point_property : TopologyByExample.FixedPointProperty Unit := TopologyByExample.PolishSpaces.fixedPointProperty_of_unique
-    have v_embeddable_in_real_line : TopologyByExample.EmbeddableInRealLine Unit := TopologyByExample.PolishSpaces.embeddableInRealLine_of_subsingleton
-    have i_1 : (TopologyByExample.FixedPointProperty Unit) → (TopologyByExample.EmbeddableInRealLine Unit) → CompactSpace Unit := by
-      intro h1 h2
-      exact (TopologyByExample.PolishSpaces.fixedPointProperty_embeddableInRealLine_compact : CompactSpace Unit)
-    have v_compact : CompactSpace Unit := (i_1 v_fixed_point_property v_embeddable_in_real_line)
-    have i_2 : (CompactSpace Unit) → SigmaCompactSpace Unit := by
+    have v_subsingleton : Subsingleton Unit := inferInstance
+    have i_1 : (Subsingleton Unit) → TopologyByExample.BiconnectedSpace Unit := by
       intro h1
-      exact (inferInstance : SigmaCompactSpace Unit)
-    have v_sigma_compact : SigmaCompactSpace Unit := (i_2 v_compact)
-    have i_3 : (CompactSpace Unit) → WeaklyLocallyCompactSpace Unit := by
+      exact (inferInstance : TopologyByExample.BiconnectedSpace Unit)
+    have v_biconnected : TopologyByExample.BiconnectedSpace Unit := (i_1 v_subsingleton)
+    have v_locally_n_euclidean : TopologyByExample.LocalModels.Fixed false Unit := TopologyByExample.LocalModels.point
+    have i_2 : (TopologyByExample.LocalModels.Fixed false Unit) → TopologyByExample.LocalModels.Variable false Unit := by
       intro h1
-      exact (inferInstance : WeaklyLocallyCompactSpace Unit)
-    have v_weakly_locally_compact : WeaklyLocallyCompactSpace Unit := (i_3 v_compact)
-    have i_4 : (SigmaCompactSpace Unit) → (WeaklyLocallyCompactSpace Unit) → SigmaCompactSpace Unit ∧ WeaklyLocallyCompactSpace Unit := by
+      exact (TopologyByExample.LocalModels.Fixed.variable h1 : TopologyByExample.LocalModels.Variable false Unit)
+    have v_locally_euclidean : TopologyByExample.LocalModels.Variable false Unit := (i_2 v_locally_n_euclidean)
+    have i_3 : (TopologyByExample.BiconnectedSpace Unit) → (TopologyByExample.LocalModels.Variable false Unit) → SigmaCompactSpace Unit ∧ WeaklyLocallyCompactSpace Unit := by
       intro h1 h2
-      exact (TopologyByExample.sigmaLocallyCompact_of_sigmaCompactSpace_of_weaklyLocallyCompactSpace : SigmaCompactSpace Unit ∧ WeaklyLocallyCompactSpace Unit)
-    have v_sigma_locally_compact : SigmaCompactSpace Unit ∧ WeaklyLocallyCompactSpace Unit := (i_4 v_sigma_compact v_weakly_locally_compact)
+      exact (Classical.byContradiction (fun hn ↦ @TopologyByExample.ForbiddenTriples.T740 _ _ inferInstance h2 hn) : SigmaCompactSpace Unit ∧ WeaklyLocallyCompactSpace Unit)
+    have v_sigma_locally_compact : SigmaCompactSpace Unit ∧ WeaklyLocallyCompactSpace Unit := (i_3 v_biconnected v_locally_euclidean)
     exact v_sigma_locally_compact
   rcases TopologyByExample.nonempty_homeomorph_empty_or_unit_of_subsingleton (X := X) with h | h
   · exact (TopologyByExample.Homeomorph.sigmaLocallyCompact_iff h.some).2 s1
@@ -10930,20 +12458,20 @@ example (X : Type u) [TopologicalSpace X] [Subsingleton X] :
     have v_sigma_relatively_compact : TopologyByExample.CoverGames.SigmaRelative Empty := (i_4 v_sigma_compact)
     exact v_sigma_relatively_compact
   have s2 : TopologyByExample.CoverGames.SigmaRelative Unit := by
-    have v_fixed_point_property : TopologyByExample.FixedPointProperty Unit := TopologyByExample.PolishSpaces.fixedPointProperty_of_unique
-    have v_embeddable_in_real_line : TopologyByExample.EmbeddableInRealLine Unit := TopologyByExample.PolishSpaces.embeddableInRealLine_of_subsingleton
-    have i_1 : (TopologyByExample.FixedPointProperty Unit) → (TopologyByExample.EmbeddableInRealLine Unit) → CompactSpace Unit := by
+    have v_subsingleton : Subsingleton Unit := inferInstance
+    have i_1 : (Subsingleton Unit) → TopologyByExample.BiconnectedSpace Unit := by
+      intro h1
+      exact (inferInstance : TopologyByExample.BiconnectedSpace Unit)
+    have v_biconnected : TopologyByExample.BiconnectedSpace Unit := (i_1 v_subsingleton)
+    have v_locally_n_euclidean : TopologyByExample.LocalModels.Fixed false Unit := TopologyByExample.LocalModels.point
+    have i_2 : (TopologyByExample.LocalModels.Fixed false Unit) → TopologyByExample.LocalModels.Variable false Unit := by
+      intro h1
+      exact (TopologyByExample.LocalModels.Fixed.variable h1 : TopologyByExample.LocalModels.Variable false Unit)
+    have v_locally_euclidean : TopologyByExample.LocalModels.Variable false Unit := (i_2 v_locally_n_euclidean)
+    have i_3 : (TopologyByExample.BiconnectedSpace Unit) → (TopologyByExample.LocalModels.Variable false Unit) → TopologyByExample.CoverGames.SigmaRelative Unit := by
       intro h1 h2
-      exact (TopologyByExample.PolishSpaces.fixedPointProperty_embeddableInRealLine_compact : CompactSpace Unit)
-    have v_compact : CompactSpace Unit := (i_1 v_fixed_point_property v_embeddable_in_real_line)
-    have i_2 : (CompactSpace Unit) → SigmaCompactSpace Unit := by
-      intro h1
-      exact (inferInstance : SigmaCompactSpace Unit)
-    have v_sigma_compact : SigmaCompactSpace Unit := (i_2 v_compact)
-    have i_3 : (SigmaCompactSpace Unit) → TopologyByExample.CoverGames.SigmaRelative Unit := by
-      intro h1
-      exact (TopologyByExample.CoverGames.sigmaRelative_of_sigmaCompact : TopologyByExample.CoverGames.SigmaRelative Unit)
-    have v_sigma_relatively_compact : TopologyByExample.CoverGames.SigmaRelative Unit := (i_3 v_sigma_compact)
+      exact (Classical.byContradiction (fun hn ↦ @TopologyByExample.ForbiddenTriples.T874 _ _ inferInstance h2 hn) : TopologyByExample.CoverGames.SigmaRelative Unit)
+    have v_sigma_relatively_compact : TopologyByExample.CoverGames.SigmaRelative Unit := (i_3 v_biconnected v_locally_euclidean)
     exact v_sigma_relatively_compact
   rcases TopologyByExample.nonempty_homeomorph_empty_or_unit_of_subsingleton (X := X) with h | h
   · exact (TopologyByExample.CoverGames.sigmaRelative_iff h.some).2 s1
@@ -10993,45 +12521,42 @@ example (X : Type u) [TopologicalSpace X] [Subsingleton X] :
     have v_sigma_space : (RegularSpace Empty ∧ T2Space Empty) ∧ TopologyByExample.SigmaLocallyFiniteNetwork Empty := (i_9 v_regular_hausdorff v_sigma_locally_finite_network)
     exact v_sigma_space
   have s2 : (RegularSpace Unit ∧ T2Space Unit) ∧ TopologyByExample.SigmaLocallyFiniteNetwork Unit := by
-    have v_admits_topological_group_structure : TopologyByExample.AdmitsTopologicalGroupStructure Unit := TopologyByExample.PolishSpaces.admitsTopologicalGroupStructure_of_unique
-    have i_1 : (TopologyByExample.AdmitsTopologicalGroupStructure Unit) → CompletelyRegularSpace Unit := by
-      intro h1
-      exact (TopologyByExample.completelyRegularSpace_of_admitsGroup : CompletelyRegularSpace Unit)
-    have v_completely_regular : CompletelyRegularSpace Unit := (i_1 v_admits_topological_group_structure)
-    have i_2 : (CompletelyRegularSpace Unit) → RegularSpace Unit := by
-      intro h1
-      exact (inferInstance : RegularSpace Unit)
-    have v_regular : RegularSpace Unit := (i_2 v_completely_regular)
-    have v_cw_complex : TopologyByExample.CWComplexSpace Unit := TopologyByExample.CWManifolds.unit_cwComplexSpace
-    have i_3 : (TopologyByExample.CWComplexSpace Unit) → T2Space Unit := by
-      intro h1
-      exact (TopologyByExample.CWComplexes.cw_t2 : T2Space Unit)
-    have v_t2 : T2Space Unit := (i_3 v_cw_complex)
-    have i_4 : (RegularSpace Unit) → (T2Space Unit) → RegularSpace Unit ∧ T2Space Unit := by
+    have v_embeddable_in_real_line : TopologyByExample.EmbeddableInRealLine Unit := TopologyByExample.PolishSpaces.embeddableInRealLine_of_subsingleton
+    have v_rigid : TopologyByExample.RigidSpace Unit := TopologyByExample.PolishSpaces.rigid_of_subsingleton
+    have i_1 : (TopologyByExample.EmbeddableInRealLine Unit) → (¬(TopologyByExample.PunctiformSpace Unit)) → ¬(TopologyByExample.RigidSpace Unit) := by
       intro h1 h2
-      exact (TopologyByExample.PropertyCombinations.RegularHausdorff.intro : RegularSpace Unit ∧ T2Space Unit)
-    have v_regular_hausdorff : RegularSpace Unit ∧ T2Space Unit := (i_4 v_regular v_t2)
+      exact (TopologyByExample.PolishSpaces.embeddableInRealLine_not_punctiform_not_rigid h2 : ¬(TopologyByExample.RigidSpace Unit))
+    have v_punctiform : TopologyByExample.PunctiformSpace Unit := Classical.byContradiction fun hj ↦ (i_1 v_embeddable_in_real_line hj) v_rigid
+    have v_contractible : ContractibleSpace Unit := TopologyByExample.PolishSpaces.unit_contractible
+    have i_2 : (ContractibleSpace Unit) → TopologyByExample.LocalHomotopy.WeakLocalContractible (Unit) := by
+      intro h1
+      exact (TopologyByExample.LocalHomotopy.weak_of_contractible : TopologyByExample.LocalHomotopy.WeakLocalContractible (Unit))
+    have v_weakly_locally_contractible : TopologyByExample.LocalHomotopy.WeakLocalContractible (Unit) := (i_2 v_contractible)
+    have i_3 : (TopologyByExample.PunctiformSpace Unit) → (TopologyByExample.LocalHomotopy.WeakLocalContractible (Unit)) → RegularSpace Unit ∧ T2Space Unit := by
+      intro h1 h2
+      exact (Classical.byContradiction (fun hn ↦ @TopologyByExample.ForbiddenTriples.T643 _ _ inferInstance hn h2) : RegularSpace Unit ∧ T2Space Unit)
+    have v_regular_hausdorff : RegularSpace Unit ∧ T2Space Unit := (i_3 v_punctiform v_weakly_locally_contractible)
     have v_subsingleton : Subsingleton Unit := inferInstance
-    have i_5 : (Subsingleton Unit) → Finite Unit := by
+    have i_4 : (Subsingleton Unit) → Finite Unit := by
       intro h1
       exact (inferInstance : Finite Unit)
-    have v_finite : Finite Unit := (i_5 v_subsingleton)
-    have i_6 : (Finite Unit) → Countable Unit := by
+    have v_finite : Finite Unit := (i_4 v_subsingleton)
+    have i_5 : (Finite Unit) → Countable Unit := by
       intro h1
       exact (inferInstance : Countable Unit)
-    have v_countable : Countable Unit := (i_6 v_finite)
-    have i_7 : (Countable Unit) → TopologyByExample.CountableNetwork Unit := by
+    have v_countable : Countable Unit := (i_5 v_finite)
+    have i_6 : (Countable Unit) → TopologyByExample.CountableNetwork Unit := by
       intro h1
       exact (TopologyByExample.CountableNetwork.of_countable : TopologyByExample.CountableNetwork Unit)
-    have v_countable_network : TopologyByExample.CountableNetwork Unit := (i_7 v_countable)
-    have i_8 : (TopologyByExample.CountableNetwork Unit) → TopologyByExample.SigmaLocallyFiniteNetwork Unit := by
+    have v_countable_network : TopologyByExample.CountableNetwork Unit := (i_6 v_countable)
+    have i_7 : (TopologyByExample.CountableNetwork Unit) → TopologyByExample.SigmaLocallyFiniteNetwork Unit := by
       intro h1
       exact (TopologyByExample.SigmaLocallyFiniteNetwork.of_countable : TopologyByExample.SigmaLocallyFiniteNetwork Unit)
-    have v_sigma_locally_finite_network : TopologyByExample.SigmaLocallyFiniteNetwork Unit := (i_8 v_countable_network)
-    have i_9 : (RegularSpace Unit ∧ T2Space Unit) → (TopologyByExample.SigmaLocallyFiniteNetwork Unit) → (RegularSpace Unit ∧ T2Space Unit) ∧ TopologyByExample.SigmaLocallyFiniteNetwork Unit := by
+    have v_sigma_locally_finite_network : TopologyByExample.SigmaLocallyFiniteNetwork Unit := (i_7 v_countable_network)
+    have i_8 : (RegularSpace Unit ∧ T2Space Unit) → (TopologyByExample.SigmaLocallyFiniteNetwork Unit) → (RegularSpace Unit ∧ T2Space Unit) ∧ TopologyByExample.SigmaLocallyFiniteNetwork Unit := by
       intro h1 h2
       exact (TopologyByExample.Networks.Sigma.intro h1 : (RegularSpace Unit ∧ T2Space Unit) ∧ TopologyByExample.SigmaLocallyFiniteNetwork Unit)
-    have v_sigma_space : (RegularSpace Unit ∧ T2Space Unit) ∧ TopologyByExample.SigmaLocallyFiniteNetwork Unit := (i_9 v_regular_hausdorff v_sigma_locally_finite_network)
+    have v_sigma_space : (RegularSpace Unit ∧ T2Space Unit) ∧ TopologyByExample.SigmaLocallyFiniteNetwork Unit := (i_8 v_regular_hausdorff v_sigma_locally_finite_network)
     exact v_sigma_space
   rcases TopologyByExample.nonempty_homeomorph_empty_or_unit_of_subsingleton (X := X) with h | h
   · exact (TopologyByExample.Networks.Sigma.invariant h.some).2 s1
@@ -11250,54 +12775,175 @@ example (X : Type u) [TopologicalSpace X] [Subsingleton X] :
   rcases TopologyByExample.nonempty_homeomorph_empty_or_unit_of_subsingleton (X := X) with h | h
   · exact (TopologyByExample.PropertyCombinations.Stonean.invariant h.some).2 s1
   · exact (TopologyByExample.PropertyCombinations.Stonean.invariant h.some).2 s2
+-- subsingleton-characterisation ⇒ strategically-k-menger
+example (X : Type u) [TopologicalSpace X] [Subsingleton X] :
+    TopologyByExample.CoverGames.Wins .compact .fin .history X := by
+  have s1 : TopologyByExample.CoverGames.Wins .compact .fin .history Empty := by
+    have v_embeddable_in_real_line : TopologyByExample.EmbeddableInRealLine Empty := TopologyByExample.PolishSpaces.embeddableInRealLine_of_isEmpty
+    have v_homogeneous : TopologyByExample.HomogeneousSpace Empty := TopologyByExample.PolishSpaces.homogeneous_of_isEmpty
+    have v_admits_topological_group_structure : ¬(TopologyByExample.AdmitsTopologicalGroupStructure Empty) := TopologyByExample.PolishSpaces.empty_not_admitsTopologicalGroupStructure
+    have i_1 : (TopologyByExample.EmbeddableInRealLine Empty) → (TopologyByExample.HomogeneousSpace Empty) → (¬(TotallyDisconnectedSpace Empty)) → TopologyByExample.AdmitsTopologicalGroupStructure Empty := by
+      intro h1 h2 h3
+      exact (TopologyByExample.PolishSpaces.embeddableInRealLine_homogeneous_not_totallyDisconnected_admitsTopologicalGroupStructure h3 : TopologyByExample.AdmitsTopologicalGroupStructure Empty)
+    have v_totally_disconnected : TotallyDisconnectedSpace Empty := Classical.byContradiction fun hj ↦ v_admits_topological_group_structure (i_1 v_embeddable_in_real_line v_homogeneous hj)
+    have v_subsingleton : Subsingleton Empty := inferInstance
+    have i_2 : (Subsingleton Empty) → TopologyByExample.UniquelyHomogeneousSpace Empty := by
+      intro h1
+      exact (TopologyByExample.HomeoGroups.subsingleton_uniquelyHomogeneousSpace : TopologyByExample.UniquelyHomogeneousSpace Empty)
+    have v_uniquely_homogeneous : TopologyByExample.UniquelyHomogeneousSpace Empty := (i_2 v_subsingleton)
+    have i_3 : (TotallyDisconnectedSpace Empty) → (TopologyByExample.UniquelyHomogeneousSpace Empty) → TopologyByExample.CoverGames.Wins .compact .fin .history Empty := by
+      intro h1 h2
+      exact (Classical.byContradiction (fun hn ↦ @TopologyByExample.ForbiddenTriples.T858 _ _ hn inferInstance inferInstance) : TopologyByExample.CoverGames.Wins .compact .fin .history Empty)
+    have v_strategically_k_menger : TopologyByExample.CoverGames.Wins .compact .fin .history Empty := (i_3 v_totally_disconnected v_uniquely_homogeneous)
+    exact v_strategically_k_menger
+  have s2 : TopologyByExample.CoverGames.Wins .compact .fin .history Unit := by
+    have v_subsingleton : Subsingleton Unit := inferInstance
+    have c_nonempty : Nonempty Unit := inferInstance
+    have i_1 : (Subsingleton Unit) → (Nonempty Unit) → TopologyByExample.HasIsolatedPoint Unit := by
+      intro h1 c1
+      exact (TopologyByExample.PolishSpaces.nonempty_subsingleton_hasIsolatedPoint : TopologyByExample.HasIsolatedPoint Unit)
+    have v_has_isolated_point : TopologyByExample.HasIsolatedPoint Unit := (i_1 v_subsingleton c_nonempty)
+    have i_2 : (Subsingleton Unit) → TopologyByExample.UniquelyHomogeneousSpace Unit := by
+      intro h1
+      exact (TopologyByExample.HomeoGroups.subsingleton_uniquelyHomogeneousSpace : TopologyByExample.UniquelyHomogeneousSpace Unit)
+    have v_uniquely_homogeneous : TopologyByExample.UniquelyHomogeneousSpace Unit := (i_2 v_subsingleton)
+    have i_3 : (TopologyByExample.HasIsolatedPoint Unit) → (TopologyByExample.UniquelyHomogeneousSpace Unit) → TopologyByExample.CoverGames.Wins .compact .fin .history Unit := by
+      intro h1 h2
+      exact (Classical.byContradiction (fun hn ↦ @TopologyByExample.ForbiddenTriples.T547 _ _ inferInstance hn inferInstance) : TopologyByExample.CoverGames.Wins .compact .fin .history Unit)
+    have v_strategically_k_menger : TopologyByExample.CoverGames.Wins .compact .fin .history Unit := (i_3 v_has_isolated_point v_uniquely_homogeneous)
+    exact v_strategically_k_menger
+  rcases TopologyByExample.nonempty_homeomorph_empty_or_unit_of_subsingleton (X := X) with h | h
+  · exact (TopologyByExample.CoverGames.wins_iff h.some).2 s1
+  · exact (TopologyByExample.CoverGames.wins_iff h.some).2 s2
+-- subsingleton-characterisation ⇒ strategically-k-rothberger
+example (X : Type u) [TopologicalSpace X] [Subsingleton X] :
+    TopologyByExample.CoverGames.Wins .compact .one .history X := by
+  have s1 : TopologyByExample.CoverGames.Wins .compact .one .history Empty := by
+    have v_homogeneous : TopologyByExample.HomogeneousSpace Empty := TopologyByExample.PolishSpaces.homogeneous_of_isEmpty
+    have i_1 : (TopologyByExample.HomogeneousSpace Empty) → TopologyByExample.FinitelyManyOrbitsSpace Empty := by
+      intro h1
+      exact (TopologyByExample.HomeoGroups.homogeneous_finitelyManyOrbits : TopologyByExample.FinitelyManyOrbitsSpace Empty)
+    have v_finitely_many_orbits : TopologyByExample.FinitelyManyOrbitsSpace Empty := (i_1 v_homogeneous)
+    have v_rigid : TopologyByExample.RigidSpace Empty := TopologyByExample.PolishSpaces.rigid_of_isEmpty
+    have i_2 : (TopologyByExample.FinitelyManyOrbitsSpace Empty) → (TopologyByExample.RigidSpace Empty) → TopologyByExample.CoverGames.Wins .compact .fin .sequence Empty := by
+      intro h1 h2
+      exact (Classical.byContradiction (fun hn ↦ @TopologyByExample.ForbiddenTriples.T834 _ _ inferInstance hn inferInstance) : TopologyByExample.CoverGames.Wins .compact .fin .sequence Empty)
+    have v_k_menger : TopologyByExample.CoverGames.Wins .compact .fin .sequence Empty := (i_2 v_finitely_many_orbits v_rigid)
+    have v_embeddable_in_real_line : TopologyByExample.EmbeddableInRealLine Empty := TopologyByExample.PolishSpaces.embeddableInRealLine_of_isEmpty
+    have i_3 : (TopologyByExample.EmbeddableInRealLine Empty) → TopologicalSpace.MetrizableSpace Empty := by
+      intro h1
+      exact (TopologyByExample.embeddableInRealLine_metrizable : TopologicalSpace.MetrizableSpace Empty)
+    have v_metrizable : TopologicalSpace.MetrizableSpace Empty := (i_3 v_embeddable_in_real_line)
+    have i_4 : (TopologyByExample.CoverGames.Wins .compact .fin .sequence Empty) → (TopologicalSpace.MetrizableSpace Empty) → TopologyByExample.CompactTests.Hemicompact Empty := by
+      intro h1 h2
+      exact (Classical.byContradiction (fun hn ↦ @TopologyByExample.ForbiddenTriples.T018 _ _ hn h1 inferInstance) : TopologyByExample.CompactTests.Hemicompact Empty)
+    have v_hemicompact : TopologyByExample.CompactTests.Hemicompact Empty := (i_4 v_k_menger v_metrizable)
+    have i_5 : (TopologyByExample.CompactTests.Hemicompact Empty) → TopologyByExample.CoverGames.Wins .compact .one .current Empty := by
+      intro h1
+      exact (Classical.byContradiction (fun hn ↦ @TopologyByExample.ForbiddenTriples.k1_1 _ _ inferInstance hn) : TopologyByExample.CoverGames.Wins .compact .one .current Empty)
+    have v_markov_k_rothberger : TopologyByExample.CoverGames.Wins .compact .one .current Empty := (i_5 v_hemicompact)
+    have i_6 : (TopologyByExample.CoverGames.Wins .compact .one .current Empty) → TopologyByExample.CoverGames.Wins .compact .one .history Empty := by
+      intro h1
+      exact (TopologyByExample.CoverGames.Wins.strategic h1 : TopologyByExample.CoverGames.Wins .compact .one .history Empty)
+    have v_strategically_k_rothberger : TopologyByExample.CoverGames.Wins .compact .one .history Empty := (i_6 v_markov_k_rothberger)
+    exact v_strategically_k_rothberger
+  have s2 : TopologyByExample.CoverGames.Wins .compact .one .history Unit := by
+    have v_fixed_point_property : TopologyByExample.FixedPointProperty Unit := TopologyByExample.PolishSpaces.fixedPointProperty_of_unique
+    have v_embeddable_in_real_line : TopologyByExample.EmbeddableInRealLine Unit := TopologyByExample.PolishSpaces.embeddableInRealLine_of_subsingleton
+    have i_1 : (TopologyByExample.FixedPointProperty Unit) → (TopologyByExample.EmbeddableInRealLine Unit) → CompactSpace Unit := by
+      intro h1 h2
+      exact (TopologyByExample.PolishSpaces.fixedPointProperty_embeddableInRealLine_compact : CompactSpace Unit)
+    have v_compact : CompactSpace Unit := (i_1 v_fixed_point_property v_embeddable_in_real_line)
+    have i_2 : (CompactSpace Unit) → WeaklyLocallyCompactSpace Unit := by
+      intro h1
+      exact (inferInstance : WeaklyLocallyCompactSpace Unit)
+    have v_weakly_locally_compact : WeaklyLocallyCompactSpace Unit := (i_2 v_compact)
+    have i_3 : (CompactSpace Unit) → SigmaCompactSpace Unit := by
+      intro h1
+      exact (inferInstance : SigmaCompactSpace Unit)
+    have v_sigma_compact : SigmaCompactSpace Unit := (i_3 v_compact)
+    have i_4 : (WeaklyLocallyCompactSpace Unit) → (SigmaCompactSpace Unit) → TopologyByExample.CompactTests.Hemicompact Unit := by
+      intro h1 h2
+      exact (TopologyByExample.CompactTests.weak_sigma_hemi : TopologyByExample.CompactTests.Hemicompact Unit)
+    have v_hemicompact : TopologyByExample.CompactTests.Hemicompact Unit := (i_4 v_weakly_locally_compact v_sigma_compact)
+    have i_5 : (TopologyByExample.CompactTests.Hemicompact Unit) → TopologyByExample.CoverGames.Wins .compact .one .current Unit := by
+      intro h1
+      exact (Classical.byContradiction (fun hn ↦ @TopologyByExample.ForbiddenTriples.k1_1 _ _ inferInstance hn) : TopologyByExample.CoverGames.Wins .compact .one .current Unit)
+    have v_markov_k_rothberger : TopologyByExample.CoverGames.Wins .compact .one .current Unit := (i_5 v_hemicompact)
+    have i_6 : (TopologyByExample.CoverGames.Wins .compact .one .current Unit) → TopologyByExample.CoverGames.Wins .compact .one .history Unit := by
+      intro h1
+      exact (TopologyByExample.CoverGames.Wins.strategic h1 : TopologyByExample.CoverGames.Wins .compact .one .history Unit)
+    have v_strategically_k_rothberger : TopologyByExample.CoverGames.Wins .compact .one .history Unit := (i_6 v_markov_k_rothberger)
+    exact v_strategically_k_rothberger
+  rcases TopologyByExample.nonempty_homeomorph_empty_or_unit_of_subsingleton (X := X) with h | h
+  · exact (TopologyByExample.CoverGames.wins_iff h.some).2 s1
+  · exact (TopologyByExample.CoverGames.wins_iff h.some).2 s2
 -- subsingleton-characterisation ⇒ strategically-menger
 example (X : Type u) [TopologicalSpace X] [Subsingleton X] :
     TopologyByExample.CoverGames.Wins .point .fin .history X := by
   have s1 : TopologyByExample.CoverGames.Wins .point .fin .history Empty := by
+    have v_cw_complex : TopologyByExample.CWComplexSpace Empty := TopologyByExample.empty_cwComplexSpace
+    have i_1 : (TopologyByExample.CWComplexSpace Empty) → T2Space Empty := by
+      intro h1
+      exact (TopologyByExample.CWComplexes.cw_t2 : T2Space Empty)
+    have v_t2 : T2Space Empty := (i_1 v_cw_complex)
+    have i_2 : (T2Space Empty) → T1Space Empty := by
+      intro h1
+      exact (inferInstance : T1Space Empty)
+    have v_t1 : T1Space Empty := (i_2 v_t2)
     have v_subsingleton : Subsingleton Empty := inferInstance
-    have i_1 : (Subsingleton Empty) → Finite Empty := by
+    have i_3 : (Subsingleton Empty) → DiscreteTopology Empty := by
       intro h1
-      exact (inferInstance : Finite Empty)
-    have v_finite : Finite Empty := (i_1 v_subsingleton)
-    have i_2 : (Finite Empty) → Countable Empty := by
+      exact (inferInstance : DiscreteTopology Empty)
+    have v_discrete : DiscreteTopology Empty := (i_3 v_subsingleton)
+    have i_4 : (DiscreteTopology Empty) → TopologyByExample.PSpace Empty := by
       intro h1
-      exact (inferInstance : Countable Empty)
-    have v_countable : Countable Empty := (i_2 v_finite)
-    have i_3 : (Countable Empty) → TopologyByExample.CoverGames.Wins .point .one .current Empty := by
+      exact (TopologyByExample.DiscreteTopology.pSpace : TopologyByExample.PSpace Empty)
+    have v_p_space : TopologyByExample.PSpace Empty := (i_4 v_discrete)
+    have i_5 : (T1Space Empty) → (TopologyByExample.PSpace Empty) → TopologyByExample.CountableSetsClosed Empty := by
+      intro h1 h2
+      exact (TopologyByExample.countableSetsClosed_of_t1_pSpace : TopologyByExample.CountableSetsClosed Empty)
+    have v_countable_sets_closed : TopologyByExample.CountableSetsClosed Empty := (i_5 v_t1 v_p_space)
+    have i_6 : (Subsingleton Empty) → TopologyByExample.FinitelyGeneratedHomologySpace Empty := by
       intro h1
-      exact (TopologyByExample.CoverGames.markov_of_countable : TopologyByExample.CoverGames.Wins .point .one .current Empty)
-    have v_markov_rothberger : TopologyByExample.CoverGames.Wins .point .one .current Empty := (i_3 v_countable)
-    have i_4 : (TopologyByExample.CoverGames.Wins .point .one .current Empty) → TopologyByExample.CoverGames.Wins .point .one .history Empty := by
-      intro h1
-      exact (TopologyByExample.CoverGames.Wins.strategic h1 : TopologyByExample.CoverGames.Wins .point .one .history Empty)
-    have v_strategically_rothberger : TopologyByExample.CoverGames.Wins .point .one .history Empty := (i_4 v_markov_rothberger)
-    have i_5 : (TopologyByExample.CoverGames.Wins .point .one .history Empty) → TopologyByExample.CoverGames.Wins .point .fin .history Empty := by
-      intro h1
-      exact (TopologyByExample.CoverGames.Wins.finite h1 : TopologyByExample.CoverGames.Wins .point .fin .history Empty)
-    have v_strategically_menger : TopologyByExample.CoverGames.Wins .point .fin .history Empty := (i_5 v_strategically_rothberger)
+      exact (TopologyByExample.CWComplexes.subsingleton_finitelyGeneratedHomology : TopologyByExample.FinitelyGeneratedHomologySpace Empty)
+    have v_finitely_generated_homology : TopologyByExample.FinitelyGeneratedHomologySpace Empty := (i_6 v_subsingleton)
+    have i_7 : (TopologyByExample.CountableSetsClosed Empty) → (TopologyByExample.FinitelyGeneratedHomologySpace Empty) → TopologyByExample.CoverGames.Wins .point .fin .history Empty := by
+      intro h1 h2
+      exact (Classical.byContradiction (fun hn ↦ @TopologyByExample.ForbiddenTriples.T611 _ _ inferInstance inferInstance hn) : TopologyByExample.CoverGames.Wins .point .fin .history Empty)
+    have v_strategically_menger : TopologyByExample.CoverGames.Wins .point .fin .history Empty := (i_7 v_countable_sets_closed v_finitely_generated_homology)
     exact v_strategically_menger
   have s2 : TopologyByExample.CoverGames.Wins .point .fin .history Unit := by
+    have v_cw_complex : TopologyByExample.CWComplexSpace Unit := TopologyByExample.CWManifolds.unit_cwComplexSpace
+    have i_1 : (TopologyByExample.CWComplexSpace Unit) → T2Space Unit := by
+      intro h1
+      exact (TopologyByExample.CWComplexes.cw_t2 : T2Space Unit)
+    have v_t2 : T2Space Unit := (i_1 v_cw_complex)
+    have i_2 : (T2Space Unit) → T1Space Unit := by
+      intro h1
+      exact (inferInstance : T1Space Unit)
+    have v_t1 : T1Space Unit := (i_2 v_t2)
     have v_subsingleton : Subsingleton Unit := inferInstance
-    have i_1 : (Subsingleton Unit) → Finite Unit := by
+    have i_3 : (Subsingleton Unit) → DiscreteTopology Unit := by
       intro h1
-      exact (inferInstance : Finite Unit)
-    have v_finite : Finite Unit := (i_1 v_subsingleton)
-    have i_2 : (Finite Unit) → Countable Unit := by
+      exact (inferInstance : DiscreteTopology Unit)
+    have v_discrete : DiscreteTopology Unit := (i_3 v_subsingleton)
+    have i_4 : (DiscreteTopology Unit) → TopologyByExample.PSpace Unit := by
       intro h1
-      exact (inferInstance : Countable Unit)
-    have v_countable : Countable Unit := (i_2 v_finite)
-    have i_3 : (Countable Unit) → TopologyByExample.CoverGames.Wins .point .one .current Unit := by
+      exact (TopologyByExample.DiscreteTopology.pSpace : TopologyByExample.PSpace Unit)
+    have v_p_space : TopologyByExample.PSpace Unit := (i_4 v_discrete)
+    have i_5 : (T1Space Unit) → (TopologyByExample.PSpace Unit) → TopologyByExample.CountableSetsClosed Unit := by
+      intro h1 h2
+      exact (TopologyByExample.countableSetsClosed_of_t1_pSpace : TopologyByExample.CountableSetsClosed Unit)
+    have v_countable_sets_closed : TopologyByExample.CountableSetsClosed Unit := (i_5 v_t1 v_p_space)
+    have i_6 : (Subsingleton Unit) → TopologyByExample.FinitelyGeneratedHomologySpace Unit := by
       intro h1
-      exact (TopologyByExample.CoverGames.markov_of_countable : TopologyByExample.CoverGames.Wins .point .one .current Unit)
-    have v_markov_rothberger : TopologyByExample.CoverGames.Wins .point .one .current Unit := (i_3 v_countable)
-    have i_4 : (TopologyByExample.CoverGames.Wins .point .one .current Unit) → TopologyByExample.CoverGames.Wins .point .one .history Unit := by
-      intro h1
-      exact (TopologyByExample.CoverGames.Wins.strategic h1 : TopologyByExample.CoverGames.Wins .point .one .history Unit)
-    have v_strategically_rothberger : TopologyByExample.CoverGames.Wins .point .one .history Unit := (i_4 v_markov_rothberger)
-    have i_5 : (TopologyByExample.CoverGames.Wins .point .one .history Unit) → TopologyByExample.CoverGames.Wins .point .fin .history Unit := by
-      intro h1
-      exact (TopologyByExample.CoverGames.Wins.finite h1 : TopologyByExample.CoverGames.Wins .point .fin .history Unit)
-    have v_strategically_menger : TopologyByExample.CoverGames.Wins .point .fin .history Unit := (i_5 v_strategically_rothberger)
+      exact (TopologyByExample.CWComplexes.subsingleton_finitelyGeneratedHomology : TopologyByExample.FinitelyGeneratedHomologySpace Unit)
+    have v_finitely_generated_homology : TopologyByExample.FinitelyGeneratedHomologySpace Unit := (i_6 v_subsingleton)
+    have i_7 : (TopologyByExample.CountableSetsClosed Unit) → (TopologyByExample.FinitelyGeneratedHomologySpace Unit) → TopologyByExample.CoverGames.Wins .point .fin .history Unit := by
+      intro h1 h2
+      exact (Classical.byContradiction (fun hn ↦ @TopologyByExample.ForbiddenTriples.T611 _ _ inferInstance inferInstance hn) : TopologyByExample.CoverGames.Wins .point .fin .history Unit)
+    have v_strategically_menger : TopologyByExample.CoverGames.Wins .point .fin .history Unit := (i_7 v_countable_sets_closed v_finitely_generated_homology)
     exact v_strategically_menger
   rcases TopologyByExample.nonempty_homeomorph_empty_or_unit_of_subsingleton (X := X) with h | h
   · exact (TopologyByExample.CoverGames.wins_iff h.some).2 s1
@@ -11589,79 +13235,24 @@ example (X : Type u) [TopologicalSpace X] [Subsingleton X] :
 example (X : Type u) [TopologicalSpace X] [Subsingleton X] :
     TopologyByExample.StronglyZeroDimensionalSpace X := by
   have s1 : TopologyByExample.StronglyZeroDimensionalSpace Empty := by
-    have v_cw_complex : TopologyByExample.CWComplexSpace Empty := TopologyByExample.empty_cwComplexSpace
-    have i_1 : (TopologyByExample.CWComplexSpace Empty) → ParacompactSpace Empty := by
-      intro h1
-      exact (TopologyByExample.CWComplexes.cw_paracompact : ParacompactSpace Empty)
-    have v_paracompact : ParacompactSpace Empty := (i_1 v_cw_complex)
-    have i_2 : (TopologyByExample.CWComplexSpace Empty) → T2Space Empty := by
-      intro h1
-      exact (TopologyByExample.CWComplexes.cw_t2 : T2Space Empty)
-    have v_t2 : T2Space Empty := (i_2 v_cw_complex)
-    have i_3 : (ParacompactSpace Empty) → (T2Space Empty) → NormalSpace Empty := by
+    have v_embeddable_in_real_line : TopologyByExample.EmbeddableInRealLine Empty := TopologyByExample.PolishSpaces.embeddableInRealLine_of_isEmpty
+    have v_nowhere_locally_compact : TopologyByExample.NowhereLocallyCompactSpace Empty := TopologyByExample.PolishSpaces.nowhereLocallyCompact_of_isEmpty
+    have i_1 : (TopologyByExample.EmbeddableInRealLine Empty) → (TopologyByExample.NowhereLocallyCompactSpace Empty) → TopologyByExample.StronglyZeroDimensionalSpace Empty := by
       intro h1 h2
-      exact (TopologyByExample.normalSpace_of_paracompactSpace_of_t2Space : NormalSpace Empty)
-    have v_normal : NormalSpace Empty := (i_3 v_paracompact v_t2)
-    have v_subsingleton : Subsingleton Empty := inferInstance
-    have i_4 : (Subsingleton Empty) → TopologyByExample.BiconnectedSpace Empty := by
-      intro h1
-      exact (inferInstance : TopologyByExample.BiconnectedSpace Empty)
-    have v_biconnected : TopologyByExample.BiconnectedSpace Empty := (i_4 v_subsingleton)
-    have i_5 : (TopologyByExample.CWComplexSpace Empty) → LocallyConnectedSpace Empty := by
-      intro h1
-      exact (TopologyByExample.CWComplexes.cw_locallyConnected : LocallyConnectedSpace Empty)
-    have v_locally_connected : LocallyConnectedSpace Empty := (i_5 v_cw_complex)
-    have i_6 : (TopologyByExample.BiconnectedSpace Empty) → (LocallyConnectedSpace Empty) → TopologyByExample.StronglyConnectedSpace Empty := by
-      intro h1 h2
-      exact (TopologyByExample.stronglyConnectedSpace_of_locallyConnectedSpace_of_biconnectedSpace : TopologyByExample.StronglyConnectedSpace Empty)
-    have v_strongly_connected : TopologyByExample.StronglyConnectedSpace Empty := (i_6 v_biconnected v_locally_connected)
-    have i_7 : (NormalSpace Empty) → (TopologyByExample.StronglyConnectedSpace Empty) → TopologyByExample.UltranormalSpace Empty := by
-      intro h1 h2
-      exact (TopologyByExample.SatM.ultranormalSpace_of_normal_stronglyConnected : TopologyByExample.UltranormalSpace Empty)
-    have v_ultranormal : TopologyByExample.UltranormalSpace Empty := (i_7 v_normal v_strongly_connected)
-    have i_8 : (TopologyByExample.UltranormalSpace Empty) → TopologyByExample.StronglyZeroDimensionalSpace Empty := by
-      intro h1
-      exact (TopologyByExample.strong_of_ultranormal : TopologyByExample.StronglyZeroDimensionalSpace Empty)
-    have v_strongly_zero_dimensional : TopologyByExample.StronglyZeroDimensionalSpace Empty := (i_8 v_ultranormal)
+      exact (Classical.byContradiction (fun hn ↦ @TopologyByExample.ForbiddenTriples.T129 _ _ inferInstance inferInstance hn) : TopologyByExample.StronglyZeroDimensionalSpace Empty)
+    have v_strongly_zero_dimensional : TopologyByExample.StronglyZeroDimensionalSpace Empty := (i_1 v_embeddable_in_real_line v_nowhere_locally_compact)
     exact v_strongly_zero_dimensional
   have s2 : TopologyByExample.StronglyZeroDimensionalSpace Unit := by
-    have v_fixed_point_property : TopologyByExample.FixedPointProperty Unit := TopologyByExample.PolishSpaces.fixedPointProperty_of_unique
-    have v_embeddable_in_real_line : TopologyByExample.EmbeddableInRealLine Unit := TopologyByExample.PolishSpaces.embeddableInRealLine_of_subsingleton
-    have i_1 : (TopologyByExample.FixedPointProperty Unit) → (TopologyByExample.EmbeddableInRealLine Unit) → CompactSpace Unit := by
-      intro h1 h2
-      exact (TopologyByExample.PolishSpaces.fixedPointProperty_embeddableInRealLine_compact : CompactSpace Unit)
-    have v_compact : CompactSpace Unit := (i_1 v_fixed_point_property v_embeddable_in_real_line)
-    have v_cw_complex : TopologyByExample.CWComplexSpace Unit := TopologyByExample.CWManifolds.unit_cwComplexSpace
-    have i_2 : (TopologyByExample.CWComplexSpace Unit) → T2Space Unit := by
-      intro h1
-      exact (TopologyByExample.CWComplexes.cw_t2 : T2Space Unit)
-    have v_t2 : T2Space Unit := (i_2 v_cw_complex)
-    have i_3 : (CompactSpace Unit) → (T2Space Unit) → NormalSpace Unit := by
-      intro h1 h2
-      exact (inferInstance : NormalSpace Unit)
-    have v_normal : NormalSpace Unit := (i_3 v_compact v_t2)
     have v_subsingleton : Subsingleton Unit := inferInstance
-    have i_4 : (Subsingleton Unit) → TopologyByExample.BiconnectedSpace Unit := by
+    have i_1 : (Subsingleton Unit) → TopologyByExample.BiconnectedSpace Unit := by
       intro h1
       exact (inferInstance : TopologyByExample.BiconnectedSpace Unit)
-    have v_biconnected : TopologyByExample.BiconnectedSpace Unit := (i_4 v_subsingleton)
+    have v_biconnected : TopologyByExample.BiconnectedSpace Unit := (i_1 v_subsingleton)
     have v_contractible : ContractibleSpace Unit := TopologyByExample.PolishSpaces.unit_contractible
-    have i_5 : (ContractibleSpace Unit) → TopologyByExample.PathPreconnectedSpace Unit := by
-      intro h1
-      exact (TopologyByExample.PolishSpaces.contractible_pathPreconnected : TopologyByExample.PathPreconnectedSpace Unit)
-    have v_path_connected : TopologyByExample.PathPreconnectedSpace Unit := (i_5 v_contractible)
-    have i_6 : (TopologyByExample.BiconnectedSpace Unit) → (TopologyByExample.PathPreconnectedSpace Unit) → TopologyByExample.StronglyConnectedSpace Unit := by
+    have i_2 : (TopologyByExample.BiconnectedSpace Unit) → (ContractibleSpace Unit) → TopologyByExample.StronglyZeroDimensionalSpace Unit := by
       intro h1 h2
-      exact (TopologyByExample.stronglyConnectedSpace_of_pathPreconnectedSpace_of_biconnectedSpace : TopologyByExample.StronglyConnectedSpace Unit)
-    have v_strongly_connected : TopologyByExample.StronglyConnectedSpace Unit := (i_6 v_biconnected v_path_connected)
-    have i_7 : (NormalSpace Unit) → (TopologyByExample.StronglyConnectedSpace Unit) → TopologyByExample.UltranormalSpace Unit := by
-      intro h1 h2
-      exact (TopologyByExample.SatM.ultranormalSpace_of_normal_stronglyConnected : TopologyByExample.UltranormalSpace Unit)
-    have v_ultranormal : TopologyByExample.UltranormalSpace Unit := (i_7 v_normal v_strongly_connected)
-    have i_8 : (TopologyByExample.UltranormalSpace Unit) → TopologyByExample.StronglyZeroDimensionalSpace Unit := by
-      intro h1
-      exact (TopologyByExample.strong_of_ultranormal : TopologyByExample.StronglyZeroDimensionalSpace Unit)
-    have v_strongly_zero_dimensional : TopologyByExample.StronglyZeroDimensionalSpace Unit := (i_8 v_ultranormal)
+      exact (Classical.byContradiction (fun hn ↦ @TopologyByExample.ForbiddenTriples.T319 _ _ inferInstance inferInstance hn) : TopologyByExample.StronglyZeroDimensionalSpace Unit)
+    have v_strongly_zero_dimensional : TopologyByExample.StronglyZeroDimensionalSpace Unit := (i_2 v_biconnected v_contractible)
     exact v_strongly_zero_dimensional
   rcases TopologyByExample.nonempty_homeomorph_empty_or_unit_of_subsingleton (X := X) with h | h
   · exact (TopologyByExample.Homeomorph.stronglyZeroDimensional_iff h.some).2 s1
@@ -11754,32 +13345,29 @@ example (X : Type u) [TopologicalSpace X] [Subsingleton X] :
     have v_subparacompact : TopologyByExample.SubparacompactSpace Empty := (i_6 v_semimetrizable)
     exact v_subparacompact
   have s2 : TopologyByExample.SubparacompactSpace Unit := by
+    have v_fixed_point_property : TopologyByExample.FixedPointProperty Unit := TopologyByExample.PolishSpaces.fixedPointProperty_of_unique
     have v_embeddable_in_real_line : TopologyByExample.EmbeddableInRealLine Unit := TopologyByExample.PolishSpaces.embeddableInRealLine_of_subsingleton
-    have i_1 : (TopologyByExample.EmbeddableInRealLine Unit) → TopologicalSpace.MetrizableSpace Unit := by
-      intro h1
-      exact (TopologyByExample.embeddableInRealLine_metrizable : TopologicalSpace.MetrizableSpace Unit)
-    have v_metrizable : TopologicalSpace.MetrizableSpace Unit := (i_1 v_embeddable_in_real_line)
-    have i_2 : (TopologicalSpace.MetrizableSpace Unit) → TopologyByExample.Develop.Developable Unit := by
-      intro h1
-      exact (TopologyByExample.Develop.metric : TopologyByExample.Develop.Developable Unit)
-    have v_developable : TopologyByExample.Develop.Developable Unit := (i_2 v_metrizable)
-    have v_cw_complex : TopologyByExample.CWComplexSpace Unit := TopologyByExample.CWManifolds.unit_cwComplexSpace
-    have i_3 : (TopologyByExample.CWComplexSpace Unit) → T2Space Unit := by
-      intro h1
-      exact (TopologyByExample.CWComplexes.cw_t2 : T2Space Unit)
-    have v_t2 : T2Space Unit := (i_3 v_cw_complex)
-    have i_4 : (T2Space Unit) → T1Space Unit := by
-      intro h1
-      exact (inferInstance : T1Space Unit)
-    have v_t1 : T1Space Unit := (i_4 v_t2)
-    have i_5 : (TopologyByExample.Develop.Developable Unit) → (T1Space Unit) → TopologyByExample.Develop.Semi Unit := by
+    have i_1 : (TopologyByExample.FixedPointProperty Unit) → (TopologyByExample.EmbeddableInRealLine Unit) → CompactSpace Unit := by
       intro h1 h2
-      exact (TopologyByExample.Develop.semi : TopologyByExample.Develop.Semi Unit)
-    have v_semimetrizable : TopologyByExample.Develop.Semi Unit := (i_5 v_developable v_t1)
-    have i_6 : (TopologyByExample.Develop.Semi Unit) → TopologyByExample.SubparacompactSpace Unit := by
+      exact (TopologyByExample.PolishSpaces.fixedPointProperty_embeddableInRealLine_compact : CompactSpace Unit)
+    have v_compact : CompactSpace Unit := (i_1 v_fixed_point_property v_embeddable_in_real_line)
+    have i_2 : (CompactSpace Unit) → TopologyByExample.CompactTests.KOmega false Unit := by
       intro h1
-      exact (TopologyByExample.SatV2.subparacompact_of_semi : TopologyByExample.SubparacompactSpace Unit)
-    have v_subparacompact : TopologyByExample.SubparacompactSpace Unit := (i_6 v_semimetrizable)
+      exact (TopologyByExample.CompactTests.compact_omega : TopologyByExample.CompactTests.KOmega false Unit)
+    have v_k_omega_1_space : TopologyByExample.CompactTests.KOmega false Unit := (i_2 v_compact)
+    have v_subsingleton : Subsingleton Unit := inferInstance
+    have i_3 : (Subsingleton Unit) → DiscreteTopology Unit := by
+      intro h1
+      exact (inferInstance : DiscreteTopology Unit)
+    have v_discrete : DiscreteTopology Unit := (i_3 v_subsingleton)
+    have i_4 : (DiscreteTopology Unit) → ZeroDimensionalSpace Unit := by
+      intro h1
+      exact (inferInstance : ZeroDimensionalSpace Unit)
+    have v_zero_dimensional : ZeroDimensionalSpace Unit := (i_4 v_discrete)
+    have i_5 : (TopologyByExample.CompactTests.KOmega false Unit) → (ZeroDimensionalSpace Unit) → TopologyByExample.SubparacompactSpace Unit := by
+      intro h1 h2
+      exact (Classical.byContradiction (fun hn ↦ @TopologyByExample.ForbiddenTriples.T073 _ _ h1 hn inferInstance) : TopologyByExample.SubparacompactSpace Unit)
+    have v_subparacompact : TopologyByExample.SubparacompactSpace Unit := (i_5 v_k_omega_1_space v_zero_dimensional)
     exact v_subparacompact
   rcases TopologyByExample.nonempty_homeomorph_empty_or_unit_of_subsingleton (X := X) with h | h
   · exact (TopologyByExample.Homeomorph.subpara_iff h.some).2 s1
@@ -12701,19 +14289,20 @@ example (X : Type u) [TopologicalSpace X] [Subsingleton X] :
     have v_weakly_lindelof : TopologyByExample.WeaklyLindelofSpace Empty := (i_3 v_lindelof)
     exact v_weakly_lindelof
   have s2 : TopologyByExample.WeaklyLindelofSpace Unit := by
-    have v_embeddable_in_real_line : TopologyByExample.EmbeddableInRealLine Unit := TopologyByExample.PolishSpaces.embeddableInRealLine_of_subsingleton
-    have i_1 : (TopologyByExample.EmbeddableInRealLine Unit) → SecondCountableTopology Unit := by
+    have v_subsingleton : Subsingleton Unit := inferInstance
+    have i_1 : (Subsingleton Unit) → TopologyByExample.BiconnectedSpace Unit := by
       intro h1
-      exact (TopologyByExample.embeddableInRealLine_secondCountable : SecondCountableTopology Unit)
-    have v_second_countable : SecondCountableTopology Unit := (i_1 v_embeddable_in_real_line)
-    have i_2 : (SecondCountableTopology Unit) → LindelofSpace Unit := by
+      exact (inferInstance : TopologyByExample.BiconnectedSpace Unit)
+    have v_biconnected : TopologyByExample.BiconnectedSpace Unit := (i_1 v_subsingleton)
+    have v_contractible : ContractibleSpace Unit := TopologyByExample.PolishSpaces.unit_contractible
+    have i_2 : (ContractibleSpace Unit) → TopologyByExample.LocalHomotopy.WeakContractible (Unit) := by
       intro h1
-      exact (inferInstance : LindelofSpace Unit)
-    have v_lindelof : LindelofSpace Unit := (i_2 v_second_countable)
-    have i_3 : (LindelofSpace Unit) → TopologyByExample.WeaklyLindelofSpace Unit := by
-      intro h1
-      exact (TopologyByExample.WeaklyLindelofSpace.of_lindelof : TopologyByExample.WeaklyLindelofSpace Unit)
-    have v_weakly_lindelof : TopologyByExample.WeaklyLindelofSpace Unit := (i_3 v_lindelof)
+      exact (TopologyByExample.LocalHomotopy.weakContractible_of_contractible : TopologyByExample.LocalHomotopy.WeakContractible (Unit))
+    have v_weakly_contractible : TopologyByExample.LocalHomotopy.WeakContractible (Unit) := (i_2 v_contractible)
+    have i_3 : (TopologyByExample.BiconnectedSpace Unit) → (TopologyByExample.LocalHomotopy.WeakContractible (Unit)) → TopologyByExample.WeaklyLindelofSpace Unit := by
+      intro h1 h2
+      exact (Classical.byContradiction (fun hn ↦ @TopologyByExample.ForbiddenTriples.T540 _ _ inferInstance h2 hn) : TopologyByExample.WeaklyLindelofSpace Unit)
+    have v_weakly_lindelof : TopologyByExample.WeaklyLindelofSpace Unit := (i_3 v_biconnected v_weakly_contractible)
     exact v_weakly_lindelof
   rcases TopologyByExample.nonempty_homeomorph_empty_or_unit_of_subsingleton (X := X) with h | h
   · exact (TopologyByExample.WeaklyLindelofSpace.invariant h.some).2 s1
@@ -12747,6 +14336,89 @@ example (X : Type u) [TopologicalSpace X] [Subsingleton X] :
   rcases TopologyByExample.nonempty_homeomorph_empty_or_unit_of_subsingleton (X := X) with h | h
   · exact (TopologyByExample.Homeomorph.weaklyLocallyCompactSpace_iff h.some).2 s1
   · exact (TopologyByExample.Homeomorph.weaklyLocallyCompactSpace_iff h.some).2 s2
+-- subsingleton-characterisation ⇒ weakly-locally-contractible
+example (X : Type u) [TopologicalSpace X] [Subsingleton X] :
+    TopologyByExample.LocalHomotopy.WeakLocalContractible (X) := by
+  have s1 : TopologyByExample.LocalHomotopy.WeakLocalContractible (Empty) := by
+    have v_subsingleton : Subsingleton Empty := inferInstance
+    have i_1 : (Subsingleton Empty) → IndiscreteTopology Empty := by
+      intro h1
+      exact (inferInstance : IndiscreteTopology Empty)
+    have v_indiscrete : IndiscreteTopology Empty := (i_1 v_subsingleton)
+    have i_2 : (IndiscreteTopology Empty) → PreirreducibleSpace Empty := by
+      intro h1
+      exact (TopologyByExample.preirreducibleSpace_of_indiscreteTopology : PreirreducibleSpace Empty)
+    have v_hyperconnected : PreirreducibleSpace Empty := (i_2 v_indiscrete)
+    have v_cw_complex : TopologyByExample.CWComplexSpace Empty := TopologyByExample.empty_cwComplexSpace
+    have i_3 : (TopologyByExample.CWComplexSpace Empty) → PerfectlyNormalSpace Empty := by
+      intro h1
+      exact (TopologyByExample.CWComplexes.cw_perfectlyNormal : PerfectlyNormalSpace Empty)
+    have v_perfectly_normal : PerfectlyNormalSpace Empty := (i_3 v_cw_complex)
+    have i_4 : (PerfectlyNormalSpace Empty) → CompletelyNormalSpace Empty := by
+      intro h1
+      exact (inferInstance : CompletelyNormalSpace Empty)
+    have v_completely_normal : CompletelyNormalSpace Empty := (i_4 v_perfectly_normal)
+    have i_5 : (PreirreducibleSpace Empty) → (CompletelyNormalSpace Empty) → TopologyByExample.HereditarilyConnectedSpace Empty := by
+      intro h1 h2
+      exact (TopologyByExample.hereditarilyConnectedSpace_of_preirreducibleSpace_of_completelyNormalSpace : TopologyByExample.HereditarilyConnectedSpace Empty)
+    have v_hereditarily_connected : TopologyByExample.HereditarilyConnectedSpace Empty := (i_5 v_hyperconnected v_completely_normal)
+    have i_6 : (TopologyByExample.HereditarilyConnectedSpace Empty) → TopologyByExample.LocalHomotopy.LocalContractible (Empty) := by
+      intro h1
+      exact (Classical.byContradiction (fun hn ↦ @TopologyByExample.ForbiddenTriples.a8_3 _ _ inferInstance hn) : TopologyByExample.LocalHomotopy.LocalContractible (Empty))
+    have v_locally_contractible : TopologyByExample.LocalHomotopy.LocalContractible (Empty) := (i_6 v_hereditarily_connected)
+    have i_7 : (TopologyByExample.LocalHomotopy.LocalContractible (Empty)) → TopologyByExample.LocalHomotopy.WeakLocalContractible (Empty) := by
+      intro h1
+      exact (TopologyByExample.LocalHomotopy.weak_of_local h1 : TopologyByExample.LocalHomotopy.WeakLocalContractible (Empty))
+    have v_weakly_locally_contractible : TopologyByExample.LocalHomotopy.WeakLocalContractible (Empty) := (i_7 v_locally_contractible)
+    exact v_weakly_locally_contractible
+  have s2 : TopologyByExample.LocalHomotopy.WeakLocalContractible (Unit) := by
+    have v_contractible : ContractibleSpace Unit := TopologyByExample.PolishSpaces.unit_contractible
+    have i_1 : (ContractibleSpace Unit) → TopologyByExample.LocalHomotopy.WeakLocalContractible (Unit) := by
+      intro h1
+      exact (TopologyByExample.LocalHomotopy.weak_of_contractible : TopologyByExample.LocalHomotopy.WeakLocalContractible (Unit))
+    have v_weakly_locally_contractible : TopologyByExample.LocalHomotopy.WeakLocalContractible (Unit) := (i_1 v_contractible)
+    exact v_weakly_locally_contractible
+  rcases TopologyByExample.nonempty_homeomorph_empty_or_unit_of_subsingleton (X := X) with h | h
+  · exact (TopologyByExample.LocalHomotopy.WeakLocalContractible.congr h.some).2 s1
+  · exact (TopologyByExample.LocalHomotopy.WeakLocalContractible.congr h.some).2 s2
+-- subsingleton-characterisation ⇒ weakly-locally-simply-connected
+example (X : Type u) [TopologicalSpace X] [Subsingleton X] :
+    TopologyByExample.LocalHomotopy.WeakLocalSimple (X) := by
+  have s1 : TopologyByExample.LocalHomotopy.WeakLocalSimple (Empty) := by
+    have v_subsingleton : Subsingleton Empty := inferInstance
+    have i_1 : (Subsingleton Empty) → TopologyByExample.ArcConnectedSpace Empty := by
+      intro h1
+      exact (inferInstance : TopologyByExample.ArcConnectedSpace Empty)
+    have v_arc_connected : TopologyByExample.ArcConnectedSpace Empty := (i_1 v_subsingleton)
+    have v_embeddable_in_real_line : TopologyByExample.EmbeddableInRealLine Empty := TopologyByExample.PolishSpaces.embeddableInRealLine_of_isEmpty
+    have v_nowhere_locally_compact : TopologyByExample.NowhereLocallyCompactSpace Empty := TopologyByExample.PolishSpaces.nowhereLocallyCompact_of_isEmpty
+    have i_2 : (TopologyByExample.EmbeddableInRealLine Empty) → (TopologyByExample.NowhereLocallyCompactSpace Empty) → ZeroDimensionalSpace Empty := by
+      intro h1 h2
+      exact (TopologyByExample.PolishSpaces.embeddableInRealLine_nowhereLocallyCompact_zeroDimensional : ZeroDimensionalSpace Empty)
+    have v_zero_dimensional : ZeroDimensionalSpace Empty := (i_2 v_embeddable_in_real_line v_nowhere_locally_compact)
+    have i_3 : (TopologyByExample.ArcConnectedSpace Empty) → (ZeroDimensionalSpace Empty) → TopologyByExample.LocalHomotopy.LocalSimple (Empty) := by
+      intro h1 h2
+      exact (Classical.byContradiction (fun hn ↦ @TopologyByExample.ForbiddenTriples.T656 _ _ inferInstance hn inferInstance) : TopologyByExample.LocalHomotopy.LocalSimple (Empty))
+    have v_locally_simply_connected : TopologyByExample.LocalHomotopy.LocalSimple (Empty) := (i_3 v_arc_connected v_zero_dimensional)
+    have i_4 : (TopologyByExample.LocalHomotopy.LocalSimple (Empty)) → TopologyByExample.LocalHomotopy.WeakLocalSimple (Empty) := by
+      intro h1
+      exact (TopologyByExample.LocalHomotopy.weak_of_localSimple h1 : TopologyByExample.LocalHomotopy.WeakLocalSimple (Empty))
+    have v_weakly_locally_simply_connected : TopologyByExample.LocalHomotopy.WeakLocalSimple (Empty) := (i_4 v_locally_simply_connected)
+    exact v_weakly_locally_simply_connected
+  have s2 : TopologyByExample.LocalHomotopy.WeakLocalSimple (Unit) := by
+    have v_contractible : ContractibleSpace Unit := TopologyByExample.PolishSpaces.unit_contractible
+    have i_1 : (ContractibleSpace Unit) → SimplyConnectedSpace Unit := by
+      intro h1
+      exact (TopologyByExample.CWComplexes.contractible_simplyConnected : SimplyConnectedSpace Unit)
+    have v_simply_connected : SimplyConnectedSpace Unit := (i_1 v_contractible)
+    have i_2 : (SimplyConnectedSpace Unit) → TopologyByExample.LocalHomotopy.WeakLocalSimple (Unit) := by
+      intro h1
+      exact (TopologyByExample.LocalHomotopy.weak_of_simple : TopologyByExample.LocalHomotopy.WeakLocalSimple (Unit))
+    have v_weakly_locally_simply_connected : TopologyByExample.LocalHomotopy.WeakLocalSimple (Unit) := (i_2 v_simply_connected)
+    exact v_weakly_locally_simply_connected
+  rcases TopologyByExample.nonempty_homeomorph_empty_or_unit_of_subsingleton (X := X) with h | h
+  · exact (TopologyByExample.LocalHomotopy.WeakLocalSimple.congr h.some).2 s1
+  · exact (TopologyByExample.LocalHomotopy.WeakLocalSimple.congr h.some).2 s2
 -- subsingleton-characterisation ⇒ weight-at-most-c
 example (X : Type u) [TopologicalSpace X] [Subsingleton X] :
     TopologyByExample.WeightAtMostContinuum X := by
@@ -12896,34 +14568,16 @@ example (X : Type u) [TopologicalSpace X] [Subsingleton X] :
     have v_zero_set_f_space : TopologyByExample.ZeroSetFSpace Empty := (i_6 v_normal v_f_space)
     exact v_zero_set_f_space
   have s2 : TopologyByExample.ZeroSetFSpace Unit := by
-    have v_fixed_point_property : TopologyByExample.FixedPointProperty Unit := TopologyByExample.PolishSpaces.fixedPointProperty_of_unique
-    have v_embeddable_in_real_line : TopologyByExample.EmbeddableInRealLine Unit := TopologyByExample.PolishSpaces.embeddableInRealLine_of_subsingleton
-    have i_1 : (TopologyByExample.FixedPointProperty Unit) → (TopologyByExample.EmbeddableInRealLine Unit) → CompactSpace Unit := by
-      intro h1 h2
-      exact (TopologyByExample.PolishSpaces.fixedPointProperty_embeddableInRealLine_compact : CompactSpace Unit)
-    have v_compact : CompactSpace Unit := (i_1 v_fixed_point_property v_embeddable_in_real_line)
-    have v_cw_complex : TopologyByExample.CWComplexSpace Unit := TopologyByExample.CWManifolds.unit_cwComplexSpace
-    have i_2 : (TopologyByExample.CWComplexSpace Unit) → T2Space Unit := by
-      intro h1
-      exact (TopologyByExample.CWComplexes.cw_t2 : T2Space Unit)
-    have v_t2 : T2Space Unit := (i_2 v_cw_complex)
-    have i_3 : (CompactSpace Unit) → (T2Space Unit) → NormalSpace Unit := by
-      intro h1 h2
-      exact (inferInstance : NormalSpace Unit)
-    have v_normal : NormalSpace Unit := (i_3 v_compact v_t2)
     have v_subsingleton : Subsingleton Unit := inferInstance
-    have i_4 : (Subsingleton Unit) → Finite Unit := by
+    have i_1 : (Subsingleton Unit) → TopologyByExample.BiconnectedSpace Unit := by
       intro h1
-      exact (inferInstance : Finite Unit)
-    have v_finite : Finite Unit := (i_4 v_subsingleton)
-    have i_5 : (Finite Unit) → TopologyByExample.FSpace Unit := by
-      intro h1
-      exact (TopologyByExample.finite_fSpace : TopologyByExample.FSpace Unit)
-    have v_f_space : TopologyByExample.FSpace Unit := (i_5 v_finite)
-    have i_6 : (NormalSpace Unit) → (TopologyByExample.FSpace Unit) → TopologyByExample.ZeroSetFSpace Unit := by
+      exact (inferInstance : TopologyByExample.BiconnectedSpace Unit)
+    have v_biconnected : TopologyByExample.BiconnectedSpace Unit := (i_1 v_subsingleton)
+    have v_topological_manifold_with_boundary : TopologyByExample.LocalModels.Manifold true Unit := TopologyByExample.ForbiddenTriples.point_manifold
+    have i_2 : (TopologyByExample.BiconnectedSpace Unit) → (TopologyByExample.LocalModels.Manifold true Unit) → TopologyByExample.ZeroSetFSpace Unit := by
       intro h1 h2
-      exact (TopologyByExample.normal_fSpace_zeroSetF : TopologyByExample.ZeroSetFSpace Unit)
-    have v_zero_set_f_space : TopologyByExample.ZeroSetFSpace Unit := (i_6 v_normal v_f_space)
+      exact (Classical.byContradiction (fun hn ↦ @TopologyByExample.ForbiddenTriples.T660 _ _ inferInstance h2 hn) : TopologyByExample.ZeroSetFSpace Unit)
+    have v_zero_set_f_space : TopologyByExample.ZeroSetFSpace Unit := (i_2 v_biconnected v_topological_manifold_with_boundary)
     exact v_zero_set_f_space
   rcases TopologyByExample.nonempty_homeomorph_empty_or_unit_of_subsingleton (X := X) with h | h
   · exact (TopologyByExample.Homeomorph.zeroSetFSpace_iff h.some).2 s1

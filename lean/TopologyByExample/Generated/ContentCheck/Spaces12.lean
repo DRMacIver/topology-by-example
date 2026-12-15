@@ -9,6 +9,7 @@ public import TopologyByExample.Prelude
 public import TopologyByExample.Axioms.Diamond
 public import TopologyByExample.Axioms.SetTheoryFoundation
 public import TopologyByExample.Axioms.TowerNumber
+public import TopologyByExample.ForbiddenTriples.GamesExamples
 public import TopologyByExample.Operators.ClosedExtension
 public import TopologyByExample.Operators.CoreDuplicateTransfers
 public import TopologyByExample.Operators.CoreProductTransfers
@@ -181,6 +182,7 @@ public import TopologyByExample.Theorems.FilterAttachment
 public import TopologyByExample.Theorems.FortSpaces
 public import TopologyByExample.Theorems.FortissimoSpaces
 public import TopologyByExample.Theorems.FullNormality
+public import TopologyByExample.Theorems.GeneralTopologyDefinitions
 public import TopologyByExample.Theorems.GridProperties
 public import TopologyByExample.Theorems.HewittRealcompactification
 public import TopologyByExample.Theorems.HomeomorphismGroupExamples
@@ -2556,6 +2558,9 @@ example : ¬(T1Space Prop) :=
 -- sierpinski-space: ultraparacompact = true
 example : TopologyByExample.UltraparacompactSpace Prop :=
     TopologyByExample.sierpinski_ultra
+-- sierpinski-space: van-douwen-d-space = true
+example : TopologyByExample.VanDouwenDSpace (Prop) :=
+    TopologyByExample.ForbiddenTriples.sierpinski_d
 -- Result sierpinski-space/classifies-open-sets: Continuous maps to Sierpiński space are open sets
 noncomputable example := @continuous_Prop
 assert_standard_axioms continuous_Prop

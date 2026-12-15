@@ -2762,3 +2762,11 @@
   publisher: Advances in Mathematics 335, 170–179
   doi: 10.1016/j.aim.2018.06.016
   url: https://arxiv.org/abs/1806.10385
+- id: pikul-2020-locally-ordered
+  kind: reference
+  authors: [Piotr Pikul]
+  title: Locally ordered topological spaces
+  year: 2020
+  publisher: Reports on Mathematical Logic 55, 113–141
+  doi: 10.4467/20842589RM.20.006.12438
+  url: https://rml.tcs.uj.edu.pl/rml-55/06-Pikul.pdf

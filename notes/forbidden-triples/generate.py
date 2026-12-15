@@ -15,7 +15,7 @@ from topology_by_example.conditional_lean import render_logic_pool, render_rules
 from topology_by_example.construction_lean import (
     SharedProof, TRANSFER_INSTANCE_IMPORT, _with_induced_rules, small_copy_fact,
 )
-from topology_by_example.content import load_content
+from baseline import add_baseline, baseline
 from topology_by_example.content_lean import (
     _implication, _induced, _lit, _substitute_x, needed_hand_written_modules,
 )
@@ -389,8 +389,13 @@ end {NS}
 def main():
     parser = ArgumentParser(description=__doc__)
     parser.add_argument("--check", action="store_true")
+    add_baseline(parser)
     args = parser.parse_args()
-    content = load_content()
+    with baseline(args.baseline) as (content, _):
+        generate(content, check=args.check)
+
+
+def generate(content, *, check):
     # Pin the quantified order on carriers that already have an ambient order.
     prop = content.properties["complete-linearly-orderable"]
     content.properties[prop.id] = replace(
@@ -431,11 +436,11 @@ def main():
     exports["Sharpness"] = module("Pair witnesses and consistency hypotheses",
                                   ["TopologyByExample.Axioms.Independence.CH", *deps],
                                   "\n\n".join(certificates(theory, rows, names)))
-    if not args.check:
+    if not check:
         (DEST / "Generated").mkdir(exist_ok=True)
     for tag, text in exports.items():
         path = DEST / "Generated" / f"{tag}.lean"
-        if args.check:
+        if check:
             if path.read_text() != text:
                 raise ValueError(f"Stale generated proof: {path}")
         else:

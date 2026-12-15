@@ -364,6 +364,10 @@ def render_derived_cases(c):
                     rules.update(pr.rules)
                     hyps = ' '.join(f'(branchAxiom{i} : {axiom_statement(view,a)})'
                                     for i,a in enumerate(cs.axioms,1))
+                    # Expanding a composed space's proof tree can exceed the style
+                    # limit for one declaration. Keep the exception local to that example.
+                    if len(pr.lines) + 2 > 200:
+                        lines.append('set_option linter.longDeclaration false in')
                     lines += ['set_option maxHeartbeats 800000 in',
                               '-- Reconstructing deep conditional proof trees needs extra elaboration steps.',
                               'set_option linter.unusedTactic false in', f'-- Derived case of {sid}/{pid} under {cs.axioms[0]}: {str(cs.value).lower()}',

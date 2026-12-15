@@ -19,8 +19,9 @@ homogeneous space. T044 deals with fixed points in the cofinite topology.
 [special Luzin set](../../content/spaces/special-luzin-set/index.md)
 of integer sequences has full sumset and is Rothberger. Bounding one
 coordinate per round gives [ω-covers defeating every finite selection](../../content/spaces/special-luzin-set/omega-menger.md).
-The same sumset gives a non-Menger square. The
-[formal product argument](../../lean/TopologyByExample/Theorems/SpecialLuzinProduct.lean)
+The same sumset makes [the square](../../content/spaces/special-luzin-square/index.md)
+[non-Menger](../../content/spaces/special-luzin-square/menger.md). The
+[embedding argument](../../content/theorems/ch-rothberger-real-non-menger-square.md)
 and [catalogue proof](../../lean/TopologyByExample/OpenProblems/Solutions/TbeOp0145.lean)
 also give a subset of the real line with this behaviour.
 
@@ -65,34 +66,35 @@ alternative examples. The [right order topology on the integers](../../content/s
 realizes TBE-OP-9519, 9817, 9847, 10077, 10306 and 10382. The upper set
 topology on the open long ray realizes TBE-OP-10471 and 10856.
 
-## Further formalization questions
+## Four further candidates
 
-The following were set aside with mathematical approaches available.
-They are outside the count of 878. These are questions about completing
-formal proofs and checking sharpness. No claim of an open mathematical
-problem is intended.
+These results came after the selection. They do not contribute to the
+count of 878 or its graph.
 
-* **Locally orderable, Hausdorff, nonabelian fundamental group.** Try
-  subdividing two loops in order charts, then cutting their images at all
-  the endpoints. One needs to show the union is a finite graph of maximum
-  degree two. Two loops in such a connected graph commute. T024 uses a
-  local interval argument instead.
-* **Aspherical, simply connected, not weakly contractible.** Bridge the
-  based higher homotopy groups to the sphere formulation of weak
-  contractibility, treating dimensions zero and one separately. The
-  small-cardinality argument in T006 avoids that comparison.
-* **CW complex, countable extent, no countable k-network.** Choose one
-  point per open cell. Closure finiteness and the weak topology make the
-  chosen set closed discrete. Countable extent gives countably many cells.
-  To use the bases of finite subcomplexes, formalize that every compact set
-  meets only finitely many cells by choosing representatives in it wherever
-  possible.
-* **Compact, homogeneous, with a cut point.** Try reducing to T₁ by
-  ruling out indistinguishable points and using a minimal nonempty
-  closed set. For a fixed root, take a maximal nested family of closed
-  sides of cuts away from the root. Compactness gives a common point.
-  The remaining step is choosing such a point away from the attachments
-  so that cutting there strictly extends the family.
+* [Simply connected aspherical spaces are weakly contractible](../../content/theorems/simply-connected-aspherical-implies-weakly-contractible.md).
+  The proof deals separately with maps from the zero-sphere and the circle.
+* [A CW-complex of countable extent has a countable k-network](../../content/theorems/cw-complex-countable-extent-implies-countable-k-network.md).
+  [Hemicompactness](../../content/theorems/cw-complex-sigma-compact-implies-hemicompact.md)
+  and [submetrizability](../../content/theorems/hemicompact-submetrizable-implies-countable-k-network.md)
+  let us use countable bases on compact subspaces.
+* [Compact homogeneous spaces have no cut points](../../content/theorems/compact-homogeneous-implies-no-cut-point.md).
+  The proof works without an initial separation assumption.
+* [Fundamental groups of Hausdorff locally orderable spaces](../../content/problems/locally-orderable-fundamental-group.md)
+  are abelian by applying Pikul's classification to the union of two loop images.
+  This is a literature resolution with a written argument. The first three
+  results have Lean proofs.
+
+The CW argument has [three catalogue consequences](../../lean/TopologyByExample/OpenProblems/Solutions/TripleCW.lean).
+Paracompactness and the countable chain condition together give Lindelöfness,
+hence countable extent. A countable k-network gives a countable network and
+therefore hereditary separability. This rules out
+[TBE-OP-8274](../../data/open-problems/solutions/TBE-OP-8274.yaml).
+The [countable direct sum of lines](../../content/spaces/real-direct-sum/index.md)
+is a hereditarily separable CW-complex which fails both the Fréchet–Urysohn
+property and the Baire property, realizing
+[TBE-OP-10841](../../data/open-problems/solutions/TBE-OP-10841.yaml) and
+[TBE-OP-11133](../../data/open-problems/solutions/TBE-OP-11133.yaml).
+The three records waive points.
 
 This note was written by Codex (OpenAI's AI model) working under the direction
 of David R. MacIver, who reviews it and is responsible for it.
