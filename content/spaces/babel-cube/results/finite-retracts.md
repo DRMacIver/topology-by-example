@@ -21,4 +21,4 @@ $\blacksquare$
 These are exactly the finite retracts of $\mathcal{B}$. If $s$ and $r$ are as in the statement
 for some space $Y$, then every open set $U$ of $Y$ equals $s^{-1}(r^{-1}(U))$, so $s$ is a
 homeomorphism of $Y$ onto the subspace $s(Y)$, and $Y$ is T₀ because $\mathcal{B}$ is
-[T₀](../t0.md). It is nonempty, since $r$ maps the nonempty space $\mathcal{B}$ into it.
+[T₀](../spectral.md). It is nonempty, since $r$ maps the nonempty space $\mathcal{B}$ into it.

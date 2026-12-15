@@ -20,7 +20,7 @@
            baire-metric-c, finite-support-sequences, special-luzin-set, generic-luzin-set, reciprocal-sequence-and-interval, punctured-open-interval, three-real-lines, four-real-lines, two-closed-intervals, three-closed-intervals, two-closed-rays-and-interval, two-closed-rays-and-two-intervals, two-closed-rays-interval-and-point, closure-fourteen-set-example, fourteen-set-original, fourteen-set-complement, closed-interval-two-points, duncan-space, irrational-coordinate-plane, hyperbolic-region, real-line-plus-point, real-line-times-naturals, rationals-times-discrete-reals]
 - id: continuum-products
   name: Infinite products and subspaces
-  spaces: [countable-box-product-reals, naturals-continuum-power, naturals-supercontinuum-power, continuum-cube, cantor-cube-two-to-c, tychonoff-cube-two-to-c, helly-space, omega-one-times-continuum-cube, long-ray-times-continuum-cube, babel-cube, connected-babel-cube]
+  spaces: [countable-box-product-reals, naturals-continuum-power, naturals-supercontinuum-power, continuum-cube, cantor-cube-two-to-c, tychonoff-cube-two-to-c, helly-space, omega-one-times-continuum-cube, long-ray-times-continuum-cube, babel-cube, connected-babel-cube, babel-cube-indiscrete, connected-babel-cube-indiscrete]
 - id: set-topologies
   name: Discrete, indiscrete, cofinite and cocountable
   spaces: [discrete-spaces, indiscrete-spaces, odd-even, deleted-integer, doubled-discrete-reals, double-pointed-reals, countable-sum-sierpinski,

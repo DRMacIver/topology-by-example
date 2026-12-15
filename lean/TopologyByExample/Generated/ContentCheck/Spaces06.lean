@@ -26,6 +26,7 @@ public import TopologyByExample.Spaces.BabelCube
 public import TopologyByExample.Spaces.BabelCubeCantor
 public import TopologyByExample.Spaces.BabelCubeProperties
 public import TopologyByExample.Spaces.BabelCubeSelfSimilar
+public import TopologyByExample.Spaces.BabelCubeUniversal
 public import TopologyByExample.Spaces.BaireSpace
 public import TopologyByExample.Spaces.BiconnectedBridgeParacompactProfiles
 public import TopologyByExample.Spaces.CWKlein
@@ -298,6 +299,7 @@ public import TopologyByExample.Theorems.ScatteredGaps
 public import TopologyByExample.Theorems.SeparableCompression
 public import TopologyByExample.Theorems.Separation
 public import TopologyByExample.Theorems.SeparationQuotient
+public import TopologyByExample.Theorems.SeparationQuotientProduct
 public import TopologyByExample.Theorems.SeparationVariants
 public import TopologyByExample.Theorems.SeqCompactProduct
 public import TopologyByExample.Theorems.SequentialInverseLimit
@@ -552,49 +554,46 @@ example : Nontrivial TopologyByExample.AlexandroffDuplicateCantor.Space :=
     TopologyByExample.AlexandroffDuplicateCantor.nontrivial
 -- babel-cube
 noncomputable example : TopologicalSpace TopologyByExample.BabelCube := inferInstance
--- babel-cube: baire = true
-example : BaireSpace TopologyByExample.BabelCube :=
-    TopologyByExample.BabelCube.baireSpace
 -- babel-cube: cardinality-c = true
 example : Cardinal.mk TopologyByExample.BabelCube = Cardinal.continuum :=
     TopologyByExample.BabelCube.mk_eq_continuum
--- babel-cube: coherent = true
-example : TopologyByExample.CoherentSpace TopologyByExample.BabelCube :=
-    TopologyByExample.BabelCube.coherentSpace
--- babel-cube: compact = true
-example : CompactSpace TopologyByExample.BabelCube :=
-    inferInstance
 -- babel-cube: connected = false
 example : ¬(PreconnectedSpace TopologyByExample.BabelCube) :=
     TopologyByExample.BabelCube.not_preconnectedSpace
+-- babel-cube: door = false
+example : ¬(TopologyByExample.DoorSpace TopologyByExample.BabelCube) :=
+    TopologyByExample.BabelCube.not_doorSpace
 -- babel-cube: extremally-disconnected = false
 example : ¬(ExtremallyDisconnected TopologyByExample.BabelCube) :=
     TopologyByExample.BabelCube.not_extremallyDisconnected
 -- babel-cube: has-countable-dispersion-set = false
 example : ¬(TopologyByExample.HasCountableDispersionSet TopologyByExample.BabelCube) :=
     TopologyByExample.BabelCube.not_hasCountableDispersionSet
--- babel-cube: locally-compact = true
-example : LocallyCompactSpace TopologyByExample.BabelCube :=
-    TopologyByExample.BabelCube.locallyCompactSpace
 -- babel-cube: locally-connected = false
 example : ¬(LocallyConnectedSpace TopologyByExample.BabelCube) :=
     TopologyByExample.BabelCube.not_locallyConnectedSpace
 -- babel-cube: normal = false
 example : ¬(NormalSpace TopologyByExample.BabelCube) :=
     TopologyByExample.BabelCube.not_normalSpace
+-- babel-cube: rigid = false
+example : ¬(TopologyByExample.RigidSpace TopologyByExample.BabelCube) :=
+    TopologyByExample.BabelCube.not_rigidSpace
 -- babel-cube: second-countable = true
 example : SecondCountableTopology TopologyByExample.BabelCube :=
     TopologyByExample.BabelCube.secondCountableTopology
 -- babel-cube: semiregular = false
 example : ¬(TopologyByExample.SemiregularSpace TopologyByExample.BabelCube) :=
     TopologyByExample.BabelCube.not_semiregularSpace
--- babel-cube: t0 = false
-example : ¬(T0Space TopologyByExample.BabelCube) :=
-    TopologyByExample.BabelCube.not_t0Space
--- Result babel-cube/finite-retracts: Every nonempty finite space is a retract
+-- babel-cube: spectral = true
+example : SpectralSpace TopologyByExample.BabelCube :=
+    TopologyByExample.BabelCube.spectralSpace
+-- babel-cube: t-d = false
+example : ¬(TopologyByExample.TDSpace TopologyByExample.BabelCube) :=
+    TopologyByExample.BabelCube.not_tdSpace
+-- Result babel-cube/finite-retracts: Every nonempty finite T₀ space is a retract
 noncomputable example := @TopologyByExample.BabelCube.exists_retract
 assert_standard_axioms TopologyByExample.BabelCube.exists_retract
--- Result babel-cube/product-with-finite-spaces: Absorbing countable products of finite spaces
+-- Result babel-cube/product-with-finite-spaces: Absorbing countable products of finite T₀ spaces
 noncomputable example := @TopologyByExample.BabelCube.nonempty_homeomorph_prod
 assert_standard_axioms TopologyByExample.BabelCube.nonempty_homeomorph_prod
 -- Result babel-cube/power: The Babel cube is homeomorphic to its countable power
@@ -615,6 +614,18 @@ assert_standard_axioms TopologyByExample.BabelCube.nonempty_homeomorph_connected
 -- Result babel-cube/component-space: The space of components is the Cantor set
 noncomputable example := @TopologyByExample.BabelCube.nonempty_homeomorph_connectedComponents
 assert_standard_axioms TopologyByExample.BabelCube.nonempty_homeomorph_connectedComponents
+-- Result babel-cube/universal-embedding: The subspaces are the second-countable T₀ spaces
+noncomputable example := @TopologyByExample.BabelCube.nonempty_isEmbedding_iff
+assert_standard_axioms TopologyByExample.BabelCube.nonempty_isEmbedding_iff
+-- Result babel-cube/embeds-connected-cube: The connected Babel cube embeds in the Babel cube
+noncomputable example := @TopologyByExample.BabelCube.exists_isEmbedding_connectedBabelCube
+assert_standard_axioms TopologyByExample.BabelCube.exists_isEmbedding_connectedBabelCube
+-- Result babel-cube/not-homeomorphic-connected-cube: The Babel cube is not homeomorphic to the connected Babel cube
+noncomputable example := @TopologyByExample.BabelCube.not_nonempty_homeomorph_connectedBabelCube
+assert_standard_axioms TopologyByExample.BabelCube.not_nonempty_homeomorph_connectedBabelCube
+-- Result babel-cube/td-points: The $T_D$ points
+noncomputable example := @TopologyByExample.BabelCube.isLocallyClosed_singleton_iff
+assert_standard_axioms TopologyByExample.BabelCube.isLocallyClosed_singleton_iff
 -- Condition nonempty of babel-cube
 example : Nonempty TopologyByExample.BabelCube :=
     inferInstance

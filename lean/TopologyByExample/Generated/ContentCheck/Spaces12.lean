@@ -12,6 +12,7 @@ public import TopologyByExample.Axioms.TowerNumber
 public import TopologyByExample.ForbiddenTriples.GamesExamples
 public import TopologyByExample.Operators.ClosedExtension
 public import TopologyByExample.Operators.CoreDuplicateTransfers
+public import TopologyByExample.Operators.CorePowerTransfers
 public import TopologyByExample.Operators.CoreProductTransfers
 public import TopologyByExample.Operators.CountablePower
 public import TopologyByExample.Operators.DuplicateTransfers
@@ -24,6 +25,8 @@ public import TopologyByExample.Operators.ProductTransfers
 public import TopologyByExample.Operators.SmythPowerdomain.Basic
 public import TopologyByExample.Operators.SmythPowerdomain.Rat
 public import TopologyByExample.Operators.Sum
+public import TopologyByExample.Spaces.BabelCube
+public import TopologyByExample.Spaces.BabelCubeFull
 public import TopologyByExample.Spaces.BernsteinNiemytzkiCorkscrew
 public import TopologyByExample.Spaces.BernsteinTPDCorkscrew
 public import TopologyByExample.Spaces.BiconnectedBridgeParacompactProfiles
@@ -261,6 +264,7 @@ public import TopologyByExample.Theorems.SeparatedActions
 public import TopologyByExample.Theorems.Separation
 public import TopologyByExample.Theorems.SeparationMore
 public import TopologyByExample.Theorems.SeparationQuotient
+public import TopologyByExample.Theorems.SeparationQuotientProduct
 public import TopologyByExample.Theorems.SeparationVariants
 public import TopologyByExample.Theorems.SeqCompactProduct
 public import TopologyByExample.Theorems.SequentialInverseLimit
@@ -357,6 +361,14 @@ example : Nonempty (TopologyByExample.AlexandroffDuplicate (WithTopology ℝ ⊤
 -- Condition nontrivial of alexandroff-duplicate-indiscrete-reals
 example : Nontrivial (TopologyByExample.AlexandroffDuplicate (WithTopology ℝ ⊤)) :=
     TopologyByExample.AlexandroffDuplicate.nontrivial
+-- babel-cube-indiscrete
+noncomputable example : TopologicalSpace (TopologyByExample.BabelCube × (ℕ → WithTopology Bool ⊤)) := inferInstance
+-- babel-cube-indiscrete: coherent = true
+example : TopologyByExample.CoherentSpace (TopologyByExample.BabelCube × (ℕ → WithTopology Bool ⊤)) :=
+    TopologyByExample.FullBabelCube.coherentSpace_prod
+-- Result babel-cube-indiscrete/all-finite-spaces: The product of all finite spaces
+noncomputable example := @TopologyByExample.FullBabelCube.nonempty_homeomorph_prod
+assert_standard_axioms TopologyByExample.FullBabelCube.nonempty_homeomorph_prod
 -- bernstein-niemytzki-corkscrew
 noncomputable example : TopologicalSpace TopologyByExample.BernsteinNiemytzkiCorkscrew.Space := inferInstance
 -- bernstein-niemytzki-corkscrew: connected = true

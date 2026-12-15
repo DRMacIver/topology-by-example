@@ -16,6 +16,6 @@ $V_E = \{y : y_X \in N_X \text{ for all } X \in E\}$ with $E$ finite lies in $U$
 the smallest open neighbourhood of $x_X$ in $X$, and $V_E$ is homeomorphic to
 $\prod_{X \in E} N_X \times \prod_{X \notin E} X$. Each $N_X$ is path connected: for $y \in N_X$ every open set
 containing $x_X$ contains $y$, so the map sending $[0, 1)$ to $y$ and $1$ to $x_X$ is a
-continuous path in $N_X$. So the finite factor $\prod_{X \in E} N_X$ is connected and is
-[absorbed](product-with-finite-spaces.md), and the second factor is homeomorphic to
+continuous path in $N_X$. So the finite factor $\prod_{X \in E} N_X$ is connected, and it is T₀ as a subspace of a product
+of T₀ spaces, so it is [absorbed](product-with-finite-spaces.md), and the second factor is homeomorphic to
 $\mathcal{C}$ by the proof of that result. $\blacksquare$

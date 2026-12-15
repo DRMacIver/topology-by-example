@@ -51,6 +51,6 @@ class of $\mathcal{F}$ occurs infinitely often. By Step 1 it is homeomorphic to 
 hence to $\mathcal{B}$. $\blacksquare$
 
 In particular $\mathcal{B} \times Y \cong \mathcal{B}$ for every nonempty finite T₀ space $Y$.
-The hypothesis T₀ cannot be dropped: $\mathcal{B}$ is [T₀](../t0.md), while for a space $Y$ that
+The hypothesis T₀ cannot be dropped: $\mathcal{B}$ is [T₀](../spectral.md), while for a space $Y$ that
 is not T₀ the product $\mathcal{B} \times Y$ contains the copy $\{b\} \times Y$ of $Y$ and so is
 not T₀.

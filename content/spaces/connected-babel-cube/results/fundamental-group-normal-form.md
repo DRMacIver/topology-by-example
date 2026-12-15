@@ -42,13 +42,15 @@ subdivision of $K$, so $|K(P)|$ is homeomorphic to $|K|$ and is path connected. 
 connected: every simplex contains a vertex, and a vertex $v$ lies in the edge $\{v, v'\}$ for each
 neighbour $v'$, so the connectedness of $K$ joins any two simplices by a chain of comparable pairs, and a
 comparable pair $a \le b$ is not separated by open sets, since every open set containing $a$
-contains $b$. Moreover $P$ is nonempty. So $P$ is homeomorphic to a member $X$ of $\mathcal{K}$. Since $X$ is homeomorphic to $P$, McCord's theorem, in the form recalled in
+contains $b$. Moreover $P$ is nonempty, and it is T₀: of two distinct simplices $a \ne b$ one, say $a$, is not
+contained in the other, and the upper set $\{c : a \subseteq c\}$ is an open set containing $a$
+and not $b$. So $P$ is homeomorphic to a member $X$ of $\mathcal{K}$. Since $X$ is homeomorphic to $P$, McCord's theorem, in the form recalled in
 [the homotopy groups of the factors](homotopy-group-factors.md), and the path connectedness of
 $|K(P)|$ give $\pi_1(X) \cong \pi_1(P) \cong \pi_1(|K(P)|) \cong G$.
 
 *Step 3: each isomorphism class occurs for infinitely many factors.* Let $X \in \mathcal{K}$. For
 $m \ge 1$ the product $X \times L_m$ with the $m$-point chain $L_m$ (with the topology of upper sets)
-is nonempty and connected, it has $m \cdot |X|$ points, and $\pi_1(X \times L_m) \cong \pi_1(X)$
+is nonempty, connected and T₀, it has $m \cdot |X|$ points, and $\pi_1(X \times L_m) \cong \pi_1(X)$
 because $L_m$ is contractible, as shown in
 [the realisations of homotopy groups](homotopy-group-realisations.md). Distinct $m$ give
 non-homeomorphic spaces, since they have different numbers of points. Each is homeomorphic to

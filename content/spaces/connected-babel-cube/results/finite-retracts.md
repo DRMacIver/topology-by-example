@@ -1,12 +1,12 @@
 ---
-name: Every nonempty connected finite space is a retract
+name: Every nonempty connected finite T₀ space is a retract
 status: lean
 lean: TopologyByExample.ConnectedBabelCube.exists_retract
 order: 2
 ---
 ## Statement
 
-For every nonempty connected finite topological space $Y$ there are continuous maps
+For every nonempty connected finite T₀ space $Y$ there are continuous maps
 $s : Y \to \mathcal{C}$ and $r : \mathcal{C} \to Y$ with $r(s(y)) = y$ for every $y \in Y$.
 
 ## Proof

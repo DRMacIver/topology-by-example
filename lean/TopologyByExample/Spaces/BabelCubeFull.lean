@@ -8,6 +8,7 @@ module
 public import TopologyByExample.Spaces.BabelCubeSelfSimilar
 public import TopologyByExample.Theorems.SeparationQuotientProduct
 public import TopologyByExample.Operators.CorePowerTransfers
+public import TopologyByExample.Theorems.FiniteProducts
 
 /-!
 # The products of all nonempty finite spaces
@@ -262,6 +263,12 @@ theorem nonempty_homeomorph_prod :
   obtain ⟨g⟩ := BabelCube.nonempty_homeomorph_normalForm
   exact ⟨e.trans ((f.trans g.symm).prodCongr (.refl _))⟩
 
+/-- The Babel cube times the indiscrete space `ℕ → WithTopology Bool ⊤` is coherent: it is a
+product of finite spaces. -/
+theorem coherentSpace_prod : CoherentSpace (BabelCube × (ℕ → WithTopology Bool ⊤)) :=
+  have : CoherentSpace FullBabelCube := coherentSpace_pi_of_finite (Z := FullFactor)
+  (Homeomorph.coherentSpace_iff nonempty_homeomorph_prod.some).1 this
+
 end FullBabelCube
 
 namespace FullConnectedBabelCube
@@ -287,6 +294,13 @@ theorem nonempty_homeomorph_prod :
           nonempty_separationQuotient_homeomorph (hj'e n).some
   obtain ⟨g⟩ := ConnectedBabelCube.nonempty_homeomorph_normalForm
   exact ⟨e.trans ((f.trans g.symm).prodCongr (.refl _))⟩
+
+/-- The connected Babel cube times the indiscrete space `ℕ → WithTopology Bool ⊤` is coherent:
+it is a product of finite spaces. -/
+theorem coherentSpace_prod : CoherentSpace (ConnectedBabelCube × (ℕ → WithTopology Bool ⊤)) :=
+  have : CoherentSpace FullConnectedBabelCube :=
+    coherentSpace_pi_of_finite (Z := fun k : FullConnectedIndex ↦ FullFactor k.val)
+  (Homeomorph.coherentSpace_iff nonempty_homeomorph_prod.some).1 this
 
 end FullConnectedBabelCube
 

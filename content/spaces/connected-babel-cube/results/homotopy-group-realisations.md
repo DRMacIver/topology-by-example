@@ -20,9 +20,11 @@ The order complex and the topology of upper sets are as in the
 The set $P$ is nonempty, since $|K(P)|$ has a point. For $m \ge 1$ let $L_m$ be the chain
 $0 < 1 < \dots < m - 1$ with the topology of upper sets, and let $Y_m = P \times L_m$.
 
-*Each $Y_m$ is a nonempty connected finite space, and the $Y_m$ are pairwise non-homeomorphic.* A
-product of connected spaces is connected, and $L_m$ is connected because each of its nonempty open
-sets contains the point $m - 1$. The space $Y_m$ has $m \cdot |P|$ points, and these numbers are
+*Each $Y_m$ is a nonempty connected finite T₀ space, and the $Y_m$ are pairwise non-homeomorphic.*
+A product of connected spaces is connected, and $L_m$ is connected because each of its nonempty open
+sets contains the point $m - 1$. The topology of upper sets of a partial order is T₀: of two
+distinct points $a \ne b$ one, say $a$, satisfies $a \not\le b$, and the upper set
+$\{c : a \le c\}$ contains $a$ and not $b$. So $P$ and $L_m$ are T₀, and so is their product. The space $Y_m$ has $m \cdot |P|$ points, and these numbers are
 distinct for distinct $m$. So the homeomorphism classes of the $Y_m$ are distinct, and each contains
 exactly one element $X_m$ of $\mathcal{K}$; the $X_m$ are infinitely many distinct factors.
 
