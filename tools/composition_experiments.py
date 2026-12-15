@@ -382,7 +382,7 @@ def replay(content, goals, matches, ranking, extra, events, direct):
     rows, _ = row_catalogue(content)
     helpers, text, result = reconstruct(content, rows['TBE-OP-5490'], sorted(goals[q]), 'polish')
     imports = re.findall(r'^(?:public )?(import .+)$', (LIB / 'Generated/StudyTheory.lean').read_text(), re.M)
-    source = HEADER + '\n'.join(imports) + '\nimport TopologyByExample.OpenProblems.Solutions.TbeOp5490\n'
+    source = HEADER + '\n'.join(imports) + '\nimport TopologyByExample.OpenProblems.Resolved.FrontierMinedPolishPart03\n'
     for module in sorted({r.source.rsplit('.', 1)[0] for r in extra if '.' in r.source}):
         source += f'import {module}\n'
     shared, reduction, lead = shared_goal(content, rows, ranking)
