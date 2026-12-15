@@ -1,0 +1,20 @@
+problem_id: TBE-OP-9970
+resolution: proved
+date: '2026-12-15'
+contributor: Deklan Webster
+github: deklanw
+agent: Claude Code
+model: Claude Opus 5.5 / GPT-6.3 Astra
+lean_declaration: TopologyByExample.OpenProblems.Solutions.TbeOp9970.curated100Frontier9970
+notes: >-
+  The refined line: the real line with the topology in which a set W is open when every x ∈ W has a
+  neighbourhood U \ D ⊆ W with U open in the usual topology, x ∉ D and the usual closure of D
+  countable. It has cardinality 𝔠; it is sequentially discrete, since the terms of a convergent
+  sequence other than its limit have countable closure; and it is hereditarily separable, since
+  deleting a set of countable closure from a usual neighbourhood leaves uncountably many points of a
+  subset outside its countably many points with countable neighbourhood traces. The proof uses no
+  hypothesis beyond ZFC. Not claimed as new. GPT-6.3 Astra wrote an unreviewed natural-language
+  resolution refining the line by deleting finite unions of ranges of convergent sequences; Claude
+  Opus 5.5 repaired it by allowing the deletion of every set of countable closure, in the same
+  spirit, and formalized it. Separate Claude Opus 5.5 sessions reviewed the Lean.
+points: 10

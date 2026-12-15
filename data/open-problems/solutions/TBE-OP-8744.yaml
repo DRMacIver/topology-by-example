@@ -1,0 +1,19 @@
+problem_id: TBE-OP-8744
+resolution: proved
+date: '2026-12-15'
+contributor: Deklan Webster
+github: deklanw
+agent: Claude Code
+model: Claude Opus 5.5 / GPT-6.3 Astra
+lean_declaration: TopologyByExample.OpenProblems.Solutions.TbeOp8744.curated100Frontier8744
+notes: >-
+  Let κ be the least cardinal with 𝔠 < 2^κ (defined in ZFC) and take the binary strings of length
+  below κ, topologised by the complements of the paths of branches and the preimages of the Cantor
+  cylinders under an injection into the Cantor set. The space is totally separated, since the
+  cylinders are clopen; hereditarily Lindelöf, by grouping the basic sets of a cover by their
+  cylinder parts; and of weight above 𝔠, since a base of size at most 𝔠 would give at most 𝔠 open
+  sets in a hereditarily Lindelöf space while the 2^κ path complements are distinct. The proof uses
+  no hypothesis beyond ZFC. Not claimed as new. GPT-6.3 Astra wrote an unreviewed natural-language
+  resolution; Claude Opus 5.5 formalized it, following Astra's witness. Separate Claude Opus 5.5
+  sessions reviewed the Lean.
+points: 10

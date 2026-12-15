@@ -1,0 +1,18 @@
+problem_id: TBE-OP-10041
+resolution: disproved
+date: '2026-12-15'
+contributor: Deklan Webster
+github: deklanw
+agent: Claude Code
+model: Claude Opus 5.5 / GPT-6.3 Astra
+lean_declaration: TopologyByExample.OpenProblems.Solutions.TbeOp10041.not_curated100Frontier10041
+notes: >-
+  In a hereditarily paracompact space with no injective convergent sequence every compact set is
+  finite: removing finitely many points from a compact set leaves it compact, since otherwise a
+  locally finite cover of the rest would give an injective sequence converging to a removed point,
+  and an infinite compact set would contain, by Zorn's lemma, a minimal closed set meeting it
+  infinitely, in which every injective sequence converges. So intersections of compact sets are
+  compact and the space is coherent. The proof uses no hypothesis beyond ZFC. Not claimed as new.
+  GPT-6.3 Astra wrote an unreviewed natural-language resolution; Claude Opus 5.5 formalized it,
+  following Astra's argument. Separate Claude Opus 5.5 sessions reviewed the Lean.
+points: 10

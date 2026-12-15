@@ -1,0 +1,18 @@
+problem_id: TBE-OP-11003
+resolution: proved
+date: '2026-12-15'
+contributor: Deklan Webster
+github: deklanw
+agent: Claude Code
+model: Claude Opus 5.5 / GPT-6.3 Astra
+lean_declaration: TopologyByExample.OpenProblems.Solutions.TbeOp11003.curated100Frontier11003
+notes: >-
+  Fix an infinite maximal almost disjoint family 𝒜 on ℕ and take ℕ ⊕ ℝ with the proper closed sets
+  the finite unions of members of 𝒜 and finite sets. Every subset is compact, so the space is
+  Noetherian; every open set is arc connected through the real points; and a well-ordered subset of
+  ℕ converging to a real point would contain an increasing sequence meeting a member of 𝒜, a closed
+  set missing the point, infinitely often, so the space is not radial. The proof uses no hypothesis
+  beyond ZFC. Not claimed as new. GPT-6.3 Astra wrote an unreviewed natural-language resolution;
+  Claude Opus 5.5 formalized it, following Astra's witness (a maximal almost disjoint family on ℕ,
+  with ℝ). Separate Claude Opus 5.5 sessions reviewed the Lean.
+points: 10

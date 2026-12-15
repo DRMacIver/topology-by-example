@@ -1,0 +1,16 @@
+problem_id: TBE-OP-10375
+resolution: proved
+date: '2026-12-15'
+contributor: Deklan Webster
+github: deklanw
+agent: Claude Code
+model: Claude Opus 5.5 / GPT-6.3 Astra
+lean_declaration: TopologyByExample.OpenProblems.Solutions.TbeOp10375.curated100Frontier10375
+notes: >-
+  The compact homogeneous space of TBE-OP-9518 that is not core-compact (the finite subsets of ℕ × ℕ
+  under symmetric difference, with the closed subbasis of translates of {∅} and of the arm tails) is
+  σ-compact and weakly locally compact because it is compact. The proof uses no hypothesis beyond
+  ZFC. Not claimed as new. GPT-6.3 Astra wrote an unreviewed natural-language resolution with a
+  different witness (four-symbol sequences); Claude Opus 5.5 repaired it by reusing the compact
+  space of TBE-OP-9518 and formalized it. Separate Claude Opus 5.5 sessions reviewed the Lean.
+points: 10

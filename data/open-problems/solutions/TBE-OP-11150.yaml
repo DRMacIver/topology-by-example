@@ -1,0 +1,20 @@
+problem_id: TBE-OP-11150
+resolution: proved
+date: '2026-12-15'
+contributor: Deklan Webster
+github: deklanw
+agent: Claude Code
+model: Claude Opus 5.5 / GPT-6.3 Astra
+lean_declaration: TopologyByExample.OpenProblems.Solutions.TbeOp11150.curated100Frontier11150
+notes: >-
+  Let Y be the Tychonoff corkscrew, a regular T₁ space with two points a ≠ b at which every
+  continuous real function agrees, and p : Y × ℕ → Y the first projection. The witness is the
+  subspace of the power Y^(Y × ℕ) of the points that differ from p at finitely many coordinates. It
+  is regular and T₁, hence Urysohn; changing one coordinate embeds Y, so the images of a and b are
+  not separated by a continuous real function; and every value is taken at countably infinitely many
+  coordinates, so any two points are related by a permutation of the coordinates, which is a
+  homeomorphism preserving the witness, and the space is homogeneous. The proof uses no hypothesis
+  beyond ZFC. Not claimed as new. GPT-6.3 Astra wrote an unreviewed natural-language resolution;
+  Claude Opus 5.5 formalized it, following Astra's witness, with Y the Tychonoff corkscrew. Separate
+  Claude Opus 5.5 sessions reviewed the Lean.
+points: 10

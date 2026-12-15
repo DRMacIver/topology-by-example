@@ -1,0 +1,17 @@
+problem_id: TBE-OP-10071
+resolution: proved
+date: '2026-12-15'
+contributor: Deklan Webster
+github: deklanw
+agent: Claude Code
+model: Claude Opus 5.5 / GPT-6.3 Astra
+lean_declaration: TopologyByExample.OpenProblems.Solutions.TbeOp10071.curated100Frontier10071
+notes: >-
+  The library space CompactUltrafilterDoubledCantor is biconnected and not locally connected. Every
+  open set meeting its copy of ℕ meets it in a member of the free ultrafilter, so that copy is
+  preirreducible and its closure is an irreducible closed set with more than one point; as the space
+  is T₁, that closure has no generic point, so the space is not sober. The proof uses no hypothesis
+  beyond ZFC. Not claimed as new. GPT-6.3 Astra wrote an unreviewed natural-language resolution;
+  Claude Opus 5.5 formalized it, following Astra's witness and argument. Separate Claude Opus 5.5
+  sessions reviewed the Lean.
+points: 10
