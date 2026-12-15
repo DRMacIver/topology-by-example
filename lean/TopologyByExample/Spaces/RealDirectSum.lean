@@ -32,6 +32,8 @@ closed subspaces `ℝ^n`, each with empty interior.
 
 This file was written by Gemini (Google's AI model) working under the direction of David R. MacIver,
 who reviews it and is responsible for it.
+The Baire and hereditary-separability lemmas were added by Claude Opus 5.5 (Anthropic's AI model)
+working under the direction of Deklan Webster.
 -/
 
 @[expose] public noncomputable section
