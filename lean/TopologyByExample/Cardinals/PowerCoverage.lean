@@ -85,7 +85,7 @@ theorem two_gaps_lower (h : TwoGaps) : 1836 ≤ realisedRows.ncard := by
   exact (List.mem_append.mp hr).elim (mixedPowerRanks_realised (mixed h)) (gapRanks_realised h.1)
 
 /-- The power gap witnesses already occur under a certified hypothesis extending CH. -/
-def largePowerRank_split {r : Rank8} (hr : r ∈ largePowerRanks) :
+def largePowerRankSplit {r : Rank8} (hr : r ∈ largePowerRanks) :
     SplitByConsistentHypotheses (Realised r) where
   pos := (𝔠 : Cardinal.{0}) = aleph 1 ∧ aleph.{0} Ordinal.omega0 ≤ 2 ^ (𝔠 : Cardinal.{0})
   neg := GCH.{0}
@@ -97,7 +97,7 @@ def largePowerRank_split {r : Rank8} (hr : r ∈ largePowerRanks) :
     exact (strict_independence_largePowerRanks hr).2 h X he
 
 /-- The constructions with both gaps also have certified opposing hypotheses. -/
-def mixedPowerRank_split {r : Rank8} (hr : r ∈ mixedPowerRanks) :
+def mixedPowerRankSplit {r : Rank8} (hr : r ∈ mixedPowerRanks) :
     SplitByConsistentHypotheses (Realised r) where
   pos := (𝔠 : Cardinal.{0}) = aleph 7 ∧ aleph.{0} Ordinal.omega0 ≤ 2 ^ (𝔠 : Cardinal.{0})
   neg := (𝔠 : Cardinal.{0}) = aleph 1
@@ -111,7 +111,7 @@ def mixedPowerRank_split {r : Rank8} (hr : r ∈ mixedPowerRanks) :
 assert_standard_axioms large_power_lower
 assert_standard_axioms two_gaps_lower
 assert_standard_axioms twoGaps_of_model
-assert_standard_axioms largePowerRank_split
-assert_standard_axioms mixedPowerRank_split
+assert_standard_axioms largePowerRankSplit
+assert_standard_axioms mixedPowerRankSplit
 
 end TopologyByExample.Cardinals.Coverage

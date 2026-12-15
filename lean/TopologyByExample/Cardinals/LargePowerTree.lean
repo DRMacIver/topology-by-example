@@ -103,7 +103,10 @@ structure Point where
   /-- Either a node or a full branch. -/
   val : Node Coord ⊕ (Coord → Bool)
 
+/-- Include a node in the disjoint union. -/
 abbrev node (p : Node Coord) : Point := ⟨.inl p⟩
+
+/-- Include a full branch as an isolated point. -/
 abbrev branch (b : Coord → Bool) : Point := ⟨.inr b⟩
 
 /-- A neighbourhood of a node contains nearby branches but omits all extensions. -/

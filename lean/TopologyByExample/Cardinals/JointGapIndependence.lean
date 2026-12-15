@@ -33,7 +33,7 @@ open Cardinal TopologyByExample.Forcing
 namespace TopologyByExample.Cardinals.Coverage
 
 /-- The two certified hypotheses give opposite answers for this profile. -/
-def gapRank_split {r : Rank8} (hr : r ∈ gapRanks) :
+def gapRankSplit {r : Rank8} (hr : r ∈ gapRanks) :
     SplitByConsistentHypotheses (Realised r) where
   pos := aleph.{0} Ordinal.omega0 ≤ (𝔠 : Cardinal.{0})
   neg := (𝔠 : Cardinal.{0}) = aleph 1
@@ -49,9 +49,9 @@ def gapRank_split {r : Rank8} (hr : r ∈ gapRanks) :
 theorem gapRanks_all_or_none :
     (aleph.{0} Ordinal.omega0 ≤ (𝔠 : Cardinal.{0}) → ∀ r ∈ gapRanks, Realised r) ∧
       ((𝔠 : Cardinal.{0}) = aleph 1 → ∀ r ∈ gapRanks, ¬ Realised r) :=
-  ⟨fun h _ hr ↦ (gapRank_split hr).of_pos h, fun h _ hr ↦ (gapRank_split hr).not_of_neg h⟩
+  ⟨fun h _ hr ↦ (gapRankSplit hr).of_pos h, fun h _ hr ↦ (gapRankSplit hr).not_of_neg h⟩
 
-assert_standard_axioms gapRank_split
+assert_standard_axioms gapRankSplit
 assert_standard_axioms gapRanks_all_or_none
 
 end TopologyByExample.Cardinals.Coverage
