@@ -14,3 +14,4 @@ notes: >-
   and the inverse of a push on an arch where |sin t| > kappa/2 (which misses the given compact set
   for T large) moves it on to the peak T + pi/2; both pass every compact-open test near the
   identity. Not checked by a human. Not claimed as new.
+points: 10
