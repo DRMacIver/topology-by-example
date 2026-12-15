@@ -14,7 +14,7 @@ public import TopologyByExample.Spaces.OmegaOne
 /-!
 # Wave 7C: CH Sierpiński sets, Borel Menger conjecture, cofinality bounds, and real convergence
 
-This module resolves five open set-theoretic analysis and selection-principle problems under CH
+This module resolves four open set-theoretic analysis and selection-principle problems under CH
 (`𝔠 = ℵ₁`):
 
 1. `TBE-OP-0205` (`HurewiczConsistentlyProductive`, refuted under CH): an `ω₁`-recursion under CH
@@ -29,7 +29,8 @@ This module resolves five open set-theoretic analysis and selection-principle pr
    gives `ℵ₁ ≤ add(ℳ) ≤ cov(ℳ) ≤ 𝔠 = ℵ₁`, hence `cov(ℳ).ord.cof = add(ℳ).ord.cof`.
 4. `TBE-OP-2622` (`CofCovNullLessThanCofAddNull`, refuted under CH): under CH, countable
    additivity of Lebesgue measure gives `ℵ₁ ≤ add(𝒩) ≤ cov(𝒩) ≤ 𝔠 = ℵ₁`, hence equal cofinalities.
-5. `TBE-OP-2175` (`RealConvergenceNumberEqualsTowerNumber`, under CH): Bolzano–Weierstrass
+5. `TBE-OP-2175` (`RealConvergenceNumberEqualsTowerNumber`, under CH): an additional CH proof for a
+   problem already settled on main. Bolzano–Weierstrass
    diagonalization gives `ℵ₁ ≤ realConvNumber`, while `{0, 1}^ℕ` yields
    `realConvNumber ≤ 𝔠 = ℵ₁ = 𝔱`.
 
