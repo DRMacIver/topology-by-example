@@ -6,6 +6,7 @@ github: ep599
 agent: Codex
 model: GPT-6
 lean_declaration: TopologyByExample.OpenProblems.Solutions.SorgenfreyProducts.op1940
+points: 60
 notes: >-
   Suppose e is a closed embedding of the Sorgenfrey line in a normal Hausdorff
   group. By the one-sided ultrafilter lemma of Lucas Wiman’s TBE-OP-0688
