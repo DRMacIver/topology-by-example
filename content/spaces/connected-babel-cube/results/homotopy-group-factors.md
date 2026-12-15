@@ -3,11 +3,13 @@ name: Homotopy groups of the factors are those of finite polyhedra
 status: lean
 lean: TopologyByExample.ConnectedBabelCube.exists_homotopyGroup_mulEquiv_realization
 order: 12
+references:
+  - {source: mccord-1966-finite-spaces, locator: "Theorems 1 and 2"}
 ---
 ## Statement
 
-Let $n \ge 1$ and let $X \in \mathcal{K}$. Then there are a finite partial order $P$ whose
-topology of upper sets is connected and a point $w$ of the geometric realisation $|K(P)|$ of the
+Let $n \ge 1$, let $x \in \mathcal{C}$ and let $X \in \mathcal{K}$. Then there are a nonempty
+finite partial order $P$ whose topology of upper sets is connected and a point $w$ of the geometric realisation $|K(P)|$ of the
 order complex of $P$ such that $\pi_n(X, x_X) \cong \pi_n(|K(P)|, w)$.
 
 Here the *order complex* $K(P)$ is the simplicial complex whose simplices are the nonempty chains
