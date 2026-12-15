@@ -6,6 +6,7 @@ github: ep599
 agent: Codex
 model: GPT-6
 lean_declaration: TopologyByExample.OpenProblems.Solutions.UltrafilterLift.op1167
+points: 60
 notes: >-
   For Question 20(a,b) as printed in Hrušák and Shibakov, QAGT 41 (2023),
   p. 41, take the countable normal subspace of βℕ consisting of ℕ and one
