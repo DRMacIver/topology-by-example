@@ -163,9 +163,23 @@ ingredients are standard:
   the weak homotopy types of finite simplicial complexes. Cited on both pages.
 - **Barmak**, *Algebraic Topology of Finite Topological Spaces and Applications*, LNM 2032 (2011),
   doi:10.1007/978-3-642-22003-6. General reference. Cited on both pages.
-- **Engelking**, *General Topology*, Theorem 2.3.26. Every T₀ space of weight at most $\mathfrak m$ embeds
-  in the Alexandroff cube $F^{\mathfrak m}$. Cite it once the universal embedding is formalised; the
-  theorem number is to be checked in the owner's copy.
+- **The universality property is classical.** Alexandroff: every T₀ space of weight at most
+  $\mathfrak m$ embeds in the Alexandroff cube $S^{\mathfrak m}$, where $S$ is the Sierpiński space.
+  This is in Engelking, *General Topology*. The number 2.3.26 has not been checked against the
+  owner's copy, so the pages do not cite it yet.
+- **Scott**, "Continuous lattices" (1972) and "Data types as lattices" (SIAM J. Comput. 5, 1976).
+  Every countably based T₀ space embeds in $P\omega = S^{\mathbb N}$, which is the content space
+  `power-nat-scott`. The retracts of $P\omega$ are the countably based continuous lattices, and the
+  injective T₀ spaces are the continuous lattices. Any second-countable T₀ space containing a copy
+  of $P\omega$ is universal in this sense, including $\mathcal B$ and $\mathcal C$. They differ from
+  $P\omega$ in other ways:
+  - $P\omega$ is contractible and hyperconnected;
+  - its finite retracts are the finite lattices, so the pseudocircle is not among them;
+  - it is injective, which $\mathcal C$ cannot be, since it is not contractible.
+
+  What may be new is the combination of universality with absorption and with every connected
+  finite T₀ space being a retract. This has not been searched for, and the pages make no such
+  claim.
 - **Hochster**, Trans. AMS 142 (1969), and the Stacks Project, tag 0A2U. Spectral spaces are the
   inverse limits of finite T₀ spaces. Both cubes are spectral (see the third round).
 - Finite approximation of compacta by inverse limits of finite T₀ spaces is context only:

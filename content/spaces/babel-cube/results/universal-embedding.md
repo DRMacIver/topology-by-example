@@ -35,3 +35,8 @@ subspaces and are preserved by homeomorphisms. $\blacksquare$
 
 In particular the unit interval, the Cantor set, the Hilbert cube and every finite T₀ space are
 homeomorphic to subspaces of $\mathcal{B}$.
+
+Identifying $t \in S^{\mathbb{N}}$ with the set $\{k : t_k = 1\}$, the basic open sets of
+$S^{\mathbb{N}}$ become the sets $\{A : F \subseteq A\}$ with $F$ finite, so $S^{\mathbb{N}}$ is
+[the power set of $\mathbb{N}$ with its Scott topology](../../power-nat-scott/index.md), and the
+proof above shows that this space, too, contains a copy of every second-countable T₀ space.
