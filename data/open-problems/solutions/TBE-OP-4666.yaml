@@ -9,5 +9,5 @@ awards:
   date: '2026-12-15'
   points: 20
   lean_declaration: TopologyByExample.OpenProblems.Solutions.AgyProfilesEquiv4.op4666_iff_op3959
-  summary: >-
+  notes: >-
     Proves ArbitraryProductCCompactSetsParatopologicalGroups is equivalent to SanchisParatopGroupProductCCompactSubsets.

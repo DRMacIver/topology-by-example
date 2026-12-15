@@ -9,5 +9,5 @@ awards:
   date: '2026-12-15'
   points: 60
   lean_declaration: TopologyByExample.OpenProblems.Solutions.AgyProfilesEquiv4.op1058_iff_op0800
-  summary: >-
+  notes: >-
     Proves GutevMichaelCodimensionOneZeroAvoidingSelection is equivalent to MichaelSelectionCodimensionOneNonzero.

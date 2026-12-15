@@ -10,5 +10,5 @@ awards:
   date: '2026-12-15'
   points: 60
   lean_declaration: TopologyByExample.OpenProblems.Solutions.AgyProfilesEquiv4.op2558_iff_not_op2151
-  summary: >-
+  notes: >-
     Proves HartVanMillMaximalNowhereDenseBetaNatRemainder is equivalent to the negation of VekslerNowhereDenseOrderNoMaximalBetaNatRemainder.
