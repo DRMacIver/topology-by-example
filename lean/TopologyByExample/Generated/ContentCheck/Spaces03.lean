@@ -9,6 +9,7 @@ public import TopologyByExample.Prelude
 public import TopologyByExample.Axioms.Diamond
 public import TopologyByExample.Axioms.SetTheoryFoundation
 public import TopologyByExample.Axioms.TowerNumber
+public import TopologyByExample.ForbiddenTriples.LocalTransitive
 public import TopologyByExample.Operators.ClosedExtension
 public import TopologyByExample.Operators.CofiniteRefinement
 public import TopologyByExample.Operators.CoreDuplicateTransfers
@@ -16,6 +17,7 @@ public import TopologyByExample.Operators.CorePowerTransfers
 public import TopologyByExample.Operators.CoreProductTransfers
 public import TopologyByExample.Operators.CountablePower
 public import TopologyByExample.Operators.DuplicateTransfers
+public import TopologyByExample.Operators.HedgehogCone
 public import TopologyByExample.Operators.OnePoint
 public import TopologyByExample.Operators.OpenExtension
 public import TopologyByExample.Operators.PointwiseFunctionSpace
@@ -147,6 +149,7 @@ public import TopologyByExample.Theorems.ArcExampleCoverage
 public import TopologyByExample.Theorems.ArcTransfers
 public import TopologyByExample.Theorems.BaloghCantorBouquetMainClosures
 public import TopologyByExample.Theorems.BelowMeasurable
+public import TopologyByExample.Theorems.BlockPermutations
 public import TopologyByExample.Theorems.BoundedClosedHausdorff
 public import TopologyByExample.Theorems.BouquetClassical
 public import TopologyByExample.Theorems.BouquetClassicalProfiles
@@ -235,6 +238,7 @@ public import TopologyByExample.Theorems.KCSquareAttachments
 public import TopologyByExample.Theorems.KappaDowker.Basic
 public import TopologyByExample.Theorems.KappaDowker.Cardinals
 public import TopologyByExample.Theorems.KappaDowker.Normal
+public import TopologyByExample.Theorems.Lawrence.PressingDown
 public import TopologyByExample.Theorems.LinesWithOrigins
 public import TopologyByExample.Theorems.LinkedFilterRecursion
 public import TopologyByExample.Theorems.LocalMoreBoundary
@@ -1318,6 +1322,9 @@ example : Countable (WithTopology Bool ⊤) :=
 -- indiscrete-pair: has-dispersion-point = true
 example : TopologyByExample.HasDispersionPoint (WithTopology Bool ⊤) :=
     TopologyByExample.DispersionExamples.indiscrete_pair_dispersion
+-- indiscrete-pair: uniquely-homogeneous = true
+example : TopologyByExample.UniquelyHomogeneousSpace (WithTopology Bool ⊤) :=
+    TopologyByExample.ForbiddenTriples.indiscrete_pair_uniquelyHomogeneous
 -- indiscrete-reals
 noncomputable example : TopologicalSpace (WithTopology (ℝ) ⊤) := inferInstance
 -- member indiscrete-reals of indiscrete-spaces: hypothesis nontrivial; witness X := WithTopology (ℝ) ⊤

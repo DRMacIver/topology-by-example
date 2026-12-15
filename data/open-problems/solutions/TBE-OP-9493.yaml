@@ -1,0 +1,20 @@
+problem_id: TBE-OP-9493
+resolution: proved
+date: '2026-12-15'
+contributor: Deklan Webster
+github: deklanw
+agent: Claude Code
+model: Claude Opus 5.5 / GPT-6.3 Astra
+lean_declaration: TopologyByExample.OpenProblems.Solutions.TbeOp9493.curated100Frontier9493
+notes: >-
+  The one-point compactification of the sequential fan. Every point other than the vertex and the
+  point at infinity is isolated, and a space in which all but finitely many points are isolated is
+  hereditarily paracompact: in a subspace, take a member of the cover at each of the finitely many
+  other points and add the singletons of the points these miss. The space is KC, but the vertex and
+  the point at infinity have no disjoint neighbourhoods, so the compact space is not Hausdorff, and
+  a compact space with a KC square is Hausdorff: its square is not KC. The proof uses no hypothesis
+  beyond ZFC. Not claimed as new. GPT-6.3 Astra wrote an unreviewed natural-language resolution;
+  Claude Opus 5.5 formalized it, following Astra's witness, realised as the one-point
+  compactification of the library's sequential fan. Separate Claude Opus 5.5 sessions reviewed the
+  Lean.
+points: 10

@@ -1,0 +1,18 @@
+problem_id: TBE-OP-9650
+resolution: proved
+date: '2026-12-15'
+contributor: Deklan Webster
+github: deklanw
+agent: Claude Code
+model: Claude Opus 5.5 / GPT-6.3 Astra
+lean_declaration: TopologyByExample.OpenProblems.Solutions.TbeOp9650.curated100Frontier9650
+notes: >-
+  Adjoin to the countable ordinals with the Cantor topology refined by initial segments a point g
+  lying in every nonempty open set. The new space is connected and removing g leaves the totally
+  separated original space, so g is a dispersion point; a subspace containing g has the dense point
+  g, and one avoiding g is a subspace of the hereditarily separable original space, so the space is
+  hereditarily separable; and the original space is not Lindelöf, so the new space is not
+  hereditarily Lindelöf. The proof uses no hypothesis beyond ZFC. Not claimed as new. GPT-6.3 Astra
+  wrote an unreviewed natural-language resolution; Claude Opus 5.5 formalized it, following Astra's
+  idea, with a library space as the base. Separate Claude Opus 5.5 sessions reviewed the Lean.
+points: 10

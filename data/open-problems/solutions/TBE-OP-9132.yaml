@@ -1,0 +1,19 @@
+problem_id: TBE-OP-9132
+resolution: proved
+date: '2026-12-15'
+contributor: Deklan Webster
+github: deklanw
+agent: Claude Code
+model: Claude Opus 5.5 / GPT-6.3 Astra
+lean_declaration: TopologyByExample.OpenProblems.Solutions.TbeOp9132.curated100Frontier9132
+notes: >-
+  Fix a maximal almost disjoint family of countably infinite subsets of the set of families of sets
+  of reals, of cardinality 2^2^𝔠; the closed sets are the whole space and the sets covered by
+  finitely many members of the family and finitely many points. Singletons are closed and, by
+  maximality, a sequence with infinite range does not converge, so sequential limits are unique; and
+  a subspace is separable, by countably many traces of members of the family when it is uncountable.
+  The proof uses no hypothesis beyond ZFC. Not claimed as new. GPT-6.3 Astra wrote an unreviewed
+  natural-language resolution; Claude Opus 5.5 formalized it, following Astra's witness, on a set of
+  cardinality 2^2^𝔠 instead of a successor cardinal. Separate Claude Opus 5.5 sessions reviewed the
+  Lean.
+points: 10

@@ -1,0 +1,16 @@
+problem_id: TBE-OP-10859
+resolution: disproved
+date: '2026-12-14'
+contributor: Deklan Webster
+github: deklanw
+agent: Claude Code
+model: Claude Opus 5.5 / GPT-6.3 Astra
+lean_declaration: TopologyByExample.OpenProblems.Solutions.TbeOp10859.not_curated100Frontier10859
+notes: >-
+  A scattered linearly ordered space is zero-dimensional: every nondegenerate closed interval
+  contains a jump c < d, for which the ray (-∞, c] = (-∞, d) is clopen, and intersecting two such
+  rays gives a clopen neighbourhood of a point inside any given open neighbourhood. The proof uses
+  no hypothesis beyond ZFC. Not claimed as new. GPT-6.3 Astra wrote an unreviewed natural-language
+  resolution; Claude Opus 5.5 formalized it, following Astra's argument. Separate Claude Opus 5.5
+  sessions reviewed the Lean.
+points: 10

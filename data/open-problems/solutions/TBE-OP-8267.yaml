@@ -1,0 +1,17 @@
+problem_id: TBE-OP-8267
+resolution: proved
+date: '2026-12-15'
+contributor: Deklan Webster
+github: deklanw
+agent: Claude Code
+model: Claude Opus 5.5 / GPT-6.3 Astra
+lean_declaration: TopologyByExample.OpenProblems.Solutions.TbeOp8267.curated100Frontier8267
+notes: >-
+  The rational cone over the Knaster–Kuratowski fan with apex p: the points (y, q·d(y, p)) of F × ℝ
+  with q rational. It is connected as a union of copies of the fan through (p, 0), which is a
+  dispersion point; it is metrizable, hence perfectly normal; and it is the countable union of the
+  closed nowhere dense copies of slope q, so it is meagre in itself. The proof uses no hypothesis
+  beyond ZFC. Not claimed as new. GPT-6.3 Astra wrote an unreviewed natural-language resolution;
+  Claude Opus 5.5 formalized it, following Astra's witness. Separate Claude Opus 5.5 sessions
+  reviewed the Lean.
+points: 10

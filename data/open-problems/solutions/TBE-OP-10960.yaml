@@ -1,0 +1,17 @@
+problem_id: TBE-OP-10960
+resolution: disproved
+date: '2026-12-15'
+contributor: Deklan Webster
+github: deklanw
+agent: Claude Code
+model: Claude Opus 5.5 / GPT-6.3 Astra
+lean_declaration: TopologyByExample.OpenProblems.Solutions.TbeOp10960.not_curated100Frontier10960
+notes: >-
+  Every completely normal d-space is well-filtered. In a completely normal space two points
+  incomparable in the specialisation order have disjoint neighbourhoods, so every irreducible closed
+  set is a chain, hence directed; in a d-space it has a least upper bound in its closure, which is a
+  generic point. So a completely normal d-space is sober, and sober spaces are well-filtered. The
+  proof uses no hypothesis beyond ZFC. Not claimed as new. GPT-6.3 Astra wrote an unreviewed
+  natural-language resolution; Claude Opus 5.5 formalized it, following Astra's argument. Separate
+  Claude Opus 5.5 sessions reviewed the Lean.
+points: 10

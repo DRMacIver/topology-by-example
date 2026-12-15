@@ -1,0 +1,17 @@
+problem_id: TBE-OP-10168
+resolution: proved
+date: '2026-12-15'
+contributor: Deklan Webster
+github: deklanw
+agent: Claude Code
+model: Claude Opus 5.5 / GPT-6.3 Astra
+lean_declaration: TopologyByExample.OpenProblems.Solutions.TbeOp10168.curated100Frontier10168
+notes: >-
+  Add to the real line two points whose only neighbourhood is the whole space. The two points are
+  topologically indistinguishable, so the space is not T₀; arcs join any two points and the open arc
+  connected sets of ℝ stay open, so it is locally arc connected; and removing the two points and the
+  rationals leaves the irrationals, so it has a countable dispersion set. The proof uses no
+  hypothesis beyond ZFC. Not claimed as new. GPT-6.3 Astra wrote an unreviewed natural-language
+  resolution with a Hawaiian earring with a doubled vertex; Claude Opus 5.5 repaired it with the
+  simpler witness above and formalized it. Separate Claude Opus 5.5 sessions reviewed the Lean.
+points: 20

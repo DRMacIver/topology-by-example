@@ -1,0 +1,17 @@
+problem_id: TBE-OP-10305
+resolution: proved
+date: '2026-12-14'
+contributor: Deklan Webster
+github: deklanw
+agent: Claude Code
+model: Claude Opus 5.5 / GPT-6.3 Astra
+lean_declaration: TopologyByExample.OpenProblems.Solutions.TbeOp10305.curated100Frontier10305
+notes: >-
+  Add to βℕ a cloud of points indexed by ℝ, a set being open when its trace on βℕ is open and, if
+  nonempty, it contains all but countably many cloud points. βℕ embeds; any two nonempty open sets
+  share a cloud point, so every continuous real function is constant; and a compact set contains
+  only finitely many cloud points, so every path is constant. The proof uses no hypothesis beyond
+  ZFC. Not claimed as new. GPT-6.3 Astra wrote an unreviewed natural-language resolution; Claude
+  Opus 5.5 formalized it with its own witness in the spirit of Astra's: βℕ with a co-countable cloud
+  of points. Separate Claude Opus 5.5 sessions reviewed the Lean.
+points: 10

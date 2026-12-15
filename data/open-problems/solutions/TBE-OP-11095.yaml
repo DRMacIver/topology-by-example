@@ -1,0 +1,19 @@
+problem_id: TBE-OP-11095
+resolution: proved
+date: '2026-12-15'
+contributor: Deklan Webster
+github: deklanw
+agent: Claude Code
+model: Claude Opus 5.5 / GPT-6.3 Astra
+lean_declaration: TopologyByExample.OpenProblems.Solutions.TbeOp11095.curated100Frontier11095
+notes: >-
+  The product of [0, 1] with ℕ ∪ {∞} carrying the topology of upper sets. The directed set {(0, n)}
+  lies in the closed set [0, 1] × ℕ, which contains no upper bound of it, so the space is not a
+  d-space; a self-map maps fibres into fibres, so it induces a continuous self-map of [0, 1], with a
+  fixed point s, and a monotone self-map of the complete lattice over s, which has a fixed point by
+  the Knaster–Tarski theorem; and segments labelled by step functions give arcs, so the space is arc
+  connected. The proof uses no hypothesis beyond ZFC. Not claimed as new. GPT-6.3 Astra wrote an
+  unreviewed natural-language resolution; Claude Opus 5.5 replaced its witness (a closed disk times
+  a poset) by the product above, which avoids Brouwer's theorem, and formalized it. Separate Claude
+  Opus 5.5 sessions reviewed the Lean.
+points: 10

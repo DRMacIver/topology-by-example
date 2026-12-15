@@ -1,0 +1,18 @@
+problem_id: TBE-OP-11067
+resolution: disproved
+date: '2026-12-15'
+contributor: Deklan Webster
+github: deklanw
+agent: Claude Code
+model: Claude Opus 5.5 / GPT-6.3 Astra
+lean_declaration: TopologyByExample.OpenProblems.Solutions.TbeOp11067.not_curated100Frontier11067
+notes: >-
+  Every Noetherian sober space is locally path-connected; quasi-sobriety suffices. A point is joined
+  by a path to each of its specialisations. An open subspace U of a Noetherian quasi-sober space is
+  again Noetherian and quasi-sober, so each irreducible component of U is the closure of a generic
+  point, through which any two of its points are joined in U. The complement in U of the path
+  component of a point is then the union of finitely many components, a closed set, so path
+  components of open sets are open. The proof uses no hypothesis beyond ZFC. Not claimed as new.
+  GPT-6.3 Astra wrote an unreviewed natural-language resolution; Claude Opus 5.5 formalized it,
+  following Astra's argument. Separate Claude Opus 5.5 sessions reviewed the Lean.
+points: 10
