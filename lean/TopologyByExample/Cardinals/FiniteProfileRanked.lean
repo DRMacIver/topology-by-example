@@ -88,7 +88,7 @@ theorem profile_t0 [T0Space X] (h : Ranked r lo mid hi d l s) (hn : Fintype.card
 
 variable {G : Type} [Group G] [MulAction G X] {f : X → Y}
 
-private theorem scale [Fintype Y] [Finite G] (hf : IsQuotientCoveringMap f G) (p : Y → Prop) :
+private theorem scale [Fintype Y] (hf : IsQuotientCoveringMap f G) (p : Y → Prop) :
     tally (fun x ↦ p (f x)) = Nat.card G * tally p := by
   classical
   unfold tally

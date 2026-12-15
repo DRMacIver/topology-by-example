@@ -48,6 +48,7 @@ private def line (u : Flag) (i : Fin 3) : Sheet :=
   | 1 => ⟨(c, a, b), Or.inr (.inl (by simp [a]))⟩
   | 2 => ⟨(b, c, a), Or.inr (.inr (by simp [a]))⟩
 
+/-- Comparing signs amounts to testing for zero or equality. -/
 local instance : DecidableLE Sign :=
   fun a b ↦ inferInstanceAs (Decidable (a = zero ∨ a = b))
 
