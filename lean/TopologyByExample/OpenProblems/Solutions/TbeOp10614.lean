@@ -6,13 +6,13 @@ Authors: Deklan Webster
 module
 
 public import TopologyByExample.OpenProblems.FrontierMined.Curated100Shard08
-import TopologyByExample.Theorems.PseudocompactBaire
+import TopologyByExample.Theorems.CompletelyRegularPseudocompactBaire
 
 /-!
 # Completely regular pseudocompact spaces are Baire spaces (TBE-OP-10614)
 
 A completely regular pseudocompact space is a Baire space
-(`TopologyByExample.PseudocompactSpace.baireSpace_of_completelyRegularSpace`).
+(`TopologyByExample.PseudocompactSpace.baireSpace_of_completelyRegular`).
 
 This file was written by Claude Opus 5.5 (Anthropic's AI model) working under the direction of
 Deklan Webster.
@@ -29,6 +29,6 @@ space. -/
 theorem not_curated100Frontier10614 :
     ¬ TopologyByExample.OpenProblems.FrontierMined.Curated100Frontier10614 := by
   rintro ⟨X, _, hcr, hp, hb⟩
-  exact hb PseudocompactSpace.baireSpace_of_completelyRegularSpace
+  exact hb PseudocompactSpace.baireSpace_of_completelyRegular
 
 end TopologyByExample.OpenProblems.Solutions.TbeOp10614

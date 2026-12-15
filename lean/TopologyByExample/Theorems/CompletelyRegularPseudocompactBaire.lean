@@ -18,7 +18,7 @@ complete regularity pick continuous `h n : X → [0, 1]` vanishing off `U (n + 1
 at some point of it. The locally finite sum `∑ n, n * h n` is continuous and unbounded, which a
 pseudocompact space does not allow. No `T₁` axiom is assumed.
 
-Main result: `TopologyByExample.PseudocompactSpace.baireSpace_of_completelyRegularSpace`.
+Main result: `TopologyByExample.PseudocompactSpace.baireSpace_of_completelyRegular`.
 
 This file was written by Claude Opus 5.5 (Anthropic's AI model) working under the direction of
 Deklan Webster.
@@ -35,7 +35,7 @@ variable {X : Type*} [TopologicalSpace X]
 namespace PseudocompactSpace
 
 /-- A completely regular pseudocompact space is a Baire space. -/
-theorem baireSpace_of_completelyRegularSpace [CompletelyRegularSpace X] [PseudocompactSpace X] :
+theorem baireSpace_of_completelyRegular [CompletelyRegularSpace X] [PseudocompactSpace X] :
     BaireSpace X := by
   refine ⟨fun f hfo hfd => ?_⟩
   rw [dense_iff_inter_open]

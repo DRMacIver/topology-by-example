@@ -7,7 +7,7 @@ module
 
 public import TopologyByExample.OpenProblems.FrontierMined.Curated100Shard06
 import TopologyByExample.Theorems.CompatibleGroupSeparation
-import TopologyByExample.Theorems.PseudocompactBaire
+import TopologyByExample.Theorems.CompletelyRegularPseudocompactBaire
 
 /-!
 # Pseudocompact topological groups are Baire spaces (TBE-OP-9546)
@@ -15,7 +15,7 @@ import TopologyByExample.Theorems.PseudocompactBaire
 Every topological group is uniformizable by its right uniformity, hence completely regular, with
 no separation axiom (`TopologyByExample.completelyRegularSpace_of_admitsGroup`), and a
 completely regular pseudocompact space is a Baire space
-(`TopologyByExample.PseudocompactSpace.baireSpace_of_completelyRegularSpace`).
+(`TopologyByExample.PseudocompactSpace.baireSpace_of_completelyRegular`).
 
 This file was written by Claude Opus 5.5 (Anthropic's AI model) working under the direction of
 Deklan Webster.
@@ -33,6 +33,6 @@ theorem not_curated100Frontier9546 :
     ¬TopologyByExample.OpenProblems.FrontierMined.Curated100Frontier9546 := by
   rintro ⟨X, _, hG, hP, hB⟩
   have := completelyRegularSpace_of_admitsGroup (X := X)
-  exact hB PseudocompactSpace.baireSpace_of_completelyRegularSpace
+  exact hB PseudocompactSpace.baireSpace_of_completelyRegular
 
 end TopologyByExample.OpenProblems.Solutions.TbeOp9546
