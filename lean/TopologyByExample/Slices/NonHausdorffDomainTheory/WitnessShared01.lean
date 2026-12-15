@@ -10,6 +10,7 @@ import TopologyByExample.Axioms.TowerNumber
 public import TopologyByExample.Operators.ClosedExtension
 public import TopologyByExample.Operators.CofinitePoint
 import TopologyByExample.Operators.CountablePower
+import TopologyByExample.Operators.HedgehogCone
 import TopologyByExample.Operators.OnePoint
 public import TopologyByExample.Operators.OpenExtension
 import TopologyByExample.Operators.PointwiseFunctionSpace
@@ -102,6 +103,7 @@ import TopologyByExample.Theorems.AlexandrovSpaces
 public import TopologyByExample.Theorems.ArcConnectedExamples
 public import TopologyByExample.Theorems.ArcConnectedness
 import TopologyByExample.Theorems.ArcTransfers
+import TopologyByExample.Theorems.BlockPermutations
 import TopologyByExample.Theorems.BoundedClosedHausdorff
 public import TopologyByExample.Theorems.CWComplexProperties
 public import TopologyByExample.Theorems.CantorBendixsonRank
@@ -178,6 +180,7 @@ public import TopologyByExample.Theorems.IsolatedMore
 import TopologyByExample.Theorems.KappaDowker.Basic
 import TopologyByExample.Theorems.KappaDowker.Cardinals
 import TopologyByExample.Theorems.KappaDowker.Normal
+import TopologyByExample.Theorems.Lawrence.PressingDown
 import TopologyByExample.Theorems.LinesWithOrigins
 import TopologyByExample.Theorems.LinkedFilterRecursion
 public import TopologyByExample.Theorems.LocalHomotopy

@@ -1015,6 +1015,17 @@ def render_content_files(
             extra_modules=derived_extra,
         )
 
+    if (c.root / "cardinals.yaml").exists():
+        from .cardinal_lean import checks
+
+        mod = f"{GENERATED_MODULE}.CardinalFunctions"
+        shards[mod] = _render_shard_file(
+            mod, "Cardinal functions, comparisons and computations", checks(c),
+            lean_dir=lean_dir, include_core_instances=False,
+            extra_mathlib=[f"TopologyByExample.Cardinals.{name}" for name in
+                           ("Bases", "Bridges", "CountableExtent", "CountableSpread", "Density", "Sizes")],
+        )
+
     root_imports = "\n".join(f"public import {m}" for m in sorted(shards))
     root_text = "\n".join([
         "/-",

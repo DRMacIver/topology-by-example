@@ -5,7 +5,7 @@ Authors: Lucas Wiman
 -/
 module
 
-public import TopologyByExample.OpenProblems.Solutions.TbeOp1713.Ladder
+public import TopologyByExample.Spaces.SpecialWalkTree.Ladder
 
 /-!
 # The walk tree `T(ρ₁)` of the C-sequence `C` is special

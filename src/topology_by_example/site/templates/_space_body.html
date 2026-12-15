@@ -46,6 +46,7 @@
 {{ site.body(sp.body, sp.path, root, shift=(1 if member else 0)) }}
 </div>
 
+{% if site.cardinals %}{% include "_cardinal_values.html" %}{% endif %}
 {% set facts = site.listed_facts[rid] %}
 {% if facts %}
 <section aria-labelledby="{{ A('facts-h') }}">

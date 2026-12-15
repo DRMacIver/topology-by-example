@@ -5,8 +5,8 @@ Authors: Lucas Wiman
 -/
 module
 
-public import TopologyByExample.OpenProblems.Solutions.TbeOp1713.Classes
-public import TopologyByExample.OpenProblems.Solutions.TbeOp1713.Walk
+public import TopologyByExample.Spaces.SpecialWalkTree.Classes
+public import TopologyByExample.Spaces.SpecialWalkTree.Walk
 
 /-!
 # A C-sequence on `ω₁` adapted to the classes `Z n` and `D`

@@ -515,11 +515,20 @@ def BoxSigmaProductOmegaOneNonNormalZfc : Prop :=
   ¬ @NormalSpace BoxSigmaOmegaOne boxSigmaOmegaOneTop
 
 /-- CH and paracompactness of the `Σ`-product in `□^{ω₁}(ω + 1)` [encyclopedia-general-topology,
-b-2, p. 40; Type B (Conditional)]: does the Continuum Hypothesis imply that the `Σ`-product in
-`□^{ω₁}(ω + 1)` is paracompact? -/
+b-2, p. 40; Type C (Consistency)]: does the Continuum Hypothesis imply that the `Σ`-product in
+`□^{ω₁}(ω + 1)` is paracompact? The source asks this under CH; the statement here drops that
+hypothesis, so a proof from it shows the statement consistent. -/
 def ChImpliesBoxSigmaProductOmegaOneParacompact : Prop :=
+  @ParacompactSpace BoxSigmaOmegaOne boxSigmaOmegaOneTop
+
+/-- CH and paracompactness of the `Σ`-product in `□^{ω₁}(ω + 1)` [encyclopedia-general-topology,
+b-2, p. 40; Type B (Conditional)]: does the Continuum Hypothesis imply that the `Σ`-product in
+`□^{ω₁}(ω + 1)` is paracompact? This is the question as the source poses it, under CH; TBE-OP-3404
+states the conclusion alone. It is a model question: a model of CH in which the conclusion fails
+answers it. -/
+def ChImpliesBoxSigmaProductOmegaOneParacompactConditional : Prop :=
   (Cardinal.continuum : Cardinal.{0}) = Cardinal.aleph 1 →
-    @ParacompactSpace BoxSigmaOmegaOne boxSigmaOmegaOneTop
+    ChImpliesBoxSigmaProductOmegaOneParacompact
 
 /-- Compact spaces cleavable over `ind ≤ n` [encyclopedia-general-topology, b-7, p. 52;
 Type A (ZFC)]: if a compact Hausdorff space `X` is cleavable over a Hausdorff space `Y` with
@@ -1261,17 +1270,28 @@ abbrev IsPContinuumPoint (p : BetaNatRemainder) : Prop :=
 /-! ### 2A. Cardinal Functions, Sequential Compactness, and Box Products -/
 
 /-- No Kurepa trees implying character `≤ ℵ₁` for `ω₁` in first-countable spaces
-[handbook-set-theoretic-topology, Ch. 2, p. 102; Type B (Conditional)]: does the non-existence
+[handbook-set-theoretic-topology, Ch. 2, p. 102; Type C (Consistency)]: does the non-existence
 of an `ℵ₁`-Kurepa tree (`¬KH`) imply that whenever `ω₁` embeds in a first-countable `T₃`
-space `X`, the embedded copy of `ω₁` has a neighborhood base of size at most `ℵ₁` in `X`? -/
+space `X`, the embedded copy of `ω₁` has a neighborhood base of size at most `ℵ₁` in `X`? The source
+asks this under ¬KH (no ℵ₁-Kurepa tree); the statement here drops that hypothesis, so a proof from
+it shows the statement consistent. -/
 def NotKhImpliesCharacterOmegaOneFirstCountable : Prop :=
+  ∀ (X : Type) [TopologicalSpace X] (e : TopologyByExample.OmegaOne → X),
+    RegularSpace X → T1Space X → FirstCountableTopology X → IsEmbedding e →
+    ∃ ℬ : Set (Set X), #ℬ ≤ (Cardinal.aleph 1 : Cardinal.{0}) ∧
+      (∀ U ∈ ℬ, IsOpen U ∧ range e ⊆ U) ∧
+      (∀ W : Set X, IsOpen W → range e ⊆ W → ∃ U ∈ ℬ, U ⊆ W)
+
+/-- No Kurepa trees implying character `≤ ℵ₁` for `ω₁` in first-countable spaces
+[handbook-set-theoretic-topology, Ch. 2, p. 102; Type B (Conditional)]: does the non-existence of an
+`ℵ₁`-Kurepa tree (`¬KH`) imply that whenever `ω₁` embeds in a first-countable `T₃` space `X`, the
+embedded copy of `ω₁` has a neighborhood base of size at most `ℵ₁` in `X`? This is the question as
+the source poses it, under ¬KH (no ℵ₁-Kurepa tree); TBE-OP-2951 states the conclusion alone. It is a
+model question: a model of ¬KH (no ℵ₁-Kurepa tree) in which the conclusion fails answers it. -/
+def NotKhImpliesCharacterOmegaOneFirstCountableConditional : Prop :=
   (¬ ∃ (T : Type) (_ : PartialOrder T) (ht : T → (Cardinal.aleph 1 : Cardinal.{0}).ord.ToType),
       IsKappaKurepaTree (Cardinal.aleph 1) ht) →
-    ∀ (X : Type) [TopologicalSpace X] (e : TopologyByExample.OmegaOne → X),
-      RegularSpace X → T1Space X → FirstCountableTopology X → IsEmbedding e →
-      ∃ ℬ : Set (Set X), #ℬ ≤ (Cardinal.aleph 1 : Cardinal.{0}) ∧
-        (∀ U ∈ ℬ, IsOpen U ∧ range e ⊆ U) ∧
-        (∀ W : Set X, IsOpen W → range e ⊆ W → ∃ U ∈ ℬ, U ⊆ W)
+    NotKhImpliesCharacterOmegaOneFirstCountable
 
 /-- Spread attainment at singular cardinals of uncountable cofinality above `𝔠`
 [handbook-set-theoretic-topology, Ch. 2, p. 108; Type A (ZFC)]: if `X` is Hausdorff and
@@ -1354,7 +1374,7 @@ def ZfcFirstCountablePropertyDNonPseudonormal : Prop :=
 
 /-- Normality of uncountable box products of locally compact metrizable spaces
 [handbook-set-theoretic-topology, Ch. 4, p. 177; Type A (ZFC)]: can the box product of
-uncountably many non-singleton locally compact metrizable spaces ever be normal? -/
+uncountably many non-discrete locally compact metrizable spaces ever be paracompact? -/
 def UncountableBoxProductLocallyCompactMetricNormal : Prop :=
   ∃ (I : Type) (X : I → Type) (_ : ∀ i, TopologicalSpace (X i)),
     Uncountable I ∧
@@ -1522,13 +1542,13 @@ def ZfcPointOmegaStarComplementNotCStarEmbedded : Prop :=
   ∃ p : BetaNatRemainder, ¬ IsCStarEmbedded ({p}ᶜ : Set BetaNatRemainder)
 
 /-- Two non-autohomeomorphic `P_𝔠`-points in `βℕ \ ℕ` under `MA + ¬CH`
-[handbook-set-theoretic-topology, Ch. 11, Question 18, p. 550; Type B (Conditional)]: does
+[handbook-set-theoretic-topology, Ch. 11, Question 18, p. 550; Type C (Consistency)]: does
 `MA + ¬CH` imply that there exist two `P_𝔠`-points `p, q ∈ βℕ \ ℕ` such that no
-autohomeomorphism of `βℕ \ ℕ` maps `p` to `q`? -/
+autohomeomorphism of `βℕ \ ℕ` maps `p` to `q`? The source asks this under MA + ¬CH; the statement
+here drops that hypothesis, so a proof from it shows the statement consistent. -/
 def MaImpliesTwoNonAutohomeoPcPointsOmegaStar : Prop :=
-  MartinsAxiom → (Cardinal.aleph 1 : Cardinal.{0}) < Cardinal.continuum →
-    ∃ p q : BetaNatRemainder, IsPContinuumPoint p ∧ IsPContinuumPoint q ∧
-      ∀ h : BetaNatRemainder ≃ₜ BetaNatRemainder, h p ≠ q
+  ∃ p q : BetaNatRemainder, IsPContinuumPoint p ∧ IsPContinuumPoint q ∧
+    ∀ h : BetaNatRemainder ≃ₜ BetaNatRemainder, h p ≠ q
 
 /-- ZFC point of `βℕ \ ℕ` whose every non-principal `βf`-image has character `𝔠`
 [handbook-set-theoretic-topology, Ch. 11, Question 24, p. 550; Type A (ZFC)]: does there exist
@@ -1651,14 +1671,14 @@ def InitialKappaCompactProductiveOnlySingularStrongLimit : Prop :=
     (Cardinal.ord κ).cof < κ ∧ ∀ μ < κ, (2 : Cardinal.{0}) ^ μ < κ
 
 /-- Closed discrete sets as `G_δ`-sets in normal first-countable spaces under `MA + ¬CH`
-[handbook-set-theoretic-topology, Ch. 14, Problem 1.2, p. 617; Type B (Conditional)]: under
+[handbook-set-theoretic-topology, Ch. 14, Problem 1.2, p. 617; Type C (Consistency)]: under
 `MA + ¬CH`, is every closed discrete subset of a normal first-countable `T₁` space a
-`G_δ`-set? -/
+`G_δ`-set? The source asks this under MA + ¬CH; the statement here drops that hypothesis, so a proof
+from it shows the statement consistent. -/
 def MaNotChNormalFirstCountableClosedDiscreteGDelta : Prop :=
-  MartinsAxiom → (Cardinal.aleph 1 : Cardinal.{0}) < Cardinal.continuum →
-    ∀ (X : Type) [TopologicalSpace X],
-      T1Space X → NormalSpace X → FirstCountableTopology X →
-        ∀ D : Set X, IsClosed D → IsDiscrete D → IsGδ D
+  ∀ (X : Type) [TopologicalSpace X],
+    T1Space X → NormalSpace X → FirstCountableTopology X →
+      ∀ D : Set X, IsClosed D → IsDiscrete D → IsGδ D
 
 /-- Collectionwise normality of normal manifolds [handbook-set-theoretic-topology, Ch. 14,
 Problem 2.19, p. 624; Type C (Consistency)]: is it consistent with ZFC that every normal
@@ -1743,7 +1763,7 @@ abbrev IsKappaCwn (κ : Cardinal.{0}) (X : Type) [TopologicalSpace X] : Prop :=
     ∃ U : I → Set X, (∀ i, IsOpen (U i) ∧ F i ⊆ U i) ∧ Pairwise (Disjoint on U)
 
 /-- Normal Moore spaces of size `≤ 𝔠` metrizable (consistency without large cardinals)
-[handbook-set-theoretic-topology, Ch. 15, Problem 2(b)(ii), p. 703; Type C (Consistency)]: is
+[handbook-set-theoretic-topology, Ch. 15, Problem 2(b)(ii), p. 722; Type C (Consistency)]: is
 it consistent with ZFC (without large cardinals) that every normal Moore space of cardinality
 at most `𝔠` is metrizable? -/
 def NormalMooreSizeCMetrizable : Prop :=
@@ -1752,7 +1772,7 @@ def NormalMooreSizeCMetrizable : Prop :=
       MetrizableSpace X
 
 /-- Ccc normal non-metrizable Moore space implies a Q-set [handbook-set-theoretic-topology,
-Ch. 15, Problem 2(d), p. 703; Type A (ZFC)]: does the existence of a ccc normal non-metrizable
+Ch. 15, Problem 2(d), p. 722; Type A (ZFC)]: does the existence of a ccc normal non-metrizable
 Moore space imply the existence of an uncountable Q-set of reals? -/
 def CccNormalNonMetrizableMooreImpliesQSet : Prop :=
   (∃ (X : Type) (_ : TopologicalSpace X),
@@ -1761,7 +1781,7 @@ def CccNormalNonMetrizableMooreImpliesQSet : Prop :=
     ∃ Q : Set ℝ, ¬ Q.Countable ∧ IsQSet Q
 
 /-- Reflection of `< κ`-cwH to `κ`-cwH for spaces of character `< κ`
-[handbook-set-theoretic-topology, Ch. 15, Problem 3(b), p. 703; Type A (ZFC)]: if `κ` is a
+[handbook-set-theoretic-topology, Ch. 15, Problem 3(b), p. 722; Type A (ZFC)]: if `κ` is a
 limit cardinal (or successor of a singular cardinal) and `X` is a normal `T₁` space of
 character `< κ` that is `ν`-cwH for all `ν < κ`, must `X` be `κ`-cwH? -/
 def LessThanKappaCwhImpliesKappaCwhSmallChar : Prop :=
@@ -1773,25 +1793,24 @@ def LessThanKappaCwhImpliesKappaCwhSmallChar : Prop :=
       (∀ ν < κ, IsKappaCwh ν X) → IsKappaCwh κ X
 
 /-- Locally compact normal screenable spaces are paracompact [handbook-set-theoretic-topology,
-Ch. 15, Problem 4(c), p. 703; Type C (Consistency)]: is every locally compact normal screenable
+Ch. 15, Problem 4(c), p. 722; Type C (Consistency)]: is every locally compact normal screenable
 Hausdorff space paracompact? -/
 def LocallyCompactNormalScreenableIsParacompact : Prop :=
   ∀ (X : Type) [TopologicalSpace X],
     T2Space X → LocallyCompactSpace X → NormalSpace X → IsScreenable X → ParacompactSpace X
 
 /-- Jones's inequality `2^{ℵ₀} < 2^{ℵ₁}` and countably paracompact separable spaces
-[handbook-set-theoretic-topology, Ch. 15, Problem 5(b), p. 704; Type B (Conditional)]: does
+[handbook-set-theoretic-topology, Ch. 15, Problem 5(b), p. 723; Type C (Consistency)]: does
 `2^{ℵ₀} < 2^{ℵ₁}` imply that every countably paracompact separable `T₃` space has no
-uncountable closed discrete subset? -/
+uncountable closed discrete subset? The source asks this under 2^ℵ₀ < 2^ℵ₁; the statement here drops
+that hypothesis, so a proof from it shows the statement consistent. -/
 def JonesInequalityCountablyParacompactSeparableNoUncountableClosedDiscrete : Prop :=
-  (2 : Cardinal.{0}) ^ (ℵ₀ : Cardinal.{0}) <
-      (2 : Cardinal.{0}) ^ (Cardinal.aleph 1 : Cardinal.{0}) →
-    ∀ (X : Type) [TopologicalSpace X],
-      RegularSpace X → T1Space X → SeparableSpace X → CountablyParacompactSpace X →
-      ∀ D : Set X, IsClosed D → IsDiscrete D → D.Countable
+  ∀ (X : Type) [TopologicalSpace X],
+    RegularSpace X → T1Space X → SeparableSpace X → CountablyParacompactSpace X →
+    ∀ D : Set X, IsClosed D → IsDiscrete D → D.Countable
 
 /-- CH, small character, and `ℵ₁`-CWN implying CWN [handbook-set-theoretic-topology, Ch. 15,
-Problem 6(a), p. 704; Type B (Conditional)]: under CH, is every normal `T₁` space of character
+Problem 6(a), p. 723; Type B (Conditional)]: under CH, is every normal `T₁` space of character
 `< 2^𝔠` that is `ℵ₁`-collectionwise normal actually collectionwise normal? -/
 def ChSmallCharAlephOneCwnImpliesCwn : Prop :=
   (Cardinal.continuum : Cardinal.{0}) = Cardinal.aleph 1 →
@@ -1801,7 +1820,7 @@ def ChSmallCharAlephOneCwnImpliesCwn : Prop :=
       IsKappaCwn (Cardinal.aleph 1) X → IsCollectionwiseNormal X
 
 /-- CH and normal non-cwH P-spaces of character `ℵ₂` [handbook-set-theoretic-topology, Ch. 15,
-Problem 6(b), p. 704; Type B (Conditional)]: under CH, does there exist a normal `T₁` P-space
+Problem 6(b), p. 723; Type B (Conditional)]: under CH, does there exist a normal `T₁` P-space
 of character `ℵ₂` that is not collectionwise Hausdorff? -/
 def ChNormalNonCwhPSpaceCharAlephTwo : Prop :=
   (Cardinal.continuum : Cardinal.{0}) = Cardinal.aleph 1 →
@@ -2186,5 +2205,25 @@ def HomeomorphismPolishMetricSpacesBorelReducibleToAnalytic : Prop :=
     ∃ (Y : Type) (_ : TopologicalSpace Y) (E : Y → Y → Prop),
       PolishSpace Y ∧ Equivalence E ∧ IsAnalyticSet {p : Y × Y | E p.fst p.snd} ∧
       IsBorelReducible (fun F₁ F₂ : {F : Set U // IsClosed F} => Nonempty (F₁.val ≃ₜ F₂.val)) E
+
+/-- Countably paracompact separable spaces and collectionwise normality
+[handbook-set-theoretic-topology, Ch. 15, Problem 5(b), p. 723]: every countably paracompact
+separable `T₃` space is collectionwise normal. This is the conclusion of TBE-OP-11160
+(`TallCountablyParacompactSeparableCollectionwiseNormalConditional`), which asks whether
+`2^{ℵ₀} < 2^{ℵ₁}` implies it. -/
+def TallCountablyParacompactSeparableCollectionwiseNormal : Prop :=
+  ∀ (X : Type) [TopologicalSpace X],
+    RegularSpace X → T1Space X → SeparableSpace X → CountablyParacompactSpace X →
+      IsCollectionwiseNormal X
+
+/-- Countably paracompact separable spaces and collectionwise normality under
+`2^{ℵ₀} < 2^{ℵ₁}` [handbook-set-theoretic-topology, Ch. 15, Problem 5(b), p. 723; Type B
+(Conditional)]: does `2^{ℵ₀} < 2^{ℵ₁}` imply that every countably paracompact separable `T₃` space
+is collectionwise normal (the source adds: perhaps only for first-countable spaces)? Follow-up to
+TBE-OP-1257, whose statement asks only that closed discrete sets be countable. It is a model
+question: a model of `2^{ℵ₀} < 2^{ℵ₁}` in which the conclusion fails answers it. -/
+def TallCountablyParacompactSeparableCollectionwiseNormalConditional : Prop :=
+  (2 : Cardinal.{0}) ^ (ℵ₀ : Cardinal.{0}) < (2 : Cardinal.{0}) ^ (ℵ₁ : Cardinal.{0}) →
+    TallCountablyParacompactSeparableCollectionwiseNormal
 
 end TopologyByExample.OpenProblems.EncyclopediaAndHandbook

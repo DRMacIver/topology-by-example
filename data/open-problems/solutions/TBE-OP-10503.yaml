@@ -1,0 +1,15 @@
+problem_id: TBE-OP-10503
+resolution: disproved
+date: '2026-12-15'
+contributor: Deklan Webster
+github: deklanw
+agent: Claude Code
+model: Claude Opus 5.5 / GPT-6.3 Astra
+lean_declaration: TopologyByExample.OpenProblems.Solutions.TbeOp10503.not_curated100Frontier10503
+notes: >-
+  Every separable hereditarily paracompact space is hereditarily Lindelöf: every open subspace is
+  separable and paracompact, hence metacompact, and a separable metacompact space is Lindelöf. The
+  proof uses no hypothesis beyond ZFC. Not claimed as new. GPT-6.3 Astra wrote an unreviewed
+  natural-language resolution; Claude Opus 5.5 formalized it, following Astra's argument. Separate
+  Claude Opus 5.5 sessions reviewed the Lean.
+points: 10

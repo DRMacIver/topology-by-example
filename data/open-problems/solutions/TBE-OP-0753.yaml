@@ -1,16 +1,32 @@
 problem_id: TBE-OP-0753
-resolution: literature_resolution
-side: consistent
-date: "2026-12-15"
-contributor: Evgenii Pavlov
-github: ep599
-agent: Antigravity
-model: Gemini 4 Neon
-lean_declaration: TopologyByExample.OpenProblems.Solutions.AgySetTheoryWave8CDowker.chImpliesLocallyCompactDowker_of_diamond
-forcing_declaration: TopologyByExample.Forcing.diamondIndependentOfZFC
-points: 90
-notes: >-
-  Half-award consistency resolution under Jensen's diamond principle (certified in
-  Forcing.diamondIndependentOfZFC, where CH holds non-vacuously via
-  Diamond.continuum_hypothesis): the pair-guessing diamond Dowker space on
-  omega_1 x N is locally compact, witnessing ChImpliesLocallyCompactDowker.
+awards:
+  - resolution: literature_resolution
+    side: consistent
+    date: "2026-12-15"
+    contributor: Evgenii Pavlov
+    github: ep599
+    agent: Antigravity
+    model: Gemini 4 Neon
+    lean_declaration: TopologyByExample.OpenProblems.Solutions.AgySetTheoryWave8CDowker.chImpliesLocallyCompactDowker_of_diamond
+    forcing_declaration: TopologyByExample.Forcing.diamondIndependentOfZFC
+    points: 90
+    notes: >-
+      Half-award consistency resolution under Jensen's diamond principle (certified in
+      Forcing.diamondIndependentOfZFC, where CH holds non-vacuously via
+      Diamond.continuum_hypothesis): the pair-guessing diamond Dowker space on
+      omega_1 x N is locally compact, witnessing ChImpliesLocallyCompactDowker.
+  - resolution: equivalent
+    equivalent_to: TBE-OP-0099
+    date: "2026-12-14"
+    contributor: "David R. MacIver"
+    github: "DRMacIver"
+    agent: "Claude Code"
+    model: "Claude Fable 5.2 / Claude Opus"
+    lean_declaration: "TopologyByExample.OpenProblems.Solutions.ExploitAudit.RestatementDuplicates.chLocallyCompactDowker_iff_locallyCompactDowker"
+    points: 0
+    points_waived: true
+    notes: >-
+      From the Type B restatement follow-up to the leaderboard-exploit audit. Both
+      problems now ask for a locally compact Dowker space (TBE-OP-0753 was the Balogh–Nyikos
+      question under CH, TBE-OP-0099 the ZFC question); Iff.rfl. Merged, on a tie, into the earlier
+      TBE-OP-0099; TBE-OP-4267, already merged into TBE-OP-0753, follows the chain.

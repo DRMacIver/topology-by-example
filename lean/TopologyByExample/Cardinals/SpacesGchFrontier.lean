@@ -6,12 +6,14 @@ Authors: David R. MacIver
 module
 
 public import TopologyByExample.Cardinals.SpacesGchSuccessors
+public import TopologyByExample.Cardinals.LargePowerSplit
 
 /-!
 # Phase 4 Frontier Families for the Classic Six
 
-This module adds three families resolving 19 additional GCH-core profiles (12 in pure ZFC and 7
-under GCH), bringing total verified GCH-core coverage to `286 / 304` (`274 / 304` in pure ZFC):
+Three families of spaces for the classification in `CoreCoverage`. The
+second family uses independent sets to remove the GCH hypothesis formerly
+needed for the partition of the cube.
 
 1. **`SingDenseOnePoint μ` + `IndepTailApex`** (pure ZFC, +11 profiles of Q-II): for any sequence
    `μ : ℕ → Cardinal.{0}` with `ℵ₀ ≤ μ 0` and `∀ n, 2 ^ μ n ≤ μ (n + 1)`, setting
@@ -20,8 +22,8 @@ under GCH), bringing total verified GCH-core coverage to `286 / 304` (`274 / 304
    family `E` and `0` gives a Tychonoff ccc Lindelöf space `Y` with `d(Y) = κ`, `card(Y) = 2 ^ κ`,
    and a full `DiscreteWitness`; `IndepTailApex Y` realizes
    `(ℵ₀, κ, 2 ^ (2 ^ κ), ℵ₀, 2 ^ (2 ^ κ), 2 ^ κ)`.
-2. **`BernsteinBetaN`** (pure ZFC, +1 profile of Q-III) and **`BernsteinSigCant κ`** (GCH, +6
-   profiles of Q-III): Bernstein-partition refinements of `Ultrafilter ℕ` and
+2. **`BernsteinBetaN`** (pure ZFC, +1 profile of Q-III) and **`BernsteinSigCant κ`** (pure ZFC, +6
+   profiles of Q-III): refinements of `Ultrafilter ℕ` and
    `SigmaZero κ × CantorCube (2 ^ κ)` splitting the remainder into a dispersed discrete witness `E`
    and a base-topology set `Z` hitting every large closed subset, yielding `L ≤ 2 ^ κ` and, via
    `IndepTailApex`, `(ℵ₀, κ, 2 ^ (2 ^ (2 ^ κ)), 2 ^ κ, 2 ^ (2 ^ (2 ^ κ)), 2 ^ (2 ^ κ))`.
@@ -29,7 +31,8 @@ under GCH), bringing total verified GCH-core coverage to `286 / 304` (`274 / 304
    built from a CH-universal pairing `N : [ω₁]^2 → ℕ` and a GCH-undominated compatible family
    `g : ω₂ → (ω₁ → ℕ)`, realizing `(2 ^ 𝔠, 2 ^ 𝔠, 2 ^ 𝔠, 𝔠, ℵ₀, 2 ^ 𝔠)`.
 
-This file was written by Gemini (Google's AI model) working under the direction of
+This file was written by Gemini (Google's AI model) and Codex (OpenAI's AI model)
+working under the direction of
 David R. MacIver, who reviews it and is responsible for it.
 -/
 
@@ -1153,119 +1156,48 @@ theorem classicSixVec_bernsteinBetaN_apex_sum_niemytzki :
     simp only [classicSixVec] at h ⊢
     rw [h, hAX, NiemytzkiSub.card_eq hc0 le_rfl, max_eq_left (Cardinal.cantor _).le]; rfl
 
-/-! #### 2B: `BernsteinSigCant κ` (GCH witness to `(0, k, k+3, k+1, k+3, k+2)`) -/
+/-! #### 2B: `BernsteinSigCant κ` via an independent family -/
 
-/-- Existence of a Bernstein partition `(E, Z)` of `(SigmaZero κ × CantorCube (2 ^ κ)) \ D` under
-GCH, where `Z` meets every closed subset of size `2 ^ (2 ^ κ)` (so every closed set disjoint from
-`Z` has size `≤ 2 ^ κ`). -/
-theorem exists_bernstein_sigCant {κ : Cardinal.{0}} (hκ : (ℵ₀ : Cardinal.{0}) ≤ κ)
-    (hGCH : GCH.{0}) :
-    ∃ E Z : Set (KatetovDenseSig.Base κ),
-      Disjoint E (sigCantDenseSet κ) ∧
-      Disjoint Z (sigCantDenseSet κ) ∧
-      Disjoint E Z ∧
-      #E = (2 : Cardinal.{0}) ^ ((2 : Cardinal.{0}) ^ κ) ∧
-      ∀ K : Set (KatetovDenseSig.Base κ), IsClosed K → Disjoint K Z →
-        #K ≤ (2 : Cardinal.{0}) ^ κ := by
-  classical
-  let B := KatetovDenseSig.Base κ
-  let D := sigCantDenseSet κ
-  let lam : Cardinal.{0} := (2 : Cardinal.{0}) ^ ((2 : Cardinal.{0}) ^ κ)
-  have h2κ : (ℵ₀ : Cardinal.{0}) ≤ (2 : Cardinal.{0}) ^ κ := hκ.trans (Cardinal.cantor κ).le
-  have hlam : (ℵ₀ : Cardinal.{0}) ≤ lam := h2κ.trans (Cardinal.cantor _).le
-  have hD : #D < lam :=
-    (sigCantDenseSet_mk_le hκ).trans_lt ((Cardinal.cantor κ).trans (Cardinal.cantor _))
-  let Fam : Set (Set B) := {K | IsClosed K ∧ #K = lam}
-  have hwB : weight B = (2 : Cardinal.{0}) ^ κ :=
-    congrFun (classicSixVec_sigmaZero_prod_cantor hκ (Cardinal.cantor κ).le le_rfl) 2
-  obtain ⟨ℬ, hℬbasis, hℬcard⟩ := exists_basis_mk_le_weight B
-  have hFam_le : #Fam ≤ lam := by
-    let code : Fam → Set ℬ := fun K ↦ {b : ℬ | b.val ⊆ K.valᶜ}
-    have hinj : Injective code := by
-      intro K₁ K₂ hEq
-      apply Subtype.ext; apply compl_injective; ext x
-      constructor
-      · intro hx
-        obtain ⟨b, hbℬ, hxb, hbsub⟩ :=
-          hℬbasis.mem_nhds_iff.mp (K₁.property.1.isOpen_compl.mem_nhds hx)
-        have hb2 : (⟨b, hbℬ⟩ : ℬ) ∈ code K₂ := hEq ▸ hbsub
-        exact hb2 hxb
-      · intro hx
-        obtain ⟨b, hbℬ, hxb, hbsub⟩ :=
-          hℬbasis.mem_nhds_iff.mp (K₂.property.1.isOpen_compl.mem_nhds hx)
-        have hb1 : (⟨b, hbℬ⟩ : ℬ) ∈ code K₁ := hEq.symm ▸ hbsub
-        exact hb1 hxb
-    calc
-      #Fam ≤ #(Set ℬ) := Cardinal.mk_le_of_injective hinj
-      _ = (2 : Cardinal.{0}) ^ #ℬ := Cardinal.mk_set
-      _ ≤ (2 : Cardinal.{0}) ^ ((2 : Cardinal.{0}) ^ κ) :=
-        Cardinal.power_le_power_left (by norm_num) (hℬcard.trans hwB.le)
-  have hBcard : #B = lam := by
-    have : Infinite (SigmaZero κ) := SigmaZero.infinite hκ
-    have : Infinite (CantorCube ((2 : Cardinal.{0}) ^ κ)) := CantorCube.infinite h2κ
-    rw [← card_eq_mk]
-    exact congrFun (classicSixVec_sigmaZero_prod_cantor hκ (Cardinal.cantor κ).le le_rfl) 5
-  have hFam_ne : Fam.Nonempty := ⟨Set.univ, isClosed_univ, by rw [Cardinal.mk_univ, hBcard]⟩
-  have : Nonempty Fam := hFam_ne.to_subtype
-  have hsurj_le : #Fam ≤ #(lam.ord.ToType) := by
-    rw [Cardinal.mk_toType, Cardinal.card_ord]; exact hFam_le
-  obtain ⟨eF, heF⟩ := exists_surj_of_le_mk hsurj_le
-  obtain ⟨E, Z, hED, hZD, hEZ, hEcard, hZhit⟩ :=
-    exists_bernstein_split hlam hD (fun α ↦ (eF α).val) fun α ↦ (eF α).property.2
-  refine ⟨E, Z, hED, hZD, hEZ, hEcard, fun K hKcl hKZ ↦ ?_⟩
-  by_contra hgt
-  push Not at hgt
-  have hKeq : #K = lam := by
-    have hKle : #K ≤ lam := (Cardinal.mk_subtype_le _).trans hBcard.le
-    have hsucc : Order.succ ((2 : Cardinal.{0}) ^ κ) ≤ #K := Order.succ_le_of_lt hgt
-    rw [← hGCH ((2 : Cardinal.{0}) ^ κ) h2κ] at hsucc
-    exact le_antisymm hKle hsucc
-  obtain ⟨α, hα⟩ := heF ⟨K, hKcl, hKeq⟩
-  obtain ⟨z, hzZ, hzK⟩ := hZhit α
-  have hKeq' : (eF α).val = K := congrArg Subtype.val hα
-  rw [hKeq'] at hzK
-  exact Set.disjoint_left.mp hKZ hzK hzZ
-
-/-- Chosen Bernstein subset `E ⊆ Base κ \ D` under GCH. -/
-noncomputable def bernSigE {κ : Cardinal.{0}} (hκ : (ℵ₀ : Cardinal.{0}) ≤ κ) (hGCH : GCH.{0}) :
+/-- Chosen subset `E ⊆ Base κ \ D` in ZFC. -/
+noncomputable def bernSigE {κ : Cardinal.{0}} (hκ : (ℵ₀ : Cardinal.{0}) ≤ κ) :
     Set (KatetovDenseSig.Base κ) :=
-  (exists_bernstein_sigCant hκ hGCH).choose
+  (exists_independent_sigCant hκ).choose
 
-/-- Chosen Bernstein subset `Z ⊆ Base κ \ D` under GCH. -/
-noncomputable def bernSigZ {κ : Cardinal.{0}} (hκ : (ℵ₀ : Cardinal.{0}) ≤ κ) (hGCH : GCH.{0}) :
+/-- Chosen subset `Z ⊆ Base κ \ D` in ZFC. -/
+noncomputable def bernSigZ {κ : Cardinal.{0}} (hκ : (ℵ₀ : Cardinal.{0}) ≤ κ) :
     Set (KatetovDenseSig.Base κ) :=
-  (exists_bernstein_sigCant hκ hGCH).choose_spec.choose
+  (exists_independent_sigCant hκ).choose_spec.choose
 
-theorem bernSig_spec {κ : Cardinal.{0}} (hκ : (ℵ₀ : Cardinal.{0}) ≤ κ) (hGCH : GCH.{0}) :
-    Disjoint (bernSigE hκ hGCH) (sigCantDenseSet κ) ∧
-    Disjoint (bernSigZ hκ hGCH) (sigCantDenseSet κ) ∧
-    Disjoint (bernSigE hκ hGCH) (bernSigZ hκ hGCH) ∧
-    #(bernSigE hκ hGCH) = (2 : Cardinal.{0}) ^ ((2 : Cardinal.{0}) ^ κ) ∧
-    ∀ K : Set (KatetovDenseSig.Base κ), IsClosed K → Disjoint K (bernSigZ hκ hGCH) →
+theorem bernSig_spec {κ : Cardinal.{0}} (hκ : (ℵ₀ : Cardinal.{0}) ≤ κ) :
+    Disjoint (bernSigE hκ) (sigCantDenseSet κ) ∧
+    Disjoint (bernSigZ hκ) (sigCantDenseSet κ) ∧
+    Disjoint (bernSigE hκ) (bernSigZ hκ) ∧
+    #(bernSigE hκ) = (2 : Cardinal.{0}) ^ ((2 : Cardinal.{0}) ^ κ) ∧
+    ∀ K : Set (KatetovDenseSig.Base κ), IsClosed K → Disjoint K (bernSigZ hκ) →
       #K ≤ (2 : Cardinal.{0}) ^ κ :=
-  (exists_bernstein_sigCant hκ hGCH).choose_spec.choose_spec
+  (exists_independent_sigCant hκ).choose_spec.choose_spec
 
-/-- The Bernstein-partitioned refinement of `SigmaZero κ × CantorCube (2 ^ κ)` under GCH. -/
-structure BernsteinSigCant {κ : Cardinal.{0}} (hκ : (ℵ₀ : Cardinal.{0}) ≤ κ) (hGCH : GCH.{0}) :
+/-- The refinement of `SigmaZero κ × CantorCube (2 ^ κ)` in ZFC. -/
+structure BernsteinSigCant {κ : Cardinal.{0}} (hκ : (ℵ₀ : Cardinal.{0}) ≤ κ) :
     Type where
   /-- The underlying point in `SigmaZero κ × CantorCube (2 ^ κ)`. -/
   toBase : KatetovDenseSig.Base κ
 
 namespace BernsteinSigCant
 
-variable {κ : Cardinal.{0}} {hκ : (ℵ₀ : Cardinal.{0}) ≤ κ} {hGCH : GCH.{0}}
+variable {κ : Cardinal.{0}} {hκ : (ℵ₀ : Cardinal.{0}) ≤ κ}
 
-theorem toBase_injective : Injective (toBase (hκ := hκ) (hGCH := hGCH)) := by
+theorem toBase_injective : Injective (toBase (hκ := hκ)) := by
   rintro ⟨a⟩ ⟨b⟩ h; cases h; rfl
 
-instance : TopologicalSpace (BernsteinSigCant hκ hGCH) where
+instance : TopologicalSpace (BernsteinSigCant hκ) where
   IsOpen U :=
     IsOpen ((Subtype.val : sigCantDenseSet κ → KatetovDenseSig.Base κ) ⁻¹'
         (BernsteinSigCant.mk ⁻¹' U)) ∧
-    (∀ y ∈ BernsteinSigCant.mk ⁻¹' U, y ∉ sigCantDenseSet κ → y ∉ bernSigZ hκ hGCH →
+    (∀ y ∈ BernsteinSigCant.mk ⁻¹' U, y ∉ sigCantDenseSet κ → y ∉ bernSigZ hκ →
       ∃ V : Set (KatetovDenseSig.Base κ), IsOpen V ∧ y ∈ V ∧
         V ∩ sigCantDenseSet κ ⊆ BernsteinSigCant.mk ⁻¹' U) ∧
-    (∀ y ∈ BernsteinSigCant.mk ⁻¹' U, y ∈ bernSigZ hκ hGCH →
+    (∀ y ∈ BernsteinSigCant.mk ⁻¹' U, y ∈ bernSigZ hκ →
       ∃ V : Set (KatetovDenseSig.Base κ), IsOpen V ∧ y ∈ V ∧ V ⊆ BernsteinSigCant.mk ⁻¹' U)
   isOpen_univ := ⟨isOpen_univ, fun _ _ _ _ ↦ ⟨Set.univ, isOpen_univ, trivial, subset_univ _⟩,
     fun _ _ _ ↦ ⟨Set.univ, isOpen_univ, trivial, subset_univ _⟩⟩
@@ -1292,18 +1224,18 @@ instance : TopologicalSpace (BernsteinSigCant hκ hGCH) where
       obtain ⟨V, hV, hyV, hsub⟩ := (hS U hUS).2.2 y hyU hZ
       exact ⟨V, hV, hyV, hsub.trans (preimage_mono (subset_sUnion_of_mem hUS))⟩
 
-theorem isOpen_iff {U : Set (BernsteinSigCant hκ hGCH)} :
+theorem isOpen_iff {U : Set (BernsteinSigCant hκ)} :
     IsOpen U ↔
       IsOpen ((Subtype.val : sigCantDenseSet κ → KatetovDenseSig.Base κ) ⁻¹'
           (BernsteinSigCant.mk ⁻¹' U)) ∧
-      (∀ y ∈ BernsteinSigCant.mk ⁻¹' U, y ∉ sigCantDenseSet κ → y ∉ bernSigZ hκ hGCH →
+      (∀ y ∈ BernsteinSigCant.mk ⁻¹' U, y ∉ sigCantDenseSet κ → y ∉ bernSigZ hκ →
         ∃ V : Set (KatetovDenseSig.Base κ), IsOpen V ∧ y ∈ V ∧
           V ∩ sigCantDenseSet κ ⊆ BernsteinSigCant.mk ⁻¹' U) ∧
-      (∀ y ∈ BernsteinSigCant.mk ⁻¹' U, y ∈ bernSigZ hκ hGCH →
+      (∀ y ∈ BernsteinSigCant.mk ⁻¹' U, y ∈ bernSigZ hκ →
         ∃ V : Set (KatetovDenseSig.Base κ), IsOpen V ∧ y ∈ V ∧
           V ⊆ BernsteinSigCant.mk ⁻¹' U) := Iff.rfl
 
-theorem continuous_toBase : Continuous (toBase (hκ := hκ) (hGCH := hGCH)) := by
+theorem continuous_toBase : Continuous (toBase (hκ := hκ)) := by
   rw [continuous_def]
   intro V hV
   rw [isOpen_iff]
@@ -1311,29 +1243,29 @@ theorem continuous_toBase : Continuous (toBase (hκ := hκ) (hGCH := hGCH)) := b
     fun y hy _ _ ↦ ⟨V, hV, hy, inter_subset_left⟩,
     fun y hy _ ↦ ⟨V, hV, hy, Subset.rfl⟩⟩
 
-instance : T2Space (BernsteinSigCant hκ hGCH) where
+instance : T2Space (BernsteinSigCant hκ) where
   t2 a b hne := by
     have hne' : a.toBase ≠ b.toBase := fun h ↦ hne (toBase_injective h)
     obtain ⟨U, V, hU, hV, ha, hb, hdisj⟩ := t2_separation hne'
     exact ⟨toBase ⁻¹' U, toBase ⁻¹' V, hU.preimage continuous_toBase,
       hV.preimage continuous_toBase, ha, hb, hdisj.preimage toBase⟩
 
-instance infinite : Infinite (BernsteinSigCant hκ hGCH) := by
+instance infinite : Infinite (BernsteinSigCant hκ) := by
   have : Infinite (SigmaZero κ) := SigmaZero.infinite hκ
   have : Infinite (CantorCube ((2 : Cardinal.{0}) ^ κ)) :=
     CantorCube.infinite (hκ.trans (Cardinal.cantor κ).le)
   exact Infinite.of_injective BernsteinSigCant.mk fun _ _ h ↦ congrArg toBase h
 
 theorem card_eq :
-    card (BernsteinSigCant hκ hGCH) = (2 : Cardinal.{0}) ^ ((2 : Cardinal.{0}) ^ κ) := by
-  have e : BernsteinSigCant hκ hGCH ≃ KatetovDenseSig.Base κ :=
+    card (BernsteinSigCant hκ) = (2 : Cardinal.{0}) ^ ((2 : Cardinal.{0}) ^ κ) := by
+  have e : BernsteinSigCant hκ ≃ KatetovDenseSig.Base κ :=
     ⟨toBase, BernsteinSigCant.mk, fun _ ↦ rfl, fun _ ↦ rfl⟩
   rw [card_congr e]
   exact congrFun (classicSixVec_sigmaZero_prod_cantor hκ (Cardinal.cantor κ).le le_rfl) 5
 
 /-- Homeomorphism `sigCantDenseSet κ ≃ₜ mk '' sigCantDenseSet κ`. -/
 noncomputable def denseHomeomorph :
-    sigCantDenseSet κ ≃ₜ (BernsteinSigCant.mk (hκ := hκ) (hGCH := hGCH) '' sigCantDenseSet κ) where
+    sigCantDenseSet κ ≃ₜ (BernsteinSigCant.mk (hκ := hκ) '' sigCantDenseSet κ) where
   toFun d := ⟨⟨d.val⟩, ⟨d.val, d.property, rfl⟩⟩
   invFun q := ⟨q.val.toBase, by
     rcases q.property with ⟨y, hy, hEq⟩; exact (congrArg toBase hEq) ▸ hy⟩
@@ -1346,39 +1278,39 @@ noncomputable def denseHomeomorph :
     rw [continuous_induced_rng, continuous_def]
     intro V hV
     rw [isOpen_induced_iff]
-    refine ⟨BernsteinSigCant.mk (hκ := hκ) (hGCH := hGCH) '' (V ∩ sigCantDenseSet κ), ?_, ?_⟩
+    refine ⟨BernsteinSigCant.mk (hκ := hκ) '' (V ∩ sigCantDenseSet κ), ?_, ?_⟩
     · rw [isOpen_iff]
       refine ⟨?_, fun y hy hyD _ ↦ ?_, fun y hy hyZ ↦ ?_⟩
       · have hEq : (Subtype.val : sigCantDenseSet κ → KatetovDenseSig.Base κ) ⁻¹'
-            (BernsteinSigCant.mk (hκ := hκ) (hGCH := hGCH) ⁻¹'
-              (BernsteinSigCant.mk (hκ := hκ) (hGCH := hGCH) '' (V ∩ sigCantDenseSet κ))) =
+            (BernsteinSigCant.mk (hκ := hκ) ⁻¹'
+              (BernsteinSigCant.mk (hκ := hκ) '' (V ∩ sigCantDenseSet κ))) =
             Subtype.val ⁻¹' V := by
           ext ⟨x, hx⟩; simp only [mem_preimage, mem_image, mem_inter_iff]
           refine ⟨fun ⟨z, ⟨hzV, _⟩, hEq⟩ ↦ ?_, fun hxV ↦ ⟨x, ⟨hxV, hx⟩, rfl⟩⟩
-          have hzx : z = x := congrArg (toBase (hκ := hκ) (hGCH := hGCH)) hEq
+          have hzx : z = x := congrArg (toBase (hκ := hκ)) hEq
           exact hzx ▸ hzV
         rw [hEq]; exact hV.preimage continuous_subtypeVal
       · rcases hy with ⟨z, ⟨_, hzD⟩, hEq⟩
-        have hzy : z = y := congrArg (toBase (hκ := hκ) (hGCH := hGCH)) hEq
+        have hzy : z = y := congrArg (toBase (hκ := hκ)) hEq
         exact absurd (hzy ▸ hzD) hyD
       · rcases hy with ⟨z, ⟨_, hzD⟩, hEq⟩
-        have hzy : z = y := congrArg (toBase (hκ := hκ) (hGCH := hGCH)) hEq
+        have hzy : z = y := congrArg (toBase (hκ := hκ)) hEq
         exact absurd (hzy ▸ hzD)
-          (Set.disjoint_left.mp (bernSig_spec hκ hGCH).2.1 hyZ)
+          (Set.disjoint_left.mp (bernSig_spec hκ).2.1 hyZ)
     · ext ⟨x, hx⟩
       rcases hx with ⟨z, hzD, rfl⟩
       simp only [mem_preimage, mem_image, mem_inter_iff]
       refine ⟨fun ⟨w, ⟨hwV, _⟩, hEq⟩ ↦ ?_, fun hzV ↦ ⟨z, ⟨hzV, hzD⟩, rfl⟩⟩
-      have hwz : w = z := congrArg (toBase (hκ := hκ) (hGCH := hGCH)) hEq
+      have hwz : w = z := congrArg (toBase (hκ := hκ)) hEq
       exact hwz ▸ hwV
 
 theorem dense_mk_denseSet :
-    Dense (BernsteinSigCant.mk (hκ := hκ) (hGCH := hGCH) '' sigCantDenseSet κ) := by
+    Dense (BernsteinSigCant.mk (hκ := hκ) '' sigCantDenseSet κ) := by
   rw [dense_iff_inter_open]
   intro U hU ⟨⟨y⟩, hyU⟩
   by_cases hyD : y ∈ sigCantDenseSet κ
   · exact ⟨⟨y⟩, hyU, ⟨y, hyD, rfl⟩⟩
-  · by_cases hyZ : y ∈ bernSigZ hκ hGCH
+  · by_cases hyZ : y ∈ bernSigZ hκ
     · obtain ⟨V, hV, hyV, hsub⟩ := (isOpen_iff.mp hU).2.2 y hyU hyZ
       obtain ⟨z, hzV, hzD⟩ := dense_iff_inter_open.mp (sigCantDenseSet_dense κ) V hV ⟨y, hyV⟩
       exact ⟨⟨z⟩, hsub hzV, ⟨z, hzD, rfl⟩⟩
@@ -1386,15 +1318,15 @@ theorem dense_mk_denseSet :
       obtain ⟨z, hzV, hzD⟩ := dense_iff_inter_open.mp (sigCantDenseSet_dense κ) V hV ⟨y, hyV⟩
       exact ⟨⟨z⟩, hsub ⟨hzV, hzD⟩, ⟨z, hzD, rfl⟩⟩
 
-theorem cellularity_eq : cellularity (BernsteinSigCant hκ hGCH) = (ℵ₀ : Cardinal.{0}) := by
-  rw [← cellularity_dense_subtype (dense_mk_denseSet (hκ := hκ) (hGCH := hGCH)),
-    ← cellularity_homeomorph (denseHomeomorph (hκ := hκ) (hGCH := hGCH)),
+theorem cellularity_eq : cellularity (BernsteinSigCant hκ) = (ℵ₀ : Cardinal.{0}) := by
+  rw [← cellularity_dense_subtype (dense_mk_denseSet (hκ := hκ)),
+    ← cellularity_homeomorph (denseHomeomorph (hκ := hκ)),
     cellularity_dense_subtype (sigCantDenseSet_dense κ)]
   exact congrFun (classicSixVec_sigmaZero_prod_cantor hκ (Cardinal.cantor κ).le le_rfl) 0
 
-theorem density_eq : density (BernsteinSigCant hκ hGCH) = κ := by
+theorem density_eq : density (BernsteinSigCant hκ) = κ := by
   refine le_antisymm ?_ ?_
-  · have hmk : #(BernsteinSigCant.mk (hκ := hκ) (hGCH := hGCH) '' sigCantDenseSet κ) ≤ κ :=
+  · have hmk : #(BernsteinSigCant.mk (hκ := hκ) '' sigCantDenseSet κ) ≤ κ :=
       Cardinal.mk_image_le.trans (sigCantDenseSet_mk_le hκ)
     exact (density_le_of_dense dense_mk_denseSet).trans (max_le hκ hmk)
   · have hdBase : density (KatetovDenseSig.Base κ) = κ :=
@@ -1403,7 +1335,7 @@ theorem density_eq : density (BernsteinSigCant hκ hGCH) = κ := by
       (density_le_of_continuous_surjective continuous_toBase fun y ↦ ⟨⟨y⟩, rfl⟩)
 
 theorem lindelofDegree_le :
-    lindelofDegree (BernsteinSigCant hκ hGCH) ≤ (2 : Cardinal.{0}) ^ κ := by
+    lindelofDegree (BernsteinSigCant hκ) ≤ (2 : Cardinal.{0}) ^ κ := by
   have h2κ : (ℵ₀ : Cardinal.{0}) ≤ (2 : Cardinal.{0}) ^ κ := hκ.trans (Cardinal.cantor κ).le
   rw [lindelofDegree_le_iff h2κ]
   intro 𝒰 h𝒰open h𝒰cov
@@ -1415,17 +1347,17 @@ theorem lindelofDegree_le :
   choose covB hcovB𝒰 hcovBsub using fun b : good ↦ b.property
   let W : Set (KatetovDenseSig.Base κ) := ⋃ b : good, b.val.val
   have hWopen : IsOpen W := isOpen_iUnion fun b ↦ hℬbasis.isOpen b.val.property
-  have hZsubW : bernSigZ hκ hGCH ⊆ W := by
+  have hZsubW : bernSigZ hκ ⊆ W := by
     intro y hyZ
-    rcases mem_sUnion.mp (h𝒰cov.symm ▸ mem_univ (⟨y⟩ : BernsteinSigCant hκ hGCH)) with ⟨U, hU𝒰, hyU⟩
+    rcases mem_sUnion.mp (h𝒰cov.symm ▸ mem_univ (⟨y⟩ : BernsteinSigCant hκ)) with ⟨U, hU𝒰, hyU⟩
     obtain ⟨V, hV, hyV, hVsub⟩ := (isOpen_iff.mp (h𝒰open U hU𝒰)).2.2 y hyU hyZ
     obtain ⟨b, hbℬ, hyb, hbV⟩ := hℬbasis.mem_nhds_iff.mp (hV.mem_nhds hyV)
     exact mem_iUnion.mpr ⟨⟨⟨b, hbℬ⟩, U, hU𝒰, hbV.trans hVsub⟩, hyb⟩
   have hWc_mk : #(Wᶜ : Set (KatetovDenseSig.Base κ)) ≤ (2 : Cardinal.{0}) ^ κ :=
-    (bernSig_spec hκ hGCH).2.2.2.2 Wᶜ hWopen.isClosed_compl
+    (bernSig_spec hκ).2.2.2.2 Wᶜ hWopen.isClosed_compl
       (Set.disjoint_left.mpr fun z hzWc hzZ ↦ hzWc (hZsubW hzZ))
   choose covWc hcovWc𝒰 hcovWcmem using fun y : (Wᶜ : Set (KatetovDenseSig.Base κ)) ↦
-    mem_sUnion.mp (h𝒰cov.symm ▸ mem_univ (⟨y.val⟩ : BernsteinSigCant hκ hGCH))
+    mem_sUnion.mp (h𝒰cov.symm ▸ mem_univ (⟨y.val⟩ : BernsteinSigCant hκ))
   refine ⟨range covB ∪ range covWc, ?_, ?_, ?_⟩
   · rintro U (⟨b, rfl⟩ | ⟨y, rfl⟩)
     · exact hcovB𝒰 b
@@ -1444,11 +1376,11 @@ theorem lindelofDegree_le :
       exact ⟨covB b, Or.inl ⟨b, rfl⟩, hcovBsub b hyb⟩
     · exact ⟨covWc ⟨y, hyW⟩, Or.inr ⟨⟨y, hyW⟩, rfl⟩, hcovWcmem ⟨y, hyW⟩⟩
 
-/-- Full-cardinality discrete witness on `BernsteinSigCant hκ hGCH` via `bernSigE`. -/
-noncomputable def discreteWitness : DiscreteWitness (BernsteinSigCant hκ hGCH) where
-  idx := bernSigE hκ hGCH
+/-- Full-cardinality discrete witness on `BernsteinSigCant hκ` via `bernSigE`. -/
+noncomputable def discreteWitness : DiscreteWitness (BernsteinSigCant hκ) where
+  idx := bernSigE hκ
   mk_idx_eq := by
-    rw [(bernSig_spec hκ hGCH).2.2.2.1, ← card_eq_mk (X := BernsteinSigCant hκ hGCH), card_eq]
+    rw [(bernSig_spec hκ).2.2.2.1, ← card_eq_mk (X := BernsteinSigCant hκ), card_eq]
   infinite := infinite
   pt y := ⟨y.val⟩
   openSet y := insert ⟨y.val⟩ (BernsteinSigCant.mk '' sigCantDenseSet κ)
@@ -1458,7 +1390,7 @@ noncomputable def discreteWitness : DiscreteWitness (BernsteinSigCant hκ hGCH) 
       fun z hz hzZ ↦ ?_⟩
     · have hEq : (Subtype.val : sigCantDenseSet κ → KatetovDenseSig.Base κ) ⁻¹'
           (BernsteinSigCant.mk ⁻¹'
-            insert (⟨y.val⟩ : BernsteinSigCant hκ hGCH)
+            insert (⟨y.val⟩ : BernsteinSigCant hκ)
               (BernsteinSigCant.mk '' sigCantDenseSet κ)) =
           Set.univ := by
         ext ⟨d, hd⟩; simp only [mem_preimage, mem_insert_iff, mem_image, mem_univ, iff_true]
@@ -1467,38 +1399,38 @@ noncomputable def discreteWitness : DiscreteWitness (BernsteinSigCant hκ hGCH) 
     · exfalso
       rcases hz with hEq | ⟨d, hd, hEq⟩
       · have hzEq : z = y.val := congrArg toBase hEq
-        exact Set.disjoint_left.mp (bernSig_spec hκ hGCH).2.2.1 y.property (hzEq ▸ hzZ)
+        exact Set.disjoint_left.mp (bernSig_spec hκ).2.2.1 y.property (hzEq ▸ hzZ)
       · have hdz : d = z := congrArg toBase hEq
-        exact Set.disjoint_left.mp (bernSig_spec hκ hGCH).2.1 hzZ (hdz ▸ hd)
+        exact Set.disjoint_left.mp (bernSig_spec hκ).2.1 hzZ (hdz ▸ hd)
   mem_openSet_iff z y := by
     constructor
     · rintro (hEq | ⟨d, hd, hEq⟩)
       · exact Subtype.ext (congrArg toBase hEq)
       · exfalso
         have hdz : d = z.val := congrArg toBase hEq
-        exact Set.disjoint_left.mp (bernSig_spec hκ hGCH).1 z.property (hdz ▸ hd)
+        exact Set.disjoint_left.mp (bernSig_spec hκ).1 z.property (hdz ▸ hd)
     · rintro rfl; exact mem_insert _ _
 
 end BernsteinSigCant
 
-/-- GCH witness to `(0, k, k+3, k+1, k+3, k+2)`:
-`IndepTailApex (BernsteinSigCant hκ hGCH) ⊕ KatetovDenseSub κ (2 ^ κ)` realizes
-`(ℵ₀, κ, 2 ^ (2 ^ (2 ^ κ)), 2 ^ κ, 2 ^ (2 ^ (2 ^ κ)), 2 ^ (2 ^ κ))` under `GCH`. -/
+/-- ZFC witness to `(0, k, k+3, k+1, k+3, k+2)`:
+`IndepTailApex (BernsteinSigCant hκ) ⊕ KatetovDenseSub κ (2 ^ κ)` realizes
+`(ℵ₀, κ, 2 ^ (2 ^ (2 ^ κ)), 2 ^ κ, 2 ^ (2 ^ (2 ^ κ)), 2 ^ (2 ^ κ))` in ZFC. -/
 theorem classicSixVec_bernsteinSigCant_apex_sum_katetov {κ : Cardinal.{0}}
-    (hκ : (ℵ₀ : Cardinal.{0}) ≤ κ) (hGCH : GCH.{0}) :
-    classicSixVec (IndepTailApex (BernsteinSigCant hκ hGCH)
-        (BernsteinSigCant.discreteWitness (hκ := hκ) (hGCH := hGCH)) ⊕
+    (hκ : (ℵ₀ : Cardinal.{0}) ≤ κ) :
+    classicSixVec (IndepTailApex (BernsteinSigCant hκ)
+        (BernsteinSigCant.discreteWitness (hκ := hκ)) ⊕
         KatetovDenseSub κ ((2 : Cardinal.{0}) ^ κ)) =
       ![(ℵ₀ : Cardinal.{0}), κ,
         (2 : Cardinal.{0}) ^ ((2 : Cardinal.{0}) ^ ((2 : Cardinal.{0}) ^ κ)),
         (2 : Cardinal.{0}) ^ κ,
         (2 : Cardinal.{0}) ^ ((2 : Cardinal.{0}) ^ ((2 : Cardinal.{0}) ^ κ)),
         (2 : Cardinal.{0}) ^ ((2 : Cardinal.{0}) ^ κ)] := by
-  let A := IndepTailApex (BernsteinSigCant hκ hGCH)
-    (BernsteinSigCant.discreteWitness (hκ := hκ) (hGCH := hGCH))
+  let A := IndepTailApex (BernsteinSigCant hκ)
+    (BernsteinSigCant.discreteWitness (hκ := hκ))
   let K := KatetovDenseSub κ ((2 : Cardinal.{0}) ^ κ)
   have hA := classicSixVec_indepTailApex
-    (BernsteinSigCant.discreteWitness (hκ := hκ) (hGCH := hGCH))
+    (BernsteinSigCant.discreteWitness (hκ := hκ))
   have hK := classicSixVec_katetovDenseSub hκ (Cardinal.cantor κ).le le_rfl
   have hAc : cellularity A = ℵ₀ := by
     have h0 := congrFun hA 0
