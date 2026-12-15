@@ -862,3 +862,15 @@ def test_cardinal_questions_and_bounds(built):
         for pid, _ in questions:
             assert f'problems/{pid.lower()}.html"' in html, (sid, pid)
     assert len({pid for qs in tables.questions.values() for pid, _ in qs}) >= 7
+
+
+@pytest.mark.integration
+def test_cardinal_monograph(built):
+    book = built.site.monograph_by_id["04-cardinal-functions"]
+    assert (book.volume, book.status) == (4, "series")
+    assert ("chapter", "Inequalities in ZFC") in built.site.monograph_outline(book)
+    for path in ("cardinals/index.html", "cardinals/classic-six.html", "monographs/cardinal-invariants.html"):
+        assert f'href="../{book.page_href}"' in (built.out / path).read_text(encoding="utf-8")
+    html = (built.out / book.page_href).read_text(encoding="utf-8")
+    assert 'href="../cardinals/classic-six.html"' in html
+    assert 'href="../cardinals/index.html"' in html

@@ -1,0 +1,18 @@
+id: 04-cardinal-functions
+series: Topology by Example
+status: series
+volume: 4
+title: Cardinal Functions of Topological Spaces
+subtitle: Inequalities, Constructions and the Orders of the Classic Six
+version: "1.0.0"
+date: "2026-12-15"
+summary: >-
+  How far can the sizes of a base, a dense set and a disjoint family of
+  open sets differ? We study fifteen cardinal functions, including their
+  values on finite spaces before imposing a countable minimum. For six
+  functions on infinite Hausdorff spaces we compare all possible orders
+  relative to countable infinity and the continuum. All 304 orders allowed
+  by GCH occur under GCH, and 303 have unconditional constructions. Further
+  hypotheses give exact lists of 2,822, 2,850 and 2,854 orders. A complete
+  index links each order to a construction, its assumptions and any
+  remaining question.

@@ -1,0 +1,39 @@
+\chapter*{Preface}
+\addcontentsline{toc}{chapter}{Preface}
+
+A countable dense set meets every nonempty open set. If the open sets
+are pairwise disjoint, each must receive a different point. This little
+argument proves a familiar implication, from separability to the
+countable chain condition. It also proves the inequality
+\[
+                         c(X)\le d(X).
+\]
+The inequality survives when neither property holds. It invites
+questions that the implication cannot express. How far apart can the
+two cardinals be? Can the size of a local base be strictly between
+them? What if every open cover has a countable subcover?
+
+This book studies such questions by keeping track of several cardinals
+at once. It has two starting points. A reader interested in small spaces
+can go from the definitions to the finite calculation in
+\cref{ch:finite}. A reader interested in set-theoretic topology can
+start with the classification table in \cref{ch:overview} and follow a
+particular order back to the example that realises it.
+
+We give proofs of the main inequalities, develop constructions that
+control several quantities at once, and explain how to check an
+exhaustive list of orders. The
+\href{https://topologybyexample.com/cardinals/}{web companion}
+has a different use. Starting with an individual space, one can see
+what is known about all fifteen quantities, including bounds when the
+exact value is missing. Starting with an inequality, one can instead
+search for spaces separating the two sides.
+
+The formal proofs use Lean~4. An important distinction throughout
+concerns the objects of consistency proofs. A space construction may
+assume a statement of cardinal arithmetic. A separate forcing argument
+may give a model satisfying a sentence expressing that arithmetic.
+The latter certificate concerns the hypothesis. A direct independence
+proof of the topological statement would also have to treat its
+interpretation in models. The final chapter records the precise scope
+of the model arguments.

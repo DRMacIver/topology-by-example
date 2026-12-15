@@ -1,22 +1,23 @@
 """Deterministic generator for metadata, cited-only BibTeX, and tables of
-Topology by Example WIP: Cardinal Functions of Topological Spaces.
+Topology by Example 4, Cardinal Functions of Topological Spaces.
 
 Reads monograph.yaml and data/sources/index.yaml, emitting generated/meta.tex,
 generated/references.bib (cited entries only, pure ASCII),
-generated/property_table.tex, and generated/witness_tables.tex.
+generated/property_table.tex, generated/proof_index.tex and generated/witness_tables.tex.
 """
 from __future__ import annotations
 
 import argparse
 import datetime as dt
-import itertools
+import re
 import sys
 from pathlib import Path
 
 MONOGRAPH_DIR = Path(__file__).resolve().parent
-ROOT = MONOGRAPH_DIR.parents[2]
+ROOT = MONOGRAPH_DIR.parents[1]
 sys.path.insert(0, str(ROOT / "src"))
 
+from topology_by_example.classic_six import EXPORT, WITNESSES, Ledger, read_lists
 from topology_by_example.monograph_bib import BibliographyError, cited_entries
 from topology_by_example.yaml_load import safe_load_yaml
 
@@ -47,6 +48,7 @@ QTY_NAME = [
 
 def bib_ascii(text: str) -> str:
     rep_map = {
+        "\U0001d520": r"$\cont$",
         "\u2013": "--", "\u2014": "---", "\u2019": "'", "\u2018": "`", "\u201c": "``", "\u201d": "''",
         "\u00e9": r"{\'e}", "\u00e8": r"{\`e}", "\u00e1": r"{\'a}", "\u00ed": r"{\'\i}", "\u00f3": r"{\'o}",
         "\u00fa": r"{\'u}", "\u00fd": r"{\'y}", "\u00f6": r'{\"o}', "\u0151": r"{\H{o}}", "\u00fc": r'{\"u}',
@@ -80,10 +82,11 @@ def generate_meta() -> str:
     title = bib_ascii(str(meta["title"]))
     subtitle = bib_ascii(str(meta.get("subtitle", "")))
     version = str(meta["version"])
+    volume = int(meta["volume"])
     return "\n".join([
         "% Auto-generated from monograph.yaml by generate.py",
-        f"\\newcommand{{\\MonographSeriesHeader}}{{{series} --- Work in Progress}}",
-        f"\\newcommand{{\\MonographFullTitle}}{{{series} (WIP): {title}}}",
+        f"\\newcommand{{\\MonographSeriesHeader}}{{{series.upper()} \\textbullet\\ VOLUME {volume}}}",
+        f"\\newcommand{{\\MonographFullTitle}}{{{series} {volume}: {title}}}",
         f"\\newcommand{{\\MonographTitle}}{{{title}}}",
         f"\\newcommand{{\\MonographSubtitle}}{{{subtitle}}}",
         f"\\newcommand{{\\MonographVersion}}{{{version}}}",
@@ -209,171 +212,147 @@ def generate_property_table() -> str:
     return "\n".join(lines)
 
 
+# Codes distinguish constructions with the same arithmetic hypothesis.
+GROUPS = {
+    "zfcWitnessRanks": "Z1",
+    "[BranchCube.apexRank, branchFortRank]": "Z2",
+    "RankedCube.ranks": "Z3",
+    "[Coverage.firstCountable]": "Z4",
+    "IndependentCube.ranks": "Z5",
+    "[Coverage.high]": "Z6",
+    "bucketBRanksLit": "Z7",
+    "[walkRank]": "Z8",
+    "[Coverage.smallDegree]": "G",
+    "condWitnessRanks": "A1",
+    "gapSums": "A2",
+    "RankedCube.gaps": "A3",
+    "branchGaps": "A4",
+    "successorGaps": "A5",
+    "IndependentCube.gaps": "A6",
+    "topGaps": "A7",
+    "largePowerRanks": "P",
+    "mixedPowerRanks": "M",
+    "plateauChRanks": "T1",
+    "plateauGapRanks": "T2",
+    "peakChRanks": "T3",
+    "peakGapRanks": "T4",
+    "peakApexRanks": "U",
+    "peakConeRanks": "V",
+    "Coverage.singularGaps": "B",
+    "Coverage.singleSuccObstructions": "B1",
+    "Coverage.doubleSuccObstructions": "B2",
+}
+
+
 def generate_witness_tables() -> str:
-    # 1. Exact 16 singular-omega ZFC witnesses on
-    #    singChain = [aleph_0, c, beth_2, beth_omega, beth_omega^{aleph_0}]
-    sing_atoms_vec = {
-        "baire": (3, 3, 3, 3, 0, 4),
-        "sorgBaire": (3, 3, 4, 3, 0, 4),
-        "treeBaire": (3, 3, 4, 4, 0, 4),
-        "adBaire": (4, 4, 4, 3, 0, 4),
-        "prBaire": (3, 4, 4, 4, 0, 4),
-        "fort1": (1, 1, 1, 0, 1, 1),
-        "fort2": (2, 2, 2, 0, 2, 2),
-        "fort3": (3, 3, 3, 0, 3, 3),
-    }
-    sing_atom_tex = {
-        "baire": r"\texttt{BaireSpace $\beth_\omega$}",
-        "sorgBaire": r"\texttt{SorgenfreyBaire $\beth_\omega$}",
-        "treeBaire": r"\texttt{TreeSpace $\beth_\omega$}",
-        "adBaire": r"$\AD(\mathtt{BaireSpace}\;\beth_\omega)$",
-        "prBaire": r"$\PR(\mathtt{BaireSpace}\;\beth_\omega) \oplus D(\beth_\omega)$",
-        "fort1": r"\texttt{FortCard $\cont$}",
-        "fort2": r"\texttt{FortCard $\beth_2$}",
-        "fort3": r"\texttt{FortCard $\beth_\omega$}",
-    }
-    sing_recipes = [
-        (["baire"],),
-        (["baire", "fort1"],),
-        (["sorgBaire"],),
-        (["sorgBaire", "fort1"],),
-        (["sorgBaire", "fort3"],),
-        (["treeBaire"],),
-        (["treeBaire", "fort1"],),
-        (["prBaire"],),
-        (["prBaire", "fort1"],),
-        (["adBaire"],),
-        (["adBaire", "fort1"],),
-        (["baire", "fort2"],),
-        (["sorgBaire", "fort2"],),
-        (["treeBaire", "fort2"],),
-        (["prBaire", "fort2"],),
-        (["adBaire", "fort2"],),
+    """Typeset every checked order, with its construction and exclusions."""
+    ledger = Ledger(ROOT)
+    lists = read_lists(ROOT / EXPORT)
+    if GROUPS.keys() != WITNESSES.keys():
+        raise ValueError("Supply a printed code for each construction")
+    code = {rank: label for name, label in GROUPS.items() for rank in lists[name]}
+    out = [
+        r"\section*{Key to the constructions}",
+        r"The digit positions are $\aleph_0,\cont,c,d,w,L,\chi,|X|$.",
+        r"Read down each column before moving to the next.",
+        r"Each code links to its order in the \href{https://topologybyexample.com/cardinals/classic-six.html}{web companion}.",
+        r"The letter gives the sufficient hypothesis on the next page.",
+        r"Numbers distinguish different constructions or parts of a list.",
+        r"\begin{center}\small\begin{tabular}{@{}llrrr@{}}\toprule",
+        r"Key & Construction & Total & CH & GCH\\\midrule",
     ]
-
-    def dense_rank8(v6: tuple[int, ...], cont_idx: int = 1) -> tuple[int, ...]:
-        vals = (0, cont_idx) + v6
-        uniq = sorted(set(vals))
-        return tuple(uniq.index(x) for x in vals)
-
-    sing_rows = []
-    for (atoms,) in sing_recipes:
-        v6 = tuple(max(sing_atoms_vec[a][k] for a in atoms) for k in range(6))
-        r8 = dense_rank8(v6, cont_idx=1)
-        expr = r" $\oplus$ ".join(sing_atom_tex[a] for a in atoms)
-        sing_rows.append((r8, expr))
-    assert len({r for r, _ in sing_rows}) == 16
-
-    # 2. Exact 12 gap-6 profiles (6 realised under aleph_omega <= c, 6 blocked by max(c,L,chi) < d)
-    dense6 = []
-    for c in range(7):
-        for d in range(c, 7):
-            for L in range(7):
-                for chi in range(7):
-                    for card in range(max(d, L), 7):
-                        for w in range(max(d, L, chi), min(6, max(card, chi)) + 1):
-                            vals = (0, c, d, w, L, chi, card)
-                            if all(k in vals for k in range(max(vals) + 1)):
-                                dense6.append((c, d, w, L, chi, card))
-    gap6 = []
-    for c, d, w, L, chi, card in dense6:
-        m = max(0, c, d, w, L, chi, card)
-        if m == 6:
-            r = (0, 7, c, d, w, L, chi, card)
-            if not (w == 0 and card > 7) and not (card == 0 and w > 7):
-                gap6.append(r)
-    assert len(gap6) == 12
-
-    inv_sym = ["c", "d", "w", "L", r"\chi", r"\card{X}"]
-
-    def fmt_chain(r: tuple[int, ...]) -> str:
-        order = sorted(range(6), key=lambda k: r[k + 2])
-        return r"$\aleph_0 < " + " < ".join(inv_sym[k] for k in order) + r" < \cont$"
-
-    lines = [
-        "% Auto-generated by generate.py -- Singular-omega witnesses and gap-6 stratum",
-        r"\section{The Sixteen Singular-\texorpdfstring{$\omega$}{omega} \texorpdfstring{$\ZFC$}{ZFC} Witnesses}",
-        r"\label{sec:app-singular}",
-        "",
-        r"On the singular-cofinality chain $\aleph_0 < \cont < \beth_2 < \beth_\omega < \beth_\omega^{\aleph_0}$",
-        r"(\texttt{singChain}, strictly monotone in $\ZFC$ by \cref{thm:konig-and-pr}(1)),",
-        r"the five $\beth_\omega$ Baire-family atoms of \cref{con:baire-family} together with",
-        r"\texttt{FortCard} produce $16$ pairwise distinct $\ZFC$ profiles outside the reach of",
-        r"our Beth-chain atoms (\cref{tab:sing-zfc}).  Under $\aleph_\omega \le \cont$, adjoining",
-        r"\texttt{FortCard $\aleph_1$} to each of the five base atoms yields $5$ additional",
-        r"gap-$1$ witnesses ($\chi = \aleph_1 \in (\aleph_0, \cont)$) refuted by $\CH$.",
-        "",
-        r"\begin{table}[ht]",
-        r"\centering",
-        r"\caption{All $16$ singular-$\omega$ $\ZFC$ witnesses verified in \texttt{ClassicSixWitnesses.lean} (each using at most two summands).}",
-        r"\label{tab:sing-zfc}",
-        r"\footnotesize",
-        r"\begin{tabular}{@{}rll@{}}",
-        r"\toprule",
-        r"\# & Dense rank $(c, d, w, L, \chi, \card{X})$ & Lean~4 witness space \\",
-        r"\midrule",
-    ]
-    for idx, (r8, expr) in enumerate(sing_rows, 1):
-        c, d, w, L, chi, card = r8[2:]
-        lines.append(f"{idx} & $({c},{d},{w},{L},{chi},{card})$ & {expr} \\\\")
-    lines.extend([
-        r"\bottomrule",
-        r"\end{tabular}",
-        r"\end{table}",
-        "",
-        r"\section{Complete Anatomy of the Gap-6 Stratum}",
-        r"\label{sec:app-gap6}",
-        "",
-        "A profile lies in the \\emph{gap-6 stratum} when all six Classic Six invariants are",
-        "pairwise distinct and lie strictly between $\\aleph_0$ and $\\cont$. Since the six",
-        "invariants must take six distinct values in $\\{1, 2, 3, 4, 5, 6\\}$ and satisfy",
-        "$\\max(d, L, \\chi) \\le w \\le \\max(\\card{X}, \\chi)$, the strict inequality $\\chi < w$",
-        "forces $w < \\card{X}$, so $\\card{X}$ must be the unique maximum (level~6) and $w$ must",
-        "be the second largest (level~5). The remaining four invariants $(c, d, L, \\chi)$ may",
-        "realise any linear extension of the single inequality $c < d$ on $\\{1, 2, 3, 4\\}$,",
-        "yielding exactly $4!/2 = 12$ $\\ZFC$-valid gap-6 profiles.",
-        "",
-        "Under $\\aleph_\\omega \\le \\cont$, our tropical witness calculus resolves exactly half of",
-        "the stratum: the $6$ profiles with $d < \\max(L, \\chi)$ are realised by explicit disjoint",
-        "sums of at most five atoms (using \\texttt{SorgenfreySub}, \\texttt{NiemytzkiSub},",
-        "\\texttt{SubspaceCantor}, \\texttt{CountableDenseCube}, \\texttt{AlexandroffDup},",
-        "\\texttt{PixleyRoy}, and \\texttt{SigmaZero}), and every one of them is refuted under",
-        "$\\CH$. The remaining $6$ profiles are precisely those with $d = 4$, i.e.,",
-        "$\\max(c, L, \\chi) < d$, which is the higher Souslin/L-space obstruction discussed in",
-        "\\cref{sec:frontier}.",
-        "",
-        "\\begin{table}[ht]",
-        "\\centering",
-        "\\caption{All 12 profiles of the gap-6 stratum ($\\aleph_0 < 1 < 2 < 3 < 4 < 5 < 6 < \\cont$).}",
-        "\\label{tab:gap6-complete}",
-        "\\small",
-        "\\begin{tabular}{@{}rlll@{}}",
-        "\\toprule",
-        "\\# & Rank $(c,d,w,L,\\chi,\\card{X})$ & Strict chain & Status under $\\aleph_\\omega \\le \\cont$ \\\\",
-        "\\midrule",
-    ])
-    for idx, r in enumerate(sorted(gap6), 1):
-        _, _, c, d, w, L, chi, card = r
-        blocked = max(c, L, chi) < d
-        status = (
-            r"Open ($c, L, \chi < d$: higher Souslin/L-space)"
-            if blocked
-            else r"\textbf{Realised} (Lean~4 verified; refuted under $\CH$)"
+    for name, label in GROUPS.items():
+        rows = lists[name]
+        item = WITNESSES[name]
+        out.append(
+            rf"\textsf{{{label}}} & {bib_ascii(item.construction)} & {len(rows)} & "
+            rf"{len(rows & lists['chCandidates'])} & {len(rows & lists['gchCandidates'])} \\"
         )
-        chain = fmt_chain(r)
-        lines.append(f"{idx} & $({c},{d},{w},{L},{chi},{card})$ & {chain} & {status} \\\\")
-    lines.extend([
-        "\\bottomrule",
-        "\\end{tabular}",
-        "\\end{table}",
-        "",
-    ])
-    return "\n".join(lines)
+    out += [
+        rf"\midrule & All orders & {len(ledger.rows)} & {ledger.n_ch} & {ledger.n_gch}\\",
+        r"\bottomrule\end{tabular}\end{center}",
+        r"The last two columns count orders passing the respective arithmetic tests.",
+        r"Passing a test does not assert that the construction works under that hypothesis.",
+        r"\clearpage\input{chapters/app_key}",
+    ]
+
+    def entry(row):
+        ex = {"ch": "C", "gch": "G", None: ""}[row.excluded] + ("S" if row.excluded_sch else "")
+        label = rf"\textsf{{{code[row.rank]}}}"
+        if row.problem:
+            slug = row.problem.lower()
+            label = rf"\href{{https://topologybyexample.com/problems/{slug}.html}}{{{label}}}"
+        return (
+            rf"\href{{https://topologybyexample.com/cardinals/classic-six.html\#rank-{row.rank}}}"
+            rf"{{\texttt{{{row.rank}}}}} & {label} & \textsf{{{ex}}}"
+        )
+
+    per_col, columns = 39, 4
+    step = per_col * columns
+    for i in range(0, len(ledger.rows), step):
+        rows = ledger.rows[i:i + step]
+        height = (len(rows) + columns - 1) // columns
+        out += [
+            r"\clearpage\begingroup",
+            rf"\noindent\textbf{{Orders {i+1}--{i+len(rows)}}}\hfill"
+            rf"\texttt{{{rows[0].rank}}} to \texttt{{{rows[-1].rank}}}\par\medskip",
+            r"\small\setlength{\tabcolsep}{2.5pt}\renewcommand{\arraystretch}{1.18}",
+            r"\noindent\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}*{4}{lll}@{}}\toprule",
+            " & ".join([r"Order & Key & Ex."] * columns) + r"\\\midrule",
+        ]
+        for j in range(height):
+            items = [entry(rows[k]) if k < len(rows) else " & & "
+                     for k in range(j, j + columns * height, height)]
+            out.append(" & ".join(items) + r"\\")
+        out += [
+            r"\bottomrule\end{tabular*}",
+            r"\par\smallskip\noindent C excludes under CH, G under GCH, S under SCH."
+            r" \hyperref[app:witnesses]{Construction key}.",
+            r"\endgroup",
+        ]
+    return "\n".join(out) + "\n"
+
+
+MODULES = {
+    "Z1": "ClassicSixWitnesses", "Z2": "CoreCoverage", "Z3": "RankedCubeWitness",
+    "Z4": "CoreCoverage", "Z5": "IndependentSums", "Z6": "LargePowerTree",
+    "Z7": "LargePowerCore", "Z8": "LargePowerCore", "G": "LargePowerBranchClassification",
+    "A1": "ClassicSixWitnesses", "A2": "GapSums", "A3": "GapUnion",
+    "A4": "BranchSums", "A5": "GapUnion", "A6": "IndependentSums", "A7": "LargeContinuumWitness",
+    "P": "LargePowerRecipes", "M": "LargePowerMixedRecipes",
+    "T1": "LargePowerPlateauRecipes", "T2": "LargePowerPlateauRecipes",
+    "T3": "LargePowerPeak", "T4": "LargePowerPeak",
+    "U": "LargePowerPeakApex", "V": "LargePowerPeakCone", "B": "LargePowerSingularRecipes",
+    "B1": "LargePowerSingularObstructions", "B2": "LargePowerSingularObstructions",
+}
+
+
+def generate_proof_index() -> str:
+    """Keep the proof references and the electronic index in agreement."""
+    rows = []
+    for name, code in GROUPS.items():
+        module = MODULES[code]
+        source = ROOT / "lean" / "TopologyByExample" / "Cardinals" / f"{module}.lean"
+        declaration = WITNESSES[name].theorem
+        short = declaration.split(".")[-1]
+        if not re.search(rf"^theorem (?:[\w.]+\.)?{short}\b", source.read_text(encoding="utf-8"), re.M):
+            raise ValueError(f"Missing theorem {declaration} in {module}")
+        tex = declaration.replace("_", r"\_")
+        rows.append(rf"\textsf{{{code}}} & \cmod{{{module}}} & \texttt{{{tex}}}\\")
+    return r"""\begin{tabular}{@{}lll@{}}
+\toprule
+Key & Module & Declaration\\
+\midrule
+""" + "\n".join(rows) + r"""
+\bottomrule
+\end{tabular}
+"""
 
 
 def build_all() -> dict[str, str]:
     outputs: dict[str, str] = {
         "meta.tex": generate_meta(),
+        "proof_index.tex": generate_proof_index(),
         "property_table.tex": generate_property_table(),
         "witness_tables.tex": generate_witness_tables(),
     }

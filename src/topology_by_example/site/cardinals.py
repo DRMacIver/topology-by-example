@@ -9,7 +9,8 @@ from ..content import consistency_covered, space_requirements, witness_only
 _TREE = ("TBE-OP-11195", "Formalisation problem. Can changing the tree ultrafilters "
          "give π-weights ℵ₁ and 𝔠 in the same model with ℵ₁ < 𝔠?")
 _NOVAK = ("TBE-OP-11197", "Formalisation problem. Can two choices in Novák’s construction "
-          "give extent ℵ₀ for both powers in one case and 𝔠 for both in the other?")
+          "give extent ℵ₀ for the square and the countable power in one case, "
+          "and 𝔠 for both in the other?")
 
 
 _TIGHT_NOVAK = [
@@ -26,7 +27,7 @@ class CardinalTables:
                                   "result giving πχ < 𝔠.")],
         "countable-power-real-cofinite-fan": [("TBE-OP-11194", "Can its tightness be less than 𝔠?")],
         "ordinal-fan": [("TBE-OP-11196", "Formalisation problem. Can changing the enumerations "
-                         "give cofinalities ℵ₁ and ℵ₂ in the same model of 2^ℵ₁ = ℵ₂?")],
+                         "give threshold cofinalities ℵ₁ and ℵ₂ in the same model with 2^ℵ₁ = ℵ₂?")],
         **{sid: [_TREE] for sid in ("rigid-tree-layer", "rigid-tree-naturals-continuum-power",
                                    "rigid-tree-stone-cech-naturals")},
         **{sid: [_NOVAK] for sid in ("novak-space", "novak-space-square", "countable-power-novak-space",

@@ -3105,7 +3105,7 @@ class Site:
         if not main_tex.is_file():
             return []
         outline: list[tuple[str, str]] = []
-        pat = re.compile(r"\\(part|chapter|input)\*?(?:\[[^\]]*\])?\{([^}]+)\}")
+        pat = re.compile(r"\\(part|chapter|input)\*?(?:\[[^\]]*\])?\{((?:[^{}]|\{[^{}]*\})+)\}")
 
         def scan(tex_path: Path) -> None:
             if not tex_path.is_file():
@@ -3129,7 +3129,7 @@ class Site:
         """Lean library sections backing a standalone monograph: ``(role, label, module_count)``."""
         role_map = {
             "set-theory-by-example": ("forcing", "axioms"),
-            "cardinal-invariants": ("cardinals",),
+            "04-cardinal-functions": ("cardinals", "forcing"),
         }
         roles = role_map.get(mono.id, ())
         if not roles or not self.lean_modules:
@@ -5094,6 +5094,9 @@ class Site:
         for mono in self.standalone_monographs:
             if mono.page_href:
                 specs.append((mono.page_href, "monograph.html", functools.partial(dict, mono=mono)))
+                if mono.id == "04-cardinal-functions":
+                    specs.append(("monographs/cardinal-invariants.html", "moved_monograph.html",
+                                  functools.partial(dict, mono=mono)))
         if self.catalogue is not None:
             specs.append(("problems/leaderboard.html", "problems_leaderboard.html", dict))
             specs.append(("problems/faq.html", "problems_faq.html", dict))
@@ -5185,6 +5188,8 @@ class Site:
             for m in self.monographs:
                 if m.pdf_src is not None and m.pdf_href is not None:
                     shutil.copy2(m.pdf_src, out / m.pdf_href)
+                    if m.id == "04-cardinal-functions":
+                        shutil.copy2(m.pdf_src, mono_out / "cardinal-invariants.pdf")
         if final.exists():
             shutil.rmtree(final)
         out.rename(final)

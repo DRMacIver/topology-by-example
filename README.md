@@ -8,7 +8,7 @@ Topology*, with every published result proved in [Lean 4](https://lean-lang.org)
 
 What began as a formalised counterexample catalogue has grown into a multi-volume mathematical
 library and research programme spanning **731 topological spaces**, **302 properties**, **3,250
-theorems**, **10 Lean-backed LaTeX monographs**, a **187,000-line countable-transitive-model
+theorems**, **13 Lean-backed LaTeX monographs**, a **187,000-line countable-transitive-model
 forcing and independence library** (15 models of ZFC, including Gödel's $L$, Laver, and
 Baumgartner's $\mathsf{PFA}$ model), a **cardinal-functions classification library**, a public
 **6,600-problem formalized open-problems desk** (1,678 recorded solutions), and **two full
@@ -78,6 +78,14 @@ deployment to the site (`monographs/README.md`):
   formally resolved** (189 ZFC + 273 conditional), closing all 1,568 size-$\le 2$ combinations
   and 10 complete structural layers. All 136 candidates without certified witnesses have conditional
   exclusions, including 9 relative to a supercompact cardinal.
+- **Volume 3 — [*Finite T0 Spaces*](monographs/03-finite-t0-spaces/)** studies order,
+  homotopy and the classification of 32 properties.
+- **Volume 4 — [*Cardinal Functions of Topological Spaces*](monographs/04-cardinal-functions/)**
+  develops fifteen functions, including their finite values without a countable minimum.
+  It gives necessary and sufficient conditions for finite profiles and accounts for 2,854
+  orders of the Classic Six on infinite Hausdorff spaces. Exactly 304 occur under GCH,
+  with 303 unconditional constructions. The [web companion](https://topologybyexample.com/cardinals/)
+  compares individual spaces and indexes orders by hypotheses, examples and exclusions.
 - **Companion Work — *Set Theory by Example*** (`companions/set-theory-by-example`, v0.5.0):
   Develops cardinal characteristics and van Douwen's diagram ($\mathfrak{p}, \mathfrak{t},
   \mathfrak{b}, \mathfrak{d}, \mathfrak{s}, \mathfrak{r}, \mathfrak{a}$), $\Delta$-systems,
@@ -91,11 +99,6 @@ deployment to the site (`monographs/README.md`):
   certifies **all 16 joint consistency regimes** in `content/consistency.yaml`, including the
   joint PFA and tower-number regime relative to a supercompact cardinal.
 - **Work-in-progress monographs (`monographs/wip/`):**
-  - ***Cardinal Functions of Topological Spaces*** (`cardinal-invariants`, v0.3.0): 15 classical
-    cardinal functions under the $\aleph_0$-floor convention, Hasse web, Pospíšil / Arhangel'skiĭ
-    / Hajnal–Juhász exponential inequalities, tropical witness calculus, and Classic Six
-    classification (174 ZFC witnesses, 677 gap witnesses under $\aleph_\omega \le \mathfrak{c}$,
-    and 677 machine-checked strict ZFC-independence pairs).
   - ***Non-Hausdorff Topology and Domain Theory*** (`non-hausdorff-domain-theory`, v0.7.1): 23
     properties of $T_0$ spaces (1,426 / 1,510 candidates witnessed in ZFC, 0 unresolved pairs,
     6 complete layers), formalising Hofmann–Mislove, Hofmann–Lawson, Xi–Lawson, Erné's ABC,

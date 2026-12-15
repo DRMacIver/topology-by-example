@@ -51,6 +51,15 @@
     {{ cf.proof(ct.namespace ~ "Unfloored.tightness_eq_one", "t") }} = 1{% if member %} for this example{% endif %}.
     {% endif %}</p>
   {% endif %}
+  {% if rid == "tight-novak" %}
+  <p>Here {{ cf.proof(ct.namespace ~ "Standard.tightNovak_weight_eq", "w = max(2^𝔠, χ)") }}.</p>
+  {% elif rid == "double-tight-novak" %}
+  <p>Doubling preserves the
+    {{ cf.proof(ct.namespace ~ "Standard.doubleTightNovak_character_eq", "character") }},
+    {{ cf.proof(ct.namespace ~ "Standard.doubleTightNovak_pseudocharacter_eq", "pseudocharacter") }}
+    and {{ cf.proof(ct.namespace ~ "Standard.doubleTightNovak_weight_eq", "weight") }}
+    of {{ site.link("space", "tight-novak", root) }}.</p>
+  {% endif %}
   {% if site.catalogue %}
   {% for pid, message in ct.questions.get(rid, ()) %}
     {% if pid in site.catalogue.by_id %}

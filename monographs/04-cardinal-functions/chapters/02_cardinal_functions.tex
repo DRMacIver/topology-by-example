@@ -1,0 +1,147 @@
+\chapter{What the functions measure}
+\label{ch:cardinal-functions}
+
+\section{The countable threshold}
+\label{sec:floor}
+
+Suppose we ask for the least size of a dense subset of a space. In an
+indiscrete space with a million points the answer is one. In the
+discrete topology on that set the answer is a million. Both spaces
+are separable. To retain the distinction we need the actual minimum.
+To recognise separability by a single equality, we can replace every
+value below $\aleph_0$ by $\aleph_0$.
+
+We use both conventions. The \emph{unfloored} value $f_0(X)$ is the
+quantity given by the definition. In the theory of infinite spaces
+we write
+\[
+           f(X)=\max\{\aleph_0,f_0(X)\}.
+\]
+For any infinite $\kappa$, the inequality $f(X)\le\kappa$ is
+equivalent to $f_0(X)\le\kappa$. In particular, $f(X)=\aleph_0$
+means $f_0(X)\le\aleph_0$. We always write $|X|$ for the actual
+number of points. Its floored version is $\max\{\aleph_0,|X|\}$.
+On infinite spaces they agree.
+
+\section{Bases, dense sets and covers}
+\label{sec:classic-six-defs}
+
+\begin{definition}[The Classic Six]
+\label{def:classic-six}
+Together with cardinality we take the following five measurements,
+here given before applying the minimum of $\aleph_0$.
+\begin{description}
+\item[Cellularity $c_0(X)$.] Take the supremum of the sizes of
+families of pairwise disjoint nonempty open sets.
+\item[Density $d_0(X)$.] Take the least size of a dense subset.
+Equivalently, choose as few points as possible so as to meet every
+nonempty open set.
+\item[Weight $w_0(X)$.] Take the least size of a base. Its members
+are open and every open set is a union of members.
+\item[Lindel\"of degree $L_0(X)$.] Take the least $\kappa$ such that
+every open cover has a subcover of size at most $\kappa$.
+\item[Character $\chi_0(X)$.] At $x$ take the least size of a
+family of open neighbourhoods of $x$ such that every neighbourhood
+of $x$ contains a member. Take the supremum over $x\in X$.
+\end{description}
+\end{definition}
+
+All the minima exist. For instance, the entire topology is a base,
+and the set of cardinalities of bases therefore has a least element.
+The distinction between minimum and supremum matters. To prove
+$c(X)\le\kappa$ we bound each disjoint family separately. To prove
+$c(X)\ge\kappa$ at a limit cardinal it suffices to find families of
+sizes cofinal in $\kappa$.
+
+\section{Changing one requirement}
+\label{sec:extended-suite}
+
+\begin{definition}[Nine further measurements]
+\label{def:extended}
+We continue with unfloored values.
+\begin{description}
+\item[$\pi$-weight $\piw_0(X)$.] Each nonempty open set must contain
+a member of our family of nonempty open sets. The least possible size
+of such a family, a \emph{$\pi$-base}, is the $\pi$-weight.
+\item[Network weight $\nw_0(X)$.] A network is a family of arbitrary
+subsets of $X$ such that every open set is a union of members. Minimise
+the size of this family.
+\item[$\pi$-character $\pichi_0(X)$.] At $x$, minimise the size of a
+family of nonempty open sets such that every neighbourhood of $x$
+contains one of them. Members of this local $\pi$-base can miss $x$.
+Take the supremum over all $x$.
+\item[Pseudocharacter $\psi_0(X)$.] At $x$, minimise the number of
+open sets whose intersection is $\{x\}$. Take the supremum over $x$.
+We use this invariant on $\Tone$ spaces. Indeed, being able to do
+this at every point is equivalent to $\Tone$. Given $x\ne y$, some
+open set in the intersection defining $\{x\}$ misses $y$. Conversely,
+under $\Tone$ we can intersect the complements of all singletons
+other than $\{x\}$.
+\item[Tightness $t_0(X)$.] Find the least $\kappa$ such that whenever
+$x\in\overline A$, some $B\subseteq A$ satisfies $|B|\le\kappa$ and
+$x\in\overline B$.
+\item[Spread $s_0(X)$ and extent $e_0(X)$.] Take the supremum of
+sizes of discrete subspaces for spread, and of closed discrete
+subspaces for extent.
+\item[Hereditary density $\hd_0(X)$ and hereditary Lindel\"of
+degree $\hL_0(X)$.] Take the supremum of $d_0(Y)$ or of $L_0(Y)$,
+respectively, as $Y$ runs over all subspaces of $X$.
+\end{description}
+\end{definition}
+
+\begin{proposition}[Countability tests]
+\label{prop:bridges}
+Each quantity in \cref{tab:all-fifteen} is at most countable precisely
+under the condition in the right-hand column.
+\end{proposition}
+\begin{proof}
+A minimum is at most countable exactly when some witness is at most
+countable. A supremum is at most countable exactly when every term is
+at most countable. For $\psi$, a countable intersection of open sets
+is precisely a $G_\delta$ set.
+\end{proof}
+
+\begin{table}[ht]
+\centering
+\caption{The fifteen measurements at the countable threshold}
+\label{tab:all-fifteen}
+\small
+\begin{tabular}{@{}lll@{}}
+\toprule
+Symbol & Measurement & Countability condition \\
+\midrule
+$|X|$ & Cardinality & Countable space \\
+$c$ & Cellularity & Countable chain condition \\
+$d$ & Density & Separable \\
+$w$ & Weight & Second countable \\
+$L$ & Lindel\"of degree & Lindel\"of \\
+$\chi$ & Character & First countable \\
+\midrule
+$\piw$ & $\pi$-weight & Countable $\pi$-base \\
+$\nw$ & Network weight & Countable network \\
+$\pichi$ & $\pi$-character & Countable local $\pi$-bases \\
+$\psi$ & Pseudocharacter & $G_\delta$ points ($\Tone$) \\
+$t$ & Tightness & Countably tight \\
+$s$ & Spread & Countable discrete subspaces \\
+$e$ & Extent & Countable closed discrete subspaces \\
+$\hd$ & Hereditary density & Hereditarily separable \\
+$\hL$ & Hereditary Lindel\"of degree & Hereditarily Lindel\"of \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{proposition}[Homeomorphism invariance]
+\label{prop:homeo-invariance}
+A homeomorphism preserves all fifteen measurements on their domains.
+\end{proposition}
+\begin{proof}
+A homeomorphism gives bijections on points, subsets and open sets.
+These preserve inclusion, intersections, unions and closure. They
+therefore transport all the families in the definitions in both
+directions, preserving sizes. For the hereditary functions restrict the
+homeomorphism to each subspace and its image.
+\end{proof}
+
+For the classical theory see Juh\'asz~\cite{juhasz-1980-cardinal}
+and Hodel~\cite{hodel-1984-cardinal}. We now turn to the information
+lost when we impose the countable minimum.
