@@ -1696,6 +1696,15 @@ def KoszmiderMaSmallAdCfIsomorphicSquare : Prop :=
     Nonempty (@Homeomorph (ℕ ⊕ 𝒜) {x : K // x ≠ p} (psiTopology 𝒜) _) →
     AreBanachIsomorphicCK K (K ⊕ K)
 
+/-- Under MA, small AD families yield `C(F(𝒜))` isomorphic to its square
+[hart-van-mill-simon-2014-recent-progress-iii, Hrušák, Problem 9.6(2) (Koszmider [101]), p. 625;
+Type B (Conditional)]. Does Martin's Axiom imply that, for every infinite AD family `𝒜` with
+`#𝒜 < 𝔠`, `C(F(𝒜))` is Banach-isomorphic to `C(F(𝒜)) × C(F(𝒜))`? This is the question as the
+source poses it, under MA; TBE-OP-3417 states the conclusion alone. It is a model question: a model
+of MA in which the conclusion fails answers it. -/
+def KoszmiderMaSmallAdCfIsomorphicSquareConditional : Prop :=
+  MartinsAxiom → KoszmiderMaSmallAdCfIsomorphicSquare
+
 /-- ZFC equal-cardinality AD families with non-isomorphic Banach spaces `C(F(𝒜))`
 [hart-van-mill-simon-2014-recent-progress-iii, Hrušák, Problem 9.6(3) (Koszmider [101]), p. 625;
 Type A (ZFC)]. Do there exist in ZFC two AD families `𝒜` and `𝒜'` of equal cardinality such that

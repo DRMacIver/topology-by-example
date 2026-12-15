@@ -521,6 +521,15 @@ hypothesis, so a proof from it shows the statement consistent. -/
 def ChImpliesBoxSigmaProductOmegaOneParacompact : Prop :=
   @ParacompactSpace BoxSigmaOmegaOne boxSigmaOmegaOneTop
 
+/-- CH and paracompactness of the `Σ`-product in `□^{ω₁}(ω + 1)` [encyclopedia-general-topology,
+b-2, p. 40; Type B (Conditional)]: does the Continuum Hypothesis imply that the `Σ`-product in
+`□^{ω₁}(ω + 1)` is paracompact? This is the question as the source poses it, under CH; TBE-OP-3404
+states the conclusion alone. It is a model question: a model of CH in which the conclusion fails
+answers it. -/
+def ChImpliesBoxSigmaProductOmegaOneParacompactConditional : Prop :=
+  (Cardinal.continuum : Cardinal.{0}) = Cardinal.aleph 1 →
+    ChImpliesBoxSigmaProductOmegaOneParacompact
+
 /-- Compact spaces cleavable over `ind ≤ n` [encyclopedia-general-topology, b-7, p. 52;
 Type A (ZFC)]: if a compact Hausdorff space `X` is cleavable over a Hausdorff space `Y` with
 `ind Y ≤ n`, must `ind X ≤ n`? -/

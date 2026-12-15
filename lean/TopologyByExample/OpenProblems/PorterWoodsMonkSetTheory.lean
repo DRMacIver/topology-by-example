@@ -877,6 +877,21 @@ def PIdealDichotomyImpliesTightnessSquareSequentialFanAlephOne : Prop :=
     @topTightness (Option (I × ℕ) × Option (I × ℕ))
       (@instTopologicalSpaceProd _ _ tFan tFan) = ℵ₁
 
+/-- P-Ideal Dichotomy implies tightness `ℵ₁` for the square of the `ℵ₂`-sequential fan
+[todorcevic-2007-walks-on-ordinals, Remark 7.1.25, p. 199; Type B (Conditional)]. Does the P-Ideal
+Dichotomy (`PID`) imply that the square `S_{ω₂}²` of the sequential fan with `ℵ₂` spines has
+tightness `ℵ₁`? This is the question as the source poses it, under the P-ideal dichotomy;
+TBE-OP-2134 states the conclusion alone. It is a model question: a model of the P-ideal dichotomy in
+which the conclusion fails answers it. -/
+def PIdealDichotomyImpliesTightnessSquareSequentialFanAlephOneConditional : Prop :=
+  (∀ (S : Type) (ℐ : Set (Set S)),
+    (∀ A ∈ ℐ, A.Countable) → (∀ A B : Set S, B ∈ ℐ → A ⊆ B → A ∈ ℐ) →
+    (∀ A ∈ ℐ, ∀ B ∈ ℐ, A ∪ B ∈ ℐ) →
+    (∀ f : ℕ → Set S, (∀ n, f n ∈ ℐ) → ∃ B ∈ ℐ, ∀ n, (f n \ B).Finite) →
+    (∃ Y : Set S, ¬ Y.Countable ∧ ∀ A ⊆ Y, A.Countable → A ∈ ℐ) ∨
+    (∃ C : ℕ → Set S, (⋃ n, C n) = univ ∧ ∀ n, ∀ A ∈ ℐ, (C n ∩ A).Finite)) →
+    PIdealDichotomyImpliesTightnessSquareSequentialFanAlephOne
+
 /-- Consistency of `GCH` with every `ω₂`-Aronszajn tree being special (Todorčević)
 [todorcevic-2007-walks-on-ordinals, Remark 7.2.16, p. 207; Type C (Consistency)].
 Is `GCH` consistent with every `ω₂`-Aronszajn tree being special (decomposable into `ℵ₁`
