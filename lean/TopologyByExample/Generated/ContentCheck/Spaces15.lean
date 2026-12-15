@@ -75,6 +75,7 @@ public import TopologyByExample.Spaces.LexicographicHomogeneous
 public import TopologyByExample.Spaces.LexicographicIntegerOmegaOne
 public import TopologyByExample.Spaces.ListWedge
 public import TopologyByExample.Spaces.LongCircle
+public import TopologyByExample.Spaces.LongRay
 public import TopologyByExample.Spaces.ManyChainsTop
 public import TopologyByExample.Spaces.ManyChainsTop.Basic
 public import TopologyByExample.Spaces.MisraPart03
@@ -86,6 +87,7 @@ public import TopologyByExample.Spaces.NovakProperties
 public import TopologyByExample.Spaces.OmegaOne
 public import TopologyByExample.Spaces.OmegaOnePlusOne
 public import TopologyByExample.Spaces.OmegaOnePower
+public import TopologyByExample.Spaces.OpenLongRayUpper
 public import TopologyByExample.Spaces.OpenNatBernsteinIndiscrete
 public import TopologyByExample.Spaces.OpenNatIndiscreteLoopCircle
 public import TopologyByExample.Spaces.OpenProblemFrontierSpaces
@@ -1941,6 +1943,59 @@ example : Nonempty TopologyByExample.OmegaOneTailPosetIndiscrete :=
 -- Condition nontrivial of omega-one-tail-poset-indiscrete
 example : Nontrivial TopologyByExample.OmegaOneTailPosetIndiscrete :=
     TopologyByExample.OmegaOneTailPosetIndiscrete.nontrivial
+-- open-long-ray-upper
+noncomputable example : TopologicalSpace (Topology.WithUpperSet TopologyByExample.OpenLongRay) := inferInstance
+-- member open-long-ray-upper of closed-ray-topologies: hypothesis no-top, countable-bounded; witness X := TopologyByExample.OpenLongRay
+noncomputable example : LinearOrder TopologyByExample.OpenLongRay := inferInstance
+example : NoMaxOrder TopologyByExample.OpenLongRay :=
+    inferInstance
+example : ∀ s : Set TopologyByExample.OpenLongRay, s.Countable → BddAbove s :=
+    fun _ hs ↦ TopologyByExample.OpenLongRay.bddAbove_of_countable hs
+-- open-long-ray-upper: alexandrov = true, from closed-ray-topologies/alexandrov, for every parameter of the hypothesis
+example (X : Type u) [LinearOrder X] [h_no_top : NoMaxOrder X] (h_countable_bounded : ∀ s : Set X, s.Countable → BddAbove s) :
+    AlexandrovDiscrete (Topology.WithUpperSet X) := by
+  exact inferInstance
+-- open-long-ray-upper: baire = true, from closed-ray-topologies/baire, for every parameter of the hypothesis
+example (X : Type u) [LinearOrder X] [h_no_top : NoMaxOrder X] (h_countable_bounded : ∀ s : Set X, s.Countable → BddAbove s) :
+    BaireSpace (Topology.WithUpperSet X) := by
+  exact TopologyByExample.ClosedRayTopologies.baireSpace h_countable_bounded
+-- open-long-ray-upper: hereditarily-connected = true, from closed-ray-topologies/hereditarily-connected, for every parameter of the hypothesis
+example (X : Type u) [LinearOrder X] [h_no_top : NoMaxOrder X] (h_countable_bounded : ∀ s : Set X, s.Countable → BddAbove s) :
+    TopologyByExample.HereditarilyConnectedSpace (Topology.WithUpperSet X) := by
+  exact TopologyByExample.ClosedRayTopologies.hereditarilyConnectedSpace
+-- open-long-ray-upper: nonempty = true, from closed-ray-topologies/nonempty, for every parameter of the hypothesis
+example (X : Type u) [LinearOrder X] [h_no_top : NoMaxOrder X] (h_countable_bounded : ∀ s : Set X, s.Countable → BddAbove s) :
+    Nonempty (Topology.WithUpperSet X) := by
+  have h_nonempty : Nonempty X := TopologyByExample.RightOrderTopologies.nonempty_of_countable_bddAbove h_countable_bounded
+  exact inferInstance
+-- open-long-ray-upper: has-countable-dispersion-set = false, from closed-ray-topologies/not-has-countable-dispersion-set, for every parameter of the hypothesis
+example (X : Type u) [LinearOrder X] [h_no_top : NoMaxOrder X] (h_countable_bounded : ∀ s : Set X, s.Countable → BddAbove s) :
+    ¬(TopologyByExample.HasCountableDispersionSet (Topology.WithUpperSet X)) := by
+  exact TopologyByExample.FamilyMainClosures.closedRay_not_hasCountableDispersionSet h_countable_bounded
+-- open-long-ray-upper: has-generic-point = false, from closed-ray-topologies/not-has-generic-point, for every parameter of the hypothesis
+example (X : Type u) [LinearOrder X] [h_no_top : NoMaxOrder X] (h_countable_bounded : ∀ s : Set X, s.Countable → BddAbove s) :
+    ¬(TopologyByExample.HasGenericPoint (Topology.WithUpperSet X)) := by
+  exact TopologyByExample.ClosedRayTopologies.not_hasGenericPoint
+-- open-long-ray-upper: separable = false, from closed-ray-topologies/not-separable, for every parameter of the hypothesis
+example (X : Type u) [LinearOrder X] [h_no_top : NoMaxOrder X] (h_countable_bounded : ∀ s : Set X, s.Countable → BddAbove s) :
+    ¬(TopologicalSpace.SeparableSpace (Topology.WithUpperSet X)) := by
+  exact TopologyByExample.ClosedRayTopologies.not_separableSpace h_countable_bounded
+-- open-long-ray-upper: t0 = true, from closed-ray-topologies/t0, for every parameter of the hypothesis
+example (X : Type u) [LinearOrder X] [h_no_top : NoMaxOrder X] (h_countable_bounded : ∀ s : Set X, s.Countable → BddAbove s) :
+    T0Space (Topology.WithUpperSet X) := by
+  exact inferInstance
+-- open-long-ray-upper: homeomorphism-fixed-point-property = true
+example : TopologyByExample.HomeomorphismFixedPointProperty (Topology.WithUpperSet TopologyByExample.OpenLongRay) :=
+    TopologyByExample.OpenLongRayUpper.hfpp
+-- open-long-ray-upper: homogeneous = true
+example : TopologyByExample.HomogeneousSpace (Topology.WithUpperSet TopologyByExample.OpenLongRay) :=
+    TopologyByExample.OpenLongRayUpper.homogeneous
+-- open-long-ray-upper: t1 = false
+example : ¬(T1Space (Topology.WithUpperSet TopologyByExample.OpenLongRay)) :=
+    TopologyByExample.OpenLongRayUpper.not_t1
+-- Condition nontrivial of open-long-ray-upper
+example : Nontrivial (Topology.WithUpperSet TopologyByExample.OpenLongRay) :=
+    TopologyByExample.OpenLongRayUpper.nontrivial
 -- plane
 noncomputable example : TopologicalSpace (ℝ × ℝ) := inferInstance
 -- plane: admits-topological-group-structure = true
