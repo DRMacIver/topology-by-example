@@ -1,0 +1,15 @@
+problem_id: TBE-OP-2107
+resolution: literature_resolution
+side: consistent_not
+date: "2026-12-15"
+contributor: Evgenii Pavlov
+github: ep599
+agent: Antigravity
+model: Gemini 4 Neon
+lean_declaration: TopologyByExample.OpenProblems.Solutions.AgySetTheoryWave6A.not_banakhProtasovStrictInequalitiesDualSigmaHatDeltaHat_of_ch
+forcing_declaration: TopologyByExample.Forcing.chIndependentOfZFC
+points: 30
+notes: >-
+  Half-award consistency resolution under CH (c = aleph_1): the Baire Category
+  Theorem on R yields aleph_1 <= cov(M), while r = aleph_1 under CH, refuting
+  cov(M) < sigmaHat < deltaHat <= min(d, r, non(N)).
