@@ -3,23 +3,23 @@
   "generated": "2026-12-14",
   "project": "Topology by Example",
   "description": "Ranked catalogue of topology problems with Lean statements and provenance for literature questions and project-generated problems.",
-  "total_problems": 11105,
+  "total_problems": 11109,
   "total_modules": 60,
   "total_new_definitions": 195,
   "summary": {
     "by_tier": {
       "S": 96,
-      "A": 934,
-      "B": 5420,
+      "A": 936,
+      "B": 5422,
       "C": 4655
     },
     "by_logical_type": {
       "Type C (Consistency)": 839,
-      "Type A (ZFC)": 10136,
+      "Type A (ZFC)": 10140,
       "Type B (Conditional)": 130
     },
     "by_provenance": {
-      "literature": 4772,
+      "literature": 4776,
       "literature-and-frontier": 81,
       "frontier-mined": 6252
     },
@@ -28,7 +28,7 @@
       "Wave 4 (Recent Progress/EGT/HSTT)": 626,
       "Wave 1 (OPIT I & II)": 1148,
       "Wave 3 (Monographs)": 1012,
-      "Wave 2 (Pearl/QAGT/SPM/ArXiv)": 1355
+      "Wave 2 (Pearl/QAGT/SPM/ArXiv)": 1359
     },
     "by_domain": {
       "set-theoretic-topology": {
@@ -49,7 +49,7 @@
       },
       "topological-groups": {
         "label": "Topological Groups & Topological Algebra",
-        "count": 1583
+        "count": 1587
       },
       "cardinal-invariants-partitions": {
         "label": "Cardinal Invariants, Scattered Spaces & Partitions",
@@ -221,7 +221,7 @@
       "QagtPartQ3": {
         "wave": "Wave 2 (Pearl/QAGT/SPM/ArXiv)",
         "lean_module": "TopologyByExample.OpenProblems.QagtPartQ3",
-        "count": 227
+        "count": 231
       },
       "QagtPartQ1": {
         "wave": "Wave 2 (Pearl/QAGT/SPM/ArXiv)",
@@ -28073,7 +28073,7 @@
         "A. Shibakov"
       ],
       "source_id": "qagt-v41n1-p29-hrusak",
-      "locator": "Question 20(c), p. 13",
+      "locator": "Question 20(c), p. 41",
       "axioms_or_forcing_note": "ZFC.",
       "status_notes": "Yes for the regular first-countable variant as printed. The witness is not completely regular, so the normal first-countable variant remains separate.",
       "rank": 891,
@@ -28101,9 +28101,9 @@
         "A. Shibakov"
       ],
       "source_id": "qagt-v41n1-p29-hrusak",
-      "locator": "Question 20(b), p. 13",
+      "locator": "Question 20(b), p. 41",
       "axioms_or_forcing_note": "ZFC problem; consistent examples or partial results are known under additional axioms, while ZFC resolution remains open.",
-      "status_notes": "Open as of 2026; surveyed in QAGT 41(1) (2023).",
+      "status_notes": "Surveyed in QAGT 41(1) (2023). As printed the question puts no sequential or Fréchet–Urysohn hypothesis on X, so a space that embeds in no Hausdorff sequential space, such as ℕ ∪ {p} ⊂ βℕ for a free ultrafilter p, answers it as printed. Hrušák and Shibakov frame the question as improving their Example 39, a Fréchet–Urysohn space; the Fréchet–Urysohn and sequential versions are the follow-ups TBE-OP-11158 and TBE-OP-11159.",
       "rank": 892,
       "id": "TBE-OP-0892"
     },
@@ -35775,9 +35775,9 @@
         "A. Shibakov"
       ],
       "source_id": "qagt-v41n1-p29-hrusak",
-      "locator": "Question 20(a), p. 13",
+      "locator": "Question 20(a), p. 41",
       "axioms_or_forcing_note": "ZFC problem; consistent examples or partial results are known under additional axioms, while ZFC resolution remains open.",
-      "status_notes": "Open as of 2026; surveyed in QAGT 41(1) (2023).",
+      "status_notes": "Surveyed in QAGT 41(1) (2023). As printed the question puts no sequential or Fréchet–Urysohn hypothesis on X, so a space that embeds in no Hausdorff sequential space, such as ℕ ∪ {p} ⊂ βℕ for a free ultrafilter p, answers it as printed. Hrušák and Shibakov frame the question as improving their Example 39, a Fréchet–Urysohn space; the Fréchet–Urysohn and sequential versions are the follow-ups TBE-OP-11156 and TBE-OP-11157.",
       "rank": 1167,
       "id": "TBE-OP-1167"
     },
@@ -317440,6 +317440,126 @@
       "difficulty_reason": "Size-3 frontier triple co-realizable in a single SAT-consistent profile with 45 remaining triples; recalibrated after #660 showed bulk single-space resolution of such clusters.",
       "rank": 11108,
       "id": "TBE-OP-11155"
+    },
+    {
+      "lean_name": "TopologyByExample.OpenProblems.QagtPartQ3.HrusakShibakovCountableRegularFrechetNotEmbedInSeqGroupZfc",
+      "lean_module": "TopologyByExample.OpenProblems.QagtPartQ3",
+      "lean_file": "lean/TopologyByExample/OpenProblems/QagtPartQ3.lean",
+      "lean_line": 2850,
+      "wave": "Wave 2 (Pearl/QAGT/SPM/ArXiv)",
+      "title": "Countable regular Fréchet–Urysohn space not embeddable in any sequential group",
+      "domain": "topological-groups",
+      "domain_label": "Topological Groups & Topological Algebra",
+      "provenance": "literature",
+      "logical_type": "Type A (ZFC)",
+      "importance_score": 85,
+      "tier": "B",
+      "statement_prose": "Does there exist in ZFC a countable regular T₁ Fréchet–Urysohn space that does not embed into any sequential Hausdorff topological group?",
+      "standing_assumptions": [
+        "Hausdorff topological groups and convergence / sequential spaces",
+        "Countable regular Fréchet–Urysohn space X"
+      ],
+      "origin_authors": [
+        "M. Hrusak",
+        "A. Shibakov"
+      ],
+      "source_id": "qagt-v41n1-p29-hrusak",
+      "locator": "Question 20(a), p. 41 (follow-up: X Fréchet–Urysohn)",
+      "axioms_or_forcing_note": "ZFC",
+      "status_notes": "Follow-up to TBE-OP-1167. Hrušák and Shibakov present Question 20 as asking whether their Example 39, a separable zero-dimensional Fréchet–Urysohn space of size continuum that is not normal and embeds in no sequential group (first-countable under IIA), can be improved; as printed the question puts no convergence hypothesis on X, and a space embedding in no Hausdorff sequential space answers it. This is the version of 20(a) for Fréchet–Urysohn X, the class of Example 39. Example 39 itself has size continuum, and it is not clear that any of its countable subspaces fails to embed, so the example does not settle this version. A countable regular space is normal, so a positive answer also answers TBE-OP-11158. Literature search: reading Hrušák and Shibakov's survey and a few web searches (December 2026), including the abstract of their 'Invariant ideal axiom, beyond the countable sequential groups' (Fund. Math. 265 (2024)), whose full text was not checked, found no treatment of this version; this does not establish that it is unstudied or unsolved.",
+      "rank": 11109,
+      "id": "TBE-OP-11156",
+      "follow_up_to": "TBE-OP-1167"
+    },
+    {
+      "lean_name": "TopologyByExample.OpenProblems.QagtPartQ3.HrusakShibakovCountableRegularSequentialNotEmbedInSeqGroupZfc",
+      "lean_module": "TopologyByExample.OpenProblems.QagtPartQ3",
+      "lean_file": "lean/TopologyByExample/OpenProblems/QagtPartQ3.lean",
+      "lean_line": 2860,
+      "wave": "Wave 2 (Pearl/QAGT/SPM/ArXiv)",
+      "title": "Countable regular sequential space not embeddable in any sequential group",
+      "domain": "topological-groups",
+      "domain_label": "Topological Groups & Topological Algebra",
+      "provenance": "literature",
+      "logical_type": "Type A (ZFC)",
+      "importance_score": 83,
+      "tier": "B",
+      "statement_prose": "Does there exist in ZFC a countable regular T₁ sequential space that does not embed into any sequential Hausdorff topological group?",
+      "standing_assumptions": [
+        "Hausdorff topological groups and convergence / sequential spaces",
+        "Countable regular sequential space X"
+      ],
+      "origin_authors": [
+        "M. Hrusak",
+        "A. Shibakov"
+      ],
+      "source_id": "qagt-v41n1-p29-hrusak",
+      "locator": "Question 20(a), p. 41 (follow-up: X sequential)",
+      "axioms_or_forcing_note": "ZFC",
+      "status_notes": "Follow-up to TBE-OP-1167. Hrušák and Shibakov present Question 20 as asking whether their Example 39, a separable zero-dimensional Fréchet–Urysohn space of size continuum that is not normal and embeds in no sequential group (first-countable under IIA), can be improved; as printed the question puts no convergence hypothesis on X, and a space embedding in no Hausdorff sequential space answers it. This is the weakest natural convergence hypothesis: a subspace of a sequential group need not be sequential, but the trivial counterexamples fail to be sequential. A positive answer to the Fréchet–Urysohn version TBE-OP-11156 implies a positive answer here, and a positive answer here answers the normal sequential version TBE-OP-11159. Literature search: reading Hrušák and Shibakov's survey and a few web searches (December 2026), including the abstract of their 'Invariant ideal axiom, beyond the countable sequential groups' (Fund. Math. 265 (2024)), whose full text was not checked, found no treatment of this version; this does not establish that it is unstudied or unsolved.",
+      "rank": 11110,
+      "id": "TBE-OP-11157",
+      "follow_up_to": "TBE-OP-1167"
+    },
+    {
+      "lean_name": "TopologyByExample.OpenProblems.QagtPartQ3.HrusakShibakovNormalFrechetNotEmbedInSeqGroupZfc",
+      "lean_module": "TopologyByExample.OpenProblems.QagtPartQ3",
+      "lean_file": "lean/TopologyByExample/OpenProblems/QagtPartQ3.lean",
+      "lean_line": 2870,
+      "wave": "Wave 2 (Pearl/QAGT/SPM/ArXiv)",
+      "title": "Normal Fréchet–Urysohn space not embeddable in any sequential group",
+      "domain": "topological-groups",
+      "domain_label": "Topological Groups & Topological Algebra",
+      "provenance": "literature",
+      "logical_type": "Type A (ZFC)",
+      "importance_score": 86,
+      "tier": "A",
+      "statement_prose": "Does there exist in ZFC a normal T₁ Fréchet–Urysohn space that does not embed into any sequential Hausdorff topological group?",
+      "standing_assumptions": [
+        "Hausdorff topological groups and convergence / sequential spaces",
+        "Normal Fréchet–Urysohn space X"
+      ],
+      "origin_authors": [
+        "M. Hrusak",
+        "A. Shibakov"
+      ],
+      "source_id": "qagt-v41n1-p29-hrusak",
+      "locator": "Question 20(b), p. 41 (follow-up: X Fréchet–Urysohn)",
+      "axioms_or_forcing_note": "ZFC",
+      "status_notes": "Follow-up to TBE-OP-0892. Hrušák and Shibakov present Question 20 as asking whether their Example 39, a separable zero-dimensional Fréchet–Urysohn space of size continuum that is not normal and embeds in no sequential group (first-countable under IIA), can be improved; as printed the question puts no convergence hypothesis on X, and a space embedding in no Hausdorff sequential space answers it. This is the version of 20(b) for Fréchet–Urysohn X; Example 39 is Fréchet–Urysohn but not normal, so it does not settle this version. A positive answer to the countable version TBE-OP-11156 answers it, since countable regular spaces are normal. Literature search: reading Hrušák and Shibakov's survey and a few web searches (December 2026), including the abstract of their 'Invariant ideal axiom, beyond the countable sequential groups' (Fund. Math. 265 (2024)), whose full text was not checked, found no treatment of this version; this does not establish that it is unstudied or unsolved.",
+      "rank": 11111,
+      "id": "TBE-OP-11158",
+      "follow_up_to": "TBE-OP-0892"
+    },
+    {
+      "lean_name": "TopologyByExample.OpenProblems.QagtPartQ3.HrusakShibakovNormalSequentialNotEmbedInSeqGroupZfc",
+      "lean_module": "TopologyByExample.OpenProblems.QagtPartQ3",
+      "lean_file": "lean/TopologyByExample/OpenProblems/QagtPartQ3.lean",
+      "lean_line": 2879,
+      "wave": "Wave 2 (Pearl/QAGT/SPM/ArXiv)",
+      "title": "Normal sequential space not embeddable in any sequential group",
+      "domain": "topological-groups",
+      "domain_label": "Topological Groups & Topological Algebra",
+      "provenance": "literature",
+      "logical_type": "Type A (ZFC)",
+      "importance_score": 84,
+      "tier": "A",
+      "statement_prose": "Does there exist in ZFC a normal T₁ sequential space that does not embed into any sequential Hausdorff topological group?",
+      "standing_assumptions": [
+        "Hausdorff topological groups and convergence / sequential spaces",
+        "Normal sequential space X"
+      ],
+      "origin_authors": [
+        "M. Hrusak",
+        "A. Shibakov"
+      ],
+      "source_id": "qagt-v41n1-p29-hrusak",
+      "locator": "Question 20(b), p. 41 (follow-up: X sequential)",
+      "axioms_or_forcing_note": "ZFC",
+      "status_notes": "Follow-up to TBE-OP-0892. Hrušák and Shibakov present Question 20 as asking whether their Example 39, a separable zero-dimensional Fréchet–Urysohn space of size continuum that is not normal and embeds in no sequential group (first-countable under IIA), can be improved; as printed the question puts no convergence hypothesis on X, and a space embedding in no Hausdorff sequential space answers it. This is the version of 20(b) for sequential X; a positive answer to TBE-OP-11158 or TBE-OP-11157 answers it. Literature search: reading Hrušák and Shibakov's survey and a few web searches (December 2026), including the abstract of their 'Invariant ideal axiom, beyond the countable sequential groups' (Fund. Math. 265 (2024)), whose full text was not checked, found no treatment of this version; this does not establish that it is unstudied or unsolved.",
+      "rank": 11112,
+      "id": "TBE-OP-11159",
+      "follow_up_to": "TBE-OP-0892"
     }
   ],
   "legacy_points": {
