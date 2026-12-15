@@ -8,6 +8,7 @@ module
 public import TopologyByExample.Prelude
 public import TopologyByExample.Axioms.Diamond
 public import TopologyByExample.Axioms.TowerNumber
+public import TopologyByExample.Cardinals.Sizes
 public import TopologyByExample.ForbiddenTriples.GamesExamples
 public import TopologyByExample.Operators.ClosedExtension
 public import TopologyByExample.Operators.CofinitePoint
@@ -3939,6 +3940,9 @@ example : Countable (WithTopology Bool ⊤ ⊕ WithTopology Bool ⊤) :=
 -- two-indiscrete-pairs: homogeneous = true
 example : TopologyByExample.HomogeneousSpace (WithTopology Bool ⊤ ⊕ WithTopology Bool ⊤) :=
     @TopologyByExample.PolishSpaces.sum_homogeneous_of_homogeneous_self _ _ (@TopologyByExample.PolishSpaces.bihomogeneous_homogeneous _ _ (@TopologyByExample.HomeoGroups.stronglyTwoHomogeneous_bihomogeneous _ _ TopologyByExample.indiscrete_stronglyTwoHomogeneous))
+-- two-indiscrete-pairs: at-least-four-points = true
+example : 4 ≤ Cardinal.mk (WithTopology Bool ⊤ ⊕ WithTopology Bool ⊤) :=
+    by rw [TopologyByExample.Cardinals.Sizes.twoIndiscretePairs]
 -- Result two-indiscrete-pairs/kolmogorov-quotient: The Kolmogorov quotient is discrete
 noncomputable example := @TopologyByExample.IndiscreteSums.discreteTopology_separationQuotient_pairSum
 assert_standard_axioms TopologyByExample.IndiscreteSums.discreteTopology_separationQuotient_pairSum

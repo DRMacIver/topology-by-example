@@ -10,6 +10,7 @@ public import TopologyByExample.Axioms.BinarySouslinTree
 public import TopologyByExample.Axioms.Diamond
 public import TopologyByExample.Axioms.SetTheoryFoundation
 public import TopologyByExample.Axioms.TowerNumber
+public import TopologyByExample.Cardinals.Sizes
 public import TopologyByExample.ForbiddenTriples.LocalCharts
 public import TopologyByExample.Operators.ClosedExtension
 public import TopologyByExample.Operators.CofinitePoint
@@ -1840,6 +1841,9 @@ noncomputable example : TopologicalSpace (TopologyByExample.OpenExtension (WithT
 -- indiscrete-three-open-extension: biconnected = false
 example : ¬(TopologyByExample.BiconnectedSpace (TopologyByExample.OpenExtension (WithTopology (Fin 3) ⊤))) :=
     TopologyByExample.not_biconnectedSpace_openExtension_indiscreteThree
+-- indiscrete-three-open-extension: at-least-four-points = true
+example : 4 ≤ Cardinal.mk (TopologyByExample.OpenExtension (WithTopology (Fin 3) ⊤)) :=
+    by rw [TopologyByExample.Cardinals.Sizes.indiscreteThreeOpenExtension]
 -- measure-algebra-two-to-c
 noncomputable example : TopologicalSpace TopologyByExample.MeasureAlgebraTwoToC.Space := inferInstance
 -- measure-algebra-two-to-c: cardinality-at-most-2-to-c = false

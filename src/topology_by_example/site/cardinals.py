@@ -19,6 +19,7 @@ class CardinalTables:
         self.profiles = {}
         self.relative = {}
         self.finite = set()
+        self.unfloored = cf.finite_profiles(content)
         self.witness = set()
         self.used = set()
         self.ch = set()
@@ -39,8 +40,17 @@ class CardinalTables:
             if "finite" in facts:
                 self.finite.add(sid)
                 self.used.add((sid, "finite"))
-            p = self.profiles[sid] = cf.profile(facts, items)
+            p = cf.profile(facts, items)
             only = witness_only(published, sid)
+            if published.spaces[sid].family and (only or items):
+                # Prefer a proof from the hypotheses of the entire family
+                # whenever it yields the same displayed value or bounds.
+                general = cf.profile(frozenset(
+                    lit for lit in facts if lit.removeprefix("~") not in only))
+                p = cf.Profile(p.order, {
+                    key: general.values[key] if v.label(key) == general.values[key].label(key) else v
+                    for key, v in p.values.items()})
+            self.profiles[sid] = p
             names = {item[-1] for item in items} if published.spaces[sid].family else set()
             req = space_requirements(published, sid)
             for key, v in p.values.items():

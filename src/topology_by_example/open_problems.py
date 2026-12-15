@@ -158,6 +158,7 @@ TYPE_SLUGS = {
 PROVENANCE_LABELS = {
     "literature": "Literature",
     "frontier-mined": "Automated frontier",
+    "classification": "Classification study",
     "literature-and-frontier": "Literature & frontier",
 }
 
@@ -287,6 +288,7 @@ class OpenProblemEntry:
     lean_file: str
     lean_line: int
     follow_up_to: str = ""
+    literature_search: str = ""
     # Every award on the problem, in the order recorded (see ``derive_state``).
     awards: tuple[SolutionRecord, ...] = ()
     difficulty: str = "unknown"
@@ -1112,6 +1114,7 @@ def load_open_problems_catalogue(
             lean_module=str(raw["lean_module"]).strip(),
             lean_file=str(raw["lean_file"]).strip(),
             lean_line=int(raw["lean_line"]),
+            literature_search=str(raw.get("literature_search") or "").strip(),
             follow_up_to=str(raw.get("follow_up_to") or "").strip(),
             awards=tuple(awards_by_id.get(pid, ())),
             difficulty=raw.get("difficulty", "unknown"),
@@ -1187,7 +1190,10 @@ def describe_history_and_significance(
     title_low = entry.title.lower()
     notes = entry.status_notes
 
-    if entry.provenance == "frontier-mined":
+    if entry.provenance == "classification":
+        origin_summary = f"This problem arose in the study of {entry.locator}."
+        significance = entry.literature_search
+    elif entry.provenance == "frontier-mined":
         if "compact hausdorff" in loc_low or "compact hausdorff" in title_low:
             method = (
                 "Generated automatically by Topology by Example’s sparse-study frontier analyzer on "
@@ -1513,6 +1519,7 @@ def format_agent_prompt(
             "other direction's consistency, or a ZFC proof or refutation, completes it for the "
             f"remaining {entry.remaining_points} points.\n"
         )
+    research = f"## Literature search\n\n{entry.literature_search}\n\n" if entry.literature_search else ""
     model_line = ""
     if entry.is_model_question:
         model_line = f"- **Model question**: {model_question_sentence(entry)}\n"
@@ -1537,6 +1544,7 @@ def format_agent_prompt(
         f"- **Lean declaration**: `{entry.lean_name}` (`{entry.lean_file}` line {entry.lean_line})\n"
         f"{forcing_line}\n"
         f"## Mathematical Statement\n\n{entry.statement_prose}\n\n"
+        f"{research}"
         f"## Target Lean 4 Definition\n\n```lean\n{lean_source}\n```\n\n"
         "## Instructions\n\n"
         "1. First inspect the target definition and all referenced predicates in "

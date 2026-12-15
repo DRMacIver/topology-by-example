@@ -11,7 +11,20 @@ public import TopologyByExample.Cardinals.Bridges
 public import TopologyByExample.Cardinals.CountableExtent
 public import TopologyByExample.Cardinals.CountableSpread
 public import TopologyByExample.Cardinals.Density
+public import TopologyByExample.Cardinals.FiniteProfileElementary
+public import TopologyByExample.Cardinals.FiniteProfileIndiscrete
+public import TopologyByExample.Cardinals.FiniteProfileOrders
+public import TopologyByExample.Cardinals.FiniteProfilePresentation
+public import TopologyByExample.Cardinals.Qualitative
 public import TopologyByExample.Cardinals.Sizes
+public import TopologyByExample.Cardinals.Basic
+public import TopologyByExample.Cardinals.Finite
+public import TopologyByExample.Cardinals.FiniteBases
+public import TopologyByExample.Cardinals.FiniteLindelof
+public import TopologyByExample.Cardinals.FiniteProfile
+public import TopologyByExample.Cardinals.Inequalities
+public import TopologyByExample.Cardinals.Subspaces
+public import TopologyByExample.Cardinals.Width
 public import TopologyByExample.Operators.ClosedExtension
 public import TopologyByExample.Operators.OpenExtension
 public import TopologyByExample.Spaces.FinitePresentation22851dff
@@ -186,6 +199,10 @@ example : Cardinal.mk X ≤ (2^𝔠 : Cardinal) ↔
 -- cardinality-less-than-2-to-c
 example : Cardinal.mk X < (2^𝔠 : Cardinal) ↔
     (Cardinal.mk X < 2 ^ Cardinal.continuum) := Iff.rfl
+
+-- density-at-most-c
+example : TopologyByExample.Cardinals.density X ≤ (𝔠 : Cardinal) ↔
+    (TopologyByExample.Cardinals.density X ≤ Cardinal.continuum) := Iff.rfl
 
 -- weight-at-most-c
 example : TopologyByExample.Cardinals.weight X ≤ (𝔠 : Cardinal) ↔
@@ -463,6 +480,10 @@ example (h : ℵ₀ < TopologyByExample.Cardinals.card X) : TopologyByExample.Ca
 example {κ : Cardinal.{u}} : ℵ₁ ≤ κ ↔ ℵ₀ < κ := Cardinal.aleph_one_le_iff
 example {κ : Cardinal.{u}} {n : ℕ} : κ < n + 1 ↔ κ ≤ n := Cardinal.lt_natCast_add_one_iff
 example : (ℵ₁ : Cardinal.{u}) ≤ 𝔠 := Cardinal.aleph_one_le_continuum
+example (ch : (𝔠 : Cardinal.{0}) = ℵ₁) : (𝔠 : Cardinal.{u}) ≤ ℵ₁ :=
+  (TopologyByExample.Cardinals.continuum_eq_aleph_one_of_ch ch).le
+example (h : ¬ (𝔠 : Cardinal.{0}) = ℵ₁) : (ℵ₁ : Cardinal.{u}) < 𝔠 :=
+  TopologyByExample.Cardinals.aleph_one_lt_continuum_of_not_ch h
 example : (𝔠 : Cardinal.{u}) < 2 ^ 𝔠 := Cardinal.cantor _
 end
 
@@ -537,6 +558,479 @@ assert_standard_axioms TopologyByExample.Cardinals.sorgenfrey_networkWeight
 example : TopologyByExample.Cardinals.hereditaryDensity TopologyByExample.SorgenfreyLine = (ℵ₀ : Cardinal) :=
   TopologyByExample.Cardinals.sorgenfrey_hereditaryDensity
 assert_standard_axioms TopologyByExample.Cardinals.sorgenfrey_hereditaryDensity
+
+-- discrete-three, without the infinite floor
+assert_standard_axioms TopologyByExample.Cardinals.Unfloored.Examples.discreteThree
+example : TopologyByExample.Cardinals.Unfloored.Profile (Fin 3) 3 3 3 3 3 3 := TopologyByExample.Cardinals.Unfloored.Examples.discreteThree
+example : Cardinal.mk (Fin 3) = (3 : Cardinal) := TopologyByExample.Cardinals.Unfloored.Examples.discreteThree.size
+example : TopologyByExample.Cardinals.Unfloored.weight (Fin 3) = (3 : Cardinal) := TopologyByExample.Cardinals.Unfloored.Examples.discreteThree.weight
+example : TopologyByExample.Cardinals.Unfloored.density (Fin 3) = (3 : Cardinal) := TopologyByExample.Cardinals.Unfloored.Examples.discreteThree.density
+example : TopologyByExample.Cardinals.Unfloored.cellularity (Fin 3) = (3 : Cardinal) := TopologyByExample.Cardinals.Unfloored.Examples.discreteThree.cellularity
+example : TopologyByExample.Cardinals.Unfloored.lindelofDegree (Fin 3) = (3 : Cardinal) := TopologyByExample.Cardinals.Unfloored.Examples.discreteThree.lindelofDegree
+example : TopologyByExample.Cardinals.Unfloored.character (Fin 3) = (1 : Cardinal) := TopologyByExample.Cardinals.Unfloored.Examples.discreteThree.character
+example : TopologyByExample.Cardinals.Unfloored.piWeight (Fin 3) = (3 : Cardinal) := TopologyByExample.Cardinals.Unfloored.Examples.discreteThree.piWeight
+example : TopologyByExample.Cardinals.Unfloored.networkWeight (Fin 3) = (3 : Cardinal) := TopologyByExample.Cardinals.Unfloored.Examples.discreteThree.networkWeight
+example : TopologyByExample.Cardinals.Unfloored.piCharacter (Fin 3) = (1 : Cardinal) := TopologyByExample.Cardinals.Unfloored.Examples.discreteThree.piCharacter
+example : TopologyByExample.Cardinals.Unfloored.pseudocharacter (Fin 3) = (1 : Cardinal) := TopologyByExample.Cardinals.Unfloored.Examples.discreteThree.pseudocharacter (by infer_instance)
+example : TopologyByExample.Cardinals.Unfloored.tightness (Fin 3) = (1 : Cardinal) := TopologyByExample.Cardinals.Unfloored.Examples.discreteThree.tightness
+example : TopologyByExample.Cardinals.Unfloored.spread (Fin 3) = (3 : Cardinal) := TopologyByExample.Cardinals.Unfloored.Examples.discreteThree.spread
+example : TopologyByExample.Cardinals.Unfloored.extent (Fin 3) = (3 : Cardinal) := TopologyByExample.Cardinals.Unfloored.Examples.discreteThree.extent
+example : TopologyByExample.Cardinals.Unfloored.hereditaryDensity (Fin 3) = (3 : Cardinal) := TopologyByExample.Cardinals.Unfloored.Examples.discreteThree.hereditaryDensity
+example : TopologyByExample.Cardinals.Unfloored.hereditaryLindelof (Fin 3) = (3 : Cardinal) := TopologyByExample.Cardinals.Unfloored.Examples.discreteThree.hereditaryLindelof
+
+-- empty-space, without the infinite floor
+assert_standard_axioms TopologyByExample.Cardinals.Unfloored.Examples.emptySpace
+example : TopologyByExample.Cardinals.Unfloored.Profile Empty 0 0 0 0 0 0 := TopologyByExample.Cardinals.Unfloored.Examples.emptySpace
+example : Cardinal.mk Empty = (0 : Cardinal) := TopologyByExample.Cardinals.Unfloored.Examples.emptySpace.size
+example : TopologyByExample.Cardinals.Unfloored.weight Empty = (0 : Cardinal) := TopologyByExample.Cardinals.Unfloored.Examples.emptySpace.weight
+example : TopologyByExample.Cardinals.Unfloored.density Empty = (0 : Cardinal) := TopologyByExample.Cardinals.Unfloored.Examples.emptySpace.density
+example : TopologyByExample.Cardinals.Unfloored.cellularity Empty = (0 : Cardinal) := TopologyByExample.Cardinals.Unfloored.Examples.emptySpace.cellularity
+example : TopologyByExample.Cardinals.Unfloored.lindelofDegree Empty = (0 : Cardinal) := TopologyByExample.Cardinals.Unfloored.Examples.emptySpace.lindelofDegree
+example : TopologyByExample.Cardinals.Unfloored.character Empty = (0 : Cardinal) := TopologyByExample.Cardinals.Unfloored.Examples.emptySpace.character
+example : TopologyByExample.Cardinals.Unfloored.piWeight Empty = (0 : Cardinal) := TopologyByExample.Cardinals.Unfloored.Examples.emptySpace.piWeight
+example : TopologyByExample.Cardinals.Unfloored.networkWeight Empty = (0 : Cardinal) := TopologyByExample.Cardinals.Unfloored.Examples.emptySpace.networkWeight
+example : TopologyByExample.Cardinals.Unfloored.piCharacter Empty = (0 : Cardinal) := TopologyByExample.Cardinals.Unfloored.Examples.emptySpace.piCharacter
+example : TopologyByExample.Cardinals.Unfloored.pseudocharacter Empty = (0 : Cardinal) := TopologyByExample.Cardinals.Unfloored.Examples.emptySpace.pseudocharacter (by infer_instance)
+example : TopologyByExample.Cardinals.Unfloored.tightness Empty = (0 : Cardinal) := TopologyByExample.Cardinals.Unfloored.Examples.emptySpace.tightness
+example : TopologyByExample.Cardinals.Unfloored.spread Empty = (0 : Cardinal) := TopologyByExample.Cardinals.Unfloored.Examples.emptySpace.spread
+example : TopologyByExample.Cardinals.Unfloored.extent Empty = (0 : Cardinal) := TopologyByExample.Cardinals.Unfloored.Examples.emptySpace.extent
+example : TopologyByExample.Cardinals.Unfloored.hereditaryDensity Empty = (0 : Cardinal) := TopologyByExample.Cardinals.Unfloored.Examples.emptySpace.hereditaryDensity
+example : TopologyByExample.Cardinals.Unfloored.hereditaryLindelof Empty = (0 : Cardinal) := TopologyByExample.Cardinals.Unfloored.Examples.emptySpace.hereditaryLindelof
+
+-- excluded-point-countable, without the infinite floor
+assert_standard_axioms TopologyByExample.Cardinals.Unfloored.Examples.excludedPointCountable
+example : TopologyByExample.Cardinals.Unfloored.Profile (TopologyByExample.OpenExtension Bool) 3 3 2 1 2 1 := TopologyByExample.Cardinals.Unfloored.Examples.excludedPointCountable
+example : Cardinal.mk (TopologyByExample.OpenExtension Bool) = (3 : Cardinal) := TopologyByExample.Cardinals.Unfloored.Examples.excludedPointCountable.size
+example : TopologyByExample.Cardinals.Unfloored.weight (TopologyByExample.OpenExtension Bool) = (3 : Cardinal) := TopologyByExample.Cardinals.Unfloored.Examples.excludedPointCountable.weight
+example : TopologyByExample.Cardinals.Unfloored.density (TopologyByExample.OpenExtension Bool) = (2 : Cardinal) := TopologyByExample.Cardinals.Unfloored.Examples.excludedPointCountable.density
+example : TopologyByExample.Cardinals.Unfloored.cellularity (TopologyByExample.OpenExtension Bool) = (2 : Cardinal) := TopologyByExample.Cardinals.Unfloored.Examples.excludedPointCountable.cellularity
+example : TopologyByExample.Cardinals.Unfloored.lindelofDegree (TopologyByExample.OpenExtension Bool) = (1 : Cardinal) := TopologyByExample.Cardinals.Unfloored.Examples.excludedPointCountable.lindelofDegree
+example : TopologyByExample.Cardinals.Unfloored.character (TopologyByExample.OpenExtension Bool) = (1 : Cardinal) := TopologyByExample.Cardinals.Unfloored.Examples.excludedPointCountable.character
+example : TopologyByExample.Cardinals.Unfloored.piWeight (TopologyByExample.OpenExtension Bool) = (2 : Cardinal) := TopologyByExample.Cardinals.Unfloored.Examples.excludedPointCountable.piWeight
+example : TopologyByExample.Cardinals.Unfloored.networkWeight (TopologyByExample.OpenExtension Bool) = (3 : Cardinal) := TopologyByExample.Cardinals.Unfloored.Examples.excludedPointCountable.networkWeight
+example : TopologyByExample.Cardinals.Unfloored.piCharacter (TopologyByExample.OpenExtension Bool) = (1 : Cardinal) := TopologyByExample.Cardinals.Unfloored.Examples.excludedPointCountable.piCharacter
+example : TopologyByExample.Cardinals.Unfloored.tightness (TopologyByExample.OpenExtension Bool) = (1 : Cardinal) := TopologyByExample.Cardinals.Unfloored.Examples.excludedPointCountable.tightness
+example : TopologyByExample.Cardinals.Unfloored.spread (TopologyByExample.OpenExtension Bool) = (2 : Cardinal) := TopologyByExample.Cardinals.Unfloored.Examples.excludedPointCountable.spread
+example : TopologyByExample.Cardinals.Unfloored.extent (TopologyByExample.OpenExtension Bool) = (1 : Cardinal) := TopologyByExample.Cardinals.Unfloored.Examples.excludedPointCountable.extent
+example : TopologyByExample.Cardinals.Unfloored.hereditaryDensity (TopologyByExample.OpenExtension Bool) = (2 : Cardinal) := TopologyByExample.Cardinals.Unfloored.Examples.excludedPointCountable.hereditaryDensity
+example : TopologyByExample.Cardinals.Unfloored.hereditaryLindelof (TopologyByExample.OpenExtension Bool) = (2 : Cardinal) := TopologyByExample.Cardinals.Unfloored.Examples.excludedPointCountable.hereditaryLindelof
+
+-- finite-discrete, without the infinite floor
+assert_standard_axioms TopologyByExample.Cardinals.Unfloored.Examples.finiteDiscrete
+example : TopologyByExample.Cardinals.Unfloored.Profile Bool 2 2 2 2 2 2 := TopologyByExample.Cardinals.Unfloored.Examples.finiteDiscrete
+example : Cardinal.mk Bool = (2 : Cardinal) := TopologyByExample.Cardinals.Unfloored.Examples.finiteDiscrete.size
+example : TopologyByExample.Cardinals.Unfloored.weight Bool = (2 : Cardinal) := TopologyByExample.Cardinals.Unfloored.Examples.finiteDiscrete.weight
+example : TopologyByExample.Cardinals.Unfloored.density Bool = (2 : Cardinal) := TopologyByExample.Cardinals.Unfloored.Examples.finiteDiscrete.density
+example : TopologyByExample.Cardinals.Unfloored.cellularity Bool = (2 : Cardinal) := TopologyByExample.Cardinals.Unfloored.Examples.finiteDiscrete.cellularity
+example : TopologyByExample.Cardinals.Unfloored.lindelofDegree Bool = (2 : Cardinal) := TopologyByExample.Cardinals.Unfloored.Examples.finiteDiscrete.lindelofDegree
+example : TopologyByExample.Cardinals.Unfloored.character Bool = (1 : Cardinal) := TopologyByExample.Cardinals.Unfloored.Examples.finiteDiscrete.character
+example : TopologyByExample.Cardinals.Unfloored.piWeight Bool = (2 : Cardinal) := TopologyByExample.Cardinals.Unfloored.Examples.finiteDiscrete.piWeight
+example : TopologyByExample.Cardinals.Unfloored.networkWeight Bool = (2 : Cardinal) := TopologyByExample.Cardinals.Unfloored.Examples.finiteDiscrete.networkWeight
+example : TopologyByExample.Cardinals.Unfloored.piCharacter Bool = (1 : Cardinal) := TopologyByExample.Cardinals.Unfloored.Examples.finiteDiscrete.piCharacter
+example : TopologyByExample.Cardinals.Unfloored.pseudocharacter Bool = (1 : Cardinal) := TopologyByExample.Cardinals.Unfloored.Examples.finiteDiscrete.pseudocharacter (by infer_instance)
+example : TopologyByExample.Cardinals.Unfloored.tightness Bool = (1 : Cardinal) := TopologyByExample.Cardinals.Unfloored.Examples.finiteDiscrete.tightness
+example : TopologyByExample.Cardinals.Unfloored.spread Bool = (2 : Cardinal) := TopologyByExample.Cardinals.Unfloored.Examples.finiteDiscrete.spread
+example : TopologyByExample.Cardinals.Unfloored.extent Bool = (2 : Cardinal) := TopologyByExample.Cardinals.Unfloored.Examples.finiteDiscrete.extent
+example : TopologyByExample.Cardinals.Unfloored.hereditaryDensity Bool = (2 : Cardinal) := TopologyByExample.Cardinals.Unfloored.Examples.finiteDiscrete.hereditaryDensity
+example : TopologyByExample.Cardinals.Unfloored.hereditaryLindelof Bool = (2 : Cardinal) := TopologyByExample.Cardinals.Unfloored.Examples.finiteDiscrete.hereditaryLindelof
+
+-- finite-presentation-22851dff, without the infinite floor
+assert_standard_axioms TopologyByExample.Cardinals.Unfloored.Examples.finitePresentation22851dff
+example : TopologyByExample.Cardinals.Unfloored.Profile TopologyByExample.FinitePoset.Pi1Cert.Examples.sample22851dffSpaceCode.Space 93 93 6 42 45 42 := TopologyByExample.Cardinals.Unfloored.Examples.finitePresentation22851dff
+example : Cardinal.mk TopologyByExample.FinitePoset.Pi1Cert.Examples.sample22851dffSpaceCode.Space = (93 : Cardinal) := TopologyByExample.Cardinals.Unfloored.Examples.finitePresentation22851dff.size
+example : TopologyByExample.Cardinals.Unfloored.weight TopologyByExample.FinitePoset.Pi1Cert.Examples.sample22851dffSpaceCode.Space = (93 : Cardinal) := TopologyByExample.Cardinals.Unfloored.Examples.finitePresentation22851dff.weight
+example : TopologyByExample.Cardinals.Unfloored.density TopologyByExample.FinitePoset.Pi1Cert.Examples.sample22851dffSpaceCode.Space = (6 : Cardinal) := TopologyByExample.Cardinals.Unfloored.Examples.finitePresentation22851dff.density
+example : TopologyByExample.Cardinals.Unfloored.cellularity TopologyByExample.FinitePoset.Pi1Cert.Examples.sample22851dffSpaceCode.Space = (6 : Cardinal) := TopologyByExample.Cardinals.Unfloored.Examples.finitePresentation22851dff.cellularity
+example : TopologyByExample.Cardinals.Unfloored.lindelofDegree TopologyByExample.FinitePoset.Pi1Cert.Examples.sample22851dffSpaceCode.Space = (42 : Cardinal) := TopologyByExample.Cardinals.Unfloored.Examples.finitePresentation22851dff.lindelofDegree
+example : TopologyByExample.Cardinals.Unfloored.character TopologyByExample.FinitePoset.Pi1Cert.Examples.sample22851dffSpaceCode.Space = (1 : Cardinal) := TopologyByExample.Cardinals.Unfloored.Examples.finitePresentation22851dff.character
+example : TopologyByExample.Cardinals.Unfloored.piWeight TopologyByExample.FinitePoset.Pi1Cert.Examples.sample22851dffSpaceCode.Space = (6 : Cardinal) := TopologyByExample.Cardinals.Unfloored.Examples.finitePresentation22851dff.piWeight
+example : TopologyByExample.Cardinals.Unfloored.networkWeight TopologyByExample.FinitePoset.Pi1Cert.Examples.sample22851dffSpaceCode.Space = (93 : Cardinal) := TopologyByExample.Cardinals.Unfloored.Examples.finitePresentation22851dff.networkWeight
+example : TopologyByExample.Cardinals.Unfloored.piCharacter TopologyByExample.FinitePoset.Pi1Cert.Examples.sample22851dffSpaceCode.Space = (1 : Cardinal) := TopologyByExample.Cardinals.Unfloored.Examples.finitePresentation22851dff.piCharacter
+example : TopologyByExample.Cardinals.Unfloored.tightness TopologyByExample.FinitePoset.Pi1Cert.Examples.sample22851dffSpaceCode.Space = (1 : Cardinal) := TopologyByExample.Cardinals.Unfloored.Examples.finitePresentation22851dff.tightness
+example : TopologyByExample.Cardinals.Unfloored.spread TopologyByExample.FinitePoset.Pi1Cert.Examples.sample22851dffSpaceCode.Space = (45 : Cardinal) := TopologyByExample.Cardinals.Unfloored.Examples.finitePresentation22851dff.spread
+example : TopologyByExample.Cardinals.Unfloored.extent TopologyByExample.FinitePoset.Pi1Cert.Examples.sample22851dffSpaceCode.Space = (42 : Cardinal) := TopologyByExample.Cardinals.Unfloored.Examples.finitePresentation22851dff.extent
+example : TopologyByExample.Cardinals.Unfloored.hereditaryDensity TopologyByExample.FinitePoset.Pi1Cert.Examples.sample22851dffSpaceCode.Space = (45 : Cardinal) := TopologyByExample.Cardinals.Unfloored.Examples.finitePresentation22851dff.hereditaryDensity
+example : TopologyByExample.Cardinals.Unfloored.hereditaryLindelof TopologyByExample.FinitePoset.Pi1Cert.Examples.sample22851dffSpaceCode.Space = (45 : Cardinal) := TopologyByExample.Cardinals.Unfloored.Examples.finitePresentation22851dff.hereditaryLindelof
+
+-- four-point-crown, without the infinite floor
+assert_standard_axioms TopologyByExample.Cardinals.Unfloored.Examples.fourPointCrown
+example : TopologyByExample.Cardinals.Unfloored.Profile TopologyByExample.FourPointCrown 4 4 2 2 2 2 := TopologyByExample.Cardinals.Unfloored.Examples.fourPointCrown
+example : Cardinal.mk TopologyByExample.FourPointCrown = (4 : Cardinal) := TopologyByExample.Cardinals.Unfloored.Examples.fourPointCrown.size
+example : TopologyByExample.Cardinals.Unfloored.weight TopologyByExample.FourPointCrown = (4 : Cardinal) := TopologyByExample.Cardinals.Unfloored.Examples.fourPointCrown.weight
+example : TopologyByExample.Cardinals.Unfloored.density TopologyByExample.FourPointCrown = (2 : Cardinal) := TopologyByExample.Cardinals.Unfloored.Examples.fourPointCrown.density
+example : TopologyByExample.Cardinals.Unfloored.cellularity TopologyByExample.FourPointCrown = (2 : Cardinal) := TopologyByExample.Cardinals.Unfloored.Examples.fourPointCrown.cellularity
+example : TopologyByExample.Cardinals.Unfloored.lindelofDegree TopologyByExample.FourPointCrown = (2 : Cardinal) := TopologyByExample.Cardinals.Unfloored.Examples.fourPointCrown.lindelofDegree
+example : TopologyByExample.Cardinals.Unfloored.character TopologyByExample.FourPointCrown = (1 : Cardinal) := TopologyByExample.Cardinals.Unfloored.Examples.fourPointCrown.character
+example : TopologyByExample.Cardinals.Unfloored.piWeight TopologyByExample.FourPointCrown = (2 : Cardinal) := TopologyByExample.Cardinals.Unfloored.Examples.fourPointCrown.piWeight
+example : TopologyByExample.Cardinals.Unfloored.networkWeight TopologyByExample.FourPointCrown = (4 : Cardinal) := TopologyByExample.Cardinals.Unfloored.Examples.fourPointCrown.networkWeight
+example : TopologyByExample.Cardinals.Unfloored.piCharacter TopologyByExample.FourPointCrown = (1 : Cardinal) := TopologyByExample.Cardinals.Unfloored.Examples.fourPointCrown.piCharacter
+example : TopologyByExample.Cardinals.Unfloored.tightness TopologyByExample.FourPointCrown = (1 : Cardinal) := TopologyByExample.Cardinals.Unfloored.Examples.fourPointCrown.tightness
+example : TopologyByExample.Cardinals.Unfloored.spread TopologyByExample.FourPointCrown = (2 : Cardinal) := TopologyByExample.Cardinals.Unfloored.Examples.fourPointCrown.spread
+example : TopologyByExample.Cardinals.Unfloored.extent TopologyByExample.FourPointCrown = (2 : Cardinal) := TopologyByExample.Cardinals.Unfloored.Examples.fourPointCrown.extent
+example : TopologyByExample.Cardinals.Unfloored.hereditaryDensity TopologyByExample.FourPointCrown = (2 : Cardinal) := TopologyByExample.Cardinals.Unfloored.Examples.fourPointCrown.hereditaryDensity
+example : TopologyByExample.Cardinals.Unfloored.hereditaryLindelof TopologyByExample.FourPointCrown = (2 : Cardinal) := TopologyByExample.Cardinals.Unfloored.Examples.fourPointCrown.hereditaryLindelof
+
+-- indiscrete-pair, without the infinite floor
+assert_standard_axioms TopologyByExample.Cardinals.Unfloored.Examples.indiscretePair
+example : TopologyByExample.Cardinals.Unfloored.Profile (WithTopology Bool ⊤) 2 1 1 1 1 0 := TopologyByExample.Cardinals.Unfloored.Examples.indiscretePair
+example : Cardinal.mk (WithTopology Bool ⊤) = (2 : Cardinal) := TopologyByExample.Cardinals.Unfloored.Examples.indiscretePair.size
+example : TopologyByExample.Cardinals.Unfloored.weight (WithTopology Bool ⊤) = (1 : Cardinal) := TopologyByExample.Cardinals.Unfloored.Examples.indiscretePair.weight
+example : TopologyByExample.Cardinals.Unfloored.density (WithTopology Bool ⊤) = (1 : Cardinal) := TopologyByExample.Cardinals.Unfloored.Examples.indiscretePair.density
+example : TopologyByExample.Cardinals.Unfloored.cellularity (WithTopology Bool ⊤) = (1 : Cardinal) := TopologyByExample.Cardinals.Unfloored.Examples.indiscretePair.cellularity
+example : TopologyByExample.Cardinals.Unfloored.lindelofDegree (WithTopology Bool ⊤) = (1 : Cardinal) := TopologyByExample.Cardinals.Unfloored.Examples.indiscretePair.lindelofDegree
+example : TopologyByExample.Cardinals.Unfloored.character (WithTopology Bool ⊤) = (1 : Cardinal) := TopologyByExample.Cardinals.Unfloored.Examples.indiscretePair.character
+example : TopologyByExample.Cardinals.Unfloored.piWeight (WithTopology Bool ⊤) = (1 : Cardinal) := TopologyByExample.Cardinals.Unfloored.Examples.indiscretePair.piWeight
+example : TopologyByExample.Cardinals.Unfloored.networkWeight (WithTopology Bool ⊤) = (1 : Cardinal) := TopologyByExample.Cardinals.Unfloored.Examples.indiscretePair.networkWeight
+example : TopologyByExample.Cardinals.Unfloored.piCharacter (WithTopology Bool ⊤) = (1 : Cardinal) := TopologyByExample.Cardinals.Unfloored.Examples.indiscretePair.piCharacter
+example : TopologyByExample.Cardinals.Unfloored.tightness (WithTopology Bool ⊤) = (1 : Cardinal) := TopologyByExample.Cardinals.Unfloored.Examples.indiscretePair.tightness
+example : TopologyByExample.Cardinals.Unfloored.spread (WithTopology Bool ⊤) = (1 : Cardinal) := TopologyByExample.Cardinals.Unfloored.Examples.indiscretePair.spread
+example : TopologyByExample.Cardinals.Unfloored.extent (WithTopology Bool ⊤) = (0 : Cardinal) := TopologyByExample.Cardinals.Unfloored.Examples.indiscretePair.extent
+example : TopologyByExample.Cardinals.Unfloored.hereditaryDensity (WithTopology Bool ⊤) = (1 : Cardinal) := TopologyByExample.Cardinals.Unfloored.Examples.indiscretePair.hereditaryDensity
+example : TopologyByExample.Cardinals.Unfloored.hereditaryLindelof (WithTopology Bool ⊤) = (1 : Cardinal) := TopologyByExample.Cardinals.Unfloored.Examples.indiscretePair.hereditaryLindelof
+
+-- indiscrete-pair-closed-extension, without the infinite floor
+assert_standard_axioms TopologyByExample.Cardinals.Unfloored.Examples.indiscretePairClosedExtension
+example : TopologyByExample.Cardinals.Unfloored.Profile (TopologyByExample.ClosedExtension (WithTopology Bool ⊤)) 3 2 1 1 1 0 := TopologyByExample.Cardinals.Unfloored.Examples.indiscretePairClosedExtension
+example : Cardinal.mk (TopologyByExample.ClosedExtension (WithTopology Bool ⊤)) = (3 : Cardinal) := TopologyByExample.Cardinals.Unfloored.Examples.indiscretePairClosedExtension.size
+example : TopologyByExample.Cardinals.Unfloored.weight (TopologyByExample.ClosedExtension (WithTopology Bool ⊤)) = (2 : Cardinal) := TopologyByExample.Cardinals.Unfloored.Examples.indiscretePairClosedExtension.weight
+example : TopologyByExample.Cardinals.Unfloored.density (TopologyByExample.ClosedExtension (WithTopology Bool ⊤)) = (1 : Cardinal) := TopologyByExample.Cardinals.Unfloored.Examples.indiscretePairClosedExtension.density
+example : TopologyByExample.Cardinals.Unfloored.cellularity (TopologyByExample.ClosedExtension (WithTopology Bool ⊤)) = (1 : Cardinal) := TopologyByExample.Cardinals.Unfloored.Examples.indiscretePairClosedExtension.cellularity
+example : TopologyByExample.Cardinals.Unfloored.lindelofDegree (TopologyByExample.ClosedExtension (WithTopology Bool ⊤)) = (1 : Cardinal) := TopologyByExample.Cardinals.Unfloored.Examples.indiscretePairClosedExtension.lindelofDegree
+example : TopologyByExample.Cardinals.Unfloored.character (TopologyByExample.ClosedExtension (WithTopology Bool ⊤)) = (1 : Cardinal) := TopologyByExample.Cardinals.Unfloored.Examples.indiscretePairClosedExtension.character
+example : TopologyByExample.Cardinals.Unfloored.piWeight (TopologyByExample.ClosedExtension (WithTopology Bool ⊤)) = (1 : Cardinal) := TopologyByExample.Cardinals.Unfloored.Examples.indiscretePairClosedExtension.piWeight
+example : TopologyByExample.Cardinals.Unfloored.networkWeight (TopologyByExample.ClosedExtension (WithTopology Bool ⊤)) = (2 : Cardinal) := TopologyByExample.Cardinals.Unfloored.Examples.indiscretePairClosedExtension.networkWeight
+example : TopologyByExample.Cardinals.Unfloored.piCharacter (TopologyByExample.ClosedExtension (WithTopology Bool ⊤)) = (1 : Cardinal) := TopologyByExample.Cardinals.Unfloored.Examples.indiscretePairClosedExtension.piCharacter
+example : TopologyByExample.Cardinals.Unfloored.tightness (TopologyByExample.ClosedExtension (WithTopology Bool ⊤)) = (1 : Cardinal) := TopologyByExample.Cardinals.Unfloored.Examples.indiscretePairClosedExtension.tightness
+example : TopologyByExample.Cardinals.Unfloored.spread (TopologyByExample.ClosedExtension (WithTopology Bool ⊤)) = (1 : Cardinal) := TopologyByExample.Cardinals.Unfloored.Examples.indiscretePairClosedExtension.spread
+example : TopologyByExample.Cardinals.Unfloored.extent (TopologyByExample.ClosedExtension (WithTopology Bool ⊤)) = (0 : Cardinal) := TopologyByExample.Cardinals.Unfloored.Examples.indiscretePairClosedExtension.extent
+example : TopologyByExample.Cardinals.Unfloored.hereditaryDensity (TopologyByExample.ClosedExtension (WithTopology Bool ⊤)) = (1 : Cardinal) := TopologyByExample.Cardinals.Unfloored.Examples.indiscretePairClosedExtension.hereditaryDensity
+example : TopologyByExample.Cardinals.Unfloored.hereditaryLindelof (TopologyByExample.ClosedExtension (WithTopology Bool ⊤)) = (1 : Cardinal) := TopologyByExample.Cardinals.Unfloored.Examples.indiscretePairClosedExtension.hereditaryLindelof
+
+-- indiscrete-pair-open-extension, without the infinite floor
+assert_standard_axioms TopologyByExample.Cardinals.Unfloored.Examples.indiscretePairOpenExtension
+example : TopologyByExample.Cardinals.Unfloored.Profile (TopologyByExample.OpenExtension (WithTopology Bool ⊤)) 3 2 1 1 1 1 := TopologyByExample.Cardinals.Unfloored.Examples.indiscretePairOpenExtension
+example : Cardinal.mk (TopologyByExample.OpenExtension (WithTopology Bool ⊤)) = (3 : Cardinal) := TopologyByExample.Cardinals.Unfloored.Examples.indiscretePairOpenExtension.size
+example : TopologyByExample.Cardinals.Unfloored.weight (TopologyByExample.OpenExtension (WithTopology Bool ⊤)) = (2 : Cardinal) := TopologyByExample.Cardinals.Unfloored.Examples.indiscretePairOpenExtension.weight
+example : TopologyByExample.Cardinals.Unfloored.density (TopologyByExample.OpenExtension (WithTopology Bool ⊤)) = (1 : Cardinal) := TopologyByExample.Cardinals.Unfloored.Examples.indiscretePairOpenExtension.density
+example : TopologyByExample.Cardinals.Unfloored.cellularity (TopologyByExample.OpenExtension (WithTopology Bool ⊤)) = (1 : Cardinal) := TopologyByExample.Cardinals.Unfloored.Examples.indiscretePairOpenExtension.cellularity
+example : TopologyByExample.Cardinals.Unfloored.lindelofDegree (TopologyByExample.OpenExtension (WithTopology Bool ⊤)) = (1 : Cardinal) := TopologyByExample.Cardinals.Unfloored.Examples.indiscretePairOpenExtension.lindelofDegree
+example : TopologyByExample.Cardinals.Unfloored.character (TopologyByExample.OpenExtension (WithTopology Bool ⊤)) = (1 : Cardinal) := TopologyByExample.Cardinals.Unfloored.Examples.indiscretePairOpenExtension.character
+example : TopologyByExample.Cardinals.Unfloored.piWeight (TopologyByExample.OpenExtension (WithTopology Bool ⊤)) = (1 : Cardinal) := TopologyByExample.Cardinals.Unfloored.Examples.indiscretePairOpenExtension.piWeight
+example : TopologyByExample.Cardinals.Unfloored.networkWeight (TopologyByExample.OpenExtension (WithTopology Bool ⊤)) = (2 : Cardinal) := TopologyByExample.Cardinals.Unfloored.Examples.indiscretePairOpenExtension.networkWeight
+example : TopologyByExample.Cardinals.Unfloored.piCharacter (TopologyByExample.OpenExtension (WithTopology Bool ⊤)) = (1 : Cardinal) := TopologyByExample.Cardinals.Unfloored.Examples.indiscretePairOpenExtension.piCharacter
+example : TopologyByExample.Cardinals.Unfloored.tightness (TopologyByExample.OpenExtension (WithTopology Bool ⊤)) = (1 : Cardinal) := TopologyByExample.Cardinals.Unfloored.Examples.indiscretePairOpenExtension.tightness
+example : TopologyByExample.Cardinals.Unfloored.spread (TopologyByExample.OpenExtension (WithTopology Bool ⊤)) = (1 : Cardinal) := TopologyByExample.Cardinals.Unfloored.Examples.indiscretePairOpenExtension.spread
+example : TopologyByExample.Cardinals.Unfloored.extent (TopologyByExample.OpenExtension (WithTopology Bool ⊤)) = (1 : Cardinal) := TopologyByExample.Cardinals.Unfloored.Examples.indiscretePairOpenExtension.extent
+example : TopologyByExample.Cardinals.Unfloored.hereditaryDensity (TopologyByExample.OpenExtension (WithTopology Bool ⊤)) = (1 : Cardinal) := TopologyByExample.Cardinals.Unfloored.Examples.indiscretePairOpenExtension.hereditaryDensity
+example : TopologyByExample.Cardinals.Unfloored.hereditaryLindelof (TopologyByExample.OpenExtension (WithTopology Bool ⊤)) = (1 : Cardinal) := TopologyByExample.Cardinals.Unfloored.Examples.indiscretePairOpenExtension.hereditaryLindelof
+
+-- indiscrete-three, without the infinite floor
+assert_standard_axioms TopologyByExample.Cardinals.Unfloored.Examples.indiscreteThree
+example : TopologyByExample.Cardinals.Unfloored.Profile (WithTopology (Fin 3) ⊤) 3 1 1 1 1 0 := TopologyByExample.Cardinals.Unfloored.Examples.indiscreteThree
+example : Cardinal.mk (WithTopology (Fin 3) ⊤) = (3 : Cardinal) := TopologyByExample.Cardinals.Unfloored.Examples.indiscreteThree.size
+example : TopologyByExample.Cardinals.Unfloored.weight (WithTopology (Fin 3) ⊤) = (1 : Cardinal) := TopologyByExample.Cardinals.Unfloored.Examples.indiscreteThree.weight
+example : TopologyByExample.Cardinals.Unfloored.density (WithTopology (Fin 3) ⊤) = (1 : Cardinal) := TopologyByExample.Cardinals.Unfloored.Examples.indiscreteThree.density
+example : TopologyByExample.Cardinals.Unfloored.cellularity (WithTopology (Fin 3) ⊤) = (1 : Cardinal) := TopologyByExample.Cardinals.Unfloored.Examples.indiscreteThree.cellularity
+example : TopologyByExample.Cardinals.Unfloored.lindelofDegree (WithTopology (Fin 3) ⊤) = (1 : Cardinal) := TopologyByExample.Cardinals.Unfloored.Examples.indiscreteThree.lindelofDegree
+example : TopologyByExample.Cardinals.Unfloored.character (WithTopology (Fin 3) ⊤) = (1 : Cardinal) := TopologyByExample.Cardinals.Unfloored.Examples.indiscreteThree.character
+example : TopologyByExample.Cardinals.Unfloored.piWeight (WithTopology (Fin 3) ⊤) = (1 : Cardinal) := TopologyByExample.Cardinals.Unfloored.Examples.indiscreteThree.piWeight
+example : TopologyByExample.Cardinals.Unfloored.networkWeight (WithTopology (Fin 3) ⊤) = (1 : Cardinal) := TopologyByExample.Cardinals.Unfloored.Examples.indiscreteThree.networkWeight
+example : TopologyByExample.Cardinals.Unfloored.piCharacter (WithTopology (Fin 3) ⊤) = (1 : Cardinal) := TopologyByExample.Cardinals.Unfloored.Examples.indiscreteThree.piCharacter
+example : TopologyByExample.Cardinals.Unfloored.tightness (WithTopology (Fin 3) ⊤) = (1 : Cardinal) := TopologyByExample.Cardinals.Unfloored.Examples.indiscreteThree.tightness
+example : TopologyByExample.Cardinals.Unfloored.spread (WithTopology (Fin 3) ⊤) = (1 : Cardinal) := TopologyByExample.Cardinals.Unfloored.Examples.indiscreteThree.spread
+example : TopologyByExample.Cardinals.Unfloored.extent (WithTopology (Fin 3) ⊤) = (0 : Cardinal) := TopologyByExample.Cardinals.Unfloored.Examples.indiscreteThree.extent
+example : TopologyByExample.Cardinals.Unfloored.hereditaryDensity (WithTopology (Fin 3) ⊤) = (1 : Cardinal) := TopologyByExample.Cardinals.Unfloored.Examples.indiscreteThree.hereditaryDensity
+example : TopologyByExample.Cardinals.Unfloored.hereditaryLindelof (WithTopology (Fin 3) ⊤) = (1 : Cardinal) := TopologyByExample.Cardinals.Unfloored.Examples.indiscreteThree.hereditaryLindelof
+
+-- indiscrete-three-closed-extension, without the infinite floor
+assert_standard_axioms TopologyByExample.Cardinals.Unfloored.Examples.indiscreteThreeClosedExtension
+example : TopologyByExample.Cardinals.Unfloored.Profile (TopologyByExample.ClosedExtension (WithTopology (Fin 3) ⊤)) 4 2 1 1 1 0 := TopologyByExample.Cardinals.Unfloored.Examples.indiscreteThreeClosedExtension
+example : Cardinal.mk (TopologyByExample.ClosedExtension (WithTopology (Fin 3) ⊤)) = (4 : Cardinal) := TopologyByExample.Cardinals.Unfloored.Examples.indiscreteThreeClosedExtension.size
+example : TopologyByExample.Cardinals.Unfloored.weight (TopologyByExample.ClosedExtension (WithTopology (Fin 3) ⊤)) = (2 : Cardinal) := TopologyByExample.Cardinals.Unfloored.Examples.indiscreteThreeClosedExtension.weight
+example : TopologyByExample.Cardinals.Unfloored.density (TopologyByExample.ClosedExtension (WithTopology (Fin 3) ⊤)) = (1 : Cardinal) := TopologyByExample.Cardinals.Unfloored.Examples.indiscreteThreeClosedExtension.density
+example : TopologyByExample.Cardinals.Unfloored.cellularity (TopologyByExample.ClosedExtension (WithTopology (Fin 3) ⊤)) = (1 : Cardinal) := TopologyByExample.Cardinals.Unfloored.Examples.indiscreteThreeClosedExtension.cellularity
+example : TopologyByExample.Cardinals.Unfloored.lindelofDegree (TopologyByExample.ClosedExtension (WithTopology (Fin 3) ⊤)) = (1 : Cardinal) := TopologyByExample.Cardinals.Unfloored.Examples.indiscreteThreeClosedExtension.lindelofDegree
+example : TopologyByExample.Cardinals.Unfloored.character (TopologyByExample.ClosedExtension (WithTopology (Fin 3) ⊤)) = (1 : Cardinal) := TopologyByExample.Cardinals.Unfloored.Examples.indiscreteThreeClosedExtension.character
+example : TopologyByExample.Cardinals.Unfloored.piWeight (TopologyByExample.ClosedExtension (WithTopology (Fin 3) ⊤)) = (1 : Cardinal) := TopologyByExample.Cardinals.Unfloored.Examples.indiscreteThreeClosedExtension.piWeight
+example : TopologyByExample.Cardinals.Unfloored.networkWeight (TopologyByExample.ClosedExtension (WithTopology (Fin 3) ⊤)) = (2 : Cardinal) := TopologyByExample.Cardinals.Unfloored.Examples.indiscreteThreeClosedExtension.networkWeight
+example : TopologyByExample.Cardinals.Unfloored.piCharacter (TopologyByExample.ClosedExtension (WithTopology (Fin 3) ⊤)) = (1 : Cardinal) := TopologyByExample.Cardinals.Unfloored.Examples.indiscreteThreeClosedExtension.piCharacter
+example : TopologyByExample.Cardinals.Unfloored.tightness (TopologyByExample.ClosedExtension (WithTopology (Fin 3) ⊤)) = (1 : Cardinal) := TopologyByExample.Cardinals.Unfloored.Examples.indiscreteThreeClosedExtension.tightness
+example : TopologyByExample.Cardinals.Unfloored.spread (TopologyByExample.ClosedExtension (WithTopology (Fin 3) ⊤)) = (1 : Cardinal) := TopologyByExample.Cardinals.Unfloored.Examples.indiscreteThreeClosedExtension.spread
+example : TopologyByExample.Cardinals.Unfloored.extent (TopologyByExample.ClosedExtension (WithTopology (Fin 3) ⊤)) = (0 : Cardinal) := TopologyByExample.Cardinals.Unfloored.Examples.indiscreteThreeClosedExtension.extent
+example : TopologyByExample.Cardinals.Unfloored.hereditaryDensity (TopologyByExample.ClosedExtension (WithTopology (Fin 3) ⊤)) = (1 : Cardinal) := TopologyByExample.Cardinals.Unfloored.Examples.indiscreteThreeClosedExtension.hereditaryDensity
+example : TopologyByExample.Cardinals.Unfloored.hereditaryLindelof (TopologyByExample.ClosedExtension (WithTopology (Fin 3) ⊤)) = (1 : Cardinal) := TopologyByExample.Cardinals.Unfloored.Examples.indiscreteThreeClosedExtension.hereditaryLindelof
+
+-- indiscrete-three-open-extension, without the infinite floor
+assert_standard_axioms TopologyByExample.Cardinals.Unfloored.Examples.indiscreteThreeOpenExtension
+example : TopologyByExample.Cardinals.Unfloored.Profile (TopologyByExample.OpenExtension (WithTopology (Fin 3) ⊤)) 4 2 1 1 1 1 := TopologyByExample.Cardinals.Unfloored.Examples.indiscreteThreeOpenExtension
+example : Cardinal.mk (TopologyByExample.OpenExtension (WithTopology (Fin 3) ⊤)) = (4 : Cardinal) := TopologyByExample.Cardinals.Unfloored.Examples.indiscreteThreeOpenExtension.size
+example : TopologyByExample.Cardinals.Unfloored.weight (TopologyByExample.OpenExtension (WithTopology (Fin 3) ⊤)) = (2 : Cardinal) := TopologyByExample.Cardinals.Unfloored.Examples.indiscreteThreeOpenExtension.weight
+example : TopologyByExample.Cardinals.Unfloored.density (TopologyByExample.OpenExtension (WithTopology (Fin 3) ⊤)) = (1 : Cardinal) := TopologyByExample.Cardinals.Unfloored.Examples.indiscreteThreeOpenExtension.density
+example : TopologyByExample.Cardinals.Unfloored.cellularity (TopologyByExample.OpenExtension (WithTopology (Fin 3) ⊤)) = (1 : Cardinal) := TopologyByExample.Cardinals.Unfloored.Examples.indiscreteThreeOpenExtension.cellularity
+example : TopologyByExample.Cardinals.Unfloored.lindelofDegree (TopologyByExample.OpenExtension (WithTopology (Fin 3) ⊤)) = (1 : Cardinal) := TopologyByExample.Cardinals.Unfloored.Examples.indiscreteThreeOpenExtension.lindelofDegree
+example : TopologyByExample.Cardinals.Unfloored.character (TopologyByExample.OpenExtension (WithTopology (Fin 3) ⊤)) = (1 : Cardinal) := TopologyByExample.Cardinals.Unfloored.Examples.indiscreteThreeOpenExtension.character
+example : TopologyByExample.Cardinals.Unfloored.piWeight (TopologyByExample.OpenExtension (WithTopology (Fin 3) ⊤)) = (1 : Cardinal) := TopologyByExample.Cardinals.Unfloored.Examples.indiscreteThreeOpenExtension.piWeight
+example : TopologyByExample.Cardinals.Unfloored.networkWeight (TopologyByExample.OpenExtension (WithTopology (Fin 3) ⊤)) = (2 : Cardinal) := TopologyByExample.Cardinals.Unfloored.Examples.indiscreteThreeOpenExtension.networkWeight
+example : TopologyByExample.Cardinals.Unfloored.piCharacter (TopologyByExample.OpenExtension (WithTopology (Fin 3) ⊤)) = (1 : Cardinal) := TopologyByExample.Cardinals.Unfloored.Examples.indiscreteThreeOpenExtension.piCharacter
+example : TopologyByExample.Cardinals.Unfloored.tightness (TopologyByExample.OpenExtension (WithTopology (Fin 3) ⊤)) = (1 : Cardinal) := TopologyByExample.Cardinals.Unfloored.Examples.indiscreteThreeOpenExtension.tightness
+example : TopologyByExample.Cardinals.Unfloored.spread (TopologyByExample.OpenExtension (WithTopology (Fin 3) ⊤)) = (1 : Cardinal) := TopologyByExample.Cardinals.Unfloored.Examples.indiscreteThreeOpenExtension.spread
+example : TopologyByExample.Cardinals.Unfloored.extent (TopologyByExample.OpenExtension (WithTopology (Fin 3) ⊤)) = (1 : Cardinal) := TopologyByExample.Cardinals.Unfloored.Examples.indiscreteThreeOpenExtension.extent
+example : TopologyByExample.Cardinals.Unfloored.hereditaryDensity (TopologyByExample.OpenExtension (WithTopology (Fin 3) ⊤)) = (1 : Cardinal) := TopologyByExample.Cardinals.Unfloored.Examples.indiscreteThreeOpenExtension.hereditaryDensity
+example : TopologyByExample.Cardinals.Unfloored.hereditaryLindelof (TopologyByExample.OpenExtension (WithTopology (Fin 3) ⊤)) = (1 : Cardinal) := TopologyByExample.Cardinals.Unfloored.Examples.indiscreteThreeOpenExtension.hereditaryLindelof
+
+-- one-point-open-extension, without the infinite floor
+assert_standard_axioms TopologyByExample.Cardinals.Unfloored.Examples.onePointOpenExtension
+example : TopologyByExample.Cardinals.Unfloored.Profile (TopologyByExample.OpenExtension Unit) 2 2 1 1 1 1 := TopologyByExample.Cardinals.Unfloored.Examples.onePointOpenExtension
+example : Cardinal.mk (TopologyByExample.OpenExtension Unit) = (2 : Cardinal) := TopologyByExample.Cardinals.Unfloored.Examples.onePointOpenExtension.size
+example : TopologyByExample.Cardinals.Unfloored.weight (TopologyByExample.OpenExtension Unit) = (2 : Cardinal) := TopologyByExample.Cardinals.Unfloored.Examples.onePointOpenExtension.weight
+example : TopologyByExample.Cardinals.Unfloored.density (TopologyByExample.OpenExtension Unit) = (1 : Cardinal) := TopologyByExample.Cardinals.Unfloored.Examples.onePointOpenExtension.density
+example : TopologyByExample.Cardinals.Unfloored.cellularity (TopologyByExample.OpenExtension Unit) = (1 : Cardinal) := TopologyByExample.Cardinals.Unfloored.Examples.onePointOpenExtension.cellularity
+example : TopologyByExample.Cardinals.Unfloored.lindelofDegree (TopologyByExample.OpenExtension Unit) = (1 : Cardinal) := TopologyByExample.Cardinals.Unfloored.Examples.onePointOpenExtension.lindelofDegree
+example : TopologyByExample.Cardinals.Unfloored.character (TopologyByExample.OpenExtension Unit) = (1 : Cardinal) := TopologyByExample.Cardinals.Unfloored.Examples.onePointOpenExtension.character
+example : TopologyByExample.Cardinals.Unfloored.piWeight (TopologyByExample.OpenExtension Unit) = (1 : Cardinal) := TopologyByExample.Cardinals.Unfloored.Examples.onePointOpenExtension.piWeight
+example : TopologyByExample.Cardinals.Unfloored.networkWeight (TopologyByExample.OpenExtension Unit) = (2 : Cardinal) := TopologyByExample.Cardinals.Unfloored.Examples.onePointOpenExtension.networkWeight
+example : TopologyByExample.Cardinals.Unfloored.piCharacter (TopologyByExample.OpenExtension Unit) = (1 : Cardinal) := TopologyByExample.Cardinals.Unfloored.Examples.onePointOpenExtension.piCharacter
+example : TopologyByExample.Cardinals.Unfloored.tightness (TopologyByExample.OpenExtension Unit) = (1 : Cardinal) := TopologyByExample.Cardinals.Unfloored.Examples.onePointOpenExtension.tightness
+example : TopologyByExample.Cardinals.Unfloored.spread (TopologyByExample.OpenExtension Unit) = (1 : Cardinal) := TopologyByExample.Cardinals.Unfloored.Examples.onePointOpenExtension.spread
+example : TopologyByExample.Cardinals.Unfloored.extent (TopologyByExample.OpenExtension Unit) = (1 : Cardinal) := TopologyByExample.Cardinals.Unfloored.Examples.onePointOpenExtension.extent
+example : TopologyByExample.Cardinals.Unfloored.hereditaryDensity (TopologyByExample.OpenExtension Unit) = (1 : Cardinal) := TopologyByExample.Cardinals.Unfloored.Examples.onePointOpenExtension.hereditaryDensity
+example : TopologyByExample.Cardinals.Unfloored.hereditaryLindelof (TopologyByExample.OpenExtension Unit) = (1 : Cardinal) := TopologyByExample.Cardinals.Unfloored.Examples.onePointOpenExtension.hereditaryLindelof
+
+-- one-point-space, without the infinite floor
+assert_standard_axioms TopologyByExample.Cardinals.Unfloored.Examples.onePointSpace
+example : TopologyByExample.Cardinals.Unfloored.Profile Unit 1 1 1 1 1 1 := TopologyByExample.Cardinals.Unfloored.Examples.onePointSpace
+example : Cardinal.mk Unit = (1 : Cardinal) := TopologyByExample.Cardinals.Unfloored.Examples.onePointSpace.size
+example : TopologyByExample.Cardinals.Unfloored.weight Unit = (1 : Cardinal) := TopologyByExample.Cardinals.Unfloored.Examples.onePointSpace.weight
+example : TopologyByExample.Cardinals.Unfloored.density Unit = (1 : Cardinal) := TopologyByExample.Cardinals.Unfloored.Examples.onePointSpace.density
+example : TopologyByExample.Cardinals.Unfloored.cellularity Unit = (1 : Cardinal) := TopologyByExample.Cardinals.Unfloored.Examples.onePointSpace.cellularity
+example : TopologyByExample.Cardinals.Unfloored.lindelofDegree Unit = (1 : Cardinal) := TopologyByExample.Cardinals.Unfloored.Examples.onePointSpace.lindelofDegree
+example : TopologyByExample.Cardinals.Unfloored.character Unit = (1 : Cardinal) := TopologyByExample.Cardinals.Unfloored.Examples.onePointSpace.character
+example : TopologyByExample.Cardinals.Unfloored.piWeight Unit = (1 : Cardinal) := TopologyByExample.Cardinals.Unfloored.Examples.onePointSpace.piWeight
+example : TopologyByExample.Cardinals.Unfloored.networkWeight Unit = (1 : Cardinal) := TopologyByExample.Cardinals.Unfloored.Examples.onePointSpace.networkWeight
+example : TopologyByExample.Cardinals.Unfloored.piCharacter Unit = (1 : Cardinal) := TopologyByExample.Cardinals.Unfloored.Examples.onePointSpace.piCharacter
+example : TopologyByExample.Cardinals.Unfloored.pseudocharacter Unit = (0 : Cardinal) := TopologyByExample.Cardinals.Unfloored.Examples.onePointSpace.pseudocharacter (by infer_instance)
+example : TopologyByExample.Cardinals.Unfloored.tightness Unit = (1 : Cardinal) := TopologyByExample.Cardinals.Unfloored.Examples.onePointSpace.tightness
+example : TopologyByExample.Cardinals.Unfloored.spread Unit = (1 : Cardinal) := TopologyByExample.Cardinals.Unfloored.Examples.onePointSpace.spread
+example : TopologyByExample.Cardinals.Unfloored.extent Unit = (1 : Cardinal) := TopologyByExample.Cardinals.Unfloored.Examples.onePointSpace.extent
+example : TopologyByExample.Cardinals.Unfloored.hereditaryDensity Unit = (1 : Cardinal) := TopologyByExample.Cardinals.Unfloored.Examples.onePointSpace.hereditaryDensity
+example : TopologyByExample.Cardinals.Unfloored.hereditaryLindelof Unit = (1 : Cardinal) := TopologyByExample.Cardinals.Unfloored.Examples.onePointSpace.hereditaryLindelof
+
+-- opc-sierpinski-space, without the infinite floor
+assert_standard_axioms TopologyByExample.Cardinals.Unfloored.Examples.opcSierpinskiSpace
+example : TopologyByExample.Cardinals.Unfloored.Profile (OnePoint Prop) 3 3 2 2 2 2 := TopologyByExample.Cardinals.Unfloored.Examples.opcSierpinskiSpace
+example : Cardinal.mk (OnePoint Prop) = (3 : Cardinal) := TopologyByExample.Cardinals.Unfloored.Examples.opcSierpinskiSpace.size
+example : TopologyByExample.Cardinals.Unfloored.weight (OnePoint Prop) = (3 : Cardinal) := TopologyByExample.Cardinals.Unfloored.Examples.opcSierpinskiSpace.weight
+example : TopologyByExample.Cardinals.Unfloored.density (OnePoint Prop) = (2 : Cardinal) := TopologyByExample.Cardinals.Unfloored.Examples.opcSierpinskiSpace.density
+example : TopologyByExample.Cardinals.Unfloored.cellularity (OnePoint Prop) = (2 : Cardinal) := TopologyByExample.Cardinals.Unfloored.Examples.opcSierpinskiSpace.cellularity
+example : TopologyByExample.Cardinals.Unfloored.lindelofDegree (OnePoint Prop) = (2 : Cardinal) := TopologyByExample.Cardinals.Unfloored.Examples.opcSierpinskiSpace.lindelofDegree
+example : TopologyByExample.Cardinals.Unfloored.character (OnePoint Prop) = (1 : Cardinal) := TopologyByExample.Cardinals.Unfloored.Examples.opcSierpinskiSpace.character
+example : TopologyByExample.Cardinals.Unfloored.piWeight (OnePoint Prop) = (2 : Cardinal) := TopologyByExample.Cardinals.Unfloored.Examples.opcSierpinskiSpace.piWeight
+example : TopologyByExample.Cardinals.Unfloored.networkWeight (OnePoint Prop) = (3 : Cardinal) := TopologyByExample.Cardinals.Unfloored.Examples.opcSierpinskiSpace.networkWeight
+example : TopologyByExample.Cardinals.Unfloored.piCharacter (OnePoint Prop) = (1 : Cardinal) := TopologyByExample.Cardinals.Unfloored.Examples.opcSierpinskiSpace.piCharacter
+example : TopologyByExample.Cardinals.Unfloored.tightness (OnePoint Prop) = (1 : Cardinal) := TopologyByExample.Cardinals.Unfloored.Examples.opcSierpinskiSpace.tightness
+example : TopologyByExample.Cardinals.Unfloored.spread (OnePoint Prop) = (2 : Cardinal) := TopologyByExample.Cardinals.Unfloored.Examples.opcSierpinskiSpace.spread
+example : TopologyByExample.Cardinals.Unfloored.extent (OnePoint Prop) = (2 : Cardinal) := TopologyByExample.Cardinals.Unfloored.Examples.opcSierpinskiSpace.extent
+example : TopologyByExample.Cardinals.Unfloored.hereditaryDensity (OnePoint Prop) = (2 : Cardinal) := TopologyByExample.Cardinals.Unfloored.Examples.opcSierpinskiSpace.hereditaryDensity
+example : TopologyByExample.Cardinals.Unfloored.hereditaryLindelof (OnePoint Prop) = (2 : Cardinal) := TopologyByExample.Cardinals.Unfloored.Examples.opcSierpinskiSpace.hereditaryLindelof
+
+-- particular-point-finite, without the infinite floor
+assert_standard_axioms TopologyByExample.Cardinals.Unfloored.Examples.particularPointFinite
+example : TopologyByExample.Cardinals.Unfloored.Profile (TopologyByExample.ClosedExtension Bool) 3 3 1 2 2 2 := TopologyByExample.Cardinals.Unfloored.Examples.particularPointFinite
+example : Cardinal.mk (TopologyByExample.ClosedExtension Bool) = (3 : Cardinal) := TopologyByExample.Cardinals.Unfloored.Examples.particularPointFinite.size
+example : TopologyByExample.Cardinals.Unfloored.weight (TopologyByExample.ClosedExtension Bool) = (3 : Cardinal) := TopologyByExample.Cardinals.Unfloored.Examples.particularPointFinite.weight
+example : TopologyByExample.Cardinals.Unfloored.density (TopologyByExample.ClosedExtension Bool) = (1 : Cardinal) := TopologyByExample.Cardinals.Unfloored.Examples.particularPointFinite.density
+example : TopologyByExample.Cardinals.Unfloored.cellularity (TopologyByExample.ClosedExtension Bool) = (1 : Cardinal) := TopologyByExample.Cardinals.Unfloored.Examples.particularPointFinite.cellularity
+example : TopologyByExample.Cardinals.Unfloored.lindelofDegree (TopologyByExample.ClosedExtension Bool) = (2 : Cardinal) := TopologyByExample.Cardinals.Unfloored.Examples.particularPointFinite.lindelofDegree
+example : TopologyByExample.Cardinals.Unfloored.character (TopologyByExample.ClosedExtension Bool) = (1 : Cardinal) := TopologyByExample.Cardinals.Unfloored.Examples.particularPointFinite.character
+example : TopologyByExample.Cardinals.Unfloored.piWeight (TopologyByExample.ClosedExtension Bool) = (1 : Cardinal) := TopologyByExample.Cardinals.Unfloored.Examples.particularPointFinite.piWeight
+example : TopologyByExample.Cardinals.Unfloored.networkWeight (TopologyByExample.ClosedExtension Bool) = (3 : Cardinal) := TopologyByExample.Cardinals.Unfloored.Examples.particularPointFinite.networkWeight
+example : TopologyByExample.Cardinals.Unfloored.piCharacter (TopologyByExample.ClosedExtension Bool) = (1 : Cardinal) := TopologyByExample.Cardinals.Unfloored.Examples.particularPointFinite.piCharacter
+example : TopologyByExample.Cardinals.Unfloored.tightness (TopologyByExample.ClosedExtension Bool) = (1 : Cardinal) := TopologyByExample.Cardinals.Unfloored.Examples.particularPointFinite.tightness
+example : TopologyByExample.Cardinals.Unfloored.spread (TopologyByExample.ClosedExtension Bool) = (2 : Cardinal) := TopologyByExample.Cardinals.Unfloored.Examples.particularPointFinite.spread
+example : TopologyByExample.Cardinals.Unfloored.extent (TopologyByExample.ClosedExtension Bool) = (2 : Cardinal) := TopologyByExample.Cardinals.Unfloored.Examples.particularPointFinite.extent
+example : TopologyByExample.Cardinals.Unfloored.hereditaryDensity (TopologyByExample.ClosedExtension Bool) = (2 : Cardinal) := TopologyByExample.Cardinals.Unfloored.Examples.particularPointFinite.hereditaryDensity
+example : TopologyByExample.Cardinals.Unfloored.hereditaryLindelof (TopologyByExample.ClosedExtension Bool) = (2 : Cardinal) := TopologyByExample.Cardinals.Unfloored.Examples.particularPointFinite.hereditaryLindelof
+
+-- point-plus-indiscrete-pair, without the infinite floor
+assert_standard_axioms TopologyByExample.Cardinals.Unfloored.Examples.pointPlusIndiscretePair
+example : TopologyByExample.Cardinals.Unfloored.Profile (Unit ⊕ WithTopology Bool ⊤) 3 2 2 2 2 1 := TopologyByExample.Cardinals.Unfloored.Examples.pointPlusIndiscretePair
+example : Cardinal.mk (Unit ⊕ WithTopology Bool ⊤) = (3 : Cardinal) := TopologyByExample.Cardinals.Unfloored.Examples.pointPlusIndiscretePair.size
+example : TopologyByExample.Cardinals.Unfloored.weight (Unit ⊕ WithTopology Bool ⊤) = (2 : Cardinal) := TopologyByExample.Cardinals.Unfloored.Examples.pointPlusIndiscretePair.weight
+example : TopologyByExample.Cardinals.Unfloored.density (Unit ⊕ WithTopology Bool ⊤) = (2 : Cardinal) := TopologyByExample.Cardinals.Unfloored.Examples.pointPlusIndiscretePair.density
+example : TopologyByExample.Cardinals.Unfloored.cellularity (Unit ⊕ WithTopology Bool ⊤) = (2 : Cardinal) := TopologyByExample.Cardinals.Unfloored.Examples.pointPlusIndiscretePair.cellularity
+example : TopologyByExample.Cardinals.Unfloored.lindelofDegree (Unit ⊕ WithTopology Bool ⊤) = (2 : Cardinal) := TopologyByExample.Cardinals.Unfloored.Examples.pointPlusIndiscretePair.lindelofDegree
+example : TopologyByExample.Cardinals.Unfloored.character (Unit ⊕ WithTopology Bool ⊤) = (1 : Cardinal) := TopologyByExample.Cardinals.Unfloored.Examples.pointPlusIndiscretePair.character
+example : TopologyByExample.Cardinals.Unfloored.piWeight (Unit ⊕ WithTopology Bool ⊤) = (2 : Cardinal) := TopologyByExample.Cardinals.Unfloored.Examples.pointPlusIndiscretePair.piWeight
+example : TopologyByExample.Cardinals.Unfloored.networkWeight (Unit ⊕ WithTopology Bool ⊤) = (2 : Cardinal) := TopologyByExample.Cardinals.Unfloored.Examples.pointPlusIndiscretePair.networkWeight
+example : TopologyByExample.Cardinals.Unfloored.piCharacter (Unit ⊕ WithTopology Bool ⊤) = (1 : Cardinal) := TopologyByExample.Cardinals.Unfloored.Examples.pointPlusIndiscretePair.piCharacter
+example : TopologyByExample.Cardinals.Unfloored.tightness (Unit ⊕ WithTopology Bool ⊤) = (1 : Cardinal) := TopologyByExample.Cardinals.Unfloored.Examples.pointPlusIndiscretePair.tightness
+example : TopologyByExample.Cardinals.Unfloored.spread (Unit ⊕ WithTopology Bool ⊤) = (2 : Cardinal) := TopologyByExample.Cardinals.Unfloored.Examples.pointPlusIndiscretePair.spread
+example : TopologyByExample.Cardinals.Unfloored.extent (Unit ⊕ WithTopology Bool ⊤) = (1 : Cardinal) := TopologyByExample.Cardinals.Unfloored.Examples.pointPlusIndiscretePair.extent
+example : TopologyByExample.Cardinals.Unfloored.hereditaryDensity (Unit ⊕ WithTopology Bool ⊤) = (2 : Cardinal) := TopologyByExample.Cardinals.Unfloored.Examples.pointPlusIndiscretePair.hereditaryDensity
+example : TopologyByExample.Cardinals.Unfloored.hereditaryLindelof (Unit ⊕ WithTopology Bool ⊤) = (2 : Cardinal) := TopologyByExample.Cardinals.Unfloored.Examples.pointPlusIndiscretePair.hereditaryLindelof
+
+-- point-plus-sierpinski, without the infinite floor
+assert_standard_axioms TopologyByExample.Cardinals.Unfloored.Examples.pointPlusSierpinski
+example : TopologyByExample.Cardinals.Unfloored.Profile (Unit ⊕ Prop) 3 3 2 2 2 2 := TopologyByExample.Cardinals.Unfloored.Examples.pointPlusSierpinski
+example : Cardinal.mk (Unit ⊕ Prop) = (3 : Cardinal) := TopologyByExample.Cardinals.Unfloored.Examples.pointPlusSierpinski.size
+example : TopologyByExample.Cardinals.Unfloored.weight (Unit ⊕ Prop) = (3 : Cardinal) := TopologyByExample.Cardinals.Unfloored.Examples.pointPlusSierpinski.weight
+example : TopologyByExample.Cardinals.Unfloored.density (Unit ⊕ Prop) = (2 : Cardinal) := TopologyByExample.Cardinals.Unfloored.Examples.pointPlusSierpinski.density
+example : TopologyByExample.Cardinals.Unfloored.cellularity (Unit ⊕ Prop) = (2 : Cardinal) := TopologyByExample.Cardinals.Unfloored.Examples.pointPlusSierpinski.cellularity
+example : TopologyByExample.Cardinals.Unfloored.lindelofDegree (Unit ⊕ Prop) = (2 : Cardinal) := TopologyByExample.Cardinals.Unfloored.Examples.pointPlusSierpinski.lindelofDegree
+example : TopologyByExample.Cardinals.Unfloored.character (Unit ⊕ Prop) = (1 : Cardinal) := TopologyByExample.Cardinals.Unfloored.Examples.pointPlusSierpinski.character
+example : TopologyByExample.Cardinals.Unfloored.piWeight (Unit ⊕ Prop) = (2 : Cardinal) := TopologyByExample.Cardinals.Unfloored.Examples.pointPlusSierpinski.piWeight
+example : TopologyByExample.Cardinals.Unfloored.networkWeight (Unit ⊕ Prop) = (3 : Cardinal) := TopologyByExample.Cardinals.Unfloored.Examples.pointPlusSierpinski.networkWeight
+example : TopologyByExample.Cardinals.Unfloored.piCharacter (Unit ⊕ Prop) = (1 : Cardinal) := TopologyByExample.Cardinals.Unfloored.Examples.pointPlusSierpinski.piCharacter
+example : TopologyByExample.Cardinals.Unfloored.tightness (Unit ⊕ Prop) = (1 : Cardinal) := TopologyByExample.Cardinals.Unfloored.Examples.pointPlusSierpinski.tightness
+example : TopologyByExample.Cardinals.Unfloored.spread (Unit ⊕ Prop) = (2 : Cardinal) := TopologyByExample.Cardinals.Unfloored.Examples.pointPlusSierpinski.spread
+example : TopologyByExample.Cardinals.Unfloored.extent (Unit ⊕ Prop) = (2 : Cardinal) := TopologyByExample.Cardinals.Unfloored.Examples.pointPlusSierpinski.extent
+example : TopologyByExample.Cardinals.Unfloored.hereditaryDensity (Unit ⊕ Prop) = (2 : Cardinal) := TopologyByExample.Cardinals.Unfloored.Examples.pointPlusSierpinski.hereditaryDensity
+example : TopologyByExample.Cardinals.Unfloored.hereditaryLindelof (Unit ⊕ Prop) = (2 : Cardinal) := TopologyByExample.Cardinals.Unfloored.Examples.pointPlusSierpinski.hereditaryLindelof
+
+-- pseudocircle, without the infinite floor
+assert_standard_axioms TopologyByExample.Cardinals.Unfloored.Examples.pseudocircle
+example : TopologyByExample.Cardinals.Unfloored.Profile TopologyByExample.Pseudocircle 4 4 2 2 2 2 := TopologyByExample.Cardinals.Unfloored.Examples.pseudocircle
+example : Cardinal.mk TopologyByExample.Pseudocircle = (4 : Cardinal) := TopologyByExample.Cardinals.Unfloored.Examples.pseudocircle.size
+example : TopologyByExample.Cardinals.Unfloored.weight TopologyByExample.Pseudocircle = (4 : Cardinal) := TopologyByExample.Cardinals.Unfloored.Examples.pseudocircle.weight
+example : TopologyByExample.Cardinals.Unfloored.density TopologyByExample.Pseudocircle = (2 : Cardinal) := TopologyByExample.Cardinals.Unfloored.Examples.pseudocircle.density
+example : TopologyByExample.Cardinals.Unfloored.cellularity TopologyByExample.Pseudocircle = (2 : Cardinal) := TopologyByExample.Cardinals.Unfloored.Examples.pseudocircle.cellularity
+example : TopologyByExample.Cardinals.Unfloored.lindelofDegree TopologyByExample.Pseudocircle = (2 : Cardinal) := TopologyByExample.Cardinals.Unfloored.Examples.pseudocircle.lindelofDegree
+example : TopologyByExample.Cardinals.Unfloored.character TopologyByExample.Pseudocircle = (1 : Cardinal) := TopologyByExample.Cardinals.Unfloored.Examples.pseudocircle.character
+example : TopologyByExample.Cardinals.Unfloored.piWeight TopologyByExample.Pseudocircle = (2 : Cardinal) := TopologyByExample.Cardinals.Unfloored.Examples.pseudocircle.piWeight
+example : TopologyByExample.Cardinals.Unfloored.networkWeight TopologyByExample.Pseudocircle = (4 : Cardinal) := TopologyByExample.Cardinals.Unfloored.Examples.pseudocircle.networkWeight
+example : TopologyByExample.Cardinals.Unfloored.piCharacter TopologyByExample.Pseudocircle = (1 : Cardinal) := TopologyByExample.Cardinals.Unfloored.Examples.pseudocircle.piCharacter
+example : TopologyByExample.Cardinals.Unfloored.tightness TopologyByExample.Pseudocircle = (1 : Cardinal) := TopologyByExample.Cardinals.Unfloored.Examples.pseudocircle.tightness
+example : TopologyByExample.Cardinals.Unfloored.spread TopologyByExample.Pseudocircle = (2 : Cardinal) := TopologyByExample.Cardinals.Unfloored.Examples.pseudocircle.spread
+example : TopologyByExample.Cardinals.Unfloored.extent TopologyByExample.Pseudocircle = (2 : Cardinal) := TopologyByExample.Cardinals.Unfloored.Examples.pseudocircle.extent
+example : TopologyByExample.Cardinals.Unfloored.hereditaryDensity TopologyByExample.Pseudocircle = (2 : Cardinal) := TopologyByExample.Cardinals.Unfloored.Examples.pseudocircle.hereditaryDensity
+example : TopologyByExample.Cardinals.Unfloored.hereditaryLindelof TopologyByExample.Pseudocircle = (2 : Cardinal) := TopologyByExample.Cardinals.Unfloored.Examples.pseudocircle.hereditaryLindelof
+
+-- right-order-reverse-well-ordered, without the infinite floor
+assert_standard_axioms TopologyByExample.Cardinals.Unfloored.Examples.rightOrderReverseWellOrdered
+example : TopologyByExample.Cardinals.Unfloored.Profile (Topology.WithUpper (Fin 3)) 3 3 1 1 1 1 := TopologyByExample.Cardinals.Unfloored.Examples.rightOrderReverseWellOrdered
+example : Cardinal.mk (Topology.WithUpper (Fin 3)) = (3 : Cardinal) := TopologyByExample.Cardinals.Unfloored.Examples.rightOrderReverseWellOrdered.size
+example : TopologyByExample.Cardinals.Unfloored.weight (Topology.WithUpper (Fin 3)) = (3 : Cardinal) := TopologyByExample.Cardinals.Unfloored.Examples.rightOrderReverseWellOrdered.weight
+example : TopologyByExample.Cardinals.Unfloored.density (Topology.WithUpper (Fin 3)) = (1 : Cardinal) := TopologyByExample.Cardinals.Unfloored.Examples.rightOrderReverseWellOrdered.density
+example : TopologyByExample.Cardinals.Unfloored.cellularity (Topology.WithUpper (Fin 3)) = (1 : Cardinal) := TopologyByExample.Cardinals.Unfloored.Examples.rightOrderReverseWellOrdered.cellularity
+example : TopologyByExample.Cardinals.Unfloored.lindelofDegree (Topology.WithUpper (Fin 3)) = (1 : Cardinal) := TopologyByExample.Cardinals.Unfloored.Examples.rightOrderReverseWellOrdered.lindelofDegree
+example : TopologyByExample.Cardinals.Unfloored.character (Topology.WithUpper (Fin 3)) = (1 : Cardinal) := TopologyByExample.Cardinals.Unfloored.Examples.rightOrderReverseWellOrdered.character
+example : TopologyByExample.Cardinals.Unfloored.piWeight (Topology.WithUpper (Fin 3)) = (1 : Cardinal) := TopologyByExample.Cardinals.Unfloored.Examples.rightOrderReverseWellOrdered.piWeight
+example : TopologyByExample.Cardinals.Unfloored.networkWeight (Topology.WithUpper (Fin 3)) = (3 : Cardinal) := TopologyByExample.Cardinals.Unfloored.Examples.rightOrderReverseWellOrdered.networkWeight
+example : TopologyByExample.Cardinals.Unfloored.piCharacter (Topology.WithUpper (Fin 3)) = (1 : Cardinal) := TopologyByExample.Cardinals.Unfloored.Examples.rightOrderReverseWellOrdered.piCharacter
+example : TopologyByExample.Cardinals.Unfloored.tightness (Topology.WithUpper (Fin 3)) = (1 : Cardinal) := TopologyByExample.Cardinals.Unfloored.Examples.rightOrderReverseWellOrdered.tightness
+example : TopologyByExample.Cardinals.Unfloored.spread (Topology.WithUpper (Fin 3)) = (1 : Cardinal) := TopologyByExample.Cardinals.Unfloored.Examples.rightOrderReverseWellOrdered.spread
+example : TopologyByExample.Cardinals.Unfloored.extent (Topology.WithUpper (Fin 3)) = (1 : Cardinal) := TopologyByExample.Cardinals.Unfloored.Examples.rightOrderReverseWellOrdered.extent
+example : TopologyByExample.Cardinals.Unfloored.hereditaryDensity (Topology.WithUpper (Fin 3)) = (1 : Cardinal) := TopologyByExample.Cardinals.Unfloored.Examples.rightOrderReverseWellOrdered.hereditaryDensity
+example : TopologyByExample.Cardinals.Unfloored.hereditaryLindelof (Topology.WithUpper (Fin 3)) = (1 : Cardinal) := TopologyByExample.Cardinals.Unfloored.Examples.rightOrderReverseWellOrdered.hereditaryLindelof
+
+-- sierpinski-cube, without the infinite floor
+assert_standard_axioms TopologyByExample.Cardinals.Unfloored.Examples.sierpinskiCube
+example : TopologyByExample.Cardinals.Unfloored.Profile TopologyByExample.SierpinskiCube 8 8 1 1 3 1 := TopologyByExample.Cardinals.Unfloored.Examples.sierpinskiCube
+example : Cardinal.mk TopologyByExample.SierpinskiCube = (8 : Cardinal) := TopologyByExample.Cardinals.Unfloored.Examples.sierpinskiCube.size
+example : TopologyByExample.Cardinals.Unfloored.weight TopologyByExample.SierpinskiCube = (8 : Cardinal) := TopologyByExample.Cardinals.Unfloored.Examples.sierpinskiCube.weight
+example : TopologyByExample.Cardinals.Unfloored.density TopologyByExample.SierpinskiCube = (1 : Cardinal) := TopologyByExample.Cardinals.Unfloored.Examples.sierpinskiCube.density
+example : TopologyByExample.Cardinals.Unfloored.cellularity TopologyByExample.SierpinskiCube = (1 : Cardinal) := TopologyByExample.Cardinals.Unfloored.Examples.sierpinskiCube.cellularity
+example : TopologyByExample.Cardinals.Unfloored.lindelofDegree TopologyByExample.SierpinskiCube = (1 : Cardinal) := TopologyByExample.Cardinals.Unfloored.Examples.sierpinskiCube.lindelofDegree
+example : TopologyByExample.Cardinals.Unfloored.character TopologyByExample.SierpinskiCube = (1 : Cardinal) := TopologyByExample.Cardinals.Unfloored.Examples.sierpinskiCube.character
+example : TopologyByExample.Cardinals.Unfloored.piWeight TopologyByExample.SierpinskiCube = (1 : Cardinal) := TopologyByExample.Cardinals.Unfloored.Examples.sierpinskiCube.piWeight
+example : TopologyByExample.Cardinals.Unfloored.networkWeight TopologyByExample.SierpinskiCube = (8 : Cardinal) := TopologyByExample.Cardinals.Unfloored.Examples.sierpinskiCube.networkWeight
+example : TopologyByExample.Cardinals.Unfloored.piCharacter TopologyByExample.SierpinskiCube = (1 : Cardinal) := TopologyByExample.Cardinals.Unfloored.Examples.sierpinskiCube.piCharacter
+example : TopologyByExample.Cardinals.Unfloored.tightness TopologyByExample.SierpinskiCube = (1 : Cardinal) := TopologyByExample.Cardinals.Unfloored.Examples.sierpinskiCube.tightness
+example : TopologyByExample.Cardinals.Unfloored.spread TopologyByExample.SierpinskiCube = (3 : Cardinal) := TopologyByExample.Cardinals.Unfloored.Examples.sierpinskiCube.spread
+example : TopologyByExample.Cardinals.Unfloored.extent TopologyByExample.SierpinskiCube = (1 : Cardinal) := TopologyByExample.Cardinals.Unfloored.Examples.sierpinskiCube.extent
+example : TopologyByExample.Cardinals.Unfloored.hereditaryDensity TopologyByExample.SierpinskiCube = (3 : Cardinal) := TopologyByExample.Cardinals.Unfloored.Examples.sierpinskiCube.hereditaryDensity
+example : TopologyByExample.Cardinals.Unfloored.hereditaryLindelof TopologyByExample.SierpinskiCube = (3 : Cardinal) := TopologyByExample.Cardinals.Unfloored.Examples.sierpinskiCube.hereditaryLindelof
+
+-- sierpinski-space, without the infinite floor
+assert_standard_axioms TopologyByExample.Cardinals.Unfloored.Examples.sierpinskiSpace
+example : TopologyByExample.Cardinals.Unfloored.Profile Prop 2 2 1 1 1 1 := TopologyByExample.Cardinals.Unfloored.Examples.sierpinskiSpace
+example : Cardinal.mk Prop = (2 : Cardinal) := TopologyByExample.Cardinals.Unfloored.Examples.sierpinskiSpace.size
+example : TopologyByExample.Cardinals.Unfloored.weight Prop = (2 : Cardinal) := TopologyByExample.Cardinals.Unfloored.Examples.sierpinskiSpace.weight
+example : TopologyByExample.Cardinals.Unfloored.density Prop = (1 : Cardinal) := TopologyByExample.Cardinals.Unfloored.Examples.sierpinskiSpace.density
+example : TopologyByExample.Cardinals.Unfloored.cellularity Prop = (1 : Cardinal) := TopologyByExample.Cardinals.Unfloored.Examples.sierpinskiSpace.cellularity
+example : TopologyByExample.Cardinals.Unfloored.lindelofDegree Prop = (1 : Cardinal) := TopologyByExample.Cardinals.Unfloored.Examples.sierpinskiSpace.lindelofDegree
+example : TopologyByExample.Cardinals.Unfloored.character Prop = (1 : Cardinal) := TopologyByExample.Cardinals.Unfloored.Examples.sierpinskiSpace.character
+example : TopologyByExample.Cardinals.Unfloored.piWeight Prop = (1 : Cardinal) := TopologyByExample.Cardinals.Unfloored.Examples.sierpinskiSpace.piWeight
+example : TopologyByExample.Cardinals.Unfloored.networkWeight Prop = (2 : Cardinal) := TopologyByExample.Cardinals.Unfloored.Examples.sierpinskiSpace.networkWeight
+example : TopologyByExample.Cardinals.Unfloored.piCharacter Prop = (1 : Cardinal) := TopologyByExample.Cardinals.Unfloored.Examples.sierpinskiSpace.piCharacter
+example : TopologyByExample.Cardinals.Unfloored.tightness Prop = (1 : Cardinal) := TopologyByExample.Cardinals.Unfloored.Examples.sierpinskiSpace.tightness
+example : TopologyByExample.Cardinals.Unfloored.spread Prop = (1 : Cardinal) := TopologyByExample.Cardinals.Unfloored.Examples.sierpinskiSpace.spread
+example : TopologyByExample.Cardinals.Unfloored.extent Prop = (1 : Cardinal) := TopologyByExample.Cardinals.Unfloored.Examples.sierpinskiSpace.extent
+example : TopologyByExample.Cardinals.Unfloored.hereditaryDensity Prop = (1 : Cardinal) := TopologyByExample.Cardinals.Unfloored.Examples.sierpinskiSpace.hereditaryDensity
+example : TopologyByExample.Cardinals.Unfloored.hereditaryLindelof Prop = (1 : Cardinal) := TopologyByExample.Cardinals.Unfloored.Examples.sierpinskiSpace.hereditaryLindelof
+
+-- sierpinski-square, without the infinite floor
+assert_standard_axioms TopologyByExample.Cardinals.Unfloored.Examples.sierpinskiSquare
+example : TopologyByExample.Cardinals.Unfloored.Profile (Prop × Prop) 4 4 1 1 2 1 := TopologyByExample.Cardinals.Unfloored.Examples.sierpinskiSquare
+example : Cardinal.mk (Prop × Prop) = (4 : Cardinal) := TopologyByExample.Cardinals.Unfloored.Examples.sierpinskiSquare.size
+example : TopologyByExample.Cardinals.Unfloored.weight (Prop × Prop) = (4 : Cardinal) := TopologyByExample.Cardinals.Unfloored.Examples.sierpinskiSquare.weight
+example : TopologyByExample.Cardinals.Unfloored.density (Prop × Prop) = (1 : Cardinal) := TopologyByExample.Cardinals.Unfloored.Examples.sierpinskiSquare.density
+example : TopologyByExample.Cardinals.Unfloored.cellularity (Prop × Prop) = (1 : Cardinal) := TopologyByExample.Cardinals.Unfloored.Examples.sierpinskiSquare.cellularity
+example : TopologyByExample.Cardinals.Unfloored.lindelofDegree (Prop × Prop) = (1 : Cardinal) := TopologyByExample.Cardinals.Unfloored.Examples.sierpinskiSquare.lindelofDegree
+example : TopologyByExample.Cardinals.Unfloored.character (Prop × Prop) = (1 : Cardinal) := TopologyByExample.Cardinals.Unfloored.Examples.sierpinskiSquare.character
+example : TopologyByExample.Cardinals.Unfloored.piWeight (Prop × Prop) = (1 : Cardinal) := TopologyByExample.Cardinals.Unfloored.Examples.sierpinskiSquare.piWeight
+example : TopologyByExample.Cardinals.Unfloored.networkWeight (Prop × Prop) = (4 : Cardinal) := TopologyByExample.Cardinals.Unfloored.Examples.sierpinskiSquare.networkWeight
+example : TopologyByExample.Cardinals.Unfloored.piCharacter (Prop × Prop) = (1 : Cardinal) := TopologyByExample.Cardinals.Unfloored.Examples.sierpinskiSquare.piCharacter
+example : TopologyByExample.Cardinals.Unfloored.tightness (Prop × Prop) = (1 : Cardinal) := TopologyByExample.Cardinals.Unfloored.Examples.sierpinskiSquare.tightness
+example : TopologyByExample.Cardinals.Unfloored.spread (Prop × Prop) = (2 : Cardinal) := TopologyByExample.Cardinals.Unfloored.Examples.sierpinskiSquare.spread
+example : TopologyByExample.Cardinals.Unfloored.extent (Prop × Prop) = (1 : Cardinal) := TopologyByExample.Cardinals.Unfloored.Examples.sierpinskiSquare.extent
+example : TopologyByExample.Cardinals.Unfloored.hereditaryDensity (Prop × Prop) = (2 : Cardinal) := TopologyByExample.Cardinals.Unfloored.Examples.sierpinskiSquare.hereditaryDensity
+example : TopologyByExample.Cardinals.Unfloored.hereditaryLindelof (Prop × Prop) = (2 : Cardinal) := TopologyByExample.Cardinals.Unfloored.Examples.sierpinskiSquare.hereditaryLindelof
+
+-- three-point-discrete, without the infinite floor
+assert_standard_axioms TopologyByExample.Cardinals.Unfloored.Examples.threePointDiscrete
+example : TopologyByExample.Cardinals.Unfloored.Profile TopologyByExample.ThreePointDiscrete 3 3 3 3 3 3 := TopologyByExample.Cardinals.Unfloored.Examples.threePointDiscrete
+example : Cardinal.mk TopologyByExample.ThreePointDiscrete = (3 : Cardinal) := TopologyByExample.Cardinals.Unfloored.Examples.threePointDiscrete.size
+example : TopologyByExample.Cardinals.Unfloored.weight TopologyByExample.ThreePointDiscrete = (3 : Cardinal) := TopologyByExample.Cardinals.Unfloored.Examples.threePointDiscrete.weight
+example : TopologyByExample.Cardinals.Unfloored.density TopologyByExample.ThreePointDiscrete = (3 : Cardinal) := TopologyByExample.Cardinals.Unfloored.Examples.threePointDiscrete.density
+example : TopologyByExample.Cardinals.Unfloored.cellularity TopologyByExample.ThreePointDiscrete = (3 : Cardinal) := TopologyByExample.Cardinals.Unfloored.Examples.threePointDiscrete.cellularity
+example : TopologyByExample.Cardinals.Unfloored.lindelofDegree TopologyByExample.ThreePointDiscrete = (3 : Cardinal) := TopologyByExample.Cardinals.Unfloored.Examples.threePointDiscrete.lindelofDegree
+example : TopologyByExample.Cardinals.Unfloored.character TopologyByExample.ThreePointDiscrete = (1 : Cardinal) := TopologyByExample.Cardinals.Unfloored.Examples.threePointDiscrete.character
+example : TopologyByExample.Cardinals.Unfloored.piWeight TopologyByExample.ThreePointDiscrete = (3 : Cardinal) := TopologyByExample.Cardinals.Unfloored.Examples.threePointDiscrete.piWeight
+example : TopologyByExample.Cardinals.Unfloored.networkWeight TopologyByExample.ThreePointDiscrete = (3 : Cardinal) := TopologyByExample.Cardinals.Unfloored.Examples.threePointDiscrete.networkWeight
+example : TopologyByExample.Cardinals.Unfloored.piCharacter TopologyByExample.ThreePointDiscrete = (1 : Cardinal) := TopologyByExample.Cardinals.Unfloored.Examples.threePointDiscrete.piCharacter
+example : TopologyByExample.Cardinals.Unfloored.pseudocharacter TopologyByExample.ThreePointDiscrete = (1 : Cardinal) := TopologyByExample.Cardinals.Unfloored.Examples.threePointDiscrete.pseudocharacter (by infer_instance)
+example : TopologyByExample.Cardinals.Unfloored.tightness TopologyByExample.ThreePointDiscrete = (1 : Cardinal) := TopologyByExample.Cardinals.Unfloored.Examples.threePointDiscrete.tightness
+example : TopologyByExample.Cardinals.Unfloored.spread TopologyByExample.ThreePointDiscrete = (3 : Cardinal) := TopologyByExample.Cardinals.Unfloored.Examples.threePointDiscrete.spread
+example : TopologyByExample.Cardinals.Unfloored.extent TopologyByExample.ThreePointDiscrete = (3 : Cardinal) := TopologyByExample.Cardinals.Unfloored.Examples.threePointDiscrete.extent
+example : TopologyByExample.Cardinals.Unfloored.hereditaryDensity TopologyByExample.ThreePointDiscrete = (3 : Cardinal) := TopologyByExample.Cardinals.Unfloored.Examples.threePointDiscrete.hereditaryDensity
+example : TopologyByExample.Cardinals.Unfloored.hereditaryLindelof TopologyByExample.ThreePointDiscrete = (3 : Cardinal) := TopologyByExample.Cardinals.Unfloored.Examples.threePointDiscrete.hereditaryLindelof
+
+-- two-indiscrete-pairs, without the infinite floor
+assert_standard_axioms TopologyByExample.Cardinals.Unfloored.Examples.twoIndiscretePairs
+example : TopologyByExample.Cardinals.Unfloored.Profile (WithTopology Bool ⊤ ⊕ WithTopology Bool ⊤) 4 2 2 2 2 0 := TopologyByExample.Cardinals.Unfloored.Examples.twoIndiscretePairs
+example : Cardinal.mk (WithTopology Bool ⊤ ⊕ WithTopology Bool ⊤) = (4 : Cardinal) := TopologyByExample.Cardinals.Unfloored.Examples.twoIndiscretePairs.size
+example : TopologyByExample.Cardinals.Unfloored.weight (WithTopology Bool ⊤ ⊕ WithTopology Bool ⊤) = (2 : Cardinal) := TopologyByExample.Cardinals.Unfloored.Examples.twoIndiscretePairs.weight
+example : TopologyByExample.Cardinals.Unfloored.density (WithTopology Bool ⊤ ⊕ WithTopology Bool ⊤) = (2 : Cardinal) := TopologyByExample.Cardinals.Unfloored.Examples.twoIndiscretePairs.density
+example : TopologyByExample.Cardinals.Unfloored.cellularity (WithTopology Bool ⊤ ⊕ WithTopology Bool ⊤) = (2 : Cardinal) := TopologyByExample.Cardinals.Unfloored.Examples.twoIndiscretePairs.cellularity
+example : TopologyByExample.Cardinals.Unfloored.lindelofDegree (WithTopology Bool ⊤ ⊕ WithTopology Bool ⊤) = (2 : Cardinal) := TopologyByExample.Cardinals.Unfloored.Examples.twoIndiscretePairs.lindelofDegree
+example : TopologyByExample.Cardinals.Unfloored.character (WithTopology Bool ⊤ ⊕ WithTopology Bool ⊤) = (1 : Cardinal) := TopologyByExample.Cardinals.Unfloored.Examples.twoIndiscretePairs.character
+example : TopologyByExample.Cardinals.Unfloored.piWeight (WithTopology Bool ⊤ ⊕ WithTopology Bool ⊤) = (2 : Cardinal) := TopologyByExample.Cardinals.Unfloored.Examples.twoIndiscretePairs.piWeight
+example : TopologyByExample.Cardinals.Unfloored.networkWeight (WithTopology Bool ⊤ ⊕ WithTopology Bool ⊤) = (2 : Cardinal) := TopologyByExample.Cardinals.Unfloored.Examples.twoIndiscretePairs.networkWeight
+example : TopologyByExample.Cardinals.Unfloored.piCharacter (WithTopology Bool ⊤ ⊕ WithTopology Bool ⊤) = (1 : Cardinal) := TopologyByExample.Cardinals.Unfloored.Examples.twoIndiscretePairs.piCharacter
+example : TopologyByExample.Cardinals.Unfloored.tightness (WithTopology Bool ⊤ ⊕ WithTopology Bool ⊤) = (1 : Cardinal) := TopologyByExample.Cardinals.Unfloored.Examples.twoIndiscretePairs.tightness
+example : TopologyByExample.Cardinals.Unfloored.spread (WithTopology Bool ⊤ ⊕ WithTopology Bool ⊤) = (2 : Cardinal) := TopologyByExample.Cardinals.Unfloored.Examples.twoIndiscretePairs.spread
+example : TopologyByExample.Cardinals.Unfloored.extent (WithTopology Bool ⊤ ⊕ WithTopology Bool ⊤) = (0 : Cardinal) := TopologyByExample.Cardinals.Unfloored.Examples.twoIndiscretePairs.extent
+example : TopologyByExample.Cardinals.Unfloored.hereditaryDensity (WithTopology Bool ⊤ ⊕ WithTopology Bool ⊤) = (2 : Cardinal) := TopologyByExample.Cardinals.Unfloored.Examples.twoIndiscretePairs.hereditaryDensity
+example : TopologyByExample.Cardinals.Unfloored.hereditaryLindelof (WithTopology Bool ⊤ ⊕ WithTopology Bool ⊤) = (2 : Cardinal) := TopologyByExample.Cardinals.Unfloored.Examples.twoIndiscretePairs.hereditaryLindelof
+
+-- two-point-indiscrete, without the infinite floor
+assert_standard_axioms TopologyByExample.Cardinals.Unfloored.Examples.twoPointIndiscrete
+example : TopologyByExample.Cardinals.Unfloored.Profile TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete 2 1 1 1 1 0 := TopologyByExample.Cardinals.Unfloored.Examples.twoPointIndiscrete
+example : Cardinal.mk TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete = (2 : Cardinal) := TopologyByExample.Cardinals.Unfloored.Examples.twoPointIndiscrete.size
+example : TopologyByExample.Cardinals.Unfloored.weight TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete = (1 : Cardinal) := TopologyByExample.Cardinals.Unfloored.Examples.twoPointIndiscrete.weight
+example : TopologyByExample.Cardinals.Unfloored.density TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete = (1 : Cardinal) := TopologyByExample.Cardinals.Unfloored.Examples.twoPointIndiscrete.density
+example : TopologyByExample.Cardinals.Unfloored.cellularity TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete = (1 : Cardinal) := TopologyByExample.Cardinals.Unfloored.Examples.twoPointIndiscrete.cellularity
+example : TopologyByExample.Cardinals.Unfloored.lindelofDegree TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete = (1 : Cardinal) := TopologyByExample.Cardinals.Unfloored.Examples.twoPointIndiscrete.lindelofDegree
+example : TopologyByExample.Cardinals.Unfloored.character TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete = (1 : Cardinal) := TopologyByExample.Cardinals.Unfloored.Examples.twoPointIndiscrete.character
+example : TopologyByExample.Cardinals.Unfloored.piWeight TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete = (1 : Cardinal) := TopologyByExample.Cardinals.Unfloored.Examples.twoPointIndiscrete.piWeight
+example : TopologyByExample.Cardinals.Unfloored.networkWeight TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete = (1 : Cardinal) := TopologyByExample.Cardinals.Unfloored.Examples.twoPointIndiscrete.networkWeight
+example : TopologyByExample.Cardinals.Unfloored.piCharacter TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete = (1 : Cardinal) := TopologyByExample.Cardinals.Unfloored.Examples.twoPointIndiscrete.piCharacter
+example : TopologyByExample.Cardinals.Unfloored.tightness TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete = (1 : Cardinal) := TopologyByExample.Cardinals.Unfloored.Examples.twoPointIndiscrete.tightness
+example : TopologyByExample.Cardinals.Unfloored.spread TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete = (1 : Cardinal) := TopologyByExample.Cardinals.Unfloored.Examples.twoPointIndiscrete.spread
+example : TopologyByExample.Cardinals.Unfloored.extent TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete = (0 : Cardinal) := TopologyByExample.Cardinals.Unfloored.Examples.twoPointIndiscrete.extent
+example : TopologyByExample.Cardinals.Unfloored.hereditaryDensity TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete = (1 : Cardinal) := TopologyByExample.Cardinals.Unfloored.Examples.twoPointIndiscrete.hereditaryDensity
+example : TopologyByExample.Cardinals.Unfloored.hereditaryLindelof TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete = (1 : Cardinal) := TopologyByExample.Cardinals.Unfloored.Examples.twoPointIndiscrete.hereditaryLindelof
 
 
 end TopologyByExample.Generated.ContentCheck.CardinalFunctions

@@ -1827,7 +1827,7 @@ def admit_triaged_batch(
             "rank": next_rank,
             "id": prob_id,
         }
-        for field in ("difficulty", "difficulty_reason"):
+        for field in ("difficulty", "difficulty_reason", "literature_search"):
             if field in item:
                 entry[field] = item[field]
         follow_up_to = str(item.get("follow_up_to") or "").strip()
