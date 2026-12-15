@@ -1,7 +1,7 @@
 /-
 Copyright (c) 2026 Evgenii Pavlov and David R. MacIver. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
-Authors: Evgenii Pavlov
+Authors: Evgenii Pavlov, David R. MacIver (adapted portions)
 -/
 module
 
