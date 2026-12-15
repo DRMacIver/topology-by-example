@@ -252,7 +252,7 @@ namespace TopologyByExample.Generated.SliceCheckSparseConnectednessSeparationCov
 
 /-! Sparse study connectedness-separation-covering: exact properties, tables and witness carriers. -/
 namespace «sparse.connectedness-separation-covering»
-open Set Filter Topology Cardinal
+open _root_.Set Filter Topology Cardinal
 -- Exact equalities can unfold large finite tables.
 set_option maxRecDepth 20000
 

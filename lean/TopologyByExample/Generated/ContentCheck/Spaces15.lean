@@ -75,6 +75,7 @@ public import TopologyByExample.Spaces.LexicographicHomogeneous
 public import TopologyByExample.Spaces.LexicographicIntegerOmegaOne
 public import TopologyByExample.Spaces.ListWedge
 public import TopologyByExample.Spaces.LongCircle
+public import TopologyByExample.Spaces.LongRay
 public import TopologyByExample.Spaces.ManyChainsTop
 public import TopologyByExample.Spaces.ManyChainsTop.Basic
 public import TopologyByExample.Spaces.MisraPart03
@@ -86,6 +87,7 @@ public import TopologyByExample.Spaces.NovakProperties
 public import TopologyByExample.Spaces.OmegaOne
 public import TopologyByExample.Spaces.OmegaOnePlusOne
 public import TopologyByExample.Spaces.OmegaOnePower
+public import TopologyByExample.Spaces.OpenLongRayUpper
 public import TopologyByExample.Spaces.OpenNatBernsteinIndiscrete
 public import TopologyByExample.Spaces.OpenNatIndiscreteLoopCircle
 public import TopologyByExample.Spaces.OpenProblemFrontierSpaces
@@ -141,6 +143,7 @@ public import TopologyByExample.Theorems.CardinalityOnlyMainClosures
 public import TopologyByExample.Theorems.CardinalitySpaceCoverage
 public import TopologyByExample.Theorems.CardinalityTransfers
 public import TopologyByExample.Theorems.CauchySequenceCompletion
+public import TopologyByExample.Theorems.CircleLocallyContractible
 public import TopologyByExample.Theorems.ClopenExamples
 public import TopologyByExample.Theorems.ClosedDiscreteMetacompactExamples
 public import TopologyByExample.Theorems.ClosedRayTopologies
@@ -157,6 +160,7 @@ public import TopologyByExample.Theorems.CompactHausdorffExistingHarvest
 public import TopologyByExample.Theorems.CompactHausdorffProperties
 public import TopologyByExample.Theorems.CompactPathlessCone
 public import TopologyByExample.Theorems.CompactnessVariants
+public import TopologyByExample.Theorems.CompleteProperties
 public import TopologyByExample.Theorems.CompletelyNormalCoherent
 public import TopologyByExample.Theorems.ConeIntegers
 public import TopologyByExample.Theorems.Connectedness
@@ -222,6 +226,7 @@ public import TopologyByExample.Theorems.LinesWithOrigins
 public import TopologyByExample.Theorems.LinkedFilterRecursion
 public import TopologyByExample.Theorems.LiphamCompactAndT2Harvest
 public import TopologyByExample.Theorems.LiphamZfcHarvest
+public import TopologyByExample.Theorems.LocalHomotopy
 public import TopologyByExample.Theorems.LocalMoreMetric
 public import TopologyByExample.Theorems.LocalOrder
 public import TopologyByExample.Theorems.LocalProperties
@@ -245,6 +250,7 @@ public import TopologyByExample.Theorems.NetworkExtensions
 public import TopologyByExample.Theorems.NetworkRadial
 public import TopologyByExample.Theorems.Networks
 public import TopologyByExample.Theorems.NoetherianValues
+public import TopologyByExample.Theorems.OmegaOneShrinking
 public import TopologyByExample.Theorems.OnePointWithTop
 public import TopologyByExample.Theorems.OpenNatExtension
 public import TopologyByExample.Theorems.OpenProblemSpaceProperties
@@ -274,6 +280,7 @@ public import TopologyByExample.Theorems.RadialMore
 public import TopologyByExample.Theorems.RayExtensions
 public import TopologyByExample.Theorems.Realcompact
 public import TopologyByExample.Theorems.RearrangementNumber.Riemann
+public import TopologyByExample.Theorems.Refinements
 public import TopologyByExample.Theorems.RegularOpenAlgebra
 public import TopologyByExample.Theorems.RightOrderOmegaOneTailBounded
 public import TopologyByExample.Theorems.RightOrderOmegaOneTailClosures
@@ -312,6 +319,7 @@ public import TopologyByExample.Theorems.TriageBatch8Theorems
 public import TopologyByExample.Theorems.TwinPoints
 public import TopologyByExample.Theorems.UltraconnectedMetacompact
 public import TopologyByExample.Theorems.UltrafilterAttachmentTransfers
+public import TopologyByExample.Theorems.UltranormalAndRealcompact
 public import TopologyByExample.Theorems.UniformCone
 public import TopologyByExample.Theorems.UniqueSequentialLimits
 public import TopologyByExample.Theorems.WeaklyLindelof
@@ -691,6 +699,9 @@ example : ¬(∃ o : LinearOrder Circle, @OrderTopology Circle _ o.toPreorder) :
 -- circle: locally-arc-connected = true
 example : TopologyByExample.LocallyArcConnectedSpace Circle :=
     TopologyByExample.locallyArcConnectedSpace_circle
+-- circle: locally-contractible = true
+example : TopologyByExample.LocalHomotopy.LocalContractible (Circle) :=
+    TopologyByExample.SatV3.circle_localContractible
 -- circle: locally-one-euclidean = true
 example : TopologyByExample.LocalModels.Charts Circle ℝ :=
     TopologyByExample.LocalModels.circle
@@ -1797,6 +1808,12 @@ example : TopologyByExample.ProximalSpace TopologyByExample.OmegaOne :=
 -- omega-one: scattered = true
 example : TopologyByExample.ScatteredSpace TopologyByExample.OmegaOne :=
     TopologyByExample.OmegaOne.scatteredSpace
+-- omega-one: shrinking = true
+example : TopologyByExample.ShrinkingSpace TopologyByExample.OmegaOne :=
+    TopologyByExample.SatV2.shrinkingSpace_omegaOne
+-- omega-one: ultranormal = true
+example : TopologyByExample.UltranormalSpace TopologyByExample.OmegaOne :=
+    TopologyByExample.SatV3.omegaOne_ultranormalSpace
 -- omega-one: weakly-lindelof = false
 example : ¬(TopologyByExample.WeaklyLindelofSpace TopologyByExample.OmegaOne) :=
     TopologyByExample.WeaklyLindelofSpace.not_of_bounded TopologyByExample.OmegaOne.bddAbove_of_countable
@@ -1943,6 +1960,59 @@ example : Nonempty TopologyByExample.OmegaOneTailPosetIndiscrete :=
 -- Condition nontrivial of omega-one-tail-poset-indiscrete
 example : Nontrivial TopologyByExample.OmegaOneTailPosetIndiscrete :=
     TopologyByExample.OmegaOneTailPosetIndiscrete.nontrivial
+-- open-long-ray-upper
+noncomputable example : TopologicalSpace (Topology.WithUpperSet TopologyByExample.OpenLongRay) := inferInstance
+-- member open-long-ray-upper of closed-ray-topologies: hypothesis no-top, countable-bounded; witness X := TopologyByExample.OpenLongRay
+noncomputable example : LinearOrder TopologyByExample.OpenLongRay := inferInstance
+example : NoMaxOrder TopologyByExample.OpenLongRay :=
+    inferInstance
+example : ∀ s : Set TopologyByExample.OpenLongRay, s.Countable → BddAbove s :=
+    fun _ hs ↦ TopologyByExample.OpenLongRay.bddAbove_of_countable hs
+-- open-long-ray-upper: alexandrov = true, from closed-ray-topologies/alexandrov, for every parameter of the hypothesis
+example (X : Type u) [LinearOrder X] [h_no_top : NoMaxOrder X] (h_countable_bounded : ∀ s : Set X, s.Countable → BddAbove s) :
+    AlexandrovDiscrete (Topology.WithUpperSet X) := by
+  exact inferInstance
+-- open-long-ray-upper: baire = true, from closed-ray-topologies/baire, for every parameter of the hypothesis
+example (X : Type u) [LinearOrder X] [h_no_top : NoMaxOrder X] (h_countable_bounded : ∀ s : Set X, s.Countable → BddAbove s) :
+    BaireSpace (Topology.WithUpperSet X) := by
+  exact TopologyByExample.ClosedRayTopologies.baireSpace h_countable_bounded
+-- open-long-ray-upper: hereditarily-connected = true, from closed-ray-topologies/hereditarily-connected, for every parameter of the hypothesis
+example (X : Type u) [LinearOrder X] [h_no_top : NoMaxOrder X] (h_countable_bounded : ∀ s : Set X, s.Countable → BddAbove s) :
+    TopologyByExample.HereditarilyConnectedSpace (Topology.WithUpperSet X) := by
+  exact TopologyByExample.ClosedRayTopologies.hereditarilyConnectedSpace
+-- open-long-ray-upper: nonempty = true, from closed-ray-topologies/nonempty, for every parameter of the hypothesis
+example (X : Type u) [LinearOrder X] [h_no_top : NoMaxOrder X] (h_countable_bounded : ∀ s : Set X, s.Countable → BddAbove s) :
+    Nonempty (Topology.WithUpperSet X) := by
+  have h_nonempty : Nonempty X := TopologyByExample.RightOrderTopologies.nonempty_of_countable_bddAbove h_countable_bounded
+  exact inferInstance
+-- open-long-ray-upper: has-countable-dispersion-set = false, from closed-ray-topologies/not-has-countable-dispersion-set, for every parameter of the hypothesis
+example (X : Type u) [LinearOrder X] [h_no_top : NoMaxOrder X] (h_countable_bounded : ∀ s : Set X, s.Countable → BddAbove s) :
+    ¬(TopologyByExample.HasCountableDispersionSet (Topology.WithUpperSet X)) := by
+  exact TopologyByExample.FamilyMainClosures.closedRay_not_hasCountableDispersionSet h_countable_bounded
+-- open-long-ray-upper: has-generic-point = false, from closed-ray-topologies/not-has-generic-point, for every parameter of the hypothesis
+example (X : Type u) [LinearOrder X] [h_no_top : NoMaxOrder X] (h_countable_bounded : ∀ s : Set X, s.Countable → BddAbove s) :
+    ¬(TopologyByExample.HasGenericPoint (Topology.WithUpperSet X)) := by
+  exact TopologyByExample.ClosedRayTopologies.not_hasGenericPoint
+-- open-long-ray-upper: separable = false, from closed-ray-topologies/not-separable, for every parameter of the hypothesis
+example (X : Type u) [LinearOrder X] [h_no_top : NoMaxOrder X] (h_countable_bounded : ∀ s : Set X, s.Countable → BddAbove s) :
+    ¬(TopologicalSpace.SeparableSpace (Topology.WithUpperSet X)) := by
+  exact TopologyByExample.ClosedRayTopologies.not_separableSpace h_countable_bounded
+-- open-long-ray-upper: t0 = true, from closed-ray-topologies/t0, for every parameter of the hypothesis
+example (X : Type u) [LinearOrder X] [h_no_top : NoMaxOrder X] (h_countable_bounded : ∀ s : Set X, s.Countable → BddAbove s) :
+    T0Space (Topology.WithUpperSet X) := by
+  exact inferInstance
+-- open-long-ray-upper: homeomorphism-fixed-point-property = true
+example : TopologyByExample.HomeomorphismFixedPointProperty (Topology.WithUpperSet TopologyByExample.OpenLongRay) :=
+    TopologyByExample.OpenLongRayUpper.hfpp
+-- open-long-ray-upper: homogeneous = true
+example : TopologyByExample.HomogeneousSpace (Topology.WithUpperSet TopologyByExample.OpenLongRay) :=
+    TopologyByExample.OpenLongRayUpper.homogeneous
+-- open-long-ray-upper: t1 = false
+example : ¬(T1Space (Topology.WithUpperSet TopologyByExample.OpenLongRay)) :=
+    TopologyByExample.OpenLongRayUpper.not_t1
+-- Condition nontrivial of open-long-ray-upper
+example : Nontrivial (Topology.WithUpperSet TopologyByExample.OpenLongRay) :=
+    TopologyByExample.OpenLongRayUpper.nontrivial
 -- plane
 noncomputable example : TopologicalSpace (ℝ × ℝ) := inferInstance
 -- plane: admits-topological-group-structure = true

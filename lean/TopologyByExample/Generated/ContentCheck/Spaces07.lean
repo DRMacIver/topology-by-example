@@ -78,6 +78,7 @@ public import TopologyByExample.Spaces.HyperbolicRegionProperties
 public import TopologyByExample.Spaces.IncidenceBases
 public import TopologyByExample.Spaces.IndiscretePair
 public import TopologyByExample.Spaces.IntegerShiftRigidSpace
+public import TopologyByExample.Spaces.KhalimskyOmegaOneOpen
 public import TopologyByExample.Spaces.KnasterNonUrysohnBouquet
 public import TopologyByExample.Spaces.LeftRay
 public import TopologyByExample.Spaces.LongCircle
@@ -1114,6 +1115,38 @@ example (required_pos_binary_2d_souslin_2d_tree : TopologyByExample.SuslinLine.E
 -- Condition nontrivial of irred-suslin-fedorchuk-77
 example (required_pos_binary_2d_souslin_2d_tree : TopologyByExample.SuslinLine.ExistsBinarySouslinTree) (required_pos_continuum_2d_power_2d_aleph_2d_one : 2 ^ (Cardinal.aleph 1 : Cardinal.{0}) = Cardinal.continuum) (required_pos_splitting_2d_number_2d_aleph_2d_one : TopologyByExample.CardinalCharacteristics.splittingNumber = Cardinal.aleph 1) : Nontrivial (TopologyByExample.IrredSuslinFedorchuk77.Space required_pos_binary_2d_souslin_2d_tree required_pos_splitting_2d_number_2d_aleph_2d_one required_pos_continuum_2d_power_2d_aleph_2d_one) :=
     TopologyByExample.IrredSuslinFedorchuk77.nontrivial required_pos_binary_2d_souslin_2d_tree required_pos_splitting_2d_number_2d_aleph_2d_one required_pos_continuum_2d_power_2d_aleph_2d_one
+-- khalimsky-omega-one-open
+noncomputable example : TopologicalSpace TopologyByExample.KhalimskyOmegaOneOpen := inferInstance
+-- khalimsky-omega-one-open: connected = true
+example : PreconnectedSpace TopologyByExample.KhalimskyOmegaOneOpen :=
+    TopologyByExample.KhalimskyOmegaOneOpen.preconnectedSpace
+-- khalimsky-omega-one-open: countably-compact = true
+example : CountablyCompactSpace TopologyByExample.KhalimskyOmegaOneOpen :=
+    TopologyByExample.KhalimskyOmegaOneOpen.countablyCompactSpace
+-- khalimsky-omega-one-open: first-countable = true
+example : FirstCountableTopology TopologyByExample.KhalimskyOmegaOneOpen :=
+    TopologyByExample.KhalimskyOmegaOneOpen.firstCountableTopology
+-- khalimsky-omega-one-open: lindelof = false
+example : ¬(LindelofSpace TopologyByExample.KhalimskyOmegaOneOpen) :=
+    TopologyByExample.KhalimskyOmegaOneOpen.not_lindelofSpace
+-- khalimsky-omega-one-open: locally-connected = true
+example : LocallyConnectedSpace TopologyByExample.KhalimskyOmegaOneOpen :=
+    TopologyByExample.KhalimskyOmegaOneOpen.locallyConnectedSpace
+-- khalimsky-omega-one-open: locally-relatively-compact = true
+example : TopologyByExample.LocallyRelativelyCompactSpace TopologyByExample.KhalimskyOmegaOneOpen :=
+    TopologyByExample.KhalimskyOmegaOneOpen.locallyRelativelyCompactSpace
+-- khalimsky-omega-one-open: r0 = false
+example : ¬(R0Space TopologyByExample.KhalimskyOmegaOneOpen) :=
+    TopologyByExample.KhalimskyOmegaOneOpen.not_r0Space
+-- khalimsky-omega-one-open: scattered = true
+example : TopologyByExample.ScatteredSpace TopologyByExample.KhalimskyOmegaOneOpen :=
+    TopologyByExample.KhalimskyOmegaOneOpen.scatteredSpace
+-- Condition nonempty of khalimsky-omega-one-open
+example : Nonempty TopologyByExample.KhalimskyOmegaOneOpen :=
+    inferInstance
+-- Condition nontrivial of khalimsky-omega-one-open
+example : Nontrivial TopologyByExample.KhalimskyOmegaOneOpen :=
+    inferInstance
 -- knaster-bing-h-bouquet
 noncomputable example : TopologicalSpace TopologyByExample.KnasterBingHBouquet := inferInstance
 -- knaster-bing-h-bouquet: cardinality-at-most-2-to-c = false

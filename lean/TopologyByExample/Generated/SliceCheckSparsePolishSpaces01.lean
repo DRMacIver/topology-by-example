@@ -179,7 +179,7 @@ namespace TopologyByExample.Generated.SliceCheckSparsePolishSpaces01
 
 /-! Sparse study polish-spaces: table and witness carrier checks (shard 01). -/
 namespace «sparse.polish-spaces.shard01»
-open Set Filter Topology Cardinal
+open _root_.Set Filter Topology Cardinal
 -- Exact equalities can unfold large finite tables.
 set_option maxRecDepth 20000
 

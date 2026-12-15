@@ -252,6 +252,21 @@ correct and complete for witnesses combined by any `Combinator` (`solve_correct_
 (`solve_correct_prod`, `exists_realises_iff_consistent_prod`, `ncard_setOf_realises_prod`). All of
 it depends only on `propext`, `Classical.choice` and `Quot.sound`.
 
+## Forbidden triples
+
+`TopologyByExample.ForbiddenTriples.Generated.Sharpness` assembles a
+[connected collection of signed triples](../notes/forbidden-triples/README.md).
+For each identifier `Tnnn`, the namespace `TopologyByExample.ForbiddenTriples`
+contains the exclusion `Tnnn`, the three pair witnesses `Tnnn_pairs`, and,
+where the exclusion uses failure of CH, the bundle `TnnnSplit` relating both
+directions to the checked CH models. Regenerate the proof modules with
+`uv run notes/forbidden-triples/generate.py` from the repository root.
+
+`Spaces/OpenLongRayUpper.lean` treats the upper set topology on the open long ray.
+`Spaces/SpecialLuzinMenger.lean` and `Theorems/SpecialLuzinProduct.lean` show
+under CH that a metrizable Menger space can fail the ω-Menger property
+and have a non-Menger square.
+
 ## Files
 
 - `TopologyByExample/Sanity.lean`: trivial instance-search facts that check the toolchain.

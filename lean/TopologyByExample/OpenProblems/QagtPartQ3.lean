@@ -1631,7 +1631,7 @@ def HrusakShibakovPrecompactSeqGroupOnIntFrechetZfc : Prop :=
     IsPrecompactGroup G → T2Space G → SequentialSpace G → FrechetUrysohnSpace G
 
 /-- Countable regular space not embeddable in any sequential group [qagt-v41n1-p29-hrusak,
-Question 20(a), p. 13; Type A (ZFC)]. Does there exist in ZFC a countable regular `T₁` space that
+Question 20(a), p. 41; Type A (ZFC)]. Does there exist in ZFC a countable regular `T₁` space that
 does not embed into any sequential Hausdorff topological group? -/
 def HrusakShibakovCountableRegularNotEmbedInSeqGroupZfc : Prop :=
   ∃ (X : Type) (_ : TopologicalSpace X),
@@ -1640,7 +1640,7 @@ def HrusakShibakovCountableRegularNotEmbedInSeqGroupZfc : Prop :=
       IsTopologicalGroup G ∧ T2Space G ∧ SequentialSpace G ∧ IsEmbedding e
 
 /-- Normal space not embeddable in any sequential group [qagt-v41n1-p29-hrusak, Question 20(b),
-p. 13; Type A (ZFC)]. Does there exist in ZFC a normal `T₁` space that does not embed into any
+p. 41; Type A (ZFC)]. Does there exist in ZFC a normal `T₁` space that does not embed into any
 sequential Hausdorff topological group? -/
 def HrusakShibakovNormalNotEmbedInSeqGroupZfc : Prop :=
   ∃ (X : Type) (_ : TopologicalSpace X),
@@ -1649,7 +1649,7 @@ def HrusakShibakovNormalNotEmbedInSeqGroupZfc : Prop :=
       IsTopologicalGroup G ∧ T2Space G ∧ SequentialSpace G ∧ IsEmbedding e
 
 /-- First-countable regular space not embeddable in any sequential group [qagt-v41n1-p29-hrusak,
-Question 20(c), p. 13; Type A (ZFC)]. Does there exist in ZFC a first-countable regular `T₁`
+Question 20(c), p. 41; Type A (ZFC)]. Does there exist in ZFC a first-countable regular `T₁`
 space that does not embed into any sequential Hausdorff topological group? -/
 def HrusakShibakovFirstCountableRegularNotEmbedInSeqGroupZfc : Prop :=
   ∃ (X : Type) (_ : TopologicalSpace X),
@@ -2859,5 +2859,46 @@ Type A (ZFC)]. Is every closed subset `X` of the Hilbert cube `[0, 1]^ℕ` with 
 groupwise embedded in `[0, 1]^ℕ`? -/
 def ArhangelskiiVanMillHilbertCubeNowhereDenseClosedGroupwise : Prop :=
   ∀ X : Set (ℕ → Set.Icc (0 : ℝ) 1), IsClosed X → interior X = ∅ → IsGroupwiseEmbedded X
+
+/-! ### Follow-up: Fréchet–Urysohn and sequential spaces not embeddable in sequential groups -/
+
+/-- Countable regular Fréchet–Urysohn space not embeddable in any sequential group
+[qagt-v41n1-p29-hrusak, Question 20(a) for Fréchet–Urysohn spaces, p. 41; Type A (ZFC)]. Does
+there exist in ZFC a countable regular `T₁` Fréchet–Urysohn space that does not embed into any
+sequential Hausdorff topological group? -/
+def HrusakShibakovCountableRegularFrechetNotEmbedInSeqGroupZfc : Prop :=
+  ∃ (X : Type) (_ : TopologicalSpace X),
+    Countable X ∧ RegularSpace X ∧ T1Space X ∧ FrechetUrysohnSpace X ∧
+    ¬ ∃ (G : Type) (_ : Group G) (_ : TopologicalSpace G) (e : X → G),
+      IsTopologicalGroup G ∧ T2Space G ∧ SequentialSpace G ∧ IsEmbedding e
+
+/-- Countable regular sequential space not embeddable in any sequential group
+[qagt-v41n1-p29-hrusak, Question 20(a) for sequential spaces, p. 41; Type A (ZFC)]. Does there
+exist in ZFC a countable regular `T₁` sequential space that does not embed into any sequential
+Hausdorff topological group? -/
+def HrusakShibakovCountableRegularSequentialNotEmbedInSeqGroupZfc : Prop :=
+  ∃ (X : Type) (_ : TopologicalSpace X),
+    Countable X ∧ RegularSpace X ∧ T1Space X ∧ SequentialSpace X ∧
+    ¬ ∃ (G : Type) (_ : Group G) (_ : TopologicalSpace G) (e : X → G),
+      IsTopologicalGroup G ∧ T2Space G ∧ SequentialSpace G ∧ IsEmbedding e
+
+/-- Normal Fréchet–Urysohn space not embeddable in any sequential group [qagt-v41n1-p29-hrusak,
+Question 20(b) for Fréchet–Urysohn spaces, p. 41; Type A (ZFC)]. Does there exist in ZFC a
+normal `T₁` Fréchet–Urysohn space that does not embed into any sequential Hausdorff topological
+group? -/
+def HrusakShibakovNormalFrechetNotEmbedInSeqGroupZfc : Prop :=
+  ∃ (X : Type) (_ : TopologicalSpace X),
+    NormalSpace X ∧ T1Space X ∧ FrechetUrysohnSpace X ∧
+    ¬ ∃ (G : Type) (_ : Group G) (_ : TopologicalSpace G) (e : X → G),
+      IsTopologicalGroup G ∧ T2Space G ∧ SequentialSpace G ∧ IsEmbedding e
+
+/-- Normal sequential space not embeddable in any sequential group [qagt-v41n1-p29-hrusak,
+Question 20(b) for sequential spaces, p. 41; Type A (ZFC)]. Does there exist in ZFC a normal
+`T₁` sequential space that does not embed into any sequential Hausdorff topological group? -/
+def HrusakShibakovNormalSequentialNotEmbedInSeqGroupZfc : Prop :=
+  ∃ (X : Type) (_ : TopologicalSpace X),
+    NormalSpace X ∧ T1Space X ∧ SequentialSpace X ∧
+    ¬ ∃ (G : Type) (_ : Group G) (_ : TopologicalSpace G) (e : X → G),
+      IsTopologicalGroup G ∧ T2Space G ∧ SequentialSpace G ∧ IsEmbedding e
 
 end TopologyByExample.OpenProblems.QagtPartQ3

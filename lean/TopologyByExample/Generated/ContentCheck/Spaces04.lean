@@ -96,12 +96,14 @@ public import TopologyByExample.Theorems.ArcConnectedness
 public import TopologyByExample.Theorems.ArcTransfers
 public import TopologyByExample.Theorems.BaloghCantorBouquetMainClosures
 public import TopologyByExample.Theorems.BelowMeasurable
+public import TopologyByExample.Theorems.BingExampleGShrinking
 public import TopologyByExample.Theorems.BingSupport
 public import TopologyByExample.Theorems.BlockPermutations
 public import TopologyByExample.Theorems.BoundedClosedHausdorff
 public import TopologyByExample.Theorems.BouquetClassical
 public import TopologyByExample.Theorems.BouquetClassicalProfiles
 public import TopologyByExample.Theorems.ButterflyArcs
+public import TopologyByExample.Theorems.ButterflySemimetrizable
 public import TopologyByExample.Theorems.CWComplexProperties
 public import TopologyByExample.Theorems.CWSphereObstruction
 public import TopologyByExample.Theorems.CantorBendixsonRank
@@ -210,6 +212,7 @@ public import TopologyByExample.Theorems.MysiorMetacompact
 public import TopologyByExample.Theorems.NetworkValues
 public import TopologyByExample.Theorems.Networks
 public import TopologyByExample.Theorems.OnePointWithTop
+public import TopologyByExample.Theorems.OpenExtensionNetworkTransfers
 public import TopologyByExample.Theorems.OpenNatExtension
 public import TopologyByExample.Theorems.OpenProblemSpaceProperties
 public import TopologyByExample.Theorems.OrderCountablyMetacompact
@@ -236,6 +239,7 @@ public import TopologyByExample.Theorems.PrueferPart01
 public import TopologyByExample.Theorems.RayExtensions
 public import TopologyByExample.Theorems.Realcompact
 public import TopologyByExample.Theorems.RearrangementNumber.Riemann
+public import TopologyByExample.Theorems.Refinements
 public import TopologyByExample.Theorems.RegularOpenAlgebra
 public import TopologyByExample.Theorems.RightOrderOmegaOneTailBounded
 public import TopologyByExample.Theorems.RightOrderOmegaOneTailClosures
@@ -424,6 +428,9 @@ example : TopologyByExample.ScatteredSpace TopologyByExample.BingExampleG.Space 
 -- bing-example-g: sequentially-discrete = false
 example : ¬(TopologyByExample.SequentiallyDiscreteSpace TopologyByExample.BingExampleG.Space) :=
     TopologyByExample.Theorems.T1BiconnectedBingMainClosures.BingExampleG.not_sequentiallyDiscreteSpace
+-- bing-example-g: shrinking = true
+example : TopologyByExample.ShrinkingSpace TopologyByExample.BingExampleG.Space :=
+    TopologyByExample.BingExampleG.shrinkingSpace
 -- bing-example-g: weakly-locally-compact = false
 example : ¬(WeaklyLocallyCompactSpace TopologyByExample.BingExampleG.Space) :=
     TopologyByExample.BingExampleG.not_weaklyLocallyCompactSpace
@@ -538,6 +545,9 @@ example : HereditarilyLindelofSpace TopologyByExample.Butterfly :=
 -- butterfly-space: locally-arc-connected = true
 example : TopologyByExample.LocallyArcConnectedSpace TopologyByExample.Butterfly :=
     TopologyByExample.Butterfly.locallyArcConnectedSpace
+-- butterfly-space: monotonically-normal = true
+example : TopologyByExample.MonotonicallyNormalSpace TopologyByExample.Butterfly :=
+    TopologyByExample.SatV2.monotonicallyNormal_butterfly
 -- butterfly-space: path-connected = true
 example : TopologyByExample.PathPreconnectedSpace TopologyByExample.Butterfly :=
     TopologyByExample.Butterfly.pathPreconnectedSpace
@@ -547,6 +557,9 @@ example : RegularSpace TopologyByExample.Butterfly :=
 -- butterfly-space: second-countable = false
 example : ¬(SecondCountableTopology TopologyByExample.Butterfly) :=
     TopologyByExample.Butterfly.not_secondCountableTopology
+-- butterfly-space: semimetrizable = true
+example : TopologyByExample.Develop.Semi TopologyByExample.Butterfly :=
+    TopologyByExample.SatV2.semi_butterfly
 -- butterfly-space: separable = true
 example : TopologicalSpace.SeparableSpace TopologyByExample.Butterfly :=
     TopologyByExample.Butterfly.separableSpace
@@ -897,6 +910,9 @@ example : ¬(TopologyByExample.ClosedRetracts (TopologyByExample.UltrafilterTopo
 -- free-ultrafilter-topology: countable-endomorphisms = false
 example : ¬(TopologyByExample.CountableEndomorphisms (TopologyByExample.UltrafilterTopology (Filter.hyperfilter ℕ))) :=
     TopologyByExample.MoreEndomorphisms.ultrafilter (Filter.hyperfilter ℕ)
+-- free-ultrafilter-topology: countable-pi-weight = false
+example : ¬(TopologyByExample.CountablePiWeight (TopologyByExample.UltrafilterTopology (Filter.hyperfilter ℕ))) :=
+    TopologyByExample.SatX3.not_countablePiWeight_hyperfilter
 -- free-ultrafilter-topology: countable = true
 example : Countable (TopologyByExample.UltrafilterTopology (Filter.hyperfilter ℕ)) :=
     inferInstance

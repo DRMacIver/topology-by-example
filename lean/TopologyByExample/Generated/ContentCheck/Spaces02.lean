@@ -96,6 +96,7 @@ public import TopologyByExample.Spaces.RightOrderOmegaOneTailSpaces
 public import TopologyByExample.Spaces.RigidContinuumCube
 public import TopologyByExample.Spaces.RigidTreeProperties
 public import TopologyByExample.Spaces.ScatteredDoubleSolomon
+public import TopologyByExample.Spaces.SequenceLinePreimageInBetaD
 public import TopologyByExample.Spaces.SineCurves
 public import TopologyByExample.Spaces.SmallFedorchuk
 public import TopologyByExample.Spaces.SolomonCovering
@@ -3460,6 +3461,29 @@ example : ¬(TopologicalSpace.SeparableSpace TopologyByExample.Spaces.OrderedTre
 -- rigid-ordered-tree: weight-at-most-c = false
 example : ¬(TopologyByExample.WeightAtMostContinuum TopologyByExample.Spaces.OrderedTree.X) :=
     TopologyByExample.Spaces.OrderedTree.notWeight
+-- sequence-line-preimage-in-beta-d
+noncomputable example : TopologicalSpace TopologyByExample.SequenceLinePreimageInBetaD := inferInstance
+-- sequence-line-preimage-in-beta-d: cardinality-less-than-c = false
+example : ¬(Cardinal.mk TopologyByExample.SequenceLinePreimageInBetaD < Cardinal.continuum) :=
+    TopologyByExample.SequenceLinePreimageInBetaD.not_mk_lt_continuum
+-- sequence-line-preimage-in-beta-d: countably-metacompact = false
+example : ¬(TopologyByExample.CountablyMetacompactSpace TopologyByExample.SequenceLinePreimageInBetaD) :=
+    TopologyByExample.SequenceLinePreimageInBetaD.not_countablyMetacompactSpace
+-- sequence-line-preimage-in-beta-d: extremally-disconnected = true
+example : ExtremallyDisconnected TopologyByExample.SequenceLinePreimageInBetaD :=
+    TopologyByExample.SequenceLinePreimageInBetaD.extremallyDisconnected
+-- sequence-line-preimage-in-beta-d: locally-compact = true
+example : LocallyCompactSpace TopologyByExample.SequenceLinePreimageInBetaD :=
+    TopologyByExample.SequenceLinePreimageInBetaD.locallyCompactSpace
+-- sequence-line-preimage-in-beta-d: pseudocompact = false
+example : ¬(TopologyByExample.PseudocompactSpace TopologyByExample.SequenceLinePreimageInBetaD) :=
+    TopologyByExample.SequenceLinePreimageInBetaD.not_pseudocompactSpace
+-- sequence-line-preimage-in-beta-d: t2 = true
+example : T2Space TopologyByExample.SequenceLinePreimageInBetaD :=
+    TopologyByExample.SequenceLinePreimageInBetaD.t2Space
+-- Condition nonempty of sequence-line-preimage-in-beta-d
+example : Nonempty TopologyByExample.SequenceLinePreimageInBetaD :=
+    inferInstance
 -- small-fedorchuk
 noncomputable example (required_pos_diamond : TopologyByExample.OrdinalCombinatorics.Diamond) : TopologicalSpace (TopologyByExample.SmallFedorchuk.Space required_pos_diamond) := inferInstance
 -- small-fedorchuk: anticompact = true

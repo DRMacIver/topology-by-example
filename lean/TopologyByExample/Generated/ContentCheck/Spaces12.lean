@@ -76,6 +76,7 @@ public import TopologyByExample.Spaces.IrrationalCoordinateCategory
 public import TopologyByExample.Spaces.IrrationalCoordinatePlane
 public import TopologyByExample.Spaces.IrrationalCoordinateProperties
 public import TopologyByExample.Spaces.LeftRay
+public import TopologyByExample.Spaces.LevelledHullCodedCylinder
 public import TopologyByExample.Spaces.LexicographicSquare
 public import TopologyByExample.Spaces.LiphamLocallyConnectedWitnesses
 public import TopologyByExample.Spaces.LongLexicographicOrder
@@ -1741,6 +1742,26 @@ example : ¬(TopologyByExample.TrivialFirstHomologySpace TopologyByExample.Klein
     TopologyByExample.KleinProducts.Sphere.stickFirst
 -- Condition nonempty of klein-bottle-cross-sphere-stick
 example : Nonempty TopologyByExample.KleinProducts.Sphere.Stick :=
+    inferInstance
+-- levelled-finite-set-hull-coded-cylinder
+noncomputable example : TopologicalSpace TopologyByExample.SatSQ.LevelledHullCodedCylinder := inferInstance
+-- levelled-finite-set-hull-coded-cylinder: core-compact = true
+example : TopologyByExample.CoreCompactSpace TopologyByExample.SatSQ.LevelledHullCodedCylinder :=
+    inferInstance
+-- levelled-finite-set-hull-coded-cylinder: hyperconnected = false
+example : ¬(PreirreducibleSpace TopologyByExample.SatSQ.LevelledHullCodedCylinder) :=
+    TopologyByExample.SatSQ.LevelledHullCodedCylinder.not_preirreducibleSpace
+-- levelled-finite-set-hull-coded-cylinder: t0 = true
+example : T0Space TopologyByExample.SatSQ.LevelledHullCodedCylinder :=
+    inferInstance
+-- levelled-finite-set-hull-coded-cylinder: ultraconnected = true
+example : TopologyByExample.UltraconnectedSpace TopologyByExample.SatSQ.LevelledHullCodedCylinder :=
+    inferInstance
+-- levelled-finite-set-hull-coded-cylinder: weakly-locally-compact = false
+example : ¬(WeaklyLocallyCompactSpace TopologyByExample.SatSQ.LevelledHullCodedCylinder) :=
+    TopologyByExample.SatSQ.LevelledHullCodedCylinder.not_weaklyLocallyCompactSpace
+-- Condition nonempty of levelled-finite-set-hull-coded-cylinder
+example : Nonempty TopologyByExample.SatSQ.LevelledHullCodedCylinder :=
     inferInstance
 -- lexicographic-interval-cantor
 noncomputable example : TopologicalSpace TopologyByExample.LexicographicIntervalCantor.Space := inferInstance

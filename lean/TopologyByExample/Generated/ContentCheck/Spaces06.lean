@@ -239,6 +239,7 @@ public import TopologyByExample.Theorems.LocalOrder
 public import TopologyByExample.Theorems.LocalProperties
 public import TopologyByExample.Theorems.LongOrderArcs
 public import TopologyByExample.Theorems.LowerSetTopology
+public import TopologyByExample.Theorems.MadPsiDevelopable
 public import TopologyByExample.Theorems.MediumCluster10MainClosures
 public import TopologyByExample.Theorems.MediumCluster2MainClosures
 public import TopologyByExample.Theorems.MediumCluster3MainClosures
@@ -2150,6 +2151,9 @@ example : TopologyByExample.CountablyMetacompactSpace TopologyByExample.MADPsiSp
 -- mad-psi-space: countably-paracompact = false
 example : ¬(TopologyByExample.CountablyParacompactSpace TopologyByExample.MADPsiSpace) :=
     TopologyByExample.MADPsiSpace.not_countablyParacompactSpace
+-- mad-psi-space: developable = true
+example : TopologyByExample.Develop.Developable TopologyByExample.MADPsiSpace :=
+    TopologyByExample.SatX2.developable_psiSpace
 -- mad-psi-space: first-countable = true
 example : FirstCountableTopology TopologyByExample.MADPsiSpace :=
     inferInstance
