@@ -11,3 +11,4 @@ notes: >-
   is Alexandrov. If an intersection of opens fails to be open, a countable
   subset of its complement accumulates inside it. Intersecting one open set
   per witness point rules this out. First countability implies sequentiality.
+points: 10

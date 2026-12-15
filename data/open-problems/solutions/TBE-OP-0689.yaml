@@ -1,0 +1,15 @@
+problem_id: TBE-OP-0689
+resolution: disproved
+date: '2026-12-14'
+contributor: Evgenii Pavlov
+github: ep599
+agent: Codex
+model: GPT-6
+lean_declaration: TopologyByExample.OpenProblems.Solutions.Comfort.op0689
+points: 180
+notes: >-
+  Separate the two preorders. A compact group built from counterexample
+  sequences tests the group implication. Lift an ultrafilter limit in that
+  group to q while avoiding all maps from q to a chosen weak P-point p.
+  Deleting p from βℕ gives a q-compact Tychonoff space that fails
+  p-compactness.

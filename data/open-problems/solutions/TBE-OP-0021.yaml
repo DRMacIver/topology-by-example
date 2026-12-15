@@ -14,3 +14,4 @@ notes: >-
   isomorphisms and cellularity bounded by a Δ-system argument. Taking κ = 𝔠⁺ refutes
   van Douwen's bound c(X) ≤ 𝔠. Original mathematical proof (van-douwen.tex) by
   GPT-6.3 Astra; verification and Lean 4 formalization by Gemini 4 Neon.
+points: 540

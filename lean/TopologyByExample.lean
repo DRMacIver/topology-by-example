@@ -404,6 +404,7 @@ public import TopologyByExample.Spaces.CountableCoreProfile
 public import TopologyByExample.Spaces.CountableDeletionApex
 public import TopologyByExample.Spaces.CountableMetricHedgehog
 public import TopologyByExample.Spaces.CountableScottLattice
+public import TopologyByExample.Spaces.CountableUltrafilterGroup
 public import TopologyByExample.Spaces.CountableSubsetsOmegaOne
 public import TopologyByExample.Spaces.CrossFan
 public import TopologyByExample.Spaces.CubeCovering
@@ -506,6 +507,7 @@ public import TopologyByExample.Spaces.FranklinRajagopalanPower
 public import TopologyByExample.Spaces.FranklinRajagopalanPowerNormal
 public import TopologyByExample.Spaces.FranklinRajagopalanSums
 public import TopologyByExample.Spaces.FreeUltrafilterTopology
+public import TopologyByExample.Spaces.KInterval
 public import TopologyByExample.Spaces.HomogeneousCellularity.CardinalInvariants
 public import TopologyByExample.Spaces.MarkedWordSpace
 public import TopologyByExample.Spaces.NonseparableRigidCW
@@ -1162,6 +1164,7 @@ public import TopologyByExample.Theorems.CompactAbelianAction
 public import TopologyByExample.Theorems.CompactAbelianFinite
 public import TopologyByExample.Theorems.CompactAvoidance
 public import TopologyByExample.Theorems.CompactBiconnectedAndIndiscreteTransfers
+public import TopologyByExample.Theorems.ContinuumSequentialFanWeight
 public import TopologyByExample.Theorems.CompactComponentSumRealisation
 public import TopologyByExample.Theorems.CorkscrewMillerMainClosures
 public import TopologyByExample.Theorems.CorsonCompactGroups

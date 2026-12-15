@@ -13,3 +13,4 @@ notes: >
   Formalizes the Banach category theorem (Banach 1930, Oxtoby Thm. 16.1: an arbitrary union of
   open meagre sets is meagre) in `TopologyByExample/Theorems/BanachCategory.lean` and deduces
   that every homogeneous second-category space is a Baire space, refuting `TBE-OP-11023`.
+points: 10
