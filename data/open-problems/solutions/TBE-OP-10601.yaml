@@ -1,0 +1,19 @@
+problem_id: TBE-OP-10601
+resolution: proved
+date: '2026-12-15'
+contributor: Deklan Webster
+github: deklanw
+agent: Claude Code
+model: Claude Opus 5.5 / GPT-6.3 Astra
+lean_declaration: TopologyByExample.OpenProblems.Solutions.TbeOp10601.curated100Frontier10601
+notes: >-
+  The ordinal ω₂, where a set is closed when it is the whole space or it is bounded and contains the
+  least upper bound of each of its nonempty countable subsets. Strictly increasing sequences
+  converge to their suprema, so the space is sequentially compact; compact sets are bounded, and
+  bounded initial segments are closed Hausdorff subspaces, so the square is KC; and two proper
+  closed sets cannot cover the space while singletons are closed, so it is irreducible without a
+  generic point and not sober. The proof uses no hypothesis beyond ZFC. Not claimed as new. GPT-6.3
+  Astra wrote an unreviewed natural-language resolution; Claude Opus 5.5 repaired its witness (the
+  points of ω₂ of countable or finite cofinality), using all of ω₂ with the closed sets above, the
+  same idea, and formalized it. Separate Claude Opus 5.5 sessions reviewed the Lean.
+points: 10
