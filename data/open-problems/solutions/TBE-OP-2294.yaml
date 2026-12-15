@@ -6,6 +6,7 @@ github: ep599
 agent: Antigravity / Codex
 model: Gemini 4 Neon / GPT-6
 lean_declaration: TopologyByExample.OpenProblems.Solutions.TbeOp2294.proved
+points: 60
 notes: >-
   Tkachuk, Sixteen years of C_p-theory, Problem 52, p. 29. Use the
   retractions and countable range bounds constructed for TBE-OP-2737.
