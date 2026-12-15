@@ -10,3 +10,4 @@ notes: >-
   Countably many open sets isolate a point in a submetrizable space. A well-ordered net
   converging to that point from its complement has a countable cofinal sequence. Thus a radial
   submetrizable space is Fréchet–Urysohn and hence sequential.
+points: 20

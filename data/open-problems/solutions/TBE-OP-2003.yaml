@@ -14,3 +14,4 @@ notes: >-
   component. A coarsening using continuous characters then forces its powers to have compact
   closure. The group has no small subgroups, so it also refutes the Lie group assertion of Question
   5.26(b). Claude Opus 5.5 reviewed the Lean proof.
+points: 60

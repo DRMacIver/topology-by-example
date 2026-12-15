@@ -1,0 +1,12 @@
+problem_id: TBE-OP-8920
+resolution: proved
+date: "2026-12-14"
+contributor: "David R. MacIver"
+github: DRMacIver
+agent: "Claude Code"
+model: "Claude Opus 5.5"
+lean_declaration: TopologyByExample.OpenProblems.Solutions.CuratedWitnesses.RigidOrderedTree.op8920
+notes: >-
+  Witness: the rigid ordered tree, which is rigid and linearly orderable (hence radial) but not
+  countably tight, so neither sequential nor first-countable.
+points: 10

@@ -51,4 +51,19 @@ noncomputable def topPiCharacterAt (X : Type u) [TopologicalSpace X] (x : X) : C
 noncomputable def topPiCharacter (X : Type u) [TopologicalSpace X] : Cardinal.{u} :=
   ⨆ x : X, topPiCharacterAt X x
 
+/-- The *weight* `w(X)` of a topological space: the minimum cardinality of a topological basis
+(the raw, unfloored cardinal given by `sInf`). -/
+noncomputable def topWeight (X : Type u) [TopologicalSpace X] : Cardinal.{u} :=
+  sInf {κ : Cardinal.{u} | ∃ B : Set (Set X), IsTopologicalBasis B ∧ #B = κ}
+
+/-- The *cellularity* `c(X)` (Souslin number): the supremum of cardinalities of pairwise
+disjoint families of nonempty open sets. -/
+noncomputable def topCellularity (X : Type u) [TopologicalSpace X] : Cardinal.{u} :=
+  sSup {κ : Cardinal.{u} | ∃ 𝒰 : Set (Set X),
+    (∀ U ∈ 𝒰, IsOpen U ∧ U.Nonempty) ∧ 𝒰.PairwiseDisjoint id ∧ #𝒰 = κ}
+
+/-- The *extent* `e(X)`: supremum of cardinalities of closed discrete subspaces of `X`. -/
+noncomputable def topExtent (X : Type u) [TopologicalSpace X] : Cardinal.{u} :=
+  sSup {κ : Cardinal.{u} | ∃ D : Set X, IsClosed D ∧ IsDiscrete D ∧ #D = κ}
+
 end TopologyByExample.OpenProblems

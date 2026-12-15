@@ -10,3 +10,4 @@ notes: >-
   In the example of TBE-OP-0442, the two coordinate functions of a plane projection give one point
   of the square for each index below ω₂. They form a discrete subspace, so the hereditary Lindelöf
   degree of the square is at least ℵ₂. Claude Opus 5.5 reviewed the Lean proof.
+points: 180

@@ -10,3 +10,4 @@ notes: >-
   Quotient the interval by equality of path values. Uniqueness of sequential limits makes this
   quotient Hausdorff. An arc between distinct endpoint classes gives an injective path between
   the original endpoints, staying in the path image.
+points: 10

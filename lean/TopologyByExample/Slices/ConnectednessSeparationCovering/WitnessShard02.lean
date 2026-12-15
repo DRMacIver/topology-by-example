@@ -25,11 +25,16 @@ import TopologyByExample.Spaces.BernsteinConnectedSet
 public import TopologyByExample.Spaces.BernsteinTPDCorkscrew
 public import TopologyByExample.Spaces.BiconnectedBridgeParacompactProfiles
 public import TopologyByExample.Spaces.BiconnectedBridgeProfiles
+import TopologyByExample.Spaces.CWThetaProductsCircle
+import TopologyByExample.Spaces.CWWild
+import TopologyByExample.Spaces.CWWildCylinder
+import TopologyByExample.Spaces.CWWildOrbits
 public import TopologyByExample.Spaces.CantorSet
 public import TopologyByExample.Spaces.CofiniteChains
 import TopologyByExample.Spaces.CollapsedBernstein
 public import TopologyByExample.Spaces.CollapsedErdosInfinity
 public import TopologyByExample.Spaces.CompleteErdosInfinity
+import TopologyByExample.Spaces.CompleteErdosInfinityHomeomorphisms
 public import TopologyByExample.Spaces.CompleteErdosInfinityProperties
 public import TopologyByExample.Spaces.DeletedOrdinalProperties
 public import TopologyByExample.Spaces.DeletedOrdinalSquare
@@ -70,6 +75,7 @@ public import TopologyByExample.Spaces.RadialPlane
 import TopologyByExample.Spaces.RayExtensionBernsteinCone
 import TopologyByExample.Spaces.RealLine
 public import TopologyByExample.Spaces.RightOrderOmegaOneTailSpaces
+public import TopologyByExample.Spaces.RudinBoxHomeomorphisms
 public import TopologyByExample.Spaces.RudinPart01
 public import TopologyByExample.Spaces.RudinPart02
 public import TopologyByExample.Spaces.RudinPart03
@@ -80,6 +86,7 @@ public import TopologyByExample.Spaces.SplitIntervalPseudoArc
 public import TopologyByExample.Spaces.StationaryGraphQuotients
 public import TopologyByExample.Spaces.SuslinCantorCone
 public import TopologyByExample.Spaces.ThomasCorkscrew
+public import TopologyByExample.Spaces.TsabanDSpace
 public import TopologyByExample.Spaces.TwoLimitSequence
 public import TopologyByExample.Spaces.UltrafilterCorkscrewTreeSpaces
 import TopologyByExample.Theorems.AlexandrovSpaces
@@ -96,9 +103,12 @@ import TopologyByExample.Theorems.CocountableTopology
 import TopologyByExample.Theorems.CofiniteTopology
 import TopologyByExample.Theorems.CoherentOpenUnion
 import TopologyByExample.Theorems.CollectionwiseNormal
+import TopologyByExample.Theorems.CompactAbelian.ProductChars
 import TopologyByExample.Theorems.CompactPathlessCone
 import TopologyByExample.Theorems.CompactnessVariants
 import TopologyByExample.Theorems.CompleteProperties
+import TopologyByExample.Theorems.CompletelyNormalCoherent
+import TopologyByExample.Theorems.ConeIntegers
 public import TopologyByExample.Theorems.Connectedness
 import TopologyByExample.Theorems.ConnectednessExtremes
 import TopologyByExample.Theorems.CorkscrewMillerMainClosures
@@ -122,6 +132,7 @@ import TopologyByExample.Theorems.DowkerAlephTwo.Topology
 import TopologyByExample.Theorems.Effros
 import TopologyByExample.Theorems.ErdosInfinityFixed
 import TopologyByExample.Theorems.ExcludedPointTopologies
+import TopologyByExample.Theorems.ExtremallyDisconnectedOrder
 import TopologyByExample.Theorems.FilterAttachment
 import TopologyByExample.Theorems.FortSpaces
 import TopologyByExample.Theorems.FortissimoSpaces
@@ -140,6 +151,7 @@ import TopologyByExample.Theorems.KappaDowker.Normal
 import TopologyByExample.Theorems.LinesWithOrigins
 import TopologyByExample.Theorems.LinkedFilterRecursion
 import TopologyByExample.Theorems.LiphamCompactAndT2Harvest
+import TopologyByExample.Theorems.LocalHomotopy
 import TopologyByExample.Theorems.LowerSetTopology
 import TopologyByExample.Theorems.MediumCluster4MainClosures
 public import TopologyByExample.Theorems.Metacompactness
@@ -151,6 +163,7 @@ import TopologyByExample.Theorems.Morita.ChibaPrzymusinskiRudin.BingSpace
 import TopologyByExample.Theorems.Morita.MichaelType
 import TopologyByExample.Theorems.OnePointWithTop
 import TopologyByExample.Theorems.OpenNatExtension
+import TopologyByExample.Theorems.OrderCountablyMetacompact
 import TopologyByExample.Theorems.PSpaces
 import TopologyByExample.Theorems.PSpacesPermanence
 import TopologyByExample.Theorems.Paracompactness
@@ -167,6 +180,7 @@ import TopologyByExample.Theorems.PrueferPart01
 import TopologyByExample.Theorems.RayExtensions
 import TopologyByExample.Theorems.Realcompact
 import TopologyByExample.Theorems.RearrangementNumber.Riemann
+import TopologyByExample.Theorems.RegularOpenAlgebra
 import TopologyByExample.Theorems.RightOrderOmegaOneTailClosures
 public import TopologyByExample.Theorems.RightOrderSourceRepresentatives
 import TopologyByExample.Theorems.Separation
@@ -179,6 +193,7 @@ import TopologyByExample.Theorems.SigmaDiscreteBase
 import TopologyByExample.Theorems.SigmaLocallyFiniteBase
 import TopologyByExample.Theorems.SingularHomologyMayerVietoris
 import TopologyByExample.Theorems.SlitCompletion
+import TopologyByExample.Theorems.SmallCardinalityLargeWeight
 import TopologyByExample.Theorems.SmallClasses
 import TopologyByExample.Theorems.StationaryGraphTail
 import TopologyByExample.Theorems.StationaryGraphTightness
@@ -4244,8 +4259,12 @@ private theorem factS4S6GODWJAOO : ¬(DiscreteTopology (spR5IDEMSDPGYV)) :=
   propLogicFV2LFWBCLOWO _ _ _ Shared00.factQOX35KY5ZHXA («conditional_rule.sum-discrete» (X := (TopologyByExample.OmegaOne)) (Y := (ℕ → (TopologyByExample.TwoLimitSequence))))
 private theorem factBQ7ZK5UOQ6NQ : ¬(PreconnectedSpace (spR5IDEMSDPGYV)) :=
   propLogicT6Q6UI2ZKA6R _ _ _ fact2E5TFJORIVIJ factS4S6GODWJAOO (fun _ _ ↦ «conditional_rule.connected-totally-disconnected-implies-discrete» (X := (spR5IDEMSDPGYV)))
+private theorem factKPMLXDWXX3LF : ¬(TopologyByExample.LocalHomotopy.OpenPathComponents ((ℕ → (TopologyByExample.TwoLimitSequence)))) :=
+  propLogic7P4VMALEVM6E _ _ _ Shared00.factSMQ363R73QBR Shared00.factQOX35KY5ZHXA (fun _ h2 ↦ «conditional_rule.totally-path-disconnected-open-path-components-implies-discrete» (X := (ℕ → (TopologyByExample.TwoLimitSequence))) (h2 := h2))
+private theorem factQUAFU7PRB7YT : ¬(TopologyByExample.LocalHomotopy.OpenPathComponents ((spR5IDEMSDPGYV))) :=
+  propLogicFV2LFWBCLOWO _ _ _ factKPMLXDWXX3LF («conditional_rule.sum-open-path-components» (X := (TopologyByExample.OmegaOne)) (Y := (ℕ → (TopologyByExample.TwoLimitSequence))))
 private theorem factXMWAUZKJLXW7 : ¬(TopologyByExample.PathPreconnectedSpace (spR5IDEMSDPGYV)) :=
-  propLogicBTI3WTX5LYSO _ _ factBQ7ZK5UOQ6NQ (fun _ ↦ «conditional_rule.path-connected-implies-connected» (X := (spR5IDEMSDPGYV)))
+  propLogicBTI3WTX5LYSO _ _ factQUAFU7PRB7YT (fun _ ↦ «conditional_rule.path-connected-implies-open-path-components» (X := (spR5IDEMSDPGYV)))
 private theorem factEMLTZSYYSI5J : ¬(TopologyByExample.ArcConnectedSpace (spR5IDEMSDPGYV)) :=
   propLogicHSOW4744KAQM _ _ factXMWAUZKJLXW7 (fun _ ↦ «conditional_rule.arc-connected-implies-path-connected» (X := (spR5IDEMSDPGYV)))
 private theorem factZLLZ75IPFZLU : ¬(LocallyConnectedSpace (spR5IDEMSDPGYV)) :=
@@ -4299,12 +4318,12 @@ private theorem factCEQTP2TS6K4H : ¬(CompletelyNormalSpace (spXF3AJFUV64FH)) :=
 private theorem fact63IMJTKMJNKM : ¬(PerfectlyNormalSpace (spXF3AJFUV64FH)) :=
   propLogicEORSNBC7IGRK _ _ _ Shared00.factPO3T3NO5PXHH («conditional_rule.sum-perfectly-normal» (X := (WithTopology Bool ⊤)) (Y := (TopologyByExample.MADPsiSpace)))
 private theorem factZHODHQTIT7I4 : ¬(PreconnectedSpace (spXF3AJFUV64FH)) :=
-  have _h3678 : Nonempty (WithTopology Bool ⊤) := conditionF637V35DXUHK
-  have _h3679 : Nonempty TopologyByExample.MADPsiSpace := conditionFVZWT4R3XZNF
-  propLogicR6E4PL2BOPDS _ («conditional_rule.sum-not-connected» (X := (WithTopology Bool ⊤)) (Y := (TopologyByExample.MADPsiSpace)))
-private theorem factNOSCBNZ7OTOQ : ¬(TopologyByExample.PathPreconnectedSpace (spXF3AJFUV64FH)) :=
   have _h3682 : Nonempty (WithTopology Bool ⊤) := conditionF637V35DXUHK
   have _h3683 : Nonempty TopologyByExample.MADPsiSpace := conditionFVZWT4R3XZNF
+  propLogicR6E4PL2BOPDS _ («conditional_rule.sum-not-connected» (X := (WithTopology Bool ⊤)) (Y := (TopologyByExample.MADPsiSpace)))
+private theorem factNOSCBNZ7OTOQ : ¬(TopologyByExample.PathPreconnectedSpace (spXF3AJFUV64FH)) :=
+  have _h3686 : Nonempty (WithTopology Bool ⊤) := conditionF637V35DXUHK
+  have _h3687 : Nonempty TopologyByExample.MADPsiSpace := conditionFVZWT4R3XZNF
   propLogicR6E4PL2BOPDS _ («conditional_rule.sum-not-path-connected» (X := (WithTopology Bool ⊤)) (Y := (TopologyByExample.MADPsiSpace)))
 private theorem factXUV65U4KKZQM : ¬(TopologyByExample.ArcConnectedSpace (spXF3AJFUV64FH)) :=
   propLogicHSOW4744KAQM _ _ factNOSCBNZ7OTOQ (fun _ ↦ «conditional_rule.arc-connected-implies-path-connected» (X := (spXF3AJFUV64FH)))
@@ -4319,8 +4338,8 @@ private theorem factBQQPUJMIABSO : ¬(TopologyByExample.BiconnectedSpace (spXF3A
 private theorem factRANHRAPBNGRR : ¬(TopologyByExample.HasDispersionPoint (spXF3AJFUV64FH)) :=
   propLogicBTI3WTX5LYSO _ _ factBQQPUJMIABSO (fun _ ↦ «conditional_rule.dispersion-point-implies-biconnected» (X := (spXF3AJFUV64FH)))
 private theorem factVKUEVSBOO7I4 : ¬(TopologyByExample.StronglyConnectedSpace (spXF3AJFUV64FH)) :=
-  have _h3698 : Nonempty (WithTopology Bool ⊤) := conditionF637V35DXUHK
-  have _h3699 : Nonempty TopologyByExample.MADPsiSpace := conditionFVZWT4R3XZNF
+  have _h3702 : Nonempty (WithTopology Bool ⊤) := conditionF637V35DXUHK
+  have _h3703 : Nonempty TopologyByExample.MADPsiSpace := conditionFVZWT4R3XZNF
   propLogicR6E4PL2BOPDS _ («conditional_rule.sum-not-strongly-connected» (X := (WithTopology Bool ⊤)) (Y := (TopologyByExample.MADPsiSpace)))
 private theorem fact5ZCWG4FEVCBA : ¬(TopologyByExample.TotallyPathDisconnectedSpace (spXF3AJFUV64FH)) :=
   propLogic6LDRQV7FJAA5 _ _ _ Shared00.factASQC6AUVKPC3 («conditional_rule.sum-totally-path-disconnected» (X := (WithTopology Bool ⊤)) (Y := (TopologyByExample.MADPsiSpace)))
@@ -4349,42 +4368,42 @@ private theorem fact7EXZ66G74HJM : ¬(T0Space ((WithTopology Bool ⊤) ⊕ (Topo
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
 private theorem condition2KHXQHFEUXUJ : Nonempty (ℕ → Bool) := by
-  have h3726 : Nonempty (ℕ → Bool) := inferInstance
-  exact h3726
+  have h3730 : Nonempty (ℕ → Bool) := inferInstance
+  exact h3730
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
 private theorem conditionOEZGTNGLCIMS : Nonempty ((WithTopology Bool ⊤) ⊕ (TopologyByExample.OmegaOne)) := by
-  have h3729 : Nonempty (WithTopology Bool ⊤) := conditionF637V35DXUHK
-  let : Nonempty (WithTopology Bool ⊤) := h3729
-  have h3728 : Nonempty ((WithTopology Bool ⊤) ⊕ (TopologyByExample.OmegaOne)) := inferInstance
-  exact h3728
+  have h3733 : Nonempty (WithTopology Bool ⊤) := conditionF637V35DXUHK
+  let : Nonempty (WithTopology Bool ⊤) := h3733
+  have h3732 : Nonempty ((WithTopology Bool ⊤) ⊕ (TopologyByExample.OmegaOne)) := inferInstance
+  exact h3732
 private theorem factIH64WKYDXH6J : ¬(T0Space (spBMW7ENVMCWJU)) :=
-  have _h3727 : Nonempty (ℕ → Bool) := condition2KHXQHFEUXUJ
-  have _h3730 : Nonempty ((WithTopology Bool ⊤) ⊕ (TopologyByExample.OmegaOne)) := conditionOEZGTNGLCIMS
+  have _h3731 : Nonempty (ℕ → Bool) := condition2KHXQHFEUXUJ
+  have _h3734 : Nonempty ((WithTopology Bool ⊤) ⊕ (TopologyByExample.OmegaOne)) := conditionOEZGTNGLCIMS
   propLogicAHF5TYLWUN4T _ _ _ fact7EXZ66G74HJM («conditional_rule.product-t0» (X := (ℕ → Bool)) (Y := ((WithTopology Bool ⊤) ⊕ (TopologyByExample.OmegaOne))))
 private theorem factTNX5TF3EYF3F : ¬(T1Space ((WithTopology Bool ⊤) ⊕ (TopologyByExample.OmegaOne))) :=
   propLogic6LDRQV7FJAA5 _ _ _ Shared00.factSAH5LEWGYR3K («conditional_rule.sum-t1» (X := (WithTopology Bool ⊤)) (Y := (TopologyByExample.OmegaOne)))
 private theorem factXHJW4KYNNJ3C : ¬(T1Space (spBMW7ENVMCWJU)) :=
-  have _h3735 : Nonempty (ℕ → Bool) := condition2KHXQHFEUXUJ
-  have _h3736 : Nonempty ((WithTopology Bool ⊤) ⊕ (TopologyByExample.OmegaOne)) := conditionOEZGTNGLCIMS
+  have _h3739 : Nonempty (ℕ → Bool) := condition2KHXQHFEUXUJ
+  have _h3740 : Nonempty ((WithTopology Bool ⊤) ⊕ (TopologyByExample.OmegaOne)) := conditionOEZGTNGLCIMS
   propLogicAHF5TYLWUN4T _ _ _ factTNX5TF3EYF3F («conditional_rule.product-t1» (X := (ℕ → Bool)) (Y := ((WithTopology Bool ⊤) ⊕ (TopologyByExample.OmegaOne))))
 private theorem factEILHK4FTIAPD : ¬(T2Space ((WithTopology Bool ⊤) ⊕ (TopologyByExample.OmegaOne))) :=
   propLogic6LDRQV7FJAA5 _ _ _ Shared00.factOVDU2AATGVRE («conditional_rule.sum-t2» (X := (WithTopology Bool ⊤)) (Y := (TopologyByExample.OmegaOne)))
 private theorem factY46R7ZZT3F4Q : ¬(T2Space (spBMW7ENVMCWJU)) :=
-  have _h3741 : Nonempty (ℕ → Bool) := condition2KHXQHFEUXUJ
-  have _h3742 : Nonempty ((WithTopology Bool ⊤) ⊕ (TopologyByExample.OmegaOne)) := conditionOEZGTNGLCIMS
+  have _h3745 : Nonempty (ℕ → Bool) := condition2KHXQHFEUXUJ
+  have _h3746 : Nonempty ((WithTopology Bool ⊤) ⊕ (TopologyByExample.OmegaOne)) := conditionOEZGTNGLCIMS
   propLogicAHF5TYLWUN4T _ _ _ factEILHK4FTIAPD («conditional_rule.product-t2» (X := (ℕ → Bool)) (Y := ((WithTopology Bool ⊤) ⊕ (TopologyByExample.OmegaOne))))
 private theorem factVPJ7F43ZUPD2 : ¬(T25Space ((WithTopology Bool ⊤) ⊕ (TopologyByExample.OmegaOne))) :=
   propLogic6LDRQV7FJAA5 _ _ _ Shared00.factJ5YYMDNKBJA5 («conditional_rule.sum-urysohn» (X := (WithTopology Bool ⊤)) (Y := (TopologyByExample.OmegaOne)))
 private theorem factOX2KRYT5XNPE : ¬(T25Space (spBMW7ENVMCWJU)) :=
-  have _h3747 : Nonempty (ℕ → Bool) := condition2KHXQHFEUXUJ
-  have _h3748 : Nonempty ((WithTopology Bool ⊤) ⊕ (TopologyByExample.OmegaOne)) := conditionOEZGTNGLCIMS
+  have _h3751 : Nonempty (ℕ → Bool) := condition2KHXQHFEUXUJ
+  have _h3752 : Nonempty ((WithTopology Bool ⊤) ⊕ (TopologyByExample.OmegaOne)) := conditionOEZGTNGLCIMS
   propLogicAHF5TYLWUN4T _ _ _ factVPJ7F43ZUPD2 («conditional_rule.product-urysohn» (X := (ℕ → Bool)) (Y := ((WithTopology Bool ⊤) ⊕ (TopologyByExample.OmegaOne))))
 private theorem fact74ETU6INHICI : ¬(TopologyByExample.FunctionallyHausdorffSpace ((WithTopology Bool ⊤) ⊕ (TopologyByExample.OmegaOne))) :=
   propLogic6LDRQV7FJAA5 _ _ _ Shared00.factZUERDMJJGY7S («conditional_rule.sum-functionally-hausdorff» (X := (WithTopology Bool ⊤)) (Y := (TopologyByExample.OmegaOne)))
 private theorem fact5LR7O5RODZAA : ¬(TopologyByExample.FunctionallyHausdorffSpace (spBMW7ENVMCWJU)) :=
-  have _h3753 : Nonempty (ℕ → Bool) := condition2KHXQHFEUXUJ
-  have _h3754 : Nonempty ((WithTopology Bool ⊤) ⊕ (TopologyByExample.OmegaOne)) := conditionOEZGTNGLCIMS
+  have _h3757 : Nonempty (ℕ → Bool) := condition2KHXQHFEUXUJ
+  have _h3758 : Nonempty ((WithTopology Bool ⊤) ⊕ (TopologyByExample.OmegaOne)) := conditionOEZGTNGLCIMS
   propLogicAHF5TYLWUN4T _ _ _ fact74ETU6INHICI («conditional_rule.product-functionally-hausdorff» (X := (ℕ → Bool)) (Y := ((WithTopology Bool ⊤) ⊕ (TopologyByExample.OmegaOne))))
 private theorem factOM3M6GW2VNEM : RegularSpace ((WithTopology Bool ⊤) ⊕ (TopologyByExample.OmegaOne)) :=
   propLogicWZFWVUAVDWQS _ _ _ Shared00.factJANRXGG2O446 Shared00.fact6ISFOM6UJPYQ («conditional_rule.sum-regular» (X := (WithTopology Bool ⊤)) (Y := (TopologyByExample.OmegaOne)))
@@ -4405,33 +4424,33 @@ private theorem factBIDIPIGAGPJA : ¬(PerfectlyNormalSpace ((WithTopology Bool �
 private theorem factDU7BC6WGW6JM : ¬(CompletelyNormalSpace (spBMW7ENVMCWJU)) :=
   propLogicQVZ43UGTFQBG _ _ _ _ _ _ _ _ _ factBIDIPIGAGPJA Shared00.fact5GLI347YJ3VN Shared00.factRNSTAMWE3J3H Shared00.factM6MNJHGZ2VKI («conditional_rule.product-first-countable-not-completely-normal» (X := (ℕ → Bool)) (Y := ((WithTopology Bool ⊤) ⊕ (TopologyByExample.OmegaOne))))
 private theorem factGCFTG7NR6OKH : ¬(PerfectlyNormalSpace (spBMW7ENVMCWJU)) :=
-  have _h3775 : Nonempty (ℕ → Bool) := condition2KHXQHFEUXUJ
+  have _h3779 : Nonempty (ℕ → Bool) := condition2KHXQHFEUXUJ
   propLogicAHLBXSEGHYIE _ _ factBIDIPIGAGPJA («conditional_rule.product-perfectly-normal-second-factor» (X := (ℕ → Bool)) (Y := ((WithTopology Bool ⊤) ⊕ (TopologyByExample.OmegaOne))))
 private theorem fact3MJZOLGMWPNI : ¬(PreconnectedSpace (spBMW7ENVMCWJU)) :=
-  have _h3778 : Nonempty (ℕ → Bool) := condition2KHXQHFEUXUJ
-  have _h3779 : Nonempty ((WithTopology Bool ⊤) ⊕ (TopologyByExample.OmegaOne)) := conditionOEZGTNGLCIMS
-  propLogicWFCSY5LTMVY4 _ _ _ Shared00.factR65YE3TFKFCS («conditional_rule.product-connected» (X := (ℕ → Bool)) (Y := ((WithTopology Bool ⊤) ⊕ (TopologyByExample.OmegaOne))))
-private theorem factHVCCOJQPJT6S : ¬(TopologyByExample.PathPreconnectedSpace (spBMW7ENVMCWJU)) :=
   have _h3782 : Nonempty (ℕ → Bool) := condition2KHXQHFEUXUJ
   have _h3783 : Nonempty ((WithTopology Bool ⊤) ⊕ (TopologyByExample.OmegaOne)) := conditionOEZGTNGLCIMS
+  propLogicWFCSY5LTMVY4 _ _ _ Shared00.factR65YE3TFKFCS («conditional_rule.product-connected» (X := (ℕ → Bool)) (Y := ((WithTopology Bool ⊤) ⊕ (TopologyByExample.OmegaOne))))
+private theorem factHVCCOJQPJT6S : ¬(TopologyByExample.PathPreconnectedSpace (spBMW7ENVMCWJU)) :=
+  have _h3786 : Nonempty (ℕ → Bool) := condition2KHXQHFEUXUJ
+  have _h3787 : Nonempty ((WithTopology Bool ⊤) ⊕ (TopologyByExample.OmegaOne)) := conditionOEZGTNGLCIMS
   propLogicWFCSY5LTMVY4 _ _ _ Shared00.factU43GAX5HT2PZ («conditional_rule.product-path-connected» (X := (ℕ → Bool)) (Y := ((WithTopology Bool ⊤) ⊕ (TopologyByExample.OmegaOne))))
 private theorem factZM7URGVBDZL2 : ¬(TopologyByExample.ArcConnectedSpace (spBMW7ENVMCWJU)) :=
   propLogicHSOW4744KAQM _ _ factHVCCOJQPJT6S (fun _ ↦ «conditional_rule.arc-connected-implies-path-connected» (X := (spBMW7ENVMCWJU)))
 private theorem factAENKVCODMMX7 : ¬(LocallyConnectedSpace (spBMW7ENVMCWJU)) :=
-  have _h3788 : Nonempty (ℕ → Bool) := condition2KHXQHFEUXUJ
-  have _h3789 : Nonempty ((WithTopology Bool ⊤) ⊕ (TopologyByExample.OmegaOne)) := conditionOEZGTNGLCIMS
-  propLogicWFCSY5LTMVY4 _ _ _ Shared00.factZ66TQWN3CUB6 («conditional_rule.product-locally-connected» (X := (ℕ → Bool)) (Y := ((WithTopology Bool ⊤) ⊕ (TopologyByExample.OmegaOne))))
-private theorem factQS3RM2BER3UM : ¬(LocallyPathConnectedSpace (spBMW7ENVMCWJU)) :=
   have _h3792 : Nonempty (ℕ → Bool) := condition2KHXQHFEUXUJ
   have _h3793 : Nonempty ((WithTopology Bool ⊤) ⊕ (TopologyByExample.OmegaOne)) := conditionOEZGTNGLCIMS
+  propLogicWFCSY5LTMVY4 _ _ _ Shared00.factZ66TQWN3CUB6 («conditional_rule.product-locally-connected» (X := (ℕ → Bool)) (Y := ((WithTopology Bool ⊤) ⊕ (TopologyByExample.OmegaOne))))
+private theorem factQS3RM2BER3UM : ¬(LocallyPathConnectedSpace (spBMW7ENVMCWJU)) :=
+  have _h3796 : Nonempty (ℕ → Bool) := condition2KHXQHFEUXUJ
+  have _h3797 : Nonempty ((WithTopology Bool ⊤) ⊕ (TopologyByExample.OmegaOne)) := conditionOEZGTNGLCIMS
   propLogicWFCSY5LTMVY4 _ _ _ Shared00.factA7LBHETMLOHO («conditional_rule.product-locally-path-connected» (X := (ℕ → Bool)) (Y := ((WithTopology Bool ⊤) ⊕ (TopologyByExample.OmegaOne))))
 private theorem factGLR5BW6DEJJZ : ¬(TopologyByExample.LocallyArcConnectedSpace (spBMW7ENVMCWJU)) :=
   propLogicHSOW4744KAQM _ _ factQS3RM2BER3UM (fun _ ↦ «conditional_rule.locally-arc-connected-implies-locally-path-connected» (X := (spBMW7ENVMCWJU)))
 private theorem factEEBQX33CKPRJ : ¬(TopologyByExample.BiconnectedSpace (ℕ → Bool)) :=
   propLogicQVVFWS6YJUX6 _ _ Shared00.fact6GFQAZL5XJ4F («conditional_rule.countable-power-biconnected» (X := (Bool)))
 private theorem factRASTJZSDCSCQ : ¬(TopologyByExample.BiconnectedSpace (spBMW7ENVMCWJU)) :=
-  have _h3800 : Nonempty (ℕ → Bool) := condition2KHXQHFEUXUJ
-  have _h3801 : Nonempty ((WithTopology Bool ⊤) ⊕ (TopologyByExample.OmegaOne)) := conditionOEZGTNGLCIMS
+  have _h3804 : Nonempty (ℕ → Bool) := condition2KHXQHFEUXUJ
+  have _h3805 : Nonempty ((WithTopology Bool ⊤) ⊕ (TopologyByExample.OmegaOne)) := conditionOEZGTNGLCIMS
   propLogicYFQ2TTAUALNW _ _ _ factEEBQX33CKPRJ («conditional_rule.product-biconnected-factors» (X := (ℕ → Bool)) (Y := ((WithTopology Bool ⊤) ⊕ (TopologyByExample.OmegaOne))))
 private theorem fact7UXGMLMFPG3S : ¬(TopologyByExample.BiconnectedSpace Bool) :=
   propLogicHSOW4744KAQM _ _ Shared00.factL2AEPAGEGLDJ (fun _ ↦ «conditional_rule.biconnected-implies-connected» (X := (Bool)))
@@ -4442,26 +4461,26 @@ private theorem factFLRVMLW33VNH : ¬(TopologyByExample.HasDispersionPoint (ℕ 
 private theorem factKDDLMPI3JCQC : ¬(TopologyByExample.HasDispersionPoint (spBMW7ENVMCWJU)) :=
   propLogicYFQ2TTAUALNW _ _ _ factFLRVMLW33VNH («conditional_rule.product-has-dispersion-point-factors» (X := (ℕ → Bool)) (Y := ((WithTopology Bool ⊤) ⊕ (TopologyByExample.OmegaOne))))
 private theorem factU6I7NIGALPBU : ¬(TopologyByExample.StronglyConnectedSpace (spBMW7ENVMCWJU)) :=
-  have _h3812 : Nonempty (ℕ → Bool) := condition2KHXQHFEUXUJ
-  have _h3813 : Nonempty ((WithTopology Bool ⊤) ⊕ (TopologyByExample.OmegaOne)) := conditionOEZGTNGLCIMS
+  have _h3816 : Nonempty (ℕ → Bool) := condition2KHXQHFEUXUJ
+  have _h3817 : Nonempty ((WithTopology Bool ⊤) ⊕ (TopologyByExample.OmegaOne)) := conditionOEZGTNGLCIMS
   propLogicWFCSY5LTMVY4 _ _ _ Shared00.factPQTUILGKOGPQ («conditional_rule.product-strongly-connected» (X := (ℕ → Bool)) (Y := ((WithTopology Bool ⊤) ⊕ (TopologyByExample.OmegaOne))))
 private theorem factNB4VBSCROOB7 : ¬(TopologyByExample.TotallyPathDisconnectedSpace ((WithTopology Bool ⊤) ⊕ (TopologyByExample.OmegaOne))) :=
   propLogic6LDRQV7FJAA5 _ _ _ Shared00.factASQC6AUVKPC3 («conditional_rule.sum-totally-path-disconnected» (X := (WithTopology Bool ⊤)) (Y := (TopologyByExample.OmegaOne)))
 private theorem factMK3XV3KHBXEJ : ¬(TopologyByExample.TotallyPathDisconnectedSpace (spBMW7ENVMCWJU)) :=
-  have _h3818 : Nonempty (ℕ → Bool) := condition2KHXQHFEUXUJ
-  have _h3819 : Nonempty ((WithTopology Bool ⊤) ⊕ (TopologyByExample.OmegaOne)) := conditionOEZGTNGLCIMS
+  have _h3822 : Nonempty (ℕ → Bool) := condition2KHXQHFEUXUJ
+  have _h3823 : Nonempty ((WithTopology Bool ⊤) ⊕ (TopologyByExample.OmegaOne)) := conditionOEZGTNGLCIMS
   propLogicAHF5TYLWUN4T _ _ _ factNB4VBSCROOB7 («conditional_rule.product-totally-path-disconnected» (X := (ℕ → Bool)) (Y := ((WithTopology Bool ⊤) ⊕ (TopologyByExample.OmegaOne))))
 private theorem factV6PPY7FTMT5W : ¬(TotallyDisconnectedSpace ((WithTopology Bool ⊤) ⊕ (TopologyByExample.OmegaOne))) :=
   propLogic6LDRQV7FJAA5 _ _ _ Shared00.factTITVBCTAMPG2 («conditional_rule.sum-totally-disconnected» (X := (WithTopology Bool ⊤)) (Y := (TopologyByExample.OmegaOne)))
 private theorem factBRVCJGKYJDRT : ¬(TotallyDisconnectedSpace (spBMW7ENVMCWJU)) :=
-  have _h3824 : Nonempty (ℕ → Bool) := condition2KHXQHFEUXUJ
-  have _h3825 : Nonempty ((WithTopology Bool ⊤) ⊕ (TopologyByExample.OmegaOne)) := conditionOEZGTNGLCIMS
+  have _h3828 : Nonempty (ℕ → Bool) := condition2KHXQHFEUXUJ
+  have _h3829 : Nonempty ((WithTopology Bool ⊤) ⊕ (TopologyByExample.OmegaOne)) := conditionOEZGTNGLCIMS
   propLogicAHF5TYLWUN4T _ _ _ factV6PPY7FTMT5W («conditional_rule.product-totally-disconnected» (X := (ℕ → Bool)) (Y := ((WithTopology Bool ⊤) ⊕ (TopologyByExample.OmegaOne))))
 private theorem factTB7JGCDMK2AB : ¬(TotallySeparatedSpace ((WithTopology Bool ⊤) ⊕ (TopologyByExample.OmegaOne))) :=
   propLogic6LDRQV7FJAA5 _ _ _ Shared00.factTPQGQP3LBWUD («conditional_rule.sum-totally-separated» (X := (WithTopology Bool ⊤)) (Y := (TopologyByExample.OmegaOne)))
 private theorem factZVMLR3ECXBIU : ¬(TotallySeparatedSpace (spBMW7ENVMCWJU)) :=
-  have _h3830 : Nonempty (ℕ → Bool) := condition2KHXQHFEUXUJ
-  have _h3831 : Nonempty ((WithTopology Bool ⊤) ⊕ (TopologyByExample.OmegaOne)) := conditionOEZGTNGLCIMS
+  have _h3834 : Nonempty (ℕ → Bool) := condition2KHXQHFEUXUJ
+  have _h3835 : Nonempty ((WithTopology Bool ⊤) ⊕ (TopologyByExample.OmegaOne)) := conditionOEZGTNGLCIMS
   propLogicAHF5TYLWUN4T _ _ _ factTB7JGCDMK2AB («conditional_rule.product-totally-separated» (X := (ℕ → Bool)) (Y := ((WithTopology Bool ⊤) ⊕ (TopologyByExample.OmegaOne))))
 private theorem factI6M7N4X37LMJ : ZeroDimensionalSpace Bool :=
   propLogic2ONNXVYZFURY _ _ Shared00.fact7MBE5QM3AHDX (fun _ ↦ «conditional_rule.discrete-implies-zero-dimensional» (X := (Bool)))
@@ -4472,23 +4491,23 @@ private theorem fact5WDPBAI54AIV : ZeroDimensionalSpace ((WithTopology Bool ⊤)
 private theorem factZX7C56CXFCUI : ZeroDimensionalSpace (spBMW7ENVMCWJU) :=
   propLogicILAKSUV5ZV37 _ _ _ factGEQMZFXENIYF fact5WDPBAI54AIV (fun _ _ ↦ «conditional_rule.product-zero-dimensional.forward» (X := (ℕ → Bool)) (Y := ((WithTopology Bool ⊤) ⊕ (TopologyByExample.OmegaOne))))
 private theorem factMX7WX3CH2PFA : ¬(TopologyByExample.ScatteredSpace (spBMW7ENVMCWJU)) :=
-  have _h3842 : Nonempty (ℕ → Bool) := condition2KHXQHFEUXUJ
-  have _h3843 : Nonempty ((WithTopology Bool ⊤) ⊕ (TopologyByExample.OmegaOne)) := conditionOEZGTNGLCIMS
+  have _h3846 : Nonempty (ℕ → Bool) := condition2KHXQHFEUXUJ
+  have _h3847 : Nonempty ((WithTopology Bool ⊤) ⊕ (TopologyByExample.OmegaOne)) := conditionOEZGTNGLCIMS
   propLogicWFCSY5LTMVY4 _ _ _ Shared00.factNNXT7O6VL4F6 («conditional_rule.product-scattered» (X := (ℕ → Bool)) (Y := ((WithTopology Bool ⊤) ⊕ (TopologyByExample.OmegaOne))))
 private theorem factRPRTP6RNPRZT : ¬(DiscreteTopology (spBMW7ENVMCWJU)) :=
-  have _h3846 : Nonempty ((WithTopology Bool ⊤) ⊕ (TopologyByExample.OmegaOne)) := conditionOEZGTNGLCIMS
+  have _h3850 : Nonempty ((WithTopology Bool ⊤) ⊕ (TopologyByExample.OmegaOne)) := conditionOEZGTNGLCIMS
   propLogicFMFBO3QBI4TO _ _ Shared00.factM6MNJHGZ2VKI («conditional_rule.product-discrete-first-factor» (X := (ℕ → Bool)) (Y := ((WithTopology Bool ⊤) ⊕ (TopologyByExample.OmegaOne))))
 private theorem factVPUZOEDGAQOW : ¬(TopologicalSpace.MetrizableSpace ((WithTopology Bool ⊤) ⊕ (TopologyByExample.OmegaOne))) :=
   propLogic6LDRQV7FJAA5 _ _ _ Shared00.factUJAGURTZF7AC («conditional_rule.sum-metrizable» (X := (WithTopology Bool ⊤)) (Y := (TopologyByExample.OmegaOne)))
 private theorem factDUSTTNDPCU4C : ¬(TopologicalSpace.MetrizableSpace (spBMW7ENVMCWJU)) :=
-  have _h3851 : Nonempty (ℕ → Bool) := condition2KHXQHFEUXUJ
-  have _h3852 : Nonempty ((WithTopology Bool ⊤) ⊕ (TopologyByExample.OmegaOne)) := conditionOEZGTNGLCIMS
+  have _h3855 : Nonempty (ℕ → Bool) := condition2KHXQHFEUXUJ
+  have _h3856 : Nonempty ((WithTopology Bool ⊤) ⊕ (TopologyByExample.OmegaOne)) := conditionOEZGTNGLCIMS
   propLogicAHF5TYLWUN4T _ _ _ factVPUZOEDGAQOW («conditional_rule.product-metrizable» (X := (ℕ → Bool)) (Y := ((WithTopology Bool ⊤) ⊕ (TopologyByExample.OmegaOne))))
 private theorem factIGXW5SL3KU6W : ¬(TopologicalSpace.IsCompletelyMetrizableSpace ((WithTopology Bool ⊤) ⊕ (TopologyByExample.OmegaOne))) :=
   propLogic6LDRQV7FJAA5 _ _ _ Shared00.fact652PUIYQWFLQ («conditional_rule.sum-completely-metrizable» (X := (WithTopology Bool ⊤)) (Y := (TopologyByExample.OmegaOne)))
 private theorem factUYXEEQFDJILU : ¬(TopologicalSpace.IsCompletelyMetrizableSpace (spBMW7ENVMCWJU)) :=
-  have _h3857 : Nonempty (ℕ → Bool) := condition2KHXQHFEUXUJ
-  have _h3858 : Nonempty ((WithTopology Bool ⊤) ⊕ (TopologyByExample.OmegaOne)) := conditionOEZGTNGLCIMS
+  have _h3861 : Nonempty (ℕ → Bool) := condition2KHXQHFEUXUJ
+  have _h3862 : Nonempty ((WithTopology Bool ⊤) ⊕ (TopologyByExample.OmegaOne)) := conditionOEZGTNGLCIMS
   propLogicAHF5TYLWUN4T _ _ _ factIGXW5SL3KU6W («conditional_rule.product-completely-metrizable» (X := (ℕ → Bool)) (Y := ((WithTopology Bool ⊤) ⊕ (TopologyByExample.OmegaOne))))
 private theorem factMM2X6NGXMDYQ : TopologyByExample.CountablyMetacompactSpace ((WithTopology Bool ⊤) ⊕ (TopologyByExample.OmegaOne)) :=
   propLogicWZFWVUAVDWQS _ _ _ Shared00.factYQVTBJWZBCXC Shared00.factUPXYL6PH3WPI («conditional_rule.sum-countably-metacompact» (X := (WithTopology Bool ⊤)) (Y := (TopologyByExample.OmegaOne)))
@@ -4497,56 +4516,56 @@ private theorem fact2LGGEDBM2EIE : TopologyByExample.CountablyMetacompactSpace (
 private theorem factUN5GWO2GSQQC : ¬(CompactSpace ((WithTopology Bool ⊤) ⊕ (TopologyByExample.OmegaOne))) :=
   propLogicEORSNBC7IGRK _ _ _ Shared00.factFFB4FLLUSQ2K («conditional_rule.sum-compact» (X := (WithTopology Bool ⊤)) (Y := (TopologyByExample.OmegaOne)))
 private theorem factWZOUAO7S5JT6 : ¬(CompactSpace (spBMW7ENVMCWJU)) :=
-  have _h3867 : Nonempty (ℕ → Bool) := condition2KHXQHFEUXUJ
-  have _h3868 : Nonempty ((WithTopology Bool ⊤) ⊕ (TopologyByExample.OmegaOne)) := conditionOEZGTNGLCIMS
+  have _h3871 : Nonempty (ℕ → Bool) := condition2KHXQHFEUXUJ
+  have _h3872 : Nonempty ((WithTopology Bool ⊤) ⊕ (TopologyByExample.OmegaOne)) := conditionOEZGTNGLCIMS
   propLogicAHF5TYLWUN4T _ _ _ factUN5GWO2GSQQC («conditional_rule.product-compact» (X := (ℕ → Bool)) (Y := ((WithTopology Bool ⊤) ⊕ (TopologyByExample.OmegaOne))))
 private theorem factQQLR332NNRIM : ¬(ParacompactSpace ((WithTopology Bool ⊤) ⊕ (TopologyByExample.OmegaOne))) :=
   propLogicEORSNBC7IGRK _ _ _ Shared00.factDX3HXASZPRLB («conditional_rule.sum-paracompact» (X := (WithTopology Bool ⊤)) (Y := (TopologyByExample.OmegaOne)))
 private theorem factDPSQOINP7T63 : ¬(ParacompactSpace (spBMW7ENVMCWJU)) :=
-  have _h3873 : Nonempty (ℕ → Bool) := condition2KHXQHFEUXUJ
+  have _h3877 : Nonempty (ℕ → Bool) := condition2KHXQHFEUXUJ
   propLogicAHLBXSEGHYIE _ _ factQQLR332NNRIM («conditional_rule.product-paracompact-second-factor» (X := (ℕ → Bool)) (Y := ((WithTopology Bool ⊤) ⊕ (TopologyByExample.OmegaOne))))
 private theorem factAOKA6TWZLITL : ¬(PreconnectedSpace (spORKFEUIWEVZK)) :=
-  have _h3876 : Nonempty (ℕ → Bool) := condition2KHXQHFEUXUJ
-  have _h3877 : Nonempty TopologyByExample.OmegaOne := conditionCXVJ5ZM27YQC
-  propLogic6LDRQV7FJAA5 _ _ _ Shared00.factR65YE3TFKFCS («conditional_rule.product-connected» (X := (ℕ → Bool)) (Y := (TopologyByExample.OmegaOne)))
-private theorem factZKYD24HOICIU : ¬(TopologyByExample.PathPreconnectedSpace (spORKFEUIWEVZK)) :=
   have _h3880 : Nonempty (ℕ → Bool) := condition2KHXQHFEUXUJ
   have _h3881 : Nonempty TopologyByExample.OmegaOne := conditionCXVJ5ZM27YQC
+  propLogic6LDRQV7FJAA5 _ _ _ Shared00.factR65YE3TFKFCS («conditional_rule.product-connected» (X := (ℕ → Bool)) (Y := (TopologyByExample.OmegaOne)))
+private theorem factZKYD24HOICIU : ¬(TopologyByExample.PathPreconnectedSpace (spORKFEUIWEVZK)) :=
+  have _h3884 : Nonempty (ℕ → Bool) := condition2KHXQHFEUXUJ
+  have _h3885 : Nonempty TopologyByExample.OmegaOne := conditionCXVJ5ZM27YQC
   propLogic6LDRQV7FJAA5 _ _ _ Shared00.factU43GAX5HT2PZ («conditional_rule.product-path-connected» (X := (ℕ → Bool)) (Y := (TopologyByExample.OmegaOne)))
 private theorem factD7XBREQWX7ES : ¬(TopologyByExample.ArcConnectedSpace (spORKFEUIWEVZK)) :=
   propLogicHSOW4744KAQM _ _ factZKYD24HOICIU (fun _ ↦ «conditional_rule.arc-connected-implies-path-connected» (X := (spORKFEUIWEVZK)))
 private theorem factO2NVVQ52V5LB : ¬(LocallyConnectedSpace (spORKFEUIWEVZK)) :=
-  have _h3886 : Nonempty (ℕ → Bool) := condition2KHXQHFEUXUJ
-  have _h3887 : Nonempty TopologyByExample.OmegaOne := conditionCXVJ5ZM27YQC
-  propLogic6LDRQV7FJAA5 _ _ _ Shared00.factZ66TQWN3CUB6 («conditional_rule.product-locally-connected» (X := (ℕ → Bool)) (Y := (TopologyByExample.OmegaOne)))
-private theorem fact3J6I2BBFLQ7N : ¬(LocallyPathConnectedSpace (spORKFEUIWEVZK)) :=
   have _h3890 : Nonempty (ℕ → Bool) := condition2KHXQHFEUXUJ
   have _h3891 : Nonempty TopologyByExample.OmegaOne := conditionCXVJ5ZM27YQC
+  propLogic6LDRQV7FJAA5 _ _ _ Shared00.factZ66TQWN3CUB6 («conditional_rule.product-locally-connected» (X := (ℕ → Bool)) (Y := (TopologyByExample.OmegaOne)))
+private theorem fact3J6I2BBFLQ7N : ¬(LocallyPathConnectedSpace (spORKFEUIWEVZK)) :=
+  have _h3894 : Nonempty (ℕ → Bool) := condition2KHXQHFEUXUJ
+  have _h3895 : Nonempty TopologyByExample.OmegaOne := conditionCXVJ5ZM27YQC
   propLogic6LDRQV7FJAA5 _ _ _ Shared00.factA7LBHETMLOHO («conditional_rule.product-locally-path-connected» (X := (ℕ → Bool)) (Y := (TopologyByExample.OmegaOne)))
 private theorem factCHYLKBYVAE6B : ¬(TopologyByExample.LocallyArcConnectedSpace (spORKFEUIWEVZK)) :=
   propLogicHSOW4744KAQM _ _ fact3J6I2BBFLQ7N (fun _ ↦ «conditional_rule.locally-arc-connected-implies-locally-path-connected» (X := (spORKFEUIWEVZK)))
 private theorem factYPCT44X3E5HY : ¬(TopologyByExample.BiconnectedSpace (spORKFEUIWEVZK)) :=
-  have _h3896 : Nonempty (ℕ → Bool) := condition2KHXQHFEUXUJ
-  have _h3897 : Nonempty TopologyByExample.OmegaOne := conditionCXVJ5ZM27YQC
+  have _h3900 : Nonempty (ℕ → Bool) := condition2KHXQHFEUXUJ
+  have _h3901 : Nonempty TopologyByExample.OmegaOne := conditionCXVJ5ZM27YQC
   propLogicAQEP42RROULG _ _ _ factEEBQX33CKPRJ («conditional_rule.product-biconnected-factors» (X := (ℕ → Bool)) (Y := (TopologyByExample.OmegaOne)))
 private theorem factCFM66VD2MIXR : ¬(TopologyByExample.HasDispersionPoint (spORKFEUIWEVZK)) :=
   propLogicAQEP42RROULG _ _ _ factFLRVMLW33VNH («conditional_rule.product-has-dispersion-point-factors» (X := (ℕ → Bool)) (Y := (TopologyByExample.OmegaOne)))
 private theorem fact7KAMDZMPN7OH : ¬(TopologyByExample.StronglyConnectedSpace (spORKFEUIWEVZK)) :=
-  have _h3902 : Nonempty (ℕ → Bool) := condition2KHXQHFEUXUJ
-  have _h3903 : Nonempty TopologyByExample.OmegaOne := conditionCXVJ5ZM27YQC
+  have _h3906 : Nonempty (ℕ → Bool) := condition2KHXQHFEUXUJ
+  have _h3907 : Nonempty TopologyByExample.OmegaOne := conditionCXVJ5ZM27YQC
   propLogic6LDRQV7FJAA5 _ _ _ Shared00.factPQTUILGKOGPQ («conditional_rule.product-strongly-connected» (X := (ℕ → Bool)) (Y := (TopologyByExample.OmegaOne)))
 private theorem factGWURWKWTHMZX : ZeroDimensionalSpace (spORKFEUIWEVZK) :=
   propLogicZ5QG5UVBVFQI _ _ _ factGEQMZFXENIYF Shared00.factZORQET23CO7T (fun _ _ ↦ «conditional_rule.product-zero-dimensional.forward» (X := (ℕ → Bool)) (Y := (TopologyByExample.OmegaOne)))
 private theorem factZWBJUSJ2QAQS : ¬(TopologyByExample.ScatteredSpace (spORKFEUIWEVZK)) :=
-  have _h3908 : Nonempty (ℕ → Bool) := condition2KHXQHFEUXUJ
-  have _h3909 : Nonempty TopologyByExample.OmegaOne := conditionCXVJ5ZM27YQC
+  have _h3912 : Nonempty (ℕ → Bool) := condition2KHXQHFEUXUJ
+  have _h3913 : Nonempty TopologyByExample.OmegaOne := conditionCXVJ5ZM27YQC
   propLogic6LDRQV7FJAA5 _ _ _ Shared00.factNNXT7O6VL4F6 («conditional_rule.product-scattered» (X := (ℕ → Bool)) (Y := (TopologyByExample.OmegaOne)))
 private theorem fact4I7V5QRU32P7 : ¬(DiscreteTopology (spORKFEUIWEVZK)) :=
-  have _h3912 : Nonempty TopologyByExample.OmegaOne := conditionCXVJ5ZM27YQC
+  have _h3916 : Nonempty TopologyByExample.OmegaOne := conditionCXVJ5ZM27YQC
   propLogicFMFBO3QBI4TO _ _ Shared00.factM6MNJHGZ2VKI («conditional_rule.product-discrete-first-factor» (X := (ℕ → Bool)) (Y := (TopologyByExample.OmegaOne)))
 private theorem factKC2DBXHJ6PH3 : ¬(CompactSpace (spORKFEUIWEVZK)) :=
-  have _h3915 : Nonempty (ℕ → Bool) := condition2KHXQHFEUXUJ
-  have _h3916 : Nonempty TopologyByExample.OmegaOne := conditionCXVJ5ZM27YQC
+  have _h3919 : Nonempty (ℕ → Bool) := condition2KHXQHFEUXUJ
+  have _h3920 : Nonempty TopologyByExample.OmegaOne := conditionCXVJ5ZM27YQC
   propLogicEORSNBC7IGRK _ _ _ Shared00.factFFB4FLLUSQ2K («conditional_rule.product-compact» (X := (ℕ → Bool)) (Y := (TopologyByExample.OmegaOne)))
 private theorem factXXXTUABSZHBV : T0Space (spJ4AMQMMCEBAC) :=
   propLogicEZ2KJRZJYXM4 _ _ _ Shared00.factTY6IFWITBTK2 Shared00.factBRMP42OEOMBU («conditional_rule.sum-t0» (X := (TopologyByExample.OmegaOne)) (Y := (TopologyByExample.TwoLimitSequence)))
@@ -4569,12 +4588,12 @@ private theorem factPALVSQHCMZIL : ¬(CompletelyNormalSpace (spJ4AMQMMCEBAC)) :=
 private theorem factIZ4BVHBYIOZB : ¬(PerfectlyNormalSpace (spJ4AMQMMCEBAC)) :=
   propLogic6X4LPGK4BAIJ _ _ _ Shared00.factMC2V5BRH4ELF («conditional_rule.sum-perfectly-normal» (X := (TopologyByExample.OmegaOne)) (Y := (TopologyByExample.TwoLimitSequence)))
 private theorem factDNVS66IWEG4O : ¬(PreconnectedSpace (spJ4AMQMMCEBAC)) :=
-  have _h3939 : Nonempty TopologyByExample.OmegaOne := conditionCXVJ5ZM27YQC
-  have _h3940 : Nonempty TopologyByExample.TwoLimitSequence := conditionGE4B7VNLQCK7
-  propLogicR6E4PL2BOPDS _ («conditional_rule.sum-not-connected» (X := (TopologyByExample.OmegaOne)) (Y := (TopologyByExample.TwoLimitSequence)))
-private theorem factNAU7G6QF6F7U : ¬(TopologyByExample.PathPreconnectedSpace (spJ4AMQMMCEBAC)) :=
   have _h3943 : Nonempty TopologyByExample.OmegaOne := conditionCXVJ5ZM27YQC
   have _h3944 : Nonempty TopologyByExample.TwoLimitSequence := conditionGE4B7VNLQCK7
+  propLogicR6E4PL2BOPDS _ («conditional_rule.sum-not-connected» (X := (TopologyByExample.OmegaOne)) (Y := (TopologyByExample.TwoLimitSequence)))
+private theorem factNAU7G6QF6F7U : ¬(TopologyByExample.PathPreconnectedSpace (spJ4AMQMMCEBAC)) :=
+  have _h3947 : Nonempty TopologyByExample.OmegaOne := conditionCXVJ5ZM27YQC
+  have _h3948 : Nonempty TopologyByExample.TwoLimitSequence := conditionGE4B7VNLQCK7
   propLogicR6E4PL2BOPDS _ («conditional_rule.sum-not-path-connected» (X := (TopologyByExample.OmegaOne)) (Y := (TopologyByExample.TwoLimitSequence)))
 private theorem factPNI2IZLZESE5 : ¬(TopologyByExample.ArcConnectedSpace (spJ4AMQMMCEBAC)) :=
   propLogicHSOW4744KAQM _ _ factNAU7G6QF6F7U (fun _ ↦ «conditional_rule.arc-connected-implies-path-connected» (X := (spJ4AMQMMCEBAC)))
@@ -4589,8 +4608,8 @@ private theorem factFYBQT6CJ5KNK : ¬(TopologyByExample.BiconnectedSpace (spJ4AM
 private theorem fact735EAYU2JBYK : ¬(TopologyByExample.HasDispersionPoint (spJ4AMQMMCEBAC)) :=
   propLogicBTI3WTX5LYSO _ _ factFYBQT6CJ5KNK (fun _ ↦ «conditional_rule.dispersion-point-implies-biconnected» (X := (spJ4AMQMMCEBAC)))
 private theorem factMM25OJUZI5UW : ¬(TopologyByExample.StronglyConnectedSpace (spJ4AMQMMCEBAC)) :=
-  have _h3959 : Nonempty TopologyByExample.OmegaOne := conditionCXVJ5ZM27YQC
-  have _h3960 : Nonempty TopologyByExample.TwoLimitSequence := conditionGE4B7VNLQCK7
+  have _h3963 : Nonempty TopologyByExample.OmegaOne := conditionCXVJ5ZM27YQC
+  have _h3964 : Nonempty TopologyByExample.TwoLimitSequence := conditionGE4B7VNLQCK7
   propLogicR6E4PL2BOPDS _ («conditional_rule.sum-not-strongly-connected» (X := (TopologyByExample.OmegaOne)) (Y := (TopologyByExample.TwoLimitSequence)))
 private theorem factPQR4XQYBTE3E : TopologyByExample.TotallyPathDisconnectedSpace (spJ4AMQMMCEBAC) :=
   propLogicEZ2KJRZJYXM4 _ _ _ Shared00.fact2ZMKFDUMOWPH Shared00.factYBSJ6U7RSKOC («conditional_rule.sum-totally-path-disconnected» (X := (TopologyByExample.OmegaOne)) (Y := (TopologyByExample.TwoLimitSequence)))
@@ -4716,74 +4735,74 @@ private theorem fact3JSA5VYJX2RM : FirstCountableTopology TopologyByExample.Knas
 private theorem fact266PFQGYOQ6B : ¬(CompletelyNormalSpace (spRGYMA4HWLDRP)) :=
   propLogicQVZ43UGTFQBG _ _ _ _ _ _ _ _ _ Shared00.factYQVTORCW4FSN Shared00.fact6SARGCL5WISU fact3JSA5VYJX2RM Shared00.factX5G46JT6IIGV («conditional_rule.product-first-countable-not-completely-normal» (X := (TopologyByExample.KnasterKuratowskiFan)) (Y := (OnePoint TopologyByExample.OpenLongRay)))
 private theorem factHPVQXSITBTLS : ¬(PerfectlyNormalSpace (spRGYMA4HWLDRP)) :=
-  have _h4085 : Nonempty TopologyByExample.KnasterKuratowskiFan := conditionF7KGLERA2L6E
+  have _h4089 : Nonempty TopologyByExample.KnasterKuratowskiFan := conditionF7KGLERA2L6E
   propLogicFMFBO3QBI4TO _ _ Shared00.factYQVTORCW4FSN («conditional_rule.product-perfectly-normal-second-factor» (X := (TopologyByExample.KnasterKuratowskiFan)) (Y := (OnePoint TopologyByExample.OpenLongRay)))
 private theorem factTSHOVLUYPPFC : PreconnectedSpace (spRGYMA4HWLDRP) :=
   propLogicZ5QG5UVBVFQI _ _ _ Shared00.factDBPQRU5EGQWK Shared00.fact2IA6JFPZ7FDZ (fun _ _ ↦ «conditional_rule.product-connected.forward» (X := (TopologyByExample.KnasterKuratowskiFan)) (Y := (OnePoint TopologyByExample.OpenLongRay)))
 private theorem factBYSEYWFTDSDZ : ¬(TopologyByExample.PathPreconnectedSpace (spRGYMA4HWLDRP)) :=
-  have _h4090 : Nonempty TopologyByExample.KnasterKuratowskiFan := conditionF7KGLERA2L6E
-  have _h4091 : Nonempty (OnePoint TopologyByExample.OpenLongRay) := condition2N6CL2QKITK5
+  have _h4094 : Nonempty TopologyByExample.KnasterKuratowskiFan := conditionF7KGLERA2L6E
+  have _h4095 : Nonempty (OnePoint TopologyByExample.OpenLongRay) := condition2N6CL2QKITK5
   propLogic6LDRQV7FJAA5 _ _ _ Shared00.factJCVGOTPIJIOA («conditional_rule.product-path-connected» (X := (TopologyByExample.KnasterKuratowskiFan)) (Y := (OnePoint TopologyByExample.OpenLongRay)))
 private theorem factDRKTSEK2H4B7 : ¬(TopologyByExample.ArcConnectedSpace (spRGYMA4HWLDRP)) :=
   propLogicHSOW4744KAQM _ _ factBYSEYWFTDSDZ (fun _ ↦ «conditional_rule.arc-connected-implies-path-connected» (X := (spRGYMA4HWLDRP)))
 private theorem factDGE626IQDLRK : ¬(LocallyConnectedSpace (spRGYMA4HWLDRP)) :=
-  have _h4096 : Nonempty TopologyByExample.KnasterKuratowskiFan := conditionF7KGLERA2L6E
-  have _h4097 : Nonempty (OnePoint TopologyByExample.OpenLongRay) := condition2N6CL2QKITK5
-  propLogic6LDRQV7FJAA5 _ _ _ Shared00.factFQ2EIG5G3BJ3 («conditional_rule.product-locally-connected» (X := (TopologyByExample.KnasterKuratowskiFan)) (Y := (OnePoint TopologyByExample.OpenLongRay)))
-private theorem fact65WDNIY2ZX3K : ¬(LocallyPathConnectedSpace (spRGYMA4HWLDRP)) :=
   have _h4100 : Nonempty TopologyByExample.KnasterKuratowskiFan := conditionF7KGLERA2L6E
   have _h4101 : Nonempty (OnePoint TopologyByExample.OpenLongRay) := condition2N6CL2QKITK5
+  propLogic6LDRQV7FJAA5 _ _ _ Shared00.factFQ2EIG5G3BJ3 («conditional_rule.product-locally-connected» (X := (TopologyByExample.KnasterKuratowskiFan)) (Y := (OnePoint TopologyByExample.OpenLongRay)))
+private theorem fact65WDNIY2ZX3K : ¬(LocallyPathConnectedSpace (spRGYMA4HWLDRP)) :=
+  have _h4104 : Nonempty TopologyByExample.KnasterKuratowskiFan := conditionF7KGLERA2L6E
+  have _h4105 : Nonempty (OnePoint TopologyByExample.OpenLongRay) := condition2N6CL2QKITK5
   propLogic6LDRQV7FJAA5 _ _ _ Shared00.factZVZZFY3FMB5F («conditional_rule.product-locally-path-connected» (X := (TopologyByExample.KnasterKuratowskiFan)) (Y := (OnePoint TopologyByExample.OpenLongRay)))
 private theorem factU4AAGP4PBDL5 : ¬(TopologyByExample.LocallyArcConnectedSpace (spRGYMA4HWLDRP)) :=
   propLogicHSOW4744KAQM _ _ fact65WDNIY2ZX3K (fun _ ↦ «conditional_rule.locally-arc-connected-implies-locally-path-connected» (X := (spRGYMA4HWLDRP)))
 private theorem factRDUJVNGKVRRF : ¬(TopologyByExample.BiconnectedSpace (OnePoint TopologyByExample.OpenLongRay)) :=
   propLogicNXLAYIACK4BU _ _ _ Shared00.factD64NVSAAUUNU Shared00.factZ2KESDUWGBIH (fun _ _ ↦ «conditional_rule.t1-biconnected-implies-totally-path-disconnected» (X := (OnePoint TopologyByExample.OpenLongRay)))
 private theorem fact2F7DTHG4IEGM : ¬(TopologyByExample.BiconnectedSpace (spRGYMA4HWLDRP)) :=
-  have _h4108 : Nonempty TopologyByExample.KnasterKuratowskiFan := conditionF7KGLERA2L6E
-  have _h4109 : Nonempty (OnePoint TopologyByExample.OpenLongRay) := condition2N6CL2QKITK5
+  have _h4112 : Nonempty TopologyByExample.KnasterKuratowskiFan := conditionF7KGLERA2L6E
+  have _h4113 : Nonempty (OnePoint TopologyByExample.OpenLongRay) := condition2N6CL2QKITK5
   propLogicYVBQRYXDBRBZ _ _ _ factRDUJVNGKVRRF («conditional_rule.product-biconnected-factors» (X := (TopologyByExample.KnasterKuratowskiFan)) (Y := (OnePoint TopologyByExample.OpenLongRay)))
 private theorem factKUSWVZCNYW6G : ¬(TopologyByExample.HasDispersionPoint (spRGYMA4HWLDRP)) :=
   propLogicYVBQRYXDBRBZ _ _ _ Shared00.factI3JQJXRCRKNV («conditional_rule.product-has-dispersion-point-factors» (X := (TopologyByExample.KnasterKuratowskiFan)) (Y := (OnePoint TopologyByExample.OpenLongRay)))
 private theorem factUGRZAJNGJFSQ : ¬(TopologyByExample.StronglyConnectedSpace (spRGYMA4HWLDRP)) :=
-  have _h4114 : Nonempty TopologyByExample.KnasterKuratowskiFan := conditionF7KGLERA2L6E
-  have _h4115 : Nonempty (OnePoint TopologyByExample.OpenLongRay) := condition2N6CL2QKITK5
-  propLogic6LDRQV7FJAA5 _ _ _ Shared00.factKBNWQ5DE66RT («conditional_rule.product-strongly-connected» (X := (TopologyByExample.KnasterKuratowskiFan)) (Y := (OnePoint TopologyByExample.OpenLongRay)))
-private theorem factCPHLQSPDFAF4 : ¬(TopologyByExample.TotallyPathDisconnectedSpace (spRGYMA4HWLDRP)) :=
   have _h4118 : Nonempty TopologyByExample.KnasterKuratowskiFan := conditionF7KGLERA2L6E
   have _h4119 : Nonempty (OnePoint TopologyByExample.OpenLongRay) := condition2N6CL2QKITK5
-  propLogicEORSNBC7IGRK _ _ _ Shared00.factZ2KESDUWGBIH («conditional_rule.product-totally-path-disconnected» (X := (TopologyByExample.KnasterKuratowskiFan)) (Y := (OnePoint TopologyByExample.OpenLongRay)))
-private theorem factPXUUBUVVC2NU : ¬(TotallyDisconnectedSpace (spRGYMA4HWLDRP)) :=
+  propLogic6LDRQV7FJAA5 _ _ _ Shared00.factKBNWQ5DE66RT («conditional_rule.product-strongly-connected» (X := (TopologyByExample.KnasterKuratowskiFan)) (Y := (OnePoint TopologyByExample.OpenLongRay)))
+private theorem factCPHLQSPDFAF4 : ¬(TopologyByExample.TotallyPathDisconnectedSpace (spRGYMA4HWLDRP)) :=
   have _h4122 : Nonempty TopologyByExample.KnasterKuratowskiFan := conditionF7KGLERA2L6E
   have _h4123 : Nonempty (OnePoint TopologyByExample.OpenLongRay) := condition2N6CL2QKITK5
-  propLogic6LDRQV7FJAA5 _ _ _ Shared00.fact7RQUAXEJ5L3R («conditional_rule.product-totally-disconnected» (X := (TopologyByExample.KnasterKuratowskiFan)) (Y := (OnePoint TopologyByExample.OpenLongRay)))
-private theorem factBFNA2V26NYE6 : ¬(TotallySeparatedSpace (spRGYMA4HWLDRP)) :=
+  propLogicEORSNBC7IGRK _ _ _ Shared00.factZ2KESDUWGBIH («conditional_rule.product-totally-path-disconnected» (X := (TopologyByExample.KnasterKuratowskiFan)) (Y := (OnePoint TopologyByExample.OpenLongRay)))
+private theorem factPXUUBUVVC2NU : ¬(TotallyDisconnectedSpace (spRGYMA4HWLDRP)) :=
   have _h4126 : Nonempty TopologyByExample.KnasterKuratowskiFan := conditionF7KGLERA2L6E
   have _h4127 : Nonempty (OnePoint TopologyByExample.OpenLongRay) := condition2N6CL2QKITK5
-  propLogic6LDRQV7FJAA5 _ _ _ Shared00.factWSC7LKCQDTO7 («conditional_rule.product-totally-separated» (X := (TopologyByExample.KnasterKuratowskiFan)) (Y := (OnePoint TopologyByExample.OpenLongRay)))
-private theorem factZARWERROWXU7 : ¬(ZeroDimensionalSpace (spRGYMA4HWLDRP)) :=
+  propLogic6LDRQV7FJAA5 _ _ _ Shared00.fact7RQUAXEJ5L3R («conditional_rule.product-totally-disconnected» (X := (TopologyByExample.KnasterKuratowskiFan)) (Y := (OnePoint TopologyByExample.OpenLongRay)))
+private theorem factBFNA2V26NYE6 : ¬(TotallySeparatedSpace (spRGYMA4HWLDRP)) :=
   have _h4130 : Nonempty TopologyByExample.KnasterKuratowskiFan := conditionF7KGLERA2L6E
   have _h4131 : Nonempty (OnePoint TopologyByExample.OpenLongRay) := condition2N6CL2QKITK5
-  propLogic6LDRQV7FJAA5 _ _ _ Shared00.fact3F3JBGLOEJOB («conditional_rule.product-zero-dimensional» (X := (TopologyByExample.KnasterKuratowskiFan)) (Y := (OnePoint TopologyByExample.OpenLongRay)))
-private theorem factONDMXBEZX45D : ¬(TopologyByExample.ScatteredSpace (spRGYMA4HWLDRP)) :=
+  propLogic6LDRQV7FJAA5 _ _ _ Shared00.factWSC7LKCQDTO7 («conditional_rule.product-totally-separated» (X := (TopologyByExample.KnasterKuratowskiFan)) (Y := (OnePoint TopologyByExample.OpenLongRay)))
+private theorem factZARWERROWXU7 : ¬(ZeroDimensionalSpace (spRGYMA4HWLDRP)) :=
   have _h4134 : Nonempty TopologyByExample.KnasterKuratowskiFan := conditionF7KGLERA2L6E
   have _h4135 : Nonempty (OnePoint TopologyByExample.OpenLongRay) := condition2N6CL2QKITK5
+  propLogic6LDRQV7FJAA5 _ _ _ Shared00.fact3F3JBGLOEJOB («conditional_rule.product-zero-dimensional» (X := (TopologyByExample.KnasterKuratowskiFan)) (Y := (OnePoint TopologyByExample.OpenLongRay)))
+private theorem factONDMXBEZX45D : ¬(TopologyByExample.ScatteredSpace (spRGYMA4HWLDRP)) :=
+  have _h4138 : Nonempty TopologyByExample.KnasterKuratowskiFan := conditionF7KGLERA2L6E
+  have _h4139 : Nonempty (OnePoint TopologyByExample.OpenLongRay) := condition2N6CL2QKITK5
   propLogic6LDRQV7FJAA5 _ _ _ Shared00.factIAO6P7UOM6TA («conditional_rule.product-scattered» (X := (TopologyByExample.KnasterKuratowskiFan)) (Y := (OnePoint TopologyByExample.OpenLongRay)))
 private theorem factEFONJ6KE32QM : ¬(DiscreteTopology (spRGYMA4HWLDRP)) :=
-  have _h4138 : Nonempty (OnePoint TopologyByExample.OpenLongRay) := condition2N6CL2QKITK5
+  have _h4142 : Nonempty (OnePoint TopologyByExample.OpenLongRay) := condition2N6CL2QKITK5
   propLogicFMFBO3QBI4TO _ _ Shared00.factX5G46JT6IIGV («conditional_rule.product-discrete-first-factor» (X := (TopologyByExample.KnasterKuratowskiFan)) (Y := (OnePoint TopologyByExample.OpenLongRay)))
 private theorem factVOOLRRBO4VVR : ¬(TopologicalSpace.MetrizableSpace (spRGYMA4HWLDRP)) :=
-  have _h4141 : Nonempty TopologyByExample.KnasterKuratowskiFan := conditionF7KGLERA2L6E
-  have _h4142 : Nonempty (OnePoint TopologyByExample.OpenLongRay) := condition2N6CL2QKITK5
-  propLogicEORSNBC7IGRK _ _ _ Shared00.factPDWYEUSX6EWY («conditional_rule.product-metrizable» (X := (TopologyByExample.KnasterKuratowskiFan)) (Y := (OnePoint TopologyByExample.OpenLongRay)))
-private theorem factE63P7UROAMJR : ¬(TopologicalSpace.IsCompletelyMetrizableSpace (spRGYMA4HWLDRP)) :=
   have _h4145 : Nonempty TopologyByExample.KnasterKuratowskiFan := conditionF7KGLERA2L6E
   have _h4146 : Nonempty (OnePoint TopologyByExample.OpenLongRay) := condition2N6CL2QKITK5
+  propLogicEORSNBC7IGRK _ _ _ Shared00.factPDWYEUSX6EWY («conditional_rule.product-metrizable» (X := (TopologyByExample.KnasterKuratowskiFan)) (Y := (OnePoint TopologyByExample.OpenLongRay)))
+private theorem factE63P7UROAMJR : ¬(TopologicalSpace.IsCompletelyMetrizableSpace (spRGYMA4HWLDRP)) :=
+  have _h4149 : Nonempty TopologyByExample.KnasterKuratowskiFan := conditionF7KGLERA2L6E
+  have _h4150 : Nonempty (OnePoint TopologyByExample.OpenLongRay) := condition2N6CL2QKITK5
   propLogic6LDRQV7FJAA5 _ _ _ Shared00.factKVOCJ74U6UZ7 («conditional_rule.product-completely-metrizable» (X := (TopologyByExample.KnasterKuratowskiFan)) (Y := (OnePoint TopologyByExample.OpenLongRay)))
 private theorem factUWP4XDID6M7X : TopologyByExample.CountablyMetacompactSpace (spRGYMA4HWLDRP) :=
   propLogicZZZQ3VNYSQ3F _ _ _ _ _ Shared00.factOQZDQWFXFROR Shared00.fact7YDBE7P2X2UL («conditional_rule.product-countably-metacompact-compact-factor» (X := (TopologyByExample.KnasterKuratowskiFan)) (Y := (OnePoint TopologyByExample.OpenLongRay)))
 private theorem fact7NOVEQ5B22YS : ¬(CompactSpace (spRGYMA4HWLDRP)) :=
-  have _h4151 : Nonempty TopologyByExample.KnasterKuratowskiFan := conditionF7KGLERA2L6E
-  have _h4152 : Nonempty (OnePoint TopologyByExample.OpenLongRay) := condition2N6CL2QKITK5
+  have _h4155 : Nonempty TopologyByExample.KnasterKuratowskiFan := conditionF7KGLERA2L6E
+  have _h4156 : Nonempty (OnePoint TopologyByExample.OpenLongRay) := condition2N6CL2QKITK5
   propLogic6LDRQV7FJAA5 _ _ _ Shared00.fact2XXECG5N2AMU («conditional_rule.product-compact» (X := (TopologyByExample.KnasterKuratowskiFan)) (Y := (OnePoint TopologyByExample.OpenLongRay)))
 private theorem factYGLDEYNN35VS : T0Space (spNW2BTS7IVFCK) :=
   propLogicWCOUL6QGTS24 _ _ _ _ _ Shared00.fact37P3WEL57Q7V Shared00.fact4OMAANSW3OAS Shared00.factUFH5CX733HMW Shared00.factQBZWOP7ICTZ4 («conditional_rule.wedge-t0» (X := (TopologyByExample.KnasterKuratowskiFan)) (Y := (OnePoint TopologyByExample.OpenLongRay)))
@@ -4864,7 +4883,7 @@ private theorem factMQPBUVOXWYPR : ¬(CompletelyRegularSpace (spI3EQBE2TNLDL)) :
 private theorem factCUNVOPLAZTQ4 : NormalSpace (spI3EQBE2TNLDL) :=
   propLogicWZFWVUAVDWQS _ _ _ Shared00.factO5QLPS4HJ2JX Shared00.factZ5BCKPN657Z2 («conditional_rule.sum-normal» (X := (ℝ × WithTopology Bool ⊤)) (Y := (Prop)))
 private theorem factDMMEK47XHNXD : CompletelyNormalSpace (ℝ × WithTopology Bool ⊤) :=
-  have _h4234 : Nonempty (WithTopology Bool ⊤) := conditionF637V35DXUHK
+  have _h4238 : Nonempty (WithTopology Bool ⊤) := conditionF637V35DXUHK
   propLogicZF4HGXHHD7OD _ _ _ Shared00.factPG3ZXG4WNWDW Shared00.factTB5I4RNN73P3 («conditional_rule.product-indiscrete-completely-normal» (X := (ℝ)) (Y := (WithTopology Bool ⊤)))
 private theorem factZNMF4UMBEXN2 : CompletelyNormalSpace (spI3EQBE2TNLDL) :=
   propLogicWZFWVUAVDWQS _ _ _ factDMMEK47XHNXD Shared00.fact5WXGCCBWOZJM («conditional_rule.sum-completely-normal» (X := (ℝ × WithTopology Bool ⊤)) (Y := (Prop)))
@@ -4873,15 +4892,15 @@ private theorem fact26IUVJ3XXNFP : ¬(PerfectlyNormalSpace (spI3EQBE2TNLDL)) :=
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
 private theorem conditionFDZYILKKAJAM : Nonempty Prop := by
-  have h4241 : Nonempty Prop := inferInstance
-  exact h4241
+  have h4245 : Nonempty Prop := inferInstance
+  exact h4245
 private theorem factQHLHJXNPDKJ3 : ¬(PreconnectedSpace (spI3EQBE2TNLDL)) :=
-  have _h4240 : Nonempty (ℝ × WithTopology Bool ⊤) := conditionJCYLIS7KRQ3U
-  have _h4242 : Nonempty Prop := conditionFDZYILKKAJAM
+  have _h4244 : Nonempty (ℝ × WithTopology Bool ⊤) := conditionJCYLIS7KRQ3U
+  have _h4246 : Nonempty Prop := conditionFDZYILKKAJAM
   propLogicR6E4PL2BOPDS _ («conditional_rule.sum-not-connected» (X := (ℝ × WithTopology Bool ⊤)) (Y := (Prop)))
 private theorem factQQBXBHGAAZEF : ¬(TopologyByExample.PathPreconnectedSpace (spI3EQBE2TNLDL)) :=
-  have _h4245 : Nonempty (ℝ × WithTopology Bool ⊤) := conditionJCYLIS7KRQ3U
-  have _h4246 : Nonempty Prop := conditionFDZYILKKAJAM
+  have _h4249 : Nonempty (ℝ × WithTopology Bool ⊤) := conditionJCYLIS7KRQ3U
+  have _h4250 : Nonempty Prop := conditionFDZYILKKAJAM
   propLogicR6E4PL2BOPDS _ («conditional_rule.sum-not-path-connected» (X := (ℝ × WithTopology Bool ⊤)) (Y := (Prop)))
 private theorem fact7FDPN2YGAHAX : ¬(TopologyByExample.ArcConnectedSpace (spI3EQBE2TNLDL)) :=
   propLogicHSOW4744KAQM _ _ factQQBXBHGAAZEF (fun _ ↦ «conditional_rule.arc-connected-implies-path-connected» (X := (spI3EQBE2TNLDL)))
@@ -4898,8 +4917,8 @@ private theorem factO2HQE3F7TBRO : ¬(TopologyByExample.HasCountableDispersionSe
 private theorem factUIA73WCNGFM2 : ¬(TopologyByExample.HasDispersionPoint (spI3EQBE2TNLDL)) :=
   propLogicBTI3WTX5LYSO _ _ factO2HQE3F7TBRO (fun _ ↦ «conditional_rule.dispersion-point-implies-countable-dispersion-set» (X := (spI3EQBE2TNLDL)))
 private theorem factFACMYABMPG2S : ¬(TopologyByExample.StronglyConnectedSpace (spI3EQBE2TNLDL)) :=
-  have _h4263 : Nonempty (ℝ × WithTopology Bool ⊤) := conditionJCYLIS7KRQ3U
-  have _h4264 : Nonempty Prop := conditionFDZYILKKAJAM
+  have _h4267 : Nonempty (ℝ × WithTopology Bool ⊤) := conditionJCYLIS7KRQ3U
+  have _h4268 : Nonempty Prop := conditionFDZYILKKAJAM
   propLogicR6E4PL2BOPDS _ («conditional_rule.sum-not-strongly-connected» (X := (ℝ × WithTopology Bool ⊤)) (Y := (Prop)))
 private theorem factK5E5RXF6BDJ3 : ¬(TopologyByExample.TotallyPathDisconnectedSpace (spI3EQBE2TNLDL)) :=
   propLogic6LDRQV7FJAA5 _ _ _ Shared00.factI7TWJLA4QK73 («conditional_rule.sum-totally-path-disconnected» (X := (ℝ × WithTopology Bool ⊤)) (Y := (Prop)))
@@ -4946,15 +4965,15 @@ private theorem factKAQ3HK44PKRI : ¬(PerfectlyNormalSpace (spN75Q5BM72B3V)) :=
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
 private theorem conditionTGCBV3WHYDH2 : Nonempty TopologyByExample.OverlappingInterval := by
-  have h4310 : Nonempty TopologyByExample.OverlappingInterval := inferInstance
-  exact h4310
+  have h4314 : Nonempty TopologyByExample.OverlappingInterval := inferInstance
+  exact h4314
 private theorem factCRUOT4NBVAAP : ¬(PreconnectedSpace (spN75Q5BM72B3V)) :=
-  have _h4309 : Nonempty (ℝ × WithTopology Bool ⊤) := conditionJCYLIS7KRQ3U
-  have _h4311 : Nonempty TopologyByExample.OverlappingInterval := conditionTGCBV3WHYDH2
+  have _h4313 : Nonempty (ℝ × WithTopology Bool ⊤) := conditionJCYLIS7KRQ3U
+  have _h4315 : Nonempty TopologyByExample.OverlappingInterval := conditionTGCBV3WHYDH2
   propLogicR6E4PL2BOPDS _ («conditional_rule.sum-not-connected» (X := (ℝ × WithTopology Bool ⊤)) (Y := (TopologyByExample.OverlappingInterval)))
 private theorem factO247UZHUZSNY : ¬(TopologyByExample.PathPreconnectedSpace (spN75Q5BM72B3V)) :=
-  have _h4314 : Nonempty (ℝ × WithTopology Bool ⊤) := conditionJCYLIS7KRQ3U
-  have _h4315 : Nonempty TopologyByExample.OverlappingInterval := conditionTGCBV3WHYDH2
+  have _h4318 : Nonempty (ℝ × WithTopology Bool ⊤) := conditionJCYLIS7KRQ3U
+  have _h4319 : Nonempty TopologyByExample.OverlappingInterval := conditionTGCBV3WHYDH2
   propLogicR6E4PL2BOPDS _ («conditional_rule.sum-not-path-connected» (X := (ℝ × WithTopology Bool ⊤)) (Y := (TopologyByExample.OverlappingInterval)))
 private theorem factYQOHTN5YPUQO : ¬(TopologyByExample.ArcConnectedSpace (spN75Q5BM72B3V)) :=
   propLogicHSOW4744KAQM _ _ factO247UZHUZSNY (fun _ ↦ «conditional_rule.arc-connected-implies-path-connected» (X := (spN75Q5BM72B3V)))
@@ -4971,8 +4990,8 @@ private theorem factJD6BT76S64TZ : ¬(TopologyByExample.HasCountableDispersionSe
 private theorem fact74JAFB7NCHFN : ¬(TopologyByExample.HasDispersionPoint (spN75Q5BM72B3V)) :=
   propLogicBTI3WTX5LYSO _ _ factJD6BT76S64TZ (fun _ ↦ «conditional_rule.dispersion-point-implies-countable-dispersion-set» (X := (spN75Q5BM72B3V)))
 private theorem factAKS26IVJFZUE : ¬(TopologyByExample.StronglyConnectedSpace (spN75Q5BM72B3V)) :=
-  have _h4332 : Nonempty (ℝ × WithTopology Bool ⊤) := conditionJCYLIS7KRQ3U
-  have _h4333 : Nonempty TopologyByExample.OverlappingInterval := conditionTGCBV3WHYDH2
+  have _h4336 : Nonempty (ℝ × WithTopology Bool ⊤) := conditionJCYLIS7KRQ3U
+  have _h4337 : Nonempty TopologyByExample.OverlappingInterval := conditionTGCBV3WHYDH2
   propLogicR6E4PL2BOPDS _ («conditional_rule.sum-not-strongly-connected» (X := (ℝ × WithTopology Bool ⊤)) (Y := (TopologyByExample.OverlappingInterval)))
 private theorem factR75TX6IPLWJQ : ¬(TopologyByExample.TotallyPathDisconnectedSpace (spN75Q5BM72B3V)) :=
   propLogic6LDRQV7FJAA5 _ _ _ Shared00.factI7TWJLA4QK73 («conditional_rule.sum-totally-path-disconnected» (X := (ℝ × WithTopology Bool ⊤)) (Y := (TopologyByExample.OverlappingInterval)))
@@ -5079,17 +5098,17 @@ private theorem factBHQKYAGXYVKJ : NormalSpace (spZQSMNBH6JA4T) :=
 private theorem factUS53SXWGSS7D : CompletelyNormalSpace (spZQSMNBH6JA4T) :=
   propLogicX3MB5SXUIVIZ _ _ factDMMEK47XHNXD factDMMEK47XHNXD («conditional_rule.sum-completely-normal» (X := (ℝ × WithTopology Bool ⊤)) (Y := (ℝ × WithTopology Bool ⊤)))
 private theorem factK722PAIBNXNF : PerfectlyNormalSpace (ℝ × WithTopology Bool ⊤) :=
-  have _h4441 : Nonempty (WithTopology Bool ⊤) := conditionF637V35DXUHK
+  have _h4445 : Nonempty (WithTopology Bool ⊤) := conditionF637V35DXUHK
   propLogicX7EGJFB2ERZ6 _ _ _ Shared00.factPG3ZXG4WNWDW Shared00.factRTG2MWK5WMK7 («conditional_rule.product-indiscrete-perfectly-normal» (X := (ℝ)) (Y := (WithTopology Bool ⊤)))
 private theorem factG6VEE6ZY2JR4 : PerfectlyNormalSpace (spZQSMNBH6JA4T) :=
   propLogicX3MB5SXUIVIZ _ _ factK722PAIBNXNF factK722PAIBNXNF («conditional_rule.sum-perfectly-normal» (X := (ℝ × WithTopology Bool ⊤)) (Y := (ℝ × WithTopology Bool ⊤)))
 private theorem factRKBDCAUL465U : ¬(PreconnectedSpace (spZQSMNBH6JA4T)) :=
-  have _h4445 : Nonempty (ℝ × WithTopology Bool ⊤) := conditionJCYLIS7KRQ3U
-  have _h4446 : Nonempty (ℝ × WithTopology Bool ⊤) := conditionJCYLIS7KRQ3U
-  propLogicR6E4PL2BOPDS _ («conditional_rule.sum-not-connected» (X := (ℝ × WithTopology Bool ⊤)) (Y := (ℝ × WithTopology Bool ⊤)))
-private theorem factG67R43IA2JF2 : ¬(TopologyByExample.PathPreconnectedSpace (spZQSMNBH6JA4T)) :=
   have _h4449 : Nonempty (ℝ × WithTopology Bool ⊤) := conditionJCYLIS7KRQ3U
   have _h4450 : Nonempty (ℝ × WithTopology Bool ⊤) := conditionJCYLIS7KRQ3U
+  propLogicR6E4PL2BOPDS _ («conditional_rule.sum-not-connected» (X := (ℝ × WithTopology Bool ⊤)) (Y := (ℝ × WithTopology Bool ⊤)))
+private theorem factG67R43IA2JF2 : ¬(TopologyByExample.PathPreconnectedSpace (spZQSMNBH6JA4T)) :=
+  have _h4453 : Nonempty (ℝ × WithTopology Bool ⊤) := conditionJCYLIS7KRQ3U
+  have _h4454 : Nonempty (ℝ × WithTopology Bool ⊤) := conditionJCYLIS7KRQ3U
   propLogicR6E4PL2BOPDS _ («conditional_rule.sum-not-path-connected» (X := (ℝ × WithTopology Bool ⊤)) (Y := (ℝ × WithTopology Bool ⊤)))
 private theorem factPOTCBUFT45SN : ¬(TopologyByExample.ArcConnectedSpace (spZQSMNBH6JA4T)) :=
   propLogicHSOW4744KAQM _ _ factG67R43IA2JF2 (fun _ ↦ «conditional_rule.arc-connected-implies-path-connected» (X := (spZQSMNBH6JA4T)))
@@ -5106,8 +5125,8 @@ private theorem factCNCEH7GIRKYG : ¬(TopologyByExample.HasCountableDispersionSe
 private theorem fact3CRBUXUCL6RZ : ¬(TopologyByExample.HasDispersionPoint (spZQSMNBH6JA4T)) :=
   propLogicBTI3WTX5LYSO _ _ factCNCEH7GIRKYG (fun _ ↦ «conditional_rule.dispersion-point-implies-countable-dispersion-set» (X := (spZQSMNBH6JA4T)))
 private theorem factJ7C2GQ4LA5LH : ¬(TopologyByExample.StronglyConnectedSpace (spZQSMNBH6JA4T)) :=
-  have _h4467 : Nonempty (ℝ × WithTopology Bool ⊤) := conditionJCYLIS7KRQ3U
-  have _h4468 : Nonempty (ℝ × WithTopology Bool ⊤) := conditionJCYLIS7KRQ3U
+  have _h4471 : Nonempty (ℝ × WithTopology Bool ⊤) := conditionJCYLIS7KRQ3U
+  have _h4472 : Nonempty (ℝ × WithTopology Bool ⊤) := conditionJCYLIS7KRQ3U
   propLogicR6E4PL2BOPDS _ («conditional_rule.sum-not-strongly-connected» (X := (ℝ × WithTopology Bool ⊤)) (Y := (ℝ × WithTopology Bool ⊤)))
 private theorem factJ3G4BI2HQKRJ : ¬(TopologyByExample.TotallyPathDisconnectedSpace (spZQSMNBH6JA4T)) :=
   propLogic7PWUW42FGD5U _ _ Shared00.factI7TWJLA4QK73 («conditional_rule.sum-totally-path-disconnected» (X := (ℝ × WithTopology Bool ⊤)) (Y := (ℝ × WithTopology Bool ⊤)))
@@ -5132,14 +5151,14 @@ private theorem fact7Y3FWLRHJRN5 : ¬(CompactSpace (spZQSMNBH6JA4T)) :=
 private theorem factOPQAQM2ENP5C : ParacompactSpace (spZQSMNBH6JA4T) :=
   propLogicX3MB5SXUIVIZ _ _ Shared00.factUKVUSQKU6AB7 Shared00.factUKVUSQKU6AB7 («conditional_rule.sum-paracompact» (X := (ℝ × WithTopology Bool ⊤)) (Y := (ℝ × WithTopology Bool ⊤)))
 private theorem factNIXEK7G5MR7J : ¬(TopologyByExample.BiconnectedSpace (ℝ × WithTopology Bool ⊤)) :=
-  have _h4493 : Nonempty ℝ := conditionAS4LBJNNV7EO
-  have _h4494 : Nonempty (WithTopology Bool ⊤) := conditionF637V35DXUHK
+  have _h4497 : Nonempty ℝ := conditionAS4LBJNNV7EO
+  have _h4498 : Nonempty (WithTopology Bool ⊤) := conditionF637V35DXUHK
   propLogicCWHGSQWQXRQ7 _ _ _ Shared00.factSJEYPGKNOHFR («conditional_rule.product-biconnected-factors» (X := (ℝ)) (Y := (WithTopology Bool ⊤)))
 private theorem factXR4GVY2COUPQ : ¬(TopologyByExample.HasDispersionPoint (ℝ × WithTopology Bool ⊤)) :=
   propLogicCWHGSQWQXRQ7 _ _ _ Shared00.factRIEBPXCT4ANL («conditional_rule.product-has-dispersion-point-factors» (X := (ℝ)) (Y := (WithTopology Bool ⊤)))
 private theorem factYUVVLL3G6SKH : ¬(TopologyByExample.StronglyConnectedSpace (ℝ × WithTopology Bool ⊤)) :=
-  have _h4499 : Nonempty ℝ := conditionAS4LBJNNV7EO
-  have _h4500 : Nonempty (WithTopology Bool ⊤) := conditionF637V35DXUHK
+  have _h4503 : Nonempty ℝ := conditionAS4LBJNNV7EO
+  have _h4504 : Nonempty (WithTopology Bool ⊤) := conditionF637V35DXUHK
   propLogicLPSBYM6D73SM _ _ _ Shared00.factKKKKKA32WIGX («conditional_rule.product-strongly-connected» (X := (ℝ)) (Y := (WithTopology Bool ⊤)))
 private theorem factH2ZAOTG2GOPV : T0Space (spRW6JKKR5JRT5) :=
   propLogicWCOUL6QGTS24 _ _ _ _ _ Shared00.fact37P3WEL57Q7V Shared00.factOLMNEGZDUT3Q Shared00.factUFH5CX733HMW Shared00.factZ2JRGUGOX6HL («conditional_rule.wedge-t0» (X := (TopologyByExample.KnasterKuratowskiFan)) (Y := (Prop)))
@@ -5370,10 +5389,10 @@ private theorem fact5UIGNVHSHF3S : ¬(PerfectlyNormalSpace (spGGBBTDNHR2J7)) :=
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
 private theorem conditionPLQO7KLFYPD2 : Nontrivial TopologyByExample.OpcHewittTelophase := by
-  have h4729 : Nontrivial TopologyByExample.OpcHewittTelophase := TopologyByExample.OpcHewittTelophase.nontrivial
-  exact h4729
+  have h4733 : Nontrivial TopologyByExample.OpcHewittTelophase := TopologyByExample.OpcHewittTelophase.nontrivial
+  exact h4733
 private theorem factP5NQUDKKOCVP : ¬(TopologyByExample.BiconnectedSpace (spGGBBTDNHR2J7)) :=
-  have _h4730 : Nontrivial TopologyByExample.OpcHewittTelophase := conditionPLQO7KLFYPD2
+  have _h4734 : Nontrivial TopologyByExample.OpcHewittTelophase := conditionPLQO7KLFYPD2
   propLogicGMJ4HBCBUKAO _ _ _ _ _ _ Shared00.factNG2YI3MMAQK4 Shared00.factYIPQVO3AROI5 Shared00.factZACYXR34K7TK Shared00.factR2TEWFT4KCMQ Shared00.factM7BJBIPWF2WF («conditional_rule.wedge-not-biconnected-left» (X := (TopologyByExample.CofiniteRealChain)) (Y := (TopologyByExample.OpcHewittTelophase)))
 private theorem factUUWIHPGA7SP5 : ¬(TopologyByExample.HasDispersionPoint (spGGBBTDNHR2J7)) :=
   propLogicBTI3WTX5LYSO _ _ factP5NQUDKKOCVP (fun _ ↦ «conditional_rule.dispersion-point-implies-biconnected» (X := (spGGBBTDNHR2J7)))
@@ -5440,26 +5459,26 @@ private theorem factRFDVPEYLPPGQ : ¬(CompletelyNormalSpace ((TopologyByExample.
 private theorem factOYRRITK53UJU : ¬(CompletelyNormalSpace (spCL3GIEB4CNQ5)) :=
   propLogic6X4LPGK4BAIJ _ _ _ factRFDVPEYLPPGQ («conditional_rule.sum-completely-normal» (X := ((TopologyByExample.LexicographicHilbertCube) × (TopologyByExample.LexicographicHilbertCube))) (Y := (ℕ)))
 private theorem factP3SZB6VFQPYA : ¬(PerfectlyNormalSpace ((TopologyByExample.LexicographicHilbertCube) × (TopologyByExample.LexicographicHilbertCube))) :=
-  have _h4796 : Nonempty TopologyByExample.LexicographicHilbertCube := condition6GFRFZSDTNOW
+  have _h4800 : Nonempty TopologyByExample.LexicographicHilbertCube := condition6GFRFZSDTNOW
   propLogicFMFBO3QBI4TO _ _ factC6IZFTUHX2NI («conditional_rule.product-perfectly-normal-first-factor» (X := (TopologyByExample.LexicographicHilbertCube)) (Y := (TopologyByExample.LexicographicHilbertCube)))
 private theorem factZSL4JIOAMA5P : ¬(PerfectlyNormalSpace (spCL3GIEB4CNQ5)) :=
   propLogic6X4LPGK4BAIJ _ _ _ factP3SZB6VFQPYA («conditional_rule.sum-perfectly-normal» (X := ((TopologyByExample.LexicographicHilbertCube) × (TopologyByExample.LexicographicHilbertCube))) (Y := (ℕ)))
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
 private theorem conditionR3AAENGTJVSK : Nonempty ((TopologyByExample.LexicographicHilbertCube) × (TopologyByExample.LexicographicHilbertCube)) := by
-  have h4801 : Nonempty TopologyByExample.LexicographicHilbertCube := condition6GFRFZSDTNOW
-  let : Nonempty TopologyByExample.LexicographicHilbertCube := h4801
-  have h4802 : Nonempty TopologyByExample.LexicographicHilbertCube := condition6GFRFZSDTNOW
-  let : Nonempty TopologyByExample.LexicographicHilbertCube := h4802
-  have h4800 : Nonempty ((TopologyByExample.LexicographicHilbertCube) × (TopologyByExample.LexicographicHilbertCube)) := inferInstance
-  exact h4800
+  have h4805 : Nonempty TopologyByExample.LexicographicHilbertCube := condition6GFRFZSDTNOW
+  let : Nonempty TopologyByExample.LexicographicHilbertCube := h4805
+  have h4806 : Nonempty TopologyByExample.LexicographicHilbertCube := condition6GFRFZSDTNOW
+  let : Nonempty TopologyByExample.LexicographicHilbertCube := h4806
+  have h4804 : Nonempty ((TopologyByExample.LexicographicHilbertCube) × (TopologyByExample.LexicographicHilbertCube)) := inferInstance
+  exact h4804
 private theorem fact5JNVNSTEMJAH : ¬(PreconnectedSpace (spCL3GIEB4CNQ5)) :=
-  have _h4803 : Nonempty ((TopologyByExample.LexicographicHilbertCube) × (TopologyByExample.LexicographicHilbertCube)) := conditionR3AAENGTJVSK
-  have _h4804 : Nonempty ℕ := conditionA2PR2OKYK3HD
-  propLogicR6E4PL2BOPDS _ («conditional_rule.sum-not-connected» (X := ((TopologyByExample.LexicographicHilbertCube) × (TopologyByExample.LexicographicHilbertCube))) (Y := (ℕ)))
-private theorem factTAHV25CDMUKH : ¬(TopologyByExample.PathPreconnectedSpace (spCL3GIEB4CNQ5)) :=
   have _h4807 : Nonempty ((TopologyByExample.LexicographicHilbertCube) × (TopologyByExample.LexicographicHilbertCube)) := conditionR3AAENGTJVSK
   have _h4808 : Nonempty ℕ := conditionA2PR2OKYK3HD
+  propLogicR6E4PL2BOPDS _ («conditional_rule.sum-not-connected» (X := ((TopologyByExample.LexicographicHilbertCube) × (TopologyByExample.LexicographicHilbertCube))) (Y := (ℕ)))
+private theorem factTAHV25CDMUKH : ¬(TopologyByExample.PathPreconnectedSpace (spCL3GIEB4CNQ5)) :=
+  have _h4811 : Nonempty ((TopologyByExample.LexicographicHilbertCube) × (TopologyByExample.LexicographicHilbertCube)) := conditionR3AAENGTJVSK
+  have _h4812 : Nonempty ℕ := conditionA2PR2OKYK3HD
   propLogicR6E4PL2BOPDS _ («conditional_rule.sum-not-path-connected» (X := ((TopologyByExample.LexicographicHilbertCube) × (TopologyByExample.LexicographicHilbertCube))) (Y := (ℕ)))
 private theorem factWRQETXJ2JZOZ : ¬(TopologyByExample.ArcConnectedSpace (spCL3GIEB4CNQ5)) :=
   propLogicHSOW4744KAQM _ _ factTAHV25CDMUKH (fun _ ↦ «conditional_rule.arc-connected-implies-path-connected» (X := (spCL3GIEB4CNQ5)))
@@ -5469,15 +5488,15 @@ private theorem factZ4VT4SL5LOGJ : LocallyConnectedSpace ((TopologyByExample.Lex
 private theorem factCREDBY4JHCVN : LocallyConnectedSpace (spCL3GIEB4CNQ5) :=
   propLogicEZ2KJRZJYXM4 _ _ _ factZ4VT4SL5LOGJ Shared00.fact276S4DMEXZMQ («conditional_rule.sum-locally-connected» (X := ((TopologyByExample.LexicographicHilbertCube) × (TopologyByExample.LexicographicHilbertCube))) (Y := (ℕ)))
 private theorem factOQSIH7U27KPZ : ¬(Subsingleton TopologyByExample.LexicographicHilbertCube) :=
-  have _h4821 : Nonempty TopologyByExample.LexicographicHilbertCube := condition6GFRFZSDTNOW
+  have _h4825 : Nonempty TopologyByExample.LexicographicHilbertCube := condition6GFRFZSDTNOW
   propLogicBTI3WTX5LYSO _ _ factYZBUH4O4SJPU (fun _ ↦ «conditional_rule.nonempty-subsingleton-implies-dispersion-point» (X := (TopologyByExample.LexicographicHilbertCube)))
 private theorem factFUEOUGPJ75VS : ¬(TopologyByExample.PathPreconnectedSpace TopologyByExample.LexicographicHilbertCube) :=
   propLogicNDFIW4KYMVYV _ _ _ factF72FQV3O7OOI factOQSIH7U27KPZ (fun _ _ ↦ «conditional_rule.totally-path-disconnected-path-connected-implies-subsingleton» (X := (TopologyByExample.LexicographicHilbertCube)))
 private theorem factPMECAEFUGT77 : ¬(LocallyPathConnectedSpace TopologyByExample.LexicographicHilbertCube) :=
   propLogicZZGHTQPGM6GV _ _ _ factAL6R5ZR6OWUT factFUEOUGPJ75VS (fun _ _ ↦ «conditional_rule.connected-locally-path-connected-implies-path-connected» (X := (TopologyByExample.LexicographicHilbertCube)))
 private theorem factS2PMT4I423BX : ¬(LocallyPathConnectedSpace ((TopologyByExample.LexicographicHilbertCube) × (TopologyByExample.LexicographicHilbertCube))) :=
-  have _h4825 : Nonempty TopologyByExample.LexicographicHilbertCube := condition6GFRFZSDTNOW
-  have _h4826 : Nonempty TopologyByExample.LexicographicHilbertCube := condition6GFRFZSDTNOW
+  have _h4829 : Nonempty TopologyByExample.LexicographicHilbertCube := condition6GFRFZSDTNOW
+  have _h4830 : Nonempty TopologyByExample.LexicographicHilbertCube := condition6GFRFZSDTNOW
   propLogic7PWUW42FGD5U _ _ factPMECAEFUGT77 («conditional_rule.product-locally-path-connected» (X := (TopologyByExample.LexicographicHilbertCube)) (Y := (TopologyByExample.LexicographicHilbertCube)))
 private theorem factBUBI3HOVJ4LC : ¬(LocallyPathConnectedSpace (spCL3GIEB4CNQ5)) :=
   propLogic6X4LPGK4BAIJ _ _ _ factS2PMT4I423BX («conditional_rule.sum-locally-path-connected» (X := ((TopologyByExample.LexicographicHilbertCube) × (TopologyByExample.LexicographicHilbertCube))) (Y := (ℕ)))
@@ -5488,16 +5507,16 @@ private theorem factFWIMMSMA6UG3 : ¬(TopologyByExample.LocallyArcConnectedSpace
 private theorem factEIQK4QYGR4FS : ¬(TopologyByExample.BiconnectedSpace (spCL3GIEB4CNQ5)) :=
   propLogicHSOW4744KAQM _ _ fact5JNVNSTEMJAH (fun _ ↦ «conditional_rule.biconnected-implies-connected» (X := (spCL3GIEB4CNQ5)))
 private theorem factCAPXDKISFHUB : ¬(TopologyByExample.HasCountableDispersionSet ((TopologyByExample.LexicographicHilbertCube) × (TopologyByExample.LexicographicHilbertCube))) :=
-  have _h4838 : Nonempty TopologyByExample.LexicographicHilbertCube := condition6GFRFZSDTNOW
-  have _h4839 : Nonempty TopologyByExample.LexicographicHilbertCube := condition6GFRFZSDTNOW
+  have _h4842 : Nonempty TopologyByExample.LexicographicHilbertCube := condition6GFRFZSDTNOW
+  have _h4843 : Nonempty TopologyByExample.LexicographicHilbertCube := condition6GFRFZSDTNOW
   propLogicLIG2RHEBCTDD _ _ factO343VN4ILWYF («conditional_rule.product-has-countable-dispersion-set-factors» (X := (TopologyByExample.LexicographicHilbertCube)) (Y := (TopologyByExample.LexicographicHilbertCube)))
 private theorem factWX7BDQXFNZEM : ¬(TopologyByExample.HasCountableDispersionSet (spCL3GIEB4CNQ5)) :=
   propLogic6X4LPGK4BAIJ _ _ _ factCAPXDKISFHUB («conditional_rule.sum-has-countable-dispersion-set» (X := ((TopologyByExample.LexicographicHilbertCube) × (TopologyByExample.LexicographicHilbertCube))) (Y := (ℕ)))
 private theorem factVJATR3RGGWH5 : ¬(TopologyByExample.HasDispersionPoint (spCL3GIEB4CNQ5)) :=
   propLogicBTI3WTX5LYSO _ _ factWX7BDQXFNZEM (fun _ ↦ «conditional_rule.dispersion-point-implies-countable-dispersion-set» (X := (spCL3GIEB4CNQ5)))
 private theorem fact64HKY5MQ65PH : ¬(TopologyByExample.StronglyConnectedSpace (spCL3GIEB4CNQ5)) :=
-  have _h4844 : Nonempty ((TopologyByExample.LexicographicHilbertCube) × (TopologyByExample.LexicographicHilbertCube)) := conditionR3AAENGTJVSK
-  have _h4845 : Nonempty ℕ := conditionA2PR2OKYK3HD
+  have _h4848 : Nonempty ((TopologyByExample.LexicographicHilbertCube) × (TopologyByExample.LexicographicHilbertCube)) := conditionR3AAENGTJVSK
+  have _h4849 : Nonempty ℕ := conditionA2PR2OKYK3HD
   propLogicR6E4PL2BOPDS _ («conditional_rule.sum-not-strongly-connected» (X := ((TopologyByExample.LexicographicHilbertCube) × (TopologyByExample.LexicographicHilbertCube))) (Y := (ℕ)))
 private theorem factSOWRNYANEIAZ : TopologyByExample.TotallyPathDisconnectedSpace ((TopologyByExample.LexicographicHilbertCube) × (TopologyByExample.LexicographicHilbertCube)) :=
   propLogic4Q5CNDSGR3JZ _ _ factF72FQV3O7OOI factF72FQV3O7OOI (fun _ _ ↦ «conditional_rule.product-totally-path-disconnected.forward» (X := (TopologyByExample.LexicographicHilbertCube)) (Y := (TopologyByExample.LexicographicHilbertCube)))
@@ -5506,51 +5525,51 @@ private theorem factJFD33CNFTGHH : TopologyByExample.TotallyPathDisconnectedSpac
 private theorem fact2MLQMOXOZLP3 : ¬(TotallyDisconnectedSpace TopologyByExample.LexicographicHilbertCube) :=
   propLogicBTI3WTX5LYSO _ _ factO343VN4ILWYF (fun _ ↦ «conditional_rule.totally-disconnected-implies-countable-dispersion-set» (X := (TopologyByExample.LexicographicHilbertCube)))
 private theorem factKAB5ZLTZWJFV : ¬(TotallyDisconnectedSpace ((TopologyByExample.LexicographicHilbertCube) × (TopologyByExample.LexicographicHilbertCube))) :=
-  have _h4855 : Nonempty TopologyByExample.LexicographicHilbertCube := condition6GFRFZSDTNOW
-  have _h4856 : Nonempty TopologyByExample.LexicographicHilbertCube := condition6GFRFZSDTNOW
+  have _h4859 : Nonempty TopologyByExample.LexicographicHilbertCube := condition6GFRFZSDTNOW
+  have _h4860 : Nonempty TopologyByExample.LexicographicHilbertCube := condition6GFRFZSDTNOW
   propLogic7PWUW42FGD5U _ _ fact2MLQMOXOZLP3 («conditional_rule.product-totally-disconnected» (X := (TopologyByExample.LexicographicHilbertCube)) (Y := (TopologyByExample.LexicographicHilbertCube)))
 private theorem factRPQS75WIOJWN : ¬(TotallyDisconnectedSpace (spCL3GIEB4CNQ5)) :=
   propLogic6X4LPGK4BAIJ _ _ _ factKAB5ZLTZWJFV («conditional_rule.sum-totally-disconnected» (X := ((TopologyByExample.LexicographicHilbertCube) × (TopologyByExample.LexicographicHilbertCube))) (Y := (ℕ)))
 private theorem factKIQ5UT6DYG5O : ¬(TotallySeparatedSpace TopologyByExample.LexicographicHilbertCube) :=
   propLogicBTI3WTX5LYSO _ _ fact2MLQMOXOZLP3 (fun _ ↦ «conditional_rule.totally-separated-implies-totally-disconnected» (X := (TopologyByExample.LexicographicHilbertCube)))
 private theorem factLYK6VUOSTSR7 : ¬(TotallySeparatedSpace ((TopologyByExample.LexicographicHilbertCube) × (TopologyByExample.LexicographicHilbertCube))) :=
-  have _h4863 : Nonempty TopologyByExample.LexicographicHilbertCube := condition6GFRFZSDTNOW
-  have _h4864 : Nonempty TopologyByExample.LexicographicHilbertCube := condition6GFRFZSDTNOW
+  have _h4867 : Nonempty TopologyByExample.LexicographicHilbertCube := condition6GFRFZSDTNOW
+  have _h4868 : Nonempty TopologyByExample.LexicographicHilbertCube := condition6GFRFZSDTNOW
   propLogic7PWUW42FGD5U _ _ factKIQ5UT6DYG5O («conditional_rule.product-totally-separated» (X := (TopologyByExample.LexicographicHilbertCube)) (Y := (TopologyByExample.LexicographicHilbertCube)))
 private theorem factSZL4ZNKXHZV2 : ¬(TotallySeparatedSpace (spCL3GIEB4CNQ5)) :=
   propLogic6X4LPGK4BAIJ _ _ _ factLYK6VUOSTSR7 («conditional_rule.sum-totally-separated» (X := ((TopologyByExample.LexicographicHilbertCube) × (TopologyByExample.LexicographicHilbertCube))) (Y := (ℕ)))
 private theorem factUOWC3RBCKPQ4 : ¬(ZeroDimensionalSpace TopologyByExample.LexicographicHilbertCube) :=
   propLogic35ABAMOZBBM3 _ _ _ factABKHDIRAYGKV factC6IZFTUHX2NI (fun _ _ ↦ «conditional_rule.locally-connected-zero-dimensional-implies-perfectly-normal» (X := (TopologyByExample.LexicographicHilbertCube)))
 private theorem factLN2LVZCWJVIZ : ¬(ZeroDimensionalSpace ((TopologyByExample.LexicographicHilbertCube) × (TopologyByExample.LexicographicHilbertCube))) :=
-  have _h4871 : Nonempty TopologyByExample.LexicographicHilbertCube := condition6GFRFZSDTNOW
-  have _h4872 : Nonempty TopologyByExample.LexicographicHilbertCube := condition6GFRFZSDTNOW
+  have _h4875 : Nonempty TopologyByExample.LexicographicHilbertCube := condition6GFRFZSDTNOW
+  have _h4876 : Nonempty TopologyByExample.LexicographicHilbertCube := condition6GFRFZSDTNOW
   propLogic7PWUW42FGD5U _ _ factUOWC3RBCKPQ4 («conditional_rule.product-zero-dimensional» (X := (TopologyByExample.LexicographicHilbertCube)) (Y := (TopologyByExample.LexicographicHilbertCube)))
 private theorem factNYHIVNLMXPA2 : ¬(ZeroDimensionalSpace (spCL3GIEB4CNQ5)) :=
   propLogic6X4LPGK4BAIJ _ _ _ factLN2LVZCWJVIZ («conditional_rule.sum-zero-dimensional» (X := ((TopologyByExample.LexicographicHilbertCube) × (TopologyByExample.LexicographicHilbertCube))) (Y := (ℕ)))
 private theorem factXRJ2MVWWP5PX : ¬(TopologyByExample.ScatteredSpace TopologyByExample.LexicographicHilbertCube) :=
   propLogicPO62FX7M2V75 _ _ _ factODJW6YFYQPV5 fact2MLQMOXOZLP3 (fun _ _ ↦ «conditional_rule.scattered-t1-implies-totally-disconnected» (X := (TopologyByExample.LexicographicHilbertCube)))
 private theorem fact4ND5YBUMS23H : ¬(TopologyByExample.ScatteredSpace ((TopologyByExample.LexicographicHilbertCube) × (TopologyByExample.LexicographicHilbertCube))) :=
-  have _h4879 : Nonempty TopologyByExample.LexicographicHilbertCube := condition6GFRFZSDTNOW
-  have _h4880 : Nonempty TopologyByExample.LexicographicHilbertCube := condition6GFRFZSDTNOW
+  have _h4883 : Nonempty TopologyByExample.LexicographicHilbertCube := condition6GFRFZSDTNOW
+  have _h4884 : Nonempty TopologyByExample.LexicographicHilbertCube := condition6GFRFZSDTNOW
   propLogic7PWUW42FGD5U _ _ factXRJ2MVWWP5PX («conditional_rule.product-scattered» (X := (TopologyByExample.LexicographicHilbertCube)) (Y := (TopologyByExample.LexicographicHilbertCube)))
 private theorem factYAN6EJZQF344 : ¬(TopologyByExample.ScatteredSpace (spCL3GIEB4CNQ5)) :=
   propLogic6X4LPGK4BAIJ _ _ _ fact4ND5YBUMS23H («conditional_rule.sum-scattered» (X := ((TopologyByExample.LexicographicHilbertCube) × (TopologyByExample.LexicographicHilbertCube))) (Y := (ℕ)))
 private theorem fact6D5YCAUGQX2W : ¬(DiscreteTopology ((TopologyByExample.LexicographicHilbertCube) × (TopologyByExample.LexicographicHilbertCube))) :=
-  have _h4885 : Nonempty TopologyByExample.LexicographicHilbertCube := condition6GFRFZSDTNOW
+  have _h4889 : Nonempty TopologyByExample.LexicographicHilbertCube := condition6GFRFZSDTNOW
   propLogicFMFBO3QBI4TO _ _ fact7J5FP7IUWO6D («conditional_rule.product-discrete-first-factor» (X := (TopologyByExample.LexicographicHilbertCube)) (Y := (TopologyByExample.LexicographicHilbertCube)))
 private theorem factAJPZJYYFLTBV : ¬(DiscreteTopology (spCL3GIEB4CNQ5)) :=
   propLogic6X4LPGK4BAIJ _ _ _ fact6D5YCAUGQX2W («conditional_rule.sum-discrete» (X := ((TopologyByExample.LexicographicHilbertCube) × (TopologyByExample.LexicographicHilbertCube))) (Y := (ℕ)))
 private theorem factTJX7ZHSJS4RQ : ¬(TopologicalSpace.MetrizableSpace ((TopologyByExample.LexicographicHilbertCube) × (TopologyByExample.LexicographicHilbertCube))) :=
-  have _h4890 : Nonempty TopologyByExample.LexicographicHilbertCube := condition6GFRFZSDTNOW
-  have _h4891 : Nonempty TopologyByExample.LexicographicHilbertCube := condition6GFRFZSDTNOW
+  have _h4894 : Nonempty TopologyByExample.LexicographicHilbertCube := condition6GFRFZSDTNOW
+  have _h4895 : Nonempty TopologyByExample.LexicographicHilbertCube := condition6GFRFZSDTNOW
   propLogic7PWUW42FGD5U _ _ factNQQZSMEKOVAH («conditional_rule.product-metrizable» (X := (TopologyByExample.LexicographicHilbertCube)) (Y := (TopologyByExample.LexicographicHilbertCube)))
 private theorem fact4XND5VO4GWZI : ¬(TopologicalSpace.MetrizableSpace (spCL3GIEB4CNQ5)) :=
   propLogic6X4LPGK4BAIJ _ _ _ factTJX7ZHSJS4RQ («conditional_rule.sum-metrizable» (X := ((TopologyByExample.LexicographicHilbertCube) × (TopologyByExample.LexicographicHilbertCube))) (Y := (ℕ)))
 private theorem factEGK6BY3E4GR3 : ¬(TopologicalSpace.IsCompletelyMetrizableSpace TopologyByExample.LexicographicHilbertCube) :=
   propLogicHSOW4744KAQM _ _ factNQQZSMEKOVAH (fun _ ↦ «conditional_rule.completely-metrizable-implies-metrizable» (X := (TopologyByExample.LexicographicHilbertCube)))
 private theorem factTLGSJDNRGGCR : ¬(TopologicalSpace.IsCompletelyMetrizableSpace ((TopologyByExample.LexicographicHilbertCube) × (TopologyByExample.LexicographicHilbertCube))) :=
-  have _h4898 : Nonempty TopologyByExample.LexicographicHilbertCube := condition6GFRFZSDTNOW
-  have _h4899 : Nonempty TopologyByExample.LexicographicHilbertCube := condition6GFRFZSDTNOW
+  have _h4902 : Nonempty TopologyByExample.LexicographicHilbertCube := condition6GFRFZSDTNOW
+  have _h4903 : Nonempty TopologyByExample.LexicographicHilbertCube := condition6GFRFZSDTNOW
   propLogic7PWUW42FGD5U _ _ factEGK6BY3E4GR3 («conditional_rule.product-completely-metrizable» (X := (TopologyByExample.LexicographicHilbertCube)) (Y := (TopologyByExample.LexicographicHilbertCube)))
 private theorem factW2M5PTS4OP3X : ¬(TopologicalSpace.IsCompletelyMetrizableSpace (spCL3GIEB4CNQ5)) :=
   propLogic6X4LPGK4BAIJ _ _ _ factTLGSJDNRGGCR («conditional_rule.sum-completely-metrizable» (X := ((TopologyByExample.LexicographicHilbertCube) × (TopologyByExample.LexicographicHilbertCube))) (Y := (ℕ)))
@@ -5593,12 +5612,12 @@ private theorem factYUDLZ5CEUKYO : CompletelyNormalSpace (spL73Y4TYKBX7H) :=
 private theorem factCLSFUYBBGUZQ : ¬(PerfectlyNormalSpace (spL73Y4TYKBX7H)) :=
   propLogicEORSNBC7IGRK _ _ _ factC6IZFTUHX2NI («conditional_rule.sum-perfectly-normal» (X := (ℕ)) (Y := (TopologyByExample.LexicographicHilbertCube)))
 private theorem factLUYXE4EYQK7Z : ¬(PreconnectedSpace (spL73Y4TYKBX7H)) :=
-  have _h4941 : Nonempty ℕ := conditionA2PR2OKYK3HD
-  have _h4942 : Nonempty TopologyByExample.LexicographicHilbertCube := condition6GFRFZSDTNOW
-  propLogicR6E4PL2BOPDS _ («conditional_rule.sum-not-connected» (X := (ℕ)) (Y := (TopologyByExample.LexicographicHilbertCube)))
-private theorem factBT3653FANWDO : ¬(TopologyByExample.PathPreconnectedSpace (spL73Y4TYKBX7H)) :=
   have _h4945 : Nonempty ℕ := conditionA2PR2OKYK3HD
   have _h4946 : Nonempty TopologyByExample.LexicographicHilbertCube := condition6GFRFZSDTNOW
+  propLogicR6E4PL2BOPDS _ («conditional_rule.sum-not-connected» (X := (ℕ)) (Y := (TopologyByExample.LexicographicHilbertCube)))
+private theorem factBT3653FANWDO : ¬(TopologyByExample.PathPreconnectedSpace (spL73Y4TYKBX7H)) :=
+  have _h4949 : Nonempty ℕ := conditionA2PR2OKYK3HD
+  have _h4950 : Nonempty TopologyByExample.LexicographicHilbertCube := condition6GFRFZSDTNOW
   propLogicR6E4PL2BOPDS _ («conditional_rule.sum-not-path-connected» (X := (ℕ)) (Y := (TopologyByExample.LexicographicHilbertCube)))
 private theorem factVXDJ3TR6CSJA : ¬(TopologyByExample.ArcConnectedSpace (spL73Y4TYKBX7H)) :=
   propLogicHSOW4744KAQM _ _ factBT3653FANWDO (fun _ ↦ «conditional_rule.arc-connected-implies-path-connected» (X := (spL73Y4TYKBX7H)))
@@ -5617,8 +5636,8 @@ private theorem fact3BKJDB66C6HL : ¬(TopologyByExample.HasCountableDispersionSe
 private theorem fact4IBOE33WHUWM : ¬(TopologyByExample.HasDispersionPoint (spL73Y4TYKBX7H)) :=
   propLogicBTI3WTX5LYSO _ _ fact3BKJDB66C6HL (fun _ ↦ «conditional_rule.dispersion-point-implies-countable-dispersion-set» (X := (spL73Y4TYKBX7H)))
 private theorem factTW4FRLDJ3YJD : ¬(TopologyByExample.StronglyConnectedSpace (spL73Y4TYKBX7H)) :=
-  have _h4965 : Nonempty ℕ := conditionA2PR2OKYK3HD
-  have _h4966 : Nonempty TopologyByExample.LexicographicHilbertCube := condition6GFRFZSDTNOW
+  have _h4969 : Nonempty ℕ := conditionA2PR2OKYK3HD
+  have _h4970 : Nonempty TopologyByExample.LexicographicHilbertCube := condition6GFRFZSDTNOW
   propLogicR6E4PL2BOPDS _ («conditional_rule.sum-not-strongly-connected» (X := (ℕ)) (Y := (TopologyByExample.LexicographicHilbertCube)))
 private theorem factPTZPV2JMCCOB : TopologyByExample.TotallyPathDisconnectedSpace (spL73Y4TYKBX7H) :=
   propLogicWZFWVUAVDWQS _ _ _ Shared00.factYH63BDNP45YY factF72FQV3O7OOI («conditional_rule.sum-totally-path-disconnected» (X := (ℕ)) (Y := (TopologyByExample.LexicographicHilbertCube)))
@@ -5709,31 +5728,36 @@ private theorem factH22NC655MSIN : ¬(TopologyByExample.PathPreconnectedSpace To
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
 private theorem conditionOGHLBUZQ2OKC : Nonempty TopologyByExample.CompleteErdosInfinity := by
-  have h5051 : Nonempty TopologyByExample.CompleteErdosInfinity := inferInstance
-  exact h5051
+  have h5055 : Nonempty TopologyByExample.CompleteErdosInfinity := inferInstance
+  exact h5055
 private theorem factWOUQDSFG3M3F : ¬(TopologyByExample.PathPreconnectedSpace (sp3C7YIX3UDL7U)) :=
-  have _h5052 : Nonempty TopologyByExample.CompleteErdosInfinity := conditionOGHLBUZQ2OKC
-  have _h5053 : Nonempty TopologyByExample.PseudoArcConstruction.Space := conditionAGQAHKRT3GXR
+  have _h5056 : Nonempty TopologyByExample.CompleteErdosInfinity := conditionOGHLBUZQ2OKC
+  have _h5057 : Nonempty TopologyByExample.PseudoArcConstruction.Space := conditionAGQAHKRT3GXR
   propLogic6X4LPGK4BAIJ _ _ _ factH22NC655MSIN («conditional_rule.product-path-connected» (X := (TopologyByExample.CompleteErdosInfinity)) (Y := (TopologyByExample.PseudoArcConstruction.Space)))
 private theorem factDJQBR637UINI : ¬(TopologyByExample.ArcConnectedSpace (sp3C7YIX3UDL7U)) :=
   propLogicHSOW4744KAQM _ _ factWOUQDSFG3M3F (fun _ ↦ «conditional_rule.arc-connected-implies-path-connected» (X := (sp3C7YIX3UDL7U)))
 private theorem factH56YNGBZW4SX : ¬(LocallyConnectedSpace TopologyByExample.CompleteErdosInfinity) :=
   propLogicFWRLLQ4LAOT4 _ _ _ _ factGEPZMTEAUULP factKSEZP3XQ5W42 factRJ5ZWTZ5Q2ID (fun _ _ _ ↦ «conditional_rule.biconnected-t2-locally-connected-implies-subsingleton» (X := (TopologyByExample.CompleteErdosInfinity)))
 private theorem factRPU7NUVKYDGD : ¬(LocallyConnectedSpace (sp3C7YIX3UDL7U)) :=
-  have _h5060 : Nonempty TopologyByExample.CompleteErdosInfinity := conditionOGHLBUZQ2OKC
-  have _h5061 : Nonempty TopologyByExample.PseudoArcConstruction.Space := conditionAGQAHKRT3GXR
+  have _h5064 : Nonempty TopologyByExample.CompleteErdosInfinity := conditionOGHLBUZQ2OKC
+  have _h5065 : Nonempty TopologyByExample.PseudoArcConstruction.Space := conditionAGQAHKRT3GXR
   propLogic6X4LPGK4BAIJ _ _ _ factH56YNGBZW4SX («conditional_rule.product-locally-connected» (X := (TopologyByExample.CompleteErdosInfinity)) (Y := (TopologyByExample.PseudoArcConstruction.Space)))
+private theorem factWI5I3JBLH5MB : ¬(TopologyByExample.CompactOpenHomeoGroup TopologyByExample.CompleteErdosInfinity) := TopologyByExample.CompleteErdosInfinity.not_compactOpenHomeoGroup
+private theorem fact3ZNBW4AQ7GRZ : ¬(DiscreteTopology TopologyByExample.CompleteErdosInfinity) :=
+  propLogicBTI3WTX5LYSO _ _ factWI5I3JBLH5MB (fun _ ↦ «conditional_rule.discrete-implies-compact-open-homeo-group» (X := (TopologyByExample.CompleteErdosInfinity)))
+private theorem fact5JDRPHTKDRND : ¬(TopologyByExample.LocallyArcConnectedSpace TopologyByExample.CompleteErdosInfinity) :=
+  propLogic35ABAMOZBBM3 _ _ _ factGEPZMTEAUULP fact3ZNBW4AQ7GRZ (fun _ _ ↦ «conditional_rule.biconnected-locally-arc-connected-implies-discrete» (X := (TopologyByExample.CompleteErdosInfinity)))
 private theorem factDOKZHHWET7UP : ¬(LocallyPathConnectedSpace TopologyByExample.CompleteErdosInfinity) :=
-  propLogicBTI3WTX5LYSO _ _ factH56YNGBZW4SX (fun _ ↦ «conditional_rule.locally-path-connected-implies-locally-connected» (X := (TopologyByExample.CompleteErdosInfinity)))
+  propLogic7P4VMALEVM6E _ _ _ factKSEZP3XQ5W42 fact5JDRPHTKDRND (fun _ _ ↦ «conditional_rule.hausdorff-locally-path-connected-implies-locally-arc-connected» (X := (TopologyByExample.CompleteErdosInfinity)))
 private theorem factQ4AJU5ZEMYWV : ¬(LocallyPathConnectedSpace (sp3C7YIX3UDL7U)) :=
-  have _h5066 : Nonempty TopologyByExample.CompleteErdosInfinity := conditionOGHLBUZQ2OKC
-  have _h5067 : Nonempty TopologyByExample.PseudoArcConstruction.Space := conditionAGQAHKRT3GXR
+  have _h5074 : Nonempty TopologyByExample.CompleteErdosInfinity := conditionOGHLBUZQ2OKC
+  have _h5075 : Nonempty TopologyByExample.PseudoArcConstruction.Space := conditionAGQAHKRT3GXR
   propLogic6X4LPGK4BAIJ _ _ _ factDOKZHHWET7UP («conditional_rule.product-locally-path-connected» (X := (TopologyByExample.CompleteErdosInfinity)) (Y := (TopologyByExample.PseudoArcConstruction.Space)))
 private theorem factMKV4XX42EZGG : ¬(TopologyByExample.LocallyArcConnectedSpace (sp3C7YIX3UDL7U)) :=
   propLogicHSOW4744KAQM _ _ factQ4AJU5ZEMYWV (fun _ ↦ «conditional_rule.locally-arc-connected-implies-locally-path-connected» (X := (sp3C7YIX3UDL7U)))
 private theorem factS4MFAYLCIQAH : ¬(TopologyByExample.BiconnectedSpace (sp3C7YIX3UDL7U)) :=
-  have _h5072 : Nonempty TopologyByExample.CompleteErdosInfinity := conditionOGHLBUZQ2OKC
-  have _h5073 : Nonempty TopologyByExample.PseudoArcConstruction.Space := conditionAGQAHKRT3GXR
+  have _h5080 : Nonempty TopologyByExample.CompleteErdosInfinity := conditionOGHLBUZQ2OKC
+  have _h5081 : Nonempty TopologyByExample.PseudoArcConstruction.Space := conditionAGQAHKRT3GXR
   propLogicJTINVRQPEKBV _ _ _ Shared00.factKWYQUQQ62YJT («conditional_rule.product-biconnected-factors» (X := (TopologyByExample.CompleteErdosInfinity)) (Y := (TopologyByExample.PseudoArcConstruction.Space)))
 private theorem fact7YNPWE4L4I74 : ¬(TopologyByExample.HasDispersionPoint (sp3C7YIX3UDL7U)) :=
   propLogicJTINVRQPEKBV _ _ _ Shared00.factYS4JPSYQYGMC («conditional_rule.product-has-dispersion-point-factors» (X := (TopologyByExample.CompleteErdosInfinity)) (Y := (TopologyByExample.PseudoArcConstruction.Space)))
@@ -5745,42 +5769,40 @@ private theorem fact3HBAHPU4B4IQ : ¬(IndiscreteTopology TopologyByExample.Compl
 private theorem factLLGLQ5EMJFQD : ¬(TopologyByExample.StronglyConnectedSpace TopologyByExample.CompleteErdosInfinity) :=
   propLogicCEAWPNL42FWE _ _ _ factVUCBMMCNR5GW fact3HBAHPU4B4IQ (fun _ _ ↦ «conditional_rule.strongly-connected-completely-regular-implies-indiscrete» (X := (TopologyByExample.CompleteErdosInfinity)))
 private theorem factYV3OAGBF73UC : ¬(TopologyByExample.StronglyConnectedSpace (sp3C7YIX3UDL7U)) :=
-  have _h5084 : Nonempty TopologyByExample.CompleteErdosInfinity := conditionOGHLBUZQ2OKC
-  have _h5085 : Nonempty TopologyByExample.PseudoArcConstruction.Space := conditionAGQAHKRT3GXR
+  have _h5092 : Nonempty TopologyByExample.CompleteErdosInfinity := conditionOGHLBUZQ2OKC
+  have _h5093 : Nonempty TopologyByExample.PseudoArcConstruction.Space := conditionAGQAHKRT3GXR
   propLogic6X4LPGK4BAIJ _ _ _ factLLGLQ5EMJFQD («conditional_rule.product-strongly-connected» (X := (TopologyByExample.CompleteErdosInfinity)) (Y := (TopologyByExample.PseudoArcConstruction.Space)))
 private theorem factJCZ35ZFMFRNB : TopologyByExample.TotallyPathDisconnectedSpace TopologyByExample.CompleteErdosInfinity :=
   propLogicVXPYTCAQVOBL _ _ _ factGEPZMTEAUULP factKSEZP3XQ5W42 (fun _ _ ↦ «conditional_rule.biconnected-t2-implies-totally-path-disconnected» (X := (TopologyByExample.CompleteErdosInfinity)))
 private theorem factTAL2QQIBUT7V : TopologyByExample.TotallyPathDisconnectedSpace (sp3C7YIX3UDL7U) :=
   propLogicNA4FZDH3CX7X _ _ _ factJCZ35ZFMFRNB Shared00.factQTAAXH45RBMA (fun _ _ ↦ «conditional_rule.product-totally-path-disconnected.forward» (X := (TopologyByExample.CompleteErdosInfinity)) (Y := (TopologyByExample.PseudoArcConstruction.Space)))
 private theorem factOHDXB27XANVC : ¬(TotallyDisconnectedSpace TopologyByExample.CompleteErdosInfinity) :=
-  propLogic35ABAMOZBBM3 _ _ _ factCBK2L5ZTFLMD factRJ5ZWTZ5Q2ID (fun _ _ ↦ «conditional_rule.connected-totally-disconnected-implies-subsingleton» (X := (TopologyByExample.CompleteErdosInfinity)))
+  propLogic35ABAMOZBBM3 _ _ _ factCBK2L5ZTFLMD fact3ZNBW4AQ7GRZ (fun _ _ ↦ «conditional_rule.connected-totally-disconnected-implies-discrete» (X := (TopologyByExample.CompleteErdosInfinity)))
 private theorem factNZX2353A2S62 : ¬(TotallyDisconnectedSpace (sp3C7YIX3UDL7U)) :=
-  have _h5094 : Nonempty TopologyByExample.CompleteErdosInfinity := conditionOGHLBUZQ2OKC
-  have _h5095 : Nonempty TopologyByExample.PseudoArcConstruction.Space := conditionAGQAHKRT3GXR
+  have _h5102 : Nonempty TopologyByExample.CompleteErdosInfinity := conditionOGHLBUZQ2OKC
+  have _h5103 : Nonempty TopologyByExample.PseudoArcConstruction.Space := conditionAGQAHKRT3GXR
   propLogic6X4LPGK4BAIJ _ _ _ factOHDXB27XANVC («conditional_rule.product-totally-disconnected» (X := (TopologyByExample.CompleteErdosInfinity)) (Y := (TopologyByExample.PseudoArcConstruction.Space)))
 private theorem factT6QO53D2KP47 : ¬(TotallySeparatedSpace TopologyByExample.CompleteErdosInfinity) :=
   propLogicBTI3WTX5LYSO _ _ factOHDXB27XANVC (fun _ ↦ «conditional_rule.totally-separated-implies-totally-disconnected» (X := (TopologyByExample.CompleteErdosInfinity)))
 private theorem factYL4U6CBPNSNK : ¬(TotallySeparatedSpace (sp3C7YIX3UDL7U)) :=
-  have _h5100 : Nonempty TopologyByExample.CompleteErdosInfinity := conditionOGHLBUZQ2OKC
-  have _h5101 : Nonempty TopologyByExample.PseudoArcConstruction.Space := conditionAGQAHKRT3GXR
+  have _h5108 : Nonempty TopologyByExample.CompleteErdosInfinity := conditionOGHLBUZQ2OKC
+  have _h5109 : Nonempty TopologyByExample.PseudoArcConstruction.Space := conditionAGQAHKRT3GXR
   propLogic6X4LPGK4BAIJ _ _ _ factT6QO53D2KP47 («conditional_rule.product-totally-separated» (X := (TopologyByExample.CompleteErdosInfinity)) (Y := (TopologyByExample.PseudoArcConstruction.Space)))
 private theorem factU27K4OQZXCLS : ¬(ZeroDimensionalSpace TopologyByExample.CompleteErdosInfinity) :=
   propLogic35ABAMOZBBM3 _ _ _ factCBK2L5ZTFLMD fact3HBAHPU4B4IQ (fun _ _ ↦ «conditional_rule.connected-zero-dimensional-implies-indiscrete» (X := (TopologyByExample.CompleteErdosInfinity)))
 private theorem factGA474QIDXGUU : ¬(ZeroDimensionalSpace (sp3C7YIX3UDL7U)) :=
-  have _h5106 : Nonempty TopologyByExample.CompleteErdosInfinity := conditionOGHLBUZQ2OKC
-  have _h5107 : Nonempty TopologyByExample.PseudoArcConstruction.Space := conditionAGQAHKRT3GXR
+  have _h5114 : Nonempty TopologyByExample.CompleteErdosInfinity := conditionOGHLBUZQ2OKC
+  have _h5115 : Nonempty TopologyByExample.PseudoArcConstruction.Space := conditionAGQAHKRT3GXR
   propLogic6X4LPGK4BAIJ _ _ _ factU27K4OQZXCLS («conditional_rule.product-zero-dimensional» (X := (TopologyByExample.CompleteErdosInfinity)) (Y := (TopologyByExample.PseudoArcConstruction.Space)))
 private theorem factNRP4OC3XQU7A : SecondCountableTopology TopologyByExample.CompleteErdosInfinity := inferInstance
 private theorem factTZBHT6SAUFWG : ¬(TopologyByExample.ScatteredSpace TopologyByExample.CompleteErdosInfinity) :=
   propLogicNXLAYIACK4BU _ _ _ factNRP4OC3XQU7A factIDNRMFDNLWA6 (fun _ _ ↦ «conditional_rule.scattered-second-countable-implies-sigma-compact» (X := (TopologyByExample.CompleteErdosInfinity)))
 private theorem factON46Z2JQMSST : ¬(TopologyByExample.ScatteredSpace (sp3C7YIX3UDL7U)) :=
-  have _h5112 : Nonempty TopologyByExample.CompleteErdosInfinity := conditionOGHLBUZQ2OKC
-  have _h5113 : Nonempty TopologyByExample.PseudoArcConstruction.Space := conditionAGQAHKRT3GXR
+  have _h5120 : Nonempty TopologyByExample.CompleteErdosInfinity := conditionOGHLBUZQ2OKC
+  have _h5121 : Nonempty TopologyByExample.PseudoArcConstruction.Space := conditionAGQAHKRT3GXR
   propLogic6X4LPGK4BAIJ _ _ _ factTZBHT6SAUFWG («conditional_rule.product-scattered» (X := (TopologyByExample.CompleteErdosInfinity)) (Y := (TopologyByExample.PseudoArcConstruction.Space)))
-private theorem fact3ZNBW4AQ7GRZ : ¬(DiscreteTopology TopologyByExample.CompleteErdosInfinity) :=
-  propLogicHSOW4744KAQM _ _ factTZBHT6SAUFWG (fun _ ↦ «conditional_rule.discrete-implies-scattered» (X := (TopologyByExample.CompleteErdosInfinity)))
 private theorem factPJTCZUJVFAJD : ¬(DiscreteTopology (sp3C7YIX3UDL7U)) :=
-  have _h5118 : Nonempty TopologyByExample.PseudoArcConstruction.Space := conditionAGQAHKRT3GXR
+  have _h5124 : Nonempty TopologyByExample.PseudoArcConstruction.Space := conditionAGQAHKRT3GXR
   propLogicFMFBO3QBI4TO _ _ fact3ZNBW4AQ7GRZ («conditional_rule.product-discrete-first-factor» (X := (TopologyByExample.CompleteErdosInfinity)) (Y := (TopologyByExample.PseudoArcConstruction.Space)))
 private theorem factRK4B2OHWSCZP : TopologicalSpace.IsCompletelyMetrizableSpace (sp3C7YIX3UDL7U) :=
   propLogicNA4FZDH3CX7X _ _ _ factYGLOMGWWZNAP Shared00.fact5GTO63DFULGW (fun _ _ ↦ «conditional_rule.product-completely-metrizable.forward» (X := (TopologyByExample.CompleteErdosInfinity)) (Y := (TopologyByExample.PseudoArcConstruction.Space)))
@@ -5789,15 +5811,13 @@ private theorem factNS6NHNGCX5GK : TopologyByExample.CountablyMetacompactSpace T
 private theorem factIFW2CH4FUAXN : TopologyByExample.CountablyMetacompactSpace (sp3C7YIX3UDL7U) :=
   propLogicFATC3AMDCWF5 _ _ _ _ _ factNS6NHNGCX5GK Shared00.factPI2Q42V52REO («conditional_rule.product-countably-metacompact-compact-factor» (X := (TopologyByExample.CompleteErdosInfinity)) (Y := (TopologyByExample.PseudoArcConstruction.Space)))
 private theorem factSPXN6F5ITFP7 : ¬(CompactSpace (sp3C7YIX3UDL7U)) :=
-  have _h5127 : Nonempty TopologyByExample.CompleteErdosInfinity := conditionOGHLBUZQ2OKC
-  have _h5128 : Nonempty TopologyByExample.PseudoArcConstruction.Space := conditionAGQAHKRT3GXR
+  have _h5133 : Nonempty TopologyByExample.CompleteErdosInfinity := conditionOGHLBUZQ2OKC
+  have _h5134 : Nonempty TopologyByExample.PseudoArcConstruction.Space := conditionAGQAHKRT3GXR
   propLogic6X4LPGK4BAIJ _ _ _ factYHD3EEAJGTAH («conditional_rule.product-compact» (X := (TopologyByExample.CompleteErdosInfinity)) (Y := (TopologyByExample.PseudoArcConstruction.Space)))
 private theorem factVSZSUQQQDIU6 : ParacompactSpace (sp3C7YIX3UDL7U) :=
   propLogicVSDGXN4GWEPC _ _ _ fact4VM4XERWRASZ Shared00.factPI2Q42V52REO («conditional_rule.product-paracompact-compact» (X := (TopologyByExample.CompleteErdosInfinity)) (Y := (TopologyByExample.PseudoArcConstruction.Space)))
 private theorem factECKDN3SKB3IS : CompletelyNormalSpace TopologyByExample.CompleteErdosInfinity :=
   propLogicOVQ5B3QYRHE2 _ _ factJWSAZYLKII6N (fun _ ↦ «conditional_rule.perfectly-normal-implies-completely-normal» (X := (TopologyByExample.CompleteErdosInfinity)))
-private theorem fact5JDRPHTKDRND : ¬(TopologyByExample.LocallyArcConnectedSpace TopologyByExample.CompleteErdosInfinity) :=
-  propLogic35ABAMOZBBM3 _ _ _ factGEPZMTEAUULP fact3ZNBW4AQ7GRZ (fun _ _ ↦ «conditional_rule.biconnected-locally-arc-connected-implies-discrete» (X := (TopologyByExample.CompleteErdosInfinity)))
 private theorem factZBPARLBKZ5LQ : T0Space (sp2P3GE3DNZ7LK) :=
   propLogicWCOUL6QGTS24 _ _ _ _ _ Shared00.factZK7LVUQ5S7B4 Shared00.factUPBJ2YHK2CHO Shared00.factXKCA2SNCBRKI Shared00.factN7O7A5M7J6DB («conditional_rule.wedge-t0» (X := (ℕ → Bool)) (Y := (TopologyByExample.ClosedExtension (ℕ → Bool))))
 private theorem factTK3GYCOO2QCY : ¬(T1Space (sp2P3GE3DNZ7LK)) :=
@@ -5879,12 +5899,12 @@ private theorem factCOYM6ZN4WZOY : CompletelyNormalSpace ((ℕ → Bool) ⊕ (Pr
 private theorem factNEBU5EBF2SFG : ¬(PerfectlyNormalSpace ((ℕ → Bool) ⊕ (Prop))) :=
   propLogicEORSNBC7IGRK _ _ _ Shared00.factVXBPLAMXWNMK («conditional_rule.sum-perfectly-normal» (X := (ℕ → Bool)) (Y := (Prop)))
 private theorem factQSNJITNDAT63 : ¬(PreconnectedSpace ((ℕ → Bool) ⊕ (Prop))) :=
-  have _h5217 : Nonempty (ℕ → Bool) := condition2KHXQHFEUXUJ
-  have _h5218 : Nonempty Prop := conditionFDZYILKKAJAM
-  propLogicR6E4PL2BOPDS _ («conditional_rule.sum-not-connected» (X := (ℕ → Bool)) (Y := (Prop)))
-private theorem factXSQXEBILKY2Y : ¬(TopologyByExample.PathPreconnectedSpace ((ℕ → Bool) ⊕ (Prop))) :=
   have _h5221 : Nonempty (ℕ → Bool) := condition2KHXQHFEUXUJ
   have _h5222 : Nonempty Prop := conditionFDZYILKKAJAM
+  propLogicR6E4PL2BOPDS _ («conditional_rule.sum-not-connected» (X := (ℕ → Bool)) (Y := (Prop)))
+private theorem factXSQXEBILKY2Y : ¬(TopologyByExample.PathPreconnectedSpace ((ℕ → Bool) ⊕ (Prop))) :=
+  have _h5225 : Nonempty (ℕ → Bool) := condition2KHXQHFEUXUJ
+  have _h5226 : Nonempty Prop := conditionFDZYILKKAJAM
   propLogicR6E4PL2BOPDS _ («conditional_rule.sum-not-path-connected» (X := (ℕ → Bool)) (Y := (Prop)))
 private theorem factOVYAPAM5UAJV : ¬(TopologyByExample.ArcConnectedSpace ((ℕ → Bool) ⊕ (Prop))) :=
   propLogicHSOW4744KAQM _ _ factXSQXEBILKY2Y (fun _ ↦ «conditional_rule.arc-connected-implies-path-connected» (X := ((ℕ → Bool) ⊕ (Prop))))
@@ -5899,8 +5919,8 @@ private theorem factMTZWYAOTAWPF : ¬(TopologyByExample.BiconnectedSpace ((ℕ �
 private theorem factFTN4SZ3SDDKX : ¬(TopologyByExample.HasDispersionPoint ((ℕ → Bool) ⊕ (Prop))) :=
   propLogicBTI3WTX5LYSO _ _ factMTZWYAOTAWPF (fun _ ↦ «conditional_rule.dispersion-point-implies-biconnected» (X := ((ℕ → Bool) ⊕ (Prop))))
 private theorem factX5A6JMWDIA27 : ¬(TopologyByExample.StronglyConnectedSpace ((ℕ → Bool) ⊕ (Prop))) :=
-  have _h5237 : Nonempty (ℕ → Bool) := condition2KHXQHFEUXUJ
-  have _h5238 : Nonempty Prop := conditionFDZYILKKAJAM
+  have _h5241 : Nonempty (ℕ → Bool) := condition2KHXQHFEUXUJ
+  have _h5242 : Nonempty Prop := conditionFDZYILKKAJAM
   propLogicR6E4PL2BOPDS _ («conditional_rule.sum-not-strongly-connected» (X := (ℕ → Bool)) (Y := (Prop)))
 private theorem factDOQ73Z4SYSRX : ¬(TopologyByExample.TotallyPathDisconnectedSpace ((ℕ → Bool) ⊕ (Prop))) :=
   propLogicEORSNBC7IGRK _ _ _ Shared00.factRO2WRMXKYK55 («conditional_rule.sum-totally-path-disconnected» (X := (ℕ → Bool)) (Y := (Prop)))
@@ -6007,15 +6027,15 @@ private theorem factNMG3JRXV426S : ¬(PerfectlyNormalSpace (spG2NJDPQXGIG2)) :=
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
 private theorem conditionRTLOZPX7Q5WB : Nonempty (TopologyByExample.IndiscreteLoopBlowUp (OnePoint TopologyByExample.OpenLongRay)) := by
-  have h5344 : Nonempty (TopologyByExample.IndiscreteLoopBlowUp (OnePoint TopologyByExample.OpenLongRay)) := inferInstance
-  exact h5344
+  have h5348 : Nonempty (TopologyByExample.IndiscreteLoopBlowUp (OnePoint TopologyByExample.OpenLongRay)) := inferInstance
+  exact h5348
 private theorem factIGGVCVZ7OTMS : ¬(PreconnectedSpace (spG2NJDPQXGIG2)) :=
-  have _h5343 : Nonempty Prop := conditionFDZYILKKAJAM
-  have _h5345 : Nonempty (TopologyByExample.IndiscreteLoopBlowUp (OnePoint TopologyByExample.OpenLongRay)) := conditionRTLOZPX7Q5WB
+  have _h5347 : Nonempty Prop := conditionFDZYILKKAJAM
+  have _h5349 : Nonempty (TopologyByExample.IndiscreteLoopBlowUp (OnePoint TopologyByExample.OpenLongRay)) := conditionRTLOZPX7Q5WB
   propLogicR6E4PL2BOPDS _ («conditional_rule.sum-not-connected» (X := (Prop)) (Y := (TopologyByExample.IndiscreteLoopBlowUp (OnePoint TopologyByExample.OpenLongRay))))
 private theorem factMLVRFAN35LQR : ¬(TopologyByExample.PathPreconnectedSpace (spG2NJDPQXGIG2)) :=
-  have _h5348 : Nonempty Prop := conditionFDZYILKKAJAM
-  have _h5349 : Nonempty (TopologyByExample.IndiscreteLoopBlowUp (OnePoint TopologyByExample.OpenLongRay)) := conditionRTLOZPX7Q5WB
+  have _h5352 : Nonempty Prop := conditionFDZYILKKAJAM
+  have _h5353 : Nonempty (TopologyByExample.IndiscreteLoopBlowUp (OnePoint TopologyByExample.OpenLongRay)) := conditionRTLOZPX7Q5WB
   propLogicR6E4PL2BOPDS _ («conditional_rule.sum-not-path-connected» (X := (Prop)) (Y := (TopologyByExample.IndiscreteLoopBlowUp (OnePoint TopologyByExample.OpenLongRay))))
 private theorem factBBW4IT2JO3I3 : ¬(TopologyByExample.ArcConnectedSpace (spG2NJDPQXGIG2)) :=
   propLogicHSOW4744KAQM _ _ factMLVRFAN35LQR (fun _ ↦ «conditional_rule.arc-connected-implies-path-connected» (X := (spG2NJDPQXGIG2)))
@@ -6030,8 +6050,8 @@ private theorem factIQLQ7KX4KHCZ : ¬(TopologyByExample.BiconnectedSpace (spG2NJ
 private theorem factIFLT3GPJMW4Y : ¬(TopologyByExample.HasDispersionPoint (spG2NJDPQXGIG2)) :=
   propLogicPO62FX7M2V75 _ _ _ factXERFTYT356XT factMLVRFAN35LQR (fun _ _ ↦ «conditional_rule.dispersion-point-locally-connected-implies-path-connected» (X := (spG2NJDPQXGIG2)))
 private theorem factGECB3EG6JZ4H : ¬(TopologyByExample.StronglyConnectedSpace (spG2NJDPQXGIG2)) :=
-  have _h5364 : Nonempty Prop := conditionFDZYILKKAJAM
-  have _h5365 : Nonempty (TopologyByExample.IndiscreteLoopBlowUp (OnePoint TopologyByExample.OpenLongRay)) := conditionRTLOZPX7Q5WB
+  have _h5368 : Nonempty Prop := conditionFDZYILKKAJAM
+  have _h5369 : Nonempty (TopologyByExample.IndiscreteLoopBlowUp (OnePoint TopologyByExample.OpenLongRay)) := conditionRTLOZPX7Q5WB
   propLogicR6E4PL2BOPDS _ («conditional_rule.sum-not-strongly-connected» (X := (Prop)) (Y := (TopologyByExample.IndiscreteLoopBlowUp (OnePoint TopologyByExample.OpenLongRay))))
 private theorem factFI4XQS6APR7Z : ¬(TopologyByExample.TotallyPathDisconnectedSpace (TopologyByExample.IndiscreteLoopBlowUp (OnePoint TopologyByExample.OpenLongRay))) :=
   propLogicH7TRD26YR7U4 _ _ Shared00.fact4OMAANSW3OAS («conditional_rule.indiscrete-loop-blowup-not-totally-path-disconnected» (X := (OnePoint TopologyByExample.OpenLongRay)))
@@ -6106,10 +6126,10 @@ private theorem fact7F626T7IL33W : ¬(TopologyByExample.LocallyArcConnectedSpace
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
 private theorem conditionRVDD6VCF7EWP : Nontrivial Prop := by
-  have h5438 : Nontrivial Prop := inferInstance
-  exact h5438
+  have h5442 : Nontrivial Prop := inferInstance
+  exact h5442
 private theorem factSWR2TNLQAPVV : ¬(TopologyByExample.BiconnectedSpace (spUA4KX633QPRL)) :=
-  have _h5439 : Nontrivial Prop := conditionRVDD6VCF7EWP
+  have _h5443 : Nontrivial Prop := conditionRVDD6VCF7EWP
   propLogicGMJ4HBCBUKAO _ _ _ _ _ _ Shared00.fact4OMAANSW3OAS Shared00.factOLMNEGZDUT3Q Shared00.fact2IA6JFPZ7FDZ Shared00.factV2SEGZ6QNXF5 Shared00.factI3JQJXRCRKNV («conditional_rule.wedge-not-biconnected-left» (X := (OnePoint TopologyByExample.OpenLongRay)) (Y := (Prop)))
 private theorem factRGYNPCSVY4HY : ¬(TopologyByExample.HasDispersionPoint (spUA4KX633QPRL)) :=
   propLogicBTI3WTX5LYSO _ _ factSWR2TNLQAPVV (fun _ ↦ «conditional_rule.dispersion-point-implies-biconnected» (X := (spUA4KX633QPRL)))
@@ -6224,25 +6244,25 @@ private theorem factGUNMD5YLDUCR : ¬(PerfectlyNormalSpace (spYEK4YA6XA6X7)) :=
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
 private theorem conditionQRR5KILSGJZJ : Nonempty (Topology.WithUpper (Icc (0 : ℝ) 1)) := by
-  have h5554 : ∃ x : (Icc (0 : ℝ) 1), IsBot x := ⟨⊥, isBot_bot⟩
-  have h5555 : Nonempty (Icc (0 : ℝ) 1) := (by
+  have h5558 : ∃ x : (Icc (0 : ℝ) 1), IsBot x := ⟨⊥, isBot_bot⟩
+  have h5559 : Nonempty (Icc (0 : ℝ) 1) := (by
     let X := Icc (0 : ℝ) 1
-    let h_has_bot := h5554
+    let h_has_bot := h5558
     exact (⟨h_has_bot.choose⟩))
-  let : Nonempty (Icc (0 : ℝ) 1) := h5555
-  have h5553 : Nonempty (Topology.WithUpper (Icc (0 : ℝ) 1)) := (by
+  let : Nonempty (Icc (0 : ℝ) 1) := h5559
+  have h5557 : Nonempty (Topology.WithUpper (Icc (0 : ℝ) 1)) := (by
     let X := Icc (0 : ℝ) 1
-    let h_has_bot := h5554
-    let h_nonempty := h5555
+    let h_has_bot := h5558
+    let h_nonempty := h5559
     exact (inferInstance))
-  exact h5553
+  exact h5557
 private theorem factPNCUPOQ2OFOP : ¬(PreconnectedSpace (spYEK4YA6XA6X7)) :=
-  have _h5552 : Nonempty (WithTopology (ℝ) ⊤) := conditionO7IVP7PZ5IA4
-  have _h5556 : Nonempty (Topology.WithUpper (Icc (0 : ℝ) 1)) := conditionQRR5KILSGJZJ
+  have _h5556 : Nonempty (WithTopology (ℝ) ⊤) := conditionO7IVP7PZ5IA4
+  have _h5560 : Nonempty (Topology.WithUpper (Icc (0 : ℝ) 1)) := conditionQRR5KILSGJZJ
   propLogicR6E4PL2BOPDS _ («conditional_rule.sum-not-connected» (X := (WithTopology (ℝ) ⊤)) (Y := (Topology.WithUpper (Icc (0 : ℝ) 1))))
 private theorem factQAKJTLKRRNYW : ¬(TopologyByExample.PathPreconnectedSpace (spYEK4YA6XA6X7)) :=
-  have _h5559 : Nonempty (WithTopology (ℝ) ⊤) := conditionO7IVP7PZ5IA4
-  have _h5560 : Nonempty (Topology.WithUpper (Icc (0 : ℝ) 1)) := conditionQRR5KILSGJZJ
+  have _h5563 : Nonempty (WithTopology (ℝ) ⊤) := conditionO7IVP7PZ5IA4
+  have _h5564 : Nonempty (Topology.WithUpper (Icc (0 : ℝ) 1)) := conditionQRR5KILSGJZJ
   propLogicR6E4PL2BOPDS _ («conditional_rule.sum-not-path-connected» (X := (WithTopology (ℝ) ⊤)) (Y := (Topology.WithUpper (Icc (0 : ℝ) 1))))
 private theorem fact2IFEWFXHTZER : ¬(TopologyByExample.ArcConnectedSpace (spYEK4YA6XA6X7)) :=
   propLogicHSOW4744KAQM _ _ factQAKJTLKRRNYW (fun _ ↦ «conditional_rule.arc-connected-implies-path-connected» (X := (spYEK4YA6XA6X7)))
@@ -6259,8 +6279,8 @@ private theorem factSNKNGID7FLYW : ¬(TopologyByExample.HasCountableDispersionSe
 private theorem fact5IUIUD5SIDCK : ¬(TopologyByExample.HasDispersionPoint (spYEK4YA6XA6X7)) :=
   propLogicBTI3WTX5LYSO _ _ factSNKNGID7FLYW (fun _ ↦ «conditional_rule.dispersion-point-implies-countable-dispersion-set» (X := (spYEK4YA6XA6X7)))
 private theorem factGFB2UPKOR7VD : ¬(TopologyByExample.StronglyConnectedSpace (spYEK4YA6XA6X7)) :=
-  have _h5577 : Nonempty (WithTopology (ℝ) ⊤) := conditionO7IVP7PZ5IA4
-  have _h5578 : Nonempty (Topology.WithUpper (Icc (0 : ℝ) 1)) := conditionQRR5KILSGJZJ
+  have _h5581 : Nonempty (WithTopology (ℝ) ⊤) := conditionO7IVP7PZ5IA4
+  have _h5582 : Nonempty (Topology.WithUpper (Icc (0 : ℝ) 1)) := conditionQRR5KILSGJZJ
   propLogicR6E4PL2BOPDS _ («conditional_rule.sum-not-strongly-connected» (X := (WithTopology (ℝ) ⊤)) (Y := (Topology.WithUpper (Icc (0 : ℝ) 1))))
 private theorem factLEWIESY4BD33 : ¬(TopologyByExample.TotallyPathDisconnectedSpace (spYEK4YA6XA6X7)) :=
   propLogic6LDRQV7FJAA5 _ _ _ Shared00.factXLUUTJE2MKJX («conditional_rule.sum-totally-path-disconnected» (X := (WithTopology (ℝ) ⊤)) (Y := (Topology.WithUpper (Icc (0 : ℝ) 1))))
@@ -6305,12 +6325,12 @@ private theorem fact5YEZ3MU6JHY6 : CompletelyNormalSpace (spLD3WIOZDL4CO) :=
 private theorem factCBX2XV6A2T7L : ¬(PerfectlyNormalSpace (spLD3WIOZDL4CO)) :=
   propLogic7PWUW42FGD5U _ _ Shared00.fact2OJIKR53GLJ4 («conditional_rule.sum-perfectly-normal» (X := (Topology.WithUpper (Icc (0 : ℝ) 1))) (Y := (Topology.WithUpper (Icc (0 : ℝ) 1))))
 private theorem factNTQHQFBDFTW5 : ¬(PreconnectedSpace (spLD3WIOZDL4CO)) :=
-  have _h5623 : Nonempty (Topology.WithUpper (Icc (0 : ℝ) 1)) := conditionQRR5KILSGJZJ
-  have _h5624 : Nonempty (Topology.WithUpper (Icc (0 : ℝ) 1)) := conditionQRR5KILSGJZJ
-  propLogicR6E4PL2BOPDS _ («conditional_rule.sum-not-connected» (X := (Topology.WithUpper (Icc (0 : ℝ) 1))) (Y := (Topology.WithUpper (Icc (0 : ℝ) 1))))
-private theorem fact4JR5SOBEAX7B : ¬(TopologyByExample.PathPreconnectedSpace (spLD3WIOZDL4CO)) :=
   have _h5627 : Nonempty (Topology.WithUpper (Icc (0 : ℝ) 1)) := conditionQRR5KILSGJZJ
   have _h5628 : Nonempty (Topology.WithUpper (Icc (0 : ℝ) 1)) := conditionQRR5KILSGJZJ
+  propLogicR6E4PL2BOPDS _ («conditional_rule.sum-not-connected» (X := (Topology.WithUpper (Icc (0 : ℝ) 1))) (Y := (Topology.WithUpper (Icc (0 : ℝ) 1))))
+private theorem fact4JR5SOBEAX7B : ¬(TopologyByExample.PathPreconnectedSpace (spLD3WIOZDL4CO)) :=
+  have _h5631 : Nonempty (Topology.WithUpper (Icc (0 : ℝ) 1)) := conditionQRR5KILSGJZJ
+  have _h5632 : Nonempty (Topology.WithUpper (Icc (0 : ℝ) 1)) := conditionQRR5KILSGJZJ
   propLogicR6E4PL2BOPDS _ («conditional_rule.sum-not-path-connected» (X := (Topology.WithUpper (Icc (0 : ℝ) 1))) (Y := (Topology.WithUpper (Icc (0 : ℝ) 1))))
 private theorem factVY7SGSNPHDYP : ¬(TopologyByExample.ArcConnectedSpace (spLD3WIOZDL4CO)) :=
   propLogicHSOW4744KAQM _ _ fact4JR5SOBEAX7B (fun _ ↦ «conditional_rule.arc-connected-implies-path-connected» (X := (spLD3WIOZDL4CO)))
@@ -6327,8 +6347,8 @@ private theorem fact574HWJV5A5XB : ¬(TopologyByExample.HasCountableDispersionSe
 private theorem factNGUA2TICGRJZ : ¬(TopologyByExample.HasDispersionPoint (spLD3WIOZDL4CO)) :=
   propLogicBTI3WTX5LYSO _ _ fact574HWJV5A5XB (fun _ ↦ «conditional_rule.dispersion-point-implies-countable-dispersion-set» (X := (spLD3WIOZDL4CO)))
 private theorem factJ33MAODVZKB7 : ¬(TopologyByExample.StronglyConnectedSpace (spLD3WIOZDL4CO)) :=
-  have _h5645 : Nonempty (Topology.WithUpper (Icc (0 : ℝ) 1)) := conditionQRR5KILSGJZJ
-  have _h5646 : Nonempty (Topology.WithUpper (Icc (0 : ℝ) 1)) := conditionQRR5KILSGJZJ
+  have _h5649 : Nonempty (Topology.WithUpper (Icc (0 : ℝ) 1)) := conditionQRR5KILSGJZJ
+  have _h5650 : Nonempty (Topology.WithUpper (Icc (0 : ℝ) 1)) := conditionQRR5KILSGJZJ
   propLogicR6E4PL2BOPDS _ («conditional_rule.sum-not-strongly-connected» (X := (Topology.WithUpper (Icc (0 : ℝ) 1))) (Y := (Topology.WithUpper (Icc (0 : ℝ) 1))))
 private theorem factYN6UW2ORKVRO : ¬(TopologyByExample.TotallyPathDisconnectedSpace (spLD3WIOZDL4CO)) :=
   propLogic7PWUW42FGD5U _ _ Shared00.factZYR7FA7524QK («conditional_rule.sum-totally-path-disconnected» (X := (Topology.WithUpper (Icc (0 : ℝ) 1))) (Y := (Topology.WithUpper (Icc (0 : ℝ) 1))))
@@ -6355,36 +6375,36 @@ private theorem factR3DGHML42NJQ : ParacompactSpace (spLD3WIOZDL4CO) :=
 private theorem factL4D3G54SII5L : T0Space (spFHGCE3MTRPB7) :=
   propLogic4PMWLDHUWOJX _ _ Shared00.factUFH5CX733HMW («conditional_rule.open-extension-t0» (X := (TopologyByExample.KnasterKuratowskiFan)))
 private theorem factTIOLWCPZXZR5 : ¬(T1Space (spFHGCE3MTRPB7)) :=
-  have _h5673 : Nonempty TopologyByExample.KnasterKuratowskiFan := conditionF7KGLERA2L6E
+  have _h5677 : Nonempty TopologyByExample.KnasterKuratowskiFan := conditionF7KGLERA2L6E
   propLogicR6E4PL2BOPDS _ («conditional_rule.open-extension-not-t1» (X := (TopologyByExample.KnasterKuratowskiFan)))
 private theorem factLS74WRDQGYU4 : ¬(T2Space (spFHGCE3MTRPB7)) :=
-  have _h5676 : Nonempty TopologyByExample.KnasterKuratowskiFan := conditionF7KGLERA2L6E
+  have _h5680 : Nonempty TopologyByExample.KnasterKuratowskiFan := conditionF7KGLERA2L6E
   propLogicR6E4PL2BOPDS _ («conditional_rule.open-extension-not-t2» (X := (TopologyByExample.KnasterKuratowskiFan)))
 private theorem factCAW5QZN6XZSY : ¬(T25Space (spFHGCE3MTRPB7)) :=
-  have _h5679 : Nonempty TopologyByExample.KnasterKuratowskiFan := conditionF7KGLERA2L6E
+  have _h5683 : Nonempty TopologyByExample.KnasterKuratowskiFan := conditionF7KGLERA2L6E
   propLogicR6E4PL2BOPDS _ («conditional_rule.open-extension-not-urysohn» (X := (TopologyByExample.KnasterKuratowskiFan)))
 private theorem factHH46DRHCGGRI : ¬(TopologyByExample.FunctionallyHausdorffSpace (spFHGCE3MTRPB7)) :=
-  have _h5682 : Nonempty TopologyByExample.KnasterKuratowskiFan := conditionF7KGLERA2L6E
+  have _h5686 : Nonempty TopologyByExample.KnasterKuratowskiFan := conditionF7KGLERA2L6E
   propLogicR6E4PL2BOPDS _ («conditional_rule.open-extension-not-functionally-hausdorff» (X := (TopologyByExample.KnasterKuratowskiFan)))
 private theorem fact6LWWJ4ODZ7LL : ¬(RegularSpace (spFHGCE3MTRPB7)) :=
-  have _h5685 : Nonempty TopologyByExample.KnasterKuratowskiFan := conditionF7KGLERA2L6E
+  have _h5689 : Nonempty TopologyByExample.KnasterKuratowskiFan := conditionF7KGLERA2L6E
   propLogicR6E4PL2BOPDS _ («conditional_rule.open-extension-not-regular» (X := (TopologyByExample.KnasterKuratowskiFan)))
 private theorem factCJNTXOTYSS6D : ¬(CompletelyRegularSpace (spFHGCE3MTRPB7)) :=
-  have _h5688 : Nonempty TopologyByExample.KnasterKuratowskiFan := conditionF7KGLERA2L6E
+  have _h5692 : Nonempty TopologyByExample.KnasterKuratowskiFan := conditionF7KGLERA2L6E
   propLogicR6E4PL2BOPDS _ («conditional_rule.open-extension-not-completely-regular» (X := (TopologyByExample.KnasterKuratowskiFan)))
 private theorem factB7YOHKCSQ426 : NormalSpace (spFHGCE3MTRPB7) :=
   propLogicQ2XXCAEDUIB6 _ («conditional_rule.open-extension-normal» (X := (TopologyByExample.KnasterKuratowskiFan)))
 private theorem factLNH7Z5HCSOCO : CompletelyNormalSpace (spFHGCE3MTRPB7) :=
   propLogic4PMWLDHUWOJX _ _ Shared00.factPF3VZ27QUCOI («conditional_rule.open-extension-completely-normal» (X := (TopologyByExample.KnasterKuratowskiFan)))
 private theorem factYMGPCTAIU4LR : ¬(PerfectlyNormalSpace (spFHGCE3MTRPB7)) :=
-  have _h5695 : Nonempty TopologyByExample.KnasterKuratowskiFan := conditionF7KGLERA2L6E
+  have _h5699 : Nonempty TopologyByExample.KnasterKuratowskiFan := conditionF7KGLERA2L6E
   propLogicR6E4PL2BOPDS _ («conditional_rule.open-extension-not-perfectly-normal» (X := (TopologyByExample.KnasterKuratowskiFan)))
 private theorem factJWGM2U6ZHJPH : PreconnectedSpace (spFHGCE3MTRPB7) :=
   propLogicQ2XXCAEDUIB6 _ («conditional_rule.open-extension-connected» (X := (TopologyByExample.KnasterKuratowskiFan)))
 private theorem factQ2PLVA63ATTI : TopologyByExample.PathPreconnectedSpace (spFHGCE3MTRPB7) :=
   propLogicQ2XXCAEDUIB6 _ («conditional_rule.open-extension-path-connected» (X := (TopologyByExample.KnasterKuratowskiFan)))
 private theorem factP36HTX7L3FDG : ¬(TopologyByExample.ArcConnectedSpace (spFHGCE3MTRPB7)) :=
-  have _h5702 : Nonempty TopologyByExample.KnasterKuratowskiFan := conditionF7KGLERA2L6E
+  have _h5706 : Nonempty TopologyByExample.KnasterKuratowskiFan := conditionF7KGLERA2L6E
   propLogicQA3ETDHLA3MO _ _ Shared00.factE7EPJUUKJUXH («conditional_rule.open-extension-not-arc-connected-of-totally-path-disconnected» (X := (TopologyByExample.KnasterKuratowskiFan)))
 private theorem fact6RFJYRFHHJFP : ¬(LocallyConnectedSpace (spFHGCE3MTRPB7)) :=
   propLogicNKU4AAMQSKQG _ _ Shared00.factFQ2EIG5G3BJ3 («conditional_rule.open-extension-locally-connected» (X := (TopologyByExample.KnasterKuratowskiFan)))
@@ -6403,27 +6423,27 @@ private theorem factUIDFV5XK3IQ7 : ¬(TopologyByExample.BiconnectedSpace (spFHGC
 private theorem factD6XK5OQAHMCF : TopologyByExample.StronglyConnectedSpace (spFHGCE3MTRPB7) :=
   propLogicQ2XXCAEDUIB6 _ («conditional_rule.open-extension-strongly-connected» (X := (TopologyByExample.KnasterKuratowskiFan)))
 private theorem factCXLJXYL7BQSW : ¬(TopologyByExample.TotallyPathDisconnectedSpace (spFHGCE3MTRPB7)) :=
-  have _h5721 : Nonempty TopologyByExample.KnasterKuratowskiFan := conditionF7KGLERA2L6E
+  have _h5725 : Nonempty TopologyByExample.KnasterKuratowskiFan := conditionF7KGLERA2L6E
   propLogicR6E4PL2BOPDS _ («conditional_rule.open-extension-not-totally-path-disconnected» (X := (TopologyByExample.KnasterKuratowskiFan)))
 private theorem fact2FCLDJKCVFXR : ¬(TotallyDisconnectedSpace (spFHGCE3MTRPB7)) :=
-  have _h5724 : Nonempty TopologyByExample.KnasterKuratowskiFan := conditionF7KGLERA2L6E
+  have _h5728 : Nonempty TopologyByExample.KnasterKuratowskiFan := conditionF7KGLERA2L6E
   propLogicR6E4PL2BOPDS _ («conditional_rule.open-extension-not-totally-disconnected» (X := (TopologyByExample.KnasterKuratowskiFan)))
 private theorem factW6RJX46AP2Y4 : ¬(TotallySeparatedSpace (spFHGCE3MTRPB7)) :=
-  have _h5727 : Nonempty TopologyByExample.KnasterKuratowskiFan := conditionF7KGLERA2L6E
+  have _h5731 : Nonempty TopologyByExample.KnasterKuratowskiFan := conditionF7KGLERA2L6E
   propLogicR6E4PL2BOPDS _ («conditional_rule.open-extension-not-totally-separated» (X := (TopologyByExample.KnasterKuratowskiFan)))
 private theorem factFVH2AXJABG6F : ¬(ZeroDimensionalSpace (spFHGCE3MTRPB7)) :=
-  have _h5730 : Nonempty TopologyByExample.KnasterKuratowskiFan := conditionF7KGLERA2L6E
+  have _h5734 : Nonempty TopologyByExample.KnasterKuratowskiFan := conditionF7KGLERA2L6E
   propLogicR6E4PL2BOPDS _ («conditional_rule.open-extension-not-zero-dimensional» (X := (TopologyByExample.KnasterKuratowskiFan)))
 private theorem factL4V5T4TMDSNF : ¬(TopologyByExample.ScatteredSpace (spFHGCE3MTRPB7)) :=
   propLogicNKU4AAMQSKQG _ _ Shared00.factIAO6P7UOM6TA («conditional_rule.open-extension-scattered» (X := (TopologyByExample.KnasterKuratowskiFan)))
 private theorem factLKEE7OFQ3NS7 : ¬(DiscreteTopology (spFHGCE3MTRPB7)) :=
-  have _h5735 : Nonempty TopologyByExample.KnasterKuratowskiFan := conditionF7KGLERA2L6E
+  have _h5739 : Nonempty TopologyByExample.KnasterKuratowskiFan := conditionF7KGLERA2L6E
   propLogicR6E4PL2BOPDS _ («conditional_rule.open-extension-not-discrete» (X := (TopologyByExample.KnasterKuratowskiFan)))
 private theorem factVOBVYHTMO3KN : ¬(TopologicalSpace.MetrizableSpace (spFHGCE3MTRPB7)) :=
-  have _h5738 : Nonempty TopologyByExample.KnasterKuratowskiFan := conditionF7KGLERA2L6E
+  have _h5742 : Nonempty TopologyByExample.KnasterKuratowskiFan := conditionF7KGLERA2L6E
   propLogicR6E4PL2BOPDS _ («conditional_rule.open-extension-not-metrizable» (X := (TopologyByExample.KnasterKuratowskiFan)))
 private theorem factI2FBBZGS2KCL : ¬(TopologicalSpace.IsCompletelyMetrizableSpace (spFHGCE3MTRPB7)) :=
-  have _h5741 : Nonempty TopologyByExample.KnasterKuratowskiFan := conditionF7KGLERA2L6E
+  have _h5745 : Nonempty TopologyByExample.KnasterKuratowskiFan := conditionF7KGLERA2L6E
   propLogicR6E4PL2BOPDS _ («conditional_rule.open-extension-not-completely-metrizable» (X := (TopologyByExample.KnasterKuratowskiFan)))
 private theorem factR7LM4V5SZKNE : TopologyByExample.CountablyParacompactSpace (spFHGCE3MTRPB7) :=
   propLogicQ2XXCAEDUIB6 _ («conditional_rule.open-extension-countably-paracompact» (X := (TopologyByExample.KnasterKuratowskiFan)))
@@ -6436,44 +6456,44 @@ private theorem factIR2JBFATXEU5 : ParacompactSpace (spFHGCE3MTRPB7) :=
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
 private theorem conditionILIJOSF3DM3H : Nonempty TopologyByExample.OpcHewittCondensedComb := by
-  have h5753 : Nonempty TopologyByExample.OpcHewittCondensedComb := inferInstance
-  exact h5753
+  have h5757 : Nonempty TopologyByExample.OpcHewittCondensedComb := inferInstance
+  exact h5757
 private theorem factFBXKLN2SZI7A : ¬(T0Space (spIKJQHIQ4E6ML)) :=
-  have _h5752 : Nonempty (WithTopology Bool ⊤) := conditionF637V35DXUHK
-  have _h5754 : Nonempty TopologyByExample.OpcHewittCondensedComb := conditionILIJOSF3DM3H
+  have _h5756 : Nonempty (WithTopology Bool ⊤) := conditionF637V35DXUHK
+  have _h5758 : Nonempty TopologyByExample.OpcHewittCondensedComb := conditionILIJOSF3DM3H
   propLogic6LDRQV7FJAA5 _ _ _ Shared00.factKCJH4DMAGQGF («conditional_rule.product-t0» (X := (WithTopology Bool ⊤)) (Y := (TopologyByExample.OpcHewittCondensedComb)))
 private theorem fact6EG4OZCM3ALV : ¬(T1Space (spIKJQHIQ4E6ML)) :=
-  have _h5757 : Nonempty (WithTopology Bool ⊤) := conditionF637V35DXUHK
-  have _h5758 : Nonempty TopologyByExample.OpcHewittCondensedComb := conditionILIJOSF3DM3H
-  propLogic6LDRQV7FJAA5 _ _ _ Shared00.factSAH5LEWGYR3K («conditional_rule.product-t1» (X := (WithTopology Bool ⊤)) (Y := (TopologyByExample.OpcHewittCondensedComb)))
-private theorem factX7F3YEQEXNJL : ¬(T2Space (spIKJQHIQ4E6ML)) :=
   have _h5761 : Nonempty (WithTopology Bool ⊤) := conditionF637V35DXUHK
   have _h5762 : Nonempty TopologyByExample.OpcHewittCondensedComb := conditionILIJOSF3DM3H
-  propLogic6LDRQV7FJAA5 _ _ _ Shared00.factOVDU2AATGVRE («conditional_rule.product-t2» (X := (WithTopology Bool ⊤)) (Y := (TopologyByExample.OpcHewittCondensedComb)))
-private theorem factFS5TZWKQ2BZP : ¬(T25Space (spIKJQHIQ4E6ML)) :=
+  propLogic6LDRQV7FJAA5 _ _ _ Shared00.factSAH5LEWGYR3K («conditional_rule.product-t1» (X := (WithTopology Bool ⊤)) (Y := (TopologyByExample.OpcHewittCondensedComb)))
+private theorem factX7F3YEQEXNJL : ¬(T2Space (spIKJQHIQ4E6ML)) :=
   have _h5765 : Nonempty (WithTopology Bool ⊤) := conditionF637V35DXUHK
   have _h5766 : Nonempty TopologyByExample.OpcHewittCondensedComb := conditionILIJOSF3DM3H
-  propLogic6LDRQV7FJAA5 _ _ _ Shared00.factJ5YYMDNKBJA5 («conditional_rule.product-urysohn» (X := (WithTopology Bool ⊤)) (Y := (TopologyByExample.OpcHewittCondensedComb)))
-private theorem fact6XXKBJXSI2C6 : ¬(TopologyByExample.FunctionallyHausdorffSpace (spIKJQHIQ4E6ML)) :=
+  propLogic6LDRQV7FJAA5 _ _ _ Shared00.factOVDU2AATGVRE («conditional_rule.product-t2» (X := (WithTopology Bool ⊤)) (Y := (TopologyByExample.OpcHewittCondensedComb)))
+private theorem factFS5TZWKQ2BZP : ¬(T25Space (spIKJQHIQ4E6ML)) :=
   have _h5769 : Nonempty (WithTopology Bool ⊤) := conditionF637V35DXUHK
   have _h5770 : Nonempty TopologyByExample.OpcHewittCondensedComb := conditionILIJOSF3DM3H
-  propLogic6LDRQV7FJAA5 _ _ _ Shared00.factZUERDMJJGY7S («conditional_rule.product-functionally-hausdorff» (X := (WithTopology Bool ⊤)) (Y := (TopologyByExample.OpcHewittCondensedComb)))
-private theorem factUUWYCIVSS7UH : ¬(RegularSpace (spIKJQHIQ4E6ML)) :=
+  propLogic6LDRQV7FJAA5 _ _ _ Shared00.factJ5YYMDNKBJA5 («conditional_rule.product-urysohn» (X := (WithTopology Bool ⊤)) (Y := (TopologyByExample.OpcHewittCondensedComb)))
+private theorem fact6XXKBJXSI2C6 : ¬(TopologyByExample.FunctionallyHausdorffSpace (spIKJQHIQ4E6ML)) :=
   have _h5773 : Nonempty (WithTopology Bool ⊤) := conditionF637V35DXUHK
   have _h5774 : Nonempty TopologyByExample.OpcHewittCondensedComb := conditionILIJOSF3DM3H
-  propLogicEORSNBC7IGRK _ _ _ Shared00.factVBQJDLLDUJVU («conditional_rule.product-regular» (X := (WithTopology Bool ⊤)) (Y := (TopologyByExample.OpcHewittCondensedComb)))
-private theorem factWH527QSMMNRU : ¬(CompletelyRegularSpace (spIKJQHIQ4E6ML)) :=
+  propLogic6LDRQV7FJAA5 _ _ _ Shared00.factZUERDMJJGY7S («conditional_rule.product-functionally-hausdorff» (X := (WithTopology Bool ⊤)) (Y := (TopologyByExample.OpcHewittCondensedComb)))
+private theorem factUUWYCIVSS7UH : ¬(RegularSpace (spIKJQHIQ4E6ML)) :=
   have _h5777 : Nonempty (WithTopology Bool ⊤) := conditionF637V35DXUHK
   have _h5778 : Nonempty TopologyByExample.OpcHewittCondensedComb := conditionILIJOSF3DM3H
+  propLogicEORSNBC7IGRK _ _ _ Shared00.factVBQJDLLDUJVU («conditional_rule.product-regular» (X := (WithTopology Bool ⊤)) (Y := (TopologyByExample.OpcHewittCondensedComb)))
+private theorem factWH527QSMMNRU : ¬(CompletelyRegularSpace (spIKJQHIQ4E6ML)) :=
+  have _h5781 : Nonempty (WithTopology Bool ⊤) := conditionF637V35DXUHK
+  have _h5782 : Nonempty TopologyByExample.OpcHewittCondensedComb := conditionILIJOSF3DM3H
   propLogicEORSNBC7IGRK _ _ _ Shared00.fact2WEKR3B3JTW2 («conditional_rule.product-completely-regular» (X := (WithTopology Bool ⊤)) (Y := (TopologyByExample.OpcHewittCondensedComb)))
 private theorem factBZLVIBST6ELQ : ¬(NormalSpace (spIKJQHIQ4E6ML)) :=
-  have _h5781 : Nonempty (WithTopology Bool ⊤) := conditionF637V35DXUHK
+  have _h5785 : Nonempty (WithTopology Bool ⊤) := conditionF637V35DXUHK
   propLogicFMFBO3QBI4TO _ _ Shared00.factVME46TZWVYQL («conditional_rule.product-normal-second-factor» (X := (WithTopology Bool ⊤)) (Y := (TopologyByExample.OpcHewittCondensedComb)))
 private theorem factCCB3TDPRZPRA : ¬(CompletelyNormalSpace (spIKJQHIQ4E6ML)) :=
-  have _h5784 : Nonempty (WithTopology Bool ⊤) := conditionF637V35DXUHK
+  have _h5788 : Nonempty (WithTopology Bool ⊤) := conditionF637V35DXUHK
   propLogicFMFBO3QBI4TO _ _ Shared00.factQRFGNFB2VYDO («conditional_rule.product-completely-normal-second-factor» (X := (WithTopology Bool ⊤)) (Y := (TopologyByExample.OpcHewittCondensedComb)))
 private theorem factDD2MR6YP35AR : ¬(PerfectlyNormalSpace (spIKJQHIQ4E6ML)) :=
-  have _h5787 : Nonempty (WithTopology Bool ⊤) := conditionF637V35DXUHK
+  have _h5791 : Nonempty (WithTopology Bool ⊤) := conditionF637V35DXUHK
   propLogicFMFBO3QBI4TO _ _ Shared00.factV4VHCL6RWUF5 («conditional_rule.product-perfectly-normal-second-factor» (X := (WithTopology Bool ⊤)) (Y := (TopologyByExample.OpcHewittCondensedComb)))
 private theorem factQGN2L7LKSB6C : PreconnectedSpace (spIKJQHIQ4E6ML) :=
   propLogicZ5QG5UVBVFQI _ _ _ Shared00.factJAQ4XYEH7XSL Shared00.factR5KOSGMGTXWM (fun _ _ ↦ «conditional_rule.product-connected.forward» (X := (WithTopology Bool ⊤)) (Y := (TopologyByExample.OpcHewittCondensedComb)))
@@ -6482,53 +6502,53 @@ private theorem fact7HQ5DWHHCWWS : TopologyByExample.PathPreconnectedSpace (spIK
 private theorem fact3FQDX5IS72TG : TopologyByExample.ArcConnectedSpace (spIKJQHIQ4E6ML) :=
   propLogicCIDKETDWUCPV _ _ _ _ Shared00.fact5R33JYIVSB3F Shared00.fact3IXVBAFLWUC4 Shared00.factTHPMJMI5XKVN («conditional_rule.product-ultraconnected-arc-connected» (X := (WithTopology Bool ⊤)) (Y := (TopologyByExample.OpcHewittCondensedComb)))
 private theorem fact2KNCOS2KQEHC : ¬(LocallyConnectedSpace (spIKJQHIQ4E6ML)) :=
-  have _h5796 : Nonempty (WithTopology Bool ⊤) := conditionF637V35DXUHK
-  have _h5797 : Nonempty TopologyByExample.OpcHewittCondensedComb := conditionILIJOSF3DM3H
-  propLogicEORSNBC7IGRK _ _ _ Shared00.factAA2FLWZRJZTP («conditional_rule.product-locally-connected» (X := (WithTopology Bool ⊤)) (Y := (TopologyByExample.OpcHewittCondensedComb)))
-private theorem factF63EK5GY2FDN : ¬(LocallyPathConnectedSpace (spIKJQHIQ4E6ML)) :=
   have _h5800 : Nonempty (WithTopology Bool ⊤) := conditionF637V35DXUHK
   have _h5801 : Nonempty TopologyByExample.OpcHewittCondensedComb := conditionILIJOSF3DM3H
+  propLogicEORSNBC7IGRK _ _ _ Shared00.factAA2FLWZRJZTP («conditional_rule.product-locally-connected» (X := (WithTopology Bool ⊤)) (Y := (TopologyByExample.OpcHewittCondensedComb)))
+private theorem factF63EK5GY2FDN : ¬(LocallyPathConnectedSpace (spIKJQHIQ4E6ML)) :=
+  have _h5804 : Nonempty (WithTopology Bool ⊤) := conditionF637V35DXUHK
+  have _h5805 : Nonempty TopologyByExample.OpcHewittCondensedComb := conditionILIJOSF3DM3H
   propLogicEORSNBC7IGRK _ _ _ Shared00.factST73UKKNP3TQ («conditional_rule.product-locally-path-connected» (X := (WithTopology Bool ⊤)) (Y := (TopologyByExample.OpcHewittCondensedComb)))
 private theorem factLS5YYPXROJJW : ¬(TopologyByExample.LocallyArcConnectedSpace (spIKJQHIQ4E6ML)) :=
   propLogicHSOW4744KAQM _ _ factF63EK5GY2FDN (fun _ ↦ «conditional_rule.locally-arc-connected-implies-locally-path-connected» (X := (spIKJQHIQ4E6ML)))
 private theorem fact3GAK42NRAQV3 : ¬(TopologyByExample.BiconnectedSpace (spIKJQHIQ4E6ML)) :=
-  have _h5806 : Nonempty (WithTopology Bool ⊤) := conditionF637V35DXUHK
-  have _h5807 : Nonempty TopologyByExample.OpcHewittCondensedComb := conditionILIJOSF3DM3H
+  have _h5810 : Nonempty (WithTopology Bool ⊤) := conditionF637V35DXUHK
+  have _h5811 : Nonempty TopologyByExample.OpcHewittCondensedComb := conditionILIJOSF3DM3H
   propLogicYVBQRYXDBRBZ _ _ _ Shared00.fact62LR4KPTPG2B («conditional_rule.product-biconnected-factors» (X := (WithTopology Bool ⊤)) (Y := (TopologyByExample.OpcHewittCondensedComb)))
 private theorem factYOEEYYN7OXO7 : ¬(TopologyByExample.HasDispersionPoint (spIKJQHIQ4E6ML)) :=
   propLogicYVBQRYXDBRBZ _ _ _ Shared00.factDWXTILKTH2I7 («conditional_rule.product-has-dispersion-point-factors» (X := (WithTopology Bool ⊤)) (Y := (TopologyByExample.OpcHewittCondensedComb)))
 private theorem factFR6ZQC4OEYKA : TopologyByExample.StronglyConnectedSpace (spIKJQHIQ4E6ML) :=
   propLogicZ5QG5UVBVFQI _ _ _ Shared00.fact4RDGSMGKHSNZ Shared00.factATP3RVXAHP63 (fun _ _ ↦ «conditional_rule.product-strongly-connected.forward» (X := (WithTopology Bool ⊤)) (Y := (TopologyByExample.OpcHewittCondensedComb)))
 private theorem factHHK32NFHWELA : ¬(TopologyByExample.TotallyPathDisconnectedSpace (spIKJQHIQ4E6ML)) :=
-  have _h5814 : Nonempty (WithTopology Bool ⊤) := conditionF637V35DXUHK
-  have _h5815 : Nonempty TopologyByExample.OpcHewittCondensedComb := conditionILIJOSF3DM3H
-  propLogic6LDRQV7FJAA5 _ _ _ Shared00.factASQC6AUVKPC3 («conditional_rule.product-totally-path-disconnected» (X := (WithTopology Bool ⊤)) (Y := (TopologyByExample.OpcHewittCondensedComb)))
-private theorem fact7G5RXIKRG566 : ¬(TotallyDisconnectedSpace (spIKJQHIQ4E6ML)) :=
   have _h5818 : Nonempty (WithTopology Bool ⊤) := conditionF637V35DXUHK
   have _h5819 : Nonempty TopologyByExample.OpcHewittCondensedComb := conditionILIJOSF3DM3H
-  propLogic6LDRQV7FJAA5 _ _ _ Shared00.factTITVBCTAMPG2 («conditional_rule.product-totally-disconnected» (X := (WithTopology Bool ⊤)) (Y := (TopologyByExample.OpcHewittCondensedComb)))
-private theorem factB4BUHXWTYABT : ¬(TotallySeparatedSpace (spIKJQHIQ4E6ML)) :=
+  propLogic6LDRQV7FJAA5 _ _ _ Shared00.factASQC6AUVKPC3 («conditional_rule.product-totally-path-disconnected» (X := (WithTopology Bool ⊤)) (Y := (TopologyByExample.OpcHewittCondensedComb)))
+private theorem fact7G5RXIKRG566 : ¬(TotallyDisconnectedSpace (spIKJQHIQ4E6ML)) :=
   have _h5822 : Nonempty (WithTopology Bool ⊤) := conditionF637V35DXUHK
   have _h5823 : Nonempty TopologyByExample.OpcHewittCondensedComb := conditionILIJOSF3DM3H
-  propLogic6LDRQV7FJAA5 _ _ _ Shared00.factTPQGQP3LBWUD («conditional_rule.product-totally-separated» (X := (WithTopology Bool ⊤)) (Y := (TopologyByExample.OpcHewittCondensedComb)))
-private theorem factTL23JYX47ZM4 : ¬(ZeroDimensionalSpace (spIKJQHIQ4E6ML)) :=
+  propLogic6LDRQV7FJAA5 _ _ _ Shared00.factTITVBCTAMPG2 («conditional_rule.product-totally-disconnected» (X := (WithTopology Bool ⊤)) (Y := (TopologyByExample.OpcHewittCondensedComb)))
+private theorem factB4BUHXWTYABT : ¬(TotallySeparatedSpace (spIKJQHIQ4E6ML)) :=
   have _h5826 : Nonempty (WithTopology Bool ⊤) := conditionF637V35DXUHK
   have _h5827 : Nonempty TopologyByExample.OpcHewittCondensedComb := conditionILIJOSF3DM3H
-  propLogicEORSNBC7IGRK _ _ _ Shared00.factYNVUL54RY4DB («conditional_rule.product-zero-dimensional» (X := (WithTopology Bool ⊤)) (Y := (TopologyByExample.OpcHewittCondensedComb)))
-private theorem factVWAFWWZE5CET : ¬(TopologyByExample.ScatteredSpace (spIKJQHIQ4E6ML)) :=
+  propLogic6LDRQV7FJAA5 _ _ _ Shared00.factTPQGQP3LBWUD («conditional_rule.product-totally-separated» (X := (WithTopology Bool ⊤)) (Y := (TopologyByExample.OpcHewittCondensedComb)))
+private theorem factTL23JYX47ZM4 : ¬(ZeroDimensionalSpace (spIKJQHIQ4E6ML)) :=
   have _h5830 : Nonempty (WithTopology Bool ⊤) := conditionF637V35DXUHK
   have _h5831 : Nonempty TopologyByExample.OpcHewittCondensedComb := conditionILIJOSF3DM3H
+  propLogicEORSNBC7IGRK _ _ _ Shared00.factYNVUL54RY4DB («conditional_rule.product-zero-dimensional» (X := (WithTopology Bool ⊤)) (Y := (TopologyByExample.OpcHewittCondensedComb)))
+private theorem factVWAFWWZE5CET : ¬(TopologyByExample.ScatteredSpace (spIKJQHIQ4E6ML)) :=
+  have _h5834 : Nonempty (WithTopology Bool ⊤) := conditionF637V35DXUHK
+  have _h5835 : Nonempty TopologyByExample.OpcHewittCondensedComb := conditionILIJOSF3DM3H
   propLogic6LDRQV7FJAA5 _ _ _ Shared00.factKDTYPFJZPPPR («conditional_rule.product-scattered» (X := (WithTopology Bool ⊤)) (Y := (TopologyByExample.OpcHewittCondensedComb)))
 private theorem factZA46MLNAAMRE : ¬(DiscreteTopology (spIKJQHIQ4E6ML)) :=
-  have _h5834 : Nonempty TopologyByExample.OpcHewittCondensedComb := conditionILIJOSF3DM3H
+  have _h5838 : Nonempty TopologyByExample.OpcHewittCondensedComb := conditionILIJOSF3DM3H
   propLogicFMFBO3QBI4TO _ _ Shared00.factDKTPOFOVOVIS («conditional_rule.product-discrete-first-factor» (X := (WithTopology Bool ⊤)) (Y := (TopologyByExample.OpcHewittCondensedComb)))
 private theorem factQH6NWVBC7DY4 : ¬(TopologicalSpace.MetrizableSpace (spIKJQHIQ4E6ML)) :=
-  have _h5837 : Nonempty (WithTopology Bool ⊤) := conditionF637V35DXUHK
-  have _h5838 : Nonempty TopologyByExample.OpcHewittCondensedComb := conditionILIJOSF3DM3H
-  propLogic6LDRQV7FJAA5 _ _ _ Shared00.factUJAGURTZF7AC («conditional_rule.product-metrizable» (X := (WithTopology Bool ⊤)) (Y := (TopologyByExample.OpcHewittCondensedComb)))
-private theorem factPL4NIL57BWR7 : ¬(TopologicalSpace.IsCompletelyMetrizableSpace (spIKJQHIQ4E6ML)) :=
   have _h5841 : Nonempty (WithTopology Bool ⊤) := conditionF637V35DXUHK
   have _h5842 : Nonempty TopologyByExample.OpcHewittCondensedComb := conditionILIJOSF3DM3H
+  propLogic6LDRQV7FJAA5 _ _ _ Shared00.factUJAGURTZF7AC («conditional_rule.product-metrizable» (X := (WithTopology Bool ⊤)) (Y := (TopologyByExample.OpcHewittCondensedComb)))
+private theorem factPL4NIL57BWR7 : ¬(TopologicalSpace.IsCompletelyMetrizableSpace (spIKJQHIQ4E6ML)) :=
+  have _h5845 : Nonempty (WithTopology Bool ⊤) := conditionF637V35DXUHK
+  have _h5846 : Nonempty TopologyByExample.OpcHewittCondensedComb := conditionILIJOSF3DM3H
   propLogic6LDRQV7FJAA5 _ _ _ Shared00.fact652PUIYQWFLQ («conditional_rule.product-completely-metrizable» (X := (WithTopology Bool ⊤)) (Y := (TopologyByExample.OpcHewittCondensedComb)))
 private theorem factW24UYNAAHTWU : TopologyByExample.CountablyMetacompactSpace (spIKJQHIQ4E6ML) :=
   propLogicSPIDRE3GIRWV _ _ _ _ _ Shared00.factYAKHD3O6Y4ON Shared00.factMX4UQPL36MHP («conditional_rule.product-countably-metacompact-compact-factor» (X := (WithTopology Bool ⊤)) (Y := (TopologyByExample.OpcHewittCondensedComb)))
@@ -6545,35 +6565,35 @@ private theorem fact57WKECN7KJQI : ¬(T0Space (spEPVJ362QGCO7)) :=
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
 private theorem conditionEMZW66J5ZGUG : Nonempty TopologyByExample.OmegaOneTailBernsteinIndiscrete := by
-  have h5858 : Nonempty TopologyByExample.OmegaOneTailBernsteinIndiscrete := TopologyByExample.OmegaOneTailBernsteinIndiscrete.nonempty
-  exact h5858
+  have h5862 : Nonempty TopologyByExample.OmegaOneTailBernsteinIndiscrete := TopologyByExample.OmegaOneTailBernsteinIndiscrete.nonempty
+  exact h5862
 private theorem factXRJTZDIC6ZVW : ¬(T1Space (TopologyByExample.OpenExtension (TopologyByExample.OmegaOneTailBernsteinIndiscrete))) :=
-  have _h5859 : Nonempty TopologyByExample.OmegaOneTailBernsteinIndiscrete := conditionEMZW66J5ZGUG
+  have _h5863 : Nonempty TopologyByExample.OmegaOneTailBernsteinIndiscrete := conditionEMZW66J5ZGUG
   propLogicR6E4PL2BOPDS _ («conditional_rule.open-extension-not-t1» (X := (TopologyByExample.OmegaOneTailBernsteinIndiscrete)))
 private theorem fact4YNYYE65BGAP : ¬(T1Space (spEPVJ362QGCO7)) :=
   propLogicSKHQXGJ5MYBB _ _ _ _ _ Shared00.factOLMNEGZDUT3Q factQWJTH457OJMS factXRJTZDIC6ZVW («conditional_rule.wedge-t1» (X := (Prop)) (Y := (TopologyByExample.OpenExtension (TopologyByExample.OmegaOneTailBernsteinIndiscrete))))
 private theorem factZVUGEQMDKLFV : ¬(T2Space (TopologyByExample.OpenExtension (TopologyByExample.OmegaOneTailBernsteinIndiscrete))) :=
-  have _h5864 : Nonempty TopologyByExample.OmegaOneTailBernsteinIndiscrete := conditionEMZW66J5ZGUG
+  have _h5868 : Nonempty TopologyByExample.OmegaOneTailBernsteinIndiscrete := conditionEMZW66J5ZGUG
   propLogicR6E4PL2BOPDS _ («conditional_rule.open-extension-not-t2» (X := (TopologyByExample.OmegaOneTailBernsteinIndiscrete)))
 private theorem factGEIICJIAOMLM : ¬(T2Space (spEPVJ362QGCO7)) :=
   propLogicSKHQXGJ5MYBB _ _ _ _ _ Shared00.factOLMNEGZDUT3Q factQWJTH457OJMS factZVUGEQMDKLFV («conditional_rule.wedge-t2» (X := (Prop)) (Y := (TopologyByExample.OpenExtension (TopologyByExample.OmegaOneTailBernsteinIndiscrete))))
 private theorem fact6BUMTGZH2S66 : ¬(T25Space (TopologyByExample.OpenExtension (TopologyByExample.OmegaOneTailBernsteinIndiscrete))) :=
-  have _h5869 : Nonempty TopologyByExample.OmegaOneTailBernsteinIndiscrete := conditionEMZW66J5ZGUG
+  have _h5873 : Nonempty TopologyByExample.OmegaOneTailBernsteinIndiscrete := conditionEMZW66J5ZGUG
   propLogicR6E4PL2BOPDS _ («conditional_rule.open-extension-not-urysohn» (X := (TopologyByExample.OmegaOneTailBernsteinIndiscrete)))
 private theorem factN6OM7EXKOTMM : ¬(T25Space (spEPVJ362QGCO7)) :=
   propLogicSKHQXGJ5MYBB _ _ _ _ _ Shared00.factOLMNEGZDUT3Q factQWJTH457OJMS fact6BUMTGZH2S66 («conditional_rule.wedge-urysohn» (X := (Prop)) (Y := (TopologyByExample.OpenExtension (TopologyByExample.OmegaOneTailBernsteinIndiscrete))))
 private theorem factCKTDT7MG32ZU : ¬(TopologyByExample.FunctionallyHausdorffSpace (TopologyByExample.OpenExtension (TopologyByExample.OmegaOneTailBernsteinIndiscrete))) :=
-  have _h5874 : Nonempty TopologyByExample.OmegaOneTailBernsteinIndiscrete := conditionEMZW66J5ZGUG
+  have _h5878 : Nonempty TopologyByExample.OmegaOneTailBernsteinIndiscrete := conditionEMZW66J5ZGUG
   propLogicR6E4PL2BOPDS _ («conditional_rule.open-extension-not-functionally-hausdorff» (X := (TopologyByExample.OmegaOneTailBernsteinIndiscrete)))
 private theorem factP5C2KOTNC5AH : ¬(TopologyByExample.FunctionallyHausdorffSpace (spEPVJ362QGCO7)) :=
   propLogicP5P7ALPFNFJU _ _ _ _ _ Shared00.factOLMNEGZDUT3Q factQWJTH457OJMS factCKTDT7MG32ZU («conditional_rule.wedge-functionally-hausdorff» (X := (Prop)) (Y := (TopologyByExample.OpenExtension (TopologyByExample.OmegaOneTailBernsteinIndiscrete))))
 private theorem factAHICF73TYLDQ : ¬(RegularSpace (TopologyByExample.OpenExtension (TopologyByExample.OmegaOneTailBernsteinIndiscrete))) :=
-  have _h5879 : Nonempty TopologyByExample.OmegaOneTailBernsteinIndiscrete := conditionEMZW66J5ZGUG
+  have _h5883 : Nonempty TopologyByExample.OmegaOneTailBernsteinIndiscrete := conditionEMZW66J5ZGUG
   propLogicR6E4PL2BOPDS _ («conditional_rule.open-extension-not-regular» (X := (TopologyByExample.OmegaOneTailBernsteinIndiscrete)))
 private theorem factYDM6LXEPKA73 : ¬(RegularSpace (spEPVJ362QGCO7)) :=
   propLogicSKHQXGJ5MYBB _ _ _ _ _ Shared00.factOLMNEGZDUT3Q factQWJTH457OJMS factAHICF73TYLDQ («conditional_rule.wedge-regular» (X := (Prop)) (Y := (TopologyByExample.OpenExtension (TopologyByExample.OmegaOneTailBernsteinIndiscrete))))
 private theorem factJHDNXIBZMFF5 : ¬(CompletelyRegularSpace (TopologyByExample.OpenExtension (TopologyByExample.OmegaOneTailBernsteinIndiscrete))) :=
-  have _h5884 : Nonempty TopologyByExample.OmegaOneTailBernsteinIndiscrete := conditionEMZW66J5ZGUG
+  have _h5888 : Nonempty TopologyByExample.OmegaOneTailBernsteinIndiscrete := conditionEMZW66J5ZGUG
   propLogicR6E4PL2BOPDS _ («conditional_rule.open-extension-not-completely-regular» (X := (TopologyByExample.OmegaOneTailBernsteinIndiscrete)))
 private theorem factIC2FGJRHYPL6 : ¬(CompletelyRegularSpace (spEPVJ362QGCO7)) :=
   propLogicP5P7ALPFNFJU _ _ _ _ _ Shared00.factOLMNEGZDUT3Q factQWJTH457OJMS factJHDNXIBZMFF5 («conditional_rule.wedge-completely-regular» (X := (Prop)) (Y := (TopologyByExample.OpenExtension (TopologyByExample.OmegaOneTailBernsteinIndiscrete))))
@@ -6586,7 +6606,7 @@ private theorem factUJUUVTWLSCW7 : CompletelyNormalSpace (TopologyByExample.Open
 private theorem factJ3NATS24YTVG : CompletelyNormalSpace (spEPVJ362QGCO7) :=
   propLogic6QYYBAVIYYYO _ _ _ _ _ Shared00.factOLMNEGZDUT3Q factQWJTH457OJMS Shared00.fact5WXGCCBWOZJM factUJUUVTWLSCW7 («conditional_rule.wedge-completely-normal» (X := (Prop)) (Y := (TopologyByExample.OpenExtension (TopologyByExample.OmegaOneTailBernsteinIndiscrete))))
 private theorem factEL6EXWGXX4QK : ¬(PerfectlyNormalSpace (TopologyByExample.OpenExtension (TopologyByExample.OmegaOneTailBernsteinIndiscrete))) :=
-  have _h5897 : Nonempty TopologyByExample.OmegaOneTailBernsteinIndiscrete := conditionEMZW66J5ZGUG
+  have _h5901 : Nonempty TopologyByExample.OmegaOneTailBernsteinIndiscrete := conditionEMZW66J5ZGUG
   propLogicR6E4PL2BOPDS _ («conditional_rule.open-extension-not-perfectly-normal» (X := (TopologyByExample.OmegaOneTailBernsteinIndiscrete)))
 private theorem fact7BIGIVZK6L25 : ¬(PerfectlyNormalSpace (spEPVJ362QGCO7)) :=
   propLogicSKHQXGJ5MYBB _ _ _ _ _ Shared00.factOLMNEGZDUT3Q factQWJTH457OJMS factEL6EXWGXX4QK («conditional_rule.wedge-perfectly-normal» (X := (Prop)) (Y := (TopologyByExample.OpenExtension (TopologyByExample.OmegaOneTailBernsteinIndiscrete))))
@@ -6615,7 +6635,7 @@ private theorem factEHN3XWLF7Q26 : ¬(TopologyByExample.LocallyArcConnectedSpace
 private theorem factZW52MVCKVXOS : ¬(TopologyByExample.HasDispersionPoint (TopologyByExample.OpenExtension (TopologyByExample.OmegaOneTailBernsteinIndiscrete))) :=
   propLogicG455BV54XJ3S _ _ Shared00.factRRS3OAC6VPLK («conditional_rule.open-extension-dispersion-point» (X := (TopologyByExample.OmegaOneTailBernsteinIndiscrete)))
 private theorem factRUVVPVV52K4G : ¬(TopologyByExample.BiconnectedSpace (spEPVJ362QGCO7)) :=
-  have _h5925 : Nontrivial Prop := conditionRVDD6VCF7EWP
+  have _h5929 : Nontrivial Prop := conditionRVDD6VCF7EWP
   propLogicGMJ4HBCBUKAO _ _ _ _ _ _ Shared00.factOLMNEGZDUT3Q factQWJTH457OJMS Shared00.factV2SEGZ6QNXF5 factZSSE3OX5FILB factZW52MVCKVXOS («conditional_rule.wedge-not-biconnected-right» (X := (Prop)) (Y := (TopologyByExample.OpenExtension (TopologyByExample.OmegaOneTailBernsteinIndiscrete))))
 private theorem factFVDCFCYOGF66 : ¬(TopologyByExample.HasDispersionPoint (spEPVJ362QGCO7)) :=
   propLogicBTI3WTX5LYSO _ _ factRUVVPVV52K4G (fun _ ↦ «conditional_rule.dispersion-point-implies-biconnected» (X := (spEPVJ362QGCO7)))
@@ -6624,22 +6644,22 @@ private theorem factSXQCF5ATSK2O : TopologyByExample.StronglyConnectedSpace (Top
 private theorem factLQD6CXF5C3OP : TopologyByExample.StronglyConnectedSpace (spEPVJ362QGCO7) :=
   propLogic6VE3T535C3BS _ _ _ _ _ Shared00.factOLMNEGZDUT3Q factQWJTH457OJMS Shared00.factWBYBRS2X3MFT factSXQCF5ATSK2O («conditional_rule.wedge-strongly-connected» (X := (Prop)) (Y := (TopologyByExample.OpenExtension (TopologyByExample.OmegaOneTailBernsteinIndiscrete))))
 private theorem fact52IKZVGJWHQB : ¬(TopologyByExample.TotallyPathDisconnectedSpace (TopologyByExample.OpenExtension (TopologyByExample.OmegaOneTailBernsteinIndiscrete))) :=
-  have _h5935 : Nonempty TopologyByExample.OmegaOneTailBernsteinIndiscrete := conditionEMZW66J5ZGUG
+  have _h5939 : Nonempty TopologyByExample.OmegaOneTailBernsteinIndiscrete := conditionEMZW66J5ZGUG
   propLogicR6E4PL2BOPDS _ («conditional_rule.open-extension-not-totally-path-disconnected» (X := (TopologyByExample.OmegaOneTailBernsteinIndiscrete)))
 private theorem fact3DIXBIJBTPTY : ¬(TopologyByExample.TotallyPathDisconnectedSpace (spEPVJ362QGCO7)) :=
   propLogicSKHQXGJ5MYBB _ _ _ _ _ Shared00.factOLMNEGZDUT3Q factQWJTH457OJMS fact52IKZVGJWHQB («conditional_rule.wedge-totally-path-disconnected» (X := (Prop)) (Y := (TopologyByExample.OpenExtension (TopologyByExample.OmegaOneTailBernsteinIndiscrete))))
 private theorem fact2GXRTWHXWKH2 : ¬(TotallyDisconnectedSpace (TopologyByExample.OpenExtension (TopologyByExample.OmegaOneTailBernsteinIndiscrete))) :=
-  have _h5940 : Nonempty TopologyByExample.OmegaOneTailBernsteinIndiscrete := conditionEMZW66J5ZGUG
+  have _h5944 : Nonempty TopologyByExample.OmegaOneTailBernsteinIndiscrete := conditionEMZW66J5ZGUG
   propLogicR6E4PL2BOPDS _ («conditional_rule.open-extension-not-totally-disconnected» (X := (TopologyByExample.OmegaOneTailBernsteinIndiscrete)))
 private theorem factWTANHGO2KQ3S : ¬(TotallyDisconnectedSpace (spEPVJ362QGCO7)) :=
   propLogicSKHQXGJ5MYBB _ _ _ _ _ Shared00.factOLMNEGZDUT3Q factQWJTH457OJMS fact2GXRTWHXWKH2 («conditional_rule.wedge-totally-disconnected» (X := (Prop)) (Y := (TopologyByExample.OpenExtension (TopologyByExample.OmegaOneTailBernsteinIndiscrete))))
 private theorem factAHG62QQEE4HN : ¬(TotallySeparatedSpace (TopologyByExample.OpenExtension (TopologyByExample.OmegaOneTailBernsteinIndiscrete))) :=
-  have _h5945 : Nonempty TopologyByExample.OmegaOneTailBernsteinIndiscrete := conditionEMZW66J5ZGUG
+  have _h5949 : Nonempty TopologyByExample.OmegaOneTailBernsteinIndiscrete := conditionEMZW66J5ZGUG
   propLogicR6E4PL2BOPDS _ («conditional_rule.open-extension-not-totally-separated» (X := (TopologyByExample.OmegaOneTailBernsteinIndiscrete)))
 private theorem factSMB65UOYJHGF : ¬(TotallySeparatedSpace (spEPVJ362QGCO7)) :=
   propLogicSKHQXGJ5MYBB _ _ _ _ _ Shared00.factOLMNEGZDUT3Q factQWJTH457OJMS factAHG62QQEE4HN («conditional_rule.wedge-totally-separated» (X := (Prop)) (Y := (TopologyByExample.OpenExtension (TopologyByExample.OmegaOneTailBernsteinIndiscrete))))
 private theorem factYH5I2EO6GFEO : ¬(ZeroDimensionalSpace (TopologyByExample.OpenExtension (TopologyByExample.OmegaOneTailBernsteinIndiscrete))) :=
-  have _h5950 : Nonempty TopologyByExample.OmegaOneTailBernsteinIndiscrete := conditionEMZW66J5ZGUG
+  have _h5954 : Nonempty TopologyByExample.OmegaOneTailBernsteinIndiscrete := conditionEMZW66J5ZGUG
   propLogicR6E4PL2BOPDS _ («conditional_rule.open-extension-not-zero-dimensional» (X := (TopologyByExample.OmegaOneTailBernsteinIndiscrete)))
 private theorem factCJXXJ355B7GM : ¬(ZeroDimensionalSpace (spEPVJ362QGCO7)) :=
   propLogicSKHQXGJ5MYBB _ _ _ _ _ Shared00.factOLMNEGZDUT3Q factQWJTH457OJMS factYH5I2EO6GFEO («conditional_rule.wedge-zero-dimensional» (X := (Prop)) (Y := (TopologyByExample.OpenExtension (TopologyByExample.OmegaOneTailBernsteinIndiscrete))))
@@ -6648,17 +6668,17 @@ private theorem factP7OEDPA72AJR : ¬(TopologyByExample.ScatteredSpace (Topology
 private theorem factFWCOGQZSTM6M : ¬(TopologyByExample.ScatteredSpace (spEPVJ362QGCO7)) :=
   propLogicSKHQXGJ5MYBB _ _ _ _ _ Shared00.factOLMNEGZDUT3Q factQWJTH457OJMS factP7OEDPA72AJR («conditional_rule.wedge-scattered» (X := (Prop)) (Y := (TopologyByExample.OpenExtension (TopologyByExample.OmegaOneTailBernsteinIndiscrete))))
 private theorem factHO2KZPDAPNE2 : ¬(DiscreteTopology (TopologyByExample.OpenExtension (TopologyByExample.OmegaOneTailBernsteinIndiscrete))) :=
-  have _h5959 : Nonempty TopologyByExample.OmegaOneTailBernsteinIndiscrete := conditionEMZW66J5ZGUG
+  have _h5963 : Nonempty TopologyByExample.OmegaOneTailBernsteinIndiscrete := conditionEMZW66J5ZGUG
   propLogicR6E4PL2BOPDS _ («conditional_rule.open-extension-not-discrete» (X := (TopologyByExample.OmegaOneTailBernsteinIndiscrete)))
 private theorem fact7BJ7ZXPII5D5 : ¬(DiscreteTopology (spEPVJ362QGCO7)) :=
   propLogicP5P7ALPFNFJU _ _ _ _ _ Shared00.factOLMNEGZDUT3Q factQWJTH457OJMS factHO2KZPDAPNE2 («conditional_rule.wedge-discrete» (X := (Prop)) (Y := (TopologyByExample.OpenExtension (TopologyByExample.OmegaOneTailBernsteinIndiscrete))))
 private theorem factA5FFJXQDOZGD : ¬(TopologicalSpace.MetrizableSpace (TopologyByExample.OpenExtension (TopologyByExample.OmegaOneTailBernsteinIndiscrete))) :=
-  have _h5964 : Nonempty TopologyByExample.OmegaOneTailBernsteinIndiscrete := conditionEMZW66J5ZGUG
+  have _h5968 : Nonempty TopologyByExample.OmegaOneTailBernsteinIndiscrete := conditionEMZW66J5ZGUG
   propLogicR6E4PL2BOPDS _ («conditional_rule.open-extension-not-metrizable» (X := (TopologyByExample.OmegaOneTailBernsteinIndiscrete)))
 private theorem fact7IZDYKBE6KJN : ¬(TopologicalSpace.MetrizableSpace (spEPVJ362QGCO7)) :=
   propLogicSKHQXGJ5MYBB _ _ _ _ _ Shared00.factOLMNEGZDUT3Q factQWJTH457OJMS factA5FFJXQDOZGD («conditional_rule.wedge-metrizable» (X := (Prop)) (Y := (TopologyByExample.OpenExtension (TopologyByExample.OmegaOneTailBernsteinIndiscrete))))
 private theorem factPFRZDV7HBPEX : ¬(TopologicalSpace.IsCompletelyMetrizableSpace (TopologyByExample.OpenExtension (TopologyByExample.OmegaOneTailBernsteinIndiscrete))) :=
-  have _h5969 : Nonempty TopologyByExample.OmegaOneTailBernsteinIndiscrete := conditionEMZW66J5ZGUG
+  have _h5973 : Nonempty TopologyByExample.OmegaOneTailBernsteinIndiscrete := conditionEMZW66J5ZGUG
   propLogicR6E4PL2BOPDS _ («conditional_rule.open-extension-not-completely-metrizable» (X := (TopologyByExample.OmegaOneTailBernsteinIndiscrete)))
 private theorem fact7S5R62QRVQOP : ¬(TopologicalSpace.IsCompletelyMetrizableSpace (spEPVJ362QGCO7)) :=
   propLogicP5P7ALPFNFJU _ _ _ _ _ Shared00.factOLMNEGZDUT3Q factQWJTH457OJMS factPFRZDV7HBPEX («conditional_rule.wedge-completely-metrizable» (X := (Prop)) (Y := (TopologyByExample.OpenExtension (TopologyByExample.OmegaOneTailBernsteinIndiscrete))))
@@ -6709,7 +6729,7 @@ private theorem factFT33GZ7VFUSI : LocallyPathConnectedSpace (spZU52BVDN7NZB) :=
 private theorem factD45XCOXC54GQ : TopologyByExample.LocallyArcConnectedSpace (spZU52BVDN7NZB) :=
   propLogicO7CHVQ2DCDCU _ _ _ _ _ Shared00.factYIPQVO3AROI5 Shared00.factSYV4KDZII2HR Shared00.factZBBJ4GQLIEVU Shared00.fact2FLDEAQ22CZD («conditional_rule.wedge-locally-arc-connected» (X := (TopologyByExample.OpcHewittTelophase)) (Y := (TopologyByExample.OpenExtension (ℝ × WithTopology Bool ⊤))))
 private theorem fact2FAMYLSLDGPP : ¬(TopologyByExample.BiconnectedSpace (spZU52BVDN7NZB)) :=
-  have _h6019 : Nontrivial TopologyByExample.OpcHewittTelophase := conditionPLQO7KLFYPD2
+  have _h6023 : Nontrivial TopologyByExample.OpcHewittTelophase := conditionPLQO7KLFYPD2
   propLogicGMJ4HBCBUKAO _ _ _ _ _ _ Shared00.factYIPQVO3AROI5 Shared00.factSYV4KDZII2HR Shared00.factR2TEWFT4KCMQ Shared00.factBT4J7OVYRDHB Shared00.factZI5P6LLNC2ZN («conditional_rule.wedge-not-biconnected-right» (X := (TopologyByExample.OpcHewittTelophase)) (Y := (TopologyByExample.OpenExtension (ℝ × WithTopology Bool ⊤))))
 private theorem factZ5MOCHEPMNYI : ¬(TopologyByExample.HasDispersionPoint (spZU52BVDN7NZB)) :=
   propLogicBTI3WTX5LYSO _ _ fact2FAMYLSLDGPP (fun _ ↦ «conditional_rule.dispersion-point-implies-biconnected» (X := (spZU52BVDN7NZB)))
@@ -6830,7 +6850,7 @@ private theorem factJOX37XJ7SDZP : ¬(T25Space (sp47IZWXSPQJLH)) :=
 private theorem fact4XPP6XMO5MR2 : TopologyByExample.StronglyConnectedSpace (sp47IZWXSPQJLH) :=
   propLogicQ2XXCAEDUIB6 _ («conditional_rule.open-extension-strongly-connected» (X := (TopologyByExample.OpenExtension (TopologyByExample.MADPsiSpace))))
 private theorem fact5MCHXJ7PHFNS : ¬(DiscreteTopology (TopologyByExample.OpenExtension (TopologyByExample.MADPsiSpace))) :=
-  have _h6142 : Nonempty TopologyByExample.MADPsiSpace := conditionFVZWT4R3XZNF
+  have _h6146 : Nonempty TopologyByExample.MADPsiSpace := conditionFVZWT4R3XZNF
   propLogicR6E4PL2BOPDS _ («conditional_rule.open-extension-not-discrete» (X := (TopologyByExample.MADPsiSpace)))
 private theorem factEL6DMPFGGG2A : ¬(Subsingleton (TopologyByExample.OpenExtension (TopologyByExample.MADPsiSpace))) :=
   propLogicBTI3WTX5LYSO _ _ fact5MCHXJ7PHFNS (fun _ ↦ «conditional_rule.subsingleton-implies-discrete» (X := (TopologyByExample.OpenExtension (TopologyByExample.MADPsiSpace))))
@@ -6883,7 +6903,7 @@ private theorem factF5YNBOHRXA3Q : ¬(TopologyByExample.LocallyArcConnectedSpace
 private theorem factZC3QFS5SUBPG : TopologyByExample.UltraconnectedSpace (sp47IZWXSPQJLH) :=
   propLogicQ2XXCAEDUIB6 _ («conditional_rule.open-extension-ultraconnected» (X := (TopologyByExample.OpenExtension (TopologyByExample.MADPsiSpace))))
 private theorem factIQF7NOGDL4TU : ¬(TotallyDisconnectedSpace (TopologyByExample.OpenExtension (TopologyByExample.MADPsiSpace))) :=
-  have _h6193 : Nonempty TopologyByExample.MADPsiSpace := conditionFVZWT4R3XZNF
+  have _h6197 : Nonempty TopologyByExample.MADPsiSpace := conditionFVZWT4R3XZNF
   propLogicR6E4PL2BOPDS _ («conditional_rule.open-extension-not-totally-disconnected» (X := (TopologyByExample.MADPsiSpace)))
 private theorem factQ5SLPJQ2LFNO : ¬(TopologyByExample.HasDispersionPoint (sp47IZWXSPQJLH)) :=
   propLogicG455BV54XJ3S _ _ factIQF7NOGDL4TU («conditional_rule.open-extension-dispersion-point» (X := (TopologyByExample.OpenExtension (TopologyByExample.MADPsiSpace))))

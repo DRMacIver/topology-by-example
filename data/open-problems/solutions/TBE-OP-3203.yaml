@@ -1,0 +1,19 @@
+problem_id: TBE-OP-3203
+resolution: disproved
+date: '2026-12-14'
+contributor: David R. MacIver
+github: DRMacIver
+agent: Claude Code
+model: Claude Opus 5.5
+lean_declaration: TopologyByExample.OpenProblems.Solutions.TbeOp3203.disproved
+notes: >-
+  Tkachuk (A C_p-Theory Problem Book. Topological and Function Spaces, 2011, Open Problem 4.5.9)
+  asks whether an orthocompact C_p(X) must be Lindelöf. No. The witness is X = ω₁ + 1. Its function
+  space C_p(ω₁ + 1) is metacompact (the TBE-OP-0223 resolution, whose proof is due to Deklan
+  Webster's Codex session) and is not Lindelöf, since the indicators of the initial intervals [0,
+  i], i < ω₁, form an uncountable closed discrete set. A point-finite open family is
+  interior-preserving (a nonempty intersection of its members involves only finitely many of them),
+  so a metacompact space is orthocompact. The consequence is immediate once metacompactness of C_p(ω₁
+  + 1) is known; no published source recording it was found, and it is not claimed as new.
+  Tkachuk's book was not consulted; the question is taken from the catalogue's statement.
+points: 60

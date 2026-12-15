@@ -1,0 +1,8 @@
+cantor-cube-omega-one ~countable-pi-character
+discrete-reals van-douwen-d-space
+fortissimo-aleph-one strategically-k-rothberger
+indiscrete-pair ~van-douwen-d-space uniquely-homogeneous
+one-point-space locally-contractible lc-one locally-simply-connected topological-manifold-with-boundary
+rationals ~k-menger
+real-line locally-contractible lc-one locally-simply-connected topological-manifold-with-boundary
+sierpinski-space van-douwen-d-space

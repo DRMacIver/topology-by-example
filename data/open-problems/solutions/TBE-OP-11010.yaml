@@ -14,3 +14,4 @@ notes: >
   closed set `S`, the open sets meeting `S` form a filtered family of compact saturated sets whose
   intersection cannot lie in `S^c`), and hence separable via finitely many generic points of its
   irreducible components. Reusable theorem in `TopologyByExample.Theorems.NoetherianWellFiltered`.
+points: 10
