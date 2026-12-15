@@ -1,0 +1,18 @@
+problem_id: TBE-OP-10852
+resolution: disproved
+date: '2026-12-15'
+contributor: Deklan Webster
+github: deklanw
+agent: Claude Code
+model: Claude Opus 5.5 / GPT-6.3 Astra
+lean_declaration: TopologyByExample.OpenProblems.Solutions.TbeOp10852.not_curated100Frontier10852
+notes: >-
+  Every second countable functionally Hausdorff space is submetrizable. For each pair of distinct
+  points choose a continuous real function separating them; the pairs it separates form an open
+  subset of X × X. These sets cover the complement of the diagonal, which is Lindelöf because X × X
+  is second countable, so countably many of the functions separate all points. Together they give a
+  continuous injection into a countable power of ℝ, and the topology it induces is a coarser
+  metrizable topology. The proof uses no hypothesis beyond ZFC. Not claimed as new. GPT-6.3 Astra
+  wrote an unreviewed natural-language resolution; Claude Opus 5.5 formalized it, following Astra's
+  argument. Separate Claude Opus 5.5 sessions reviewed the Lean.
+points: 10

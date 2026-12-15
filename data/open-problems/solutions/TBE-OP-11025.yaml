@@ -1,0 +1,17 @@
+problem_id: TBE-OP-11025
+resolution: disproved
+date: '2026-12-15'
+contributor: Deklan Webster
+github: deklanw
+agent: Claude Code
+model: Claude Opus 5.5 / GPT-6.3 Astra
+lean_declaration: TopologyByExample.OpenProblems.Solutions.TbeOp11025.not_curated100Frontier11025
+notes: >-
+  Every pseudocompact zero-dimensional space is a Baire space. Given dense open sets f n and a
+  nonempty open set U, choose nonempty clopen sets C 0 ⊇ C 1 ⊇ … with C 0 ⊆ U ∩ f 0 and C (n + 1) ⊆
+  C n ∩ f (n + 1). If their intersection were empty, the least n with x ∉ C n would be a locally
+  constant, hence continuous, unbounded function of x. No separation axiom is used. The proof uses
+  no hypothesis beyond ZFC. Not claimed as new. GPT-6.3 Astra wrote an unreviewed natural-language
+  resolution; Claude Opus 5.5 formalized it, following Astra's argument. Separate Claude Opus 5.5
+  sessions reviewed the Lean.
+points: 10
