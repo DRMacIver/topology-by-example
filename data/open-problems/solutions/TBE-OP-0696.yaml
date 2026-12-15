@@ -12,3 +12,4 @@ notes: >-
   Interpolation supplies short paths between nearby subcontinua. Taking unions over a connected
   family of deformations fills the higher faces without increasing the Hausdorff distance bound.
   Claude Opus 5.5 reviewed the Lean proof.
+points: 180

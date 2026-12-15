@@ -1,0 +1,6 @@
+---
+value: false
+status: lean
+lean: TopologyByExample.LineWithDoubledRationals.not_symmetrizable
+---
+Suppose $B_n(x)$ are symmetric balls testing openness. The set $D$ of doubled points is closed, so every real point $t$ has $n$ with $B_n(t)\cap D=\varnothing$. Let $A_n$ be the set of reals $t$ for which this holds with $n$; then $\mathbb{R}=\bigcup_n A_n$, hence $\mathbb{R}=\bigcup_n\overline{A_n}$. By the Baire category theorem some $\overline{A_k}$ has nonempty interior; choose a rational $q$ in it. Because $q$ is not isolated, there are points $a_j\in A_k$ with $a_j\ne q$ and $a_j\to q$. Put $S=\{q\}\cup\{a_j\}$, a closed subset of $\mathbb{R}$, and consider the corresponding set of real points of $X$. Its complement is open by the ball test. At a real point outside $S$ use an interval missing $S$. At a doubled point $p$, the ball $B_k(p)$ misses every $a_j$ by symmetry and the choice of $A_k$; and since the balls about $p$ have intersection $\{p\}$ and decrease, some $B_n(p)$ with $n\ge k$ also misses $q$. So the complement of $S$ is open. It contains $q'$, but every neighbourhood of $q'$ contains a punctured interval about $q$, and so some $a_j$. This is a contradiction. $\blacksquare$

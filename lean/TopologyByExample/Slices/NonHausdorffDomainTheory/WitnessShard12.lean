@@ -3262,7 +3262,7 @@ private theorem factDCPC5CQ7WEAR : ¬(TopologyByExample.SoberSpace (spGPQEJ5YEJX
 private theorem factWJZJEYOJRVVE : ¬(AlexandrovDiscrete (spGPQEJ5YEJXVL)) :=
   propLogic6X4LPGK4BAIJ _ _ _ Shared01.factHWRV3X5UYANB («conditional_rule.sum-alexandrov» (X := (Circle × Circle)) (Y := (TopologyByExample.NatTwoTopsAlexSpace)))
 private theorem factTDZO3OCGJ2PK : ¬(TopologyByExample.ScottTopologySpace Circle) :=
-  propLogic7P4VMALEVM6E _ _ _ Shared01.factFQNWSOWJNKZU Shared01.factNCFRUH6PF3GJ (fun _ _ ↦ «conditional_rule.t-d-scott-implies-alexandrov» (X := (Circle)))
+  propLogicBTI3WTX5LYSO _ _ Shared01.fact2HA5S5HDPEWF (fun _ ↦ «conditional_rule.scott-implies-basically-disconnected» (X := (Circle)))
 private theorem factKLJQW4NEAJKP : ¬(TopologyByExample.ScottTopologySpace (Circle × Circle)) :=
   have _h2902 : Nonempty Circle := conditionTDZT5IY3ECRS
   have _h2903 : Nonempty Circle := conditionTDZT5IY3ECRS

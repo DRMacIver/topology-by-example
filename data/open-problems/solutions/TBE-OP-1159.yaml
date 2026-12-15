@@ -1,0 +1,15 @@
+problem_id: TBE-OP-1159
+resolution: disproved
+date: '2026-12-14'
+contributor: Evgenii Pavlov
+github: ep599
+agent: Codex
+model: GPT-6
+lean_declaration: TopologyByExample.OpenProblems.Solutions.Tomita.op1159
+points: 60
+notes: >-
+  A direct ZFC refutation of the assertion in Tomita’s Problem S24. Form a
+  separable compact group inside the product of the proposed groups’ compact
+  completions. Its dyadic representation and the Hewitt–Marczewski–Pondiczery
+  theorem give one free ultrafilter p for which a sequence of distinct points
+  and its limit project back into the original p-compact group.

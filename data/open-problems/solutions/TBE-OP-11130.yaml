@@ -13,3 +13,4 @@ notes: >
   Attaches a 2-point Sierpinski tail `Fin 2` to real projective 3-space (`RealProjectiveThreeSpace`)
   at a basepoint `y_0`. The resulting space is path-connected, not arc-connected, and retracts onto
   `RP^3`, so its fundamental group contains 2-torsion.
+points: 10

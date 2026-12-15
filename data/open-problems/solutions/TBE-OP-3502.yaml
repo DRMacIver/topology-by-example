@@ -11,3 +11,4 @@ notes: >-
   indexed power and the ordinary square. Hereditary Lindelöf degree is at most ℵ₁ in the factor,
   whereas the square contains a discrete subspace of size ℵ₂. This ZFC counterexample to the
   higher-cardinal assertion leaves the countable case open. Claude Opus 5.5 reviewed the Lean proof.
+points: 60

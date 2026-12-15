@@ -11,3 +11,4 @@ notes: >-
   coset act trivially. Right translations then descend as well, forcing all homeomorphisms to
   commute. This contradicts the noncommuting homeomorphisms in TBE-OP-2656. Claude Opus 5.5 reviewed
   the Lean proof.
+points: 60

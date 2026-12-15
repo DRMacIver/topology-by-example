@@ -9,3 +9,4 @@ lean_declaration: TopologyByExample.OpenProblems.Solutions.CuratedWitnesses.Rigi
 notes: >-
   Witness: the rigid ordered tree, which is rigid and linearly orderable (hence radial) but not
   countably tight, so neither sequential nor first-countable.
+points: 10

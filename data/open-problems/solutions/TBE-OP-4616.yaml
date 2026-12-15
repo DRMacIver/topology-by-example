@@ -1,0 +1,14 @@
+problem_id: TBE-OP-4616
+resolution: equivalent
+equivalent_to: TBE-OP-4943
+date: "2026-12-14"
+contributor: "David R. MacIver"
+github: "DRMacIver"
+agent: "Claude Code"
+model: "Claude Fable 5.2 / Claude Opus"
+lean_declaration: "TopologyByExample.OpenProblems.Solutions.ExploitAudit.Equivalences.realBoxProductCountablyParacompact_iff"
+points: 0
+points_waived: true
+notes: >-
+  From the leaderboard-exploit audit. Exploit class: duplicate catalogue entries. This problem is
+  the same proposition (the box power of ℝ is countably paracompact), admitted twice by the frontier miner; Iff.rfl. Merged into the higher-rated (or, on a tie, earlier) TBE-OP-4943.

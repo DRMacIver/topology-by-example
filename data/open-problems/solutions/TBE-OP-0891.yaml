@@ -12,3 +12,4 @@ notes: >-
   the deleted rational Bernstein–Niemytzki corkscrew from MillerCorkscrewAttachments, as in
   TBE-OP-4868. It fails complete regularity, a property inherited by all subspaces of topological
   groups. Claude Opus 5.5 reviewed the Lean proof.
+points: 180
