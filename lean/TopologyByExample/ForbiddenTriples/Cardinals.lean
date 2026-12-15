@@ -31,24 +31,25 @@ open Cardinals
 
 universe u
 
-variable (X : Type u) [TopologicalSpace X]
 
 /-- The upper endpoint belongs to the interval when the strict bound fails. -/
-theorem c1_1 (X : Type u) [TopologicalSpace X]
+theorem c1_1 (X : Type u)
     (h : #X ≤ 2 ^ 𝔠) (h' : ¬ #X < 2 ^ 𝔠) (hne : ¬ #X = 2 ^ 𝔠) : False :=
   hne (le_antisymm h (le_of_not_gt h'))
 
 /-- Equality implies the weak bound. -/
-theorem c1_2 (X : Type u) [TopologicalSpace X] (h : #X = 2 ^ 𝔠) (h' : ¬ #X ≤ 2 ^ 𝔠) : False :=
+theorem c1_2 (X : Type u) (h : #X = 2 ^ 𝔠) (h' : ¬ #X ≤ 2 ^ 𝔠) : False :=
   h' h.le
 
 /-- Equality excludes a strict bound. -/
-theorem c1_3 (X : Type u) [TopologicalSpace X] (h : #X = 2 ^ 𝔠) (h' : #X < 2 ^ 𝔠) : False :=
+theorem c1_3 (X : Type u) (h : #X = 2 ^ 𝔠) (h' : #X < 2 ^ 𝔠) : False :=
   h'.ne h
 
 /-- Strict inequality implies the weak bound. -/
-theorem c1_4 (X : Type u) [TopologicalSpace X] (h : #X < 2 ^ 𝔠) (h' : ¬ #X ≤ 2 ^ 𝔠) : False :=
+theorem c1_4 (X : Type u) (h : #X < 2 ^ 𝔠) (h' : ¬ #X ≤ 2 ^ 𝔠) : False :=
   h' h.le
+
+variable (X : Type u) [TopologicalSpace X]
 
 /-- A basis of size at most continuum bounds the density. -/
 theorem c2_1 (h : WeightAtMostContinuum X) (h' : ¬ density X ≤ 𝔠) : False :=
@@ -79,7 +80,7 @@ theorem c13_1 (h : T2Space X) (hf : FirstCountableTopology X)
   exact (power_le_power_right hd).trans_eq continuum_power_aleph0
 
 /-- Under failure of CH, size ℵ₁ is strictly smaller than the continuum. -/
-theorem m3_1 (X : Type u) [TopologicalSpace X] (h : ¬ continuum.{0} = aleph 1) (hc : #X = aleph 1)
+theorem m3_1 (X : Type u) (h : ¬ continuum.{0} = aleph 1) (hc : #X = aleph 1)
     (hn : ¬ #X < 𝔠) : False := by
   have hlt : aleph 1 < continuum.{0} := lt_of_le_of_ne aleph_one_le_continuum (Ne.symm h)
   have hl : lift.{u, 0} (aleph 1) < lift.{u, 0} continuum := lift_lt.mpr hlt
@@ -87,7 +88,7 @@ theorem m3_1 (X : Type u) [TopologicalSpace X] (h : ¬ continuum.{0} = aleph 1) 
   exact hn (hc.trans_lt hl)
 
 /-- The same carrier has size ℵ₁ when it has size continuum and CH holds. -/
-theorem aleph_one_of_ch (X : Type u) [TopologicalSpace X]
+theorem aleph_one_of_ch (X : Type u)
     (h : continuum.{0} = aleph 1) (hc : #X = 𝔠) :
     #X = aleph 1 := by
   have hl := congrArg (lift.{u, 0}) h

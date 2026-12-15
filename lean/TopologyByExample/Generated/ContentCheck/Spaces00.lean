@@ -137,6 +137,7 @@ public import TopologyByExample.Spaces.SolomonVariant
 public import TopologyByExample.Spaces.SolomonVariantDouble
 public import TopologyByExample.Spaces.SorgenfreyLine
 public import TopologyByExample.Spaces.SorgenfreyPlane
+public import TopologyByExample.Spaces.SpecialLuzinMenger
 public import TopologyByExample.Spaces.SpecialLuzinSpace
 public import TopologyByExample.Spaces.Sphere
 public import TopologyByExample.Spaces.SplitIntervalPseudoArc
@@ -3136,9 +3137,9 @@ example (required_pos_ch : Cardinal.continuum.{0} = Cardinal.aleph 1) : ¬(Topol
 -- special-luzin-set: metrizable = true
 example (required_pos_ch : Cardinal.continuum.{0} = Cardinal.aleph 1) : TopologicalSpace.MetrizableSpace TopologyByExample.SpecialLuzinSpace :=
     TopologyByExample.SpecialLuzinSpace.metrizableSpace
--- special-luzin-set: omega-rothberger = false
-example (required_pos_ch : Cardinal.continuum.{0} = Cardinal.aleph 1) : ¬(TopologyByExample.CoverGames.Wins .omega .one .sequence TopologyByExample.SpecialLuzinSpace) :=
-    TopologyByExample.CoverGames.special_not_omega required_pos_ch
+-- special-luzin-set: omega-menger = false
+example (required_pos_ch : Cardinal.continuum.{0} = Cardinal.aleph 1) : ¬(TopologyByExample.CoverGames.Wins .omega .fin .sequence TopologyByExample.SpecialLuzinSpace) :=
+    TopologyByExample.ForbiddenTriples.special_luzin_not_omega_menger required_pos_ch
 -- special-luzin-set: rothberger = true
 example (required_pos_ch : Cardinal.continuum.{0} = Cardinal.aleph 1) : TopologyByExample.CoverGames.Wins .point .one .sequence TopologyByExample.SpecialLuzinSpace :=
     TopologyByExample.CoverGames.special_rothberger required_pos_ch

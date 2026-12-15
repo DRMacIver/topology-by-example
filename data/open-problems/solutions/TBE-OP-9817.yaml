@@ -1,0 +1,11 @@
+problem_id: TBE-OP-9817
+resolution: proved
+date: '2026-12-15'
+contributor: David R. MacIver
+github: DRMacIver
+agent: Codex
+model: GPT-6
+lean_declaration: TopologyByExample.OpenProblems.Solutions.TripleConsequences.op9817
+notes: The right order topology on the integers is contractible by totality of specialization. Its
+  failure of compactness obstructs the indicated covering property.
+points: 10

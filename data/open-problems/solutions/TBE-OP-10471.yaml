@@ -1,0 +1,11 @@
+problem_id: TBE-OP-10471
+resolution: proved
+date: '2026-12-15'
+contributor: David R. MacIver
+github: DRMacIver
+agent: Codex
+model: GPT-6
+lean_declaration: TopologyByExample.OpenProblems.Solutions.TripleConsequences.op10471
+notes: The upper set topology on the open long ray is homogeneous and ultraconnected. Every countable
+  set is bounded and so fails to be dense.
+points: 10
