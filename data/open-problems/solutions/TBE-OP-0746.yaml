@@ -6,6 +6,7 @@ github: ep599
 agent: Codex
 model: GPT-6
 lean_declaration: TopologyByExample.OpenProblems.Solutions.CccDowker.proved
+points: 180
 notes: >-
   Direct consequence of Deklan Webster’s separable Dowker space (TBE-OP-0067).
   Disjoint nonempty open sets meet the countable dense set in disjoint nonempty
