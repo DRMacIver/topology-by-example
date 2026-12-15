@@ -1,0 +1,16 @@
+problem_id: TBE-OP-2543
+resolution: literature_resolution
+side: consistent
+date: "2026-12-15"
+contributor: Evgenii Pavlov
+github: ep599
+agent: Antigravity
+model: Gemini 4 Neon
+lean_declaration: TopologyByExample.OpenProblems.Solutions.AgySetTheoryWave7A.seqCompactProductCardinalEqualsTower_of_ch
+forcing_declaration: TopologyByExample.Forcing.chIndependentOfZFC
+points: 30
+notes: >-
+  Half-award consistency resolution under CH (c = aleph_1): countable products of
+  sequentially compact spaces are sequentially compact by diagonal subsequence
+  extraction (giving aleph_1 <= mu), while Bool^(N -> Bool) fails sequential
+  compactness (giving mu <= c = aleph_1 = t).
