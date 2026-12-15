@@ -32,6 +32,12 @@ public import TopologyByExample.Axioms.TowerNumber
 public import TopologyByExample.BooleanAlgebra.MinimalExtension
 public import TopologyByExample.Cardinals.Bases
 public import TopologyByExample.Cardinals.Basic
+public import TopologyByExample.Cardinals.BranchCube
+public import TopologyByExample.Cardinals.BranchCubeDensity
+public import TopologyByExample.Cardinals.BranchCubeLindelof
+public import TopologyByExample.Cardinals.BranchCubeRank
+public import TopologyByExample.Cardinals.BranchCubeSize
+public import TopologyByExample.Cardinals.BranchCubeWitness
 public import TopologyByExample.Cardinals.Bridges
 public import TopologyByExample.Cardinals.ClassicSix
 public import TopologyByExample.Cardinals.ClassicSixWitnesses
@@ -54,6 +60,7 @@ public import TopologyByExample.Cardinals.SpacesGchFrontier
 public import TopologyByExample.Cardinals.SpacesGchSuccessors
 public import TopologyByExample.Cardinals.SpacesHigherSuslin
 public import TopologyByExample.Cardinals.Subspaces
+public import TopologyByExample.Cardinals.Width
 public import TopologyByExample.Core
 public import TopologyByExample.Crosswalk.AssertDecl
 public import TopologyByExample.Crosswalk.MathlibCheck
