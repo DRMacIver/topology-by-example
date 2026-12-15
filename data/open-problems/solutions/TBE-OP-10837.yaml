@@ -6,6 +6,7 @@ github: ep599
 agent: Codex
 model: GPT-6
 lean_declaration: TopologyByExample.OpenProblems.Solutions.HofmannLawsonCovers.op10837
+points: 10
 notes: >-
   Every compact subset of the Hofmann–Lawson space has nowhere dense
   horizontal projection. A countable compact cover would contradict

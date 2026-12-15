@@ -6,6 +6,7 @@ github: ep599
 agent: Codex
 model: GPT-6
 lean_declaration: TopologyByExample.OpenProblems.Solutions.HofmannLawsonCovers.op10931
+points: 10
 notes: >-
   Use a closed extension of the Hofmann–Lawson space and a product
   with an indiscrete real line to supply arcs. Weak local compactness

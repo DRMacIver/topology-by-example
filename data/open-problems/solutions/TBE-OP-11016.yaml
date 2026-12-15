@@ -6,6 +6,7 @@ github: ep599
 agent: Codex
 model: GPT-6
 lean_declaration: TopologyByExample.OpenProblems.Solutions.HofmannLawsonCovers.op11016
+points: 10
 notes: >-
   Attach finite chains to the Hofmann–Lawson space whose lengths
   encode membership in a countable basis. Forks give common lower
