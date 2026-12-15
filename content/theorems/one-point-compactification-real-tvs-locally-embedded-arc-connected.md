@@ -5,8 +5,8 @@ operator: one-point-compactification
 clauses:
   - [~arg1.real-tvs-topology, ~arg1.t2, arg1.locally-compact, result.locally-embedded-arc-connected]
 status: lean
-lean: TopologyByExample.SatW1.locallyEmbeddedArcConnected_onePoint_of_realVectorTopologySpace
-lean_proof: "fun h1 h2 ↦ by let := h1; let := h2; exact or_iff_not_imp_left.mpr TopologyByExample.SatW1.locallyEmbeddedArcConnected_onePoint_of_realVectorTopologySpace"
+lean: TopologyByExample.SatW1.locallyArcConnected_onePoint_of_realVectorTopologySpace
+lean_proof: "fun h1 h2 ↦ by let := h1; let := h2; exact or_iff_not_imp_left.mpr TopologyByExample.SatW1.locallyArcConnected_onePoint_of_realVectorTopologySpace"
 ---
 ## Statement
 

@@ -98,8 +98,8 @@ theorem not_baireSpace : ¬BaireSpace FiniteSupportSequences := by
   exact not_isMeagre_of_isOpen isOpen_univ (Set.univ_nonempty) isMeagre_univ
 
 /-- Straight segments give injective paths between distinct sequences. -/
-theorem arcConnectedSpace : ArcConnectedSpace FiniteSupportSequences :=
-  arcConnectedSpace_of_real_vector_space
+theorem injectivelyPathConnectedSpace : InjectivelyPathConnectedSpace FiniteSupportSequences :=
+  injectivelyPathConnectedSpace_of_real_vector_space
 
 /-- The inherited countable-product topology is metrizable. -/
 theorem metrizableSpace : MetrizableSpace FiniteSupportSequences :=
@@ -142,12 +142,13 @@ theorem sigmaCompactSpace : SigmaCompactSpace FiniteSupportSequences := by
   exact isSigmaCompact_iUnion _ fun N ↦ isSigmaCompact_range (continuous_fromInitial N)
 
 /-- Convex neighbourhoods supply local arcs. -/
-theorem locallyArcConnectedSpace : LocallyArcConnectedSpace FiniteSupportSequences := by
+theorem locallyInjectivelyPathConnectedSpace : LocallyInjectivelyPathConnectedSpace
+    FiniteSupportSequences := by
   refine ⟨fun x U hU hx ↦ ?_⟩
   obtain ⟨V, ⟨hV, hconv⟩, hsub⟩ :=
     (LocallyConvexSpace.convex_basis (𝕜 := ℝ) x).mem_iff.mp (hU.mem_nhds hx)
   exact ⟨interior V, isOpen_interior, mem_interior_iff_mem_nhds.mpr hV,
-    interior_subset.trans hsub, arcConnectedSpace_of_convex hconv.interior⟩
+    interior_subset.trans hsub, injectivelyPathConnectedSpace_of_convex hconv.interior⟩
 
 /-- No complete metric induces this topology. -/
 theorem not_isCompletelyMetrizableSpace : ¬IsCompletelyMetrizableSpace FiniteSupportSequences :=

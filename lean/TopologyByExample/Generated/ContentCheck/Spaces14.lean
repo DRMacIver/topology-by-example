@@ -380,8 +380,8 @@ namespace TopologyByExample.Generated.ContentCheck.Spaces14
 -- alexandroff-square
 noncomputable example : TopologicalSpace TopologyByExample.AlexandroffSquare := inferInstance
 -- alexandroff-square: arc-connected = true
-example : TopologyByExample.ArcConnectedSpace TopologyByExample.AlexandroffSquare :=
-    TopologyByExample.AlexandroffSquare.arcConnectedSpace
+example : TopologyByExample.InjectivelyPathConnectedSpace TopologyByExample.AlexandroffSquare :=
+    TopologyByExample.AlexandroffSquare.injectivelyPathConnectedSpace
 -- alexandroff-square: cardinality-c = true
 example : Cardinal.mk TopologyByExample.AlexandroffSquare = Cardinal.continuum :=
     TopologyByExample.CardinalityBoundCoverage.alexandroffSquare
@@ -877,8 +877,8 @@ example : Nontrivial TopologyByExample.CountableCoreExample.Point :=
 -- countable-power-line-two-origins
 noncomputable example : TopologicalSpace (ℕ → TopologyByExample.LineWithOrigins Bool) := inferInstance
 -- countable-power-line-two-origins: arc-connected = true
-example : TopologyByExample.ArcConnectedSpace (ℕ → TopologyByExample.LineWithOrigins Bool) :=
-    TopologyByExample.OpenProblemSpaceProperties.countablePower_lineTwoOrigins_arcConnected
+example : TopologyByExample.InjectivelyPathConnectedSpace (ℕ → TopologyByExample.LineWithOrigins Bool) :=
+    TopologyByExample.OpenProblemSpaceProperties.countablePower_lineTwoOrigins_injectivelyPathConnected
 -- countable-power-line-two-origins: countable-dimensional = false
 example : ¬(TopologyByExample.CountableDimensionalSpace (ℕ → TopologyByExample.LineWithOrigins Bool)) :=
     (TopologyByExample.LineWithOrigins.countablePower_dimensions (I := Bool)).2.1
@@ -968,8 +968,8 @@ example : ¬(TopologyByExample.HasCountableDispersionSet TopologyByExample.Doubl
 example : ¬(TopologyByExample.HasCutPoint TopologyByExample.DoubleOriginPlane) :=
     TopologyByExample.CutMore.doublePlane
 -- double-origin-plane: locally-arc-connected = true
-example : TopologyByExample.LocallyArcConnectedSpace TopologyByExample.DoubleOriginPlane :=
-    TopologyByExample.DoubleOriginPlane.locallyArcConnectedSpace
+example : TopologyByExample.LocallyInjectivelyPathConnectedSpace TopologyByExample.DoubleOriginPlane :=
+    TopologyByExample.DoubleOriginPlane.locallyInjectivelyPathConnectedSpace
 -- double-origin-plane: locally-metrizable = true
 example : TopologyByExample.LocallyMetrizableSpace TopologyByExample.DoubleOriginPlane :=
     TopologyByExample.LocalMore.double_origin
@@ -1613,8 +1613,8 @@ example : TopologyByExample.HomeomorphismFixedPointProperty TopologyByExample.Lo
 example : ∃ o : LinearOrder TopologyByExample.LongRay, @OrderTopology TopologyByExample.LongRay _ o.toPreorder :=
     TopologyByExample.LongRay.exists_linearOrder_orderTopology
 -- long-ray: locally-arc-connected = true
-example : TopologyByExample.LocallyArcConnectedSpace TopologyByExample.LongRay :=
-    TopologyByExample.LongRay.locallyArcConnectedSpace
+example : TopologyByExample.LocallyInjectivelyPathConnectedSpace TopologyByExample.LongRay :=
+    TopologyByExample.LongRay.locallyInjectivelyPathConnectedSpace
 -- long-ray: locally-half-line = true
 example : TopologyByExample.LocalModels.Charts TopologyByExample.LongRay (Set.Ici (0 : ℝ)) :=
     TopologyByExample.LocalModels.long_ray
@@ -1995,8 +1995,8 @@ example (required_pos_martins_2d_axiom_2d_sigma_2d_centred : TopologyByExample.S
 -- omega-one-tail-sierpinski-circle
 noncomputable example : TopologicalSpace TopologyByExample.OmegaOneTailSierpinskiCircle := inferInstance
 -- omega-one-tail-sierpinski-circle: arc-connected = true
-example : TopologyByExample.ArcConnectedSpace TopologyByExample.OmegaOneTailSierpinskiCircle :=
-    TopologyByExample.OmegaOneTailSierpinskiCircle.arcConnectedSpace
+example : TopologyByExample.InjectivelyPathConnectedSpace TopologyByExample.OmegaOneTailSierpinskiCircle :=
+    TopologyByExample.OmegaOneTailSierpinskiCircle.injectivelyPathConnectedSpace
 -- omega-one-tail-sierpinski-circle: biconnected = false
 example : ¬(TopologyByExample.BiconnectedSpace TopologyByExample.OmegaOneTailSierpinskiCircle) :=
     TopologyByExample.OmegaOneTailSierpinskiCircle.not_biconnectedSpace
@@ -2037,8 +2037,8 @@ example : ¬(TopologyByExample.HasCountableDispersionSet TopologyByExample.Omega
 example : TopologyByExample.HomeomorphismFixedPointProperty TopologyByExample.OmegaOneTailSierpinskiCircle :=
     TopologyByExample.RightOrderOmegaOneTail.homeomorphismFixedPointProperty
 -- omega-one-tail-sierpinski-circle: locally-arc-connected = false
-example : ¬(TopologyByExample.LocallyArcConnectedSpace TopologyByExample.OmegaOneTailSierpinskiCircle) :=
-    TopologyByExample.OmegaOneTailSierpinskiCircle.not_locallyArcConnectedSpace
+example : ¬(TopologyByExample.LocallyInjectivelyPathConnectedSpace TopologyByExample.OmegaOneTailSierpinskiCircle) :=
+    TopologyByExample.OmegaOneTailSierpinskiCircle.not_locallyInjectivelyPathConnectedSpace
 -- omega-one-tail-sierpinski-circle: locally-compact = true
 example : LocallyCompactSpace TopologyByExample.OmegaOneTailSierpinskiCircle :=
     TopologyByExample.RightOrderOmegaOneTailClosures.TailSierpinskiCircle.locallyCompact

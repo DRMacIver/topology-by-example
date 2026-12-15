@@ -1,7 +1,7 @@
 ---
 value: true
 status: lean
-lean: TopologyByExample.OmegaOneTailSierpinskiCircle.arcConnectedSpace
+lean: TopologyByExample.OmegaOneTailSierpinskiCircle.injectivelyPathConnectedSpace
 ---
 ## Proof
 

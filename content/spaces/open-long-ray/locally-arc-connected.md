@@ -1,7 +1,7 @@
 ---
 value: true
 status: lean
-lean: TopologyByExample.OpenLongRay.locallyArcConnectedSpace
+lean: TopologyByExample.OpenLongRay.locallyInjectivelyPathConnectedSpace
 ---
 The open long ray $M = L \setminus \{0\}$ is an open subspace of the
 [locally arc connected](../long-ray/locally-arc-connected.md)

@@ -3,7 +3,7 @@ name: Locally connected by embedded arcs
 role: secondary
 cross_ids:
   pi-base: P000096
-lean: TopologyByExample.EmbeddedArcs.Local X
+lean: TopologyByExample.LocallyArcConnectedSpace X
 lean_invariant: TopologyByExample.EmbeddedArcs.local_iff
 forms:
   adjective: locally connected by embedded arcs

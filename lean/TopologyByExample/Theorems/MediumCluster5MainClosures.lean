@@ -332,8 +332,8 @@ private theorem onePointIocRadialPath_injective {X : Type*} [TopologicalSpace X]
       (s₂.property.2.trans (not_lt.1 h1)))
 
 /-- For any topological space `X`, `OnePoint (X × (0, 1])` is arc connected. -/
-theorem arcConnectedSpace_onePoint_prod_Ioc {X : Type*} [TopologicalSpace X] :
-    ArcConnectedSpace (OnePoint (X × Set.Ioc (0 : ℝ) 1)) := by
+theorem injectivelyPathConnectedSpace_onePoint_prod_Ioc {X : Type*} [TopologicalSpace X] :
+    InjectivelyPathConnectedSpace (OnePoint (X × Set.Ioc (0 : ℝ) 1)) := by
   refine ⟨fun z₁ z₂ hne ↦ ?_⟩
   cases z₁ with
   | infty =>
@@ -444,9 +444,11 @@ variable {hMA : SetTheory.MartinsAxiomSigmaCentredFull}
   {hNCH : Cardinal.continuum.{0} ≠ Cardinal.aleph 1}
 
 /-- `ConeMrowkaQSet.Space` is arc connected. -/
-theorem arcConnectedSpace : ArcConnectedSpace (ConeMrowkaQSet.Space hMA hNCH) :=
-  arcConnectedSpace_of_homeomorph (ConeMrowkaQSet.homeoOnePoint (hMA := hMA) (hNCH := hNCH)).symm
-    arcConnectedSpace_onePoint_prod_Ioc
+theorem injectivelyPathConnectedSpace : InjectivelyPathConnectedSpace
+    (ConeMrowkaQSet.Space hMA hNCH) :=
+  injectivelyPathConnectedSpace_of_homeomorph (ConeMrowkaQSet.homeoOnePoint (hMA := hMA) (hNCH
+      := hNCH)).symm
+    injectivelyPathConnectedSpace_onePoint_prod_Ioc
 
 /-- `MrowkaQSet cantorQ` is uncountable. -/
 private theorem not_countable_mrowkaQSet :
@@ -559,9 +561,9 @@ private theorem not_locallyConnected_kunenBase :
   not_discrete_kunenBase discreteTopology_of_totallyDisconnected_locallyConnected
 
 /-- `ConeKunenLine.Space` is arc connected. -/
-theorem arcConnectedSpace : ArcConnectedSpace (ConeKunenLine.Space hCH) :=
-  arcConnectedSpace_of_homeomorph (ConeKunenLine.homeoOnePoint (hCH := hCH)).symm
-    arcConnectedSpace_onePoint_prod_Ioc
+theorem injectivelyPathConnectedSpace : InjectivelyPathConnectedSpace (ConeKunenLine.Space hCH) :=
+  injectivelyPathConnectedSpace_of_homeomorph (ConeKunenLine.homeoOnePoint (hCH := hCH)).symm
+    injectivelyPathConnectedSpace_onePoint_prod_Ioc
 
 /-- `ConeKunenLine.Space` has no countable dispersion set. -/
 theorem not_hasCountableDispersionSet :
@@ -715,7 +717,8 @@ private theorem spinePath_injective {c₁ c₂ : I} (hne : c₁ ≠ c₂) :
   · exact (hne (Subtype.ext (by linarith))).elim
 
 /-- `LuzinCombCompact.Space` is arc connected. -/
-theorem arcConnectedSpace : ArcConnectedSpace (LuzinCombCompact.Space hCH) := by
+theorem injectivelyPathConnectedSpace : InjectivelyPathConnectedSpace (LuzinCombCompact.Space hCH)
+    := by
   refine ⟨fun z₁ z₂ hne ↦ ?_⟩
   rcases z₁ with ⟨p₁ | c₁⟩ <;> rcases z₂ with ⟨p₂ | c₂⟩
   · by_cases hx : p₁.1 = p₂.1
@@ -909,7 +912,8 @@ theorem not_mk_le_two_pow_continuum : ¬(#TychonoffCubeTwoToC.Space ≤ 2 ^ 𝔠
   exact (Cardinal.cantor ((2 : Cardinal) ^ 𝔠)).not_ge (h2.trans hle)
 
 /-- `[0, 1]^{2^𝔠}` is arc connected. -/
-theorem arcConnectedSpace : ArcConnectedSpace TychonoffCubeTwoToC.Space := by
+theorem injectivelyPathConnectedSpace : InjectivelyPathConnectedSpace TychonoffCubeTwoToC.Space
+    := by
   refine ⟨fun f g hne ↦ ?_⟩
   have hne' : ∃ s : Set ℝ, f s ≠ g s := by
     by_contra h
@@ -934,7 +938,8 @@ theorem arcConnectedSpace : ArcConnectedSpace TychonoffCubeTwoToC.Space := by
   · exact (hs₀ (Subtype.ext (by linarith))).elim
 
 /-- `[0, 1]^{2^𝔠}` is locally arc connected. -/
-theorem locallyArcConnectedSpace : LocallyArcConnectedSpace TychonoffCubeTwoToC.Space := by
+theorem locallyInjectivelyPathConnectedSpace : LocallyInjectivelyPathConnectedSpace
+    TychonoffCubeTwoToC.Space := by
   refine ⟨fun f U hUo hfU ↦ ?_⟩
   obtain ⟨S, W, hWo, hsub⟩ := isOpen_pi_iff.1 hUo f hfU
   have hball : ∀ s ∈ S, ∃ ε : ℝ, 0 < ε ∧ Metric.ball (f s) ε ⊆ W s := fun s hs ↦
@@ -1060,7 +1065,8 @@ private theorem radialPath_injective (r : WithDiscreteTopology (Set ℝ)) (u : S
       (s₂.property.2.trans (not_lt.1 h1)))
 
 /-- `CompactSupercontinuumStar.Space` is arc connected. -/
-theorem arcConnectedSpace : ArcConnectedSpace CompactSupercontinuumStar.Space := by
+theorem injectivelyPathConnectedSpace : InjectivelyPathConnectedSpace
+    CompactSupercontinuumStar.Space := by
   refine ⟨fun z₁ z₂ hne ↦ ?_⟩
   cases z₁ with
   | none =>
@@ -1127,11 +1133,11 @@ theorem arcConnectedSpace : ArcConnectedSpace CompactSupercontinuumStar.Space :=
           exact Subtype.ext (by change (t : ℝ) = 0; linarith)
 
 /-- Local arc-connectedness of `CompactSupercontinuumStar.Space` at a finite ray point. -/
-private theorem locallyArcConnected_some (p : CompactSupercontinuumStar.Base)
+private theorem locallyInjectivelyPathConnected_some (p : CompactSupercontinuumStar.Base)
     (U : Set CompactSupercontinuumStar.Space) (hUo : IsOpen U)
     (hzU : (OnePoint.some p : CompactSupercontinuumStar.Space) ∈ U) :
     ∃ V, IsOpen V ∧ (OnePoint.some p : CompactSupercontinuumStar.Space) ∈ V ∧ V ⊆ U ∧
-      ArcConnectedSpace V := by
+      InjectivelyPathConnectedSpace V := by
   classical
   rcases p with ⟨r, u⟩
   have hpre : IsOpen ((fun t : Set.Ico (0 : ℝ) 1 ↦
@@ -1200,11 +1206,12 @@ private theorem locallyArcConnected_some (p : CompactSupercontinuumStar.Base)
     · exact (hune (by linarith)).elim
 
 /-- `CompactSupercontinuumStar.Space` is locally arc connected. -/
-theorem locallyArcConnectedSpace : LocallyArcConnectedSpace CompactSupercontinuumStar.Space := by
+theorem locallyInjectivelyPathConnectedSpace : LocallyInjectivelyPathConnectedSpace
+    CompactSupercontinuumStar.Space := by
   classical
   refine ⟨fun z U hUo hzU ↦ ?_⟩
   cases z with
-  | some p => exact locallyArcConnected_some p U hUo hzU
+  | some p => exact locallyInjectivelyPathConnected_some p U hUo hzU
   | none =>
     have hKcomp : IsCompact ((((↑) : CompactSupercontinuumStar.Base → _) ⁻¹' U)ᶜ) :=
       ((OnePoint.isOpen_iff_of_mem hzU).1 hUo).2

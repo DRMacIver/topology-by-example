@@ -26,14 +26,14 @@ namespace TopologyByExample
 variable {X : Type*} [TopologicalSpace X] [T2Space X]
 
 /-- The points that can be joined to a given point by arcs form an arc-connected set. -/
-theorem arcConnectedSpace_arcComponent (x : X) :
-    ArcConnectedSpace {y | ArcJoined x y} := by
+theorem injectivelyPathConnectedSpace_arcComponent (x : X) :
+    InjectivelyPathConnectedSpace {y | ArcJoined x y} := by
   let s := {y | ArcJoined x y}
   refine ⟨fun a b hab ↦ ?_⟩
   obtain ⟨p, hp⟩ := (a.property.symm.trans b.property) (fun he ↦ hab (Subtype.ext he))
   have hm (t : unitInterval) : p t ∈ s := by
     have h : ArcJoined (0 : unitInterval) t :=
-      arcConnectedSpace_unitInterval.exists_injective_path _ _
+      injectivelyPathConnectedSpace_unitInterval.exists_injective_path _ _
     have hh := h.map p.continuous hp
     rw [p.source] at hh
     exact a.property.trans hh
@@ -46,11 +46,12 @@ theorem arcConnectedSpace_arcComponent (x : X) :
 
 /-- A Hausdorff final topology determined by locally injective maps from locally
 arc-connected spaces is locally arc connected. -/
-theorem locallyArcConnectedSpace_of_final {ι : Type*} {Y : ι → Type*}
-    [∀ i, TopologicalSpace (Y i)] [∀ i, LocallyArcConnectedSpace (Y i)]
+theorem locallyInjectivelyPathConnectedSpace_of_final {ι : Type*} {Y : ι → Type*}
+    [∀ i, TopologicalSpace (Y i)] [∀ i, LocallyInjectivelyPathConnectedSpace (Y i)]
     (f : ∀ i, Y i → X) (hc : ∀ i, Continuous (f i))
     (hop : ∀ s : Set X, (∀ i, IsOpen (f i ⁻¹' s)) → IsOpen s)
-    (hinj : ∀ i z, ∃ N, IsOpen N ∧ z ∈ N ∧ InjOn (f i) N) : LocallyArcConnectedSpace X := by
+    (hinj : ∀ i z, ∃ N, IsOpen N ∧ z ∈ N ∧ InjOn (f i) N) : LocallyInjectivelyPathConnectedSpace X
+        := by
   refine ⟨fun x U hU hx ↦ ?_⟩
   let c : U := ⟨x, hx⟩
   let A : Set U := {u | ArcJoined c u}
@@ -62,7 +63,7 @@ theorem locallyArcConnectedSpace_of_final {ι : Type*} {Y : ι → Type*}
     rintro z ⟨w, hw, hwz⟩
     have hzU : f i z ∈ U := hwz ▸ w.property
     obtain ⟨N, hN, hzN, hI⟩ := hinj i z
-    obtain ⟨B, hB, hzB, hBN, hAB⟩ := LocallyArcConnectedSpace.exists_open z
+    obtain ⟨B, hB, hzB, hBN, hAB⟩ := LocallyInjectivelyPathConnectedSpace.exists_open z
       (N ∩ f i ⁻¹' U) (hN.inter (hU.preimage (hc i))) ⟨hzN, hzU⟩
     let g : B → U := fun t ↦ ⟨f i t.val, (hBN t.property).2⟩
     have hg : Continuous g := ((hc i).comp continuous_subtypeVal).subtype_mk _
@@ -74,15 +75,15 @@ theorem locallyArcConnectedSpace_of_final {ι : Type*} {Y : ι → Type*}
     have he : w = g ⟨z, hzB⟩ := Subtype.ext hwz
     exact ⟨g ⟨t, ht⟩, ArcJoined.trans (he ▸ hw) (h.map hg hi), rfl⟩
   exact ⟨V, hV, ⟨c, fun h ↦ (h rfl).elim, rfl⟩, by rintro _ ⟨u, -, rfl⟩; exact u.property,
-    arcConnectedSpace_image_of_continuousOn continuous_subtypeVal.continuousOn
-      Subtype.val_injective.injOn (arcConnectedSpace_arcComponent c)⟩
+    injectivelyPathConnectedSpace_image_of_continuousOn continuous_subtypeVal.continuousOn
+      Subtype.val_injective.injOn (injectivelyPathConnectedSpace_arcComponent c)⟩
 
 /-- Collapsing a closed discrete subset to a point preserves local arc connectedness if
 the resulting quotient is Hausdorff. -/
-theorem Collapse.locallyArcConnectedSpace_of_isClosed_isDiscrete {Y : Type*}
-    [TopologicalSpace Y] [LocallyArcConnectedSpace Y] {A : Set Y} [T2Space (Collapse A)]
-    (hA : IsClosed A) (hd : IsDiscrete A) : LocallyArcConnectedSpace (Collapse A) := by
-  apply locallyArcConnectedSpace_of_final (ι := Unit) (Y := fun _ ↦ Y)
+theorem Collapse.locallyInjectivelyPathConnectedSpace_of_isClosed_isDiscrete {Y : Type*}
+    [TopologicalSpace Y] [LocallyInjectivelyPathConnectedSpace Y] {A : Set Y} [T2Space (Collapse A)]
+    (hA : IsClosed A) (hd : IsDiscrete A) : LocallyInjectivelyPathConnectedSpace (Collapse A) := by
+  apply locallyInjectivelyPathConnectedSpace_of_final (ι := Unit) (Y := fun _ ↦ Y)
     (fun _ ↦ mk A) (fun _ ↦ continuous_mk) (fun _ h ↦ isQuotientMap_mk.isOpen_preimage.mp (h ()))
   intro _ y
   by_cases hy : y ∈ A
@@ -99,15 +100,19 @@ theorem Collapse.locallyArcConnectedSpace_of_isClosed_isDiscrete {Y : Type*}
       (mk_eq_mk_iff.mp e).resolve_right (fun h ↦ hu h.1)⟩
 
 /-- The countable bouquet of circles is locally arc connected. -/
-theorem CountableBouquet.locallyArcConnectedSpace : LocallyArcConnectedSpace CountableBouquet := by
-  let : LocallyArcConnectedSpace ℝ := locallyArcConnectedSpace_of_normedSpace
-  exact Collapse.locallyArcConnectedSpace_of_isClosed_isDiscrete isClosed_integerPoints
+theorem CountableBouquet.locallyInjectivelyPathConnectedSpace : LocallyInjectivelyPathConnectedSpace
+    CountableBouquet := by
+  let : LocallyInjectivelyPathConnectedSpace ℝ
+      := locallyInjectivelyPathConnectedSpace_of_normedSpace
+  exact Collapse.locallyInjectivelyPathConnectedSpace_of_isClosed_isDiscrete isClosed_integerPoints
     isDiscrete_integerPoints
 
 /-- Testing openness on the lines through the origin gives a locally arc-connected topology. -/
-theorem RadialInterval.locallyArcConnectedSpace : LocallyArcConnectedSpace RadialInterval := by
-  let : LocallyArcConnectedSpace ℝ := locallyArcConnectedSpace_of_normedSpace
-  apply locallyArcConnectedSpace_of_final (ι := {u : ℂ // u ≠ 0}) (Y := fun _ ↦ ℝ)
+theorem RadialInterval.locallyInjectivelyPathConnectedSpace : LocallyInjectivelyPathConnectedSpace
+    RadialInterval := by
+  let : LocallyInjectivelyPathConnectedSpace ℝ
+      := locallyInjectivelyPathConnectedSpace_of_normedSpace
+  apply locallyInjectivelyPathConnectedSpace_of_final (ι := {u : ℂ // u ≠ 0}) (Y := fun _ ↦ ℝ)
     (fun u ↦ lineMap u.val) (fun u ↦ continuous_lineMap u.property)
     (fun _ h ↦ isOpen_iff.mpr (fun u hu ↦ h ⟨u, hu⟩))
   intro u x
@@ -115,9 +120,11 @@ theorem RadialInterval.locallyArcConnectedSpace : LocallyArcConnectedSpace Radia
     Complex.ofReal_injective (mul_right_cancel₀ u.property (toRI.injective he))⟩
 
 /-- Testing openness on all affine lines gives a locally arc-connected topology. -/
-theorem RadialPlane.locallyArcConnectedSpace : LocallyArcConnectedSpace RadialPlane := by
-  let : LocallyArcConnectedSpace ℝ := locallyArcConnectedSpace_of_normedSpace
-  apply locallyArcConnectedSpace_of_final (ι := (ℝ × ℝ) × {v : ℝ × ℝ // v ≠ 0})
+theorem RadialPlane.locallyInjectivelyPathConnectedSpace : LocallyInjectivelyPathConnectedSpace
+    RadialPlane := by
+  let : LocallyInjectivelyPathConnectedSpace ℝ
+      := locallyInjectivelyPathConnectedSpace_of_normedSpace
+  apply locallyInjectivelyPathConnectedSpace_of_final (ι := (ℝ × ℝ) × {v : ℝ × ℝ // v ≠ 0})
     (Y := fun _ ↦ ℝ) (fun i ↦ line i.1 i.2.val) (fun i ↦ continuous_line _ _)
   · intro s h
     apply isOpen_iff.mpr

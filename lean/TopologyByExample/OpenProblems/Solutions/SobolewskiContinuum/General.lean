@@ -23,7 +23,8 @@ range. We prove:
 * `arcUnique_union`: gluing two arc-unique sets `T'` and `E` meeting in one point `e`, under a
   local condition saying that a path cannot leave `E \ {e}` or `T' \ {e}` except through `e`;
 * `arcUnique_of_injOn`: a set on which a continuous real function is injective is arc-unique;
-* `arcUnique_of_stages`, `arcConnectedSpace_iUnion_of_monotone`: passage to increasing unions;
+* `arcUnique_of_stages`, `injectivelyPathConnectedSpace_iUnion_of_monotone`: passage to increasing
+unions;
 * `isUniquelyArcwiseConnected_of`: the bridge to the catalogue notion;
 * `connectedSpace_of_epsMaps`: a compact metric space admitting `ε`-maps onto `[0, 1]` for every
   `ε > 0` is connected (by the library's `HasIntervalMaps.connectedSpace`).
@@ -298,8 +299,9 @@ theorem arcUnique_of_stages {T : ℕ → Set X} {Y : Set X} (hmono : Monotone T)
     (hn.trans (hmono (le_max_right m n)))
 
 /-- An increasing union of arc-connected sets is arc-connected. -/
-theorem arcConnectedSpace_iUnion_of_monotone {T : ℕ → Set X} (hmono : Monotone T)
-    (h : ∀ n, ArcConnectedSpace (T n)) : ArcConnectedSpace (⋃ n, T n : Set X) := by
+theorem injectivelyPathConnectedSpace_iUnion_of_monotone {T : ℕ → Set X} (hmono : Monotone T)
+    (h : ∀ n, InjectivelyPathConnectedSpace (T n)) : InjectivelyPathConnectedSpace (⋃ n,
+        T n : Set X) := by
   refine ⟨fun x y hxy ↦ ?_⟩
   obtain ⟨m, hm⟩ := mem_iUnion.mp x.property
   obtain ⟨n, hn⟩ := mem_iUnion.mp y.property
@@ -327,7 +329,7 @@ theorem arcUnique_univ_subtype {S : Set X} (h : ArcUnique S) : ArcUnique (Set.un
 
 /-- Bridge to the catalogue notion of a uniquely arcwise connected continuum. -/
 theorem isUniquelyArcwiseConnected_of {Y : Type*} [TopologicalSpace Y] (hm : IsMetricContinuum Y)
-    (ha : ArcConnectedSpace Y) (hu : ArcUnique (Set.univ : Set Y)) :
+    (ha : InjectivelyPathConnectedSpace Y) (hu : ArcUnique (Set.univ : Set Y)) :
     HoustonAndNadlerContinua.IsUniquelyArcwiseConnected Y := by
   have hpath : ∀ (x y : Y) (A : Set Y) (e : I ≃ₜ A), (e 0).val = x → (e 1).val = y →
       ∃ γ : Path x y, Function.Injective γ ∧ range γ = A := by
@@ -340,7 +342,8 @@ theorem isUniquelyArcwiseConnected_of {Y : Type*} [TopologicalSpace Y] (hm : IsM
       exact (e t).property
     · intro hz
       exact ⟨e.symm ⟨z, hz⟩, by simp⟩
-  refine ⟨hm, ha, fun x y _ A B ⟨e, he0, he1⟩ ⟨f, hf0, hf1⟩ ↦ ?_⟩
+  have : TopologicalSpace.MetrizableSpace Y := hm.2
+  refine ⟨hm, .of_injectivelyPathConnectedSpace, fun x y _ A B ⟨e, he0, he1⟩ ⟨f, hf0, hf1⟩ ↦ ?_⟩
   obtain ⟨γ, hγ, rfl⟩ := hpath x y A e he0 he1
   obtain ⟨δ, hδ, rfl⟩ := hpath x y B f hf0 hf1
   exact hu x y γ δ hγ hδ (subset_univ _) (subset_univ _)

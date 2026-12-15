@@ -157,7 +157,7 @@ theorem not_preconnectedSpace : ¬ PreconnectedSpace (SpaceTS h) := fun hpc ↦
 theorem not_pathPreconnectedSpace : ¬ PathPreconnectedSpace (SpaceTS h) := fun _ ↦
   not_preconnectedSpace h inferInstance
 
-theorem not_arcConnectedSpace : ¬ ArcConnectedSpace (SpaceTS h) := fun _ ↦
+theorem not_injectivelyPathConnectedSpace : ¬ InjectivelyPathConnectedSpace (SpaceTS h) := fun _ ↦
   not_pathPreconnectedSpace h inferInstance
 
 theorem not_biconnectedSpace : ¬ BiconnectedSpace (SpaceTS h) := fun _ ↦
@@ -181,7 +181,8 @@ theorem not_locallyConnectedSpace : ¬ LocallyConnectedSpace (SpaceTS h) := fun 
 theorem not_locallyPathConnectedSpace : ¬ LocallyPathConnectedSpace (SpaceTS h) := fun _ ↦
   not_locallyConnectedSpace h inferInstance
 
-theorem not_locallyArcConnectedSpace : ¬ LocallyArcConnectedSpace (SpaceTS h) := fun _ ↦
+theorem not_locallyInjectivelyPathConnectedSpace : ¬ LocallyInjectivelyPathConnectedSpace
+    (SpaceTS h) := fun _ ↦
   not_locallyPathConnectedSpace h inferInstance
 
 end SpaceTS
@@ -254,7 +255,8 @@ theorem not_preconnectedSpace : ¬ PreconnectedSpace (SpaceNotTS h) := fun hpc �
 theorem not_pathPreconnectedSpace : ¬ PathPreconnectedSpace (SpaceNotTS h) := fun _ ↦
   not_preconnectedSpace h inferInstance
 
-theorem not_arcConnectedSpace : ¬ ArcConnectedSpace (SpaceNotTS h) := fun _ ↦
+theorem not_injectivelyPathConnectedSpace : ¬ InjectivelyPathConnectedSpace (SpaceNotTS h)
+    := fun _ ↦
   not_pathPreconnectedSpace h inferInstance
 
 theorem not_biconnectedSpace : ¬ BiconnectedSpace (SpaceNotTS h) := fun _ ↦
@@ -278,7 +280,8 @@ theorem not_locallyConnectedSpace : ¬ LocallyConnectedSpace (SpaceNotTS h) := f
 theorem not_locallyPathConnectedSpace : ¬ LocallyPathConnectedSpace (SpaceNotTS h) := fun _ ↦
   not_locallyConnectedSpace h inferInstance
 
-theorem not_locallyArcConnectedSpace : ¬ LocallyArcConnectedSpace (SpaceNotTS h) := fun _ ↦
+theorem not_locallyInjectivelyPathConnectedSpace : ¬ LocallyInjectivelyPathConnectedSpace
+    (SpaceNotTS h) := fun _ ↦
   not_locallyPathConnectedSpace h inferInstance
 
 end SpaceNotTS

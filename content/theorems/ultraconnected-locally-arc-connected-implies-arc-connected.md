@@ -4,7 +4,7 @@ kind: implication
 hypotheses: [ultraconnected, locally-arc-connected]
 conclusion: arc-connected
 status: lean
-lean: TopologyByExample.arcConnectedSpace_of_ultraconnected_locallyArcConnected
+lean: TopologyByExample.injectivelyPathConnectedSpace_of_ultraconnected_locally
 ---
 ## Statement
 

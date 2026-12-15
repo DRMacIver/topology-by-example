@@ -29,7 +29,7 @@ open TopologicalSpace RightOrderOmegaOneTail FrontierMined
 /-- TBE-OP-5333. The countable bouquet is an open subspace of the tail extension. -/
 theorem op5333 :
     OtherPropertiesRowMUA7x219T0AndCompletelyNormalAndLocallyPathConnectedAndHCF5FEB := by
-  have := CountableBouquet.locallyArcConnectedSpace
+  have := CountableBouquet.locallyInjectivelyPathConnectedSpace
   have hs : SeparableSpace CountableBouquet :=
     Collapse.surjective_mk.denseRange.separableSpace Collapse.continuous_mk
   refine ⟨RightOrderOmegaOneTail CountableBouquet, inferInstance, inferInstance, inferInstance,

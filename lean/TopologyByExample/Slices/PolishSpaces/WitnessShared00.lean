@@ -500,7 +500,7 @@ theorem factJENTAEOU43NR : TopologyByExample.TotallyPathDisconnectedSpace (ℕ �
 theorem factHCNIYY7Z4PX2 : TopologyByExample.WeaklyInfiniteDimensionalSpace (ℕ → Bool) :=
   propLogic7TZYYRTXJ2KD _ _ _ _ factBT7MKTLRPNFQ factKSLWHEGVZ7VW factZDS34OKY6BV2 (fun _ _ _ ↦ «conditional_rule.countable-dimensional-second-countable-completely-normal-implies-weakly-infinite-dimensional» (X := (ℕ → Bool)))
 theorem factUGFSLWTW37TR : TopologyByExample.AdmitsTopologicalGroupStructure Circle := TopologyByExample.PolishSpaces.circle_admitsTopologicalGroupStructure
-theorem factTSC4N3S2LMXY : TopologyByExample.ArcConnectedSpace Circle := TopologyByExample.arcConnectedSpace_circle
+theorem factTSC4N3S2LMXY : TopologyByExample.InjectivelyPathConnectedSpace Circle := TopologyByExample.injectivelyPathConnectedSpace_circle
 theorem factIY3QLZ5QH3WA : TopologicalSpace.MetrizableSpace Circle := TopologyByExample.Circle.metrizableSpace
 theorem factWAWTMTDH57HF : T2Space Circle :=
   propLogic2ONNXVYZFURY _ _ factIY3QLZ5QH3WA (fun _ ↦ «conditional_rule.metrizable-implies-t2» (X := (Circle)))
@@ -564,7 +564,7 @@ theorem factG3RFBMITES34 : ¬(TopologyByExample.HasIsolatedPoint Circle) :=
   propLogic27A7SAUGIGCQ _ _ factEXYMZTG23734 (fun h1 ↦ «conditional_rule.locally-one-euclidean-implies-not-has-isolated-point» (X := (Circle)) (h1 := h1))
 theorem fact3YBNUIIUYUH2 : TopologyByExample.HomogeneousSpace Circle :=
   propLogic2ONNXVYZFURY _ _ factO3ML7JGPAGWD (fun _ ↦ «conditional_rule.bihomogeneous-implies-homogeneous» (X := (Circle)))
-theorem factKVUTGW7ZLQ3D : TopologyByExample.LocallyArcConnectedSpace Circle := TopologyByExample.locallyArcConnectedSpace_circle
+theorem factKVUTGW7ZLQ3D : TopologyByExample.LocallyInjectivelyPathConnectedSpace Circle := TopologyByExample.locallyInjectivelyPathConnectedSpace_circle
 theorem factK6TBV6VPJPSI : LocallyCompactSpace Circle :=
   propLogicIRMZMUXRMMDI _ _ _ factBWDBZK2R3JOV factZDGZINGKFVX6 (fun _ _ ↦ «conditional_rule.cw-complex-compact-implies-locally-compact» (X := (Circle)))
 theorem factBAXPULWZJPXK : LocallyConnectedSpace Circle :=
@@ -589,7 +589,7 @@ theorem factWDQNWTA3PCSZ : TopologyByExample.WeaklyInfiniteDimensionalSpace Circ
   propLogicIRMZMUXRMMDI _ _ _ factQ6GHHWLBBBGU fact7LX3FDBDA6J2 (fun _ _ ↦ «conditional_rule.normal-finite-dimensional-implies-weakly-infinite-dimensional» (X := (Circle)))
 theorem factQXCBVKXH47MD : ¬(ZeroDimensionalSpace Circle) :=
   propLogicKOVK2WMUSBS6 _ _ _ _ _ factZDGZINGKFVX6 factWAWTMTDH57HF factIY3QLZ5QH3WA factHX7DJF3KQS3K (fun _ _ _ _ ↦ «conditional_rule.compact-t2-metrizable-zero-dimensional-implies-linearly-orderable» (X := (Circle)))
-theorem fact5AM7CWMOD6SE : TopologyByExample.ArcConnectedSpace TopologyByExample.CombSpace := TopologyByExample.CombSpace.arcConnectedSpace
+theorem fact5AM7CWMOD6SE : TopologyByExample.InjectivelyPathConnectedSpace TopologyByExample.CombSpace := TopologyByExample.CombSpace.injectivelyPathConnectedSpace
 theorem factQYXZBQYYA5PO : CompactSpace TopologyByExample.CombSpace := TopologyByExample.CombSpace.instCompactSpace
 theorem factPLBZ6J73KGPA : TopologicalSpace.MetrizableSpace TopologyByExample.CombSpace := TopologyByExample.CombSpace.metrizableSpace
 theorem factFX4TQUB37RL2 : WeaklyLocallyCompactSpace TopologyByExample.CombSpace :=
@@ -716,7 +716,7 @@ theorem factGEPZMTEAUULP : TopologyByExample.BiconnectedSpace TopologyByExample.
   propLogicOVQ5B3QYRHE2 _ _ factFY4VWGKKMUB7 (fun _ ↦ «conditional_rule.dispersion-point-implies-biconnected» (X := (TopologyByExample.CompleteErdosInfinity)))
 theorem factRJ5ZWTZ5Q2ID : ¬(Subsingleton TopologyByExample.CompleteErdosInfinity) :=
   propLogicBTI3WTX5LYSO _ _ factUMH54C4ZSRBV (fun _ ↦ «conditional_rule.subsingleton-implies-abelian-homeomorphism-group» (X := (TopologyByExample.CompleteErdosInfinity)))
-theorem factC32BEJKAKCA5 : ¬(TopologyByExample.ArcConnectedSpace TopologyByExample.CompleteErdosInfinity) :=
+theorem factC32BEJKAKCA5 : ¬(TopologyByExample.InjectivelyPathConnectedSpace TopologyByExample.CompleteErdosInfinity) :=
   propLogicNXLAYIACK4BU _ _ _ factGEPZMTEAUULP factRJ5ZWTZ5Q2ID (fun _ _ ↦ «conditional_rule.biconnected-arc-connected-implies-subsingleton» (X := (TopologyByExample.CompleteErdosInfinity)))
 theorem factYGLOMGWWZNAP : TopologicalSpace.IsCompletelyMetrizableSpace TopologyByExample.CompleteErdosInfinity := inferInstance
 theorem fact53DC76DAO5CA : BaireSpace TopologyByExample.CompleteErdosInfinity :=
@@ -989,7 +989,7 @@ theorem factRRPFSDBQI7WU : TopologyByExample.UltranormalSpace Bool :=
 theorem factS7ZCFE72PA3K : TopologyByExample.WeaklyInfiniteDimensionalSpace Bool :=
   propLogic2ONNXVYZFURY _ _ factRRPFSDBQI7WU (fun _ ↦ «conditional_rule.ultranormal-implies-weakly-infinite-dimensional» (X := (Bool)))
 theorem factWNBW3A5WVTE6 : ¬(TopologyByExample.AbelianHomeomorphismGroup (Set.Ico (0 : ℝ) 1)) := TopologyByExample.HomeoGroups.halfOpenInterval_not_abelian
-theorem factETMFB3GLU4DU : TopologyByExample.ArcConnectedSpace (Set.Ico (0 : ℝ) 1) := TopologyByExample.arcConnectedSpace_halfOpenInterval
+theorem factETMFB3GLU4DU : TopologyByExample.InjectivelyPathConnectedSpace (Set.Ico (0 : ℝ) 1) := TopologyByExample.injectivelyPathConnectedSpace_halfOpenInterval
 theorem factW7YH2WZ4QIHJ : ¬(TopologyByExample.HomogeneousSpace (Set.Ico (0 : ℝ) 1)) := TopologyByExample.PolishSpaces.halfOpenInterval_not_homogeneous
 theorem fact2W7GEV4TXFLB : ¬(TopologyByExample.BihomogeneousSpace (Set.Ico (0 : ℝ) 1)) :=
   propLogicHSOW4744KAQM _ _ factW7YH2WZ4QIHJ (fun _ ↦ «conditional_rule.bihomogeneous-implies-homogeneous» (X := (Set.Ico (0 : ℝ) 1)))
@@ -1520,7 +1520,7 @@ theorem factHHROS524WRDR : ¬(TopologyByExample.RigidSpace (ℝ × ℝ)) :=
   have _h1002 : Nonempty ℝ := conditionAS4LBJNNV7EO
   have _h1003 : Nonempty ℝ := conditionAS4LBJNNV7EO
   propLogic2A4QOZ2YRGUV _ _ fact35ERTFUR3A7U («conditional_rule.product-rigid-reflects» (X := (ℝ)) (Y := (ℝ)))
-theorem factTM3LCZSLVVYA : TopologyByExample.ArcConnectedSpace ℝ := TopologyByExample.arcConnectedSpace_of_real_vector_space
+theorem factTM3LCZSLVVYA : TopologyByExample.InjectivelyPathConnectedSpace ℝ := TopologyByExample.injectivelyPathConnectedSpace_of_real_vector_space
 theorem fact42CRUXESDCYZ : ¬(TopologyByExample.ScatteredSpace ℝ) :=
   propLogicZZGHTQPGM6GV _ _ _ factTM3LCZSLVVYA factYKIZMQEO6HX5 (fun _ _ ↦ «conditional_rule.arc-connected-scattered-implies-subsingleton» (X := (ℝ)))
 theorem factKLJK774SJHLQ : ¬(TopologyByExample.ScatteredSpace (ℝ × ℝ)) :=
@@ -2283,8 +2283,8 @@ theorem factQOZM6K2NOLJ3 : TopologyByExample.WeaklyInfiniteDimensionalSpace ((�
 theorem fact355GSKBK4PH4 : ¬(ZeroDimensionalSpace ((ℝ × ℝ) ⊕ (ℕ → ℕ))) :=
   propLogic6LDRQV7FJAA5 _ _ _ fact5R7S7KECZ3LL («conditional_rule.sum-zero-dimensional» (X := (ℝ × ℝ)) (Y := (ℕ → ℕ)))
 theorem factLVJBCTU7ZSYT : ¬(TopologyByExample.AbelianHomeomorphismGroup unitInterval) := TopologyByExample.HomeoGroups.unitInterval_not_abelian
-theorem factNUJAZKMKE3X3 : TopologyByExample.ArcConnectedSpace unitInterval := TopologyByExample.arcConnectedSpace_unitInterval
-theorem factDNN4XBDOGLKJ : TopologyByExample.LocallyArcConnectedSpace unitInterval := TopologyByExample.locallyArcConnectedSpace_unitInterval
+theorem factNUJAZKMKE3X3 : TopologyByExample.InjectivelyPathConnectedSpace unitInterval := TopologyByExample.injectivelyPathConnectedSpace_unitInterval
+theorem factDNN4XBDOGLKJ : TopologyByExample.LocallyInjectivelyPathConnectedSpace unitInterval := TopologyByExample.locallyInjectivelyPathConnectedSpace_unitInterval
 theorem factUN2MJVDYFL6M : ¬(TopologyByExample.CountableDenseHomogeneousSpace unitInterval) := TopologyByExample.PolishSpaces.unitInterval_not_countableDenseHomogeneous
 theorem fact2ITWKRYHGREN : ¬(DiscreteTopology unitInterval) :=
   propLogicBTI3WTX5LYSO _ _ factUN2MJVDYFL6M (fun _ ↦ «conditional_rule.discrete-implies-countable-dense-homogeneous» (X := (unitInterval)))

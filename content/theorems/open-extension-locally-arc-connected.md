@@ -7,11 +7,11 @@ clauses:
   - [~result.locally-arc-connected, arg1.locally-arc-connected]
   - [~result.locally-arc-connected, result.arc-connected]
 status: lean
-lean: TopologyByExample.OpenExtension.locallyArcConnectedSpace_iff
+lean: TopologyByExample.OpenExtension.locallyInjectivelyPathConnectedSpace_iff
 lean_proof: |
-  ⟨fun hX hA ↦ TopologyByExample.OpenExtension.locallyArcConnectedSpace_iff.mpr ⟨hX, hA⟩,
-   fun h ↦ (TopologyByExample.OpenExtension.locallyArcConnectedSpace_iff.mp h).1,
-   fun h ↦ (TopologyByExample.OpenExtension.locallyArcConnectedSpace_iff.mp h).2⟩
+  ⟨fun hX hA ↦ TopologyByExample.OpenExtension.locallyInjectivelyPathConnectedSpace_iff.mpr ⟨hX, hA⟩,
+   fun h ↦ (TopologyByExample.OpenExtension.locallyInjectivelyPathConnectedSpace_iff.mp h).1,
+   fun h ↦ (TopologyByExample.OpenExtension.locallyInjectivelyPathConnectedSpace_iff.mp h).2⟩
 ---
 ## Statement
 

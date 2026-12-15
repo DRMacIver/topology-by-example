@@ -229,7 +229,7 @@ theorem finite_connection (d : Family X V) (hX : IsDendroid X) (v w : V) :
   have h : Joined x y := by
     by_cases e : x = y
     · exact e ▸ Joined.refl x
-    obtain ⟨p, _⟩ := hX.2.1.exists_injective_path x y e
+    obtain ⟨p, _⟩ := hX.2.1.exists_arc x y e
     exact ⟨p⟩
   obtain ⟨p⟩ := h
   obtain ⟨A, ha, hsub⟩ := d.arcs p p.continuous

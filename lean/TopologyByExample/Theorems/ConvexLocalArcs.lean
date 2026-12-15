@@ -22,14 +22,14 @@ open Set Topology
 namespace TopologyByExample
 
 /-- Convex subsets of real normed spaces are locally arc connected. -/
-theorem locallyArcConnectedSpace_of_convex {E : Type*} [NormedAddCommGroup E]
-    [NormedSpace ℝ E] {s : Set E} (hs : Convex ℝ s) : LocallyArcConnectedSpace s := by
+theorem locallyInjectivelyPathConnectedSpace_of_convex {E : Type*} [NormedAddCommGroup E]
+    [NormedSpace ℝ E] {s : Set E} (hs : Convex ℝ s) : LocallyInjectivelyPathConnectedSpace s := by
   refine ⟨fun x U hU hx => ?_⟩
   obtain ⟨r, hr, hsub⟩ := Metric.isOpen_iff.mp hU x hx
   refine ⟨Metric.ball x r, Metric.isOpen_ball, Metric.mem_ball_self hr, hsub, ?_⟩
   let e := IsEmbedding.subtypeVal.homeomorphImage (Metric.ball x r)
-  apply (Homeomorph.arcConnectedSpace_iff e).mpr
-  apply arcConnectedSpace_of_convex
+  apply (Homeomorph.injectivelyPathConnectedSpace_iff e).mpr
+  apply injectivelyPathConnectedSpace_of_convex
   have he : Subtype.val '' Metric.ball x r = s ∩ Metric.ball (x : E) r := by
     ext y
     constructor
@@ -41,9 +41,9 @@ theorem locallyArcConnectedSpace_of_convex {E : Type*} [NormedAddCommGroup E]
   exact hs.inter (convex_ball _ _)
 
 /-- A product of arc-connected subspaces is arc connected in the product topology. -/
-theorem arcConnectedSpace_pi_set {ι : Type*} {Z : ι → Type*}
-    [∀ i, TopologicalSpace (Z i)] (D : ∀ i, Set (Z i)) [∀ i, ArcConnectedSpace (D i)] :
-    ArcConnectedSpace (Set.pi univ D) := by
+theorem injectivelyPathConnectedSpace_pi_set {ι : Type*} {Z : ι → Type*}
+    [∀ i, TopologicalSpace (Z i)] (D : ∀ i, Set (Z i)) [∀ i, InjectivelyPathConnectedSpace (D i)] :
+    InjectivelyPathConnectedSpace (Set.pi univ D) := by
   let e : (∀ i, D i) ≃ₜ Set.pi univ D :=
     { toFun := fun f => ⟨fun i => (f i).val, fun i _ => (f i).property⟩
       invFun := fun f i => ⟨f.val i, f.property i (mem_univ i)⟩
@@ -53,26 +53,28 @@ theorem arcConnectedSpace_pi_set {ι : Type*} {Z : ι → Type*}
         (continuous_apply i).subtypeVal).subtype_mk _
       continuous_invFun := continuous_pi fun i =>
         ((continuous_apply i).comp continuous_subtypeVal).subtype_mk _ }
-  exact (Homeomorph.arcConnectedSpace_iff e).mp inferInstance
+  exact (Homeomorph.injectivelyPathConnectedSpace_iff e).mp inferInstance
 
 /-- Products of globally and locally arc-connected factors are locally arc connected. -/
-theorem locallyArcConnectedSpace_pi {ι : Type*} {Z : ι → Type*}
-    [∀ i, TopologicalSpace (Z i)] [∀ i, ArcConnectedSpace (Z i)]
-    [∀ i, LocallyArcConnectedSpace (Z i)] : LocallyArcConnectedSpace (∀ i, Z i) := by
+theorem locallyInjectivelyPathConnectedSpace_pi {ι : Type*} {Z : ι → Type*}
+    [∀ i, TopologicalSpace (Z i)] [∀ i, InjectivelyPathConnectedSpace (Z i)]
+    [∀ i, LocallyInjectivelyPathConnectedSpace (Z i)] : LocallyInjectivelyPathConnectedSpace (∀ i,
+        Z i) := by
   classical
   refine ⟨fun x U hU hx => ?_⟩
   obtain ⟨I, A, hA, hAU⟩ := isOpen_pi_iff.mp hU x hx
   have hchoose : ∀ i, ∃ D : Set (Z i), IsOpen D ∧ x i ∈ D ∧
-      (i ∈ I → D ⊆ A i) ∧ (i ∉ I → D = univ) ∧ ArcConnectedSpace D := by
+      (i ∈ I → D ⊆ A i) ∧ (i ∉ I → D = univ) ∧ InjectivelyPathConnectedSpace D := by
     intro i
     by_cases hi : i ∈ I
     · obtain ⟨D, hDo, hxD, hDA, hD⟩ :=
-        LocallyArcConnectedSpace.exists_open (x i) (A i) (hA i hi).1 (hA i hi).2
+        LocallyInjectivelyPathConnectedSpace.exists_open (x i) (A i) (hA i hi).1 (hA i hi).2
       exact ⟨D, hDo, hxD, fun _ => hDA, fun hn => (hn hi).elim, hD⟩
     · refine ⟨univ, isOpen_univ, mem_univ _, fun h => (hi h).elim, fun _ => rfl, ?_⟩
-      exact (Homeomorph.arcConnectedSpace_iff (Homeomorph.Set.univ (Z i))).mpr inferInstance
+      exact (Homeomorph.injectivelyPathConnectedSpace_iff (Homeomorph.Set.univ
+          (Z i))).mpr inferInstance
   choose D hDo hxD hDA hDu hD using hchoose
-  let : ∀ i, ArcConnectedSpace (D i) := hD
+  let : ∀ i, InjectivelyPathConnectedSpace (D i) := hD
   have he : Set.pi univ D = Set.pi (I : Set ι) D := by
     ext f
     constructor
@@ -82,21 +84,24 @@ theorem locallyArcConnectedSpace_pi {ι : Type*} {Z : ι → Type*}
       · exact h i hi
       · rw [hDu i hi]
         exact mem_univ _
-  refine ⟨Set.pi univ D, ?_, fun i _ => hxD i, ?_, arcConnectedSpace_pi_set D⟩
+  refine ⟨Set.pi univ D, ?_, fun i _ => hxD i, ?_, injectivelyPathConnectedSpace_pi_set D⟩
   · rw [he]
     exact isOpen_set_pi I.finite_toSet (fun i _ => hDo i)
   · exact fun f hf => hAU (fun i hi => hDA i hi (hf i (mem_univ i)))
 
 /-- The closed unit interval is locally arc connected. -/
-theorem locallyArcConnectedSpace_unitInterval : LocallyArcConnectedSpace unitInterval :=
-  locallyArcConnectedSpace_of_convex (convex_Icc (0 : ℝ) 1)
+theorem locallyInjectivelyPathConnectedSpace_unitInterval : LocallyInjectivelyPathConnectedSpace
+    unitInterval :=
+  locallyInjectivelyPathConnectedSpace_of_convex (convex_Icc (0 : ℝ) 1)
 
 /-- The half-open unit interval is arc connected. -/
-theorem arcConnectedSpace_halfOpenInterval : ArcConnectedSpace (Ico (0 : ℝ) 1) :=
-  arcConnectedSpace_of_convex (convex_Ico (0 : ℝ) 1)
+theorem injectivelyPathConnectedSpace_halfOpenInterval : InjectivelyPathConnectedSpace (Ico
+    (0 : ℝ) 1) :=
+  injectivelyPathConnectedSpace_of_convex (convex_Ico (0 : ℝ) 1)
 
 /-- The half-open unit interval is locally arc connected. -/
-theorem locallyArcConnectedSpace_halfOpenInterval : LocallyArcConnectedSpace (Ico (0 : ℝ) 1) :=
-  locallyArcConnectedSpace_of_convex (convex_Ico (0 : ℝ) 1)
+theorem locallyInjectivelyPathConnectedSpace_halfOpenInterval : LocallyInjectivelyPathConnectedSpace
+    (Ico (0 : ℝ) 1) :=
+  locallyInjectivelyPathConnectedSpace_of_convex (convex_Ico (0 : ℝ) 1)
 
 end TopologyByExample

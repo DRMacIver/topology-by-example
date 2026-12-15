@@ -197,7 +197,6 @@ public import TopologyByExample.Theorems.Door
 public import TopologyByExample.Theorems.Dowker
 public import TopologyByExample.Theorems.DowkerCompactProduct
 public import TopologyByExample.Theorems.DuplicateCovering
-public import TopologyByExample.Theorems.EmbeddedArcs
 public import TopologyByExample.Theorems.EngelkingIntegration
 public import TopologyByExample.Theorems.EuclideanCharts
 public import TopologyByExample.Theorems.EuclideanEmbedding
@@ -505,7 +504,7 @@ example (X : Type u) [TopologicalSpace X] (h1 : (RegularSpace X ∧ T2Space X) �
     Classical.byContradiction (fun hn ↦ @TopologyByExample.ForbiddenTriples.T499 _ _ h1 h2 hn)
 -- aleph-space-weakly-contractible-implies-arc-connected: A space that is an $\aleph$-space and weakly contractible is arc connected
 example (X : Type u) [TopologicalSpace X] (h1 : (RegularSpace X ∧ T2Space X) ∧ TopologyByExample.SigmaLocallyFiniteKNetwork X) (h2 : TopologyByExample.LocalHomotopy.WeakContractible (X)) :
-    TopologyByExample.ArcConnectedSpace X :=
+    TopologyByExample.InjectivelyPathConnectedSpace X :=
     Classical.byContradiction (fun hn ↦ @TopologyByExample.ForbiddenTriples.T649 _ _ h1 hn h2)
 -- aleph-zero-space-locally-n-euclidean-half-space-implies-polish: A space that is an $\aleph_0$-space and locally an $n$-dimensional Euclidean half-space is Polish
 example (X : Type u) [TopologicalSpace X] (h1 : (RegularSpace X ∧ T2Space X) ∧ TopologyByExample.CountableKNetwork X) (h2 : TopologyByExample.LocalModels.Fixed true X) :
@@ -677,15 +676,15 @@ example (X : Type u) [TopologicalSpace X] [TopologyByExample.AnticompactSpace X]
 noncomputable example := @TopologyByExample.ArcLike.exists_approximate_interval_factor
 assert_standard_axioms TopologyByExample.ArcLike.exists_approximate_interval_factor
 -- arc-connected-countable-sets-closed-implies-abelian-homeomorphism-group: A space that is arc connected and has all countable subsets closed has an abelian homeomorphism group
-example (X : Type u) [TopologicalSpace X] [TopologyByExample.ArcConnectedSpace X] [TopologyByExample.CountableSetsClosed X] :
+example (X : Type u) [TopologicalSpace X] [TopologyByExample.InjectivelyPathConnectedSpace X] [TopologyByExample.CountableSetsClosed X] :
     TopologyByExample.AbelianHomeomorphismGroup X :=
     Classical.byContradiction (fun hn ↦ @TopologyByExample.ForbiddenTriples.T806 _ _ hn inferInstance inferInstance)
 -- arc-connected-implies-path-connected: Arc connected spaces are path connected
-example (X : Type u) [TopologicalSpace X] [TopologyByExample.ArcConnectedSpace X] :
+example (X : Type u) [TopologicalSpace X] [TopologyByExample.InjectivelyPathConnectedSpace X] :
     TopologyByExample.PathPreconnectedSpace X :=
     inferInstance
 -- arc-connected-rothberger-weak-hausdorff-implies-subsingleton: Arc-connected weak Hausdorff Rothberger spaces have at most one point
-example (X : Type u) [TopologicalSpace X] [TopologyByExample.ArcConnectedSpace X] (h2 : TopologyByExample.CoverGames.Wins .point .one .sequence X) [TopologyByExample.WeakHausdorffSpace X] :
+example (X : Type u) [TopologicalSpace X] [TopologyByExample.InjectivelyPathConnectedSpace X] (h2 : TopologyByExample.CoverGames.Wins .point .one .sequence X) [TopologyByExample.WeakHausdorffSpace X] :
     Subsingleton X :=
     TopologyByExample.SatI.subsingleton_of_rothberger h2
 -- arc-like-condition-nondegenerate-continuum: Fine onto interval maps produce a nondegenerate continuum
@@ -758,9 +757,9 @@ example (X : Type u) [TopologicalSpace X] [TopologyByExample.BasicallyDisconnect
     TotallySeparatedSpace X :=
     Classical.byContradiction (fun hn ↦ @TopologyByExample.ForbiddenTriples.T309 _ _ inferInstance inferInstance hn)
 -- biconnected-arc-connected-implies-subsingleton: Arc-connected biconnected spaces have at most one point
-example (X : Type u) [TopologicalSpace X] [TopologyByExample.BiconnectedSpace X] [TopologyByExample.ArcConnectedSpace X] :
+example (X : Type u) [TopologicalSpace X] [TopologyByExample.BiconnectedSpace X] [TopologyByExample.InjectivelyPathConnectedSpace X] :
     Subsingleton X :=
-    TopologyByExample.BiconnectedSpace.subsingleton_of_arcConnectedSpace
+    TopologyByExample.BiconnectedSpace.subsingleton_of_injectivelyPathConnectedSpace
 -- biconnected-contractible-implies-strongly-zero-dimensional: A space that is biconnected and contractible is strongly zero-dimensional
 example (X : Type u) [TopologicalSpace X] [TopologyByExample.BiconnectedSpace X] [ContractibleSpace X] :
     TopologyByExample.StronglyZeroDimensionalSpace X :=
@@ -1012,8 +1011,8 @@ example (X : Type u) [TopologicalSpace X] [Nonempty X] :
     TopologyByExample.HomeoGroups.closedExtension_not_cdh
 -- closed-extension-not-locally-arc-connected: The closed extension of a nonempty space is not locally arc connected
 example (X : Type u) [TopologicalSpace X] [Nonempty X] :
-    ((TopologyByExample.LocallyArcConnectedSpace (TopologyByExample.ClosedExtension X)) → False) :=
-    TopologyByExample.ClosedExtension.not_locallyArcConnectedSpace
+    ((TopologyByExample.LocallyInjectivelyPathConnectedSpace (TopologyByExample.ClosedExtension X)) → False) :=
+    TopologyByExample.ClosedExtension.not_locallyInjectivelyPathConnectedSpace
 -- closed-extension-not-normal: The closed extension of a T₁ space with at least two points is not normal
 example (X : Type u) [TopologicalSpace X] [Nontrivial X] :
     ((T1Space X) → (NormalSpace (TopologyByExample.ClosedExtension X)) → False) :=
@@ -2058,7 +2057,7 @@ example (X : Type u) [TopologicalSpace X] [TopologyByExample.DyadicSpace X] :
     TopologyByExample.CompactHausdorff.dyadic_compact
 -- dyadic-weakly-contractible-implies-arc-connected: A space that is dyadic and weakly contractible is arc connected
 example (X : Type u) [TopologicalSpace X] [TopologyByExample.DyadicSpace X] (h2 : TopologyByExample.LocalHomotopy.WeakContractible (X)) :
-    TopologyByExample.ArcConnectedSpace X :=
+    TopologyByExample.InjectivelyPathConnectedSpace X :=
     Classical.byContradiction (fun hn ↦ @TopologyByExample.ForbiddenTriples.T167 _ _ hn inferInstance h2)
 -- embeddable-in-euclidean-space-implies-second-countable: Spaces embeddable in Euclidean space are second countable
 example (X : Type u) [TopologicalSpace X] [TopologyByExample.EuclideanEmbeddable X] :
@@ -2089,15 +2088,15 @@ example (X : Type u) [TopologicalSpace X] [TopologyByExample.EmbeddableInRealLin
     TotallyDisconnectedSpace X :=
     TopologyByExample.PolishSpaces.embeddableInRealLine_totallyPathDisconnected_totallyDisconnected
 -- embedded-arc-connected-ultraparacompact-implies-alpha-2: A space that is connected by embedded arcs and ultraparacompact is $\alpha_{2}$
-example (X : Type u) [TopologicalSpace X] [TopologyByExample.EmbeddedArcs.Connected X] [TopologyByExample.UltraparacompactSpace X] :
+example (X : Type u) [TopologicalSpace X] [TopologyByExample.ArcConnectedSpace X] [TopologyByExample.UltraparacompactSpace X] :
     TopologyByExample.Alpha.Space .two X :=
     Classical.byContradiction (fun hn ↦ @TopologyByExample.ForbiddenTriples.T190 _ _ hn inferInstance inferInstance)
 -- embedded-arc-connected-ultraparacompact-implies-hereditarily-paracompact: A space that is connected by embedded arcs and ultraparacompact is hereditarily paracompact
-example (X : Type u) [TopologicalSpace X] [TopologyByExample.EmbeddedArcs.Connected X] [TopologyByExample.UltraparacompactSpace X] :
+example (X : Type u) [TopologicalSpace X] [TopologyByExample.ArcConnectedSpace X] [TopologyByExample.UltraparacompactSpace X] :
     TopologyByExample.HereditarilyParacompactSpace X :=
     Classical.byContradiction (fun hn ↦ @TopologyByExample.ForbiddenTriples.T434 _ _ inferInstance hn inferInstance)
 -- embedded-arc-connected-ultraparacompact-implies-unique-path-class: A space that is connected by embedded arcs and ultraparacompact has a unique path class for each pair of points
-example (X : Type u) [TopologicalSpace X] [TopologyByExample.EmbeddedArcs.Connected X] [TopologyByExample.UltraparacompactSpace X] :
+example (X : Type u) [TopologicalSpace X] [TopologyByExample.ArcConnectedSpace X] [TopologyByExample.UltraparacompactSpace X] :
     IsEmpty X ∨ SimplyConnectedSpace X :=
     Classical.byContradiction (fun hn ↦ @TopologyByExample.ForbiddenTriples.T457 _ _ inferInstance inferInstance hn)
 -- embeds-in-w-group-implies-completely-regular: Subspaces of topological $W$-groups are completely regular
@@ -2308,8 +2307,8 @@ example (X : Type u) [TopologicalSpace X] [TopologyByExample.HasIsolatedPoint X]
     Classical.byContradiction (fun hn ↦ @TopologyByExample.ForbiddenTriples.T547 _ _ inferInstance hn inferInstance)
 -- hausdorff-path-connected-implies-arc-connected: Hausdorff path connected spaces are arc connected
 example (X : Type u) [TopologicalSpace X] [T2Space X] [TopologyByExample.PathPreconnectedSpace X] :
-    TopologyByExample.ArcConnectedSpace X :=
-    TopologyByExample.arcConnectedSpace_of_t2_pathPreconnected
+    TopologyByExample.InjectivelyPathConnectedSpace X :=
+    TopologyByExample.injectivelyPathConnectedSpace_of_t2_pathPreconnected
 -- hereditarily-connected-fully-t4-implies-compact: Hereditarily connected and fully T₄ implies compact
 example (X : Type u) [TopologicalSpace X] [TopologyByExample.HereditarilyConnectedSpace X] [TopologyByExample.FullyT4Space X] :
     CompactSpace X :=
@@ -2392,17 +2391,17 @@ example (X : Type u) [TopologicalSpace X] [IndiscreteTopology X] :
     TopologyByExample.PathPreconnectedSpace X :=
     inferInstance
 -- indiscrete-locally-arc-connected-implies-arc-connected: Indiscrete locally arc-connected spaces are arc connected
-example (X : Type u) [TopologicalSpace X] [IndiscreteTopology X] [TopologyByExample.LocallyArcConnectedSpace X] :
-    TopologyByExample.ArcConnectedSpace X :=
-    TopologyByExample.arcConnectedSpace_of_indiscrete_of_locallyArcConnectedSpace
+example (X : Type u) [TopologicalSpace X] [IndiscreteTopology X] [TopologyByExample.LocallyInjectivelyPathConnectedSpace X] :
+    TopologyByExample.InjectivelyPathConnectedSpace X :=
+    TopologyByExample.injectivelyPathConnectedSpace_of_indiscrete_of_locallyInjectivelyPathConnectedSpace
 -- indiscrete-loop-blowup-compact: Indiscrete loop blow-ups and compactness
 example (X : Type u) [TopologicalSpace X] :
     ((TopologyByExample.HasClosedPoint X) → (CompactSpace X) → (CompactSpace (TopologyByExample.IndiscreteLoopBlowUp X))) ∧ ((TopologyByExample.HasClosedPoint X) → (CompactSpace (TopologyByExample.IndiscreteLoopBlowUp X)) → (CompactSpace X)) :=
     ⟨fun hX h1 ↦ by let := hX; exact TopologyByExample.IndiscreteLoopBlowUp.compactSpace_iff.mpr h1, fun hX h ↦ by let := hX; exact TopologyByExample.IndiscreteLoopBlowUp.compactSpace_iff.mp h⟩
 -- indiscrete-loop-blowup-not-locally-arc-connected: Indiscrete loop blow-ups are not locally arc connected
 example (X : Type u) [TopologicalSpace X] :
-    ((TopologyByExample.HasClosedPoint X) → (TopologyByExample.LocallyArcConnectedSpace (TopologyByExample.IndiscreteLoopBlowUp X)) → False) :=
-    fun hX h ↦ by let := hX; exact TopologyByExample.IndiscreteLoopBlowUp.not_locallyArcConnectedSpace h
+    ((TopologyByExample.HasClosedPoint X) → (TopologyByExample.LocallyInjectivelyPathConnectedSpace (TopologyByExample.IndiscreteLoopBlowUp X)) → False) :=
+    fun hX h ↦ by let := hX; exact TopologyByExample.IndiscreteLoopBlowUp.not_locallyInjectivelyPathConnectedSpace h
 -- indiscrete-loop-blowup-not-strongly-connected: Indiscrete loop blow-ups are not strongly connected
 example (X : Type u) [TopologicalSpace X] :
     ((TopologyByExample.HasClosedPoint X) → (TopologyByExample.StronglyConnectedSpace (TopologyByExample.IndiscreteLoopBlowUp X)) → False) :=
@@ -2533,7 +2532,7 @@ example (X : Type u) [TopologicalSpace X] (h1 : TopologyByExample.CompactTests.K
     Classical.byContradiction (fun hn ↦ @TopologyByExample.ForbiddenTriples.f20_1 _ _ h1 hn)
 -- k-omega-3-space-locally-path-connected-implies-locally-embedded-arc-connected: A space that is a $k_{\omega,3}$-space and locally path connected is locally connected by embedded arcs
 example (X : Type u) [TopologicalSpace X] (h1 : TopologyByExample.CompactTests.KOmega true X) [LocallyPathConnectedSpace X] :
-    TopologyByExample.EmbeddedArcs.Local X :=
+    TopologyByExample.LocallyArcConnectedSpace X :=
     Classical.byContradiction (fun hn ↦ @TopologyByExample.ForbiddenTriples.T263 _ _ h1 hn inferInstance)
 -- k-omega-3-space-markov-rothberger-implies-countable: A space that is a $k_{\omega,3}$-space and Markov Rothberger is countable
 example (X : Type u) [TopologicalSpace X] (h1 : TopologyByExample.CompactTests.KOmega true X) (h2 : TopologyByExample.CoverGames.Wins .point .one .current X) :
@@ -2611,7 +2610,7 @@ example (X : Type u) [TopologicalSpace X] [LocallyCompactSpace X] (h2 : ¬(Compa
     TopologyByExample.PolishSpaces.locallyCompact_not_compact_zeroDimensional_secondCountable_t1_noIsolatedPoint_countableDenseHomogeneous h2 h6
 -- lc-separable-compression-implies-locally-arc-connected: A space that is $LC$ and has a separable metrizable compression is locally arc connected
 example (X : Type u) [TopologicalSpace X] (h1 : LocallyContractibleSpace (X)) [TopologyByExample.SeparableCompression X] :
-    TopologyByExample.LocallyArcConnectedSpace X :=
+    TopologyByExample.LocallyInjectivelyPathConnectedSpace X :=
     Classical.byContradiction (fun hn ↦ @TopologyByExample.ForbiddenTriples.T320 _ _ h1 hn inferInstance)
 -- lc-totally-path-disconnected-implies-locally-metrizable: A space that is $LC$ and totally path disconnected is locally metrizable
 example (X : Type u) [TopologicalSpace X] (h1 : LocallyContractibleSpace (X)) [TopologyByExample.TotallyPathDisconnectedSpace X] :
@@ -2682,13 +2681,13 @@ example (X : Type u) [TopologicalSpace X] (h1 : ∃ o : LinearOrder X, @OrderTop
 noncomputable example := @TopologyByExample.CardinalFunctions.exists_open_localBase_cardinal_eq
 assert_standard_axioms TopologyByExample.CardinalFunctions.exists_open_localBase_cardinal_eq
 -- locally-arc-connected-linearly-orderable-implies-first-countable: Locally arc connected linearly orderable spaces are first countable
-example (X : Type u) [TopologicalSpace X] [TopologyByExample.LocallyArcConnectedSpace X] (h2 : ∃ o : LinearOrder X, @OrderTopology X _ o.toPreorder) :
+example (X : Type u) [TopologicalSpace X] [TopologyByExample.LocallyInjectivelyPathConnectedSpace X] (h2 : ∃ o : LinearOrder X, @OrderTopology X _ o.toPreorder) :
     FirstCountableTopology X :=
-    by obtain ⟨o, h⟩ := h2; have : OrderTopology X := h; exact TopologyByExample.firstCountableTopology_of_locallyArcConnected_orderTopology
+    by obtain ⟨o, h⟩ := h2; have : OrderTopology X := h; exact TopologyByExample.firstCountableTopology_of_locallyInjectivelyPathConnected_orderTopology
 -- locally-arc-connected-scattered-implies-discrete: Locally arc-connected scattered spaces are discrete
-example (X : Type u) [TopologicalSpace X] [TopologyByExample.LocallyArcConnectedSpace X] [TopologyByExample.ScatteredSpace X] :
+example (X : Type u) [TopologicalSpace X] [TopologyByExample.LocallyInjectivelyPathConnectedSpace X] [TopologyByExample.ScatteredSpace X] :
     DiscreteTopology X :=
-    TopologyByExample.discreteTopology_of_locallyArcConnectedSpace_of_scatteredSpace
+    TopologyByExample.discreteTopology_of_locallyInjectivelyPathConnectedSpace_of_scatteredSpace
 -- locally-compact-compression-first-countable: First countability from a locally compact compression
 noncomputable example := @TopologyByExample.firstCountable_of_weaklyLocallyCompact_compression
 assert_standard_axioms TopologyByExample.firstCountable_of_weaklyLocallyCompact_compression
@@ -2717,11 +2716,11 @@ example (X : Type u) [TopologicalSpace X] [TopologyByExample.LocallyCountableSpa
     Countable X :=
     TopologyByExample.LocallyCountableSpace.countable
 -- locally-embedded-arc-connected-ultraparacompact-implies-alpha-2: A space that is locally connected by embedded arcs and ultraparacompact is $\alpha_{2}$
-example (X : Type u) [TopologicalSpace X] [TopologyByExample.EmbeddedArcs.Local X] [TopologyByExample.UltraparacompactSpace X] :
+example (X : Type u) [TopologicalSpace X] [TopologyByExample.LocallyArcConnectedSpace X] [TopologyByExample.UltraparacompactSpace X] :
     TopologyByExample.Alpha.Space .two X :=
     Classical.byContradiction (fun hn ↦ @TopologyByExample.ForbiddenTriples.T357 _ _ hn inferInstance inferInstance)
 -- locally-embedded-arc-connected-ultraparacompact-implies-weakly-first-countable: A space that is locally connected by embedded arcs and ultraparacompact is weakly first countable
-example (X : Type u) [TopologicalSpace X] [TopologyByExample.EmbeddedArcs.Local X] [TopologyByExample.UltraparacompactSpace X] :
+example (X : Type u) [TopologicalSpace X] [TopologyByExample.LocallyArcConnectedSpace X] [TopologyByExample.UltraparacompactSpace X] :
     TopologyByExample.RadialMore.Weak X :=
     Classical.byContradiction (fun hn ↦ @TopologyByExample.ForbiddenTriples.T573 _ _ inferInstance inferInstance hn)
 -- locally-euclidean-half-space-ultraparacompact-implies-totally-disconnected: A space that is locally a Euclidean half-space and ultraparacompact is totally disconnected
@@ -2897,8 +2896,8 @@ example (X : Type u) [TopologicalSpace X] [TopologyByExample.Develop.Moore X] :
 noncomputable example := @TopologyByExample.OpenProblemTheorems.morita_M_a
 assert_standard_axioms TopologyByExample.OpenProblemTheorems.morita_M_a
 -- multiplying-a-point-preserves-local-arc-connectedness: Multiplying a point preserves local arc connectedness
-noncomputable example := @TopologyByExample.WithOrigins.locallyArcConnectedSpace
-assert_standard_axioms TopologyByExample.WithOrigins.locallyArcConnectedSpace
+noncomputable example := @TopologyByExample.WithOrigins.locallyInjectivelyPathConnectedSpace
+assert_standard_axioms TopologyByExample.WithOrigins.locallyInjectivelyPathConnectedSpace
 -- nlc-zero-dim-polish-nonempty-implies-cdh: Nonempty nowhere locally compact zero-dimensional Polish spaces are countable dense homogeneous
 example (X : Type u) [TopologicalSpace X] [TopologicalSpace.IsCompletelyMetrizableSpace X] [TopologicalSpace.SeparableSpace X] [ZeroDimensionalSpace X] [TopologyByExample.NowhereLocallyCompactSpace X] [Nonempty X] :
     TopologyByExample.CountableDenseHomogeneousSpace X :=
@@ -3144,8 +3143,8 @@ example (X : Type u) [TopologicalSpace X] :
     fun h k ↦ @TopologyByExample.kcSpace_onePoint_of_compactlyGeneratedSpace X _ h k
 -- one-point-compactification-locally-arc-connected: If a one-point compactification is locally arc connected, so is the space
 example (X : Type u) [TopologicalSpace X] :
-    ((TopologyByExample.LocallyArcConnectedSpace (OnePoint X)) → (TopologyByExample.LocallyArcConnectedSpace X)) :=
-    fun _ ↦ TopologyByExample.CoreOnePointTransfers.locallyArcConnectedSpace_of_onePoint
+    ((TopologyByExample.LocallyInjectivelyPathConnectedSpace (OnePoint X)) → (TopologyByExample.LocallyInjectivelyPathConnectedSpace X)) :=
+    fun _ ↦ TopologyByExample.CoreOnePointTransfers.locallyInjectivelyPathConnectedSpace_of_onePoint
 -- one-point-compactification-noetherian-reflects: One-point compactification reflects Noetherianity
 example (X : Type u) [TopologicalSpace X] :
     ((TopologicalSpace.NoetherianSpace (OnePoint X)) → (TopologicalSpace.NoetherianSpace X)) :=
@@ -3215,8 +3214,8 @@ example (X : Type u) [TopologicalSpace X] (h1 : TopologyByExample.LocalHomotopy.
     DiscreteTopology X :=
     Classical.byContradiction (fun hn ↦ @TopologyByExample.ForbiddenTriples.a2_2 _ _ h1 inferInstance hn)
 -- open-embedding-locally-arc-connected: Local arc connectedness is inherited along open embeddings
-noncomputable example := @TopologyByExample.locallyArcConnectedSpace_of_isOpenEmbedding
-assert_standard_axioms TopologyByExample.locallyArcConnectedSpace_of_isOpenEmbedding
+noncomputable example := @TopologyByExample.locallyInjectivelyPathConnectedSpace_of_isOpenEmbedding
+assert_standard_axioms TopologyByExample.locallyInjectivelyPathConnectedSpace_of_isOpenEmbedding
 -- open-extension-abelian-homeo: An open extension has an abelian homeomorphism group iff the space does
 example (X : Type u) [TopologicalSpace X] :
     (TopologyByExample.AbelianHomeomorphismGroup (TopologyByExample.OpenExtension X)) ↔ (TopologyByExample.AbelianHomeomorphismGroup X) :=
@@ -3275,10 +3274,10 @@ example (X : Type u) [TopologicalSpace X] :
     TopologyByExample.OpenExtension.lindelofSpace
 -- open-extension-locally-arc-connected: Local arc connectedness of an open extension
 example (X : Type u) [TopologicalSpace X] :
-    ((TopologyByExample.LocallyArcConnectedSpace X) → (TopologyByExample.ArcConnectedSpace (TopologyByExample.OpenExtension X)) → (TopologyByExample.LocallyArcConnectedSpace (TopologyByExample.OpenExtension X))) ∧ ((TopologyByExample.LocallyArcConnectedSpace (TopologyByExample.OpenExtension X)) → (TopologyByExample.LocallyArcConnectedSpace X)) ∧ ((TopologyByExample.LocallyArcConnectedSpace (TopologyByExample.OpenExtension X)) → (TopologyByExample.ArcConnectedSpace (TopologyByExample.OpenExtension X))) :=
-    ⟨fun hX hA ↦ TopologyByExample.OpenExtension.locallyArcConnectedSpace_iff.mpr ⟨hX, hA⟩,
- fun h ↦ (TopologyByExample.OpenExtension.locallyArcConnectedSpace_iff.mp h).1,
- fun h ↦ (TopologyByExample.OpenExtension.locallyArcConnectedSpace_iff.mp h).2⟩
+    ((TopologyByExample.LocallyInjectivelyPathConnectedSpace X) → (TopologyByExample.InjectivelyPathConnectedSpace (TopologyByExample.OpenExtension X)) → (TopologyByExample.LocallyInjectivelyPathConnectedSpace (TopologyByExample.OpenExtension X))) ∧ ((TopologyByExample.LocallyInjectivelyPathConnectedSpace (TopologyByExample.OpenExtension X)) → (TopologyByExample.LocallyInjectivelyPathConnectedSpace X)) ∧ ((TopologyByExample.LocallyInjectivelyPathConnectedSpace (TopologyByExample.OpenExtension X)) → (TopologyByExample.InjectivelyPathConnectedSpace (TopologyByExample.OpenExtension X))) :=
+    ⟨fun hX hA ↦ TopologyByExample.OpenExtension.locallyInjectivelyPathConnectedSpace_iff.mpr ⟨hX, hA⟩,
+ fun h ↦ (TopologyByExample.OpenExtension.locallyInjectivelyPathConnectedSpace_iff.mp h).1,
+ fun h ↦ (TopologyByExample.OpenExtension.locallyInjectivelyPathConnectedSpace_iff.mp h).2⟩
 -- open-extension-locally-compact: An open extension is locally compact iff the space is
 example (X : Type u) [TopologicalSpace X] :
     (LocallyCompactSpace (TopologyByExample.OpenExtension X)) ↔ (LocallyCompactSpace X) :=
@@ -3696,8 +3695,8 @@ example (X Y : Type u) [TopologicalSpace X] [TopologicalSpace Y] [Nonempty X] :
     ⟨fun _ ↦ TopologyByExample.paracompactSpace_prod_iff_of_indiscreteTopology_left.2, fun _ ↦ TopologyByExample.paracompactSpace_prod_iff_of_indiscreteTopology_left.1⟩
 -- product-indiscrete-locally-arc-connected: Products with an indiscrete first factor preserve local arc connectedness under arc connectedness
 example (X Y : Type u) [TopologicalSpace X] [TopologicalSpace Y] [Nontrivial Y] :
-    ((TopologyByExample.ArcConnectedSpace Y) → (TopologyByExample.LocallyArcConnectedSpace Y) → (IndiscreteTopology X) → (TopologyByExample.LocallyArcConnectedSpace (X × Y))) :=
-    fun _ _ _ ↦ TopologyByExample.locallyArcConnectedSpace_indiscrete_prod_arcConnected
+    ((TopologyByExample.InjectivelyPathConnectedSpace Y) → (TopologyByExample.LocallyInjectivelyPathConnectedSpace Y) → (IndiscreteTopology X) → (TopologyByExample.LocallyInjectivelyPathConnectedSpace (X × Y))) :=
+    fun _ _ _ ↦ TopologyByExample.locallyInjectivelyPathConnectedSpace_indiscrete_prod_injectivelyPathConnected
 -- product-indiscrete-paracompact: A product with a nonempty indiscrete second factor is paracompact iff the first factor is
 example (X Y : Type u) [TopologicalSpace X] [TopologicalSpace Y] [Nonempty Y] :
     ((IndiscreteTopology Y) → (ParacompactSpace X) → (ParacompactSpace (X × Y))) ∧ ((IndiscreteTopology Y) → (ParacompactSpace (X × Y)) → (ParacompactSpace X)) :=
@@ -3708,18 +3707,18 @@ example (X Y : Type u) [TopologicalSpace X] [TopologicalSpace Y] [TopologyByExam
     TopologyByExample.SatX1.kTwoHausdorff_prod
 -- product-large-indiscrete-locally-path-connected: A large indiscrete space times a locally path connected space is locally arc connected
 example (X Y : Type u) [TopologicalSpace X] [TopologicalSpace Y] :
-    ((LocallyPathConnectedSpace Y) → (IndiscreteTopology X) → (Cardinal.mk X < Cardinal.continuum) ∨ (TopologyByExample.LocallyArcConnectedSpace (X × Y))) :=
+    ((LocallyPathConnectedSpace Y) → (IndiscreteTopology X) → (Cardinal.mk X < Cardinal.continuum) ∨ (TopologyByExample.LocallyInjectivelyPathConnectedSpace (X × Y))) :=
     fun _ _ ↦ by
   by_cases h : Cardinal.mk X < Cardinal.continuum
   · exact Or.inl h
-  · exact Or.inr (TopologyByExample.locallyArcConnectedSpace_indiscrete_prod_of_not_small h)
+  · exact Or.inr (TopologyByExample.locallyInjectivelyPathConnectedSpace_indiscrete_prod_of_not_small h)
 -- product-locally-arc-connected-indiscrete: Products with an indiscrete second factor preserve local arc connectedness under arc connectedness
 example (X Y : Type u) [TopologicalSpace X] [TopologicalSpace Y] [Nontrivial X] :
-    ((TopologyByExample.ArcConnectedSpace X) → (TopologyByExample.LocallyArcConnectedSpace X) → (IndiscreteTopology Y) → (TopologyByExample.LocallyArcConnectedSpace (X × Y))) :=
-    fun _ _ _ ↦ TopologyByExample.locallyArcConnectedSpace_arcConnected_prod_indiscrete
+    ((TopologyByExample.InjectivelyPathConnectedSpace X) → (TopologyByExample.LocallyInjectivelyPathConnectedSpace X) → (IndiscreteTopology Y) → (TopologyByExample.LocallyInjectivelyPathConnectedSpace (X × Y))) :=
+    fun _ _ _ ↦ TopologyByExample.locallyInjectivelyPathConnectedSpace_injectivelyPathConnected_prod_indiscrete
 -- product-locally-arc-connected: The product of two locally arc connected spaces is locally arc connected
-example (X Y : Type u) [TopologicalSpace X] [TopologicalSpace Y] [TopologyByExample.LocallyArcConnectedSpace X] [TopologyByExample.LocallyArcConnectedSpace Y] :
-    TopologyByExample.LocallyArcConnectedSpace (X × Y) :=
+example (X Y : Type u) [TopologicalSpace X] [TopologicalSpace Y] [TopologyByExample.LocallyInjectivelyPathConnectedSpace X] [TopologyByExample.LocallyInjectivelyPathConnectedSpace Y] :
+    TopologyByExample.LocallyInjectivelyPathConnectedSpace (X × Y) :=
     inferInstance
 -- product-locally-compact-factors: Products of nonempty spaces reflect local compactness
 example (X Y : Type u) [TopologicalSpace X] [TopologicalSpace Y] [Nonempty X] [Nonempty Y] :
@@ -3835,12 +3834,12 @@ example (X Y : Type u) [TopologicalSpace X] [TopologicalSpace Y] :
     ⟨fun hY hX ↦ (@TopologyByExample.CWComplexes.prod_trivialFirstHomology_iff_of_contractible_right _ _ _ _ hY).mpr hX, fun hY hXY ↦ (@TopologyByExample.CWComplexes.prod_trivialFirstHomology_iff_of_contractible_right _ _ _ _ hY).mp hXY, fun hX hY ↦ (@TopologyByExample.CWComplexes.prod_trivialFirstHomology_iff_of_contractible_left _ _ _ _ hX).mpr hY, fun hX hXY ↦ (@TopologyByExample.CWComplexes.prod_trivialFirstHomology_iff_of_contractible_left _ _ _ _ hX).mp hXY⟩
 -- product-ultraconnected-arc-connected: An ultraconnected factor preserves nontrivial arc connectedness
 example (X Y : Type u) [TopologicalSpace X] [TopologicalSpace Y] :
-    ((TopologyByExample.UltraconnectedSpace X) → (TopologyByExample.ArcConnectedSpace Y) → (TopologyByExample.TotallyPathDisconnectedSpace Y) ∨ (TopologyByExample.ArcConnectedSpace (X × Y))) :=
+    ((TopologyByExample.UltraconnectedSpace X) → (TopologyByExample.InjectivelyPathConnectedSpace Y) → (TopologyByExample.TotallyPathDisconnectedSpace Y) ∨ (TopologyByExample.InjectivelyPathConnectedSpace (X × Y))) :=
     fun _ _ ↦ by
   by_cases h : TopologyByExample.TotallyPathDisconnectedSpace Y
   · exact Or.inl h
   · exact Or.inr
-      (TopologyByExample.arcConnectedSpace_ultraconnected_prod_of_not_totallyPathDisconnected h)
+      (TopologyByExample.injectivelyPathConnectedSpace_ultraconnected_prod_of_not_totallyPathDisconnected h)
 -- product-weakly-locally-compact: A product of two nonempty spaces is weakly locally compact iff both factors are
 example (X Y : Type u) [TopologicalSpace X] [TopologicalSpace Y] [Nonempty X] [Nonempty Y] :
     (WeaklyLocallyCompactSpace (X × Y)) ↔ (WeaklyLocallyCompactSpace X) ∧ (WeaklyLocallyCompactSpace Y) :=
@@ -4272,7 +4271,7 @@ example (X : Type u) [TopologicalSpace X] [Subsingleton X] :
     TopologyByExample.CWComplexes.subsingleton_abelianFundamentalGroup
 -- subsingleton-implies-arc-connected: Spaces with at most one point are arc connected
 example (X : Type u) [TopologicalSpace X] [Subsingleton X] :
-    TopologyByExample.ArcConnectedSpace X :=
+    TopologyByExample.InjectivelyPathConnectedSpace X :=
     inferInstance
 -- subsingleton-implies-finite-fundamental-group: Subsingleton spaces have finite fundamental group
 example (X : Type u) [TopologicalSpace X] [Subsingleton X] :
@@ -4705,7 +4704,7 @@ example (X : Type u) [TopologicalSpace X] [Nonempty X] [CompactSpace X] :
     TopologyByExample.UniformCone.compactSpace
 -- uniform-cone-embedded-arc-connected: Uniform-height cones and connectedness by embedded arcs
 example (X : Type u) [TopologicalSpace X] :
-    ((T1Space X) → (TopologyByExample.EmbeddedArcs.Connected (TopologyByExample.UniformCone X))) ∧ ((TopologyByExample.EmbeddedArcs.Connected (TopologyByExample.UniformCone X)) → (T1Space X)) :=
+    ((T1Space X) → (TopologyByExample.ArcConnectedSpace (TopologyByExample.UniformCone X))) ∧ ((TopologyByExample.ArcConnectedSpace (TopologyByExample.UniformCone X)) → (T1Space X)) :=
     ⟨fun h ↦ TopologyByExample.SatW1.uniformCone_embeddedArcs_connected_iff.mpr h, fun h ↦ TopologyByExample.SatW1.uniformCone_embeddedArcs_connected_iff.mp h⟩
 -- uniform-cone-frechet-urysohn-reflection: Uniform-height cones reflect the Fréchet–Urysohn property
 example (X : Type u) [TopologicalSpace X] :

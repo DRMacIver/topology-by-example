@@ -59,7 +59,7 @@ theorem NoSimpleClosedCurve.arc_subset_of_isPreconnected {X : Type*} [Topologica
 /-- In a locally path connected arc-connected space without simple closed curves,
 intersections of arbitrary connected subsets are connected. -/
 theorem NoSimpleClosedCurve.isPreconnected_inter {X : Type*} [TopologicalSpace X]
-    [T2Space X] [LocallyPathConnectedSpace X] [ArcConnectedSpace X]
+    [T2Space X] [LocallyPathConnectedSpace X] [InjectivelyPathConnectedSpace X]
     (hX : NoSimpleClosedCurve X) {A B : Set X} (hA : IsPreconnected A)
     (hB : IsPreconnected B) : IsPreconnected (A ∩ B) := by
   apply isPreconnected_of_forall_pair
@@ -68,7 +68,7 @@ theorem NoSimpleClosedCurve.isPreconnected_inter {X : Type*} [TopologicalSpace X
   · subst y
     exact ⟨{x}, singleton_subset_iff.mpr hx, mem_singleton x, mem_singleton x,
       isPreconnected_singleton⟩
-  · obtain ⟨p, hp⟩ := ArcConnectedSpace.exists_injective_path x y hxy
+  · obtain ⟨p, hp⟩ := InjectivelyPathConnectedSpace.exists_injective_path x y hxy
     exact ⟨range p, subset_inter
       (hX.arc_subset_of_isPreconnected hA hx.1 hy.1 p hp)
       (hX.arc_subset_of_isPreconnected hB hx.2 hy.2 p hp),
@@ -80,7 +80,7 @@ theorem NoSimpleClosedCurve.hereditarilyUnicoherentSpace {X : Type*} [Topologica
     (hX : NoSimpleClosedCurve X) : HereditarilyUnicoherentSpace X := by
   let := metrizableSpaceMetric X
   let : LocallyPathConnectedSpace X := LocallyConnectedPaths.locallyPathConnectedSpace
-  let : ArcConnectedSpace X := Peano.arcConnectedSpace
+  let : InjectivelyPathConnectedSpace X := Peano.injectivelyPathConnectedSpace
   intro A B _ hA _ hB
   exact hX.isPreconnected_inter hA hB
 

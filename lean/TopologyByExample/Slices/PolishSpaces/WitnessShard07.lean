@@ -215,7 +215,7 @@ private theorem factYHIAP5M4IVUB : PreconnectedSpace TopologyByExample.ClosedInf
   propLogicOVQ5B3QYRHE2 _ _ factBQNDML3J4S5F (fun _ ↦ «conditional_rule.fixed-point-property-implies-connected» (X := (TopologyByExample.ClosedInfiniteBroom)))
 private theorem factOKYNGM6VRT2T : PreconnectedSpace (spIJT7K3TOWDDG) :=
   propLogicNA4FZDH3CX7X _ _ _ factYHIAP5M4IVUB Shared00.factZCGSKWEGSZHV (fun _ _ ↦ «conditional_rule.product-connected.forward» (X := (TopologyByExample.ClosedInfiniteBroom)) (Y := (TopologyByExample.RigidRealPower)))
-private theorem factICIP6GQJUVIF : TopologyByExample.ArcConnectedSpace TopologyByExample.ClosedInfiniteBroom := TopologyByExample.ClosedInfiniteBroom.arcConnectedSpace
+private theorem factICIP6GQJUVIF : TopologyByExample.InjectivelyPathConnectedSpace TopologyByExample.ClosedInfiniteBroom := TopologyByExample.ClosedInfiniteBroom.injectivelyPathConnectedSpace
 private theorem factJNUKRADF7BD2 : TopologyByExample.PathPreconnectedSpace TopologyByExample.ClosedInfiniteBroom :=
   propLogic2ONNXVYZFURY _ _ factICIP6GQJUVIF (fun _ ↦ «conditional_rule.arc-connected-implies-path-connected» (X := (TopologyByExample.ClosedInfiniteBroom)))
 private theorem factJFYVK7MF2FWO : TopologyByExample.PathPreconnectedSpace (spIJT7K3TOWDDG) :=
@@ -649,7 +649,7 @@ private theorem fact4LWYPHZ4LI6S : TopologicalSpace.SeparableSpace TopologyByExa
 private theorem factZNGIZA6GEUUJ : TopologyByExample.PathPreconnectedSpace TopologyByExample.HawaiianEarring := TopologyByExample.HawaiianEarring.pathPreconnectedSpace
 private theorem factG6XY5FPKPTRD : PreconnectedSpace TopologyByExample.HawaiianEarring :=
   propLogicOVQ5B3QYRHE2 _ _ factZNGIZA6GEUUJ (fun _ ↦ «conditional_rule.path-connected-implies-connected» (X := (TopologyByExample.HawaiianEarring)))
-private theorem factSOXTTVG4UXJY : TopologyByExample.LocallyArcConnectedSpace TopologyByExample.HawaiianEarring := TopologyByExample.HawaiianEarring.locallyArcConnectedSpace
+private theorem factSOXTTVG4UXJY : TopologyByExample.LocallyInjectivelyPathConnectedSpace TopologyByExample.HawaiianEarring := TopologyByExample.HawaiianEarring.locallyInjectivelyPathConnectedSpace
 private theorem factPMCCONI25T76 : LocallyPathConnectedSpace TopologyByExample.HawaiianEarring :=
   propLogic2ONNXVYZFURY _ _ factSOXTTVG4UXJY (fun _ ↦ «conditional_rule.locally-arc-connected-implies-locally-path-connected» (X := (TopologyByExample.HawaiianEarring)))
 private theorem factG6OALNJNQXKU : LocallyConnectedSpace TopologyByExample.HawaiianEarring :=
@@ -841,7 +841,7 @@ private theorem factJDRVTLBGZTFE : ¬(ExtremallyDisconnected TopologyByExample.C
   propLogicT6Q6UI2ZKA6R _ _ _ factQBVT2ZLJEDB3 factQVK5FJCPK3PO (fun _ _ ↦ «conditional_rule.extremally-disconnected-t2-implies-sequentially-discrete» (X := (TopologyByExample.ClosedRealRaySums.Space)))
 private theorem factYAXA5JJNGYNQ : ¬(ZeroDimensionalSpace TopologyByExample.ClosedRealRaySums.Space) :=
   propLogicHXGCY2TARWSJ _ _ _ factTFJ2QYW4OVMR factJDRVTLBGZTFE (fun _ _ ↦ «conditional_rule.locally-connected-zero-dimensional-implies-extremally-disconnected» (X := (TopologyByExample.ClosedRealRaySums.Space)))
-private theorem factH6N6YMREGI2F : TopologyByExample.LocallyArcConnectedSpace TopologyByExample.ClosedRealRaySums.Space := TopologyByExample.ClosedRealRaySums.locallyArcConnected_space
+private theorem factH6N6YMREGI2F : TopologyByExample.LocallyInjectivelyPathConnectedSpace TopologyByExample.ClosedRealRaySums.Space := TopologyByExample.ClosedRealRaySums.locallyInjectivelyPathConnected_space
 private theorem factYTHLWEUESRGD : ¬(TopologyByExample.CountableDenseHomogeneousSpace TopologyByExample.ClosedRealRaySums.Space) := TopologyByExample.PolishSpaces.twoClosedRaysAndInterval_not_countableDenseHomogeneous
 private theorem factOQDNJKFWRAP4 : ¬(DiscreteTopology TopologyByExample.ClosedRealRaySums.Space) :=
   propLogicBTI3WTX5LYSO _ _ factYTHLWEUESRGD (fun _ ↦ «conditional_rule.discrete-implies-countable-dense-homogeneous» (X := (TopologyByExample.ClosedRealRaySums.Space)))

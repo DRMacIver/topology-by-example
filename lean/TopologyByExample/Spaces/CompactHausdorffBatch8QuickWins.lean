@@ -800,7 +800,7 @@ theorem preconnectedSpace : PreconnectedSpace Space := by
       joined := fun x y ↦ by
         by_cases hxy : x = y
         · exact hxy ▸ Joined.refl x
-        · obtain ⟨p, _⟩ := Helly.arcConnectedSpace.exists_injective_path x y hxy
+        · obtain ⟨p, _⟩ := Helly.injectivelyPathConnectedSpace.exists_injective_path x y hxy
           exact ⟨p⟩ }
   have : PreconnectedSpace Helly.Space := inferInstance
   exact CompactHausdorff.ClosedQuotient.preconnectedSpace nonempty_doubleArrow
@@ -1157,7 +1157,8 @@ theorem preconnectedSpace : PreconnectedSpace Space := by
       joined := fun x y ↦ by
         by_cases hxy : x = y
         · exact hxy ▸ Joined.refl x
-        · obtain ⟨p, _⟩ := UniformCone.arcConnectedSpace_any.exists_injective_path x y hxy
+        · obtain ⟨p, _⟩ := UniformCone.injectivelyPathConnectedSpace_any.exists_injective_path x y
+            hxy
           exact ⟨p⟩ }
   exact inferInstanceAs (PreconnectedSpace (UniformCone OnePointTodorcevicStrongS))
 

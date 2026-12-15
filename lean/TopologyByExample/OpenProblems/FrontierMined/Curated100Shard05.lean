@@ -577,11 +577,11 @@ def Curated100Frontier8959 : Prop :=
     TotallyDisconnectedSpace X ∧
     ¬(TopologyByExample.CountablyMetacompactSpace X)
 
-/-- TBE-OP-8960: Space: arc connected, semiregular, not coherent. Does there exist a topological
-space that is arc connected, is semiregular, and is not coherent? -/
+/-- TBE-OP-8960: Space: injectively path connected, semiregular, not coherent. Does there exist a
+topological space that is injectively path connected, is semiregular, and is not coherent? -/
 def Curated100Frontier8960 : Prop :=
   ∃ (X : Type) (_ : TopologicalSpace X),
-    TopologyByExample.ArcConnectedSpace X ∧
+    TopologyByExample.InjectivelyPathConnectedSpace X ∧
     TopologyByExample.SemiregularSpace X ∧
     ¬(TopologyByExample.CoherentSpace X)
 
@@ -2673,14 +2673,14 @@ def Curated100Frontier9203 : Prop :=
     T25Space X ∧
     ¬(TopologyByExample.WeightAtMostContinuum X)
 
-/-- TBE-OP-9204: Space: contains a copy of $\beta\mathbb{N}$, hyperconnected, locally arc connected.
-Does there exist a topological space that contains a copy of $\beta\mathbb{N}$, is
-hyperconnected, and is locally arc connected? -/
+/-- TBE-OP-9204: Space: contains a copy of $\beta\mathbb{N}$, hyperconnected, locally injectively
+path connected. Does there exist a topological space that contains a copy of $\beta\mathbb{N}$, is
+hyperconnected, and is locally injectively path connected? -/
 def Curated100Frontier9204 : Prop :=
   ∃ (X : Type) (_ : TopologicalSpace X),
     TopologyByExample.ContainsBetaNat X ∧
     PreirreducibleSpace X ∧
-    TopologyByExample.LocallyArcConnectedSpace X
+    TopologyByExample.LocallyInjectivelyPathConnectedSpace X
 
 /-- TBE-OP-9205: Space: contractible, unique sequential limits, not well-filtered. Does there exist
 a topological space that is contractible, has unique sequential limits, and is not
@@ -4890,12 +4890,12 @@ def Curated100Frontier9464 : Prop :=
     TopologyByExample.BiconnectedSpace X ∧
     ¬(TopologicalSpace.SeparableSpace X)
 
-/-- TBE-OP-9465: Space: arc connected, has a countable dispersion set, not countable tightness. Does
-there exist a topological space that is arc connected, has a countable dispersion set, and does
-not have countable tightness? -/
+/-- TBE-OP-9465: Space: injectively path connected, has a countable dispersion set, not countable
+tightness. Does there exist a topological space that is injectively path connected, has a countable
+dispersion set, and does not have countable tightness? -/
 def Curated100Frontier9465 : Prop :=
   ∃ (X : Type) (_ : TopologicalSpace X),
-    TopologyByExample.ArcConnectedSpace X ∧
+    TopologyByExample.InjectivelyPathConnectedSpace X ∧
     TopologyByExample.HasCountableDispersionSet X ∧
     ¬(TopologyByExample.CountablyTightSpace X)
 
@@ -4942,5 +4942,34 @@ def Curated100Frontier9470 : Prop :=
     Cardinal.mk X < Cardinal.continuum ∧
     TopologyByExample.LocallyRelativelyCompactSpace X ∧
     ¬(TopologyByExample.CountablyParacompactSpace X)
+
+/-! ### Follow-ups with arcs as embeddings -/
+
+/-- TBE-OP-11206: Space: arc connected, has a countable dispersion set, not countable tightness
+(with arcs). Does there exist a topological space that is arc connected, has a countable dispersion
+set, and does not have countable tightness, where arcs are embeddings of [0, 1]? -/
+def Curated100Frontier11206 : Prop :=
+  ∃ (X : Type) (_ : TopologicalSpace X),
+    TopologyByExample.ArcConnectedSpace X ∧
+    TopologyByExample.HasCountableDispersionSet X ∧
+    ¬(TopologyByExample.CountablyTightSpace X)
+
+/-- TBE-OP-11213: Space: contains a copy of $\beta\mathbb{N}$, hyperconnected, locally arc connected
+(with arcs). Does there exist a topological space that contains a copy of $\beta\mathbb{N}$, is
+hyperconnected, and is locally arc connected, where arcs are embeddings of [0, 1]? -/
+def Curated100Frontier11213 : Prop :=
+  ∃ (X : Type) (_ : TopologicalSpace X),
+    TopologyByExample.ContainsBetaNat X ∧
+    PreirreducibleSpace X ∧
+    TopologyByExample.LocallyArcConnectedSpace X
+
+/-- TBE-OP-11220: Space: arc connected, semiregular, not coherent (with arcs). Does there exist a
+topological space that is arc connected, is semiregular, and is not coherent, where arcs are
+embeddings of [0, 1]? -/
+def Curated100Frontier11220 : Prop :=
+  ∃ (X : Type) (_ : TopologicalSpace X),
+    TopologyByExample.ArcConnectedSpace X ∧
+    TopologyByExample.SemiregularSpace X ∧
+    ¬(TopologyByExample.CoherentSpace X)
 
 end TopologyByExample.OpenProblems.FrontierMined

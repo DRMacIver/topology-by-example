@@ -46,7 +46,7 @@ theorem proved :
     exact not_subsingleton PseudoArcConstruction.Space TotallyPathDisconnectedSpace.subsingleton
   have := ContinuumCube.compactSpace
   have := ContinuumCube.t2Space
-  have := ContinuumCube.arcConnectedSpace
+  have := ContinuumCube.injectivelyPathConnectedSpace
   have := ContinuumCube.not_seqCompactSpace
   have : HasClosedPoint ContinuumCube := hasClosedPoint_of_t1Space
   refine ⟨ClosedPointWedge (ClosedPointWedge LongRay PseudoArcConstruction.Space) ContinuumCube,

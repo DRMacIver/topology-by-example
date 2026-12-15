@@ -367,8 +367,9 @@ theorem locallyPathConnectedSpace_iff :
     · exact hWS (hW.2.1 n k hw hzW)
 
 /-- If `B` is not locally arc connected, then `OpenNatExtension B` is not locally arc connected. -/
-theorem not_locallyArcConnectedSpace_of_not (h : ¬LocallyArcConnectedSpace B) :
-    ¬LocallyArcConnectedSpace (OpenNatExtension B) := by
+theorem not_locallyInjectivelyPathConnectedSpace_of_not
+    (h : ¬LocallyInjectivelyPathConnectedSpace B) :
+    ¬LocallyInjectivelyPathConnectedSpace (OpenNatExtension B) := by
   intro h'
   apply h
   refine ⟨fun b U hU hbU ↦ ?_⟩
@@ -439,11 +440,11 @@ instance scatteredSpace [ScatteredSpace B] : ScatteredSpace (OpenNatExtension B)
   scatteredSpace_iff.2 inferInstance
 
 /-- Helper: injective path from `inl b` to `inr n` when `B` is arc connected and nontrivial. -/
-private theorem exists_injective_path_inl_inr [Nontrivial B] [ArcConnectedSpace B]
+private theorem exists_injective_path_inl_inr [Nontrivial B] [InjectivelyPathConnectedSpace B]
     (b : B) (n : ℕ) :
     ∃ p : Path (inl b) (inr n), Function.Injective p := by
   obtain ⟨b', hbb'⟩ := exists_ne b
-  obtain ⟨α, hα⟩ := ArcConnectedSpace.exists_injective_path b b' hbb'.symm
+  obtain ⟨α, hα⟩ := InjectivelyPathConnectedSpace.exists_injective_path b b' hbb'.symm
   let g : unitInterval → OpenNatExtension B := fun t ↦ if t.val < 1 then inl (α t) else inr n
   have hg_cont : Continuous g := by
     rw [continuous_def]
@@ -490,12 +491,12 @@ private theorem exists_injective_path_inl_inr [Nontrivial B] [ArcConnectedSpace 
             target' := by simp [g] }, hg_inj⟩
 
 /-- `OpenNatExtension B` is arc connected whenever `B` is nontrivial and arc connected. -/
-instance arcConnectedSpace [Nontrivial B] [ArcConnectedSpace B] :
-    ArcConnectedSpace (OpenNatExtension B) := by
+instance injectivelyPathConnectedSpace [Nontrivial B] [InjectivelyPathConnectedSpace B] :
+    InjectivelyPathConnectedSpace (OpenNatExtension B) := by
   refine ⟨fun z₁ z₂ hne ↦ ?_⟩
   rcases z₁ with b₁ | m <;> rcases z₂ with b₂ | n
   · have hb : b₁ ≠ b₂ := fun h ↦ hne (congrArg inl h)
-    obtain ⟨α, hα⟩ := ArcConnectedSpace.exists_injective_path b₁ b₂ hb
+    obtain ⟨α, hα⟩ := InjectivelyPathConnectedSpace.exists_injective_path b₁ b₂ hb
     exact ⟨α.map continuous_inl, inl_injective.comp hα⟩
   · exact exists_injective_path_inl_inr b₁ n
   · obtain ⟨p, hp⟩ := exists_injective_path_inl_inr b₂ m
@@ -507,7 +508,7 @@ instance arcConnectedSpace [Nontrivial B] [ArcConnectedSpace B] :
       linarith)
   · have hmn : m ≠ n := fun h ↦ hne (congrArg inr h)
     obtain ⟨b₁, b₂, hb⟩ := exists_pair_ne B
-    obtain ⟨α, hα⟩ := ArcConnectedSpace.exists_injective_path b₁ b₂ hb
+    obtain ⟨α, hα⟩ := InjectivelyPathConnectedSpace.exists_injective_path b₁ b₂ hb
     let g : unitInterval → OpenNatExtension B := fun t ↦
       if t.val = 0 then inr m else if t.val = 1 then inr n else inl (α t)
     have hg_cont : Continuous g := by
@@ -587,10 +588,10 @@ instance arcConnectedSpace [Nontrivial B] [ArcConnectedSpace B] :
 
 /-- If `B` admits a continuous map with countable fibres into a totally path-disconnected space,
 then `OpenNatExtension B` is not arc connected. -/
-theorem not_arcConnectedSpace_of_tpd_map {T : Type*} [TopologicalSpace T]
+theorem not_injectivelyPathConnectedSpace_of_tpd_map {T : Type*} [TopologicalSpace T]
     [TotallyPathDisconnectedSpace T] (f : B → T) (hf : Continuous f)
     (hcnt : ∀ t : T, (f ⁻¹' {t}).Countable) :
-    ¬ArcConnectedSpace (OpenNatExtension B) := by
+    ¬InjectivelyPathConnectedSpace (OpenNatExtension B) := by
   intro hArc
   obtain ⟨γ, hγ⟩ := hArc.exists_injective_path (inr 0) (inr 1) (fun h ↦ by cases inr_injective h)
   let W : Set unitInterval := γ ⁻¹' range (inl : B → OpenNatExtension B)

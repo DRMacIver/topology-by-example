@@ -37,7 +37,7 @@ is a σ-compact, locally path connected $T_1$ space that is neither completely n
 separable. -/
 theorem proved :
     OtherPropertiesRowMUA5x078T1AndNotCompletelyNormalAndLocallyPathConnectedH6B5BEB := by
-  have := CompactUncountableStar.locallyArcConnectedSpace
+  have := CompactUncountableStar.locallyInjectivelyPathConnectedSpace
   have := CompactUncountableStar.nonempty
   have := CompactUncountableStar.t2Space
   have := CofiniteReal.locallyPathConnectedSpace

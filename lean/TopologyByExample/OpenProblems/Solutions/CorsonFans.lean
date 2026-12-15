@@ -205,8 +205,8 @@ private instance : LocallyPathConnectedSpace H where
     · rintro ⟨B,⟨hb,_⟩,hs⟩
       exact Filter.mem_of_superset hb hs
 
-private instance : LocallyArcConnectedSpace H :=
-  locallyArcConnectedSpace_of_t2_locallyPathConnected
+private instance : LocallyInjectivelyPathConnectedSpace H :=
+  locallyInjectivelyPathConnectedSpace_of_t2_locallyPathConnected
 
 /-- TBE-OP-7586. The compact fan is not metrizable. -/
 public theorem op7586 : Curated100Frontier7586 :=

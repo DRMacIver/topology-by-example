@@ -498,8 +498,8 @@ example (I : Type u) [h_finite : Finite I] :
     TopologyByExample.CoverMore.lines
 -- Family value lines-with-origins/locally-arc-connected: locally-arc-connected = true
 example (I : Type u) :
-    TopologyByExample.LocallyArcConnectedSpace (TopologyByExample.LineWithOrigins I) :=
-    TopologyByExample.locallyArcConnectedSpace_lineWithOrigins
+    TopologyByExample.LocallyInjectivelyPathConnectedSpace (TopologyByExample.LineWithOrigins I) :=
+    TopologyByExample.locallyInjectivelyPathConnectedSpace_lineWithOrigins
 -- Family value lines-with-origins/locally-compact: locally-compact = true
 example (I : Type u) :
     LocallyCompactSpace (TopologyByExample.LineWithOrigins I) :=
@@ -518,8 +518,8 @@ example (I : Type u) [h_nonempty : Nonempty I] :
     inferInstance
 -- Family value lines-with-origins/not-arc-connected: arc-connected = false when nontrivial
 example (I : Type u) [h_nontrivial : Nontrivial I] :
-    ¬(TopologyByExample.ArcConnectedSpace (TopologyByExample.LineWithOrigins I)) :=
-    TopologyByExample.not_arcConnectedSpace_lineWithOrigins
+    ¬(TopologyByExample.InjectivelyPathConnectedSpace (TopologyByExample.LineWithOrigins I)) :=
+    TopologyByExample.not_injectivelyPathConnectedSpace_lineWithOrigins
 -- Family value lines-with-origins/not-closed-retracts: closed-retracts = false when nontrivial
 example (I : Type u) [h_nontrivial : Nontrivial I] :
     ¬(TopologyByExample.ClosedRetracts (TopologyByExample.LineWithOrigins I)) :=
@@ -1262,8 +1262,8 @@ example : Nonempty TopologyByExample.Spaces.CountableMetricHedgehog.Hedgehog :=
 -- countable-power-indiscrete-pair
 noncomputable example : TopologicalSpace (ℕ → WithTopology Bool ⊤) := inferInstance
 -- countable-power-indiscrete-pair: locally-arc-connected = true
-example : TopologyByExample.LocallyArcConnectedSpace (ℕ → WithTopology Bool ⊤) :=
-    TopologyByExample.CorePowerTransfers.locallyArcConnectedSpace_pi_nat_indiscretePair
+example : TopologyByExample.LocallyInjectivelyPathConnectedSpace (ℕ → WithTopology Bool ⊤) :=
+    TopologyByExample.CorePowerTransfers.locallyInjectivelyPathConnectedSpace_pi_nat_indiscretePair
 -- Condition nonempty of countable-power-indiscrete-pair
 example : Nonempty (ℕ → WithTopology Bool ⊤) :=
     inferInstance
@@ -1578,8 +1578,8 @@ example : Nonempty TopologyByExample.ErdosStar.Space :=
 -- extended-topologists-sine-curve
 noncomputable example : TopologicalSpace TopologyByExample.ExtendedTopologistsSineCurve := inferInstance
 -- extended-topologists-sine-curve: arc-connected = true
-example : TopologyByExample.ArcConnectedSpace TopologyByExample.ExtendedTopologistsSineCurve :=
-    TopologyByExample.ExtendedTopologistsSineCurve.arcConnectedSpace
+example : TopologyByExample.InjectivelyPathConnectedSpace TopologyByExample.ExtendedTopologistsSineCurve :=
+    TopologyByExample.ExtendedTopologistsSineCurve.injectivelyPathConnectedSpace
 -- extended-topologists-sine-curve: compact = true
 example : CompactSpace TopologyByExample.ExtendedTopologistsSineCurve :=
     TopologyByExample.ExtendedTopologistsSineCurve.instCompactSpace
@@ -1735,7 +1735,7 @@ example : TopologyByExample.EmbeddableInRealLine Bool :=
 -- good-dowker-manifold
 noncomputable example (required_pos_club_2d_guessing_2d_star : TopologyByExample.OrdinalCombinatorics.ClubGuessingStar) : TopologicalSpace (TopologyByExample.GoodManifold.Space required_pos_club_2d_guessing_2d_star) := inferInstance
 -- good-dowker-manifold: arc-connected = true
-example (required_pos_club_2d_guessing_2d_star : TopologyByExample.OrdinalCombinatorics.ClubGuessingStar) : TopologyByExample.ArcConnectedSpace (TopologyByExample.GoodManifold.Space required_pos_club_2d_guessing_2d_star) :=
+example (required_pos_club_2d_guessing_2d_star : TopologyByExample.OrdinalCombinatorics.ClubGuessingStar) : TopologyByExample.InjectivelyPathConnectedSpace (TopologyByExample.GoodManifold.Space required_pos_club_2d_guessing_2d_star) :=
     inferInstance
 -- good-dowker-manifold: cardinality-c = true
 example (required_pos_club_2d_guessing_2d_star : TopologyByExample.OrdinalCombinatorics.ClubGuessingStar) : Cardinal.mk (TopologyByExample.GoodManifold.Space required_pos_club_2d_guessing_2d_star) = Cardinal.continuum :=
@@ -1756,7 +1756,7 @@ example (required_pos_club_2d_guessing_2d_star : TopologyByExample.OrdinalCombin
 example (required_pos_club_2d_guessing_2d_star : TopologyByExample.OrdinalCombinatorics.ClubGuessingStar) : ¬(TopologyByExample.HasCountableDispersionSet (TopologyByExample.GoodManifold.Space required_pos_club_2d_guessing_2d_star)) :=
     TopologyByExample.Theorems.MediumCluster9MainClosures.goodManifold_not_hasCountableDispersionSet required_pos_club_2d_guessing_2d_star
 -- good-dowker-manifold: locally-arc-connected = true
-example (required_pos_club_2d_guessing_2d_star : TopologyByExample.OrdinalCombinatorics.ClubGuessingStar) : TopologyByExample.LocallyArcConnectedSpace (TopologyByExample.GoodManifold.Space required_pos_club_2d_guessing_2d_star) :=
+example (required_pos_club_2d_guessing_2d_star : TopologyByExample.OrdinalCombinatorics.ClubGuessingStar) : TopologyByExample.LocallyInjectivelyPathConnectedSpace (TopologyByExample.GoodManifold.Space required_pos_club_2d_guessing_2d_star) :=
     inferInstance
 -- good-dowker-manifold: locally-compact = true
 example (required_pos_club_2d_guessing_2d_star : TopologyByExample.OrdinalCombinatorics.ClubGuessingStar) : LocallyCompactSpace (TopologyByExample.GoodManifold.Space required_pos_club_2d_guessing_2d_star) :=
@@ -1779,8 +1779,8 @@ noncomputable example : TopologicalSpace (Set.Ico (0 : ℝ) 1) := inferInstance
 example : ¬(TopologyByExample.AbelianHomeomorphismGroup (Set.Ico (0 : ℝ) 1)) :=
     TopologyByExample.HomeoGroups.halfOpenInterval_not_abelian
 -- half-open-interval: arc-connected = true
-example : TopologyByExample.ArcConnectedSpace (Set.Ico (0 : ℝ) 1) :=
-    TopologyByExample.arcConnectedSpace_halfOpenInterval
+example : TopologyByExample.InjectivelyPathConnectedSpace (Set.Ico (0 : ℝ) 1) :=
+    TopologyByExample.injectivelyPathConnectedSpace_halfOpenInterval
 -- half-open-interval: compact-open-homeo-group = true
 example : TopologyByExample.CompactOpenHomeoGroup (Set.Ico (0 : ℝ) 1) :=
     TopologyByExample.HomeoGroups.halfOpenInterval_compactOpenHomeoGroup
@@ -1818,8 +1818,8 @@ example : ¬(TopologyByExample.HomogeneousSpace (Set.Ico (0 : ℝ) 1)) :=
 example : ∃ o : LinearOrder (Set.Ico (0 : ℝ) 1), @OrderTopology (Set.Ico (0 : ℝ) 1) _ o.toPreorder :=
     TopologyByExample.PolishSpaces.halfOpenInterval_linearlyOrderable
 -- half-open-interval: locally-arc-connected = true
-example : TopologyByExample.LocallyArcConnectedSpace (Set.Ico (0 : ℝ) 1) :=
-    TopologyByExample.locallyArcConnectedSpace_halfOpenInterval
+example : TopologyByExample.LocallyInjectivelyPathConnectedSpace (Set.Ico (0 : ℝ) 1) :=
+    TopologyByExample.locallyInjectivelyPathConnectedSpace_halfOpenInterval
 -- half-open-interval: locally-half-line = true
 example : TopologyByExample.LocalModels.Charts (Set.Ico (0 : ℝ) 1) (Set.Ici (0 : ℝ)) :=
     TopologyByExample.LocalModels.half_open
@@ -1847,8 +1847,8 @@ example : Nonempty (Set.Ico (0 : ℝ) 1) :=
 -- hewitt-star-doubled-circle
 noncomputable example : TopologicalSpace TopologyByExample.HewittStarDoubledCircle := inferInstance
 -- hewitt-star-doubled-circle: arc-connected = true
-example : TopologyByExample.ArcConnectedSpace TopologyByExample.HewittStarDoubledCircle :=
-    TopologyByExample.HewittStarDoubledCircle.arcConnectedSpace
+example : TopologyByExample.InjectivelyPathConnectedSpace TopologyByExample.HewittStarDoubledCircle :=
+    TopologyByExample.HewittStarDoubledCircle.injectivelyPathConnectedSpace
 -- hewitt-star-doubled-circle: cardinality-c = true
 example : Cardinal.mk TopologyByExample.HewittStarDoubledCircle = Cardinal.continuum :=
     TopologyByExample.HewittStarDoubledCircle.cardinality_continuum
@@ -1871,8 +1871,8 @@ example : ¬(FrechetUrysohnSpace TopologyByExample.HewittStarDoubledCircle) :=
 example : ¬(TopologyByExample.HasCountableDispersionSet TopologyByExample.HewittStarDoubledCircle) :=
     TopologyByExample.HewittStarDoubledCircle.not_hasCountableDispersionSet
 -- hewitt-star-doubled-circle: locally-arc-connected = false
-example : ¬(TopologyByExample.LocallyArcConnectedSpace TopologyByExample.HewittStarDoubledCircle) :=
-    TopologyByExample.HewittStarDoubledCircle.not_locallyArcConnectedSpace
+example : ¬(TopologyByExample.LocallyInjectivelyPathConnectedSpace TopologyByExample.HewittStarDoubledCircle) :=
+    TopologyByExample.HewittStarDoubledCircle.not_locallyInjectivelyPathConnectedSpace
 -- hewitt-star-doubled-circle: locally-path-connected = true
 example : LocallyPathConnectedSpace TopologyByExample.HewittStarDoubledCircle :=
     TopologyByExample.HewittStarDoubledCircle.locallyPathConnectedSpace
@@ -2352,8 +2352,8 @@ example (I : Type u) [h_countable : Countable I] [h_infinite : Infinite I] :
   exact TopologyByExample.CutMore.origins
 -- line-countably-many-origins: locally-arc-connected = true, from lines-with-origins/locally-arc-connected, for every parameter of the hypothesis
 example (I : Type u) [h_countable : Countable I] [h_infinite : Infinite I] :
-    TopologyByExample.LocallyArcConnectedSpace (TopologyByExample.LineWithOrigins I) := by
-  exact TopologyByExample.locallyArcConnectedSpace_lineWithOrigins
+    TopologyByExample.LocallyInjectivelyPathConnectedSpace (TopologyByExample.LineWithOrigins I) := by
+  exact TopologyByExample.locallyInjectivelyPathConnectedSpace_lineWithOrigins
 -- line-countably-many-origins: locally-compact = true, from lines-with-origins/locally-compact, for every parameter of the hypothesis
 example (I : Type u) [h_countable : Countable I] [h_infinite : Infinite I] :
     LocallyCompactSpace (TopologyByExample.LineWithOrigins I) := by
@@ -2370,9 +2370,9 @@ example (I : Type u) [h_countable : Countable I] [h_infinite : Infinite I] :
   exact inferInstance
 -- line-countably-many-origins: arc-connected = false, from lines-with-origins/not-arc-connected, for every parameter of the hypothesis
 example (I : Type u) [h_countable : Countable I] [h_infinite : Infinite I] :
-    ¬(TopologyByExample.ArcConnectedSpace (TopologyByExample.LineWithOrigins I)) := by
+    ¬(TopologyByExample.InjectivelyPathConnectedSpace (TopologyByExample.LineWithOrigins I)) := by
   have h_nontrivial : Nontrivial I := inferInstance
-  exact TopologyByExample.not_arcConnectedSpace_lineWithOrigins
+  exact TopologyByExample.not_injectivelyPathConnectedSpace_lineWithOrigins
 -- line-countably-many-origins: closed-retracts = false, from lines-with-origins/not-closed-retracts, for every parameter of the hypothesis
 example (I : Type u) [h_countable : Countable I] [h_infinite : Infinite I] :
     ¬(TopologyByExample.ClosedRetracts (TopologyByExample.LineWithOrigins I)) := by
@@ -2484,8 +2484,8 @@ example (I : Type u) [h_uncountable : Uncountable I] :
   exact TopologyByExample.CutMore.origins
 -- line-power-set-many-origins: locally-arc-connected = true, from lines-with-origins/locally-arc-connected, for every parameter of the hypothesis
 example (I : Type u) [h_uncountable : Uncountable I] :
-    TopologyByExample.LocallyArcConnectedSpace (TopologyByExample.LineWithOrigins I) := by
-  exact TopologyByExample.locallyArcConnectedSpace_lineWithOrigins
+    TopologyByExample.LocallyInjectivelyPathConnectedSpace (TopologyByExample.LineWithOrigins I) := by
+  exact TopologyByExample.locallyInjectivelyPathConnectedSpace_lineWithOrigins
 -- line-power-set-many-origins: locally-compact = true, from lines-with-origins/locally-compact, for every parameter of the hypothesis
 example (I : Type u) [h_uncountable : Uncountable I] :
     LocallyCompactSpace (TopologyByExample.LineWithOrigins I) := by
@@ -2503,10 +2503,10 @@ example (I : Type u) [h_uncountable : Uncountable I] :
   exact inferInstance
 -- line-power-set-many-origins: arc-connected = false, from lines-with-origins/not-arc-connected, for every parameter of the hypothesis
 example (I : Type u) [h_uncountable : Uncountable I] :
-    ¬(TopologyByExample.ArcConnectedSpace (TopologyByExample.LineWithOrigins I)) := by
+    ¬(TopologyByExample.InjectivelyPathConnectedSpace (TopologyByExample.LineWithOrigins I)) := by
   have h_infinite : Infinite I := inferInstance
   have h_nontrivial : Nontrivial I := inferInstance
-  exact TopologyByExample.not_arcConnectedSpace_lineWithOrigins
+  exact TopologyByExample.not_injectivelyPathConnectedSpace_lineWithOrigins
 -- line-power-set-many-origins: closed-retracts = false, from lines-with-origins/not-closed-retracts, for every parameter of the hypothesis
 example (I : Type u) [h_uncountable : Uncountable I] :
     ¬(TopologyByExample.ClosedRetracts (TopologyByExample.LineWithOrigins I)) := by
@@ -2657,8 +2657,8 @@ example (I : Type u) [h_finite : Finite I] [h_nontrivial : Nontrivial I] :
   exact TopologyByExample.CoverMore.lines
 -- line-two-origins: locally-arc-connected = true, from lines-with-origins/locally-arc-connected, for every parameter of the hypothesis
 example (I : Type u) [h_finite : Finite I] [h_nontrivial : Nontrivial I] :
-    TopologyByExample.LocallyArcConnectedSpace (TopologyByExample.LineWithOrigins I) := by
-  exact TopologyByExample.locallyArcConnectedSpace_lineWithOrigins
+    TopologyByExample.LocallyInjectivelyPathConnectedSpace (TopologyByExample.LineWithOrigins I) := by
+  exact TopologyByExample.locallyInjectivelyPathConnectedSpace_lineWithOrigins
 -- line-two-origins: locally-compact = true, from lines-with-origins/locally-compact, for every parameter of the hypothesis
 example (I : Type u) [h_finite : Finite I] [h_nontrivial : Nontrivial I] :
     LocallyCompactSpace (TopologyByExample.LineWithOrigins I) := by
@@ -2678,8 +2678,8 @@ example (I : Type u) [h_finite : Finite I] [h_nontrivial : Nontrivial I] :
   exact inferInstance
 -- line-two-origins: arc-connected = false, from lines-with-origins/not-arc-connected, for every parameter of the hypothesis
 example (I : Type u) [h_finite : Finite I] [h_nontrivial : Nontrivial I] :
-    ¬(TopologyByExample.ArcConnectedSpace (TopologyByExample.LineWithOrigins I)) := by
-  exact TopologyByExample.not_arcConnectedSpace_lineWithOrigins
+    ¬(TopologyByExample.InjectivelyPathConnectedSpace (TopologyByExample.LineWithOrigins I)) := by
+  exact TopologyByExample.not_injectivelyPathConnectedSpace_lineWithOrigins
 -- line-two-origins: closed-retracts = false, from lines-with-origins/not-closed-retracts, for every parameter of the hypothesis
 example (I : Type u) [h_finite : Finite I] [h_nontrivial : Nontrivial I] :
     ¬(TopologyByExample.ClosedRetracts (TopologyByExample.LineWithOrigins I)) := by
@@ -2790,8 +2790,8 @@ example (I : Type u) [h_uncountable : Uncountable I] :
   exact TopologyByExample.CutMore.origins
 -- line-uncountably-many-origins: locally-arc-connected = true, from lines-with-origins/locally-arc-connected, for every parameter of the hypothesis
 example (I : Type u) [h_uncountable : Uncountable I] :
-    TopologyByExample.LocallyArcConnectedSpace (TopologyByExample.LineWithOrigins I) := by
-  exact TopologyByExample.locallyArcConnectedSpace_lineWithOrigins
+    TopologyByExample.LocallyInjectivelyPathConnectedSpace (TopologyByExample.LineWithOrigins I) := by
+  exact TopologyByExample.locallyInjectivelyPathConnectedSpace_lineWithOrigins
 -- line-uncountably-many-origins: locally-compact = true, from lines-with-origins/locally-compact, for every parameter of the hypothesis
 example (I : Type u) [h_uncountable : Uncountable I] :
     LocallyCompactSpace (TopologyByExample.LineWithOrigins I) := by
@@ -2809,10 +2809,10 @@ example (I : Type u) [h_uncountable : Uncountable I] :
   exact inferInstance
 -- line-uncountably-many-origins: arc-connected = false, from lines-with-origins/not-arc-connected, for every parameter of the hypothesis
 example (I : Type u) [h_uncountable : Uncountable I] :
-    ¬(TopologyByExample.ArcConnectedSpace (TopologyByExample.LineWithOrigins I)) := by
+    ¬(TopologyByExample.InjectivelyPathConnectedSpace (TopologyByExample.LineWithOrigins I)) := by
   have h_infinite : Infinite I := inferInstance
   have h_nontrivial : Nontrivial I := inferInstance
-  exact TopologyByExample.not_arcConnectedSpace_lineWithOrigins
+  exact TopologyByExample.not_injectivelyPathConnectedSpace_lineWithOrigins
 -- line-uncountably-many-origins: closed-retracts = false, from lines-with-origins/not-closed-retracts, for every parameter of the hypothesis
 example (I : Type u) [h_uncountable : Uncountable I] :
     ¬(TopologyByExample.ClosedRetracts (TopologyByExample.LineWithOrigins I)) := by
@@ -3110,8 +3110,8 @@ example : Nontrivial TopologyByExample.OmegaOneArensFort :=
 -- omega-one-tail-bernstein-indiscrete
 noncomputable example : TopologicalSpace TopologyByExample.OmegaOneTailBernsteinIndiscrete := inferInstance
 -- omega-one-tail-bernstein-indiscrete: arc-connected = false
-example : ¬(TopologyByExample.ArcConnectedSpace TopologyByExample.OmegaOneTailBernsteinIndiscrete) :=
-    TopologyByExample.OmegaOneTailBernsteinIndiscrete.not_arcConnectedSpace
+example : ¬(TopologyByExample.InjectivelyPathConnectedSpace TopologyByExample.OmegaOneTailBernsteinIndiscrete) :=
+    TopologyByExample.OmegaOneTailBernsteinIndiscrete.not_injectivelyPathConnectedSpace
 -- omega-one-tail-bernstein-indiscrete: biconnected = false
 example : ¬(TopologyByExample.BiconnectedSpace TopologyByExample.OmegaOneTailBernsteinIndiscrete) :=
     TopologyByExample.OmegaOneTailBernsteinIndiscrete.not_biconnectedSpace
@@ -3202,8 +3202,8 @@ example : Nontrivial TopologyByExample.OmegaOneTailBernsteinIndiscrete :=
 -- omega-one-tail-indiscrete-loop-circle
 noncomputable example : TopologicalSpace TopologyByExample.OmegaOneTailIndiscreteLoopCircle := inferInstance
 -- omega-one-tail-indiscrete-loop-circle: arc-connected = true
-example : TopologyByExample.ArcConnectedSpace TopologyByExample.OmegaOneTailIndiscreteLoopCircle :=
-    TopologyByExample.OmegaOneTailIndiscreteLoopCircle.arcConnectedSpace
+example : TopologyByExample.InjectivelyPathConnectedSpace TopologyByExample.OmegaOneTailIndiscreteLoopCircle :=
+    TopologyByExample.OmegaOneTailIndiscreteLoopCircle.injectivelyPathConnectedSpace
 -- omega-one-tail-indiscrete-loop-circle: biconnected = false
 example : ¬(TopologyByExample.BiconnectedSpace TopologyByExample.OmegaOneTailIndiscreteLoopCircle) :=
     TopologyByExample.OmegaOneTailIndiscreteLoopCircle.not_biconnectedSpace
@@ -3244,8 +3244,8 @@ example : ¬(TopologyByExample.HasCountableDispersionSet TopologyByExample.Omega
 example : TopologyByExample.HomeomorphismFixedPointProperty TopologyByExample.OmegaOneTailIndiscreteLoopCircle :=
     TopologyByExample.RightOrderOmegaOneTail.homeomorphismFixedPointProperty
 -- omega-one-tail-indiscrete-loop-circle: locally-arc-connected = false
-example : ¬(TopologyByExample.LocallyArcConnectedSpace TopologyByExample.OmegaOneTailIndiscreteLoopCircle) :=
-    TopologyByExample.OmegaOneTailIndiscreteLoopCircle.not_locallyArcConnectedSpace
+example : ¬(TopologyByExample.LocallyInjectivelyPathConnectedSpace TopologyByExample.OmegaOneTailIndiscreteLoopCircle) :=
+    TopologyByExample.OmegaOneTailIndiscreteLoopCircle.not_locallyInjectivelyPathConnectedSpace
 -- omega-one-tail-indiscrete-loop-circle: locally-compact = true
 example : LocallyCompactSpace TopologyByExample.OmegaOneTailIndiscreteLoopCircle :=
     TopologyByExample.RightOrderOmegaOneTailClosures.TailIndiscreteLoopCircle.locallyCompact
@@ -3297,8 +3297,8 @@ example : Nontrivial TopologyByExample.OmegaOneTailIndiscreteLoopCircle :=
 -- omega-one-tail-novak-indiscrete
 noncomputable example : TopologicalSpace TopologyByExample.OmegaOneTailNovakIndiscrete := inferInstance
 -- omega-one-tail-novak-indiscrete: arc-connected = false
-example : ¬(TopologyByExample.ArcConnectedSpace TopologyByExample.OmegaOneTailNovakIndiscrete) :=
-    TopologyByExample.OmegaOneTailNovakIndiscrete.not_arcConnectedSpace
+example : ¬(TopologyByExample.InjectivelyPathConnectedSpace TopologyByExample.OmegaOneTailNovakIndiscrete) :=
+    TopologyByExample.OmegaOneTailNovakIndiscrete.not_injectivelyPathConnectedSpace
 -- omega-one-tail-novak-indiscrete: biconnected = false
 example : ¬(TopologyByExample.BiconnectedSpace TopologyByExample.OmegaOneTailNovakIndiscrete) :=
     TopologyByExample.OmegaOneTailNovakIndiscrete.not_biconnectedSpace
@@ -3476,8 +3476,8 @@ example : TopologyByExample.AbelianHomeomorphismGroup TopologyByExample.Spaces.R
 example : AlexandrovDiscrete TopologyByExample.Spaces.RealLayeredSpace.X :=
     inferInstance
 -- real-layered-space: arc-connected = false
-example : ¬(TopologyByExample.ArcConnectedSpace TopologyByExample.Spaces.RealLayeredSpace.X) :=
-    TopologyByExample.MediumCluster7MainClosures.RealLayeredSpace.not_arcConnectedSpace
+example : ¬(TopologyByExample.InjectivelyPathConnectedSpace TopologyByExample.Spaces.RealLayeredSpace.X) :=
+    TopologyByExample.MediumCluster7MainClosures.RealLayeredSpace.not_injectivelyPathConnectedSpace
 -- real-layered-space: cardinality-c = true
 example : Cardinal.mk TopologyByExample.Spaces.RealLayeredSpace.X = Cardinal.continuum :=
     TopologyByExample.MediumCluster7MainClosures.RealLayeredSpace.cardinal_eq_continuum
@@ -4170,8 +4170,8 @@ example : Nonempty TopologyByExample.TwoLimitSequence :=
 -- two-omega-one-top-scott
 noncomputable example : TopologicalSpace TopologyByExample.TwoOmegaOneTopScottSpace := inferInstance
 -- two-omega-one-top-scott: arc-connected = false
-example : ¬(TopologyByExample.ArcConnectedSpace TopologyByExample.TwoOmegaOneTopScottSpace) :=
-    TopologyByExample.twoOmegaOneTopScottSpace_not_arcConnectedSpace
+example : ¬(TopologyByExample.InjectivelyPathConnectedSpace TopologyByExample.TwoOmegaOneTopScottSpace) :=
+    TopologyByExample.twoOmegaOneTopScottSpace_not_injectivelyPathConnectedSpace
 -- two-omega-one-top-scott: baire = true
 example : BaireSpace TopologyByExample.TwoOmegaOneTopScottSpace :=
     TopologyByExample.TwoOmegaOneTopScottSpace.instBaireSpace
@@ -4212,8 +4212,8 @@ example : ¬(TopologyByExample.HasCountableDispersionSet TopologyByExample.TwoOm
 example : PreirreducibleSpace TopologyByExample.TwoOmegaOneTopScottSpace :=
     TopologyByExample.TwoOmegaOneTopScottSpace.preirreducibleSpace
 -- two-omega-one-top-scott: locally-arc-connected = false
-example : ¬(TopologyByExample.LocallyArcConnectedSpace TopologyByExample.TwoOmegaOneTopScottSpace) :=
-    TopologyByExample.twoOmegaOneTopScottSpace_not_locallyArcConnectedSpace
+example : ¬(TopologyByExample.LocallyInjectivelyPathConnectedSpace TopologyByExample.TwoOmegaOneTopScottSpace) :=
+    TopologyByExample.twoOmegaOneTopScottSpace_not_locallyInjectivelyPathConnectedSpace
 -- two-omega-one-top-scott: locally-path-connected = true
 example : LocallyPathConnectedSpace TopologyByExample.TwoOmegaOneTopScottSpace :=
     TopologyByExample.twoOmegaOneTopScottSpace_locallyPathConnectedSpace
@@ -4412,8 +4412,8 @@ example : Nonempty TopologyByExample.WalledQuadrant :=
 -- wazewski-universal-dendrite
 noncomputable example : TopologicalSpace TopologyByExample.UniversalDendriteConstruction.Space := inferInstance
 -- wazewski-universal-dendrite: arc-connected = true
-example : TopologyByExample.ArcConnectedSpace TopologyByExample.UniversalDendriteConstruction.Space :=
-    TopologyByExample.UniversalDendriteConstruction.arcConnectedSpace
+example : TopologyByExample.InjectivelyPathConnectedSpace TopologyByExample.UniversalDendriteConstruction.Space :=
+    TopologyByExample.UniversalDendriteConstruction.injectivelyPathConnectedSpace
 -- wazewski-universal-dendrite: biconnected = false
 example : ¬(TopologyByExample.BiconnectedSpace TopologyByExample.UniversalDendriteConstruction.Space) :=
     TopologyByExample.UniversalDendriteConstruction.not_biconnected
@@ -4448,8 +4448,8 @@ example : ¬(TopologyByExample.HomogeneousSpace TopologyByExample.UniversalDendr
 example : ¬(∃ o : LinearOrder TopologyByExample.UniversalDendriteConstruction.Space, @OrderTopology TopologyByExample.UniversalDendriteConstruction.Space _ o.toPreorder) :=
     TopologyByExample.CompactHausdorff.wazewskiUniversalDendrite_not_linearlyOrderable
 -- wazewski-universal-dendrite: locally-arc-connected = true
-example : TopologyByExample.LocallyArcConnectedSpace TopologyByExample.UniversalDendriteConstruction.Space :=
-    TopologyByExample.UniversalDendriteConstruction.locallyArcConnectedSpace
+example : TopologyByExample.LocallyInjectivelyPathConnectedSpace TopologyByExample.UniversalDendriteConstruction.Space :=
+    TopologyByExample.UniversalDendriteConstruction.locallyInjectivelyPathConnectedSpace
 -- wazewski-universal-dendrite: metrizable = true
 example : TopologicalSpace.MetrizableSpace TopologyByExample.UniversalDendriteConstruction.Space :=
     inferInstance

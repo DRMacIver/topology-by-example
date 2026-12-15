@@ -4,7 +4,7 @@ kind: implication
 hypotheses: [biconnected, locally-arc-connected]
 conclusion: discrete
 status: lean
-lean: TopologyByExample.BiconnectedSpace.discreteTopology_of_locallyArcConnectedSpace
+lean: TopologyByExample.BiconnectedSpace.discreteTopology_of_locallyInjectivelyPathConnectedSpace
 cross_ids:
   pi-base: [T000702]
 ---

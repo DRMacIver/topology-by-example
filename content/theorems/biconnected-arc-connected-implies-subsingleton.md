@@ -4,7 +4,7 @@ kind: implication
 hypotheses: [biconnected, arc-connected]
 conclusion: subsingleton
 status: lean
-lean: TopologyByExample.BiconnectedSpace.subsingleton_of_arcConnectedSpace
+lean: TopologyByExample.BiconnectedSpace.subsingleton_of_injectivelyPathConnectedSpace
 cross_ids:
   pi-base: [T000094]
 ---

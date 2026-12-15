@@ -22,28 +22,28 @@ open Set Topology
 namespace TopologyByExample
 
 /-- An arc-connected scattered space has at most one point. -/
-theorem subsingleton_of_arcConnectedSpace_of_scatteredSpace
-    {X : Type*} [TopologicalSpace X] [ArcConnectedSpace X] [ScatteredSpace X] :
+theorem subsingleton_of_injectivelyPathConnectedSpace_of_scatteredSpace
+    {X : Type*} [TopologicalSpace X] [InjectivelyPathConnectedSpace X] [ScatteredSpace X] :
     Subsingleton X := by
   refine ⟨fun x y ↦ ?_⟩
   by_contra hxy
-  obtain ⟨p, hp⟩ := ArcConnectedSpace.exists_injective_path x y hxy
+  obtain ⟨p, hp⟩ := InjectivelyPathConnectedSpace.exists_injective_path x y hxy
   let : ScatteredSpace unitInterval := ScatteredSpace.of_injective hp p.continuous
   have : Subsingleton unitInterval := subsingleton_of_preconnected_totallyDisconnected
   exact zero_ne_one (Subsingleton.elim (0 : unitInterval) 1)
 
 /-- A locally arc-connected scattered space is discrete. -/
-theorem discreteTopology_of_locallyArcConnectedSpace_of_scatteredSpace
-    {X : Type*} [TopologicalSpace X] [LocallyArcConnectedSpace X] [ScatteredSpace X] :
+theorem discreteTopology_of_locallyInjectivelyPathConnectedSpace_of_scatteredSpace
+    {X : Type*} [TopologicalSpace X] [LocallyInjectivelyPathConnectedSpace X] [ScatteredSpace X] :
     DiscreteTopology X := by
   apply discreteTopology_iff_isOpen_singleton.mpr
   intro x
   obtain ⟨V, hVo, hxV, _, hV⟩ :=
-    LocallyArcConnectedSpace.exists_open x univ isOpen_univ (mem_univ x)
+    LocallyInjectivelyPathConnectedSpace.exists_open x univ isOpen_univ (mem_univ x)
   let := hV
   let : ScatteredSpace V :=
     ScatteredSpace.of_injective Subtype.val_injective continuous_subtypeVal
-  let := subsingleton_of_arcConnectedSpace_of_scatteredSpace (X := V)
+  let := subsingleton_of_injectivelyPathConnectedSpace_of_scatteredSpace (X := V)
   have he : V = {x} := by
     ext y
     constructor

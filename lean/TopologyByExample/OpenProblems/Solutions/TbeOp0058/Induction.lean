@@ -77,8 +77,8 @@ private theorem split_connected (hX : IsDendroid X) {K : Set X} (hk : IsCompact 
   have hpath (x y : K) : Joined x y := by
     by_cases he : x.val = y.val
     · rw [Subtype.ext he]
-    obtain ⟨p, hp⟩ := hX.2.1.exists_injective_path x.val y.val he
-    have hs := arc_subset (hereditary hX) hk hc (p.continuous.isClosedEmbedding hp).isEmbedding
+    obtain ⟨p, hp⟩ := hX.2.1.exists_arc x.val y.val he
+    have hs := arc_subset (hereditary hX) hk hc hp
       (p.source.symm ▸ x.property) (p.target.symm ▸ y.property)
     exact ⟨⟨⟨fun t ↦ ⟨p t, hs (mem_range_self t)⟩, p.continuous.subtype_mk _⟩,
       Subtype.ext p.source, Subtype.ext p.target⟩⟩

@@ -58,9 +58,10 @@ lemma continuous_axisPt : Continuous axisPt :=
 lemma continuous_linePt (q : ℚ) : Continuous (linePt q) :=
   (continuous_id.prodMk continuous_const).subtype_mk _
 
-theorem arcConnectedSpace : ArcConnectedSpace RationalComb := by
-  have : ArcConnectedSpace ℝ := arcConnectedSpace_of_real_vector_space
-  refine arcConnectedSpace_of_section (fun p : RationalComb ↦ p.val.2) axisPt continuous_axisPt
+theorem injectivelyPathConnectedSpace : InjectivelyPathConnectedSpace RationalComb := by
+  have : InjectivelyPathConnectedSpace ℝ := injectivelyPathConnectedSpace_of_real_vector_space
+  refine injectivelyPathConnectedSpace_of_section
+      (fun p : RationalComb ↦ p.val.2) axisPt continuous_axisPt
     (fun _ ↦ rfl) fun p p' hpp' hne ↦ ?_
   obtain ⟨⟨x, y⟩, hp⟩ := p
   obtain ⟨⟨x', y'⟩, hp'⟩ := p'
@@ -68,12 +69,12 @@ theorem arcConnectedSpace : ArcConnectedSpace RationalComb := by
   subst hpp'
   have hxx : x ≠ x' := fun h ↦ hne (by subst h; rfl)
   rcases hp with ⟨q, rfl⟩ | rfl
-  · obtain ⟨c, hc⟩ := ArcConnectedSpace.exists_injective_path x x' hxx
+  · obtain ⟨c, hc⟩ := InjectivelyPathConnectedSpace.exists_injective_path x x' hxx
     refine ⟨(c.map (continuous_linePt q)).cast rfl rfl, ?_, fun t ↦ rfl⟩
     intro s t hst
     exact hc (congrArg (fun z : RationalComb ↦ z.val.1) hst)
   · rcases hp' with ⟨q, rfl⟩ | rfl
-    · obtain ⟨c, hc⟩ := ArcConnectedSpace.exists_injective_path (0 : ℝ) x' hxx
+    · obtain ⟨c, hc⟩ := InjectivelyPathConnectedSpace.exists_injective_path (0 : ℝ) x' hxx
       refine ⟨(c.map (continuous_linePt q)).cast rfl rfl, ?_, fun t ↦ rfl⟩
       intro s t hst
       exact hc (congrArg (fun z : RationalComb ↦ z.val.1) hst)

@@ -742,12 +742,12 @@ private abbrev «conditional_rule.almost-discrete-implies-not-discrete» :=
 -- Retain uniform template binders, including unused topology instances for cardinality rules.
 @[nolint unusedArguments]
 private abbrev «conditional_rule.arc-connected-implies-path-connected» :=
-  fun (X : Type _) [TopologicalSpace X] [TopologyByExample.ArcConnectedSpace X] ↦ (inferInstance : TopologyByExample.PathPreconnectedSpace X)
+  fun (X : Type _) [TopologicalSpace X] [TopologyByExample.InjectivelyPathConnectedSpace X] ↦ (inferInstance : TopologyByExample.PathPreconnectedSpace X)
 
 -- Retain uniform template binders, including unused topology instances for cardinality rules.
 @[nolint unusedArguments]
 private abbrev «conditional_rule.arc-connected-less-than-continuum-implies-subsingleton» :=
-  fun (X : Type _) [TopologicalSpace X] [TopologyByExample.ArcConnectedSpace X] (h2 : Cardinal.mk X < Cardinal.continuum) ↦ (TopologyByExample.subsingleton_of_arcConnectedSpace_of_cardinalityLessThanContinuum h2 : Subsingleton X)
+  fun (X : Type _) [TopologicalSpace X] [TopologyByExample.InjectivelyPathConnectedSpace X] (h2 : Cardinal.mk X < Cardinal.continuum) ↦ (TopologyByExample.subsingleton_of_injectivelyPathConnectedSpace_of_cardinalityLessThanContinuum h2 : Subsingleton X)
 
 -- Retain uniform template binders, including unused topology instances for cardinality rules.
 @[nolint unusedArguments]
@@ -1317,7 +1317,7 @@ private abbrev «conditional_rule.has-isolated-point-implies-not-nowhere-locally
 -- Retain uniform template binders, including unused topology instances for cardinality rules.
 @[nolint unusedArguments]
 private abbrev «conditional_rule.hausdorff-locally-path-connected-implies-locally-arc-connected» :=
-  fun (X : Type _) [TopologicalSpace X] [T2Space X] [LocallyPathConnectedSpace X] ↦ (TopologyByExample.locallyArcConnectedSpace_of_t2_locallyPathConnected : TopologyByExample.LocallyArcConnectedSpace X)
+  fun (X : Type _) [TopologicalSpace X] [T2Space X] [LocallyPathConnectedSpace X] ↦ (TopologyByExample.locallyInjectivelyPathConnectedSpace_of_t2_locallyPathConnected : TopologyByExample.LocallyInjectivelyPathConnectedSpace X)
 
 -- Retain uniform template binders, including unused topology instances for cardinality rules.
 @[nolint unusedArguments]
@@ -1367,7 +1367,7 @@ private abbrev «conditional_rule.linearly-orderable-implies-completely-normal»
 -- Retain uniform template binders, including unused topology instances for cardinality rules.
 @[nolint unusedArguments]
 private abbrev «conditional_rule.locally-arc-connected-less-than-continuum-implies-discrete» :=
-  fun (X : Type _) [TopologicalSpace X] [TopologyByExample.LocallyArcConnectedSpace X] (h2 : Cardinal.mk X < Cardinal.continuum) ↦ (TopologyByExample.discreteTopology_of_locallyArcConnectedSpace_of_cardinalityLessThanContinuum h2 : DiscreteTopology X)
+  fun (X : Type _) [TopologicalSpace X] [TopologyByExample.LocallyInjectivelyPathConnectedSpace X] (h2 : Cardinal.mk X < Cardinal.continuum) ↦ (TopologyByExample.discreteTopology_of_locallyInjectivelyPathConnectedSpace_of_cardinalityLessThanContinuum h2 : DiscreteTopology X)
 
 -- Retain uniform template binders, including unused topology instances for cardinality rules.
 @[nolint unusedArguments]
@@ -1772,7 +1772,7 @@ private abbrev «conditional_rule.subsingleton-implies-abelian-homeomorphism-gro
 -- Retain uniform template binders, including unused topology instances for cardinality rules.
 @[nolint unusedArguments]
 private abbrev «conditional_rule.subsingleton-implies-arc-connected» :=
-  fun (X : Type _) [TopologicalSpace X] [Subsingleton X] ↦ (inferInstance : TopologyByExample.ArcConnectedSpace X)
+  fun (X : Type _) [TopologicalSpace X] [Subsingleton X] ↦ (inferInstance : TopologyByExample.InjectivelyPathConnectedSpace X)
 
 -- Retain uniform template binders, including unused topology instances for cardinality rules.
 @[nolint unusedArguments]
@@ -6725,14 +6725,14 @@ example (branchAxiom1 : Cardinal.continuum.{0} = Cardinal.aleph 1) : Cardinal.mk
     let : T1Space TopologyByExample.CircleDoubledSequence := h1
     exact («conditional_rule.t1-implies-t0» (X := X) : T0Space TopologyByExample.CircleDoubledSequence)
   have h4 : T0Space TopologyByExample.CircleDoubledSequence := propLogic1 (T0Space TopologyByExample.CircleDoubledSequence) (T1Space TopologyByExample.CircleDoubledSequence) h5 h6
-  have h10 : TopologyByExample.ArcConnectedSpace TopologyByExample.CircleDoubledSequence := TopologyByExample.CircleDoubledSequence.arcConnectedSpace
-  have h11 : (TopologyByExample.ArcConnectedSpace TopologyByExample.CircleDoubledSequence) → (TopologyByExample.PathPreconnectedSpace TopologyByExample.CircleDoubledSequence) := by
+  have h10 : TopologyByExample.InjectivelyPathConnectedSpace TopologyByExample.CircleDoubledSequence := TopologyByExample.CircleDoubledSequence.injectivelyPathConnectedSpace
+  have h11 : (TopologyByExample.InjectivelyPathConnectedSpace TopologyByExample.CircleDoubledSequence) → (TopologyByExample.PathPreconnectedSpace TopologyByExample.CircleDoubledSequence) := by
     clear * -
     let X : Type _ := TopologyByExample.CircleDoubledSequence
     intro h1
-    let : TopologyByExample.ArcConnectedSpace TopologyByExample.CircleDoubledSequence := h1
+    let : TopologyByExample.InjectivelyPathConnectedSpace TopologyByExample.CircleDoubledSequence := h1
     exact («conditional_rule.arc-connected-implies-path-connected» (X := X) : TopologyByExample.PathPreconnectedSpace TopologyByExample.CircleDoubledSequence)
-  have h9 : TopologyByExample.PathPreconnectedSpace TopologyByExample.CircleDoubledSequence := propLogic5 (TopologyByExample.ArcConnectedSpace TopologyByExample.CircleDoubledSequence) (TopologyByExample.PathPreconnectedSpace TopologyByExample.CircleDoubledSequence) h10 h11
+  have h9 : TopologyByExample.PathPreconnectedSpace TopologyByExample.CircleDoubledSequence := propLogic5 (TopologyByExample.InjectivelyPathConnectedSpace TopologyByExample.CircleDoubledSequence) (TopologyByExample.PathPreconnectedSpace TopologyByExample.CircleDoubledSequence) h10 h11
   have h12 : (TopologyByExample.PathPreconnectedSpace TopologyByExample.CircleDoubledSequence) → (PreconnectedSpace TopologyByExample.CircleDoubledSequence) := by
     clear * -
     let X : Type _ := TopologyByExample.CircleDoubledSequence
@@ -6771,14 +6771,14 @@ set_option linter.unusedTactic false in
 -- Derived case of circle-doubled-sequence/cardinality-aleph-one under ~ch: false
 example (branchAxiom1 : ¬(Cardinal.continuum.{0} = Cardinal.aleph 1)) : ¬(Cardinal.mk TopologyByExample.CircleDoubledSequence = Cardinal.aleph 1) := by
   classical
-  have h5 : TopologyByExample.ArcConnectedSpace TopologyByExample.CircleDoubledSequence := TopologyByExample.CircleDoubledSequence.arcConnectedSpace
-  have h6 : (TopologyByExample.ArcConnectedSpace TopologyByExample.CircleDoubledSequence) → (TopologyByExample.PathPreconnectedSpace TopologyByExample.CircleDoubledSequence) := by
+  have h5 : TopologyByExample.InjectivelyPathConnectedSpace TopologyByExample.CircleDoubledSequence := TopologyByExample.CircleDoubledSequence.injectivelyPathConnectedSpace
+  have h6 : (TopologyByExample.InjectivelyPathConnectedSpace TopologyByExample.CircleDoubledSequence) → (TopologyByExample.PathPreconnectedSpace TopologyByExample.CircleDoubledSequence) := by
     clear * -
     let X : Type _ := TopologyByExample.CircleDoubledSequence
     intro h1
-    let : TopologyByExample.ArcConnectedSpace TopologyByExample.CircleDoubledSequence := h1
+    let : TopologyByExample.InjectivelyPathConnectedSpace TopologyByExample.CircleDoubledSequence := h1
     exact («conditional_rule.arc-connected-implies-path-connected» (X := X) : TopologyByExample.PathPreconnectedSpace TopologyByExample.CircleDoubledSequence)
-  have h4 : TopologyByExample.PathPreconnectedSpace TopologyByExample.CircleDoubledSequence := propLogic5 (TopologyByExample.ArcConnectedSpace TopologyByExample.CircleDoubledSequence) (TopologyByExample.PathPreconnectedSpace TopologyByExample.CircleDoubledSequence) h5 h6
+  have h4 : TopologyByExample.PathPreconnectedSpace TopologyByExample.CircleDoubledSequence := propLogic5 (TopologyByExample.InjectivelyPathConnectedSpace TopologyByExample.CircleDoubledSequence) (TopologyByExample.PathPreconnectedSpace TopologyByExample.CircleDoubledSequence) h5 h6
   have h7 : (TopologyByExample.PathPreconnectedSpace TopologyByExample.CircleDoubledSequence) → (PreconnectedSpace TopologyByExample.CircleDoubledSequence) := by
     clear * -
     let X : Type _ := TopologyByExample.CircleDoubledSequence
@@ -6956,7 +6956,7 @@ example (branchAxiom1 : Cardinal.continuum.{0} = Cardinal.aleph 1) : Cardinal.mk
     let : TopologyByExample.FixedPointProperty unitInterval := h1
     exact («conditional_rule.fixed-point-property-implies-t0» (X := X) : T0Space unitInterval)
   have h50 : T0Space unitInterval := propLogic5 (TopologyByExample.FixedPointProperty unitInterval) (T0Space unitInterval) h51 h52
-  have h54 : TopologyByExample.LocallyArcConnectedSpace unitInterval := TopologyByExample.locallyArcConnectedSpace_unitInterval
+  have h54 : TopologyByExample.LocallyInjectivelyPathConnectedSpace unitInterval := TopologyByExample.locallyInjectivelyPathConnectedSpace_unitInterval
   have h56 : ¬(TopologyByExample.CountableDenseHomogeneousSpace unitInterval) := TopologyByExample.PolishSpaces.unitInterval_not_countableDenseHomogeneous
   have h57 : (DiscreteTopology unitInterval) → (TopologyByExample.CountableDenseHomogeneousSpace unitInterval) := by
     clear * -
@@ -6965,13 +6965,13 @@ example (branchAxiom1 : Cardinal.continuum.{0} = Cardinal.aleph 1) : Cardinal.mk
     let : DiscreteTopology unitInterval := h1
     exact («conditional_rule.discrete-implies-countable-dense-homogeneous» (X := X) : TopologyByExample.CountableDenseHomogeneousSpace unitInterval)
   have h55 : ¬(DiscreteTopology unitInterval) := propLogic7 (TopologyByExample.CountableDenseHomogeneousSpace unitInterval) (DiscreteTopology unitInterval) h56 h57
-  have h58 : (TopologyByExample.LocallyArcConnectedSpace unitInterval) → (Cardinal.mk unitInterval < Cardinal.continuum) → (DiscreteTopology unitInterval) := by
+  have h58 : (TopologyByExample.LocallyInjectivelyPathConnectedSpace unitInterval) → (Cardinal.mk unitInterval < Cardinal.continuum) → (DiscreteTopology unitInterval) := by
     clear * -
     let X : Type _ := unitInterval
     intro h1 h2
-    let : TopologyByExample.LocallyArcConnectedSpace unitInterval := h1
+    let : TopologyByExample.LocallyInjectivelyPathConnectedSpace unitInterval := h1
     exact («conditional_rule.locally-arc-connected-less-than-continuum-implies-discrete» (X := X) (h2 := h2) : DiscreteTopology unitInterval)
-  have h53 : ¬(Cardinal.mk unitInterval < Cardinal.continuum) := propLogic21 (Cardinal.mk unitInterval < Cardinal.continuum) (DiscreteTopology unitInterval) (TopologyByExample.LocallyArcConnectedSpace unitInterval) h54 h55 h58
+  have h53 : ¬(Cardinal.mk unitInterval < Cardinal.continuum) := propLogic21 (Cardinal.mk unitInterval < Cardinal.continuum) (DiscreteTopology unitInterval) (TopologyByExample.LocallyInjectivelyPathConnectedSpace unitInterval) h54 h55 h58
   have h59 : (SecondCountableTopology unitInterval) → (T0Space unitInterval) → (¬(Cardinal.mk unitInterval < Cardinal.continuum)) → (Cardinal.mk unitInterval = Cardinal.continuum) := by
     clear * -
     let X : Type _ := unitInterval
@@ -7218,7 +7218,7 @@ example (branchAxiom1 : Cardinal.continuum.{0} = Cardinal.aleph 1) : Cardinal.mk
     let : TopologyByExample.FixedPointProperty unitInterval := h1
     exact («conditional_rule.fixed-point-property-implies-t0» (X := X) : T0Space unitInterval)
   have h52 : T0Space unitInterval := propLogic5 (TopologyByExample.FixedPointProperty unitInterval) (T0Space unitInterval) h53 h54
-  have h56 : TopologyByExample.LocallyArcConnectedSpace unitInterval := TopologyByExample.locallyArcConnectedSpace_unitInterval
+  have h56 : TopologyByExample.LocallyInjectivelyPathConnectedSpace unitInterval := TopologyByExample.locallyInjectivelyPathConnectedSpace_unitInterval
   have h58 : ¬(TopologyByExample.CountableDenseHomogeneousSpace unitInterval) := TopologyByExample.PolishSpaces.unitInterval_not_countableDenseHomogeneous
   have h59 : (DiscreteTopology unitInterval) → (TopologyByExample.CountableDenseHomogeneousSpace unitInterval) := by
     clear * -
@@ -7227,13 +7227,13 @@ example (branchAxiom1 : Cardinal.continuum.{0} = Cardinal.aleph 1) : Cardinal.mk
     let : DiscreteTopology unitInterval := h1
     exact («conditional_rule.discrete-implies-countable-dense-homogeneous» (X := X) : TopologyByExample.CountableDenseHomogeneousSpace unitInterval)
   have h57 : ¬(DiscreteTopology unitInterval) := propLogic7 (TopologyByExample.CountableDenseHomogeneousSpace unitInterval) (DiscreteTopology unitInterval) h58 h59
-  have h60 : (TopologyByExample.LocallyArcConnectedSpace unitInterval) → (Cardinal.mk unitInterval < Cardinal.continuum) → (DiscreteTopology unitInterval) := by
+  have h60 : (TopologyByExample.LocallyInjectivelyPathConnectedSpace unitInterval) → (Cardinal.mk unitInterval < Cardinal.continuum) → (DiscreteTopology unitInterval) := by
     clear * -
     let X : Type _ := unitInterval
     intro h1 h2
-    let : TopologyByExample.LocallyArcConnectedSpace unitInterval := h1
+    let : TopologyByExample.LocallyInjectivelyPathConnectedSpace unitInterval := h1
     exact («conditional_rule.locally-arc-connected-less-than-continuum-implies-discrete» (X := X) (h2 := h2) : DiscreteTopology unitInterval)
-  have h55 : ¬(Cardinal.mk unitInterval < Cardinal.continuum) := propLogic21 (Cardinal.mk unitInterval < Cardinal.continuum) (DiscreteTopology unitInterval) (TopologyByExample.LocallyArcConnectedSpace unitInterval) h56 h57 h60
+  have h55 : ¬(Cardinal.mk unitInterval < Cardinal.continuum) := propLogic21 (Cardinal.mk unitInterval < Cardinal.continuum) (DiscreteTopology unitInterval) (TopologyByExample.LocallyInjectivelyPathConnectedSpace unitInterval) h56 h57 h60
   have h61 : (SecondCountableTopology unitInterval) → (T0Space unitInterval) → (¬(Cardinal.mk unitInterval < Cardinal.continuum)) → (Cardinal.mk unitInterval = Cardinal.continuum) := by
     clear * -
     let X : Type _ := unitInterval
@@ -7483,7 +7483,7 @@ example (branchAxiom1 : Cardinal.continuum.{0} = Cardinal.aleph 1) : Cardinal.mk
     let : TopologyByExample.FixedPointProperty unitInterval := h1
     exact («conditional_rule.fixed-point-property-implies-t0» (X := X) : T0Space unitInterval)
   have h53 : T0Space unitInterval := propLogic5 (TopologyByExample.FixedPointProperty unitInterval) (T0Space unitInterval) h54 h55
-  have h57 : TopologyByExample.LocallyArcConnectedSpace unitInterval := TopologyByExample.locallyArcConnectedSpace_unitInterval
+  have h57 : TopologyByExample.LocallyInjectivelyPathConnectedSpace unitInterval := TopologyByExample.locallyInjectivelyPathConnectedSpace_unitInterval
   have h59 : ¬(TopologyByExample.CountableDenseHomogeneousSpace unitInterval) := TopologyByExample.PolishSpaces.unitInterval_not_countableDenseHomogeneous
   have h60 : (DiscreteTopology unitInterval) → (TopologyByExample.CountableDenseHomogeneousSpace unitInterval) := by
     clear * -
@@ -7492,13 +7492,13 @@ example (branchAxiom1 : Cardinal.continuum.{0} = Cardinal.aleph 1) : Cardinal.mk
     let : DiscreteTopology unitInterval := h1
     exact («conditional_rule.discrete-implies-countable-dense-homogeneous» (X := X) : TopologyByExample.CountableDenseHomogeneousSpace unitInterval)
   have h58 : ¬(DiscreteTopology unitInterval) := propLogic7 (TopologyByExample.CountableDenseHomogeneousSpace unitInterval) (DiscreteTopology unitInterval) h59 h60
-  have h61 : (TopologyByExample.LocallyArcConnectedSpace unitInterval) → (Cardinal.mk unitInterval < Cardinal.continuum) → (DiscreteTopology unitInterval) := by
+  have h61 : (TopologyByExample.LocallyInjectivelyPathConnectedSpace unitInterval) → (Cardinal.mk unitInterval < Cardinal.continuum) → (DiscreteTopology unitInterval) := by
     clear * -
     let X : Type _ := unitInterval
     intro h1 h2
-    let : TopologyByExample.LocallyArcConnectedSpace unitInterval := h1
+    let : TopologyByExample.LocallyInjectivelyPathConnectedSpace unitInterval := h1
     exact («conditional_rule.locally-arc-connected-less-than-continuum-implies-discrete» (X := X) (h2 := h2) : DiscreteTopology unitInterval)
-  have h56 : ¬(Cardinal.mk unitInterval < Cardinal.continuum) := propLogic21 (Cardinal.mk unitInterval < Cardinal.continuum) (DiscreteTopology unitInterval) (TopologyByExample.LocallyArcConnectedSpace unitInterval) h57 h58 h61
+  have h56 : ¬(Cardinal.mk unitInterval < Cardinal.continuum) := propLogic21 (Cardinal.mk unitInterval < Cardinal.continuum) (DiscreteTopology unitInterval) (TopologyByExample.LocallyInjectivelyPathConnectedSpace unitInterval) h57 h58 h61
   have h62 : (SecondCountableTopology unitInterval) → (T0Space unitInterval) → (¬(Cardinal.mk unitInterval < Cardinal.continuum)) → (Cardinal.mk unitInterval = Cardinal.continuum) := by
     clear * -
     let X : Type _ := unitInterval
@@ -7745,7 +7745,7 @@ example (branchAxiom1 : Cardinal.continuum.{0} = Cardinal.aleph 1) : Cardinal.mk
     let : TopologyByExample.FixedPointProperty unitInterval := h1
     exact («conditional_rule.fixed-point-property-implies-t0» (X := X) : T0Space unitInterval)
   have h52 : T0Space unitInterval := propLogic5 (TopologyByExample.FixedPointProperty unitInterval) (T0Space unitInterval) h53 h54
-  have h56 : TopologyByExample.LocallyArcConnectedSpace unitInterval := TopologyByExample.locallyArcConnectedSpace_unitInterval
+  have h56 : TopologyByExample.LocallyInjectivelyPathConnectedSpace unitInterval := TopologyByExample.locallyInjectivelyPathConnectedSpace_unitInterval
   have h58 : ¬(TopologyByExample.CountableDenseHomogeneousSpace unitInterval) := TopologyByExample.PolishSpaces.unitInterval_not_countableDenseHomogeneous
   have h59 : (DiscreteTopology unitInterval) → (TopologyByExample.CountableDenseHomogeneousSpace unitInterval) := by
     clear * -
@@ -7754,13 +7754,13 @@ example (branchAxiom1 : Cardinal.continuum.{0} = Cardinal.aleph 1) : Cardinal.mk
     let : DiscreteTopology unitInterval := h1
     exact («conditional_rule.discrete-implies-countable-dense-homogeneous» (X := X) : TopologyByExample.CountableDenseHomogeneousSpace unitInterval)
   have h57 : ¬(DiscreteTopology unitInterval) := propLogic7 (TopologyByExample.CountableDenseHomogeneousSpace unitInterval) (DiscreteTopology unitInterval) h58 h59
-  have h60 : (TopologyByExample.LocallyArcConnectedSpace unitInterval) → (Cardinal.mk unitInterval < Cardinal.continuum) → (DiscreteTopology unitInterval) := by
+  have h60 : (TopologyByExample.LocallyInjectivelyPathConnectedSpace unitInterval) → (Cardinal.mk unitInterval < Cardinal.continuum) → (DiscreteTopology unitInterval) := by
     clear * -
     let X : Type _ := unitInterval
     intro h1 h2
-    let : TopologyByExample.LocallyArcConnectedSpace unitInterval := h1
+    let : TopologyByExample.LocallyInjectivelyPathConnectedSpace unitInterval := h1
     exact («conditional_rule.locally-arc-connected-less-than-continuum-implies-discrete» (X := X) (h2 := h2) : DiscreteTopology unitInterval)
-  have h55 : ¬(Cardinal.mk unitInterval < Cardinal.continuum) := propLogic21 (Cardinal.mk unitInterval < Cardinal.continuum) (DiscreteTopology unitInterval) (TopologyByExample.LocallyArcConnectedSpace unitInterval) h56 h57 h60
+  have h55 : ¬(Cardinal.mk unitInterval < Cardinal.continuum) := propLogic21 (Cardinal.mk unitInterval < Cardinal.continuum) (DiscreteTopology unitInterval) (TopologyByExample.LocallyInjectivelyPathConnectedSpace unitInterval) h56 h57 h60
   have h61 : (SecondCountableTopology unitInterval) → (T0Space unitInterval) → (¬(Cardinal.mk unitInterval < Cardinal.continuum)) → (Cardinal.mk unitInterval = Cardinal.continuum) := by
     clear * -
     let X : Type _ := unitInterval
@@ -7864,7 +7864,7 @@ example (branchAxiom1 : Cardinal.continuum.{0} = Cardinal.aleph 1) : Cardinal.mk
     let : T1Space TopologyByExample.CircleTwoOrigins := h1
     exact («conditional_rule.t1-implies-t0» (X := X) : T0Space TopologyByExample.CircleTwoOrigins)
   have h4 : T0Space TopologyByExample.CircleTwoOrigins := propLogic1 (T0Space TopologyByExample.CircleTwoOrigins) (T1Space TopologyByExample.CircleTwoOrigins) h5 h6
-  have h8 : TopologyByExample.ArcConnectedSpace TopologyByExample.CircleTwoOrigins := TopologyByExample.WithOrigins.arcConnectedSpace_circle
+  have h8 : TopologyByExample.InjectivelyPathConnectedSpace TopologyByExample.CircleTwoOrigins := TopologyByExample.WithOrigins.injectivelyPathConnectedSpace_circle
   have h10 : ¬(TopologyByExample.FixedPointProperty TopologyByExample.CircleTwoOrigins) := TopologyByExample.CircleTwoOrigins.not_fixedPointProperty
   have h11 : Nonempty TopologyByExample.CircleTwoOrigins := inferInstance
   have h12 : (Subsingleton TopologyByExample.CircleTwoOrigins) → (TopologyByExample.FixedPointProperty TopologyByExample.CircleTwoOrigins) := by
@@ -7875,13 +7875,13 @@ example (branchAxiom1 : Cardinal.continuum.{0} = Cardinal.aleph 1) : Cardinal.mk
     let : Subsingleton TopologyByExample.CircleTwoOrigins := h1
     exact («conditional_rule.nonempty-subsingleton-implies-fixed-point-property» (X := X) : TopologyByExample.FixedPointProperty TopologyByExample.CircleTwoOrigins)
   have h9 : ¬(Subsingleton TopologyByExample.CircleTwoOrigins) := propLogic7 (TopologyByExample.FixedPointProperty TopologyByExample.CircleTwoOrigins) (Subsingleton TopologyByExample.CircleTwoOrigins) h10 h12
-  have h13 : (TopologyByExample.ArcConnectedSpace TopologyByExample.CircleTwoOrigins) → (Cardinal.mk TopologyByExample.CircleTwoOrigins < Cardinal.continuum) → (Subsingleton TopologyByExample.CircleTwoOrigins) := by
+  have h13 : (TopologyByExample.InjectivelyPathConnectedSpace TopologyByExample.CircleTwoOrigins) → (Cardinal.mk TopologyByExample.CircleTwoOrigins < Cardinal.continuum) → (Subsingleton TopologyByExample.CircleTwoOrigins) := by
     clear * -
     let X : Type _ := TopologyByExample.CircleTwoOrigins
     intro h1 h2
-    let : TopologyByExample.ArcConnectedSpace TopologyByExample.CircleTwoOrigins := h1
+    let : TopologyByExample.InjectivelyPathConnectedSpace TopologyByExample.CircleTwoOrigins := h1
     exact («conditional_rule.arc-connected-less-than-continuum-implies-subsingleton» (X := X) (h2 := h2) : Subsingleton TopologyByExample.CircleTwoOrigins)
-  have h7 : ¬(Cardinal.mk TopologyByExample.CircleTwoOrigins < Cardinal.continuum) := propLogic23 (TopologyByExample.ArcConnectedSpace TopologyByExample.CircleTwoOrigins) (Cardinal.mk TopologyByExample.CircleTwoOrigins < Cardinal.continuum) (Subsingleton TopologyByExample.CircleTwoOrigins) h8 h9 h13
+  have h7 : ¬(Cardinal.mk TopologyByExample.CircleTwoOrigins < Cardinal.continuum) := propLogic23 (TopologyByExample.InjectivelyPathConnectedSpace TopologyByExample.CircleTwoOrigins) (Cardinal.mk TopologyByExample.CircleTwoOrigins < Cardinal.continuum) (Subsingleton TopologyByExample.CircleTwoOrigins) h8 h9 h13
   have h14 : (SecondCountableTopology TopologyByExample.CircleTwoOrigins) → (T0Space TopologyByExample.CircleTwoOrigins) → (¬(Cardinal.mk TopologyByExample.CircleTwoOrigins < Cardinal.continuum)) → (Cardinal.mk TopologyByExample.CircleTwoOrigins = Cardinal.continuum) := by
     clear * -
     let X : Type _ := TopologyByExample.CircleTwoOrigins
@@ -7905,7 +7905,7 @@ set_option linter.unusedTactic false in
 -- Derived case of circle-two-origins/cardinality-aleph-one under ~ch: false
 example (branchAxiom1 : ¬(Cardinal.continuum.{0} = Cardinal.aleph 1)) : ¬(Cardinal.mk TopologyByExample.CircleTwoOrigins = Cardinal.aleph 1) := by
   classical
-  have h3 : TopologyByExample.ArcConnectedSpace TopologyByExample.CircleTwoOrigins := TopologyByExample.WithOrigins.arcConnectedSpace_circle
+  have h3 : TopologyByExample.InjectivelyPathConnectedSpace TopologyByExample.CircleTwoOrigins := TopologyByExample.WithOrigins.injectivelyPathConnectedSpace_circle
   have h5 : ¬(TopologyByExample.FixedPointProperty TopologyByExample.CircleTwoOrigins) := TopologyByExample.CircleTwoOrigins.not_fixedPointProperty
   have h6 : Nonempty TopologyByExample.CircleTwoOrigins := inferInstance
   have h7 : (Subsingleton TopologyByExample.CircleTwoOrigins) → (TopologyByExample.FixedPointProperty TopologyByExample.CircleTwoOrigins) := by
@@ -7916,13 +7916,13 @@ example (branchAxiom1 : ¬(Cardinal.continuum.{0} = Cardinal.aleph 1)) : ¬(Card
     let : Subsingleton TopologyByExample.CircleTwoOrigins := h1
     exact («conditional_rule.nonempty-subsingleton-implies-fixed-point-property» (X := X) : TopologyByExample.FixedPointProperty TopologyByExample.CircleTwoOrigins)
   have h4 : ¬(Subsingleton TopologyByExample.CircleTwoOrigins) := propLogic7 (TopologyByExample.FixedPointProperty TopologyByExample.CircleTwoOrigins) (Subsingleton TopologyByExample.CircleTwoOrigins) h5 h7
-  have h8 : (TopologyByExample.ArcConnectedSpace TopologyByExample.CircleTwoOrigins) → (Cardinal.mk TopologyByExample.CircleTwoOrigins < Cardinal.continuum) → (Subsingleton TopologyByExample.CircleTwoOrigins) := by
+  have h8 : (TopologyByExample.InjectivelyPathConnectedSpace TopologyByExample.CircleTwoOrigins) → (Cardinal.mk TopologyByExample.CircleTwoOrigins < Cardinal.continuum) → (Subsingleton TopologyByExample.CircleTwoOrigins) := by
     clear * -
     let X : Type _ := TopologyByExample.CircleTwoOrigins
     intro h1 h2
-    let : TopologyByExample.ArcConnectedSpace TopologyByExample.CircleTwoOrigins := h1
+    let : TopologyByExample.InjectivelyPathConnectedSpace TopologyByExample.CircleTwoOrigins := h1
     exact («conditional_rule.arc-connected-less-than-continuum-implies-subsingleton» (X := X) (h2 := h2) : Subsingleton TopologyByExample.CircleTwoOrigins)
-  have h2 : ¬(Cardinal.mk TopologyByExample.CircleTwoOrigins < Cardinal.continuum) := propLogic23 (TopologyByExample.ArcConnectedSpace TopologyByExample.CircleTwoOrigins) (Cardinal.mk TopologyByExample.CircleTwoOrigins < Cardinal.continuum) (Subsingleton TopologyByExample.CircleTwoOrigins) h3 h4 h8
+  have h2 : ¬(Cardinal.mk TopologyByExample.CircleTwoOrigins < Cardinal.continuum) := propLogic23 (TopologyByExample.InjectivelyPathConnectedSpace TopologyByExample.CircleTwoOrigins) (Cardinal.mk TopologyByExample.CircleTwoOrigins < Cardinal.continuum) (Subsingleton TopologyByExample.CircleTwoOrigins) h3 h4 h8
   have h9 : (Cardinal.mk TopologyByExample.CircleTwoOrigins = Cardinal.aleph 1) → (Cardinal.mk TopologyByExample.CircleTwoOrigins < Cardinal.continuum) := by
     clear * - branchAxiom1
     let a1 : ¬(Cardinal.continuum.{0} = Cardinal.aleph 1) := branchAxiom1
@@ -8187,7 +8187,7 @@ example (branchAxiom1 : Cardinal.continuum.{0} = Cardinal.aleph 1) : Cardinal.mk
     let : TopologyByExample.FixedPointProperty unitInterval := h1
     exact («conditional_rule.fixed-point-property-implies-t0» (X := X) : T0Space unitInterval)
   have h29 : T0Space unitInterval := propLogic5 (TopologyByExample.FixedPointProperty unitInterval) (T0Space unitInterval) h30 h31
-  have h33 : TopologyByExample.LocallyArcConnectedSpace unitInterval := TopologyByExample.locallyArcConnectedSpace_unitInterval
+  have h33 : TopologyByExample.LocallyInjectivelyPathConnectedSpace unitInterval := TopologyByExample.locallyInjectivelyPathConnectedSpace_unitInterval
   have h35 : ¬(TopologyByExample.CountableDenseHomogeneousSpace unitInterval) := TopologyByExample.PolishSpaces.unitInterval_not_countableDenseHomogeneous
   have h36 : (DiscreteTopology unitInterval) → (TopologyByExample.CountableDenseHomogeneousSpace unitInterval) := by
     clear * -
@@ -8196,13 +8196,13 @@ example (branchAxiom1 : Cardinal.continuum.{0} = Cardinal.aleph 1) : Cardinal.mk
     let : DiscreteTopology unitInterval := h1
     exact («conditional_rule.discrete-implies-countable-dense-homogeneous» (X := X) : TopologyByExample.CountableDenseHomogeneousSpace unitInterval)
   have h34 : ¬(DiscreteTopology unitInterval) := propLogic7 (TopologyByExample.CountableDenseHomogeneousSpace unitInterval) (DiscreteTopology unitInterval) h35 h36
-  have h37 : (TopologyByExample.LocallyArcConnectedSpace unitInterval) → (Cardinal.mk unitInterval < Cardinal.continuum) → (DiscreteTopology unitInterval) := by
+  have h37 : (TopologyByExample.LocallyInjectivelyPathConnectedSpace unitInterval) → (Cardinal.mk unitInterval < Cardinal.continuum) → (DiscreteTopology unitInterval) := by
     clear * -
     let X : Type _ := unitInterval
     intro h1 h2
-    let : TopologyByExample.LocallyArcConnectedSpace unitInterval := h1
+    let : TopologyByExample.LocallyInjectivelyPathConnectedSpace unitInterval := h1
     exact («conditional_rule.locally-arc-connected-less-than-continuum-implies-discrete» (X := X) (h2 := h2) : DiscreteTopology unitInterval)
-  have h32 : ¬(Cardinal.mk unitInterval < Cardinal.continuum) := propLogic21 (Cardinal.mk unitInterval < Cardinal.continuum) (DiscreteTopology unitInterval) (TopologyByExample.LocallyArcConnectedSpace unitInterval) h33 h34 h37
+  have h32 : ¬(Cardinal.mk unitInterval < Cardinal.continuum) := propLogic21 (Cardinal.mk unitInterval < Cardinal.continuum) (DiscreteTopology unitInterval) (TopologyByExample.LocallyInjectivelyPathConnectedSpace unitInterval) h33 h34 h37
   have h38 : (SecondCountableTopology unitInterval) → (T0Space unitInterval) → (¬(Cardinal.mk unitInterval < Cardinal.continuum)) → (Cardinal.mk unitInterval = Cardinal.continuum) := by
     clear * -
     let X : Type _ := unitInterval
@@ -8382,7 +8382,7 @@ example (branchAxiom1 : Cardinal.continuum.{0} = Cardinal.aleph 1) : Cardinal.mk
     let : T1Space (Set.Ico (0 : ℝ) 1) := h1
     exact («conditional_rule.t1-implies-t0» (X := X) : T0Space (Set.Ico (0 : ℝ) 1))
   have h30 : T0Space (Set.Ico (0 : ℝ) 1) := propLogic1 (T0Space (Set.Ico (0 : ℝ) 1)) (T1Space (Set.Ico (0 : ℝ) 1)) h31 h36
-  have h38 : TopologyByExample.ArcConnectedSpace (Set.Ico (0 : ℝ) 1) := TopologyByExample.arcConnectedSpace_halfOpenInterval
+  have h38 : TopologyByExample.InjectivelyPathConnectedSpace (Set.Ico (0 : ℝ) 1) := TopologyByExample.injectivelyPathConnectedSpace_halfOpenInterval
   have h40 : ¬(TopologyByExample.FixedPointProperty (Set.Ico (0 : ℝ) 1)) := TopologyByExample.PolishSpaces.halfOpenInterval_not_fixedPointProperty
   have h41 : Nonempty (Set.Ico (0 : ℝ) 1) := TopologyByExample.HalfOpenInterval.nonempty
   have h42 : (Subsingleton (Set.Ico (0 : ℝ) 1)) → (TopologyByExample.FixedPointProperty (Set.Ico (0 : ℝ) 1)) := by
@@ -8393,13 +8393,13 @@ example (branchAxiom1 : Cardinal.continuum.{0} = Cardinal.aleph 1) : Cardinal.mk
     let : Subsingleton (Set.Ico (0 : ℝ) 1) := h1
     exact («conditional_rule.nonempty-subsingleton-implies-fixed-point-property» (X := X) : TopologyByExample.FixedPointProperty (Set.Ico (0 : ℝ) 1))
   have h39 : ¬(Subsingleton (Set.Ico (0 : ℝ) 1)) := propLogic7 (TopologyByExample.FixedPointProperty (Set.Ico (0 : ℝ) 1)) (Subsingleton (Set.Ico (0 : ℝ) 1)) h40 h42
-  have h43 : (TopologyByExample.ArcConnectedSpace (Set.Ico (0 : ℝ) 1)) → (Cardinal.mk (Set.Ico (0 : ℝ) 1) < Cardinal.continuum) → (Subsingleton (Set.Ico (0 : ℝ) 1)) := by
+  have h43 : (TopologyByExample.InjectivelyPathConnectedSpace (Set.Ico (0 : ℝ) 1)) → (Cardinal.mk (Set.Ico (0 : ℝ) 1) < Cardinal.continuum) → (Subsingleton (Set.Ico (0 : ℝ) 1)) := by
     clear * -
     let X : Type _ := Set.Ico (0 : ℝ) 1
     intro h1 h2
-    let : TopologyByExample.ArcConnectedSpace (Set.Ico (0 : ℝ) 1) := h1
+    let : TopologyByExample.InjectivelyPathConnectedSpace (Set.Ico (0 : ℝ) 1) := h1
     exact («conditional_rule.arc-connected-less-than-continuum-implies-subsingleton» (X := X) (h2 := h2) : Subsingleton (Set.Ico (0 : ℝ) 1))
-  have h37 : ¬(Cardinal.mk (Set.Ico (0 : ℝ) 1) < Cardinal.continuum) := propLogic23 (TopologyByExample.ArcConnectedSpace (Set.Ico (0 : ℝ) 1)) (Cardinal.mk (Set.Ico (0 : ℝ) 1) < Cardinal.continuum) (Subsingleton (Set.Ico (0 : ℝ) 1)) h38 h39 h43
+  have h37 : ¬(Cardinal.mk (Set.Ico (0 : ℝ) 1) < Cardinal.continuum) := propLogic23 (TopologyByExample.InjectivelyPathConnectedSpace (Set.Ico (0 : ℝ) 1)) (Cardinal.mk (Set.Ico (0 : ℝ) 1) < Cardinal.continuum) (Subsingleton (Set.Ico (0 : ℝ) 1)) h38 h39 h43
   have h44 : (SecondCountableTopology (Set.Ico (0 : ℝ) 1)) → (T0Space (Set.Ico (0 : ℝ) 1)) → (¬(Cardinal.mk (Set.Ico (0 : ℝ) 1) < Cardinal.continuum)) → (Cardinal.mk (Set.Ico (0 : ℝ) 1) = Cardinal.continuum) := by
     clear * -
     let X : Type _ := Set.Ico (0 : ℝ) 1
@@ -8430,7 +8430,7 @@ set_option linter.unusedTactic false in
 -- Derived case of closed-half-plane/cardinality-aleph-one under ~ch: false
 example (branchAxiom1 : ¬(Cardinal.continuum.{0} = Cardinal.aleph 1)) : ¬(Cardinal.mk (ℝ × Set.Ico (0 : ℝ) 1) = Cardinal.aleph 1) := by
   classical
-  have h4 : TopologyByExample.ArcConnectedSpace (Set.Ico (0 : ℝ) 1) := TopologyByExample.arcConnectedSpace_halfOpenInterval
+  have h4 : TopologyByExample.InjectivelyPathConnectedSpace (Set.Ico (0 : ℝ) 1) := TopologyByExample.injectivelyPathConnectedSpace_halfOpenInterval
   have h6 : ¬(TopologyByExample.FixedPointProperty (Set.Ico (0 : ℝ) 1)) := TopologyByExample.PolishSpaces.halfOpenInterval_not_fixedPointProperty
   have h7 : Nonempty (Set.Ico (0 : ℝ) 1) := TopologyByExample.HalfOpenInterval.nonempty
   have h8 : (Subsingleton (Set.Ico (0 : ℝ) 1)) → (TopologyByExample.FixedPointProperty (Set.Ico (0 : ℝ) 1)) := by
@@ -8441,13 +8441,13 @@ example (branchAxiom1 : ¬(Cardinal.continuum.{0} = Cardinal.aleph 1)) : ¬(Card
     let : Subsingleton (Set.Ico (0 : ℝ) 1) := h1
     exact («conditional_rule.nonempty-subsingleton-implies-fixed-point-property» (X := X) : TopologyByExample.FixedPointProperty (Set.Ico (0 : ℝ) 1))
   have h5 : ¬(Subsingleton (Set.Ico (0 : ℝ) 1)) := propLogic7 (TopologyByExample.FixedPointProperty (Set.Ico (0 : ℝ) 1)) (Subsingleton (Set.Ico (0 : ℝ) 1)) h6 h8
-  have h9 : (TopologyByExample.ArcConnectedSpace (Set.Ico (0 : ℝ) 1)) → (Cardinal.mk (Set.Ico (0 : ℝ) 1) < Cardinal.continuum) → (Subsingleton (Set.Ico (0 : ℝ) 1)) := by
+  have h9 : (TopologyByExample.InjectivelyPathConnectedSpace (Set.Ico (0 : ℝ) 1)) → (Cardinal.mk (Set.Ico (0 : ℝ) 1) < Cardinal.continuum) → (Subsingleton (Set.Ico (0 : ℝ) 1)) := by
     clear * -
     let X : Type _ := Set.Ico (0 : ℝ) 1
     intro h1 h2
-    let : TopologyByExample.ArcConnectedSpace (Set.Ico (0 : ℝ) 1) := h1
+    let : TopologyByExample.InjectivelyPathConnectedSpace (Set.Ico (0 : ℝ) 1) := h1
     exact («conditional_rule.arc-connected-less-than-continuum-implies-subsingleton» (X := X) (h2 := h2) : Subsingleton (Set.Ico (0 : ℝ) 1))
-  have h3 : ¬(Cardinal.mk (Set.Ico (0 : ℝ) 1) < Cardinal.continuum) := propLogic23 (TopologyByExample.ArcConnectedSpace (Set.Ico (0 : ℝ) 1)) (Cardinal.mk (Set.Ico (0 : ℝ) 1) < Cardinal.continuum) (Subsingleton (Set.Ico (0 : ℝ) 1)) h4 h5 h9
+  have h3 : ¬(Cardinal.mk (Set.Ico (0 : ℝ) 1) < Cardinal.continuum) := propLogic23 (TopologyByExample.InjectivelyPathConnectedSpace (Set.Ico (0 : ℝ) 1)) (Cardinal.mk (Set.Ico (0 : ℝ) 1) < Cardinal.continuum) (Subsingleton (Set.Ico (0 : ℝ) 1)) h4 h5 h9
   have h10 : Nonempty ℝ := TopologyByExample.RealLine.nonempty
   have h11 : Nonempty (Set.Ico (0 : ℝ) 1) := TopologyByExample.HalfOpenInterval.nonempty
   have h12 : ((Cardinal.mk (ℝ × Set.Ico (0 : ℝ) 1) < Cardinal.continuum) ↔ (Cardinal.mk ℝ < Cardinal.continuum) ∧ (Cardinal.mk (Set.Ico (0 : ℝ) 1) < Cardinal.continuum)) := by
@@ -8489,7 +8489,7 @@ example (branchAxiom1 : Cardinal.continuum.{0} = Cardinal.aleph 1) : Cardinal.mk
     let : TopologyByExample.FixedPointProperty TopologyByExample.ClosedInfiniteBroom := h1
     exact («conditional_rule.fixed-point-property-implies-t0» (X := X) : T0Space TopologyByExample.ClosedInfiniteBroom)
   have h6 : T0Space TopologyByExample.ClosedInfiniteBroom := propLogic5 (TopologyByExample.FixedPointProperty TopologyByExample.ClosedInfiniteBroom) (T0Space TopologyByExample.ClosedInfiniteBroom) h7 h8
-  have h10 : TopologyByExample.ArcConnectedSpace TopologyByExample.ClosedInfiniteBroom := TopologyByExample.ClosedInfiniteBroom.arcConnectedSpace
+  have h10 : TopologyByExample.InjectivelyPathConnectedSpace TopologyByExample.ClosedInfiniteBroom := TopologyByExample.ClosedInfiniteBroom.injectivelyPathConnectedSpace
   have h12 : ¬(TopologyByExample.RigidSpace TopologyByExample.ClosedInfiniteBroom) := TopologyByExample.PolishSpaces.closedInfiniteBroom_not_rigid
   have h13 : (Subsingleton TopologyByExample.ClosedInfiniteBroom) → (TopologyByExample.RigidSpace TopologyByExample.ClosedInfiniteBroom) := by
     clear * -
@@ -8498,13 +8498,13 @@ example (branchAxiom1 : Cardinal.continuum.{0} = Cardinal.aleph 1) : Cardinal.mk
     let : Subsingleton TopologyByExample.ClosedInfiniteBroom := h1
     exact («conditional_rule.subsingleton-implies-rigid» (X := X) : TopologyByExample.RigidSpace TopologyByExample.ClosedInfiniteBroom)
   have h11 : ¬(Subsingleton TopologyByExample.ClosedInfiniteBroom) := propLogic7 (TopologyByExample.RigidSpace TopologyByExample.ClosedInfiniteBroom) (Subsingleton TopologyByExample.ClosedInfiniteBroom) h12 h13
-  have h14 : (TopologyByExample.ArcConnectedSpace TopologyByExample.ClosedInfiniteBroom) → (Cardinal.mk TopologyByExample.ClosedInfiniteBroom < Cardinal.continuum) → (Subsingleton TopologyByExample.ClosedInfiniteBroom) := by
+  have h14 : (TopologyByExample.InjectivelyPathConnectedSpace TopologyByExample.ClosedInfiniteBroom) → (Cardinal.mk TopologyByExample.ClosedInfiniteBroom < Cardinal.continuum) → (Subsingleton TopologyByExample.ClosedInfiniteBroom) := by
     clear * -
     let X : Type _ := TopologyByExample.ClosedInfiniteBroom
     intro h1 h2
-    let : TopologyByExample.ArcConnectedSpace TopologyByExample.ClosedInfiniteBroom := h1
+    let : TopologyByExample.InjectivelyPathConnectedSpace TopologyByExample.ClosedInfiniteBroom := h1
     exact («conditional_rule.arc-connected-less-than-continuum-implies-subsingleton» (X := X) (h2 := h2) : Subsingleton TopologyByExample.ClosedInfiniteBroom)
-  have h9 : ¬(Cardinal.mk TopologyByExample.ClosedInfiniteBroom < Cardinal.continuum) := propLogic23 (TopologyByExample.ArcConnectedSpace TopologyByExample.ClosedInfiniteBroom) (Cardinal.mk TopologyByExample.ClosedInfiniteBroom < Cardinal.continuum) (Subsingleton TopologyByExample.ClosedInfiniteBroom) h10 h11 h14
+  have h9 : ¬(Cardinal.mk TopologyByExample.ClosedInfiniteBroom < Cardinal.continuum) := propLogic23 (TopologyByExample.InjectivelyPathConnectedSpace TopologyByExample.ClosedInfiniteBroom) (Cardinal.mk TopologyByExample.ClosedInfiniteBroom < Cardinal.continuum) (Subsingleton TopologyByExample.ClosedInfiniteBroom) h10 h11 h14
   have h15 : (SecondCountableTopology TopologyByExample.ClosedInfiniteBroom) → (T0Space TopologyByExample.ClosedInfiniteBroom) → (¬(Cardinal.mk TopologyByExample.ClosedInfiniteBroom < Cardinal.continuum)) → (Cardinal.mk TopologyByExample.ClosedInfiniteBroom = Cardinal.continuum) := by
     clear * -
     let X : Type _ := TopologyByExample.ClosedInfiniteBroom
@@ -8528,7 +8528,7 @@ set_option linter.unusedTactic false in
 -- Derived case of closed-infinite-broom/cardinality-aleph-one under ~ch: false
 example (branchAxiom1 : ¬(Cardinal.continuum.{0} = Cardinal.aleph 1)) : ¬(Cardinal.mk TopologyByExample.ClosedInfiniteBroom = Cardinal.aleph 1) := by
   classical
-  have h3 : TopologyByExample.ArcConnectedSpace TopologyByExample.ClosedInfiniteBroom := TopologyByExample.ClosedInfiniteBroom.arcConnectedSpace
+  have h3 : TopologyByExample.InjectivelyPathConnectedSpace TopologyByExample.ClosedInfiniteBroom := TopologyByExample.ClosedInfiniteBroom.injectivelyPathConnectedSpace
   have h5 : ¬(TopologyByExample.RigidSpace TopologyByExample.ClosedInfiniteBroom) := TopologyByExample.PolishSpaces.closedInfiniteBroom_not_rigid
   have h6 : (Subsingleton TopologyByExample.ClosedInfiniteBroom) → (TopologyByExample.RigidSpace TopologyByExample.ClosedInfiniteBroom) := by
     clear * -
@@ -8537,13 +8537,13 @@ example (branchAxiom1 : ¬(Cardinal.continuum.{0} = Cardinal.aleph 1)) : ¬(Card
     let : Subsingleton TopologyByExample.ClosedInfiniteBroom := h1
     exact («conditional_rule.subsingleton-implies-rigid» (X := X) : TopologyByExample.RigidSpace TopologyByExample.ClosedInfiniteBroom)
   have h4 : ¬(Subsingleton TopologyByExample.ClosedInfiniteBroom) := propLogic7 (TopologyByExample.RigidSpace TopologyByExample.ClosedInfiniteBroom) (Subsingleton TopologyByExample.ClosedInfiniteBroom) h5 h6
-  have h7 : (TopologyByExample.ArcConnectedSpace TopologyByExample.ClosedInfiniteBroom) → (Cardinal.mk TopologyByExample.ClosedInfiniteBroom < Cardinal.continuum) → (Subsingleton TopologyByExample.ClosedInfiniteBroom) := by
+  have h7 : (TopologyByExample.InjectivelyPathConnectedSpace TopologyByExample.ClosedInfiniteBroom) → (Cardinal.mk TopologyByExample.ClosedInfiniteBroom < Cardinal.continuum) → (Subsingleton TopologyByExample.ClosedInfiniteBroom) := by
     clear * -
     let X : Type _ := TopologyByExample.ClosedInfiniteBroom
     intro h1 h2
-    let : TopologyByExample.ArcConnectedSpace TopologyByExample.ClosedInfiniteBroom := h1
+    let : TopologyByExample.InjectivelyPathConnectedSpace TopologyByExample.ClosedInfiniteBroom := h1
     exact («conditional_rule.arc-connected-less-than-continuum-implies-subsingleton» (X := X) (h2 := h2) : Subsingleton TopologyByExample.ClosedInfiniteBroom)
-  have h2 : ¬(Cardinal.mk TopologyByExample.ClosedInfiniteBroom < Cardinal.continuum) := propLogic23 (TopologyByExample.ArcConnectedSpace TopologyByExample.ClosedInfiniteBroom) (Cardinal.mk TopologyByExample.ClosedInfiniteBroom < Cardinal.continuum) (Subsingleton TopologyByExample.ClosedInfiniteBroom) h3 h4 h7
+  have h2 : ¬(Cardinal.mk TopologyByExample.ClosedInfiniteBroom < Cardinal.continuum) := propLogic23 (TopologyByExample.InjectivelyPathConnectedSpace TopologyByExample.ClosedInfiniteBroom) (Cardinal.mk TopologyByExample.ClosedInfiniteBroom < Cardinal.continuum) (Subsingleton TopologyByExample.ClosedInfiniteBroom) h3 h4 h7
   have h8 : (Cardinal.mk TopologyByExample.ClosedInfiniteBroom = Cardinal.aleph 1) → (Cardinal.mk TopologyByExample.ClosedInfiniteBroom < Cardinal.continuum) := by
     clear * - branchAxiom1
     let a1 : ¬(Cardinal.continuum.{0} = Cardinal.aleph 1) := branchAxiom1
@@ -8575,7 +8575,7 @@ example (branchAxiom1 : Cardinal.continuum.{0} = Cardinal.aleph 1) : Cardinal.mk
     let : TopologyByExample.FixedPointProperty unitInterval := h1
     exact («conditional_rule.fixed-point-property-implies-t0» (X := X) : T0Space unitInterval)
   have h7 : T0Space unitInterval := propLogic5 (TopologyByExample.FixedPointProperty unitInterval) (T0Space unitInterval) h8 h9
-  have h11 : TopologyByExample.LocallyArcConnectedSpace unitInterval := TopologyByExample.locallyArcConnectedSpace_unitInterval
+  have h11 : TopologyByExample.LocallyInjectivelyPathConnectedSpace unitInterval := TopologyByExample.locallyInjectivelyPathConnectedSpace_unitInterval
   have h13 : ¬(TopologyByExample.CountableDenseHomogeneousSpace unitInterval) := TopologyByExample.PolishSpaces.unitInterval_not_countableDenseHomogeneous
   have h14 : (DiscreteTopology unitInterval) → (TopologyByExample.CountableDenseHomogeneousSpace unitInterval) := by
     clear * -
@@ -8584,13 +8584,13 @@ example (branchAxiom1 : Cardinal.continuum.{0} = Cardinal.aleph 1) : Cardinal.mk
     let : DiscreteTopology unitInterval := h1
     exact («conditional_rule.discrete-implies-countable-dense-homogeneous» (X := X) : TopologyByExample.CountableDenseHomogeneousSpace unitInterval)
   have h12 : ¬(DiscreteTopology unitInterval) := propLogic7 (TopologyByExample.CountableDenseHomogeneousSpace unitInterval) (DiscreteTopology unitInterval) h13 h14
-  have h15 : (TopologyByExample.LocallyArcConnectedSpace unitInterval) → (Cardinal.mk unitInterval < Cardinal.continuum) → (DiscreteTopology unitInterval) := by
+  have h15 : (TopologyByExample.LocallyInjectivelyPathConnectedSpace unitInterval) → (Cardinal.mk unitInterval < Cardinal.continuum) → (DiscreteTopology unitInterval) := by
     clear * -
     let X : Type _ := unitInterval
     intro h1 h2
-    let : TopologyByExample.LocallyArcConnectedSpace unitInterval := h1
+    let : TopologyByExample.LocallyInjectivelyPathConnectedSpace unitInterval := h1
     exact («conditional_rule.locally-arc-connected-less-than-continuum-implies-discrete» (X := X) (h2 := h2) : DiscreteTopology unitInterval)
-  have h10 : ¬(Cardinal.mk unitInterval < Cardinal.continuum) := propLogic21 (Cardinal.mk unitInterval < Cardinal.continuum) (DiscreteTopology unitInterval) (TopologyByExample.LocallyArcConnectedSpace unitInterval) h11 h12 h15
+  have h10 : ¬(Cardinal.mk unitInterval < Cardinal.continuum) := propLogic21 (Cardinal.mk unitInterval < Cardinal.continuum) (DiscreteTopology unitInterval) (TopologyByExample.LocallyInjectivelyPathConnectedSpace unitInterval) h11 h12 h15
   have h16 : (SecondCountableTopology unitInterval) → (T0Space unitInterval) → (¬(Cardinal.mk unitInterval < Cardinal.continuum)) → (Cardinal.mk unitInterval = Cardinal.continuum) := by
     clear * -
     let X : Type _ := unitInterval
@@ -8640,7 +8640,7 @@ set_option linter.unusedTactic false in
 -- Derived case of closed-interval-two-points/cardinality-aleph-one under ~ch: false
 example (branchAxiom1 : ¬(Cardinal.continuum.{0} = Cardinal.aleph 1)) : ¬(Cardinal.mk TopologyByExample.IntervalTwoPoints.Space = Cardinal.aleph 1) := by
   classical
-  have h4 : TopologyByExample.LocallyArcConnectedSpace unitInterval := TopologyByExample.locallyArcConnectedSpace_unitInterval
+  have h4 : TopologyByExample.LocallyInjectivelyPathConnectedSpace unitInterval := TopologyByExample.locallyInjectivelyPathConnectedSpace_unitInterval
   have h6 : ¬(TopologyByExample.CountableDenseHomogeneousSpace unitInterval) := TopologyByExample.PolishSpaces.unitInterval_not_countableDenseHomogeneous
   have h7 : (DiscreteTopology unitInterval) → (TopologyByExample.CountableDenseHomogeneousSpace unitInterval) := by
     clear * -
@@ -8649,13 +8649,13 @@ example (branchAxiom1 : ¬(Cardinal.continuum.{0} = Cardinal.aleph 1)) : ¬(Card
     let : DiscreteTopology unitInterval := h1
     exact («conditional_rule.discrete-implies-countable-dense-homogeneous» (X := X) : TopologyByExample.CountableDenseHomogeneousSpace unitInterval)
   have h5 : ¬(DiscreteTopology unitInterval) := propLogic7 (TopologyByExample.CountableDenseHomogeneousSpace unitInterval) (DiscreteTopology unitInterval) h6 h7
-  have h8 : (TopologyByExample.LocallyArcConnectedSpace unitInterval) → (Cardinal.mk unitInterval < Cardinal.continuum) → (DiscreteTopology unitInterval) := by
+  have h8 : (TopologyByExample.LocallyInjectivelyPathConnectedSpace unitInterval) → (Cardinal.mk unitInterval < Cardinal.continuum) → (DiscreteTopology unitInterval) := by
     clear * -
     let X : Type _ := unitInterval
     intro h1 h2
-    let : TopologyByExample.LocallyArcConnectedSpace unitInterval := h1
+    let : TopologyByExample.LocallyInjectivelyPathConnectedSpace unitInterval := h1
     exact («conditional_rule.locally-arc-connected-less-than-continuum-implies-discrete» (X := X) (h2 := h2) : DiscreteTopology unitInterval)
-  have h3 : ¬(Cardinal.mk unitInterval < Cardinal.continuum) := propLogic21 (Cardinal.mk unitInterval < Cardinal.continuum) (DiscreteTopology unitInterval) (TopologyByExample.LocallyArcConnectedSpace unitInterval) h4 h5 h8
+  have h3 : ¬(Cardinal.mk unitInterval < Cardinal.continuum) := propLogic21 (Cardinal.mk unitInterval < Cardinal.continuum) (DiscreteTopology unitInterval) (TopologyByExample.LocallyInjectivelyPathConnectedSpace unitInterval) h4 h5 h8
   have h9 : ((Cardinal.mk TopologyByExample.IntervalTwoPoints.Space < Cardinal.continuum) ↔ (Cardinal.mk unitInterval < Cardinal.continuum) ∧ (Cardinal.mk Bool < Cardinal.continuum)) := by
     clear * -
     let X : Type _ := unitInterval
@@ -8742,7 +8742,7 @@ example (branchAxiom1 : Cardinal.continuum.{0} = Cardinal.aleph 1) : Cardinal.mk
     let : TopologyByExample.FixedPointProperty unitInterval := h1
     exact («conditional_rule.fixed-point-property-implies-t0» (X := X) : T0Space unitInterval)
   have h7 : T0Space unitInterval := propLogic5 (TopologyByExample.FixedPointProperty unitInterval) (T0Space unitInterval) h8 h9
-  have h11 : TopologyByExample.LocallyArcConnectedSpace unitInterval := TopologyByExample.locallyArcConnectedSpace_unitInterval
+  have h11 : TopologyByExample.LocallyInjectivelyPathConnectedSpace unitInterval := TopologyByExample.locallyInjectivelyPathConnectedSpace_unitInterval
   have h13 : ¬(TopologyByExample.CountableDenseHomogeneousSpace unitInterval) := TopologyByExample.PolishSpaces.unitInterval_not_countableDenseHomogeneous
   have h14 : (DiscreteTopology unitInterval) → (TopologyByExample.CountableDenseHomogeneousSpace unitInterval) := by
     clear * -
@@ -8751,13 +8751,13 @@ example (branchAxiom1 : Cardinal.continuum.{0} = Cardinal.aleph 1) : Cardinal.mk
     let : DiscreteTopology unitInterval := h1
     exact («conditional_rule.discrete-implies-countable-dense-homogeneous» (X := X) : TopologyByExample.CountableDenseHomogeneousSpace unitInterval)
   have h12 : ¬(DiscreteTopology unitInterval) := propLogic7 (TopologyByExample.CountableDenseHomogeneousSpace unitInterval) (DiscreteTopology unitInterval) h13 h14
-  have h15 : (TopologyByExample.LocallyArcConnectedSpace unitInterval) → (Cardinal.mk unitInterval < Cardinal.continuum) → (DiscreteTopology unitInterval) := by
+  have h15 : (TopologyByExample.LocallyInjectivelyPathConnectedSpace unitInterval) → (Cardinal.mk unitInterval < Cardinal.continuum) → (DiscreteTopology unitInterval) := by
     clear * -
     let X : Type _ := unitInterval
     intro h1 h2
-    let : TopologyByExample.LocallyArcConnectedSpace unitInterval := h1
+    let : TopologyByExample.LocallyInjectivelyPathConnectedSpace unitInterval := h1
     exact («conditional_rule.locally-arc-connected-less-than-continuum-implies-discrete» (X := X) (h2 := h2) : DiscreteTopology unitInterval)
-  have h10 : ¬(Cardinal.mk unitInterval < Cardinal.continuum) := propLogic21 (Cardinal.mk unitInterval < Cardinal.continuum) (DiscreteTopology unitInterval) (TopologyByExample.LocallyArcConnectedSpace unitInterval) h11 h12 h15
+  have h10 : ¬(Cardinal.mk unitInterval < Cardinal.continuum) := propLogic21 (Cardinal.mk unitInterval < Cardinal.continuum) (DiscreteTopology unitInterval) (TopologyByExample.LocallyInjectivelyPathConnectedSpace unitInterval) h11 h12 h15
   have h16 : (SecondCountableTopology unitInterval) → (T0Space unitInterval) → (¬(Cardinal.mk unitInterval < Cardinal.continuum)) → (Cardinal.mk unitInterval = Cardinal.continuum) := by
     clear * -
     let X : Type _ := unitInterval
@@ -8788,7 +8788,7 @@ set_option linter.unusedTactic false in
 -- Derived case of closed-square/cardinality-aleph-one under ~ch: false
 example (branchAxiom1 : ¬(Cardinal.continuum.{0} = Cardinal.aleph 1)) : ¬(Cardinal.mk (unitInterval × unitInterval) = Cardinal.aleph 1) := by
   classical
-  have h4 : TopologyByExample.LocallyArcConnectedSpace unitInterval := TopologyByExample.locallyArcConnectedSpace_unitInterval
+  have h4 : TopologyByExample.LocallyInjectivelyPathConnectedSpace unitInterval := TopologyByExample.locallyInjectivelyPathConnectedSpace_unitInterval
   have h6 : ¬(TopologyByExample.CountableDenseHomogeneousSpace unitInterval) := TopologyByExample.PolishSpaces.unitInterval_not_countableDenseHomogeneous
   have h7 : (DiscreteTopology unitInterval) → (TopologyByExample.CountableDenseHomogeneousSpace unitInterval) := by
     clear * -
@@ -8797,13 +8797,13 @@ example (branchAxiom1 : ¬(Cardinal.continuum.{0} = Cardinal.aleph 1)) : ¬(Card
     let : DiscreteTopology unitInterval := h1
     exact («conditional_rule.discrete-implies-countable-dense-homogeneous» (X := X) : TopologyByExample.CountableDenseHomogeneousSpace unitInterval)
   have h5 : ¬(DiscreteTopology unitInterval) := propLogic7 (TopologyByExample.CountableDenseHomogeneousSpace unitInterval) (DiscreteTopology unitInterval) h6 h7
-  have h8 : (TopologyByExample.LocallyArcConnectedSpace unitInterval) → (Cardinal.mk unitInterval < Cardinal.continuum) → (DiscreteTopology unitInterval) := by
+  have h8 : (TopologyByExample.LocallyInjectivelyPathConnectedSpace unitInterval) → (Cardinal.mk unitInterval < Cardinal.continuum) → (DiscreteTopology unitInterval) := by
     clear * -
     let X : Type _ := unitInterval
     intro h1 h2
-    let : TopologyByExample.LocallyArcConnectedSpace unitInterval := h1
+    let : TopologyByExample.LocallyInjectivelyPathConnectedSpace unitInterval := h1
     exact («conditional_rule.locally-arc-connected-less-than-continuum-implies-discrete» (X := X) (h2 := h2) : DiscreteTopology unitInterval)
-  have h3 : ¬(Cardinal.mk unitInterval < Cardinal.continuum) := propLogic21 (Cardinal.mk unitInterval < Cardinal.continuum) (DiscreteTopology unitInterval) (TopologyByExample.LocallyArcConnectedSpace unitInterval) h4 h5 h8
+  have h3 : ¬(Cardinal.mk unitInterval < Cardinal.continuum) := propLogic21 (Cardinal.mk unitInterval < Cardinal.continuum) (DiscreteTopology unitInterval) (TopologyByExample.LocallyInjectivelyPathConnectedSpace unitInterval) h4 h5 h8
   have h9 : Nonempty unitInterval := inferInstance
   have h10 : Nonempty unitInterval := inferInstance
   have h11 : ((Cardinal.mk (unitInterval × unitInterval) < Cardinal.continuum) ↔ (Cardinal.mk unitInterval < Cardinal.continuum) ∧ (Cardinal.mk unitInterval < Cardinal.continuum)) := by
@@ -9393,7 +9393,7 @@ example (branchAxiom1 : Cardinal.continuum.{0} = Cardinal.aleph 1) : Cardinal.mk
     let : TopologyByExample.FixedPointProperty TopologyByExample.CombSpace := h1
     exact («conditional_rule.fixed-point-property-implies-t0» (X := X) : T0Space TopologyByExample.CombSpace)
   have h11 : T0Space TopologyByExample.CombSpace := propLogic5 (TopologyByExample.FixedPointProperty TopologyByExample.CombSpace) (T0Space TopologyByExample.CombSpace) h12 h13
-  have h15 : TopologyByExample.ArcConnectedSpace TopologyByExample.CombSpace := TopologyByExample.CombSpace.arcConnectedSpace
+  have h15 : TopologyByExample.InjectivelyPathConnectedSpace TopologyByExample.CombSpace := TopologyByExample.CombSpace.injectivelyPathConnectedSpace
   have h17 : ¬(TopologyByExample.RigidSpace TopologyByExample.CombSpace) := TopologyByExample.PolishSpaces.combSpace_not_rigid
   have h18 : (Subsingleton TopologyByExample.CombSpace) → (TopologyByExample.RigidSpace TopologyByExample.CombSpace) := by
     clear * -
@@ -9402,13 +9402,13 @@ example (branchAxiom1 : Cardinal.continuum.{0} = Cardinal.aleph 1) : Cardinal.mk
     let : Subsingleton TopologyByExample.CombSpace := h1
     exact («conditional_rule.subsingleton-implies-rigid» (X := X) : TopologyByExample.RigidSpace TopologyByExample.CombSpace)
   have h16 : ¬(Subsingleton TopologyByExample.CombSpace) := propLogic7 (TopologyByExample.RigidSpace TopologyByExample.CombSpace) (Subsingleton TopologyByExample.CombSpace) h17 h18
-  have h19 : (TopologyByExample.ArcConnectedSpace TopologyByExample.CombSpace) → (Cardinal.mk TopologyByExample.CombSpace < Cardinal.continuum) → (Subsingleton TopologyByExample.CombSpace) := by
+  have h19 : (TopologyByExample.InjectivelyPathConnectedSpace TopologyByExample.CombSpace) → (Cardinal.mk TopologyByExample.CombSpace < Cardinal.continuum) → (Subsingleton TopologyByExample.CombSpace) := by
     clear * -
     let X : Type _ := TopologyByExample.CombSpace
     intro h1 h2
-    let : TopologyByExample.ArcConnectedSpace TopologyByExample.CombSpace := h1
+    let : TopologyByExample.InjectivelyPathConnectedSpace TopologyByExample.CombSpace := h1
     exact («conditional_rule.arc-connected-less-than-continuum-implies-subsingleton» (X := X) (h2 := h2) : Subsingleton TopologyByExample.CombSpace)
-  have h14 : ¬(Cardinal.mk TopologyByExample.CombSpace < Cardinal.continuum) := propLogic23 (TopologyByExample.ArcConnectedSpace TopologyByExample.CombSpace) (Cardinal.mk TopologyByExample.CombSpace < Cardinal.continuum) (Subsingleton TopologyByExample.CombSpace) h15 h16 h19
+  have h14 : ¬(Cardinal.mk TopologyByExample.CombSpace < Cardinal.continuum) := propLogic23 (TopologyByExample.InjectivelyPathConnectedSpace TopologyByExample.CombSpace) (Cardinal.mk TopologyByExample.CombSpace < Cardinal.continuum) (Subsingleton TopologyByExample.CombSpace) h15 h16 h19
   have h20 : (SecondCountableTopology TopologyByExample.CombSpace) → (T0Space TopologyByExample.CombSpace) → (¬(Cardinal.mk TopologyByExample.CombSpace < Cardinal.continuum)) → (Cardinal.mk TopologyByExample.CombSpace = Cardinal.continuum) := by
     clear * -
     let X : Type _ := TopologyByExample.CombSpace
@@ -9432,7 +9432,7 @@ set_option linter.unusedTactic false in
 -- Derived case of comb-space/cardinality-aleph-one under ~ch: false
 example (branchAxiom1 : ¬(Cardinal.continuum.{0} = Cardinal.aleph 1)) : ¬(Cardinal.mk TopologyByExample.CombSpace = Cardinal.aleph 1) := by
   classical
-  have h3 : TopologyByExample.ArcConnectedSpace TopologyByExample.CombSpace := TopologyByExample.CombSpace.arcConnectedSpace
+  have h3 : TopologyByExample.InjectivelyPathConnectedSpace TopologyByExample.CombSpace := TopologyByExample.CombSpace.injectivelyPathConnectedSpace
   have h5 : ¬(TopologyByExample.RigidSpace TopologyByExample.CombSpace) := TopologyByExample.PolishSpaces.combSpace_not_rigid
   have h6 : (Subsingleton TopologyByExample.CombSpace) → (TopologyByExample.RigidSpace TopologyByExample.CombSpace) := by
     clear * -
@@ -9441,13 +9441,13 @@ example (branchAxiom1 : ¬(Cardinal.continuum.{0} = Cardinal.aleph 1)) : ¬(Card
     let : Subsingleton TopologyByExample.CombSpace := h1
     exact («conditional_rule.subsingleton-implies-rigid» (X := X) : TopologyByExample.RigidSpace TopologyByExample.CombSpace)
   have h4 : ¬(Subsingleton TopologyByExample.CombSpace) := propLogic7 (TopologyByExample.RigidSpace TopologyByExample.CombSpace) (Subsingleton TopologyByExample.CombSpace) h5 h6
-  have h7 : (TopologyByExample.ArcConnectedSpace TopologyByExample.CombSpace) → (Cardinal.mk TopologyByExample.CombSpace < Cardinal.continuum) → (Subsingleton TopologyByExample.CombSpace) := by
+  have h7 : (TopologyByExample.InjectivelyPathConnectedSpace TopologyByExample.CombSpace) → (Cardinal.mk TopologyByExample.CombSpace < Cardinal.continuum) → (Subsingleton TopologyByExample.CombSpace) := by
     clear * -
     let X : Type _ := TopologyByExample.CombSpace
     intro h1 h2
-    let : TopologyByExample.ArcConnectedSpace TopologyByExample.CombSpace := h1
+    let : TopologyByExample.InjectivelyPathConnectedSpace TopologyByExample.CombSpace := h1
     exact («conditional_rule.arc-connected-less-than-continuum-implies-subsingleton» (X := X) (h2 := h2) : Subsingleton TopologyByExample.CombSpace)
-  have h2 : ¬(Cardinal.mk TopologyByExample.CombSpace < Cardinal.continuum) := propLogic23 (TopologyByExample.ArcConnectedSpace TopologyByExample.CombSpace) (Cardinal.mk TopologyByExample.CombSpace < Cardinal.continuum) (Subsingleton TopologyByExample.CombSpace) h3 h4 h7
+  have h2 : ¬(Cardinal.mk TopologyByExample.CombSpace < Cardinal.continuum) := propLogic23 (TopologyByExample.InjectivelyPathConnectedSpace TopologyByExample.CombSpace) (Cardinal.mk TopologyByExample.CombSpace < Cardinal.continuum) (Subsingleton TopologyByExample.CombSpace) h3 h4 h7
   have h8 : (Cardinal.mk TopologyByExample.CombSpace = Cardinal.aleph 1) → (Cardinal.mk TopologyByExample.CombSpace < Cardinal.continuum) := by
     clear * - branchAxiom1
     let a1 : ¬(Cardinal.continuum.{0} = Cardinal.aleph 1) := branchAxiom1
@@ -10435,14 +10435,14 @@ example (branchAxiom1 : ¬(Cardinal.continuum.{0} = Cardinal.aleph 1)) : ¬(Card
   classical
   have h4 : T2Space TopologyByExample.ConnectedEberleinComb.Space := TopologyByExample.ConnectedEberleinComb.t2Space
   have h5 : LocallyPathConnectedSpace TopologyByExample.ConnectedEberleinComb.Space := TopologyByExample.MediumCluster10.connectedEberleinComb_locallyPathConnectedSpace
-  have h6 : (T2Space TopologyByExample.ConnectedEberleinComb.Space) → (LocallyPathConnectedSpace TopologyByExample.ConnectedEberleinComb.Space) → (TopologyByExample.LocallyArcConnectedSpace TopologyByExample.ConnectedEberleinComb.Space) := by
+  have h6 : (T2Space TopologyByExample.ConnectedEberleinComb.Space) → (LocallyPathConnectedSpace TopologyByExample.ConnectedEberleinComb.Space) → (TopologyByExample.LocallyInjectivelyPathConnectedSpace TopologyByExample.ConnectedEberleinComb.Space) := by
     clear * -
     let X : Type _ := TopologyByExample.ConnectedEberleinComb.Space
     intro h1 h2
     let : T2Space TopologyByExample.ConnectedEberleinComb.Space := h1
     let : LocallyPathConnectedSpace TopologyByExample.ConnectedEberleinComb.Space := h2
-    exact («conditional_rule.hausdorff-locally-path-connected-implies-locally-arc-connected» (X := X) : TopologyByExample.LocallyArcConnectedSpace TopologyByExample.ConnectedEberleinComb.Space)
-  have h3 : TopologyByExample.LocallyArcConnectedSpace TopologyByExample.ConnectedEberleinComb.Space := propLogic37 (TopologyByExample.LocallyArcConnectedSpace TopologyByExample.ConnectedEberleinComb.Space) (LocallyPathConnectedSpace TopologyByExample.ConnectedEberleinComb.Space) (T2Space TopologyByExample.ConnectedEberleinComb.Space) h4 h5 h6
+    exact («conditional_rule.hausdorff-locally-path-connected-implies-locally-arc-connected» (X := X) : TopologyByExample.LocallyInjectivelyPathConnectedSpace TopologyByExample.ConnectedEberleinComb.Space)
+  have h3 : TopologyByExample.LocallyInjectivelyPathConnectedSpace TopologyByExample.ConnectedEberleinComb.Space := propLogic37 (TopologyByExample.LocallyInjectivelyPathConnectedSpace TopologyByExample.ConnectedEberleinComb.Space) (LocallyPathConnectedSpace TopologyByExample.ConnectedEberleinComb.Space) (T2Space TopologyByExample.ConnectedEberleinComb.Space) h4 h5 h6
   have h8 : ¬(∃ o : LinearOrder TopologyByExample.ConnectedEberleinComb.Space, @OrderTopology TopologyByExample.ConnectedEberleinComb.Space _ o.toPreorder) := TopologyByExample.ConnectedEberleinComb.not_linearlyOrderable
   have h9 : (DiscreteTopology TopologyByExample.ConnectedEberleinComb.Space) → (∃ o : LinearOrder TopologyByExample.ConnectedEberleinComb.Space, @OrderTopology TopologyByExample.ConnectedEberleinComb.Space _ o.toPreorder) := by
     clear * -
@@ -10451,13 +10451,13 @@ example (branchAxiom1 : ¬(Cardinal.continuum.{0} = Cardinal.aleph 1)) : ¬(Card
     let : DiscreteTopology TopologyByExample.ConnectedEberleinComb.Space := h1
     exact («conditional_rule.discrete-implies-linearly-orderable» (X := X) : ∃ o : LinearOrder TopologyByExample.ConnectedEberleinComb.Space, @OrderTopology TopologyByExample.ConnectedEberleinComb.Space _ o.toPreorder)
   have h7 : ¬(DiscreteTopology TopologyByExample.ConnectedEberleinComb.Space) := propLogic4 (DiscreteTopology TopologyByExample.ConnectedEberleinComb.Space) (∃ o : LinearOrder TopologyByExample.ConnectedEberleinComb.Space, @OrderTopology TopologyByExample.ConnectedEberleinComb.Space _ o.toPreorder) h8 h9
-  have h10 : (TopologyByExample.LocallyArcConnectedSpace TopologyByExample.ConnectedEberleinComb.Space) → (Cardinal.mk TopologyByExample.ConnectedEberleinComb.Space < Cardinal.continuum) → (DiscreteTopology TopologyByExample.ConnectedEberleinComb.Space) := by
+  have h10 : (TopologyByExample.LocallyInjectivelyPathConnectedSpace TopologyByExample.ConnectedEberleinComb.Space) → (Cardinal.mk TopologyByExample.ConnectedEberleinComb.Space < Cardinal.continuum) → (DiscreteTopology TopologyByExample.ConnectedEberleinComb.Space) := by
     clear * -
     let X : Type _ := TopologyByExample.ConnectedEberleinComb.Space
     intro h1 h2
-    let : TopologyByExample.LocallyArcConnectedSpace TopologyByExample.ConnectedEberleinComb.Space := h1
+    let : TopologyByExample.LocallyInjectivelyPathConnectedSpace TopologyByExample.ConnectedEberleinComb.Space := h1
     exact («conditional_rule.locally-arc-connected-less-than-continuum-implies-discrete» (X := X) (h2 := h2) : DiscreteTopology TopologyByExample.ConnectedEberleinComb.Space)
-  have h2 : ¬(Cardinal.mk TopologyByExample.ConnectedEberleinComb.Space < Cardinal.continuum) := propLogic21 (Cardinal.mk TopologyByExample.ConnectedEberleinComb.Space < Cardinal.continuum) (DiscreteTopology TopologyByExample.ConnectedEberleinComb.Space) (TopologyByExample.LocallyArcConnectedSpace TopologyByExample.ConnectedEberleinComb.Space) h3 h7 h10
+  have h2 : ¬(Cardinal.mk TopologyByExample.ConnectedEberleinComb.Space < Cardinal.continuum) := propLogic21 (Cardinal.mk TopologyByExample.ConnectedEberleinComb.Space < Cardinal.continuum) (DiscreteTopology TopologyByExample.ConnectedEberleinComb.Space) (TopologyByExample.LocallyInjectivelyPathConnectedSpace TopologyByExample.ConnectedEberleinComb.Space) h3 h7 h10
   have h11 : (Cardinal.mk TopologyByExample.ConnectedEberleinComb.Space = Cardinal.aleph 1) → (Cardinal.mk TopologyByExample.ConnectedEberleinComb.Space < Cardinal.continuum) := by
     clear * - branchAxiom1
     let a1 : ¬(Cardinal.continuum.{0} = Cardinal.aleph 1) := branchAxiom1
@@ -11236,17 +11236,17 @@ example (branchAxiom1 : ¬(Cardinal.continuum.{0} = Cardinal.aleph 1)) : ¬(Card
   classical
   have h5 : Nontrivial Bool := inferInstance
   let : Nontrivial Bool := h5
-  have h4 : ¬(TopologyByExample.ArcConnectedSpace (TopologyByExample.LineWithOrigins Bool)) := (by
+  have h4 : ¬(TopologyByExample.InjectivelyPathConnectedSpace (TopologyByExample.LineWithOrigins Bool)) := (by
   let I := Bool
   let h_nontrivial := h5
-  exact (TopologyByExample.not_arcConnectedSpace_lineWithOrigins))
-  have h6 : (Subsingleton (TopologyByExample.LineWithOrigins Bool)) → (TopologyByExample.ArcConnectedSpace (TopologyByExample.LineWithOrigins Bool)) := by
+  exact (TopologyByExample.not_injectivelyPathConnectedSpace_lineWithOrigins))
+  have h6 : (Subsingleton (TopologyByExample.LineWithOrigins Bool)) → (TopologyByExample.InjectivelyPathConnectedSpace (TopologyByExample.LineWithOrigins Bool)) := by
     clear * -
     let X : Type _ := TopologyByExample.LineWithOrigins Bool
     intro h1
     let : Subsingleton (TopologyByExample.LineWithOrigins Bool) := h1
-    exact («conditional_rule.subsingleton-implies-arc-connected» (X := X) : TopologyByExample.ArcConnectedSpace (TopologyByExample.LineWithOrigins Bool))
-  have h3 : ¬(Subsingleton (TopologyByExample.LineWithOrigins Bool)) := propLogic7 (TopologyByExample.ArcConnectedSpace (TopologyByExample.LineWithOrigins Bool)) (Subsingleton (TopologyByExample.LineWithOrigins Bool)) h4 h6
+    exact («conditional_rule.subsingleton-implies-arc-connected» (X := X) : TopologyByExample.InjectivelyPathConnectedSpace (TopologyByExample.LineWithOrigins Bool))
+  have h3 : ¬(Subsingleton (TopologyByExample.LineWithOrigins Bool)) := propLogic7 (TopologyByExample.InjectivelyPathConnectedSpace (TopologyByExample.LineWithOrigins Bool)) (Subsingleton (TopologyByExample.LineWithOrigins Bool)) h4 h6
   have h7 : (((Cardinal.mk (ℕ → TopologyByExample.LineWithOrigins Bool) < Cardinal.continuum) → (Subsingleton (TopologyByExample.LineWithOrigins Bool))) ∧ ((Subsingleton (TopologyByExample.LineWithOrigins Bool)) → (Cardinal.mk (ℕ → TopologyByExample.LineWithOrigins Bool) < Cardinal.continuum))) := by
     clear * -
     let X : Type _ := TopologyByExample.LineWithOrigins Bool
@@ -14386,7 +14386,7 @@ example (branchAxiom1 : Cardinal.continuum.{0} = Cardinal.aleph 1) : Cardinal.mk
     let : LindelofSpace TopologyByExample.ExtendedTopologistsSineCurve := h3
     exact («conditional_rule.first-countable-lindelof-cardinality» (X := X) : Cardinal.mk TopologyByExample.ExtendedTopologistsSineCurve ≤ Cardinal.continuum)
   have h3 : Cardinal.mk TopologyByExample.ExtendedTopologistsSineCurve ≤ Cardinal.continuum := propLogic14 (Cardinal.mk TopologyByExample.ExtendedTopologistsSineCurve ≤ Cardinal.continuum) (FirstCountableTopology TopologyByExample.ExtendedTopologistsSineCurve) (LindelofSpace TopologyByExample.ExtendedTopologistsSineCurve) (T2Space TopologyByExample.ExtendedTopologistsSineCurve) h4 h9 h14 h16
-  have h18 : TopologyByExample.ArcConnectedSpace TopologyByExample.ExtendedTopologistsSineCurve := TopologyByExample.ExtendedTopologistsSineCurve.arcConnectedSpace
+  have h18 : TopologyByExample.InjectivelyPathConnectedSpace TopologyByExample.ExtendedTopologistsSineCurve := TopologyByExample.ExtendedTopologistsSineCurve.injectivelyPathConnectedSpace
   have h20 : ¬(ContractibleSpace TopologyByExample.ExtendedTopologistsSineCurve) := TopologyByExample.PolishSpaces.extendedSineCurve_not_contractible
   have h21 : Nonempty TopologyByExample.ExtendedTopologistsSineCurve := inferInstance
   have h22 : (Subsingleton TopologyByExample.ExtendedTopologistsSineCurve) → (ContractibleSpace TopologyByExample.ExtendedTopologistsSineCurve) := by
@@ -14397,13 +14397,13 @@ example (branchAxiom1 : Cardinal.continuum.{0} = Cardinal.aleph 1) : Cardinal.mk
     let : Subsingleton TopologyByExample.ExtendedTopologistsSineCurve := h1
     exact («conditional_rule.nonempty-subsingleton-implies-contractible» (X := X) : ContractibleSpace TopologyByExample.ExtendedTopologistsSineCurve)
   have h19 : ¬(Subsingleton TopologyByExample.ExtendedTopologistsSineCurve) := propLogic7 (ContractibleSpace TopologyByExample.ExtendedTopologistsSineCurve) (Subsingleton TopologyByExample.ExtendedTopologistsSineCurve) h20 h22
-  have h23 : (TopologyByExample.ArcConnectedSpace TopologyByExample.ExtendedTopologistsSineCurve) → (Cardinal.mk TopologyByExample.ExtendedTopologistsSineCurve < Cardinal.continuum) → (Subsingleton TopologyByExample.ExtendedTopologistsSineCurve) := by
+  have h23 : (TopologyByExample.InjectivelyPathConnectedSpace TopologyByExample.ExtendedTopologistsSineCurve) → (Cardinal.mk TopologyByExample.ExtendedTopologistsSineCurve < Cardinal.continuum) → (Subsingleton TopologyByExample.ExtendedTopologistsSineCurve) := by
     clear * -
     let X : Type _ := TopologyByExample.ExtendedTopologistsSineCurve
     intro h1 h2
-    let : TopologyByExample.ArcConnectedSpace TopologyByExample.ExtendedTopologistsSineCurve := h1
+    let : TopologyByExample.InjectivelyPathConnectedSpace TopologyByExample.ExtendedTopologistsSineCurve := h1
     exact («conditional_rule.arc-connected-less-than-continuum-implies-subsingleton» (X := X) (h2 := h2) : Subsingleton TopologyByExample.ExtendedTopologistsSineCurve)
-  have h17 : ¬(Cardinal.mk TopologyByExample.ExtendedTopologistsSineCurve < Cardinal.continuum) := propLogic23 (TopologyByExample.ArcConnectedSpace TopologyByExample.ExtendedTopologistsSineCurve) (Cardinal.mk TopologyByExample.ExtendedTopologistsSineCurve < Cardinal.continuum) (Subsingleton TopologyByExample.ExtendedTopologistsSineCurve) h18 h19 h23
+  have h17 : ¬(Cardinal.mk TopologyByExample.ExtendedTopologistsSineCurve < Cardinal.continuum) := propLogic23 (TopologyByExample.InjectivelyPathConnectedSpace TopologyByExample.ExtendedTopologistsSineCurve) (Cardinal.mk TopologyByExample.ExtendedTopologistsSineCurve < Cardinal.continuum) (Subsingleton TopologyByExample.ExtendedTopologistsSineCurve) h18 h19 h23
   have h24 : (Cardinal.mk TopologyByExample.ExtendedTopologistsSineCurve ≤ Cardinal.continuum) → (¬(Cardinal.mk TopologyByExample.ExtendedTopologistsSineCurve < Cardinal.continuum)) → (Cardinal.mk TopologyByExample.ExtendedTopologistsSineCurve = Cardinal.continuum) := by
     clear * -
     let X : Type _ := TopologyByExample.ExtendedTopologistsSineCurve
@@ -14425,7 +14425,7 @@ set_option linter.unusedTactic false in
 -- Derived case of extended-topologists-sine-curve/cardinality-aleph-one under ~ch: false
 example (branchAxiom1 : ¬(Cardinal.continuum.{0} = Cardinal.aleph 1)) : ¬(Cardinal.mk TopologyByExample.ExtendedTopologistsSineCurve = Cardinal.aleph 1) := by
   classical
-  have h3 : TopologyByExample.ArcConnectedSpace TopologyByExample.ExtendedTopologistsSineCurve := TopologyByExample.ExtendedTopologistsSineCurve.arcConnectedSpace
+  have h3 : TopologyByExample.InjectivelyPathConnectedSpace TopologyByExample.ExtendedTopologistsSineCurve := TopologyByExample.ExtendedTopologistsSineCurve.injectivelyPathConnectedSpace
   have h5 : ¬(ContractibleSpace TopologyByExample.ExtendedTopologistsSineCurve) := TopologyByExample.PolishSpaces.extendedSineCurve_not_contractible
   have h6 : Nonempty TopologyByExample.ExtendedTopologistsSineCurve := inferInstance
   have h7 : (Subsingleton TopologyByExample.ExtendedTopologistsSineCurve) → (ContractibleSpace TopologyByExample.ExtendedTopologistsSineCurve) := by
@@ -14436,13 +14436,13 @@ example (branchAxiom1 : ¬(Cardinal.continuum.{0} = Cardinal.aleph 1)) : ¬(Card
     let : Subsingleton TopologyByExample.ExtendedTopologistsSineCurve := h1
     exact («conditional_rule.nonempty-subsingleton-implies-contractible» (X := X) : ContractibleSpace TopologyByExample.ExtendedTopologistsSineCurve)
   have h4 : ¬(Subsingleton TopologyByExample.ExtendedTopologistsSineCurve) := propLogic7 (ContractibleSpace TopologyByExample.ExtendedTopologistsSineCurve) (Subsingleton TopologyByExample.ExtendedTopologistsSineCurve) h5 h7
-  have h8 : (TopologyByExample.ArcConnectedSpace TopologyByExample.ExtendedTopologistsSineCurve) → (Cardinal.mk TopologyByExample.ExtendedTopologistsSineCurve < Cardinal.continuum) → (Subsingleton TopologyByExample.ExtendedTopologistsSineCurve) := by
+  have h8 : (TopologyByExample.InjectivelyPathConnectedSpace TopologyByExample.ExtendedTopologistsSineCurve) → (Cardinal.mk TopologyByExample.ExtendedTopologistsSineCurve < Cardinal.continuum) → (Subsingleton TopologyByExample.ExtendedTopologistsSineCurve) := by
     clear * -
     let X : Type _ := TopologyByExample.ExtendedTopologistsSineCurve
     intro h1 h2
-    let : TopologyByExample.ArcConnectedSpace TopologyByExample.ExtendedTopologistsSineCurve := h1
+    let : TopologyByExample.InjectivelyPathConnectedSpace TopologyByExample.ExtendedTopologistsSineCurve := h1
     exact («conditional_rule.arc-connected-less-than-continuum-implies-subsingleton» (X := X) (h2 := h2) : Subsingleton TopologyByExample.ExtendedTopologistsSineCurve)
-  have h2 : ¬(Cardinal.mk TopologyByExample.ExtendedTopologistsSineCurve < Cardinal.continuum) := propLogic23 (TopologyByExample.ArcConnectedSpace TopologyByExample.ExtendedTopologistsSineCurve) (Cardinal.mk TopologyByExample.ExtendedTopologistsSineCurve < Cardinal.continuum) (Subsingleton TopologyByExample.ExtendedTopologistsSineCurve) h3 h4 h8
+  have h2 : ¬(Cardinal.mk TopologyByExample.ExtendedTopologistsSineCurve < Cardinal.continuum) := propLogic23 (TopologyByExample.InjectivelyPathConnectedSpace TopologyByExample.ExtendedTopologistsSineCurve) (Cardinal.mk TopologyByExample.ExtendedTopologistsSineCurve < Cardinal.continuum) (Subsingleton TopologyByExample.ExtendedTopologistsSineCurve) h3 h4 h8
   have h9 : (Cardinal.mk TopologyByExample.ExtendedTopologistsSineCurve = Cardinal.aleph 1) → (Cardinal.mk TopologyByExample.ExtendedTopologistsSineCurve < Cardinal.continuum) := by
     clear * - branchAxiom1
     let a1 : ¬(Cardinal.continuum.{0} = Cardinal.aleph 1) := branchAxiom1
@@ -17361,7 +17361,7 @@ example (branchAxiom1 : Cardinal.continuum.{0} = Cardinal.aleph 1) : Cardinal.mk
     let : T1Space (Set.Ico (0 : ℝ) 1) := h1
     exact («conditional_rule.t1-implies-t0» (X := X) : T0Space (Set.Ico (0 : ℝ) 1))
   have h6 : T0Space (Set.Ico (0 : ℝ) 1) := propLogic1 (T0Space (Set.Ico (0 : ℝ) 1)) (T1Space (Set.Ico (0 : ℝ) 1)) h7 h12
-  have h14 : TopologyByExample.ArcConnectedSpace (Set.Ico (0 : ℝ) 1) := TopologyByExample.arcConnectedSpace_halfOpenInterval
+  have h14 : TopologyByExample.InjectivelyPathConnectedSpace (Set.Ico (0 : ℝ) 1) := TopologyByExample.injectivelyPathConnectedSpace_halfOpenInterval
   have h16 : ¬(TopologyByExample.FixedPointProperty (Set.Ico (0 : ℝ) 1)) := TopologyByExample.PolishSpaces.halfOpenInterval_not_fixedPointProperty
   have h17 : Nonempty (Set.Ico (0 : ℝ) 1) := TopologyByExample.HalfOpenInterval.nonempty
   have h18 : (Subsingleton (Set.Ico (0 : ℝ) 1)) → (TopologyByExample.FixedPointProperty (Set.Ico (0 : ℝ) 1)) := by
@@ -17372,13 +17372,13 @@ example (branchAxiom1 : Cardinal.continuum.{0} = Cardinal.aleph 1) : Cardinal.mk
     let : Subsingleton (Set.Ico (0 : ℝ) 1) := h1
     exact («conditional_rule.nonempty-subsingleton-implies-fixed-point-property» (X := X) : TopologyByExample.FixedPointProperty (Set.Ico (0 : ℝ) 1))
   have h15 : ¬(Subsingleton (Set.Ico (0 : ℝ) 1)) := propLogic7 (TopologyByExample.FixedPointProperty (Set.Ico (0 : ℝ) 1)) (Subsingleton (Set.Ico (0 : ℝ) 1)) h16 h18
-  have h19 : (TopologyByExample.ArcConnectedSpace (Set.Ico (0 : ℝ) 1)) → (Cardinal.mk (Set.Ico (0 : ℝ) 1) < Cardinal.continuum) → (Subsingleton (Set.Ico (0 : ℝ) 1)) := by
+  have h19 : (TopologyByExample.InjectivelyPathConnectedSpace (Set.Ico (0 : ℝ) 1)) → (Cardinal.mk (Set.Ico (0 : ℝ) 1) < Cardinal.continuum) → (Subsingleton (Set.Ico (0 : ℝ) 1)) := by
     clear * -
     let X : Type _ := Set.Ico (0 : ℝ) 1
     intro h1 h2
-    let : TopologyByExample.ArcConnectedSpace (Set.Ico (0 : ℝ) 1) := h1
+    let : TopologyByExample.InjectivelyPathConnectedSpace (Set.Ico (0 : ℝ) 1) := h1
     exact («conditional_rule.arc-connected-less-than-continuum-implies-subsingleton» (X := X) (h2 := h2) : Subsingleton (Set.Ico (0 : ℝ) 1))
-  have h13 : ¬(Cardinal.mk (Set.Ico (0 : ℝ) 1) < Cardinal.continuum) := propLogic23 (TopologyByExample.ArcConnectedSpace (Set.Ico (0 : ℝ) 1)) (Cardinal.mk (Set.Ico (0 : ℝ) 1) < Cardinal.continuum) (Subsingleton (Set.Ico (0 : ℝ) 1)) h14 h15 h19
+  have h13 : ¬(Cardinal.mk (Set.Ico (0 : ℝ) 1) < Cardinal.continuum) := propLogic23 (TopologyByExample.InjectivelyPathConnectedSpace (Set.Ico (0 : ℝ) 1)) (Cardinal.mk (Set.Ico (0 : ℝ) 1) < Cardinal.continuum) (Subsingleton (Set.Ico (0 : ℝ) 1)) h14 h15 h19
   have h20 : (SecondCountableTopology (Set.Ico (0 : ℝ) 1)) → (T0Space (Set.Ico (0 : ℝ) 1)) → (¬(Cardinal.mk (Set.Ico (0 : ℝ) 1) < Cardinal.continuum)) → (Cardinal.mk (Set.Ico (0 : ℝ) 1) = Cardinal.continuum) := by
     clear * -
     let X : Type _ := Set.Ico (0 : ℝ) 1
@@ -17402,7 +17402,7 @@ set_option linter.unusedTactic false in
 -- Derived case of half-open-interval/cardinality-aleph-one under ~ch: false
 example (branchAxiom1 : ¬(Cardinal.continuum.{0} = Cardinal.aleph 1)) : ¬(Cardinal.mk (Set.Ico (0 : ℝ) 1) = Cardinal.aleph 1) := by
   classical
-  have h3 : TopologyByExample.ArcConnectedSpace (Set.Ico (0 : ℝ) 1) := TopologyByExample.arcConnectedSpace_halfOpenInterval
+  have h3 : TopologyByExample.InjectivelyPathConnectedSpace (Set.Ico (0 : ℝ) 1) := TopologyByExample.injectivelyPathConnectedSpace_halfOpenInterval
   have h5 : ¬(TopologyByExample.FixedPointProperty (Set.Ico (0 : ℝ) 1)) := TopologyByExample.PolishSpaces.halfOpenInterval_not_fixedPointProperty
   have h6 : Nonempty (Set.Ico (0 : ℝ) 1) := TopologyByExample.HalfOpenInterval.nonempty
   have h7 : (Subsingleton (Set.Ico (0 : ℝ) 1)) → (TopologyByExample.FixedPointProperty (Set.Ico (0 : ℝ) 1)) := by
@@ -17413,13 +17413,13 @@ example (branchAxiom1 : ¬(Cardinal.continuum.{0} = Cardinal.aleph 1)) : ¬(Card
     let : Subsingleton (Set.Ico (0 : ℝ) 1) := h1
     exact («conditional_rule.nonempty-subsingleton-implies-fixed-point-property» (X := X) : TopologyByExample.FixedPointProperty (Set.Ico (0 : ℝ) 1))
   have h4 : ¬(Subsingleton (Set.Ico (0 : ℝ) 1)) := propLogic7 (TopologyByExample.FixedPointProperty (Set.Ico (0 : ℝ) 1)) (Subsingleton (Set.Ico (0 : ℝ) 1)) h5 h7
-  have h8 : (TopologyByExample.ArcConnectedSpace (Set.Ico (0 : ℝ) 1)) → (Cardinal.mk (Set.Ico (0 : ℝ) 1) < Cardinal.continuum) → (Subsingleton (Set.Ico (0 : ℝ) 1)) := by
+  have h8 : (TopologyByExample.InjectivelyPathConnectedSpace (Set.Ico (0 : ℝ) 1)) → (Cardinal.mk (Set.Ico (0 : ℝ) 1) < Cardinal.continuum) → (Subsingleton (Set.Ico (0 : ℝ) 1)) := by
     clear * -
     let X : Type _ := Set.Ico (0 : ℝ) 1
     intro h1 h2
-    let : TopologyByExample.ArcConnectedSpace (Set.Ico (0 : ℝ) 1) := h1
+    let : TopologyByExample.InjectivelyPathConnectedSpace (Set.Ico (0 : ℝ) 1) := h1
     exact («conditional_rule.arc-connected-less-than-continuum-implies-subsingleton» (X := X) (h2 := h2) : Subsingleton (Set.Ico (0 : ℝ) 1))
-  have h2 : ¬(Cardinal.mk (Set.Ico (0 : ℝ) 1) < Cardinal.continuum) := propLogic23 (TopologyByExample.ArcConnectedSpace (Set.Ico (0 : ℝ) 1)) (Cardinal.mk (Set.Ico (0 : ℝ) 1) < Cardinal.continuum) (Subsingleton (Set.Ico (0 : ℝ) 1)) h3 h4 h8
+  have h2 : ¬(Cardinal.mk (Set.Ico (0 : ℝ) 1) < Cardinal.continuum) := propLogic23 (TopologyByExample.InjectivelyPathConnectedSpace (Set.Ico (0 : ℝ) 1)) (Cardinal.mk (Set.Ico (0 : ℝ) 1) < Cardinal.continuum) (Subsingleton (Set.Ico (0 : ℝ) 1)) h3 h4 h8
   have h9 : (Cardinal.mk (Set.Ico (0 : ℝ) 1) = Cardinal.aleph 1) → (Cardinal.mk (Set.Ico (0 : ℝ) 1) < Cardinal.continuum) := by
     clear * - branchAxiom1
     let a1 : ¬(Cardinal.continuum.{0} = Cardinal.aleph 1) := branchAxiom1
@@ -18226,7 +18226,7 @@ example (branchAxiom1 : Cardinal.continuum.{0} = Cardinal.aleph 1) : Cardinal.mk
     let : TopologyByExample.FixedPointProperty unitInterval := h1
     exact («conditional_rule.fixed-point-property-implies-t0» (X := X) : T0Space unitInterval)
   have h7 : T0Space unitInterval := propLogic5 (TopologyByExample.FixedPointProperty unitInterval) (T0Space unitInterval) h8 h9
-  have h11 : TopologyByExample.LocallyArcConnectedSpace unitInterval := TopologyByExample.locallyArcConnectedSpace_unitInterval
+  have h11 : TopologyByExample.LocallyInjectivelyPathConnectedSpace unitInterval := TopologyByExample.locallyInjectivelyPathConnectedSpace_unitInterval
   have h13 : ¬(TopologyByExample.CountableDenseHomogeneousSpace unitInterval) := TopologyByExample.PolishSpaces.unitInterval_not_countableDenseHomogeneous
   have h14 : (DiscreteTopology unitInterval) → (TopologyByExample.CountableDenseHomogeneousSpace unitInterval) := by
     clear * -
@@ -18235,13 +18235,13 @@ example (branchAxiom1 : Cardinal.continuum.{0} = Cardinal.aleph 1) : Cardinal.mk
     let : DiscreteTopology unitInterval := h1
     exact («conditional_rule.discrete-implies-countable-dense-homogeneous» (X := X) : TopologyByExample.CountableDenseHomogeneousSpace unitInterval)
   have h12 : ¬(DiscreteTopology unitInterval) := propLogic7 (TopologyByExample.CountableDenseHomogeneousSpace unitInterval) (DiscreteTopology unitInterval) h13 h14
-  have h15 : (TopologyByExample.LocallyArcConnectedSpace unitInterval) → (Cardinal.mk unitInterval < Cardinal.continuum) → (DiscreteTopology unitInterval) := by
+  have h15 : (TopologyByExample.LocallyInjectivelyPathConnectedSpace unitInterval) → (Cardinal.mk unitInterval < Cardinal.continuum) → (DiscreteTopology unitInterval) := by
     clear * -
     let X : Type _ := unitInterval
     intro h1 h2
-    let : TopologyByExample.LocallyArcConnectedSpace unitInterval := h1
+    let : TopologyByExample.LocallyInjectivelyPathConnectedSpace unitInterval := h1
     exact («conditional_rule.locally-arc-connected-less-than-continuum-implies-discrete» (X := X) (h2 := h2) : DiscreteTopology unitInterval)
-  have h10 : ¬(Cardinal.mk unitInterval < Cardinal.continuum) := propLogic21 (Cardinal.mk unitInterval < Cardinal.continuum) (DiscreteTopology unitInterval) (TopologyByExample.LocallyArcConnectedSpace unitInterval) h11 h12 h15
+  have h10 : ¬(Cardinal.mk unitInterval < Cardinal.continuum) := propLogic21 (Cardinal.mk unitInterval < Cardinal.continuum) (DiscreteTopology unitInterval) (TopologyByExample.LocallyInjectivelyPathConnectedSpace unitInterval) h11 h12 h15
   have h16 : (SecondCountableTopology unitInterval) → (T0Space unitInterval) → (¬(Cardinal.mk unitInterval < Cardinal.continuum)) → (Cardinal.mk unitInterval = Cardinal.continuum) := by
     clear * -
     let X : Type _ := unitInterval
@@ -20167,7 +20167,7 @@ example (branchAxiom1 : Cardinal.continuum.{0} = Cardinal.aleph 1) : Cardinal.mk
     let : TopologyByExample.FixedPointProperty unitInterval := h1
     exact («conditional_rule.fixed-point-property-implies-t0» (X := X) : T0Space unitInterval)
   have h52 : T0Space unitInterval := propLogic5 (TopologyByExample.FixedPointProperty unitInterval) (T0Space unitInterval) h53 h54
-  have h56 : TopologyByExample.LocallyArcConnectedSpace unitInterval := TopologyByExample.locallyArcConnectedSpace_unitInterval
+  have h56 : TopologyByExample.LocallyInjectivelyPathConnectedSpace unitInterval := TopologyByExample.locallyInjectivelyPathConnectedSpace_unitInterval
   have h58 : ¬(TopologyByExample.CountableDenseHomogeneousSpace unitInterval) := TopologyByExample.PolishSpaces.unitInterval_not_countableDenseHomogeneous
   have h59 : (DiscreteTopology unitInterval) → (TopologyByExample.CountableDenseHomogeneousSpace unitInterval) := by
     clear * -
@@ -20176,13 +20176,13 @@ example (branchAxiom1 : Cardinal.continuum.{0} = Cardinal.aleph 1) : Cardinal.mk
     let : DiscreteTopology unitInterval := h1
     exact («conditional_rule.discrete-implies-countable-dense-homogeneous» (X := X) : TopologyByExample.CountableDenseHomogeneousSpace unitInterval)
   have h57 : ¬(DiscreteTopology unitInterval) := propLogic7 (TopologyByExample.CountableDenseHomogeneousSpace unitInterval) (DiscreteTopology unitInterval) h58 h59
-  have h60 : (TopologyByExample.LocallyArcConnectedSpace unitInterval) → (Cardinal.mk unitInterval < Cardinal.continuum) → (DiscreteTopology unitInterval) := by
+  have h60 : (TopologyByExample.LocallyInjectivelyPathConnectedSpace unitInterval) → (Cardinal.mk unitInterval < Cardinal.continuum) → (DiscreteTopology unitInterval) := by
     clear * -
     let X : Type _ := unitInterval
     intro h1 h2
-    let : TopologyByExample.LocallyArcConnectedSpace unitInterval := h1
+    let : TopologyByExample.LocallyInjectivelyPathConnectedSpace unitInterval := h1
     exact («conditional_rule.locally-arc-connected-less-than-continuum-implies-discrete» (X := X) (h2 := h2) : DiscreteTopology unitInterval)
-  have h55 : ¬(Cardinal.mk unitInterval < Cardinal.continuum) := propLogic21 (Cardinal.mk unitInterval < Cardinal.continuum) (DiscreteTopology unitInterval) (TopologyByExample.LocallyArcConnectedSpace unitInterval) h56 h57 h60
+  have h55 : ¬(Cardinal.mk unitInterval < Cardinal.continuum) := propLogic21 (Cardinal.mk unitInterval < Cardinal.continuum) (DiscreteTopology unitInterval) (TopologyByExample.LocallyInjectivelyPathConnectedSpace unitInterval) h56 h57 h60
   have h61 : (SecondCountableTopology unitInterval) → (T0Space unitInterval) → (¬(Cardinal.mk unitInterval < Cardinal.continuum)) → (Cardinal.mk unitInterval = Cardinal.continuum) := by
     clear * -
     let X : Type _ := unitInterval
@@ -20654,7 +20654,7 @@ example (branchAxiom1 : Cardinal.continuum.{0} = Cardinal.aleph 1) : Cardinal.mk
     let : TopologyByExample.FixedPointProperty unitInterval := h1
     exact («conditional_rule.fixed-point-property-implies-t0» (X := X) : T0Space unitInterval)
   have h55 : T0Space unitInterval := propLogic5 (TopologyByExample.FixedPointProperty unitInterval) (T0Space unitInterval) h56 h57
-  have h59 : TopologyByExample.LocallyArcConnectedSpace unitInterval := TopologyByExample.locallyArcConnectedSpace_unitInterval
+  have h59 : TopologyByExample.LocallyInjectivelyPathConnectedSpace unitInterval := TopologyByExample.locallyInjectivelyPathConnectedSpace_unitInterval
   have h61 : ¬(TopologyByExample.CountableDenseHomogeneousSpace unitInterval) := TopologyByExample.PolishSpaces.unitInterval_not_countableDenseHomogeneous
   have h62 : (DiscreteTopology unitInterval) → (TopologyByExample.CountableDenseHomogeneousSpace unitInterval) := by
     clear * -
@@ -20663,13 +20663,13 @@ example (branchAxiom1 : Cardinal.continuum.{0} = Cardinal.aleph 1) : Cardinal.mk
     let : DiscreteTopology unitInterval := h1
     exact («conditional_rule.discrete-implies-countable-dense-homogeneous» (X := X) : TopologyByExample.CountableDenseHomogeneousSpace unitInterval)
   have h60 : ¬(DiscreteTopology unitInterval) := propLogic7 (TopologyByExample.CountableDenseHomogeneousSpace unitInterval) (DiscreteTopology unitInterval) h61 h62
-  have h63 : (TopologyByExample.LocallyArcConnectedSpace unitInterval) → (Cardinal.mk unitInterval < Cardinal.continuum) → (DiscreteTopology unitInterval) := by
+  have h63 : (TopologyByExample.LocallyInjectivelyPathConnectedSpace unitInterval) → (Cardinal.mk unitInterval < Cardinal.continuum) → (DiscreteTopology unitInterval) := by
     clear * -
     let X : Type _ := unitInterval
     intro h1 h2
-    let : TopologyByExample.LocallyArcConnectedSpace unitInterval := h1
+    let : TopologyByExample.LocallyInjectivelyPathConnectedSpace unitInterval := h1
     exact («conditional_rule.locally-arc-connected-less-than-continuum-implies-discrete» (X := X) (h2 := h2) : DiscreteTopology unitInterval)
-  have h58 : ¬(Cardinal.mk unitInterval < Cardinal.continuum) := propLogic21 (Cardinal.mk unitInterval < Cardinal.continuum) (DiscreteTopology unitInterval) (TopologyByExample.LocallyArcConnectedSpace unitInterval) h59 h60 h63
+  have h58 : ¬(Cardinal.mk unitInterval < Cardinal.continuum) := propLogic21 (Cardinal.mk unitInterval < Cardinal.continuum) (DiscreteTopology unitInterval) (TopologyByExample.LocallyInjectivelyPathConnectedSpace unitInterval) h59 h60 h63
   have h64 : (SecondCountableTopology unitInterval) → (T0Space unitInterval) → (¬(Cardinal.mk unitInterval < Cardinal.continuum)) → (Cardinal.mk unitInterval = Cardinal.continuum) := by
     clear * -
     let X : Type _ := unitInterval
@@ -20980,7 +20980,7 @@ example (branchAxiom1 : Cardinal.continuum.{0} = Cardinal.aleph 1) : Cardinal.mk
     let : TopologyByExample.FixedPointProperty unitInterval := h1
     exact («conditional_rule.fixed-point-property-implies-t0» (X := X) : T0Space unitInterval)
   have h31 : T0Space unitInterval := propLogic5 (TopologyByExample.FixedPointProperty unitInterval) (T0Space unitInterval) h32 h33
-  have h35 : TopologyByExample.LocallyArcConnectedSpace unitInterval := TopologyByExample.locallyArcConnectedSpace_unitInterval
+  have h35 : TopologyByExample.LocallyInjectivelyPathConnectedSpace unitInterval := TopologyByExample.locallyInjectivelyPathConnectedSpace_unitInterval
   have h37 : ¬(TopologyByExample.CountableDenseHomogeneousSpace unitInterval) := TopologyByExample.PolishSpaces.unitInterval_not_countableDenseHomogeneous
   have h38 : (DiscreteTopology unitInterval) → (TopologyByExample.CountableDenseHomogeneousSpace unitInterval) := by
     clear * -
@@ -20989,13 +20989,13 @@ example (branchAxiom1 : Cardinal.continuum.{0} = Cardinal.aleph 1) : Cardinal.mk
     let : DiscreteTopology unitInterval := h1
     exact («conditional_rule.discrete-implies-countable-dense-homogeneous» (X := X) : TopologyByExample.CountableDenseHomogeneousSpace unitInterval)
   have h36 : ¬(DiscreteTopology unitInterval) := propLogic7 (TopologyByExample.CountableDenseHomogeneousSpace unitInterval) (DiscreteTopology unitInterval) h37 h38
-  have h39 : (TopologyByExample.LocallyArcConnectedSpace unitInterval) → (Cardinal.mk unitInterval < Cardinal.continuum) → (DiscreteTopology unitInterval) := by
+  have h39 : (TopologyByExample.LocallyInjectivelyPathConnectedSpace unitInterval) → (Cardinal.mk unitInterval < Cardinal.continuum) → (DiscreteTopology unitInterval) := by
     clear * -
     let X : Type _ := unitInterval
     intro h1 h2
-    let : TopologyByExample.LocallyArcConnectedSpace unitInterval := h1
+    let : TopologyByExample.LocallyInjectivelyPathConnectedSpace unitInterval := h1
     exact («conditional_rule.locally-arc-connected-less-than-continuum-implies-discrete» (X := X) (h2 := h2) : DiscreteTopology unitInterval)
-  have h34 : ¬(Cardinal.mk unitInterval < Cardinal.continuum) := propLogic21 (Cardinal.mk unitInterval < Cardinal.continuum) (DiscreteTopology unitInterval) (TopologyByExample.LocallyArcConnectedSpace unitInterval) h35 h36 h39
+  have h34 : ¬(Cardinal.mk unitInterval < Cardinal.continuum) := propLogic21 (Cardinal.mk unitInterval < Cardinal.continuum) (DiscreteTopology unitInterval) (TopologyByExample.LocallyInjectivelyPathConnectedSpace unitInterval) h35 h36 h39
   have h40 : (SecondCountableTopology unitInterval) → (T0Space unitInterval) → (¬(Cardinal.mk unitInterval < Cardinal.continuum)) → (Cardinal.mk unitInterval = Cardinal.continuum) := by
     clear * -
     let X : Type _ := unitInterval
@@ -23253,14 +23253,14 @@ set_option linter.unusedTactic false in
 -- Derived case of mixed-ray/cardinality-aleph-one under ~ch: false
 example (branchAxiom1 : ¬(Cardinal.continuum.{0} = Cardinal.aleph 1)) : ¬(Cardinal.mk TopologyByExample.MixedRay = Cardinal.aleph 1) := by
   classical
-  have h5 : TopologyByExample.ArcConnectedSpace TopologyByExample.MixedRay := inferInstance
-  have h6 : (TopologyByExample.ArcConnectedSpace TopologyByExample.MixedRay) → (TopologyByExample.PathPreconnectedSpace TopologyByExample.MixedRay) := by
+  have h5 : TopologyByExample.InjectivelyPathConnectedSpace TopologyByExample.MixedRay := inferInstance
+  have h6 : (TopologyByExample.InjectivelyPathConnectedSpace TopologyByExample.MixedRay) → (TopologyByExample.PathPreconnectedSpace TopologyByExample.MixedRay) := by
     clear * -
     let X : Type _ := TopologyByExample.MixedRay
     intro h1
-    let : TopologyByExample.ArcConnectedSpace TopologyByExample.MixedRay := h1
+    let : TopologyByExample.InjectivelyPathConnectedSpace TopologyByExample.MixedRay := h1
     exact («conditional_rule.arc-connected-implies-path-connected» (X := X) : TopologyByExample.PathPreconnectedSpace TopologyByExample.MixedRay)
-  have h4 : TopologyByExample.PathPreconnectedSpace TopologyByExample.MixedRay := propLogic5 (TopologyByExample.ArcConnectedSpace TopologyByExample.MixedRay) (TopologyByExample.PathPreconnectedSpace TopologyByExample.MixedRay) h5 h6
+  have h4 : TopologyByExample.PathPreconnectedSpace TopologyByExample.MixedRay := propLogic5 (TopologyByExample.InjectivelyPathConnectedSpace TopologyByExample.MixedRay) (TopologyByExample.PathPreconnectedSpace TopologyByExample.MixedRay) h5 h6
   have h7 : (TopologyByExample.PathPreconnectedSpace TopologyByExample.MixedRay) → (PreconnectedSpace TopologyByExample.MixedRay) := by
     clear * -
     let X : Type _ := TopologyByExample.MixedRay
@@ -25428,7 +25428,7 @@ example (branchAxiom1 : Cardinal.continuum.{0} = Cardinal.aleph 1) : Cardinal.mk
   classical
   have h3 : SecondCountableTopology TopologyByExample.OpenNatSierpinskiCircle := TopologyByExample.MediumCluster5MainClosures.OpenNatSierpinskiCircleClosures.secondCountableTopology
   have h4 : T0Space TopologyByExample.OpenNatSierpinskiCircle := TopologyByExample.OpenNatSierpinskiCircle.t0Space
-  have h6 : TopologyByExample.ArcConnectedSpace TopologyByExample.OpenNatSierpinskiCircle := TopologyByExample.OpenNatSierpinskiCircle.arcConnectedSpace
+  have h6 : TopologyByExample.InjectivelyPathConnectedSpace TopologyByExample.OpenNatSierpinskiCircle := TopologyByExample.OpenNatSierpinskiCircle.injectivelyPathConnectedSpace
   have h9 : ¬(ExtremallyDisconnected TopologyByExample.OpenNatSierpinskiCircle) := TopologyByExample.MediumCluster5MainClosures.OpenNatSierpinskiCircleClosures.not_extremallyDisconnected
   have h10 : (DiscreteTopology TopologyByExample.OpenNatSierpinskiCircle) → (ExtremallyDisconnected TopologyByExample.OpenNatSierpinskiCircle) := by
     clear * -
@@ -25444,13 +25444,13 @@ example (branchAxiom1 : Cardinal.continuum.{0} = Cardinal.aleph 1) : Cardinal.mk
     let : Subsingleton TopologyByExample.OpenNatSierpinskiCircle := h1
     exact («conditional_rule.subsingleton-implies-discrete» (X := X) : DiscreteTopology TopologyByExample.OpenNatSierpinskiCircle)
   have h7 : ¬(Subsingleton TopologyByExample.OpenNatSierpinskiCircle) := propLogic7 (DiscreteTopology TopologyByExample.OpenNatSierpinskiCircle) (Subsingleton TopologyByExample.OpenNatSierpinskiCircle) h8 h11
-  have h12 : (TopologyByExample.ArcConnectedSpace TopologyByExample.OpenNatSierpinskiCircle) → (Cardinal.mk TopologyByExample.OpenNatSierpinskiCircle < Cardinal.continuum) → (Subsingleton TopologyByExample.OpenNatSierpinskiCircle) := by
+  have h12 : (TopologyByExample.InjectivelyPathConnectedSpace TopologyByExample.OpenNatSierpinskiCircle) → (Cardinal.mk TopologyByExample.OpenNatSierpinskiCircle < Cardinal.continuum) → (Subsingleton TopologyByExample.OpenNatSierpinskiCircle) := by
     clear * -
     let X : Type _ := TopologyByExample.OpenNatSierpinskiCircle
     intro h1 h2
-    let : TopologyByExample.ArcConnectedSpace TopologyByExample.OpenNatSierpinskiCircle := h1
+    let : TopologyByExample.InjectivelyPathConnectedSpace TopologyByExample.OpenNatSierpinskiCircle := h1
     exact («conditional_rule.arc-connected-less-than-continuum-implies-subsingleton» (X := X) (h2 := h2) : Subsingleton TopologyByExample.OpenNatSierpinskiCircle)
-  have h5 : ¬(Cardinal.mk TopologyByExample.OpenNatSierpinskiCircle < Cardinal.continuum) := propLogic23 (TopologyByExample.ArcConnectedSpace TopologyByExample.OpenNatSierpinskiCircle) (Cardinal.mk TopologyByExample.OpenNatSierpinskiCircle < Cardinal.continuum) (Subsingleton TopologyByExample.OpenNatSierpinskiCircle) h6 h7 h12
+  have h5 : ¬(Cardinal.mk TopologyByExample.OpenNatSierpinskiCircle < Cardinal.continuum) := propLogic23 (TopologyByExample.InjectivelyPathConnectedSpace TopologyByExample.OpenNatSierpinskiCircle) (Cardinal.mk TopologyByExample.OpenNatSierpinskiCircle < Cardinal.continuum) (Subsingleton TopologyByExample.OpenNatSierpinskiCircle) h6 h7 h12
   have h13 : (SecondCountableTopology TopologyByExample.OpenNatSierpinskiCircle) → (T0Space TopologyByExample.OpenNatSierpinskiCircle) → (¬(Cardinal.mk TopologyByExample.OpenNatSierpinskiCircle < Cardinal.continuum)) → (Cardinal.mk TopologyByExample.OpenNatSierpinskiCircle = Cardinal.continuum) := by
     clear * -
     let X : Type _ := TopologyByExample.OpenNatSierpinskiCircle
@@ -25474,7 +25474,7 @@ set_option linter.unusedTactic false in
 -- Derived case of open-nat-sierpinski-circle/cardinality-aleph-one under ~ch: false
 example (branchAxiom1 : ¬(Cardinal.continuum.{0} = Cardinal.aleph 1)) : ¬(Cardinal.mk TopologyByExample.OpenNatSierpinskiCircle = Cardinal.aleph 1) := by
   classical
-  have h3 : TopologyByExample.ArcConnectedSpace TopologyByExample.OpenNatSierpinskiCircle := TopologyByExample.OpenNatSierpinskiCircle.arcConnectedSpace
+  have h3 : TopologyByExample.InjectivelyPathConnectedSpace TopologyByExample.OpenNatSierpinskiCircle := TopologyByExample.OpenNatSierpinskiCircle.injectivelyPathConnectedSpace
   have h6 : ¬(ExtremallyDisconnected TopologyByExample.OpenNatSierpinskiCircle) := TopologyByExample.MediumCluster5MainClosures.OpenNatSierpinskiCircleClosures.not_extremallyDisconnected
   have h7 : (DiscreteTopology TopologyByExample.OpenNatSierpinskiCircle) → (ExtremallyDisconnected TopologyByExample.OpenNatSierpinskiCircle) := by
     clear * -
@@ -25490,13 +25490,13 @@ example (branchAxiom1 : ¬(Cardinal.continuum.{0} = Cardinal.aleph 1)) : ¬(Card
     let : Subsingleton TopologyByExample.OpenNatSierpinskiCircle := h1
     exact («conditional_rule.subsingleton-implies-discrete» (X := X) : DiscreteTopology TopologyByExample.OpenNatSierpinskiCircle)
   have h4 : ¬(Subsingleton TopologyByExample.OpenNatSierpinskiCircle) := propLogic7 (DiscreteTopology TopologyByExample.OpenNatSierpinskiCircle) (Subsingleton TopologyByExample.OpenNatSierpinskiCircle) h5 h8
-  have h9 : (TopologyByExample.ArcConnectedSpace TopologyByExample.OpenNatSierpinskiCircle) → (Cardinal.mk TopologyByExample.OpenNatSierpinskiCircle < Cardinal.continuum) → (Subsingleton TopologyByExample.OpenNatSierpinskiCircle) := by
+  have h9 : (TopologyByExample.InjectivelyPathConnectedSpace TopologyByExample.OpenNatSierpinskiCircle) → (Cardinal.mk TopologyByExample.OpenNatSierpinskiCircle < Cardinal.continuum) → (Subsingleton TopologyByExample.OpenNatSierpinskiCircle) := by
     clear * -
     let X : Type _ := TopologyByExample.OpenNatSierpinskiCircle
     intro h1 h2
-    let : TopologyByExample.ArcConnectedSpace TopologyByExample.OpenNatSierpinskiCircle := h1
+    let : TopologyByExample.InjectivelyPathConnectedSpace TopologyByExample.OpenNatSierpinskiCircle := h1
     exact («conditional_rule.arc-connected-less-than-continuum-implies-subsingleton» (X := X) (h2 := h2) : Subsingleton TopologyByExample.OpenNatSierpinskiCircle)
-  have h2 : ¬(Cardinal.mk TopologyByExample.OpenNatSierpinskiCircle < Cardinal.continuum) := propLogic23 (TopologyByExample.ArcConnectedSpace TopologyByExample.OpenNatSierpinskiCircle) (Cardinal.mk TopologyByExample.OpenNatSierpinskiCircle < Cardinal.continuum) (Subsingleton TopologyByExample.OpenNatSierpinskiCircle) h3 h4 h9
+  have h2 : ¬(Cardinal.mk TopologyByExample.OpenNatSierpinskiCircle < Cardinal.continuum) := propLogic23 (TopologyByExample.InjectivelyPathConnectedSpace TopologyByExample.OpenNatSierpinskiCircle) (Cardinal.mk TopologyByExample.OpenNatSierpinskiCircle < Cardinal.continuum) (Subsingleton TopologyByExample.OpenNatSierpinskiCircle) h3 h4 h9
   have h10 : (Cardinal.mk TopologyByExample.OpenNatSierpinskiCircle = Cardinal.aleph 1) → (Cardinal.mk TopologyByExample.OpenNatSierpinskiCircle < Cardinal.continuum) := by
     clear * - branchAxiom1
     let a1 : ¬(Cardinal.continuum.{0} = Cardinal.aleph 1) := branchAxiom1
@@ -25902,7 +25902,7 @@ set_option linter.unusedTactic false in
 -- Derived case of overlapping-interval/cardinality-aleph-one under ~ch: false
 example (branchAxiom1 : ¬(Cardinal.continuum.{0} = Cardinal.aleph 1)) : ¬(Cardinal.mk TopologyByExample.OverlappingInterval = Cardinal.aleph 1) := by
   classical
-  have h3 : TopologyByExample.ArcConnectedSpace TopologyByExample.OverlappingInterval := TopologyByExample.OverlappingInterval.arcConnectedSpace
+  have h3 : TopologyByExample.InjectivelyPathConnectedSpace TopologyByExample.OverlappingInterval := TopologyByExample.OverlappingInterval.injectivelyPathConnectedSpace
   have h5 : ¬(TopologyByExample.HasIsolatedPoint TopologyByExample.OverlappingInterval) := TopologyByExample.IsolatedMore.overlapping
   have h6 : Nonempty TopologyByExample.OverlappingInterval := inferInstance
   have h7 : (Subsingleton TopologyByExample.OverlappingInterval) → (TopologyByExample.HasIsolatedPoint TopologyByExample.OverlappingInterval) := by
@@ -25913,13 +25913,13 @@ example (branchAxiom1 : ¬(Cardinal.continuum.{0} = Cardinal.aleph 1)) : ¬(Card
     let : Subsingleton TopologyByExample.OverlappingInterval := h1
     exact («conditional_rule.nonempty-subsingleton-implies-has-isolated-point» (X := X) : TopologyByExample.HasIsolatedPoint TopologyByExample.OverlappingInterval)
   have h4 : ¬(Subsingleton TopologyByExample.OverlappingInterval) := propLogic7 (TopologyByExample.HasIsolatedPoint TopologyByExample.OverlappingInterval) (Subsingleton TopologyByExample.OverlappingInterval) h5 h7
-  have h8 : (TopologyByExample.ArcConnectedSpace TopologyByExample.OverlappingInterval) → (Cardinal.mk TopologyByExample.OverlappingInterval < Cardinal.continuum) → (Subsingleton TopologyByExample.OverlappingInterval) := by
+  have h8 : (TopologyByExample.InjectivelyPathConnectedSpace TopologyByExample.OverlappingInterval) → (Cardinal.mk TopologyByExample.OverlappingInterval < Cardinal.continuum) → (Subsingleton TopologyByExample.OverlappingInterval) := by
     clear * -
     let X : Type _ := TopologyByExample.OverlappingInterval
     intro h1 h2
-    let : TopologyByExample.ArcConnectedSpace TopologyByExample.OverlappingInterval := h1
+    let : TopologyByExample.InjectivelyPathConnectedSpace TopologyByExample.OverlappingInterval := h1
     exact («conditional_rule.arc-connected-less-than-continuum-implies-subsingleton» (X := X) (h2 := h2) : Subsingleton TopologyByExample.OverlappingInterval)
-  have h2 : ¬(Cardinal.mk TopologyByExample.OverlappingInterval < Cardinal.continuum) := propLogic23 (TopologyByExample.ArcConnectedSpace TopologyByExample.OverlappingInterval) (Cardinal.mk TopologyByExample.OverlappingInterval < Cardinal.continuum) (Subsingleton TopologyByExample.OverlappingInterval) h3 h4 h8
+  have h2 : ¬(Cardinal.mk TopologyByExample.OverlappingInterval < Cardinal.continuum) := propLogic23 (TopologyByExample.InjectivelyPathConnectedSpace TopologyByExample.OverlappingInterval) (Cardinal.mk TopologyByExample.OverlappingInterval < Cardinal.continuum) (Subsingleton TopologyByExample.OverlappingInterval) h3 h4 h8
   have h9 : (Cardinal.mk TopologyByExample.OverlappingInterval = Cardinal.aleph 1) → (Cardinal.mk TopologyByExample.OverlappingInterval < Cardinal.continuum) := by
     clear * - branchAxiom1
     let a1 : ¬(Cardinal.continuum.{0} = Cardinal.aleph 1) := branchAxiom1
@@ -26494,7 +26494,7 @@ set_option linter.unusedTactic false in
 -- Derived case of power-nat-scott/cardinality-aleph-one under ~ch: false
 example (branchAxiom1 : ¬(Cardinal.continuum.{0} = Cardinal.aleph 1)) : ¬(Cardinal.mk TopologyByExample.PowerNatScottSpace = Cardinal.aleph 1) := by
   classical
-  have h3 : TopologyByExample.LocallyArcConnectedSpace TopologyByExample.PowerNatScottSpace := TopologyByExample.powerNatScottSpace_locallyArcConnectedSpace
+  have h3 : TopologyByExample.LocallyInjectivelyPathConnectedSpace TopologyByExample.PowerNatScottSpace := TopologyByExample.powerNatScottSpace_locallyInjectivelyPathConnectedSpace
   have h6 : SecondCountableTopology TopologyByExample.PowerNatScottSpace := inferInstance
   have h7 : ¬(Countable TopologyByExample.PowerNatScottSpace) := TopologyByExample.PowerNatScottSpace.not_countable
   have h8 : (SecondCountableTopology TopologyByExample.PowerNatScottSpace) → (TopologyByExample.ScatteredSpace TopologyByExample.PowerNatScottSpace) → (Countable TopologyByExample.PowerNatScottSpace) := by
@@ -26512,13 +26512,13 @@ example (branchAxiom1 : ¬(Cardinal.continuum.{0} = Cardinal.aleph 1)) : ¬(Card
     let : DiscreteTopology TopologyByExample.PowerNatScottSpace := h1
     exact («conditional_rule.discrete-implies-scattered» (X := X) : TopologyByExample.ScatteredSpace TopologyByExample.PowerNatScottSpace)
   have h4 : ¬(DiscreteTopology TopologyByExample.PowerNatScottSpace) := propLogic4 (DiscreteTopology TopologyByExample.PowerNatScottSpace) (TopologyByExample.ScatteredSpace TopologyByExample.PowerNatScottSpace) h5 h9
-  have h10 : (TopologyByExample.LocallyArcConnectedSpace TopologyByExample.PowerNatScottSpace) → (Cardinal.mk TopologyByExample.PowerNatScottSpace < Cardinal.continuum) → (DiscreteTopology TopologyByExample.PowerNatScottSpace) := by
+  have h10 : (TopologyByExample.LocallyInjectivelyPathConnectedSpace TopologyByExample.PowerNatScottSpace) → (Cardinal.mk TopologyByExample.PowerNatScottSpace < Cardinal.continuum) → (DiscreteTopology TopologyByExample.PowerNatScottSpace) := by
     clear * -
     let X : Type _ := TopologyByExample.PowerNatScottSpace
     intro h1 h2
-    let : TopologyByExample.LocallyArcConnectedSpace TopologyByExample.PowerNatScottSpace := h1
+    let : TopologyByExample.LocallyInjectivelyPathConnectedSpace TopologyByExample.PowerNatScottSpace := h1
     exact («conditional_rule.locally-arc-connected-less-than-continuum-implies-discrete» (X := X) (h2 := h2) : DiscreteTopology TopologyByExample.PowerNatScottSpace)
-  have h2 : ¬(Cardinal.mk TopologyByExample.PowerNatScottSpace < Cardinal.continuum) := propLogic21 (Cardinal.mk TopologyByExample.PowerNatScottSpace < Cardinal.continuum) (DiscreteTopology TopologyByExample.PowerNatScottSpace) (TopologyByExample.LocallyArcConnectedSpace TopologyByExample.PowerNatScottSpace) h3 h4 h10
+  have h2 : ¬(Cardinal.mk TopologyByExample.PowerNatScottSpace < Cardinal.continuum) := propLogic21 (Cardinal.mk TopologyByExample.PowerNatScottSpace < Cardinal.continuum) (DiscreteTopology TopologyByExample.PowerNatScottSpace) (TopologyByExample.LocallyInjectivelyPathConnectedSpace TopologyByExample.PowerNatScottSpace) h3 h4 h10
   have h11 : (Cardinal.mk TopologyByExample.PowerNatScottSpace = Cardinal.aleph 1) → (Cardinal.mk TopologyByExample.PowerNatScottSpace < Cardinal.continuum) := by
     clear * - branchAxiom1
     let a1 : ¬(Cardinal.continuum.{0} = Cardinal.aleph 1) := branchAxiom1
@@ -27449,7 +27449,7 @@ set_option linter.unusedTactic false in
 -- Derived case of rational-tangent-disc/cardinality-aleph-one under ~ch: false
 example (branchAxiom1 : ¬(Cardinal.continuum.{0} = Cardinal.aleph 1)) : ¬(Cardinal.mk TopologyByExample.RationalTangentDisc = Cardinal.aleph 1) := by
   classical
-  have h3 : TopologyByExample.LocallyArcConnectedSpace TopologyByExample.RationalTangentDisc := TopologyByExample.RationalTangentDisc.locallyArcConnectedSpace
+  have h3 : TopologyByExample.LocallyInjectivelyPathConnectedSpace TopologyByExample.RationalTangentDisc := TopologyByExample.RationalTangentDisc.locallyInjectivelyPathConnectedSpace
   have h5 : ¬(WeaklyLocallyCompactSpace TopologyByExample.RationalTangentDisc) := TopologyByExample.RationalTangentDisc.not_weaklyLocallyCompactSpace
   have h6 : (DiscreteTopology TopologyByExample.RationalTangentDisc) → (WeaklyLocallyCompactSpace TopologyByExample.RationalTangentDisc) := by
     clear * -
@@ -27458,13 +27458,13 @@ example (branchAxiom1 : ¬(Cardinal.continuum.{0} = Cardinal.aleph 1)) : ¬(Card
     let : DiscreteTopology TopologyByExample.RationalTangentDisc := h1
     exact («conditional_rule.discrete-implies-weakly-locally-compact» (X := X) : WeaklyLocallyCompactSpace TopologyByExample.RationalTangentDisc)
   have h4 : ¬(DiscreteTopology TopologyByExample.RationalTangentDisc) := propLogic4 (DiscreteTopology TopologyByExample.RationalTangentDisc) (WeaklyLocallyCompactSpace TopologyByExample.RationalTangentDisc) h5 h6
-  have h7 : (TopologyByExample.LocallyArcConnectedSpace TopologyByExample.RationalTangentDisc) → (Cardinal.mk TopologyByExample.RationalTangentDisc < Cardinal.continuum) → (DiscreteTopology TopologyByExample.RationalTangentDisc) := by
+  have h7 : (TopologyByExample.LocallyInjectivelyPathConnectedSpace TopologyByExample.RationalTangentDisc) → (Cardinal.mk TopologyByExample.RationalTangentDisc < Cardinal.continuum) → (DiscreteTopology TopologyByExample.RationalTangentDisc) := by
     clear * -
     let X : Type _ := TopologyByExample.RationalTangentDisc
     intro h1 h2
-    let : TopologyByExample.LocallyArcConnectedSpace TopologyByExample.RationalTangentDisc := h1
+    let : TopologyByExample.LocallyInjectivelyPathConnectedSpace TopologyByExample.RationalTangentDisc := h1
     exact («conditional_rule.locally-arc-connected-less-than-continuum-implies-discrete» (X := X) (h2 := h2) : DiscreteTopology TopologyByExample.RationalTangentDisc)
-  have h2 : ¬(Cardinal.mk TopologyByExample.RationalTangentDisc < Cardinal.continuum) := propLogic21 (Cardinal.mk TopologyByExample.RationalTangentDisc < Cardinal.continuum) (DiscreteTopology TopologyByExample.RationalTangentDisc) (TopologyByExample.LocallyArcConnectedSpace TopologyByExample.RationalTangentDisc) h3 h4 h7
+  have h2 : ¬(Cardinal.mk TopologyByExample.RationalTangentDisc < Cardinal.continuum) := propLogic21 (Cardinal.mk TopologyByExample.RationalTangentDisc < Cardinal.continuum) (DiscreteTopology TopologyByExample.RationalTangentDisc) (TopologyByExample.LocallyInjectivelyPathConnectedSpace TopologyByExample.RationalTangentDisc) h3 h4 h7
   have h8 : (Cardinal.mk TopologyByExample.RationalTangentDisc = Cardinal.aleph 1) → (Cardinal.mk TopologyByExample.RationalTangentDisc < Cardinal.continuum) := by
     clear * - branchAxiom1
     let a1 : ¬(Cardinal.continuum.{0} = Cardinal.aleph 1) := branchAxiom1
@@ -27633,7 +27633,7 @@ set_option linter.unusedTactic false in
 -- Derived case of ray-extension-bernstein-cone/cardinality-aleph-one under ~ch: false
 example (branchAxiom1 : ¬(Cardinal.continuum.{0} = Cardinal.aleph 1)) : ¬(Cardinal.mk TopologyByExample.RayExtensionBernsteinCone = Cardinal.aleph 1) := by
   classical
-  have h3 : TopologyByExample.ArcConnectedSpace TopologyByExample.RayExtensionBernsteinCone := TopologyByExample.RayExtensionBernsteinCone.arcConnectedSpace
+  have h3 : TopologyByExample.InjectivelyPathConnectedSpace TopologyByExample.RayExtensionBernsteinCone := TopologyByExample.RayExtensionBernsteinCone.injectivelyPathConnectedSpace
   have h5 : ¬(TopologyByExample.BiconnectedSpace TopologyByExample.RayExtensionBernsteinCone) := TopologyByExample.RayExtensionBernsteinCone.not_biconnectedSpace
   have h6 : (Subsingleton TopologyByExample.RayExtensionBernsteinCone) → (TopologyByExample.BiconnectedSpace TopologyByExample.RayExtensionBernsteinCone) := by
     clear * -
@@ -27642,13 +27642,13 @@ example (branchAxiom1 : ¬(Cardinal.continuum.{0} = Cardinal.aleph 1)) : ¬(Card
     let : Subsingleton TopologyByExample.RayExtensionBernsteinCone := h1
     exact («conditional_rule.subsingleton-implies-biconnected» (X := X) : TopologyByExample.BiconnectedSpace TopologyByExample.RayExtensionBernsteinCone)
   have h4 : ¬(Subsingleton TopologyByExample.RayExtensionBernsteinCone) := propLogic7 (TopologyByExample.BiconnectedSpace TopologyByExample.RayExtensionBernsteinCone) (Subsingleton TopologyByExample.RayExtensionBernsteinCone) h5 h6
-  have h7 : (TopologyByExample.ArcConnectedSpace TopologyByExample.RayExtensionBernsteinCone) → (Cardinal.mk TopologyByExample.RayExtensionBernsteinCone < Cardinal.continuum) → (Subsingleton TopologyByExample.RayExtensionBernsteinCone) := by
+  have h7 : (TopologyByExample.InjectivelyPathConnectedSpace TopologyByExample.RayExtensionBernsteinCone) → (Cardinal.mk TopologyByExample.RayExtensionBernsteinCone < Cardinal.continuum) → (Subsingleton TopologyByExample.RayExtensionBernsteinCone) := by
     clear * -
     let X : Type _ := TopologyByExample.RayExtensionBernsteinCone
     intro h1 h2
-    let : TopologyByExample.ArcConnectedSpace TopologyByExample.RayExtensionBernsteinCone := h1
+    let : TopologyByExample.InjectivelyPathConnectedSpace TopologyByExample.RayExtensionBernsteinCone := h1
     exact («conditional_rule.arc-connected-less-than-continuum-implies-subsingleton» (X := X) (h2 := h2) : Subsingleton TopologyByExample.RayExtensionBernsteinCone)
-  have h2 : ¬(Cardinal.mk TopologyByExample.RayExtensionBernsteinCone < Cardinal.continuum) := propLogic23 (TopologyByExample.ArcConnectedSpace TopologyByExample.RayExtensionBernsteinCone) (Cardinal.mk TopologyByExample.RayExtensionBernsteinCone < Cardinal.continuum) (Subsingleton TopologyByExample.RayExtensionBernsteinCone) h3 h4 h7
+  have h2 : ¬(Cardinal.mk TopologyByExample.RayExtensionBernsteinCone < Cardinal.continuum) := propLogic23 (TopologyByExample.InjectivelyPathConnectedSpace TopologyByExample.RayExtensionBernsteinCone) (Cardinal.mk TopologyByExample.RayExtensionBernsteinCone < Cardinal.continuum) (Subsingleton TopologyByExample.RayExtensionBernsteinCone) h3 h4 h7
   have h8 : (Cardinal.mk TopologyByExample.RayExtensionBernsteinCone = Cardinal.aleph 1) → (Cardinal.mk TopologyByExample.RayExtensionBernsteinCone < Cardinal.continuum) := by
     clear * - branchAxiom1
     let a1 : ¬(Cardinal.continuum.{0} = Cardinal.aleph 1) := branchAxiom1
@@ -27704,7 +27704,7 @@ set_option linter.unusedTactic false in
 -- Derived case of ray-extension-comb/cardinality-aleph-one under ~ch: false
 example (branchAxiom1 : ¬(Cardinal.continuum.{0} = Cardinal.aleph 1)) : ¬(Cardinal.mk TopologyByExample.RayExtensionComb = Cardinal.aleph 1) := by
   classical
-  have h3 : TopologyByExample.ArcConnectedSpace TopologyByExample.RayExtensionComb := TopologyByExample.RayExtensionComb.arcConnectedSpace
+  have h3 : TopologyByExample.InjectivelyPathConnectedSpace TopologyByExample.RayExtensionComb := TopologyByExample.RayExtensionComb.injectivelyPathConnectedSpace
   have h5 : ¬(TopologyByExample.BiconnectedSpace TopologyByExample.RayExtensionComb) := TopologyByExample.RayExtensionComb.not_biconnectedSpace
   have h6 : (Subsingleton TopologyByExample.RayExtensionComb) → (TopologyByExample.BiconnectedSpace TopologyByExample.RayExtensionComb) := by
     clear * -
@@ -27713,13 +27713,13 @@ example (branchAxiom1 : ¬(Cardinal.continuum.{0} = Cardinal.aleph 1)) : ¬(Card
     let : Subsingleton TopologyByExample.RayExtensionComb := h1
     exact («conditional_rule.subsingleton-implies-biconnected» (X := X) : TopologyByExample.BiconnectedSpace TopologyByExample.RayExtensionComb)
   have h4 : ¬(Subsingleton TopologyByExample.RayExtensionComb) := propLogic7 (TopologyByExample.BiconnectedSpace TopologyByExample.RayExtensionComb) (Subsingleton TopologyByExample.RayExtensionComb) h5 h6
-  have h7 : (TopologyByExample.ArcConnectedSpace TopologyByExample.RayExtensionComb) → (Cardinal.mk TopologyByExample.RayExtensionComb < Cardinal.continuum) → (Subsingleton TopologyByExample.RayExtensionComb) := by
+  have h7 : (TopologyByExample.InjectivelyPathConnectedSpace TopologyByExample.RayExtensionComb) → (Cardinal.mk TopologyByExample.RayExtensionComb < Cardinal.continuum) → (Subsingleton TopologyByExample.RayExtensionComb) := by
     clear * -
     let X : Type _ := TopologyByExample.RayExtensionComb
     intro h1 h2
-    let : TopologyByExample.ArcConnectedSpace TopologyByExample.RayExtensionComb := h1
+    let : TopologyByExample.InjectivelyPathConnectedSpace TopologyByExample.RayExtensionComb := h1
     exact («conditional_rule.arc-connected-less-than-continuum-implies-subsingleton» (X := X) (h2 := h2) : Subsingleton TopologyByExample.RayExtensionComb)
-  have h2 : ¬(Cardinal.mk TopologyByExample.RayExtensionComb < Cardinal.continuum) := propLogic23 (TopologyByExample.ArcConnectedSpace TopologyByExample.RayExtensionComb) (Cardinal.mk TopologyByExample.RayExtensionComb < Cardinal.continuum) (Subsingleton TopologyByExample.RayExtensionComb) h3 h4 h7
+  have h2 : ¬(Cardinal.mk TopologyByExample.RayExtensionComb < Cardinal.continuum) := propLogic23 (TopologyByExample.InjectivelyPathConnectedSpace TopologyByExample.RayExtensionComb) (Cardinal.mk TopologyByExample.RayExtensionComb < Cardinal.continuum) (Subsingleton TopologyByExample.RayExtensionComb) h3 h4 h7
   have h8 : (Cardinal.mk TopologyByExample.RayExtensionComb = Cardinal.aleph 1) → (Cardinal.mk TopologyByExample.RayExtensionComb < Cardinal.continuum) := by
     clear * - branchAxiom1
     let a1 : ¬(Cardinal.continuum.{0} = Cardinal.aleph 1) := branchAxiom1
@@ -29241,7 +29241,7 @@ set_option linter.unusedTactic false in
 -- Derived case of real-scott/cardinality-aleph-one under ~ch: false
 example (branchAxiom1 : ¬(Cardinal.continuum.{0} = Cardinal.aleph 1)) : ¬(Cardinal.mk TopologyByExample.RealScottSpace = Cardinal.aleph 1) := by
   classical
-  have h3 : TopologyByExample.LocallyArcConnectedSpace TopologyByExample.RealScottSpace := TopologyByExample.realScottSpace_locallyArcConnectedSpace
+  have h3 : TopologyByExample.LocallyInjectivelyPathConnectedSpace TopologyByExample.RealScottSpace := TopologyByExample.realScottSpace_locallyInjectivelyPathConnectedSpace
   have h6 : ¬(BaireSpace TopologyByExample.RealScottSpace) := TopologyByExample.RealScottSpace.not_baireSpace
   have h7 : (TopologicalSpace.IsCompletelyMetrizableSpace TopologyByExample.RealScottSpace) → (BaireSpace TopologyByExample.RealScottSpace) := by
     clear * -
@@ -29257,13 +29257,13 @@ example (branchAxiom1 : ¬(Cardinal.continuum.{0} = Cardinal.aleph 1)) : ¬(Card
     let : DiscreteTopology TopologyByExample.RealScottSpace := h1
     exact («conditional_rule.discrete-implies-completely-metrizable» (X := X) : TopologicalSpace.IsCompletelyMetrizableSpace TopologyByExample.RealScottSpace)
   have h4 : ¬(DiscreteTopology TopologyByExample.RealScottSpace) := propLogic7 (TopologicalSpace.IsCompletelyMetrizableSpace TopologyByExample.RealScottSpace) (DiscreteTopology TopologyByExample.RealScottSpace) h5 h8
-  have h9 : (TopologyByExample.LocallyArcConnectedSpace TopologyByExample.RealScottSpace) → (Cardinal.mk TopologyByExample.RealScottSpace < Cardinal.continuum) → (DiscreteTopology TopologyByExample.RealScottSpace) := by
+  have h9 : (TopologyByExample.LocallyInjectivelyPathConnectedSpace TopologyByExample.RealScottSpace) → (Cardinal.mk TopologyByExample.RealScottSpace < Cardinal.continuum) → (DiscreteTopology TopologyByExample.RealScottSpace) := by
     clear * -
     let X : Type _ := TopologyByExample.RealScottSpace
     intro h1 h2
-    let : TopologyByExample.LocallyArcConnectedSpace TopologyByExample.RealScottSpace := h1
+    let : TopologyByExample.LocallyInjectivelyPathConnectedSpace TopologyByExample.RealScottSpace := h1
     exact («conditional_rule.locally-arc-connected-less-than-continuum-implies-discrete» (X := X) (h2 := h2) : DiscreteTopology TopologyByExample.RealScottSpace)
-  have h2 : ¬(Cardinal.mk TopologyByExample.RealScottSpace < Cardinal.continuum) := propLogic21 (Cardinal.mk TopologyByExample.RealScottSpace < Cardinal.continuum) (DiscreteTopology TopologyByExample.RealScottSpace) (TopologyByExample.LocallyArcConnectedSpace TopologyByExample.RealScottSpace) h3 h4 h9
+  have h2 : ¬(Cardinal.mk TopologyByExample.RealScottSpace < Cardinal.continuum) := propLogic21 (Cardinal.mk TopologyByExample.RealScottSpace < Cardinal.continuum) (DiscreteTopology TopologyByExample.RealScottSpace) (TopologyByExample.LocallyInjectivelyPathConnectedSpace TopologyByExample.RealScottSpace) h3 h4 h9
   have h10 : (Cardinal.mk TopologyByExample.RealScottSpace = Cardinal.aleph 1) → (Cardinal.mk TopologyByExample.RealScottSpace < Cardinal.continuum) := by
     clear * - branchAxiom1
     let a1 : ¬(Cardinal.continuum.{0} = Cardinal.aleph 1) := branchAxiom1
@@ -29527,7 +29527,7 @@ example (branchAxiom1 : Cardinal.continuum.{0} = Cardinal.aleph 1) : Cardinal.mk
     let : TopologyByExample.FixedPointProperty unitInterval := h1
     exact («conditional_rule.fixed-point-property-implies-t0» (X := X) : T0Space unitInterval)
   have h29 : T0Space unitInterval := propLogic5 (TopologyByExample.FixedPointProperty unitInterval) (T0Space unitInterval) h30 h31
-  have h33 : TopologyByExample.LocallyArcConnectedSpace unitInterval := TopologyByExample.locallyArcConnectedSpace_unitInterval
+  have h33 : TopologyByExample.LocallyInjectivelyPathConnectedSpace unitInterval := TopologyByExample.locallyInjectivelyPathConnectedSpace_unitInterval
   have h35 : ¬(TopologyByExample.CountableDenseHomogeneousSpace unitInterval) := TopologyByExample.PolishSpaces.unitInterval_not_countableDenseHomogeneous
   have h36 : (DiscreteTopology unitInterval) → (TopologyByExample.CountableDenseHomogeneousSpace unitInterval) := by
     clear * -
@@ -29536,13 +29536,13 @@ example (branchAxiom1 : Cardinal.continuum.{0} = Cardinal.aleph 1) : Cardinal.mk
     let : DiscreteTopology unitInterval := h1
     exact («conditional_rule.discrete-implies-countable-dense-homogeneous» (X := X) : TopologyByExample.CountableDenseHomogeneousSpace unitInterval)
   have h34 : ¬(DiscreteTopology unitInterval) := propLogic7 (TopologyByExample.CountableDenseHomogeneousSpace unitInterval) (DiscreteTopology unitInterval) h35 h36
-  have h37 : (TopologyByExample.LocallyArcConnectedSpace unitInterval) → (Cardinal.mk unitInterval < Cardinal.continuum) → (DiscreteTopology unitInterval) := by
+  have h37 : (TopologyByExample.LocallyInjectivelyPathConnectedSpace unitInterval) → (Cardinal.mk unitInterval < Cardinal.continuum) → (DiscreteTopology unitInterval) := by
     clear * -
     let X : Type _ := unitInterval
     intro h1 h2
-    let : TopologyByExample.LocallyArcConnectedSpace unitInterval := h1
+    let : TopologyByExample.LocallyInjectivelyPathConnectedSpace unitInterval := h1
     exact («conditional_rule.locally-arc-connected-less-than-continuum-implies-discrete» (X := X) (h2 := h2) : DiscreteTopology unitInterval)
-  have h32 : ¬(Cardinal.mk unitInterval < Cardinal.continuum) := propLogic21 (Cardinal.mk unitInterval < Cardinal.continuum) (DiscreteTopology unitInterval) (TopologyByExample.LocallyArcConnectedSpace unitInterval) h33 h34 h37
+  have h32 : ¬(Cardinal.mk unitInterval < Cardinal.continuum) := propLogic21 (Cardinal.mk unitInterval < Cardinal.continuum) (DiscreteTopology unitInterval) (TopologyByExample.LocallyInjectivelyPathConnectedSpace unitInterval) h33 h34 h37
   have h38 : (SecondCountableTopology unitInterval) → (T0Space unitInterval) → (¬(Cardinal.mk unitInterval < Cardinal.continuum)) → (Cardinal.mk unitInterval = Cardinal.continuum) := by
     clear * -
     let X : Type _ := unitInterval
@@ -29820,7 +29820,7 @@ example (branchAxiom1 : Cardinal.continuum.{0} = Cardinal.aleph 1) : Cardinal.mk
     let : TopologyByExample.FixedPointProperty unitInterval := h1
     exact («conditional_rule.fixed-point-property-implies-t0» (X := X) : T0Space unitInterval)
   have h11 : T0Space unitInterval := propLogic5 (TopologyByExample.FixedPointProperty unitInterval) (T0Space unitInterval) h12 h13
-  have h15 : TopologyByExample.LocallyArcConnectedSpace unitInterval := TopologyByExample.locallyArcConnectedSpace_unitInterval
+  have h15 : TopologyByExample.LocallyInjectivelyPathConnectedSpace unitInterval := TopologyByExample.locallyInjectivelyPathConnectedSpace_unitInterval
   have h17 : ¬(TopologyByExample.CountableDenseHomogeneousSpace unitInterval) := TopologyByExample.PolishSpaces.unitInterval_not_countableDenseHomogeneous
   have h18 : (DiscreteTopology unitInterval) → (TopologyByExample.CountableDenseHomogeneousSpace unitInterval) := by
     clear * -
@@ -29829,13 +29829,13 @@ example (branchAxiom1 : Cardinal.continuum.{0} = Cardinal.aleph 1) : Cardinal.mk
     let : DiscreteTopology unitInterval := h1
     exact («conditional_rule.discrete-implies-countable-dense-homogeneous» (X := X) : TopologyByExample.CountableDenseHomogeneousSpace unitInterval)
   have h16 : ¬(DiscreteTopology unitInterval) := propLogic7 (TopologyByExample.CountableDenseHomogeneousSpace unitInterval) (DiscreteTopology unitInterval) h17 h18
-  have h19 : (TopologyByExample.LocallyArcConnectedSpace unitInterval) → (Cardinal.mk unitInterval < Cardinal.continuum) → (DiscreteTopology unitInterval) := by
+  have h19 : (TopologyByExample.LocallyInjectivelyPathConnectedSpace unitInterval) → (Cardinal.mk unitInterval < Cardinal.continuum) → (DiscreteTopology unitInterval) := by
     clear * -
     let X : Type _ := unitInterval
     intro h1 h2
-    let : TopologyByExample.LocallyArcConnectedSpace unitInterval := h1
+    let : TopologyByExample.LocallyInjectivelyPathConnectedSpace unitInterval := h1
     exact («conditional_rule.locally-arc-connected-less-than-continuum-implies-discrete» (X := X) (h2 := h2) : DiscreteTopology unitInterval)
-  have h14 : ¬(Cardinal.mk unitInterval < Cardinal.continuum) := propLogic21 (Cardinal.mk unitInterval < Cardinal.continuum) (DiscreteTopology unitInterval) (TopologyByExample.LocallyArcConnectedSpace unitInterval) h15 h16 h19
+  have h14 : ¬(Cardinal.mk unitInterval < Cardinal.continuum) := propLogic21 (Cardinal.mk unitInterval < Cardinal.continuum) (DiscreteTopology unitInterval) (TopologyByExample.LocallyInjectivelyPathConnectedSpace unitInterval) h15 h16 h19
   have h20 : (SecondCountableTopology unitInterval) → (T0Space unitInterval) → (¬(Cardinal.mk unitInterval < Cardinal.continuum)) → (Cardinal.mk unitInterval = Cardinal.continuum) := by
     clear * -
     let X : Type _ := unitInterval
@@ -29865,7 +29865,7 @@ set_option linter.unusedTactic false in
 -- Derived case of reciprocal-sequence-and-interval/cardinality-aleph-one under ~ch: false
 example (branchAxiom1 : ¬(Cardinal.continuum.{0} = Cardinal.aleph 1)) : ¬(Cardinal.mk (ℕ ⊕ unitInterval) = Cardinal.aleph 1) := by
   classical
-  have h4 : TopologyByExample.LocallyArcConnectedSpace unitInterval := TopologyByExample.locallyArcConnectedSpace_unitInterval
+  have h4 : TopologyByExample.LocallyInjectivelyPathConnectedSpace unitInterval := TopologyByExample.locallyInjectivelyPathConnectedSpace_unitInterval
   have h6 : ¬(TopologyByExample.CountableDenseHomogeneousSpace unitInterval) := TopologyByExample.PolishSpaces.unitInterval_not_countableDenseHomogeneous
   have h7 : (DiscreteTopology unitInterval) → (TopologyByExample.CountableDenseHomogeneousSpace unitInterval) := by
     clear * -
@@ -29874,13 +29874,13 @@ example (branchAxiom1 : ¬(Cardinal.continuum.{0} = Cardinal.aleph 1)) : ¬(Card
     let : DiscreteTopology unitInterval := h1
     exact («conditional_rule.discrete-implies-countable-dense-homogeneous» (X := X) : TopologyByExample.CountableDenseHomogeneousSpace unitInterval)
   have h5 : ¬(DiscreteTopology unitInterval) := propLogic7 (TopologyByExample.CountableDenseHomogeneousSpace unitInterval) (DiscreteTopology unitInterval) h6 h7
-  have h8 : (TopologyByExample.LocallyArcConnectedSpace unitInterval) → (Cardinal.mk unitInterval < Cardinal.continuum) → (DiscreteTopology unitInterval) := by
+  have h8 : (TopologyByExample.LocallyInjectivelyPathConnectedSpace unitInterval) → (Cardinal.mk unitInterval < Cardinal.continuum) → (DiscreteTopology unitInterval) := by
     clear * -
     let X : Type _ := unitInterval
     intro h1 h2
-    let : TopologyByExample.LocallyArcConnectedSpace unitInterval := h1
+    let : TopologyByExample.LocallyInjectivelyPathConnectedSpace unitInterval := h1
     exact («conditional_rule.locally-arc-connected-less-than-continuum-implies-discrete» (X := X) (h2 := h2) : DiscreteTopology unitInterval)
-  have h3 : ¬(Cardinal.mk unitInterval < Cardinal.continuum) := propLogic21 (Cardinal.mk unitInterval < Cardinal.continuum) (DiscreteTopology unitInterval) (TopologyByExample.LocallyArcConnectedSpace unitInterval) h4 h5 h8
+  have h3 : ¬(Cardinal.mk unitInterval < Cardinal.continuum) := propLogic21 (Cardinal.mk unitInterval < Cardinal.continuum) (DiscreteTopology unitInterval) (TopologyByExample.LocallyInjectivelyPathConnectedSpace unitInterval) h4 h5 h8
   have h9 : ((Cardinal.mk (ℕ ⊕ unitInterval) < Cardinal.continuum) ↔ (Cardinal.mk ℕ < Cardinal.continuum) ∧ (Cardinal.mk unitInterval < Cardinal.continuum)) := by
     clear * -
     let X : Type _ := ℕ
@@ -31127,7 +31127,7 @@ example (branchAxiom1 : Cardinal.continuum.{0} = Cardinal.aleph 1) : Cardinal.mk
     let : TopologyByExample.FixedPointProperty unitInterval := h1
     exact («conditional_rule.fixed-point-property-implies-t0» (X := X) : T0Space unitInterval)
   have h26 : T0Space unitInterval := propLogic5 (TopologyByExample.FixedPointProperty unitInterval) (T0Space unitInterval) h27 h28
-  have h30 : TopologyByExample.LocallyArcConnectedSpace unitInterval := TopologyByExample.locallyArcConnectedSpace_unitInterval
+  have h30 : TopologyByExample.LocallyInjectivelyPathConnectedSpace unitInterval := TopologyByExample.locallyInjectivelyPathConnectedSpace_unitInterval
   have h32 : ¬(TopologyByExample.CountableDenseHomogeneousSpace unitInterval) := TopologyByExample.PolishSpaces.unitInterval_not_countableDenseHomogeneous
   have h33 : (DiscreteTopology unitInterval) → (TopologyByExample.CountableDenseHomogeneousSpace unitInterval) := by
     clear * -
@@ -31136,13 +31136,13 @@ example (branchAxiom1 : Cardinal.continuum.{0} = Cardinal.aleph 1) : Cardinal.mk
     let : DiscreteTopology unitInterval := h1
     exact («conditional_rule.discrete-implies-countable-dense-homogeneous» (X := X) : TopologyByExample.CountableDenseHomogeneousSpace unitInterval)
   have h31 : ¬(DiscreteTopology unitInterval) := propLogic7 (TopologyByExample.CountableDenseHomogeneousSpace unitInterval) (DiscreteTopology unitInterval) h32 h33
-  have h34 : (TopologyByExample.LocallyArcConnectedSpace unitInterval) → (Cardinal.mk unitInterval < Cardinal.continuum) → (DiscreteTopology unitInterval) := by
+  have h34 : (TopologyByExample.LocallyInjectivelyPathConnectedSpace unitInterval) → (Cardinal.mk unitInterval < Cardinal.continuum) → (DiscreteTopology unitInterval) := by
     clear * -
     let X : Type _ := unitInterval
     intro h1 h2
-    let : TopologyByExample.LocallyArcConnectedSpace unitInterval := h1
+    let : TopologyByExample.LocallyInjectivelyPathConnectedSpace unitInterval := h1
     exact («conditional_rule.locally-arc-connected-less-than-continuum-implies-discrete» (X := X) (h2 := h2) : DiscreteTopology unitInterval)
-  have h29 : ¬(Cardinal.mk unitInterval < Cardinal.continuum) := propLogic21 (Cardinal.mk unitInterval < Cardinal.continuum) (DiscreteTopology unitInterval) (TopologyByExample.LocallyArcConnectedSpace unitInterval) h30 h31 h34
+  have h29 : ¬(Cardinal.mk unitInterval < Cardinal.continuum) := propLogic21 (Cardinal.mk unitInterval < Cardinal.continuum) (DiscreteTopology unitInterval) (TopologyByExample.LocallyInjectivelyPathConnectedSpace unitInterval) h30 h31 h34
   have h35 : (SecondCountableTopology unitInterval) → (T0Space unitInterval) → (¬(Cardinal.mk unitInterval < Cardinal.continuum)) → (Cardinal.mk unitInterval = Cardinal.continuum) := by
     clear * -
     let X : Type _ := unitInterval
@@ -31299,7 +31299,7 @@ example (branchAxiom1 : Cardinal.continuum.{0} = Cardinal.aleph 1) : Cardinal.mk
     let : TopologyByExample.FixedPointProperty unitInterval := h1
     exact («conditional_rule.fixed-point-property-implies-t0» (X := X) : T0Space unitInterval)
   have h28 : T0Space unitInterval := propLogic5 (TopologyByExample.FixedPointProperty unitInterval) (T0Space unitInterval) h29 h30
-  have h32 : TopologyByExample.LocallyArcConnectedSpace unitInterval := TopologyByExample.locallyArcConnectedSpace_unitInterval
+  have h32 : TopologyByExample.LocallyInjectivelyPathConnectedSpace unitInterval := TopologyByExample.locallyInjectivelyPathConnectedSpace_unitInterval
   have h34 : ¬(TopologyByExample.CountableDenseHomogeneousSpace unitInterval) := TopologyByExample.PolishSpaces.unitInterval_not_countableDenseHomogeneous
   have h35 : (DiscreteTopology unitInterval) → (TopologyByExample.CountableDenseHomogeneousSpace unitInterval) := by
     clear * -
@@ -31308,13 +31308,13 @@ example (branchAxiom1 : Cardinal.continuum.{0} = Cardinal.aleph 1) : Cardinal.mk
     let : DiscreteTopology unitInterval := h1
     exact («conditional_rule.discrete-implies-countable-dense-homogeneous» (X := X) : TopologyByExample.CountableDenseHomogeneousSpace unitInterval)
   have h33 : ¬(DiscreteTopology unitInterval) := propLogic7 (TopologyByExample.CountableDenseHomogeneousSpace unitInterval) (DiscreteTopology unitInterval) h34 h35
-  have h36 : (TopologyByExample.LocallyArcConnectedSpace unitInterval) → (Cardinal.mk unitInterval < Cardinal.continuum) → (DiscreteTopology unitInterval) := by
+  have h36 : (TopologyByExample.LocallyInjectivelyPathConnectedSpace unitInterval) → (Cardinal.mk unitInterval < Cardinal.continuum) → (DiscreteTopology unitInterval) := by
     clear * -
     let X : Type _ := unitInterval
     intro h1 h2
-    let : TopologyByExample.LocallyArcConnectedSpace unitInterval := h1
+    let : TopologyByExample.LocallyInjectivelyPathConnectedSpace unitInterval := h1
     exact («conditional_rule.locally-arc-connected-less-than-continuum-implies-discrete» (X := X) (h2 := h2) : DiscreteTopology unitInterval)
-  have h31 : ¬(Cardinal.mk unitInterval < Cardinal.continuum) := propLogic21 (Cardinal.mk unitInterval < Cardinal.continuum) (DiscreteTopology unitInterval) (TopologyByExample.LocallyArcConnectedSpace unitInterval) h32 h33 h36
+  have h31 : ¬(Cardinal.mk unitInterval < Cardinal.continuum) := propLogic21 (Cardinal.mk unitInterval < Cardinal.continuum) (DiscreteTopology unitInterval) (TopologyByExample.LocallyInjectivelyPathConnectedSpace unitInterval) h32 h33 h36
   have h37 : (SecondCountableTopology unitInterval) → (T0Space unitInterval) → (¬(Cardinal.mk unitInterval < Cardinal.continuum)) → (Cardinal.mk unitInterval = Cardinal.continuum) := by
     clear * -
     let X : Type _ := unitInterval
@@ -32068,14 +32068,14 @@ example (branchAxiom1 : ¬(Cardinal.aleph.{0} Ordinal.omega0 ≤ Cardinal.contin
   classical
   have h4 : T2Space TopologyByExample.RudinArcSpace := inferInstance
   have h5 : LocallyPathConnectedSpace TopologyByExample.RudinArcSpace := inferInstance
-  have h6 : (T2Space TopologyByExample.RudinArcSpace) → (LocallyPathConnectedSpace TopologyByExample.RudinArcSpace) → (TopologyByExample.LocallyArcConnectedSpace TopologyByExample.RudinArcSpace) := by
+  have h6 : (T2Space TopologyByExample.RudinArcSpace) → (LocallyPathConnectedSpace TopologyByExample.RudinArcSpace) → (TopologyByExample.LocallyInjectivelyPathConnectedSpace TopologyByExample.RudinArcSpace) := by
     clear * -
     let X : Type _ := TopologyByExample.RudinArcSpace
     intro h1 h2
     let : T2Space TopologyByExample.RudinArcSpace := h1
     let : LocallyPathConnectedSpace TopologyByExample.RudinArcSpace := h2
-    exact («conditional_rule.hausdorff-locally-path-connected-implies-locally-arc-connected» (X := X) : TopologyByExample.LocallyArcConnectedSpace TopologyByExample.RudinArcSpace)
-  have h3 : TopologyByExample.LocallyArcConnectedSpace TopologyByExample.RudinArcSpace := propLogic37 (TopologyByExample.LocallyArcConnectedSpace TopologyByExample.RudinArcSpace) (LocallyPathConnectedSpace TopologyByExample.RudinArcSpace) (T2Space TopologyByExample.RudinArcSpace) h4 h5 h6
+    exact («conditional_rule.hausdorff-locally-path-connected-implies-locally-arc-connected» (X := X) : TopologyByExample.LocallyInjectivelyPathConnectedSpace TopologyByExample.RudinArcSpace)
+  have h3 : TopologyByExample.LocallyInjectivelyPathConnectedSpace TopologyByExample.RudinArcSpace := propLogic37 (TopologyByExample.LocallyInjectivelyPathConnectedSpace TopologyByExample.RudinArcSpace) (LocallyPathConnectedSpace TopologyByExample.RudinArcSpace) (T2Space TopologyByExample.RudinArcSpace) h4 h5 h6
   have h9 : ¬(CompletelyNormalSpace TopologyByExample.RudinArcSpace) := TopologyByExample.RudinArcSpace.not_completelyNormalSpace
   have h10 : (∃ o : LinearOrder TopologyByExample.RudinArcSpace, @OrderTopology TopologyByExample.RudinArcSpace _ o.toPreorder) → (CompletelyNormalSpace TopologyByExample.RudinArcSpace) := by
     clear * -
@@ -32092,13 +32092,13 @@ example (branchAxiom1 : ¬(Cardinal.aleph.{0} Ordinal.omega0 ≤ Cardinal.contin
     let : DiscreteTopology TopologyByExample.RudinArcSpace := h1
     exact («conditional_rule.discrete-implies-linearly-orderable» (X := X) : ∃ o : LinearOrder TopologyByExample.RudinArcSpace, @OrderTopology TopologyByExample.RudinArcSpace _ o.toPreorder)
   have h7 : ¬(DiscreteTopology TopologyByExample.RudinArcSpace) := propLogic4 (DiscreteTopology TopologyByExample.RudinArcSpace) (∃ o : LinearOrder TopologyByExample.RudinArcSpace, @OrderTopology TopologyByExample.RudinArcSpace _ o.toPreorder) h8 h11
-  have h12 : (TopologyByExample.LocallyArcConnectedSpace TopologyByExample.RudinArcSpace) → (Cardinal.mk TopologyByExample.RudinArcSpace < Cardinal.continuum) → (DiscreteTopology TopologyByExample.RudinArcSpace) := by
+  have h12 : (TopologyByExample.LocallyInjectivelyPathConnectedSpace TopologyByExample.RudinArcSpace) → (Cardinal.mk TopologyByExample.RudinArcSpace < Cardinal.continuum) → (DiscreteTopology TopologyByExample.RudinArcSpace) := by
     clear * -
     let X : Type _ := TopologyByExample.RudinArcSpace
     intro h1 h2
-    let : TopologyByExample.LocallyArcConnectedSpace TopologyByExample.RudinArcSpace := h1
+    let : TopologyByExample.LocallyInjectivelyPathConnectedSpace TopologyByExample.RudinArcSpace := h1
     exact («conditional_rule.locally-arc-connected-less-than-continuum-implies-discrete» (X := X) (h2 := h2) : DiscreteTopology TopologyByExample.RudinArcSpace)
-  have h2 : ¬(Cardinal.mk TopologyByExample.RudinArcSpace < Cardinal.continuum) := propLogic21 (Cardinal.mk TopologyByExample.RudinArcSpace < Cardinal.continuum) (DiscreteTopology TopologyByExample.RudinArcSpace) (TopologyByExample.LocallyArcConnectedSpace TopologyByExample.RudinArcSpace) h3 h7 h12
+  have h2 : ¬(Cardinal.mk TopologyByExample.RudinArcSpace < Cardinal.continuum) := propLogic21 (Cardinal.mk TopologyByExample.RudinArcSpace < Cardinal.continuum) (DiscreteTopology TopologyByExample.RudinArcSpace) (TopologyByExample.LocallyInjectivelyPathConnectedSpace TopologyByExample.RudinArcSpace) h3 h7 h12
   have h13 : ¬(Cardinal.mk TopologyByExample.RudinArcSpace = Cardinal.continuum) := (TopologyByExample.RudinArcSpace.not_cardinalityContinuum_of_not_alephOmega_le) branchAxiom1
   have h14 : (Cardinal.mk TopologyByExample.RudinArcSpace ≤ Cardinal.continuum) → (¬(Cardinal.mk TopologyByExample.RudinArcSpace < Cardinal.continuum)) → (Cardinal.mk TopologyByExample.RudinArcSpace = Cardinal.continuum) := by
     clear * -
@@ -32661,14 +32661,14 @@ example (branchAxiom1 : Cardinal.continuum.{0} = Cardinal.aleph 1) : Cardinal.mk
   classical
   have h3 : SecondCountableTopology TopologyByExample.SierpinskiCircle := TopologyByExample.Theorems.MediumCluster9MainClosures.sierpinskiCircle_secondCountable
   have h4 : T0Space TopologyByExample.SierpinskiCircle := TopologyByExample.SierpinskiCircle.t0Space
-  have h8 : TopologyByExample.ArcConnectedSpace TopologyByExample.SierpinskiCircle := TopologyByExample.SierpinskiCircle.arcConnectedSpace
-  have h9 : (TopologyByExample.ArcConnectedSpace TopologyByExample.SierpinskiCircle) → (TopologyByExample.PathPreconnectedSpace TopologyByExample.SierpinskiCircle) := by
+  have h8 : TopologyByExample.InjectivelyPathConnectedSpace TopologyByExample.SierpinskiCircle := TopologyByExample.SierpinskiCircle.injectivelyPathConnectedSpace
+  have h9 : (TopologyByExample.InjectivelyPathConnectedSpace TopologyByExample.SierpinskiCircle) → (TopologyByExample.PathPreconnectedSpace TopologyByExample.SierpinskiCircle) := by
     clear * -
     let X : Type _ := TopologyByExample.SierpinskiCircle
     intro h1
-    let : TopologyByExample.ArcConnectedSpace TopologyByExample.SierpinskiCircle := h1
+    let : TopologyByExample.InjectivelyPathConnectedSpace TopologyByExample.SierpinskiCircle := h1
     exact («conditional_rule.arc-connected-implies-path-connected» (X := X) : TopologyByExample.PathPreconnectedSpace TopologyByExample.SierpinskiCircle)
-  have h7 : TopologyByExample.PathPreconnectedSpace TopologyByExample.SierpinskiCircle := propLogic5 (TopologyByExample.ArcConnectedSpace TopologyByExample.SierpinskiCircle) (TopologyByExample.PathPreconnectedSpace TopologyByExample.SierpinskiCircle) h8 h9
+  have h7 : TopologyByExample.PathPreconnectedSpace TopologyByExample.SierpinskiCircle := propLogic5 (TopologyByExample.InjectivelyPathConnectedSpace TopologyByExample.SierpinskiCircle) (TopologyByExample.PathPreconnectedSpace TopologyByExample.SierpinskiCircle) h8 h9
   have h10 : (TopologyByExample.PathPreconnectedSpace TopologyByExample.SierpinskiCircle) → (PreconnectedSpace TopologyByExample.SierpinskiCircle) := by
     clear * -
     let X : Type _ := TopologyByExample.SierpinskiCircle
@@ -32707,14 +32707,14 @@ set_option linter.unusedTactic false in
 -- Derived case of sierpinski-circle/cardinality-aleph-one under ~ch: false
 example (branchAxiom1 : ¬(Cardinal.continuum.{0} = Cardinal.aleph 1)) : ¬(Cardinal.mk TopologyByExample.SierpinskiCircle = Cardinal.aleph 1) := by
   classical
-  have h5 : TopologyByExample.ArcConnectedSpace TopologyByExample.SierpinskiCircle := TopologyByExample.SierpinskiCircle.arcConnectedSpace
-  have h6 : (TopologyByExample.ArcConnectedSpace TopologyByExample.SierpinskiCircle) → (TopologyByExample.PathPreconnectedSpace TopologyByExample.SierpinskiCircle) := by
+  have h5 : TopologyByExample.InjectivelyPathConnectedSpace TopologyByExample.SierpinskiCircle := TopologyByExample.SierpinskiCircle.injectivelyPathConnectedSpace
+  have h6 : (TopologyByExample.InjectivelyPathConnectedSpace TopologyByExample.SierpinskiCircle) → (TopologyByExample.PathPreconnectedSpace TopologyByExample.SierpinskiCircle) := by
     clear * -
     let X : Type _ := TopologyByExample.SierpinskiCircle
     intro h1
-    let : TopologyByExample.ArcConnectedSpace TopologyByExample.SierpinskiCircle := h1
+    let : TopologyByExample.InjectivelyPathConnectedSpace TopologyByExample.SierpinskiCircle := h1
     exact («conditional_rule.arc-connected-implies-path-connected» (X := X) : TopologyByExample.PathPreconnectedSpace TopologyByExample.SierpinskiCircle)
-  have h4 : TopologyByExample.PathPreconnectedSpace TopologyByExample.SierpinskiCircle := propLogic5 (TopologyByExample.ArcConnectedSpace TopologyByExample.SierpinskiCircle) (TopologyByExample.PathPreconnectedSpace TopologyByExample.SierpinskiCircle) h5 h6
+  have h4 : TopologyByExample.PathPreconnectedSpace TopologyByExample.SierpinskiCircle := propLogic5 (TopologyByExample.InjectivelyPathConnectedSpace TopologyByExample.SierpinskiCircle) (TopologyByExample.PathPreconnectedSpace TopologyByExample.SierpinskiCircle) h5 h6
   have h7 : (TopologyByExample.PathPreconnectedSpace TopologyByExample.SierpinskiCircle) → (PreconnectedSpace TopologyByExample.SierpinskiCircle) := by
     clear * -
     let X : Type _ := TopologyByExample.SierpinskiCircle
@@ -33659,7 +33659,7 @@ example (branchAxiom1 : Cardinal.continuum.{0} = Cardinal.aleph 1) : Cardinal.mk
     let : TopologyByExample.FixedPointProperty unitInterval := h1
     exact («conditional_rule.fixed-point-property-implies-t0» (X := X) : T0Space unitInterval)
   have h50 : T0Space unitInterval := propLogic5 (TopologyByExample.FixedPointProperty unitInterval) (T0Space unitInterval) h51 h52
-  have h54 : TopologyByExample.LocallyArcConnectedSpace unitInterval := TopologyByExample.locallyArcConnectedSpace_unitInterval
+  have h54 : TopologyByExample.LocallyInjectivelyPathConnectedSpace unitInterval := TopologyByExample.locallyInjectivelyPathConnectedSpace_unitInterval
   have h56 : ¬(TopologyByExample.CountableDenseHomogeneousSpace unitInterval) := TopologyByExample.PolishSpaces.unitInterval_not_countableDenseHomogeneous
   have h57 : (DiscreteTopology unitInterval) → (TopologyByExample.CountableDenseHomogeneousSpace unitInterval) := by
     clear * -
@@ -33668,13 +33668,13 @@ example (branchAxiom1 : Cardinal.continuum.{0} = Cardinal.aleph 1) : Cardinal.mk
     let : DiscreteTopology unitInterval := h1
     exact («conditional_rule.discrete-implies-countable-dense-homogeneous» (X := X) : TopologyByExample.CountableDenseHomogeneousSpace unitInterval)
   have h55 : ¬(DiscreteTopology unitInterval) := propLogic7 (TopologyByExample.CountableDenseHomogeneousSpace unitInterval) (DiscreteTopology unitInterval) h56 h57
-  have h58 : (TopologyByExample.LocallyArcConnectedSpace unitInterval) → (Cardinal.mk unitInterval < Cardinal.continuum) → (DiscreteTopology unitInterval) := by
+  have h58 : (TopologyByExample.LocallyInjectivelyPathConnectedSpace unitInterval) → (Cardinal.mk unitInterval < Cardinal.continuum) → (DiscreteTopology unitInterval) := by
     clear * -
     let X : Type _ := unitInterval
     intro h1 h2
-    let : TopologyByExample.LocallyArcConnectedSpace unitInterval := h1
+    let : TopologyByExample.LocallyInjectivelyPathConnectedSpace unitInterval := h1
     exact («conditional_rule.locally-arc-connected-less-than-continuum-implies-discrete» (X := X) (h2 := h2) : DiscreteTopology unitInterval)
-  have h53 : ¬(Cardinal.mk unitInterval < Cardinal.continuum) := propLogic21 (Cardinal.mk unitInterval < Cardinal.continuum) (DiscreteTopology unitInterval) (TopologyByExample.LocallyArcConnectedSpace unitInterval) h54 h55 h58
+  have h53 : ¬(Cardinal.mk unitInterval < Cardinal.continuum) := propLogic21 (Cardinal.mk unitInterval < Cardinal.continuum) (DiscreteTopology unitInterval) (TopologyByExample.LocallyInjectivelyPathConnectedSpace unitInterval) h54 h55 h58
   have h59 : (SecondCountableTopology unitInterval) → (T0Space unitInterval) → (¬(Cardinal.mk unitInterval < Cardinal.continuum)) → (Cardinal.mk unitInterval = Cardinal.continuum) := by
     clear * -
     let X : Type _ := unitInterval
@@ -34226,7 +34226,7 @@ example (branchAxiom1 : Cardinal.continuum.{0} = Cardinal.aleph 1) : Cardinal.mk
     let : TopologyByExample.FixedPointProperty unitInterval := h1
     exact («conditional_rule.fixed-point-property-implies-t0» (X := X) : T0Space unitInterval)
   have h52 : T0Space unitInterval := propLogic5 (TopologyByExample.FixedPointProperty unitInterval) (T0Space unitInterval) h53 h54
-  have h56 : TopologyByExample.LocallyArcConnectedSpace unitInterval := TopologyByExample.locallyArcConnectedSpace_unitInterval
+  have h56 : TopologyByExample.LocallyInjectivelyPathConnectedSpace unitInterval := TopologyByExample.locallyInjectivelyPathConnectedSpace_unitInterval
   have h58 : ¬(TopologyByExample.CountableDenseHomogeneousSpace unitInterval) := TopologyByExample.PolishSpaces.unitInterval_not_countableDenseHomogeneous
   have h59 : (DiscreteTopology unitInterval) → (TopologyByExample.CountableDenseHomogeneousSpace unitInterval) := by
     clear * -
@@ -34235,13 +34235,13 @@ example (branchAxiom1 : Cardinal.continuum.{0} = Cardinal.aleph 1) : Cardinal.mk
     let : DiscreteTopology unitInterval := h1
     exact («conditional_rule.discrete-implies-countable-dense-homogeneous» (X := X) : TopologyByExample.CountableDenseHomogeneousSpace unitInterval)
   have h57 : ¬(DiscreteTopology unitInterval) := propLogic7 (TopologyByExample.CountableDenseHomogeneousSpace unitInterval) (DiscreteTopology unitInterval) h58 h59
-  have h60 : (TopologyByExample.LocallyArcConnectedSpace unitInterval) → (Cardinal.mk unitInterval < Cardinal.continuum) → (DiscreteTopology unitInterval) := by
+  have h60 : (TopologyByExample.LocallyInjectivelyPathConnectedSpace unitInterval) → (Cardinal.mk unitInterval < Cardinal.continuum) → (DiscreteTopology unitInterval) := by
     clear * -
     let X : Type _ := unitInterval
     intro h1 h2
-    let : TopologyByExample.LocallyArcConnectedSpace unitInterval := h1
+    let : TopologyByExample.LocallyInjectivelyPathConnectedSpace unitInterval := h1
     exact («conditional_rule.locally-arc-connected-less-than-continuum-implies-discrete» (X := X) (h2 := h2) : DiscreteTopology unitInterval)
-  have h55 : ¬(Cardinal.mk unitInterval < Cardinal.continuum) := propLogic21 (Cardinal.mk unitInterval < Cardinal.continuum) (DiscreteTopology unitInterval) (TopologyByExample.LocallyArcConnectedSpace unitInterval) h56 h57 h60
+  have h55 : ¬(Cardinal.mk unitInterval < Cardinal.continuum) := propLogic21 (Cardinal.mk unitInterval < Cardinal.continuum) (DiscreteTopology unitInterval) (TopologyByExample.LocallyInjectivelyPathConnectedSpace unitInterval) h56 h57 h60
   have h61 : (SecondCountableTopology unitInterval) → (T0Space unitInterval) → (¬(Cardinal.mk unitInterval < Cardinal.continuum)) → (Cardinal.mk unitInterval = Cardinal.continuum) := by
     clear * -
     let X : Type _ := unitInterval
@@ -34797,7 +34797,7 @@ example (branchAxiom1 : Cardinal.continuum.{0} = Cardinal.aleph 1) : Cardinal.mk
     let : TopologyByExample.FixedPointProperty unitInterval := h1
     exact («conditional_rule.fixed-point-property-implies-t0» (X := X) : T0Space unitInterval)
   have h52 : T0Space unitInterval := propLogic5 (TopologyByExample.FixedPointProperty unitInterval) (T0Space unitInterval) h53 h54
-  have h56 : TopologyByExample.LocallyArcConnectedSpace unitInterval := TopologyByExample.locallyArcConnectedSpace_unitInterval
+  have h56 : TopologyByExample.LocallyInjectivelyPathConnectedSpace unitInterval := TopologyByExample.locallyInjectivelyPathConnectedSpace_unitInterval
   have h58 : ¬(TopologyByExample.CountableDenseHomogeneousSpace unitInterval) := TopologyByExample.PolishSpaces.unitInterval_not_countableDenseHomogeneous
   have h59 : (DiscreteTopology unitInterval) → (TopologyByExample.CountableDenseHomogeneousSpace unitInterval) := by
     clear * -
@@ -34806,13 +34806,13 @@ example (branchAxiom1 : Cardinal.continuum.{0} = Cardinal.aleph 1) : Cardinal.mk
     let : DiscreteTopology unitInterval := h1
     exact («conditional_rule.discrete-implies-countable-dense-homogeneous» (X := X) : TopologyByExample.CountableDenseHomogeneousSpace unitInterval)
   have h57 : ¬(DiscreteTopology unitInterval) := propLogic7 (TopologyByExample.CountableDenseHomogeneousSpace unitInterval) (DiscreteTopology unitInterval) h58 h59
-  have h60 : (TopologyByExample.LocallyArcConnectedSpace unitInterval) → (Cardinal.mk unitInterval < Cardinal.continuum) → (DiscreteTopology unitInterval) := by
+  have h60 : (TopologyByExample.LocallyInjectivelyPathConnectedSpace unitInterval) → (Cardinal.mk unitInterval < Cardinal.continuum) → (DiscreteTopology unitInterval) := by
     clear * -
     let X : Type _ := unitInterval
     intro h1 h2
-    let : TopologyByExample.LocallyArcConnectedSpace unitInterval := h1
+    let : TopologyByExample.LocallyInjectivelyPathConnectedSpace unitInterval := h1
     exact («conditional_rule.locally-arc-connected-less-than-continuum-implies-discrete» (X := X) (h2 := h2) : DiscreteTopology unitInterval)
-  have h55 : ¬(Cardinal.mk unitInterval < Cardinal.continuum) := propLogic21 (Cardinal.mk unitInterval < Cardinal.continuum) (DiscreteTopology unitInterval) (TopologyByExample.LocallyArcConnectedSpace unitInterval) h56 h57 h60
+  have h55 : ¬(Cardinal.mk unitInterval < Cardinal.continuum) := propLogic21 (Cardinal.mk unitInterval < Cardinal.continuum) (DiscreteTopology unitInterval) (TopologyByExample.LocallyInjectivelyPathConnectedSpace unitInterval) h56 h57 h60
   have h61 : (SecondCountableTopology unitInterval) → (T0Space unitInterval) → (¬(Cardinal.mk unitInterval < Cardinal.continuum)) → (Cardinal.mk unitInterval = Cardinal.continuum) := by
     clear * -
     let X : Type _ := unitInterval
@@ -35107,7 +35107,7 @@ example (branchAxiom1 : Cardinal.continuum.{0} = Cardinal.aleph 1) : Cardinal.mk
     let : TopologyByExample.FixedPointProperty unitInterval := h1
     exact («conditional_rule.fixed-point-property-implies-t0» (X := X) : T0Space unitInterval)
   have h29 : T0Space unitInterval := propLogic5 (TopologyByExample.FixedPointProperty unitInterval) (T0Space unitInterval) h30 h31
-  have h33 : TopologyByExample.LocallyArcConnectedSpace unitInterval := TopologyByExample.locallyArcConnectedSpace_unitInterval
+  have h33 : TopologyByExample.LocallyInjectivelyPathConnectedSpace unitInterval := TopologyByExample.locallyInjectivelyPathConnectedSpace_unitInterval
   have h35 : ¬(TopologyByExample.CountableDenseHomogeneousSpace unitInterval) := TopologyByExample.PolishSpaces.unitInterval_not_countableDenseHomogeneous
   have h36 : (DiscreteTopology unitInterval) → (TopologyByExample.CountableDenseHomogeneousSpace unitInterval) := by
     clear * -
@@ -35116,13 +35116,13 @@ example (branchAxiom1 : Cardinal.continuum.{0} = Cardinal.aleph 1) : Cardinal.mk
     let : DiscreteTopology unitInterval := h1
     exact («conditional_rule.discrete-implies-countable-dense-homogeneous» (X := X) : TopologyByExample.CountableDenseHomogeneousSpace unitInterval)
   have h34 : ¬(DiscreteTopology unitInterval) := propLogic7 (TopologyByExample.CountableDenseHomogeneousSpace unitInterval) (DiscreteTopology unitInterval) h35 h36
-  have h37 : (TopologyByExample.LocallyArcConnectedSpace unitInterval) → (Cardinal.mk unitInterval < Cardinal.continuum) → (DiscreteTopology unitInterval) := by
+  have h37 : (TopologyByExample.LocallyInjectivelyPathConnectedSpace unitInterval) → (Cardinal.mk unitInterval < Cardinal.continuum) → (DiscreteTopology unitInterval) := by
     clear * -
     let X : Type _ := unitInterval
     intro h1 h2
-    let : TopologyByExample.LocallyArcConnectedSpace unitInterval := h1
+    let : TopologyByExample.LocallyInjectivelyPathConnectedSpace unitInterval := h1
     exact («conditional_rule.locally-arc-connected-less-than-continuum-implies-discrete» (X := X) (h2 := h2) : DiscreteTopology unitInterval)
-  have h32 : ¬(Cardinal.mk unitInterval < Cardinal.continuum) := propLogic21 (Cardinal.mk unitInterval < Cardinal.continuum) (DiscreteTopology unitInterval) (TopologyByExample.LocallyArcConnectedSpace unitInterval) h33 h34 h37
+  have h32 : ¬(Cardinal.mk unitInterval < Cardinal.continuum) := propLogic21 (Cardinal.mk unitInterval < Cardinal.continuum) (DiscreteTopology unitInterval) (TopologyByExample.LocallyInjectivelyPathConnectedSpace unitInterval) h33 h34 h37
   have h38 : (SecondCountableTopology unitInterval) → (T0Space unitInterval) → (¬(Cardinal.mk unitInterval < Cardinal.continuum)) → (Cardinal.mk unitInterval = Cardinal.continuum) := by
     clear * -
     let X : Type _ := unitInterval
@@ -36707,7 +36707,7 @@ example (branchAxiom1 : Cardinal.continuum.{0} = Cardinal.aleph 1) : Cardinal.mk
     let : TopologyByExample.FixedPointProperty unitInterval := h1
     exact («conditional_rule.fixed-point-property-implies-t0» (X := X) : T0Space unitInterval)
   have h30 : T0Space unitInterval := propLogic5 (TopologyByExample.FixedPointProperty unitInterval) (T0Space unitInterval) h31 h32
-  have h34 : TopologyByExample.LocallyArcConnectedSpace unitInterval := TopologyByExample.locallyArcConnectedSpace_unitInterval
+  have h34 : TopologyByExample.LocallyInjectivelyPathConnectedSpace unitInterval := TopologyByExample.locallyInjectivelyPathConnectedSpace_unitInterval
   have h36 : ¬(TopologyByExample.CountableDenseHomogeneousSpace unitInterval) := TopologyByExample.PolishSpaces.unitInterval_not_countableDenseHomogeneous
   have h37 : (DiscreteTopology unitInterval) → (TopologyByExample.CountableDenseHomogeneousSpace unitInterval) := by
     clear * -
@@ -36716,13 +36716,13 @@ example (branchAxiom1 : Cardinal.continuum.{0} = Cardinal.aleph 1) : Cardinal.mk
     let : DiscreteTopology unitInterval := h1
     exact («conditional_rule.discrete-implies-countable-dense-homogeneous» (X := X) : TopologyByExample.CountableDenseHomogeneousSpace unitInterval)
   have h35 : ¬(DiscreteTopology unitInterval) := propLogic7 (TopologyByExample.CountableDenseHomogeneousSpace unitInterval) (DiscreteTopology unitInterval) h36 h37
-  have h38 : (TopologyByExample.LocallyArcConnectedSpace unitInterval) → (Cardinal.mk unitInterval < Cardinal.continuum) → (DiscreteTopology unitInterval) := by
+  have h38 : (TopologyByExample.LocallyInjectivelyPathConnectedSpace unitInterval) → (Cardinal.mk unitInterval < Cardinal.continuum) → (DiscreteTopology unitInterval) := by
     clear * -
     let X : Type _ := unitInterval
     intro h1 h2
-    let : TopologyByExample.LocallyArcConnectedSpace unitInterval := h1
+    let : TopologyByExample.LocallyInjectivelyPathConnectedSpace unitInterval := h1
     exact («conditional_rule.locally-arc-connected-less-than-continuum-implies-discrete» (X := X) (h2 := h2) : DiscreteTopology unitInterval)
-  have h33 : ¬(Cardinal.mk unitInterval < Cardinal.continuum) := propLogic21 (Cardinal.mk unitInterval < Cardinal.continuum) (DiscreteTopology unitInterval) (TopologyByExample.LocallyArcConnectedSpace unitInterval) h34 h35 h38
+  have h33 : ¬(Cardinal.mk unitInterval < Cardinal.continuum) := propLogic21 (Cardinal.mk unitInterval < Cardinal.continuum) (DiscreteTopology unitInterval) (TopologyByExample.LocallyInjectivelyPathConnectedSpace unitInterval) h34 h35 h38
   have h39 : (SecondCountableTopology unitInterval) → (T0Space unitInterval) → (¬(Cardinal.mk unitInterval < Cardinal.continuum)) → (Cardinal.mk unitInterval = Cardinal.continuum) := by
     clear * -
     let X : Type _ := unitInterval
@@ -36894,7 +36894,7 @@ example (branchAxiom1 : Cardinal.continuum.{0} = Cardinal.aleph 1) : Cardinal.mk
     let : TopologyByExample.FixedPointProperty unitInterval := h1
     exact («conditional_rule.fixed-point-property-implies-t0» (X := X) : T0Space unitInterval)
   have h31 : T0Space unitInterval := propLogic5 (TopologyByExample.FixedPointProperty unitInterval) (T0Space unitInterval) h32 h33
-  have h35 : TopologyByExample.LocallyArcConnectedSpace unitInterval := TopologyByExample.locallyArcConnectedSpace_unitInterval
+  have h35 : TopologyByExample.LocallyInjectivelyPathConnectedSpace unitInterval := TopologyByExample.locallyInjectivelyPathConnectedSpace_unitInterval
   have h37 : ¬(TopologyByExample.CountableDenseHomogeneousSpace unitInterval) := TopologyByExample.PolishSpaces.unitInterval_not_countableDenseHomogeneous
   have h38 : (DiscreteTopology unitInterval) → (TopologyByExample.CountableDenseHomogeneousSpace unitInterval) := by
     clear * -
@@ -36903,13 +36903,13 @@ example (branchAxiom1 : Cardinal.continuum.{0} = Cardinal.aleph 1) : Cardinal.mk
     let : DiscreteTopology unitInterval := h1
     exact («conditional_rule.discrete-implies-countable-dense-homogeneous» (X := X) : TopologyByExample.CountableDenseHomogeneousSpace unitInterval)
   have h36 : ¬(DiscreteTopology unitInterval) := propLogic7 (TopologyByExample.CountableDenseHomogeneousSpace unitInterval) (DiscreteTopology unitInterval) h37 h38
-  have h39 : (TopologyByExample.LocallyArcConnectedSpace unitInterval) → (Cardinal.mk unitInterval < Cardinal.continuum) → (DiscreteTopology unitInterval) := by
+  have h39 : (TopologyByExample.LocallyInjectivelyPathConnectedSpace unitInterval) → (Cardinal.mk unitInterval < Cardinal.continuum) → (DiscreteTopology unitInterval) := by
     clear * -
     let X : Type _ := unitInterval
     intro h1 h2
-    let : TopologyByExample.LocallyArcConnectedSpace unitInterval := h1
+    let : TopologyByExample.LocallyInjectivelyPathConnectedSpace unitInterval := h1
     exact («conditional_rule.locally-arc-connected-less-than-continuum-implies-discrete» (X := X) (h2 := h2) : DiscreteTopology unitInterval)
-  have h34 : ¬(Cardinal.mk unitInterval < Cardinal.continuum) := propLogic21 (Cardinal.mk unitInterval < Cardinal.continuum) (DiscreteTopology unitInterval) (TopologyByExample.LocallyArcConnectedSpace unitInterval) h35 h36 h39
+  have h34 : ¬(Cardinal.mk unitInterval < Cardinal.continuum) := propLogic21 (Cardinal.mk unitInterval < Cardinal.continuum) (DiscreteTopology unitInterval) (TopologyByExample.LocallyInjectivelyPathConnectedSpace unitInterval) h35 h36 h39
   have h40 : (SecondCountableTopology unitInterval) → (T0Space unitInterval) → (¬(Cardinal.mk unitInterval < Cardinal.continuum)) → (Cardinal.mk unitInterval = Cardinal.continuum) := by
     clear * -
     let X : Type _ := unitInterval
@@ -37733,7 +37733,7 @@ example (branchAxiom1 : Cardinal.continuum.{0} = Cardinal.aleph 1) : Cardinal.mk
     let : TopologyByExample.FixedPointProperty unitInterval := h1
     exact («conditional_rule.fixed-point-property-implies-t0» (X := X) : T0Space unitInterval)
   have h8 : T0Space unitInterval := propLogic5 (TopologyByExample.FixedPointProperty unitInterval) (T0Space unitInterval) h9 h10
-  have h12 : TopologyByExample.LocallyArcConnectedSpace unitInterval := TopologyByExample.locallyArcConnectedSpace_unitInterval
+  have h12 : TopologyByExample.LocallyInjectivelyPathConnectedSpace unitInterval := TopologyByExample.locallyInjectivelyPathConnectedSpace_unitInterval
   have h14 : ¬(TopologyByExample.CountableDenseHomogeneousSpace unitInterval) := TopologyByExample.PolishSpaces.unitInterval_not_countableDenseHomogeneous
   have h15 : (DiscreteTopology unitInterval) → (TopologyByExample.CountableDenseHomogeneousSpace unitInterval) := by
     clear * -
@@ -37742,13 +37742,13 @@ example (branchAxiom1 : Cardinal.continuum.{0} = Cardinal.aleph 1) : Cardinal.mk
     let : DiscreteTopology unitInterval := h1
     exact («conditional_rule.discrete-implies-countable-dense-homogeneous» (X := X) : TopologyByExample.CountableDenseHomogeneousSpace unitInterval)
   have h13 : ¬(DiscreteTopology unitInterval) := propLogic7 (TopologyByExample.CountableDenseHomogeneousSpace unitInterval) (DiscreteTopology unitInterval) h14 h15
-  have h16 : (TopologyByExample.LocallyArcConnectedSpace unitInterval) → (Cardinal.mk unitInterval < Cardinal.continuum) → (DiscreteTopology unitInterval) := by
+  have h16 : (TopologyByExample.LocallyInjectivelyPathConnectedSpace unitInterval) → (Cardinal.mk unitInterval < Cardinal.continuum) → (DiscreteTopology unitInterval) := by
     clear * -
     let X : Type _ := unitInterval
     intro h1 h2
-    let : TopologyByExample.LocallyArcConnectedSpace unitInterval := h1
+    let : TopologyByExample.LocallyInjectivelyPathConnectedSpace unitInterval := h1
     exact («conditional_rule.locally-arc-connected-less-than-continuum-implies-discrete» (X := X) (h2 := h2) : DiscreteTopology unitInterval)
-  have h11 : ¬(Cardinal.mk unitInterval < Cardinal.continuum) := propLogic21 (Cardinal.mk unitInterval < Cardinal.continuum) (DiscreteTopology unitInterval) (TopologyByExample.LocallyArcConnectedSpace unitInterval) h12 h13 h16
+  have h11 : ¬(Cardinal.mk unitInterval < Cardinal.continuum) := propLogic21 (Cardinal.mk unitInterval < Cardinal.continuum) (DiscreteTopology unitInterval) (TopologyByExample.LocallyInjectivelyPathConnectedSpace unitInterval) h12 h13 h16
   have h17 : (SecondCountableTopology unitInterval) → (T0Space unitInterval) → (¬(Cardinal.mk unitInterval < Cardinal.continuum)) → (Cardinal.mk unitInterval = Cardinal.continuum) := by
     clear * -
     let X : Type _ := unitInterval
@@ -37786,7 +37786,7 @@ set_option linter.unusedTactic false in
 -- Derived case of three-closed-intervals/cardinality-aleph-one under ~ch: false
 example (branchAxiom1 : ¬(Cardinal.continuum.{0} = Cardinal.aleph 1)) : ¬(Cardinal.mk ((unitInterval ⊕ unitInterval) ⊕ unitInterval) = Cardinal.aleph 1) := by
   classical
-  have h5 : TopologyByExample.LocallyArcConnectedSpace unitInterval := TopologyByExample.locallyArcConnectedSpace_unitInterval
+  have h5 : TopologyByExample.LocallyInjectivelyPathConnectedSpace unitInterval := TopologyByExample.locallyInjectivelyPathConnectedSpace_unitInterval
   have h7 : ¬(TopologyByExample.CountableDenseHomogeneousSpace unitInterval) := TopologyByExample.PolishSpaces.unitInterval_not_countableDenseHomogeneous
   have h8 : (DiscreteTopology unitInterval) → (TopologyByExample.CountableDenseHomogeneousSpace unitInterval) := by
     clear * -
@@ -37795,13 +37795,13 @@ example (branchAxiom1 : ¬(Cardinal.continuum.{0} = Cardinal.aleph 1)) : ¬(Card
     let : DiscreteTopology unitInterval := h1
     exact («conditional_rule.discrete-implies-countable-dense-homogeneous» (X := X) : TopologyByExample.CountableDenseHomogeneousSpace unitInterval)
   have h6 : ¬(DiscreteTopology unitInterval) := propLogic7 (TopologyByExample.CountableDenseHomogeneousSpace unitInterval) (DiscreteTopology unitInterval) h7 h8
-  have h9 : (TopologyByExample.LocallyArcConnectedSpace unitInterval) → (Cardinal.mk unitInterval < Cardinal.continuum) → (DiscreteTopology unitInterval) := by
+  have h9 : (TopologyByExample.LocallyInjectivelyPathConnectedSpace unitInterval) → (Cardinal.mk unitInterval < Cardinal.continuum) → (DiscreteTopology unitInterval) := by
     clear * -
     let X : Type _ := unitInterval
     intro h1 h2
-    let : TopologyByExample.LocallyArcConnectedSpace unitInterval := h1
+    let : TopologyByExample.LocallyInjectivelyPathConnectedSpace unitInterval := h1
     exact («conditional_rule.locally-arc-connected-less-than-continuum-implies-discrete» (X := X) (h2 := h2) : DiscreteTopology unitInterval)
-  have h4 : ¬(Cardinal.mk unitInterval < Cardinal.continuum) := propLogic21 (Cardinal.mk unitInterval < Cardinal.continuum) (DiscreteTopology unitInterval) (TopologyByExample.LocallyArcConnectedSpace unitInterval) h5 h6 h9
+  have h4 : ¬(Cardinal.mk unitInterval < Cardinal.continuum) := propLogic21 (Cardinal.mk unitInterval < Cardinal.continuum) (DiscreteTopology unitInterval) (TopologyByExample.LocallyInjectivelyPathConnectedSpace unitInterval) h5 h6 h9
   have h10 : ((Cardinal.mk (unitInterval ⊕ unitInterval) < Cardinal.continuum) ↔ (Cardinal.mk unitInterval < Cardinal.continuum) ∧ (Cardinal.mk unitInterval < Cardinal.continuum)) := by
     clear * -
     let X : Type _ := unitInterval
@@ -38438,7 +38438,7 @@ example (branchAxiom1 : Cardinal.continuum.{0} = Cardinal.aleph 1) : Cardinal.mk
     let : TopologyByExample.FixedPointProperty unitInterval := h1
     exact («conditional_rule.fixed-point-property-implies-t0» (X := X) : T0Space unitInterval)
   have h28 : T0Space unitInterval := propLogic5 (TopologyByExample.FixedPointProperty unitInterval) (T0Space unitInterval) h29 h30
-  have h32 : TopologyByExample.LocallyArcConnectedSpace unitInterval := TopologyByExample.locallyArcConnectedSpace_unitInterval
+  have h32 : TopologyByExample.LocallyInjectivelyPathConnectedSpace unitInterval := TopologyByExample.locallyInjectivelyPathConnectedSpace_unitInterval
   have h34 : ¬(TopologyByExample.CountableDenseHomogeneousSpace unitInterval) := TopologyByExample.PolishSpaces.unitInterval_not_countableDenseHomogeneous
   have h35 : (DiscreteTopology unitInterval) → (TopologyByExample.CountableDenseHomogeneousSpace unitInterval) := by
     clear * -
@@ -38447,13 +38447,13 @@ example (branchAxiom1 : Cardinal.continuum.{0} = Cardinal.aleph 1) : Cardinal.mk
     let : DiscreteTopology unitInterval := h1
     exact («conditional_rule.discrete-implies-countable-dense-homogeneous» (X := X) : TopologyByExample.CountableDenseHomogeneousSpace unitInterval)
   have h33 : ¬(DiscreteTopology unitInterval) := propLogic7 (TopologyByExample.CountableDenseHomogeneousSpace unitInterval) (DiscreteTopology unitInterval) h34 h35
-  have h36 : (TopologyByExample.LocallyArcConnectedSpace unitInterval) → (Cardinal.mk unitInterval < Cardinal.continuum) → (DiscreteTopology unitInterval) := by
+  have h36 : (TopologyByExample.LocallyInjectivelyPathConnectedSpace unitInterval) → (Cardinal.mk unitInterval < Cardinal.continuum) → (DiscreteTopology unitInterval) := by
     clear * -
     let X : Type _ := unitInterval
     intro h1 h2
-    let : TopologyByExample.LocallyArcConnectedSpace unitInterval := h1
+    let : TopologyByExample.LocallyInjectivelyPathConnectedSpace unitInterval := h1
     exact («conditional_rule.locally-arc-connected-less-than-continuum-implies-discrete» (X := X) (h2 := h2) : DiscreteTopology unitInterval)
-  have h31 : ¬(Cardinal.mk unitInterval < Cardinal.continuum) := propLogic21 (Cardinal.mk unitInterval < Cardinal.continuum) (DiscreteTopology unitInterval) (TopologyByExample.LocallyArcConnectedSpace unitInterval) h32 h33 h36
+  have h31 : ¬(Cardinal.mk unitInterval < Cardinal.continuum) := propLogic21 (Cardinal.mk unitInterval < Cardinal.continuum) (DiscreteTopology unitInterval) (TopologyByExample.LocallyInjectivelyPathConnectedSpace unitInterval) h32 h33 h36
   have h37 : (SecondCountableTopology unitInterval) → (T0Space unitInterval) → (¬(Cardinal.mk unitInterval < Cardinal.continuum)) → (Cardinal.mk unitInterval = Cardinal.continuum) := by
     clear * -
     let X : Type _ := unitInterval
@@ -39814,7 +39814,7 @@ example (branchAxiom1 : Cardinal.continuum.{0} = Cardinal.aleph 1) : Cardinal.mk
     let : TopologyByExample.FixedPointProperty unitInterval := h1
     exact («conditional_rule.fixed-point-property-implies-t0» (X := X) : T0Space unitInterval)
   have h7 : T0Space unitInterval := propLogic5 (TopologyByExample.FixedPointProperty unitInterval) (T0Space unitInterval) h8 h9
-  have h11 : TopologyByExample.LocallyArcConnectedSpace unitInterval := TopologyByExample.locallyArcConnectedSpace_unitInterval
+  have h11 : TopologyByExample.LocallyInjectivelyPathConnectedSpace unitInterval := TopologyByExample.locallyInjectivelyPathConnectedSpace_unitInterval
   have h13 : ¬(TopologyByExample.CountableDenseHomogeneousSpace unitInterval) := TopologyByExample.PolishSpaces.unitInterval_not_countableDenseHomogeneous
   have h14 : (DiscreteTopology unitInterval) → (TopologyByExample.CountableDenseHomogeneousSpace unitInterval) := by
     clear * -
@@ -39823,13 +39823,13 @@ example (branchAxiom1 : Cardinal.continuum.{0} = Cardinal.aleph 1) : Cardinal.mk
     let : DiscreteTopology unitInterval := h1
     exact («conditional_rule.discrete-implies-countable-dense-homogeneous» (X := X) : TopologyByExample.CountableDenseHomogeneousSpace unitInterval)
   have h12 : ¬(DiscreteTopology unitInterval) := propLogic7 (TopologyByExample.CountableDenseHomogeneousSpace unitInterval) (DiscreteTopology unitInterval) h13 h14
-  have h15 : (TopologyByExample.LocallyArcConnectedSpace unitInterval) → (Cardinal.mk unitInterval < Cardinal.continuum) → (DiscreteTopology unitInterval) := by
+  have h15 : (TopologyByExample.LocallyInjectivelyPathConnectedSpace unitInterval) → (Cardinal.mk unitInterval < Cardinal.continuum) → (DiscreteTopology unitInterval) := by
     clear * -
     let X : Type _ := unitInterval
     intro h1 h2
-    let : TopologyByExample.LocallyArcConnectedSpace unitInterval := h1
+    let : TopologyByExample.LocallyInjectivelyPathConnectedSpace unitInterval := h1
     exact («conditional_rule.locally-arc-connected-less-than-continuum-implies-discrete» (X := X) (h2 := h2) : DiscreteTopology unitInterval)
-  have h10 : ¬(Cardinal.mk unitInterval < Cardinal.continuum) := propLogic21 (Cardinal.mk unitInterval < Cardinal.continuum) (DiscreteTopology unitInterval) (TopologyByExample.LocallyArcConnectedSpace unitInterval) h11 h12 h15
+  have h10 : ¬(Cardinal.mk unitInterval < Cardinal.continuum) := propLogic21 (Cardinal.mk unitInterval < Cardinal.continuum) (DiscreteTopology unitInterval) (TopologyByExample.LocallyInjectivelyPathConnectedSpace unitInterval) h11 h12 h15
   have h16 : (SecondCountableTopology unitInterval) → (T0Space unitInterval) → (¬(Cardinal.mk unitInterval < Cardinal.continuum)) → (Cardinal.mk unitInterval = Cardinal.continuum) := by
     clear * -
     let X : Type _ := unitInterval
@@ -39860,7 +39860,7 @@ set_option linter.unusedTactic false in
 -- Derived case of two-closed-intervals/cardinality-aleph-one under ~ch: false
 example (branchAxiom1 : ¬(Cardinal.continuum.{0} = Cardinal.aleph 1)) : ¬(Cardinal.mk (unitInterval ⊕ unitInterval) = Cardinal.aleph 1) := by
   classical
-  have h4 : TopologyByExample.LocallyArcConnectedSpace unitInterval := TopologyByExample.locallyArcConnectedSpace_unitInterval
+  have h4 : TopologyByExample.LocallyInjectivelyPathConnectedSpace unitInterval := TopologyByExample.locallyInjectivelyPathConnectedSpace_unitInterval
   have h6 : ¬(TopologyByExample.CountableDenseHomogeneousSpace unitInterval) := TopologyByExample.PolishSpaces.unitInterval_not_countableDenseHomogeneous
   have h7 : (DiscreteTopology unitInterval) → (TopologyByExample.CountableDenseHomogeneousSpace unitInterval) := by
     clear * -
@@ -39869,13 +39869,13 @@ example (branchAxiom1 : ¬(Cardinal.continuum.{0} = Cardinal.aleph 1)) : ¬(Card
     let : DiscreteTopology unitInterval := h1
     exact («conditional_rule.discrete-implies-countable-dense-homogeneous» (X := X) : TopologyByExample.CountableDenseHomogeneousSpace unitInterval)
   have h5 : ¬(DiscreteTopology unitInterval) := propLogic7 (TopologyByExample.CountableDenseHomogeneousSpace unitInterval) (DiscreteTopology unitInterval) h6 h7
-  have h8 : (TopologyByExample.LocallyArcConnectedSpace unitInterval) → (Cardinal.mk unitInterval < Cardinal.continuum) → (DiscreteTopology unitInterval) := by
+  have h8 : (TopologyByExample.LocallyInjectivelyPathConnectedSpace unitInterval) → (Cardinal.mk unitInterval < Cardinal.continuum) → (DiscreteTopology unitInterval) := by
     clear * -
     let X : Type _ := unitInterval
     intro h1 h2
-    let : TopologyByExample.LocallyArcConnectedSpace unitInterval := h1
+    let : TopologyByExample.LocallyInjectivelyPathConnectedSpace unitInterval := h1
     exact («conditional_rule.locally-arc-connected-less-than-continuum-implies-discrete» (X := X) (h2 := h2) : DiscreteTopology unitInterval)
-  have h3 : ¬(Cardinal.mk unitInterval < Cardinal.continuum) := propLogic21 (Cardinal.mk unitInterval < Cardinal.continuum) (DiscreteTopology unitInterval) (TopologyByExample.LocallyArcConnectedSpace unitInterval) h4 h5 h8
+  have h3 : ¬(Cardinal.mk unitInterval < Cardinal.continuum) := propLogic21 (Cardinal.mk unitInterval < Cardinal.continuum) (DiscreteTopology unitInterval) (TopologyByExample.LocallyInjectivelyPathConnectedSpace unitInterval) h4 h5 h8
   have h9 : ((Cardinal.mk (unitInterval ⊕ unitInterval) < Cardinal.continuum) ↔ (Cardinal.mk unitInterval < Cardinal.continuum) ∧ (Cardinal.mk unitInterval < Cardinal.continuum)) := by
     clear * -
     let X : Type _ := unitInterval
@@ -39952,7 +39952,7 @@ example (branchAxiom1 : Cardinal.continuum.{0} = Cardinal.aleph 1) : Cardinal.mk
     let : TopologyByExample.FixedPointProperty unitInterval := h1
     exact («conditional_rule.fixed-point-property-implies-t0» (X := X) : T0Space unitInterval)
   have h8 : T0Space unitInterval := propLogic5 (TopologyByExample.FixedPointProperty unitInterval) (T0Space unitInterval) h9 h10
-  have h12 : TopologyByExample.LocallyArcConnectedSpace unitInterval := TopologyByExample.locallyArcConnectedSpace_unitInterval
+  have h12 : TopologyByExample.LocallyInjectivelyPathConnectedSpace unitInterval := TopologyByExample.locallyInjectivelyPathConnectedSpace_unitInterval
   have h14 : ¬(TopologyByExample.CountableDenseHomogeneousSpace unitInterval) := TopologyByExample.PolishSpaces.unitInterval_not_countableDenseHomogeneous
   have h15 : (DiscreteTopology unitInterval) → (TopologyByExample.CountableDenseHomogeneousSpace unitInterval) := by
     clear * -
@@ -39961,13 +39961,13 @@ example (branchAxiom1 : Cardinal.continuum.{0} = Cardinal.aleph 1) : Cardinal.mk
     let : DiscreteTopology unitInterval := h1
     exact («conditional_rule.discrete-implies-countable-dense-homogeneous» (X := X) : TopologyByExample.CountableDenseHomogeneousSpace unitInterval)
   have h13 : ¬(DiscreteTopology unitInterval) := propLogic7 (TopologyByExample.CountableDenseHomogeneousSpace unitInterval) (DiscreteTopology unitInterval) h14 h15
-  have h16 : (TopologyByExample.LocallyArcConnectedSpace unitInterval) → (Cardinal.mk unitInterval < Cardinal.continuum) → (DiscreteTopology unitInterval) := by
+  have h16 : (TopologyByExample.LocallyInjectivelyPathConnectedSpace unitInterval) → (Cardinal.mk unitInterval < Cardinal.continuum) → (DiscreteTopology unitInterval) := by
     clear * -
     let X : Type _ := unitInterval
     intro h1 h2
-    let : TopologyByExample.LocallyArcConnectedSpace unitInterval := h1
+    let : TopologyByExample.LocallyInjectivelyPathConnectedSpace unitInterval := h1
     exact («conditional_rule.locally-arc-connected-less-than-continuum-implies-discrete» (X := X) (h2 := h2) : DiscreteTopology unitInterval)
-  have h11 : ¬(Cardinal.mk unitInterval < Cardinal.continuum) := propLogic21 (Cardinal.mk unitInterval < Cardinal.continuum) (DiscreteTopology unitInterval) (TopologyByExample.LocallyArcConnectedSpace unitInterval) h12 h13 h16
+  have h11 : ¬(Cardinal.mk unitInterval < Cardinal.continuum) := propLogic21 (Cardinal.mk unitInterval < Cardinal.continuum) (DiscreteTopology unitInterval) (TopologyByExample.LocallyInjectivelyPathConnectedSpace unitInterval) h12 h13 h16
   have h17 : (SecondCountableTopology unitInterval) → (T0Space unitInterval) → (¬(Cardinal.mk unitInterval < Cardinal.continuum)) → (Cardinal.mk unitInterval = Cardinal.continuum) := by
     clear * -
     let X : Type _ := unitInterval
@@ -40477,14 +40477,14 @@ example (branchAxiom1 : 2 ^ (Cardinal.aleph 1 : Cardinal.{0}) = Cardinal.continu
   have h2 : Cardinal.mk TopologyByExample.TychonoffCubeOmegaOne.Space ≤ Cardinal.continuum := (TopologyByExample.TychonoffCubeOmegaOne.cardinalityAtMostContinuum_of_two_pow_aleph_one) branchAxiom1
   have h5 : T2Space TopologyByExample.TychonoffCubeOmegaOne.Space := TopologyByExample.TychonoffCubeOmegaOne.t2Space
   have h6 : LocallyPathConnectedSpace TopologyByExample.TychonoffCubeOmegaOne.Space := TopologyByExample.MediumCluster10.tychonoffCubeOmegaOne_locallyPathConnectedSpace
-  have h7 : (T2Space TopologyByExample.TychonoffCubeOmegaOne.Space) → (LocallyPathConnectedSpace TopologyByExample.TychonoffCubeOmegaOne.Space) → (TopologyByExample.LocallyArcConnectedSpace TopologyByExample.TychonoffCubeOmegaOne.Space) := by
+  have h7 : (T2Space TopologyByExample.TychonoffCubeOmegaOne.Space) → (LocallyPathConnectedSpace TopologyByExample.TychonoffCubeOmegaOne.Space) → (TopologyByExample.LocallyInjectivelyPathConnectedSpace TopologyByExample.TychonoffCubeOmegaOne.Space) := by
     clear * -
     let X : Type _ := TopologyByExample.TychonoffCubeOmegaOne.Space
     intro h1 h2
     let : T2Space TopologyByExample.TychonoffCubeOmegaOne.Space := h1
     let : LocallyPathConnectedSpace TopologyByExample.TychonoffCubeOmegaOne.Space := h2
-    exact («conditional_rule.hausdorff-locally-path-connected-implies-locally-arc-connected» (X := X) : TopologyByExample.LocallyArcConnectedSpace TopologyByExample.TychonoffCubeOmegaOne.Space)
-  have h4 : TopologyByExample.LocallyArcConnectedSpace TopologyByExample.TychonoffCubeOmegaOne.Space := propLogic37 (TopologyByExample.LocallyArcConnectedSpace TopologyByExample.TychonoffCubeOmegaOne.Space) (LocallyPathConnectedSpace TopologyByExample.TychonoffCubeOmegaOne.Space) (T2Space TopologyByExample.TychonoffCubeOmegaOne.Space) h5 h6 h7
+    exact («conditional_rule.hausdorff-locally-path-connected-implies-locally-arc-connected» (X := X) : TopologyByExample.LocallyInjectivelyPathConnectedSpace TopologyByExample.TychonoffCubeOmegaOne.Space)
+  have h4 : TopologyByExample.LocallyInjectivelyPathConnectedSpace TopologyByExample.TychonoffCubeOmegaOne.Space := propLogic37 (TopologyByExample.LocallyInjectivelyPathConnectedSpace TopologyByExample.TychonoffCubeOmegaOne.Space) (LocallyPathConnectedSpace TopologyByExample.TychonoffCubeOmegaOne.Space) (T2Space TopologyByExample.TychonoffCubeOmegaOne.Space) h5 h6 h7
   have h9 : ¬(TopologicalSpace.MetrizableSpace TopologyByExample.TychonoffCubeOmegaOne.Space) := TopologyByExample.TychonoffCubeOmegaOne.not_metrizableSpace
   have h10 : (DiscreteTopology TopologyByExample.TychonoffCubeOmegaOne.Space) → (TopologicalSpace.MetrizableSpace TopologyByExample.TychonoffCubeOmegaOne.Space) := by
     clear * -
@@ -40493,13 +40493,13 @@ example (branchAxiom1 : 2 ^ (Cardinal.aleph 1 : Cardinal.{0}) = Cardinal.continu
     let : DiscreteTopology TopologyByExample.TychonoffCubeOmegaOne.Space := h1
     exact («conditional_rule.discrete-implies-metrizable» (X := X) : TopologicalSpace.MetrizableSpace TopologyByExample.TychonoffCubeOmegaOne.Space)
   have h8 : ¬(DiscreteTopology TopologyByExample.TychonoffCubeOmegaOne.Space) := propLogic4 (DiscreteTopology TopologyByExample.TychonoffCubeOmegaOne.Space) (TopologicalSpace.MetrizableSpace TopologyByExample.TychonoffCubeOmegaOne.Space) h9 h10
-  have h11 : (TopologyByExample.LocallyArcConnectedSpace TopologyByExample.TychonoffCubeOmegaOne.Space) → (Cardinal.mk TopologyByExample.TychonoffCubeOmegaOne.Space < Cardinal.continuum) → (DiscreteTopology TopologyByExample.TychonoffCubeOmegaOne.Space) := by
+  have h11 : (TopologyByExample.LocallyInjectivelyPathConnectedSpace TopologyByExample.TychonoffCubeOmegaOne.Space) → (Cardinal.mk TopologyByExample.TychonoffCubeOmegaOne.Space < Cardinal.continuum) → (DiscreteTopology TopologyByExample.TychonoffCubeOmegaOne.Space) := by
     clear * -
     let X : Type _ := TopologyByExample.TychonoffCubeOmegaOne.Space
     intro h1 h2
-    let : TopologyByExample.LocallyArcConnectedSpace TopologyByExample.TychonoffCubeOmegaOne.Space := h1
+    let : TopologyByExample.LocallyInjectivelyPathConnectedSpace TopologyByExample.TychonoffCubeOmegaOne.Space := h1
     exact («conditional_rule.locally-arc-connected-less-than-continuum-implies-discrete» (X := X) (h2 := h2) : DiscreteTopology TopologyByExample.TychonoffCubeOmegaOne.Space)
-  have h3 : ¬(Cardinal.mk TopologyByExample.TychonoffCubeOmegaOne.Space < Cardinal.continuum) := propLogic21 (Cardinal.mk TopologyByExample.TychonoffCubeOmegaOne.Space < Cardinal.continuum) (DiscreteTopology TopologyByExample.TychonoffCubeOmegaOne.Space) (TopologyByExample.LocallyArcConnectedSpace TopologyByExample.TychonoffCubeOmegaOne.Space) h4 h8 h11
+  have h3 : ¬(Cardinal.mk TopologyByExample.TychonoffCubeOmegaOne.Space < Cardinal.continuum) := propLogic21 (Cardinal.mk TopologyByExample.TychonoffCubeOmegaOne.Space < Cardinal.continuum) (DiscreteTopology TopologyByExample.TychonoffCubeOmegaOne.Space) (TopologyByExample.LocallyInjectivelyPathConnectedSpace TopologyByExample.TychonoffCubeOmegaOne.Space) h4 h8 h11
   have h12 : (Cardinal.mk TopologyByExample.TychonoffCubeOmegaOne.Space ≤ Cardinal.continuum) → (¬(Cardinal.mk TopologyByExample.TychonoffCubeOmegaOne.Space < Cardinal.continuum)) → (Cardinal.mk TopologyByExample.TychonoffCubeOmegaOne.Space = Cardinal.continuum) := by
     clear * -
     let X : Type _ := TopologyByExample.TychonoffCubeOmegaOne.Space
@@ -41391,7 +41391,7 @@ example (branchAxiom1 : Cardinal.continuum.{0} = Cardinal.aleph 1) : Cardinal.mk
     let : TopologyByExample.FixedPointProperty unitInterval := h1
     exact («conditional_rule.fixed-point-property-implies-t0» (X := X) : T0Space unitInterval)
   have h6 : T0Space unitInterval := propLogic5 (TopologyByExample.FixedPointProperty unitInterval) (T0Space unitInterval) h7 h8
-  have h10 : TopologyByExample.LocallyArcConnectedSpace unitInterval := TopologyByExample.locallyArcConnectedSpace_unitInterval
+  have h10 : TopologyByExample.LocallyInjectivelyPathConnectedSpace unitInterval := TopologyByExample.locallyInjectivelyPathConnectedSpace_unitInterval
   have h12 : ¬(TopologyByExample.CountableDenseHomogeneousSpace unitInterval) := TopologyByExample.PolishSpaces.unitInterval_not_countableDenseHomogeneous
   have h13 : (DiscreteTopology unitInterval) → (TopologyByExample.CountableDenseHomogeneousSpace unitInterval) := by
     clear * -
@@ -41400,13 +41400,13 @@ example (branchAxiom1 : Cardinal.continuum.{0} = Cardinal.aleph 1) : Cardinal.mk
     let : DiscreteTopology unitInterval := h1
     exact («conditional_rule.discrete-implies-countable-dense-homogeneous» (X := X) : TopologyByExample.CountableDenseHomogeneousSpace unitInterval)
   have h11 : ¬(DiscreteTopology unitInterval) := propLogic7 (TopologyByExample.CountableDenseHomogeneousSpace unitInterval) (DiscreteTopology unitInterval) h12 h13
-  have h14 : (TopologyByExample.LocallyArcConnectedSpace unitInterval) → (Cardinal.mk unitInterval < Cardinal.continuum) → (DiscreteTopology unitInterval) := by
+  have h14 : (TopologyByExample.LocallyInjectivelyPathConnectedSpace unitInterval) → (Cardinal.mk unitInterval < Cardinal.continuum) → (DiscreteTopology unitInterval) := by
     clear * -
     let X : Type _ := unitInterval
     intro h1 h2
-    let : TopologyByExample.LocallyArcConnectedSpace unitInterval := h1
+    let : TopologyByExample.LocallyInjectivelyPathConnectedSpace unitInterval := h1
     exact («conditional_rule.locally-arc-connected-less-than-continuum-implies-discrete» (X := X) (h2 := h2) : DiscreteTopology unitInterval)
-  have h9 : ¬(Cardinal.mk unitInterval < Cardinal.continuum) := propLogic21 (Cardinal.mk unitInterval < Cardinal.continuum) (DiscreteTopology unitInterval) (TopologyByExample.LocallyArcConnectedSpace unitInterval) h10 h11 h14
+  have h9 : ¬(Cardinal.mk unitInterval < Cardinal.continuum) := propLogic21 (Cardinal.mk unitInterval < Cardinal.continuum) (DiscreteTopology unitInterval) (TopologyByExample.LocallyInjectivelyPathConnectedSpace unitInterval) h10 h11 h14
   have h15 : (SecondCountableTopology unitInterval) → (T0Space unitInterval) → (¬(Cardinal.mk unitInterval < Cardinal.continuum)) → (Cardinal.mk unitInterval = Cardinal.continuum) := by
     clear * -
     let X : Type _ := unitInterval
@@ -41430,7 +41430,7 @@ set_option linter.unusedTactic false in
 -- Derived case of unit-interval/cardinality-aleph-one under ~ch: false
 example (branchAxiom1 : ¬(Cardinal.continuum.{0} = Cardinal.aleph 1)) : ¬(Cardinal.mk unitInterval = Cardinal.aleph 1) := by
   classical
-  have h3 : TopologyByExample.LocallyArcConnectedSpace unitInterval := TopologyByExample.locallyArcConnectedSpace_unitInterval
+  have h3 : TopologyByExample.LocallyInjectivelyPathConnectedSpace unitInterval := TopologyByExample.locallyInjectivelyPathConnectedSpace_unitInterval
   have h5 : ¬(TopologyByExample.CountableDenseHomogeneousSpace unitInterval) := TopologyByExample.PolishSpaces.unitInterval_not_countableDenseHomogeneous
   have h6 : (DiscreteTopology unitInterval) → (TopologyByExample.CountableDenseHomogeneousSpace unitInterval) := by
     clear * -
@@ -41439,13 +41439,13 @@ example (branchAxiom1 : ¬(Cardinal.continuum.{0} = Cardinal.aleph 1)) : ¬(Card
     let : DiscreteTopology unitInterval := h1
     exact («conditional_rule.discrete-implies-countable-dense-homogeneous» (X := X) : TopologyByExample.CountableDenseHomogeneousSpace unitInterval)
   have h4 : ¬(DiscreteTopology unitInterval) := propLogic7 (TopologyByExample.CountableDenseHomogeneousSpace unitInterval) (DiscreteTopology unitInterval) h5 h6
-  have h7 : (TopologyByExample.LocallyArcConnectedSpace unitInterval) → (Cardinal.mk unitInterval < Cardinal.continuum) → (DiscreteTopology unitInterval) := by
+  have h7 : (TopologyByExample.LocallyInjectivelyPathConnectedSpace unitInterval) → (Cardinal.mk unitInterval < Cardinal.continuum) → (DiscreteTopology unitInterval) := by
     clear * -
     let X : Type _ := unitInterval
     intro h1 h2
-    let : TopologyByExample.LocallyArcConnectedSpace unitInterval := h1
+    let : TopologyByExample.LocallyInjectivelyPathConnectedSpace unitInterval := h1
     exact («conditional_rule.locally-arc-connected-less-than-continuum-implies-discrete» (X := X) (h2 := h2) : DiscreteTopology unitInterval)
-  have h2 : ¬(Cardinal.mk unitInterval < Cardinal.continuum) := propLogic21 (Cardinal.mk unitInterval < Cardinal.continuum) (DiscreteTopology unitInterval) (TopologyByExample.LocallyArcConnectedSpace unitInterval) h3 h4 h7
+  have h2 : ¬(Cardinal.mk unitInterval < Cardinal.continuum) := propLogic21 (Cardinal.mk unitInterval < Cardinal.continuum) (DiscreteTopology unitInterval) (TopologyByExample.LocallyInjectivelyPathConnectedSpace unitInterval) h3 h4 h7
   have h8 : (Cardinal.mk unitInterval = Cardinal.aleph 1) → (Cardinal.mk unitInterval < Cardinal.continuum) := by
     clear * - branchAxiom1
     let a1 : ¬(Cardinal.continuum.{0} = Cardinal.aleph 1) := branchAxiom1
@@ -41494,7 +41494,7 @@ set_option linter.unusedTactic false in
 -- Derived case of unit-interval-scott/cardinality-aleph-one under ~ch: false
 example (branchAxiom1 : ¬(Cardinal.continuum.{0} = Cardinal.aleph 1)) : ¬(Cardinal.mk TopologyByExample.UnitIntervalScottSpace = Cardinal.aleph 1) := by
   classical
-  have h3 : TopologyByExample.LocallyArcConnectedSpace TopologyByExample.UnitIntervalScottSpace := TopologyByExample.unitIntervalScottSpace_locallyArcConnectedSpace
+  have h3 : TopologyByExample.LocallyInjectivelyPathConnectedSpace TopologyByExample.UnitIntervalScottSpace := TopologyByExample.unitIntervalScottSpace_locallyInjectivelyPathConnectedSpace
   have h6 : SecondCountableTopology TopologyByExample.UnitIntervalScottSpace := inferInstance
   have h7 : ¬(Countable TopologyByExample.UnitIntervalScottSpace) := TopologyByExample.UnitIntervalScottSpace.not_countable
   have h8 : (SecondCountableTopology TopologyByExample.UnitIntervalScottSpace) → (TopologyByExample.ScatteredSpace TopologyByExample.UnitIntervalScottSpace) → (Countable TopologyByExample.UnitIntervalScottSpace) := by
@@ -41512,13 +41512,13 @@ example (branchAxiom1 : ¬(Cardinal.continuum.{0} = Cardinal.aleph 1)) : ¬(Card
     let : DiscreteTopology TopologyByExample.UnitIntervalScottSpace := h1
     exact («conditional_rule.discrete-implies-scattered» (X := X) : TopologyByExample.ScatteredSpace TopologyByExample.UnitIntervalScottSpace)
   have h4 : ¬(DiscreteTopology TopologyByExample.UnitIntervalScottSpace) := propLogic4 (DiscreteTopology TopologyByExample.UnitIntervalScottSpace) (TopologyByExample.ScatteredSpace TopologyByExample.UnitIntervalScottSpace) h5 h9
-  have h10 : (TopologyByExample.LocallyArcConnectedSpace TopologyByExample.UnitIntervalScottSpace) → (Cardinal.mk TopologyByExample.UnitIntervalScottSpace < Cardinal.continuum) → (DiscreteTopology TopologyByExample.UnitIntervalScottSpace) := by
+  have h10 : (TopologyByExample.LocallyInjectivelyPathConnectedSpace TopologyByExample.UnitIntervalScottSpace) → (Cardinal.mk TopologyByExample.UnitIntervalScottSpace < Cardinal.continuum) → (DiscreteTopology TopologyByExample.UnitIntervalScottSpace) := by
     clear * -
     let X : Type _ := TopologyByExample.UnitIntervalScottSpace
     intro h1 h2
-    let : TopologyByExample.LocallyArcConnectedSpace TopologyByExample.UnitIntervalScottSpace := h1
+    let : TopologyByExample.LocallyInjectivelyPathConnectedSpace TopologyByExample.UnitIntervalScottSpace := h1
     exact («conditional_rule.locally-arc-connected-less-than-continuum-implies-discrete» (X := X) (h2 := h2) : DiscreteTopology TopologyByExample.UnitIntervalScottSpace)
-  have h2 : ¬(Cardinal.mk TopologyByExample.UnitIntervalScottSpace < Cardinal.continuum) := propLogic21 (Cardinal.mk TopologyByExample.UnitIntervalScottSpace < Cardinal.continuum) (DiscreteTopology TopologyByExample.UnitIntervalScottSpace) (TopologyByExample.LocallyArcConnectedSpace TopologyByExample.UnitIntervalScottSpace) h3 h4 h10
+  have h2 : ¬(Cardinal.mk TopologyByExample.UnitIntervalScottSpace < Cardinal.continuum) := propLogic21 (Cardinal.mk TopologyByExample.UnitIntervalScottSpace < Cardinal.continuum) (DiscreteTopology TopologyByExample.UnitIntervalScottSpace) (TopologyByExample.LocallyInjectivelyPathConnectedSpace TopologyByExample.UnitIntervalScottSpace) h3 h4 h10
   have h11 : (Cardinal.mk TopologyByExample.UnitIntervalScottSpace = Cardinal.aleph 1) → (Cardinal.mk TopologyByExample.UnitIntervalScottSpace < Cardinal.continuum) := by
     clear * - branchAxiom1
     let a1 : ¬(Cardinal.continuum.{0} = Cardinal.aleph 1) := branchAxiom1
@@ -41849,7 +41849,7 @@ example (branchAxiom1 : Cardinal.continuum.{0} = Cardinal.aleph 1) : Cardinal.mk
     let : TopologyByExample.FixedPointProperty TopologyByExample.WarsawCircle := h1
     exact («conditional_rule.fixed-point-property-implies-t0» (X := X) : T0Space TopologyByExample.WarsawCircle)
   have h6 : T0Space TopologyByExample.WarsawCircle := propLogic5 (TopologyByExample.FixedPointProperty TopologyByExample.WarsawCircle) (T0Space TopologyByExample.WarsawCircle) h7 h8
-  have h10 : TopologyByExample.ArcConnectedSpace TopologyByExample.WarsawCircle := TopologyByExample.WarsawCircle.arcConnectedSpace
+  have h10 : TopologyByExample.InjectivelyPathConnectedSpace TopologyByExample.WarsawCircle := TopologyByExample.WarsawCircle.injectivelyPathConnectedSpace
   have h12 : ¬(ContractibleSpace TopologyByExample.WarsawCircle) := TopologyByExample.PolishSpaces.warsawCircle_not_contractible
   have h13 : Nonempty TopologyByExample.WarsawCircle := inferInstance
   have h14 : (Subsingleton TopologyByExample.WarsawCircle) → (ContractibleSpace TopologyByExample.WarsawCircle) := by
@@ -41860,13 +41860,13 @@ example (branchAxiom1 : Cardinal.continuum.{0} = Cardinal.aleph 1) : Cardinal.mk
     let : Subsingleton TopologyByExample.WarsawCircle := h1
     exact («conditional_rule.nonempty-subsingleton-implies-contractible» (X := X) : ContractibleSpace TopologyByExample.WarsawCircle)
   have h11 : ¬(Subsingleton TopologyByExample.WarsawCircle) := propLogic7 (ContractibleSpace TopologyByExample.WarsawCircle) (Subsingleton TopologyByExample.WarsawCircle) h12 h14
-  have h15 : (TopologyByExample.ArcConnectedSpace TopologyByExample.WarsawCircle) → (Cardinal.mk TopologyByExample.WarsawCircle < Cardinal.continuum) → (Subsingleton TopologyByExample.WarsawCircle) := by
+  have h15 : (TopologyByExample.InjectivelyPathConnectedSpace TopologyByExample.WarsawCircle) → (Cardinal.mk TopologyByExample.WarsawCircle < Cardinal.continuum) → (Subsingleton TopologyByExample.WarsawCircle) := by
     clear * -
     let X : Type _ := TopologyByExample.WarsawCircle
     intro h1 h2
-    let : TopologyByExample.ArcConnectedSpace TopologyByExample.WarsawCircle := h1
+    let : TopologyByExample.InjectivelyPathConnectedSpace TopologyByExample.WarsawCircle := h1
     exact («conditional_rule.arc-connected-less-than-continuum-implies-subsingleton» (X := X) (h2 := h2) : Subsingleton TopologyByExample.WarsawCircle)
-  have h9 : ¬(Cardinal.mk TopologyByExample.WarsawCircle < Cardinal.continuum) := propLogic23 (TopologyByExample.ArcConnectedSpace TopologyByExample.WarsawCircle) (Cardinal.mk TopologyByExample.WarsawCircle < Cardinal.continuum) (Subsingleton TopologyByExample.WarsawCircle) h10 h11 h15
+  have h9 : ¬(Cardinal.mk TopologyByExample.WarsawCircle < Cardinal.continuum) := propLogic23 (TopologyByExample.InjectivelyPathConnectedSpace TopologyByExample.WarsawCircle) (Cardinal.mk TopologyByExample.WarsawCircle < Cardinal.continuum) (Subsingleton TopologyByExample.WarsawCircle) h10 h11 h15
   have h16 : (SecondCountableTopology TopologyByExample.WarsawCircle) → (T0Space TopologyByExample.WarsawCircle) → (¬(Cardinal.mk TopologyByExample.WarsawCircle < Cardinal.continuum)) → (Cardinal.mk TopologyByExample.WarsawCircle = Cardinal.continuum) := by
     clear * -
     let X : Type _ := TopologyByExample.WarsawCircle
@@ -41890,7 +41890,7 @@ set_option linter.unusedTactic false in
 -- Derived case of warsaw-circle/cardinality-aleph-one under ~ch: false
 example (branchAxiom1 : ¬(Cardinal.continuum.{0} = Cardinal.aleph 1)) : ¬(Cardinal.mk TopologyByExample.WarsawCircle = Cardinal.aleph 1) := by
   classical
-  have h3 : TopologyByExample.ArcConnectedSpace TopologyByExample.WarsawCircle := TopologyByExample.WarsawCircle.arcConnectedSpace
+  have h3 : TopologyByExample.InjectivelyPathConnectedSpace TopologyByExample.WarsawCircle := TopologyByExample.WarsawCircle.injectivelyPathConnectedSpace
   have h5 : ¬(ContractibleSpace TopologyByExample.WarsawCircle) := TopologyByExample.PolishSpaces.warsawCircle_not_contractible
   have h6 : Nonempty TopologyByExample.WarsawCircle := inferInstance
   have h7 : (Subsingleton TopologyByExample.WarsawCircle) → (ContractibleSpace TopologyByExample.WarsawCircle) := by
@@ -41901,13 +41901,13 @@ example (branchAxiom1 : ¬(Cardinal.continuum.{0} = Cardinal.aleph 1)) : ¬(Card
     let : Subsingleton TopologyByExample.WarsawCircle := h1
     exact («conditional_rule.nonempty-subsingleton-implies-contractible» (X := X) : ContractibleSpace TopologyByExample.WarsawCircle)
   have h4 : ¬(Subsingleton TopologyByExample.WarsawCircle) := propLogic7 (ContractibleSpace TopologyByExample.WarsawCircle) (Subsingleton TopologyByExample.WarsawCircle) h5 h7
-  have h8 : (TopologyByExample.ArcConnectedSpace TopologyByExample.WarsawCircle) → (Cardinal.mk TopologyByExample.WarsawCircle < Cardinal.continuum) → (Subsingleton TopologyByExample.WarsawCircle) := by
+  have h8 : (TopologyByExample.InjectivelyPathConnectedSpace TopologyByExample.WarsawCircle) → (Cardinal.mk TopologyByExample.WarsawCircle < Cardinal.continuum) → (Subsingleton TopologyByExample.WarsawCircle) := by
     clear * -
     let X : Type _ := TopologyByExample.WarsawCircle
     intro h1 h2
-    let : TopologyByExample.ArcConnectedSpace TopologyByExample.WarsawCircle := h1
+    let : TopologyByExample.InjectivelyPathConnectedSpace TopologyByExample.WarsawCircle := h1
     exact («conditional_rule.arc-connected-less-than-continuum-implies-subsingleton» (X := X) (h2 := h2) : Subsingleton TopologyByExample.WarsawCircle)
-  have h2 : ¬(Cardinal.mk TopologyByExample.WarsawCircle < Cardinal.continuum) := propLogic23 (TopologyByExample.ArcConnectedSpace TopologyByExample.WarsawCircle) (Cardinal.mk TopologyByExample.WarsawCircle < Cardinal.continuum) (Subsingleton TopologyByExample.WarsawCircle) h3 h4 h8
+  have h2 : ¬(Cardinal.mk TopologyByExample.WarsawCircle < Cardinal.continuum) := propLogic23 (TopologyByExample.InjectivelyPathConnectedSpace TopologyByExample.WarsawCircle) (Cardinal.mk TopologyByExample.WarsawCircle < Cardinal.continuum) (Subsingleton TopologyByExample.WarsawCircle) h3 h4 h8
   have h9 : (Cardinal.mk TopologyByExample.WarsawCircle = Cardinal.aleph 1) → (Cardinal.mk TopologyByExample.WarsawCircle < Cardinal.continuum) := by
     clear * - branchAxiom1
     let a1 : ¬(Cardinal.continuum.{0} = Cardinal.aleph 1) := branchAxiom1
@@ -41947,7 +41947,7 @@ example (branchAxiom1 : Cardinal.continuum.{0} = Cardinal.aleph 1) : Cardinal.mk
     let : TopologyByExample.FixedPointProperty TopologyByExample.UniversalDendriteConstruction.Space := h1
     exact («conditional_rule.fixed-point-property-implies-t0» (X := X) : T0Space TopologyByExample.UniversalDendriteConstruction.Space)
   have h9 : T0Space TopologyByExample.UniversalDendriteConstruction.Space := propLogic5 (TopologyByExample.FixedPointProperty TopologyByExample.UniversalDendriteConstruction.Space) (T0Space TopologyByExample.UniversalDendriteConstruction.Space) h10 h11
-  have h13 : TopologyByExample.LocallyArcConnectedSpace TopologyByExample.UniversalDendriteConstruction.Space := TopologyByExample.UniversalDendriteConstruction.locallyArcConnectedSpace
+  have h13 : TopologyByExample.LocallyInjectivelyPathConnectedSpace TopologyByExample.UniversalDendriteConstruction.Space := TopologyByExample.UniversalDendriteConstruction.locallyInjectivelyPathConnectedSpace
   have h15 : (DiscreteTopology TopologyByExample.UniversalDendriteConstruction.Space) → (TopologyByExample.CountableDenseHomogeneousSpace TopologyByExample.UniversalDendriteConstruction.Space) := by
     clear * -
     let X : Type _ := TopologyByExample.UniversalDendriteConstruction.Space
@@ -41955,13 +41955,13 @@ example (branchAxiom1 : Cardinal.continuum.{0} = Cardinal.aleph 1) : Cardinal.mk
     let : DiscreteTopology TopologyByExample.UniversalDendriteConstruction.Space := h1
     exact («conditional_rule.discrete-implies-countable-dense-homogeneous» (X := X) : TopologyByExample.CountableDenseHomogeneousSpace TopologyByExample.UniversalDendriteConstruction.Space)
   have h14 : ¬(DiscreteTopology TopologyByExample.UniversalDendriteConstruction.Space) := propLogic7 (TopologyByExample.CountableDenseHomogeneousSpace TopologyByExample.UniversalDendriteConstruction.Space) (DiscreteTopology TopologyByExample.UniversalDendriteConstruction.Space) h6 h15
-  have h16 : (TopologyByExample.LocallyArcConnectedSpace TopologyByExample.UniversalDendriteConstruction.Space) → (Cardinal.mk TopologyByExample.UniversalDendriteConstruction.Space < Cardinal.continuum) → (DiscreteTopology TopologyByExample.UniversalDendriteConstruction.Space) := by
+  have h16 : (TopologyByExample.LocallyInjectivelyPathConnectedSpace TopologyByExample.UniversalDendriteConstruction.Space) → (Cardinal.mk TopologyByExample.UniversalDendriteConstruction.Space < Cardinal.continuum) → (DiscreteTopology TopologyByExample.UniversalDendriteConstruction.Space) := by
     clear * -
     let X : Type _ := TopologyByExample.UniversalDendriteConstruction.Space
     intro h1 h2
-    let : TopologyByExample.LocallyArcConnectedSpace TopologyByExample.UniversalDendriteConstruction.Space := h1
+    let : TopologyByExample.LocallyInjectivelyPathConnectedSpace TopologyByExample.UniversalDendriteConstruction.Space := h1
     exact («conditional_rule.locally-arc-connected-less-than-continuum-implies-discrete» (X := X) (h2 := h2) : DiscreteTopology TopologyByExample.UniversalDendriteConstruction.Space)
-  have h12 : ¬(Cardinal.mk TopologyByExample.UniversalDendriteConstruction.Space < Cardinal.continuum) := propLogic21 (Cardinal.mk TopologyByExample.UniversalDendriteConstruction.Space < Cardinal.continuum) (DiscreteTopology TopologyByExample.UniversalDendriteConstruction.Space) (TopologyByExample.LocallyArcConnectedSpace TopologyByExample.UniversalDendriteConstruction.Space) h13 h14 h16
+  have h12 : ¬(Cardinal.mk TopologyByExample.UniversalDendriteConstruction.Space < Cardinal.continuum) := propLogic21 (Cardinal.mk TopologyByExample.UniversalDendriteConstruction.Space < Cardinal.continuum) (DiscreteTopology TopologyByExample.UniversalDendriteConstruction.Space) (TopologyByExample.LocallyInjectivelyPathConnectedSpace TopologyByExample.UniversalDendriteConstruction.Space) h13 h14 h16
   have h17 : (SecondCountableTopology TopologyByExample.UniversalDendriteConstruction.Space) → (T0Space TopologyByExample.UniversalDendriteConstruction.Space) → (¬(Cardinal.mk TopologyByExample.UniversalDendriteConstruction.Space < Cardinal.continuum)) → (Cardinal.mk TopologyByExample.UniversalDendriteConstruction.Space = Cardinal.continuum) := by
     clear * -
     let X : Type _ := TopologyByExample.UniversalDendriteConstruction.Space
@@ -41985,7 +41985,7 @@ set_option linter.unusedTactic false in
 -- Derived case of wazewski-universal-dendrite/cardinality-aleph-one under ~ch: false
 example (branchAxiom1 : ¬(Cardinal.continuum.{0} = Cardinal.aleph 1)) : ¬(Cardinal.mk TopologyByExample.UniversalDendriteConstruction.Space = Cardinal.aleph 1) := by
   classical
-  have h3 : TopologyByExample.LocallyArcConnectedSpace TopologyByExample.UniversalDendriteConstruction.Space := TopologyByExample.UniversalDendriteConstruction.locallyArcConnectedSpace
+  have h3 : TopologyByExample.LocallyInjectivelyPathConnectedSpace TopologyByExample.UniversalDendriteConstruction.Space := TopologyByExample.UniversalDendriteConstruction.locallyInjectivelyPathConnectedSpace
   have h5 : ¬(TopologyByExample.CountableDenseHomogeneousSpace TopologyByExample.UniversalDendriteConstruction.Space) := TopologyByExample.PolishSpaces.universalDendrite_not_countableDenseHomogeneous
   have h6 : (DiscreteTopology TopologyByExample.UniversalDendriteConstruction.Space) → (TopologyByExample.CountableDenseHomogeneousSpace TopologyByExample.UniversalDendriteConstruction.Space) := by
     clear * -
@@ -41994,13 +41994,13 @@ example (branchAxiom1 : ¬(Cardinal.continuum.{0} = Cardinal.aleph 1)) : ¬(Card
     let : DiscreteTopology TopologyByExample.UniversalDendriteConstruction.Space := h1
     exact («conditional_rule.discrete-implies-countable-dense-homogeneous» (X := X) : TopologyByExample.CountableDenseHomogeneousSpace TopologyByExample.UniversalDendriteConstruction.Space)
   have h4 : ¬(DiscreteTopology TopologyByExample.UniversalDendriteConstruction.Space) := propLogic7 (TopologyByExample.CountableDenseHomogeneousSpace TopologyByExample.UniversalDendriteConstruction.Space) (DiscreteTopology TopologyByExample.UniversalDendriteConstruction.Space) h5 h6
-  have h7 : (TopologyByExample.LocallyArcConnectedSpace TopologyByExample.UniversalDendriteConstruction.Space) → (Cardinal.mk TopologyByExample.UniversalDendriteConstruction.Space < Cardinal.continuum) → (DiscreteTopology TopologyByExample.UniversalDendriteConstruction.Space) := by
+  have h7 : (TopologyByExample.LocallyInjectivelyPathConnectedSpace TopologyByExample.UniversalDendriteConstruction.Space) → (Cardinal.mk TopologyByExample.UniversalDendriteConstruction.Space < Cardinal.continuum) → (DiscreteTopology TopologyByExample.UniversalDendriteConstruction.Space) := by
     clear * -
     let X : Type _ := TopologyByExample.UniversalDendriteConstruction.Space
     intro h1 h2
-    let : TopologyByExample.LocallyArcConnectedSpace TopologyByExample.UniversalDendriteConstruction.Space := h1
+    let : TopologyByExample.LocallyInjectivelyPathConnectedSpace TopologyByExample.UniversalDendriteConstruction.Space := h1
     exact («conditional_rule.locally-arc-connected-less-than-continuum-implies-discrete» (X := X) (h2 := h2) : DiscreteTopology TopologyByExample.UniversalDendriteConstruction.Space)
-  have h2 : ¬(Cardinal.mk TopologyByExample.UniversalDendriteConstruction.Space < Cardinal.continuum) := propLogic21 (Cardinal.mk TopologyByExample.UniversalDendriteConstruction.Space < Cardinal.continuum) (DiscreteTopology TopologyByExample.UniversalDendriteConstruction.Space) (TopologyByExample.LocallyArcConnectedSpace TopologyByExample.UniversalDendriteConstruction.Space) h3 h4 h7
+  have h2 : ¬(Cardinal.mk TopologyByExample.UniversalDendriteConstruction.Space < Cardinal.continuum) := propLogic21 (Cardinal.mk TopologyByExample.UniversalDendriteConstruction.Space < Cardinal.continuum) (DiscreteTopology TopologyByExample.UniversalDendriteConstruction.Space) (TopologyByExample.LocallyInjectivelyPathConnectedSpace TopologyByExample.UniversalDendriteConstruction.Space) h3 h4 h7
   have h8 : (Cardinal.mk TopologyByExample.UniversalDendriteConstruction.Space = Cardinal.aleph 1) → (Cardinal.mk TopologyByExample.UniversalDendriteConstruction.Space < Cardinal.continuum) := by
     clear * - branchAxiom1
     let a1 : ¬(Cardinal.continuum.{0} = Cardinal.aleph 1) := branchAxiom1

@@ -60,7 +60,7 @@ theorem finiteArcHull_mono (a : X) {F G : Finset X} (hFG : F ⊆ G) :
   · obtain ⟨y, hy, hxy⟩ := mem_iUnion₂.mp hx
     exact Or.inr (mem_iUnion₂.mpr ⟨y, hFG hy, hxy⟩)
 
-variable [T2Space X] [LocallyPathConnectedSpace X] [ArcConnectedSpace X]
+variable [T2Space X] [LocallyPathConnectedSpace X] [InjectivelyPathConnectedSpace X]
 variable (hX : NoSimpleClosedCurve X)
 
 include hX in
@@ -134,7 +134,7 @@ end DendriteTheory
 namespace DendriteTheory
 
 variable {X : Type*} [MetricSpace X] [CompactSpace X] [LocallyPathConnectedSpace X]
-variable [ArcConnectedSpace X] (hX : NoSimpleClosedCurve X)
+variable [InjectivelyPathConnectedSpace X] (hX : NoSimpleClosedCurve X)
 
 include hX in
 /-- A sufficiently dense target has a uniformly small first-point retraction. -/

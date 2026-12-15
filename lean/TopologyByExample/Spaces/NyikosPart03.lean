@@ -811,12 +811,13 @@ theorem locallyPathConnectedSpace (hdiam : Diamond) :
     LocallyPathConnectedSpace (NyikosArcSpace hdiam) := inferInstance
 
 /-- `NyikosArcSpace hdiam` is arc connected. -/
-theorem arcConnectedSpace (hdiam : Diamond) : ArcConnectedSpace (NyikosArcSpace hdiam) :=
+theorem injectivelyPathConnectedSpace (hdiam : Diamond) : InjectivelyPathConnectedSpace
+    (NyikosArcSpace hdiam) :=
   inferInstance
 
 /-- `NyikosArcSpace hdiam` is locally arc connected. -/
-theorem locallyArcConnectedSpace (hdiam : Diamond) :
-    LocallyArcConnectedSpace (NyikosArcSpace hdiam) := inferInstance
+theorem locallyInjectivelyPathConnectedSpace (hdiam : Diamond) :
+    LocallyInjectivelyPathConnectedSpace (NyikosArcSpace hdiam) := inferInstance
 
 end NyikosArcSpace
 

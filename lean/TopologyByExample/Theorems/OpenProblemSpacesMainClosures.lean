@@ -2407,7 +2407,8 @@ private theorem uncountableJohnstone_no_injective_continuous
 
 /-- `UncountableJohnstoneDcpo` is not arc-connected: no injective continuous map from `[0, 1]`
 exists. -/
-theorem uncountableJohnstone_not_arcConnected : ¬ ArcConnectedSpace UncountableJohnstoneDcpo := by
+theorem uncountableJohnstone_not_injectivelyPathConnected : ¬ InjectivelyPathConnectedSpace
+    UncountableJohnstoneDcpo := by
   intro harc
   let a : UncountableJohnstoneDcpo := ⟨.top ⊥⟩
   let b : UncountableJohnstoneDcpo := ⟨.top (Order.succ ⊥)⟩
@@ -2418,8 +2419,8 @@ theorem uncountableJohnstone_not_arcConnected : ¬ ArcConnectedSpace Uncountable
   exact uncountableJohnstone_no_injective_continuous p p.continuous hp_inj
 
 /-- `UncountableJohnstoneDcpo` is not locally arc-connected: it has no injective path at all. -/
-theorem uncountableJohnstone_not_locallyArcConnected :
-    ¬ LocallyArcConnectedSpace UncountableJohnstoneDcpo := by
+theorem uncountableJohnstone_not_locallyInjectivelyPathConnected :
+    ¬ LocallyInjectivelyPathConnectedSpace UncountableJohnstoneDcpo := by
   intro hloc
   obtain ⟨U, hUo, hmem, -, hUarc⟩ :=
     hloc.exists_open ⟨.top ⊥⟩ Set.univ isOpen_univ trivial

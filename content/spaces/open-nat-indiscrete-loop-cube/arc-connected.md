@@ -1,7 +1,7 @@
 ---
 value: true
 status: lean
-lean: TopologyByExample.OpenNatIndiscreteLoopCube.arcConnectedSpace
+lean: TopologyByExample.OpenNatIndiscreteLoopCube.injectivelyPathConnectedSpace
 ---
 ## Proof
 

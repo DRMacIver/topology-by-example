@@ -1,12 +1,12 @@
 ---
 name: Locally arc connected
-aliases: []
+aliases: [locally injectively path connected]
 role: main
 cross_ids:
   steen-seebach: locally-arc-connected
   pi-base: P000043
-lean: TopologyByExample.LocallyArcConnectedSpace X
-lean_invariant: TopologyByExample.Homeomorph.locallyArcConnectedSpace_iff
+lean: TopologyByExample.LocallyInjectivelyPathConnectedSpace X
+lean_invariant: TopologyByExample.Homeomorph.locallyInjectivelyPathConnectedSpace_iff
 references:
   - {source: steen-seebach-2e, locator: "p. 30"}
 forms:

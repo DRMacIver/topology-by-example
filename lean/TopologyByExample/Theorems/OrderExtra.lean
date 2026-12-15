@@ -255,9 +255,10 @@ theorem contractible_of_vector [h : RealVectorTopologySpace X] : ContractibleSpa
   infer_instance
 
 /-- Straight segments join any two points by an arc. -/
-theorem arcConnected_of_vector [h : RealVectorTopologySpace X] : ArcConnectedSpace X := by
+theorem injectivelyPathConnected_of_vector
+    [h : RealVectorTopologySpace X] : InjectivelyPathConnectedSpace X := by
   obtain ⟨g, m, ht, hs⟩ := h.out
-  exact arcConnectedSpace_of_real_vector_space
+  exact injectivelyPathConnectedSpace_of_real_vector_space
 
 /-- Vector addition supplies a compatible group structure. -/
 theorem group_of_vector [h : RealVectorTopologySpace X] : AdmitsTopologicalGroupStructure X := by

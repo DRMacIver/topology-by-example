@@ -28,17 +28,18 @@ namespace TopologyByExample
 variable {X : Type*} [TopologicalSpace X]
 
 /-- A locally arc-connected space without injective convergent sequences is discrete. -/
-theorem discreteTopology_of_locallyArcConnected_of_no_injective_sequence
-    [LocallyArcConnectedSpace X] (h : ¬ HasNontrivialConvergentSequence X) :
+theorem discreteTopology_of_locallyInjectivelyPathConnected_of_no_injective_sequence
+    [LocallyInjectivelyPathConnectedSpace X] (h : ¬ HasNontrivialConvergentSequence X) :
     DiscreteTopology X := by
   rw [discreteTopology_iff_isOpen_singleton]
   intro x
-  obtain ⟨V, hVo, hxV, _, hV⟩ := LocallyArcConnectedSpace.exists_open x univ isOpen_univ trivial
+  obtain ⟨V, hVo, hxV, _, hV⟩
+      := LocallyInjectivelyPathConnectedSpace.exists_open x univ isOpen_univ trivial
   have hn : ¬ HasNontrivialConvergentSequence V := by
     rintro ⟨f, a, hi, ht⟩
     exact h ⟨Subtype.val ∘ f, a.val, Subtype.val_injective.comp hi,
       (continuous_subtypeVal.tendsto a).comp ht⟩
-  have := arcConnected_not_hasNontrivialConvergentSequence_subsingleton hn
+  have := injectivelyPathConnected_not_hasNontrivialConvergentSequence_subsingleton hn
   have he : V = {x} := Set.eq_singleton_iff_unique_mem.mpr ⟨hxV, fun y hy ↦
     congrArg Subtype.val (Subsingleton.elim (⟨y, hy⟩ : V) ⟨x, hxV⟩)⟩
   rwa [← he]

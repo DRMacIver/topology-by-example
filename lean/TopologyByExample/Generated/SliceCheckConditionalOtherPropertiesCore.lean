@@ -608,9 +608,9 @@ theorem «conditional_rule.contractible-implies-weakly-contractible» (X : Type 
 
 -- Retain uniform template binders, including unused topology instances for cardinality rules.
 @[nolint unusedArguments]
-theorem «conditional_rule.countable-arc-connected-implies-subsingleton» (X : Type _) [TopologicalSpace X] [Countable X] [TopologyByExample.ArcConnectedSpace X] :
+theorem «conditional_rule.countable-arc-connected-implies-subsingleton» (X : Type _) [TopologicalSpace X] [Countable X] [TopologyByExample.InjectivelyPathConnectedSpace X] :
     Subsingleton X :=
-  TopologyByExample.subsingleton_of_countable_of_arcConnectedSpace
+  TopologyByExample.subsingleton_of_countable_of_injectivelyPathConnectedSpace
 
 -- Retain uniform template binders, including unused topology instances for cardinality rules.
 @[nolint unusedArguments]
@@ -981,8 +981,8 @@ theorem «conditional_rule.functionally-hausdorff-implies-urysohn» (X : Type _)
 -- Retain uniform template binders, including unused topology instances for cardinality rules.
 @[nolint unusedArguments]
 theorem «conditional_rule.hausdorff-path-connected-implies-arc-connected» (X : Type _) [TopologicalSpace X] [T2Space X] [TopologyByExample.PathPreconnectedSpace X] :
-    TopologyByExample.ArcConnectedSpace X :=
-  TopologyByExample.arcConnectedSpace_of_t2_pathPreconnected
+    TopologyByExample.InjectivelyPathConnectedSpace X :=
+  TopologyByExample.injectivelyPathConnectedSpace_of_t2_pathPreconnected
 
 -- Retain uniform template binders, including unused topology instances for cardinality rules.
 @[nolint unusedArguments]

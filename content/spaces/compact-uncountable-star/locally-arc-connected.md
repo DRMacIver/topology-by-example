@@ -1,7 +1,7 @@
 ---
 value: true
 status: lean
-lean: TopologyByExample.CompactUncountableStar.locallyArcConnectedSpace
+lean: TopologyByExample.CompactUncountableStar.locallyInjectivelyPathConnectedSpace
 ---
 ## Proof
 

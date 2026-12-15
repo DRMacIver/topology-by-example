@@ -126,7 +126,7 @@ theorem notLocallyConnected : ¬LocallyConnectedSpace X := by
   rw [← connectedComponent_eq_singleton]
   exact isOpen_connectedComponent
 
-theorem notLocallyArcConnected : ¬LocallyArcConnectedSpace X :=
+theorem notLocallyInjectivelyPathConnected : ¬LocallyInjectivelyPathConnectedSpace X :=
   fun _ ↦ notLocallyConnected hc hd inferInstance
 
 theorem notCW : ¬CWComplexSpace X :=

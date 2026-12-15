@@ -23,10 +23,15 @@ its dense open sets (`TopologyByExample.Spaces.OpenDense.X A`).
   countable and closed, so is its image under `h`, and so is the part of that image at distance
   `≥ ε` from `h p`; its preimage under `h` is a closed set containing every `uₖ`, hence also
   their limit `p`, which is absurd. So rigidity passes from `A` to the coarser topology, and so
-  does arc connectedness, since paths stay continuous.
+  does injective path connectedness, since paths stay continuous.
+* If `A` is Hausdorff and no injective path of `A` has range with nonempty interior, an injective
+  path of `A` is a closed map into the coarser topology (the image of a closed subset of `[0, 1]`
+  is compact, hence closed, with empty interior), so it is an arc there, and arc connectedness
+  passes to the coarser topology.
 
 This file was written by Claude Opus 5.5 (Anthropic's AI model) working under the direction of
-Deklan Webster.
+Deklan Webster. Arc embedding repair by Claude Opus 5.5 (Anthropic's AI model) working under the
+direction of David R. MacIver.
 -/
 
 @[expose] public section
@@ -41,10 +46,33 @@ variable {A : Type} [TopologicalSpace A]
 def toOrig : X A → A := fun x ↦ x
 
 /-- Arc connectedness passes to the coarser dense-open topology. -/
-theorem arcConnectedSpace [ArcConnectedSpace A] : ArcConnectedSpace (X A) := by
+theorem injectivelyPathConnectedSpace
+    [InjectivelyPathConnectedSpace A] : InjectivelyPathConnectedSpace (X A) := by
   refine ⟨fun x y hxy => ?_⟩
-  obtain ⟨p, hp⟩ := ArcConnectedSpace.exists_injective_path (toOrig x) (toOrig y) hxy
+  obtain ⟨p, hp⟩ := InjectivelyPathConnectedSpace.exists_injective_path (toOrig x) (toOrig y) hxy
   exact ⟨p.map continuous_f, fun s t hst => hp hst⟩
+
+/-- In a Hausdorff space `A` whose injective paths all have range with empty interior, an
+injective path of `A` is an embedding into the dense-open topology: the image of a closed subset
+of `[0, 1]` is compact, hence closed in `A`, and has empty interior, so it stays closed. -/
+theorem isEmbedding_of_injective [T2Space A]
+    (hA : ∀ γ : unitInterval → A, Continuous γ → Injective γ → interior (range γ) = ∅)
+    {γ : unitInterval → A} (hγ : Continuous γ) (hinj : Injective γ) :
+    IsEmbedding fun t ↦ f (γ t) := by
+  refine (IsClosedEmbedding.of_continuous_injective_isClosedMap (continuous_f.comp hγ)
+    (fun _ _ h ↦ hinj h) fun C hC ↦ ?_).isEmbedding
+  have hcl := closed_image _ (hC.isCompact.image hγ).isClosed (eq_empty_of_subset_empty
+    ((interior_mono (image_subset_range γ C)).trans (hA γ hγ hinj).subset))
+  rwa [image_image] at hcl
+
+/-- If a Hausdorff injectively path connected space `A` has no injective path whose range has
+nonempty interior, then the dense-open topology is arc connected. -/
+theorem arcConnectedSpace [T2Space A] [InjectivelyPathConnectedSpace A]
+    (hA : ∀ γ : unitInterval → A, Continuous γ → Injective γ → interior (range γ) = ∅) :
+    ArcConnectedSpace (X A) := by
+  refine ⟨fun x y hxy => ?_⟩
+  obtain ⟨p, hp⟩ := InjectivelyPathConnectedSpace.exists_injective_path (toOrig x) (toOrig y) hxy
+  exact ⟨p.map continuous_f, isEmbedding_of_injective hA p.continuous hp⟩
 
 variable [BaireSpace A] [T1Space A]
 

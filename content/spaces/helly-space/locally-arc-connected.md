@@ -1,7 +1,7 @@
 ---
 value: true
 status: lean
-lean: TopologyByExample.Helly.locallyArcConnectedSpace
+lean: TopologyByExample.Helly.locallyInjectivelyPathConnectedSpace
 ---
 The basic neighbourhoods obtained by imposing open interval constraints
 at finitely many coordinates are convex. The [straight segment](arc-connected.md)

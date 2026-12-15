@@ -185,13 +185,13 @@ theorem locallyPathConnectedSpace_of_duplicate
     fun z hz ↦ ⟨inner z, hz, rfl⟩
 
 /-- Local arc connectedness passes from the duplicate to the base space. -/
-theorem locallyArcConnectedSpace_of_duplicate
-    (h : LocallyArcConnectedSpace (AlexandroffDuplicate X)) :
-    LocallyArcConnectedSpace X := by
+theorem locallyInjectivelyPathConnectedSpace_of_duplicate
+    (h : LocallyInjectivelyPathConnectedSpace (AlexandroffDuplicate X)) :
+    LocallyInjectivelyPathConnectedSpace X := by
   refine ⟨fun x U hU hxU ↦ ?_⟩
   obtain ⟨W, hW, hxW, hWU, hWarc⟩ :=
     h.exists_open (inner x) (fst ⁻¹' U) (isOpen_fst_preimage hU) hxU
-  let : ArcConnectedSpace W := hWarc
+  let : InjectivelyPathConnectedSpace W := hWarc
   let : Nonempty W := ⟨⟨inner x, hxW⟩⟩
   have hWpc : IsPreconnected W :=
     (isPathConnected_iff_pathConnectedSpace.mpr
@@ -213,7 +213,7 @@ theorem locallyArcConnectedSpace_of_duplicate
         simp [hp]
       continuous_toFun := (continuous_inner.comp continuous_subtypeVal).subtype_mk _
       continuous_invFun := (continuous_fst.comp continuous_subtypeVal).subtype_mk hinv_mem }
-  exact (Homeomorph.arcConnectedSpace_iff e).mpr hWarc
+  exact (Homeomorph.injectivelyPathConnectedSpace_iff e).mpr hWarc
 
 /-! ### Countable tightness (iff) -/
 

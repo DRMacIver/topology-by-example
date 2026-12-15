@@ -23,8 +23,8 @@ open scoped unitInterval
 namespace TopologyByExample.Butterfly
 
 /-- The parabolic arcs in a bow-tie give arc connectedness. -/
-theorem arcConnectedSpace_insert_wings (x ε : ℝ) :
-    ArcConnectedSpace (insert (axisPt x) (wings x ε) : Set Butterfly) := by
+theorem injectivelyPathConnectedSpace_insert_wings (x ε : ℝ) :
+    InjectivelyPathConnectedSpace (insert (axisPt x) (wings x ε) : Set Butterfly) := by
   let S : Set Butterfly := insert (axisPt x) (wings x ε)
   let c : S := ⟨axisPt x, mem_insert _ _⟩
   have hub (p : S) : ArcJoined c p := by
@@ -48,17 +48,20 @@ theorem arcConnectedSpace_insert_wings (x ε : ℝ) :
   exact ⟨fun p q ↦ (hub p).symm.trans (hub q)⟩
 
 /-- The butterfly space is locally arc connected. -/
-theorem locallyArcConnectedSpace : LocallyArcConnectedSpace Butterfly := by
+theorem locallyInjectivelyPathConnectedSpace : LocallyInjectivelyPathConnectedSpace Butterfly := by
   refine ⟨fun p U hU hp ↦ ?_⟩
   by_cases h : p.toPlane.2 = 0
   · obtain ⟨x, rfl⟩ : ∃ x, p = axisPt x := ⟨_, eq_axisPt h⟩
     obtain ⟨r, hr, hrs⟩ := (hasBasis_nhds_axisPt x).mem_iff.mp (hU.mem_nhds hp)
-    exact ⟨_, isOpen_insert_wings x hr, mem_insert _ _, hrs, arcConnectedSpace_insert_wings x r⟩
-  · let : LocallyArcConnectedSpace (ℝ × ℝ) := locallyArcConnectedSpace_of_normedSpace
-    let : LocallyArcConnectedSpace {q : ℝ × ℝ // 0 < q.2} :=
-      locallyArcConnectedSpace_open (isOpen_lt continuous_const continuous_snd)
+    exact ⟨_, isOpen_insert_wings x hr, mem_insert _ _, hrs,
+        injectivelyPathConnectedSpace_insert_wings x r⟩
+  · let : LocallyInjectivelyPathConnectedSpace (ℝ × ℝ)
+      := locallyInjectivelyPathConnectedSpace_of_normedSpace
+    let : LocallyInjectivelyPathConnectedSpace {q : ℝ × ℝ // 0 < q.2} :=
+      locallyInjectivelyPathConnectedSpace_open (isOpen_lt continuous_const continuous_snd)
     let q : {q : ℝ × ℝ // 0 < q.2} := ⟨p.toPlane, p.snd_nonneg.lt_of_ne (Ne.symm h)⟩
     have he : ofUpper q = p := ofPlane_toPlane p
-    exact he ▸ LocallyArcConnectedSpace.exists_open_image isOpenEmbedding_ofUpper q hU (he ▸ hp)
+    exact he ▸ LocallyInjectivelyPathConnectedSpace.exists_open_image isOpenEmbedding_ofUpper q hU
+        (he ▸ hp)
 
 end TopologyByExample.Butterfly

@@ -97,7 +97,7 @@ sequential. -/
 theorem not_curated100Frontier7203 : ¬ Curated100Frontier7203 := by
   rintro ⟨X, _, ⟨o, ho⟩, hLA, hnot⟩
   have : FirstCountableTopology X :=
-    @firstCountableTopology_of_locallyArcConnected_orderTopology X _ o ho hLA
+    @firstCountableTopology_of_locallyInjectivelyPathConnected_orderTopology X _ o ho inferInstance
   exact hnot inferInstance
 
 /-- Refutation of `TBE-OP-7207`: every arc-connected LOTS is path-preconnected, hence

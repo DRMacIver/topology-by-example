@@ -606,8 +606,8 @@ example (required_pos_ch : Cardinal.continuum.{0} = Cardinal.aleph 1) : Nontrivi
 -- circle-doubled-sequence
 noncomputable example : TopologicalSpace TopologyByExample.CircleDoubledSequence := inferInstance
 -- circle-doubled-sequence: arc-connected = true
-example : TopologyByExample.ArcConnectedSpace TopologyByExample.CircleDoubledSequence :=
-    TopologyByExample.CircleDoubledSequence.arcConnectedSpace
+example : TopologyByExample.InjectivelyPathConnectedSpace TopologyByExample.CircleDoubledSequence :=
+    TopologyByExample.CircleDoubledSequence.injectivelyPathConnectedSpace
 -- circle-doubled-sequence: coherent = false
 example : ¬(TopologyByExample.CoherentSpace TopologyByExample.CircleDoubledSequence) :=
     TopologyByExample.DispersionFedorchukMainClosures.CircleDoubledSequenceClosures.not_coherentSpace
@@ -618,8 +618,8 @@ example : CompactSpace TopologyByExample.CircleDoubledSequence :=
 example : TopologyByExample.HasCountableDispersionSet TopologyByExample.CircleDoubledSequence :=
     TopologyByExample.DispersionFedorchukMainClosures.CircleDoubledSequenceClosures.hasCountableDispersionSet
 -- circle-doubled-sequence: locally-arc-connected = false
-example : ¬(TopologyByExample.LocallyArcConnectedSpace TopologyByExample.CircleDoubledSequence) :=
-    TopologyByExample.CircleDoubledSequence.not_locallyArcConnectedSpace
+example : ¬(TopologyByExample.LocallyInjectivelyPathConnectedSpace TopologyByExample.CircleDoubledSequence) :=
+    TopologyByExample.CircleDoubledSequence.not_locallyInjectivelyPathConnectedSpace
 -- circle-doubled-sequence: locally-compact = true
 example : LocallyCompactSpace TopologyByExample.CircleDoubledSequence :=
     TopologyByExample.DispersionFedorchukMainClosures.CircleDoubledSequenceClosures.locallyCompactSpace
@@ -653,8 +653,8 @@ example : Nontrivial TopologyByExample.CircleDoubledSequence :=
 -- closed-infinite-broom
 noncomputable example : TopologicalSpace TopologyByExample.ClosedInfiniteBroom := inferInstance
 -- closed-infinite-broom: arc-connected = true
-example : TopologyByExample.ArcConnectedSpace TopologyByExample.ClosedInfiniteBroom :=
-    TopologyByExample.ClosedInfiniteBroom.arcConnectedSpace
+example : TopologyByExample.InjectivelyPathConnectedSpace TopologyByExample.ClosedInfiniteBroom :=
+    TopologyByExample.ClosedInfiniteBroom.injectivelyPathConnectedSpace
 -- closed-infinite-broom: compact = true
 example : CompactSpace TopologyByExample.ClosedInfiniteBroom :=
     TopologyByExample.ClosedInfiniteBroom.instCompactSpace
@@ -756,8 +756,8 @@ example : Nontrivial TopologyByExample.ClosedLongRayCPlus.Space :=
 -- cofinite-real-chain
 noncomputable example : TopologicalSpace TopologyByExample.CofiniteRealChain := inferInstance
 -- cofinite-real-chain: arc-connected = true
-example : TopologyByExample.ArcConnectedSpace TopologyByExample.CofiniteRealChain :=
-    TopologyByExample.CofiniteRealChain.arcConnectedSpace
+example : TopologyByExample.InjectivelyPathConnectedSpace TopologyByExample.CofiniteRealChain :=
+    TopologyByExample.CofiniteRealChain.injectivelyPathConnectedSpace
 -- cofinite-real-chain: cardinality-c = true
 example : Cardinal.mk TopologyByExample.CofiniteRealChain = Cardinal.continuum :=
     TopologyByExample.MainClosures.cofiniteRealChain_cardinal_eq
@@ -777,8 +777,8 @@ example : FrechetUrysohnSpace TopologyByExample.CofiniteRealChain :=
 example : ¬(TopologyByExample.HasCountableDispersionSet TopologyByExample.CofiniteRealChain) :=
     TopologyByExample.MainClosures.cofiniteRealChain_not_hasCountableDispersionSet
 -- cofinite-real-chain: locally-arc-connected = true
-example : TopologyByExample.LocallyArcConnectedSpace TopologyByExample.CofiniteRealChain :=
-    TopologyByExample.CofiniteRealChain.locallyArcConnectedSpace
+example : TopologyByExample.LocallyInjectivelyPathConnectedSpace TopologyByExample.CofiniteRealChain :=
+    TopologyByExample.CofiniteRealChain.locallyInjectivelyPathConnectedSpace
 -- cofinite-real-chain: locally-compact = true
 example : LocallyCompactSpace TopologyByExample.CofiniteRealChain :=
     TopologyByExample.MainClosures.cofiniteChain_locallyCompactSpace
@@ -873,8 +873,8 @@ example : Nonempty TopologyByExample.OpenProblemFrontierSpaces.CompleteQBranchin
 -- cone-lexicographic-square
 noncomputable example : TopologicalSpace TopologyByExample.ConeLexicographicSquare := inferInstance
 -- cone-lexicographic-square: arc-connected = true
-example : TopologyByExample.ArcConnectedSpace TopologyByExample.ConeLexicographicSquare :=
-    TopologyByExample.ConeLexicographicSquare.arcConnectedSpace
+example : TopologyByExample.InjectivelyPathConnectedSpace TopologyByExample.ConeLexicographicSquare :=
+    TopologyByExample.ConeLexicographicSquare.injectivelyPathConnectedSpace
 -- cone-lexicographic-square: cardinality-c = true
 example : Cardinal.mk TopologyByExample.ConeLexicographicSquare = Cardinal.continuum :=
     TopologyByExample.CoordinateCardinalities.coneLexicographicSquare
@@ -1060,11 +1060,11 @@ example : Nonempty (ℕ → TopologyByExample.PseudoArcConstruction.Space) :=
 -- double-pointed-reals
 noncomputable example : TopologicalSpace (ℝ × WithTopology Bool ⊤) := inferInstance
 -- double-pointed-reals: arc-connected = true
-example : TopologyByExample.ArcConnectedSpace (ℝ × WithTopology Bool ⊤) :=
-    TopologyByExample.arcConnectedSpace_real_prod_indiscrete
+example : TopologyByExample.InjectivelyPathConnectedSpace (ℝ × WithTopology Bool ⊤) :=
+    TopologyByExample.injectivelyPathConnectedSpace_real_prod_indiscrete
 -- double-pointed-reals: locally-arc-connected = true
-example : TopologyByExample.LocallyArcConnectedSpace (ℝ × WithTopology Bool ⊤) :=
-    TopologyByExample.locallyArcConnectedSpace_real_prod_indiscrete
+example : TopologyByExample.LocallyInjectivelyPathConnectedSpace (ℝ × WithTopology Bool ⊤) :=
+    TopologyByExample.locallyInjectivelyPathConnectedSpace_real_prod_indiscrete
 -- doubled-baire-miller-set
 noncomputable example (required_pos_ch : Cardinal.continuum.{0} = Cardinal.aleph 1) : TopologicalSpace TopologyByExample.DoubledBaireMillerSet := inferInstance
 -- doubled-baire-miller-set: baire = true
@@ -1409,7 +1409,7 @@ example (X : Type u) [TopologicalSpace X] [IndiscreteTopology X] [h_nontrivial :
     SecondCountableTopology X := by
   exact inferInstance
 -- indiscrete-reals: arc-connected = true
-example : TopologyByExample.ArcConnectedSpace (WithTopology (ℝ) ⊤) :=
+example : TopologyByExample.InjectivelyPathConnectedSpace (WithTopology (ℝ) ⊤) :=
     TopologyByExample.ArcExampleCoverage.indiscrete_arc
 -- indiscrete-reals: cardinality-c = true
 example : Cardinal.mk (WithTopology (ℝ) ⊤) = Cardinal.continuum :=
@@ -1421,7 +1421,7 @@ example : ¬(Countable (WithTopology (ℝ) ⊤)) :=
 example : ¬(TopologyByExample.HasCountableDispersionSet (WithTopology (ℝ) ⊤)) :=
     TopologyByExample.FamilyMainClosures.indiscreteReals_not_hasCountableDispersionSet
 -- indiscrete-reals: locally-arc-connected = true
-example : TopologyByExample.LocallyArcConnectedSpace (WithTopology (ℝ) ⊤) :=
+example : TopologyByExample.LocallyInjectivelyPathConnectedSpace (WithTopology (ℝ) ⊤) :=
     TopologyByExample.ArcExampleCoverage.indiscrete_local
 -- indiscrete-supercontinuum
 noncomputable example : TopologicalSpace (WithTopology TopologyByExample.SizeTwoGapResolutions.SuperContinuum ⊤) := inferInstance
@@ -1739,7 +1739,7 @@ example (required_pos_ch : Cardinal.continuum.{0} = Cardinal.aleph 1) : Nontrivi
 -- left-ray-omega-one
 noncomputable example : TopologicalSpace TopologyByExample.LeftRay := inferInstance
 -- left-ray-omega-one: arc-connected = false
-example : ¬(TopologyByExample.ArcConnectedSpace TopologyByExample.LeftRay) :=
+example : ¬(TopologyByExample.InjectivelyPathConnectedSpace TopologyByExample.LeftRay) :=
     TopologyByExample.OrdinalRayArcs.left.1
 -- left-ray-omega-one: artinian = true
 example : TopologyByExample.ArtinianSpace TopologyByExample.LeftRay :=
@@ -1784,7 +1784,7 @@ example : PreirreducibleSpace TopologyByExample.LeftRay :=
 example : ¬(LindelofSpace TopologyByExample.LeftRay) :=
     TopologyByExample.LeftRay.not_lindelofSpace
 -- left-ray-omega-one: locally-arc-connected = false
-example : ¬(TopologyByExample.LocallyArcConnectedSpace TopologyByExample.LeftRay) :=
+example : ¬(TopologyByExample.LocallyInjectivelyPathConnectedSpace TopologyByExample.LeftRay) :=
     TopologyByExample.OrdinalRayArcs.left.2
 -- left-ray-omega-one: locally-compact = true
 example : LocallyCompactSpace TopologyByExample.LeftRay :=
@@ -2079,8 +2079,8 @@ example : Nonempty TopologyByExample.NonCoherentAlexandrovSpace :=
 -- nonseparable-rigid-cw-complex-component
 noncomputable example : TopologicalSpace TopologyByExample.NonseparableRigidCW.RootComponent := inferInstance
 -- nonseparable-rigid-cw-complex-component: arc-connected = true
-example : TopologyByExample.ArcConnectedSpace TopologyByExample.NonseparableRigidCW.RootComponent :=
-    TopologyByExample.NonseparableRigidCW.cellData.component_arcConnected TopologyByExample.NonseparableRigidCW.root
+example : TopologyByExample.InjectivelyPathConnectedSpace TopologyByExample.NonseparableRigidCW.RootComponent :=
+    TopologyByExample.NonseparableRigidCW.cellData.component_injectivelyPathConnected TopologyByExample.NonseparableRigidCW.root
 -- nonseparable-rigid-cw-complex-component: cardinality-at-most-2-to-c = false
 example : ¬(Cardinal.mk TopologyByExample.NonseparableRigidCW.RootComponent ≤ 2 ^ Cardinal.continuum) :=
     TopologyByExample.NonseparableRigidCW.not_mk_rootComponent_le
@@ -2097,8 +2097,8 @@ example : ¬(FirstCountableTopology TopologyByExample.NonseparableRigidCW.RootCo
 example : ¬(LindelofSpace TopologyByExample.NonseparableRigidCW.RootComponent) :=
     TopologyByExample.NonseparableRigidCW.cellData.component_not_lindelof TopologyByExample.NonseparableRigidCW.root
 -- nonseparable-rigid-cw-complex-component: locally-arc-connected = true
-example : TopologyByExample.LocallyArcConnectedSpace TopologyByExample.NonseparableRigidCW.RootComponent :=
-    TopologyByExample.NonseparableRigidCW.cellData.component_locallyArcConnected TopologyByExample.NonseparableRigidCW.root
+example : TopologyByExample.LocallyInjectivelyPathConnectedSpace TopologyByExample.NonseparableRigidCW.RootComponent :=
+    TopologyByExample.NonseparableRigidCW.cellData.component_locallyInjectivelyPathConnected TopologyByExample.NonseparableRigidCW.root
 -- nonseparable-rigid-cw-complex-component: rigid = true
 example : TopologyByExample.RigidSpace TopologyByExample.NonseparableRigidCW.RootComponent :=
     TopologyByExample.NonseparableRigidCW.cellData.component_rigid TopologyByExample.NonseparableRigidCW.root
@@ -2140,8 +2140,8 @@ example : Nonempty (TopologyByExample.NovakSpace.Carrier × TopologyByExample.No
 -- omega-one-tail-circle
 noncomputable example : TopologicalSpace TopologyByExample.OmegaOneTailCircle := inferInstance
 -- omega-one-tail-circle: arc-connected = true
-example : TopologyByExample.ArcConnectedSpace TopologyByExample.OmegaOneTailCircle :=
-    TopologyByExample.OmegaOneTailCircle.arcConnectedSpace
+example : TopologyByExample.InjectivelyPathConnectedSpace TopologyByExample.OmegaOneTailCircle :=
+    TopologyByExample.OmegaOneTailCircle.injectivelyPathConnectedSpace
 -- omega-one-tail-circle: biconnected = false
 example : ¬(TopologyByExample.BiconnectedSpace TopologyByExample.OmegaOneTailCircle) :=
     TopologyByExample.OmegaOneTailCircle.not_biconnectedSpace
@@ -2182,8 +2182,8 @@ example : ¬(TopologyByExample.HasCountableDispersionSet TopologyByExample.Omega
 example : TopologyByExample.HomeomorphismFixedPointProperty TopologyByExample.OmegaOneTailCircle :=
     TopologyByExample.RightOrderOmegaOneTail.homeomorphismFixedPointProperty
 -- omega-one-tail-circle: locally-arc-connected = true
-example : TopologyByExample.LocallyArcConnectedSpace TopologyByExample.OmegaOneTailCircle :=
-    TopologyByExample.OmegaOneTailCircle.locallyArcConnectedSpace
+example : TopologyByExample.LocallyInjectivelyPathConnectedSpace TopologyByExample.OmegaOneTailCircle :=
+    TopologyByExample.OmegaOneTailCircle.locallyInjectivelyPathConnectedSpace
 -- omega-one-tail-circle: locally-compact = true
 example : LocallyCompactSpace TopologyByExample.OmegaOneTailCircle :=
     TopologyByExample.RightOrderOmegaOneTailClosures.TailCircle.locallyCompact
@@ -2277,8 +2277,8 @@ example : TopologyByExample.HomogeneousSpace TopologyByExample.OpenLongRay :=
 example : ∃ o : LinearOrder TopologyByExample.OpenLongRay, @OrderTopology TopologyByExample.OpenLongRay _ o.toPreorder :=
     TopologyByExample.OpenLongRay.exists_linearOrder_orderTopology
 -- open-long-ray: locally-arc-connected = true
-example : TopologyByExample.LocallyArcConnectedSpace TopologyByExample.OpenLongRay :=
-    TopologyByExample.OpenLongRay.locallyArcConnectedSpace
+example : TopologyByExample.LocallyInjectivelyPathConnectedSpace TopologyByExample.OpenLongRay :=
+    TopologyByExample.OpenLongRay.locallyInjectivelyPathConnectedSpace
 -- open-long-ray: locally-one-euclidean = true
 example : TopologyByExample.LocalModels.Charts TopologyByExample.OpenLongRay ℝ :=
     TopologyByExample.LocalModels.open_long_ray
@@ -2336,8 +2336,8 @@ example : Nontrivial TopologyByExample.OpenLongRay :=
 -- open-nat-cantor-indiscrete
 noncomputable example : TopologicalSpace TopologyByExample.OpenNatCantorIndiscrete := inferInstance
 -- open-nat-cantor-indiscrete: arc-connected = false
-example : ¬(TopologyByExample.ArcConnectedSpace TopologyByExample.OpenNatCantorIndiscrete) :=
-    TopologyByExample.OpenNatCantorIndiscrete.not_arcConnectedSpace
+example : ¬(TopologyByExample.InjectivelyPathConnectedSpace TopologyByExample.OpenNatCantorIndiscrete) :=
+    TopologyByExample.OpenNatCantorIndiscrete.not_injectivelyPathConnectedSpace
 -- open-nat-cantor-indiscrete: biconnected = false
 example : ¬(TopologyByExample.BiconnectedSpace TopologyByExample.OpenNatCantorIndiscrete) :=
     TopologyByExample.OpenNatCantorIndiscrete.not_biconnectedSpace
@@ -2398,8 +2398,8 @@ example : Nontrivial TopologyByExample.OpenNatCantorIndiscrete :=
 -- open-nat-indiscrete-loop-circle
 noncomputable example : TopologicalSpace TopologyByExample.OpenNatIndiscreteLoopCircle := inferInstance
 -- open-nat-indiscrete-loop-circle: arc-connected = true
-example : TopologyByExample.ArcConnectedSpace TopologyByExample.OpenNatIndiscreteLoopCircle :=
-    TopologyByExample.OpenNatIndiscreteLoopCircle.arcConnectedSpace
+example : TopologyByExample.InjectivelyPathConnectedSpace TopologyByExample.OpenNatIndiscreteLoopCircle :=
+    TopologyByExample.OpenNatIndiscreteLoopCircle.injectivelyPathConnectedSpace
 -- open-nat-indiscrete-loop-circle: cardinality-c = true
 example : Cardinal.mk TopologyByExample.OpenNatIndiscreteLoopCircle = Cardinal.continuum :=
     TopologyByExample.MediumCluster4MainClosures.OpenNatIndiscreteLoopCircleClosures.mk_eq_continuum
@@ -2425,8 +2425,8 @@ example : TopologyByExample.HasCountableDispersionSet TopologyByExample.OpenNatI
 example : ¬(PreirreducibleSpace TopologyByExample.OpenNatIndiscreteLoopCircle) :=
     TopologyByExample.MediumCluster4MainClosures.OpenNatIndiscreteLoopCircleClosures.not_preirreducibleSpace
 -- open-nat-indiscrete-loop-circle: locally-arc-connected = false
-example : ¬(TopologyByExample.LocallyArcConnectedSpace TopologyByExample.OpenNatIndiscreteLoopCircle) :=
-    TopologyByExample.OpenNatIndiscreteLoopCircle.not_locallyArcConnectedSpace
+example : ¬(TopologyByExample.LocallyInjectivelyPathConnectedSpace TopologyByExample.OpenNatIndiscreteLoopCircle) :=
+    TopologyByExample.OpenNatIndiscreteLoopCircle.not_locallyInjectivelyPathConnectedSpace
 -- open-nat-indiscrete-loop-circle: locally-compact = true
 example : LocallyCompactSpace TopologyByExample.OpenNatIndiscreteLoopCircle :=
     TopologyByExample.MediumCluster4MainClosures.OpenNatIndiscreteLoopCircleClosures.locallyCompactSpace
@@ -2723,8 +2723,8 @@ example : Nonempty TopologyByExample.SphereStick :=
 -- telophase
 noncomputable example : TopologicalSpace TopologyByExample.Telophase := inferInstance
 -- telophase: arc-connected = false
-example : ¬(TopologyByExample.ArcConnectedSpace TopologyByExample.Telophase) :=
-    TopologyByExample.Telophase.not_arcConnectedSpace
+example : ¬(TopologyByExample.InjectivelyPathConnectedSpace TopologyByExample.Telophase) :=
+    TopologyByExample.Telophase.not_injectivelyPathConnectedSpace
 -- telophase: baire = true
 example : BaireSpace TopologyByExample.Telophase :=
     TopologyByExample.Telophase.baireSpace
@@ -2762,8 +2762,8 @@ example : TopologyByExample.HasCutPoint TopologyByExample.Telophase :=
 example : TopologyByExample.HereditarilyParacompactSpace TopologyByExample.Telophase :=
     TopologyByExample.telophase_hereditarilyParacompactSpace
 -- telophase: locally-arc-connected = true
-example : TopologyByExample.LocallyArcConnectedSpace TopologyByExample.Telophase :=
-    TopologyByExample.Telophase.locallyArcConnectedSpace
+example : TopologyByExample.LocallyInjectivelyPathConnectedSpace TopologyByExample.Telophase :=
+    TopologyByExample.Telophase.locallyInjectivelyPathConnectedSpace
 -- telophase: locally-compact = true
 example : LocallyCompactSpace TopologyByExample.Telophase :=
     TopologyByExample.DomainTheorySeedValues.telophase_locallyCompactSpace

@@ -5,8 +5,8 @@ operator: uniform-cone
 clauses:
   - [~arg1.locally-arc-connected, result.locally-arc-connected]
 status: lean
-lean: TopologyByExample.UniformCone.locallyArcConnectedSpace
-lean_proof: "fun _ ↦ TopologyByExample.UniformCone.locallyArcConnectedSpace"
+lean: TopologyByExample.UniformCone.locallyInjectivelyPathConnectedSpace
+lean_proof: "fun _ ↦ TopologyByExample.UniformCone.locallyInjectivelyPathConnectedSpace"
 ---
 ## Statement
 

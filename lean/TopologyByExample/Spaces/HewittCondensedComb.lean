@@ -55,8 +55,8 @@ theorem pathPreconnectedSpace : PathPreconnectedSpace HewittCondensedComb :=
   inferInstance
 
 /-- `HewittCondensedComb` is arc connected. -/
-theorem arcConnectedSpace : ArcConnectedSpace HewittCondensedComb :=
-  HewittBaseCondensation.arcConnectedSpace
+theorem injectivelyPathConnectedSpace : InjectivelyPathConnectedSpace HewittCondensedComb :=
+  HewittBaseCondensation.injectivelyPathConnectedSpace
 
 /-- `HewittCondensedComb` is not locally connected. -/
 theorem not_locallyConnectedSpace : ¬LocallyConnectedSpace HewittCondensedComb :=

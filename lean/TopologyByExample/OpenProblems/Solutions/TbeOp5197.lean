@@ -36,7 +36,7 @@ open TopologyByExample.OpenProblemFrontierSpaces TopologyByExample.OpenProblems.
 path connected Hausdorff space that is neither compact nor separable. -/
 theorem proved :
     OtherPropertiesRowMUA5x060T2AndLocallyPathConnectedAndNotSeparableAndLindH3282F1 := by
-  have := CompactUncountableStar.locallyArcConnectedSpace
+  have := CompactUncountableStar.locallyInjectivelyPathConnectedSpace
   have := CompactUncountableStar.nonempty
   have := CompactUncountableStar.t2Space
   exact ⟨CompactUncountableStar × ℝ, inferInstance,

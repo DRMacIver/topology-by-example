@@ -1,7 +1,7 @@
 ---
 value: true
 status: lean
-lean: TopologyByExample.OverlappingInterval.locallyArcConnectedSpace
+lean: TopologyByExample.OverlappingInterval.locallyInjectivelyPathConnectedSpace
 ---
 Every subbasic set $[-1, b)$ ($b > 0$) or $(a, 1]$ ($a < 0$) is an interval
 containing $0$. Finite intersections of intervals containing $0$ are intervals

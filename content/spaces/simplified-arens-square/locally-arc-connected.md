@@ -1,7 +1,7 @@
 ---
 value: true
 status: lean
-lean: TopologyByExample.SimplifiedArensSquare.locallyArcConnectedSpace
+lean: TopologyByExample.SimplifiedArensSquare.locallyInjectivelyPathConnectedSpace
 ---
 We show that every basic open neighbourhood $U_\varepsilon(p)$ is arc connected in the topology of $X$. Give $U_\varepsilon(p)$ temporarily the Euclidean subspace topology from $\mathbb{R}^2$. As a subset of $\mathbb{R}^2$, $U_\varepsilon(p)$ is star-shaped about $p$: for $p \in S$, it is the intersection of two open rectangles (hence convex), while for $p = L$ or $p = R$, it consists of the corner $p$ together with an open rectangle having $p$ as a vertex, so every straight segment from $p$ to a point of the rectangle lies in the rectangle except at $p$ itself.
 

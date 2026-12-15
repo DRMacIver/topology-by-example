@@ -30,7 +30,7 @@ open Set Topology Metric
 namespace TopologyByExample.DendriteTheory
 
 variable {X : Type*} [MetricSpace X] [LocallyPathConnectedSpace X]
-variable [ArcConnectedSpace X] (hX : NoSimpleClosedCurve X) (a : X) (d : ℕ → X)
+variable [InjectivelyPathConnectedSpace X] (hX : NoSimpleClosedCurve X) (a : X) (d : ℕ → X)
 
 /-- The endpoints occurring before a given index. -/
 def prefixVertices (n : ℕ) : Finset X := by
@@ -53,7 +53,7 @@ include hX in
 theorem compactSpace_prefixStage (n : ℕ) : CompactSpace (PrefixStage a d n) :=
   isCompact_iff_compactSpace.mp (isCompact_prefixCarrier hX a d n)
 
-omit [LocallyPathConnectedSpace X] [ArcConnectedSpace X] in
+omit [LocallyPathConnectedSpace X] [InjectivelyPathConnectedSpace X] in
 /-- Each prefix hull contains the root. -/
 theorem root_mem_prefixCarrier (n : ℕ) : a ∈ prefixCarrier a d n :=
   root_mem_finiteArcHull a _
@@ -70,24 +70,24 @@ include hX in
 theorem hasFiniteArcCover_prefixCarrier (n : ℕ) : HasFiniteArcCover (PrefixStage a d n) :=
   hasFiniteArcCover_finiteArcHull hX a _
 
-omit [MetricSpace X] [LocallyPathConnectedSpace X] [ArcConnectedSpace X] in
+omit [MetricSpace X] [LocallyPathConnectedSpace X] [InjectivelyPathConnectedSpace X] in
 /-- Prefix endpoint sets are increasing. -/
 theorem monotone_prefixVertices : Monotone (prefixVertices d) := by
   classical
   intro m n hmn
   exact Finset.image_mono d (Finset.range_mono hmn)
 
-omit [LocallyPathConnectedSpace X] [ArcConnectedSpace X] in
+omit [LocallyPathConnectedSpace X] [InjectivelyPathConnectedSpace X] in
 /-- Prefix hulls are increasing. -/
 theorem monotone_prefixCarrier : Monotone (prefixCarrier a d) := fun _ _ hmn ↦
   finiteArcHull_mono a (monotone_prefixVertices d hmn)
 
-omit [LocallyPathConnectedSpace X] [ArcConnectedSpace X] in
+omit [LocallyPathConnectedSpace X] [InjectivelyPathConnectedSpace X] in
 /-- The initial prefix hull consists only of its root. -/
 theorem prefixCarrier_zero : prefixCarrier a d 0 = {a} := by
   simp [prefixCarrier, prefixVertices, finiteArcHull_empty]
 
-omit [LocallyPathConnectedSpace X] [ArcConnectedSpace X] in
+omit [LocallyPathConnectedSpace X] [InjectivelyPathConnectedSpace X] in
 /-- One step adds just the arc from the root to the next chosen point. -/
 theorem prefixCarrier_succ (n : ℕ) :
     prefixCarrier a d (n + 1) = arcHull a (d n) ∪ prefixCarrier a d n := by

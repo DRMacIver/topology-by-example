@@ -557,18 +557,20 @@ theorem not_t0Space : ¬T0Space (IndiscreteTailBlowUp X) := fun h ↦
   PointBlowUp.not_t0Space ((Homeomorph.t0Space_iff (equivBlowUp (X := X))).mp h)
 
 /-- `IndiscreteTailBlowUp X` is never arc-connected. -/
-theorem not_arcConnectedSpace : ¬ArcConnectedSpace (IndiscreteTailBlowUp X) := by
+theorem not_injectivelyPathConnectedSpace : ¬InjectivelyPathConnectedSpace (IndiscreteTailBlowUp X)
+    := by
   intro h
-  have hB : ArcConnectedSpace (Blow X hX) :=
-    (Homeomorph.arcConnectedSpace_iff (equivBlowUp (X := X))).mp h
+  have hB : InjectivelyPathConnectedSpace (Blow X hX) :=
+    (Homeomorph.injectivelyPathConnectedSpace_iff (equivBlowUp (X := X))).mp h
   exact not_exists_injective_path_dup_of (hB.exists_injective_path .dup (.of (WedgeAt.inr 0))
     (fun e ↦ by cases e))
 
 /-- `IndiscreteTailBlowUp X` is never locally arc-connected. -/
-theorem not_locallyArcConnectedSpace : ¬LocallyArcConnectedSpace (IndiscreteTailBlowUp X) := by
+theorem not_locallyInjectivelyPathConnectedSpace : ¬LocallyInjectivelyPathConnectedSpace
+    (IndiscreteTailBlowUp X) := by
   intro h
-  have hB : LocallyArcConnectedSpace (Blow X hX) :=
-    (Homeomorph.locallyArcConnectedSpace_iff (equivBlowUp (X := X))).mp h
+  have hB : LocallyInjectivelyPathConnectedSpace (Blow X hX) :=
+    (Homeomorph.locallyInjectivelyPathConnectedSpace_iff (equivBlowUp (X := X))).mp h
   obtain ⟨V, hVo, hdupV, _, hVarc⟩ := hB.exists_open .dup univ isOpen_univ trivial
   have hofV : PointBlowUp.of (WedgeAt.inr (0 : unitInterval)) ∈ V := by
     rw [← PointBlowUp.preimage_retract_of_isOpen hVo] at hdupV ⊢
@@ -886,10 +888,11 @@ theorem not_t0Space : ¬T0Space (IndiscreteLoopBlowUp X) := fun h ↦
   PointBlowUp.not_t0Space ((Homeomorph.t0Space_iff (equivBlowUp (X := X))).mp h)
 
 /-- `IndiscreteLoopBlowUp X` is never locally arc-connected. -/
-theorem not_locallyArcConnectedSpace : ¬LocallyArcConnectedSpace (IndiscreteLoopBlowUp X) := by
+theorem not_locallyInjectivelyPathConnectedSpace : ¬LocallyInjectivelyPathConnectedSpace
+    (IndiscreteLoopBlowUp X) := by
   intro h
-  have hB : LocallyArcConnectedSpace (Blow X hX) :=
-    (Homeomorph.locallyArcConnectedSpace_iff (equivBlowUp (X := X))).mp h
+  have hB : LocallyInjectivelyPathConnectedSpace (Blow X hX) :=
+    (Homeomorph.locallyInjectivelyPathConnectedSpace_iff (equivBlowUp (X := X))).mp h
   let S : Set Circle := {c : Circle | (c : ℂ).re < 0}
   have hSo : IsOpen S :=
     isOpen_lt (Complex.continuous_re.comp continuous_circle_coe) continuous_const
@@ -1089,8 +1092,9 @@ private theorem dupToGluePath_injective : Function.Injective (dupToGluePath (hX 
     exact Subtype.ext (by linarith)
 
 /-- Arc connectedness of `Blow X hX` passes down to `X`. -/
-private theorem arcConnectedSpace_of_blow [h : ArcConnectedSpace (Blow X hX)] :
-    ArcConnectedSpace X := by
+private theorem injectivelyPathConnectedSpace_of_blow [h : InjectivelyPathConnectedSpace
+    (Blow X hX)] :
+    InjectivelyPathConnectedSpace X := by
   have hx₀ := ClosedPointWedge.isClosed_canonicalBasepoint hX
   refine ⟨fun a b hab ↦ ?_⟩
   obtain ⟨p, hp⟩ := h.exists_injective_path
@@ -1223,11 +1227,11 @@ private theorem arcConnectedSpace_of_blow [h : ArcConnectedSpace (Blow X hX)] :
   exact hp hpst
 
 /-- Arc connectedness of `X` passes up to `Blow X hX`. -/
-private theorem arcConnectedSpace_blow_of [hArcX : ArcConnectedSpace X] :
-    ArcConnectedSpace (Blow X hX) := by
+private theorem injectivelyPathConnectedSpace_blow_of [hArcX : InjectivelyPathConnectedSpace X] :
+    InjectivelyPathConnectedSpace (Blow X hX) := by
   have hx₀ := ClosedPointWedge.isClosed_canonicalBasepoint hX
-  have hArcBase : ArcConnectedSpace (Base X hX) :=
-    (WedgeAt.arcConnectedSpace_iff hx₀ isClosed_singleton).mpr ⟨hArcX, inferInstance⟩
+  have hArcBase : InjectivelyPathConnectedSpace (Base X hX) :=
+    (WedgeAt.injectivelyPathConnectedSpace_iff hx₀ isClosed_singleton).mpr ⟨hArcX, inferInstance⟩
   have from_dup : ∀ w : Base X hX,
       ∃ p : Path (PointBlowUp.dup : Blow X hX) (.of w), Function.Injective p := by
     intro w
@@ -1355,10 +1359,11 @@ private theorem arcConnectedSpace_blow_of [hArcX : ArcConnectedSpace X] :
       exact ⟨p.map PointBlowUp.continuous_of, PointBlowUp.of_injective.comp hp⟩
 
 /-- Arc connectedness is preserved and reflected by `IndiscreteLoopBlowUp`. -/
-theorem arcConnectedSpace_iff :
-    ArcConnectedSpace (IndiscreteLoopBlowUp X) ↔ ArcConnectedSpace X := by
-  rw [Homeomorph.arcConnectedSpace_iff (equivBlowUp (X := X))]
-  exact ⟨fun _ ↦ arcConnectedSpace_of_blow, fun _ ↦ arcConnectedSpace_blow_of⟩
+theorem injectivelyPathConnectedSpace_iff :
+    InjectivelyPathConnectedSpace (IndiscreteLoopBlowUp X) ↔ InjectivelyPathConnectedSpace X := by
+  rw [Homeomorph.injectivelyPathConnectedSpace_iff (equivBlowUp (X := X))]
+  exact ⟨fun _ ↦ injectivelyPathConnectedSpace_of_blow,
+      fun _ ↦ injectivelyPathConnectedSpace_blow_of⟩
 
 /-- `IndiscreteLoopBlowUp X` is never strongly connected. -/
 theorem not_stronglyConnectedSpace : ¬StronglyConnectedSpace (IndiscreteLoopBlowUp X) := by

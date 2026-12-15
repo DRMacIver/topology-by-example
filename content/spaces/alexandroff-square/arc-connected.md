@@ -1,7 +1,7 @@
 ---
 value: true
 status: lean
-lean: TopologyByExample.AlexandroffSquare.arcConnectedSpace
+lean: TopologyByExample.AlexandroffSquare.injectivelyPathConnectedSpace
 ---
 Let $(x_1, y_1)$ and $(x_2, y_2)$ be two distinct points of $X$. The [vertical lines](results/arcs.md) and the [diagonal](results/diagonal-arc.md) are homeomorphic to the unit interval $[0, 1]$, so any two distinct points on the same vertical line or on the diagonal are joined by an arc.
 

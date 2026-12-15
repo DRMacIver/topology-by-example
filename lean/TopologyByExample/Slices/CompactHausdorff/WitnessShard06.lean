@@ -1119,7 +1119,7 @@ private theorem factQBLOCBKB7YMI : ¬(TopologyByExample.CorsonCompactSpace (spHS
   have _h704 : Nonempty TopologyByExample.ConeLexicographicSquare := conditionNZYWXCMMEWBN
   have _h705 : Nonempty (spYM6VW55ODBT3) := conditionMWX5LH63SCG3
   propLogic6X4LPGK4BAIJ _ _ _ factO6UHTDKZZ5RV («conditional_rule.product-corson-compact» (X := (TopologyByExample.ConeLexicographicSquare)) (Y := (spYM6VW55ODBT3)))
-private theorem factCV4QYQO7AOOV : TopologyByExample.ArcConnectedSpace TopologyByExample.ConeLexicographicSquare := TopologyByExample.ConeLexicographicSquare.arcConnectedSpace
+private theorem factCV4QYQO7AOOV : TopologyByExample.InjectivelyPathConnectedSpace TopologyByExample.ConeLexicographicSquare := TopologyByExample.ConeLexicographicSquare.injectivelyPathConnectedSpace
 private theorem fact4LNFZNTLRVJM : TopologyByExample.PathPreconnectedSpace TopologyByExample.ConeLexicographicSquare :=
   propLogic2ONNXVYZFURY _ _ factCV4QYQO7AOOV (fun _ ↦ «conditional_rule.arc-connected-implies-path-connected» (X := (TopologyByExample.ConeLexicographicSquare)))
 private theorem fact3B564FDCJYGZ : PreconnectedSpace TopologyByExample.ConeLexicographicSquare :=

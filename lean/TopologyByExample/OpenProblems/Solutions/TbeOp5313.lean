@@ -47,12 +47,12 @@ theorem proved :
     exact not_subsingleton PseudoArcConstruction.Space TotallyPathDisconnectedSpace.subsingleton
   have := ContinuumCube.compactSpace
   have := ContinuumCube.t2Space
-  have := ContinuumCube.arcConnectedSpace
+  have := ContinuumCube.injectivelyPathConnectedSpace
   have := ContinuumCube.not_seqCompactSpace
   have : HasClosedPoint ContinuumCube := hasClosedPoint_of_t1Space
   have := CompactUncountableStar.compactSpace
   have := CompactUncountableStar.t2Space
-  have := CompactUncountableStar.arcConnectedSpace
+  have := CompactUncountableStar.injectivelyPathConnectedSpace
   have hNotSep : ¬TopologicalSpace.SeparableSpace CompactUncountableStar := fun _ ↦
     CompactHausdorff.compactUncountableStar_not_ccc countableChainCondition_of_separableSpace
   have : HasClosedPoint CompactUncountableStar := hasClosedPoint_of_t1Space

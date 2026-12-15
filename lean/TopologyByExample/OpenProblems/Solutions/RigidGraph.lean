@@ -175,7 +175,7 @@ private theorem thin_arc {f : I → X} (hf : Continuous f) (hi : Function.Inject
 
 private theorem anchors : ∃ a b : X, a ≠ b ∧ Dense {x | x ≠ a ∧ x ≠ b} ∧
     IsPreconnected {x | x ≠ a ∧ x ≠ b} := by
-  have ha : ArcConnectedSpace X := arcConnectedSpace_of_t2_pathPreconnected
+  have ha : InjectivelyPathConnectedSpace X := injectivelyPathConnectedSpace_of_t2_pathPreconnected
   let r := denseSeq X 0
   have join (x : X) : ∃ U : Set X, r ∈ U ∧ x ∈ U ∧ IsPreconnected U ∧ IsNowhereDense U := by
     by_cases h : r = x

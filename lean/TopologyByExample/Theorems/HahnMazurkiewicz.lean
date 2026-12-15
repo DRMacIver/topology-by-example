@@ -96,31 +96,31 @@ theorem hahn_mazurkiewicz {X : Type*} [TopologicalSpace X] [T2Space X] :
     exact exists_interval_surjection
 
 /-- Compact connected metrizable locally connected spaces are arc connected. -/
-theorem arcConnectedSpace {X : Type*} [TopologicalSpace X] [CompactSpace X]
+theorem injectivelyPathConnectedSpace {X : Type*} [TopologicalSpace X] [CompactSpace X]
     [MetrizableSpace X] [PreconnectedSpace X] [LocallyConnectedSpace X] :
-    ArcConnectedSpace X := by
+    InjectivelyPathConnectedSpace X := by
   let := metrizableSpaceMetric X
   let : LocallyPathConnectedSpace X := LocallyConnectedPaths.locallyPathConnectedSpace
   by_cases h : Nonempty X
   · let := h
     let : ConnectedSpace X := ⟨inferInstance⟩
     let : PathConnectedSpace X := PathConnectedSpace.of_locallyPathConnectedSpace
-    exact arcConnectedSpace_of_t2_pathPreconnected
+    exact injectivelyPathConnectedSpace_of_t2_pathPreconnected
   · let : IsEmpty X := not_nonempty_iff.mp h
     exact ⟨fun x ↦ isEmptyElim x⟩
 
 /-- Compact metrizable locally connected spaces are locally arc connected. -/
-theorem locallyArcConnectedSpace {X : Type*} [TopologicalSpace X] [CompactSpace X]
-    [MetrizableSpace X] [LocallyConnectedSpace X] : LocallyArcConnectedSpace X := by
+theorem locallyInjectivelyPathConnectedSpace {X : Type*} [TopologicalSpace X] [CompactSpace X]
+    [MetrizableSpace X] [LocallyConnectedSpace X] : LocallyInjectivelyPathConnectedSpace X := by
   let := metrizableSpaceMetric X
   let : LocallyPathConnectedSpace X := LocallyConnectedPaths.locallyPathConnectedSpace
-  exact locallyArcConnectedSpace_of_t2_locallyPathConnected
+  exact locallyInjectivelyPathConnectedSpace_of_t2_locallyPathConnected
 
 /-- Every open subset of a compact metrizable locally connected space is locally arc connected. -/
-theorem locallyArcConnectedSpace_open {X : Type*} [TopologicalSpace X] [CompactSpace X]
+theorem locallyInjectivelyPathConnectedSpace_open {X : Type*} [TopologicalSpace X] [CompactSpace X]
     [MetrizableSpace X] [LocallyConnectedSpace X] {U : Set X} (hU : IsOpen U) :
-    LocallyArcConnectedSpace U := by
-  let : LocallyArcConnectedSpace X := locallyArcConnectedSpace
-  exact locallyArcConnectedSpace_of_isOpenEmbedding hU.isOpenEmbedding_subtypeVal
+    LocallyInjectivelyPathConnectedSpace U := by
+  let : LocallyInjectivelyPathConnectedSpace X := locallyInjectivelyPathConnectedSpace
+  exact locallyInjectivelyPathConnectedSpace_of_isOpenEmbedding hU.isOpenEmbedding_subtypeVal
 
 end TopologyByExample.Peano

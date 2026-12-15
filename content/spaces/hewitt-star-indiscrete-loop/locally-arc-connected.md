@@ -1,7 +1,7 @@
 ---
 value: false
 status: lean
-lean: TopologyByExample.HewittStarIndiscreteLoop.not_locallyArcConnectedSpace
+lean: TopologyByExample.HewittStarIndiscreteLoop.not_locallyInjectivelyPathConnectedSpace
 ---
 For any open set $U \subseteq S^1$ with $-1 \notin U$, define an increasing sequence of subsets $G_n(U) \subseteq H$ inductively by $G_0(U) = \iota(U)$ and
 $$G_{n+1}(U) = G_n(U) \cup \bigcup \{c_i(T \setminus \{a^-\}) : i \in J,\ x_i \in G_n(U)\},$$

@@ -1,7 +1,7 @@
 ---
 value: true
 status: lean
-lean: TopologyByExample.OverlappingInterval.arcConnectedSpace
+lean: TopologyByExample.OverlappingInterval.injectivelyPathConnectedSpace
 ---
 The overlapping interval topology is
 [coarser than the Euclidean topology](results/coarser-than-euclidean.md) on

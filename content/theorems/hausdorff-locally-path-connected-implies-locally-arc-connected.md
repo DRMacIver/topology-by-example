@@ -4,7 +4,7 @@ kind: implication
 hypotheses: [t2, locally-path-connected]
 conclusion: locally-arc-connected
 status: lean
-lean: TopologyByExample.locallyArcConnectedSpace_of_t2_locallyPathConnected
+lean: TopologyByExample.locallyInjectivelyPathConnectedSpace_of_t2_locallyPathConnected
 ---
 ## Statement
 

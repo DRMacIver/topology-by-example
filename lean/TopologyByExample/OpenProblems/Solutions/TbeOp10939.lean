@@ -183,7 +183,7 @@ theorem continuous_arcThrough (y z : Y) : Continuous (arcThrough y z) := by
     ring
 
 /-- The open extension of `Y` is arc connected. -/
-theorem arcConnectedSpace : ArcConnectedSpace X := by
+theorem injectivelyPathConnectedSpace : InjectivelyPathConnectedSpace X := by
   refine ⟨fun x y hxy ↦ ?_⟩
   rcases x with _ | x <;> rcases y with _ | y
   · exact (hxy rfl).elim
@@ -241,7 +241,7 @@ theorem not_locallyPathConnectedSpace_Y : ¬ LocallyPathConnectedSpace Y := by
 connected. -/
 theorem curated100Frontier10939 :
     TopologyByExample.OpenProblems.FrontierMined.Curated100Frontier10939 :=
-  ⟨X, inferInstance, arcConnectedSpace, inferInstance,
+  ⟨X, inferInstance, injectivelyPathConnectedSpace, inferInstance,
     fun h ↦ not_locallyPathConnectedSpace_Y (OpenExtension.locallyPathConnectedSpace_iff.1 h)⟩
 
 end TopologyByExample.OpenProblems.Solutions.TbeOp10939

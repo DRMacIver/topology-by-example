@@ -35,15 +35,16 @@ theorem compactSpace : CompactSpace ContinuumCube := inferInstance
 theorem t2Space : T2Space ContinuumCube := inferInstance
 
 /-- The continuum cube is arc connected. -/
-theorem arcConnectedSpace : ArcConnectedSpace ContinuumCube := by
-  let := arcConnectedSpace_unitInterval
+theorem injectivelyPathConnectedSpace : InjectivelyPathConnectedSpace ContinuumCube := by
+  let := injectivelyPathConnectedSpace_unitInterval
   infer_instance
 
 /-- The continuum cube is locally arc connected. -/
-theorem locallyArcConnectedSpace : LocallyArcConnectedSpace ContinuumCube := by
-  let := arcConnectedSpace_unitInterval
-  let := locallyArcConnectedSpace_unitInterval
-  exact locallyArcConnectedSpace_pi
+theorem locallyInjectivelyPathConnectedSpace : LocallyInjectivelyPathConnectedSpace ContinuumCube
+    := by
+  let := injectivelyPathConnectedSpace_unitInterval
+  let := locallyInjectivelyPathConnectedSpace_unitInterval
+  exact locallyInjectivelyPathConnectedSpace_pi
 
 /-- The continuum cube has cardinality two to the continuum. -/
 theorem cardinality : #ContinuumCube = 2 ^ 𝔠 := by

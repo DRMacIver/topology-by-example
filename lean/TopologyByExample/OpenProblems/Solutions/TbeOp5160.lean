@@ -36,7 +36,7 @@ open TopologyByExample.OpenProblemFrontierSpaces TopologyByExample.OpenProblems.
 path connected $T_1$ space that is neither separable nor sequentially compact. -/
 theorem proved :
     OtherPropertiesRowMUA5x013T1AndLocallyPathConnectedAndNotSeparableAndLindH0E7556 := by
-  have := CompactUncountableStar.locallyArcConnectedSpace
+  have := CompactUncountableStar.locallyInjectivelyPathConnectedSpace
   have := CompactUncountableStar.nonempty
   have := CompactUncountableStar.t2Space
   exact ⟨CompactUncountableStar × ℝ, inferInstance, inferInstance, inferInstance,

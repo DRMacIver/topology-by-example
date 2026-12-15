@@ -40,7 +40,7 @@ theorem proved :
   have : TopologicalSpace.MetrizableSpace CombSpace := CombSpace.metrizableSpace
   have hNotCC_R : ¬CountablyCompactSpace ℝ := fun _ ↦
     RealLine.not_compactSpace compactSpace_of_paracompactSpace_of_countablyCompactSpace
-  have := CombSpace.arcConnectedSpace
+  have := CombSpace.injectivelyPathConnectedSpace
   have := CombSpace.not_locallyConnectedSpace
   have : NormalSpace (ClosedPointWedge ℝ CombSpace) := by sweep30WedgeTac
   have : PathPreconnectedSpace (ClosedPointWedge ℝ CombSpace) := by sweep30WedgeTac

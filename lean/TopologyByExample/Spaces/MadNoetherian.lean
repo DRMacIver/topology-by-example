@@ -280,7 +280,8 @@ theorem noetherianSpace : NoetherianSpace Space :=
 
 /-- Every open set is arc connected: two of its points are joined by an injective path through
 real points. -/
-theorem arcConnectedSpace_of_isOpen {U : Set Space} (hU : IsOpen U) : ArcConnectedSpace U := by
+theorem injectivelyPathConnectedSpace_of_isOpen {U : Set Space}
+    (hU : IsOpen U) : InjectivelyPathConnectedSpace U := by
   classical
   refine ⟨fun a b hab ↦ ?_⟩
   have hne : U.Nonempty := ⟨a, a.property⟩
@@ -375,8 +376,8 @@ theorem arcConnectedSpace_of_isOpen {U : Set Space} (hU : IsOpen U) : ArcConnect
     exact hfinj (congrArg Subtype.val h)
 
 /-- The space is locally arc connected. -/
-theorem locallyArcConnectedSpace : LocallyArcConnectedSpace Space :=
-  ⟨fun _ U hU hx ↦ ⟨U, hU, hx, subset_rfl, arcConnectedSpace_of_isOpen hU⟩⟩
+theorem locallyInjectivelyPathConnectedSpace : LocallyInjectivelyPathConnectedSpace Space :=
+  ⟨fun _ U hU hx ↦ ⟨U, hU, hx, subset_rfl, injectivelyPathConnectedSpace_of_isOpen hU⟩⟩
 
 /-- A real point lies in the closure of the natural-number points. -/
 theorem mem_closure_range_L (r : ℝ) : R r ∈ closure (range L) := by

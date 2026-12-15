@@ -48,8 +48,9 @@ theorem completelyNormalSpace : CompletelyNormalSpace ReverseNatExtensionCantor 
   exact inferInstance
 
 /-- `ReverseNatExtensionCantor` is not arc connected. -/
-theorem not_arcConnectedSpace : ¬ArcConnectedSpace ReverseNatExtensionCantor :=
-  ReverseNatExtension.not_arcConnectedSpace
+theorem not_injectivelyPathConnectedSpace : ¬InjectivelyPathConnectedSpace ReverseNatExtensionCantor
+    :=
+  ReverseNatExtension.not_injectivelyPathConnectedSpace
 
 /-- `ReverseNatExtensionCantor` is not locally connected. -/
 theorem not_locallyConnectedSpace : ¬LocallyConnectedSpace ReverseNatExtensionCantor := fun h ↦ by

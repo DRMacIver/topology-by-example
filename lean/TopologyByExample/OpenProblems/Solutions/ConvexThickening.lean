@@ -288,10 +288,11 @@ private theorem not_coherent : ¬ CoherentSpace D := by
   rw [← image_inter he.injective] at hi
   exact he.isInducing.isCompact_iff.mpr hi
 
-private instance : LocallyArcConnectedSpace D :=
-  locallyArcConnectedSpace_of_uniqueSequentialLimitsSpace
+private instance : LocallyInjectivelyPathConnectedSpace D :=
+  locallyInjectivelyPathConnectedSpace_of_uniqueSequentialLimitsSpace
 
-private instance : ArcConnectedSpace D := arcConnectedSpace_of_uniqueSequentialLimitsSpace
+private instance : InjectivelyPathConnectedSpace D
+    := injectivelyPathConnectedSpace_of_uniqueSequentialLimitsSpace
 
 open CocompactOrders
 
@@ -314,8 +315,8 @@ private abbrev O := Thick (Co OmegaOne)
 
 private instance : UniqueSequentialLimitsSpace O := unique ordinals
 
-private instance : LocallyArcConnectedSpace O :=
-  locallyArcConnectedSpace_of_uniqueSequentialLimitsSpace
+private instance : LocallyInjectivelyPathConnectedSpace O :=
+  locallyInjectivelyPathConnectedSpace_of_uniqueSequentialLimitsSpace
 
 private theorem not_filtered : ¬ WellFilteredSpace O := by
   have : T1Space O := t1Space_of_uniqueSequentialLimitsSpace

@@ -377,12 +377,12 @@ private abbrev «conditional_rule.anticompact-compact-implies-finite» :=
 -- Retain uniform template binders, including unused topology instances for cardinality rules.
 @[nolint unusedArguments]
 private abbrev «conditional_rule.arc-connected-implies-path-connected» :=
-  fun (X : Type _) [TopologicalSpace X] [TopologyByExample.ArcConnectedSpace X] ↦ (inferInstance : TopologyByExample.PathPreconnectedSpace X)
+  fun (X : Type _) [TopologicalSpace X] [TopologyByExample.InjectivelyPathConnectedSpace X] ↦ (inferInstance : TopologyByExample.PathPreconnectedSpace X)
 
 -- Retain uniform template binders, including unused topology instances for cardinality rules.
 @[nolint unusedArguments]
 private abbrev «conditional_rule.arc-connected-t2-implies-embedded-arc-connected» :=
-  fun (X : Type _) [TopologicalSpace X] [TopologyByExample.ArcConnectedSpace X] [T2Space X] ↦ (TopologyByExample.EmbeddedArcs.of_arc : TopologyByExample.EmbeddedArcs.Connected X)
+  fun (X : Type _) [TopologicalSpace X] [TopologyByExample.InjectivelyPathConnectedSpace X] [T2Space X] ↦ (TopologyByExample.EmbeddedArcs.of_arc : TopologyByExample.ArcConnectedSpace X)
 
 -- Retain uniform template binders, including unused topology instances for cardinality rules.
 @[nolint unusedArguments]
@@ -622,7 +622,7 @@ private abbrev «conditional_rule.contractible-implies-weakly-locally-contractib
 -- Retain uniform template binders, including unused topology instances for cardinality rules.
 @[nolint unusedArguments]
 private abbrev «conditional_rule.countable-arc-connected-implies-subsingleton» :=
-  fun (X : Type _) [TopologicalSpace X] [Countable X] [TopologyByExample.ArcConnectedSpace X] ↦ (TopologyByExample.subsingleton_of_countable_of_arcConnectedSpace : Subsingleton X)
+  fun (X : Type _) [TopologicalSpace X] [Countable X] [TopologyByExample.InjectivelyPathConnectedSpace X] ↦ (TopologyByExample.subsingleton_of_countable_of_injectivelyPathConnectedSpace : Subsingleton X)
 
 -- Retain uniform template binders, including unused topology instances for cardinality rules.
 @[nolint unusedArguments]
@@ -772,7 +772,7 @@ private abbrev «conditional_rule.discrete-implies-linearly-orderable» :=
 -- Retain uniform template binders, including unused topology instances for cardinality rules.
 @[nolint unusedArguments]
 private abbrev «conditional_rule.discrete-implies-locally-arc-connected» :=
-  fun (X : Type _) [TopologicalSpace X] [DiscreteTopology X] ↦ (inferInstance : TopologyByExample.LocallyArcConnectedSpace X)
+  fun (X : Type _) [TopologicalSpace X] [DiscreteTopology X] ↦ (inferInstance : TopologyByExample.LocallyInjectivelyPathConnectedSpace X)
 
 -- Retain uniform template binders, including unused topology instances for cardinality rules.
 @[nolint unusedArguments]
@@ -917,7 +917,7 @@ private abbrev «conditional_rule.functionally-hausdorff-implies-urysohn» :=
 -- Retain uniform template binders, including unused topology instances for cardinality rules.
 @[nolint unusedArguments]
 private abbrev «conditional_rule.hausdorff-path-connected-implies-arc-connected» :=
-  fun (X : Type _) [TopologicalSpace X] [T2Space X] [TopologyByExample.PathPreconnectedSpace X] ↦ (TopologyByExample.arcConnectedSpace_of_t2_pathPreconnected : TopologyByExample.ArcConnectedSpace X)
+  fun (X : Type _) [TopologicalSpace X] [T2Space X] [TopologyByExample.PathPreconnectedSpace X] ↦ (TopologyByExample.injectivelyPathConnectedSpace_of_t2_pathPreconnected : TopologyByExample.InjectivelyPathConnectedSpace X)
 
 -- Retain uniform template binders, including unused topology instances for cardinality rules.
 @[nolint unusedArguments]
@@ -1042,12 +1042,12 @@ private abbrev «conditional_rule.lindelof-implies-countable-extent» :=
 -- Retain uniform template binders, including unused topology instances for cardinality rules.
 @[nolint unusedArguments]
 private abbrev «conditional_rule.locally-arc-connected-implies-locally-path-connected» :=
-  fun (X : Type _) [TopologicalSpace X] [TopologyByExample.LocallyArcConnectedSpace X] ↦ (inferInstance : LocallyPathConnectedSpace X)
+  fun (X : Type _) [TopologicalSpace X] [TopologyByExample.LocallyInjectivelyPathConnectedSpace X] ↦ (inferInstance : LocallyPathConnectedSpace X)
 
 -- Retain uniform template binders, including unused topology instances for cardinality rules.
 @[nolint unusedArguments]
 private abbrev «conditional_rule.locally-arc-connected-scattered-implies-discrete» :=
-  fun (X : Type _) [TopologicalSpace X] [TopologyByExample.LocallyArcConnectedSpace X] [TopologyByExample.ScatteredSpace X] ↦ (TopologyByExample.discreteTopology_of_locallyArcConnectedSpace_of_scatteredSpace : DiscreteTopology X)
+  fun (X : Type _) [TopologicalSpace X] [TopologyByExample.LocallyInjectivelyPathConnectedSpace X] [TopologyByExample.ScatteredSpace X] ↦ (TopologyByExample.discreteTopology_of_locallyInjectivelyPathConnectedSpace_of_scatteredSpace : DiscreteTopology X)
 
 -- Retain uniform template binders, including unused topology instances for cardinality rules.
 @[nolint unusedArguments]
@@ -1232,7 +1232,7 @@ private abbrev «conditional_rule.nonempty-unique-path-class-implies-simply-conn
 -- Retain uniform template binders, including unused topology instances for cardinality rules.
 @[nolint unusedArguments]
 private abbrev «conditional_rule.normal-connected-locally-arc-connected-implies-arc-connected» :=
-  fun (X : Type _) [TopologicalSpace X] [NormalSpace X] [PreconnectedSpace X] [TopologyByExample.LocallyArcConnectedSpace X] ↦ (TopologyByExample.arcConnectedSpace_of_normal_preconnected_locallyArcConnected : TopologyByExample.ArcConnectedSpace X)
+  fun (X : Type _) [TopologicalSpace X] [NormalSpace X] [PreconnectedSpace X] [TopologyByExample.LocallyInjectivelyPathConnectedSpace X] ↦ (TopologyByExample.injectivelyPathConnectedSpace_of_normal_preconnected_locally : TopologyByExample.InjectivelyPathConnectedSpace X)
 
 -- Retain uniform template binders, including unused topology instances for cardinality rules.
 @[nolint unusedArguments]
@@ -2367,7 +2367,7 @@ private theorem fact39 : TopologyByExample.LocalModels.Variable false Circle := 
   have h65 : TopologyByExample.LocalModels.Variable false Circle := propLogic1 (TopologyByExample.LocalModels.Variable false Circle) (TopologyByExample.LocalModels.Fixed false Circle) fact6 h66
   exact h65
 
-private theorem fact40 : TopologyByExample.ArcConnectedSpace Circle := TopologyByExample.arcConnectedSpace_circle
+private theorem fact40 : TopologyByExample.InjectivelyPathConnectedSpace Circle := TopologyByExample.injectivelyPathConnectedSpace_circle
 
 private theorem fact41 : ¬(ContractibleSpace Circle) := TopologyByExample.PolishSpaces.circle_not_contractible
 
@@ -2654,13 +2654,13 @@ private theorem fact73 : CompletelyNormalSpace Circle := by
   exact h118
 
 private theorem fact74 : TopologyByExample.PathPreconnectedSpace Circle := by
-  have h122 : (TopologyByExample.ArcConnectedSpace Circle) → (TopologyByExample.PathPreconnectedSpace Circle) := by
+  have h122 : (TopologyByExample.InjectivelyPathConnectedSpace Circle) → (TopologyByExample.PathPreconnectedSpace Circle) := by
     clear * -
     let X : Type _ := Circle
     intro h1
-    let : TopologyByExample.ArcConnectedSpace Circle := h1
+    let : TopologyByExample.InjectivelyPathConnectedSpace Circle := h1
     exact («conditional_rule.arc-connected-implies-path-connected» (X := X) : TopologyByExample.PathPreconnectedSpace Circle)
-  have h121 : TopologyByExample.PathPreconnectedSpace Circle := propLogic0 (TopologyByExample.ArcConnectedSpace Circle) (TopologyByExample.PathPreconnectedSpace Circle) fact40 h122
+  have h121 : TopologyByExample.PathPreconnectedSpace Circle := propLogic0 (TopologyByExample.InjectivelyPathConnectedSpace Circle) (TopologyByExample.PathPreconnectedSpace Circle) fact40 h122
   exact h121
 
 private theorem fact75 : PreconnectedSpace Circle := by
@@ -2990,15 +2990,15 @@ private theorem fact107 : ¬(Finite (TopologicalSpace.Opens Circle)) := by
   have h184 : ¬(Finite (TopologicalSpace.Opens Circle)) := propLogic17 (Finite Circle) (Finite (TopologicalSpace.Opens Circle)) (T0Space Circle) fact47 fact44 h185
   exact h184
 
-private theorem fact108 : TopologyByExample.EmbeddedArcs.Connected Circle := by
-  have h187 : (TopologyByExample.ArcConnectedSpace Circle) → (T2Space Circle) → (TopologyByExample.EmbeddedArcs.Connected Circle) := by
+private theorem fact108 : TopologyByExample.ArcConnectedSpace Circle := by
+  have h187 : (TopologyByExample.InjectivelyPathConnectedSpace Circle) → (T2Space Circle) → (TopologyByExample.ArcConnectedSpace Circle) := by
     clear * -
     let X : Type _ := Circle
     intro h1 h2
-    let : TopologyByExample.ArcConnectedSpace Circle := h1
+    let : TopologyByExample.InjectivelyPathConnectedSpace Circle := h1
     let : T2Space Circle := h2
-    exact («conditional_rule.arc-connected-t2-implies-embedded-arc-connected» (X := X) : TopologyByExample.EmbeddedArcs.Connected Circle)
-  have h186 : TopologyByExample.EmbeddedArcs.Connected Circle := propLogic5 (TopologyByExample.ArcConnectedSpace Circle) (TopologyByExample.EmbeddedArcs.Connected Circle) (T2Space Circle) fact40 fact12 h187
+    exact («conditional_rule.arc-connected-t2-implies-embedded-arc-connected» (X := X) : TopologyByExample.ArcConnectedSpace Circle)
+  have h186 : TopologyByExample.ArcConnectedSpace Circle := propLogic5 (TopologyByExample.InjectivelyPathConnectedSpace Circle) (TopologyByExample.ArcConnectedSpace Circle) (T2Space Circle) fact40 fact12 h187
   exact h186
 
 private theorem fact109 : ¬(TopologyByExample.FiniteHomeomorphismGroup Circle) := by
@@ -3125,17 +3125,17 @@ private theorem fact121 : TopologyByExample.KCSquare Circle := by
   have h210 : TopologyByExample.KCSquare Circle := propLogic1 (TopologyByExample.KCSquare Circle) (T2Space Circle) fact12 h211
   exact h210
 
-private theorem fact122 : TopologyByExample.LocallyArcConnectedSpace Circle := TopologyByExample.locallyArcConnectedSpace_circle
+private theorem fact122 : TopologyByExample.LocallyInjectivelyPathConnectedSpace Circle := TopologyByExample.locallyInjectivelyPathConnectedSpace_circle
 
 private theorem fact123 : ¬(TopologyByExample.ScatteredSpace Circle) := by
-  have h213 : (TopologyByExample.LocallyArcConnectedSpace Circle) → (TopologyByExample.ScatteredSpace Circle) → (DiscreteTopology Circle) := by
+  have h213 : (TopologyByExample.LocallyInjectivelyPathConnectedSpace Circle) → (TopologyByExample.ScatteredSpace Circle) → (DiscreteTopology Circle) := by
     clear * -
     let X : Type _ := Circle
     intro h1 h2
-    let : TopologyByExample.LocallyArcConnectedSpace Circle := h1
+    let : TopologyByExample.LocallyInjectivelyPathConnectedSpace Circle := h1
     let : TopologyByExample.ScatteredSpace Circle := h2
     exact («conditional_rule.locally-arc-connected-scattered-implies-discrete» (X := X) : DiscreteTopology Circle)
-  have h212 : ¬(TopologyByExample.ScatteredSpace Circle) := propLogic23 (DiscreteTopology Circle) (TopologyByExample.LocallyArcConnectedSpace Circle) (TopologyByExample.ScatteredSpace Circle) fact122 fact58 h213
+  have h212 : ¬(TopologyByExample.ScatteredSpace Circle) := propLogic23 (DiscreteTopology Circle) (TopologyByExample.LocallyInjectivelyPathConnectedSpace Circle) (TopologyByExample.ScatteredSpace Circle) fact122 fact58 h213
   exact h212
 
 private theorem fact124 : ParacompactSpace Circle := by
@@ -3348,13 +3348,13 @@ private theorem fact144 : SeqCompactSpace Circle := by
   exact h253
 
 private theorem fact145 : LocallyPathConnectedSpace Circle := by
-  have h256 : (TopologyByExample.LocallyArcConnectedSpace Circle) → (LocallyPathConnectedSpace Circle) := by
+  have h256 : (TopologyByExample.LocallyInjectivelyPathConnectedSpace Circle) → (LocallyPathConnectedSpace Circle) := by
     clear * -
     let X : Type _ := Circle
     intro h1
-    let : TopologyByExample.LocallyArcConnectedSpace Circle := h1
+    let : TopologyByExample.LocallyInjectivelyPathConnectedSpace Circle := h1
     exact («conditional_rule.locally-arc-connected-implies-locally-path-connected» (X := X) : LocallyPathConnectedSpace Circle)
-  have h255 : LocallyPathConnectedSpace Circle := propLogic0 (TopologyByExample.LocallyArcConnectedSpace Circle) (LocallyPathConnectedSpace Circle) fact122 h256
+  have h255 : LocallyPathConnectedSpace Circle := propLogic0 (TopologyByExample.LocallyInjectivelyPathConnectedSpace Circle) (LocallyPathConnectedSpace Circle) fact122 h256
   exact h255
 
 private theorem fact146 : TopologyByExample.Develop.Moore Circle := by
@@ -4263,17 +4263,17 @@ private theorem fact244 : ∃ o : CompleteLinearOrder unitInterval, @OrderTopolo
     have h423 : ∃ o : CompleteLinearOrder unitInterval, @OrderTopology unitInterval inferInstance o.toLinearOrder.toPartialOrder.toPreorder := propLogic5 (CompactSpace unitInterval) (∃ o : CompleteLinearOrder unitInterval, @OrderTopology unitInterval inferInstance o.toLinearOrder.toPartialOrder.toPreorder) (∃ o : LinearOrder unitInterval, @OrderTopology unitInterval _ o.toPreorder) fact195 fact242 h426
     exact h423
 
-private theorem fact245 : TopologyByExample.ArcConnectedSpace unitInterval := TopologyByExample.arcConnectedSpace_unitInterval
+private theorem fact245 : TopologyByExample.InjectivelyPathConnectedSpace unitInterval := TopologyByExample.injectivelyPathConnectedSpace_unitInterval
 
 private theorem fact246 : ¬(Countable unitInterval) := by
-  have h428 : (Countable unitInterval) → (TopologyByExample.ArcConnectedSpace unitInterval) → (Subsingleton unitInterval) := by
+  have h428 : (Countable unitInterval) → (TopologyByExample.InjectivelyPathConnectedSpace unitInterval) → (Subsingleton unitInterval) := by
     clear * -
     let X : Type _ := unitInterval
     intro h1 h2
     let : Countable unitInterval := h1
-    let : TopologyByExample.ArcConnectedSpace unitInterval := h2
+    let : TopologyByExample.InjectivelyPathConnectedSpace unitInterval := h2
     exact («conditional_rule.countable-arc-connected-implies-subsingleton» (X := X) : Subsingleton unitInterval)
-  have h427 : ¬(Countable unitInterval) := propLogic33 (TopologyByExample.ArcConnectedSpace unitInterval) (Countable unitInterval) (Subsingleton unitInterval) fact245 fact210 h428
+  have h427 : ¬(Countable unitInterval) := propLogic33 (TopologyByExample.InjectivelyPathConnectedSpace unitInterval) (Countable unitInterval) (Subsingleton unitInterval) fact245 fact210 h428
   exact h427
 
 private theorem fact247 : TopologyByExample.CompactTests.KOmega false unitInterval := by
@@ -4307,13 +4307,13 @@ private theorem fact249 : TopologyByExample.CompactTests.KOmega true unitInterva
   exact h429
 
 private theorem fact250 : TopologyByExample.PathPreconnectedSpace unitInterval := by
-  have h437 : (TopologyByExample.ArcConnectedSpace unitInterval) → (TopologyByExample.PathPreconnectedSpace unitInterval) := by
+  have h437 : (TopologyByExample.InjectivelyPathConnectedSpace unitInterval) → (TopologyByExample.PathPreconnectedSpace unitInterval) := by
     clear * -
     let X : Type _ := unitInterval
     intro h1
-    let : TopologyByExample.ArcConnectedSpace unitInterval := h1
+    let : TopologyByExample.InjectivelyPathConnectedSpace unitInterval := h1
     exact («conditional_rule.arc-connected-implies-path-connected» (X := X) : TopologyByExample.PathPreconnectedSpace unitInterval)
-  have h436 : TopologyByExample.PathPreconnectedSpace unitInterval := propLogic0 (TopologyByExample.ArcConnectedSpace unitInterval) (TopologyByExample.PathPreconnectedSpace unitInterval) fact245 h437
+  have h436 : TopologyByExample.PathPreconnectedSpace unitInterval := propLogic0 (TopologyByExample.InjectivelyPathConnectedSpace unitInterval) (TopologyByExample.PathPreconnectedSpace unitInterval) fact245 h437
   exact h436
 
 private theorem fact251 : TopologyByExample.LocalHomotopy.OpenPathComponents (unitInterval) := by
@@ -4703,20 +4703,20 @@ private theorem fact301 : PreconnectedSpace TopologyByExample.Telophase := by
   have h507 : PreconnectedSpace TopologyByExample.Telophase := propLogic1 (PreconnectedSpace TopologyByExample.Telophase) (TopologyByExample.PathPreconnectedSpace TopologyByExample.Telophase) fact300 h508
   exact h507
 
-private theorem fact302 : TopologyByExample.LocallyArcConnectedSpace TopologyByExample.Telophase := TopologyByExample.Telophase.locallyArcConnectedSpace
+private theorem fact302 : TopologyByExample.LocallyInjectivelyPathConnectedSpace TopologyByExample.Telophase := TopologyByExample.Telophase.locallyInjectivelyPathConnectedSpace
 
-private theorem fact303 : ¬(TopologyByExample.ArcConnectedSpace TopologyByExample.Telophase) := TopologyByExample.Telophase.not_arcConnectedSpace
+private theorem fact303 : ¬(TopologyByExample.InjectivelyPathConnectedSpace TopologyByExample.Telophase) := TopologyByExample.Telophase.not_injectivelyPathConnectedSpace
 
 private theorem fact304 : ¬(NormalSpace TopologyByExample.Telophase) := by
-  have h509 : (NormalSpace TopologyByExample.Telophase) → (PreconnectedSpace TopologyByExample.Telophase) → (TopologyByExample.LocallyArcConnectedSpace TopologyByExample.Telophase) → (TopologyByExample.ArcConnectedSpace TopologyByExample.Telophase) := by
+  have h509 : (NormalSpace TopologyByExample.Telophase) → (PreconnectedSpace TopologyByExample.Telophase) → (TopologyByExample.LocallyInjectivelyPathConnectedSpace TopologyByExample.Telophase) → (TopologyByExample.InjectivelyPathConnectedSpace TopologyByExample.Telophase) := by
     clear * -
     let X : Type _ := TopologyByExample.Telophase
     intro h1 h2 h3
     let : NormalSpace TopologyByExample.Telophase := h1
     let : PreconnectedSpace TopologyByExample.Telophase := h2
-    let : TopologyByExample.LocallyArcConnectedSpace TopologyByExample.Telophase := h3
-    exact («conditional_rule.normal-connected-locally-arc-connected-implies-arc-connected» (X := X) : TopologyByExample.ArcConnectedSpace TopologyByExample.Telophase)
-  have h506 : ¬(NormalSpace TopologyByExample.Telophase) := propLogic35 (TopologyByExample.ArcConnectedSpace TopologyByExample.Telophase) (PreconnectedSpace TopologyByExample.Telophase) (TopologyByExample.LocallyArcConnectedSpace TopologyByExample.Telophase) (NormalSpace TopologyByExample.Telophase) fact301 fact302 fact303 h509
+    let : TopologyByExample.LocallyInjectivelyPathConnectedSpace TopologyByExample.Telophase := h3
+    exact («conditional_rule.normal-connected-locally-arc-connected-implies-arc-connected» (X := X) : TopologyByExample.InjectivelyPathConnectedSpace TopologyByExample.Telophase)
+  have h506 : ¬(NormalSpace TopologyByExample.Telophase) := propLogic35 (TopologyByExample.InjectivelyPathConnectedSpace TopologyByExample.Telophase) (PreconnectedSpace TopologyByExample.Telophase) (TopologyByExample.LocallyInjectivelyPathConnectedSpace TopologyByExample.Telophase) (NormalSpace TopologyByExample.Telophase) fact301 fact302 fact303 h509
   exact h506
 
 private theorem fact305 : ¬(TopologyByExample.ShrinkingSpace TopologyByExample.Telophase) := by
@@ -4772,14 +4772,14 @@ private theorem fact310 : T0Space TopologyByExample.Telophase := by
   exact h518
 
 private theorem fact311 : ¬(T2Space TopologyByExample.Telophase) := by
-  have h521 : (T2Space TopologyByExample.Telophase) → (TopologyByExample.PathPreconnectedSpace TopologyByExample.Telophase) → (TopologyByExample.ArcConnectedSpace TopologyByExample.Telophase) := by
+  have h521 : (T2Space TopologyByExample.Telophase) → (TopologyByExample.PathPreconnectedSpace TopologyByExample.Telophase) → (TopologyByExample.InjectivelyPathConnectedSpace TopologyByExample.Telophase) := by
     clear * -
     let X : Type _ := TopologyByExample.Telophase
     intro h1 h2
     let : T2Space TopologyByExample.Telophase := h1
     let : TopologyByExample.PathPreconnectedSpace TopologyByExample.Telophase := h2
-    exact («conditional_rule.hausdorff-path-connected-implies-arc-connected» (X := X) : TopologyByExample.ArcConnectedSpace TopologyByExample.Telophase)
-  have h520 : ¬(T2Space TopologyByExample.Telophase) := propLogic27 (TopologyByExample.ArcConnectedSpace TopologyByExample.Telophase) (TopologyByExample.PathPreconnectedSpace TopologyByExample.Telophase) (T2Space TopologyByExample.Telophase) fact300 fact303 h521
+    exact («conditional_rule.hausdorff-path-connected-implies-arc-connected» (X := X) : TopologyByExample.InjectivelyPathConnectedSpace TopologyByExample.Telophase)
+  have h520 : ¬(T2Space TopologyByExample.Telophase) := propLogic27 (TopologyByExample.InjectivelyPathConnectedSpace TopologyByExample.Telophase) (TopologyByExample.PathPreconnectedSpace TopologyByExample.Telophase) (T2Space TopologyByExample.Telophase) fact300 fact303 h521
   exact h520
 
 private theorem fact312 : ¬(R1Space TopologyByExample.Telophase) := by
@@ -5298,24 +5298,24 @@ private theorem fact368 : ¬(TopologyByExample.TorontoSpace (TopologyByExample.O
   have h618 : ¬(TopologyByExample.TorontoSpace (TopologyByExample.OpenExtension (WithDiscreteTopology ℝ) ⊕ Bool)) := propLogic32 (TopologyByExample.AlmostDiscreteSpace (TopologyByExample.OpenExtension (WithDiscreteTopology ℝ) ⊕ Bool)) (Finite (TopologyByExample.OpenExtension (WithDiscreteTopology ℝ) ⊕ Bool)) (TopologyByExample.TorontoSpace (TopologyByExample.OpenExtension (WithDiscreteTopology ℝ) ⊕ Bool)) fact365 fact367 h621
   exact h618
 
-private theorem fact369 : TopologyByExample.LocallyArcConnectedSpace Bool := by
-  have h626 : (DiscreteTopology Bool) → (TopologyByExample.LocallyArcConnectedSpace Bool) := by
+private theorem fact369 : TopologyByExample.LocallyInjectivelyPathConnectedSpace Bool := by
+  have h626 : (DiscreteTopology Bool) → (TopologyByExample.LocallyInjectivelyPathConnectedSpace Bool) := by
     clear * -
     let X : Type _ := Bool
     intro h1
     let : DiscreteTopology Bool := h1
-    exact («conditional_rule.discrete-implies-locally-arc-connected» (X := X) : TopologyByExample.LocallyArcConnectedSpace Bool)
-  have h625 : TopologyByExample.LocallyArcConnectedSpace Bool := propLogic0 (DiscreteTopology Bool) (TopologyByExample.LocallyArcConnectedSpace Bool) fact353 h626
+    exact («conditional_rule.discrete-implies-locally-arc-connected» (X := X) : TopologyByExample.LocallyInjectivelyPathConnectedSpace Bool)
+  have h625 : TopologyByExample.LocallyInjectivelyPathConnectedSpace Bool := propLogic0 (DiscreteTopology Bool) (TopologyByExample.LocallyInjectivelyPathConnectedSpace Bool) fact353 h626
   exact h625
 
 private theorem fact370 : LocallyPathConnectedSpace Bool := by
-  have h627 : (TopologyByExample.LocallyArcConnectedSpace Bool) → (LocallyPathConnectedSpace Bool) := by
+  have h627 : (TopologyByExample.LocallyInjectivelyPathConnectedSpace Bool) → (LocallyPathConnectedSpace Bool) := by
     clear * -
     let X : Type _ := Bool
     intro h1
-    let : TopologyByExample.LocallyArcConnectedSpace Bool := h1
+    let : TopologyByExample.LocallyInjectivelyPathConnectedSpace Bool := h1
     exact («conditional_rule.locally-arc-connected-implies-locally-path-connected» (X := X) : LocallyPathConnectedSpace Bool)
-  have h624 : LocallyPathConnectedSpace Bool := propLogic0 (TopologyByExample.LocallyArcConnectedSpace Bool) (LocallyPathConnectedSpace Bool) fact369 h627
+  have h624 : LocallyPathConnectedSpace Bool := propLogic0 (TopologyByExample.LocallyInjectivelyPathConnectedSpace Bool) (LocallyPathConnectedSpace Bool) fact369 h627
   exact h624
 
 private theorem fact371 : LocallyPathConnectedSpace (TopologyByExample.OpenExtension (WithDiscreteTopology ℝ) ⊕ Bool) := by
@@ -5421,26 +5421,26 @@ private theorem fact382 : T2Space TopologyByExample.HalfDisc := by
 
 private theorem fact383 : TopologyByExample.PathPreconnectedSpace TopologyByExample.HalfDisc := TopologyByExample.HalfDisc.pathPreconnectedSpace
 
-private theorem fact384 : TopologyByExample.ArcConnectedSpace TopologyByExample.HalfDisc := by
-  have h648 : (T2Space TopologyByExample.HalfDisc) → (TopologyByExample.PathPreconnectedSpace TopologyByExample.HalfDisc) → (TopologyByExample.ArcConnectedSpace TopologyByExample.HalfDisc) := by
+private theorem fact384 : TopologyByExample.InjectivelyPathConnectedSpace TopologyByExample.HalfDisc := by
+  have h648 : (T2Space TopologyByExample.HalfDisc) → (TopologyByExample.PathPreconnectedSpace TopologyByExample.HalfDisc) → (TopologyByExample.InjectivelyPathConnectedSpace TopologyByExample.HalfDisc) := by
     clear * -
     let X : Type _ := TopologyByExample.HalfDisc
     intro h1 h2
     let : T2Space TopologyByExample.HalfDisc := h1
     let : TopologyByExample.PathPreconnectedSpace TopologyByExample.HalfDisc := h2
-    exact («conditional_rule.hausdorff-path-connected-implies-arc-connected» (X := X) : TopologyByExample.ArcConnectedSpace TopologyByExample.HalfDisc)
-  have h641 : TopologyByExample.ArcConnectedSpace TopologyByExample.HalfDisc := propLogic7 (TopologyByExample.ArcConnectedSpace TopologyByExample.HalfDisc) (TopologyByExample.PathPreconnectedSpace TopologyByExample.HalfDisc) (T2Space TopologyByExample.HalfDisc) fact382 fact383 h648
+    exact («conditional_rule.hausdorff-path-connected-implies-arc-connected» (X := X) : TopologyByExample.InjectivelyPathConnectedSpace TopologyByExample.HalfDisc)
+  have h641 : TopologyByExample.InjectivelyPathConnectedSpace TopologyByExample.HalfDisc := propLogic7 (TopologyByExample.InjectivelyPathConnectedSpace TopologyByExample.HalfDisc) (TopologyByExample.PathPreconnectedSpace TopologyByExample.HalfDisc) (T2Space TopologyByExample.HalfDisc) fact382 fact383 h648
   exact h641
 
-private theorem fact385 : TopologyByExample.EmbeddedArcs.Connected TopologyByExample.HalfDisc := by
-  have h649 : (TopologyByExample.ArcConnectedSpace TopologyByExample.HalfDisc) → (T2Space TopologyByExample.HalfDisc) → (TopologyByExample.EmbeddedArcs.Connected TopologyByExample.HalfDisc) := by
+private theorem fact385 : TopologyByExample.ArcConnectedSpace TopologyByExample.HalfDisc := by
+  have h649 : (TopologyByExample.InjectivelyPathConnectedSpace TopologyByExample.HalfDisc) → (T2Space TopologyByExample.HalfDisc) → (TopologyByExample.ArcConnectedSpace TopologyByExample.HalfDisc) := by
     clear * -
     let X : Type _ := TopologyByExample.HalfDisc
     intro h1 h2
-    let : TopologyByExample.ArcConnectedSpace TopologyByExample.HalfDisc := h1
+    let : TopologyByExample.InjectivelyPathConnectedSpace TopologyByExample.HalfDisc := h1
     let : T2Space TopologyByExample.HalfDisc := h2
-    exact («conditional_rule.arc-connected-t2-implies-embedded-arc-connected» (X := X) : TopologyByExample.EmbeddedArcs.Connected TopologyByExample.HalfDisc)
-  have h640 : TopologyByExample.EmbeddedArcs.Connected TopologyByExample.HalfDisc := propLogic5 (TopologyByExample.ArcConnectedSpace TopologyByExample.HalfDisc) (TopologyByExample.EmbeddedArcs.Connected TopologyByExample.HalfDisc) (T2Space TopologyByExample.HalfDisc) fact384 fact382 h649
+    exact («conditional_rule.arc-connected-t2-implies-embedded-arc-connected» (X := X) : TopologyByExample.ArcConnectedSpace TopologyByExample.HalfDisc)
+  have h640 : TopologyByExample.ArcConnectedSpace TopologyByExample.HalfDisc := propLogic5 (TopologyByExample.InjectivelyPathConnectedSpace TopologyByExample.HalfDisc) (TopologyByExample.ArcConnectedSpace TopologyByExample.HalfDisc) (T2Space TopologyByExample.HalfDisc) fact384 fact382 h649
   exact h640
 
 private theorem fact386 : TopologicalSpace.SeparableSpace TopologyByExample.HalfDisc := TopologyByExample.HalfDisc.separableSpace
@@ -5742,16 +5742,16 @@ private theorem fact423 : CompactSpace (ℕ → unitInterval) ∧ T2Space (ℕ �
   have h700 : CompactSpace (ℕ → unitInterval) ∧ T2Space (ℕ → unitInterval) ∧ PreconnectedSpace (ℕ → unitInterval) := propLogic20 (CompactSpace (ℕ → unitInterval)) (PreconnectedSpace (ℕ → unitInterval)) (CompactSpace (ℕ → unitInterval) ∧ T2Space (ℕ → unitInterval) ∧ PreconnectedSpace (ℕ → unitInterval)) (T2Space (ℕ → unitInterval)) fact420 fact421 fact422 h707
   exact h700
 
-private theorem fact424 : TopologyByExample.LocallyArcConnectedSpace unitInterval := TopologyByExample.locallyArcConnectedSpace_unitInterval
+private theorem fact424 : TopologyByExample.LocallyInjectivelyPathConnectedSpace unitInterval := TopologyByExample.locallyInjectivelyPathConnectedSpace_unitInterval
 
 private theorem fact425 : LocallyPathConnectedSpace unitInterval := by
-  have h711 : (TopologyByExample.LocallyArcConnectedSpace unitInterval) → (LocallyPathConnectedSpace unitInterval) := by
+  have h711 : (TopologyByExample.LocallyInjectivelyPathConnectedSpace unitInterval) → (LocallyPathConnectedSpace unitInterval) := by
     clear * -
     let X : Type _ := unitInterval
     intro h1
-    let : TopologyByExample.LocallyArcConnectedSpace unitInterval := h1
+    let : TopologyByExample.LocallyInjectivelyPathConnectedSpace unitInterval := h1
     exact («conditional_rule.locally-arc-connected-implies-locally-path-connected» (X := X) : LocallyPathConnectedSpace unitInterval)
-  have h710 : LocallyPathConnectedSpace unitInterval := propLogic0 (TopologyByExample.LocallyArcConnectedSpace unitInterval) (LocallyPathConnectedSpace unitInterval) fact424 h711
+  have h710 : LocallyPathConnectedSpace unitInterval := propLogic0 (TopologyByExample.LocallyInjectivelyPathConnectedSpace unitInterval) (LocallyPathConnectedSpace unitInterval) fact424 h711
   exact h710
 
 private theorem fact426 : ¬(TopologyByExample.TotallyPathDisconnectedSpace unitInterval) := by
@@ -6795,7 +6795,7 @@ theorem face0035 : ∃ (X : Type) (_ : TopologicalSpace X), ((RegularSpace X ∧
 assert_standard_axioms face0035
 
 /-- `circle` realizes `arc-connected ~indiscrete`. -/
-theorem face0087 : ∃ (X : Type) (_ : TopologicalSpace X), (TopologyByExample.ArcConnectedSpace X) ∧ (¬(IndiscreteTopology X)) := by
+theorem face0087 : ∃ (X : Type) (_ : TopologicalSpace X), (TopologyByExample.InjectivelyPathConnectedSpace X) ∧ (¬(IndiscreteTopology X)) := by
   exact ⟨(Circle), inferInstance, fact40, fact43⟩
 assert_standard_axioms face0087
 
@@ -7049,17 +7049,17 @@ theorem face0463 : ∃ (X : Type) (_ : TopologicalSpace X), (TopologyByExample.E
 assert_standard_axioms face0463
 
 /-- `circle` realizes `embedded-arc-connected ~finite-homeomorphism-group`. -/
-theorem face0478 : ∃ (X : Type) (_ : TopologicalSpace X), (TopologyByExample.EmbeddedArcs.Connected X) ∧ (¬(TopologyByExample.FiniteHomeomorphismGroup X)) := by
+theorem face0478 : ∃ (X : Type) (_ : TopologicalSpace X), (TopologyByExample.ArcConnectedSpace X) ∧ (¬(TopologyByExample.FiniteHomeomorphismGroup X)) := by
   exact ⟨(Circle), inferInstance, fact108, fact109⟩
 assert_standard_axioms face0478
 
 /-- `circle` realizes `embedded-arc-connected ~ultraconnected`. -/
-theorem face0487 : ∃ (X : Type) (_ : TopologicalSpace X), (TopologyByExample.EmbeddedArcs.Connected X) ∧ (¬(TopologyByExample.UltraconnectedSpace X)) := by
+theorem face0487 : ∃ (X : Type) (_ : TopologicalSpace X), (TopologyByExample.ArcConnectedSpace X) ∧ (¬(TopologyByExample.UltraconnectedSpace X)) := by
   exact ⟨(Circle), inferInstance, fact108, fact42⟩
 assert_standard_axioms face0487
 
 /-- `circle` realizes `embedded-arc-connected ~unique-path-class`. -/
-theorem face0488 : ∃ (X : Type) (_ : TopologicalSpace X), (TopologyByExample.EmbeddedArcs.Connected X) ∧ (¬(IsEmpty X ∨ SimplyConnectedSpace X)) := by
+theorem face0488 : ∃ (X : Type) (_ : TopologicalSpace X), (TopologyByExample.ArcConnectedSpace X) ∧ (¬(IsEmpty X ∨ SimplyConnectedSpace X)) := by
   exact ⟨(Circle), inferInstance, fact108, fact113⟩
 assert_standard_axioms face0488
 
@@ -7410,7 +7410,7 @@ theorem face0740 : ∃ (X : Type) (_ : TopologicalSpace X), (LindelofSpace X) �
 assert_standard_axioms face0740
 
 /-- `circle` realizes `locally-arc-connected ~ultranormal`. -/
-theorem face0746 : ∃ (X : Type) (_ : TopologicalSpace X), (TopologyByExample.LocallyArcConnectedSpace X) ∧ (¬(TopologyByExample.UltranormalSpace X)) := by
+theorem face0746 : ∃ (X : Type) (_ : TopologicalSpace X), (TopologyByExample.LocallyInjectivelyPathConnectedSpace X) ∧ (¬(TopologyByExample.UltranormalSpace X)) := by
   exact ⟨(Circle), inferInstance, fact122, fact16⟩
 assert_standard_axioms face0746
 
@@ -7707,7 +7707,7 @@ theorem face1019 : ∃ (X : Type) (_ : TopologicalSpace X), (TopologyByExample.L
 assert_standard_axioms face1019
 
 /-- `circle` realizes `~abelian-homeomorphism-group arc-connected`. -/
-theorem face1058 : ∃ (X : Type) (_ : TopologicalSpace X), (¬(TopologyByExample.AbelianHomeomorphismGroup X)) ∧ (TopologyByExample.ArcConnectedSpace X) := by
+theorem face1058 : ∃ (X : Type) (_ : TopologicalSpace X), (¬(TopologyByExample.AbelianHomeomorphismGroup X)) ∧ (TopologyByExample.InjectivelyPathConnectedSpace X) := by
   exact ⟨(Circle), inferInstance, fact168, fact40⟩
 assert_standard_axioms face1058
 
@@ -8286,7 +8286,7 @@ theorem face1427 : ∃ (X : Type) (_ : TopologicalSpace X), (¬(TopologyByExampl
 assert_standard_axioms face1427
 
 /-- `half-disc` realizes `closed-discrete-continuum embedded-arc-connected`. -/
-theorem face0240 : ∃ (X : Type) (_ : TopologicalSpace X), (∃ s : Set X, IsClosed s ∧ IsDiscrete s ∧ Cardinal.continuum ≤ Cardinal.mk s) ∧ (TopologyByExample.EmbeddedArcs.Connected X) := by
+theorem face0240 : ∃ (X : Type) (_ : TopologicalSpace X), (∃ s : Set X, IsClosed s ∧ IsDiscrete s ∧ Cardinal.continuum ≤ Cardinal.mk s) ∧ (TopologyByExample.ArcConnectedSpace X) := by
   exact ⟨(TopologyByExample.HalfDisc), inferInstance, fact378, fact385⟩
 assert_standard_axioms face0240
 
@@ -8297,7 +8297,7 @@ theorem face0325 : ∃ (X : Type) (_ : TopologicalSpace X), (∀ S : Set (Set X)
 assert_standard_axioms face0325
 
 /-- `half-disc` realizes `embedded-arc-connected ~tychonoff-space`. -/
-theorem face0486 : ∃ (X : Type) (_ : TopologicalSpace X), (TopologyByExample.EmbeddedArcs.Connected X) ∧ (¬(CompletelyRegularSpace X ∧ T2Space X)) := by
+theorem face0486 : ∃ (X : Type) (_ : TopologicalSpace X), (TopologyByExample.ArcConnectedSpace X) ∧ (¬(CompletelyRegularSpace X ∧ T2Space X)) := by
   exact ⟨(TopologyByExample.HalfDisc), inferInstance, fact385, fact393⟩
 assert_standard_axioms face0486
 

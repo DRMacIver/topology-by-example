@@ -38,9 +38,10 @@ open TopologyByExample TopologyByExample.OpenProblems TopologyByExample.OpenProb
 countable, not Lindelöf, locally path connected, and sequentially compact. -/
 theorem proved :
     OtherPropertiesRowMUA5x059CompletelyRegularAndLocallyPathConnectedAndNotFH5E38E1 := by
-  have : LocallyArcConnectedSpace LongRay := LongRay.locallyArcConnectedSpace
-  have : LocallyArcConnectedSpace CompactUncountableStar :=
-    CompactUncountableStar.locallyArcConnectedSpace
+  have : LocallyInjectivelyPathConnectedSpace LongRay
+      := LongRay.locallyInjectivelyPathConnectedSpace
+  have : LocallyInjectivelyPathConnectedSpace CompactUncountableStar :=
+    CompactUncountableStar.locallyInjectivelyPathConnectedSpace
   have : CompactSpace CompactUncountableStar := CompactUncountableStar.compactSpace
   have : T2Space CompactUncountableStar := CompactUncountableStar.t2Space
   have : EberleinCompactSpace CompactUncountableStar :=

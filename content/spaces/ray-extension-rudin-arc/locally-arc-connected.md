@@ -1,7 +1,7 @@
 ---
 value: true
 status: lean
-lean: TopologyByExample.RayExtensionRudinArc.locallyArcConnectedSpace
+lean: TopologyByExample.RayExtensionRudinArc.locallyInjectivelyPathConnectedSpace
 ---
 ## Proof
 

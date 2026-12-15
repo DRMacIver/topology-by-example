@@ -299,7 +299,7 @@ example (X : Type u) [TopologicalSpace X] :
       @decide (TopologyByExample.PathPreconnectedSpace X) (Classical.propDecidable _) := rfl
 example (X : Type u) [TopologicalSpace X] :
     TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.studyRow X ⟨12, by decide⟩ =
-      @decide (TopologyByExample.ArcConnectedSpace X) (Classical.propDecidable _) := rfl
+      @decide (TopologyByExample.InjectivelyPathConnectedSpace X) (Classical.propDecidable _) := rfl
 example (X : Type u) [TopologicalSpace X] :
     TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.studyRow X ⟨13, by decide⟩ =
       @decide (LocallyConnectedSpace X) (Classical.propDecidable _) := rfl
@@ -308,7 +308,7 @@ example (X : Type u) [TopologicalSpace X] :
       @decide (LocallyPathConnectedSpace X) (Classical.propDecidable _) := rfl
 example (X : Type u) [TopologicalSpace X] :
     TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.studyRow X ⟨15, by decide⟩ =
-      @decide (TopologyByExample.LocallyArcConnectedSpace X) (Classical.propDecidable _) := rfl
+      @decide (TopologyByExample.LocallyInjectivelyPathConnectedSpace X) (Classical.propDecidable _) := rfl
 example (X : Type u) [TopologicalSpace X] :
     TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.studyRow X ⟨16, by decide⟩ =
       @decide (TopologyByExample.BiconnectedSpace X) (Classical.propDecidable _) := rfl

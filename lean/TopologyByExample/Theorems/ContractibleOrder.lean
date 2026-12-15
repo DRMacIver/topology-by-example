@@ -21,7 +21,7 @@ We prove two structural theorems for linearly ordered topological spaces (LOTS):
 
 1. Every path-connected or locally arc-connected LOTS is first-countable
    (`firstCountableTopology_of_pathPreconnected_orderTopology` and
-   `firstCountableTopology_of_locallyArcConnected_orderTopology`).
+   `firstCountableTopology_of_locallyInjectivelyPathConnected_orderTopology`).
 2. Every contractible LOTS has countable cofinality and coinitiality, and is therefore
    σ-compact, locally compact, separable, second-countable, metrizable, and completely metrizable
    (`sigmaCompactSpace_of_contractibleSpace_orderTopology`,
@@ -273,12 +273,12 @@ theorem firstCountableTopology_of_pathPreconnected_orderTopology
       exact ⟨OrderDual.ofDual d, ⟨d, hdD, rfl⟩, hdu⟩
 
 /-- Every locally arc-connected linearly ordered topological space is first-countable. -/
-theorem firstCountableTopology_of_locallyArcConnected_orderTopology
+theorem firstCountableTopology_of_locallyInjectivelyPathConnected_orderTopology
     {X : Type*} [TopologicalSpace X] [LinearOrder X] [OrderTopology X]
-    [LocallyArcConnectedSpace X] : FirstCountableTopology X := by
+    [LocallyInjectivelyPathConnectedSpace X] : FirstCountableTopology X := by
   refine ⟨fun x ↦ ?_⟩
   obtain ⟨V, hVopen, hxV, _, hVarc⟩ :=
-    LocallyArcConnectedSpace.exists_open x univ isOpen_univ (mem_univ x)
+    LocallyInjectivelyPathConnectedSpace.exists_open x univ isOpen_univ (mem_univ x)
   have hVpath : PathPreconnectedSpace V := inferInstance
   refine isCountablyGenerated_nhds_of_cofinal_coinitial x ?_ ?_
   · intro hlt

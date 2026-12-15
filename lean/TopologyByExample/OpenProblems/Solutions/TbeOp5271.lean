@@ -42,12 +42,12 @@ theorem proved :
     RealLine.not_compactSpace (sigmaCompactSpace_pi_nat_iff.1 h)
   have := ContinuumCube.compactSpace
   have := ContinuumCube.t2Space
-  have := ContinuumCube.locallyArcConnectedSpace
+  have := ContinuumCube.locallyInjectivelyPathConnectedSpace
   have hNotFC : ¬FirstCountableTopology ContinuumCube := fun _ ↦
     ContinuumCube.not_seqCompactSpace inferInstance
   have := DoubleOriginPlane.t2Space
   have := DoubleOriginPlane.secondCountableTopology
-  have := DoubleOriginPlane.locallyArcConnectedSpace
+  have := DoubleOriginPlane.locallyInjectivelyPathConnectedSpace
   have := DoubleOriginPlane.not_t25Space
   refine ⟨(ℕ → ℝ) ⊕ ContinuumCube ⊕ DoubleOriginPlane, inferInstance, ?_⟩
   sweep30SumTac

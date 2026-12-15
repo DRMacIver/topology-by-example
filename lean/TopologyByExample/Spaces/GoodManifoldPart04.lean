@@ -610,7 +610,7 @@ include H
 separation, and covering profile. -/
 theorem study_facts :
     T2Space D.Space ∧ NormalSpace D.Space ∧ ¬CompletelyNormalSpace D.Space ∧
-    ArcConnectedSpace D.Space ∧ LocallyArcConnectedSpace D.Space ∧
+    InjectivelyPathConnectedSpace D.Space ∧ LocallyInjectivelyPathConnectedSpace D.Space ∧
     ¬CountablyMetacompactSpace D.Space :=
   ⟨inferInstance, H.normalSpace, H.toOriginStageData.not_completelyNormalSpace,
     inferInstance, inferInstance, H.toOriginStageData.not_countablyMetacompactSpace⟩
@@ -623,8 +623,8 @@ theorem study_profile :
     CompletelyRegularSpace D.Space ∧ NormalSpace D.Space ∧
     ¬CompletelyNormalSpace D.Space ∧ ¬PerfectlyNormalSpace D.Space ∧
     PreconnectedSpace D.Space ∧ PathPreconnectedSpace D.Space ∧
-    ArcConnectedSpace D.Space ∧ LocallyConnectedSpace D.Space ∧
-    LocallyPathConnectedSpace D.Space ∧ LocallyArcConnectedSpace D.Space ∧
+    InjectivelyPathConnectedSpace D.Space ∧ LocallyConnectedSpace D.Space ∧
+    LocallyPathConnectedSpace D.Space ∧ LocallyInjectivelyPathConnectedSpace D.Space ∧
     ¬BiconnectedSpace D.Space ∧ ¬HasDispersionPoint D.Space ∧
     ¬StronglyConnectedSpace D.Space ∧ ¬TotallyPathDisconnectedSpace D.Space ∧
     ¬TotallyDisconnectedSpace D.Space ∧ ¬TotallySeparatedSpace D.Space ∧
@@ -638,7 +638,7 @@ theorem study_profile :
     exact hcn inferInstance
   have hbi : ¬BiconnectedSpace D.Space := by
     intro h
-    exact hnsub BiconnectedSpace.subsingleton_of_arcConnectedSpace
+    exact hnsub BiconnectedSpace.subsingleton_of_injectivelyPathConnectedSpace
   have hdisp : ¬HasDispersionPoint D.Space := by
     intro h
     exact hbi inferInstance
@@ -660,7 +660,7 @@ theorem study_profile :
     exact hnsub subsingleton_of_preirreducibleSpace_of_t2Space
   have hscattered : ¬ScatteredSpace D.Space := by
     intro h
-    exact hnsub subsingleton_of_arcConnectedSpace_of_scatteredSpace
+    exact hnsub subsingleton_of_injectivelyPathConnectedSpace_of_scatteredSpace
   have hdiscrete : ¬DiscreteTopology D.Space := by
     intro h
     exact hcn inferInstance

@@ -873,9 +873,9 @@ instance pathConnectedSpace : PathConnectedSpace (HewittBaseCondensation B) wher
 theorem pathPreconnectedSpace : PathPreconnectedSpace (HewittBaseCondensation B) := inferInstance
 
 /-- `HewittBaseCondensation B` is arc connected when `B` is T₁ and regular. -/
-theorem arcConnectedSpace [T1Space B] [RegularSpace B] :
-    ArcConnectedSpace (HewittBaseCondensation B) :=
-  arcConnectedSpace_of_t2_pathPreconnected
+theorem injectivelyPathConnectedSpace [T1Space B] [RegularSpace B] :
+    InjectivelyPathConnectedSpace (HewittBaseCondensation B) :=
+  injectivelyPathConnectedSpace_of_t2_pathPreconnected
 
 /-- `HewittBaseCondensation B` is locally connected when `B` is locally connected. -/
 theorem locallyConnectedSpace [LocallyConnectedSpace B] :
@@ -887,9 +887,10 @@ theorem locallyPathConnectedSpace [LocallyPathConnectedSpace B] :
 
 /-- `HewittBaseCondensation B` is locally arc connected when `B` is T₁, regular, and locally
 path connected. -/
-theorem locallyArcConnectedSpace [T1Space B] [RegularSpace B] [LocallyPathConnectedSpace B] :
-    LocallyArcConnectedSpace (HewittBaseCondensation B) :=
-  locallyArcConnectedSpace_of_t2_locallyPathConnected
+theorem locallyInjectivelyPathConnectedSpace [T1Space B] [RegularSpace B]
+    [LocallyPathConnectedSpace B] :
+    LocallyInjectivelyPathConnectedSpace (HewittBaseCondensation B) :=
+  locallyInjectivelyPathConnectedSpace_of_t2_locallyPathConnected
 
 /-- `HewittBaseCondensation B` is countably metacompact when `B` is countably metacompact. -/
 theorem countablyMetacompactSpace [CountablyMetacompactSpace B] :

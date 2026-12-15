@@ -4,7 +4,7 @@ kind: implication
 hypotheses: [arc-connected, ~has-nontrivial-convergent-sequence]
 conclusion: subsingleton
 status: lean
-lean: TopologyByExample.arcConnected_not_hasNontrivialConvergentSequence_subsingleton
+lean: TopologyByExample.injectivelyPathConnected_not_hasNontrivialConvergentSequence_subsingleton
 ---
 ## Statement
 

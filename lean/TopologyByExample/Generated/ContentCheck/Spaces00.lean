@@ -1173,8 +1173,8 @@ example : TopologyByExample.HomeomorphismFixedPointProperty TopologyByExample.Co
 example : TopologyByExample.CompactTests.KOmega false TopologyByExample.CountableBouquet :=
     TopologyByExample.CompactTests.bouquet
 -- countable-bouquet-of-circles: locally-arc-connected = true
-example : TopologyByExample.LocallyArcConnectedSpace TopologyByExample.CountableBouquet :=
-    TopologyByExample.CountableBouquet.locallyArcConnectedSpace
+example : TopologyByExample.LocallyInjectivelyPathConnectedSpace TopologyByExample.CountableBouquet :=
+    TopologyByExample.CountableBouquet.locallyInjectivelyPathConnectedSpace
 -- countable-bouquet-of-circles: locally-compact = false
 example : ¬(LocallyCompactSpace TopologyByExample.CountableBouquet) :=
     TopologyByExample.CountableBouquet.not_locallyCompactSpace
@@ -2166,8 +2166,8 @@ example : ¬(TopologyByExample.HasCountableDispersionSet TopologyByExample.Niemy
 example : ¬(TopologyByExample.HasCutPoint TopologyByExample.Niemytzki) :=
     TopologyByExample.CutMore.niemytzki
 -- niemytzki-plane: locally-arc-connected = true
-example : TopologyByExample.LocallyArcConnectedSpace TopologyByExample.Niemytzki :=
-    TopologyByExample.Niemytzki.locallyArcConnectedSpace
+example : TopologyByExample.LocallyInjectivelyPathConnectedSpace TopologyByExample.Niemytzki :=
+    TopologyByExample.Niemytzki.locallyInjectivelyPathConnectedSpace
 -- niemytzki-plane: locally-metrizable = true
 example : TopologyByExample.LocallyMetrizableSpace TopologyByExample.Niemytzki :=
     TopologyByExample.LocalMore.niemytzki
@@ -2219,8 +2219,8 @@ example : Nonempty TopologyByExample.Niemytzki :=
 -- novak-cofinite-extension
 noncomputable example : TopologicalSpace TopologyByExample.Spaces.NovakCofiniteExtension.Space := inferInstance
 -- novak-cofinite-extension: arc-connected = true
-example : TopologyByExample.ArcConnectedSpace TopologyByExample.Spaces.NovakCofiniteExtension.Space :=
-    TopologyByExample.NewHelperBaseMainClosures.novakCofiniteExtension_arcConnected
+example : TopologyByExample.InjectivelyPathConnectedSpace TopologyByExample.Spaces.NovakCofiniteExtension.Space :=
+    TopologyByExample.NewHelperBaseMainClosures.novakCofiniteExtension_injectivelyPathConnected
 -- novak-cofinite-extension: baire = true
 example : BaireSpace TopologyByExample.Spaces.NovakCofiniteExtension.Space :=
     @TopologyByExample.baireSpace_of_prod_left TopologyByExample.Spaces.NovakCofiniteExtension.Space TopologyByExample.Spaces.NovakCofiniteExtension.Space _ _ inferInstance TopologyByExample.Spaces.NovakCofiniteExtension.baireSpace_square
@@ -2252,8 +2252,8 @@ example : ¬(TopologyByExample.HasCountableDispersionSet TopologyByExample.Space
 example : PreirreducibleSpace TopologyByExample.Spaces.NovakCofiniteExtension.Space :=
     TopologyByExample.Spaces.NovakCofiniteExtension.preirreducibleSpace
 -- novak-cofinite-extension: locally-arc-connected = true
-example : TopologyByExample.LocallyArcConnectedSpace TopologyByExample.Spaces.NovakCofiniteExtension.Space :=
-    TopologyByExample.NewHelperBaseMainClosures.novakCofiniteExtension_locallyArcConnected
+example : TopologyByExample.LocallyInjectivelyPathConnectedSpace TopologyByExample.Spaces.NovakCofiniteExtension.Space :=
+    TopologyByExample.NewHelperBaseMainClosures.novakCofiniteExtension_locallyInjectivelyPathConnected
 -- novak-cofinite-extension: second-category = true
 example : ¬ IsMeagre (Set.univ : Set TopologyByExample.Spaces.NovakCofiniteExtension.Space) :=
     TopologyByExample.NewHelperBaseMainClosures.novakCofiniteExtension_secondCategory
@@ -2456,8 +2456,8 @@ example (required_pos_diamond : TopologyByExample.OrdinalCombinatorics.Diamond) 
 -- overlapping-interval
 noncomputable example : TopologicalSpace TopologyByExample.OverlappingInterval := inferInstance
 -- overlapping-interval: arc-connected = true
-example : TopologyByExample.ArcConnectedSpace TopologyByExample.OverlappingInterval :=
-    TopologyByExample.OverlappingInterval.arcConnectedSpace
+example : TopologyByExample.InjectivelyPathConnectedSpace TopologyByExample.OverlappingInterval :=
+    TopologyByExample.OverlappingInterval.injectivelyPathConnectedSpace
 -- overlapping-interval: baire = true
 example : BaireSpace TopologyByExample.OverlappingInterval :=
     TopologyByExample.OverlappingInterval.instBaireSpace
@@ -2486,8 +2486,8 @@ example : ¬(TopologyByExample.HasIsolatedPoint TopologyByExample.OverlappingInt
 example : PreirreducibleSpace TopologyByExample.OverlappingInterval :=
     TopologyByExample.OverlappingInterval.instPreirreducibleSpace
 -- overlapping-interval: locally-arc-connected = true
-example : TopologyByExample.LocallyArcConnectedSpace TopologyByExample.OverlappingInterval :=
-    TopologyByExample.OverlappingInterval.locallyArcConnectedSpace
+example : TopologyByExample.LocallyInjectivelyPathConnectedSpace TopologyByExample.OverlappingInterval :=
+    TopologyByExample.OverlappingInterval.locallyInjectivelyPathConnectedSpace
 -- overlapping-interval: locally-compact = true
 example : LocallyCompactSpace TopologyByExample.OverlappingInterval :=
     TopologyByExample.LocalMore.overlapping
@@ -3614,8 +3614,8 @@ noncomputable example : TopologicalSpace unitInterval := inferInstance
 example : ¬(TopologyByExample.AbelianHomeomorphismGroup unitInterval) :=
     TopologyByExample.HomeoGroups.unitInterval_not_abelian
 -- unit-interval: arc-connected = true
-example : TopologyByExample.ArcConnectedSpace unitInterval :=
-    TopologyByExample.arcConnectedSpace_unitInterval
+example : TopologyByExample.InjectivelyPathConnectedSpace unitInterval :=
+    TopologyByExample.injectivelyPathConnectedSpace_unitInterval
 -- unit-interval: compact = true
 example : CompactSpace unitInterval :=
     TopologyByExample.UnitInterval.compactSpace
@@ -3656,8 +3656,8 @@ example : ¬(TopologyByExample.HomogeneousSpace unitInterval) :=
 example : ∃ o : LinearOrder unitInterval, @OrderTopology unitInterval _ o.toPreorder :=
     TopologyByExample.CompactHausdorff.unitInterval_linearlyOrderable
 -- unit-interval: locally-arc-connected = true
-example : TopologyByExample.LocallyArcConnectedSpace unitInterval :=
-    TopologyByExample.locallyArcConnectedSpace_unitInterval
+example : TopologyByExample.LocallyInjectivelyPathConnectedSpace unitInterval :=
+    TopologyByExample.locallyInjectivelyPathConnectedSpace_unitInterval
 -- unit-interval: locally-half-line = true
 example : TopologyByExample.LocalModels.Charts unitInterval (Set.Ici (0 : ℝ)) :=
     TopologyByExample.LocalModels.interval

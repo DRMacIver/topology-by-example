@@ -5,12 +5,12 @@ operator: product
 clauses:
   - [~arg1.locally-path-connected, ~arg2.indiscrete, arg2.cardinality-less-than-c, result.locally-arc-connected]
 status: lean
-lean: TopologyByExample.locallyArcConnectedSpace_prod_indiscrete_of_not_small
+lean: TopologyByExample.locallyInjectivelyPathConnectedSpace_prod_indiscrete_of_not_small
 lean_proof: |
   fun _ _ ↦ by
     by_cases h : Cardinal.mk Y < Cardinal.continuum
     · exact Or.inl h
-    · exact Or.inr (TopologyByExample.locallyArcConnectedSpace_prod_indiscrete_of_not_small h)
+    · exact Or.inr (TopologyByExample.locallyInjectivelyPathConnectedSpace_prod_indiscrete_of_not_small h)
 ---
 ## Statement
 

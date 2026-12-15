@@ -49,8 +49,9 @@ theorem scatteredSpace : ScatteredSpace ReverseNatExtensionOmegaOne := by
   exact inferInstance
 
 /-- `ReverseNatExtensionOmegaOne` is not arc connected. -/
-theorem not_arcConnectedSpace : ¬ArcConnectedSpace ReverseNatExtensionOmegaOne :=
-  ReverseNatExtension.not_arcConnectedSpace
+theorem not_injectivelyPathConnectedSpace : ¬InjectivelyPathConnectedSpace
+    ReverseNatExtensionOmegaOne :=
+  ReverseNatExtension.not_injectivelyPathConnectedSpace
 
 /-- `ReverseNatExtensionOmegaOne` is not locally connected. -/
 theorem not_locallyConnectedSpace : ¬LocallyConnectedSpace ReverseNatExtensionOmegaOne := by

@@ -128,7 +128,8 @@ theorem not_meagre : ¬ IsMeagre (univ : Set (FiniteSupportExtension Y)) :=
   not_isMeagre_univ_of_hasIsolatedPoint
 
 /-- An injective path cannot start at the isolated vertex. -/
-theorem not_arcConnected [Nonempty Y] : ¬ ArcConnectedSpace (FiniteSupportExtension Y) := by
+theorem not_injectivelyPathConnected [Nonempty Y] : ¬ InjectivelyPathConnectedSpace
+    (FiniteSupportExtension Y) := by
   intro h
   obtain ⟨p, hi⟩ := h.exists_injective_path (vertex ∅) (base (Classical.arbitrary Y)) (by simp)
   have ho : IsOpen ({0} : Set I) := by

@@ -95,28 +95,28 @@ theorem Path.exists_injective_prod_indiscrete [IndiscreteTopology Y]
 
 /-- A path-connected space times an indiscrete space containing an injection of the reals
 is arc connected, with the empty space allowed. -/
-theorem arcConnectedSpace_prod_indiscrete_of_real_embedding [PathPreconnectedSpace X]
-    [IndiscreteTopology Y] (e : ℝ ↪ Y) : ArcConnectedSpace (X × Y) := by
+theorem injectivelyPathConnectedSpace_prod_indiscrete_of_real_embedding [PathPreconnectedSpace X]
+    [IndiscreteTopology Y] (e : ℝ ↪ Y) : InjectivelyPathConnectedSpace (X × Y) := by
   refine ⟨fun ⟨x, i⟩ ⟨y, j⟩ hne ↦ ?_⟩
   obtain ⟨p⟩ := PathPreconnectedSpace.joined x y
   exact Path.exists_injective_prod_indiscrete p e i j hne
 
 /-- A path-connected space times an indiscrete space of cardinality at least continuum
 is arc connected, with the empty space allowed. -/
-theorem arcConnectedSpace_prod_indiscrete_of_not_small [PathPreconnectedSpace X]
+theorem injectivelyPathConnectedSpace_prod_indiscrete_of_not_small [PathPreconnectedSpace X]
     [IndiscreteTopology Y] (hY : ¬CardinalityLessThanContinuum Y) :
-    ArcConnectedSpace (X × Y) := by
+    InjectivelyPathConnectedSpace (X × Y) := by
   have hcard : Cardinal.continuum ≤ Cardinal.mk Y := not_lt.mp hY
   have he : Nonempty (ℝ ↪ Y) := Cardinal.lift_mk_le'.mp (by
     simpa only [Cardinal.mk_real, Cardinal.lift_continuum, Cardinal.lift_id'] using hcard)
-  exact arcConnectedSpace_prod_indiscrete_of_real_embedding he.some
+  exact injectivelyPathConnectedSpace_prod_indiscrete_of_real_embedding he.some
 
 /-- An indiscrete space of cardinality at least continuum times a path-connected space
 is arc connected, with the empty space allowed. -/
-theorem arcConnectedSpace_indiscrete_prod_of_not_small [PathPreconnectedSpace X]
+theorem injectivelyPathConnectedSpace_indiscrete_prod_of_not_small [PathPreconnectedSpace X]
     [IndiscreteTopology Y] (hY : ¬CardinalityLessThanContinuum Y) :
-    ArcConnectedSpace (Y × X) :=
-  (Homeomorph.arcConnectedSpace_iff (Homeomorph.prodComm Y X)).mpr
-    (arcConnectedSpace_prod_indiscrete_of_not_small hY)
+    InjectivelyPathConnectedSpace (Y × X) :=
+  (Homeomorph.injectivelyPathConnectedSpace_iff (Homeomorph.prodComm Y X)).mpr
+    (injectivelyPathConnectedSpace_prod_indiscrete_of_not_small hY)
 
 end TopologyByExample

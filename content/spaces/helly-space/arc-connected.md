@@ -1,7 +1,7 @@
 ---
 value: true
 status: lean
-lean: TopologyByExample.Helly.arcConnectedSpace
+lean: TopologyByExample.Helly.injectivelyPathConnectedSpace
 ---
 For distinct $f,g$ the functions $(1-t)f+tg$, $0\le t\le1$, are
 nondecreasing and interval valued. They depend continuously on $t$

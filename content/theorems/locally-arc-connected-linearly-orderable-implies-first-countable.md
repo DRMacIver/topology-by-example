@@ -4,8 +4,8 @@ kind: implication
 hypotheses: [locally-arc-connected, linearly-orderable]
 conclusion: first-countable
 status: lean
-lean: TopologyByExample.firstCountableTopology_of_locallyArcConnected_orderTopology
-lean_proof: "by obtain ⟨o, h⟩ := h2; have : OrderTopology X := h; exact TopologyByExample.firstCountableTopology_of_locallyArcConnected_orderTopology"
+lean: TopologyByExample.firstCountableTopology_of_locallyInjectivelyPathConnected_orderTopology
+lean_proof: "by obtain ⟨o, h⟩ := h2; have : OrderTopology X := h; exact TopologyByExample.firstCountableTopology_of_locallyInjectivelyPathConnected_orderTopology"
 ---
 ## Statement
 

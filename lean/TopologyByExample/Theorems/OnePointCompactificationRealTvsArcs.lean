@@ -848,7 +848,7 @@ private theorem lift_embedded_path {Y : Type*} [TopologicalSpace Y] {U : Set Y}
 /-- The one-point compactification of a non-locally-compact Hausdorff real TVS is locally
 connected by embedded arcs. -/
 private theorem local_onePoint_tvs [T2Space E] (hnlc : ¬ LocallyCompactSpace E) :
-    EmbeddedArcs.Local (OnePoint E) := by
+    LocallyArcConnectedSpace (OnePoint E) := by
   refine ⟨fun z U hUo hzU ↦ ?_⟩
   cases z with
   | coe x =>
@@ -870,7 +870,7 @@ private theorem local_onePoint_tvs [T2Space E] (hnlc : ¬ LocallyCompactSpace E)
       rintro _ ⟨b, hbB, rfl⟩ t ⟨ht0, ht1⟩
       refine ⟨t • b, hBbal t (by rw [abs_of_nonneg ht0]; exact ht1) b hbB, ?_⟩
       module
-    have hV₀conn : EmbeddedArcs.Connected V₀ := by
+    have hV₀conn : ArcConnectedSpace V₀ := by
       refine ⟨fun a b hab ↦ ?_⟩
       exact exists_embedded_arc_two_segments a.property b.property
         (fun h ↦ hab (Subtype.ext h)) (hV₀star a.val a.property) (hV₀star b.val b.property)
@@ -957,10 +957,10 @@ end RealTVS
 
 /-- The one-point compactification of a non-locally-compact Hausdorff real topological vector space
 is locally connected by embedded arcs. -/
-theorem locallyEmbeddedArcConnected_onePoint_of_realVectorTopologySpace
+theorem locallyArcConnected_onePoint_of_realVectorTopologySpace
     {X : Type*} [TopologicalSpace X] [h : RealVectorTopologySpace X] [T2Space X]
     (hnlc : ¬ LocallyCompactSpace X) :
-    EmbeddedArcs.Local (OnePoint X) := by
+    LocallyArcConnectedSpace (OnePoint X) := by
   obtain ⟨_, _, _, _⟩ := h.out
   exact local_onePoint_tvs hnlc
 

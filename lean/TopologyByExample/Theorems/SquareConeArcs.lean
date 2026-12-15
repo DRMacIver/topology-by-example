@@ -23,10 +23,11 @@ open Set Topology OnePoint
 namespace TopologyByExample
 
 private theorem arcJoined_unit (s t : unitInterval) : ArcJoined s t :=
-  arcConnectedSpace_unitInterval.exists_injective_path s t
+  injectivelyPathConnectedSpace_unitInterval.exists_injective_path s t
 
 /-- Vertical arcs and the diagonal join the points of the Alexandroff square. -/
-theorem AlexandroffSquare.arcConnectedSpace : ArcConnectedSpace AlexandroffSquare := by
+theorem AlexandroffSquare.injectivelyPathConnectedSpace : InjectivelyPathConnectedSpace
+    AlexandroffSquare := by
   have hv (p : AlexandroffSquare) : ArcJoined p (mk (fst p) (fst p)) :=
     (arcJoined_unit (snd p) (fst p)).map (continuous_vertical _)
       (isClosedEmbedding_vertical _).injective
@@ -51,7 +52,7 @@ private theorem arcJoined_infty (p : ConeLexicographicSquare) :
     exact h
 
 /-- Joining the rays at their common apex makes the cone arc connected. -/
-theorem arcConnectedSpace : ArcConnectedSpace ConeLexicographicSquare :=
+theorem injectivelyPathConnectedSpace : InjectivelyPathConnectedSpace ConeLexicographicSquare :=
   ⟨fun p q ↦ (arcJoined_infty p).trans (arcJoined_infty q).symm⟩
 
 end ConeLexicographicSquare

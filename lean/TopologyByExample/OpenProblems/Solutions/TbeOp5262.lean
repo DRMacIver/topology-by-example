@@ -41,13 +41,13 @@ theorem proved :
   have hNotLin : ¬LindelofSpace LongRay := fun _ ↦
     LongRay.not_compactSpace LindelofSpace.compactSpace
   have : HasClosedPoint CombSpace := hasClosedPoint_of_t1Space
-  have := CombSpace.arcConnectedSpace
+  have := CombSpace.injectivelyPathConnectedSpace
   have := CombSpace.metrizableSpace
   have := CombSpace.not_locallyConnectedSpace
   have := CompactUncountableStar.compactSpace
   have := CompactUncountableStar.t2Space
   have := CompactUncountableStar.completelyNormalSpace
-  have := CompactUncountableStar.arcConnectedSpace
+  have := CompactUncountableStar.injectivelyPathConnectedSpace
   have := CompactHausdorff.compactUncountableStar_not_firstCountable
   have : HasClosedPoint CompactUncountableStar := hasClosedPoint_of_t1Space
   refine ⟨ClosedPointWedge (ClosedPointWedge LongRay CombSpace) CompactUncountableStar,

@@ -28,6 +28,6 @@ namespace TopologyByExample.OpenProblems.Solutions.TbeOp11095
 /-- `TBE-OP-11095` has a positive answer. -/
 theorem curated100Frontier11095 :
     TopologyByExample.OpenProblems.FrontierMined.Curated100Frontier11095 :=
-  ⟨X, inferInstance, arcConnectedSpace, fixedPointProperty, not_dSpace⟩
+  ⟨X, inferInstance, injectivelyPathConnectedSpace, fixedPointProperty, not_dSpace⟩
 
 end TopologyByExample.OpenProblems.Solutions.TbeOp11095

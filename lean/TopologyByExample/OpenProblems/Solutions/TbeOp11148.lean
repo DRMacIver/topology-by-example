@@ -29,6 +29,6 @@ namespace TopologyByExample.OpenProblems.Solutions.TbeOp11148
 not a `d`-space. -/
 theorem curated100Frontier11148 : OpenProblems.FrontierMined.Curated100Frontier11148 :=
   ⟨UpperUnitIntervalHalf, inferInstance, UpperUnitIntervalHalf.fixedPointProperty,
-    UpperUnitIntervalHalf.locallyArcConnectedSpace, UpperUnitIntervalHalf.not_dSpace⟩
+    UpperUnitIntervalHalf.locallyInjectivelyPathConnectedSpace, UpperUnitIntervalHalf.not_dSpace⟩
 
 end TopologyByExample.OpenProblems.Solutions.TbeOp11148

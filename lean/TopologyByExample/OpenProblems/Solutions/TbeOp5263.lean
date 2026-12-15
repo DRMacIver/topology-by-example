@@ -40,7 +40,7 @@ theorem proved :
   have := CompactUncountableStar.compactSpace
   have := CompactUncountableStar.t2Space
   have := CompactUncountableStar.completelyNormalSpace
-  have := CompactUncountableStar.arcConnectedSpace
+  have := CompactUncountableStar.injectivelyPathConnectedSpace
   have := CompactHausdorff.compactUncountableStar_not_firstCountable
   have : HasClosedPoint CompactUncountableStar := hasClosedPoint_of_t1Space
   have := Spaces.TopologistsSineCurveChain.fixedPoint

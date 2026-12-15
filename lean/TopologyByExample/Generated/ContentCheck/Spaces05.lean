@@ -854,8 +854,8 @@ example : TotallyDisconnectedSpace TopologyByExample.CollapsedSpine.Compactifica
 -- comb-space
 noncomputable example : TopologicalSpace TopologyByExample.CombSpace := inferInstance
 -- comb-space: arc-connected = true
-example : TopologyByExample.ArcConnectedSpace TopologyByExample.CombSpace :=
-    TopologyByExample.CombSpace.arcConnectedSpace
+example : TopologyByExample.InjectivelyPathConnectedSpace TopologyByExample.CombSpace :=
+    TopologyByExample.CombSpace.injectivelyPathConnectedSpace
 -- comb-space: compact = true
 example : CompactSpace TopologyByExample.CombSpace :=
     TopologyByExample.CombSpace.instCompactSpace
@@ -1615,8 +1615,8 @@ example : Nontrivial TopologyByExample.HartModifiedCocountable :=
 -- hewitt-star-indiscrete-loop
 noncomputable example : TopologicalSpace TopologyByExample.HewittStarIndiscreteLoop := inferInstance
 -- hewitt-star-indiscrete-loop: arc-connected = true
-example : TopologyByExample.ArcConnectedSpace TopologyByExample.HewittStarIndiscreteLoop :=
-    TopologyByExample.HewittStarIndiscreteLoop.arcConnectedSpace
+example : TopologyByExample.InjectivelyPathConnectedSpace TopologyByExample.HewittStarIndiscreteLoop :=
+    TopologyByExample.HewittStarIndiscreteLoop.injectivelyPathConnectedSpace
 -- hewitt-star-indiscrete-loop: cardinality-c = true
 example : Cardinal.mk TopologyByExample.HewittStarIndiscreteLoop = Cardinal.continuum :=
     TopologyByExample.MediumCluster8MainClosures.HewittStarIndiscreteLoop.cardinal_eq_continuum
@@ -1645,8 +1645,8 @@ example : ¬(TopologyByExample.HasCountableDispersionSet TopologyByExample.Hewit
 example : ¬(∀ s : Set TopologyByExample.HewittStarIndiscreteLoop, s.Infinite → ∃ x, AccPt x (𝓟 s)) :=
     TopologyByExample.MediumCluster8MainClosures.HewittStarIndiscreteLoop.not_limitPointCompact
 -- hewitt-star-indiscrete-loop: locally-arc-connected = false
-example : ¬(TopologyByExample.LocallyArcConnectedSpace TopologyByExample.HewittStarIndiscreteLoop) :=
-    TopologyByExample.HewittStarIndiscreteLoop.not_locallyArcConnectedSpace
+example : ¬(TopologyByExample.LocallyInjectivelyPathConnectedSpace TopologyByExample.HewittStarIndiscreteLoop) :=
+    TopologyByExample.HewittStarIndiscreteLoop.not_locallyInjectivelyPathConnectedSpace
 -- hewitt-star-indiscrete-loop: locally-path-connected = true
 example : LocallyPathConnectedSpace TopologyByExample.HewittStarIndiscreteLoop :=
     TopologyByExample.HewittStarIndiscreteLoop.locallyPathConnectedSpace
@@ -1846,8 +1846,8 @@ example : Nonempty (TopologyByExample.LargeRigidTree.Space (ℝ × Set (Set ℝ)
 -- nested-interval-continuum
 noncomputable example : TopologicalSpace TopologyByExample.NestedIntervalContinuum.Space := inferInstance
 -- nested-interval-continuum: arc-connected = true
-example : TopologyByExample.ArcConnectedSpace TopologyByExample.NestedIntervalContinuum.Space :=
-    TopologyByExample.NestedIntervalContinuum.arcConnectedSpace
+example : TopologyByExample.InjectivelyPathConnectedSpace TopologyByExample.NestedIntervalContinuum.Space :=
+    TopologyByExample.NestedIntervalContinuum.injectivelyPathConnectedSpace
 -- nested-interval-continuum: artinian = true
 example : TopologyByExample.ArtinianSpace TopologyByExample.NestedIntervalContinuum.Space :=
     TopologyByExample.NestedIntervalContinuum.artinian
@@ -1855,8 +1855,8 @@ example : TopologyByExample.ArtinianSpace TopologyByExample.NestedIntervalContin
 example : ¬(Countable TopologyByExample.NestedIntervalContinuum.Space) :=
     TopologyByExample.NestedIntervalContinuum.not_countable
 -- nested-interval-continuum: locally-arc-connected = true
-example : TopologyByExample.LocallyArcConnectedSpace TopologyByExample.NestedIntervalContinuum.Space :=
-    TopologyByExample.NestedIntervalContinuum.locallyArcConnectedSpace
+example : TopologyByExample.LocallyInjectivelyPathConnectedSpace TopologyByExample.NestedIntervalContinuum.Space :=
+    TopologyByExample.NestedIntervalContinuum.locallyInjectivelyPathConnectedSpace
 -- Result nested-interval-continuum/interval-description: The interval presentation
 noncomputable example := @TopologyByExample.NestedIntervalContinuum.intervalHomeomorph
 assert_standard_axioms TopologyByExample.NestedIntervalContinuum.intervalHomeomorph
@@ -1865,8 +1865,8 @@ noncomputable example : TopologicalSpace (TopologyByExample.ClosedExtension (ℕ
 -- omega-one-tail-kirch
 noncomputable example : TopologicalSpace TopologyByExample.OmegaOneTailKirch := inferInstance
 -- omega-one-tail-kirch: arc-connected = false
-example : ¬(TopologyByExample.ArcConnectedSpace TopologyByExample.OmegaOneTailKirch) :=
-    TopologyByExample.OmegaOneTailKirch.not_arcConnectedSpace
+example : ¬(TopologyByExample.InjectivelyPathConnectedSpace TopologyByExample.OmegaOneTailKirch) :=
+    TopologyByExample.OmegaOneTailKirch.not_injectivelyPathConnectedSpace
 -- omega-one-tail-kirch: biconnected = false
 example : ¬(TopologyByExample.BiconnectedSpace TopologyByExample.OmegaOneTailKirch) :=
     TopologyByExample.OmegaOneTailKirch.not_biconnectedSpace
@@ -2032,8 +2032,8 @@ example : Nonempty TopologyByExample.PengWu.Space :=
 -- punctured-large-rigid-dyadic-continuum
 noncomputable example : TopologicalSpace TopologyByExample.RigidCubeQuotient.Puncture.X := inferInstance
 -- punctured-large-rigid-dyadic-continuum: arc-connected = true
-example : TopologyByExample.ArcConnectedSpace TopologyByExample.RigidCubeQuotient.Puncture.X :=
-    TopologyByExample.RigidCubeQuotient.Puncture.arcConnectedSpace
+example : TopologyByExample.InjectivelyPathConnectedSpace TopologyByExample.RigidCubeQuotient.Puncture.X :=
+    TopologyByExample.RigidCubeQuotient.Puncture.injectivelyPathConnectedSpace
 -- punctured-large-rigid-dyadic-continuum: contains-beta-nat = true
 example : TopologyByExample.ContainsBetaNat TopologyByExample.RigidCubeQuotient.Puncture.X :=
     TopologyByExample.RigidCubeQuotient.Puncture.containsBetaNat
@@ -2044,8 +2044,8 @@ example : ¬(TopologyByExample.CountablyMetacompactSpace TopologyByExample.Rigid
 example : ¬(∀ s : Set TopologyByExample.RigidCubeQuotient.Puncture.X, s.Infinite → ∃ x, AccPt x (𝓟 s)) :=
     TopologyByExample.RigidCubeQuotient.Puncture.not_limitPointCompact
 -- punctured-large-rigid-dyadic-continuum: locally-arc-connected = true
-example : TopologyByExample.LocallyArcConnectedSpace TopologyByExample.RigidCubeQuotient.Puncture.X :=
-    TopologyByExample.RigidCubeQuotient.Puncture.locallyArcConnectedSpace
+example : TopologyByExample.LocallyInjectivelyPathConnectedSpace TopologyByExample.RigidCubeQuotient.Puncture.X :=
+    TopologyByExample.RigidCubeQuotient.Puncture.locallyInjectivelyPathConnectedSpace
 -- punctured-large-rigid-dyadic-continuum: locally-compact = true
 example : LocallyCompactSpace TopologyByExample.RigidCubeQuotient.Puncture.X :=
     TopologyByExample.RigidCubeQuotient.Puncture.locallyCompactSpace
@@ -2100,8 +2100,8 @@ example : ¬(TopologyByExample.HasCutPoint TopologyByExample.RationalTangentDisc
 example : ¬(TopologyByExample.HomogeneousSpace TopologyByExample.RationalTangentDisc) :=
     TopologyByExample.PolishSpaces.rationalTangentDisc_not_homogeneous
 -- rational-tangent-disc: locally-arc-connected = true
-example : TopologyByExample.LocallyArcConnectedSpace TopologyByExample.RationalTangentDisc :=
-    TopologyByExample.RationalTangentDisc.locallyArcConnectedSpace
+example : TopologyByExample.LocallyInjectivelyPathConnectedSpace TopologyByExample.RationalTangentDisc :=
+    TopologyByExample.RationalTangentDisc.locallyInjectivelyPathConnectedSpace
 -- rational-tangent-disc: locally-compact = false
 example : ¬(LocallyCompactSpace TopologyByExample.RationalTangentDisc) :=
     TopologyByExample.PolishSpaces.rationalTangentDisc_not_locallyCompact
@@ -2600,8 +2600,8 @@ example : Nontrivial (OnePoint TopologyByExample.OmegaOne × Set.Iio (Ordinal.om
 -- uncountable-johnstone-dcpo
 noncomputable example : TopologicalSpace TopologyByExample.OpenProblemFrontierSpaces.UncountableJohnstoneDcpo := inferInstance
 -- uncountable-johnstone-dcpo: arc-connected = false
-example : ¬(TopologyByExample.ArcConnectedSpace TopologyByExample.OpenProblemFrontierSpaces.UncountableJohnstoneDcpo) :=
-    TopologyByExample.OpenProblemSpacesMainClosures.uncountableJohnstone_not_arcConnected
+example : ¬(TopologyByExample.InjectivelyPathConnectedSpace TopologyByExample.OpenProblemFrontierSpaces.UncountableJohnstoneDcpo) :=
+    TopologyByExample.OpenProblemSpacesMainClosures.uncountableJohnstone_not_injectivelyPathConnected
 -- uncountable-johnstone-dcpo: baire = true
 example : BaireSpace TopologyByExample.OpenProblemFrontierSpaces.UncountableJohnstoneDcpo :=
     TopologyByExample.OpenProblemFrontierSpaces.UncountableJohnstoneDcpo.baireSpace
@@ -2645,8 +2645,8 @@ example : ¬(∀ s : Set TopologyByExample.OpenProblemFrontierSpaces.Uncountable
 example : ¬(LindelofSpace TopologyByExample.OpenProblemFrontierSpaces.UncountableJohnstoneDcpo) :=
     TopologyByExample.OpenProblemSpacesMainClosures.uncountableJohnstone_not_lindelof
 -- uncountable-johnstone-dcpo: locally-arc-connected = false
-example : ¬(TopologyByExample.LocallyArcConnectedSpace TopologyByExample.OpenProblemFrontierSpaces.UncountableJohnstoneDcpo) :=
-    TopologyByExample.OpenProblemSpacesMainClosures.uncountableJohnstone_not_locallyArcConnected
+example : ¬(TopologyByExample.LocallyInjectivelyPathConnectedSpace TopologyByExample.OpenProblemFrontierSpaces.UncountableJohnstoneDcpo) :=
+    TopologyByExample.OpenProblemSpacesMainClosures.uncountableJohnstone_not_locallyInjectivelyPathConnected
 -- uncountable-johnstone-dcpo: locally-path-connected = true
 example : LocallyPathConnectedSpace TopologyByExample.OpenProblemFrontierSpaces.UncountableJohnstoneDcpo :=
     TopologyByExample.OpenProblemSpacesMainClosures.uncountableJohnstone_locallyPathConnected

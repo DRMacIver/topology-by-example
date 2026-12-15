@@ -83,19 +83,20 @@ private theorem stronglyConnectedSpace_onePoint {X : Type*} [TopologicalSpace X]
     have : IsEmpty X := not_nonempty_iff.mp hX
     exact hnc inferInstance
 
-private theorem locallyArcConnectedSpace_of_onePoint {X : Type*} [TopologicalSpace X]
-    [LocallyArcConnectedSpace (OnePoint X)] : LocallyArcConnectedSpace X := by
+private theorem locallyInjectivelyPathConnectedSpace_of_onePoint {X : Type*} [TopologicalSpace X]
+    [LocallyInjectivelyPathConnectedSpace (OnePoint X)] : LocallyInjectivelyPathConnectedSpace X
+        := by
   refine ⟨fun x U hUo hxU ↦ ?_⟩
   have hU' : IsOpen (((↑) : X → OnePoint X) '' U) := OnePoint.isOpenEmbedding_coe.isOpenMap U hUo
   obtain ⟨V', hV'o, hxV', hV'sub, hV'arc⟩ :=
-    LocallyArcConnectedSpace.exists_open (x : OnePoint X) _ hU' ⟨x, hxU, rfl⟩
+    LocallyInjectivelyPathConnectedSpace.exists_open (x : OnePoint X) _ hU' ⟨x, hxU, rfl⟩
   let V : Set X := ((↑) : X → OnePoint X) ⁻¹' V'
   have hVo : IsOpen V := hV'o.preimage OnePoint.continuous_coe
   have hxV : x ∈ V := hxV'
   have hVsub : V ⊆ U := fun y hy ↦ by
     obtain ⟨z, hzU, hzy⟩ := hV'sub hy
     exact (OnePoint.coe_injective hzy) ▸ hzU
-  have hVarc : ArcConnectedSpace V := by
+  have hVarc : InjectivelyPathConnectedSpace V := by
     refine ⟨fun ⟨a, ha⟩ ⟨b, hb⟩ hne ↦ ?_⟩
     have hne' : (⟨(a : OnePoint X), ha⟩ : V') ≠ ⟨(b : OnePoint X), hb⟩ := fun h ↦
       hne (Subtype.ext (OnePoint.coe_injective (congrArg Subtype.val h)))
@@ -149,23 +150,24 @@ private theorem locallyPathConnectedSpace_onePoint {X : Type*} [TopologicalSpace
     · exact OnePoint.isOpenEmbedding_coe.isOpenMap.image_mem_nhds hVnhds
     · rintro _ ⟨y, hy, rfl⟩; exact hWU (hVsub hy)
 
-private theorem locallyArcConnectedSpace_onePoint {X : Type*} [TopologicalSpace X]
-    [LocallyArcConnectedSpace X]
+private theorem locallyInjectivelyPathConnectedSpace_onePoint {X : Type*} [TopologicalSpace X]
+    [LocallyInjectivelyPathConnectedSpace X]
     (hinf : ∀ W : Set (OnePoint X), IsOpen W → (∞ : OnePoint X) ∈ W →
-      ∃ V : Set (OnePoint X), IsOpen V ∧ (∞ : OnePoint X) ∈ V ∧ V ⊆ W ∧ ArcConnectedSpace V) :
-    LocallyArcConnectedSpace (OnePoint X) := by
+      ∃ V : Set (OnePoint X), IsOpen V ∧ (∞ : OnePoint X) ∈ V ∧ V ⊆ W ∧
+          InjectivelyPathConnectedSpace V) :
+    LocallyInjectivelyPathConnectedSpace (OnePoint X) := by
   refine ⟨fun z U hUo hzU ↦ ?_⟩
   cases z with
   | infty => exact hinf U hUo hzU
   | coe x =>
     have hUpre : IsOpen (((↑) : X → OnePoint X) ⁻¹' U) := hUo.preimage OnePoint.continuous_coe
     obtain ⟨V, hVo, hxV, hVsub, hVarc⟩ :=
-      LocallyArcConnectedSpace.exists_open x _ hUpre hzU
+      LocallyInjectivelyPathConnectedSpace.exists_open x _ hUpre hzU
     refine ⟨((↑) : X → OnePoint X) '' V, OnePoint.isOpenEmbedding_coe.isOpenMap V hVo,
       ⟨x, hxV, rfl⟩, image_subset_iff.mpr hVsub, ?_⟩
     let e : V ≃ₜ ((↑) : X → OnePoint X) '' V :=
       (OnePoint.isOpenEmbedding_coe.isEmbedding.homeomorphImage V)
-    exact (Homeomorph.arcConnectedSpace_iff e).mp hVarc
+    exact (Homeomorph.injectivelyPathConnectedSpace_iff e).mp hVarc
 
 /-! ### Closed horizontal rays and arcs to `∞` in `OnePoint (Condensed B attach)` -/
 
@@ -581,7 +583,8 @@ private theorem exists_arc_to_infty_in_cork {B : Type} [TopologicalSpace B]
             obtain ⟨_, hk, hy⟩ := RawPoint.cork.inj (congrArg Condensed.toRaw huv)
             subst hk; subst hy; rfl
   obtain ⟨V, hVo, htipV, hVO', hVarc⟩ :=
-    BernsteinNiemytzkiCorkscrew.locallyArcConnectedSpace.exists_open (tip b) O' hO'_open htip_O'
+    BernsteinNiemytzkiCorkscrew.locallyInjectivelyPathConnectedSpace.exists_open
+        (tip b) O' hO'_open htip_O'
   obtain ⟨M, hM⟩ : ∃ M : ℤ, ∀ y : Niemytzki, gluing.chart M y ∈ V := by
     cases b with
     | false =>
@@ -821,7 +824,7 @@ theorem stronglyConnectedSpace : StronglyConnectedSpace OpcHewittCondensedComb :
   stronglyConnectedSpace_onePoint not_compactSpace_condensed
 
 /-- `OpcHewittCondensedComb` is arc connected. -/
-theorem arcConnectedSpace : ArcConnectedSpace OpcHewittCondensedComb := by
+theorem injectivelyPathConnectedSpace : InjectivelyPathConnectedSpace OpcHewittCondensedComb := by
   refine ⟨fun a b hne ↦ ?_⟩
   have hsymm_inj : Function.Injective unitInterval.symm :=
     Function.Involutive.injective unitInterval.symm_symm
@@ -829,7 +832,7 @@ theorem arcConnectedSpace : ArcConnectedSpace OpcHewittCondensedComb := by
   | coe x =>
     cases b using OnePoint.rec with
     | coe y =>
-      obtain ⟨p, hp⟩ := HewittCondensedComb.arcConnectedSpace.exists_injective_path x y
+      obtain ⟨p, hp⟩ := HewittCondensedComb.injectivelyPathConnectedSpace.exists_injective_path x y
         (fun h ↦ hne (congrArg OnePoint.some h))
       exact ⟨p.map OnePoint.continuous_coe, OnePoint.coe_injective.comp hp⟩
     | infty =>
@@ -887,7 +890,8 @@ theorem stronglyConnectedSpace : StronglyConnectedSpace OpcHewittCondensedBernst
   stronglyConnectedSpace_onePoint not_compactSpace_condensed
 
 /-- `OpcHewittCondensedBernsteinCone` is arc connected. -/
-theorem arcConnectedSpace : ArcConnectedSpace OpcHewittCondensedBernsteinCone := by
+theorem injectivelyPathConnectedSpace : InjectivelyPathConnectedSpace
+    OpcHewittCondensedBernsteinCone := by
   refine ⟨fun a b hne ↦ ?_⟩
   have hsymm_inj : Function.Injective unitInterval.symm :=
     Function.Involutive.injective unitInterval.symm_symm
@@ -895,7 +899,8 @@ theorem arcConnectedSpace : ArcConnectedSpace OpcHewittCondensedBernsteinCone :=
   | coe x =>
     cases b using OnePoint.rec with
     | coe y =>
-      obtain ⟨p, hp⟩ := HewittCondensedBernsteinCone.arcConnectedSpace.exists_injective_path x y
+      obtain ⟨p, hp⟩ :=
+          HewittCondensedBernsteinCone.injectivelyPathConnectedSpace.exists_injective_path x y
         (fun h ↦ hne (congrArg OnePoint.some h))
       exact ⟨p.map OnePoint.continuous_coe, OnePoint.coe_injective.comp hp⟩
     | infty =>
@@ -997,7 +1002,8 @@ theorem stronglyConnectedSpace : StronglyConnectedSpace OpcHewittStarDoubledCirc
   exact stronglyConnectedSpace_onePoint not_compactSpace_condensed
 
 /-- `OpcHewittStarDoubledCircle` is arc connected. -/
-theorem arcConnectedSpace : ArcConnectedSpace OpcHewittStarDoubledCircle := by
+theorem injectivelyPathConnectedSpace : InjectivelyPathConnectedSpace OpcHewittStarDoubledCircle
+    := by
   refine ⟨fun a b hne ↦ ?_⟩
   have hsymm_inj : Function.Injective unitInterval.symm :=
     Function.Involutive.injective unitInterval.symm_symm
@@ -1005,7 +1011,8 @@ theorem arcConnectedSpace : ArcConnectedSpace OpcHewittStarDoubledCircle := by
   | coe x =>
     cases b using OnePoint.rec with
     | coe y =>
-      obtain ⟨p, hp⟩ := HewittStarDoubledCircle.arcConnectedSpace.exists_injective_path x y
+      obtain ⟨p, hp⟩ := HewittStarDoubledCircle.injectivelyPathConnectedSpace.exists_injective_path
+          x y
         (fun h ↦ hne (congrArg OnePoint.some h))
       exact ⟨p.map OnePoint.continuous_coe, OnePoint.coe_injective.comp hp⟩
     | infty =>
@@ -1042,9 +1049,10 @@ theorem locallyPathConnectedSpace : LocallyPathConnectedSpace OpcHewittStarDoubl
         rw [hEq]; exact hyW
 
 /-- `OpcHewittStarDoubledCircle` is not locally arc connected. -/
-theorem not_locallyArcConnectedSpace :
-    ¬LocallyArcConnectedSpace OpcHewittStarDoubledCircle := fun _ ↦
-  HewittStarDoubledCircle.not_locallyArcConnectedSpace locallyArcConnectedSpace_of_onePoint
+theorem not_locallyInjectivelyPathConnectedSpace :
+    ¬LocallyInjectivelyPathConnectedSpace OpcHewittStarDoubledCircle := fun _ ↦
+  HewittStarDoubledCircle.not_locallyInjectivelyPathConnectedSpace
+      locallyInjectivelyPathConnectedSpace_of_onePoint
 
 end OpcHewittStarDoubledCircle
 
@@ -1134,9 +1142,10 @@ private theorem exists_distinct_cork_anchors {x y : HewittTelophase} (hne : x �
 
 /-- `OpcHewittTelophase` is locally arc connected: removing the two origins from any open
 neighbourhood of `∞` leaves an open arc-connected neighbourhood of `∞`. -/
-theorem locallyArcConnectedSpace : LocallyArcConnectedSpace OpcHewittTelophase := by
-  let _ := HewittTelophase.locallyArcConnectedSpace
-  refine locallyArcConnectedSpace_onePoint fun W hWo hinfW ↦ ?_
+theorem locallyInjectivelyPathConnectedSpace : LocallyInjectivelyPathConnectedSpace
+    OpcHewittTelophase := by
+  let _ := HewittTelophase.locallyInjectivelyPathConnectedSpace
+  refine locallyInjectivelyPathConnectedSpace_onePoint fun W hWo hinfW ↦ ?_
   let of : HewittTelophase := base starAttach (.origin false)
   let ot : HewittTelophase := base starAttach (.origin true)
   let V : Set OpcHewittTelophase := W \ {(of : OpcHewittTelophase), (ot : OpcHewittTelophase)}
@@ -1151,7 +1160,7 @@ theorem locallyArcConnectedSpace : LocallyArcConnectedSpace OpcHewittTelophase :
   have hVsub : V ⊆ W := sdiff_subset
   have hVpre : IsOpen (((↑) : HewittTelophase → OpcHewittTelophase) ⁻¹' V) :=
     hVo.preimage OnePoint.continuous_coe
-  have hVarc : ArcConnectedSpace V := by
+  have hVarc : InjectivelyPathConnectedSpace V := by
     refine ⟨fun ⟨a, ha⟩ ⟨b, hb⟩ hne ↦ ?_⟩
     have hne' : a ≠ b := fun h ↦ hne (Subtype.ext h)
     have hsymm_inj : Function.Injective unitInterval.symm :=
@@ -1252,7 +1261,7 @@ theorem locallyArcConnectedSpace : LocallyArcConnectedSpace OpcHewittTelophase :
               exact hixy (RawPoint.cork.inj hraw).1
   exact ⟨V, hVo, hinfV, hVsub, hVarc⟩
 
-/-! #### Cut-point obstruction proving `¬ArcConnectedSpace OpcHewittTelophase` -/
+/-! #### Cut-point obstruction proving `¬InjectivelyPathConnectedSpace OpcHewittTelophase` -/
 
 private def starEndTail (b : Bool) : Set BernsteinNiemytzkiCorkscrew.Space :=
   let h := t2_separation
@@ -1535,7 +1544,7 @@ private theorem exists_hit_pos_of_origin_to_gt (b : Bool)
   exact hdisj.le_bot ⟨ht1, ht2⟩
 
 /-- `OpcHewittTelophase` is not arc connected: no injective path joins the two origins. -/
-theorem not_arcConnectedSpace : ¬ArcConnectedSpace OpcHewittTelophase := by
+theorem not_injectivelyPathConnectedSpace : ¬InjectivelyPathConnectedSpace OpcHewittTelophase := by
   intro hArc
   have hne : (base starAttach (.origin false) : OpcHewittTelophase) ≠
       (base starAttach (.origin true) : OpcHewittTelophase) := fun h ↦ by

@@ -1,7 +1,7 @@
 ---
 value: true
 status: lean
-lean: TopologyByExample.HalfDisc.locallyArcConnectedSpace
+lean: TopologyByExample.HalfDisc.locallyInjectivelyPathConnectedSpace
 ---
 ## Proof
 

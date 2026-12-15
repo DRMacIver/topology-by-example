@@ -1,7 +1,7 @@
 ---
 value: false
 status: lean
-lean: TopologyByExample.EverywhereDoubledLine.not_arcConnectedSpace
+lean: TopologyByExample.EverywhereDoubledLine.not_injectivelyPathConnectedSpace
 ---
 Suppose an arc $\gamma : I \to X$ joined $(0, 0)$ and $(0, 1)$; in particular, $\gamma$ is continuous and injective. The first-coordinate projection $\pi_1 : X \to \mathbb{R}$, $\pi_1(x, i) = x$, is continuous because $\pi_1^{-1}(U) = U \times \{0, 1\}$ is open in $X$ for every open $U \subseteq \mathbb{R}$. Hence $g = \pi_1 \circ \gamma : I \to \mathbb{R}$ is continuous, with $g(0) = g(1) = 0$.
 

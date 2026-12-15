@@ -45,7 +45,7 @@ theorem proved :
   let p₀ : ContinuumCube := fun _ ↦ 0
   have : CompactSpace ContinuumCube := ContinuumCube.compactSpace
   have : T2Space ContinuumCube := ContinuumCube.t2Space
-  have : ArcConnectedSpace ContinuumCube := ContinuumCube.arcConnectedSpace
+  have : InjectivelyPathConnectedSpace ContinuumCube := ContinuumCube.injectivelyPathConnectedSpace
   have : PathPreconnectedSpace ContinuumCube := inferInstance
   have : PreconnectedSpace ContinuumCube := inferInstance
   have : CompletelyNormalSpace LongRay := OrderTopology.completelyNormalSpace

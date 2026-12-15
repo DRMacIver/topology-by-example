@@ -75,13 +75,14 @@ def productHomeomorph : HyperbolicRegion ≃ₜ ({x : ℝ | x ≠ 0} × Ici (1 :
           exact p.2.property)
 
 /-- The region has locally arc-connected neighbourhoods. -/
-instance : LocallyArcConnectedSpace HyperbolicRegion := by
-  let : LocallyArcConnectedSpace ℝ := locallyArcConnectedSpace_of_normedSpace
-  let : LocallyArcConnectedSpace {x : ℝ | x ≠ 0} :=
-    locallyArcConnectedSpace_open isOpen_compl_singleton
-  let : LocallyArcConnectedSpace (Ici (1 : ℝ)) :=
-    locallyArcConnectedSpace_of_convex (convex_Ici 1)
-  exact (Homeomorph.locallyArcConnectedSpace_iff productHomeomorph).mpr inferInstance
+instance : LocallyInjectivelyPathConnectedSpace HyperbolicRegion := by
+  let : LocallyInjectivelyPathConnectedSpace ℝ
+      := locallyInjectivelyPathConnectedSpace_of_normedSpace
+  let : LocallyInjectivelyPathConnectedSpace {x : ℝ | x ≠ 0} :=
+    locallyInjectivelyPathConnectedSpace_open isOpen_compl_singleton
+  let : LocallyInjectivelyPathConnectedSpace (Ici (1 : ℝ)) :=
+    locallyInjectivelyPathConnectedSpace_of_convex (convex_Ici 1)
+  exact (Homeomorph.locallyInjectivelyPathConnectedSpace_iff productHomeomorph).mpr inferInstance
 
 /-- The first projection of the region is the punctured real line. -/
 theorem image_fst : Prod.fst '' hyperbolicRegionSet = ({0}ᶜ : Set ℝ) := by

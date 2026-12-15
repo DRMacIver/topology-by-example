@@ -1,7 +1,7 @@
 ---
 value: true
 status: lean
-lean: TopologyByExample.ConeLexicographicSquare.arcConnectedSpace
+lean: TopologyByExample.ConeLexicographicSquare.injectivelyPathConnectedSpace
 ---
 For each $p \in L$, define the ray $\gamma_p : I \to K$ by $\gamma_p(t) = (p, t)$ for $t < 1$ and
 $\gamma_p(1) = v$. This map is continuous: on $[0, 1)$ it is the continuous inclusion into

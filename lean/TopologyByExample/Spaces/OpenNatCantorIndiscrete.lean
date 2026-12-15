@@ -77,8 +77,10 @@ theorem completelyNormalSpace : CompletelyNormalSpace OpenNatCantorIndiscrete :=
   exact inferInstance
 
 /-- `OpenNatCantorIndiscrete` is not arc connected. -/
-theorem not_arcConnectedSpace : ¬ArcConnectedSpace OpenNatCantorIndiscrete := by
-  refine OpenNatExtension.not_arcConnectedSpace_of_tpd_map Prod.fst continuous_fst fun x ↦ ?_
+theorem not_injectivelyPathConnectedSpace : ¬InjectivelyPathConnectedSpace OpenNatCantorIndiscrete
+    := by
+  refine OpenNatExtension.not_injectivelyPathConnectedSpace_of_tpd_map Prod.fst continuous_fst fun x
+      ↦ ?_
   have hsub : (Prod.fst ⁻¹' {x} : Set ((ℕ → Bool) × WithTopology Bool ⊤)) ⊆
       Set.range (fun b : WithTopology Bool ⊤ ↦ (x, b)) := by
     rintro ⟨a, b⟩ hab

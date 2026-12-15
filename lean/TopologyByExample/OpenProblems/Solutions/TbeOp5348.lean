@@ -41,8 +41,9 @@ theorem proved :
   have : CompactSpace ContinuumCube := ContinuumCube.compactSpace
   have : T2Space ContinuumCube := ContinuumCube.t2Space
   have : HasClosedPoint ContinuumCube := hasClosedPoint_of_t1Space
-  have : ArcConnectedSpace ContinuumCube := ContinuumCube.arcConnectedSpace
-  have : LocallyArcConnectedSpace ContinuumCube := ContinuumCube.locallyArcConnectedSpace
+  have : InjectivelyPathConnectedSpace ContinuumCube := ContinuumCube.injectivelyPathConnectedSpace
+  have : LocallyInjectivelyPathConnectedSpace ContinuumCube
+      := ContinuumCube.locallyInjectivelyPathConnectedSpace
   have : TopologicalSpace.SeparableSpace ContinuumCube := ContinuumCube.separableSpace
   have := ContinuumCube.not_seqCompactSpace
   have : PathPreconnectedSpace

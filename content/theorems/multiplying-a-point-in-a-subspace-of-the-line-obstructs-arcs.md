@@ -3,7 +3,7 @@ name: Multiplying a point in a space with a continuous injection into the line o
 kind: general
 concerns: {properties: [arc-connected, t1]}
 status: lean
-lean: TopologyByExample.WithOrigins.not_arcConnectedSpace
+lean: TopologyByExample.WithOrigins.not_injectivelyPathConnectedSpace
 ---
 ## Statement
 

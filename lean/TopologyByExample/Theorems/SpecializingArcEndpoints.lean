@@ -57,8 +57,8 @@ theorem arcJoined_of_specializing_endpoints {X : Type*} [TopologicalSpace X]
 namespace InterlockingInterval
 
 /-- Every open subspace of the interlocking interval is arc connected. -/
-theorem arcConnectedSpace_open {U : Set InterlockingInterval} (hU : IsOpen U) :
-    ArcConnectedSpace U := by
+theorem injectivelyPathConnectedSpace_open {U : Set InterlockingInterval} (hU : IsOpen U) :
+    InjectivelyPathConnectedSpace U := by
   refine ⟨fun x y ↦ ?_⟩
   obtain ⟨m, hm, hx⟩ := exists_Ioo_subset (U := nhdsKer {x.val}) isOpen_nhdsKer
     (subset_nhdsKer (mem_singleton _))
@@ -112,19 +112,22 @@ theorem arcConnectedSpace_open {U : Set InterlockingInterval} (hU : IsOpen U) :
     exact ((hr t).2.trans_le hdy).ne he'
 
 /-- The interlocking interval is locally arc connected. -/
-theorem locallyArcConnectedSpace : LocallyArcConnectedSpace InterlockingInterval :=
-  ⟨fun _ U hU hx ↦ ⟨U, hU, hx, Subset.rfl, arcConnectedSpace_open hU⟩⟩
+theorem locallyInjectivelyPathConnectedSpace : LocallyInjectivelyPathConnectedSpace
+    InterlockingInterval :=
+  ⟨fun _ U hU hx ↦ ⟨U, hU, hx, Subset.rfl, injectivelyPathConnectedSpace_open hU⟩⟩
 
 /-- The interlocking interval is arc connected. -/
-theorem arcConnectedSpace : ArcConnectedSpace InterlockingInterval :=
-  (Homeomorph.arcConnectedSpace_iff (Homeomorph.Set.univ _)).mp (arcConnectedSpace_open isOpen_univ)
+theorem injectivelyPathConnectedSpace : InjectivelyPathConnectedSpace InterlockingInterval :=
+  (Homeomorph.injectivelyPathConnectedSpace_iff (Homeomorph.Set.univ _)).mp
+      (injectivelyPathConnectedSpace_open isOpen_univ)
 
 end InterlockingInterval
 
 namespace NestedIntervalContinuum
 
 /-- Every open subspace of the continuum-sized nested interval topology is arc connected. -/
-theorem arcConnectedSpace_open {U : Set Space} (hU : IsOpen U) : ArcConnectedSpace U := by
+theorem injectivelyPathConnectedSpace_open {U : Set Space}
+    (hU : IsOpen U) : InjectivelyPathConnectedSpace U := by
   refine ⟨fun x y ↦ ?_⟩
   let e := WithTopology.equiv ℝ ⊤
   let c := max (e x.val.2) (e y.val.2) + 1
@@ -161,12 +164,13 @@ theorem arcConnectedSpace_open {U : Set Space} (hU : IsOpen U) : ArcConnectedSpa
     linarith [le_max_right (e x.val.2) (e y.val.2), t.property.1]
 
 /-- The continuum-sized nested interval topology is locally arc connected. -/
-theorem locallyArcConnectedSpace : LocallyArcConnectedSpace Space :=
-  ⟨fun _ U hU hx ↦ ⟨U, hU, hx, Subset.rfl, arcConnectedSpace_open hU⟩⟩
+theorem locallyInjectivelyPathConnectedSpace : LocallyInjectivelyPathConnectedSpace Space :=
+  ⟨fun _ U hU hx ↦ ⟨U, hU, hx, Subset.rfl, injectivelyPathConnectedSpace_open hU⟩⟩
 
 /-- The continuum-sized nested interval topology is arc connected. -/
-theorem arcConnectedSpace : ArcConnectedSpace Space :=
-  (Homeomorph.arcConnectedSpace_iff (Homeomorph.Set.univ _)).mp (arcConnectedSpace_open isOpen_univ)
+theorem injectivelyPathConnectedSpace : InjectivelyPathConnectedSpace Space :=
+  (Homeomorph.injectivelyPathConnectedSpace_iff (Homeomorph.Set.univ _)).mp
+      (injectivelyPathConnectedSpace_open isOpen_univ)
 
 end NestedIntervalContinuum
 

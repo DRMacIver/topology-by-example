@@ -1,7 +1,7 @@
 ---
 value: false
 status: lean
-lean: TopologyByExample.HewittStarIndiscreteTail.not_arcConnectedSpace
+lean: TopologyByExample.HewittStarIndiscreteTail.not_injectivelyPathConnectedSpace
 ---
 Suppose for contradiction that there is an injective continuous path $\gamma : [0, 1] \to X$ from $\iota(0)$ to $\omega$.
 

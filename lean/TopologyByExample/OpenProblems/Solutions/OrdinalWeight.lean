@@ -140,7 +140,7 @@ private instance : Uncountable J := by
   rw [← aleph0_lt_mk_iff]
   exact aleph0_lt_continuum.trans ((cantor _).trans large)
 
-private instance : ArcConnectedSpace Co :=
+private instance : InjectivelyPathConnectedSpace Co :=
   ArcExampleCoverage.cofinite_arc ((cantor _).le.trans large.le)
 private instance : HereditarilyLindelofSpace Co := hereditarilyLindelofSpace_of_noetherian
 private instance : HereditarilyLindelofSpace Cc := CoverMore.cocountable J
