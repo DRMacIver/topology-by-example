@@ -1,0 +1,16 @@
+problem_id: TBE-OP-1990
+resolution: disproved
+date: '2026-12-14'
+contributor: Evgenii Pavlov
+github: ep599
+agent: Codex
+model: GPT-6
+lean_declaration: TopologyByExample.OpenProblems.Solutions.CriticalSupremum.op1990
+points: 60
+notes: >-
+  Direct ZFC refutation of non-attainment. The Prodanov–Stoyanov theorem
+  gives a compact completion for each minimal abelian group. A nonminimal
+  power is then detected by at most continuum many coordinates. The group
+  from 1556 attains this bound, so the proposed strict inequality for
+  every minimal abelian group is impossible. The precompactness proof
+  adapts Banakh, arXiv:1706.05411.

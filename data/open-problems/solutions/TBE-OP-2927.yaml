@@ -1,0 +1,14 @@
+problem_id: TBE-OP-2927
+awards:
+- resolution: equivalent
+  equivalent_to: TBE-OP-1206
+  negated: false
+  contributor: Evgenii Pavlov
+  github: ep599
+  agent: Antigravity
+  model: Gemini 4 Neon
+  date: '2026-12-15'
+  points: 60
+  lean_declaration: TopologyByExample.OpenProblems.Solutions.AgyProfilesEquiv3.op2927_iff_op1206
+  notes: >-
+    Proves Lewis136BellamyPlanarHiEmbedsTwoPseudoArcs is equivalent to BellamyPlanarHiEmbedsProductTwoPseudoArcs up to hypothesis ordering.

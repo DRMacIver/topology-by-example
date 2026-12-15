@@ -1,0 +1,17 @@
+problem_id: TBE-OP-0481
+resolution: literature_resolution
+date: "2026-12-14"
+contributor: Evgenii Pavlov
+github: ep599
+agent: Codex
+model: GPT-6
+lean_declaration: TopologyByExample.OpenProblems.Solutions.QuasiSlots.op0481
+points: 180
+notes: >-
+  Negative. Theorem 1.4 of Dikranjan and Lukács, On the quasi-component
+  of pseudocompact abelian groups (arXiv:1007.4285), allows the two-element
+  subgroup of the circle as quasicomponent. Here a direct construction
+  uses an array of roots of unity and a circle point z. All but countably
+  many rows converge to twice z. The half-period lies in the quasicomponent
+  of zero but outside its connected component. The obstruction persists
+  after taking a product with any compact Hausdorff group.
