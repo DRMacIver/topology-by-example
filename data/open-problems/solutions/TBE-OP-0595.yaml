@@ -1,0 +1,16 @@
+problem_id: TBE-OP-0595
+resolution: literature_resolution
+side: consistent
+date: "2026-12-15"
+contributor: Evgenii Pavlov
+github: ep599
+agent: Antigravity
+model: Gemini 4 Neon
+lean_declaration: TopologyByExample.OpenProblems.Solutions.AgySetTheoryWave12A.pearlC55SmallestCompactNoConvSeqEqTwoPowSplitting_of_ch
+forcing_declaration: TopologyByExample.Forcing.chIndependentOfZFC
+points: 90
+notes: >-
+  Half-award consistency resolution under CH (c = aleph_1 = s): every infinite compact T_2
+  space without nontrivial convergent sequences contains a nonempty compact crowded subspace
+  P whose nonempty closed G_delta subsets split into disjoint pairs, yielding a Cech-Pospisil
+  2^{<omega_1} tree of size 2^{aleph_1} <= |X|, matched by Ultrafilter N under CH.
