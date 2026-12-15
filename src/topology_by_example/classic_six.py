@@ -44,6 +44,14 @@ WITNESSES = {
     "[walkRank]": Witness("zfc", "Walks on ordinals", "walkRank_realised"),
     "[Coverage.smallDegree]": Witness(
         "gch", "Layers of finite branch tests", "Coverage.smallDegree_of_gch"),
+    "peakApexRanks": Witness("apex", "Apex and compact cube", "peakApexRanks_realised"),
+    "peakConeRanks": Witness("scale", "Delayed paths and cubes", "peakConeRanks_realised"),
+    "Coverage.singularGaps": Witness(
+        "singular", "Sums of layered spaces", "Coverage.singularGaps_realised"),
+    "Coverage.singleSuccObstructions": Witness(
+        "single", "Countable powers and sums", "Coverage.singleSuccObstructions_realised"),
+    "Coverage.doubleSuccObstructions": Witness(
+        "double", "Countable powers and sums", "Coverage.schObstructions_realised"),
     "peakChRanks": Witness("plateau", "Marked cubes and sums", "peakRanks_realised"),
     "peakGapRanks": Witness("plateau", "Marked cubes and sums", "peakRanks_realised"),
     "plateauChRanks": Witness("plateau", "Cubes and sums", "plateauRanks_realised"),
@@ -59,6 +67,12 @@ ASSUMPTIONS = {
     "ch": "CH",
     "gch": "GCH",
     "sch": "SCH",
+    "apex": "ℵ₂ < 𝔠 < 2^ℵ₁ < 2^𝔠",
+    "scale": "𝔠 < ℵω and ℵω⁺⁺ < 2^ℵω",
+    "singular": "B and ℵ₆ < 𝔠 < ℵω",
+    "single": "B, ℵ₂ < 𝔠 < ℵω and ℵω⁺ < ℵω^ℵ₀",
+    "double": "B, ℵ₂ < 𝔠 < ℵω and ℵω⁺⁺ < ℵω^ℵ₀",
+    "spectrum": "B and 𝔠 = ℵ₇ < ℵω⁺⁺ ≤ 2^ℵ₁ < 2^𝔠",
     "large": "ℵ₆ < 𝔠",
     "power": "At least five cardinals strictly between 𝔠 and 2^𝔠",
     "plateau": "ℵ₆ < 𝔠 and at least five cardinals strictly between 𝔠 and 2^ℵ₁",
@@ -73,7 +87,7 @@ EXCLUSIONS = {
 @dataclass(frozen=True)
 class Row:
     rank: str
-    witness: Witness | None
+    witness: Witness
     excluded: str | None
     excluded_sch: bool
 
@@ -90,7 +104,15 @@ class Row:
 
     @property
     def status(self) -> str:
-        return self.witness.assumption if self.witness else "unresolved"
+        return self.witness.assumption
+
+    @property
+    def problem(self) -> str | None:
+        if self.excluded_sch:
+            return "TBE-OP-11161"
+        if self.status == "gch":
+            return "TBE-OP-11160"
+        return None
 
 
 _BLOCK = re.compile(r'^  unless profileDigits (.+?) == String.join \[\n((?:  "[0-7]+",?\n?)+)\] do$', re.M)
@@ -145,16 +167,20 @@ class Ledger:
         if sch != {k for k in candidates if k[6] == k[0] and k[1] < k[3]
                    and int(k[3]) + 1 < int(k[7])}:
             raise ValueError("Inconsistent SCH obstruction")
+        if witness.keys() != candidates:
+            raise ValueError("Missing construction in the Classic Six ledger")
+        for name, diff in (("single", 2), ("double", 3)):
+            if ({k for k, w in witness.items() if w.assumption == name}
+                    != {k for k in sch if int(k[7]) - int(k[3]) == diff}):
+                raise ValueError("Incorrect gap for the countable power construction")
         self.n_sch = len(candidates) - len(sch)
-        self.rows = tuple(Row(k, witness.get(k), "ch" if k not in ch else
+        self.rows = tuple(Row(k, witness[k], "ch" if k not in ch else
                               "gch" if k not in gch else None, k in sch) for k in sorted(candidates))
         self.statuses = Counter(r.status for r in self.rows)
         self.by_gap = Counter(r.gap for r in self.rows)
-        self.witnessed = Counter(r.gap for r in self.rows if r.witness)
         self.below = sum(r.rank[1] > max(r.rank[2:]) for r in self.rows)
         self.n_ch = len(ch)
         self.n_gch = len(gch)
-        self.n_unresolved = len(candidates) - len(witness)
         self.n_witnesses = len(witness)
 
     def together(self, *assumptions: str) -> int:
@@ -162,18 +188,25 @@ class Ledger:
         active = {"zfc", *assumptions}
         if "gch" in active:
             active.add("ch")
+        if not active <= ASSUMPTIONS.keys():
+            raise ValueError("Unknown hypothesis")
+        if "spectrum" in active:
+            active.update({"plateau", "apex", "scale", "singular"})
+        if "double" in active:
+            active.add("single")
         if "plateau" in active:
             active.update({"large", "power"})
         if "mixed" in active:
             active.add("power")
         if "power" in active and "large" in active:
             active.add("mixed")
-        if "power" in active and "gch" in active:
-            raise ValueError("GCH precludes five intermediate cardinals")
-        if active.intersection({"large", "mixed"}) and "ch" in active:
+        if "gch" in active and active.intersection({"power", "scale"}):
+            raise ValueError("GCH precludes the specified power gap")
+        if "ch" in active and active.intersection({"large", "mixed", "singular", "apex", "single"}):
             raise ValueError("CH precludes the large-continuum construction")
-        if not active <= ASSUMPTIONS.keys():
-            raise ValueError("Unknown hypothesis")
         if "sch" in active and any(r.excluded_sch and r.status in active for r in self.rows):
             raise ValueError("An assumed construction conflicts with SCH")
-        return sum(self.statuses[k] for k in active)
+        # Under the branch hypothesis the GCH order 01122102 has a second
+        # construction (smallDegree_of_singular), independent of GCH.
+        extra = self.statuses["gch"] if "singular" in active else 0
+        return extra + sum(self.statuses[k] for k in active)

@@ -784,11 +784,16 @@ def test_classic_six(built):
     html = (built.out / "cardinals" / "classic-six.html").read_text()
     assert re.findall(r'<tr id="rank-([0-7]{8})"', html) == [
         r.rank for r in built.site.cardinals.ledger.rows]
+    assert html.count('href="../problems/tbe-op-11160.html"') == 2
+    assert html.count('href="../problems/tbe-op-11161.html"') == 33
+    assert "No witness recorded" not in html
     if built.site.lean_modules:
         for w in WITNESSES.values():
             assert f'title="{NS}{w.theorem}"' in html
         for theorem in ("Coverage.gch_classification", "Coverage.two_gaps_lower", "Coverage.below_iff",
-                        "Coverage.plateau_lower", "Coverage.smallDegree_of_arithmetic"):
+                        "Coverage.plateau_lower", "Coverage.smallDegree_of_arithmetic",
+                        "Coverage.full_classification", "Coverage.spectrum_exact", "Coverage.exactSpectrum",
+                        "Coverage.obstructionSplit", "Coverage.spectrumGap", "Coverage.spectrum_complete"):
             assert f'title="{NS}{theorem}"' in html
 
 

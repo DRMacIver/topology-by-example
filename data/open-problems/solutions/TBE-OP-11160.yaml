@@ -1,0 +1,15 @@
+problem_id: TBE-OP-11160
+resolution: consistent
+side: consistent
+date: "2026-12-15"
+contributor: "David R. MacIver"
+github: DRMacIver
+agent: Codex
+model: GPT-6
+lean_declaration: TopologyByExample.OpenProblems.Solutions.ClassicSix.smallDegree
+forcing_declaration: TopologyByExample.Cardinals.gchConsistentWithZFC
+notes: >-
+  Under GCH, simultaneous splitting for finite tuples of branches gives a first-countable
+  Hausdorff example with cellularity and Lindelöf degree equal to the continuum and density,
+  weight and size equal to its successor. The unconditional question remains open here.
+points: 180

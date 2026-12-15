@@ -73,7 +73,7 @@ def build_parser() -> argparse.ArgumentParser:
     p.add_argument(
         "--provenance",
         action="append",
-        help="Filter by provenance: literature, frontier-mined, literature-and-frontier",
+        help="Filter by provenance: literature, frontier-mined, classification, literature-and-frontier",
     )
     p.add_argument("--source", action="append", help="Filter by bibliographic source_id")
     p.add_argument("--module", action="append", help="Filter by Lean module name (short or qualified)")

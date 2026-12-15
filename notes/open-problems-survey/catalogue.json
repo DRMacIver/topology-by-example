@@ -1,30 +1,31 @@
 {
   "schema_version": "2.0",
-  "generated": "2026-12-14",
+  "generated": "2026-12-15",
   "project": "Topology by Example",
   "description": "Ranked catalogue of topology problems with Lean statements and provenance for literature questions and project-generated problems.",
-  "total_problems": 11109,
-  "total_modules": 60,
+  "total_problems": 11111,
+  "total_modules": 61,
   "total_new_definitions": 195,
   "summary": {
     "by_tier": {
       "S": 96,
-      "A": 936,
-      "B": 5422,
+      "A": 937,
+      "B": 5423,
       "C": 4655
     },
     "by_logical_type": {
       "Type C (Consistency)": 839,
-      "Type A (ZFC)": 10140,
-      "Type B (Conditional)": 130
+      "Type A (ZFC)": 10141,
+      "Type B (Conditional)": 131
     },
     "by_provenance": {
       "literature": 4776,
       "literature-and-frontier": 81,
-      "frontier-mined": 6252
+      "frontier-mined": 6252,
+      "classification": 2
     },
     "by_wave": {
-      "Core": 6964,
+      "Core": 6966,
       "Wave 4 (Recent Progress/EGT/HSTT)": 626,
       "Wave 1 (OPIT I & II)": 1148,
       "Wave 3 (Monographs)": 1012,
@@ -53,7 +54,7 @@
       },
       "cardinal-invariants-partitions": {
         "label": "Cardinal Invariants, Scattered Spaces & Partitions",
-        "count": 145
+        "count": 147
       },
       "selection-principles-reals": {
         "label": "Selection Principles & Special Sets of Reals",
@@ -372,6 +373,11 @@
         "wave": "Core",
         "lean_module": "TopologyByExample.OpenProblems.FrontierMined.Curated100Shard08",
         "count": 557
+      },
+      "Admissions": {
+        "wave": "Core",
+        "lean_module": "TopologyByExample.OpenProblems.FrontierMined.Admissions",
+        "count": 2
       }
     }
   },
@@ -317560,6 +317566,67 @@
       "rank": 11112,
       "id": "TBE-OP-11159",
       "follow_up_to": "TBE-OP-0892"
+    },
+    {
+      "lean_name": "TopologyByExample.OpenProblems.FrontierMined.FirstCountableSmallCellularityAndDegree",
+      "lean_module": "TopologyByExample.OpenProblems.FrontierMined.Admissions",
+      "lean_file": "lean/TopologyByExample/OpenProblems/FrontierMined/Admissions.lean",
+      "lean_line": 35,
+      "wave": "Core",
+      "title": "A first-countable space above the continuum with small cellularity and Lindelöf degree",
+      "domain": "cardinal-invariants-partitions",
+      "domain_label": "Cardinal Invariants, Scattered Spaces & Partitions",
+      "provenance": "classification",
+      "logical_type": "Type A (ZFC)",
+      "importance_score": 86,
+      "tier": "A",
+      "statement_prose": "Is there an infinite first-countable Hausdorff space X with c(X) = L(X) = 𝔠 < d(X) = w(X) = |X|?",
+      "standing_assumptions": [
+        "Infinite Hausdorff spaces",
+        "The six cardinal functions are at least ℵ₀."
+      ],
+      "origin_authors": [
+        "Topology by Example"
+      ],
+      "source_id": "Topology by Example",
+      "locator": "the Classic Six, order 01122102",
+      "axioms_or_forcing_note": "GCH suffices. More generally the branch construction works for a regular continuum with 2 to every smaller power at most 𝔠 and 2^𝔠 = 𝔠⁺.",
+      "status_notes": "This is the only one of the 304 orders possible under GCH for which a ZFC construction is missing here. A discrete summand of size 𝔠 raises smaller cellularity and Lindelöf degree to 𝔠. The substantive difficulty is keeping both at most 𝔠.",
+      "rank": 11113,
+      "id": "TBE-OP-11160",
+      "difficulty": "D4",
+      "difficulty_reason": "Walk colourings can control cellularity and branch constructions can control Lindelöf degree. The unmodified walk colouring used here permits compatible refinements across any two sets of size 𝔠⁺, obstructing the separation of the accumulation points needed by the latter.",
+      "literature_search": "I checked Juhász, Soukup and Szentmiklóssy, A consistent example of a hereditarily c-Lindelöf first countable space of size greater than c, Theorem 1 and their closing question. They obtain a consistent example with hereditary control. The branch and node construction in this study gives the ordinary Lindelöf bound in ZFC with cellularity above the continuum. I found no ZFC resolution of the simultaneous requirements."
+    },
+    {
+      "lean_name": "TopologyByExample.OpenProblems.FrontierMined.ModelWithLargeCountablePowerAtAlephOmega",
+      "lean_module": "TopologyByExample.OpenProblems.FrontierMined.Admissions",
+      "lean_file": "lean/TopologyByExample/OpenProblems/FrontierMined/Admissions.lean",
+      "lean_line": 42,
+      "wave": "Core",
+      "title": "Formalising a large countable power at ℵω from a supercompact cardinal",
+      "domain": "cardinal-invariants-partitions",
+      "domain_label": "Cardinal Invariants, Scattered Spaces & Partitions",
+      "provenance": "classification",
+      "logical_type": "Type B (Conditional)",
+      "importance_score": 76,
+      "tier": "B",
+      "statement_prose": "Given a countable transitive model of ZFC with a supercompact cardinal, construct a countable transitive model of ZFC satisfying CH, 2^ℵ₁ = ℵ₂ and (ℵω)^ℵ₀ ≥ ℵ_(ω+3).",
+      "standing_assumptions": [
+        "Countable transitive models of ZFC"
+      ],
+      "origin_authors": [
+        "Topology by Example"
+      ],
+      "source_id": "Topology by Example",
+      "locator": "the Classic Six, the 32 orders excluded by the countable power bound",
+      "axioms_or_forcing_note": "The supercompact hypothesis is a sufficient starting assumption. Optimal consistency strength is not required.",
+      "status_notes": "This is a formalisation gap in a known forcing argument. The same model input suffices for all 32 orders. For 28 of them the weaker lower bound ℵ_(ω+2) already suffices. The other four constructions need two distinct cardinals strictly between density and size.",
+      "rank": 11114,
+      "id": "TBE-OP-11161",
+      "difficulty": "D1",
+      "difficulty_reason": "The mathematical conclusion follows from Jech, Set Theory, Theorem 36.5(i) with α = 2. The forcing proof requires substantial formalisation.",
+      "literature_search": "I checked Jech, Set Theory, Theorem 36.5(i), p. 673. With α = 2 it gives GCH below ℵω and 2^ℵω = ℵ_(ω+3). Coding a subset of ℵω by its restrictions to the ℵₙ gives the required countable power."
     }
   ],
   "legacy_points": {

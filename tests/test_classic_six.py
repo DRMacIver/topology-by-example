@@ -24,11 +24,16 @@ def test_partitions_and_orders():
         assert set(map(int, code)) == set(range(int(max(code)) + 1))
         assert (row.excluded == "ch") == (row.gap > 0)
         assert (row.excluded is None) == (row.status in {"zfc", "gch"})
-    assert sum(ledger.witnessed.values()) == ledger.n_witnesses == 2760
-    assert Counter(r.excluded for r in ledger.rows if not r.witness) == {"gch": 50, "ch": 44}
+    assert ledger.n_witnesses == 2854
+    assert Counter(r.excluded for r in ledger.rows if r.excluded_sch) == {"gch": 20, "ch": 12}
+    assert ledger.statuses["single"] == 28 and ledger.statuses["double"] == 4
+    assert Counter(r.problem for r in ledger.rows if r.problem) == {
+        "TBE-OP-11160": 1, "TBE-OP-11161": 32,
+    }
+    assert rows["01122102"].problem == "TBE-OP-11160"
     assert ledger.n_sch == 2822
     assert sum(r.excluded_sch for r in ledger.rows) == 32
-    assert all(not r.witness for r in ledger.rows if r.excluded_sch)
+    assert all(r.status in {"single", "double"} for r in ledger.rows if r.excluded_sch)
     assert ledger.below == 384
     bounded = [r for r in ledger.rows if max(r.rank[2:]) <= r.rank[1]]
     assert len(bounded) == 767
@@ -43,7 +48,10 @@ def test_simultaneous_bounds():
     assert ledger.together("ch", "power") == 622
     assert ledger.together("large", "power") == 1841
     assert ledger.together("plateau") == 2759
-    for args in [("gch", "power"), ("large", "ch"), ("mixed", "ch"),
+    assert ledger.together("spectrum") == 2822
+    assert ledger.together("spectrum", "single") == 2850
+    assert ledger.together("spectrum", "double") == 2854
+    for args in [("spectrum", "ch"), ("double", "sch"), ("gch", "scale"), ("gch", "power"), ("large", "ch"), ("mixed", "ch"),
                  ("plateau", "ch"), ("other",)]:
         with pytest.raises(ValueError):
             ledger.together(*args)
