@@ -11,3 +11,4 @@ notes: >-
   small sets. At a point of the reserved dense set, delete one point in a
   different column for each of at most continuum many proposed basic
   neighbourhoods. The resulting open set contains none of them.
+points: 10

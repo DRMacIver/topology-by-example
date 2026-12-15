@@ -1,0 +1,341 @@
+"""Check that open-problem awards and bonuses stay pinned at the time they are made.
+
+    uv run tools/check_solution_points.py --base <git-ref>
+
+Compares the awards (``data/open-problems/solutions/<ID>.yaml``: one award, or an ``awards:``
+list) and bonus events (``data/open-problems/bonuses/<ID>.yaml``) in the working tree with those
+at ``<git-ref>`` (read-only git: ``git ls-tree`` and ``git show``). Ratings are taken from the
+catalogue *at the base*, computed with the rating formula (``problem_points`` and its tables in
+``src/topology_by_example/open_problems.py``) *as it is at the base*, so re-rating a problem, or
+changing the weights, in the change that pays it gains nothing. It fails if
+
+* an award that exists at the base (by position in its file) pays a different amount now (its
+  ``points`` pin, the 0 of ``points_waived``, or its frozen ``legacy_points`` award). The one
+  exception is a reduction covered exactly by bonus events new in this change that name the
+  problem and credit the same contributor and model (how a one-sided award is reopened as a half);
+* a new award pays the wrong amount. A waived award (0) is always allowed. Otherwise, with
+  ``R`` the base rating and ``paid`` what earlier awards on the problem pay:
+
+  - a half award (one consistent direction, leaving the problem open) pays ``R // 2``;
+  - an award completing the problem (a ZFC proof or refutation, independence, the other
+    direction's consistency, or an equivalence) pays ``R - paid``, which must be positive;
+  - an equivalence award must merge the lower-rated of two problems that are both open at the
+    base (on a tie, the later-numbered one) into the other;
+
+  a problem absent from the base catalogue cannot be paid in the change that admits it;
+* a bonus event that exists at the base changes its points, or a new one has no note.
+
+New bonus events are owner-issued: each is listed prominently in the output. A base award
+without a pin (written before awards were pinned) counts as pinning the base catalogue's rating.
+Awards and bonuses deleted since the base are reported but do not fail the check.
+"""
+
+from __future__ import annotations
+
+import argparse
+import ast
+import json
+import subprocess
+import sys
+from pathlib import Path
+from typing import Any, Callable, Mapping
+
+import yaml
+
+sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "src"))
+
+from topology_by_example.open_problems import (  # noqa: E402
+    DEFAULT_SIDES,
+    FULL_SIDES,
+    HALF_SIDES,
+    half_points,
+    problem_points,
+)
+
+REPO_ROOT = Path(__file__).resolve().parents[1]
+SOLUTIONS = "data/open-problems/solutions"
+BONUSES = "data/open-problems/bonuses"
+CATALOGUE = "notes/open-problems-survey/catalogue.json"
+FORMULA_SOURCE = "src/topology_by_example/open_problems.py"
+
+Formula = Callable[[str, str], int]
+
+
+def awards_of(raw: Mapping[str, Any] | None) -> list[Mapping[str, Any]]:
+    """The awards in one solution file, in order."""
+    if not raw:
+        return []
+    if "awards" in raw:
+        return [{"problem_id": raw.get("problem_id"), **a} for a in raw.get("awards") or ()]
+    return [raw]
+
+
+def side_of(award: Mapping[str, Any]) -> str:
+    return str(award.get("side") or DEFAULT_SIDES.get(str(award.get("resolution")), "") or "?")
+
+
+def state_of(awards: list[Mapping[str, Any]]) -> str:
+    sides = {side_of(a) for a in awards if side_of(a) != "equivalent"}
+    if sides & FULL_SIDES or HALF_SIDES <= sides:
+        return "solved"
+    if any(side_of(a) == "equivalent" for a in awards):
+        return "merged"
+    return "half" if sides & HALF_SIDES else "open"
+
+
+def award_value(award: Mapping[str, Any], catalogue: Mapping[str, Any], *, single: bool) -> int | None:
+    """What an award pays, or ``None`` if it pins nothing."""
+    if award.get("points_waived") is True:
+        return 0
+    if award.get("points") is not None:
+        return award["points"]
+    if single:
+        return catalogue.get("legacy_points", {}).get(str(award.get("problem_id")))
+    return None
+
+
+def award(record: Mapping[str, Any], catalogue: Mapping[str, Any]) -> int | None:
+    """The award a single-award record pins, or ``None`` if it pins none."""
+    return award_value(record, catalogue, single=True)
+
+
+def base_formula(source: str | None) -> tuple[Formula, str]:
+    """The rating formula defined by ``source`` (``open_problems.py`` at the base): its
+    ``problem_points`` function with the module-level constant tables it reads. Falls back to the
+    working tree's formula when the base has no such definition."""
+    if source:
+        try:
+            tree = ast.parse(source)
+            keep: list[ast.stmt] = []
+            for node in tree.body:
+                if isinstance(node, ast.FunctionDef) and node.name == "problem_points":
+                    keep.append(node)
+                elif isinstance(node, (ast.Assign, ast.AnnAssign)):
+                    targets = node.targets if isinstance(node, ast.Assign) else [node.target]
+                    if all(isinstance(t, ast.Name) and t.id.isupper() for t in targets) and node.value is not None:
+                        try:
+                            ast.literal_eval(node.value)
+                        except ValueError:
+                            continue
+                        keep.append(node)
+            namespace: dict[str, Any] = {}
+            exec(compile(ast.Module(body=keep, type_ignores=[]), "<base formula>", "exec"), namespace)
+            if callable(namespace.get("problem_points")):
+                return namespace["problem_points"], "base"
+        except (SyntaxError, ValueError, TypeError):
+            pass
+    return problem_points, "working tree (the base defines no problem_points)"
+
+
+def rating(pid: str, catalogue: Mapping[str, Any], formula: Formula = problem_points) -> int | None:
+    """The award formula for ``pid`` in ``catalogue`` (``None`` if it has no such problem)."""
+    index = catalogue.get("_by_id")
+    if index is None:
+        index = {p["id"]: p for p in catalogue.get("problems", [])}
+        if isinstance(catalogue, dict):
+            catalogue["_by_id"] = index
+    p = index.get(pid)
+    if p is None:
+        return None
+    return formula(str(p.get("tier") or "B").strip(), p.get("difficulty", "unknown"))
+
+
+def _credit(x: Mapping[str, Any]) -> tuple[str, str]:
+    return (str(x.get("contributor") or "").strip(), str(x.get("model") or x.get("agent") or "").strip())
+
+
+def check(
+    base_records: Mapping[str, Mapping[str, Any]],
+    base_catalogue: Mapping[str, Any],
+    records: Mapping[str, Mapping[str, Any]],
+    catalogue: Mapping[str, Any],
+    *,
+    base_bonuses: Mapping[str, Mapping[str, Any]] | None = None,
+    bonuses: Mapping[str, Mapping[str, Any]] | None = None,
+    formula: Formula = problem_points,
+) -> tuple[list[str], list[str]]:
+    """Return (errors, notes) for records and bonuses keyed by file stem."""
+    errors, notes = [], []
+    base_bonuses, bonuses = base_bonuses or {}, bonuses or {}
+
+    def base_rating(pid: str) -> int | None:
+        return rating(pid, base_catalogue, formula)
+
+    # Bonuses: existing ones are immutable; new ones need a note and are reported.
+    new_bonuses = {k: v for k, v in bonuses.items() if k not in base_bonuses}
+    for stem in sorted(set(base_bonuses) - set(bonuses)):
+        notes.append(f"{stem}: bonus event removed since the base")
+    for stem, b in sorted(bonuses.items()):
+        if stem in base_bonuses:
+            if b.get("points") != base_bonuses[stem].get("points"):
+                errors.append(f"{stem}: bonus changed from {base_bonuses[stem].get('points')} to {b.get('points')}")
+            continue
+        if not str(b.get("note") or "").strip():
+            errors.append(f"{stem}: a new bonus event needs a note explaining why it exists")
+        notes.append(
+            f"NEW BONUS {stem}: {b.get('points')} points to {b.get('contributor')} "
+            f"({b.get('model') or b.get('agent') or 'no model'}) for {', '.join(b.get('problem_ids') or ()) or '-'}: "
+            f"{str(b.get('note') or '').strip()}"
+        )
+    # Reductions of existing awards that new bonuses cover, by (problem, contributor, model).
+    cover: dict[tuple[str, str, str], int] = {}
+    for b in new_bonuses.values():
+        for pid in b.get("problem_ids") or ():
+            key = (str(pid), *_credit(b))
+            cover[key] = cover.get(key, 0) + int(b.get("points") or 0)
+
+    for stem in sorted(set(base_records) - set(records)):
+        notes.append(f"{stem}: solution record removed since the base")
+    for stem, rec in sorted(records.items()):
+        now = awards_of(rec)
+        before = awards_of(base_records.get(stem))
+        single_now, single_before = len(now) == 1, len(before) == 1
+        if len(now) < len(before):
+            notes.append(f"{stem}: {len(before) - len(now)} award(s) removed since the base")
+        base_closed = state_of(before) in ("solved", "merged")
+        paid = 0
+        for i, a in enumerate(now):
+            label = stem if len(now) == 1 else f"{stem} award {i + 1}"
+            value = award_value(a, catalogue, single=single_now)
+            if i < len(before):
+                was = award_value(before[i], base_catalogue, single=single_before)
+                base_unpinned = was is None
+                if was is None:
+                    # Recorded before awards were pinned: it earned the base catalogue's rating.
+                    was = base_rating(stem)
+                if value is None and base_unpinned and stem not in base_catalogue.get("legacy_points", {}):
+                    # Merged unpinned (its pull request predates pinning): allowed, never silent.
+                    notes.append(f"{label}: unpinned on the base and still unpinned; pin it at {was} points")
+                elif value != was:
+                    key = (stem, *_credit(a))
+                    if value is not None and was is not None and value < was and cover.get(key, 0) == was - value:
+                        notes.append(f"{label}: award reduced from {was} to {value}, the difference re-issued "
+                                     "as a bonus to the same contributor and model")
+                        cover[key] = 0
+                    else:
+                        errors.append(f"{label}: pinned award changed from {was} to {value}")
+                if _credit(a) != _credit(before[i]):
+                    # Allowed (a maintainer's decision), but never silent.
+                    (old_c, old_m), (new_c, new_m) = _credit(before[i]), _credit(a)
+                    notes.append(f"{label}: credit changed from {old_c} ({old_m}) to {new_c} ({new_m}) "
+                                 f"at {value} points")
+                paid += value or 0
+                continue
+            paid_before, paid = paid, paid + (value or 0)
+            if state_of(now[:i]) in ("solved", "merged") or base_closed:
+                errors.append(f"{label}: the problem was already closed before this award")
+                continue
+            if a.get("points_waived") is True:
+                if a.get("points") not in (None, 0):
+                    errors.append(f"{label}: a waived award must pin 0 points")
+                continue
+            if single_now and not before and stem in base_catalogue.get("legacy_points", {}):
+                expected, kind = base_catalogue["legacy_points"][stem], "the frozen legacy award"
+            else:
+                r = base_rating(stem)
+                if r is None:
+                    errors.append(f"{label}: problem is not in the base catalogue, so it has no rating to pin")
+                    continue
+                if side_of(a) in HALF_SIDES and state_of(now[: i + 1]) == "half":
+                    expected, kind = half_points(r), f"a half award (half of {r}, rounded down)"
+                elif paid_before:
+                    expected, kind = r - paid_before, f"the completing award ({r} minus {paid_before} paid)"
+                    if expected <= 0:
+                        errors.append(f"{label}: the base rating {r} does not exceed the {paid_before} "
+                                      "already paid, so nothing remains to pay")
+                        continue
+                else:
+                    expected, kind = r, "a full award"
+                if side_of(a) == "equivalent":
+                    errors += _check_equivalence(stem, label, a, base_records, base_catalogue, base_rating)
+            if value != expected:
+                errors.append(f"{label}: new award pins {value} points; as {kind} the base catalogue rates it "
+                              f"{expected}")
+    for (pid, contributor, model), left in sorted(cover.items()):
+        if left:
+            notes.append(f"{pid}: {left} bonus point(s) to {contributor} ({model}) reduce no existing award")
+    return errors, notes
+
+
+def _check_equivalence(stem, label, award, base_records, base_catalogue, base_rating) -> list[str]:
+    errors = []
+    target = str(award.get("equivalent_to") or "").strip()
+    ours, theirs = base_rating(stem), base_rating(target)
+    if theirs is None:
+        return [f"{label}: equivalent_to {target!r} is not in the base catalogue"]
+    if state_of(awards_of(base_records.get(target))) in ("solved", "merged"):
+        errors.append(f"{label}: {target} is already closed at the base; record an ordinary solution instead")
+    if ours is not None and (ours > theirs or (ours == theirs and stem < target)):
+        errors.append(
+            f"{label}: an equivalence merges the lower-rated problem (on a tie, the later-numbered); "
+            f"{stem} is rated {ours} and {target} {theirs}, so record it on {target}"
+        )
+    return errors
+
+
+def _git(*args: str) -> str:
+    return subprocess.run(["git", *args], cwd=REPO_ROOT, check=True, capture_output=True,
+                          text=True).stdout
+
+
+def _read_yaml_dir(ref: str, directory: str) -> dict[str, dict[str, Any]]:
+    paths = [p for p in _git("ls-tree", "--name-only", ref, f"{directory}/").split() if p.endswith(".yaml")]
+    if not paths:
+        return {}
+    # One `git cat-file --batch` process reads every blob.
+    out = subprocess.run(["git", "cat-file", "--batch"], cwd=REPO_ROOT, check=True, capture_output=True,
+                         input="".join(f"{ref}:{p}\n" for p in paths).encode()).stdout
+    records, pos = {}, 0
+    for path in paths:
+        header_end = out.index(b"\n", pos)
+        size = int(out[pos:header_end].split()[2])
+        blob = out[header_end + 1:header_end + 1 + size]
+        pos = header_end + 1 + size + 1
+        records[Path(path).stem] = yaml.safe_load(blob.decode("utf-8")) or {}
+    return records
+
+
+def load_base(ref: str) -> tuple[dict[str, dict[str, Any]], dict[str, Any], dict[str, dict[str, Any]], str | None]:
+    catalogue = json.loads(_git("show", f"{ref}:{CATALOGUE}"))
+    try:
+        source = _git("show", f"{ref}:{FORMULA_SOURCE}")
+    except subprocess.CalledProcessError:
+        source = None
+    return _read_yaml_dir(ref, SOLUTIONS), catalogue, _read_yaml_dir(ref, BONUSES), source
+
+
+def _read_local(directory: str) -> dict[str, dict[str, Any]]:
+    return {
+        p.stem: yaml.safe_load(p.read_text(encoding="utf-8")) or {}
+        for p in sorted((REPO_ROOT / directory).glob("*.yaml"))
+    }
+
+
+def load_working_tree() -> tuple[dict[str, dict[str, Any]], dict[str, Any], dict[str, dict[str, Any]]]:
+    catalogue = json.loads((REPO_ROOT / CATALOGUE).read_text(encoding="utf-8"))
+    return _read_local(SOLUTIONS), catalogue, _read_local(BONUSES)
+
+
+def main(argv: list[str] | None = None) -> int:
+    ap = argparse.ArgumentParser(description=__doc__.splitlines()[0])
+    ap.add_argument("--base", required=True, help="git ref to compare against (e.g. the PR base)")
+    args = ap.parse_args(argv)
+    base_records, base_catalogue, base_bonuses, source = load_base(args.base)
+    records, catalogue, bonuses = load_working_tree()
+    formula, origin = base_formula(source)
+    print(f"Rating formula: {origin}.")
+    errors, notes = check(base_records, base_catalogue, records, catalogue,
+                          base_bonuses=base_bonuses, bonuses=bonuses, formula=formula)
+    for line in notes:
+        print(f"note: {line}")
+    for line in errors:
+        print(f"error: {line}")
+    if errors:
+        print(f"{len(errors)} solution award(s) or bonus(es) not pinned correctly against {args.base}.")
+        return 1
+    print(f"All solution awards and bonuses are pinned consistently with {args.base}.")
+    return 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())

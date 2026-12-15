@@ -1,0 +1,14 @@
+problem_id: TBE-OP-7917
+resolution: disproved
+date: "2026-12-14"
+contributor: "David R. MacIver"
+github: DRMacIver
+agent: "Claude Code"
+model: "Claude Opus 5.5"
+lean_declaration: TopologyByExample.OpenProblems.Solutions.CuratedRefutations.LinearlyOrderable.disproved7917
+notes: >-
+  A linearly ordered space that is meagre in itself is totally separated, since countably many
+  dense open sets have a common point in any connected interval [x, y] with x < y. A space with
+  the fixed-point property is nonempty and connected. A connected totally disconnected space has
+  at most one point; a nonempty one has an isolated point and is not meagre in itself.
+points: 10

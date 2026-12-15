@@ -9,3 +9,4 @@ lean_declaration: TopologyByExample.OpenProblems.Solutions.PerfectNormalSequence
 notes: >-
   In a radial space with Gδ point closures, radial convergence gives ordinary sequences
   approaching each point in the closure. This implies sequentiality.
+points: 20

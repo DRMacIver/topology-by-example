@@ -51,6 +51,7 @@ import TopologyByExample.Theorems.CocountableTopology
 import TopologyByExample.Theorems.CofiniteTopology
 import TopologyByExample.Theorems.CoherentOpenUnion
 import TopologyByExample.Theorems.CollectionwiseNormal
+import TopologyByExample.Theorems.CompactAbelian.ProductChars
 public import TopologyByExample.Theorems.CompactHausdorffProperties
 import TopologyByExample.Theorems.CompactPathlessCone
 import TopologyByExample.Theorems.CompactnessVariants
@@ -105,6 +106,9 @@ import TopologyByExample.Theorems.PSpaces
 import TopologyByExample.Theorems.PSpacesPermanence
 import TopologyByExample.Theorems.Paracompactness
 import TopologyByExample.Theorems.PolishBiconnectedDispersion
+import TopologyByExample.Theorems.PolishBiconnectedVL.JumpStrip
+import TopologyByExample.Theorems.PolishBiconnectedVL.MarkedPoints
+import TopologyByExample.Theorems.PolishBiconnectedVL.Suspension
 import TopologyByExample.Theorems.PolishSpacesBrouwerDim
 import TopologyByExample.Theorems.PolishSpacesExamples
 import TopologyByExample.Theorems.PolishSpacesProperties
@@ -114,6 +118,7 @@ import TopologyByExample.Theorems.PrueferPart01
 import TopologyByExample.Theorems.RayExtensions
 import TopologyByExample.Theorems.Realcompact
 import TopologyByExample.Theorems.RearrangementNumber.Riemann
+import TopologyByExample.Theorems.RegularOpenAlgebra
 import TopologyByExample.Theorems.Separation
 import TopologyByExample.Theorems.SeparationQuotient
 import TopologyByExample.Theorems.SeparationVariants
@@ -729,10 +734,10 @@ private theorem factVNDVDSTTC575 : TopologyByExample.SequentiallyDiscreteSpace (
   propLogicWZFWVUAVDWQS _ _ _ factUAMXKSPRCM6K Shared01.fact5TZXO4HW4DPB («conditional_rule.sum-sequentially-discrete» (X := (WithDiscreteTopology ℝ)) (Y := (Ultrafilter ℕ)))
 private theorem factGZG5TBGORS2N : ¬(TopologyByExample.CountablyTightSpace (sp7EF4QGBWQNDY)) :=
   propLogicEORSNBC7IGRK _ _ _ Shared01.factWGMODQAWHN36 («conditional_rule.sum-countable-tightness» (X := (WithDiscreteTopology ℝ)) (Y := (Ultrafilter ℕ)))
-private theorem factEE4XTPGQHVGX : TopologyByExample.PSpace (WithDiscreteTopology ℝ) :=
-  propLogic2ONNXVYZFURY _ _ factK3FZUPELK5WB (fun _ ↦ «conditional_rule.discrete-implies-p-space» (X := (WithDiscreteTopology ℝ)))
+private theorem fact3K75A7Z5AE6E : TopologyByExample.ScatteredSpace (WithDiscreteTopology ℝ) :=
+  propLogic2ONNXVYZFURY _ _ factK3FZUPELK5WB (fun _ ↦ «conditional_rule.discrete-implies-scattered» (X := (WithDiscreteTopology ℝ)))
 private theorem factKY7ANXZKGKXX : TopologyByExample.AnticompactSpace (WithDiscreteTopology ℝ) :=
-  propLogicNA4FZDH3CX7X _ _ _ factEE4XTPGQHVGX factKREAG4TBOH5B (fun _ _ ↦ «conditional_rule.p-space-t1-implies-anticompact» (X := (WithDiscreteTopology ℝ)))
+  propLogicZ5QG5UVBVFQI _ _ _ factUAMXKSPRCM6K fact3K75A7Z5AE6E (fun _ _ ↦ «conditional_rule.sequentially-discrete-scattered-implies-anticompact» (X := (WithDiscreteTopology ℝ)))
 private theorem fact5ELGO7R2EW5K : TopologyByExample.CWComplexSpace (WithDiscreteTopology ℝ) :=
   propLogicOVQ5B3QYRHE2 _ _ factK3FZUPELK5WB (fun _ ↦ «conditional_rule.discrete-implies-cw-complex» (X := (WithDiscreteTopology ℝ)))
 private theorem factDIOKLRLTZZ7P : SequentialSpace (WithDiscreteTopology ℝ) :=

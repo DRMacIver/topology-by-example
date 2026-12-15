@@ -1,0 +1,6 @@
+---
+value: true
+status: lean
+lean: TopologyByExample.BetaNWithOpenPoint.fSpace
+---
+Let $U$ and $V$ be disjoint cozero sets, and suppose $x$ lies in the closure of both. The set $\{r\}$ is open, so $x \ne r$ unless $r$ lies in both, which is impossible. So $x$ is a point $y$ of $\beta\mathbb{N}$. The traces of $U$ and $V$ on $\beta\mathbb{N}$ are disjoint cozero sets of $\beta\mathbb{N}$, which is extremally disconnected, so their closures in $\beta\mathbb{N}$ are disjoint. If $y \notin \{p, q\}$, then $y$ lies in the closure of the trace of each of $U$ and $V$: an open set of $\beta\mathbb{N}$ around $y$ that misses $p$ and $q$ is also open in the space. This is a contradiction. If $y \in \{p, q\}$, then, since a continuous function takes equal values at $p$, $q$ and $r$, each of $U$ and $V$ contains $p$, $q$ and $r$ or none of them. They cannot both contain them. If $U$ does, then it is a neighbourhood of $y$ missing $V$, contradicting $y \in \overline{V}$, and likewise for $V$. If neither does, then $r \notin U$ and $r \notin V$, and then $y$ lies in the closure of the trace of each: an open set $W$ of $\beta\mathbb{N}$ around $y$ becomes open in the space after adding $r$, and the resulting open set meets $U$ at a point other than $r$. This is again a contradiction. $\blacksquare$

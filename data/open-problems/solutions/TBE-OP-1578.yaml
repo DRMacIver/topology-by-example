@@ -14,3 +14,4 @@ notes: >-
   component. A coarsening using continuous characters then forces its powers to have compact
   closure. The section in Question 5.26(a) would give the forbidden embedding. Claude Opus 5.5
   reviewed the Lean proof.
+points: 60

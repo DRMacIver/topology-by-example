@@ -9,3 +9,4 @@ lean_declaration: TopologyByExample.OpenProblems.Solutions.HereditaryCovering.op
 notes: >-
   The coarser metrizable topology agrees with the original topology on every compact
   piece. A countable cover by such pieces gives a countable network.
+points: 10
