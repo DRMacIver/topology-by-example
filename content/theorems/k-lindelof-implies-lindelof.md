@@ -1,19 +1,25 @@
 ---
-name: '$k$-Lindelöf spaces are Lindelöf'
+name: A space that is k-Lindelöf is Lindelöf
 kind: implication
-hypotheses: [k-lindelof]
+hypotheses:
+- k-lindelof
 conclusion: lindelof
 status: lean
 lean: TopologyByExample.ForbiddenTriples.k2_1
-lean_proof: "Classical.byContradiction (@TopologyByExample.ForbiddenTriples.k2_1 _ _ h1)"
+lean_proof: Classical.byContradiction (fun hn ↦ @TopologyByExample.ForbiddenTriples.k2_1 _ _ h1 hn)
 ---
 ## Statement
 
-$k$-Lindelöf spaces are Lindelöf.
+If a space $X$ [is k-Lindelöf](../properties/k-lindelof.md), then $X$ [is Lindelöf](../properties/lindelof.md).
 
 ## Proof
 
-Consider an open cover with no finite subcover. The finite unions of its members are proper open
-sets. Every compact set is contained in one of these unions, so they form a $k$-cover. Take a
-countable subfamily which is still a $k$-cover. It covers all singletons. Writing each selected
-union as a union of finitely many original members gives a countable subcover. $\blacksquare$
+Let $\mathcal U$ be an open cover of $X$. If it has a finite subcover
+there is nothing to prove. Otherwise all finite unions of members of
+$\mathcal U$ are proper open sets. They form a $k$-cover since each
+compact set is covered by finitely many members of $\mathcal U$.
+
+By the $k$-Lindelöf property, countably many of these unions form a
+$k$-cover. They cover $X$ since each singleton is compact. Writing each
+chosen union as a union of finitely many members of $\mathcal U$ gives
+a countable subcover of $\mathcal U$. $\blacksquare$

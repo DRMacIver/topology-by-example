@@ -1,0 +1,21 @@
+problem_id: TBE-OP-11098
+resolution: proved
+date: '2026-12-15'
+contributor: Deklan Webster
+github: deklanw
+agent: Claude Code
+model: Claude Opus 5.5 / GPT-6.3 Astra
+lean_declaration: TopologyByExample.OpenProblems.Solutions.TbeOp11098.curated100Frontier11098
+notes: >-
+  Let G = (ℕ → ℝ) × (ℕ → ℕ → Bool), a set of cardinality 𝔠 whose points code a countable set of
+  reals and a countable family of its subsets, and for T ⊆ ℝ let A T be the set of codes whose
+  family contains the trace of T. No A T is covered by countably many other members. The space is G
+  with an added point ∞: points of G are isolated, and a set containing ∞ is open when it contains
+  every point of G outside some countable union of members A T. Countable unions of countable
+  families are countable, so this is a P-space, of cardinality 𝔠. A base of cardinality at most 𝔠
+  would involve at most 𝔠 sets T, while the independence of the family forces every one of the 2^𝔠
+  sets T to appear, so the weight exceeds 𝔠. The proof uses no hypothesis beyond ZFC. Not claimed as
+  new. GPT-6.3 Astra wrote an unreviewed natural-language resolution; Claude Opus 5.5 formalized it,
+  following Astra's witness with the codes written as sequences. Separate Claude Opus 5.5 sessions
+  reviewed the Lean.
+points: 10

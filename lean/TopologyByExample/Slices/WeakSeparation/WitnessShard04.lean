@@ -31,6 +31,7 @@ public import TopologyByExample.Spaces.CWWildOrbits
 public import TopologyByExample.Spaces.CoherentFan
 public import TopologyByExample.Spaces.CollapsedBernstein
 public import TopologyByExample.Spaces.CollapsedSpine
+public import TopologyByExample.Spaces.FixedPointPseudocircle
 public import TopologyByExample.Spaces.LeftRay
 public import TopologyByExample.Spaces.LongCircle
 public import TopologyByExample.Spaces.LongRay
@@ -43,6 +44,8 @@ public import TopologyByExample.Spaces.NovakSpace
 public import TopologyByExample.Spaces.OddEven
 public import TopologyByExample.Spaces.OpenNatBernsteinIndiscrete
 public import TopologyByExample.Spaces.Plane
+public import TopologyByExample.Spaces.Presentation.Cells
+public import TopologyByExample.Spaces.Presentation.ConeHomology
 public import TopologyByExample.Spaces.RankExtension
 public import TopologyByExample.Spaces.RayExtensionBernsteinCone
 import TopologyByExample.Theorems.AlexandrovSpaces
@@ -60,12 +63,14 @@ import TopologyByExample.Theorems.CollectionwiseNormal
 import TopologyByExample.Theorems.CompactAbelian.ProductChars
 public import TopologyByExample.Theorems.CompactHausdorffProperties
 import TopologyByExample.Theorems.CompactPathlessCone
+import TopologyByExample.Theorems.CompactTests
 import TopologyByExample.Theorems.CompactnessVariants
 import TopologyByExample.Theorems.CompletelyNormalCoherent
 import TopologyByExample.Theorems.ConeIntegers
 import TopologyByExample.Theorems.Connectedness
 import TopologyByExample.Theorems.ConnectednessExtremes
 import TopologyByExample.Theorems.CountableDispersionSet
+import TopologyByExample.Theorems.CoverGames
 import TopologyByExample.Theorems.DenseFilterExpansion
 import TopologyByExample.Theorems.DiamondScatteredQuotient
 import TopologyByExample.Theorems.Disconnectedness
@@ -252,8 +257,13 @@ private theorem factJ5OBWX7UXVBU : ¬(TopologyByExample.KCSpace TopologyByExampl
   propLogicHSOW4744KAQM _ _ factBIGEAK4QRXVN (fun _ ↦ «conditional_rule.kc-implies-unique-sequential-limits» (X := (TopologyByExample.LeftRay)))
 private theorem fact5GAR4EZJFTEI : ¬(TopologyByExample.KCSpace (sp4RXA4TCX2DP4)) :=
   propLogicEORSNBC7IGRK _ _ _ factJ5OBWX7UXVBU («conditional_rule.sum-kc-space» (X := (TopologyByExample.MultiFan)) (Y := (TopologyByExample.LeftRay)))
+private theorem factAEV54GOWCKX6 : FirstCountableTopology TopologyByExample.LeftRay := TopologyByExample.LeftRay.instFirstCountableTopology
+private theorem factK7GAQVN32UXF : FrechetUrysohnSpace TopologyByExample.LeftRay :=
+  propLogic2ONNXVYZFURY _ _ factAEV54GOWCKX6 (fun _ ↦ «conditional_rule.first-countable-implies-frechet-urysohn» (X := (TopologyByExample.LeftRay)))
+private theorem factI73VGRBNKIWV : ¬(TopologyByExample.CompactTests.KThree TopologyByExample.LeftRay) :=
+  propLogicHSOW4744KAQM _ _ factGJ5MD4BI2QBN (fun _ ↦ «conditional_rule.k3-space-implies-t1» (X := (TopologyByExample.LeftRay)))
 private theorem factSJ5USQ2PO6LZ : ¬(TopologyByExample.KCSquare TopologyByExample.LeftRay) :=
-  propLogicBTI3WTX5LYSO _ _ factJ5OBWX7UXVBU (fun _ ↦ «conditional_rule.kc-square-implies-kc» (X := (TopologyByExample.LeftRay)))
+  propLogic35ABAMOZBBM3 _ _ _ factK7GAQVN32UXF factI73VGRBNKIWV (fun _ _ ↦ «conditional_rule.frechet-urysohn-kc-square-implies-k3-space» (X := (TopologyByExample.LeftRay)))
 private theorem factOJFY4X4C2CQI : ¬(TopologyByExample.KCSquare (sp4RXA4TCX2DP4)) :=
   propLogicEORSNBC7IGRK _ _ _ factSJ5USQ2PO6LZ («conditional_rule.sum-kc-square» (X := (TopologyByExample.MultiFan)) (Y := (TopologyByExample.LeftRay)))
 private theorem factIECNEGSEAZFF : ¬(T2Space TopologyByExample.LeftRay) :=
@@ -272,21 +282,18 @@ private theorem factH6ZNC4VBGGY5 : CountablyCompactSpace TopologyByExample.LeftR
   propLogicOVQ5B3QYRHE2 _ _ factOWYSFIRM4LL2 (fun _ ↦ «conditional_rule.sequentially-compact-implies-countably-compact» (X := (TopologyByExample.LeftRay)))
 private theorem factT2N3RNKFKSCV : CountablyCompactSpace (sp4RXA4TCX2DP4) :=
   propLogicWZFWVUAVDWQS _ _ _ Shared00.factRL2Z4GLIPFLY factH6ZNC4VBGGY5 («conditional_rule.sum-countably-compact» (X := (TopologyByExample.MultiFan)) (Y := (TopologyByExample.LeftRay)))
-private theorem factG5TDJPOBY7QI : ¬(SecondCountableTopology TopologyByExample.LeftRay) :=
-  propLogicBTI3WTX5LYSO _ _ fact64MQWRSFSWGQ (fun _ ↦ «conditional_rule.second-countable-implies-lindelof» (X := (TopologyByExample.LeftRay)))
-private theorem factPJMJZLMYKFFJ : ¬(Finite TopologyByExample.LeftRay) :=
-  propLogicHSOW4744KAQM _ _ factG5TDJPOBY7QI (fun _ ↦ «conditional_rule.finite-implies-second-countable» (X := (TopologyByExample.LeftRay)))
+private theorem factEL6U75YJN6HZ : ¬(TopologyByExample.CoverGames.CountableSubcover .omega TopologyByExample.LeftRay) :=
+  propLogicBTI3WTX5LYSO _ _ fact64MQWRSFSWGQ (fun h1 ↦ «conditional_rule.omega-lindelof-implies-lindelof» (X := (TopologyByExample.LeftRay)) (h1 := h1))
+private theorem factMKQMJF3S5GA7 : TopologyByExample.HasNontrivialConvergentSequence TopologyByExample.LeftRay :=
+  propLogicJUQLCPGMEUV3 _ _ _ factOWYSFIRM4LL2 factEL6U75YJN6HZ (fun h1 _ ↦ «conditional_rule.not-has-nontrivial-convergent-sequence-sequentially-compact-implies-omega-lindelof» (X := (TopologyByExample.LeftRay)) (h1 := h1))
 private theorem factBUPY3TZE5AD4 : ¬(TopologyByExample.AnticompactSpace TopologyByExample.LeftRay) :=
-  propLogicT6Q6UI2ZKA6R _ _ _ factOWYSFIRM4LL2 factPJMJZLMYKFFJ (fun _ _ ↦ «conditional_rule.anticompact-sequentially-compact-implies-finite» (X := (TopologyByExample.LeftRay)))
+  propLogic2LID34P6SCUI _ _ factMKQMJF3S5GA7 (fun _ ↦ «conditional_rule.anticompact-implies-no-injective-convergent-sequence» (X := (TopologyByExample.LeftRay)))
 private theorem factDY4QXO5IQN6H : ¬(TopologyByExample.AnticompactSpace (sp4RXA4TCX2DP4)) :=
   propLogicEORSNBC7IGRK _ _ _ factBUPY3TZE5AD4 («conditional_rule.sum-anticompact» (X := (TopologyByExample.MultiFan)) (Y := (TopologyByExample.LeftRay)))
 private theorem factJDPVFRKDNQHF : ¬(LocallyCompactSpace (sp4RXA4TCX2DP4)) :=
   propLogic6LDRQV7FJAA5 _ _ _ Shared00.factQZVQ47GSFBXK («conditional_rule.sum-locally-compact» (X := (TopologyByExample.MultiFan)) (Y := (TopologyByExample.LeftRay)))
 private theorem factWBSJ746DXXGA : ¬(TopologyByExample.CoherentSpace (sp4RXA4TCX2DP4)) :=
   propLogic6LDRQV7FJAA5 _ _ _ Shared00.factXAM3DCKAGOBR («conditional_rule.sum-coherent» (X := (TopologyByExample.MultiFan)) (Y := (TopologyByExample.LeftRay)))
-private theorem factAEV54GOWCKX6 : FirstCountableTopology TopologyByExample.LeftRay := TopologyByExample.LeftRay.instFirstCountableTopology
-private theorem factK7GAQVN32UXF : FrechetUrysohnSpace TopologyByExample.LeftRay :=
-  propLogic2ONNXVYZFURY _ _ factAEV54GOWCKX6 (fun _ ↦ «conditional_rule.first-countable-implies-frechet-urysohn» (X := (TopologyByExample.LeftRay)))
 private theorem factFSJZ63YF757Q : SequentialSpace TopologyByExample.LeftRay :=
   propLogic2ONNXVYZFURY _ _ factK7GAQVN32UXF (fun _ ↦ «conditional_rule.frechet-urysohn-implies-sequential» (X := (TopologyByExample.LeftRay)))
 private theorem factEYSYIIM3EDD6 : SequentialSpace (sp4RXA4TCX2DP4) :=

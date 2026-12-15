@@ -46,6 +46,7 @@ public import TopologyByExample.Spaces.DomainTheoryFrontierSpaces
 public import TopologyByExample.Spaces.DomainTheorySpaces
 public import TopologyByExample.Spaces.EitherOr
 public import TopologyByExample.Spaces.FiniteSupportOrdinalPower
+public import TopologyByExample.Spaces.FixedPointPseudocircle
 public import TopologyByExample.Spaces.FranklinRajagopalanPowerNormal
 public import TopologyByExample.Spaces.FranklinRajagopalanSums
 public import TopologyByExample.Spaces.Helly
@@ -62,6 +63,8 @@ public import TopologyByExample.Spaces.NovakProperties
 public import TopologyByExample.Spaces.OmegaOne
 public import TopologyByExample.Spaces.OmegaOnePower
 import TopologyByExample.Spaces.OrdinalSupportHomeo
+public import TopologyByExample.Spaces.Presentation.Cells
+public import TopologyByExample.Spaces.Presentation.ConeHomology
 public import TopologyByExample.Spaces.RigidContinuumCube
 import TopologyByExample.Spaces.ScottArensBernsteinSpace
 public import TopologyByExample.Spaces.SplitIntervalPseudoArc

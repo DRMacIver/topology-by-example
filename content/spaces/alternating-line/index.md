@@ -8,7 +8,7 @@ lean:
   type: TopologyByExample.AlternatingLine.Space
   module: TopologyByExample.Spaces.AlternatingLine
 references:
-  - {source: pikul-locally-ordered, locator: "Example 2.5, pp. 117–118", note: "A variant with different interval endpoints."}
+  - {source: pikul-2020-locally-ordered, locator: "Example 2.5, pp. 117–118", note: "A variant with different interval endpoints."}
 forms:
   subject: the space of isolated points alternating with intervals
 ---

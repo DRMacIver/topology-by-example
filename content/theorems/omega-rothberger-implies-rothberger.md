@@ -1,29 +1,33 @@
 ---
-name: '$\omega$-Rothberger spaces are Rothberger'
+name: A space that is ω-Rothberger is Rothberger
 kind: implication
-hypotheses: [omega-rothberger]
+hypotheses:
+- omega-rothberger
 conclusion: rothberger
 status: lean
-lean: TopologyByExample.CoverGames.rothberger_of_omega
+lean: TopologyByExample.ForbiddenTriples.k13_4
+lean_proof: Classical.byContradiction (fun hn ↦ @TopologyByExample.ForbiddenTriples.k13_4 _ _ h1 hn)
 ---
 ## Statement
 
-Every [$\omega$-Rothberger](../properties/omega-rothberger.md) space
-is [Rothberger](../properties/rothberger.md).
+If a space $X$ [is ω-Rothberger](../properties/omega-rothberger.md), then $X$ [is Rothberger](../properties/rothberger.md).
 
 ## Proof
 
-Let $(\mathcal U_n)$ be a sequence of open covers. On the empty
-space arbitrary selections suffice. Otherwise split the indices into
-countably many infinite blocks. For each block consider the family of
-all unions obtained by choosing one member from each cover in the block.
+Let $(\mathcal U_i)_{i\in\mathbb N}$ be a sequence of nonempty open covers
+of $X$. Partition $\mathbb N$ into disjoint infinite sets $I_0,I_1,\dots$.
+For each $n$ let $\mathcal V_n$ consist of the unions
+$$
+\bigcup_{i\in J}U_i,\qquad J\subseteq I_n\text{ finite},\quad U_i\in\mathcal U_i.
+$$
+Every finite subset of $X$ lies in one such union. Assign its points
+distinct indices in $I_n$ and choose from each corresponding cover a
+member containing the assigned point.
 
-If any such union is the whole space, keep those choices and fill the
-other blocks arbitrarily. Otherwise each family is an $\omega$-cover.
-Indeed, assign each point of a given finite set to a different index of
-the block, choose a member containing it at that index and make arbitrary
-choices elsewhere in the block. The resulting union contains the finite set.
-
-Now select one union per block so that these unions form an $\omega$-cover.
-The choices realising those unions give one member per original cover and
-cover the whole space. $\blacksquare$
+If some such union equals $X$, use the choices in that union and choose
+arbitrarily at the remaining indices. Otherwise the $\mathcal V_n$ are
+$\omega$-covers, so choose one union from each to form an $\omega$-cover.
+For each chosen union fix a representation as above and use the
+corresponding choices $U_i$. These choices are compatible since the
+$I_n$ are disjoint. They already cover $X$ since every singleton lies
+in a chosen union. Choose arbitrarily from each unused cover. $\blacksquare$

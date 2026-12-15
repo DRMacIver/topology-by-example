@@ -1,13 +1,19 @@
 problem_id: TBE-OP-10488
 resolution: proved
 date: '2026-12-15'
-contributor: David R. MacIver
-github: DRMacIver
-agent: Codex
-model: GPT-6
-lean_declaration: TopologyByExample.OpenProblems.Solutions.RadialChains.op10488
-points: 10
+contributor: Deklan Webster
+github: deklanw
+agent: Claude Code
+model: Claude Opus 5.5 / GPT-6.3 Astra
+lean_declaration: TopologyByExample.OpenProblems.Solutions.TbeOp10488.curated100Frontier10488
 notes: >-
-  In a hereditarily connected space all open sets are comparable. Each point
-  therefore has a well-ordered decreasing neighbourhood base.
-  The Scott space of ω₁ + 1 is Noetherian and radial but lacks countable tightness.
+  ω₁ + 1, the countable ordinals with a top point, whose open sets are the upper sets that are empty
+  or contain a countable ordinal. Every subset is compact, since its least element lies in some
+  member of a cover, which then contains the whole subset; so the space is Noetherian. A point in
+  the closure of a set A is the limit of A indexed by its own well-order, so the space is radial.
+  The countable ordinals form a sequentially closed set that is not closed, since a sequence of
+  countable ordinals is bounded by a countable ordinal, so the space is not sequential. The proof
+  uses no hypothesis beyond ZFC. Not claimed as new. GPT-6.3 Astra wrote an unreviewed
+  natural-language resolution; Claude Opus 5.5 formalized it, following Astra's witness with a
+  simpler radiality argument. Separate Claude Opus 5.5 sessions reviewed the Lean.
+points: 10

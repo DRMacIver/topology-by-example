@@ -3,7 +3,7 @@ value: false
 status: lean
 lean: TopologyByExample.AlternatingLine.not_locallyOrderable
 references:
-  - {source: pikul-locally-ordered, locator: "Example 2.5, pp. 117–118"}
+  - {source: pikul-2020-locally-ordered, locator: "Example 2.5, pp. 117–118"}
 ---
 Suppose a neighbourhood $Y$ of $0$ carries a linear order $\prec$
 inducing its topology. Choose $\delta>0$ with

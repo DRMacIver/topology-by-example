@@ -1,28 +1,38 @@
 ---
-name: 'Markov $k$-Rothberger spaces are hemicompact'
+name: A space that is Markov k-Rothberger is hemicompact
 kind: implication
-hypotheses: [markov-k-rothberger]
+hypotheses:
+- markov-k-rothberger
 conclusion: hemicompact
 status: lean
 lean: TopologyByExample.ForbiddenTriples.k1_2
-lean_proof: "Classical.byContradiction (@TopologyByExample.ForbiddenTriples.k1_2 _ _ h1)"
+lean_proof: Classical.byContradiction (fun hn ↦ @TopologyByExample.ForbiddenTriples.k1_2 _ _ h1 hn)
 ---
 ## Statement
 
-Markov $k$-Rothberger spaces are hemicompact.
+If a space $X$ [is Markov k-Rothberger](../properties/markov-k-rothberger.md), then $X$ [is hemicompact](../properties/hemicompact.md).
 
 ## Proof
 
-The constant sequence $X$ suffices if $X$ is compact. Otherwise $k$-covers exist. For each $n$ let
-$S_n$ be the intersection of all responses the winning strategy can make at turn $n$. Every compact
-set lies in some $S_n$. Indeed, if a compact set escaped each $S_n$, one could play at each turn a
-cover provoking a response which misses part of that set. The Markov condition makes these plays
-compatible.
+If $X$ is compact, take $K_n=X$ for every $n$. Otherwise fix a winning
+Markov strategy for the second player. Let $S_n$ be the intersection of
+its responses to all $k$-covers on turn $n$.
 
-Each $S_n$ is contained in a compact set. To see this, the intersection of all open supersets of a
-compact set $K$ is compact, since a finite union of open sets covering $K$ covers that intersection
-too. If no compact set contained $S_n$, each compact $K$ would therefore have an open superset
-missing a point of $S_n$. All such open sets would form a $k$-cover with no possible response at
-turn $n$.
+*Every compact set lies in some $S_n$.* Suppose a compact set $C$ were
+contained in none of them. On each turn $n$ the first player could then
+present a cover whose response fails to contain $C$. Earlier moves cannot
+affect that response, so no selected set would contain $C$.
 
-Choose a compact superset of each $S_n$. The resulting sequence is cofinal. $\blacksquare$
+*Each $S_n$ lies in a compact set.* For a compact set $C$, let $C^*$ be
+the intersection of all open sets containing $C$. This set is compact.
+Indeed, given a cover of $C^*$ by open sets of $X$, finitely many cover
+$C$. Their union is open and contains $C$, so it contains $C^*$.
+
+If $S_n$ lay in no compact set, then for each compact $C$ some point of
+$S_n$ would lie outside $C^*$. Thus $C$ would have an open superset
+missing a point of $S_n$. All open sets missing at least one point of
+$S_n$ would form a $k$-cover. Yet the response to this cover on turn $n$
+must contain $S_n$, a contradiction.
+
+Choose a compact $K_n$ containing $S_n$ for each $n$. Every compact
+subset of $X$ then lies in some $K_n$. $\blacksquare$

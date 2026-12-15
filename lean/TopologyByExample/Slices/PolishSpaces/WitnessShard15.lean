@@ -1812,8 +1812,12 @@ private theorem factUHQK6CSFGWDX : ¬(∃ o : LinearOrder (spU72OM5E27KIY), @Ord
   exact h1374
 private theorem factOYZWRYS2WN6W : ¬(TopologyByExample.DimAtMostOneSpace (spU72OM5E27KIY)) :=
   propLogicEORSNBC7IGRK _ _ _ Shared01.factTCBHTP2A6ZXP («conditional_rule.sum-dim-at-most-one» (X := (ℕ × OnePoint ℕ)) (Y := (TopologyByExample.FiniteErdosStar.Space)))
+private theorem factYFDK6CI5RPLX : TopologyByExample.FiniteDimensionalSpace (OnePoint ℕ) :=
+  propLogicOVQ5B3QYRHE2 _ _ Shared01.factKKXKMMLHL6XY (fun _ ↦ «conditional_rule.one-point-compactification-finite-dimensional» (X := (ℕ)))
+private theorem factQXAQI7GBWCND : TopologyByExample.FiniteDimensionalSpace (ℕ × OnePoint ℕ) :=
+  propLogicPEIO6K2X23SX _ _ _ _ _ _ _ _ Shared01.factRSWT63ZE73VV factYFDK6CI5RPLX («conditional_rule.product-dimension-discrete-or-compact-zd» (X := (ℕ)) (Y := (OnePoint ℕ)))
 private theorem factFBCSNKGTXVPT : TopologyByExample.FiniteDimensionalSpace (spU72OM5E27KIY) :=
-  propLogicWZFWVUAVDWQS _ _ _ Shared01.factQXAQI7GBWCND Shared01.factYDDB7TX3EMPY («conditional_rule.sum-finite-dimensional» (X := (ℕ × OnePoint ℕ)) (Y := (TopologyByExample.FiniteErdosStar.Space)))
+  propLogicWZFWVUAVDWQS _ _ _ factQXAQI7GBWCND Shared01.factYDDB7TX3EMPY («conditional_rule.sum-finite-dimensional» (X := (ℕ × OnePoint ℕ)) (Y := (TopologyByExample.FiniteErdosStar.Space)))
 private theorem fact5QRHF5OVASSD : TopologyByExample.CountableDimensionalSpace (spU72OM5E27KIY) :=
   propLogicWZFWVUAVDWQS _ _ _ Shared01.factQPSU7SUMK5LZ Shared01.factRDNBMO6YDZKK («conditional_rule.sum-countable-dimensional» (X := (ℕ × OnePoint ℕ)) (Y := (TopologyByExample.FiniteErdosStar.Space)))
 private theorem factY4WNLWU5CPA5 : TopologyByExample.WeaklyInfiniteDimensionalSpace (spU72OM5E27KIY) :=
@@ -1825,7 +1829,7 @@ private theorem factVTS4SSSE37CV : TopologicalSpace.SeparableSpace (spU72OM5E27K
 private theorem factY54MXYEA6DH4 : T1Space TopologyByExample.CompleteErdos :=
   propLogicOVQ5B3QYRHE2 _ _ fact4IBEL3FCQMRG (fun _ ↦ «conditional_rule.t2-implies-t1» (X := (TopologyByExample.CompleteErdos)))
 private theorem factXZCH5RVHZGQG : TopologyByExample.HasClosedPoint TopologyByExample.CompleteErdos :=
-  have _h1396 : Nonempty TopologyByExample.CompleteErdos := conditionIH4VXX5LKQPN
+  have _h1400 : Nonempty TopologyByExample.CompleteErdos := conditionIH4VXX5LKQPN
   propLogicOVQ5B3QYRHE2 _ _ factY54MXYEA6DH4 (fun _ ↦ «conditional_rule.t1-nonempty-implies-has-closed-point» (X := (TopologyByExample.CompleteErdos)))
 private theorem factWZT7ZFWZ743D : ¬(PreconnectedSpace (spVB44VGBS3TC6)) :=
   propLogic6GPTSBCZLQNZ _ _ _ _ _ Shared01.factZK7LVUQ5S7B4 factXZCH5RVHZGQG Shared01.factR65YE3TFKFCS («conditional_rule.wedge-connected» (X := (ℕ → Bool)) (Y := (TopologyByExample.CompleteErdos)))
@@ -1889,7 +1893,7 @@ private theorem factRO7YVFLRDAWO : ¬(TopologyByExample.EmbeddableInRealLine (sp
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
 private theorem factHD2Z7C5C6JNG : ¬(∃ o : LinearOrder (spVB44VGBS3TC6), @OrderTopology (spVB44VGBS3TC6) _ o.toPreorder) := by
-  have h1456 : (SecondCountableTopology (spVB44VGBS3TC6)) → (∃ o : LinearOrder (spVB44VGBS3TC6), @OrderTopology (spVB44VGBS3TC6) _ o.toPreorder) → (TopologyByExample.EmbeddableInRealLine (spVB44VGBS3TC6)) := by
+  have h1460 : (SecondCountableTopology (spVB44VGBS3TC6)) → (∃ o : LinearOrder (spVB44VGBS3TC6), @OrderTopology (spVB44VGBS3TC6) _ o.toPreorder) → (TopologyByExample.EmbeddableInRealLine (spVB44VGBS3TC6)) := by
     clear * -
     let X : Type _ := spVB44VGBS3TC6
     intro h1 h2
@@ -1897,8 +1901,8 @@ private theorem factHD2Z7C5C6JNG : ¬(∃ o : LinearOrder (spVB44VGBS3TC6), @Ord
     first
     | exact («conditional_rule.second-countable-linearly-orderable-implies-embeddable-in-real-line» (X := X) (h2 := h2) : TopologyByExample.EmbeddableInRealLine (spVB44VGBS3TC6))
     | exact («conditional_rule.second-countable-linearly-orderable-implies-embeddable-in-real-line» (X := X) (h2 := ⟨inferInstance, h2.choose_spec⟩) : TopologyByExample.EmbeddableInRealLine (spVB44VGBS3TC6))
-  have h1453 : ¬(∃ o : LinearOrder (spVB44VGBS3TC6), @OrderTopology (spVB44VGBS3TC6) _ o.toPreorder) := propLogic7P4VMALEVM6E (TopologyByExample.EmbeddableInRealLine (spVB44VGBS3TC6)) (∃ o : LinearOrder (spVB44VGBS3TC6), @OrderTopology (spVB44VGBS3TC6) _ o.toPreorder) (SecondCountableTopology (spVB44VGBS3TC6)) factMKI5EUGKV6XC factRO7YVFLRDAWO h1456
-  exact h1453
+  have h1457 : ¬(∃ o : LinearOrder (spVB44VGBS3TC6), @OrderTopology (spVB44VGBS3TC6) _ o.toPreorder) := propLogic7P4VMALEVM6E (TopologyByExample.EmbeddableInRealLine (spVB44VGBS3TC6)) (∃ o : LinearOrder (spVB44VGBS3TC6), @OrderTopology (spVB44VGBS3TC6) _ o.toPreorder) (SecondCountableTopology (spVB44VGBS3TC6)) factMKI5EUGKV6XC factRO7YVFLRDAWO h1460
+  exact h1457
 private theorem factBWGHAI7F6YZY : TopologyByExample.DimAtMostOneSpace (spVB44VGBS3TC6) :=
   propLogicRYRCZ6S7WQIX _ _ _ _ _ Shared01.factZK7LVUQ5S7B4 factXZCH5RVHZGQG Shared01.fact5VIXBCMLH6JQ fact2ZR4E4KARKNJ («conditional_rule.wedge-dim-at-most-one» (X := (ℕ → Bool)) (Y := (TopologyByExample.CompleteErdos)))
 private theorem factTKR3NTGBOH76 : TopologyByExample.FiniteDimensionalSpace (spVB44VGBS3TC6) :=

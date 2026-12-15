@@ -23,6 +23,9 @@ import TopologyByExample.Spaces.CWThetaProductsCircle
 import TopologyByExample.Spaces.CWWild
 import TopologyByExample.Spaces.CWWildCylinder
 import TopologyByExample.Spaces.CWWildOrbits
+import TopologyByExample.Spaces.FixedPointPseudocircle
+import TopologyByExample.Spaces.Presentation.Cells
+import TopologyByExample.Spaces.Presentation.ConeHomology
 import TopologyByExample.Theorems.AlexandrovSpaces
 public import TopologyByExample.Theorems.ArcConnectedness
 import TopologyByExample.Theorems.ArcTransfers
@@ -93,6 +96,7 @@ import TopologyByExample.Theorems.KappaDowker.Normal
 import TopologyByExample.Theorems.Lawrence.PressingDown
 import TopologyByExample.Theorems.LinesWithOrigins
 import TopologyByExample.Theorems.LinkedFilterRecursion
+import TopologyByExample.Theorems.LocalOrderCover
 import TopologyByExample.Theorems.LowerSetTopology
 import TopologyByExample.Theorems.Metacompactness
 import TopologyByExample.Theorems.Morita.Balogh.Basic
@@ -561,11 +565,6 @@ theorem propLogicCD3XI4YM2NOY (P1 P2 P3 P4 P5 P6 : Prop) : (P3) → (P2) → (P1
   tauto
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
-theorem propLogic7XZ2SKPDBWYI (P1 P2 P3 P4 P5 P6 : Prop) : (P3) → (P2) → (P1) → (¬(P4)) → (¬(P5)) → ((P3) → (P2) → (P1) → (P6) → (¬(P4)) → (P5)) → (¬(P6)) := by
-  classical
-  tauto
-set_option maxHeartbeats 0 in
--- The generated table or proof scales with the selected finite theory and witness inventory.
 theorem propLogicAWY5DHRS6NP6 (P1 P2 P3 P4 P5 P6 : Prop) : (P3) → (P2) → (P1) → (¬(P5)) → (¬(P4)) → ((P3) → (P2) → (P1) → (P6) → (¬(P5)) → (P4)) → (¬(P6)) := by
   classical
   tauto
@@ -894,14 +893,6 @@ theorem «conditional_rule.cw-complex-connected-implies-path-connected» (X : Ty
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
 @[nolint unusedArguments]
-theorem «conditional_rule.cw-connected-abelian-pi1-torsion-free-homology-not-subsingleton-implies-torsion-free-pi1» (X : Type _) [TopologicalSpace X] [TopologyByExample.CWComplexSpace X] [PreconnectedSpace X] [TopologyByExample.AbelianFundamentalGroupSpace X] [TopologyByExample.TorsionFreeHomologySpace X] (h5 : ¬(Subsingleton X)) :
-    TopologyByExample.TorsionFreeFundamentalGroupSpace X :=
-  TopologyByExample.CWComplexes.cw_connected_abPi1_tfH_not_subsingleton_tfPi1 h5
-
--- Retain uniform template binders, including unused topology instances for cardinality rules.
-set_option maxHeartbeats 0 in
--- The generated table or proof scales with the selected finite theory and witness inventory.
-@[nolint unusedArguments]
 theorem «conditional_rule.cw-connected-abelian-pi1-trivial-h1-not-subsingleton-implies-simply-connected» (X : Type _) [TopologicalSpace X] [TopologyByExample.CWComplexSpace X] [PreconnectedSpace X] [TopologyByExample.AbelianFundamentalGroupSpace X] [TopologyByExample.TrivialFirstHomologySpace X] (h5 : ¬(Subsingleton X)) :
     SimplyConnectedSpace X :=
   TopologyByExample.CWComplexes.cw_connected_abelianFundamentalGroup_trivialFirstHomology_not_subsingleton_simplyConnected h5
@@ -1081,6 +1072,14 @@ set_option maxHeartbeats 0 in
 theorem «conditional_rule.open-orbits-compact-implies-finitely-many-orbits» (X : Type _) [TopologicalSpace X] [TopologyByExample.OpenOrbitsSpace X] [CompactSpace X] :
     TopologyByExample.FinitelyManyOrbitsSpace X :=
   TopologyByExample.HomeoGroups.openOrbits_compact_finitelyManyOrbits
+
+-- Retain uniform template binders, including unused topology instances for cardinality rules.
+set_option maxHeartbeats 0 in
+-- The generated table or proof scales with the selected finite theory and witness inventory.
+@[nolint unusedArguments]
+theorem «conditional_rule.path-connected-abelian-fundamental-group-torsion-free-homology-implies-torsion-free-fundamental-group» (X : Type _) [TopologicalSpace X] [TopologyByExample.PathPreconnectedSpace X] [TopologyByExample.AbelianFundamentalGroupSpace X] [TopologyByExample.TorsionFreeHomologySpace X] :
+    TopologyByExample.TorsionFreeFundamentalGroupSpace X :=
+  TopologyByExample.LocalOrderCover.torsionFree_of_abelian
 
 -- Retain uniform template binders, including unused topology instances for cardinality rules.
 set_option maxHeartbeats 0 in

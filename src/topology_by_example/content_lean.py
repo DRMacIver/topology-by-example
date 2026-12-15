@@ -77,7 +77,9 @@ GENERATOR = "tools/gen_content_check.py"
 SLICE_GENERATED = LEAN_DIR / "TopologyByExample" / "Generated" / "SliceCheck.lean"
 SLICE_GENERATED_MODULE = "TopologyByExample.Generated.SliceCheck"
 #: Hand-written Lean the content may name: every module under these directories is imported.
-HAND_WRITTEN_DIRS = ("Axioms", "Operators", "Spaces", "Theorems", "ForbiddenTriples")
+# The triple proofs include generated corollaries. Like the hand-written
+# lemmas they use, these are upstream of the canonical content checks.
+HAND_WRITTEN_DIRS = ("Axioms", "ForbiddenTriples", "Operators", "Spaces", "Theorems")
 #: Mathlib's per-command style linters for hand-written source, switched off in large generated
 #: modules: over thousands of generated declarations they are a large share of elaboration
 #: (``dupNamespace`` rescans every declaration range in the file, so it is quadratic). Generated
@@ -146,15 +148,6 @@ _HW_MODULES_CACHE: dict[Path, tuple[tuple[tuple[str, int], ...], tuple[str, ...]
 def hand_written_modules(lean_dir: Path = LEAN_DIR) -> list[str]:
     import os
 
-    def walk(base: Path):
-        for dirpath, dirnames, filenames in os.walk(base):
-            # The triple certificates depend on the catalogue. Only their hand-written
-            # mathematical inputs can themselves supply declarations to the catalogue.
-            if base.name == "ForbiddenTriples" and "Generated" in dirnames:
-                dirnames.remove("Generated")
-            dirnames.sort()
-            yield dirpath, filenames
-
     root = lean_dir.resolve()
     tbe = root / "TopologyByExample"
     dir_mtimes: list[tuple[str, int]] = []
@@ -163,7 +156,8 @@ def hand_written_modules(lean_dir: Path = LEAN_DIR) -> list[str]:
         base = tbe / d
         if base.is_dir():
             # Track directory mtimes (including nested subdirectories) so added/removed files invalidate immediately.
-            for dirpath, _ in walk(base):
+            for dirpath, dirnames, _ in os.walk(base):
+                dirnames.sort()
                 st = os.stat(dirpath)
                 dir_mtimes.append((dirpath, st.st_mtime_ns))
             scan_dirs.append((d, base))
@@ -174,7 +168,8 @@ def hand_written_modules(lean_dir: Path = LEAN_DIR) -> list[str]:
     out = []
     for d, base in scan_dirs:
         files: list[str] = []
-        for dirpath, filenames in walk(base):
+        for dirpath, dirnames, filenames in os.walk(base):
+            dirnames.sort()
             rel_dir = os.path.relpath(dirpath, root)
             prefix = rel_dir.replace(os.sep, ".")
             for fn in filenames:
@@ -1031,8 +1026,13 @@ def render_content_files(
     if any(ln.startswith("example ") for ln in derived_lines):
         derived_mod = f"{GENERATED_MODULE}.DerivedCases"
         derived_extra: set[str] = set()
-        for sid, sp in c.spaces.items():
-            if sp.lean and sp.lean.get("module") and f"Derived case of {sid}/" in "\n".join(derived_lines):
+        # The proof text can be many megabytes. Index the case headers once.
+        prefix = "-- Derived case of "
+        derived_spaces = {line[len(prefix):].partition("/")[0]
+                          for line in derived_lines if line.startswith(prefix)}
+        for sid in sorted(derived_spaces):
+            sp = c.spaces[sid]
+            if sp.lean and sp.lean.get("module"):
                 derived_extra.add(sp.lean["module"])
                 for arg in sp.args:
                     asp = c.spaces[arg]

@@ -3,5 +3,5 @@ value: true
 status: lean
 lean: TopologyByExample.ForbiddenTriples.sierpinski_d
 ---
-The only open neighbourhood of $0$ is the entire space. Thus $\{0\}$ is a closed discrete kernel for
-every neighbourhood assignment. $\blacksquare$
+For every neighbourhood assignment the open set assigned to $0$ is
+the whole space. Thus the closed discrete singleton $\{0\}$ suffices. $\blacksquare$

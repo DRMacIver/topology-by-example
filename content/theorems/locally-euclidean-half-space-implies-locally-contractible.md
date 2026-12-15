@@ -1,20 +1,23 @@
 ---
-name: 'Euclidean half-space charts give local contractibility'
+name: A space that is locally a Euclidean half-space is locally contractible
 kind: implication
-hypotheses: [locally-euclidean-half-space]
+hypotheses:
+- locally-euclidean-half-space
 conclusion: locally-contractible
 status: lean
-lean: TopologyByExample.LocalModels.localContractible_of_half
+lean: TopologyByExample.ForbiddenTriples.a11_1
+lean_proof: Classical.byContradiction (fun hn ↦ @TopologyByExample.ForbiddenTriples.a11_1 _ _ h1 hn)
 ---
 ## Statement
 
-If a space is [locally a Euclidean half-space](../properties/locally-euclidean-half-space.md)
-it is [locally contractible](../properties/locally-contractible.md).
+If a space $X$ [is locally a Euclidean half-space](../properties/locally-euclidean-half-space.md), then $X$ [is locally contractible](../properties/locally-contractible.md).
 
 ## Proof
 
-Take a chart at a point $p$ with image open in $H^n$. The intersections
-of $H^n$ with sufficiently small open balls about the image of $p$ lie in
-the chart image and form a neighbourhood base there. Each intersection is
-convex, so contracts by straight lines to its centre. Pull these sets back
-through the chart to obtain a base of open contractible neighbourhoods of $p$. $\blacksquare$
+Let $x$ belong to an open set $U$ in $X$. Restrict a half-space chart
+at $x$ to its intersection with $U$, and write $p$ for the image of
+$x$. In dimension zero the chart domain is an open singleton. In
+positive dimension the chart image contains $B(p,r)\cap H^n$ for
+some Euclidean open ball of radius $r>0$. This intersection is convex,
+so the straight-line homotopy to $p$ contracts it within itself.
+Its inverse image is an open contractible neighbourhood of $x$ in $U$. $\blacksquare$

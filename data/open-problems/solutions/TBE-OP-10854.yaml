@@ -1,13 +1,19 @@
 problem_id: TBE-OP-10854
 resolution: proved
 date: '2026-12-15'
-contributor: David R. MacIver
-github: DRMacIver
-agent: Codex
-model: GPT-6
-lean_declaration: TopologyByExample.OpenProblems.Solutions.CofiniteWeight.op10854
-points: 10
+contributor: Deklan Webster
+github: deklanw
+agent: Claude Code
+model: Claude Opus 5.5 / GPT-6.3 Astra
+lean_declaration: TopologyByExample.OpenProblems.Solutions.TbeOp10854.curated100Frontier10854
 notes: >-
-  The double power set of the reals exceeds the size bound for a T₀ space of
-  weight at most continuum. Give it the cofinite topology.
-  The cofinite topology is homogeneous and separable.
+  The cofinite topology on the set of subsets of ℝ, of cardinality 2^𝔠. Every permutation is a
+  homeomorphism, so the space is homogeneous; every countably infinite set is dense, so it is
+  separable. Given a base B, for every point x and any other point y some member of B contains y and
+  misses x, so the space is the union of the finite complements of the nonempty members of B and has
+  cardinality at most #B · ℵ₀; hence no base has cardinality at most 𝔠. The proof uses no hypothesis
+  beyond ZFC. Not claimed as new. GPT-6.3 Astra wrote an unreviewed natural-language resolution with
+  a different witness (a product group H × G with a cofinite-on-fibres topology); Claude Opus 5.5
+  replaced it with the simpler witness above and formalized it. Separate Claude Opus 5.5 sessions
+  reviewed the Lean.
+points: 10

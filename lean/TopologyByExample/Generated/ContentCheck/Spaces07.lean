@@ -9,6 +9,8 @@ public import TopologyByExample.Prelude
 public import TopologyByExample.Axioms.BinarySouslinTree
 public import TopologyByExample.Axioms.Diamond
 public import TopologyByExample.Axioms.TowerNumber
+public import TopologyByExample.ForbiddenTriples.Cardinals
+public import TopologyByExample.ForbiddenTriples.LocalCharts
 public import TopologyByExample.Operators.ClosedExtension
 public import TopologyByExample.Operators.CofinitePoint
 public import TopologyByExample.Operators.CoreOnePointTransfers
@@ -362,7 +364,6 @@ public import TopologyByExample.Theorems.WeightBounds
 public import TopologyByExample.Theorems.WithTopology
 public import TopologyByExample.Theorems.ZeroSetCompactness
 public import TopologyByExample.Theorems.ZeroSets
-public import TopologyByExample.ForbiddenTriples.Cardinals
 public meta import TopologyByExample.Crosswalk.AssertDecl
 
 /-!
@@ -2400,6 +2401,9 @@ example : TopologyByExample.StronglyTwoHomogeneousSpace ℝ :=
 -- real-line: strongly-locally-homogeneous = true
 example : TopologyByExample.StronglyLocallyHomogeneousSpace ℝ :=
     TopologyByExample.HomeoGroups.real_slh
+-- real-line: topological-manifold-with-boundary = true
+example : TopologyByExample.LocalModels.Manifold true ℝ :=
+    TopologyByExample.ForbiddenTriples.real_manifold
 -- real-line: toronto = false
 example : ¬(TopologyByExample.TorontoSpace ℝ) :=
     TopologyByExample.real_not_toronto

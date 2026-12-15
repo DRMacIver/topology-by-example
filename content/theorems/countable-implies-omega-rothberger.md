@@ -1,17 +1,22 @@
 ---
-name: 'Countable spaces are $\omega$-Rothberger'
+name: A space that is countable is ω-Rothberger
 kind: implication
-hypotheses: [countable]
+hypotheses:
+- countable
 conclusion: omega-rothberger
 status: lean
 lean: TopologyByExample.ForbiddenTriples.k3_1
-lean_proof: "Classical.byContradiction (@TopologyByExample.ForbiddenTriples.k3_1 _ _ inferInstance)"
+lean_proof: Classical.byContradiction (fun hn ↦ @TopologyByExample.ForbiddenTriples.k3_1 _ _ inferInstance hn)
 ---
 ## Statement
 
-Countable spaces are $\omega$-Rothberger.
+If a space $X$ [is countable](../properties/countable.md), then $X$ [is ω-Rothberger](../properties/omega-rothberger.md).
 
 ## Proof
 
-List all finite subsets of the space as $F_0,F_1,\ldots$, allowing repetitions. From the $n$th
-$\omega$-cover choose a member containing $F_n$. The chosen sets form an $\omega$-cover. $\blacksquare$
+The finite subsets of a countable space $X$ form a countable family,
+since each is the range of a finite sequence in $X$. This family
+contains $\emptyset$, so list it as $F_0,F_1,\dots$ with repetitions
+allowed. Given a sequence of $\omega$-covers, choose from the $n$th cover
+a member containing $F_n$. Every finite set lies in one of the chosen
+sets, all of which are proper and open. $\blacksquare$

@@ -1,16 +1,19 @@
 ---
-name: 'Discrete spaces are D-spaces'
+name: A space that is discrete is a D-space in the sense of van Douwen
 kind: implication
-hypotheses: [discrete]
+hypotheses:
+- discrete
 conclusion: van-douwen-d-space
 status: lean
 lean: TopologyByExample.ForbiddenTriples.k12_4
-lean_proof: "Classical.byContradiction (@TopologyByExample.ForbiddenTriples.k12_4 _ _ inferInstance)"
+lean_proof: Classical.byContradiction (fun hn ↦ @TopologyByExample.ForbiddenTriples.k12_4 _ _ inferInstance hn)
 ---
 ## Statement
 
-Discrete spaces are D-spaces.
+If a space $X$ [is discrete](../properties/discrete.md), then $X$ [is a D-space in the sense of van Douwen](../properties/van-douwen-d-space.md).
 
 ## Proof
 
-The whole space is closed and discrete, and the assigned neighbourhoods of all its points cover it. $\blacksquare$
+For any neighbourhood assignment $N$ take $D=X$. This set is closed
+and discrete, and the sets $N(d)$ for $d\in D$ cover $X$ since each
+contains its own point $d$. $\blacksquare$

@@ -355,17 +355,17 @@ set_option maxHeartbeats 0 in
 /-- The truth values of the full Boolean theory on a topological space. -/
 noncomputable def topologyRow (X : Type u) [TopologicalSpace X] : Row 307 := TopologyByExample.Generated.StudyTheory.topologyRow X
 end
-private theorem satisfies2458 (X : Type u) [TopologicalSpace X] (h_amb : CompactSpace X) : Satisfies [(⟨43, of_decide_eq_true rfl⟩, true)] (topologyRow X) :=
+private theorem satisfies3376 (X : Type u) [TopologicalSpace X] (h_amb : CompactSpace X) : Satisfies [(⟨43, of_decide_eq_true rfl⟩, true)] (topologyRow X) :=
   Satisfies.singleton_true (P := proposition X) (h_amb)
-private theorem satisfies2459 (X : Type u) [TopologicalSpace X] (h_amb : T2Space X) : Satisfies [(⟨270, of_decide_eq_true rfl⟩, true)] (topologyRow X) :=
+private theorem satisfies3377 (X : Type u) [TopologicalSpace X] (h_amb : T2Space X) : Satisfies [(⟨270, of_decide_eq_true rfl⟩, true)] (topologyRow X) :=
   Satisfies.singleton_true (P := proposition X) (h_amb)
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
 theorem topology_satisfies (X : Type u) [TopologicalSpace X] (h_amb_0 : CompactSpace X) (h_amb_1 : T2Space X) : ∀ i, Satisfies (clauses i) (topologyRow X) := fun i ↦
-  if h : i.val < 2458 then by
+  if h : i.val < 3376 then by
     rw [clauses, dite_eq_left h]
     exact TopologyByExample.Generated.StudyTheory.topology_satisfies X ⟨i.val, h⟩
-  else if h0 : i.val < 2459 then Eq.subst (motive := fun j ↦ Satisfies (clauses j) (topologyRow X)) (Fin.ext (Nat.le_antisymm (Nat.le_of_lt_succ h0) (Nat.not_lt.mp h)) : i = ⟨2458, of_decide_eq_true rfl⟩).symm (satisfies2458 X h_amb_0) else Eq.subst (motive := fun j ↦ Satisfies (clauses j) (topologyRow X)) (Fin.ext (Nat.le_antisymm (Nat.le_of_lt_succ i.isLt) (Nat.not_lt.mp h0)) : i = ⟨2459, of_decide_eq_true rfl⟩).symm (satisfies2459 X h_amb_1)
+  else if h0 : i.val < 3377 then Eq.subst (motive := fun j ↦ Satisfies (clauses j) (topologyRow X)) (Fin.ext (Nat.le_antisymm (Nat.le_of_lt_succ h0) (Nat.not_lt.mp h)) : i = ⟨3376, of_decide_eq_true rfl⟩).symm (satisfies3376 X h_amb_0) else Eq.subst (motive := fun j ↦ Satisfies (clauses j) (topologyRow X)) (Fin.ext (Nat.le_antisymm (Nat.le_of_lt_succ i.isLt) (Nat.not_lt.mp h0)) : i = ⟨3377, of_decide_eq_true rfl⟩).symm (satisfies3377 X h_amb_1)
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
 theorem topology_coverage (X : Type u) [TopologicalSpace X] (h_amb_0 : CompactSpace X) (h_amb_1 : T2Space X) : ∃ j, (fun i ↦ topologyRow X (projection i)) = candidates j :=

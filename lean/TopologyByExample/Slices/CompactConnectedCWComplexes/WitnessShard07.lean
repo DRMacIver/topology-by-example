@@ -32,7 +32,10 @@ public import TopologyByExample.Spaces.CWWildOrbits
 public import TopologyByExample.Spaces.CWWildProfiles
 public import TopologyByExample.Spaces.Circle
 public import TopologyByExample.Spaces.CircleTwoOrigins
+public import TopologyByExample.Spaces.FixedPointPseudocircle
 public import TopologyByExample.Spaces.OpenNatIndiscreteLoopCircle
+public import TopologyByExample.Spaces.Presentation.Cells
+public import TopologyByExample.Spaces.Presentation.ConeHomology
 public import TopologyByExample.Spaces.RealProjectivePlane
 public import TopologyByExample.Spaces.Sphere
 public import TopologyByExample.Spaces.WheelAdditionalProperties
@@ -214,12 +217,12 @@ private theorem conditionWSCYNLO7NYBA : Nonempty TopologyByExample.Wild.WTubeP3 
 private theorem factNR5XJHU2KBG2 : ¬(TopologyByExample.TrivialFirstHomologySpace TopologyByExample.Wild.WTubeP3) :=
   have _h21 : Nonempty TopologyByExample.Wild.WTubeP3 := conditionWSCYNLO7NYBA
   propLogicMRIYWJYDYRXC _ _ _ _ factU6OFQR35UQFS factKOG4YGKWAC2N factIDBJ4GNPZA2W (fun _ _ _ ↦ «conditional_rule.path-connected-abelian-fundamental-group-trivial-first-homology-implies-simply-connected» (X := (TopologyByExample.Wild.WTubeP3)))
+private theorem factJXJ2EBDVWFOJ : ¬(TopologyByExample.TorsionFreeHomologySpace TopologyByExample.Wild.WTubeP3) :=
+  propLogicMRIYWJYDYRXC _ _ _ _ factU6OFQR35UQFS factKOG4YGKWAC2N factDGI4AKMNDAIO (fun _ _ _ ↦ «conditional_rule.path-connected-abelian-fundamental-group-torsion-free-homology-implies-torsion-free-fundamental-group» (X := (TopologyByExample.Wild.WTubeP3)))
 private theorem factDMKFU3NBNQWX : ¬(TopologyByExample.FixedPointProperty TopologyByExample.Wild.WTubeP3) := TopologyByExample.Wild.WTubeP3.fpp
 private theorem fact3OGAU2YZHGFL : ¬(Subsingleton TopologyByExample.Wild.WTubeP3) :=
-  have _h25 : Nonempty TopologyByExample.Wild.WTubeP3 := conditionWSCYNLO7NYBA
+  have _h26 : Nonempty TopologyByExample.Wild.WTubeP3 := conditionWSCYNLO7NYBA
   propLogicBTI3WTX5LYSO _ _ factDMKFU3NBNQWX (fun _ ↦ «conditional_rule.nonempty-subsingleton-implies-fixed-point-property» (X := (TopologyByExample.Wild.WTubeP3)))
-private theorem factJXJ2EBDVWFOJ : ¬(TopologyByExample.TorsionFreeHomologySpace TopologyByExample.Wild.WTubeP3) :=
-  propLogic7XZ2SKPDBWYI _ _ _ _ _ _ factV6LPI3MU2CQC factZ7OQDDHRFJVQ factKOG4YGKWAC2N fact3OGAU2YZHGFL factDGI4AKMNDAIO (fun _ _ _ _ h5 ↦ «conditional_rule.cw-connected-abelian-pi1-torsion-free-homology-not-subsingleton-implies-torsion-free-pi1» (X := (TopologyByExample.Wild.WTubeP3)) (h5 := h5))
 private theorem factCQP4UZLOQH6R : CompactSpace TopologyByExample.Wild.WTubeP3 := TopologyByExample.Wild.WTubeP3.compact
 private theorem factG6TNTVE4F6KR : ¬(TopologyByExample.FinitelyManyOrbitsSpace TopologyByExample.Wild.WTubeP3) := TopologyByExample.Wild.WTubeP3.orbits
 private theorem factCF7AWDOJNACI : ¬(TopologyByExample.DimAtMostOneSpace TopologyByExample.Wild.WTubeP3) :=

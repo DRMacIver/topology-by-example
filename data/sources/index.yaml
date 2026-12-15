@@ -2921,14 +2921,6 @@
   journal: Rocky Mountain Journal of Mathematics
   doi: 10.1216/RMJ-2018-48-2-463
   url: https://webpages.charlotte.edu/adow/InfiniteGames.pdf
-- id: pikul-locally-ordered
-  kind: reference
-  authors: [Piotr Pikul]
-  title: Locally Ordered Topological Spaces
-  year: 2020
-  journal: Reports on Mathematical Logic
-  doi: 10.4467/20842589RM.20.006.12438
-  url: https://ruj.uj.edu.pl/bitstreams/a480777e-819a-4380-b290-cafd87105311/download
 - id: tsaban-zdomskyy-2016-amalgamation
   kind: reference
   authors: [Boaz Tsaban, Lyubomyr Zdomskyy]
@@ -2950,3 +2942,11 @@
   title: Some screenable, σ-relatively discrete Dowker spaces
   year: null
   url: https://citeseerx.ist.psu.edu/document?doi=c80bb78f74412ea0862c63b5c6c12ba3b3c186ef&repid=rep1&type=pdf
+- id: pikul-2020-locally-ordered
+  kind: reference
+  authors: [Piotr Pikul]
+  title: Locally ordered topological spaces
+  year: 2020
+  publisher: Reports on Mathematical Logic 55, 113–141
+  doi: 10.4467/20842589RM.20.006.12438
+  url: https://rml.tcs.uj.edu.pl/rml-55/06-Pikul.pdf

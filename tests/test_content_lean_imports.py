@@ -35,3 +35,17 @@ def test_ending_noncomputable_section_preserves_enclosing_namespace(tmp_path):
     assert needed_hand_written_modules(
         "TopologyByExample.Bouquet.split", tmp_path, include_core_instances=False
     ) == ["TopologyByExample.Spaces.Bouquet"]
+
+
+def test_triple_imports_select_the_lemma_and_the_corollary_shard(tmp_path):
+    folder = tmp_path / "TopologyByExample" / "ForbiddenTriples"
+    (folder / "Generated").mkdir(parents=True)
+    ns = "TopologyByExample.ForbiddenTriples"
+    for path, name in [("Games", "k6_1"), ("Generated/Exclusions0", "T017"),
+                       ("Generated/Exclusions1", "T300")]:
+        (folder / f"{path}.lean").write_text(
+            f"namespace {ns}\ntheorem {name} : True := trivial\nend {ns}\n"
+        )
+    assert needed_hand_written_modules(f"@{ns}.k6_1 @{ns}.T017", tmp_path) == [
+        f"{ns}.Games", f"{ns}.Generated.Exclusions0",
+    ]

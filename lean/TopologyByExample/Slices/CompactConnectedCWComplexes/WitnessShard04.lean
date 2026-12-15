@@ -33,7 +33,10 @@ public import TopologyByExample.Spaces.CWWildOrbits
 public import TopologyByExample.Spaces.CWWildProfiles
 import TopologyByExample.Spaces.Circle
 import TopologyByExample.Spaces.CircleTwoOrigins
+public import TopologyByExample.Spaces.FixedPointPseudocircle
 import TopologyByExample.Spaces.OpenNatIndiscreteLoopCircle
+public import TopologyByExample.Spaces.Presentation.Cells
+public import TopologyByExample.Spaces.Presentation.ConeHomology
 import TopologyByExample.Spaces.WheelAdditionalProperties
 import TopologyByExample.Theorems.AlexandrovSpaces
 import TopologyByExample.Theorems.ArcConnectedness
@@ -461,12 +464,12 @@ private theorem conditionKOBBSY3IACJQ : Nonempty TopologyByExample.SphereManifol
 private theorem factWO22RQUFJYYD : ¬(TopologyByExample.TrivialFirstHomologySpace TopologyByExample.SphereManifolds.RealProjectiveThreeSpace.Stick) :=
   have _h196 : Nonempty TopologyByExample.SphereManifolds.RealProjectiveThreeSpace.Stick := conditionKOBBSY3IACJQ
   propLogicMRIYWJYDYRXC _ _ _ _ factBKZTHJIIDLB5 factWTMPXWNODOU5 factYDIBKLUTU74H (fun _ _ _ ↦ «conditional_rule.path-connected-abelian-fundamental-group-trivial-first-homology-implies-simply-connected» (X := (TopologyByExample.SphereManifolds.RealProjectiveThreeSpace.Stick)))
+private theorem factO4HHM7HFVUKB : ¬(TopologyByExample.TorsionFreeHomologySpace TopologyByExample.SphereManifolds.RealProjectiveThreeSpace.Stick) :=
+  propLogicMRIYWJYDYRXC _ _ _ _ factBKZTHJIIDLB5 factWTMPXWNODOU5 fact5TDLP6G5QKIS (fun _ _ _ ↦ «conditional_rule.path-connected-abelian-fundamental-group-torsion-free-homology-implies-torsion-free-fundamental-group» (X := (TopologyByExample.SphereManifolds.RealProjectiveThreeSpace.Stick)))
 private theorem fact5KAZPO3V6MVW : ¬(TopologyByExample.FixedPointProperty TopologyByExample.SphereManifolds.RealProjectiveThreeSpace.Stick) := TopologyByExample.SphereManifolds.RealProjectiveThreeSpace.noFpp
 private theorem factIDAKMCKCWUPA : ¬(Subsingleton TopologyByExample.SphereManifolds.RealProjectiveThreeSpace.Stick) :=
-  have _h200 : Nonempty TopologyByExample.SphereManifolds.RealProjectiveThreeSpace.Stick := conditionKOBBSY3IACJQ
+  have _h201 : Nonempty TopologyByExample.SphereManifolds.RealProjectiveThreeSpace.Stick := conditionKOBBSY3IACJQ
   propLogicBTI3WTX5LYSO _ _ fact5KAZPO3V6MVW (fun _ ↦ «conditional_rule.nonempty-subsingleton-implies-fixed-point-property» (X := (TopologyByExample.SphereManifolds.RealProjectiveThreeSpace.Stick)))
-private theorem factO4HHM7HFVUKB : ¬(TopologyByExample.TorsionFreeHomologySpace TopologyByExample.SphereManifolds.RealProjectiveThreeSpace.Stick) :=
-  propLogic7XZ2SKPDBWYI _ _ _ _ _ _ factOGFOH3BNU2F4 factTQ45ANV3BDX6 factWTMPXWNODOU5 factIDAKMCKCWUPA fact5TDLP6G5QKIS (fun _ _ _ _ h5 ↦ «conditional_rule.cw-connected-abelian-pi1-torsion-free-homology-not-subsingleton-implies-torsion-free-pi1» (X := (TopologyByExample.SphereManifolds.RealProjectiveThreeSpace.Stick)) (h5 := h5))
 private theorem factDXUHVSM3U7C5 : CompactSpace TopologyByExample.SphereManifolds.RealProjectiveThreeSpace.Stick := TopologyByExample.SphereManifolds.RealProjectiveThreeSpace.compact
 private theorem factQRZZSS5OEOZS : ¬(TopologyByExample.DimAtMostOneSpace TopologyByExample.SphereManifolds.RealProjectiveThreeSpace.Stick) :=
   propLogicO44TQQB2FZ6L _ _ _ _ _ factOGFOH3BNU2F4 factTQ45ANV3BDX6 factDXUHVSM3U7C5 factZ5AZALLJV7HQ (fun _ _ _ _ ↦ «conditional_rule.cw-compact-connected-dim1-implies-aspherical» (X := (TopologyByExample.SphereManifolds.RealProjectiveThreeSpace.Stick)))

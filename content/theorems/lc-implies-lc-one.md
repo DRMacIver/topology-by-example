@@ -1,27 +1,31 @@
 ---
-name: Every $LC$ space is $LC^1$
+name: A space that is $LC$ is $LC^1$
 kind: implication
-hypotheses: [lc]
+hypotheses:
+- lc
 conclusion: lc-one
 status: lean
 lean: TopologyByExample.ForbiddenTriples.a5_3
-lean_proof: "Classical.byContradiction (@TopologyByExample.ForbiddenTriples.a5_3 _ _ h1)"
+lean_proof: Classical.byContradiction (fun hn ↦ @TopologyByExample.ForbiddenTriples.a5_3 _ _ h1 hn)
 ---
 ## Statement
 
-Every [$LC$](../properties/lc.md) space is [$LC^1$](../properties/lc-one.md).
+If a space $X$ [is $LC$](../properties/lc.md), then $X$ [is $LC^1$](../properties/lc-one.md).
 
 ## Proof
 
-Given a neighbourhood $U$ of $x$, take a smaller neighbourhood whose
-inclusion into $U$ is nullhomotopic. By
-[local path connectedness](lc-implies-locally-path-connected.md),
-shrink it further to a path connected neighbourhood $V$ of $x$.
-The inclusion $V\hookrightarrow U$ is still nullhomotopic.
+Let $U$ be a neighbourhood of $x$. Choose a neighbourhood $W\subseteq U$
+of $x$ and a homotopy $H\colon W\times[0,1]\to U$ from the inclusion to
+a constant map. Since [$LC$ implies local path connectedness](lc-implies-locally-path-connected.md),
+there is a path connected neighbourhood $V$ of $x$ inside $W$.
 
-Let $a,b\in V$. A contraction of $V$ in $U$ traces paths $A,B$
-from $a,b$ to a common point. For any path $q$ from $a$ to $b$
-in $V$, the contraction sweeps out a square showing that $q$
-followed by $B$ is homotopic to $A$ relative to endpoints in $U$.
-Following both sides by the reverse of $B$ shows that all such paths
-$q$ are homotopic in $U$ relative to endpoints. $\blacksquare$
+For a path $p$ in $V$ from $a$ to $b$, consider the map
+$(s,t)\mapsto H(p(s),t)$ on the unit square. The bottom edge maps to
+$p$. The route up the left edge, across the top and down the right
+edge maps to a path depending only on $a$ and $b$, since the top edge
+maps to a point. Give each of these three edges a third of the time.
+Straight-line interpolation in the square between the two routes
+fixes the bottom corners. Composing with the map to $U$ thus gives a
+homotopy relative to the endpoints from $p$ to the same path for every
+choice of $p$ from $a$ to $b$. Hence any two such paths are homotopic
+in $U$ relative to their endpoints. $\blacksquare$

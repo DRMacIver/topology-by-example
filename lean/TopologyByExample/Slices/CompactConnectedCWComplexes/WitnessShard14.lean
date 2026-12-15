@@ -30,6 +30,9 @@ public import TopologyByExample.Spaces.CWWildCylinder
 public import TopologyByExample.Spaces.CWWildOrbits
 public import TopologyByExample.Spaces.CWWildPaired
 public import TopologyByExample.Spaces.ClosureComplementOriginal
+public import TopologyByExample.Spaces.FixedPointPseudocircle
+public import TopologyByExample.Spaces.Presentation.Cells
+public import TopologyByExample.Spaces.Presentation.ConeHomology
 public import TopologyByExample.Spaces.RigidContinuumCube
 import TopologyByExample.Spaces.Sphere
 public import TopologyByExample.Spaces.SplitIntervalPseudoArc
@@ -297,14 +300,14 @@ private theorem factGOZYXFBEZCQW : ¬(TopologyByExample.AcyclicSpace TopologyByE
 private theorem fact5L6HK4KBL62A : ¬(TopologyByExample.TrivialFirstHomologySpace TopologyByExample.Wild.PRP3) :=
   have _h90 : Nonempty TopologyByExample.Wild.PRP3 := conditionWNZVK7753LUI
   propLogicMRIYWJYDYRXC _ _ _ _ factZRM5XF6CVDO7 factJH7E2R4HQRL6 factD67QJM4Q65QO (fun _ _ _ ↦ «conditional_rule.path-connected-abelian-fundamental-group-trivial-first-homology-implies-simply-connected» (X := (TopologyByExample.Wild.PRP3)))
-private theorem fact2Z7NDARO7SWH : ¬(TopologyByExample.FinitelyManyOrbitsSpace TopologyByExample.Wild.PRP3) := TopologyByExample.Wild.PRP3.orbits
-private theorem fact5FQCX5SUPNT5 : ¬(Subsingleton TopologyByExample.Wild.PRP3) :=
-  propLogicBTI3WTX5LYSO _ _ fact2Z7NDARO7SWH (fun _ ↦ «conditional_rule.subsingleton-implies-finitely-many-orbits» (X := (TopologyByExample.Wild.PRP3)))
 private theorem factDA7UV6IBSWHN : ¬(TopologyByExample.TorsionFreeHomologySpace TopologyByExample.Wild.PRP3) :=
-  propLogic7XZ2SKPDBWYI _ _ _ _ _ _ fact76GNOYGU5NGT factZMIIORPV6ZSD factJH7E2R4HQRL6 fact5FQCX5SUPNT5 factZHZ7LSFBUXXQ (fun _ _ _ _ h5 ↦ «conditional_rule.cw-connected-abelian-pi1-torsion-free-homology-not-subsingleton-implies-torsion-free-pi1» (X := (TopologyByExample.Wild.PRP3)) (h5 := h5))
+  propLogicMRIYWJYDYRXC _ _ _ _ factZRM5XF6CVDO7 factJH7E2R4HQRL6 factZHZ7LSFBUXXQ (fun _ _ _ ↦ «conditional_rule.path-connected-abelian-fundamental-group-torsion-free-homology-implies-torsion-free-fundamental-group» (X := (TopologyByExample.Wild.PRP3)))
 private theorem factVNODS7B2LFRS : ¬(TopologyByExample.HomeomorphismFixedPointProperty TopologyByExample.Wild.PRP3) := TopologyByExample.Wild.PRP3.hfpp
 private theorem factWMF2RNNJL2LE : ¬(TopologyByExample.FixedPointProperty TopologyByExample.Wild.PRP3) :=
   propLogicHSOW4744KAQM _ _ factVNODS7B2LFRS (fun _ ↦ «conditional_rule.fixed-point-property-implies-hfpp» (X := (TopologyByExample.Wild.PRP3)))
+private theorem fact2Z7NDARO7SWH : ¬(TopologyByExample.FinitelyManyOrbitsSpace TopologyByExample.Wild.PRP3) := TopologyByExample.Wild.PRP3.orbits
+private theorem fact5FQCX5SUPNT5 : ¬(Subsingleton TopologyByExample.Wild.PRP3) :=
+  propLogicBTI3WTX5LYSO _ _ fact2Z7NDARO7SWH (fun _ ↦ «conditional_rule.subsingleton-implies-finitely-many-orbits» (X := (TopologyByExample.Wild.PRP3)))
 private theorem fact37WPVE7VBWMJ : ¬(TopologyByExample.DimAtMostOneSpace TopologyByExample.Wild.PRP3) :=
   propLogicEE4JCWCB7VBZ _ _ _ _ fact76GNOYGU5NGT factSD4SU4YXEZC4 fact2Z7NDARO7SWH (fun _ _ _ ↦ «conditional_rule.cw-compact-dim1-implies-finitely-many-orbits» (X := (TopologyByExample.Wild.PRP3)))
 private theorem factPNP33GRZSCKT : ¬(TopologyByExample.HomogeneousSpace TopologyByExample.Wild.PRP3) :=

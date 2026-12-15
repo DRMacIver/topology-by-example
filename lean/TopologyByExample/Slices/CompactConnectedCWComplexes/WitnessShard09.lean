@@ -30,6 +30,9 @@ public import TopologyByExample.Spaces.CWWildCylinder
 public import TopologyByExample.Spaces.CWWildOrbits
 public import TopologyByExample.Spaces.CWWildPaired
 public import TopologyByExample.Spaces.CWWildProfiles
+public import TopologyByExample.Spaces.FixedPointPseudocircle
+public import TopologyByExample.Spaces.Presentation.Cells
+public import TopologyByExample.Spaces.Presentation.ConeHomology
 public import TopologyByExample.Spaces.RealProjectivePlane
 import TopologyByExample.Spaces.Sphere
 import TopologyByExample.Theorems.AlexandrovSpaces
@@ -202,14 +205,14 @@ private theorem factLDKOGTO2DIST : ¬(TopologyByExample.TrivialFirstHomologySpac
   propLogicMRIYWJYDYRXC _ _ _ _ fact3MCOW2AKZSE3 fact4NQQONCRI6GC factVHU6ALZFPLJ3 (fun _ _ _ ↦ «conditional_rule.path-connected-abelian-fundamental-group-trivial-first-homology-implies-simply-connected» (X := (TopologyByExample.RP2Stick)))
 private theorem fact7UV73KYEHTLG : ¬(TopologyByExample.AcyclicSpace TopologyByExample.RP2Stick) :=
   propLogicHSOW4744KAQM _ _ factLDKOGTO2DIST (fun _ ↦ «conditional_rule.acyclic-implies-trivial-first-homology» (X := (TopologyByExample.RP2Stick)))
+private theorem fact4LLOFGRBLEXY : ¬(TopologyByExample.TorsionFreeHomologySpace TopologyByExample.RP2Stick) :=
+  propLogicMRIYWJYDYRXC _ _ _ _ fact3MCOW2AKZSE3 fact4NQQONCRI6GC fact2WZ6APJXKRIK (fun _ _ _ ↦ «conditional_rule.path-connected-abelian-fundamental-group-torsion-free-homology-implies-torsion-free-fundamental-group» (X := (TopologyByExample.RP2Stick)))
+private theorem factQY2NPBL2C5GQ : TopologyByExample.FixedPointProperty TopologyByExample.RP2Stick := TopologyByExample.RP2Stick.fpp
 private theorem factSYXDNFUSNUN3 : ¬(TopologyByExample.AdmitsTopologicalGroupStructure TopologyByExample.RP2Stick) :=
   propLogicHSOW4744KAQM _ _ factKJNCDEXUQ42N (fun _ ↦ «conditional_rule.admits-group-implies-h-space» (X := (TopologyByExample.RP2Stick)))
 private theorem fact3PUPP3MGIVZW : ¬(Subsingleton TopologyByExample.RP2Stick) :=
-  have _h26 : Nonempty TopologyByExample.RP2Stick := condition5PENEABKVEGD
+  have _h27 : Nonempty TopologyByExample.RP2Stick := condition5PENEABKVEGD
   propLogicBTI3WTX5LYSO _ _ factSYXDNFUSNUN3 (fun _ ↦ «conditional_rule.nonempty-subsingleton-implies-admits-topological-group-structure» (X := (TopologyByExample.RP2Stick)))
-private theorem fact4LLOFGRBLEXY : ¬(TopologyByExample.TorsionFreeHomologySpace TopologyByExample.RP2Stick) :=
-  propLogic7XZ2SKPDBWYI _ _ _ _ _ _ factTZCPXNXJA4DX factD3AJHD6OJET4 fact4NQQONCRI6GC fact3PUPP3MGIVZW fact2WZ6APJXKRIK (fun _ _ _ _ h5 ↦ «conditional_rule.cw-connected-abelian-pi1-torsion-free-homology-not-subsingleton-implies-torsion-free-pi1» (X := (TopologyByExample.RP2Stick)) (h5 := h5))
-private theorem factQY2NPBL2C5GQ : TopologyByExample.FixedPointProperty TopologyByExample.RP2Stick := TopologyByExample.RP2Stick.fpp
 private theorem factW7FKORUDSZV4 : ¬(TopologyByExample.DimAtMostOneSpace TopologyByExample.RP2Stick) := TopologyByExample.RP2Stick.dimension
 private theorem fact7VAECDMEPKYZ : ¬(TopologyByExample.HomogeneousSpace TopologyByExample.RP2Stick) := TopologyByExample.RP2Stick.nonhomogeneous
 private theorem factE64D5F6T6EOB : TopologyByExample.FinitelyManyOrbitsSpace TopologyByExample.RP2Stick := TopologyByExample.RP2Stick.finitelyManyOrbits

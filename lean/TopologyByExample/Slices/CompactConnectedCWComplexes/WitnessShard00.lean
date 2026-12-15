@@ -34,6 +34,9 @@ public import TopologyByExample.Spaces.CWWildCylinder
 public import TopologyByExample.Spaces.CWWildOrbits
 public import TopologyByExample.Spaces.CWWildPaired
 public import TopologyByExample.Spaces.CWWildProfiles
+public import TopologyByExample.Spaces.FixedPointPseudocircle
+public import TopologyByExample.Spaces.Presentation.Cells
+public import TopologyByExample.Spaces.Presentation.ConeHomology
 import TopologyByExample.Spaces.Sphere
 import TopologyByExample.Theorems.AlexandrovSpaces
 import TopologyByExample.Theorems.ArcConnectedness
@@ -224,13 +227,13 @@ private theorem factZX3VIA77HDV6 : ¬(TopologyByExample.TrivialFirstHomologySpac
   propLogicMRIYWJYDYRXC _ _ _ _ factJ5Z3SJK62SVN fact4ALJDOJOLX6D fact4V7IPQJR2ZK2 (fun _ _ _ ↦ «conditional_rule.path-connected-abelian-fundamental-group-trivial-first-homology-implies-simply-connected» (X := (TopologyByExample.Wild.WRP2)))
 private theorem factN5ZNYO6T34FR : ¬(TopologyByExample.AcyclicSpace TopologyByExample.Wild.WRP2) :=
   propLogicHSOW4744KAQM _ _ factZX3VIA77HDV6 (fun _ ↦ «conditional_rule.acyclic-implies-trivial-first-homology» (X := (TopologyByExample.Wild.WRP2)))
+private theorem factO4O7IKQUE5HD : ¬(TopologyByExample.TorsionFreeHomologySpace TopologyByExample.Wild.WRP2) :=
+  propLogicMRIYWJYDYRXC _ _ _ _ factJ5Z3SJK62SVN fact4ALJDOJOLX6D factHSSV2Y57EBDJ (fun _ _ _ ↦ «conditional_rule.path-connected-abelian-fundamental-group-torsion-free-homology-implies-torsion-free-fundamental-group» (X := (TopologyByExample.Wild.WRP2)))
+private theorem factG3CZSS4IKPQ2 : TopologyByExample.FixedPointProperty TopologyByExample.Wild.WRP2 :=
+  propLogicHKH22KNUGCMR _ _ _ _ factUP5ROO62UMYC factOQJIAUWMTNSG factJUQTYDUBVDFE (fun _ _ _ ↦ «conditional_rule.cw-compact-rationally-acyclic-implies-fixed-point-property» (X := (TopologyByExample.Wild.WRP2)))
 private theorem factU2FBSQLQOLPC : ¬(TopologyByExample.FinitelyManyOrbitsSpace TopologyByExample.Wild.WRP2) := TopologyByExample.Wild.WRP2.orbits
 private theorem fact756VQHIWYTAY : ¬(Subsingleton TopologyByExample.Wild.WRP2) :=
   propLogicBTI3WTX5LYSO _ _ factU2FBSQLQOLPC (fun _ ↦ «conditional_rule.subsingleton-implies-finitely-many-orbits» (X := (TopologyByExample.Wild.WRP2)))
-private theorem factO4O7IKQUE5HD : ¬(TopologyByExample.TorsionFreeHomologySpace TopologyByExample.Wild.WRP2) :=
-  propLogic7XZ2SKPDBWYI _ _ _ _ _ _ factUP5ROO62UMYC factII6J7JR4YNY2 fact4ALJDOJOLX6D fact756VQHIWYTAY factHSSV2Y57EBDJ (fun _ _ _ _ h5 ↦ «conditional_rule.cw-connected-abelian-pi1-torsion-free-homology-not-subsingleton-implies-torsion-free-pi1» (X := (TopologyByExample.Wild.WRP2)) (h5 := h5))
-private theorem factG3CZSS4IKPQ2 : TopologyByExample.FixedPointProperty TopologyByExample.Wild.WRP2 :=
-  propLogicHKH22KNUGCMR _ _ _ _ factUP5ROO62UMYC factOQJIAUWMTNSG factJUQTYDUBVDFE (fun _ _ _ ↦ «conditional_rule.cw-compact-rationally-acyclic-implies-fixed-point-property» (X := (TopologyByExample.Wild.WRP2)))
 private theorem fact55LXN2QJ4KY6 : ¬(TopologyByExample.DimAtMostOneSpace TopologyByExample.Wild.WRP2) :=
   propLogicEE4JCWCB7VBZ _ _ _ _ factUP5ROO62UMYC factOQJIAUWMTNSG factU2FBSQLQOLPC (fun _ _ _ ↦ «conditional_rule.cw-compact-dim1-implies-finitely-many-orbits» (X := (TopologyByExample.Wild.WRP2)))
 private theorem fact67VXAV73FAI6 : ¬(TopologyByExample.HomogeneousSpace TopologyByExample.Wild.WRP2) :=

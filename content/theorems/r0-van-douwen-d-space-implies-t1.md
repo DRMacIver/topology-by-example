@@ -1,19 +1,32 @@
 ---
-name: 'Every $R_0$ D-space is $T_1$'
+name: A space that is R₀ and a D-space in the sense of van Douwen is T₁
 kind: implication
-hypotheses: [r0, van-douwen-d-space]
+hypotheses:
+- r0
+- van-douwen-d-space
 conclusion: t1
 status: lean
 lean: TopologyByExample.ForbiddenTriples.k12_1
-lean_proof: "Classical.byContradiction (@TopologyByExample.ForbiddenTriples.k12_1 _ _ inferInstance h2)"
+lean_proof: Classical.byContradiction (fun hn ↦ @TopologyByExample.ForbiddenTriples.k12_1 _ _ inferInstance h2 hn)
 ---
 ## Statement
 
-Every $R_0$ D-space is $T_1$.
+If a space $X$ [is R₀](../properties/r0.md) and [is a D-space in the sense of van Douwen](../properties/van-douwen-d-space.md), then $X$ [is T₁](../properties/t1.md).
 
 ## Proof
 
-Fix a point $x$. Assign the whole space to points in $\overline{\{x\}}$ and the complement of this
-closure to all other points. A closed discrete kernel must meet the closure to cover $x$. Any such
-kernel point $y$ is closed in the kernel and hence in the space. By [$R_0$](../properties/r0.md),
-$x\in\overline{\{y\}}$, so $x=y$ is closed. $\blacksquare$
+Fix $x\in X$ and let $C=\overline{\{x\}}$. Assign the neighbourhood
+$X$ to each point of $C$ and $X\setminus C$ to each point outside $C$.
+Take a closed discrete set $D$ whose assigned neighbourhoods cover $X$.
+To cover $x$ there must be a point $d\in D\cap C$.
+
+The singleton $\{d\}$ is closed in the discrete subspace $D$, hence
+closed in $X$ since $D$ is closed. By R₀, $d\in\overline{\{x\}}$
+implies $x\in\overline{\{d\}}=\{d\}$. Thus $x=d$ is a closed point,
+and $X$ is T₁. $\blacksquare$
+
+## Examples
+
+* [The two-point indiscrete space](../spaces/indiscrete-pair/index.md) is R₀ and is not T₁.
+* [The circle](../spaces/circle/index.md) is R₀ and is a D-space in the sense of van Douwen.
+* [The Sierpiński space](../spaces/sierpinski-space/index.md) is not T₁ and is a D-space in the sense of van Douwen.
