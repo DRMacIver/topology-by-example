@@ -56,7 +56,7 @@
           <td><strong>{{ r.contributor }}</strong>{% if r.github %} <span class="muted">(<code>@{{ r.github }}</code>)</span>{% endif %}</td>
           <td><a href="{{ root }}problems/resolved/index.html?contributor={{ r.contributor|urlencode }}" title="View verified resolutions by {{ r.contributor }}">{{ r.solved }}</a></td>
           <td>{{ r.half }}</td>
-          <td><strong>{{ "{:,}".format(r.points) }}</strong>{% if r.bonus %} <span class="muted">(incl. {{ "{:,}".format(r.bonus) }} bonus)</span>{% endif %}</td>
+          <td><strong>{{ "{:,}".format(r.points) }}</strong></td>
           <td>{{ r.tier_s }} / {{ r.tier_a }} / {{ r.tier_b }} / {{ r.tier_c }}</td>
           <td>{{ r.agents|join(", ") if r.agents else "—" }}</td>
           <td>{{ r.latest_date or "—" }}</td>
@@ -96,7 +96,7 @@
           <td><strong>{{ r.agent }}</strong></td>
           <td><a href="{{ root }}problems/resolved/index.html?agent={{ r.agent|urlencode }}" title="View verified resolutions using {{ r.agent }}">{{ r.solved }}</a></td>
           <td>{{ r.half }}</td>
-          <td><strong>{{ "{:,}".format(r.points) }}</strong>{% if r.bonus %} <span class="muted">(incl. {{ "{:,}".format(r.bonus) }} bonus)</span>{% endif %}</td>
+          <td><strong>{{ "{:,}".format(r.points) }}</strong></td>
           <td>{{ r.tier_s }}</td>
           <td>{{ r.contributors }}</td>
         </tr>
@@ -126,32 +126,6 @@
           <td>{{ p.half_awards|map(attribute="contributor")|unique|join(", ") }}</td>
           <td>{{ p.paid }}</td>
           <td><strong>{{ p.remaining_points }}</strong></td>
-        </tr>
-      {% endfor %}
-      </tbody>
-    </table>
-  </div>
-</section>
-{% endif %}
-
-{% if cat.bonuses %}
-<section class="op-section" aria-labelledby="bonus-h">
-  <h2 id="bonus-h">Bonus awards</h2>
-  <p>Bonuses are issued by the maintainer and count towards the totals above. They are not part of any problem's award.</p>
-  <div class="op-table-wrap">
-    <table class="op-table">
-      <thead>
-        <tr><th scope="col">Date</th><th scope="col">Contributor</th><th scope="col">Model</th><th scope="col">Points</th><th scope="col">Problems</th><th scope="col">Why</th></tr>
-      </thead>
-      <tbody>
-      {% for b in cat.bonuses|sort(attribute="date", reverse=true) %}
-        <tr>
-          <td>{{ b.date or "—" }}</td>
-          <td>{{ b.contributor }}</td>
-          <td>{{ b.agent_label }}</td>
-          <td><strong>{{ b.points }}</strong></td>
-          <td>{% for pid in b.problem_ids %}<a href="{{ root }}{{ cat.by_id[pid].page_path }}"><code>{{ pid }}</code></a>{{ ", " if not loop.last }}{% endfor %}</td>
-          <td>{{ b.note }}</td>
         </tr>
       {% endfor %}
       </tbody>

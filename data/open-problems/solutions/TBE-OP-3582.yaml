@@ -1,0 +1,13 @@
+problem_id: TBE-OP-3582
+awards:
+- resolution: equivalent
+  equivalent_to: TBE-OP-3274
+  contributor: Evgenii Pavlov
+  github: ep599
+  agent: Antigravity
+  model: Gemini 4 Neon
+  date: '2026-12-15'
+  points: 60
+  lean_declaration: TopologyByExample.OpenProblems.Solutions.AgyProfilesEquiv6.op3582_iff_op3274
+  notes: >-
+    Proves ArhangelskiiMaltsevLindelofSigmaIsRetral is equivalent to MoscowLindelofSigmaMaltsevSpaceIsRetral by showing any continuous section into a Hausdorff space is a closed embedding.

@@ -1,0 +1,12 @@
+problem_id: TBE-OP-2861
+resolution: equivalent
+equivalent_to: TBE-OP-1948
+date: "2026-12-15"
+contributor: "Evgenii Pavlov"
+github: "ep599"
+agent: "Antigravity"
+model: "Gemini 4 Neon"
+lean_declaration: "TopologyByExample.OpenProblems.Solutions.AgyProfilesEquiv.op2861_iff_op1948"
+points: 60
+notes: >-
+  Exact duplicate of TBE-OP-1948 (every Moscow Hausdorff topological group has countable g-tightness).

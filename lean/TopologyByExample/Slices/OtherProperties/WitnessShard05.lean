@@ -9022,8 +9022,21 @@ private theorem fact2GZEA7VOFBPT : RegularSpace (spZPK4SFBDND7O) :=
   propLogicNA4FZDH3CX7X _ _ _ Shared00.factL6XEIBUB2K4L Shared00.factYWKRSLDKYASY (fun _ _ ↦ «conditional_rule.product-regular.forward» (X := (TopologyByExample.ClosedInfiniteBroom)) (Y := (ℝ × WithTopology Bool ⊤)))
 private theorem fact2T5O2O4NNXTA : CompletelyRegularSpace (spZPK4SFBDND7O) :=
   propLogicNA4FZDH3CX7X _ _ _ Shared00.factD4DIGSIGKPP6 Shared00.factZH4G6CYID6K3 (fun _ _ ↦ «conditional_rule.product-completely-regular.forward» (X := (TopologyByExample.ClosedInfiniteBroom)) (Y := (ℝ × WithTopology Bool ⊤)))
-private theorem factCX7CKJQ77EQD : TopologyByExample.CountablyParacompactSpace ℝ :=
-  propLogicOVQ5B3QYRHE2 _ _ Shared00.factRTG2MWK5WMK7 (fun _ ↦ «conditional_rule.perfectly-normal-implies-countably-paracompact» (X := (ℝ)))
+set_option maxHeartbeats 0 in
+-- The generated table or proof scales with the selected finite theory and witness inventory.
+private theorem factCX7CKJQ77EQD : TopologyByExample.CountablyParacompactSpace ℝ := by
+  first
+  | infer_instance
+  |
+    have h8208 : (∃ o : LinearOrder ℝ, @OrderTopology ℝ _ o.toPreorder) → (TopologyByExample.CountablyParacompactSpace ℝ) := by
+      clear * -
+      let X : Type _ := ℝ
+      intro h1
+      first
+      | exact («conditional_rule.linearly-orderable-implies-countably-paracompact» (X := X) (h1 := h1) : TopologyByExample.CountablyParacompactSpace ℝ)
+      | exact («conditional_rule.linearly-orderable-implies-countably-paracompact» (X := X) (h1 := ⟨inferInstance, h1.choose_spec⟩) : TopologyByExample.CountablyParacompactSpace ℝ)
+    have h8207 : TopologyByExample.CountablyParacompactSpace ℝ := propLogicOVQ5B3QYRHE2 (TopologyByExample.CountablyParacompactSpace ℝ) (∃ o : LinearOrder ℝ, @OrderTopology ℝ _ o.toPreorder) Shared00.factMJN5IHBHX6WV h8208
+    exact h8207
 private theorem factO5QLPS4HJ2JX : NormalSpace (ℝ × WithTopology Bool ⊤) :=
   propLogicPPL7OMC3NRCL _ _ _ _ _ _ _ _ _ _ _ Shared00.factJ4K7KO3GOQDP factCX7CKJQ77EQD Shared00.factYAKHD3O6Y4ON Shared00.factJANRXGG2O446 Shared00.factUWBGGNRMGTLZ («conditional_rule.product-normal-compact-regular-second-countable» (X := (ℝ)) (Y := (WithTopology Bool ⊤)))
 private theorem fact3MSQOHDUBCQX : TopologyByExample.CountablyParacompactSpace (ℝ × WithTopology Bool ⊤) :=

@@ -88,6 +88,7 @@ public import TopologyByExample.Theorems.CWComplexProperties
 public import TopologyByExample.Theorems.CWGraphRank
 public import TopologyByExample.Theorems.CWHopf
 public import TopologyByExample.Theorems.CWNormal
+public import TopologyByExample.Theorems.CWSubmetrizable
 public import TopologyByExample.Theorems.CWTorus
 public import TopologyByExample.Theorems.CantorBendixsonRank
 public import TopologyByExample.Theorems.CardinalArithmeticCases
@@ -139,6 +140,7 @@ public import TopologyByExample.Theorems.CompactnessVariants
 public import TopologyByExample.Theorems.ComplementEscape
 public import TopologyByExample.Theorems.CompleteProperties
 public import TopologyByExample.Theorems.CompletelyMetrizableUnion
+public import TopologyByExample.Theorems.CompletelyNormalCoherent
 public import TopologyByExample.Theorems.Composants
 public import TopologyByExample.Theorems.Connectedness
 public import TopologyByExample.Theorems.ConnectednessExtremes
@@ -204,6 +206,7 @@ public import TopologyByExample.Theorems.FactorTransfers
 public import TopologyByExample.Theorems.FewOrbitActions
 public import TopologyByExample.Theorems.FinalTopologyArcs
 public import TopologyByExample.Theorems.FiniteDimensionalSobriety
+public import TopologyByExample.Theorems.FirstCountableGroup
 public import TopologyByExample.Theorems.FullNormality
 public import TopologyByExample.Theorems.FullParacompact
 public import TopologyByExample.Theorems.FunctionHomeoFixed
@@ -229,10 +232,12 @@ public import TopologyByExample.Theorems.Katetov
 public import TopologyByExample.Theorems.LiphamLocallyConnectedObstructions
 public import TopologyByExample.Theorems.LocalArcBasics
 public import TopologyByExample.Theorems.LocalArcCardinality
+public import TopologyByExample.Theorems.LocalBaseBounds
 public import TopologyByExample.Theorems.LocalHomotopy
 public import TopologyByExample.Theorems.LocalMoreObstructions
 public import TopologyByExample.Theorems.LocalOrder
 public import TopologyByExample.Theorems.LocalProperties
+public import TopologyByExample.Theorems.LocallyCompactGroup
 public import TopologyByExample.Theorems.LocallyPseudometrizableBaire
 public import TopologyByExample.Theorems.LowerSetTopology
 public import TopologyByExample.Theorems.MengerNotHurewicz
@@ -243,6 +248,7 @@ public import TopologyByExample.Theorems.NagataSmirnov
 public import TopologyByExample.Theorems.NestedSubcontinua
 public import TopologyByExample.Theorems.Networks
 public import TopologyByExample.Theorems.NoetherianParacompact
+public import TopologyByExample.Theorems.NoetherianSemiregular
 public import TopologyByExample.Theorems.NoetherianValues
 public import TopologyByExample.Theorems.NyikosPower
 public import TopologyByExample.Theorems.OmegaBounded
@@ -256,6 +262,7 @@ public import TopologyByExample.Theorems.OpenPartMetacompact
 public import TopologyByExample.Theorems.OpenProblemTheorems
 public import TopologyByExample.Theorems.OrdConnectedCofinal
 public import TopologyByExample.Theorems.OrderConnectedIntervals
+public import TopologyByExample.Theorems.OrderCountablyMetacompact
 public import TopologyByExample.Theorems.OrderExtra
 public import TopologyByExample.Theorems.OrderIntervals
 public import TopologyByExample.Theorems.OrderMoreCozero
@@ -362,11 +369,13 @@ public import TopologyByExample.Theorems.StrategicSelectionGames
 public import TopologyByExample.Theorems.StronglyConnectedCovering
 public import TopologyByExample.Theorems.StronglyConnectedHomology
 public import TopologyByExample.Theorems.Submetrizable
+public import TopologyByExample.Theorems.SubmetrizableCccCard
 public import TopologyByExample.Theorems.SumOpenPathComponents
 public import TopologyByExample.Theorems.SumWeakSeparationTransfers
 public import TopologyByExample.Theorems.T0BiconnectedNoDispersionObstructions
 public import TopologyByExample.Theorems.T1BiconnectedTPD
 public import TopologyByExample.Theorems.TelgarskyMenger
+public import TopologyByExample.Theorems.TightP
 public import TopologyByExample.Theorems.TightnessNetworkBounds
 public import TopologyByExample.Theorems.TotallySeparatedInversion
 public import TopologyByExample.Theorems.Towers
@@ -447,6 +456,10 @@ example (X : Type u) [TopologicalSpace X] [TopologyByExample.AcyclicSpace X] :
 example (X : Type u) [TopologicalSpace X] [TopologyByExample.AcyclicSpace X] [SimplyConnectedSpace X] :
     TopologyByExample.AsphericalSpace X :=
     TopologyByExample.asphericalSpace_of_acyclic_simplyConnected
+-- admits-group-structure-weakly-locally-compact-implies-paracompact: Weakly locally compact topological groups are paracompact
+example (X : Type u) [TopologicalSpace X] [TopologyByExample.AdmitsTopologicalGroupStructure X] [WeaklyLocallyCompactSpace X] :
+    ParacompactSpace X :=
+    by obtain ⟨g, hg⟩ := (inferInstance : TopologyByExample.AdmitsTopologicalGroupStructure X).out; exact TopologyByExample.paracompactSpace_of_weaklyLocallyCompactSpace_of_isTopologicalGroup (G := X)
 -- admits-topological-group-structure-fixed-point-property-implies-subsingleton: Topological groups with the fixed-point property have at most one point
 example (X : Type u) [TopologicalSpace X] [TopologyByExample.AdmitsTopologicalGroupStructure X] [TopologyByExample.FixedPointProperty X] :
     Subsingleton X :=
@@ -1202,6 +1215,10 @@ example (X : Type u) [TopologicalSpace X] [Countable X] [BaireSpace X] [T1Space 
 example (X : Type u) [TopologicalSpace X] (h1 : ∀ S : Set (Set X), (∀ s ∈ S, IsOpen s ∧ s.Nonempty) → S.PairwiseDisjoint id → S.Countable) [DiscreteTopology X] :
     Countable X :=
     TopologyByExample.countable_of_ccc_of_discreteTopology h1
+-- countable-chain-condition-submetrizable-implies-cardinality-at-most-c: Submetrizable spaces with the countable chain condition have cardinality at most the continuum
+example (X : Type u) [TopologicalSpace X] (h1 : ∀ S : Set (Set X), (∀ s ∈ S, IsOpen s ∧ s.Nonempty) → S.PairwiseDisjoint id → S.Countable) [TopologyByExample.SubmetrizableSpace X] :
+    Cardinal.mk X ≤ Cardinal.continuum :=
+    TopologyByExample.cardinal_le_continuum_of_ccc_submetrizable h1
 -- countable-closed-refinement-discrete-remainder: A countable closed refinement with a closed discrete remainder
 noncomputable example := @TopologyByExample.pointFinite_refinement_of_countable_closed_refinement_discrete_remainder
 assert_standard_axioms TopologyByExample.pointFinite_refinement_of_countable_closed_refinement_discrete_remainder
@@ -1444,6 +1461,10 @@ example (X : Type u) [TopologicalSpace X] [Countable X] [T1Space X] [BaireSpace 
 -- countable-t1-paths-constant: In a countable T₁ space only equal points are joined by a path
 noncomputable example := @Joined.eq_of_countable
 assert_standard_axioms Joined.eq_of_countable
+-- countable-tightness-p-space-implies-alexandrov: Countably tight P-spaces are Alexandrov
+example (X : Type u) [TopologicalSpace X] [TopologyByExample.CountablyTightSpace X] [TopologyByExample.PSpace X] :
+    AlexandrovDiscrete X :=
+    TopologyByExample.PSpace.alexandrovDiscrete_of_countablyTightSpace
 -- countable-well-filtered-locally-compact-implies-compact-open-basis: Countable well-filtered locally compact spaces have a base of compact open sets
 example (X : Type u) [TopologicalSpace X] [Countable X] [TopologyByExample.WellFilteredSpace X] [LocallyCompactSpace X] :
     PrespectralSpace X :=
@@ -1507,6 +1528,10 @@ example (X : Type u) [TopologicalSpace X] [TopologyByExample.CWComplexSpace X] [
 example (X : Type u) [TopologicalSpace X] [TopologyByExample.CWComplexSpace X] :
     ParacompactSpace X :=
     TopologyByExample.CWComplexes.cw_paracompact
+-- cw-complex-implies-submetrizable: CW complexes are submetrizable
+example (X : Type u) [TopologicalSpace X] [TopologyByExample.CWComplexSpace X] :
+    TopologyByExample.SubmetrizableSpace X :=
+    TopologyByExample.cw_submetrizable
 -- day-kelly-exponentiability: Day–Kelly exponentiability theorem
 noncomputable example := @TopologyByExample.coreCompactSpace_iff_exponentiable_sierpinski
 assert_standard_axioms TopologyByExample.coreCompactSpace_iff_exponentiable_sierpinski
@@ -1702,6 +1727,10 @@ example (X : Type u) [TopologicalSpace X] [Finite X] :
 example (X : Type u) [TopologicalSpace X] [Finite X] [T1Space X] :
     ∃ o : LinearOrder X, @OrderTopology X _ o.toPreorder :=
     TopologyByExample.CompactHausdorff.finite_t1_linearlyOrderable
+-- finitely-many-open-sets-implies-alexandrov: Spaces with finitely many open sets are Alexandrov
+example (X : Type u) [TopologicalSpace X] (h1 : Finite (TopologicalSpace.Opens X)) :
+    AlexandrovDiscrete X :=
+    TopologyByExample.FiniteOpens.alexandrovDiscrete h1
 -- finitely-many-open-sets-implies-second-countable: Every space with finitely many open sets is second countable
 example (X : Type u) [TopologicalSpace X] (h1 : Finite (TopologicalSpace.Opens X)) :
     SecondCountableTopology X :=
@@ -1710,6 +1739,10 @@ example (X : Type u) [TopologicalSpace X] (h1 : Finite (TopologicalSpace.Opens X
 example (X : Type u) [TopologicalSpace X] (h1 : Finite (TopologicalSpace.Opens X)) [T0Space X] :
     Finite X :=
     TopologyByExample.FiniteOpens.finite h1
+-- first-countable-admits-group-structure-implies-pseudometrizable: First countable topological groups are pseudometrizable
+example (X : Type u) [TopologicalSpace X] [TopologyByExample.AdmitsTopologicalGroupStructure X] [FirstCountableTopology X] :
+    TopologicalSpace.PseudoMetrizableSpace X :=
+    by obtain ⟨g, hg⟩ := (inferInstance : TopologyByExample.AdmitsTopologicalGroupStructure X).out; exact TopologyByExample.pseudoMetrizableSpace_of_isTopologicalGroup_firstCountable (G := X)
 -- first-countable-cardinality-at-most-c-implies-weight-at-most-c: First-countable spaces of cardinality at most $\mathfrak{c}$ have weight at most $\mathfrak{c}$
 example (X : Type u) [TopologicalSpace X] [FirstCountableTopology X] (h2 : Cardinal.mk X ≤ Cardinal.continuum) :
     TopologyByExample.WeightAtMostContinuum X :=
@@ -2078,6 +2111,10 @@ example (X : Type u) [TopologicalSpace X] (h1 : ∃ o : LinearOrder X, @OrderTop
 example (X : Type u) [TopologicalSpace X] (h1 : ∃ o : LinearOrder X, @OrderTopology X _ o.toPreorder) :
     CompletelyNormalSpace X :=
     by obtain ⟨o, h⟩ := h1; have : OrderTopology X := h; exact OrderTopology.completelyNormalSpace
+-- linearly-orderable-implies-countably-metacompact: Linearly orderable spaces are countably metacompact
+example (X : Type u) [TopologicalSpace X] (h1 : ∃ o : LinearOrder X, @OrderTopology X _ o.toPreorder) :
+    TopologyByExample.CountablyMetacompactSpace X :=
+    by obtain ⟨o, h⟩ := h1; have : OrderTopology X := h; exact TopologyByExample.OrderTopology.countablyMetacompactSpace
 -- linearly-orderable-implies-locally-orderable: Linearly orderable spaces are locally orderable
 example (X : Type u) [TopologicalSpace X] (h1 : ∃ o : LinearOrder X, @OrderTopology X _ o.toPreorder) :
     TopologyByExample.LocallyOrderableSpace X :=
@@ -2109,6 +2146,10 @@ example (X : Type u) [TopologicalSpace X] [LocallyCompactSpace X] [T2Space X] [T
 -- locally-connected-nested-subcontinua-degenerate: Local connectedness and nested subcontinua
 noncomputable example := @TopologyByExample.HasNestedSubcontinua.subsingleton_of_locallyConnected
 assert_standard_axioms TopologyByExample.HasNestedSubcontinua.subsingleton_of_locallyConnected
+-- locally-connected-zero-dimensional-implies-extremally-disconnected: Locally connected zero-dimensional spaces are extremally disconnected
+example (X : Type u) [TopologicalSpace X] [LocallyConnectedSpace X] [ZeroDimensionalSpace X] :
+    ExtremallyDisconnected X :=
+    TopologyByExample.LocalBaseBounds.extremallyDisconnected
 -- locally-connected-zero-dimensional-separable-implies-second-countable: Locally connected zero-dimensional separable spaces are second countable
 example (X : Type u) [TopologicalSpace X] [LocallyConnectedSpace X] [ZeroDimensionalSpace X] [TopologicalSpace.SeparableSpace X] :
     SecondCountableTopology X :=
@@ -2238,6 +2279,10 @@ example (X : Type u) [TopologicalSpace X] [TopologicalSpace.NoetherianSpace X] :
 example (X : Type u) [TopologicalSpace X] [TopologicalSpace.NoetherianSpace X] :
     TopologyByExample.HereditarilyParacompactSpace X :=
     TopologyByExample.hereditarilyParacompactSpace_of_noetherianSpace
+-- noetherian-semiregular-implies-finitely-many-open-sets: Noetherian semiregular spaces have finitely many open sets
+example (X : Type u) [TopologicalSpace X] [TopologicalSpace.NoetherianSpace X] [TopologyByExample.SemiregularSpace X] :
+    Finite (TopologicalSpace.Opens X) :=
+    TopologicalSpace.NoetherianSpace.finite_opens_of_semiregularSpace
 -- noetherian-unique-sequential-limits-implies-finite: Noetherian spaces with unique sequential limits are finite
 example (X : Type u) [TopologicalSpace X] [TopologicalSpace.NoetherianSpace X] [TopologyByExample.UniqueSequentialLimitsSpace X] :
     Finite X :=
@@ -3065,6 +3110,10 @@ example (X : Type u) [TopologicalSpace X] [QuasiSober X] [PreirreducibleSpace X]
 example (X : Type u) [TopologicalSpace X] [QuasiSober X] :
     TopologyByExample.WellFilteredSpace X :=
     TopologyByExample.SatF.wellFilteredSpace_of_quasiSober
+-- r1-implies-coherent: R₁ spaces are coherent
+example (X : Type u) [TopologicalSpace X] [R1Space X] :
+    TopologyByExample.CoherentSpace X :=
+    TopologyByExample.R1Space.coherentSpace
 -- r1-implies-r0: R₁ spaces are R₀
 example (X : Type u) [TopologicalSpace X] [R1Space X] :
     R0Space X :=

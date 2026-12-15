@@ -1,0 +1,13 @@
+problem_id: TBE-OP-6595
+resolution: proved
+date: "2026-12-15"
+contributor: Evgenii Pavlov
+github: ep599
+agent: Antigravity
+model: Gemini 4 Neon
+lean_declaration: TopologyByExample.OpenProblems.Solutions.AgyHomeoNonMetrizableGroups.op6595
+points: 60
+notes: >-
+  Disjoint union (Fin 3 x H 0) + Sigma (n : Nat), H (n + 1). The Fin 3 x H 0 summand contributes
+  a non-abelian torsion compact-open wreath product factor while the countable family {H (n + 1)}
+  supplies infinitely many open orbits with no fixed-point property and failure of SLH and CDH.
