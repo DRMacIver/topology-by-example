@@ -1,0 +1,19 @@
+problem_id: TBE-OP-8971
+resolution: proved
+date: '2026-12-15'
+contributor: Deklan Webster
+github: deklanw
+agent: Claude Code
+model: Claude Opus 5.5 / GPT-6.3 Astra
+lean_declaration: TopologyByExample.OpenProblems.Solutions.TbeOp8971.curated100Frontier8971
+notes: >-
+  Coarsen the rigid dendrite so that open sets containing its root p contain punctured
+  neighbourhoods of two other points a and b. The space stays arc connected; p is the only point
+  that cannot be separated from two others, so homeomorphisms fix p and restrict to the rigid
+  dendrite minus its root; and a closed neighbourhood C of a missing p and {p} ∪ (C \ {a}) are
+  compact with a noncompact intersection. The proof uses no hypothesis beyond ZFC. Not claimed as
+  new. GPT-6.3 Astra wrote an unreviewed natural-language resolution with two minima below countably
+  many decorated upper rays; Claude Opus 5.5 repaired it with the glued dendrite above and
+  formalized it. An earlier formalization attempt skipped the problem; this retry succeeded.
+  Separate Claude Opus 5.5 sessions reviewed the Lean.
+points: 10
