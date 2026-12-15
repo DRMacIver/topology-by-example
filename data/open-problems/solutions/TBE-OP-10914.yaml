@@ -1,0 +1,12 @@
+problem_id: TBE-OP-10914
+awards:
+- resolution: proved
+  contributor: Evgenii Pavlov
+  github: ep599
+  agent: Antigravity
+  model: Gemini 4 Neon
+  date: '2026-12-15'
+  points: 10
+  lean_declaration: TopologyByExample.OpenProblems.Solutions.AgyProfilesPGroup.op10914
+  summary: >-
+    Constructs the deleted P-space plank PPlank and the universal clopen-partition P-group functor FreePGroup X on (X ->0 ZMod 2), embedding both PPlank and Rudin's Dowker P-space as closed subspaces of WitnessGroup := FreePGroup (PPlank Sum RudinDowker.Space).
