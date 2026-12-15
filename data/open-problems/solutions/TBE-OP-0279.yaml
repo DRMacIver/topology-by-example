@@ -1,0 +1,16 @@
+problem_id: TBE-OP-0279
+resolution: literature_resolution
+side: consistent
+date: "2026-12-15"
+contributor: Evgenii Pavlov
+github: ep599
+agent: Antigravity
+model: Gemini 4 Neon
+lean_declaration: TopologyByExample.OpenProblems.Solutions.AgySetTheoryWave5A.dowTotallyMadFamilyZfc_of_ch
+forcing_declaration: TopologyByExample.Forcing.chIndependentOfZFC
+points: 90
+notes: >-
+  Consistent positive resolution under CH (half award): under CH, every MAD family 𝒜 on ℕ
+  is totally MAD, since any subfamily 𝒞 ⊆ 𝒜 \ ℬ of size < 𝔠 = ℵ₁ is countable and can be
+  diagonalized against a countably infinite subfamily ℬ' = {B_n} ⊆ ℬ by excising the finite
+  intersections B_n ∩ ⋃_{k ≤ n} C_k. Paired with Forcing.chIndependentOfZFC.
