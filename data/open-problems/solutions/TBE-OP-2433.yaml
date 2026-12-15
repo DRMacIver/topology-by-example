@@ -6,6 +6,7 @@ github: ep599
 agent: Codex
 model: GPT-6
 lean_declaration: TopologyByExample.OpenProblems.Solutions.ClosedEmbedding.op2433
+points: 60
 notes: >-
   The closed-subgroup part of Dikranjan and Megrelishvili, Question 8.22(3).
   Embed the compact completion into a product of unitary groups, adding two

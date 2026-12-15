@@ -6,6 +6,7 @@ github: ep599
 agent: Codex
 model: GPT-6
 lean_declaration: TopologyByExample.OpenProblems.Solutions.ClosedEmbedding.Component.Powers.op4195
+points: 60
 notes: >-
   Dikranjan and Megrelishvili, Question 8.22(2).
   Inside a power of a torus extended by a finite rotation group,
