@@ -1,0 +1,84 @@
+# Checking the catalogue and studies
+
+Lean proves the mathematical inputs. Python computes their consequences.
+Builds, checks and lint never generate Lean source.
+
+## Reproduce the checks
+
+From the repository root, with the pinned Mathlib cache installed, run
+
+```sh
+(cd lean && lake build --wfail)
+uv run python -m topology_by_example.catalogue
+uv run tools/check_awards.py
+(cd lean && lake env lean --run ../tools/RankExport.lean) | diff -u data/cardinal-ranks.tsv -
+uv run python -m topology_by_example.study_replay
+uv run pytest
+(cd lean && lake lint -- --no-build TopologyByExample TopologyByExample.OpenProblems TopologyByExample.StudyCertificates)
+```
+
+The library build checks handwritten mathematics. It does not read the
+Markdown records. The catalogue and award tests run against the resulting
+compiled modules. Rebuild after editing Lean. A content-only edit can reuse
+the compiled library.
+
+If upgrading an old checkout, move any ignored
+`lean/TopologyByExample/OpenProblems/Solutions/LinkCheck/` directory out
+of the source tree before building. The solutions glob would still find those
+obsolete modules.
+
+## What Lean checks
+
+`catalogue.py` reads the original carrier types, definitions, hypotheses,
+signed facts, implications, operator laws, family conditions and proofs. It
+passes structured data to [the fixed checker](../tools/check_catalogue.lean).
+Use `uv run python -m topology_by_example.catalogue spaces --only real-line --json`
+to inspect selected claims. Omit `--json` to check those claims.
+
+The checker elaborates the recorded proof term, declaration application or
+instance at the required type. It closes the local hypotheses, checks the
+result in the kernel and rejects unfinished terms and dependencies outside
+Lean's standard axioms. A record that only cites a general result supplies no
+independent formal statement. For these, the check establishes that the named
+declaration exists and audits its axioms. It cannot verify the prose.
+The Mathlib crosswalk also checks declaration kinds and defining modules.
+
+[The award checker](../tools/check_awards.lean) compares the type of the
+actual solution with the catalogue statement, its recorded polarity, and
+any additional equivalence or consistency evidence. The Lean job includes
+negative tests for incorrect, missing and unfinished proofs and wrong sides.
+
+## What the external checks establish
+
+For the six handwritten decision procedures, [the exporter](../tools/study_inputs.lean)
+reads the clauses, base rows, top space, open rows and decisions from Lean.
+The catalogue test compares them to the Python algorithm, including the first
+violated clause or ordered list of operands. Lean checks the property at each
+coordinate and the types of the correctness, completeness and count theorems.
+This includes the assumptions and exceptional rows of conditional results.
+
+For [sparse studies](agents/sparse-studies.md), SAT projects the catalogue
+theory onto the study properties. Python independently evaluates every selected
+construction using the proved inputs. Each claimed bit must follow, including
+negative bits. Assumptions are local to their recipes. Missing witnesses remain
+visible, and a conditional witness never counts as an unconditional example.
+
+Lean has no theorem asserting that these external computations are correct.
+They rely on the record interpretation, the Python rules and the solver. The
+study construction lemmas under `StudyCertificates/` take explicit mathematical
+premises. Tests check the relevant profiles and clauses against the catalogue
+and calculate the numerical bound.
+
+## Adding evidence
+
+Write new proofs and definitions in their subject modules or write the
+original proof term in the corresponding record. Keep the assumption and
+witness data in the records. Use a fixed reader of compiled declarations or
+an ordinary test to check derived data. Research matches remain proposals
+until supported by a checked claim.
+
+Authoring tools may create source once. [Open-problem mining](knowledge-tooling.md)
+can draft statements and append newly admitted definitions. Space and textbook
+starters leave existing proof files alone. After creation, edit the source
+directly. Subsequent checks use the edited source. This also applies to
+historical proof modules retained as library inputs.

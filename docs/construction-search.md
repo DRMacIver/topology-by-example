@@ -51,47 +51,12 @@ separate compilation; the existing study certificate tools incorporate selected
 recipes into a published classification. Current external-theorem publication
 support remains separate work; this tool does not silently add trusted premises.
 
-## Exporting Lean proofs
+## Checking evidence
 
-Add `--lean-output FILE` to automatically reconstruct every returned witness as
-Lean proofs of its requested properties and of the existence of a topological
-space with those properties. Queries may request different property lists:
-
-```sh
-uv run python -m topology_by_example.construct \
-  --query 'connected,~path-connected' --query 'metrizable,separable' \
-  --cache work/construction-search.json \
-  --lean-output work/construction-witnesses.lean \
-  --lean-manifest work/construction-witnesses.json \
-  --output work/construction-results.json
-```
-
-The exporter revalidates each recipe and requested value against current
-Lean-status inputs, then reconstructs the proof from the canonical declarations,
-transfer rules and intermediate facts. Shared facts are proved once. It emits
-no witness for refuted or unresolved queries. The manifest maps original query
-indices to normalized recipes, signed assignments, carrier types, conjunction
-theorems and existential theorems. `--lean-manifest` is optional and requires
-`--lean-output`; the JSON report also contains the mapping and source digest.
-Proof files, manifests, reports and caches must use distinct paths and cannot
-overwrite input files or the cache lock.
-
-With `--assume`, the generated theorems take explicit proposition hypotheses
-for those assumptions. Recorded implications between axioms are reconstructed
-as proofs, including when a construction's carrier depends on an axiom proof.
-Every final conjunction and existence theorem includes an
-`assert_standard_axioms` check; extra assumptions are binders, not global axioms.
-
-Generation leaves the status `generated-unchecked`. Check the emitted file
-against the pinned library before treating it as a certificate:
-
-```sh
-(cd lean && lake env lean ../work/construction-witnesses.lean)
-```
-
-This checks the generated proofs using the existing library cache. It does not
-require a clean library build. Compilation is separate from search, and neither
-generation nor compilation inserts new records into the published studies.
+Query output contains recipes and derivations. Replay the recipes against the
+current catalogue. Check the original premises with the [fixed verifier](verification.md).
+A bounded search can leave a goal unresolved. Only a logical contradiction
+excludes it.
 
 ## Batches, budgets and continuation
 

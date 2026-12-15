@@ -45,6 +45,10 @@ open scoped TopologyByExample
 namespace TopologyByExample.OpenProblems.Solutions.LargeSequentialProfiles
 
 open Slices.CompactHausdorff Slices.CompactHausdorff.Witnesses
+
+-- These premises belong to the calling study. A global instance would assert them unconditionally.
+set_option linter.concreteInstances false
+variable [StudyInputs]
 open CompactHausdorff FrontierMined OrdinalCombinatorics
 
 /-- The bit order is the order in the 28-property study. -/
@@ -64,6 +68,7 @@ private def Base (n h s c z : Bool) (X : Type) [TopologicalSpace X] : Prop :=
   (HereditarilySeparableSpace X ↔ h = true) ∧ (SeparableSpace X ↔ s = true) ∧
   (studyProperty X 6 ↔ c = true) ∧ (ZeroDimensionalSpace X ↔ z = true)
 
+omit [StudyInputs] in
 private theorem coord {X : Type} [TopologicalSpace X] {r : Fin 28 → Bool}
     (h : studyRow X = r) (i : Fin 28) : studyProperty X i ↔ r i = true := by
   rw [← h]
@@ -73,6 +78,7 @@ private theorem coord {X : Type} [TopologicalSpace X] {r : Fin 28 → Bool}
 set_option maxRecDepth 8192 in
 set_option maxHeartbeats 3000000 in
 -- Propagate the distinguishing properties and check the encoding of the free flags.
+omit [StudyInputs] in
 private theorem unique_word (r : Fin 28 → Bool) (hr : Compatible r)
     (h2 : r 2 = false) (h3 : r 3 = true) (h10 : r 10 = true) (h12 : r 12 = true) :
     r = fun i ↦ (word (r 17) (r 18) (r 5) (r 6) (r 20) (r 27)).testBit i.val := by
@@ -111,9 +117,11 @@ private theorem realise (b : Base n h s c z X) (hb : ¬CardinalityAtMostContinuu
   refine ⟨X, _, ⟨hc, ht⟩, hi.trans ?_⟩
   exact he
 
+omit [StudyInputs] in
 private theorem both {a b : Bool} : (a = true ∧ b = true) ↔ (a && b) = true := by
   simp only [Bool.and_eq_true]
 
+omit [StudyInputs] in
 private theorem add {n' h' s' c' z' : Bool} (x : Base n h s c z X)
     (y : Base n' h' s' c' z' Y) :
     Base (n && n') (h && h') (s && s') (c && c') (z && z') (X ⊕ Y) := by
@@ -127,7 +135,7 @@ private theorem add {n' h' s' c' z' : Bool} (x : Base n h s c z X)
     ccc_sum_iff.trans ((and_congr cx cy).trans both),
     zeroDimensionalSpace_sum_iff.trans ((and_congr zx zy).trans both)⟩
 
-private theorem partner (i : Fin 179)
+private theorem partner (i : PartnerSpace)
     (h3 : witnessRows i 3 = true) (h10 : witnessRows i 10 = true)
     (h12 : witnessRows i 12 = true) (h13 : witnessRows i 13 = true) :
     ∃ (Z : Type) (_ : TopologicalSpace Z),
@@ -156,6 +164,7 @@ private def Seed (n : Bool) : Prop :=
   ∃ (X : Type) (_ : TopologicalSpace X), Base n true true true true X ∧
     ¬ CardinalityAtMostContinuum X
 
+omit [StudyInputs] in
 private theorem seed (d : Diamond) : Seed true := by
   obtain ⟨X, t, hc, ht, hz, hh, hn, hq, hb⟩ := Fedorchuk.exists_large_seqCompact d
   have : SeparableSpace X := hereditarilySeparable_separable
@@ -173,7 +182,7 @@ private theorem seed_product (d : Diamond) : Seed false := by
   obtain ⟨X, t, ⟨_, _, _, _, _, _, _, hh, _, _, hz⟩, hb⟩ := seed d
   have : HereditarilySeparableSpace X := hh.mpr rfl
   have : ZeroDimensionalSpace X := hz.mpr rfl
-  obtain ⟨Y, u, ⟨hc, ht⟩, hr⟩ := witnessRows_realised 127
+  obtain ⟨Y, u, ⟨hc, ht⟩, hr⟩ := witnessRows_realised .cantor
   have : MetrizableSpace Y := (coord hr 4).mpr rfl
   have : ZeroDimensionalSpace Y := (coord hr 20).mpr rfl
   have hq : HasNontrivialConvergentSequence Y := (coord hr 13).mpr rfl
@@ -201,6 +210,7 @@ private theorem seed_product (d : Diamond) : Seed false := by
 private def Partner (h s c : Bool) : Prop :=
   ∃ (Y : Type) (_ : TopologicalSpace Y), Base true h s c true Y
 
+omit [StudyInputs] in
 private theorem suslin (d : Diamond) : Partner false false true := by
   let st := SetTheory.existsBinarySouslinTree_of_diamond d
   have := SuslinDoubleArrow.Conditional.compactSpace (h := st)
@@ -217,6 +227,7 @@ private theorem suslin (d : Diamond) : Partner false false true := by
     iff_of_true SuslinDoubleArrow.Conditional.countableChainCondition rfl,
     iff_of_true SuslinDoubleArrow.Conditional.zeroDimensionalSpace rfl⟩
 
+omit [StudyInputs] in
 private theorem extension (d : Diamond) : Partner false true true := by
   let st := SetTheory.existsBinarySouslinTree_of_diamond d
   have := SuslinParovicenkoZeroDim.compactSpace (h := st)
@@ -242,7 +253,7 @@ private theorem shapes (a : Seed n) (p : Partner h s c) :
       Realised false h s c false true := by
   obtain ⟨X, t, x, hx⟩ := a
   obtain ⟨Y, u, y⟩ := p
-  obtain ⟨Z, v, z⟩ := partner 177 rfl rfl rfl rfl
+  obtain ⟨Z, v, z⟩ := partner .interval rfl rfl rfl rfl
   have xy : Base n h s c true (X ⊕ Y) := by simpa using add x y
   have zi : Base true true true true false Z := z
   have xyz : Base n h s c false ((X ⊕ Y) ⊕ Z) := by simpa using add xy zi
@@ -263,13 +274,13 @@ private theorem five (d : Diamond) (p : Partner h s c) : Five h s c := by
 /-- Twenty profiles, in order of increasing density restrictions. -/
 theorem twenty (d : Diamond) :
     Five false false false ∧ Five false false true ∧ Five false true true ∧ Five true true true :=
-  ⟨five d (partner 124 rfl rfl rfl rfl), five d (suslin d), five d (extension d),
-    five d (partner 127 rfl rfl rfl rfl)⟩
+  ⟨five d (partner .fort rfl rfl rfl rfl), five d (suslin d), five d (extension d),
+    five d (partner .cantor rfl rfl rfl rfl)⟩
 
 private def ConnectedPartner (h s c : Bool) : Prop :=
   ∃ (Y : Type) (_ : TopologicalSpace Y), Base true h s c false Y ∧ PreconnectedSpace Y
 
-private theorem connectedPartner (i : Fin 179)
+private theorem connectedPartner (i : PartnerSpace)
     (h3 : witnessRows i 3 = true) (h10 : witnessRows i 10 = true)
     (h12 : witnessRows i 12 = true) (h13 : witnessRows i 13 = true)
     (h17 : witnessRows i 17 = true) (h20 : witnessRows i 20 = false)
@@ -283,6 +294,7 @@ private theorem connectedPartner (i : Fin 179)
     coord hr 5, coord hr 6, iff_of_false (mt (coord hr 20).mp (Bool.eq_false_iff.mp h20))
       (by decide)⟩, (coord hr 27).mpr h27⟩
 
+omit [StudyInputs] in
 private theorem interval (d : Diamond) : ConnectedPartner false false true := by
   let st := SetTheory.existsBinarySouslinTree_of_diamond d
   let Y := SuslinProductCone.Interval st
@@ -304,6 +316,7 @@ private theorem interval (d : Diamond) : ConnectedPartner false false true := by
     iff_of_true countableChainCondition_of_hereditarilyLindelofSpace rfl,
     iff_of_false hz (by decide)⟩, inferInstance⟩
 
+omit [StudyInputs] in
 private theorem suslinCone (d : Diamond) : ConnectedPartner false true true := by
   let st := SetTheory.existsBinarySouslinTree_of_diamond d
   have := SuslinParovicenkoCone.compactSpace (h := st)
@@ -354,10 +367,11 @@ sequentially compact sector of weight at most the continuum. -/
 theorem four (d : Diamond) :
     Realised true false false false false true ∧ Realised true false false true false true ∧
     Realised true false true true false true ∧ Realised true true true true false true :=
-  ⟨connected d (connectedPartner 174 rfl rfl rfl rfl rfl rfl rfl),
+  ⟨connected d (connectedPartner .star rfl rfl rfl rfl rfl rfl rfl),
     connected d (interval d), connected d (suslinCone d),
-    connected d (connectedPartner 177 rfl rfl rfl rfl rfl rfl rfl)⟩
+    connected d (connectedPartner .interval rfl rfl rfl rfl rfl rfl rfl)⟩
 
+omit [StudyInputs] in
 private theorem allShapes (a : Five h s c) (b : Realised true h s c false true)
     (hk : k = true → z = false) : Realised n h s c z k := by
   obtain ⟨p, q, r, t, u⟩ := a

@@ -7,7 +7,6 @@ import csv
 import json
 from itertools import combinations
 from pathlib import Path
-import subprocess
 
 from pysat.solvers import Solver
 
@@ -150,44 +149,34 @@ def check_subgraph(title, triples):
 
 def check_signatures(content, rows):
     """Check the public interface against the property records without the proof renderer."""
-    def literal(token):
-        term = content.properties[token.removeprefix("~")].lean
-        return f"(¬ ({term}))" if token.startswith("~") else f"({term})"
+    from topology_by_example.catalogue import chain, claim, prop, run_checks, spaces
 
-    prelude = """import TopologyByExample.ForbiddenTriples.Generated.Sharpness
-open Set Filter Topology Cardinal
-namespace TopologyByExample.ForbiddenTriples
-universe u
-set_option linter.style.longLine false
-set_option linter.unusedVariables false
-"""
-    ch = "(Cardinal.continuum.{0} = Cardinal.aleph 1)"
+    def literal(token):
+        return prop(content.properties[token.removeprefix("~")].lean, value=not token.startswith("~"))
+
+    ch = content.axioms["ch"].lean
     checks = []
     for row in rows:
-        key = row["id"]
+        name = "TopologyByExample.ForbiddenTriples." + row["id"]
         conditional = row["exclusion"] == "~ch"
         terms = {k: literal(row[k]) for k in "abc"}
 
         def example(fields):
-            body = " ∧ ".join(terms[k] for k in fields)
-            return f"(∃ (X : Type) (_ : TopologicalSpace X), {body})"
+            return ["existsSpace", chain("and", (terms[k] for k in fields))]
 
-        hypotheses = ([f"¬ {ch}"] if conditional else []) + list(terms.values())
-        checks.append(f"example (X : Type u) [t : TopologicalSpace X] : "
-                      f"{' → '.join(hypotheses)} → False := @{key} X t")
+        hypotheses = ([["not", ch]] if conditional else []) + list(terms.values())
+        checks.append(claim(name, spaces(), chain("implies", hypotheses, "False"), name, ["X"]))
         faces = []
         for fields in ("ab", "ac", "bc"):
             witness = example(fields)
-            faces.append(f"({ch} → {witness})" if row[fields].endswith("@ch") else witness)
-        checks.append(f"example : {' ∧ '.join(faces)} := {key}_pairs")
+            faces.append(["implies", ch, witness] if row[fields].endswith("@ch") else witness)
+        checks.append(claim(name + "_pairs", [], chain("and", faces), name + "_pairs"))
         if conditional:
-            checks.append(f"example : {ch} → {example('abc')} := {key}_example")
-            checks.append(f"example : Forcing.SplitByConsistentHypotheses {example('abc')} "
-                          f":= {key}Split")
-    source = prelude + "\n".join(checks) + "\nend TopologyByExample.ForbiddenTriples\n"
-    subprocess.run(["lake", "env", "lean", "--stdin"], check=True, input=source, text=True,
-                   cwd=HERE.parents[1] / "lean")
-    print(len(checks), "Lean types checked against property definitions")
+            checks.append(claim(name + "_example", [], ["implies", ch, example("abc")],
+                                name + "_example"))
+            target = ["apply", "TopologyByExample.Forcing.SplitByConsistentHypotheses", example("abc")]
+            checks.append(claim(name + "Split", [], target, name + "Split"))
+    run_checks(checks, ["TopologyByExample.ForbiddenTriples.Generated.Sharpness"])
 
 
 def main():

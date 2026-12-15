@@ -9,7 +9,6 @@ public import TopologyByExample.Axioms.BinarySouslinTree
 public import TopologyByExample.Axioms.ClubGuessingStar
 public import TopologyByExample.Axioms.TowerNumber
 public import TopologyByExample.Crosswalk.AssertDecl
-public import TopologyByExample.Crosswalk.MathlibCheck
 public import TopologyByExample.Operators.ClosedExtension
 public import TopologyByExample.Operators.CountablePower
 public import TopologyByExample.Operators.OnePoint
@@ -1133,11 +1132,10 @@ public import TopologyByExample.Theorems.ZeroSetExtension
 public import TopologyByExample.Theorems.ZeroSets
 
 /-!
-# Core mathematical library root (excluding generated checks and large study certificates)
+# Core mathematical library root
 
-Build with `lake build TopologyByExample.Core` for fast verification of the hand-written
-spaces, operators, theorems, and small studies without elaborating `Generated/*` or the
-30-property study certificate bundle.
+Build with `lake build TopologyByExample.Core` to check the core spaces, operators,
+theorems and decision procedures. The catalogue verifier runs separately.
 
 This file was written by Gemini (Google's AI model) working under the direction of
 David R. MacIver, who reviews it and is responsible for it.

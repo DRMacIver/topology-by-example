@@ -1,9 +1,6 @@
 """Probe missing nonemptiness and nontriviality instances for named Lean spaces."""
 from dataclasses import replace
-from pathlib import Path
-import subprocess
-import tempfile
-
+from topology_by_example import catalogue
 from topology_by_example.content import SpaceCondition, established_conditions
 from topology_by_example.recipe_validation import ConditionalRecipe, validate_unconditional_recipe
 
@@ -23,22 +20,17 @@ def probe_conditions(content, lean_dir):
         for cid, cls in [("nonempty", "Nonempty"), ("nontrivial", "Nontrivial")]:
             if cid in content.conditions and cid not in known:
                 queries.append((sid, cid, f"{cls} ({ty})"))
-    preamble = "import TopologyByExample\nopen TopologyByExample TopologicalSpace\n"
-    blocks = [f'example : True := by\n  first\n  | have : {prop} := inferInstance\n'
-              f'    trace "PROFILE_INSTANCE_{i}"\n    trivial\n  | trivial\n'
-              for i, (_, _, prop) in enumerate(queries)]
-    with tempfile.TemporaryDirectory() as tmp:
-        path = Path(tmp) / "Probe.lean"
-        path.write_text(preamble + "".join(blocks))
-        result = subprocess.run(["lake", "env", "lean", str(path)], cwd=lean_dir,
-                                text=True, capture_output=True)
-        if result.returncode:
-            raise RuntimeError((result.stdout + result.stderr)[-4000:])
-    lines = set(result.stdout.splitlines())
+    claims = [
+        catalogue.claim(str(i), [], catalogue.prop(content.conditions[cid].lean,
+                        content.spaces[sid].lean["type"]), "inferInstance")
+        for i, (sid, cid, _) in enumerate(queries)
+    ]
+    hits = catalogue.run_checks(claims, catalogue.modules(catalogue.load_mathlib_crosswalk()),
+                                "probe", lean_dir)
     spaces = dict(content.spaces)
     evidence = {}
     for i, (sid, cid, prop) in enumerate(queries):
-        if f"PROFILE_INSTANCE_{i}" in lines:
+        if str(i) in hits:
             s = spaces[sid]
             spaces[sid] = replace(s, conditions={**s.conditions,
                                   cid: SpaceCondition(cid, "lean", "instance")})

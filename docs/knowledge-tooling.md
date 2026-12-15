@@ -131,6 +131,10 @@ uv run tools/expand_open_problems.py admit work/decisions.json
   `Prop` definitions to `FrontierMined/Admissions.lean`, allocates sequential `TBE-OP-XXXX` IDs,
   and updates `catalogue.json` + summary counters.
 
+Mining proposes drafts. Review the statement before admission and use `admit --dry-run`
+to preview the batch. Once admitted, edit the definitions directly. No check compares
+them against their drafts. `frontier_closure.py admit` allocates fresh files for each batch.
+
 The catalogue records each statement's defining module, file and line. Moving a group of statements
 into a new file under `FrontierMined/` preserves their namespace. Publicly import
 the file from `OpenProblems.lean` and update the locations in the catalogue.

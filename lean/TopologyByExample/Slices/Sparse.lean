@@ -6,7 +6,6 @@ Authors: David R. MacIver
 module
 public import TopologyByExample.Slices.Basic
 public import Mathlib.Data.Fintype.Pi
-public meta import Lean.Elab.Term
 
 /-!
 # Sparse certificates for candidate rows
@@ -86,9 +85,6 @@ inductive Certificate (n m k : ℕ) where
 
 namespace Certificate
 variable {n m k p : ℕ}
-
-/-- Supply the bound of a decoded index explicitly for kernel checking. -/
-def bounded (limit value : ℕ) : Fin (limit + 1) := Fin.ofNat _ value
 
 /-- Check a certificate locally at every node, without enumerating all rows. -/
 def check (projection : Fin p → Fin n) (rows : Fin m → Row p)
@@ -284,43 +280,3 @@ example : checkMask (id : Fin 1 → Fin 1) (fun _ : Fin 1 ↦ fun _ ↦ true)
 
 end Certificate
 end TopologyByExample.Slices.Sparse
-
-public meta section
-
-open Lean Meta TopologyByExample.Slices.Sparse
-
-/-- Read a preorder tree in blocks of 128 records, first record at the low end.
-Each record contains a two-bit tag and an eighteen-bit index. A split consumes two
-subtrees. Only the ordinary certificate produced here is used in the coverage proof.
-Reject out-of-range indices, excessive depth and mismatched record counts. -/
-elab "packed_tree%" count:num depth:num "[" blocks:num,* "]" : term <= expected => do
-  let_expr Certificate n m k := expected | throwError "expected a sparse certificate"
-  let bound (e : Expr) := do
-    let some v ← getNatValue? e | throwError "expected a numeral bound"
-    pure v
-  let sizes := #[← bound m, ← bound k, ← bound n]
-  let constructors := #[``Certificate.accept, ``Certificate.reject, ``Certificate.split]
-  let data := blocks.getElems.map (·.getNat)
-  let size := count.getNat
-  if data.size != (size + 127) / 128 then throwError "wrong certificate block count"
-  for i in [:data.size] do
-    if data[i]! >>> (20 * min 128 (size - i * 128)) != 0 then throwError "oversized block"
-  let rec visit (fuel pos : Nat) : Elab.Term.TermElabM (Expr × Nat) := do
-    match fuel with
-    | 0 => throwError "certificate exceeds recorded depth"
-    | d + 1 =>
-      if pos >= size then throwError "truncated certificate"
-      let record := data[pos / 128]! >>> (20 * (pos % 128))
-      let tag := record % 4
-      let idx := (record >>> 2) % 262144
-      if tag == 3 || idx >= sizes[tag]! then throwError "invalid certificate record"
-      let i := mkApp2 (mkConst ``Certificate.bounded) (mkRawNatLit (sizes[tag]! - 1))
-        (mkRawNatLit idx)
-      let head := mkApp4 (mkConst constructors[tag]!) n m k i
-      if tag != 2 then return (head, pos + 1)
-      let (left, next) ← visit d (pos + 1)
-      let (right, rest) ← visit d next
-      return (mkApp2 head left right, rest)
-  let (tree, used) ← visit depth.getNat 0
-  if used != size then throwError "trailing certificate data"
-  return tree

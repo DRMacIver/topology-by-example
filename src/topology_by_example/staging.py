@@ -161,7 +161,8 @@ def scaffold_family(fid: str, name: str, parameters: str, *, content: Path = CON
         f = Path(wip) / f"{lean_name(fid)}.lean"
         if not f.exists():
             f.parent.mkdir(parents=True, exist_ok=True)
-            f.write_text(lean_stub(fid, name, None, family=True), encoding="utf-8")
+            with f.open("x", encoding="utf-8") as stream:
+                stream.write(lean_stub(fid, name, None, family=True))
             out.append(f)
     return out
 
@@ -451,7 +452,8 @@ def scaffold(sid: str, name: str, pibase: str | None = None, book: list[int] | N
         f = Path(wip) / f"{lean_name(sid)}.lean"
         if not f.exists():
             f.parent.mkdir(parents=True, exist_ok=True)
-            f.write_text(lean_stub(sid, name, lean_type), encoding="utf-8")
+            with f.open("x", encoding="utf-8") as stream:
+                stream.write(lean_stub(sid, name, lean_type))
             out.append(f)
     return out
 
@@ -587,7 +589,7 @@ NEXT_STEPS = """\
 Integrator's steps (serial; see content/README.md, "Adding a space"):
   1. move lean/TopologyByExample/Wip/{name}.lean to its final place (git mv), rename its module, update
      the space's `lean.module`, add it to lean/TopologyByExample.lean and lean/README.md
-  2. uv run tools/gen_content_check.py && (cd lean && lake build)
+  2. (cd lean && lake build --wfail) && uv run python -m topology_by_example.catalogue
   3. pin the space's source differences in data/crosswalks/content--sources/differences.yaml (with notes)
   4. uv run python -m topology_by_example.content check"""
 

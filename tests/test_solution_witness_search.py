@@ -7,6 +7,7 @@ import pytest
 from topology_by_example.content import evaluate, load_content
 from topology_by_example.lean_index import parse_lean_file
 from topology_by_example.recipe_validation import ConditionalRecipe
+from topology_by_example.reconstruction import targets
 
 spec = importlib.util.spec_from_file_location(
     "solution_witness_search", Path(__file__).parents[1] / "tools/solution_witness_search.py")
@@ -69,7 +70,7 @@ def PartialMatch : Prop := ToyAlpha ToySpace
     problems = [{"lean_name": name, "id": name, "locator": locator} for name, locator in
                 [("RowMUA1", ""), ("RowMUA2", ""),
                  ("PartialMatch", "Partial-match space cell (s001 / alpha)")]]
-    rows, cells, skipped = miner.targets(content, problems, source)
+    rows, cells, skipped = targets(content, problems, source)
     assert rows == {"RowMUA1": [("alpha", True), ("gamma", True)]}
     assert cells == {"PartialMatch": ("s001", "alpha")}
     assert skipped == ["RowMUA2"]
@@ -175,28 +176,26 @@ def test_independence_leads_require_opposite_verified_branches():
 
 def test_probe_uses_only_exact_lean_success_lines_and_leaves_source_unchanged(monkeypatch):
     import profile_conditions
-    from types import SimpleNamespace
 
     c = fixture()
     from topology_by_example.content import Condition
     c.conditions["nonempty"] = Condition("nonempty", None, "Nonempty X", (), None)
     seen = []
 
-    def fake_run(cmd, **kw):
-        source = Path(cmd[-1]).read_text()
-        seen.append(source)
-        return SimpleNamespace(returncode=0, stdout="PROFILE_INSTANCE_0\nnot PROFILE_INSTANCE_1\n")
+    def fake_run(checks, imports, mode, lean_dir):
+        assert mode == "probe"
+        seen.extend(checks)
+        return {"0": None}
 
-    monkeypatch.setattr(profile_conditions.subprocess, "run", fake_run)
+    monkeypatch.setattr(profile_conditions.catalogue, "run_checks", fake_run)
     overlay, hits = profile_conditions.probe_conditions(c, ".")
-    assert "Nonempty (ToySpace)" in seen[0]
+    assert seen[0]["target"] == ["at", "Nonempty X", "ToySpace"]
     assert hits["s001"] == {"nonempty": "Nonempty (ToySpace)"}
     assert "nonempty" not in c.spaces["s001"].conditions
     assert "nonempty" in overlay.spaces["s001"].conditions
 
 
 def test_checked_signatures_elaborates_short_names_at_the_full_type(tmp_path, monkeypatch):
-    import problem_implications
 
     c = fixture()
     c.spaces["s001"].lean = {"type": "First.carrier"}
@@ -205,13 +204,15 @@ def test_checked_signatures_elaborates_short_names_at_the_full_type(tmp_path, mo
     path.write_text("namespace Other\ntheorem no : ¬ ToyAlpha carrier := h\nend Other\n")
     monkeypatch.setattr(miner, "ROOT", tmp_path)
 
-    def reject(root, imports, examples):
+    def reject(checks, imports, mode):
         assert imports == {"Aux"}
-        (statement,) = examples.values()
-        assert "First.carrier" in statement and statement.endswith(":= Other.no")
-        return set()
+        assert mode == "probe"
+        (check,) = checks
+        assert check["target"] == ["not", ["at", "ToyAlpha X", "First.carrier"]]
+        assert check["proof"] == "Other.no"
+        return {}
 
-    monkeypatch.setattr(problem_implications, "check_batch", reject)
+    monkeypatch.setattr(miner.catalogue, "run_checks", reject)
     facts, counts = miner.checked_auxiliary(c, [path])
     assert facts == [] and counts == {"accepted": 0, "tried": 1}
 

@@ -9,7 +9,6 @@ from finite_poset_search import PROPERTIES, decoration_values  # noqa: E402
 
 
 def test_higman_extension():
-    assert gen.generate() == gen.OUTPUT.read_text()
     down = tuple(gen.blocks.encode(gen.blocks.build_higman()).rows)
     (_, _, _, core), = gen.finite.reduced.components(down)
     extension = gen.extension(core)

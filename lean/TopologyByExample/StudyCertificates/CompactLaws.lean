@@ -5,15 +5,14 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Slices.CompactHausdorff.AllWitnessRows
-import TopologyByExample.Generated.ContentCheck
+public import TopologyByExample.Theorems.CompactHausdorffCore
 
 /-!
 # Implications used to complete partial compact Hausdorff profiles
 
-A compact Hausdorff space satisfies the following implications directly by the indicated
-catalogue theorems. The auxiliary propositions include hypotheses outside the study such
-as Lindelöfness. They can be eliminated by ordinary propositional reasoning.
+The construction lemmas take the implications and the existence of their starting
+spaces as hypotheses. The study tests check these hypotheses against the SAT projection
+and the realised examples. No instance is postulated here.
 
 This file was written by Codex (OpenAI's AI model) working under the direction of
 David R. MacIver, who reviews it and is responsible for it.
@@ -21,7 +20,56 @@ David R. MacIver, who reviews it and is responsible for it.
 
 public section
 namespace TopologyByExample.Slices.CompactHausdorff
-open Witnesses Generated.ContentCheck TopologicalSpace Set Cardinal
+open TopologicalSpace Set Cardinal
+
+namespace Witnesses
+
+/-- The properties used by the compact Hausdorff construction lemmas. -/
+@[expose] def studyProperty (X : Type) [TopologicalSpace X] : Fin 28 → Prop :=
+  ![Finite X, Countable X, Cardinal.mk X ≤ 𝔠, WeightAtMostContinuum X, MetrizableSpace X,
+    SeparableSpace X,
+    ∀ S : Set (Set X), (∀ s ∈ S, IsOpen s ∧ s.Nonempty) → S.PairwiseDisjoint id → S.Countable,
+    FirstCountableTopology X, FrechetUrysohnSpace X, SequentialSpace X, CountablyTightSpace X,
+    RadialSpace X, SeqCompactSpace X, HasNontrivialConvergentSequence X, ContainsBetaNat X,
+    PerfectlyNormalSpace X, HereditarilyParacompactSpace X, CompletelyNormalSpace X,
+    HereditarilySeparableSpace X, ScatteredSpace X, ZeroDimensionalSpace X,
+    ExtremallyDisconnected X, FSpace X, ∃ o : LinearOrder X, @OrderTopology X _ o.toPreorder,
+    DyadicSpace X, EberleinCompactSpace X, CorsonCompactSpace X, PreconnectedSpace X]
+
+/-- The truth values of the properties of a space. -/
+@[expose] noncomputable def studyRow (X : Type) [TopologicalSpace X] (i : Fin 28) : Bool :=
+  @decide (studyProperty X i) (Classical.propDecidable _)
+
+/-- Profiles realised by compact Hausdorff spaces. -/
+@[expose] def realisedRows : Set (Fin 28 → Bool) :=
+  {r | ∃ (X : Type) (t : TopologicalSpace X), (CompactSpace X ∧ T2Space X) ∧ @studyRow X t = r}
+
+/-- The specific starting examples used in the subsequent sum and product constructions. -/
+inductive PartnerSpace where
+  | circlesFranklin | bucketFranklin | duplicateFranklin | cantorFranklin
+  | largeMeasurePair | measurePair | identifiedPair
+  | fort | twoTori | cantor | star | interval
+
+/-- The required properties of the starting examples, in low-bit-first order. -/
+@[expose] def partnerWord : PartnerSpace → ℕ
+  | .circlesFranklin => 13836
+  | .bucketFranklin => 13932
+  | .duplicateFranklin => 1062412
+  | .cantorFranklin => 1062508
+  | .largeMeasurePair => 1065024
+  | .measurePair => 1065032
+  | .identifiedPair => 1065064
+  | .fort => 102448908
+  | .twoTori => 117948412
+  | .cantor => 127385596
+  | .star => 235093772
+  | .interval => 260554748
+
+/-- Boolean profile required of a partner. -/
+@[expose] def witnessRows (p : PartnerSpace) (i : Fin 28) := (partnerWord p).testBit i.val
+
+end Witnesses
+open Witnesses
 
 /-- Necessary conditions on the 28 flags used in these constructions. -/
 @[expose] def Compatible (r : Fin 28 → Bool) : Prop :=
@@ -205,128 +253,15 @@ open Witnesses Generated.ContentCheck TopologicalSpace Set Cardinal
     -- ambient:t2
     (a 21)
 
-set_option maxRecDepth 4096 in
-set_option maxHeartbeats 2000000 in
--- Check the catalogue theorems at a common carrier.
-theorem compatible (X : Type) [TopologicalSpace X] [CompactSpace X] [T2Space X] :
-    Compatible (studyRow X) := by
-  classical
-  unfold Compatible
-  simp only [studyRow, decide_eq_true_eq, decide_eq_false_iff_not]
-  refine ⟨![TopologyByExample.BasicallyDisconnectedSpace X,
-    TopologyByExample.CechCompleteSpace X,
-    TopologyByExample.ClosedRetracts X,
-    CompactSpace X,
-    CompletelyRegularSpace X,
-    CountablyCompactSpace X,
-    TopologyByExample.CozeroComplementedSpace X,
-    TopologyByExample.FunctionallyHausdorffSpace X,
-    HereditarilyLindelofSpace X,
-    IndiscreteTopology X,
-    LindelofSpace X,
-    ParacompactSpace X,
-    TopologyByExample.RealcompactSpace X,
-    RegularSpace X,
-    TopologyByExample.SemiregularSpace X,
-    TopologyByExample.SequentiallyDiscreteSpace X,
-    SigmaCompactSpace X,
-    TopologyByExample.StronglyConnectedSpace X,
-    Subsingleton X,
-    T0Space X,
-    T1Space X,
-    T2Space X,
-    TopologyByExample.UltraparacompactSpace X,
-    WeaklyLocallyCompactSpace X], ?_⟩
-  exact ⟨@Theorems02.cert2173c9594cbbc131 X _,
-    @Theorems00.certf71efe342ed569aa X _,
-    @Theorems00.cert4aa62d98ec2c487b X _,
-    @Theorems00.cert29ae2e47633b90a6 X _,
-    @Theorems00.certb6be5c2e44fa657c X _,
-    @Theorems03.certc1a1553b98308530 X _,
-    @Theorems01.cert0ae563d356d975b1 X _,
-    @Theorems01.cert8c79f2b09436b597 X _,
-    @Theorems02.cert7c65a4c07f0d7737 X _,
-    @Theorems01.cert472efd4dc516d8f5 X _,
-    @Theorems01.cert1043ce50e7f8f632 X _,
-    @Theorems02.cert5a35024bcc2d1827 X _,
-    @Theorems03.certf289de0fac89e6bf X _,
-    @Theorems00.cert44820e2327af5bab X _,
-    @Theorems01.certb887136de17bca26 X _,
-    @Theorems01.certdb74502dcdf975c4 X _,
-    @Theorems03.certfafce0b82ba3ee0c X _,
-    @Theorems02.certc149ff30aa521389 X _,
-    @Theorems03.cert454c54509e9c0db9 X _,
-    @Theorems03.certbd8b844fc1a42d88 X _,
-    @Theorems01.cert41cd3dada0e8bd4e X _,
-    @Theorems00.certe8b22ef981961e50 X _,
-    @Theorems01.cert9922ce8ccde7a855 X _,
-    @Theorems03.certd241eb18477137d4 X _,
-    @Theorems02.certfe829fa1ed68c9a6 X _,
-    @Theorems03.cert4c796034c37551ae X _,
-    @Theorems02.cert7d09b99ed4b27a64 X _,
-    @Theorems01.certe46dfd116e985872 X _,
-    @Theorems00.cert6b0cea354dee1810 X _,
-    @Theorems01.cert15f21a58d3e8e3ca X _,
-    @Theorems01.cert25e6a051e48dc8e9 X _,
-    @Theorems01.cert08e7d2047e3fac1a X _,
-    @Theorems03.certcdf4ab1ac8a3bd2a X _,
-    @Theorems01.cert9a8c4e49f9b4398c X _,
-    @Theorems01.cert4d737957a73cc4a1 X _,
-    @Theorems02.cert3d710c193efb70da X _,
-    @Theorems01.cert11a8cbf3e9fc9ba7 X _,
-    @Theorems01.cert927f96eed9770ced X _,
-    @Theorems01.cert42cee557a63047b0 X _,
-    @Theorems01.cert08eb0be304d2bf54 X _,
-    @Theorems03.cert98bb205882d78691 X _,
-    @Theorems00.certe740bf809b9b95be X _,
-    @Theorems00.certe219722bd74a325e X _,
-    @Theorems02.cert5cf902a0a883e989 X _,
-    @Theorems01.cert030e71a697580acf X _,
-    @Theorems03.cert7205e2d2b8d97880 X _,
-    @Theorems00.certe22fea79863f6917 X _,
-    @Theorems01.certbe2a6bf00eee06bd X _,
-    @Theorems01.cert82f5dff6b0d6d38a X _,
-    @Theorems00.certcfb9c48a2e25de6d X _,
-    @Theorems02.cert919b6db2128e9a2d X _,
-    @Theorems02.certbf7e21fdfe22c198 X _,
-    @Theorems01.cert60071b6218796f1e X _,
-    @Theorems02.certe263466fa7d45fa8 X _,
-    @Theorems01.cert42922562bfaa7c3a X _,
-    @Theorems00.cert2d4197cf0ef8e49e X _,
-    @Theorems03.certc06ecc836708b466 X _,
-    @Theorems02.cert540505e25d1f6527 X _,
-    @Theorems00.certea927a5b98e9de75 X _,
-    @Theorems01.cert1c0b9f07440d8385 X _,
-    @Theorems02.cert116b9a1e38d6c9b3 X _,
-    @Theorems00.cert7a9042797435f5ff X _,
-    @Theorems00.cert7391b1858a6deb3f X _,
-    @Theorems02.certd15746385a1fbec7 X _,
-    @Theorems03.certf8989673172df7b7 X _,
-    @Theorems02.cert71722ef59cdd9733 X _,
-    @Theorems02.cert38bd674568569662 X _,
-    @Theorems01.cert68373d371920ed77 X _,
-    @Theorems02.cert04b2e09ce2d0ffd2 X _,
-    @Theorems03.certedba9016f20af925 X _,
-    @Theorems00.cert8b5550d8adbb229e X _,
-    @Theorems02.certdc6b98e1cd3c8128 X _,
-    @Theorems03.cert1847c3d894d75cc7 X _,
-    @Theorems03.certa69bd642c37858cc X _,
-    @Theorems01.certf48fa598a0941bc2 X _,
-    @Theorems03.cert37363487ddd73744 X _,
-    @Theorems02.certbc85af5473a16021 X _,
-    @Theorems01.cert9ba74868f1fc7ea4 X _,
-    @Theorems03.certd6df041a43fc08cf X _,
-    @Theorems01.cert7b12d3427aff7660 X _,
-    @Theorems02.cert1179a8f80ae50a5c X _,
-    @Theorems02.certcc3133d7eec03c3c X _,
-    @Theorems02.cert9b376ff2a7999145 X _,
-    @Theorems01.cert16b9a94bd18876f5 X _,
-    @Theorems01.cert0cbe1f194ce565ff X _,
-    @Theorems01.certf4c56645b519bacf X _,
-    @Theorems01.cert59abaab4f8a1b52e X _,
-    (inferInstance : CompactSpace X),
-    (inferInstance : T2Space X)⟩
+/-- External premises of the constructions. There is deliberately no global instance. -/
+class StudyInputs : Prop where
+  /-- The implications hold for every compact Hausdorff space. -/
+  compatible (X : Type) [TopologicalSpace X] [CompactSpace X] [T2Space X] :
+    Compatible (studyRow X)
+  /-- There is a partner with each of the required profiles. -/
+  witnessRows_realised (p : PartnerSpace) : witnessRows p ∈ realisedRows
 
+export StudyInputs (compatible witnessRows_realised)
 
 /-- Completing a profile amounts to proving its coordinates. -/
 theorem ext {r s : Fin 28 → Bool}

@@ -27,7 +27,7 @@ properties:
 - countable-dense-homogeneous
 order: 16
 sparse:
-  certificate: certificates/lipham-spaces/manifest.json
+  witnesses: certificates/lipham-spaces/witnesses.json
   allow_unresolved: true
   conditional_recipes:
   - recipe: complete-metric-biconnected-space
@@ -45,11 +45,6 @@ sparse:
   - recipe: metric-port-bouquet-ordinal
     axioms:
     - ch
-lean:
-  module: TopologyByExample.Slices.LiphamSpaces.AllWitnessRows
-  realises: TopologyByExample.Slices.LiphamSpaces.Witnesses.realises
-  lower_bound: TopologyByExample.Slices.LiphamSpaces.Witnesses.lower_bound
-  theory: TopologyByExample.Generated.StudyTheory.topology_satisfies
 ---
 This work-in-progress collection investigates nineteen properties of **Lipham spaces** —
 [nondegenerate](../properties/nondegenerate.md), [T₁](../properties/t1.md),

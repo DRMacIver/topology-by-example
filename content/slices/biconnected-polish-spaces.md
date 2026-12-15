@@ -20,13 +20,8 @@ properties:
 - countable-dense-homogeneous
 order: 15
 sparse:
-  certificate: certificates/biconnected-polish-spaces/manifest.json
+  witnesses: certificates/biconnected-polish-spaces/witnesses.json
   allow_unresolved: true
-lean:
-  module: TopologyByExample.Slices.BiconnectedPolishSpaces.AllWitnessRows
-  realises: TopologyByExample.Slices.BiconnectedPolishSpaces.Witnesses.realises
-  lower_bound: TopologyByExample.Slices.BiconnectedPolishSpaces.Witnesses.lower_bound
-  theory: TopologyByExample.Generated.StudyTheory.topology_satisfies
 ---
 This work-in-progress collection investigates twelve structural, dimensional, and symmetry
 properties of [nondegenerate](../properties/nondegenerate.md)

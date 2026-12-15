@@ -4,24 +4,15 @@ Part of the agent guide; start at [`AGENTS.md`](../../AGENTS.md). Read this, wit
 
 ## Build and conventions
 
-For full sparse study replay, first run `uv run tools/gen_study_bundles.py --library-only`
-at the repository root. In `lean/`, run
-`lake build --wfail TopologyByExample TopologyByExample.StudyCertificates`.
-The default build includes the generic verifiers. The explicit second target also
-checks the compact data and study corollaries. See [sparse studies](sparse-studies.md).
+Build the library directly. Check catalogue inputs, solution awards and study replay
+as described in [verification](../verification.md). Only generate Lean as a one-time
+starting point for an author. Builds and checks always use the edited source.
 
 The Lean 4 project is in `lean/` (library `TopologyByExample`; see `lean/README.md`). It pins
 Mathlib to commit `d747d5237e0ed5c590edf2e8a9bf17702373c0a4` (2026-11-29) with toolchain
 `leanprover/lean4:v4.37.0-rc1`. Build from `lean/` with `lake exe cache get`, then `lake build`.
 **Never build Mathlib from source**: always use the prebuilt cache. Lean code follows Mathlib's
-style and naming conventions, and its standard linter set is enabled. `lake build` checks three generated
-files: `Crosswalk/MathlibCheck.lean` (the Mathlib crosswalk), `Generated/ContentCheck.lean`
-(every `lean`-status item of `content/`) and `Generated/SliceCheck.lean` (each dense slice's
-data against `content/`, the Lean algorithm against Python's `decide` on every row, and the
-correctness and completeness theorems the slice's `lean` field names). It also builds the
-open-problem award link check under `OpenProblems/Solutions/LinkCheck/`, which is not committed:
-generate it with `uv run tools/gen_open_problem_solution_check.py` (gitignored, never hand-edited;
-CI's Lean job runs the generator before building). It must pass with no errors
+style and naming conventions, and its standard linter set is enabled. The build must pass with no errors
 and no warnings: check with `lake build --wfail`. `lake build` applies the syntax linters (line
 length, headers, style); `lake env lean File.lean` does not. An incremental `lake build --wfail` is
 the normal check: Lake replays the stored messages of every up-to-date module, so an old warning
@@ -56,10 +47,9 @@ when newer pushes arrive. Superseded runs on the same PR still cancel.
 On a pull request the Lean job builds and lints only when the diff from the merge commit's first
 parent touches `lean/` (except `lean/Textbooks/` and Markdown), the build and lint scripts
 (`tools/prune_lean_cache.py`, `tools/lean_solution_lint.py`, `tools/lean_build_profile.py`) or
-`checks.yml`, or the inputs of the generated award link check (`data/open-problems/solutions/`,
-`data/open-problems/bonuses/`, the catalogue, the record parser and
-`tools/gen_open_problem_solution_check.py`). Other generated Lean is committed and the Python job checks it
-is up to date, so a content or crosswalk change that alters it appears under `lean/`. When only the Counterexamples test's inputs change (`content/`,
+`checks.yml`, or the catalogue, crosswalk and solution inputs or their fixed verifiers.
+After the build the job checks these inputs against the compiled declarations.
+When only the Counterexamples test's inputs change (`content/`,
 `data/`, `notes/open-problems-survey/`, the Python package outside `site/`, the exporter,
 `pyproject.toml`, `uv.lock`), the job restores main's build of the base commit and runs that test
 without compiling or linting. Theory discovery is not run in CI. Otherwise the job's steps are skipped and the required check still passes. Before
@@ -90,7 +80,7 @@ workflow on main with `clean=true` (its result becomes main's newest entry).
 
 Keep the own-library cache during ordinary development and build changed module endpoints.
 A full `lake build --wfail` and lint belong to a completed integration batch with changed Lean
-inputs, not each lemma. Reuse the recorded result when sources, generated assertions,
+inputs, not each lemma. Reuse the recorded result when sources, original catalogue claims,
 build/lint configuration and pinned dependencies are unchanged (for example, Python-only
 or plan-only work). The [validation matrix](../../plans/unified-completion.md#study-workflow-and-validation-budget)
 sets the cadence. After a targeted build, endpoint environment lint is
@@ -217,7 +207,7 @@ result from it, move the reusable construction or theorem into `Spaces/` or
 `Theorems/` and state it there in mathematical terms. The solution imports
 that module and applies the result to the catalogue statement. Keep the
 contributor's authorship and disclosure with the extracted work. The same
-dependency rule applies to generated checks and study certificates. Import
+dependency rule applies to the main catalogue checks. Import
 discovery uses the module defining a declaration, even if the declaration's
 namespace still records its origin in a solution.
 
@@ -253,7 +243,7 @@ for any base library `S1.BaseSpaces`; `Slices/S1/Complete.lean` supplies the lib
 files and states the unconditional results, `S1.solve_correct_library` and
 `S1.exists_topCat_realises_iff_consistent` (named in `content/slices/s1.md`'s `lean` field). Name a
 slice's module `Slices/<Id>.lean` (`s1` → `S1`), or give the slice a `lean_name` (the compactness study is
-`Slices/S2.lean`), so the generator checks it. `Slices/S2.lean` instantiates the framework for the second
+`Slices/S2.lean`), so the catalogue checks it. `Slices/S2.lean` instantiates the framework for the second
 study for any `S2.BaseSpaces`; `Slices/S2/Complete.lean` supplies the library and states the unconditional
 results, `S2.solve_correct_library` and `S2.exists_topCat_realises_iff_consistent` (named in
 `content/slices/compactness.md`'s `lean` field), and `S2.ncard_setOf_realisable` (22). The study of the
@@ -272,8 +262,7 @@ homeomorphism and the characterisation of spaces with at most one point in
 partitions of continua, `IsPreconnected.subsingleton_setOf_inter_nonempty`), and its new spaces include
 `Spaces/CombSpace`, `Spaces/ConeLexicographicSquare`, `Spaces/CofiniteReal`, `Spaces/TwoLimitSequence`
 and `Spaces/UnitInterval`.
-The generated per-row table checks use `decide +kernel` (plain `decide` exceeds the recursion limit at 512
-rows). A slice's `lean` field
+The catalogue test compares the compiled decisions with Python. A slice's `lean` field
 may also name its `count` theorem (the number of realised rows), checked like the others.
 
 **Studies with open rows.** `Slices/Open.lean` extends the framework to a study whose rows include
@@ -284,7 +273,7 @@ of Nyikos's question); `Slices/S3/Complete.lean` supplies the eighteen base spac
 unconditional results (`S3.solve_correct_library`, `S3.exists_topCat_realises_iff_consistent` outside the
 open rows, `S3.ncard_setOf_realisable_mem_library`: between 86 and 88); `Slices/S3/Conditional.lean` proves
 completeness and the count of 88 under `𝔱 = ℵ₁` and under CH, each axiom an explicit hypothesis (named in
-the study record's `conditional` field and checked by `SliceCheck.lean` with the axiom statements as
+the study record's `conditional` field and checked by the catalogue verifier with the axiom statements as
 hypotheses). The study of metrizability, normality and compactness is `Slices/S5.lean` (four open rows,
 `S5.openRows`), `Slices/S5/Complete.lean` (nineteen base spaces, Vaughan's space among them;
 `S5.solve_correct_library`, `S5.exists_topCat_realises_iff_consistent` outside the open rows,

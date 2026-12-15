@@ -47,11 +47,3 @@ def test_every_clause_has_a_lean_proof():
         lits = ", ".join(f"({i}, {'true' if b else 'false'})" for i, b in clause)
         pattern = rf"theorem {name} :\s*ClauseValid \[{re.escape(lits)}\]"
         assert re.search(pattern, sources), name
-
-
-def test_generated_files_are_up_to_date():
-    words = gen.witness_words()
-    tree = gen.certificate([c for _, c in gen.CLAUSES], words)
-    assert gen.OUTPUT.read_text(encoding="utf-8") == gen.render(words, tree)
-    assert gen.VALID.read_text(encoding="utf-8") == gen.render_valid()
-    assert gen.FINAL.read_text(encoding="utf-8") == gen.render_final()

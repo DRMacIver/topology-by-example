@@ -39,12 +39,7 @@ Uses:
 * `hfpp`: strict mode from the incomparable points of the same counts (an automorphism moves
   no point up or down without fixing it).
 
-`--lean` prints the problem, the tokens and a checking `example`; `--theorems` prints a poset
-code (`lean/TopologyByExample/Slices/FiniteT0/Code.lean`), relabelled along a linear extension if
-needed, with the theorems of `Slices/FiniteT0/MapSearchCode.lean` about it.
-
-`measure` writes the measurements for the study's hard posets to
-`work/finite-poset-study/lean-maps-measurements.md`.
+Certificate output is JSON.
 """
 
 from __future__ import annotations
@@ -354,60 +349,6 @@ def construction(name: str) -> Order:
 
 # ---------------------------------------------------------------- Lean output
 
-def lean_problem(p: Poset, *, strict: bool, accepted: list[Order] = (), name: str = "P") -> str:
-    """A `MapSearch.Problem` definition."""
-    edges = ", ".join(f"({x}, {y})" for x, y in p.edges)
-    acc = ", ".join("[" + ", ".join(map(str, g)) + "]" for g in accepted)
-    return (f"/-- The search problem `{name}`. -/\ndef {name} : Problem where\n"
-            f"  n := {p.n}\n"
-            f"  downs := {encode(p.downs, p.n)}\n"
-            f"  ups := {encode(p.ups, p.n)}\n"
-            f"  edges := [{edges}]\n"
-            f"  strict := {'true' if strict else 'false'}\n"
-            f"  accepted := [{acc}]\n"
-            f"  fuel := {FUEL}\n")
-
-
-def lean_tokens(tokens: list[int]) -> str:
-    return "[" + ", ".join(map(str, tokens)) + "]"
-
-
-def wrap_lean(src: str, width: int = 100) -> str:
-    """Break long lines of generated Lean after commas, indenting continuations by four
-    spaces more than the line (numerals are never split)."""
-    out = []
-    for line in src.split("\n"):
-        indent = " " * (len(line) - len(line.lstrip()) + 4)
-        while len(line) > width:
-            cut = line.rfind(", ", 0, width - 1)
-            if cut <= len(indent):
-                break
-            out.append(line[:cut + 1])
-            line = indent + line[cut + 2:]
-        out.append(line)
-    return "\n".join(out)
-
-
-def lean_certificate(p: Poset, kind: str, name: str = "P") -> str:
-    """Lean source for a certificate: a problem, its tokens and the checking `example`."""
-    if kind == "fpp":
-        tokens, _ = fpp_certificate(p)
-        return (lean_problem(p, strict=False, name=name) + f"\n/-- The certificate of `{name}`. -/\ndef {name}Tokens : List ℕ := "
-                f"{lean_tokens(tokens)}\n\nexample : {name}.run {name}.incomparableState "
-                f"{name}Tokens = true := by decide +kernel\n")
-    if kind == "hfpp":
-        tokens, _ = hfpp_certificate(p)
-        return (lean_problem(p, strict=True, name=name) + f"\n/-- The certificate of `{name}`. -/\ndef {name}Tokens : List ℕ := "
-                f"{lean_tokens(tokens)}\n\nexample : {name}.run {name}.hfppState "
-                f"{name}Tokens = true := by decide +kernel\n")
-    if kind == "aut":
-        tokens, accepted, _ = aut_certificate(p)
-        return (lean_problem(p, strict=True, accepted=accepted, name=name)
-                + f"\n/-- The certificate of `{name}`. -/\ndef {name}Tokens : List ℕ := {lean_tokens(tokens)}\n\n"
-                f"example : {name}.run {name}.degreeState {name}Tokens = true := by decide +kernel\n")
-    raise ValueError(kind)
-
-
 def linear_extension(order: Order) -> Order:
     """Relabel the points along a linear extension (by the number of points below), as poset
     codes require; an order already so labelled is returned unchanged."""
@@ -418,94 +359,6 @@ def linear_extension(order: Order) -> Order:
     new = {old: i for i, old in enumerate(perm)}
     return tuple(sum(1 << new[i] for i in range(n) if order[old] >> i & 1) for old in perm)
 
-
-def lean_code(p: Poset, name: str) -> str:
-    """A poset code for `p`, whose labels must be a linear extension."""
-    assert all(p.downs[j] < 1 << (j + 1) for j in range(p.n)), "relabel with linear_extension"
-    rows = ", ".join(map(str, p.downs))
-    return (f"/-- The poset code of `{name}`. -/\n"
-            f"def {name}Code : Code := ⟨[{rows}], by decide +kernel⟩\n")
-
-
-def lean_theorems(order: Order, kind: str, name: str = "P") -> str:
-    """Lean source proving a map property of the poset, or its negation, for its code.
-
-    `fpp`: the fixed-point property; `hfpp`: the fixed-point property for automorphisms;
-    `aut`: rigidity and commutation of the automorphisms (and the fixed-point property for
-    automorphisms, from the listed automorphisms)."""
-    p = Poset(linear_extension(order))
-    head = lean_code(p, name)
-    match_line = f"theorem {name}_matches : {name}.Matches {name}Code = true := by decide +kernel\n"
-    space = f"{name}Code.Space"
-    if kind == "fpp":
-        try:
-            tokens, _ = fpp_certificate(p)
-        except Counterexample as found:
-            g = lean_tokens(list(found.image))
-            return (head + "\n" + lean_problem(p, strict=False, name=name) + "\n" + match_line
-                    + f"\ntheorem {name}_not_fpp : ¬OrderFixedPointProperty {space} :=\n"
-                    f"  Code.not_orderFixedPointProperty_of_isFreeMap {name}_matches (g := {g})\n"
-                    f"    (by decide +kernel)\n")
-        return (head + "\n" + lean_problem(p, strict=False, name=name) + "\n" + match_line
-                + f"\n/-- The certificate of `{name}`. -/\ndef {name}Tokens : List ℕ := {lean_tokens(tokens)}\n"
-                f"\ntheorem {name}_fpp : OrderFixedPointProperty {space} :=\n"
-                f"  Code.orderFixedPointProperty_of_run {name}_matches (tokens := {name}Tokens)\n"
-                f"    (by decide +kernel) rfl rfl\n")
-    if kind == "hfpp":
-        try:
-            tokens, _ = hfpp_certificate(p)
-        except Counterexample as found:
-            g = lean_tokens(list(found.image))
-            return (head + "\n" + lean_problem(p, strict=True, name=name) + "\n" + match_line
-                    + f"\ntheorem {name}_not_hfpp : ¬OrderAutomorphismFixedPointProperty {space} "
-                    f":=\n  Code.not_orderAutomorphismFixedPointProperty_of_isAutMap {name}_matches"
-                    f"\n    (g := {g}) (by decide +kernel) (by decide +kernel)\n")
-        return (head + "\n" + lean_problem(p, strict=True, name=name) + "\n" + match_line
-                + f"\n/-- The certificate of `{name}`. -/\ndef {name}Tokens : List ℕ := {lean_tokens(tokens)}\n"
-                f"\ntheorem {name}_hfpp : OrderAutomorphismFixedPointProperty {space} :=\n"
-                f"  Code.orderAutomorphismFixedPointProperty_of_run {name}_matches "
-                f"(tokens := {name}Tokens)\n    (by decide +kernel) rfl rfl\n")
-    if kind != "aut":
-        raise ValueError(kind)
-    tokens, accepted, _ = aut_certificate(p)
-    out = (head + "\n" + lean_problem(p, strict=True, accepted=accepted, name=name) + "\n"
-           + match_line + f"\ntheorem {name}_run : {name}.run {name}.degreeState "
-           f"{name}Tokens = true := by\n  decide +kernel\n")
-    out = out.replace(match_line, match_line + f"\n/-- The certificate of `{name}`. -/\ndef {name}Tokens : List ℕ := "
-                      f"{lean_tokens(tokens)}\n")
-    ident = tuple(range(p.n))
-    moving = [g for g in accepted if g != ident]
-    if not moving:
-        out += (f"\ntheorem {name}_rigid : OrderRigid {space} :=\n"
-                f"  Code.orderRigid_of_run {name}_matches {name}_run rfl (by decide +kernel)\n")
-    else:
-        out += (f"\ntheorem {name}_not_rigid : ¬OrderRigid {space} :=\n"
-                f"  Code.not_orderRigid_of_isAutMap {name}_matches (g := {lean_tokens(list(moving[0]))})"
-                f"\n    (by decide +kernel) (by decide +kernel)\n")
-    pair = next(((g, k) for g in accepted for k in accepted
-                 if any(g[k[i]] != k[g[i]] for i in range(p.n))), None)
-    if pair is None:
-        out += (f"\ntheorem {name}_commute : OrderAutomorphismsCommute {space} :=\n"
-                f"  Code.orderAutomorphismsCommute_of_run {name}_matches {name}_run rfl "
-                f"(by decide +kernel)\n")
-    else:
-        out += (f"\ntheorem {name}_not_commute : ¬OrderAutomorphismsCommute {space} :=\n"
-                f"  Code.not_orderAutomorphismsCommute_of_isAutMap {name}_matches\n"
-                f"    (g := {lean_tokens(list(pair[0]))}) (k := {lean_tokens(list(pair[1]))})\n"
-                f"    (by decide +kernel) (by decide +kernel) (by decide +kernel)\n")
-    free = next((g for g in accepted if all(g[i] != i for i in range(p.n))), None)
-    if free is None:
-        out += (f"\ntheorem {name}_hfpp : OrderAutomorphismFixedPointProperty {space} :=\n"
-                f"  Code.orderAutomorphismFixedPointProperty_of_run_accepted {name}_matches "
-                f"{name}_run rfl\n    (by decide +kernel)\n")
-    else:
-        out += (f"\ntheorem {name}_not_hfpp : ¬OrderAutomorphismFixedPointProperty {space} :=\n"
-                f"  Code.not_orderAutomorphismFixedPointProperty_of_isAutMap {name}_matches\n"
-                f"    (g := {lean_tokens(list(free))}) (by decide +kernel) (by decide +kernel)\n")
-    return out
-
-
-# ---------------------------------------------------------------- measurements
 
 def measure_one(label: str, order: Order, kind: str, max_nodes: int) -> dict:
     p = Poset(order)
@@ -623,22 +476,12 @@ def main() -> None:
     for name in ("fpp", "hfpp", "aut"):
         c = sub.add_parser(name, help=f"emit a {name} certificate")
         c.add_argument("poset", help="construction name, file.json:witness, or core:<spec>")
-        c.add_argument("--lean", action="store_true", help="emit Lean source instead of JSON")
-        c.add_argument("--name", default="P", help="name of the Lean problem")
-        c.add_argument("--theorems", action="store_true",
-                       help="emit a poset code and the Lean theorems about it")
     args = parser.parse_args()
     if args.command == "measure":
         measure(args.max_nodes, args.output)
         return
-    if args.theorems:
-        print(wrap_lean(lean_theorems(load(args.poset), args.command, args.name)), end="")
-        return
     p = Poset(load(args.poset))
     try:
-        if args.lean:
-            print(wrap_lean(lean_certificate(p, args.command, args.name)), end="")
-            return
         out: dict = {"n": p.n, "downs": list(p.downs), "edges": [list(e) for e in p.edges],
                      "fuel": FUEL}
         if args.command == "aut":

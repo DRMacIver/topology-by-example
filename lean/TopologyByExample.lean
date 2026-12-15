@@ -283,7 +283,6 @@ public import TopologyByExample.Cardinals.SuccessorGaps
 public import TopologyByExample.Cardinals.Width
 public import TopologyByExample.Core
 public import TopologyByExample.Crosswalk.AssertDecl
-public import TopologyByExample.Crosswalk.MathlibCheck
 public import TopologyByExample.ForbiddenTriples.Generated.Sharpness
 public import TopologyByExample.Forcing.Absoluteness
 public import TopologyByExample.Forcing.AxiomConsistency
@@ -398,9 +397,6 @@ public import TopologyByExample.Forcing.Semantics
 public import TopologyByExample.Forcing.Soundness
 public import TopologyByExample.Forcing.Syntax
 public import TopologyByExample.Forcing.Theorem
-public import TopologyByExample.Generated.CardinalRanks
-public import TopologyByExample.Generated.ContentCheck
-public import TopologyByExample.Generated.SliceCheck
 public import TopologyByExample.Operators.ClosedExtension
 public import TopologyByExample.Operators.CofinitePoint
 public import TopologyByExample.Operators.CofiniteRefinement
@@ -486,8 +482,6 @@ public import TopologyByExample.Slices.FiniteT0.WitnessCode
 public import TopologyByExample.Slices.FiniteT0.Witnesses
 public import TopologyByExample.Slices.Horn
 public import TopologyByExample.Slices.Open
-public import TopologyByExample.Slices.ReadRecipes
-public import TopologyByExample.Slices.Recipe
 public import TopologyByExample.Slices.S1
 public import TopologyByExample.Slices.S1.Complete
 public import TopologyByExample.Slices.S2

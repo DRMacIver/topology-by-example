@@ -33,7 +33,7 @@ properties:
 - paracompact
 order: 7
 sparse:
-  certificate: certificates/connectedness-separation-covering/manifest.json
+  witnesses: certificates/connectedness-separation-covering/witnesses.json
   allow_unresolved: true
   conditional_recipes:
   - recipe: compact-suslin-interval
@@ -373,11 +373,6 @@ sparse:
   - recipe: wedge(suslin-line, arcless-hereditarily-decomposable-continuum)
     axioms:
     - binary-souslin-tree
-lean:
-  module: TopologyByExample.Slices.ConnectednessSeparationCovering.AllWitnessRows
-  realises: TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.realises
-  lower_bound: TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.lower_bound
-  theory: TopologyByExample.Generated.StudyTheory.topology_satisfies
 ---
 This study considers thirty properties together, organised into five groups:
 

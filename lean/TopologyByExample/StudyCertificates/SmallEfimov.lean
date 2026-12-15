@@ -37,14 +37,20 @@ namespace TopologyByExample.OpenProblems.Solutions.SmallEfimov
 
 open CompactHausdorff Slices.CompactHausdorff CompactExtraProfiles
 
+-- These premises belong to the calling study. A global instance would assert them unconditionally.
+set_option linter.concreteInstances false
+variable [StudyInputs]
+
 private abbrev Base := (unitInterval × unitInterval) × (ℕ → Bool)
 
 private def q (d : D) : Base := ((DoubleArrow.proj d.1.1, DoubleArrow.proj d.1.2), d.2)
 
+omit [StudyInputs] in
 private theorem cq : Continuous q :=
   ((DoubleArrow.continuous_proj.comp continuous_fst.fst).prodMk
     (DoubleArrow.continuous_proj.comp continuous_fst.snd)).prodMk continuous_snd
 
+omit [StudyInputs] in
 private theorem fq (b : Base) : (q ⁻¹' {b}).Finite := by
   refine (((DoubleArrow.finite_proj_preimage_singleton b.1.1).prod
     (DoubleArrow.finite_proj_preimage_singleton b.1.2)).prod (finite_singleton b.2)).subset ?_
@@ -52,6 +58,7 @@ private theorem fq (b : Base) : (q ⁻¹' {b}).Finite := by
   rw [show b = q d from (mem_singleton_iff.mp hd).symm]
   exact ⟨⟨rfl, rfl⟩, rfl⟩
 
+omit [StudyInputs] in
 private theorem nh : ¬ CompletelyNormalSpace D := not_completelyNormalSpace_prod
   FrontierRemainder.square_not_perfect Sweep29E1.tendsto_indicator_singleton
     Sweep29E1.indicator_singleton_ne
@@ -68,6 +75,7 @@ private theorem dprops : CardinalityAtMostContinuum D ∧ CountablyTightSpace D 
   replace hi := hi.trans h
   exact ⟨(coord hi 2).mpr rfl, (coord hi 10).mpr rfl⟩
 
+omit [StudyInputs] in
 private theorem hs_image {A B : Type} [TopologicalSpace A] [TopologicalSpace B]
     [h : HereditarilySeparableSpace A] {f : A → B} (hf : Continuous f) (hs : Surjective f) :
     HereditarilySeparableSpace B := by
@@ -81,6 +89,7 @@ private theorem hs_image {A B : Type} [TopologicalSpace A] [TopologicalSpace B]
     exact ⟨⟨x, hy⟩, rfl⟩
   exact hg.denseRange.separableSpace ((hf.comp continuous_subtypeVal).subtype_mk _)
 
+omit [StudyInputs] in
 private theorem no_seq {X Y : Type} [TopologicalSpace X] [TopologicalSpace Y] [T1Space X]
     {f : Y → X} (hc : Continuous f) (hf : ∀ x, (f ⁻¹' {x}).Finite)
     (hn : ¬ HasNontrivialConvergentSequence X) : ¬ HasNontrivialConvergentSequence Y := by
@@ -143,6 +152,7 @@ abbrev profile := SmallTightProfiles.bits
 set_option maxRecDepth 8192 in
 set_option maxHeartbeats 3000000 in
 -- Propagate the distinguishing properties and check the encoding of the free flags.
+omit [StudyInputs] in
 private theorem word (r : Fin 28 → Bool) (hr : Compatible r)
     (h2 : r 2 = true) (h10 : r 10 = true) (h13 : r 13 = false) (h17 : r 17 = false)
       (h18 : r 18 = false) (h20 : r 20 = true) :
@@ -212,6 +222,7 @@ theorem two {X : Type} [TopologicalSpace X] [CompactSpace X] [T2Space X]
     (iff_of_false hcc (by decide))
 
 
+omit [StudyInputs] in
 /-- Countable binary splitting in a perfect kernel. Use the compact relation of
 branches and their lifts so that no choice of a continuous section is needed. -/
 private theorem extract {X : Type} [TopologicalSpace X] [CompactSpace X] [T2Space X]

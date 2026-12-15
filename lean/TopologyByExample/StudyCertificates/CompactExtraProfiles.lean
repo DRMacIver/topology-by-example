@@ -45,6 +45,10 @@ open scoped TopologyByExample
 namespace TopologyByExample.OpenProblems.Solutions.CompactExtraProfiles
 
 open Slices.CompactHausdorff Slices.CompactHausdorff.Witnesses
+
+-- These premises belong to the calling study. A global instance would assert them unconditionally.
+set_option linter.concreteInstances false
+variable [StudyInputs]
 open CompactHausdorff
 
 /-- The 28 coordinates, with the finite flag in the low bit. -/
@@ -53,6 +57,7 @@ def bits (n : Nat) (i : Fin 28) := n.testBit i.val
 set_option maxRecDepth 8192 in
 set_option maxHeartbeats 3000000 in
 -- Propagate the distinguishing properties and check the encoding of the free flags.
+omit [StudyInputs] in
 private theorem sum_unique (r : Fin 28 → Bool) (hr : Compatible r)
     (h6 : r 6 = true) (h13 : r 13 = false) (h14 : r 14 = true) (h20 : r 20 = false)
       (h22 : r 22 = false) (h27 : r 27 = false) :
@@ -75,13 +80,14 @@ private theorem sum_unique (r : Fin 28 → Bool) (hr : Compatible r)
   revert b3 b5
   decide +kernel
 
+omit [StudyInputs] in
 private theorem coord {X : Type} [TopologicalSpace X] {r : Fin 28 → Bool}
     (h : studyRow X = r) (i : Fin 28) : studyProperty X i ↔ r i = true := by
   rw [← h]
   classical
   exact decide_eq_true_iff.symm
 
-private theorem add_ray (i : Fin 179) (h6 : witnessRows i 6 = true)
+private theorem add_ray (i : PartnerSpace) (h6 : witnessRows i 6 = true)
     (h13 : witnessRows i 13 = false) (h14 : witnessRows i 14 = true)
     (h22 : witnessRows i 22 = false) :
     bits (if witnessRows i 5 then 16488 else if witnessRows i 3 then 16456 else 16448)
@@ -126,11 +132,13 @@ private theorem add_ray (i : Fin 179) (h6 : witnessRows i 6 = true)
 The summands are the zero-dimensional witnesses numbered 45 through 47 (zero based). -/
 theorem ray_profiles : bits 16448 ∈ realisedRows ∧ bits 16456 ∈ realisedRows ∧
     bits 16488 ∈ realisedRows :=
-  ⟨add_ray 45 rfl rfl rfl rfl, add_ray 46 rfl rfl rfl rfl, add_ray 47 rfl rfl rfl rfl⟩
+  ⟨add_ray .largeMeasurePair rfl rfl rfl rfl, add_ray .measurePair rfl rfl rfl rfl,
+    add_ray .identifiedPair rfl rfl rfl rfl⟩
 
 set_option maxRecDepth 8192 in
 set_option maxHeartbeats 3000000 in
 -- Propagate the distinguishing properties and check the encoding of the free flags.
+omit [StudyInputs] in
 private theorem cone_unique (r : Fin 28 → Bool) (hr : Compatible r)
     (h6 : r 6 = true) (h13 : r 13 = false) (h14 : r 14 = true) (h27 : r 27 = true) :
     r = bits (if r 5 then 134234216 else if r 3 then 134234184 else 134234176) := by
@@ -152,7 +160,7 @@ private theorem cone_unique (r : Fin 28 → Bool) (hr : Compatible r)
   revert b3 b5
   decide +kernel
 
-private theorem add_cone (i : Fin 179) (h6 : witnessRows i 6 = true)
+private theorem add_cone (i : PartnerSpace) (h6 : witnessRows i 6 = true)
     (h13 : witnessRows i 13 = false) (h14 : witnessRows i 14 = true) :
     bits (if witnessRows i 5 then 134234216 else if witnessRows i 3 then 134234184
       else 134234176) ∈ realisedRows := by
@@ -198,12 +206,14 @@ private theorem add_cone (i : Fin 179) (h6 : witnessRows i 6 = true)
 /-- Connected analogues of the three disconnected ray profiles. -/
 theorem cone_profiles : bits 134234176 ∈ realisedRows ∧ bits 134234184 ∈ realisedRows ∧
     bits 134234216 ∈ realisedRows :=
-  ⟨add_cone 45 rfl rfl rfl, add_cone 46 rfl rfl rfl, add_cone 47 rfl rfl rfl⟩
+  ⟨add_cone .largeMeasurePair rfl rfl rfl, add_cone .measurePair rfl rfl rfl,
+    add_cone .identifiedPair rfl rfl rfl⟩
 
 open DoubleArrow
 
 private abbrev D := (DoubleArrow × DoubleArrow) × (ℕ → Bool)
 
+omit [StudyInputs] in
 private theorem not_hs : ¬ HereditarilySeparableSpace D := by
   intro h
   let I := Ioo (0 : unitInterval) 1
@@ -244,6 +254,7 @@ private theorem not_hs : ¬ HereditarilySeparableSpace D := by
 set_option maxRecDepth 8192 in
 set_option maxHeartbeats 3000000 in
 -- Propagate the distinguishing properties and check the encoding of the free flags.
+omit [StudyInputs] in
 private theorem product_unique (r : Fin 28 → Bool) (hr : Compatible r)
     (h5 : r 5 = true) (h7 : r 7 = true) (h17 : r 17 = false) (h18 : r 18 = false)
       (h20 : r 20 = true) :
@@ -285,6 +296,7 @@ open CorsonTree Cardinal
 set_option maxRecDepth 8192 in
 set_option maxHeartbeats 3000000 in
 -- Propagate the distinguishing properties and check the encoding of the free flags.
+omit [StudyInputs] in
 private theorem tree_unique (r : Fin 28 → Bool) (hr : Compatible r)
     (h16 : r 16 = true) (h25 : r 25 = false) (h26 : r 26 = true) (h27 : r 27 = true)
       (h6 : r 6 = false) :
@@ -375,51 +387,5 @@ theorem tree_profiles : bits 201539468 ∈ realisedRows ∧ bits 201539340 ∈ r
     exact with_star CompactSupercontinuumStar.Space
       CompactSupercontinuumStar.not_firstCountableTopology
       false (iff_of_false CompactSupercontinuumStar.not_cardinalityAtMostContinuum (by decide))
-
-private def extra : Fin 10 → Nat :=
-  ![16448, 16456, 16488, 1064940, 201539468, 201539340, 201539328,
-    134234176, 134234184, 134234216]
-
-set_option maxRecDepth 8192 in
-private theorem disjoint_words : ∀ i : Fin 179, ∀ j : Fin 10, witnessWord i ≠ extra j := by
-  decide +kernel
-
-/-- Improved unconditional lower bound for the 28-property classification. -/
-theorem lower_bound : 189 ≤ realisedRows.ncard := by
-  let w : Fin (179 + 10) → Nat := Fin.append witnessWord extra
-  have hb : ∀ i, w i < 2 ^ 28 := by
-    intro i
-    refine Fin.addCases (fun j ↦ ?_) (fun j ↦ ?_) i
-    · simpa [w] using witnessWord_bounded j
-    · simp only [w, Fin.append_right]
-      exact (by decide : ∀ k, extra k < 2 ^ 28) j
-  have hi : Function.Injective w := by
-    have he : Function.Injective extra := by
-      intro i j
-      exact (by decide : ∀ a b, extra a = extra b → a = b) i j
-    intro i j
-    cases i using Fin.addCases <;> cases j using Fin.addCases <;>
-      simp only [w, Fin.append_left, Fin.append_right]
-    · exact fun h ↦ congrArg _ (witnessWord_strictMono.injective h)
-    · exact fun h ↦ (disjoint_words _ _ h).elim
-    · exact fun h ↦ (disjoint_words _ _ h.symm).elim
-    · exact fun h ↦ congrArg _ (he h)
-  apply Slices.Sparse.le_ncard_of_witnesses realisedRows _ (Slices.Sparse.bitRows_injective w hb hi)
-  intro i
-  refine Fin.addCases (fun j ↦ ?_) (fun j ↦ ?_) i
-  · simp only [w, Fin.append_left]
-    exact witnessRows_realised j
-  · simp only [w, Fin.append_right]
-    fin_cases j
-    · exact ray_profiles.1
-    · exact ray_profiles.2.1
-    · exact ray_profiles.2.2
-    · exact product_profile
-    · exact tree_profiles.1
-    · exact tree_profiles.2.1
-    · exact tree_profiles.2.2
-    · exact cone_profiles.1
-    · exact cone_profiles.2.1
-    · exact cone_profiles.2.2
 
 end TopologyByExample.OpenProblems.Solutions.CompactExtraProfiles

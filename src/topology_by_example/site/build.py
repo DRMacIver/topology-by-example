@@ -13,7 +13,6 @@ from __future__ import annotations
 import contextlib
 import dataclasses
 import functools
-import hashlib
 import json
 import math
 import os
@@ -63,8 +62,6 @@ from ..open_problems import (
     TIER_DESCRIPTIONS,
     TIER_POINTS,
     problem_points,
-    DEFAULT_CATALOGUE_PATH,
-    DEFAULT_SOLUTIONS_PATH,
     OpenProblemEntry,
     OpenProblemsCatalogue,
     SolutionRecord,
@@ -79,7 +76,7 @@ from .check import PageScan, check_output, scan_text
 from .hierarchy import consequence as hierarchy_consequence
 from .hierarchy import statement as hierarchy_statement
 from .hierarchy import property_overview, study_hierarchy
-from .lean_pages import (COMPACT_PREFIX, CONTENT_CHECK, LIBRARY, ROLES, Decl, Module, compact_module,
+from .lean_pages import (COMPACT_PREFIX, LIBRARY, ROLES, Decl, Module, compact_module,
                          fragment, highlight, is_content_check_module, load_library, write_certificate_sources)
 from .publish import (Exclusions, classify_row, expr_leaves, lean_only, listed_spaces, publishable,
                       witness_awaiting, witness_verified)
@@ -819,7 +816,7 @@ class Site:
                 if bad:
                     raise SiteError(f"sparse study {sid}: " + "; ".join(bad))
                 report = check_sparse(full, s, lean_dir=self.lean_dir, prechecked_problems=bad)
-                if s.lean is None:
+                if s.lean is None and not s.sparse.manifest.get("external_sat"):
                     ex.rows_expected.append((sid, "coverage", "refuted", "sparse coverage and classification"))
                 for problem in report.problems:
                     ex.rows_expected.append((sid, "certificate", "verification", problem))
@@ -2627,53 +2624,12 @@ class Site:
         self.lean_modules: list[Module] = []
         self.lean_decl: dict[str, tuple[Module, Decl]] = {}  # full name -> (module, declaration)
         self.lean_module: dict[str, Module] = {}
+        self.terms = {}
         self.check_anchor: dict[tuple[str, str], tuple[str, str]] = {}  # content subject -> (page, anchor)
         self.decl_uses: dict[tuple[str, str], list[tuple[Markup, str]]] = {}  # (module, anchor) -> uses
         if self.lean_dir is None:
             return
-        certificates = {}
-        for s in self.full.slices.values():
-            if s.sparse is None:
-                continue
-            m = s.sparse.manifest
-            prefix, d = m['module_prefix'], m['declarations']
-            base = prefix.replace('.', '/') + '/'
-            if m.get("external_sat"):
-                groups = dict.fromkeys(entry.axioms for entry in s.sparse.conditional_recipes)
-                certificates[base + 'AllWitnessRows.lean'] = {
-                    d['row'], d['realised'], d['witness_rows'], m['lean']['realises'],
-                    m['lean']['lower_bound'],
-                    *(f"{prefix}.Witnesses.Conditional{i+1}.profile" for i in range(len(groups)))}
-                continue
-            table_source = ('CandidateTable.lean' if 'CandidateTable.lean' in m['source_sha256']
-                            else 'CandidateCoverage.lean')
-            certificates[base + table_source] = {d['candidates']}
-            shard_files = sorted(k for k in m['source_sha256'] if k.startswith('WitnessShard'))
-            if m.get('recipe_table'):
-                certificates[base + 'AllWitnessRows.lean'] = {
-                    d['row'], d['realised'], d['witness_rows'], prefix + '.Witnesses.realises'}
-            elif shard_files:
-                from ..sparse_studies import partition_witness_shards
-                certificates[base + 'AllWitnessRows.lean'] = {
-                    d['row'], d['realised'], d['witness_rows']}
-                shard_count = len(shard_files)
-                for sf in shard_files:
-                    certificates[base + sf] = set()
-                pattern_to_shard = partition_witness_shards(m['witnesses'], shard_count)
-                for w in m['witnesses']:
-                    shard_idx = pattern_to_shard[w['pattern']]
-                    certificates[base + f'WitnessShard{shard_idx:02d}.lean'].add(
-                        f"{prefix}.Witnesses.realises{w['proof_index']}")
-            else:
-                certificates[base + 'AllWitnessRows.lean'] = {
-                    d['row'], d['realised'], d['witness_rows'],
-                    *(f"{prefix}.Witnesses.realises{w['proof_index']}" for w in m['witnesses'])}
-            certificates[base + 'StudyClassification.lean'] = {
-                d['classify'], *(m['lean'][k] for k in ('correctness', 'coverage', 'bounds'))}
-            for extra in m['source_sha256']:
-                if base + extra not in certificates:
-                    certificates[base + extra] = set()
-        self.lean_modules = load_library(self.lean_dir, self.repo_root, certificates=certificates)
+        self.lean_modules = load_library(self.lean_dir, self.repo_root)
         for m in self.lean_modules:
             self.lean_module[m.name] = m
             for d in m.decls:
@@ -2736,9 +2692,7 @@ class Site:
                            else (self.repo_root / m.path).read_bytes())
 
     def _lean_target(self, name: str | None, subject: tuple[str, str] | None, where: str) -> tuple[str, str] | None:
-        """(module page, anchor) for a content item proved by ``name`` (a declaration, or
-        ``instance``): our declaration if it is one, else the item's statement in the generated
-        content check. A build with a Lean library fails if neither exists."""
+        """Prefer the defining declaration, then the exact expression in the record."""
         if self.lean_dir is None:
             return None
         if name and name != "instance" and name in self.lean_decl:
@@ -2748,8 +2702,54 @@ class Site:
             raise SiteError(f"{where}: Lean declaration {name!r} is not in the Lean library under {self.lean_dir}")
         if subject is not None and subject in self.check_anchor:
             return self.check_anchor[subject]
-        raise SiteError(f"{where}: no Lean declaration {name!r} and no statement of it in {CONTENT_CHECK} "
-                        "(regenerate it with tools/gen_content_check.py)")
+        if name in self.mathlib_decls:
+            return None
+        raise SiteError(f"{where}: missing Lean declaration or original proof field {name!r}")
+
+    def _index_terms(self):
+        """Display original terms that do not have a local declaration page."""
+        def add(kind, key, term):
+            if not term or (kind, key) in self.check_anchor:
+                return
+            if term in self.lean_decl:
+                module, decl = self.lean_decl[term]
+                self.check_anchor[kind, key] = module.page, decl.anchor
+                return
+            page = f"lean/terms/{kind}.html"
+            anchor = f"{kind}-{key.replace('/', '--')}"
+            self.terms.setdefault(page, {})[anchor] = (key, term)
+            self.check_anchor[kind, key] = page, anchor
+
+        def proof(kind, key, record):
+            if record.status == "lean":
+                term = record.lean_proof or record.lean
+                add(kind, key, "inferInstance" if term == "instance" else term)
+
+        c = self.c
+        for group in (c.properties, c.operators, c.axioms):
+            for key, record in group.items():
+                add("item", key, record.lean)
+        for tid, theorem in c.theorems.items():
+            proof("theorem", tid, theorem)
+        for sid, space in c.spaces.items():
+            if space.lean:
+                add("space", sid, space.lean["type"])
+            for pid, value in space.values.items():
+                key = f"{sid}/{pid}"
+                if value.value == "independent":
+                    for k, case in enumerate(value.cases, 1):
+                        proof("case", f"{key}/{k}", case)
+                else:
+                    proof("value", key, value)
+            for result in space.results.values():
+                add("result", result.key, result.lean)
+        for fid, family in c.families.items():
+            if family.lean:
+                add("family", fid, family.lean["space"])
+            for v in family.values.values():
+                proof("family-value", v.key, v)
+            for result in family.results.values():
+                add("result", result.key, result.lean)
 
     def _resolve_lean_links(self) -> None:
         """Every "See it in Lean" target of the listed content, computed once (so that a missing
@@ -2758,6 +2758,8 @@ class Site:
         if self.lean_dir is None:
             return
         c = self.c
+
+        self._index_terms()
 
         def add(key, target, label: Markup, href: str) -> None:
             if target is None:
@@ -2769,7 +2771,7 @@ class Site:
 
         for tid, t in c.theorems.items():
             if t.status == "lean":
-                add(("theorem", tid), self._lean_target(t.lean, ("item", tid), f"theorem {tid}"),
+                add(("theorem", tid), self._lean_target(t.lean, ("theorem", tid), f"theorem {tid}"),
                     Markup("Theorem: {}").format(self.name("theorem", tid)), self.href("theorem", tid))
         for sid, sp in c.spaces.items():
             if sp.lean:
@@ -2779,7 +2781,7 @@ class Site:
                 elif mod in self.lean_module:
                     target = (self.lean_module[mod].page, "")
                 else:
-                    target = self._lean_target(None, ("item", sid), f"space {sid}")
+                    target = self._lean_target(None, ("space", sid), f"space {sid}")
                 add(("space", sid), target, Markup("Space: {}").format(self.name("space", sid)), self.href("space", sid))
             for pid, v in sp.values.items():
                 if v.value == "independent":
@@ -2796,15 +2798,6 @@ class Site:
                         self._lean_target(v.lean, ("value", f"{sid}/{pid}"), f"spaces/{sid}/{pid}"),
                         self.predicate(pid, v.bool_value is not False, subject=self.space_subject(sid, initial=True)),
                         self.href("space", sid, f"p-{pid}"))
-            from ..content import derived_cases
-            for pid in c.properties:
-                for k, cs in enumerate(derived_cases(c, sid, pid), start=1):
-                    if cs.status == "lean":
-                        key = f"{sid}/{pid}/{cs.axioms[0]}"
-                        add(("derived-case", key), self._lean_target(None, ("derived-case", key),
-                            f"derived case {key}"), self.predicate(pid, cs.value,
-                            subject=self.space_subject(sid, initial=True)),
-                            self.href("space", sid, f"p-{pid}"))
             for r in sp.results.values():
                 if r.status == "lean":
                     add(("result", r.key), self._lean_target(r.lean, ("result", r.key), f"spaces/{r.key}"),
@@ -2815,7 +2808,7 @@ class Site:
                 continue
             mod = f.lean.get("module")
             target = ((self.lean_module[mod].page, "") if mod in self.lean_module
-                      else self._lean_target(None, ("item", fid), f"family {fid}"))
+                      else self._lean_target(None, ("family", fid), f"family {fid}"))
             add(("family", fid), target, Markup("Family: {}").format(self.name("family", fid)), self.href("family", fid))
             for v in f.values.values():
                 if v.status == "lean":
@@ -2832,8 +2825,8 @@ class Site:
                 continue
             # a value taken from the family: its check for every parameter of the member's hypothesis
             for p, fv in inherited_values(c, sid).items():
-                if fv.status == "lean" and ("value", f"{sid}/{p}") in self.check_anchor:
-                    add(("value", f"{sid}/{p}"), self._lean_target(None, ("value", f"{sid}/{p}"), f"spaces/{sid}/{p}"),
+                if fv.status == "lean" and ("family-value", fv.key) in self.lean_links:
+                    add(("value", f"{sid}/{p}"), self.lean_links["family-value", fv.key],
                         self.predicate(p, fv.value, subject=self.space_subject(sid, initial=True)),
                         self.href("space", sid, f"p-{p}"))
         for pid, p in c.properties.items():
@@ -2857,10 +2850,6 @@ class Site:
                       "count": "The number of combinations of {} that occur"}
             labels.update({"coverage": "The candidate cover of {}", "bounds": "Bounds for the number of combinations of {}"})
             roles = ("correctness", "coverage", "bounds") if s.sparse is not None else ("correctness", "completeness", "count")
-            if s.sparse and s.sparse.manifest.get("external_sat"):
-                labels.update({"theory": "Implications used to enumerate {}",
-                               "realises": "Examples for {}", "lower_bound": "Lower bound for {}"})
-                roles = ("theory", "realises", "lower_bound")
             for role in roles:
                 name = lean.get(role)
                 if role == "count" and name is None:
@@ -2870,25 +2859,6 @@ class Site:
                 m, d = self.lean_decl[name]
                 add(("slice-" + role, sid), (m.page, d.anchor),
                     Markup(labels[role]).format(self.name("slice", sid)), self.href("slice", sid))
-            if s.sparse is not None:
-                prefix = s.sparse.manifest['module_prefix']
-                endpoints = [("slice-witness", f"{sid}/{w['pattern']}",
-                              prefix + '.Witnesses.realises' if s.sparse.manifest.get('recipe_table') else
-                              f"{prefix}.Witnesses.realises{w['proof_index']}")
-                             for w in s.sparse.manifest['witnesses']]
-                groups = {}
-                for i, entry in enumerate(s.sparse.conditional_recipes):
-                    group = groups.setdefault(entry.axioms, len(groups) + 1)
-                    name = (f"{prefix}.Witnesses.Conditional{group}.profile"
-                            if s.sparse.manifest.get("external_sat") else
-                            f"TopologyByExample.Generated.SliceCheck.«sparse.{sid}».conditionalWitness{i}")
-                    endpoints.append(("slice-conditional-witness", f"{sid}/{i}", name))
-                for kind, key, name in endpoints:
-                    if name not in self.lean_decl:
-                        raise SiteError(f"slice {sid}: witness declaration {name!r} is not in the Lean library")
-                    m, d = self.lean_decl[name]
-                    add((kind, key), (m.page, d.anchor),
-                        Markup("An example for {}").format(self.name("slice", sid)), self.href("slice", sid))
             for k, cr in enumerate(s.conditional, start=1):
                 assuming = Markup(", ").join(self.axiom_literal_markup(a) for a in cr.axioms)
                 for role, name in (("completeness", cr.completeness), ("count", cr.count)):
@@ -4605,7 +4575,7 @@ class Site:
             "sparse": sparse is not None,
             "candidates": len(sparse.candidates) if sparse is not None else 0,
             "outside": st.total - len(sparse.candidates) if sparse is not None else 0,
-            "coverage_verified": s.lean is not None,
+            "coverage_verified": bool(s.lean or (s.sparse and s.sparse.manifest.get("external_sat"))),
             "unresolved": sum(isinstance(r, Unresolved) for r in self._results[sid].values()),
             "researched_open": sum(isinstance(r, Open) for r in self._results[sid].values()),
             "n": st.n, "total": st.total,
@@ -4966,12 +4936,11 @@ class Site:
 
     def sparse_decide_model(self, sid: str, root: str) -> dict:
         s = self.full.slices[sid]
-        covered = s.lean is not None
+        covered = bool(s.lean or (s.sparse and s.sparse.manifest.get("external_sat")))
         if not covered:
             text = Markup("Unresolved: the candidate cover is not yet verified.")
         elif s.sparse.manifest.get("external_sat"):
-            text = (Markup("This combination contradicts the implications used in the SAT enumeration. ")
-                    + self.see_lean("slice-theory", sid, root, "Proved implications"))
+            text = Markup("This combination contradicts the proved implications used in the SAT enumeration.")
         else:
             text = (Markup("Impossible: every space has one of the candidate combinations in this study. ")
                     + self.see_lean("slice-coverage", sid, root, "Coverage proof"))
@@ -5152,6 +5121,8 @@ class Site:
                               functools.partial(dict, entry=entry)))
         if self.lean_modules:
             specs.append(("lean/index.html", "lean_index.html", dict))
+            for path, terms in self.terms.items():
+                specs.append((path, "lean_terms.html", functools.partial(dict, terms=terms)))
             for mod in self.lean_modules:
                 specs.append((mod.page, "lean_module.html", functools.partial(dict, module=mod)))
         return specs

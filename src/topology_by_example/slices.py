@@ -608,8 +608,8 @@ def result_json(r: Result) -> dict:
 def result_text(c: Content, r: Result) -> str:
     if isinstance(r, Refuted):
         if r.certificate is not None:
-            if r.theorem.endswith(".topology_satisfies"):
-                return f"excluded by the SAT projection for {r.certificate} using {r.theorem}"
+            if r.theorem == "SAT":
+                return f"excluded by the SAT projection for {r.certificate}"
             return f"refuted by the candidate coverage theorem of {r.certificate} ({r.theorem})"
         if len(r.theorems) > 1:
             return "refuted by the chain " + " -> ".join(f"{t} ({c.theorems[t].name})" for t in r.theorems)
@@ -1311,7 +1311,7 @@ def main(argv: list[str] | None = None) -> int:
                 output.pop("combine")
                 output.update(mode="sparse", total_assignments=1 << n,
                               outside_cover=(1 << n) - len(s.sparse.candidates),
-                              coverage=s.lean and s.lean.get("coverage", s.lean.get("theory")))
+                              coverage="SAT" if s.sparse.manifest.get("external_sat") else s.lean and s.lean["coverage"])
             print(json.dumps(output,
                              indent=2, ensure_ascii=False))
         else:

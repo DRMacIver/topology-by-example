@@ -1,9 +1,6 @@
 """Data-integrity tests for the real canonical layer, content/.
 
-These never run Lean: `lake build` (from lean/) checks the generated ContentCheck.lean. Here we
-check that the content is valid against the source layers and crosswalks, that the grid is
-complete, that every slice passes its check, that the differences from the sources are exactly
-the pinned ones, and that the generated Lean file is up to date.
+The Lean job checks the corresponding original claims against the library.
 """
 
 import pytest
@@ -16,15 +13,6 @@ from topology_by_example.content import (
     load_content,
     load_references,
     validate_content,
-)
-from topology_by_example.content_lean import (
-    GENERATED,
-    GENERATED_MODULE,
-    GENERATOR,
-    SLICE_GENERATED,
-    SLICE_GENERATED_MODULE,
-    render_content_files,
-    render_slice_files,
 )
 from topology_by_example.mathlib_crosswalk import LEAN_DIR
 from topology_by_example.slices import (
@@ -69,12 +57,6 @@ def test_explicit_pibase_coverage(content, refs):
 @pytest.fixture(scope="module")
 def cells(content, refs):
     return grid(content, refs, book_claims())
-
-
-@pytest.fixture(scope="module")
-def slice_files(content):
-    """The rendered slice check and its conditional modules (rendering is slow; do it once)."""
-    return render_slice_files(content)
 
 
 def test_families_and_their_members(content):
@@ -137,57 +119,40 @@ def test_differences_pinned(content, refs, cells):
     assert problems == [], "\n".join(problems)
 
 
-def test_generated_lean_up_to_date(content, refs):
-    expected, content_shards = render_content_files(content, refs.mathlib_crosswalk)
-    assert GENERATED.is_file(), f"{GENERATED} is missing; run `uv run {GENERATOR}`"
-    assert GENERATED.read_text(encoding="utf-8") == expected, (
-        f"{GENERATED} is out of date; run `uv run {GENERATOR}` and then `lake build` in lean/"
-    )
-    shard_dir = GENERATED.with_suffix("")
-    expected_shard_paths = set()
-    for mod, text in sorted(content_shards.items()):
-        path = shard_dir / (mod.rsplit(".", 1)[-1] + ".lean")
-        expected_shard_paths.add(path)
-        assert path.is_file(), f"{path} is missing; run `uv run {GENERATOR}`"
-        assert path.read_text(encoding="utf-8") == text, (
-            f"{path} is out of date; run `uv run {GENERATOR}` and then `lake build` in lean/"
-        )
-    actual_shard_paths = set(shard_dir.glob("*.lean")) if shard_dir.is_dir() else set()
-    assert actual_shard_paths == expected_shard_paths, (
-        f"stale content check shard files; run `uv run {GENERATOR}`"
-    )
+def test_catalogue_has_no_generated_modules():
+    root = LEAN_DIR / "TopologyByExample"
+    for path in (root / "Generated", root / "OpenProblems/Solutions/LinkCheck"):
+        assert not list(path.rglob("*.lean"))
+    assert not (root / "Crosswalk/MathlibCheck.lean").exists()
+    assert not list((root / "Slices").glob("*/AllWitnessRows.lean"))
 
 
-def test_lean_root_imports_generated_check():
-    root = (LEAN_DIR / "TopologyByExample.lean").read_text(encoding="utf-8")
-    assert f"import {GENERATED_MODULE}" in root
-    assert f"import {SLICE_GENERATED_MODULE}" in root
-    replay = (LEAN_DIR / "TopologyByExample/StudyCertificates.lean").read_text(encoding="utf-8")
-    assert f"import {SLICE_GENERATED_MODULE}Sparse" in replay
+def test_catalogue_inputs_include_all_theorems_and_cases(content):
+    from topology_by_example.catalogue import facts, laws
 
+    checked = {r["label"]: r for r in laws(content)}
+    for t in content.theorems.values():
+        if t.status == "lean":
+            if t.axiom_implication:
+                # Check the signed implication itself, including negative assumptions.
+                def literal(a):
+                    expr = content.axioms[a.lstrip("~")].lean
+                    return ["not", expr] if a.startswith("~") else expr
 
-def test_generated_slice_check_up_to_date(slice_files):
-    expected, cond_sources = slice_files
-    assert SLICE_GENERATED.is_file(), f"{SLICE_GENERATED} is missing; run `uv run {GENERATOR}`"
-    assert SLICE_GENERATED.read_text(encoding="utf-8") == expected, (
-        f"{SLICE_GENERATED} is out of date; run `uv run {GENERATOR}` and then `lake build` in lean/"
-    )
-    expected_cond_paths = set()
-    for mod, text in sorted(cond_sources.items()):
-        path = SLICE_GENERATED.parent / (mod.rsplit(".", 1)[-1] + ".lean")
-        expected_cond_paths.add(path)
-        assert path.is_file(), f"{path} is missing; run `uv run {GENERATOR}`"
-        assert path.read_text(encoding="utf-8") == text, (
-            f"{path} is out of date; run `uv run {GENERATOR}` and then `lake build` in lean/"
-        )
-    actual_cond_paths = (
-        set(SLICE_GENERATED.parent.glob("SliceCheckConditional*.lean"))
-        | set(SLICE_GENERATED.parent.glob("SliceCheckSparse*.lean"))
-        | set(SLICE_GENERATED.parent.glob("SliceCheckDense*.lean"))
-    )
-    assert actual_cond_paths == expected_cond_paths, (
-        f"stale conditional slice check files; run `uv run {GENERATOR}`"
-    )
+                record = checked[t.id]
+                assert record["proof"] == t.lean
+                assert record["target"] == ["implies", *map(literal, t.axiom_implication)]
+            else:
+                assert (t.lean if t.kind == "general" else t.id) in checked
+    space_checks = {r["label"] for r in facts(content)}
+    for sid, space in content.spaces.items():
+        for pid, value in space.values.items():
+            if value.value == "independent":
+                for i, case in enumerate(value.cases, 1):
+                    if case.status == "lean":
+                        assert f"{sid}/{pid}/{i}" in space_checks
+            elif value.status == "lean":
+                assert f"{sid}/{pid}" in space_checks
 
 
 def test_references_render(content):

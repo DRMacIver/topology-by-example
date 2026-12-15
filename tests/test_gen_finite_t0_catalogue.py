@@ -22,10 +22,7 @@ def test_concrete_catalogue():
     plan, costs = catalogue.smaller_plan(initial)
     assert initial.words() == plan.words()
     assert costs.keys() == initial.words()
-    assert catalogue.OUTPUT.read_text() == catalogue.generate(initial)
-    root = catalogue.OUTPUT.with_name("FiniteT0Compact.lean")
-    assert root.read_text() == gen.classification(initial)
-    assert catalogue.recipes(plan).keys() == gen.doubles.allowed()
+    assert set(costs) == gen.doubles.allowed()
 
 
 def test_size_check_reads_built_models(monkeypatch, capsys):
@@ -71,22 +68,6 @@ def test_fence_can_revisit_a_peak():
     assert [peaks[i] for i in visits] == list(range(4))
     with pytest.raises(ValueError, match="components"):
         catalogue.fence((1, 2))
-
-
-def test_bundle_attachment_certificates():
-    import gen_finite_t0_bundle_attachment as attachment
-
-    for suffix, text in attachment.generate().items():
-        path = catalogue.compact.doubles.DIRECTORY / f"FiniteT0FastBundle{suffix}.lean"
-        assert path.read_text() == text
-
-
-def test_higman_double_certificates():
-    import gen_finite_t0_bundle_attachment as attachment
-
-    for suffix, text in attachment.generate_double().items():
-        path = catalogue.compact.doubles.DIRECTORY / f"FiniteT0FastDouble{suffix}.lean"
-        assert path.read_text() == text
 
 
 def test_distinct_sum_obstructions():

@@ -18,5 +18,3 @@ def test_positive_cores_split_as_wedges():
         assert set(a) | set(b) == set(range(len(c)))
         assert all(not ((c[x] >> y | c[y] >> x) & 1)
                    for x in a if x != v for y in b if y != v)
-
-

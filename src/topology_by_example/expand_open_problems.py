@@ -218,7 +218,9 @@ def _lean_condition_expr(cid: str, var: str = "X") -> str:
         return f"Infinite {var}"
     if cid == "finite":
         return f"Finite {var}"
-    return f"Nonempty {var}"
+    if cid == "nontrivial":
+        return f"Nontrivial {var}"
+    raise ValueError(f"Unknown condition {cid!r} in a draft statement")
 
 
 def synthesize_existence_prop(
@@ -1673,7 +1675,7 @@ def _format_lean_def_block(item: Mapping[str, Any]) -> str:
     lean_prop = str(item["lean_prop"]).strip()
     doc_text = f"{title} [{source_id}, {locator}; {logical_type}]. {prose}"
     # Avoid accidental Lean comment terminators in docstrings
-    doc_text = doc_text.replace("-/", "- /")
+    doc_text = doc_text.replace("-/", "- /").replace("/-", "/ -")
     wrapped = textwrap.wrap(
         f"/-- {doc_text} -/",
         width=98,
@@ -1714,7 +1716,7 @@ def admit_triaged_batch(
     lean_dir: Path = LEAN_DIR,
     dry_run: bool = False,
 ) -> dict[str, Any]:
-    """Validate and admit ``decision == 'admit'`` items into ``FrontierMined/Admissions.lean`` and ``catalogue.json``."""
+    """Append reviewed declarations once. Existing definitions are owned by their authors."""
     if isinstance(decisions_payload, dict):
         raw_items = decisions_payload.get("decisions") or decisions_payload.get("candidates") or []
     elif isinstance(decisions_payload, list):
@@ -1791,7 +1793,9 @@ def admit_triaged_batch(
 
     # Append def blocks right before `end TopologyByExample.OpenProblems.FrontierMined`
     end_idx = updated_lean.rindex(end_marker)
-    prefix = updated_lean[:end_idx].rstrip() + "\n\n"
+    prefix = updated_lean[:end_idx]
+    if not prefix.endswith("\n\n"):
+        prefix += "\n"
     suffix = updated_lean[end_idx:]
 
     admitted_summary: list[dict[str, Any]] = []
