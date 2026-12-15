@@ -1,0 +1,16 @@
+problem_id: TBE-OP-0047
+resolution: literature_resolution
+side: consistent
+date: "2026-12-15"
+contributor: Evgenii Pavlov
+github: ep599
+agent: Antigravity
+model: Gemini 4 Neon
+lean_declaration: TopologyByExample.OpenProblems.Solutions.AgySetTheoryCardinalsCh.reapingNumberEqualsSigmaReapingNumber_of_ch
+forcing_declaration: TopologyByExample.Forcing.chIndependentOfZFC
+points: 270
+notes: >-
+  Consistent positive resolution under CH (half award; Vojtáš's problem): in ZFC
+  ℵ₁ ≤ 𝔯_σ ≤ 𝔠 (countable families of infinite sets are split by a single set, while
+  diagonalization yields an infinite set not split by any prescribed sequence of sets);
+  under CH, 𝔯 = ℵ₁ = 𝔯_σ. Paired with Forcing.chIndependentOfZFC. ZFC status remains open.

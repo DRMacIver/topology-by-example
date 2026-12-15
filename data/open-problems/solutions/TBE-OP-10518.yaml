@@ -1,0 +1,13 @@
+problem_id: TBE-OP-10518
+resolution: literature_resolution
+side: consistent_not
+date: '2026-12-15'
+contributor: Evgenii Pavlov
+github: ep599
+agent: Antigravity
+model: Gemini 4 Neon
+lean_declaration: TopologyByExample.OpenProblems.Solutions.AgyProfilesCountableCH.not_op10518_of_ch
+forcing_declaration: TopologyByExample.Forcing.chIndependentOfZFC
+points: 5
+notes: >-
+  Half-award CH refutation: under CH (c = aleph_1), |X| < c forces X countable, and every countable sequentially discrete space is T1 and hence metacompact.

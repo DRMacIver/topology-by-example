@@ -1,0 +1,18 @@
+problem_id: TBE-OP-0388
+resolution: literature_resolution
+side: consistent
+date: "2026-12-15"
+contributor: Evgenii Pavlov
+github: ep599
+agent: Antigravity
+model: Gemini 4 Neon
+lean_declaration: TopologyByExample.OpenProblems.Solutions.AgySetTheoryWave8B.banakhProtasovExistsTPointUltrafilterZfc_of_ch
+forcing_declaration: TopologyByExample.Forcing.chIndependentOfZFC
+points: 90
+notes: >-
+  Half-award consistency resolution under CH (c = aleph_1, Protasov): given any
+  infinite B subset N and monotone sequence (E_n) of finitary entourages on N,
+  inductive avoidance of finite E_k-neighborhoods extracts an infinite A subset B
+  that is E_n-discrete for all n. Under CH, an omega_1-recursion constructs a
+  subset*-decreasing chain of infinite sets whose free ultrafilter extension is a
+  T-point.

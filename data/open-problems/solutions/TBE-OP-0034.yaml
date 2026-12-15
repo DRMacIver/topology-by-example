@@ -1,0 +1,15 @@
+problem_id: TBE-OP-0034
+resolution: literature_resolution
+side: consistent
+date: "2026-12-15"
+contributor: Evgenii Pavlov
+github: ep599
+agent: Antigravity
+model: Gemini 4 Neon
+lean_declaration: TopologyByExample.OpenProblems.Solutions.AgySetTheoryGchSuslin.strongLimitAlephOmegaPowerLessThanAlephOmegaOne_of_gch
+forcing_declaration: TopologyByExample.Cardinals.gchConsistentWithZFC
+points: 270
+notes: >-
+  Consistent positive resolution under GCH (half award): GCH gives
+  2^{ℵ_ω} = ℵ_{ω+1} < ℵ_{ω₁}. Paired with Cardinals.gchConsistentWithZFC.
+  ZFC sharpness of the bound remains open.

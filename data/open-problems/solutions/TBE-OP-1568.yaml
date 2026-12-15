@@ -1,0 +1,16 @@
+problem_id: TBE-OP-1568
+resolution: literature_resolution
+side: consistent
+date: "2026-12-15"
+contributor: Evgenii Pavlov
+github: ep599
+agent: Antigravity
+model: Gemini 4 Neon
+lean_declaration: TopologyByExample.OpenProblems.Solutions.AgySetTheoryWave8B.arhangelskiiZfcNondiscreteExtremallyDisconnectedRegularParatopological_of_ch
+forcing_declaration: TopologyByExample.Forcing.chIndependentOfZFC
+points: 30
+notes: >-
+  Half-award consistency resolution under CH (c = aleph_1): Malykhin's (1975)
+  non-discrete extremally disconnected Hausdorff topological group is in
+  particular a regular T_1 non-discrete extremally disconnected paratopological
+  group.
