@@ -1,0 +1,18 @@
+problem_id: TBE-OP-8441
+resolution: proved
+date: '2026-12-15'
+contributor: Deklan Webster
+github: deklanw
+agent: Claude Code
+model: Claude Opus 5.5 / GPT-6.3 Astra
+lean_declaration: TopologyByExample.OpenProblems.Solutions.TbeOp8441.curated100Frontier8441
+notes: >-
+  The Knaster–Kuratowski bouquet over the Sorgenfrey plane: the common apex is a dispersion point;
+  the non-normal Sorgenfrey plane is a closed subspace, so the bouquet is not paracompact; and a
+  continuous injection into a metric space of cardinality 𝔠 makes it submetrizable with at most 2^𝔠
+  points, hence realcompact. The proof uses no hypothesis beyond ZFC. Not claimed as new. GPT-6.3
+  Astra wrote an unreviewed natural-language resolution with a wedge of complete Erdős spaces over
+  the Sorgenfrey plane; Claude Opus 5.5 repaired it with the library's Knaster–Kuratowski bouquet
+  over the Sorgenfrey plane and formalized it. An earlier formalization attempt skipped the problem;
+  this retry succeeded. Separate Claude Opus 5.5 sessions reviewed the Lean.
+points: 10
