@@ -85,7 +85,7 @@ namespace TopologyByExample.Cardinals
 open TopologyByExample.Forcing
 
 /-- In the ambient universe the joint sentence expresses exactly the four
-hypotheses of the classification. -/
+hypotheses used in the original constructions. -/
 theorem satisfies_gchHigherSouslinBucketDSentence_univ_iff :
     Satisfies (Set.univ : Set ZFSet.{0}) gchHigherSouslinBucketDSentence ↔
       GCH.{0} ∧ ExistsHigherSouslinTrees123 ∧ ExistsBucketD1Witness ∧ ExistsBucketD2Witness :=
@@ -103,13 +103,19 @@ def gchAndHigherSouslinTrees123AndBucketDConsistentWithZFC :
   faithful := satisfies_gchHigherSouslinBucketDSentence_univ_iff
   model := exists_ctm_satisfies_gchHigherSouslinBucketDSentence.{0}
 
+/-- Only the first of the two base systems is required to reach the GCH bound. -/
+theorem Coverage.exact_of_base_system (hg : GCH.{0}) (h₁ : ExistsBucketD1Witness) :
+    realisedRows.ncard = 304 ∧ ∀ r : Rank8, Coverage.Realised r ↔ r ∈ gchCandidates := by
+  have hw := Coverage.smallDegree_realised (ch_of_gch hg) h₁
+  exact ⟨(Coverage.core_exact hg).mpr hw, fun _ ↦ Coverage.realised_iff hg hw⟩
+
 /-- The joint hypotheses give precisely the 304 profiles on the GCH list. -/
 theorem Coverage.joint_exact
     (h : GCH.{0} ∧ ExistsHigherSouslinTrees123 ∧ ExistsBucketD1Witness ∧ ExistsBucketD2Witness) :
     realisedRows.ncard = 304 ∧ ∀ r : Rank8, Coverage.Realised r ↔ r ∈ gchCandidates := by
-  obtain ⟨hg, ht, h₁, h₂⟩ := h
-  exact ⟨Coverage.core_exact hg ht h₁ h₂, fun _ ↦ Coverage.realised_iff hg ht h₁ h₂⟩
+  exact Coverage.exact_of_base_system h.1 h.2.2.1
 
+assert_standard_axioms Coverage.exact_of_base_system
 assert_standard_axioms gchAndHigherSouslinTrees123AndBucketDConsistentWithZFC
 assert_standard_axioms Coverage.joint_exact
 

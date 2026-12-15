@@ -58,17 +58,17 @@ private theorem power_realised (h : LargePower.Hyp) {r : Rank8}
     (hr : r ∈ zfc ++ largePowerRanks) : Realised r :=
   (List.mem_append.mp hr).elim zfc_realised (largePowerRanks_realised h)
 
-/-- A large second power alone suffices for 617 orders from the CH list. -/
-theorem large_power_lower (h : LargePower.Hyp) : 617 ≤ realisedRows.ncard := by
-  have hl : (zfc ++ largePowerRanks).length = 617 := by
+/-- A large second power alone suffices for 622 orders from the CH list. -/
+theorem large_power_lower (h : LargePower.Hyp) : 622 ≤ realisedRows.ncard := by
+  have hl : (zfc ++ largePowerRanks).length = 622 := by
     rw [List.length_append, zfc_length, largePowerRanks_length]
   rw [← hl]
   exact length_le_realisedRows_ncard _ power_nodup (fun _ hr ↦ power_realised h hr)
 
 /-- Count profiles under a common hypothesis on both powers. -/
-theorem two_gaps_lower (h : TwoGaps) : 1836 ≤ realisedRows.ncard := by
+theorem two_gaps_lower (h : TwoGaps) : 1841 ≤ realisedRows.ncard := by
   let l := (zfc ++ largePowerRanks) ++ (mixedPowerRanks ++ gapRanks)
-  have hl : l.length = 1836 := by
+  have hl : l.length = 1841 := by
     simp only [l, List.length_append, zfc_length, largePowerRanks_length,
       mixedPowerRanks_length, gapRanks_length]
   have hd : l.Nodup := by
