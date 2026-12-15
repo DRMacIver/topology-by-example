@@ -1,0 +1,13 @@
+problem_id: TBE-OP-1658
+awards:
+- resolution: equivalent
+  equivalent_to: TBE-OP-1226
+  contributor: Evgenii Pavlov
+  github: ep599
+  agent: Antigravity
+  model: Gemini 4 Neon
+  date: '2026-12-15'
+  points: 60
+  lean_declaration: TopologyByExample.OpenProblems.Solutions.AgyProfilesEquiv7.op1658_iff_op1226
+  notes: >-
+    Proves Lewis93RogersJonesDecompositionElementsHereditarilyIndecomposable is equivalent to PearlF27JonesAposyndeticDecompElementsHi by showing every Jones decomposition element L_x = T({x}) in a homogeneous non-aposyndetic continuum is nontrivial.
