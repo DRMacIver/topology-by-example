@@ -22,7 +22,7 @@ and [connected, locally path connected spaces are path connected](../../../theor
 $\pi_1(X, x_X)$ does not depend on the base point; write it $\pi_1(X)$. The proof is in four steps.
 
 *Step 1: $\pi_1(X)$ is finitely presented for every $X \in \mathcal{K}$.* By
-[the homotopy groups of the factors](homotopy-group-factors.md), $\pi_1(X) \cong \pi_1(|K|)$ for
+[the homotopy groups of the factors](homotopy-group-factors.md), $\pi_1(X) \cong \pi_1(|K(P)|)$ for
 the realisation $|K(P)|$ of the order complex $K(P)$ of a finite partial order $P$. This
 complex is a finite simplicial complex, and the fundamental group of a finite simplicial complex is
 finitely presented at every point: the path component of a point $w$ is the realisation of a

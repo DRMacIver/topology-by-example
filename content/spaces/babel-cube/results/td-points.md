@@ -39,4 +39,4 @@ Every nonempty finite T₀ space $X$ has a closed point: choose $a \in X$ with $
 minimal under inclusion; for $b \in \overline{\{a\}}$ minimality gives
 $\overline{\{b\}} = \overline{\{a\}}$, so $a$ and $b$ have the same open neighbourhoods and
 $b = a$. So some points of $\mathcal{B}$ have all their coordinates closed, and their singletons
-are locally closed; the singletons of [other points are not](../t-d.md).
+are locally closed, while the singletons of [some other points are not](../t-d.md).

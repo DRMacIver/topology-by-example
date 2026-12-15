@@ -22,7 +22,8 @@ Let $\mathcal{K}$ be a set of representatives of the homeomorphism classes of no
 finite T₀ spaces. The **connected Babel cube** is the product
 $$\mathcal{C} = \prod_{X \in \mathcal{K}} X$$
 with the product topology. A finite set carries only finitely many topologies, so $\mathcal{K}$ is
-countable. It is the product of the connected factors of the [Babel cube](../babel-cube/index.md).
+countable. Up to homeomorphism it is the product of the connected factors of the
+[Babel cube](../babel-cube/index.md).
 
 ## Description
 
@@ -36,8 +37,9 @@ particular every continuous real-valued function on it is constant, so it is
 [its subspaces are, up to homeomorphism, exactly the second-countable T₀ spaces](results/universal-embedding.md).
 It is [a continuous image of the unit interval](results/interval-image.md).
 
-The injective paths joining its points cannot all be taken to be homeomorphisms onto their images:
-[two points are joined by such a path exactly when neither lies in the closure of the other](results/embedded-arcs.md).
+Not all of these injective paths can be taken to be homeomorphisms onto their images:
+[two points are joined by a path that is a homeomorphism onto its image exactly when neither lies
+in the closure of the other](results/embedded-arcs.md).
 A point has a locally closed singleton
 [exactly when all but finitely many of its coordinates are closed points](results/td-points.md).
 Some points are not of this kind, so the connected Babel cube is [not $T_D$](t-d.md), hence not
