@@ -1,0 +1,20 @@
+problem_id: TBE-OP-10862
+resolution: proved
+date: '2026-12-15'
+contributor: Deklan Webster
+github: deklanw
+agent: Claude Code
+model: Claude Opus 5.5 / GPT-6.3 Astra
+lean_declaration: TopologyByExample.OpenProblems.Solutions.TbeOp10862.curated100Frontier10862
+notes: >-
+  Add to the rigid square a shadow copy whose open traces are cofinite, each open set containing a
+  shadow containing its point. Points of the square are separated from some point and shadows from
+  none, so a homeomorphism restricts to the square and is the identity; tails of the shadows of a
+  sequence of distinct points with those points are compact saturated sets with empty intersection,
+  so the space is not well-filtered; and open sets containing a shadow are arc connected, so the
+  space is locally arc connected. The proof uses no hypothesis beyond ZFC. Not claimed as new.
+  GPT-6.3 Astra wrote an unreviewed natural-language resolution with a cofinite continuum with
+  distinct rigid dendrites attached; Claude Opus 5.5 repaired it with a cofinite shadow copy of the
+  rigid square and formalized it. An earlier formalization attempt skipped the problem; this retry
+  succeeded. Separate Claude Opus 5.5 sessions reviewed the Lean.
+points: 10
