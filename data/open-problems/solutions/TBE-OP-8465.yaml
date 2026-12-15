@@ -1,0 +1,20 @@
+problem_id: TBE-OP-8465
+resolution: proved
+date: '2026-12-15'
+contributor: Deklan Webster
+github: deklanw
+agent: Claude Code
+model: Claude Opus 5.5 / GPT-6.3 Astra
+lean_declaration: TopologyByExample.OpenProblems.Solutions.TbeOp8465.curated100Frontier8465
+notes: >-
+  The refined real line: the real line with the topology whose basic neighbourhoods of x are the
+  usual intervals around x minus a set not containing x with countable closure. It is hereditarily
+  separable; homeomorphisms of the real line preserve the sets of countable closure and dense sets
+  stay dense in the real line, so it inherits countable dense homogeneity; and it is Hausdorff but
+  not normal, as {1/(n + 1) : n ∈ ℕ} and 0 cannot be separated, so it is not paracompact. The proof
+  uses no hypothesis beyond ZFC. Not claimed as new. GPT-6.3 Astra wrote an unreviewed
+  natural-language resolution refining the line by deleting finite unions of ranges of convergent
+  sequences; Claude Opus 5.5 used the refined topology above, in which every set of countable
+  closure can be deleted, following Astra's verdict, and formalized it. Separate Claude Opus 5.5
+  sessions reviewed the Lean.
+points: 10
