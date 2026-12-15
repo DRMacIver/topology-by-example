@@ -72,6 +72,7 @@ from ..open_problems import (
     extract_lean_declaration_source,
     format_agent_prompt,
     load_open_problems_catalogue,
+    SIDE_LABELS,
 )
 from ..problem_links import consequences, link_proofs, negate, read_links
 from .check import PageScan, check_output, scan_text
@@ -689,7 +690,8 @@ class Site:
         if self.catalogue and cat_cfg == 'auto' and self.lean_dir:
             names = {p.id: p.lean_name for p in self.catalogue.problems}
             report = read_links(names, (d for _, d in self.lean_decl.values()))
-            records = {s.problem_id: s.resolution for s in self.catalogue.solutions}
+            records = {p.id: p.solution.resolution for p in self.catalogue.problems
+                       if p.solution is not None}
             self.answer_proofs = link_proofs(report)
             for hub in consequences(report, records)['hubs']:
                 self.answer_paths[hub['id']] = hub['if_proved']
@@ -719,6 +721,8 @@ class Site:
         self.env.filters["words"] = lambda k: _NUMBER_WORDS.get(k, str(k))
         # the open-problems catalogue's informal notation (``X_i``, ``2^{aleph_0}``): render.notation_html
         self.env.filters["notation"] = notation_html
+        # what an open-problem award establishes ("consistent_not" → "Negation consistent with ZFC")
+        self.env.filters["side_label"] = lambda side: SIDE_LABELS.get(side, side)
         self.env.filters["notation_text"] = notation_text
 
     def __getstate__(self) -> dict:
@@ -4241,7 +4245,10 @@ class Site:
                 "tyl": p.logical_type,
                 "p": p.provenance,
                 "pl": p.provenance_label,
-                "st": p.status,
+                # filters treat half-solved problems as open and merged ones as closed
+                "st": "solved" if p.is_solved else "open",
+                "state": p.state,
+                "stl": p.status_label,
                 "au": ", ".join(p.origin_authors),
                 "src": p.source_id,
                 "ln": p.short_lean_name,

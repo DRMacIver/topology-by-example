@@ -10,3 +10,4 @@ notes: >-
   A scattered T1 space is totally disconnected, and in a totally disconnected linearly ordered
   space a non-connected interval [x, y] is split by a clopen initial segment, so the space is
   totally separated.
+points: 10

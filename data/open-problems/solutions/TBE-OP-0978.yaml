@@ -16,3 +16,5 @@ notes: >-
   Forcing.chIndependentOfZFC. The proof was written by Gemini for this statement;
   this record was added by Claude Code (Claude Opus 5.5), which noticed that the
   declaration settles this catalogue entry. Not claimed as new.
+side: consistent_not
+points: 30

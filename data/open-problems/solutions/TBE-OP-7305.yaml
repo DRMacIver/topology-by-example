@@ -14,3 +14,4 @@ notes: >
   generates an open sigma-compact (hence regular Lindelof, hence paracompact) subgroup `H`, and the
   group is the disjoint union of the open left cosets of `H`. Reusable theorem in
   `TopologyByExample.Theorems.LocallyCompactGroup`.
+points: 30

@@ -1,0 +1,15 @@
+problem_id: TBE-OP-9480
+resolution: disproved
+date: '2026-12-14'
+contributor: Evgenii Pavlov
+github: ep599
+agent: Codex
+model: GPT-6
+lean_declaration: TopologyByExample.OpenProblems.Solutions.CompactLayers.op9480
+points: 10
+notes: >-
+  Restrict the σ-locally finite base to opens with compact closure. Once the
+  first finitely many layers cover such a closure, delete the closure from all
+  later layers. This makes the refinement locally finite without losing
+  coverage. Compactness allows each piece to be split finitely to refine any
+  prescribed open cover.

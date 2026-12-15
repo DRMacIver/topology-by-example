@@ -12,3 +12,4 @@ notes: >-
   monotone sequence, so countably many neighbourhoods of a point contain a common interval around
   it. A Hausdorff P-space is zero-dimensional, hence totally separated and totally disconnected. A
   totally disconnected space has the empty set as a countable dispersion set.
+points: 10

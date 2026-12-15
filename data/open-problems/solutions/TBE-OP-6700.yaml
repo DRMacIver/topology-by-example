@@ -10,3 +10,4 @@ notes: >-
   A countable T₁ space of finite lists of words with one extra point has the empty list as a
   dispersion point. The shift swaps the empty list and the extra point and has no fixed point.
   For metric examples see Gutek (1988) and Dijkstra (2006).
+points: 180
