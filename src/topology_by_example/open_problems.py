@@ -701,6 +701,26 @@ def _load_source_citations(repo_root: Path) -> dict[str, SourceCitation]:
     return citations
 
 
+SOLUTION_KEYS = frozenset({
+    "problem_id", "resolution", "date", "contributor", "github", "agent", "model",
+    "lean_declaration", "forcing_declaration", "pr_url", "notes", "points", "points_waived",
+    "side", "equivalent_to", "negated",
+    # Legacy keys present in early records; read by nothing.
+    "resolved", "answer", "lean_file", "references",
+})
+BONUS_KEYS = frozenset({
+    "id", "contributor", "github", "agent", "model", "points", "date", "problem_ids", "note",
+})
+
+
+def _reject_unknown_keys(entry: dict[str, Any], allowed: frozenset[str], source: str) -> None:
+    if extra := sorted(str(k) for k in entry if k not in allowed):
+        raise ValueError(
+            f"{source}: unknown key(s) {extra}, which would be silently ignored; "
+            f"allowed keys: {sorted(allowed)}"
+        )
+
+
 def _parse_solution_entry(
     entry: Any,
     *,
@@ -711,6 +731,7 @@ def _parse_solution_entry(
     """Parse one award mapping. ``seen_ids`` (when given) rejects a second record for a problem."""
     if not isinstance(entry, dict):
         raise ValueError(f"{source}: expected a YAML mapping")
+    _reject_unknown_keys(entry, SOLUTION_KEYS, source)
     pid = str(entry.get("problem_id") or expected_pid or "").strip()
     res = str(entry.get("resolution") or "").strip()
     date = str(entry.get("date") or "").strip()
@@ -850,6 +871,7 @@ def default_bonuses_path(solutions_path: Path | None) -> Path | None:
 def parse_bonus(raw: Any, *, source: str, expected_id: str) -> BonusEvent:
     if not isinstance(raw, dict):
         raise ValueError(f"{source}: expected a YAML mapping")
+    _reject_unknown_keys(raw, BONUS_KEYS, source)
     bid = str(raw.get("id") or expected_id).strip()
     if bid != expected_id:
         raise ValueError(f"{source}: id {bid!r} does not match filename stem {expected_id!r}")
