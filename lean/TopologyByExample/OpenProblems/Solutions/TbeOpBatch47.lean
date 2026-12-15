@@ -19,7 +19,10 @@ import TopologyByExample.OpenProblems.FrontierMined.Curated100Shard06
 /-!
 # Batch 47: Fixed-point property via the rational comb and large cofinite open extension
 
-Resolves 15 frontier-mined open problems in ZFC:
+Proves 15 frontier-mined open problems in ZFC. Twelve are recorded from this module (`TBE-OP-8233`,
+`8377`, `8378`, `8380`, `8435`, `8504`, `8915`, `8922`, `8923`, `8975`, `9040` and `9576`); `8753`,
+`9330` and `8581` are already recorded from earlier proofs, so the theorems here are alternative
+proofs of them.
 * 14 proofs (`TBE-OP-8233`, `8377`, `8378`, `8380`, `8435`, `8504`, `8753`, `8915`, `8922`,
   `8923`, `8975`, `9040`, `9330`, `9576`) via `RationalComb := {(x, y) ∈ [0, 1]² | x = 0 ∨ y ∈ ℚ}`,
   a separable metrizable (hence regular, completely regular, perfectly normal, fully normal,

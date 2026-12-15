@@ -1,0 +1,11 @@
+problem_id: TBE-OP-8552
+contributor: David R. MacIver
+github: DRMacIver
+agent: Antigravity
+model: Gemini 4 Neon
+date: 2026-12-14
+points: 10
+resolution: proved
+lean_declaration: TopologyByExample.OpenProblems.Solutions.Batch49.tbe_op_8552
+notes: >-
+  HedgehogCone (CarvalhoRodriguesDowkerPSpace ⊕ ℕ) is completely regular, has the fixed-point property (base is zero-dimensional hence totally disconnected), and is not countably metacompact (closed slice embeds the Carvalho-Rodrigues Dowker P-space).
