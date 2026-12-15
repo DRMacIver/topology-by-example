@@ -33,38 +33,14 @@ private theorem no_lindelof : ¬LindelofSpace X := not_lindelof Index
 private theorem no_ccc :
     ¬∀ S : Set (Set X), (∀ s ∈ S, IsOpen s ∧ s.Nonempty) → S.PairwiseDisjoint id → S.Countable :=
   not_ccc Index
-private theorem tree_size : Cardinal.mk X = 2 ^ Cardinal.continuum := by
-  rw [cardinality]
-  unfold Index
-  rw [Cardinal.mk_prod, Cardinal.mk_set, Cardinal.mk_real]
-  rw [Cardinal.lift_id, Cardinal.lift_id]
-  exact Cardinal.mul_eq_right (Cardinal.aleph0_lt_continuum.le.trans (Cardinal.cantor _).le)
-    (Cardinal.cantor _).le (Cardinal.aleph0_pos.trans Cardinal.aleph0_lt_continuum).ne'
+private theorem tree_size : Cardinal.mk X = 2 ^ Cardinal.continuum := realPowerset_cardinality
 
 private theorem tree_realcompact : RealcompactSpace X :=
   realcompactSpace_of_submetrizableSpace_of_completelyRegularSpace_of_mk_le_two_pow_continuum
     tree_size.le
 
-private theorem no_small_weight : ¬WeightAtMostContinuum X := by
-  intro h
-  obtain ⟨B, hb, hc⟩ := h.out
-  let f : Set ℝ → X := fun s ↦ [(((0 : ℝ), s), ((0 : ℝ), s), 0)]
-  let S := Set.range f
-  have hrow : ∀ x ∈ S, row x ≤ 1 := by rintro _ ⟨s, rfl⟩; exact Nat.le_refl 1
-  have choose_basic (s : Set ℝ) : ∃ V ∈ B, f s ∈ V ∧ V ⊆ (S \ {f s})ᶜ :=
-    hb.exists_subset_of_mem_open (by simp)
-      (isClosed_of_bounded 1 (S := S \ {f s}) fun x hx ↦ hrow x hx.1).isOpen_compl
-  choose V hv hm hsub using choose_basic
-  have hi : Function.Injective (fun s ↦ (⟨V s, hv s⟩ : B)) := by
-    intro s t e
-    have e' : V s = V t := congrArg Subtype.val e
-    have eq : f s = f t := by
-      by_contra ne
-      exact hsub t (e' ▸ hm s) ⟨Set.mem_range_self _, ne⟩
-    exact congrArg (fun x : Index × Index × ℕ ↦ x.1.2) (List.cons.inj eq).1
-  have hh := (Cardinal.mk_le_of_injective hi).trans hc
-  rw [Cardinal.mk_set, Cardinal.mk_real] at hh
-  exact (Cardinal.cantor _).not_ge hh
+private theorem no_small_weight : ¬WeightAtMostContinuum X :=
+  realPowerset_not_weightAtMostContinuum
 
 private theorem has_rigid : RigidSpace X := inferInstance
 

@@ -14,3 +14,4 @@ notes: >
   circle, minimal finite model of S^2) is finite (hence Noetherian), simply connected (covered by
   two contractible open charts with path-connected intersection), and not contractible (no beat
   points, so `{t | H(t, .) = id}` is clopen in `[0, 1]`).
+points: 10

@@ -12,3 +12,4 @@ notes: >-
   the point without reaching it). A linearly ordered space is regular, and a regular P-space is
   zero-dimensional. Claude Fable 5.2 wrote the proof and Claude Opus 5.5 reviewed the mathematics
   and the Lean independently.
+points: 20

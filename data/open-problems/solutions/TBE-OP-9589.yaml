@@ -10,3 +10,4 @@ notes: >-
   Without an injective convergent sequence, every path has finite image by sequential
   compactness of the interval. Every continuous real function is constant on that image and
   hence on the whole path-connected space.
+points: 20

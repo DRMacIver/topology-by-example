@@ -2,11 +2,15 @@
 
 import hashlib
 import importlib.util
+from functools import cache
 import json
 from pathlib import Path
 
 import pytest
-from topology_by_example.content import load_content
+from topology_by_example.content import load_content as _load_content
+
+#: the real content, loaded once for this file
+load_content = cache(_load_content)
 
 spec = importlib.util.spec_from_file_location(
     "study_certificate_bundle",

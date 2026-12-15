@@ -11,3 +11,4 @@ notes: >-
   any open set containing a point contains its whole component. Thus the
   components form a locally finite basis, and every open set also has open
   complement.
+points: 60

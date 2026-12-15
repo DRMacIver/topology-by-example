@@ -1,0 +1,15 @@
+problem_id: TBE-OP-8811
+resolution: proved
+date: '2026-12-14'
+contributor: Evgenii Pavlov
+github: ep599
+agent: Codex
+model: GPT-6
+lean_declaration: TopologyByExample.OpenProblems.Solutions.WellOrderTails.op8811
+notes: >-
+  Adjoin a last point to the countable ordinals and use the topology of
+  principal tails starting below that point. The last point is in the closure
+  of the old points but of no countable subset of them. Countable
+  intersections of open sets stay open. Every subset is compact by its least
+  element and the specialization order gives rigidity.
+points: 10
