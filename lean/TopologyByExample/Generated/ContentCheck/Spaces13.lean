@@ -223,6 +223,7 @@ public import TopologyByExample.Theorems.LocalHomotopy
 public import TopologyByExample.Theorems.LocalMoreBoundary
 public import TopologyByExample.Theorems.LocalMorePlanks
 public import TopologyByExample.Theorems.LocalOrder
+public import TopologyByExample.Theorems.LocalOrderHomology
 public import TopologyByExample.Theorems.LocalProperties
 public import TopologyByExample.Theorems.LowerSetTopology
 public import TopologyByExample.Theorems.ManifoldArcs
@@ -2218,6 +2219,9 @@ example : TopologyByExample.CWComplexSpace TopologyByExample.RealProjectivePlane
 -- real-projective-plane: dim-at-most-one = false
 example : ¬(TopologyByExample.DimAtMostOneSpace TopologyByExample.RealProjectivePlane) :=
     TopologyByExample.PolishSpaces.realProjectivePlane_not_dimAtMostOne
+-- real-projective-plane: embeddable-in-euclidean-space = true
+example : TopologyByExample.EuclideanEmbeddable TopologyByExample.RealProjectivePlane :=
+    TopologyByExample.RealProjectivePlane.euclideanEmbeddable
 -- real-projective-plane: finite-dimensional = true
 example : TopologyByExample.FiniteDimensionalSpace TopologyByExample.RealProjectivePlane :=
     TopologyByExample.PolishSpaces.realProjectivePlane_finiteDimensional

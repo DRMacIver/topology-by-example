@@ -48,6 +48,9 @@ public import TopologyByExample.Spaces.CompactHausdorffBatch6ZfcEdF
 public import TopologyByExample.Spaces.CompactHausdorffBatch7Track1
 public import TopologyByExample.Spaces.ConcentricCircles
 public import TopologyByExample.Spaces.EulerComponents
+public import TopologyByExample.Spaces.FiniteSupportCocountable
+public import TopologyByExample.Spaces.FiniteSupportExtension
+public import TopologyByExample.Spaces.FiniteSupportPaths
 public import TopologyByExample.Spaces.GenericLuzinSelection
 public import TopologyByExample.Spaces.HewittBands
 public import TopologyByExample.Spaces.KannanBranches
@@ -55,6 +58,7 @@ public import TopologyByExample.Spaces.LargeBlockTrees
 public import TopologyByExample.Spaces.OpenSpectrum
 public import TopologyByExample.Spaces.RigidCozero
 public import TopologyByExample.Spaces.StarMetrization
+public import TopologyByExample.Spaces.UltraconnectedSupports
 public import TopologyByExample.Theorems.AbelianSummands
 public import TopologyByExample.Theorems.AlexandrovSpaces
 public import TopologyByExample.Theorems.AlmostDisjointFamily
@@ -258,6 +262,7 @@ public import TopologyByExample.Theorems.LocalArcBasics
 public import TopologyByExample.Theorems.LocalCharacter
 public import TopologyByExample.Theorems.LocalHomotopy
 public import TopologyByExample.Theorems.LocalOrder
+public import TopologyByExample.Theorems.LocalOrderHomology
 public import TopologyByExample.Theorems.LocalProperties
 public import TopologyByExample.Theorems.LocalSeparation
 public import TopologyByExample.Theorems.LocallyCompactCompression
@@ -326,6 +331,7 @@ public import TopologyByExample.Theorems.PiCharacterTransfers
 public import TopologyByExample.Theorems.PlaneBaire
 public import TopologyByExample.Theorems.PlaneClosedCover
 public import TopologyByExample.Theorems.PointGames
+public import TopologyByExample.Theorems.PointStrategies
 public import TopologyByExample.Theorems.PointTests
 public import TopologyByExample.Theorems.PointwiseSeparation
 public import TopologyByExample.Theorems.PolishBiconnectedDispersion
@@ -352,6 +358,7 @@ public import TopologyByExample.Theorems.PunctiformActions
 public import TopologyByExample.Theorems.PuncturedPlane
 public import TopologyByExample.Theorems.QuasiSoberCompactOpenBasis
 public import TopologyByExample.Theorems.RadialMore
+public import TopologyByExample.Theorems.RadialTests
 public import TopologyByExample.Theorems.Realcompact
 public import TopologyByExample.Theorems.ReciprocalSubsets
 public import TopologyByExample.Theorems.RefinementSequences
@@ -426,6 +433,7 @@ public import TopologyByExample.Theorems.UniformSmallPaths
 public import TopologyByExample.Theorems.UniqueArcs
 public import TopologyByExample.Theorems.UniqueSequentialLimits
 public import TopologyByExample.Theorems.UniqueTranslations
+public import TopologyByExample.Theorems.VectorOrbits
 public import TopologyByExample.Theorems.WGroupEmbeddings
 public import TopologyByExample.Theorems.WeakOnePoint
 public import TopologyByExample.Theorems.WeakPPoints
@@ -1999,6 +2007,13 @@ assert_standard_axioms TopologyByExample.HomeoGroups.finite_orbits_of_finite_exc
 -- finite-sorgenfrey-powers-closed-gdelta: Closed G-delta sets in finite Sorgenfrey powers
 noncomputable example := @TopologyByExample.SorgenfreyPower.isGδ_closed_fin
 assert_standard_axioms TopologyByExample.SorgenfreyPower.isGδ_closed_fin
+-- finite-support-extension-congruence: Homeomorphisms extend over finite support extensions
+noncomputable example := @TopologyByExample.FiniteSupportExtension.congr
+assert_standard_axioms TopologyByExample.FiniteSupportExtension.congr
+-- finite-support-extension-ultraconnected: Finite support extensions are ultraconnected
+example (X : Type u) [TopologicalSpace X] :
+    ((TopologyByExample.UltraconnectedSpace (TopologyByExample.FiniteSupportExtension X))) :=
+    TopologyByExample.FiniteSupportExtension.ultraconnected
 -- finite-t0-implies-scattered: Finite T₀ spaces are scattered
 example (X : Type u) [TopologicalSpace X] [Finite X] [T0Space X] :
     TopologyByExample.ScatteredSpace X :=
@@ -2189,6 +2204,9 @@ example (X : Type u) [TopologicalSpace X] [TopologyByExample.HomogeneousSpace X]
 example (X : Type u) [TopologicalSpace X] [TopologyByExample.HomogeneousSpace X] [SigmaCompactSpace X] [T2Space X] [BaireSpace X] :
     LocallyCompactSpace X :=
     TopologyByExample.PolishSpaces.homogeneous_sigmaCompact_t2_baire_locallyCompact
+-- homology-injection-by-compact-subsets: Testing injectivity on homology by maps on compact subsets
+noncomputable example := @TopologyByExample.CompactReturns.injective
+assert_standard_axioms TopologyByExample.CompactReturns.injective
 -- hyperconnected-finite-dimensional-implies-countable-extent: Finite-dimensional hyperconnected spaces have countable extent
 example (X : Type u) [TopologicalSpace X] [PreirreducibleSpace X] [TopologyByExample.FiniteDimensionalSpace X] :
     ∀ s : Set X, ¬ s.Countable → ∃ x, AccPt x (𝓟 s) :=
@@ -2526,6 +2544,14 @@ example (X : Type u) [TopologicalSpace X] (h1 : TopologyByExample.CoverGames.Win
 example (X : Type u) [TopologicalSpace X] (h1 : TopologyByExample.CoverGames.Wins .compact .one .current X) :
     TopologyByExample.CoverGames.Wins .compact .one .history X :=
     TopologyByExample.CoverGames.Wins.strategic h1
+-- markov-rothberger-implies-omega-rothberger: Markov Rothberger spaces are $\omega$-Rothberger
+example (X : Type u) [TopologicalSpace X] (h1 : TopologyByExample.CoverGames.Wins .point .one .current X) :
+    TopologyByExample.CoverGames.Wins .omega .one .sequence X :=
+    TopologyByExample.CoverGames.omega_of_markovRothberger h1
+-- markov-rothberger-implies-sigma-compact: Markov Rothberger spaces are $\sigma$-compact
+example (X : Type u) [TopologicalSpace X] (h1 : TopologyByExample.CoverGames.Wins .point .one .current X) :
+    SigmaCompactSpace X :=
+    TopologyByExample.CoverGames.sigmaCompact_of_markovRothberger h1
 -- mathias-analytic-partition: Mathias's analytic partition theorem
 noncomputable example := @TopologyByExample.Mathias.analytic_or_coanalytic_homogeneous
 assert_standard_axioms TopologyByExample.Mathias.analytic_or_coanalytic_homogeneous
@@ -2837,6 +2863,9 @@ example (X : Type u) [TopologicalSpace X] :
 example (X : Type u) [TopologicalSpace X] (h1 : TopologyByExample.LocalHomotopy.OpenComponents (X)) [TotallyDisconnectedSpace X] :
     DiscreteTopology X :=
     Classical.byContradiction (@TopologyByExample.ForbiddenTriples.a2_2 _ _ h1 inferInstance)
+-- open-cover-torsion-free-homology: Torsion-free homology of an open union with vanishing positive homology on the overlap
+noncomputable example := @TopologyByExample.LocalOrderHomology.union
+assert_standard_axioms TopologyByExample.LocalOrderHomology.union
 -- open-embedding-locally-arc-connected: Local arc connectedness is inherited along open embeddings
 noncomputable example := @TopologyByExample.locallyArcConnectedSpace_of_isOpenEmbedding
 assert_standard_axioms TopologyByExample.locallyArcConnectedSpace_of_isOpenEmbedding
@@ -3513,6 +3542,9 @@ assert_standard_axioms TopologyByExample.CompactHausdorff.pseudoIntersectionNumb
 example (X : Type u) [TopologicalSpace X] [TopologicalSpace.PseudoMetrizableSpace X] :
     TopologyByExample.SigmaLocallyFiniteBase X :=
     TopologyByExample.sigmaLocallyFiniteBase_of_pseudoMetrizableSpace
+-- pseudoradial-one-exception: Pseudoradiality with at most one nonisolated point
+noncomputable example := @TopologyByExample.radial_of_single_exception
+assert_standard_axioms TopologyByExample.radial_of_single_exception
 -- r0-van-douwen-d-space-implies-t1: Every $R_0$ D-space is $T_1$
 example (X : Type u) [TopologicalSpace X] [R0Space X] (h2 : TopologyByExample.VanDouwenDSpace (X)) :
     T1Space X :=
@@ -3525,6 +3557,10 @@ example (X : Type u) [TopologicalSpace X] [TopologyByExample.RationallyAcyclicSp
 example (X : Type u) [TopologicalSpace X] [TopologyByExample.RealVectorTopologySpace X] :
     TopologyByExample.LocallyArcConnectedSpace X :=
     TopologyByExample.locallyArcConnected_of_vector
+-- real-tvs-topology-implies-strongly-locally-homogeneous: Real topological vector spaces are strongly locally homogeneous
+example (X : Type u) [TopologicalSpace X] [TopologyByExample.RealVectorTopologySpace X] :
+    TopologyByExample.StronglyLocallyHomogeneousSpace X :=
+    TopologyByExample.RealVectorTopologySpace.slh
 -- realcompactification-evaluation-criterion: Identifying a realcompactification by real functions
 noncomputable example := @TopologyByExample.HewittRealcompactification.homeomorph
 assert_standard_axioms TopologyByExample.HewittRealcompactification.homeomorph
@@ -4324,6 +4360,9 @@ example (X : Type u) [TopologicalSpace X] :
 example (X : Type u) [TopologicalSpace X] [TopologyByExample.UniquelyHomogeneousSpace X] [TopologyByExample.AdmitsTopologicalGroupStructure X] :
     TopologyByExample.CompactOpenHomeoGroup X :=
     TopologyByExample.compactOpenHomeoGroup_of_unique_group
+-- vector-directional-regularization: Regularising a scalar function along a line
+noncomputable example := @TopologyByExample.RealVectorTopologySpace.regularize
+assert_standard_axioms TopologyByExample.RealVectorTopologySpace.regularize
 -- w-space-implies-frechet-urysohn: Every $W$-space is Fréchet–Urysohn
 example (X : Type u) [TopologicalSpace X] [TopologyByExample.WSpace X] :
     FrechetUrysohnSpace X :=

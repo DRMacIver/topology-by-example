@@ -51,6 +51,9 @@ public import TopologyByExample.Spaces.ErdosMonotone
 public import TopologyByExample.Spaces.ErdosNonSigmaCompact
 public import TopologyByExample.Spaces.ErdosProfile
 public import TopologyByExample.Spaces.EulerComponents
+public import TopologyByExample.Spaces.FiniteSupportCocountable
+public import TopologyByExample.Spaces.FiniteSupportExtension
+public import TopologyByExample.Spaces.FiniteSupportPaths
 public import TopologyByExample.Spaces.FourteenRealSubsets
 public import TopologyByExample.Spaces.GoodDowker
 public import TopologyByExample.Spaces.IncidenceChain
@@ -64,9 +67,11 @@ public import TopologyByExample.Spaces.NovakPair
 public import TopologyByExample.Spaces.NovakProperties
 public import TopologyByExample.Spaces.OpenSpectrum
 public import TopologyByExample.Spaces.OrbitPairs
+public import TopologyByExample.Spaces.RadialCubes
 public import TopologyByExample.Spaces.StoneCechNaturals
 public import TopologyByExample.Spaces.TodorcevicStrongS
 public import TopologyByExample.Spaces.TwoPoleExtension
+public import TopologyByExample.Spaces.UltraconnectedSupports
 public import TopologyByExample.Spaces.VanMill.General
 public import TopologyByExample.Theorems.AbelianMinimal
 public import TopologyByExample.Theorems.AbelianOrbitFinite
@@ -346,6 +351,7 @@ public import TopologyByExample.Theorems.PerfectlyNormalSigmaBasis
 public import TopologyByExample.Theorems.PiBases
 public import TopologyByExample.Theorems.PiCharacterTransfers
 public import TopologyByExample.Theorems.PointGames
+public import TopologyByExample.Theorems.PointStrategies
 public import TopologyByExample.Theorems.PointTests
 public import TopologyByExample.Theorems.PointwiseHSpace
 public import TopologyByExample.Theorems.PointwiseSeparation
@@ -696,6 +702,10 @@ example (X : Type u) [TopologicalSpace X] [TopologyByExample.AnticompactSpace X]
 example (X : Type u) [TopologicalSpace X] [TopologyByExample.AnticompactSpace X] :
     ¬(TopologyByExample.HasNontrivialConvergentSequence X) :=
     TopologyByExample.not_hasNontrivialConvergentSequence_of_anticompactSpace
+-- anticompact-k1-implies-alexandrov: Anticompact k₁-spaces are Alexandrov
+example (X : Type u) [TopologicalSpace X] [TopologyByExample.AnticompactSpace X] [CompactlyCoherentSpace X] :
+    AlexandrovDiscrete X :=
+    TopologyByExample.alexandrov_of_anticompact_k1
 -- anticompact-locally-arc-connected-implies-discrete: Every anticompact locally arc connected space is discrete
 example (X : Type u) [TopologicalSpace X] [TopologyByExample.AnticompactSpace X] [TopologyByExample.LocallyArcConnectedSpace X] :
     DiscreteTopology X :=
@@ -2044,6 +2054,13 @@ example (X : Type u) [TopologicalSpace X] [Finite X] :
 example (X : Type u) [TopologicalSpace X] [Finite X] :
     TopologyByExample.WellFilteredSpace X :=
     TopologyByExample.finite_wellFilteredSpace
+-- finite-set-collapse-by-homotopy: Moving a finite set to a basepoint by homotopy
+noncomputable example := @TopologyByExample.FiniteSupportExtension.collapse
+assert_standard_axioms TopologyByExample.FiniteSupportExtension.collapse
+-- finite-support-extension-trivial-first-homology: Finite support extensions reflect trivial first homology for normal T₁ path connected LC spaces
+example (X : Type u) [TopologicalSpace X] [Nonempty X] :
+    ((T1Space X) → (NormalSpace X) → (TopologyByExample.PathPreconnectedSpace X) → (LocallyContractibleSpace (X)) → (TopologyByExample.TrivialFirstHomologySpace (TopologyByExample.FiniteSupportExtension X)) → (TopologyByExample.TrivialFirstHomologySpace X)) :=
+    fun ht hn hp ↦ by let := ht; let := hn; let := hp; exact TopologyByExample.FiniteSupportExtension.trivialFirst
 -- finite-t1-implies-linearly-orderable: Every finite T₁ space is linearly orderable
 example (X : Type u) [TopologicalSpace X] [Finite X] [T1Space X] :
     ∃ o : LinearOrder X, @OrderTopology X _ o.toPreorder :=
@@ -2651,6 +2668,9 @@ example (X : Type u) [TopologicalSpace X] (h1 : TopologyByExample.CoverGames.Win
 example (X : Type u) [TopologicalSpace X] (h1 : TopologyByExample.CoverGames.Wins .point .fin .current X) :
     TopologyByExample.CoverGames.Wins .point .fin .two X :=
     TopologyByExample.CoverGames.Wins.two h1
+-- markov-rothberger-point-targets: Point targets for the Rothberger game
+noncomputable example := @TopologyByExample.CoverGames.pointTargets
+assert_standard_axioms TopologyByExample.CoverGames.pointTargets
 -- menger-not-hurewicz-real-example: A Menger non-Hurewicz real set of size d
 noncomputable example := @TopologyByExample.ScaleSets.exists_real_menger_not_hurewicz_cardinal_d
 assert_standard_axioms TopologyByExample.ScaleSets.exists_real_menger_not_hurewicz_cardinal_d
@@ -3825,6 +3845,9 @@ example (X : Type u) [TopologicalSpace X] [TopologyByExample.SequentiallyDiscret
 example (X : Type u) [TopologicalSpace X] [TopologyByExample.ShrinkingSpace X] :
     TopologyByExample.CountablyParacompactSpace X :=
     TopologyByExample.countablyParacompact_of_shrinking
+-- sierpinski-powers-pseudoradial: Powers of the Sierpiński space are pseudoradial
+noncomputable example := @TopologyByExample.pseudo_sierpinski_power
+assert_standard_axioms TopologyByExample.pseudo_sierpinski_power
 -- sierpinski-theorem: Sierpiński's theorem on countable partitions of continua
 noncomputable example := @IsPreconnected.subsingleton_setOf_inter_nonempty
 assert_standard_axioms IsPreconnected.subsingleton_setOf_inter_nonempty
@@ -4565,6 +4588,10 @@ assert_standard_axioms TopologyByExample.CutMore.vector
 example (X : Type u) [TopologicalSpace X] [TopologyByExample.WSpace X] [TopologyByExample.LocallyCountableSpace X] :
     FirstCountableTopology X :=
     TopologyByExample.WSpace.of_locally_countable
+-- weak-hausdorff-contains-beta-nat-implies-not-pseudoradial: A pseudoradial weak Hausdorff space cannot contain $\beta\mathbb N$
+example (X : Type u) [TopologicalSpace X] [TopologyByExample.WeakHausdorffSpace X] [TopologyByExample.ContainsBetaNat X] :
+    ¬(TopologyByExample.RadialMore.Pseudo X) :=
+    TopologyByExample.not_pseudo_of_beta
 -- weakly-contractible-from-compact-subsets: Weak contractibility from contractions on compact sets
 noncomputable example := @TopologyByExample.LocalHomotopy.weakContractible_of_compact_subsets
 assert_standard_axioms TopologyByExample.LocalHomotopy.weakContractible_of_compact_subsets

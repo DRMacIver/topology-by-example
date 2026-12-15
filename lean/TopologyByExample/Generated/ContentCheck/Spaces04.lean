@@ -53,6 +53,8 @@ public import TopologyByExample.Spaces.DuncanSpace
 public import TopologyByExample.Spaces.FiniteRSWProfile
 public import TopologyByExample.Spaces.FiniteRSWSum
 public import TopologyByExample.Spaces.FiniteSupportCocountable
+public import TopologyByExample.Spaces.FiniteSupportExtension
+public import TopologyByExample.Spaces.FiniteSupportPaths
 public import TopologyByExample.Spaces.FranklinRajagopalanPowerNormal
 public import TopologyByExample.Spaces.FranklinRajagopalanSums
 public import TopologyByExample.Spaces.FreeUltrafilterTopology
@@ -89,6 +91,7 @@ public import TopologyByExample.Spaces.PolishInterlaceExamples
 public import TopologyByExample.Spaces.PuncturedFedorchuk
 public import TopologyByExample.Spaces.RationalSequence
 public import TopologyByExample.Spaces.RationalSequenceCompactification
+public import TopologyByExample.Spaces.RealProjectivePlane
 public import TopologyByExample.Spaces.RightOrderOmegaOneTailSpaces
 public import TopologyByExample.Spaces.RigidCompactCombAttachment
 public import TopologyByExample.Spaces.RigidContinuumCube
@@ -98,6 +101,7 @@ public import TopologyByExample.Spaces.Sphere
 public import TopologyByExample.Spaces.StationaryGraphQuotients
 public import TopologyByExample.Spaces.SwingleProfiles
 public import TopologyByExample.Spaces.TwoLimitLattice
+public import TopologyByExample.Spaces.UltraconnectedSupports
 public import TopologyByExample.Spaces.UltrafilterCofinite
 public import TopologyByExample.Theorems.AlexandrovSpaces
 public import TopologyByExample.Theorems.ArcConnectedness
@@ -961,6 +965,11 @@ example : Nonempty TopologyByExample.FiniteSupportExtension.CocountableReals :=
     inferInstance
 -- Condition nontrivial of finite-support-extension-cocountable-reals
 example : Nontrivial TopologyByExample.FiniteSupportExtension.CocountableReals :=
+    inferInstance
+-- finite-support-extension-real-projective-plane
+noncomputable example : TopologicalSpace (TopologyByExample.FiniteSupportExtension (TopologyByExample.RealProjectivePlane)) := inferInstance
+-- Condition nonempty of finite-support-extension-real-projective-plane
+example : Nonempty (TopologyByExample.FiniteSupportExtension (TopologyByExample.RealProjectivePlane)) :=
     inferInstance
 -- fort-two-to-c
 noncomputable example : TopologicalSpace TopologyByExample.FortTwoToC.Space := inferInstance

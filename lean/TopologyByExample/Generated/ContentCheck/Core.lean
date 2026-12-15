@@ -56,6 +56,9 @@ public import TopologyByExample.Operators.Wedge
 public import TopologyByExample.Spaces.CompactHausdorffBatch10NSVGammaN
 public import TopologyByExample.Spaces.CompactHausdorffBatch13SuslinNSV
 public import TopologyByExample.Spaces.ConcentricCircles
+public import TopologyByExample.Spaces.FiniteSupportCocountable
+public import TopologyByExample.Spaces.FiniteSupportExtension
+public import TopologyByExample.Spaces.FiniteSupportPaths
 public import TopologyByExample.Spaces.OpenSpectrum
 public import TopologyByExample.Spaces.TwoPoleExtension
 public import TopologyByExample.Theorems.AlexandrovSpaces
@@ -3037,6 +3040,10 @@ example (X : Type u) [TopologicalSpace X] :
 -- countable-power
 example (X : Type u) [TopologicalSpace X] :
     TopologicalSpace (ℕ → X) :=
+    inferInstance
+-- finite-support-extension
+example (X : Type u) [TopologicalSpace X] :
+    TopologicalSpace (TopologyByExample.FiniteSupportExtension X) :=
     inferInstance
 -- indiscrete-loop-blowup
 example (X : Type u) [TopologicalSpace X] :

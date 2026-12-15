@@ -49,6 +49,9 @@ public import TopologyByExample.Spaces.ErdosNormTopology
 public import TopologyByExample.Spaces.ErdosProfile
 public import TopologyByExample.Spaces.EulerComponents
 public import TopologyByExample.Spaces.FewMapsLimits
+public import TopologyByExample.Spaces.FiniteSupportCocountable
+public import TopologyByExample.Spaces.FiniteSupportExtension
+public import TopologyByExample.Spaces.FiniteSupportPaths
 public import TopologyByExample.Spaces.GoodDowker
 public import TopologyByExample.Spaces.KnasterKuratowskiFan
 public import TopologyByExample.Spaces.LargeBlockTrees
@@ -62,7 +65,9 @@ public import TopologyByExample.Spaces.PuncturedFanUltrafilterAttachment
 public import TopologyByExample.Spaces.RationalsPower
 public import TopologyByExample.Spaces.RealExtensions
 public import TopologyByExample.Spaces.RigidBouquetPlane
+public import TopologyByExample.Spaces.SingularToronto
 public import TopologyByExample.Spaces.TwoPoleExtension
+public import TopologyByExample.Spaces.UltraconnectedSupports
 public import TopologyByExample.Theorems.AbelianCog
 public import TopologyByExample.Theorems.AbelianOpenOrbits
 public import TopologyByExample.Theorems.AbelianSummands
@@ -781,6 +786,9 @@ assert_standard_axioms TopologyByExample.clopen_countable_shrinking_refinement
 example (X : Type u) [TopologicalSpace X] (h1 : ∃ s : Set X, IsClosed s ∧ IsDiscrete s ∧ Cardinal.continuum ≤ Cardinal.mk s) :
     TopologyByExample.HasClosedPoint X :=
     TopologyByExample.SizeTwoGapResolutions.hasClosedPoint_of_closedDiscreteContinuum h1
+-- closed-discrete-cover-radially-closed: Radial closedness from a countable closed discrete cover
+noncomputable example := @TopologyByExample.chainClosed_of_countable_closed_cover
+assert_standard_axioms TopologyByExample.chainClosed_of_countable_closed_cover
 -- closed-discrete-edge-of-deleted-product: A closed discrete edge in a deleted product
 noncomputable example := @TopologyByExample.isClosed_isDiscrete_deletedProduct_edge
 assert_standard_axioms TopologyByExample.isClosed_isDiscrete_deletedProduct_edge
@@ -1819,6 +1827,16 @@ example (X : Type u) [TopologicalSpace X] [Finite X] :
 example (X : Type u) [TopologicalSpace X] [Finite X] :
     SecondCountableTopology X :=
     inferInstance
+-- finite-support-extension-homology: The inclusion in a finite support extension is injective on homology under local contractibility conditions
+noncomputable example := @TopologyByExample.FiniteSupportExtension.injective
+assert_standard_axioms TopologyByExample.FiniteSupportExtension.injective
+-- finite-support-extension-open-embedding: The original space is open in its finite support extension
+noncomputable example := @TopologyByExample.FiniteSupportExtension.isOpenEmbedding_base
+assert_standard_axioms TopologyByExample.FiniteSupportExtension.isOpenEmbedding_base
+-- finite-support-extension-weakly-lindelof-discrete: The finite support extension of an uncountable discrete space is not weakly Lindelöf
+example (X : Type u) [TopologicalSpace X] :
+    ((DiscreteTopology X) → (TopologyByExample.WeaklyLindelofSpace (TopologyByExample.FiniteSupportExtension X)) → (Countable X)) :=
+    fun hd hw ↦ by let := hd; by_contra hc; exact TopologyByExample.FiniteSupportExtension.not_weaklyLindelof hc hw
 -- finite-support-kernel: A finite kernel for an uncountable family of finite sets
 noncomputable example := @TopologyByExample.finiteSupportKernel
 assert_standard_axioms TopologyByExample.finiteSupportKernel

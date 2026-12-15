@@ -67,6 +67,9 @@ public import TopologyByExample.Spaces.DomainFullT4
 public import TopologyByExample.Spaces.DomainTheorySpaces
 public import TopologyByExample.Spaces.DoubledDiscreteReals
 public import TopologyByExample.Spaces.DuncanSpace
+public import TopologyByExample.Spaces.FiniteSupportCocountable
+public import TopologyByExample.Spaces.FiniteSupportExtension
+public import TopologyByExample.Spaces.FiniteSupportPaths
 public import TopologyByExample.Spaces.FitzpatrickZhouCdhMetric.CompactOpen
 public import TopologyByExample.Spaces.FranklinRajagopalanPowerNormal
 public import TopologyByExample.Spaces.FranklinRajagopalanSums
@@ -129,6 +132,7 @@ public import TopologyByExample.Spaces.SwingleProfiles
 public import TopologyByExample.Spaces.Telophase
 public import TopologyByExample.Spaces.ThomasPlank
 public import TopologyByExample.Spaces.TwoPoleExtension
+public import TopologyByExample.Spaces.UltraconnectedSupports
 public import TopologyByExample.Spaces.UltrafilterCorkscrewTreeSpaces
 public import TopologyByExample.Spaces.UnitInterval
 public import TopologyByExample.Spaces.WheelAdditionalProperties
@@ -268,6 +272,7 @@ public import TopologyByExample.Theorems.PortAdjunction
 public import TopologyByExample.Theorems.PowerGroups
 public import TopologyByExample.Theorems.ProdLex
 public import TopologyByExample.Theorems.PrueferPart01
+public import TopologyByExample.Theorems.PuncturedPlane
 public import TopologyByExample.Theorems.RadialMore
 public import TopologyByExample.Theorems.RayExtensions
 public import TopologyByExample.Theorems.RealCardinalities
@@ -907,6 +912,11 @@ example : T2Space TopologyByExample.OpenProblemLiteratureSpaces.DowVanMillExtrem
 -- Condition nonempty of dow-van-mill-extremally-disconnected-dowker
 example : Nonempty TopologyByExample.OpenProblemLiteratureSpaces.DowVanMillExtremallyDisconnectedDowker :=
     by nonempty_of_literal (TopologyByExample.OpenProblemLiteratureSpaces.dowVanMillEDDowker_not_countablyParacompact)
+-- finite-support-extension-integer-punctured-plane
+noncomputable example : TopologicalSpace (TopologyByExample.FiniteSupportExtension (TopologyByExample.IntegerPuncturedPlane.Space)) := inferInstance
+-- Condition nonempty of finite-support-extension-integer-punctured-plane
+example : Nonempty (TopologyByExample.FiniteSupportExtension (TopologyByExample.IntegerPuncturedPlane.Space)) :=
+    inferInstance
 -- fitzpatrick-zhou-cdh-non-polish-metric
 noncomputable example : TopologicalSpace TopologyByExample.OpenProblemLiteratureSpaces.FitzpatrickZhouCdhNonPolishMetric := inferInstance
 -- Case 1 of fitzpatrick-zhou-cdh-non-polish-metric/cardinality-c: ch → cardinality-c = true

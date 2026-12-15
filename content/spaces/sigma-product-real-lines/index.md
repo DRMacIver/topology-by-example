@@ -21,7 +21,8 @@ of the product of copies of the usual real line indexed by $\mathbb R$.
 
 ## Description
 
-Under pointwise addition this is a [topological group](admits-topological-group-structure.md).
+Under pointwise addition and scalar multiplication this is a
+[real topological vector space](real-tvs-topology.md).
 Countable supports give a winning strategy in the [proximal game](proximal.md).
 Yet a countable family of nonempty open sets can never serve as a
 [local $\pi$-base at zero](countable-pi-character.md).

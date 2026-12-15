@@ -54,6 +54,9 @@ public import TopologyByExample.Spaces.ConcentricCircles
 public import TopologyByExample.Spaces.ContinuumCubeProducts
 public import TopologyByExample.Spaces.CountableRank
 public import TopologyByExample.Spaces.EulerComponents
+public import TopologyByExample.Spaces.FiniteSupportCocountable
+public import TopologyByExample.Spaces.FiniteSupportExtension
+public import TopologyByExample.Spaces.FiniteSupportPaths
 public import TopologyByExample.Spaces.LargeBlockTrees
 public import TopologyByExample.Spaces.MisraPart01
 public import TopologyByExample.Spaces.MisraPart03
@@ -73,6 +76,7 @@ public import TopologyByExample.Spaces.Sierpinski
 public import TopologyByExample.Spaces.StarMetrization
 public import TopologyByExample.Spaces.TodorcevicStrongS
 public import TopologyByExample.Spaces.TwoPoleExtension
+public import TopologyByExample.Spaces.UltraconnectedSupports
 public import TopologyByExample.Theorems.AbelianSummands
 public import TopologyByExample.Theorems.AlexandrovSpaces
 public import TopologyByExample.Theorems.AlmostDisjointFamily
@@ -320,6 +324,7 @@ public import TopologyByExample.Theorems.LocalArcCardinality
 public import TopologyByExample.Theorems.LocalCountabilityObstructions
 public import TopologyByExample.Theorems.LocalHomotopy
 public import TopologyByExample.Theorems.LocalOrder
+public import TopologyByExample.Theorems.LocalOrderHomology
 public import TopologyByExample.Theorems.LocalProperties
 public import TopologyByExample.Theorems.LocallyCompactRemainderMetacompact
 public import TopologyByExample.Theorems.LocallyConnectedOrder
@@ -489,6 +494,7 @@ public import TopologyByExample.Theorems.UniformCone
 public import TopologyByExample.Theorems.UniformConeCompact
 public import TopologyByExample.Theorems.UniformConeCovering
 public import TopologyByExample.Theorems.UniqueSequentialLimits
+public import TopologyByExample.Theorems.VectorOrbits
 public import TopologyByExample.Theorems.WeakSeparationSum
 public import TopologyByExample.Theorems.WeakSphere
 public import TopologyByExample.Theorems.WeaklyLindelof
@@ -1248,6 +1254,9 @@ example (X : Type u) [TopologicalSpace X] [CompactSpace X] [T2Space X] :
 example (X : Type u) [TopologicalSpace X] [CompactSpace X] [T2Space X] [TopologyByExample.ScatteredSpace X] [FirstCountableTopology X] :
     Countable X :=
     TopologyByExample.CompactHausdorff.compact_t2_scattered_firstCountable_countable
+-- compact-test-torsion-free-homology: Testing torsion-freeness of integral homology on subspaces containing compact sets
+noncomputable example := @TopologyByExample.LocalOrderHomology.compact_test
+assert_standard_axioms TopologyByExample.LocalOrderHomology.compact_test
 -- compact-ultraconnected-implies-sequentially-compact: Compact ultraconnected spaces are sequentially compact
 example (X : Type u) [TopologicalSpace X] [CompactSpace X] [TopologyByExample.UltraconnectedSpace X] :
     SeqCompactSpace X :=
@@ -1848,6 +1857,17 @@ example (X : Type u) [TopologicalSpace X] [Finite X] :
 example (X : Type u) [TopologicalSpace X] [Finite X] :
     TopologyByExample.TorontoSpace X :=
     TopologyByExample.TorontoSpace.of_finite
+-- finite-support-extension-compact-subsets: A compact subset of a finite support extension meets only finitely many vertices
+noncomputable example := @TopologyByExample.FiniteSupportExtension.finite_vertices
+assert_standard_axioms TopologyByExample.FiniteSupportExtension.finite_vertices
+-- finite-support-extension-finitely-generated-homology: Finite support extensions reflect finitely generated total homology for normal T₁ path connected LC spaces
+example (X : Type u) [TopologicalSpace X] [Nonempty X] :
+    ((T1Space X) → (NormalSpace X) → (TopologyByExample.PathPreconnectedSpace X) → (LocallyContractibleSpace (X)) → (TopologyByExample.FinitelyGeneratedHomologySpace (TopologyByExample.FiniteSupportExtension X)) → (TopologyByExample.FinitelyGeneratedHomologySpace X)) :=
+    fun ht hn hp ↦ by let := ht; let := hn; let := hp; exact TopologyByExample.FiniteSupportExtension.fg
+-- finite-support-extension-torsion-free-homology: Finite support extensions reflect torsion-free homology for normal T₁ path connected LC spaces
+example (X : Type u) [TopologicalSpace X] [Nonempty X] :
+    ((T1Space X) → (NormalSpace X) → (TopologyByExample.PathPreconnectedSpace X) → (LocallyContractibleSpace (X)) → (TopologyByExample.TorsionFreeHomologySpace (TopologyByExample.FiniteSupportExtension X)) → (TopologyByExample.TorsionFreeHomologySpace X)) :=
+    fun ht hn hp ↦ by let := ht; let := hn; let := hp; exact TopologyByExample.FiniteSupportExtension.torsionFree
 -- finite-t2-implies-dyadic: Finite Hausdorff spaces are dyadic
 example (X : Type u) [TopologicalSpace X] [Finite X] [T2Space X] :
     TopologyByExample.DyadicSpace X :=
@@ -2352,6 +2372,10 @@ example (X : Type u) [TopologicalSpace X] (h1 : TopologyByExample.LocalModels.Fi
 example (X : Type u) [TopologicalSpace X] (h1 : TopologyByExample.LocalModels.Charts X ℝ) :
     ¬(TopologyByExample.HasIsolatedPoint X) :=
     TopologyByExample.SatV3.not_hasIsolatedPoint_of_charts h1
+-- locally-orderable-implies-torsion-free-homology: Locally orderable spaces have torsion-free integral homology
+example (X : Type u) [TopologicalSpace X] [TopologyByExample.LocallyOrderableSpace X] :
+    TopologyByExample.TorsionFreeHomologySpace X :=
+    TopologyByExample.LocalOrderHomology.torsionFree
 -- locally-relatively-compact-implies-weakly-locally-compact: Locally relatively compact spaces are weakly locally compact
 example (X : Type u) [TopologicalSpace X] [TopologyByExample.LocallyRelativelyCompactSpace X] :
     WeaklyLocallyCompactSpace X :=
@@ -4266,6 +4290,9 @@ example (X : Type u) [TopologicalSpace X] [TopologyByExample.UniquelyHomogeneous
 example (X : Type u) [TopologicalSpace X] [T25Space X] :
     T2Space X :=
     inferInstance
+-- vector-scalar-displacement: Homeomorphisms by displacement in one direction
+noncomputable example := @TopologyByExample.RealVectorTopologySpace.bump
+assert_standard_axioms TopologyByExample.RealVectorTopologySpace.bump
 -- weak-hausdorff-implies-t1: Weak Hausdorff spaces are T₁
 example (X : Type u) [TopologicalSpace X] [TopologyByExample.WeakHausdorffSpace X] :
     T1Space X :=

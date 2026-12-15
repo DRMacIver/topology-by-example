@@ -293,6 +293,7 @@ public import TopologyByExample.Theorems.PseudoProperties
 public import TopologyByExample.Theorems.RadialCountablyMetacompact
 public import TopologyByExample.Theorems.RadialMetricArcs
 public import TopologyByExample.Theorems.RadialMore
+public import TopologyByExample.Theorems.RadialTests
 public import TopologyByExample.Theorems.RayExtensions
 public import TopologyByExample.Theorems.RealCardinalities
 public import TopologyByExample.Theorems.RealLineIllustrations
@@ -1805,6 +1806,9 @@ example : TopologyByExample.HasFocalPoint TopologyByExample.FiniteSupportScott.S
 -- finite-support-scott: k2-space = false
 example : ¬(CompactlyGeneratedSpace TopologyByExample.FiniteSupportScott.Space) :=
     TopologyByExample.FiniteSupportScott.not_k2
+-- finite-support-scott: pseudoradial = false
+example : ¬(TopologyByExample.RadialMore.Pseudo TopologyByExample.FiniteSupportScott.Space) :=
+    TopologyByExample.FiniteSupportScott.not_pseudo
 -- finite-support-scott: scott = true
 example : TopologyByExample.ScottTopologySpace TopologyByExample.FiniteSupportScott.Space :=
     TopologyByExample.FiniteSupportScott.scott

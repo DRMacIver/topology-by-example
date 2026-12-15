@@ -60,11 +60,16 @@ public import TopologyByExample.Spaces.DeletedOrdinalProperties
 public import TopologyByExample.Spaces.DeletedOrdinalSquare
 public import TopologyByExample.Spaces.DeletedTychonoffPlank
 public import TopologyByExample.Spaces.DiscreteNat
+public import TopologyByExample.Spaces.DiscreteReals
 public import TopologyByExample.Spaces.DiscreteSourceCardinalities
 public import TopologyByExample.Spaces.DispersionCardinality
 public import TopologyByExample.Spaces.DomainFullT4
 public import TopologyByExample.Spaces.DomainTheoryFrontierSpaces
+public import TopologyByExample.Spaces.FanTree
 public import TopologyByExample.Spaces.FiniteRealIntervalSums
+public import TopologyByExample.Spaces.FiniteSupportCocountable
+public import TopologyByExample.Spaces.FiniteSupportExtension
+public import TopologyByExample.Spaces.FiniteSupportPaths
 public import TopologyByExample.Spaces.FranklinRajagopalan
 public import TopologyByExample.Spaces.FranklinRajagopalanInitial
 public import TopologyByExample.Spaces.FranklinRajagopalanPowerNormal
@@ -90,6 +95,7 @@ public import TopologyByExample.Spaces.NovakCompleteNormal
 public import TopologyByExample.Spaces.NovakPair
 public import TopologyByExample.Spaces.NovakProperties
 public import TopologyByExample.Spaces.OmegaOne
+public import TopologyByExample.Spaces.OmegaOneOmegaTwoPSpace
 public import TopologyByExample.Spaces.OmegaOnePlusOne
 public import TopologyByExample.Spaces.OmegaOnePower
 public import TopologyByExample.Spaces.OpenLongRayUpper
@@ -121,8 +127,10 @@ public import TopologyByExample.Spaces.StoneanPairs
 public import TopologyByExample.Spaces.SuslinCantorCone
 public import TopologyByExample.Spaces.T1NonLocallyConnectedBiconnected
 public import TopologyByExample.Spaces.Telophase
+public import TopologyByExample.Spaces.ThomasPlank
 public import TopologyByExample.Spaces.TopologistsSineCurveChain
 public import TopologyByExample.Spaces.TsabanDSpace
+public import TopologyByExample.Spaces.UltraconnectedSupports
 public import TopologyByExample.Spaces.UltrafilterAttachment
 public import TopologyByExample.Spaces.UnitInterval
 public import TopologyByExample.Spaces.WheelAdditionalProperties
@@ -286,6 +294,7 @@ public import TopologyByExample.Theorems.PortAdjunction
 public import TopologyByExample.Theorems.ProdLex
 public import TopologyByExample.Theorems.PrueferPart01
 public import TopologyByExample.Theorems.RadialMore
+public import TopologyByExample.Theorems.RadialTests
 public import TopologyByExample.Theorems.RayExtensions
 public import TopologyByExample.Theorems.Realcompact
 public import TopologyByExample.Theorems.RearrangementNumber.Riemann
@@ -1242,6 +1251,38 @@ example : T2Space TopologyByExample.Spaces.DeletedFortCube.Space :=
 -- deleted-fort-cube: zero-dimensional = true
 example : ZeroDimensionalSpace TopologyByExample.Spaces.DeletedFortCube.Space :=
     TopologyByExample.Spaces.DeletedFortCube.zeroDimensionalSpace
+-- fan-block-tree
+noncomputable example : TopologicalSpace TopologyByExample.FanTree.Space := inferInstance
+-- fan-block-tree: alpha-4 = false
+example : ¬(TopologyByExample.Alpha.Space .four TopologyByExample.FanTree.Space) :=
+    TopologyByExample.FanTree.not_four
+-- fan-block-tree: countably-infinite = true
+example : Cardinal.mk TopologyByExample.FanTree.Space = Cardinal.aleph0 :=
+    TopologyByExample.FanTree.size
+-- fan-block-tree: locally-connected = false
+example : ¬(LocallyConnectedSpace TopologyByExample.FanTree.Space) :=
+    TopologyByExample.FanTree.not_locally_connected
+-- fan-block-tree: t1 = true
+example : T1Space TopologyByExample.FanTree.Space :=
+    inferInstance
+-- fan-block-tree: uniquely-homogeneous = true
+example : TopologyByExample.UniquelyHomogeneousSpace TopologyByExample.FanTree.Space :=
+    TopologyByExample.FanTree.unique
+-- Result fan-block-tree/translations: Every homeomorphism is a left translation
+noncomputable example := @TopologyByExample.FanTree.translations
+assert_standard_axioms TopologyByExample.FanTree.translations
+-- Result fan-block-tree/rows: Convergence along rows
+noncomputable example := @TopologyByExample.FanTree.tends
+assert_standard_axioms TopologyByExample.FanTree.tends
+-- Result fan-block-tree/diagonal: Closed diagonals in the fan at the identity
+noncomputable example := @TopologyByExample.FanTree.diagonal
+assert_standard_axioms TopologyByExample.FanTree.diagonal
+-- Condition nonempty of fan-block-tree
+example : Nonempty TopologyByExample.FanTree.Space :=
+    inferInstance
+-- Condition nontrivial of fan-block-tree
+example : Nontrivial TopologyByExample.FanTree.Space :=
+    inferInstance
 -- fedorchuk-77-conn
 noncomputable example (required_pos_continuum_2d_power_2d_aleph_2d_one : 2 ^ (Cardinal.aleph 1 : Cardinal.{0}) = Cardinal.continuum) (required_pos_splitting_2d_number_2d_aleph_2d_one : TopologyByExample.CardinalCharacteristics.splittingNumber = Cardinal.aleph 1) : TopologicalSpace (TopologyByExample.Fedorchuk77Conn.Space required_pos_splitting_2d_number_2d_aleph_2d_one required_pos_continuum_2d_power_2d_aleph_2d_one) := inferInstance
 -- fedorchuk-77-conn: cardinality-at-most-c = true
@@ -1312,6 +1353,11 @@ example (required_pos_diamond : TopologyByExample.OrdinalCombinatorics.Diamond) 
 -- Condition nontrivial of fedorchuk-cone-measure-algebra
 example (required_pos_diamond : TopologyByExample.OrdinalCombinatorics.Diamond) : Nontrivial (TopologyByExample.FedorchukConeMeasureAlgebra.Space required_pos_diamond) :=
     TopologyByExample.FedorchukConeMeasureAlgebra.nontrivial
+-- finite-support-extension-discrete-reals
+noncomputable example : TopologicalSpace (TopologyByExample.FiniteSupportExtension (WithDiscreteTopology ℝ)) := inferInstance
+-- Condition nonempty of finite-support-extension-discrete-reals
+example : Nonempty (TopologyByExample.FiniteSupportExtension (WithDiscreteTopology ℝ)) :=
+    inferInstance
 -- franklin-rajagopalan-initial-plus-naturals
 noncomputable example : TopologicalSpace (TopologyByExample.FranklinRajagopalanInitial ⊕ ℕ) := inferInstance
 -- homogeneous-cellularity-aleph-one
@@ -2482,6 +2528,29 @@ example : TopologicalSpace.SeparableSpace TopologyByExample.Spaces.TopologistsSi
 -- Condition nonempty of topologists-sine-curve-chain
 example : Nonempty TopologyByExample.Spaces.TopologistsSineCurveChain.Space :=
     by nonempty_of_literal (TopologyByExample.Spaces.TopologistsSineCurveChain.not_compact)
+-- two-cardinal-p-space
+noncomputable example : TopologicalSpace TopologyByExample.OmegaOneOmegaTwoPSpace := inferInstance
+-- two-cardinal-p-space: cardinality-at-most-2-to-c = true
+example : Cardinal.mk TopologyByExample.OmegaOneOmegaTwoPSpace ≤ 2 ^ Cardinal.continuum :=
+    TopologyByExample.OmegaOneOmegaTwoPSpace.card_le_two_pow_continuum
+-- two-cardinal-p-space: hereditarily-paracompact = true
+example : TopologyByExample.HereditarilyParacompactSpace TopologyByExample.OmegaOneOmegaTwoPSpace :=
+    TopologyByExample.OmegaOneOmegaTwoPSpace.hereditarilyParacompactSpace
+-- two-cardinal-p-space: p-space = true
+example : TopologyByExample.PSpace TopologyByExample.OmegaOneOmegaTwoPSpace :=
+    TopologyByExample.OmegaOneOmegaTwoPSpace.pSpace
+-- two-cardinal-p-space: pseudoradial = false
+example : ¬(TopologyByExample.RadialMore.Pseudo TopologyByExample.OmegaOneOmegaTwoPSpace) :=
+    TopologyByExample.OmegaOneOmegaTwoPSpace.not_pseudo
+-- two-cardinal-p-space: scattered = true
+example : TopologyByExample.ScatteredSpace TopologyByExample.OmegaOneOmegaTwoPSpace :=
+    TopologyByExample.OmegaOneOmegaTwoPSpace.scatteredSpace
+-- two-cardinal-p-space: t2 = true
+example : T2Space TopologyByExample.OmegaOneOmegaTwoPSpace :=
+    inferInstance
+-- Condition nonempty of two-cardinal-p-space
+example : Nonempty TopologyByExample.OmegaOneOmegaTwoPSpace :=
+    ⟨TopologyByExample.OmegaOneOmegaTwoPSpace.pt⟩
 -- ultrafilter-attachment-punctured-fan-naturals-power
 noncomputable example : TopologicalSpace TopologyByExample.UltrafilterCap.fanPower := inferInstance
 -- ultrafilter-attachment-punctured-fan-naturals-power: biconnected = true

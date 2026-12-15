@@ -555,6 +555,7 @@ public import TopologyByExample.Spaces.EverywhereDoubledLine
 public import TopologyByExample.Spaces.EulerComponents
 public import TopologyByExample.Spaces.ExtensionCardinality
 public import TopologyByExample.Spaces.FanCardinality
+public import TopologyByExample.Spaces.FanTree
 public import TopologyByExample.Spaces.FedorchukSpine
 public import TopologyByExample.Spaces.FilippovDisk
 public import TopologyByExample.Spaces.FewMapsLimits
@@ -855,6 +856,7 @@ public import TopologyByExample.Spaces.PuncturedFedorchuk
 public import TopologyByExample.Spaces.PuncturedInterval
 public import TopologyByExample.Spaces.PuncturedTori
 public import TopologyByExample.Spaces.RSWHomeoGroup
+public import TopologyByExample.Spaces.RadialCubes
 public import TopologyByExample.Spaces.RadialInterval
 public import TopologyByExample.Spaces.RadialMetric
 public import TopologyByExample.Spaces.RadialPlane
@@ -929,6 +931,7 @@ public import TopologyByExample.Spaces.SimpleProducts
 public import TopologyByExample.Spaces.SimplifiedArensSquare
 public import TopologyByExample.Spaces.SineCurves
 public import TopologyByExample.Spaces.SingleUltrafilter
+public import TopologyByExample.Spaces.SingularToronto
 public import TopologyByExample.Spaces.SmallFedorchuk
 public import TopologyByExample.Spaces.SolomonCovering
 public import TopologyByExample.Spaces.SolomonFamilies
@@ -995,6 +998,7 @@ public import TopologyByExample.Spaces.TwoPoleExtension
 public import TopologyByExample.Spaces.TychonoffCorkscrew
 public import TopologyByExample.Spaces.TychonoffCorkscrewBernsteinSpace
 public import TopologyByExample.Spaces.TychonoffPlank
+public import TopologyByExample.Spaces.UltraconnectedSupports
 public import TopologyByExample.Spaces.UltrafilterAttachment
 public import TopologyByExample.Spaces.UltrafilterCofinite
 public import TopologyByExample.Spaces.UltrafilterCorkscrewTreeSpaces
@@ -1706,6 +1710,7 @@ public import TopologyByExample.Theorems.LocalArcBasics
 public import TopologyByExample.Theorems.LocalArcCardinality
 public import TopologyByExample.Theorems.LocalCharacter
 public import TopologyByExample.Theorems.LocalInversion
+public import TopologyByExample.Theorems.LocalOrderHomology
 public import TopologyByExample.Theorems.LocalParovicenko
 public import TopologyByExample.Theorems.LocalReturn
 public import TopologyByExample.Theorems.LocallyCompactCompression
@@ -1984,6 +1989,7 @@ public import TopologyByExample.Theorems.PlaneSeparation
 public import TopologyByExample.Theorems.PlankDiscreteEdges
 public import TopologyByExample.Theorems.PlankNotNormal
 public import TopologyByExample.Theorems.PointAttachment
+public import TopologyByExample.Theorems.PointStrategies
 public import TopologyByExample.Theorems.PointTests
 public import TopologyByExample.Theorems.PointedClopenBackAndForth
 public import TopologyByExample.Theorems.PointedClopenCorrespondence
@@ -2025,6 +2031,7 @@ public import TopologyByExample.Theorems.RadialCountablyMetacompact
 public import TopologyByExample.Theorems.RadialGraph
 public import TopologyByExample.Theorems.RadialMetricArcs
 public import TopologyByExample.Theorems.RadialSequentiallyDiscrete
+public import TopologyByExample.Theorems.RadialTests
 public import TopologyByExample.Theorems.RayExtensions
 public import TopologyByExample.Theorems.RealCardinalities
 public import TopologyByExample.Theorems.RealEmbeddings
@@ -2112,6 +2119,7 @@ public import TopologyByExample.Theorems.SigmaLocallyFiniteBase
 public import TopologyByExample.Theorems.SigmaLocallyFiniteNormal
 public import TopologyByExample.Theorems.SigmaProductNormality
 public import TopologyByExample.Theorems.SigmaRelativelyCompact
+public import TopologyByExample.Theorems.SigmaVectors
 public import TopologyByExample.Theorems.SignSphereHomotopy
 public import TopologyByExample.Theorems.SimonTironiMooreExtension
 public import TopologyByExample.Theorems.SimpleClosedCurves
@@ -2283,6 +2291,7 @@ public import TopologyByExample.Theorems.UniqueTranslations
 public import TopologyByExample.Theorems.UniversalDendriteNonRigid
 public import TopologyByExample.Theorems.UpperMetacompactness
 public import TopologyByExample.Theorems.UpperPlaneMetacompactExamples
+public import TopologyByExample.Theorems.VectorOrbits
 public import TopologyByExample.Theorems.VidnyanszkyCoanalyticInduction
 public import TopologyByExample.Theorems.WGroupEmbeddings
 public import TopologyByExample.Theorems.WarsawCircleHomology

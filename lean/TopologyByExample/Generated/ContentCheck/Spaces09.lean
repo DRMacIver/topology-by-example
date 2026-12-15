@@ -131,6 +131,7 @@ public import TopologyByExample.Spaces.RightOrderOmegaOneTailSpaces
 public import TopologyByExample.Spaces.RigidContinuumCube
 public import TopologyByExample.Spaces.RigidDendrite
 public import TopologyByExample.Spaces.SequentialFan
+public import TopologyByExample.Spaces.SingularToronto
 public import TopologyByExample.Spaces.Sphere
 public import TopologyByExample.Spaces.SplitIntervalPseudoArc
 public import TopologyByExample.Spaces.T1NonLocallyConnectedBiconnected
@@ -157,6 +158,7 @@ public import TopologyByExample.Theorems.CantorDoubleLimits
 public import TopologyByExample.Theorems.CardinalityOnlyMainClosures
 public import TopologyByExample.Theorems.CauchySequenceCompletion
 public import TopologyByExample.Theorems.ClopenPiBaseObstruction
+public import TopologyByExample.Theorems.ClosedRetracts
 public import TopologyByExample.Theorems.ClosedSetMetricCollapse
 public import TopologyByExample.Theorems.CocountableTopology
 public import TopologyByExample.Theorems.CofiniteTopology
@@ -167,6 +169,7 @@ public import TopologyByExample.Theorems.CompactHausdorffProperties
 public import TopologyByExample.Theorems.CompactParacompactProfiles
 public import TopologyByExample.Theorems.CompactPathlessCone
 public import TopologyByExample.Theorems.CompactnessVariants
+public import TopologyByExample.Theorems.CompleteProperties
 public import TopologyByExample.Theorems.CompletelyNormalCoherent
 public import TopologyByExample.Theorems.ConeIntegers
 public import TopologyByExample.Theorems.Connectedness
@@ -289,6 +292,7 @@ public import TopologyByExample.Theorems.SeqCompactProduct
 public import TopologyByExample.Theorems.SequentialInverseLimit
 public import TopologyByExample.Theorems.SigmaDiscreteBase
 public import TopologyByExample.Theorems.SigmaLocallyFiniteBase
+public import TopologyByExample.Theorems.SigmaVectors
 public import TopologyByExample.Theorems.SingularHomologyMayerVietoris
 public import TopologyByExample.Theorems.SlitCompletion
 public import TopologyByExample.Theorems.SmallCardinalities
@@ -2479,17 +2483,43 @@ example : Nontrivial TopologyByExample.SigmaCompactUniformUltrafilterOmegaOne :=
     TopologyByExample.SigmaCompactUniformUltrafilterOmegaOne.nontrivial
 -- sigma-product-real-lines
 noncomputable example : TopologicalSpace (↥(TopologyByExample.PointGames.sigmaGroup ℝ)) := inferInstance
--- sigma-product-real-lines: admits-topological-group-structure = true
-example : TopologyByExample.AdmitsTopologicalGroupStructure (↥(TopologyByExample.PointGames.sigmaGroup ℝ)) :=
-    TopologyByExample.PolishSpaces.admitsTopologicalGroupStructure_of_addGroup
 -- sigma-product-real-lines: countable-pi-character = false
 example : ¬(TopologyByExample.CountablePiCharacter (↥(TopologyByExample.PointGames.sigmaGroup ℝ))) :=
     TopologyByExample.PointGames.sigma_not_piCharacter
+-- sigma-product-real-lines: dieudonne-complete = false
+example : ¬(TopologyByExample.DieudonneCompleteSpace (↥(TopologyByExample.PointGames.sigmaGroup ℝ))) :=
+    TopologyByExample.PointGames.sigma_not_dieudonne
 -- sigma-product-real-lines: proximal = true
 example : TopologyByExample.ProximalSpace (↥(TopologyByExample.PointGames.sigmaGroup ℝ)) :=
     TopologyByExample.PointGames.sigma_proximal
+-- sigma-product-real-lines: real-tvs-topology = true
+example : TopologyByExample.RealVectorTopologySpace (↥(TopologyByExample.PointGames.sigmaGroup ℝ)) :=
+    TopologyByExample.PointGames.sigma_vector
+-- Result sigma-product-real-lines/countable-support-cube: A closed countably compact noncompact cube
+noncomputable example := @TopologyByExample.PointGames.sigma_cube_properties
+assert_standard_axioms TopologyByExample.PointGames.sigma_cube_properties
 -- Condition nonempty of sigma-product-real-lines
 example : Nonempty (↥(TopologyByExample.PointGames.sigmaGroup ℝ)) :=
+    inferInstance
+-- singular-toronto
+noncomputable example : TopologicalSpace TopologyByExample.SingularToronto.Space := inferInstance
+-- singular-toronto: countable-sets-closed = true
+example : TopologyByExample.CountableSetsClosed TopologyByExample.SingularToronto.Space :=
+    TopologyByExample.SingularToronto.countable_closed
+-- singular-toronto: pseudoradial = false
+example : ¬(TopologyByExample.RadialMore.Pseudo TopologyByExample.SingularToronto.Space) :=
+    TopologyByExample.SingularToronto.not_pseudo
+-- singular-toronto: toronto = true
+example : TopologyByExample.TorontoSpace TopologyByExample.SingularToronto.Space :=
+    TopologyByExample.SingularToronto.toronto
+-- Result singular-toronto/cardinality: Cardinality of the union of the layers
+noncomputable example := @TopologyByExample.SingularToronto.size
+assert_standard_axioms TopologyByExample.SingularToronto.size
+-- Condition nonempty of singular-toronto
+example : Nonempty TopologyByExample.SingularToronto.Space :=
+    inferInstance
+-- Condition nontrivial of singular-toronto
+example : Nontrivial TopologyByExample.SingularToronto.Space :=
     inferInstance
 -- smyth-powerdomain-rationals
 noncomputable example : TopologicalSpace (TopologyByExample.SmythPowerdomain ℚ) := inferInstance

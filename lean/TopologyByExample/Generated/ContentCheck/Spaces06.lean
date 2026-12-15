@@ -116,6 +116,7 @@ public import TopologyByExample.Spaces.PolishInterlace
 public import TopologyByExample.Spaces.PolishInterlaceExamples
 public import TopologyByExample.Spaces.PsiSpaceFrechetGroup
 public import TopologyByExample.Spaces.RSWPol
+public import TopologyByExample.Spaces.RadialCubes
 public import TopologyByExample.Spaces.RationalErdosDimension
 public import TopologyByExample.Spaces.RationalSequence
 public import TopologyByExample.Spaces.RationalSequenceCompactification
@@ -2483,6 +2484,23 @@ example (required_pos_ch : Cardinal.continuum.{0} = Cardinal.aleph 1) : Nonempty
 -- Condition nontrivial of kunen-ch-corson-cube
 example (required_pos_ch : Cardinal.continuum.{0} = Cardinal.aleph 1) : Nontrivial (TopologyByExample.KunenChCorsonCube.Space required_pos_ch) :=
     TopologyByExample.KunenChCorsonCube.nontrivial
+-- large-cantor-cube
+noncomputable example : TopologicalSpace TopologyByExample.LargeCantorCube.Space := inferInstance
+-- large-cantor-cube: density-at-most-c = false
+example : ¬(TopologyByExample.Cardinals.density TopologyByExample.LargeCantorCube.Space ≤ Cardinal.continuum) :=
+    TopologyByExample.LargeCantorCube.large_density
+-- large-cantor-cube: dyadic = true
+example : TopologyByExample.DyadicSpace TopologyByExample.LargeCantorCube.Space :=
+    TopologyByExample.LargeCantorCube.dyadic
+-- Result large-cantor-cube/cardinality: Cardinality
+noncomputable example := @TopologyByExample.LargeCantorCube.size
+assert_standard_axioms TopologyByExample.LargeCantorCube.size
+-- Condition nonempty of large-cantor-cube
+example : Nonempty TopologyByExample.LargeCantorCube.Space :=
+    inferInstance
+-- Condition nontrivial of large-cantor-cube
+example : Nontrivial TopologyByExample.LargeCantorCube.Space :=
+    inferInstance
 -- long-circle
 noncomputable example : TopologicalSpace (OnePoint TopologyByExample.OpenLongRay) := inferInstance
 -- long-circle: arc-connected = true

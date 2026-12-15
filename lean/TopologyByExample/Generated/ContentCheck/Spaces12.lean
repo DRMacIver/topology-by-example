@@ -93,6 +93,7 @@ public import TopologyByExample.Spaces.OpenNatIndiscreteLoopCircle
 public import TopologyByExample.Spaces.OpenNatIndiscreteLoopCube
 public import TopologyByExample.Spaces.OrbitPairs
 public import TopologyByExample.Spaces.ParacompactCantorChains
+public import TopologyByExample.Spaces.RadialCubes
 public import TopologyByExample.Spaces.RationalIntervalsUpperSetSpace
 public import TopologyByExample.Spaces.ReverseNatExtensionOmegaOne
 public import TopologyByExample.Spaces.RightOrderOmegaOneTailSpaces
@@ -2616,6 +2617,9 @@ example : TopologyByExample.ContainsBetaNat TopologyByExample.SierpinskiPower.Sp
 -- sierpinski-continuum-power: d-space = true
 example : TopologyByExample.DSpace TopologyByExample.SierpinskiPower.Space :=
     TopologyByExample.SierpinskiPower.dSpace
+-- sierpinski-continuum-power: pseudoradial = true
+example : TopologyByExample.RadialMore.Pseudo TopologyByExample.SierpinskiPower.Space :=
+    TopologyByExample.SierpinskiPower.pseudoradial
 -- Condition nonempty of sierpinski-continuum-power
 example : Nonempty TopologyByExample.SierpinskiPower.Space :=
     inferInstance
