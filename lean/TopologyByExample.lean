@@ -60,9 +60,12 @@ public import TopologyByExample.Cardinals.FiniteProfile
 public import TopologyByExample.Cardinals.FiniteProfileBounds
 public import TopologyByExample.Cardinals.FiniteProfileCheck
 public import TopologyByExample.Cardinals.FiniteProfileElementary
+public import TopologyByExample.Cardinals.FiniteProfileGrid
 public import TopologyByExample.Cardinals.FiniteProfileIndiscrete
 public import TopologyByExample.Cardinals.FiniteProfileOrders
 public import TopologyByExample.Cardinals.FiniteProfilePresentation
+public import TopologyByExample.Cardinals.FiniteProfileRanked
+public import TopologyByExample.Cardinals.FiniteProfileSigns
 public import TopologyByExample.Cardinals.FiniteProfileTables
 public import TopologyByExample.Cardinals.GapSums
 public import TopologyByExample.Cardinals.GapUnion

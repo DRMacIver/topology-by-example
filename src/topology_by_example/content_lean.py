@@ -1059,7 +1059,7 @@ def render_content_files(
             extra_mathlib=[f"TopologyByExample.Cardinals.{name}" for name in
                            ("Bases", "Bridges", "CountableExtent", "CountableSpread", "Density",
                             "FiniteProfileElementary", "FiniteProfileIndiscrete", "FiniteProfileOrders",
-                            "FiniteProfilePresentation", "Qualitative", "Sizes")],
+                            "FiniteProfilePresentation", "FiniteProfileSigns", "Qualitative", "Sizes")],
         )
 
     root_imports = "\n".join(f"public import {m}" for m in sorted(shards))

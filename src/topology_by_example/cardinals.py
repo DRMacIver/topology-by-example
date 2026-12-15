@@ -57,7 +57,7 @@ FUNCTIONS = {
                                    "The supremum of the Lindelöf degrees of all subspaces."),
 }
 NS = "TopologyByExample.Cardinals."
-SMALL = ("zero", "one", "2", "3", "4", "8", "93")
+SMALL = ("zero", "one", "2", "3", "4", "8", "13", "26", "93", "2197")
 CONSTANTS = {"zero": "0", "one": "1", **{k: k for k in SMALL[2:]}, "aleph0": "ℵ₀", "aleph1": "ℵ₁", "c": "𝔠", "power": "2^𝔠"}
 SYMBOLS = {**CONSTANTS, **{k: f.symbol for k, f in FUNCTIONS.items()}, "card": "max(ℵ₀, |X|)"}
 FLOORED = ("card", *list(FUNCTIONS)[1:])

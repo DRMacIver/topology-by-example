@@ -15,6 +15,7 @@ public import TopologyByExample.Cardinals.FiniteProfileElementary
 public import TopologyByExample.Cardinals.FiniteProfileIndiscrete
 public import TopologyByExample.Cardinals.FiniteProfileOrders
 public import TopologyByExample.Cardinals.FiniteProfilePresentation
+public import TopologyByExample.Cardinals.FiniteProfileSigns
 public import TopologyByExample.Cardinals.Qualitative
 public import TopologyByExample.Cardinals.Sizes
 public import TopologyByExample.Cardinals.Basic
@@ -27,6 +28,7 @@ public import TopologyByExample.Cardinals.Subspaces
 public import TopologyByExample.Cardinals.Width
 public import TopologyByExample.Operators.ClosedExtension
 public import TopologyByExample.Operators.OpenExtension
+public import TopologyByExample.Spaces.FiniteNonabelian
 public import TopologyByExample.Spaces.FinitePresentation22851dff
 public import TopologyByExample.Spaces.HomeomorphismGroupSpaces
 public import TopologyByExample.Spaces.OpenNatIndiscreteLoopCube
@@ -36,6 +38,7 @@ public import TopologyByExample.Spaces.SorgenfreyLine
 public import TopologyByExample.Spaces.SorgenfreyPlane
 public import TopologyByExample.Theorems.CompactHausdorffProperties
 public import TopologyByExample.Theorems.CountableSpread
+public import TopologyByExample.Theorems.FiniteHomotopyExamples
 public import TopologyByExample.Theorems.Networks
 public import TopologyByExample.Theorems.PiBases
 public import TopologyByExample.Theorems.SampleTrivialResolutions
@@ -490,6 +493,11 @@ end
 example {κ : Cardinal.{u}} (hl : ℵ₁ ≤ κ) (hu : κ ≤ 𝔠) (ch : (𝔠 : Cardinal.{u}) = ℵ₁) : κ = ℵ₁ :=
   le_antisymm (hu.trans ch.le) hl
 
+-- antipodal-sign-triples
+example : Cardinal.mk TopologyByExample.SignTriples.Space = (13 : Cardinal) :=
+  TopologyByExample.Cardinals.Unfloored.SignRanks.antipodal_size
+assert_standard_axioms TopologyByExample.Cardinals.Unfloored.SignRanks.antipodal_size
+
 -- finite-presentation-22851dff
 example : Cardinal.mk TopologyByExample.FinitePoset.Pi1Cert.Examples.sample22851dffSpaceCode.Space = (93 : Cardinal) :=
   TopologyByExample.Cardinals.Sizes.finitePresentation
@@ -509,6 +517,11 @@ assert_standard_axioms TopologyByExample.Cardinals.Sizes.indiscreteThreeClosedEx
 example : Cardinal.mk (TopologyByExample.OpenExtension (WithTopology (Fin 3) ⊤)) = (4 : Cardinal) :=
   TopologyByExample.Cardinals.Sizes.indiscreteThreeOpenExtension
 assert_standard_axioms TopologyByExample.Cardinals.Sizes.indiscreteThreeOpenExtension
+
+-- nonzero-sign-triples
+example : Cardinal.mk TopologyByExample.SignTriples.Sheet = (26 : Cardinal) :=
+  TopologyByExample.Cardinals.Unfloored.SignRanks.sheet_size
+assert_standard_axioms TopologyByExample.Cardinals.Unfloored.SignRanks.sheet_size
 
 -- one-point-open-extension
 example : Cardinal.mk (TopologyByExample.OpenExtension Unit) = (2 : Cardinal) :=
@@ -535,6 +548,11 @@ example : Cardinal.mk (Prop × Prop) = (4 : Cardinal) :=
   TopologyByExample.Cardinals.Sizes.sierpinskiSquare
 assert_standard_axioms TopologyByExample.Cardinals.Sizes.sierpinskiSquare
 
+-- sign-triple-symmetry-quotient
+example : Cardinal.mk TopologyByExample.SignSymmetries.Space = (2197 : Cardinal) :=
+  TopologyByExample.Cardinals.Unfloored.SignRanks.dihedral_size
+assert_standard_axioms TopologyByExample.Cardinals.Unfloored.SignRanks.dihedral_size
+
 -- three-point-discrete
 example : Cardinal.mk TopologyByExample.ThreePointDiscrete = (3 : Cardinal) :=
   TopologyByExample.SmallCardinalities.fin_three
@@ -558,6 +576,24 @@ assert_standard_axioms TopologyByExample.Cardinals.sorgenfrey_networkWeight
 example : TopologyByExample.Cardinals.hereditaryDensity TopologyByExample.SorgenfreyLine = (ℵ₀ : Cardinal) :=
   TopologyByExample.Cardinals.sorgenfrey_hereditaryDensity
 assert_standard_axioms TopologyByExample.Cardinals.sorgenfrey_hereditaryDensity
+
+-- antipodal-sign-triples, without the infinite floor
+assert_standard_axioms TopologyByExample.Cardinals.Unfloored.SignRanks.antipodal
+example : TopologyByExample.Cardinals.Unfloored.Profile TopologyByExample.SignTriples.Space 13 13 4 3 6 3 := TopologyByExample.Cardinals.Unfloored.SignRanks.antipodal
+example : Cardinal.mk TopologyByExample.SignTriples.Space = (13 : Cardinal) := TopologyByExample.Cardinals.Unfloored.SignRanks.antipodal.size
+example : TopologyByExample.Cardinals.Unfloored.weight TopologyByExample.SignTriples.Space = (13 : Cardinal) := TopologyByExample.Cardinals.Unfloored.SignRanks.antipodal.weight
+example : TopologyByExample.Cardinals.Unfloored.density TopologyByExample.SignTriples.Space = (4 : Cardinal) := TopologyByExample.Cardinals.Unfloored.SignRanks.antipodal.density
+example : TopologyByExample.Cardinals.Unfloored.cellularity TopologyByExample.SignTriples.Space = (4 : Cardinal) := TopologyByExample.Cardinals.Unfloored.SignRanks.antipodal.cellularity
+example : TopologyByExample.Cardinals.Unfloored.lindelofDegree TopologyByExample.SignTriples.Space = (3 : Cardinal) := TopologyByExample.Cardinals.Unfloored.SignRanks.antipodal.lindelofDegree
+example : TopologyByExample.Cardinals.Unfloored.character TopologyByExample.SignTriples.Space = (1 : Cardinal) := TopologyByExample.Cardinals.Unfloored.SignRanks.antipodal.character
+example : TopologyByExample.Cardinals.Unfloored.piWeight TopologyByExample.SignTriples.Space = (4 : Cardinal) := TopologyByExample.Cardinals.Unfloored.SignRanks.antipodal.piWeight
+example : TopologyByExample.Cardinals.Unfloored.networkWeight TopologyByExample.SignTriples.Space = (13 : Cardinal) := TopologyByExample.Cardinals.Unfloored.SignRanks.antipodal.networkWeight
+example : TopologyByExample.Cardinals.Unfloored.piCharacter TopologyByExample.SignTriples.Space = (1 : Cardinal) := TopologyByExample.Cardinals.Unfloored.SignRanks.antipodal.piCharacter
+example : TopologyByExample.Cardinals.Unfloored.tightness TopologyByExample.SignTriples.Space = (1 : Cardinal) := TopologyByExample.Cardinals.Unfloored.SignRanks.antipodal.tightness
+example : TopologyByExample.Cardinals.Unfloored.spread TopologyByExample.SignTriples.Space = (6 : Cardinal) := TopologyByExample.Cardinals.Unfloored.SignRanks.antipodal.spread
+example : TopologyByExample.Cardinals.Unfloored.extent TopologyByExample.SignTriples.Space = (3 : Cardinal) := TopologyByExample.Cardinals.Unfloored.SignRanks.antipodal.extent
+example : TopologyByExample.Cardinals.Unfloored.hereditaryDensity TopologyByExample.SignTriples.Space = (6 : Cardinal) := TopologyByExample.Cardinals.Unfloored.SignRanks.antipodal.hereditaryDensity
+example : TopologyByExample.Cardinals.Unfloored.hereditaryLindelof TopologyByExample.SignTriples.Space = (6 : Cardinal) := TopologyByExample.Cardinals.Unfloored.SignRanks.antipodal.hereditaryLindelof
 
 -- discrete-three, without the infinite floor
 assert_standard_axioms TopologyByExample.Cardinals.Unfloored.Examples.discreteThree
@@ -778,6 +814,24 @@ example : TopologyByExample.Cardinals.Unfloored.extent (TopologyByExample.OpenEx
 example : TopologyByExample.Cardinals.Unfloored.hereditaryDensity (TopologyByExample.OpenExtension (WithTopology (Fin 3) ⊤)) = (1 : Cardinal) := TopologyByExample.Cardinals.Unfloored.Examples.indiscreteThreeOpenExtension.hereditaryDensity
 example : TopologyByExample.Cardinals.Unfloored.hereditaryLindelof (TopologyByExample.OpenExtension (WithTopology (Fin 3) ⊤)) = (1 : Cardinal) := TopologyByExample.Cardinals.Unfloored.Examples.indiscreteThreeOpenExtension.hereditaryLindelof
 
+-- nonzero-sign-triples, without the infinite floor
+assert_standard_axioms TopologyByExample.Cardinals.Unfloored.SignRanks.sheet
+example : TopologyByExample.Cardinals.Unfloored.Profile TopologyByExample.SignTriples.Sheet 26 26 8 6 12 6 := TopologyByExample.Cardinals.Unfloored.SignRanks.sheet
+example : Cardinal.mk TopologyByExample.SignTriples.Sheet = (26 : Cardinal) := TopologyByExample.Cardinals.Unfloored.SignRanks.sheet.size
+example : TopologyByExample.Cardinals.Unfloored.weight TopologyByExample.SignTriples.Sheet = (26 : Cardinal) := TopologyByExample.Cardinals.Unfloored.SignRanks.sheet.weight
+example : TopologyByExample.Cardinals.Unfloored.density TopologyByExample.SignTriples.Sheet = (8 : Cardinal) := TopologyByExample.Cardinals.Unfloored.SignRanks.sheet.density
+example : TopologyByExample.Cardinals.Unfloored.cellularity TopologyByExample.SignTriples.Sheet = (8 : Cardinal) := TopologyByExample.Cardinals.Unfloored.SignRanks.sheet.cellularity
+example : TopologyByExample.Cardinals.Unfloored.lindelofDegree TopologyByExample.SignTriples.Sheet = (6 : Cardinal) := TopologyByExample.Cardinals.Unfloored.SignRanks.sheet.lindelofDegree
+example : TopologyByExample.Cardinals.Unfloored.character TopologyByExample.SignTriples.Sheet = (1 : Cardinal) := TopologyByExample.Cardinals.Unfloored.SignRanks.sheet.character
+example : TopologyByExample.Cardinals.Unfloored.piWeight TopologyByExample.SignTriples.Sheet = (8 : Cardinal) := TopologyByExample.Cardinals.Unfloored.SignRanks.sheet.piWeight
+example : TopologyByExample.Cardinals.Unfloored.networkWeight TopologyByExample.SignTriples.Sheet = (26 : Cardinal) := TopologyByExample.Cardinals.Unfloored.SignRanks.sheet.networkWeight
+example : TopologyByExample.Cardinals.Unfloored.piCharacter TopologyByExample.SignTriples.Sheet = (1 : Cardinal) := TopologyByExample.Cardinals.Unfloored.SignRanks.sheet.piCharacter
+example : TopologyByExample.Cardinals.Unfloored.tightness TopologyByExample.SignTriples.Sheet = (1 : Cardinal) := TopologyByExample.Cardinals.Unfloored.SignRanks.sheet.tightness
+example : TopologyByExample.Cardinals.Unfloored.spread TopologyByExample.SignTriples.Sheet = (12 : Cardinal) := TopologyByExample.Cardinals.Unfloored.SignRanks.sheet.spread
+example : TopologyByExample.Cardinals.Unfloored.extent TopologyByExample.SignTriples.Sheet = (6 : Cardinal) := TopologyByExample.Cardinals.Unfloored.SignRanks.sheet.extent
+example : TopologyByExample.Cardinals.Unfloored.hereditaryDensity TopologyByExample.SignTriples.Sheet = (12 : Cardinal) := TopologyByExample.Cardinals.Unfloored.SignRanks.sheet.hereditaryDensity
+example : TopologyByExample.Cardinals.Unfloored.hereditaryLindelof TopologyByExample.SignTriples.Sheet = (12 : Cardinal) := TopologyByExample.Cardinals.Unfloored.SignRanks.sheet.hereditaryLindelof
+
 -- one-point-open-extension, without the infinite floor
 assert_standard_axioms TopologyByExample.Cardinals.Unfloored.Examples.onePointOpenExtension
 example : TopologyByExample.Cardinals.Unfloored.Profile (TopologyByExample.OpenExtension Unit) 2 2 1 1 1 1 := TopologyByExample.Cardinals.Unfloored.Examples.onePointOpenExtension
@@ -976,6 +1030,24 @@ example : TopologyByExample.Cardinals.Unfloored.spread (Prop × Prop) = (2 : Car
 example : TopologyByExample.Cardinals.Unfloored.extent (Prop × Prop) = (1 : Cardinal) := TopologyByExample.Cardinals.Unfloored.Examples.sierpinskiSquare.extent
 example : TopologyByExample.Cardinals.Unfloored.hereditaryDensity (Prop × Prop) = (2 : Cardinal) := TopologyByExample.Cardinals.Unfloored.Examples.sierpinskiSquare.hereditaryDensity
 example : TopologyByExample.Cardinals.Unfloored.hereditaryLindelof (Prop × Prop) = (2 : Cardinal) := TopologyByExample.Cardinals.Unfloored.Examples.sierpinskiSquare.hereditaryLindelof
+
+-- sign-triple-symmetry-quotient, without the infinite floor
+assert_standard_axioms TopologyByExample.Cardinals.Unfloored.SignRanks.dihedral
+example : TopologyByExample.Cardinals.Unfloored.Profile TopologyByExample.SignSymmetries.Space 2197 2197 64 27 648 27 := TopologyByExample.Cardinals.Unfloored.SignRanks.dihedral
+example : Cardinal.mk TopologyByExample.SignSymmetries.Space = (2197 : Cardinal) := TopologyByExample.Cardinals.Unfloored.SignRanks.dihedral.size
+example : TopologyByExample.Cardinals.Unfloored.weight TopologyByExample.SignSymmetries.Space = (2197 : Cardinal) := TopologyByExample.Cardinals.Unfloored.SignRanks.dihedral.weight
+example : TopologyByExample.Cardinals.Unfloored.density TopologyByExample.SignSymmetries.Space = (64 : Cardinal) := TopologyByExample.Cardinals.Unfloored.SignRanks.dihedral.density
+example : TopologyByExample.Cardinals.Unfloored.cellularity TopologyByExample.SignSymmetries.Space = (64 : Cardinal) := TopologyByExample.Cardinals.Unfloored.SignRanks.dihedral.cellularity
+example : TopologyByExample.Cardinals.Unfloored.lindelofDegree TopologyByExample.SignSymmetries.Space = (27 : Cardinal) := TopologyByExample.Cardinals.Unfloored.SignRanks.dihedral.lindelofDegree
+example : TopologyByExample.Cardinals.Unfloored.character TopologyByExample.SignSymmetries.Space = (1 : Cardinal) := TopologyByExample.Cardinals.Unfloored.SignRanks.dihedral.character
+example : TopologyByExample.Cardinals.Unfloored.piWeight TopologyByExample.SignSymmetries.Space = (64 : Cardinal) := TopologyByExample.Cardinals.Unfloored.SignRanks.dihedral.piWeight
+example : TopologyByExample.Cardinals.Unfloored.networkWeight TopologyByExample.SignSymmetries.Space = (2197 : Cardinal) := TopologyByExample.Cardinals.Unfloored.SignRanks.dihedral.networkWeight
+example : TopologyByExample.Cardinals.Unfloored.piCharacter TopologyByExample.SignSymmetries.Space = (1 : Cardinal) := TopologyByExample.Cardinals.Unfloored.SignRanks.dihedral.piCharacter
+example : TopologyByExample.Cardinals.Unfloored.tightness TopologyByExample.SignSymmetries.Space = (1 : Cardinal) := TopologyByExample.Cardinals.Unfloored.SignRanks.dihedral.tightness
+example : TopologyByExample.Cardinals.Unfloored.spread TopologyByExample.SignSymmetries.Space = (648 : Cardinal) := TopologyByExample.Cardinals.Unfloored.SignRanks.dihedral.spread
+example : TopologyByExample.Cardinals.Unfloored.extent TopologyByExample.SignSymmetries.Space = (27 : Cardinal) := TopologyByExample.Cardinals.Unfloored.SignRanks.dihedral.extent
+example : TopologyByExample.Cardinals.Unfloored.hereditaryDensity TopologyByExample.SignSymmetries.Space = (648 : Cardinal) := TopologyByExample.Cardinals.Unfloored.SignRanks.dihedral.hereditaryDensity
+example : TopologyByExample.Cardinals.Unfloored.hereditaryLindelof TopologyByExample.SignSymmetries.Space = (648 : Cardinal) := TopologyByExample.Cardinals.Unfloored.SignRanks.dihedral.hereditaryLindelof
 
 -- three-point-discrete, without the infinite floor
 assert_standard_axioms TopologyByExample.Cardinals.Unfloored.Examples.threePointDiscrete

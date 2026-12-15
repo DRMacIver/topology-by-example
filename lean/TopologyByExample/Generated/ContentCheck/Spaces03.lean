@@ -9,6 +9,7 @@ public import TopologyByExample.Prelude
 public import TopologyByExample.Axioms.Diamond
 public import TopologyByExample.Axioms.SetTheoryFoundation
 public import TopologyByExample.Axioms.TowerNumber
+public import TopologyByExample.Cardinals.FiniteProfileSigns
 public import TopologyByExample.Cardinals.Sizes
 public import TopologyByExample.ForbiddenTriples.LocalTransitive
 public import TopologyByExample.Operators.ClosedExtension
@@ -2211,6 +2212,9 @@ example : SimplyConnectedSpace TopologyByExample.SignTriples.Sheet :=
 -- nonzero-sign-triples: t0 = true
 example : T0Space TopologyByExample.SignTriples.Sheet :=
     inferInstance
+-- nonzero-sign-triples: at-least-four-points = true
+example : 4 ≤ Cardinal.mk TopologyByExample.SignTriples.Sheet :=
+    by rw [TopologyByExample.Cardinals.Unfloored.SignRanks.sheet_size]; norm_num
 -- Result nonzero-sign-triples/lift: Lifting a continuous family of sign triples to the two-sphere
 noncomputable example := @TopologyByExample.SignTriples.lift
 assert_standard_axioms TopologyByExample.SignTriples.lift

@@ -57,8 +57,10 @@ The other two cells have published answers awaiting formalisation.
 There is a [Dowker group](../../content/problems/dowker-group.md), and
 [monotone normality implies shrinking](../../content/problems/monotonically-normal-shrinking.md).
 
-The catalogue comparison also yielded 16 ZFC resolutions and three negative
+The catalogue comparison also yielded 15 further ZFC resolutions and three negative
 consistency results under GCH (TBE-OP-0035, TBE-OP-0359 and TBE-OP-1260).
+The ordered sum of the double arrow and an interval also solves TBE-OP-9918.
+That question already has an award for a different proof by Deklan Webster.
 The [tower of free ultrafilters](../../content/problems/k-menger-k-rothberger.md)
 answers questions about selection principles and
 [relative hemicompactness](../../content/problems/relatively-hemicompact-not-hemicompact.md)

@@ -10,6 +10,7 @@ public import TopologyByExample.Axioms.BinarySouslinTree
 public import TopologyByExample.Axioms.Diamond
 public import TopologyByExample.Axioms.SetTheoryFoundation
 public import TopologyByExample.Axioms.TowerNumber
+public import TopologyByExample.Cardinals.FiniteProfileSigns
 public import TopologyByExample.Cardinals.Sizes
 public import TopologyByExample.ForbiddenTriples.LocalCharts
 public import TopologyByExample.Operators.ClosedExtension
@@ -476,6 +477,9 @@ example : ¬(TopologyByExample.TorsionFreeFundamentalGroupSpace TopologyByExampl
 -- antipodal-sign-triples: torsion-free-homology = false
 example : ¬(TopologyByExample.TorsionFreeHomologySpace TopologyByExample.SignTriples.Space) :=
     TopologyByExample.SignTriples.not_torsionFreeHomology
+-- antipodal-sign-triples: at-least-four-points = true
+example : 4 ≤ Cardinal.mk TopologyByExample.SignTriples.Space :=
+    by rw [TopologyByExample.Cardinals.Unfloored.SignRanks.antipodal_size]; norm_num
 -- Result antipodal-sign-triples/fibres: Fibres of the sign projection
 noncomputable example := @TopologyByExample.SignTriples.project_eq_iff
 assert_standard_axioms TopologyByExample.SignTriples.project_eq_iff
@@ -3225,6 +3229,9 @@ example : TopologyByExample.PathPreconnectedSpace TopologyByExample.SignSymmetri
 -- sign-triple-symmetry-quotient: t0 = true
 example : T0Space TopologyByExample.SignSymmetries.Space :=
     TopologyByExample.SignSymmetries.t0
+-- sign-triple-symmetry-quotient: at-least-four-points = true
+example : 4 ≤ Cardinal.mk TopologyByExample.SignSymmetries.Space :=
+    by rw [TopologyByExample.Cardinals.Unfloored.SignRanks.dihedral_size]; norm_num
 -- Result sign-triple-symmetry-quotient/covering: The action gives an eight-sheeted covering
 noncomputable example := @TopologyByExample.SignSymmetries.covering
 assert_standard_axioms TopologyByExample.SignSymmetries.covering
