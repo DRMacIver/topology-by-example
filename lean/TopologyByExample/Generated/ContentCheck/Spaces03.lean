@@ -1963,7 +1963,7 @@ noncomputable example : TopologicalSpace TopologyByExample.LexicographicHilbertC
 example : Cardinal.mk TopologyByExample.LexicographicHilbertCube = Cardinal.continuum :=
     TopologyByExample.LexicographicHilbertCube.cardinality_continuum
 -- lexicographic-hilbert-cube: complete-linearly-orderable = true
-example : ∃ o : CompleteLinearOrder TopologyByExample.LexicographicHilbertCube, letI := o; OrderTopology TopologyByExample.LexicographicHilbertCube :=
+example : ∃ o : CompleteLinearOrder TopologyByExample.LexicographicHilbertCube, @OrderTopology TopologyByExample.LexicographicHilbertCube inferInstance o.toLinearOrder.toPartialOrder.toPreorder :=
     TopologyByExample.LexicographicHilbertCube.completeLinearOrder
 -- lexicographic-hilbert-cube: connected = true
 example : PreconnectedSpace TopologyByExample.LexicographicHilbertCube :=

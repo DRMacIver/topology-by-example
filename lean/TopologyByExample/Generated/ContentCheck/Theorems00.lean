@@ -47,9 +47,11 @@ public import TopologyByExample.Spaces.CompactHausdorffBatch4Independence
 public import TopologyByExample.Spaces.CompactHausdorffBatch6ZfcEdF
 public import TopologyByExample.Spaces.CompactHausdorffBatch7Track1
 public import TopologyByExample.Spaces.ConcentricCircles
+public import TopologyByExample.Spaces.EulerComponents
 public import TopologyByExample.Spaces.GenericLuzinSelection
 public import TopologyByExample.Spaces.HewittBands
 public import TopologyByExample.Spaces.KannanBranches
+public import TopologyByExample.Spaces.LargeBlockTrees
 public import TopologyByExample.Spaces.OpenSpectrum
 public import TopologyByExample.Spaces.RigidCozero
 public import TopologyByExample.Spaces.StarMetrization
@@ -96,6 +98,7 @@ public import TopologyByExample.Theorems.CdhOrbits
 public import TopologyByExample.Theorems.CdhStabilizers
 public import TopologyByExample.Theorems.ChainFullNormality
 public import TopologyByExample.Theorems.ChartCardinality
+public import TopologyByExample.Theorems.ChoquetPairs
 public import TopologyByExample.Theorems.ClopenHSpace
 public import TopologyByExample.Theorems.ClosedCoverTransfers
 public import TopologyByExample.Theorems.ClosedDiscreteContinuum
@@ -173,6 +176,7 @@ public import TopologyByExample.Theorems.CuratedPruningPass2
 public import TopologyByExample.Theorems.CuratedPruningPass3
 public import TopologyByExample.Theorems.CutMore
 public import TopologyByExample.Theorems.CutPointExamples
+public import TopologyByExample.Theorems.CutPointMaps
 public import TopologyByExample.Theorems.CutPoints
 public import TopologyByExample.Theorems.DendriteRetractions
 public import TopologyByExample.Theorems.DenseCompleteGDelta
@@ -1145,7 +1149,7 @@ example (X : Type u) [TopologicalSpace X] [CompactSpace X] (h2 : ∃ o : LinearO
     TopologyByExample.CompactHausdorff.compact_linearlyOrderable_hereditarilyParacompact_firstCountable h2
 -- compact-linearly-orderable-implies-complete-linearly-orderable: Nonempty compact linearly orderable spaces are completely linearly orderable
 example (X : Type u) [TopologicalSpace X] [CompactSpace X] (h2 : ∃ o : LinearOrder X, @OrderTopology X _ o.toPreorder) [Nonempty X] :
-    ∃ o : CompleteLinearOrder X, letI := o; OrderTopology X :=
+    ∃ o : CompleteLinearOrder X, @OrderTopology X inferInstance o.toLinearOrder.toPartialOrder.toPreorder :=
     TopologyByExample.exists_completeLinearOrder_of_compactSpace h2
 -- compact-locally-connected-image: Hausdorff images of compact locally connected spaces are locally connected
 noncomputable example := @TopologyByExample.locallyConnectedSpace_of_compact_surjective
@@ -1649,6 +1653,10 @@ assert_standard_axioms TopologyByExample.SelectionPrinciples.rothberger_of_count
 example (X : Type u) [TopologicalSpace X] [TopologyByExample.CountableSetsClosed X] :
     TopologyByExample.StronglyKCSpace X :=
     TopologyByExample.stronglyKC_of_countableSetsClosed
+-- countable-sigma-connected-t1-implies-subsingleton: Countable σ-connected T₁ spaces have at most one point
+example (X : Type u) [TopologicalSpace X] [Countable X] [TopologyByExample.RadialMore.SigmaConnected X] [T1Space X] :
+    Subsingleton X :=
+    TopologyByExample.RadialMore.subsingleton_of_countable_sigmaConnected
 -- countable-slicing-of-mad-family: A countable labelling of a maximal almost-disjoint family
 noncomputable example := @TopologyByExample.MADSlicing.exists_globally_sliced_family
 assert_standard_axioms TopologyByExample.MADSlicing.exists_globally_sliced_family
@@ -1933,6 +1941,9 @@ example (X : Type u) [TopologicalSpace X] [TopologyByExample.EmbedsInWGroup X] :
 example (X : Type u) [TopologicalSpace X] [TopologyByExample.EmbedsInWGroup X] [TopologicalSpace.SeparableSpace X] :
     TopologicalSpace.PseudoMetrizableSpace X :=
     TopologyByExample.SatD.embedsInWGroup_separable_pseudoMetrizable
+-- euler-characteristic-zero-finitely-many-path-components: Spaces with Euler characteristic zero have finitely many path components
+noncomputable example := @TopologyByExample.EulerComponents.finite_components
+assert_standard_axioms TopologyByExample.EulerComponents.finite_components
 -- existence-above-measurable: Existence of a set carrying a free countably complete ultrafilter
 noncomputable example := @TopologyByExample.BelowMeasurable.exists_not_below_iff
 assert_standard_axioms TopologyByExample.BelowMeasurable.exists_not_below_iff
@@ -2441,6 +2452,9 @@ example (X : Type u) [TopologicalSpace X] (h1 : TopologyByExample.LocalModels.Va
 example (X : Type u) [TopologicalSpace X] (h1 : TopologyByExample.LocalModels.Variable false X) :
     TopologyByExample.LocallyMetrizableSpace X :=
     TopologyByExample.LocalModels.Variable.local_metric_space h1
+-- locally-finite-cut-sides: Locally finite sides in countable cut-point spaces
+noncomputable example := @TopologyByExample.CutPointSpace.locally_finite_sides
+assert_standard_axioms TopologyByExample.CutPointSpace.locally_finite_sides
 -- locally-finite-implies-strongly-choquet: Locally finite spaces are strongly Choquet
 example (X : Type u) [TopologicalSpace X] [TopologyByExample.LocallyFiniteSpace X] :
     TopologyByExample.StronglyChoquetSpace X :=
@@ -3569,6 +3583,10 @@ example (X : Type u) [TopologicalSpace X] [TopologyByExample.ScatteredSpace X] (
 example (X : Type u) [TopologicalSpace X] [TopologyByExample.ScatteredSpace X] :
     BaireSpace X :=
     TopologyByExample.baireSpace_of_scatteredSpace
+-- scattered-implies-strongly-choquet: Scattered spaces are strongly Choquet
+example (X : Type u) [TopologicalSpace X] [TopologyByExample.ScatteredSpace X] :
+    TopologyByExample.StronglyChoquetSpace X :=
+    TopologyByExample.StronglyChoquetSpace.of_scattered
 -- scattered-metric-closed-discrete-cover: Scattered metric spaces have countable closed discrete covers
 noncomputable example := @TopologyByExample.exists_closed_discrete_cover_of_scatteredSpace
 assert_standard_axioms TopologyByExample.exists_closed_discrete_cover_of_scatteredSpace
@@ -3641,6 +3659,9 @@ example (X : Type u) [TopologicalSpace X] [TopologicalSpace.SeparableSpace X] [L
 -- separated-crossing-paths: Paths across a separated overlap
 noncomputable example := @TopologyByExample.HomotopyMore.obstruct
 assert_standard_axioms TopologyByExample.HomotopyMore.obstruct
+-- separation-common-support: A common support for the separating ultrafilters
+noncomputable example := @TopologyByExample.LargeBlockTrees.supported
+assert_standard_axioms TopologyByExample.LargeBlockTrees.supported
 -- sequential-countably-compact-implies-sequentially-compact: Sequential countably compact spaces are sequentially compact
 example (X : Type u) [TopologicalSpace X] [SequentialSpace X] [CountablyCompactSpace X] :
     SeqCompactSpace X :=

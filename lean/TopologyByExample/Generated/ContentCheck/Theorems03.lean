@@ -47,6 +47,7 @@ public import TopologyByExample.Spaces.CompactHausdorffBatch6SLSpaces
 public import TopologyByExample.Spaces.ConcentricCircles
 public import TopologyByExample.Spaces.ErdosNormTopology
 public import TopologyByExample.Spaces.ErdosProfile
+public import TopologyByExample.Spaces.EulerComponents
 public import TopologyByExample.Spaces.FewMapsLimits
 public import TopologyByExample.Spaces.GoodDowker
 public import TopologyByExample.Spaces.KnasterKuratowskiFan
@@ -61,6 +62,7 @@ public import TopologyByExample.Spaces.PuncturedFanUltrafilterAttachment
 public import TopologyByExample.Spaces.RationalsPower
 public import TopologyByExample.Spaces.RealExtensions
 public import TopologyByExample.Spaces.RigidBouquetPlane
+public import TopologyByExample.Spaces.TwoPoleExtension
 public import TopologyByExample.Theorems.AbelianCog
 public import TopologyByExample.Theorems.AbelianOpenOrbits
 public import TopologyByExample.Theorems.AbelianSummands
@@ -100,6 +102,8 @@ public import TopologyByExample.Theorems.CdhStabilizers
 public import TopologyByExample.Theorems.CellDimension
 public import TopologyByExample.Theorems.ChaberCountablyCompact
 public import TopologyByExample.Theorems.ChainBases
+public import TopologyByExample.Theorems.ChartOrbits
+public import TopologyByExample.Theorems.ChoquetPairs
 public import TopologyByExample.Theorems.ClopenComposition
 public import TopologyByExample.Theorems.ClopenLocalHomogeneity
 public import TopologyByExample.Theorems.ClosedCoverTransfers
@@ -977,6 +981,9 @@ example (X : Type u) [TopologicalSpace X] :
 example (X : Type u) [TopologicalSpace X] :
     ((T1Space X) → (TopologyByExample.AnticompactSpace X) → (TopologyByExample.CompactTests.KTwoHausdorff (TopologyByExample.CofinitePoint X))) :=
     fun h1 h2 ↦ @TopologyByExample.SatX3.kTwoHausdorff_cofinitePoint X _ h1 h2
+-- cofinite-point-open-extension-singleton-path-component: A singleton path component in a cofinite-point extension
+noncomputable example := @TopologyByExample.EulerComponents.singleton_component
+assert_standard_axioms TopologyByExample.EulerComponents.singleton_component
 -- cofinite-point-radial: Radiality and cofinite-point extensions
 example (X : Type u) [TopologicalSpace X] :
     (TopologyByExample.RadialSpace (TopologyByExample.CofinitePoint X)) ↔ (TopologyByExample.RadialSpace X) :=
@@ -1123,7 +1130,7 @@ example (X : Type u) [TopologicalSpace X] [CompactSpace X] [ZeroDimensionalSpace
     DiscreteTopology X :=
     TopologyByExample.PolishSpaces.compact_zeroDimensional_secondCountable_t1_noIsolatedPoint_rigid_discrete h5
 -- complete-linearly-orderable-implies-compact: Completely linearly orderable spaces are compact
-example (X : Type u) [TopologicalSpace X] (h1 : ∃ o : CompleteLinearOrder X, letI := o; OrderTopology X) :
+example (X : Type u) [TopologicalSpace X] (h1 : ∃ o : CompleteLinearOrder X, @OrderTopology X inferInstance o.toLinearOrder.toPartialOrder.toPreorder) :
     CompactSpace X :=
     TopologyByExample.compactSpace_of_exists_completeLinearOrder h1
 -- completely-metrizable-countable-implies-scattered: Countable completely metrizable spaces are scattered
@@ -1760,6 +1767,9 @@ example (X : Type u) [TopologicalSpace X] [IsEmpty X] :
 example (X : Type u) [TopologicalSpace X] [IsEmpty X] :
     Subsingleton X :=
     inferInstance
+-- euclidean-strong-local-homogeneity: Strong local homogeneity of Euclidean space
+noncomputable example := @TopologyByExample.LocalModels.euclidean_slh
+assert_standard_axioms TopologyByExample.LocalModels.euclidean_slh
 -- existence-discrete-above-measurable: Discrete spaces of cardinality at least some measurable cardinal
 noncomputable example := @TopologyByExample.BelowMeasurable.exists_discrete_iff
 assert_standard_axioms TopologyByExample.BelowMeasurable.exists_discrete_iff
@@ -2251,6 +2261,10 @@ example (X : Type u) [TopologicalSpace X] [LocallyConnectedSpace X] [ZeroDimensi
 example (X : Type u) [TopologicalSpace X] [LocallyConnectedSpace X] [ZeroDimensionalSpace X] [LindelofSpace X] :
     SecondCountableTopology X :=
     TopologyByExample.HarvestedImplications.secondCountable_of_locallyConnected_zeroDimensional_lindelof
+-- locally-countable-implies-countable-tightness: Locally countable spaces have countable tightness
+example (X : Type u) [TopologicalSpace X] [TopologyByExample.LocallyCountableSpace X] :
+    TopologyByExample.CountablyTightSpace X :=
+    TopologyByExample.LocallyCountableSpace.countablyTight
 -- locally-embedded-arc-connected-implies-locally-arc-connected: Spaces locally connected by embedded arcs are locally arc connected
 example (X : Type u) [TopologicalSpace X] [TopologyByExample.EmbeddedArcs.Local X] :
     TopologyByExample.LocallyArcConnectedSpace X :=
@@ -3947,6 +3961,17 @@ assert_standard_axioms TopologyByExample.TwoTops.Cover.covering
 -- two-level-group-quotient: Every group is a quotient of the fundamental group of a locally finite space
 noncomputable example := @TopologyByExample.TwoTops.quotient
 assert_standard_axioms TopologyByExample.TwoTops.quotient
+-- two-pole-extension-compact: Two-pole extensions are compact
+example (X : Type u) [TopologicalSpace X] :
+    ((CompactSpace (TopologyByExample.TwoPoleExtension X))) :=
+    TopologyByExample.TwoPoleExtension.compact
+-- two-pole-extension-dim-at-most-one: Two-pole extensions have covering dimension at most one
+example (X : Type u) [TopologicalSpace X] :
+    ((TopologyByExample.DimAtMostOneSpace (TopologyByExample.TwoPoleExtension X))) :=
+    TopologyByExample.TwoPoleExtension.dimension
+-- two-pole-extension-homology: Two-pole extensions shift positive singular homology up one degree
+noncomputable example := @TopologyByExample.TwoPoleExtension.shifted
+assert_standard_axioms TopologyByExample.TwoPoleExtension.shifted
 -- ultraconnected-has-closed-point-implies-has-focal-point: An ultraconnected space with a closed point has a focal point
 example (X : Type u) [TopologicalSpace X] [TopologyByExample.UltraconnectedSpace X] [TopologyByExample.HasClosedPoint X] :
     TopologyByExample.HasFocalPoint X :=

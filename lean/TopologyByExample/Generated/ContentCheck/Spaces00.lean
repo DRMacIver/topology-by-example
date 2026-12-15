@@ -175,6 +175,7 @@ public import TopologyByExample.Theorems.CantorDoubleLimits
 public import TopologyByExample.Theorems.CardinalityOnlyMainClosures
 public import TopologyByExample.Theorems.CardinalitySpaceCoverage
 public import TopologyByExample.Theorems.CauchySequenceCompletion
+public import TopologyByExample.Theorems.ChoquetPairs
 public import TopologyByExample.Theorems.ClopenHomeoGroup
 public import TopologyByExample.Theorems.ClosedRetracts
 public import TopologyByExample.Theorems.ClosedSetMetricCollapse
@@ -2863,6 +2864,9 @@ noncomputable example : TopologicalSpace TopologyByExample.RealDirectSum := infe
 -- real-direct-sum: admits-topological-group-structure = true
 example : TopologyByExample.AdmitsTopologicalGroupStructure TopologyByExample.RealDirectSum :=
     TopologyByExample.RealDirectSum.admitsTopologicalGroupStructure
+-- real-direct-sum: baire = false
+example : ¬(BaireSpace TopologyByExample.RealDirectSum) :=
+    TopologyByExample.RealDirectSum.not_baireSpace
 -- real-direct-sum: compact-open-homeo-group = false
 example : ¬(TopologyByExample.CompactOpenHomeoGroup TopologyByExample.RealDirectSum) :=
     TopologyByExample.RealDirectSum.not_compactOpenHomeoGroup
@@ -2881,6 +2885,9 @@ example : ¬(FirstCountableTopology TopologyByExample.RealDirectSum) :=
 -- real-direct-sum: frechet-urysohn = false
 example : ¬(FrechetUrysohnSpace TopologyByExample.RealDirectSum) :=
     TopologyByExample.TailCleanupMainClosures.realDirectSum_not_frechetUrysohnSpace
+-- real-direct-sum: hemicompact = true
+example : TopologyByExample.CompactTests.Hemicompact TopologyByExample.RealDirectSum :=
+    TopologyByExample.RealDirectSum.hemicompact
 -- real-direct-sum: homeomorphism-fixed-point-property = false
 example : ¬(TopologyByExample.HomeomorphismFixedPointProperty TopologyByExample.RealDirectSum) :=
     TopologyByExample.RealDirectSum.not_homeomorphismFixedPointProperty

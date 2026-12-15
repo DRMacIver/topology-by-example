@@ -50,6 +50,7 @@ public import TopologyByExample.Spaces.ConcentricCircles
 public import TopologyByExample.Spaces.ErdosMonotone
 public import TopologyByExample.Spaces.ErdosNonSigmaCompact
 public import TopologyByExample.Spaces.ErdosProfile
+public import TopologyByExample.Spaces.EulerComponents
 public import TopologyByExample.Spaces.FourteenRealSubsets
 public import TopologyByExample.Spaces.GoodDowker
 public import TopologyByExample.Spaces.IncidenceChain
@@ -65,6 +66,7 @@ public import TopologyByExample.Spaces.OpenSpectrum
 public import TopologyByExample.Spaces.OrbitPairs
 public import TopologyByExample.Spaces.StoneCechNaturals
 public import TopologyByExample.Spaces.TodorcevicStrongS
+public import TopologyByExample.Spaces.TwoPoleExtension
 public import TopologyByExample.Spaces.VanMill.General
 public import TopologyByExample.Theorems.AbelianMinimal
 public import TopologyByExample.Theorems.AbelianOrbitFinite
@@ -112,6 +114,8 @@ public import TopologyByExample.Theorems.CellDimension
 public import TopologyByExample.Theorems.ChaberCountablyCompact
 public import TopologyByExample.Theorems.ChainBases
 public import TopologyByExample.Theorems.ChartCardinality
+public import TopologyByExample.Theorems.ChartOrbits
+public import TopologyByExample.Theorems.ChoquetPairs
 public import TopologyByExample.Theorems.ClopenExamples
 public import TopologyByExample.Theorems.ClopenFixedOrbit
 public import TopologyByExample.Theorems.ClopenHomeoGroup
@@ -185,6 +189,7 @@ public import TopologyByExample.Theorems.CuratedPruningPass2
 public import TopologyByExample.Theorems.CuratedPruningPass3
 public import TopologyByExample.Theorems.CutMore
 public import TopologyByExample.Theorems.CutPointExamples
+public import TopologyByExample.Theorems.CutPointMaps
 public import TopologyByExample.Theorems.CutPointProduct
 public import TopologyByExample.Theorems.CutPoints
 public import TopologyByExample.Theorems.DeletedProduct
@@ -265,6 +270,7 @@ public import TopologyByExample.Theorems.LocalArcBasics
 public import TopologyByExample.Theorems.LocalArcCardinality
 public import TopologyByExample.Theorems.LocalBaseBounds
 public import TopologyByExample.Theorems.LocalHomotopy
+public import TopologyByExample.Theorems.LocalInversion
 public import TopologyByExample.Theorems.LocalMoreObstructions
 public import TopologyByExample.Theorems.LocalOrder
 public import TopologyByExample.Theorems.LocalProperties
@@ -311,6 +317,7 @@ public import TopologyByExample.Theorems.OrderTopology
 public import TopologyByExample.Theorems.OrderTopologyIllustrations
 public import TopologyByExample.Theorems.OrderedDimension
 public import TopologyByExample.Theorems.OrderedOrbitCounts
+public import TopologyByExample.Theorems.OrdinalClosure
 public import TopologyByExample.Theorems.OrdinalExamples
 public import TopologyByExample.Theorems.OrdinalPerfectNormality
 public import TopologyByExample.Theorems.PPointHomogeneity
@@ -818,6 +825,10 @@ example (X : Type u) [TopologicalSpace X] [T2Space X] [TopologyByExample.Biconne
 example (X : Type u) [TopologicalSpace X] [TopologyByExample.BihomogeneousSpace X] [TopologyByExample.AbelianHomeomorphismGroup X] :
     TopologyByExample.TorsionHomeomorphismGroup X :=
     TopologyByExample.HomeoGroups.bihomogeneous_abelian_torsion
+-- bihomogeneous-implies-r0: Bihomogeneous spaces are R₀
+example (X : Type u) [TopologicalSpace X] [TopologyByExample.BihomogeneousSpace X] :
+    R0Space X :=
+    TopologyByExample.BihomogeneousSpace.r0
 -- bing-collectionwise-normal-moore-metrization: Bing’s collectionwise-normal Moore-space theorem
 noncomputable example := @TopologyByExample.metrizableSpace_of_collectionwiseNormal_development
 assert_standard_axioms TopologyByExample.metrizableSpace_of_collectionwiseNormal_development
@@ -1094,6 +1105,9 @@ example (X : Type u) [TopologicalSpace X] :
 example (X : Type u) [TopologicalSpace X] :
     (TopologicalSpace.NoetherianSpace (TopologyByExample.CofinitePoint X)) ↔ (TopologicalSpace.NoetherianSpace X) :=
     TopologyByExample.CofinitePoint.noetherian_transfer
+-- cofinite-point-open-extension-nonopen-path-component: A nonopen path component after two successive extensions
+noncomputable example := @TopologyByExample.EulerComponents.not_open_paths
+assert_standard_axioms TopologyByExample.EulerComponents.not_open_paths
 -- cofinite-point-t1: A cofinite-point extension is T₁ iff the space is
 example (X : Type u) [TopologicalSpace X] :
     (T1Space (TopologyByExample.CofinitePoint X)) ↔ (T1Space X) :=
@@ -1258,6 +1272,10 @@ assert_standard_axioms TopologyByExample.ScaleSets.exists_complement_escape
 -- complete-lattice-scott-compact-coherent-well-filtered: Scott spaces of complete lattices are compact, coherent and well-filtered
 noncomputable example := @TopologyByExample.ScottCompleteLattice.compact_coherent_wellFiltered
 assert_standard_axioms TopologyByExample.ScottCompleteLattice.compact_coherent_wellFiltered
+-- complete-linearly-orderable-implies-not-locally-one-euclidean: A complete linear order cannot be locally 1-Euclidean
+example (X : Type u) [TopologicalSpace X] (h1 : ∃ o : CompleteLinearOrder X, @OrderTopology X inferInstance o.toLinearOrder.toPartialOrder.toPreorder) :
+    ¬(TopologyByExample.LocalModels.Charts X ℝ) :=
+    TopologyByExample.completeLinearOrder_not_line h1
 -- completely-metrizable-subspace-g-delta: A completely metrizable subspace of a metrizable space is a $G_\delta$ set
 noncomputable example := @TopologyByExample.isGδ_range_of_isEmbedding
 assert_standard_axioms TopologyByExample.isGδ_range_of_isEmbedding
@@ -1289,7 +1307,7 @@ example (X : Type u) [TopologicalSpace X] [CompletelyRegularSpace X] [T2Space X]
     CompletelyRegularSpace X ∧ T2Space X :=
     TopologyByExample.PropertyCombinations.Tychonoff.intro
 -- connected-complete-linearly-orderable-implies-fixed-point-property: Connected completely linearly orderable spaces have the fixed-point property
-example (X : Type u) [TopologicalSpace X] [PreconnectedSpace X] (h2 : ∃ o : CompleteLinearOrder X, letI := o; OrderTopology X) :
+example (X : Type u) [TopologicalSpace X] [PreconnectedSpace X] (h2 : ∃ o : CompleteLinearOrder X, @OrderTopology X inferInstance o.toLinearOrder.toPartialOrder.toPreorder) :
     TopologyByExample.FixedPointProperty X :=
     TopologyByExample.fixedPointProperty_of_connected_completeLinearlyOrderable h2
 -- connected-countable-implies-strongly-connected: Countable connected spaces are strongly connected
@@ -1961,6 +1979,10 @@ example (X : Type u) [TopologicalSpace X] [TopologyByExample.EmbeddableInRealLin
 example (X : Type u) [TopologicalSpace X] [TopologyByExample.EmbeddedArcs.Connected X] :
     T1Space X :=
     TopologyByExample.EmbeddedArcs.t1
+-- euler-characteristic-zero-implies-open-components: Spaces with Euler characteristic zero have open components
+example (X : Type u) [TopologicalSpace X] [TopologyByExample.EulerCharacteristicZeroSpace X] :
+    TopologyByExample.LocalHomotopy.OpenComponents (X) :=
+    TopologyByExample.EulerComponents.openComponents
 -- existence-door-not-countable-dimensional: Existence of a door space that is not countable-dimensional
 noncomputable example := @TopologyByExample.DoorSpace.exists_not_countableDimensional_iff
 assert_standard_axioms TopologyByExample.DoorSpace.exists_not_countableDimensional_iff
@@ -2283,6 +2305,9 @@ assert_standard_axioms TopologyByExample.IndecomposableSpace.composant_eq_of_int
 -- indecomposable-not-locally-connected: Nondegenerate indecomposable continua are not locally connected
 noncomputable example := @TopologyByExample.IndecomposableSpace.not_locallyConnectedSpace
 assert_standard_axioms TopologyByExample.IndecomposableSpace.not_locallyConnectedSpace
+-- independent-collapses: Collapsing locally finite families independently
+noncomputable example := @TopologyByExample.CutPointSpace.collapse_subfamilies
+assert_standard_axioms TopologyByExample.CutPointSpace.collapse_subfamilies
 -- indiscrete-implies-finitely-many-open-sets: Every indiscrete space has finitely many open sets
 example (X : Type u) [TopologicalSpace X] [IndiscreteTopology X] :
     Finite (TopologicalSpace.Opens X) :=
@@ -2495,6 +2520,10 @@ example (X : Type u) [TopologicalSpace X] (h1 : ∃ o : LinearOrder X, @OrderTop
 example (X : Type u) [TopologicalSpace X] [LocallyCompactSpace X] :
     TopologyByExample.CoreCompactSpace X :=
     TopologyByExample.coreCompactSpace_of_locallyCompactSpace
+-- locally-compact-locally-connected-locally-hausdorff-implies-compact-open-homeo-group: Compact-open inversion under local Hausdorffness
+example (X : Type u) [TopologicalSpace X] [LocallyCompactSpace X] [LocallyConnectedSpace X] [TopologyByExample.LocallyHausdorffSpace X] :
+    TopologyByExample.CompactOpenHomeoGroup X :=
+    TopologyByExample.compactOpen_of_locallyHausdorff
 -- locally-compact-locally-hausdorff-implies-strongly-choquet: Locally compact locally Hausdorff spaces are strongly Choquet
 example (X : Type u) [TopologicalSpace X] [LocallyCompactSpace X] [TopologyByExample.LocallyHausdorffSpace X] :
     TopologyByExample.StronglyChoquetSpace X :=
@@ -2776,6 +2805,10 @@ example (X : Type u) [TopologicalSpace X] :
 example (X : Type u) [TopologicalSpace X] :
     ((TopologyByExample.Alpha.Space .four (OnePoint X)) → (TopologyByExample.Alpha.Space .four X)) :=
     fun h ↦ let _ := h; TopologyByExample.Alpha.onePoint
+-- one-point-compactification-cardinality-2-to-c: One-point compactification preserves cardinality $2^{\mathfrak c}$
+example (X : Type u) [TopologicalSpace X] (h1 : Cardinal.mk X = 2 ^ Cardinal.continuum) :
+    Cardinal.mk (OnePoint X) = 2 ^ Cardinal.continuum :=
+    TopologyByExample.onePoint_power_continuum h1
 -- one-point-compactification-completely-normal: If a one-point compactification is completely normal, so is the space
 example (X : Type u) [TopologicalSpace X] :
     ((CompletelyNormalSpace (OnePoint X)) → (CompletelyNormalSpace X)) :=
@@ -2804,6 +2837,10 @@ example (X : Type u) [TopologicalSpace X] :
 example (X : Type u) [TopologicalSpace X] :
     ((CompletelyNormalSpace (OnePoint X)) → (NormalSpace X)) :=
     fun h ↦ by_contra fun hn ↦ TopologyByExample.not_completelyNormalSpace_onePoint hn h
+-- one-point-compactification-ordinal-space: One-point compactification preserves ordinal spaces
+example (X : Type u) [TopologicalSpace X] [TopologyByExample.OrdinalTopologySpace X] :
+    TopologyByExample.OrdinalTopologySpace (OnePoint X) :=
+    TopologyByExample.OrdinalTopologySpace.onePoint inferInstance
 -- one-point-compactification-punctiform-and-emb: One-point compactifications reflect punctiformity and real-line embeddability
 example (X : Type u) [TopologicalSpace X] :
     ((TopologyByExample.PunctiformSpace (OnePoint X)) → (TopologyByExample.PunctiformSpace X)) ∧ ((TopologyByExample.EmbeddableInRealLine (OnePoint X)) → (TopologyByExample.EmbeddableInRealLine X)) :=
@@ -3415,6 +3452,10 @@ example (X Y : Type u) [TopologicalSpace X] [TopologicalSpace Y] :
 example (X Y : Type u) [TopologicalSpace X] [TopologicalSpace Y] :
     ((TopologyByExample.LocalModels.Charts X ℝ) → (TopologyByExample.LocalModels.Charts Y ℝ) → (TopologyByExample.LocalModels.Fixed false (X × Y))) :=
     TopologyByExample.LocalModels.prod_line
+-- product-open-path-components: Open path components in a nonempty product
+example (X Y : Type u) [TopologicalSpace X] [TopologicalSpace Y] [Nonempty X] [Nonempty Y] :
+    (TopologyByExample.LocalHomotopy.OpenPathComponents ((X × Y))) ↔ (TopologyByExample.LocalHomotopy.OpenPathComponents (X)) ∧ (TopologyByExample.LocalHomotopy.OpenPathComponents (Y)) :=
+    TopologyByExample.EulerComponents.paths_product_iff
 -- product-paracompact-compact: The product of a paracompact space and a compact space is paracompact
 example (X Y : Type u) [TopologicalSpace X] [TopologicalSpace Y] :
     ((ParacompactSpace X) → (CompactSpace Y) → (ParacompactSpace (X × Y))) :=
@@ -3615,6 +3656,10 @@ example (X : Type u) [TopologicalSpace X] [RegularSpace X] [TopologyByExample.GD
 example (X : Type u) [TopologicalSpace X] [RegularSpace X] :
     TopologyByExample.SemiregularSpace X :=
     inferInstance
+-- regular-locally-euclidean-implies-strongly-locally-homogeneous: Regular locally Euclidean spaces are strongly locally homogeneous
+example (X : Type u) [TopologicalSpace X] [RegularSpace X] (h2 : TopologyByExample.LocalModels.Variable false X) :
+    TopologyByExample.StronglyLocallyHomogeneousSpace X :=
+    TopologyByExample.LocalModels.slh h2
 -- regular-normal-sigma-locally-finite-base-implies-perfectly-normal: Regular normal spaces with a σ-locally finite base are perfectly normal
 example (X : Type u) [TopologicalSpace X] [RegularSpace X] [NormalSpace X] [TopologyByExample.SigmaLocallyFiniteBase X] :
     PerfectlyNormalSpace X :=
@@ -3821,6 +3866,9 @@ example (X : Type u) [TopologicalSpace X] (h1 : ¬(TopologyByExample.HasNontrivi
 example (X : Type u) [TopologicalSpace X] [TopologyByExample.CoverGames.SigmaRelative X] :
     TopologyByExample.CoverGames.Wins .omega .fin .sequence X :=
     TopologyByExample.CoverGames.omega_of_sigmaRelative
+-- simplexwise-inverse-homology-isomorphism: A continuous bijection whose inverse is continuous on singular simplices preserves homology
+noncomputable example := @TopologyByExample.EulerComponents.homology_iso
+assert_standard_axioms TopologyByExample.EulerComponents.homology_iso
 -- simply-connected-implies-abelian-fundamental-group: Simply connected spaces have abelian fundamental group
 example (X : Type u) [TopologicalSpace X] [SimplyConnectedSpace X] :
     TopologyByExample.AbelianFundamentalGroupSpace X :=
@@ -4342,6 +4390,19 @@ assert_standard_axioms TopologyByExample.CardinalCharacteristics.towerNumber_le_
 -- tower-number-uncountable: The tower number is uncountable
 noncomputable example := @TopologyByExample.aleph_one_le_towerNumber
 assert_standard_axioms TopologyByExample.aleph_one_le_towerNumber
+-- two-pole-extension-congruence: Homeomorphisms extend to two-pole extensions
+noncomputable example := @TopologyByExample.TwoPoleExtension.congr
+assert_standard_axioms TopologyByExample.TwoPoleExtension.congr
+-- two-pole-extension-open-embedding: The original space is open in its two-pole extension
+noncomputable example := @TopologyByExample.TwoPoleExtension.openEmbedding
+assert_standard_axioms TopologyByExample.TwoPoleExtension.openEmbedding
+-- two-pole-extension-pair-subcover: Open covers of a two-pole extension have subcovers of size at most two
+noncomputable example := @TopologyByExample.TwoPoleExtension.pair_subcover
+assert_standard_axioms TopologyByExample.TwoPoleExtension.pair_subcover
+-- two-pole-extension-path-connected: The two-pole extension of a nonempty space is path connected
+example (X : Type u) [TopologicalSpace X] [Nonempty X] :
+    ((TopologyByExample.PathPreconnectedSpace (TopologyByExample.TwoPoleExtension X))) :=
+    TopologyByExample.TwoPoleExtension.pathConnected
 -- ultraconnected-has-closed-point-implies-compact: Ultraconnected spaces with a closed point are compact
 example (X : Type u) [TopologicalSpace X] [TopologyByExample.UltraconnectedSpace X] [TopologyByExample.HasClosedPoint X] :
     CompactSpace X :=

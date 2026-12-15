@@ -49,6 +49,7 @@ public import TopologyByExample.Spaces.ClosureComplementOriginal
 public import TopologyByExample.Spaces.CoarseSeparation
 public import TopologyByExample.Spaces.CofiniteChains
 public import TopologyByExample.Spaces.CofiniteEarring
+public import TopologyByExample.Spaces.CofiniteNat
 public import TopologyByExample.Spaces.CofinitePointExamples
 public import TopologyByExample.Spaces.CompactHausdorffBatch12ConnectedT5
 public import TopologyByExample.Spaces.CompactHausdorffBatch2Spaces
@@ -79,6 +80,7 @@ public import TopologyByExample.Spaces.DomainTheoryFrontierSpaces
 public import TopologyByExample.Spaces.DomainTheorySpaces
 public import TopologyByExample.Spaces.DuplicateBranchSpace
 public import TopologyByExample.Spaces.ErdosStars
+public import TopologyByExample.Spaces.EulerComponents
 public import TopologyByExample.Spaces.FiniteNonabelian
 public import TopologyByExample.Spaces.FiniteSupportScott
 public import TopologyByExample.Spaces.FortissimoCardinalities
@@ -816,6 +818,17 @@ example : Nonempty (TopologyByExample.CofinitePoint (TopologyByExample.Alexandro
 -- Condition nontrivial of cofinite-point-duplicate-countable-branch-space
 example : Nontrivial (TopologyByExample.CofinitePoint (TopologyByExample.AlexandroffDuplicate TopologyByExample.CountableCoreExample.Point)) :=
     TopologyByExample.CountableCoreExample.duplicate_extension_nontrivial
+-- cofinite-point-open-extension-cofinite-naturals
+noncomputable example : TopologicalSpace (TopologyByExample.CofinitePoint (TopologyByExample.OpenExtension (CofiniteTopology ℕ))) := inferInstance
+-- cofinite-point-open-extension-cofinite-naturals: open-path-components = false
+example : ¬(TopologyByExample.LocalHomotopy.OpenPathComponents ((TopologyByExample.CofinitePoint (TopologyByExample.OpenExtension (CofiniteTopology ℕ))))) :=
+    TopologyByExample.EulerComponents.not_open_paths
+-- Condition nonempty of cofinite-point-open-extension-cofinite-naturals
+example : Nonempty (TopologyByExample.CofinitePoint (TopologyByExample.OpenExtension (CofiniteTopology ℕ))) :=
+    inferInstance
+-- Condition nontrivial of cofinite-point-open-extension-cofinite-naturals
+example : Nontrivial (TopologyByExample.CofinitePoint (TopologyByExample.OpenExtension (CofiniteTopology ℕ))) :=
+    inferInstance
 -- cofinite-refinement-gap-grid
 noncomputable example : TopologicalSpace (TopologyByExample.CofiniteRefinement TopologyByExample.Spaces.GapGrid.X) := inferInstance
 -- cofinite-refinement-gap-grid: abelian-homeomorphism-group = true

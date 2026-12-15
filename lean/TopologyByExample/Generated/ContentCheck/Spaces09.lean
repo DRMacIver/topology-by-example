@@ -49,6 +49,7 @@ public import TopologyByExample.Spaces.ClosureComplementOriginal
 public import TopologyByExample.Spaces.CocountableAttachment
 public import TopologyByExample.Spaces.CocountableFibreProperties
 public import TopologyByExample.Spaces.CocountableFibreSpace
+public import TopologyByExample.Spaces.CofiniteNat
 public import TopologyByExample.Spaces.CofinitePointExamples
 public import TopologyByExample.Spaces.CofiniteWithDiscreteTail
 public import TopologyByExample.Spaces.CollapsedBernstein
@@ -88,6 +89,7 @@ public import TopologyByExample.Spaces.ErdosDimension
 public import TopologyByExample.Spaces.ErdosNonSigmaCompact
 public import TopologyByExample.Spaces.ErdosProfile
 public import TopologyByExample.Spaces.ErdosSquare
+public import TopologyByExample.Spaces.EulerComponents
 public import TopologyByExample.Spaces.FiniteRSW
 public import TopologyByExample.Spaces.FiniteRSWProfile
 public import TopologyByExample.Spaces.FiniteRealIntervalSums
@@ -247,6 +249,7 @@ public import TopologyByExample.Theorems.OrderCountablyMetacompact
 public import TopologyByExample.Theorems.OrderExtra
 public import TopologyByExample.Theorems.OrderedOrbitCounts
 public import TopologyByExample.Theorems.OrdinalCardinalities
+public import TopologyByExample.Theorems.OrdinalClosure
 public import TopologyByExample.Theorems.OrdinalExamples
 public import TopologyByExample.Theorems.PSpaces
 public import TopologyByExample.Theorems.PSpacesPermanence
@@ -1018,8 +1021,8 @@ noncomputable example : TopologicalSpace TopologyByExample.DoubleArrow := inferI
 example : Cardinal.mk TopologyByExample.DoubleArrow = Cardinal.continuum :=
     TopologyByExample.PowerCardinalities.doubleArrow
 -- double-arrow: complete-linearly-orderable = true
-example : ∃ o : CompleteLinearOrder TopologyByExample.DoubleArrow, letI := o; OrderTopology TopologyByExample.DoubleArrow :=
-    TopologyByExample.DoubleArrow.exists_completeLinearOrder_orderTopology
+example : ∃ o : CompleteLinearOrder TopologyByExample.DoubleArrow, @OrderTopology TopologyByExample.DoubleArrow inferInstance o.toLinearOrder.toPartialOrder.toPreorder :=
+    TopologyByExample.DoubleArrow.completeOrderWitness
 -- double-arrow: countable = false
 example : ¬(Countable TopologyByExample.DoubleArrow) :=
     TopologyByExample.DoubleArrow.not_countable
@@ -2193,6 +2196,14 @@ example : Nonempty (TopologyByExample.OpenExtension TopologyByExample.BranchingC
     inferInstance
 -- Condition nontrivial of open-extension-branching-chains-scott
 example : Nontrivial (TopologyByExample.OpenExtension TopologyByExample.BranchingChains.Point) :=
+    inferInstance
+-- open-extension-cofinite-naturals
+noncomputable example : TopologicalSpace (TopologyByExample.OpenExtension (CofiniteTopology ℕ)) := inferInstance
+-- Condition nonempty of open-extension-cofinite-naturals
+example : Nonempty (TopologyByExample.OpenExtension (CofiniteTopology ℕ)) :=
+    inferInstance
+-- Condition nontrivial of open-extension-cofinite-naturals
+example : Nontrivial (TopologyByExample.OpenExtension (CofiniteTopology ℕ)) :=
     inferInstance
 -- open-rigid-dendrite
 noncomputable example : TopologicalSpace TopologyByExample.OpenRigidDendrite := inferInstance

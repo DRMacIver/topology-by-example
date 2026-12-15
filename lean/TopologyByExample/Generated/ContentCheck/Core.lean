@@ -56,6 +56,7 @@ public import TopologyByExample.Spaces.CompactHausdorffBatch10NSVGammaN
 public import TopologyByExample.Spaces.CompactHausdorffBatch13SuslinNSV
 public import TopologyByExample.Spaces.ConcentricCircles
 public import TopologyByExample.Spaces.OpenSpectrum
+public import TopologyByExample.Spaces.TwoPoleExtension
 public import TopologyByExample.Theorems.AlexandrovSpaces
 public import TopologyByExample.Theorems.AlphaProperties
 public import TopologyByExample.Theorems.ArcConnectedness
@@ -451,7 +452,7 @@ example (X : Type u) [TopologicalSpace X] : Prop :=
     CompactSpace X
 -- complete-linearly-orderable
 example (X : Type u) [TopologicalSpace X] : Prop :=
-    ∃ o : CompleteLinearOrder X, letI := o; OrderTopology X
+    ∃ o : CompleteLinearOrder X, @OrderTopology X inferInstance o.toLinearOrder.toPartialOrder.toPreorder
 -- completely-metrizable
 example (X : Type u) [TopologicalSpace X] : Prop :=
     TopologicalSpace.IsCompletelyMetrizableSpace X
@@ -1413,7 +1414,7 @@ example {X : Type u} {Y : Type v} [TopologicalSpace X] [TopologicalSpace Y] (e :
     TopologyByExample.Homeomorph.compactSpace_iff e
 -- complete-linearly-orderable
 example {X : Type u} {Y : Type v} [TopologicalSpace X] [TopologicalSpace Y] (e : X ≃ₜ Y) :
-    (∃ o : CompleteLinearOrder X, letI := o; OrderTopology X) ↔ (∃ o : CompleteLinearOrder Y, letI := o; OrderTopology Y) :=
+    (∃ o : CompleteLinearOrder X, @OrderTopology X inferInstance o.toLinearOrder.toPartialOrder.toPreorder) ↔ (∃ o : CompleteLinearOrder Y, @OrderTopology Y inferInstance o.toLinearOrder.toPartialOrder.toPreorder) :=
     TopologyByExample.Homeomorph.completeLinearlyOrderable_iff e
 -- completely-metrizable
 example {X : Type u} {Y : Type v} [TopologicalSpace X] [TopologicalSpace Y] (e : X ≃ₜ Y) :
@@ -3075,6 +3076,10 @@ example (X : Type u) [TopologicalSpace X] :
 -- sum
 example (X Y : Type u) [TopologicalSpace X] [TopologicalSpace Y] :
     TopologicalSpace (X ⊕ Y) :=
+    inferInstance
+-- two-pole-extension
+example (X : Type u) [TopologicalSpace X] :
+    TopologicalSpace (TopologyByExample.TwoPoleExtension X) :=
     inferInstance
 -- uniform-cone
 example (X : Type u) [TopologicalSpace X] :

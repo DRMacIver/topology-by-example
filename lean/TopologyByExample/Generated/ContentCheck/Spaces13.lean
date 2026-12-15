@@ -110,6 +110,7 @@ public import TopologyByExample.Spaces.RigidAttachments
 public import TopologyByExample.Spaces.RigidContinuumCube
 public import TopologyByExample.Spaces.RigidDendrite
 public import TopologyByExample.Spaces.ScatteredDoubleInterval
+public import TopologyByExample.Spaces.ScheduledLine
 public import TopologyByExample.Spaces.SequentialFan
 public import TopologyByExample.Spaces.SimpleProducts
 public import TopologyByExample.Spaces.SineCurves
@@ -2412,6 +2413,29 @@ example (required_pos_ch : Cardinal.continuum.{0} = Cardinal.aleph 1) : Nonempty
     inferInstance
 -- Condition nontrivial of scattered-plane-two-line-quotient
 example (required_pos_ch : Cardinal.continuum.{0} = Cardinal.aleph 1) : Nontrivial (TopologyByExample.CHScattered.Double required_pos_ch) :=
+    inferInstance
+-- scheduled-line
+noncomputable example : TopologicalSpace TopologyByExample.ScheduledLine.Space := inferInstance
+-- scheduled-line: countable-dimensional = false
+example : ¬(TopologyByExample.CountableDimensionalSpace TopologyByExample.ScheduledLine.Space) :=
+    TopologyByExample.ScheduledLine.not_countableDimensional
+-- scheduled-line: locally-one-euclidean = true
+example : TopologyByExample.LocalModels.Charts TopologyByExample.ScheduledLine.Space ℝ :=
+    TopologyByExample.ScheduledLine.charts
+-- scheduled-line: t1 = true
+example : T1Space TopologyByExample.ScheduledLine.Space :=
+    inferInstance
+-- Result scheduled-line/branches: Each branch is an open line
+noncomputable example := @TopologyByExample.ScheduledLine.embedding
+assert_standard_axioms TopologyByExample.ScheduledLine.embedding
+-- Result scheduled-line/no-hausdorff-cover: An obstruction to countable covers by Hausdorff subspaces
+noncomputable example := @TopologyByExample.ScheduledLine.no_cover
+assert_standard_axioms TopologyByExample.ScheduledLine.no_cover
+-- Condition nonempty of scheduled-line
+example : Nonempty TopologyByExample.ScheduledLine.Space :=
+    inferInstance
+-- Condition nontrivial of scheduled-line
+example : Nontrivial TopologyByExample.ScheduledLine.Space :=
     inferInstance
 -- sequential-fan-times-rationals
 noncomputable example : TopologicalSpace (TopologyByExample.SequentialFan × ℚ) := inferInstance

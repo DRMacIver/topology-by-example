@@ -127,6 +127,7 @@ public import TopologyByExample.Spaces.StoneanPairs
 public import TopologyByExample.Spaces.SwingleProfiles
 public import TopologyByExample.Spaces.Telophase
 public import TopologyByExample.Spaces.ThomasPlank
+public import TopologyByExample.Spaces.TwoPoleExtension
 public import TopologyByExample.Spaces.UltrafilterCorkscrewTreeSpaces
 public import TopologyByExample.Spaces.UnitInterval
 public import TopologyByExample.Spaces.WheelAdditionalProperties
@@ -192,6 +193,7 @@ public import TopologyByExample.Theorems.EuclideanEmbedding
 public import TopologyByExample.Theorems.ExcludedPointTopologies
 public import TopologyByExample.Theorems.ExtremallyDisconnectedOrder
 public import TopologyByExample.Theorems.FilterAttachment
+public import TopologyByExample.Theorems.FiniteHomotopyExamples
 public import TopologyByExample.Theorems.FixedMore
 public import TopologyByExample.Theorems.FortSpaces
 public import TopologyByExample.Theorems.FortissimoSpaces
@@ -2794,6 +2796,14 @@ noncomputable example := @TopologyByExample.SineCurves.closure_sineCurve
 assert_standard_axioms TopologyByExample.SineCurves.closure_sineCurve
 -- Condition nonempty of topologists-sine-curve
 example : Nonempty TopologyByExample.TopologistsSineCurve :=
+    inferInstance
+-- two-pole-antipodal-sign-triples
+noncomputable example : TopologicalSpace (TopologyByExample.TwoPoleExtension TopologyByExample.SignTriples.Space) := inferInstance
+-- Condition nonempty of two-pole-antipodal-sign-triples
+example : Nonempty (TopologyByExample.TwoPoleExtension TopologyByExample.SignTriples.Space) :=
+    inferInstance
+-- Condition nontrivial of two-pole-antipodal-sign-triples
+example : Nontrivial (TopologyByExample.TwoPoleExtension TopologyByExample.SignTriples.Space) :=
     inferInstance
 -- ultrafilter-corkscrew-tree-unit
 noncomputable example : TopologicalSpace TopologyByExample.UltrafilterCorkscrewTreeUnit := inferInstance

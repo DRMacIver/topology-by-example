@@ -53,6 +53,7 @@ public import TopologyByExample.Spaces.CompactHausdorffBatch7Track1
 public import TopologyByExample.Spaces.ConcentricCircles
 public import TopologyByExample.Spaces.ContinuumCubeProducts
 public import TopologyByExample.Spaces.CountableRank
+public import TopologyByExample.Spaces.EulerComponents
 public import TopologyByExample.Spaces.LargeBlockTrees
 public import TopologyByExample.Spaces.MisraPart01
 public import TopologyByExample.Spaces.MisraPart03
@@ -71,6 +72,7 @@ public import TopologyByExample.Spaces.RudinPart03
 public import TopologyByExample.Spaces.Sierpinski
 public import TopologyByExample.Spaces.StarMetrization
 public import TopologyByExample.Spaces.TodorcevicStrongS
+public import TopologyByExample.Spaces.TwoPoleExtension
 public import TopologyByExample.Theorems.AbelianSummands
 public import TopologyByExample.Theorems.AlexandrovSpaces
 public import TopologyByExample.Theorems.AlmostDisjointFamily
@@ -130,6 +132,8 @@ public import TopologyByExample.Theorems.CellDimension
 public import TopologyByExample.Theorems.ChaberCountablyCompact
 public import TopologyByExample.Theorems.ChainBases
 public import TopologyByExample.Theorems.ChartCardinality
+public import TopologyByExample.Theorems.ChartOrbits
+public import TopologyByExample.Theorems.ChoquetPairs
 public import TopologyByExample.Theorems.ClopenComposition
 public import TopologyByExample.Theorems.ClopenExamples
 public import TopologyByExample.Theorems.ClopenLocalization
@@ -216,6 +220,7 @@ public import TopologyByExample.Theorems.CuratedPruningPass2
 public import TopologyByExample.Theorems.CuratedPruningPass3
 public import TopologyByExample.Theorems.CutMore
 public import TopologyByExample.Theorems.CutPointExamples
+public import TopologyByExample.Theorems.CutPointMaps
 public import TopologyByExample.Theorems.CutPoints
 public import TopologyByExample.Theorems.DeletedAlmostDiscreteMetacompact
 public import TopologyByExample.Theorems.DendriteFiniteTrees
@@ -359,6 +364,7 @@ public import TopologyByExample.Theorems.OrderTopology
 public import TopologyByExample.Theorems.OrderedBound
 public import TopologyByExample.Theorems.OrderedDimension
 public import TopologyByExample.Theorems.OrderedOrbitCounts
+public import TopologyByExample.Theorems.OrdinalClosure
 public import TopologyByExample.Theorems.OrdinalExamples
 public import TopologyByExample.Theorems.PSpaceAnticompact
 public import TopologyByExample.Theorems.PSpaces
@@ -1247,11 +1253,11 @@ example (X : Type u) [TopologicalSpace X] [CompactSpace X] [TopologyByExample.Ul
     SeqCompactSpace X :=
     TopologyByExample.seqCompactSpace_of_compactSpace_of_ultraconnectedSpace
 -- complete-linearly-orderable-implies-h-space: Completely linearly orderable spaces admit H-space structures
-example (X : Type u) [TopologicalSpace X] (h1 : ∃ o : CompleteLinearOrder X, letI := o; OrderTopology X) :
+example (X : Type u) [TopologicalSpace X] (h1 : ∃ o : CompleteLinearOrder X, @OrderTopology X inferInstance o.toLinearOrder.toPartialOrder.toPreorder) :
     TopologyByExample.AdmitsHSpaceStructure X :=
     TopologyByExample.completeLinearlyOrderable_admitsHSpace h1
 -- complete-linearly-orderable-implies-linearly-orderable: Completely linearly orderable spaces are linearly orderable
-example (X : Type u) [TopologicalSpace X] (h1 : ∃ o : CompleteLinearOrder X, letI := o; OrderTopology X) :
+example (X : Type u) [TopologicalSpace X] (h1 : ∃ o : CompleteLinearOrder X, @OrderTopology X inferInstance o.toLinearOrder.toPartialOrder.toPreorder) :
     ∃ o : LinearOrder X, @OrderTopology X _ o.toPreorder :=
     TopologyByExample.exists_linearOrder_of_exists_completeLinearOrder h1
 -- completely-metrizable-implies-cech-complete: Completely metrizable spaces are Čech complete
@@ -1534,6 +1540,10 @@ example (X : Type u) [TopologicalSpace X] [Countable X] [TopologyByExample.Scott
 example (X : Type u) [TopologicalSpace X] [TopologyByExample.CountableSpread X] :
     ∀ S : Set (Set X), (∀ s ∈ S, IsOpen s ∧ s.Nonempty) → S.PairwiseDisjoint id → S.Countable :=
     TopologyByExample.ccc_of_countableSpread
+-- countable-strongly-choquet-t1-implies-scattered: Countable strongly Choquet T₁ spaces are scattered
+example (X : Type u) [TopologicalSpace X] [Countable X] [TopologyByExample.StronglyChoquetSpace X] [T1Space X] :
+    TopologyByExample.ScatteredSpace X :=
+    TopologyByExample.StronglyChoquetSpace.scattered_of_countable
 -- countable-t1-noetherian-baire-implies-finite: Countable T₁ Noetherian Baire spaces are finite
 example (X : Type u) [TopologicalSpace X] [Countable X] [T1Space X] [TopologicalSpace.NoetherianSpace X] [BaireSpace X] :
     Finite X :=
@@ -1569,6 +1579,10 @@ example (X : Type u) [TopologicalSpace X] [TopologyByExample.PunctiformSpace X] 
 example (X : Type u) [TopologicalSpace X] [TopologyByExample.PunctiformSpace X] [T2Space X] [SecondCountableTopology X] [TopologyByExample.TorsionHomeomorphismGroup X] (h5 : ¬(TopologyByExample.HasIsolatedPoint X)) :
     TopologyByExample.NowhereLocallyCompactSpace X :=
     TopologyByExample.HomeoGroups.punctiform_torsion_nowhere h5
+-- cut-point-space-implies-not-countable-endomorphisms: Cut-point spaces have uncountably many continuous self-maps
+example (X : Type u) [TopologicalSpace X] [TopologyByExample.CutPointSpace X] :
+    ¬(TopologyByExample.CountableEndomorphisms X) :=
+    TopologyByExample.CutPointSpace.not_countable_endomorphisms
 -- cut-point-space-implies-not-hyperconnected: Cut-point spaces are never hyperconnected
 example (X : Type u) [TopologicalSpace X] [TopologyByExample.CutPointSpace X] :
     ¬(PreirreducibleSpace X) :=
@@ -1786,6 +1800,9 @@ example (X : Type u) [TopologicalSpace X] [IsEmpty X] :
 example (X : Type u) [TopologicalSpace X] [IsEmpty X] :
     IsEmpty X ∨ SimplyConnectedSpace X :=
     TopologyByExample.uniquePathClass_of_isEmpty
+-- euler-zero-product-with-cofinite-point-extension: Euler characteristic zero after multiplication by a cofinite-point extension
+noncomputable example := @TopologyByExample.EulerComponents.product_zero
+assert_standard_axioms TopologyByExample.EulerComponents.product_zero
 -- extremally-disconnected-implies-f-space: Extremally disconnected spaces are F-spaces
 example (X : Type u) [TopologicalSpace X] [ExtremallyDisconnected X] :
     TopologyByExample.FSpace X :=
@@ -2323,6 +2340,10 @@ example (X : Type u) [TopologicalSpace X] [TopologyByExample.LocallyHausdorffSpa
 example (X : Type u) [TopologicalSpace X] [TopologyByExample.LocallyMetrizableSpace X] :
     TopologyByExample.LocallyHausdorffSpace X :=
     TopologyByExample.LocallyMetrizableSpace.locally_hausdorff
+-- locally-n-euclidean-half-space-isolated-implies-discrete: An isolated point forces common chart dimension zero
+example (X : Type u) [TopologicalSpace X] (h1 : TopologyByExample.LocalModels.Fixed true X) [TopologyByExample.HasIsolatedPoint X] :
+    DiscreteTopology X :=
+    TopologyByExample.LocalModels.discrete_of_isolated h1
 -- locally-n-euclidean-half-space-t2-second-countable-implies-topological-manifold-with-boundary: A Hausdorff second-countable space that is locally an n-dimensional Euclidean half-space is a topological manifold with boundary
 example (X : Type u) [TopologicalSpace X] (h1 : TopologyByExample.LocalModels.Fixed true X) [T2Space X] [SecondCountableTopology X] :
     TopologyByExample.LocalModels.Manifold true X :=
@@ -4104,6 +4125,14 @@ example (X : Type u) [TopologicalSpace X] [Nontrivial X] (h2 : ¬(3 ≤ Cardinal
     Nonempty (X ≃ₜ Bool) ∨ Nonempty (X ≃ₜ TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete) ∨ Nonempty (X ≃ₜ Prop) :=
     TopologyByExample.SmallCardinalities.classify_pair (X := X) h2
 assert_standard_axioms TopologyByExample.SmallCardinalities.classify_pair
+-- two-pole-extension-simply-connected: The two-pole extension of a nonempty path connected space is simply connected
+example (X : Type u) [TopologicalSpace X] [Nonempty X] :
+    ((TopologyByExample.PathPreconnectedSpace X) → (SimplyConnectedSpace (TopologyByExample.TwoPoleExtension X))) :=
+    fun h ↦ by let := h; exact TopologyByExample.TwoPoleExtension.simplyConnected
+-- two-pole-extension-torsion-free-homology-reflection: Two-pole extensions reflect torsion-free homology
+example (X : Type u) [TopologicalSpace X] :
+    ((TopologyByExample.TorsionFreeHomologySpace (TopologyByExample.TwoPoleExtension X)) → (TopologyByExample.TorsionFreeHomologySpace X)) :=
+    TopologyByExample.TwoPoleExtension.torsionFree
 -- tychonoff-implies-completely-regular: Every space that is Tychonoff is completely regular
 example (X : Type u) [TopologicalSpace X] (h1 : CompletelyRegularSpace X ∧ T2Space X) :
     CompletelyRegularSpace X :=
@@ -11092,15 +11121,11 @@ example (X : Type u) [TopologicalSpace X] [Subsingleton X] :
 example (X : Type u) [TopologicalSpace X] [Subsingleton X] :
     R0Space X := by
   have s1 : R0Space Empty := by
-    have v_cw_complex : TopologyByExample.CWComplexSpace Empty := TopologyByExample.empty_cwComplexSpace
-    have i_1 : (TopologyByExample.CWComplexSpace Empty) → PerfectlyNormalSpace Empty := by
+    have v_bihomogeneous : TopologyByExample.BihomogeneousSpace Empty := TopologyByExample.PolishSpaces.bihomogeneous_of_isEmpty
+    have i_1 : (TopologyByExample.BihomogeneousSpace Empty) → R0Space Empty := by
       intro h1
-      exact (TopologyByExample.CWComplexes.cw_perfectlyNormal : PerfectlyNormalSpace Empty)
-    have v_perfectly_normal : PerfectlyNormalSpace Empty := (i_1 v_cw_complex)
-    have i_2 : (PerfectlyNormalSpace Empty) → R0Space Empty := by
-      intro h1
-      exact (TopologyByExample.r0Space_of_perfectlyNormalSpace : R0Space Empty)
-    have v_r0 : R0Space Empty := (i_2 v_perfectly_normal)
+      exact (TopologyByExample.BihomogeneousSpace.r0 : R0Space Empty)
+    have v_r0 : R0Space Empty := (i_1 v_bihomogeneous)
     exact v_r0
   have s2 : R0Space Unit := by
     have v_cw_complex : TopologyByExample.CWComplexSpace Unit := TopologyByExample.CWManifolds.unit_cwComplexSpace
@@ -12622,29 +12647,25 @@ example (X : Type u) [TopologicalSpace X] [Subsingleton X] :
       intro h1
       exact (inferInstance : DiscreteTopology Empty)
     have v_discrete : DiscreteTopology Empty := (i_1 v_subsingleton)
-    have i_2 : (DiscreteTopology Empty) → TopologyByExample.LocallyFiniteSpace Empty := by
+    have i_2 : (DiscreteTopology Empty) → TopologyByExample.ScatteredSpace Empty := by
       intro h1
-      exact (TopologyByExample.LocallyFiniteSpace.of_discrete : TopologyByExample.LocallyFiniteSpace Empty)
-    have v_locally_finite : TopologyByExample.LocallyFiniteSpace Empty := (i_2 v_discrete)
-    have i_3 : (TopologyByExample.LocallyFiniteSpace Empty) → TopologyByExample.StronglyChoquetSpace Empty := by
+      exact (inferInstance : TopologyByExample.ScatteredSpace Empty)
+    have v_scattered : TopologyByExample.ScatteredSpace Empty := (i_2 v_discrete)
+    have i_3 : (TopologyByExample.ScatteredSpace Empty) → TopologyByExample.StronglyChoquetSpace Empty := by
       intro h1
-      exact (TopologyByExample.StronglyChoquetSpace.locally_finite : TopologyByExample.StronglyChoquetSpace Empty)
-    have v_strongly_choquet : TopologyByExample.StronglyChoquetSpace Empty := (i_3 v_locally_finite)
+      exact (TopologyByExample.StronglyChoquetSpace.of_scattered : TopologyByExample.StronglyChoquetSpace Empty)
+    have v_strongly_choquet : TopologyByExample.StronglyChoquetSpace Empty := (i_3 v_scattered)
     exact v_strongly_choquet
   have s2 : TopologyByExample.StronglyChoquetSpace Unit := by
-    have v_subsingleton : Subsingleton Unit := inferInstance
-    have i_1 : (Subsingleton Unit) → DiscreteTopology Unit := by
+    have v_ordinal_space : TopologyByExample.OrdinalTopologySpace Unit := TopologyByExample.point_ordinalTopology
+    have i_1 : (TopologyByExample.OrdinalTopologySpace Unit) → TopologyByExample.ScatteredSpace Unit := by
       intro h1
-      exact (inferInstance : DiscreteTopology Unit)
-    have v_discrete : DiscreteTopology Unit := (i_1 v_subsingleton)
-    have i_2 : (DiscreteTopology Unit) → TopologyByExample.LocallyFiniteSpace Unit := by
+      exact (TopologyByExample.scattered_of_ordinal : TopologyByExample.ScatteredSpace Unit)
+    have v_scattered : TopologyByExample.ScatteredSpace Unit := (i_1 v_ordinal_space)
+    have i_2 : (TopologyByExample.ScatteredSpace Unit) → TopologyByExample.StronglyChoquetSpace Unit := by
       intro h1
-      exact (TopologyByExample.LocallyFiniteSpace.of_discrete : TopologyByExample.LocallyFiniteSpace Unit)
-    have v_locally_finite : TopologyByExample.LocallyFiniteSpace Unit := (i_2 v_discrete)
-    have i_3 : (TopologyByExample.LocallyFiniteSpace Unit) → TopologyByExample.StronglyChoquetSpace Unit := by
-      intro h1
-      exact (TopologyByExample.StronglyChoquetSpace.locally_finite : TopologyByExample.StronglyChoquetSpace Unit)
-    have v_strongly_choquet : TopologyByExample.StronglyChoquetSpace Unit := (i_3 v_locally_finite)
+      exact (TopologyByExample.StronglyChoquetSpace.of_scattered : TopologyByExample.StronglyChoquetSpace Unit)
+    have v_strongly_choquet : TopologyByExample.StronglyChoquetSpace Unit := (i_2 v_scattered)
     exact v_strongly_choquet
   rcases TopologyByExample.nonempty_homeomorph_empty_or_unit_of_subsingleton (X := X) with h | h
   · exact (TopologyByExample.StronglyChoquetSpace.invariant h.some).2 s1
@@ -18897,23 +18918,40 @@ example (X : Type u) [TopologicalSpace X] [Nontrivial X] (h2 : ¬(3 ≤ Cardinal
 example (X : Type u) [TopologicalSpace X] [Nontrivial X] (h2 : ¬(3 ≤ Cardinal.mk X)) :
     ¬(TopologyByExample.LocalModels.Charts X ℝ) := by
   have s1 : ¬(TopologyByExample.LocalModels.Charts Bool ℝ) := by
+    have v_finite : Finite Bool := by
+      have h1 : Finite Bool := inferInstance
+      let : Finite Bool := h1
+      exact (by
+        let X := Bool
+        let h_finite := h1
+        exact (inferInstance))
+    have i_1 : (Finite Bool) → CompactSpace Bool := by
+      intro h1
+      exact (Finite.compactSpace : CompactSpace Bool)
+    have v_compact : CompactSpace Bool := (i_1 v_finite)
     have v_discrete : DiscreteTopology Bool := by
       exact (by
         let X := Bool
         exact (inferInstance))
-    have i_1 : (DiscreteTopology Bool) → TopologyByExample.ScatteredSpace Bool := by
+    have i_2 : (DiscreteTopology Bool) → ∃ o : LinearOrder Bool, @OrderTopology Bool _ o.toPreorder := by
       intro h1
-      exact (inferInstance : TopologyByExample.ScatteredSpace Bool)
-    have v_scattered : TopologyByExample.ScatteredSpace Bool := (i_1 v_discrete)
-    have v_admits_topological_group_structure : TopologyByExample.AdmitsTopologicalGroupStructure Bool := TopologyByExample.PolishSpaces.bool_admitsTopologicalGroupStructure
-    have i_2 : (TopologyByExample.ScatteredSpace Bool) → (¬(TopologyByExample.HasIsolatedPoint Bool)) → ¬(TopologyByExample.AdmitsTopologicalGroupStructure Bool) := by
-      intro h1 h2
-      exact (TopologyByExample.PolishSpaces.scattered_no_isolated_not_admitsTopologicalGroupStructure h2 : ¬(TopologyByExample.AdmitsTopologicalGroupStructure Bool))
-    have v_has_isolated_point : TopologyByExample.HasIsolatedPoint Bool := Classical.byContradiction fun hj ↦ (i_2 v_scattered hj) v_admits_topological_group_structure
-    have i_3 : (TopologyByExample.LocalModels.Charts Bool ℝ) → ¬(TopologyByExample.HasIsolatedPoint Bool) := by
+      exact (TopologyByExample.discrete_linearlyOrderable : ∃ o : LinearOrder Bool, @OrderTopology Bool _ o.toPreorder)
+    have v_linearly_orderable : ∃ o : LinearOrder Bool, @OrderTopology Bool _ o.toPreorder := (i_2 v_discrete)
+    have c_nonempty : Nonempty Bool := by
+      have h1 : Nontrivial Bool := inferInstance
+      let : Nontrivial Bool := h1
+      exact (by
+        let X := Bool
+        let h_nontrivial := h1
+        exact (inferInstance))
+    have i_3 : (CompactSpace Bool) → (∃ o : LinearOrder Bool, @OrderTopology Bool _ o.toPreorder) → (Nonempty Bool) → ∃ o : CompleteLinearOrder Bool, @OrderTopology Bool inferInstance o.toLinearOrder.toPartialOrder.toPreorder := by
+      intro h1 h2 c1
+      exact (TopologyByExample.exists_completeLinearOrder_of_compactSpace h2 : ∃ o : CompleteLinearOrder Bool, @OrderTopology Bool inferInstance o.toLinearOrder.toPartialOrder.toPreorder)
+    have v_complete_linearly_orderable : ∃ o : CompleteLinearOrder Bool, @OrderTopology Bool inferInstance o.toLinearOrder.toPartialOrder.toPreorder := (i_3 v_compact v_linearly_orderable c_nonempty)
+    have i_4 : (∃ o : CompleteLinearOrder Bool, @OrderTopology Bool inferInstance o.toLinearOrder.toPartialOrder.toPreorder) → ¬(TopologyByExample.LocalModels.Charts Bool ℝ) := by
       intro h1
-      exact (TopologyByExample.SatV3.not_hasIsolatedPoint_of_charts h1 : ¬(TopologyByExample.HasIsolatedPoint Bool))
-    have v_locally_one_euclidean : ¬(TopologyByExample.LocalModels.Charts Bool ℝ) := fun hj ↦ (i_3 hj) v_has_isolated_point
+      exact (TopologyByExample.completeLinearOrder_not_line h1 : ¬(TopologyByExample.LocalModels.Charts Bool ℝ))
+    have v_locally_one_euclidean : ¬(TopologyByExample.LocalModels.Charts Bool ℝ) := (i_4 v_complete_linearly_orderable)
     exact v_locally_one_euclidean
   have s2 : ¬(TopologyByExample.LocalModels.Charts TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete ℝ) := by
     have v_indiscrete : IndiscreteTopology TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete := inferInstance
@@ -21633,14 +21671,14 @@ example (X : Type u) [TopologicalSpace X] [Nontrivial X] (h2 : ¬(3 ≤ Cardinal
       exact (by
         let X := Bool
         exact (inferInstance))
-    have i_1 : (DiscreteTopology Bool) → TopologyByExample.LocallyFiniteSpace Bool := by
+    have i_1 : (DiscreteTopology Bool) → TopologyByExample.ScatteredSpace Bool := by
       intro h1
-      exact (TopologyByExample.LocallyFiniteSpace.of_discrete : TopologyByExample.LocallyFiniteSpace Bool)
-    have v_locally_finite : TopologyByExample.LocallyFiniteSpace Bool := (i_1 v_discrete)
-    have i_2 : (TopologyByExample.LocallyFiniteSpace Bool) → TopologyByExample.StronglyChoquetSpace Bool := by
+      exact (inferInstance : TopologyByExample.ScatteredSpace Bool)
+    have v_scattered : TopologyByExample.ScatteredSpace Bool := (i_1 v_discrete)
+    have i_2 : (TopologyByExample.ScatteredSpace Bool) → TopologyByExample.StronglyChoquetSpace Bool := by
       intro h1
-      exact (TopologyByExample.StronglyChoquetSpace.locally_finite : TopologyByExample.StronglyChoquetSpace Bool)
-    have v_strongly_choquet : TopologyByExample.StronglyChoquetSpace Bool := (i_2 v_locally_finite)
+      exact (TopologyByExample.StronglyChoquetSpace.of_scattered : TopologyByExample.StronglyChoquetSpace Bool)
+    have v_strongly_choquet : TopologyByExample.StronglyChoquetSpace Bool := (i_2 v_scattered)
     exact v_strongly_choquet
   have s2 : TopologyByExample.StronglyChoquetSpace TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete := by
     have v_finite : Finite TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete := inferInstance

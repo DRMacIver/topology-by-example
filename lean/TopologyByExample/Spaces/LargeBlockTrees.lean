@@ -10,6 +10,7 @@ public import TopologyByExample.Theorems.CutPoints
 public import TopologyByExample.Theorems.ClosedRetracts
 public import TopologyByExample.Cardinals.Basic
 public import TopologyByExample.Theorems.WeaklyLindelof
+public import TopologyByExample.Theorems.Refinements
 public import Mathlib.GroupTheory.FreeGroup.Reduce
 public import Mathlib.SetTheory.Cardinal.Free
 public import Mathlib.Order.Filter.Ultrafilter.Basic
@@ -22,6 +23,8 @@ public import Mathlib.Analysis.Real.Cardinality
 The independent tests of KannanUltrafilters and simultaneous separation
 of FewMapsLimits work also on an uncountable alphabet. With a single
 such block type we obtain the uncountable analogue of BlockTrees.
+A smaller common support for the ultrafilters ensures that every
+point-countable family of open sets in one star has size less than the star.
 
 This file was written by Codex (OpenAI's AI model) working under the direction of
 David R. MacIver, who reviews it and is responsible for it.
@@ -38,19 +41,19 @@ namespace TopologyByExample.LargeBlockTrees
 abbrev Letter (A : Type) := (Finset A × Finset (Finset A)) × A
 
 /-- A step of the simultaneous separation argument. -/
-structure Step (A : Type) where
+structure Step (A B : Type) where
   /-- The current family of filters. -/
-  base : Option A → Filter (Letter A)
+  base : Option B → Filter (Letter A)
   /-- Test bits spent at this step. -/
   spent : Finset (Set A)
 
-variable {A : Type} [Uncountable A]
+variable {A : Type} [Uncountable A] {B : Type}
 
 local notation "D" => Letter A
 local notation "P" => Option A
 local notation "Bit" => Set A
-local notation "Stage" => Step A
-local notation "Job" => (Option A × Option A × (Letter A → Letter A))
+local notation "Stage" => Step A B
+local notation "Job" => (Option B × Option B × (Letter A → Letter A))
 local notation "rows" => (cocountable : Filter (Letter A))
 
 private theorem mk_letter : #D = #A := by
@@ -152,11 +155,11 @@ theorem Reserve.force (h : Reserve F S) {i : Bit} (hi : i ∉ S) (p : Prop) :
   have hne : j ≠ i := fun he ↦ ht j hj (Or.inl he)
   simpa [hne] using hb j (Finset.mem_insert_of_mem hj)
 
-private def Separate (q : Job) (f : P → Filter D) : Prop :=
+private def Separate (q : Job) (f : Option B → Filter D) : Prop :=
   ∃ B : Set D, (∀ k ≠ q.1, B ∈ f k) ∧ (q.2.2 ⁻¹' B)ᶜ ∈ f q.1
 
 omit [Uncountable A] in
-private theorem advance {S : Set Bit} (f : P → Filter D) (h : ∀ i, Reserve (f i) S)
+private theorem advance {S : Set Bit} (f : Option B → Filter D) (h : ∀ i, Reserve (f i) S)
     (hs : #S < 2 ^ #A) (q : Job) : ∃ v : Stage, v.base ≤ f ∧ Separate q v.base ∧
       ∀ i, Reserve (v.base i) (S ∪ ↑v.spent) := by
   classical
@@ -198,7 +201,7 @@ private theorem advance {S : Set Bit} (f : P → Filter D) (h : ∀ i, Reserve (
 private def used {ι : Type} (v : ι → Stage) : Set Bit :=
   ⋃ i, ((v i).spent : Set Bit)
 
-private def limit {ι : Type} (v : ι → Stage) (n : P) : Filter D :=
+private def limit {ι : Type} (v : ι → Stage) (n : Option B) : Filter D :=
   rows ⊓ ⨅ i, (v i).base n
 
 omit [Uncountable A] in
@@ -208,7 +211,7 @@ private theorem limit_le {ι : Type} (v : ι → Stage) (i : ι) : limit v ≤ (
 private theorem limit_reserve {ι : Type} [LinearOrder ι] (v : ι → Stage)
     (hm : Antitone fun i ↦ (v i).base)
     (hl : ∀ i n, (v i).base n ≤ rows)
-    (hr : ∀ i n, Reserve ((v i).base n) (used v)) (n : P) :
+    (hr : ∀ i n, Reserve ((v i).base n) (used v)) (n : Option B) :
     Reserve (limit v n) (used v) := by
   rcases isEmpty_or_nonempty ι with he | he
   · simpa [limit] using rows_reserve.weaken (empty_subset (used v))
@@ -224,12 +227,12 @@ private theorem small_used {ι : Type} (v : ι → Stage) (h : #ι < 2 ^ #A) : #
   exact mul_lt_of_lt ((aleph0_le_mk A).trans (cantor _).le) h
     ((ciSup_le' fun _ ↦ mk_le_aleph0).trans_lt ((aleph0_le_mk A).trans_lt (cantor _)))
 
-private theorem task_size : #Job = 2 ^ #A := by
+private theorem task_size (cap : #(Option B) ≤ 2 ^ #A) : #Job = 2 ^ #A := by
   have h := aleph0_le_mk A
   rw [mk_prod, mk_prod, mk_arrow]
-  simp only [lift_id, mk_letter, mk_pts, power_self_eq h]
-  rw [mul_eq_right (h.trans (cantor _).le) (cantor _).le (aleph0_pos.trans_le h).ne',
-    mul_eq_right (h.trans (cantor _).le) (cantor _).le (aleph0_pos.trans_le h).ne']
+  simp only [lift_id, mk_letter, power_self_eq h]
+  rw [mul_eq_right (h.trans (cantor _).le) cap (mk_ne_zero_iff.mpr inferInstance),
+    mul_eq_right (h.trans (cantor _).le) cap (mk_ne_zero_iff.mpr inferInstance)]
 
 private def Good (q : Job) {ι : Type} (v : ι → Stage) (w : Stage) : Prop :=
   w.base ≤ limit v ∧ Separate q w.base ∧ ∀ n, Reserve (w.base n) (used v ∪ ↑w.spent)
@@ -239,13 +242,14 @@ private noncomputable def nextStage (q : Job) {ι : Type} (v : ι → Stage) : S
   Classical.epsilon (Good q v)
 
 variable {α : Type} [LinearOrder α] [WellFoundedLT α]
-  (e : α ≃ Option A × Option A × (Letter A → Letter A))
+  (e : α ≃ Option B × Option B × (Letter A → Letter A))
 
 private noncomputable def stages : α → Stage :=
   wellFounded_lt.fix fun (q : α) (g : ∀ r, r < q → Stage) ↦
     nextStage (e q) (fun i : Iio q ↦ g i i.property)
 
-private theorem good_stages (he : (#α).ord = Ordinal.type (α := α) (· < ·))
+private theorem good_stages (cap : #(Option B) ≤ 2 ^ #A)
+    (he : (#α).ord = Ordinal.type (α := α) (· < ·))
     (q : α) : Good (e q) (fun r : Iio q ↦ stages e r) (stages e q) := by
   induction q using WellFoundedLT.induction with
   | ind q ih =>
@@ -264,7 +268,7 @@ private theorem good_stages (he : (#α).ord = Ordinal.type (α := α) (· < ·))
       · obtain ⟨j, hj⟩ := mem_iUnion.mp h
         exact mem_iUnion.mpr ⟨⟨j, lt_trans (mem_Iio.mp j.property) (mem_Iio.mp i.property)⟩, hj⟩
       exact mem_iUnion.mpr ⟨i, h⟩
-    have hs := small_used v ((mk_Iio_lt q he).trans_eq ((mk_congr e).trans task_size))
+    have hs := small_used v ((mk_Iio_lt q he).trans_eq ((mk_congr e).trans (task_size cap)))
     have eq : stages e q = nextStage (e q) v := by
       rw [stages, WellFounded.fix_eq]
       rfl
@@ -272,9 +276,10 @@ private theorem good_stages (he : (#α).ord = Ordinal.type (α := α) (· < ·))
     exact Classical.epsilon_spec (show ∃ w, Good (e q) v w from advance (limit v) hr hs (e q))
 
 include e in
-private theorem final_base (he : (#α).ord = Ordinal.type (α := α) (· < ·)) :
-    ∃ f : P → Filter D, (∀ n, f n ≤ rows) ∧ (∀ n, (f n).NeBot) ∧ ∀ q, Separate q f := by
-  have hg := good_stages e he
+private theorem final_base (cap : #(Option B) ≤ 2 ^ #A)
+    (he : (#α).ord = Ordinal.type (α := α) (· < ·)) :
+    ∃ f : Option B → Filter D, (∀ n, f n ≤ rows) ∧ (∀ n, (f n).NeBot) ∧ ∀ q, Separate q f := by
+  have hg := good_stages e cap he
   have hm : Antitone fun i ↦ (stages e i).base := by
     intro i j hij
     rcases hij.eq_or_lt with rfl | h
@@ -302,15 +307,57 @@ private theorem final_base (he : (#α).ord = Ordinal.type (α := α) (· < ·)) 
 
 /-- For each map out of a given ultrafilter there is a single test set
 large for every other ultrafilter but small for the image. -/
-theorem simultaneous :
-    ∃ u : P → Ultrafilter D, (∀ n, (u n : Filter D) ≤ rows) ∧
+theorem simultaneous_general (cap : #(Option B) ≤ 2 ^ #A) :
+    ∃ u : Option B → Ultrafilter D, (∀ n, (u n : Filter D) ≤ rows) ∧
       ∀ i (g : D → D), ∃ B : Set D, (∀ j ≠ i, B ∈ u j) ∧ (g ⁻¹' B)ᶜ ∈ u i := by
   obtain ⟨l, hw, he⟩ := exists_ord_eq_type_lt Job
-  obtain ⟨f, hf, hn, hm⟩ := @final_base A _ Job l hw (Equiv.refl _) he
+  obtain ⟨f, hf, hn, hm⟩ := @final_base A _ B Job l hw (Equiv.refl _) cap he
   refine ⟨fun n ↦ Ultrafilter.of (f n), fun n ↦ (Ultrafilter.of_le _).trans (hf n), ?_⟩
   intro i g
   obtain ⟨B, hb, ha⟩ := hm (i, none, g)
   exact ⟨B, fun j hj ↦ Ultrafilter.of_le _ (hb j hj), Ultrafilter.of_le _ ha⟩
+
+/-- Simultaneously separate as many ultrafilters as there are letters. -/
+theorem simultaneous :
+    ∃ u : P → Ultrafilter D, (∀ n, (u n : Filter D) ≤ rows) ∧
+      ∀ i (g : D → D), ∃ B : Set D, (∀ j ≠ i, B ∈ u j) ∧ (g ⁻¹' B)ᶜ ∈ u i :=
+  simultaneous_general (mk_pts.trans_le (Cardinal.cantor _).le)
+
+/-- At size two to the continuum we can use a common support of size continuum. -/
+theorem supported :
+    ∃ u : P → Ultrafilter D, (∀ n, (u n : Filter D) ≤ rows) ∧
+      (∀ i (g : D → D), ∃ B : Set D, (∀ j ≠ i, B ∈ u j) ∧ (g ⁻¹' B)ᶜ ∈ u i) ∧
+        (#A = 2 ^ 𝔠 → ∃ T : Set D, #T ≤ 𝔠 ∧ ∀ i, T ∈ u i) := by
+  by_cases h : #A = 2 ^ 𝔠
+  · have cap : #P ≤ 2 ^ #ℝ := by rw [mk_pts, h, mk_real]
+    obtain ⟨v, hv, hw⟩ := simultaneous_general cap
+    have le : #(Letter ℝ) ≤ #D := by
+      rw [mk_letter, mk_letter, h, mk_real]
+      exact (Cardinal.cantor _).le
+    obtain ⟨e⟩ := le
+    refine ⟨fun i ↦ Ultrafilter.map e (v i), ?_, ?_, ?_⟩
+    · intro i U hu
+      apply hv i
+      exact mem_cocountable.mpr ((mem_cocountable.mp hu).preimage e.injective)
+    · intro i g
+      obtain ⟨C, hc, hc'⟩ := hw i (Function.invFun e ∘ g ∘ e)
+      refine ⟨e '' C, fun j hj ↦ ?_, ?_⟩
+      · rw [Ultrafilter.mem_map, e.injective.preimage_image]
+        exact hc j hj
+      rw [Ultrafilter.mem_map]
+      apply mem_of_superset hc'
+      intro d hd
+      rintro ⟨t, ht, he⟩
+      apply hd
+      change Function.invFun e (g (e d)) ∈ C
+      rw [← he, Function.leftInverse_invFun e.injective t]
+      exact ht
+    · refine fun _ ↦ ⟨range e, mk_range_le.trans ?_, fun i ↦ ?_⟩
+      · rw [mk_letter, mk_real]
+      rw [Ultrafilter.mem_map, preimage_range]
+      exact univ_mem
+  obtain ⟨u, hu, hw⟩ := simultaneous (A := A)
+  exact ⟨u, hu, hw, fun e ↦ (h e).elim⟩
 
 /-! ## The block on one star -/
 
@@ -322,14 +369,14 @@ def splitPoint : P ≃ P × D := Classical.choice (Cardinal.eq.mp (by
 def child (x : P) (d : D) := splitPoint.symm (x, d)
 
 /-- Ultrafilter assigned to x. -/
-def u (x : P) := simultaneous.choose x
+def u (x : P) := supported.choose x
 
 private theorem child_inj (x : P) : Function.Injective (child x) :=
   fun _ _ h ↦ (Prod.mk.inj (splitPoint.symm.injective h)).2
 
 private theorem avoid (x : P) (s : Set P) (hs : s.Countable) :
     ∀ᶠ d in (u x : Filter D), child x d ∉ s := by
-  apply simultaneous.choose_spec.1
+  apply supported.choose_spec.1
   exact mem_cocountable.mpr (by simpa [compl_ofPred, preimage] using hs.preimage (child_inj x))
 
 /-- Large sets contain ultrafilter-many children. -/
@@ -368,7 +415,7 @@ private theorem point_test {f : P → P}
     (hf : ∀ V, BlockOpen V → BlockOpen (f ⁻¹' V))
     (x : P) (h : x ≠ f x) : ∀ᶠ d in (u x : Filter D), f (child x d) = f x := by
   let g (d : D) := (splitPoint (f (child x d))).2
-  obtain ⟨B, hb, ha⟩ := simultaneous.choose_spec.2 x g
+  obtain ⟨B, hb, ha⟩ := supported.choose_spec.2.1 x g
   let W : Set P := {y | y = f x ∨
     (y ≠ x ∧ (splitPoint y).1 ≠ x ∧ (splitPoint y).2 ∈ B)}
   have hl (y : P) (hy : y ≠ x) : Large W y := by
@@ -883,5 +930,74 @@ theorem power_discrete : ∃ s : Set (Tree Power), IsClosed s ∧ IsDiscrete s �
 theorem double_power_size : ¬ #(Tree DoublePower) ≤ 2 ^ 𝔠 := by
   rw [cardinality, DoublePower, mk_set, mk_set, mk_real]
   exact (Cardinal.cantor _).not_ge
+
+private theorem marker_open (d : D) (i : P) :
+    BlockOpen {z | z = child i d ∨ z ∉ range (fun j ↦ child j d)} := by
+  have h (y : P) : Large {z | z = child i d ∨ z ∉ range (fun j ↦ child j d)} y := by
+    have hv : {d}ᶜ ∈ (u y : Filter D) :=
+      supported.choose_spec.1 y (mem_cocountable.mpr (by simp))
+    filter_upwards [hv] with e he
+    refine Or.inr ?_
+    rintro ⟨j, hj⟩
+    exact he (Prod.mk.inj (splitPoint.symm.injective hj.symm)).2
+  exact ⟨fun y _ ↦ h y, fun _ ↦ Eventually.of_forall h⟩
+
+/-- If the ultrafilters have common support of size at most continuum,
+the star has a small dense subset but requires many more members in
+any refinement separating the marked children. -/
+theorem not_meta (ha : #A = 2 ^ 𝔠) : ¬ MetaLindelofSpace (Tree A) := by
+  classical
+  intro h
+  obtain ⟨T, ht, hu⟩ := supported.choose_spec.2.2 ha
+  let d : D := Classical.arbitrary D
+  let m (i : P) := child i d
+  let U (i : P) := (coord 1 ∘ vertex.symm) ⁻¹' {z | z = m i ∨ z ∉ range m}
+  have ho (i) : IsOpen (U i) := project_open _ (marker_open _ _)
+  have hc : ⋃₀ range U = univ := by
+    refine eq_univ_of_forall fun z ↦ ?_
+    by_cases hz : coord 1 (vertex.symm z) ∈ range m
+    · obtain ⟨i, hi⟩ := hz
+      exact mem_sUnion.mpr ⟨_, mem_range_self i, .inl hi.symm⟩
+    exact mem_sUnion.mpr ⟨_, mem_range_self none, .inr hz⟩
+  obtain ⟨V, hv, hp⟩ := h.refineCover _ (forall_mem_range.mpr ho) hc
+  choose W hw hm using fun i ↦ mem_sUnion.mp
+    ((hv 0).cover.symm ▸ mem_univ (arm 1 (m i)) : arm 1 (m i) ∈ ⋃₀ V 0)
+  have only (i j : P) (he : arm 1 (m i) ∈ U j) : i = j := by
+    have h' : m i = m j ∨ m i ∉ range m := by simpa only [U, mem_preimage, Function.comp_apply,
+      arm, Equiv.symm_apply_apply, own, mem_ofPred_eq] using he
+    exact (Prod.mk.inj (splitPoint.symm.injective (h'.resolve_right (not_not.mpr
+      (mem_range_self i))))).1
+  have hi : Function.Injective W := by
+    intro i j he
+    obtain ⟨_, ⟨k, rfl⟩, hs⟩ := (hv 0).refines _ (hw j)
+    exact (only i k (hs (he ▸ hm i))).trans (only j k (hs (hm j))).symm
+  let e : ℕ ↪ P := Infinite.natEmbedding _
+  let I := ℕ × T
+  let F (j : I) := {v ∈ V 0 | arm 1 (child (e j.1) j.2.val) ∈ v}
+  have hit (i : P) : W i ∈ ⋃ j, F j := by
+    have hv' : ∀ᶠ x in cofinite, Large (arm 1 ⁻¹' W i) x :=
+      (op.mp ((hv 0).isOpen _ (hw i)) 1).many ⟨m i, hm i⟩
+    obtain ⟨n, hn⟩ := ((mem_cofinite.mp hv').preimage e.injective.injOn).exists_notMem
+    have hn' : Large (arm 1 ⁻¹' W i) (e n) := not_not.mp hn
+    have hu' : ∀ᶠ a in (u (e n) : Filter D), a ∈ T := hu _
+    obtain ⟨a, ha', hmem⟩ := (hu'.and hn').exists
+    exact mem_iUnion.mpr ⟨(n, ⟨a, ha'⟩), hw i, hmem⟩
+  have small : #(⋃ j, F j) ≤ 𝔠 := by
+    have hI : #I ≤ 𝔠 := by
+      rw [show I = (ℕ × T) from rfl, mk_prod, lift_id, lift_id, mk_nat]
+      exact (mul_le_mul' aleph0_le_continuum ht).trans_eq
+        (mul_eq_self aleph0_le_continuum)
+    refine (mk_iUnion_le F).trans ?_
+    apply le_trans (mul_le_mul' hI (ciSup_le' fun j ↦
+      (mk_le_aleph0_iff.mpr (hp _).to_subtype).trans aleph0_le_continuum))
+    exact (mul_eq_self aleph0_le_continuum).le
+  have hbig : #P ≤ #(⋃ j, F j) := mk_le_of_injective
+    (f := fun i ↦ (⟨W i, hit i⟩ : ↥(⋃ j, F j))) fun _ _ h ↦ hi (congrArg Subtype.val h)
+  rw [mk_pts, ha] at hbig
+  exact (Cardinal.cantor _).not_ge (hbig.trans small)
+
+/-- The power-set example is not meta-Lindelöf. -/
+theorem power_not_meta : ¬ MetaLindelofSpace (Tree Power) :=
+  not_meta (by rw [Power, mk_set, mk_real])
 
 end TopologyByExample.LargeBlockTrees

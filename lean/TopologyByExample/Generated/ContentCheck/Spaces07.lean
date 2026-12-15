@@ -46,6 +46,7 @@ public import TopologyByExample.Spaces.ClosedRealRayProperties
 public import TopologyByExample.Spaces.ClosedRealRaySums
 public import TopologyByExample.Spaces.ClosureComplementOriginal
 public import TopologyByExample.Spaces.CodedCylinderSpace
+public import TopologyByExample.Spaces.CofiniteSuspension
 public import TopologyByExample.Spaces.CofiniteWithDiscreteTail
 public import TopologyByExample.Spaces.CohenModifiedPlank
 public import TopologyByExample.Spaces.CollapsedBernstein
@@ -143,6 +144,7 @@ public import TopologyByExample.Spaces.SplitIntervalPseudoArc
 public import TopologyByExample.Spaces.Telophase
 public import TopologyByExample.Spaces.ThomasPlank
 public import TopologyByExample.Spaces.TsabanDSpace
+public import TopologyByExample.Spaces.TwoPoleExtension
 public import TopologyByExample.Spaces.UniformCorkscrewCone
 public import TopologyByExample.Spaces.UniformUltrafilterDoubledCantor
 public import TopologyByExample.Spaces.UniformUltrafilterOmegaOne
@@ -920,6 +922,20 @@ assert_standard_axioms TopologyByExample.DeletedDiameter.isClosed_isDiscrete_mk_
 -- Condition nonempty of deleted-diameter
 example : Nonempty TopologyByExample.DeletedDiameter :=
     inferInstance
+-- double-cofinite-suspension
+noncomputable example : TopologicalSpace (TopologyByExample.TwoPoleExtension TopologyByExample.CofiniteSuspension.Space) := inferInstance
+-- double-cofinite-suspension: finitely-generated-homology = false
+example : ¬(TopologyByExample.FinitelyGeneratedHomologySpace (TopologyByExample.TwoPoleExtension TopologyByExample.CofiniteSuspension.Space)) :=
+    TopologyByExample.TwoPoleExtension.not_fg
+-- Result double-cofinite-suspension/second-homology: Infinitely generated second homology
+noncomputable example := @TopologyByExample.TwoPoleExtension.not_moduleFinite
+assert_standard_axioms TopologyByExample.TwoPoleExtension.not_moduleFinite
+-- Condition nonempty of double-cofinite-suspension
+example : Nonempty (TopologyByExample.TwoPoleExtension TopologyByExample.CofiniteSuspension.Space) :=
+    inferInstance
+-- Condition nontrivial of double-cofinite-suspension
+example : Nontrivial (TopologyByExample.TwoPoleExtension TopologyByExample.CofiniteSuspension.Space) :=
+    inferInstance
 -- duplicate-cofinite-point-coded-cylinder-space
 noncomputable example : TopologicalSpace (TopologyByExample.AlexandroffDuplicate (TopologyByExample.CofinitePoint TopologyByExample.CodedCylinderSpace.Point)) := inferInstance
 -- Condition nonempty of duplicate-cofinite-point-coded-cylinder-space
@@ -1370,6 +1386,9 @@ example : TopologyByExample.CutPointSpace (TopologyByExample.LargeBlockTrees.Tre
 -- large-block-tree-power: density-at-most-c = false
 example : ¬(TopologyByExample.Cardinals.density (TopologyByExample.LargeBlockTrees.Tree TopologyByExample.LargeBlockTrees.Power) ≤ Cardinal.continuum) :=
     TopologyByExample.LargeBlockTrees.power_density
+-- large-block-tree-power: meta-lindelof = false
+example : ¬(TopologyByExample.MetaLindelofSpace (TopologyByExample.LargeBlockTrees.Tree TopologyByExample.LargeBlockTrees.Power)) :=
+    TopologyByExample.LargeBlockTrees.power_not_meta
 -- large-block-tree-power: uniquely-homogeneous = true
 example : TopologyByExample.UniquelyHomogeneousSpace (TopologyByExample.LargeBlockTrees.Tree TopologyByExample.LargeBlockTrees.Power) :=
     TopologyByExample.LargeBlockTrees.unique

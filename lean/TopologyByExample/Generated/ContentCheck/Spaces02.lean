@@ -58,6 +58,7 @@ public import TopologyByExample.Spaces.CompactT1HomogeneousInt.Basic
 public import TopologyByExample.Spaces.CountableMetricHedgehog
 public import TopologyByExample.Spaces.CuratedPruningPass2Spaces
 public import TopologyByExample.Spaces.DeletedIntegerContinuum
+public import TopologyByExample.Spaces.DiscreteAlephOmega
 public import TopologyByExample.Spaces.DiscreteNat
 public import TopologyByExample.Spaces.DiscreteReals
 public import TopologyByExample.Spaces.DiscreteSourceCardinalities
@@ -1293,6 +1294,49 @@ noncomputable example : TopologicalSpace TopologyByExample.DeletedIntegerContinu
 -- Result deleted-integer/deleted-integer-presentation: The deleted integer presentation
 noncomputable example := @TopologyByExample.DeletedIntegerContinuum.presentationHomeomorph
 assert_standard_axioms TopologyByExample.DeletedIntegerContinuum.presentationHomeomorph
+-- discrete-aleph-omega
+noncomputable example : TopologicalSpace TopologyByExample.DiscreteAlephOmega.Space := inferInstance
+-- member discrete-aleph-omega of discrete-spaces: hypothesis uncountable; witness X := TopologyByExample.DiscreteAlephOmega.Space
+noncomputable example : TopologicalSpace TopologyByExample.DiscreteAlephOmega.Space := inferInstance
+noncomputable example : DiscreteTopology TopologyByExample.DiscreteAlephOmega.Space := inferInstance
+example : Uncountable TopologyByExample.DiscreteAlephOmega.Space :=
+    TopologyByExample.DiscreteAlephOmega.uncountable
+-- discrete-aleph-omega: discrete = true, from discrete-spaces/discrete, for every parameter of the hypothesis
+example (X : Type u) [TopologicalSpace X] [DiscreteTopology X] [h_uncountable : Uncountable X] :
+    DiscreteTopology X := by
+  exact inferInstance
+-- discrete-aleph-omega: finite = false, from discrete-spaces/infinite, for every parameter of the hypothesis
+example (X : Type u) [TopologicalSpace X] [DiscreteTopology X] [h_uncountable : Uncountable X] :
+    ¬(Finite X) := by
+  have h_infinite : Infinite X := inferInstance
+  exact Infinite.not_finite
+-- discrete-aleph-omega: nonempty = true, from discrete-spaces/nonempty, for every parameter of the hypothesis
+example (X : Type u) [TopologicalSpace X] [DiscreteTopology X] [h_uncountable : Uncountable X] :
+    Nonempty X := by
+  have h_infinite : Infinite X := inferInstance
+  exact inferInstance
+-- discrete-aleph-omega: countable = false, from discrete-spaces/uncountable, for every parameter of the hypothesis
+example (X : Type u) [TopologicalSpace X] [DiscreteTopology X] [h_uncountable : Uncountable X] :
+    ¬(Countable X) := by
+  exact not_countable
+-- Case 1 of discrete-aleph-omega/cardinality-at-most-c: continuum-at-least-aleph-omega → cardinality-at-most-c = true
+example : (Cardinal.aleph.{0} Ordinal.omega0 ≤ Cardinal.continuum) → (Cardinal.mk TopologyByExample.DiscreteAlephOmega.Space ≤ Cardinal.continuum) :=
+    TopologyByExample.DiscreteAlephOmega.le
+-- Case 2 of discrete-aleph-omega/cardinality-at-most-c: ~continuum-at-least-aleph-omega → cardinality-at-most-c = false
+example : (¬(Cardinal.aleph.{0} Ordinal.omega0 ≤ Cardinal.continuum)) → (¬(Cardinal.mk TopologyByExample.DiscreteAlephOmega.Space ≤ Cardinal.continuum)) :=
+    TopologyByExample.DiscreteAlephOmega.not_le
+-- Case 1 of discrete-aleph-omega/cardinality-less-than-2-to-c: power-continuum-at-least-aleph-omega → cardinality-less-than-2-to-c = true
+example : (Cardinal.aleph.{0} Ordinal.omega0 ≤ 2 ^ Cardinal.continuum) → (Cardinal.mk TopologyByExample.DiscreteAlephOmega.Space < 2 ^ Cardinal.continuum) :=
+    TopologyByExample.DiscreteAlephOmega.lt_of_le
+-- Case 2 of discrete-aleph-omega/cardinality-less-than-2-to-c: ~power-continuum-at-least-aleph-omega → cardinality-less-than-2-to-c = false
+example : (¬(Cardinal.aleph.{0} Ordinal.omega0 ≤ 2 ^ Cardinal.continuum)) → (¬(Cardinal.mk TopologyByExample.DiscreteAlephOmega.Space < 2 ^ Cardinal.continuum)) :=
+    TopologyByExample.DiscreteAlephOmega.not_lt_of_not_le
+-- Result discrete-aleph-omega/cardinality: Cardinality
+noncomputable example := @TopologyByExample.DiscreteAlephOmega.size
+assert_standard_axioms TopologyByExample.DiscreteAlephOmega.size
+-- Result discrete-aleph-omega/cofinality: Comparison with the power set of the continuum
+noncomputable example := @TopologyByExample.DiscreteAlephOmega.ne_power
+assert_standard_axioms TopologyByExample.DiscreteAlephOmega.ne_power
 -- discrete-naturals
 noncomputable example : TopologicalSpace ℕ := inferInstance
 -- member discrete-naturals of discrete-spaces: hypothesis countable, infinite; witness X := ℕ

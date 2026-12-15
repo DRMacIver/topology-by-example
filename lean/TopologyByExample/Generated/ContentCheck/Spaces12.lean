@@ -233,6 +233,7 @@ public import TopologyByExample.Theorems.OrderCountablyMetacompact
 public import TopologyByExample.Theorems.OrderMore
 public import TopologyByExample.Theorems.OrdinalCardinalities
 public import TopologyByExample.Theorems.OrdinalCardinalityRemainder
+public import TopologyByExample.Theorems.OrdinalClosure
 public import TopologyByExample.Theorems.PSpaces
 public import TopologyByExample.Theorems.PSpacesPermanence
 public import TopologyByExample.Theorems.ParaDirected
@@ -1884,8 +1885,8 @@ noncomputable example : TopologicalSpace TopologyByExample.LexicographicSquare :
 example : Cardinal.mk TopologyByExample.LexicographicSquare = Cardinal.continuum :=
     TopologyByExample.CardinalityBoundCoverage.lexicographicSquare
 -- lexicographic-square: complete-linearly-orderable = true
-example : ∃ o : CompleteLinearOrder TopologyByExample.LexicographicSquare, letI := o; OrderTopology TopologyByExample.LexicographicSquare :=
-    TopologyByExample.LexicographicSquare.exists_completeLinearOrder_orderTopology
+example : ∃ o : CompleteLinearOrder TopologyByExample.LexicographicSquare, @OrderTopology TopologyByExample.LexicographicSquare inferInstance o.toLinearOrder.toPartialOrder.toPreorder :=
+    TopologyByExample.LexicographicSquare.completeOrderWitness
 -- lexicographic-square: connected = true
 example : PreconnectedSpace TopologyByExample.LexicographicSquare :=
     TopologyByExample.LexicographicSquare.instConnectedSpace.toPreconnectedSpace

@@ -9,6 +9,7 @@ public import TopologyByExample.Prelude
 public import TopologyByExample.Axioms.Diamond
 public import TopologyByExample.Axioms.TowerNumber
 public import TopologyByExample.Operators.ClosedExtension
+public import TopologyByExample.Operators.CofinitePoint
 public import TopologyByExample.Operators.CoreExtensionTransfers
 public import TopologyByExample.Operators.CountablePower
 public import TopologyByExample.Operators.OnePoint
@@ -45,6 +46,7 @@ public import TopologyByExample.Spaces.Circle
 public import TopologyByExample.Spaces.CircleTwoOrigins
 public import TopologyByExample.Spaces.ClosureComplementOriginal
 public import TopologyByExample.Spaces.CocountableReals
+public import TopologyByExample.Spaces.CofiniteNat
 public import TopologyByExample.Spaces.CollapsedBernstein
 public import TopologyByExample.Spaces.CollapsedSpine
 public import TopologyByExample.Spaces.CombSpace
@@ -63,6 +65,7 @@ public import TopologyByExample.Spaces.DiscreteNat
 public import TopologyByExample.Spaces.DiscreteReals
 public import TopologyByExample.Spaces.DiscreteSourceCardinalities
 public import TopologyByExample.Spaces.DomainFullT4
+public import TopologyByExample.Spaces.EulerComponents
 public import TopologyByExample.Spaces.FanCardinality
 public import TopologyByExample.Spaces.ForkTips
 public import TopologyByExample.Spaces.FranklinRajagopalanPoint
@@ -96,6 +99,7 @@ public import TopologyByExample.Spaces.OpenNatIndiscreteLoopCircle
 public import TopologyByExample.Spaces.OpenNatIndiscreteLoopCube
 public import TopologyByExample.Spaces.OpenProblemFrontierSpaces
 public import TopologyByExample.Spaces.PengWu
+public import TopologyByExample.Spaces.Pseudocircle
 public import TopologyByExample.Spaces.RationalTangentDisc
 public import TopologyByExample.Spaces.RayExtensionBernsteinCone
 public import TopologyByExample.Spaces.RealLine
@@ -1994,6 +1998,20 @@ example : ¬(TopologicalSpace.SeparableSpace TopologyByExample.PengWu.Space) :=
     TopologyByExample.PengWu.not_separable
 -- Condition nonempty of peng-wu-group
 example : Nonempty TopologyByExample.PengWu.Space :=
+    inferInstance
+-- pseudocircle-cofinite-extension
+noncomputable example : TopologicalSpace (TopologyByExample.Pseudocircle × TopologyByExample.CofinitePoint (TopologyByExample.OpenExtension (CofiniteTopology ℕ))) := inferInstance
+-- pseudocircle-cofinite-extension: countably-infinite = true
+example : Cardinal.mk (TopologyByExample.Pseudocircle × TopologyByExample.CofinitePoint (TopologyByExample.OpenExtension (CofiniteTopology ℕ))) = Cardinal.aleph0 :=
+    TopologyByExample.EulerComponents.countablyInfinite
+-- pseudocircle-cofinite-extension: euler-characteristic-zero = true
+example : TopologyByExample.EulerCharacteristicZeroSpace (TopologyByExample.Pseudocircle × TopologyByExample.CofinitePoint (TopologyByExample.OpenExtension (CofiniteTopology ℕ))) :=
+    TopologyByExample.EulerComponents.eulerZero
+-- Condition nonempty of pseudocircle-cofinite-extension
+example : Nonempty (TopologyByExample.Pseudocircle × TopologyByExample.CofinitePoint (TopologyByExample.OpenExtension (CofiniteTopology ℕ))) :=
+    inferInstance
+-- Condition nontrivial of pseudocircle-cofinite-extension
+example : Nontrivial (TopologyByExample.Pseudocircle × TopologyByExample.CofinitePoint (TopologyByExample.OpenExtension (CofiniteTopology ℕ))) :=
     inferInstance
 -- punctured-large-rigid-dyadic-continuum
 noncomputable example : TopologicalSpace TopologyByExample.RigidCubeQuotient.Puncture.X := inferInstance
