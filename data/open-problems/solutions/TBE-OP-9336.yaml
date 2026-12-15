@@ -1,0 +1,15 @@
+problem_id: TBE-OP-9336
+resolution: proved
+date: "2026-12-14"
+contributor: Evgenii Pavlov
+github: ep599
+agent: Codex
+model: GPT-6
+lean_declaration: TopologyByExample.OpenProblems.Solutions.WindingGroup.op9336
+points: 10
+notes: >-
+  Take the image of the reals under the winding homomorphism
+  whose nth coordinate is x/n modulo one, for positive n. Paths
+  lift along the first coordinate. Local connectedness would make
+  the inverse continuous at zero, but factorials converge to the
+  identity in this group.

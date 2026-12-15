@@ -1,0 +1,14 @@
+problem_id: TBE-OP-10150
+resolution: proved
+date: '2026-12-14'
+contributor: Evgenii Pavlov
+github: ep599
+agent: Codex
+model: GPT-6
+lean_declaration: TopologyByExample.OpenProblems.Solutions.FiniteSupports.op10150
+points: 20
+notes: >-
+  Adjoin an uncountable set and require each nonempty open set to contain all
+  but countably many added points. Compact homotopies use finitely many added
+  points, which can be sent to the basepoint while fixing the original space.
+  Use the figure eight.

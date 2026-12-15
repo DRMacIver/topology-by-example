@@ -1,0 +1,8 @@
+# Hand-back SD
+
+Space `omega-times-omega-one-plus-infinity-point`: done. Staged in `staging/spaces/omega-times-omega-one-plus-infinity-point/` (`new_space.py --check`: ready to promote).
+Lean: `lean/TopologyByExample/Wip/SatSDY.lean` (module `TopologyByExample.Wip.SatSDY`; builds with no errors, warnings or sorry). Generic `SatSD.Y ι` for a discrete `ι`; concrete type `SatSD.OmegaTimesOmegaOneInfinityPoint` (ι = discrete ω₁).
+Values staged (declarations in `SatSD.OmegaTimesOmegaOneInfinityPoint.`): t2 (`t2Space`), embeds-in-w-group, not first-countable, not separable, not locally-compact, gdelta-diagonal (`isGδ_diagonal`), hereditarily-paracompact, monotonically-normal, proximal.
+Derived by recorded theorems (no value file; `remaining` shows them): completely-regular, w-space, frechet-urysohn, sequential, gdelta-points, etc. Not checked by me: not core-compact, not well-based, not semimetrizable, not symmetrizable (the results file derives them via sober + core-compact => locally compact, countable tightness + well-based => first countable, semimetrizable => first countable; check `remaining` after promotion; if some stay unknown, they need their own proof or the staged sat-D theorems).
+Not run: the generator scratch check (skipped on the coordinator's instruction); the Lean statements of the value files were not tested in the generator shape (class hypotheses by instance, negations as `¬ ...`).
+Differences: none from the results file; the space is not homeomorphic to a recorded one that I found (not exhaustively searched). Note the `.lean` stub made by new_space.py was removed.
