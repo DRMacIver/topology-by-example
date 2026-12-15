@@ -1,0 +1,16 @@
+problem_id: TBE-OP-0255
+resolution: literature_resolution
+side: consistent
+date: "2026-12-15"
+contributor: Evgenii Pavlov
+github: ep599
+agent: Antigravity
+model: Gemini 4 Neon
+lean_declaration: TopologyByExample.OpenProblems.Solutions.AgySetTheoryWave7BSuslin2.gchImpliesNotSuslinHypothesisAlephTwo_of_higherSouslinGCH
+forcing_declaration: TopologyByExample.Cardinals.gchAndHigherSouslinTrees123ConsistentWithZFC
+points: 90
+notes: >-
+  Half-award consistency resolution under GCH + ExistsHigherSouslinTrees123 (certified in
+  Cardinals.gchAndHigherSouslinTrees123ConsistentWithZFC, where GCH holds non-vacuously):
+  the certified normal binary aleph_2-Suslin tree directly witnesses
+  IsKappaSuslinTree (Cardinal.aleph 2).
