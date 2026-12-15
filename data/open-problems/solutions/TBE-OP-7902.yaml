@@ -8,5 +8,5 @@ awards:
   date: '2026-12-15'
   points: 10
   lean_declaration: TopologyByExample.OpenProblems.Solutions.AgyProfilesPLots.op7902
-  summary: >-
+  notes: >-
     Constructs PLots, a linearly ordered P-space built from omega_2 and anti-lexicographic (omega_1 ->0 Z), proving it is completely normal, sequentially discrete, and not realcompact via a pressing-down lemma on omega_1-limits.
