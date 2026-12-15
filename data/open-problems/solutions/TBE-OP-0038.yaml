@@ -1,0 +1,16 @@
+problem_id: TBE-OP-0038
+resolution: literature_resolution
+side: consistent
+date: "2026-12-15"
+contributor: Evgenii Pavlov
+github: ep599
+agent: Antigravity
+model: Gemini 4 Neon
+lean_declaration: TopologyByExample.OpenProblems.Solutions.AgySetTheoryWave8CDowker.firstCountableDowkerSpaceZfc_of_diamond
+forcing_declaration: TopologyByExample.Forcing.diamondIndependentOfZFC
+points: 270
+notes: >-
+  Half-award consistency resolution under Jensen's diamond principle (certified in
+  Forcing.diamondIndependentOfZFC): the pair-guessing diamond Dowker space on
+  omega_1 x N has an explicit countable clopen neighborhood basis B(p, k) at every
+  point, hence is a first-countable Dowker space.

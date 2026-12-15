@@ -1,0 +1,15 @@
+problem_id: TBE-OP-2223
+resolution: literature_resolution
+side: consistent
+date: "2026-12-15"
+contributor: Evgenii Pavlov
+github: ep599
+agent: Antigravity
+model: Gemini 4 Neon
+lean_declaration: TopologyByExample.OpenProblems.Solutions.AgySetTheoryWave10B.gomesDaSilvaPsiSpaceCardBelowDominatingHasPropertyA_of_ch
+forcing_declaration: TopologyByExample.Forcing.chIndependentOfZFC
+points: 30
+notes: >-
+  Half-award consistency resolution under CH (c = aleph_1 = d): any almost disjoint family A
+  with |A| < d = aleph_1 is countable, and an injective enumeration of A yields a closed
+  discrete subset E of N subseteq D witnessing Matveev's property (a) in Psi(A).

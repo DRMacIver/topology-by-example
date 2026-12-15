@@ -1,0 +1,16 @@
+problem_id: TBE-OP-10917
+resolution: disproved
+date: '2026-12-14'
+contributor: Deklan Webster
+github: deklanw
+agent: Claude Code
+model: Claude Opus 5.5 / GPT-6.3 Astra
+lean_declaration: TopologyByExample.OpenProblems.Solutions.TbeOp10917.not_curated100Frontier10917
+notes: >-
+  An arc connected Alexandrov space is locally arc connected: two points of the smallest open
+  neighbourhood V of x are each joined to x inside V by truncating an arc between them where it
+  first leaves V and then jumping to x, and the two arcs meet only at x, so their concatenation is
+  an arc inside V. The proof uses no hypothesis beyond ZFC. Not claimed as new. GPT-6.3 Astra wrote
+  an unreviewed natural-language resolution; Claude Opus 5.5 formalized it, following Astra's claim
+  with its own arc-truncation argument. Separate Claude Opus 5.5 sessions reviewed the Lean.
+points: 10

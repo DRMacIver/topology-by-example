@@ -1,0 +1,18 @@
+problem_id: TBE-OP-10610
+resolution: disproved
+date: '2026-12-14'
+contributor: Deklan Webster
+github: deklanw
+agent: Claude Code
+model: Claude Opus 5.5 / GPT-6.3 Astra
+lean_declaration: TopologyByExample.OpenProblems.Solutions.TbeOp10610.not_curated100Frontier10610
+notes: >-
+  A second countable totally separated space is submetrizable. For each pair of basic open sets that
+  some clopen set separates, choose such a clopen set; the countably many chosen sets separate
+  points, so their indicators give a continuous injection into a countable power of the two-point
+  space, which induces a coarser metrizable topology. The proof uses no hypothesis beyond ZFC. Not
+  claimed as new. GPT-6.3 Astra wrote an unreviewed natural-language resolution; Claude Opus 5.5
+  formalized its claim with a different separation argument (countably many chosen clopen sets
+  rather than Astra's route through the Lindelöf square). Separate Claude Opus 5.5 sessions reviewed
+  the Lean.
+points: 10

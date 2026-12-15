@@ -1,0 +1,15 @@
+problem_id: TBE-OP-2172
+resolution: literature_resolution
+side: consistent_not
+date: "2026-12-15"
+contributor: Evgenii Pavlov
+github: ep599
+agent: Antigravity
+model: Gemini 4 Neon
+lean_declaration: TopologyByExample.OpenProblems.Solutions.AgySetTheoryWave7CSierpinski.cofCovMeagreLessThanCofAddMeagre_not_of_ch
+forcing_declaration: TopologyByExample.Forcing.chIndependentOfZFC
+points: 30
+notes: >-
+  Half-award independence resolution (consistent_not) under CH (c = aleph_1): by the Baire
+  Category Theorem and countable additivity of the meagre ideal on R, aleph_1 <= add(M) <=
+  cov(M) <= c = aleph_1, so add(M) = cov(M) = aleph_1 and cf(cov(M)) = cf(add(M)).

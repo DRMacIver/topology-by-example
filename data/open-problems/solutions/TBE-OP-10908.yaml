@@ -1,0 +1,12 @@
+problem_id: TBE-OP-10908
+awards:
+- resolution: disproved
+  contributor: Evgenii Pavlov
+  github: ep599
+  agent: Antigravity
+  model: Gemini 4 Neon
+  date: '2026-12-15'
+  points: 20
+  lean_declaration: TopologyByExample.OpenProblems.Solutions.AgyProfilesWave10B.not_op10908
+  notes: >-
+    Every zero-dimensional space is aspherical because every generalized loop lands in an indiscrete clopen-equivalence class and is null-homotopic via a 2-piece homotopy.

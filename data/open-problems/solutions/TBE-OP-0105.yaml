@@ -1,0 +1,16 @@
+problem_id: TBE-OP-0105
+resolution: literature_resolution
+side: consistent_not
+date: "2026-12-15"
+contributor: Evgenii Pavlov
+github: ep599
+agent: Antigravity
+model: Gemini 4 Neon
+lean_declaration: TopologyByExample.OpenProblems.Solutions.AgySetTheoryWave7CSierpinski.borelConjectureForSfinBorel_not_of_ch
+forcing_declaration: TopologyByExample.Forcing.chIndependentOfZFC
+points: 90
+notes: >-
+  Half-award independence resolution (consistent_not) under CH (c = aleph_1), following
+  Scheepers-Tsaban (2002): an uncountable CH Sierpinski set X subset (0, 1/2) satisfies the
+  Borel Menger selection property S_fin(B, B) via Borel-Cantelli applied to Lebesgue-measurable
+  lifts of countable Borel covers of X, refuting the Borel Conjecture for S_fin(B, B).
