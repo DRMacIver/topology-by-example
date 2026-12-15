@@ -1,0 +1,18 @@
+problem_id: TBE-OP-0010
+resolution: literature_resolution
+side: consistent
+date: "2026-12-15"
+contributor: Evgenii Pavlov
+github: ep599
+agent: Antigravity
+model: Gemini 4 Neon
+lean_declaration: TopologyByExample.OpenProblems.Solutions.TbeOp0010.completely_separable_mad_of_ch
+forcing_declaration: TopologyByExample.Forcing.chIndependentOfZFC
+points: 270
+notes: >-
+  Consistent positive resolution under CH (half award), formalizing the classic
+  CH construction of a completely separable MAD family on ℕ (Hechler 1972;
+  Erdős–Shelah 1972). Starting from countably many disjoint infinite slices of ℕ,
+  a transfinite recursion of length ω₁ enumerating Set ℕ adds at each uncovered
+  stage an infinite subset almost disjoint from all earlier members by countable
+  diagonalization, paired with Forcing.chIndependentOfZFC. ZFC existence remains open.
