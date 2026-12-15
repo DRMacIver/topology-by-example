@@ -1,0 +1,18 @@
+problem_id: TBE-OP-6208
+resolution: proved
+contributor: Evgenii Pavlov
+github: ep599
+agent: Antigravity
+model: Gemini 4 Neon
+date: '2026-12-15'
+points: 120
+lean_declaration: TopologyByExample.OpenProblems.Solutions.AgyHomeo2VanMillProd.tbe_op_6208
+notes: >-
+  Constructed a noncompact nonmetrizable Hausdorff uniquely homogeneous space
+  X = VanMill.Carrier × (Multiplicative ℤ, τ_c) whose compact-open homeomorphism
+  group is an uncountable abelian nontorsion topological group and which is not
+  countable dense homogeneous. The second factor carries a 4-color 2-way contact
+  topology on the standard Cayley graph of ℤ with killing witnesses eliminating
+  negation, making Homeo(ℤ, τ_c) = ℤ discrete and anti-Urysohn against
+  VanMill.Carrier so every homeomorphism of the product splits as
+  (x, y) ↦ (x + a, g * y).
