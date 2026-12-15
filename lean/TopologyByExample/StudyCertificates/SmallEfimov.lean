@@ -57,14 +57,15 @@ private theorem nh : ¬ CompletelyNormalSpace D := not_completelyNormalSpace_pro
     Sweep29E1.indicator_singleton_ne
 
 private theorem dprops : CardinalityAtMostContinuum D ∧ CountablyTightSpace D := by
-  obtain ⟨i, hi⟩ := Classification.topology_cover D inferInstance inferInstance
-  have h := product_unique i ((coord hi 5).mp (inferInstance : SeparableSpace D))
+  let r := Witnesses.studyRow D
+  have hi : Witnesses.studyRow D = r := rfl
+  have laws := compatible D
+  have h := product_unique r laws ((coord hi 5).mp (inferInstance : SeparableSpace D))
     ((coord hi 7).mp (inferInstance : FirstCountableTopology D))
     (Bool.eq_false_iff.mpr (mt (coord hi 17).mpr nh))
     (Bool.eq_false_iff.mpr (mt (coord hi 18).mpr not_hs))
     ((coord hi 20).mp (inferInstance : ZeroDimensionalSpace D))
-  unfold Candidates.candidates at hi
-  rw [h] at hi
+  replace hi := hi.trans h
   exact ⟨(coord hi 2).mpr rfl, (coord hi 10).mpr rfl⟩
 
 private theorem hs_image {A B : Type} [TopologicalSpace A] [TopologicalSpace B]
@@ -141,13 +142,28 @@ abbrev profile := SmallTightProfiles.bits
 
 set_option maxRecDepth 8192 in
 set_option maxHeartbeats 3000000 in
--- The kernel checks the distinguishing coordinates against all 598 candidates.
-private theorem word : ∀ i : Fin 598, Candidates.candidates i 2 = true →
-    Candidates.candidates i 10 = true → Candidates.candidates i 13 = false →
-    Candidates.candidates i 17 = false → Candidates.candidates i 18 = false →
-    Candidates.candidates i 20 = true → Candidates.rowValue i =
-      (if Candidates.candidates i 5 then 1049708
-       else if Candidates.candidates i 6 then 1049676 else 1049612) := by decide +kernel
+-- Propagate the distinguishing properties and check the encoding of the free flags.
+private theorem word (r : Fin 28 → Bool) (hr : Compatible r)
+    (h2 : r 2 = true) (h10 : r 10 = true) (h13 : r 13 = false) (h17 : r 17 = false)
+      (h18 : r 18 = false) (h20 : r 20 = true) :
+    r = profile (if r 5 then 1049708 else if r 6 then 1049676 else 1049612) := by
+  obtain ⟨a, laws⟩ := hr
+  have admissible : r 5 = true → r 6 = true := by grind only
+  have facts : r 0 = false ∧ r 1 = false ∧ r 2 = true ∧ r 3 = true ∧ r 4 = false ∧ r 7 = false ∧
+      r 8 = false ∧ r 9 = false ∧ r 10 = true ∧ r 11 = false ∧ r 12 = false ∧
+      r 13 = false ∧ r 14 = false ∧ r 15 = false ∧ r 16 = false ∧ r 17 = false ∧
+      r 18 = false ∧ r 19 = false ∧ r 20 = true ∧ r 21 = false ∧ r 22 = false ∧
+      r 23 = false ∧ r 24 = false ∧ r 25 = false ∧ r 26 = false ∧ r 27 = false := by
+    grind only
+  obtain ⟨h0, h1, h2, h3, h4, h5, h6, h7, h8, h9, h10, h11, h12, h13, h14, h15, h16, h17,
+      h18, h19, h20, h21, h22, h23, h24, h25⟩ := facts
+  apply Slices.CompactHausdorff.ext
+  simp only [h0, h1, h2, h3, h4, h5, h6, h7, h8, h9, h10, h11, h12, h13, h14, h15, h16, h17,
+      h18, h19, h20, h21, h22, h23, h24, h25]
+  generalize r 5 = b5, r 6 = b6 at admissible ⊢
+  revert admissible
+  revert b5 b6
+  decide +kernel
 
 private theorem realise {X : Type} [TopologicalSpace X] [CompactSpace X] [T2Space X]
     [ZeroDimensionalSpace X] [CountablyTightSpace X] (hc : CardinalityAtMostContinuum X)
@@ -155,8 +171,10 @@ private theorem realise {X : Type} [TopologicalSpace X] [CompactSpace X] [T2Spac
     (ht : ¬ CompletelyNormalSpace X) {s c : Bool} (hs : SeparableSpace X ↔ s = true)
     (hcc : studyProperty X 6 ↔ c = true) :
     profile (if s then 1049708 else if c then 1049676 else 1049612) ∈ realisedRows := by
-  obtain ⟨i, hi⟩ := Classification.topology_cover X inferInstance inferInstance
-  have h := word i ((coord hi 2).mp hc) ((coord hi 10).mp (inferInstance : CountablyTightSpace X))
+  let r := Witnesses.studyRow X
+  have hi : Witnesses.studyRow X = r := rfl
+  have laws := compatible X
+  have h := word r laws ((coord hi 2).mp hc) ((coord hi 10).mp (inferInstance : CountablyTightSpace X))
     (Bool.eq_false_iff.mpr (mt (coord hi 13).mpr hn))
     (Bool.eq_false_iff.mpr (mt (coord hi 17).mpr ht))
     (Bool.eq_false_iff.mpr (mt (coord hi 18).mpr hh))
@@ -164,9 +182,7 @@ private theorem realise {X : Type} [TopologicalSpace X] [CompactSpace X] [T2Spac
   rw [Bool.eq_iff_iff.mpr ((coord hi 5).symm.trans hs),
     Bool.eq_iff_iff.mpr ((coord hi 6).symm.trans hcc)] at h
   refine ⟨X, _, ⟨inferInstance, inferInstance⟩, hi.trans ?_⟩
-  unfold Candidates.candidates
-  rw [h]
-  rfl
+  exact h
 
 /-- The separable non-hereditarily separable and non-ccc profiles from one Cantor image. -/
 theorem two {X : Type} [TopologicalSpace X] [CompactSpace X] [T2Space X]

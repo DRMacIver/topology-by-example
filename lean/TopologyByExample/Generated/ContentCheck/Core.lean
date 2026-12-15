@@ -236,7 +236,7 @@ set_option linter.style.longLine false
 -- The conditions on a family's parameters are bound by name (`h_<condition>`), so that proofs can
 -- refer to them, whether or not a given proof does.
 set_option linter.unusedVariables false
--- This validation-only module intentionally exports no named declarations.
+-- Some shards contain only anonymous checks.
 set_option linter.privateModule false
 -- Per-command style linters for hand-written source are a large share of this module's cost.
 set_option linter.dupNamespace false
@@ -2630,383 +2630,383 @@ example : Prop :=
 /-! ## Side conditions: each property literal recorded as implying a condition implies it -/
 
 -- nonempty is implied by ~first-countable
-example (X : Type u) [TopologicalSpace X] :
+public theorem certc863bf7c4b9a26ec (X : Type u) [TopologicalSpace X] :
     (¬(FirstCountableTopology X)) → (Nonempty X) :=
     fun h ↦ by nonempty_of_literal h
 -- nonempty is implied by ~second-countable
-example (X : Type u) [TopologicalSpace X] :
+public theorem cert33a29aa59cbd70e4 (X : Type u) [TopologicalSpace X] :
     (¬(SecondCountableTopology X)) → (Nonempty X) :=
     fun h ↦ by nonempty_of_literal h
 -- nonempty is implied by ~separable
-example (X : Type u) [TopologicalSpace X] :
+public theorem cert8eac0c0d3b55d0f0 (X : Type u) [TopologicalSpace X] :
     (¬(TopologicalSpace.SeparableSpace X)) → (Nonempty X) :=
     fun h ↦ by nonempty_of_literal h
 -- nonempty is implied by ~lindelof
-example (X : Type u) [TopologicalSpace X] :
+public theorem certca61cefa83759c40 (X : Type u) [TopologicalSpace X] :
     (¬(LindelofSpace X)) → (Nonempty X) :=
     fun h ↦ by nonempty_of_literal h
 -- nonempty is implied by ~metrizable
-example (X : Type u) [TopologicalSpace X] :
+public theorem certde0b2f20ccd1f81c (X : Type u) [TopologicalSpace X] :
     (¬(TopologicalSpace.MetrizableSpace X)) → (Nonempty X) :=
     fun h ↦ by nonempty_of_literal h
 -- nonempty is implied by ~t2
-example (X : Type u) [TopologicalSpace X] :
+public theorem certac8ddad6b6dfe378 (X : Type u) [TopologicalSpace X] :
     (¬(T2Space X)) → (Nonempty X) :=
     fun h ↦ by nonempty_of_literal h
 -- nonempty is implied by ~compact
-example (X : Type u) [TopologicalSpace X] :
+public theorem cert6fa3fe5168461298 (X : Type u) [TopologicalSpace X] :
     (¬(CompactSpace X)) → (Nonempty X) :=
     fun h ↦ by nonempty_of_literal h
 -- nonempty is implied by ~sigma-compact
-example (X : Type u) [TopologicalSpace X] :
+public theorem cert1be82960c20cfac2 (X : Type u) [TopologicalSpace X] :
     (¬(SigmaCompactSpace X)) → (Nonempty X) :=
     fun h ↦ by nonempty_of_literal h
 -- nonempty is implied by ~countably-compact
-example (X : Type u) [TopologicalSpace X] :
+public theorem cert5aad20dd4650d8c5 (X : Type u) [TopologicalSpace X] :
     (¬(CountablyCompactSpace X)) → (Nonempty X) :=
     fun h ↦ by nonempty_of_literal h
 -- nonempty is implied by ~sequentially-compact
-example (X : Type u) [TopologicalSpace X] :
+public theorem certfbfd0eb844ef0133 (X : Type u) [TopologicalSpace X] :
     (¬(SeqCompactSpace X)) → (Nonempty X) :=
     fun h ↦ by nonempty_of_literal h
 -- nonempty is implied by ~weakly-locally-compact
-example (X : Type u) [TopologicalSpace X] :
+public theorem cert1b2d3af80e959db1 (X : Type u) [TopologicalSpace X] :
     (¬(WeaklyLocallyCompactSpace X)) → (Nonempty X) :=
     fun h ↦ by nonempty_of_literal h
 -- nonempty is implied by ~t0
-example (X : Type u) [TopologicalSpace X] :
+public theorem cert7a3488fbd2101f46 (X : Type u) [TopologicalSpace X] :
     (¬(T0Space X)) → (Nonempty X) :=
     fun h ↦ by nonempty_of_literal h
 -- nonempty is implied by ~t1
-example (X : Type u) [TopologicalSpace X] :
+public theorem certa2b3cfc698503143 (X : Type u) [TopologicalSpace X] :
     (¬(T1Space X)) → (Nonempty X) :=
     fun h ↦ by nonempty_of_literal h
 -- nonempty is implied by ~urysohn
-example (X : Type u) [TopologicalSpace X] :
+public theorem certbcc48e794187b4ae (X : Type u) [TopologicalSpace X] :
     (¬(T25Space X)) → (Nonempty X) :=
     fun h ↦ by nonempty_of_literal h
 -- nonempty is implied by ~regular
-example (X : Type u) [TopologicalSpace X] :
+public theorem certf46d5fd77c2a8997 (X : Type u) [TopologicalSpace X] :
     (¬(RegularSpace X)) → (Nonempty X) :=
     fun h ↦ by nonempty_of_literal h
 -- nonempty is implied by ~completely-regular
-example (X : Type u) [TopologicalSpace X] :
+public theorem certe394614ea7288492 (X : Type u) [TopologicalSpace X] :
     (¬(CompletelyRegularSpace X)) → (Nonempty X) :=
     fun h ↦ by nonempty_of_literal h
 -- nonempty is implied by ~normal
-example (X : Type u) [TopologicalSpace X] :
+public theorem certe70fb03b254f8eff (X : Type u) [TopologicalSpace X] :
     (¬(NormalSpace X)) → (Nonempty X) :=
     fun h ↦ by nonempty_of_literal h
 -- nonempty is implied by ~completely-normal
-example (X : Type u) [TopologicalSpace X] :
+public theorem certa71c18cd9918d641 (X : Type u) [TopologicalSpace X] :
     (¬(CompletelyNormalSpace X)) → (Nonempty X) :=
     fun h ↦ by nonempty_of_literal h
 -- nonempty is implied by ~perfectly-normal
-example (X : Type u) [TopologicalSpace X] :
+public theorem cert52a16d8a6e78bf26 (X : Type u) [TopologicalSpace X] :
     (¬(PerfectlyNormalSpace X)) → (Nonempty X) :=
     fun h ↦ by nonempty_of_literal h
 -- nonempty is implied by ~connected
-example (X : Type u) [TopologicalSpace X] :
+public theorem certd1e25d529f92af1b (X : Type u) [TopologicalSpace X] :
     (¬(PreconnectedSpace X)) → (Nonempty X) :=
     fun h ↦ by nonempty_of_literal h
 -- nonempty is implied by ~path-connected
-example (X : Type u) [TopologicalSpace X] :
+public theorem certfb52caf7eb721b6f (X : Type u) [TopologicalSpace X] :
     (¬(TopologyByExample.PathPreconnectedSpace X)) → (Nonempty X) :=
     fun h ↦ by nonempty_of_literal h
 -- nonempty is implied by ~locally-connected
-example (X : Type u) [TopologicalSpace X] :
+public theorem certe0e509b5d714b0fe (X : Type u) [TopologicalSpace X] :
     (¬(LocallyConnectedSpace X)) → (Nonempty X) :=
     fun h ↦ by nonempty_of_literal h
 -- nonempty is implied by ~locally-path-connected
-example (X : Type u) [TopologicalSpace X] :
+public theorem certe27b3fd9e7a88a6e (X : Type u) [TopologicalSpace X] :
     (¬(LocallyPathConnectedSpace X)) → (Nonempty X) :=
     fun h ↦ by nonempty_of_literal h
 -- nonempty is implied by ~totally-disconnected
-example (X : Type u) [TopologicalSpace X] :
+public theorem certae8d8775f6a900ca (X : Type u) [TopologicalSpace X] :
     (¬(TotallyDisconnectedSpace X)) → (Nonempty X) :=
     fun h ↦ by nonempty_of_literal h
 -- nonempty is implied by ~totally-separated
-example (X : Type u) [TopologicalSpace X] :
+public theorem cert191078ced35c93d0 (X : Type u) [TopologicalSpace X] :
     (¬(TotallySeparatedSpace X)) → (Nonempty X) :=
     fun h ↦ by nonempty_of_literal h
 -- nonempty is implied by ~zero-dimensional
-example (X : Type u) [TopologicalSpace X] :
+public theorem cert4d175adde6631c85 (X : Type u) [TopologicalSpace X] :
     (¬(ZeroDimensionalSpace X)) → (Nonempty X) :=
     fun h ↦ by nonempty_of_literal h
 -- nonempty is implied by ~limit-point-compact
-example (X : Type u) [TopologicalSpace X] :
+public theorem cert1be1ac94616ff420 (X : Type u) [TopologicalSpace X] :
     (¬(∀ s : Set X, s.Infinite → ∃ x, AccPt x (𝓟 s))) → (Nonempty X) :=
     fun h ↦ by nonempty_of_literal h
 -- nonempty is implied by ~countable-chain-condition
-example (X : Type u) [TopologicalSpace X] :
+public theorem cert609e855c17291579 (X : Type u) [TopologicalSpace X] :
     (¬(∀ S : Set (Set X), (∀ s ∈ S, IsOpen s ∧ s.Nonempty) → S.PairwiseDisjoint id → S.Countable)) → (Nonempty X) :=
     fun h ↦ by nonempty_of_literal h
 -- nonempty is implied by ~discrete
-example (X : Type u) [TopologicalSpace X] :
+public theorem cert6c12ab0313d23974 (X : Type u) [TopologicalSpace X] :
     (¬(DiscreteTopology X)) → (Nonempty X) :=
     fun h ↦ by nonempty_of_literal h
 -- nonempty is implied by ~functionally-hausdorff
-example (X : Type u) [TopologicalSpace X] :
+public theorem certced7e4ee32d65d9b (X : Type u) [TopologicalSpace X] :
     (¬(TopologyByExample.FunctionallyHausdorffSpace X)) → (Nonempty X) :=
     fun h ↦ by nonempty_of_literal h
 -- nonempty is implied by ~semiregular
-example (X : Type u) [TopologicalSpace X] :
+public theorem cert8940d501c3bede64 (X : Type u) [TopologicalSpace X] :
     (¬(TopologyByExample.SemiregularSpace X)) → (Nonempty X) :=
     fun h ↦ by nonempty_of_literal h
 -- nonempty is implied by ~pseudocompact
-example (X : Type u) [TopologicalSpace X] :
+public theorem cert3f257230cc64ebbc (X : Type u) [TopologicalSpace X] :
     (¬(TopologyByExample.PseudocompactSpace X)) → (Nonempty X) :=
     fun h ↦ by nonempty_of_literal h
 -- nonempty is implied by ~locally-relatively-compact
-example (X : Type u) [TopologicalSpace X] :
+public theorem certa7ca0d5d41204b2c (X : Type u) [TopologicalSpace X] :
     (¬(TopologyByExample.LocallyRelativelyCompactSpace X)) → (Nonempty X) :=
     fun h ↦ by nonempty_of_literal h
 -- nonempty is implied by ~sigma-locally-compact
-example (X : Type u) [TopologicalSpace X] :
+public theorem certf96cc434e2aa8e24 (X : Type u) [TopologicalSpace X] :
     (¬(SigmaCompactSpace X ∧ WeaklyLocallyCompactSpace X)) → (Nonempty X) :=
     fun h ↦ by nonempty_of_literal h
 -- nonempty is implied by ~paracompact
-example (X : Type u) [TopologicalSpace X] :
+public theorem cert1391515bc3917f6e (X : Type u) [TopologicalSpace X] :
     (¬(ParacompactSpace X)) → (Nonempty X) :=
     fun h ↦ by nonempty_of_literal h
 -- nonempty is implied by ~countably-paracompact
-example (X : Type u) [TopologicalSpace X] :
+public theorem cert2c9291fa9323afa2 (X : Type u) [TopologicalSpace X] :
     (¬(TopologyByExample.CountablyParacompactSpace X)) → (Nonempty X) :=
     fun h ↦ by nonempty_of_literal h
 -- nonempty is implied by ~hyperconnected
-example (X : Type u) [TopologicalSpace X] :
+public theorem certd256515bc32f9cb7 (X : Type u) [TopologicalSpace X] :
     (¬(PreirreducibleSpace X)) → (Nonempty X) :=
     fun h ↦ by nonempty_of_literal h
 -- nonempty is implied by ~ultraconnected
-example (X : Type u) [TopologicalSpace X] :
+public theorem cert58b1d9455e9a1052 (X : Type u) [TopologicalSpace X] :
     (¬(TopologyByExample.UltraconnectedSpace X)) → (Nonempty X) :=
     fun h ↦ by nonempty_of_literal h
 -- nonempty is implied by ~strongly-connected
-example (X : Type u) [TopologicalSpace X] :
+public theorem cert41e3423e739d7298 (X : Type u) [TopologicalSpace X] :
     (¬(TopologyByExample.StronglyConnectedSpace X)) → (Nonempty X) :=
     fun h ↦ by nonempty_of_literal h
 -- nonempty is implied by ~totally-path-disconnected
-example (X : Type u) [TopologicalSpace X] :
+public theorem certc49d21787ed883f6 (X : Type u) [TopologicalSpace X] :
     (¬(TopologyByExample.TotallyPathDisconnectedSpace X)) → (Nonempty X) :=
     fun h ↦ by nonempty_of_literal h
 -- nonempty is implied by ~extremally-disconnected
-example (X : Type u) [TopologicalSpace X] :
+public theorem certa5fed9867d061aa4 (X : Type u) [TopologicalSpace X] :
     (¬(ExtremallyDisconnected X)) → (Nonempty X) :=
     fun h ↦ by nonempty_of_literal h
 -- nonempty is implied by ~scattered
-example (X : Type u) [TopologicalSpace X] :
+public theorem cert2b07387d6d8c187f (X : Type u) [TopologicalSpace X] :
     (¬(TopologyByExample.ScatteredSpace X)) → (Nonempty X) :=
     fun h ↦ by nonempty_of_literal h
 -- nonempty is implied by ~completely-metrizable
-example (X : Type u) [TopologicalSpace X] :
+public theorem certf4e4ac3d5b4c78e6 (X : Type u) [TopologicalSpace X] :
     (¬(TopologicalSpace.IsCompletelyMetrizableSpace X)) → (Nonempty X) :=
     fun h ↦ by nonempty_of_literal h
 -- nonempty is implied by second-category
-example (X : Type u) [TopologicalSpace X] :
+public theorem certe970fe22add1989b (X : Type u) [TopologicalSpace X] :
     (¬ IsMeagre (Set.univ : Set X)) → (Nonempty X) :=
     fun h ↦ by nonempty_of_literal h
 -- nonempty is implied by ~alexandrov
-example (X : Type u) [TopologicalSpace X] :
+public theorem cert9821df9d6f624155 (X : Type u) [TopologicalSpace X] :
     (¬(AlexandrovDiscrete X)) → (Nonempty X) :=
     fun h ↦ by nonempty_of_literal h
 -- nonempty is implied by ~hereditarily-connected
-example (X : Type u) [TopologicalSpace X] :
+public theorem cert49d448a076532229 (X : Type u) [TopologicalSpace X] :
     (¬(TopologyByExample.HereditarilyConnectedSpace X)) → (Nonempty X) :=
     fun h ↦ by nonempty_of_literal h
 -- nonempty is implied by ~anticompact
-example (X : Type u) [TopologicalSpace X] :
+public theorem certad73ca14ab34be9f (X : Type u) [TopologicalSpace X] :
     (¬(TopologyByExample.AnticompactSpace X)) → (Nonempty X) :=
     fun h ↦ by nonempty_of_literal h
 -- nonempty is implied by almost-discrete
-example (X : Type u) [TopologicalSpace X] :
+public theorem cert7696e46151772eb7 (X : Type u) [TopologicalSpace X] :
     (TopologyByExample.AlmostDiscreteSpace X) → (Nonempty X) :=
     fun h ↦ by nonempty_of_literal h
 -- nontrivial is implied by ~first-countable
-example (X : Type u) [TopologicalSpace X] :
+public theorem certae7eef5cca1ca4e3 (X : Type u) [TopologicalSpace X] :
     (¬(FirstCountableTopology X)) → (Nontrivial X) :=
     fun h ↦ by nontrivial_of_literal h
 -- nontrivial is implied by ~second-countable
-example (X : Type u) [TopologicalSpace X] :
+public theorem certbaa90d46cb8998bd (X : Type u) [TopologicalSpace X] :
     (¬(SecondCountableTopology X)) → (Nontrivial X) :=
     fun h ↦ by nontrivial_of_literal h
 -- nontrivial is implied by ~separable
-example (X : Type u) [TopologicalSpace X] :
+public theorem certc7e02c3446bbf2df (X : Type u) [TopologicalSpace X] :
     (¬(TopologicalSpace.SeparableSpace X)) → (Nontrivial X) :=
     fun h ↦ by nontrivial_of_literal h
 -- nontrivial is implied by ~lindelof
-example (X : Type u) [TopologicalSpace X] :
+public theorem cert1c9527ddafe51689 (X : Type u) [TopologicalSpace X] :
     (¬(LindelofSpace X)) → (Nontrivial X) :=
     fun h ↦ by nontrivial_of_literal h
 -- nontrivial is implied by ~metrizable
-example (X : Type u) [TopologicalSpace X] :
+public theorem cert54a7d3e9fed009bd (X : Type u) [TopologicalSpace X] :
     (¬(TopologicalSpace.MetrizableSpace X)) → (Nontrivial X) :=
     fun h ↦ by nontrivial_of_literal h
 -- nontrivial is implied by ~t2
-example (X : Type u) [TopologicalSpace X] :
+public theorem cert2b83c00604a0db4b (X : Type u) [TopologicalSpace X] :
     (¬(T2Space X)) → (Nontrivial X) :=
     fun h ↦ by nontrivial_of_literal h
 -- nontrivial is implied by ~compact
-example (X : Type u) [TopologicalSpace X] :
+public theorem cert1bf752cca2c376f3 (X : Type u) [TopologicalSpace X] :
     (¬(CompactSpace X)) → (Nontrivial X) :=
     fun h ↦ by nontrivial_of_literal h
 -- nontrivial is implied by ~sigma-compact
-example (X : Type u) [TopologicalSpace X] :
+public theorem cert6f77cd6d53650ed9 (X : Type u) [TopologicalSpace X] :
     (¬(SigmaCompactSpace X)) → (Nontrivial X) :=
     fun h ↦ by nontrivial_of_literal h
 -- nontrivial is implied by ~countably-compact
-example (X : Type u) [TopologicalSpace X] :
+public theorem certc7213e2f8403aeaf (X : Type u) [TopologicalSpace X] :
     (¬(CountablyCompactSpace X)) → (Nontrivial X) :=
     fun h ↦ by nontrivial_of_literal h
 -- nontrivial is implied by ~sequentially-compact
-example (X : Type u) [TopologicalSpace X] :
+public theorem certd69f7a1880b637d0 (X : Type u) [TopologicalSpace X] :
     (¬(SeqCompactSpace X)) → (Nontrivial X) :=
     fun h ↦ by nontrivial_of_literal h
 -- nontrivial is implied by ~weakly-locally-compact
-example (X : Type u) [TopologicalSpace X] :
+public theorem cert00746e4a1b8668c4 (X : Type u) [TopologicalSpace X] :
     (¬(WeaklyLocallyCompactSpace X)) → (Nontrivial X) :=
     fun h ↦ by nontrivial_of_literal h
 -- nontrivial is implied by ~t0
-example (X : Type u) [TopologicalSpace X] :
+public theorem certd6f408799be13dae (X : Type u) [TopologicalSpace X] :
     (¬(T0Space X)) → (Nontrivial X) :=
     fun h ↦ by nontrivial_of_literal h
 -- nontrivial is implied by ~t1
-example (X : Type u) [TopologicalSpace X] :
+public theorem certef2679c9349990ae (X : Type u) [TopologicalSpace X] :
     (¬(T1Space X)) → (Nontrivial X) :=
     fun h ↦ by nontrivial_of_literal h
 -- nontrivial is implied by ~urysohn
-example (X : Type u) [TopologicalSpace X] :
+public theorem certa6bc4666ed3e60a7 (X : Type u) [TopologicalSpace X] :
     (¬(T25Space X)) → (Nontrivial X) :=
     fun h ↦ by nontrivial_of_literal h
 -- nontrivial is implied by ~regular
-example (X : Type u) [TopologicalSpace X] :
+public theorem cert5b3b8f3105ea4bf5 (X : Type u) [TopologicalSpace X] :
     (¬(RegularSpace X)) → (Nontrivial X) :=
     fun h ↦ by nontrivial_of_literal h
 -- nontrivial is implied by ~completely-regular
-example (X : Type u) [TopologicalSpace X] :
+public theorem certde43e74b2258b0ea (X : Type u) [TopologicalSpace X] :
     (¬(CompletelyRegularSpace X)) → (Nontrivial X) :=
     fun h ↦ by nontrivial_of_literal h
 -- nontrivial is implied by ~normal
-example (X : Type u) [TopologicalSpace X] :
+public theorem cert75d9d2be4d755402 (X : Type u) [TopologicalSpace X] :
     (¬(NormalSpace X)) → (Nontrivial X) :=
     fun h ↦ by nontrivial_of_literal h
 -- nontrivial is implied by ~completely-normal
-example (X : Type u) [TopologicalSpace X] :
+public theorem certdd2c071b83d53ec4 (X : Type u) [TopologicalSpace X] :
     (¬(CompletelyNormalSpace X)) → (Nontrivial X) :=
     fun h ↦ by nontrivial_of_literal h
 -- nontrivial is implied by ~perfectly-normal
-example (X : Type u) [TopologicalSpace X] :
+public theorem cert155bb328f1cb8bec (X : Type u) [TopologicalSpace X] :
     (¬(PerfectlyNormalSpace X)) → (Nontrivial X) :=
     fun h ↦ by nontrivial_of_literal h
 -- nontrivial is implied by ~connected
-example (X : Type u) [TopologicalSpace X] :
+public theorem certcd69e7eb699c2174 (X : Type u) [TopologicalSpace X] :
     (¬(PreconnectedSpace X)) → (Nontrivial X) :=
     fun h ↦ by nontrivial_of_literal h
 -- nontrivial is implied by ~path-connected
-example (X : Type u) [TopologicalSpace X] :
+public theorem cert3aacab4fce2b35e2 (X : Type u) [TopologicalSpace X] :
     (¬(TopologyByExample.PathPreconnectedSpace X)) → (Nontrivial X) :=
     fun h ↦ by nontrivial_of_literal h
 -- nontrivial is implied by ~locally-connected
-example (X : Type u) [TopologicalSpace X] :
+public theorem cert29d765633beb9481 (X : Type u) [TopologicalSpace X] :
     (¬(LocallyConnectedSpace X)) → (Nontrivial X) :=
     fun h ↦ by nontrivial_of_literal h
 -- nontrivial is implied by ~locally-path-connected
-example (X : Type u) [TopologicalSpace X] :
+public theorem cert771a8204c99e97a7 (X : Type u) [TopologicalSpace X] :
     (¬(LocallyPathConnectedSpace X)) → (Nontrivial X) :=
     fun h ↦ by nontrivial_of_literal h
 -- nontrivial is implied by ~totally-disconnected
-example (X : Type u) [TopologicalSpace X] :
+public theorem certf31954c468e56991 (X : Type u) [TopologicalSpace X] :
     (¬(TotallyDisconnectedSpace X)) → (Nontrivial X) :=
     fun h ↦ by nontrivial_of_literal h
 -- nontrivial is implied by ~totally-separated
-example (X : Type u) [TopologicalSpace X] :
+public theorem cert36b767883bda2327 (X : Type u) [TopologicalSpace X] :
     (¬(TotallySeparatedSpace X)) → (Nontrivial X) :=
     fun h ↦ by nontrivial_of_literal h
 -- nontrivial is implied by ~zero-dimensional
-example (X : Type u) [TopologicalSpace X] :
+public theorem cert8c0a1b55d5a33802 (X : Type u) [TopologicalSpace X] :
     (¬(ZeroDimensionalSpace X)) → (Nontrivial X) :=
     fun h ↦ by nontrivial_of_literal h
 -- nontrivial is implied by ~limit-point-compact
-example (X : Type u) [TopologicalSpace X] :
+public theorem certbf52b2c2ff8f0461 (X : Type u) [TopologicalSpace X] :
     (¬(∀ s : Set X, s.Infinite → ∃ x, AccPt x (𝓟 s))) → (Nontrivial X) :=
     fun h ↦ by nontrivial_of_literal h
 -- nontrivial is implied by ~countable-chain-condition
-example (X : Type u) [TopologicalSpace X] :
+public theorem certa83efa2445fd469f (X : Type u) [TopologicalSpace X] :
     (¬(∀ S : Set (Set X), (∀ s ∈ S, IsOpen s ∧ s.Nonempty) → S.PairwiseDisjoint id → S.Countable)) → (Nontrivial X) :=
     fun h ↦ by nontrivial_of_literal h
 -- nontrivial is implied by ~discrete
-example (X : Type u) [TopologicalSpace X] :
+public theorem cert2660db0109780a6a (X : Type u) [TopologicalSpace X] :
     (¬(DiscreteTopology X)) → (Nontrivial X) :=
     fun h ↦ by nontrivial_of_literal h
 -- nontrivial is implied by ~functionally-hausdorff
-example (X : Type u) [TopologicalSpace X] :
+public theorem certfddb38faa4b4b982 (X : Type u) [TopologicalSpace X] :
     (¬(TopologyByExample.FunctionallyHausdorffSpace X)) → (Nontrivial X) :=
     fun h ↦ by nontrivial_of_literal h
 -- nontrivial is implied by ~semiregular
-example (X : Type u) [TopologicalSpace X] :
+public theorem cert2ed7db565f99e874 (X : Type u) [TopologicalSpace X] :
     (¬(TopologyByExample.SemiregularSpace X)) → (Nontrivial X) :=
     fun h ↦ by nontrivial_of_literal h
 -- nontrivial is implied by ~pseudocompact
-example (X : Type u) [TopologicalSpace X] :
+public theorem cert9a703ca5042369fc (X : Type u) [TopologicalSpace X] :
     (¬(TopologyByExample.PseudocompactSpace X)) → (Nontrivial X) :=
     fun h ↦ by nontrivial_of_literal h
 -- nontrivial is implied by ~locally-relatively-compact
-example (X : Type u) [TopologicalSpace X] :
+public theorem certa2aa8b20d171f76e (X : Type u) [TopologicalSpace X] :
     (¬(TopologyByExample.LocallyRelativelyCompactSpace X)) → (Nontrivial X) :=
     fun h ↦ by nontrivial_of_literal h
 -- nontrivial is implied by ~sigma-locally-compact
-example (X : Type u) [TopologicalSpace X] :
+public theorem cert35bca838aaf16338 (X : Type u) [TopologicalSpace X] :
     (¬(SigmaCompactSpace X ∧ WeaklyLocallyCompactSpace X)) → (Nontrivial X) :=
     fun h ↦ by nontrivial_of_literal h
 -- nontrivial is implied by ~paracompact
-example (X : Type u) [TopologicalSpace X] :
+public theorem cert92720700d328eac5 (X : Type u) [TopologicalSpace X] :
     (¬(ParacompactSpace X)) → (Nontrivial X) :=
     fun h ↦ by nontrivial_of_literal h
 -- nontrivial is implied by ~countably-paracompact
-example (X : Type u) [TopologicalSpace X] :
+public theorem cert4eabff98ac97b79d (X : Type u) [TopologicalSpace X] :
     (¬(TopologyByExample.CountablyParacompactSpace X)) → (Nontrivial X) :=
     fun h ↦ by nontrivial_of_literal h
 -- nontrivial is implied by ~hyperconnected
-example (X : Type u) [TopologicalSpace X] :
+public theorem cert4891b59dbde2985f (X : Type u) [TopologicalSpace X] :
     (¬(PreirreducibleSpace X)) → (Nontrivial X) :=
     fun h ↦ by nontrivial_of_literal h
 -- nontrivial is implied by ~ultraconnected
-example (X : Type u) [TopologicalSpace X] :
+public theorem cert6e051aede668b2f5 (X : Type u) [TopologicalSpace X] :
     (¬(TopologyByExample.UltraconnectedSpace X)) → (Nontrivial X) :=
     fun h ↦ by nontrivial_of_literal h
 -- nontrivial is implied by ~strongly-connected
-example (X : Type u) [TopologicalSpace X] :
+public theorem cert60bc4bca4b6c6e09 (X : Type u) [TopologicalSpace X] :
     (¬(TopologyByExample.StronglyConnectedSpace X)) → (Nontrivial X) :=
     fun h ↦ by nontrivial_of_literal h
 -- nontrivial is implied by ~totally-path-disconnected
-example (X : Type u) [TopologicalSpace X] :
+public theorem cert9a062970a43c12cc (X : Type u) [TopologicalSpace X] :
     (¬(TopologyByExample.TotallyPathDisconnectedSpace X)) → (Nontrivial X) :=
     fun h ↦ by nontrivial_of_literal h
 -- nontrivial is implied by ~extremally-disconnected
-example (X : Type u) [TopologicalSpace X] :
+public theorem cert0d821856c11ce79d (X : Type u) [TopologicalSpace X] :
     (¬(ExtremallyDisconnected X)) → (Nontrivial X) :=
     fun h ↦ by nontrivial_of_literal h
 -- nontrivial is implied by ~scattered
-example (X : Type u) [TopologicalSpace X] :
+public theorem cert3ecc2dc82b8aefd6 (X : Type u) [TopologicalSpace X] :
     (¬(TopologyByExample.ScatteredSpace X)) → (Nontrivial X) :=
     fun h ↦ by nontrivial_of_literal h
 -- nontrivial is implied by ~completely-metrizable
-example (X : Type u) [TopologicalSpace X] :
+public theorem cert78770347fc87ef2f (X : Type u) [TopologicalSpace X] :
     (¬(TopologicalSpace.IsCompletelyMetrizableSpace X)) → (Nontrivial X) :=
     fun h ↦ by nontrivial_of_literal h
 -- nontrivial is implied by ~alexandrov
-example (X : Type u) [TopologicalSpace X] :
+public theorem cert548cb64d8420f821 (X : Type u) [TopologicalSpace X] :
     (¬(AlexandrovDiscrete X)) → (Nontrivial X) :=
     fun h ↦ by nontrivial_of_literal h
 -- nontrivial is implied by ~hereditarily-connected
-example (X : Type u) [TopologicalSpace X] :
+public theorem certa49984a50ad95c94 (X : Type u) [TopologicalSpace X] :
     (¬(TopologyByExample.HereditarilyConnectedSpace X)) → (Nontrivial X) :=
     fun h ↦ by nontrivial_of_literal h
 -- nontrivial is implied by ~anticompact
-example (X : Type u) [TopologicalSpace X] :
+public theorem cert807fb4e2e4993b7a (X : Type u) [TopologicalSpace X] :
     (¬(TopologyByExample.AnticompactSpace X)) → (Nontrivial X) :=
     fun h ↦ by nontrivial_of_literal h
 -- nontrivial is implied by almost-discrete
-example (X : Type u) [TopologicalSpace X] :
+public theorem cert6b20a51cc8d98976 (X : Type u) [TopologicalSpace X] :
     (TopologyByExample.AlmostDiscreteSpace X) → (Nontrivial X) :=
     fun h ↦ by nontrivial_of_literal h
 

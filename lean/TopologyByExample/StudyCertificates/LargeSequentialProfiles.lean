@@ -6,7 +6,7 @@ Authors: David R. MacIver
 module
 
 import all TopologyByExample.OpenProblems.Solutions.LargeSequentialProfiles
-public import TopologyByExample.Slices.CompactHausdorff.StudyClassification
+public import TopologyByExample.StudyCertificates.CompactLaws
 public import TopologyByExample.Theorems.CompactHausdorffBatch14PFA
 import TopologyByExample.Theorems.UniformConeCompact
 public import TopologyByExample.OpenProblems.FrontierMined.CompactHausdorff
@@ -71,22 +71,36 @@ private theorem coord {X : Type} [TopologicalSpace X] {r : Fin 28 → Bool}
   exact decide_eq_true_iff.symm
 
 set_option maxRecDepth 8192 in
-set_option maxHeartbeats 3500000 in
--- Reduce the distinguishing coordinates of all 598 candidates in the kernel.
-private theorem unique_word : ∀ i : Fin 598, Candidates.candidates i 2 = false →
-    Candidates.candidates i 3 = true → Candidates.candidates i 10 = true →
-    Candidates.candidates i 12 = true →
-    Candidates.rowValue i = word (Candidates.candidates i 17) (Candidates.candidates i 18)
-      (Candidates.candidates i 5) (Candidates.candidates i 6)
-      (Candidates.candidates i 20) (Candidates.candidates i 27) := by decide +kernel
+set_option maxHeartbeats 3000000 in
+-- Propagate the distinguishing properties and check the encoding of the free flags.
+private theorem unique_word (r : Fin 28 → Bool) (hr : Compatible r)
+    (h2 : r 2 = false) (h3 : r 3 = true) (h10 : r 10 = true) (h12 : r 12 = true) :
+    r = fun i ↦ (word (r 17) (r 18) (r 5) (r 6) (r 20) (r 27)).testBit i.val := by
+  obtain ⟨a, laws⟩ := hr
+  have facts : r 0 = false ∧ r 1 = false ∧ r 2 = false ∧ r 3 = true ∧ r 4 = false ∧ r 7 = false ∧
+      r 8 = false ∧ r 9 = false ∧ r 10 = true ∧ r 11 = false ∧ r 12 = true ∧
+      r 13 = true ∧ r 14 = false ∧ r 15 = false ∧ r 16 = false ∧ r 19 = false ∧
+      r 21 = false ∧ r 22 = false ∧ r 23 = false ∧ r 24 = false ∧ r 25 = false ∧
+      r 26 = false := by
+    grind only
+  obtain ⟨h0, h1, h2, h3, h4, h5, h6, h7, h8, h9, h10, h11, h12, h13, h14, h15, h16, h17,
+      h18, h19, h20, h21⟩ := facts
+  apply Slices.CompactHausdorff.ext
+  simp only [h0, h1, h2, h3, h4, h5, h6, h7, h8, h9, h10, h11, h12, h13, h14, h15, h16, h17,
+      h18, h19, h20, h21]
+  generalize r 17 = b17, r 18 = b18, r 5 = b5, r 6 = b6, r 20 = b20, r 27 = b27
+  revert b17 b18 b5 b6 b20 b27
+  decide +kernel
 
 variable {n h s c z k : Bool} {X Y : Type} [TopologicalSpace X] [TopologicalSpace Y]
 
 private theorem realise (b : Base n h s c z X) (hb : ¬CardinalityAtMostContinuum X)
     (hk : PreconnectedSpace X ↔ k = true) : Realised n h s c z k := by
   obtain ⟨hc, ht, _, hw, hct, hq, h17, h18, h5, h6, h20⟩ := b
-  obtain ⟨i, hi⟩ := Classification.topology_cover X hc ht
-  have he := unique_word i (Bool.eq_false_iff.mpr (mt (coord hi 2).mpr hb))
+  let r := Witnesses.studyRow X
+  have hi : Witnesses.studyRow X = r := rfl
+  have laws := compatible X
+  have he := unique_word r laws (Bool.eq_false_iff.mpr (mt (coord hi 2).mpr hb))
     ((coord hi 3).mp hw) ((coord hi 10).mp hct) ((coord hi 12).mp hq)
   rw [Bool.eq_iff_iff.mpr ((coord hi 17).symm.trans h17),
     Bool.eq_iff_iff.mpr ((coord hi 18).symm.trans h18),
@@ -95,8 +109,7 @@ private theorem realise (b : Base n h s c z X) (hb : ¬CardinalityAtMostContinuu
     Bool.eq_iff_iff.mpr ((coord hi 20).symm.trans h20),
     Bool.eq_iff_iff.mpr ((coord hi 27).symm.trans hk)] at he
   refine ⟨X, _, ⟨hc, ht⟩, hi.trans ?_⟩
-  unfold Candidates.candidates
-  rw [he]
+  exact he
 
 private theorem both {a b : Bool} : (a = true ∧ b = true) ↔ (a && b) = true := by
   simp only [Bool.and_eq_true]
@@ -345,14 +358,6 @@ theorem four (d : Diamond) :
     connected d (interval d), connected d (suslinCone d),
     connected d (connectedPartner 177 rfl rfl rfl rfl rfl rfl rfl)⟩
 
-set_option maxRecDepth 8192 in
-set_option maxHeartbeats 3000000 in
--- Check the allowable density and dimension patterns in the finite table.
-private theorem admissible : ∀ i : Fin 598, Candidates.candidates i 2 = false →
-    ((!Candidates.candidates i 18 || Candidates.candidates i 5) &&
-     (!Candidates.candidates i 5 || Candidates.candidates i 6) &&
-     (!Candidates.candidates i 27 || !Candidates.candidates i 20)) = true := by decide +kernel
-
 private theorem allShapes (a : Five h s c) (b : Realised true h s c false true)
     (hk : k = true → z = false) : Realised n h s c z k := by
   obtain ⟨p, q, r, t, u⟩ := a
@@ -375,22 +380,20 @@ private theorem allFlags (d : Diamond) (hh : h = true → s = true)
   · rw [hs (hh rfl), hh rfl]
     exact allShapes t f hk
 
-/-- Every candidate in this sector occurs under diamond and is excluded by PFA. -/
-theorem sector (i : Fin 598) (hb : Candidates.candidates i 2 = false)
-    (hw : Candidates.candidates i 3 = true) (ht : Candidates.candidates i 10 = true)
-    (hq : Candidates.candidates i 12 = true) :
-    (Diamond → Candidates.candidates i ∈ realisedRows) ∧
-      (SetTheory.PFA → Candidates.candidates i ∉ realisedRows) := by
+/-- Any compatible profile in this sector occurs under diamond and is excluded by PFA. -/
+theorem sector (r : Fin 28 → Bool) (hrule : Compatible r) (hb : r 2 = false)
+    (hw : r 3 = true) (ht : r 10 = true) (hq : r 12 = true) :
+    (Diamond → r ∈ realisedRows) ∧ (SetTheory.PFA → r ∉ realisedRows) := by
   constructor
   · intro d
-    have ha := admissible i hb
-    have he := allFlags (n := Candidates.candidates i 17) (h := Candidates.candidates i 18)
-      (s := Candidates.candidates i 5) (c := Candidates.candidates i 6)
-      (k := Candidates.candidates i 27) (z := Candidates.candidates i 20) d
-      (by grind) (by grind) (by grind)
+    have ha := hrule
+    obtain ⟨a, laws⟩ := ha
+    have he := allFlags (n := r 17) (h := r 18)
+      (s := r 5) (c := r 6)
+      (k := r 27) (z := r 20) d
+      (by grind only) (by grind only) (by grind only)
     unfold Realised at he
-    rw [← unique_word i hb hw ht hq] at he
-    exact he
+    exact (unique_word r hrule hb hw ht hq).symm ▸ he
   · rintro hp ⟨X, _, ⟨_, _⟩, hr⟩
     have : CountablyTightSpace X := (coord hr 10).mpr ht
     have : WeightAtMostContinuum X := (coord hr 3).mpr hw

@@ -260,7 +260,7 @@ set_option linter.style.longLine false
 -- The conditions on a family's parameters are bound by name (`h_<condition>`), so that proofs can
 -- refer to them, whether or not a given proof does.
 set_option linter.unusedVariables false
--- This validation-only module intentionally exports no named declarations.
+-- Some shards contain only anonymous checks.
 set_option linter.privateModule false
 -- Per-command style linters for hand-written source are a large share of this module's cost.
 set_option linter.dupNamespace false

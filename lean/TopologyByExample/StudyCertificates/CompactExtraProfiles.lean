@@ -5,7 +5,7 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Slices.CompactHausdorff.StudyClassification
+public import TopologyByExample.StudyCertificates.CompactLaws
 import TopologyByExample.OpenProblems.Solutions.CompactOscillation
 import TopologyByExample.Spaces.CompactHausdorffBatch7Track1
 import TopologyByExample.OpenProblems.Solutions.SlowRay
@@ -31,7 +31,7 @@ The Higson compactification changes zero-dimensionality in three sums.
 The product of the double arrow square and Cantor space gives the fourth profile.
 Pointed cones over the ray partners give three connected analogues.
 The filled tree and its wedges supply three connected Corson profiles.
-Candidate coverage determines the remaining coordinates in each case.
+The compact Hausdorff implications determine the remaining coordinates in each case.
 
 This file was written by Codex (OpenAI's AI model) working under the direction of
 David R. MacIver, who reviews it and is responsible for it.
@@ -51,14 +51,29 @@ open CompactHausdorff
 def bits (n : Nat) (i : Fin 28) := n.testBit i.val
 
 set_option maxRecDepth 8192 in
-set_option maxHeartbeats 2000000 in
--- The kernel checks a predicate on all 598 candidate words.
-private theorem sum_unique : ∀ i : Fin 598,
-    Candidates.candidates i 6 = true → Candidates.candidates i 13 = false →
-    Candidates.candidates i 14 = true → Candidates.candidates i 20 = false →
-    Candidates.candidates i 22 = false → Candidates.candidates i 27 = false →
-    Candidates.rowValue i = 16448 ∨ Candidates.rowValue i = 16456 ∨
-      Candidates.rowValue i = 16488 := by decide +kernel
+set_option maxHeartbeats 3000000 in
+-- Propagate the distinguishing properties and check the encoding of the free flags.
+private theorem sum_unique (r : Fin 28 → Bool) (hr : Compatible r)
+    (h6 : r 6 = true) (h13 : r 13 = false) (h14 : r 14 = true) (h20 : r 20 = false)
+      (h22 : r 22 = false) (h27 : r 27 = false) :
+    r = bits (if r 5 then 16488 else if r 3 then 16456 else 16448) := by
+  obtain ⟨a, laws⟩ := hr
+  have admissible : r 5 = true → r 3 = true := by grind only
+  have facts : r 0 = false ∧ r 1 = false ∧ r 2 = false ∧ r 4 = false ∧ r 6 = true ∧ r 7 = false ∧
+      r 8 = false ∧ r 9 = false ∧ r 10 = false ∧ r 11 = false ∧ r 12 = false ∧
+      r 13 = false ∧ r 14 = true ∧ r 15 = false ∧ r 16 = false ∧ r 17 = false ∧
+      r 18 = false ∧ r 19 = false ∧ r 20 = false ∧ r 21 = false ∧ r 22 = false ∧
+      r 23 = false ∧ r 24 = false ∧ r 25 = false ∧ r 26 = false ∧ r 27 = false := by
+    grind only
+  obtain ⟨h0, h1, h2, h3, h4, h5, h6, h7, h8, h9, h10, h11, h12, h13, h14, h15, h16, h17,
+      h18, h19, h20, h21, h22, h23, h24, h25⟩ := facts
+  apply Slices.CompactHausdorff.ext
+  simp only [h0, h1, h2, h3, h4, h5, h6, h7, h8, h9, h10, h11, h12, h13, h14, h15, h16, h17,
+      h18, h19, h20, h21, h22, h23, h24, h25]
+  generalize r 3 = b3, r 5 = b5 at admissible ⊢
+  revert admissible
+  revert b3 b5
+  decide +kernel
 
 private theorem coord {X : Type} [TopologicalSpace X] {r : Fin 28 → Bool}
     (h : studyRow X = r) (i : Fin 28) : studyProperty X i ↔ r i = true := by
@@ -78,18 +93,20 @@ private theorem add_ray (i : Fin 179) (h6 : witnessRows i 6 = true)
   have : Nonempty X := ⟨e (pure 0)⟩
   have : Nonempty Y := ⟨SlowRay.ray 0⟩
   have hw : WeightAtMostContinuum Y := separable_regular_weightAtMostContinuum
-  obtain ⟨j, hj⟩ := Classification.topology_cover (X ⊕ Y) inferInstance inferInstance
-  have h3 : Candidates.candidates j 3 = witnessRows i 3 := by
+  let r := Witnesses.studyRow (X ⊕ Y)
+  have hj : Witnesses.studyRow (X ⊕ Y) = r := rfl
+  have laws := compatible (X ⊕ Y)
+  have h3 : r 3 = witnessRows i 3 := by
     apply Bool.eq_iff_iff.mpr
     rw [← coord hj, ← coord hr]
     change WeightAtMostContinuum (X ⊕ Y) ↔ WeightAtMostContinuum X
     exact weightAtMostContinuum_sum_iff.trans (and_iff_left hw)
-  have h5 : Candidates.candidates j 5 = witnessRows i 5 := by
+  have h5 : r 5 = witnessRows i 5 := by
     apply Bool.eq_iff_iff.mpr
     rw [← coord hj, ← coord hr]
     change SeparableSpace (X ⊕ Y) ↔ SeparableSpace X
     exact separableSpace_sum_iff.trans (and_iff_left inferInstance)
-  have h := sum_unique j
+  have h := sum_unique r laws
     ((coord hj 6).mp (ccc_sum_iff.mpr ⟨(coord hr 6).mpr h6,
       countableChainCondition_of_separableSpace⟩))
     (Bool.eq_false_iff.mpr fun h ↦
@@ -103,8 +120,7 @@ private theorem add_ray (i : Fin 179) (h6 : witnessRows i 6 = true)
     (Bool.eq_false_iff.mpr fun h ↦ not_preconnectedSpace_sum ((coord hj 27).mpr h))
   refine ⟨X ⊕ Y, inferInstance, ⟨inferInstance, inferInstance⟩, hj.trans ?_⟩
   rw [← h3, ← h5]
-  unfold Candidates.candidates
-  rcases h with h | h | h <;> rw [h] <;> rfl
+  exact h
 
 /-- Three profiles with a copy of βℕ and no nontrivial convergent sequence.
 The summands are the zero-dimensional witnesses numbered 45 through 47 (zero based). -/
@@ -113,13 +129,28 @@ theorem ray_profiles : bits 16448 ∈ realisedRows ∧ bits 16456 ∈ realisedRo
   ⟨add_ray 45 rfl rfl rfl rfl, add_ray 46 rfl rfl rfl rfl, add_ray 47 rfl rfl rfl rfl⟩
 
 set_option maxRecDepth 8192 in
-set_option maxHeartbeats 2000000 in
--- The kernel checks connectedness and the three other flags on all 598 candidates.
-private theorem cone_unique : ∀ i : Fin 598,
-    Candidates.candidates i 6 = true → Candidates.candidates i 13 = false →
-    Candidates.candidates i 14 = true → Candidates.candidates i 27 = true →
-    Candidates.rowValue i = 134234176 ∨ Candidates.rowValue i = 134234184 ∨
-      Candidates.rowValue i = 134234216 := by decide +kernel
+set_option maxHeartbeats 3000000 in
+-- Propagate the distinguishing properties and check the encoding of the free flags.
+private theorem cone_unique (r : Fin 28 → Bool) (hr : Compatible r)
+    (h6 : r 6 = true) (h13 : r 13 = false) (h14 : r 14 = true) (h27 : r 27 = true) :
+    r = bits (if r 5 then 134234216 else if r 3 then 134234184 else 134234176) := by
+  obtain ⟨a, laws⟩ := hr
+  have admissible : r 5 = true → r 3 = true := by grind only
+  have facts : r 0 = false ∧ r 1 = false ∧ r 2 = false ∧ r 4 = false ∧ r 6 = true ∧ r 7 = false ∧
+      r 8 = false ∧ r 9 = false ∧ r 10 = false ∧ r 11 = false ∧ r 12 = false ∧
+      r 13 = false ∧ r 14 = true ∧ r 15 = false ∧ r 16 = false ∧ r 17 = false ∧
+      r 18 = false ∧ r 19 = false ∧ r 20 = false ∧ r 21 = false ∧ r 22 = false ∧
+      r 23 = false ∧ r 24 = false ∧ r 25 = false ∧ r 26 = false ∧ r 27 = true := by
+    grind only
+  obtain ⟨h0, h1, h2, h3, h4, h5, h6, h7, h8, h9, h10, h11, h12, h13, h14, h15, h16, h17,
+      h18, h19, h20, h21, h22, h23, h24, h25⟩ := facts
+  apply Slices.CompactHausdorff.ext
+  simp only [h0, h1, h2, h3, h4, h5, h6, h7, h8, h9, h10, h11, h12, h13, h14, h15, h16, h17,
+      h18, h19, h20, h21, h22, h23, h24, h25]
+  generalize r 3 = b3, r 5 = b5 at admissible ⊢
+  revert admissible
+  revert b3 b5
+  decide +kernel
 
 private theorem add_cone (i : Fin 179) (h6 : witnessRows i 6 = true)
     (h13 : witnessRows i 13 = false) (h14 : witnessRows i 14 = true) :
@@ -137,14 +168,16 @@ private theorem add_cone (i : Fin 179) (h6 : witnessRows i 6 = true)
   have : CompactSpace Z := PointedCone.compactSpace
   have : T2Space Z := PointedCone.t2Space
   have : WeightAtMostContinuum Oscillation.Limit := separable_regular_weightAtMostContinuum
-  obtain ⟨j, hj⟩ := Classification.topology_cover Z inferInstance inferInstance
-  have h3 : Candidates.candidates j 3 = witnessRows i 3 := by
+  let r := Witnesses.studyRow Z
+  have hj : Witnesses.studyRow Z = r := rfl
+  have laws := compatible Z
+  have h3 : r 3 = witnessRows i 3 := by
     apply Bool.eq_iff_iff.mpr
     rw [← coord hj, ← coord hr]
     change WeightAtMostContinuum Z ↔ WeightAtMostContinuum X
     exact ⟨fun h ↦ Classical.byContradiction fun hn ↦
       PointedCone.not_weightAtMostContinuum hn u huv h, fun _ ↦ PointedCone.weightAtMostContinuum⟩
-  have h5 : Candidates.candidates j 5 = witnessRows i 5 := by
+  have h5 : r 5 = witnessRows i 5 := by
     apply Bool.eq_iff_iff.mpr
     rw [← coord hj, ← coord hr]
     change SeparableSpace Z ↔ SeparableSpace X
@@ -152,7 +185,7 @@ private theorem add_cone (i : Fin 179) (h6 : witnessRows i 6 = true)
       PointedCone.not_separableSpace hn u huv h, fun _ ↦ PointedCone.separableSpace⟩
   have hns : ¬HasNontrivialConvergentSequence X := fun h ↦
     Bool.eq_false_iff.mp h13 ((coord hr 13).mp h)
-  have h := cone_unique j ((coord hj 6).mp (PointedCone.ccc ((coord hr 6).mpr h6)))
+  have h := cone_unique r laws ((coord hj 6).mp (PointedCone.ccc ((coord hr 6).mpr h6)))
     (Bool.eq_false_iff.mpr fun h ↦
       PointedCone.not_hasNontrivialConvergentSequence hns Oscillation.no_sequence
         ((coord hj 13).mpr h))
@@ -160,8 +193,7 @@ private theorem add_cone (i : Fin 179) (h6 : witnessRows i 6 = true)
     ((coord hj 27).mp PointedCone.preconnectedSpace)
   refine ⟨Z, inferInstance, ⟨inferInstance, inferInstance⟩, hj.trans ?_⟩
   rw [← h3, ← h5]
-  unfold Candidates.candidates
-  rcases h with h | h | h <;> rw [h] <;> rfl
+  exact h
 
 /-- Connected analogues of the three disconnected ray profiles. -/
 theorem cone_profiles : bits 134234176 ∈ realisedRows ∧ bits 134234184 ∈ realisedRows ∧
@@ -210,41 +242,70 @@ private theorem not_hs : ¬ HereditarilySeparableSpace D := by
   exact mem_insert_of_mem _ (mem_insert_of_mem _ ⟨h₀, h₁⟩)
 
 set_option maxRecDepth 8192 in
-set_option maxHeartbeats 2000000 in
--- The kernel checks a predicate on all 598 candidate words.
-private theorem product_unique : ∀ i : Fin 598,
-    Candidates.candidates i 5 = true → Candidates.candidates i 7 = true →
-    Candidates.candidates i 17 = false → Candidates.candidates i 18 = false →
-    Candidates.candidates i 20 = true → Candidates.rowValue i = 1064940 := by decide +kernel
+set_option maxHeartbeats 3000000 in
+-- Propagate the distinguishing properties and check the encoding of the free flags.
+private theorem product_unique (r : Fin 28 → Bool) (hr : Compatible r)
+    (h5 : r 5 = true) (h7 : r 7 = true) (h17 : r 17 = false) (h18 : r 18 = false)
+      (h20 : r 20 = true) :
+    r = bits 1064940 := by
+  obtain ⟨a, laws⟩ := hr
+  have facts : r 0 = false ∧ r 1 = false ∧ r 2 = true ∧ r 3 = true ∧ r 4 = false ∧ r 5 = true ∧
+      r 6 = true ∧ r 7 = true ∧ r 8 = true ∧ r 9 = true ∧ r 10 = true ∧
+      r 11 = true ∧ r 12 = true ∧ r 13 = true ∧ r 14 = false ∧ r 15 = false ∧
+      r 16 = false ∧ r 17 = false ∧ r 18 = false ∧ r 19 = false ∧ r 20 = true ∧
+      r 21 = false ∧ r 22 = false ∧ r 23 = false ∧ r 24 = false ∧ r 25 = false ∧
+      r 26 = false ∧ r 27 = false := by
+    grind only
+  obtain ⟨h0, h1, h2, h3, h4, h5, h6, h7, h8, h9, h10, h11, h12, h13, h14, h15, h16, h17,
+      h18, h19, h20, h21, h22, h23, h24, h25, h26, h27⟩ := facts
+  apply Slices.CompactHausdorff.ext
+  simp only [h0, h1, h2, h3, h4, h5, h6, h7, h8, h9, h10, h11, h12, h13, h14, h15, h16, h17,
+      h18, h19, h20, h21, h22, h23, h24, h25, h26, h27]
+  decide +kernel
 
 /-- The double arrow square times Cantor space realises the separable first-countable
 zero-dimensional profile failing complete normality and hereditary separability. -/
 theorem product_profile : bits 1064940 ∈ realisedRows := by
-  obtain ⟨i, hi⟩ := Classification.topology_cover D inferInstance inferInstance
+  let r := Witnesses.studyRow D
+  have hi : Witnesses.studyRow D = r := rfl
+  have laws := compatible D
   have hn : ¬ CompletelyNormalSpace D := not_completelyNormalSpace_prod
     FrontierRemainder.square_not_perfect Sweep29E1.tendsto_indicator_singleton
       Sweep29E1.indicator_singleton_ne
-  have h := product_unique i ((coord hi 5).mp (inferInstance : SeparableSpace D))
+  have h := product_unique r laws ((coord hi 5).mp (inferInstance : SeparableSpace D))
     ((coord hi 7).mp (inferInstance : FirstCountableTopology D))
     (Bool.eq_false_iff.mpr (mt (coord hi 17).mpr hn))
     (Bool.eq_false_iff.mpr (mt (coord hi 18).mpr not_hs))
     ((coord hi 20).mp (inferInstance : ZeroDimensionalSpace D))
   refine ⟨D, inferInstance, ⟨inferInstance, inferInstance⟩, hi.trans ?_⟩
-  unfold Candidates.candidates
-  rw [h]
-  rfl
+  exact h
 
 open CorsonTree Cardinal
 
 set_option maxRecDepth 8192 in
 set_option maxHeartbeats 3000000 in
--- Test the distinguishing coordinates against all 598 candidate words.
-private theorem tree_unique : ∀ i : Fin 598,
-    Candidates.candidates i 16 = true → Candidates.candidates i 25 = false →
-    Candidates.candidates i 26 = true → Candidates.candidates i 27 = true →
-    Candidates.candidates i 6 = false →
-    Candidates.rowValue i = if Candidates.candidates i 7 then 201539468 else
-      if Candidates.candidates i 2 then 201539340 else 201539328 := by decide +kernel
+-- Propagate the distinguishing properties and check the encoding of the free flags.
+private theorem tree_unique (r : Fin 28 → Bool) (hr : Compatible r)
+    (h16 : r 16 = true) (h25 : r 25 = false) (h26 : r 26 = true) (h27 : r 27 = true)
+      (h6 : r 6 = false) :
+    r = bits (if r 7 then 201539468 else if r 2 then 201539340 else 201539328) := by
+  obtain ⟨a, laws⟩ := hr
+  have admissible : r 7 = true → r 2 = true := by grind only
+  have facts : r 0 = false ∧ r 1 = false ∧ r 3 = r 2 ∧ r 4 = false ∧ r 5 = false ∧ r 6 = false ∧
+      r 8 = true ∧ r 9 = true ∧ r 10 = true ∧ r 11 = true ∧ r 12 = true ∧
+      r 13 = true ∧ r 14 = false ∧ r 15 = false ∧ r 16 = true ∧ r 17 = true ∧
+      r 18 = false ∧ r 19 = false ∧ r 20 = false ∧ r 21 = false ∧ r 22 = false ∧
+      r 23 = false ∧ r 24 = false ∧ r 25 = false ∧ r 26 = true ∧ r 27 = true := by
+    by_cases h : r 2 = true <;> grind only
+  obtain ⟨h0, h1, h2, h3, h4, h5, h6, h7, h8, h9, h10, h11, h12, h13, h14, h15, h16, h17,
+      h18, h19, h20, h21, h22, h23, h24, h25⟩ := facts
+  apply Slices.CompactHausdorff.ext
+  simp only [h0, h1, h2, h3, h4, h5, h6, h7, h8, h9, h10, h11, h12, h13, h14, h15, h16, h17,
+      h18, h19, h20, h21, h22, h23, h24, h25]
+  generalize r 7 = b7, r 2 = b2 at admissible ⊢
+  revert admissible
+  revert b7 b2
+  decide +kernel
 
 private theorem tree_profile (X : Type) [TopologicalSpace X] [h : CorsonCompactSpace X]
     [HereditarilyParacompactSpace X] [PreconnectedSpace X] (hne : ¬ EberleinCompactSpace X)
@@ -253,18 +314,15 @@ private theorem tree_profile (X : Type) [TopologicalSpace X] [h : CorsonCompactS
       if studyRow X 2 then 201539340 else 201539328) ∈ realisedRows := by
   have : CompactSpace X := h.out.1
   have : T2Space X := h.out.2.1
-  obtain ⟨i, hi⟩ := Classification.topology_cover X inferInstance inferInstance
-  have he := tree_unique i ((coord hi 16).mp (inferInstance : HereditarilyParacompactSpace X))
+  let r := Witnesses.studyRow X
+  have hi : Witnesses.studyRow X = r := rfl
+  have laws := compatible X
+  have he := tree_unique r laws ((coord hi 16).mp (inferInstance : HereditarilyParacompactSpace X))
     (Bool.eq_false_iff.mpr (mt (coord hi 25).mpr hne)) ((coord hi 26).mp h)
     ((coord hi 27).mp (inferInstance : PreconnectedSpace X))
     (Bool.eq_false_iff.mpr (mt (coord hi 6).mpr hnc))
   refine ⟨X, inferInstance, ⟨inferInstance, inferInstance⟩, hi.trans ?_⟩
-  rw [hi]
-  generalize h7 : Candidates.candidates i 7 = b at *
-  generalize h2 : Candidates.candidates i 2 = c at *
-  unfold Candidates.candidates
-  rw [he]
-  rfl
+  exact he
 
 private theorem with_star (Y : Type) [TopologicalSpace Y] [Nonempty Y]
     [PreconnectedSpace Y] [EberleinCompactSpace Y] [HereditarilyParacompactSpace Y]

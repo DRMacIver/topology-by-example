@@ -128,7 +128,7 @@ set_option linter.style.longLine false
 -- The conditions on a family's parameters are bound by name (`h_<condition>`), so that proofs can
 -- refer to them, whether or not a given proof does.
 set_option linter.unusedVariables false
--- This validation-only module intentionally exports no named declarations.
+-- Some shards contain only anonymous checks.
 set_option linter.privateModule false
 """ + generated_linter_options(
     "Per-command style linters for hand-written source are a large share of this module's cost.") + """
@@ -780,6 +780,30 @@ def _render_shard_file(
     return "\n".join(lines)
 
 
+def evidence(*key) -> str:
+    """Stable names let both study verifiers reuse the actual content checks."""
+    return "cert" + hashlib.sha256(repr(key).encode()).hexdigest()[:16]
+
+
+def _named(lines, *key):
+    names = iter([evidence(*key), evidence(*key, "forward")])
+    return [line.replace("example", "public theorem " + next(names), 1)
+            if line.startswith("example ") else line for line in lines]
+
+
+def theorem_evidence(t, forward=False):
+    shard = _shard_bucket(t.induced_by or t.id, THEOREM_SHARD_COUNT)
+    keys = ((t.induced_by, *t.conclusion) if t.induced_by else (t.id,))
+    name = evidence(*keys, "forward") if forward else evidence(*keys)
+    return f"{GENERATED_MODULE}.Theorems{shard:02d}.{name}"
+
+
+def space_evidence(c, sid, prop, *case):
+    family = c.spaces[sid].family
+    shard = _shard_bucket("family:" + family if family else "space:" + sid, SPACE_SHARD_COUNT)
+    return f"{GENERATED_MODULE}.Spaces{shard:02d}.{evidence(sid, prop, *case)}"
+
+
 def render_content_files(
     c: Content, mathlib_cw=None, lean_dir: Path = LEAN_DIR
 ) -> tuple[str, dict[str, str]]:
@@ -846,7 +870,7 @@ def render_content_files(
     for cid, cond in c.conditions.items():
         for pid, value in cond.implied_by:
             core_lines.append(f"-- {cid} is implied by {'' if value else '~'}{pid}")
-            core_lines.append(f"example {' '.join(_space_binders(['X']))} :")
+            core_lines.append(f"public theorem {evidence(cid, pid, value)} {' '.join(_space_binders(['X']))} :")
             core_lines.append(f"    ({_lit(c, pid, value, 'X')}) → ({cond.lean}) :=")
             core_lines.append(f"    {cond.implied_by_proof}")
 
@@ -891,14 +915,14 @@ def render_content_files(
                 if sp.lean and sp.lean.get("module"):
                     thm_extra_mods[b].add(sp.lean["module"])
         else:
-            thm_buckets[b] += {"implication": _implication, "transfer": _transfer}[t.kind](c, t)
+            thm_buckets[b] += _named({"implication": _implication, "transfer": _transfer}[t.kind](c, t), tid)
 
     for x in induced_clauses(c):
         if x.status != "lean":
             continue
         b = _shard_bucket(x.characterisation, THEOREM_SHARD_COUNT)
         thm_buckets[b].append(f"-- {x.characterisation} ⇒ {'' if x.value else '~'}{x.property}")
-        thm_buckets[b] += _induced(c, x)
+        thm_buckets[b] += _named(_induced(c, x), x.characterisation, x.property, x.value)
         ct = c.theorems[x.characterisation]
         for sid in ct.spaces:
             sp = c.spaces[sid]
@@ -959,11 +983,11 @@ def render_content_files(
                     sp_buckets[b].append(
                         f"-- Case {k} of {sid}/{pid}: {', '.join(cs.axioms)} → {pid} = {str(cs.value).lower()}"
                     )
-                    sp_buckets[b] += _case(c, cs, pid, sp.lean["type"], _required_binders(c, sid))
+                    sp_buckets[b] += _named(_case(c, cs, pid, sp.lean["type"], _required_binders(c, sid)), sid, pid, k)
             elif v.status == "lean":
                 ty = sp.lean["type"]
                 sp_buckets[b].append(f"-- {sid}: {pid} = {v.value}")
-                sp_buckets[b].append(f"example{_required_binders(c, sid)} : {_lit(c, pid, v.value == 'true', ty)} :=")
+                sp_buckets[b].append(f"public theorem {evidence(sid, pid)}{_required_binders(c, sid)} : {_lit(c, pid, v.value == 'true', ty)} :=")
                 sp_buckets[b].append(f"    {_proof(v.lean, v.lean_proof)}")
         for r in sp.results.values():
             if r.status != "lean":
@@ -975,7 +999,7 @@ def render_content_files(
                 continue
             sp_buckets[b].append(f"-- Condition {cid} of {sid}")
             e = _substitute_x(c.conditions[cid].lean, sp.lean["type"])
-            sp_buckets[b].append(f"example{_required_binders(c, sid)} : {e} :=")
+            sp_buckets[b].append(f"public theorem {evidence(sid, '?' + cid)}{_required_binders(c, sid)} : {e} :=")
             sp_buckets[b].append(f"    {_proof(sc.lean, sc.lean_proof)}")
 
     for b in range(SPACE_SHARD_COUNT):

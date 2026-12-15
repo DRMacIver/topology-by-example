@@ -6,7 +6,7 @@ Authors: David R. MacIver
 module
 
 public import TopologyByExample.OpenProblems.Solutions.SmallTightProfiles
-public import TopologyByExample.Slices.CompactHausdorff.StudyClassification
+public import TopologyByExample.StudyCertificates.CompactLaws
 import TopologyByExample.Theorems.UniformConeCompact
 public import TopologyByExample.OpenProblems.FrontierMined.CompactHausdorff
 public import TopologyByExample.Spaces.CompactHausdorffBatch4Independence
@@ -86,20 +86,37 @@ private def word (s c z k : Bool) : ℕ :=
 
 set_option maxRecDepth 8192 in
 set_option maxHeartbeats 3000000 in
--- Exhaust the 598 words on the distinguishing coordinates.
-private theorem unique_word : ∀ i : Fin 598, Candidates.candidates i 2 = true →
-    Candidates.candidates i 10 = true → Candidates.candidates i 12 = false →
-    Candidates.candidates i 13 = true → Candidates.candidates i 17 = false →
-    Candidates.candidates i 18 = false →
-    Candidates.rowValue i = word (Candidates.candidates i 5) (Candidates.candidates i 6)
-      (Candidates.candidates i 20) (Candidates.candidates i 27) := by decide +kernel
+-- Propagate the distinguishing properties and check the encoding of the free flags.
+private theorem unique_word (r : Fin 28 → Bool) (hr : Compatible r)
+    (h2 : r 2 = true) (h10 : r 10 = true) (h12 : r 12 = false) (h13 : r 13 = true)
+      (h17 : r 17 = false) (h18 : r 18 = false) :
+    r = bits (word (r 5) (r 6) (r 20) (r 27)) := by
+  obtain ⟨a, laws⟩ := hr
+  have admissible : r 5 = true → r 6 = true := by grind only
+  have facts : r 0 = false ∧ r 1 = false ∧ r 2 = true ∧ r 3 = true ∧ r 4 = false ∧ r 7 = false ∧
+      r 8 = false ∧ r 9 = false ∧ r 10 = true ∧ r 11 = false ∧ r 12 = false ∧
+      r 13 = true ∧ r 14 = false ∧ r 15 = false ∧ r 16 = false ∧ r 17 = false ∧
+      r 18 = false ∧ r 19 = false ∧ r 21 = false ∧ r 22 = false ∧ r 23 = false ∧
+      r 24 = false ∧ r 25 = false ∧ r 26 = false := by
+    grind only
+  obtain ⟨h0, h1, h2, h3, h4, h5, h6, h7, h8, h9, h10, h11, h12, h13, h14, h15, h16, h17,
+      h18, h19, h20, h21, h22, h23⟩ := facts
+  apply Slices.CompactHausdorff.ext
+  simp only [h0, h1, h2, h3, h4, h5, h6, h7, h8, h9, h10, h11, h12, h13, h14, h15, h16, h17,
+      h18, h19, h20, h21, h22, h23]
+  generalize r 5 = b5, r 6 = b6, r 20 = b20, r 27 = b27 at admissible ⊢
+  revert admissible
+  revert b5 b6 b20 b27
+  decide +kernel
 
 private theorem realise {s c z k : Bool} {X : Type} [TopologicalSpace X]
     (h : flags s c z X) (hk : PreconnectedSpace X ↔ k = true) :
     bits (word s c z k) ∈ realisedRows := by
   obtain ⟨hc, ht, h2, h10, h12, h13, h17, h18, h5, h6, h20⟩ := h
-  obtain ⟨i, hi⟩ := Classification.topology_cover X hc ht
-  have hw := unique_word i ((coord hi 2).mp h2) ((coord hi 10).mp h10)
+  let r := Witnesses.studyRow X
+  have hi : Witnesses.studyRow X = r := rfl
+  have laws := compatible X
+  have hw := unique_word r laws ((coord hi 2).mp h2) ((coord hi 10).mp h10)
     (Bool.eq_false_iff.mpr (mt (coord hi 12).mpr h12)) ((coord hi 13).mp h13)
     (Bool.eq_false_iff.mpr (mt (coord hi 17).mpr h17))
     (Bool.eq_false_iff.mpr (mt (coord hi 18).mpr h18))
@@ -108,9 +125,7 @@ private theorem realise {s c z k : Bool} {X : Type} [TopologicalSpace X]
     Bool.eq_iff_iff.mpr ((coord hi 20).symm.trans h20),
     Bool.eq_iff_iff.mpr ((coord hi 27).symm.trans hk)] at hw
   refine ⟨X, _, ⟨hc, ht⟩, hi.trans ?_⟩
-  unfold Candidates.candidates
-  rw [hw]
-  rfl
+  exact hw
 
 private theorem cone {s c z : Bool} {X : Type} [TopologicalSpace X] [Nonempty X]
     (h : flags s c z X) : bits (word s c false true) ∈ realisedRows := by
@@ -170,13 +185,29 @@ theorem nine (h : Seed) (st : SuslinLine.ExistsBinarySouslinTree) :
 open Cardinal FrontierMined
 
 set_option maxRecDepth 8192 in
-set_option maxHeartbeats 2500000 in
--- Compare the small hereditarily separable profiles against the 598 candidates.
-private theorem hs_unique : ∀ i : Fin 598, Candidates.candidates i 2 = true →
-    Candidates.candidates i 12 = false → Candidates.candidates i 13 = true →
-    Candidates.candidates i 17 = false → Candidates.candidates i 18 = true →
-    Candidates.rowValue i = (if Candidates.candidates i 27 then 134489196
-      else if Candidates.candidates i 20 then 1320044 else 271468) := by decide +kernel
+set_option maxHeartbeats 3000000 in
+-- Propagate the distinguishing properties and check the encoding of the free flags.
+private theorem hs_unique (r : Fin 28 → Bool) (hr : Compatible r)
+    (h2 : r 2 = true) (h12 : r 12 = false) (h13 : r 13 = true) (h17 : r 17 = false)
+      (h18 : r 18 = true) :
+    r = bits (if r 27 then 134489196 else if r 20 then 1320044 else 271468) := by
+  obtain ⟨a, laws⟩ := hr
+  have admissible : r 27 = true → r 20 = false := by grind only
+  have facts : r 0 = false ∧ r 1 = false ∧ r 2 = true ∧ r 3 = true ∧ r 4 = false ∧ r 5 = true ∧
+      r 6 = true ∧ r 7 = false ∧ r 8 = false ∧ r 9 = false ∧ r 10 = true ∧
+      r 11 = false ∧ r 12 = false ∧ r 13 = true ∧ r 14 = false ∧ r 15 = false ∧
+      r 16 = false ∧ r 17 = false ∧ r 18 = true ∧ r 19 = false ∧ r 21 = false ∧
+      r 22 = false ∧ r 23 = false ∧ r 24 = false ∧ r 25 = false ∧ r 26 = false := by
+    grind only
+  obtain ⟨h0, h1, h2, h3, h4, h5, h6, h7, h8, h9, h10, h11, h12, h13, h14, h15, h16, h17,
+      h18, h19, h20, h21, h22, h23, h24, h25⟩ := facts
+  apply Slices.CompactHausdorff.ext
+  simp only [h0, h1, h2, h3, h4, h5, h6, h7, h8, h9, h10, h11, h12, h13, h14, h15, h16, h17,
+      h18, h19, h20, h21, h22, h23, h24, h25]
+  generalize r 20 = b20, r 27 = b27 at admissible ⊢
+  revert admissible
+  revert b20 b27
+  decide +kernel
 
 private theorem hs_realise {X : Type} [TopologicalSpace X] [CompactSpace X] [T2Space X]
     {k z : Bool} (h2 : CardinalityAtMostContinuum X) (h12 : ¬SeqCompactSpace X)
@@ -184,15 +215,16 @@ private theorem hs_realise {X : Type} [TopologicalSpace X] [CompactSpace X] [T2S
     (h18 : HereditarilySeparableSpace X) (h20 : ZeroDimensionalSpace X ↔ z = true)
     (h27 : PreconnectedSpace X ↔ k = true) :
     bits (if k then 134489196 else if z then 1320044 else 271468) ∈ realisedRows := by
-  obtain ⟨i, hi⟩ := Classification.topology_cover X inferInstance inferInstance
-  have hw := hs_unique i ((coord hi 2).mp h2) (Bool.eq_false_iff.mpr (mt (coord hi 12).mpr h12))
+  let r := Witnesses.studyRow X
+  have hi : Witnesses.studyRow X = r := rfl
+  have laws := compatible X
+  have hw := hs_unique r laws ((coord hi 2).mp h2)
+    (Bool.eq_false_iff.mpr (mt (coord hi 12).mpr h12))
     ((coord hi 13).mp h13) (Bool.eq_false_iff.mpr (mt (coord hi 17).mpr h17)) ((coord hi 18).mp h18)
   rw [Bool.eq_iff_iff.mpr ((coord hi 20).symm.trans h20),
     Bool.eq_iff_iff.mpr ((coord hi 27).symm.trans h27)] at hw
   refine ⟨X, _, ⟨inferInstance, inferInstance⟩, hi.trans ?_⟩
-  unfold Candidates.candidates
-  rw [hw]
-  rfl
+  exact hw
 private theorem hs_product {X : Type} [TopologicalSpace X] [CompactSpace X] [T2Space X]
     [Nonempty X] [ZeroDimensionalSpace X] [HereditarilySeparableSpace X]
     (hx : CardinalityAtMostContinuum X) (hn : ¬SeqCompactSpace X)
