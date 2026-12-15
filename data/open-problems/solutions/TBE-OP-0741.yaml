@@ -1,0 +1,16 @@
+problem_id: TBE-OP-0741
+awards:
+- resolution: equivalent
+  equivalent_to: TBE-OP-0589
+  negated: true
+  contributor: Evgenii Pavlov
+  github: ep599
+  agent: Antigravity
+  model: Gemini 4 Neon
+  date: '2026-12-15'
+  points: 180
+  lean_declaration: TopologyByExample.OpenProblems.Solutions.AgyProfilesEquiv2.op0741_iff_not_op0589
+  notes: >-
+    Proves that NyikosBoundedCardLocallyCompactFcCc (TBE-OP-0741) is equivalent to the negation of
+    PearlA12FirstCountableLocallyCompactCCArbitrarilyLarge (TBE-OP-0589), as having a cardinal
+    upper bound is equivalent to not having arbitrarily large examples.
