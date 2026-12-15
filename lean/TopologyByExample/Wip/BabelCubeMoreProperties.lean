@@ -581,7 +581,10 @@ theorem locallyArcConnectedSpace : LocallyArcConnectedSpace ConnectedBabelCube :
     {i | IndiscreteTopology (Factor i.val)} (fun _ hi ↦ hi) fun I ↦
       continuum_le_mk_pi (Z := fun i : ConnectedIndex ↦ Factor i.val)
         ({i | IndiscreteTopology (Factor i.val)} \ (I : Set ConnectedIndex))
-        ((infinite_indiscrete.sdiff I.finite_toSet).mono fun _ ⟨⟨h1, h2⟩, h3⟩ ↦ ⟨⟨h1, h3⟩, h2⟩)
+        (by
+          refine (infinite_indiscrete.sdiff I.finite_toSet).mono ?_
+          rintro i ⟨⟨h1, h2⟩, h3⟩
+          exact ⟨⟨h1, h3⟩, h2⟩)
 
 end ConnectedBabelCube
 
