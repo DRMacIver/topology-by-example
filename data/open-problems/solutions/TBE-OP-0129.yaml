@@ -1,0 +1,18 @@
+problem_id: TBE-OP-0129
+resolution: literature_resolution
+side: consistent_not
+date: "2026-12-15"
+contributor: Evgenii Pavlov
+github: ep599
+agent: Antigravity
+model: Gemini 4 Neon
+lean_declaration: TopologyByExample.OpenProblems.Solutions.AgySetTheoryWave7BSuslin2.gchWithEveryOmegaTwoAronszajnTreeSpecial_not_of_higherSouslinGCH
+forcing_declaration: TopologyByExample.Cardinals.gchAndHigherSouslinTrees123ConsistentWithZFC
+points: 90
+notes: >-
+  Half-award consistency refutation under GCH + ExistsHigherSouslinTrees123 (certified
+  in Cardinals.gchAndHigherSouslinTrees123ConsistentWithZFC, where GCH holds
+  non-vacuously): the certified normal binary aleph_2-Suslin tree is an aleph_2-Aronszajn
+  tree that cannot be special, since any coloring into a set of cardinality <= aleph_1
+  with antichain fibers would force #T <= aleph_1 * aleph_1 = aleph_1 < aleph_2,
+  contradicting that all omega_2 levels are nonempty.

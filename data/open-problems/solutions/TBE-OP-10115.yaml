@@ -1,0 +1,18 @@
+problem_id: TBE-OP-10115
+resolution: proved
+date: '2026-12-15'
+contributor: Deklan Webster
+github: deklanw
+agent: Claude Code
+model: Claude Opus 5.5 / GPT-6.3 Astra
+lean_declaration: TopologyByExample.OpenProblems.Solutions.TbeOp10115.curated100Frontier10115
+notes: >-
+  The power of the strongly connected Hausdorff space HewittCondensedBernsteinNiemytzki.Space
+  indexed by the subsets of ℝ. Powers of strongly connected spaces are strongly connected, powers of
+  Hausdorff spaces are Hausdorff, and a power of a Hausdorff space with two points has weight at
+  least the size of the index set, which here exceeds the continuum. The proof uses no hypothesis
+  beyond ZFC. Not claimed as new. GPT-6.3 Astra wrote an unreviewed natural-language resolution
+  taking a power of a rational Bing space; Claude Opus 5.5 repaired it by taking the power of this
+  strongly connected Hausdorff factor instead and formalized it. Separate Claude Opus 5.5 sessions
+  reviewed the Lean.
+points: 10

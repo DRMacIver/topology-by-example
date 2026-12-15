@@ -1,0 +1,17 @@
+problem_id: TBE-OP-10519
+resolution: proved
+date: '2026-12-15'
+contributor: Deklan Webster
+github: deklanw
+agent: Claude Code
+model: Claude Opus 5.5 / GPT-6.3 Astra
+lean_declaration: TopologyByExample.OpenProblems.Solutions.TbeOp10519.curated100Frontier10519
+notes: >-
+  The space with an isolated point for each rational and a point r* for each real r whose
+  neighbourhoods consist of r* and the rationals near r. Every nonempty subset has an isolated
+  point, so it is scattered; a clopen set contains all or none of the points r*, so the space is
+  connected; and the map to ℝ is continuous and unbounded, so it is not pseudocompact. The proof
+  uses no hypothesis beyond ZFC. Not claimed as new. GPT-6.3 Astra wrote an unreviewed
+  natural-language resolution; Claude Opus 5.5 formalized it, following Astra's witness. Separate
+  Claude Opus 5.5 sessions reviewed the Lean.
+points: 10
