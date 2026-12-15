@@ -40,6 +40,8 @@ public import TopologyByExample.Spaces.AlephWords
 public import TopologyByExample.Spaces.AntipodalSequences
 public import TopologyByExample.Spaces.AsymmetricBaireMillerSet
 public import TopologyByExample.Spaces.AttachedDispersionFan
+public import TopologyByExample.Spaces.BabelCube
+public import TopologyByExample.Spaces.BabelCubeFull
 public import TopologyByExample.Spaces.BaireMetricC
 public import TopologyByExample.Spaces.BaloghSpaces
 public import TopologyByExample.Spaces.BasicSeparation
@@ -104,6 +106,7 @@ public import TopologyByExample.Spaces.IncidenceBases
 public import TopologyByExample.Spaces.IncidenceExamples
 public import TopologyByExample.Spaces.IncidenceTopology
 public import TopologyByExample.Spaces.IndecomposableExamples
+public import TopologyByExample.Spaces.IndiscretePair
 public import TopologyByExample.Spaces.InfiniteCage
 public import TopologyByExample.Spaces.KannanHausdorff
 public import TopologyByExample.Spaces.KannanPropagation
@@ -139,6 +142,7 @@ public import TopologyByExample.Spaces.OmegaOnePower
 public import TopologyByExample.Spaces.OpcRationals
 public import TopologyByExample.Spaces.OpcRationalsSquare
 public import TopologyByExample.Spaces.OpcSequentialFan
+public import TopologyByExample.Spaces.OpenNatBernsteinIndiscrete
 public import TopologyByExample.Spaces.OpenNatIndiscreteLoopCircle
 public import TopologyByExample.Spaces.OpenNatIndiscreteLoopCube
 public import TopologyByExample.Spaces.OpenProblemFrontierSpaces
@@ -383,6 +387,7 @@ public import TopologyByExample.Theorems.SeparableCompression
 public import TopologyByExample.Theorems.Separation
 public import TopologyByExample.Theorems.SeparationMore
 public import TopologyByExample.Theorems.SeparationQuotient
+public import TopologyByExample.Theorems.SeparationQuotientProduct
 public import TopologyByExample.Theorems.SeparationVariants
 public import TopologyByExample.Theorems.SeqCompactProduct
 public import TopologyByExample.Theorems.SequentialInverseLimit
@@ -1098,6 +1103,14 @@ example (required_pos_binary_2d_souslin_2d_tree : TopologyByExample.SuslinLine.E
 -- Condition nontrivial of compact-suslin-interval
 example (required_pos_binary_2d_souslin_2d_tree : TopologyByExample.SuslinLine.ExistsBinarySouslinTree) : Nontrivial (TopologyByExample.SuslinProductCone.Interval required_pos_binary_2d_souslin_2d_tree) :=
     inferInstance
+-- connected-babel-cube-indiscrete
+noncomputable example : TopologicalSpace (TopologyByExample.ConnectedBabelCube × (ℕ → WithTopology Bool ⊤)) := inferInstance
+-- connected-babel-cube-indiscrete: coherent = true
+example : TopologyByExample.CoherentSpace (TopologyByExample.ConnectedBabelCube × (ℕ → WithTopology Bool ⊤)) :=
+    TopologyByExample.FullConnectedBabelCube.coherentSpace_prod
+-- Result connected-babel-cube-indiscrete/all-connected-finite-spaces: The product of all connected finite spaces
+noncomputable example := @TopologyByExample.FullConnectedBabelCube.nonempty_homeomorph_prod
+assert_standard_axioms TopologyByExample.FullConnectedBabelCube.nonempty_homeomorph_prod
 -- countable-bouquet-of-circles
 noncomputable example : TopologicalSpace TopologyByExample.CountableBouquet := inferInstance
 -- countable-bouquet-of-circles: abelian-fundamental-group = false
