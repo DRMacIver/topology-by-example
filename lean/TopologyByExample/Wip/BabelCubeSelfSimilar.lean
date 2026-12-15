@@ -199,6 +199,75 @@ theorem nonempty_homeomorph_pi_prod_tail [Countable ι] [∀ i, Finite (F i)] [�
   exact ⟨h1.trans ((h2.trans h3).prodCongr (.refl _) |>.trans <| (Homeomorph.prodAssoc _ _ _).trans
     <| ((Homeomorph.refl _).prodCongr (Homeomorph.sumPiEquivProdPi _ _ _).symm).trans f)⟩
 
+/-! ### Cylinders -/
+
+/-- A set of points determined by their coordinates in a finite set `E` of indices is the
+product of the set of their restrictions to `E` with the product of the other factors. -/
+theorem nonempty_homeomorph_cylinder (E : Finset ι) (A : Set (∀ i : E, F i.val))
+    (V : Set (∀ i, F i)) (hV : ∀ x, x ∈ V ↔ (fun i : E ↦ x i.val) ∈ A) :
+    Nonempty (V ≃ₜ A × ∀ i : {i : ι // i ∉ E}, F i.val) := by
+  classical
+  let e := Homeomorph.piEquivPiSubtypeProd (fun i ↦ i ∈ E) F
+  exact ⟨(e.subtype (p := (· ∈ V))
+    (q := (· ∈ A ×ˢ (univ : Set (∀ i : {i : ι // i ∉ E}, F i.val)))) fun x ↦ by
+      simp [e, hV]).trans
+    ((Homeomorph.Set.prod _ _).trans ((Homeomorph.refl _).prodCongr (Homeomorph.Set.univ _)))⟩
+
+/-- The points whose coordinates in `E` lie in the least neighbourhoods of those of `x`. -/
+def cylinder (x : ∀ i, F i) (E : Finset ι) : Set (∀ i, F i) :=
+  {y | ∀ i ∈ E, y i ∈ nhdsKer {x i}}
+
+/-- A point lies in each of its cylinders. -/
+theorem mem_cylinder (x : ∀ i, F i) (E : Finset ι) : x ∈ cylinder x E :=
+  fun i _ ↦ subset_nhdsKer (mem_singleton (x i))
+
+/-- Cylinders in a product of Alexandrov-discrete spaces are open. -/
+theorem isOpen_cylinder [∀ i, AlexandrovDiscrete (F i)] (x : ∀ i, F i) (E : Finset ι) :
+    IsOpen (cylinder x E) := by
+  have : cylinder x E = ⋂ i ∈ E, (fun y : ∀ i, F i ↦ y i) ⁻¹' nhdsKer {x i} := by
+    ext y
+    simp [cylinder]
+  rw [this]
+  exact isOpen_biInter_finset fun i _ ↦ isOpen_nhdsKer.preimage (continuous_apply i)
+
+/-- In a product of Alexandrov-discrete spaces the cylinders of a point form a basis of its
+neighbourhoods. -/
+theorem exists_cylinder_subset [∀ i, AlexandrovDiscrete (F i)] (x : ∀ i, F i) {U : Set (∀ i, F i)}
+    (hU : U ∈ 𝓝 x) : ∃ E : Finset ι, cylinder x E ⊆ U := by
+  rw [nhds_pi, Filter.mem_pi] at hU
+  obtain ⟨I, hI, t, ht, hsub⟩ := hU
+  refine ⟨hI.toFinset, fun y hy ↦ hsub fun i hi ↦ ?_⟩
+  exact nhdsKer_singleton_subset_iff_mem_nhds.2 (ht i) (hy i (hI.mem_toFinset.2 hi))
+
+/-- A point lies in a cylinder exactly when its restriction to `E` lies in the product of the
+least neighbourhoods. -/
+theorem mem_cylinder_iff (x : ∀ i, F i) (E : Finset ι) (y : ∀ i, F i) :
+    y ∈ cylinder x E ↔
+      (fun i : E ↦ y i.val) ∈ (univ : Set E).pi fun i : E ↦ nhdsKer {x i.val} := by
+  simp [cylinder]
+
+/-- A compact open set of a product of Alexandrov-discrete spaces depends only on finitely many
+coordinates. -/
+theorem exists_finset_of_isCompact_isOpen [∀ i, AlexandrovDiscrete (F i)] {K : Set (∀ i, F i)}
+    (hK : IsCompact K) (ho : IsOpen K) :
+    ∃ E : Finset ι, ∀ y ∈ K, ∀ z : ∀ i, F i, (∀ i ∈ E, z i = y i) → z ∈ K := by
+  choose E hE using fun x : K ↦ exists_cylinder_subset x.val (ho.mem_nhds x.property)
+  obtain ⟨S, hS⟩ := hK.elim_finite_subcover (fun x : K ↦ cylinder x.val (E x))
+    (fun x ↦ isOpen_cylinder _ _) fun y hy ↦ mem_iUnion.2 ⟨⟨y, hy⟩, mem_cylinder _ _⟩
+  classical
+  refine ⟨S.biUnion E, fun y hy z hz ↦ ?_⟩
+  obtain ⟨x, hxS, hyx⟩ := mem_iUnion₂.1 (hS hy)
+  refine hE x fun i hi ↦ ?_
+  rw [hz i (Finset.mem_biUnion.2 ⟨x, hxS, hi⟩)]
+  exact hyx i hi
+
+/-- Least neighbourhoods are path connected. -/
+theorem isPathConnected_nhdsKer {X : Type*} [TopologicalSpace X] (a : X) :
+    IsPathConnected (nhdsKer {a}) := by
+  refine ⟨a, subset_nhdsKer (mem_singleton a), fun {y} hy ↦ ?_⟩
+  exact (Specializes.joinedIn (mem_nhdsKer_singleton.1 hy) hy
+    (subset_nhdsKer (mem_singleton a))).symm
+
 end Generic
 
 /-! ### The Babel cube -/
@@ -269,6 +338,37 @@ theorem nonempty_homeomorph_pi_nat : Nonempty ((ℕ → BabelCube) ≃ₜ BabelC
         (fun m m' h ↦ by simpa using h) fun m ↦ ⟨Homeomorph.refl (Factor i)⟩
   exact ⟨(Homeomorph.piCongrRight fun _ ↦ e).trans
     ((piCurryHomeomorph (fun p : Index × ℕ ↦ Factor p.1)).trans (f.trans e.symm))⟩
+
+/-- A set determined by finitely many coordinates, through a nonempty set of restrictions, is
+homeomorphic to the Babel cube. -/
+theorem nonempty_homeomorph_of_cylinder (E : Finset Index) (A : Set (∀ i : E, Factor i.val))
+    (hA : A.Nonempty) (V : Set BabelCube) (hV : ∀ x, x ∈ V ↔ (fun i : E ↦ x i.val) ∈ A) :
+    Nonempty (V ≃ₜ BabelCube) := by
+  obtain ⟨e⟩ := nonempty_homeomorph_cylinder (F := Factor) E A V hV
+  obtain ⟨t⟩ := nonempty_homeomorph_tail E
+  obtain ⟨g⟩ := nonempty_homeomorph_normalForm
+  have : Nonempty A := hA.to_subtype
+  obtain ⟨h⟩ := nonempty_homeomorph_prod_finite A
+  exact ⟨e.trans (((Homeomorph.refl _).prodCongr (t.trans g.symm)).trans
+    ((Homeomorph.prodComm _ _).trans h))⟩
+
+/-- The Babel cube has a basis of open sets homeomorphic to it. -/
+theorem exists_open_homeomorph (x : BabelCube) {U : Set BabelCube} (hU : U ∈ 𝓝 x) :
+    ∃ V ⊆ U, IsOpen V ∧ x ∈ V ∧ Nonempty (V ≃ₜ BabelCube) := by
+  obtain ⟨E, hE⟩ := exists_cylinder_subset (F := Factor) x hU
+  refine ⟨cylinder (F := Factor) x E, hE, isOpen_cylinder (F := Factor) x E,
+    mem_cylinder (F := Factor) x E, nonempty_homeomorph_of_cylinder E _ ?_ _
+      (mem_cylinder_iff (F := Factor) x E)⟩
+  exact ⟨fun i ↦ x i.val, (mem_cylinder_iff (F := Factor) x E x).1 (mem_cylinder _ _)⟩
+
+/-- Every nonempty compact open subset of the Babel cube is homeomorphic to it. -/
+theorem nonempty_homeomorph_of_isCompact_isOpen {K : Set BabelCube} (hK : IsCompact K)
+    (ho : IsOpen K) (hne : K.Nonempty) : Nonempty (K ≃ₜ BabelCube) := by
+  obtain ⟨E, hE⟩ := exists_finset_of_isCompact_isOpen (F := Factor) hK ho
+  refine nonempty_homeomorph_of_cylinder E ((fun y (i : E) ↦ y i.val) '' K) (hne.image _) K
+    fun z ↦ ⟨fun hz ↦ ⟨z, hz, rfl⟩, ?_⟩
+  rintro ⟨y, hy, hyz⟩
+  exact hE y hy z fun i hi ↦ (congrFun hyz ⟨i, hi⟩).symm
 
 end BabelCube
 
@@ -356,6 +456,29 @@ theorem nonempty_homeomorph_pi_nat :
         (fun m m' h ↦ by simpa using h) fun m ↦ ⟨Homeomorph.refl (Factor i.val)⟩
   exact ⟨(Homeomorph.piCongrRight fun _ ↦ e).trans
     ((piCurryHomeomorph (fun p : ConnectedIndex × ℕ ↦ Factor p.1.val)).trans (f.trans e.symm))⟩
+
+/-- A set determined by finitely many coordinates, through a nonempty connected set of
+restrictions, is homeomorphic to the connected Babel cube. -/
+theorem nonempty_homeomorph_of_cylinder (E : Finset ConnectedIndex)
+    (A : Set (∀ i : E, Factor i.val.val)) (hA : IsConnected A) (V : Set ConnectedBabelCube)
+    (hV : ∀ x, x ∈ V ↔ (fun i : E ↦ x i.val) ∈ A) : Nonempty (V ≃ₜ ConnectedBabelCube) := by
+  obtain ⟨e⟩ := nonempty_homeomorph_cylinder (F := fun i : ConnectedIndex ↦ Factor i.val) E A V hV
+  obtain ⟨t⟩ := nonempty_homeomorph_tail E
+  obtain ⟨g⟩ := nonempty_homeomorph_normalForm
+  have : ConnectedSpace A := isConnected_iff_connectedSpace.1 hA
+  obtain ⟨h⟩ := nonempty_homeomorph_prod_finite A
+  exact ⟨e.trans (((Homeomorph.refl _).prodCongr (t.trans g.symm)).trans
+    ((Homeomorph.prodComm _ _).trans h))⟩
+
+/-- The connected Babel cube has a basis of open sets homeomorphic to it. -/
+theorem exists_open_homeomorph (x : ConnectedBabelCube) {U : Set ConnectedBabelCube}
+    (hU : U ∈ 𝓝 x) : ∃ V ⊆ U, IsOpen V ∧ x ∈ V ∧ Nonempty (V ≃ₜ ConnectedBabelCube) := by
+  let F := fun i : ConnectedIndex ↦ Factor i.val
+  obtain ⟨E, hE⟩ := exists_cylinder_subset (F := F) x hU
+  refine ⟨cylinder (F := F) x E, hE, isOpen_cylinder (F := F) x E, mem_cylinder (F := F) x E,
+    nonempty_homeomorph_of_cylinder E _ ?_ _ (mem_cylinder_iff (F := F) x E)⟩
+  refine ⟨⟨fun i ↦ x i.val, (mem_cylinder_iff (F := F) x E x).1 (mem_cylinder _ _)⟩,
+    isPreconnected_univ_pi fun i ↦ (isPathConnected_nhdsKer _).isConnected.isPreconnected⟩
 
 end ConnectedBabelCube
 
