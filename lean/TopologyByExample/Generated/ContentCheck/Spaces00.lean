@@ -43,6 +43,8 @@ public import TopologyByExample.Spaces.CWWild
 public import TopologyByExample.Spaces.CWWildCylinder
 public import TopologyByExample.Spaces.CWWildOrbits
 public import TopologyByExample.Spaces.Circle
+public import TopologyByExample.Spaces.CircleHalfPlaneClusterSequenceWithSegmentPoint
+public import TopologyByExample.Spaces.CircleLineHalfPlaneClusterSequence
 public import TopologyByExample.Spaces.CircleTwoOrigins
 public import TopologyByExample.Spaces.ClosureComplementChart
 public import TopologyByExample.Spaces.ClosureComplementComplement
@@ -227,6 +229,7 @@ public import TopologyByExample.Theorems.Effros
 public import TopologyByExample.Theorems.EllentuckCountableMetacompactness
 public import TopologyByExample.Theorems.EllentuckMetacompact
 public import TopologyByExample.Theorems.EllentuckVanDouwen
+public import TopologyByExample.Theorems.EmbeddedArcs
 public import TopologyByExample.Theorems.EndomorphismMore
 public import TopologyByExample.Theorems.EndomorphismSeries
 public import TopologyByExample.Theorems.EuclideanCharts
@@ -968,6 +971,67 @@ example : Nonempty TopologyByExample.BucketHandle.Space :=
     inferInstance
 -- Condition nontrivial of bucket-handle
 example : Nontrivial TopologyByExample.BucketHandle.Space :=
+    inferInstance
+-- circle-half-plane-cluster-sequence-with-segment-point
+noncomputable example : TopologicalSpace TopologyByExample.Spaces.CircleHalfPlaneClusterSequenceWithSegmentPoint.Space := inferInstance
+-- circle-half-plane-cluster-sequence-with-segment-point: embedded-arc-connected = true
+example : TopologyByExample.EmbeddedArcs.Connected TopologyByExample.Spaces.CircleHalfPlaneClusterSequenceWithSegmentPoint.Space :=
+    TopologyByExample.Spaces.CircleHalfPlaneClusterSequenceWithSegmentPoint.Space.embeddedArcConnected
+-- circle-half-plane-cluster-sequence-with-segment-point: gdelta-points = false
+example : ¬(∀ x : TopologyByExample.Spaces.CircleHalfPlaneClusterSequenceWithSegmentPoint.Space, IsGδ ({x} : Set TopologyByExample.Spaces.CircleHalfPlaneClusterSequenceWithSegmentPoint.Space)) :=
+    TopologyByExample.Spaces.CircleHalfPlaneClusterSequenceWithSegmentPoint.Space.not_gdelta_points
+-- circle-half-plane-cluster-sequence-with-segment-point: homogeneous = false
+example : ¬(TopologyByExample.HomogeneousSpace TopologyByExample.Spaces.CircleHalfPlaneClusterSequenceWithSegmentPoint.Space) :=
+    TopologyByExample.Spaces.CircleHalfPlaneClusterSequenceWithSegmentPoint.Space.not_homogeneousSpace
+-- circle-half-plane-cluster-sequence-with-segment-point: k2-hausdorff = false
+example : ¬(TopologyByExample.CompactTests.KTwoHausdorff TopologyByExample.Spaces.CircleHalfPlaneClusterSequenceWithSegmentPoint.Space) :=
+    TopologyByExample.Spaces.CircleHalfPlaneClusterSequenceWithSegmentPoint.Space.not_kTwoHausdorff
+-- circle-half-plane-cluster-sequence-with-segment-point: locally-hausdorff = false
+example : ¬(TopologyByExample.LocallyHausdorffSpace TopologyByExample.Spaces.CircleHalfPlaneClusterSequenceWithSegmentPoint.Space) :=
+    TopologyByExample.Spaces.CircleHalfPlaneClusterSequenceWithSegmentPoint.Space.not_locallyHausdorffSpace
+-- circle-half-plane-cluster-sequence-with-segment-point: semiregular = true
+example : TopologyByExample.SemiregularSpace TopologyByExample.Spaces.CircleHalfPlaneClusterSequenceWithSegmentPoint.Space :=
+    TopologyByExample.Spaces.CircleHalfPlaneClusterSequenceWithSegmentPoint.Space.semiregularSpace
+-- circle-half-plane-cluster-sequence-with-segment-point: sober = false
+example : ¬(TopologyByExample.SoberSpace TopologyByExample.Spaces.CircleHalfPlaneClusterSequenceWithSegmentPoint.Space) :=
+    TopologyByExample.Spaces.CircleHalfPlaneClusterSequenceWithSegmentPoint.Space.not_soberSpace
+-- circle-half-plane-cluster-sequence-with-segment-point: trivial-first-homology = false
+example : ¬(TopologyByExample.TrivialFirstHomologySpace TopologyByExample.Spaces.CircleHalfPlaneClusterSequenceWithSegmentPoint.Space) :=
+    TopologyByExample.Spaces.CircleHalfPlaneClusterSequenceWithSegmentPoint.Space.not_trivialFirstHomologySpace
+-- circle-half-plane-cluster-sequence-with-segment-point: weak-hausdorff = false
+example : ¬(TopologyByExample.WeakHausdorffSpace TopologyByExample.Spaces.CircleHalfPlaneClusterSequenceWithSegmentPoint.Space) :=
+    TopologyByExample.Spaces.CircleHalfPlaneClusterSequenceWithSegmentPoint.Space.not_weakHausdorffSpace
+-- Condition nonempty of circle-half-plane-cluster-sequence-with-segment-point
+example : Nonempty TopologyByExample.Spaces.CircleHalfPlaneClusterSequenceWithSegmentPoint.Space :=
+    inferInstance
+-- circle-line-half-plane-cluster-sequence
+noncomputable example : TopologicalSpace TopologyByExample.CircleLineHalfPlaneCluster.Space := inferInstance
+-- circle-line-half-plane-cluster-sequence: embedded-arc-connected = true
+example : TopologyByExample.EmbeddedArcs.Connected TopologyByExample.CircleLineHalfPlaneCluster.Space :=
+    TopologyByExample.CircleLineHalfPlaneCluster.Space.embeddedArcConnected
+-- circle-line-half-plane-cluster-sequence: finitely-generated-homology = false
+example : ¬(TopologyByExample.FinitelyGeneratedHomologySpace TopologyByExample.CircleLineHalfPlaneCluster.Space) :=
+    TopologyByExample.CircleLineHalfPlaneCluster.Space.not_finitelyGeneratedHomologySpace
+-- circle-line-half-plane-cluster-sequence: homogeneous = false
+example : ¬(TopologyByExample.HomogeneousSpace TopologyByExample.CircleLineHalfPlaneCluster.Space) :=
+    TopologyByExample.CircleLineHalfPlaneCluster.Space.not_homogeneousSpace
+-- circle-line-half-plane-cluster-sequence: k2-hausdorff = false
+example : ¬(TopologyByExample.CompactTests.KTwoHausdorff TopologyByExample.CircleLineHalfPlaneCluster.Space) :=
+    TopologyByExample.CircleLineHalfPlaneCluster.Space.not_kTwoHausdorff
+-- circle-line-half-plane-cluster-sequence: locally-hausdorff = false
+example : ¬(TopologyByExample.LocallyHausdorffSpace TopologyByExample.CircleLineHalfPlaneCluster.Space) :=
+    TopologyByExample.CircleLineHalfPlaneCluster.Space.not_locallyHausdorffSpace
+-- circle-line-half-plane-cluster-sequence: semiregular = true
+example : TopologyByExample.SemiregularSpace TopologyByExample.CircleLineHalfPlaneCluster.Space :=
+    TopologyByExample.CircleLineHalfPlaneCluster.Space.semiregularSpace
+-- circle-line-half-plane-cluster-sequence: sober = false
+example : ¬(TopologyByExample.SoberSpace TopologyByExample.CircleLineHalfPlaneCluster.Space) :=
+    TopologyByExample.CircleLineHalfPlaneCluster.Space.not_soberSpace
+-- circle-line-half-plane-cluster-sequence: weak-hausdorff = false
+example : ¬(TopologyByExample.WeakHausdorffSpace TopologyByExample.CircleLineHalfPlaneCluster.Space) :=
+    TopologyByExample.CircleLineHalfPlaneCluster.Space.not_weakHausdorffSpace
+-- Condition nonempty of circle-line-half-plane-cluster-sequence
+example : Nonempty TopologyByExample.CircleLineHalfPlaneCluster.Space :=
     inferInstance
 -- circle-sphere-cylinder
 noncomputable example : TopologicalSpace ((Circle × TopologyByExample.EuclSphere 2) × unitInterval) := inferInstance

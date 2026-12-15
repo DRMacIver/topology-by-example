@@ -299,6 +299,9 @@ public import TopologyByExample.Spaces.ChenScott
 public import TopologyByExample.Spaces.ChenSelection
 public import TopologyByExample.Spaces.ChenTopology
 public import TopologyByExample.Spaces.Circle
+public import TopologyByExample.Spaces.CircleHalfPlaneClusterSequence
+public import TopologyByExample.Spaces.CircleHalfPlaneClusterSequenceWithSegmentPoint
+public import TopologyByExample.Spaces.CircleLineHalfPlaneClusterSequence
 public import TopologyByExample.Spaces.CircleTwoOrigins
 public import TopologyByExample.Spaces.ClopenDispersionTree
 public import TopologyByExample.Spaces.ClopenTransversalSeed
@@ -310,6 +313,7 @@ public import TopologyByExample.Spaces.ClosureComplementClosure
 public import TopologyByExample.Spaces.ClosureComplementComplement
 public import TopologyByExample.Spaces.ClosureComplementOriginal
 public import TopologyByExample.Spaces.ClosureComplementSubsets
+public import TopologyByExample.Spaces.ClusterSequenceBase
 public import TopologyByExample.Spaces.CoCompact
 public import TopologyByExample.Spaces.CoSober.Basic
 public import TopologyByExample.Spaces.CoSober.VanDouwen
@@ -588,6 +592,7 @@ public import TopologyByExample.Spaces.HewittTelophase
 public import TopologyByExample.Spaces.HighDimDispersionPartition
 public import TopologyByExample.Spaces.HighDimDispersionPolishSpace
 public import TopologyByExample.Spaces.HilbertCube
+public import TopologyByExample.Spaces.HilbertSpaceCountableComplement
 public import TopologyByExample.Spaces.HomeomorphismGroupSpaces
 public import TopologyByExample.Spaces.HomogeneousCellularity.CardinalInvariants
 public import TopologyByExample.Spaces.HomogeneousCellularity.DeltaSystem
@@ -606,6 +611,7 @@ public import TopologyByExample.Spaces.IndecomposableExamples
 public import TopologyByExample.Spaces.IndiscretePair
 public import TopologyByExample.Spaces.IndiscreteSums
 public import TopologyByExample.Spaces.InfiniteCage
+public import TopologyByExample.Spaces.InfiniteSimplexWeakTopology
 public import TopologyByExample.Spaces.InjectiveMAD
 public import TopologyByExample.Spaces.InjectiveMADCompact
 public import TopologyByExample.Spaces.IntegerBroom
@@ -613,6 +619,7 @@ public import TopologyByExample.Spaces.IntegerShiftRigidSpace
 public import TopologyByExample.Spaces.InterlaceCompact
 public import TopologyByExample.Spaces.InterlockingInterval
 public import TopologyByExample.Spaces.IntervalTwoPoints
+public import TopologyByExample.Spaces.IntervalWithAbsorbingTails
 public import TopologyByExample.Spaces.IrrationalCoordinateArcs
 public import TopologyByExample.Spaces.IrrationalCoordinateCategory
 public import TopologyByExample.Spaces.IrrationalCoordinatePlane
