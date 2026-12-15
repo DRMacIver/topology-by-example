@@ -34,8 +34,8 @@ the answer to TBE-OP-5995 is the case of Rudin's Dowker space.
 The structure of `D` plays no role: the homeomorphisms used fix every point outside two petals.
 The argument is a short construction; it is not claimed as new.
 
-This file was written by Claude (Anthropic's AI model) working under the direction of Lucas
-Wiman (lucaswiman).
+This file was written by Claude Opus 5.5 (Anthropic's AI model) working under the direction of
+Lucas Wiman (lucaswiman).
 -/
 
 @[expose] public noncomputable section

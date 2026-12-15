@@ -27,8 +27,8 @@ a topological group in the compact-open topology. This file applies it to the ba
 compact-open group problems for Knaster–Kuratowski bouquets listed below: each base is shown to
 be infinite, and the corresponding Proposition is refuted.
 
-This file was written by Claude (Anthropic's AI model) working under the direction of Lucas
-Wiman (lucaswiman).
+This file was written by Claude Haiku 5.5 (Anthropic's AI model) working under the direction of
+Lucas Wiman (lucaswiman).
 -/
 
 @[expose] public noncomputable section
