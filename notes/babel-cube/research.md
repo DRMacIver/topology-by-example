@@ -86,16 +86,71 @@ informal proof and re-checked by the coordinator (`lake env lean`, then `lake bu
 
 All 68 main properties are now settled for both spaces.
 
-## Not formalised
+### Third round (2026-12-15)
 
-- The full computation $\pi_1(\mathcal C) \cong \prod \pi_1(X)$ with the factors' groups identified:
-  that every finitely presented group occurs (through McCord's theorem and a finite model of each
-  presentation complex), and the higher homotopy groups. The library has McCord's theorem for
-  finite T₀ spaces (`Slices/FiniteT0/McCord*.lean`) but no finite models of presentation
-  complexes, and no product formula for $\pi_n$, $n \geq 2$. The site states only the product
-  formula and the two local results.
-- The converse of the universal embedding (subspaces of $\mathcal C$ are second countable of size
-  at most $\mathfrak c$), which is immediate.
+**Homotopy groups.** General library modules:
+- `Theorems/HomotopyGroupProduct.lean`: $\pi_n$ of a product is the product.
+- `Theorems/HomotopyGroupBasePoint.lean`: change of base point along a path.
+- `Theorems/HomotopyGroupInseparable.lean`: Kolmogorov quotients and indiscrete factors do not
+  change homotopy groups.
+- `Slices/FiniteT0/PosetFundamentalGroupoid.lean`: the fundamental groupoid of a preorder with the
+  upper-set topology is its free groupoid.
+- `Slices/FiniteT0/PosetGroupPresented.lean` and `Slices/FiniteT0/PresentationModel.lean`: the
+  vertex groups of finite preorders are exactly the finitely presented groups. A presentation is
+  modelled by a bouquet of pseudocircles, one $4L$-point cycle for each relator of length $L$, and
+  a cone point.
+- `Slices/FiniteT0/FundamentalGroup.lean`: the fundamental groups of finite spaces are exactly the
+  finitely presented groups.
+- `Slices/FiniteT0/HomotopyGroups.lean`: through McCord's theorem, the homotopy groups of finite
+  spaces are those of finite order complexes.
+
+For $\mathcal C$ (`Spaces/BabelCubeHomotopyGroups.lean`), $\pi_1(\mathcal C) \cong
+\prod_{(j,n) \in J \times \mathbb N} G_j$ over representatives $G_j$ of the finitely presented
+groups. For $n \geq 1$, $\pi_n(\mathcal C)$ is the product of the $\pi_n$ of the factors. These
+are the $\pi_n$ of connected finite order complexes, and each such group occurs for infinitely many
+factors, at any base points.
+
+**The T₀ rework** (the owner's decision; plan in `t0-rework.md`). $\mathcal B$ and $\mathcal C$
+are now the products of the finite T₀ spaces, and of the connected ones. The products of all finite
+spaces are $\mathcal B \times I$ and $\mathcal C \times I$, with $I$ the indiscrete continuum
+(`Theorems/SeparationQuotientProduct.lean`). Chains replace the indiscrete padding in the prime
+trick.
+
+New values:
+- Both cubes are T₀, sober and spectral, and not T₁ or T_D.
+- Neither is scattered, homogeneous, countable dense homogeneous, a door space or rigid, and
+  neither has the fixed-point property. A point is T_D exactly when all but finitely many of its
+  coordinates are closed points.
+- $\mathcal C$ is not biconnected.
+- Neither cube has a countable dispersion set; the proof uses a Sierpiński pair.
+
+Arcs and embeddings:
+- Injective paths come from two families of gadget factors: fans with a closed bottom and open tips,
+  and their duals.
+- Distinct points of $\mathcal C$ are joined by an embedded arc exactly when neither lies in the
+  closure of the other. So $\mathcal C$ is not connected by embedded arcs, even locally.
+- The subspaces of either cube are exactly the second-countable T₀ spaces.
+- $\mathcal B$ and $\mathcal C$ each embed in the other but are not homeomorphic.
+
+The informal proofs are in the session notebooks M1 and C1; C1 is the independent check.
+
+## Questions
+
+- **A Brouwer-type characterisation (conjecture).** For nonempty connected finite T₀ spaces
+  $X_0, X_1, \dots$, is $\prod_n X_n \cong \mathcal C$ if and only if every nonempty connected finite
+  T₀ space is a retract of $\prod_n X_n$? The same question can be asked for $\mathcal B$. Here is
+  what is known:
+  - The "only if" direction holds.
+  - The "if" direction holds when every class occurs infinitely often among the factors (the
+    normal form).
+  - The analogue for finite discrete factors and the Cantor set is Brouwer's theorem.
+
+  A further question: is $\mathcal C$ characterised among the second-countable connected spectral
+  spaces by such retract conditions on its compact open subsets? Neither question has been searched
+  for in the literature.
+- Whether $\pi_n(\mathcal C)$ contains every $\pi_n(S^k)$ as a direct factor: it would need a
+  homeomorphism from the realisation of a finite model of $S^k$ onto the sphere, which the library
+  does not have.
 
 ## Literature search
 
@@ -112,8 +167,7 @@ ingredients are standard:
   in the Alexandroff cube $F^{\mathfrak m}$. Cite it once the universal embedding is formalised; the
   theorem number is to be checked in the owner's copy.
 - **Hochster**, Trans. AMS 142 (1969), and the Stacks Project, tag 0A2U. Spectral spaces are the
-  inverse limits of finite T₀ spaces. This is context only: $\mathcal{B}$ is not T₀, so it is not
-  spectral.
+  inverse limits of finite T₀ spaces. Both cubes are spectral (see the third round).
 - Finite approximation of compacta by inverse limits of finite T₀ spaces is context only:
   Kopperman and Wilson, Topology Proc. 22 (1997); Clader's senior thesis; Chocano, Morón and Ruiz del
   Portal, arXiv:1802.04331.
