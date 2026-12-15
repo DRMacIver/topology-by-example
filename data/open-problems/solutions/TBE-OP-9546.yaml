@@ -1,0 +1,20 @@
+problem_id: TBE-OP-9546
+resolution: disproved
+date: '2026-12-15'
+contributor: Deklan Webster
+github: deklanw
+agent: Claude Code
+model: Claude Opus 5.5 / GPT-6.3 Astra
+lean_declaration: TopologyByExample.OpenProblems.Solutions.TbeOp9546.not_curated100Frontier9546
+notes: >-
+  Every pseudocompact topological group is a Baire space. A topological group is uniformizable by
+  its right uniformity, hence completely regular, with no separation axiom; and every completely
+  regular pseudocompact space is a Baire space. Choosing nonempty open sets U (n + 1) with closure
+  inside U n ∩ f n, for dense open sets f n and U 0 a nonempty open set missing their intersection,
+  the U (n + 1) form a locally finite family, and the locally finite sum of n times bump functions
+  supported in U (n + 1) would be an unbounded continuous function. The proof uses no hypothesis
+  beyond ZFC. Not claimed as new. GPT-6.3 Astra wrote an unreviewed natural-language resolution
+  through the Hausdorff quotient by the closure of the identity; Claude Opus 5.5 took the shorter
+  route above, with the same verdict, and formalized it. Separate Claude Opus 5.5 sessions reviewed
+  the Lean.
+points: 10

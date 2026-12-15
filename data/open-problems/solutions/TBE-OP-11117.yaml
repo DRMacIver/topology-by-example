@@ -1,0 +1,16 @@
+problem_id: TBE-OP-11117
+resolution: proved
+date: '2026-12-15'
+contributor: Deklan Webster
+github: deklanw
+agent: Claude Code
+model: Claude Opus 5.5 / GPT-6.3 Astra
+lean_declaration: TopologyByExample.OpenProblems.Solutions.TbeOp11117.curated100Frontier11117
+notes: >-
+  The Michael line, the real line in which every set of irrationals is also open. Every subspace is
+  paracompact; the usual topology is a coarser metrizable topology, so it is submetrizable; and the
+  closed set of rationals is not a Gδ, so it is not perfectly normal. The proof uses no hypothesis
+  beyond ZFC. Not claimed as new. GPT-6.3 Astra wrote an unreviewed natural-language resolution;
+  Claude Opus 5.5 formalized it, following Astra's witness. Separate Claude Opus 5.5 sessions
+  reviewed the Lean.
+points: 10

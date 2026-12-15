@@ -1,0 +1,21 @@
+problem_id: TBE-OP-10964
+resolution: proved
+date: '2026-12-15'
+contributor: Deklan Webster
+github: deklanw
+agent: Claude Code
+model: Claude Opus 5.5 / GPT-6.3 Astra
+lean_declaration: TopologyByExample.OpenProblems.Solutions.TbeOp10964.curated100Frontier10964
+notes: >-
+  The cone over the compact ordinal space [0, ω₁], with the points of the top level made
+  topologically indistinguishable, and the bottom point (ω₁, 0) removed; the topology is generated
+  by the sets of points with height in an open subset of [0, 1] and the sets of points of height
+  below 1 over an open subset of [0, ω₁]. Raising every point to height 1 contracts the space
+  without meeting the removed point. Points of positive height, and bottom points (a, 0) with a <
+  ω₁, have neighbourhoods with compact closure, images of compact subsets of [0, ω₁] × [0, 1]. The
+  bottom level is a closed copy of [0, ω₁), which is countably compact and not compact, hence not
+  metacompact, so the space is not metacompact. The proof uses no hypothesis beyond ZFC. Not claimed
+  as new. GPT-6.3 Astra wrote an unreviewed natural-language resolution; Claude Opus 5.5 formalized
+  it, following Astra's witness, with the top level made indistinguishable instead of identified.
+  Separate Claude Opus 5.5 sessions reviewed the Lean.
+points: 10

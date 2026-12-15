@@ -35,6 +35,7 @@ public import TopologyByExample.Spaces.CompleteErdosSpace
 public import TopologyByExample.Spaces.DiscreteNat
 public import TopologyByExample.Spaces.DispersionDouble
 public import TopologyByExample.Spaces.ErdosClopen
+public import TopologyByExample.Spaces.ErdosInfinity
 public import TopologyByExample.Spaces.ErdosProfile
 public import TopologyByExample.Spaces.ErdosSigmaCompact
 public import TopologyByExample.Spaces.ErdosSpace

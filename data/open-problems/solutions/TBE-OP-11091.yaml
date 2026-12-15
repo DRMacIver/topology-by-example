@@ -1,0 +1,23 @@
+problem_id: TBE-OP-11091
+resolution: proved
+date: '2026-12-15'
+contributor: Deklan Webster
+github: deklanw
+agent: Claude Code
+model: Claude Opus 5.5 / GPT-6.3 Astra
+lean_declaration: TopologyByExample.OpenProblems.Solutions.TbeOp11091.curated100Frontier11091
+notes: >-
+  The product of the rigid dendrite with the Sierpiński space Prop, in which {True} is the only
+  nontrivial open set. For a nontrivial arc connected rigid T₁ space X, the product X × Prop is arc
+  connected: points over distinct points of X are joined along an arc of X, with second coordinate
+  True on a suitable open set of parameters, and the two points over one point of X are joined by
+  running out along an arc with second coordinate True and back with second coordinate False. It is
+  rigid: the closed points are exactly the points (x, False), so an autohomeomorphism induces one of
+  X, which is the identity, and it then fixes the points (x, True) because it preserves
+  specialisation. It is not semiregular: a regular open set containing (x, True) also contains (x,
+  False), so the open set of points with second coordinate True contains no regular open
+  neighbourhood of (x, True). The proof uses no hypothesis beyond ZFC. Not claimed as new. GPT-6.3
+  Astra wrote an unreviewed natural-language resolution with a different witness (an upper topology
+  built from a block lexicographic order); Claude Opus 5.5 found the witness above as a repair and
+  formalized it. Separate Claude Opus 5.5 sessions reviewed the Lean.
+points: 10
