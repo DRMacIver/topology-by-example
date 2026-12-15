@@ -12,7 +12,7 @@ second property and its truth value are blank. A one means true and a zero
 means false. The scope includes the empty space. Restrict the two property
 columns to the desired set to study a smaller collection. The calculation
 may use intermediate facts from any property. The other file, `gaps.csv`,
-contains the entries for which the search found no evidence.
+contains the entries for which the search found no verified evidence.
 
 ## How to read an answer
 
@@ -34,8 +34,10 @@ award alone. No two such models are combined.
   exclusion** record evidence for just one direction. The requested count
   accepts each of these. These labels alone make no claim of independence.
 * **Open** means that the exact assignment appears in a recorded open
-  problem, listed in the `open_problems` column. Both open and missing
-  entries remain in `gaps.csv`.
+  problem, listed in the `open_problems` column.
+* **Literature only** links an exact assignment to a published answer in
+  the `literature` column. It stays in `gaps.csv` alongside open and
+  missing entries until there is a verified answer.
 * **Missing** means that the search has yet to find an answer. A singleton
   needs an actual example of its sign. In particular an exclusion alone
   would leave the corresponding example request unsatisfied.

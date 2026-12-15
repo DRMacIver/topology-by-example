@@ -35,6 +35,11 @@ class Answer:
     examples: dict[str, str] = field(default_factory=dict)
     refutations: dict[str, tuple[str, ...]] = field(default_factory=dict)
     open_problems: tuple[str, ...] = ()
+    literature: tuple[str, ...] = ()
+
+    @property
+    def unresolved(self):
+        return not (self.examples or self.refutations)
 
     @property
     def status(self):
@@ -52,19 +57,25 @@ class Answer:
             return 'conditional witness'
         if self.refutations:
             return 'conditional exclusion'
+        if self.literature:
+            return 'literature only'
         return 'open' if self.open_problems else 'missing'
 
 
 def link_open_questions(answers, problems):
     """Match exact signed assignments. A question about a stronger hypothesis won't do."""
-    index = defaultdict(set)
+    unresolved = defaultdict(set)
+    published = defaultdict(set)
     for problem in problems:
-        if problem.status == 'open':
-            for combination in problem.combinations:
-                index[frozenset(combination)].add(problem.id)
+        if problem.status not in ('open', 'solved-elsewhere'):
+            continue
+        index = published if problem.status == 'solved-elsewhere' else unresolved
+        for combination in problem.combinations:
+            index[frozenset(combination)].add(problem.id)
     for q, result in answers.items():
-        if not (result.examples or result.refutations):
-            result.open_problems = tuple(sorted(index.get(frozenset(q), ())))
+        if result.unresolved:
+            result.open_problems = tuple(sorted(unresolved.get(frozenset(q), ())))
+            result.literature = tuple(sorted(published.get(frozenset(q), ())))
 
 
 class Theory:
@@ -497,15 +508,15 @@ def write_csv(path, answers, *, missing_only=False):
     with path.open('w', encoding='utf-8', newline='') as stream:
         writer = csv.writer(stream)
         writer.writerow(['property_a', 'a_true', 'property_b', 'b_true', 'status',
-                         'examples_by_assumption', 'exclusions_by_assumption', 'open_problems'])
+                         'examples_by_assumption', 'exclusions_by_assumption', 'open_problems', 'literature'])
         for q, answer in answers.items():
-            if missing_only and answer.status not in ('open', 'missing'):
+            if missing_only and not answer.unresolved:
                 continue
             fields = [x for p, yes in q for x in (p, int(yes))]
             writer.writerow([*fields, *(['', ''] if len(q) == 1 else []), answer.status,
                              json.dumps(answer.examples, sort_keys=True),
                              json.dumps(answer.refutations, sort_keys=True),
-                             ' '.join(answer.open_problems)])
+                             ' '.join(answer.open_problems), ' '.join(answer.literature)])
 
 
 def main():
@@ -531,7 +542,7 @@ def main():
         counts = Counter(a.status for q, a in answers.items() if len(q) == n)
         print(f'{sum(counts.values())} assignments of size {n}', dict(counts))
     missing = {tuple(p for p, _ in q) for q, a in answers.items()
-               if len(q) == 2 and a.status in ('open', 'missing')}
+               if len(q) == 2 and a.unresolved}
     print(f'{len(missing)} incomplete squares')
 
 

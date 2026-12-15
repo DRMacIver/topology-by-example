@@ -102,7 +102,7 @@ def test_report_preserves_false_and_missing(tmp_path):
     assert rows[0]['a_true'] == '0' and rows[0]['b_true'] == ''
     assert rows[1]['examples_by_assumption'] == '{"ch": "example"}'
     write_csv(file, answers, missing_only=True)
-    assert file.read_text().splitlines()[1:] == ['a,0,,,missing,{},{},']
+    assert file.read_text().splitlines()[1:] == ['a,0,,,missing,{},{},,']
 
 
 def test_only_unresolved_exact_questions_are_linked(tmp_path):
@@ -122,6 +122,23 @@ def test_only_unresolved_exact_questions_are_linked(tmp_path):
     with file.open() as stream:
         rows = list(csv.DictReader(stream))
     assert len(rows) == 4 and rows[0]['open_problems'] == 'first second'
+
+
+def test_literature_is_linked_without_counting_it_as_a_proof(tmp_path):
+    answers = {(A, NB): Answer(), (A, C): Answer({'ch': 'model'}), (B, C): Answer()}
+    link_open_questions(answers, [
+        SimpleNamespace(id='paper', combinations=[(NB, A), (A, C), (B, C, A)],
+                        status='solved-elsewhere'),
+    ])
+    assert answers[A, NB].status == 'literature only'
+    assert not answers[A, NB].open_problems
+    assert not answers[A, C].literature
+    assert answers[B, C].status == 'missing'
+    file = tmp_path / 'gaps.csv'
+    write_csv(file, answers, missing_only=True)
+    with file.open() as stream:
+        rows = list(csv.DictReader(stream))
+    assert [row['literature'] for row in rows] == ['paper', '']
 
 
 def test_one_sided_result_requires_exact_evidence():
