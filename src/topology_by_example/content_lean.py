@@ -553,6 +553,10 @@ class _ValueProver:
         concl = "False" if t.conclusion is None else self.lit(*t.conclusion)
         names = [f"h{i}" for i in range(1, len(t.hypotheses) + 1)] + [f"c{i}" for i in range(1, len(t.conditions) + 1)]
         proof = _proof(t.lean, t.lean_proof)
+        # Here X in a custom proof denotes the listed space, not the arbitrary
+        # space X in the surrounding characterisation theorem.
+        if t.lean_proof is not None:
+            proof = _substitute_x(proof, self.ty)
         if t.lean_proof is None and t.lean != "instance":
             explicit = [f"h{i}" for i, (p, v) in enumerate(t.hypotheses, start=1)
                         if not (v and CLASS_EXPR_RE.match(self.c.properties[p].lean or ""))]
