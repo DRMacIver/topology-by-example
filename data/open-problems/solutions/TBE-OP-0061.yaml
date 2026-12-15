@@ -1,0 +1,18 @@
+problem_id: TBE-OP-0061
+resolution: literature_resolution
+side: consistent_not
+date: "2026-12-15"
+contributor: Evgenii Pavlov
+github: ep599
+agent: Antigravity
+model: Gemini 4 Neon
+lean_declaration: TopologyByExample.OpenProblems.Solutions.AgySetTheoryWave7BSuslin2.omegaTwoSuslinHypothesisConsistentWithGCH_not_of_higherSouslinGCH
+forcing_declaration: TopologyByExample.Cardinals.gchAndHigherSouslinTrees123ConsistentWithZFC
+points: 270
+notes: >-
+  Half-award consistency refutation under GCH + ExistsHigherSouslinTrees123 (certified
+  in Cardinals.gchAndHigherSouslinTrees123ConsistentWithZFC, where GCH holds
+  non-vacuously): the certified normal binary aleph_2-Suslin tree has height omega_2,
+  all levels of size <= aleph_1 < aleph_2, all antichains of size <= aleph_1 < aleph_2,
+  and all chains of size <= aleph_1 < aleph_2 (via off-chain binary successors forming
+  an antichain), refuting the omega_2-Suslin Hypothesis alongside GCH.

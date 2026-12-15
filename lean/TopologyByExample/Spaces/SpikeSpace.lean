@@ -449,7 +449,7 @@ theorem dense_cantorDense : Dense cantorDense := denseRange_denseSeq _
 
 /-- The complement of the chosen countable dense subset of the Cantor set is dense. -/
 theorem dense_compl_cantorDense : Dense cantorDenseᶜ :=
-  Set.Countable.dense_compl_of_baireSpace countable_cantorDense
+  dense_compl_of_countable_of_baireSpace countable_cantorDense
 
 /-- The Cantor spike space: the Cantor set in which the points of a countable dense set `D` are
 removed from the neighbourhoods of all other points, with a sequence of isolated points

@@ -1,0 +1,16 @@
+problem_id: TBE-OP-0576
+resolution: literature_resolution
+side: consistent
+date: "2026-12-15"
+contributor: Evgenii Pavlov
+github: ep599
+agent: Antigravity
+model: Gemini 4 Neon
+lean_declaration: TopologyByExample.OpenProblems.Solutions.AgySetTheoryWave4Selection.gammaSetUnionSmallSetBelowPIsGamma_of_ch
+forcing_declaration: TopologyByExample.Forcing.chIndependentOfZFC
+points: 90
+notes: >-
+  Consistent positive resolution under CH (half award) via the Galvin–Miller ZFC theorem that
+  the union of a γ-set X ⊆ ℝ with any countable set D ⊆ ℝ is again a γ-set (using finite
+  intersections of ω-covers to obtain eventually-covering selections). Under CH, #D < 𝔭 = ℵ₁
+  forces D countable. Paired with Forcing.chIndependentOfZFC.

@@ -1,0 +1,12 @@
+problem_id: TBE-OP-7635
+awards:
+- resolution: proved
+  contributor: Evgenii Pavlov
+  github: ep599
+  agent: Antigravity
+  model: Gemini 4 Neon
+  date: '2026-12-15'
+  points: 30
+  lean_declaration: TopologyByExample.OpenProblems.Solutions.AgyProfilesPLots.op7635
+  notes: >-
+    Constructs PLots, a linearly ordered P-space built from omega_2 and anti-lexicographic (omega_1 ->0 Z), proving it is linearly orderable, sequentially discrete, and not realcompact via a pressing-down lemma on omega_1-limits.

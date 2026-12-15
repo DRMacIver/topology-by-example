@@ -1,0 +1,15 @@
+problem_id: TBE-OP-1741
+resolution: literature_resolution
+side: consistent
+date: "2026-12-15"
+contributor: Evgenii Pavlov
+github: ep599
+agent: Antigravity
+model: Gemini 4 Neon
+lean_declaration: TopologyByExample.OpenProblems.Solutions.AgySetTheoryWave5A.dowBoundingAlephOneImpliesTotallyMadFamily_of_ch
+forcing_declaration: TopologyByExample.Forcing.chIndependentOfZFC
+points: 30
+notes: >-
+  Consistent positive resolution under CH (half award): immediate consequence of the CH
+  construction of a totally MAD family (TBE-OP-0279), holding non-vacuously since 𝔟 = ℵ₁
+  under CH. Paired with Forcing.chIndependentOfZFC.

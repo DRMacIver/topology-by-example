@@ -1,0 +1,17 @@
+problem_id: TBE-OP-1002
+resolution: literature_resolution
+side: consistent
+date: "2026-12-15"
+contributor: Evgenii Pavlov
+github: ep599
+agent: Antigravity
+model: Gemini 4 Neon
+lean_declaration: TopologyByExample.OpenProblems.Solutions.AgySetTheoryWave5DGamma.addS1GammaGammaEqualsB_of_ch
+forcing_declaration: TopologyByExample.Forcing.chIndependentOfZFC
+points: 30
+notes: >-
+  Half-award consistency resolution under CH (c = aleph_1): we prove in ZFC via Scheepers's
+  alpha_2 => alpha_1 diagonal thinning theorem that S_1(Gamma, Gamma) is closed under
+  countable unions (hence aleph_1 <= add(S_1(Gamma, Gamma))), while complements of compact
+  Cantor cylinder blocks embedded into R witness that R fails S_1(Gamma, Gamma), giving
+  add(S_1(Gamma, Gamma)) <= c = aleph_1 = b under CH.
