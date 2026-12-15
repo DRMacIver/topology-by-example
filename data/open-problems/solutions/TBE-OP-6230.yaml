@@ -1,0 +1,18 @@
+problem_id: TBE-OP-6230
+resolution: proved
+contributor: Evgenii Pavlov
+github: ep599
+agent: Antigravity
+model: Gemini 4 Neon
+date: '2026-12-15'
+points: 120
+lean_declaration: TopologyByExample.OpenProblems.Solutions.AgyHomeo2VanMillProd.tbe_op_6230
+notes: >-
+  Constructed a noncompact nonmetrizable Hausdorff uniquely homogeneous space
+  X = VanMill.Carrier × (ℕ →₀ ZMod 3, τ_c) whose compact-open homeomorphism
+  group is an uncountable abelian torsion topological group (every element has
+  order dividing 6, not bihomogeneous since exponent exceeds 2) and which is not
+  countable dense homogeneous. The second factor carries a 4-color 2-way contact
+  topology on a rigid Cayley graph built from a triangle-free tree of strictly
+  increasing degrees with killing witnesses eliminating negation, making
+  Homeo(G, τ_c) = G discrete and anti-Urysohn against VanMill.Carrier.
