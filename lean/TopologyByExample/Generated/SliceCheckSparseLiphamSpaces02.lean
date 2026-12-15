@@ -152,7 +152,7 @@ namespace TopologyByExample.Generated.SliceCheckSparseLiphamSpaces02
 
 /-! Sparse study lipham-spaces: table and witness carrier checks (shard 02). -/
 namespace «sparse.lipham-spaces.shard02»
-open Set Filter Topology Cardinal
+open _root_.Set Filter Topology Cardinal
 -- Exact equalities can unfold large finite tables.
 set_option maxRecDepth 20000
 
