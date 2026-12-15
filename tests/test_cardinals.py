@@ -164,6 +164,40 @@ def test_conditional_rules_require_all_hypotheses():
     assert p.order.compare("spread", "hereditaryDensity") == "="
 
 
+def test_finite_page_startup():
+    """A finite calculator shares the profile controls' styling but has no order table."""
+    from pathlib import Path
+    import subprocess
+
+    from topology_by_example.site.jscheck import node
+
+    if not node():
+        pytest.skip("Node.js unavailable")
+    source = Path(__file__).resolve().parents[1] / "src/topology_by_example/site/static/site.js"
+    subprocess.run([node(), "-e", """
+        const assert = require('node:assert/strict');
+        const values = {n:47, r:47, a:6, b:42, q:45, e:42};
+        const output = {}, handlers = {};
+        const form = {
+          id: 'finite-test',
+          elements: {namedItem: k => ({valueAsNumber: values[k]})},
+          querySelector: () => output,
+          addEventListener: (name, fn) => { handlers[name] = fn; }
+        };
+        global.window = {addEventListener() {}};
+        global.location = {hash: ''};
+        global.document = {
+          querySelectorAll: s => ['#finite-test', '.profile-controls'].includes(s) ? [form] : [],
+          querySelector: () => null, getElementById: () => null, addEventListener() {}
+        };
+        require(process.argv[1]);
+        assert.ok(output.textContent && !output.textContent.startsWith('Impossible.'));
+        values.n = values.r = 46;
+        handlers.input();
+        assert.match(output.textContent, /^Impossible/);
+    """, str(source)], check=True)
+
+
 def test_finite_calculator():
     from pathlib import Path
     import subprocess
