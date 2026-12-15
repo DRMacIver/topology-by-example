@@ -33,6 +33,7 @@ namespace TopologyByExample.LexicographicPlane
 
 /-- A copy of `ℝ` with the discrete topology and the usual linear order. -/
 public structure RDisc where
+  /-- The underlying real number. -/
   val : ℝ
 
 public noncomputable instance : LinearOrder RDisc := LinearOrder.lift' RDisc.val fun _ _ h ↦ by
@@ -42,6 +43,7 @@ public instance : TopologicalSpace RDisc := ⊥
 
 public instance : DiscreteTopology RDisc := ⟨rfl⟩
 
+/-- The lexicographic plane `ℝ_discrete ×ₗ ℝ` as a type with the lexicographic order. -/
 public abbrev X : Type := RDisc ×ₗ ℝ
 
 /-- The product topology `Discrete ℝ × Euclidean ℝ` on `RDisc ×ₗ ℝ`. -/

@@ -81,7 +81,7 @@ variable (A : Type*) [LinearOrder A] [WellFoundedLT A]
 /-- The linear order on `Topology.WithUpperSet A` transferred from `A`, used in the proofs
 below. It is local because `Topology.WithUpperSet A` is only a type synonym for the
 topologised order, which Mathlib equips with a preorder rather than a linear order. -/
-local instance : LinearOrder (Topology.WithUpperSet A) := inferInstanceAs (LinearOrder A)
+local instance instLinearOrderWithUpperSet : LinearOrder (Topology.WithUpperSet A) := inferInstanceAs (LinearOrder A)
 
 /-- The Alexandrov topology of upper sets on a well-order is Noetherian. -/
 instance noetherianSpace_withUpperSet : NoetherianSpace (Topology.WithUpperSet A) := by

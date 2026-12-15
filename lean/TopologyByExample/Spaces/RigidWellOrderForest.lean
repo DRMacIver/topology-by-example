@@ -471,12 +471,12 @@ instance [Countable I] : HereditarilySeparableSpace (RigidWellOrderForest I f c)
 instance [Countable I] : WeightAtMostContinuum (RigidWellOrderForest I f c) :=
   CompactHausdorff.secondCountable_weightAtMostContinuum
 
-/-- A forest over a countable index set is countably tight. -/
-instance [Countable I] : CountablyTightSpace (RigidWellOrderForest I f c) :=
+/-- A forest is countably tight. -/
+instance : CountablyTightSpace (RigidWellOrderForest I f c) :=
   CompactHausdorff.sequential_countablyTight
 
-/-- A forest over a countable index set is radial. -/
-instance [Countable I] : RadialSpace (RigidWellOrderForest I f c) :=
+/-- A forest is radial. -/
+instance : RadialSpace (RigidWellOrderForest I f c) :=
   CompactHausdorff.frechetUrysohn_radial
 
 /-- A forest is core-compact, being locally compact. -/
