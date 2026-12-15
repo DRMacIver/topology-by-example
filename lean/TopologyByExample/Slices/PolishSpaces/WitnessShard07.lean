@@ -75,6 +75,7 @@ import TopologyByExample.Theorems.CompactAbelian.ProductChars
 import TopologyByExample.Theorems.CompactHausdorffBatch2Harvest
 import TopologyByExample.Theorems.CompactPathlessCone
 import TopologyByExample.Theorems.CompactnessVariants
+import TopologyByExample.Theorems.CompleteProperties
 import TopologyByExample.Theorems.CompletelyNormalCoherent
 import TopologyByExample.Theorems.ConeIntegers
 public import TopologyByExample.Theorems.Connectedness
@@ -267,57 +268,56 @@ private theorem factDBCPI737ULFD : ¬(TotallySeparatedSpace (spIJT7K3TOWDDG)) :=
   have _h44 : Nonempty TopologyByExample.ClosedInfiniteBroom := conditionYKFHGELXRAAE
   have _h45 : Nonempty TopologyByExample.RigidRealPower := conditionN6JMIH2HO5XB
   propLogic6X4LPGK4BAIJ _ _ _ factH22CAYFCZAOK («conditional_rule.product-totally-separated» (X := (TopologyByExample.ClosedInfiniteBroom)) (Y := (TopologyByExample.RigidRealPower)))
-private theorem factXPAEYPCMNLP5 : ¬(LocallyPathConnectedSpace TopologyByExample.ClosedInfiniteBroom) :=
-  propLogicBTI3WTX5LYSO _ _ factMMYQGR4I3M47 (fun _ ↦ «conditional_rule.locally-path-connected-implies-locally-connected» (X := (TopologyByExample.ClosedInfiniteBroom)))
-private theorem factRF54V36B6NCW : ¬(IndiscreteTopology TopologyByExample.ClosedInfiniteBroom) :=
-  propLogicHSOW4744KAQM _ _ factXPAEYPCMNLP5 (fun _ ↦ «conditional_rule.indiscrete-implies-locally-path-connected» (X := (TopologyByExample.ClosedInfiniteBroom)))
+private theorem factP5EZMDUTON6N : ContractibleSpace TopologyByExample.ClosedInfiniteBroom := TopologyByExample.PolishSpaces.closedInfiniteBroom_contractible
+private theorem factXVYEEX6POHTG : TopologyByExample.LocalHomotopy.WeakContractible (TopologyByExample.ClosedInfiniteBroom) :=
+  propLogic2ONNXVYZFURY _ _ factP5EZMDUTON6N (fun _ ↦ «conditional_rule.contractible-implies-weakly-contractible» (X := (TopologyByExample.ClosedInfiniteBroom)))
+private theorem factKJMWZ7PFFGWL : ¬(TopologyByExample.HomogeneousSpace TopologyByExample.ClosedInfiniteBroom) := TopologyByExample.PolishSpaces.closedInfiniteBroom_not_homogeneous
 private theorem factPEZKQBJORAM5 : ¬(ZeroDimensionalSpace TopologyByExample.ClosedInfiniteBroom) :=
-  propLogic35ABAMOZBBM3 _ _ _ factYHIAP5M4IVUB factRF54V36B6NCW (fun _ _ ↦ «conditional_rule.connected-zero-dimensional-implies-indiscrete» (X := (TopologyByExample.ClosedInfiniteBroom)))
+  propLogicHXGCY2TARWSJ _ _ _ factXVYEEX6POHTG factKJMWZ7PFFGWL (fun h1 _ ↦ «conditional_rule.weakly-contractible-zero-dimensional-implies-homogeneous» (X := (TopologyByExample.ClosedInfiniteBroom)) (h1 := h1))
 private theorem factFECAYUDI5YMW : ¬(ZeroDimensionalSpace (spIJT7K3TOWDDG)) :=
-  have _h54 : Nonempty TopologyByExample.ClosedInfiniteBroom := conditionYKFHGELXRAAE
-  have _h55 : Nonempty TopologyByExample.RigidRealPower := conditionN6JMIH2HO5XB
+  have _h52 : Nonempty TopologyByExample.ClosedInfiniteBroom := conditionYKFHGELXRAAE
+  have _h53 : Nonempty TopologyByExample.RigidRealPower := conditionN6JMIH2HO5XB
   propLogic6X4LPGK4BAIJ _ _ _ factPEZKQBJORAM5 («conditional_rule.product-zero-dimensional» (X := (TopologyByExample.ClosedInfiniteBroom)) (Y := (TopologyByExample.RigidRealPower)))
 private theorem factTQ3ICHIH6N63 : ¬(TopologyByExample.ScatteredSpace TopologyByExample.ClosedInfiniteBroom) :=
   propLogicZZGHTQPGM6GV _ _ _ factICIP6GQJUVIF factYSNLRLS5BYJW (fun _ _ ↦ «conditional_rule.arc-connected-scattered-implies-subsingleton» (X := (TopologyByExample.ClosedInfiniteBroom)))
 private theorem factLWH2OFR5C5RX : ¬(TopologyByExample.ScatteredSpace (spIJT7K3TOWDDG)) :=
-  have _h60 : Nonempty TopologyByExample.ClosedInfiniteBroom := conditionYKFHGELXRAAE
-  have _h61 : Nonempty TopologyByExample.RigidRealPower := conditionN6JMIH2HO5XB
+  have _h58 : Nonempty TopologyByExample.ClosedInfiniteBroom := conditionYKFHGELXRAAE
+  have _h59 : Nonempty TopologyByExample.RigidRealPower := conditionN6JMIH2HO5XB
   propLogic6X4LPGK4BAIJ _ _ _ factTQ3ICHIH6N63 («conditional_rule.product-scattered» (X := (TopologyByExample.ClosedInfiniteBroom)) (Y := (TopologyByExample.RigidRealPower)))
 private theorem factIWPWE5VE3KPC : ¬(DiscreteTopology (spIJT7K3TOWDDG)) :=
-  have _h64 : Nonempty TopologyByExample.RigidRealPower := conditionN6JMIH2HO5XB
+  have _h62 : Nonempty TopologyByExample.RigidRealPower := conditionN6JMIH2HO5XB
   propLogicFMFBO3QBI4TO _ _ factZVDO34I4QVV5 («conditional_rule.product-discrete-first-factor» (X := (TopologyByExample.ClosedInfiniteBroom)) (Y := (TopologyByExample.RigidRealPower)))
 private theorem factUV2HJTIPXWEO : ¬(TopologyByExample.PunctiformSpace TopologyByExample.ClosedInfiniteBroom) :=
   propLogicHSOW4744KAQM _ _ fact323QJ2DC547O (fun _ ↦ «conditional_rule.punctiform-implies-totally-path-disconnected» (X := (TopologyByExample.ClosedInfiniteBroom)))
 private theorem fact7LAJ2IDLZ6WF : ¬(TopologyByExample.PunctiformSpace (spIJT7K3TOWDDG)) :=
-  have _h69 : Nonempty TopologyByExample.ClosedInfiniteBroom := conditionYKFHGELXRAAE
-  have _h70 : Nonempty TopologyByExample.RigidRealPower := conditionN6JMIH2HO5XB
+  have _h67 : Nonempty TopologyByExample.ClosedInfiniteBroom := conditionYKFHGELXRAAE
+  have _h68 : Nonempty TopologyByExample.RigidRealPower := conditionN6JMIH2HO5XB
   propLogicNACS6WE5I6RT _ _ _ factUV2HJTIPXWEO («conditional_rule.product-punctiform-reflects» (X := (TopologyByExample.ClosedInfiniteBroom)) (Y := (TopologyByExample.RigidRealPower)))
 private theorem factTVO6V3KCEUTD : ¬(TopologyByExample.HasCountableDispersionSet (spIJT7K3TOWDDG)) :=
-  have _h73 : Nonempty TopologyByExample.ClosedInfiniteBroom := conditionYKFHGELXRAAE
-  have _h74 : Nonempty TopologyByExample.RigidRealPower := conditionN6JMIH2HO5XB
+  have _h71 : Nonempty TopologyByExample.ClosedInfiniteBroom := conditionYKFHGELXRAAE
+  have _h72 : Nonempty TopologyByExample.RigidRealPower := conditionN6JMIH2HO5XB
   propLogicJTINVRQPEKBV _ _ _ Shared00.factMZSPRTTZQJQL («conditional_rule.product-has-countable-dispersion-set-factors» (X := (TopologyByExample.ClosedInfiniteBroom)) (Y := (TopologyByExample.RigidRealPower)))
-private theorem factP5EZMDUTON6N : ContractibleSpace TopologyByExample.ClosedInfiniteBroom := TopologyByExample.PolishSpaces.closedInfiniteBroom_contractible
 private theorem factIDOJWVROREJ2 : ContractibleSpace (spIJT7K3TOWDDG) :=
   propLogicEZ2KJRZJYXM4 _ _ _ factP5EZMDUTON6N Shared00.factM5VMMXL7MMAE («conditional_rule.product-contractible» (X := (TopologyByExample.ClosedInfiniteBroom)) (Y := (TopologyByExample.RigidRealPower)))
 private theorem factN2ENT52D6JPE : ¬(TopologyByExample.FixedPointProperty (spIJT7K3TOWDDG)) :=
   propLogicJTINVRQPEKBV _ _ _ Shared00.factYEV5Q5F4WQII («conditional_rule.product-not-fixed-point-property-clauses» (X := (TopologyByExample.ClosedInfiniteBroom)) (Y := (TopologyByExample.RigidRealPower)))
 private theorem factOMTBSH6CWQ5R : ¬(CompactSpace (spIJT7K3TOWDDG)) :=
-  have _h81 : Nonempty TopologyByExample.ClosedInfiniteBroom := conditionYKFHGELXRAAE
-  have _h82 : Nonempty TopologyByExample.RigidRealPower := conditionN6JMIH2HO5XB
+  have _h79 : Nonempty TopologyByExample.ClosedInfiniteBroom := conditionYKFHGELXRAAE
+  have _h80 : Nonempty TopologyByExample.RigidRealPower := conditionN6JMIH2HO5XB
   propLogicFV2LFWBCLOWO _ _ _ Shared00.factDV54MVCRK2QE («conditional_rule.product-compact» (X := (TopologyByExample.ClosedInfiniteBroom)) (Y := (TopologyByExample.RigidRealPower)))
 private theorem factEFAJTBFTXMCW : ¬(LocallyCompactSpace (spIJT7K3TOWDDG)) :=
-  have _h85 : Nonempty TopologyByExample.ClosedInfiniteBroom := conditionYKFHGELXRAAE
-  have _h86 : Nonempty TopologyByExample.RigidRealPower := conditionN6JMIH2HO5XB
+  have _h83 : Nonempty TopologyByExample.ClosedInfiniteBroom := conditionYKFHGELXRAAE
+  have _h84 : Nonempty TopologyByExample.RigidRealPower := conditionN6JMIH2HO5XB
   propLogicJTINVRQPEKBV _ _ _ Shared00.factOVEFNQJPGESP («conditional_rule.product-locally-compact-factors» (X := (TopologyByExample.ClosedInfiniteBroom)) (Y := (TopologyByExample.RigidRealPower)))
 private theorem factGVSKFBNO5OFZ : ¬(SigmaCompactSpace (spIJT7K3TOWDDG)) :=
-  have _h89 : Nonempty TopologyByExample.ClosedInfiniteBroom := conditionYKFHGELXRAAE
-  have _h90 : Nonempty TopologyByExample.RigidRealPower := conditionN6JMIH2HO5XB
+  have _h87 : Nonempty TopologyByExample.ClosedInfiniteBroom := conditionYKFHGELXRAAE
+  have _h88 : Nonempty TopologyByExample.RigidRealPower := conditionN6JMIH2HO5XB
   propLogicFV2LFWBCLOWO _ _ _ Shared00.factJM52IIQFXWEG («conditional_rule.product-sigma-compact» (X := (TopologyByExample.ClosedInfiniteBroom)) (Y := (TopologyByExample.RigidRealPower)))
 private theorem factZDOZIKVGMN5K : CompactSpace TopologyByExample.ClosedInfiniteBroom := TopologyByExample.ClosedInfiniteBroom.instCompactSpace
 private theorem factXX7CIGDSJ5NI : WeaklyLocallyCompactSpace TopologyByExample.ClosedInfiniteBroom :=
   propLogic2ONNXVYZFURY _ _ factZDOZIKVGMN5K (fun _ ↦ «conditional_rule.compact-implies-weakly-locally-compact» (X := (TopologyByExample.ClosedInfiniteBroom)))
 private theorem fact2ZIIFYJVDB2G : ¬(TopologyByExample.NowhereLocallyCompactSpace TopologyByExample.ClosedInfiniteBroom) :=
-  have _h96 : Nonempty TopologyByExample.ClosedInfiniteBroom := conditionYKFHGELXRAAE
+  have _h94 : Nonempty TopologyByExample.ClosedInfiniteBroom := conditionYKFHGELXRAAE
   propLogic27A7SAUGIGCQ _ _ factXX7CIGDSJ5NI (fun _ ↦ «conditional_rule.nonempty-weakly-locally-compact-implies-not-nowhere-locally-compact» (X := (TopologyByExample.ClosedInfiniteBroom)))
 private theorem factT3XPS7BOIRXH : ¬(TopologyByExample.NowhereLocallyCompactSpace (spIJT7K3TOWDDG)) :=
   propLogicJZ4QQWTL2QRT _ _ _ fact2ZIIFYJVDB2G Shared00.factOFFJMPK4Z3FG («conditional_rule.product-nowhere-locally-compact-clauses» (X := (TopologyByExample.ClosedInfiniteBroom)) (Y := (TopologyByExample.RigidRealPower)))
@@ -331,8 +331,8 @@ private theorem factLQPFYJF63EQU : ¬(TopologyByExample.HasIsolatedPoint Topolog
 private theorem fact4CTMOPQ63QXR : ¬(TopologyByExample.HasIsolatedPoint (spIJT7K3TOWDDG)) :=
   propLogic6X4LPGK4BAIJ _ _ _ factLQPFYJF63EQU («conditional_rule.product-has-isolated-point» (X := (TopologyByExample.ClosedInfiniteBroom)) (Y := (TopologyByExample.RigidRealPower)))
 private theorem fact4JW7RI4XWYE3 : ¬(WeaklyLocallyCompactSpace (spIJT7K3TOWDDG)) :=
-  have _h109 : Nonempty TopologyByExample.ClosedInfiniteBroom := conditionYKFHGELXRAAE
-  have _h110 : Nonempty TopologyByExample.RigidRealPower := conditionN6JMIH2HO5XB
+  have _h107 : Nonempty TopologyByExample.ClosedInfiniteBroom := conditionYKFHGELXRAAE
+  have _h108 : Nonempty TopologyByExample.RigidRealPower := conditionN6JMIH2HO5XB
   propLogicFV2LFWBCLOWO _ _ _ Shared00.factEMFMCKBJEJV4 («conditional_rule.product-weakly-locally-compact» (X := (TopologyByExample.ClosedInfiniteBroom)) (Y := (TopologyByExample.RigidRealPower)))
 private theorem factEKCZGJSGSN75 : ¬(TopologyByExample.HomogeneousSpace (spIJT7K3TOWDDG)) :=
   propLogicNBUBIG26CRZ5 _ _ _ fact4JW7RI4XWYE3 factT3XPS7BOIRXH (fun _ h2 ↦ «conditional_rule.homogeneous-not-weakly-locally-compact-implies-nowhere-locally-compact» (X := (spIJT7K3TOWDDG)) (h2 := h2))
@@ -354,13 +354,13 @@ private theorem factXVEQSNDAPUCZ : ¬(TopologyByExample.CountableDenseHomogeneou
 private theorem factSJDMERJ6UES7 : ¬(TopologyByExample.AdmitsTopologicalGroupStructure (spIJT7K3TOWDDG)) :=
   propLogicHSOW4744KAQM _ _ factZVTDIXHYBV4E (fun _ ↦ «conditional_rule.admits-topological-group-structure-implies-bihomogeneous» (X := (spIJT7K3TOWDDG)))
 private theorem fact7PRMTO5M6VMF : ¬(TopologyByExample.RigidSpace (spIJT7K3TOWDDG)) :=
-  have _h130 : Nonempty TopologyByExample.ClosedInfiniteBroom := conditionYKFHGELXRAAE
-  have _h131 : Nonempty TopologyByExample.RigidRealPower := conditionN6JMIH2HO5XB
+  have _h128 : Nonempty TopologyByExample.ClosedInfiniteBroom := conditionYKFHGELXRAAE
+  have _h129 : Nonempty TopologyByExample.RigidRealPower := conditionN6JMIH2HO5XB
   propLogicNACS6WE5I6RT _ _ _ fact4V65XDUSHKHJ («conditional_rule.product-rigid-reflects» (X := (TopologyByExample.ClosedInfiniteBroom)) (Y := (TopologyByExample.RigidRealPower)))
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
 private theorem factQYLFUUHXDWVJ : ¬(∃ o : LinearOrder TopologyByExample.ClosedInfiniteBroom, @OrderTopology TopologyByExample.ClosedInfiniteBroom _ o.toPreorder) := by
-  have h135 : (∃ o : LinearOrder TopologyByExample.ClosedInfiniteBroom, @OrderTopology TopologyByExample.ClosedInfiniteBroom _ o.toPreorder) → (PreconnectedSpace TopologyByExample.ClosedInfiniteBroom) → (LocallyConnectedSpace TopologyByExample.ClosedInfiniteBroom) := by
+  have h133 : (∃ o : LinearOrder TopologyByExample.ClosedInfiniteBroom, @OrderTopology TopologyByExample.ClosedInfiniteBroom _ o.toPreorder) → (PreconnectedSpace TopologyByExample.ClosedInfiniteBroom) → (LocallyConnectedSpace TopologyByExample.ClosedInfiniteBroom) := by
     clear * -
     let X : Type _ := TopologyByExample.ClosedInfiniteBroom
     intro h1 h2
@@ -368,31 +368,31 @@ private theorem factQYLFUUHXDWVJ : ¬(∃ o : LinearOrder TopologyByExample.Clos
     first
     | exact («conditional_rule.linearly-orderable-connected-implies-locally-connected» (X := X) (h1 := h1) : LocallyConnectedSpace TopologyByExample.ClosedInfiniteBroom)
     | exact («conditional_rule.linearly-orderable-connected-implies-locally-connected» (X := X) (h1 := ⟨inferInstance, h1.choose_spec⟩) : LocallyConnectedSpace TopologyByExample.ClosedInfiniteBroom)
-  have h134 : ¬(∃ o : LinearOrder TopologyByExample.ClosedInfiniteBroom, @OrderTopology TopologyByExample.ClosedInfiniteBroom _ o.toPreorder) := propLogicYBXLQPAK6EFF (PreconnectedSpace TopologyByExample.ClosedInfiniteBroom) (∃ o : LinearOrder TopologyByExample.ClosedInfiniteBroom, @OrderTopology TopologyByExample.ClosedInfiniteBroom _ o.toPreorder) (LocallyConnectedSpace TopologyByExample.ClosedInfiniteBroom) factYHIAP5M4IVUB factMMYQGR4I3M47 h135
-  exact h134
+  have h132 : ¬(∃ o : LinearOrder TopologyByExample.ClosedInfiniteBroom, @OrderTopology TopologyByExample.ClosedInfiniteBroom _ o.toPreorder) := propLogicYBXLQPAK6EFF (PreconnectedSpace TopologyByExample.ClosedInfiniteBroom) (∃ o : LinearOrder TopologyByExample.ClosedInfiniteBroom, @OrderTopology TopologyByExample.ClosedInfiniteBroom _ o.toPreorder) (LocallyConnectedSpace TopologyByExample.ClosedInfiniteBroom) factYHIAP5M4IVUB factMMYQGR4I3M47 h133
+  exact h132
 private theorem factN7WUNFU6BDQF : ¬(∃ o : LinearOrder (spIJT7K3TOWDDG), @OrderTopology (spIJT7K3TOWDDG) _ o.toPreorder) :=
-  have _h136 : Nonempty TopologyByExample.ClosedInfiniteBroom := conditionYKFHGELXRAAE
-  have _h137 : Nonempty TopologyByExample.RigidRealPower := conditionN6JMIH2HO5XB
+  have _h134 : Nonempty TopologyByExample.ClosedInfiniteBroom := conditionYKFHGELXRAAE
+  have _h135 : Nonempty TopologyByExample.RigidRealPower := conditionN6JMIH2HO5XB
   propLogicUDR2UYFCEUGC _ _ _ _ _ factZDOZIKVGMN5K factQYLFUUHXDWVJ («conditional_rule.product-linearly-orderable-compact-factors» (X := (TopologyByExample.ClosedInfiniteBroom)) (Y := (TopologyByExample.RigidRealPower)))
 private theorem factTIS4ADJ6CXZG : ¬(TopologyByExample.EmbeddableInRealLine (spIJT7K3TOWDDG)) :=
-  have _h140 : Nonempty TopologyByExample.ClosedInfiniteBroom := conditionYKFHGELXRAAE
-  have _h141 : Nonempty TopologyByExample.RigidRealPower := conditionN6JMIH2HO5XB
+  have _h138 : Nonempty TopologyByExample.ClosedInfiniteBroom := conditionYKFHGELXRAAE
+  have _h139 : Nonempty TopologyByExample.RigidRealPower := conditionN6JMIH2HO5XB
   propLogic6XSIBGJM5SVG _ _ _ fact323QJ2DC547O Shared00.factANPGXAWWUOK6 («conditional_rule.product-not-tpd-not-embeddable-in-real-line» (X := (TopologyByExample.ClosedInfiniteBroom)) (Y := (TopologyByExample.RigidRealPower)))
 private theorem factBPPFDCPFGLRD : ¬(TopologyByExample.DimAtMostOneSpace (spIJT7K3TOWDDG)) :=
-  have _h144 : Nonempty TopologyByExample.ClosedInfiniteBroom := conditionYKFHGELXRAAE
-  have _h145 : Nonempty TopologyByExample.RigidRealPower := conditionN6JMIH2HO5XB
+  have _h142 : Nonempty TopologyByExample.ClosedInfiniteBroom := conditionYKFHGELXRAAE
+  have _h143 : Nonempty TopologyByExample.RigidRealPower := conditionN6JMIH2HO5XB
   propLogicJTINVRQPEKBV _ _ _ Shared00.factRKSCUJ3OCL6O («conditional_rule.product-dim-at-most-one-reflects» (X := (TopologyByExample.ClosedInfiniteBroom)) (Y := (TopologyByExample.RigidRealPower)))
 private theorem factCLOYRZSNZCA3 : ¬(TopologyByExample.FiniteDimensionalSpace (spIJT7K3TOWDDG)) :=
-  have _h148 : Nonempty TopologyByExample.ClosedInfiniteBroom := conditionYKFHGELXRAAE
-  have _h149 : Nonempty TopologyByExample.RigidRealPower := conditionN6JMIH2HO5XB
+  have _h146 : Nonempty TopologyByExample.ClosedInfiniteBroom := conditionYKFHGELXRAAE
+  have _h147 : Nonempty TopologyByExample.RigidRealPower := conditionN6JMIH2HO5XB
   propLogicJTINVRQPEKBV _ _ _ Shared00.fact5X32ZFH5WYPG («conditional_rule.product-finite-dimensional-reflects» (X := (TopologyByExample.ClosedInfiniteBroom)) (Y := (TopologyByExample.RigidRealPower)))
 private theorem fact7V6A6FZCPA4G : ¬(TopologyByExample.CountableDimensionalSpace (spIJT7K3TOWDDG)) :=
-  have _h152 : Nonempty TopologyByExample.ClosedInfiniteBroom := conditionYKFHGELXRAAE
-  have _h153 : Nonempty TopologyByExample.RigidRealPower := conditionN6JMIH2HO5XB
+  have _h150 : Nonempty TopologyByExample.ClosedInfiniteBroom := conditionYKFHGELXRAAE
+  have _h151 : Nonempty TopologyByExample.RigidRealPower := conditionN6JMIH2HO5XB
   propLogicJTINVRQPEKBV _ _ _ Shared00.factXWM4BUK3ZI7A («conditional_rule.product-countable-dimensional-reflects» (X := (TopologyByExample.ClosedInfiniteBroom)) (Y := (TopologyByExample.RigidRealPower)))
 private theorem factP4OUDDTMV4BG : ¬(TopologyByExample.WeaklyInfiniteDimensionalSpace (spIJT7K3TOWDDG)) :=
-  have _h156 : Nonempty TopologyByExample.ClosedInfiniteBroom := conditionYKFHGELXRAAE
-  have _h157 : Nonempty TopologyByExample.RigidRealPower := conditionN6JMIH2HO5XB
+  have _h154 : Nonempty TopologyByExample.ClosedInfiniteBroom := conditionYKFHGELXRAAE
+  have _h155 : Nonempty TopologyByExample.RigidRealPower := conditionN6JMIH2HO5XB
   propLogicJTINVRQPEKBV _ _ _ Shared00.factJBC4LEDDAR6J («conditional_rule.product-weakly-infinite-dimensional-reflects» (X := (TopologyByExample.ClosedInfiniteBroom)) (Y := (TopologyByExample.RigidRealPower)))
 private theorem factCDF5NOTVWOQ4 : TopologicalSpace.SeparableSpace TopologyByExample.ClosedInfiniteBroom :=
   propLogic2ONNXVYZFURY _ _ fact2YWOTNH4JLQV (fun _ ↦ «conditional_rule.second-countable-implies-separable» (X := (TopologyByExample.ClosedInfiniteBroom)))
@@ -406,11 +406,12 @@ private theorem factRUSFUSBQG3JA : ¬(TotallyDisconnectedSpace TopologyByExample
   propLogicBTI3WTX5LYSO _ _ Shared00.factMZSPRTTZQJQL (fun _ ↦ «conditional_rule.totally-disconnected-implies-countable-dispersion-set» (X := (TopologyByExample.RigidRealPower)))
 private theorem fact5QZ7VGTVUR24 : ¬(TotallySeparatedSpace TopologyByExample.RigidRealPower) :=
   propLogicBTI3WTX5LYSO _ _ factRUSFUSBQG3JA (fun _ ↦ «conditional_rule.totally-separated-implies-totally-disconnected» (X := (TopologyByExample.RigidRealPower)))
-private theorem factUQW7ZXYKPYRW : TopologyByExample.RigidSpace TopologyByExample.RigidRealPower := TopologyByExample.RigidRealPower.rigidSpace
-private theorem factIWHGP46EIQQW : T0Space TopologyByExample.RigidRealPower :=
-  propLogic2ONNXVYZFURY _ _ factUQW7ZXYKPYRW (fun _ ↦ «conditional_rule.rigid-implies-t0» (X := (TopologyByExample.RigidRealPower)))
+private theorem factPFB66DDDDP4O : TopologicalSpace.SeparableSpace TopologyByExample.RigidRealPower ∧ TopologicalSpace.IsCompletelyMetrizableSpace TopologyByExample.RigidRealPower :=
+  propLogicILAKSUV5ZV37 _ _ _ Shared00.factE4OOPVUDXAUW Shared00.factPGLCGSRQYCOH (fun _ _ ↦ «conditional_rule.conditions-imply-polish» (X := (TopologyByExample.RigidRealPower)))
+private theorem factNAN6YP4ZWESJ : ¬(TopologyByExample.UltranormalSpace TopologyByExample.RigidRealPower) :=
+  propLogicHSOW4744KAQM _ _ Shared00.factJBC4LEDDAR6J (fun _ ↦ «conditional_rule.ultranormal-implies-weakly-infinite-dimensional» (X := (TopologyByExample.RigidRealPower)))
 private theorem factCUG2FUSD5RM5 : ¬(ZeroDimensionalSpace TopologyByExample.RigidRealPower) :=
-  propLogicCEAWPNL42FWE _ _ _ factIWHGP46EIQQW fact5QZ7VGTVUR24 (fun _ _ ↦ «conditional_rule.zero-dimensional-t0-implies-totally-separated» (X := (TopologyByExample.RigidRealPower)))
+  propLogic35ABAMOZBBM3 _ _ _ factPFB66DDDDP4O factNAN6YP4ZWESJ (fun h1 _ ↦ «conditional_rule.polish-zero-dimensional-implies-ultranormal» (X := (TopologyByExample.RigidRealPower)) (h1 := h1))
 private theorem factJS4GIGBTLERT : ¬(TopologyByExample.ScatteredSpace TopologyByExample.RigidRealPower) :=
   propLogicNXLAYIACK4BU _ _ _ Shared00.fact6QZCIW6IW26G Shared00.factJM52IIQFXWEG (fun _ _ ↦ «conditional_rule.scattered-second-countable-implies-sigma-compact» (X := (TopologyByExample.RigidRealPower)))
 private theorem fact7NNBO5TTJONK : ∀ S : Set (Set TopologyByExample.RigidRealPower), (∀ s ∈ S, IsOpen s ∧ s.Nonempty) → S.PairwiseDisjoint id → S.Countable :=
@@ -425,6 +426,7 @@ private theorem fact36XDJZLN3RLH : T1Space TopologyByExample.RigidRealPower :=
   propLogicOVQ5B3QYRHE2 _ _ Shared00.fact6B5O2OM5OXR7 (fun _ ↦ «conditional_rule.t2-implies-t1» (X := (TopologyByExample.RigidRealPower)))
 private theorem factTLGFU7VMX2RD : ¬(TopologyByExample.HasIsolatedPoint TopologyByExample.RigidRealPower) :=
   propLogicFWRLLQ4LAOT4 _ _ _ _ Shared00.factZCGSKWEGSZHV fact36XDJZLN3RLH Shared00.factILX7OCY2X2AC (fun _ _ _ ↦ «conditional_rule.connected-t1-has-isolated-point-implies-subsingleton» (X := (TopologyByExample.RigidRealPower)))
+private theorem factUQW7ZXYKPYRW : TopologyByExample.RigidSpace TopologyByExample.RigidRealPower := TopologyByExample.RigidRealPower.rigidSpace
 private theorem factOPFJXDC53AYI : ¬(TopologyByExample.HomogeneousSpace TopologyByExample.RigidRealPower) :=
   propLogicPO62FX7M2V75 _ _ _ factUQW7ZXYKPYRW Shared00.factILX7OCY2X2AC (fun _ _ ↦ «conditional_rule.homogeneous-rigid-implies-subsingleton» (X := (TopologyByExample.RigidRealPower)))
 private theorem factQ64UVRFMDJOY : ¬(TopologyByExample.BihomogeneousSpace TopologyByExample.RigidRealPower) :=

@@ -1,0 +1,10 @@
+problem_id: TBE-OP-8274
+resolution: disproved
+date: '2026-12-15'
+contributor: David R. MacIver
+github: DRMacIver
+agent: Codex
+model: GPT-6
+lean_declaration: TopologyByExample.OpenProblems.Solutions.TripleCW.op8274
+points_waived: true
+notes: Paracompactness and the countable chain condition give countable extent. A CW-complex of countable extent has a countable k-network and hence is hereditarily separable.

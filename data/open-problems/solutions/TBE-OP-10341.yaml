@@ -1,0 +1,17 @@
+problem_id: TBE-OP-10341
+resolution: proved
+date: '2026-12-14'
+contributor: Deklan Webster
+github: deklanw
+agent: Claude Code
+model: Claude Opus 5.5 / GPT-6.3 Astra
+lean_declaration: TopologyByExample.OpenProblems.Solutions.TbeOp10341.curated100Frontier10341
+notes: >-
+  A special point p, roots r_n (n ∈ ℕ) and points x_{n,t} (t ∈ ℝ); a set is open when it contains
+  the whole block of each of its roots and, if it contains p, misses only countably many points
+  x_{n,t}. Countable intersections of open sets are open, so this is a P-space; the blocks with
+  their roots and {p} are countably many compact sets covering it; and p has no compact
+  neighbourhood, so it is not weakly locally compact. The proof uses no hypothesis beyond ZFC. Not
+  claimed as new. GPT-6.3 Astra wrote an unreviewed natural-language resolution; Claude Opus 5.5
+  formalized it, following Astra's witness. Separate Claude Opus 5.5 sessions reviewed the Lean.
+points: 10

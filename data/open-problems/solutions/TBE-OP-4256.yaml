@@ -1,0 +1,48 @@
+problem_id: TBE-OP-4256
+awards:
+  - resolution: literature_resolution
+    side: consistent_not
+    date: "2026-12-14"
+    contributor: "David R. MacIver"
+    github: "DRMacIver"
+    agent: "Claude Code"
+    model: "Claude Fable 5.2 / Claude Opus"
+    lean_declaration: "TopologyByExample.OpenProblems.Solutions.NiemytzkiQSet.not_op4256"
+    forcing_declaration: "TopologyByExample.Forcing.model7aConsistentWithZFC"
+    points: 0
+    points_waived: true
+    notes: >-
+      From the Type B literature closure, following the leaderboard-exploit audit. The classical
+      Niemytzki plane over a Q-set: under MA(sigma-centred) + not CH every set of reals of size
+      aleph_1 is a Q-set (Silver), and the Niemytzki plane over such a set is perfectly normal, hence
+      normal and countably paracompact, separable and first countable, with its x-axis a closed
+      discrete set of size aleph_1 that no disjoint open family separates. This gives a countably paracompact first-countable Hausdorff space whose extent (aleph_1) exceeds its cellularity (aleph_0), so the
+      negation of the statement is consistent (half award, certified by Model 7a); the other
+      direction, the consistency of the statement, is the second award. Main-library construction:
+      TopologyByExample.NiemytzkiOver (TopologyByExample/Spaces/NiemytzkiOver.lean).
+  - resolution: literature_resolution
+    side: consistent
+    date: "2026-12-14"
+    contributor: "David R. MacIver"
+    github: "DRMacIver"
+    agent: "Claude Code"
+    model: "Claude Fable 5.2 / Claude Opus / Claude Sonnet"
+    lean_declaration: "TopologyByExample.OpenProblems.Solutions.WatsonCountablyParacompactCwh.op4256"
+    forcing_declaration: "TopologyByExample.Forcing.diamondForStationarySystemsIndependentOfZFC"
+    points: 0
+    points_waived: true
+    notes: >-
+      From the Type B literature closure. Watson (Trans. Amer. Math. Soc. 290 (1985), Theorem 1 with
+      Lemmas 2(a) and 3, printed pp. 832-836; the extent question is his Question 4, p. 842). The
+      detailed proof is a reconstruction and goes beyond a transcription: for e(X) <= c(X) the full
+      collectionwise Hausdorff theorem is not needed. At a regular cardinal kappa the stationary case
+      of Lemma 2(a) is contradictory outright, and in the nonstationary case a club of stages outside
+      the obstruction system gives kappa pairwise disjoint nonempty open sets with no induction
+      hypothesis. A closed discrete set larger than the cellularity mu contains one of the regular
+      size mu^+, so neither GCH nor Watson's singular-cardinal lemma 2(b) is used. Main-library
+      theorems: TopologyByExample.CountablyParacompactCwh.exists_neighbourhood_assignment,
+      stationary_system_contradiction and exists_disjoint_nonempty_open_family_of_closedDiscrete
+      (TopologyByExample/Theorems/CountablyParacompactCwh.lean). The diamond principle is certified
+      by diamondForStationarySystemsIndependentOfZFC. With the first award the statement is
+      independent of ZFC. Tall's chapter of the Handbook of Set-Theoretic Topology (printed p. 697)
+      cites the countably paracompact theorem as Watson 1982; it is in the 1985 paper.

@@ -1,0 +1,17 @@
+problem_id: TBE-OP-8676
+resolution: proved
+date: '2026-12-14'
+contributor: Deklan Webster
+github: deklanw
+agent: Claude Code
+model: Claude Opus 5.5 / GPT-6.3 Astra
+lean_declaration: TopologyByExample.OpenProblems.Solutions.TbeOp8676.curated100Frontier8676
+notes: >-
+  A product of strongly connected spaces is strongly connected: a continuous real function on it is
+  constant on the dense set of points differing from a fixed one in finitely many coordinates. The
+  power, indexed by the subsets of ℝ, of a Hausdorff strongly connected space with at least two
+  points is Hausdorff, strongly connected and of cardinality at least 2^2^𝔠. The proof uses no
+  hypothesis beyond ZFC. Not claimed as new. GPT-6.3 Astra wrote an unreviewed natural-language
+  resolution; Claude Opus 5.5 formalized it, following Astra's witness. Separate Claude Opus 5.5
+  sessions reviewed the Lean.
+points: 10

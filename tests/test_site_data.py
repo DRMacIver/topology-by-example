@@ -737,3 +737,78 @@ def test_catalogue_answer_paths_have_live_lean_proofs(built):
             for edge in zip(path, path[1:]):
                 module, decl = site.lean_decl[site.answer_proofs[edge]]
                 assert module.page + '#' + site_build.fragment(decl.anchor) in html
+
+
+@pytest.mark.integration
+def test_cardinal_functions(built):
+    """Members have their own anchors and exact sizes use the underlying type."""
+    site = built.site
+    t = site.cardinals
+    assert len(t.functions) == 15
+    assert set(t.profiles) == set(site.c.spaces)
+    for sid in ("sierpinski-space", "real-line", "finite-discrete", "sorgenfrey-line"):
+        html = space_html(built, sid)
+        for key in t.functions:
+            assert html.count(f'id="cardinal-{key}"') == 1
+    assert t.profiles["sierpinski-space"].values["size"].exact == "2"
+    assert "Undefined outside T₁" in space_html(built, "sierpinski-space")
+    assert ("finite-discrete", "size") in t.witness
+    line = t.profiles["sorgenfrey-line"]
+    assert line.values["networkWeight"].exact == line.values["weight"].exact == "c"
+    assert line.values["density"].exact == line.values["piWeight"].exact == "aleph0"
+    assert line.order.compare("density", "weight") == "<"
+    grid = (built.out / "cardinals" / "index.html").read_text()
+    assert grid.count("data-order=") == len(t.profiles) + len(t.unfloored)
+    assert set(t.unfloored) == t.finite
+    assert len(t.unfloored) >= 26
+    assert t.unfloored["empty-space"].values == dict.fromkeys(t.functions, 0)
+    assert t.unfloored["sierpinski-space"].values["pseudocharacter"] is None
+    assert t.unfloored["finite-discrete"].values["pseudocharacter"] == 1
+    assert t.unfloored["finite-presentation-22851dff"].parameters == (93, 93, 6, 42, 45, 42)
+    for sid, raw in t.unfloored.items():
+        assert set(raw.values) == set(t.functions)
+        assert len(raw.comparisons()) == len(t.functions) ** 2
+        assert 'href="../cardinals/index.html#finite-comparison"' in space_html(built, sid)
+        if site.lean_modules:
+            assert f'title="{raw.theorem}"' in space_html(built, sid)
+    for k in t.functions:
+        assert (built.out / "cardinals" / f"{k}.html").is_file()
+
+
+@pytest.mark.integration
+def test_classic_six(built):
+    from topology_by_example.classic_six import NS, WITNESSES
+
+    grid = (built.out / "cardinals" / "index.html").read_text()
+    assert 'href="../cardinals/classic-six.html"' in grid
+    html = (built.out / "cardinals" / "classic-six.html").read_text()
+    assert re.findall(r'<tr id="rank-([0-7]{8})"', html) == [
+        r.rank for r in built.site.cardinals.ledger.rows]
+    assert html.count('href="../problems/tbe-op-11191.html"') == 2
+    assert html.count('href="../problems/tbe-op-11192.html"') == 33
+    assert "No witness recorded" not in html
+    if built.site.lean_modules:
+        for w in WITNESSES.values():
+            assert f'title="{NS}{w.theorem}"' in html
+        for theorem in ("Coverage.gch_classification", "Coverage.two_gaps_lower", "Coverage.below_iff",
+                        "Coverage.plateau_lower", "Coverage.smallDegree_of_arithmetic",
+                        "Coverage.one_step_classification", "Coverage.oneStepConsistentWithZFC",
+                        "Coverage.full_classification", "Coverage.spectrum_exact", "Coverage.exactSpectrum",
+                        "Coverage.obstructionSplit", "Coverage.spectrumGap", "Coverage.spectrum_complete"):
+            assert f'title="{NS}{theorem}"' in html
+
+
+@pytest.mark.integration
+def test_cardinal_bridges_close_in_both_directions(built):
+    """Every binary consequence in the published profiles reaches the space grid."""
+    from topology_by_example.cardinals import BRIDGES, premises
+
+    site = built.site
+    for sid, profile in site.cardinals.profiles.items():
+        literals = premises(site.c, sid)
+        for pid, bridge in BRIDGES.items():
+            if bridge.domain and bridge.domain not in literals:
+                continue
+            value = profile.order.binary(pid)
+            if value is not None:
+                assert (pid if value else "~" + pid) in literals, (sid, pid, value)

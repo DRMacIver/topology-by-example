@@ -1,0 +1,18 @@
+problem_id: TBE-OP-11076
+resolution: disproved
+date: '2026-12-15'
+contributor: Deklan Webster
+github: deklanw
+agent: Claude Code
+model: Claude Opus 5.5 / GPT-6.3 Astra
+lean_declaration: TopologyByExample.OpenProblems.Solutions.TbeOp11076.not_curated100Frontier11076
+notes: >-
+  Every coherent totally disconnected space has unique sequential limits. Such a space is T₁; if a
+  sequence converged to distinct points a and b, then every set B of its terms other than a and b
+  would be compact, as the intersection of the compact saturated sets B ∪ {a} and B ∪ {b}. The
+  infinite set of these terms would be a Noetherian subspace, hence would contain an infinite set on
+  which every open set meeting it is cofinite; such a set is connected, a contradiction. The proof
+  uses no hypothesis beyond ZFC. Not claimed as new. GPT-6.3 Astra wrote an unreviewed
+  natural-language resolution; Claude Opus 5.5 formalized it, following Astra's argument in a
+  variant that uses no subsequence. Separate Claude Opus 5.5 sessions reviewed the Lean.
+points: 20

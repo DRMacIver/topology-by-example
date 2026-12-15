@@ -1,9 +1,10 @@
-"""Replay the research selection against this checkout. No Lean or publication side effects."""
+"""Replay the research selection against its original inputs. No Lean or publication side effects."""
 
 from argparse import ArgumentParser
 from collections import Counter, defaultdict
 from contextlib import closing
 import csv
+import json
 from itertools import combinations
 from pathlib import Path
 import subprocess
@@ -11,9 +12,10 @@ import subprocess
 from pysat.solvers import Solver
 
 from topology_by_example.construct import Refutations
-from topology_by_example.content import load_content
+from baseline import CATALOGUE, PROBLEMS, SOLUTIONS, add_baseline, baseline
 from topology_by_example.neighborhood import all_space_profiles
-from topology_by_example.reconstruction import catalogue_rows
+from topology_by_example.open_problems import load_solutions
+from topology_by_example.reconstruction import generated_targets
 
 
 HERE = Path(__file__).resolve().parent
@@ -193,8 +195,13 @@ def main():
     parser.add_argument("--explain", metavar="ID", help="show one exclusion and its pair evidence")
     parser.add_argument("--lean", action="store_true",
                         help="check the exported theorem types after building the proof modules")
+    add_baseline(parser)
     args = parser.parse_args()
-    content = load_content()
+    with baseline(args.baseline, catalogue=True) as (content, root):
+        problems = json.loads((root / CATALOGUE).read_text())["problems"]
+        profiles_in_catalogue, _, _ = generated_targets(content, problems, root / PROBLEMS)
+        resolutions = {r.problem_id: r for r in load_solutions(root / SOLUTIONS) if not r.is_half}
+
     with closing(Refutations(content, ())) as ref:
         variables = ref.variables
     names = {n: p for p, n in variables.items()}
@@ -203,7 +210,6 @@ def main():
     clauses = [c for _, c in base]
     axioms = {a for t in content.theorems.values() if t.kind == "implication" for a in t.axioms}
     stronger = [c for _, c in theory(content, axioms)]
-    profiles_in_catalogue, resolutions = catalogue_rows(content)
     # Over-filter deliberately. Even if every mixed literature resolution were
     # negative, the remaining targets would still escape the resulting clauses.
     # These clauses play no role in proofs or witness reconstruction.

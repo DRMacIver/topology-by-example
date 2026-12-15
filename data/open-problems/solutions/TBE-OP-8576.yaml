@@ -1,0 +1,20 @@
+problem_id: TBE-OP-8576
+resolution: disproved
+date: '2026-12-15'
+contributor: Deklan Webster
+github: deklanw
+agent: Claude Code
+model: Claude Opus 5.5 / GPT-6.3 Astra
+lean_declaration: TopologyByExample.OpenProblems.Solutions.TbeOp8576.not_curated100Frontier8576
+notes: >-
+  Every perfectly normal σ-compact space has weight at most 𝔠. Such a space is Lindelöf and
+  perfectly normal, hence hereditarily Lindelöf. Each compact piece K n of a σ-compact cover is
+  compact and perfectly normal, so it has a base B n of cardinality at most 𝔠, and each of its open
+  sets is the union of countably many members of B n. An open set is determined by its traces on the
+  K n, hence by a sequence of countable subsets of the B n, so there are at most 𝔠^ℵ₀ = 𝔠 open sets,
+  and they form a base. No separation axiom is used. The proof uses no hypothesis beyond ZFC. Not
+  claimed as new. GPT-6.3 Astra wrote an unreviewed natural-language resolution through the T₀
+  quotient and a first-countability argument on the compact pieces; Claude Opus 5.5 took the shorter
+  route above, with the same verdict, and formalized it. Separate Claude Opus 5.5 sessions reviewed
+  the Lean.
+points: 10

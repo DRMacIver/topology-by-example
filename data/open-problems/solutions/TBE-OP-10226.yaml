@@ -1,0 +1,17 @@
+problem_id: TBE-OP-10226
+resolution: disproved
+date: '2026-12-15'
+contributor: Deklan Webster
+github: deklanw
+agent: Claude Code
+model: Claude Opus 5.5 / GPT-6.3 Astra
+lean_declaration: TopologyByExample.OpenProblems.Solutions.TbeOp10226.not_curated100Frontier10226
+notes: >-
+  Every hereditarily paracompact space with unique sequential limits is sober. Such a space is T₁,
+  and a paracompact preirreducible space is compact; so every irreducible closed set is a Noetherian
+  subspace. If it had two points it would be infinite and contain an injective sequence converging
+  to two of its points, which is impossible; so irreducible closed sets are singletons. The proof
+  uses no hypothesis beyond ZFC. Not claimed as new. GPT-6.3 Astra wrote an unreviewed
+  natural-language resolution; Claude Opus 5.5 formalized it, following Astra's argument. Separate
+  Claude Opus 5.5 sessions reviewed the Lean.
+points: 10

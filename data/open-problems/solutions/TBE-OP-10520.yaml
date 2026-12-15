@@ -1,0 +1,16 @@
+problem_id: TBE-OP-10520
+resolution: proved
+date: '2026-12-15'
+contributor: Deklan Webster
+github: deklanw
+agent: Claude Code
+model: Claude Opus 5.5 / GPT-6.3 Astra
+lean_declaration: TopologyByExample.OpenProblems.Solutions.TbeOp10520.curated100Frontier10520
+notes: >-
+  The nonempty finite sets of reals, ordered by inclusion, with the upper set topology. Any two
+  nonempty open sets meet, so the space is ccc; the principal upper sets refine every open cover
+  point-finitely, so it is metacompact; and the cover by the upper sets of the singletons has no
+  countable subcover, so it is not Lindelöf. The proof uses no hypothesis beyond ZFC. Not claimed as
+  new. GPT-6.3 Astra wrote an unreviewed natural-language resolution; Claude Opus 5.5 formalized it,
+  following Astra's witness. Separate Claude Opus 5.5 sessions reviewed the Lean.
+points: 20

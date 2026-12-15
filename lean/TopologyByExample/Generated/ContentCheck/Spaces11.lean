@@ -8,11 +8,14 @@ module
 public import TopologyByExample.Prelude
 public import TopologyByExample.Axioms.Diamond
 public import TopologyByExample.Axioms.TowerNumber
+public import TopologyByExample.Cardinals.Sizes
+public import TopologyByExample.ForbiddenTriples.GamesExamples
 public import TopologyByExample.Operators.ClosedExtension
 public import TopologyByExample.Operators.CofinitePoint
 public import TopologyByExample.Operators.CoreDuplicateTransfers
 public import TopologyByExample.Operators.CountablePower
 public import TopologyByExample.Operators.DuplicateTransfers
+public import TopologyByExample.Operators.HedgehogCone
 public import TopologyByExample.Operators.OnePoint
 public import TopologyByExample.Operators.OpenExtension
 public import TopologyByExample.Operators.PointwiseFunctionSpace
@@ -94,6 +97,7 @@ public import TopologyByExample.Spaces.NovakPair
 public import TopologyByExample.Spaces.NovakProperties
 public import TopologyByExample.Spaces.OddEven
 public import TopologyByExample.Spaces.OmegaOne
+public import TopologyByExample.Spaces.OmegaOneDoubledLimits
 public import TopologyByExample.Spaces.OmegaOnePlusOne
 public import TopologyByExample.Spaces.OmegaOnePower
 public import TopologyByExample.Spaces.OpenNatBernsteinIndiscrete
@@ -128,6 +132,7 @@ public import TopologyByExample.Theorems.ArcConnectedness
 public import TopologyByExample.Theorems.ArcTransfers
 public import TopologyByExample.Theorems.ArithmeticProgressionBiconnected
 public import TopologyByExample.Theorems.BaloghCantorBouquetMainClosures
+public import TopologyByExample.Theorems.BlockPermutations
 public import TopologyByExample.Theorems.BoundedClosedHausdorff
 public import TopologyByExample.Theorems.CWComplexProperties
 public import TopologyByExample.Theorems.CWPunctures
@@ -233,6 +238,7 @@ public import TopologyByExample.Theorems.KCSquare
 public import TopologyByExample.Theorems.KappaDowker.Basic
 public import TopologyByExample.Theorems.KappaDowker.Cardinals
 public import TopologyByExample.Theorems.KappaDowker.Normal
+public import TopologyByExample.Theorems.Lawrence.PressingDown
 public import TopologyByExample.Theorems.LinesWithOrigins
 public import TopologyByExample.Theorems.LinkedFilterRecursion
 public import TopologyByExample.Theorems.LiphamSeedProfiles
@@ -1685,6 +1691,9 @@ example : (¬(Cardinal.continuum.{0} = Cardinal.aleph 1)) → (Cardinal.mk (Topo
 -- fortissimo-aleph-one: linearly-orderable = true
 example : ∃ o : LinearOrder (TopologyByExample.Fortissimo TopologyByExample.FortissimoCardinalities.AlephOne), @OrderTopology (TopologyByExample.Fortissimo TopologyByExample.FortissimoCardinalities.AlephOne) _ o.toPreorder :=
     TopologyByExample.BlockOrders.fortissimo
+-- fortissimo-aleph-one: strategically-k-rothberger = true
+example : TopologyByExample.CoverGames.Wins .compact .one .history (TopologyByExample.Fortissimo TopologyByExample.FortissimoCardinalities.AlephOne) :=
+    TopologyByExample.ForbiddenTriples.fortissimo_strategic_k
 -- fortissimo-aleph-one: weight-at-most-c = true
 example : TopologyByExample.WeightAtMostContinuum (TopologyByExample.Fortissimo TopologyByExample.FortissimoCardinalities.AlephOne) :=
     TopologyByExample.Fortissimo.weightAtMostContinuum (TopologyByExample.FortissimoCardinalities.alephOne_cardinal.trans_le Cardinal.aleph_one_le_continuum)
@@ -2531,6 +2540,35 @@ example : T1Space TopologyByExample.NoetherianMAD.Space :=
 -- noetherian-mad: unique-sequential-limits = false
 example : ¬(TopologyByExample.UniqueSequentialLimitsSpace TopologyByExample.NoetherianMAD.Space) :=
     TopologyByExample.MediumCluster10.noetherianMAD_not_uniqueSequentialLimitsSpace
+-- omega-one-doubled-limits
+noncomputable example : TopologicalSpace TopologyByExample.OmegaOneDoubledLimits := inferInstance
+-- omega-one-doubled-limits: collectionwise-hausdorff = false
+example : ¬(TopologyByExample.CollectionwiseHausdorffSpace TopologyByExample.OmegaOneDoubledLimits) :=
+    TopologyByExample.OmegaOneDoubledLimits.not_collectionwiseHausdorffSpace
+-- omega-one-doubled-limits: countably-metacompact = false
+example : ¬(TopologyByExample.CountablyMetacompactSpace TopologyByExample.OmegaOneDoubledLimits) :=
+    TopologyByExample.OmegaOneDoubledLimits.not_countablyMetacompactSpace
+-- omega-one-doubled-limits: finitely-many-orbits = false
+example : ¬(TopologyByExample.FinitelyManyOrbitsSpace TopologyByExample.OmegaOneDoubledLimits) :=
+    TopologyByExample.OmegaOneDoubledLimits.not_finitelyManyOrbitsSpace
+-- omega-one-doubled-limits: locally-countable = true
+example : TopologyByExample.LocallyCountableSpace TopologyByExample.OmegaOneDoubledLimits :=
+    TopologyByExample.OmegaOneDoubledLimits.locallyCountableSpace
+-- omega-one-doubled-limits: locally-metrizable = true
+example : TopologyByExample.LocallyMetrizableSpace TopologyByExample.OmegaOneDoubledLimits :=
+    TopologyByExample.OmegaOneDoubledLimits.locallyMetrizableSpace
+-- omega-one-doubled-limits: scattered = true
+example : TopologyByExample.ScatteredSpace TopologyByExample.OmegaOneDoubledLimits :=
+    TopologyByExample.OmegaOneDoubledLimits.scatteredSpace
+-- omega-one-doubled-limits: t2 = false
+example : ¬(T2Space TopologyByExample.OmegaOneDoubledLimits) :=
+    TopologyByExample.OmegaOneDoubledLimits.not_t2Space
+-- Condition nonempty of omega-one-doubled-limits
+example : Nonempty TopologyByExample.OmegaOneDoubledLimits :=
+    inferInstance
+-- Condition nontrivial of omega-one-doubled-limits
+example : Nontrivial TopologyByExample.OmegaOneDoubledLimits :=
+    inferInstance
 -- omega-one-two-copies-alexandrov
 noncomputable example : TopologicalSpace TopologyByExample.OmegaOneTwoCopiesAlexSpace := inferInstance
 -- omega-one-two-copies-alexandrov: alexandrov = true
@@ -3902,6 +3940,9 @@ example : Countable (WithTopology Bool ⊤ ⊕ WithTopology Bool ⊤) :=
 -- two-indiscrete-pairs: homogeneous = true
 example : TopologyByExample.HomogeneousSpace (WithTopology Bool ⊤ ⊕ WithTopology Bool ⊤) :=
     @TopologyByExample.PolishSpaces.sum_homogeneous_of_homogeneous_self _ _ (@TopologyByExample.PolishSpaces.bihomogeneous_homogeneous _ _ (@TopologyByExample.HomeoGroups.stronglyTwoHomogeneous_bihomogeneous _ _ TopologyByExample.indiscrete_stronglyTwoHomogeneous))
+-- two-indiscrete-pairs: at-least-four-points = true
+example : 4 ≤ Cardinal.mk (WithTopology Bool ⊤ ⊕ WithTopology Bool ⊤) :=
+    by rw [TopologyByExample.Cardinals.Sizes.twoIndiscretePairs]
 -- Result two-indiscrete-pairs/kolmogorov-quotient: The Kolmogorov quotient is discrete
 noncomputable example := @TopologyByExample.IndiscreteSums.discreteTopology_separationQuotient_pairSum
 assert_standard_axioms TopologyByExample.IndiscreteSums.discreteTopology_separationQuotient_pairSum

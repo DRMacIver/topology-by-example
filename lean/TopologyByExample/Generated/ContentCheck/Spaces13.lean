@@ -9,12 +9,14 @@ public import TopologyByExample.Prelude
 public import TopologyByExample.Axioms.BinarySouslinTree
 public import TopologyByExample.Axioms.Diamond
 public import TopologyByExample.Axioms.TowerNumber
+public import TopologyByExample.Cardinals.Sizes
 public import TopologyByExample.Operators.ClosedExtension
 public import TopologyByExample.Operators.CofinitePoint
 public import TopologyByExample.Operators.CoreExtensionTransfers
 public import TopologyByExample.Operators.CoreProductTransfers
 public import TopologyByExample.Operators.CountablePower
 public import TopologyByExample.Operators.DuplicateTransfers
+public import TopologyByExample.Operators.HedgehogCone
 public import TopologyByExample.Operators.OnePoint
 public import TopologyByExample.Operators.OpenExtension
 public import TopologyByExample.Operators.PointwiseFunctionSpace
@@ -122,6 +124,7 @@ public import TopologyByExample.Theorems.ArcConnectedness
 public import TopologyByExample.Theorems.ArcTransfers
 public import TopologyByExample.Theorems.BaloghCantorBouquetMainClosures
 public import TopologyByExample.Theorems.BiconnectedBridgeMainClosures
+public import TopologyByExample.Theorems.BlockPermutations
 public import TopologyByExample.Theorems.BoundedClosedHausdorff
 public import TopologyByExample.Theorems.BouquetClassical
 public import TopologyByExample.Theorems.BouquetClassicalProfiles
@@ -134,6 +137,7 @@ public import TopologyByExample.Theorems.CardinalitySpaceCoverage
 public import TopologyByExample.Theorems.CauchySequenceCompletion
 public import TopologyByExample.Theorems.ClosedRetracts
 public import TopologyByExample.Theorems.ClosedSetMetricCollapse
+public import TopologyByExample.Theorems.ClosedSineCurveHomology
 public import TopologyByExample.Theorems.CocountableTopology
 public import TopologyByExample.Theorems.CofiniteTopology
 public import TopologyByExample.Theorems.CoherentOpenUnion
@@ -208,6 +212,7 @@ public import TopologyByExample.Theorems.IntervalGaps
 public import TopologyByExample.Theorems.KappaDowker.Basic
 public import TopologyByExample.Theorems.KappaDowker.Cardinals
 public import TopologyByExample.Theorems.KappaDowker.Normal
+public import TopologyByExample.Theorems.Lawrence.PressingDown
 public import TopologyByExample.Theorems.LinesWithOrigins
 public import TopologyByExample.Theorems.LinkedFilterRecursion
 public import TopologyByExample.Theorems.LocalCountabilityObstructions
@@ -285,6 +290,7 @@ public import TopologyByExample.Theorems.SineOrbits
 public import TopologyByExample.Theorems.SingularHomologyMayerVietoris
 public import TopologyByExample.Theorems.SizeThreeGapResolutions
 public import TopologyByExample.Theorems.SlitCompletion
+public import TopologyByExample.Theorems.SmallCardinalities
 public import TopologyByExample.Theorems.SmallCardinalityLargeWeight
 public import TopologyByExample.Theorems.SmallClasses
 public import TopologyByExample.Theorems.SpecializationPairs
@@ -564,6 +570,9 @@ example : TopologyByExample.EuclideanEmbeddable TopologyByExample.ClosedTopologi
 -- closed-topologists-sine-curve: embeddable-in-real-line = false
 example : ¬(TopologyByExample.EmbeddableInRealLine TopologyByExample.ClosedTopologistsSineCurve) :=
     TopologyByExample.PolishSpaces.closedSineCurve_not_embeddableInRealLine
+-- closed-topologists-sine-curve: finitely-generated-homology = true
+example : TopologyByExample.FinitelyGeneratedHomologySpace TopologyByExample.ClosedTopologistsSineCurve :=
+    TopologyByExample.SatW1SineCurve.closedSineCurve_finitelyGeneratedHomologySpace
 -- closed-topologists-sine-curve: finitely-many-orbits = true
 example : TopologyByExample.FinitelyManyOrbitsSpace TopologyByExample.ClosedTopologistsSineCurve :=
     TopologyByExample.HomeoGroups.SineOrbits.closed_finitelyManyOrbits
@@ -582,6 +591,9 @@ example : ¬(TopologyByExample.HomogeneousSpace TopologyByExample.ClosedTopologi
 -- closed-topologists-sine-curve: locally-connected = false
 example : ¬(LocallyConnectedSpace TopologyByExample.ClosedTopologistsSineCurve) :=
     TopologyByExample.ClosedTopologistsSineCurve.not_locallyConnectedSpace
+-- closed-topologists-sine-curve: open-path-components = false
+example : ¬(TopologyByExample.LocalHomotopy.OpenPathComponents (TopologyByExample.ClosedTopologistsSineCurve)) :=
+    TopologyByExample.SatW1SineCurve.closedSineCurve_not_openPathComponents
 -- closed-topologists-sine-curve: path-connected = false
 example : ¬(TopologyByExample.PathPreconnectedSpace TopologyByExample.ClosedTopologistsSineCurve) :=
     TopologyByExample.ClosedTopologistsSineCurve.not_pathPreconnectedSpace
@@ -591,9 +603,15 @@ example : ¬(TopologyByExample.RigidSpace TopologyByExample.ClosedTopologistsSin
 -- closed-topologists-sine-curve: semilocally-simply-connected = true
 example : TopologyByExample.LocalHomotopy.SemiSimple (TopologyByExample.ClosedTopologistsSineCurve) :=
     TopologyByExample.HomotopyMore.closedSine
+-- closed-topologists-sine-curve: torsion-free-homology = true
+example : TopologyByExample.TorsionFreeHomologySpace TopologyByExample.ClosedTopologistsSineCurve :=
+    TopologyByExample.SatW1SineCurve.closedSineCurve_torsionFreeHomologySpace
 -- closed-topologists-sine-curve: totally-path-disconnected = false
 example : ¬(TopologyByExample.TotallyPathDisconnectedSpace TopologyByExample.ClosedTopologistsSineCurve) :=
     TopologyByExample.ClosedTopologistsSineCurve.not_totallyPathDisconnectedSpace
+-- closed-topologists-sine-curve: trivial-first-homology = true
+example : TopologyByExample.TrivialFirstHomologySpace TopologyByExample.ClosedTopologistsSineCurve :=
+    TopologyByExample.SatW1SineCurve.closedSineCurve_trivialFirstHomologySpace
 -- Result closed-topologists-sine-curve/closure-of-the-graph: The closed sine curve is the closure of the graph
 noncomputable example := @TopologyByExample.SineCurves.closure_graph
 assert_standard_axioms TopologyByExample.SineCurves.closure_graph
@@ -1210,6 +1228,9 @@ example : T0Space TopologyByExample.FourPointCrown :=
 -- four-point-crown: t1 = false
 example : ¬(T1Space TopologyByExample.FourPointCrown) :=
     TopologyByExample.FourPointCrown.not_t1Space
+-- four-point-crown: at-least-four-points = true
+example : 4 ≤ Cardinal.mk TopologyByExample.FourPointCrown :=
+    by rw [TopologyByExample.Cardinals.Sizes.fourPointCrown]
 -- Condition nonempty of four-point-crown
 example : Nonempty TopologyByExample.FourPointCrown :=
     inferInstance
@@ -2369,6 +2390,9 @@ example : TopologyByExample.HomeomorphismFixedPointProperty (Prop × Prop) :=
 -- sierpinski-square: rigid = false
 example : ¬(TopologyByExample.RigidSpace (Prop × Prop)) :=
     TopologyByExample.HomeoGroups.sierpinskiSquare_not_rigid
+-- sierpinski-square: at-least-four-points = true
+example : 4 ≤ Cardinal.mk (Prop × Prop) :=
+    by rw [TopologyByExample.Cardinals.Sizes.sierpinskiSquare]
 -- Result sierpinski-square/diamond-poset: The Alexandrov topology of the diamond
 noncomputable example := @TopologyByExample.SierpinskiSquare.isUpperSet
 assert_standard_axioms TopologyByExample.SierpinskiSquare.isUpperSet
@@ -2490,6 +2514,12 @@ example : DiscreteTopology TopologyByExample.ThreePointDiscrete :=
 -- three-point-discrete: finite = true
 example : Finite TopologyByExample.ThreePointDiscrete :=
     inferInstance
+-- three-point-discrete: at-least-three-points = true
+example : 3 ≤ Cardinal.mk TopologyByExample.ThreePointDiscrete :=
+    by rw [TopologyByExample.SmallCardinalities.fin_three]
+-- three-point-discrete: at-least-four-points = false
+example : ¬(4 ≤ Cardinal.mk TopologyByExample.ThreePointDiscrete) :=
+    by rw [TopologyByExample.SmallCardinalities.fin_three]; norm_num
 -- Condition nonempty of three-point-discrete
 example : Nonempty TopologyByExample.ThreePointDiscrete :=
     inferInstance

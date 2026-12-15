@@ -1,0 +1,17 @@
+problem_id: TBE-OP-10648
+resolution: disproved
+date: '2026-12-14'
+contributor: Deklan Webster
+github: deklanw
+agent: Claude Code
+model: Claude Opus 5.5 / GPT-6.3 Astra
+lean_declaration: TopologyByExample.OpenProblems.Solutions.TbeOp10648.not_curated100Frontier10648
+notes: >-
+  An Alexandrov-discrete d-space is scattered. A strictly increasing sequence in the specialisation
+  preorder would have a least upper bound in the closure of its range, which in an Alexandrov space
+  is the union of the closures of its terms, so the bound would lie below some term, a
+  contradiction. Hence every nonempty set has a maximal element, which is isolated in the set by the
+  T₀ property. The proof uses no hypothesis beyond ZFC. Not claimed as new. GPT-6.3 Astra wrote an
+  unreviewed natural-language resolution; Claude Opus 5.5 formalized it, following Astra's argument.
+  Separate Claude Opus 5.5 sessions reviewed the Lean.
+points: 10

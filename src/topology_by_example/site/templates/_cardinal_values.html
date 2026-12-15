@@ -1,0 +1,54 @@
+{% import "_cardinal_macros.html" as cf with context %}
+{% set ct = site.cardinals %}
+{% set raw = ct.unfloored.get(rid) %}
+<section aria-labelledby="{{ A('cardinals') }}">
+  <{{ h2 }} id="{{ A('cardinals') }}">Cardinal functions</{{ h2 }}>
+  <p>Cardinality counts the points. The other functions have a minimum value of ℵ₀.
+  <a href="{{ root }}cardinals/index.html">Compare spaces</a> · <a href="{{ root }}cardinals/index.html#finite">Finite spaces without the minimum</a></p>
+  <div class="table-scroll" tabindex="0" role="region" aria-labelledby="{{ A('cardinals') }}">
+  <table class="detail cardinal-values">
+    <thead><tr><th scope="col">Function</th><th scope="col">Value or bounds</th>
+      {% if raw %}<th scope="col">Without the minimum{% if member %}<br><small>Example only</small>{% endif %}</th>{% endif %}
+      <th scope="col">Justification</th></tr></thead>
+    <tbody>
+    {% for k, v in ct.profiles[rid].values.items() %}
+      <tr id="{{ A('cardinal-' ~ k) }}"><th scope="row">{{ cf.function_link(k) }} <span class="item-note">{{ ct.symbols[k] }}</span></th>
+      <td>{{ cf.result(rid, k, v) }}{% if (rid, k) in ct.ch %}<br>Under {{ site.axiom_literal_html("ch", root) }} the value is ℵ₁{% if (rid, k) in ct.witness %} for this example{% endif %}.{% endif %}</td>
+      {% if raw %}<td>{% if raw.values[k] is none %}{{ v.label(k) }}{% else %}{{ raw.values[k] }}{% endif %}</td>{% endif %}
+      <td>
+        {% if v.domain and (rid, "t1") in ct.used %}<a href="#{{ A('p-t1') }}">Fails T₁</a>{% endif %}
+        {% set trail = v.proof %}
+        {% for a in trail.axioms %}{{ site.axiom_literal_html(a, root) }}{% if trail.facts or not loop.last %}, {% endif %}{% endfor %}
+        {% for lit in trail.facts %}
+          {% set pid = lit.lstrip("~") %}
+          <a href="#{{ A('p-' ~ pid) }}">{% if lit.startswith("~") %}¬{% endif %}{{ site.name("property", pid) }}</a>{% if not loop.last %}, {% endif %}
+        {% endfor %}
+        {% if trail.results %}
+        {% if trail.facts or trail.axioms %}<br>{% endif %}
+        {% for name in trail.results %}{{ cf.proof(name, ct.explanations.get(name, "Direct computation")) }}{% if not loop.last %} · {% endif %}{% endfor %}
+        {% endif %}
+      </td></tr>
+    {% endfor %}
+    </tbody>
+  </table>
+  </div>
+  {% if ct.relative[rid] %}
+  <p>Further comparisons{% if member %} for the example only{% endif %}</p>
+  <ul>{% for a, op, b, proof in ct.relative[rid] %}
+    <li>{{ cf.proof(proof, ct.symbols[a] ~ " " ~ op ~ " " ~ ct.symbols[b]) }}</li>
+  {% endfor %}</ul>
+  {% endif %}
+  {% if rid in ct.finite %}
+    {% set size = ct.profiles[rid].values["size"] %}
+    <p>This space is <a href="#{{ A('p-finite') }}">finite</a>{{ site.witness_only_html(site.cell[(rid, "finite")]) }}.
+    {% if raw %}
+    {{ cf.proof(raw.theorem, "The finite calculation") }} gives the values without the minimum of ℵ₀{% if member %} for this example{% endif %}.
+    <a href="{{ root }}cardinals/index.html#finite-comparison">Compare finite spaces</a>.
+    {% elif size.exact and size.exact != "zero" %}
+    Without the minimum of ℵ₀,
+    {{ cf.proof(ct.namespace ~ "Unfloored.character_eq_one", "χ") }} =
+    {{ cf.proof(ct.namespace ~ "Unfloored.piCharacter_eq_one", "πχ") }} =
+    {{ cf.proof(ct.namespace ~ "Unfloored.tightness_eq_one", "t") }} = 1{% if member %} for this example{% endif %}.
+    {% endif %}</p>
+  {% endif %}
+</section>

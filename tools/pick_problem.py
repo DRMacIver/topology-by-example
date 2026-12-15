@@ -32,6 +32,7 @@ from topology_by_example.open_problems import (
     filter_problems,
     format_agent_prompt,
     load_open_problems_catalogue,
+    model_question_sentence,
     sample_problems,
 )
 
@@ -73,7 +74,7 @@ def build_parser() -> argparse.ArgumentParser:
     p.add_argument(
         "--provenance",
         action="append",
-        help="Filter by provenance: literature, frontier-mined, literature-and-frontier",
+        help="Filter by provenance: literature, frontier-mined, classification, literature-and-frontier",
     )
     p.add_argument("--source", action="append", help="Filter by bibliographic source_id")
     p.add_argument("--module", action="append", help="Filter by Lean module name (short or qualified)")
@@ -137,6 +138,8 @@ def _format_text_entry(
     ]
     if entry.axioms_or_forcing_note:
         lines.append(f"  Axioms:    {entry.axioms_or_forcing_note}")
+    if entry.is_model_question:
+        lines.append(f"  Model question: {model_question_sentence(entry)}")
     if entry.follow_up_to:
         parent = cat.follow_up_parent(entry)
         parent_desc = f"{entry.follow_up_to} — {parent.title}" if parent else entry.follow_up_to
@@ -192,6 +195,7 @@ def _entry_to_json(entry: OpenProblemEntry, cat: OpenProblemsCatalogue, repo_roo
         "logical_type": entry.logical_type,
         "provenance": entry.provenance,
         "status": entry.status,
+        "model_question": entry.model_question or None,
         "awards": [
             {"side": a.side, "resolution": a.resolution, "date": a.date, "contributor": a.contributor,
              "model": a.model, "lean_declaration": a.lean_declaration, "points": entry.award_points(a),

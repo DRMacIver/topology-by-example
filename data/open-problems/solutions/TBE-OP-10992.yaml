@@ -1,0 +1,19 @@
+problem_id: TBE-OP-10992
+resolution: proved
+date: '2026-12-15'
+contributor: Deklan Webster
+github: deklanw
+agent: Claude Code
+model: Claude Opus 5.5 / GPT-6.3 Astra
+lean_declaration: TopologyByExample.OpenProblems.Solutions.TbeOp10992.curated100Frontier10992
+notes: >-
+  The Cantor set ℕ → Bool with one extra point p, a set containing p being open when its Cantor part
+  is open and cofinite. The space is T₁, and since nonempty open subsets of the Cantor set are
+  infinite, every neighbourhood of p meets every nonempty open set. So a continuous self-map sending
+  p to a Cantor point c is constant with value c, and every continuous self-map has a fixed point.
+  Along a path the set where the path takes a given Cantor value is closed and open, so paths are
+  constant: the space is totally path-disconnected. The unit vectors converge both to the zero
+  sequence and to p, so sequential limits are not unique. The proof uses no hypothesis beyond ZFC.
+  Not claimed as new. GPT-6.3 Astra wrote an unreviewed natural-language resolution; Claude Opus 5.5
+  formalized it, following Astra's witness. Separate Claude Opus 5.5 sessions reviewed the Lean.
+points: 10

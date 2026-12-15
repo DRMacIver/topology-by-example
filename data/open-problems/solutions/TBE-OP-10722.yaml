@@ -1,0 +1,18 @@
+problem_id: TBE-OP-10722
+resolution: proved
+date: '2026-12-15'
+contributor: Deklan Webster
+github: deklanw
+agent: Claude Code
+model: Claude Opus 5.5 / GPT-6.3 Astra
+lean_declaration: TopologyByExample.OpenProblems.Solutions.TbeOp10722.curated100Frontier10722
+notes: >-
+  A rigid dendrite, re-topologized by its dense open sets. Countable sets of a metrizable Baire
+  space without isolated points have dense complement, so this coarser topology is T₁, and a
+  homeomorphism of it is continuous for the original topology; hence the space stays rigid and arc
+  connected. Any two nonempty open sets meet, so the whole space is irreducible without a generic
+  point, and the space is not sober. The proof uses no hypothesis beyond ZFC. Not claimed as new.
+  GPT-6.3 Astra wrote an unreviewed natural-language resolution with the upper topology on a
+  decorated real chain; Claude Opus 5.5 repaired it with the witness above and formalized it.
+  Separate Claude Opus 5.5 sessions reviewed the Lean.
+points: 10

@@ -1,0 +1,17 @@
+problem_id: TBE-OP-10130
+resolution: proved
+date: '2026-12-15'
+contributor: Deklan Webster
+github: deklanw
+agent: Claude Code
+model: Claude Opus 5.5 / GPT-6.3 Astra
+lean_declaration: TopologyByExample.OpenProblems.Solutions.TbeOp10130.curated100Frontier10130
+notes: >-
+  The Cantor set with the topology whose basic open sets are the usual open sets minus countable
+  sets. It is finer than the usual topology, so totally separated; the translations z ↦ z xor a are
+  homeomorphisms acting transitively, so it is homogeneous; and the countable closed set of
+  eventually zero sequences cannot be separated from the constant sequence 1 by a diagonal argument,
+  so it is not regular, hence not completely regular. The proof uses no hypothesis beyond ZFC. Not
+  claimed as new. GPT-6.3 Astra wrote an unreviewed natural-language resolution; Claude Opus 5.5
+  formalized it, following Astra's witness. Separate Claude Opus 5.5 sessions reviewed the Lean.
+points: 10

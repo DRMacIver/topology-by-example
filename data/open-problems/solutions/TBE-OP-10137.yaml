@@ -1,0 +1,19 @@
+problem_id: TBE-OP-10137
+resolution: proved
+date: '2026-12-14'
+contributor: Deklan Webster
+github: deklanw
+agent: Claude Code
+model: Claude Opus 5.5 / GPT-6.1 Terra
+lean_declaration: TopologyByExample.OpenProblems.Solutions.TbeOp10137.curated100Frontier10137
+notes: >-
+  A poset over ω₁ with a maximal point v_a for each a and, for each pair a < b, points n_ab < m_ab <
+  v_b with n_ab < v_a, in the topology whose open sets are the upper sets. Every point has finitely
+  many points above it, so compact sets are finite and there is no injective convergent sequence.
+  Order automorphisms induce a strictly monotone permutation of ω₁, hence the identity, so the space
+  is rigid. A countable set misses the gadget over some pair a < b, whose upper set of n_ab is
+  preconnected with more than one point, so there is no countable dispersion set. The proof uses no
+  hypothesis beyond ZFC. Not claimed as new. GPT-6.1 Terra wrote a natural-language resolution with
+  a different witness; Claude Opus 5.5 reviewed it, and found and formalized the simpler witness
+  above; separate Claude Opus 5.5 sessions reviewed the Lean and checked its mathematics.
+points: 10

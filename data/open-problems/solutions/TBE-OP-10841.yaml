@@ -1,0 +1,10 @@
+problem_id: TBE-OP-10841
+resolution: proved
+date: '2026-12-15'
+contributor: David R. MacIver
+github: DRMacIver
+agent: Codex
+model: GPT-6
+lean_declaration: TopologyByExample.OpenProblems.Solutions.TripleCW.op10841
+points_waived: true
+notes: The countable direct sum of lines is a hereditarily separable CW-complex that fails the Fréchet–Urysohn property.

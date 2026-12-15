@@ -1,0 +1,176 @@
+{% extends "base.html" %}
+{% import "_macros.html" as m with context %}
+{% import "_cardinal_macros.html" as cf with context %}
+{% block title %}The Classic Six · Cardinal functions{% endblock %}
+{% block main %}
+{% set book = site.monograph_by_id.get("cardinal-invariants") %}
+{% set ledger = site.cardinals.ledger %}
+{% set ns = ledger.namespace %}
+{% macro problem(id, label) -%}
+{% if site.catalogue and id in site.catalogue.by_id %}<a href="{{ root }}{{ site.catalogue.by_id[id].page_path }}">{{ label }}</a>{% else %}{{ label }}{% endif %}
+{%- endmacro %}
+{{ m.crumb("cardinals/index.html", "Cardinal functions") }}
+<h1>The Classic Six</h1>
+<p>Which orders can the six cardinal functions of an infinite Hausdorff space have?
+We compare them with one another, with ℵ₀ and with the continuum 𝔠. The inequalities
+in ZFC leave {{ cf.proof(ns ~ "zfcCandidates_length", ledger.rows|length) }} candidates.
+{% if book and book.page_href %}
+Read <a href="{{ root }}{{ book.page_href }}"><cite>{{ book.full_title }}</cite></a>
+for the constructions and the proofs of the inequalities.
+{% endif %}</p>
+<h2>How many can occur together?</h2>
+<p>The lower bounds count profiles which can all occur under the stated hypotheses.
+A different space may witness each one. The upper bounds hold for every choice of spaces.</p>
+<table class="detail">
+<thead><tr><th scope="col">Hypotheses</th><th scope="col">At least</th><th scope="col">At most</th></tr></thead>
+<tbody>
+{% for label, args, theorem, upper in [
+    ("ZFC", [], "zfc_lower", "zfc"),
+    ("SCH", ["sch"], "zfc_lower", "sch"),
+    ("CH", ["ch"], "zfc_lower", "ch"),
+    ("GCH", ["gch"], "gch_classification", "gch"),
+    ("CH and at least five cardinals strictly between 𝔠 and 2^𝔠", ["ch", "power"], "large_power_lower", "ch"),
+    ("ℵ₆ < 𝔠", ["large"], "large_continuum_lower", "zfc"),
+    ("ℵ₆ < 𝔠 and at least five cardinals strictly between 𝔠 and 2^𝔠", ["large", "power"], "two_gaps_lower", "zfc"),
+    ("ℵ₆ < 𝔠 and at least five cardinals strictly between 𝔠 and 2^ℵ₁", ["plateau"], "plateau_lower", "zfc"),
+    ("H and the countable power bound", ["spectrum"], "spectrum_exact", "exact"),
+    ("H and ℵω⁺ < ℵω^ℵ₀", ["spectrum", "single"], "one_step_lower", "zfc"),
+    ("H, ℵω⁺ < ℵω^ℵ₀ and the second-successor bound", ["spectrum", "single"], "one_step_classification", "exact"),
+    ("H and ℵω⁺⁺ < ℵω^ℵ₀", ["spectrum", "double"], "full_classification", "exact")] %}
+  <tr><th scope="row">{{ label }}</th>
+  <td>{{ cf.proof(ns ~ "Coverage." ~ theorem, ledger.together(*args)) }}</td>
+  <td>{% if upper == "exact" %}{{ cf.proof(ns ~ "Coverage." ~ theorem, ledger.together(*args)) }}{% else %}
+     {{ cf.proof(ns ~ "realisedRows_ncard_le_" ~ upper,
+     ledger.n_gch if upper == "gch" else ledger.n_ch if upper == "ch" else
+     ledger.n_sch if upper == "sch" else ledger.rows|length) }}{% endif %}</td></tr>
+{% endfor %}
+</tbody></table>
+<p>The last four lines use <a href="#joint">a common hypothesis H</a>.
+It includes a combinatorial condition B on branches. The countable power bound
+says that κ<sup>ℵ₀</sup> ≤ κ⁺ for every κ &gt; 𝔠.
+The second-successor bound allows κ⁺⁺ in place of κ⁺.</p>
+<p>The singular cardinals hypothesis (SCH) {{ cf.proof(ns ~ "not_realised_of_sch",
+"rules out " ~ (ledger.rows|length - ledger.n_sch) ~ " orders") }}.
+In each, χ = ℵ₀ and 𝔠 &lt; d, with some cardinal strictly between d and |X|.
+First countability gives |X| ≤ d<sup>ℵ₀</sup>, while SCH bounds this power by d⁺.
+In fact, an example would {{ cf.proof(ns ~ "exists_countable_power_gap_of_violatesSch",
+"give a cardinal μ of countable cofinality") }} with
+𝔠 &lt; μ ≤ d and μ⁺ &lt; μ<sup>ℵ₀</sup>.</p>
+<p>Under GCH {{ cf.proof(ns ~ "Coverage.gch_classification", "every one of the " ~ ledger.n_gch ~ " candidates occurs") }}.
+For {{ ledger.together() }} of them the constructions work in ZFC.
+The remaining <a href="#rank-01122102">order</a> asks for a first-countable
+Hausdorff space with c = L = 𝔠 &lt; d = w = |X|.
+A {{ cf.proof(ns ~ "Coverage.smallDegree_of_arithmetic", "construction using branches") }}
+suffices when 𝔠 is regular, 2<sup>&lt;𝔠</sup> = 𝔠 and 2<sup>𝔠</sup> = 𝔠⁺.
+{{ problem("TBE-OP-11191", "Is there such a space in ZFC?") }}</p>
+<p>When ℵ₆ &lt; 𝔠, all {{ cf.proof(ns ~ "Coverage.below_iff", ledger.below) }}
+candidates with the six functions strictly below the continuum occur.
+At least {{ cf.proof(ns ~ "strict_independence_gapRanks", ledger.statuses.large) }}
+profiles occur under this hypothesis and are impossible under CH.</p>
+<p>Suppose there are at least five cardinals strictly between 𝔠 and 2<sup>𝔠</sup>.
+This gives {{ cf.proof(ns ~ "strict_independence_largePowerRanks", ledger.statuses.power) }}
+further profiles, all excluded by GCH.
+The gap in the power function is
+{{ cf.proof("TopologyByExample.Forcing.chAndLargeContinuumPowerConsistentWithZFC",
+"consistent with CH") }}.
+With ℵ₃ &lt; 𝔠 as well, there are
+{{ cf.proof(ns ~ "strict_independence_mixedPowerRanks", ledger.statuses.mixed) }}
+more profiles excluded by CH. Both arithmetic hypotheses hold in a
+{{ cf.proof("TopologyByExample.Forcing.twoGapsConsistentWithZFC", "model with 𝔠 = ℵ₇ and 2^𝔠 ≥ ℵω") }}.</p>
+<p>Many more orders arise when even the power set of ℵ₁ is large.
+Taking ℵ₆ &lt; 𝔠 with at least five cardinals strictly between 𝔠 and 2<sup>ℵ₁</sup> adds {{ cf.proof(ns ~ "Coverage.additional_realised", ledger.statuses.plateau) }}
+profiles, each excluded by GCH. It holds in a
+{{ cf.proof("TopologyByExample.Forcing.largePowerPlateauConsistentWithZFC",
+"model with 𝔠 = ℵ₇ and ℵω ≤ 2^ℵ₁ = 2^𝔠") }}.</p>
+<p>For the {{ cf.proof(ns ~ "Coverage.largePowerRankSplit", "first power gap") }},
+the {{ cf.proof(ns ~ "Coverage.mixedPowerRankSplit", "two gaps together") }} and the
+{{ cf.proof(ns ~ "Coverage.plateauRankSplit", "large power set of ℵ₁") }}, the positive and negative
+results are implications from hypotheses with separate consistency proofs.
+This leaves a distinction between consistency of those hypotheses and a direct
+independence proof for the topological statement.</p>
+<h2 id="joint">A common hypothesis</h2>
+<p>Write B for the following {{ cf.proof(ns ~ "SingularTests.Family", "branch condition") }}.
+Choose ℵω binary sequences of length ω₁, with at most ℵ₁ distinct initial
+segments at each countable level. Colour the levels by natural numbers.
+For every set of more than ℵ₁ distinct tuples of these sequences of a fixed finite length,
+and every n, two distinct tuples must have the following property.
+In each position where the sequences differ, the level of their first difference
+has colour at least n.</p>
+<p>Let {{ cf.proof(ns ~ "Coverage.SpectrumHyp", "H") }} stand for {{ ledger.assumptions.spectrum }}.
+The branch condition supplies {{ ledger.statuses.singular }} more orders and
+{{ cf.proof(ns ~ "Coverage.smallDegree_of_singular", "another construction of 01122102") }}.
+An increase from 2<sup>ℵ₁</sup> to 2<sup>𝔠</sup> supplies {{ ledger.statuses.apex }}
+orders where the character exceeds the size, and a construction with character
+ℵω supplies {{ ledger.statuses.scale }} more.
+{{ cf.proof(ns ~ "Coverage.furtherSplit", "All these additional orders except 01122102") }}
+are excluded by GCH. All {{ cf.proof(ns ~ "Coverage.spectrum_complete", ledger.n_sch) }}
+orders passing the countable power test occur under H. A {{ cf.proof(ns ~ "Coverage.exactSpectrum", "single model") }}
+satisfies H and the countable power bound. Together they give the exact list.</p>
+<p>What would allow all {{ ledger.rows|length }}? Among the orders excluded by SCH,
+{{ cf.proof(ns ~ "Coverage.singleSuccSplit", ledger.statuses.single) }}
+have one intermediate level between d and |X|, and {{ ledger.statuses.double }} have two.
+With B and ℵ₂ &lt; 𝔠 &lt; ℵω, use a countable power at density ℵω.
+The first group needs room for ℵω⁺ below ℵω<sup>ℵ₀</sup>.
+The second also uses ℵω⁺⁺. Indeed, in each of the latter four orders
+d⁺⁺ &lt; |X| ≤ d<sup>ℵ₀</sup>. This
+{{ cf.proof(ns ~ "Coverage.doubleSuccObstructions_not_realised", "rules out those four") }}
+under the second-successor bound.</p>
+<p>
+The {{ cf.proof(ns ~ "Coverage.obstructionSplit", "model argument for these orders") }}
+requires an initial countable transitive model of ZFC with CH and at least ℵω⁺⁺
+countable sequences in ℵω for the first group, or ℵω⁺⁺⁺ for both groups. With 2<sup>ℵ₁</sup> = ℵ₂ in that initial model as well,
+{{ cf.proof(ns ~ "Coverage.spectrumGap", "the construction gives H and the required gap together") }}.
+Producing this initial model from a countable transitive model of ZFC with a supercompact cardinal is a
+{{ problem("TBE-OP-11192", "formalisation problem shared by all 32 orders") }}.</p>
+<p>For the intermediate total of {{ ledger.together("spectrum", "single") }},
+{{ cf.proof(ns ~ "Coverage.oneStepConsistentWithZFC", "a separate conditional construction") }}
+starts with CH, 2<sup>ℵ₁</sup> = ℵ₂ and ℵω⁺⁺ countable sequences in ℵω,
+assuming also κ<sup>ℵ₀</sup> ≤ κ⁺⁺ for every uncountable κ in the initial model.
+That extra upper bound is a separate assumption.</p>
+<h2 id="orders">Orders and witnesses</h2>
+<p>The eight digits give the ranks of {{ ledger.symbols|join(", ") }}, in that order.
+Equal digits mean equal cardinals. For example, <a href="#rank-01033023"><span class="rank-digits">01033023</span></a>
+means ℵ₀ = c = L &lt; 𝔠 &lt; χ &lt; d = w = |X|. Here c is cellularity.
+The number of distinct levels strictly between ℵ₀ and 𝔠 is the second digit minus one.</p>
+<form class="profile-controls js-only">
+<label>Rank <input name="code" type="search" placeholder="e.g. 0103" autocomplete="off" size="10"></label>
+<label>Witness <select name="kind"><option value="">Any</option>
+{% for key, name in ledger.assumptions.items() if ledger.statuses[key] %}<option value="{{ key }}">{{ name }}</option>{% endfor %}
+
+</select></label>
+<label>Excluded under <select name="excluded"><option value="">Any</option>
+<option value="ch">CH</option><option value="gch">GCH</option><option value="sch">SCH</option>
+</select></label>
+<label>Intermediate levels <select name="levels"><option value="">Any</option>
+{% for i in range(7) %}<option>{{ i }}</option>{% endfor %}</select></label>
+{% for field in ("left", "right") %}
+{% if field == "right" %}
+<label>Relation <select name="relation"><option value="">Any</option>
+{% for op in ["<","≤","=", "≥",">"] %}<option>{{ op }}</option>{% endfor %}</select></label>
+{% endif %}
+<label>{{ field|capitalize }} <select name="{{ field }}">
+{% for q in ledger.quantities %}<option value="{{ loop.index0 }}"{% if loop.index0 == (3 if field == "left" else 6) %} selected{% endif %}>{{ ledger.symbols[loop.index0] }} · {{ q }}</option>{% endfor %}
+</select></label>
+{% endfor %}
+<button type="reset">Reset</button>
+<output aria-live="polite"></output>
+</form>
+<div class="table-scroll" role="region" aria-labelledby="orders" tabindex="0">
+<table class="detail" id="classic-six">
+<thead><tr><th scope="col">Rank</th><th scope="col">Order</th>
+<th scope="col">Witness and hypotheses</th><th scope="col">Excluded under</th></tr></thead>
+<tbody>
+{% for r in ledger.rows %}
+<tr id="rank-{{ r.rank }}" data-kind="{{ r.status }}" data-excluded="{{ 'ch gch' if r.excluded == 'ch' else r.excluded or '' }}{{ ' sch' if r.excluded_sch else '' }}">
+<th scope="row"><a href="#rank-{{ r.rank }}"><span class="rank-digits">{{ r.rank }}</span></a></th>
+<td>{{ r.order }}</td>
+<td>{{ cf.proof(ns ~ r.witness.theorem, r.witness.construction) }}
+({{ ledger.assumptions[r.status] }}){% if r.problem %}
+<br>{{ problem(r.problem, "Model formalisation" if r.excluded_sch else "ZFC question") }}{% endif %}</td>
+<td>{% if r.excluded %}{% set ex = ledger.exclusions[r.excluded] %}{{ cf.proof(ns ~ ex[1], ex[0]) }}{% if r.excluded_sch %}, {{ cf.proof(ns ~ "not_realised_of_sch", "SCH") }}{% endif %}{% else %}—{% endif %}</td>
+</tr>
+{% endfor %}
+</tbody>
+</table>
+</div>
+{% endblock %}

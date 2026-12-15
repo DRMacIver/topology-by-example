@@ -1,0 +1,18 @@
+problem_id: TBE-OP-8111
+resolution: proved
+date: '2026-12-14'
+contributor: Deklan Webster
+github: deklanw
+agent: Claude Code
+model: Claude Opus 5.5 / GPT-6.3 Astra
+lean_declaration: TopologyByExample.OpenProblems.Solutions.TbeOp8111.curated100Frontier8111
+notes: >-
+  Add to βℕ a point b_A for each finite set A of ultrafilters, a neighbourhood of b_A containing A
+  and every b_B with B ⊆ A. βℕ is an open subspace; b_(A ∪ B) lies in the closures of b_A and b_B,
+  so any two point closures meet and the space is ultraconnected; and an injective sequence
+  converging to a point would have infinitely many terms in βℕ, which is sequentially discrete,
+  giving a contradiction. The proof uses no hypothesis beyond ZFC. Not claimed as new. GPT-6.3 Astra
+  wrote an unreviewed natural-language resolution with an iterated construction adding points for
+  pairs; Claude Opus 5.5 repaired the witness to the one above (one point for each finite set of
+  ultrafilters) and formalized it. Separate Claude Opus 5.5 sessions reviewed the Lean.
+points: 10

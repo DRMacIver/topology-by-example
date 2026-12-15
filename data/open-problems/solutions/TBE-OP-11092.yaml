@@ -1,0 +1,16 @@
+problem_id: TBE-OP-11092
+resolution: proved
+date: '2026-12-14'
+contributor: Deklan Webster
+github: deklanw
+agent: Claude Code
+model: Claude Opus 5.5 / GPT-6.1 Terra
+lean_declaration: TopologyByExample.OpenProblems.Solutions.TbeOp11092.curated100Frontier11092
+notes: >-
+  The rational comb (ℝ × ℚ) ∪ ({0} × ℝ) in the plane is arc connected through its vertical axis. Its
+  rational points form a countable dispersion set: a preconnected set avoiding them has constant
+  abscissa and then constant height. It is the union of countably many closed sets with empty
+  interior (the axis and the horizontal lines), so it is not Baire. The proof uses no hypothesis
+  beyond ZFC. Not claimed as new. GPT-6.1 Terra wrote the natural-language resolution; Claude Opus
+  5.5 reviewed it, wrote the Lean proof, and separate Claude Opus 5.5 sessions reviewed the Lean.
+points: 10

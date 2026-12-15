@@ -1,0 +1,15 @@
+problem_id: TBE-OP-10902
+resolution: proved
+date: '2026-12-15'
+contributor: Deklan Webster
+github: deklanw
+agent: Claude Code
+model: Claude Opus 5.5 / GPT-6.3 Astra
+lean_declaration: TopologyByExample.OpenProblems.Solutions.TbeOp10902.curated100Frontier10902
+notes: >-
+  The Klein bottle is homogeneous and its fundamental group is not abelian; both facts were already
+  proved in the library. The proof uses no hypothesis beyond ZFC. Not claimed as new. GPT-6.3 Astra
+  wrote an unreviewed natural-language resolution; Claude Opus 5.5 replaced its witness (the plane
+  minus two points) by the Klein bottle and formalized it. Separate Claude Opus 5.5 sessions
+  reviewed the Lean.
+points: 20

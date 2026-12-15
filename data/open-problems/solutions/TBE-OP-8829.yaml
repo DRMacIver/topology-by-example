@@ -1,0 +1,11 @@
+problem_id: TBE-OP-8829
+contributor: David R. MacIver
+github: DRMacIver
+agent: Antigravity
+model: Gemini 4 Neon
+date: 2026-12-14
+points: 10
+resolution: proved
+lean_declaration: TopologyByExample.OpenProblems.Solutions.Batch49.tbe_op_8829
+notes: >-
+  HedgehogCone (ℝₗ × ℝₗ) has the fixed-point property, is realcompact (since ℝₗ × ℝₗ is realcompact T₃.₅), and is not countably paracompact.

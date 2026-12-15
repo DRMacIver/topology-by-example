@@ -1150,3 +1150,38 @@ with `sparse_studies.regenerate_bundle`, supplying the existing bundle generator
 to preserve proof-index order and any explicit import plan. Compare the three
 generated sources and both manifest copies; do not add a second maintained recipe
 table. Neither a manifest status nor an import plan establishes proof validity.
+
+## Cardinal functions
+
+`cardinals.yaml` records direct computations. Each item is a five-element list
+`[space, left, relation, right, declaration]`. For example,
+
+```yaml
+- [sorgenfrey-line, networkWeight, '=', c, TopologyByExample.Cardinals.sorgenfrey_networkWeight]
+```
+
+Here `size` is the actual cardinality and `card` is its maximum with ℵ₀.
+The other functions use their identifiers in `TopologyByExample.Cardinals`.
+Constants in `cardinals.CONSTANTS` include `aleph0`, `aleph1`, `c` (the continuum)
+and `power` (two to the continuum). Write each numeral as a quoted string.
+The relations are `=`, `≤` and `<`. A family member denotes its chosen example.
+Only use pseudocharacter with verified T₁. Give the fully qualified name of
+a theorem proving the statement at the space's Lean type. Include its module
+among the cardinal check imports in `content_lean.py` if needed.
+
+The generated CardinalFunctions check verifies these declarations, the binary
+property equivalences and the inequality rules in `cardinals.py`. Regenerate
+using `uv run tools/gen_content_check.py`. Do not repeat values already implied
+by the property profile and comparison rules. In particular, leave an unchecked
+value absent. A serious unsuccessful attempt belongs in the open problems
+catalogue, distinguishing a formalisation gap from a mathematical question.
+
+For a finite space, `finite-cardinals.yaml` also records the five independent
+inputs to its unfloored profile. Each item has the form
+`[space, weight, density, Lindelöf degree, spread, extent, declaration]`.
+These are nonnegative integers. The declaration proves
+`Unfloored.Profile X n w d L s e` for the space's actual type and verified
+size `n`. The remaining values follow from the finite-space theorems.
+The generator checks each projection separately and includes pseudocharacter
+only for T₁ examples. This table uses the same family representatives as the
+ordinary cardinal computations.

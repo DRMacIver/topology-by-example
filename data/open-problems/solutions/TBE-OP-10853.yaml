@@ -1,0 +1,15 @@
+problem_id: TBE-OP-10853
+resolution: disproved
+date: '2026-12-14'
+contributor: Deklan Webster
+github: deklanw
+agent: Claude Code
+model: Claude Opus 5.5 / GPT-6.3 Astra
+lean_declaration: TopologyByExample.OpenProblems.Solutions.TbeOp10853.not_curated100Frontier10853
+notes: >-
+  A hereditarily Lindelöf P-space is locally connected: in an open neighbourhood U of x, the union R
+  of the open sets B ⊆ U with U \ B open and x ∉ B is covered by countably many of them, so U \ R is
+  open, and it is a connected neighbourhood of x. The proof uses no hypothesis beyond ZFC. Not
+  claimed as new. GPT-6.3 Astra wrote an unreviewed natural-language resolution; Claude Opus 5.5
+  formalized it, following Astra's argument. Separate Claude Opus 5.5 sessions reviewed the Lean.
+points: 10

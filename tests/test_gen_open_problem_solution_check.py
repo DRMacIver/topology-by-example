@@ -98,6 +98,16 @@ def test_equivalence_awards_check_the_iff_with_its_polarity():
     assert "import TopologyByExample.Axioms.Independence.PFA" in text
 
 
+def test_model_questions_refuse_the_opposite_side_and_equivalences():
+    named = _record("literature_resolution", "F.c", side="consistent_not", model_question="consistent_not")
+    assert named.refusal == "" and "#guard false" not in gen.render_check_lines(named)
+    assert "∃ H : Prop, (H → ¬ Cat.P)" in "\n".join(gen.render_check_lines(named))
+    for r in (_record("literature_resolution", "F.c", side="consistent", model_question="consistent_not"),
+              _record("equivalent", other="Cat.Q", model_question="consistent"),
+              _record("equivalent", other="Cat.Q", other_model_question="consistent")):
+        assert r.refusal and gen.render_check_lines(r)[-1] == "#guard false"
+
+
 def test_orphan_report_finds_unawarded_statements(tmp_path):
     import json
 

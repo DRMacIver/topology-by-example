@@ -9,12 +9,16 @@ public import TopologyByExample.Prelude
 public import TopologyByExample.Axioms.BinarySouslinTree
 public import TopologyByExample.Axioms.Diamond
 public import TopologyByExample.Axioms.TowerNumber
+public import TopologyByExample.Cardinals.Sizes
+public import TopologyByExample.ForbiddenTriples.Cardinals
+public import TopologyByExample.ForbiddenTriples.LocalCharts
 public import TopologyByExample.Operators.ClosedExtension
 public import TopologyByExample.Operators.CofinitePoint
 public import TopologyByExample.Operators.CoreOnePointTransfers
 public import TopologyByExample.Operators.CorePowerTransfers
 public import TopologyByExample.Operators.CountablePower
 public import TopologyByExample.Operators.DuplicateTransfers
+public import TopologyByExample.Operators.HedgehogCone
 public import TopologyByExample.Operators.OnePoint
 public import TopologyByExample.Operators.OpenExtension
 public import TopologyByExample.Operators.PointwiseFunctionSpace
@@ -59,6 +63,7 @@ public import TopologyByExample.Spaces.CompactHausdorffHighWeightSpaces
 public import TopologyByExample.Spaces.ConcentricCircles
 public import TopologyByExample.Spaces.CountableCoreExampleBranches
 public import TopologyByExample.Spaces.CountableCoreProfile
+public import TopologyByExample.Spaces.CountableDenseExtensionBingExampleH
 public import TopologyByExample.Spaces.DeletedDiameter
 public import TopologyByExample.Spaces.DeletedOrdinalProperties
 public import TopologyByExample.Spaces.DeletedOrdinalSquare
@@ -150,6 +155,7 @@ public import TopologyByExample.Theorems.ArcConnectedness
 public import TopologyByExample.Theorems.ArcTransfers
 public import TopologyByExample.Theorems.BaloghCantorBouquetMainClosures
 public import TopologyByExample.Theorems.BingSupport
+public import TopologyByExample.Theorems.BlockPermutations
 public import TopologyByExample.Theorems.BoundedClosedHausdorff
 public import TopologyByExample.Theorems.BoundedMetricExamples
 public import TopologyByExample.Theorems.BouquetClassicalProfiles
@@ -172,6 +178,7 @@ public import TopologyByExample.Theorems.CompactHausdorffBatch3Harvest
 public import TopologyByExample.Theorems.CompactHausdorffExamples
 public import TopologyByExample.Theorems.CompactHausdorffProperties
 public import TopologyByExample.Theorems.CompactPathlessCone
+public import TopologyByExample.Theorems.CompactTests
 public import TopologyByExample.Theorems.CompactnessVariants
 public import TopologyByExample.Theorems.CompleteProperties
 public import TopologyByExample.Theorems.CompletelyNormalCoherent
@@ -228,6 +235,7 @@ public import TopologyByExample.Theorems.IntervalGaps
 public import TopologyByExample.Theorems.KappaDowker.Basic
 public import TopologyByExample.Theorems.KappaDowker.Cardinals
 public import TopologyByExample.Theorems.KappaDowker.Normal
+public import TopologyByExample.Theorems.Lawrence.PressingDown
 public import TopologyByExample.Theorems.LinesWithOrigins
 public import TopologyByExample.Theorems.LinkedFilterRecursion
 public import TopologyByExample.Theorems.LocalMoreObstructions
@@ -266,6 +274,7 @@ public import TopologyByExample.Theorems.PSpaces
 public import TopologyByExample.Theorems.PSpacesPermanence
 public import TopologyByExample.Theorems.ParaIsolated
 public import TopologyByExample.Theorems.Paracompactness
+public import TopologyByExample.Theorems.PiBases
 public import TopologyByExample.Theorems.PlankDiscreteEdges
 public import TopologyByExample.Theorems.PointGames
 public import TopologyByExample.Theorems.PolishBiconnectedDispersion
@@ -440,6 +449,9 @@ example : (Cardinal.continuum.{0} = Cardinal.aleph 1) → (TopologyByExample.Con
 -- Case 2 of cantor-cube-omega-one/contains-beta-nat: ~ch → contains-beta-nat = false
 example : (¬(Cardinal.continuum.{0} = Cardinal.aleph 1)) → (¬(TopologyByExample.ContainsBetaNat TopologyByExample.CantorCubeOmegaOne.Space)) :=
     TopologyByExample.CantorCubeOmegaOne.not_containsBetaNat_of_ne_ch
+-- cantor-cube-omega-one: countable-pi-character = false
+example : ¬(TopologyByExample.CountablePiCharacter TopologyByExample.CantorCubeOmegaOne.Space) :=
+    TopologyByExample.ForbiddenTriples.cube_pi
 -- cantor-cube-omega-one: dyadic = true
 example : TopologyByExample.DyadicSpace TopologyByExample.CantorCubeOmegaOne.Space :=
     TopologyByExample.CantorCubeOmegaOne.dyadicSpace
@@ -781,6 +793,35 @@ example : Nonempty TopologyByExample.CompactUltrafilterCantor :=
     inferInstance
 -- Condition nontrivial of compact-ultrafilter-cantor
 example : Nontrivial TopologyByExample.CompactUltrafilterCantor :=
+    inferInstance
+-- countable-dense-extension-bing-example-h
+noncomputable example : TopologicalSpace TopologyByExample.CountableDenseExtensionBingExampleH.Space := inferInstance
+-- countable-dense-extension-bing-example-h: countable-dense-homogeneous = false
+example : ¬(TopologyByExample.CountableDenseHomogeneousSpace TopologyByExample.CountableDenseExtensionBingExampleH.Space) :=
+    TopologyByExample.CountableDenseExtensionBingExampleH.not_countableDenseHomogeneousSpace
+-- countable-dense-extension-bing-example-h: countable-pi-weight = true
+example : TopologyByExample.CountablePiWeight TopologyByExample.CountableDenseExtensionBingExampleH.Space :=
+    TopologyByExample.CountableDenseExtensionBingExampleH.countablePiWeight
+-- countable-dense-extension-bing-example-h: countable-tightness = false
+example : ¬(TopologyByExample.CountablyTightSpace TopologyByExample.CountableDenseExtensionBingExampleH.Space) :=
+    TopologyByExample.CountableDenseExtensionBingExampleH.not_countablyTightSpace
+-- countable-dense-extension-bing-example-h: gdelta-space = true
+example : TopologyByExample.GDeltaSpace TopologyByExample.CountableDenseExtensionBingExampleH.Space :=
+    TopologyByExample.CountableDenseExtensionBingExampleH.gDeltaSpace
+-- countable-dense-extension-bing-example-h: k2-hausdorff = false
+example : ¬(TopologyByExample.CompactTests.KTwoHausdorff TopologyByExample.CountableDenseExtensionBingExampleH.Space) :=
+    TopologyByExample.CountableDenseExtensionBingExampleH.not_kTwoHausdorff
+-- countable-dense-extension-bing-example-h: kc-space = false
+example : ¬(TopologyByExample.KCSpace TopologyByExample.CountableDenseExtensionBingExampleH.Space) :=
+    TopologyByExample.CountableDenseExtensionBingExampleH.not_kcSpace
+-- countable-dense-extension-bing-example-h: t1 = true
+example : T1Space TopologyByExample.CountableDenseExtensionBingExampleH.Space :=
+    TopologyByExample.CountableDenseExtensionBingExampleH.t1Space
+-- Condition nonempty of countable-dense-extension-bing-example-h
+example : Nonempty TopologyByExample.CountableDenseExtensionBingExampleH.Space :=
+    inferInstance
+-- Condition nontrivial of countable-dense-extension-bing-example-h
+example : Nontrivial TopologyByExample.CountableDenseExtensionBingExampleH.Space :=
     inferInstance
 -- countable-power-novak-space
 noncomputable example : TopologicalSpace (ℕ → TopologyByExample.NovakSpace.Carrier) := inferInstance
@@ -1852,6 +1893,12 @@ noncomputable example : TopologicalSpace (OnePoint Prop) := inferInstance
 -- opc-sierpinski-space: connected = false
 example : ¬(PreconnectedSpace (OnePoint Prop)) :=
     TopologyByExample.CoreOnePointTransfers.not_preconnectedSpace_onePoint_sierpinski
+-- opc-sierpinski-space: at-least-three-points = true
+example : 3 ≤ Cardinal.mk (OnePoint Prop) :=
+    by rw [TopologyByExample.Cardinals.Sizes.onePointSierpinski]
+-- opc-sierpinski-space: at-least-four-points = false
+example : ¬(4 ≤ Cardinal.mk (OnePoint Prop)) :=
+    by rw [TopologyByExample.Cardinals.Sizes.onePointSierpinski]; norm_num
 -- Condition nonempty of opc-sierpinski-space
 example : Nonempty (OnePoint Prop) :=
     inferInstance
@@ -2152,6 +2199,9 @@ example : TopologyByExample.StronglyTwoHomogeneousSpace ℝ :=
 -- real-line: strongly-locally-homogeneous = true
 example : TopologyByExample.StronglyLocallyHomogeneousSpace ℝ :=
     TopologyByExample.HomeoGroups.real_slh
+-- real-line: topological-manifold-with-boundary = true
+example : TopologyByExample.LocalModels.Manifold true ℝ :=
+    TopologyByExample.ForbiddenTriples.real_manifold
 -- real-line: torsion-homeomorphism-group = false
 example : ¬(TopologyByExample.TorsionHomeomorphismGroup ℝ) :=
     TopologyByExample.HomeoGroups.real_not_torsion

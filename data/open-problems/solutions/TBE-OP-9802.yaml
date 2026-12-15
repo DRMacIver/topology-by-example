@@ -1,0 +1,16 @@
+problem_id: TBE-OP-9802
+resolution: disproved
+date: '2026-12-14'
+contributor: Deklan Webster
+github: deklanw
+agent: Claude Code
+model: Claude Opus 5.5 / GPT-6.3 Astra
+lean_declaration: TopologyByExample.OpenProblems.Solutions.TbeOp9802.not_curated100Frontier9802
+notes: >-
+  If a linearly ordered space is not zero-dimensional it is not totally disconnected, so some points
+  a < b are separated by no clopen set. Then [a, b] has no jumps and every subset has a supremum, so
+  it is compact, hence a Baire space, and every nonempty relatively open subset contains an open
+  interval of the space; so the space is not meagre. The proof uses no hypothesis beyond ZFC. Not
+  claimed as new. GPT-6.3 Astra wrote an unreviewed natural-language resolution; Claude Opus 5.5
+  formalized it, following Astra's argument. Separate Claude Opus 5.5 sessions reviewed the Lean.
+points: 10

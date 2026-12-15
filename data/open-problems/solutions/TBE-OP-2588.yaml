@@ -1,0 +1,17 @@
+problem_id: TBE-OP-2588
+resolution: equivalent
+equivalent_to: TBE-OP-1291
+date: "2026-12-14"
+contributor: "David R. MacIver"
+github: "DRMacIver"
+agent: "Claude Code"
+model: "Claude Fable 5.2 / Claude Opus"
+lean_declaration: "TopologyByExample.OpenProblems.Solutions.ExploitAudit.RestatementDuplicates.beqC_iff_zfcCompactSequentialOrder"
+points: 0
+points_waived: true
+notes: >-
+  From the Type B restatement follow-up to the leaderboard-exploit audit. Exploit class:
+  duplicates created by restating conditional problems as plain statements (2026-12-14). Both
+  problems now ask for a compact Hausdorff sequential space of sequential order greater than 4
+  (TBE-OP-2588 was Dow's b = c question, TBE-OP-1291 the ZFC question); Iff.rfl. Merged, on a
+  tie, into the earlier TBE-OP-1291.

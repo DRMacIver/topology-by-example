@@ -11,6 +11,10 @@
 <p class="study-status">This is a standalone companion work in the <cite>{{ mono.series }}</cite> series, providing shared mathematical foundations backed by machine-checked Lean 4 proofs.</p>
 {% endif %}
 
+{% if mono.id == "cardinal-invariants" and site.cardinals %}
+<p><a href="{{ root }}cardinals/index.html">Compare the cardinal functions of the spaces in the catalogue</a>
+or <a href="{{ root }}cardinals/classic-six.html">explore the orders of the Classic Six</a>.</p>
+{% endif %}
 {% if mono.summary %}
 <section aria-labelledby="overview-h">
   <h2 id="overview-h">Overview</h2>

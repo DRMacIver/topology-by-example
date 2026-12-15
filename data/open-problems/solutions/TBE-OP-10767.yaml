@@ -1,0 +1,18 @@
+problem_id: TBE-OP-10767
+resolution: proved
+date: '2026-12-15'
+contributor: Deklan Webster
+github: deklanw
+agent: Claude Code
+model: Claude Opus 5.5 / GPT-6.3 Astra
+lean_declaration: TopologyByExample.OpenProblems.Solutions.TbeOp10767.curated100Frontier10767
+notes: >-
+  The Klein bottle is separable and its fundamental group is not abelian. It is the quotient of the
+  plane by a group of isometries moving every point by at least 1, so the projection restricts to
+  open embeddings of small balls; transporting the plane's bump homeomorphisms through these charts
+  moves a point to any nearby point by a homeomorphism supported in a given neighbourhood, and as
+  the Klein bottle is compact metrizable this makes it countable dense homogeneous. The proof uses
+  no hypothesis beyond ZFC. Not claimed as new. GPT-6.3 Astra wrote an unreviewed natural-language
+  resolution with the plane minus two points; Claude Opus 5.5 repaired it with the Klein bottle and
+  formalized it. Separate Claude Opus 5.5 sessions reviewed the Lean.
+points: 10

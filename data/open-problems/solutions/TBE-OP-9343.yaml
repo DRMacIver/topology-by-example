@@ -1,0 +1,19 @@
+problem_id: TBE-OP-9343
+resolution: proved
+date: '2026-12-14'
+contributor: Deklan Webster
+github: deklanw
+agent: Claude Code
+model: Claude Opus 5.5 / GPT-6.3 Astra
+lean_declaration: TopologyByExample.OpenProblems.Solutions.TbeOp9343.curated100Frontier9343
+notes: >-
+  Pairs (y, k) with y in the Cantor space and k ∈ ω + 1, where a neighbourhood of (y, n), n < ω, is
+  U × {n} together with the points (y', k), y' ∈ U \ {y}, m ≤ k < ω, and a neighbourhood of (y, ω)
+  is U × [m, ω]. Each row is closed with empty interior, so the space is not Baire; a connected set
+  has a single Cantor coordinate, since the projection is continuous, and then a single level, so
+  the space is totally disconnected; and every sequence has a cluster point, in a row it visits
+  infinitely often or at level ω, so it is countably compact. The proof uses no hypothesis beyond
+  ZFC. Not claimed as new. GPT-6.3 Astra wrote an unreviewed natural-language resolution with a
+  different witness (layers over βℕ); Claude Opus 5.5 found the witness above as a repair and
+  formalized it. Separate Claude Opus 5.5 sessions reviewed the Lean.
+points: 10

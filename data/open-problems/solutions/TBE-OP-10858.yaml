@@ -1,0 +1,17 @@
+problem_id: TBE-OP-10858
+resolution: disproved
+date: '2026-12-14'
+contributor: Deklan Webster
+github: deklanw
+agent: Claude Code
+model: Claude Opus 5.5 / GPT-6.3 Astra
+lean_declaration: TopologyByExample.OpenProblems.Solutions.TbeOp10858.not_curated100Frontier10858
+notes: >-
+  A space with KC square is T₁. A nonempty irreducible closed set S that is paracompact is compact,
+  since a locally finite family of pairwise meeting open sets is finite; its diagonal is then
+  compact, hence closed in the square, so two distinct points of S would have disjoint
+  neighbourhoods meeting S. So S is a point, its own generic point, and the space is sober. The
+  proof uses no hypothesis beyond ZFC. Not claimed as new. GPT-6.3 Astra wrote an unreviewed
+  natural-language resolution; Claude Opus 5.5 formalized it, following Astra's argument. Separate
+  Claude Opus 5.5 sessions reviewed the Lean.
+points: 10

@@ -10,12 +10,15 @@ public import TopologyByExample.Axioms.BinarySouslinTree
 public import TopologyByExample.Axioms.Diamond
 public import TopologyByExample.Axioms.SetTheoryFoundation
 public import TopologyByExample.Axioms.TowerNumber
+public import TopologyByExample.Cardinals.Sizes
+public import TopologyByExample.ForbiddenTriples.LocalCharts
 public import TopologyByExample.Operators.ClosedExtension
 public import TopologyByExample.Operators.CofinitePoint
 public import TopologyByExample.Operators.CofiniteRefinement
 public import TopologyByExample.Operators.CoreExtensionTransfers
 public import TopologyByExample.Operators.CoreOnePointTransfers
 public import TopologyByExample.Operators.CountablePower
+public import TopologyByExample.Operators.HedgehogCone
 public import TopologyByExample.Operators.OnePoint
 public import TopologyByExample.Operators.OpenExtension
 public import TopologyByExample.Operators.PointwiseFunctionSpace
@@ -63,6 +66,7 @@ public import TopologyByExample.Spaces.CountableCofinalityTopology
 public import TopologyByExample.Spaces.CountableCoreExampleBranches
 public import TopologyByExample.Spaces.CountableCoreProfile
 public import TopologyByExample.Spaces.CountableSubsetsOmegaOne
+public import TopologyByExample.Spaces.CountableWedgeOmegaOnePlusOne
 public import TopologyByExample.Spaces.DeletedOrdinalCompactification
 public import TopologyByExample.Spaces.DeletedOrdinalFunctions
 public import TopologyByExample.Spaces.DeletedOrdinalProperties
@@ -125,6 +129,7 @@ public import TopologyByExample.Theorems.ArcExampleCoverage
 public import TopologyByExample.Theorems.ArcTransfers
 public import TopologyByExample.Theorems.BaloghCantorBouquetMainClosures
 public import TopologyByExample.Theorems.BiconnectedBridgeMainClosures
+public import TopologyByExample.Theorems.BlockPermutations
 public import TopologyByExample.Theorems.BoundedClosedHausdorff
 public import TopologyByExample.Theorems.BridgeClassical
 public import TopologyByExample.Theorems.BridgeClassicalProfiles
@@ -217,6 +222,7 @@ public import TopologyByExample.Theorems.IsolatedMore
 public import TopologyByExample.Theorems.KappaDowker.Basic
 public import TopologyByExample.Theorems.KappaDowker.Cardinals
 public import TopologyByExample.Theorems.KappaDowker.Normal
+public import TopologyByExample.Theorems.Lawrence.PressingDown
 public import TopologyByExample.Theorems.LinesWithOrigins
 public import TopologyByExample.Theorems.LinkedFilterRecursion
 public import TopologyByExample.Theorems.LiphamZfcHarvest
@@ -1143,6 +1149,41 @@ assert_standard_axioms TopologyByExample.BookIllustrations.even_reciprocals
 -- Result countable-successor-ordinal/irrational-cuts: Irrational cuts of the convergent sequence
 noncomputable example := @TopologyByExample.BookConvergentSequence.irrational_cut_clopen
 assert_standard_axioms TopologyByExample.BookConvergentSequence.irrational_cut_clopen
+-- countable-wedge-omega-one-plus-one
+noncomputable example : TopologicalSpace TopologyByExample.CountableWedgeOmegaOne := inferInstance
+-- countable-wedge-omega-one-plus-one: countable-tightness = false
+example : ¬(TopologyByExample.CountablyTightSpace TopologyByExample.CountableWedgeOmegaOne) :=
+    TopologyByExample.CountableWedgeOmegaOne.not_countablyTightSpace
+-- countable-wedge-omega-one-plus-one: k-omega-3-space = true
+example : TopologyByExample.CompactTests.KOmega true TopologyByExample.CountableWedgeOmegaOne :=
+    TopologyByExample.CountableWedgeOmegaOne.kOmegaThree
+-- countable-wedge-omega-one-plus-one: pseudocompact = false
+example : ¬(TopologyByExample.PseudocompactSpace TopologyByExample.CountableWedgeOmegaOne) :=
+    TopologyByExample.CountableWedgeOmegaOne.not_pseudocompactSpace
+-- countable-wedge-omega-one-plus-one: scattered = true
+example : TopologyByExample.ScatteredSpace TopologyByExample.CountableWedgeOmegaOne :=
+    TopologyByExample.CountableWedgeOmegaOne.scatteredSpace
+-- countable-wedge-omega-one-plus-one: separable = false
+example : ¬(TopologicalSpace.SeparableSpace TopologyByExample.CountableWedgeOmegaOne) :=
+    TopologyByExample.CountableWedgeOmegaOne.not_separableSpace
+-- countable-wedge-omega-one-plus-one: strongly-kc = false
+example : ¬(TopologyByExample.StronglyKCSpace TopologyByExample.CountableWedgeOmegaOne) :=
+    TopologyByExample.CountableWedgeOmegaOne.not_stronglyKCSpace
+-- countable-wedge-omega-one-plus-one: weakly-locally-compact = false
+example : ¬(WeaklyLocallyCompactSpace TopologyByExample.CountableWedgeOmegaOne) :=
+    TopologyByExample.CountableWedgeOmegaOne.not_weaklyLocallyCompactSpace
+-- countable-wedge-omega-one-plus-one: well-based = true
+example : TopologyByExample.RadialMore.WellBased TopologyByExample.CountableWedgeOmegaOne :=
+    TopologyByExample.CountableWedgeOmegaOne.wellBased
+-- countable-wedge-omega-one-plus-one: zero-dimensional = true
+example : ZeroDimensionalSpace TopologyByExample.CountableWedgeOmegaOne :=
+    TopologyByExample.CountableWedgeOmegaOne.zeroDimensionalSpace
+-- Condition nonempty of countable-wedge-omega-one-plus-one
+example : Nonempty TopologyByExample.CountableWedgeOmegaOne :=
+    inferInstance
+-- Condition nontrivial of countable-wedge-omega-one-plus-one
+example : Nontrivial TopologyByExample.CountableWedgeOmegaOne :=
+    inferInstance
 -- deleted-ordinal-square
 noncomputable example : TopologicalSpace TopologyByExample.DeletedOrdinalSquare := inferInstance
 -- deleted-ordinal-square: cardinality-at-most-2-to-c = true
@@ -1800,6 +1841,9 @@ noncomputable example : TopologicalSpace (TopologyByExample.OpenExtension (WithT
 -- indiscrete-three-open-extension: biconnected = false
 example : ¬(TopologyByExample.BiconnectedSpace (TopologyByExample.OpenExtension (WithTopology (Fin 3) ⊤))) :=
     TopologyByExample.not_biconnectedSpace_openExtension_indiscreteThree
+-- indiscrete-three-open-extension: at-least-four-points = true
+example : 4 ≤ Cardinal.mk (TopologyByExample.OpenExtension (WithTopology (Fin 3) ⊤)) :=
+    by rw [TopologyByExample.Cardinals.Sizes.indiscreteThreeOpenExtension]
 -- measure-algebra-two-to-c
 noncomputable example : TopologicalSpace TopologyByExample.MeasureAlgebraTwoToC.Space := inferInstance
 -- measure-algebra-two-to-c: cardinality-at-most-2-to-c = false
@@ -2302,6 +2346,9 @@ example : TopologyByExample.RigidSpace Unit :=
 -- one-point-space: subsingleton = true
 example : Subsingleton Unit :=
     inferInstance
+-- one-point-space: topological-manifold-with-boundary = true
+example : TopologyByExample.LocalModels.Manifold true Unit :=
+    TopologyByExample.ForbiddenTriples.point_manifold
 -- Condition nonempty of one-point-space
 example : Nonempty Unit :=
     inferInstance

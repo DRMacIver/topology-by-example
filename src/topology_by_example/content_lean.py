@@ -77,7 +77,9 @@ GENERATOR = "tools/gen_content_check.py"
 SLICE_GENERATED = LEAN_DIR / "TopologyByExample" / "Generated" / "SliceCheck.lean"
 SLICE_GENERATED_MODULE = "TopologyByExample.Generated.SliceCheck"
 #: Hand-written Lean the content may name: every module under these directories is imported.
-HAND_WRITTEN_DIRS = ("Axioms", "Operators", "Spaces", "Theorems")
+# The triple proofs include generated corollaries. Like the hand-written
+# lemmas they use, these are upstream of the canonical content checks.
+HAND_WRITTEN_DIRS = ("Axioms", "Cardinals", "ForbiddenTriples", "Operators", "Spaces", "Theorems")
 #: Mathlib's per-command style linters for hand-written source, switched off in large generated
 #: modules: over thousands of generated declarations they are a large share of elaboration
 #: (``dupNamespace`` rescans every declaration range in the file, so it is quadratic). Generated
@@ -284,7 +286,8 @@ def _hand_written_index(lean_dir: Path = LEAN_DIR):
     # generated files to unrelated space definitions.
     core_instance_mods = {
         mod for mod in has_instance
-        if not mod.startswith("TopologyByExample.Spaces.") and not imports_any_space(mod)
+        if not mod.startswith(("TopologyByExample.Spaces.", "TopologyByExample.Cardinals."))
+        and not imports_any_space(mod)
     }
     # Companion Spaces.* modules that define typeclass instances for spaces declared in
     # another Spaces.* module (e.g. Spaces.WheelAdditionalProperties -> Spaces.WheelWithoutHub)
@@ -993,8 +996,13 @@ def render_content_files(
     if any(ln.startswith("example ") for ln in derived_lines):
         derived_mod = f"{GENERATED_MODULE}.DerivedCases"
         derived_extra: set[str] = set()
-        for sid, sp in c.spaces.items():
-            if sp.lean and sp.lean.get("module") and f"Derived case of {sid}/" in "\n".join(derived_lines):
+        # The proof text can be many megabytes. Index the case headers once.
+        prefix = "-- Derived case of "
+        derived_spaces = {line[len(prefix):].partition("/")[0]
+                          for line in derived_lines if line.startswith(prefix)}
+        for sid in sorted(derived_spaces):
+            sp = c.spaces[sid]
+            if sp.lean and sp.lean.get("module"):
                 derived_extra.add(sp.lean["module"])
                 for arg in sp.args:
                     asp = c.spaces[arg]
@@ -1003,9 +1011,24 @@ def render_content_files(
         shards[derived_mod] = _render_shard_file(
             derived_mod,
             "Machine check of derived independent property cases",
-            ["set_option linter.unreachableTactic false", ""] + derived_lines,
+            # A chain of checked implications can exceed the handwritten declaration limit.
+            ["set_option linter.unreachableTactic false",
+             "set_option linter.longDeclaration false", ""] + derived_lines,
             lean_dir=lean_dir,
             extra_modules=derived_extra,
+        )
+
+    if (c.root / "cardinals.yaml").exists():
+        from .cardinal_lean import checks
+
+        mod = f"{GENERATED_MODULE}.CardinalFunctions"
+        shards[mod] = _render_shard_file(
+            mod, "Cardinal functions, comparisons and computations", checks(c),
+            lean_dir=lean_dir, include_core_instances=False,
+            extra_mathlib=[f"TopologyByExample.Cardinals.{name}" for name in
+                           ("Bases", "Bridges", "CountableExtent", "CountableSpread", "Density",
+                            "FiniteProfileElementary", "FiniteProfileIndiscrete", "FiniteProfileOrders",
+                            "FiniteProfilePresentation", "Qualitative", "Sizes")],
         )
 
     root_imports = "\n".join(f"public import {m}" for m in sorted(shards))

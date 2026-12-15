@@ -1,0 +1,17 @@
+problem_id: TBE-OP-10769
+resolution: proved
+date: '2026-12-15'
+contributor: Deklan Webster
+github: deklanw
+agent: Claude Code
+model: Claude Opus 5.5 / GPT-6.3 Astra
+lean_declaration: TopologyByExample.OpenProblems.Solutions.TbeOp10769.curated100Frontier10769
+notes: >-
+  Over the Knaster–Kuratowski fan with apex p take, for each rational q, the sheet of points (z,
+  q·|z − p|), and let S be their union. It is connected with dispersion point (p, 0), so
+  biconnected; it is a second countable metric space, hence realcompact; and it is the countable
+  union of its closed sheets, which have empty interior, so it is not a Baire space. The proof uses
+  no hypothesis beyond ZFC. Not claimed as new. GPT-6.3 Astra wrote an unreviewed natural-language
+  resolution; Claude Opus 5.5 formalized it, following Astra's witness. Separate Claude Opus 5.5
+  sessions reviewed the Lean.
+points: 10

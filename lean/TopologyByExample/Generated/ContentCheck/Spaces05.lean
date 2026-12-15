@@ -8,9 +8,13 @@ module
 public import TopologyByExample.Prelude
 public import TopologyByExample.Axioms.Diamond
 public import TopologyByExample.Axioms.TowerNumber
+public import TopologyByExample.Cardinals.Bridges
+public import TopologyByExample.Cardinals.Density
+public import TopologyByExample.Cardinals.Sizes
 public import TopologyByExample.Operators.ClosedExtension
 public import TopologyByExample.Operators.CoreExtensionTransfers
 public import TopologyByExample.Operators.CountablePower
+public import TopologyByExample.Operators.HedgehogCone
 public import TopologyByExample.Operators.OnePoint
 public import TopologyByExample.Operators.OpenExtension
 public import TopologyByExample.Operators.PointwiseFunctionSpace
@@ -107,6 +111,8 @@ public import TopologyByExample.Spaces.SorgenfreyHomogeneous
 public import TopologyByExample.Spaces.SorgenfreyLine
 public import TopologyByExample.Spaces.SorgenfreyPlane
 public import TopologyByExample.Spaces.SparseGapGrid
+public import TopologyByExample.Spaces.SpecialLuzinMenger
+public import TopologyByExample.Spaces.SpecialLuzinSpace
 public import TopologyByExample.Spaces.Sphere
 public import TopologyByExample.Spaces.SplitIntervalPseudoArc
 public import TopologyByExample.Spaces.StationaryStaircase
@@ -120,6 +126,7 @@ public import TopologyByExample.Theorems.AlexandrovSpaces
 public import TopologyByExample.Theorems.AlphaProperties
 public import TopologyByExample.Theorems.ArcConnectedness
 public import TopologyByExample.Theorems.ArcTransfers
+public import TopologyByExample.Theorems.BlockPermutations
 public import TopologyByExample.Theorems.BoundedClosedHausdorff
 public import TopologyByExample.Theorems.BouquetClassical
 public import TopologyByExample.Theorems.BouquetClassicalProfiles
@@ -202,6 +209,7 @@ public import TopologyByExample.Theorems.KCSquareAttachments
 public import TopologyByExample.Theorems.KappaDowker.Basic
 public import TopologyByExample.Theorems.KappaDowker.Cardinals
 public import TopologyByExample.Theorems.KappaDowker.Normal
+public import TopologyByExample.Theorems.Lawrence.PressingDown
 public import TopologyByExample.Theorems.LinesWithOrigins
 public import TopologyByExample.Theorems.LinkedFilterRecursion
 public import TopologyByExample.Theorems.LocalMorePlanks
@@ -1638,6 +1646,9 @@ noncomputable example : TopologicalSpace (TopologyByExample.ClosedExtension (Wit
 -- indiscrete-three-closed-extension: biconnected = false
 example : ¬(TopologyByExample.BiconnectedSpace (TopologyByExample.ClosedExtension (WithTopology (Fin 3) ⊤))) :=
     TopologyByExample.not_biconnectedSpace_closedExtension_indiscreteThree
+-- indiscrete-three-closed-extension: at-least-four-points = true
+example : 4 ≤ Cardinal.mk (TopologyByExample.ClosedExtension (WithTopology (Fin 3) ⊤)) :=
+    by rw [TopologyByExample.Cardinals.Sizes.indiscreteThreeClosedExtension]
 -- integer-broom
 noncomputable example : TopologicalSpace TopologyByExample.IntegerBroom := inferInstance
 -- integer-broom: biconnected = false
@@ -2218,6 +2229,9 @@ example : ¬(T1Space TopologyByExample.SierpinskiCube) :=
 -- sierpinski-cube: ultraconnected = true
 example : TopologyByExample.UltraconnectedSpace TopologyByExample.SierpinskiCube :=
     TopologyByExample.SierpinskiCube.ultraconnectedSpace
+-- sierpinski-cube: at-least-four-points = true
+example : 4 ≤ Cardinal.mk TopologyByExample.SierpinskiCube :=
+    by rw [TopologyByExample.Cardinals.Sizes.sierpinskiCube]; norm_num
 -- Condition nonempty of sierpinski-cube
 example : Nonempty TopologyByExample.SierpinskiCube :=
     inferInstance
@@ -2292,6 +2306,9 @@ example : T2Space TopologyByExample.SorgenfreyLine :=
 -- sorgenfrey-line: zero-dimensional = true
 example : ZeroDimensionalSpace TopologyByExample.SorgenfreyLine :=
     TopologyByExample.SorgenfreyLine.instZeroDimensionalSpace
+-- sorgenfrey-line: hereditarily-separable = true
+example : TopologyByExample.HereditarilySeparableSpace TopologyByExample.SorgenfreyLine :=
+    TopologyByExample.Cardinals.hereditaryDensity_countable_iff.mp (TopologyByExample.Cardinals.sorgenfrey_hereditaryDensity)
 -- Result sorgenfrey-line/finer-than-euclidean: The topology is finer than the Euclidean topology
 noncomputable example := @TopologyByExample.SorgenfreyLine.continuous_toReal
 assert_standard_axioms TopologyByExample.SorgenfreyLine.continuous_toReal
@@ -2357,6 +2374,11 @@ example : ¬(TopologyByExample.UniqueSequentialLimitsSpace TopologyByExample.Spa
 -- sparse-gap-grid: weakly-locally-compact = false
 example : ¬(WeaklyLocallyCompactSpace TopologyByExample.Spaces.SparseGapGrid.X) :=
     TopologyByExample.Theorems.MediumCluster9MainClosures.sparseGapGrid_not_weaklyLocallyCompactSpace
+-- special-luzin-square
+noncomputable example (required_pos_ch : Cardinal.continuum.{0} = Cardinal.aleph 1) : TopologicalSpace (TopologyByExample.SpecialLuzinSpace × TopologyByExample.SpecialLuzinSpace) := inferInstance
+-- special-luzin-square: menger = false
+example (required_pos_ch : Cardinal.continuum.{0} = Cardinal.aleph 1) : ¬(TopologyByExample.CoverGames.Wins .point .fin .sequence (TopologyByExample.SpecialLuzinSpace × TopologyByExample.SpecialLuzinSpace)) :=
+    TopologyByExample.ForbiddenTriples.special_luzin_square_not_menger required_pos_ch
 -- sphere-cross-rp3
 noncomputable example : TopologicalSpace (TopologyByExample.EuclSphere 2 × TopologyByExample.RealProjectiveThreeSpace) := inferInstance
 -- sphere-cross-rp3: euler-characteristic-zero = true
