@@ -5,10 +5,10 @@ Authors: David R. MacIver
 -/
 module
 
-meta import TopologyByExample.Cardinals.LargePowerSingularSCH
-meta import TopologyByExample.Cardinals.PlateauCoverage
-public import TopologyByExample.Cardinals.LargePowerSingularSCH
-public import TopologyByExample.Cardinals.PlateauCoverage
+meta import TopologyByExample.Cardinals.LargePowerSingularObstructions
+meta import TopologyByExample.Cardinals.SpectrumLists
+public import TopologyByExample.Cardinals.LargePowerSingularObstructions
+public import TopologyByExample.Cardinals.SpectrumLists
 
 /-!
 # Classic Six profiles for the site and monograph
@@ -726,4 +726,30 @@ run_cmd do
   "0312554503125546031264560312645703126465031265460312654703134235031352460314524603146257",
   "0322413503224145032251450322514603234135032351460324514603246157041253460412535604126356",
   "041263570413524604135256041362560413625704235146042351560423615604236157"] do
+    throwError "Stale rank list. Run tools/RankExport.lean to regenerate."
+run_cmd do
+  unless profileDigits peakApexRanks == String.join [
+  "0100303202004143020140430211404303125054"] do
+    throwError "Stale rank list. Run tools/RankExport.lean to regenerate."
+run_cmd do
+  unless profileDigits peakConeRanks == String.join [
+  "010330240103402401034025"] do
+    throwError "Stale rank list. Run tools/RankExport.lean to regenerate."
+run_cmd do
+  unless profileDigits Coverage.singularGaps == String.join [
+  "0112210301122203011231030112320301123303011332030113320401134204012221030122310301233103",
+  "0123310401233204012333040123410401234204012343040123440401244304012443050124530501333204",
+  "0133420401344204013442050134520502133103021331040213320302133204021333030213330402134104",
+  "0213420402134304021344040214430402144305021453050223310302233104022341040233310302333104",
+  "02334104023441040234410502345105031442040314420503145205032441040324410503245105"] do
+    throwError "Stale rank list. Run tools/RankExport.lean to regenerate."
+run_cmd do
+  unless profileDigits Coverage.singleSuccObstructions == String.join [
+  "0112310401123204011233040112430401134205012231040122320401223304012243040123410501234205",
+  "0123430501234405012354050124530601334205013452060213410502134205021343050213440502135405",
+  "021453060223410502334105023451060314520603245106"] do
+    throwError "Stale rank list. Run tools/RankExport.lean to regenerate."
+run_cmd do
+  unless profileDigits Coverage.doubleSuccObstructions == String.join [
+  "01124305012243050123540602135406"] do
     throwError "Stale rank list. Run tools/RankExport.lean to regenerate."

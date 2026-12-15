@@ -1,0 +1,18 @@
+problem_id: TBE-OP-10374
+resolution: proved
+date: '2026-12-15'
+contributor: Deklan Webster
+github: deklanw
+agent: Claude Code
+model: Claude Opus 5.5 / GPT-6.3 Astra
+lean_declaration: TopologyByExample.OpenProblems.Solutions.TbeOp10374.curated100Frontier10374
+notes: >-
+  A compact space is locally relatively compact. The finite subsets of ℕ × ℕ under symmetric
+  difference, with closed subbasis the translates of {∅} and of the arm tails {∅} ∪ {{(i, j)} : j ≥
+  n}, form a compact homogeneous space (by Alexander's subbasis theorem and translation invariance)
+  that is not core-compact, since no neighbourhood of {(0, 0)} is way below the complement of {∅}.
+  The proof uses no hypothesis beyond ZFC. Not claimed as new. GPT-6.3 Astra wrote an unreviewed
+  natural-language resolution; Claude Opus 5.5 formalized it with a different witness, the compact
+  homogeneous space that is not core-compact found for TBE-OP-9518, whose formalization is included
+  here. Separate Claude Opus 5.5 sessions reviewed the Lean.
+points: 10

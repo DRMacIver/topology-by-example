@@ -1,0 +1,17 @@
+problem_id: TBE-OP-10570
+resolution: proved
+date: '2026-12-15'
+contributor: Deklan Webster
+github: deklanw
+agent: Claude Code
+model: Claude Opus 5.5 / GPT-6.3 Astra
+lean_declaration: TopologyByExample.OpenProblems.Solutions.TbeOp10570.curated100Frontier10570
+notes: >-
+  The disjoint sum of βℕ and ℕ in which a set is open when its trace on βℕ is open and, if it is
+  nonempty, its trace on ℕ is cofinite. It contains βℕ; any two nonempty open sets meet, so every
+  open set is connected and the space is locally connected; and by Sierpiński's theorem a path lies
+  in βℕ or in a single point of ℕ, so it is constant, and the space is totally path disconnected.
+  The proof uses no hypothesis beyond ZFC. Not claimed as new. GPT-6.3 Astra wrote an unreviewed
+  natural-language resolution with a construction inside a cube; Claude Opus 5.5 repaired it with
+  the witness above and formalized it. Separate Claude Opus 5.5 sessions reviewed the Lean.
+points: 10

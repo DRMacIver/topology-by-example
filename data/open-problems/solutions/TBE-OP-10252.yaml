@@ -1,0 +1,21 @@
+problem_id: TBE-OP-10252
+resolution: proved
+date: '2026-12-15'
+contributor: Deklan Webster
+github: deklanw
+agent: Claude Code
+model: Claude Opus 5.5 / GPT-6.3 Astra
+lean_declaration: TopologyByExample.OpenProblems.Solutions.TbeOp10252.curated100Frontier10252
+notes: >-
+  Split the real line into the countable dense levels ℚ + (k + 1)√2, k ≥ 0, and level 0, the rest,
+  and take the real line with the topology whose basic neighbourhoods of x are the usual intervals
+  around x minus a set not containing x with countable closure, restricted to points of level at
+  most that of x. It is sequentially discrete and hereditarily separable, level by level; the sets
+  of points of level at most n form a countable open cover, and by the Baire category theorem some
+  point of level 0 lies in members of any open refinement around points of every level, so no
+  refinement is point-finite and the space is not countably metacompact. The proof uses no
+  hypothesis beyond ZFC. Not claimed as new. GPT-6.3 Astra wrote an unreviewed natural-language
+  resolution; Claude Opus 5.5 formalized it, following Astra's layered refined line, with the
+  refined topology above (Astra deleted only ranges of convergent sequences) and the levels ℚ + (k +
+  1)√2. Separate Claude Opus 5.5 sessions reviewed the Lean.
+points: 10

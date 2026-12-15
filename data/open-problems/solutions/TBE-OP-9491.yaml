@@ -1,0 +1,19 @@
+problem_id: TBE-OP-9491
+resolution: proved
+date: '2026-12-15'
+contributor: Deklan Webster
+github: deklanw
+agent: Claude Code
+model: Claude Opus 5.5 / GPT-6.3 Astra
+lean_declaration: TopologyByExample.OpenProblems.Solutions.TbeOp9491.curated100Frontier9491
+notes: >-
+  With E the complete Erdős space and p its point at infinity, the subspace of E × ℝ of the points
+  (e, dist(e, p) q) with q rational: closed copies of E through (p, 0), one for each rational q, so
+  the space is connected. Away from (p, 0) two continuous maps with totally disconnected targets
+  separate points, so (p, 0) is a dispersion point; each copy is closed with empty interior, so the
+  space is meagre; and it is a separable metric space of cardinality at most 𝔠, hence realcompact.
+  The proof uses no hypothesis beyond ZFC. Not claimed as new. GPT-6.3 Astra wrote an unreviewed
+  natural-language resolution; Claude Opus 5.5 formalized it, simplifying Astra's wedge of ℚ-many
+  copies of complete Erdős space to the subspace above of E × ℝ, which avoids the quotient. Separate
+  Claude Opus 5.5 sessions reviewed the Lean.
+points: 10

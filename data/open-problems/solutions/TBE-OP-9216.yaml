@@ -1,0 +1,17 @@
+problem_id: TBE-OP-9216
+resolution: proved
+date: '2026-12-15'
+contributor: Deklan Webster
+github: deklanw
+agent: Claude Code
+model: Claude Opus 5.5 / GPT-6.3 Astra
+lean_declaration: TopologyByExample.OpenProblems.Solutions.TbeOp9216.curated100Frontier9216
+notes: >-
+  The lexicographic product ω₁ × ℚ with the lower sets open. Every nonempty set has a countable
+  coinitial, hence dense, part, so the space is hereditarily separable; the open initial segments
+  have no countable subcover; and an automorphism of an initial segment, a countable dense linear
+  order without endpoints, extended by the identity, moves any point to any other, so the space is
+  homogeneous. The proof uses no hypothesis beyond ZFC. Not claimed as new. GPT-6.3 Astra wrote an
+  unreviewed natural-language resolution; Claude Opus 5.5 formalized it, following Astra's witness,
+  with a different homogeneity argument. Separate Claude Opus 5.5 sessions reviewed the Lean.
+points: 10

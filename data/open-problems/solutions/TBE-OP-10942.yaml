@@ -1,0 +1,18 @@
+problem_id: TBE-OP-10942
+resolution: proved
+date: '2026-12-15'
+contributor: Deklan Webster
+github: deklanw
+agent: Claude Code
+model: Claude Opus 5.5 / GPT-6.3 Astra
+lean_declaration: TopologyByExample.OpenProblems.Solutions.TbeOp10942.curated100Frontier10942
+notes: >-
+  A free ultrafilter F on a set of cardinality 2^2^𝔠, with the members of F and the empty set as
+  open sets. The space is T₁ and any two nonempty open sets meet, so it is irreducible with no
+  generic point and not sober; it is connected, and a subset outside F is discrete in itself, so the
+  space is biconnected; and a T₀ space with a base B has at most 2^#B points, so its weight exceeds
+  𝔠. The proof uses no hypothesis beyond ZFC. Not claimed as new. GPT-6.3 Astra wrote an unreviewed
+  natural-language resolution with a free uniform ultrafilter on a set of size 2^𝔠, which does not
+  give weight above 𝔠 through this bound; Claude Opus 5.5 repaired it with a set of size 2^2^𝔠 and
+  formalized it. Separate Claude Opus 5.5 sessions reviewed the Lean.
+points: 10

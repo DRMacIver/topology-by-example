@@ -1,0 +1,18 @@
+problem_id: TBE-OP-10739
+resolution: disproved
+date: '2026-12-15'
+contributor: Deklan Webster
+github: deklanw
+agent: Claude Code
+model: Claude Opus 5.5 / GPT-6.3 Astra
+lean_declaration: TopologyByExample.OpenProblems.Solutions.TbeOp10739.not_curated100Frontier10739
+notes: >-
+  A completely normal Noetherian space is radial: for x in the closure of A, take an open
+  neighbourhood U₀ of x with closure (A ∩ U₀) minimal; either a point b of A ∩ U₀ has x in the
+  closure of {b}, or complete normality makes the closures of the points of A ∩ U₀ a chain,
+  well-ordered by the descending chain condition, which gives a well-ordered subset of A converging
+  to x. The proof uses no hypothesis beyond ZFC. Not claimed as new. GPT-6.3 Astra wrote an
+  unreviewed natural-language resolution; Claude Opus 5.5 formalized it, following Astra's verdict
+  with a simpler argument (a minimal closure by the descending chain condition instead of
+  irreducible components). Separate Claude Opus 5.5 sessions reviewed the Lean.
+points: 10

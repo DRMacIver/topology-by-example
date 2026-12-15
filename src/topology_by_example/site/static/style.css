@@ -952,9 +952,12 @@ table.op-table td { padding: 0.5rem 0.65rem; border-bottom: 1px solid var(--rule
 :is(.cardinal-controls, .profile-controls) select, :is(.cardinal-controls, .profile-controls) input { display: block; max-width: 100%; padding: .35rem; }
 :is(.cardinal-controls, .profile-controls) output { margin-inline-start: .7rem; }
 .rank-digits { font-variant-numeric: tabular-nums; }
-#cardinal-grid td { white-space: nowrap; }
-#cardinal-grid th:first-child { position: sticky; left: 0; background: var(--surface); min-width: 10rem;
+.cardinal-grid td { white-space: nowrap; }
+.cardinal-grid th:first-child { position: sticky; left: 0; background: var(--surface); min-width: 10rem;
   max-width: 35vw; overflow-wrap: anywhere; }
-#cardinal-grid tr[hidden] { display: none; }
-#cardinal-grid .chosen { background-color: var(--surface); font-weight: bold; }
+.cardinal-grid tr[hidden] { display: none; }
+.cardinal-grid .chosen { background-color: var(--surface); font-weight: bold; }
 .cardinal-values td:nth-child(2) { min-width: 7rem; }
+
+#finite-test input { width: 6.5rem; }
+#finite-test output { display: block; margin: .6rem 0; }

@@ -40,11 +40,11 @@ public abbrev Label := Option (Free × ℕ)
 /-- Wilansky's US space whose one-point compactification fails unique sequential limits. -/
 public abbrev Space := ℕ ⊕ Label
 /-- Natural-number point in Wilansky space. -/
-public def nat : ℕ → Space := Sum.inl
+@[expose] public def nat : ℕ → Space := Sum.inl
 /-- Limit point in Wilansky space. -/
-public def tip : Label → Space := Sum.inr
+@[expose] public def tip : Label → Space := Sum.inr
 /-- Trace filter on `ℕ` associated to each limit point. -/
-public def traceFilter : Label → Filter ℕ
+@[expose] public def traceFilter : Label → Filter ℕ
   | none => cofinite
   | some (u, _) => u.val
 
@@ -146,7 +146,7 @@ public theorem unique : UniqueSequentialLimitsSpace Space := by
         | none => exact hab rfl
         | some p => exact no_sequence p.1 f (ht _ hb)
 
-private theorem finite_trace {K : Set Space} (hc : IsClosed K) (hk : IsCompact K) :
+theorem finite_trace {K : Set Space} (hc : IsClosed K) (hk : IsCompact K) :
     (nat ⁻¹' K).Finite := by
   classical
   by_contra h

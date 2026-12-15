@@ -1,0 +1,19 @@
+problem_id: TBE-OP-9859
+resolution: disproved
+date: '2026-12-15'
+contributor: Deklan Webster
+github: deklanw
+agent: Claude Code
+model: Claude Opus 5.5 / GPT-6.3 Astra
+lean_declaration: TopologyByExample.OpenProblems.Solutions.TbeOp9859.not_curated100Frontier9859
+notes: >-
+  A space with unique sequential limits and a countable dispersion set is well-filtered. If a
+  filtered family of compact saturated sets had its intersection inside an open set U but no member
+  inside U, a minimal closed set outside U meeting every member would be irreducible; it cannot be
+  the closure of a point, so it meets some member in a countable compact set. Countable compact sets
+  are sequentially compact, and a convergent subsequence of points chosen from the decreasing
+  members has a limit lying in every member, which the enumeration rules out. The proof uses no
+  hypothesis beyond ZFC. Not claimed as new. GPT-6.3 Astra wrote an unreviewed natural-language
+  resolution; Claude Opus 5.5 formalized it, following Astra's argument. Separate Claude Opus 5.5
+  sessions reviewed the Lean.
+points: 10

@@ -8,8 +8,10 @@ public import TopologyByExample.Prelude
 public import TopologyByExample.Slices.HomeomorphismGroups.WitnessCore
 import TopologyByExample.Slices.HomeomorphismGroups.WitnessShared01
 import TopologyByExample.Axioms.TowerNumber
+import TopologyByExample.Cardinals.StandardExtraFort
 import TopologyByExample.Operators.ClosedExtension
 import TopologyByExample.Operators.CountablePower
+import TopologyByExample.Operators.HedgehogCone
 import TopologyByExample.Operators.OnePoint
 public import TopologyByExample.Operators.OpenExtension
 import TopologyByExample.Operators.PointwiseFunctionSpace
@@ -31,6 +33,7 @@ public import TopologyByExample.Spaces.RigidDendrite
 import TopologyByExample.Theorems.AlexandrovSpaces
 import TopologyByExample.Theorems.ArcConnectedness
 import TopologyByExample.Theorems.ArcTransfers
+import TopologyByExample.Theorems.BlockPermutations
 import TopologyByExample.Theorems.BoundedClosedHausdorff
 import TopologyByExample.Theorems.CWComplexProperties
 import TopologyByExample.Theorems.CantorBendixsonRank
@@ -79,6 +82,7 @@ import TopologyByExample.Theorems.IntervalGaps
 import TopologyByExample.Theorems.KappaDowker.Basic
 import TopologyByExample.Theorems.KappaDowker.Cardinals
 import TopologyByExample.Theorems.KappaDowker.Normal
+import TopologyByExample.Theorems.Lawrence.PressingDown
 import TopologyByExample.Theorems.LinesWithOrigins
 import TopologyByExample.Theorems.LinkedFilterRecursion
 import TopologyByExample.Theorems.LowerSetTopology
@@ -118,6 +122,7 @@ import TopologyByExample.Theorems.SigmaDiscreteBase
 import TopologyByExample.Theorems.SigmaLocallyFiniteBase
 import TopologyByExample.Theorems.SingularHomologyMayerVietoris
 import TopologyByExample.Theorems.SlitCompletion
+import TopologyByExample.Theorems.SmallCardinalities
 import TopologyByExample.Theorems.SmallCardinalityLargeWeight
 import TopologyByExample.Theorems.SmallClasses
 import TopologyByExample.Theorems.StationaryGraphTail
@@ -381,8 +386,9 @@ private theorem factNX2NQ7RVH2BT : TopologyByExample.StronglyLocallyHomogeneousS
   propLogic2ONNXVYZFURY _ _ factSDAF2PBZ4M5X (fun _ ↦ «conditional_rule.discrete-implies-slh» (X := (TopologyByExample.ThreePointDiscrete)))
 private theorem factA4EXYK4LNHWJ : TopologyByExample.OpenOrbitsSpace TopologyByExample.ThreePointDiscrete :=
   propLogicOVQ5B3QYRHE2 _ _ factNX2NQ7RVH2BT (fun _ ↦ «conditional_rule.slh-implies-open-orbits» (X := (TopologyByExample.ThreePointDiscrete)))
+private theorem factTFE5L26QJBME : 3 ≤ Cardinal.mk TopologyByExample.ThreePointDiscrete := by rw [TopologyByExample.SmallCardinalities.fin_three]
 private theorem factDVV5S4OU5EL6 : ¬(Subsingleton TopologyByExample.ThreePointDiscrete) :=
-  propLogicBTI3WTX5LYSO _ _ factTMBKODIPO373 (fun _ ↦ «conditional_rule.subsingleton-implies-abelian-homeomorphism-group» (X := (TopologyByExample.ThreePointDiscrete)))
+  propLogic5WFBFOOQH3TN _ _ factTFE5L26QJBME (fun h1 ↦ «conditional_rule.at-least-three-points-implies-nontrivial» (X := (TopologyByExample.ThreePointDiscrete)) (h1 := h1))
 private theorem factAFY5EKNV56VH : ¬(TopologyByExample.HomeomorphismFixedPointProperty TopologyByExample.ThreePointDiscrete) :=
   propLogicZZGHTQPGM6GV _ _ _ factSDAF2PBZ4M5X factDVV5S4OU5EL6 (fun _ _ ↦ «conditional_rule.discrete-hfpp-implies-subsingleton» (X := (TopologyByExample.ThreePointDiscrete)))
 private theorem fact3IC7UME24QNE : TopologyByExample.CountableDenseHomogeneousSpace TopologyByExample.ThreePointDiscrete :=
@@ -839,12 +845,9 @@ private theorem factYQOL6BWZH5DF : ¬(TopologicalSpace.MetrizableSpace (spUAWNMO
   propLogic6X4LPGK4BAIJ _ _ _ Shared01.factMSTLCRRLGM5K («conditional_rule.sum-metrizable» (X := (TopologyByExample.FourPointCrown)) (Y := (ℕ)))
 private theorem factD6JWOLGH5IHU : ¬(Finite (spUAWNMOPLS654)) :=
   propLogicFV2LFWBCLOWO _ _ _ Shared01.fact4Z7JRZS7IMMT («conditional_rule.sum-finite» (X := (TopologyByExample.FourPointCrown)) (Y := (ℕ)))
-private theorem factCE5UAIGJQ7HE : ¬(SecondCountableTopology TopologyByExample.FortTwoToC.Space) :=
-  propLogicHSOW4744KAQM _ _ Shared01.fact6DWMH6SKLV7F (fun _ ↦ «conditional_rule.second-countable-implies-weight-at-most-c» (X := (TopologyByExample.FortTwoToC.Space)))
-private theorem factFQKAQDVCYZC7 : ¬(Finite TopologyByExample.FortTwoToC.Space) :=
-  propLogicHSOW4744KAQM _ _ factCE5UAIGJQ7HE (fun _ ↦ «conditional_rule.finite-implies-second-countable» (X := (TopologyByExample.FortTwoToC.Space)))
+private theorem factKDFL6T4CERYX : Cardinal.mk TopologyByExample.FortTwoToC.Space = 2 ^ Cardinal.continuum := TopologyByExample.Cardinals.Standard.fortPower_size
 private theorem factD3EJH3UCDTMI : ¬(TopologyByExample.RigidSpace TopologyByExample.FortTwoToC.Space) :=
-  propLogicHXGCY2TARWSJ _ _ _ Shared01.factSZH3P2X2HONA factFQKAQDVCYZC7 (fun _ _ ↦ «conditional_rule.finitely-many-orbits-rigid-implies-finite» (X := (TopologyByExample.FortTwoToC.Space)))
+  propLogicKPHPOYNN3IM2 _ _ _ Shared01.factSZH3P2X2HONA factKDFL6T4CERYX (fun _ _ ↦ «conditional_rule.finitely-many-orbits-rigid-implies-not-cardinality-2-to-c» (X := (TopologyByExample.FortTwoToC.Space)))
 private theorem factADSQ3CFP56ZK : ¬(TopologyByExample.RigidSpace (sp3CQ4LFQEV3FM)) :=
   propLogicYVBQRYXDBRBZ _ _ _ factD3EJH3UCDTMI («conditional_rule.sum-not-rigid-clauses» (X := (TopologyByExample.FourPointCrown)) (Y := (TopologyByExample.FortTwoToC.Space)))
 private theorem factH3MYETP5T4XP : ¬(TopologyByExample.CountableHomeomorphismGroup TopologyByExample.FortTwoToC.Space) :=
@@ -855,6 +858,10 @@ private theorem factMMB764AMWWOA : ¬(TopologyByExample.FiniteHomeomorphismGroup
   propLogicYVBQRYXDBRBZ _ _ _ factKM2SIBZ3R2ZI («conditional_rule.sum-finite-homeo-reflects» (X := (TopologyByExample.FourPointCrown)) (Y := (TopologyByExample.FortTwoToC.Space)))
 private theorem factBZGN2V7K7E35 : ¬(TopologyByExample.CountableHomeomorphismGroup (sp3CQ4LFQEV3FM)) :=
   propLogicYVBQRYXDBRBZ _ _ _ factH3MYETP5T4XP («conditional_rule.sum-countable-homeo-reflects» (X := (TopologyByExample.FourPointCrown)) (Y := (TopologyByExample.FortTwoToC.Space)))
+private theorem factCE5UAIGJQ7HE : ¬(SecondCountableTopology TopologyByExample.FortTwoToC.Space) :=
+  propLogicHSOW4744KAQM _ _ Shared01.fact6DWMH6SKLV7F (fun _ ↦ «conditional_rule.second-countable-implies-weight-at-most-c» (X := (TopologyByExample.FortTwoToC.Space)))
+private theorem factFQKAQDVCYZC7 : ¬(Finite TopologyByExample.FortTwoToC.Space) :=
+  propLogicHSOW4744KAQM _ _ factCE5UAIGJQ7HE (fun _ ↦ «conditional_rule.finite-implies-second-countable» (X := (TopologyByExample.FortTwoToC.Space)))
 private theorem factX2S4PLFPWB6H : ¬(TopologyByExample.AbelianHomeomorphismGroup TopologyByExample.FortTwoToC.Space) :=
   propLogicDYFBLI66A5FD _ _ _ _ Shared01.factJNCWB67SN4MT Shared01.factFQRKGSYNHZJO factFQKAQDVCYZC7 (fun _ _ _ ↦ «conditional_rule.scattered-t1-abelian-homeo-implies-finite» (X := (TopologyByExample.FortTwoToC.Space)))
 private theorem fact2R5GVFQHYY3H : ¬(TopologyByExample.AbelianHomeomorphismGroup (sp3CQ4LFQEV3FM)) :=

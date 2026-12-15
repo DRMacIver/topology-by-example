@@ -8,6 +8,18 @@ module
 public import TopologyByExample.Prelude
 public import TopologyByExample.Axioms.Diamond
 public import TopologyByExample.Axioms.TowerNumber
+public import TopologyByExample.Cardinals.Bases
+public import TopologyByExample.Cardinals.Basic
+public import TopologyByExample.Cardinals.Bridges
+public import TopologyByExample.Cardinals.CountableSpread
+public import TopologyByExample.Cardinals.Density
+public import TopologyByExample.Cardinals.Inequalities
+public import TopologyByExample.Cardinals.Sizes
+public import TopologyByExample.Cardinals.StandardExamples
+public import TopologyByExample.Cardinals.StandardNetwork
+public import TopologyByExample.Cardinals.StandardOrdinals
+public import TopologyByExample.Cardinals.StandardStoneValues
+public import TopologyByExample.Cardinals.StandardTail
 public import TopologyByExample.Operators.ClosedExtension
 public import TopologyByExample.Operators.CoreExtensionTransfers
 public import TopologyByExample.Operators.CountablePower
@@ -155,6 +167,7 @@ public import TopologyByExample.Theorems.ConnectednessExtremes
 public import TopologyByExample.Theorems.CountableDimensionObstructions
 public import TopologyByExample.Theorems.CountableDispersionSet
 public import TopologyByExample.Theorems.CountableOrdinalSpaces
+public import TopologyByExample.Theorems.CountableSpread
 public import TopologyByExample.Theorems.CoverGames
 public import TopologyByExample.Theorems.CoverMore
 public import TopologyByExample.Theorems.CozeroComplements
@@ -248,6 +261,7 @@ public import TopologyByExample.Theorems.ParaDirected
 public import TopologyByExample.Theorems.ParaIsolated
 public import TopologyByExample.Theorems.Paracompactness
 public import TopologyByExample.Theorems.PengOffsets
+public import TopologyByExample.Theorems.PiBases
 public import TopologyByExample.Theorems.PointGames
 public import TopologyByExample.Theorems.PolishBiconnectedDispersion
 public import TopologyByExample.Theorems.PolishBiconnectedVL.JumpStrip
@@ -787,6 +801,12 @@ example : ¬(TopologyByExample.TorsionHomeomorphismGroup (TopologyByExample.Coco
 -- cocountable-reals: weight-at-most-c = true
 example : TopologyByExample.WeightAtMostContinuum (TopologyByExample.CocountableTopology ℝ) :=
     TopologyByExample.cocountableReal_weightAtMostContinuum
+-- cocountable-reals: countable-network = false
+example : ¬(TopologyByExample.CountableNetwork (TopologyByExample.CocountableTopology ℝ)) :=
+    mt TopologyByExample.Cardinals.networkWeight_eq_aleph0_iff.mpr (ne_of_gt (lt_of_lt_of_le (lt_of_lt_of_le Cardinal.aleph0_lt_aleph_one TopologyByExample.Cardinals.Standard.aleph_one_le_sepCountable) TopologyByExample.Cardinals.Standard.cocountable_networkWeight.ge))
+-- cocountable-reals: countable-pi-character = false
+example : ¬(TopologyByExample.CountablePiCharacter (TopologyByExample.CocountableTopology ℝ)) :=
+    mt TopologyByExample.Cardinals.piCharacter_eq_aleph0_iff.mpr (ne_of_gt (lt_of_lt_of_le (Cardinal.aleph0_lt_continuum) TopologyByExample.Cardinals.Standard.cocountable_piCharacter))
 -- collapsed-spine
 noncomputable example : TopologicalSpace TopologyByExample.CollapsedSpine.Compactification := inferInstance
 -- collapsed-spine: cardinality-at-most-2-to-c = true
@@ -1087,6 +1107,12 @@ example : WeaklyLocallyCompactSpace TopologyByExample.DeletedTychonoffPlank :=
 -- deleted-tychonoff-plank: well-based = true
 example : TopologyByExample.RadialMore.WellBased TopologyByExample.DeletedTychonoffPlank :=
     TopologyByExample.RadialMore.deletedT
+-- deleted-tychonoff-plank: weight-at-most-c = true
+example : TopologyByExample.WeightAtMostContinuum TopologyByExample.DeletedTychonoffPlank :=
+    TopologyByExample.Cardinals.weight_le_continuum_iff.mp (TopologyByExample.Cardinals.Standard.weight_deletedTychonoffPlank.trans Cardinal.aleph_one_le_continuum)
+-- deleted-tychonoff-plank: countable-pi-character = false
+example : ¬(TopologyByExample.CountablePiCharacter TopologyByExample.DeletedTychonoffPlank) :=
+    mt TopologyByExample.Cardinals.piCharacter_eq_aleph0_iff.mpr (ne_of_gt (lt_of_lt_of_le (Cardinal.aleph0_lt_aleph_one) TopologyByExample.Cardinals.Standard.piCharacter_deletedTychonoffPlank))
 -- Result deleted-tychonoff-plank/not-normal: An open subspace of a compact Hausdorff space that is not normal
 noncomputable example := @TopologyByExample.DeletedTychonoffPlank.isOpen_and_not_normalSpace
 assert_standard_axioms TopologyByExample.DeletedTychonoffPlank.isOpen_and_not_normalSpace
@@ -1644,6 +1670,9 @@ noncomputable example : TopologicalSpace (TopologyByExample.ClosedExtension (Wit
 -- indiscrete-three-closed-extension: biconnected = false
 example : ¬(TopologyByExample.BiconnectedSpace (TopologyByExample.ClosedExtension (WithTopology (Fin 3) ⊤))) :=
     TopologyByExample.not_biconnectedSpace_closedExtension_indiscreteThree
+-- indiscrete-three-closed-extension: at-least-four-points = true
+example : 4 ≤ Cardinal.mk (TopologyByExample.ClosedExtension (WithTopology (Fin 3) ⊤)) :=
+    by rw [TopologyByExample.Cardinals.Sizes.indiscreteThreeClosedExtension]
 -- integer-broom
 noncomputable example : TopologicalSpace TopologyByExample.IntegerBroom := inferInstance
 -- integer-broom: biconnected = false
@@ -1922,6 +1951,12 @@ example : TopologyByExample.UltraconnectedSpace TopologyByExample.OmegaOneTailKi
 -- omega-one-tail-kirch: weakly-locally-compact = true
 example : WeaklyLocallyCompactSpace TopologyByExample.OmegaOneTailKirch :=
     TopologyByExample.OpenProblems.Solutions.TailSweep.weaklyLocallyCompact
+-- omega-one-tail-kirch: cardinality-aleph-one = true
+example : Cardinal.mk TopologyByExample.OmegaOneTailKirch = Cardinal.aleph 1 :=
+    TopologyByExample.Cardinals.Standard.mk_tail_countable
+-- omega-one-tail-kirch: hereditarily-separable = true
+example : TopologyByExample.HereditarilySeparableSpace TopologyByExample.OmegaOneTailKirch :=
+    TopologyByExample.Cardinals.hereditaryDensity_countable_iff.mp (le_antisymm TopologyByExample.Cardinals.Standard.hereditaryDensity_tail_countable (TopologyByExample.Cardinals.aleph0_le_hereditaryDensity _))
 -- Condition nonempty of omega-one-tail-kirch
 example : Nonempty TopologyByExample.OmegaOneTailKirch :=
     TopologyByExample.OmegaOneTailKirch.nonempty
@@ -2224,6 +2259,9 @@ example : ¬(T1Space TopologyByExample.SierpinskiCube) :=
 -- sierpinski-cube: ultraconnected = true
 example : TopologyByExample.UltraconnectedSpace TopologyByExample.SierpinskiCube :=
     TopologyByExample.SierpinskiCube.ultraconnectedSpace
+-- sierpinski-cube: at-least-four-points = true
+example : 4 ≤ Cardinal.mk TopologyByExample.SierpinskiCube :=
+    by rw [TopologyByExample.Cardinals.Sizes.sierpinskiCube]; norm_num
 -- Condition nonempty of sierpinski-cube
 example : Nonempty TopologyByExample.SierpinskiCube :=
     inferInstance
@@ -2298,6 +2336,9 @@ example : T2Space TopologyByExample.SorgenfreyLine :=
 -- sorgenfrey-line: zero-dimensional = true
 example : ZeroDimensionalSpace TopologyByExample.SorgenfreyLine :=
     TopologyByExample.SorgenfreyLine.instZeroDimensionalSpace
+-- sorgenfrey-line: hereditarily-separable = true
+example : TopologyByExample.HereditarilySeparableSpace TopologyByExample.SorgenfreyLine :=
+    TopologyByExample.Cardinals.hereditaryDensity_countable_iff.mp (TopologyByExample.Cardinals.sorgenfrey_hereditaryDensity)
 -- Result sorgenfrey-line/finer-than-euclidean: The topology is finer than the Euclidean topology
 noncomputable example := @TopologyByExample.SorgenfreyLine.continuous_toReal
 assert_standard_axioms TopologyByExample.SorgenfreyLine.continuous_toReal
@@ -2416,6 +2457,18 @@ example : T2Space TopologyByExample.StoneCechUncountable.Space :=
 -- stone-cech-uncountable: weight-at-most-c = false
 example : ¬(TopologyByExample.WeightAtMostContinuum TopologyByExample.StoneCechUncountable.Space) :=
     TopologyByExample.StoneCechUncountable.not_weightAtMostContinuum
+-- stone-cech-uncountable: countable-pi-character = false
+example : ¬(TopologyByExample.CountablePiCharacter TopologyByExample.StoneCechUncountable.Space) :=
+    mt TopologyByExample.Cardinals.piCharacter_eq_aleph0_iff.mpr (ne_of_gt (lt_of_lt_of_le (Cardinal.aleph0_lt_continuum) TopologyByExample.Cardinals.Standard.beta_real_piCharacter))
+-- stone-cech-uncountable: density-at-most-c = true
+example : TopologyByExample.Cardinals.density TopologyByExample.StoneCechUncountable.Space ≤ Cardinal.continuum :=
+    (TopologyByExample.Cardinals.density_le_piWeight _).trans (TopologyByExample.Cardinals.Standard.beta_real_piWeight)
+-- stone-cech-uncountable: countable-spread = false
+example : ¬(TopologyByExample.CountableSpread TopologyByExample.StoneCechUncountable.Space) :=
+    mt TopologyByExample.Cardinals.spread_eq_aleph0_iff.mpr (ne_of_gt (lt_of_lt_of_le (Cardinal.aleph0_lt_continuum.trans (Cardinal.cantor _)) TopologyByExample.Cardinals.Standard.beta_real_spread))
+-- stone-cech-uncountable: countable-tightness = false
+example : ¬(TopologyByExample.CountablyTightSpace TopologyByExample.StoneCechUncountable.Space) :=
+    mt TopologyByExample.Cardinals.tightness_eq_aleph0_iff.mpr (ne_of_gt (lt_of_lt_of_le (Cardinal.aleph0_lt_continuum.trans (Cardinal.cantor _)) TopologyByExample.Cardinals.Standard.beta_real_tightness))
 -- Condition nonempty of stone-cech-uncountable
 example : Nonempty TopologyByExample.StoneCechUncountable.Space :=
     TopologyByExample.StoneCechUncountable.nonempty
@@ -2488,6 +2541,12 @@ example : TopologyByExample.RadialMore.Pseudo (OnePoint TopologyByExample.OmegaO
 -- tychonoff-plank: radial = false
 example : ¬(TopologyByExample.RadialSpace (OnePoint TopologyByExample.OmegaOne × Set.Iio (Ordinal.omega0 + 1 : Ordinal.{0}))) :=
     TopologyByExample.CompactHausdorff.tychonoffPlank_not_radial
+-- tychonoff-plank: weight-at-most-c = true
+example : TopologyByExample.WeightAtMostContinuum (OnePoint TopologyByExample.OmegaOne × Set.Iio (Ordinal.omega0 + 1 : Ordinal.{0})) :=
+    TopologyByExample.Cardinals.weight_le_continuum_iff.mp (TopologyByExample.Cardinals.Standard.weight_tychonoffPlank.trans Cardinal.aleph_one_le_continuum)
+-- tychonoff-plank: countable-pi-character = false
+example : ¬(TopologyByExample.CountablePiCharacter (OnePoint TopologyByExample.OmegaOne × Set.Iio (Ordinal.omega0 + 1 : Ordinal.{0}))) :=
+    mt TopologyByExample.Cardinals.piCharacter_eq_aleph0_iff.mpr (ne_of_gt (lt_of_lt_of_le (Cardinal.aleph0_lt_aleph_one) TopologyByExample.Cardinals.Standard.piCharacter_tychonoffPlank))
 -- Result tychonoff-plank/deleted-plank-not-normal: The deleted plank is an open subspace that is not normal
 noncomputable example := @TopologyByExample.TychonoffPlank.isOpen_deleted_and_not_normalSpace
 assert_standard_axioms TopologyByExample.TychonoffPlank.isOpen_deleted_and_not_normalSpace

@@ -1,0 +1,20 @@
+problem_id: TBE-OP-10996
+resolution: proved
+date: '2026-12-15'
+contributor: Deklan Webster
+github: deklanw
+agent: Claude Code
+model: Claude Opus 5.5 / GPT-6.3 Astra
+lean_declaration: TopologyByExample.OpenProblems.Solutions.TbeOp10996.curated100Frontier10996
+notes: >-
+  Countably many origins and countably many disjoint open intervals with their usual topology, where
+  a neighbourhood of an origin contains all but finitely many origins, every interval from some
+  index on, and collars at both ends of every interval. The space is T₁ and the tails of origins are
+  compact, decreasing, saturated and have empty intersection, so it is not well-filtered; removing
+  the origins and the rational points of the intervals leaves a set mapped injectively and
+  continuously into the irrationals, so there is a countable dispersion set; and arcs through the
+  intervals make the basic neighbourhoods arc connected, so the space is locally arc connected. The
+  proof uses no hypothesis beyond ZFC. Not claimed as new. GPT-6.3 Astra wrote an unreviewed
+  natural-language resolution; Claude Opus 5.5 formalized it, following Astra's witness. Separate
+  Claude Opus 5.5 sessions reviewed the Lean.
+points: 10

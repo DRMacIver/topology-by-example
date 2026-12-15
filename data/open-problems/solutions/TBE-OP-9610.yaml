@@ -1,0 +1,19 @@
+problem_id: TBE-OP-9610
+resolution: proved
+date: '2026-12-15'
+contributor: Deklan Webster
+github: deklanw
+agent: Claude Code
+model: Claude Opus 5.5 / GPT-6.3 Astra
+lean_declaration: TopologyByExample.OpenProblems.Solutions.TbeOp9610.curated100Frontier9610
+notes: >-
+  Let I be the group of finitely supported functions ω₁ → ℤ, with a ≺ b when a(β) < b(β) at some β
+  above which a and b agree, and let F be the Cantor cube 2^𝒫(ℕ). On I × F a set is open when it
+  contains, with each point (i, x), a set {i} × V with V a neighbourhood of x, and every (j, y) with
+  i ≺ j. Translations act transitively, so the space is homogeneous; a sequence converges to every
+  point whose first coordinate is a strict lower bound of its indices, so it is sequentially
+  compact; and βℕ embeds in the fibre F by indicator functions of ultrafilters. The proof uses no
+  hypothesis beyond ZFC. Not claimed as new. GPT-6.3 Astra wrote an unreviewed natural-language
+  resolution; Claude Opus 5.5 formalized it, following Astra's witness. Separate Claude Opus 5.5
+  sessions reviewed the Lean.
+points: 10

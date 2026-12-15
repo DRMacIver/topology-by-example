@@ -1,0 +1,19 @@
+problem_id: TBE-OP-11070
+resolution: proved
+date: '2026-12-15'
+contributor: Deklan Webster
+github: deklanw
+agent: Claude Code
+model: Claude Opus 5.5 / GPT-6.3 Astra
+lean_declaration: TopologyByExample.OpenProblems.Solutions.TbeOp11070.curated100Frontier11070
+notes: >-
+  Choose a cluster point of every sequence in βℕ and close the 𝔠 branch ultrafilters under this
+  choice, the points being the values of the well-founded terms built from them. Every sequence has
+  a cluster point in the space, so it is countably compact; terms are coded by labelled trees, so
+  there are 𝔠 of them; and every infinite compact subset of βℕ has cardinality at least 2^𝔠, so
+  every compact subset of the space is finite and the space is anticompact. The proof uses no
+  hypothesis beyond ZFC. Not claimed as new. GPT-6.3 Astra wrote an unreviewed natural-language
+  resolution; Claude Opus 5.5 formalized it, following Astra's idea of closing a set of continuum
+  many ultrafilters under cluster points of sequences, realised as a term model instead of ω₁
+  stages. Separate Claude Opus 5.5 sessions reviewed the Lean.
+points: 20

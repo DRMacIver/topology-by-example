@@ -1,0 +1,17 @@
+problem_id: TBE-OP-10312
+resolution: disproved
+date: '2026-12-15'
+contributor: Deklan Webster
+github: deklanw
+agent: Claude Code
+model: Claude Opus 5.5 / GPT-6.3 Astra
+lean_declaration: TopologyByExample.OpenProblems.Solutions.TbeOp10312.not_curated100Frontier10312
+notes: >-
+  A countably paracompact submetrizable space is regular: for x in an open set U, refine the
+  countable cover by U and the complements of the closed balls about x of a coarser metric to a
+  locally finite open cover; the union of the closures of its members not contained in U is closed
+  and misses x, so its complement is a neighbourhood of x whose closure lies in U. The proof uses no
+  hypothesis beyond ZFC. Not claimed as new. GPT-6.3 Astra wrote an unreviewed natural-language
+  resolution; Claude Opus 5.5 formalized it, following Astra's argument. Separate Claude Opus 5.5
+  sessions reviewed the Lean.
+points: 10

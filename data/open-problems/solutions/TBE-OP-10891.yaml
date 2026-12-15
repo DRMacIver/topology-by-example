@@ -1,0 +1,19 @@
+problem_id: TBE-OP-10891
+resolution: proved
+date: '2026-12-15'
+contributor: Deklan Webster
+github: deklanw
+agent: Claude Code
+model: Claude Opus 5.5 / GPT-6.3 Astra
+lean_declaration: TopologyByExample.OpenProblems.Solutions.TbeOp10891.curated100Frontier10891
+notes: >-
+  Fix an infinite maximal almost disjoint family of infinite subsets of ℕ; the points are the
+  naturals, a point b_A for each member A, and a point p; the proper closed sets are the finite
+  unions of the sets A ∪ {b_A} and of finite sets of naturals and p. Strictly decreasing chains of
+  closed sets are finite, so the space is Noetherian; a sequentially closed set is closed, by
+  maximality, so it is sequential; and p is in the closure of ℕ but no sequence of naturals
+  converges to it, so it is not Fréchet–Urysohn. The proof uses no hypothesis beyond ZFC. Not
+  claimed as new. GPT-6.3 Astra wrote an unreviewed natural-language resolution; Claude Opus 5.5
+  formalized it, following Astra's witness and argument. Separate Claude Opus 5.5 sessions reviewed
+  the Lean.
+points: 10

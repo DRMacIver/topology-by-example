@@ -1,0 +1,19 @@
+problem_id: TBE-OP-8692
+resolution: proved
+date: '2026-12-15'
+contributor: Deklan Webster
+github: deklanw
+agent: Claude Code
+model: Claude Opus 5.5 / GPT-6.3 Astra
+lean_declaration: TopologyByExample.OpenProblems.Solutions.TbeOp8692.curated100Frontier8692
+notes: >-
+  The one-point compactification of ℕ → ℝ with the product topology. The product is first countable
+  and Hausdorff, so the compactification is KC; it is not locally compact, so the point at infinity
+  cannot be separated from 0; products of balls in finitely many coordinates are convex, hence arc
+  connected; and every neighbourhood of infinity contains, from each of its points, rays in single
+  coordinates that tend to infinity, and two such rays in distinct coordinates form an arc, so the
+  space is locally arc connected. The proof uses no hypothesis beyond ZFC. Not claimed as new.
+  GPT-6.3 Astra wrote an unreviewed natural-language resolution with the one-point compactification
+  of Hilbert space; Claude Opus 5.5 repaired it with the product topology on ℕ → ℝ and formalized
+  it. Separate Claude Opus 5.5 sessions reviewed the Lean.
+points: 10

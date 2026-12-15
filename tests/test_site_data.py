@@ -758,7 +758,19 @@ def test_cardinal_functions(built):
     assert line.values["density"].exact == line.values["piWeight"].exact == "aleph0"
     assert line.order.compare("density", "weight") == "<"
     grid = (built.out / "cardinals" / "index.html").read_text()
-    assert grid.count("data-order=") == len(t.profiles)
+    assert grid.count("data-order=") == len(t.profiles) + len(t.unfloored)
+    assert set(t.unfloored) == t.finite
+    assert len(t.unfloored) >= 26
+    assert t.unfloored["empty-space"].values == dict.fromkeys(t.functions, 0)
+    assert t.unfloored["sierpinski-space"].values["pseudocharacter"] is None
+    assert t.unfloored["finite-discrete"].values["pseudocharacter"] == 1
+    assert t.unfloored["finite-presentation-22851dff"].parameters == (93, 93, 6, 42, 45, 42)
+    for sid, raw in t.unfloored.items():
+        assert set(raw.values) == set(t.functions)
+        assert len(raw.comparisons()) == len(t.functions) ** 2
+        assert 'href="../cardinals/index.html#finite-comparison"' in space_html(built, sid)
+        if site.lean_modules:
+            assert f'title="{raw.theorem}"' in space_html(built, sid)
     for k in t.functions:
         assert (built.out / "cardinals" / f"{k}.html").is_file()
 
@@ -772,9 +784,58 @@ def test_classic_six(built):
     html = (built.out / "cardinals" / "classic-six.html").read_text()
     assert re.findall(r'<tr id="rank-([0-7]{8})"', html) == [
         r.rank for r in built.site.cardinals.ledger.rows]
+    assert html.count('href="../problems/tbe-op-11191.html"') == 2
+    assert html.count('href="../problems/tbe-op-11192.html"') == 33
+    assert "No witness recorded" not in html
     if built.site.lean_modules:
         for w in WITNESSES.values():
             assert f'title="{NS}{w.theorem}"' in html
-        for theorem in ("Coverage.exact_of_base_system", "Coverage.two_gaps_lower", "Coverage.below_iff",
-                        "Coverage.plateau_lower", "Coverage.core_exact"):
+        for theorem in ("Coverage.gch_classification", "Coverage.two_gaps_lower", "Coverage.below_iff",
+                        "Coverage.plateau_lower", "Coverage.smallDegree_of_arithmetic",
+                        "Coverage.one_step_classification", "Coverage.oneStepConsistentWithZFC",
+                        "Coverage.full_classification", "Coverage.spectrum_exact", "Coverage.exactSpectrum",
+                        "Coverage.obstructionSplit", "Coverage.spectrumGap", "Coverage.spectrum_complete"):
             assert f'title="{NS}{theorem}"' in html
+
+
+@pytest.mark.integration
+def test_cardinal_bridges_close_in_both_directions(built):
+    """Every binary consequence in the published profiles reaches the space grid."""
+    from topology_by_example.cardinals import BRIDGES, premises
+
+    site = built.site
+    for sid, profile in site.cardinals.profiles.items():
+        literals = premises(site.c, sid)
+        for pid, bridge in BRIDGES.items():
+            if bridge.domain and bridge.domain not in literals:
+                continue
+            value = profile.order.binary(pid)
+            if value is not None:
+                assert (pid if value else "~" + pid) in literals, (sid, pid, value)
+
+
+@pytest.mark.integration
+def test_cardinal_examples_and_finite_realisation(built):
+    tables = built.site.cardinals
+    assert len(tables.keys) == len(set(tables.keys))
+    for key in ("uniformWeight", "logPower", "dominatingOne", "dominatingReal", "powerOne"):
+        assert key in tables.keys
+    # New families may begin with only partial information.
+    assert sum(all(v.exact or v.domain == "Undefined outside T₁" for v in p.values.values())
+               for sid, p in tables.profiles.items() if built.site.c.spaces[sid].family) >= 51
+    for sid, key, expected in (
+        ("line-power-set-many-origins", "extent", "power"),
+        ("line-uncountably-many-origins", "lindelofDegree", "c"),
+        ("arens-fort-space", "character", "dominating"),
+        ("cocountable-reals", "networkWeight", "sepCountable"),
+        ("continuum-sequential-fan", "character", "dominatingReal"),
+        ("cantor-cube-two-to-c", "density", "logPower"),
+        ("uniform-ultrafilter-doubled-cantor", "weight", "uniformWeight"),
+    ):
+        assert tables.profiles[sid].values[key].exact == expected
+    assert ("line-power-set-many-origins", "extent") in tables.witness
+    remainder = tables.profiles["stone-cech-remainder"].values["piCharacter"]
+    assert (remainder.lower.term, remainder.upper.term) == ("cofContinuum", "c")
+    grid = (built.out / "cardinals" / "index.html").read_text()
+    assert 'id="finite-test"' in grid and "first occur at 47 points" in grid
+    assert 'id="symbols"' in grid and "sepω(𝔠)" in grid

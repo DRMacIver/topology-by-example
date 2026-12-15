@@ -1,0 +1,19 @@
+problem_id: TBE-OP-10765
+resolution: proved
+date: '2026-12-15'
+contributor: Deklan Webster
+github: deklanw
+agent: Claude Code
+model: Claude Opus 5.5 / GPT-6.3 Astra
+lean_declaration: TopologyByExample.OpenProblems.Solutions.TbeOp10765.curated100Frontier10765
+notes: >-
+  The disjoint union of the blocks ω₁ · (n + 1), each with the topology of down-sets, together with
+  a point ∞ whose neighbourhoods contain all but finitely many whole blocks. A sequence meeting a
+  block infinitely often converges to an upper bound of those terms, and one meeting infinitely many
+  blocks has a subsequence converging to ∞, so the space is sequentially compact; a compact
+  neighbourhood of ∞ would contain a closed non-compact block, so it is not weakly locally compact;
+  and homeomorphisms preserve the specialisation order, which forces them to fix ∞, every position
+  in a block, and every block, so the space is rigid. The proof uses no hypothesis beyond ZFC. Not
+  claimed as new. GPT-6.3 Astra wrote an unreviewed natural-language resolution; Claude Opus 5.5
+  formalized it, following Astra's witness. Separate Claude Opus 5.5 sessions reviewed the Lean.
+points: 10

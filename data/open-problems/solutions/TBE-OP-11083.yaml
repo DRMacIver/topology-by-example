@@ -1,0 +1,18 @@
+problem_id: TBE-OP-11083
+resolution: disproved
+date: '2026-12-15'
+contributor: Deklan Webster
+github: deklanw
+agent: Claude Code
+model: Claude Opus 5.5 / GPT-6.3 Astra
+lean_declaration: TopologyByExample.OpenProblems.Solutions.TbeOp11083.not_curated100Frontier11083
+notes: >-
+  An extremally disconnected sequentially compact space satisfies the countable chain condition,
+  with no separation axiom. Given infinitely many pairwise disjoint nonempty open sets, choose a
+  point in each and a convergent subsequence. The unions A and B of the sets met by the even and by
+  the odd terms are disjoint open sets; the limit lies in the closure of A, which is open, so the
+  odd terms eventually lie in it, although they lie in B, which misses it. The proof uses no
+  hypothesis beyond ZFC. Not claimed as new. GPT-6.3 Astra wrote an unreviewed natural-language
+  resolution; Claude Opus 5.5 formalized it, following Astra's argument. Separate Claude Opus 5.5
+  sessions reviewed the Lean.
+points: 20

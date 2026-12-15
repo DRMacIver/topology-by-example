@@ -1,0 +1,18 @@
+problem_id: TBE-OP-9689
+resolution: proved
+date: '2026-12-15'
+contributor: Deklan Webster
+github: deklanw
+agent: Claude Code
+model: Claude Opus 5.5 / GPT-6.3 Astra
+lean_declaration: TopologyByExample.OpenProblems.Solutions.TbeOp9689.curated100Frontier9689
+notes: >-
+  The uniform-height cone over Bing's Example H, which is perfectly normal and not metacompact; a
+  fully normal space is paracompact, hence metacompact, so the cone is not fully normal. The cone
+  over any totally disconnected space has the fixed-point property: following the spine through the
+  image of the apex, the first height where the image is at the same height is a fixed point, since
+  before it the projection of the image is connected, hence a single point. The proof uses no
+  hypothesis beyond ZFC. Not claimed as new. GPT-6.3 Astra wrote an unreviewed natural-language
+  resolution; Claude Opus 5.5 formalized it, following Astra's witness and argument. Separate Claude
+  Opus 5.5 sessions reviewed the Lean.
+points: 10
