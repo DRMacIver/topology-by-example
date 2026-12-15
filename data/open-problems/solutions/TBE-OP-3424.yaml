@@ -19,4 +19,4 @@ notes: >-
   with q not the image of p under any map N -> N (TowerUltrafilter.exists_pair_points, a
   transfinite recursion of length t = c in the library). The consistency is of
   PFA + t = c + c = aleph_2, relative to a supercompact cardinal
-  (Forcing.pfaTowerAleph2ConsistentRelativeToSupercompact). The question is catalogued from Rudin's Lecture Notes, Problem D10 (part 2), p. 109 (Kunen's homogeneity question for c-chain points). Whether the statement is consistent (the source asks it under MA + not CH) is not settled here, so this is a half award. The construction of the two points is a standard tower recursion, written out here without a checked citation.
+  (Forcing.pfaTowerAleph2ConsistentRelativeToSupercompact). The question is catalogued from Rudin's Lecture Notes, Problem D10 (part 2), p. 109 (Kunen's homogeneity question for c-chain points). Whether the statement is consistent (the source asks it under MA + not CH) is not settled here, so this is a half award. The construction of the two points is a standard tower recursion, written out here without a checked citation: no reference was checked for it.
