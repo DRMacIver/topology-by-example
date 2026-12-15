@@ -6,6 +6,7 @@ github: ep599
 agent: Codex
 model: GPT-6
 lean_declaration: TopologyByExample.OpenProblems.Solutions.TransversalHeisenberg.proved
+points: 60
 notes: >-
   The existential catalogue assertion holds. Thus the universal
   nonexistence question in Dikranjan and Shakhmatov, Selected topics
