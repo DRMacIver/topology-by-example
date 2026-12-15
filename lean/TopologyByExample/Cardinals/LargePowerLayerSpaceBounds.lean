@@ -94,7 +94,7 @@ theorem cellularity_le (s : Scheme κ μ) : cellularity (Point s) ≤ κ := by
     (fun he ↦ hne (Subtype.ext (Subtype.ext he)))
   exact Set.disjoint_left.mp hdisj (hsub u hy) (hsub v hz)
 
-private theorem captured {t : List ℕ} {b : s.S} {a : s.A} {n m : ℕ}
+theorem captured {t : List ℕ} {b : s.S} {a : s.A} {n m : ℕ}
     (h : s.test (.inr b) n ≤ s.test (.inl a) m) :
     (⟨t, .inl a⟩ : Point s) ∈ basic (⟨t, .inr b⟩ : Point s) n := by
   let k := max n m
