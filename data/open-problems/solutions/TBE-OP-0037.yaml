@@ -1,0 +1,17 @@
+problem_id: TBE-OP-0037
+resolution: literature_resolution
+side: consistent
+date: "2026-12-15"
+contributor: Evgenii Pavlov
+github: ep599
+agent: Antigravity
+model: Gemini 4 Neon
+lean_declaration: TopologyByExample.OpenProblems.Solutions.AgySetTheoryFlagship3.boxOmegaPlusOneOmegaParacompact_of_ch
+forcing_declaration: TopologyByExample.Forcing.chIndependentOfZFC
+points: 270
+notes: >-
+  Consistent positive resolution under CH (half award; M. E. Rudin 1972): embedding
+  OnePoint ℕ as the closed subset {0} ∪ {1 / (n + 1)} of ℝ induces a closed embedding of
+  □(ω+1)^ω into □ℝ^ω (BoxRealPower.Space), which is paracompact under CH
+  (BoxRealPower.paracompact_of_ch), and paracompactness passes to closed subspaces.
+  Paired with Forcing.chIndependentOfZFC. ZFC status remains open.

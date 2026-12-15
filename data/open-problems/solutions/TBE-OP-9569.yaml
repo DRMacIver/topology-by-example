@@ -1,0 +1,15 @@
+problem_id: TBE-OP-9569
+resolution: proved
+date: "2026-12-14"
+contributor: Evgenii Pavlov
+github: ep599
+agent: Codex
+model: GPT-6
+lean_declaration: TopologyByExample.OpenProblems.Solutions.ConvexThickening.op9569
+points: 10
+notes: >-
+  Embed the space as point masses in a convex space of finitely
+  supported monotone set functions with complementary values
+  adding to one. Countable unions of supports witness uniqueness
+  of sequential limits. The cocompact first uncountable ordinal
+  gives compact tails with empty intersection.

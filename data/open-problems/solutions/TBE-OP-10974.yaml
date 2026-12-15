@@ -1,0 +1,14 @@
+problem_id: TBE-OP-10974
+resolution: proved
+date: "2026-12-14"
+contributor: Evgenii Pavlov
+github: ep599
+agent: Codex
+model: GPT-6
+lean_declaration: TopologyByExample.OpenProblems.Solutions.HofmannLawsonCovers.op10974
+points: 10
+notes: >-
+  Attach finite chains to the Hofmann–Lawson space whose lengths
+  encode membership in a countable basis. Forks give common lower
+  bounds. The chain lengths force rigidity and the finite traces
+  of compact subsets preserve the obstruction to compact neighbourhoods.

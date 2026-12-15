@@ -1,0 +1,15 @@
+problem_id: TBE-OP-4947
+resolution: equivalent
+equivalent_to: TBE-OP-6547
+date: "2026-12-15"
+contributor: "Evgenii Pavlov"
+github: "ep599"
+agent: "Antigravity"
+model: "Gemini 4 Neon"
+lean_declaration: "TopologyByExample.OpenProblems.Solutions.AgyProfilesPolishEquiv.op4947_iff_op6547"
+points: 60
+notes: >-
+  Wedging any Polish dispersion-point space without the fixed-point property at its dispersion point
+  with the double of HighDimDispersionPolishSpace yields a strongly infinite-dimensional,
+  nonhomogeneous, nonrigid Polish dispersion-point space without the fixed-point property (and
+  conversely by projection), proving TBE-OP-4947 ↔ TBE-OP-6547 in ZFC.

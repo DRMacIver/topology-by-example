@@ -1181,10 +1181,10 @@ private theorem fact7LTVYH3GHI53 : ¬(TotallySeparatedSpace TopologyByExample.Ba
   propLogicBTI3WTX5LYSO _ _ fact5XAIWVKPL6Y6 (fun _ ↦ «conditional_rule.totally-separated-implies-totally-disconnected» (X := (TopologyByExample.Balogh.Arcs)))
 private theorem factH75SJ5UWPHF5 : ¬(TotallySeparatedSpace (spOXH3UQCVOBEQ)) :=
   propLogicCOMKXTUXAOLK _ _ _ _ _ factGMDGPGXPQVHP Shared01.factKNEOB5CDOVR3 fact7LTVYH3GHI53 («conditional_rule.wedge-totally-separated» (X := (TopologyByExample.Balogh.Arcs)) (Y := (TopologyByExample.RadialInterval)))
-private theorem factGSPV7S5ZVC7X : ¬(AlexandrovDiscrete TopologyByExample.Balogh.Arcs) :=
-  propLogicHSOW4744KAQM _ _ factJILA6QMCDO4I (fun _ ↦ «conditional_rule.alexandrov-implies-first-countable» (X := (TopologyByExample.Balogh.Arcs)))
+private theorem factTQL4I2FP23EA : ¬(TopologyByExample.SigmaLocallyFiniteBase TopologyByExample.Balogh.Arcs) :=
+  propLogicBTI3WTX5LYSO _ _ factJILA6QMCDO4I (fun _ ↦ «conditional_rule.sigma-locally-finite-base-implies-first-countable» (X := (TopologyByExample.Balogh.Arcs)))
 private theorem factAFK6AVPUIPEE : ¬(ZeroDimensionalSpace TopologyByExample.Balogh.Arcs) :=
-  propLogicHXGCY2TARWSJ _ _ _ factBU6CYJRSYIUM factGSPV7S5ZVC7X (fun _ _ ↦ «conditional_rule.locally-connected-zero-dimensional-implies-alexandrov» (X := (TopologyByExample.Balogh.Arcs)))
+  propLogic35ABAMOZBBM3 _ _ _ factBU6CYJRSYIUM factTQL4I2FP23EA (fun _ _ ↦ «conditional_rule.locally-connected-zero-dimensional-implies-sigma-locally-finite-base» (X := (TopologyByExample.Balogh.Arcs)))
 private theorem factUYCU65XP5MQX : ¬(ZeroDimensionalSpace (spOXH3UQCVOBEQ)) :=
   propLogicCOMKXTUXAOLK _ _ _ _ _ factGMDGPGXPQVHP Shared01.factKNEOB5CDOVR3 factAFK6AVPUIPEE («conditional_rule.wedge-zero-dimensional» (X := (TopologyByExample.Balogh.Arcs)) (Y := (TopologyByExample.RadialInterval)))
 private theorem factBDMTNIWX6S3I : ¬(TopologicalSpace.MetrizableSpace TopologyByExample.Balogh.Arcs) :=
