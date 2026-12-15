@@ -55,12 +55,16 @@ public import TopologyByExample.Cardinals.CountableSpread
 public import TopologyByExample.Cardinals.Density
 public import TopologyByExample.Cardinals.Finite
 public import TopologyByExample.Cardinals.FiniteBases
+public import TopologyByExample.Cardinals.FiniteClassification
 public import TopologyByExample.Cardinals.FiniteLindelof
 public import TopologyByExample.Cardinals.FiniteProfile
 public import TopologyByExample.Cardinals.FiniteProfileBounds
 public import TopologyByExample.Cardinals.FiniteProfileCheck
 public import TopologyByExample.Cardinals.FiniteProfileElementary
+public import TopologyByExample.Cardinals.FiniteProfileExistence
+public import TopologyByExample.Cardinals.FiniteProfileGeneral
 public import TopologyByExample.Cardinals.FiniteProfileIndiscrete
+public import TopologyByExample.Cardinals.FiniteProfileNecessary
 public import TopologyByExample.Cardinals.FiniteProfileOrders
 public import TopologyByExample.Cardinals.FiniteProfilePresentation
 public import TopologyByExample.Cardinals.FiniteProfileTables
