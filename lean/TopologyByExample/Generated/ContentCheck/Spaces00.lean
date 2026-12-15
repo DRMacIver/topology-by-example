@@ -118,6 +118,7 @@ public import TopologyByExample.Spaces.OrdinalFan
 public import TopologyByExample.Spaces.OverlappingInterval
 public import TopologyByExample.Spaces.PowerCardinalities
 public import TopologyByExample.Spaces.PrimeIdealTopology
+public import TopologyByExample.Spaces.PsiTwoLimit
 public import TopologyByExample.Spaces.PuncturedFanUltrafilterAttachment
 public import TopologyByExample.Spaces.PuncturedFedorchuk
 public import TopologyByExample.Spaces.RationalKTopology
@@ -2731,6 +2732,29 @@ example : T0Space (PrimeSpectrum ℤ) :=
     inferInstance
 -- Condition nonempty of prime-ideal-topology
 example : Nonempty (PrimeSpectrum ℤ) :=
+    inferInstance
+-- psi-two-limit
+noncomputable example : TopologicalSpace TopologyByExample.SatW2PsiTwoLimit.Space := inferInstance
+-- psi-two-limit: closed-retracts = false
+example : ¬(TopologyByExample.ClosedRetracts TopologyByExample.SatW2PsiTwoLimit.Space) :=
+    TopologyByExample.SatW2PsiTwoLimit.not_closedRetracts
+-- psi-two-limit: locally-compact = true
+example : LocallyCompactSpace TopologyByExample.SatW2PsiTwoLimit.Space :=
+    inferInstance
+-- psi-two-limit: semi-hausdorff = true
+example : TopologyByExample.SemiHausdorffSpace TopologyByExample.SatW2PsiTwoLimit.Space :=
+    inferInstance
+-- psi-two-limit: unique-sequential-limits = false
+example : ¬(TopologyByExample.UniqueSequentialLimitsSpace TopologyByExample.SatW2PsiTwoLimit.Space) :=
+    TopologyByExample.SatW2PsiTwoLimit.not_uniqueSequentialLimitsSpace
+-- psi-two-limit: weak-hausdorff = false
+example : ¬(TopologyByExample.WeakHausdorffSpace TopologyByExample.SatW2PsiTwoLimit.Space) :=
+    TopologyByExample.SatW2PsiTwoLimit.not_weakHausdorffSpace
+-- Condition nonempty of psi-two-limit
+example : Nonempty TopologyByExample.SatW2PsiTwoLimit.Space :=
+    inferInstance
+-- Condition nontrivial of psi-two-limit
+example : Nontrivial TopologyByExample.SatW2PsiTwoLimit.Space :=
     inferInstance
 -- rational-k-topology
 noncomputable example : TopologicalSpace TopologyByExample.RationalKTopology := inferInstance
