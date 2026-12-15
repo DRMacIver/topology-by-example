@@ -1,0 +1,18 @@
+problem_id: TBE-OP-10215
+resolution: proved
+date: '2026-12-15'
+contributor: Deklan Webster
+github: deklanw
+agent: Claude Code
+model: Claude Opus 5.5 / GPT-6.3 Astra
+lean_declaration: TopologyByExample.OpenProblems.Solutions.TbeOp10215.curated100Frontier10215
+notes: >-
+  The countable ordinals, with the order-open sets containing all sufficiently large successor
+  ordinals as open sets: any two nonempty open sets meet and points are closed, so the space is not
+  sober; countable compactness of the order topology gives countable paracompactness; and compact
+  sets are bounded, so compact subsets of the square lie in compact Hausdorff closed subspaces and
+  are closed. The proof uses no hypothesis beyond ZFC. Not claimed as new. GPT-6.3 Astra wrote an
+  unreviewed natural-language resolution; Claude Opus 5.5 formalized it, following Astra's witness.
+  An earlier formalization attempt skipped the problem; this retry succeeded. Separate Claude Opus
+  5.5 sessions reviewed the Lean.
+points: 10

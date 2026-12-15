@@ -1,0 +1,17 @@
+problem_id: TBE-OP-10270
+resolution: proved
+date: '2026-12-15'
+contributor: Deklan Webster
+github: deklanw
+agent: Claude Code
+model: Claude Opus 5.5 / GPT-6.3 Astra
+lean_declaration: TopologyByExample.OpenProblems.Solutions.TbeOp10270.curated100Frontier10270
+notes: >-
+  The Boolean group of finitely supported functions βℕ → ℤ/2 with the coarsest topology making the
+  parity characters continuous is a topological group; βℕ embeds in it, so it is not anticompact;
+  and a diagonal construction of a parity character shows that every convergent sequence is
+  eventually constant. The proof uses no hypothesis beyond ZFC. Not claimed as new. GPT-6.3 Astra
+  wrote an unreviewed natural-language resolution; Claude Opus 5.5 formalized it, following Astra's
+  witness, with the diagonal argument written by Claude Opus 5.5. An earlier formalization attempt
+  skipped the problem; this retry succeeded. Separate Claude Opus 5.5 sessions reviewed the Lean.
+points: 10

@@ -1,0 +1,19 @@
+problem_id: TBE-OP-9167
+resolution: proved
+date: '2026-12-15'
+contributor: Deklan Webster
+github: deklanw
+agent: Claude Code
+model: Claude Opus 5.5 / GPT-6.3 Astra
+lean_declaration: TopologyByExample.OpenProblems.Solutions.TbeOp9167.curated100Frontier9167
+notes: >-
+  Inside the product of the countable star with [0, 1], take the vertical segment over the centre
+  with a copy of the n-th spoke at height 1/(n + 2). The comb is Hausdorff and locally path
+  connected, hence locally arc connected; deleting the countably many points with a rational
+  coordinate leaves a totally disconnected set; and the bottom of the segment is in the closure of
+  points on the teeth but no sequence of them converges to it. The proof uses no hypothesis beyond
+  ZFC. Not claimed as new. GPT-6.3 Astra wrote an unreviewed natural-language resolution with
+  countably many intervals joined at zero; Claude Opus 5.5 repaired it with a comb in the product of
+  the countable star and the interval and formalized it. An earlier formalization attempt skipped
+  the problem; this retry succeeded. Separate Claude Opus 5.5 sessions reviewed the Lean.
+points: 10

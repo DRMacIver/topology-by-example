@@ -1,0 +1,16 @@
+problem_id: TBE-OP-9636
+resolution: proved
+date: '2026-12-15'
+contributor: Deklan Webster
+github: deklanw
+agent: Claude Code
+model: Claude Opus 5.5 / GPT-6.3 Astra
+lean_declaration: TopologyByExample.OpenProblems.Solutions.TbeOp9636.curated100Frontier9636
+notes: >-
+  A fully T₄ space is normal, so the anticompact countable-support P-group of TBE-OP-9773, which is
+  not normal, is not fully T₄. The proof uses no hypothesis beyond ZFC. Not claimed as new. GPT-6.3
+  Astra wrote an unreviewed natural-language resolution with a P-group of matrices in a binary cube;
+  Claude Opus 5.5 repaired it with a reduction to the group of TBE-OP-9773 and formalized it. An
+  earlier formalization attempt skipped the problem; this retry succeeded. Separate Claude Opus 5.5
+  sessions reviewed the Lean.
+points: 10

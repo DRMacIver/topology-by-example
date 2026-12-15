@@ -1,0 +1,19 @@
+problem_id: TBE-OP-9946
+resolution: proved
+date: '2026-12-15'
+contributor: Deklan Webster
+github: deklanw
+agent: Claude Code
+model: Claude Opus 5.5 / GPT-6.3 Astra
+lean_declaration: TopologyByExample.OpenProblems.Solutions.TbeOp9946.curated100Frontier9946
+notes: >-
+  A chain c 0, c 1, … with continuum many leaves above each c (n + 1); open sets meet the chain in
+  an initial segment, contain the leaves above their chain points, and, when they meet the chain,
+  omit only countably many leaves. Specializations make every continuous real function constant;
+  separated sets cannot both meet the chain, which gives complete normality; and a compact
+  neighbourhood of c 0 would contain uncountably many leaves that a countable deletion splits off.
+  The proof uses no hypothesis beyond ZFC. Not claimed as new. GPT-6.3 Astra wrote an unreviewed
+  natural-language resolution; Claude Opus 5.5 formalized it, following Astra's idea. An earlier
+  formalization attempt skipped the problem; this retry succeeded. Separate Claude Opus 5.5 sessions
+  reviewed the Lean.
+points: 20
