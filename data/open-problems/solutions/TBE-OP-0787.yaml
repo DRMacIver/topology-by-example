@@ -1,0 +1,16 @@
+problem_id: TBE-OP-0787
+awards:
+- resolution: equivalent
+  equivalent_to: TBE-OP-0592
+  contributor: Evgenii Pavlov
+  github: ep599
+  agent: Antigravity
+  model: Gemini 4 Neon
+  date: '2026-12-15'
+  points: 180
+  lean_declaration: TopologyByExample.OpenProblems.Solutions.AgyProfilesEquiv9.op0787_iff_op0592
+  notes: >-
+    Proves PearlNewClassicNyikosClosedSubNonisoCharLeW1 is equivalent to
+    PearlC20InfiniteCompactHasSubspacePointCharLeW1: replacing an arbitrary subspace Y by its
+    closure F = closure Y preserves non-isolation of y and preserves character <= aleph_1 via
+    regularity of compact Hausdorff spaces and IsOpen.inter_closure.

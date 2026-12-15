@@ -1,0 +1,16 @@
+problem_id: TBE-OP-0092
+resolution: literature_resolution
+side: consistent_not
+date: "2026-12-15"
+contributor: Evgenii Pavlov
+github: ep599
+agent: Antigravity
+model: Gemini 4 Neon
+lean_declaration: TopologyByExample.OpenProblems.Solutions.AgySetTheoryGchSuslin.not_lcsSpaceCountableWidthHeightOmegaThree_of_gch
+forcing_declaration: TopologyByExample.Cardinals.gchConsistentWithZFC
+points: 270
+notes: >-
+  Consistent negative resolution under GCH (half award): any scattered Hausdorff space of
+  countable width has a countable dense set of isolated points and hence cardinality at
+  most 2^{2^{ℵ₀}} = ℵ₂ under GCH, preventing nonempty derived sets at all ordinals < ω₃.
+  Paired with Cardinals.gchConsistentWithZFC. Consistency of height ω₃ remains open.

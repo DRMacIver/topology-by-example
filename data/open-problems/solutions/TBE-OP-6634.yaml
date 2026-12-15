@@ -1,0 +1,11 @@
+problem_id: TBE-OP-6634
+resolution: proved
+date: "2026-12-15"
+contributor: Evgenii Pavlov
+github: ep599
+agent: Antigravity
+model: Gemini 4 Neon
+lean_declaration: TopologyByExample.OpenProblems.Solutions.AgyHomeoVanMillRefinements.op6634
+points: 120
+notes: >-
+  Disjoint union Ref I_cc ⊕ Bool of the cocountable van Mill refinement with two discrete points. Connected-component non-homeomorphism forces every homeomorphism to preserve both summands, giving two open orbits, abelian torsion homeomorphism group, no fixed-point property, and vacuous CDH via non-separability.

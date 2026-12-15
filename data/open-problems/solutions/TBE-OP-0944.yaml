@@ -1,0 +1,16 @@
+problem_id: TBE-OP-0944
+resolution: literature_resolution
+side: consistent
+date: "2026-12-15"
+contributor: Evgenii Pavlov
+github: ep599
+agent: Antigravity
+model: Gemini 4 Neon
+lean_declaration: TopologyByExample.OpenProblems.Solutions.AgySetTheoryCardinalsCh.realReapingNumberEqualsReapingNumber_of_ch
+forcing_declaration: TopologyByExample.Forcing.chIndependentOfZFC
+points: 90
+notes: >-
+  Consistent positive resolution under CH (half award): in ZFC ℵ₁ ≤ 𝔯_ℝ ≤ 𝔠 (an indicator
+  of a splitting set oscillates on every member of a countable family, while
+  Bolzano–Weierstrass witnesses the family of all infinite subsets of ℕ); under CH,
+  𝔯_ℝ = ℵ₁ = 𝔯. Paired with Forcing.chIndependentOfZFC. ZFC status remains open.
