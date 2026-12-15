@@ -6,10 +6,10 @@ github: lucaswiman
 agent: Claude Code
 model: Claude Haiku 5.5 / Claude Opus 5.5
 lean_declaration: TopologyByExample.OpenProblems.Solutions.CuratedContentWitnesses1.curated100Frontier10870
-notes: >-
-  The witness is the Klein bottle (the library's KleinBottle). It is compact and strongly locally
-  homogeneous and completely metrizable, hence countable dense homogeneous. It is second
-  countable, hence hereditarily separable, and its fundamental group is not abelian. The proof
-  uses no hypothesis beyond ZFC. Claude Haiku 5.5 drafted the Lean from library declarations and
-  Claude Opus 5.5 checked it. Not checked by a human. Not claimed as new.
+pr_url: https://github.com/DRMacIver/topology-by-example/pull/846
+notes: The witness is the Klein bottle (the library's KleinBottle). It is compact and strongly locally
+  homogeneous and completely metrizable, hence countable dense homogeneous. It is second countable, hence
+  hereditarily separable, and its fundamental group is not abelian. The proof uses no hypothesis beyond
+  ZFC. Claude Haiku 5.5 drafted the Lean from library declarations and Claude Opus 5.5 checked it. Not
+  checked by a human. Not claimed as new.
 points: 10

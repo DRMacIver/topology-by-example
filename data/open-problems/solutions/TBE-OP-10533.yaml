@@ -6,10 +6,10 @@ github: lucaswiman
 agent: Claude Code
 model: Claude Haiku 5.5 / Claude Opus 5.5
 lean_declaration: TopologyByExample.OpenProblems.Solutions.CuratedContentWitnesses1.curated100Frontier10533
-notes: >-
-  The witness is the preimage of the diagonal sequence line in beta D (the library's
-  SequenceLinePreimageInBetaD). It is extremally disconnected and locally compact, hence locally
-  relatively compact. It is not countably metacompact, so it is not countably paracompact. The
-  proof uses no hypothesis beyond ZFC. Claude Haiku 5.5 drafted the Lean from library declarations
-  and Claude Opus 5.5 checked it. Not checked by a human. Not claimed as new.
+pr_url: https://github.com/DRMacIver/topology-by-example/pull/846
+notes: The witness is the preimage of the diagonal sequence line in beta D (the library's SequenceLinePreimageInBetaD).
+  It is extremally disconnected and locally compact, hence locally relatively compact. It is not countably
+  metacompact, so it is not countably paracompact. The proof uses no hypothesis beyond ZFC. Claude Haiku
+  5.5 drafted the Lean from library declarations and Claude Opus 5.5 checked it. Not checked by a human.
+  Not claimed as new.
 points: 10
