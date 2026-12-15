@@ -2209,11 +2209,11 @@ def Curated100Frontier10280 : Prop :=
     TopologyByExample.RealcompactSpace X ∧
     ¬(TopologyByExample.CountablyMetacompactSpace X)
 
-/-- TBE-OP-10281: Space: injectively path connected, KC, not sober. Does there exist a topological
-space that is injectively path connected, is KC, and is not sober? -/
+/-- TBE-OP-10281: Space: arc connected, KC, not sober. Does there exist a topological space that is
+arc connected, is KC, and is not sober? -/
 def Curated100Frontier10281 : Prop :=
   ∃ (X : Type) (_ : TopologicalSpace X),
-    TopologyByExample.InjectivelyPathConnectedSpace X ∧
+    TopologyByExample.ArcConnectedSpace X ∧
     TopologyByExample.KCSpace X ∧
     ¬(TopologyByExample.SoberSpace X)
 
@@ -2250,12 +2250,11 @@ def Curated100Frontier10285 : Prop :=
     TopologyByExample.RigidSpace X ∧
     ¬(TopologyByExample.MetacompactSpace X)
 
-/-- TBE-OP-10286: Space: injectively path connected, unique sequential limits, not sober. Does there
-exist a topological space that is injectively path connected, has unique sequential limits, and is
-not sober? -/
+/-- TBE-OP-10286: Space: arc connected, unique sequential limits, not sober. Does there exist a
+topological space that is arc connected, has unique sequential limits, and is not sober? -/
 def Curated100Frontier10286 : Prop :=
   ∃ (X : Type) (_ : TopologicalSpace X),
-    TopologyByExample.InjectivelyPathConnectedSpace X ∧
+    TopologyByExample.ArcConnectedSpace X ∧
     TopologyByExample.UniqueSequentialLimitsSpace X ∧
     ¬(TopologyByExample.SoberSpace X)
 
@@ -3195,11 +3194,11 @@ def Curated100Frontier10396 : Prop :=
     TopologyByExample.HasCountableDispersionSet X ∧
     ¬(TopologicalSpace.SeparableSpace X)
 
-/-- TBE-OP-10397: Space: injectively path connected, KC square, not Hausdorff. Does there exist a
-topological space that is injectively path connected, has a KC square, and is not Hausdorff? -/
+/-- TBE-OP-10397: Space: arc connected, KC square, not Hausdorff. Does there exist a topological
+space that is arc connected, has a KC square, and is not Hausdorff? -/
 def Curated100Frontier10397 : Prop :=
   ∃ (X : Type) (_ : TopologicalSpace X),
-    TopologyByExample.InjectivelyPathConnectedSpace X ∧
+    TopologyByExample.ArcConnectedSpace X ∧
     TopologyByExample.KCSquare X ∧
     ¬(T2Space X)
 
@@ -4541,13 +4540,14 @@ def Curated100Frontier10554 : Prop :=
     TopologyByExample.RigidSpace X ∧
     ¬(LindelofSpace X)
 
-/-- TBE-OP-10555: Space: arc connected, P-space, not locally arc connected. Does there exist a
-topological space that is arc connected, is a P-space, and is not locally arc connected? -/
+/-- TBE-OP-10555: Space: injectively path connected, P-space, not locally injectively path
+connected. Does there exist a topological space that is injectively path connected, is a P-space,
+and is not locally injectively path connected? -/
 def Curated100Frontier10555 : Prop :=
   ∃ (X : Type) (_ : TopologicalSpace X),
-    TopologyByExample.ArcConnectedSpace X ∧
+    TopologyByExample.InjectivelyPathConnectedSpace X ∧
     TopologyByExample.PSpace X ∧
-    ¬(TopologyByExample.LocallyArcConnectedSpace X)
+    ¬(TopologyByExample.LocallyInjectivelyPathConnectedSpace X)
 
 /-- TBE-OP-10556: Space: biconnected, cardinality equal to $\mathfrak{c}$, not weight at most
 $\mathfrak{c}$. Does there exist a topological space that is biconnected, has cardinality equal
@@ -4970,31 +4970,6 @@ def Curated100Frontier11206 : Prop :=
     TopologyByExample.UniqueSequentialLimitsSpace X ∧
     ¬(TopologyByExample.WellFilteredSpace X)
 
-/-- TBE-OP-11217: Space: arc connected, KC, not sober (with arcs). Does there exist a topological
-space that is arc connected, is KC, and is not sober, where arcs are embeddings of [0, 1]? -/
-def Curated100Frontier11217 : Prop :=
-  ∃ (X : Type) (_ : TopologicalSpace X),
-    TopologyByExample.ArcConnectedSpace X ∧
-    TopologyByExample.KCSpace X ∧
-    ¬(TopologyByExample.SoberSpace X)
-
-/-- TBE-OP-11218: Space: arc connected, unique sequential limits, not sober (with arcs). Does there
-exist a topological space that is arc connected, has unique sequential limits, and is not sober,
-where arcs are embeddings of [0, 1]? -/
-def Curated100Frontier11218 : Prop :=
-  ∃ (X : Type) (_ : TopologicalSpace X),
-    TopologyByExample.ArcConnectedSpace X ∧
-    TopologyByExample.UniqueSequentialLimitsSpace X ∧
-    ¬(TopologyByExample.SoberSpace X)
-
-/-- TBE-OP-11219: Space: arc connected, KC square, not Hausdorff (with arcs). Does there exist a
-topological space that is arc connected, has a KC square, and is not Hausdorff, where arcs are
-embeddings of [0, 1]? -/
-def Curated100Frontier11219 : Prop :=
-  ∃ (X : Type) (_ : TopologicalSpace X),
-    TopologyByExample.ArcConnectedSpace X ∧
-    TopologyByExample.KCSquare X ∧
-    ¬(T2Space X)
 /-- TBE-OP-11227: Space: locally arc connected, unique sequential limits, not sober (with arcs).
 Does there exist a topological space that is locally arc connected, has unique sequential limits,
 and is not sober, where arcs are embeddings of [0, 1]? -/

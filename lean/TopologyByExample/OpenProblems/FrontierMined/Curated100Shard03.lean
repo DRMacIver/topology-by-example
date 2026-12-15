@@ -4203,12 +4203,12 @@ def Curated100Frontier8256 : Prop :=
     TopologyByExample.RigidSpace X ∧
     ¬(TopologyByExample.PSpace X)
 
-/-- TBE-OP-8257: Space: locally injectively path connected, unique sequential limits, not Hausdorff.
-Does there exist a topological space that is locally injectively path connected, has unique
-sequential limits, and is not Hausdorff? -/
+/-- TBE-OP-8257: Space: locally arc connected, unique sequential limits, not Hausdorff. Does there
+exist a topological space that is locally arc connected, has unique sequential limits, and is
+not Hausdorff? -/
 def Curated100Frontier8257 : Prop :=
   ∃ (X : Type) (_ : TopologicalSpace X),
-    TopologyByExample.LocallyInjectivelyPathConnectedSpace X ∧
+    TopologyByExample.LocallyArcConnectedSpace X ∧
     TopologyByExample.UniqueSequentialLimitsSpace X ∧
     ¬(T2Space X)
 
@@ -4935,16 +4935,5 @@ def Curated100Frontier8342 : Prop :=
     TopologyByExample.HasCountableDispersionSet X ∧
     TopologyByExample.RigidSpace X ∧
     ¬(SigmaCompactSpace X)
-
-/-! ### Follow-ups with arcs as embeddings -/
-
-/-- TBE-OP-11214: Space: locally arc connected, unique sequential limits, not Hausdorff (with arcs).
-Does there exist a topological space that is locally arc connected, has unique sequential limits,
-and is not Hausdorff, where arcs are embeddings of [0, 1]? -/
-def Curated100Frontier11214 : Prop :=
-  ∃ (X : Type) (_ : TopologicalSpace X),
-    TopologyByExample.LocallyArcConnectedSpace X ∧
-    TopologyByExample.UniqueSequentialLimitsSpace X ∧
-    ¬(T2Space X)
 
 end TopologyByExample.OpenProblems.FrontierMined

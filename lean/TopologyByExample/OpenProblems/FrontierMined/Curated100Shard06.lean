@@ -2799,11 +2799,11 @@ def Curated100Frontier9781 : Prop :=
     TopologyByExample.SemiregularSpace X ∧
     ¬(TopologyByExample.CountablyMetacompactSpace X)
 
-/-- TBE-OP-9782: Space: injectively path connected, KC square, not sober. Does there exist a
-topological space that is injectively path connected, has a KC square, and is not sober? -/
+/-- TBE-OP-9782: Space: arc connected, KC square, not sober. Does there exist a topological space
+that is arc connected, has a KC square, and is not sober? -/
 def Curated100Frontier9782 : Prop :=
   ∃ (X : Type) (_ : TopologicalSpace X),
-    TopologyByExample.InjectivelyPathConnectedSpace X ∧
+    TopologyByExample.ArcConnectedSpace X ∧
     TopologyByExample.KCSquare X ∧
     ¬(TopologyByExample.SoberSpace X)
 
@@ -5024,15 +5024,6 @@ def Curated100Frontier11215 : Prop :=
     TopologyByExample.LocallyArcConnectedSpace X ∧
     ¬(SequentialSpace X)
 
-/-- TBE-OP-11216: Space: arc connected, KC square, not sober (with arcs). Does there exist a
-topological space that is arc connected, has a KC square, and is not sober, where arcs are
-embeddings of [0, 1]? -/
-def Curated100Frontier11216 : Prop :=
-  ∃ (X : Type) (_ : TopologicalSpace X),
-    TopologyByExample.ArcConnectedSpace X ∧
-    TopologyByExample.KCSquare X ∧
-    ¬(TopologyByExample.SoberSpace X)
-
 /-- TBE-OP-11221: Space: simply connected, unique sequential limits, not arc connected (with arcs).
 Does there exist a topological space that is simply connected, has unique sequential limits, and is
 not arc connected, where arcs are embeddings of [0, 1]? -/
@@ -5059,6 +5050,7 @@ def Curated100Frontier11223 : Prop :=
     LocallyPathConnectedSpace X ∧
     TopologyByExample.UniqueSequentialLimitsSpace X ∧
     ¬(TopologyByExample.LocallyArcConnectedSpace X)
+
 /-- TBE-OP-11226: Space: locally arc connected, unique sequential limits, not well-filtered (with
 arcs). Does there exist a topological space that is locally arc connected, has unique sequential
 limits, and is not well-filtered, where arcs are embeddings of [0, 1]? -/

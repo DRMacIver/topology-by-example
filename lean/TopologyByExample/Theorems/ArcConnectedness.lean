@@ -62,7 +62,7 @@ instance (priority := 100) InjectivelyPathConnectedSpace.pathPreconnectedSpace
   · obtain ⟨p, _⟩ := exists_injective_path x y h
     exact ⟨p⟩
 
-/-- A homeomorphism transports arc connectedness. -/
+/-- A homeomorphism transports injective path connectedness. -/
 theorem injectivelyPathConnectedSpace_of_homeomorph (f : X ≃ₜ Y)
     (h : InjectivelyPathConnectedSpace X) :
     InjectivelyPathConnectedSpace Y := by
@@ -73,7 +73,7 @@ theorem injectivelyPathConnectedSpace_of_homeomorph (f : X ≃ₜ Y)
   have hq : Function.Injective q := f.injective.comp hp
   simpa using (show ∃ q : Path (f (f.symm x)) (f (f.symm y)), Function.Injective q from ⟨q, hq⟩)
 
-/-- Arc connectedness is invariant under homeomorphisms. -/
+/-- Injective path connectedness is invariant under homeomorphisms. -/
 theorem Homeomorph.injectivelyPathConnectedSpace_iff (e : X ≃ₜ Y) :
     InjectivelyPathConnectedSpace X ↔ InjectivelyPathConnectedSpace Y :=
   ⟨injectivelyPathConnectedSpace_of_homeomorph e,
@@ -86,14 +86,14 @@ class LocallyInjectivelyPathConnectedSpace (X : Type*) [TopologicalSpace X] : Pr
   exists_open : ∀ x : X, ∀ U : Set X, IsOpen U → x ∈ U →
     ∃ V : Set X, IsOpen V ∧ x ∈ V ∧ V ⊆ U ∧ InjectivelyPathConnectedSpace V
 
-/-- Discrete spaces are locally arc connected. -/
+/-- Discrete spaces are locally injectively path connected. -/
 instance (priority := 100) LocallyInjectivelyPathConnectedSpace.of_discreteTopology
     [DiscreteTopology X] :
     LocallyInjectivelyPathConnectedSpace X := by
   refine ⟨fun x U _ hx ↦ ⟨{x}, isOpen_discrete _, mem_singleton x, ?_, inferInstance⟩⟩
   exact singleton_subset_iff.mpr hx
 
-/-- Local arc connectedness implies local path connectedness. -/
+/-- Local injective path connectedness implies local path connectedness. -/
 instance (priority := 100) LocallyInjectivelyPathConnectedSpace.locallyPathConnectedSpace
     [LocallyInjectivelyPathConnectedSpace X] : LocallyPathConnectedSpace X := by
   constructor
@@ -108,7 +108,7 @@ instance (priority := 100) LocallyInjectivelyPathConnectedSpace.locallyPathConne
   exact ⟨V, hV.mem_nhds hxV, isPathConnected_iff_pathConnectedSpace.mpr inferInstance,
     hVW.trans hWU⟩
 
-/-- A homeomorphism transports local arc connectedness. -/
+/-- A homeomorphism transports local injective path connectedness. -/
 theorem locallyInjectivelyPathConnectedSpace_of_homeomorph (f : X ≃ₜ Y)
     (h : LocallyInjectivelyPathConnectedSpace X) : LocallyInjectivelyPathConnectedSpace Y := by
   refine ⟨fun y U hU hy ↦ ?_⟩
@@ -119,7 +119,7 @@ theorem locallyInjectivelyPathConnectedSpace_of_homeomorph (f : X ≃ₜ Y)
   · rintro _ ⟨x, hx, rfl⟩; exact hVU hx
   · exact (Homeomorph.injectivelyPathConnectedSpace_iff (f.image V)).mp hArc
 
-/-- Local arc connectedness is invariant under homeomorphisms. -/
+/-- Local injective path connectedness is invariant under homeomorphisms. -/
 theorem Homeomorph.locallyInjectivelyPathConnectedSpace_iff (e : X ≃ₜ Y) :
     LocallyInjectivelyPathConnectedSpace X ↔ LocallyInjectivelyPathConnectedSpace Y :=
   ⟨locallyInjectivelyPathConnectedSpace_of_homeomorph e,

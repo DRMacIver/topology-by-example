@@ -14,6 +14,7 @@ public import TopologyByExample.OpenProblems.FrontierMined.Curated100Shard07
 import TopologyByExample.Theorems.CWComplexExclusions
 import TopologyByExample.Theorems.KCSquare
 import TopologyByExample.Theorems.UniqueSequentialLimits
+import TopologyByExample.Theorems.UniqueSequentialPaths
 
 /-!
 # Further properties of the uniform cone over the cocountable reals
@@ -43,6 +44,10 @@ private theorem has_kcSpace : KCSpace ConeSpace := by
 private theorem has_uniqueSequentialLimits : UniqueSequentialLimitsSpace ConeSpace := by
   have := has_kcSpace
   exact uniqueSequentialLimitsSpace_of_kcSpace
+
+private theorem has_arcConnected : ArcConnectedSpace ConeSpace := by
+  have := has_kcSpace
+  exact .of_kcSpace UniformCone.injectivelyPathConnectedSpace_any
 
 private theorem has_pathConnected : PathPreconnectedSpace ConeSpace := by
   have : InjectivelyPathConnectedSpace ConeSpace := UniformCone.injectivelyPathConnectedSpace_any
@@ -145,7 +150,7 @@ theorem op9681 : Curated100Frontier9681 :=
 
 /-- TBE-OP-9782 follows from the uniform cone over the cocountable reals. -/
 theorem op9782 : Curated100Frontier9782 :=
-  ⟨ConeSpace, inferInstance, UniformCone.injectivelyPathConnectedSpace_any, cone_kcSquare,
+  ⟨ConeSpace, inferInstance, has_arcConnected, cone_kcSquare,
     cone_not_soberSpace⟩
 
 /-- TBE-OP-10103 follows from the uniform cone over the cocountable reals. -/
@@ -154,18 +159,18 @@ theorem op10103 : Curated100Frontier10103 :=
 
 /-- TBE-OP-10281 follows from the uniform cone over the cocountable reals. -/
 theorem op10281 : Curated100Frontier10281 :=
-  ⟨ConeSpace, inferInstance, UniformCone.injectivelyPathConnectedSpace_any, has_kcSpace,
+  ⟨ConeSpace, inferInstance, has_arcConnected, has_kcSpace,
     cone_not_soberSpace⟩
 
 /-- TBE-OP-10286 follows from the uniform cone over the cocountable reals. -/
 theorem op10286 : Curated100Frontier10286 :=
-  ⟨ConeSpace, inferInstance, UniformCone.injectivelyPathConnectedSpace_any,
+  ⟨ConeSpace, inferInstance, has_arcConnected,
       has_uniqueSequentialLimits,
     cone_not_soberSpace⟩
 
 /-- TBE-OP-10397 follows from the uniform cone over the cocountable reals. -/
 theorem op10397 : Curated100Frontier10397 :=
-  ⟨ConeSpace, inferInstance, UniformCone.injectivelyPathConnectedSpace_any, cone_kcSquare,
+  ⟨ConeSpace, inferInstance, has_arcConnected, cone_kcSquare,
       cone_not_t2Space⟩
 
 end TopologyByExample.OpenProblems.Solutions.TbeOp6683.ConeCases

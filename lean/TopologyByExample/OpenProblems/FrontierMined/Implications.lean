@@ -408,14 +408,13 @@ def TransferCountablePowerCountablyParacompact : Prop :=
       TopologyByExample.CountablyParacompactSpace X →
       TopologyByExample.CountablyParacompactSpace (ℕ → X)
 
-/-- Does a countable power reflect injectively path connectedness? [steen-seebach-2e, Unary operator
-transfer miner: countable-power reflects injectively path connected; Type A (ZFC)]. If the countable
-power X^ℕ of a topological space X is injectively path connected, must X itself be injectively path
-connected? -/
+/-- Does a countable power reflect arc-connectedness? [steen-seebach-2e, Unary operator transfer
+miner: countable-power reflects arc-connected; Type A (ZFC)]. If the countable power X^ℕ of a
+topological space X is arc-connected, must X itself be arc-connected? -/
 def TransferCountablePowerReflectsArcConnected : Prop :=
   ∀ (X : Type) [TopologicalSpace X],
-      TopologyByExample.InjectivelyPathConnectedSpace (ℕ → X) →
-      TopologyByExample.InjectivelyPathConnectedSpace X
+      TopologyByExample.ArcConnectedSpace (ℕ → X) →
+      TopologyByExample.ArcConnectedSpace X
 
 /-- Is the binary product of two Baire spaces necessarily a Baire space? [steen-seebach-2e, Binary
 operator transfer miner: product preserves baire; Type A (ZFC)]. If X and Y are Baire spaces, must
@@ -485,15 +484,5 @@ def TransferProductTychonoffCountablyMetacompact : Prop :=
       TopologyByExample.CountablyMetacompactSpace X →
       TopologyByExample.CountablyMetacompactSpace Y →
       TopologyByExample.CountablyMetacompactSpace (X × Y)
-
-/-! ### Follow-ups with arcs as embeddings -/
-
-/-- TBE-OP-11224: Does a countable power reflect arc-connectedness? (with arcs). If the countable
-power X^ℕ of a topological space X is arc-connected, must X itself be arc-connected, where arcs are
-embeddings of [0, 1]? -/
-def TransferCountablePowerReflectsArcs : Prop :=
-  ∀ (X : Type) [TopologicalSpace X],
-      TopologyByExample.ArcConnectedSpace (ℕ → X) →
-      TopologyByExample.ArcConnectedSpace X
 
 end TopologyByExample.OpenProblems.FrontierMined

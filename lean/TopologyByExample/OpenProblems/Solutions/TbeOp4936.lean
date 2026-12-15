@@ -22,6 +22,7 @@ namespace TopologyByExample.OpenProblems.Solutions.TbeOp4936
 /-- Resolution of TbeOp4936 via `TopologyByExample.SpaceProperties.LineTwoOriginsPowerArc`. -/
 theorem disproved : ¬ OpenProblems.FrontierMined.TransferCountablePowerReflectsArcConnected :=
   fun h ↦ not_injectivelyPathConnectedSpace_lineWithOrigins (ι := Bool)
-    (h _ TopologyByExample.SpaceProperties.LineTwoOriginsPowerArc.injectivelyPathConnectedSpace)
+    (@ArcConnectedSpace.injectivelyPathConnectedSpace _ _
+      (h _ TopologyByExample.SpaceProperties.LineTwoOriginsPowerArc.arcConnectedSpace))
 
 end TopologyByExample.OpenProblems.Solutions.TbeOp4936

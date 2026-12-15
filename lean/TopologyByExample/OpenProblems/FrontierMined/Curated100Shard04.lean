@@ -4988,6 +4988,7 @@ def Curated100Frontier11220 : Prop :=
     TopologyByExample.PathPreconnectedSpace X ∧
     TopologyByExample.UniqueSequentialLimitsSpace X ∧
     ¬(TopologyByExample.ArcConnectedSpace X)
+
 /-- TBE-OP-11225: Space: locally arc connected, unique sequential limits, not coherent (with arcs).
 Does there exist a topological space that is locally arc connected, has unique sequential limits,
 and is not coherent, where arcs are embeddings of [0, 1]? -/
