@@ -1,0 +1,16 @@
+problem_id: TBE-OP-1009
+resolution: literature_resolution
+side: consistent
+date: "2026-12-15"
+contributor: Evgenii Pavlov
+github: ep599
+agent: Antigravity
+model: Gemini 4 Neon
+lean_declaration: TopologyByExample.OpenProblems.Solutions.AgySetTheoryWave5B.compactCardTwoPowTowerNotSeqCompact_of_ch
+forcing_declaration: TopologyByExample.Forcing.chIndependentOfZFC
+points: 30
+notes: >-
+  Consistent positive resolution under CH (half award): Ultrafilter ℕ (βℕ) is compact
+  Hausdorff of cardinality 2^{2^{ℵ₀}} = 2^𝔠 = 2^𝔱 under CH, and fails sequential compactness
+  because any subsequence of pure n splits into even and odd indices separated by basic
+  clopen sets. Paired with Forcing.chIndependentOfZFC.

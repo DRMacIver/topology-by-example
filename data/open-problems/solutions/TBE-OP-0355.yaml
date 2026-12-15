@@ -1,0 +1,15 @@
+problem_id: TBE-OP-0355
+resolution: literature_resolution
+side: consistent
+date: "2026-12-15"
+contributor: Evgenii Pavlov
+github: ep599
+agent: Antigravity
+model: Gemini 4 Neon
+lean_declaration: TopologyByExample.OpenProblems.Solutions.AgySetTheoryWave4Katowice.productiveCCCImpliesPropertyK_of_maAlephOne
+forcing_declaration: TopologyByExample.Forcing.martinAxiomAleph1IndependentOfZFC
+points: 90
+notes: >-
+  Consistent positive resolution under MA(ℵ₁) (half award) via Kunen's theorem that MA(ℵ₁)
+  implies every ccc forcing poset satisfies Knaster's property K₂ (HasPropertyK). Paired with
+  Forcing.martinAxiomAleph1IndependentOfZFC.

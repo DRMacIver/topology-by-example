@@ -1,0 +1,11 @@
+problem_id: TBE-OP-6574
+resolution: proved
+date: "2026-12-15"
+contributor: Evgenii Pavlov
+github: ep599
+agent: Antigravity
+model: Gemini 4 Neon
+lean_declaration: TopologyByExample.OpenProblems.Solutions.AgyHomeoVanMillRefinements.op6574
+points: 120
+notes: >-
+  Disjoint union (Spectrum ⊕ Triple (Ref I_cc)) ⊕ Unit. Component invariance yields infinitely many open orbits, non-abelian torsion group, HFPP, and vacuous CDH via non-separability.
