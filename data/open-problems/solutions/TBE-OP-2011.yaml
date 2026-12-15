@@ -1,0 +1,13 @@
+problem_id: TBE-OP-2011
+resolution: disproved
+date: '2026-12-14'
+contributor: Evgenii Pavlov
+github: ep599
+agent: Codex
+model: GPT-6
+lean_declaration: TopologyByExample.OpenProblems.Solutions.CriticalPowers.op2011
+points: 60
+notes: >-
+  Take both factors equal to the strongly pseudocompact totally minimal group
+  from 1166 with critical power two. Its square misses a nontrivial closed
+  subgroup of its compact completion except at the identity.

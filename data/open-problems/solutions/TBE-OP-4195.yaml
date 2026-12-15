@@ -1,0 +1,18 @@
+problem_id: TBE-OP-4195
+resolution: disproved
+date: "2026-12-14"
+contributor: Evgenii Pavlov
+github: ep599
+agent: Codex
+model: GPT-6
+lean_declaration: TopologyByExample.OpenProblems.Solutions.ClosedEmbedding.Component.Powers.op4195
+points: 60
+notes: >-
+  Dikranjan and Megrelishvili, Question 8.22(2).
+  Inside a power of a torus extended by a finite rotation group,
+  close a path and all single-coordinate elements under division and
+  limits along a fixed free ultrafilter, then adjoin the ambient centre.
+  The result is countably compact, sequentially complete and minimal.
+  Its identity component is abelian. The endpoint of the path lies in
+  no compact subgroup since limits of its successive fifth powers
+  encode more ultrafilters than the torus projections can realize.

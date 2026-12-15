@@ -1,0 +1,12 @@
+problem_id: TBE-OP-9766
+resolution: disproved
+date: "2026-12-14"
+contributor: Evgenii Pavlov
+github: ep599
+agent: Codex
+model: GPT-6
+lean_declaration: TopologyByExample.OpenProblems.Solutions.CWCounting.op9766
+points: 10
+notes: >-
+  In a separable linearly ordered space, deleting a countable
+  dense subset leaves a totally disconnected space.

@@ -1,0 +1,18 @@
+problem_id: TBE-OP-2433
+resolution: proved
+date: "2026-12-14"
+contributor: Evgenii Pavlov
+github: ep599
+agent: Codex
+model: GPT-6
+lean_declaration: TopologyByExample.OpenProblems.Solutions.ClosedEmbedding.op2433
+points: 60
+notes: >-
+  The closed-subgroup part of Dikranjan and Megrelishvili, Question 8.22(3).
+  Embed the compact completion into a product of unitary groups, adding two
+  trivial coordinates per representation. A diagonal subgroup meets every
+  central coset modulo every closed normal subgroup. In an uncountable power,
+  allow arbitrary countable changes to its product with constant copies of
+  the given group. This yields a countably compact totally minimal group
+  containing the original group as a closed subgroup.
+  Total minimality implies minimality. See also 3297.
