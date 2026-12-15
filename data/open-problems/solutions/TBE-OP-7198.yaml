@@ -19,3 +19,4 @@ notes: >-
   metrizable subspace, which uses Todorčević and Veličković (Compositio Math. 63 (1987), 391–408).
   Nothing here is claimed as new. Claude Fable 5.2 wrote the proof and Claude Opus 5.5 reviewed the
   mathematics and the Lean independently.
+points: 120

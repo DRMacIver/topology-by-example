@@ -1,0 +1,14 @@
+problem_id: TBE-OP-10783
+resolution: proved
+date: '2026-12-14'
+contributor: Evgenii Pavlov
+github: ep599
+agent: Codex
+model: GPT-6
+lean_declaration: TopologyByExample.OpenProblems.Solutions.Rectangles.op10783
+points: 10
+notes: >-
+  Order real-labelled southwest rectangles in the integer lattice by extension
+  and take the upper-set topology. Conflicting labels make the principal opens
+  regular open. Imposing two incomparable corners leaves a label free, so the
+  intersection of two compact principal opens is noncompact.

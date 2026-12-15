@@ -12,7 +12,10 @@ style and naming conventions, and its standard linter set is enabled. `lake buil
 files: `Crosswalk/MathlibCheck.lean` (the Mathlib crosswalk), `Generated/ContentCheck.lean`
 (every `lean`-status item of `content/`) and `Generated/SliceCheck.lean` (each formalised slice's
 data against `content/`, the Lean algorithm against Python's `decide` on every row, and the
-correctness and completeness theorems the slice's `lean` field names). It must pass with no errors
+correctness and completeness theorems the slice's `lean` field names). It also builds the
+open-problem award link check under `OpenProblems/Solutions/LinkCheck/`, which is not committed:
+generate it with `uv run tools/gen_open_problem_solution_check.py` (gitignored, never hand-edited;
+CI's Lean job runs the generator before building). It must pass with no errors
 and no warnings: check with `lake build --wfail`. `lake build` applies the syntax linters (line
 length, headers, style); `lake env lean File.lean` does not. An incremental `lake build --wfail` is
 the normal check: Lake replays the stored messages of every up-to-date module, so an old warning
@@ -47,13 +50,13 @@ when newer pushes arrive. Superseded runs on the same PR still cancel.
 On a pull request the Lean job builds and lints only when the diff from the merge commit's first
 parent touches `lean/` (except `lean/Textbooks/` and Markdown), the build and lint scripts
 (`tools/prune_lean_cache.py`, `tools/lean_solution_lint.py`, `tools/lean_build_profile.py`) or
-`checks.yml`. Generated Lean is committed and the Python job checks it is up to date, so a content or
-crosswalk change that alters it appears under `lean/`. When only discovery inputs change (`content/`,
-`data/`, `notes/open-problems-survey/`, the Python package outside `site/`, the theory pipeline and
-exporter, the Counterexamples test, `pyproject.toml`, `uv.lock`), the job restores main's build of the
-base commit, checks it with `lake build --no-build --wfail`, and runs the Counterexamples test and
-discovery without compiling or linting; if that build is missing or incomplete, discovery is skipped
-with a warning. Otherwise the job's steps are skipped and the required check still passes. Before
+`checks.yml`, or the inputs of the generated award link check (`data/open-problems/solutions/`,
+`data/open-problems/bonuses/`, the catalogue, the record parser and
+`tools/gen_open_problem_solution_check.py`). Other generated Lean is committed and the Python job checks it
+is up to date, so a content or crosswalk change that alters it appears under `lean/`. When only the Counterexamples test's inputs change (`content/`,
+`data/`, `notes/open-problems-survey/`, the Python package outside `site/`, the exporter,
+`pyproject.toml`, `uv.lock`), the job restores main's build of the base commit and runs that test
+without compiling or linting. Theory discovery is not run in CI. Otherwise the job's steps are skipped and the required check still passes. Before
 restoring, a pull request waits up to 30 minutes for main's build of the base commit when a Checks run
 on main for that commit is still running its Lean job (a merge just before the PR's push would
 otherwise force a rebuild of everything it changed), then restores that commit's entry, or failing

@@ -470,8 +470,11 @@ def test_real_data_invariants():
     c = load_content(CONTENT_DIR)
     # These invariants concern the unconditional closure and its minimal gaps.
     # Conditional witness annotations have separate synthetic coverage above.
-    opts = F.Options(max_size=3, max_depth=1, jobs=1, axiom_witnesses=False)
+    # The base spaces alone (no constructions) and pairs of literals: enough for the gaps and the
+    # sampled rows below to be non-trivial, in seconds. The closure under operators is tested on synthetic content.
+    opts = F.Options(max_size=2, max_depth=0, jobs=1, axiom_witnesses=False)
     an = F.analyse(c, opts)
+    assert an.combinations
     props = an.properties
     th = F.Theory(c, opts.min_status)
     search = F.Search.build(props, an.rows)

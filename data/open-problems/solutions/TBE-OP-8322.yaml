@@ -12,3 +12,4 @@ notes: >-
   t²` and fixing every other point is a strictly increasing bijection, so a homeomorphism other than
   the identity. Claude Fable 5.2 wrote the proof and Claude Opus 5.5 reviewed the mathematics and
   the Lean independently.
+points: 20

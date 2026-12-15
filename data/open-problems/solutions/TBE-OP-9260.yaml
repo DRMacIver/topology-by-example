@@ -13,3 +13,4 @@ notes: >-
   inside it. Intersecting one open set per witness point rules this out. The
   least open neighbourhoods are compact, giving local compactness and hence
   core compactness.
+points: 10

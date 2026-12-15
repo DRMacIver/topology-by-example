@@ -1,0 +1,16 @@
+problem_id: TBE-OP-7460
+resolution: disproved
+date: "2026-12-14"
+contributor: "David R. MacIver"
+github: DRMacIver
+agent: "Claude Code"
+model: "Claude Opus 5.5"
+lean_declaration: TopologyByExample.OpenProblems.Solutions.CuratedRefutations.Misc.disproved7460
+notes: >-
+  A compact space admitting a topological group structure has a Haar probability measure that is
+  positive on nonempty open sets, so it satisfies the countable chain condition. A Corson compact
+  space is compact, Hausdorff and Fréchet–Urysohn, hence countably tight, and a compact Hausdorff
+  countably tight space with the countable chain condition has weight at most c (Šapirovskiĭ,
+  Arhangel'skiĭ). A Corson compact space of weight at most c has at most c points, hence at most
+  2^c.
+points: 15

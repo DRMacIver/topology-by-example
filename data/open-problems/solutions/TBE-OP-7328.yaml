@@ -9,3 +9,4 @@ lean_declaration: TopologyByExample.OpenProblems.Solutions.TbeOp6655.Paths.op732
 notes: >-
   Use the finite support extension of the sum of the real line and the discrete power set of the
   reals. Every basis must contain each isolated singleton in the second summand.
+points: 60

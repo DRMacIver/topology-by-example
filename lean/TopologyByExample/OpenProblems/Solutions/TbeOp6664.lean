@@ -6,7 +6,7 @@ Authors: Deklan Webster
 module
 
 public import TopologyByExample.OpenProblems.FrontierMined.Curated100Shard01
-public import TopologyByExample.OpenProblems.Solutions.TbeOp6664.Group
+public import TopologyByExample.Spaces.BiconnectedGroups.Example
 
 /-!
 # A biconnected topological group of cardinality continuum

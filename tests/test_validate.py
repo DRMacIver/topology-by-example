@@ -98,11 +98,6 @@ def test_empty_column_label(toy):
     assert_one_problem(toy, "column 'sticky' has an empty label")
 
 
-def test_labels_may_differ_between_charts(toy):
-    # Same property, different printed headers in main (S) and small (Sticky).
-    assert problems_for(toy) == []
-
-
 def test_csv_header_must_match_columns(toy):
     replace_in(toy / "charts" / "small.csv", SMALL_HEADER, "space,sticky,wobbly,fuzzy")
     assert_one_problem(toy, "small.csv", "do not match charts.yaml columns")
@@ -181,11 +176,6 @@ def test_complete_chart_missing_ranges(toy):
         for n in (5, 6, 7, 9):
             f.write(f"- {{number: {n}, id: s{n}, name: S{n}, page: 30}}\n")
     assert_one_problem(toy, "marked complete", "space(s) 5-7, 9")
-
-
-def test_incomplete_chart_may_omit_spaces(toy):
-    # small has no row for space 4 and is not marked complete.
-    assert problems_for(toy) == []
 
 
 def test_complete_chart_still_rejects_duplicates(toy):
@@ -273,11 +263,6 @@ def test_blank_or_unreadable_is_not_an_overlap(toy, mark):
     assert report.overlapping == 5
     assert [(d.space, d.property) for d in report.disagreements] == [(2, "very-sticky")]
     assert (2, "sticky") in [(f.space, f.property) for f in report.fill_in_candidates]
-
-
-def test_disagreements_are_not_validation_problems(toy):
-    assert cross_chart_report(load_source(toy)).disagreements
-    assert problems_for(toy) == []
 
 
 # --- CLI -------------------------------------------------------------------

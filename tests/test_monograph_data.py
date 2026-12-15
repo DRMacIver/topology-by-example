@@ -80,11 +80,18 @@ def test_monograph_manifests_valid():
 
 @pytest.mark.integration
 def test_monograph_generated_files_up_to_date():
+    from functools import cache
+
+    from topology_by_example.content import load_content
+
+    shared = cache(load_content)  # the generators only read the content: one load serves them all
     for meta, mdir in _discover_monographs():
         gen_path = mdir / "generate.py"
         if not gen_path.is_file():
             continue
         gen = _load_generator(gen_path)
+        if hasattr(gen, "load_content"):
+            gen.load_content = shared
         expected = gen.build_all()
         gen_dir = mdir / "generated"
         for name, content in expected.items():
@@ -102,9 +109,8 @@ def test_monograph_sources_are_pure_ascii():
         if path.suffix not in {".tex", ".bib"}:
             continue
         data = path.read_bytes()
-        non_ascii = [(i, b) for i, b in enumerate(data) if b >= 128]
-        if non_ascii:
-            bad.append(f"{path.relative_to(REPO_ROOT)}: {len(non_ascii)} non-ASCII byte(s)")
+        if not data.isascii():
+            bad.append(f"{path.relative_to(REPO_ROOT)}: {sum(b >= 128 for b in data)} non-ASCII byte(s)")
     assert not bad, "\n".join(bad)
 
 

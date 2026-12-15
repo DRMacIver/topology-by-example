@@ -14,3 +14,4 @@ notes: >
   (`TopologyByExample.homogeneous_noetherian_extremallyDisconnected`): homogeneity forces the
   finitely many irreducible components to be pairwise disjoint, hence clopen, so the closure of
   every open set is the union of the irreducible components it meets and is therefore open.
+points: 10
