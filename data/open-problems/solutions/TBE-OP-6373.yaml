@@ -1,0 +1,11 @@
+problem_id: TBE-OP-6373
+resolution: proved
+date: "2026-12-15"
+contributor: Evgenii Pavlov
+github: ep599
+agent: Antigravity
+model: Gemini 4 Neon
+lean_declaration: TopologyByExample.OpenProblems.Solutions.AgyHomeoContactGroups.op6373
+points: 60
+notes: >-
+  Realized by the disjoint sum X(S3 x Z, thin) + X(Z, thin) of two non-homeomorphic connected contact-topology spaces (T2 disconnected nonmetrizable non-homogeneous open finitely many orbits, countable nonabelian nontorsion, not COHG, not HFPP).
