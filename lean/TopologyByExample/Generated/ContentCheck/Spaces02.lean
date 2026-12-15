@@ -132,6 +132,9 @@ public import TopologyByExample.Spaces.SwingleProfiles
 public import TopologyByExample.Spaces.T2TorsionNonCompactOpenSpace
 public import TopologyByExample.Spaces.Telophase
 public import TopologyByExample.Spaces.ThomasPlank
+public import TopologyByExample.Spaces.ThreeColourGraph
+public import TopologyByExample.Spaces.ThreeColourHomotopy
+public import TopologyByExample.Spaces.ThreeColourMaps
 public import TopologyByExample.Spaces.TorsionHomeoNonCompactOpenSpace
 public import TopologyByExample.Spaces.TorsionNormal
 public import TopologyByExample.Spaces.TwoLimitSequence
@@ -4242,6 +4245,41 @@ example : ¬(TopologyByExample.HomeomorphismFixedPointProperty TopologyByExample
     TopologyByExample.ThetaGraph.not_homeomorphismFixedPointProperty
 -- Condition nonempty of theta-graph
 example : Nonempty TopologyByExample.ThetaGraph :=
+    inferInstance
+-- three-colour-graph
+noncomputable example : TopologicalSpace TopologyByExample.ThreeColourGraph.Space := inferInstance
+-- three-colour-graph: countable-endomorphisms = true
+example : TopologyByExample.CountableEndomorphisms TopologyByExample.ThreeColourGraph.Space :=
+    TopologyByExample.ThreeColourGraph.countableMaps
+-- three-colour-graph: finitely-generated-fundamental-group = false
+example : ¬(TopologyByExample.FinitelyGeneratedFundamentalGroupSpace TopologyByExample.ThreeColourGraph.Space) :=
+    TopologyByExample.ThreeColourGraph.not_fg
+-- three-colour-graph: semilocally-simply-connected = false
+example : ¬(TopologyByExample.LocalHomotopy.SemiSimple (TopologyByExample.ThreeColourGraph.Space)) :=
+    TopologyByExample.ThreeColourGraph.not_semiSimple
+-- Result three-colour-graph/specialisation: Specialisation in the three-colour graph
+noncomputable example := @TopologyByExample.ThreeColourGraph.closure_singleton
+assert_standard_axioms TopologyByExample.ThreeColourGraph.closure_singleton
+-- Result three-colour-graph/closed-sets: The proper closed sets of the three-colour graph
+noncomputable example := @TopologyByExample.ThreeColourGraph.closed_form
+assert_standard_axioms TopologyByExample.ThreeColourGraph.closed_form
+-- Result three-colour-graph/infinite-image: Self-maps with infinite image are shifts
+noncomputable example := @TopologyByExample.ThreeColourGraph.infinite_image
+assert_standard_axioms TopologyByExample.ThreeColourGraph.infinite_image
+-- Result three-colour-graph/local-star: Local images in the incidence stars
+noncomputable example := @TopologyByExample.ThreeColourGraph.local_star
+assert_standard_axioms TopologyByExample.ThreeColourGraph.local_star
+-- Result three-colour-graph/projections: Projections of paths and homotopies to the pseudocircle
+noncomputable example := @TopologyByExample.ThreeColourGraph.view_cont
+assert_standard_axioms TopologyByExample.ThreeColourGraph.view_cont
+-- Result three-colour-graph/characters: Infinitely many characters of the fundamental group
+noncomputable example := @TopologyByExample.ThreeColourGraph.characters
+assert_standard_axioms TopologyByExample.ThreeColourGraph.characters
+-- Condition nonempty of three-colour-graph
+example : Nonempty TopologyByExample.ThreeColourGraph.Space :=
+    inferInstance
+-- Condition nontrivial of three-colour-graph
+example : Nontrivial TopologyByExample.ThreeColourGraph.Space :=
     inferInstance
 -- torsion-homeo-non-compact-open-space
 noncomputable example : TopologicalSpace TopologyByExample.Spaces.TorsionHomeoNonCompactOpenSpace.Point := inferInstance

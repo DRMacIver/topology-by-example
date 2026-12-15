@@ -484,6 +484,7 @@ public import TopologyByExample.Theorems.TelgarskyMenger
 public import TopologyByExample.Theorems.TightP
 public import TopologyByExample.Theorems.TightnessNetworkBounds
 public import TopologyByExample.Theorems.TorontoPairs
+public import TopologyByExample.Theorems.TorontoTraces
 public import TopologyByExample.Theorems.TotallySeparatedInversion
 public import TopologyByExample.Theorems.Towers
 public import TopologyByExample.Theorems.TriageBatch10Theorems
@@ -2624,6 +2625,10 @@ example (X : Type u) [TopologicalSpace X] [TopologyByExample.FunctionallyHausdor
 -- gamma-and-omega-covers: Gamma covers and omega covers
 noncomputable example := @TopologyByExample.SelectionPrinciples.IsGammaCover.isOmegaCover
 assert_standard_axioms TopologyByExample.SelectionPrinciples.IsGammaCover.isOmegaCover
+-- gch-toronto-implies-strongly-zero-dimensional: Under GCH, Toronto spaces are strongly zero-dimensional
+example (a1 : TopologyByExample.Cardinals.GCH.{u}) (X : Type u) [TopologicalSpace X] [TopologyByExample.TorontoSpace X] :
+    TopologyByExample.StronglyZeroDimensionalSpace X :=
+    TopologyByExample.TorontoTraces.strong a1
 -- gdelta-diagonal-k2-space-implies-sequential: Compactly generated spaces with a $G_\delta$-diagonal are sequential
 example (X : Type u) [TopologicalSpace X] (h1 : IsGδ (Set.diagonal X)) [CompactlyGeneratedSpace X] :
     SequentialSpace X :=

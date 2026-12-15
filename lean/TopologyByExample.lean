@@ -630,6 +630,7 @@ public import TopologyByExample.Spaces.ErdosStars
 public import TopologyByExample.Spaces.EverywhereDoubledLine
 public import TopologyByExample.Spaces.EulerComponents
 public import TopologyByExample.Spaces.EvaluationGlue
+public import TopologyByExample.Spaces.EvaluationLevels
 public import TopologyByExample.Spaces.ExtensionCardinality
 public import TopologyByExample.Spaces.FanCardinality
 public import TopologyByExample.Spaces.FanTree
@@ -954,6 +955,7 @@ public import TopologyByExample.Spaces.PuncturedFanUltrafilterAttachment
 public import TopologyByExample.Spaces.PuncturedFedorchuk
 public import TopologyByExample.Spaces.PuncturedInterval
 public import TopologyByExample.Spaces.PuncturedTori
+public import TopologyByExample.Spaces.PuncturedNormal
 public import TopologyByExample.Spaces.QuasicomponentPairs
 public import TopologyByExample.Spaces.RSWHomeoGroup
 public import TopologyByExample.Spaces.RadialCubes
@@ -1085,6 +1087,9 @@ public import TopologyByExample.Spaces.TangoraProperties
 public import TopologyByExample.Spaces.Telophase
 public import TopologyByExample.Spaces.ThomasCorkscrew
 public import TopologyByExample.Spaces.ThomasPlank
+public import TopologyByExample.Spaces.ThreeColourGraph
+public import TopologyByExample.Spaces.ThreeColourMaps
+public import TopologyByExample.Spaces.ThreeColourHomotopy
 public import TopologyByExample.Spaces.TightNovak
 public import TopologyByExample.Spaces.TightNovakSeparation
 public import TopologyByExample.Spaces.TodorcevicStrongS
@@ -2373,6 +2378,7 @@ public import TopologyByExample.Theorems.TodorcevicPart01
 public import TopologyByExample.Theorems.TodorcevicPart02
 public import TopologyByExample.Theorems.TopologicalGroupDefinitions
 public import TopologyByExample.Theorems.TorontoPairs
+public import TopologyByExample.Theorems.TorontoTraces
 public import TopologyByExample.Theorems.TorsionOrbits
 public import TopologyByExample.Theorems.TotallyPathDisconnectedHomotopy
 public import TopologyByExample.Theorems.TowerCardinalityCases

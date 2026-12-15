@@ -59,6 +59,7 @@ public import TopologyByExample.Spaces.CuratedPruningPass2Spaces
 public import TopologyByExample.Spaces.DiscreteNat
 public import TopologyByExample.Spaces.DisjointCubes
 public import TopologyByExample.Spaces.DispersionCardinality
+public import TopologyByExample.Spaces.EvaluationLevels
 public import TopologyByExample.Spaces.EverywhereDoubledLine
 public import TopologyByExample.Spaces.ExtensionCardinality
 public import TopologyByExample.Spaces.FedorchukSpine
@@ -108,6 +109,7 @@ public import TopologyByExample.Spaces.PosetTwoZeros
 public import TopologyByExample.Spaces.Presentation.Cells
 public import TopologyByExample.Spaces.Presentation.ConeHomology
 public import TopologyByExample.Spaces.PuncturedInterval
+public import TopologyByExample.Spaces.PuncturedNormal
 public import TopologyByExample.Spaces.RayExtensionBernsteinCone
 public import TopologyByExample.Spaces.RealLine
 public import TopologyByExample.Spaces.RealProjectivePlane
@@ -949,6 +951,38 @@ example (required_pos_diamond : TopologyByExample.OrdinalCombinatorics.Diamond) 
 -- Condition nontrivial of efimov-non-tight-sep-zd
 example (required_pos_diamond : TopologyByExample.OrdinalCombinatorics.Diamond) : Nontrivial (TopologyByExample.EfimovNonTightSepZd.Space required_pos_diamond) :=
     TopologyByExample.EfimovNonTightSepZd.nontrivial
+-- evaluation-levels
+noncomputable example : TopologicalSpace TopologyByExample.EvaluationLevels.Space := inferInstance
+-- evaluation-levels: compact = true
+example : CompactSpace TopologyByExample.EvaluationLevels.Space :=
+    TopologyByExample.EvaluationLevels.compact
+-- evaluation-levels: weak-hausdorff = true
+example : TopologyByExample.WeakHausdorffSpace TopologyByExample.EvaluationLevels.Space :=
+    TopologyByExample.EvaluationLevels.weak
+-- evaluation-levels: well-filtered = false
+example : ¬(TopologyByExample.WellFilteredSpace TopologyByExample.EvaluationLevels.Space) :=
+    TopologyByExample.EvaluationLevels.fails
+-- Result evaluation-levels/projection: Projection through a limit level
+noncomputable example := @TopologyByExample.EvaluationLevels.project_cont
+assert_standard_axioms TopologyByExample.EvaluationLevels.project_cont
+-- Result evaluation-levels/gap: A gap below every limit level
+noncomputable example := @TopologyByExample.EvaluationLevels.gap
+assert_standard_axioms TopologyByExample.EvaluationLevels.gap
+-- Result evaluation-levels/finite-levels: Compact Hausdorff images meet finitely many levels
+noncomputable example := @TopologyByExample.EvaluationLevels.finite_ranks
+assert_standard_axioms TopologyByExample.EvaluationLevels.finite_ranks
+-- Result evaluation-levels/intervals: Compact intervals of levels
+noncomputable example := @TopologyByExample.EvaluationLevels.interval
+assert_standard_axioms TopologyByExample.EvaluationLevels.interval
+-- Result evaluation-levels/compact-tails: Compact final segments of levels
+noncomputable example := @TopologyByExample.EvaluationLevels.compact_tail
+assert_standard_axioms TopologyByExample.EvaluationLevels.compact_tail
+-- Condition nonempty of evaluation-levels
+example : Nonempty TopologyByExample.EvaluationLevels.Space :=
+    inferInstance
+-- Condition nontrivial of evaluation-levels
+example : Nontrivial TopologyByExample.EvaluationLevels.Space :=
+    inferInstance
 -- everywhere-doubled-line
 noncomputable example : TopologicalSpace TopologyByExample.EverywhereDoubledLine := inferInstance
 -- everywhere-doubled-line: arc-connected = false
@@ -2206,6 +2240,9 @@ example : ¬(TopologyByExample.CountablyMetacompactSpace TopologyByExample.Marke
 -- punctured-sigma-product-real-lines: embeds-in-w-group = true
 example : TopologyByExample.EmbedsInWGroup TopologyByExample.MarkedSupports.Space :=
     TopologyByExample.MarkedSupports.embed
+-- punctured-sigma-product-real-lines: normal = false
+example : ¬(NormalSpace TopologyByExample.MarkedSupports.Space) :=
+    TopologyByExample.MarkedSupports.not_normal
 -- Condition nonempty of punctured-sigma-product-real-lines
 example : Nonempty TopologyByExample.MarkedSupports.Space :=
     inferInstance

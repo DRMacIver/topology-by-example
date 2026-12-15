@@ -514,6 +514,7 @@ public import TopologyByExample.Theorems.SumKSpaceReflections
 public import TopologyByExample.Theorems.TailHomeoFixed
 public import TopologyByExample.Theorems.TightP
 public import TopologyByExample.Theorems.TodorcevicPart02
+public import TopologyByExample.Theorems.TorontoTraces
 public import TopologyByExample.Theorems.TorsionLocalOrbits
 public import TopologyByExample.Theorems.TorsionOrbits
 public import TopologyByExample.Theorems.TotallyPathDisconnectedHomotopy
@@ -2428,6 +2429,10 @@ example (X : Type u) [TopologicalSpace X] [TopologyByExample.FunctionallyHausdor
 example (X : Type u) [TopologicalSpace X] [TopologyByExample.FunctionallyHausdorffSpace X] [TopologyByExample.StronglyZeroDimensionalSpace X] :
     TotallySeparatedSpace X :=
     TopologyByExample.StronglyZeroDimensionalSpace.totallySeparated
+-- gch-toronto-implies-cozero-complemented: Under GCH, Toronto spaces are cozero complemented
+example (a1 : TopologyByExample.Cardinals.GCH.{u}) (X : Type u) [TopologicalSpace X] [TopologyByExample.TorontoSpace X] :
+    TopologyByExample.CozeroComplementedSpace X :=
+    TopologyByExample.TorontoTraces.cozero a1
 -- gdelta-diagonal-implies-gdelta-points: A $G_\delta$-diagonal gives $G_\delta$ points
 example (X : Type u) [TopologicalSpace X] (h1 : IsGδ (Set.diagonal X)) :
     ∀ x : X, IsGδ ({x} : Set X) :=
@@ -5111,6 +5116,12 @@ example (X : Type u) [TopologicalSpace X] (h1 : TopologyByExample.LocalModels.Ma
 example (X : Type u) [TopologicalSpace X] [TopologyByExample.TorontoSpace X] [TopologyByExample.AlmostDiscreteSpace X] :
     Finite X :=
     TopologyByExample.TorontoSpace.finite_of_almostDiscrete
+-- toronto-counting-traces: Counting closure traces on the isolated points
+noncomputable example := @TopologyByExample.TorontoTraces.few
+assert_standard_axioms TopologyByExample.TorontoTraces.few
+-- toronto-isolates-dense: Density of the isolated points in a Toronto space
+noncomputable example := @TopologyByExample.TorontoTraces.dense_iso
+assert_standard_axioms TopologyByExample.TorontoTraces.dense_iso
 -- totally-disconnected-connected-quasicomponents-implies-totally-separated: Totally disconnected spaces with connected quasicomponents are totally separated
 example (X : Type u) [TopologicalSpace X] [TotallyDisconnectedSpace X] [TopologyByExample.ConnectedQuasicomponents X] :
     TotallySeparatedSpace X :=

@@ -2950,3 +2950,41 @@
   publisher: Reports on Mathematical Logic 55, 113–141
   doi: 10.4467/20842589RM.20.006.12438
   url: https://rml.tcs.uj.edu.pl/rml-55/06-Pikul.pdf
+- id: friedl-nagel-orson-powell-2025
+  kind: reference
+  authors: [Stefan Friedl, Matthias Nagel, Patrick Orson, Mark Powell]
+  title: The foundations of four-manifold theory in the topological category
+  year: 2025
+  journal: NYJM Monographs
+  url: https://nyjm.albany.edu/m/2025/6p.pdf
+- id: hart-junnila-van-mill-1985
+  kind: reference
+  authors: [Klaas Pieter Hart, Heikki Junnila, Jan van Mill]
+  title: A Dowker group
+  year: 1985
+  journal: Commentationes Mathematicae Universitatis Carolinae
+  url: https://www.dml.cz/bitstream/handle/10338.dmlcz/106416/CommentatMathUnivCarol_026-1985-4_16.pdf
+- id: balogh-rudin-1992
+  kind: reference
+  authors: [Zoltán Balogh, Mary Ellen Rudin]
+  title: Monotone normality
+  year: 1992
+  journal: Topology and its Applications
+  doi: 10.1016/0166-8641(92)90066-9
+  url: https://www.sciencedirect.com/science/article/pii/0166864192900669
+- id: clontz-gruenhage-2014
+  kind: reference
+  authors: [Steven Clontz, Gary Gruenhage]
+  title: Proximal compact spaces are Corson compact
+  year: 2014
+  journal: Topology and its Applications
+  doi: 10.1016/j.topol.2014.05.010
+  url: https://www.sciencedirect.com/science/article/pii/S0166864114002223
+- id: tkachuk-2024
+  kind: reference
+  authors: [V. V. Tkachuk]
+  title: A compact space K is Corson compact if and only if Cₚ(K) has a dense lc-scattered subspace
+  year: 2024
+  journal: Journal of Mathematical Analysis and Applications
+  doi: 10.1016/j.jmaa.2023.127992
+  url: https://www.sciencedirect.com/science/article/abs/pii/S0022247X23009952

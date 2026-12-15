@@ -448,6 +448,7 @@ public import TopologyByExample.Theorems.SumKSpaceReflections
 public import TopologyByExample.Theorems.T0BiconnectedNoDispersionObstructions
 public import TopologyByExample.Theorems.TightnessNetworkBounds
 public import TopologyByExample.Theorems.TorontoPairs
+public import TopologyByExample.Theorems.TorontoTraces
 public import TopologyByExample.Theorems.TotallyPathDisconnectedHomotopy
 public import TopologyByExample.Theorems.TowerCardinalityCases
 public import TopologyByExample.Theorems.TriageBatch10Theorems
@@ -2519,6 +2520,16 @@ example (X : Type u) [TopologicalSpace X] [TopologyByExample.FullyT4Space X] [T1
 -- g-delta-completely-metrizable: A G-delta subset of a completely metrizable space is completely metrizable
 noncomputable example := @IsGδ.isCompletelyMetrizableSpace
 assert_standard_axioms IsGδ.isCompletelyMetrizableSpace
+-- gch-implies-ch: GCH implies CH
+noncomputable example := @TopologyByExample.TorontoTraces.ch
+assert_standard_axioms TopologyByExample.TorontoTraces.ch
+-- gch-t2-toronto-implies-discrete: Under GCH, Hausdorff Toronto spaces are discrete
+example (a1 : TopologyByExample.Cardinals.GCH.{u}) (X : Type u) [TopologicalSpace X] [T2Space X] [TopologyByExample.TorontoSpace X] :
+    DiscreteTopology X :=
+    TopologyByExample.TorontoTraces.discrete a1
+-- gch-toronto-nonisolated-neighbourhoods: Under GCH, neighbourhoods of nonisolated points in a Toronto space meet
+noncomputable example := @TopologyByExample.TorontoTraces.meet
+assert_standard_axioms TopologyByExample.TorontoTraces.meet
 -- gdelta-diagonal-ultraparacompact-implies-kc-space: A space that has a $G_\delta$-diagonal and is ultraparacompact is KC
 example (X : Type u) [TopologicalSpace X] (h1 : IsGδ (Set.diagonal X)) [TopologyByExample.UltraparacompactSpace X] :
     TopologyByExample.KCSpace X :=
@@ -5134,6 +5145,9 @@ example (X : Type u) [TopologicalSpace X] (h1 : TopologyByExample.LocalModels.Ma
 example (X : Type u) [TopologicalSpace X] (h1 : TopologyByExample.LocalModels.Manifold false X) [TopologyByExample.UltrametrizableSpace X] :
     TopologyByExample.ScottTopologySpace X :=
     Classical.byContradiction (fun hn ↦ @TopologyByExample.ForbiddenTriples.T452 _ _ hn h1 inferInstance)
+-- toronto-uniform-traces: Uniform closure traces in a Toronto space
+noncomputable example := @TopologyByExample.TorontoTraces.uniform
+assert_standard_axioms TopologyByExample.TorontoTraces.uniform
 -- totally-disconnected-implies-countable-dispersion-set: Totally disconnected spaces have countable dispersion sets
 example (X : Type u) [TopologicalSpace X] [TotallyDisconnectedSpace X] :
     TopologyByExample.HasCountableDispersionSet X :=

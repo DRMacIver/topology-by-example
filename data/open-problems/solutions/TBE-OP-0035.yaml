@@ -1,0 +1,15 @@
+problem_id: TBE-OP-0035
+resolution: literature_resolution
+side: consistent_not
+date: '2026-12-15'
+contributor: David R. MacIver
+github: DRMacIver
+agent: Codex
+model: GPT-6
+lean_declaration: TopologyByExample.OpenProblems.Solutions.TorontoGch.op0035
+forcing_declaration: TopologyByExample.Cardinals.gchConsistentWithZFC
+points: 270
+notes: >-
+  Under GCH a Hausdorff Toronto space must be discrete. The proof counts
+  neighbourhood traces on the isolated points. This establishes only the
+  consistency of nonexistence and leaves the positive consistency question open.

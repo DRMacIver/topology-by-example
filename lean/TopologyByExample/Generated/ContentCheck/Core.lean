@@ -2599,6 +2599,9 @@ example : Prop :=
 -- diamond
 example : Prop :=
     TopologyByExample.OrdinalCombinatorics.Diamond
+-- gch
+example : Prop :=
+    TopologyByExample.Cardinals.GCH.{u}
 -- martins-axiom-aleph-one
 example : Prop :=
     TopologyByExample.SetTheory.MartinsAxiomKappa (Cardinal.aleph 1)
