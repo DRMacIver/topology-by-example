@@ -187,8 +187,9 @@ theorem exists_origin {U : Set H} (hU : IsOpen U) (hx : o ∈ U) :
     rw [dist_zero_right] at hw ⊢
     rw [norm_smul, Real.norm_of_nonneg hd]
     nlinarith [norm_nonneg w.val]
+  have := injectivelyPathConnectedSpace_of_starConvex hstar
   exact (Homeomorph.arcConnectedSpace_iff (IsEmbedding.subtypeVal.homeomorphImage _)).mpr
-    (arcConnectedSpace_of_starConvex hstar)
+    .of_injectivelyPathConnectedSpace
 
 /-- Near a point of a spine, the fan is an open segment of that spine. -/
 theorem exists_window {n : ℕ} {s : ℝ} (hs0 : 0 < s) (hs1 : s < 1) {U : Set H} (hU : IsOpen U)
@@ -261,8 +262,9 @@ theorem exists_window {n : ℕ} {s : ℝ} (hs0 : 0 < s) (hs1 : s < 1) {U : Set H
     have hconv : Convex ℝ (Subtype.val '' (Subtype.val ⁻¹' O : Set H)) := by
       rw [heq]
       exact (convex_Ioo a b).linear_image _
+    have := injectivelyPathConnectedSpace_of_convex hconv
     exact (Homeomorph.arcConnectedSpace_iff (IsEmbedding.subtypeVal.homeomorphImage _)).mpr
-      (arcConnectedSpace_of_convex hconv)
+      .of_injectivelyPathConnectedSpace
 
 /-- The fan is locally arc connected. -/
 theorem locallyArcConnectedSpace : LocallyArcConnectedSpace H := by
@@ -387,6 +389,34 @@ theorem exists_path_subtype {Y : Type*} [TopologicalSpace Y] {S : Set Y} {x y : 
      target' := Subtype.ext p.target },
    fun _ _ e ↦ hp (congrArg Subtype.val e)⟩
 
+/-- An injective path in `OnePoint H` is a closed embedding. -/
+theorem isClosedEmbedding_of_injective_path {x y : OnePoint H} (p : Path x y)
+    (hp : Function.Injective p) : IsClosedEmbedding p := by
+  refine IsClosedEmbedding.isClosedEmbedding_iff_continuous_injective_isClosedMap.mpr
+    ⟨p.continuous, hp, fun C hC ↦ ?_⟩
+  have hK : IsCompact (p '' C) := hC.isCompact.image p.continuous
+  have hpreClosed : IsClosed (((↑) : H → OnePoint H) ⁻¹' (p '' C)) := by
+    rw [← isSeqClosed_iff_isClosed]
+    intro u z hu hz
+    choose t htC htu using hu
+    obtain ⟨t₀, ht₀C, φ, hφ, hφt⟩ := hC.isCompact.isSeqCompact htC
+    have h1 : Tendsto (fun n ↦ p (t (φ n))) atTop (𝓝 (p t₀)) :=
+      (p.continuous.tendsto t₀).comp hφt
+    have h2 : Tendsto (fun n ↦ p (t (φ n))) atTop (𝓝 (z : OnePoint H)) := by
+      have : (fun n ↦ p (t (φ n))) = fun n ↦ (u (φ n) : OnePoint H) := funext fun n ↦ htu (φ n)
+      rw [this]
+      exact (continuous_coe.tendsto z).comp (hz.comp hφ.tendsto_atTop)
+    exact ⟨t₀, ht₀C, uniqueSequentialLimitsSpace.eq_of_tendsto h1 h2⟩
+  rw [← isOpen_compl_iff]
+  by_cases hinf : ∞ ∈ p '' C
+  · exact (isOpen_iff_of_notMem (not_not.mpr hinf)).mpr (by simpa using hpreClosed.isOpen_compl)
+  · refine (isOpen_iff_of_mem hinf).mpr ⟨by simpa using hpreClosed.isOpen_compl, ?_⟩
+    have hsub : p '' C ⊆ range ((↑) : H → OnePoint H) := fun w hw ↦
+      OnePoint.ne_infty_iff_exists.mp fun h ↦ hinf (h ▸ hw)
+    rw [preimage_compl, compl_compl]
+    exact isOpenEmbedding_coe.isInducing.isCompact_iff.mpr (by
+      rwa [image_preimage_eq_iff.mpr hsub])
+
 /-- A set whose finite points run up their spines inside the set is arc connected. -/
 theorem arcConnectedSpace_of_upward {V : Set (OnePoint H)}
     (hV : ∀ x ∈ V, x ≠ ∞ → ∃ n a, 0 < a ∧ a < 1 ∧ x = g n a ∧ ∀ b, a ≤ b → g n b ∈ V) :
@@ -449,7 +479,13 @@ theorem arcConnectedSpace_of_upward {V : Set (OnePoint H)}
     · exact hseg hupb hb1.le le_rfl _
   refine ⟨fun x y hxy ↦ ?_⟩
   obtain ⟨p, hp, hpV⟩ := main x y x.property y.property (fun h ↦ hxy (Subtype.ext h))
-  exact exists_path_subtype p hp hpV
+  let q : Path x y :=
+    { toFun := fun t ↦ ⟨p t, hpV t⟩
+      continuous_toFun := p.continuous.subtype_mk hpV
+      source' := Subtype.ext p.source
+      target' := Subtype.ext p.target }
+  exact ⟨q, IsEmbedding.of_comp q.continuous continuous_subtypeVal
+    (isClosedEmbedding_of_injective_path p hp).isEmbedding⟩
 
 /-- Scaling points of the fan towards the origin. -/
 def scale (q : H × unitInterval) : H :=
@@ -513,7 +549,13 @@ theorem locallyArcConnectedSpace_onePoint : LocallyArcConnectedSpace (OnePoint H
   refine ⟨fun x U hU hx ↦ ?_⟩
   induction x using OnePoint.rec with
   | infty => exact exists_infty hU hx
-  | coe z => exact exists_open_arc_of_isOpenEmbedding isOpenEmbedding_coe z hU hx
+  | coe z =>
+    obtain ⟨W, hWo, hzW, hWU, hWarc⟩ := LocallyArcConnectedSpace.exists_open z
+      (((↑) : H → OnePoint H) ⁻¹' U) (hU.preimage continuous_coe) hx
+    exact ⟨((↑) : H → OnePoint H) '' W, isOpenEmbedding_coe.isOpenMap W hWo,
+      mem_image_of_mem _ hzW, image_subset_iff.mpr hWU,
+      (Homeomorph.arcConnectedSpace_iff (isOpenEmbedding_coe.isEmbedding.homeomorphImage W)).mp
+        hWarc⟩
 
 end SpineFan
 

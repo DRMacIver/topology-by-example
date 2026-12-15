@@ -270,7 +270,6 @@ public import TopologyByExample.Theorems.Effros
 public import TopologyByExample.Theorems.EllentuckCountableMetacompactness
 public import TopologyByExample.Theorems.EllentuckMetacompact
 public import TopologyByExample.Theorems.EllentuckVanDouwen
-public import TopologyByExample.Theorems.EmbeddedArcs
 public import TopologyByExample.Theorems.EndomorphismMore
 public import TopologyByExample.Theorems.EndomorphismSeries
 public import TopologyByExample.Theorems.EuclideanCharts
@@ -1066,7 +1065,7 @@ example : Nontrivial TopologyByExample.BucketHandle.Space :=
 -- circle-half-plane-cluster-sequence-with-segment-point
 noncomputable example : TopologicalSpace TopologyByExample.Spaces.CircleHalfPlaneClusterSequenceWithSegmentPoint.Space := inferInstance
 -- circle-half-plane-cluster-sequence-with-segment-point: embedded-arc-connected = true
-example : TopologyByExample.EmbeddedArcs.Connected TopologyByExample.Spaces.CircleHalfPlaneClusterSequenceWithSegmentPoint.Space :=
+example : TopologyByExample.ArcConnectedSpace TopologyByExample.Spaces.CircleHalfPlaneClusterSequenceWithSegmentPoint.Space :=
     TopologyByExample.Spaces.CircleHalfPlaneClusterSequenceWithSegmentPoint.Space.embeddedArcConnected
 -- circle-half-plane-cluster-sequence-with-segment-point: gdelta-points = false
 example : ¬(∀ x : TopologyByExample.Spaces.CircleHalfPlaneClusterSequenceWithSegmentPoint.Space, IsGδ ({x} : Set TopologyByExample.Spaces.CircleHalfPlaneClusterSequenceWithSegmentPoint.Space)) :=
@@ -1098,7 +1097,7 @@ example : Nonempty TopologyByExample.Spaces.CircleHalfPlaneClusterSequenceWithSe
 -- circle-line-half-plane-cluster-sequence
 noncomputable example : TopologicalSpace TopologyByExample.CircleLineHalfPlaneCluster.Space := inferInstance
 -- circle-line-half-plane-cluster-sequence: embedded-arc-connected = true
-example : TopologyByExample.EmbeddedArcs.Connected TopologyByExample.CircleLineHalfPlaneCluster.Space :=
+example : TopologyByExample.ArcConnectedSpace TopologyByExample.CircleLineHalfPlaneCluster.Space :=
     TopologyByExample.CircleLineHalfPlaneCluster.Space.embeddedArcConnected
 -- circle-line-half-plane-cluster-sequence: finitely-generated-homology = false
 example : ¬(TopologyByExample.FinitelyGeneratedHomologySpace TopologyByExample.CircleLineHalfPlaneCluster.Space) :=

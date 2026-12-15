@@ -77,7 +77,7 @@ theorem radialSpace : RadialSpace T := by
 point, every upper set is arc connected. -/
 theorem arcConnectedSpaceOfIsUpperSet
     (harc : ∀ m : T, ∃ g : ℝ → T, Continuous g ∧ Injective g ∧ ∀ r, m < g r)
-    {U : Set T} (hU : IsUpperSet U) : ArcConnectedSpace U := by
+    {U : Set T} (hU : IsUpperSet U) : InjectivelyPathConnectedSpace U := by
   classical
   refine ⟨fun p q hpq => ?_⟩
   obtain ⟨g, hg, hgi, hgm⟩ := harc (max p.val q.val)
@@ -167,7 +167,7 @@ theorem arcConnectedSpaceOfIsUpperSet
 is locally arc connected. -/
 theorem locallyArcConnectedSpace
     (harc : ∀ m : T, ∃ g : ℝ → T, Continuous g ∧ Injective g ∧ ∀ r, m < g r) :
-    LocallyArcConnectedSpace T :=
+    LocallyInjectivelyPathConnectedSpace T :=
   ⟨fun _ U hU hx => ⟨U, hU, hx, subset_rfl,
     arcConnectedSpaceOfIsUpperSet harc (Topology.IsUpper.isUpperSet_of_isOpen hU)⟩⟩
 

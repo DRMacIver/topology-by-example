@@ -165,6 +165,7 @@ public import TopologyByExample.Spaces.TwoPoleExtension
 public import TopologyByExample.Spaces.UltraconnectedSupports
 public import TopologyByExample.Spaces.UltrafilterCorkscrewTreeSpaces
 public import TopologyByExample.Spaces.UnitInterval
+public import TopologyByExample.Spaces.WedgeTwoAcyclicIcosahedralComplexes
 public import TopologyByExample.Spaces.WheelAdditionalProperties
 public import TopologyByExample.Theorems.AlexandrovSpaces
 public import TopologyByExample.Theorems.AlphaProperties
@@ -222,7 +223,6 @@ public import TopologyByExample.Theorems.Dowker
 public import TopologyByExample.Theorems.DowkerAlephTwo.Ordinals
 public import TopologyByExample.Theorems.DowkerAlephTwo.Topology
 public import TopologyByExample.Theorems.Effros
-public import TopologyByExample.Theorems.EmbeddedArcs
 public import TopologyByExample.Theorems.EmbeddedDoubleLimits
 public import TopologyByExample.Theorems.ErdosInfinityFixed
 public import TopologyByExample.Theorems.EuclideanCharts
@@ -751,10 +751,10 @@ example : Nontrivial (TopologyByExample.CofinitePoint TopologyByExample.CodedCyl
 -- cofinite-reals-times-plane
 noncomputable example : TopologicalSpace (CofiniteTopology ℝ × ℝ × ℝ) := inferInstance
 -- cofinite-reals-times-plane: embedded-arc-connected = true
-example : TopologyByExample.EmbeddedArcs.Connected (CofiniteTopology ℝ × ℝ × ℝ) :=
+example : TopologyByExample.ArcConnectedSpace (CofiniteTopology ℝ × ℝ × ℝ) :=
     TopologyByExample.EmbeddedArcs.cofinite_plane
 -- cofinite-reals-times-plane: locally-embedded-arc-connected = true
-example : TopologyByExample.EmbeddedArcs.Local (CofiniteTopology ℝ × ℝ × ℝ) :=
+example : TopologyByExample.LocallyArcConnectedSpace (CofiniteTopology ℝ × ℝ × ℝ) :=
     TopologyByExample.EmbeddedArcs.cofinite_local_plane
 -- Condition nonempty of cofinite-reals-times-plane
 example : Nonempty (CofiniteTopology ℝ × ℝ × ℝ) :=
@@ -3099,6 +3099,14 @@ example : Nonempty TopologyByExample.UltrafilterCorkscrewTreeUnit :=
 -- Condition nontrivial of ultrafilter-corkscrew-tree-unit
 example : Nontrivial TopologyByExample.UltrafilterCorkscrewTreeUnit :=
     inferInstance
+-- wedge-two-acyclic-icosahedral-complexes
+noncomputable example : TopologicalSpace TopologyByExample.WedgeTwoIcosahedral.Space := inferInstance
+-- wedge-two-acyclic-icosahedral-complexes: acyclic = true
+example : TopologyByExample.AcyclicSpace TopologyByExample.WedgeTwoIcosahedral.Space :=
+    TopologyByExample.WedgeTwoIcosahedral.acyclic
+-- wedge-two-acyclic-icosahedral-complexes: finite-fundamental-group = false
+example : ¬(TopologyByExample.FiniteFundamentalGroupSpace TopologyByExample.WedgeTwoIcosahedral.Space) :=
+    TopologyByExample.WedgeTwoIcosahedral.not_finiteFundamentalGroup
 -- weighted-integer-group
 noncomputable example : TopologicalSpace TopologyByExample.WeightedIntegerGroup.Space := inferInstance
 -- weighted-integer-group: admits-topological-group-structure = true

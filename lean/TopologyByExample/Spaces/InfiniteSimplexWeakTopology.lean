@@ -973,7 +973,7 @@ private theorem isWeakOpen_compl_image_compact {M : ℕ} {C : Set (StdSimplex M)
 
 /-- The space is connected by embedded arcs: any two distinct points `x, y ∈ face N` are joined by
 the two-segment path through `vertex (N + 1)`. -/
-instance embeddedArcConnected : EmbeddedArcs.Connected InfiniteSimplexWeak := by
+instance embeddedArcConnected : ArcConnectedSpace InfiniteSimplexWeak := by
   classical
   refine ⟨fun x y hxy ↦ ?_⟩
   obtain ⟨nx, hnx⟩ := exists_mem_face (ofX x)

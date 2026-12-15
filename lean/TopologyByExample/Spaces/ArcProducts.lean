@@ -126,7 +126,7 @@ private theorem ends {x y : X} [T1Space X] (p : Path x y) (hn : x ≠ y) (a : �
 
 /-- A plane coordinate suffices to turn paths in a T₁ space into embedded arcs
 joining arbitrary distinct points of the product. -/
-theorem plane [T1Space X] [PathConnectedSpace X] : Connected (X × ℝ × ℝ) := by
+theorem plane [T1Space X] [PathConnectedSpace X] : ArcConnectedSpace (X × ℝ × ℝ) := by
   constructor
   rintro ⟨x, a⟩ ⟨y, b⟩ hn
   obtain ⟨p⟩ := (pathConnectedSpace_iff X).mp inferInstance |>.2 x y
@@ -149,7 +149,8 @@ theorem plane [T1Space X] [PathConnectedSpace X] : Connected (X × ℝ × ℝ) :
     fun _ h h' ↦ disjoint_left.mp hd h h'⟩
 
 /-- The local version uses a product of a path-connected open set and an open rectangle. -/
-theorem local_plane [T1Space X] [LocallyPathConnectedSpace X] : Local (X × ℝ × ℝ) := by
+theorem local_plane [T1Space X] [LocallyPathConnectedSpace X] :
+    LocallyArcConnectedSpace (X × ℝ × ℝ) := by
   constructor
   rintro ⟨x, a, b⟩ U hu hx
   obtain ⟨V, W, hv, hw, hxv, hab, hsub⟩ := isOpen_prod_iff.mp hu x (a, b) hx
@@ -210,13 +211,13 @@ theorem coherent_us_right [T2Space X] [HasNontrivialConvergentSequence X] [T1Spa
   exact coherent_us (Y := X)
 
 /-- The plane over the cofinite reals is connected by embedded arcs. -/
-theorem cofinite_plane : Connected (_root_.CofiniteTopology ℝ × ℝ × ℝ) := by
+theorem cofinite_plane : ArcConnectedSpace (_root_.CofiniteTopology ℝ × ℝ × ℝ) := by
   have : PathConnectedSpace (_root_.CofiniteTopology ℝ) :=
     (pathConnectedSpace_iff _).mpr ⟨inferInstance, CofiniteReal.joined⟩
   exact plane
 
 /-- The plane over the cofinite reals is locally connected by embedded arcs. -/
-theorem cofinite_local_plane : Local (_root_.CofiniteTopology ℝ × ℝ × ℝ) := by
+theorem cofinite_local_plane : LocallyArcConnectedSpace (_root_.CofiniteTopology ℝ × ℝ × ℝ) := by
   have := CofiniteReal.locallyPathConnectedSpace
   exact local_plane
 

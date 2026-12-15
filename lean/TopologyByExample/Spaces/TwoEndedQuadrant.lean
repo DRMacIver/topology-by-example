@@ -927,7 +927,7 @@ private theorem isEmbedding_symm {X : Type*} [TopologicalSpace X] {x y : X}
   exact hγ.comp e.isEmbedding
 
 /-- The two-ended quadrant is connected by embedded arcs. -/
-theorem embeddedArcConnected : EmbeddedArcs.Connected TwoEndedQuadrant := by
+theorem embeddedArcConnected : ArcConnectedSpace TwoEndedQuadrant := by
   refine ⟨fun x y hxy ↦ ?_⟩
   cases x with
   | pt p =>

@@ -86,7 +86,8 @@ private theorem balanced_basis (x : X) {U : Set X} (hU : U ∈ 𝓝 x) :
   exact ⟨V, mem_of_mem_nhds hv, ho, hb, image_subset_iff.mpr hsub⟩
 
 -- Pull back to a Euclidean space even when the topology of the span is not Hausdorff.
-private theorem arc_of_balanced {V : Set X} (hb : Balanced ℝ V) : ArcConnectedSpace V := by
+private theorem arc_of_balanced {V : Set X} (hb : Balanced ℝ V) :
+    InjectivelyPathConnectedSpace V := by
   classical
   refine ⟨fun x y ↦ ?_⟩
   let N := Submodule.span ℝ ({x.val, y.val} : Set X)
@@ -95,7 +96,7 @@ private theorem arc_of_balanced {V : Set X} (hb : Balanced ℝ V) : ArcConnected
   let f := N.subtype.comp e.toLinearMap
   have hi : Function.Injective f := Subtype.val_injective.comp e.injective
   have hf : Continuous f := f.continuous_of_finiteDimensional
-  have hs := arcConnectedSpace_of_starConvex (StarConvex.linear_preimage f
+  have hs := injectivelyPathConnectedSpace_of_starConvex (StarConvex.linear_preimage f
     (show StarConvex ℝ (f 0) V by rw [map_zero]; exact hb.starConvex))
   let g : (f ⁻¹' V) → V := fun a ↦ ⟨f a, a.property⟩
   have hg : Continuous g := (hf.comp continuous_subtypeVal).subtype_mk _
@@ -126,13 +127,13 @@ theorem locallyContractible_of_vector [h : RealVectorTopologySpace X] :
 
 /-- Open balanced neighbourhoods and their translates are arc connected. -/
 theorem locallyArcConnected_of_vector [h : RealVectorTopologySpace X] :
-    LocallyArcConnectedSpace X := by
+    LocallyInjectivelyPathConnectedSpace X := by
   obtain ⟨g, m, ht, hs⟩ := h.out
   refine ⟨fun x U hU hx ↦ ?_⟩
   let e := _root_.Homeomorph.addLeft x
   obtain ⟨V, hv, ho, hb, hsub⟩ := balanced_basis x (hU.mem_nhds hx)
   exact ⟨e '' V, e.isOpenMap V ho, ⟨0, hv, add_zero _⟩, hsub,
-    (Homeomorph.arcConnectedSpace_iff (e.isEmbedding.homeomorphImage V)).mp
+    (Homeomorph.injectivelyPathConnectedSpace_iff (e.isEmbedding.homeomorphImage V)).mp
       (arc_of_balanced hb)⟩
 
 /-- The exponential chart takes values in the open positive ray of the half-line. -/

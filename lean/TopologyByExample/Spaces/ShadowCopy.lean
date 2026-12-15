@@ -427,8 +427,8 @@ inside it. -/
 theorem exists_arc [T2Space R] {C : Set R} (hC : IsPathConnected C) {r s : R} (hr : r ∈ C)
     (hs : s ∈ C) (hrs : r ≠ s) : ∃ α : Path r s, Function.Injective α ∧ ∀ u, α u ∈ C := by
   have : PathConnectedSpace C := isPathConnected_iff_pathConnectedSpace.mp hC
-  have : ArcConnectedSpace C := arcConnectedSpace_of_t2_pathPreconnected
-  obtain ⟨p, hp⟩ := ArcConnectedSpace.exists_injective_path (⟨r, hr⟩ : C) ⟨s, hs⟩
+  have : InjectivelyPathConnectedSpace C := injectivelyPathConnectedSpace_of_t2_pathPreconnected
+  obtain ⟨p, hp⟩ := InjectivelyPathConnectedSpace.exists_injective_path (⟨r, hr⟩ : C) ⟨s, hs⟩
     fun h ↦ hrs (congrArg Subtype.val h)
   exact ⟨p.map continuous_subtypeVal, Subtype.val_injective.comp hp, fun u ↦ (p u).property⟩
 
@@ -465,8 +465,9 @@ theorem exists_jump (hne : (shadow ⁻¹' U).Nonempty) {r : R} (hr : base r ∈ 
   · rw [h]
     exact ⟨mem_preimage.mp (pathComponentIn_subset (hαC u)), Or.inr ⟨α u, hαC u, rfl⟩⟩
 
-/-- An open set containing a shadow is arc connected. -/
-theorem arcConnectedSpace_of_open (hne : (shadow ⁻¹' U).Nonempty) : ArcConnectedSpace U := by
+/-- An open set containing a shadow is injectively path connected. -/
+theorem arcConnectedSpace_of_open (hne : (shadow ⁻¹' U).Nonempty) :
+    InjectivelyPathConnectedSpace U := by
   have hT := (isOpen_iff.mp hU).cofinite hne
   refine ⟨fun x y hxy ↦ ?_⟩
   suffices h : ∃ γ : Path (x : Space R) y, Function.Injective γ ∧ ∀ u, γ u ∈ U by
@@ -592,10 +593,11 @@ end Arcs
 /-- The shadow space of a connected, locally arc connected Hausdorff space with at least
 continuum many points is locally arc connected. -/
 theorem locallyArcConnectedSpace [T2Space R] [LocallyArcConnectedSpace R] [PreconnectedSpace R]
-    [Nontrivial R] [Infinite R] (hR : 𝔠 ≤ #R) : LocallyArcConnectedSpace (Space R) := by
+    [Nontrivial R] [Infinite R] (hR : 𝔠 ≤ #R) : LocallyInjectivelyPathConnectedSpace (Space R) := by
   refine ⟨fun z U hU hz ↦ ?_⟩
   cases z with
-  | base r => exact LocallyArcConnectedSpace.exists_open_image isOpenEmbedding_base r hU hz
+  | base r =>
+    exact LocallyInjectivelyPathConnectedSpace.exists_open_image isOpenEmbedding_base r hU hz
   | shadow s => exact ⟨U, hU, hz, subset_rfl, arcConnectedSpace_of_open hR hU ⟨s, hz⟩⟩
 
 end TopologyByExample.ShadowCopy

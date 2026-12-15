@@ -272,7 +272,8 @@ theorem locallyPathConnectedSpace : LocallyPathConnectedSpace Comb := by
 /-- The comb is locally arc connected. -/
 theorem locallyArcConnectedSpace : LocallyArcConnectedSpace Comb := by
   have := locallyPathConnectedSpace
-  exact locallyArcConnectedSpace_of_t2_locallyPathConnected
+  have := locallyInjectivelyPathConnectedSpace_of_t2_locallyPathConnected (X := Comb)
+  exact .of_locallyInjectivelyPathConnectedSpace
 
 /-- The point `1 / (m + 1)` of the unit interval. -/
 noncomputable def invSucc (m : ℕ) : I :=

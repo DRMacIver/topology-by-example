@@ -2325,7 +2325,7 @@ example : Nontrivial TopologyByExample.OmegaOneTailHalfDisc :=
 -- one-point-compactification-l2-cocountable-hedgehog
 noncomputable example : TopologicalSpace TopologyByExample.SatW2CocountableHedgehog.Space := inferInstance
 -- one-point-compactification-l2-cocountable-hedgehog: arc-connected = true
-example : TopologyByExample.ArcConnectedSpace TopologyByExample.SatW2CocountableHedgehog.Space :=
+example : TopologyByExample.InjectivelyPathConnectedSpace TopologyByExample.SatW2CocountableHedgehog.Space :=
     inferInstance
 -- one-point-compactification-l2-cocountable-hedgehog: compact = true
 example : CompactSpace TopologyByExample.SatW2CocountableHedgehog.Space :=
@@ -2337,7 +2337,7 @@ example : TopologyByExample.CompactTests.KTwoHausdorff TopologyByExample.SatW2Co
 example : ¬(TopologyByExample.KCSpace TopologyByExample.SatW2CocountableHedgehog.Space) :=
     TopologyByExample.SatW2CocountableHedgehog.not_kcSpace
 -- one-point-compactification-l2-cocountable-hedgehog: locally-arc-connected = true
-example : TopologyByExample.LocallyArcConnectedSpace TopologyByExample.SatW2CocountableHedgehog.Space :=
+example : TopologyByExample.LocallyInjectivelyPathConnectedSpace TopologyByExample.SatW2CocountableHedgehog.Space :=
     inferInstance
 -- one-point-compactification-l2-cocountable-hedgehog: t2 = false
 example : ¬(T2Space TopologyByExample.SatW2CocountableHedgehog.Space) :=

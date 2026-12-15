@@ -32,6 +32,7 @@ public import TopologyByExample.Operators.Wedge
 public import TopologyByExample.Spaces.AntipodalSequences
 public import TopologyByExample.Spaces.ArclessDecomposableContinuum
 public import TopologyByExample.Spaces.ArclessDecomposableProperties
+public import TopologyByExample.Spaces.ArrowPointRealLine
 public import TopologyByExample.Spaces.BabelCube
 public import TopologyByExample.Spaces.BabelCubeHomotopy
 public import TopologyByExample.Spaces.BabelCubeHomotopyGroups
@@ -464,6 +465,32 @@ example : Nonempty TopologyByExample.SineInsertionConstruction.Space :=
     inferInstance
 -- Condition nontrivial of arcless-hereditarily-decomposable-continuum
 example : Nontrivial TopologyByExample.SineInsertionConstruction.Space :=
+    inferInstance
+-- arrow-point-real-line
+noncomputable example : TopologicalSpace TopologyByExample.ArrowPointRealLine.Space := inferInstance
+-- arrow-point-real-line: compact-open-basis = true
+example : PrespectralSpace TopologyByExample.ArrowPointRealLine.Space :=
+    TopologyByExample.ArrowPointRealLine.prespectralSpace
+-- arrow-point-real-line: contractible = true
+example : ContractibleSpace TopologyByExample.ArrowPointRealLine.Space :=
+    TopologyByExample.ArrowPointRealLine.contractibleSpace
+-- arrow-point-real-line: has-isolated-point = false
+example : ¬(TopologyByExample.HasIsolatedPoint TopologyByExample.ArrowPointRealLine.Space) :=
+    TopologyByExample.ArrowPointRealLine.not_hasIsolatedPoint
+-- arrow-point-real-line: pseudocompact = false
+example : ¬(TopologyByExample.PseudocompactSpace TopologyByExample.ArrowPointRealLine.Space) :=
+    TopologyByExample.ArrowPointRealLine.not_pseudocompactSpace
+-- arrow-point-real-line: t0 = true
+example : T0Space TopologyByExample.ArrowPointRealLine.Space :=
+    TopologyByExample.ArrowPointRealLine.t0Space
+-- arrow-point-real-line: t1 = false
+example : ¬(T1Space TopologyByExample.ArrowPointRealLine.Space) :=
+    TopologyByExample.ArrowPointRealLine.not_t1Space
+-- Condition nonempty of arrow-point-real-line
+example : Nonempty TopologyByExample.ArrowPointRealLine.Space :=
+    inferInstance
+-- Condition nontrivial of arrow-point-real-line
+example : Nontrivial TopologyByExample.ArrowPointRealLine.Space :=
     inferInstance
 -- bing-example-g
 noncomputable example : TopologicalSpace TopologyByExample.BingExampleG.Space := inferInstance
@@ -939,7 +966,7 @@ example (required_pos_ch : Cardinal.continuum.{0} = Cardinal.aleph 1) : Nontrivi
 -- connected-babel-cube
 noncomputable example : TopologicalSpace TopologyByExample.ConnectedBabelCube := inferInstance
 -- connected-babel-cube: arc-connected = true
-example : TopologyByExample.ArcConnectedSpace TopologyByExample.ConnectedBabelCube :=
+example : TopologyByExample.InjectivelyPathConnectedSpace TopologyByExample.ConnectedBabelCube :=
     TopologyByExample.ConnectedBabelCube.arcConnectedSpace
 -- connected-babel-cube: door = false
 example : ¬(TopologyByExample.DoorSpace TopologyByExample.ConnectedBabelCube) :=
@@ -951,7 +978,7 @@ example : ¬(TopologyByExample.FixedPointProperty TopologyByExample.ConnectedBab
 example : ¬(TopologyByExample.HasCountableDispersionSet TopologyByExample.ConnectedBabelCube) :=
     TopologyByExample.ConnectedBabelCube.not_hasCountableDispersionSet
 -- connected-babel-cube: locally-arc-connected = true
-example : TopologyByExample.LocallyArcConnectedSpace TopologyByExample.ConnectedBabelCube :=
+example : TopologyByExample.LocallyInjectivelyPathConnectedSpace TopologyByExample.ConnectedBabelCube :=
     TopologyByExample.ConnectedBabelCube.locallyArcConnectedSpace
 -- connected-babel-cube: rigid = false
 example : ¬(TopologyByExample.RigidSpace TopologyByExample.ConnectedBabelCube) :=
@@ -2368,7 +2395,7 @@ example : Nontrivial TopologyByExample.StationaryGraph.SpaceNotTS :=
 -- stone-cech-naturals-cofinite-arcs-x4
 noncomputable example : TopologicalSpace TopologyByExample.BetaNCofiniteArcs := inferInstance
 -- stone-cech-naturals-cofinite-arcs-x4: arc-connected = true
-example : TopologyByExample.ArcConnectedSpace TopologyByExample.BetaNCofiniteArcs :=
+example : TopologyByExample.InjectivelyPathConnectedSpace TopologyByExample.BetaNCofiniteArcs :=
     TopologyByExample.BetaNCofiniteArcs.arcConnectedSpace
 -- stone-cech-naturals-cofinite-arcs-x4: compact-open-basis = true
 example : PrespectralSpace TopologyByExample.BetaNCofiniteArcs :=
@@ -2383,7 +2410,7 @@ example : TopologyByExample.ContainsBetaNat TopologyByExample.BetaNCofiniteArcs 
 example : TopologyByExample.FSpace TopologyByExample.BetaNCofiniteArcs :=
     TopologyByExample.BetaNCofiniteArcs.fSpace
 -- stone-cech-naturals-cofinite-arcs-x4: locally-arc-connected = true
-example : TopologyByExample.LocallyArcConnectedSpace TopologyByExample.BetaNCofiniteArcs :=
+example : TopologyByExample.LocallyInjectivelyPathConnectedSpace TopologyByExample.BetaNCofiniteArcs :=
     TopologyByExample.BetaNCofiniteArcs.locallyArcConnectedSpace
 -- stone-cech-naturals-cofinite-arcs-x4: t0 = true
 example : T0Space TopologyByExample.BetaNCofiniteArcs :=

@@ -1358,16 +1358,17 @@ theorem exists_injective_path {x y : ConnectedBabelCube} (hxy : x ≠ y) :
     disjoint_lamIndices_fanIndices infinite_lamIndices infinite_fanIndices lamIndices_top
     lamIndices_closed fanIndices_bot fanIndices_open hxy
 
-/-- The connected Babel cube is arc connected: distinct points are joined by injective paths. -/
-theorem arcConnectedSpace : ArcConnectedSpace ConnectedBabelCube :=
+/-- The connected Babel cube is injectively path connected: distinct points are joined by injective
+paths. -/
+theorem arcConnectedSpace : InjectivelyPathConnectedSpace ConnectedBabelCube :=
   ⟨fun _ _ ↦ exists_injective_path⟩
 
-/-- The connected Babel cube is locally arc connected: it has a basis of open sets homeomorphic to
-it. -/
-theorem locallyArcConnectedSpace : LocallyArcConnectedSpace ConnectedBabelCube := by
+/-- The connected Babel cube is locally injectively path connected: it has a basis of open sets
+homeomorphic to it. -/
+theorem locallyArcConnectedSpace : LocallyInjectivelyPathConnectedSpace ConnectedBabelCube := by
   refine ⟨fun x U hU hx ↦ ?_⟩
   obtain ⟨V, hVU, hV, hxV, ⟨e⟩⟩ := exists_open_homeomorph x (hU.mem_nhds hx)
-  exact ⟨V, hV, hxV, hVU, arcConnectedSpace_of_homeomorph e.symm arcConnectedSpace⟩
+  exact ⟨V, hV, hxV, hVU, injectivelyPathConnectedSpace_of_homeomorph e.symm arcConnectedSpace⟩
 
 /-- **Embedded arcs in the connected Babel cube.** Two points are joined by an embedded arc
 exactly when neither lies in the closure of the other. -/

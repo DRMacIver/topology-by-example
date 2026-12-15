@@ -113,9 +113,11 @@ theorem t1Space [T1Space D] : T1Space (Glued p a b) := by
     · exact mem_of_superset (isOpen_compl_singleton.mem_nhds (Ne.symm hx)) (subset_insert _ _)
 
 /-- Injective paths of `D` remain injective paths. -/
-theorem arcConnectedSpace [ArcConnectedSpace D] : ArcConnectedSpace (Glued p a b) := by
+theorem injectivelyPathConnectedSpace [InjectivelyPathConnectedSpace D] :
+    InjectivelyPathConnectedSpace (Glued p a b) := by
   refine ⟨fun x y hxy ↦ ?_⟩
-  obtain ⟨γ, hγ⟩ := ArcConnectedSpace.exists_injective_path (toD p a b x) (toD p a b y) hxy
+  obtain ⟨γ, hγ⟩ := InjectivelyPathConnectedSpace.exists_injective_path
+    (toD p a b x) (toD p a b y) hxy
   exact ⟨γ.map continuous_ofD, fun s t hst ↦ hγ hst⟩
 
 /-- Two points can be separated by disjoint open sets. -/

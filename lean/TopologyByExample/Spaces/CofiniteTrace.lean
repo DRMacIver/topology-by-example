@@ -98,10 +98,48 @@ theorem t1Space [T1Space D] : T1Space (Traced A) := by
   exact (finite_singleton (toD A x)).subset fun y hy ↦ not_not.1 hy.2
 
 /-- Injective paths of `D` remain injective paths. -/
-theorem arcConnectedSpace [ArcConnectedSpace D] : ArcConnectedSpace (Traced A) := by
+theorem injectivelyPathConnectedSpace [InjectivelyPathConnectedSpace D] :
+    InjectivelyPathConnectedSpace (Traced A) := by
   refine ⟨fun x y hxy ↦ ?_⟩
-  obtain ⟨γ, hγ⟩ := ArcConnectedSpace.exists_injective_path (toD A x) (toD A y) hxy
+  obtain ⟨γ, hγ⟩ := InjectivelyPathConnectedSpace.exists_injective_path (toD A x) (toD A y) hxy
   exact ⟨γ.map continuous_ofD, fun s t hst ↦ hγ hst⟩
+
+/-- Embedded arcs of a Hausdorff space `D` remain embedded arcs when every subset of `A` is
+closed in `D`, because any compact arc meets `A` in only finitely many points. -/
+theorem arcConnectedSpace [T2Space D] [ArcConnectedSpace D] (hcl : ∀ S ⊆ A, IsClosed S) :
+    ArcConnectedSpace (Traced A) := by
+  classical
+  refine ⟨fun x y hxy ↦ ?_⟩
+  obtain ⟨γ, hγ⟩ := ArcConnectedSpace.exists_arc (toD A x) (toD A y) hxy
+  have hKc : IsClosed (range γ) := (isCompact_range γ.continuous).isClosed
+  have hKA_compact : IsCompact (range γ ∩ A) :=
+    (isCompact_range γ.continuous).inter_right (hcl A Subset.rfl)
+  have hKA_fin : (range γ ∩ A).Finite := by
+    have hcover : range γ ∩ A ⊆ ⋃ z : (range γ ∩ A : Set D), ((range γ ∩ A) \ {z.val})ᶜ := by
+      intro z hz
+      exact mem_iUnion.2 ⟨⟨z, hz⟩, fun h ↦ h.2 rfl⟩
+    obtain ⟨t, ht⟩ := hKA_compact.elim_finite_subcover
+      (fun z : (range γ ∩ A : Set D) ↦ ((range γ ∩ A) \ {z.val})ᶜ)
+      (fun z ↦ (hcl _ (sdiff_subset.trans inter_subset_right)).isOpen_compl) hcover
+    refine (t.finite_toSet.image Subtype.val).subset fun z hz ↦ ?_
+    obtain ⟨w, hw, hzw⟩ := mem_iUnion₂.1 (ht hz)
+    have hzw_eq : z = w.val := by
+      by_contra hne
+      exact hzw ⟨hz, hne⟩
+    exact ⟨w, hw, hzw_eq.symm⟩
+  refine ⟨γ.map continuous_ofD, Topology.IsEmbedding.mk ⟨?_⟩ fun s t hst ↦ hγ.injective hst⟩
+  refine TopologicalSpace.ext_iff.2 fun U ↦ ?_
+  rw [isOpen_induced_iff]
+  refine ⟨fun hU ↦ ?_, fun ⟨V, hV, hVU⟩ ↦ hVU ▸ hV.preimage (continuous_ofD.comp γ.continuous)⟩
+  obtain ⟨W, hW, rfl⟩ := hγ.isInducing.isOpen_iff.1 hU
+  refine ⟨toD A ⁻¹' (W ∪ (range γ)ᶜ),
+    isOpen_mk (hW.union hKc.isOpen_compl) (fun _ ↦ hKA_fin.subset fun z hz ↦ ?_), ?_⟩
+  · refine ⟨?_, hz.1⟩
+    by_contra hzK
+    exact hz.2 (Or.inr hzK)
+  · ext t
+    simp only [mem_preimage, mem_union, mem_compl_iff]
+    exact ⟨fun h ↦ h.resolve_right (not_not.2 (mem_range_self t)), Or.inl⟩
 
 /-- Subsets of `A` are compact in the traced topology. -/
 theorem isCompact_of_subset {S : Set (Traced A)} (hS : ∀ x ∈ S, toD A x ∈ A) : IsCompact S := by

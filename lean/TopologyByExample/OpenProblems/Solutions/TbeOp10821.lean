@@ -32,10 +32,12 @@ theorem curated100Frontier10821 :
   have : LocallyCompactSpace OpenRigidDendrite := OpenRigidDendrite.locallyCompactSpace
   have : SigmaCompactSpace OpenRigidDendrite := OpenRigidDendrite.sigmaCompactSpace
   have : PathConnectedSpace OpenRigidDendrite := OpenRigidDendrite.pathConnectedSpace
-  have : ArcConnectedSpace OpenRigidDendrite := arcConnectedSpace_of_t2_pathPreconnected
+  have : InjectivelyPathConnectedSpace OpenRigidDendrite :=
+    injectivelyPathConnectedSpace_of_t2_pathPreconnected
+  have : ArcConnectedSpace OpenRigidDendrite := .of_injectivelyPathConnectedSpace
   have : RigidSpace OpenRigidDendrite := OpenRigidDendrite.rigidSpace
   obtain ⟨A, hA, hcl⟩ := exists_infinite_discrete OpenRigidDendrite.not_compactSpace
-  exact ⟨Traced A, inferInstance, arcConnectedSpace, rigidSpace hA hcl,
+  exact ⟨Traced A, inferInstance, arcConnectedSpace hcl, rigidSpace hA hcl,
     not_wellFilteredSpace hA⟩
 
 end TopologyByExample.OpenProblems.Solutions.TbeOp10821

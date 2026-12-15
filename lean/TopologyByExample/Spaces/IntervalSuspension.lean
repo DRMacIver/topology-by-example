@@ -442,14 +442,28 @@ theorem segInjective (i : ℝ) {a b : ℝ} (ha : a ∈ Icc (0 : ℝ) 1) (hb : b 
       rw [← segment_eq_uIcc, ← Path.range_segment]; exact mem_range_self w)),
     ← e1, ← e2, h]
 
-/-- A space all of whose pairs of distinct points are joined by arcs inside `V` is arc
-connected as a subspace. -/
-theorem arcSub {V : Set Pt} (hV : ∀ x ∈ V, ∀ y ∈ V, x ≠ y →
+/-- A subspace missing at least one pole is Hausdorff. -/
+theorem t2Space_of_notMem_pole {V : Set Pt} (hV : Pt.bot ∉ V ∨ Pt.top ∉ V) : T2Space V := by
+  refine ⟨fun x y hxy ↦ ?_⟩
+  have h1 : ¬ (x.val = .bot ∧ y.val = .top) := fun ⟨hx, hy⟩ ↦
+    hV.elim (fun hb ↦ hb (hx ▸ x.property)) (fun ht ↦ ht (hy ▸ y.property))
+  have h2 : ¬ (x.val = .top ∧ y.val = .bot) := fun ⟨hx, hy⟩ ↦
+    hV.elim (fun hb ↦ hb (hy ▸ y.property)) (fun ht ↦ ht (hx ▸ x.property))
+  obtain ⟨U, W, hU, hW, hxU, hyW, hd⟩ :=
+    separated x.val y.val (fun h ↦ hxy (Subtype.ext h)) h1 h2
+  exact ⟨Subtype.val ⁻¹' U, Subtype.val ⁻¹' W, hU.preimage continuous_subtypeVal,
+    hW.preimage continuous_subtypeVal, hxU, hyW,
+    Set.disjoint_left.2 fun z hzU hzW ↦ hd z.val hzU hzW⟩
+
+/-- A Hausdorff subspace all of whose pairs of distinct points are joined by injective paths inside
+`V` is arc connected as a subspace. -/
+theorem arcSub {V : Set Pt} [T2Space V] (hV : ∀ x ∈ V, ∀ y ∈ V, x ≠ y →
     ∃ p : Path x y, Injective p ∧ ∀ u, p u ∈ V) : ArcConnectedSpace V := by
   refine ⟨fun x y hxy ↦ ?_⟩
   obtain ⟨p, hp, hpV⟩ := hV x x.property y y.property fun h ↦ hxy (Subtype.ext h)
-  refine ⟨⟨⟨fun u ↦ ⟨p u, hpV u⟩, p.continuous.subtype_mk _⟩, Subtype.ext p.source,
-    Subtype.ext p.target⟩, fun u w h ↦ hp (congrArg Subtype.val h)⟩
+  let q : Path x y :=
+    ⟨⟨fun u ↦ ⟨p u, hpV u⟩, p.continuous.subtype_mk _⟩, Subtype.ext p.source, Subtype.ext p.target⟩
+  exact ⟨q, (q.continuous.isClosedEmbedding fun u w h ↦ hp (congrArg Subtype.val h)).isEmbedding⟩
 
 /-- Two points on a common spine whose connecting segment lies in `V` are joined by an arc in
 `V`. -/
@@ -464,9 +478,9 @@ theorem segArc {V : Set Pt} (i : ℝ) {x y : Pt} (hxy : x ≠ y) (hx : G i (pos 
   rw [hvu]
   exact hV v hv
 
-/-- A set star-shaped towards a pole (`e = 0` for the bottom, `e = 1` for the top) is arc
-connected. -/
-theorem starArc {V : Set Pt} {e : ℝ} (he : e = 0 ∨ e = 1)
+/-- A Hausdorff set star-shaped towards a pole (`e = 0` for the bottom, `e = 1` for the top) is
+arc connected. -/
+theorem starArc {V : Set Pt} [T2Space V] {e : ℝ} (he : e = 0 ∨ e = 1)
     (hstar : ∀ i t, t ∈ Icc (0 : ℝ) 1 → G i t ∈ V → ∀ v ∈ uIcc e t, G i v ∈ V) :
     ArcConnectedSpace V := by
   have hpole (i j : ℝ) : G i e = G j e := by
@@ -593,7 +607,9 @@ theorem locallyArcConnectedSpace : LocallyArcConnectedSpace Pt := by
         rcases hp with hk | hk
         · by_contra h; exact hk ⟨t, h⟩
         · exact hεU k t hk
-    · refine starArc (e := 0) (Or.inl rfl) fun i t ht htV v hv ↦ ?_
+    · have : T2Space (mkSet True False fun k t ↦ k ∉ E ∨ (t : ℝ) < ε k) :=
+        t2Space_of_notMem_pole (Or.inr False.elim)
+      refine starArc (e := 0) (Or.inl rfl) fun i t ht htV v hv ↦ ?_
       rw [mem_uIcc] at hv
       have hv' : 0 ≤ v ∧ v ≤ t := by
         rcases hv with h | h
@@ -623,7 +639,9 @@ theorem locallyArcConnectedSpace : LocallyArcConnectedSpace Pt := by
         rcases hp with hk | hk
         · by_contra h; exact hk ⟨t, h⟩
         · exact hεU k t hk
-    · refine starArc (e := 1) (Or.inr rfl) fun i t ht htV v hv ↦ ?_
+    · have : T2Space (mkSet False True fun k t ↦ k ∉ E ∨ 1 - ε k < (t : ℝ)) :=
+        t2Space_of_notMem_pole (Or.inl False.elim)
+      refine starArc (e := 1) (Or.inr rfl) fun i t ht htV v hv ↦ ?_
       rw [mem_uIcc] at hv
       have hv' : t ≤ v ∧ v ≤ 1 := by
         rcases hv with h | h
@@ -649,7 +667,9 @@ theorem locallyArcConnectedSpace : LocallyArcConnectedSpace Pt := by
       | sp k t =>
         obtain ⟨rfl, ht⟩ := hp
         exact hball ht
-    · refine arcSub fun x hx y hy hxy ↦ ?_
+    · have : T2Space (mkSet False False fun k t ↦ k = i ∧ dist (t : ℝ) (s : ℝ) < ε) :=
+        t2Space_of_notMem_pole (Or.inl False.elim)
+      refine arcSub fun x hx y hy hxy ↦ ?_
       have hspine (z : Pt) (hz : z ∈ mkSet False False fun k t ↦ k = i ∧
           dist (t : ℝ) (s : ℝ) < ε) : G i (pos z) = z ∧ pos z ∈ Ioo (0 : ℝ) 1 ∧
           dist (pos z) (s : ℝ) < ε := by

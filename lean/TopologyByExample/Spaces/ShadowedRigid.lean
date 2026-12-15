@@ -336,7 +336,7 @@ section Arcs
 /-- Injective paths staying in a set make the set arc connected. -/
 theorem arcConnectedSpaceOf {X : Type*} [TopologicalSpace X] (S : Set X)
     (h : ∀ x ∈ S, ∀ y ∈ S, x ≠ y → ∃ p : Path x y, Injective p ∧ ∀ t, p t ∈ S) :
-    ArcConnectedSpace S := by
+    InjectivelyPathConnectedSpace S := by
   refine ⟨fun x y hxy ↦ ?_⟩
   obtain ⟨p, hp, hpS⟩ := h x x.property y y.property fun h ↦ hxy (Subtype.ext h)
   exact ⟨⟨⟨fun t ↦ ⟨p t, hpS t⟩, p.continuous.subtype_mk _⟩, Subtype.ext p.source,
@@ -567,7 +567,7 @@ theorem arcFromApproach {U : Set (Pt Y)} (hU : IsOpen U) {a w c : Y} (α : Path 
 
 /-- An open set containing a shadow is arc connected. -/
 theorem arcConnectedOfShadow {U : Set (Pt Y)} (hU : IsOpen U) {s : Y} (hs : shadow s ∈ U) :
-    ArcConnectedSpace U := by
+    InjectivelyPathConnectedSpace U := by
   have key : ∀ x ∈ U, ∀ y ∈ U, x ≠ y → (∃ c, y = shadow c) →
       ∃ p : Path x y, Injective p ∧ ∀ t, p t ∈ U := by
     rintro x hx y hy hxy ⟨c, rfl⟩
@@ -639,14 +639,14 @@ theorem arcConnectedOfShadow {U : Set (Pt Y)} (hU : IsOpen U) {s : Y} (hs : shad
             subst hzz
             exact hdisj _ hza hzb
 /-- The shadowed space is locally arc connected. -/
-theorem locallyArcConnectedSpace : LocallyArcConnectedSpace (Pt Y) := by
+theorem locallyArcConnectedSpace : LocallyInjectivelyPathConnectedSpace (Pt Y) := by
   refine ⟨fun x U hU hx ↦ ?_⟩
   cases x with
   | base y =>
     obtain ⟨V, hV, hyV, hVU, hVarc⟩ :=
-      LocallyArcConnectedSpace.exists_open y (base ⁻¹' U) hU.1 hx
+      LocallyInjectivelyPathConnectedSpace.exists_open y (base ⁻¹' U) hU.1 hx
     exact ⟨base '' V, isOpenImageBase hV, mem_image_of_mem _ hyV, image_subset_iff.2 hVU,
-      arcConnectedSpace_image continuousBase baseInjective V⟩
+      injectivelyPathConnectedSpace_image continuousBase baseInjective V⟩
   | shadow s => exact ⟨U, hU, hx, subset_rfl, arcConnectedOfShadow hinf hcard hU hx⟩
 
 end LocallyArc

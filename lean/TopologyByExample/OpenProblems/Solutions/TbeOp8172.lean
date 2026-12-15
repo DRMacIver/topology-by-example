@@ -104,7 +104,7 @@ theorem arcConnectedSpace : ArcConnectedSpace SolenoidLine := by
         (continuous_subtypeVal.mul continuous_const))
       source' := Subtype.ext (by simp [pt, ha])
       target' := Subtype.ext (by simp [pt, hb]) }
-  refine ⟨γ, fun s t hst ↦ ?_⟩
+  refine ⟨γ, (γ.continuous.isClosedEmbedding fun s t hst ↦ ?_).isEmbedding⟩
   have h1 : a + (s : ℝ) * (b - a) = a + (t : ℝ) * (b - a) :=
     injective_solenoidParam (congrArg Subtype.val hst)
   have h2 : (b - a) ≠ 0 := sub_ne_zero.2 hab.symm

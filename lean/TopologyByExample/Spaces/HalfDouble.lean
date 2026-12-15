@@ -468,7 +468,12 @@ theorem locallyArcConnectedSpace [T2Space R] [LocallyArcConnectedSpace R] (H : H
   refine ⟨fun z U hU hz ↦ ?_⟩
   cases z with
   | base r =>
-    exact LocallyArcConnectedSpace.exists_open_image (isOpenEmbedding_base H) r hU hz
+    obtain ⟨W, hW, hrW, hWU, hWa⟩ := LocallyArcConnectedSpace.exists_open r (base ⁻¹' U)
+      (hU.preimage (isOpenEmbedding_base H).continuous) hz
+    exact ⟨base '' W, (isOpenEmbedding_base H).isOpenMap W hW, mem_image_of_mem base hrW,
+      image_subset_iff.mpr hWU,
+      (Homeomorph.arcConnectedSpace_iff
+        ((isOpenEmbedding_base H).isEmbedding.homeomorphImage W)).mp hWa⟩
   | twin =>
     obtain ⟨W, hW, hWU⟩ := isOpen_induced_iff.mp (isOpen_iff.mp hU).right
     have hpW : p ∈ W := by
@@ -494,7 +499,9 @@ theorem locallyArcConnectedSpace [T2Space R] [LocallyArcConnectedSpace R] (H : H
         exact isPathConnected_iff_pathConnectedSpace.mpr inferInstance
       have : PathConnectedSpace (twinNbhd p A V) :=
         isPathConnected_iff_pathConnectedSpace.mp (isPathConnected_twinNbhd H hpV hVp)
-      exact arcConnectedSpace_of_t2_pathPreconnected
+      have : InjectivelyPathConnectedSpace (twinNbhd p A V) :=
+        injectivelyPathConnectedSpace_of_t2_pathPreconnected
+      exact .of_injectivelyPathConnectedSpace
 
 /-- The new space is not coherent. -/
 theorem not_coherentSpace [T2Space R] [PathConnectedSpace R] (H : Hyp p A) :

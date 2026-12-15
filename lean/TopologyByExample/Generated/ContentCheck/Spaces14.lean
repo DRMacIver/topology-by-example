@@ -204,7 +204,6 @@ public import TopologyByExample.Theorems.Dowker
 public import TopologyByExample.Theorems.DowkerAlephTwo.Ordinals
 public import TopologyByExample.Theorems.DowkerAlephTwo.Topology
 public import TopologyByExample.Theorems.Effros
-public import TopologyByExample.Theorems.EmbeddedArcs
 public import TopologyByExample.Theorems.EuclideanCharts
 public import TopologyByExample.Theorems.EuclideanEmbedding
 public import TopologyByExample.Theorems.ExcludedPointTopologies
@@ -696,7 +695,7 @@ example : Nontrivial TopologyByExample.BridgeProfiles.OrdinalSeed :=
 -- circle-half-plane-cluster-sequence
 noncomputable example : TopologicalSpace TopologyByExample.CircleHalfPlaneCluster.Space := inferInstance
 -- circle-half-plane-cluster-sequence: embedded-arc-connected = true
-example : TopologyByExample.EmbeddedArcs.Connected TopologyByExample.CircleHalfPlaneCluster.Space :=
+example : TopologyByExample.ArcConnectedSpace TopologyByExample.CircleHalfPlaneCluster.Space :=
     TopologyByExample.CircleHalfPlaneCluster.Space.embeddedArcConnected
 -- circle-half-plane-cluster-sequence: first-countable = false
 example : ¬(FirstCountableTopology TopologyByExample.CircleHalfPlaneCluster.Space) :=
@@ -1430,16 +1429,16 @@ example : Nontrivial TopologyByExample.HewittCondensedRudinArc :=
 -- hilbert-space-countable-complement-topology
 noncomputable example : TopologicalSpace TopologyByExample.HilbertCountableComplement := inferInstance
 -- hilbert-space-countable-complement-topology: arc-connected = true
-example : TopologyByExample.ArcConnectedSpace TopologyByExample.HilbertCountableComplement :=
+example : TopologyByExample.InjectivelyPathConnectedSpace TopologyByExample.HilbertCountableComplement :=
     inferInstance
 -- hilbert-space-countable-complement-topology: embedded-arc-connected = false
-example : ¬(TopologyByExample.EmbeddedArcs.Connected TopologyByExample.HilbertCountableComplement) :=
+example : ¬(TopologyByExample.ArcConnectedSpace TopologyByExample.HilbertCountableComplement) :=
     TopologyByExample.HilbertCountableComplement.not_embeddedArcConnected
 -- hilbert-space-countable-complement-topology: hyperconnected = true
 example : PreirreducibleSpace TopologyByExample.HilbertCountableComplement :=
     inferInstance
 -- hilbert-space-countable-complement-topology: locally-arc-connected = true
-example : TopologyByExample.LocallyArcConnectedSpace TopologyByExample.HilbertCountableComplement :=
+example : TopologyByExample.LocallyInjectivelyPathConnectedSpace TopologyByExample.HilbertCountableComplement :=
     inferInstance
 -- hilbert-space-countable-complement-topology: nondegenerate = true
 example : Nontrivial TopologyByExample.HilbertCountableComplement :=

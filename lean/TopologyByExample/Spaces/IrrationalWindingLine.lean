@@ -133,10 +133,56 @@ theorem admitsTopologicalGroupStructure :
 theorem homogeneousSpace : HomogeneousSpace IrrationalWindingLine where
   out x y := ⟨Homeomorph.addRight (y - x), by simp⟩
 
-/-- `IrrationalWindingLine` is arc connected: linear segments in `ℝ` give continuous injective
-paths in `IrrationalWindingLine`. -/
+private theorem arg_exp_mul_I_sub (x : ℝ) :
+    ∃ k : ℤ, Complex.arg (Complex.exp (2 * (Real.pi : ℂ) * Complex.I * (x : ℂ))) =
+      2 * Real.pi * (x - (k : ℝ)) := by
+  have heq : 2 * (Real.pi : ℂ) * Complex.I * (x : ℂ) = ((2 * Real.pi * x : ℝ) : ℂ) * Complex.I := by
+    push_cast; ring
+  rw [heq, Complex.arg_exp_mul_I]
+  have htwo_pi : (0 : ℝ) < 2 * Real.pi := by positivity
+  refine ⟨toIocDiv htwo_pi (-Real.pi) (2 * Real.pi * x), ?_⟩
+  have hdiv := toIocMod_add_toIocDiv_zsmul htwo_pi (-Real.pi) (2 * Real.pi * x)
+  rw [zsmul_eq_mul] at hdiv
+  linarith
+
+private theorem windingMap_injective : Function.Injective windingMap := by
+  intro x y hxy
+  have h1 : Complex.arg (windingMap x).1 = Complex.arg (windingMap y).1 :=
+    congrArg (fun p : ℂ × ℂ ↦ Complex.arg p.1) hxy
+  have h2 : Complex.arg (windingMap x).2 = Complex.arg (windingMap y).2 :=
+    congrArg (fun p : ℂ × ℂ ↦ Complex.arg p.2) hxy
+  obtain ⟨k₁, hk₁⟩ := arg_exp_mul_I_sub x.toReal
+  obtain ⟨k₂, hk₂⟩ := arg_exp_mul_I_sub y.toReal
+  obtain ⟨l₁, hl₁⟩ := arg_exp_mul_I_sub (Real.sqrt 2 * x.toReal)
+  obtain ⟨l₂, hl₂⟩ := arg_exp_mul_I_sub (Real.sqrt 2 * y.toReal)
+  dsimp only [windingMap] at h1 h2
+  rw [hk₁, hk₂] at h1
+  rw [hl₁, hl₂] at h2
+  have htwo_pi : (2 * Real.pi : ℝ) ≠ 0 := by positivity
+  have hmr : x.toReal - y.toReal = ((k₁ - k₂ : ℤ) : ℝ) := by
+    have := mul_left_cancel₀ htwo_pi h1
+    push_cast; linarith
+  have hnr : Real.sqrt 2 * (x.toReal - y.toReal) = ((l₁ - l₂ : ℤ) : ℝ) := by
+    have := mul_left_cancel₀ htwo_pi h2
+    push_cast; linarith
+  have hm0 : k₁ - k₂ = 0 := by
+    by_contra hm_ne
+    have hq : ((((l₁ - l₂ : ℤ) : ℚ) / ((k₁ - k₂ : ℤ) : ℚ) : ℚ) : ℝ) = Real.sqrt 2 := by
+      have hm_r : ((k₁ - k₂ : ℤ) : ℝ) ≠ 0 := Int.cast_ne_zero.mpr hm_ne
+      rw [hmr] at hnr
+      push_cast
+      rw [div_eq_iff (by exact_mod_cast hm_r)]
+      push_cast at hnr
+      linarith
+    exact irrational_sqrt_two ⟨((l₁ - l₂ : ℤ) : ℚ) / ((k₁ - k₂ : ℤ) : ℚ), hq⟩
+  rw [hm0, Int.cast_zero] at hmr
+  change x.toReal = y.toReal
+  linarith
+
+/-- `IrrationalWindingLine` is arc connected: linear segments in `ℝ` give embedded arcs
+in `IrrationalWindingLine`. -/
 theorem arcConnectedSpace : ArcConnectedSpace IrrationalWindingLine where
-  exists_injective_path x y hxy := by
+  exists_arc x y hxy := by
     let x' : ℝ := x
     let y' : ℝ := y
     let f : unitInterval → IrrationalWindingLine :=
@@ -147,17 +193,21 @@ theorem arcConnectedSpace : ArcConnectedSpace IrrationalWindingLine where
     have hf : Continuous f := by
       rw [continuous_induced_rng]
       exact continuous_windingMap_real.comp hf_std
-    refine ⟨⟨⟨f, hf⟩, by change (1 - (0 : ℝ)) * x' + (0 : ℝ) * y' = x'; ring,
-      by change (1 - (1 : ℝ)) * x' + (1 : ℝ) * y' = y'; ring⟩, ?_⟩
-    intro s t hst
-    apply Subtype.ext
-    have h1 : ((s : ℝ) - (t : ℝ)) * (y' - x') = 0 := by
-      have : (1 - (s : ℝ)) * x' + (s : ℝ) * y' =
-          (1 - (t : ℝ)) * x' + (t : ℝ) * y' := hst
-      linarith
-    rcases mul_eq_zero.1 h1 with hst' | hyx
-    · linarith
-    · exact (hxy (by change x' = y'; linarith)).elim
+    have hfinj : Function.Injective f := by
+      intro s t hst
+      apply Subtype.ext
+      have h1 : ((s : ℝ) - (t : ℝ)) * (y' - x') = 0 := by
+        have : (1 - (s : ℝ)) * x' + (s : ℝ) * y' =
+            (1 - (t : ℝ)) * x' + (t : ℝ) * y' := hst
+        linarith
+      rcases mul_eq_zero.1 h1 with hst' | hyx
+      · linarith
+      · exact (hxy (by change x' = y'; linarith)).elim
+    have : T2Space IrrationalWindingLine :=
+      (Topology.IsEmbedding.mk ⟨rfl⟩ windingMap_injective).t2Space
+    exact ⟨⟨⟨f, hf⟩, by change (1 - (0 : ℝ)) * x' + (0 : ℝ) * y' = x'; ring,
+      by change (1 - (1 : ℝ)) * x' + (1 : ℝ) * y' = y'; ring⟩,
+      (hf.isClosedEmbedding hfinj).isEmbedding⟩
 
 /-- Pigeonhole lemma: for any `δ > 0`, there is a positive integer `n ≥ 1` such that
 `√2 · n` is within `δ` of an integer. -/
@@ -236,18 +286,6 @@ private theorem exists_pos_nat_near_int {δ : ℝ} (hδ : 0 < δ) :
     ring
   rw [heq]
   exact hfract_diff
-
-private theorem arg_exp_mul_I_sub (x : ℝ) :
-    ∃ k : ℤ, Complex.arg (Complex.exp (2 * (Real.pi : ℂ) * Complex.I * (x : ℂ))) =
-      2 * Real.pi * (x - (k : ℝ)) := by
-  have heq : 2 * (Real.pi : ℂ) * Complex.I * (x : ℂ) = ((2 * Real.pi * x : ℝ) : ℂ) * Complex.I := by
-    push_cast; ring
-  rw [heq, Complex.arg_exp_mul_I]
-  have htwo_pi : (0 : ℝ) < 2 * Real.pi := by positivity
-  refine ⟨toIocDiv htwo_pi (-Real.pi) (2 * Real.pi * x), ?_⟩
-  have hdiv := toIocMod_add_toIocDiv_zsmul htwo_pi (-Real.pi) (2 * Real.pi * x)
-  rw [zsmul_eq_mul] at hdiv
-  linarith
 
 /-- `IrrationalWindingLine` is not locally connected: on the open neighbourhood `U` where both
 coordinates have positive real part, `t ↦ arg (exp (2π i √2 t)) - √2 * arg (exp (2π i t))` is

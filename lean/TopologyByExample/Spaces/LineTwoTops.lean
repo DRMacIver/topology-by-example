@@ -31,7 +31,7 @@ open Set Topology Filter Function
 
 namespace TopologyByExample.LineTwoTops
 
-open TopologyByExample.CountableExceptionHedgehog (arcConnectedSpace_of)
+open TopologyByExample.CountableExceptionHedgehog (injectivelyPathConnectedSpace_of)
 
 /-- The real line with two extra points. -/
 def Sp : Type := ℝ ⊕ Bool
@@ -175,9 +175,9 @@ theorem injectiveSeg {r s : ℝ} (h : r ≠ s) : Injective (seg r s) := by
   have : r + (u : ℝ) * (s - r) = r + (v : ℝ) * (s - r) := Sum.inl_injective huv
   exact Subtype.ext (mul_right_cancel₀ (sub_ne_zero.2 h.symm) (by linarith))
 
-/-- The whole space is arc connected. -/
-theorem arcConnectedSpaceUniv : ArcConnectedSpace (univ : Set Sp) := by
-  refine arcConnectedSpace_of fun x _ y _ hxy ↦ ?_
+/-- The whole space is injectively path connected. -/
+theorem arcConnectedSpaceUniv : InjectivelyPathConnectedSpace (univ : Set Sp) := by
+  refine injectivelyPathConnectedSpace_of fun x _ y _ hxy ↦ ?_
   rcases eqPtOrTop x with ⟨r, rfl⟩ | ⟨b, rfl⟩ <;> rcases eqPtOrTop y with ⟨s, rfl⟩ | ⟨c, rfl⟩
   · exact ⟨seg r s, injectiveSeg fun h ↦ hxy (h ▸ rfl), fun _ ↦ mem_univ _⟩
   · exact ⟨ptTop r c, injectivePtTop r c, fun _ ↦ mem_univ _⟩
@@ -185,8 +185,8 @@ theorem arcConnectedSpaceUniv : ArcConnectedSpace (univ : Set Sp) := by
       fun _ ↦ mem_univ _⟩
   · exact ⟨topTop b c, injectiveTopTop fun h ↦ hxy (h ▸ rfl), fun _ ↦ mem_univ _⟩
 
-/-- The space is locally arc connected. -/
-theorem locallyArcConnectedSpace : LocallyArcConnectedSpace Sp := by
+/-- The space is locally injectively path connected. -/
+theorem locallyArcConnectedSpace : LocallyInjectivelyPathConnectedSpace Sp := by
   refine ⟨fun x U hU hx ↦ ?_⟩
   rcases eqPtOrTop x with ⟨r, rfl⟩ | ⟨b, rfl⟩
   · obtain ⟨ε, hε, hball⟩ := Metric.isOpen_iff.1 hU.1 r hx
@@ -194,7 +194,7 @@ theorem locallyArcConnectedSpace : LocallyArcConnectedSpace Sp := by
       ⟨r, ⟨by linarith, by linarith⟩, rfl⟩, ?_, ?_⟩
     · rintro _ ⟨s, hs, rfl⟩
       exact hball (by rw [Real.ball_eq_Ioo]; exact hs)
-    · refine arcConnectedSpace_of fun x hx y hy hxy ↦ ?_
+    · refine injectivelyPathConnectedSpace_of fun x hx y hy hxy ↦ ?_
       obtain ⟨a, ha, rfl⟩ := hx
       obtain ⟨c, hc, rfl⟩ := hy
       refine ⟨seg a c, injectiveSeg fun h ↦ hxy (h ▸ rfl), fun u ↦ ⟨_, ?_, rfl⟩⟩
