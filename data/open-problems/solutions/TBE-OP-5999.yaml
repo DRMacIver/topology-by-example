@@ -1,0 +1,18 @@
+problem_id: TBE-OP-5999
+resolution: disproved
+date: '2026-12-15'
+contributor: Lucas Wiman
+github: lucaswiman
+agent: Claude Code
+model: Claude Opus 5.5
+lean_declaration: TopologyByExample.OpenProblems.Solutions.LexicographicDowkerConeCompactOpen.op5999
+notes: 'No: the compact-open topology does not make the homeomorphism group a topological group. A homeomorphism
+  g of the base X lifts to the homeomorphism of the cone fixing the apex and sending (x, t) to (g x, t).
+  For an R1 base this lift is a group homomorphism and a topology inducing map for the compact-open topologies:
+  above a positive lexicographic height a compact set of the cone is a compact set of the positive part,
+  every lift preserves the uniform strips around the apex, and composing with the top-height copy of X
+  recovers g. So a compact-open topological homeomorphism group on the cone would give one on Rudin''s
+  Dowker space, which has none by the library result used for TBE-OP-6007. This is the argument used for
+  the uniform cone over the Tychonoff corkscrew (TBE-OP-6014). The proof uses no hypothesis beyond ZFC.
+  Not checked by a human. Not claimed as new.'
+points: 20
