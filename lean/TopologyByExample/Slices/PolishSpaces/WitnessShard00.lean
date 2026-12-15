@@ -21,6 +21,10 @@ import TopologyByExample.Operators.Sum
 public import TopologyByExample.Spaces.BernsteinConnectedSet
 public import TopologyByExample.Spaces.BernsteinTPDCorkscrew
 public import TopologyByExample.Spaces.CWCompactLandmarks
+public import TopologyByExample.Spaces.CWThetaProductsCircle
+public import TopologyByExample.Spaces.CWWild
+public import TopologyByExample.Spaces.CWWildCylinder
+public import TopologyByExample.Spaces.CWWildOrbits
 public import TopologyByExample.Spaces.CollapsedBernstein
 public import TopologyByExample.Spaces.CombSpace
 public import TopologyByExample.Spaces.CountableBouquetOfCircles
@@ -48,8 +52,11 @@ import TopologyByExample.Theorems.CocountableTopology
 import TopologyByExample.Theorems.CofiniteTopology
 import TopologyByExample.Theorems.CoherentOpenUnion
 import TopologyByExample.Theorems.CollectionwiseNormal
+import TopologyByExample.Theorems.CompactAbelian.ProductChars
 import TopologyByExample.Theorems.CompactPathlessCone
 import TopologyByExample.Theorems.CompactnessVariants
+import TopologyByExample.Theorems.CompletelyNormalCoherent
+import TopologyByExample.Theorems.ConeIntegers
 public import TopologyByExample.Theorems.Connectedness
 import TopologyByExample.Theorems.ConnectednessExtremes
 public import TopologyByExample.Theorems.CountableDispersionSet
@@ -67,6 +74,7 @@ import TopologyByExample.Theorems.DowkerAlephTwo.Ordinals
 import TopologyByExample.Theorems.DowkerAlephTwo.Topology
 import TopologyByExample.Theorems.Effros
 import TopologyByExample.Theorems.ExcludedPointTopologies
+import TopologyByExample.Theorems.ExtremallyDisconnectedOrder
 import TopologyByExample.Theorems.FilterAttachment
 import TopologyByExample.Theorems.FortSpaces
 import TopologyByExample.Theorems.FortissimoSpaces
@@ -92,10 +100,14 @@ import TopologyByExample.Theorems.Morita.ChibaPrzymusinskiRudin.BingSpace
 import TopologyByExample.Theorems.Morita.MichaelType
 import TopologyByExample.Theorems.OnePointWithTop
 import TopologyByExample.Theorems.OpenNatExtension
+import TopologyByExample.Theorems.OrderCountablyMetacompact
 import TopologyByExample.Theorems.PSpaces
 import TopologyByExample.Theorems.PSpacesPermanence
 import TopologyByExample.Theorems.Paracompactness
 import TopologyByExample.Theorems.PolishBiconnectedDispersion
+import TopologyByExample.Theorems.PolishBiconnectedVL.JumpStrip
+import TopologyByExample.Theorems.PolishBiconnectedVL.MarkedPoints
+import TopologyByExample.Theorems.PolishBiconnectedVL.Suspension
 import TopologyByExample.Theorems.PolishSpacesBrouwerDim
 public import TopologyByExample.Theorems.PolishSpacesCDHAndTail
 import TopologyByExample.Theorems.PolishSpacesClassic1
@@ -106,6 +118,7 @@ import TopologyByExample.Theorems.PrueferPart01
 import TopologyByExample.Theorems.RayExtensions
 import TopologyByExample.Theorems.Realcompact
 import TopologyByExample.Theorems.RearrangementNumber.Riemann
+import TopologyByExample.Theorems.RegularOpenAlgebra
 import TopologyByExample.Theorems.Separation
 import TopologyByExample.Theorems.SeparationQuotient
 import TopologyByExample.Theorems.SeparationVariants
@@ -115,6 +128,7 @@ import TopologyByExample.Theorems.SigmaDiscreteBase
 import TopologyByExample.Theorems.SigmaLocallyFiniteBase
 import TopologyByExample.Theorems.SingularHomologyMayerVietoris
 import TopologyByExample.Theorems.SlitCompletion
+import TopologyByExample.Theorems.SmallCardinalityLargeWeight
 import TopologyByExample.Theorems.SmallClasses
 import TopologyByExample.Theorems.StationaryGraphTail
 import TopologyByExample.Theorems.StationaryGraphTopology
@@ -577,15 +591,15 @@ private theorem fact6I2MRM2JDYZA : ¬(TopologyByExample.FixedPointProperty (ℕ 
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
 private theorem fact77OYGJ6H6H5I : ¬(∃ o : LinearOrder (ℕ → ℝ), @OrderTopology (ℕ → ℝ) _ o.toPreorder) := by
-  have h353 : (SecondCountableTopology (ℕ → ℝ)) → (∃ o : LinearOrder (ℕ → ℝ), @OrderTopology (ℕ → ℝ) _ o.toPreorder) → (TopologyByExample.EmbeddableInRealLine (ℕ → ℝ)) := by
+  have h353 : (PreconnectedSpace (ℕ → ℝ)) → (∃ o : LinearOrder (ℕ → ℝ), @OrderTopology (ℕ → ℝ) _ o.toPreorder) → (LocallyCompactSpace (ℕ → ℝ)) := by
     clear * -
     let X : Type _ := ℕ → ℝ
     intro h1 h2
-    let : SecondCountableTopology (ℕ → ℝ) := h1
+    let : PreconnectedSpace (ℕ → ℝ) := h1
     first
-    | exact («conditional_rule.second-countable-linearly-orderable-implies-embeddable-in-real-line» (X := X) (h2 := h2) : TopologyByExample.EmbeddableInRealLine (ℕ → ℝ))
-    | exact («conditional_rule.second-countable-linearly-orderable-implies-embeddable-in-real-line» (X := X) (h2 := ⟨inferInstance, h2.choose_spec⟩) : TopologyByExample.EmbeddableInRealLine (ℕ → ℝ))
-  have h352 : ¬(∃ o : LinearOrder (ℕ → ℝ), @OrderTopology (ℕ → ℝ) _ o.toPreorder) := propLogic7P4VMALEVM6E (TopologyByExample.EmbeddableInRealLine (ℕ → ℝ)) (∃ o : LinearOrder (ℕ → ℝ), @OrderTopology (ℕ → ℝ) _ o.toPreorder) (SecondCountableTopology (ℕ → ℝ)) Shared00.factCMVT2SXJMZCH Shared00.fact4QP3ZRXUPCXD h353
+    | exact («conditional_rule.connected-linearly-orderable-implies-locally-compact» (X := X) (h2 := h2) : LocallyCompactSpace (ℕ → ℝ))
+    | exact («conditional_rule.connected-linearly-orderable-implies-locally-compact» (X := X) (h2 := ⟨inferInstance, h2.choose_spec⟩) : LocallyCompactSpace (ℕ → ℝ))
+  have h352 : ¬(∃ o : LinearOrder (ℕ → ℝ), @OrderTopology (ℕ → ℝ) _ o.toPreorder) := propLogicZZGHTQPGM6GV (PreconnectedSpace (ℕ → ℝ)) (∃ o : LinearOrder (ℕ → ℝ), @OrderTopology (ℕ → ℝ) _ o.toPreorder) (LocallyCompactSpace (ℕ → ℝ)) Shared00.factEDKHJA43SFQQ Shared00.factE2P7EWTN2AXP h353
   exact h352
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.

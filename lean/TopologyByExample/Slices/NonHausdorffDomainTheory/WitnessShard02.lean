@@ -2203,8 +2203,9 @@ private theorem factKZYTFUZVZVVC : ¬(CompactSpace TopologyByExample.CohenModifi
   propLogicHSOW4744KAQM _ _ factSJFOBUHXAWZS (fun _ ↦ «conditional_rule.compact-implies-weakly-locally-compact» (X := (TopologyByExample.CohenModifiedPlank)))
 private theorem fact66DHLFIWZA4G : ¬(PrespectralSpace TopologyByExample.CohenModifiedPlank) :=
   propLogicHSOW4744KAQM _ _ fact352TRP4DXIEF (fun _ ↦ «conditional_rule.compact-open-basis-implies-locally-compact» (X := (TopologyByExample.CohenModifiedPlank)))
+private theorem factND6M2Z3Y67FL : CompletelyNormalSpace TopologyByExample.CohenModifiedPlank := inferInstance
 private theorem factA3DW62OFAQKB : TopologyByExample.CoherentSpace TopologyByExample.CohenModifiedPlank :=
-  propLogicOVQ5B3QYRHE2 _ _ factR5AWPJSYDQHE (fun _ ↦ «conditional_rule.kc-implies-coherent» (X := (TopologyByExample.CohenModifiedPlank)))
+  propLogicOVQ5B3QYRHE2 _ _ factND6M2Z3Y67FL (fun _ ↦ «conditional_rule.completely-normal-implies-coherent» (X := (TopologyByExample.CohenModifiedPlank)))
 private theorem factRMHWF24SETLP : ¬(∀ S : Set (Set TopologyByExample.CohenModifiedPlank), (∀ s ∈ S, IsOpen s ∧ s.Nonempty) → S.PairwiseDisjoint id → S.Countable) := TopologyByExample.CohenModifiedPlank.not_countableChainCondition
 private theorem factVAI5GSJ232SO : ¬(TopologicalSpace.NoetherianSpace TopologyByExample.CohenModifiedPlank) :=
   propLogicBTI3WTX5LYSO _ _ factRMHWF24SETLP (fun _ ↦ «conditional_rule.noetherian-implies-ccc» (X := (TopologyByExample.CohenModifiedPlank)))

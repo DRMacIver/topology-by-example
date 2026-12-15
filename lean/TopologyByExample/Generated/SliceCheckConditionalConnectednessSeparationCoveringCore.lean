@@ -40,7 +40,7 @@ public import TopologyByExample.Theorems.BinaryCW
 public import TopologyByExample.Theorems.BoundedClosedHausdorff
 public import TopologyByExample.Theorems.CWComplexExclusions
 public import TopologyByExample.Theorems.CWComplexProperties
-public import TopologyByExample.Theorems.CWNormal
+public import TopologyByExample.Theorems.CWSubmetrizable
 public import TopologyByExample.Theorems.CantorBendixsonRank
 public import TopologyByExample.Theorems.Category
 public import TopologyByExample.Theorems.CauchySequenceCompletion
@@ -110,7 +110,6 @@ public import TopologyByExample.Theorems.FewerThanContinuum
 public import TopologyByExample.Theorems.FilterAttachment
 public import TopologyByExample.Theorems.FortSpaces
 public import TopologyByExample.Theorems.FortissimoSpaces
-public import TopologyByExample.Theorems.FullNormalCountableParacompact
 public import TopologyByExample.Theorems.FullNormality
 public import TopologyByExample.Theorems.GDeltaProperties
 public import TopologyByExample.Theorems.GenericPoints
@@ -133,6 +132,7 @@ public import TopologyByExample.Theorems.LinesWithOrigins
 public import TopologyByExample.Theorems.LinkedFilterRecursion
 public import TopologyByExample.Theorems.LocalArcBasics
 public import TopologyByExample.Theorems.LocalArcCardinality
+public import TopologyByExample.Theorems.LocallyConnectedOrder
 public import TopologyByExample.Theorems.LocallyConnectedZeroDimensional
 public import TopologyByExample.Theorems.LowerSetTopology
 public import TopologyByExample.Theorems.Metacompactness
@@ -168,6 +168,7 @@ public import TopologyByExample.Theorems.PolishBiconnectedVL.MarkedPoints
 public import TopologyByExample.Theorems.PolishBiconnectedVL.Suspension
 public import TopologyByExample.Theorems.PolishSpacesAtlasV3
 public import TopologyByExample.Theorems.PolishSpacesBrouwerDim
+public import TopologyByExample.Theorems.PolishSpacesCompactDim
 public import TopologyByExample.Theorems.PolishSpacesCore
 public import TopologyByExample.Theorems.PolishSpacesExamples
 public import TopologyByExample.Theorems.PolishSpacesOperators
@@ -219,6 +220,7 @@ public import TopologyByExample.Theorems.SumCountablyMetacompact
 public import TopologyByExample.Theorems.SuslinCarrier
 public import TopologyByExample.Theorems.T1BiconnectedTPD
 public import TopologyByExample.Theorems.TriageBatch10Theorems
+public import TopologyByExample.Theorems.TriageBatch2Theorems
 public import TopologyByExample.Theorems.TriageBatch6Theorems
 public import TopologyByExample.Theorems.TwinPoints
 public import TopologyByExample.Theorems.UltraconnectedArcProduct
@@ -699,52 +701,55 @@ theorem propLogic141 (P1 P2 P3 P4 : Prop) : (P1) → (P4) → (P2) → ((((P1) �
 theorem propLogic142 (P1 P2 P3 P4 : Prop) : (P2) → (P3) → (¬(P1)) → ((P4) → (P2) → (P3) → (P1)) → (¬(P4)) := by
   classical
   tauto
-theorem propLogic143 (P1 P2 : Prop) : (P1) → ((((P1) → (P2)))) → (P2) := by
+theorem propLogic143 (P1 P2 P3 P4 : Prop) : (P1) → (P3) → (¬(P4)) → ((P1) → (P3) → (P2) → (P4)) → (¬(P2)) := by
   classical
   tauto
-theorem propLogic144 (P1 P2 P3 P4 P5 : Prop) : (P1) → (P5) → (¬(P4)) → (¬(P2)) → ((P3) → (P1) → (P5) → (¬(P4)) → (P2)) → (¬(P3)) := by
+theorem propLogic144 (P1 P2 : Prop) : (P1) → ((((P1) → (P2)))) → (P2) := by
   classical
   tauto
-theorem propLogic145 (P1 P2 P3 P4 : Prop) : (P1) → (¬(P3)) → (¬(P2)) → ((P4) → (P1) → (¬(P3)) → (P2)) → (¬(P4)) := by
+theorem propLogic145 (P1 P2 P3 P4 P5 : Prop) : (P1) → (P5) → (¬(P4)) → (¬(P2)) → ((P3) → (P1) → (P5) → (¬(P4)) → (P2)) → (¬(P3)) := by
   classical
   tauto
-theorem propLogic146 (P1 P2 P3 P4 P5 : Prop) : (P1) → (P5) → ((((P3) → (P2) → (P4)) ∧ ((P1) → (P5) → (P4)))) → (P4) := by
+theorem propLogic146 (P1 P2 P3 P4 : Prop) : (P1) → (¬(P3)) → (¬(P2)) → ((P4) → (P1) → (¬(P3)) → (P2)) → (¬(P4)) := by
   classical
   tauto
-theorem propLogic147 (P1 P2 P3 P4 : Prop) : (P1) → (P3) → (¬(P4)) → ((P1) → (P2) → (P3) → (P4)) → (¬(P2)) := by
+theorem propLogic147 (P1 P2 P3 P4 P5 : Prop) : (P1) → (P5) → ((((P3) → (P2) → (P4)) ∧ ((P1) → (P5) → (P4)))) → (P4) := by
   classical
   tauto
-theorem propLogic148 (P1 P2 : Prop) : (¬(P2)) → ((((P1) → (P2)) ∧ ((P2) → (P1)))) → (¬(P1)) := by
+theorem propLogic148 (P1 P2 P3 P4 : Prop) : (P1) → (P3) → (¬(P4)) → ((P1) → (P2) → (P3) → (P4)) → (¬(P2)) := by
   classical
   tauto
-theorem propLogic149 (P1 P2 P3 : Prop) : (P3) → (¬(P2)) → ((((P3) → (P1) → (P2)))) → (¬(P1)) := by
+theorem propLogic149 (P1 P2 : Prop) : (¬(P2)) → ((((P1) → (P2)) ∧ ((P2) → (P1)))) → (¬(P1)) := by
   classical
   tauto
-theorem propLogic150 (P1 P2 P3 : Prop) : (¬(P1)) → ((((P2) → (P3)) ∧ ((P2) → (P1)) ∧ ((P3) → (P1) → (P2)))) → (¬(P2)) := by
+theorem propLogic150 (P1 P2 P3 : Prop) : (P3) → (¬(P2)) → ((((P3) → (P1) → (P2)))) → (¬(P1)) := by
   classical
   tauto
-theorem propLogic151 (P1 P2 P3 P4 : Prop) : (P3) → (P1) → (P4) → ((P3) → (P1) → (P4) → (P2)) → (P2) := by
+theorem propLogic151 (P1 P2 P3 : Prop) : (¬(P1)) → ((((P2) → (P3)) ∧ ((P2) → (P1)) ∧ ((P3) → (P1) → (P2)))) → (¬(P2)) := by
   classical
   tauto
-theorem propLogic152 (P1 P2 P3 : Prop) : (P2) → (¬(P3)) → ((((P2) → (P3) ∨ (P1)))) → (P1) := by
+theorem propLogic152 (P1 P2 P3 P4 : Prop) : (P3) → (P1) → (P4) → ((P3) → (P1) → (P4) → (P2)) → (P2) := by
   classical
   tauto
-theorem propLogic153 (P1 P2 P3 : Prop) : (P3) → (P1) → ((((P2) → (P3)) ∧ ((P2) → (P1)) ∧ ((P3) → (P1) → (P2)))) → (P2) := by
+theorem propLogic153 (P1 P2 P3 : Prop) : (P2) → (¬(P3)) → ((((P2) → (P3) ∨ (P1)))) → (P1) := by
   classical
   tauto
-theorem propLogic154 (P1 P2 P3 : Prop) : (P3) → (P1) → ((((P3) → (P1) → (P2)) ∧ ((P2) → (P3)) ∧ ((P2) → (P1)))) → (P2) := by
+theorem propLogic154 (P1 P2 P3 : Prop) : (P3) → (P1) → ((((P2) → (P3)) ∧ ((P2) → (P1)) ∧ ((P3) → (P1) → (P2)))) → (P2) := by
   classical
   tauto
-theorem propLogic155 (P1 P2 P3 : Prop) : (¬(P1)) → (¬(P3)) → ((((P2) → (P1) ∨ (P3)))) → (¬(P2)) := by
+theorem propLogic155 (P1 P2 P3 : Prop) : (P3) → (P1) → ((((P3) → (P1) → (P2)) ∧ ((P2) → (P3)) ∧ ((P2) → (P1)))) → (P2) := by
   classical
   tauto
-theorem propLogic156 (P1 P2 : Prop) : (¬(P1)) → ((((P1) → (P2)) ∧ ((P2) → (P1)))) → (¬(P2)) := by
+theorem propLogic156 (P1 P2 P3 : Prop) : (¬(P1)) → (¬(P3)) → ((((P2) → (P1) ∨ (P3)))) → (¬(P2)) := by
   classical
   tauto
-theorem propLogic157 (P1 P2 P3 P4 : Prop) : (P1) → (¬(P4)) → (¬(P2)) → ((P1) → (¬(P4)) → (P3) → (P2)) → (¬(P3)) := by
+theorem propLogic157 (P1 P2 : Prop) : (¬(P1)) → ((((P1) → (P2)) ∧ ((P2) → (P1)))) → (¬(P2)) := by
   classical
   tauto
-theorem propLogic158 (P1 P2 P3 P4 : Prop) : (P1) → (P2) → (¬(P3)) → ((P1) → (P4) → (P2) → (P3)) → (¬(P4)) := by
+theorem propLogic158 (P1 P2 P3 P4 : Prop) : (P1) → (¬(P4)) → (¬(P2)) → ((P1) → (¬(P4)) → (P3) → (P2)) → (¬(P3)) := by
+  classical
+  tauto
+theorem propLogic159 (P1 P2 P3 P4 : Prop) : (P1) → (P2) → (¬(P3)) → ((P1) → (P4) → (P2) → (P3)) → (¬(P4)) := by
   classical
   tauto
 
@@ -1128,6 +1133,12 @@ theorem «conditional_rule.completely-metrizable-locally-connected-implies-local
 
 -- Retain uniform template binders, including unused topology instances for cardinality rules.
 @[nolint unusedArguments]
+theorem «conditional_rule.completely-normal-implies-coherent» (X : Type _) [TopologicalSpace X] [CompletelyNormalSpace X] :
+    TopologyByExample.CoherentSpace X :=
+  TopologyByExample.CompletelyNormalSpace.coherentSpace
+
+-- Retain uniform template binders, including unused topology instances for cardinality rules.
+@[nolint unusedArguments]
 theorem «conditional_rule.completely-normal-implies-normal» (X : Type _) [TopologicalSpace X] [CompletelyNormalSpace X] :
     NormalSpace X :=
   inferInstance
@@ -1155,6 +1166,12 @@ theorem «conditional_rule.completely-regular-t0-lindelof-implies-realcompact» 
 theorem «conditional_rule.connected-linearly-orderable-has-cut-point» (X : Type _) [TopologicalSpace X] [PreconnectedSpace X] (h2 : ¬(Subsingleton X)) (h3 : ∃ o : LinearOrder X, @OrderTopology X _ o.toPreorder) :
     TopologyByExample.HasCutPoint X :=
   TopologyByExample.hasCutPoint_of_linearlyOrderable h2 h3
+
+-- Retain uniform template binders, including unused topology instances for cardinality rules.
+@[nolint unusedArguments]
+theorem «conditional_rule.connected-linearly-orderable-implies-locally-compact» (X : Type _) [TopologicalSpace X] [PreconnectedSpace X] (h2 : ∃ o : LinearOrder X, @OrderTopology X _ o.toPreorder) :
+    LocallyCompactSpace X :=
+  by obtain ⟨o, h⟩ := h2; have : OrderTopology X := h; exact TopologyByExample.locallyCompactSpace_of_preconnectedSpace_orderTopology
 
 -- Retain uniform template binders, including unused topology instances for cardinality rules.
 @[nolint unusedArguments]
@@ -1344,9 +1361,9 @@ theorem «conditional_rule.cw-complex-implies-locally-connected» (X : Type _) [
 
 -- Retain uniform template binders, including unused topology instances for cardinality rules.
 @[nolint unusedArguments]
-theorem «conditional_rule.cw-complex-implies-perfectly-normal» (X : Type _) [TopologicalSpace X] [TopologyByExample.CWComplexSpace X] :
-    PerfectlyNormalSpace X :=
-  TopologyByExample.CWComplexes.cw_perfectlyNormal
+theorem «conditional_rule.cw-complex-implies-submetrizable» (X : Type _) [TopologicalSpace X] [TopologyByExample.CWComplexSpace X] :
+    TopologyByExample.SubmetrizableSpace X :=
+  TopologyByExample.cw_submetrizable
 
 -- Retain uniform template binders, including unused topology instances for cardinality rules.
 @[nolint unusedArguments]
@@ -1413,6 +1430,12 @@ theorem «conditional_rule.discrete-implies-finite-cantor-bendixson-rank» (X : 
 theorem «conditional_rule.discrete-implies-fully-t4» (X : Type _) [TopologicalSpace X] [DiscreteTopology X] :
     TopologyByExample.FullyT4Space X :=
   inferInstance
+
+-- Retain uniform template binders, including unused topology instances for cardinality rules.
+@[nolint unusedArguments]
+theorem «conditional_rule.discrete-implies-linearly-orderable» (X : Type _) [TopologicalSpace X] [DiscreteTopology X] :
+    ∃ o : LinearOrder X, @OrderTopology X _ o.toPreorder :=
+  TopologyByExample.discrete_linearlyOrderable
 
 -- Retain uniform template binders, including unused topology instances for cardinality rules.
 @[nolint unusedArguments]
@@ -1563,12 +1586,6 @@ theorem «conditional_rule.fixed-point-property-implies-connected» (X : Type _)
 theorem «conditional_rule.fixed-point-property-implies-t0» (X : Type _) [TopologicalSpace X] [TopologyByExample.FixedPointProperty X] :
     T0Space X :=
   TopologyByExample.fixedPointProperty_t0Space
-
--- Retain uniform template binders, including unused topology instances for cardinality rules.
-@[nolint unusedArguments]
-theorem «conditional_rule.fully-t4-implies-countably-paracompact» (X : Type _) [TopologicalSpace X] [TopologyByExample.FullyT4Space X] :
-    TopologyByExample.CountablyParacompactSpace X :=
-  TopologyByExample.FullyT4Space.countablyParacompactSpace
 
 -- Retain uniform template binders, including unused topology instances for cardinality rules.
 @[nolint unusedArguments]
@@ -2058,6 +2075,18 @@ theorem «conditional_rule.linearly-orderable-implies-completely-normal» (X : T
 
 -- Retain uniform template binders, including unused topology instances for cardinality rules.
 @[nolint unusedArguments]
+theorem «conditional_rule.linearly-orderable-implies-countably-metacompact» (X : Type _) [TopologicalSpace X] (h1 : ∃ o : LinearOrder X, @OrderTopology X _ o.toPreorder) :
+    TopologyByExample.CountablyMetacompactSpace X :=
+  by obtain ⟨o, h⟩ := h1; have : OrderTopology X := h; exact TopologyByExample.OrderTopology.countablyMetacompactSpace
+
+-- Retain uniform template binders, including unused topology instances for cardinality rules.
+@[nolint unusedArguments]
+theorem «conditional_rule.linearly-orderable-implies-countably-paracompact» (X : Type _) [TopologicalSpace X] (h1 : ∃ o : LinearOrder X, @OrderTopology X _ o.toPreorder) :
+    TopologyByExample.CountablyParacompactSpace X :=
+  by obtain ⟨o, h⟩ := h1; have : OrderTopology X := h; exact TopologyByExample.OrderTopology.countablyParacompactSpace
+
+-- Retain uniform template binders, including unused topology instances for cardinality rules.
+@[nolint unusedArguments]
 theorem «conditional_rule.linearly-orderable-implies-t2» (X : Type _) [TopologicalSpace X] (h1 : ∃ o : LinearOrder X, @OrderTopology X _ o.toPreorder) :
     T2Space X :=
   TopologyByExample.t2Space_of_exists_linearOrder h1
@@ -2091,6 +2120,12 @@ theorem «conditional_rule.locally-arc-connected-scattered-implies-discrete» (X
 theorem «conditional_rule.locally-compact-implies-weakly-locally-compact» (X : Type _) [TopologicalSpace X] [LocallyCompactSpace X] :
     WeaklyLocallyCompactSpace X :=
   TopologyByExample.weaklyLocallyCompactSpace_of_locallyCompactSpace
+
+-- Retain uniform template binders, including unused topology instances for cardinality rules.
+@[nolint unusedArguments]
+theorem «conditional_rule.locally-compact-t2-punctiform-implies-totally-disconnected» (X : Type _) [TopologicalSpace X] [LocallyCompactSpace X] [T2Space X] [TopologyByExample.PunctiformSpace X] :
+    TotallyDisconnectedSpace X :=
+  TopologyByExample.PolishSpaces.locallyCompact_t2_punctiform_totallyDisconnected
 
 -- Retain uniform template binders, including unused topology instances for cardinality rules.
 @[nolint unusedArguments]
@@ -3890,12 +3925,6 @@ theorem «conditional_rule.urysohn-implies-t2» (X : Type _) [TopologicalSpace X
 theorem «conditional_rule.weakly-locally-compact-kc-implies-locally-relatively-compact» (X : Type _) [TopologicalSpace X] [WeaklyLocallyCompactSpace X] [TopologyByExample.KCSpace X] :
     TopologyByExample.LocallyRelativelyCompactSpace X :=
   TopologyByExample.SizeThreeGapResolutions.locallyRelativelyCompactSpace_of_weaklyLocallyCompact_kc
-
--- Retain uniform template binders, including unused topology instances for cardinality rules.
-@[nolint unusedArguments]
-theorem «conditional_rule.weakly-locally-compact-t2-biconnected-implies-subsingleton» (X : Type _) [TopologicalSpace X] [WeaklyLocallyCompactSpace X] [T2Space X] [TopologyByExample.BiconnectedSpace X] :
-    Subsingleton X :=
-  TopologyByExample.subsingleton_of_weaklyLocallyCompactSpace_of_t2Space_of_biconnectedSpace
 
 -- Retain uniform template binders, including unused topology instances for cardinality rules.
 @[nolint unusedArguments]

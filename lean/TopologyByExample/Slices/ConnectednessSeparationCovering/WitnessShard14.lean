@@ -28,6 +28,10 @@ public import TopologyByExample.Spaces.BernsteinTPDCorkscrew
 public import TopologyByExample.Spaces.BiconnectedBridgeParacompactProfiles
 public import TopologyByExample.Spaces.BingPart01
 public import TopologyByExample.Spaces.BingPart02
+public import TopologyByExample.Spaces.CWThetaProductsCircle
+public import TopologyByExample.Spaces.CWWild
+public import TopologyByExample.Spaces.CWWildCylinder
+public import TopologyByExample.Spaces.CWWildOrbits
 public import TopologyByExample.Spaces.ClosureComplementOriginal
 public import TopologyByExample.Spaces.CofiniteNat
 public import TopologyByExample.Spaces.CollapsedBernstein
@@ -76,6 +80,8 @@ import TopologyByExample.Theorems.CollectionwiseNormal
 import TopologyByExample.Theorems.CompactAbelian.ProductChars
 import TopologyByExample.Theorems.CompactPathlessCone
 import TopologyByExample.Theorems.CompactnessVariants
+import TopologyByExample.Theorems.CompletelyNormalCoherent
+import TopologyByExample.Theorems.ConeIntegers
 public import TopologyByExample.Theorems.Connectedness
 import TopologyByExample.Theorems.ConnectednessExtremes
 import TopologyByExample.Theorems.CountableDispersionSet
@@ -93,6 +99,7 @@ import TopologyByExample.Theorems.DowkerAlephTwo.Ordinals
 import TopologyByExample.Theorems.DowkerAlephTwo.Topology
 import TopologyByExample.Theorems.Effros
 import TopologyByExample.Theorems.ExcludedPointTopologies
+import TopologyByExample.Theorems.ExtremallyDisconnectedOrder
 import TopologyByExample.Theorems.FamilyMainClosures
 import TopologyByExample.Theorems.FilterAttachment
 public import TopologyByExample.Theorems.FortSpaces
@@ -125,6 +132,7 @@ import TopologyByExample.Theorems.Morita.ChibaPrzymusinskiRudin.BingSpace
 import TopologyByExample.Theorems.Morita.MichaelType
 import TopologyByExample.Theorems.OnePointWithTop
 import TopologyByExample.Theorems.OpenNatExtension
+import TopologyByExample.Theorems.OrderCountablyMetacompact
 import TopologyByExample.Theorems.OrdinalRayArcs
 import TopologyByExample.Theorems.PSpaces
 import TopologyByExample.Theorems.PSpacesPermanence
@@ -156,6 +164,7 @@ import TopologyByExample.Theorems.SigmaDiscreteBase
 import TopologyByExample.Theorems.SigmaLocallyFiniteBase
 import TopologyByExample.Theorems.SingularHomologyMayerVietoris
 import TopologyByExample.Theorems.SlitCompletion
+import TopologyByExample.Theorems.SmallCardinalityLargeWeight
 import TopologyByExample.Theorems.SmallClasses
 import TopologyByExample.Theorems.StationaryGraphTail
 import TopologyByExample.Theorems.StationaryGraphTopology
@@ -5056,12 +5065,11 @@ private theorem factHDHXNC7FMQSS : ¬(TotallySeparatedSpace TopologyByExample.Co
   propLogicBTI3WTX5LYSO _ _ fact3RPWGQ6GS6DI (fun _ ↦ «conditional_rule.totally-separated-implies-totally-disconnected» (X := (TopologyByExample.CollapsedBernstein.Space)))
 private theorem factLIP72XBVAHDL : ¬(TotallySeparatedSpace (spZFGQ3P4DFVCV)) :=
   propLogic7PWUW42FGD5U _ _ factHDHXNC7FMQSS («conditional_rule.sum-totally-separated» (X := (TopologyByExample.CollapsedBernstein.Space)) (Y := (TopologyByExample.CollapsedBernstein.Space)))
-private theorem factZPKUFQUDRI7E : TopologicalSpace.SeparableSpace TopologyByExample.CollapsedBernstein.Space := TopologyByExample.MediumCluster8MainClosures.CollapsedBernstein.separableSpace
 private theorem factKZ6LT7M5K7O2 : ¬(FirstCountableTopology TopologyByExample.CollapsedBernstein.Space) := TopologyByExample.MediumCluster8MainClosures.CollapsedBernstein.not_firstCountableTopology
-private theorem factSWD3UJIJHWBQ : ¬(SecondCountableTopology TopologyByExample.CollapsedBernstein.Space) :=
-  propLogicBTI3WTX5LYSO _ _ factKZ6LT7M5K7O2 (fun _ ↦ «conditional_rule.second-countable-implies-first-countable» (X := (TopologyByExample.CollapsedBernstein.Space)))
+private theorem factOFWFZUVARM3F : ¬(TopologyByExample.SigmaLocallyFiniteBase TopologyByExample.CollapsedBernstein.Space) :=
+  propLogicBTI3WTX5LYSO _ _ factKZ6LT7M5K7O2 (fun _ ↦ «conditional_rule.sigma-locally-finite-base-implies-first-countable» (X := (TopologyByExample.CollapsedBernstein.Space)))
 private theorem factTQ7YRAL66P2L : ¬(ZeroDimensionalSpace TopologyByExample.CollapsedBernstein.Space) :=
-  propLogic5KWLIOTEXS7A _ _ _ _ fact7WV73F6MLDEV factZPKUFQUDRI7E factSWD3UJIJHWBQ (fun _ _ _ ↦ «conditional_rule.locally-connected-zero-dimensional-separable-implies-second-countable» (X := (TopologyByExample.CollapsedBernstein.Space)))
+  propLogic35ABAMOZBBM3 _ _ _ fact7WV73F6MLDEV factOFWFZUVARM3F (fun _ _ ↦ «conditional_rule.locally-connected-zero-dimensional-implies-sigma-locally-finite-base» (X := (TopologyByExample.CollapsedBernstein.Space)))
 private theorem fact3JC6TTSIAKQS : ¬(ZeroDimensionalSpace (spZFGQ3P4DFVCV)) :=
   propLogic7PWUW42FGD5U _ _ factTQ7YRAL66P2L («conditional_rule.sum-zero-dimensional» (X := (TopologyByExample.CollapsedBernstein.Space)) (Y := (TopologyByExample.CollapsedBernstein.Space)))
 private theorem factXO24NACKTXCY : ¬(TopologyByExample.ScatteredSpace TopologyByExample.CollapsedBernstein.Space) :=

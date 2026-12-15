@@ -42,10 +42,13 @@ import TopologyByExample.Theorems.CocountableTopology
 import TopologyByExample.Theorems.CofiniteTopology
 import TopologyByExample.Theorems.CoherentOpenUnion
 import TopologyByExample.Theorems.CollectionwiseNormal
+import TopologyByExample.Theorems.CompactAbelian.ProductChars
 import TopologyByExample.Theorems.CompactHausdorffExistingHarvest
 public import TopologyByExample.Theorems.CompactHausdorffProperties
 import TopologyByExample.Theorems.CompactPathlessCone
 import TopologyByExample.Theorems.CompactnessVariants
+import TopologyByExample.Theorems.CompletelyNormalCoherent
+import TopologyByExample.Theorems.ConeIntegers
 import TopologyByExample.Theorems.Connectedness
 import TopologyByExample.Theorems.ConnectednessExtremes
 import TopologyByExample.Theorems.CountableDispersionSet
@@ -64,6 +67,7 @@ import TopologyByExample.Theorems.DowkerAlephTwo.Ordinals
 import TopologyByExample.Theorems.DowkerAlephTwo.Topology
 import TopologyByExample.Theorems.Effros
 import TopologyByExample.Theorems.ExcludedPointTopologies
+import TopologyByExample.Theorems.ExtremallyDisconnectedOrder
 import TopologyByExample.Theorems.FilterAttachment
 import TopologyByExample.Theorems.FortSpaces
 import TopologyByExample.Theorems.FortissimoSpaces
@@ -91,10 +95,14 @@ import TopologyByExample.Theorems.Morita.ChibaPrzymusinskiRudin.BingSpace
 import TopologyByExample.Theorems.Morita.MichaelType
 import TopologyByExample.Theorems.OnePointWithTop
 import TopologyByExample.Theorems.OpenNatExtension
+import TopologyByExample.Theorems.OrderCountablyMetacompact
 import TopologyByExample.Theorems.PSpaces
 import TopologyByExample.Theorems.PSpacesPermanence
 import TopologyByExample.Theorems.Paracompactness
 import TopologyByExample.Theorems.PolishBiconnectedDispersion
+import TopologyByExample.Theorems.PolishBiconnectedVL.JumpStrip
+import TopologyByExample.Theorems.PolishBiconnectedVL.MarkedPoints
+import TopologyByExample.Theorems.PolishBiconnectedVL.Suspension
 import TopologyByExample.Theorems.PolishSpacesBrouwerDim
 import TopologyByExample.Theorems.PortAdjunction
 import TopologyByExample.Theorems.ProdLex
@@ -102,6 +110,7 @@ import TopologyByExample.Theorems.PrueferPart01
 import TopologyByExample.Theorems.RayExtensions
 import TopologyByExample.Theorems.Realcompact
 import TopologyByExample.Theorems.RearrangementNumber.Riemann
+import TopologyByExample.Theorems.RegularOpenAlgebra
 import TopologyByExample.Theorems.Separation
 import TopologyByExample.Theorems.SeparationQuotient
 import TopologyByExample.Theorems.SeparationVariants
@@ -111,6 +120,7 @@ import TopologyByExample.Theorems.SigmaDiscreteBase
 import TopologyByExample.Theorems.SigmaLocallyFiniteBase
 import TopologyByExample.Theorems.SingularHomologyMayerVietoris
 import TopologyByExample.Theorems.SlitCompletion
+import TopologyByExample.Theorems.SmallCardinalityLargeWeight
 import TopologyByExample.Theorems.SmallClasses
 import TopologyByExample.Theorems.StationaryGraphTail
 import TopologyByExample.Theorems.StationaryGraphTopology
@@ -905,19 +915,18 @@ private theorem factN4CRSZGGZA2B : ¬(TopologyByExample.FSpace (spD2RF22KCW3X2))
 private theorem factWGKSDANLMGOW : TopologyByExample.ArcConnectedSpace (spD2RF22KCW3X2) := TopologyByExample.LongCircle.arcConnectedSpace
 private theorem factJJAHMHBDU2H3 : TopologyByExample.PathPreconnectedSpace (spD2RF22KCW3X2) :=
   propLogic2ONNXVYZFURY _ _ factWGKSDANLMGOW (fun _ ↦ «conditional_rule.arc-connected-implies-path-connected» (X := (spD2RF22KCW3X2)))
-private theorem factH3NIB7BW3ZA7 : ¬(LocallyPathConnectedSpace (spD2RF22KCW3X2)) := TopologyByExample.LongCircle.not_locallyPathConnectedSpace
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
 private theorem fact5LRWF6WIVF7E : ¬(∃ o : LinearOrder (spD2RF22KCW3X2), @OrderTopology (spD2RF22KCW3X2) _ o.toPreorder) := by
-  have h628 : (∃ o : LinearOrder (spD2RF22KCW3X2), @OrderTopology (spD2RF22KCW3X2) _ o.toPreorder) → (TopologyByExample.PathPreconnectedSpace (spD2RF22KCW3X2)) → (LocallyPathConnectedSpace (spD2RF22KCW3X2)) := by
+  have h628 : (TopologyByExample.PathPreconnectedSpace (spD2RF22KCW3X2)) → (∃ o : LinearOrder (spD2RF22KCW3X2), @OrderTopology (spD2RF22KCW3X2) _ o.toPreorder) → (FirstCountableTopology (spD2RF22KCW3X2)) := by
     clear * -
     let X : Type _ := spD2RF22KCW3X2
     intro h1 h2
-    let : TopologyByExample.PathPreconnectedSpace (spD2RF22KCW3X2) := h2
+    let : TopologyByExample.PathPreconnectedSpace (spD2RF22KCW3X2) := h1
     first
-    | exact («conditional_rule.linearly-orderable-path-connected-implies-locally-path-connected» (X := X) (h1 := h1) : LocallyPathConnectedSpace (spD2RF22KCW3X2))
-    | exact («conditional_rule.linearly-orderable-path-connected-implies-locally-path-connected» (X := X) (h1 := ⟨inferInstance, h1.choose_spec⟩) : LocallyPathConnectedSpace (spD2RF22KCW3X2))
-  have h625 : ¬(∃ o : LinearOrder (spD2RF22KCW3X2), @OrderTopology (spD2RF22KCW3X2) _ o.toPreorder) := propLogicT6Q6UI2ZKA6R (∃ o : LinearOrder (spD2RF22KCW3X2), @OrderTopology (spD2RF22KCW3X2) _ o.toPreorder) (LocallyPathConnectedSpace (spD2RF22KCW3X2)) (TopologyByExample.PathPreconnectedSpace (spD2RF22KCW3X2)) factJJAHMHBDU2H3 factH3NIB7BW3ZA7 h628
+    | exact («conditional_rule.path-connected-linearly-orderable-implies-first-countable» (X := X) (h2 := h2) : FirstCountableTopology (spD2RF22KCW3X2))
+    | exact («conditional_rule.path-connected-linearly-orderable-implies-first-countable» (X := X) (h2 := ⟨inferInstance, h2.choose_spec⟩) : FirstCountableTopology (spD2RF22KCW3X2))
+  have h625 : ¬(∃ o : LinearOrder (spD2RF22KCW3X2), @OrderTopology (spD2RF22KCW3X2) _ o.toPreorder) := propLogic7P4VMALEVM6E (FirstCountableTopology (spD2RF22KCW3X2)) (∃ o : LinearOrder (spD2RF22KCW3X2), @OrderTopology (spD2RF22KCW3X2) _ o.toPreorder) (TopologyByExample.PathPreconnectedSpace (spD2RF22KCW3X2)) factJJAHMHBDU2H3 factNHUPBJ6KSZDK h628
   exact h625
 private theorem factAAVZ4IJTZDN6 : ¬(TopologyByExample.DyadicSpace (spD2RF22KCW3X2)) :=
   propLogicBTI3WTX5LYSO _ _ factPOETG7NC6QTN (fun _ ↦ «conditional_rule.dyadic-implies-ccc» (X := (spD2RF22KCW3X2)))

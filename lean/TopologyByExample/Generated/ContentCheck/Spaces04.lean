@@ -51,6 +51,7 @@ public import TopologyByExample.Spaces.FiniteSupportCocountable
 public import TopologyByExample.Spaces.FranklinRajagopalanPowerNormal
 public import TopologyByExample.Spaces.FranklinRajagopalanSums
 public import TopologyByExample.Spaces.FreeUltrafilterTopology
+public import TopologyByExample.Spaces.HausdorffBranchSpace
 public import TopologyByExample.Spaces.HausdorffNormalCompactParacompactSpaces
 public import TopologyByExample.Spaces.HomeomorphismGroupSpaces
 public import TopologyByExample.Spaces.IndiscretePair
@@ -925,6 +926,29 @@ example : ¬(WeaklyLocallyCompactSpace (TopologyByExample.UltrafilterTopology (F
 -- Condition nonempty of free-ultrafilter-topology
 example : Nonempty (TopologyByExample.UltrafilterTopology (Filter.hyperfilter ℕ)) :=
     by nonempty_of_literal (TopologyByExample.UltrafilterTopology.not_weaklyLocallyCompactSpace_hyperfilter)
+-- hausdorff-branch-space
+noncomputable example : TopologicalSpace TopologyByExample.HausdorffBranchSpace := inferInstance
+-- hausdorff-branch-space: hereditarily-lindelof = false
+example : ¬(HereditarilyLindelofSpace TopologyByExample.HausdorffBranchSpace) :=
+    TopologyByExample.HausdorffBranchSpace.not_hereditarilyLindelofSpace
+-- hausdorff-branch-space: hereditarily-separable = true
+example : TopologyByExample.HereditarilySeparableSpace TopologyByExample.HausdorffBranchSpace :=
+    inferInstance
+-- hausdorff-branch-space: lindelof = false
+example : ¬(LindelofSpace TopologyByExample.HausdorffBranchSpace) :=
+    TopologyByExample.HausdorffBranchSpace.not_lindelofSpace
+-- hausdorff-branch-space: metacompact = false
+example : ¬(TopologyByExample.MetacompactSpace TopologyByExample.HausdorffBranchSpace) :=
+    TopologyByExample.HausdorffBranchSpace.not_metacompactSpace
+-- hausdorff-branch-space: semiregular = true
+example : TopologyByExample.SemiregularSpace TopologyByExample.HausdorffBranchSpace :=
+    inferInstance
+-- hausdorff-branch-space: separable = true
+example : TopologicalSpace.SeparableSpace TopologyByExample.HausdorffBranchSpace :=
+    inferInstance
+-- hausdorff-branch-space: totally-separated = true
+example : TotallySeparatedSpace TopologyByExample.HausdorffBranchSpace :=
+    inferInstance
 -- indiscrete-pair-open-extension
 noncomputable example : TopologicalSpace (TopologyByExample.OpenExtension (WithTopology Bool ⊤)) := inferInstance
 -- indiscrete-pair-open-extension: biconnected = true

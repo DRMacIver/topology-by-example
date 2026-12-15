@@ -32,6 +32,10 @@ public import TopologyByExample.Spaces.BernsteinTPDCorkscrew
 public import TopologyByExample.Spaces.BiconnectedBridgeParacompactProfiles
 public import TopologyByExample.Spaces.BiconnectedBridgeProfiles
 public import TopologyByExample.Spaces.Brooms
+public import TopologyByExample.Spaces.CWThetaProductsCircle
+public import TopologyByExample.Spaces.CWWild
+public import TopologyByExample.Spaces.CWWildCylinder
+public import TopologyByExample.Spaces.CWWildOrbits
 public import TopologyByExample.Spaces.CantorSet
 public import TopologyByExample.Spaces.CircleTwoOrigins
 public import TopologyByExample.Spaces.ClosedHalfPlane
@@ -89,6 +93,7 @@ public import TopologyByExample.Spaces.SimpleProducts
 public import TopologyByExample.Spaces.StrongParallelLine
 public import TopologyByExample.Spaces.SuslinCantorCone
 public import TopologyByExample.Spaces.ThomasPlank
+public import TopologyByExample.Spaces.TsabanDSpace
 public import TopologyByExample.Spaces.WheelAdditionalProperties
 import TopologyByExample.Theorems.AlexandroffCountablyMetacompact
 import TopologyByExample.Theorems.AlexandrovSpaces
@@ -104,9 +109,12 @@ public import TopologyByExample.Theorems.CocountableTopology
 import TopologyByExample.Theorems.CofiniteTopology
 import TopologyByExample.Theorems.CoherentOpenUnion
 import TopologyByExample.Theorems.CollectionwiseNormal
+import TopologyByExample.Theorems.CompactAbelian.ProductChars
 import TopologyByExample.Theorems.CompactPathlessCone
 import TopologyByExample.Theorems.CompactnessVariants
 import TopologyByExample.Theorems.CompleteProperties
+import TopologyByExample.Theorems.CompletelyNormalCoherent
+import TopologyByExample.Theorems.ConeIntegers
 public import TopologyByExample.Theorems.Connectedness
 import TopologyByExample.Theorems.ConnectednessExtremes
 import TopologyByExample.Theorems.CountableDispersionSet
@@ -125,6 +133,7 @@ import TopologyByExample.Theorems.DowkerAlephTwo.Ordinals
 import TopologyByExample.Theorems.DowkerAlephTwo.Topology
 import TopologyByExample.Theorems.Effros
 import TopologyByExample.Theorems.ExcludedPointTopologies
+import TopologyByExample.Theorems.ExtremallyDisconnectedOrder
 import TopologyByExample.Theorems.FilterAttachment
 public import TopologyByExample.Theorems.FortSpaces
 import TopologyByExample.Theorems.FortissimoSpaces
@@ -153,11 +162,15 @@ import TopologyByExample.Theorems.Morita.MichaelType
 import TopologyByExample.Theorems.OnePointWithTop
 import TopologyByExample.Theorems.OpenNatExtension
 public import TopologyByExample.Theorems.OpenProblemSpaceProperties
+import TopologyByExample.Theorems.OrderCountablyMetacompact
 import TopologyByExample.Theorems.PSpaces
 import TopologyByExample.Theorems.PSpacesPermanence
 import TopologyByExample.Theorems.Paracompactness
 import TopologyByExample.Theorems.PointAttachment
 import TopologyByExample.Theorems.PolishBiconnectedDispersion
+import TopologyByExample.Theorems.PolishBiconnectedVL.JumpStrip
+import TopologyByExample.Theorems.PolishBiconnectedVL.MarkedPoints
+import TopologyByExample.Theorems.PolishBiconnectedVL.Suspension
 import TopologyByExample.Theorems.PolishSpacesBrouwerDim
 import TopologyByExample.Theorems.PolishSpacesCDHAndTail
 import TopologyByExample.Theorems.PolishSpacesGlue
@@ -168,6 +181,7 @@ import TopologyByExample.Theorems.PrueferPart01
 import TopologyByExample.Theorems.RayExtensions
 import TopologyByExample.Theorems.Realcompact
 import TopologyByExample.Theorems.RearrangementNumber.Riemann
+import TopologyByExample.Theorems.RegularOpenAlgebra
 import TopologyByExample.Theorems.Separation
 import TopologyByExample.Theorems.SeparationMore
 import TopologyByExample.Theorems.SeparationQuotient
@@ -178,6 +192,7 @@ import TopologyByExample.Theorems.SigmaDiscreteBase
 import TopologyByExample.Theorems.SigmaLocallyFiniteBase
 import TopologyByExample.Theorems.SingularHomologyMayerVietoris
 import TopologyByExample.Theorems.SlitCompletion
+import TopologyByExample.Theorems.SmallCardinalityLargeWeight
 import TopologyByExample.Theorems.SmallClasses
 import TopologyByExample.Theorems.StationaryGraphTail
 import TopologyByExample.Theorems.StationaryGraphTopology
@@ -1165,10 +1180,10 @@ private theorem fact7LTVYH3GHI53 : ¬(TotallySeparatedSpace TopologyByExample.Ba
   propLogicBTI3WTX5LYSO _ _ fact5XAIWVKPL6Y6 (fun _ ↦ «conditional_rule.totally-separated-implies-totally-disconnected» (X := (TopologyByExample.Balogh.Arcs)))
 private theorem factH75SJ5UWPHF5 : ¬(TotallySeparatedSpace (spOXH3UQCVOBEQ)) :=
   propLogicCOMKXTUXAOLK _ _ _ _ _ factGMDGPGXPQVHP Shared01.factKNEOB5CDOVR3 fact7LTVYH3GHI53 («conditional_rule.wedge-totally-separated» (X := (TopologyByExample.Balogh.Arcs)) (Y := (TopologyByExample.RadialInterval)))
-private theorem factGSPV7S5ZVC7X : ¬(AlexandrovDiscrete TopologyByExample.Balogh.Arcs) :=
-  propLogicHSOW4744KAQM _ _ factJILA6QMCDO4I (fun _ ↦ «conditional_rule.alexandrov-implies-first-countable» (X := (TopologyByExample.Balogh.Arcs)))
+private theorem factTQL4I2FP23EA : ¬(TopologyByExample.SigmaLocallyFiniteBase TopologyByExample.Balogh.Arcs) :=
+  propLogicBTI3WTX5LYSO _ _ factJILA6QMCDO4I (fun _ ↦ «conditional_rule.sigma-locally-finite-base-implies-first-countable» (X := (TopologyByExample.Balogh.Arcs)))
 private theorem factAFK6AVPUIPEE : ¬(ZeroDimensionalSpace TopologyByExample.Balogh.Arcs) :=
-  propLogicHXGCY2TARWSJ _ _ _ factBU6CYJRSYIUM factGSPV7S5ZVC7X (fun _ _ ↦ «conditional_rule.locally-connected-zero-dimensional-implies-alexandrov» (X := (TopologyByExample.Balogh.Arcs)))
+  propLogic35ABAMOZBBM3 _ _ _ factBU6CYJRSYIUM factTQL4I2FP23EA (fun _ _ ↦ «conditional_rule.locally-connected-zero-dimensional-implies-sigma-locally-finite-base» (X := (TopologyByExample.Balogh.Arcs)))
 private theorem factUYCU65XP5MQX : ¬(ZeroDimensionalSpace (spOXH3UQCVOBEQ)) :=
   propLogicCOMKXTUXAOLK _ _ _ _ _ factGMDGPGXPQVHP Shared01.factKNEOB5CDOVR3 factAFK6AVPUIPEE («conditional_rule.wedge-zero-dimensional» (X := (TopologyByExample.Balogh.Arcs)) (Y := (TopologyByExample.RadialInterval)))
 private theorem factBDMTNIWX6S3I : ¬(TopologicalSpace.MetrizableSpace TopologyByExample.Balogh.Arcs) :=

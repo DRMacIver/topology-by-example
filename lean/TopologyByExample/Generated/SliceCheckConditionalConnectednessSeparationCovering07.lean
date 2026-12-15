@@ -565,7 +565,7 @@ theorem fact33 (branchAxiom1 : Cardinal.continuum.{0} = Cardinal.aleph 1) : ¬(�
     first
     | exact («conditional_rule.connected-linearly-orderable-has-cut-point» (X := X) (h2 := h2) (h3 := h3) : TopologyByExample.HasCutPoint TopologyByExample.MillerBiconnectedSet)
     | exact («conditional_rule.connected-linearly-orderable-has-cut-point» (X := X) (h2 := h2) (h3 := ⟨inferInstance, h3.choose_spec⟩) : TopologyByExample.HasCutPoint TopologyByExample.MillerBiconnectedSet)
-  have h56 : ¬(∃ o : LinearOrder TopologyByExample.MillerBiconnectedSet, @OrderTopology TopologyByExample.MillerBiconnectedSet _ o.toPreorder) := propLogic157 (PreconnectedSpace TopologyByExample.MillerBiconnectedSet) (TopologyByExample.HasCutPoint TopologyByExample.MillerBiconnectedSet) (∃ o : LinearOrder TopologyByExample.MillerBiconnectedSet, @OrderTopology TopologyByExample.MillerBiconnectedSet _ o.toPreorder) (Subsingleton TopologyByExample.MillerBiconnectedSet) (fact16 branchAxiom1) (fact19 branchAxiom1) (fact32 branchAxiom1) h59
+  have h56 : ¬(∃ o : LinearOrder TopologyByExample.MillerBiconnectedSet, @OrderTopology TopologyByExample.MillerBiconnectedSet _ o.toPreorder) := propLogic158 (PreconnectedSpace TopologyByExample.MillerBiconnectedSet) (TopologyByExample.HasCutPoint TopologyByExample.MillerBiconnectedSet) (∃ o : LinearOrder TopologyByExample.MillerBiconnectedSet, @OrderTopology TopologyByExample.MillerBiconnectedSet _ o.toPreorder) (Subsingleton TopologyByExample.MillerBiconnectedSet) (fact16 branchAxiom1) (fact19 branchAxiom1) (fact32 branchAxiom1) h59
   exact h56
 @[nolint unusedArguments]
 theorem fact34 (branchAxiom1 : Cardinal.continuum.{0} = Cardinal.aleph 1) : ¬(ZeroDimensionalSpace TopologyByExample.MillerBiconnectedSet) :=
@@ -863,163 +863,162 @@ theorem fact45 (branchAxiom1 : TopologyByExample.OrdinalCombinatorics.Diamond) :
 theorem fact46 (branchAxiom1 : TopologyByExample.OrdinalCombinatorics.Diamond) : LocallyConnectedSpace ((TopologyByExample.NyikosBernsteinSpace branchAxiom1) × (ℕ)) :=
   propLogic2 _ _ _ (fact44 branchAxiom1) (fact45 branchAxiom1) (fun _ _ ↦ «conditional_rule.product-locally-connected.forward» (X := (TopologyByExample.NyikosBernsteinSpace branchAxiom1)) (Y := (ℕ)))
 @[nolint unusedArguments]
-theorem fact47 (branchAxiom1 : TopologyByExample.OrdinalCombinatorics.Diamond) : PreconnectedSpace (TopologyByExample.NyikosBernsteinSpace branchAxiom1) := inferInstance
+theorem fact47 (branchAxiom1 : TopologyByExample.OrdinalCombinatorics.Diamond) : TopologyByExample.TotallyPathDisconnectedSpace (TopologyByExample.NyikosBernsteinSpace branchAxiom1) := inferInstance
 @[nolint unusedArguments]
-theorem fact48 (branchAxiom1 : TopologyByExample.OrdinalCombinatorics.Diamond) : TopologyByExample.TotallyPathDisconnectedSpace (TopologyByExample.NyikosBernsteinSpace branchAxiom1) := inferInstance
+theorem fact48 (branchAxiom1 : TopologyByExample.OrdinalCombinatorics.Diamond) : ¬(∃ o : LinearOrder (TopologyByExample.NyikosBernsteinSpace branchAxiom1), @OrderTopology (TopologyByExample.NyikosBernsteinSpace branchAxiom1) _ o.toPreorder) := by
+  have h94 : (∃ o : LinearOrder (TopologyByExample.NyikosBernsteinSpace branchAxiom1), @OrderTopology (TopologyByExample.NyikosBernsteinSpace branchAxiom1) _ o.toPreorder) → (TopologyByExample.CountablyMetacompactSpace (TopologyByExample.NyikosBernsteinSpace branchAxiom1)) := by
+    clear * -
+    let X : Type _ := TopologyByExample.NyikosBernsteinSpace branchAxiom1
+    intro h1
+    first
+    | exact («conditional_rule.linearly-orderable-implies-countably-metacompact» (X := X) (h1 := h1) : TopologyByExample.CountablyMetacompactSpace (TopologyByExample.NyikosBernsteinSpace branchAxiom1))
+    | exact («conditional_rule.linearly-orderable-implies-countably-metacompact» (X := X) (h1 := ⟨inferInstance, h1.choose_spec⟩) : TopologyByExample.CountablyMetacompactSpace (TopologyByExample.NyikosBernsteinSpace branchAxiom1))
+  have h93 : ¬(∃ o : LinearOrder (TopologyByExample.NyikosBernsteinSpace branchAxiom1), @OrderTopology (TopologyByExample.NyikosBernsteinSpace branchAxiom1) _ o.toPreorder) := propLogic5 (TopologyByExample.CountablyMetacompactSpace (TopologyByExample.NyikosBernsteinSpace branchAxiom1)) (∃ o : LinearOrder (TopologyByExample.NyikosBernsteinSpace branchAxiom1), @OrderTopology (TopologyByExample.NyikosBernsteinSpace branchAxiom1) _ o.toPreorder) (fact32 branchAxiom1) h94
+  exact h93
 @[nolint unusedArguments]
-theorem fact49 (branchAxiom1 : TopologyByExample.OrdinalCombinatorics.Diamond) : ¬(TopologyByExample.HasCountableDispersionSet (TopologyByExample.NyikosBernsteinSpace branchAxiom1)) := TopologyByExample.NyikosBernsteinSpace.not_hasCountableDispersionSet branchAxiom1
+theorem fact49 (branchAxiom1 : TopologyByExample.OrdinalCombinatorics.Diamond) : ¬(DiscreteTopology (TopologyByExample.NyikosBernsteinSpace branchAxiom1)) :=
+  propLogic6 _ _ (fact48 branchAxiom1) (fun _ ↦ «conditional_rule.discrete-implies-linearly-orderable» (X := (TopologyByExample.NyikosBernsteinSpace branchAxiom1)))
 @[nolint unusedArguments]
-theorem fact50 (branchAxiom1 : TopologyByExample.OrdinalCombinatorics.Diamond) : ¬(TopologyByExample.HasDispersionPoint (TopologyByExample.NyikosBernsteinSpace branchAxiom1)) :=
-  propLogic5 _ _ (fact49 branchAxiom1) (fun _ ↦ «conditional_rule.dispersion-point-implies-countable-dispersion-set» (X := (TopologyByExample.NyikosBernsteinSpace branchAxiom1)))
+theorem fact50 (branchAxiom1 : TopologyByExample.OrdinalCombinatorics.Diamond) : ¬(LocallyPathConnectedSpace (TopologyByExample.NyikosBernsteinSpace branchAxiom1)) :=
+  propLogic20 _ _ _ (fact47 branchAxiom1) (fact49 branchAxiom1) (fun _ _ ↦ «conditional_rule.totally-path-disconnected-locally-path-connected-implies-discrete» (X := (TopologyByExample.NyikosBernsteinSpace branchAxiom1)))
 @[nolint unusedArguments]
-theorem fact51 (branchAxiom1 : TopologyByExample.OrdinalCombinatorics.Diamond) : ¬(Subsingleton (TopologyByExample.NyikosBernsteinSpace branchAxiom1)) :=
-  have _h96 : Nonempty (TopologyByExample.NyikosBernsteinSpace branchAxiom1) := (condition39 branchAxiom1)
-  propLogic5 _ _ (fact50 branchAxiom1) (fun _ ↦ «conditional_rule.nonempty-subsingleton-implies-dispersion-point» (X := (TopologyByExample.NyikosBernsteinSpace branchAxiom1)))
+theorem fact51 (branchAxiom1 : TopologyByExample.OrdinalCombinatorics.Diamond) : ¬(LocallyPathConnectedSpace ((TopologyByExample.NyikosBernsteinSpace branchAxiom1) × (ℕ))) :=
+  have _h97 : Nonempty (TopologyByExample.NyikosBernsteinSpace branchAxiom1) := (condition39 branchAxiom1)
+  have _h98 : Nonempty ℕ := (condition29 branchAxiom1)
+  propLogic58 _ _ _ (fact50 branchAxiom1) («conditional_rule.product-locally-path-connected» (X := (TopologyByExample.NyikosBernsteinSpace branchAxiom1)) (Y := (ℕ)))
 @[nolint unusedArguments]
-theorem fact52 (branchAxiom1 : TopologyByExample.OrdinalCombinatorics.Diamond) : ¬(TopologyByExample.PathPreconnectedSpace (TopologyByExample.NyikosBernsteinSpace branchAxiom1)) :=
-  propLogic43 _ _ _ (fact48 branchAxiom1) (fact51 branchAxiom1) (fun _ _ ↦ «conditional_rule.totally-path-disconnected-path-connected-implies-subsingleton» (X := (TopologyByExample.NyikosBernsteinSpace branchAxiom1)))
+theorem fact52 (branchAxiom1 : TopologyByExample.OrdinalCombinatorics.Diamond) : ¬(TopologyByExample.LocallyArcConnectedSpace ((TopologyByExample.NyikosBernsteinSpace branchAxiom1) × (ℕ))) :=
+  propLogic6 _ _ (fact51 branchAxiom1) (fun _ ↦ «conditional_rule.locally-arc-connected-implies-locally-path-connected» (X := ((TopologyByExample.NyikosBernsteinSpace branchAxiom1) × (ℕ))))
 @[nolint unusedArguments]
-theorem fact53 (branchAxiom1 : TopologyByExample.OrdinalCombinatorics.Diamond) : ¬(LocallyPathConnectedSpace (TopologyByExample.NyikosBernsteinSpace branchAxiom1)) :=
-  propLogic38 _ _ _ (fact47 branchAxiom1) (fact52 branchAxiom1) (fun _ _ ↦ «conditional_rule.connected-locally-path-connected-implies-path-connected» (X := (TopologyByExample.NyikosBernsteinSpace branchAxiom1)))
-@[nolint unusedArguments]
-theorem fact54 (branchAxiom1 : TopologyByExample.OrdinalCombinatorics.Diamond) : ¬(LocallyPathConnectedSpace ((TopologyByExample.NyikosBernsteinSpace branchAxiom1) × (ℕ))) :=
-  have _h100 : Nonempty (TopologyByExample.NyikosBernsteinSpace branchAxiom1) := (condition39 branchAxiom1)
-  have _h101 : Nonempty ℕ := (condition29 branchAxiom1)
-  propLogic58 _ _ _ (fact53 branchAxiom1) («conditional_rule.product-locally-path-connected» (X := (TopologyByExample.NyikosBernsteinSpace branchAxiom1)) (Y := (ℕ)))
-@[nolint unusedArguments]
-theorem fact55 (branchAxiom1 : TopologyByExample.OrdinalCombinatorics.Diamond) : ¬(TopologyByExample.LocallyArcConnectedSpace ((TopologyByExample.NyikosBernsteinSpace branchAxiom1) × (ℕ))) :=
-  propLogic6 _ _ (fact54 branchAxiom1) (fun _ ↦ «conditional_rule.locally-arc-connected-implies-locally-path-connected» (X := ((TopologyByExample.NyikosBernsteinSpace branchAxiom1) × (ℕ))))
-@[nolint unusedArguments]
-theorem fact56 (branchAxiom1 : TopologyByExample.OrdinalCombinatorics.Diamond) : ¬(TopologyByExample.BiconnectedSpace ℕ) :=
+theorem fact53 (branchAxiom1 : TopologyByExample.OrdinalCombinatorics.Diamond) : ¬(TopologyByExample.BiconnectedSpace ℕ) :=
   propLogic6 _ _ (fact38 branchAxiom1) (fun _ ↦ «conditional_rule.biconnected-implies-connected» (X := (ℕ)))
 @[nolint unusedArguments]
-theorem fact57 (branchAxiom1 : TopologyByExample.OrdinalCombinatorics.Diamond) : ¬(TopologyByExample.BiconnectedSpace ((TopologyByExample.NyikosBernsteinSpace branchAxiom1) × (ℕ))) :=
-  have _h108 : Nonempty (TopologyByExample.NyikosBernsteinSpace branchAxiom1) := (condition39 branchAxiom1)
-  have _h109 : Nonempty ℕ := (condition29 branchAxiom1)
-  propLogic93 _ _ _ (fact56 branchAxiom1) («conditional_rule.product-biconnected-factors» (X := (TopologyByExample.NyikosBernsteinSpace branchAxiom1)) (Y := (ℕ)))
+theorem fact54 (branchAxiom1 : TopologyByExample.OrdinalCombinatorics.Diamond) : ¬(TopologyByExample.BiconnectedSpace ((TopologyByExample.NyikosBernsteinSpace branchAxiom1) × (ℕ))) :=
+  have _h105 : Nonempty (TopologyByExample.NyikosBernsteinSpace branchAxiom1) := (condition39 branchAxiom1)
+  have _h106 : Nonempty ℕ := (condition29 branchAxiom1)
+  propLogic93 _ _ _ (fact53 branchAxiom1) («conditional_rule.product-biconnected-factors» (X := (TopologyByExample.NyikosBernsteinSpace branchAxiom1)) (Y := (ℕ)))
 @[nolint unusedArguments]
-theorem fact58 (branchAxiom1 : TopologyByExample.OrdinalCombinatorics.Diamond) : ParacompactSpace ℕ :=
+theorem fact55 (branchAxiom1 : TopologyByExample.OrdinalCombinatorics.Diamond) : ParacompactSpace ℕ :=
   propLogic0 _ _ (fact7 branchAxiom1) (fun _ ↦ «conditional_rule.metrizable-implies-paracompact» (X := (ℕ)))
 @[nolint unusedArguments]
-theorem fact59 (branchAxiom1 : TopologyByExample.OrdinalCombinatorics.Diamond) : ¬(CompactSpace ℕ) :=
+theorem fact56 (branchAxiom1 : TopologyByExample.OrdinalCombinatorics.Diamond) : ¬(CompactSpace ℕ) :=
   propLogic44 _ _ _ (fact3 branchAxiom1) (fact36 branchAxiom1) (fun _ _ ↦ «conditional_rule.discrete-compact-implies-finite» (X := (ℕ)))
 @[nolint unusedArguments]
-theorem fact60 (branchAxiom1 : TopologyByExample.OrdinalCombinatorics.Diamond) : ¬(TopologyByExample.HasDispersionPoint ℕ) :=
-  propLogic94 _ _ _ _ (fact58 branchAxiom1) (fact4 branchAxiom1) (fact59 branchAxiom1) (fun _ _ _ ↦ «conditional_rule.paracompact-scattered-dispersion-point-implies-compact» (X := (ℕ)))
+theorem fact57 (branchAxiom1 : TopologyByExample.OrdinalCombinatorics.Diamond) : ¬(TopologyByExample.HasDispersionPoint ℕ) :=
+  propLogic94 _ _ _ _ (fact55 branchAxiom1) (fact4 branchAxiom1) (fact56 branchAxiom1) (fun _ _ _ ↦ «conditional_rule.paracompact-scattered-dispersion-point-implies-compact» (X := (ℕ)))
 @[nolint unusedArguments]
-theorem fact61 (branchAxiom1 : TopologyByExample.OrdinalCombinatorics.Diamond) : ¬(TopologyByExample.HasDispersionPoint ((TopologyByExample.NyikosBernsteinSpace branchAxiom1) × (ℕ))) :=
-  propLogic93 _ _ _ (fact60 branchAxiom1) («conditional_rule.product-has-dispersion-point-factors» (X := (TopologyByExample.NyikosBernsteinSpace branchAxiom1)) (Y := (ℕ)))
+theorem fact58 (branchAxiom1 : TopologyByExample.OrdinalCombinatorics.Diamond) : ¬(TopologyByExample.HasDispersionPoint ((TopologyByExample.NyikosBernsteinSpace branchAxiom1) × (ℕ))) :=
+  propLogic93 _ _ _ (fact57 branchAxiom1) («conditional_rule.product-has-dispersion-point-factors» (X := (TopologyByExample.NyikosBernsteinSpace branchAxiom1)) (Y := (ℕ)))
 @[nolint unusedArguments]
-theorem fact62 (branchAxiom1 : TopologyByExample.OrdinalCombinatorics.Diamond) : ¬(TopologyByExample.StronglyConnectedSpace ℕ) :=
+theorem fact59 (branchAxiom1 : TopologyByExample.OrdinalCombinatorics.Diamond) : ¬(TopologyByExample.StronglyConnectedSpace ℕ) :=
   propLogic5 _ _ (fact38 branchAxiom1) (fun _ ↦ «conditional_rule.strongly-connected-implies-connected» (X := (ℕ)))
 @[nolint unusedArguments]
-theorem fact63 (branchAxiom1 : TopologyByExample.OrdinalCombinatorics.Diamond) : ¬(TopologyByExample.StronglyConnectedSpace ((TopologyByExample.NyikosBernsteinSpace branchAxiom1) × (ℕ))) :=
-  have _h122 : Nonempty (TopologyByExample.NyikosBernsteinSpace branchAxiom1) := (condition39 branchAxiom1)
-  have _h123 : Nonempty ℕ := (condition29 branchAxiom1)
-  propLogic52 _ _ _ (fact62 branchAxiom1) («conditional_rule.product-strongly-connected» (X := (TopologyByExample.NyikosBernsteinSpace branchAxiom1)) (Y := (ℕ)))
+theorem fact60 (branchAxiom1 : TopologyByExample.OrdinalCombinatorics.Diamond) : ¬(TopologyByExample.StronglyConnectedSpace ((TopologyByExample.NyikosBernsteinSpace branchAxiom1) × (ℕ))) :=
+  have _h119 : Nonempty (TopologyByExample.NyikosBernsteinSpace branchAxiom1) := (condition39 branchAxiom1)
+  have _h120 : Nonempty ℕ := (condition29 branchAxiom1)
+  propLogic52 _ _ _ (fact59 branchAxiom1) («conditional_rule.product-strongly-connected» (X := (TopologyByExample.NyikosBernsteinSpace branchAxiom1)) (Y := (ℕ)))
 @[nolint unusedArguments]
-theorem fact64 (branchAxiom1 : TopologyByExample.OrdinalCombinatorics.Diamond) : Countable ℕ :=
-  have h129 : Countable ℕ := inferInstance
-  let : Countable ℕ := h129
+theorem fact61 (branchAxiom1 : TopologyByExample.OrdinalCombinatorics.Diamond) : Countable ℕ :=
+  have h126 : Countable ℕ := inferInstance
+  let : Countable ℕ := h126
   (by
     let X := ℕ
-    let h_countable := h129
+    let h_countable := h126
     exact (inferInstance))
 @[nolint unusedArguments]
-theorem fact65 (branchAxiom1 : TopologyByExample.OrdinalCombinatorics.Diamond) : Cardinal.mk ℕ < Cardinal.continuum :=
-  propLogic1 _ _ (fact64 branchAxiom1) (fun _ ↦ «conditional_rule.countable-implies-cardinality-less-than-c» (X := (ℕ)))
+theorem fact62 (branchAxiom1 : TopologyByExample.OrdinalCombinatorics.Diamond) : Cardinal.mk ℕ < Cardinal.continuum :=
+  propLogic1 _ _ (fact61 branchAxiom1) (fun _ ↦ «conditional_rule.countable-implies-cardinality-less-than-c» (X := (ℕ)))
 @[nolint unusedArguments]
-theorem fact66 (branchAxiom1 : TopologyByExample.OrdinalCombinatorics.Diamond) : TopologyByExample.TotallyPathDisconnectedSpace ℕ :=
-  propLogic37 _ _ _ (fact8 branchAxiom1) (fact65 branchAxiom1) (fun _ h2 ↦ «conditional_rule.t2-cardinality-less-than-c-implies-totally-path-disconnected» (X := (ℕ)) (h2 := h2))
+theorem fact63 (branchAxiom1 : TopologyByExample.OrdinalCombinatorics.Diamond) : TopologyByExample.TotallyPathDisconnectedSpace ℕ :=
+  propLogic37 _ _ _ (fact8 branchAxiom1) (fact62 branchAxiom1) (fun _ h2 ↦ «conditional_rule.t2-cardinality-less-than-c-implies-totally-path-disconnected» (X := (ℕ)) (h2 := h2))
 @[nolint unusedArguments]
-theorem fact67 (branchAxiom1 : TopologyByExample.OrdinalCombinatorics.Diamond) : TopologyByExample.TotallyPathDisconnectedSpace ((TopologyByExample.NyikosBernsteinSpace branchAxiom1) × (ℕ)) :=
-  propLogic2 _ _ _ (fact48 branchAxiom1) (fact66 branchAxiom1) (fun _ _ ↦ «conditional_rule.product-totally-path-disconnected.forward» (X := (TopologyByExample.NyikosBernsteinSpace branchAxiom1)) (Y := (ℕ)))
+theorem fact64 (branchAxiom1 : TopologyByExample.OrdinalCombinatorics.Diamond) : TopologyByExample.TotallyPathDisconnectedSpace ((TopologyByExample.NyikosBernsteinSpace branchAxiom1) × (ℕ)) :=
+  propLogic2 _ _ _ (fact47 branchAxiom1) (fact63 branchAxiom1) (fun _ _ ↦ «conditional_rule.product-totally-path-disconnected.forward» (X := (TopologyByExample.NyikosBernsteinSpace branchAxiom1)) (Y := (ℕ)))
 @[nolint unusedArguments]
-theorem fact68 (branchAxiom1 : TopologyByExample.OrdinalCombinatorics.Diamond) : ¬(TotallyDisconnectedSpace (TopologyByExample.NyikosBernsteinSpace branchAxiom1)) :=
-  propLogic5 _ _ (fact49 branchAxiom1) (fun _ ↦ «conditional_rule.totally-disconnected-implies-countable-dispersion-set» (X := (TopologyByExample.NyikosBernsteinSpace branchAxiom1)))
+theorem fact65 (branchAxiom1 : TopologyByExample.OrdinalCombinatorics.Diamond) : ¬(TopologyByExample.HasCountableDispersionSet (TopologyByExample.NyikosBernsteinSpace branchAxiom1)) := TopologyByExample.NyikosBernsteinSpace.not_hasCountableDispersionSet branchAxiom1
 @[nolint unusedArguments]
-theorem fact69 (branchAxiom1 : TopologyByExample.OrdinalCombinatorics.Diamond) : ¬(TotallyDisconnectedSpace ((TopologyByExample.NyikosBernsteinSpace branchAxiom1) × (ℕ))) :=
-  have _h136 : Nonempty (TopologyByExample.NyikosBernsteinSpace branchAxiom1) := (condition39 branchAxiom1)
-  have _h137 : Nonempty ℕ := (condition29 branchAxiom1)
-  propLogic58 _ _ _ (fact68 branchAxiom1) («conditional_rule.product-totally-disconnected» (X := (TopologyByExample.NyikosBernsteinSpace branchAxiom1)) (Y := (ℕ)))
+theorem fact66 (branchAxiom1 : TopologyByExample.OrdinalCombinatorics.Diamond) : ¬(TotallyDisconnectedSpace (TopologyByExample.NyikosBernsteinSpace branchAxiom1)) :=
+  propLogic5 _ _ (fact65 branchAxiom1) (fun _ ↦ «conditional_rule.totally-disconnected-implies-countable-dispersion-set» (X := (TopologyByExample.NyikosBernsteinSpace branchAxiom1)))
 @[nolint unusedArguments]
-theorem fact70 (branchAxiom1 : TopologyByExample.OrdinalCombinatorics.Diamond) : ¬(TotallySeparatedSpace (TopologyByExample.NyikosBernsteinSpace branchAxiom1)) :=
-  propLogic5 _ _ (fact68 branchAxiom1) (fun _ ↦ «conditional_rule.totally-separated-implies-totally-disconnected» (X := (TopologyByExample.NyikosBernsteinSpace branchAxiom1)))
+theorem fact67 (branchAxiom1 : TopologyByExample.OrdinalCombinatorics.Diamond) : ¬(TotallyDisconnectedSpace ((TopologyByExample.NyikosBernsteinSpace branchAxiom1) × (ℕ))) :=
+  have _h133 : Nonempty (TopologyByExample.NyikosBernsteinSpace branchAxiom1) := (condition39 branchAxiom1)
+  have _h134 : Nonempty ℕ := (condition29 branchAxiom1)
+  propLogic58 _ _ _ (fact66 branchAxiom1) («conditional_rule.product-totally-disconnected» (X := (TopologyByExample.NyikosBernsteinSpace branchAxiom1)) (Y := (ℕ)))
 @[nolint unusedArguments]
-theorem fact71 (branchAxiom1 : TopologyByExample.OrdinalCombinatorics.Diamond) : ¬(TotallySeparatedSpace ((TopologyByExample.NyikosBernsteinSpace branchAxiom1) × (ℕ))) :=
-  have _h142 : Nonempty (TopologyByExample.NyikosBernsteinSpace branchAxiom1) := (condition39 branchAxiom1)
-  have _h143 : Nonempty ℕ := (condition29 branchAxiom1)
-  propLogic58 _ _ _ (fact70 branchAxiom1) («conditional_rule.product-totally-separated» (X := (TopologyByExample.NyikosBernsteinSpace branchAxiom1)) (Y := (ℕ)))
+theorem fact68 (branchAxiom1 : TopologyByExample.OrdinalCombinatorics.Diamond) : ¬(TotallySeparatedSpace (TopologyByExample.NyikosBernsteinSpace branchAxiom1)) :=
+  propLogic5 _ _ (fact66 branchAxiom1) (fun _ ↦ «conditional_rule.totally-separated-implies-totally-disconnected» (X := (TopologyByExample.NyikosBernsteinSpace branchAxiom1)))
 @[nolint unusedArguments]
-theorem fact72 (branchAxiom1 : TopologyByExample.OrdinalCombinatorics.Diamond) : ¬(ZeroDimensionalSpace (TopologyByExample.NyikosBernsteinSpace branchAxiom1)) :=
-  propLogic10 _ _ _ (fact2 branchAxiom1) (fact70 branchAxiom1) (fun _ _ ↦ «conditional_rule.zero-dimensional-t0-implies-totally-separated» (X := (TopologyByExample.NyikosBernsteinSpace branchAxiom1)))
+theorem fact69 (branchAxiom1 : TopologyByExample.OrdinalCombinatorics.Diamond) : ¬(TotallySeparatedSpace ((TopologyByExample.NyikosBernsteinSpace branchAxiom1) × (ℕ))) :=
+  have _h139 : Nonempty (TopologyByExample.NyikosBernsteinSpace branchAxiom1) := (condition39 branchAxiom1)
+  have _h140 : Nonempty ℕ := (condition29 branchAxiom1)
+  propLogic58 _ _ _ (fact68 branchAxiom1) («conditional_rule.product-totally-separated» (X := (TopologyByExample.NyikosBernsteinSpace branchAxiom1)) (Y := (ℕ)))
 @[nolint unusedArguments]
-theorem fact73 (branchAxiom1 : TopologyByExample.OrdinalCombinatorics.Diamond) : ¬(ZeroDimensionalSpace ((TopologyByExample.NyikosBernsteinSpace branchAxiom1) × (ℕ))) :=
-  have _h148 : Nonempty (TopologyByExample.NyikosBernsteinSpace branchAxiom1) := (condition39 branchAxiom1)
-  have _h149 : Nonempty ℕ := (condition29 branchAxiom1)
-  propLogic58 _ _ _ (fact72 branchAxiom1) («conditional_rule.product-zero-dimensional» (X := (TopologyByExample.NyikosBernsteinSpace branchAxiom1)) (Y := (ℕ)))
+theorem fact70 (branchAxiom1 : TopologyByExample.OrdinalCombinatorics.Diamond) : ¬(ZeroDimensionalSpace (TopologyByExample.NyikosBernsteinSpace branchAxiom1)) :=
+  propLogic10 _ _ _ (fact2 branchAxiom1) (fact68 branchAxiom1) (fun _ _ ↦ «conditional_rule.zero-dimensional-t0-implies-totally-separated» (X := (TopologyByExample.NyikosBernsteinSpace branchAxiom1)))
 @[nolint unusedArguments]
-theorem fact74 (branchAxiom1 : TopologyByExample.OrdinalCombinatorics.Diamond) : ¬(TopologyByExample.ScatteredSpace (TopologyByExample.NyikosBernsteinSpace branchAxiom1)) :=
-  propLogic8 _ _ _ (fact1 branchAxiom1) (fact68 branchAxiom1) (fun _ _ ↦ «conditional_rule.scattered-t1-implies-totally-disconnected» (X := (TopologyByExample.NyikosBernsteinSpace branchAxiom1)))
+theorem fact71 (branchAxiom1 : TopologyByExample.OrdinalCombinatorics.Diamond) : ¬(ZeroDimensionalSpace ((TopologyByExample.NyikosBernsteinSpace branchAxiom1) × (ℕ))) :=
+  have _h145 : Nonempty (TopologyByExample.NyikosBernsteinSpace branchAxiom1) := (condition39 branchAxiom1)
+  have _h146 : Nonempty ℕ := (condition29 branchAxiom1)
+  propLogic58 _ _ _ (fact70 branchAxiom1) («conditional_rule.product-zero-dimensional» (X := (TopologyByExample.NyikosBernsteinSpace branchAxiom1)) (Y := (ℕ)))
 @[nolint unusedArguments]
-theorem fact75 (branchAxiom1 : TopologyByExample.OrdinalCombinatorics.Diamond) : ¬(TopologyByExample.ScatteredSpace ((TopologyByExample.NyikosBernsteinSpace branchAxiom1) × (ℕ))) :=
-  have _h154 : Nonempty (TopologyByExample.NyikosBernsteinSpace branchAxiom1) := (condition39 branchAxiom1)
+theorem fact72 (branchAxiom1 : TopologyByExample.OrdinalCombinatorics.Diamond) : ¬(TopologyByExample.ScatteredSpace (TopologyByExample.NyikosBernsteinSpace branchAxiom1)) :=
+  propLogic8 _ _ _ (fact1 branchAxiom1) (fact66 branchAxiom1) (fun _ _ ↦ «conditional_rule.scattered-t1-implies-totally-disconnected» (X := (TopologyByExample.NyikosBernsteinSpace branchAxiom1)))
+@[nolint unusedArguments]
+theorem fact73 (branchAxiom1 : TopologyByExample.OrdinalCombinatorics.Diamond) : ¬(TopologyByExample.ScatteredSpace ((TopologyByExample.NyikosBernsteinSpace branchAxiom1) × (ℕ))) :=
+  have _h151 : Nonempty (TopologyByExample.NyikosBernsteinSpace branchAxiom1) := (condition39 branchAxiom1)
+  have _h152 : Nonempty ℕ := (condition29 branchAxiom1)
+  propLogic58 _ _ _ (fact72 branchAxiom1) («conditional_rule.product-scattered» (X := (TopologyByExample.NyikosBernsteinSpace branchAxiom1)) (Y := (ℕ)))
+@[nolint unusedArguments]
+theorem fact74 (branchAxiom1 : TopologyByExample.OrdinalCombinatorics.Diamond) : ¬(DiscreteTopology ((TopologyByExample.NyikosBernsteinSpace branchAxiom1) × (ℕ))) :=
   have _h155 : Nonempty ℕ := (condition29 branchAxiom1)
-  propLogic58 _ _ _ (fact74 branchAxiom1) («conditional_rule.product-scattered» (X := (TopologyByExample.NyikosBernsteinSpace branchAxiom1)) (Y := (ℕ)))
+  propLogic33 _ _ (fact49 branchAxiom1) («conditional_rule.product-discrete-first-factor» (X := (TopologyByExample.NyikosBernsteinSpace branchAxiom1)) (Y := (ℕ)))
 @[nolint unusedArguments]
-theorem fact76 (branchAxiom1 : TopologyByExample.OrdinalCombinatorics.Diamond) : ¬(FrechetUrysohnSpace (TopologyByExample.NyikosBernsteinSpace branchAxiom1)) := TopologyByExample.NyikosBernsteinSpace.not_frechetUrysohnSpace branchAxiom1
+theorem fact75 (branchAxiom1 : TopologyByExample.OrdinalCombinatorics.Diamond) : ¬(FrechetUrysohnSpace (TopologyByExample.NyikosBernsteinSpace branchAxiom1)) := TopologyByExample.NyikosBernsteinSpace.not_frechetUrysohnSpace branchAxiom1
 @[nolint unusedArguments]
-theorem fact77 (branchAxiom1 : TopologyByExample.OrdinalCombinatorics.Diamond) : ¬(FirstCountableTopology (TopologyByExample.NyikosBernsteinSpace branchAxiom1)) :=
-  propLogic6 _ _ (fact76 branchAxiom1) (fun _ ↦ «conditional_rule.first-countable-implies-frechet-urysohn» (X := (TopologyByExample.NyikosBernsteinSpace branchAxiom1)))
+theorem fact76 (branchAxiom1 : TopologyByExample.OrdinalCombinatorics.Diamond) : ¬(FirstCountableTopology (TopologyByExample.NyikosBernsteinSpace branchAxiom1)) :=
+  propLogic6 _ _ (fact75 branchAxiom1) (fun _ ↦ «conditional_rule.first-countable-implies-frechet-urysohn» (X := (TopologyByExample.NyikosBernsteinSpace branchAxiom1)))
 @[nolint unusedArguments]
-theorem fact78 (branchAxiom1 : TopologyByExample.OrdinalCombinatorics.Diamond) : ¬(TopologicalSpace.MetrizableSpace (TopologyByExample.NyikosBernsteinSpace branchAxiom1)) :=
-  propLogic5 _ _ (fact77 branchAxiom1) (fun _ ↦ «conditional_rule.metrizable-implies-first-countable» (X := (TopologyByExample.NyikosBernsteinSpace branchAxiom1)))
+theorem fact77 (branchAxiom1 : TopologyByExample.OrdinalCombinatorics.Diamond) : ¬(TopologicalSpace.MetrizableSpace (TopologyByExample.NyikosBernsteinSpace branchAxiom1)) :=
+  propLogic5 _ _ (fact76 branchAxiom1) (fun _ ↦ «conditional_rule.metrizable-implies-first-countable» (X := (TopologyByExample.NyikosBernsteinSpace branchAxiom1)))
 @[nolint unusedArguments]
-theorem fact79 (branchAxiom1 : TopologyByExample.OrdinalCombinatorics.Diamond) : ¬(DiscreteTopology (TopologyByExample.NyikosBernsteinSpace branchAxiom1)) :=
-  propLogic6 _ _ (fact78 branchAxiom1) (fun _ ↦ «conditional_rule.discrete-implies-metrizable» (X := (TopologyByExample.NyikosBernsteinSpace branchAxiom1)))
+theorem fact78 (branchAxiom1 : TopologyByExample.OrdinalCombinatorics.Diamond) : ¬(TopologicalSpace.MetrizableSpace ((TopologyByExample.NyikosBernsteinSpace branchAxiom1) × (ℕ))) :=
+  have _h162 : Nonempty (TopologyByExample.NyikosBernsteinSpace branchAxiom1) := (condition39 branchAxiom1)
+  have _h163 : Nonempty ℕ := (condition29 branchAxiom1)
+  propLogic58 _ _ _ (fact77 branchAxiom1) («conditional_rule.product-metrizable» (X := (TopologyByExample.NyikosBernsteinSpace branchAxiom1)) (Y := (ℕ)))
 @[nolint unusedArguments]
-theorem fact80 (branchAxiom1 : TopologyByExample.OrdinalCombinatorics.Diamond) : ¬(DiscreteTopology ((TopologyByExample.NyikosBernsteinSpace branchAxiom1) × (ℕ))) :=
-  have _h164 : Nonempty ℕ := (condition29 branchAxiom1)
-  propLogic33 _ _ (fact79 branchAxiom1) («conditional_rule.product-discrete-first-factor» (X := (TopologyByExample.NyikosBernsteinSpace branchAxiom1)) (Y := (ℕ)))
+theorem fact79 (branchAxiom1 : TopologyByExample.OrdinalCombinatorics.Diamond) : ¬(¬ IsMeagre (Set.univ : Set (TopologyByExample.NyikosBernsteinSpace branchAxiom1))) := fun h => h (TopologyByExample.NyikosBernsteinSpace.isMeagre_univ branchAxiom1)
 @[nolint unusedArguments]
-theorem fact81 (branchAxiom1 : TopologyByExample.OrdinalCombinatorics.Diamond) : ¬(TopologicalSpace.MetrizableSpace ((TopologyByExample.NyikosBernsteinSpace branchAxiom1) × (ℕ))) :=
-  have _h167 : Nonempty (TopologyByExample.NyikosBernsteinSpace branchAxiom1) := (condition39 branchAxiom1)
-  have _h168 : Nonempty ℕ := (condition29 branchAxiom1)
-  propLogic58 _ _ _ (fact78 branchAxiom1) («conditional_rule.product-metrizable» (X := (TopologyByExample.NyikosBernsteinSpace branchAxiom1)) (Y := (ℕ)))
+theorem fact80 (branchAxiom1 : TopologyByExample.OrdinalCombinatorics.Diamond) : ¬(BaireSpace (TopologyByExample.NyikosBernsteinSpace branchAxiom1)) :=
+  have _h168 : Nonempty (TopologyByExample.NyikosBernsteinSpace branchAxiom1) := (condition39 branchAxiom1)
+  propLogic6 _ _ (fact79 branchAxiom1) (fun _ ↦ «conditional_rule.baire-nonempty-implies-second-category» (X := (TopologyByExample.NyikosBernsteinSpace branchAxiom1)))
 @[nolint unusedArguments]
-theorem fact82 (branchAxiom1 : TopologyByExample.OrdinalCombinatorics.Diamond) : ¬(¬ IsMeagre (Set.univ : Set (TopologyByExample.NyikosBernsteinSpace branchAxiom1))) := fun h => h (TopologyByExample.NyikosBernsteinSpace.isMeagre_univ branchAxiom1)
+theorem fact81 (branchAxiom1 : TopologyByExample.OrdinalCombinatorics.Diamond) : ¬(TopologicalSpace.IsCompletelyMetrizableSpace (TopologyByExample.NyikosBernsteinSpace branchAxiom1)) :=
+  propLogic5 _ _ (fact80 branchAxiom1) (fun _ ↦ «conditional_rule.completely-metrizable-implies-baire» (X := (TopologyByExample.NyikosBernsteinSpace branchAxiom1)))
 @[nolint unusedArguments]
-theorem fact83 (branchAxiom1 : TopologyByExample.OrdinalCombinatorics.Diamond) : ¬(BaireSpace (TopologyByExample.NyikosBernsteinSpace branchAxiom1)) :=
-  have _h173 : Nonempty (TopologyByExample.NyikosBernsteinSpace branchAxiom1) := (condition39 branchAxiom1)
-  propLogic6 _ _ (fact82 branchAxiom1) (fun _ ↦ «conditional_rule.baire-nonempty-implies-second-category» (X := (TopologyByExample.NyikosBernsteinSpace branchAxiom1)))
+theorem fact82 (branchAxiom1 : TopologyByExample.OrdinalCombinatorics.Diamond) : ¬(TopologicalSpace.IsCompletelyMetrizableSpace ((TopologyByExample.NyikosBernsteinSpace branchAxiom1) × (ℕ))) :=
+  have _h171 : Nonempty (TopologyByExample.NyikosBernsteinSpace branchAxiom1) := (condition39 branchAxiom1)
+  have _h172 : Nonempty ℕ := (condition29 branchAxiom1)
+  propLogic58 _ _ _ (fact81 branchAxiom1) («conditional_rule.product-completely-metrizable» (X := (TopologyByExample.NyikosBernsteinSpace branchAxiom1)) (Y := (ℕ)))
 @[nolint unusedArguments]
-theorem fact84 (branchAxiom1 : TopologyByExample.OrdinalCombinatorics.Diamond) : ¬(TopologicalSpace.IsCompletelyMetrizableSpace (TopologyByExample.NyikosBernsteinSpace branchAxiom1)) :=
-  propLogic5 _ _ (fact83 branchAxiom1) (fun _ ↦ «conditional_rule.completely-metrizable-implies-baire» (X := (TopologyByExample.NyikosBernsteinSpace branchAxiom1)))
-@[nolint unusedArguments]
-theorem fact85 (branchAxiom1 : TopologyByExample.OrdinalCombinatorics.Diamond) : ¬(TopologicalSpace.IsCompletelyMetrizableSpace ((TopologyByExample.NyikosBernsteinSpace branchAxiom1) × (ℕ))) :=
-  have _h176 : Nonempty (TopologyByExample.NyikosBernsteinSpace branchAxiom1) := (condition39 branchAxiom1)
-  have _h177 : Nonempty ℕ := (condition29 branchAxiom1)
-  propLogic58 _ _ _ (fact84 branchAxiom1) («conditional_rule.product-completely-metrizable» (X := (TopologyByExample.NyikosBernsteinSpace branchAxiom1)) (Y := (ℕ)))
-@[nolint unusedArguments]
-theorem fact86 (branchAxiom1 : TopologyByExample.OrdinalCombinatorics.Diamond) : ¬(TopologyByExample.CountablyMetacompactSpace ((TopologyByExample.NyikosBernsteinSpace branchAxiom1) × (ℕ))) :=
-  have _h180 : Nonempty ℕ := (condition29 branchAxiom1)
+theorem fact83 (branchAxiom1 : TopologyByExample.OrdinalCombinatorics.Diamond) : ¬(TopologyByExample.CountablyMetacompactSpace ((TopologyByExample.NyikosBernsteinSpace branchAxiom1) × (ℕ))) :=
+  have _h175 : Nonempty ℕ := (condition29 branchAxiom1)
   propLogic33 _ _ (fact32 branchAxiom1) («conditional_rule.product-countably-metacompact-first-factor» (X := (TopologyByExample.NyikosBernsteinSpace branchAxiom1)) (Y := (ℕ)))
 @[nolint unusedArguments]
-theorem fact87 (branchAxiom1 : TopologyByExample.OrdinalCombinatorics.Diamond) : ¬(CompactSpace ((TopologyByExample.NyikosBernsteinSpace branchAxiom1) × (ℕ))) :=
-  have _h183 : Nonempty (TopologyByExample.NyikosBernsteinSpace branchAxiom1) := (condition39 branchAxiom1)
-  have _h184 : Nonempty ℕ := (condition29 branchAxiom1)
-  propLogic52 _ _ _ (fact59 branchAxiom1) («conditional_rule.product-compact» (X := (TopologyByExample.NyikosBernsteinSpace branchAxiom1)) (Y := (ℕ)))
+theorem fact84 (branchAxiom1 : TopologyByExample.OrdinalCombinatorics.Diamond) : ¬(CompactSpace ((TopologyByExample.NyikosBernsteinSpace branchAxiom1) × (ℕ))) :=
+  have _h178 : Nonempty (TopologyByExample.NyikosBernsteinSpace branchAxiom1) := (condition39 branchAxiom1)
+  have _h179 : Nonempty ℕ := (condition29 branchAxiom1)
+  propLogic52 _ _ _ (fact56 branchAxiom1) («conditional_rule.product-compact» (X := (TopologyByExample.NyikosBernsteinSpace branchAxiom1)) (Y := (ℕ)))
 @[nolint unusedArguments]
-theorem fact88 (branchAxiom1 : TopologyByExample.OrdinalCombinatorics.Diamond) : ¬(ParacompactSpace (TopologyByExample.NyikosBernsteinSpace branchAxiom1)) :=
+theorem fact85 (branchAxiom1 : TopologyByExample.OrdinalCombinatorics.Diamond) : ¬(ParacompactSpace (TopologyByExample.NyikosBernsteinSpace branchAxiom1)) :=
   propLogic5 _ _ (fact33 branchAxiom1) (fun _ ↦ «conditional_rule.paracompact-implies-countably-paracompact» (X := (TopologyByExample.NyikosBernsteinSpace branchAxiom1)))
 @[nolint unusedArguments]
-theorem fact89 (branchAxiom1 : TopologyByExample.OrdinalCombinatorics.Diamond) : ¬(ParacompactSpace ((TopologyByExample.NyikosBernsteinSpace branchAxiom1) × (ℕ))) :=
-  have _h189 : Nonempty ℕ := (condition29 branchAxiom1)
-  propLogic33 _ _ (fact88 branchAxiom1) («conditional_rule.product-paracompact-first-factor» (X := (TopologyByExample.NyikosBernsteinSpace branchAxiom1)) (Y := (ℕ)))
+theorem fact86 (branchAxiom1 : TopologyByExample.OrdinalCombinatorics.Diamond) : ¬(ParacompactSpace ((TopologyByExample.NyikosBernsteinSpace branchAxiom1) × (ℕ))) :=
+  have _h184 : Nonempty ℕ := (condition29 branchAxiom1)
+  propLogic33 _ _ (fact85 branchAxiom1) («conditional_rule.product-paracompact-first-factor» (X := (TopologyByExample.NyikosBernsteinSpace branchAxiom1)) (Y := (ℕ)))
 end conditionalProof45
 open conditionalProof45 in
 theorem conditionalWitness45 (branchAxiom1 : TopologyByExample.OrdinalCombinatorics.Diamond) : (T0Space ((TopologyByExample.NyikosBernsteinSpace branchAxiom1) × (ℕ))) ∧ (T1Space ((TopologyByExample.NyikosBernsteinSpace branchAxiom1) × (ℕ))) ∧ (T2Space ((TopologyByExample.NyikosBernsteinSpace branchAxiom1) × (ℕ))) ∧ (T25Space ((TopologyByExample.NyikosBernsteinSpace branchAxiom1) × (ℕ))) ∧ (TopologyByExample.FunctionallyHausdorffSpace ((TopologyByExample.NyikosBernsteinSpace branchAxiom1) × (ℕ))) ∧ (RegularSpace ((TopologyByExample.NyikosBernsteinSpace branchAxiom1) × (ℕ))) ∧ (CompletelyRegularSpace ((TopologyByExample.NyikosBernsteinSpace branchAxiom1) × (ℕ))) ∧ (NormalSpace ((TopologyByExample.NyikosBernsteinSpace branchAxiom1) × (ℕ))) ∧ (CompletelyNormalSpace ((TopologyByExample.NyikosBernsteinSpace branchAxiom1) × (ℕ))) ∧ (¬(PerfectlyNormalSpace ((TopologyByExample.NyikosBernsteinSpace branchAxiom1) × (ℕ)))) ∧ (¬(PreconnectedSpace ((TopologyByExample.NyikosBernsteinSpace branchAxiom1) × (ℕ)))) ∧ (¬(TopologyByExample.PathPreconnectedSpace ((TopologyByExample.NyikosBernsteinSpace branchAxiom1) × (ℕ)))) ∧ (¬(TopologyByExample.ArcConnectedSpace ((TopologyByExample.NyikosBernsteinSpace branchAxiom1) × (ℕ)))) ∧ (LocallyConnectedSpace ((TopologyByExample.NyikosBernsteinSpace branchAxiom1) × (ℕ))) ∧ (¬(LocallyPathConnectedSpace ((TopologyByExample.NyikosBernsteinSpace branchAxiom1) × (ℕ)))) ∧ (¬(TopologyByExample.LocallyArcConnectedSpace ((TopologyByExample.NyikosBernsteinSpace branchAxiom1) × (ℕ)))) ∧ (¬(TopologyByExample.BiconnectedSpace ((TopologyByExample.NyikosBernsteinSpace branchAxiom1) × (ℕ)))) ∧ (¬(TopologyByExample.HasDispersionPoint ((TopologyByExample.NyikosBernsteinSpace branchAxiom1) × (ℕ)))) ∧ (¬(TopologyByExample.StronglyConnectedSpace ((TopologyByExample.NyikosBernsteinSpace branchAxiom1) × (ℕ)))) ∧ (TopologyByExample.TotallyPathDisconnectedSpace ((TopologyByExample.NyikosBernsteinSpace branchAxiom1) × (ℕ))) ∧ (¬(TotallyDisconnectedSpace ((TopologyByExample.NyikosBernsteinSpace branchAxiom1) × (ℕ)))) ∧ (¬(TotallySeparatedSpace ((TopologyByExample.NyikosBernsteinSpace branchAxiom1) × (ℕ)))) ∧ (¬(ZeroDimensionalSpace ((TopologyByExample.NyikosBernsteinSpace branchAxiom1) × (ℕ)))) ∧ (¬(TopologyByExample.ScatteredSpace ((TopologyByExample.NyikosBernsteinSpace branchAxiom1) × (ℕ)))) ∧ (¬(DiscreteTopology ((TopologyByExample.NyikosBernsteinSpace branchAxiom1) × (ℕ)))) ∧ (¬(TopologicalSpace.MetrizableSpace ((TopologyByExample.NyikosBernsteinSpace branchAxiom1) × (ℕ)))) ∧ (¬(TopologicalSpace.IsCompletelyMetrizableSpace ((TopologyByExample.NyikosBernsteinSpace branchAxiom1) × (ℕ)))) ∧ (¬(TopologyByExample.CountablyMetacompactSpace ((TopologyByExample.NyikosBernsteinSpace branchAxiom1) × (ℕ)))) ∧ (¬(CompactSpace ((TopologyByExample.NyikosBernsteinSpace branchAxiom1) × (ℕ)))) ∧ (¬(ParacompactSpace ((TopologyByExample.NyikosBernsteinSpace branchAxiom1) × (ℕ)))) :=
-  ⟨(fact6 branchAxiom1), (fact10 branchAxiom1), (fact11 branchAxiom1), (fact21 branchAxiom1), (fact26 branchAxiom1), (fact27 branchAxiom1), (fact28 branchAxiom1), (fact30 branchAxiom1), (fact31 branchAxiom1), (fact35 branchAxiom1), (fact40 branchAxiom1), (fact42 branchAxiom1), (fact43 branchAxiom1), (fact46 branchAxiom1), (fact54 branchAxiom1), (fact55 branchAxiom1), (fact57 branchAxiom1), (fact61 branchAxiom1), (fact63 branchAxiom1), (fact67 branchAxiom1), (fact69 branchAxiom1), (fact71 branchAxiom1), (fact73 branchAxiom1), (fact75 branchAxiom1), (fact80 branchAxiom1), (fact81 branchAxiom1), (fact85 branchAxiom1), (fact86 branchAxiom1), (fact87 branchAxiom1), (fact89 branchAxiom1)⟩
+  ⟨(fact6 branchAxiom1), (fact10 branchAxiom1), (fact11 branchAxiom1), (fact21 branchAxiom1), (fact26 branchAxiom1), (fact27 branchAxiom1), (fact28 branchAxiom1), (fact30 branchAxiom1), (fact31 branchAxiom1), (fact35 branchAxiom1), (fact40 branchAxiom1), (fact42 branchAxiom1), (fact43 branchAxiom1), (fact46 branchAxiom1), (fact51 branchAxiom1), (fact52 branchAxiom1), (fact54 branchAxiom1), (fact58 branchAxiom1), (fact60 branchAxiom1), (fact64 branchAxiom1), (fact67 branchAxiom1), (fact69 branchAxiom1), (fact71 branchAxiom1), (fact73 branchAxiom1), (fact74 branchAxiom1), (fact78 branchAxiom1), (fact82 branchAxiom1), (fact83 branchAxiom1), (fact84 branchAxiom1), (fact86 branchAxiom1)⟩
 
 namespace conditionalProof85
 @[nolint unusedArguments]
@@ -1178,7 +1177,7 @@ theorem fact41 (branchAxiom1 : TopologyByExample.OrdinalCombinatorics.Diamond) :
 theorem fact42 (branchAxiom1 : TopologyByExample.OrdinalCombinatorics.Diamond) : TopologyByExample.SoberSpace (Topology.WithUpper (Icc (0 : ℝ) 1)) := TopologyByExample.RightOrderSourceRepresentatives.interval_sober
 @[nolint unusedArguments]
 theorem fact43 (branchAxiom1 : TopologyByExample.OrdinalCombinatorics.Diamond) : ¬(T1Space (Topology.WithUpper (Icc (0 : ℝ) 1))) :=
-  propLogic158 _ _ _ _ (fact16 branchAxiom1) (fact42 branchAxiom1) (fact18 branchAxiom1) (fun _ _ _ ↦ «conditional_rule.hyperconnected-t1-sober-implies-subsingleton» (X := (Topology.WithUpper (Icc (0 : ℝ) 1))))
+  propLogic159 _ _ _ _ (fact16 branchAxiom1) (fact42 branchAxiom1) (fact18 branchAxiom1) (fun _ _ _ ↦ «conditional_rule.hyperconnected-t1-sober-implies-subsingleton» (X := (Topology.WithUpper (Icc (0 : ℝ) 1))))
 @[nolint unusedArguments]
 theorem fact44 (branchAxiom1 : TopologyByExample.OrdinalCombinatorics.Diamond) : ¬(R0Space (Topology.WithUpper (Icc (0 : ℝ) 1))) :=
   propLogic8 _ _ _ (fact6 branchAxiom1) (fact43 branchAxiom1) (fun _ _ ↦ «conditional_rule.r0-t0-implies-t1» (X := (Topology.WithUpper (Icc (0 : ℝ) 1))))

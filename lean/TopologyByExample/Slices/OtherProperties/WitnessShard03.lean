@@ -35,6 +35,10 @@ public import TopologyByExample.Spaces.BernsteinTPDCorkscrew
 public import TopologyByExample.Spaces.BiconnectedBridgeParacompactProfiles
 public import TopologyByExample.Spaces.BiconnectedBridgeProfiles
 public import TopologyByExample.Spaces.Brooms
+public import TopologyByExample.Spaces.CWThetaProductsCircle
+public import TopologyByExample.Spaces.CWWild
+public import TopologyByExample.Spaces.CWWildCylinder
+public import TopologyByExample.Spaces.CWWildOrbits
 public import TopologyByExample.Spaces.CantorSet
 public import TopologyByExample.Spaces.Circle
 public import TopologyByExample.Spaces.CircleTwoOrigins
@@ -137,6 +141,8 @@ import TopologyByExample.Theorems.CompactAbelian.ProductChars
 import TopologyByExample.Theorems.CompactHausdorffProperties
 import TopologyByExample.Theorems.CompactPathlessCone
 import TopologyByExample.Theorems.CompactnessVariants
+import TopologyByExample.Theorems.CompletelyNormalCoherent
+import TopologyByExample.Theorems.ConeIntegers
 public import TopologyByExample.Theorems.Connectedness
 import TopologyByExample.Theorems.ConnectednessExtremes
 import TopologyByExample.Theorems.CountableDispersionSet
@@ -157,6 +163,7 @@ import TopologyByExample.Theorems.DowkerAlephTwo.Ordinals
 import TopologyByExample.Theorems.DowkerAlephTwo.Topology
 import TopologyByExample.Theorems.Effros
 import TopologyByExample.Theorems.ExcludedPointTopologies
+import TopologyByExample.Theorems.ExtremallyDisconnectedOrder
 import TopologyByExample.Theorems.FilterAttachment
 import TopologyByExample.Theorems.FortSpaces
 public import TopologyByExample.Theorems.FortissimoSpaces
@@ -184,6 +191,7 @@ import TopologyByExample.Theorems.Morita.MichaelType
 import TopologyByExample.Theorems.OnePointWithTop
 import TopologyByExample.Theorems.OpenNatExtension
 import TopologyByExample.Theorems.OpenProblemSpacesMainClosures
+import TopologyByExample.Theorems.OrderCountablyMetacompact
 import TopologyByExample.Theorems.OrderedOrbitCounts
 import TopologyByExample.Theorems.PSpaces
 import TopologyByExample.Theorems.PSpacesPermanence
@@ -213,6 +221,7 @@ import TopologyByExample.Theorems.SigmaDiscreteBase
 import TopologyByExample.Theorems.SigmaLocallyFiniteBase
 import TopologyByExample.Theorems.SingularHomologyMayerVietoris
 import TopologyByExample.Theorems.SlitCompletion
+import TopologyByExample.Theorems.SmallCardinalityLargeWeight
 import TopologyByExample.Theorems.SmallClasses
 import TopologyByExample.Theorems.StationaryGraphTail
 import TopologyByExample.Theorems.StationaryGraphTopology
@@ -770,10 +779,10 @@ private theorem factQBZLBQIE4YIY : ¬(TotallySeparatedSpace (sp6RFHVGSZGEKQ)) :=
   have _h270 : Nonempty (TopologyByExample.CocountableTopology ℝ × WithTopology Bool ⊤) := conditionL6SQT6F6M5WA
   propLogic6X4LPGK4BAIJ _ _ _ fact7LTVYH3GHI53 («conditional_rule.product-totally-separated» (X := (TopologyByExample.Balogh.Arcs)) (Y := (TopologyByExample.CocountableTopology ℝ × WithTopology Bool ⊤)))
 private theorem factJILA6QMCDO4I : ¬(FirstCountableTopology TopologyByExample.Balogh.Arcs) := TopologyByExample.MainClosures.baloghArcs_not_firstCountableTopology
-private theorem factGSPV7S5ZVC7X : ¬(AlexandrovDiscrete TopologyByExample.Balogh.Arcs) :=
-  propLogicHSOW4744KAQM _ _ factJILA6QMCDO4I (fun _ ↦ «conditional_rule.alexandrov-implies-first-countable» (X := (TopologyByExample.Balogh.Arcs)))
+private theorem factTQL4I2FP23EA : ¬(TopologyByExample.SigmaLocallyFiniteBase TopologyByExample.Balogh.Arcs) :=
+  propLogicBTI3WTX5LYSO _ _ factJILA6QMCDO4I (fun _ ↦ «conditional_rule.sigma-locally-finite-base-implies-first-countable» (X := (TopologyByExample.Balogh.Arcs)))
 private theorem factAFK6AVPUIPEE : ¬(ZeroDimensionalSpace TopologyByExample.Balogh.Arcs) :=
-  propLogicHXGCY2TARWSJ _ _ _ factBU6CYJRSYIUM factGSPV7S5ZVC7X (fun _ _ ↦ «conditional_rule.locally-connected-zero-dimensional-implies-alexandrov» (X := (TopologyByExample.Balogh.Arcs)))
+  propLogic35ABAMOZBBM3 _ _ _ factBU6CYJRSYIUM factTQL4I2FP23EA (fun _ _ ↦ «conditional_rule.locally-connected-zero-dimensional-implies-sigma-locally-finite-base» (X := (TopologyByExample.Balogh.Arcs)))
 private theorem factKZO3BQQEHV3T : ¬(ZeroDimensionalSpace (sp6RFHVGSZGEKQ)) :=
   have _h277 : Nonempty TopologyByExample.Balogh.Arcs := conditionU2LUUVAIRORF
   have _h278 : Nonempty (TopologyByExample.CocountableTopology ℝ × WithTopology Bool ⊤) := conditionL6SQT6F6M5WA

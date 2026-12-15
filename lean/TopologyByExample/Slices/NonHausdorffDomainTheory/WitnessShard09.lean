@@ -4692,10 +4692,10 @@ private theorem factLQVXY5OZR2F5 : ¬(TopologicalSpace.NoetherianSpace (spWXDH7U
 private theorem factZUMPBS6AVVPF : PreirreducibleSpace TopologyByExample.CountableCoreExample.Point := inferInstance
 private theorem factEJLUK3W7PAGK : LocallyConnectedSpace TopologyByExample.CountableCoreExample.Point :=
   propLogic2ONNXVYZFURY _ _ factZUMPBS6AVVPF (fun _ ↦ «conditional_rule.open-sets-meet-locally-connected» (X := (TopologyByExample.CountableCoreExample.Point)))
-private theorem factIUCEFDSORLGS : TopologicalSpace.SeparableSpace TopologyByExample.CountableCoreExample.Point :=
-  propLogic2ONNXVYZFURY _ _ Shared01.factF47ZORDBEGF6 (fun _ ↦ «conditional_rule.countable-implies-separable» (X := (TopologyByExample.CountableCoreExample.Point)))
+private theorem factQBKBFVBN2ZEO : ¬(TopologyByExample.SigmaLocallyFiniteBase TopologyByExample.CountableCoreExample.Point) :=
+  propLogicBTI3WTX5LYSO _ _ Shared01.factRUXURIK7WJCU (fun _ ↦ «conditional_rule.sigma-locally-finite-base-implies-first-countable» (X := (TopologyByExample.CountableCoreExample.Point)))
 private theorem factBSZOH3MYYBNK : ¬(ZeroDimensionalSpace TopologyByExample.CountableCoreExample.Point) :=
-  propLogic5KWLIOTEXS7A _ _ _ _ factEJLUK3W7PAGK factIUCEFDSORLGS Shared01.factTD6VMUGUQE4X (fun _ _ _ ↦ «conditional_rule.locally-connected-zero-dimensional-separable-implies-second-countable» (X := (TopologyByExample.CountableCoreExample.Point)))
+  propLogic35ABAMOZBBM3 _ _ _ factEJLUK3W7PAGK factQBKBFVBN2ZEO (fun _ _ ↦ «conditional_rule.locally-connected-zero-dimensional-implies-sigma-locally-finite-base» (X := (TopologyByExample.CountableCoreExample.Point)))
 private theorem factGNQ4H6MCIGKY : ¬(ZeroDimensionalSpace (spWXDH7UFPLDW4)) :=
   propLogicFV2LFWBCLOWO _ _ _ factBSZOH3MYYBNK («conditional_rule.sum-zero-dimensional» (X := ((((OnePoint ℕ ⊕ ℕ) ⊕ (Topology.WithUpper (Icc (0 : ℚ) 1))) ⊕ (TopologyByExample.AlmostDisjointNoetherianNat)) ⊕ (TopologyByExample.PosetTwoZeros))) (Y := (TopologyByExample.CountableCoreExample.Point)))
 private theorem factQ2OOBCPIXUVS : ¬(Finite (spWXDH7UFPLDW4)) :=

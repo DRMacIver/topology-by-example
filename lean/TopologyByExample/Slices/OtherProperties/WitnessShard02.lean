@@ -33,6 +33,10 @@ public import TopologyByExample.Spaces.BernsteinNiemytzkiCorkscrew
 public import TopologyByExample.Spaces.BernsteinTPDCorkscrew
 public import TopologyByExample.Spaces.Brooms
 public import TopologyByExample.Spaces.ButterflySpace
+public import TopologyByExample.Spaces.CWThetaProductsCircle
+public import TopologyByExample.Spaces.CWWild
+public import TopologyByExample.Spaces.CWWildCylinder
+public import TopologyByExample.Spaces.CWWildOrbits
 public import TopologyByExample.Spaces.CircleTwoOrigins
 public import TopologyByExample.Spaces.ClosedHalfPlane
 public import TopologyByExample.Spaces.CocountableReals
@@ -100,11 +104,14 @@ public import TopologyByExample.Theorems.CocountableTopology
 import TopologyByExample.Theorems.CofiniteTopology
 import TopologyByExample.Theorems.CoherentOpenUnion
 import TopologyByExample.Theorems.CollectionwiseNormal
+import TopologyByExample.Theorems.CompactAbelian.ProductChars
 import TopologyByExample.Theorems.CompactHausdorffExamples
 import TopologyByExample.Theorems.CompactHausdorffProperties
 import TopologyByExample.Theorems.CompactPathlessCone
 import TopologyByExample.Theorems.CompactnessVariants
 import TopologyByExample.Theorems.CompleteProperties
+import TopologyByExample.Theorems.CompletelyNormalCoherent
+import TopologyByExample.Theorems.ConeIntegers
 public import TopologyByExample.Theorems.Connectedness
 import TopologyByExample.Theorems.ConnectednessExtremes
 import TopologyByExample.Theorems.CountableDispersionSet
@@ -123,6 +130,7 @@ import TopologyByExample.Theorems.DowkerAlephTwo.Topology
 import TopologyByExample.Theorems.Effros
 import TopologyByExample.Theorems.EuclideanEmbedding
 import TopologyByExample.Theorems.ExcludedPointTopologies
+import TopologyByExample.Theorems.ExtremallyDisconnectedOrder
 import TopologyByExample.Theorems.FilterAttachment
 import TopologyByExample.Theorems.FortSpaces
 import TopologyByExample.Theorems.FortissimoSpaces
@@ -149,10 +157,14 @@ import TopologyByExample.Theorems.Morita.ChibaPrzymusinskiRudin.BingSpace
 import TopologyByExample.Theorems.Morita.MichaelType
 import TopologyByExample.Theorems.OnePointWithTop
 import TopologyByExample.Theorems.OpenNatExtension
+import TopologyByExample.Theorems.OrderCountablyMetacompact
 import TopologyByExample.Theorems.PSpaces
 import TopologyByExample.Theorems.PSpacesPermanence
 import TopologyByExample.Theorems.Paracompactness
 import TopologyByExample.Theorems.PolishBiconnectedDispersion
+import TopologyByExample.Theorems.PolishBiconnectedVL.JumpStrip
+import TopologyByExample.Theorems.PolishBiconnectedVL.MarkedPoints
+import TopologyByExample.Theorems.PolishBiconnectedVL.Suspension
 import TopologyByExample.Theorems.PolishSpacesBrouwerDim
 import TopologyByExample.Theorems.PortAdjunction
 import TopologyByExample.Theorems.ProdLex
@@ -160,6 +172,7 @@ import TopologyByExample.Theorems.PrueferPart01
 import TopologyByExample.Theorems.RayExtensions
 import TopologyByExample.Theorems.Realcompact
 import TopologyByExample.Theorems.RearrangementNumber.Riemann
+import TopologyByExample.Theorems.RegularOpenAlgebra
 import TopologyByExample.Theorems.Separation
 import TopologyByExample.Theorems.SeparationMore
 import TopologyByExample.Theorems.SeparationQuotient
@@ -170,6 +183,7 @@ import TopologyByExample.Theorems.SigmaDiscreteBase
 import TopologyByExample.Theorems.SigmaLocallyFiniteBase
 import TopologyByExample.Theorems.SingularHomologyMayerVietoris
 import TopologyByExample.Theorems.SlitCompletion
+import TopologyByExample.Theorems.SmallCardinalityLargeWeight
 import TopologyByExample.Theorems.SmallClasses
 import TopologyByExample.Theorems.StationaryGraphTail
 import TopologyByExample.Theorems.StationaryGraphTopology
@@ -10070,8 +10084,9 @@ private theorem factSFVLFVLWVC5A : ¬(NormalSpace TopologyByExample.CompactDispe
   propLogicBGUP6M4WPUTN _ _ _ _ factCTVMDTTFC6XJ factYHRJBUKDY7UF fact3GV7S6Z5KTQW (fun _ _ _ ↦ «conditional_rule.compact-normal-biconnected-implies-strongly-connected» (X := (TopologyByExample.CompactDispersionCantor)))
 private theorem factXHVOJHBFRZ7L : ¬(NormalSpace (spNI3TBK7OW5XS)) :=
   propLogicEVT3ASG3S7OF _ _ _ _ _ factP7Y35AJNGAAF Shared00.fact7SFEQLWHQO7A factSFVLFVLWVC5A («conditional_rule.wedge-normal» (X := (TopologyByExample.CompactDispersionCantor)) (Y := (TopologyByExample.LongRay × TopologyByExample.ContinuumCube)))
+private theorem factVWBKMIRHPZLV : ¬(TopologyByExample.CoherentSpace TopologyByExample.CompactDispersionCantor) := TopologyByExample.MainClosures.compactDispersionCantor_not_coherentSpace
 private theorem factJ5XC4NGEOFOO : ¬(CompletelyNormalSpace TopologyByExample.CompactDispersionCantor) :=
-  propLogicHSOW4744KAQM _ _ factSFVLFVLWVC5A (fun _ ↦ «conditional_rule.completely-normal-implies-normal» (X := (TopologyByExample.CompactDispersionCantor)))
+  propLogicBTI3WTX5LYSO _ _ factVWBKMIRHPZLV (fun _ ↦ «conditional_rule.completely-normal-implies-coherent» (X := (TopologyByExample.CompactDispersionCantor)))
 private theorem factIZZAY2SQ57WT : ¬(CompletelyNormalSpace (spNI3TBK7OW5XS)) :=
   propLogicWUR73UHCHVX7 _ _ _ _ _ factP7Y35AJNGAAF Shared00.fact7SFEQLWHQO7A factJ5XC4NGEOFOO («conditional_rule.wedge-completely-normal» (X := (TopologyByExample.CompactDispersionCantor)) (Y := (TopologyByExample.LongRay × TopologyByExample.ContinuumCube)))
 private theorem factHOL37BGHM2UO : ¬(PerfectlyNormalSpace TopologyByExample.CompactDispersionCantor) :=

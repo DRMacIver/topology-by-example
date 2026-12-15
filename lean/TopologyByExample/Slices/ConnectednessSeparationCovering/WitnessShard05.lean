@@ -28,6 +28,10 @@ public import TopologyByExample.Spaces.BiconnectedBridgeParacompactProfiles
 public import TopologyByExample.Spaces.BiconnectedBridgeProfiles
 public import TopologyByExample.Spaces.BingPart02
 import TopologyByExample.Spaces.CWManifoldLandmarks
+import TopologyByExample.Spaces.CWThetaProductsCircle
+import TopologyByExample.Spaces.CWWild
+import TopologyByExample.Spaces.CWWildCylinder
+import TopologyByExample.Spaces.CWWildOrbits
 public import TopologyByExample.Spaces.CofiniteChains
 public import TopologyByExample.Spaces.CollapsedBernstein
 public import TopologyByExample.Spaces.CorkscrewDispersionTreeNonUrysohnRudin
@@ -66,6 +70,7 @@ public import TopologyByExample.Spaces.RudinPart04
 public import TopologyByExample.Spaces.SimpleProducts
 public import TopologyByExample.Spaces.SineCurves
 public import TopologyByExample.Spaces.Telophase
+public import TopologyByExample.Spaces.TsabanDSpace
 import TopologyByExample.Theorems.AlexandrovSpaces
 public import TopologyByExample.Theorems.ArcConnectedness
 import TopologyByExample.Theorems.ArcTransfers
@@ -82,9 +87,12 @@ import TopologyByExample.Theorems.CocountableTopology
 import TopologyByExample.Theorems.CofiniteTopology
 import TopologyByExample.Theorems.CoherentOpenUnion
 import TopologyByExample.Theorems.CollectionwiseNormal
+import TopologyByExample.Theorems.CompactAbelian.ProductChars
 import TopologyByExample.Theorems.CompactHausdorffProperties
 import TopologyByExample.Theorems.CompactPathlessCone
 import TopologyByExample.Theorems.CompactnessVariants
+import TopologyByExample.Theorems.CompletelyNormalCoherent
+import TopologyByExample.Theorems.ConeIntegers
 public import TopologyByExample.Theorems.Connectedness
 import TopologyByExample.Theorems.ConnectednessExtremes
 import TopologyByExample.Theorems.CountableDispersionSet
@@ -104,6 +112,7 @@ import TopologyByExample.Theorems.DowkerAlephTwo.Ordinals
 import TopologyByExample.Theorems.DowkerAlephTwo.Topology
 import TopologyByExample.Theorems.Effros
 import TopologyByExample.Theorems.ExcludedPointTopologies
+import TopologyByExample.Theorems.ExtremallyDisconnectedOrder
 import TopologyByExample.Theorems.FilterAttachment
 import TopologyByExample.Theorems.FortSpaces
 import TopologyByExample.Theorems.FortissimoSpaces
@@ -135,6 +144,7 @@ import TopologyByExample.Theorems.Morita.MichaelType
 import TopologyByExample.Theorems.NoetherianValues
 import TopologyByExample.Theorems.OnePointWithTop
 import TopologyByExample.Theorems.OpenNatExtension
+import TopologyByExample.Theorems.OrderCountablyMetacompact
 import TopologyByExample.Theorems.OrderMoreUpper
 import TopologyByExample.Theorems.PSpaces
 import TopologyByExample.Theorems.PSpacesPermanence
@@ -153,6 +163,7 @@ import TopologyByExample.Theorems.PrueferPart01
 import TopologyByExample.Theorems.RayExtensions
 import TopologyByExample.Theorems.Realcompact
 import TopologyByExample.Theorems.RearrangementNumber.Riemann
+import TopologyByExample.Theorems.RegularOpenAlgebra
 import TopologyByExample.Theorems.RightOrderOmegaOneTailClosures
 public import TopologyByExample.Theorems.RightOrderTopologies
 import TopologyByExample.Theorems.Separation
@@ -165,6 +176,7 @@ import TopologyByExample.Theorems.SigmaDiscreteBase
 import TopologyByExample.Theorems.SigmaLocallyFiniteBase
 import TopologyByExample.Theorems.SingularHomologyMayerVietoris
 import TopologyByExample.Theorems.SlitCompletion
+import TopologyByExample.Theorems.SmallCardinalityLargeWeight
 import TopologyByExample.Theorems.SmallClasses
 import TopologyByExample.Theorems.StationaryGraphTail
 import TopologyByExample.Theorems.StationaryGraphTopology
@@ -1602,7 +1614,7 @@ private theorem fact4XJNVFHAQN6Y : ¬(TotallyDisconnectedSpace TopologyByExample
 private theorem fact2ZLLGH6SLDVQ : ¬(TotallySeparatedSpace TopologyByExample.OpenNatSierpinskiCircle) :=
   propLogicBTI3WTX5LYSO _ _ factIS3CSMACPIYF (fun _ ↦ «conditional_rule.totally-separated-implies-t2» (X := (TopologyByExample.OpenNatSierpinskiCircle)))
 private theorem fact4JPAGBRPQJVB : ¬(ZeroDimensionalSpace TopologyByExample.OpenNatSierpinskiCircle) :=
-  propLogicBTI3WTX5LYSO _ _ factAZX3LWO45PKX (fun _ ↦ «conditional_rule.zero-dimensional-implies-completely-regular» (X := (TopologyByExample.OpenNatSierpinskiCircle)))
+  propLogicHXGCY2TARWSJ _ _ _ fact4CKM7CWVQKS3 fact3N7KVKOJ36P5 (fun _ _ ↦ «conditional_rule.locally-connected-zero-dimensional-implies-extremally-disconnected» (X := (TopologyByExample.OpenNatSierpinskiCircle)))
 private theorem factW3CQ2REV75AU : ¬(TopologyByExample.ScatteredSpace TopologyByExample.OpenNatSierpinskiCircle) :=
   propLogicZZGHTQPGM6GV _ _ _ factDFUWWAOBRU4P factOTYA2Z3QUQQG (fun _ _ ↦ «conditional_rule.arc-connected-scattered-implies-subsingleton» (X := (TopologyByExample.OpenNatSierpinskiCircle)))
 private theorem factGMVRYTEQMT2Y : ¬(TopologicalSpace.MetrizableSpace TopologyByExample.OpenNatSierpinskiCircle) :=
@@ -5803,8 +5815,9 @@ private theorem factZXR3HN3BDIYU : ¬(CompletelyRegularSpace (sp3UHEEBVBMKWM)) :
   propLogicND7UIFLPMVEB _ _ _ _ _ Shared00.factPFDWXWZOSCLK Shared00.factSYV4KDZII2HR Shared00.factIBKUL4KPL6BY («conditional_rule.wedge-completely-regular» (X := (TopologyByExample.Telophase)) (Y := (TopologyByExample.OpenExtension (ℝ × WithTopology Bool ⊤))))
 private theorem factBGJHVH2NOWCV : ¬(NormalSpace (sp3UHEEBVBMKWM)) :=
   propLogic2ZOTYS5NKFXK _ _ _ _ _ Shared00.factPFDWXWZOSCLK Shared00.factSYV4KDZII2HR fact47JXARB5OMOI («conditional_rule.wedge-normal» (X := (TopologyByExample.Telophase)) (Y := (TopologyByExample.OpenExtension (ℝ × WithTopology Bool ⊤))))
+private theorem factVQ5GIDJ6W5ZE : ¬(TopologyByExample.CoherentSpace TopologyByExample.Telophase) := TopologyByExample.DomainTheorySeedValues.telophase_not_coherentSpace
 private theorem fact6JOQSF2CUDKU : ¬(CompletelyNormalSpace TopologyByExample.Telophase) :=
-  propLogicHSOW4744KAQM _ _ fact47JXARB5OMOI (fun _ ↦ «conditional_rule.completely-normal-implies-normal» (X := (TopologyByExample.Telophase)))
+  propLogicBTI3WTX5LYSO _ _ factVQ5GIDJ6W5ZE (fun _ ↦ «conditional_rule.completely-normal-implies-coherent» (X := (TopologyByExample.Telophase)))
 private theorem factBGEGPNA7Q37C : ¬(CompletelyNormalSpace (sp3UHEEBVBMKWM)) :=
   propLogic6GPTSBCZLQNZ _ _ _ _ _ Shared00.factPFDWXWZOSCLK Shared00.factSYV4KDZII2HR fact6JOQSF2CUDKU («conditional_rule.wedge-completely-normal» (X := (TopologyByExample.Telophase)) (Y := (TopologyByExample.OpenExtension (ℝ × WithTopology Bool ⊤))))
 private theorem factYQYTGCDW647L : ¬(PerfectlyNormalSpace (sp3UHEEBVBMKWM)) :=
