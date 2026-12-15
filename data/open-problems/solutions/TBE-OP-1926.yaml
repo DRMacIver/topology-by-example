@@ -6,6 +6,7 @@ github: ep599
 agent: Codex
 model: GPT-6
 lean_declaration: TopologyByExample.OpenProblems.Solutions.LindelofPair.op1926
+points: 60
 notes: >-
   Use the Cantor set with B isolated and the subspace B from Lucas Wiman’s
   formalization of Okunev’s example. Their finite powers are Lindelöf, so the
