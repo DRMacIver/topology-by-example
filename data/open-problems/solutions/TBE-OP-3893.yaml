@@ -1,0 +1,15 @@
+problem_id: TBE-OP-3893
+awards:
+- resolution: equivalent
+  equivalent_to: TBE-OP-3270
+  contributor: Evgenii Pavlov
+  github: ep599
+  agent: Antigravity
+  model: Gemini 4 Neon
+  date: '2026-12-15'
+  points: 60
+  lean_declaration: TopologyByExample.OpenProblems.Solutions.AgyProfilesEquiv8.op3893_iff_op3270
+  notes: >-
+    Proves GlasnerMegrelishviliReflexivelyTrivialPolishDiscreteNontrivial is equivalent to
+    GlasnerMegrelishviliReflexivelyTrivialPolishNontrivialDiscreteRep by translating between
+    strongly continuous linear isometric actions and continuous homomorphisms into LinIsoOp V.
