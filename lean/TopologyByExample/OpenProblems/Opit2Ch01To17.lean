@@ -1490,15 +1490,15 @@ def OkunevOnePointCompactificationPsiSquareDegreeFour : Prop :=
         (onePointCompactificationTopology (psiTopology A))) 3
 
 /-- `LΣ`-degree of scattered compacta of size `ℵ₁` and finite height under `MA(ℵ₁)`
-[pearl-2007-open-problems-ii, Ch. 6, Problem 7, p. 45; Type B (Conditional)]. Assuming
+[pearl-2007-open-problems-ii, Ch. 6, Problem 7, p. 45; Type C (Consistency)]. Assuming
 `MA(ℵ₁)`, does every scattered compact Hausdorff space of cardinality `ℵ₁` and finite
-Cantor–Bendixson height `n` belong to `LΣ(≤ n + 1)`? -/
+Cantor–Bendixson height `n` belong to `LΣ(≤ n + 1)`? The source asks this under MA(ℵ₁); the
+statement here drops that hypothesis, so a proof from it shows the statement consistent. -/
 def OkunevMaOmegaOneScatteredCompactHeightNLSigma : Prop :=
-  MartinsAxiomKappa ℵ₁ →
-    ∀ (n : ℕ) (X : Type) [TopologicalSpace X],
-      CompactSpace X → T2Space X → ScatteredSpace X → #X = ℵ₁ →
-      iteratedDerivedSet (univ : Set X) (n : Ordinal.{0}) = ∅ →
-      IsLSigmaLeFin X (n + 1)
+  ∀ (n : ℕ) (X : Type) [TopologicalSpace X],
+    CompactSpace X → T2Space X → ScatteredSpace X → #X = ℵ₁ →
+    iteratedDerivedSet (univ : Set X) (n : Ordinal.{0}) = ∅ →
+    IsLSigmaLeFin X (n + 1)
 
 /-- Decomposition of `LΣ(≤ n)`-spaces into at most `n` subspaces condensing onto second-countable
 spaces [pearl-2007-open-problems-ii, Ch. 6, Problem 8, p. 45; Type A (ZFC)]. For every `n : ℕ`,

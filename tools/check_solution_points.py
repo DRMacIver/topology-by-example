@@ -21,9 +21,12 @@ changing the weights, in the change that pays it gains nothing. It fails if
     direction's consistency, or an equivalence) pays ``R - paid``, which must be positive;
   - an equivalence award must merge the lower-rated of two problems that are both open at the
     base (on a tie, the later-numbered one) into the other;
+  - a model question (``model_question`` in the base catalogue) has no half state: an award on
+    its named side pays ``R``; the opposite side, and an equivalence into or out of it, fail;
 
   a problem absent from the base catalogue cannot be paid in the change that admits it;
-* a bonus event that exists at the base changes its points, or a new one has no note.
+* a bonus event that exists at the base changes its points, or a new one has no note;
+* a problem's ``model_question`` changes while it carries an award that pays points.
 
 New bonus events are owner-issued: each is listed prominently in the output. A base award
 without a pin (written before awards were pinned) counts as pinning the base catalogue's rating.
@@ -48,6 +51,7 @@ from topology_by_example.open_problems import (  # noqa: E402
     DEFAULT_SIDES,
     FULL_SIDES,
     HALF_SIDES,
+    NEGATED_SIDE,
     half_points,
     problem_points,
 )
@@ -74,9 +78,9 @@ def side_of(award: Mapping[str, Any]) -> str:
     return str(award.get("side") or DEFAULT_SIDES.get(str(award.get("resolution")), "") or "?")
 
 
-def state_of(awards: list[Mapping[str, Any]]) -> str:
+def state_of(awards: list[Mapping[str, Any]], model_question: str = "") -> str:
     sides = {side_of(a) for a in awards if side_of(a) != "equivalent"}
-    if sides & FULL_SIDES or HALF_SIDES <= sides:
+    if sides & FULL_SIDES or HALF_SIDES <= sides or model_question in sides:
         return "solved"
     if any(side_of(a) == "equivalent" for a in awards):
         return "merged"
@@ -127,17 +131,26 @@ def base_formula(source: str | None) -> tuple[Formula, str]:
     return problem_points, "working tree (the base defines no problem_points)"
 
 
-def rating(pid: str, catalogue: Mapping[str, Any], formula: Formula = problem_points) -> int | None:
-    """The award formula for ``pid`` in ``catalogue`` (``None`` if it has no such problem)."""
+def _entry(pid: str, catalogue: Mapping[str, Any]) -> Mapping[str, Any] | None:
     index = catalogue.get("_by_id")
     if index is None:
         index = {p["id"]: p for p in catalogue.get("problems", [])}
         if isinstance(catalogue, dict):
             catalogue["_by_id"] = index
-    p = index.get(pid)
+    return index.get(pid)
+
+
+def rating(pid: str, catalogue: Mapping[str, Any], formula: Formula = problem_points) -> int | None:
+    """The award formula for ``pid`` in ``catalogue`` (``None`` if it has no such problem)."""
+    p = _entry(pid, catalogue)
     if p is None:
         return None
     return formula(str(p.get("tier") or "B").strip(), p.get("difficulty", "unknown"))
+
+
+def model_question(pid: str, catalogue: Mapping[str, Any]) -> str:
+    """The side that answers ``pid`` if it is a model question in ``catalogue``, else ``""``."""
+    return str((_entry(pid, catalogue) or {}).get("model_question") or "").strip()
 
 
 def _credit(x: Mapping[str, Any]) -> tuple[str, str]:
@@ -192,7 +205,12 @@ def check(
         single_now, single_before = len(now) == 1, len(before) == 1
         if len(now) < len(before):
             notes.append(f"{stem}: {len(before) - len(now)} award(s) removed since the base")
-        base_closed = state_of(before) in ("solved", "merged")
+        mq = model_question(stem, base_catalogue)
+        base_closed = state_of(before, mq) in ("solved", "merged")
+        if mq != model_question(stem, catalogue) and any(award_value(a, catalogue, single=single_now)
+                                                          for a in now):
+            errors.append(f"{stem}: model_question changed from {mq or 'none'!r} to "
+                          f"{model_question(stem, catalogue) or 'none'!r} on a problem with a paying award")
         paid = 0
         for i, a in enumerate(now):
             label = stem if len(now) == 1 else f"{stem} award {i + 1}"
@@ -222,8 +240,16 @@ def check(
                 paid += value or 0
                 continue
             paid_before, paid = paid, paid + (value or 0)
-            if state_of(now[:i]) in ("solved", "merged") or base_closed:
+            if state_of(now[:i], mq) in ("solved", "merged") or base_closed:
                 errors.append(f"{label}: the problem was already closed before this award")
+                continue
+            if mq and side_of(a) in (NEGATED_SIDE[mq], "equivalent"):
+                errors.append(f"{label}: {stem} is a model question answered only by `{mq}` (or a ZFC "
+                              f"proof or refutation); a `{side_of(a)}` award does not count")
+                continue
+            target = str(a.get("equivalent_to") or "").strip()
+            if side_of(a) == "equivalent" and model_question(target, base_catalogue):
+                errors.append(f"{label}: {target} is a model question, which no problem can be merged into")
                 continue
             if a.get("points_waived") is True:
                 if a.get("points") not in (None, 0):
@@ -236,7 +262,7 @@ def check(
                 if r is None:
                     errors.append(f"{label}: problem is not in the base catalogue, so it has no rating to pin")
                     continue
-                if side_of(a) in HALF_SIDES and state_of(now[: i + 1]) == "half":
+                if side_of(a) in HALF_SIDES and state_of(now[: i + 1], mq) == "half":
                     expected, kind = half_points(r), f"a half award (half of {r}, rounded down)"
                 elif paid_before:
                     expected, kind = r - paid_before, f"the completing award ({r} minus {paid_before} paid)"

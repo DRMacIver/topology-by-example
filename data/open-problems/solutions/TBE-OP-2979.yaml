@@ -1,0 +1,24 @@
+problem_id: TBE-OP-2979
+resolution: literature_resolution
+side: consistent_not
+date: "2026-12-14"
+contributor: "David R. MacIver"
+github: "DRMacIver"
+agent: "Claude Code"
+model: "Claude Fable 5.2 / Claude Opus"
+lean_declaration: "TopologyByExample.OpenProblems.Solutions.LinearlyLindelofFirstCountableCh.not_op2979"
+forcing_declaration: "TopologyByExample.Forcing.chIndependentOfZFC"
+points: 0
+points_waived: true
+notes: >-
+  From the Type B literature closure. Arhangel'skii and Buzyakova (reported in Pearl's chapter of
+  Open Problems in Topology II, Thm 3.1 of their paper): first-countable linearly Lindelof spaces
+  have cardinality at most c; the same chapter records that linearly Lindelof spaces of network
+  weight below aleph_omega are Lindelof. Under CH these make every first-countable linearly
+  Lindelof Hausdorff space Lindelof, so the statement fails in any model of CH. Formalised by a
+  single closing-off argument of length omega_1 (our reconstruction; the paper is not in the
+  reference copies). Main-library theorem:
+  TopologyByExample.LinearlyLindelof.lindelofSpace_of_ch
+  (TopologyByExample/Theorems/FirstCountableLinearlyLindelofCh.lean). The other direction (such a
+  space consistently exists, e.g. Pavlov under MA with aleph_omega < c) is not formalised, so this
+  is a half award. The plain statement is the negation of TBE-OP-0745.

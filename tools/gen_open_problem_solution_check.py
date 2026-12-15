@@ -21,6 +21,10 @@ one ``example`` per award asserting that the declaration has a type the side acc
 * ``equivalent`` (to problem ``Q``): ``P ↔ Q`` (``P ↔ ¬ Q`` when ``negated``, also stated as
   ``Q ↔ ¬ P`` or ``¬ P ↔ Q``), either way round.
 
+A model question (``model_question`` in the catalogue) is answered only by its named side or a
+full resolution: the generator refuses to write the check while an award on it has the opposite
+side or is an equivalence into or out of it.
+
 Each declaration (and the certificate of an ``H → P`` award) must depend only on the standard
 axioms (``assert_standard_axioms``). A record's ``forcing_declaration``, when present, must name
 an existing declaration; it is required for ``independent`` resolutions.
@@ -114,12 +118,27 @@ class Record:
     # The award's position among the problem's awards (1-based) and their number.
     index: int = 1
     count: int = 1
+    # The side that answers the problem (and, for an equivalence, the other problem) if it is a
+    # model question.
+    model_question: str = ""
+    other_model_question: str = ""
 
     def __post_init__(self) -> None:
         if not self.side:
             default = {"proved": "proved", "disproved": "disproved", "independent": "independent",
                        "consistent": "consistent", "equivalent": "equivalent"}
             object.__setattr__(self, "side", default.get(self.resolution, "resolved"))
+
+    @property
+    def refusal(self) -> str:
+        """Why the award cannot count on a model question, or ``""``."""
+        opposite = {"consistent": "consistent_not", "consistent_not": "consistent"}
+        if self.model_question and self.side == opposite[self.model_question]:
+            return (f"{self.problem_id} is a model question answered only by `{self.model_question}`; "
+                    f"a `{self.side}` award does not count")
+        if self.side == "equivalent" and (self.model_question or self.other_model_question):
+            return f"{self.problem_id}: an equivalence cannot merge into or out of a model question"
+        return ""
 
     @property
     def label(self) -> str:
@@ -150,6 +169,8 @@ def load_records(catalogue: Path = CATALOGUE, solutions: Path = SOLUTIONS) -> li
                 negated=a.negated,
                 index=i,
                 count=len(awards),
+                model_question=str(problem.get("model_question") or "").strip(),
+                other_model_question=str(other.get("model_question") or "").strip(),
             ))
     return out
 
@@ -324,6 +345,8 @@ def _disjunction(r: Record, labels: tuple[str, ...]) -> list[str]:
 
 def render_check_lines(r: Record) -> list[str]:
     lines = [f"-- {r.label}"]
+    if r.refusal:
+        return lines + [f"-- {r.refusal}", "#guard false"]
     if r.side == "equivalent" and not r.other:
         return lines + [f"-- {r.problem_id}: equivalence to a problem not in the catalogue", "#guard false"]
     forms = accepted_forms(r)
@@ -615,6 +638,10 @@ def main(argv: list[str] | None = None) -> int:
     unknown = sorted({r.resolution for r in records} - RESOLUTIONS)
     if unknown:
         print(f"unknown resolution(s): {unknown}")
+        return 1
+    if refused := [r.refusal for r in records if r.refusal]:
+        for line in refused:
+            print(f"error: {line}")
         return 1
     names = {n for r in records for n in (r.declaration, r.forcing) if n}
     modules = resolve_modules(names)

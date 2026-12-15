@@ -2,7 +2,7 @@
 name: Open Coloring Axiom
 abbreviation: '$\mathsf{OCA}$'
 negation: $\mathsf{OCA}$ fails
-consistency: 'Consistent together with $\mathsf{MA}(\aleph_1)$ and $\mathfrak{c} = \aleph_2$ via proper forcing (Todorčević 1989); its negation follows from $\mathrm{CH}$ (and also from $\mathsf{MA}(\aleph_1)$ together with the existence of an NSV ccc tower). Both are consistent relative to ZFC.'
+consistency: 'Consistent together with $\mathsf{MA}(\aleph_1)$ and $\mathfrak{c} = \aleph_2$ via proper forcing (Todorčević 1989); its negation follows from $\mathrm{CH}$ (and also from $\mathsf{MA}(\aleph_1)$ together with the existence of an NSV ccc tower). Both are consistent relative to ZFC. Our formalisation currently certifies the consistency of $\mathsf{OCA}$ only relative to a supercompact cardinal, by deriving it from $\mathsf{PFA}$; relative to ZFC alone it certifies that the restriction of $\mathsf{OCA}$ to sets of size $\aleph_1$ is independent.'
 lean: TopologyByExample.SetTheory.OCA
 references:
 - source: todorcevic-1989-partition
