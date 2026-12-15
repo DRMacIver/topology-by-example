@@ -15,9 +15,11 @@ public import TopologyByExample.Cardinals.CountableSpread
 public import TopologyByExample.Cardinals.Density
 public import TopologyByExample.Cardinals.Inequalities
 public import TopologyByExample.Cardinals.Sizes
+public import TopologyByExample.Cardinals.StandardCountSparse
 public import TopologyByExample.Cardinals.StandardExamples
 public import TopologyByExample.Cardinals.StandardNetwork
 public import TopologyByExample.Cardinals.StandardOrdinals
+public import TopologyByExample.Cardinals.StandardQualitative
 public import TopologyByExample.Cardinals.StandardStoneValues
 public import TopologyByExample.Cardinals.StandardTail
 public import TopologyByExample.Operators.ClosedExtension
@@ -2403,6 +2405,9 @@ example : ¬(TopologyByExample.UniqueSequentialLimitsSpace TopologyByExample.Spa
 -- sparse-gap-grid: weakly-locally-compact = false
 example : ¬(WeaklyLocallyCompactSpace TopologyByExample.Spaces.SparseGapGrid.X) :=
     TopologyByExample.Theorems.MediumCluster9MainClosures.sparseGapGrid_not_weaklyLocallyCompactSpace
+-- sparse-gap-grid: countable-pi-weight = false
+example : ¬(TopologyByExample.CountablePiWeight TopologyByExample.Spaces.SparseGapGrid.X) :=
+    mt TopologyByExample.Cardinals.piWeight_eq_aleph0_iff.mpr (ne_of_gt (lt_of_lt_of_le (lt_of_lt_of_le Cardinal.aleph0_lt_aleph_one TopologyByExample.Cardinals.Standard.aleph_one_le_dominating) TopologyByExample.Cardinals.Standard.sparse_piWeight))
 -- special-luzin-square
 noncomputable example (required_pos_ch : Cardinal.continuum.{0} = Cardinal.aleph 1) : TopologicalSpace (TopologyByExample.SpecialLuzinSpace × TopologyByExample.SpecialLuzinSpace) := inferInstance
 -- special-luzin-square: menger = false

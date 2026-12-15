@@ -15,8 +15,11 @@ public import TopologyByExample.Cardinals.CountableSpread
 public import TopologyByExample.Cardinals.Inequalities
 public import TopologyByExample.Cardinals.Sizes
 public import TopologyByExample.Cardinals.StandardCPlus
+public import TopologyByExample.Cardinals.StandardCountDuplicate
+public import TopologyByExample.Cardinals.StandardCountNoetherian
 public import TopologyByExample.Cardinals.StandardLong
 public import TopologyByExample.Cardinals.StandardQualitative
+public import TopologyByExample.Cardinals.StandardSecondCountable
 public import TopologyByExample.Cardinals.StandardSequentialFan
 public import TopologyByExample.Cardinals.StandardStoneHorizontal
 public import TopologyByExample.Cardinals.StandardStoneUniform
@@ -424,6 +427,9 @@ example : T1Space TopologyByExample.AlmostDisjointNoetherianNat :=
 -- almost-disjoint-noetherian-nat: well-filtered = false
 example : ¬(TopologyByExample.WellFilteredSpace TopologyByExample.AlmostDisjointNoetherianNat) :=
     TopologyByExample.AlmostDisjointNoetherianNat.not_wellFilteredSpace
+-- almost-disjoint-noetherian-nat: countable-pi-weight = false
+example : ¬(TopologyByExample.CountablePiWeight TopologyByExample.AlmostDisjointNoetherianNat) :=
+    mt TopologyByExample.Cardinals.piWeight_eq_aleph0_iff.mpr (ne_of_gt (lt_of_lt_of_le (Cardinal.aleph0_lt_continuum) TopologyByExample.Cardinals.Standard.almostDisjoint_piWeight))
 -- Condition nonempty of almost-disjoint-noetherian-nat
 example : Nonempty TopologyByExample.AlmostDisjointNoetherianNat :=
     inferInstance
@@ -745,6 +751,12 @@ example : Nonempty TopologyByExample.CocountableFibre.RealSpace :=
     inferInstance
 -- cofinite-point-countable-branch-space
 noncomputable example : TopologicalSpace (TopologyByExample.CofinitePoint TopologyByExample.CountableCoreExample.Point) := inferInstance
+-- cofinite-point-countable-branch-space: second-countable = false
+example : ¬(SecondCountableTopology (TopologyByExample.CofinitePoint TopologyByExample.CountableCoreExample.Point)) :=
+    mt TopologyByExample.Cardinals.weight_eq_aleph0_iff.mpr (ne_of_gt (lt_of_lt_of_le (Cardinal.aleph0_lt_continuum) TopologyByExample.Cardinals.Standard.cofiniteBranch_weight))
+-- cofinite-point-countable-branch-space: countable-pi-weight = true
+example : TopologyByExample.CountablePiWeight (TopologyByExample.CofinitePoint TopologyByExample.CountableCoreExample.Point) :=
+    TopologyByExample.Cardinals.piWeight_eq_aleph0_iff.mp (TopologyByExample.Cardinals.Standard.cofiniteBranch_piWeight)
 -- Condition nonempty of cofinite-point-countable-branch-space
 example : Nonempty (TopologyByExample.CofinitePoint TopologyByExample.CountableCoreExample.Point) :=
     inferInstance
@@ -2541,6 +2553,9 @@ example : ¬(TopologyByExample.CoreCompactSpace (TopologyByExample.SmythPowerdom
 -- smyth-powerdomain-rationals: countable = false
 example : ¬(Countable (TopologyByExample.SmythPowerdomain ℚ)) :=
     TopologyByExample.SmythPowerdomain.not_countable
+-- smyth-powerdomain-rationals: cardinality-c = true
+example : Cardinal.mk (TopologyByExample.SmythPowerdomain ℚ) = Cardinal.continuum :=
+    TopologyByExample.Cardinals.Standard.mk_smythRat
 -- Condition nonempty of smyth-powerdomain-rationals
 example : Nonempty (TopologyByExample.SmythPowerdomain ℚ) :=
     inferInstance
