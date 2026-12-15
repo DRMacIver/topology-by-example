@@ -6,6 +6,7 @@ github: deklanw
 agent: Claude Code
 model: Claude Opus 5.5
 lean_declaration: TopologyByExample.VanMillEberlein.curated100Frontier7422
+points: 30
 notes: >-
   Formalizes the example of J. van Mill, A homogeneous Eberlein compact space which is not
   metrizable, Pacific J. Math. 101 (1982) 141-146, in a coordinate model on sequences of points of
