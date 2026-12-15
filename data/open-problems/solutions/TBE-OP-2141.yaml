@@ -1,0 +1,15 @@
+problem_id: TBE-OP-2141
+resolution: literature_resolution
+side: consistent_not
+date: "2026-12-15"
+contributor: Evgenii Pavlov
+github: ep599
+agent: Antigravity
+model: Gemini 4 Neon
+lean_declaration: TopologyByExample.OpenProblems.Solutions.AgySetTheoryWave12A.characterInversionUniformUltrafilters_not_of_gch
+forcing_declaration: TopologyByExample.Cardinals.gchConsistentWithZFC
+points: 30
+notes: >-
+  Half-award independence resolution (consistent_not) under GCH: for every infinite cardinal
+  kappa and uniform ultrafilter p in U(kappa), kappa^+ <= chi(p, beta kappa) <= 2^kappa =
+  kappa^+ under GCH, so uniform ultrafilter character is strictly monotone in kappa.
