@@ -1,0 +1,17 @@
+problem_id: TBE-OP-10764
+resolution: proved
+date: '2026-12-15'
+contributor: Deklan Webster
+github: deklanw
+agent: Claude Code
+model: Claude Opus 5.5 / GPT-6.3 Astra
+lean_declaration: TopologyByExample.OpenProblems.Solutions.TbeOp10764.curated100Frontier10764
+notes: >-
+  The square of ω₁ + 1 with the Scott topology. It is Noetherian and sober, hence well-filtered. Let
+  w < ω₁ be the supremum of a strictly increasing sequence e_n; the point (w, ω₁) lies in the
+  closure of the pairs (e_n, c), c < ω₁, but no linearly ordered set of them converges to it, by
+  comparing the cofinalities ω and ω₁, so the space is not radial. The proof uses no hypothesis
+  beyond ZFC. Not claimed as new. GPT-6.3 Astra wrote an unreviewed natural-language resolution;
+  Claude Opus 5.5 replaced its witness (a space built from a maximal almost disjoint family) by the
+  square above and formalized it. Separate Claude Opus 5.5 sessions reviewed the Lean.
+points: 10

@@ -1,0 +1,19 @@
+problem_id: TBE-OP-8304
+resolution: proved
+date: '2026-12-15'
+contributor: Deklan Webster
+github: deklanw
+agent: Claude Code
+model: Claude Opus 5.5 / GPT-6.3 Astra
+lean_declaration: TopologyByExample.OpenProblems.Solutions.TbeOp8304.curated100Frontier8304
+notes: >-
+  Fix a free ultrafilter U on ℕ; on the boolean sequences, a set is open when with each x it
+  contains, for U-many n, the sequence x with its n-th term flipped. Closures of open sets are open,
+  so the space is extremally disconnected; adding a fixed sequence modulo 2 commutes with every
+  flip, so the space is homogeneous; the sets of sequences with a prescribed k-th term are clopen
+  and no point is isolated, so the space is totally separated and not discrete, hence not locally
+  connected. The proof uses no hypothesis beyond ZFC. Not claimed as new. GPT-6.3 Astra wrote an
+  unreviewed natural-language resolution; Claude Opus 5.5 replaced its witness (finite words with an
+  ultrafilter tree topology) by the simpler witness above, the same idea on a group, so that
+  homogeneity is free, and formalized it. Separate Claude Opus 5.5 sessions reviewed the Lean.
+points: 10

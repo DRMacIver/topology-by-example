@@ -1,0 +1,19 @@
+problem_id: TBE-OP-11138
+resolution: proved
+date: '2026-12-15'
+contributor: Deklan Webster
+github: deklanw
+agent: Claude Code
+model: Claude Opus 5.5 / GPT-6.3 Astra
+lean_declaration: TopologyByExample.OpenProblems.Solutions.TbeOp11138.curated100Frontier11138
+notes: >-
+  A countable Alexandrov space: two points a and b lie below every point of countably many disjoint
+  ω-chains, and the open sets are the upper sets. A subspace containing a or b is compact, and one
+  containing neither is a disjoint union of open chains, so the space is hereditarily paracompact;
+  every nonempty open set contains chain points of arbitrarily large height, so the countably many
+  points are nowhere dense and the space is meagre; and the open compact sets {a}ᶜ and {b}ᶜ have the
+  noncompact union of the chains as intersection, so the space is not coherent. The proof uses no
+  hypothesis beyond ZFC. Not claimed as new. GPT-6.3 Astra wrote an unreviewed natural-language
+  resolution; Claude Opus 5.5 replaced its witness (the rationals with a doubled origin) by its own
+  witness above and formalized it. Separate Claude Opus 5.5 sessions reviewed the Lean.
+points: 10

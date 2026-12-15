@@ -1,0 +1,17 @@
+problem_id: TBE-OP-10617
+resolution: proved
+date: '2026-12-15'
+contributor: Deklan Webster
+github: deklanw
+agent: Claude Code
+model: Claude Opus 5.5 / GPT-6.3 Astra
+lean_declaration: TopologyByExample.OpenProblems.Solutions.TbeOp10617.curated100Frontier10617
+notes: >-
+  The finitely supported real sequences, as a subspace of the product ℝ^ℕ, are metrizable, and a
+  topological vector space, hence contractible and simply connected. The space is the union of the
+  closed sets of sequences vanishing from index n on, each with empty interior, so it is not a Baire
+  space. The proof uses no hypothesis beyond ZFC. Not claimed as new. GPT-6.3 Astra wrote an
+  unreviewed natural-language resolution; Claude Opus 5.5 formalized it, following Astra's witness,
+  with the product topology in place of the Euclidean norm. Separate Claude Opus 5.5 sessions
+  reviewed the Lean.
+points: 10
