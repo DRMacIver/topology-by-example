@@ -29,6 +29,8 @@ $X_i$ have distinct cardinalities.
 
 ## On the site, verified in Lean
 
+### First round
+
 The module is `lean/TopologyByExample/Spaces/BabelCube.lean`, with the spaces
 `content/spaces/babel-cube` and `content/spaces/connected-babel-cube`. The engine is the retract lemma:
 
@@ -51,31 +53,49 @@ Values asserted directly:
 - Result: every continuous map from $\mathcal{C}$ to a T₁ space is constant. The general lemma is
   `BabelCube.pi_eq_of_t1Space`, for products of finite preconnected spaces.
 
-Settled main properties: 63 of 68 for $\mathcal{B}$ and 62 of 68 for $\mathcal{C}$. Still unknown:
+### Second round (2026-12-15)
 
-- for both: coherent, semiregular, second category, countable dispersion set;
-- for $\mathcal{B}$: extremally disconnected;
-- for $\mathcal{C}$: arc connected and locally arc connected.
+Six companion modules under `lean/TopologyByExample/Spaces/`, each written by a worker from an
+informal proof and re-checked by the coordinator (`lake env lean`, then `lake build --wfail` and
+`lake lint` on the modules):
 
-## Not yet formalised, so not on the site
+- `BabelCubeSelfSimilar.lean`: the normal form $\prod_{(X,n) \in \mathcal F \times \mathbb N} X$; every
+  countable product of nonempty finite spaces in which each class occurs infinitely often is
+  homeomorphic to it; the tail $\prod_{X \notin E} X$ for finite $E$ is too (distinct-prime trick
+  with indiscrete factors). Consequences for both cubes: $\mathcal B^{\mathbb N} \cong \mathcal B$,
+  absorption of countable products of (connected) finite spaces, a base of open copies at every
+  point, and (for $\mathcal B$) every nonempty compact open set is a copy.
+- `BabelCubeCantor.lean`: $\mathcal C \times F \cong \mathcal C \times \pi_0 F$ for finite $F$;
+  $\mathcal B \cong 2^{\mathbb N} \times \mathcal C$ via Brouwer's theorem (already in
+  `Theorems/PolishSpacesZeroDimChar.lean`); the components are copies of $\mathcal C$ and the
+  component space is Cantor.
+- `BabelCubePeano.lean`: a continuous surjection $[0,1] \to \mathcal C$, through the Hilbert cube and
+  the library's Hahn–Mazurkiewicz theorem.
+- `BabelCubeUniversal.lean`: every second-countable space of size at most $\mathfrak c$ embeds in
+  $\mathcal C$ (Sierpiński coordinates from a countable base, indiscrete coordinates for
+  injectivity, absorbed by $\mathcal C$). The converse is easy but is not formalised.
+- `BabelCubeHomotopy.lean`: $\pi_1$ of any product is the product of the $\pi_1$; for products of
+  finite (Alexandrov) spaces the images of the local fundamental groups intersect trivially; each
+  contains the subgroup trivial on a finite set $E$ of coordinates, which is the direct factor
+  $\prod_{X \notin E} \pi_1(X)$.
+- `BabelCubeProperties.lean`: both cubes coherent (ultrafilter argument), Baire and of second
+  category (any product of finite spaces), not semiregular (pseudocircle at $a_0$), not extremally
+  disconnected (open projection to the pseudocircle), no countable dispersion set (indiscrete pair
+  and cardinality); $\mathcal C$ arc connected and locally arc connected (an injection of $[0,1]$ into
+  the indiscrete coordinates, which have cardinality $\mathfrak c$).
 
-- Proposition 1, the self-similarity, and the basis of copies of $\mathcal{B}$ (respectively
-  $\mathcal{C}$).
-- The components of $\mathcal{B}$ are copies of $\mathcal{C}$, the component quotient is Cantor, and
-  $\mathcal{B} \cong 2^{\mathbb{N}} \times \mathcal{C}$.
-- The surjection $[0,1] \to \mathcal{C}$. Hahn–Mazurkiewicz is the obstacle; path connectedness is
-  formalised.
-- The universal embedding theorem. It needs infinitely many Sierpiński and indiscrete coordinates,
-  for example from the factors $S^n$.
-- The computation of $\pi_1$. McCord's theorem for finite T₀ spaces is already in
-  `Slices/FiniteT0/McCord*.lean`. What is still missing: a finite model for each finitely presented
-  group, and the passage from non-T₀ factors to their T₀ quotients. Cheaper partial results would
-  follow from finite models already in the library: non-abelian $\pi_1$ from a model of the figure
-  eight, and torsion from a model of $\mathbb{RP}^2$. Both transfer through the retract lemma, since
-  $s_*$ is injective on $\pi_1$.
-- Arc connectedness of $\mathcal{C}$. An arc exists, because $[0,1]$ embeds. Whether any two distinct
-  points are joined by an arc needs an argument: endpoint control in the Sierpiński coordinates is
-  the issue.
+All 68 main properties are now settled for both spaces.
+
+## Not formalised
+
+- The full computation $\pi_1(\mathcal C) \cong \prod \pi_1(X)$ with the factors' groups identified:
+  that every finitely presented group occurs (through McCord's theorem and a finite model of each
+  presentation complex), and the higher homotopy groups. The library has McCord's theorem for
+  finite T₀ spaces (`Slices/FiniteT0/McCord*.lean`) but no finite models of presentation
+  complexes, and no product formula for $\pi_n$, $n \geq 2$. The site states only the product
+  formula and the two local results.
+- The converse of the universal embedding (subspaces of $\mathcal C$ are second countable of size
+  at most $\mathfrak c$), which is immediate.
 
 ## Literature search
 

@@ -1,0 +1,17 @@
+---
+name: The connected Babel cube is homeomorphic to its countable power
+status: lean
+lean: TopologyByExample.ConnectedBabelCube.nonempty_homeomorph_pi_nat
+order: 5
+---
+## Statement
+
+The product $\mathcal{C}^{\mathbb{N}}$ of countably many copies of $\mathcal{C}$ is homeomorphic
+to $\mathcal{C}$.
+
+## Proof
+
+As for the [Babel cube](../babel-cube/results/power.md): $\mathcal{C}^{\mathbb{N}}$ is a countable
+product of nonempty connected finite spaces in which every class in $\mathcal{K}$ occurs
+infinitely often, and [such a product is homeomorphic to $\mathcal{C}$](results/product-with-finite-spaces.md).
+$\blacksquare$

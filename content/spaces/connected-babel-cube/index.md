@@ -35,3 +35,20 @@ space is [a retract of it](results/finite-retracts.md). So it is [not T₀](t0.m
 [not simply connected](simply-connected.md). It is also
 [not semilocally simply connected](semilocally-simply-connected.md): some point has no
 neighbourhood all of whose loops are nullhomotopic in the whole space.
+
+It is [arc connected](arc-connected.md) and [locally arc connected](locally-arc-connected.md),
+[coherent](coherent.md) and [of second category](second-category.md), but
+[not semiregular](semiregular.md), and it has
+[no countable dispersion set](has-countable-dispersion-set.md). It is
+[a continuous image of the unit interval](results/interval-image.md), and
+[every second-countable space with at most $\mathfrak{c}$ points embeds in it](results/universal-embedding.md).
+
+Like the Babel cube it is self-similar: it is
+[homeomorphic to its countable power](results/power.md) and to
+[its product with any countable product of nonempty connected finite spaces](results/product-with-finite-spaces.md),
+and [every point has a base of open neighbourhoods homeomorphic to it](results/open-copies.md).
+
+Its [fundamental group is the product of those of its factors](results/fundamental-group.md). The
+images of the fundamental groups of the open neighbourhoods of a point
+[intersect trivially](results/local-loops.md), yet each contains
+[the product of all but finitely many of the factors' fundamental groups](results/local-direct-factor.md).

@@ -23,6 +23,11 @@ public import TopologyByExample.Operators.Sum
 public import TopologyByExample.Spaces.ArclessDecomposableContinuum
 public import TopologyByExample.Spaces.ArclessDecomposableProperties
 public import TopologyByExample.Spaces.BabelCube
+public import TopologyByExample.Spaces.BabelCubeHomotopy
+public import TopologyByExample.Spaces.BabelCubePeano
+public import TopologyByExample.Spaces.BabelCubeProperties
+public import TopologyByExample.Spaces.BabelCubeSelfSimilar
+public import TopologyByExample.Spaces.BabelCubeUniversal
 public import TopologyByExample.Spaces.BaireSpace
 public import TopologyByExample.Spaces.BiconnectedBridgeParacompactProfiles
 public import TopologyByExample.Spaces.BingPart01
@@ -816,15 +821,27 @@ example (required_pos_ch : Cardinal.continuum.{0} = Cardinal.aleph 1) : Nontrivi
     TopologyByExample.ConeKunenLine.nontrivial
 -- connected-babel-cube
 noncomputable example : TopologicalSpace TopologyByExample.ConnectedBabelCube := inferInstance
+-- connected-babel-cube: arc-connected = true
+example : TopologyByExample.ArcConnectedSpace TopologyByExample.ConnectedBabelCube :=
+    TopologyByExample.ConnectedBabelCube.arcConnectedSpace
 -- connected-babel-cube: cardinality-c = true
 example : Cardinal.mk TopologyByExample.ConnectedBabelCube = Cardinal.continuum :=
     TopologyByExample.ConnectedBabelCube.mk_eq_continuum
+-- connected-babel-cube: coherent = true
+example : TopologyByExample.CoherentSpace TopologyByExample.ConnectedBabelCube :=
+    TopologyByExample.ConnectedBabelCube.coherentSpace
 -- connected-babel-cube: compact = true
 example : CompactSpace TopologyByExample.ConnectedBabelCube :=
     inferInstance
+-- connected-babel-cube: has-countable-dispersion-set = false
+example : ¬(TopologyByExample.HasCountableDispersionSet TopologyByExample.ConnectedBabelCube) :=
+    TopologyByExample.ConnectedBabelCube.not_hasCountableDispersionSet
 -- connected-babel-cube: hyperconnected = false
 example : ¬(PreirreducibleSpace TopologyByExample.ConnectedBabelCube) :=
     TopologyByExample.ConnectedBabelCube.not_preirreducibleSpace
+-- connected-babel-cube: locally-arc-connected = true
+example : TopologyByExample.LocallyArcConnectedSpace TopologyByExample.ConnectedBabelCube :=
+    TopologyByExample.ConnectedBabelCube.locallyArcConnectedSpace
 -- connected-babel-cube: locally-compact = true
 example : LocallyCompactSpace TopologyByExample.ConnectedBabelCube :=
     TopologyByExample.ConnectedBabelCube.locallyCompactSpace
@@ -837,12 +854,18 @@ example : ¬(NormalSpace TopologyByExample.ConnectedBabelCube) :=
 -- connected-babel-cube: path-connected = true
 example : TopologyByExample.PathPreconnectedSpace TopologyByExample.ConnectedBabelCube :=
     TopologyByExample.ConnectedBabelCube.pathPreconnectedSpace
+-- connected-babel-cube: second-category = true
+example : ¬ IsMeagre (Set.univ : Set TopologyByExample.ConnectedBabelCube) :=
+    TopologyByExample.ConnectedBabelCube.not_isMeagre_univ
 -- connected-babel-cube: second-countable = true
 example : SecondCountableTopology TopologyByExample.ConnectedBabelCube :=
     TopologyByExample.ConnectedBabelCube.secondCountableTopology
 -- connected-babel-cube: semilocally-simply-connected = false
 example : ¬(TopologyByExample.LocalHomotopy.SemiSimple (TopologyByExample.ConnectedBabelCube)) :=
     TopologyByExample.ConnectedBabelCube.not_semiSimple
+-- connected-babel-cube: semiregular = false
+example : ¬(TopologyByExample.SemiregularSpace TopologyByExample.ConnectedBabelCube) :=
+    TopologyByExample.ConnectedBabelCube.not_semiregularSpace
 -- connected-babel-cube: simply-connected = false
 example : ¬(SimplyConnectedSpace TopologyByExample.ConnectedBabelCube) :=
     TopologyByExample.ConnectedBabelCube.not_simplyConnectedSpace
@@ -858,6 +881,30 @@ assert_standard_axioms TopologyByExample.ConnectedBabelCube.eq_of_t1Space
 -- Result connected-babel-cube/finite-retracts: Every nonempty connected finite space is a retract
 noncomputable example := @TopologyByExample.ConnectedBabelCube.exists_retract
 assert_standard_axioms TopologyByExample.ConnectedBabelCube.exists_retract
+-- Result connected-babel-cube/universal-embedding: Universal for second-countable spaces of size at most the continuum
+noncomputable example := @TopologyByExample.ConnectedBabelCube.exists_isEmbedding
+assert_standard_axioms TopologyByExample.ConnectedBabelCube.exists_isEmbedding
+-- Result connected-babel-cube/interval-image: A continuous image of the unit interval
+noncomputable example := @TopologyByExample.ConnectedBabelCube.exists_surjective_path
+assert_standard_axioms TopologyByExample.ConnectedBabelCube.exists_surjective_path
+-- Result connected-babel-cube/product-with-finite-spaces: Absorbing countable products of connected finite spaces
+noncomputable example := @TopologyByExample.ConnectedBabelCube.nonempty_homeomorph_prod
+assert_standard_axioms TopologyByExample.ConnectedBabelCube.nonempty_homeomorph_prod
+-- Result connected-babel-cube/power: The connected Babel cube is homeomorphic to its countable power
+noncomputable example := @TopologyByExample.ConnectedBabelCube.nonempty_homeomorph_pi_nat
+assert_standard_axioms TopologyByExample.ConnectedBabelCube.nonempty_homeomorph_pi_nat
+-- Result connected-babel-cube/open-copies: Every point has a base of open copies of the cube
+noncomputable example := @TopologyByExample.ConnectedBabelCube.exists_open_homeomorph
+assert_standard_axioms TopologyByExample.ConnectedBabelCube.exists_open_homeomorph
+-- Result connected-babel-cube/fundamental-group: The fundamental group is the product of those of the factors
+noncomputable example := @TopologyByExample.ConnectedBabelCube.nonempty_fundamentalGroup_mulEquiv
+assert_standard_axioms TopologyByExample.ConnectedBabelCube.nonempty_fundamentalGroup_mulEquiv
+-- Result connected-babel-cube/local-loops: Small loops are trivial in the limit
+noncomputable example := @TopologyByExample.ConnectedBabelCube.iInf_imageSubgroup_eq_bot
+assert_standard_axioms TopologyByExample.ConnectedBabelCube.iInf_imageSubgroup_eq_bot
+-- Result connected-babel-cube/local-direct-factor: Loops near a point contain a cofinite factor of the fundamental group
+noncomputable example := @TopologyByExample.ConnectedBabelCube.exists_directFactor_le_imageSubgroup
+assert_standard_axioms TopologyByExample.ConnectedBabelCube.exists_directFactor_le_imageSubgroup
 -- Condition nonempty of connected-babel-cube
 example : Nonempty TopologyByExample.ConnectedBabelCube :=
     inferInstance

@@ -34,8 +34,20 @@ The Babel cube is [compact](compact.md) and
 finite space is [a retract of it](results/finite-retracts.md), and this governs most of its other
 properties. The indiscrete two-point space shows that it is [not T₀](t0.md), the discrete two-point
 space that it is [not connected](connected.md), and the [pseudocircle](../pseudocircle/index.md)
-that it is [not normal](normal.md). Infinitely many of its factors are disconnected, so it is
-[not locally connected](locally-connected.md).
+that it is [not normal](normal.md), [not semiregular](semiregular.md) and
+[not extremally disconnected](extremally-disconnected.md). Infinitely many of its factors are
+disconnected, so it is [not locally connected](locally-connected.md). It is
+[coherent](coherent.md) and [of second category](second-category.md), and it has
+[no countable dispersion set](has-countable-dispersion-set.md).
+
+The Babel cube is strongly self-similar. It is
+[homeomorphic to its countable power](results/power.md) and to
+[its product with any countable product of nonempty finite spaces](results/product-with-finite-spaces.md);
+[every point has a base of open neighbourhoods homeomorphic to it](results/open-copies.md), and
+[every nonempty compact open subset is homeomorphic to it](results/compact-open-sets.md). It is
+[the product of the Cantor set and the connected Babel cube](results/cantor-decomposition.md), so
+[its components are copies of the connected Babel cube](results/components.md) and
+[its space of components is the Cantor set](results/component-space.md).
 
 The product of the connected factors alone is the
 [connected Babel cube](../connected-babel-cube/index.md).
