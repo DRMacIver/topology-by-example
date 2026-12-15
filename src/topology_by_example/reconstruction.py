@@ -280,7 +280,8 @@ def generated_targets(content, problems, directory=REPO_ROOT / "lean/TopologyByE
 def catalogue_targets(content):
     problems = json.loads(DEFAULT_CATALOGUE_PATH.read_text())['problems']
     rows, cells, skipped = generated_targets(content, problems)
-    records = {r.problem_id: r for r in load_solutions(DEFAULT_SOLUTIONS_PATH)}
+    # Half awards (one direction consistent) leave a problem open.
+    records = {r.problem_id: r for r in load_solutions(DEFAULT_SOLUTIONS_PATH) if not r.is_half}
     return rows, cells, records, skipped
 
 

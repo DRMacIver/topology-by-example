@@ -7,12 +7,11 @@ import pytest
 
 FIXTURES = Path(__file__).parent / "fixtures"
 
-# A real-site build renders its pages in TBX_SITE_JOBS processes (site/parallel.py). In a parallel
-# run the single real-site build runs concurrently on one xdist worker alongside the rest of the
-# suite; give it floor(cpus / 2) (at least 1, capped at 6) unless told otherwise so it renders
-# quickly without oversubscribing memory on small CI runners.
+# A real-site build renders its pages in TBX_SITE_JOBS processes (site/parallel.py). Each render
+# process holds its own copy of the site (about 3 GB), so the test suite renders in one process
+# unless told otherwise: the build is slower but its memory stays near the cost of loading the site.
 if os.environ.get("PYTEST_XDIST_WORKER") and "TBX_SITE_JOBS" not in os.environ:
-    os.environ["TBX_SITE_JOBS"] = str(min(6, max(1, (os.cpu_count() or 1) // 2)))
+    os.environ["TBX_SITE_JOBS"] = "1"
 
 
 @pytest.fixture
@@ -35,14 +34,12 @@ def toy(tmp_path) -> Path:
 
 #: single slow tests that use no shared fixture of their file, each given a group of its own
 _SOLO = {
-    "test_frontier.py::test_real_data_invariants",
     "test_remaining.py::test_remaining_on_real_data",
     "test_study_interface_check.py::test_real_lean_rejects_new_notation_and_inferred_topology",
 }
 #: groups started first, longest first, so that they do not end up queued behind short ones
 _HEAVY = (
     "test_site_data.py",
-    "test_frontier.py::test_real_data_invariants",
     "test_sparse_study_data.py",
     "test_content_data.py",
     "test_remaining.py::test_remaining_on_real_data",

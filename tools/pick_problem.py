@@ -58,7 +58,7 @@ def build_parser() -> argparse.ArgumentParser:
         "--solutions",
         type=Path,
         default=DEFAULT_SOLUTIONS_PATH,
-        help="Path to solutions directory (data/open-problems/solutions) or legacy solutions.yaml",
+        help="Path to the solutions directory (data/open-problems/solutions)",
     )
     p.add_argument("--id", dest="problem_id", help="Inspect a specific problem ID (e.g. TBE-OP-0001)")
     p.add_argument("--difficulty", action="append", help="D1 to D5 or unknown (comma-separated or repeatable)")
@@ -77,7 +77,9 @@ def build_parser() -> argparse.ArgumentParser:
     )
     p.add_argument("--source", action="append", help="Filter by bibliographic source_id")
     p.add_argument("--module", action="append", help="Filter by Lean module name (short or qualified)")
-    p.add_argument("--status", choices=("open", "solved", "all"), default="open", help="Filter by status (default: open)")
+    p.add_argument("--status", choices=("open", "solved", "half", "merged", "all"), default="open",
+                   help="Filter by status (default: open, which includes half-solved problems; merged "
+                        "problems count as solved)")
     p.add_argument("--min-score", type=int, help="Minimum importance score (55..99)")
     p.add_argument("--max-score", type=int, help="Maximum importance score (55..99)")
     p.add_argument("--search", help="Case-insensitive substring match across title, statement, authors, Lean name")
@@ -145,6 +147,16 @@ def _format_text_entry(
         lines.append(f"  Follow-ups: {fu_str}")
     if entry.status_notes:
         lines.append(f"  Notes:     {entry.status_notes}")
+    for a in entry.half_awards:
+        lines.append(
+            f"  Half:      {a.side_label} by {a.contributor} ({a.agent_label}) on {a.date} "
+            f"[{a.lean_declaration}]"
+        )
+    if entry.is_half_solved:
+        lines.append(f"  Remaining: {entry.remaining_points} of {entry.rating} points (half solved; still open)")
+    if entry.is_merged:
+        lines.append(f"  Merged:    equivalent to {entry.merged_into}; survivor {entry.survivor} "
+                     f"({entry.survivor_state})")
     if entry.solution is not None:
         s = entry.solution
         lines.append(
@@ -180,6 +192,13 @@ def _entry_to_json(entry: OpenProblemEntry, cat: OpenProblemsCatalogue, repo_roo
         "logical_type": entry.logical_type,
         "provenance": entry.provenance,
         "status": entry.status,
+        "awards": [
+            {"side": a.side, "resolution": a.resolution, "date": a.date, "contributor": a.contributor,
+             "model": a.model, "lean_declaration": a.lean_declaration, "points": entry.award_points(a),
+             **({"equivalent_to": a.equivalent_to, "negated": a.negated} if a.is_equivalence else {})}
+            for a in entry.awards
+        ],
+        "survivor": entry.survivor or None,
         "statement_prose": entry.statement_prose,
         "standing_assumptions": list(entry.standing_assumptions),
         "origin_authors": list(entry.origin_authors),

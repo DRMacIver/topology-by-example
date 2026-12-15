@@ -38,6 +38,8 @@ inductive SplitTree
 
 namespace SplitTree
 
+instance : Nonempty SplitTree := ⟨apex⟩
+
 /-- The empty list is the root of the ordinary tree. -/
 def root : X := []
 

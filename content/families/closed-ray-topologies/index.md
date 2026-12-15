@@ -71,7 +71,7 @@ element of that set, so the space is
 gives a [second countable](values/second-countable.md) space, the closed rays forming a countable
 base.
 
-Two spaces of the family are recorded below: the closed-ray topologies on the rational points of
-$[0, 1]$ and on the first uncountable ordinal $\omega_1$. Both orders have a least element and a
-subset with no greatest element; the first is countable and has a greatest element, the second is
-uncountable, has no greatest element, and every countable subset of it is bounded above.
+The rational points of $[0,1]$ have both a least and a greatest element.
+The first uncountable ordinal $\omega_1$ has only a least element, and the
+[open long ray](../../spaces/open-long-ray-upper/index.md) has neither.
+In both uncountable orders every countable subset is bounded above.
