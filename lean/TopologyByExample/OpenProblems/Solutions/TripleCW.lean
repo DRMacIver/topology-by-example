@@ -21,7 +21,8 @@ import TopologyByExample.Theorems.TripleCW
 
 The countable chain condition gives countable extent by paracompactness.
 The countable direct sum of lines shows that hereditary separability need
-not give the Fréchet–Urysohn property or the Baire property.
+not give the Fréchet–Urysohn property.  The Baire problem is also settled here, by a different
+argument (via homogeneity and local compactness) from the recorded one in `TbeOp11133`.
 
 This file was written by Codex (OpenAI's AI model) working under the direction of
 David R. MacIver, who reviews it and is responsible for it.
@@ -48,24 +49,17 @@ theorem op8274 : ¬ Curated100Frontier8274 := by
   rintro ⟨X, t, h, cw, hn⟩
   exact hn (hereditary h)
 
-private theorem directSum : HereditarilySeparableSpace RealDirectSum := by
-  have : CWComplexSpace RealDirectSum := RealDirectSum.cwComplexSpace
-  have : SeparableSpace RealDirectSum := RealDirectSum.separableSpace
-  have : SigmaCompactSpace RealDirectSum := cw_separable_sigmaCompact
-  have : LindelofSpace RealDirectSum := inferInstance
-  have : CountableKNetwork RealDirectSum :=
-    cw_countableExtent_countableKNetwork countableExtent_of_lindelofSpace
-  have : CountableNetwork RealDirectSum := CountableKNetwork.network
-  exact CountableNetwork.hereditarilySeparable
-
 /-- The countable direct sum is a hereditarily separable non-Fréchet–Urysohn CW-complex. -/
 theorem op10841 : Curated100Frontier10841 :=
-  ⟨RealDirectSum, inferInstance, RealDirectSum.cwComplexSpace, directSum,
+  ⟨RealDirectSum, inferInstance, RealDirectSum.cwComplexSpace,
+    RealDirectSum.hereditarilySeparableSpace,
     TailCleanupMainClosures.realDirectSum_not_frechetUrysohnSpace⟩
 
-/-- The same CW-complex fails to be Baire. -/
+/-- An alternative proof that the same CW-complex is hereditarily separable and fails to be Baire,
+via homogeneity and local compactness. -/
 theorem op11133 : Curated100Frontier11133 := by
-  refine ⟨RealDirectSum, inferInstance, RealDirectSum.cwComplexSpace, directSum, fun h ↦ ?_⟩
+  refine ⟨RealDirectSum, inferInstance, RealDirectSum.cwComplexSpace,
+    RealDirectSum.hereditarilySeparableSpace, fun h ↦ ?_⟩
   have : CWComplexSpace RealDirectSum := RealDirectSum.cwComplexSpace
   have : SeparableSpace RealDirectSum := RealDirectSum.separableSpace
   have : SigmaCompactSpace RealDirectSum := cw_separable_sigmaCompact
