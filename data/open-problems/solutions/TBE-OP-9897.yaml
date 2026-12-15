@@ -1,0 +1,19 @@
+problem_id: TBE-OP-9897
+resolution: disproved
+date: '2026-12-14'
+contributor: Deklan Webster
+github: deklanw
+agent: Claude Code
+model: Claude Opus 5.5 / GPT-6.1 Terra
+lean_declaration: TopologyByExample.OpenProblems.Solutions.TbeOp9897.not_curated100Frontier9897
+notes: >-
+  A topological group carrying the order topology of a linear order is hereditarily paracompact. If
+  the neighbourhood filter of the identity is countably generated, the group is pseudometrizable.
+  Otherwise countable intersections of neighbourhoods of the identity are neighbourhoods, and
+  intersecting open subgroups along an initial ordinal gives a decreasing well-ordered base of open
+  subgroups; choosing for each point of a subspace the first coset that fits in a member of a cover
+  gives a disjoint open refinement. The proof uses no hypothesis beyond ZFC. Not claimed as new.
+  GPT-6.1 Terra wrote the natural-language resolution; Claude Opus 5.5 reviewed it and formalized a
+  variant of its argument; separate Claude Opus 5.5 sessions reviewed the Lean and checked the
+  variant.
+points: 10
