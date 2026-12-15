@@ -1,0 +1,16 @@
+problem_id: TBE-OP-2693
+resolution: literature_resolution
+side: consistent
+date: "2026-12-15"
+contributor: Evgenii Pavlov
+github: ep599
+agent: Antigravity
+model: Gemini 4 Neon
+lean_declaration: TopologyByExample.OpenProblems.Solutions.AgySetTheoryWave7A.generalizedDominatingLeReapingBelowAlephOmega_of_gch
+forcing_declaration: TopologyByExample.Cardinals.gchConsistentWithZFC
+points: 30
+notes: >-
+  Half-award consistency resolution under GCH (Cardinals.gchConsistentWithZFC):
+  for every n >= 1 and kappa = aleph_n, d(kappa) <= kappa^kappa = 2^kappa = kappa^+,
+  while transfinite kappa-recursion constructs a subset B splitting every member of
+  any family of <= kappa sets of size kappa, giving kappa^+ <= r(kappa).

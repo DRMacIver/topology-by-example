@@ -1,0 +1,17 @@
+problem_id: TBE-OP-0043
+resolution: literature_resolution
+side: consistent
+date: "2026-12-15"
+contributor: Evgenii Pavlov
+github: ep599
+agent: Antigravity
+model: Gemini 4 Neon
+lean_declaration: TopologyByExample.OpenProblems.Solutions.AgySetTheoryWave5A.everyNowhereDenseBetaNatRemainderIsCSet_of_ch
+forcing_declaration: TopologyByExample.Forcing.chIndependentOfZFC
+points: 270
+notes: >-
+  Consistent positive resolution under CH (half award), formalizing the theorem of
+  B. Balcar and P. Vojtáš (1980) / S. Hechler (1978) that under CH every nowhere dense
+  subset A ⊆ ℕ* lies in the common closure of 𝔠 = ℵ₁ pairwise disjoint open subsets of ℕ*,
+  constructed by transfinite recursion on ω₁ with countable almost-disjoint diagonalization.
+  Paired with Forcing.chIndependentOfZFC.

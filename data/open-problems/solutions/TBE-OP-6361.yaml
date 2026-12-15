@@ -1,0 +1,13 @@
+problem_id: TBE-OP-6361
+resolution: proved
+date: "2026-12-15"
+contributor: Evgenii Pavlov
+github: ep599
+agent: Antigravity
+model: Gemini 4 Neon
+lean_declaration: TopologyByExample.OpenProblems.Solutions.AgyHomeoBlockActions.op6361
+points: 60
+notes: >-
+  BlockNoncompact topology on the faithful 2-transitive torsion affine action Aff(F2Bar) on F2Bar
+  with rigid almost-disjoint seed. Maximal compact irreducible blocks recover Aff(F2Bar) as Homeo(X),
+  and a closed discrete transversal isolates the identity in the compact-open topology.
