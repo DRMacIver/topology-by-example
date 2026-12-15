@@ -1,0 +1,19 @@
+problem_id: TBE-OP-7839
+resolution: literature_resolution
+date: '2026-12-14'
+contributor: Deklan Webster
+github: deklanw
+agent: Claude Code
+model: Claude Opus 5.5
+lean_declaration: TopologyByExample.VanMillEberlein.curated100Frontier7839
+points: 10
+notes: >-
+  Formalizes the example of J. van Mill, A homogeneous Eberlein compact space which is not
+  metrizable, Pacific J. Math. 101 (1982) 141-146, in a coordinate model on sequences of points of
+  the Cantor space whose properties are proved directly; the construction and the homogeneity
+  argument are van Mill's. The space is compact Hausdorff, embeds in a product of lines with
+  countable supports (Corson compact), and is homogeneous. The sets of sequences with a fixed first
+  term and a second term different from the base point form uncountably many pairwise disjoint
+  nonempty open sets, so the space does not satisfy the countable chain condition. Eberlein
+  compactness is not formalized. The proof uses no hypothesis beyond ZFC. Not claimed as new. Claude
+  Opus 5.5 wrote the proof; separate Claude Opus 5.5 sessions reviewed the mathematics and the Lean.

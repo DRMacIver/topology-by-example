@@ -1,0 +1,14 @@
+problem_id: TBE-OP-0288
+resolution: literature_resolution
+side: consistent_not
+date: "2026-12-15"
+contributor: Evgenii Pavlov
+github: ep599
+agent: Antigravity
+model: Gemini 4 Neon
+lean_declaration: TopologyByExample.OpenProblems.Solutions.AgySetTheoryWave5B.not_splittingNumberCanBeSingular_of_ch
+forcing_declaration: TopologyByExample.Forcing.chIndependentOfZFC
+points: 90
+notes: >-
+  Consistent negative resolution under CH (half award): under CH, the splitting number
+  satisfies 𝔰 = ℵ₁, which is regular. Paired with Forcing.chIndependentOfZFC.

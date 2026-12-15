@@ -1,0 +1,13 @@
+problem_id: TBE-OP-10025
+resolution: disproved
+date: "2026-12-14"
+contributor: Evgenii Pavlov
+github: ep599
+agent: Codex
+model: GPT-6
+lean_declaration: TopologyByExample.OpenProblems.Solutions.PointStars.op10025
+points: 10
+notes: >-
+  Point-star refinements give a point in each singleton closure
+  to which all points of that closure specialize. Homogeneity makes
+  specialization symmetric, yielding regularity.

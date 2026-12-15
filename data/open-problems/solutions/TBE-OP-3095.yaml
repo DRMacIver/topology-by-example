@@ -1,0 +1,13 @@
+problem_id: TBE-OP-3095
+awards:
+- resolution: equivalent
+  equivalent_to: TBE-OP-3089
+  contributor: Evgenii Pavlov
+  github: ep599
+  agent: Antigravity
+  model: Gemini 4 Neon
+  date: '2026-12-15'
+  points: 60
+  lean_declaration: TopologyByExample.OpenProblems.Solutions.AgyProfilesEquiv6.op3095_iff_op3089
+  notes: >-
+    Proves GruenhageProductParacompactSigmaSharpSpacesParacompact is equivalent to GruenhageProductTwoParacompactSigmaSharpSpacesParacompact by showing closed countably compact subsets of paracompact spaces are compact and bridging the Sigma#-space definitions.
