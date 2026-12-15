@@ -12,3 +12,4 @@ notes: >-
   recover the blocks. Compact sets are finite and a single filter of
   translations converges to every translation in the compact-open topology,
   ruling out the topological group property.
+points: 120

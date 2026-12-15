@@ -9,3 +9,4 @@ lean_declaration: TopologyByExample.OpenProblems.Solutions.TbeOp6655.Paths.op110
 notes: >-
   In the finite support extension the two paths between 0 and 1, along the real line and through
   a vertex, cannot be homotopic. A compact homotopy could meet only finitely many vertices.
+points: 10

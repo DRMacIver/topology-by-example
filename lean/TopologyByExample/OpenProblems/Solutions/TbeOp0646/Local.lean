@@ -26,7 +26,7 @@ This file was written by Codex (OpenAI's AI model) working under the direction o
 open Set Function TopologicalSpace
 open TopologyByExample.OpenProblems.TkachukCpVol4
 open TopologyByExample.OpenProblems.Solutions.CpIntervalSquare
-open TopologyByExample.OpenProblems.Solutions.TbeOp3216
+open TopologyByExample.OpenProblems.Solutions.TbeOp3216 TopologyByExample.CpLinear
 
 namespace TopologyByExample.OpenProblems.Op0646
 
@@ -42,7 +42,7 @@ private theorem labelled_control [T35Space X] [SeparableSpace C(X, ℝ)]
   have hb := hc (linSmul (2 / (H f).val y) f) fun t ht ↦ by
     simp only [linSmul, linZero, hf t ht, mul_zero, dist_self]
     positivity
-  rw [hl.2, div_mul_cancel₀ _ h] at hb
+  rw [hl.2 (2 / (H f).val y) f, div_mul_cancel₀ _ h] at hb
   norm_num at hb
 
 private theorem indicator [T35Space Y] {A : Set Y} (hA : A.Finite) (y : Y) :
@@ -72,7 +72,8 @@ private theorem two_readings {e : CpSpace X ≃ₜ CpSpace Y} (hl : IsLinearCp e
     · subst t
       simp [linSub, linSmul, div_mul_cancel₀ _ hux]
     · simp [linSub, linSmul, hv t ht heq, hu t ht heq]).2
-  rw [hl.map_sub, hl.2, hub, hvb, mul_zero, sub_zero] at h0
+  rw [hl.map_sub v (linSmul (v.val x / u.val x) u), hl.2 (v.val x / u.val x) u, hub, hvb,
+    mul_zero, sub_zero] at h0
   exact one_ne_zero h0
 
 private theorem off_diagonal [T35Space X] [T35Space Y]

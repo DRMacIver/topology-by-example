@@ -1,18 +1,93 @@
 # Verified open-problem resolutions
 
-Each file in this directory records one Lean-verified resolution of a problem from
+Each file in this directory records the Lean-verified awards on one problem from
 `notes/open-problems-survey/catalogue.json`, named `<PROBLEM-ID>.yaml` (for example,
 `TBE-OP-4824.yaml`). Using one file per problem avoids merge conflicts when multiple
-contributors or pull requests resolve different problems concurrently.
+contributors or pull requests work on different problems concurrently.
 
-## How to add a resolution
+## What counts
 
-1. Formalize a complete Lean 4 proof of `P` or `¬ P` in a new file under
+Every problem is a plain statement `P` (its catalogue Lean `Prop`); the catalogue's logical type
+(Type A/B/C) does not change what counts.
+
+* A problem is **resolved** when `P` is proved in ZFC, refuted in ZFC (`¬ P`), or shown
+  **independent** (both `P` and `¬ P` shown consistent, by one award or two).
+* Showing **one direction consistent** is a **half award**: it pays half the problem's rating and
+  the problem stays open ("half solved"). Accepted evidence that `P` is consistent (symmetrically
+  for `¬ P`): a `ConsistentWithZFC P` bundle (or `ConsistentRelativeToSupercompact P`); or a Lean
+  proof of `H → P` with a `forcing_declaration` certifying `H` as `ConsistentWithZFC H`,
+  `IndependentOfZFC H` (or `IndependentOfZFC H'` with `H = ¬ H'`), or
+  `ConsistentRelativeToSupercompact H` (PFA and the like count the same).
+* An **equivalence** `P ↔ Q` (or `P ↔ ¬ Q`) with another problem `Q`, both open when it is
+  recorded, closes the **lower-rated** of the two (on a tie, the later-numbered ID) and pays its
+  rating. The record goes in the merged problem's file and names the survivor in `equivalent_to`,
+  which fixes the decision against later re-ratings. The merged problem shows as resolved by
+  equivalence, linked to the survivor, and takes the survivor's eventual answer (flipped through a
+  negated equivalence); it pays nothing further. Chains of merges must end at one survivor;
+  cycles are rejected, and an equivalence with an already-resolved problem is just an ordinary
+  solution.
+
+## Points
+
+The [rating rubric](../../../notes/open-problems-survey/README.md#rating-an-open-problem)
+explains how importance and difficulty determine a problem's rating. Leave ratings out of
+solution submissions. Every award pins its points in `points` when it is made, and never
+changes afterwards, whatever happens to the rating:
+
+* a full resolution with nothing paid before pins the problem's rating;
+* a half award pins half the rating, rounded down (`rating // 2`: the D1 ratings 5, 15, 45 and
+  135 are odd, and their halves round down);
+* the award that completes a problem (the other direction's consistency, or a ZFC proof or
+  refutation, or an equivalence) pins the problem's rating at that time minus the total already
+  paid on it;
+* an equivalence pins the merged problem's rating minus anything already paid on it (normally
+  nothing).
+
+The rating is the catalogue's as it stands before the change that makes the award. A
+half-solved problem may be re-rated upward, but loading the catalogue fails if its rating falls
+to or below what was already paid, so the remainder stays positive. With `points_waived: true`
+an award counts for the problem's state but adds 0 points to every leaderboard total; its page
+shows the points as waived. Solutions recorded before awards were pinned keep their original
+points through the catalogue's `legacy_points` and need no `points` key.
+
+On pull requests CI runs `tools/check_solution_points.py --base <base>`, which fails if an
+existing award or bonus changes value or a new award's pin differs from what the rules above
+give with the base catalogue's ratings and the base's rating formula (so re-rating a problem, or
+changing the weights, in the change that pays it gains nothing). Both leaderboards use the same
+awards.
+
+### Bonus ledger
+
+`data/open-problems/bonuses/<ID>.yaml` holds discrete bonus events issued by the maintainer, one
+per file. Bonuses count towards the contributor and model totals and are listed on the
+leaderboard and on the problems they name, but they are not part of any problem's award (so not
+"already paid" when a problem is completed). The guard reports every new bonus; an existing
+award may be reduced only when new bonuses to the same contributor and model cover the
+difference exactly (how one-sided awards made under the earlier rule were reopened as halves).
+
+```yaml
+id: TBE-OP-0555-reopened           # must match the filename stem
+contributor: "Deklan Webster"
+github: "deklanw"                  # optional
+agent: "Codex"                     # optional
+model: "Claude Opus 5.5 / GPT-6.3 Astra"
+points: 90
+date: "2026-12-14"
+problem_ids: [TBE-OP-0555]
+note: >-                           # mandatory: why the bonus exists
+  Awarded in full under the earlier rule, which counted a one-sided consistency result as a
+  resolution; the problem was reopened as half-solved on 2026-12-14 and the original award
+  preserved.
+```
+
+## How to add an award
+
+1. Formalize a complete Lean 4 proof in a new file under
    `lean/TopologyByExample/OpenProblems/Solutions/` (without modifying the target statement),
    with zero `sorry` and only standard Lean axioms (`propext`, `Classical.choice`, `Quot.sound`).
-   For non-ZFC consistency or independence results (`Type C`), include a formalized forcing
-   notion building on the CTM forcing library under `lean/TopologyByExample/Forcing/` (and/or
-   `lean/Textbooks/Halbeisen/`).
+   For consistency or independence results, build on the CTM forcing library under
+   `lean/TopologyByExample/Forcing/` (its `ConsistentWithZFC` and `IndependentOfZFC` bundles in
+   `Forcing/Bridge/Basic.lean`) and/or `lean/Textbooks/Halbeisen/`.
    - Use **your own name** in `Copyright` and `Authors:`, and an honest AI disclosure in the
      module docstring naming the AI system and the human who directed it (see `AGENTS.md`).
    - Do **not** edit `lean/TopologyByExample.lean` or `lean/TopologyByExample/OpenProblems/Solutions.lean`:
@@ -24,32 +99,90 @@ contributors or pull requests resolve different problems concurrently.
    lake build --wfail
    lake lint -- --no-build TopologyByExample.OpenProblems.Solutions.<YourModule>
    ```
-3. Add `data/open-problems/solutions/<PROBLEM-ID>.yaml` with a single YAML mapping:
+3. Add or extend `data/open-problems/solutions/<PROBLEM-ID>.yaml`, then run
+   `uv run tools/gen_open_problem_solution_check.py` and `lake build --wfail` again: the generator
+   writes the link check (`lean/TopologyByExample/OpenProblems/Solutions/LinkCheck/`), in which
+   each award's declaration must have a type its `side` accepts. The link check is gitignored and
+   never committed or edited by hand; CI's Lean job generates and builds it on every pull request
+   that changes a solution record.
+
+A full resolution (a single YAML mapping):
 
 ```yaml
 problem_id: TBE-OP-4633
-resolution: disproved            # proved | disproved | consistent | independent | literature_resolution
+resolution: disproved            # proved | disproved | independent | consistent | equivalent | literature_resolution
 date: "2026-12-08"
 contributor: "Your Name"
 github: "your-github-handle"     # optional
 agent: "Claude Code"             # optional harness (e.g. "Claude Code", "Codex", "Antigravity", "Human only")
 model: "Claude Opus 5.5"         # model name(s) only; see formatting rules below
-lean_declaration: "TopologyByExample.OpenProblems.Solutions.TbeOp4633.disproved"
-forcing_declaration: ""          # optional; required for non-ZFC consistency/independence resolutions
+lean_declaration: "TopologyByExample.OpenProblems.Solutions.TbeOp4633.disproved"   # type ¬ P
+forcing_declaration: ""          # optional; required for `independent`
 pr_url: "https://github.com/..." # optional
 notes: "Short description of the proof or formalization."
+points: 120                      # the award, pinned when made; see "Points"
+points_waived: false             # optional
+```
+
+`side` records what an award establishes: `proved` (`P`), `disproved` (`¬ P`), `independent`,
+`consistent`, `consistent_not` or `equivalent`. It follows from `resolution` for `proved`,
+`disproved`, `independent` and `equivalent`; `resolution: consistent` must give it; a
+`literature_resolution` (formalizing a published proof rather than a new discovery) without a
+`side` must be a full resolution (`P`, `¬ P` or independence of either).
+
+A half award (here: CH implies `¬ P`, with CH certified consistent):
+
+```yaml
+problem_id: TBE-OP-0012
+resolution: literature_resolution   # or `consistent` for a new result
+side: consistent_not                # consistent: P is consistent; consistent_not: ¬ P is
+date: "2026-12-13"
+contributor: "Your Name"
+model: "Claude Opus 5.5"
+lean_declaration: "TopologyByExample.OpenProblems.Solutions.TsabanDSpace.not_vanDouwen_of_ch"   # H → ¬ P
+forcing_declaration: "TopologyByExample.OpenProblems.Solutions.TsabanDSpace.chConsistent"      # ConsistentWithZFC H
+notes: "..."
+points: 270                         # half the rating, rounded down
+```
+
+Several awards on one problem (a later award appended; earlier ones never change):
+
+```yaml
+problem_id: TBE-OP-0012
+awards:
+  - resolution: literature_resolution
+    side: consistent_not
+    date: "2026-12-13"
+    contributor: "First Contributor"
+    lean_declaration: "..."
+    forcing_declaration: "..."
+    points: 270
+  - resolution: consistent
+    side: consistent              # the other direction: the problem is now independent
+    date: "2027-01-05"
+    contributor: "Second Contributor"
+    lean_declaration: "...TbeOp0012.consistent"      # ConsistentWithZFC P
+    points: 270                   # the rating then, minus the 270 already paid
+```
+
+An equivalence, recorded on the lower-rated problem:
+
+```yaml
+problem_id: TBE-OP-5678          # the lower-rated (or, on a tie, later-numbered) problem
+resolution: equivalent
+equivalent_to: TBE-OP-1234       # the survivor, which stays open
+negated: true                    # the declaration is P ↔ ¬ Q (default false: P ↔ Q); Q ↔ ¬ P also checks
+date: "2026-12-14"
+contributor: "Your Name"
+model: "Claude Opus 5.5"
+lean_declaration: "TopologyByExample.OpenProblems.Solutions.TbeOp5678.iff_not"
+points: 60                       # the merged problem's rating
 ```
 
 The filename stem must match `problem_id` exactly (`TBE-OP-4633.yaml` ↔ `problem_id: TBE-OP-4633`).
-The site build, leaderboard, and `tools/pick_problem.py` aggregate every `*.yaml` file in this directory automatically.
-
-### Leaderboard points
-
-The problem page shows the award for a verified resolution. The
-[rating rubric](../../../notes/open-problems-survey/README.md#rating-an-open-problem)
-explains how importance and mathematical difficulty determine it. Leave ratings
-and points out of solution submissions. Both leaderboards use the same award,
-including the original points for solutions recorded before the scoring change.
+The site build, leaderboard, and `tools/pick_problem.py` aggregate every `*.yaml` file in this
+directory automatically; `tools/pick_problem.py` treats half-solved problems as open and merged
+ones as solved.
 
 ### Formatting the `model` field
 

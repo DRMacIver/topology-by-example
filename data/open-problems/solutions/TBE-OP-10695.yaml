@@ -11,3 +11,4 @@ notes: >-
   adjoin an increasing copy of ℕ as a separate component. The latter has no
   maximal successor at any point and is directed without an upper bound. The
   specialization order forces all homeomorphisms to fix every point.
+points: 10

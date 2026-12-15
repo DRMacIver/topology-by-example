@@ -9,3 +9,4 @@ lean_declaration: TopologyByExample.OpenProblems.Solutions.TbeOp6655.Crowded.op8
 notes: >-
   The finite support extension of a countable crowded ultrafilter space is anticompact. Its
   original open subspace is meagre in itself.
+points: 20

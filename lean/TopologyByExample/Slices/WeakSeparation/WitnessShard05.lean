@@ -46,6 +46,7 @@ import TopologyByExample.Theorems.CocountableTopology
 import TopologyByExample.Theorems.CofiniteTopology
 import TopologyByExample.Theorems.CoherentOpenUnion
 import TopologyByExample.Theorems.CollectionwiseNormal
+import TopologyByExample.Theorems.CompactAbelian.ProductChars
 public import TopologyByExample.Theorems.CompactHausdorffProperties
 import TopologyByExample.Theorems.CompactPathlessCone
 import TopologyByExample.Theorems.CompactnessVariants
@@ -99,6 +100,9 @@ import TopologyByExample.Theorems.PSpacesPermanence
 import TopologyByExample.Theorems.Paracompactness
 import TopologyByExample.Theorems.PointGames
 import TopologyByExample.Theorems.PolishBiconnectedDispersion
+import TopologyByExample.Theorems.PolishBiconnectedVL.JumpStrip
+import TopologyByExample.Theorems.PolishBiconnectedVL.MarkedPoints
+import TopologyByExample.Theorems.PolishBiconnectedVL.Suspension
 import TopologyByExample.Theorems.PolishSpacesBrouwerDim
 import TopologyByExample.Theorems.PortAdjunction
 import TopologyByExample.Theorems.ProdLex
@@ -106,6 +110,7 @@ import TopologyByExample.Theorems.PrueferPart01
 import TopologyByExample.Theorems.RayExtensions
 import TopologyByExample.Theorems.Realcompact
 import TopologyByExample.Theorems.RearrangementNumber.Riemann
+import TopologyByExample.Theorems.RegularOpenAlgebra
 import TopologyByExample.Theorems.Separation
 import TopologyByExample.Theorems.SeparationQuotient
 import TopologyByExample.Theorems.SeparationVariants
@@ -350,12 +355,10 @@ private theorem fact7EGZANVEPX5F : ¬(FrechetUrysohnSpace (spWAJSRZKAAW3J)) :=
   propLogic6LDRQV7FJAA5 _ _ _ Shared00.factDBAOQKYJF2O5 («conditional_rule.sum-frechet-urysohn» (X := (TopologyByExample.NovakSpace.Carrier)) (Y := (sp7HT7MNS3RYUX)))
 private theorem factQXPBR7ZHWBI5 : ¬(FirstCountableTopology (spWAJSRZKAAW3J)) :=
   propLogic6LDRQV7FJAA5 _ _ _ Shared00.factQ2VH4N27JPK3 («conditional_rule.sum-first-countable» (X := (TopologyByExample.NovakSpace.Carrier)) (Y := (sp7HT7MNS3RYUX)))
-private theorem fact43WKLNTJWH6C : ¬(Subsingleton (sp7HT7MNS3RYUX)) :=
-  propLogicBTI3WTX5LYSO _ _ Shared00.factOHP47VQPNPJK (fun _ ↦ «conditional_rule.subsingleton-implies-arc-connected» (X := (sp7HT7MNS3RYUX)))
-private theorem factVJ7ZMM3SO64F : ¬(TopologyByExample.TotallyPathDisconnectedSpace (sp7HT7MNS3RYUX)) :=
-  propLogicCEAWPNL42FWE _ _ _ Shared00.fact2FOQNSPIYQ7F fact43WKLNTJWH6C (fun _ _ ↦ «conditional_rule.totally-path-disconnected-path-connected-implies-subsingleton» (X := (sp7HT7MNS3RYUX)))
+private theorem factOX4X3WL5LWFZ : HereditarilyLindelofSpace (sp7HT7MNS3RYUX) :=
+  propLogicOVQ5B3QYRHE2 _ _ Shared00.factEAAIRKGEIYQN (fun _ ↦ «conditional_rule.second-countable-implies-hereditarily-lindelof» (X := (sp7HT7MNS3RYUX)))
 private theorem factO373RRIK74RY : ¬(TopologyByExample.SequentiallyDiscreteSpace (sp7HT7MNS3RYUX)) :=
-  propLogicHSOW4744KAQM _ _ factVJ7ZMM3SO64F (fun _ ↦ «conditional_rule.sequentially-discrete-implies-totally-path-disconnected» (X := (sp7HT7MNS3RYUX)))
+  propLogic4Y7JZ2XRXGXJ _ _ _ factOX4X3WL5LWFZ factJG7B3VTNDXPA (fun _ _ ↦ «conditional_rule.sequentially-discrete-hereditarily-lindelof-implies-anticompact» (X := (sp7HT7MNS3RYUX)))
 private theorem fact4A3QNAGIPAJZ : ¬(TopologyByExample.SequentiallyDiscreteSpace (spWAJSRZKAAW3J)) :=
   propLogicEORSNBC7IGRK _ _ _ factO373RRIK74RY («conditional_rule.sum-sequentially-discrete» (X := (TopologyByExample.NovakSpace.Carrier)) (Y := (sp7HT7MNS3RYUX)))
 private theorem factJSBSTRCT4KGV : ¬(TopologyByExample.CountablyTightSpace (spWAJSRZKAAW3J)) :=

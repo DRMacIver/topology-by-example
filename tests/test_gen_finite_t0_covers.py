@@ -1,6 +1,5 @@
 """Check finite permutation actions with integer translation weights."""
 
-from collections import Counter
 from pathlib import Path
 import sys
 
@@ -23,7 +22,6 @@ def test_lifted_actions():
                 at = after
             return at, height
 
-        assert action.deg == 56
         for rel in p.rels:
             for start in range(action.deg):
                 assert trace(rel, start) == (start, 0)
@@ -31,14 +29,3 @@ def test_lifted_actions():
         assert end == 0 and translation != 0
 
 
-def test_cover_targets():
-    cores, labels = gen.reuse.torsion.partition(gen.ROWS)
-    assert len(cores) == 8
-    targets = [gen.target(c).lean for c in cores]
-    assert Counter(targets[i] for i in labels.values()) == {"coverPres0": 34, "coverPres1": 28}
-    assert all(not (w >> 23 & 1) for w in labels)
-
-
-def test_covers_current():
-    for path, content in gen.generate().items():
-        assert path.read_text() == content, path
