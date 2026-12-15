@@ -1,0 +1,15 @@
+problem_id: TBE-OP-1738
+resolution: literature_resolution
+side: consistent
+date: "2026-12-15"
+contributor: Evgenii Pavlov
+github: ep599
+agent: Antigravity
+model: Gemini 4 Neon
+lean_declaration: TopologyByExample.OpenProblems.Solutions.AgySetTheoryWave6A.splittingLeUltrapowerCofinality_of_ch
+forcing_declaration: TopologyByExample.Forcing.chIndependentOfZFC
+points: 30
+notes: >-
+  Half-award consistency resolution under CH (c = aleph_1): s = aleph_1, and
+  diagonalizing any countable family of sequences in (N -> N)/U shows every free
+  ultrafilter ultrapower has uncountable cofinality.

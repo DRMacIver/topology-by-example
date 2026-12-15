@@ -1,0 +1,14 @@
+problem_id: TBE-OP-1239
+resolution: literature_resolution
+side: consistent_not
+date: "2026-12-15"
+contributor: Evgenii Pavlov
+github: ep599
+agent: Antigravity
+model: Gemini 4 Neon
+lean_declaration: TopologyByExample.OpenProblems.Solutions.AgySetTheoryWave5B.not_cofReapingNumberCountableConsistent_of_ch
+forcing_declaration: TopologyByExample.Forcing.chIndependentOfZFC
+points: 30
+notes: >-
+  Consistent negative resolution under CH (half award): under CH, 𝔯 = ℵ₁ has cofinality
+  ℵ₁ ≠ ℵ₀. Paired with Forcing.chIndependentOfZFC.

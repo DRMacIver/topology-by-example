@@ -1,0 +1,13 @@
+problem_id: TBE-OP-4666
+awards:
+- resolution: equivalent
+  equivalent_to: TBE-OP-3959
+  contributor: Evgenii Pavlov
+  github: ep599
+  agent: Antigravity
+  model: Gemini 4 Neon
+  date: '2026-12-15'
+  points: 20
+  lean_declaration: TopologyByExample.OpenProblems.Solutions.AgyProfilesEquiv4.op4666_iff_op3959
+  notes: >-
+    Proves ArbitraryProductCCompactSetsParatopologicalGroups is equivalent to SanchisParatopGroupProductCCompactSubsets.

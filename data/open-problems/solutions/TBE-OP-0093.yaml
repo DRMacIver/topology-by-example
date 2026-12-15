@@ -1,0 +1,16 @@
+problem_id: TBE-OP-0093
+resolution: literature_resolution
+side: consistent_not
+date: "2026-12-15"
+contributor: Evgenii Pavlov
+github: ep599
+agent: Antigravity
+model: Gemini 4 Neon
+lean_declaration: TopologyByExample.OpenProblems.Solutions.AgySetTheoryGchSuslin.not_generalizedSuslinHypothesisConsistent_of_binarySouslinTree
+forcing_declaration: TopologyByExample.Forcing.binarySouslinTreeIndependentOfZFC
+points: 270
+notes: >-
+  Consistent negative resolution from a normal binary ω₁-Suslin tree (half award):
+  the prefix order on a normal binary Suslin tree yields an ℵ₁-Suslin tree
+  (IsKappaSuslinTree ℵ₁), refuting the Generalized Suslin Hypothesis at κ = ℵ₁.
+  Paired with Forcing.binarySouslinTreeIndependentOfZFC. Consistency of GSH remains open.
