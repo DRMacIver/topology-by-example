@@ -14,6 +14,56 @@ columns to the desired set to study a smaller collection. The calculation
 may use intermediate facts from any property. The other file, `gaps.csv`,
 contains the entries for which the search found no verified evidence.
 
+## Checkpoint on 15 December 2026
+
+The [initial audit](batch-1/research.md) found 3,315 unanswered cells.
+With the later catalogue results, proofs, examples and construction search,
+17 remain. Each is the sole gap in its square. All 305 properties have
+examples of both signs. Of the 610 examples only the negative sign of
+[cardinality below every measurable cardinal](../../content/properties/below-measurable.md)
+requires an extra hypothesis.
+
+| Properties | Squares | Complete in ZFC | Complete including conditional answers |
+| --- | ---: | ---: | ---: |
+| Main 68 | 2,278 | 2,271 | 2,278 |
+| Curated 100 | 4,950 | 4,935 | 4,950 |
+| All 305 | 46,360 | 45,821 | 46,343 |
+
+Of the 185,440 pair assignments, 176,674 have a direct unconditional
+witness, two have witnesses by cases, and 7,941 are excluded in ZFC.
+Another 806 have conditional evidence. Among these, 517 have evidence
+in both directions, 158 have examples alone, and 131 have exclusions alone.
+
+The following 15 cells occur in open questions. A cell may represent
+a variant of a published question. Each entry gives its own scope.
+
+* Four ask whether a [Menger strategy](../../content/problems/two-markov-menger.md)
+  or one of [three stronger strategies](../../content/problems/two-markov-menger-variants.md)
+  can coexist with the failure of 2-Markov Menger.
+* Five ask for Dowker spaces which are
+  [contractible](../../content/problems/contractible-dowker.md),
+  [para-Lindelöf](../../content/problems/para-lindelof-dowker.md),
+  [symmetrizable](../../content/problems/symmetrizable-dowker.md),
+  [uniquely homogeneous](../../content/problems/uniquely-homogeneous-dowker.md)
+  or [embeddable in a topological W-group](../../content/problems/w-group-embeddings.md).
+* Two ask whether proximal spaces can fail
+  [this embedding property](../../content/problems/w-group-embeddings.md)
+  or [shrinking](../../content/problems/proximal-shrinking.md).
+* Two concern [manifolds without CW structures](../../content/problems/manifold-cw-structures.md),
+  with or without permission for a boundary.
+* Two concern [fundamental groups and small loops in Toronto spaces](../../content/problems/toronto-fundamental-groups.md).
+
+The other two cells have published answers awaiting formalisation.
+There is a [Dowker group](../../content/problems/dowker-group.md), and
+[monotone normality implies shrinking](../../content/problems/monotonically-normal-shrinking.md).
+
+The catalogue comparison also yielded 16 ZFC resolutions and three negative
+consistency results under GCH (TBE-OP-0035, TBE-OP-0359 and TBE-OP-1260).
+The [tower of free ultrafilters](../../content/problems/k-menger-k-rothberger.md)
+answers questions about selection principles and
+[relative hemicompactness](../../content/problems/relatively-hemicompact-not-hemicompact.md)
+outside the numbered catalogue.
+
 ## How to read an answer
 
 Each evidence column is a JSON object keyed by hypotheses. The empty string
