@@ -25,8 +25,7 @@ A different space may witness each one. The upper bounds hold for every choice o
     ("ZFC", [], "zfc_lower", "zfc"),
     ("SCH", ["sch"], "zfc_lower", "sch"),
     ("CH", ["ch"], "zfc_lower", "ch"),
-    ("GCH", ["gch"], "zfc_lower", "gch"),
-    ("GCH and the base system on ℵ₂", ["gch", "bases"], "exact_of_base_system", "gch"),
+    ("GCH", ["gch"], "gch_classification", "gch"),
     ("CH and at least five cardinals strictly between 𝔠 and 2^𝔠", ["ch", "power"], "large_power_lower", "ch"),
     ("ℵ₆ < 𝔠", ["large"], "large_continuum_lower", "zfc"),
     ("ℵ₆ < 𝔠 and at least five cardinals strictly between 𝔠 and 2^𝔠", ["large", "power"], "two_gaps_lower", "zfc"),
@@ -45,14 +44,13 @@ First countability gives |X| ≤ d<sup>ℵ₀</sup>, while SCH bounds this power
 In fact, an example would {{ cf.proof(ns ~ "exists_countable_power_gap_of_violatesSch",
 "give a cardinal μ of countable cofinality") }} with
 𝔠 &lt; μ ≤ d and μ⁺ &lt; μ<sup>ℵ₀</sup>.</p>
-<p>Under GCH the exact count {{ cf.proof(ns ~ "Coverage.core_exact", "depends on one order") }}.
-Does some first-countable Hausdorff space have c = L = 𝔠 &lt; d = w = |X|?
-A {{ cf.proof(ns ~ "Coverage.smallDegree_realised", "system of countable clopen neighbourhood bases on ℵ₂ with the required separation, cellularity and covering properties") }}
-gives <a href="#rank-01122102">this order</a> under CH.
-There is a {{ cf.proof(ns ~ "gchAndHigherSouslinTrees123AndBucketDConsistentWithZFC",
-"model with GCH and such a system") }}.
-The {{ cf.proof(ns ~ "Coverage.core_perm", "partition of the GCH candidates") }}
-uses no extra assumptions.</p>
+<p>Under GCH {{ cf.proof(ns ~ "Coverage.gch_classification", "every one of the " ~ ledger.n_gch ~ " candidates occurs") }}.
+For {{ ledger.together() }} of them the constructions work in ZFC.
+The remaining <a href="#rank-01122102">order</a> asks for a first-countable
+Hausdorff space with c = L = 𝔠 &lt; d = w = |X|.
+A {{ cf.proof(ns ~ "Coverage.smallDegree_of_arithmetic", "construction using branches") }}
+suffices when 𝔠 is regular, 2<sup>&lt;𝔠</sup> = 𝔠 and 2<sup>𝔠</sup> = 𝔠⁺.
+Is there such a space in ZFC?</p>
 <p>When ℵ₆ &lt; 𝔠, all {{ cf.proof(ns ~ "Coverage.below_iff", ledger.below) }}
 candidates with the six functions strictly below the continuum occur.
 In total, {{ cf.proof(ns ~ "strict_independence_gapRanks", ledger.statuses.large) }}

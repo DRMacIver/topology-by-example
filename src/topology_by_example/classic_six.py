@@ -43,7 +43,7 @@ WITNESSES = {
     "bucketBRanksLit": Witness("zfc", "Marked finite subsets of a cube", "markedRanks_realised"),
     "[walkRank]": Witness("zfc", "Walks on ordinals", "walkRank_realised"),
     "[Coverage.smallDegree]": Witness(
-        "bases", "First-countable base system", "Coverage.smallDegree_realised"),
+        "gch", "Layers of finite branch tests", "Coverage.smallDegree_of_gch"),
     "peakChRanks": Witness("plateau", "Marked cubes and sums", "peakRanks_realised"),
     "peakGapRanks": Witness("plateau", "Marked cubes and sums", "peakRanks_realised"),
     "plateauChRanks": Witness("plateau", "Cubes and sums", "plateauRanks_realised"),
@@ -59,7 +59,6 @@ ASSUMPTIONS = {
     "ch": "CH",
     "gch": "GCH",
     "sch": "SCH",
-    "bases": "CH and the base system on ℵ₂",
     "large": "ℵ₆ < 𝔠",
     "power": "At least five cardinals strictly between 𝔠 and 2^𝔠",
     "plateau": "ℵ₆ < 𝔠 and at least five cardinals strictly between 𝔠 and 2^ℵ₁",
@@ -133,7 +132,7 @@ class Ledger:
                 if code in witness or code not in candidates:
                     raise ValueError(f"Duplicate or inadmissible profile {code} in {name}")
                 witness[code] = item
-        if gch != {k for k, w in witness.items() if w.assumption in {"zfc", "bases"}}:
+        if gch != {k for k, w in witness.items() if w.assumption in {"zfc", "gch"}}:
             raise ValueError("The GCH profile partition has changed")
         if any(k in ch and v.assumption in {"large", "mixed"} for k, v in witness.items()):
             raise ValueError("A claimed gap profile is compatible with CH")
@@ -165,8 +164,6 @@ class Ledger:
             active.add("ch")
         if "plateau" in active:
             active.update({"large", "power"})
-        if "bases" in active and "ch" not in active:
-            raise ValueError("The base system uses CH")
         if "mixed" in active:
             active.add("power")
         if "power" in active and "large" in active:

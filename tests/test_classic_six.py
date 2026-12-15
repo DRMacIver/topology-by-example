@@ -23,7 +23,7 @@ def test_partitions_and_orders():
         assert len(code) == 8 and code[0] == "0" and row.gap >= 0
         assert set(map(int, code)) == set(range(int(max(code)) + 1))
         assert (row.excluded == "ch") == (row.gap > 0)
-        assert (row.excluded is None) == (row.status in {"zfc", "bases"})
+        assert (row.excluded is None) == (row.status in {"zfc", "gch"})
     assert sum(ledger.witnessed.values()) == ledger.n_witnesses == 2760
     assert Counter(r.excluded for r in ledger.rows if not r.witness) == {"gch": 50, "ch": 44}
     assert ledger.n_sch == 2822
@@ -37,15 +37,14 @@ def test_partitions_and_orders():
 
 def test_simultaneous_bounds():
     ledger = Ledger(ROOT)
-    assert ledger.together() == ledger.together("ch") == ledger.together("gch") == 303
-    assert ledger.together("ch", "bases") == 304
-    assert ledger.together("gch", "bases") == 304
+    assert ledger.together() == ledger.together("ch") == 303
+    assert ledger.together("gch") == 304
     assert ledger.together("large") == 1315
     assert ledger.together("ch", "power") == 622
     assert ledger.together("large", "power") == 1841
     assert ledger.together("plateau") == 2759
     for args in [("gch", "power"), ("large", "ch"), ("mixed", "ch"),
-                 ("plateau", "ch"), ("bases",), ("other",)]:
+                 ("plateau", "ch"), ("other",)]:
         with pytest.raises(ValueError):
             ledger.together(*args)
 
