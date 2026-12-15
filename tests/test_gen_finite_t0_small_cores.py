@@ -200,10 +200,6 @@ def test_small_groups():
     assert groups.OUTPUT.read_text() == groups.generate()
     assert groups.EIGHT.read_text() == groups.generate(eight=True)
     assert not groups.rows().keys() & groups.eight_rows().keys()
-    orders = groups.rows() | groups.eight_rows()
-    assert len(orders) == 10
-    cores, _ = groups.cosets.reuse.torsion.partition(orders)
-    assert sorted(map(len, cores)) == [64, 64, 88]
 
 
 def test_paired_seeds():

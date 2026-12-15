@@ -11,3 +11,4 @@ notes: >-
   and van Mill, Fund. Math. 226 (2014), Theorems 5.5 and 5.7, formalized by Lucas Wiman in
   TBE-OP-0149. Binary expansion identifies the ordered fibres. The compact space is countable dense
   homogeneous and nonmetrizable. Claude Opus 5.5 reviewed the Lean proof.
+points: 60

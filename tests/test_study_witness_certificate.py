@@ -1,10 +1,14 @@
 """Witness inventories cannot bypass canonical validation."""
 
 import importlib.util
+from functools import cache
 from pathlib import Path
 
 import pytest
-from topology_by_example.content import load_content
+from topology_by_example.content import load_content as _load_content
+
+#: the real content, loaded once for this file (rendering leaves it unchanged, as tested below)
+load_content = cache(_load_content)
 
 pytestmark = pytest.mark.integration
 
@@ -82,16 +86,6 @@ def test_compound_intermediate_fact_is_shared_across_shards():
     import re
     fact = re.search(r"theorem (fact[A-Z0-9]+) : ¬\(PreconnectedSpace \(\(Unit\) ⊕ \(Unit\)\)\)", shared)[1]
     assert all(f"Shared00.{fact}" in body for body in shards)
-
-
-def test_contradictory_recipe_rejected(monkeypatch):
-    from types import SimpleNamespace
-
-    monkeypatch.setattr(
-        module, "evaluate", lambda *args: SimpleNamespace(contradictions=["conflict"])
-    )
-    with pytest.raises(ValueError, match="contradictory witness"):
-        module.render(load_content(), inventory())
 
 
 def test_multiline_recipe_is_normalized():

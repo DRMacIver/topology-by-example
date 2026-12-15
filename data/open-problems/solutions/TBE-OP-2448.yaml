@@ -1,0 +1,13 @@
+problem_id: TBE-OP-2448
+resolution: disproved
+date: '2026-12-14'
+contributor: Evgenii Pavlov
+github: ep599
+agent: Codex
+model: GPT-6
+lean_declaration: TopologyByExample.OpenProblems.Solutions.Comfort.op2448
+points: 60
+notes: >-
+  Use the pair p, q of 0689. Every q-compact Hausdorff group is p-compact.
+  Closed subspaces inherit p-compactness, excluding the q-compact space βℕ
+  minus p.

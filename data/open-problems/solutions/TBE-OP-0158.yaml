@@ -9,3 +9,4 @@ lean_declaration: TopologyByExample.OpenProblems.AnalyticHost.no_cp_irrationals_
 notes: >-
   The embedding criterion would force Baire space to be σ-compact, contrary to the Baire category
   theorem. Claude Opus 5.5 reviewed the Lean proof.
+points: 180

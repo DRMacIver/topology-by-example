@@ -61,6 +61,7 @@ public import TopologyByExample.Spaces.ScaleDcpo
 public import TopologyByExample.Spaces.SplitIntervalPseudoArc
 public import TopologyByExample.Spaces.ThomasPlank
 public import TopologyByExample.Spaces.Torus
+public import TopologyByExample.Spaces.TsabanDSpace
 import TopologyByExample.Spaces.WheelAdditionalProperties
 import TopologyByExample.Theorems.AlexandrovSpaces
 import TopologyByExample.Theorems.ArcConnectedness
@@ -74,9 +75,11 @@ import TopologyByExample.Theorems.CocountableTopology
 import TopologyByExample.Theorems.CofiniteTopology
 import TopologyByExample.Theorems.CoherentOpenUnion
 import TopologyByExample.Theorems.CollectionwiseNormal
+import TopologyByExample.Theorems.CompactAbelian.ProductChars
 import TopologyByExample.Theorems.CompactPathlessCone
 import TopologyByExample.Theorems.CompactnessVariants
 import TopologyByExample.Theorems.CompletelyNormalCoherent
+import TopologyByExample.Theorems.ConeIntegers
 import TopologyByExample.Theorems.Connectedness
 import TopologyByExample.Theorems.ConnectednessExtremes
 import TopologyByExample.Theorems.CountableDispersionSet
@@ -134,6 +137,7 @@ import TopologyByExample.Theorems.PrueferPart01
 import TopologyByExample.Theorems.RayExtensions
 import TopologyByExample.Theorems.Realcompact
 import TopologyByExample.Theorems.RearrangementNumber.Riemann
+import TopologyByExample.Theorems.RegularOpenAlgebra
 import TopologyByExample.Theorems.Separation
 import TopologyByExample.Theorems.SeparationQuotient
 import TopologyByExample.Theorems.SeparationVariants
@@ -3258,7 +3262,7 @@ private theorem factDCPC5CQ7WEAR : ¬(TopologyByExample.SoberSpace (spGPQEJ5YEJX
 private theorem factWJZJEYOJRVVE : ¬(AlexandrovDiscrete (spGPQEJ5YEJXVL)) :=
   propLogic6X4LPGK4BAIJ _ _ _ Shared01.factHWRV3X5UYANB («conditional_rule.sum-alexandrov» (X := (Circle × Circle)) (Y := (TopologyByExample.NatTwoTopsAlexSpace)))
 private theorem factTDZO3OCGJ2PK : ¬(TopologyByExample.ScottTopologySpace Circle) :=
-  propLogic7P4VMALEVM6E _ _ _ Shared01.factFQNWSOWJNKZU Shared01.factNCFRUH6PF3GJ (fun _ _ ↦ «conditional_rule.t-d-scott-implies-alexandrov» (X := (Circle)))
+  propLogicBTI3WTX5LYSO _ _ Shared01.fact2HA5S5HDPEWF (fun _ ↦ «conditional_rule.scott-implies-basically-disconnected» (X := (Circle)))
 private theorem factKLJQW4NEAJKP : ¬(TopologyByExample.ScottTopologySpace (Circle × Circle)) :=
   have _h2902 : Nonempty Circle := conditionTDZT5IY3ECRS
   have _h2903 : Nonempty Circle := conditionTDZT5IY3ECRS

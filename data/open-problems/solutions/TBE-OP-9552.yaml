@@ -1,0 +1,15 @@
+problem_id: TBE-OP-9552
+resolution: disproved
+date: '2026-12-14'
+contributor: Evgenii Pavlov
+github: ep599
+agent: Codex
+model: GPT-6
+lean_declaration: TopologyByExample.OpenProblems.Solutions.PathOrders.op9552
+points: 10
+notes: >-
+  Arc-connected orders have weight at most continuum. Every bounded interval
+  is covered by a path. If no family indexed by the reals were cofinal, one
+  bounded interval would contain continuum many disjoint open intervals,
+  contradicting separability. Apply the same bound to the reversed order. The
+  order subbasis gives the weight bound.

@@ -13,3 +13,4 @@ notes: >-
   the singletons are not separated and one of the points lies in the closure of the
   other. The larger one in the specialisation preorder lies in both sets, because each
   is saturated. The same argument shows that R1 spaces are coherent.
+points: 40

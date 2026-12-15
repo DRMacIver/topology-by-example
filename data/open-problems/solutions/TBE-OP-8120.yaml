@@ -11,3 +11,4 @@ notes: >-
   theorem then applies. Equivalently, deleting the point leaves a Noetherian
   subspace whose finitely many irreducible components are singletons. Each set
   is itself a countable witness for its closure points.
+points: 10

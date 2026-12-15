@@ -6,7 +6,6 @@ Authors: Evgenii Pavlov
 module
 
 public import TopologyByExample.OpenProblems.HomeomorphismProfiles
-public import TopologyByExample.Theorems.HomeomorphismGroupCore
 public import TopologyByExample.Theorems.LongCycles
 
 /-!
@@ -14,7 +13,8 @@ public import TopologyByExample.Theorems.LongCycles
 
 Failure of countable dense homogeneity supplies a countable dense set. Strong
 2-homogeneity transports one clopen separation to any pair of distinct points.
-The torsion assumption then forces strong local homogeneity.
+The torsion assumption then forces strong local homogeneity
+(`HomeoGroups.slh_of_stronglyTwoHomogeneous_separable_metrizable_torsion_not_connected`).
 
 This file was written by Codex (OpenAI's AI model) working under the direction of Evgenii Pavlov.
 -/
@@ -30,12 +30,8 @@ private theorem obstruction {X : Type} [TopologicalSpace X] [TopologicalSpace.Me
     (hc : ¬ CountableDenseHomogeneousSpace X) : StronglyLocallyHomogeneousSpace X := by
   have : TopologicalSpace.SeparableSpace X := by
     by_contra hn
-    apply hc
-    exact ⟨fun D _ hD hdense _ _ ↦ (hn ⟨D, hD, hdense⟩).elim⟩
-  have : TotallySeparatedSpace X := stronglyTwoHomogeneous_not_connected_totallySeparated hd
-  have : BihomogeneousSpace X := stronglyTwoHomogeneous_bihomogeneous
-  have : HomogeneousSpace X := PolishSpaces.bihomogeneous_homogeneous
-  exact slh_of_separable_metrizable_totallySeparated_torsion
+    exact hc ⟨fun D _ hD hdense _ _ ↦ (hn ⟨D, hD, hdense⟩).elim⟩
+  exact slh_of_stronglyTwoHomogeneous_separable_metrizable_torsion_not_connected hd
 
 /-- TBE-OP-6269. The given space would be strongly locally homogeneous. -/
 theorem op6269 : ¬ HomeomorphismProfile00001011101100001100100 := by

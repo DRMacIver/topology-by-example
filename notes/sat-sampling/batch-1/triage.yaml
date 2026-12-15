@@ -1,0 +1,2562 @@
+title: 'SAT-sampling batch 1: triage of the ledger'
+counts:
+  spaces: 113
+  spaces_recorded: 20
+  spaces_construction: 53
+  spaces_new: 40
+  distinct_new_constructions: 40
+  theorems: 93
+  theorem_statements_to_record: 57
+  theorem_corollaries: 31
+  theorem_already_recorded: 5
+conflicts: []
+spaces:
+- ledger_id: A-cech-hemicompact#6
+  statement: Countable wedge of [0, ω_1] at ω_1 (quotient of ω × [0, ω_1] collapsing ω × {ω_1}).
+  literals: 29
+  kind: new
+  new: countable-wedge-omega-one-plus-one
+  description: Countable wedge of copies of [0, omega_1] glued at omega_1 (quotient of omega x [0, omega_1] collapsing omega x {omega_1}); `wedge`
+    is binary, so not an operator expression.
+  section: A "Settled lines" 5b (line 109)
+- ledger_id: A-cech-hemicompact#7
+  statement: Rationals × two-point indiscrete space.
+  literals: 18
+  kind: construction
+  construction: product(rationals, indiscrete-pair)
+  derived_matches: 18
+  missing: []
+  conflicts: []
+- ledger_id: E-menger#4
+  statement: ZFC Menger non-σ-compact set of reals of size 𝔡 (recorded theorem menger-not-hurewicz-real-example) with Theorem T.
+  literals: 8
+  kind: new
+  new: menger-non-sigma-compact-real-set-size-d
+  description: A Menger, non-sigma-compact set of reals of cardinality d (ZFC), the set whose existence is the recorded theorem menger-not-hurewicz-real-example;
+    no space record yet. (special-luzin-set also works under CH.)
+  section: 'E "menger + not-strategically-menger: space (ZFC)" (line 123)'
+- ledger_id: E-menger#7
+  statement: Uniform-height cone C_u(F) over the fortissimo space (ZFC).
+  literals: 10
+  kind: construction
+  construction: uniform-cone(fortissimo-uncountable)
+  derived_matches: 7
+  missing:
+  - ~markov-menger
+  - menger
+  - ~sigma-relatively-compact
+  conflicts: []
+- ledger_id: E-menger#8
+  statement: Closed extension F⁺ of the fortissimo space (ZFC).
+  literals: 17
+  kind: construction
+  construction: closed-extension(fortissimo-uncountable)
+  derived_matches: 11
+  missing:
+  - ~markov-menger
+  - ~markov-rothberger
+  - menger
+  - rothberger
+  - ~sigma-relatively-compact
+  - strategically-rothberger
+  conflicts: []
+- ledger_id: E-menger#9
+  statement: Product of the fortissimo space with the rationals (ZFC).
+  literals: 8
+  kind: construction
+  construction: product(fortissimo-uncountable, rationals)
+  derived_matches: 6
+  missing:
+  - ~markov-menger
+  - ~sigma-relatively-compact
+  conflicts: []
+- ledger_id: E-menger#10
+  statement: Fortissimo space on a set of cardinality 2^𝔠 (ZFC); fortissimo-aleph-one under ¬CH, fortissimo-aleph-two under CH.
+  literals: 7
+  kind: new
+  new: fortissimo-two-to-c
+  description: Fortissimo space on a set of cardinality 2^c (a further member of the fortissimo-spaces family; recorded members fortissimo-aleph-one
+    / fortissimo-aleph-two give it under not-CH / CH respectively, but the ledger needs cardinality-c false in ZFC).
+  section: E "rothberger + not-cardinality-c" (line 209)
+- ledger_id: E-menger#11
+  statement: Sum of ω+1 (countable-successor-ordinal) and the Sierpiński space (ZFC).
+  literals: 8
+  kind: construction
+  construction: sum(countable-successor-ordinal, sierpinski-space)
+  derived_matches: 8
+  missing: []
+  conflicts: []
+- ledger_id: B-core-compact#5
+  statement: The closed extension of the coded cylinder space.
+  literals: 16
+  kind: construction
+  construction: closed-extension(coded-cylinder-space)
+  derived_matches: 16
+  missing: []
+  conflicts: []
+- ledger_id: B-core-compact#6
+  statement: 'The Hofmann–Lawson space: Menger via the lattice isomorphism with the sigma-compact product [0,1] x (0,1)_lower; not sigma-compact
+    by Baire category on the projections plus the recorded diagonal argument.'
+  literals: 12
+  kind: recorded
+  recorded: hofmann-lawson-space
+  derived_matches: 8
+  missing:
+  - ~locally-relatively-compact
+  - menger
+  - ~sigma-compact
+  - ~weakly-locally-compact
+  conflicts: []
+- ledger_id: B-core-compact#7
+  statement: The product of the cofinite naturals and the real line.
+  literals: 11
+  kind: construction
+  construction: product(cofinite-naturals, real-line)
+  derived_matches: 11
+  missing: []
+  conflicts: []
+- ledger_id: G-lpc-gdelta#0
+  statement: I2 x Niemytzki plane (product of the indiscrete pair with the Niemytzki plane)
+  literals: 14
+  kind: construction
+  construction: product(indiscrete-pair, niemytzki-plane)
+  derived_matches: 11
+  missing:
+  - limit-point-compact
+  - ~pseudonormal
+  - ~sigma-locally-finite-k-network
+  conflicts: []
+- ledger_id: G-lpc-gdelta#1
+  statement: I2 x Arens-Fort space
+  literals: 10
+  kind: construction
+  construction: product(indiscrete-pair, arens-fort-space)
+  derived_matches: 9
+  missing:
+  - limit-point-compact
+  conflicts: []
+- ledger_id: G-lpc-gdelta#2
+  statement: I2 x beta-N (or beta-N sum indiscrete pair)
+  literals: 3
+  kind: construction
+  construction: product(indiscrete-pair, stone-cech-naturals)
+  derived_matches: 3
+  missing: []
+  conflicts: []
+- ledger_id: G-lpc-gdelta#5
+  statement: beta-N x discrete N
+  literals: 10
+  kind: construction
+  construction: product(stone-cech-naturals, discrete-naturals)
+  derived_matches: 10
+  missing: []
+  conflicts: []
+- ledger_id: G-lpc-gdelta#9
+  statement: 'Knaster-Kuratowski fan (recorded): strongly paracompact by Smirnov (Lindelof regular), not ultraparacompact since connected'
+  literals: 7
+  kind: recorded
+  recorded: knaster-kuratowski-fan
+  derived_matches: 5
+  missing:
+  - strongly-paracompact
+  - ~ultraparacompact
+  conflicts: []
+- ledger_id: G-lpc-gdelta#10
+  statement: 'Sorgenfrey line (recorded): not linearly orderable since a separable LOTS with G_delta-diagonal has a co-countable second-countable
+    subspace'
+  literals: 4
+  kind: recorded
+  recorded: sorgenfrey-line
+  derived_matches: 3
+  missing:
+  - ~linearly-orderable
+  conflicts: []
+- ledger_id: G-lpc-gdelta#11
+  statement: 'Circle (recorded): not a GO-space since no point disconnects it'
+  literals: 5
+  kind: recorded
+  recorded: circle
+  derived_matches: 4
+  missing:
+  - ~go-space
+  conflicts: []
+- ledger_id: F-compact-open-basis#10
+  statement: The power set of omega_1 with its Scott topology.
+  literals: 9
+  kind: new
+  new: scott-power-set-omega-one
+  description: The power set of omega_1 with the Scott topology of inclusion (recorded power-nat-scott is P(omega); omega-one-succ-scott is omega_1+1).
+  section: F section A, "Space A5" (line 46)
+- ledger_id: F-compact-open-basis#11
+  statement: Cantor set with a cofinite arc of size continuum attached across each dyadic gap (X2).
+  literals: 14
+  kind: new
+  new: cantor-set-cofinite-arcs-x2
+  description: Cantor set with a cofinite-topology arc of size c attached across each dyadic gap (called X2 in the note).
+  section: F section B, "Space B1" (line 65)
+- ledger_id: F-compact-open-basis#12
+  statement: Cofinite naturals times the Cantor set.
+  literals: 6
+  kind: construction
+  construction: product(cofinite-naturals, cantor-set)
+  derived_matches: 6
+  missing: []
+  conflicts: []
+- ledger_id: F-compact-open-basis#13
+  statement: Disjoint sum of beta N, N and the deleted Tychonoff plank.
+  literals: 5
+  kind: construction
+  construction: sum(stone-cech-naturals, sum(discrete-naturals, deleted-tychonoff-plank))
+  derived_matches: 5
+  missing: []
+  conflicts: []
+- ledger_id: F-compact-open-basis#14
+  statement: beta N with a cofinite arc of size continuum attached between every pair of points (X4).
+  literals: 14
+  kind: new
+  new: stone-cech-naturals-cofinite-arcs-x4
+  description: beta N with a cofinite arc of size c attached between every pair of points (X4 in the note).
+  section: F section C, "Space C2" (line 113)
+- ledger_id: F-compact-open-basis#15
+  statement: double-ultrafilter (beta N with a free ultrafilter doubled).
+  literals: 7
+  kind: recorded
+  recorded: double-ultrafilter
+  derived_matches: 3
+  missing:
+  - ~cgwh
+  - compact-open-basis
+  - ~k2-hausdorff
+  - ~weak-hausdorff
+  conflicts: []
+- ledger_id: F-compact-open-basis#16
+  statement: Product of the real line with a cocountable point and the rationals.
+  literals: 3
+  kind: construction
+  construction: product(reals-cocountable-point, rationals)
+  derived_matches: 1
+  missing:
+  - k2-hausdorff
+  - ~weak-hausdorff
+  conflicts: []
+- ledger_id: F-compact-open-basis#17
+  statement: Disjoint sum of the real line with a cocountable point and an uncountable discrete space.
+  literals: 3
+  kind: construction
+  construction: sum(reals-cocountable-point, discrete-reals)
+  derived_matches: 1
+  missing:
+  - k2-hausdorff
+  - ~weak-hausdorff
+  conflicts: []
+  note: discrete-reals is the family of uncountable discrete spaces; any size works for these literals
+- ledger_id: C-dieudonne-realcompact#4
+  statement: 'omega-one: monotonically normal, locally metrizable, shrinking (Fodor), not Dieudonné complete (countably compact DC spaces are
+    compact).'
+  literals: 9
+  kind: recorded
+  recorded: omega-one
+  derived_matches: 4
+  missing:
+  - collectionwise-normal
+  - ~dieudonne-complete
+  - hereditarily-collectionwise-normal
+  - monotonically-normal
+  - shrinking
+  conflicts: []
+- ledger_id: C-dieudonne-realcompact#8
+  statement: 'Niemytzki plane: hereditarily realcompact (subspaces submetrizable, completely regular, size <= c), not meta-Lindelöf (tangent-disc
+    cover), subparacompact.'
+  literals: 8
+  kind: recorded
+  recorded: niemytzki-plane
+  derived_matches: 3
+  missing:
+  - hereditarily-realcompact
+  - ~meta-lindelof
+  - ~para-lindelof
+  - submetacompact
+  - subparacompact
+  conflicts: []
+- ledger_id: C-dieudonne-realcompact#9
+  statement: 'Bing''s Example G is shrinking: a normal space whose non-isolated points form a closed discrete set is shrinking.'
+  literals: 3
+  kind: recorded
+  recorded: bing-example-g
+  derived_matches: 2
+  missing:
+  - shrinking
+  conflicts: []
+- ledger_id: C-dieudonne-realcompact#14
+  statement: 'Rationals x indiscrete pair: pseudometrizable (so proximal), not T0 (so not realcompact), meagre in itself, not locally connected.'
+  literals: 8
+  kind: construction
+  construction: product(rationals, indiscrete-pair)
+  derived_matches: 8
+  missing: []
+  conflicts: []
+- ledger_id: C-dieudonne-realcompact#15
+  statement: 'Disjoint sum of a MAD Psi-space and the plane: Moore, not realcompact (closed Psi), not locally orderable (discs).'
+  literals: 4
+  kind: construction
+  construction: sum(mad-psi-space, plane)
+  derived_matches: 2
+  missing:
+  - ~locally-orderable
+  - moore-space
+  conflicts: []
+- ledger_id: D-generalized-metric#8
+  statement: butterfly-space (monotonically normal and semimetrizable; no sigma-locally finite k-network; does not embed in a W-group)
+  literals: 29
+  kind: recorded
+  recorded: butterfly-space
+  derived_matches: 23
+  missing:
+  - ~aleph-space
+  - ~embeds-in-w-group
+  - monotonically-normal
+  - semimetrizable
+  - ~sigma-locally-finite-k-network
+  - symmetrizable
+  conflicts: []
+- ledger_id: D-generalized-metric#9
+  statement: sorgenfrey-line (monotonically normal; not symmetrizable; does not embed in a W-group)
+  literals: 9
+  kind: recorded
+  recorded: sorgenfrey-line
+  derived_matches: 6
+  missing:
+  - ~embeds-in-w-group
+  - monotonically-normal
+  - ~symmetrizable
+  conflicts: []
+- ledger_id: D-generalized-metric#10
+  statement: michael-line (monotonically normal, not symmetrizable)
+  literals: 4
+  kind: recorded
+  recorded: michael-line
+  derived_matches: 2
+  missing:
+  - monotonically-normal
+  - ~symmetrizable
+  conflicts: []
+- ledger_id: D-generalized-metric#11
+  statement: Y = (omega x omega_1) with one point at infinity, the subspace (omega x omega_1) + {(omega,infinity)} of (omega+1) x A(omega_1)
+  literals: 18
+  kind: new
+  new: omega-times-omega-one-plus-infinity-point
+  description: 'Y = (omega x omega_1) with one point (omega, infinity) added: the subspace of (omega+1) x A(omega_1), A(omega_1) the one-point
+    compactification of the discrete omega_1.'
+  section: D section 5 (F5, line 141)
+- ledger_id: D-generalized-metric#12
+  statement: butterfly space x rationals
+  literals: 7
+  kind: construction
+  construction: product(butterfly-space, rationals)
+  derived_matches: 5
+  missing:
+  - semimetrizable
+  - ~sigma-locally-finite-k-network
+  conflicts: []
+- ledger_id: D-generalized-metric#13
+  statement: butterfly space x discrete space of cardinality 2^c
+  literals: 5
+  kind: construction
+  construction: product(butterfly-space, discrete-supercontinuum)
+  derived_matches: 3
+  missing:
+  - semimetrizable
+  - ~sigma-locally-finite-k-network
+  conflicts: []
+- ledger_id: H-homotopy#1
+  statement: Countable CW wedge of real projective planes
+  literals: 12
+  kind: new
+  new: countable-wedge-real-projective-planes
+  description: Countable CW wedge of real projective planes (W_infty).
+  section: H section 2 (line 40)
+- ledger_id: H-homotopy#2
+  statement: Wedge of two copies of the acyclic presentation 2-complex of the binary icosahedral group (punctured Poincare sphere)
+  literals: 9
+  kind: new
+  new: wedge-two-acyclic-icosahedral-complexes
+  description: Wedge K v K of two copies of an acyclic 2-complex whose pi_1 is the binary icosahedral group (punctured Poincare sphere model).
+  section: H section 3 (line 55)
+- ledger_id: H-homotopy#3
+  statement: 'warsaw-circle: weakly contractible (hence acyclic, aspherical) and no point of the limit segment has a contractible neighbourhood'
+  literals: 9
+  kind: recorded
+  recorded: warsaw-circle
+  derived_matches: 3
+  missing:
+  - acyclic
+  - aspherical
+  - finitely-generated-homology
+  - rationally-acyclic
+  - torsion-free-homology
+  - ~weakly-locally-contractible
+  conflicts: []
+- ledger_id: H-homotopy#4
+  statement: circle (each point has an arc neighbourhood)
+  literals: 4
+  kind: recorded
+  recorded: circle
+  derived_matches: 3
+  missing:
+  - weakly-locally-contractible
+  conflicts: []
+- ledger_id: H-homotopy#5
+  statement: Disjoint sum real-projective-plane + arens-fort-space
+  literals: 10
+  kind: construction
+  construction: sum(real-projective-plane, arens-fort-space)
+  derived_matches: 9
+  missing:
+  - ~open-path-components
+  conflicts: []
+- ledger_id: H-homotopy#6
+  statement: McCord's 6-point finite model of the 2-sphere (iterated non-Hausdorff suspension of S^0)
+  literals: 13
+  kind: new
+  new: mccord-six-point-two-sphere
+  description: McCord's 6-point finite model of S^2 (iterated non-Hausdorff suspension of S^0).
+  section: H section 7 (line 144)
+- ledger_id: H-homotopy#9
+  statement: closed-topologists-sine-curve (H_0 = Z^2, higher homology zero, limit segment a non-open path component)
+  literals: 5
+  kind: recorded
+  recorded: closed-topologists-sine-curve
+  derived_matches: 1
+  missing:
+  - finitely-generated-homology
+  - ~open-path-components
+  - torsion-free-homology
+  - trivial-first-homology
+  conflicts: []
+- ledger_id: H-homotopy#10
+  statement: Disjoint sum of R^n over n >= 1 (orbits separated by invariance of domain)
+  literals: 2
+  kind: new
+  new: sum-of-euclidean-spaces
+  description: Disjoint sum of R^n over all n >= 1 (a countable sum; `sum` is binary).
+  section: H section 10 (line 189)
+- ledger_id: H-homotopy#13
+  statement: 'Arrow-point real line: R plus points c^+, c^- with one-sided neighbourhoods; retracts by a homotopy onto R'
+  literals: 9
+  kind: new
+  new: arrow-point-real-line
+  description: R with two extra points c+ and c- having one-sided neighbourhoods (retracts by a homotopy onto R).
+  section: H section 13 (line 239)
+- ledger_id: H-homotopy#14
+  statement: real-line wedge sierpinski-space (open point glued to a point of R)
+  literals: 7
+  kind: construction
+  construction: wedge(real-line, sierpinski-space)
+  derived_matches: 4
+  missing:
+  - contractible
+  - has-isolated-point
+  - simply-connected
+  conflicts: []
+  note: 'ledger: Sierpinski space glued at its closed point (the repository wedge convention)'
+- ledger_id: H-homotopy#15
+  statement: sphere wedge sierpinski-space
+  literals: 7
+  kind: construction
+  construction: wedge(sphere, sierpinski-space)
+  derived_matches: 3
+  missing:
+  - ~acyclic
+  - ~aspherical
+  - has-isolated-point
+  - simply-connected
+  conflicts: []
+- ledger_id: H-homotopy#16
+  statement: real-direct-sum wedge sierpinski-space
+  literals: 6
+  kind: construction
+  construction: wedge(real-direct-sum, sierpinski-space)
+  derived_matches: 2
+  missing:
+  - ~baire
+  - contractible
+  - has-isolated-point
+  - simply-connected
+  conflicts: []
+- ledger_id: H-homotopy#17
+  statement: sphere x particular-point-finite
+  literals: 6
+  kind: construction
+  construction: product(sphere, particular-point-finite)
+  derived_matches: 5
+  missing:
+  - ~pseudonormal
+  conflicts: []
+- ledger_id: H-homotopy#18
+  statement: Disjoint sum closed-square + carvalho-rodrigues-dowker-p-space
+  literals: 7
+  kind: construction
+  construction: sum(closed-square, carvalho-rodrigues-dowker-p-space)
+  derived_matches: 7
+  missing: []
+  conflicts: []
+- ledger_id: R2-J-locally-relatively-compact#6
+  statement: 'Space E: the preimage of the diagonal sequence line under the extension beta D -> one-point compactification (open in beta D, perfect
+    onto the line).'
+  literals: 17
+  kind: new
+  new: sequence-line-preimage-in-beta-d
+  description: 'Space E: the preimage of the diagonal sequence line under the extension beta D -> one-point compactification of D (open in beta
+    D, perfect onto the line).'
+  section: J "Space E" (line 117)
+- ledger_id: R2-J-locally-relatively-compact#7
+  statement: 'Space Y1: diagonal sequence line x closed extension of the rationals.'
+  literals: 11
+  kind: construction
+  construction: product(diagonal-sequence-line, rationals-open-extension)
+  derived_matches: 11
+  missing: []
+  conflicts: []
+  note: 'the note calls Q* = Q u {infinity} (open sets: open sets of Q and the whole space) the "closed extension" and cites rationals-closed-extension,
+    but that definition is the repository open-extension; compared against the open-extension (no conflicts; the closed-extension reading was
+    not used)'
+- ledger_id: R2-J-locally-relatively-compact#8
+  statement: 'Space KL: the Khalimsky topology on omega_1 (open subspace omega_1 of khalimsky-omega-one).'
+  literals: 19
+  kind: new
+  new: khalimsky-omega-one-open
+  description: Khalimsky topology on omega_1 (open subspace omega_1 of khalimsky-omega-one, which is omega_1 + 1).
+  section: J "Space KL" (line 192)
+- ledger_id: R2-J-locally-relatively-compact#9
+  statement: 'Space M: cofinite naturals x discrete space of size aleph_1.'
+  literals: 12
+  kind: construction
+  construction: product(cofinite-naturals, discrete-reals)
+  derived_matches: 12
+  missing: []
+  conflicts: []
+  note: the note uses a discrete space of size aleph_1; discrete-reals is the family of uncountable discrete spaces
+- ledger_id: R2-J-locally-relatively-compact#10
+  statement: 'Space P+: countable particular point space plus an isolated point.'
+  literals: 13
+  kind: construction
+  construction: sum(particular-point-countable, one-point-space)
+  derived_matches: 13
+  missing: []
+  conflicts: []
+- ledger_id: R2-Q-core-compact-normal#0
+  statement: 'Levelled finite-set hull X(H) of the coded cylinder space H: points H x (0,1) plus z_{G,t} (G finite nonempty, t in (0,1)); open
+    sets W_f ∪ {z_{G,t}: (G,t) in 𝒢} with f lsc, 𝒢 down-closed, f > t on G. It is ultraconnected and core-compact, and (e, y) has no compact neighbourhood.'
+  literals: 21
+  kind: new
+  new: levelled-finite-set-hull-coded-cylinder
+  description: 'Levelled finite-set hull X(H) of the coded cylinder space H: points H x (0,1) plus z_{G,t} (G finite nonempty, t in (0,1)).'
+  section: Q "S1" (line 25)
+- ledger_id: R2-Q-core-compact-normal#6
+  statement: The open extension of the coded cylinder space.
+  literals: 13
+  kind: construction
+  construction: open-extension(coded-cylinder-space)
+  derived_matches: 13
+  missing: []
+  conflicts: []
+- ledger_id: R2-K-locally-metrizable#0
+  statement: 'The line with doubled rationals X_Q = R + Q'' (subspace of the everywhere doubled line): second countable, hemicompact, k_omega1,
+    not symmetrizable (Baire argument), not countably metacompact.'
+  literals: 30
+  kind: new
+  new: line-with-doubled-rationals
+  description: 'X_Q = R + Q'': the real line with each rational doubled (a subspace of everywhere-doubled-line).'
+  section: K section 1 (line 51)
+- ledger_id: R2-K-locally-metrizable#1
+  statement: 'The rational K-topology R_Q (Euclidean opens minus sets of rationals): Hausdorff, second countable, locally metrizable, Q closed
+    not G_delta.'
+  literals: 23
+  kind: new
+  new: rational-k-topology
+  description: 'R_Q: the real line with the Euclidean opens minus sets of rationals (k-topology with Q in place of {1/n}).'
+  section: K section 2 (line 128)
+- ledger_id: R2-K-locally-metrizable#2
+  statement: 'omega-one: not symmetrizable (pigeonhole on balls inside [0,alpha] plus convergence to the supremum), WID via clopen separation.'
+  literals: 6
+  kind: recorded
+  recorded: omega-one
+  derived_matches: 1
+  missing:
+  - ~developable
+  - ~locally-one-euclidean
+  - ~semimetrizable
+  - ~symmetrizable
+  - weakly-infinite-dimensional
+  conflicts: []
+- ledger_id: R2-K-locally-metrizable#6
+  statement: 'Q x omega-one: locally metrizable, meagre in itself, contains a closed copy of omega-one.'
+  literals: 9
+  kind: construction
+  construction: product(rationals, omega-one)
+  derived_matches: 6
+  missing:
+  - ~developable
+  - ~semimetrizable
+  - ~symmetrizable
+  conflicts: []
+- ledger_id: R2-K-locally-metrizable#7
+  statement: omega-one with every countable limit ordinal omega-fold doubled (doubled points have punctured interval neighbourhoods); not countably
+    metacompact by a pressing-down argument.
+  literals: 11
+  kind: new
+  new: omega-one-doubled-limits
+  description: omega_1 with every countable limit ordinal omega-fold doubled (doubled points have punctured interval neighbourhoods).
+  section: K section 5(a) (line 261)
+- ledger_id: R2-K-locally-metrizable#8
+  statement: 'X_Q x two-point indiscrete space: no nonempty closed discrete sets, so CWH vacuously.'
+  literals: 4
+  kind: construction
+  construction: product(line-with-doubled-rationals, indiscrete-pair)
+  unrecorded_arguments:
+  - line-with-doubled-rationals
+  evaluated: false
+  note: the first factor is the new space line-with-doubled-rationals; not evaluable until it is recorded
+- ledger_id: R2-K-locally-metrizable#16
+  statement: Niemytzki plane + discrete space of size 2^c (disjoint sum).
+  literals: 3
+  kind: construction
+  construction: sum(niemytzki-plane, discrete-supercontinuum)
+  derived_matches: 1
+  missing:
+  - developable
+  - ~sigma-locally-finite-k-network
+  conflicts: []
+- ledger_id: R2-I-arcs-rothberger#2
+  statement: 'A_infinity: the infinite simplex (weak topology) in which every neighbourhood of the n-th vertex contains all but finitely many
+    points of the previous face.'
+  literals: 27
+  kind: new
+  new: infinite-simplex-weak-topology-a-infinity
+  description: 'A_infinity: the infinite simplex (weak topology) in which every neighbourhood of the n-th vertex contains all but finitely many
+    points of the previous face.'
+  section: I section 1 (line 59)
+- ledger_id: R2-I-arcs-rothberger#8
+  statement: 'X_l: the Hilbert space l^2 whose nonempty open sets are the norm-open sets with countable complement.'
+  literals: 14
+  kind: new
+  new: hilbert-space-countable-complement-topology
+  description: 'X_l: the Hilbert space l^2 whose nonempty open sets are the norm-open sets with countable complement.'
+  section: I section 2 (line 149)
+- ledger_id: R2-I-arcs-rothberger#9
+  statement: 'X_q: [-1,1] where each m_n = 2*3^-n is made to absorb a right tail (p_n, p_n + delta) at p_n = 3^-n.'
+  literals: 7
+  kind: new
+  new: interval-with-absorbing-tails-xq
+  description: 'X_q: [-1,1] where each m_n = 2*3^-n absorbs a right tail (p_n, p_n + delta) at p_n = 3^-n.'
+  section: I section 6 (line 178)
+- ledger_id: R2-I-arcs-rothberger#10
+  statement: 'Y_D(S^1): circle wedge half-plane, with a closed discrete sequence D in the half-plane carrying the cofinite cluster condition (open
+    sets meeting D contain all but finitely many of D).'
+  literals: 18
+  kind: new
+  new: circle-half-plane-cluster-sequence
+  description: 'Y_D(S^1): the circle wedge a half-plane, with a closed discrete sequence D in the half-plane carrying the cofinite cluster condition.'
+  section: I "The spaces Y_D(G) and Y_{D,z}(G)" (line 230)
+- ledger_id: R2-I-arcs-rothberger#11
+  statement: 'Y_D(G_infinity): as Y_D(S^1) with the circle replaced by the line with a circle tangent at every integer.'
+  literals: 15
+  kind: new
+  new: circle-line-half-plane-cluster-sequence
+  description: 'Y_D(G_infinity): as Y_D(S^1) with the circle replaced by the line with a circle tangent at every integer.'
+  section: I (line 230)
+- ledger_id: R2-I-arcs-rothberger#12
+  statement: 'Y_{D,z}(S^1): Y_D(S^1) with in addition a point z of the half-plane whose neighbourhoods contain all but finitely many points of
+    a boundary segment B.'
+  literals: 19
+  kind: new
+  new: circle-half-plane-cluster-sequence-with-segment-point
+  description: 'Y_{D,z}(S^1): Y_D(S^1) with a point z of the half-plane whose neighbourhoods contain all but finitely many points of a boundary
+    segment B.'
+  section: I (line 230)
+- ledger_id: R2-L-weak-separation#0
+  statement: 'Q: the quadrant [0,inf)^2 with two ends c (x->inf) and r (y->inf)'
+  literals: 20
+  kind: new
+  new: two-ended-quadrant
+  description: 'Q: the quadrant [0,inf)^2 with two ends c (x -> inf) and r (y -> inf).'
+  section: L "Q" (line 60)
+- ledger_id: R2-L-weak-separation#1
+  statement: 'W: the walled quadrant (ends c and r whose neighbourhoods avoid thick vertical, resp. horizontal, walls)'
+  literals: 10
+  kind: new
+  new: walled-two-ended-quadrant
+  description: 'W: the walled quadrant (ends c and r whose neighbourhoods avoid thick vertical, resp. horizontal, walls).'
+  section: L "W" (line 102)
+- ledger_id: R2-L-weak-separation#2
+  statement: two-limit-lattice x [0, omega_1]
+  literals: 6
+  kind: construction
+  construction: product(two-limit-lattice, omega-one-plus-one)
+  derived_matches: 5
+  missing:
+  - ~gdelta-diagonal
+  conflicts: []
+- ledger_id: R2-L-weak-separation#3
+  statement: converging-sequence-non-hausdorff x [0, omega_1]
+  literals: 4
+  kind: construction
+  construction: product(converging-sequence-non-hausdorff, omega-one-plus-one)
+  derived_matches: 3
+  missing:
+  - ~gdelta-diagonal
+  conflicts: []
+- ledger_id: R2-L-weak-separation#4
+  statement: converging-sequence-non-hausdorff x Arens-Fort space
+  literals: 3
+  kind: construction
+  construction: product(converging-sequence-non-hausdorff, arens-fort-space)
+  derived_matches: 2
+  missing:
+  - ~cgwh
+  conflicts: []
+- ledger_id: R2-L-weak-separation#5
+  statement: converging-sequence-non-hausdorff x rationals
+  literals: 3
+  kind: construction
+  construction: product(converging-sequence-non-hausdorff, rationals)
+  derived_matches: 3
+  missing: []
+  conflicts: []
+- ledger_id: R2-L-weak-separation#6
+  statement: converging-sequence-non-hausdorff x discrete space of size 2^c
+  literals: 3
+  kind: construction
+  construction: product(converging-sequence-non-hausdorff, discrete-supercontinuum)
+  derived_matches: 3
+  missing: []
+  conflicts: []
+- ledger_id: R2-L-weak-separation#7
+  statement: 'Z: copies Q_k of the two-ended quadrant attached at 1/k to [0,1], shrinking to 0'
+  literals: 4
+  kind: new
+  new: spine-of-two-ended-quadrants
+  description: 'Z: copies Q_k of the two-ended quadrant attached at 1/k to [0,1], shrinking to 0.'
+  section: L "Z" (line 131)
+- ledger_id: R2-L-weak-separation#8
+  statement: one-point compactification of l^2 x (cocountable hedgehog with omega_1 spines)
+  literals: 9
+  kind: construction
+  construction: one-point-compactification(product(l2, cocountable-hedgehog-omega-one))
+  unrecorded_arguments:
+  - l2 (norm topology; real-power by Anderson-Kadec)
+  - cocountable-hedgehog-omega-one
+  evaluated: false
+  note: both arguments unrecorded; the cocountable hedgehog S has a centre and omega_1 spines; l^2 is homeomorphic to real-power (Anderson-Kadec;
+    no record), so real-power may stand for it
+- ledger_id: R2-L-weak-separation#9
+  statement: one-point compactification of Hilbert space l^2
+  literals: 10
+  kind: construction
+  construction: one-point-compactification(real-power)
+  derived_matches: 5
+  missing:
+  - ~k1-hausdorff
+  - k2-hausdorff
+  - locally-arc-connected
+  - locally-embedded-arc-connected
+  - locally-path-connected
+  conflicts: []
+  unrecorded_arguments:
+  - l2 (stand-in real-power; Anderson-Kadec not recorded)
+  note: the ledger space is the one-point compactification of l^2 (norm topology); real-power stands for l^2 via the Anderson-Kadec theorem, which
+    is not recorded (compared with that stand-in)
+- ledger_id: R2-L-weak-separation#11
+  statement: 'Y: uncountable cocountable F with an isolated column converging to each point'
+  literals: 9
+  kind: new
+  new: cocountable-column-space
+  description: 'Y: an uncountable cocountable space F with an isolated column converging to each point.'
+  section: L "Y" (line 149)
+- ledger_id: R2-L-weak-separation#13
+  statement: 'Psi_2: two-limit Psi-type space (columns and rows with private points and own limits, plus limits c, r)'
+  literals: 7
+  kind: new
+  new: psi-two-limit
+  description: 'Psi_2: columns and rows with private points and own limits, plus limits c and r.'
+  section: L "Psi_2" (line 283)
+- ledger_id: R2-L-weak-separation#15
+  statement: arens-space x indiscrete pair
+  literals: 3
+  kind: construction
+  construction: product(arens-space, indiscrete-pair)
+  derived_matches: 3
+  missing: []
+  conflicts: []
+- ledger_id: R2-L-weak-separation#16
+  statement: baire-space x indiscrete pair
+  literals: 5
+  kind: construction
+  construction: product(baire-space, indiscrete-pair)
+  derived_matches: 5
+  missing: []
+  conflicts: []
+- ledger_id: R2-L-weak-separation#17
+  statement: real-projective-plane x indiscrete pair
+  literals: 5
+  kind: construction
+  construction: product(real-projective-plane, indiscrete-pair)
+  derived_matches: 4
+  missing:
+  - quasi-sober
+  conflicts: []
+- ledger_id: R2-L-weak-separation#18
+  statement: cofinite-reals x indiscrete-reals
+  literals: 9
+  kind: construction
+  construction: product(cofinite-reals, indiscrete-reals)
+  derived_matches: 8
+  missing:
+  - pseudonormal
+  conflicts: []
+- ledger_id: R2-L-weak-separation#21
+  statement: cofinite-naturals x indiscrete pair
+  literals: 3
+  kind: construction
+  construction: product(cofinite-naturals, indiscrete-pair)
+  derived_matches: 3
+  missing: []
+  conflicts: []
+- ledger_id: R2-L-weak-separation#22
+  statement: upper topology on an ordered group in which countable sets are bounded below (lex-ordered direct sum of omega_1 copies of Z)
+  literals: 6
+  kind: new
+  new: upper-topology-lex-direct-sum-omega-one-z
+  description: Upper topology on the lexicographically ordered direct sum of omega_1 copies of Z (countable sets are bounded below).
+  section: L "Indiscrete products and two small examples" (line 214)
+- ledger_id: R2-L-weak-separation#23
+  statement: disjoint sum of indiscrete spaces of sizes 1, 2, 3, ...
+  literals: 3
+  kind: new
+  new: sum-of-indiscrete-spaces-of-all-finite-sizes
+  description: Disjoint sum of indiscrete spaces of sizes 1, 2, 3, ... (countable sum).
+  section: L (line 214)
+- ledger_id: R2-M-strongly-connected#1
+  statement: 'Khalimsky hedgehog H_{omega_1}: aleph_1 Khalimsky rays joined at a point c whose neighbourhoods contain a tail of every ray (tails
+    chosen independently)'
+  literals: 13
+  kind: new
+  new: khalimsky-hedgehog-omega-one
+  description: 'H_{omega_1}: aleph_1 Khalimsky rays joined at a point c whose neighbourhoods contain a tail of every ray.'
+  section: M section 1b (line 71)
+- ledger_id: R2-M-strongly-connected#2
+  statement: 'Khalimsky Baire tree T_B: Khalimsky graph space of a degree-3 tree coding omega^{<omega}, with the Baire space of branches attached
+    (branch neighbourhoods = cone above x|n plus cylinder)'
+  literals: 10
+  kind: new
+  new: khalimsky-baire-tree
+  description: 'T_B: Khalimsky graph space of a degree-3 tree coding omega^{<omega} with the Baire space of branches attached.'
+  section: M section 1c (line 103)
+- ledger_id: R2-M-strongly-connected#4
+  statement: 'left-ray-omega-one (total specialisation order: hereditarily ultraconnected)'
+  literals: 10
+  kind: recorded
+  recorded: left-ray-omega-one
+  derived_matches: 4
+  missing:
+  - collectionwise-normal
+  - hereditarily-collectionwise-normal
+  - ~k-omega-1-space
+  - ~shrinking
+  - strongly-collectionwise-normal
+  - ultranormal
+  conflicts: []
+- ledger_id: R2-M-strongly-connected#7
+  statement: sierpinski-space + indiscrete-pair + arens-fort-space (disjoint sum)
+  literals: 11
+  kind: construction
+  construction: sum(sierpinski-space, sum(indiscrete-pair, arens-fort-space))
+  derived_matches: 8
+  missing:
+  - hereditarily-collectionwise-normal
+  - ~k-omega-1-space
+  - ~k1-space
+  conflicts: []
+- ledger_id: R2-M-strongly-connected#9
+  statement: sierpinski-space + stone-cech-naturals (disjoint sum)
+  literals: 5
+  kind: construction
+  construction: sum(sierpinski-space, stone-cech-naturals)
+  derived_matches: 5
+  missing: []
+  conflicts: []
+- ledger_id: R2-M-strongly-connected#10
+  statement: beta N with an added open point r lying in every neighbourhood of two free ultrafilters p, q
+  literals: 5
+  kind: new
+  new: beta-n-with-open-point-over-two-ultrafilters
+  description: beta N with an added open point r lying in every neighbourhood of two free ultrafilters p, q.
+  section: M section 7 (line 216/227)
+- ledger_id: R2-M-strongly-connected#11
+  statement: pol-space (subspaces are completely regular, submetrizable, of size <= c, hence realcompact by the recorded theorem)
+  literals: 2
+  kind: recorded
+  recorded: pol-space
+  derived_matches: 1
+  missing:
+  - hereditarily-realcompact
+  conflicts: []
+- ledger_id: R2-M-strongly-connected#12
+  statement: discrete-reals-closed-extension (particular point topology on an uncountable set)
+  literals: 2
+  kind: recorded
+  recorded: discrete-reals-closed-extension
+  derived_matches: 1
+  missing:
+  - ~submetacompact
+  conflicts: []
+- ledger_id: R2-N-tightness-networks#0
+  statement: 'Countable dense extension X(Z) of bing-example-h: Z plus a countable set D of isolated points, open sets V u E with E cofinite in
+    D when V is nonempty'
+  literals: 12
+  kind: new
+  new: countable-dense-extension-bing-example-h
+  description: 'X(Z): bing-example-h Z plus a countable set D of isolated points, open sets V u E with E cofinite in D when V is nonempty.'
+  section: N section N1a (line 13)
+- ledger_id: R2-N-tightness-networks#7
+  statement: Closed extension of the countable ultrafilter space (N with open sets the members of a free ultrafilter)
+  literals: 10
+  kind: construction
+  construction: open-extension(free-ultrafilter-topology)
+  derived_matches: 8
+  missing:
+  - ~countable-pi-weight
+  - sigma-locally-finite-k-network
+  conflicts: []
+  note: the note calls it the "closed extension" but defines it by "p's only neighbourhood is X", the repository open-extension; the closed-extension
+    reading contradicts the ledger (it would give compact false)
+- ledger_id: R2-N-tightness-networks#10
+  statement: 'Long rational ray: omega_1 x ([0,1) cap Q) in the lexicographic order topology'
+  literals: 9
+  kind: new
+  new: long-rational-ray
+  description: omega_1 x ([0,1) cap Q) in the lexicographic order topology.
+  section: N section N4b (line 169)
+- ledger_id: R2-N-tightness-networks#15
+  statement: countable-branch-space x closed-ordinal-c-plus
+  literals: 7
+  kind: construction
+  construction: product(countable-branch-space, closed-ordinal-c-plus)
+  derived_matches: 7
+  missing: []
+  conflicts: []
+- ledger_id: R2-N-tightness-networks#17
+  statement: Sum of [0, omega_1] and the discrete naturals
+  literals: 6
+  kind: construction
+  construction: sum(omega-one-plus-one, discrete-naturals)
+  derived_matches: 6
+  missing: []
+  conflicts: []
+- ledger_id: R2-N-tightness-networks#18
+  statement: uniform-cone-cocountable-reals
+  literals: 4
+  kind: recorded
+  recorded: uniform-cone-cocountable-reals
+  derived_matches: 1
+  missing:
+  - ~countable-tightness
+  - embedded-arc-connected
+  - hereditarily-lindelof
+  conflicts: []
+- ledger_id: R2-N-tightness-networks#19
+  statement: 'Khalimsky fan: countably many Khalimsky rays converging to a common point, sequential-fan neighbourhoods'
+  literals: 8
+  kind: new
+  new: khalimsky-fan
+  description: Countably many Khalimsky rays converging to a common point, with sequential-fan neighbourhoods.
+  section: N section N9 (line 302)
+- ledger_id: R2-N-tightness-networks#20
+  statement: Poincare homology sphere minus an open ball (pi_1 the binary icosahedral group, order 120)
+  literals: 3
+  kind: new
+  new: poincare-homology-sphere-minus-open-ball
+  description: Poincare homology sphere minus an open ball (pi_1 the binary icosahedral group).
+  section: N section N10a (line 334)
+- ledger_id: R2-N-tightness-networks#21
+  statement: Infinite real projective space RP^infinity
+  literals: 5
+  kind: new
+  new: infinite-real-projective-space
+  description: RP^infinity.
+  section: N section N10b (line 348)
+- ledger_id: R2-N-tightness-networks#22
+  statement: RP^infinity x an indiscrete space of cardinality 2^c
+  literals: 5
+  kind: construction
+  construction: product(infinite-real-projective-space, indiscrete-supercontinuum)
+  unrecorded_arguments:
+  - infinite-real-projective-space
+  evaluated: false
+  note: first factor is the new space infinite-real-projective-space; indiscrete-supercontinuum is the indiscrete space of size 2^c
+- ledger_id: R2-N-tightness-networks#23
+  statement: Countable CW wedge of Moore spaces M(Z/2,2)
+  literals: 5
+  kind: new
+  new: countable-wedge-moore-spaces-z2-2
+  description: Countable CW wedge of Moore spaces M(Z/2,2) = S^2 u_2 e^3.
+  section: N section N10c (line 359)
+- ledger_id: R2-N-tightness-networks#24
+  statement: S^2 x R^omega
+  literals: 7
+  kind: construction
+  construction: product(sphere, real-power)
+  derived_matches: 7
+  missing: []
+  conflicts: []
+- ledger_id: R2-N-tightness-networks#25
+  statement: circle + real-projective-plane + arens-fort-space (disjoint sum)
+  literals: 4
+  kind: construction
+  construction: sum(circle, sum(real-projective-plane, arens-fort-space))
+  derived_matches: 4
+  missing: []
+  conflicts: []
+- ledger_id: R2-P-k2h-compact-open#2
+  statement: 'double-ultrafilter: beta N with a free ultrafilter doubled.'
+  literals: 8
+  kind: recorded
+  recorded: double-ultrafilter
+  derived_matches: 5
+  missing:
+  - compact-open-basis
+  - ~k2-hausdorff
+  - ~weak-hausdorff
+  conflicts: []
+- ledger_id: R2-P-k2h-compact-open#3
+  statement: Cocountable omega_1 with one point x adjoined whose neighbourhoods are {x} together with cofinite subsets; points of omega_1 are
+    k-isolated, so k2H.
+  literals: 6
+  kind: construction
+  construction: cofinite-point(cocountable-reals)
+  derived_matches: 4
+  missing:
+  - k2-hausdorff
+  - ~weak-hausdorff
+  conflicts: []
+  note: 'ledger: cocountable omega_1 with a point whose neighbourhoods are {x} plus cofinite sets; cocountable-reals is the family of cocountable
+    topologies on uncountable sets'
+new_constructions:
+- name: countable-wedge-omega-one-plus-one
+  ledger_ids:
+  - A-cech-hemicompact#6
+  description: Countable wedge of copies of [0, omega_1] glued at omega_1 (quotient of omega x [0, omega_1] collapsing omega x {omega_1}); `wedge`
+    is binary, so not an operator expression.
+  section: A "Settled lines" 5b (line 109)
+- name: menger-non-sigma-compact-real-set-size-d
+  ledger_ids:
+  - E-menger#4
+  description: A Menger, non-sigma-compact set of reals of cardinality d (ZFC), the set whose existence is the recorded theorem menger-not-hurewicz-real-example;
+    no space record yet. (special-luzin-set also works under CH.)
+  section: 'E "menger + not-strategically-menger: space (ZFC)" (line 123)'
+- name: fortissimo-two-to-c
+  ledger_ids:
+  - E-menger#10
+  description: Fortissimo space on a set of cardinality 2^c (a further member of the fortissimo-spaces family; recorded members fortissimo-aleph-one
+    / fortissimo-aleph-two give it under not-CH / CH respectively, but the ledger needs cardinality-c false in ZFC).
+  section: E "rothberger + not-cardinality-c" (line 209)
+- name: scott-power-set-omega-one
+  ledger_ids:
+  - F-compact-open-basis#10
+  description: The power set of omega_1 with the Scott topology of inclusion (recorded power-nat-scott is P(omega); omega-one-succ-scott is omega_1+1).
+  section: F section A, "Space A5" (line 46)
+- name: cantor-set-cofinite-arcs-x2
+  ledger_ids:
+  - F-compact-open-basis#11
+  description: Cantor set with a cofinite-topology arc of size c attached across each dyadic gap (called X2 in the note).
+  section: F section B, "Space B1" (line 65)
+- name: stone-cech-naturals-cofinite-arcs-x4
+  ledger_ids:
+  - F-compact-open-basis#14
+  description: beta N with a cofinite arc of size c attached between every pair of points (X4 in the note).
+  section: F section C, "Space C2" (line 113)
+- name: omega-times-omega-one-plus-infinity-point
+  ledger_ids:
+  - D-generalized-metric#11
+  description: 'Y = (omega x omega_1) with one point (omega, infinity) added: the subspace of (omega+1) x A(omega_1), A(omega_1) the one-point
+    compactification of the discrete omega_1.'
+  section: D section 5 (F5, line 141)
+- name: countable-wedge-real-projective-planes
+  ledger_ids:
+  - H-homotopy#1
+  description: Countable CW wedge of real projective planes (W_infty).
+  section: H section 2 (line 40)
+- name: wedge-two-acyclic-icosahedral-complexes
+  ledger_ids:
+  - H-homotopy#2
+  description: Wedge K v K of two copies of an acyclic 2-complex whose pi_1 is the binary icosahedral group (punctured Poincare sphere model).
+  section: H section 3 (line 55)
+- name: mccord-six-point-two-sphere
+  ledger_ids:
+  - H-homotopy#6
+  description: McCord's 6-point finite model of S^2 (iterated non-Hausdorff suspension of S^0).
+  section: H section 7 (line 144)
+- name: sum-of-euclidean-spaces
+  ledger_ids:
+  - H-homotopy#10
+  description: Disjoint sum of R^n over all n >= 1 (a countable sum; `sum` is binary).
+  section: H section 10 (line 189)
+- name: arrow-point-real-line
+  ledger_ids:
+  - H-homotopy#13
+  description: R with two extra points c+ and c- having one-sided neighbourhoods (retracts by a homotopy onto R).
+  section: H section 13 (line 239)
+- name: sequence-line-preimage-in-beta-d
+  ledger_ids:
+  - R2-J-locally-relatively-compact#6
+  description: 'Space E: the preimage of the diagonal sequence line under the extension beta D -> one-point compactification of D (open in beta
+    D, perfect onto the line).'
+  section: J "Space E" (line 117)
+- name: khalimsky-omega-one-open
+  ledger_ids:
+  - R2-J-locally-relatively-compact#8
+  description: Khalimsky topology on omega_1 (open subspace omega_1 of khalimsky-omega-one, which is omega_1 + 1).
+  section: J "Space KL" (line 192)
+- name: levelled-finite-set-hull-coded-cylinder
+  ledger_ids:
+  - R2-Q-core-compact-normal#0
+  description: 'Levelled finite-set hull X(H) of the coded cylinder space H: points H x (0,1) plus z_{G,t} (G finite nonempty, t in (0,1)).'
+  section: Q "S1" (line 25)
+- name: line-with-doubled-rationals
+  ledger_ids:
+  - R2-K-locally-metrizable#0
+  description: 'X_Q = R + Q'': the real line with each rational doubled (a subspace of everywhere-doubled-line).'
+  section: K section 1 (line 51)
+- name: rational-k-topology
+  ledger_ids:
+  - R2-K-locally-metrizable#1
+  description: 'R_Q: the real line with the Euclidean opens minus sets of rationals (k-topology with Q in place of {1/n}).'
+  section: K section 2 (line 128)
+- name: omega-one-doubled-limits
+  ledger_ids:
+  - R2-K-locally-metrizable#7
+  description: omega_1 with every countable limit ordinal omega-fold doubled (doubled points have punctured interval neighbourhoods).
+  section: K section 5(a) (line 261)
+- name: infinite-simplex-weak-topology-a-infinity
+  ledger_ids:
+  - R2-I-arcs-rothberger#2
+  description: 'A_infinity: the infinite simplex (weak topology) in which every neighbourhood of the n-th vertex contains all but finitely many
+    points of the previous face.'
+  section: I section 1 (line 59)
+- name: hilbert-space-countable-complement-topology
+  ledger_ids:
+  - R2-I-arcs-rothberger#8
+  description: 'X_l: the Hilbert space l^2 whose nonempty open sets are the norm-open sets with countable complement.'
+  section: I section 2 (line 149)
+- name: interval-with-absorbing-tails-xq
+  ledger_ids:
+  - R2-I-arcs-rothberger#9
+  description: 'X_q: [-1,1] where each m_n = 2*3^-n absorbs a right tail (p_n, p_n + delta) at p_n = 3^-n.'
+  section: I section 6 (line 178)
+- name: circle-half-plane-cluster-sequence
+  ledger_ids:
+  - R2-I-arcs-rothberger#10
+  description: 'Y_D(S^1): the circle wedge a half-plane, with a closed discrete sequence D in the half-plane carrying the cofinite cluster condition.'
+  section: I "The spaces Y_D(G) and Y_{D,z}(G)" (line 230)
+- name: circle-line-half-plane-cluster-sequence
+  ledger_ids:
+  - R2-I-arcs-rothberger#11
+  description: 'Y_D(G_infinity): as Y_D(S^1) with the circle replaced by the line with a circle tangent at every integer.'
+  section: I (line 230)
+- name: circle-half-plane-cluster-sequence-with-segment-point
+  ledger_ids:
+  - R2-I-arcs-rothberger#12
+  description: 'Y_{D,z}(S^1): Y_D(S^1) with a point z of the half-plane whose neighbourhoods contain all but finitely many points of a boundary
+    segment B.'
+  section: I (line 230)
+- name: two-ended-quadrant
+  ledger_ids:
+  - R2-L-weak-separation#0
+  description: 'Q: the quadrant [0,inf)^2 with two ends c (x -> inf) and r (y -> inf).'
+  section: L "Q" (line 60)
+- name: walled-two-ended-quadrant
+  ledger_ids:
+  - R2-L-weak-separation#1
+  description: 'W: the walled quadrant (ends c and r whose neighbourhoods avoid thick vertical, resp. horizontal, walls).'
+  section: L "W" (line 102)
+- name: spine-of-two-ended-quadrants
+  ledger_ids:
+  - R2-L-weak-separation#7
+  description: 'Z: copies Q_k of the two-ended quadrant attached at 1/k to [0,1], shrinking to 0.'
+  section: L "Z" (line 131)
+- name: cocountable-column-space
+  ledger_ids:
+  - R2-L-weak-separation#11
+  description: 'Y: an uncountable cocountable space F with an isolated column converging to each point.'
+  section: L "Y" (line 149)
+- name: psi-two-limit
+  ledger_ids:
+  - R2-L-weak-separation#13
+  description: 'Psi_2: columns and rows with private points and own limits, plus limits c and r.'
+  section: L "Psi_2" (line 283)
+- name: upper-topology-lex-direct-sum-omega-one-z
+  ledger_ids:
+  - R2-L-weak-separation#22
+  description: Upper topology on the lexicographically ordered direct sum of omega_1 copies of Z (countable sets are bounded below).
+  section: L "Indiscrete products and two small examples" (line 214)
+- name: sum-of-indiscrete-spaces-of-all-finite-sizes
+  ledger_ids:
+  - R2-L-weak-separation#23
+  description: Disjoint sum of indiscrete spaces of sizes 1, 2, 3, ... (countable sum).
+  section: L (line 214)
+- name: khalimsky-hedgehog-omega-one
+  ledger_ids:
+  - R2-M-strongly-connected#1
+  description: 'H_{omega_1}: aleph_1 Khalimsky rays joined at a point c whose neighbourhoods contain a tail of every ray.'
+  section: M section 1b (line 71)
+- name: khalimsky-baire-tree
+  ledger_ids:
+  - R2-M-strongly-connected#2
+  description: 'T_B: Khalimsky graph space of a degree-3 tree coding omega^{<omega} with the Baire space of branches attached.'
+  section: M section 1c (line 103)
+- name: beta-n-with-open-point-over-two-ultrafilters
+  ledger_ids:
+  - R2-M-strongly-connected#10
+  description: beta N with an added open point r lying in every neighbourhood of two free ultrafilters p, q.
+  section: M section 7 (line 216/227)
+- name: countable-dense-extension-bing-example-h
+  ledger_ids:
+  - R2-N-tightness-networks#0
+  description: 'X(Z): bing-example-h Z plus a countable set D of isolated points, open sets V u E with E cofinite in D when V is nonempty.'
+  section: N section N1a (line 13)
+- name: long-rational-ray
+  ledger_ids:
+  - R2-N-tightness-networks#10
+  description: omega_1 x ([0,1) cap Q) in the lexicographic order topology.
+  section: N section N4b (line 169)
+- name: khalimsky-fan
+  ledger_ids:
+  - R2-N-tightness-networks#19
+  description: Countably many Khalimsky rays converging to a common point, with sequential-fan neighbourhoods.
+  section: N section N9 (line 302)
+- name: poincare-homology-sphere-minus-open-ball
+  ledger_ids:
+  - R2-N-tightness-networks#20
+  description: Poincare homology sphere minus an open ball (pi_1 the binary icosahedral group).
+  section: N section N10a (line 334)
+- name: infinite-real-projective-space
+  ledger_ids:
+  - R2-N-tightness-networks#21
+  description: RP^infinity.
+  section: N section N10b (line 348)
+- name: countable-wedge-moore-spaces-z2-2
+  ledger_ids:
+  - R2-N-tightness-networks#23
+  description: Countable CW wedge of Moore spaces M(Z/2,2) = S^2 u_2 e^3.
+  section: N section N10c (line 359)
+transfer_gaps:
+- operator: product
+  property: pseudonormal
+  count: 3
+- operator: product
+  property: sigma-locally-finite-k-network
+  count: 3
+- operator: product
+  property: semimetrizable
+  count: 3
+- operator: wedge
+  property: has-isolated-point
+  count: 3
+- operator: wedge
+  property: simply-connected
+  count: 3
+- operator: product
+  property: limit-point-compact
+  count: 2
+- operator: wedge
+  property: contractible
+  count: 2
+- operator: product
+  property: gdelta-diagonal
+  count: 2
+- operator: uniform-cone
+  property: markov-menger
+  count: 1
+- operator: uniform-cone
+  property: menger
+  count: 1
+- operator: uniform-cone
+  property: sigma-relatively-compact
+  count: 1
+- operator: closed-extension
+  property: markov-menger
+  count: 1
+- operator: closed-extension
+  property: markov-rothberger
+  count: 1
+- operator: closed-extension
+  property: menger
+  count: 1
+- operator: closed-extension
+  property: rothberger
+  count: 1
+- operator: closed-extension
+  property: sigma-relatively-compact
+  count: 1
+- operator: closed-extension
+  property: strategically-rothberger
+  count: 1
+- operator: product
+  property: markov-menger
+  count: 1
+- operator: product
+  property: sigma-relatively-compact
+  count: 1
+- operator: product
+  property: k2-hausdorff
+  count: 1
+- operator: product
+  property: weak-hausdorff
+  count: 1
+- operator: sum
+  property: k2-hausdorff
+  count: 1
+- operator: sum
+  property: weak-hausdorff
+  count: 1
+- operator: sum
+  property: locally-orderable
+  count: 1
+- operator: sum
+  property: moore-space
+  count: 1
+- operator: sum
+  property: open-path-components
+  count: 1
+- operator: wedge
+  property: acyclic
+  count: 1
+- operator: wedge
+  property: aspherical
+  count: 1
+- operator: wedge
+  property: baire
+  count: 1
+- operator: product
+  property: developable
+  count: 1
+- operator: product
+  property: symmetrizable
+  count: 1
+- operator: sum
+  property: developable
+  count: 1
+- operator: sum
+  property: sigma-locally-finite-k-network
+  count: 1
+- operator: product
+  property: cgwh
+  count: 1
+- operator: one-point-compactification
+  property: k1-hausdorff
+  count: 1
+- operator: one-point-compactification
+  property: k2-hausdorff
+  count: 1
+- operator: one-point-compactification
+  property: locally-arc-connected
+  count: 1
+- operator: one-point-compactification
+  property: locally-embedded-arc-connected
+  count: 1
+- operator: one-point-compactification
+  property: locally-path-connected
+  count: 1
+- operator: product
+  property: quasi-sober
+  count: 1
+- operator: sum
+  property: hereditarily-collectionwise-normal
+  count: 1
+- operator: sum
+  property: k-omega-1-space
+  count: 1
+- operator: sum
+  property: k1-space
+  count: 1
+- operator: open-extension
+  property: countable-pi-weight
+  count: 1
+- operator: open-extension
+  property: sigma-locally-finite-k-network
+  count: 1
+- operator: cofinite-point
+  property: k2-hausdorff
+  count: 1
+- operator: cofinite-point
+  property: weak-hausdorff
+  count: 1
+theorems:
+  records_to_add:
+  - record: cech-complete-hemicompact-implies-weakly-locally-compact
+    status: needs-record
+    kind: implication
+    hypotheses:
+    - cech-complete
+    - hemicompact
+    conclusion: weakly-locally-compact
+    covers:
+    - A-cech-hemicompact#0
+    statement: Every Čech complete hemicompact space is weakly locally compact (hence locally compact, locally relatively compact, core-compact
+      and σ-locally compact), via point-countable type.
+    check: confirmed
+    related_existing:
+    - first-countable-hemicompact-implies-weakly-locally-compact
+  - record: hemicompact-w-space-implies-weakly-locally-compact
+    status: needs-record
+    kind: implication
+    hypotheses:
+    - hemicompact
+    - w-space
+    conclusion: weakly-locally-compact
+    covers:
+    - A-cech-hemicompact#1
+    statement: Every hemicompact W-space is weakly locally compact (no separation axiom needed); generalises the first countable case.
+    check: confirmed
+    related_existing:
+    - first-countable-hemicompact-implies-weakly-locally-compact
+  - record: regular-k-omega-1-space-implies-hemicompact
+    status: needs-record
+    kind: implication
+    hypotheses:
+    - k-omega-1-space
+    - regular
+    conclusion: hemicompact
+    covers:
+    - A-cech-hemicompact#2
+    statement: Every regular k_{ω,1}-space is hemicompact (pass to the Kolmogorov quotient).
+    check: confirmed
+    related_existing:
+    - k-omega-1-space-t1-implies-hemicompact
+  - record: k-omega-3-space-implies-t2
+    status: needs-record
+    kind: implication
+    hypotheses:
+    - k-omega-3-space
+    conclusion: t2
+    covers:
+    - A-cech-hemicompact#3
+    statement: Every k_{ω,3}-space is Hausdorff (indeed normal).
+    check: confirmed
+  - record: sequential-t2-implies-strongly-kc
+    status: needs-record
+    kind: implication
+    hypotheses:
+    - sequential
+    - t2
+    conclusion: strongly-kc
+    covers:
+    - A-cech-hemicompact#4
+    - A-cech-hemicompact#5
+    statement: Every sequential Hausdorff space is strongly KC.
+    check: confirmed
+  - record: core-compact-lindelof-implies-sigma-relatively-compact
+    status: needs-record
+    kind: implication
+    hypotheses:
+    - core-compact
+    - lindelof
+    conclusion: sigma-relatively-compact
+    covers:
+    - E-menger#0
+    statement: A Lindelöf core-compact space is σ-relatively compact (each point has V ≪ X; take a countable subcover); so menger + core-compact
+      + not σ-rel-compact / not Markov Menger is impossible.
+    check: confirmed
+  - record: regular-gdelta-space-strategically-menger-implies-sigma-compact
+    status: needs-record
+    kind: implication
+    hypotheses:
+    - gdelta-space
+    - regular
+    - strategically-menger
+    conclusion: sigma-compact
+    covers:
+    - E-menger#1
+    statement: A regular strategically Menger space in which closed sets are G_δ is σ-compact (Telgársky / Banakh–Zdomskyy / Aurichi–Dias argument).
+    check: confirmed
+  - record: strategically-rothberger-gdelta-points-implies-countable
+    status: needs-record
+    kind: implication
+    hypotheses:
+    - gdelta-points
+    - strategically-rothberger
+    conclusion: countable
+    covers:
+    - E-menger#2
+    statement: A strategically Rothberger space with G_δ points is countable (Galvin).
+    check: confirmed
+  - record: regular-sigma-relatively-compact-implies-sigma-compact
+    status: needs-record
+    kind: implication
+    hypotheses:
+    - regular
+    - sigma-relatively-compact
+    conclusion: sigma-compact
+    covers:
+    - E-menger#3
+    statement: In a regular space bounded sets have compact closure, so σ-relatively compact regular spaces are σ-compact.
+    check: confirmed
+  - record: quasi-sober-implies-well-filtered
+    status: needs-record
+    kind: implication
+    hypotheses:
+    - quasi-sober
+    conclusion: well-filtered
+    covers:
+    - B-core-compact#0
+    - B-core-compact#1
+    - B-core-compact#2
+    - B-core-compact#3
+    - B-core-compact#4
+    - F-compact-open-basis#9
+    statement: Quasi-sober spaces are well-filtered (pass to the T0 quotient, which is sober).
+    check: confirmed
+  - record: gdelta-diagonal-t2-implies-strongly-kc
+    status: needs-record
+    kind: implication
+    hypotheses:
+    - gdelta-diagonal
+    - t2
+    conclusion: strongly-kc
+    covers:
+    - G-lpc-gdelta#3
+    statement: 'Chaber: countably compact + G_delta-diagonal implies compact, so Hausdorff + G_delta-diagonal implies strongly KC; each listed
+      third (with T1 from the diagonal) implies T2'
+    check: confirmed
+  - record: gdelta-diagonal-k2-space-implies-sequential
+    status: needs-record
+    kind: implication
+    hypotheses:
+    - gdelta-diagonal
+    - k2-space
+    conclusion: sequential
+    covers:
+    - G-lpc-gdelta#4
+    statement: A k2-space with a G_delta-diagonal is sequential (maps from compact Hausdorff spaces factor through compact metric spaces); covers
+      k3 and CGWH and countable tightness
+    check: confirmed
+  - record: countable-spread-sigma-locally-finite-network-implies-hereditarily-separable
+    status: needs-record
+    kind: implication
+    hypotheses:
+    - countable-spread
+    - sigma-locally-finite-network
+    conclusion: hereditarily-separable
+    covers:
+    - G-lpc-gdelta#6
+    statement: Countable spread makes every locally finite family of nonempty sets countable, so a sigma-locally finite network is a countable
+      network
+    check: confirmed
+  - record: countable-spread-locally-countable-implies-hereditarily-separable
+    status: needs-record
+    kind: implication
+    hypotheses:
+    - countable-spread
+    - locally-countable
+    conclusion: hereditarily-separable
+    covers:
+    - G-lpc-gdelta#7
+    statement: A locally countable space of countable spread is hereditarily separable (uncountable left-separated subspace yields uncountable
+      discrete one)
+    check: repaired
+    note: Choose alpha_xi > sup(union f(alpha_eta) and alpha_eta) so that alpha_eta < alpha_xi is guaranteed.
+  - record: ccc-hereditarily-paracompact-implies-countable-spread
+    status: needs-record
+    kind: implication
+    hypotheses:
+    - countable-chain-condition
+    - hereditarily-paracompact
+    conclusion: countable-spread
+    covers:
+    - G-lpc-gdelta#8
+    statement: ccc + every open subspace paracompact implies countable spread (locally finite open families in ccc spaces are countable)
+    check: confirmed
+  - record: c-space-implies-basically-disconnected
+    status: needs-record
+    kind: implication
+    hypotheses:
+    - c-space
+    conclusion: basically-disconnected
+    covers:
+    - F-compact-open-basis#0
+    - F-compact-open-basis#1
+    - F-compact-open-basis#2
+    statement: In a C-space every cozero set is clopen, so C-spaces are basically disconnected.
+    check: confirmed
+  - record: scott-implies-basically-disconnected
+    status: needs-record
+    kind: implication
+    hypotheses:
+    - scott
+    conclusion: basically-disconnected
+    covers:
+    - F-compact-open-basis#3
+    - F-compact-open-basis#4
+    statement: Scott-topologised spaces are basically disconnected (cozero sets are clopen).
+    check: confirmed
+  - record: scott-implies-open-components
+    status: needs-record
+    kind: implication
+    hypotheses:
+    - scott
+    conclusion: open-components
+    covers:
+    - F-compact-open-basis#6
+    statement: The components of a Scott-topologised space are its order components, which are open.
+    check: confirmed
+  - record: c-space-implies-locally-connected
+    status: needs-record
+    kind: implication
+    hypotheses:
+    - c-space
+    conclusion: locally-connected
+    covers:
+    - F-compact-open-basis#5
+    - F-compact-open-basis#8
+    statement: In a C-space the connected sets up(y) form neighbourhood bases, so C-spaces are locally connected.
+    check: confirmed
+  - record: compact-open-basis-k2-hausdorff-locally-hausdorff-implies-t2
+    status: needs-record
+    kind: implication
+    hypotheses:
+    - compact-open-basis
+    - k2-hausdorff
+    - locally-hausdorff
+    conclusion: t2
+    covers:
+    - F-compact-open-basis#18
+    statement: A k2-Hausdorff space in which every point has a compact Hausdorff neighbourhood is Hausdorff; so cob + k2H + locally Hausdorff
+      implies T2 and zero-dimensional.
+    check: confirmed
+  - record: paracompact-t2-implies-dieudonne-complete
+    status: needs-record
+    kind: implication
+    hypotheses:
+    - paracompact
+    - t2
+    conclusion: dieudonne-complete
+    covers:
+    - C-dieudonne-realcompact#0
+    - C-dieudonne-realcompact#1
+    statement: Paracompact Hausdorff spaces are Dieudonné complete (via normal paracompact => fully T4, then Theorem A); covers metrizable, strongly
+      paracompact + T2-type, regular + sigma-locally-finite base.
+    check: confirmed
+    related_existing:
+    - paracompact-t2-implies-normal
+  - record: semimetrizable-implies-subparacompact
+    status: needs-record
+    kind: implication
+    hypotheses:
+    - semimetrizable
+    conclusion: subparacompact
+    covers:
+    - C-dieudonne-realcompact#2
+    statement: Semimetrizable spaces are semi-stratifiable, hence every open cover has a sigma-discrete closed refinement, hence subparacompact.
+    check: confirmed
+  - record: hereditarily-realcompact-implies-strongly-kc
+    status: needs-record
+    kind: implication
+    hypotheses:
+    - hereditarily-realcompact
+    conclusion: strongly-kc
+    covers:
+    - C-dieudonne-realcompact#7
+    statement: 'Hereditarily realcompact spaces are strongly KC: countably compact subspaces are compact, and the space is Hausdorff.'
+    check: confirmed
+  - record: basically-disconnected-completely-regular-implies-zero-dimensional
+    status: needs-record
+    kind: implication
+    hypotheses:
+    - basically-disconnected
+    - completely-regular
+    conclusion: zero-dimensional
+    covers:
+    - C-dieudonne-realcompact#16
+    - C-dieudonne-realcompact#17
+    - C-dieudonne-realcompact#18
+    statement: Completely regular basically disconnected spaces are zero-dimensional.
+    check: confirmed
+    related_existing:
+    - completely-regular-less-than-continuum-implies-zero-dimensional
+    - completely-regular-strongly-zero-dimensional-implies-zero-dimensional
+    - countable-completely-regular-implies-zero-dimensional
+  - record: semimetrizable-normal-implies-perfectly-normal
+    status: needs-record
+    kind: implication
+    hypotheses:
+    - normal
+    - semimetrizable
+    conclusion: perfectly-normal
+    covers:
+    - D-generalized-metric#0
+    - D-generalized-metric#2
+    statement: Semimetrizable normal spaces are perfectly normal (semimetrizable spaces are semi-stratifiable, so closed sets are G-delta).
+    check: confirmed
+    related_existing:
+    - normal-gdelta-space-implies-perfectly-normal
+    note: 'related: normal-gdelta-space-implies-perfectly-normal; needs "semimetrizable implies gdelta-space" (closed sets are G-delta)'
+  - record: semimetrizable-collectionwise-normal-implies-paracompact
+    status: needs-record
+    kind: implication
+    hypotheses:
+    - collectionwise-normal
+    - semimetrizable
+    conclusion: paracompact
+    covers:
+    - C-dieudonne-realcompact#3
+    - D-generalized-metric#1
+    - D-generalized-metric#2
+    statement: Collectionwise normal semimetrizable spaces are paracompact (semi-stratifiable implies subparacompact; CWN + subparacompact + T1
+      implies paracompact).
+    check: repaired
+    note: stated twice in the ledger (C-dieudonne-realcompact#3 and D-generalized-metric#1); also the first item of the T-D shared-result chain;
+      the D#1 note says "semi-stratifiable implies subparacompact; CWN + subparacompact + T1 implies paracompact", so C#2 (semimetrizable implies
+      subparacompact) is the natural first record
+  - record: frechet-urysohn-t2-symmetrizable-implies-semimetrizable
+    status: needs-record
+    kind: implication
+    hypotheses:
+    - frechet-urysohn
+    - symmetrizable
+    - t2
+    conclusion: semimetrizable
+    covers:
+    - D-generalized-metric#4
+    statement: Hausdorff symmetrizable Frechet-Urysohn spaces are semimetrizable.
+    check: confirmed
+  - record: embeds-in-w-group-separable-implies-pseudometrizable
+    status: needs-record
+    kind: implication
+    hypotheses:
+    - embeds-in-w-group
+    - separable
+    conclusion: pseudometrizable
+    covers:
+    - D-generalized-metric#5
+    statement: Separable subspaces of topological W-groups are pseudometrizable (countable W-spaces are first countable; closure of a first countable
+      subgroup is first countable).
+    check: repaired
+    note: non-T0 Birkhoff-Kakutani cited; repaired via the T0 quotient G/cl{e} and the recorded first-countable-t0-admits-group-implies-metrizable
+  - record: well-based-gdelta-points-implies-first-countable
+    status: needs-record
+    kind: implication
+    hypotheses:
+    - gdelta-points
+    - well-based
+    conclusion: first-countable
+    covers:
+    - D-generalized-metric#7
+    statement: A well-based space with G-delta points is first countable.
+    check: confirmed
+    related_existing:
+    - well-based-countable-tightness-implies-first-countable
+  - record: rationally-acyclic-implies-path-connected
+    status: needs-record
+    kind: implication
+    hypotheses:
+    - rationally-acyclic
+    conclusion: path-connected
+    covers:
+    - H-homotopy#0
+    statement: Rationally acyclic (and acyclic) spaces are path connected; with the recorded path-connected => sigma-connected and => open path
+      components this kills rationally-acyclic + not-sigma-connected and + not-open-path-components.
+    check: confirmed
+  - record: finitely-generated-homology-implies-open-components
+    status: needs-record
+    kind: implication
+    hypotheses:
+    - finitely-generated-homology
+    conclusion: open-components
+    covers:
+    - H-homotopy#7
+    - H-homotopy#8
+    statement: 'Finitely generated H_0 gives finitely many path components, hence finitely many (clopen) components: open components.'
+    check: confirmed
+  - record: basically-disconnected-connected-implies-strongly-connected
+    status: needs-record
+    kind: implication
+    hypotheses:
+    - basically-disconnected
+    - connected
+    conclusion: strongly-connected
+    covers:
+    - H-homotopy#11
+    statement: A connected basically disconnected space is strongly connected (hence pseudocompact).
+    check: confirmed
+    related_existing:
+    - connected-countable-implies-strongly-connected
+    - connected-less-than-continuum-implies-strongly-connected
+    - connected-rothberger-implies-strongly-connected
+  - record: f-space-path-connected-implies-strongly-connected
+    status: needs-record
+    kind: implication
+    hypotheses:
+    - f-space
+    - path-connected
+    conclusion: strongly-connected
+    covers:
+    - H-homotopy#12
+    statement: In an F-space every real function is constant on path components; so a path-connected F-space is strongly connected (hence pseudocompact).
+    check: confirmed
+    related_existing:
+    - biconnected-path-connected-implies-strongly-connected
+    - path-connected-scattered-implies-strongly-connected
+  - record: unique-sequential-limits-cardinality-less-than-c-implies-totally-path-disconnected
+    status: needs-record
+    kind: implication
+    hypotheses:
+    - cardinality-less-than-c
+    - unique-sequential-limits
+    conclusion: totally-path-disconnected
+    covers:
+    - H-homotopy#20
+    - H-homotopy#21
+    statement: In a US space the coincidence relation of a path is closed, so a nonconstant path forces at least c points.
+    check: confirmed
+    related_existing:
+    - biconnected-unique-sequential-limits-implies-totally-path-disconnected
+    - t2-cardinality-less-than-c-implies-totally-path-disconnected
+  - record: weak-hausdorff-cardinality-less-than-c-implies-totally-path-disconnected
+    status: needs-record
+    kind: implication
+    hypotheses:
+    - cardinality-less-than-c
+    - weak-hausdorff
+    conclusion: totally-path-disconnected
+    covers:
+    - H-homotopy#22
+    statement: In a weak Hausdorff space path images are compact Hausdorff, so a nonconstant path forces at least c points.
+    check: confirmed
+    related_existing:
+    - t2-cardinality-less-than-c-implies-totally-path-disconnected
+  - record: lindelof-locally-relatively-compact-implies-strongly-paracompact
+    status: needs-record
+    kind: implication
+    hypotheses:
+    - lindelof
+    - locally-relatively-compact
+    conclusion: strongly-paracompact
+    covers:
+    - R2-J-locally-relatively-compact#0
+    - R2-J-locally-relatively-compact#1
+    - R2-J-locally-relatively-compact#2
+    - R2-J-locally-relatively-compact#3
+    - R2-J-locally-relatively-compact#4
+    statement: An LRC Lindelof space is strongly paracompact.
+    check: confirmed
+  - record: completely-normal-core-compact-implies-weakly-locally-compact
+    status: needs-record
+    kind: implication
+    hypotheses:
+    - completely-normal
+    - core-compact
+    conclusion: weakly-locally-compact
+    covers:
+    - R2-Q-core-compact-normal#1
+    statement: Completely normal core-compact spaces are weakly locally compact (point closures are chains; closure of O lies in U ∪ cl{a}; add
+      a lower bound m from cl{a} outside V1).
+    check: confirmed
+  - record: core-compact-shrinking-implies-locally-relatively-compact
+    status: needs-record
+    kind: implication
+    hypotheses:
+    - core-compact
+    - shrinking
+    conclusion: locally-relatively-compact
+    covers:
+    - R2-Q-core-compact-normal#2
+    - R2-Q-core-compact-normal#4
+    statement: Shrink the cover by way-below-X opens; the closures are compact.
+    check: confirmed
+  - record: core-compact-paracompact-implies-locally-relatively-compact
+    status: needs-record
+    kind: implication
+    hypotheses:
+    - core-compact
+    - paracompact
+    conclusion: locally-relatively-compact
+    covers:
+    - R2-Q-core-compact-normal#3
+    statement: 'Locally finite refinement of the way-below-X cover: the closure of a neighbourhood meeting finitely many members is closed in
+      a finite union of sets way below X, hence compact.'
+    check: confirmed
+  - record: core-compact-hereditarily-paracompact-implies-locally-compact
+    status: needs-record
+    kind: implication
+    hypotheses:
+    - core-compact
+    - hereditarily-paracompact
+    conclusion: locally-compact
+    covers:
+    - R2-Q-core-compact-normal#5
+    statement: Apply the paracompact argument inside each open subspace U to get a compact neighbourhood inside U.
+    check: confirmed
+    related_existing:
+    - sober-core-compact-implies-locally-compact
+    - well-filtered-core-compact-implies-locally-compact
+  - record: locally-pseudometrizable-weakly-locally-compact-implies-baire
+    status: needs-record
+    kind: implication
+    hypotheses:
+    - locally-pseudometrizable
+    - weakly-locally-compact
+    conclusion: baire
+    covers:
+    - R2-K-locally-metrizable#3
+    - R2-K-locally-metrizable#4
+    statement: Every weakly locally compact space in which each point has an open regular neighbourhood (e.g. locally pseudometrizable) is Baire.
+    check: confirmed
+    related_existing:
+    - regular-weakly-locally-compact-implies-baire
+  - record: k-omega-1-space-locally-pseudometrizable-implies-baire
+    status: needs-record
+    kind: implication
+    hypotheses:
+    - k-omega-1-space
+    - locally-pseudometrizable
+    conclusion: baire
+    covers:
+    - R2-K-locally-metrizable#5
+    statement: First countable T1 k_omega1-spaces are weakly locally compact (pass to the Kolmogorov quotient for pseudometrizable), so Theorem
+      B applies.
+    check: confirmed
+  - record: collectionwise-normal-developable-implies-sigma-locally-finite-base
+    status: needs-record
+    kind: implication
+    hypotheses:
+    - collectionwise-normal
+    - developable
+    conclusion: sigma-locally-finite-base
+    covers:
+    - R2-K-locally-metrizable#14
+    - R2-K-locally-metrizable#15
+    statement: Every developable collectionwise normal space has a sigma-discrete base (Bing's argument, no T1 needed).
+    check: confirmed
+    note: the recorded general theorem gives a sigma-discrete base; the implication record needs "sigma-discrete base implies sigma-locally-finite
+      base" (not recorded) and then also covers K#15 via the recorded sigma-locally-finite-base-implies-sigma-locally-finite-k-network
+    existing_general: collectionwise-normal-development-sigma-discrete-base
+  - record: arc-connected-rothberger-weak-hausdorff-implies-subsingleton
+    status: needs-record
+    kind: implication
+    hypotheses:
+    - arc-connected
+    - rothberger
+    - weak-hausdorff
+    conclusion: ~nondegenerate
+    covers:
+    - R2-I-arcs-rothberger#0
+    statement: An arc connected Rothberger weak Hausdorff space has at most one point (injective paths are closed embeddings; closed subspaces
+      of Rothberger spaces are Rothberger; [0,1] is not).
+    check: confirmed
+  - record: arc-connected-locally-countable-implies-subsingleton
+    status: needs-record
+    kind: implication
+    hypotheses:
+    - arc-connected
+    - locally-countable
+    conclusion: ~nondegenerate
+    covers:
+    - R2-I-arcs-rothberger#3
+    - R2-I-arcs-rothberger#4
+    - R2-I-arcs-rothberger#5
+    - R2-I-arcs-rothberger#6
+    - R2-I-arcs-rothberger#7
+    statement: An arc connected space with a point having a countable neighbourhood has at most one point.
+    check: confirmed
+  - record: connected-strongly-paracompact-implies-lindelof
+    status: needs-record
+    kind: implication
+    hypotheses:
+    - connected
+    - strongly-paracompact
+    conclusion: lindelof
+    covers:
+    - R2-M-strongly-connected#0
+    statement: Every connected strongly paracompact space is Lindelöf (star-finite covers of connected spaces are countable).
+    check: confirmed
+  - record: shrinking-strongly-connected-implies-compact
+    status: needs-record
+    kind: implication
+    hypotheses:
+    - shrinking
+    - strongly-connected
+    conclusion: compact
+    covers:
+    - R2-M-strongly-connected#3
+    statement: A nonempty strongly connected shrinking space has a point whose only neighbourhood is the whole space; in particular it is compact
+      and a k_{omega,1}-space.
+    check: confirmed
+  - record: normal-strongly-connected-implies-ultranormal
+    status: needs-record
+    kind: implication
+    hypotheses:
+    - normal
+    - strongly-connected
+    conclusion: ultranormal
+    covers:
+    - R2-M-strongly-connected#6
+    statement: A normal strongly connected space is ultraconnected (Urysohn needs no T1), hence ultranormal.
+    check: confirmed
+    related_existing:
+    - normal-strongly-connected-implies-ultraconnected
+    - normal-strongly-zero-dimensional-implies-ultranormal
+    note: 'recorded normal-strongly-connected-implies-ultraconnected gives ultraconnected; the missing step is ultraconnected implies ultranormal
+      (trivial: two disjoint closed sets, one is empty)'
+  - record: ccc-hereditarily-collectionwise-normal-implies-countable-spread
+    status: needs-record
+    kind: implication
+    hypotheses:
+    - countable-chain-condition
+    - hereditarily-collectionwise-normal
+    conclusion: countable-spread
+    covers:
+    - R2-M-strongly-connected#8
+    statement: If every open subspace is collectionwise normal, each discrete subspace D yields |D| disjoint nonempty open sets; so ccc (hence
+      separable or countable pi-weight) gives countable spread.
+    check: confirmed
+    note: 'G-lpc-gdelta#8 (ccc, hereditarily paracompact) is a separate record: no recorded implication gives hereditarily paracompact implies
+      hereditarily collectionwise normal in the needed generality'
+  - record: compact-open-basis-quasi-sober-implies-strongly-choquet
+    status: needs-record
+    kind: implication
+    hypotheses:
+    - compact-open-basis
+    - quasi-sober
+    conclusion: strongly-choquet
+    covers:
+    - R2-M-strongly-connected#13
+    statement: A quasi-sober space with a base of compact open sets is strongly Choquet (so every spectral space is).
+    check: confirmed
+  - record: scott-implies-k1-space
+    status: needs-record
+    kind: implication
+    hypotheses:
+    - scott
+    conclusion: k1-space
+    covers:
+    - R2-M-strongly-connected#14
+    statement: Every space with the Scott topology of its specialisation preorder is a k1-space.
+    check: confirmed
+  - record: c-space-implies-open-path-components
+    status: needs-record
+    kind: implication
+    hypotheses:
+    - c-space
+    conclusion: open-path-components
+    covers:
+    - F-compact-open-basis#7
+    - R2-M-strongly-connected#16
+    statement: In a C-space each point has a neighbourhood inside a path-connected principal upper set, so path components are open (B-spaces
+      are C-spaces).
+    check: confirmed
+  - record: hereditarily-lindelof-no-nontrivial-convergent-sequence-implies-anticompact
+    status: needs-record
+    kind: implication
+    hypotheses:
+    - ~has-nontrivial-convergent-sequence
+    - hereditarily-lindelof
+    conclusion: anticompact
+    covers:
+    - R2-N-tightness-networks#4
+    statement: A space with no nontrivial convergent sequence whose compact subspaces are hereditarily Lindelof is anticompact
+    check: confirmed
+    related_existing:
+    - first-countable-not-has-nontrivial-convergent-sequence-implies-anticompact
+    - sequentially-discrete-hereditarily-lindelof-implies-anticompact
+  - record: sigma-locally-finite-network-no-nontrivial-convergent-sequence-implies-anticompact
+    status: needs-record
+    kind: implication
+    hypotheses:
+    - ~has-nontrivial-convergent-sequence
+    - sigma-locally-finite-network
+    conclusion: anticompact
+    covers:
+    - R2-N-tightness-networks#16
+    - R2-N-tightness-networks#5
+    statement: Compact subspaces of a space with a sigma-locally finite network have countable networks, so Theorem N2 applies
+    check: confirmed
+    related_existing:
+    - first-countable-not-has-nontrivial-convergent-sequence-implies-anticompact
+  - record: locally-countable-no-nontrivial-convergent-sequence-implies-anticompact
+    status: needs-record
+    kind: implication
+    hypotheses:
+    - ~has-nontrivial-convergent-sequence
+    - locally-countable
+    conclusion: anticompact
+    covers:
+    - R2-N-tightness-networks#6
+    statement: Compact subsets of a locally countable space are countable, so Theorem N2 applies
+    check: confirmed
+    related_existing:
+    - first-countable-not-has-nontrivial-convergent-sequence-implies-anticompact
+  - record: locally-countable-paracompact-implies-sigma-locally-finite-network
+    status: needs-record
+    kind: implication
+    hypotheses:
+    - locally-countable
+    - paracompact
+    conclusion: sigma-locally-finite-network
+    covers:
+    - R2-N-tightness-networks#8
+    - R2-N-tightness-networks#9
+    statement: A locally countable paracompact space has a sigma-locally finite network of singletons
+    check: confirmed
+  - record: locally-countable-countable-spread-implies-cardinality-at-most-c
+    status: needs-record
+    kind: implication
+    hypotheses:
+    - countable-spread
+    - locally-countable
+    conclusion: cardinality-at-most-c
+    covers:
+    - R2-N-tightness-networks#14
+    statement: A locally countable space of countable spread has at most aleph_1 points
+    check: confirmed
+  corollaries:
+  - ledger_id: A-cech-hemicompact#5
+    statement: Every proximal T0 space is strongly KC (Hausdorff and Fréchet–Urysohn).
+    literals:
+    - proximal
+    - ~strongly-kc
+    - t0
+    follows_from:
+    - A-cech-hemicompact#4
+    via_recorded:
+    - proximal-implies-w-space
+    - w-space-implies-frechet-urysohn
+    - frechet-urysohn-implies-sequential
+    - proximal-implies-completely-regular
+    - completely-regular-t0-implies-functionally-hausdorff
+    - functionally-hausdorff-implies-urysohn
+    - urysohn-implies-t2
+    needs_own_record: false
+  - ledger_id: B-core-compact#0
+    statement: A quasi-sober core-compact space is locally compact (Kolmogorov quotient + Hofmann–Lawson for sober spaces).
+    literals:
+    - core-compact
+    - ~locally-compact
+    - quasi-sober
+    follows_from:
+    - F-compact-open-basis#9
+    via_recorded:
+    - well-filtered-core-compact-implies-locally-compact
+    needs_own_record: false
+  - ledger_id: B-core-compact#1
+    statement: Quasi-sober core-compact spaces are locally compact, hence weakly locally compact.
+    literals:
+    - core-compact
+    - quasi-sober
+    - ~weakly-locally-compact
+    follows_from:
+    - F-compact-open-basis#9
+    via_recorded:
+    - locally-compact-implies-weakly-locally-compact
+    - well-filtered-core-compact-implies-locally-compact
+    needs_own_record: false
+  - ledger_id: B-core-compact#2
+    statement: A quasi-sober locally compact space is Baire (its Kolmogorov quotient is sober, hence well-filtered, and locally compact).
+    literals:
+    - ~baire
+    - locally-compact
+    - quasi-sober
+    follows_from:
+    - F-compact-open-basis#9
+    via_recorded:
+    - locally-compact-well-filtered-implies-baire
+    needs_own_record: false
+  - ledger_id: B-core-compact#3
+    statement: A quasi-sober core-compact space is locally compact, hence Baire.
+    literals:
+    - ~baire
+    - core-compact
+    - quasi-sober
+    follows_from:
+    - F-compact-open-basis#9
+    via_recorded:
+    - locally-compact-well-filtered-implies-baire
+    - well-filtered-core-compact-implies-locally-compact
+    needs_own_record: false
+  - ledger_id: B-core-compact#4
+    statement: A space with a basis of compact open sets is locally compact; quasi-sober locally compact spaces are Baire.
+    literals:
+    - ~baire
+    - compact-open-basis
+    - quasi-sober
+    follows_from:
+    - F-compact-open-basis#9
+    via_recorded:
+    - compact-open-basis-implies-locally-compact
+    - locally-compact-well-filtered-implies-baire
+    needs_own_record: false
+  - ledger_id: C-dieudonne-realcompact#0
+    statement: Every T1 (indeed R0) fully T4 space is Dieudonné complete (the open-cover uniformity is compatible and complete).
+    literals:
+    - ~dieudonne-complete
+    - fully-t4
+    - t1
+    follows_from:
+    - C-dieudonne-realcompact#1
+    via_recorded:
+    - fully-t4-implies-normal
+    - normal-implies-pseudonormal
+    - t1-pseudonormal-implies-regular
+    - t1-implies-t0
+    - fully-t4-implies-paracompact
+    - r1-t0-implies-t2
+    - regular-implies-r1
+    needs_own_record: false
+  - ledger_id: C-dieudonne-realcompact#17
+    statement: Completely regular T0 basically disconnected spaces are zero-dimensional T1, hence totally disconnected (and punctiform).
+    literals:
+    - basically-disconnected
+    - completely-regular
+    - t0
+    - ~totally-disconnected
+    follows_from:
+    - C-dieudonne-realcompact#16
+    via_recorded:
+    - totally-separated-implies-totally-disconnected
+    - zero-dimensional-t0-implies-totally-separated
+    needs_own_record: false
+  - ledger_id: C-dieudonne-realcompact#18
+    statement: Completely regular T0 basically disconnected spaces are punctiform.
+    literals:
+    - basically-disconnected
+    - completely-regular
+    - ~punctiform
+    - t0
+    follows_from:
+    - C-dieudonne-realcompact#16
+    via_recorded:
+    - totally-disconnected-implies-punctiform
+    - totally-separated-implies-totally-disconnected
+    - zero-dimensional-t0-implies-totally-separated
+    needs_own_record: false
+  - ledger_id: C-dieudonne-realcompact#3
+    statement: Collectionwise normal semimetrizable spaces are paracompact Hausdorff (sigma-discrete closed refinement expanded by CWN, then Michael),
+      hence Dieudonné complete.
+    literals:
+    - collectionwise-normal
+    - ~paracompact
+    - semimetrizable
+    follows_from:
+    - D-generalized-metric#1
+    via_recorded: []
+    needs_own_record: false
+  - ledger_id: D-generalized-metric#2
+    statement: Hereditarily collectionwise normal semimetrizable spaces are hereditarily paracompact.
+    literals:
+    - hereditarily-collectionwise-normal
+    - ~hereditarily-paracompact
+    - semimetrizable
+    follows_from:
+    - D-generalized-metric#0
+    - D-generalized-metric#1
+    via_recorded:
+    - hereditarily-collectionwise-normal-implies-collectionwise-normal
+    - collectionwise-normal-implies-normal
+    - paracompact-perfectly-normal-implies-hereditarily-paracompact
+    needs_own_record: false
+  - ledger_id: F-compact-open-basis#0
+    statement: 'Every C-space is the topological sum of its order components, so every cozero set is clopen: C-spaces are F-spaces.'
+    literals:
+    - c-space
+    - ~f-space
+    follows_from:
+    - F-compact-open-basis#1
+    via_recorded:
+    - zero-set-f-space-implies-f-space
+    - basically-disconnected-implies-zero-set-f-space
+    needs_own_record: false
+  - ledger_id: F-compact-open-basis#2
+    statement: In a C-space every cozero set is clopen, hence a zero set, so C-spaces are F-spaces in the zero-set sense.
+    literals:
+    - c-space
+    - ~zero-set-f-space
+    follows_from:
+    - F-compact-open-basis#1
+    via_recorded:
+    - basically-disconnected-implies-zero-set-f-space
+    needs_own_record: false
+  - ledger_id: F-compact-open-basis#3
+    statement: A Scott-topologised space is the sum of its order components, so every cozero set is clopen and the space is an F-space.
+    literals:
+    - ~f-space
+    - scott
+    follows_from:
+    - F-compact-open-basis#4
+    via_recorded:
+    - zero-set-f-space-implies-f-space
+    - basically-disconnected-implies-zero-set-f-space
+    needs_own_record: false
+  - ledger_id: F-compact-open-basis#5
+    statement: The components of a C-space are its order components, which are open.
+    literals:
+    - c-space
+    - ~open-components
+    follows_from:
+    - F-compact-open-basis#8
+    via_recorded:
+    - locally-connected-implies-open-components
+    needs_own_record: false
+  - ledger_id: F-compact-open-basis#7
+    statement: Components of a C-space are clopen, so quasicomponents equal components.
+    literals:
+    - c-space
+    - ~connected-quasicomponents
+    follows_from:
+    - R2-M-strongly-connected#16
+    via_recorded:
+    - open-components-implies-connected-quasicomponents
+    - open-path-components-implies-open-components
+    needs_own_record: false
+  - ledger_id: H-homotopy#20
+    statement: A k2-Hausdorff space with a nonconstant path contains a continuous injective image of a nondegenerate Peano continuum, so has at
+      least c points.
+    literals:
+    - cardinality-less-than-c
+    - k2-hausdorff
+    - ~totally-path-disconnected
+    follows_from:
+    - H-homotopy#21
+    via_recorded:
+    - k2-hausdorff-implies-unique-sequential-limits
+    needs_own_record: false
+  - ledger_id: H-homotopy#8
+    statement: Finitely many components are clopen, so quasicomponents equal components.
+    literals:
+    - ~connected-quasicomponents
+    - finitely-generated-homology
+    follows_from:
+    - H-homotopy#7
+    via_recorded:
+    - open-components-implies-connected-quasicomponents
+    needs_own_record: false
+  - ledger_id: R2-I-arcs-rothberger#4
+    statement: 'Follows: such a space has at most one point.'
+    literals:
+    - arc-connected
+    - locally-countable
+    - ~unique-path-class
+    follows_from:
+    - R2-I-arcs-rothberger#3
+    via_recorded:
+    - simply-connected-implies-unique-path-class
+    - contractible-implies-simply-connected
+    - nonempty-subsingleton-implies-contractible
+    - not-subsingleton-implies-nondegenerate
+    needs_own_record: false
+  - ledger_id: R2-I-arcs-rothberger#5
+    statement: 'Follows: such a space has at most one point.'
+    literals:
+    - arc-connected
+    - ~finite-homeomorphism-group
+    - locally-countable
+    follows_from:
+    - R2-I-arcs-rothberger#3
+    via_recorded:
+    - subsingleton-implies-finite-homeomorphism-group
+    - not-subsingleton-implies-nondegenerate
+    needs_own_record: false
+  - ledger_id: R2-I-arcs-rothberger#6
+    statement: 'Follows: such a space has at most one point.'
+    literals:
+    - arc-connected
+    - ~countable-homeomorphism-group
+    - locally-countable
+    follows_from:
+    - R2-I-arcs-rothberger#3
+    via_recorded:
+    - subsingleton-implies-countable-homeomorphism-group
+    - not-subsingleton-implies-nondegenerate
+    needs_own_record: false
+  - ledger_id: R2-I-arcs-rothberger#7
+    statement: 'Follows: such a space has at most one point.'
+    literals:
+    - ~abelian-homeomorphism-group
+    - arc-connected
+    - locally-countable
+    follows_from:
+    - R2-I-arcs-rothberger#3
+    via_recorded:
+    - subsingleton-implies-abelian-homeomorphism-group
+    - not-subsingleton-implies-nondegenerate
+    needs_own_record: false
+  - ledger_id: R2-J-locally-relatively-compact#0
+    statement: An LRC Lindelof space is strongly paracompact, hence countably metacompact (exhaustion by open sets with compact closures).
+    literals:
+    - ~countably-metacompact
+    - lindelof
+    - locally-relatively-compact
+    follows_from:
+    - R2-J-locally-relatively-compact#3
+    via_recorded:
+    - countably-paracompact-implies-countably-metacompact
+    - paracompact-implies-countably-paracompact
+    - strongly-paracompact-implies-paracompact
+    needs_own_record: false
+  - ledger_id: R2-J-locally-relatively-compact#1
+    statement: An LRC Lindelof space has a star-finite (so point-finite) open refinement of every open cover.
+    literals:
+    - lindelof
+    - locally-relatively-compact
+    - ~metacompact
+    follows_from:
+    - R2-J-locally-relatively-compact#3
+    via_recorded:
+    - paracompact-implies-metacompact
+    - strongly-paracompact-implies-paracompact
+    needs_own_record: false
+  - ledger_id: R2-J-locally-relatively-compact#2
+    statement: An LRC Lindelof space is paracompact.
+    literals:
+    - lindelof
+    - locally-relatively-compact
+    - ~paracompact
+    follows_from:
+    - R2-J-locally-relatively-compact#3
+    via_recorded:
+    - strongly-paracompact-implies-paracompact
+    needs_own_record: false
+  - ledger_id: R2-J-locally-relatively-compact#4
+    statement: An LRC Lindelof space is countably paracompact.
+    literals:
+    - ~countably-paracompact
+    - lindelof
+    - locally-relatively-compact
+    follows_from:
+    - R2-J-locally-relatively-compact#3
+    via_recorded:
+    - paracompact-implies-countably-paracompact
+    - strongly-paracompact-implies-paracompact
+    needs_own_record: false
+  - ledger_id: R2-K-locally-metrizable#15
+    statement: Every developable collectionwise normal space has a sigma-discrete base, which is a sigma-locally finite k-network.
+    literals:
+    - collectionwise-normal
+    - developable
+    - ~sigma-locally-finite-k-network
+    follows_from:
+    - R2-K-locally-metrizable#14
+    via_recorded:
+    - sigma-locally-finite-base-implies-sigma-locally-finite-k-network
+    needs_own_record: false
+  - ledger_id: R2-K-locally-metrizable#4
+    statement: First countable hemicompact spaces are weakly locally compact, so Theorem B applies.
+    literals:
+    - ~baire
+    - hemicompact
+    - locally-pseudometrizable
+    follows_from:
+    - R2-K-locally-metrizable#3
+    via_recorded:
+    - locally-pseudometrizable-implies-first-countable
+    - first-countable-hemicompact-implies-weakly-locally-compact
+    needs_own_record: false
+  - ledger_id: R2-N-tightness-networks#16
+    statement: No nontrivial convergent sequence plus a sigma-LF network gives anticompactness (Theorem N2), hence a sigma-LF k-network
+    literals:
+    - ~has-nontrivial-convergent-sequence
+    - ~sigma-locally-finite-k-network
+    - sigma-locally-finite-network
+    follows_from:
+    - R2-N-tightness-networks#5
+    via_recorded:
+    - anticompact-sigma-locally-finite-network-implies-sigma-locally-finite-k-network
+    needs_own_record: false
+  - ledger_id: R2-N-tightness-networks#9
+    statement: A locally countable strongly paracompact space has a sigma-locally finite network of singletons
+    literals:
+    - locally-countable
+    - ~sigma-locally-finite-network
+    - strongly-paracompact
+    follows_from:
+    - R2-N-tightness-networks#8
+    via_recorded:
+    - strongly-paracompact-implies-paracompact
+    needs_own_record: false
+  - ledger_id: R2-Q-core-compact-normal#4
+    statement: Fully T4 implies paracompact (recorded) and then the paracompact theorem; a direct double point-star refinement proof is also given.
+    literals:
+    - core-compact
+    - fully-t4
+    - ~locally-relatively-compact
+    follows_from:
+    - R2-Q-core-compact-normal#2
+    via_recorded:
+    - fully-t4-implies-normal
+    - fully-t4-implies-paracompact
+    - normal-paracompact-implies-shrinking
+    needs_own_record: false
+  already_recorded:
+  - ledger_id: D-generalized-metric#6
+    statement: Countable W-spaces are first countable.
+    literals:
+    - countable
+    - ~first-countable
+    - w-space
+    existing: null
+    derived_by_recorded:
+    - countable-implies-locally-countable
+    - w-space-locally-countable-implies-first-countable
+    needs_own_record: false
+  - ledger_id: R2-J-locally-relatively-compact#5
+    statement: An LRC Lindelof space is hemicompact (and sigma-locally compact).
+    literals:
+    - ~hemicompact
+    - lindelof
+    - locally-relatively-compact
+    existing: null
+    derived_by_recorded:
+    - locally-relatively-compact-implies-weakly-locally-compact
+    - weakly-locally-compact-sigma-compact-implies-hemicompact
+    - lindelof-weakly-locally-compact-implies-sigma-compact
+    needs_own_record: false
+  - ledger_id: R2-P-k2h-compact-open#0
+    statement: In a KC space with a basis of compact open sets, a compact open neighbourhood of x missing y is closed, so x and y are separated.
+    literals:
+    - compact-open-basis
+    - kc-space
+    - ~t2
+    existing: null
+    derived_by_recorded:
+    - kc-implies-unique-sequential-limits
+    - kc-implies-well-filtered
+    - kc-implies-coherent
+    - compact-open-basis-implies-locally-compact
+    - t1-well-filtered-coherent-locally-compact-implies-t2
+    - unique-sequential-limits-implies-t1
+    needs_own_record: false
+  - ledger_id: R2-P-k2h-compact-open#1
+    statement: 'A KC space in which every point has a neighbourhood base of compact sets is Hausdorff: a compact neighbourhood of x missing y
+      is closed.'
+    literals:
+    - kc-space
+    - locally-compact
+    - ~t2
+    existing: null
+    derived_by_recorded:
+    - kc-implies-unique-sequential-limits
+    - kc-implies-well-filtered
+    - kc-implies-coherent
+    - t1-well-filtered-coherent-locally-compact-implies-t2
+    - unique-sequential-limits-implies-t1
+    needs_own_record: false
+  - ledger_id: R2-I-arcs-rothberger#1
+    statement: 'A space connected by embedded arcs is T1: two distinct points lie in a Hausdorff arc.'
+    literals:
+    - embedded-arc-connected
+    - ~t1
+    existing: embedded-arc-connected-implies-t1
+    derived_by_recorded:
+    - embedded-arc-connected-implies-t1
+    needs_own_record: false
+  duplicates:
+  - - C-dieudonne-realcompact#3
+    - D-generalized-metric#1

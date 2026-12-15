@@ -1,0 +1,14 @@
+problem_id: TBE-OP-10448
+resolution: disproved
+date: "2026-12-14"
+contributor: "David R. MacIver"
+github: DRMacIver
+agent: "Claude Code"
+model: "Claude Opus 5.5"
+lean_declaration: TopologyByExample.OpenProblems.Solutions.CuratedRefutations.Misc.disproved10448
+notes: >-
+  An extremally disconnected Hausdorff space is sequentially discrete. A submetrizable space is
+  Hausdorff, and a compact subspace of a submetrizable space is metrizable, hence hereditarily
+  Lindelöf; a compact hereditarily Lindelöf sequentially discrete space is finite, so the space is
+  anticompact.
+points: 10

@@ -28,6 +28,10 @@ public import TopologyByExample.Spaces.BiconnectedBridgeParacompactProfiles
 public import TopologyByExample.Spaces.BiconnectedBridgeProfiles
 public import TopologyByExample.Spaces.BingPart02
 import TopologyByExample.Spaces.CWManifoldLandmarks
+import TopologyByExample.Spaces.CWThetaProductsCircle
+import TopologyByExample.Spaces.CWWild
+import TopologyByExample.Spaces.CWWildCylinder
+import TopologyByExample.Spaces.CWWildOrbits
 public import TopologyByExample.Spaces.CofiniteChains
 public import TopologyByExample.Spaces.CollapsedBernstein
 public import TopologyByExample.Spaces.CorkscrewDispersionTreeNonUrysohnRudin
@@ -66,6 +70,7 @@ public import TopologyByExample.Spaces.RudinPart04
 public import TopologyByExample.Spaces.SimpleProducts
 public import TopologyByExample.Spaces.SineCurves
 public import TopologyByExample.Spaces.Telophase
+public import TopologyByExample.Spaces.TsabanDSpace
 import TopologyByExample.Theorems.AlexandrovSpaces
 public import TopologyByExample.Theorems.ArcConnectedness
 import TopologyByExample.Theorems.ArcTransfers
@@ -82,9 +87,12 @@ import TopologyByExample.Theorems.CocountableTopology
 import TopologyByExample.Theorems.CofiniteTopology
 import TopologyByExample.Theorems.CoherentOpenUnion
 import TopologyByExample.Theorems.CollectionwiseNormal
+import TopologyByExample.Theorems.CompactAbelian.ProductChars
 import TopologyByExample.Theorems.CompactHausdorffProperties
 import TopologyByExample.Theorems.CompactPathlessCone
 import TopologyByExample.Theorems.CompactnessVariants
+import TopologyByExample.Theorems.CompletelyNormalCoherent
+import TopologyByExample.Theorems.ConeIntegers
 public import TopologyByExample.Theorems.Connectedness
 import TopologyByExample.Theorems.ConnectednessExtremes
 import TopologyByExample.Theorems.CountableDispersionSet
@@ -104,6 +112,7 @@ import TopologyByExample.Theorems.DowkerAlephTwo.Ordinals
 import TopologyByExample.Theorems.DowkerAlephTwo.Topology
 import TopologyByExample.Theorems.Effros
 import TopologyByExample.Theorems.ExcludedPointTopologies
+import TopologyByExample.Theorems.ExtremallyDisconnectedOrder
 import TopologyByExample.Theorems.FilterAttachment
 import TopologyByExample.Theorems.FortSpaces
 import TopologyByExample.Theorems.FortissimoSpaces
@@ -135,6 +144,7 @@ import TopologyByExample.Theorems.Morita.MichaelType
 import TopologyByExample.Theorems.NoetherianValues
 import TopologyByExample.Theorems.OnePointWithTop
 import TopologyByExample.Theorems.OpenNatExtension
+import TopologyByExample.Theorems.OrderCountablyMetacompact
 import TopologyByExample.Theorems.OrderMoreUpper
 import TopologyByExample.Theorems.PSpaces
 import TopologyByExample.Theorems.PSpacesPermanence
@@ -153,6 +163,7 @@ import TopologyByExample.Theorems.PrueferPart01
 import TopologyByExample.Theorems.RayExtensions
 import TopologyByExample.Theorems.Realcompact
 import TopologyByExample.Theorems.RearrangementNumber.Riemann
+import TopologyByExample.Theorems.RegularOpenAlgebra
 import TopologyByExample.Theorems.RightOrderOmegaOneTailClosures
 public import TopologyByExample.Theorems.RightOrderTopologies
 import TopologyByExample.Theorems.Separation
@@ -165,6 +176,7 @@ import TopologyByExample.Theorems.SigmaDiscreteBase
 import TopologyByExample.Theorems.SigmaLocallyFiniteBase
 import TopologyByExample.Theorems.SingularHomologyMayerVietoris
 import TopologyByExample.Theorems.SlitCompletion
+import TopologyByExample.Theorems.SmallCardinalityLargeWeight
 import TopologyByExample.Theorems.SmallClasses
 import TopologyByExample.Theorems.StationaryGraphTail
 import TopologyByExample.Theorems.StationaryGraphTopology
@@ -2275,12 +2287,12 @@ private theorem factMJABWKLFRQUM : ¬(PreconnectedSpace TopologyByExample.OmegaO
   propLogicQ2XM2R4GORBT _ _ _ _ Shared00.factLZ62H76HFQFD Shared00.factXBTHZGKA47CI Shared00.factHQSIENODJGO4 (fun _ _ _ ↦ «conditional_rule.completely-normal-connected-scattered-implies-strongly-connected» (X := (TopologyByExample.OmegaOne)))
 private theorem factTBK4SWYYPKOH : ¬(PreconnectedSpace (spARDSVZWLUVME)) :=
   propLogicTNWLQHQCYHKG _ _ _ factNFVL5D33FSVP factMJABWKLFRQUM («conditional_rule.indiscrete-loop-blowup-connected» (X := (TopologyByExample.OmegaOne)))
-private theorem factGIXNIMNQ4CDZ : ¬(TopologyByExample.ArcConnectedSpace TopologyByExample.OmegaOne) :=
-  propLogicPO62FX7M2V75 _ _ _ Shared00.factXBTHZGKA47CI Shared00.factWM2TH2JFGUAA (fun _ _ ↦ «conditional_rule.arc-connected-scattered-implies-subsingleton» (X := (TopologyByExample.OmegaOne)))
 private theorem factDXX23YSKMT4V : ¬(TopologyByExample.PathPreconnectedSpace TopologyByExample.OmegaOne) :=
-  propLogic7P4VMALEVM6E _ _ _ Shared00.factGH3LC7OEYI4T factGIXNIMNQ4CDZ (fun _ _ ↦ «conditional_rule.hausdorff-path-connected-implies-arc-connected» (X := (TopologyByExample.OmegaOne)))
+  propLogicPO62FX7M2V75 _ _ _ Shared00.factXBTHZGKA47CI Shared00.factHQSIENODJGO4 (fun _ _ ↦ «conditional_rule.path-connected-scattered-implies-strongly-connected» (X := (TopologyByExample.OmegaOne)))
 private theorem factX2WRI5TUCMIP : ¬(TopologyByExample.PathPreconnectedSpace (spARDSVZWLUVME)) :=
   propLogicCBRXN5RBVDRF _ _ _ factNFVL5D33FSVP factDXX23YSKMT4V («conditional_rule.indiscrete-loop-blowup-path-connected» (X := (TopologyByExample.OmegaOne)))
+private theorem factGIXNIMNQ4CDZ : ¬(TopologyByExample.ArcConnectedSpace TopologyByExample.OmegaOne) :=
+  propLogicPO62FX7M2V75 _ _ _ Shared00.factXBTHZGKA47CI Shared00.factWM2TH2JFGUAA (fun _ _ ↦ «conditional_rule.arc-connected-scattered-implies-subsingleton» (X := (TopologyByExample.OmegaOne)))
 private theorem fact3G5UR5ELMCNC : ¬(TopologyByExample.ArcConnectedSpace (spARDSVZWLUVME)) :=
   propLogicTNWLQHQCYHKG _ _ _ factNFVL5D33FSVP factGIXNIMNQ4CDZ («conditional_rule.indiscrete-loop-blowup-arc-connected» (X := (TopologyByExample.OmegaOne)))
 private theorem factI6TECDP3D7RD : ¬(LocallyConnectedSpace (spARDSVZWLUVME)) :=
@@ -3969,7 +3981,7 @@ private theorem factX5TN2HYGDTOS : ¬(ParacompactSpace (spRGM65T2QK4LD)) :=
 private theorem factV3HHEIIMPX5E : ¬(TopologyByExample.ArcConnectedSpace TopologyByExample.OmegaOneTailOmegaOne) :=
   propLogicPO62FX7M2V75 _ _ _ factONOL34EVU5VS factK4QZ3B2KECM2 (fun _ _ ↦ «conditional_rule.arc-connected-scattered-implies-subsingleton» (X := (TopologyByExample.OmegaOneTailOmegaOne)))
 private theorem factSMWHPUCHQTEY : ¬(TopologyByExample.BiconnectedSpace TopologyByExample.OmegaOne) :=
-  propLogicWPS4JJWWGAEQ _ _ _ _ Shared00.factBTKGR7VPDLO2 Shared00.factGH3LC7OEYI4T Shared00.factWM2TH2JFGUAA (fun _ _ _ ↦ «conditional_rule.weakly-locally-compact-t2-biconnected-implies-subsingleton» (X := (TopologyByExample.OmegaOne)))
+  propLogicPO62FX7M2V75 _ _ _ Shared00.factXBTHZGKA47CI Shared00.factHQSIENODJGO4 (fun _ _ ↦ «conditional_rule.biconnected-scattered-implies-strongly-connected» (X := (TopologyByExample.OmegaOne)))
 private theorem factUROEVIPN34QB : ¬(TopologyByExample.HasDispersionPoint TopologyByExample.OmegaOne) :=
   propLogicBTI3WTX5LYSO _ _ factSMWHPUCHQTEY (fun _ ↦ «conditional_rule.dispersion-point-implies-biconnected» (X := (TopologyByExample.OmegaOne)))
 private theorem factE6JDVBMRUZZL : CompactSpace (Topology.WithUpper ℕ) :=

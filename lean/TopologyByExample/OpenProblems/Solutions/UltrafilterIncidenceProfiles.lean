@@ -8,7 +8,7 @@ module
 public import TopologyByExample.OpenProblems.HomeomorphismProfiles
 public import TopologyByExample.Theorems.UltrafilterIncidenceActions
 public import TopologyByExample.Theorems.UltrafilterIncidenceConvergence
-import TopologyByExample.Theorems.CdhOrbits
+import TopologyByExample.Theorems.IncidenceRealisation
 
 /-!
 # Eleven profiles where the compact-open topology fails the group condition
@@ -27,25 +27,13 @@ namespace TopologyByExample.OpenProblems.Solutions.UltrafilterIncidenceProfiles
 
 open Spaces.Incidence HomeomorphismProfiles
 
-private theorem notCdh (M : Model) : ¬ CountableDenseHomogeneousSpace (M.W (Fin 0)) := by
-  have h : Function.Surjective (M.coreW (Fin 0)) := by
-    intro z
-    rcases M.casesW (Fin 0) z with ⟨y, rfl⟩ | ⟨i, _⟩
-    · exact ⟨y, rfl⟩
-    exact Fin.elim0 i
-  have : Countable (M.W (Fin 0)) := h.countable
-  intro hc
-  have := (M.actionW (Fin 0)).sharp
-  have : DiscreteTopology (M.W (Fin 0)) := HomeoGroups.separable_cdh_uniquelyHomogeneous_discrete
-  exact M.notT2W (Fin 0) inferInstance
-
 /-- TBE-OP-6249. The periodic model with no extra points. -/
 theorem op6249 : HomeomorphismProfile00101010011100001001000 := by
   let A := periodic.actionW (Fin 0)
   exact ⟨periodic.W (Fin 0), inferInstance, A.sharp, periodic.noncompactW _, periodic.notT2W _,
     inferInstance, A.countHomeo, A.noncomm periodic_noncomm,
     A.periodic periodic_order,
-    periodic.notCogW _, notCdh _⟩
+    periodic.notCogW _, periodic.not_cdh_W_zero⟩
 
 /-- TBE-OP-6257. The ternary model with no extra points. -/
 theorem op6257 : HomeomorphismProfile00111010011100001001000 := by
@@ -53,7 +41,7 @@ theorem op6257 : HomeomorphismProfile00111010011100001001000 := by
   exact ⟨ternary.W (Fin 0), inferInstance, A.sharp, ternary.noncompactW _, ternary.notT2W _,
     inferInstance, A.countHomeo, A.comm01 ternary_comm,
     A.periodic ternary_torsion, A.nonbool ternary_nonbool,
-    ternary.notCogW _, notCdh _⟩
+    ternary.notCogW _, ternary.not_cdh_W_zero⟩
 
 /-- TBE-OP-6260. The boolean model with no extra points. -/
 theorem op6260 : HomeomorphismProfile00111011011100001001000 := by
@@ -63,7 +51,7 @@ theorem op6260 : HomeomorphismProfile00111011011100001001000 := by
   exact ⟨boolean.W (Fin 0), inferInstance, A.sharp, boolean.noncompactW _, boolean.notT2W _,
     inferInstance, A.countHomeo, hc,
     HomeoGroups.bihomogeneous_abelian_torsion, hb,
-    boolean.notCogW _, notCdh _⟩
+    boolean.notCogW _, boolean.not_cdh_W_zero⟩
 
 /-- TBE-OP-6367. The mixed model with two extra points. -/
 theorem op6367 : HomeomorphismProfile00100000001000001001000 := by

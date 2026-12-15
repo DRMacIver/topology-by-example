@@ -10,3 +10,4 @@ notes: >-
   Adjoin a disjoint copy of the reals to the Stone–Čech compactification of the natural numbers.
   A nonempty set is open if its trace on the compactification is open and its trace on the added
   set is cocountable. The compactification is a closed subspace.
+points: 20

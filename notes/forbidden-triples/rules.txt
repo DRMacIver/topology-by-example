@@ -1,0 +1,82 @@
+A2 open-path-components totally-path-disconnected ~discrete
+A2 open-components totally-disconnected ~discrete
+A2 open-path-components connected ~path-connected
+A2 semilocally-contractible ~open-path-components
+A5 locally-orderable locally-path-connected ~locally-contractible
+A5 lc ~locally-path-connected
+A5 lc ~lc-one
+A6 t2 locally-countable ~totally-path-disconnected
+A6 t2 rothberger ~totally-path-disconnected
+A8 hereditarily-connected ~empty-space-property ~contractible
+A8 hereditarily-connected ~empty-space-property ~h-space
+A8 hereditarily-connected ~locally-contractible
+A11 locally-euclidean-half-space ~locally-contractible
+A11 locally-euclidean-half-space ~weakly-locally-compact
+A11 locally-euclidean ~locally-contractible
+A11 locally-euclidean ~weakly-locally-compact
+A12 weakly-contractible ~path-connected
+A12 weakly-contractible empty-space-property
+C1 cardinality-at-most-2-to-c ~cardinality-less-than-2-to-c ~cardinality-2-to-c
+C1 cardinality-2-to-c ~cardinality-at-most-2-to-c
+C1 cardinality-2-to-c cardinality-less-than-2-to-c
+C1 cardinality-less-than-2-to-c ~cardinality-at-most-2-to-c
+C2 weight-at-most-c ~density-at-most-c
+C2 countable-pi-character separable ~countable-pi-weight
+C7 regular t0 countable-network ~separable-compression
+C10 countable-network t0 ~cardinality-at-most-c
+C13 t2 first-countable density-at-most-c ~cardinality-at-most-c
+F1 functionally-hausdorff f-space ~sequentially-discrete
+F2 basically-disconnected ~strongly-zero-dimensional
+F7 ultraparacompact ~ultranormal
+F8 regular lindelof ~strongly-paracompact
+F9 dieudonne-complete pseudocompact ~compact
+F11 pseudometrizable ~perfectly-normal
+F11 pseudometrizable ~sigma-locally-finite-base
+F11 pseudometrizable ~hereditarily-paracompact
+F14 t1 countable-sets-closed countable-tightness ~discrete
+F15 weak-hausdorff ~k2-hausdorff
+F16 k-omega-1-space ~sigma-compact
+F17 k1-hausdorff weakly-locally-compact ~locally-hausdorff
+F18 k1-hausdorff k1-space ~closed-retracts
+F19 k2-hausdorff k2-space ~closed-retracts
+F20 k-omega-3-space ~normal-hausdorff
+K1 hemicompact ~markov-k-rothberger
+K1 markov-k-rothberger ~hemicompact
+K2 k-lindelof ~lindelof
+K2 omega-lindelof ~lindelof
+K3 countable ~omega-rothberger
+K4 second-countable ~k-lindelof
+K5 countable-extent van-douwen-d-space ~lindelof
+K6 t1 menger ~van-douwen-d-space
+K7 regular markov-menger ~sigma-compact
+K8 regular hereditarily-lindelof strategically-menger ~sigma-compact
+K9 gdelta-points strategically-rothberger ~countable
+K10 t1 markov-rothberger ~countable
+K11 pseudometrizable k-menger ~hemicompact
+K12 r0 van-douwen-d-space ~t1
+K12 homogeneous van-douwen-d-space ~t1
+K12 van-douwen-d-space ~empty-space-property ~has-closed-point
+K12 discrete ~van-douwen-d-space
+K13 anticompact omega-menger ~k-menger
+K13 anticompact omega-rothberger ~k-rothberger
+K13 anticompact k-rothberger ~omega-rothberger
+K13 omega-rothberger ~rothberger
+K14 k-menger ~omega-menger
+M1 topological-manifold-with-boundary totally-disconnected ~countable
+M1 topological-manifold-with-boundary totally-disconnected ~discrete
+R3 t1 weakly-first-countable frechet-urysohn unique-sequential-limits ~first-countable
+R5 pseudoradial gdelta-points ~sequential
+R5 pseudoradial countable ~sequential
+R5 pseudoradial almost-discrete ~radial
+R6 countable-sets-closed ~sequentially-discrete
+R7 k1-hausdorff ~kc-square
+R7 kc-square ~k1-hausdorff
+S1 strongly-2-homogeneous ~t2 ~hyperconnected
+S1 strongly-2-homogeneous ~t1 ~indiscrete
+S2 countable-endomorphisms ~finite ~t0
+S2 uniquely-homogeneous ~t0 at-least-three-points
+S7 homogeneous has-closed-point ~t1
+S11 homeomorphism-fixed-point-property has-cofinite-topology nondegenerate
+S12 pseudocompact open-orbits ~finitely-many-orbits
+M2 topological-manifold-with-boundary cardinality-aleph-one
+M3 cardinality-aleph-one ~cardinality-less-than-c

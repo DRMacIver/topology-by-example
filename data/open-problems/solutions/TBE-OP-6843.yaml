@@ -12,3 +12,4 @@ notes: >-
   cube itself is a witness exactly when 2^ℵ₁ equals the continuum. The forcing certificates
   give opposite truth values for the cardinal sentence in countable transitive models of ZFC.
   Lean proves the topological equivalence in the ambient universe.
+points: 120

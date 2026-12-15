@@ -7,7 +7,10 @@ module
 
 public import Mathlib.Topology.Separation.Hausdorff
 public import Mathlib.Algebra.Group.Pointwise.Set.Finite
+public import Mathlib.Topology.GDelta.Basic
+public import Mathlib.Topology.Algebra.Constructions
 import Mathlib.Order.Zorn
+import Mathlib.Algebra.Group.Units.Equiv
 
 /-!
 # Disjoint open sets with dense unions of finitely many translates
@@ -19,6 +22,13 @@ nonidentity elements such that a dense set of points returns to U under some
 right translation from K. Take a maximal open subset A of U disjoint from all
 its K-translates. Maximality makes A large, and the union of those translates
 intersected with U gives the second large open set.
+
+As a consequence, a meagre Hausdorff group with continuous right translations is the
+product `A · C` of a nowhere dense set `A` and a countable set `C`. Finitely many
+translations send pieces of a dense open set `W n` into `V n`. To pack a meagre cover
+into the disjoint open sets `V n`, include the complement of `W (n + 1)` in the `n`-th
+piece too; a point that is missed must already lie outside `W 0`. Reversing the
+multiplication gives the form `C · A` when left translations are continuous.
 
 This file was written by Codex (OpenAI's AI model) working under the direction of Evgenii Pavlov.
 -/
@@ -161,5 +171,114 @@ public theorem exists_disjoint_large (G : Type*) [Group G] [TopologicalSpace G] 
     intro O ho hne
     obtain ⟨x, hx, f, hf, hxf⟩ := hf i O ho hne
     exact ⟨x, hx, mem_iUnion₂.mpr ⟨f, hf, hxf⟩⟩
+
+end TopologyByExample.DenseTranslates
+
+namespace TopologyByExample.DenseTranslates
+
+open Topology MulOpposite
+
+/-- Nowhere dense pieces in pairwise disjoint open sets have nowhere dense union. -/
+public theorem isNowhereDense_iUnion_inter {X : Type*} [TopologicalSpace X] (V B : ℕ → Set X)
+    (ho : ∀ n, IsOpen (V n)) (hd : Pairwise (Disjoint on V))
+    (hn : ∀ n, IsNowhereDense (B n)) :
+    IsNowhereDense (⋃ n, V n ∩ B n) := by
+  let A := ⋃ n, V n ∩ B n
+  rw [isNowhereDense_iff_forall_notMem_nhds]
+  intro x hx hcl
+  obtain ⟨n, hv, hb⟩ := mem_iUnion.mp hx
+  have hsub : A ⊆ (V n)ᶜ ∪ B n := by
+    intro y hy
+    obtain ⟨m, hm, hbm⟩ := mem_iUnion.mp hy
+    by_cases h : m = n
+    · exact .inr (h ▸ hbm)
+    exact .inl fun h' ↦ disjoint_left.mp (hd h) hm h'
+  have hdense := closure_mono hsub
+  rw [closure_union, (ho n).isClosed_compl.closure_eq] at hdense
+  apply isNowhereDense_iff_forall_notMem_nhds.mp (hn n) x hb
+  filter_upwards [hcl, (ho n).mem_nhds hv] with y hy hyv
+  exact (hdense hy).resolve_left fun h ↦ h hyv
+
+variable {G : Type*} [Group G] [TopologicalSpace G]
+
+/-- A meagre Hausdorff group with continuous right translations is the product `A · C` of a
+nowhere dense set `A` and a countable set `C`. -/
+public theorem exists_isNowhereDense_countable_mul_eq [T2Space G]
+    (h : ∀ g : G, Continuous (fun x : G ↦ x * g)) (hm : IsMeagre (univ : Set G)) :
+    ∃ A C : Set G, IsNowhereDense A ∧ C.Countable ∧ ∀ x : G, ∃ a ∈ A, ∃ c ∈ C, x = a * c := by
+  obtain ⟨S, hs, hc, hcov⟩ := isMeagre_iff_countable_union_isNowhereDense.mp hm
+  obtain ⟨s, hs', h1⟩ := mem_sUnion.mp (hcov (mem_univ (1 : G)))
+  obtain ⟨A, rfl⟩ := hc.exists_eq_range ⟨s, hs'⟩
+  have hi : Infinite G := by
+    by_contra! hf
+    have he := (isOpen_discrete s).interior_eq
+    rw [← he] at h1
+    exact disjoint_left.mp (isNowhereDense_iff_disjoint.mp (hs s hs'))
+      (interior_subset h1) (interior_mono subset_closure h1)
+  obtain ⟨V, F, ho, hd, hf⟩ := exists_disjoint_large G h
+  let W (n : ℕ) := ⋃ f ∈ F n, {x : G | x * f ∈ V n}
+  have hw (n : ℕ) : IsNowhereDense (W n)ᶜ := by
+    refine (isClosed_compl_and_isNowhereDense_compl.mpr ⟨?_, (hf n).2⟩).2
+    exact isOpen_biUnion fun f _ ↦ (ho n).preimage (h f)
+  let D (n : ℕ) := A n ∪ (W (n + 1))ᶜ
+  let r (c : G) : G ≃ₜ G := ⟨Equiv.mulRight c, h c, h c⁻¹⟩
+  let B (n : ℕ) := ⋃ f : F n, (r f.val) '' D n
+  have hb (n : ℕ) : IsNowhereDense (B n) := by
+    have : Finite (F n) := (hf n).1
+    apply IsNowhereDense.iUnion
+    intro f
+    exact (r f.val).isInducing.isNowhereDense_image
+      ((hs _ (mem_range_self n)).union (hw (n + 1)))
+  let P := (W 0)ᶜ ∪ ⋃ n, V n ∩ B n
+  let C : Set G := insert 1 ((fun f : G ↦ f⁻¹) '' (⋃ n, F n))
+  refine ⟨P, C, (hw 0).union (isNowhereDense_iUnion_inter V B ho hd hb), ?_, ?_⟩
+  · exact ((countable_iUnion fun n ↦ (hf n).1.countable).image _).insert _
+  intro x
+  by_contra hx'
+  have hall (n : ℕ) (hx : x ∈ W n) : x ∉ D n := by
+    intro hxd
+    obtain ⟨f, hfn, hxf⟩ := mem_iUnion₂.mp hx
+    apply hx'
+    refine ⟨x * f, .inr (mem_iUnion.mpr ⟨n, hxf, ?_⟩), f⁻¹,
+      .inr (mem_image_of_mem _ (mem_iUnion.mpr ⟨n, hfn⟩)), by simp⟩
+    exact mem_iUnion.mpr ⟨⟨f, hfn⟩, x, hxd, rfl⟩
+  have hx (n : ℕ) : x ∈ W n := by
+    induction n with
+    | zero =>
+      by_contra hx
+      exact hx' ⟨x, .inl hx, 1, mem_insert _ _, (mul_one _).symm⟩
+    | succ n ih =>
+      by_contra hx
+      exact hall n ih (.inr hx)
+  obtain ⟨_, ⟨n, rfl⟩, hxn⟩ := mem_sUnion.mp (hcov (mem_univ x))
+  exact hall n (hx n) (.inl hxn)
+
+/-- If right translations are continuous and `G = A · C` with `A` nowhere dense and `C`
+countable, then `G` is meagre. -/
+public theorem isMeagre_univ_of_mul_eq (h : ∀ g : G, Continuous (fun x : G ↦ x * g))
+    {A C : Set G} (hA : IsNowhereDense A) (hC : C.Countable)
+    (cover : ∀ x : G, ∃ a ∈ A, ∃ c ∈ C, x = a * c) : IsMeagre (univ : Set G) := by
+  let r (c : G) : G ≃ₜ G := ⟨Equiv.mulRight c, h c, h c⁻¹⟩
+  apply (isMeagre_biUnion hC (f := fun c ↦ r c '' A)
+    (fun c _ ↦ ((r c).isInducing.isNowhereDense_image hA).isMeagre)).mono
+  intro g _
+  obtain ⟨a, ha, c, hc, rfl⟩ := cover g
+  exact mem_iUnion₂.mpr ⟨c, hc, a, ha, rfl⟩
+
+/-- A meagre Hausdorff group with continuous left translations is the product `C · A` of a
+countable set `C` and a nowhere dense set `A`. -/
+public theorem exists_countable_isNowhereDense_mul_eq [T2Space G]
+    (h : ∀ g : G, Continuous (fun x : G ↦ g * x)) (hm : IsMeagre (univ : Set G)) :
+    ∃ A C : Set G, IsNowhereDense A ∧ C.Countable ∧ ∀ x : G, ∃ c ∈ C, ∃ a ∈ A, x = c * a := by
+  have hop (g : Gᵐᵒᵖ) : Continuous (fun x : Gᵐᵒᵖ ↦ x * g) :=
+    continuous_op.comp ((h g.unop).comp continuous_unop)
+  have hm' : IsMeagre (univ : Set Gᵐᵒᵖ) := by
+    simpa only [image_univ, opHomeomorph.surjective.range_eq] using
+      opHomeomorph.isInducing.isMeagre_image hm
+  obtain ⟨B, D, hB, hD, hcover⟩ := exists_isNowhereDense_countable_mul_eq hop hm'
+  refine ⟨unop '' B, unop '' D, opHomeomorph.symm.isInducing.isNowhereDense_image hB,
+    hD.image _, fun g ↦ ?_⟩
+  obtain ⟨b, hb, d, hd, he⟩ := hcover (op g)
+  exact ⟨unop d, mem_image_of_mem _ hd, unop b, mem_image_of_mem _ hb, congrArg unop he⟩
 
 end TopologyByExample.DenseTranslates
