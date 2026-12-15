@@ -34,11 +34,13 @@ theorem curated100Frontier10722 :
   have := RigidDendrite.rigidSpace
   have := RigidDendrite.nontrivial
   have := RigidDendrite.pathConnectedSpace
-  have : InjectivelyPathConnectedSpace RigidDendrite := injectivelyPathConnectedSpace_of_t2_pathPreconnected
+  have : InjectivelyPathConnectedSpace RigidDendrite
+      := injectivelyPathConnectedSpace_of_t2_pathPreconnected
   have hY : ∀ x : RigidDendrite, ¬ IsOpen ({x} : Set RigidDendrite) := fun x hx =>
     RigidDendrite.not_hasIsolatedPoint ⟨x, hx⟩
   have := Spaces.OpenDense.t1Space hY
-  exact ⟨Spaces.OpenDense.X RigidDendrite, inferInstance, Spaces.OpenDense.injectivelyPathConnectedSpace,
+  exact ⟨Spaces.OpenDense.X RigidDendrite, inferInstance,
+      Spaces.OpenDense.injectivelyPathConnectedSpace,
     Spaces.OpenDense.rigidSpace hY, Spaces.OpenDense.notSober⟩
 
 end TopologyByExample.OpenProblems.Solutions.TbeOp10722

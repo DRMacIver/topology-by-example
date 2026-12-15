@@ -205,7 +205,8 @@ private lemma puncturedCone_simplyConnected : SimplyConnectedSpace PuncturedCone
   have : ContractibleSpace PuncturedConeOmegaOne := puncturedCone_contractible
   exact inferInstance
 
-private lemma puncturedCone_injectivelyPathConnected : InjectivelyPathConnectedSpace PuncturedConeOmegaOne := by
+private lemma puncturedCone_injectivelyPathConnected : InjectivelyPathConnectedSpace
+    PuncturedConeOmegaOne := by
   refine ⟨fun a b hab ↦ ?_⟩
   rcases a with ⟨a, ha⟩
   rcases b with ⟨b, hb⟩

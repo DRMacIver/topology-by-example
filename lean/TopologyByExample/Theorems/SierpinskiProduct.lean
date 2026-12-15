@@ -183,10 +183,10 @@ theorem continuous_tent : Continuous tent :=
     ((continuous_const.sub (continuous_const.mul continuous_subtypeVal)).abs)) _
 
 /-- The point `(a, True)` of `X × Prop` is joined to `(a, False)` by an injective path. -/
-theorem exists_injective_path_true_false [Nontrivial X] [ArcConnectedSpace X] (a : X) :
+theorem exists_injective_path_true_false [Nontrivial X] [InjectivelyPathConnectedSpace X] (a : X) :
     ∃ p : Path ((a, True) : X × Prop) (a, False), Function.Injective p := by
   obtain ⟨c, hc⟩ := exists_ne a
-  obtain ⟨γ, hγ⟩ := ArcConnectedSpace.exists_injective_path a c hc.symm
+  obtain ⟨γ, hγ⟩ := InjectivelyPathConnectedSpace.exists_injective_path a c hc.symm
   have hs : Continuous fun t : I ↦ (t : ℝ) < 1 / 2 :=
     continuous_Prop.2 (isOpen_lt continuous_subtypeVal continuous_const)
   refine ⟨{ toFun := fun t ↦ (γ (tent t), (t : ℝ) < 1 / 2)
@@ -212,8 +212,8 @@ theorem exists_injective_path_true_false [Nontrivial X] [ArcConnectedSpace X] (a
       linarith
 
 /-- If `X` is a nontrivial arc connected space, then so is `X × Prop`. -/
-theorem arcConnectedSpace [Nontrivial X] [ArcConnectedSpace X] :
-    ArcConnectedSpace (X × Prop) := by
+theorem injectivelyPathConnectedSpace [Nontrivial X] [InjectivelyPathConnectedSpace X] :
+    InjectivelyPathConnectedSpace (X × Prop) := by
   refine ⟨fun ⟨a, p⟩ ⟨b, q⟩ hne ↦ ?_⟩
   by_cases hab : a = b
   · subst hab
@@ -230,7 +230,7 @@ theorem arcConnectedSpace [Nontrivial X] [ArcConnectedSpace X] :
       refine ⟨γ.symm, fun t u htu ↦ ?_⟩
       rw [Path.symm_apply, Path.symm_apply] at htu
       simpa using congrArg σ (hγ htu)
-  · obtain ⟨γ, hγ⟩ := ArcConnectedSpace.exists_injective_path a b hab
+  · obtain ⟨γ, hγ⟩ := InjectivelyPathConnectedSpace.exists_injective_path a b hab
     have hs : Continuous fun t : I ↦ (t ≠ 0 ∨ p) ∧ (t ≠ 1 ∨ q) :=
       continuous_Prop.2 ((isOpen_ne.union isOpen_const).inter (isOpen_ne.union isOpen_const))
     refine ⟨{ toFun := fun t ↦ (γ t, (t ≠ 0 ∨ p) ∧ (t ≠ 1 ∨ q))

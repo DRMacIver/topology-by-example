@@ -60,7 +60,8 @@ lemma continuous_linePt (q : ℚ) : Continuous (linePt q) :=
 
 theorem injectivelyPathConnectedSpace : InjectivelyPathConnectedSpace RationalComb := by
   have : InjectivelyPathConnectedSpace ℝ := injectivelyPathConnectedSpace_of_real_vector_space
-  refine injectivelyPathConnectedSpace_of_section (fun p : RationalComb ↦ p.val.2) axisPt continuous_axisPt
+  refine injectivelyPathConnectedSpace_of_section
+      (fun p : RationalComb ↦ p.val.2) axisPt continuous_axisPt
     (fun _ ↦ rfl) fun p p' hpp' hne ↦ ?_
   obtain ⟨⟨x, y⟩, hp⟩ := p
   obtain ⟨⟨x', y'⟩, hp'⟩ := p'

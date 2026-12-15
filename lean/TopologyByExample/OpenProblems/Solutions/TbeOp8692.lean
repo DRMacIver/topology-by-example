@@ -159,7 +159,8 @@ theorem rayFun_mem {U : Set (OnePoint E)} (hU : ∞ ∈ U) {y : E} {J : Set ℕ}
 /-! ### The space -/
 
 /-- Every neighbourhood of `∞` that is open is arc connected. -/
-theorem injectivelyPathConnectedSpace_of_infty {U : Set (OnePoint E)} (hUo : IsOpen U) (hU : ∞ ∈ U) :
+theorem injectivelyPathConnectedSpace_of_infty {U : Set (OnePoint E)} (hUo : IsOpen U)
+    (hU : ∞ ∈ U) :
     TopologyByExample.InjectivelyPathConnectedSpace U := by
   have hK : IsClosed (((↑) : E → OnePoint E) ⁻¹' U)ᶜ := ((isOpen_iff_of_mem hU).1 hUo).1
   have havoid : ∀ y : E, (y : OnePoint E) ∈ U → ∃ J : Set ℕ, J.Finite ∧
@@ -247,7 +248,8 @@ theorem injectivelyPathConnectedSpace_pi {J : Set ℕ} {x : E} {ε : ℕ → ℝ
     exact Subtype.ext (smul_left_injective ℝ hab h)
 
 /-- The one-point compactification of `E` is locally arc connected. -/
-theorem locallyInjectivelyPathConnectedSpace : TopologyByExample.LocallyInjectivelyPathConnectedSpace (OnePoint E) := by
+theorem locallyInjectivelyPathConnectedSpace :
+    TopologyByExample.LocallyInjectivelyPathConnectedSpace (OnePoint E) := by
   refine ⟨fun x U hU hx ↦ ?_⟩
   induction x using OnePoint.rec with
   | infty => exact ⟨U, hU, hx, subset_rfl, injectivelyPathConnectedSpace_of_infty hU hx⟩

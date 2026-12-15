@@ -40,7 +40,8 @@ theorem starConvex_S : StarConvex ℝ 0 S := by
   · exact Or.inr ⟨q, by simp [hq]; ring⟩
 
 /-- `S` is arc connected. -/
-theorem injectivelyPathConnectedSpace : InjectivelyPathConnectedSpace S := injectivelyPathConnectedSpace_of_starConvex starConvex_S
+theorem injectivelyPathConnectedSpace : InjectivelyPathConnectedSpace S
+    := injectivelyPathConnectedSpace_of_starConvex starConvex_S
 
 /-- The pieces of the rays above height `1/(n+1)`. -/
 def piece (q : ℚ) (n : ℕ) : Set S := {x | x.val.1 = q * x.val.2 ∧ 1 / ((n : ℝ) + 1) ≤ x.val.2}

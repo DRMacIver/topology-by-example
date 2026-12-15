@@ -349,10 +349,12 @@ theorem isOpen_arm_image_Ioo (i c d : ℝ) : IsOpen (arm i '' Ioo c d) := by
     exact absurd ht (arm_ne_hub i t)
 
 /-- The hedgehog is locally arc connected. -/
-theorem locallyInjectivelyPathConnectedSpace : TopologyByExample.LocallyInjectivelyPathConnectedSpace Space := by
+theorem locallyInjectivelyPathConnectedSpace :
+    TopologyByExample.LocallyInjectivelyPathConnectedSpace Space := by
   refine ⟨fun x U hU hx ↦ ?_⟩
   rcases eq_hub_or_arm x with rfl | ⟨i, t, rfl⟩
-  · exact ⟨star U, isOpen_star hU hx, hub_mem_star U, star_subset hx, injectivelyPathConnectedSpace_star⟩
+  · exact ⟨star U, isOpen_star hU hx, hub_mem_star U, star_subset hx,
+      injectivelyPathConnectedSpace_star⟩
   · obtain ⟨ε, hε, hball⟩ := Metric.isOpen_iff.1 (hU.1 i) t hx
     refine ⟨arm i '' Ioo (t - ε) (t + ε), isOpen_arm_image_Ioo i _ _,
       ⟨t, ⟨by linarith, by linarith⟩, rfl⟩, ?_, ?_⟩
