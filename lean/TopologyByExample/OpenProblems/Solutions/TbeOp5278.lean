@@ -38,7 +38,7 @@ witnesses the row. -/
 theorem proved :
     OtherPropertiesRowMUA8x156NormalAndPathConnectedAndLocallyConnectedAndNotH0A017D := by
   have : HasClosedPoint LongRay := hasClosedPoint_of_t1Space
-  have := LongRay.locallyArcConnectedSpace
+  have := LongRay.locallyInjectivelyPathConnectedSpace
   have hNotLin : ¬LindelofSpace LongRay := fun _ ↦
     LongRay.not_compactSpace LindelofSpace.compactSpace
   have : T2Space (OnePoint OpenLongRay) := t2Space_onePoint_iff.2 ⟨inferInstance, inferInstance⟩
@@ -48,8 +48,8 @@ theorem proved :
   have := LongCircle.not_locallyPathConnectedSpace
   have := ContinuumCube.compactSpace
   have := ContinuumCube.t2Space
-  have := ContinuumCube.arcConnectedSpace
-  have := ContinuumCube.locallyArcConnectedSpace
+  have := ContinuumCube.injectivelyPathConnectedSpace
+  have := ContinuumCube.locallyInjectivelyPathConnectedSpace
   have := ContinuumCube.not_seqCompactSpace
   have : HasClosedPoint ContinuumCube := hasClosedPoint_of_t1Space
   refine ⟨ClosedPointWedge (ClosedPointWedge LongRay (OnePoint OpenLongRay)) ContinuumCube,

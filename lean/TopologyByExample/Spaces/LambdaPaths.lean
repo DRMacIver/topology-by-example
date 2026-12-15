@@ -56,7 +56,8 @@ theorem not_pathPreconnectedSpace : ¬PathPreconnectedSpace GillmanJerisonLambda
     Cardinal.mk_real
 
 /-- Λ is not arc connected. -/
-theorem not_arcConnectedSpace : ¬ArcConnectedSpace GillmanJerisonLambda := by
+theorem not_injectivelyPathConnectedSpace : ¬InjectivelyPathConnectedSpace GillmanJerisonLambda
+    := by
   intro h
   let := h
   exact not_pathPreconnectedSpace inferInstance
@@ -68,7 +69,8 @@ theorem not_locallyPathConnectedSpace : ¬LocallyPathConnectedSpace GillmanJeris
   exact not_pathPreconnectedSpace pathPreconnectedSpace_of_locallyPathConnectedSpace
 
 /-- Λ is not locally arc connected. -/
-theorem not_locallyArcConnectedSpace : ¬LocallyArcConnectedSpace GillmanJerisonLambda := by
+theorem not_locallyInjectivelyPathConnectedSpace : ¬LocallyInjectivelyPathConnectedSpace
+    GillmanJerisonLambda := by
   intro h
   let := h
   exact not_locallyPathConnectedSpace inferInstance

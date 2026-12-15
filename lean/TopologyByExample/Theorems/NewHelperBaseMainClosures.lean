@@ -1381,8 +1381,9 @@ private theorem continuous_extra_novak :
   continuous_def.2 fun _ h ↦ _root_.CofiniteTopology.isOpen_iff.2 fun ⟨a, ha⟩ ↦ h.2 ⟨extra a, ha⟩
 
 /-- Every nonempty open subset of `NovakCofiniteExtension.Space` is arc connected. -/
-private theorem arcConnectedSpace_of_isOpen {U : Set Spaces.NovakCofiniteExtension.Space}
-    (hUo : IsOpen U) : ArcConnectedSpace U := by
+private theorem injectivelyPathConnectedSpace_of_isOpen
+    {U : Set Spaces.NovakCofiniteExtension.Space}
+    (hUo : IsOpen U) : InjectivelyPathConnectedSpace U := by
   refine ⟨fun x y hxy ↦ ?_⟩
   have hfin : (extra ⁻¹' U)ᶜ.Finite := hUo.2 ⟨x.val, x.property⟩
   let bad : Set ℝ :=
@@ -1463,17 +1464,17 @@ private theorem arcConnectedSpace_of_isOpen {U : Set Spaces.NovakCofiniteExtensi
     fun s t h ↦ hg_inj (congrArg Subtype.val h)⟩
 
 /-- `NovakCofiniteExtension.Space` is arc connected. -/
-theorem novakCofiniteExtension_arcConnected :
-    ArcConnectedSpace Spaces.NovakCofiniteExtension.Space := by
-  have : ArcConnectedSpace (univ : Set Spaces.NovakCofiniteExtension.Space) :=
-    arcConnectedSpace_of_isOpen isOpen_univ
-  exact arcConnectedSpace_of_homeomorph
+theorem novakCofiniteExtension_injectivelyPathConnected :
+    InjectivelyPathConnectedSpace Spaces.NovakCofiniteExtension.Space := by
+  have : InjectivelyPathConnectedSpace (univ : Set Spaces.NovakCofiniteExtension.Space) :=
+    injectivelyPathConnectedSpace_of_isOpen isOpen_univ
+  exact injectivelyPathConnectedSpace_of_homeomorph
     (Homeomorph.Set.univ Spaces.NovakCofiniteExtension.Space) inferInstance
 
 /-- `NovakCofiniteExtension.Space` is locally arc connected. -/
-theorem novakCofiniteExtension_locallyArcConnected :
-    LocallyArcConnectedSpace Spaces.NovakCofiniteExtension.Space where
-  exists_open _ U hUo hxU := ⟨U, hUo, hxU, Subset.rfl, arcConnectedSpace_of_isOpen hUo⟩
+theorem novakCofiniteExtension_locallyInjectivelyPathConnected :
+    LocallyInjectivelyPathConnectedSpace Spaces.NovakCofiniteExtension.Space where
+  exists_open _ U hUo hxU := ⟨U, hUo, hxU, Subset.rfl, injectivelyPathConnectedSpace_of_isOpen hUo⟩
 
 /-- `NovakCofiniteExtension.Space` has cardinality at most `2 ^ 𝔠`. -/
 theorem novakCofiniteExtension_cardinality_le :

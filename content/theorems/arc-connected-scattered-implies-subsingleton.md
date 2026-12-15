@@ -4,7 +4,7 @@ kind: implication
 hypotheses: [arc-connected, scattered]
 conclusion: subsingleton
 status: lean
-lean: TopologyByExample.subsingleton_of_arcConnectedSpace_of_scatteredSpace
+lean: TopologyByExample.subsingleton_of_injectivelyPathConnectedSpace_of_scatteredSpace
 ---
 ## Statement
 

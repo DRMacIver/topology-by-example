@@ -95,11 +95,11 @@ theorem Path.metrizableSpace_range (p : Path x y) : MetrizableSpace (Set.range p
 omit [T2Space X] in
 /-- If the image of a path is arc connected, its endpoints can be joined by an arc
 in the ambient space. -/
-theorem Path.arcJoined_of_arcConnectedSpace_range (p : Path x y)
-    [ArcConnectedSpace (Set.range p)] : ArcJoined x y := by
+theorem Path.arcJoined_of_injectivelyPathConnectedSpace_range (p : Path x y)
+    [InjectivelyPathConnectedSpace (Set.range p)] : ArcJoined x y := by
   let a : Set.range p := ⟨x, ⟨0, p.source⟩⟩
   let b : Set.range p := ⟨y, ⟨1, p.target⟩⟩
-  exact (show ArcJoined a b from ArcConnectedSpace.exists_injective_path a b).map
+  exact (show ArcJoined a b from InjectivelyPathConnectedSpace.exists_injective_path a b).map
     continuous_subtypeVal Subtype.val_injective
 
 end TopologyByExample

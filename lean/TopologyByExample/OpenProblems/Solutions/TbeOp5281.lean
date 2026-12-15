@@ -52,8 +52,8 @@ theorem proved :
     exact KirchSpace.not_t25Space inferInstance
   have := CompactUncountableStar.compactSpace
   have := CompactUncountableStar.t2Space
-  have := CompactUncountableStar.arcConnectedSpace
-  have := CompactUncountableStar.locallyArcConnectedSpace
+  have := CompactUncountableStar.injectivelyPathConnectedSpace
+  have := CompactUncountableStar.locallyInjectivelyPathConnectedSpace
   have := CompactHausdorff.compactUncountableStar_not_firstCountable
   have : HasClosedPoint CompactUncountableStar := hasClosedPoint_of_t1Space
   refine ⟨ClosedPointWedge (ClosedPointWedge (ℕ → ℝ) KirchSpace) CompactUncountableStar,

@@ -517,29 +517,29 @@ private theorem factTOVF6GOZP33D : ¬(TopologyByExample.BihomogeneousSpace Topol
   have h192 : ¬(TopologyByExample.BihomogeneousSpace TopologyByExample.Spaces.RealLayeredSpace.X) := propLogicNXLAYIACK4BU (TopologyByExample.BihomogeneousSpace TopologyByExample.Spaces.RealLayeredSpace.X) (T0Space TopologyByExample.Spaces.RealLayeredSpace.X) (T1Space TopologyByExample.Spaces.RealLayeredSpace.X) factCU6LHEQOWAB3 fact6XLJLNNENMY6 h193
   exact h192
 private theorem factHF5PXKWRBRGG : TopologyByExample.UltraconnectedSpace TopologyByExample.Spaces.RealLayeredSpace.X := TopologyByExample.Spaces.RealLayeredSpace.ultraconnected
-private theorem factXNWBUXCX37EW : ¬(TopologyByExample.ArcConnectedSpace TopologyByExample.Spaces.RealLayeredSpace.X) := TopologyByExample.MediumCluster7MainClosures.RealLayeredSpace.not_arcConnectedSpace
+private theorem factXNWBUXCX37EW : ¬(TopologyByExample.InjectivelyPathConnectedSpace TopologyByExample.Spaces.RealLayeredSpace.X) := TopologyByExample.MediumCluster7MainClosures.RealLayeredSpace.not_injectivelyPathConnectedSpace
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
-private theorem factH2VVRYUFPPA2 : ¬(TopologyByExample.LocallyArcConnectedSpace TopologyByExample.Spaces.RealLayeredSpace.X) := by
-  have h197 : (TopologyByExample.UltraconnectedSpace TopologyByExample.Spaces.RealLayeredSpace.X) → (TopologyByExample.LocallyArcConnectedSpace TopologyByExample.Spaces.RealLayeredSpace.X) → (TopologyByExample.ArcConnectedSpace TopologyByExample.Spaces.RealLayeredSpace.X) := by
+private theorem factH2VVRYUFPPA2 : ¬(TopologyByExample.LocallyInjectivelyPathConnectedSpace TopologyByExample.Spaces.RealLayeredSpace.X) := by
+  have h197 : (TopologyByExample.UltraconnectedSpace TopologyByExample.Spaces.RealLayeredSpace.X) → (TopologyByExample.LocallyInjectivelyPathConnectedSpace TopologyByExample.Spaces.RealLayeredSpace.X) → (TopologyByExample.InjectivelyPathConnectedSpace TopologyByExample.Spaces.RealLayeredSpace.X) := by
     clear * -
     let X : Type _ := TopologyByExample.Spaces.RealLayeredSpace.X
     intro h1 h2
     let : TopologyByExample.UltraconnectedSpace TopologyByExample.Spaces.RealLayeredSpace.X := h1
-    let : TopologyByExample.LocallyArcConnectedSpace TopologyByExample.Spaces.RealLayeredSpace.X := h2
-    exact («conditional_rule.ultraconnected-locally-arc-connected-implies-arc-connected» (X := X) : TopologyByExample.ArcConnectedSpace TopologyByExample.Spaces.RealLayeredSpace.X)
-  have h196 : ¬(TopologyByExample.LocallyArcConnectedSpace TopologyByExample.Spaces.RealLayeredSpace.X) := propLogic7P4VMALEVM6E (TopologyByExample.ArcConnectedSpace TopologyByExample.Spaces.RealLayeredSpace.X) (TopologyByExample.LocallyArcConnectedSpace TopologyByExample.Spaces.RealLayeredSpace.X) (TopologyByExample.UltraconnectedSpace TopologyByExample.Spaces.RealLayeredSpace.X) factHF5PXKWRBRGG factXNWBUXCX37EW h197
+    let : TopologyByExample.LocallyInjectivelyPathConnectedSpace TopologyByExample.Spaces.RealLayeredSpace.X := h2
+    exact («conditional_rule.ultraconnected-locally-arc-connected-implies-arc-connected» (X := X) : TopologyByExample.InjectivelyPathConnectedSpace TopologyByExample.Spaces.RealLayeredSpace.X)
+  have h196 : ¬(TopologyByExample.LocallyInjectivelyPathConnectedSpace TopologyByExample.Spaces.RealLayeredSpace.X) := propLogic7P4VMALEVM6E (TopologyByExample.InjectivelyPathConnectedSpace TopologyByExample.Spaces.RealLayeredSpace.X) (TopologyByExample.LocallyInjectivelyPathConnectedSpace TopologyByExample.Spaces.RealLayeredSpace.X) (TopologyByExample.UltraconnectedSpace TopologyByExample.Spaces.RealLayeredSpace.X) factHF5PXKWRBRGG factXNWBUXCX37EW h197
   exact h196
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
 private theorem factTD4CD5CW56L2 : ¬(DiscreteTopology TopologyByExample.Spaces.RealLayeredSpace.X) := by
-  have h198 : (DiscreteTopology TopologyByExample.Spaces.RealLayeredSpace.X) → (TopologyByExample.LocallyArcConnectedSpace TopologyByExample.Spaces.RealLayeredSpace.X) := by
+  have h198 : (DiscreteTopology TopologyByExample.Spaces.RealLayeredSpace.X) → (TopologyByExample.LocallyInjectivelyPathConnectedSpace TopologyByExample.Spaces.RealLayeredSpace.X) := by
     clear * -
     let X : Type _ := TopologyByExample.Spaces.RealLayeredSpace.X
     intro h1
     let : DiscreteTopology TopologyByExample.Spaces.RealLayeredSpace.X := h1
-    exact («conditional_rule.discrete-implies-locally-arc-connected» (X := X) : TopologyByExample.LocallyArcConnectedSpace TopologyByExample.Spaces.RealLayeredSpace.X)
-  have h195 : ¬(DiscreteTopology TopologyByExample.Spaces.RealLayeredSpace.X) := propLogicHSOW4744KAQM (DiscreteTopology TopologyByExample.Spaces.RealLayeredSpace.X) (TopologyByExample.LocallyArcConnectedSpace TopologyByExample.Spaces.RealLayeredSpace.X) factH2VVRYUFPPA2 h198
+    exact («conditional_rule.discrete-implies-locally-arc-connected» (X := X) : TopologyByExample.LocallyInjectivelyPathConnectedSpace TopologyByExample.Spaces.RealLayeredSpace.X)
+  have h195 : ¬(DiscreteTopology TopologyByExample.Spaces.RealLayeredSpace.X) := propLogicHSOW4744KAQM (DiscreteTopology TopologyByExample.Spaces.RealLayeredSpace.X) (TopologyByExample.LocallyInjectivelyPathConnectedSpace TopologyByExample.Spaces.RealLayeredSpace.X) factH2VVRYUFPPA2 h198
   exact h195
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
@@ -568,13 +568,13 @@ private theorem factRFUVA66ZVZ2L : TopologyByExample.FinitelyManyOrbitsSpace Top
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
 private theorem fact46XOMTHPK6I7 : ¬(Subsingleton TopologyByExample.Spaces.RealLayeredSpace.X) := by
-  have h204 : (Subsingleton TopologyByExample.Spaces.RealLayeredSpace.X) → (TopologyByExample.ArcConnectedSpace TopologyByExample.Spaces.RealLayeredSpace.X) := by
+  have h204 : (Subsingleton TopologyByExample.Spaces.RealLayeredSpace.X) → (TopologyByExample.InjectivelyPathConnectedSpace TopologyByExample.Spaces.RealLayeredSpace.X) := by
     clear * -
     let X : Type _ := TopologyByExample.Spaces.RealLayeredSpace.X
     intro h1
     let : Subsingleton TopologyByExample.Spaces.RealLayeredSpace.X := h1
-    exact («conditional_rule.subsingleton-implies-arc-connected» (X := X) : TopologyByExample.ArcConnectedSpace TopologyByExample.Spaces.RealLayeredSpace.X)
-  have h203 : ¬(Subsingleton TopologyByExample.Spaces.RealLayeredSpace.X) := propLogicBTI3WTX5LYSO (TopologyByExample.ArcConnectedSpace TopologyByExample.Spaces.RealLayeredSpace.X) (Subsingleton TopologyByExample.Spaces.RealLayeredSpace.X) factXNWBUXCX37EW h204
+    exact («conditional_rule.subsingleton-implies-arc-connected» (X := X) : TopologyByExample.InjectivelyPathConnectedSpace TopologyByExample.Spaces.RealLayeredSpace.X)
+  have h203 : ¬(Subsingleton TopologyByExample.Spaces.RealLayeredSpace.X) := propLogicBTI3WTX5LYSO (TopologyByExample.InjectivelyPathConnectedSpace TopologyByExample.Spaces.RealLayeredSpace.X) (Subsingleton TopologyByExample.Spaces.RealLayeredSpace.X) factXNWBUXCX37EW h204
   exact h203
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
@@ -1940,24 +1940,24 @@ private theorem fact4RMJURMP5LY4 : LocallyPathConnectedSpace (spGJQGBEJUVKVB) :=
   exact h744
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
-private theorem fact2SYSMZWW6FPD : ¬(TopologyByExample.LocallyArcConnectedSpace (spGJQGBEJUVKVB)) := by
-  have h749 : (((TopologyByExample.LocallyArcConnectedSpace TopologyByExample.Spaces.RealLayeredSpace.X) → (TopologyByExample.ArcConnectedSpace (spGJQGBEJUVKVB)) → (TopologyByExample.LocallyArcConnectedSpace (spGJQGBEJUVKVB))) ∧ ((TopologyByExample.LocallyArcConnectedSpace (spGJQGBEJUVKVB)) → (TopologyByExample.LocallyArcConnectedSpace TopologyByExample.Spaces.RealLayeredSpace.X)) ∧ ((TopologyByExample.LocallyArcConnectedSpace (spGJQGBEJUVKVB)) → (TopologyByExample.ArcConnectedSpace (spGJQGBEJUVKVB)))) := by
+private theorem fact2SYSMZWW6FPD : ¬(TopologyByExample.LocallyInjectivelyPathConnectedSpace (spGJQGBEJUVKVB)) := by
+  have h749 : (((TopologyByExample.LocallyInjectivelyPathConnectedSpace TopologyByExample.Spaces.RealLayeredSpace.X) → (TopologyByExample.InjectivelyPathConnectedSpace (spGJQGBEJUVKVB)) → (TopologyByExample.LocallyInjectivelyPathConnectedSpace (spGJQGBEJUVKVB))) ∧ ((TopologyByExample.LocallyInjectivelyPathConnectedSpace (spGJQGBEJUVKVB)) → (TopologyByExample.LocallyInjectivelyPathConnectedSpace TopologyByExample.Spaces.RealLayeredSpace.X)) ∧ ((TopologyByExample.LocallyInjectivelyPathConnectedSpace (spGJQGBEJUVKVB)) → (TopologyByExample.InjectivelyPathConnectedSpace (spGJQGBEJUVKVB)))) := by
     clear * -
     let X : Type _ := TopologyByExample.Spaces.RealLayeredSpace.X
-    exact («conditional_rule.open-extension-locally-arc-connected» (X := X) : ((TopologyByExample.LocallyArcConnectedSpace TopologyByExample.Spaces.RealLayeredSpace.X) → (TopologyByExample.ArcConnectedSpace (spGJQGBEJUVKVB)) → (TopologyByExample.LocallyArcConnectedSpace (spGJQGBEJUVKVB))) ∧ ((TopologyByExample.LocallyArcConnectedSpace (spGJQGBEJUVKVB)) → (TopologyByExample.LocallyArcConnectedSpace TopologyByExample.Spaces.RealLayeredSpace.X)) ∧ ((TopologyByExample.LocallyArcConnectedSpace (spGJQGBEJUVKVB)) → (TopologyByExample.ArcConnectedSpace (spGJQGBEJUVKVB))))
-  have h748 : ¬(TopologyByExample.LocallyArcConnectedSpace (spGJQGBEJUVKVB)) := propLogicDTGWMEEG6FMV (TopologyByExample.ArcConnectedSpace (spGJQGBEJUVKVB)) (TopologyByExample.LocallyArcConnectedSpace (spGJQGBEJUVKVB)) (TopologyByExample.LocallyArcConnectedSpace TopologyByExample.Spaces.RealLayeredSpace.X) factH2VVRYUFPPA2 h749
+    exact («conditional_rule.open-extension-locally-arc-connected» (X := X) : ((TopologyByExample.LocallyInjectivelyPathConnectedSpace TopologyByExample.Spaces.RealLayeredSpace.X) → (TopologyByExample.InjectivelyPathConnectedSpace (spGJQGBEJUVKVB)) → (TopologyByExample.LocallyInjectivelyPathConnectedSpace (spGJQGBEJUVKVB))) ∧ ((TopologyByExample.LocallyInjectivelyPathConnectedSpace (spGJQGBEJUVKVB)) → (TopologyByExample.LocallyInjectivelyPathConnectedSpace TopologyByExample.Spaces.RealLayeredSpace.X)) ∧ ((TopologyByExample.LocallyInjectivelyPathConnectedSpace (spGJQGBEJUVKVB)) → (TopologyByExample.InjectivelyPathConnectedSpace (spGJQGBEJUVKVB))))
+  have h748 : ¬(TopologyByExample.LocallyInjectivelyPathConnectedSpace (spGJQGBEJUVKVB)) := propLogicDTGWMEEG6FMV (TopologyByExample.InjectivelyPathConnectedSpace (spGJQGBEJUVKVB)) (TopologyByExample.LocallyInjectivelyPathConnectedSpace (spGJQGBEJUVKVB)) (TopologyByExample.LocallyInjectivelyPathConnectedSpace TopologyByExample.Spaces.RealLayeredSpace.X) factH2VVRYUFPPA2 h749
   exact h748
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
 private theorem factX44VOJ2OOUBG : ¬(T2Space (spGJQGBEJUVKVB)) := by
-  have h750 : (T2Space (spGJQGBEJUVKVB)) → (LocallyPathConnectedSpace (spGJQGBEJUVKVB)) → (TopologyByExample.LocallyArcConnectedSpace (spGJQGBEJUVKVB)) := by
+  have h750 : (T2Space (spGJQGBEJUVKVB)) → (LocallyPathConnectedSpace (spGJQGBEJUVKVB)) → (TopologyByExample.LocallyInjectivelyPathConnectedSpace (spGJQGBEJUVKVB)) := by
     clear * -
     let X : Type _ := spGJQGBEJUVKVB
     intro h1 h2
     let : T2Space (spGJQGBEJUVKVB) := h1
     let : LocallyPathConnectedSpace (spGJQGBEJUVKVB) := h2
-    exact («conditional_rule.hausdorff-locally-path-connected-implies-locally-arc-connected» (X := X) : TopologyByExample.LocallyArcConnectedSpace (spGJQGBEJUVKVB))
-  have h743 : ¬(T2Space (spGJQGBEJUVKVB)) := propLogic4Y7JZ2XRXGXJ (TopologyByExample.LocallyArcConnectedSpace (spGJQGBEJUVKVB)) (LocallyPathConnectedSpace (spGJQGBEJUVKVB)) (T2Space (spGJQGBEJUVKVB)) fact4RMJURMP5LY4 fact2SYSMZWW6FPD h750
+    exact («conditional_rule.hausdorff-locally-path-connected-implies-locally-arc-connected» (X := X) : TopologyByExample.LocallyInjectivelyPathConnectedSpace (spGJQGBEJUVKVB))
+  have h743 : ¬(T2Space (spGJQGBEJUVKVB)) := propLogic4Y7JZ2XRXGXJ (TopologyByExample.LocallyInjectivelyPathConnectedSpace (spGJQGBEJUVKVB)) (LocallyPathConnectedSpace (spGJQGBEJUVKVB)) (T2Space (spGJQGBEJUVKVB)) fact4RMJURMP5LY4 fact2SYSMZWW6FPD h750
   exact h743
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.

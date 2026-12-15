@@ -69,9 +69,9 @@ theorem segment_frame {s t : Set ℝ} (hs : Convex ℝ s) (ht : Convex ℝ t)
   exact ⟨hrect.1, hrect.2, hirr hp⟩
 
 /-- Every such convex rectangle containing an irrational grid point is arc connected. -/
-theorem arcConnectedSpace_frame {s t : Set ℝ} (hs : Convex ℝ s) (ht : Convex ℝ t)
+theorem injectivelyPathConnectedSpace_frame {s t : Set ℝ} (hs : Convex ℝ s) (ht : Convex ℝ t)
     {a b : ℝ} (ha : a ∈ s) (hb : b ∈ t) (hia : Irrational a) (hib : Irrational b) :
-    ArcConnectedSpace (frame s t) := by
+    InjectivelyPathConnectedSpace (frame s t) := by
   let hub : frame s t := ⟨(a, b), ha, hb, Or.inl hia⟩
   have hj (x : frame s t) : ArcJoined x hub := by
     rcases x.property.2.2 with hx | hx

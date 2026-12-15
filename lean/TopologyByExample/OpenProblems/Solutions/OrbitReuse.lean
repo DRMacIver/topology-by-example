@@ -149,7 +149,7 @@ theorem op5058 :
 /-- TBE-OP-5077. Apply the compact-open criterion to the open long ray. -/
 theorem op5077 :
     HomeomorphismGroupsRowMUA4x064CompactOpenHomeoGroupAndNotStrongly2HomogenHE19E47 := by
-  have := OpenLongRay.locallyArcConnectedSpace
+  have := OpenLongRay.locallyInjectivelyPathConnectedSpace
   exact ⟨OpenLongRay, inferInstance, locallyCompact_locallyConnected_t2_compactOpenHomeoGroup,
     inferInstance, rayNotTwo, TbeOp5689.proved, inferInstance⟩
 
@@ -213,7 +213,7 @@ theorem op5093 :
 /-- TBE-OP-5100. First countability rules out a compatible group on the long line. -/
 theorem op5100 :
     HomeomorphismGroupsRowMUA4x087CompactOpenHomeoGroupAndStrongly2HomogeneouHAB93C1 := by
-  have := LongLine.locallyArcConnectedSpace
+  have := LongLine.locallyInjectivelyPathConnectedSpace
   exact ⟨LongLine, inferInstance, fun _ ↦ longNotMetric firstCountable_t0_admitsGroup_metrizable,
     LongLine.not_compactSpace, locallyCompact_locallyConnected_t2_compactOpenHomeoGroup,
     TbeOp5650.proved, inferInstance⟩

@@ -648,8 +648,8 @@ noncomputable example : TopologicalSpace Circle := inferInstance
 example : TopologyByExample.AdmitsTopologicalGroupStructure Circle :=
     TopologyByExample.PolishSpaces.circle_admitsTopologicalGroupStructure
 -- circle: arc-connected = true
-example : TopologyByExample.ArcConnectedSpace Circle :=
-    TopologyByExample.arcConnectedSpace_circle
+example : TopologyByExample.InjectivelyPathConnectedSpace Circle :=
+    TopologyByExample.injectivelyPathConnectedSpace_circle
 -- circle: aspherical = true
 example : TopologyByExample.AsphericalSpace Circle :=
     TopologyByExample.CWManifolds.circle_aspherical
@@ -696,8 +696,8 @@ example : ¬(TopologyByExample.HasCutPoint Circle) :=
 example : ¬(∃ o : LinearOrder Circle, @OrderTopology Circle _ o.toPreorder) :=
     TopologyByExample.CompactHausdorff.circle_not_linearlyOrderable
 -- circle: locally-arc-connected = true
-example : TopologyByExample.LocallyArcConnectedSpace Circle :=
-    TopologyByExample.locallyArcConnectedSpace_circle
+example : TopologyByExample.LocallyInjectivelyPathConnectedSpace Circle :=
+    TopologyByExample.locallyInjectivelyPathConnectedSpace_circle
 -- circle: locally-contractible = true
 example : TopologyByExample.LocalHomotopy.LocalContractible (Circle) :=
     TopologyByExample.SatV3.circle_localContractible
@@ -865,7 +865,7 @@ example (X : Type u) [LinearOrder X] (h_has_bot : ∃ x : X, IsBot x) [h_no_top 
     T0Space (Topology.WithUpperSet X) := by
   exact inferInstance
 -- closed-ray-omega-one: arc-connected = false
-example : ¬(TopologyByExample.ArcConnectedSpace (Topology.WithUpperSet TopologyByExample.OmegaOne)) :=
+example : ¬(TopologyByExample.InjectivelyPathConnectedSpace (Topology.WithUpperSet TopologyByExample.OmegaOne)) :=
     TopologyByExample.OrdinalRayArcs.closedRay.1
 -- closed-ray-omega-one: cardinality-aleph-one = true
 example : Cardinal.mk (Topology.WithUpperSet TopologyByExample.OmegaOne) = Cardinal.aleph 1 :=
@@ -895,7 +895,7 @@ example : ¬(TopologyByExample.DSpace (Topology.WithUpperSet TopologyByExample.O
 example : ¬(TopologyByExample.FixedPointProperty (Topology.WithUpperSet TopologyByExample.OmegaOne)) :=
     TopologyByExample.FixedOrders.ordinal_free
 -- closed-ray-omega-one: locally-arc-connected = false
-example : ¬(TopologyByExample.LocallyArcConnectedSpace (Topology.WithUpperSet TopologyByExample.OmegaOne)) :=
+example : ¬(TopologyByExample.LocallyInjectivelyPathConnectedSpace (Topology.WithUpperSet TopologyByExample.OmegaOne)) :=
     TopologyByExample.OrdinalRayArcs.closedRay.2
 -- closed-ray-omega-one: noetherian = true
 example : TopologicalSpace.NoetherianSpace (Topology.WithUpperSet TopologyByExample.OmegaOne) :=
@@ -1393,8 +1393,8 @@ example : ¬(TopologyByExample.HomogeneousSpace (TopologyByExample.CWKleinBottle
 -- large-rigid-dyadic-continuum
 noncomputable example : TopologicalSpace TopologyByExample.RigidCubeQuotient.Continuum := inferInstance
 -- large-rigid-dyadic-continuum: arc-connected = true
-example : TopologyByExample.ArcConnectedSpace TopologyByExample.RigidCubeQuotient.Continuum :=
-    TopologyByExample.RigidCubeQuotient.Continuum.arcConnectedSpace
+example : TopologyByExample.InjectivelyPathConnectedSpace TopologyByExample.RigidCubeQuotient.Continuum :=
+    TopologyByExample.RigidCubeQuotient.Continuum.injectivelyPathConnectedSpace
 -- large-rigid-dyadic-continuum: cardinality-at-most-2-to-c = false
 example : ¬(Cardinal.mk TopologyByExample.RigidCubeQuotient.Continuum ≤ 2 ^ Cardinal.continuum) :=
     TopologyByExample.RigidCubeQuotient.Continuum.not_cardinalityAtMostTwoToContinuum
@@ -1411,8 +1411,8 @@ example : TopologyByExample.DyadicSpace TopologyByExample.RigidCubeQuotient.Cont
 example : ¬(TopologyByExample.HasCountableDispersionSet TopologyByExample.RigidCubeQuotient.Continuum) :=
     TopologyByExample.RigidCubeQuotient.Continuum.no_dispersion
 -- large-rigid-dyadic-continuum: locally-arc-connected = true
-example : TopologyByExample.LocallyArcConnectedSpace TopologyByExample.RigidCubeQuotient.Continuum :=
-    TopologyByExample.RigidCubeQuotient.Continuum.locallyArcConnectedSpace
+example : TopologyByExample.LocallyInjectivelyPathConnectedSpace TopologyByExample.RigidCubeQuotient.Continuum :=
+    TopologyByExample.RigidCubeQuotient.Continuum.locallyInjectivelyPathConnectedSpace
 -- large-rigid-dyadic-continuum: locally-path-connected = true
 example : LocallyPathConnectedSpace TopologyByExample.RigidCubeQuotient.Continuum :=
     TopologyByExample.RigidCubeQuotient.Continuum.locallyPathConnected
@@ -1881,8 +1881,8 @@ example : Nontrivial TopologyByExample.OmegaOne :=
 -- omega-one-tail-poset-indiscrete
 noncomputable example : TopologicalSpace TopologyByExample.OmegaOneTailPosetIndiscrete := inferInstance
 -- omega-one-tail-poset-indiscrete: arc-connected = false
-example : ¬(TopologyByExample.ArcConnectedSpace TopologyByExample.OmegaOneTailPosetIndiscrete) :=
-    TopologyByExample.OmegaOneTailPosetIndiscrete.not_arcConnectedSpace
+example : ¬(TopologyByExample.InjectivelyPathConnectedSpace TopologyByExample.OmegaOneTailPosetIndiscrete) :=
+    TopologyByExample.OmegaOneTailPosetIndiscrete.not_injectivelyPathConnectedSpace
 -- omega-one-tail-poset-indiscrete: biconnected = false
 example : ¬(TopologyByExample.BiconnectedSpace TopologyByExample.OmegaOneTailPosetIndiscrete) :=
     TopologyByExample.OmegaOneTailPosetIndiscrete.not_biconnectedSpace
@@ -2183,8 +2183,8 @@ example : ¬(TopologyByExample.HasCountableDispersionSet TopologyByExample.Radia
 example : ¬(TopologyByExample.HomogeneousSpace TopologyByExample.RadialInterval) :=
     TopologyByExample.RadialInterval.not_homogeneous
 -- radial-interval: locally-arc-connected = true
-example : TopologyByExample.LocallyArcConnectedSpace TopologyByExample.RadialInterval :=
-    TopologyByExample.RadialInterval.locallyArcConnectedSpace
+example : TopologyByExample.LocallyInjectivelyPathConnectedSpace TopologyByExample.RadialInterval :=
+    TopologyByExample.RadialInterval.locallyInjectivelyPathConnectedSpace
 -- radial-interval: paracompact = true
 example : ParacompactSpace TopologyByExample.RadialInterval :=
     inferInstance
@@ -2218,8 +2218,8 @@ example : Nonempty TopologyByExample.RadialInterval :=
 -- ray-extension-comb
 noncomputable example : TopologicalSpace TopologyByExample.RayExtensionComb := inferInstance
 -- ray-extension-comb: arc-connected = true
-example : TopologyByExample.ArcConnectedSpace TopologyByExample.RayExtensionComb :=
-    TopologyByExample.RayExtensionComb.arcConnectedSpace
+example : TopologyByExample.InjectivelyPathConnectedSpace TopologyByExample.RayExtensionComb :=
+    TopologyByExample.RayExtensionComb.injectivelyPathConnectedSpace
 -- ray-extension-comb: biconnected = false
 example : ¬(TopologyByExample.BiconnectedSpace TopologyByExample.RayExtensionComb) :=
     TopologyByExample.RayExtensionComb.not_biconnectedSpace

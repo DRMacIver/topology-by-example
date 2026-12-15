@@ -73,9 +73,10 @@ private theorem no_radial : ¬RadialSpace X :=
   have : ContainsBetaNat X := beta
   containsBetaNat_not_radialSpace
 
-private theorem arc : ArcConnectedSpace X := arcConnectedSpace
+private theorem arc : InjectivelyPathConnectedSpace X := injectivelyPathConnectedSpace
 
-private theorem local_arc : LocallyArcConnectedSpace X := locallyArcConnectedSpace
+private theorem local_arc : LocallyInjectivelyPathConnectedSpace X
+    := locallyInjectivelyPathConnectedSpace
 
 /-- TBE-OP-6663 follows from the labelled interval quotient. -/
 theorem op6663 : Curated100Frontier6663 :=
@@ -135,11 +136,11 @@ theorem op8818 : Curated100Frontier8818 :=
 
 /-- TBE-OP-9227 follows from the labelled interval quotient. -/
 theorem op9227 : Curated100Frontier9227 :=
-  ⟨X, inferInstance, arc, beta, rigid⟩
+  ⟨X, inferInstance, (@TopologyByExample.ArcConnectedSpace.of_injectivelyPathConnectedSpace _ _ (arc) _), beta, rigid⟩
 
 /-- TBE-OP-9235 follows from the labelled interval quotient. -/
 theorem op9235 : Curated100Frontier9235 :=
-  ⟨X, inferInstance, beta, local_arc, rigid⟩
+  ⟨X, inferInstance, beta, (@TopologyByExample.LocallyArcConnectedSpace.of_locallyInjectivelyPathConnectedSpace _ _ (local_arc) _), rigid⟩
 
 /-- TBE-OP-9274 follows from the labelled interval quotient. -/
 theorem op9274 : Curated100Frontier9274 :=
@@ -147,7 +148,7 @@ theorem op9274 : Curated100Frontier9274 :=
 
 /-- TBE-OP-9352 follows from the labelled interval quotient. -/
 theorem op9352 : Curated100Frontier9352 :=
-  ⟨X, inferInstance, local_arc, rigid, no_frechet⟩
+  ⟨X, inferInstance, (@TopologyByExample.LocallyArcConnectedSpace.of_locallyInjectivelyPathConnectedSpace _ _ (local_arc) _), rigid, no_frechet⟩
 
 /-- TBE-OP-9388 follows from the labelled interval quotient. -/
 theorem op9388 : Curated100Frontier9388 :=
@@ -155,19 +156,19 @@ theorem op9388 : Curated100Frontier9388 :=
 
 /-- TBE-OP-9605 follows from the labelled interval quotient. -/
 theorem op9605 : Curated100Frontier9605 :=
-  ⟨X, inferInstance, arc, rigid, no_ct⟩
+  ⟨X, inferInstance, (@TopologyByExample.ArcConnectedSpace.of_injectivelyPathConnectedSpace _ _ (arc) _), rigid, no_ct⟩
 
 /-- TBE-OP-9633 follows from the labelled interval quotient. -/
 theorem op9633 : Curated100Frontier9633 :=
-  ⟨X, inferInstance, local_arc, rigid, no_ct⟩
+  ⟨X, inferInstance, (@TopologyByExample.LocallyArcConnectedSpace.of_locallyInjectivelyPathConnectedSpace _ _ (local_arc) _), rigid, no_ct⟩
 
 /-- TBE-OP-9675 follows from the labelled interval quotient. -/
 theorem op9675 : Curated100Frontier9675 :=
-  ⟨X, inferInstance, arc, rigid, no_frechet⟩
+  ⟨X, inferInstance, (@TopologyByExample.ArcConnectedSpace.of_injectivelyPathConnectedSpace _ _ (arc) _), rigid, no_frechet⟩
 
 /-- TBE-OP-9698 follows from the labelled interval quotient. -/
 theorem op9698 : Curated100Frontier9698 :=
-  ⟨X, inferInstance, local_arc, rigid, no_radial⟩
+  ⟨X, inferInstance, (@TopologyByExample.LocallyArcConnectedSpace.of_locallyInjectivelyPathConnectedSpace _ _ (local_arc) _), rigid, no_radial⟩
 
 /-- TBE-OP-9845 follows from the labelled interval quotient. -/
 theorem op9845 : Curated100Frontier9845 :=
@@ -175,30 +176,30 @@ theorem op9845 : Curated100Frontier9845 :=
 
 /-- TBE-OP-9898 follows from the labelled interval quotient. -/
 theorem op9898 : Curated100Frontier9898 :=
-  ⟨X, inferInstance, arc, rigid, no_sequential⟩
+  ⟨X, inferInstance, (@TopologyByExample.ArcConnectedSpace.of_injectivelyPathConnectedSpace _ _ (arc) _), rigid, no_sequential⟩
 
 /-- TBE-OP-9911 follows from the labelled interval quotient. -/
 theorem op9911 : Curated100Frontier9911 :=
-  ⟨X, inferInstance, local_arc, rigid, no_sequential⟩
+  ⟨X, inferInstance, (@TopologyByExample.LocallyArcConnectedSpace.of_locallyInjectivelyPathConnectedSpace _ _ (local_arc) _), rigid, no_sequential⟩
 
 /-- TBE-OP-10005 follows from the labelled interval quotient. -/
 theorem op10005 : Curated100Frontier10005 :=
-  ⟨X, inferInstance, arc, rigid, no_radial⟩
+  ⟨X, inferInstance, (@TopologyByExample.ArcConnectedSpace.of_injectivelyPathConnectedSpace _ _ (arc) _), rigid, no_radial⟩
 
 /-- TBE-OP-10199 follows from the labelled interval quotient. -/
 theorem op10199 : Curated100Frontier10199 :=
-  ⟨X, inferInstance, arc, rigid, no_hp⟩
+  ⟨X, inferInstance, (@TopologyByExample.ArcConnectedSpace.of_injectivelyPathConnectedSpace _ _ (arc) _), rigid, no_hp⟩
 
 /-- TBE-OP-10260 follows from the labelled interval quotient. -/
 theorem op10260 : Curated100Frontier10260 :=
-  ⟨X, inferInstance, local_arc, rigid, no_hp⟩
+  ⟨X, inferInstance, (@TopologyByExample.LocallyArcConnectedSpace.of_locallyInjectivelyPathConnectedSpace _ _ (local_arc) _), rigid, no_hp⟩
 
 /-- TBE-OP-10723 follows from the labelled interval quotient. -/
 theorem op10723 : Curated100Frontier10723 :=
-  ⟨X, inferInstance, arc, rigid, no_cn⟩
+  ⟨X, inferInstance, (@TopologyByExample.ArcConnectedSpace.of_injectivelyPathConnectedSpace _ _ (arc) _), rigid, no_cn⟩
 
 /-- TBE-OP-10784 follows from the labelled interval quotient. -/
 theorem op10784 : Curated100Frontier10784 :=
-  ⟨X, inferInstance, local_arc, rigid, no_cn⟩
+  ⟨X, inferInstance, (@TopologyByExample.LocallyArcConnectedSpace.of_locallyInjectivelyPathConnectedSpace _ _ (local_arc) _), rigid, no_cn⟩
 
 end TopologyByExample.OpenProblems.Solutions.TbeOp6663

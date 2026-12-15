@@ -174,11 +174,11 @@ local instance : CoreCompactSpace F := by
   have : LocallyCompactSpace F := locallyCompactSpace_of_cSpace
   exact coreCompactSpace_of_locallyCompactSpace
 
-local instance : ArcConnectedSpace Arcs :=
-  arcConnectedSpace_prod_indiscrete_of_not_small large
+local instance : InjectivelyPathConnectedSpace Arcs :=
+  injectivelyPathConnectedSpace_prod_indiscrete_of_not_small large
 
-local instance : LocallyArcConnectedSpace Arcs :=
-  locallyArcConnectedSpace_prod_indiscrete_of_not_small large
+local instance : LocallyInjectivelyPathConnectedSpace Arcs :=
+  locallyInjectivelyPathConnectedSpace_prod_indiscrete_of_not_small large
 
 private theorem arcs_bad : ¬WeaklyLocallyCompactSpace Arcs :=
   fun h ↦ not_weak (ClosedExtension.weaklyLocallyCompactSpace_iff.mp

@@ -42,7 +42,7 @@ namespace TopologyByExample.OpenProblems.Solutions.SobolewskiContinuum
 namespace Uac
 
 /-- A set is *good* if it is arc-unique and arc-connected. -/
-def Good (S : Set E4) : Prop := ArcUnique S ∧ ArcConnectedSpace S
+def Good (S : Set E4) : Prop := ArcUnique S ∧ InjectivelyPathConnectedSpace S
 
 /-! ### The local conditions of the gluing lemma -/
 
@@ -96,7 +96,7 @@ theorem Good.union {T' E : Set E4} {e : E4} (h1 : Good T') (h2 : Good E) (hTE : 
     (hT : ∀ γ : C(I, E4), range γ ⊆ T' ∪ E → ∀ t, γ t ∈ T' \ {e} → ∀ᶠ t' in 𝓝 t, γ t' ∈ T') :
     Good (T' ∪ E) :=
   ⟨arcUnique_union hTE hE hT h1.1 h2.1,
-    arcConnectedSpace_union h1.2 h2.2 (by rw [hTE]; exact singleton_nonempty e)⟩
+    injectivelyPathConnectedSpace_union h1.2 h2.2 (by rw [hTE]; exact singleton_nonempty e)⟩
 
 theorem Good.union_closed {T' E : Set E4} {e : E4} (h1 : Good T') (h2 : Good E)
     (hTE : T' ∩ E = {e}) (hT' : IsClosed T') (hE : IsClosed E) : Good (T' ∪ E) :=
@@ -107,32 +107,34 @@ theorem Good.union_closed {T' E : Set E4} {e : E4} (h1 : Good T') (h2 : Good E)
 
 /-! ### The pieces -/
 
-theorem arcConnectedSpace_image_Icc {f : ℝ → E4} (hf : Continuous f) {a b : ℝ}
-    (hi : InjOn f (Icc a b)) : ArcConnectedSpace (f '' Icc a b) :=
-  arcConnectedSpace_image_of_continuousOn hf.continuousOn hi
-    (arcConnectedSpace_of_convex (convex_Icc a b))
+theorem injectivelyPathConnectedSpace_image_Icc {f : ℝ → E4} (hf : Continuous f) {a b : ℝ}
+    (hi : InjOn f (Icc a b)) : InjectivelyPathConnectedSpace (f '' Icc a b) :=
+  injectivelyPathConnectedSpace_image_of_continuousOn hf.continuousOn hi
+    (injectivelyPathConnectedSpace_of_convex (convex_Icc a b))
 
-theorem arcConnectedSpace_two_segments (x y z : E4) :
-    ArcConnectedSpace (segment ℝ x y ∪ segment ℝ y z : Set E4) :=
-  arcConnectedSpace_union (arcConnectedSpace_of_convex (convex_segment x y))
-    (arcConnectedSpace_of_convex (convex_segment y z))
+theorem injectivelyPathConnectedSpace_two_segments (x y z : E4) :
+    InjectivelyPathConnectedSpace (segment ℝ x y ∪ segment ℝ y z : Set E4) :=
+  injectivelyPathConnectedSpace_union (injectivelyPathConnectedSpace_of_convex (convex_segment x y))
+    (injectivelyPathConnectedSpace_of_convex (convex_segment y z))
     ⟨y, right_mem_segment ℝ x y, left_mem_segment ℝ y z⟩
 
 theorem good_line (w : ℝ) : Good (line w) := by
   refine ⟨arcUnique_of_injOn continuous_fst (injOn_fst_line w), ?_⟩
   have h : line w = (fun s ↦ pt s w) '' univ := (image_univ).symm
   rw [h]
-  exact arcConnectedSpace_image_of_continuousOn
+  exact injectivelyPathConnectedSpace_image_of_continuousOn
     (continuous_pt.comp (continuous_id.prodMk continuous_const)).continuousOn
-    (fun s _ s' _ e ↦ (pt_inj e).1) (arcConnectedSpace_of_convex convex_univ)
+    (fun s _ s' _ e ↦ (pt_inj e).1) (injectivelyPathConnectedSpace_of_convex convex_univ)
 
 theorem good_segI : Good segI :=
   ⟨arcUnique_of_injOn (by fun_prop) injOn_b_segI,
-    arcConnectedSpace_image_Icc (by fun_prop) fun _ _ _ _ e ↦ congrArg (fun q : E4 ↦ q.2.1) e⟩
+    injectivelyPathConnectedSpace_image_Icc (by fun_prop) fun _ _ _ _ e ↦ congrArg
+        (fun q : E4 ↦ q.2.1) e⟩
 
 theorem good_segI' : Good segI' :=
   ⟨arcUnique_of_injOn (by fun_prop) injOn_b_segI',
-    arcConnectedSpace_image_Icc (by fun_prop) fun _ _ _ _ e ↦ congrArg (fun q : E4 ↦ q.2.1) e⟩
+    injectivelyPathConnectedSpace_image_Icc (by fun_prop) fun _ _ _ _ e ↦ congrArg
+        (fun q : E4 ↦ q.2.1) e⟩
 
 theorem injOn_bridgePt (k : ℕ) : InjOn (bridgePt k) (Icc 0 π) := by
   intro θ hθ θ' hθ' h
@@ -148,22 +150,22 @@ theorem injOn_bridgePt (k : ℕ) : InjOn (bridgePt k) (Icc 0 π) := by
 
 theorem good_bridge (k : ℕ) : Good (bridge k) :=
   ⟨arcUnique_of_injOn (by fun_prop) (injOn_c_bridge k),
-    arcConnectedSpace_image_Icc (continuous_bridgePt k) (injOn_bridgePt k)⟩
+    injectivelyPathConnectedSpace_image_Icc (continuous_bridgePt k) (injOn_bridgePt k)⟩
 
 theorem good_arm (m : ℝ) :
     Good (segment ℝ ((1 : ℝ), (-1 : ℝ), m, (0 : ℝ)) (1, -2, m, 0) ∪
       segment ℝ (1, -2, m, 0) ptO) := by
-  refine ⟨?_, arcConnectedSpace_two_segments _ _ _⟩
+  refine ⟨?_, injectivelyPathConnectedSpace_two_segments _ _ _⟩
   rw [arm_eq]
   exact arcUnique_of_injOn (by fun_prop) (injOn_b_arm m)
 
 theorem good_armD : Good armD := by
-  refine ⟨?_, arcConnectedSpace_two_segments _ _ _⟩
+  refine ⟨?_, injectivelyPathConnectedSpace_two_segments _ _ _⟩
   rw [armD_eq]
   exact arcUnique_of_injOn (by fun_prop) injOn_armD
 
 theorem good_armB : Good armB := by
-  refine ⟨?_, arcConnectedSpace_two_segments _ _ _⟩
+  refine ⟨?_, injectivelyPathConnectedSpace_two_segments _ _ _⟩
   rw [armB_eq]
   exact arcUnique_of_injOn (by fun_prop) injOn_armB
 
@@ -258,8 +260,8 @@ end Uac
 open Uac
 
 /-- The model of Sobolewski's continuum is arc-connected. -/
-theorem arcConnectedSpace_SobX : ArcConnectedSpace SobX := by
-  have h := arcConnectedSpace_iUnion_of_monotone stage_mono (fun n ↦ (good_stage n).2)
+theorem injectivelyPathConnectedSpace_SobX : InjectivelyPathConnectedSpace SobX := by
+  have h := injectivelyPathConnectedSpace_iUnion_of_monotone stage_mono (fun n ↦ (good_stage n).2)
   unfold SobX
   rw [Xset_eq_iUnion_stage]
   exact h
@@ -271,7 +273,7 @@ theorem isMetricContinuum_SobX : IsMetricContinuum SobX := by
   have hD : ((0 : ℝ), (-1 : ℝ), (0 : ℝ), (0 : ℝ)) ∈ Xset :=
     segI_subset_Xset ⟨-1, ⟨le_rfl, by norm_num⟩, rfl⟩
   have : Nonempty SobX := ⟨⟨ptO, hO⟩⟩
-  have := arcConnectedSpace_SobX
+  have := injectivelyPathConnectedSpace_SobX
   have := PathPreconnectedSpace.pathConnectedSpace (X := SobX)
   refine ⟨⟨?_, isCompact_iff_compactSpace.1 isCompact_Xset, inferInstance, inferInstance⟩,
     inferInstance⟩
@@ -282,7 +284,7 @@ theorem isMetricContinuum_SobX : IsMetricContinuum SobX := by
 /-- The model of Sobolewski's continuum is uniquely arcwise connected. -/
 theorem isUniquelyArcwiseConnected_SobX :
     HoustonAndNadlerContinua.IsUniquelyArcwiseConnected SobX :=
-  isUniquelyArcwiseConnected_of isMetricContinuum_SobX arcConnectedSpace_SobX
+  isUniquelyArcwiseConnected_of isMetricContinuum_SobX injectivelyPathConnectedSpace_SobX
     (arcUnique_univ_subtype arcUnique_Xset)
 
 end TopologyByExample.OpenProblems.Solutions.SobolewskiContinuum

@@ -43,13 +43,14 @@ private theorem preconnected_of_pathPreconnected {X : Type*} [TopologicalSpace X
     infer_instance
   · exact ⟨fun _ _ _ _ _ ⟨x, _, _⟩ _ ↦ (hne ⟨x⟩).elim⟩
 
-private theorem locallyConnected_of_locallyArcConnected {X : Type*} [TopologicalSpace X]
-    [LocallyArcConnectedSpace X] : LocallyConnectedSpace X := by
+private theorem locallyConnected_of_locallyInjectivelyPathConnected {X : Type*} [TopologicalSpace X]
+    [LocallyInjectivelyPathConnectedSpace X] : LocallyConnectedSpace X := by
   refine ⟨fun x ↦ ⟨fun s ↦ ⟨fun hs ↦ ?_,
     fun ⟨V, ⟨hVo, hxV, _⟩, hVs⟩ ↦ Filter.mem_of_superset (hVo.mem_nhds hxV) hVs⟩⟩⟩
   rw [mem_nhds_iff] at hs
   obtain ⟨U, hUs, hUopen, hxU⟩ := hs
-  obtain ⟨V, hVopen, hxV, hVU, hVarc⟩ := LocallyArcConnectedSpace.exists_open x U hUopen hxU
+  obtain ⟨V, hVopen, hxV, hVU, hVarc⟩
+      := LocallyInjectivelyPathConnectedSpace.exists_open x U hUopen hxU
   have hVpre : PreconnectedSpace V := @preconnected_of_pathPreconnected V _ inferInstance
   have hVconn : IsPreconnected V := isPreconnected_iff_preconnectedSpace.mpr hVpre
   exact ⟨V, ⟨hVopen, hxV, ⟨x, hxV⟩, hVconn⟩, hVU.trans hUs⟩
@@ -98,7 +99,7 @@ private theorem preconnected_of_fixedPointProperty {X : Type*} [TopologicalSpace
 locally compact. -/
 theorem not_curated100Frontier6998 : ¬ Curated100Frontier6998 := by
   rintro ⟨X, _, ⟨o, ho⟩, hLA, hnot⟩
-  have : LocallyConnectedSpace X := locallyConnected_of_locallyArcConnected
+  have : LocallyConnectedSpace X := locallyConnected_of_locallyInjectivelyPathConnected
   exact hnot (@locallyCompactSpace_of_locallyConnectedSpace_orderTopology X _ o ho _)
 
 /-- Refutation of `TBE-OP-7002`: every arc-connected LOTS is preconnected, hence locally
@@ -156,7 +157,7 @@ theorem not_curated100Frontier7615 : ¬ Curated100Frontier7615 := by
 hence Baire. -/
 theorem not_curated100Frontier8033 : ¬ Curated100Frontier8033 := by
   rintro ⟨X, _, ⟨o, ho⟩, hLA, hnot⟩
-  have : LocallyConnectedSpace X := locallyConnected_of_locallyArcConnected
+  have : LocallyConnectedSpace X := locallyConnected_of_locallyInjectivelyPathConnected
   have : LocallyCompactSpace X :=
     @locallyCompactSpace_of_locallyConnectedSpace_orderTopology X _ o ho _
   exact hnot inferInstance

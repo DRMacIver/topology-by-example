@@ -50,15 +50,17 @@ theorem op7303 : Curated100Frontier7303 :=
 
 /-- TBE-OP-8079 follows from the sum of punctured rigid squares. -/
 theorem op8079 : Curated100Frontier8079 :=
-  ⟨Space, inferInstance, locallyArcConnectedSpace, rigidSpace, not_secondCountableTopology⟩
+  ⟨Space, inferInstance, (@TopologyByExample.LocallyArcConnectedSpace.of_locallyInjectivelyPathConnectedSpace _ _ (locallyInjectivelyPathConnectedSpace) _), rigidSpace,
+      not_secondCountableTopology⟩
 
 /-- TBE-OP-8780 follows from the sum of punctured rigid squares. -/
 theorem op8780 : Curated100Frontier8780 :=
-  ⟨Space, inferInstance, locallyArcConnectedSpace, rigidSpace, no_hereditarilySeparable⟩
+  ⟨Space, inferInstance, (@TopologyByExample.LocallyArcConnectedSpace.of_locallyInjectivelyPathConnectedSpace _ _ (locallyInjectivelyPathConnectedSpace) _), rigidSpace, no_hereditarilySeparable⟩
 
 /-- TBE-OP-8931 follows from the sum of punctured rigid squares. -/
 theorem op8931 : Curated100Frontier8931 :=
-  ⟨Space, inferInstance, locallyArcConnectedSpace, rigidSpace, not_countableChainCondition⟩
+  ⟨Space, inferInstance, (@TopologyByExample.LocallyArcConnectedSpace.of_locallyInjectivelyPathConnectedSpace _ _ (locallyInjectivelyPathConnectedSpace) _), rigidSpace,
+      not_countableChainCondition⟩
 
 /-- TBE-OP-9014 follows from the sum of punctured rigid squares. -/
 theorem op9014 : Curated100Frontier9014 :=
@@ -66,15 +68,15 @@ theorem op9014 : Curated100Frontier9014 :=
 
 /-- TBE-OP-9044 follows from the sum of punctured rigid squares. -/
 theorem op9044 : Curated100Frontier9044 :=
-  ⟨Space, inferInstance, locallyArcConnectedSpace, rigidSpace, no_hereditarilyLindelof⟩
+  ⟨Space, inferInstance, (@TopologyByExample.LocallyArcConnectedSpace.of_locallyInjectivelyPathConnectedSpace _ _ (locallyInjectivelyPathConnectedSpace) _), rigidSpace, no_hereditarilyLindelof⟩
 
 /-- TBE-OP-9104 follows from the sum of punctured rigid squares. -/
 theorem op9104 : Curated100Frontier9104 :=
-  ⟨Space, inferInstance, locallyArcConnectedSpace, rigidSpace, not_separableSpace⟩
+  ⟨Space, inferInstance, (@TopologyByExample.LocallyArcConnectedSpace.of_locallyInjectivelyPathConnectedSpace _ _ (locallyInjectivelyPathConnectedSpace) _), rigidSpace, not_separableSpace⟩
 
 /-- TBE-OP-9314 follows from the sum of punctured rigid squares. -/
 theorem op9314 : Curated100Frontier9314 :=
-  ⟨Space, inferInstance, locallyArcConnectedSpace, rigidSpace, not_lindelofSpace⟩
+  ⟨Space, inferInstance, (@TopologyByExample.LocallyArcConnectedSpace.of_locallyInjectivelyPathConnectedSpace _ _ (locallyInjectivelyPathConnectedSpace) _), rigidSpace, not_lindelofSpace⟩
 
 /-- TBE-OP-10487 follows from the sum of punctured rigid squares. -/
 theorem op10487 : Curated100Frontier10487 :=

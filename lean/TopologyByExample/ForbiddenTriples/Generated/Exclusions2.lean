@@ -133,10 +133,10 @@ assert_standard_axioms T456
 
 /-- T457 excludes `embedded-arc-connected ultraparacompact ~unique-path-class`. -/
 theorem T457 (X : Type u) [t : TopologicalSpace X]
-    (h0 : TopologyByExample.EmbeddedArcs.Connected X)
+    (h0 : TopologyByExample.ArcConnectedSpace X)
     (h1 : TopologyByExample.UltraparacompactSpace X)
     (h2 : ¬(IsEmpty X ∨ SimplyConnectedSpace X)) : False := by
-  have d0 : TopologyByExample.ArcConnectedSpace X := (@imp0266 (X) t h0)
+  have d0 : TopologyByExample.InjectivelyPathConnectedSpace X := (@imp0266 (X) t h0)
   have d1 : TopologyByExample.PathPreconnectedSpace X := (@imp0233 (X) t d0)
   have d2 : PreconnectedSpace X := (@imp0234 (X) t d1)
   have d3 : TopologyByExample.UltranormalSpace X := Classical.byContradiction (fun hx ↦ (@f7_1 (X) t h1 hx))
@@ -317,7 +317,7 @@ assert_standard_axioms T469
 /-- T470 excludes `lc ~locally-arc-connected monotonically-normal`. -/
 theorem T470 (X : Type u) [t : TopologicalSpace X]
     (h0 : LocallyContractibleSpace (X))
-    (h1 : ¬(TopologyByExample.LocallyArcConnectedSpace X))
+    (h1 : ¬(TopologyByExample.LocallyInjectivelyPathConnectedSpace X))
     (h2 : TopologyByExample.MonotonicallyNormalSpace X) : False := by
   have d0 : TopologyByExample.HereditarilyCollectionwiseNormalSpace X := (@imp0744 (X) t h2)
   have d1 : TopologyByExample.CollectionwiseNormalSpace X := (@imp0745 (X) t d0)
@@ -526,7 +526,7 @@ assert_standard_axioms T483
 
 /-- T484 excludes `~arc-connected separable-compression weakly-contractible`. -/
 theorem T484 (X : Type u) [t : TopologicalSpace X]
-    (h0 : ¬(TopologyByExample.ArcConnectedSpace X))
+    (h0 : ¬(TopologyByExample.InjectivelyPathConnectedSpace X))
     (h1 : TopologyByExample.SeparableCompression X)
     (h2 : TopologyByExample.LocalHomotopy.WeakContractible (X)) : False := by
   have d0 : TopologyByExample.SubmetrizableSpace X := (@imp0055 (X) t h1)
@@ -1028,9 +1028,9 @@ assert_standard_axioms T515
 /-- T516 excludes `~cozero-complemented embedded-arc-connected ultraparacompact`. -/
 theorem T516 (X : Type u) [t : TopologicalSpace X]
     (h0 : ¬(TopologyByExample.CozeroComplementedSpace X))
-    (h1 : TopologyByExample.EmbeddedArcs.Connected X)
+    (h1 : TopologyByExample.ArcConnectedSpace X)
     (h2 : TopologyByExample.UltraparacompactSpace X) : False := by
-  have d0 : TopologyByExample.ArcConnectedSpace X := (@imp0266 (X) t h1)
+  have d0 : TopologyByExample.InjectivelyPathConnectedSpace X := (@imp0266 (X) t h1)
   have d1 : TopologyByExample.PathPreconnectedSpace X := (@imp0233 (X) t d0)
   have d2 : PreconnectedSpace X := (@imp0234 (X) t d1)
   have d3 : TopologyByExample.UltranormalSpace X := Classical.byContradiction (fun hx ↦ (@f7_1 (X) t h2 hx))
@@ -1295,7 +1295,7 @@ assert_standard_axioms T532
 
 /-- T533 excludes `embedded-arc-connected ~k1-space ultraparacompact`. -/
 theorem T533 (X : Type u) [t : TopologicalSpace X]
-    (h0 : TopologyByExample.EmbeddedArcs.Connected X)
+    (h0 : TopologyByExample.ArcConnectedSpace X)
     (h1 : ¬(CompactlyCoherentSpace X))
     (h2 : TopologyByExample.UltraparacompactSpace X) : False := by
   have d0 : TopologyByExample.UltranormalSpace X := Classical.byContradiction (fun hx ↦ (@f7_1 (X) t h2 hx))
@@ -1304,7 +1304,7 @@ theorem T533 (X : Type u) [t : TopologicalSpace X]
   have d3 : R0Space X := (@imp0079 (X) t d2)
   have d4 : CompletelyRegularSpace X := (@imp0080 (X) t d1 d3)
   have d5 : TopologyByExample.StronglyZeroDimensionalSpace X := (@imp0168 (X) t d0)
-  have d6 : TopologyByExample.ArcConnectedSpace X := (@imp0266 (X) t h0)
+  have d6 : TopologyByExample.InjectivelyPathConnectedSpace X := (@imp0266 (X) t h0)
   have d7 : TopologyByExample.PathPreconnectedSpace X := (@imp0233 (X) t d6)
   have d8 : PreconnectedSpace X := (@imp0234 (X) t d7)
   have d9 : T0Space X := (@imp0229 (X) t d2)
@@ -1383,7 +1383,7 @@ theorem T538 (X : Type u) [t : TopologicalSpace X]
   have d4 : T1Space X := (@imp0228 (X) t d3)
   have d5 : T0Space X := (@imp0229 (X) t d4)
   have d6 : TopologyByExample.AdmitsTopologicalGroupStructure X := (@imp0230 (X) t h2)
-  have d7 : TopologyByExample.ArcConnectedSpace X := (@imp0232 (X) t h2)
+  have d7 : TopologyByExample.InjectivelyPathConnectedSpace X := (@imp0232 (X) t h2)
   have d8 : TopologyByExample.PathPreconnectedSpace X := (@imp0233 (X) t d7)
   have d9 : PreconnectedSpace X := (@imp0234 (X) t d8)
   have d10 : CompletelyRegularSpace X := (@imp0235 (X) t d6)
@@ -1462,7 +1462,7 @@ assert_standard_axioms T542
 
 /-- T543 excludes `embedded-arc-connected ~radial ultraparacompact`. -/
 theorem T543 (X : Type u) [t : TopologicalSpace X]
-    (h0 : TopologyByExample.EmbeddedArcs.Connected X)
+    (h0 : TopologyByExample.ArcConnectedSpace X)
     (h1 : ¬(TopologyByExample.RadialSpace X))
     (h2 : TopologyByExample.UltraparacompactSpace X) : False := by
   have d0 : TopologyByExample.UltranormalSpace X := Classical.byContradiction (fun hx ↦ (@f7_1 (X) t h2 hx))
@@ -1471,7 +1471,7 @@ theorem T543 (X : Type u) [t : TopologicalSpace X]
   have d3 : R0Space X := (@imp0079 (X) t d2)
   have d4 : CompletelyRegularSpace X := (@imp0080 (X) t d1 d3)
   have d5 : TopologyByExample.StronglyZeroDimensionalSpace X := (@imp0168 (X) t d0)
-  have d6 : TopologyByExample.ArcConnectedSpace X := (@imp0266 (X) t h0)
+  have d6 : TopologyByExample.InjectivelyPathConnectedSpace X := (@imp0266 (X) t h0)
   have d7 : TopologyByExample.PathPreconnectedSpace X := (@imp0233 (X) t d6)
   have d8 : PreconnectedSpace X := (@imp0234 (X) t d7)
   have d9 : T0Space X := (@imp0229 (X) t d2)
@@ -1690,7 +1690,7 @@ assert_standard_axioms T555
 
 /-- T556 excludes `embedded-arc-connected ~locally-connected ultraparacompact`. -/
 theorem T556 (X : Type u) [t : TopologicalSpace X]
-    (h0 : TopologyByExample.EmbeddedArcs.Connected X)
+    (h0 : TopologyByExample.ArcConnectedSpace X)
     (h1 : ¬(LocallyConnectedSpace X))
     (h2 : TopologyByExample.UltraparacompactSpace X) : False := by
   have d0 : TopologyByExample.UltranormalSpace X := Classical.byContradiction (fun hx ↦ (@f7_1 (X) t h2 hx))
@@ -1699,7 +1699,7 @@ theorem T556 (X : Type u) [t : TopologicalSpace X]
   have d3 : R0Space X := (@imp0079 (X) t d2)
   have d4 : CompletelyRegularSpace X := (@imp0080 (X) t d1 d3)
   have d5 : TopologyByExample.StronglyZeroDimensionalSpace X := (@imp0168 (X) t d0)
-  have d6 : TopologyByExample.ArcConnectedSpace X := (@imp0266 (X) t h0)
+  have d6 : TopologyByExample.InjectivelyPathConnectedSpace X := (@imp0266 (X) t h0)
   have d7 : TopologyByExample.PathPreconnectedSpace X := (@imp0233 (X) t d6)
   have d8 : PreconnectedSpace X := (@imp0234 (X) t d7)
   have d9 : ¬(LocallyPathConnectedSpace X) := (fun hx ↦ h1 (@imp0022 (X) t hx))
@@ -1939,10 +1939,10 @@ assert_standard_axioms T572
 
 /-- T573 excludes `locally-embedded-arc-connected ultraparacompact ~weakly-first-countable`. -/
 theorem T573 (X : Type u) [t : TopologicalSpace X]
-    (h0 : TopologyByExample.EmbeddedArcs.Local X)
+    (h0 : TopologyByExample.LocallyArcConnectedSpace X)
     (h1 : TopologyByExample.UltraparacompactSpace X)
     (h2 : ¬(TopologyByExample.RadialMore.Weak X)) : False := by
-  have d0 : TopologyByExample.LocallyArcConnectedSpace X := (@imp0587 (X) t h0)
+  have d0 : TopologyByExample.LocallyInjectivelyPathConnectedSpace X := (@imp0587 (X) t h0)
   have d1 : LocallyPathConnectedSpace X := (@imp0588 (X) t d0)
   have d2 : LocallyConnectedSpace X := (@imp0022 (X) t d1)
   have d3 : TopologyByExample.UltranormalSpace X := Classical.byContradiction (fun hx ↦ (@f7_1 (X) t h1 hx))
@@ -2080,12 +2080,12 @@ assert_standard_axioms T582
 /-- T583 excludes `countable-sets-closed ~locally-embedded-arc-connected locally-path-connected`. -/
 theorem T583 (X : Type u) [t : TopologicalSpace X]
     (h0 : TopologyByExample.CountableSetsClosed X)
-    (h1 : ¬(TopologyByExample.EmbeddedArcs.Local X))
+    (h1 : ¬(TopologyByExample.LocallyArcConnectedSpace X))
     (h2 : LocallyPathConnectedSpace X) : False := by
   have d0 : TopologyByExample.SequentiallyDiscreteSpace X := Classical.byContradiction (fun hx ↦ (@r6_1 (X) t h0 hx))
   have d1 : TopologyByExample.TotallyPathDisconnectedSpace X := (@imp0004 (X) t d0)
   have d2 : DiscreteTopology X := (@imp0396 (X) t d1 h2)
-  have d3 : TopologyByExample.LocallyArcConnectedSpace X := (@imp0428 (X) t d2)
+  have d3 : TopologyByExample.LocallyInjectivelyPathConnectedSpace X := (@imp0428 (X) t d2)
   have d4 : T1Space X := (@imp0378 (X) t d1)
   have d5 : T0Space X := (@imp0229 (X) t d4)
   have d6 : ¬(Subsingleton X) := (fun hx ↦ h1 (@imp0802 (X) t hx))
@@ -2920,7 +2920,7 @@ assert_standard_axioms T636
 theorem T637 (X : Type u) [t : TopologicalSpace X]
     (h0 : TopologyByExample.DyadicSpace X)
     (h1 : LocallyContractibleSpace (X))
-    (h2 : ¬(TopologyByExample.LocallyArcConnectedSpace X)) : False := by
+    (h2 : ¬(TopologyByExample.LocallyInjectivelyPathConnectedSpace X)) : False := by
   have d0 : T2Space X := (@imp0454 (X) t h0)
   have d1 : LocallyPathConnectedSpace X := Classical.byContradiction (fun hx ↦ (@a5_2 (X) t h1 hx))
   exact h2 (@imp0014 (X) t d0 d1)
@@ -3103,7 +3103,7 @@ assert_standard_axioms T648
 /-- T649 excludes `aleph-space ~arc-connected weakly-contractible`. -/
 theorem T649 (X : Type u) [t : TopologicalSpace X]
     (h0 : (RegularSpace X ∧ T2Space X) ∧ TopologyByExample.SigmaLocallyFiniteKNetwork X)
-    (h1 : ¬(TopologyByExample.ArcConnectedSpace X))
+    (h1 : ¬(TopologyByExample.InjectivelyPathConnectedSpace X))
     (h2 : TopologyByExample.LocalHomotopy.WeakContractible (X)) : False := by
   have d0 : RegularSpace X ∧ T2Space X := (@imp0331 (X) t h0)
   have d1 : T2Space X := (@imp0040 (X) t d0)
@@ -3171,7 +3171,7 @@ assert_standard_axioms T652
 /-- T653 excludes `lc ~locally-arc-connected moore-space`. -/
 theorem T653 (X : Type u) [t : TopologicalSpace X]
     (h0 : LocallyContractibleSpace (X))
-    (h1 : ¬(TopologyByExample.LocallyArcConnectedSpace X))
+    (h1 : ¬(TopologyByExample.LocallyInjectivelyPathConnectedSpace X))
     (h2 : TopologyByExample.Develop.Moore X) : False := by
   have d0 : RegularSpace X ∧ T2Space X := (@imp0118 (X) t h2)
   have d1 : LocallyPathConnectedSpace X := Classical.byContradiction (fun hx ↦ (@a5_2 (X) t h0 hx))
@@ -3211,7 +3211,7 @@ assert_standard_axioms T655
 
 /-- T656 excludes `arc-connected ~locally-simply-connected zero-dimensional`. -/
 theorem T656 (X : Type u) [t : TopologicalSpace X]
-    (h0 : TopologyByExample.ArcConnectedSpace X)
+    (h0 : TopologyByExample.InjectivelyPathConnectedSpace X)
     (h1 : ¬(TopologyByExample.LocalHomotopy.LocalSimple (X)))
     (h2 : ZeroDimensionalSpace X) : False := by
   have d0 : TopologyByExample.PathPreconnectedSpace X := (@imp0233 (X) t h0)

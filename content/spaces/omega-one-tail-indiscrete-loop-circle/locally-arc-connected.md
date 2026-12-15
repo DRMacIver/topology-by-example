@@ -1,7 +1,7 @@
 ---
 value: false
 status: lean
-lean: TopologyByExample.OmegaOneTailIndiscreteLoopCircle.not_locallyArcConnectedSpace
+lean: TopologyByExample.OmegaOneTailIndiscreteLoopCircle.not_locallyInjectivelyPathConnectedSpace
 ---
 ## Proof
 

@@ -37,7 +37,7 @@ is a Lindelöf, locally path connected $T_1$ space that is neither completely no
 separable. -/
 theorem proved :
     OtherPropertiesRowMUA5x015T1AndNotCompletelyNormalAndLocallyPathConnectedHFA0ED8 := by
-  have := CompactUncountableStar.locallyArcConnectedSpace
+  have := CompactUncountableStar.locallyInjectivelyPathConnectedSpace
   have := CompactUncountableStar.nonempty
   have := CompactUncountableStar.t2Space
   have := CofiniteReal.locallyPathConnectedSpace

@@ -1277,7 +1277,7 @@ private theorem factITFL6DVIVTRL : ¬(TopologyByExample.CorsonCompactSpace (spNI
   have _h936 : Nonempty Circle := conditionTDZT5IY3ECRS
   have _h937 : Nonempty (spNL3QBAYVV5WQ) := conditionZOPIUTNM3S56
   propLogicFV2LFWBCLOWO _ _ _ fact7NWLE6FUARSN («conditional_rule.product-corson-compact» (X := (Circle)) (Y := (spNL3QBAYVV5WQ)))
-private theorem factTSC4N3S2LMXY : TopologyByExample.ArcConnectedSpace Circle := TopologyByExample.arcConnectedSpace_circle
+private theorem factTSC4N3S2LMXY : TopologyByExample.InjectivelyPathConnectedSpace Circle := TopologyByExample.injectivelyPathConnectedSpace_circle
 private theorem fact4KY3B2TUSJY7 : TopologyByExample.PathPreconnectedSpace Circle :=
   propLogic2ONNXVYZFURY _ _ factTSC4N3S2LMXY (fun _ ↦ «conditional_rule.arc-connected-implies-path-connected» (X := (Circle)))
 private theorem fact7IOEVKABKI3D : PreconnectedSpace Circle :=

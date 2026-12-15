@@ -56,10 +56,12 @@ theorem completelyNormalSpace : CompletelyNormalSpace OpenNatIndiscreteLoopCircl
   exact inferInstance
 
 /-- `OpenNatIndiscreteLoopCircle` is arc connected. -/
-theorem arcConnectedSpace : ArcConnectedSpace OpenNatIndiscreteLoopCircle := by
-  let _ : ArcConnectedSpace Circle := arcConnectedSpace_of_t2_pathPreconnected
-  let _ : ArcConnectedSpace (IndiscreteLoopBlowUp Circle) :=
-    IndiscreteLoopBlowUp.arcConnectedSpace_iff.2 inferInstance
+theorem injectivelyPathConnectedSpace : InjectivelyPathConnectedSpace OpenNatIndiscreteLoopCircle
+    := by
+  let _ : InjectivelyPathConnectedSpace Circle
+      := injectivelyPathConnectedSpace_of_t2_pathPreconnected
+  let _ : InjectivelyPathConnectedSpace (IndiscreteLoopBlowUp Circle) :=
+    IndiscreteLoopBlowUp.injectivelyPathConnectedSpace_iff.2 inferInstance
   exact inferInstance
 
 /-- `OpenNatIndiscreteLoopCircle` is locally path connected. -/
@@ -70,9 +72,10 @@ theorem locallyPathConnectedSpace : LocallyPathConnectedSpace OpenNatIndiscreteL
   exact OpenNatExtension.locallyPathConnectedSpace_iff.2 inferInstance
 
 /-- `OpenNatIndiscreteLoopCircle` is not locally arc connected. -/
-theorem not_locallyArcConnectedSpace : ¬LocallyArcConnectedSpace OpenNatIndiscreteLoopCircle :=
-  OpenNatExtension.not_locallyArcConnectedSpace_of_not
-    IndiscreteLoopBlowUp.not_locallyArcConnectedSpace
+theorem not_locallyInjectivelyPathConnectedSpace : ¬LocallyInjectivelyPathConnectedSpace
+    OpenNatIndiscreteLoopCircle :=
+  OpenNatExtension.not_locallyInjectivelyPathConnectedSpace_of_not
+    IndiscreteLoopBlowUp.not_locallyInjectivelyPathConnectedSpace
 
 /-- `OpenNatIndiscreteLoopCircle` is not countably metacompact. -/
 theorem not_countablyMetacompactSpace :

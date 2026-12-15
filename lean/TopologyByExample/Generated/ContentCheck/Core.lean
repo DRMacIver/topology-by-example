@@ -360,7 +360,7 @@ example (X : Type u) [TopologicalSpace X] : Prop :=
     TopologyByExample.AnticompactSpace X
 -- arc-connected
 example (X : Type u) [TopologicalSpace X] : Prop :=
-    TopologyByExample.ArcConnectedSpace X
+    TopologyByExample.InjectivelyPathConnectedSpace X
 -- artinian
 example (X : Type u) [TopologicalSpace X] : Prop :=
     TopologyByExample.ArtinianSpace X
@@ -588,7 +588,7 @@ example (X : Type u) [TopologicalSpace X] : Prop :=
     TopologyByExample.EmbeddableInRealLine X
 -- embedded-arc-connected
 example (X : Type u) [TopologicalSpace X] : Prop :=
-    TopologyByExample.EmbeddedArcs.Connected X
+    TopologyByExample.ArcConnectedSpace X
 -- embeds-in-w-group
 example (X : Type u) [TopologicalSpace X] : Prop :=
     TopologyByExample.EmbedsInWGroup X
@@ -777,7 +777,7 @@ example (X : Type u) [TopologicalSpace X] : Prop :=
     ∃ o : LinearOrder X, @OrderTopology X _ o.toPreorder
 -- locally-arc-connected
 example (X : Type u) [TopologicalSpace X] : Prop :=
-    TopologyByExample.LocallyArcConnectedSpace X
+    TopologyByExample.LocallyInjectivelyPathConnectedSpace X
 -- locally-compact
 example (X : Type u) [TopologicalSpace X] : Prop :=
     LocallyCompactSpace X
@@ -792,7 +792,7 @@ example (X : Type u) [TopologicalSpace X] : Prop :=
     TopologyByExample.LocallyCountableSpace X
 -- locally-embedded-arc-connected
 example (X : Type u) [TopologicalSpace X] : Prop :=
-    TopologyByExample.EmbeddedArcs.Local X
+    TopologyByExample.LocallyArcConnectedSpace X
 -- locally-euclidean-half-space
 example (X : Type u) [TopologicalSpace X] : Prop :=
     TopologyByExample.LocalModels.Variable true X
@@ -1293,8 +1293,8 @@ example {X : Type u} {Y : Type v} [TopologicalSpace X] [TopologicalSpace Y] (e :
     TopologyByExample.Homeomorph.anticompactSpace_iff e
 -- arc-connected
 example {X : Type u} {Y : Type v} [TopologicalSpace X] [TopologicalSpace Y] (e : X ≃ₜ Y) :
-    (TopologyByExample.ArcConnectedSpace X) ↔ (TopologyByExample.ArcConnectedSpace Y) :=
-    TopologyByExample.Homeomorph.arcConnectedSpace_iff e
+    (TopologyByExample.InjectivelyPathConnectedSpace X) ↔ (TopologyByExample.InjectivelyPathConnectedSpace Y) :=
+    TopologyByExample.Homeomorph.injectivelyPathConnectedSpace_iff e
 -- artinian
 example {X : Type u} {Y : Type v} [TopologicalSpace X] [TopologicalSpace Y] (e : X ≃ₜ Y) :
     (TopologyByExample.ArtinianSpace X) ↔ (TopologyByExample.ArtinianSpace Y) :=
@@ -1597,7 +1597,7 @@ example {X : Type u} {Y : Type v} [TopologicalSpace X] [TopologicalSpace Y] (e :
     TopologyByExample.Homeomorph.embeddableInRealLine_iff e
 -- embedded-arc-connected
 example {X : Type u} {Y : Type v} [TopologicalSpace X] [TopologicalSpace Y] (e : X ≃ₜ Y) :
-    (TopologyByExample.EmbeddedArcs.Connected X) ↔ (TopologyByExample.EmbeddedArcs.Connected Y) :=
+    (TopologyByExample.ArcConnectedSpace X) ↔ (TopologyByExample.ArcConnectedSpace Y) :=
     TopologyByExample.EmbeddedArcs.connected_iff e
 -- embeds-in-w-group
 example {X : Type u} {Y : Type v} [TopologicalSpace X] [TopologicalSpace Y] (e : X ≃ₜ Y) :
@@ -1849,8 +1849,8 @@ example {X : Type u} {Y : Type v} [TopologicalSpace X] [TopologicalSpace Y] (e :
     TopologyByExample.Homeomorph.linearlyOrderable_iff e
 -- locally-arc-connected
 example {X : Type u} {Y : Type v} [TopologicalSpace X] [TopologicalSpace Y] (e : X ≃ₜ Y) :
-    (TopologyByExample.LocallyArcConnectedSpace X) ↔ (TopologyByExample.LocallyArcConnectedSpace Y) :=
-    TopologyByExample.Homeomorph.locallyArcConnectedSpace_iff e
+    (TopologyByExample.LocallyInjectivelyPathConnectedSpace X) ↔ (TopologyByExample.LocallyInjectivelyPathConnectedSpace Y) :=
+    TopologyByExample.Homeomorph.locallyInjectivelyPathConnectedSpace_iff e
 -- locally-compact
 example {X : Type u} {Y : Type v} [TopologicalSpace X] [TopologicalSpace Y] (e : X ≃ₜ Y) :
     (LocallyCompactSpace X) ↔ (LocallyCompactSpace Y) :=
@@ -1869,7 +1869,7 @@ example {X : Type u} {Y : Type v} [TopologicalSpace X] [TopologicalSpace Y] (e :
     TopologyByExample.Homeomorph.locallyCountableSpace_iff e
 -- locally-embedded-arc-connected
 example {X : Type u} {Y : Type v} [TopologicalSpace X] [TopologicalSpace Y] (e : X ≃ₜ Y) :
-    (TopologyByExample.EmbeddedArcs.Local X) ↔ (TopologyByExample.EmbeddedArcs.Local Y) :=
+    (TopologyByExample.LocallyArcConnectedSpace X) ↔ (TopologyByExample.LocallyArcConnectedSpace Y) :=
     TopologyByExample.EmbeddedArcs.local_iff e
 -- locally-euclidean-half-space
 example {X : Type u} {Y : Type v} [TopologicalSpace X] [TopologicalSpace Y] (e : X ≃ₜ Y) :

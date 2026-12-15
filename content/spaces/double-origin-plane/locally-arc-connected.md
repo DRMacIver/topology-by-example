@@ -1,7 +1,7 @@
 ---
 value: true
 status: lean
-lean: TopologyByExample.DoubleOriginPlane.locallyArcConnectedSpace
+lean: TopologyByExample.DoubleOriginPlane.locallyInjectivelyPathConnectedSpace
 ---
 We show that the basic open neighbourhoods form a base of open
 [arc-connected](../../properties/arc-connected.md) sets.

@@ -53,34 +53,36 @@ universe u v
 
 /-- An anticompact arc-connected space has at most one point, since any injective path from
 `[0, 1]` has an infinite compact range. -/
-theorem subsingleton_of_anticompact_arcConnected {X : Type u} [TopologicalSpace X]
-    [AnticompactSpace X] [ArcConnectedSpace X] : Subsingleton X := by
+theorem subsingleton_of_anticompact_injectivelyPathConnected {X : Type u} [TopologicalSpace X]
+    [AnticompactSpace X] [InjectivelyPathConnectedSpace X] : Subsingleton X := by
   refine ⟨fun x y ↦ ?_⟩
   by_contra hxy
-  obtain ⟨p, hp⟩ := ArcConnectedSpace.exists_injective_path x y hxy
+  obtain ⟨p, hp⟩ := InjectivelyPathConnectedSpace.exists_injective_path x y hxy
   have hcomp : IsCompact (range p) := isCompact_range p.continuous
   have hfin : (range p).Finite := AnticompactSpace.finite_of_isCompact (range p) hcomp
   have hinf : (range p).Infinite := infinite_range_of_injective hp
   exact hinf hfin
 
 /-- Every anticompact arc-connected space is discrete (in fact, a subsingleton). -/
-theorem discreteTopology_of_anticompact_arcConnected {X : Type u} [TopologicalSpace X]
-    [AnticompactSpace X] [ArcConnectedSpace X] : DiscreteTopology X := by
-  have : Subsingleton X := subsingleton_of_anticompact_arcConnected
+theorem discreteTopology_of_anticompact_injectivelyPathConnected {X : Type u} [TopologicalSpace X]
+    [AnticompactSpace X] [InjectivelyPathConnectedSpace X] : DiscreteTopology X := by
+  have : Subsingleton X := subsingleton_of_anticompact_injectivelyPathConnected
   infer_instance
 
 /-- Every anticompact locally arc-connected space is discrete. -/
-theorem discreteTopology_of_anticompact_locallyArcConnected {X : Type u} [TopologicalSpace X]
-    [AnticompactSpace X] [LocallyArcConnectedSpace X] : DiscreteTopology X := by
+theorem discreteTopology_of_anticompact_locallyInjectivelyPathConnected {X : Type u}
+    [TopologicalSpace X]
+    [AnticompactSpace X] [LocallyInjectivelyPathConnectedSpace X] : DiscreteTopology X := by
   rw [discreteTopology_iff_isOpen_singleton]
   intro x
-  obtain ⟨V, hVo, hxV, _, hVarc⟩ := LocallyArcConnectedSpace.exists_open x univ isOpen_univ trivial
-  have : ArcConnectedSpace V := hVarc
+  obtain ⟨V, hVo, hxV, _, hVarc⟩
+      := LocallyInjectivelyPathConnectedSpace.exists_open x univ isOpen_univ trivial
+  have : InjectivelyPathConnectedSpace V := hVarc
   have : AnticompactSpace V := ⟨fun K hK ↦ by
     have hK' : IsCompact (((↑) : V → X) '' K) := hK.image continuous_subtypeVal
     have hfin := AnticompactSpace.finite_of_isCompact _ hK'
     exact hfin.of_finite_image Subtype.val_injective.injOn⟩
-  have : Subsingleton V := subsingleton_of_anticompact_arcConnected (X := V)
+  have : Subsingleton V := subsingleton_of_anticompact_injectivelyPathConnected (X := V)
   have hVeq : V = {x} := by
     ext y
     constructor
@@ -578,7 +580,8 @@ theorem l1SuperContinuum_completelyMetrizable :
     IsCompletelyMetrizableSpace L1SuperContinuum := inferInstance
 
 /-- `L1SuperContinuum` is arc connected (every normed real vector space is). -/
-theorem l1SuperContinuum_arcConnected : ArcConnectedSpace L1SuperContinuum := by
+theorem l1SuperContinuum_injectivelyPathConnected : InjectivelyPathConnectedSpace L1SuperContinuum
+    := by
   refine ⟨fun x y hxy ↦ ?_⟩
   refine ⟨⟨⟨fun t ↦ (1 - (t : ℝ)) • x + (t : ℝ) • y, ?_⟩, ?_, ?_⟩, ?_⟩
   · fun_prop
@@ -597,8 +600,9 @@ theorem l1SuperContinuum_arcConnected : ArcConnectedSpace L1SuperContinuum := by
     · exact (hxy (sub_eq_zero.mp hyx).symm).elim
 
 /-- `L1SuperContinuum` is locally arc connected (every normed real vector space is). -/
-theorem l1SuperContinuum_locallyArcConnected : LocallyArcConnectedSpace L1SuperContinuum :=
-  locallyArcConnectedSpace_of_normedSpace
+theorem l1SuperContinuum_locallyInjectivelyPathConnected : LocallyInjectivelyPathConnectedSpace
+    L1SuperContinuum :=
+  locallyInjectivelyPathConnectedSpace_of_normedSpace
 
 /-- `L1SuperContinuum` has cardinality strictly greater than `2^𝔠`, via the basis vectors
 `lp.single 1 i 1`. -/

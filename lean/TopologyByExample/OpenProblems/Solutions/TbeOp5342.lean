@@ -51,7 +51,7 @@ theorem proved :
     have := BernsteinPlane.totally_path_disconnected
     have := TotallyPathDisconnectedSpace.discreteTopology (X := BernsteinPlane.carrier)
     exact BernsteinPlane.not_sigmaCompactSpace PolishSpaces.scattered_secondCountable_sigmaCompact
-  have := CompactUncountableStar.locallyArcConnectedSpace
+  have := CompactUncountableStar.locallyInjectivelyPathConnectedSpace
   have := CompactUncountableStar.completelyNormalSpace
   have := CompactHausdorff.compactUncountableStar_not_firstCountable
   have : ¬TopologicalSpace.SeparableSpace CompactUncountableStar := fun _ ↦

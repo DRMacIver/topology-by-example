@@ -82,10 +82,12 @@ theorem completelyNormalSpace : CompletelyNormalSpace OpenNatBernsteinIndiscrete
   exact inferInstance
 
 /-- `OpenNatBernsteinIndiscrete` is not arc connected. -/
-theorem not_arcConnectedSpace : ¬ArcConnectedSpace OpenNatBernsteinIndiscrete := by
+theorem not_injectivelyPathConnectedSpace : ¬InjectivelyPathConnectedSpace
+    OpenNatBernsteinIndiscrete := by
   let _ : TotallyPathDisconnectedSpace BernsteinPlane.carrier :=
     BernsteinPlane.totally_path_disconnected
-  refine OpenNatExtension.not_arcConnectedSpace_of_tpd_map Prod.fst continuous_fst fun x ↦ ?_
+  refine OpenNatExtension.not_injectivelyPathConnectedSpace_of_tpd_map Prod.fst continuous_fst fun x
+      ↦ ?_
   have hsub : (Prod.fst ⁻¹' {x} : Set (BernsteinPlane.carrier × WithTopology Bool ⊤)) ⊆
       Set.range (fun b : WithTopology Bool ⊤ ↦ (x, b)) := by
     rintro ⟨a, b⟩ hab

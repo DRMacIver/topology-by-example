@@ -36,7 +36,7 @@ theorem proved :
   have := CompactUncountableStar.compactSpace
   have := CompactUncountableStar.t2Space
   have := CompactUncountableStar.completelyNormalSpace
-  have := CompactUncountableStar.locallyArcConnectedSpace
+  have := CompactUncountableStar.locallyInjectivelyPathConnectedSpace
   have := CompactHausdorff.compactUncountableStar_not_firstCountable
   have := RealLine.not_compactSpace
   refine ⟨ℝ ⊕ CompactUncountableStar, inferInstance, ?_⟩

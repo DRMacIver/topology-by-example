@@ -28,7 +28,8 @@ open TopologyByExample TopologyByExample.CompactHausdorff
 
 /-- Helly space modulo the double arrow is locally path connected. -/
 theorem locallyPathConnectedSpace : LocallyPathConnectedSpace HellyModDoubleArrow.Space := by
-  have : LocallyArcConnectedSpace Helly.Space := Helly.locallyArcConnectedSpace
+  have : LocallyInjectivelyPathConnectedSpace Helly.Space
+      := Helly.locallyInjectivelyPathConnectedSpace
   have hq : Topology.IsQuotientMap
       (ClosedQuotient.quot (F := HellyModDoubleArrow.doubleArrow)) :=
     ⟨⟨rfl⟩, ClosedQuotient.quot_surjective HellyModDoubleArrow.nonempty_doubleArrow⟩

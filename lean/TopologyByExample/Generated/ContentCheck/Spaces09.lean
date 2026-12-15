@@ -1073,14 +1073,14 @@ noncomputable example : TopologicalSpace TopologyByExample.FiniteSupportSequence
 example : TopologyByExample.AdmitsTopologicalGroupStructure TopologyByExample.FiniteSupportSequences :=
     TopologyByExample.PolishSpaces.admitsTopologicalGroupStructure_of_addGroup
 -- finite-support-sequences: arc-connected = true
-example : TopologyByExample.ArcConnectedSpace TopologyByExample.FiniteSupportSequences :=
-    TopologyByExample.FiniteSupportSequences.arcConnectedSpace
+example : TopologyByExample.InjectivelyPathConnectedSpace TopologyByExample.FiniteSupportSequences :=
+    TopologyByExample.FiniteSupportSequences.injectivelyPathConnectedSpace
 -- finite-support-sequences: has-countable-dispersion-set = false
 example : ¬(TopologyByExample.HasCountableDispersionSet TopologyByExample.FiniteSupportSequences) :=
     TopologyByExample.Theorems.DispersionSetOnlyMainClosures.finiteSupportSequences_not_hasCountableDispersionSet
 -- finite-support-sequences: locally-arc-connected = true
-example : TopologyByExample.LocallyArcConnectedSpace TopologyByExample.FiniteSupportSequences :=
-    TopologyByExample.FiniteSupportSequences.locallyArcConnectedSpace
+example : TopologyByExample.LocallyInjectivelyPathConnectedSpace TopologyByExample.FiniteSupportSequences :=
+    TopologyByExample.FiniteSupportSequences.locallyInjectivelyPathConnectedSpace
 -- finite-support-sequences: metrizable = true
 example : TopologicalSpace.MetrizableSpace TopologyByExample.FiniteSupportSequences :=
     TopologyByExample.FiniteSupportSequences.metrizableSpace
@@ -1667,8 +1667,8 @@ example : Nonempty TopologyByExample.ListWedge.Large :=
 -- luzin-comb-compact
 noncomputable example (required_pos_ch : Cardinal.continuum.{0} = Cardinal.aleph 1) : TopologicalSpace (TopologyByExample.LuzinCombCompact.Space required_pos_ch) := inferInstance
 -- luzin-comb-compact: arc-connected = true
-example (required_pos_ch : Cardinal.continuum.{0} = Cardinal.aleph 1) : TopologyByExample.ArcConnectedSpace (TopologyByExample.LuzinCombCompact.Space required_pos_ch) :=
-    TopologyByExample.MediumCluster5MainClosures.LuzinCombCompactClosures.arcConnectedSpace
+example (required_pos_ch : Cardinal.continuum.{0} = Cardinal.aleph 1) : TopologyByExample.InjectivelyPathConnectedSpace (TopologyByExample.LuzinCombCompact.Space required_pos_ch) :=
+    TopologyByExample.MediumCluster5MainClosures.LuzinCombCompactClosures.injectivelyPathConnectedSpace
 -- luzin-comb-compact: cardinality-at-most-c = true
 example (required_pos_ch : Cardinal.continuum.{0} = Cardinal.aleph 1) : Cardinal.mk (TopologyByExample.LuzinCombCompact.Space required_pos_ch) ≤ Cardinal.continuum :=
     TopologyByExample.LuzinCombCompact.cardinalityAtMostContinuum
@@ -1921,8 +1921,8 @@ noncomputable example : TopologicalSpace (TopologyByExample.ClosedExtension Topo
 -- omega-one-succ-scott
 noncomputable example : TopologicalSpace TopologyByExample.OmegaOneSuccScottSpace := inferInstance
 -- omega-one-succ-scott: arc-connected = false
-example : ¬(TopologyByExample.ArcConnectedSpace TopologyByExample.OmegaOneSuccScottSpace) :=
-    TopologyByExample.omegaOneSuccScottSpace_not_arcConnectedSpace
+example : ¬(TopologyByExample.InjectivelyPathConnectedSpace TopologyByExample.OmegaOneSuccScottSpace) :=
+    TopologyByExample.omegaOneSuccScottSpace_not_injectivelyPathConnectedSpace
 -- omega-one-succ-scott: b-space = true
 example : TopologyByExample.BSpace TopologyByExample.OmegaOneSuccScottSpace :=
     inferInstance
@@ -1986,8 +1986,8 @@ example : Nonempty TopologyByExample.OmegaOneSuccScottSpace :=
 -- omega-one-tail-circle-plus-point
 noncomputable example : TopologicalSpace TopologyByExample.OmegaOneTailCirclePlusPoint := inferInstance
 -- omega-one-tail-circle-plus-point: arc-connected = false
-example : ¬(TopologyByExample.ArcConnectedSpace TopologyByExample.OmegaOneTailCirclePlusPoint) :=
-    TopologyByExample.OmegaOneTailCirclePlusPoint.not_arcConnectedSpace
+example : ¬(TopologyByExample.InjectivelyPathConnectedSpace TopologyByExample.OmegaOneTailCirclePlusPoint) :=
+    TopologyByExample.OmegaOneTailCirclePlusPoint.not_injectivelyPathConnectedSpace
 -- omega-one-tail-circle-plus-point: biconnected = false
 example : ¬(TopologyByExample.BiconnectedSpace TopologyByExample.OmegaOneTailCirclePlusPoint) :=
     TopologyByExample.OmegaOneTailCirclePlusPoint.not_biconnectedSpace
@@ -2072,8 +2072,8 @@ example : Nontrivial TopologyByExample.OmegaOneTailCirclePlusPoint :=
 -- omega-one-tail-half-disc
 noncomputable example : TopologicalSpace TopologyByExample.OmegaOneTailHalfDisc := inferInstance
 -- omega-one-tail-half-disc: arc-connected = true
-example : TopologyByExample.ArcConnectedSpace TopologyByExample.OmegaOneTailHalfDisc :=
-    TopologyByExample.OmegaOneTailHalfDisc.arcConnectedSpace
+example : TopologyByExample.InjectivelyPathConnectedSpace TopologyByExample.OmegaOneTailHalfDisc :=
+    TopologyByExample.OmegaOneTailHalfDisc.injectivelyPathConnectedSpace
 -- omega-one-tail-half-disc: biconnected = false
 example : ¬(TopologyByExample.BiconnectedSpace TopologyByExample.OmegaOneTailHalfDisc) :=
     TopologyByExample.OmegaOneTailHalfDisc.not_biconnectedSpace
@@ -2114,8 +2114,8 @@ example : ¬(TopologyByExample.HasCountableDispersionSet TopologyByExample.Omega
 example : TopologyByExample.HomeomorphismFixedPointProperty TopologyByExample.OmegaOneTailHalfDisc :=
     TopologyByExample.RightOrderOmegaOneTail.homeomorphismFixedPointProperty
 -- omega-one-tail-half-disc: locally-arc-connected = true
-example : TopologyByExample.LocallyArcConnectedSpace TopologyByExample.OmegaOneTailHalfDisc :=
-    TopologyByExample.OmegaOneTailHalfDisc.locallyArcConnectedSpace
+example : TopologyByExample.LocallyInjectivelyPathConnectedSpace TopologyByExample.OmegaOneTailHalfDisc :=
+    TopologyByExample.OmegaOneTailHalfDisc.locallyInjectivelyPathConnectedSpace
 -- omega-one-tail-half-disc: locally-compact = false
 example : ¬(LocallyCompactSpace TopologyByExample.OmegaOneTailHalfDisc) :=
     TopologyByExample.RightOrderOmegaOneTailClosures.TailHalfDisc.not_locallyCompact
@@ -2213,8 +2213,8 @@ noncomputable example : TopologicalSpace (TopologyByExample.ClosedExtension ℚ)
 -- ray-extension-bernstein-cone
 noncomputable example : TopologicalSpace TopologyByExample.RayExtensionBernsteinCone := inferInstance
 -- ray-extension-bernstein-cone: arc-connected = true
-example : TopologyByExample.ArcConnectedSpace TopologyByExample.RayExtensionBernsteinCone :=
-    TopologyByExample.RayExtensionBernsteinCone.arcConnectedSpace
+example : TopologyByExample.InjectivelyPathConnectedSpace TopologyByExample.RayExtensionBernsteinCone :=
+    TopologyByExample.RayExtensionBernsteinCone.injectivelyPathConnectedSpace
 -- ray-extension-bernstein-cone: biconnected = false
 example : ¬(TopologyByExample.BiconnectedSpace TopologyByExample.RayExtensionBernsteinCone) :=
     TopologyByExample.RayExtensionBernsteinCone.not_biconnectedSpace

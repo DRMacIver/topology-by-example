@@ -1,7 +1,7 @@
 ---
 value: true
 status: lean
-lean: TopologyByExample.OmegaOneTailComb.arcConnectedSpace
+lean: TopologyByExample.OmegaOneTailComb.injectivelyPathConnectedSpace
 ---
 ## Proof
 

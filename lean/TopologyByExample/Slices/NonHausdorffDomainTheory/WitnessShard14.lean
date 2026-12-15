@@ -2732,7 +2732,7 @@ private theorem fact4GRNMYETZR6D : TopologyByExample.PathPreconnectedSpace (spVP
 private theorem factMARI6JIYSMNS : ¬(TopologyByExample.TotallyPathDisconnectedSpace (spA265FDRJ2ZXL)) :=
   have _h2319 : Nonempty (sp7IB33DGST5SF) := conditionAUVLWCLXR6TC
   propLogicR6E4PL2BOPDS _ («conditional_rule.open-extension-not-totally-path-disconnected» (X := (sp7IB33DGST5SF)))
-private theorem fact6FHCQFY36WAQ : ¬(TopologyByExample.ArcConnectedSpace (spVP7ZC7WGCT56)) :=
+private theorem fact6FHCQFY36WAQ : ¬(TopologyByExample.InjectivelyPathConnectedSpace (spVP7ZC7WGCT56)) :=
   propLogicFMFBO3QBI4TO _ _ factMARI6JIYSMNS («conditional_rule.closed-extension-nonconstant-path-not-arc-connected» (X := (spA265FDRJ2ZXL)))
 private theorem factQKZCH7R2NPB4 : ¬(T2Space (spVP7ZC7WGCT56)) :=
   propLogic4Y7JZ2XRXGXJ _ _ _ fact4GRNMYETZR6D fact6FHCQFY36WAQ (fun _ _ ↦ «conditional_rule.hausdorff-path-connected-implies-arc-connected» (X := (spVP7ZC7WGCT56)))
@@ -2811,7 +2811,7 @@ private theorem factPMPJ73ADKMDR : TopologyByExample.PathPreconnectedSpace (spZN
 private theorem factAVDAPP7ZT4ET : ¬(TopologyByExample.TotallyPathDisconnectedSpace (spNPMMNBIGGYOU)) :=
   have _h2398 : Nonempty ((TopologyByExample.HalfDisc) ⊕ (TopologyByExample.RealScottSpace)) := conditionZXMJDQFK422S
   propLogicR6E4PL2BOPDS _ («conditional_rule.open-extension-not-totally-path-disconnected» (X := ((TopologyByExample.HalfDisc) ⊕ (TopologyByExample.RealScottSpace))))
-private theorem factIEPIX7KHMRZS : ¬(TopologyByExample.ArcConnectedSpace (spZNTMI37QJKVQ)) :=
+private theorem factIEPIX7KHMRZS : ¬(TopologyByExample.InjectivelyPathConnectedSpace (spZNTMI37QJKVQ)) :=
   propLogicFMFBO3QBI4TO _ _ factAVDAPP7ZT4ET («conditional_rule.closed-extension-nonconstant-path-not-arc-connected» (X := (spNPMMNBIGGYOU)))
 private theorem factPJIHVM4SB5LA : ¬(T2Space (spZNTMI37QJKVQ)) :=
   propLogic4Y7JZ2XRXGXJ _ _ _ factPMPJ73ADKMDR factIEPIX7KHMRZS (fun _ _ ↦ «conditional_rule.hausdorff-path-connected-implies-arc-connected» (X := (spZNTMI37QJKVQ)))

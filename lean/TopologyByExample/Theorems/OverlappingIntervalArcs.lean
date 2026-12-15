@@ -23,9 +23,10 @@ open Set Topology
 namespace TopologyByExample.OverlappingInterval
 
 /-- The Euclidean segment between any two points is an injective path in the coarser topology. -/
-theorem arcConnectedSpace : ArcConnectedSpace OverlappingInterval := by
-  let : ArcConnectedSpace (Icc (-1 : ℝ) 1) := arcConnectedSpace_of_convex (convex_Icc _ _)
-  exact arcConnectedSpace_of_continuous_bijective continuous_ofIcc
+theorem injectivelyPathConnectedSpace : InjectivelyPathConnectedSpace OverlappingInterval := by
+  let : InjectivelyPathConnectedSpace (Icc (-1 : ℝ) 1) := injectivelyPathConnectedSpace_of_convex
+      (convex_Icc _ _)
+  exact injectivelyPathConnectedSpace_of_continuous_bijective continuous_ofIcc
     toIcc.symm.injective toIcc.symm.surjective
 
 /-- Every nonempty open set is a convex interval in its usual real coordinates. -/
@@ -39,12 +40,14 @@ theorem convex_image_of_isOpen {U : Set OverlappingInterval} (hU : IsOpen U) (hn
   exact (hstar.ordConnected hzero).convex
 
 /-- Every point in the overlapping interval has a basis of arc-connected open neighborhoods. -/
-theorem locallyArcConnectedSpace : LocallyArcConnectedSpace OverlappingInterval := by
+theorem locallyInjectivelyPathConnectedSpace : LocallyInjectivelyPathConnectedSpace
+    OverlappingInterval := by
   refine ⟨fun x U hU hx ↦ ⟨U, hU, hx, subset_rfl, ?_⟩⟩
   let e := Equiv.Set.image toReal U toReal_injective
-  let : ArcConnectedSpace (toReal '' U) :=
-    arcConnectedSpace_of_convex (convex_image_of_isOpen hU ⟨x, hx⟩)
-  apply arcConnectedSpace_of_continuous_bijective (f := e.symm) _ e.symm.injective e.symm.surjective
+  let : InjectivelyPathConnectedSpace (toReal '' U) :=
+    injectivelyPathConnectedSpace_of_convex (convex_image_of_isOpen hU ⟨x, hx⟩)
+  apply injectivelyPathConnectedSpace_of_continuous_bijective (f
+      := e.symm) _ e.symm.injective e.symm.surjective
   have hcoord (z : toReal '' U) : toReal (e.symm z).val = z.val := congrArg Subtype.val
     (e.apply_symm_apply z)
   have hcont : Continuous fun z : toReal '' U ↦ toReal (e.symm z).val := by

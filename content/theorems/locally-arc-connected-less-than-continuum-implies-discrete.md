@@ -4,7 +4,7 @@ kind: implication
 hypotheses: [locally-arc-connected, cardinality-less-than-c]
 conclusion: discrete
 status: lean
-lean: TopologyByExample.discreteTopology_of_locallyArcConnectedSpace_of_cardinalityLessThanContinuum
+lean: TopologyByExample.discreteTopology_of_locallyInjectivelyPathConnectedSpace_of_cardinalityLessThanContinuum
 ---
 ## Statement
 

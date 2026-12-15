@@ -180,12 +180,13 @@ private theorem grp : AdmitsTopologicalGroupStructure G := ⟨inferInstance, inf
 private theorem homogeneous : HomogeneousSpace G :=
   ⟨fun x y ↦ ⟨Homeomorph.mulLeft (y / x), div_mul_cancel y x⟩⟩
 
-private theorem arc : ArcConnectedSpace G := by
+private theorem arc : InjectivelyPathConnectedSpace G := by
   constructor
   intro x y hxy
   obtain ⟨x, rfl⟩ := bijective_j.surjective x
   obtain ⟨y, rfl⟩ := bijective_j.surjective y
-  obtain ⟨p, hp⟩ := (arcConnectedSpace_of_t2_pathPreconnected (X := ℝ)).exists_injective_path
+  obtain ⟨p, hp⟩ := (injectivelyPathConnectedSpace_of_t2_pathPreconnected (X
+      := ℝ)).exists_injective_path
     x y (fun h ↦ hxy (congrArg j h))
   exact ⟨p.map continuous_j, bijective_j.injective.comp hp⟩
 
@@ -224,11 +225,11 @@ public theorem op8736 : Curated100Frontier8736 :=
 
 /-- TBE-OP-8851. The winding group contains an arc joining each pair of distinct points. -/
 public theorem op8851 : Curated100Frontier8851 :=
-  ⟨G, inferInstance, grp, arc, not_local⟩
+  ⟨G, inferInstance, grp, (@TopologyByExample.ArcConnectedSpace.of_injectivelyPathConnectedSpace _ _ (arc) _), not_local⟩
 
 /-- TBE-OP-8900. Local path connectedness would imply local connectedness. -/
 public theorem op8900 : Curated100Frontier8900 :=
-  ⟨G, inferInstance, grp, arc, fun _ ↦ not_local inferInstance⟩
+  ⟨G, inferInstance, grp, (@TopologyByExample.ArcConnectedSpace.of_injectivelyPathConnectedSpace _ _ (arc) _), fun _ ↦ not_local inferInstance⟩
 
 /-- TBE-OP-9049. Translation turns a contraction into one fixing a prescribed point. -/
 public theorem op9049 : ¬ Curated100Frontier9049 := by
@@ -245,7 +246,7 @@ public theorem op9129 : Curated100Frontier9129 :=
 
 /-- TBE-OP-9264. Local arc connectedness would imply local connectedness. -/
 public theorem op9264 : Curated100Frontier9264 :=
-  ⟨G, inferInstance, grp, arc, fun _ ↦ not_local inferInstance⟩
+  ⟨G, inferInstance, grp, (@TopologyByExample.ArcConnectedSpace.of_injectivelyPathConnectedSpace _ _ (arc) _), fun _ ↦ not_local inferInstance⟩
 
 /-- TBE-OP-9336. The winding group is homogeneous and simply connected. -/
 public theorem op9336 : Curated100Frontier9336 :=

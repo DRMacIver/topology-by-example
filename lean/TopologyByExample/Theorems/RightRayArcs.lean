@@ -23,23 +23,25 @@ open Set Topology
 namespace TopologyByExample.RightRayArcs
 
 /-- Every open subset of the right-ray real line is arc connected. -/
-theorem open_arc {U : Set (WithUpper ℝ)} (hU : IsOpen U) : ArcConnectedSpace U := by
+theorem open_arc {U : Set (WithUpper ℝ)} (hU : IsOpen U) : InjectivelyPathConnectedSpace U := by
   let V : Set ℝ := WithUpper.toUpper ⁻¹' U
   have hv : IsUpperSet V := fun x y hxy hx ↦
     Topology.IsUpper.isUpperSet_of_isOpen hU hxy hx
-  have ha : ArcConnectedSpace V := arcConnectedSpace_of_convex hv.ordConnected.convex
+  have ha : InjectivelyPathConnectedSpace V
+      := injectivelyPathConnectedSpace_of_convex hv.ordConnected.convex
   have he : WithUpper.toUpper '' V = U :=
     image_preimage_eq _ WithUpper.toUpper.surjective
   rw [← he]
-  exact arcConnectedSpace_image_of_continuousOn WithUpper.continuous_toUpper.continuousOn
+  exact injectivelyPathConnectedSpace_image_of_continuousOn
+      WithUpper.continuous_toUpper.continuousOn
     WithUpper.toUpper.injective.injOn ha
 
 /-- The right-ray real line is arc connected. -/
-theorem arc : ArcConnectedSpace (WithUpper ℝ) :=
-  (Homeomorph.arcConnectedSpace_iff (Homeomorph.Set.univ _)).mp (open_arc isOpen_univ)
+theorem arc : InjectivelyPathConnectedSpace (WithUpper ℝ) :=
+  (Homeomorph.injectivelyPathConnectedSpace_iff (Homeomorph.Set.univ _)).mp (open_arc isOpen_univ)
 
 /-- The right-ray real line is locally arc connected. -/
-theorem local_arc : LocallyArcConnectedSpace (WithUpper ℝ) :=
+theorem local_arc : LocallyInjectivelyPathConnectedSpace (WithUpper ℝ) :=
   ⟨fun _ U hU hx ↦ ⟨U, hU, hx, Subset.rfl, open_arc hU⟩⟩
 
 end TopologyByExample.RightRayArcs

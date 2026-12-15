@@ -370,7 +370,7 @@ private abbrev «conditional_rule.frechet-urysohn-implies-sequential» :=
 -- Retain uniform template binders, including unused topology instances for cardinality rules.
 @[nolint unusedArguments]
 private abbrev «conditional_rule.hausdorff-locally-path-connected-implies-locally-arc-connected» :=
-  fun (X : Type _) [TopologicalSpace X] [T2Space X] [LocallyPathConnectedSpace X] ↦ (TopologyByExample.locallyArcConnectedSpace_of_t2_locallyPathConnected : TopologyByExample.LocallyArcConnectedSpace X)
+  fun (X : Type _) [TopologicalSpace X] [T2Space X] [LocallyPathConnectedSpace X] ↦ (TopologyByExample.locallyInjectivelyPathConnectedSpace_of_t2_locallyPathConnected : TopologyByExample.LocallyInjectivelyPathConnectedSpace X)
 
 -- Retain uniform template binders, including unused topology instances for cardinality rules.
 @[nolint unusedArguments]
@@ -380,7 +380,7 @@ private abbrev «conditional_rule.linearly-orderable-implies-completely-normal»
 -- Retain uniform template binders, including unused topology instances for cardinality rules.
 @[nolint unusedArguments]
 private abbrev «conditional_rule.locally-arc-connected-less-than-continuum-implies-discrete» :=
-  fun (X : Type _) [TopologicalSpace X] [TopologyByExample.LocallyArcConnectedSpace X] (h2 : Cardinal.mk X < Cardinal.continuum) ↦ (TopologyByExample.discreteTopology_of_locallyArcConnectedSpace_of_cardinalityLessThanContinuum h2 : DiscreteTopology X)
+  fun (X : Type _) [TopologicalSpace X] [TopologyByExample.LocallyInjectivelyPathConnectedSpace X] (h2 : Cardinal.mk X < Cardinal.continuum) ↦ (TopologyByExample.discreteTopology_of_locallyInjectivelyPathConnectedSpace_of_cardinalityLessThanContinuum h2 : DiscreteTopology X)
 
 -- Retain uniform template binders, including unused topology instances for cardinality rules.
 @[nolint unusedArguments]
@@ -2119,14 +2119,14 @@ example (branchAxiom1 : ¬(Cardinal.aleph.{0} Ordinal.omega0 ≤ Cardinal.contin
   classical
   have h4 : T2Space TopologyByExample.RudinArcSpace := inferInstance
   have h5 : LocallyPathConnectedSpace TopologyByExample.RudinArcSpace := inferInstance
-  have h6 : (T2Space TopologyByExample.RudinArcSpace) → (LocallyPathConnectedSpace TopologyByExample.RudinArcSpace) → (TopologyByExample.LocallyArcConnectedSpace TopologyByExample.RudinArcSpace) := by
+  have h6 : (T2Space TopologyByExample.RudinArcSpace) → (LocallyPathConnectedSpace TopologyByExample.RudinArcSpace) → (TopologyByExample.LocallyInjectivelyPathConnectedSpace TopologyByExample.RudinArcSpace) := by
     clear * -
     let X : Type _ := TopologyByExample.RudinArcSpace
     intro h1 h2
     let : T2Space TopologyByExample.RudinArcSpace := h1
     let : LocallyPathConnectedSpace TopologyByExample.RudinArcSpace := h2
-    exact («conditional_rule.hausdorff-locally-path-connected-implies-locally-arc-connected» (X := X) : TopologyByExample.LocallyArcConnectedSpace TopologyByExample.RudinArcSpace)
-  have h3 : TopologyByExample.LocallyArcConnectedSpace TopologyByExample.RudinArcSpace := propLogic34 (TopologyByExample.LocallyArcConnectedSpace TopologyByExample.RudinArcSpace) (LocallyPathConnectedSpace TopologyByExample.RudinArcSpace) (T2Space TopologyByExample.RudinArcSpace) h4 h5 h6
+    exact («conditional_rule.hausdorff-locally-path-connected-implies-locally-arc-connected» (X := X) : TopologyByExample.LocallyInjectivelyPathConnectedSpace TopologyByExample.RudinArcSpace)
+  have h3 : TopologyByExample.LocallyInjectivelyPathConnectedSpace TopologyByExample.RudinArcSpace := propLogic34 (TopologyByExample.LocallyInjectivelyPathConnectedSpace TopologyByExample.RudinArcSpace) (LocallyPathConnectedSpace TopologyByExample.RudinArcSpace) (T2Space TopologyByExample.RudinArcSpace) h4 h5 h6
   have h9 : ¬(CompletelyNormalSpace TopologyByExample.RudinArcSpace) := TopologyByExample.RudinArcSpace.not_completelyNormalSpace
   have h10 : (∃ o : LinearOrder TopologyByExample.RudinArcSpace, @OrderTopology TopologyByExample.RudinArcSpace _ o.toPreorder) → (CompletelyNormalSpace TopologyByExample.RudinArcSpace) := by
     clear * -
@@ -2143,13 +2143,13 @@ example (branchAxiom1 : ¬(Cardinal.aleph.{0} Ordinal.omega0 ≤ Cardinal.contin
     let : DiscreteTopology TopologyByExample.RudinArcSpace := h1
     exact («conditional_rule.discrete-implies-linearly-orderable» (X := X) : ∃ o : LinearOrder TopologyByExample.RudinArcSpace, @OrderTopology TopologyByExample.RudinArcSpace _ o.toPreorder)
   have h7 : ¬(DiscreteTopology TopologyByExample.RudinArcSpace) := propLogic25 (DiscreteTopology TopologyByExample.RudinArcSpace) (∃ o : LinearOrder TopologyByExample.RudinArcSpace, @OrderTopology TopologyByExample.RudinArcSpace _ o.toPreorder) h8 h11
-  have h12 : (TopologyByExample.LocallyArcConnectedSpace TopologyByExample.RudinArcSpace) → (Cardinal.mk TopologyByExample.RudinArcSpace < Cardinal.continuum) → (DiscreteTopology TopologyByExample.RudinArcSpace) := by
+  have h12 : (TopologyByExample.LocallyInjectivelyPathConnectedSpace TopologyByExample.RudinArcSpace) → (Cardinal.mk TopologyByExample.RudinArcSpace < Cardinal.continuum) → (DiscreteTopology TopologyByExample.RudinArcSpace) := by
     clear * -
     let X : Type _ := TopologyByExample.RudinArcSpace
     intro h1 h2
-    let : TopologyByExample.LocallyArcConnectedSpace TopologyByExample.RudinArcSpace := h1
+    let : TopologyByExample.LocallyInjectivelyPathConnectedSpace TopologyByExample.RudinArcSpace := h1
     exact («conditional_rule.locally-arc-connected-less-than-continuum-implies-discrete» (X := X) (h2 := h2) : DiscreteTopology TopologyByExample.RudinArcSpace)
-  have h2 : ¬(Cardinal.mk TopologyByExample.RudinArcSpace < Cardinal.continuum) := propLogic35 (Cardinal.mk TopologyByExample.RudinArcSpace < Cardinal.continuum) (DiscreteTopology TopologyByExample.RudinArcSpace) (TopologyByExample.LocallyArcConnectedSpace TopologyByExample.RudinArcSpace) h3 h7 h12
+  have h2 : ¬(Cardinal.mk TopologyByExample.RudinArcSpace < Cardinal.continuum) := propLogic35 (Cardinal.mk TopologyByExample.RudinArcSpace < Cardinal.continuum) (DiscreteTopology TopologyByExample.RudinArcSpace) (TopologyByExample.LocallyInjectivelyPathConnectedSpace TopologyByExample.RudinArcSpace) h3 h7 h12
   have h13 : ¬(Cardinal.mk TopologyByExample.RudinArcSpace = Cardinal.continuum) := (TopologyByExample.RudinArcSpace.not_cardinalityContinuum_of_not_alephOmega_le) branchAxiom1
   have h14 : (Cardinal.mk TopologyByExample.RudinArcSpace ≤ Cardinal.continuum) → (¬(Cardinal.mk TopologyByExample.RudinArcSpace < Cardinal.continuum)) → (Cardinal.mk TopologyByExample.RudinArcSpace = Cardinal.continuum) := by
     clear * -
@@ -2412,14 +2412,14 @@ example (branchAxiom1 : 2 ^ (Cardinal.aleph 1 : Cardinal.{0}) = Cardinal.continu
   have h2 : Cardinal.mk TopologyByExample.TychonoffCubeOmegaOne.Space ≤ Cardinal.continuum := (TopologyByExample.TychonoffCubeOmegaOne.cardinalityAtMostContinuum_of_two_pow_aleph_one) branchAxiom1
   have h5 : T2Space TopologyByExample.TychonoffCubeOmegaOne.Space := TopologyByExample.TychonoffCubeOmegaOne.t2Space
   have h6 : LocallyPathConnectedSpace TopologyByExample.TychonoffCubeOmegaOne.Space := TopologyByExample.MediumCluster10.tychonoffCubeOmegaOne_locallyPathConnectedSpace
-  have h7 : (T2Space TopologyByExample.TychonoffCubeOmegaOne.Space) → (LocallyPathConnectedSpace TopologyByExample.TychonoffCubeOmegaOne.Space) → (TopologyByExample.LocallyArcConnectedSpace TopologyByExample.TychonoffCubeOmegaOne.Space) := by
+  have h7 : (T2Space TopologyByExample.TychonoffCubeOmegaOne.Space) → (LocallyPathConnectedSpace TopologyByExample.TychonoffCubeOmegaOne.Space) → (TopologyByExample.LocallyInjectivelyPathConnectedSpace TopologyByExample.TychonoffCubeOmegaOne.Space) := by
     clear * -
     let X : Type _ := TopologyByExample.TychonoffCubeOmegaOne.Space
     intro h1 h2
     let : T2Space TopologyByExample.TychonoffCubeOmegaOne.Space := h1
     let : LocallyPathConnectedSpace TopologyByExample.TychonoffCubeOmegaOne.Space := h2
-    exact («conditional_rule.hausdorff-locally-path-connected-implies-locally-arc-connected» (X := X) : TopologyByExample.LocallyArcConnectedSpace TopologyByExample.TychonoffCubeOmegaOne.Space)
-  have h4 : TopologyByExample.LocallyArcConnectedSpace TopologyByExample.TychonoffCubeOmegaOne.Space := propLogic34 (TopologyByExample.LocallyArcConnectedSpace TopologyByExample.TychonoffCubeOmegaOne.Space) (LocallyPathConnectedSpace TopologyByExample.TychonoffCubeOmegaOne.Space) (T2Space TopologyByExample.TychonoffCubeOmegaOne.Space) h5 h6 h7
+    exact («conditional_rule.hausdorff-locally-path-connected-implies-locally-arc-connected» (X := X) : TopologyByExample.LocallyInjectivelyPathConnectedSpace TopologyByExample.TychonoffCubeOmegaOne.Space)
+  have h4 : TopologyByExample.LocallyInjectivelyPathConnectedSpace TopologyByExample.TychonoffCubeOmegaOne.Space := propLogic34 (TopologyByExample.LocallyInjectivelyPathConnectedSpace TopologyByExample.TychonoffCubeOmegaOne.Space) (LocallyPathConnectedSpace TopologyByExample.TychonoffCubeOmegaOne.Space) (T2Space TopologyByExample.TychonoffCubeOmegaOne.Space) h5 h6 h7
   have h9 : ¬(TopologicalSpace.MetrizableSpace TopologyByExample.TychonoffCubeOmegaOne.Space) := TopologyByExample.TychonoffCubeOmegaOne.not_metrizableSpace
   have h10 : (DiscreteTopology TopologyByExample.TychonoffCubeOmegaOne.Space) → (TopologicalSpace.MetrizableSpace TopologyByExample.TychonoffCubeOmegaOne.Space) := by
     clear * -
@@ -2428,13 +2428,13 @@ example (branchAxiom1 : 2 ^ (Cardinal.aleph 1 : Cardinal.{0}) = Cardinal.continu
     let : DiscreteTopology TopologyByExample.TychonoffCubeOmegaOne.Space := h1
     exact («conditional_rule.discrete-implies-metrizable» (X := X) : TopologicalSpace.MetrizableSpace TopologyByExample.TychonoffCubeOmegaOne.Space)
   have h8 : ¬(DiscreteTopology TopologyByExample.TychonoffCubeOmegaOne.Space) := propLogic25 (DiscreteTopology TopologyByExample.TychonoffCubeOmegaOne.Space) (TopologicalSpace.MetrizableSpace TopologyByExample.TychonoffCubeOmegaOne.Space) h9 h10
-  have h11 : (TopologyByExample.LocallyArcConnectedSpace TopologyByExample.TychonoffCubeOmegaOne.Space) → (Cardinal.mk TopologyByExample.TychonoffCubeOmegaOne.Space < Cardinal.continuum) → (DiscreteTopology TopologyByExample.TychonoffCubeOmegaOne.Space) := by
+  have h11 : (TopologyByExample.LocallyInjectivelyPathConnectedSpace TopologyByExample.TychonoffCubeOmegaOne.Space) → (Cardinal.mk TopologyByExample.TychonoffCubeOmegaOne.Space < Cardinal.continuum) → (DiscreteTopology TopologyByExample.TychonoffCubeOmegaOne.Space) := by
     clear * -
     let X : Type _ := TopologyByExample.TychonoffCubeOmegaOne.Space
     intro h1 h2
-    let : TopologyByExample.LocallyArcConnectedSpace TopologyByExample.TychonoffCubeOmegaOne.Space := h1
+    let : TopologyByExample.LocallyInjectivelyPathConnectedSpace TopologyByExample.TychonoffCubeOmegaOne.Space := h1
     exact («conditional_rule.locally-arc-connected-less-than-continuum-implies-discrete» (X := X) (h2 := h2) : DiscreteTopology TopologyByExample.TychonoffCubeOmegaOne.Space)
-  have h3 : ¬(Cardinal.mk TopologyByExample.TychonoffCubeOmegaOne.Space < Cardinal.continuum) := propLogic35 (Cardinal.mk TopologyByExample.TychonoffCubeOmegaOne.Space < Cardinal.continuum) (DiscreteTopology TopologyByExample.TychonoffCubeOmegaOne.Space) (TopologyByExample.LocallyArcConnectedSpace TopologyByExample.TychonoffCubeOmegaOne.Space) h4 h8 h11
+  have h3 : ¬(Cardinal.mk TopologyByExample.TychonoffCubeOmegaOne.Space < Cardinal.continuum) := propLogic35 (Cardinal.mk TopologyByExample.TychonoffCubeOmegaOne.Space < Cardinal.continuum) (DiscreteTopology TopologyByExample.TychonoffCubeOmegaOne.Space) (TopologyByExample.LocallyInjectivelyPathConnectedSpace TopologyByExample.TychonoffCubeOmegaOne.Space) h4 h8 h11
   have h12 : (Cardinal.mk TopologyByExample.TychonoffCubeOmegaOne.Space ≤ Cardinal.continuum) → (¬(Cardinal.mk TopologyByExample.TychonoffCubeOmegaOne.Space < Cardinal.continuum)) → (Cardinal.mk TopologyByExample.TychonoffCubeOmegaOne.Space = Cardinal.continuum) := by
     clear * -
     let X : Type _ := TopologyByExample.TychonoffCubeOmegaOne.Space

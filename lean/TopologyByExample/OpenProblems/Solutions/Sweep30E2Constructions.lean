@@ -1064,7 +1064,7 @@ theorem closedQuotient_locallyConnectedSpace {X : Type*} [TopologicalSpace X]
 /-- `HellyModDoubleArrow.Space` is locally connected. -/
 theorem hellyModDoubleArrow_locallyConnectedSpace :
     LocallyConnectedSpace HellyModDoubleArrow.Space := by
-  have := Helly.locallyArcConnectedSpace
+  have := Helly.locallyInjectivelyPathConnectedSpace
   exact closedQuotient_locallyConnectedSpace HellyModDoubleArrow.isClosed_doubleArrow
     HellyModDoubleArrow.nonempty_doubleArrow
 
@@ -1328,7 +1328,8 @@ theorem weaklyLocallyCompactSpace : WeaklyLocallyCompactSpace ContinuumCubePunct
 
 /-- `ContinuumCubePunctured` is locally path connected. -/
 theorem locallyPathConnectedSpace : LocallyPathConnectedSpace ContinuumCubePunctured := by
-  have : LocallyArcConnectedSpace ContinuumCube := ContinuumCube.locallyArcConnectedSpace
+  have : LocallyInjectivelyPathConnectedSpace ContinuumCube
+      := ContinuumCube.locallyInjectivelyPathConnectedSpace
   exact isOpen_carrier.isOpenEmbedding_subtypeVal.locallyPathConnectedSpace
 
 /-- `ContinuumCubePunctured` is separable. -/

@@ -2971,10 +2971,10 @@ set_option maxHeartbeats 0 in
 private theorem condition4H4EF6RYEKF2 : Nonempty TopologyByExample.ScaleDcpo := by
   have h2584 : Nonempty TopologyByExample.ScaleDcpo := inferInstance
   exact h2584
-private theorem fact72YFQ5JBQTEI : ¬(TopologyByExample.LocallyArcConnectedSpace (TopologyByExample.ClosedExtension (TopologyByExample.ScaleDcpo))) :=
+private theorem fact72YFQ5JBQTEI : ¬(TopologyByExample.LocallyInjectivelyPathConnectedSpace (TopologyByExample.ClosedExtension (TopologyByExample.ScaleDcpo))) :=
   have _h2585 : Nonempty TopologyByExample.ScaleDcpo := condition4H4EF6RYEKF2
   propLogicR6E4PL2BOPDS _ («conditional_rule.closed-extension-not-locally-arc-connected» (X := (TopologyByExample.ScaleDcpo)))
-private theorem factZIZHTECAG7V2 : ¬(TopologyByExample.LocallyArcConnectedSpace (spJARL5Z5BQEWB)) :=
+private theorem factZIZHTECAG7V2 : ¬(TopologyByExample.LocallyInjectivelyPathConnectedSpace (spJARL5Z5BQEWB)) :=
   propLogicI3DQJTH56BIC _ _ _ fact72YFQ5JBQTEI («conditional_rule.open-extension-locally-arc-connected» (X := (TopologyByExample.ClosedExtension (TopologyByExample.ScaleDcpo))))
 private theorem factS5ILU3JJATF2 : ¬(T2Space (spJARL5Z5BQEWB)) :=
   propLogic4Y7JZ2XRXGXJ _ _ _ factN25XC5NZ4I43 factZIZHTECAG7V2 (fun _ _ ↦ «conditional_rule.hausdorff-locally-path-connected-implies-locally-arc-connected» (X := (spJARL5Z5BQEWB)))

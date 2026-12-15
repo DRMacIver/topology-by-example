@@ -1,7 +1,7 @@
 ---
 value: true
 status: lean
-lean: TopologyByExample.ContinuumCube.arcConnectedSpace
+lean: TopologyByExample.ContinuumCube.injectivelyPathConnectedSpace
 ---
 For distinct $f, g \in I^I$, define $\gamma : I \to I^I$ by
 $\gamma(t)(x) = (1 - t)f(x) + t g(x)$ for $t, x \in I$. Since $I$ is convex, $\gamma(t) \in I^I$

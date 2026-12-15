@@ -30,6 +30,6 @@ namespace TopologyByExample.OpenProblems.Solutions.TbeOp8526
 /-- `Curated100Frontier8526` holds: the irrational winding line is arc connected and homogeneous
 but not locally arc connected. -/
 theorem curated100Frontier8526 : OpenProblems.FrontierMined.Curated100Frontier8526 :=
-  ⟨Wind, inferInstance, inferInstance, inferInstance, not_locallyArcConnectedSpace⟩
+  ⟨Wind, inferInstance, inferInstance, inferInstance, (fun hh ↦ (not_locallyInjectivelyPathConnectedSpace) (@TopologyByExample.LocallyArcConnectedSpace.locallyInjectivelyPathConnectedSpace _ _ hh))⟩
 
 end TopologyByExample.OpenProblems.Solutions.TbeOp8526

@@ -22,8 +22,8 @@ open Set Topology
 namespace TopologyByExample.SimplifiedArensSquare
 
 /-- Basic neighbourhoods in the simplified Arens square are arc connected. -/
-theorem arcConnectedSpace_basic (z : SimplifiedArensSquare) {ε : ℝ} (hε : 0 < ε) :
-    ArcConnectedSpace (basic z ε) := by
+theorem injectivelyPathConnectedSpace_basic (z : SimplifiedArensSquare) {ε : ℝ} (hε : 0 < ε) :
+    InjectivelyPathConnectedSpace (basic z ε) := by
   let S := toPlane '' basic z ε
   have hS : S ⊆ simplifiedArensSet := by rintro _ ⟨p, -, rfl⟩; exact p.property
   have hi : InjOn ofPlane S := fun a ha b hb he ↦ by
@@ -32,13 +32,14 @@ theorem arcConnectedSpace_basic (z : SimplifiedArensSquare) {ε : ℝ} (hε : 0 
     rw [image_image]
     simp only [ofPlane_toPlane, image_id']
   rw [← he]
-  exact arcConnectedSpace_image_of_continuousOn (continuousOn_ofPlane.mono hS) hi
-    (arcConnectedSpace_of_starConvex (starConvex_basic z hε))
+  exact injectivelyPathConnectedSpace_image_of_continuousOn (continuousOn_ofPlane.mono hS) hi
+    (injectivelyPathConnectedSpace_of_starConvex (starConvex_basic z hε))
 
 /-- The simplified Arens square is locally arc connected. -/
-theorem locallyArcConnectedSpace : LocallyArcConnectedSpace SimplifiedArensSquare := by
+theorem locallyInjectivelyPathConnectedSpace : LocallyInjectivelyPathConnectedSpace
+    SimplifiedArensSquare := by
   refine ⟨fun z U hU hz ↦ ?_⟩
   obtain ⟨ε, hε, hsub⟩ := (hasBasis_nhds z).mem_iff.mp (hU.mem_nhds hz)
-  exact ⟨_, isOpen_basic z hε, mem_basic_self z hε, hsub, arcConnectedSpace_basic z hε⟩
+  exact ⟨_, isOpen_basic z hε, mem_basic_self z hε, hsub, injectivelyPathConnectedSpace_basic z hε⟩
 
 end TopologyByExample.SimplifiedArensSquare

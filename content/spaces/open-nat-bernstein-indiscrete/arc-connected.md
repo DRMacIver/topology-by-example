@@ -1,7 +1,7 @@
 ---
 value: false
 status: lean
-lean: TopologyByExample.OpenNatBernsteinIndiscrete.not_arcConnectedSpace
+lean: TopologyByExample.OpenNatBernsteinIndiscrete.not_injectivelyPathConnectedSpace
 ---
 ## Proof
 

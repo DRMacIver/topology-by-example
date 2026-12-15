@@ -36,7 +36,8 @@ instance : Nontrivial Space :=
     (UniformCone.of_ne_apex _).symm⟩⟩
 
 /-- Joining through the apex gives arcs between distinct points. -/
-theorem arcConnectedSpace : ArcConnectedSpace Space := UniformCone.arcConnectedSpace
+theorem injectivelyPathConnectedSpace : InjectivelyPathConnectedSpace Space
+    := UniformCone.injectivelyPathConnectedSpace
 
 /-- The closed height-one copy obstructs functional Hausdorffness. -/
 theorem not_functionallyHausdorffSpace : ¬FunctionallyHausdorffSpace Space := by

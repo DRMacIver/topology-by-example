@@ -851,8 +851,8 @@ example : Nonempty TopologyByExample.DoublePowerSetErdosStar :=
 -- doubled-discrete-reals
 noncomputable example : TopologicalSpace TopologyByExample.DoubledDiscreteReals.Space := inferInstance
 -- doubled-discrete-reals: locally-arc-connected = false
-example : ¬(TopologyByExample.LocallyArcConnectedSpace TopologyByExample.DoubledDiscreteReals.Space) :=
-    TopologyByExample.DoubledDiscreteReals.not_locallyArcConnectedSpace
+example : ¬(TopologyByExample.LocallyInjectivelyPathConnectedSpace TopologyByExample.DoubledDiscreteReals.Space) :=
+    TopologyByExample.DoubledDiscreteReals.not_locallyInjectivelyPathConnectedSpace
 -- dow-van-mill-extremally-disconnected-dowker
 noncomputable example : TopologicalSpace TopologyByExample.OpenProblemLiteratureSpaces.DowVanMillExtremallyDisconnectedDowker := inferInstance
 -- dow-van-mill-extremally-disconnected-dowker: anticompact = true
@@ -1041,8 +1041,8 @@ example : Nontrivial TopologyByExample.HewittCondensedLongPlank.Space :=
 -- hewitt-star-indiscrete-tail
 noncomputable example : TopologicalSpace TopologyByExample.HewittStarIndiscreteTail := inferInstance
 -- hewitt-star-indiscrete-tail: arc-connected = false
-example : ¬(TopologyByExample.ArcConnectedSpace TopologyByExample.HewittStarIndiscreteTail) :=
-    TopologyByExample.HewittStarIndiscreteTail.not_arcConnectedSpace
+example : ¬(TopologyByExample.InjectivelyPathConnectedSpace TopologyByExample.HewittStarIndiscreteTail) :=
+    TopologyByExample.HewittStarIndiscreteTail.not_injectivelyPathConnectedSpace
 -- hewitt-star-indiscrete-tail: cardinality-c = true
 example : Cardinal.mk TopologyByExample.HewittStarIndiscreteTail = Cardinal.continuum :=
     TopologyByExample.MediumCluster7MainClosures.HewittStarIndiscreteTail.cardinal_eq_continuum
@@ -1351,7 +1351,7 @@ example : Nonempty TopologyByExample.MisraE0 :=
 -- mixed-ray
 noncomputable example : TopologicalSpace TopologyByExample.MixedRay := inferInstance
 -- mixed-ray: arc-connected = true
-example : TopologyByExample.ArcConnectedSpace TopologyByExample.MixedRay :=
+example : TopologyByExample.InjectivelyPathConnectedSpace TopologyByExample.MixedRay :=
     inferInstance
 -- mixed-ray: coherent = true
 example : TopologyByExample.CoherentSpace TopologyByExample.MixedRay :=
@@ -1372,7 +1372,7 @@ example : ¬(TopologyByExample.HasCountableDispersionSet TopologyByExample.Mixed
 example : ¬(∀ s : Set TopologyByExample.MixedRay, s.Infinite → ∃ x, AccPt x (𝓟 s)) :=
     TopologyByExample.MediumCluster4MainClosures.MixedRayClosures.not_limitPointCompact
 -- mixed-ray: locally-arc-connected = true
-example : TopologyByExample.LocallyArcConnectedSpace TopologyByExample.MixedRay :=
+example : TopologyByExample.LocallyInjectivelyPathConnectedSpace TopologyByExample.MixedRay :=
     inferInstance
 -- mixed-ray: locally-compact = true
 example : LocallyCompactSpace TopologyByExample.MixedRay :=
@@ -1548,8 +1548,8 @@ example (required_pos_diamond : TopologyByExample.OrdinalCombinatorics.Diamond) 
 -- omega-one-tail-half-disc-plus-point
 noncomputable example : TopologicalSpace TopologyByExample.OmegaOneTailHalfDiscPlusPoint := inferInstance
 -- omega-one-tail-half-disc-plus-point: arc-connected = false
-example : ¬(TopologyByExample.ArcConnectedSpace TopologyByExample.OmegaOneTailHalfDiscPlusPoint) :=
-    TopologyByExample.OmegaOneTailHalfDiscPlusPoint.not_arcConnectedSpace
+example : ¬(TopologyByExample.InjectivelyPathConnectedSpace TopologyByExample.OmegaOneTailHalfDiscPlusPoint) :=
+    TopologyByExample.OmegaOneTailHalfDiscPlusPoint.not_injectivelyPathConnectedSpace
 -- omega-one-tail-half-disc-plus-point: biconnected = false
 example : ¬(TopologyByExample.BiconnectedSpace TopologyByExample.OmegaOneTailHalfDiscPlusPoint) :=
     TopologyByExample.OmegaOneTailHalfDiscPlusPoint.not_biconnectedSpace
@@ -1634,8 +1634,8 @@ example : Nontrivial TopologyByExample.OmegaOneTailHalfDiscPlusPoint :=
 -- omega-one-tail-hewitt-star-indiscrete-loop
 noncomputable example : TopologicalSpace TopologyByExample.OmegaOneTailHewittStarIndiscreteLoop := inferInstance
 -- omega-one-tail-hewitt-star-indiscrete-loop: arc-connected = true
-example : TopologyByExample.ArcConnectedSpace TopologyByExample.OmegaOneTailHewittStarIndiscreteLoop :=
-    TopologyByExample.OmegaOneTailHewittStarIndiscreteLoop.arcConnectedSpace
+example : TopologyByExample.InjectivelyPathConnectedSpace TopologyByExample.OmegaOneTailHewittStarIndiscreteLoop :=
+    TopologyByExample.OmegaOneTailHewittStarIndiscreteLoop.injectivelyPathConnectedSpace
 -- omega-one-tail-hewitt-star-indiscrete-loop: biconnected = false
 example : ¬(TopologyByExample.BiconnectedSpace TopologyByExample.OmegaOneTailHewittStarIndiscreteLoop) :=
     TopologyByExample.OmegaOneTailHewittStarIndiscreteLoop.not_biconnectedSpace
@@ -1679,8 +1679,8 @@ example : ¬(TopologyByExample.HasCountableDispersionSet TopologyByExample.Omega
 example : TopologyByExample.HomeomorphismFixedPointProperty TopologyByExample.OmegaOneTailHewittStarIndiscreteLoop :=
     TopologyByExample.RightOrderOmegaOneTail.homeomorphismFixedPointProperty
 -- omega-one-tail-hewitt-star-indiscrete-loop: locally-arc-connected = false
-example : ¬(TopologyByExample.LocallyArcConnectedSpace TopologyByExample.OmegaOneTailHewittStarIndiscreteLoop) :=
-    TopologyByExample.OmegaOneTailHewittStarIndiscreteLoop.not_locallyArcConnectedSpace
+example : ¬(TopologyByExample.LocallyInjectivelyPathConnectedSpace TopologyByExample.OmegaOneTailHewittStarIndiscreteLoop) :=
+    TopologyByExample.OmegaOneTailHewittStarIndiscreteLoop.not_locallyInjectivelyPathConnectedSpace
 -- omega-one-tail-hewitt-star-indiscrete-loop: locally-compact = false
 example : ¬(LocallyCompactSpace TopologyByExample.OmegaOneTailHewittStarIndiscreteLoop) :=
     TopologyByExample.RightOrderOmegaOneTailClosures.TailHewittStarIndiscreteLoop.not_locallyCompact
@@ -1726,8 +1726,8 @@ example : Nontrivial TopologyByExample.OmegaOneTailHewittStarIndiscreteLoop :=
 -- omega-one-tail-novak
 noncomputable example : TopologicalSpace TopologyByExample.OmegaOneTailNovak := inferInstance
 -- omega-one-tail-novak: arc-connected = false
-example : ¬(TopologyByExample.ArcConnectedSpace TopologyByExample.OmegaOneTailNovak) :=
-    TopologyByExample.OmegaOneTailNovak.not_arcConnectedSpace
+example : ¬(TopologyByExample.InjectivelyPathConnectedSpace TopologyByExample.OmegaOneTailNovak) :=
+    TopologyByExample.OmegaOneTailNovak.not_injectivelyPathConnectedSpace
 -- omega-one-tail-novak: biconnected = false
 example : ¬(TopologyByExample.BiconnectedSpace TopologyByExample.OmegaOneTailNovak) :=
     TopologyByExample.OmegaOneTailNovak.not_biconnectedSpace
@@ -1904,8 +1904,8 @@ example : Nontrivial TopologyByExample.OmegaOneTailOmegaOne :=
 -- opc-punctured-open-interval
 noncomputable example : TopologicalSpace (OnePoint (ℝ ⊕ ℝ)) := inferInstance
 -- opc-punctured-open-interval: arc-connected = true
-example : TopologyByExample.ArcConnectedSpace (OnePoint (ℝ ⊕ ℝ)) :=
-    TopologyByExample.CoreOnePointTransfers.arcConnectedSpace_onePoint_real_sum
+example : TopologyByExample.InjectivelyPathConnectedSpace (OnePoint (ℝ ⊕ ℝ)) :=
+    TopologyByExample.CoreOnePointTransfers.injectivelyPathConnectedSpace_onePoint_real_sum
 -- Condition nonempty of opc-punctured-open-interval
 example : Nonempty (OnePoint (ℝ ⊕ ℝ)) :=
     inferInstance
@@ -2063,8 +2063,8 @@ example : ¬(TopologyByExample.CountablyMetacompactSpace TopologyByExample.RayEx
 example : ¬(TopologyByExample.HasCountableDispersionSet TopologyByExample.RayExtensionRudinArc) :=
     TopologyByExample.MediumCluster4MainClosures.RayExtensionRudinArcClosures.not_hasCountableDispersionSet
 -- ray-extension-rudin-arc: locally-arc-connected = true
-example : TopologyByExample.LocallyArcConnectedSpace TopologyByExample.RayExtensionRudinArc :=
-    TopologyByExample.RayExtensionRudinArc.locallyArcConnectedSpace
+example : TopologyByExample.LocallyInjectivelyPathConnectedSpace TopologyByExample.RayExtensionRudinArc :=
+    TopologyByExample.RayExtensionRudinArc.locallyInjectivelyPathConnectedSpace
 -- ray-extension-rudin-arc: locally-compact = false
 example : ¬(LocallyCompactSpace TopologyByExample.RayExtensionRudinArc) :=
     TopologyByExample.MediumCluster4MainClosures.RayExtensionRudinArcClosures.not_locallyCompactSpace
@@ -2409,8 +2409,8 @@ example : Nonempty TopologyByExample.ScottArensSquare :=
 -- sierpinski-circle
 noncomputable example : TopologicalSpace TopologyByExample.SierpinskiCircle := inferInstance
 -- sierpinski-circle: arc-connected = true
-example : TopologyByExample.ArcConnectedSpace TopologyByExample.SierpinskiCircle :=
-    TopologyByExample.SierpinskiCircle.arcConnectedSpace
+example : TopologyByExample.InjectivelyPathConnectedSpace TopologyByExample.SierpinskiCircle :=
+    TopologyByExample.SierpinskiCircle.injectivelyPathConnectedSpace
 -- sierpinski-circle: coherent = true
 example : TopologyByExample.CoherentSpace TopologyByExample.SierpinskiCircle :=
     TopologyByExample.Theorems.MediumCluster9MainClosures.sierpinskiCircle_coherentSpace
@@ -2427,8 +2427,8 @@ example : TopologyByExample.HasClosedPoint TopologyByExample.SierpinskiCircle :=
 example : TopologyByExample.HasCountableDispersionSet TopologyByExample.SierpinskiCircle :=
     TopologyByExample.Theorems.MediumCluster9MainClosures.sierpinskiCircle_hasCountableDispersionSet
 -- sierpinski-circle: locally-arc-connected = false
-example : ¬(TopologyByExample.LocallyArcConnectedSpace TopologyByExample.SierpinskiCircle) :=
-    TopologyByExample.SierpinskiCircle.not_locallyArcConnectedSpace
+example : ¬(TopologyByExample.LocallyInjectivelyPathConnectedSpace TopologyByExample.SierpinskiCircle) :=
+    TopologyByExample.SierpinskiCircle.not_locallyInjectivelyPathConnectedSpace
 -- sierpinski-circle: locally-compact = true
 example : LocallyCompactSpace TopologyByExample.SierpinskiCircle :=
     TopologyByExample.Theorems.MediumCluster9MainClosures.sierpinskiCircle_locallyCompactSpace

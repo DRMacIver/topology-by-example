@@ -892,7 +892,7 @@ private theorem factO6TREBAM5TBR : CompletelyNormalSpace (spD2RF22KCW3X2) :=
   propLogicZ5XGN2NQFVB3 _ _ _ _ factVK35K63J6UJA factHRVL7DIBQ5TE factSSSCJYWGMKME («conditional_rule.one-point-compactification-completely-normal-of-t2» (X := (TopologyByExample.OpenLongRay)))
 private theorem factV6NYXRVUQKNY : ¬(TopologyByExample.HereditarilySeparableSpace (spD2RF22KCW3X2)) :=
   propLogicBTI3WTX5LYSO _ _ factU3GB6ULNG6PR (fun _ ↦ «conditional_rule.hereditarily-separable-implies-countable-tightness» (X := (spD2RF22KCW3X2)))
-private theorem fact4A7QBJ32HIBO : TopologyByExample.LocallyArcConnectedSpace TopologyByExample.OpenLongRay := TopologyByExample.OpenLongRay.locallyArcConnectedSpace
+private theorem fact4A7QBJ32HIBO : TopologyByExample.LocallyInjectivelyPathConnectedSpace TopologyByExample.OpenLongRay := TopologyByExample.OpenLongRay.locallyInjectivelyPathConnectedSpace
 private theorem fact5E43MLIYQYXN : ¬(TopologyByExample.ScatteredSpace TopologyByExample.OpenLongRay) :=
   propLogicHXGCY2TARWSJ _ _ _ fact4A7QBJ32HIBO factZ7TANQX5OKYJ (fun _ _ ↦ «conditional_rule.locally-arc-connected-scattered-implies-discrete» (X := (TopologyByExample.OpenLongRay)))
 private theorem fact3R4ABHCNG7DK : ¬(TopologyByExample.ScatteredSpace (spD2RF22KCW3X2)) :=
@@ -914,7 +914,7 @@ private theorem factHC6YSM6DSQLD : CompletelyRegularSpace (spD2RF22KCW3X2) :=
   propLogicXNMFIWURJSDA _ _ _ _ factHRVL7DIBQ5TE factSSSCJYWGMKME («conditional_rule.one-point-compactification-completely-regular-iff» (X := (TopologyByExample.OpenLongRay)))
 private theorem factN4CRSZGGZA2B : ¬(TopologyByExample.FSpace (spD2RF22KCW3X2)) :=
   propLogicXQ3FXTAH5SJH _ _ _ _ factHC6YSM6DSQLD factCPTUS6S7DHNH factWDAW5AZ4A3Z5 (fun _ _ _ ↦ «conditional_rule.f-space-completely-regular-t2-implies-not-has-nontrivial-convergent-sequence» (X := (spD2RF22KCW3X2)))
-private theorem factWGKSDANLMGOW : TopologyByExample.ArcConnectedSpace (spD2RF22KCW3X2) := TopologyByExample.LongCircle.arcConnectedSpace
+private theorem factWGKSDANLMGOW : TopologyByExample.InjectivelyPathConnectedSpace (spD2RF22KCW3X2) := TopologyByExample.LongCircle.injectivelyPathConnectedSpace
 private theorem factJJAHMHBDU2H3 : TopologyByExample.PathPreconnectedSpace (spD2RF22KCW3X2) :=
   propLogic2ONNXVYZFURY _ _ factWGKSDANLMGOW (fun _ ↦ «conditional_rule.arc-connected-implies-path-connected» (X := (spD2RF22KCW3X2)))
 set_option maxHeartbeats 0 in

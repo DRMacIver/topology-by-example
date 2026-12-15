@@ -201,7 +201,7 @@ theorem not_compact : ¬CompactSpace IrrationalCoordinatePlane := fun _ ↦
 discrete). -/
 theorem not_biconnected : ¬BiconnectedSpace IrrationalCoordinatePlane := fun _ ↦ by
   have _ : DiscreteTopology IrrationalCoordinatePlane :=
-    BiconnectedSpace.discreteTopology_of_locallyArcConnectedSpace
+    BiconnectedSpace.discreteTopology_of_locallyInjectivelyPathConnectedSpace
   exact irrationalCoordinatePlane_not_hasIsolatedPoint
     ⟨⟨⟨(√2, 0), Or.inl irrational_sqrt_two⟩, isOpen_discrete _⟩⟩
 

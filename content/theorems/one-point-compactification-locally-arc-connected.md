@@ -5,8 +5,8 @@ operator: one-point-compactification
 clauses:
   - [~result.locally-arc-connected, arg1.locally-arc-connected]
 status: lean
-lean: TopologyByExample.CoreOnePointTransfers.locallyArcConnectedSpace_of_onePoint
-lean_proof: "fun _ ↦ TopologyByExample.CoreOnePointTransfers.locallyArcConnectedSpace_of_onePoint"
+lean: TopologyByExample.CoreOnePointTransfers.locallyInjectivelyPathConnectedSpace_of_onePoint
+lean_proof: "fun _ ↦ TopologyByExample.CoreOnePointTransfers.locallyInjectivelyPathConnectedSpace_of_onePoint"
 ---
 ## Statement
 

@@ -246,7 +246,8 @@ theorem exists_embedded_path (p q : ℕ → LineWithOrigins Bool) (hpq : p ≠ q
     exact same_projections p q h k hk
 
 /-- The countable power of the line with two origins is arc-connected. -/
-theorem arcConnectedSpace : ArcConnectedSpace (ℕ → LineWithOrigins Bool) := by
+theorem injectivelyPathConnectedSpace : InjectivelyPathConnectedSpace (ℕ → LineWithOrigins Bool)
+    := by
   constructor
   intro p q hpq
   obtain ⟨γ, hγ⟩ := exists_embedded_path p q hpq

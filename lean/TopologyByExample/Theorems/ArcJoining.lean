@@ -90,19 +90,20 @@ theorem ArcJoined.trans [T2Space X] {x y z : X} (hxy : ArcJoined x y) (hyz : Arc
 
 /-- The points joined to a given point by arcs form an open set in a locally arc-connected
 Hausdorff space. -/
-theorem isOpen_arcJoined [T2Space X] [LocallyArcConnectedSpace X] (x : X) :
+theorem isOpen_arcJoined [T2Space X] [LocallyInjectivelyPathConnectedSpace X] (x : X) :
     IsOpen {y | ArcJoined x y} := by
   rw [isOpen_iff_mem_nhds]
   intro y hy
-  obtain ⟨U, hU, hyU, -, hA⟩ := LocallyArcConnectedSpace.exists_open y univ isOpen_univ trivial
+  obtain ⟨U, hU, hyU, -, hA⟩
+      := LocallyInjectivelyPathConnectedSpace.exists_open y univ isOpen_univ trivial
   apply Filter.mem_of_superset (hU.mem_nhds hyU)
   intro z hz
   have harc : ArcJoined (⟨y, hyU⟩ : U) ⟨z, hz⟩ := hA.exists_injective_path _ _
   exact ArcJoined.trans hy (harc.map continuous_subtypeVal Subtype.val_injective)
 
 /-- A connected locally arc-connected Hausdorff space is arc connected. -/
-theorem arcConnectedSpace_of_preconnected_locallyArcConnected [T2Space X] [PreconnectedSpace X]
-    [LocallyArcConnectedSpace X] : ArcConnectedSpace X := by
+theorem injectivelyPathConnectedSpace_of_preconnected_locally [T2Space X] [PreconnectedSpace X]
+    [LocallyInjectivelyPathConnectedSpace X] : InjectivelyPathConnectedSpace X := by
   refine ⟨fun x y ↦ ?_⟩
   let s := {z | ArcJoined x z}
   have hs : IsOpen s := isOpen_arcJoined x
@@ -138,8 +139,8 @@ theorem arcJoined_of_segment_subset {s : Set E} {x y : s}
   exact ⟨q, fun _ _ he ↦ Path.segment_injective_of_ne hne (congrArg Subtype.val he)⟩
 
 /-- Every star-convex subset of a Hausdorff real topological vector space is arc connected. -/
-theorem arcConnectedSpace_of_starConvex [T2Space E] {s : Set E} {o : E}
-    (hs : StarConvex ℝ o s) : ArcConnectedSpace s := by
+theorem injectivelyPathConnectedSpace_of_starConvex [T2Space E] {s : Set E} {o : E}
+    (hs : StarConvex ℝ o s) : InjectivelyPathConnectedSpace s := by
   refine ⟨fun x y ↦ ?_⟩
   let hub : s := ⟨o, hs.mem ⟨x, x.property⟩⟩
   have h (z : s) : ArcJoined hub z := arcJoined_of_segment_subset (hs.segment_subset z.property)

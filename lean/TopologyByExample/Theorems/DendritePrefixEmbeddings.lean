@@ -29,7 +29,7 @@ open Set Topology unitInterval
 namespace TopologyByExample.DendriteTheory
 
 variable {X Y : Type*} [MetricSpace X] [CompactSpace X] [LocallyPathConnectedSpace X]
-variable [ArcConnectedSpace X] [MetricSpace Y]
+variable [InjectivelyPathConnectedSpace X] [MetricSpace Y]
 variable (hX : NoSimpleClosedCurve X) (a : X) (d : ℕ → X) (P : Set Y)
 
 /-- An actual prefix-tree embedding carrying every prescribed source mark to a target port. -/
@@ -62,7 +62,7 @@ theorem exists_initial_markedPrefix (hP : P.Nonempty) :
   rw [prefixCarrier_zero] at hx hy
   exact (mem_singleton_iff.mp hx).trans (mem_singleton_iff.mp hy).symm
 
-variable [LocallyPathConnectedSpace Y] [ArcConnectedSpace Y]
+variable [LocallyPathConnectedSpace Y] [InjectivelyPathConnectedSpace Y]
 variable (hY : NoSimpleClosedCurve Y) (hP : MeetsSubcontinua P) (hPc : P.Countable)
 variable (hbranch : ∀ p ∈ P, Infinite (ConnectedComponents ({p}ᶜ : Set Y)))
 

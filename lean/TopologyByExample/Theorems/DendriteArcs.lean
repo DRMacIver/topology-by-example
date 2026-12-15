@@ -68,7 +68,7 @@ theorem range_eq_arcHull (hX : NoSimpleClosedCurve X) {a b : X} (p : Path a b)
     exact hX.arc_subset_of_isPreconnected hS.1 hS.2.1 hS.2.2 p hp hz
   · exact arcHull_subset (isPreconnected_range p.continuous) p.source_mem_range p.target_mem_range
 
-variable [ArcConnectedSpace X] (hX : NoSimpleClosedCurve X)
+variable [InjectivelyPathConnectedSpace X] (hX : NoSimpleClosedCurve X)
 
 include hX in
 /-- Intrinsic arcs are compact. -/
@@ -77,7 +77,7 @@ theorem isCompact_arcHull (a b : X) : IsCompact (arcHull a b) := by
   · subst b
     rw [arcHull_self]
     exact isCompact_singleton
-  · obtain ⟨p, hp⟩ := ArcConnectedSpace.exists_injective_path a b hab
+  · obtain ⟨p, hp⟩ := InjectivelyPathConnectedSpace.exists_injective_path a b hab
     rw [← range_eq_arcHull hX p hp]
     exact isCompact_range p.continuous
 
@@ -88,7 +88,7 @@ theorem isPreconnected_arcHull (a b : X) : IsPreconnected (arcHull a b) := by
   · subst b
     rw [arcHull_self]
     exact isPreconnected_singleton
-  · obtain ⟨p, hp⟩ := ArcConnectedSpace.exists_injective_path a b hab
+  · obtain ⟨p, hp⟩ := InjectivelyPathConnectedSpace.exists_injective_path a b hab
     rw [← range_eq_arcHull hX p hp]
     exact isPreconnected_range p.continuous
 
@@ -107,7 +107,7 @@ theorem arcHull_subset_arcHull {a b x y : X} (hx : x ∈ arcHull a b) (hy : y �
 /-- A gate is the sole point of a target set on the arc from the starting point to it. -/
 def IsGate (K : Set X) (x p : X) : Prop := p ∈ K ∧ arcHull x p ∩ K = {p}
 
-omit [T2Space X] [LocallyPathConnectedSpace X] [ArcConnectedSpace X] in
+omit [T2Space X] [LocallyPathConnectedSpace X] [InjectivelyPathConnectedSpace X] in
 /-- A point already in the target set is its own gate. -/
 theorem isGate_self {K : Set X} {x : X} (hx : x ∈ K) : IsGate K x x := by
   refine ⟨hx, ?_⟩
@@ -139,7 +139,7 @@ theorem exists_gate {K : Set X} (hK : IsClosed K) (hne : K.Nonempty) (x : X) :
   · exact ⟨x, isGate_self hx⟩
   obtain ⟨y, hy⟩ := hne
   have hxy : x ≠ y := fun he ↦ hx (he ▸ hy)
-  obtain ⟨γ, hγ⟩ := ArcConnectedSpace.exists_injective_path x y hxy
+  obtain ⟨γ, hγ⟩ := InjectivelyPathConnectedSpace.exists_injective_path x y hxy
   let T : Set I := γ ⁻¹' K
   have hTc : IsCompact T := (hK.preimage γ.continuous).isCompact
   have hTne : T.Nonempty := ⟨1, by simpa [T] using hy⟩

@@ -1,7 +1,7 @@
 ---
 value: true
 status: lean
-lean: TopologyByExample.CofiniteWithDiscreteTail.arcConnectedSpace
+lean: TopologyByExample.CofiniteWithDiscreteTail.injectivelyPathConnectedSpace
 ---
 We show more generally that every open subset $U \subseteq X$ is arc connected in its subspace topology; taking $U = X$ gives that $X$ is arc connected.
 

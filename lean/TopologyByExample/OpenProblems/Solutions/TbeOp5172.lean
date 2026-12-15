@@ -35,7 +35,7 @@ open TopologyByExample.OpenProblemFrontierSpaces TopologyByExample.OpenProblems.
 space is Lindelöf, locally path connected and regular but neither separable nor $T_0$. -/
 theorem proved :
     OtherPropertiesRowMUA5x028NotT0AndRegularAndLocallyPathConnectedAndNotSepH81D864 := by
-  have := CompactUncountableStar.locallyArcConnectedSpace
+  have := CompactUncountableStar.locallyInjectivelyPathConnectedSpace
   have := CompactUncountableStar.nonempty
   have := CompactUncountableStar.t2Space
   exact ⟨CompactUncountableStar × IndiscreteBool, inferInstance, inferInstance, inferInstance,

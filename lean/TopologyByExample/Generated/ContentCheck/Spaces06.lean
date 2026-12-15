@@ -379,7 +379,7 @@ example (X : Type u) (h_continuum : 𝔠 ≤ #X) : Uncountable X :=
     TopologyByExample.CofiniteTopology.uncountable_of_continuum_le h_continuum
 -- Family value cofinite-topology/arc-connected: arc-connected = true when continuum
 example (X : Type u) (h_continuum : 𝔠 ≤ #X) :
-    TopologyByExample.ArcConnectedSpace (CofiniteTopology X) :=
+    TopologyByExample.InjectivelyPathConnectedSpace (CofiniteTopology X) :=
     TopologyByExample.ArcExampleCoverage.cofinite_arc h_continuum
 -- Family value cofinite-topology/compact: compact = true
 example (X : Type u) :
@@ -415,7 +415,7 @@ example (X : Type u) [h_infinite : Infinite X] :
     TopologyByExample.CofiniteTopology.preirreducibleSpace
 -- Family value cofinite-topology/locally-arc-connected: locally-arc-connected = true when continuum
 example (X : Type u) (h_continuum : 𝔠 ≤ #X) :
-    TopologyByExample.LocallyArcConnectedSpace (CofiniteTopology X) :=
+    TopologyByExample.LocallyInjectivelyPathConnectedSpace (CofiniteTopology X) :=
     TopologyByExample.ArcExampleCoverage.cofinite_local h_continuum
 -- Family value cofinite-topology/locally-connected: locally-connected = true
 example (X : Type u) :
@@ -439,7 +439,7 @@ example (X : Type u) [h_infinite : Infinite X] :
     TopologyByExample.CofiniteTopology.not_biconnected
 -- Family value cofinite-topology/not-embedded-arc-connected: embedded-arc-connected = false when infinite
 example (X : Type u) [h_infinite : Infinite X] :
-    ¬(TopologyByExample.EmbeddedArcs.Connected (CofiniteTopology X)) :=
+    ¬(TopologyByExample.ArcConnectedSpace (CofiniteTopology X)) :=
     TopologyByExample.EmbeddedArcs.cofinite
 -- Family value cofinite-topology/not-first-countable: first-countable = false when uncountable
 example (X : Type u) [h_uncountable : Uncountable X] :
@@ -455,7 +455,7 @@ example (X : Type u) [h_infinite : Infinite X] :
     TopologyByExample.CofiniteTopology.not_t2Space
 -- Family value cofinite-topology/not-locally-embedded-arc-connected: locally-embedded-arc-connected = false when infinite
 example (X : Type u) [h_infinite : Infinite X] :
-    ¬(TopologyByExample.EmbeddedArcs.Local (CofiniteTopology X)) :=
+    ¬(TopologyByExample.LocallyArcConnectedSpace (CofiniteTopology X)) :=
     TopologyByExample.EmbeddedArcs.cofinite_local
 -- Family value cofinite-topology/not-path-connected: path-connected = false when countable, infinite
 example (X : Type u) [h_countable : Countable X] [h_infinite : Infinite X] :
@@ -752,7 +752,7 @@ example (X : Type u) [h_countable : Countable X] [h_infinite : Infinite X] :
   exact TopologyByExample.CofiniteTopology.not_biconnected
 -- cofinite-naturals: embedded-arc-connected = false, from cofinite-topology/not-embedded-arc-connected, for every parameter of the hypothesis
 example (X : Type u) [h_countable : Countable X] [h_infinite : Infinite X] :
-    ¬(TopologyByExample.EmbeddedArcs.Connected (CofiniteTopology X)) := by
+    ¬(TopologyByExample.ArcConnectedSpace (CofiniteTopology X)) := by
   exact TopologyByExample.EmbeddedArcs.cofinite
 -- cofinite-naturals: t2 = false, from cofinite-topology/not-hausdorff, for every parameter of the hypothesis
 example (X : Type u) [h_countable : Countable X] [h_infinite : Infinite X] :
@@ -760,7 +760,7 @@ example (X : Type u) [h_countable : Countable X] [h_infinite : Infinite X] :
   exact TopologyByExample.CofiniteTopology.not_t2Space
 -- cofinite-naturals: locally-embedded-arc-connected = false, from cofinite-topology/not-locally-embedded-arc-connected, for every parameter of the hypothesis
 example (X : Type u) [h_countable : Countable X] [h_infinite : Infinite X] :
-    ¬(TopologyByExample.EmbeddedArcs.Local (CofiniteTopology X)) := by
+    ¬(TopologyByExample.LocallyArcConnectedSpace (CofiniteTopology X)) := by
   exact TopologyByExample.EmbeddedArcs.cofinite_local
 -- cofinite-naturals: path-connected = false, from cofinite-topology/not-path-connected, for every parameter of the hypothesis
 example (X : Type u) [h_countable : Countable X] [h_infinite : Infinite X] :
@@ -824,7 +824,7 @@ example : 𝔠 ≤ #ℝ :=
     TopologyByExample.CofiniteReal.continuum_le
 -- cofinite-reals: arc-connected = true, from cofinite-topology/arc-connected, for every parameter of the hypothesis
 example (X : Type u) (h_continuum : 𝔠 ≤ #X) :
-    TopologyByExample.ArcConnectedSpace (CofiniteTopology X) := by
+    TopologyByExample.InjectivelyPathConnectedSpace (CofiniteTopology X) := by
   exact TopologyByExample.ArcExampleCoverage.cofinite_arc h_continuum
 -- cofinite-reals: compact = true, from cofinite-topology/compact, for every parameter of the hypothesis
 example (X : Type u) (h_continuum : 𝔠 ≤ #X) :
@@ -862,7 +862,7 @@ example (X : Type u) (h_continuum : 𝔠 ≤ #X) :
   exact TopologyByExample.CofiniteTopology.preirreducibleSpace
 -- cofinite-reals: locally-arc-connected = true, from cofinite-topology/locally-arc-connected, for every parameter of the hypothesis
 example (X : Type u) (h_continuum : 𝔠 ≤ #X) :
-    TopologyByExample.LocallyArcConnectedSpace (CofiniteTopology X) := by
+    TopologyByExample.LocallyInjectivelyPathConnectedSpace (CofiniteTopology X) := by
   exact TopologyByExample.ArcExampleCoverage.cofinite_local h_continuum
 -- cofinite-reals: locally-connected = true, from cofinite-topology/locally-connected, for every parameter of the hypothesis
 example (X : Type u) (h_continuum : 𝔠 ≤ #X) :
@@ -894,7 +894,7 @@ example (X : Type u) (h_continuum : 𝔠 ≤ #X) :
   exact TopologyByExample.CofiniteTopology.not_biconnected
 -- cofinite-reals: embedded-arc-connected = false, from cofinite-topology/not-embedded-arc-connected, for every parameter of the hypothesis
 example (X : Type u) (h_continuum : 𝔠 ≤ #X) :
-    ¬(TopologyByExample.EmbeddedArcs.Connected (CofiniteTopology X)) := by
+    ¬(TopologyByExample.ArcConnectedSpace (CofiniteTopology X)) := by
   have h_uncountable : Uncountable X := TopologyByExample.CofiniteTopology.uncountable_of_continuum_le h_continuum
   have h_infinite : Infinite X := inferInstance
   exact TopologyByExample.EmbeddedArcs.cofinite
@@ -916,7 +916,7 @@ example (X : Type u) (h_continuum : 𝔠 ≤ #X) :
   exact TopologyByExample.CofiniteTopology.not_t2Space
 -- cofinite-reals: locally-embedded-arc-connected = false, from cofinite-topology/not-locally-embedded-arc-connected, for every parameter of the hypothesis
 example (X : Type u) (h_continuum : 𝔠 ≤ #X) :
-    ¬(TopologyByExample.EmbeddedArcs.Local (CofiniteTopology X)) := by
+    ¬(TopologyByExample.LocallyArcConnectedSpace (CofiniteTopology X)) := by
   have h_uncountable : Uncountable X := TopologyByExample.CofiniteTopology.uncountable_of_continuum_le h_continuum
   have h_infinite : Infinite X := inferInstance
   exact TopologyByExample.EmbeddedArcs.cofinite_local
@@ -1021,7 +1021,7 @@ example : Nontrivial TopologyByExample.CollapsedErdosInfinity :=
 -- compact-complement
 noncomputable example : TopologicalSpace TopologyByExample.CompactComplement := inferInstance
 -- compact-complement: arc-connected = true
-example : TopologyByExample.ArcConnectedSpace TopologyByExample.CompactComplement :=
+example : TopologyByExample.InjectivelyPathConnectedSpace TopologyByExample.CompactComplement :=
     TopologyByExample.ArcExampleCoverage.compactComplement_arc
 -- compact-complement: cardinality-c = true
 example : Cardinal.mk TopologyByExample.CompactComplement = Cardinal.continuum :=
@@ -1042,7 +1042,7 @@ example : ContractibleSpace TopologyByExample.CompactComplement :=
 example : TopologyByExample.Develop.Developable TopologyByExample.CompactComplement :=
     TopologyByExample.Develop.compactComplement
 -- compact-complement: embedded-arc-connected = true
-example : TopologyByExample.EmbeddedArcs.Connected TopologyByExample.CompactComplement :=
+example : TopologyByExample.ArcConnectedSpace TopologyByExample.CompactComplement :=
     TopologyByExample.EmbeddedArcs.compactComplement
 -- compact-complement: fixed-point-property = false
 example : ¬(TopologyByExample.FixedPointProperty TopologyByExample.CompactComplement) :=
@@ -1060,13 +1060,13 @@ example : PreirreducibleSpace TopologyByExample.CompactComplement :=
 example : ¬(TopologyByExample.CompactTests.KThree TopologyByExample.CompactComplement) :=
     TopologyByExample.CompactTests.complement_not_three
 -- compact-complement: locally-arc-connected = true
-example : TopologyByExample.LocallyArcConnectedSpace TopologyByExample.CompactComplement :=
-    TopologyByExample.CompactComplement.locallyArcConnectedSpace
+example : TopologyByExample.LocallyInjectivelyPathConnectedSpace TopologyByExample.CompactComplement :=
+    TopologyByExample.CompactComplement.locallyInjectivelyPathConnectedSpace
 -- compact-complement: locally-compact = true
 example : LocallyCompactSpace TopologyByExample.CompactComplement :=
     TopologyByExample.LocalMore.compact_complement
 -- compact-complement: locally-embedded-arc-connected = false
-example : ¬(TopologyByExample.EmbeddedArcs.Local TopologyByExample.CompactComplement) :=
+example : ¬(TopologyByExample.LocallyArcConnectedSpace TopologyByExample.CompactComplement) :=
     TopologyByExample.EmbeddedArcs.compactComplement_local
 -- compact-complement: rothberger = false
 example : ¬(TopologyByExample.CoverGames.Wins .point .one .sequence TopologyByExample.CompactComplement) :=
@@ -1113,8 +1113,8 @@ example : ¬(TopologyByExample.HasCountableDispersionSet TopologyByExample.Compa
 example : TopologyByExample.HereditarilyParacompactSpace TopologyByExample.CompactSupercontinuumStar.Space :=
     TopologyByExample.CompactSupercontinuumStar.hereditarilyParacompactSpace
 -- compact-supercontinuum-star: locally-arc-connected = true
-example : TopologyByExample.LocallyArcConnectedSpace TopologyByExample.CompactSupercontinuumStar.Space :=
-    TopologyByExample.MediumCluster5MainClosures.CompactSupercontinuumStarClosures.locallyArcConnectedSpace
+example : TopologyByExample.LocallyInjectivelyPathConnectedSpace TopologyByExample.CompactSupercontinuumStar.Space :=
+    TopologyByExample.MediumCluster5MainClosures.CompactSupercontinuumStarClosures.locallyInjectivelyPathConnectedSpace
 -- compact-supercontinuum-star: weight-at-most-c = false
 example : ¬(TopologyByExample.WeightAtMostContinuum TopologyByExample.CompactSupercontinuumStar.Space) :=
     TopologyByExample.CompactSupercontinuumStar.not_weightAtMostContinuum
@@ -2091,8 +2091,8 @@ example (required_pos_ch : Cardinal.continuum.{0} = Cardinal.aleph 1) : Nontrivi
 -- long-circle
 noncomputable example : TopologicalSpace (OnePoint TopologyByExample.OpenLongRay) := inferInstance
 -- long-circle: arc-connected = true
-example : TopologyByExample.ArcConnectedSpace (OnePoint TopologyByExample.OpenLongRay) :=
-    TopologyByExample.LongCircle.arcConnectedSpace
+example : TopologyByExample.InjectivelyPathConnectedSpace (OnePoint TopologyByExample.OpenLongRay) :=
+    TopologyByExample.LongCircle.injectivelyPathConnectedSpace
 -- long-circle: countable-tightness = false
 example : ¬(TopologyByExample.CountablyTightSpace (OnePoint TopologyByExample.OpenLongRay)) :=
     TopologyByExample.CompactHausdorff.longCircle_not_countablyTight
@@ -2304,8 +2304,8 @@ example (required_pos_bounding_2d_number_2d_aleph_2d_one : TopologyByExample.Car
 -- opc-hewitt-condensed-bernstein-cone
 noncomputable example : TopologicalSpace TopologyByExample.OpcHewittCondensedBernsteinCone := inferInstance
 -- opc-hewitt-condensed-bernstein-cone: arc-connected = true
-example : TopologyByExample.ArcConnectedSpace TopologyByExample.OpcHewittCondensedBernsteinCone :=
-    TopologyByExample.OpcHewittCondensedBernsteinCone.arcConnectedSpace
+example : TopologyByExample.InjectivelyPathConnectedSpace TopologyByExample.OpcHewittCondensedBernsteinCone :=
+    TopologyByExample.OpcHewittCondensedBernsteinCone.injectivelyPathConnectedSpace
 -- opc-hewitt-condensed-bernstein-cone: locally-connected = true
 example : LocallyConnectedSpace TopologyByExample.OpcHewittCondensedBernsteinCone :=
     TopologyByExample.OpcHewittCondensedBernsteinCone.locallyConnectedSpace
@@ -2321,11 +2321,11 @@ example : Nontrivial TopologyByExample.OpcHewittCondensedBernsteinCone :=
 -- opc-hewitt-star-doubled-circle
 noncomputable example : TopologicalSpace TopologyByExample.OpcHewittStarDoubledCircle := inferInstance
 -- opc-hewitt-star-doubled-circle: arc-connected = true
-example : TopologyByExample.ArcConnectedSpace TopologyByExample.OpcHewittStarDoubledCircle :=
-    TopologyByExample.OpcHewittStarDoubledCircle.arcConnectedSpace
+example : TopologyByExample.InjectivelyPathConnectedSpace TopologyByExample.OpcHewittStarDoubledCircle :=
+    TopologyByExample.OpcHewittStarDoubledCircle.injectivelyPathConnectedSpace
 -- opc-hewitt-star-doubled-circle: locally-arc-connected = false
-example : ¬(TopologyByExample.LocallyArcConnectedSpace TopologyByExample.OpcHewittStarDoubledCircle) :=
-    TopologyByExample.OpcHewittStarDoubledCircle.not_locallyArcConnectedSpace
+example : ¬(TopologyByExample.LocallyInjectivelyPathConnectedSpace TopologyByExample.OpcHewittStarDoubledCircle) :=
+    TopologyByExample.OpcHewittStarDoubledCircle.not_locallyInjectivelyPathConnectedSpace
 -- opc-hewitt-star-doubled-circle: locally-path-connected = true
 example : LocallyPathConnectedSpace TopologyByExample.OpcHewittStarDoubledCircle :=
     TopologyByExample.OpcHewittStarDoubledCircle.locallyPathConnectedSpace
@@ -2895,7 +2895,7 @@ example : Nonempty (TopologyByExample.OpenProblems.Solutions.StationaryBaire.Sup
 -- wheel-without-hub
 noncomputable example : TopologicalSpace TopologyByExample.WheelWithoutHub := inferInstance
 -- wheel-without-hub: arc-connected = true
-example : TopologyByExample.ArcConnectedSpace TopologyByExample.WheelWithoutHub :=
+example : TopologyByExample.InjectivelyPathConnectedSpace TopologyByExample.WheelWithoutHub :=
     inferInstance
 -- wheel-without-hub: cardinality-c = true
 example : Cardinal.mk TopologyByExample.WheelWithoutHub = Cardinal.continuum :=
@@ -2916,7 +2916,7 @@ example : ¬(TopologyByExample.FixedPointProperty TopologyByExample.WheelWithout
 example : ¬(TopologyByExample.HasCountableDispersionSet TopologyByExample.WheelWithoutHub) :=
     TopologyByExample.Theorems.DispersionSetOnlyMainClosures.wheelWithoutHub_not_hasCountableDispersionSet
 -- wheel-without-hub: locally-arc-connected = true
-example : TopologyByExample.LocallyArcConnectedSpace TopologyByExample.WheelWithoutHub :=
+example : TopologyByExample.LocallyInjectivelyPathConnectedSpace TopologyByExample.WheelWithoutHub :=
     inferInstance
 -- wheel-without-hub: nowhere-locally-compact = false
 example : ¬(TopologyByExample.NowhereLocallyCompactSpace TopologyByExample.WheelWithoutHub) :=

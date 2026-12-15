@@ -3,7 +3,7 @@ name: Countable path images obstruct arcs in nondiscrete spaces
 kind: general
 concerns: {properties: [arc-connected, locally-arc-connected, discrete]}
 status: lean
-lean: TopologyByExample.not_arcConnectedSpace_and_not_locallyArcConnectedSpace_of_countable_ranges
+lean: TopologyByExample.not_injectivelyPathConnected_and_not_locally_of_countable_ranges
 ---
 ## Statement
 

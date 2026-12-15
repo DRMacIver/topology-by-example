@@ -4,7 +4,7 @@ kind: implication
 hypotheses: [anticompact, arc-connected]
 conclusion: subsingleton
 status: lean
-lean: TopologyByExample.anticompact_arcConnected_subsingleton
+lean: TopologyByExample.anticompact_injectivelyPathConnected_subsingleton
 ---
 ## Statement
 

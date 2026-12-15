@@ -160,7 +160,7 @@ public import TopologyByExample.Theorems.DomainTheoryProperties
 public import TopologyByExample.Theorems.Door
 import TopologyByExample.Theorems.DoubleUltrafilterWeakHausdorff
 import TopologyByExample.Theorems.Dowker
-public import TopologyByExample.Theorems.EmbeddedArcs
+import TopologyByExample.Theorems.EmbeddedArcs
 import TopologyByExample.Theorems.EngelkingIntegration
 public import TopologyByExample.Theorems.EuclideanCharts
 public import TopologyByExample.Theorems.EuclideanEmbedding
@@ -704,7 +704,7 @@ open Set Filter Topology Cardinal
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
 /-- The topological proposition represented by each coordinate of the full Boolean theory. -/
-def proposition (X : Type u) [TopologicalSpace X] (i : Fin 307) : Prop := (if i.val < 153 then (if i.val < 76 then (if i.val < 38 then (if i.val < 19 then (if i.val < 9 then (if i.val < 4 then (if i.val < 2 then (if i.val < 1 then (TopologyByExample.CoverGames.Wins .point .fin .two X) else (TopologyByExample.AbelianFundamentalGroupSpace X)) else (if i.val < 3 then (TopologyByExample.AbelianHomeomorphismGroup X) else (TopologyByExample.AcyclicSpace X))) else (if i.val < 6 then (if i.val < 5 then (TopologyByExample.AdmitsTopologicalGroupStructure X) else ((RegularSpace X ∧ T2Space X) ∧ TopologyByExample.SigmaLocallyFiniteKNetwork X)) else (if i.val < 7 then ((RegularSpace X ∧ T2Space X) ∧ TopologyByExample.CountableKNetwork X) else (if i.val < 8 then (AlexandrovDiscrete X) else (TopologyByExample.AlmostDiscreteSpace X))))) else (if i.val < 14 then (if i.val < 11 then (if i.val < 10 then (TopologyByExample.Alpha.Space .half X) else (TopologyByExample.Alpha.Space .one X)) else (if i.val < 12 then (TopologyByExample.Alpha.Space .two X) else (if i.val < 13 then (TopologyByExample.Alpha.Space .three X) else (TopologyByExample.Alpha.Space .four X)))) else (if i.val < 16 then (if i.val < 15 then (TopologyByExample.AnticompactSpace X) else (TopologyByExample.ArcConnectedSpace X)) else (if i.val < 17 then (TopologyByExample.ArtinianSpace X) else (if i.val < 18 then (TopologyByExample.AsphericalSpace X) else (4 ≤ Cardinal.mk X)))))) else (if i.val < 28 then (if i.val < 23 then (if i.val < 21 then (if i.val < 20 then (3 ≤ Cardinal.mk X) else (TopologyByExample.BSpace X)) else (if i.val < 22 then (BaireSpace X) else (TopologyByExample.BasicallyDisconnectedSpace X))) else (if i.val < 25 then (if i.val < 24 then (TopologyByExample.BelowMeasurable X) else (TopologyByExample.BiconnectedSpace X)) else (if i.val < 26 then (TopologyByExample.BihomogeneousSpace X) else (if i.val < 27 then (TopologyByExample.CSpace X) else (Cardinal.mk X = 2 ^ Cardinal.continuum))))) else (if i.val < 33 then (if i.val < 30 then (if i.val < 29 then (Cardinal.mk X = Cardinal.aleph 1) else (Cardinal.mk X ≤ 2 ^ Cardinal.continuum)) else (if i.val < 31 then (Cardinal.mk X ≤ Cardinal.continuum) else (if i.val < 32 then (Cardinal.mk X = Cardinal.continuum) else (Cardinal.mk X < 2 ^ Cardinal.continuum)))) else (if i.val < 35 then (if i.val < 34 then (Cardinal.mk X < Cardinal.continuum) else (TopologyByExample.CechCompleteSpace X)) else (if i.val < 36 then (CompactlyGeneratedSpace X ∧ TopologyByExample.WeakHausdorffSpace X) else (if i.val < 37 then (∃ s : Set X, IsClosed s ∧ IsDiscrete s ∧ Cardinal.continuum ≤ Cardinal.mk s) else (TopologyByExample.ClosedRetracts X))))))) else (if i.val < 57 then (if i.val < 47 then (if i.val < 42 then (if i.val < 40 then (if i.val < 39 then (TopologyByExample.CoherentSpace X) else (TopologyByExample.CollectionwiseHausdorffSpace X)) else (if i.val < 41 then (TopologyByExample.CollectionwiseNormalSpace X) else (PrespectralSpace X))) else (if i.val < 44 then (if i.val < 43 then (TopologyByExample.CompactOpenHomeoGroup X) else (CompactSpace X)) else (if i.val < 45 then (∃ o : CompleteLinearOrder X, letI := o; OrderTopology X) else (if i.val < 46 then (TopologicalSpace.IsCompletelyMetrizableSpace X) else (CompletelyNormalSpace X ∧ T2Space X))))) else (if i.val < 52 then (if i.val < 49 then (if i.val < 48 then (CompletelyNormalSpace X) else (CompletelyRegularSpace X)) else (if i.val < 50 then (TopologyByExample.ConnectedQuasicomponents X) else (if i.val < 51 then (PreconnectedSpace X) else (TopologyByExample.ContainsBetaNat X)))) else (if i.val < 54 then (if i.val < 53 then (CompactSpace X ∧ T2Space X ∧ PreconnectedSpace X) else (ContractibleSpace X)) else (if i.val < 55 then (TopologyByExample.CoreCompactSpace X) else (if i.val < 56 then (TopologyByExample.CorsonCompactSpace X) else ((RegularSpace X ∧ T2Space X) ∧ TopologyByExample.CountableNetwork X)))))) else (if i.val < 66 then (if i.val < 61 then (if i.val < 59 then (if i.val < 58 then (∀ S : Set (Set X), (∀ s ∈ S, IsOpen s ∧ s.Nonempty) → S.PairwiseDisjoint id → S.Countable) else (TopologyByExample.CountableDenseHomogeneousSpace X)) else (if i.val < 60 then (TopologyByExample.CountableDimensionalSpace X) else (TopologyByExample.CountableEndomorphisms X))) else (if i.val < 63 then (if i.val < 62 then (∀ s : Set X, ¬ s.Countable → ∃ x, AccPt x (𝓟 s)) else (TopologyByExample.CountableHomeomorphismGroup X)) else (if i.val < 64 then (TopologyByExample.CountableKNetwork X) else (if i.val < 65 then (TopologyByExample.CountableNetwork X) else (TopologyByExample.CountablePiCharacter X))))) else (if i.val < 71 then (if i.val < 68 then (if i.val < 67 then (TopologyByExample.CountablePiWeight X) else (TopologyByExample.CountableSetsClosed X)) else (if i.val < 69 then (TopologyByExample.CountableSpread X) else (if i.val < 70 then (TopologyByExample.CountablyTightSpace X) else (Countable X)))) else (if i.val < 73 then (if i.val < 72 then (CountablyCompactSpace X) else (Cardinal.mk X = Cardinal.aleph0)) else (if i.val < 74 then (TopologyByExample.CountablyMetacompactSpace X) else (if i.val < 75 then (TopologyByExample.CountablyParacompactSpace X) else (TopologyByExample.CozeroComplementedSpace X)))))))) else (if i.val < 114 then (if i.val < 95 then (if i.val < 85 then (if i.val < 80 then (if i.val < 78 then (if i.val < 77 then (TopologyByExample.CutPointSpace X) else (TopologyByExample.CWComplexSpace X)) else (if i.val < 79 then (TopologyByExample.DSpace X) else (TopologyByExample.Cardinals.density X ≤ Cardinal.continuum))) else (if i.val < 82 then (if i.val < 81 then (TopologyByExample.Develop.Developable X) else (TopologyByExample.DieudonneCompleteSpace X)) else (if i.val < 83 then (TopologyByExample.DimAtMostOneSpace X) else (if i.val < 84 then (DiscreteTopology X) else (¬ TopologyByExample.HasDispersionPoint X))))) else (if i.val < 90 then (if i.val < 87 then (if i.val < 86 then (TopologyByExample.DoorSpace X) else (TopologyByExample.DowkerSpace (X))) else (if i.val < 88 then (TopologyByExample.DyadicSpace X) else (if i.val < 89 then (TopologyByExample.EberleinCompactSpace X) else (TopologyByExample.EuclideanEmbeddable X)))) else (if i.val < 92 then (if i.val < 91 then (TopologyByExample.EmbeddableInRealLine X) else (TopologyByExample.EmbeddedArcs.Connected X)) else (if i.val < 93 then (TopologyByExample.EmbedsInWGroup X) else (if i.val < 94 then (IsEmpty X) else (TopologyByExample.EulerCharacteristicZeroSpace X)))))) else (if i.val < 104 then (if i.val < 99 then (if i.val < 97 then (if i.val < 96 then (ExtremallyDisconnected X) else (TopologyByExample.FSpace X)) else (if i.val < 98 then (TopologyByExample.FiniteCantorBendixsonRankSpace X) else (TopologyByExample.FiniteDimensionalSpace X))) else (if i.val < 101 then (if i.val < 100 then (TopologyByExample.FiniteFundamentalGroupSpace X) else (TopologyByExample.FiniteHomeomorphismGroup X)) else (if i.val < 102 then (Finite X) else (if i.val < 103 then (TopologyByExample.FinitelyGeneratedFundamentalGroupSpace X) else (TopologyByExample.FinitelyGeneratedHomologySpace X))))) else (if i.val < 109 then (if i.val < 106 then (if i.val < 105 then (Finite (TopologicalSpace.Opens X)) else (TopologyByExample.FinitelyManyOrbitsSpace X)) else (if i.val < 107 then (FirstCountableTopology X) else (if i.val < 108 then (TopologyByExample.FixedPointProperty X) else (FrechetUrysohnSpace X)))) else (if i.val < 111 then (if i.val < 110 then (TopologyByExample.FullyT4Space X ∧ T1Space X) else (TopologyByExample.FullyT4Space X)) else (if i.val < 112 then (TopologyByExample.FunctionallyHausdorffSpace X) else (if i.val < 113 then (IsGδ (Set.diagonal X)) else (∀ x : X, IsGδ ({x} : Set X)))))))) else (if i.val < 133 then (if i.val < 123 then (if i.val < 118 then (if i.val < 116 then (if i.val < 115 then (TopologyByExample.GDeltaSpace X) else (TopologyByExample.GeneralizedOrderedSpace X)) else (if i.val < 117 then (TopologyByExample.AdmitsHSpaceStructure X) else (TopologyByExample.HasClosedPoint X))) else (if i.val < 120 then (if i.val < 119 then (TopologyByExample.HasCofiniteTopology X) else (TopologyByExample.HasCountableDispersionSet X)) else (if i.val < 121 then (TopologyByExample.HasCutPoint X) else (if i.val < 122 then (TopologyByExample.HasDispersionPoint X) else (TopologyByExample.HasFocalPoint X))))) else (if i.val < 128 then (if i.val < 125 then (if i.val < 124 then (TopologyByExample.HasGenericPoint X) else (TopologyByExample.HasIsolatedPoint X)) else (if i.val < 126 then (TopologyByExample.HasNontrivialConvergentSequence X) else (if i.val < 127 then (TopologyByExample.CompactTests.Hemicompact X) else (TopologyByExample.HereditarilyCollectionwiseNormalSpace X)))) else (if i.val < 130 then (if i.val < 129 then (TopologyByExample.HereditarilyConnectedSpace X) else (HereditarilyLindelofSpace X)) else (if i.val < 131 then (TopologyByExample.HereditarilyParacompactSpace X) else (if i.val < 132 then (TopologyByExample.HereditarilyRealcompactSpace X) else (TopologyByExample.HereditarilySeparableSpace X)))))) else (if i.val < 143 then (if i.val < 138 then (if i.val < 135 then (if i.val < 134 then (TopologyByExample.HomeomorphismFixedPointProperty X) else (TopologyByExample.HomogeneousSpace X)) else (if i.val < 136 then (PreirreducibleSpace X) else (if i.val < 137 then (IndiscreteTopology X) else (TopologyByExample.CoverGames.CountableSubcover .compact X)))) else (if i.val < 140 then (if i.val < 139 then (TopologyByExample.CoverGames.Wins .compact .fin .sequence X) else (TopologyByExample.CompactTests.KOmega false X)) else (if i.val < 141 then (TopologyByExample.CompactTests.KOmega true X) else (if i.val < 142 then (TopologyByExample.CoverGames.Wins .compact .one .sequence X) else (TopologyByExample.CompactTests.KOneHausdorff X))))) else (if i.val < 148 then (if i.val < 145 then (if i.val < 144 then (CompactlyCoherentSpace X) else (TopologyByExample.CompactTests.KTwoHausdorff X)) else (if i.val < 146 then (CompactlyGeneratedSpace X) else (if i.val < 147 then (TopologyByExample.CompactTests.KThree X) else (TopologyByExample.KCSpace X)))) else (if i.val < 150 then (if i.val < 149 then (TopologyByExample.KCSquare X) else (TopologyByExample.LocalHomotopy.LCOne (X))) else (if i.val < 151 then (LocallyContractibleSpace (X)) else (if i.val < 152 then (∀ s : Set X, s.Infinite → ∃ x, AccPt x (𝓟 s)) else (LindelofSpace X))))))))) else (if i.val < 230 then (if i.val < 191 then (if i.val < 172 then (if i.val < 162 then (if i.val < 157 then (if i.val < 155 then (if i.val < 154 then (∃ o : LinearOrder X, @OrderTopology X _ o.toPreorder) else (TopologyByExample.LocallyArcConnectedSpace X)) else (if i.val < 156 then (LocallyCompactSpace X) else (LocallyConnectedSpace X))) else (if i.val < 159 then (if i.val < 158 then (TopologyByExample.LocalHomotopy.LocalContractible (X)) else (TopologyByExample.LocallyCountableSpace X)) else (if i.val < 160 then (TopologyByExample.EmbeddedArcs.Local X) else (if i.val < 161 then (TopologyByExample.LocalModels.Variable true X) else (TopologyByExample.LocalModels.Variable false X))))) else (if i.val < 167 then (if i.val < 164 then (if i.val < 163 then (TopologyByExample.LocallyFiniteSpace X) else (TopologyByExample.LocalModels.Charts X (Set.Ici (0 : ℝ)))) else (if i.val < 165 then (TopologyByExample.LocallyHausdorffSpace X) else (if i.val < 166 then (TopologyByExample.LocallyMetrizableSpace X) else (TopologyByExample.LocalModels.Fixed true X)))) else (if i.val < 169 then (if i.val < 168 then (TopologyByExample.LocalModels.Fixed false X) else (TopologyByExample.LocalModels.Charts X ℝ)) else (if i.val < 170 then (TopologyByExample.LocallyOrderableSpace X) else (if i.val < 171 then (LocallyPathConnectedSpace X) else (TopologyByExample.LocallyPseudoMetrizableSpace X)))))) else (if i.val < 181 then (if i.val < 176 then (if i.val < 174 then (if i.val < 173 then (TopologyByExample.LocallyRelativelyCompactSpace X) else (TopologyByExample.LocalHomotopy.LocalSimple (X))) else (if i.val < 175 then (TopologyByExample.CoverGames.Wins .compact .fin .current X) else (TopologyByExample.CoverGames.Wins .compact .one .current X))) else (if i.val < 178 then (if i.val < 177 then (TopologyByExample.CoverGames.Wins .point .fin .current X) else (TopologyByExample.CoverGames.Wins .point .one .current X)) else (if i.val < 179 then (TopologyByExample.CoverGames.Wins .point .fin .sequence X) else (if i.val < 180 then (TopologyByExample.MetaLindelofSpace X) else (TopologyByExample.MetacompactSpace X))))) else (if i.val < 186 then (if i.val < 183 then (if i.val < 182 then (TopologicalSpace.MetrizableSpace X) else (TopologyByExample.MonotonicallyNormalSpace X)) else (if i.val < 184 then (TopologyByExample.Develop.Moore X) else (if i.val < 185 then (TopologicalSpace.NoetherianSpace X) else (Nontrivial X)))) else (if i.val < 188 then (if i.val < 187 then (NormalSpace X ∧ T2Space X) else (NormalSpace X)) else (if i.val < 189 then (TopologyByExample.NowhereLocallyCompactSpace X) else (if i.val < 190 then (∀ s : Set X, s.Countable → IsCompact (closure s)) else (TopologyByExample.CoverGames.CountableSubcover .omega X))))))) else (if i.val < 210 then (if i.val < 200 then (if i.val < 195 then (if i.val < 193 then (if i.val < 192 then (TopologyByExample.CoverGames.Wins .omega .fin .sequence X) else (TopologyByExample.CoverGames.Wins .omega .one .sequence X)) else (if i.val < 194 then (TopologyByExample.LocalHomotopy.OpenComponents (X)) else (TopologyByExample.OpenOrbitsSpace X))) else (if i.val < 197 then (if i.val < 196 then (TopologyByExample.LocalHomotopy.OpenPathComponents (X)) else (TopologyByExample.OrdinalTopologySpace X)) else (if i.val < 198 then (TopologyByExample.PSpace X) else (if i.val < 199 then (TopologyByExample.ParaLindelofSpace X) else (ParacompactSpace X))))) else (if i.val < 205 then (if i.val < 202 then (if i.val < 201 then (TopologyByExample.PartitionTopologySpace X) else (TopologyByExample.PathPreconnectedSpace X)) else (if i.val < 203 then (PerfectlyNormalSpace X ∧ T1Space X) else (if i.val < 204 then (PerfectlyNormalSpace X) else (TopologicalSpace.SeparableSpace X ∧ TopologicalSpace.IsCompletelyMetrizableSpace X)))) else (if i.val < 207 then (if i.val < 206 then (TopologyByExample.ProximalSpace X) else (TopologyByExample.PseudocompactSpace X)) else (if i.val < 208 then (TopologicalSpace.PseudoMetrizableSpace X) else (if i.val < 209 then (TopologyByExample.PseudonormalSpace X) else (TopologyByExample.RadialMore.Pseudo X)))))) else (if i.val < 220 then (if i.val < 215 then (if i.val < 212 then (if i.val < 211 then (TopologyByExample.PunctiformSpace X) else (QuasiSober X)) else (if i.val < 213 then (R0Space X) else (if i.val < 214 then (R1Space X) else (TopologyByExample.RadialSpace X)))) else (if i.val < 217 then (if i.val < 216 then (TopologyByExample.RationallyAcyclicSpace X) else (TopologyByExample.RealVectorTopologySpace X)) else (if i.val < 218 then (TopologyByExample.RealcompactSpace X) else (if i.val < 219 then (RegularSpace X ∧ T2Space X) else (RegularSpace X))))) else (if i.val < 225 then (if i.val < 222 then (if i.val < 221 then (TopologyByExample.RigidSpace X) else (TopologyByExample.CoverGames.Wins .point .one .sequence X)) else (if i.val < 223 then (TopologyByExample.ScatteredSpace X) else (if i.val < 224 then (TopologyByExample.ScottTopologySpace X) else (¬ IsMeagre (Set.univ : Set X))))) else (if i.val < 227 then (if i.val < 226 then (SecondCountableTopology X) else (TopologyByExample.SemiHausdorffSpace X)) else (if i.val < 228 then (TopologyByExample.LocalHomotopy.SemiContractible (X)) else (if i.val < 229 then (TopologyByExample.LocalHomotopy.SemiSimple (X)) else (TopologyByExample.Develop.Semi X)))))))) else (if i.val < 268 then (if i.val < 249 then (if i.val < 239 then (if i.val < 234 then (if i.val < 232 then (if i.val < 231 then (TopologyByExample.SemiregularSpace X) else (TopologyByExample.SeparableCompression X)) else (if i.val < 233 then (TopologicalSpace.SeparableSpace X) else (SequentialSpace X))) else (if i.val < 236 then (if i.val < 235 then (SeqCompactSpace X) else (TopologyByExample.SequentiallyDiscreteSpace X)) else (if i.val < 237 then (TopologyByExample.ShrinkingSpace X) else (if i.val < 238 then (SigmaCompactSpace X) else (TopologyByExample.RadialMore.SigmaConnected X))))) else (if i.val < 244 then (if i.val < 241 then (if i.val < 240 then (SigmaCompactSpace X ∧ WeaklyLocallyCompactSpace X) else (TopologyByExample.SigmaLocallyFiniteBase X)) else (if i.val < 242 then (TopologyByExample.SigmaLocallyFiniteKNetwork X) else (if i.val < 243 then (TopologyByExample.SigmaLocallyFiniteNetwork X) else (TopologyByExample.CoverGames.SigmaRelative X)))) else (if i.val < 246 then (if i.val < 245 then ((RegularSpace X ∧ T2Space X) ∧ TopologyByExample.SigmaLocallyFiniteNetwork X) else (SimplyConnectedSpace X)) else (if i.val < 247 then (TopologyByExample.SoberSpace X) else (if i.val < 248 then (SpectralSpace X) else (CompactSpace X ∧ T2Space X ∧ TotallyDisconnectedSpace X)))))) else (if i.val < 258 then (if i.val < 253 then (if i.val < 251 then (if i.val < 250 then (CompactSpace X ∧ T2Space X ∧ ExtremallyDisconnected X) else (TopologyByExample.CoverGames.Wins .compact .fin .history X)) else (if i.val < 252 then (TopologyByExample.CoverGames.Wins .compact .one .history X) else (TopologyByExample.CoverGames.Wins .point .fin .history X))) else (if i.val < 255 then (if i.val < 254 then (TopologyByExample.CoverGames.Wins .point .one .history X) else (TopologyByExample.StronglyTwoHomogeneousSpace X)) else (if i.val < 256 then (TopologyByExample.StronglyChoquetSpace X) else (if i.val < 257 then (TopologyByExample.StronglyCollectionwiseNormalSpace X) else (TopologyByExample.StronglyConnectedSpace X))))) else (if i.val < 263 then (if i.val < 260 then (if i.val < 259 then (TopologyByExample.StronglyKCSpace X) else (TopologyByExample.StronglyLocallyHomogeneousSpace X)) else (if i.val < 261 then (TopologyByExample.StronglyParacompactSpace X) else (if i.val < 262 then (TopologyByExample.StronglyZeroDimensionalSpace X) else (TopologyByExample.SubmetacompactSpace X)))) else (if i.val < 265 then (if i.val < 264 then (TopologyByExample.SubmetrizableSpace X) else (TopologyByExample.SubparacompactSpace X)) else (if i.val < 266 then (Subsingleton X) else (if i.val < 267 then (TopologyByExample.Develop.Symmetrizable X) else (TopologyByExample.TDSpace X))))))) else (if i.val < 287 then (if i.val < 277 then (if i.val < 272 then (if i.val < 270 then (if i.val < 269 then (T0Space X) else (T1Space X)) else (if i.val < 271 then (T2Space X) else (TopologyByExample.LocalModels.Manifold true X))) else (if i.val < 274 then (if i.val < 273 then (TopologyByExample.LocalModels.Manifold false X) else (TopologyByExample.TorontoSpace X)) else (if i.val < 275 then (TopologyByExample.TorsionFreeFundamentalGroupSpace X) else (if i.val < 276 then (TopologyByExample.TorsionFreeHomologySpace X) else (TopologyByExample.TorsionHomeomorphismGroup X))))) else (if i.val < 282 then (if i.val < 279 then (if i.val < 278 then (TotallyDisconnectedSpace X) else (TopologyByExample.TotallyPathDisconnectedSpace X)) else (if i.val < 280 then (TotallySeparatedSpace X) else (if i.val < 281 then (TopologyByExample.TrivialFirstHomologySpace X) else (CompletelyRegularSpace X ∧ T2Space X)))) else (if i.val < 284 then (if i.val < 283 then (TopologyByExample.UltraconnectedSpace X) else (TopologyByExample.UltrametrizableSpace X)) else (if i.val < 285 then (TopologyByExample.UltranormalSpace X) else (if i.val < 286 then (TopologyByExample.UltraparacompactSpace X) else (IsEmpty X ∨ SimplyConnectedSpace X)))))) else (if i.val < 297 then (if i.val < 292 then (if i.val < 289 then (if i.val < 288 then (TopologyByExample.UniqueSequentialLimitsSpace X) else (TopologyByExample.UniquelyHomogeneousSpace X)) else (if i.val < 290 then (T25Space X) else (if i.val < 291 then (TopologyByExample.VanDouwenDSpace X) else (TopologyByExample.WSpace X)))) else (if i.val < 294 then (if i.val < 293 then (TopologyByExample.WeakHausdorffSpace X) else (TopologyByExample.LocalHomotopy.WeakContractible (X))) else (if i.val < 295 then (TopologyByExample.RadialMore.Weak X) else (if i.val < 296 then (TopologyByExample.WeaklyInfiniteDimensionalSpace X) else (TopologyByExample.WeaklyLindelofSpace X))))) else (if i.val < 302 then (if i.val < 299 then (if i.val < 298 then (WeaklyLocallyCompactSpace X) else (TopologyByExample.LocalHomotopy.WeakLocalContractible (X))) else (if i.val < 300 then (TopologyByExample.LocalHomotopy.WeakLocalSimple (X)) else (if i.val < 301 then (TopologyByExample.WeightAtMostContinuum X) else (TopologyByExample.RadialMore.WellBased X)))) else (if i.val < 304 then (if i.val < 303 then (TopologyByExample.WellFilteredSpace X) else (ZeroDimensionalSpace X)) else (if i.val < 305 then (TopologyByExample.ZeroSetFSpace X) else (if i.val < 306 then (Nonempty X) else (Nontrivial X))))))))))
+def proposition (X : Type u) [TopologicalSpace X] (i : Fin 307) : Prop := (if i.val < 153 then (if i.val < 76 then (if i.val < 38 then (if i.val < 19 then (if i.val < 9 then (if i.val < 4 then (if i.val < 2 then (if i.val < 1 then (TopologyByExample.CoverGames.Wins .point .fin .two X) else (TopologyByExample.AbelianFundamentalGroupSpace X)) else (if i.val < 3 then (TopologyByExample.AbelianHomeomorphismGroup X) else (TopologyByExample.AcyclicSpace X))) else (if i.val < 6 then (if i.val < 5 then (TopologyByExample.AdmitsTopologicalGroupStructure X) else ((RegularSpace X ∧ T2Space X) ∧ TopologyByExample.SigmaLocallyFiniteKNetwork X)) else (if i.val < 7 then ((RegularSpace X ∧ T2Space X) ∧ TopologyByExample.CountableKNetwork X) else (if i.val < 8 then (AlexandrovDiscrete X) else (TopologyByExample.AlmostDiscreteSpace X))))) else (if i.val < 14 then (if i.val < 11 then (if i.val < 10 then (TopologyByExample.Alpha.Space .half X) else (TopologyByExample.Alpha.Space .one X)) else (if i.val < 12 then (TopologyByExample.Alpha.Space .two X) else (if i.val < 13 then (TopologyByExample.Alpha.Space .three X) else (TopologyByExample.Alpha.Space .four X)))) else (if i.val < 16 then (if i.val < 15 then (TopologyByExample.AnticompactSpace X) else (TopologyByExample.InjectivelyPathConnectedSpace X)) else (if i.val < 17 then (TopologyByExample.ArtinianSpace X) else (if i.val < 18 then (TopologyByExample.AsphericalSpace X) else (4 ≤ Cardinal.mk X)))))) else (if i.val < 28 then (if i.val < 23 then (if i.val < 21 then (if i.val < 20 then (3 ≤ Cardinal.mk X) else (TopologyByExample.BSpace X)) else (if i.val < 22 then (BaireSpace X) else (TopologyByExample.BasicallyDisconnectedSpace X))) else (if i.val < 25 then (if i.val < 24 then (TopologyByExample.BelowMeasurable X) else (TopologyByExample.BiconnectedSpace X)) else (if i.val < 26 then (TopologyByExample.BihomogeneousSpace X) else (if i.val < 27 then (TopologyByExample.CSpace X) else (Cardinal.mk X = 2 ^ Cardinal.continuum))))) else (if i.val < 33 then (if i.val < 30 then (if i.val < 29 then (Cardinal.mk X = Cardinal.aleph 1) else (Cardinal.mk X ≤ 2 ^ Cardinal.continuum)) else (if i.val < 31 then (Cardinal.mk X ≤ Cardinal.continuum) else (if i.val < 32 then (Cardinal.mk X = Cardinal.continuum) else (Cardinal.mk X < 2 ^ Cardinal.continuum)))) else (if i.val < 35 then (if i.val < 34 then (Cardinal.mk X < Cardinal.continuum) else (TopologyByExample.CechCompleteSpace X)) else (if i.val < 36 then (CompactlyGeneratedSpace X ∧ TopologyByExample.WeakHausdorffSpace X) else (if i.val < 37 then (∃ s : Set X, IsClosed s ∧ IsDiscrete s ∧ Cardinal.continuum ≤ Cardinal.mk s) else (TopologyByExample.ClosedRetracts X))))))) else (if i.val < 57 then (if i.val < 47 then (if i.val < 42 then (if i.val < 40 then (if i.val < 39 then (TopologyByExample.CoherentSpace X) else (TopologyByExample.CollectionwiseHausdorffSpace X)) else (if i.val < 41 then (TopologyByExample.CollectionwiseNormalSpace X) else (PrespectralSpace X))) else (if i.val < 44 then (if i.val < 43 then (TopologyByExample.CompactOpenHomeoGroup X) else (CompactSpace X)) else (if i.val < 45 then (∃ o : CompleteLinearOrder X, letI := o; OrderTopology X) else (if i.val < 46 then (TopologicalSpace.IsCompletelyMetrizableSpace X) else (CompletelyNormalSpace X ∧ T2Space X))))) else (if i.val < 52 then (if i.val < 49 then (if i.val < 48 then (CompletelyNormalSpace X) else (CompletelyRegularSpace X)) else (if i.val < 50 then (TopologyByExample.ConnectedQuasicomponents X) else (if i.val < 51 then (PreconnectedSpace X) else (TopologyByExample.ContainsBetaNat X)))) else (if i.val < 54 then (if i.val < 53 then (CompactSpace X ∧ T2Space X ∧ PreconnectedSpace X) else (ContractibleSpace X)) else (if i.val < 55 then (TopologyByExample.CoreCompactSpace X) else (if i.val < 56 then (TopologyByExample.CorsonCompactSpace X) else ((RegularSpace X ∧ T2Space X) ∧ TopologyByExample.CountableNetwork X)))))) else (if i.val < 66 then (if i.val < 61 then (if i.val < 59 then (if i.val < 58 then (∀ S : Set (Set X), (∀ s ∈ S, IsOpen s ∧ s.Nonempty) → S.PairwiseDisjoint id → S.Countable) else (TopologyByExample.CountableDenseHomogeneousSpace X)) else (if i.val < 60 then (TopologyByExample.CountableDimensionalSpace X) else (TopologyByExample.CountableEndomorphisms X))) else (if i.val < 63 then (if i.val < 62 then (∀ s : Set X, ¬ s.Countable → ∃ x, AccPt x (𝓟 s)) else (TopologyByExample.CountableHomeomorphismGroup X)) else (if i.val < 64 then (TopologyByExample.CountableKNetwork X) else (if i.val < 65 then (TopologyByExample.CountableNetwork X) else (TopologyByExample.CountablePiCharacter X))))) else (if i.val < 71 then (if i.val < 68 then (if i.val < 67 then (TopologyByExample.CountablePiWeight X) else (TopologyByExample.CountableSetsClosed X)) else (if i.val < 69 then (TopologyByExample.CountableSpread X) else (if i.val < 70 then (TopologyByExample.CountablyTightSpace X) else (Countable X)))) else (if i.val < 73 then (if i.val < 72 then (CountablyCompactSpace X) else (Cardinal.mk X = Cardinal.aleph0)) else (if i.val < 74 then (TopologyByExample.CountablyMetacompactSpace X) else (if i.val < 75 then (TopologyByExample.CountablyParacompactSpace X) else (TopologyByExample.CozeroComplementedSpace X)))))))) else (if i.val < 114 then (if i.val < 95 then (if i.val < 85 then (if i.val < 80 then (if i.val < 78 then (if i.val < 77 then (TopologyByExample.CutPointSpace X) else (TopologyByExample.CWComplexSpace X)) else (if i.val < 79 then (TopologyByExample.DSpace X) else (TopologyByExample.Cardinals.density X ≤ Cardinal.continuum))) else (if i.val < 82 then (if i.val < 81 then (TopologyByExample.Develop.Developable X) else (TopologyByExample.DieudonneCompleteSpace X)) else (if i.val < 83 then (TopologyByExample.DimAtMostOneSpace X) else (if i.val < 84 then (DiscreteTopology X) else (¬ TopologyByExample.HasDispersionPoint X))))) else (if i.val < 90 then (if i.val < 87 then (if i.val < 86 then (TopologyByExample.DoorSpace X) else (TopologyByExample.DowkerSpace (X))) else (if i.val < 88 then (TopologyByExample.DyadicSpace X) else (if i.val < 89 then (TopologyByExample.EberleinCompactSpace X) else (TopologyByExample.EuclideanEmbeddable X)))) else (if i.val < 92 then (if i.val < 91 then (TopologyByExample.EmbeddableInRealLine X) else (TopologyByExample.ArcConnectedSpace X)) else (if i.val < 93 then (TopologyByExample.EmbedsInWGroup X) else (if i.val < 94 then (IsEmpty X) else (TopologyByExample.EulerCharacteristicZeroSpace X)))))) else (if i.val < 104 then (if i.val < 99 then (if i.val < 97 then (if i.val < 96 then (ExtremallyDisconnected X) else (TopologyByExample.FSpace X)) else (if i.val < 98 then (TopologyByExample.FiniteCantorBendixsonRankSpace X) else (TopologyByExample.FiniteDimensionalSpace X))) else (if i.val < 101 then (if i.val < 100 then (TopologyByExample.FiniteFundamentalGroupSpace X) else (TopologyByExample.FiniteHomeomorphismGroup X)) else (if i.val < 102 then (Finite X) else (if i.val < 103 then (TopologyByExample.FinitelyGeneratedFundamentalGroupSpace X) else (TopologyByExample.FinitelyGeneratedHomologySpace X))))) else (if i.val < 109 then (if i.val < 106 then (if i.val < 105 then (Finite (TopologicalSpace.Opens X)) else (TopologyByExample.FinitelyManyOrbitsSpace X)) else (if i.val < 107 then (FirstCountableTopology X) else (if i.val < 108 then (TopologyByExample.FixedPointProperty X) else (FrechetUrysohnSpace X)))) else (if i.val < 111 then (if i.val < 110 then (TopologyByExample.FullyT4Space X ∧ T1Space X) else (TopologyByExample.FullyT4Space X)) else (if i.val < 112 then (TopologyByExample.FunctionallyHausdorffSpace X) else (if i.val < 113 then (IsGδ (Set.diagonal X)) else (∀ x : X, IsGδ ({x} : Set X)))))))) else (if i.val < 133 then (if i.val < 123 then (if i.val < 118 then (if i.val < 116 then (if i.val < 115 then (TopologyByExample.GDeltaSpace X) else (TopologyByExample.GeneralizedOrderedSpace X)) else (if i.val < 117 then (TopologyByExample.AdmitsHSpaceStructure X) else (TopologyByExample.HasClosedPoint X))) else (if i.val < 120 then (if i.val < 119 then (TopologyByExample.HasCofiniteTopology X) else (TopologyByExample.HasCountableDispersionSet X)) else (if i.val < 121 then (TopologyByExample.HasCutPoint X) else (if i.val < 122 then (TopologyByExample.HasDispersionPoint X) else (TopologyByExample.HasFocalPoint X))))) else (if i.val < 128 then (if i.val < 125 then (if i.val < 124 then (TopologyByExample.HasGenericPoint X) else (TopologyByExample.HasIsolatedPoint X)) else (if i.val < 126 then (TopologyByExample.HasNontrivialConvergentSequence X) else (if i.val < 127 then (TopologyByExample.CompactTests.Hemicompact X) else (TopologyByExample.HereditarilyCollectionwiseNormalSpace X)))) else (if i.val < 130 then (if i.val < 129 then (TopologyByExample.HereditarilyConnectedSpace X) else (HereditarilyLindelofSpace X)) else (if i.val < 131 then (TopologyByExample.HereditarilyParacompactSpace X) else (if i.val < 132 then (TopologyByExample.HereditarilyRealcompactSpace X) else (TopologyByExample.HereditarilySeparableSpace X)))))) else (if i.val < 143 then (if i.val < 138 then (if i.val < 135 then (if i.val < 134 then (TopologyByExample.HomeomorphismFixedPointProperty X) else (TopologyByExample.HomogeneousSpace X)) else (if i.val < 136 then (PreirreducibleSpace X) else (if i.val < 137 then (IndiscreteTopology X) else (TopologyByExample.CoverGames.CountableSubcover .compact X)))) else (if i.val < 140 then (if i.val < 139 then (TopologyByExample.CoverGames.Wins .compact .fin .sequence X) else (TopologyByExample.CompactTests.KOmega false X)) else (if i.val < 141 then (TopologyByExample.CompactTests.KOmega true X) else (if i.val < 142 then (TopologyByExample.CoverGames.Wins .compact .one .sequence X) else (TopologyByExample.CompactTests.KOneHausdorff X))))) else (if i.val < 148 then (if i.val < 145 then (if i.val < 144 then (CompactlyCoherentSpace X) else (TopologyByExample.CompactTests.KTwoHausdorff X)) else (if i.val < 146 then (CompactlyGeneratedSpace X) else (if i.val < 147 then (TopologyByExample.CompactTests.KThree X) else (TopologyByExample.KCSpace X)))) else (if i.val < 150 then (if i.val < 149 then (TopologyByExample.KCSquare X) else (TopologyByExample.LocalHomotopy.LCOne (X))) else (if i.val < 151 then (LocallyContractibleSpace (X)) else (if i.val < 152 then (∀ s : Set X, s.Infinite → ∃ x, AccPt x (𝓟 s)) else (LindelofSpace X))))))))) else (if i.val < 230 then (if i.val < 191 then (if i.val < 172 then (if i.val < 162 then (if i.val < 157 then (if i.val < 155 then (if i.val < 154 then (∃ o : LinearOrder X, @OrderTopology X _ o.toPreorder) else (TopologyByExample.LocallyInjectivelyPathConnectedSpace X)) else (if i.val < 156 then (LocallyCompactSpace X) else (LocallyConnectedSpace X))) else (if i.val < 159 then (if i.val < 158 then (TopologyByExample.LocalHomotopy.LocalContractible (X)) else (TopologyByExample.LocallyCountableSpace X)) else (if i.val < 160 then (TopologyByExample.LocallyArcConnectedSpace X) else (if i.val < 161 then (TopologyByExample.LocalModels.Variable true X) else (TopologyByExample.LocalModels.Variable false X))))) else (if i.val < 167 then (if i.val < 164 then (if i.val < 163 then (TopologyByExample.LocallyFiniteSpace X) else (TopologyByExample.LocalModels.Charts X (Set.Ici (0 : ℝ)))) else (if i.val < 165 then (TopologyByExample.LocallyHausdorffSpace X) else (if i.val < 166 then (TopologyByExample.LocallyMetrizableSpace X) else (TopologyByExample.LocalModels.Fixed true X)))) else (if i.val < 169 then (if i.val < 168 then (TopologyByExample.LocalModels.Fixed false X) else (TopologyByExample.LocalModels.Charts X ℝ)) else (if i.val < 170 then (TopologyByExample.LocallyOrderableSpace X) else (if i.val < 171 then (LocallyPathConnectedSpace X) else (TopologyByExample.LocallyPseudoMetrizableSpace X)))))) else (if i.val < 181 then (if i.val < 176 then (if i.val < 174 then (if i.val < 173 then (TopologyByExample.LocallyRelativelyCompactSpace X) else (TopologyByExample.LocalHomotopy.LocalSimple (X))) else (if i.val < 175 then (TopologyByExample.CoverGames.Wins .compact .fin .current X) else (TopologyByExample.CoverGames.Wins .compact .one .current X))) else (if i.val < 178 then (if i.val < 177 then (TopologyByExample.CoverGames.Wins .point .fin .current X) else (TopologyByExample.CoverGames.Wins .point .one .current X)) else (if i.val < 179 then (TopologyByExample.CoverGames.Wins .point .fin .sequence X) else (if i.val < 180 then (TopologyByExample.MetaLindelofSpace X) else (TopologyByExample.MetacompactSpace X))))) else (if i.val < 186 then (if i.val < 183 then (if i.val < 182 then (TopologicalSpace.MetrizableSpace X) else (TopologyByExample.MonotonicallyNormalSpace X)) else (if i.val < 184 then (TopologyByExample.Develop.Moore X) else (if i.val < 185 then (TopologicalSpace.NoetherianSpace X) else (Nontrivial X)))) else (if i.val < 188 then (if i.val < 187 then (NormalSpace X ∧ T2Space X) else (NormalSpace X)) else (if i.val < 189 then (TopologyByExample.NowhereLocallyCompactSpace X) else (if i.val < 190 then (∀ s : Set X, s.Countable → IsCompact (closure s)) else (TopologyByExample.CoverGames.CountableSubcover .omega X))))))) else (if i.val < 210 then (if i.val < 200 then (if i.val < 195 then (if i.val < 193 then (if i.val < 192 then (TopologyByExample.CoverGames.Wins .omega .fin .sequence X) else (TopologyByExample.CoverGames.Wins .omega .one .sequence X)) else (if i.val < 194 then (TopologyByExample.LocalHomotopy.OpenComponents (X)) else (TopologyByExample.OpenOrbitsSpace X))) else (if i.val < 197 then (if i.val < 196 then (TopologyByExample.LocalHomotopy.OpenPathComponents (X)) else (TopologyByExample.OrdinalTopologySpace X)) else (if i.val < 198 then (TopologyByExample.PSpace X) else (if i.val < 199 then (TopologyByExample.ParaLindelofSpace X) else (ParacompactSpace X))))) else (if i.val < 205 then (if i.val < 202 then (if i.val < 201 then (TopologyByExample.PartitionTopologySpace X) else (TopologyByExample.PathPreconnectedSpace X)) else (if i.val < 203 then (PerfectlyNormalSpace X ∧ T1Space X) else (if i.val < 204 then (PerfectlyNormalSpace X) else (TopologicalSpace.SeparableSpace X ∧ TopologicalSpace.IsCompletelyMetrizableSpace X)))) else (if i.val < 207 then (if i.val < 206 then (TopologyByExample.ProximalSpace X) else (TopologyByExample.PseudocompactSpace X)) else (if i.val < 208 then (TopologicalSpace.PseudoMetrizableSpace X) else (if i.val < 209 then (TopologyByExample.PseudonormalSpace X) else (TopologyByExample.RadialMore.Pseudo X)))))) else (if i.val < 220 then (if i.val < 215 then (if i.val < 212 then (if i.val < 211 then (TopologyByExample.PunctiformSpace X) else (QuasiSober X)) else (if i.val < 213 then (R0Space X) else (if i.val < 214 then (R1Space X) else (TopologyByExample.RadialSpace X)))) else (if i.val < 217 then (if i.val < 216 then (TopologyByExample.RationallyAcyclicSpace X) else (TopologyByExample.RealVectorTopologySpace X)) else (if i.val < 218 then (TopologyByExample.RealcompactSpace X) else (if i.val < 219 then (RegularSpace X ∧ T2Space X) else (RegularSpace X))))) else (if i.val < 225 then (if i.val < 222 then (if i.val < 221 then (TopologyByExample.RigidSpace X) else (TopologyByExample.CoverGames.Wins .point .one .sequence X)) else (if i.val < 223 then (TopologyByExample.ScatteredSpace X) else (if i.val < 224 then (TopologyByExample.ScottTopologySpace X) else (¬ IsMeagre (Set.univ : Set X))))) else (if i.val < 227 then (if i.val < 226 then (SecondCountableTopology X) else (TopologyByExample.SemiHausdorffSpace X)) else (if i.val < 228 then (TopologyByExample.LocalHomotopy.SemiContractible (X)) else (if i.val < 229 then (TopologyByExample.LocalHomotopy.SemiSimple (X)) else (TopologyByExample.Develop.Semi X)))))))) else (if i.val < 268 then (if i.val < 249 then (if i.val < 239 then (if i.val < 234 then (if i.val < 232 then (if i.val < 231 then (TopologyByExample.SemiregularSpace X) else (TopologyByExample.SeparableCompression X)) else (if i.val < 233 then (TopologicalSpace.SeparableSpace X) else (SequentialSpace X))) else (if i.val < 236 then (if i.val < 235 then (SeqCompactSpace X) else (TopologyByExample.SequentiallyDiscreteSpace X)) else (if i.val < 237 then (TopologyByExample.ShrinkingSpace X) else (if i.val < 238 then (SigmaCompactSpace X) else (TopologyByExample.RadialMore.SigmaConnected X))))) else (if i.val < 244 then (if i.val < 241 then (if i.val < 240 then (SigmaCompactSpace X ∧ WeaklyLocallyCompactSpace X) else (TopologyByExample.SigmaLocallyFiniteBase X)) else (if i.val < 242 then (TopologyByExample.SigmaLocallyFiniteKNetwork X) else (if i.val < 243 then (TopologyByExample.SigmaLocallyFiniteNetwork X) else (TopologyByExample.CoverGames.SigmaRelative X)))) else (if i.val < 246 then (if i.val < 245 then ((RegularSpace X ∧ T2Space X) ∧ TopologyByExample.SigmaLocallyFiniteNetwork X) else (SimplyConnectedSpace X)) else (if i.val < 247 then (TopologyByExample.SoberSpace X) else (if i.val < 248 then (SpectralSpace X) else (CompactSpace X ∧ T2Space X ∧ TotallyDisconnectedSpace X)))))) else (if i.val < 258 then (if i.val < 253 then (if i.val < 251 then (if i.val < 250 then (CompactSpace X ∧ T2Space X ∧ ExtremallyDisconnected X) else (TopologyByExample.CoverGames.Wins .compact .fin .history X)) else (if i.val < 252 then (TopologyByExample.CoverGames.Wins .compact .one .history X) else (TopologyByExample.CoverGames.Wins .point .fin .history X))) else (if i.val < 255 then (if i.val < 254 then (TopologyByExample.CoverGames.Wins .point .one .history X) else (TopologyByExample.StronglyTwoHomogeneousSpace X)) else (if i.val < 256 then (TopologyByExample.StronglyChoquetSpace X) else (if i.val < 257 then (TopologyByExample.StronglyCollectionwiseNormalSpace X) else (TopologyByExample.StronglyConnectedSpace X))))) else (if i.val < 263 then (if i.val < 260 then (if i.val < 259 then (TopologyByExample.StronglyKCSpace X) else (TopologyByExample.StronglyLocallyHomogeneousSpace X)) else (if i.val < 261 then (TopologyByExample.StronglyParacompactSpace X) else (if i.val < 262 then (TopologyByExample.StronglyZeroDimensionalSpace X) else (TopologyByExample.SubmetacompactSpace X)))) else (if i.val < 265 then (if i.val < 264 then (TopologyByExample.SubmetrizableSpace X) else (TopologyByExample.SubparacompactSpace X)) else (if i.val < 266 then (Subsingleton X) else (if i.val < 267 then (TopologyByExample.Develop.Symmetrizable X) else (TopologyByExample.TDSpace X))))))) else (if i.val < 287 then (if i.val < 277 then (if i.val < 272 then (if i.val < 270 then (if i.val < 269 then (T0Space X) else (T1Space X)) else (if i.val < 271 then (T2Space X) else (TopologyByExample.LocalModels.Manifold true X))) else (if i.val < 274 then (if i.val < 273 then (TopologyByExample.LocalModels.Manifold false X) else (TopologyByExample.TorontoSpace X)) else (if i.val < 275 then (TopologyByExample.TorsionFreeFundamentalGroupSpace X) else (if i.val < 276 then (TopologyByExample.TorsionFreeHomologySpace X) else (TopologyByExample.TorsionHomeomorphismGroup X))))) else (if i.val < 282 then (if i.val < 279 then (if i.val < 278 then (TotallyDisconnectedSpace X) else (TopologyByExample.TotallyPathDisconnectedSpace X)) else (if i.val < 280 then (TotallySeparatedSpace X) else (if i.val < 281 then (TopologyByExample.TrivialFirstHomologySpace X) else (CompletelyRegularSpace X ∧ T2Space X)))) else (if i.val < 284 then (if i.val < 283 then (TopologyByExample.UltraconnectedSpace X) else (TopologyByExample.UltrametrizableSpace X)) else (if i.val < 285 then (TopologyByExample.UltranormalSpace X) else (if i.val < 286 then (TopologyByExample.UltraparacompactSpace X) else (IsEmpty X ∨ SimplyConnectedSpace X)))))) else (if i.val < 297 then (if i.val < 292 then (if i.val < 289 then (if i.val < 288 then (TopologyByExample.UniqueSequentialLimitsSpace X) else (TopologyByExample.UniquelyHomogeneousSpace X)) else (if i.val < 290 then (T25Space X) else (if i.val < 291 then (TopologyByExample.VanDouwenDSpace X) else (TopologyByExample.WSpace X)))) else (if i.val < 294 then (if i.val < 293 then (TopologyByExample.WeakHausdorffSpace X) else (TopologyByExample.LocalHomotopy.WeakContractible (X))) else (if i.val < 295 then (TopologyByExample.RadialMore.Weak X) else (if i.val < 296 then (TopologyByExample.WeaklyInfiniteDimensionalSpace X) else (TopologyByExample.WeaklyLindelofSpace X))))) else (if i.val < 302 then (if i.val < 299 then (if i.val < 298 then (WeaklyLocallyCompactSpace X) else (TopologyByExample.LocalHomotopy.WeakLocalContractible (X))) else (if i.val < 300 then (TopologyByExample.LocalHomotopy.WeakLocalSimple (X)) else (if i.val < 301 then (TopologyByExample.WeightAtMostContinuum X) else (TopologyByExample.RadialMore.WellBased X)))) else (if i.val < 304 then (if i.val < 303 then (TopologyByExample.WellFilteredSpace X) else (ZeroDimensionalSpace X)) else (if i.val < 305 then (TopologyByExample.ZeroSetFSpace X) else (if i.val < 306 then (Nonempty X) else (Nontrivial X))))))))))
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
 /-- The truth values of the full Boolean theory on a topological space. -/
@@ -1153,20 +1153,20 @@ private theorem satisfies48 (X : Type u) [TopologicalSpace X] : Satisfies [(⟨1
   Satisfies.cons_false (P := proposition X) (Or.imp_right (Satisfies.singleton_true (P := proposition X)) (clause48 X))
 -- Retain the uniform rule signature, including topology instances for cardinality rules.
 @[nolint unusedArguments]
-private theorem rule49 (X : Type u) [TopologicalSpace X] [TopologyByExample.AnticompactSpace X] [TopologyByExample.ArcConnectedSpace X] :
+private theorem rule49 (X : Type u) [TopologicalSpace X] [TopologyByExample.AnticompactSpace X] [TopologyByExample.InjectivelyPathConnectedSpace X] :
     DiscreteTopology X :=
-    TopologyByExample.SizeThreeGapResolutions.discreteTopology_of_anticompact_arcConnected
-private theorem clause49 (X : Type u) [TopologicalSpace X] : ¬(TopologyByExample.AnticompactSpace X) ∨ ¬(TopologyByExample.ArcConnectedSpace X) ∨ (DiscreteTopology X) :=
-  (Classical.em (TopologyByExample.AnticompactSpace X)).elim (fun h0 ↦ Or.inr ((Classical.em (TopologyByExample.ArcConnectedSpace X)).elim (fun h1 ↦ Or.inr (@rule49 X ‹TopologicalSpace X› h0 h1)) Or.inl)) Or.inl
+    TopologyByExample.SizeThreeGapResolutions.discreteTopology_of_anticompact_injectivelyPathConnected
+private theorem clause49 (X : Type u) [TopologicalSpace X] : ¬(TopologyByExample.AnticompactSpace X) ∨ ¬(TopologyByExample.InjectivelyPathConnectedSpace X) ∨ (DiscreteTopology X) :=
+  (Classical.em (TopologyByExample.AnticompactSpace X)).elim (fun h0 ↦ Or.inr ((Classical.em (TopologyByExample.InjectivelyPathConnectedSpace X)).elim (fun h1 ↦ Or.inr (@rule49 X ‹TopologicalSpace X› h0 h1)) Or.inl)) Or.inl
 private theorem satisfies49 (X : Type u) [TopologicalSpace X] : Satisfies [(⟨14, of_decide_eq_true rfl⟩, false), (⟨15, of_decide_eq_true rfl⟩, false), (⟨83, of_decide_eq_true rfl⟩, true)] (topologyRow X) :=
   Satisfies.cons_false (P := proposition X) (Or.imp_right (fun h ↦ Satisfies.cons_false (P := proposition X) (Or.imp_right (Satisfies.singleton_true (P := proposition X)) h)) (clause49 X))
 -- Retain the uniform rule signature, including topology instances for cardinality rules.
 @[nolint unusedArguments]
-private theorem rule50 (X : Type u) [TopologicalSpace X] [TopologyByExample.AnticompactSpace X] [TopologyByExample.ArcConnectedSpace X] :
+private theorem rule50 (X : Type u) [TopologicalSpace X] [TopologyByExample.AnticompactSpace X] [TopologyByExample.InjectivelyPathConnectedSpace X] :
     Subsingleton X :=
-    TopologyByExample.anticompact_arcConnected_subsingleton
-private theorem clause50 (X : Type u) [TopologicalSpace X] : ¬(TopologyByExample.AnticompactSpace X) ∨ ¬(TopologyByExample.ArcConnectedSpace X) ∨ (Subsingleton X) :=
-  (Classical.em (TopologyByExample.AnticompactSpace X)).elim (fun h0 ↦ Or.inr ((Classical.em (TopologyByExample.ArcConnectedSpace X)).elim (fun h1 ↦ Or.inr (@rule50 X ‹TopologicalSpace X› h0 h1)) Or.inl)) Or.inl
+    TopologyByExample.anticompact_injectivelyPathConnected_subsingleton
+private theorem clause50 (X : Type u) [TopologicalSpace X] : ¬(TopologyByExample.AnticompactSpace X) ∨ ¬(TopologyByExample.InjectivelyPathConnectedSpace X) ∨ (Subsingleton X) :=
+  (Classical.em (TopologyByExample.AnticompactSpace X)).elim (fun h0 ↦ Or.inr ((Classical.em (TopologyByExample.InjectivelyPathConnectedSpace X)).elim (fun h1 ↦ Or.inr (@rule50 X ‹TopologicalSpace X› h0 h1)) Or.inl)) Or.inl
 private theorem satisfies50 (X : Type u) [TopologicalSpace X] : Satisfies [(⟨14, of_decide_eq_true rfl⟩, false), (⟨15, of_decide_eq_true rfl⟩, false), (⟨265, of_decide_eq_true rfl⟩, true)] (topologyRow X) :=
   Satisfies.cons_false (P := proposition X) (Or.imp_right (fun h ↦ Satisfies.cons_false (P := proposition X) (Or.imp_right (Satisfies.singleton_true (P := proposition X)) h)) (clause50 X))
 -- Retain the uniform rule signature, including topology instances for cardinality rules.
@@ -1216,11 +1216,11 @@ private theorem satisfies55 (X : Type u) [TopologicalSpace X] : Satisfies [(⟨1
   Satisfies.cons_false (P := proposition X) (Or.imp_right (Satisfies.singleton_true (P := proposition X)) (clause55 X))
 -- Retain the uniform rule signature, including topology instances for cardinality rules.
 @[nolint unusedArguments]
-private theorem rule56 (X : Type u) [TopologicalSpace X] [TopologyByExample.AnticompactSpace X] [TopologyByExample.LocallyArcConnectedSpace X] :
+private theorem rule56 (X : Type u) [TopologicalSpace X] [TopologyByExample.AnticompactSpace X] [TopologyByExample.LocallyInjectivelyPathConnectedSpace X] :
     DiscreteTopology X :=
-    TopologyByExample.SizeThreeGapResolutions.discreteTopology_of_anticompact_locallyArcConnected
-private theorem clause56 (X : Type u) [TopologicalSpace X] : ¬(TopologyByExample.AnticompactSpace X) ∨ ¬(TopologyByExample.LocallyArcConnectedSpace X) ∨ (DiscreteTopology X) :=
-  (Classical.em (TopologyByExample.AnticompactSpace X)).elim (fun h0 ↦ Or.inr ((Classical.em (TopologyByExample.LocallyArcConnectedSpace X)).elim (fun h1 ↦ Or.inr (@rule56 X ‹TopologicalSpace X› h0 h1)) Or.inl)) Or.inl
+    TopologyByExample.SizeThreeGapResolutions.discreteTopology_of_anticompact_locallyInjectivelyPathConnected
+private theorem clause56 (X : Type u) [TopologicalSpace X] : ¬(TopologyByExample.AnticompactSpace X) ∨ ¬(TopologyByExample.LocallyInjectivelyPathConnectedSpace X) ∨ (DiscreteTopology X) :=
+  (Classical.em (TopologyByExample.AnticompactSpace X)).elim (fun h0 ↦ Or.inr ((Classical.em (TopologyByExample.LocallyInjectivelyPathConnectedSpace X)).elim (fun h1 ↦ Or.inr (@rule56 X ‹TopologicalSpace X› h0 h1)) Or.inl)) Or.inl
 private theorem satisfies56 (X : Type u) [TopologicalSpace X] : Satisfies [(⟨14, of_decide_eq_true rfl⟩, false), (⟨154, of_decide_eq_true rfl⟩, false), (⟨83, of_decide_eq_true rfl⟩, true)] (topologyRow X) :=
   Satisfies.cons_false (P := proposition X) (Or.imp_right (fun h ↦ Satisfies.cons_false (P := proposition X) (Or.imp_right (Satisfies.singleton_true (P := proposition X)) h)) (clause56 X))
 -- Retain the uniform rule signature, including topology instances for cardinality rules.
@@ -1297,65 +1297,65 @@ private theorem satisfies64 (X : Type u) [TopologicalSpace X] : Satisfies [(⟨1
   Satisfies.cons_false (P := proposition X) (Or.imp_right (fun h ↦ Satisfies.cons_false (P := proposition X) (Or.imp_right (Satisfies.singleton_true (P := proposition X)) h)) (clause64 X))
 -- Retain the uniform rule signature, including topology instances for cardinality rules.
 @[nolint unusedArguments]
-private theorem rule65 (X : Type u) [TopologicalSpace X] [TopologyByExample.ArcConnectedSpace X] :
+private theorem rule65 (X : Type u) [TopologicalSpace X] [TopologyByExample.InjectivelyPathConnectedSpace X] :
     TopologyByExample.PathPreconnectedSpace X :=
     inferInstance
-private theorem clause65 (X : Type u) [TopologicalSpace X] : ¬(TopologyByExample.ArcConnectedSpace X) ∨ (TopologyByExample.PathPreconnectedSpace X) :=
-  (Classical.em (TopologyByExample.ArcConnectedSpace X)).elim (fun h0 ↦ Or.inr (@rule65 X ‹TopologicalSpace X› h0)) Or.inl
+private theorem clause65 (X : Type u) [TopologicalSpace X] : ¬(TopologyByExample.InjectivelyPathConnectedSpace X) ∨ (TopologyByExample.PathPreconnectedSpace X) :=
+  (Classical.em (TopologyByExample.InjectivelyPathConnectedSpace X)).elim (fun h0 ↦ Or.inr (@rule65 X ‹TopologicalSpace X› h0)) Or.inl
 private theorem satisfies65 (X : Type u) [TopologicalSpace X] : Satisfies [(⟨15, of_decide_eq_true rfl⟩, false), (⟨201, of_decide_eq_true rfl⟩, true)] (topologyRow X) :=
   Satisfies.cons_false (P := proposition X) (Or.imp_right (Satisfies.singleton_true (P := proposition X)) (clause65 X))
 -- Retain the uniform rule signature, including topology instances for cardinality rules.
 @[nolint unusedArguments]
-private theorem rule66 (X : Type u) [TopologicalSpace X] [TopologyByExample.ArcConnectedSpace X] (h2 : Cardinal.mk X < Cardinal.continuum) :
+private theorem rule66 (X : Type u) [TopologicalSpace X] [TopologyByExample.InjectivelyPathConnectedSpace X] (h2 : Cardinal.mk X < Cardinal.continuum) :
     Subsingleton X :=
-    TopologyByExample.subsingleton_of_arcConnectedSpace_of_cardinalityLessThanContinuum h2
-private theorem clause66 (X : Type u) [TopologicalSpace X] : ¬(TopologyByExample.ArcConnectedSpace X) ∨ ¬(Cardinal.mk X < Cardinal.continuum) ∨ (Subsingleton X) :=
-  (Classical.em (TopologyByExample.ArcConnectedSpace X)).elim (fun h0 ↦ Or.inr ((Classical.em (Cardinal.mk X < Cardinal.continuum)).elim (fun h1 ↦ Or.inr (@rule66 X ‹TopologicalSpace X› h0 h1)) Or.inl)) Or.inl
+    TopologyByExample.subsingleton_of_injectivelyPathConnectedSpace_of_cardinalityLessThanContinuum h2
+private theorem clause66 (X : Type u) [TopologicalSpace X] : ¬(TopologyByExample.InjectivelyPathConnectedSpace X) ∨ ¬(Cardinal.mk X < Cardinal.continuum) ∨ (Subsingleton X) :=
+  (Classical.em (TopologyByExample.InjectivelyPathConnectedSpace X)).elim (fun h0 ↦ Or.inr ((Classical.em (Cardinal.mk X < Cardinal.continuum)).elim (fun h1 ↦ Or.inr (@rule66 X ‹TopologicalSpace X› h0 h1)) Or.inl)) Or.inl
 private theorem satisfies66 (X : Type u) [TopologicalSpace X] : Satisfies [(⟨15, of_decide_eq_true rfl⟩, false), (⟨33, of_decide_eq_true rfl⟩, false), (⟨265, of_decide_eq_true rfl⟩, true)] (topologyRow X) :=
   Satisfies.cons_false (P := proposition X) (Or.imp_right (fun h ↦ Satisfies.cons_false (P := proposition X) (Or.imp_right (Satisfies.singleton_true (P := proposition X)) h)) (clause66 X))
 -- Retain the uniform rule signature, including topology instances for cardinality rules.
 @[nolint unusedArguments]
-private theorem rule67 (X : Type u) [TopologicalSpace X] [TopologyByExample.ArcConnectedSpace X] [TopologyByExample.LocallyCountableSpace X] :
+private theorem rule67 (X : Type u) [TopologicalSpace X] [TopologyByExample.InjectivelyPathConnectedSpace X] [TopologyByExample.LocallyCountableSpace X] :
     Subsingleton X :=
     TopologyByExample.SatI.subsingleton_of_locallyCountable
-private theorem clause67 (X : Type u) [TopologicalSpace X] : ¬(TopologyByExample.ArcConnectedSpace X) ∨ ¬(TopologyByExample.LocallyCountableSpace X) ∨ (Subsingleton X) :=
-  (Classical.em (TopologyByExample.ArcConnectedSpace X)).elim (fun h0 ↦ Or.inr ((Classical.em (TopologyByExample.LocallyCountableSpace X)).elim (fun h1 ↦ Or.inr (@rule67 X ‹TopologicalSpace X› h0 h1)) Or.inl)) Or.inl
+private theorem clause67 (X : Type u) [TopologicalSpace X] : ¬(TopologyByExample.InjectivelyPathConnectedSpace X) ∨ ¬(TopologyByExample.LocallyCountableSpace X) ∨ (Subsingleton X) :=
+  (Classical.em (TopologyByExample.InjectivelyPathConnectedSpace X)).elim (fun h0 ↦ Or.inr ((Classical.em (TopologyByExample.LocallyCountableSpace X)).elim (fun h1 ↦ Or.inr (@rule67 X ‹TopologicalSpace X› h0 h1)) Or.inl)) Or.inl
 private theorem satisfies67 (X : Type u) [TopologicalSpace X] : Satisfies [(⟨15, of_decide_eq_true rfl⟩, false), (⟨158, of_decide_eq_true rfl⟩, false), (⟨265, of_decide_eq_true rfl⟩, true)] (topologyRow X) :=
   Satisfies.cons_false (P := proposition X) (Or.imp_right (fun h ↦ Satisfies.cons_false (P := proposition X) (Or.imp_right (Satisfies.singleton_true (P := proposition X)) h)) (clause67 X))
 -- Retain the uniform rule signature, including topology instances for cardinality rules.
 @[nolint unusedArguments]
-private theorem rule68 (X : Type u) [TopologicalSpace X] [TopologyByExample.ArcConnectedSpace X] (h2 : ¬(TopologyByExample.HasNontrivialConvergentSequence X)) :
+private theorem rule68 (X : Type u) [TopologicalSpace X] [TopologyByExample.InjectivelyPathConnectedSpace X] (h2 : ¬(TopologyByExample.HasNontrivialConvergentSequence X)) :
     Subsingleton X :=
-    TopologyByExample.arcConnected_not_hasNontrivialConvergentSequence_subsingleton h2
-private theorem clause68 (X : Type u) [TopologicalSpace X] : ¬(TopologyByExample.ArcConnectedSpace X) ∨ (TopologyByExample.HasNontrivialConvergentSequence X) ∨ (Subsingleton X) :=
-  (Classical.em (TopologyByExample.ArcConnectedSpace X)).elim (fun h0 ↦ Or.inr ((Classical.em (TopologyByExample.HasNontrivialConvergentSequence X)).elim Or.inl (fun h1 ↦ Or.inr (@rule68 X ‹TopologicalSpace X› h0 h1)))) Or.inl
+    TopologyByExample.injectivelyPathConnected_not_hasNontrivialConvergentSequence_subsingleton h2
+private theorem clause68 (X : Type u) [TopologicalSpace X] : ¬(TopologyByExample.InjectivelyPathConnectedSpace X) ∨ (TopologyByExample.HasNontrivialConvergentSequence X) ∨ (Subsingleton X) :=
+  (Classical.em (TopologyByExample.InjectivelyPathConnectedSpace X)).elim (fun h0 ↦ Or.inr ((Classical.em (TopologyByExample.HasNontrivialConvergentSequence X)).elim Or.inl (fun h1 ↦ Or.inr (@rule68 X ‹TopologicalSpace X› h0 h1)))) Or.inl
 private theorem satisfies68 (X : Type u) [TopologicalSpace X] : Satisfies [(⟨15, of_decide_eq_true rfl⟩, false), (⟨125, of_decide_eq_true rfl⟩, true), (⟨265, of_decide_eq_true rfl⟩, true)] (topologyRow X) :=
   Satisfies.cons_false (P := proposition X) (Or.imp_right (fun h ↦ Satisfies.cons_true (P := proposition X) (Or.imp_right (Satisfies.singleton_true (P := proposition X)) h)) (clause68 X))
 -- Retain the uniform rule signature, including topology instances for cardinality rules.
 @[nolint unusedArguments]
-private theorem rule69 (X : Type u) [TopologicalSpace X] [TopologyByExample.ArcConnectedSpace X] (h2 : TopologyByExample.CoverGames.Wins .point .one .sequence X) [TopologyByExample.WeakHausdorffSpace X] :
+private theorem rule69 (X : Type u) [TopologicalSpace X] [TopologyByExample.InjectivelyPathConnectedSpace X] (h2 : TopologyByExample.CoverGames.Wins .point .one .sequence X) [TopologyByExample.WeakHausdorffSpace X] :
     Subsingleton X :=
     TopologyByExample.SatI.subsingleton_of_rothberger h2
-private theorem clause69 (X : Type u) [TopologicalSpace X] : ¬(TopologyByExample.ArcConnectedSpace X) ∨ ¬(TopologyByExample.CoverGames.Wins .point .one .sequence X) ∨ ¬(TopologyByExample.WeakHausdorffSpace X) ∨ (Subsingleton X) :=
-  (Classical.em (TopologyByExample.ArcConnectedSpace X)).elim (fun h0 ↦ Or.inr ((Classical.em (TopologyByExample.CoverGames.Wins .point .one .sequence X)).elim (fun h1 ↦ Or.inr ((Classical.em (TopologyByExample.WeakHausdorffSpace X)).elim (fun h2 ↦ Or.inr (@rule69 X ‹TopologicalSpace X› h0 h1 h2)) Or.inl)) Or.inl)) Or.inl
+private theorem clause69 (X : Type u) [TopologicalSpace X] : ¬(TopologyByExample.InjectivelyPathConnectedSpace X) ∨ ¬(TopologyByExample.CoverGames.Wins .point .one .sequence X) ∨ ¬(TopologyByExample.WeakHausdorffSpace X) ∨ (Subsingleton X) :=
+  (Classical.em (TopologyByExample.InjectivelyPathConnectedSpace X)).elim (fun h0 ↦ Or.inr ((Classical.em (TopologyByExample.CoverGames.Wins .point .one .sequence X)).elim (fun h1 ↦ Or.inr ((Classical.em (TopologyByExample.WeakHausdorffSpace X)).elim (fun h2 ↦ Or.inr (@rule69 X ‹TopologicalSpace X› h0 h1 h2)) Or.inl)) Or.inl)) Or.inl
 private theorem satisfies69 (X : Type u) [TopologicalSpace X] : Satisfies [(⟨15, of_decide_eq_true rfl⟩, false), (⟨221, of_decide_eq_true rfl⟩, false), (⟨292, of_decide_eq_true rfl⟩, false), (⟨265, of_decide_eq_true rfl⟩, true)] (topologyRow X) :=
   Satisfies.cons_false (P := proposition X) (Or.imp_right (fun h ↦ Satisfies.cons_false (P := proposition X) (Or.imp_right (fun h ↦ Satisfies.cons_false (P := proposition X) (Or.imp_right (Satisfies.singleton_true (P := proposition X)) h)) h)) (clause69 X))
 -- Retain the uniform rule signature, including topology instances for cardinality rules.
 @[nolint unusedArguments]
-private theorem rule70 (X : Type u) [TopologicalSpace X] [TopologyByExample.ArcConnectedSpace X] [TopologyByExample.ScatteredSpace X] :
+private theorem rule70 (X : Type u) [TopologicalSpace X] [TopologyByExample.InjectivelyPathConnectedSpace X] [TopologyByExample.ScatteredSpace X] :
     Subsingleton X :=
-    TopologyByExample.subsingleton_of_arcConnectedSpace_of_scatteredSpace
-private theorem clause70 (X : Type u) [TopologicalSpace X] : ¬(TopologyByExample.ArcConnectedSpace X) ∨ ¬(TopologyByExample.ScatteredSpace X) ∨ (Subsingleton X) :=
-  (Classical.em (TopologyByExample.ArcConnectedSpace X)).elim (fun h0 ↦ Or.inr ((Classical.em (TopologyByExample.ScatteredSpace X)).elim (fun h1 ↦ Or.inr (@rule70 X ‹TopologicalSpace X› h0 h1)) Or.inl)) Or.inl
+    TopologyByExample.subsingleton_of_injectivelyPathConnectedSpace_of_scatteredSpace
+private theorem clause70 (X : Type u) [TopologicalSpace X] : ¬(TopologyByExample.InjectivelyPathConnectedSpace X) ∨ ¬(TopologyByExample.ScatteredSpace X) ∨ (Subsingleton X) :=
+  (Classical.em (TopologyByExample.InjectivelyPathConnectedSpace X)).elim (fun h0 ↦ Or.inr ((Classical.em (TopologyByExample.ScatteredSpace X)).elim (fun h1 ↦ Or.inr (@rule70 X ‹TopologicalSpace X› h0 h1)) Or.inl)) Or.inl
 private theorem satisfies70 (X : Type u) [TopologicalSpace X] : Satisfies [(⟨15, of_decide_eq_true rfl⟩, false), (⟨222, of_decide_eq_true rfl⟩, false), (⟨265, of_decide_eq_true rfl⟩, true)] (topologyRow X) :=
   Satisfies.cons_false (P := proposition X) (Or.imp_right (fun h ↦ Satisfies.cons_false (P := proposition X) (Or.imp_right (Satisfies.singleton_true (P := proposition X)) h)) (clause70 X))
 -- Retain the uniform rule signature, including topology instances for cardinality rules.
 @[nolint unusedArguments]
-private theorem rule71 (X : Type u) [TopologicalSpace X] [TopologyByExample.ArcConnectedSpace X] [T2Space X] :
-    TopologyByExample.EmbeddedArcs.Connected X :=
+private theorem rule71 (X : Type u) [TopologicalSpace X] [TopologyByExample.InjectivelyPathConnectedSpace X] [T2Space X] :
+    TopologyByExample.ArcConnectedSpace X :=
     TopologyByExample.EmbeddedArcs.of_arc
-private theorem clause71 (X : Type u) [TopologicalSpace X] : ¬(TopologyByExample.ArcConnectedSpace X) ∨ ¬(T2Space X) ∨ (TopologyByExample.EmbeddedArcs.Connected X) :=
-  (Classical.em (TopologyByExample.ArcConnectedSpace X)).elim (fun h0 ↦ Or.inr ((Classical.em (T2Space X)).elim (fun h1 ↦ Or.inr (@rule71 X ‹TopologicalSpace X› h0 h1)) Or.inl)) Or.inl
+private theorem clause71 (X : Type u) [TopologicalSpace X] : ¬(TopologyByExample.InjectivelyPathConnectedSpace X) ∨ ¬(T2Space X) ∨ (TopologyByExample.ArcConnectedSpace X) :=
+  (Classical.em (TopologyByExample.InjectivelyPathConnectedSpace X)).elim (fun h0 ↦ Or.inr ((Classical.em (T2Space X)).elim (fun h1 ↦ Or.inr (@rule71 X ‹TopologicalSpace X› h0 h1)) Or.inl)) Or.inl
 private theorem satisfies71 (X : Type u) [TopologicalSpace X] : Satisfies [(⟨15, of_decide_eq_true rfl⟩, false), (⟨270, of_decide_eq_true rfl⟩, false), (⟨91, of_decide_eq_true rfl⟩, true)] (topologyRow X) :=
   Satisfies.cons_false (P := proposition X) (Or.imp_right (fun h ↦ Satisfies.cons_false (P := proposition X) (Or.imp_right (Satisfies.singleton_true (P := proposition X)) h)) (clause71 X))
 -- Retain the uniform rule signature, including topology instances for cardinality rules.
@@ -1585,11 +1585,11 @@ private theorem satisfies96 (X : Type u) [TopologicalSpace X] : Satisfies [(⟨2
   Satisfies.cons_false (P := proposition X) (Or.imp_right (Satisfies.singleton_true (P := proposition X)) (clause96 X))
 -- Retain the uniform rule signature, including topology instances for cardinality rules.
 @[nolint unusedArguments]
-private theorem rule97 (X : Type u) [TopologicalSpace X] [TopologyByExample.BiconnectedSpace X] [TopologyByExample.ArcConnectedSpace X] :
+private theorem rule97 (X : Type u) [TopologicalSpace X] [TopologyByExample.BiconnectedSpace X] [TopologyByExample.InjectivelyPathConnectedSpace X] :
     Subsingleton X :=
-    TopologyByExample.BiconnectedSpace.subsingleton_of_arcConnectedSpace
-private theorem clause97 (X : Type u) [TopologicalSpace X] : ¬(TopologyByExample.BiconnectedSpace X) ∨ ¬(TopologyByExample.ArcConnectedSpace X) ∨ (Subsingleton X) :=
-  (Classical.em (TopologyByExample.BiconnectedSpace X)).elim (fun h0 ↦ Or.inr ((Classical.em (TopologyByExample.ArcConnectedSpace X)).elim (fun h1 ↦ Or.inr (@rule97 X ‹TopologicalSpace X› h0 h1)) Or.inl)) Or.inl
+    TopologyByExample.BiconnectedSpace.subsingleton_of_injectivelyPathConnectedSpace
+private theorem clause97 (X : Type u) [TopologicalSpace X] : ¬(TopologyByExample.BiconnectedSpace X) ∨ ¬(TopologyByExample.InjectivelyPathConnectedSpace X) ∨ (Subsingleton X) :=
+  (Classical.em (TopologyByExample.BiconnectedSpace X)).elim (fun h0 ↦ Or.inr ((Classical.em (TopologyByExample.InjectivelyPathConnectedSpace X)).elim (fun h1 ↦ Or.inr (@rule97 X ‹TopologicalSpace X› h0 h1)) Or.inl)) Or.inl
 private theorem satisfies97 (X : Type u) [TopologicalSpace X] : Satisfies [(⟨24, of_decide_eq_true rfl⟩, false), (⟨15, of_decide_eq_true rfl⟩, false), (⟨265, of_decide_eq_true rfl⟩, true)] (topologyRow X) :=
   Satisfies.cons_false (P := proposition X) (Or.imp_right (fun h ↦ Satisfies.cons_false (P := proposition X) (Or.imp_right (Satisfies.singleton_true (P := proposition X)) h)) (clause97 X))
 -- Retain the uniform rule signature, including topology instances for cardinality rules.
@@ -1621,11 +1621,11 @@ private theorem satisfies100 (X : Type u) [TopologicalSpace X] : Satisfies [(⟨
   Satisfies.cons_false (P := proposition X) (Or.imp_right (Satisfies.singleton_true (P := proposition X)) (clause100 X))
 -- Retain the uniform rule signature, including topology instances for cardinality rules.
 @[nolint unusedArguments]
-private theorem rule101 (X : Type u) [TopologicalSpace X] [TopologyByExample.BiconnectedSpace X] [TopologyByExample.LocallyArcConnectedSpace X] :
+private theorem rule101 (X : Type u) [TopologicalSpace X] [TopologyByExample.BiconnectedSpace X] [TopologyByExample.LocallyInjectivelyPathConnectedSpace X] :
     DiscreteTopology X :=
-    TopologyByExample.BiconnectedSpace.discreteTopology_of_locallyArcConnectedSpace
-private theorem clause101 (X : Type u) [TopologicalSpace X] : ¬(TopologyByExample.BiconnectedSpace X) ∨ ¬(TopologyByExample.LocallyArcConnectedSpace X) ∨ (DiscreteTopology X) :=
-  (Classical.em (TopologyByExample.BiconnectedSpace X)).elim (fun h0 ↦ Or.inr ((Classical.em (TopologyByExample.LocallyArcConnectedSpace X)).elim (fun h1 ↦ Or.inr (@rule101 X ‹TopologicalSpace X› h0 h1)) Or.inl)) Or.inl
+    TopologyByExample.BiconnectedSpace.discreteTopology_of_locallyInjectivelyPathConnectedSpace
+private theorem clause101 (X : Type u) [TopologicalSpace X] : ¬(TopologyByExample.BiconnectedSpace X) ∨ ¬(TopologyByExample.LocallyInjectivelyPathConnectedSpace X) ∨ (DiscreteTopology X) :=
+  (Classical.em (TopologyByExample.BiconnectedSpace X)).elim (fun h0 ↦ Or.inr ((Classical.em (TopologyByExample.LocallyInjectivelyPathConnectedSpace X)).elim (fun h1 ↦ Or.inr (@rule101 X ‹TopologicalSpace X› h0 h1)) Or.inl)) Or.inl
 private theorem satisfies101 (X : Type u) [TopologicalSpace X] : Satisfies [(⟨24, of_decide_eq_true rfl⟩, false), (⟨154, of_decide_eq_true rfl⟩, false), (⟨83, of_decide_eq_true rfl⟩, true)] (topologyRow X) :=
   Satisfies.cons_false (P := proposition X) (Or.imp_right (fun h ↦ Satisfies.cons_false (P := proposition X) (Or.imp_right (Satisfies.singleton_true (P := proposition X)) h)) (clause101 X))
 -- Retain the uniform rule signature, including topology instances for cardinality rules.
@@ -3142,11 +3142,11 @@ private theorem satisfies269 (X : Type u) [TopologicalSpace X] : Satisfies [(⟨
   Satisfies.cons_false (P := proposition X) (Or.imp_right (fun h ↦ Satisfies.cons_false (P := proposition X) (Or.imp_right (fun h ↦ Satisfies.cons_false (P := proposition X) (Or.imp_right (Satisfies.singleton_true (P := proposition X)) h)) h)) (clause269 X))
 -- Retain the uniform rule signature, including topology instances for cardinality rules.
 @[nolint unusedArguments]
-private theorem rule270 (X : Type u) [TopologicalSpace X] [PreconnectedSpace X] [TopologyByExample.LocallyArcConnectedSpace X] [T2Space X] :
-    TopologyByExample.ArcConnectedSpace X :=
-    TopologyByExample.arcConnectedSpace_of_preconnected_locallyArcConnected
-private theorem clause270 (X : Type u) [TopologicalSpace X] : ¬(PreconnectedSpace X) ∨ ¬(TopologyByExample.LocallyArcConnectedSpace X) ∨ ¬(T2Space X) ∨ (TopologyByExample.ArcConnectedSpace X) :=
-  (Classical.em (PreconnectedSpace X)).elim (fun h0 ↦ Or.inr ((Classical.em (TopologyByExample.LocallyArcConnectedSpace X)).elim (fun h1 ↦ Or.inr ((Classical.em (T2Space X)).elim (fun h2 ↦ Or.inr (@rule270 X ‹TopologicalSpace X› h0 h1 h2)) Or.inl)) Or.inl)) Or.inl
+private theorem rule270 (X : Type u) [TopologicalSpace X] [PreconnectedSpace X] [TopologyByExample.LocallyInjectivelyPathConnectedSpace X] [T2Space X] :
+    TopologyByExample.InjectivelyPathConnectedSpace X :=
+    TopologyByExample.injectivelyPathConnectedSpace_of_preconnected_locally
+private theorem clause270 (X : Type u) [TopologicalSpace X] : ¬(PreconnectedSpace X) ∨ ¬(TopologyByExample.LocallyInjectivelyPathConnectedSpace X) ∨ ¬(T2Space X) ∨ (TopologyByExample.InjectivelyPathConnectedSpace X) :=
+  (Classical.em (PreconnectedSpace X)).elim (fun h0 ↦ Or.inr ((Classical.em (TopologyByExample.LocallyInjectivelyPathConnectedSpace X)).elim (fun h1 ↦ Or.inr ((Classical.em (T2Space X)).elim (fun h2 ↦ Or.inr (@rule270 X ‹TopologicalSpace X› h0 h1 h2)) Or.inl)) Or.inl)) Or.inl
 private theorem satisfies270 (X : Type u) [TopologicalSpace X] : Satisfies [(⟨50, of_decide_eq_true rfl⟩, false), (⟨154, of_decide_eq_true rfl⟩, false), (⟨270, of_decide_eq_true rfl⟩, false), (⟨15, of_decide_eq_true rfl⟩, true)] (topologyRow X) :=
   Satisfies.cons_false (P := proposition X) (Or.imp_right (fun h ↦ Satisfies.cons_false (P := proposition X) (Or.imp_right (fun h ↦ Satisfies.cons_false (P := proposition X) (Or.imp_right (Satisfies.singleton_true (P := proposition X)) h)) h)) (clause270 X))
 -- Retain the uniform rule signature, including topology instances for cardinality rules.
@@ -3673,11 +3673,11 @@ private theorem satisfies328 (X : Type u) [TopologicalSpace X] : Satisfies [(⟨
   Satisfies.cons_false (P := proposition X) (Or.imp_right (Satisfies.singleton_true (P := proposition X)) (clause328 X))
 -- Retain the uniform rule signature, including topology instances for cardinality rules.
 @[nolint unusedArguments]
-private theorem rule329 (X : Type u) [TopologicalSpace X] [Countable X] [TopologyByExample.ArcConnectedSpace X] :
+private theorem rule329 (X : Type u) [TopologicalSpace X] [Countable X] [TopologyByExample.InjectivelyPathConnectedSpace X] :
     Subsingleton X :=
-    TopologyByExample.subsingleton_of_countable_of_arcConnectedSpace
-private theorem clause329 (X : Type u) [TopologicalSpace X] : ¬(Countable X) ∨ ¬(TopologyByExample.ArcConnectedSpace X) ∨ (Subsingleton X) :=
-  (Classical.em (Countable X)).elim (fun h0 ↦ Or.inr ((Classical.em (TopologyByExample.ArcConnectedSpace X)).elim (fun h1 ↦ Or.inr (@rule329 X ‹TopologicalSpace X› h0 h1)) Or.inl)) Or.inl
+    TopologyByExample.subsingleton_of_countable_of_injectivelyPathConnectedSpace
+private theorem clause329 (X : Type u) [TopologicalSpace X] : ¬(Countable X) ∨ ¬(TopologyByExample.InjectivelyPathConnectedSpace X) ∨ (Subsingleton X) :=
+  (Classical.em (Countable X)).elim (fun h0 ↦ Or.inr ((Classical.em (TopologyByExample.InjectivelyPathConnectedSpace X)).elim (fun h1 ↦ Or.inr (@rule329 X ‹TopologicalSpace X› h0 h1)) Or.inl)) Or.inl
 private theorem satisfies329 (X : Type u) [TopologicalSpace X] : Satisfies [(⟨70, of_decide_eq_true rfl⟩, false), (⟨15, of_decide_eq_true rfl⟩, false), (⟨265, of_decide_eq_true rfl⟩, true)] (topologyRow X) :=
   Satisfies.cons_false (P := proposition X) (Or.imp_right (fun h ↦ Satisfies.cons_false (P := proposition X) (Or.imp_right (Satisfies.singleton_true (P := proposition X)) h)) (clause329 X))
 -- Retain the uniform rule signature, including topology instances for cardinality rules.
@@ -5267,9 +5267,9 @@ private theorem satisfies505 (X : Type u) [TopologicalSpace X] : Satisfies [(⟨
 -- Retain the uniform rule signature, including topology instances for cardinality rules.
 @[nolint unusedArguments]
 private theorem rule506 (X : Type u) [TopologicalSpace X] [DiscreteTopology X] :
-    TopologyByExample.LocallyArcConnectedSpace X :=
+    TopologyByExample.LocallyInjectivelyPathConnectedSpace X :=
     inferInstance
-private theorem clause506 (X : Type u) [TopologicalSpace X] : ¬(DiscreteTopology X) ∨ (TopologyByExample.LocallyArcConnectedSpace X) :=
+private theorem clause506 (X : Type u) [TopologicalSpace X] : ¬(DiscreteTopology X) ∨ (TopologyByExample.LocallyInjectivelyPathConnectedSpace X) :=
   (Classical.em (DiscreteTopology X)).elim (fun h0 ↦ Or.inr (@rule506 X ‹TopologicalSpace X› h0)) Or.inl
 private theorem satisfies506 (X : Type u) [TopologicalSpace X] : Satisfies [(⟨83, of_decide_eq_true rfl⟩, false), (⟨154, of_decide_eq_true rfl⟩, true)] (topologyRow X) :=
   Satisfies.cons_false (P := proposition X) (Or.imp_right (Satisfies.singleton_true (P := proposition X)) (clause506 X))
@@ -5833,20 +5833,20 @@ private theorem satisfies568 (X : Type u) [TopologicalSpace X] : Satisfies [(⟨
   Satisfies.cons_false (P := proposition X) (Or.imp_right (fun h ↦ Satisfies.cons_false (P := proposition X) (Or.imp_right (Satisfies.singleton_true (P := proposition X)) h)) (clause568 X))
 -- Retain the uniform rule signature, including topology instances for cardinality rules.
 @[nolint unusedArguments]
-private theorem rule569 (X : Type u) [TopologicalSpace X] [TopologyByExample.EmbeddedArcs.Connected X] :
-    TopologyByExample.ArcConnectedSpace X :=
+private theorem rule569 (X : Type u) [TopologicalSpace X] [TopologyByExample.ArcConnectedSpace X] :
+    TopologyByExample.InjectivelyPathConnectedSpace X :=
     TopologyByExample.EmbeddedArcs.arc
-private theorem clause569 (X : Type u) [TopologicalSpace X] : ¬(TopologyByExample.EmbeddedArcs.Connected X) ∨ (TopologyByExample.ArcConnectedSpace X) :=
-  (Classical.em (TopologyByExample.EmbeddedArcs.Connected X)).elim (fun h0 ↦ Or.inr (@rule569 X ‹TopologicalSpace X› h0)) Or.inl
+private theorem clause569 (X : Type u) [TopologicalSpace X] : ¬(TopologyByExample.ArcConnectedSpace X) ∨ (TopologyByExample.InjectivelyPathConnectedSpace X) :=
+  (Classical.em (TopologyByExample.ArcConnectedSpace X)).elim (fun h0 ↦ Or.inr (@rule569 X ‹TopologicalSpace X› h0)) Or.inl
 private theorem satisfies569 (X : Type u) [TopologicalSpace X] : Satisfies [(⟨91, of_decide_eq_true rfl⟩, false), (⟨15, of_decide_eq_true rfl⟩, true)] (topologyRow X) :=
   Satisfies.cons_false (P := proposition X) (Or.imp_right (Satisfies.singleton_true (P := proposition X)) (clause569 X))
 -- Retain the uniform rule signature, including topology instances for cardinality rules.
 @[nolint unusedArguments]
-private theorem rule570 (X : Type u) [TopologicalSpace X] [TopologyByExample.EmbeddedArcs.Connected X] :
+private theorem rule570 (X : Type u) [TopologicalSpace X] [TopologyByExample.ArcConnectedSpace X] :
     T1Space X :=
     TopologyByExample.EmbeddedArcs.t1
-private theorem clause570 (X : Type u) [TopologicalSpace X] : ¬(TopologyByExample.EmbeddedArcs.Connected X) ∨ (T1Space X) :=
-  (Classical.em (TopologyByExample.EmbeddedArcs.Connected X)).elim (fun h0 ↦ Or.inr (@rule570 X ‹TopologicalSpace X› h0)) Or.inl
+private theorem clause570 (X : Type u) [TopologicalSpace X] : ¬(TopologyByExample.ArcConnectedSpace X) ∨ (T1Space X) :=
+  (Classical.em (TopologyByExample.ArcConnectedSpace X)).elim (fun h0 ↦ Or.inr (@rule570 X ‹TopologicalSpace X› h0)) Or.inl
 private theorem satisfies570 (X : Type u) [TopologicalSpace X] : Satisfies [(⟨91, of_decide_eq_true rfl⟩, false), (⟨269, of_decide_eq_true rfl⟩, true)] (topologyRow X) :=
   Satisfies.cons_false (P := proposition X) (Or.imp_right (Satisfies.singleton_true (P := proposition X)) (clause570 X))
 -- Retain the uniform rule signature, including topology instances for cardinality rules.
@@ -7103,18 +7103,18 @@ private theorem satisfies709 (X : Type u) [TopologicalSpace X] : Satisfies [(⟨
 -- Retain the uniform rule signature, including topology instances for cardinality rules.
 @[nolint unusedArguments]
 private theorem rule710 (X : Type u) [TopologicalSpace X] [T2Space X] [LocallyPathConnectedSpace X] :
-    TopologyByExample.LocallyArcConnectedSpace X :=
-    TopologyByExample.locallyArcConnectedSpace_of_t2_locallyPathConnected
-private theorem clause710 (X : Type u) [TopologicalSpace X] : ¬(T2Space X) ∨ ¬(LocallyPathConnectedSpace X) ∨ (TopologyByExample.LocallyArcConnectedSpace X) :=
+    TopologyByExample.LocallyInjectivelyPathConnectedSpace X :=
+    TopologyByExample.locallyInjectivelyPathConnectedSpace_of_t2_locallyPathConnected
+private theorem clause710 (X : Type u) [TopologicalSpace X] : ¬(T2Space X) ∨ ¬(LocallyPathConnectedSpace X) ∨ (TopologyByExample.LocallyInjectivelyPathConnectedSpace X) :=
   (Classical.em (T2Space X)).elim (fun h0 ↦ Or.inr ((Classical.em (LocallyPathConnectedSpace X)).elim (fun h1 ↦ Or.inr (@rule710 X ‹TopologicalSpace X› h0 h1)) Or.inl)) Or.inl
 private theorem satisfies710 (X : Type u) [TopologicalSpace X] : Satisfies [(⟨270, of_decide_eq_true rfl⟩, false), (⟨170, of_decide_eq_true rfl⟩, false), (⟨154, of_decide_eq_true rfl⟩, true)] (topologyRow X) :=
   Satisfies.cons_false (P := proposition X) (Or.imp_right (fun h ↦ Satisfies.cons_false (P := proposition X) (Or.imp_right (Satisfies.singleton_true (P := proposition X)) h)) (clause710 X))
 -- Retain the uniform rule signature, including topology instances for cardinality rules.
 @[nolint unusedArguments]
 private theorem rule711 (X : Type u) [TopologicalSpace X] [T2Space X] [TopologyByExample.PathPreconnectedSpace X] :
-    TopologyByExample.ArcConnectedSpace X :=
-    TopologyByExample.arcConnectedSpace_of_t2_pathPreconnected
-private theorem clause711 (X : Type u) [TopologicalSpace X] : ¬(T2Space X) ∨ ¬(TopologyByExample.PathPreconnectedSpace X) ∨ (TopologyByExample.ArcConnectedSpace X) :=
+    TopologyByExample.InjectivelyPathConnectedSpace X :=
+    TopologyByExample.injectivelyPathConnectedSpace_of_t2_pathPreconnected
+private theorem clause711 (X : Type u) [TopologicalSpace X] : ¬(T2Space X) ∨ ¬(TopologyByExample.PathPreconnectedSpace X) ∨ (TopologyByExample.InjectivelyPathConnectedSpace X) :=
   (Classical.em (T2Space X)).elim (fun h0 ↦ Or.inr ((Classical.em (TopologyByExample.PathPreconnectedSpace X)).elim (fun h1 ↦ Or.inr (@rule711 X ‹TopologicalSpace X› h0 h1)) Or.inl)) Or.inl
 private theorem satisfies711 (X : Type u) [TopologicalSpace X] : Satisfies [(⟨270, of_decide_eq_true rfl⟩, false), (⟨201, of_decide_eq_true rfl⟩, false), (⟨15, of_decide_eq_true rfl⟩, true)] (topologyRow X) :=
   Satisfies.cons_false (P := proposition X) (Or.imp_right (fun h ↦ Satisfies.cons_false (P := proposition X) (Or.imp_right (Satisfies.singleton_true (P := proposition X)) h)) (clause711 X))
@@ -7768,11 +7768,11 @@ private theorem satisfies783 (X : Type u) [TopologicalSpace X] : Satisfies [(⟨
   Satisfies.cons_false (P := proposition X) (Or.imp_right (fun h ↦ Satisfies.cons_false (P := proposition X) (Or.imp_right (Satisfies.singleton_true (P := proposition X)) h)) (clause783 X))
 -- Retain the uniform rule signature, including topology instances for cardinality rules.
 @[nolint unusedArguments]
-private theorem rule784 (X : Type u) [TopologicalSpace X] [IndiscreteTopology X] [TopologyByExample.ArcConnectedSpace X] :
-    TopologyByExample.LocallyArcConnectedSpace X :=
+private theorem rule784 (X : Type u) [TopologicalSpace X] [IndiscreteTopology X] [TopologyByExample.InjectivelyPathConnectedSpace X] :
+    TopologyByExample.LocallyInjectivelyPathConnectedSpace X :=
     TopologyByExample.ArcExampleCoverage.indiscrete_local_general
-private theorem clause784 (X : Type u) [TopologicalSpace X] : ¬(IndiscreteTopology X) ∨ ¬(TopologyByExample.ArcConnectedSpace X) ∨ (TopologyByExample.LocallyArcConnectedSpace X) :=
-  (Classical.em (IndiscreteTopology X)).elim (fun h0 ↦ Or.inr ((Classical.em (TopologyByExample.ArcConnectedSpace X)).elim (fun h1 ↦ Or.inr (@rule784 X ‹TopologicalSpace X› h0 h1)) Or.inl)) Or.inl
+private theorem clause784 (X : Type u) [TopologicalSpace X] : ¬(IndiscreteTopology X) ∨ ¬(TopologyByExample.InjectivelyPathConnectedSpace X) ∨ (TopologyByExample.LocallyInjectivelyPathConnectedSpace X) :=
+  (Classical.em (IndiscreteTopology X)).elim (fun h0 ↦ Or.inr ((Classical.em (TopologyByExample.InjectivelyPathConnectedSpace X)).elim (fun h1 ↦ Or.inr (@rule784 X ‹TopologicalSpace X› h0 h1)) Or.inl)) Or.inl
 private theorem satisfies784 (X : Type u) [TopologicalSpace X] : Satisfies [(⟨136, of_decide_eq_true rfl⟩, false), (⟨15, of_decide_eq_true rfl⟩, false), (⟨154, of_decide_eq_true rfl⟩, true)] (topologyRow X) :=
   Satisfies.cons_false (P := proposition X) (Or.imp_right (fun h ↦ Satisfies.cons_false (P := proposition X) (Or.imp_right (Satisfies.singleton_true (P := proposition X)) h)) (clause784 X))
 -- Retain the uniform rule signature, including topology instances for cardinality rules.
@@ -7912,11 +7912,11 @@ private theorem satisfies799 (X : Type u) [TopologicalSpace X] : Satisfies [(⟨
   Satisfies.cons_false (P := proposition X) (Or.imp_right (Satisfies.singleton_true (P := proposition X)) (clause799 X))
 -- Retain the uniform rule signature, including topology instances for cardinality rules.
 @[nolint unusedArguments]
-private theorem rule800 (X : Type u) [TopologicalSpace X] [IndiscreteTopology X] [TopologyByExample.LocallyArcConnectedSpace X] :
-    TopologyByExample.ArcConnectedSpace X :=
-    TopologyByExample.arcConnectedSpace_of_indiscrete_of_locallyArcConnectedSpace
-private theorem clause800 (X : Type u) [TopologicalSpace X] : ¬(IndiscreteTopology X) ∨ ¬(TopologyByExample.LocallyArcConnectedSpace X) ∨ (TopologyByExample.ArcConnectedSpace X) :=
-  (Classical.em (IndiscreteTopology X)).elim (fun h0 ↦ Or.inr ((Classical.em (TopologyByExample.LocallyArcConnectedSpace X)).elim (fun h1 ↦ Or.inr (@rule800 X ‹TopologicalSpace X› h0 h1)) Or.inl)) Or.inl
+private theorem rule800 (X : Type u) [TopologicalSpace X] [IndiscreteTopology X] [TopologyByExample.LocallyInjectivelyPathConnectedSpace X] :
+    TopologyByExample.InjectivelyPathConnectedSpace X :=
+    TopologyByExample.injectivelyPathConnectedSpace_of_indiscrete_of_locallyInjectivelyPathConnectedSpace
+private theorem clause800 (X : Type u) [TopologicalSpace X] : ¬(IndiscreteTopology X) ∨ ¬(TopologyByExample.LocallyInjectivelyPathConnectedSpace X) ∨ (TopologyByExample.InjectivelyPathConnectedSpace X) :=
+  (Classical.em (IndiscreteTopology X)).elim (fun h0 ↦ Or.inr ((Classical.em (TopologyByExample.LocallyInjectivelyPathConnectedSpace X)).elim (fun h1 ↦ Or.inr (@rule800 X ‹TopologicalSpace X› h0 h1)) Or.inl)) Or.inl
 private theorem satisfies800 (X : Type u) [TopologicalSpace X] : Satisfies [(⟨136, of_decide_eq_true rfl⟩, false), (⟨154, of_decide_eq_true rfl⟩, false), (⟨15, of_decide_eq_true rfl⟩, true)] (topologyRow X) :=
   Satisfies.cons_false (P := proposition X) (Or.imp_right (fun h ↦ Satisfies.cons_false (P := proposition X) (Or.imp_right (Satisfies.singleton_true (P := proposition X)) h)) (clause800 X))
 -- Retain the uniform rule signature, including topology instances for cardinality rules.
@@ -8623,47 +8623,47 @@ private theorem satisfies878 (X : Type u) [TopologicalSpace X] : Satisfies [(⟨
   Satisfies.cons_false (P := proposition X) (Or.imp_right (fun h ↦ Satisfies.cons_false (P := proposition X) (Or.imp_right (Satisfies.singleton_true (P := proposition X)) h)) (clause878 X))
 -- Retain the uniform rule signature, including topology instances for cardinality rules.
 @[nolint unusedArguments]
-private theorem rule879 (X : Type u) [TopologicalSpace X] [TopologyByExample.LocallyArcConnectedSpace X] :
+private theorem rule879 (X : Type u) [TopologicalSpace X] [TopologyByExample.LocallyInjectivelyPathConnectedSpace X] :
     LocallyPathConnectedSpace X :=
     inferInstance
-private theorem clause879 (X : Type u) [TopologicalSpace X] : ¬(TopologyByExample.LocallyArcConnectedSpace X) ∨ (LocallyPathConnectedSpace X) :=
-  (Classical.em (TopologyByExample.LocallyArcConnectedSpace X)).elim (fun h0 ↦ Or.inr (@rule879 X ‹TopologicalSpace X› h0)) Or.inl
+private theorem clause879 (X : Type u) [TopologicalSpace X] : ¬(TopologyByExample.LocallyInjectivelyPathConnectedSpace X) ∨ (LocallyPathConnectedSpace X) :=
+  (Classical.em (TopologyByExample.LocallyInjectivelyPathConnectedSpace X)).elim (fun h0 ↦ Or.inr (@rule879 X ‹TopologicalSpace X› h0)) Or.inl
 private theorem satisfies879 (X : Type u) [TopologicalSpace X] : Satisfies [(⟨154, of_decide_eq_true rfl⟩, false), (⟨170, of_decide_eq_true rfl⟩, true)] (topologyRow X) :=
   Satisfies.cons_false (P := proposition X) (Or.imp_right (Satisfies.singleton_true (P := proposition X)) (clause879 X))
 -- Retain the uniform rule signature, including topology instances for cardinality rules.
 @[nolint unusedArguments]
-private theorem rule880 (X : Type u) [TopologicalSpace X] [TopologyByExample.LocallyArcConnectedSpace X] (h2 : Cardinal.mk X < Cardinal.continuum) :
+private theorem rule880 (X : Type u) [TopologicalSpace X] [TopologyByExample.LocallyInjectivelyPathConnectedSpace X] (h2 : Cardinal.mk X < Cardinal.continuum) :
     DiscreteTopology X :=
-    TopologyByExample.discreteTopology_of_locallyArcConnectedSpace_of_cardinalityLessThanContinuum h2
-private theorem clause880 (X : Type u) [TopologicalSpace X] : ¬(TopologyByExample.LocallyArcConnectedSpace X) ∨ ¬(Cardinal.mk X < Cardinal.continuum) ∨ (DiscreteTopology X) :=
-  (Classical.em (TopologyByExample.LocallyArcConnectedSpace X)).elim (fun h0 ↦ Or.inr ((Classical.em (Cardinal.mk X < Cardinal.continuum)).elim (fun h1 ↦ Or.inr (@rule880 X ‹TopologicalSpace X› h0 h1)) Or.inl)) Or.inl
+    TopologyByExample.discreteTopology_of_locallyInjectivelyPathConnectedSpace_of_cardinalityLessThanContinuum h2
+private theorem clause880 (X : Type u) [TopologicalSpace X] : ¬(TopologyByExample.LocallyInjectivelyPathConnectedSpace X) ∨ ¬(Cardinal.mk X < Cardinal.continuum) ∨ (DiscreteTopology X) :=
+  (Classical.em (TopologyByExample.LocallyInjectivelyPathConnectedSpace X)).elim (fun h0 ↦ Or.inr ((Classical.em (Cardinal.mk X < Cardinal.continuum)).elim (fun h1 ↦ Or.inr (@rule880 X ‹TopologicalSpace X› h0 h1)) Or.inl)) Or.inl
 private theorem satisfies880 (X : Type u) [TopologicalSpace X] : Satisfies [(⟨154, of_decide_eq_true rfl⟩, false), (⟨33, of_decide_eq_true rfl⟩, false), (⟨83, of_decide_eq_true rfl⟩, true)] (topologyRow X) :=
   Satisfies.cons_false (P := proposition X) (Or.imp_right (fun h ↦ Satisfies.cons_false (P := proposition X) (Or.imp_right (Satisfies.singleton_true (P := proposition X)) h)) (clause880 X))
 -- Retain the uniform rule signature, including topology instances for cardinality rules.
 @[nolint unusedArguments]
-private theorem rule881 (X : Type u) [TopologicalSpace X] [TopologyByExample.LocallyArcConnectedSpace X] (h2 : ∃ o : LinearOrder X, @OrderTopology X _ o.toPreorder) :
+private theorem rule881 (X : Type u) [TopologicalSpace X] [TopologyByExample.LocallyInjectivelyPathConnectedSpace X] (h2 : ∃ o : LinearOrder X, @OrderTopology X _ o.toPreorder) :
     FirstCountableTopology X :=
-    by obtain ⟨o, h⟩ := h2; have : OrderTopology X := h; exact TopologyByExample.firstCountableTopology_of_locallyArcConnected_orderTopology
-private theorem clause881 (X : Type u) [TopologicalSpace X] : ¬(TopologyByExample.LocallyArcConnectedSpace X) ∨ ¬(∃ o : LinearOrder X, @OrderTopology X _ o.toPreorder) ∨ (FirstCountableTopology X) :=
-  (Classical.em (TopologyByExample.LocallyArcConnectedSpace X)).elim (fun h0 ↦ Or.inr ((Classical.em (∃ o : LinearOrder X, @OrderTopology X _ o.toPreorder)).elim (fun h1 ↦ Or.inr (@rule881 X ‹TopologicalSpace X› h0 h1)) Or.inl)) Or.inl
+    by obtain ⟨o, h⟩ := h2; have : OrderTopology X := h; exact TopologyByExample.firstCountableTopology_of_locallyInjectivelyPathConnected_orderTopology
+private theorem clause881 (X : Type u) [TopologicalSpace X] : ¬(TopologyByExample.LocallyInjectivelyPathConnectedSpace X) ∨ ¬(∃ o : LinearOrder X, @OrderTopology X _ o.toPreorder) ∨ (FirstCountableTopology X) :=
+  (Classical.em (TopologyByExample.LocallyInjectivelyPathConnectedSpace X)).elim (fun h0 ↦ Or.inr ((Classical.em (∃ o : LinearOrder X, @OrderTopology X _ o.toPreorder)).elim (fun h1 ↦ Or.inr (@rule881 X ‹TopologicalSpace X› h0 h1)) Or.inl)) Or.inl
 private theorem satisfies881 (X : Type u) [TopologicalSpace X] : Satisfies [(⟨154, of_decide_eq_true rfl⟩, false), (⟨153, of_decide_eq_true rfl⟩, false), (⟨106, of_decide_eq_true rfl⟩, true)] (topologyRow X) :=
   Satisfies.cons_false (P := proposition X) (Or.imp_right (fun h ↦ Satisfies.cons_false (P := proposition X) (Or.imp_right (Satisfies.singleton_true (P := proposition X)) h)) (clause881 X))
 -- Retain the uniform rule signature, including topology instances for cardinality rules.
 @[nolint unusedArguments]
-private theorem rule882 (X : Type u) [TopologicalSpace X] [TopologyByExample.LocallyArcConnectedSpace X] [TopologyByExample.ScatteredSpace X] :
+private theorem rule882 (X : Type u) [TopologicalSpace X] [TopologyByExample.LocallyInjectivelyPathConnectedSpace X] [TopologyByExample.ScatteredSpace X] :
     DiscreteTopology X :=
-    TopologyByExample.discreteTopology_of_locallyArcConnectedSpace_of_scatteredSpace
-private theorem clause882 (X : Type u) [TopologicalSpace X] : ¬(TopologyByExample.LocallyArcConnectedSpace X) ∨ ¬(TopologyByExample.ScatteredSpace X) ∨ (DiscreteTopology X) :=
-  (Classical.em (TopologyByExample.LocallyArcConnectedSpace X)).elim (fun h0 ↦ Or.inr ((Classical.em (TopologyByExample.ScatteredSpace X)).elim (fun h1 ↦ Or.inr (@rule882 X ‹TopologicalSpace X› h0 h1)) Or.inl)) Or.inl
+    TopologyByExample.discreteTopology_of_locallyInjectivelyPathConnectedSpace_of_scatteredSpace
+private theorem clause882 (X : Type u) [TopologicalSpace X] : ¬(TopologyByExample.LocallyInjectivelyPathConnectedSpace X) ∨ ¬(TopologyByExample.ScatteredSpace X) ∨ (DiscreteTopology X) :=
+  (Classical.em (TopologyByExample.LocallyInjectivelyPathConnectedSpace X)).elim (fun h0 ↦ Or.inr ((Classical.em (TopologyByExample.ScatteredSpace X)).elim (fun h1 ↦ Or.inr (@rule882 X ‹TopologicalSpace X› h0 h1)) Or.inl)) Or.inl
 private theorem satisfies882 (X : Type u) [TopologicalSpace X] : Satisfies [(⟨154, of_decide_eq_true rfl⟩, false), (⟨222, of_decide_eq_true rfl⟩, false), (⟨83, of_decide_eq_true rfl⟩, true)] (topologyRow X) :=
   Satisfies.cons_false (P := proposition X) (Or.imp_right (fun h ↦ Satisfies.cons_false (P := proposition X) (Or.imp_right (Satisfies.singleton_true (P := proposition X)) h)) (clause882 X))
 -- Retain the uniform rule signature, including topology instances for cardinality rules.
 @[nolint unusedArguments]
-private theorem rule883 (X : Type u) [TopologicalSpace X] [TopologyByExample.LocallyArcConnectedSpace X] [T2Space X] :
-    TopologyByExample.EmbeddedArcs.Local X :=
+private theorem rule883 (X : Type u) [TopologicalSpace X] [TopologyByExample.LocallyInjectivelyPathConnectedSpace X] [T2Space X] :
+    TopologyByExample.LocallyArcConnectedSpace X :=
     TopologyByExample.EmbeddedArcs.of_local_arc
-private theorem clause883 (X : Type u) [TopologicalSpace X] : ¬(TopologyByExample.LocallyArcConnectedSpace X) ∨ ¬(T2Space X) ∨ (TopologyByExample.EmbeddedArcs.Local X) :=
-  (Classical.em (TopologyByExample.LocallyArcConnectedSpace X)).elim (fun h0 ↦ Or.inr ((Classical.em (T2Space X)).elim (fun h1 ↦ Or.inr (@rule883 X ‹TopologicalSpace X› h0 h1)) Or.inl)) Or.inl
+private theorem clause883 (X : Type u) [TopologicalSpace X] : ¬(TopologyByExample.LocallyInjectivelyPathConnectedSpace X) ∨ ¬(T2Space X) ∨ (TopologyByExample.LocallyArcConnectedSpace X) :=
+  (Classical.em (TopologyByExample.LocallyInjectivelyPathConnectedSpace X)).elim (fun h0 ↦ Or.inr ((Classical.em (T2Space X)).elim (fun h1 ↦ Or.inr (@rule883 X ‹TopologicalSpace X› h0 h1)) Or.inl)) Or.inl
 private theorem satisfies883 (X : Type u) [TopologicalSpace X] : Satisfies [(⟨154, of_decide_eq_true rfl⟩, false), (⟨270, of_decide_eq_true rfl⟩, false), (⟨159, of_decide_eq_true rfl⟩, true)] (topologyRow X) :=
   Satisfies.cons_false (P := proposition X) (Or.imp_right (fun h ↦ Satisfies.cons_false (P := proposition X) (Or.imp_right (Satisfies.singleton_true (P := proposition X)) h)) (clause883 X))
 -- Retain the uniform rule signature, including topology instances for cardinality rules.
@@ -8956,20 +8956,20 @@ private theorem satisfies915 (X : Type u) [TopologicalSpace X] : Satisfies [(⟨
   Satisfies.cons_false (P := proposition X) (Or.imp_right (fun h ↦ Satisfies.cons_false (P := proposition X) (Or.imp_right (Satisfies.singleton_true (P := proposition X)) h)) (clause915 X))
 -- Retain the uniform rule signature, including topology instances for cardinality rules.
 @[nolint unusedArguments]
-private theorem rule916 (X : Type u) [TopologicalSpace X] [TopologyByExample.EmbeddedArcs.Local X] :
-    TopologyByExample.LocallyArcConnectedSpace X :=
+private theorem rule916 (X : Type u) [TopologicalSpace X] [TopologyByExample.LocallyArcConnectedSpace X] :
+    TopologyByExample.LocallyInjectivelyPathConnectedSpace X :=
     TopologyByExample.EmbeddedArcs.local_arc
-private theorem clause916 (X : Type u) [TopologicalSpace X] : ¬(TopologyByExample.EmbeddedArcs.Local X) ∨ (TopologyByExample.LocallyArcConnectedSpace X) :=
-  (Classical.em (TopologyByExample.EmbeddedArcs.Local X)).elim (fun h0 ↦ Or.inr (@rule916 X ‹TopologicalSpace X› h0)) Or.inl
+private theorem clause916 (X : Type u) [TopologicalSpace X] : ¬(TopologyByExample.LocallyArcConnectedSpace X) ∨ (TopologyByExample.LocallyInjectivelyPathConnectedSpace X) :=
+  (Classical.em (TopologyByExample.LocallyArcConnectedSpace X)).elim (fun h0 ↦ Or.inr (@rule916 X ‹TopologicalSpace X› h0)) Or.inl
 private theorem satisfies916 (X : Type u) [TopologicalSpace X] : Satisfies [(⟨159, of_decide_eq_true rfl⟩, false), (⟨154, of_decide_eq_true rfl⟩, true)] (topologyRow X) :=
   Satisfies.cons_false (P := proposition X) (Or.imp_right (Satisfies.singleton_true (P := proposition X)) (clause916 X))
 -- Retain the uniform rule signature, including topology instances for cardinality rules.
 @[nolint unusedArguments]
-private theorem rule917 (X : Type u) [TopologicalSpace X] [TopologyByExample.EmbeddedArcs.Local X] :
+private theorem rule917 (X : Type u) [TopologicalSpace X] [TopologyByExample.LocallyArcConnectedSpace X] :
     T1Space X :=
     TopologyByExample.EmbeddedArcs.local_t1
-private theorem clause917 (X : Type u) [TopologicalSpace X] : ¬(TopologyByExample.EmbeddedArcs.Local X) ∨ (T1Space X) :=
-  (Classical.em (TopologyByExample.EmbeddedArcs.Local X)).elim (fun h0 ↦ Or.inr (@rule917 X ‹TopologicalSpace X› h0)) Or.inl
+private theorem clause917 (X : Type u) [TopologicalSpace X] : ¬(TopologyByExample.LocallyArcConnectedSpace X) ∨ (T1Space X) :=
+  (Classical.em (TopologyByExample.LocallyArcConnectedSpace X)).elim (fun h0 ↦ Or.inr (@rule917 X ‹TopologicalSpace X› h0)) Or.inl
 private theorem satisfies917 (X : Type u) [TopologicalSpace X] : Satisfies [(⟨159, of_decide_eq_true rfl⟩, false), (⟨269, of_decide_eq_true rfl⟩, true)] (topologyRow X) :=
   Satisfies.cons_false (P := proposition X) (Or.imp_right (Satisfies.singleton_true (P := proposition X)) (clause917 X))
 -- Retain the uniform rule signature, including topology instances for cardinality rules.
@@ -9874,11 +9874,11 @@ private theorem satisfies1017 (X : Type u) [TopologicalSpace X] : Satisfies [(�
   Satisfies.cons_false (P := proposition X) (Or.imp_right (fun h ↦ Satisfies.cons_false (P := proposition X) (Or.imp_right (fun h ↦ Satisfies.cons_false (P := proposition X) (Or.imp_right (Satisfies.singleton_true (P := proposition X)) h)) h)) (clause1017 X))
 -- Retain the uniform rule signature, including topology instances for cardinality rules.
 @[nolint unusedArguments]
-private theorem rule1018 (X : Type u) [TopologicalSpace X] [NormalSpace X] [PreconnectedSpace X] [TopologyByExample.LocallyArcConnectedSpace X] :
-    TopologyByExample.ArcConnectedSpace X :=
-    TopologyByExample.arcConnectedSpace_of_normal_preconnected_locallyArcConnected
-private theorem clause1018 (X : Type u) [TopologicalSpace X] : ¬(NormalSpace X) ∨ ¬(PreconnectedSpace X) ∨ ¬(TopologyByExample.LocallyArcConnectedSpace X) ∨ (TopologyByExample.ArcConnectedSpace X) :=
-  (Classical.em (NormalSpace X)).elim (fun h0 ↦ Or.inr ((Classical.em (PreconnectedSpace X)).elim (fun h1 ↦ Or.inr ((Classical.em (TopologyByExample.LocallyArcConnectedSpace X)).elim (fun h2 ↦ Or.inr (@rule1018 X ‹TopologicalSpace X› h0 h1 h2)) Or.inl)) Or.inl)) Or.inl
+private theorem rule1018 (X : Type u) [TopologicalSpace X] [NormalSpace X] [PreconnectedSpace X] [TopologyByExample.LocallyInjectivelyPathConnectedSpace X] :
+    TopologyByExample.InjectivelyPathConnectedSpace X :=
+    TopologyByExample.injectivelyPathConnectedSpace_of_normal_preconnected_locally
+private theorem clause1018 (X : Type u) [TopologicalSpace X] : ¬(NormalSpace X) ∨ ¬(PreconnectedSpace X) ∨ ¬(TopologyByExample.LocallyInjectivelyPathConnectedSpace X) ∨ (TopologyByExample.InjectivelyPathConnectedSpace X) :=
+  (Classical.em (NormalSpace X)).elim (fun h0 ↦ Or.inr ((Classical.em (PreconnectedSpace X)).elim (fun h1 ↦ Or.inr ((Classical.em (TopologyByExample.LocallyInjectivelyPathConnectedSpace X)).elim (fun h2 ↦ Or.inr (@rule1018 X ‹TopologicalSpace X› h0 h1 h2)) Or.inl)) Or.inl)) Or.inl
 private theorem satisfies1018 (X : Type u) [TopologicalSpace X] : Satisfies [(⟨187, of_decide_eq_true rfl⟩, false), (⟨50, of_decide_eq_true rfl⟩, false), (⟨154, of_decide_eq_true rfl⟩, false), (⟨15, of_decide_eq_true rfl⟩, true)] (topologyRow X) :=
   Satisfies.cons_false (P := proposition X) (Or.imp_right (fun h ↦ Satisfies.cons_false (P := proposition X) (Or.imp_right (fun h ↦ Satisfies.cons_false (P := proposition X) (Or.imp_right (Satisfies.singleton_true (P := proposition X)) h)) h)) (clause1018 X))
 -- Retain the uniform rule signature, including topology instances for cardinality rules.
@@ -11063,9 +11063,9 @@ private theorem satisfies1149 (X : Type u) [TopologicalSpace X] : Satisfies [(�
 -- Retain the uniform rule signature, including topology instances for cardinality rules.
 @[nolint unusedArguments]
 private theorem rule1150 (X : Type u) [TopologicalSpace X] [TopologyByExample.RealVectorTopologySpace X] :
-    TopologyByExample.ArcConnectedSpace X :=
-    TopologyByExample.arcConnected_of_vector
-private theorem clause1150 (X : Type u) [TopologicalSpace X] : ¬(TopologyByExample.RealVectorTopologySpace X) ∨ (TopologyByExample.ArcConnectedSpace X) :=
+    TopologyByExample.InjectivelyPathConnectedSpace X :=
+    TopologyByExample.injectivelyPathConnected_of_vector
+private theorem clause1150 (X : Type u) [TopologicalSpace X] : ¬(TopologyByExample.RealVectorTopologySpace X) ∨ (TopologyByExample.InjectivelyPathConnectedSpace X) :=
   (Classical.em (TopologyByExample.RealVectorTopologySpace X)).elim (fun h0 ↦ Or.inr (@rule1150 X ‹TopologicalSpace X› h0)) Or.inl
 private theorem satisfies1150 (X : Type u) [TopologicalSpace X] : Satisfies [(⟨216, of_decide_eq_true rfl⟩, false), (⟨15, of_decide_eq_true rfl⟩, true)] (topologyRow X) :=
   Satisfies.cons_false (P := proposition X) (Or.imp_right (Satisfies.singleton_true (P := proposition X)) (clause1150 X))
@@ -11305,11 +11305,11 @@ private theorem satisfies1176 (X : Type u) [TopologicalSpace X] : Satisfies [(�
   Satisfies.cons_false (P := proposition X) (Or.imp_right (fun h ↦ Satisfies.cons_false (P := proposition X) (Or.imp_right (Satisfies.singleton_true (P := proposition X)) h)) (clause1176 X))
 -- Retain the uniform rule signature, including topology instances for cardinality rules.
 @[nolint unusedArguments]
-private theorem rule1177 (X : Type u) [TopologicalSpace X] [RegularSpace X] [TopologyByExample.PathPreconnectedSpace X] [TopologyByExample.LocallyArcConnectedSpace X] :
-    TopologyByExample.ArcConnectedSpace X :=
-    TopologyByExample.arcConnectedSpace_of_regular_pathPreconnected_locallyArcConnected
-private theorem clause1177 (X : Type u) [TopologicalSpace X] : ¬(RegularSpace X) ∨ ¬(TopologyByExample.PathPreconnectedSpace X) ∨ ¬(TopologyByExample.LocallyArcConnectedSpace X) ∨ (TopologyByExample.ArcConnectedSpace X) :=
-  (Classical.em (RegularSpace X)).elim (fun h0 ↦ Or.inr ((Classical.em (TopologyByExample.PathPreconnectedSpace X)).elim (fun h1 ↦ Or.inr ((Classical.em (TopologyByExample.LocallyArcConnectedSpace X)).elim (fun h2 ↦ Or.inr (@rule1177 X ‹TopologicalSpace X› h0 h1 h2)) Or.inl)) Or.inl)) Or.inl
+private theorem rule1177 (X : Type u) [TopologicalSpace X] [RegularSpace X] [TopologyByExample.PathPreconnectedSpace X] [TopologyByExample.LocallyInjectivelyPathConnectedSpace X] :
+    TopologyByExample.InjectivelyPathConnectedSpace X :=
+    TopologyByExample.injectivelyPathConnectedSpace_of_regular_pathPreconnected_locally
+private theorem clause1177 (X : Type u) [TopologicalSpace X] : ¬(RegularSpace X) ∨ ¬(TopologyByExample.PathPreconnectedSpace X) ∨ ¬(TopologyByExample.LocallyInjectivelyPathConnectedSpace X) ∨ (TopologyByExample.InjectivelyPathConnectedSpace X) :=
+  (Classical.em (RegularSpace X)).elim (fun h0 ↦ Or.inr ((Classical.em (TopologyByExample.PathPreconnectedSpace X)).elim (fun h1 ↦ Or.inr ((Classical.em (TopologyByExample.LocallyInjectivelyPathConnectedSpace X)).elim (fun h2 ↦ Or.inr (@rule1177 X ‹TopologicalSpace X› h0 h1 h2)) Or.inl)) Or.inl)) Or.inl
 private theorem satisfies1177 (X : Type u) [TopologicalSpace X] : Satisfies [(⟨219, of_decide_eq_true rfl⟩, false), (⟨201, of_decide_eq_true rfl⟩, false), (⟨154, of_decide_eq_true rfl⟩, false), (⟨15, of_decide_eq_true rfl⟩, true)] (topologyRow X) :=
   Satisfies.cons_false (P := proposition X) (Or.imp_right (fun h ↦ Satisfies.cons_false (P := proposition X) (Or.imp_right (fun h ↦ Satisfies.cons_false (P := proposition X) (Or.imp_right (Satisfies.singleton_true (P := proposition X)) h)) h)) (clause1177 X))
 -- Retain the uniform rule signature, including topology instances for cardinality rules.
@@ -13349,9 +13349,9 @@ private theorem satisfies1403 (X : Type u) [TopologicalSpace X] : Satisfies [(�
 -- Retain the uniform rule signature, including topology instances for cardinality rules.
 @[nolint unusedArguments]
 private theorem rule1404 (X : Type u) [TopologicalSpace X] [Subsingleton X] :
-    TopologyByExample.ArcConnectedSpace X :=
+    TopologyByExample.InjectivelyPathConnectedSpace X :=
     inferInstance
-private theorem clause1404 (X : Type u) [TopologicalSpace X] : ¬(Subsingleton X) ∨ (TopologyByExample.ArcConnectedSpace X) :=
+private theorem clause1404 (X : Type u) [TopologicalSpace X] : ¬(Subsingleton X) ∨ (TopologyByExample.InjectivelyPathConnectedSpace X) :=
   (Classical.em (Subsingleton X)).elim (fun h0 ↦ Or.inr (@rule1404 X ‹TopologicalSpace X› h0)) Or.inl
 private theorem satisfies1404 (X : Type u) [TopologicalSpace X] : Satisfies [(⟨265, of_decide_eq_true rfl⟩, false), (⟨15, of_decide_eq_true rfl⟩, true)] (topologyRow X) :=
   Satisfies.cons_false (P := proposition X) (Or.imp_right (Satisfies.singleton_true (P := proposition X)) (clause1404 X))
@@ -14464,11 +14464,11 @@ private theorem satisfies1527 (X : Type u) [TopologicalSpace X] : Satisfies [(�
   Satisfies.cons_false (P := proposition X) (Or.imp_right (Satisfies.singleton_true (P := proposition X)) (clause1527 X))
 -- Retain the uniform rule signature, including topology instances for cardinality rules.
 @[nolint unusedArguments]
-private theorem rule1528 (X : Type u) [TopologicalSpace X] [TopologyByExample.UltraconnectedSpace X] [TopologyByExample.LocallyArcConnectedSpace X] :
-    TopologyByExample.ArcConnectedSpace X :=
-    TopologyByExample.arcConnectedSpace_of_ultraconnected_locallyArcConnected
-private theorem clause1528 (X : Type u) [TopologicalSpace X] : ¬(TopologyByExample.UltraconnectedSpace X) ∨ ¬(TopologyByExample.LocallyArcConnectedSpace X) ∨ (TopologyByExample.ArcConnectedSpace X) :=
-  (Classical.em (TopologyByExample.UltraconnectedSpace X)).elim (fun h0 ↦ Or.inr ((Classical.em (TopologyByExample.LocallyArcConnectedSpace X)).elim (fun h1 ↦ Or.inr (@rule1528 X ‹TopologicalSpace X› h0 h1)) Or.inl)) Or.inl
+private theorem rule1528 (X : Type u) [TopologicalSpace X] [TopologyByExample.UltraconnectedSpace X] [TopologyByExample.LocallyInjectivelyPathConnectedSpace X] :
+    TopologyByExample.InjectivelyPathConnectedSpace X :=
+    TopologyByExample.injectivelyPathConnectedSpace_of_ultraconnected_locally
+private theorem clause1528 (X : Type u) [TopologicalSpace X] : ¬(TopologyByExample.UltraconnectedSpace X) ∨ ¬(TopologyByExample.LocallyInjectivelyPathConnectedSpace X) ∨ (TopologyByExample.InjectivelyPathConnectedSpace X) :=
+  (Classical.em (TopologyByExample.UltraconnectedSpace X)).elim (fun h0 ↦ Or.inr ((Classical.em (TopologyByExample.LocallyInjectivelyPathConnectedSpace X)).elim (fun h1 ↦ Or.inr (@rule1528 X ‹TopologicalSpace X› h0 h1)) Or.inl)) Or.inl
 private theorem satisfies1528 (X : Type u) [TopologicalSpace X] : Satisfies [(⟨282, of_decide_eq_true rfl⟩, false), (⟨154, of_decide_eq_true rfl⟩, false), (⟨15, of_decide_eq_true rfl⟩, true)] (topologyRow X) :=
   Satisfies.cons_false (P := proposition X) (Or.imp_right (fun h ↦ Satisfies.cons_false (P := proposition X) (Or.imp_right (Satisfies.singleton_true (P := proposition X)) h)) (clause1528 X))
 -- Retain the uniform rule signature, including topology instances for cardinality rules.
@@ -15734,25 +15734,25 @@ private theorem satisfies1608 (X : Type u) [TopologicalSpace X] : Satisfies [(�
 -- Retain the uniform rule signature, including topology instances for cardinality rules.
 @[nolint unusedArguments]
 private theorem rule1609 (X : Type u) [TopologicalSpace X] [Subsingleton X] :
-    TopologyByExample.ArcConnectedSpace X := by
-  have s1 : TopologyByExample.ArcConnectedSpace Empty := by
+    TopologyByExample.InjectivelyPathConnectedSpace X := by
+  have s1 : TopologyByExample.InjectivelyPathConnectedSpace Empty := by
     have v_subsingleton : Subsingleton Empty := inferInstance
-    have i_1 : (Subsingleton Empty) → TopologyByExample.ArcConnectedSpace Empty := by
+    have i_1 : (Subsingleton Empty) → TopologyByExample.InjectivelyPathConnectedSpace Empty := by
       intro h1
-      exact (inferInstance : TopologyByExample.ArcConnectedSpace Empty)
-    have v_arc_connected : TopologyByExample.ArcConnectedSpace Empty := (i_1 v_subsingleton)
+      exact (inferInstance : TopologyByExample.InjectivelyPathConnectedSpace Empty)
+    have v_arc_connected : TopologyByExample.InjectivelyPathConnectedSpace Empty := (i_1 v_subsingleton)
     exact v_arc_connected
-  have s2 : TopologyByExample.ArcConnectedSpace Unit := by
+  have s2 : TopologyByExample.InjectivelyPathConnectedSpace Unit := by
     have v_subsingleton : Subsingleton Unit := inferInstance
-    have i_1 : (Subsingleton Unit) → TopologyByExample.ArcConnectedSpace Unit := by
+    have i_1 : (Subsingleton Unit) → TopologyByExample.InjectivelyPathConnectedSpace Unit := by
       intro h1
-      exact (inferInstance : TopologyByExample.ArcConnectedSpace Unit)
-    have v_arc_connected : TopologyByExample.ArcConnectedSpace Unit := (i_1 v_subsingleton)
+      exact (inferInstance : TopologyByExample.InjectivelyPathConnectedSpace Unit)
+    have v_arc_connected : TopologyByExample.InjectivelyPathConnectedSpace Unit := (i_1 v_subsingleton)
     exact v_arc_connected
   rcases TopologyByExample.nonempty_homeomorph_empty_or_unit_of_subsingleton (X := X) with h | h
-  · exact (TopologyByExample.Homeomorph.arcConnectedSpace_iff h.some).2 s1
-  · exact (TopologyByExample.Homeomorph.arcConnectedSpace_iff h.some).2 s2
-private theorem clause1609 (X : Type u) [TopologicalSpace X] : ¬(Subsingleton X) ∨ (TopologyByExample.ArcConnectedSpace X) :=
+  · exact (TopologyByExample.Homeomorph.injectivelyPathConnectedSpace_iff h.some).2 s1
+  · exact (TopologyByExample.Homeomorph.injectivelyPathConnectedSpace_iff h.some).2 s2
+private theorem clause1609 (X : Type u) [TopologicalSpace X] : ¬(Subsingleton X) ∨ (TopologyByExample.InjectivelyPathConnectedSpace X) :=
   (Classical.em (Subsingleton X)).elim (fun h0 ↦ Or.inr (@rule1609 X ‹TopologicalSpace X› h0)) Or.inl
 private theorem satisfies1609 (X : Type u) [TopologicalSpace X] : Satisfies [(⟨265, of_decide_eq_true rfl⟩, false), (⟨15, of_decide_eq_true rfl⟩, true)] (topologyRow X) :=
   Satisfies.cons_false (P := proposition X) (Or.imp_right (Satisfies.singleton_true (P := proposition X)) (clause1609 X))
@@ -18543,43 +18543,43 @@ private theorem satisfies1680 (X : Type u) [TopologicalSpace X] : Satisfies [(�
 -- Retain the uniform rule signature, including topology instances for cardinality rules.
 @[nolint unusedArguments]
 private theorem rule1681 (X : Type u) [TopologicalSpace X] [Subsingleton X] :
-    TopologyByExample.EmbeddedArcs.Connected X := by
-  have s1 : TopologyByExample.EmbeddedArcs.Connected Empty := by
+    TopologyByExample.ArcConnectedSpace X := by
+  have s1 : TopologyByExample.ArcConnectedSpace Empty := by
     have v_subsingleton : Subsingleton Empty := inferInstance
-    have i_1 : (Subsingleton Empty) → TopologyByExample.ArcConnectedSpace Empty := by
+    have i_1 : (Subsingleton Empty) → TopologyByExample.InjectivelyPathConnectedSpace Empty := by
       intro h1
-      exact (inferInstance : TopologyByExample.ArcConnectedSpace Empty)
-    have v_arc_connected : TopologyByExample.ArcConnectedSpace Empty := (i_1 v_subsingleton)
+      exact (inferInstance : TopologyByExample.InjectivelyPathConnectedSpace Empty)
+    have v_arc_connected : TopologyByExample.InjectivelyPathConnectedSpace Empty := (i_1 v_subsingleton)
     have v_cw_complex : TopologyByExample.CWComplexSpace Empty := TopologyByExample.empty_cwComplexSpace
     have i_2 : (TopologyByExample.CWComplexSpace Empty) → T2Space Empty := by
       intro h1
       exact (TopologyByExample.CWComplexes.cw_t2 : T2Space Empty)
     have v_t2 : T2Space Empty := (i_2 v_cw_complex)
-    have i_3 : (TopologyByExample.ArcConnectedSpace Empty) → (T2Space Empty) → TopologyByExample.EmbeddedArcs.Connected Empty := by
+    have i_3 : (TopologyByExample.InjectivelyPathConnectedSpace Empty) → (T2Space Empty) → TopologyByExample.ArcConnectedSpace Empty := by
       intro h1 h2
-      exact (TopologyByExample.EmbeddedArcs.of_arc : TopologyByExample.EmbeddedArcs.Connected Empty)
-    have v_embedded_arc_connected : TopologyByExample.EmbeddedArcs.Connected Empty := (i_3 v_arc_connected v_t2)
+      exact (TopologyByExample.EmbeddedArcs.of_arc : TopologyByExample.ArcConnectedSpace Empty)
+    have v_embedded_arc_connected : TopologyByExample.ArcConnectedSpace Empty := (i_3 v_arc_connected v_t2)
     exact v_embedded_arc_connected
-  have s2 : TopologyByExample.EmbeddedArcs.Connected Unit := by
+  have s2 : TopologyByExample.ArcConnectedSpace Unit := by
     have v_subsingleton : Subsingleton Unit := inferInstance
-    have i_1 : (Subsingleton Unit) → TopologyByExample.ArcConnectedSpace Unit := by
+    have i_1 : (Subsingleton Unit) → TopologyByExample.InjectivelyPathConnectedSpace Unit := by
       intro h1
-      exact (inferInstance : TopologyByExample.ArcConnectedSpace Unit)
-    have v_arc_connected : TopologyByExample.ArcConnectedSpace Unit := (i_1 v_subsingleton)
+      exact (inferInstance : TopologyByExample.InjectivelyPathConnectedSpace Unit)
+    have v_arc_connected : TopologyByExample.InjectivelyPathConnectedSpace Unit := (i_1 v_subsingleton)
     have v_cw_complex : TopologyByExample.CWComplexSpace Unit := TopologyByExample.CWManifolds.unit_cwComplexSpace
     have i_2 : (TopologyByExample.CWComplexSpace Unit) → T2Space Unit := by
       intro h1
       exact (TopologyByExample.CWComplexes.cw_t2 : T2Space Unit)
     have v_t2 : T2Space Unit := (i_2 v_cw_complex)
-    have i_3 : (TopologyByExample.ArcConnectedSpace Unit) → (T2Space Unit) → TopologyByExample.EmbeddedArcs.Connected Unit := by
+    have i_3 : (TopologyByExample.InjectivelyPathConnectedSpace Unit) → (T2Space Unit) → TopologyByExample.ArcConnectedSpace Unit := by
       intro h1 h2
-      exact (TopologyByExample.EmbeddedArcs.of_arc : TopologyByExample.EmbeddedArcs.Connected Unit)
-    have v_embedded_arc_connected : TopologyByExample.EmbeddedArcs.Connected Unit := (i_3 v_arc_connected v_t2)
+      exact (TopologyByExample.EmbeddedArcs.of_arc : TopologyByExample.ArcConnectedSpace Unit)
+    have v_embedded_arc_connected : TopologyByExample.ArcConnectedSpace Unit := (i_3 v_arc_connected v_t2)
     exact v_embedded_arc_connected
   rcases TopologyByExample.nonempty_homeomorph_empty_or_unit_of_subsingleton (X := X) with h | h
   · exact (TopologyByExample.EmbeddedArcs.connected_iff h.some).2 s1
   · exact (TopologyByExample.EmbeddedArcs.connected_iff h.some).2 s2
-private theorem clause1681 (X : Type u) [TopologicalSpace X] : ¬(Subsingleton X) ∨ (TopologyByExample.EmbeddedArcs.Connected X) :=
+private theorem clause1681 (X : Type u) [TopologicalSpace X] : ¬(Subsingleton X) ∨ (TopologyByExample.ArcConnectedSpace X) :=
   (Classical.em (Subsingleton X)).elim (fun h0 ↦ Or.inr (@rule1681 X ‹TopologicalSpace X› h0)) Or.inl
 private theorem satisfies1681 (X : Type u) [TopologicalSpace X] : Satisfies [(⟨265, of_decide_eq_true rfl⟩, false), (⟨91, of_decide_eq_true rfl⟩, true)] (topologyRow X) :=
   Satisfies.cons_false (P := proposition X) (Or.imp_right (Satisfies.singleton_true (P := proposition X)) (clause1681 X))
@@ -20350,33 +20350,33 @@ private theorem satisfies1728 (X : Type u) [TopologicalSpace X] : Satisfies [(�
 -- Retain the uniform rule signature, including topology instances for cardinality rules.
 @[nolint unusedArguments]
 private theorem rule1729 (X : Type u) [TopologicalSpace X] [Subsingleton X] :
-    TopologyByExample.LocallyArcConnectedSpace X := by
-  have s1 : TopologyByExample.LocallyArcConnectedSpace Empty := by
+    TopologyByExample.LocallyInjectivelyPathConnectedSpace X := by
+  have s1 : TopologyByExample.LocallyInjectivelyPathConnectedSpace Empty := by
     have v_subsingleton : Subsingleton Empty := inferInstance
     have i_1 : (Subsingleton Empty) → DiscreteTopology Empty := by
       intro h1
       exact (inferInstance : DiscreteTopology Empty)
     have v_discrete : DiscreteTopology Empty := (i_1 v_subsingleton)
-    have i_2 : (DiscreteTopology Empty) → TopologyByExample.LocallyArcConnectedSpace Empty := by
+    have i_2 : (DiscreteTopology Empty) → TopologyByExample.LocallyInjectivelyPathConnectedSpace Empty := by
       intro h1
-      exact (inferInstance : TopologyByExample.LocallyArcConnectedSpace Empty)
-    have v_locally_arc_connected : TopologyByExample.LocallyArcConnectedSpace Empty := (i_2 v_discrete)
+      exact (inferInstance : TopologyByExample.LocallyInjectivelyPathConnectedSpace Empty)
+    have v_locally_arc_connected : TopologyByExample.LocallyInjectivelyPathConnectedSpace Empty := (i_2 v_discrete)
     exact v_locally_arc_connected
-  have s2 : TopologyByExample.LocallyArcConnectedSpace Unit := by
+  have s2 : TopologyByExample.LocallyInjectivelyPathConnectedSpace Unit := by
     have v_subsingleton : Subsingleton Unit := inferInstance
     have i_1 : (Subsingleton Unit) → DiscreteTopology Unit := by
       intro h1
       exact (inferInstance : DiscreteTopology Unit)
     have v_discrete : DiscreteTopology Unit := (i_1 v_subsingleton)
-    have i_2 : (DiscreteTopology Unit) → TopologyByExample.LocallyArcConnectedSpace Unit := by
+    have i_2 : (DiscreteTopology Unit) → TopologyByExample.LocallyInjectivelyPathConnectedSpace Unit := by
       intro h1
-      exact (inferInstance : TopologyByExample.LocallyArcConnectedSpace Unit)
-    have v_locally_arc_connected : TopologyByExample.LocallyArcConnectedSpace Unit := (i_2 v_discrete)
+      exact (inferInstance : TopologyByExample.LocallyInjectivelyPathConnectedSpace Unit)
+    have v_locally_arc_connected : TopologyByExample.LocallyInjectivelyPathConnectedSpace Unit := (i_2 v_discrete)
     exact v_locally_arc_connected
   rcases TopologyByExample.nonempty_homeomorph_empty_or_unit_of_subsingleton (X := X) with h | h
-  · exact (TopologyByExample.Homeomorph.locallyArcConnectedSpace_iff h.some).2 s1
-  · exact (TopologyByExample.Homeomorph.locallyArcConnectedSpace_iff h.some).2 s2
-private theorem clause1729 (X : Type u) [TopologicalSpace X] : ¬(Subsingleton X) ∨ (TopologyByExample.LocallyArcConnectedSpace X) :=
+  · exact (TopologyByExample.Homeomorph.locallyInjectivelyPathConnectedSpace_iff h.some).2 s1
+  · exact (TopologyByExample.Homeomorph.locallyInjectivelyPathConnectedSpace_iff h.some).2 s2
+private theorem clause1729 (X : Type u) [TopologicalSpace X] : ¬(Subsingleton X) ∨ (TopologyByExample.LocallyInjectivelyPathConnectedSpace X) :=
   (Classical.em (Subsingleton X)).elim (fun h0 ↦ Or.inr (@rule1729 X ‹TopologicalSpace X› h0)) Or.inl
 private theorem satisfies1729 (X : Type u) [TopologicalSpace X] : Satisfies [(⟨265, of_decide_eq_true rfl⟩, false), (⟨154, of_decide_eq_true rfl⟩, true)] (topologyRow X) :=
   Satisfies.cons_false (P := proposition X) (Or.imp_right (Satisfies.singleton_true (P := proposition X)) (clause1729 X))
@@ -20485,51 +20485,51 @@ private theorem satisfies1732 (X : Type u) [TopologicalSpace X] : Satisfies [(�
 -- Retain the uniform rule signature, including topology instances for cardinality rules.
 @[nolint unusedArguments]
 private theorem rule1733 (X : Type u) [TopologicalSpace X] [Subsingleton X] :
-    TopologyByExample.EmbeddedArcs.Local X := by
-  have s1 : TopologyByExample.EmbeddedArcs.Local Empty := by
+    TopologyByExample.LocallyArcConnectedSpace X := by
+  have s1 : TopologyByExample.LocallyArcConnectedSpace Empty := by
     have v_subsingleton : Subsingleton Empty := inferInstance
     have i_1 : (Subsingleton Empty) → DiscreteTopology Empty := by
       intro h1
       exact (inferInstance : DiscreteTopology Empty)
     have v_discrete : DiscreteTopology Empty := (i_1 v_subsingleton)
-    have i_2 : (DiscreteTopology Empty) → TopologyByExample.LocallyArcConnectedSpace Empty := by
+    have i_2 : (DiscreteTopology Empty) → TopologyByExample.LocallyInjectivelyPathConnectedSpace Empty := by
       intro h1
-      exact (inferInstance : TopologyByExample.LocallyArcConnectedSpace Empty)
-    have v_locally_arc_connected : TopologyByExample.LocallyArcConnectedSpace Empty := (i_2 v_discrete)
+      exact (inferInstance : TopologyByExample.LocallyInjectivelyPathConnectedSpace Empty)
+    have v_locally_arc_connected : TopologyByExample.LocallyInjectivelyPathConnectedSpace Empty := (i_2 v_discrete)
     have v_cw_complex : TopologyByExample.CWComplexSpace Empty := TopologyByExample.empty_cwComplexSpace
     have i_3 : (TopologyByExample.CWComplexSpace Empty) → T2Space Empty := by
       intro h1
       exact (TopologyByExample.CWComplexes.cw_t2 : T2Space Empty)
     have v_t2 : T2Space Empty := (i_3 v_cw_complex)
-    have i_4 : (TopologyByExample.LocallyArcConnectedSpace Empty) → (T2Space Empty) → TopologyByExample.EmbeddedArcs.Local Empty := by
+    have i_4 : (TopologyByExample.LocallyInjectivelyPathConnectedSpace Empty) → (T2Space Empty) → TopologyByExample.LocallyArcConnectedSpace Empty := by
       intro h1 h2
-      exact (TopologyByExample.EmbeddedArcs.of_local_arc : TopologyByExample.EmbeddedArcs.Local Empty)
-    have v_locally_embedded_arc_connected : TopologyByExample.EmbeddedArcs.Local Empty := (i_4 v_locally_arc_connected v_t2)
+      exact (TopologyByExample.EmbeddedArcs.of_local_arc : TopologyByExample.LocallyArcConnectedSpace Empty)
+    have v_locally_embedded_arc_connected : TopologyByExample.LocallyArcConnectedSpace Empty := (i_4 v_locally_arc_connected v_t2)
     exact v_locally_embedded_arc_connected
-  have s2 : TopologyByExample.EmbeddedArcs.Local Unit := by
+  have s2 : TopologyByExample.LocallyArcConnectedSpace Unit := by
     have v_subsingleton : Subsingleton Unit := inferInstance
     have i_1 : (Subsingleton Unit) → DiscreteTopology Unit := by
       intro h1
       exact (inferInstance : DiscreteTopology Unit)
     have v_discrete : DiscreteTopology Unit := (i_1 v_subsingleton)
-    have i_2 : (DiscreteTopology Unit) → TopologyByExample.LocallyArcConnectedSpace Unit := by
+    have i_2 : (DiscreteTopology Unit) → TopologyByExample.LocallyInjectivelyPathConnectedSpace Unit := by
       intro h1
-      exact (inferInstance : TopologyByExample.LocallyArcConnectedSpace Unit)
-    have v_locally_arc_connected : TopologyByExample.LocallyArcConnectedSpace Unit := (i_2 v_discrete)
+      exact (inferInstance : TopologyByExample.LocallyInjectivelyPathConnectedSpace Unit)
+    have v_locally_arc_connected : TopologyByExample.LocallyInjectivelyPathConnectedSpace Unit := (i_2 v_discrete)
     have v_cw_complex : TopologyByExample.CWComplexSpace Unit := TopologyByExample.CWManifolds.unit_cwComplexSpace
     have i_3 : (TopologyByExample.CWComplexSpace Unit) → T2Space Unit := by
       intro h1
       exact (TopologyByExample.CWComplexes.cw_t2 : T2Space Unit)
     have v_t2 : T2Space Unit := (i_3 v_cw_complex)
-    have i_4 : (TopologyByExample.LocallyArcConnectedSpace Unit) → (T2Space Unit) → TopologyByExample.EmbeddedArcs.Local Unit := by
+    have i_4 : (TopologyByExample.LocallyInjectivelyPathConnectedSpace Unit) → (T2Space Unit) → TopologyByExample.LocallyArcConnectedSpace Unit := by
       intro h1 h2
-      exact (TopologyByExample.EmbeddedArcs.of_local_arc : TopologyByExample.EmbeddedArcs.Local Unit)
-    have v_locally_embedded_arc_connected : TopologyByExample.EmbeddedArcs.Local Unit := (i_4 v_locally_arc_connected v_t2)
+      exact (TopologyByExample.EmbeddedArcs.of_local_arc : TopologyByExample.LocallyArcConnectedSpace Unit)
+    have v_locally_embedded_arc_connected : TopologyByExample.LocallyArcConnectedSpace Unit := (i_4 v_locally_arc_connected v_t2)
     exact v_locally_embedded_arc_connected
   rcases TopologyByExample.nonempty_homeomorph_empty_or_unit_of_subsingleton (X := X) with h | h
   · exact (TopologyByExample.EmbeddedArcs.local_iff h.some).2 s1
   · exact (TopologyByExample.EmbeddedArcs.local_iff h.some).2 s2
-private theorem clause1733 (X : Type u) [TopologicalSpace X] : ¬(Subsingleton X) ∨ (TopologyByExample.EmbeddedArcs.Local X) :=
+private theorem clause1733 (X : Type u) [TopologicalSpace X] : ¬(Subsingleton X) ∨ (TopologyByExample.LocallyArcConnectedSpace X) :=
   (Classical.em (Subsingleton X)).elim (fun h0 ↦ Or.inr (@rule1733 X ‹TopologicalSpace X› h0)) Or.inl
 private theorem satisfies1733 (X : Type u) [TopologicalSpace X] : Satisfies [(⟨265, of_decide_eq_true rfl⟩, false), (⟨159, of_decide_eq_true rfl⟩, true)] (topologyRow X) :=
   Satisfies.cons_false (P := proposition X) (Or.imp_right (Satisfies.singleton_true (P := proposition X)) (clause1733 X))
@@ -21547,11 +21547,11 @@ private theorem rule1761 (X : Type u) [TopologicalSpace X] [Subsingleton X] :
     TopologyByExample.PathPreconnectedSpace X := by
   have s1 : TopologyByExample.PathPreconnectedSpace Empty := by
     have v_subsingleton : Subsingleton Empty := inferInstance
-    have i_1 : (Subsingleton Empty) → TopologyByExample.ArcConnectedSpace Empty := by
+    have i_1 : (Subsingleton Empty) → TopologyByExample.InjectivelyPathConnectedSpace Empty := by
       intro h1
-      exact (inferInstance : TopologyByExample.ArcConnectedSpace Empty)
-    have v_arc_connected : TopologyByExample.ArcConnectedSpace Empty := (i_1 v_subsingleton)
-    have i_2 : (TopologyByExample.ArcConnectedSpace Empty) → TopologyByExample.PathPreconnectedSpace Empty := by
+      exact (inferInstance : TopologyByExample.InjectivelyPathConnectedSpace Empty)
+    have v_arc_connected : TopologyByExample.InjectivelyPathConnectedSpace Empty := (i_1 v_subsingleton)
+    have i_2 : (TopologyByExample.InjectivelyPathConnectedSpace Empty) → TopologyByExample.PathPreconnectedSpace Empty := by
       intro h1
       exact (inferInstance : TopologyByExample.PathPreconnectedSpace Empty)
     have v_path_connected : TopologyByExample.PathPreconnectedSpace Empty := (i_2 v_arc_connected)
@@ -22850,11 +22850,11 @@ private theorem rule1794 (X : Type u) [TopologicalSpace X] [Subsingleton X] :
     TopologyByExample.RadialMore.SigmaConnected X := by
   have s1 : TopologyByExample.RadialMore.SigmaConnected Empty := by
     have v_subsingleton : Subsingleton Empty := inferInstance
-    have i_1 : (Subsingleton Empty) → TopologyByExample.ArcConnectedSpace Empty := by
+    have i_1 : (Subsingleton Empty) → TopologyByExample.InjectivelyPathConnectedSpace Empty := by
       intro h1
-      exact (inferInstance : TopologyByExample.ArcConnectedSpace Empty)
-    have v_arc_connected : TopologyByExample.ArcConnectedSpace Empty := (i_1 v_subsingleton)
-    have i_2 : (TopologyByExample.ArcConnectedSpace Empty) → TopologyByExample.PathPreconnectedSpace Empty := by
+      exact (inferInstance : TopologyByExample.InjectivelyPathConnectedSpace Empty)
+    have v_arc_connected : TopologyByExample.InjectivelyPathConnectedSpace Empty := (i_1 v_subsingleton)
+    have i_2 : (TopologyByExample.InjectivelyPathConnectedSpace Empty) → TopologyByExample.PathPreconnectedSpace Empty := by
       intro h1
       exact (inferInstance : TopologyByExample.PathPreconnectedSpace Empty)
     have v_path_connected : TopologyByExample.PathPreconnectedSpace Empty := (i_2 v_arc_connected)

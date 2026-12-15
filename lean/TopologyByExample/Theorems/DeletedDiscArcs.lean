@@ -44,8 +44,8 @@ variable {S : Set ℝ} (hS0 : (0 : ℝ) ∉ S)
 include hS0 hS
 
 /-- A basic deleted disc of positive radius is arc connected. -/
-theorem arcConnectedSpace_nbhd (p : ℝ × ℝ) {r : ℝ} (hr : 0 < r) :
-    ArcConnectedSpace (ofPlane '' nbhd S p r : Set (DeletedDiscPlane S)) := by
+theorem injectivelyPathConnectedSpace_nbhd (p : ℝ × ℝ) {r : ℝ} (hr : 0 < r) :
+    InjectivelyPathConnectedSpace (ofPlane '' nbhd S p r : Set (DeletedDiscPlane S)) := by
   let F : Set (DeletedDiscPlane S) := ofPlane '' nbhd S p r
   let liftPoint (x : ℝ × ℝ) (hx : x ∈ nbhd S p r) : F := ⟨ofPlane x, x, hx, rfl⟩
   have join (x y : ℝ × ℝ) (hx : x ∈ nbhd S p r) (hy : y ∈ nbhd S p r)
@@ -87,20 +87,23 @@ theorem arcConnectedSpace_nbhd (p : ℝ × ℝ) {r : ℝ} (hr : 0 < r) :
   exact ⟨fun x y ↦ (hub x).symm.trans (hub y)⟩
 
 /-- Basic deleted discs supply a neighbourhood basis of arc-connected open sets. -/
-theorem locallyArcConnectedSpace : LocallyArcConnectedSpace (DeletedDiscPlane S) := by
+theorem locallyInjectivelyPathConnectedSpace : LocallyInjectivelyPathConnectedSpace
+    (DeletedDiscPlane S) := by
   refine ⟨fun x U hU hx ↦ ?_⟩
   obtain ⟨r, hr, hrU⟩ := (hasBasis_nhds hS0 hS x).mem_iff.mp (hU.mem_nhds hx)
   exact ⟨_, isOpen_nbhd hS _ r, ⟨toPlane x, mem_nbhd_self hS0 _ hr, rfl⟩, hrU,
-    arcConnectedSpace_nbhd hS0 hS _ hr⟩
+    injectivelyPathConnectedSpace_nbhd hS0 hS _ hr⟩
 
 end DeletedDiscPlane
 
 /-- The deleted radius topology is locally arc connected. -/
-theorem DeletedRadius.locallyArcConnectedSpace : LocallyArcConnectedSpace DeletedRadius :=
-  DeletedDiscPlane.locallyArcConnectedSpace zero_notMem add_notMem
+theorem DeletedRadius.locallyInjectivelyPathConnectedSpace : LocallyInjectivelyPathConnectedSpace
+    DeletedRadius :=
+  DeletedDiscPlane.locallyInjectivelyPathConnectedSpace zero_notMem add_notMem
 
 /-- The deleted diameter topology is locally arc connected. -/
-theorem DeletedDiameter.locallyArcConnectedSpace : LocallyArcConnectedSpace DeletedDiameter :=
-  DeletedDiscPlane.locallyArcConnectedSpace zero_notMem add_notMem
+theorem DeletedDiameter.locallyInjectivelyPathConnectedSpace : LocallyInjectivelyPathConnectedSpace
+    DeletedDiameter :=
+  DeletedDiscPlane.locallyInjectivelyPathConnectedSpace zero_notMem add_notMem
 
 end TopologyByExample

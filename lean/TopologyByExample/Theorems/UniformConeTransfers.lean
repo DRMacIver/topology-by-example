@@ -457,12 +457,12 @@ theorem exists_injective_path_height_le (z w : UniformCone X) (hzw : z ≠ w) :
               _ ≤ max (height (of p)) (height (of q)) := le_max_right _ _
 
 /-- The uniform-height cone over any space is arc connected. -/
-theorem arcConnectedSpace_any : ArcConnectedSpace (UniformCone X) :=
+theorem injectivelyPathConnectedSpace_any : InjectivelyPathConnectedSpace (UniformCone X) :=
   ⟨fun z w hzw ↦ let ⟨γ, hγ, _⟩ := exists_injective_path_height_le z w hzw; ⟨γ, hγ⟩⟩
 
 /-- Every open strip `{z | height z < ε}` is arc connected. -/
-theorem arcConnectedSpace_strip {ε : ℝ} :
-    ArcConnectedSpace {z : UniformCone X | height z < ε} := by
+theorem injectivelyPathConnectedSpace_strip {ε : ℝ} :
+    InjectivelyPathConnectedSpace {z : UniformCone X | height z < ε} := by
   refine ⟨fun ⟨z, hz⟩ ⟨w, hw⟩ hzw ↦ ?_⟩
   have hne : z ≠ w := fun h ↦ hzw (Subtype.ext h)
   obtain ⟨γ, hγ, hle⟩ := exists_injective_path_height_le z w hne
@@ -484,7 +484,8 @@ theorem locallyPathConnectedSpace [LocallyPathConnectedSpace X] :
   cases z with
   | none =>
     obtain ⟨ε, hε, hstrip⟩ := exists_strip_subset (hWo.mem_nhds hzW)
-    have hArc : ArcConnectedSpace {u : UniformCone X | height u < ε} := arcConnectedSpace_strip
+    have hArc : InjectivelyPathConnectedSpace {u : UniformCone X | height u < ε}
+        := injectivelyPathConnectedSpace_strip
     have : PathConnectedSpace {u : UniformCone X | height u < ε} := by
       have : Nonempty {u : UniformCone X | height u < ε} := ⟨⟨apex, hε⟩⟩
       exact PathPreconnectedSpace.pathConnectedSpace
@@ -498,9 +499,9 @@ theorem locallyPathConnectedSpace [LocallyPathConnectedSpace X] :
       hVpc.image continuous_of, (image_subset_iff.mpr hVW).trans hWU⟩
 
 /-- Local arc connectedness passes to the uniform-height cone. -/
-theorem locallyArcConnectedSpace [LocallyArcConnectedSpace X] :
-    LocallyArcConnectedSpace (UniformCone X) := by
-  have : LocallyArcConnectedSpace ConeHeight := by
+theorem locallyInjectivelyPathConnectedSpace [LocallyInjectivelyPathConnectedSpace X] :
+    LocallyInjectivelyPathConnectedSpace (UniformCone X) := by
+  have : LocallyInjectivelyPathConnectedSpace ConeHeight := by
     refine ⟨fun t U hU ht ↦ ?_⟩
     obtain ⟨W, hWo, hWU⟩ := isOpen_induced_iff.mp hU
     have htW : t.val ∈ W := by rwa [← hWU] at ht
@@ -514,7 +515,7 @@ theorem locallyArcConnectedSpace [LocallyArcConnectedSpace X] :
       apply hball
       rw [Metric.mem_ball, Real.dist_eq, abs_lt]
       exact ⟨by linarith [hs.1], by linarith [hs.2]⟩
-    have hVarc : ArcConnectedSpace V := by
+    have hVarc : InjectivelyPathConnectedSpace V := by
       have : PathPreconnectedSpace V := by
         refine ⟨fun a b ↦ ?_⟩
         have hpos : ∀ u : unitInterval, 0 < (1 - u.val) * a.val.val + u.val * b.val.val := by
@@ -555,17 +556,17 @@ theorem locallyArcConnectedSpace [LocallyArcConnectedSpace X] :
           ((((continuous_const.sub continuous_subtypeVal).mul continuous_const).add
             (continuous_subtypeVal.mul continuous_const)).subtype_mk _).subtype_mk _⟩,
           by ext; simp, by ext; simp⟩⟩
-      exact arcConnectedSpace_of_t2_pathPreconnected
+      exact injectivelyPathConnectedSpace_of_t2_pathPreconnected
     exact ⟨V, hVo, htV, hVU, hVarc⟩
   refine ⟨fun z U hU hz ↦ ?_⟩
   cases z with
   | none =>
     obtain ⟨ε, hε, hstrip⟩ := exists_strip_subset (hU.mem_nhds hz)
     exact ⟨{u | height u < ε}, isOpen_lt continuous_height continuous_const, hε, hstrip,
-      arcConnectedSpace_strip⟩
+      injectivelyPathConnectedSpace_strip⟩
   | some p =>
     obtain ⟨V, hVo, hpV, hVU, hVarc⟩ :=
-      LocallyArcConnectedSpace.exists_open p (of ⁻¹' U) ((isOpen_iff U).mp hU).1 hz
+      LocallyInjectivelyPathConnectedSpace.exists_open p (of ⁻¹' U) ((isOpen_iff U).mp hU).1 hz
     refine ⟨of '' V, isOpen_image_of hVo, mem_image_of_mem of hpV,
       image_subset_iff.mpr hVU, ?_⟩
     refine ⟨fun ⟨a, ha⟩ ⟨b, hb⟩ hab ↦ ?_⟩

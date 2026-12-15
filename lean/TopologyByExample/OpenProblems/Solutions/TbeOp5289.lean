@@ -37,7 +37,7 @@ open TopologyByExample TopologyByExample.OpenProblems TopologyByExample.OpenProb
 locally path connected, but neither separable nor path connected. -/
 theorem proved :
     OtherPropertiesRowMUA5x167T1AndNotPathConnectedAndLocallyPathConnectedAndHA93020 := by
-  have := CompactUncountableStar.locallyArcConnectedSpace
+  have := CompactUncountableStar.locallyInjectivelyPathConnectedSpace
   refine ⟨CompactUncountableStar ⊕ CompactUncountableStar, inferInstance,
     locallyPathConnectedSpace_sum_iff.2 ⟨inferInstance, inferInstance⟩,
     not_pathPreconnectedSpace_sum, fun h ↦ ?_,

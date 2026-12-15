@@ -88,7 +88,7 @@ instance : HomogeneousSpace Wind :=
     change toR x + (toR y - toR x) = toR y
     ring⟩⟩
 
-instance : ArcConnectedSpace Wind := by
+instance : InjectivelyPathConnectedSpace Wind := by
   refine ⟨fun x y hxy ↦ ?_⟩
   refine ⟨⟨⟨fun t ↦ ofR (toR x + (t : ℝ) * (toR y - toR x)),
     continuous_ofR.comp (by fun_prop)⟩, ?_, ?_⟩, ?_⟩
@@ -239,7 +239,8 @@ theorem not_locallyConnectedSpace : ¬LocallyConnectedSpace Wind := by
   have : k = 0 := by exact_mod_cast hk0
   simp [this]
 
-theorem not_locallyArcConnectedSpace : ¬LocallyArcConnectedSpace Wind := fun _ ↦
+theorem not_locallyInjectivelyPathConnectedSpace : ¬LocallyInjectivelyPathConnectedSpace Wind
+    := fun _ ↦
   not_locallyConnectedSpace inferInstance
 
 end TopologyByExample.IrrationalWinding

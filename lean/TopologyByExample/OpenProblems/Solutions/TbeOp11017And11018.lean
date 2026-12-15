@@ -231,7 +231,7 @@ private theorem not_aspherical_X : ¬ @AsphericalSpace X instTopX := by
       change H.toFun (t, u) = some (f u) at hp
       rw [hp]; rfl }⟩
 
-private theorem not_arcConnected_X : ¬ @ArcConnectedSpace X instTopX := by
+private theorem not_injectivelyPathConnected_X : ¬ @InjectivelyPathConnectedSpace X instTopX := by
   let _ : TopologicalSpace X := instTopX
   intro hArc
   obtain ⟨γ, hγ_inj⟩ := hArc.exists_injective_path none (some x₀) (by simp)
@@ -253,13 +253,13 @@ private theorem not_arcConnected_X : ¬ @ArcConnectedSpace X instTopX := by
 /-- Resolution of `TBE-OP-11018`: `Option (EuclSphere 2)` with an open specializing point at `x₀`
 is simply connected, not arc-connected, and not aspherical. -/
 theorem curated100Frontier11018 : Curated100Frontier11018 :=
-  ⟨X, instTopX, simplyConnected_X, not_arcConnected_X, not_aspherical_X⟩
+  ⟨X, instTopX, simplyConnected_X, (fun hh ↦ (not_injectivelyPathConnected_X) (@TopologyByExample.ArcConnectedSpace.injectivelyPathConnectedSpace _ _ hh)), not_aspherical_X⟩
 
 /-- Resolution of `TBE-OP-11017`: the same space is path-connected, not arc-connected, and not
 aspherical. -/
 theorem curated100Frontier11017 : Curated100Frontier11017 := by
   let _ : TopologicalSpace X := instTopX
   have : SimplyConnectedSpace X := simplyConnected_X
-  exact ⟨X, instTopX, inferInstance, not_arcConnected_X, not_aspherical_X⟩
+  exact ⟨X, instTopX, inferInstance, (fun hh ↦ (not_injectivelyPathConnected_X) (@TopologyByExample.ArcConnectedSpace.injectivelyPathConnectedSpace _ _ hh)), not_aspherical_X⟩
 
 end TopologyByExample.OpenProblems.Solutions.TbeOp11017And11018

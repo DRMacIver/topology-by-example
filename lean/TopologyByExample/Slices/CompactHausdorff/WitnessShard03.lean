@@ -900,8 +900,8 @@ private theorem factSSSWXN3X3QSO : ¬(SequentialSpace TopologyByExample.Tychonof
 private theorem factIACMIUOZ7AWN : ¬(SeqCompactSpace TopologyByExample.TychonoffCubeTwoToC.Space) :=
   propLogicAMRZNMI74BUA _ _ _ factM22KPRKFZW2H factUMRKPCWRKAAP (fun _ _ ↦ «conditional_rule.contains-beta-nat-t2-implies-not-sequentially-compact» (X := (TopologyByExample.TychonoffCubeTwoToC.Space)))
 private theorem fact36LKRBSXEOFM : PreconnectedSpace TopologyByExample.TychonoffCubeTwoToC.Space := TopologyByExample.TychonoffCubeTwoToC.preconnectedSpace
-private theorem factPS3DGZUNA2TL : TopologyByExample.LocallyArcConnectedSpace TopologyByExample.TychonoffCubeTwoToC.Space := TopologyByExample.MediumCluster5MainClosures.TychonoffCubeTwoToCClosures.locallyArcConnectedSpace
-private theorem factZ7JKF7B2WDLP : TopologyByExample.ArcConnectedSpace TopologyByExample.TychonoffCubeTwoToC.Space :=
+private theorem factPS3DGZUNA2TL : TopologyByExample.LocallyInjectivelyPathConnectedSpace TopologyByExample.TychonoffCubeTwoToC.Space := TopologyByExample.MediumCluster5MainClosures.TychonoffCubeTwoToCClosures.locallyInjectivelyPathConnectedSpace
+private theorem factZ7JKF7B2WDLP : TopologyByExample.InjectivelyPathConnectedSpace TopologyByExample.TychonoffCubeTwoToC.Space :=
   propLogicQFMCZQKWRTHQ _ _ _ _ fact36LKRBSXEOFM factPS3DGZUNA2TL factUMRKPCWRKAAP (fun _ _ _ ↦ «conditional_rule.connected-locally-arc-connected-hausdorff-implies-arc-connected» (X := (TopologyByExample.TychonoffCubeTwoToC.Space)))
 private theorem factECZ3VTOZPJ6X : ¬(TopologyByExample.HasDispersionPoint TopologyByExample.TychonoffCubeTwoToC.Space) :=
   propLogicBTI3WTX5LYSO _ _ fact56HWHUPTSEJV (fun _ ↦ «conditional_rule.dispersion-point-implies-countable-dispersion-set» (X := (TopologyByExample.TychonoffCubeTwoToC.Space)))

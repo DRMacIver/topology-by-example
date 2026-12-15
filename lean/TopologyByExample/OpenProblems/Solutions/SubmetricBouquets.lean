@@ -452,7 +452,8 @@ private instance : ContractibleSpace C := by
     change H (1, q 0 z) = apex
     rw [eq, unitInterval.symm_one, zero_mul, q_apex]
 
-private instance : ArcConnectedSpace C := arcConnectedSpace_of_t2_pathPreconnected
+private instance : InjectivelyPathConnectedSpace C
+    := injectivelyPathConnectedSpace_of_t2_pathPreconnected
 
 open KnasterKuratowski
 

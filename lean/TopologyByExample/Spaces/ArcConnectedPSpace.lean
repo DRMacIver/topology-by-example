@@ -138,7 +138,7 @@ theorem continuous_γ (a b : Pt) : Continuous (γ a b) := by
 noncomputable def g (a b : ℝ) (t : I) : ℝ :=
   if a = b then (if (t : ℝ) = 1 then b else a + t) else a + t * (b - a)
 
-instance : ArcConnectedSpace W := by
+instance : InjectivelyPathConnectedSpace W := by
   refine ⟨fun x y hxy ↦ ?_⟩
   let f : I → W := fun t ↦ ⟨γ x.fst y.fst t, g x.snd y.snd t⟩
   have hf : Continuous f := continuous_induced_rng.2 (continuous_γ x.fst y.fst)

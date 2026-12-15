@@ -520,7 +520,7 @@ private theorem factU6CVGIPF6UHR : ¬(TotallySeparatedSpace (spJ2VM5DTUEXT6)) :=
   propLogicFV2LFWBCLOWO _ _ _ factDTLY32HKDJDC («conditional_rule.sum-totally-separated» (X := ((OnePoint (ℕ)) ⊕ (ℕ))) (Y := (TopologyByExample.RealProjectivePlane)))
 private theorem factJGNF4D7JLATJ : ¬(ZeroDimensionalSpace (spJ2VM5DTUEXT6)) :=
   propLogicFV2LFWBCLOWO _ _ _ factL4BEW6UNW4JV («conditional_rule.sum-zero-dimensional» (X := ((OnePoint (ℕ)) ⊕ (ℕ))) (Y := (TopologyByExample.RealProjectivePlane)))
-private theorem factQHULSXVB2DFQ : TopologyByExample.LocallyArcConnectedSpace TopologyByExample.RealProjectivePlane := TopologyByExample.RealProjectivePlane.locallyArcConnectedSpace
+private theorem factQHULSXVB2DFQ : TopologyByExample.LocallyInjectivelyPathConnectedSpace TopologyByExample.RealProjectivePlane := TopologyByExample.RealProjectivePlane.locallyInjectivelyPathConnectedSpace
 private theorem factCC32IUHJH2U6 : ¬(DiscreteTopology TopologyByExample.RealProjectivePlane) :=
   propLogicHSOW4744KAQM _ _ factZTF53MYVPP3I (fun _ ↦ «conditional_rule.discrete-implies-linearly-orderable» (X := (TopologyByExample.RealProjectivePlane)))
 private theorem factUYKQF3H3HR2W : ¬(TopologyByExample.ScatteredSpace TopologyByExample.RealProjectivePlane) :=

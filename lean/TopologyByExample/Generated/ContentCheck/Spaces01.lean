@@ -764,8 +764,8 @@ noncomputable example : TopologicalSpace (TopologyByExample.FiniteSupportExtensi
 example : ¬(TopologyByExample.AnticompactSpace (TopologyByExample.FiniteSupportExtension ℝ)) :=
     TopologyByExample.FiniteSupportExtension.not_anticompact_real
 -- finite-support-extension-real-line: arc-connected = false
-example : ¬(TopologyByExample.ArcConnectedSpace (TopologyByExample.FiniteSupportExtension ℝ)) :=
-    TopologyByExample.FiniteSupportExtension.not_arcConnected
+example : ¬(TopologyByExample.InjectivelyPathConnectedSpace (TopologyByExample.FiniteSupportExtension ℝ)) :=
+    TopologyByExample.FiniteSupportExtension.not_injectivelyPathConnected
 -- finite-support-extension-real-line: cardinality-c = true
 example : Cardinal.mk (TopologyByExample.FiniteSupportExtension ℝ) = Cardinal.continuum :=
     TopologyByExample.FiniteSupportExtension.mk_eq.trans Cardinal.mk_real
@@ -1634,8 +1634,8 @@ example : Nontrivial (ℕ → TopologyByExample.OmegaOne) :=
 -- omega-one-tail-comb
 noncomputable example : TopologicalSpace TopologyByExample.OmegaOneTailComb := inferInstance
 -- omega-one-tail-comb: arc-connected = true
-example : TopologyByExample.ArcConnectedSpace TopologyByExample.OmegaOneTailComb :=
-    TopologyByExample.OmegaOneTailComb.arcConnectedSpace
+example : TopologyByExample.InjectivelyPathConnectedSpace TopologyByExample.OmegaOneTailComb :=
+    TopologyByExample.OmegaOneTailComb.injectivelyPathConnectedSpace
 -- omega-one-tail-comb: biconnected = false
 example : ¬(TopologyByExample.BiconnectedSpace TopologyByExample.OmegaOneTailComb) :=
     TopologyByExample.OmegaOneTailComb.not_biconnectedSpace
@@ -1714,8 +1714,8 @@ example : Nontrivial TopologyByExample.OmegaOneTailComb :=
 -- omega-one-tail-indiscrete-pair
 noncomputable example : TopologicalSpace TopologyByExample.OmegaOneTailIndiscretePair := inferInstance
 -- omega-one-tail-indiscrete-pair: arc-connected = false
-example : ¬(TopologyByExample.ArcConnectedSpace TopologyByExample.OmegaOneTailIndiscretePair) :=
-    TopologyByExample.OmegaOneTailIndiscretePair.not_arcConnectedSpace
+example : ¬(TopologyByExample.InjectivelyPathConnectedSpace TopologyByExample.OmegaOneTailIndiscretePair) :=
+    TopologyByExample.OmegaOneTailIndiscretePair.not_injectivelyPathConnectedSpace
 -- omega-one-tail-indiscrete-pair: biconnected = false
 example : ¬(TopologyByExample.BiconnectedSpace TopologyByExample.OmegaOneTailIndiscretePair) :=
     TopologyByExample.OmegaOneTailIndiscretePair.not_biconnectedSpace
@@ -1812,8 +1812,8 @@ example : Nontrivial TopologyByExample.OmegaOneTailIndiscretePair :=
 -- omega-one-tail-kirch-indiscrete
 noncomputable example : TopologicalSpace TopologyByExample.OmegaOneTailKirchIndiscrete := inferInstance
 -- omega-one-tail-kirch-indiscrete: arc-connected = false
-example : ¬(TopologyByExample.ArcConnectedSpace TopologyByExample.OmegaOneTailKirchIndiscrete) :=
-    TopologyByExample.OmegaOneTailKirchIndiscrete.not_arcConnectedSpace
+example : ¬(TopologyByExample.InjectivelyPathConnectedSpace TopologyByExample.OmegaOneTailKirchIndiscrete) :=
+    TopologyByExample.OmegaOneTailKirchIndiscrete.not_injectivelyPathConnectedSpace
 -- omega-one-tail-kirch-indiscrete: biconnected = false
 example : ¬(TopologyByExample.BiconnectedSpace TopologyByExample.OmegaOneTailKirchIndiscrete) :=
     TopologyByExample.OmegaOneTailKirchIndiscrete.not_biconnectedSpace
@@ -1913,8 +1913,8 @@ example : Nontrivial TopologyByExample.OmegaOneTailKirchIndiscrete :=
 -- omega-one-tail-rationals
 noncomputable example : TopologicalSpace TopologyByExample.OmegaOneTailRationals := inferInstance
 -- omega-one-tail-rationals: arc-connected = false
-example : ¬(TopologyByExample.ArcConnectedSpace TopologyByExample.OmegaOneTailRationals) :=
-    TopologyByExample.OmegaOneTailRationals.not_arcConnectedSpace
+example : ¬(TopologyByExample.InjectivelyPathConnectedSpace TopologyByExample.OmegaOneTailRationals) :=
+    TopologyByExample.OmegaOneTailRationals.not_injectivelyPathConnectedSpace
 -- omega-one-tail-rationals: biconnected = false
 example : ¬(TopologyByExample.BiconnectedSpace TopologyByExample.OmegaOneTailRationals) :=
     TopologyByExample.OmegaOneTailRationals.not_biconnectedSpace
@@ -2022,11 +2022,11 @@ example : Nontrivial (TopologyByExample.OmegaOne × OnePoint TopologyByExample.O
 -- opc-hewitt-telophase
 noncomputable example : TopologicalSpace TopologyByExample.OpcHewittTelophase := inferInstance
 -- opc-hewitt-telophase: arc-connected = false
-example : ¬(TopologyByExample.ArcConnectedSpace TopologyByExample.OpcHewittTelophase) :=
-    TopologyByExample.OpcHewittTelophase.not_arcConnectedSpace
+example : ¬(TopologyByExample.InjectivelyPathConnectedSpace TopologyByExample.OpcHewittTelophase) :=
+    TopologyByExample.OpcHewittTelophase.not_injectivelyPathConnectedSpace
 -- opc-hewitt-telophase: locally-arc-connected = true
-example : TopologyByExample.LocallyArcConnectedSpace TopologyByExample.OpcHewittTelophase :=
-    TopologyByExample.OpcHewittTelophase.locallyArcConnectedSpace
+example : TopologyByExample.LocallyInjectivelyPathConnectedSpace TopologyByExample.OpcHewittTelophase :=
+    TopologyByExample.OpcHewittTelophase.locallyInjectivelyPathConnectedSpace
 -- opc-hewitt-telophase: strongly-connected = true
 example : TopologyByExample.StronglyConnectedSpace TopologyByExample.OpcHewittTelophase :=
     TopologyByExample.OpcHewittTelophase.stronglyConnectedSpace
@@ -2612,8 +2612,8 @@ example : ¬(TopologyByExample.HasCountableDispersionSet TopologyByExample.UnitI
 example : PreirreducibleSpace TopologyByExample.UnitIntervalScottSpace :=
     TopologyByExample.UnitIntervalScottSpace.preirreducibleSpace
 -- unit-interval-scott: locally-arc-connected = true
-example : TopologyByExample.LocallyArcConnectedSpace TopologyByExample.UnitIntervalScottSpace :=
-    TopologyByExample.unitIntervalScottSpace_locallyArcConnectedSpace
+example : TopologyByExample.LocallyInjectivelyPathConnectedSpace TopologyByExample.UnitIntervalScottSpace :=
+    TopologyByExample.unitIntervalScottSpace_locallyInjectivelyPathConnectedSpace
 -- unit-interval-scott: noetherian = false
 example : ¬(TopologicalSpace.NoetherianSpace TopologyByExample.UnitIntervalScottSpace) :=
     TopologyByExample.UnitIntervalScottSpace.not_noetherianSpace
@@ -2697,8 +2697,8 @@ example : Nontrivial TopologyByExample.VanMill.Carrier :=
 -- warsaw-circle
 noncomputable example : TopologicalSpace TopologyByExample.WarsawCircle := inferInstance
 -- warsaw-circle: arc-connected = true
-example : TopologyByExample.ArcConnectedSpace TopologyByExample.WarsawCircle :=
-    TopologyByExample.WarsawCircle.arcConnectedSpace
+example : TopologyByExample.InjectivelyPathConnectedSpace TopologyByExample.WarsawCircle :=
+    TopologyByExample.WarsawCircle.injectivelyPathConnectedSpace
 -- warsaw-circle: compact = true
 example : CompactSpace TopologyByExample.WarsawCircle :=
     TopologyByExample.WarsawCircle.instCompactSpace

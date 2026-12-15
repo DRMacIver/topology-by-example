@@ -294,7 +294,7 @@ theorem factMTUEYHXTSV3W : T2Space TopologyByExample.AlexandroffDuplicateCantor.
 theorem factYLSRZDC6GL7L : TopologyByExample.WeightAtMostContinuum TopologyByExample.AlexandroffDuplicateCantor.Space :=
   propLogicIRMZMUXRMMDI _ _ _ factGGJ36F4VEAKO factQAHRRFPIUSEZ (fun _ h2 ↦ «conditional_rule.first-countable-cardinality-at-most-c-implies-weight-at-most-c» (X := (TopologyByExample.AlexandroffDuplicateCantor.Space)) (h2 := h2))
 theorem factC64RAF3DNLIU : ZeroDimensionalSpace TopologyByExample.AlexandroffDuplicateCantor.Space := TopologyByExample.AlexandroffDuplicateCantor.zeroDimensionalSpace
-theorem factGWOTX2T5WLQL : TopologyByExample.ArcConnectedSpace TopologyByExample.AlexandroffSquare := TopologyByExample.AlexandroffSquare.arcConnectedSpace
+theorem factGWOTX2T5WLQL : TopologyByExample.InjectivelyPathConnectedSpace TopologyByExample.AlexandroffSquare := TopologyByExample.AlexandroffSquare.injectivelyPathConnectedSpace
 theorem fact4S52U4AITTSC : Cardinal.mk TopologyByExample.AlexandroffSquare = Cardinal.continuum := TopologyByExample.CardinalityBoundCoverage.alexandroffSquare
 theorem factEWCMZ7W3NYDV : Cardinal.mk TopologyByExample.AlexandroffSquare ≤ Cardinal.continuum :=
   propLogicOVQ5B3QYRHE2 _ _ fact4S52U4AITTSC (fun h1 ↦ «conditional_rule.cardinality-c-implies-cardinality-at-most-c» (X := (TopologyByExample.AlexandroffSquare)) (h1 := h1))
@@ -661,7 +661,7 @@ theorem factZMIH2WLE7WN7 : SecondCountableTopology Circle :=
   propLogicB6XQEAJICZUX _ _ _ factIY3QLZ5QH3WA factTGINRJEPPBZW (fun _ _ ↦ «conditional_rule.separable-metrizable-implies-second-countable» (X := (Circle)))
 theorem factQDQZJ7COMZLJ : TopologyByExample.HereditarilySeparableSpace Circle :=
   propLogicOVQ5B3QYRHE2 _ _ factZMIH2WLE7WN7 (fun _ ↦ «conditional_rule.second-countable-implies-hereditarily-separable» (X := (Circle)))
-theorem factKVUTGW7ZLQ3D : TopologyByExample.LocallyArcConnectedSpace Circle := TopologyByExample.locallyArcConnectedSpace_circle
+theorem factKVUTGW7ZLQ3D : TopologyByExample.LocallyInjectivelyPathConnectedSpace Circle := TopologyByExample.locallyInjectivelyPathConnectedSpace_circle
 theorem fact3PQXF2TLSPZ4 : PerfectlyNormalSpace Circle :=
   propLogic2ONNXVYZFURY _ _ factIY3QLZ5QH3WA (fun _ ↦ «conditional_rule.metrizable-implies-perfectly-normal» (X := (Circle)))
 theorem factF4RIIKJRLRUL : RegularSpace Circle :=
@@ -674,7 +674,7 @@ theorem factUKNK7ELM27IC : TopologyByExample.WeightAtMostContinuum Circle :=
   propLogicIRMZMUXRMMDI _ _ _ factTGINRJEPPBZW factF4RIIKJRLRUL (fun _ _ ↦ «conditional_rule.separable-regular-implies-weight-at-most-c» (X := (Circle)))
 theorem factQXCBVKXH47MD : ¬(ZeroDimensionalSpace Circle) :=
   propLogicKOVK2WMUSBS6 _ _ _ _ _ factZDGZINGKFVX6 factWAWTMTDH57HF factIY3QLZ5QH3WA factHX7DJF3KQS3K (fun _ _ _ _ ↦ «conditional_rule.compact-t2-metrizable-zero-dimensional-implies-linearly-orderable» (X := (Circle)))
-theorem factKEF2QZ6V3CES : TopologyByExample.ArcConnectedSpace TopologyByExample.CompactUncountableStar := TopologyByExample.CompactUncountableStar.arcConnectedSpace
+theorem factKEF2QZ6V3CES : TopologyByExample.InjectivelyPathConnectedSpace TopologyByExample.CompactUncountableStar := TopologyByExample.CompactUncountableStar.injectivelyPathConnectedSpace
 theorem fact3OGWXK7UZYFB : Cardinal.mk TopologyByExample.CompactUncountableStar ≤ Cardinal.continuum := TopologyByExample.CompactHausdorff.compactUncountableStar_cardinalityAtMostContinuum
 theorem factEWQRZQBN7PUB : CompactSpace TopologyByExample.CompactUncountableStar := TopologyByExample.CompactUncountableStar.compactSpace
 theorem factRTBRELEV4TKA : CompletelyNormalSpace TopologyByExample.CompactUncountableStar := TopologyByExample.CompactUncountableStar.completelyNormalSpace
@@ -742,7 +742,7 @@ theorem factP5JNZK6PNGCC : TopologyByExample.WeightAtMostContinuum TopologyByExa
   propLogic6OOMF226FIUI _ _ _ _ factEWQRZQBN7PUB factJ7GO4QUMDJW6 fact3OGWXK7UZYFB (fun _ _ h3 ↦ «conditional_rule.compact-t2-cardinality-at-most-c-implies-weight-at-most-c» (X := (TopologyByExample.CompactUncountableStar)) (h3 := h3))
 theorem factUAL6KRQK2ZJW : ¬(ZeroDimensionalSpace TopologyByExample.CompactUncountableStar) :=
   propLogicCEAWPNL42FWE _ _ _ factSFMUETIICNX2 factGBGUTNRFRY4Y (fun _ _ ↦ «conditional_rule.zero-dimensional-t0-implies-totally-separated» (X := (TopologyByExample.CompactUncountableStar)))
-theorem fact3CAIEHBB5KWS : TopologyByExample.ArcConnectedSpace TopologyByExample.ContinuumCube := TopologyByExample.ContinuumCube.arcConnectedSpace
+theorem fact3CAIEHBB5KWS : TopologyByExample.InjectivelyPathConnectedSpace TopologyByExample.ContinuumCube := TopologyByExample.ContinuumCube.injectivelyPathConnectedSpace
 theorem factBFKT7AJ4ANJR : TopologyByExample.ContainsBetaNat TopologyByExample.ContinuumCube := TopologyByExample.CompactHausdorff.continuumCube_containsBetaNat
 theorem fact2HO7HLY4YHD5 : ¬(Cardinal.mk TopologyByExample.ContinuumCube ≤ Cardinal.continuum) :=
   propLogic27A7SAUGIGCQ _ _ factBFKT7AJ4ANJR (fun _ ↦ «conditional_rule.contains-beta-nat-implies-not-cardinality-at-most-c» (X := (TopologyByExample.ContinuumCube)))
@@ -1176,7 +1176,7 @@ theorem factRMK44LP7DE5L : ¬(Countable TopologyByExample.Helly.Space) :=
   propLogicHSOW4744KAQM _ _ factMBSSATQUVHVW (fun _ ↦ «conditional_rule.countable-implies-countable-dispersion-set» (X := (TopologyByExample.Helly.Space)))
 theorem factZADC6ZDGR7BN : ¬(TopologyByExample.AnticompactSpace TopologyByExample.Helly.Space) :=
   propLogicT6Q6UI2ZKA6R _ _ _ factCLQZWQEQ43YV factRMK44LP7DE5L (fun _ _ ↦ «conditional_rule.anticompact-sigma-compact-implies-countable» (X := (TopologyByExample.Helly.Space)))
-theorem factCMTKERZXCQRV : TopologyByExample.ArcConnectedSpace TopologyByExample.Helly.Space := TopologyByExample.Helly.arcConnectedSpace
+theorem factCMTKERZXCQRV : TopologyByExample.InjectivelyPathConnectedSpace TopologyByExample.Helly.Space := TopologyByExample.Helly.injectivelyPathConnectedSpace
 theorem factQ7HNBHGAPOPF : Cardinal.mk TopologyByExample.Helly.Space = Cardinal.continuum := TopologyByExample.Helly.cardinalityContinuum
 theorem factEMGS4N55NZXA : Cardinal.mk TopologyByExample.Helly.Space ≤ Cardinal.continuum :=
   propLogicOVQ5B3QYRHE2 _ _ factQ7HNBHGAPOPF (fun h1 ↦ «conditional_rule.cardinality-c-implies-cardinality-at-most-c» (X := (TopologyByExample.Helly.Space)) (h1 := h1))

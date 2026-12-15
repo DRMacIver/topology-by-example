@@ -41,7 +41,7 @@ theorem proved :
   have hNotCC : ¬CountablyCompactSpace ℝ := fun _ ↦
     RealLine.not_compactSpace compactSpace_of_paracompactSpace_of_countablyCompactSpace
   have : HasClosedPoint CombSpace := hasClosedPoint_of_t1Space
-  have := CombSpace.arcConnectedSpace
+  have := CombSpace.injectivelyPathConnectedSpace
   have := CombSpace.not_locallyConnectedSpace
   have : HasClosedPoint ConeLexicographicSquare := hasClosedPoint_of_t1Space
   have := ConeLexicographicSquare.not_separableSpace

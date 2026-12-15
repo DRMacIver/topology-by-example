@@ -305,7 +305,7 @@ theorem tree_profiles : bits 201539468 ∈ realisedRows ∧ bits 201539340 ∈ r
     rw [(coord (X := Tree) rfl 7).mp first_countable, ite_eq_left rfl] at hr
     exact hr
   · have := CompactUncountableStar.nonempty
-    have := CompactUncountableStar.arcConnectedSpace
+    have := CompactUncountableStar.injectivelyPathConnectedSpace
     have := compactUncountableStar_eberleinCompact
     have := compactUncountableStar_hereditarilyParacompact
     exact with_star CompactUncountableStar compactUncountableStar_not_firstCountable true

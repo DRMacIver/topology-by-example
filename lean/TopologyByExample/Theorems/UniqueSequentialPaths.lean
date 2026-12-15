@@ -81,16 +81,17 @@ theorem path_contains_injective_of_uniqueSequentialLimitsSpace {x y : X} (p : Pa
   exact ⟨s, congrArg g hs⟩
 
 /-- A path-preconnected space with unique sequential limits is arc connected. -/
-theorem arcConnectedSpace_of_uniqueSequentialLimitsSpace [PathPreconnectedSpace X] :
-    ArcConnectedSpace X := by
+theorem injectivelyPathConnectedSpace_of_uniqueSequentialLimitsSpace [PathPreconnectedSpace X] :
+    InjectivelyPathConnectedSpace X := by
   refine ⟨fun x y hxy ↦ ?_⟩
   obtain ⟨p⟩ := PathPreconnectedSpace.joined x y
   obtain ⟨r, hr, _⟩ := path_contains_injective_of_uniqueSequentialLimitsSpace p hxy
   exact ⟨r, hr⟩
 
 /-- A locally path-connected space with unique sequential limits is locally arc connected. -/
-theorem locallyArcConnectedSpace_of_uniqueSequentialLimitsSpace [LocallyPathConnectedSpace X] :
-    LocallyArcConnectedSpace X := by
+theorem locallyInjectivelyPathConnectedSpace_of_uniqueSequentialLimitsSpace
+    [LocallyPathConnectedSpace X] :
+    LocallyInjectivelyPathConnectedSpace X := by
   refine ⟨fun x U hU hx ↦ ?_⟩
   let V := pathComponentIn U x
   have : PathConnectedSpace V :=
@@ -100,7 +101,7 @@ theorem locallyArcConnectedSpace_of_uniqueSequentialLimitsSpace [LocallyPathConn
     exact UniqueSequentialLimitsSpace.eq_of_tendsto
       ((continuous_subtypeVal.tendsto a).comp ha) ((continuous_subtypeVal.tendsto b).comp hb)
   exact ⟨V, hU.pathComponentIn x, mem_pathComponentIn_self hx,
-    pathComponentIn_subset, arcConnectedSpace_of_uniqueSequentialLimitsSpace⟩
+    pathComponentIn_subset, injectivelyPathConnectedSpace_of_uniqueSequentialLimitsSpace⟩
 
 open Cardinal in
 /-- Below the continuum, uniqueness of sequential limits forces total path disconnectedness. -/

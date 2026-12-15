@@ -44,13 +44,14 @@ private instance (ι : Type) : AdmitsTopologicalGroupStructure (ι → ℝ) :=
   ⟨inferInstanceAs (Group (Multiplicative (ι → ℝ))),
     inferInstanceAs (IsTopologicalGroup (Multiplicative (ι → ℝ)))⟩
 
-private instance (ι : Type) : ArcConnectedSpace (ι → ℝ) :=
-  arcConnectedSpace_of_real_vector_space
+private instance (ι : Type) : InjectivelyPathConnectedSpace (ι → ℝ) :=
+  injectivelyPathConnectedSpace_of_real_vector_space
 
-private instance (ι : Type) : LocallyArcConnectedSpace (ι → ℝ) := by
-  have : ArcConnectedSpace ℝ := arcConnectedSpace_of_real_vector_space
-  have : LocallyArcConnectedSpace ℝ := locallyArcConnectedSpace_of_normedSpace
-  exact locallyArcConnectedSpace_pi
+private instance (ι : Type) : LocallyInjectivelyPathConnectedSpace (ι → ℝ) := by
+  have : InjectivelyPathConnectedSpace ℝ := injectivelyPathConnectedSpace_of_real_vector_space
+  have : LocallyInjectivelyPathConnectedSpace ℝ
+      := locallyInjectivelyPathConnectedSpace_of_normedSpace
+  exact locallyInjectivelyPathConnectedSpace_pi
 
 private instance : ContainsBetaNat Y :=
   ⟨realEvaluation, RealcompactSpace.isClosedEmbedding_realEvaluation.isEmbedding⟩

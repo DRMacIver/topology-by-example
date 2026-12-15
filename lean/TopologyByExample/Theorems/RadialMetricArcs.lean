@@ -22,9 +22,9 @@ open Set Topology Complex Metric
 namespace TopologyByExample.RadialMetric
 
 /-- A ball with all its points collinear with its centre in the radial metric is arc connected. -/
-private theorem arcConnectedSpace_ball {c : ℂ} {r : ℝ} (hr : 0 < r)
+private theorem injectivelyPathConnectedSpace_ball {c : ℂ} {r : ℝ} (hr : 0 < r)
     (hc : ∀ y, toRad y ∈ ball (toRad c) r → Coll c y) :
-    ArcConnectedSpace (ball (toRad c) r) := by
+    InjectivelyPathConnectedSpace (ball (toRad c) r) := by
   let o : ball (toRad c) r := ⟨toRad c, mem_ball_self hr⟩
   suffices h : ∀ y : ball (toRad c) r, ArcJoined o y from
     ⟨fun x y ↦ (h x).symm.trans (h y)⟩
@@ -52,18 +52,19 @@ private theorem arcConnectedSpace_ball {c : ℂ} {r : ℝ} (hr : 0 < r)
   exact sub_eq_zero.mp (abs_eq_zero.mp (hd.resolve_right hy))
 
 /-- Small balls give an arc-connected neighbourhood basis for the radial metric. -/
-theorem locallyArcConnectedSpace : LocallyArcConnectedSpace RadialMetric := by
+theorem locallyInjectivelyPathConnectedSpace : LocallyInjectivelyPathConnectedSpace RadialMetric
+    := by
   refine ⟨fun x U hU hx ↦ ?_⟩
   obtain ⟨c, rfl⟩ := toRad.surjective x
   obtain ⟨ε, hε, hsub⟩ := Metric.mem_nhds_iff.mp (hU.mem_nhds hx)
   by_cases hc : c = 0
   · subst c
     exact ⟨_, isOpen_ball, mem_ball_self hε, hsub,
-      arcConnectedSpace_ball hε (fun y _ ↦ coll_zero_left y)⟩
+      injectivelyPathConnectedSpace_ball hε (fun y _ ↦ coll_zero_left y)⟩
   · let r := min ε ‖c‖
     have hr : 0 < r := lt_min hε (norm_pos_iff.mpr hc)
     refine ⟨_, isOpen_ball, mem_ball_self hr, (ball_subset_ball (min_le_left _ _)).trans hsub,
-      arcConnectedSpace_ball hr ?_⟩
+      injectivelyPathConnectedSpace_ball hr ?_⟩
     intro y hy
     by_contra hn
     rw [mem_ball, dist_comm, dist_eq, rdist_of_not_coll hn] at hy

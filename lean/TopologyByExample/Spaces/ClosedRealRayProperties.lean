@@ -51,11 +51,11 @@ theorem not_compact_space : ¬CompactSpace Space := by
 theorem not_preconnected_space : ¬PreconnectedSpace Space := not_preconnectedSpace_sum
 
 /-- Convex interval components make the sum locally arc connected. -/
-theorem locallyArcConnected_space : LocallyArcConnectedSpace Space := by
-  have hr := locallyArcConnectedSpace_of_convex (convex_Ici (0 : ℝ))
-  have hi := locallyArcConnectedSpace_unitInterval
-  exact locallyArcConnectedSpace_sum_iff.mpr
-    ⟨locallyArcConnectedSpace_sum_iff.mpr ⟨hr, hi⟩, hr⟩
+theorem locallyInjectivelyPathConnected_space : LocallyInjectivelyPathConnectedSpace Space := by
+  have hr := locallyInjectivelyPathConnectedSpace_of_convex (convex_Ici (0 : ℝ))
+  have hi := locallyInjectivelyPathConnectedSpace_unitInterval
+  exact locallyInjectivelyPathConnectedSpace_sum_iff.mpr
+    ⟨locallyInjectivelyPathConnectedSpace_sum_iff.mpr ⟨hr, hi⟩, hr⟩
 
 /-- The compact interval component contains a nonconstant path. -/
 theorem not_totallyPathDisconnected_space : ¬TotallyPathDisconnectedSpace Space := by

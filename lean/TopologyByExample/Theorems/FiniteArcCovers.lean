@@ -227,7 +227,7 @@ theorem HasFiniteArcCover.attachment (hX : HasFiniteArcCover X) (p : X) :
         congrArg (ArcAttachment.base p) ht⟩
     · exact ⟨ArcAttachment.arm p, Finset.mem_insert_self _ _, t, rfl⟩
 
-variable [T2Space X] [LocallyPathConnectedSpace X] [ArcConnectedSpace X]
+variable [T2Space X] [LocallyPathConnectedSpace X] [InjectivelyPathConnectedSpace X]
 variable (hX : NoSimpleClosedCurve X)
 
 include hX in
@@ -237,7 +237,7 @@ theorem hasFiniteArcCover_arcHull (a b : X) : HasFiniteArcCover (arcHull a b) :=
   · subst b
     rw [arcHull_self]
     exact hasFiniteArcCover_of_subsingleton
-  · obtain ⟨p, hp⟩ := ArcConnectedSpace.exists_injective_path a b hab
+  · obtain ⟨p, hp⟩ := InjectivelyPathConnectedSpace.exists_injective_path a b hab
     have hr := range_eq_arcHull hX p hp
     let f : C(I, arcHull a b) :=
       ⟨fun t ↦ ⟨p t, hr ▸ mem_range_self t⟩, p.continuous.subtype_mk _⟩

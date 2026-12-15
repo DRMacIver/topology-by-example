@@ -2917,7 +2917,7 @@ private theorem conditionM3VPKTUMO3WG : Nonempty ((TopologyByExample.KhalimskyLi
 private theorem factHY6X4UAEJGUS : ¬(TopologyByExample.TotallyPathDisconnectedSpace (TopologyByExample.OpenExtension ((TopologyByExample.KhalimskyLine) ⊕ (TopologyByExample.AlmostDisjointNoetherianNat)))) :=
   have _h2501 : Nonempty ((TopologyByExample.KhalimskyLine) ⊕ (TopologyByExample.AlmostDisjointNoetherianNat)) := conditionM3VPKTUMO3WG
   propLogicR6E4PL2BOPDS _ («conditional_rule.open-extension-not-totally-path-disconnected» (X := ((TopologyByExample.KhalimskyLine) ⊕ (TopologyByExample.AlmostDisjointNoetherianNat))))
-private theorem factOGXBSBQM45WS : ¬(TopologyByExample.ArcConnectedSpace (sp6NB5TSYZSPYU)) :=
+private theorem factOGXBSBQM45WS : ¬(TopologyByExample.InjectivelyPathConnectedSpace (sp6NB5TSYZSPYU)) :=
   propLogicFMFBO3QBI4TO _ _ factHY6X4UAEJGUS («conditional_rule.closed-extension-nonconstant-path-not-arc-connected» (X := (TopologyByExample.OpenExtension ((TopologyByExample.KhalimskyLine) ⊕ (TopologyByExample.AlmostDisjointNoetherianNat)))))
 private theorem factFXOCPHX2PJ3B : ¬(T2Space (sp6NB5TSYZSPYU)) :=
   propLogic4Y7JZ2XRXGXJ _ _ _ factTBBB5NA7ZU7J factOGXBSBQM45WS (fun _ _ ↦ «conditional_rule.hausdorff-path-connected-implies-arc-connected» (X := (sp6NB5TSYZSPYU)))
@@ -3676,7 +3676,7 @@ private theorem fact3BIPZJ6DEGCH : TopologyByExample.PathPreconnectedSpace (spRH
 private theorem factTN4ZA5TT5UEY : ¬(TopologyByExample.TotallyPathDisconnectedSpace (spBIZKB62KPFPB)) :=
   have _h3241 : Nonempty ((TopologyByExample.KTopology) ⊕ ((CofiniteTopology ℕ) × (TopologyByExample.NatTopScottSpace))) := conditionDL3H4A47P6E3
   propLogicR6E4PL2BOPDS _ («conditional_rule.open-extension-not-totally-path-disconnected» (X := ((TopologyByExample.KTopology) ⊕ ((CofiniteTopology ℕ) × (TopologyByExample.NatTopScottSpace)))))
-private theorem factF5JLFTTVKOGH : ¬(TopologyByExample.ArcConnectedSpace (spRH5LQNCDW56B)) :=
+private theorem factF5JLFTTVKOGH : ¬(TopologyByExample.InjectivelyPathConnectedSpace (spRH5LQNCDW56B)) :=
   propLogicFMFBO3QBI4TO _ _ factTN4ZA5TT5UEY («conditional_rule.closed-extension-nonconstant-path-not-arc-connected» (X := (spBIZKB62KPFPB)))
 private theorem factXY5NCOJFT52H : ¬(T2Space (spRH5LQNCDW56B)) :=
   propLogic4Y7JZ2XRXGXJ _ _ _ fact3BIPZJ6DEGCH factF5JLFTTVKOGH (fun _ _ ↦ «conditional_rule.hausdorff-path-connected-implies-arc-connected» (X := (spRH5LQNCDW56B)))
@@ -3819,7 +3819,7 @@ private theorem condition3OT6ZK4H5RTB : Nonempty (((TopologyByExample.PosetTwoZe
 private theorem factJ25ACUTBKIHT : ¬(TopologyByExample.TotallyPathDisconnectedSpace (TopologyByExample.OpenExtension (((TopologyByExample.PosetTwoZeros) × (ℚ)) ⊕ ((CofiniteTopology ℕ) × (TopologyByExample.NatTopScottSpace))))) :=
   have _h3364 : Nonempty (((TopologyByExample.PosetTwoZeros) × (ℚ)) ⊕ ((CofiniteTopology ℕ) × (TopologyByExample.NatTopScottSpace))) := condition3OT6ZK4H5RTB
   propLogicR6E4PL2BOPDS _ («conditional_rule.open-extension-not-totally-path-disconnected» (X := (((TopologyByExample.PosetTwoZeros) × (ℚ)) ⊕ ((CofiniteTopology ℕ) × (TopologyByExample.NatTopScottSpace)))))
-private theorem factSJJHQZJFZ46Q : ¬(TopologyByExample.ArcConnectedSpace (spPV2VIFKN3MOO)) :=
+private theorem factSJJHQZJFZ46Q : ¬(TopologyByExample.InjectivelyPathConnectedSpace (spPV2VIFKN3MOO)) :=
   propLogicFMFBO3QBI4TO _ _ factJ25ACUTBKIHT («conditional_rule.closed-extension-nonconstant-path-not-arc-connected» (X := (TopologyByExample.OpenExtension (((TopologyByExample.PosetTwoZeros) × (ℚ)) ⊕ ((CofiniteTopology ℕ) × (TopologyByExample.NatTopScottSpace))))))
 private theorem factNBQ6B7UDZVQK : ¬(T2Space (spPV2VIFKN3MOO)) :=
   propLogic4Y7JZ2XRXGXJ _ _ _ factQF4ZOGMFQO35 factSJJHQZJFZ46Q (fun _ _ ↦ «conditional_rule.hausdorff-path-connected-implies-arc-connected» (X := (spPV2VIFKN3MOO)))
@@ -4112,7 +4112,7 @@ private theorem conditionU6SSNSBEGGVG : Nonempty ((TopologyByExample.KhalimskyLi
 private theorem factSVV54HIYVZT2 : ¬(TopologyByExample.TotallyPathDisconnectedSpace (TopologyByExample.OpenExtension ((TopologyByExample.KhalimskyLine) ⊕ (CofiniteTopology ℕ)))) :=
   have _h3637 : Nonempty ((TopologyByExample.KhalimskyLine) ⊕ (CofiniteTopology ℕ)) := conditionU6SSNSBEGGVG
   propLogicR6E4PL2BOPDS _ («conditional_rule.open-extension-not-totally-path-disconnected» (X := ((TopologyByExample.KhalimskyLine) ⊕ (CofiniteTopology ℕ))))
-private theorem factAJNGZBAO2N52 : ¬(TopologyByExample.ArcConnectedSpace (spB6OEUKBXR5ND)) :=
+private theorem factAJNGZBAO2N52 : ¬(TopologyByExample.InjectivelyPathConnectedSpace (spB6OEUKBXR5ND)) :=
   propLogicFMFBO3QBI4TO _ _ factSVV54HIYVZT2 («conditional_rule.closed-extension-nonconstant-path-not-arc-connected» (X := (TopologyByExample.OpenExtension ((TopologyByExample.KhalimskyLine) ⊕ (CofiniteTopology ℕ)))))
 private theorem factPNSGW5OXTM5V : ¬(T2Space (spB6OEUKBXR5ND)) :=
   propLogic4Y7JZ2XRXGXJ _ _ _ factU5JTI2C6WUFH factAJNGZBAO2N52 (fun _ _ ↦ «conditional_rule.hausdorff-path-connected-implies-arc-connected» (X := (spB6OEUKBXR5ND)))
@@ -4206,7 +4206,7 @@ private theorem factI7C2KV7S7XRP : ¬(TopologyByExample.CoherentSpace TopologyBy
 private theorem factPVNOSF2RFTDL : ¬(TopologyByExample.KCSpace TopologyByExample.OpenProblemFrontierSpaces.UncountableJohnstoneDcpo) :=
   propLogicBTI3WTX5LYSO _ _ factI7C2KV7S7XRP (fun _ ↦ «conditional_rule.kc-implies-coherent» (X := (TopologyByExample.OpenProblemFrontierSpaces.UncountableJohnstoneDcpo)))
 private theorem factJTPC7QMX4GVK : LocallyPathConnectedSpace TopologyByExample.OpenProblemFrontierSpaces.UncountableJohnstoneDcpo := TopologyByExample.OpenProblemSpacesMainClosures.uncountableJohnstone_locallyPathConnected
-private theorem fact54X5DNNORCLP : ¬(TopologyByExample.LocallyArcConnectedSpace TopologyByExample.OpenProblemFrontierSpaces.UncountableJohnstoneDcpo) := TopologyByExample.OpenProblemSpacesMainClosures.uncountableJohnstone_not_locallyArcConnected
+private theorem fact54X5DNNORCLP : ¬(TopologyByExample.LocallyInjectivelyPathConnectedSpace TopologyByExample.OpenProblemFrontierSpaces.UncountableJohnstoneDcpo) := TopologyByExample.OpenProblemSpacesMainClosures.uncountableJohnstone_not_locallyInjectivelyPathConnected
 private theorem factXTPIOH7BHVRF : ¬(T2Space TopologyByExample.OpenProblemFrontierSpaces.UncountableJohnstoneDcpo) :=
   propLogic4Y7JZ2XRXGXJ _ _ _ factJTPC7QMX4GVK fact54X5DNNORCLP (fun _ _ ↦ «conditional_rule.hausdorff-locally-path-connected-implies-locally-arc-connected» (X := (TopologyByExample.OpenProblemFrontierSpaces.UncountableJohnstoneDcpo)))
 private theorem factUABEGV4QQQFD : TopologyByExample.DSpace TopologyByExample.OpenProblemFrontierSpaces.UncountableJohnstoneDcpo :=
@@ -4261,7 +4261,7 @@ private theorem conditionJ5EQFSETQFPP : Nonempty TopologyByExample.OpenProblemFr
 private theorem factDHIAC5E7N56Z : ¬(TopologyByExample.TotallyPathDisconnectedSpace (TopologyByExample.OpenExtension (TopologyByExample.OpenProblemFrontierSpaces.UncountableJohnstoneDcpo))) :=
   have _h3768 : Nonempty TopologyByExample.OpenProblemFrontierSpaces.UncountableJohnstoneDcpo := conditionJ5EQFSETQFPP
   propLogicR6E4PL2BOPDS _ («conditional_rule.open-extension-not-totally-path-disconnected» (X := (TopologyByExample.OpenProblemFrontierSpaces.UncountableJohnstoneDcpo)))
-private theorem factDD3Z7DHRCIGJ : ¬(TopologyByExample.ArcConnectedSpace (spQUGE2LHA6XHM)) :=
+private theorem factDD3Z7DHRCIGJ : ¬(TopologyByExample.InjectivelyPathConnectedSpace (spQUGE2LHA6XHM)) :=
   propLogicFMFBO3QBI4TO _ _ factDHIAC5E7N56Z («conditional_rule.closed-extension-nonconstant-path-not-arc-connected» (X := (TopologyByExample.OpenExtension (TopologyByExample.OpenProblemFrontierSpaces.UncountableJohnstoneDcpo))))
 private theorem factMTPMNIYFT4IA : ¬(T2Space (spQUGE2LHA6XHM)) :=
   propLogic4Y7JZ2XRXGXJ _ _ _ factWHOIK2GYRGWB factDD3Z7DHRCIGJ (fun _ _ ↦ «conditional_rule.hausdorff-path-connected-implies-arc-connected» (X := (spQUGE2LHA6XHM)))

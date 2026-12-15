@@ -43,13 +43,13 @@ theorem proved :
   have hNotCC : ¬CountablyCompactSpace ℝ := fun _ ↦
     RealLine.not_compactSpace compactSpace_of_paracompactSpace_of_countablyCompactSpace
   have : HasClosedPoint LongRay := hasClosedPoint_of_t1Space
-  have := LongRay.locallyArcConnectedSpace
+  have := LongRay.locallyInjectivelyPathConnectedSpace
   have hNotSigma : ¬SigmaCompactSpace LongRay := fun _ ↦
     LongRay.not_compactSpace LindelofSpace.compactSpace
   have := ContinuumCube.compactSpace
   have := ContinuumCube.t2Space
-  have := ContinuumCube.arcConnectedSpace
-  have := ContinuumCube.locallyArcConnectedSpace
+  have := ContinuumCube.injectivelyPathConnectedSpace
+  have := ContinuumCube.locallyInjectivelyPathConnectedSpace
   have := ContinuumCube.not_completelyNormalSpace
   have hNotFC : ¬FirstCountableTopology ContinuumCube := fun _ ↦
     ContinuumCube.not_seqCompactSpace inferInstance

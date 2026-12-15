@@ -119,7 +119,7 @@ theorem arcJoined_c0 (p : X) : ArcJoined c0 p := by
   · have : p = gamX t ht := Subtype.ext hpt.symm
     rw [this]; exact arcJoined_c0_gam ht
 
-instance : ArcConnectedSpace X :=
+instance : InjectivelyPathConnectedSpace X :=
   ⟨fun x y ↦ ((arcJoined_c0 x).symm.trans (arcJoined_c0 y))⟩
 
 /-! ### A free arc -/

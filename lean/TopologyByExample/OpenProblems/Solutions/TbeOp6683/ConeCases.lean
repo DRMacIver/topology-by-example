@@ -45,7 +45,7 @@ private theorem has_uniqueSequentialLimits : UniqueSequentialLimitsSpace ConeSpa
   exact uniqueSequentialLimitsSpace_of_kcSpace
 
 private theorem has_pathConnected : PathPreconnectedSpace ConeSpace := by
-  have : ArcConnectedSpace ConeSpace := UniformCone.arcConnectedSpace_any
+  have : InjectivelyPathConnectedSpace ConeSpace := UniformCone.injectivelyPathConnectedSpace_any
   exact inferInstance
 
 /-- TBE-OP-8287 follows from the uniform cone over the cocountable reals. -/
@@ -145,7 +145,7 @@ theorem op9681 : Curated100Frontier9681 :=
 
 /-- TBE-OP-9782 follows from the uniform cone over the cocountable reals. -/
 theorem op9782 : Curated100Frontier9782 :=
-  ⟨ConeSpace, inferInstance, UniformCone.arcConnectedSpace_any, cone_kcSquare,
+  ⟨ConeSpace, inferInstance, (@TopologyByExample.ArcConnectedSpace.of_injectivelyPathConnectedSpace _ _ (UniformCone.injectivelyPathConnectedSpace_any) _), cone_kcSquare,
     cone_not_soberSpace⟩
 
 /-- TBE-OP-10103 follows from the uniform cone over the cocountable reals. -/
@@ -154,16 +154,18 @@ theorem op10103 : Curated100Frontier10103 :=
 
 /-- TBE-OP-10281 follows from the uniform cone over the cocountable reals. -/
 theorem op10281 : Curated100Frontier10281 :=
-  ⟨ConeSpace, inferInstance, UniformCone.arcConnectedSpace_any, has_kcSpace,
+  ⟨ConeSpace, inferInstance, (@TopologyByExample.ArcConnectedSpace.of_injectivelyPathConnectedSpace _ _ (UniformCone.injectivelyPathConnectedSpace_any) _), has_kcSpace,
     cone_not_soberSpace⟩
 
 /-- TBE-OP-10286 follows from the uniform cone over the cocountable reals. -/
 theorem op10286 : Curated100Frontier10286 :=
-  ⟨ConeSpace, inferInstance, UniformCone.arcConnectedSpace_any, has_uniqueSequentialLimits,
+  ⟨ConeSpace, inferInstance, (@TopologyByExample.ArcConnectedSpace.of_injectivelyPathConnectedSpace _ _ (UniformCone.injectivelyPathConnectedSpace_any) _),
+      has_uniqueSequentialLimits,
     cone_not_soberSpace⟩
 
 /-- TBE-OP-10397 follows from the uniform cone over the cocountable reals. -/
 theorem op10397 : Curated100Frontier10397 :=
-  ⟨ConeSpace, inferInstance, UniformCone.arcConnectedSpace_any, cone_kcSquare, cone_not_t2Space⟩
+  ⟨ConeSpace, inferInstance, (@TopologyByExample.ArcConnectedSpace.of_injectivelyPathConnectedSpace _ _ (UniformCone.injectivelyPathConnectedSpace_any) _), cone_kcSquare,
+      cone_not_t2Space⟩
 
 end TopologyByExample.OpenProblems.Solutions.TbeOp6683.ConeCases

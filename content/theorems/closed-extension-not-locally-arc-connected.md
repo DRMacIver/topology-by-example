@@ -6,7 +6,7 @@ clauses:
   - [~result.locally-arc-connected]
 conditions: [arg1.nonempty]
 status: lean
-lean: TopologyByExample.ClosedExtension.not_locallyArcConnectedSpace
+lean: TopologyByExample.ClosedExtension.not_locallyInjectivelyPathConnectedSpace
 ---
 ## Statement
 

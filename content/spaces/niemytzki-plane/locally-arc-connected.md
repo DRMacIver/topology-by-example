@@ -1,7 +1,7 @@
 ---
 value: true
 status: lean
-lean: TopologyByExample.Niemytzki.locallyArcConnectedSpace
+lean: TopologyByExample.Niemytzki.locallyInjectivelyPathConnectedSpace
 ---
 We show that every point of $N$ has a neighbourhood base of arc-connected open sets.
 

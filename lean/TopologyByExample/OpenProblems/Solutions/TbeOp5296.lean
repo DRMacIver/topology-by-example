@@ -37,11 +37,11 @@ open TopologyByExample.OpenProblems.Solutions.Sweep30E2Wedges
 /-- TBE-OP-5296 holds: `LongRay ⊕ CompactUncountableStar` witnesses the row. -/
 theorem proved :
     OtherPropertiesRowMUA5x175RegularAndLocallyPathConnectedAndNotFirstCountaHD6C27A := by
-  have := LongRay.locallyArcConnectedSpace
+  have := LongRay.locallyInjectivelyPathConnectedSpace
   have := LongRay.not_compactSpace
   have := CompactUncountableStar.compactSpace
   have := CompactUncountableStar.t2Space
-  have := CompactUncountableStar.locallyArcConnectedSpace
+  have := CompactUncountableStar.locallyInjectivelyPathConnectedSpace
   have := CompactHausdorff.compactUncountableStar_eberleinCompact
   have : CorsonCompactSpace CompactUncountableStar := CompactHausdorff.eberleinCompact_corsonCompact
   have : FrechetUrysohnSpace CompactUncountableStar :=

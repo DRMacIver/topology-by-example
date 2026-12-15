@@ -29,7 +29,7 @@ open Set Topology unitInterval Metric
 namespace TopologyByExample.DendriteTheory
 
 variable {X Y : Type*} [TopologicalSpace X] [T2Space X] [CompactSpace X]
-variable [MetricSpace Y] [LocallyPathConnectedSpace Y] [ArcConnectedSpace Y]
+variable [MetricSpace Y] [LocallyPathConnectedSpace Y] [InjectivelyPathConnectedSpace Y]
 
 /-- Extend a finite-tree embedding over one new arc, preserving countably many marks. -/
 theorem exists_marked_attachment_extension (hY : NoSimpleClosedCurve Y)

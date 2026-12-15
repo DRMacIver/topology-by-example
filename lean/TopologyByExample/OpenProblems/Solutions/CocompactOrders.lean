@@ -187,10 +187,11 @@ private instance : FixedPointProperty L := by
   obtain ⟨x,hx⟩ := LongLine.fixedPointProperty.out _ (recover bounded_line (hf.comp cont))
   exact ⟨e x,e.symm.injective (hx.trans (e.symm_apply_apply x).symm)⟩
 
-private instance : ArcConnectedSpace L := by
+private instance : InjectivelyPathConnectedSpace L := by
   constructor
   intro x y h
-  obtain ⟨p,hp⟩ := (arcConnectedSpace_of_t2_pathPreconnected (X := LongLine)).exists_injective_path
+  obtain ⟨p,hp⟩ := (injectivelyPathConnectedSpace_of_t2_pathPreconnected (X
+      := LongLine)).exists_injective_path
     _ _ (e.symm.injective.ne h)
   exact ⟨(p.map cont).cast (e.apply_symm_apply x).symm (e.apply_symm_apply y).symm,
     e.injective.comp hp⟩

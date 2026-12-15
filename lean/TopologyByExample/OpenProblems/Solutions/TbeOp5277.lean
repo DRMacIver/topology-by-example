@@ -37,7 +37,7 @@ row. -/
 theorem proved :
     OtherPropertiesRowMUA8x155RegularAndNotCompletelyNormalAndConnectedAndNotHDD9431 := by
   have : HasClosedPoint Helly.Space := hasClosedPoint_of_t1Space
-  have := Helly.arcConnectedSpace
+  have := Helly.injectivelyPathConnectedSpace
   have := Helly.not_completelyNormalSpace
   have : Nonempty Spaces.TopologistsSineCurveChain.Space :=
     let ⟨x, _⟩ := Spaces.TopologistsSineCurveChain.fixedPoint.out id continuous_id; ⟨x⟩

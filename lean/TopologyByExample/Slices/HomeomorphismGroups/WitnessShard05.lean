@@ -950,7 +950,7 @@ private theorem factCQANAIB4TW6U : ¬(TopologyByExample.FiniteHomeomorphismGroup
   propLogic4UB2S7LKD7V7 _ _ _ factYVEV2LJBM5ZC factAA2CBHSUTMTK (fun _ _ ↦ «conditional_rule.finite-homeo-finitely-many-orbits-implies-finite» (X := (TopologyByExample.ClosedInfiniteBroom)))
 private theorem factUNFLZG4C2ME6 : ¬(TopologyByExample.FiniteHomeomorphismGroup (spZAMSXR6D36IE)) :=
   propLogicNACS6WE5I6RT _ _ _ factCQANAIB4TW6U («conditional_rule.sum-finite-homeo-reflects» (X := (TopologyByExample.ClosedInfiniteBroom)) (Y := (TopologyByExample.DiscreteSourceCardinalities.OrdinalSpace)))
-private theorem factICIP6GQJUVIF : TopologyByExample.ArcConnectedSpace TopologyByExample.ClosedInfiniteBroom := TopologyByExample.ClosedInfiniteBroom.arcConnectedSpace
+private theorem factICIP6GQJUVIF : TopologyByExample.InjectivelyPathConnectedSpace TopologyByExample.ClosedInfiniteBroom := TopologyByExample.ClosedInfiniteBroom.injectivelyPathConnectedSpace
 private theorem factYSNLRLS5BYJW : ¬(Subsingleton TopologyByExample.ClosedInfiniteBroom) :=
   propLogicBTI3WTX5LYSO _ _ fact4V65XDUSHKHJ (fun _ ↦ «conditional_rule.subsingleton-implies-rigid» (X := (TopologyByExample.ClosedInfiniteBroom)))
 private theorem factIC4VMYN7Z7V4 : ¬(Countable TopologyByExample.ClosedInfiniteBroom) :=
