@@ -1,0 +1,19 @@
+problem_id: TBE-OP-8799
+resolution: disproved
+date: '2026-12-15'
+contributor: Deklan Webster
+github: deklanw
+agent: Claude Code
+model: Claude Opus 5.5 / GPT-6.3 Astra
+lean_declaration: TopologyByExample.OpenProblems.Solutions.TbeOp8799.not_curated100Frontier8799
+notes: >-
+  Every countable space with unique sequential limits is well-filtered. In a countable space every
+  compact set is sequentially compact, by a diagonal choice of open sets around an enumeration of
+  the set. Given a filtered family of compact sets whose intersection lies in an open set U, none
+  inside U, choose a decreasing sequence in the family that removes the points outside the
+  intersection one by one, and points outside U in its members; a convergent subsequence has a limit
+  outside U that, by uniqueness of sequential limits, lies in every chosen member, a contradiction.
+  The proof uses no hypothesis beyond ZFC. Not claimed as new. GPT-6.3 Astra wrote an unreviewed
+  natural-language resolution; Claude Opus 5.5 formalized it, following Astra's argument. Separate
+  Claude Opus 5.5 sessions reviewed the Lean.
+points: 10

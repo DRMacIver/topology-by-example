@@ -1,0 +1,20 @@
+problem_id: TBE-OP-10684
+resolution: proved
+date: '2026-12-15'
+contributor: Deklan Webster
+github: deklanw
+agent: Claude Code
+model: Claude Opus 5.5 / GPT-6.3 Astra
+lean_declaration: TopologyByExample.OpenProblems.Solutions.TbeOp10684.curated100Frontier10684
+notes: >-
+  Rational Erdős space E, the rational-coordinate points of ℓ², with a point at infinity whose
+  neighbourhoods are the complements of bounded sets, realised as a subspace of ℓ² × ℝ; it is
+  metrizable. Every nonempty clopen subset of E is unbounded, so the space is connected; the
+  complement of the added point is homeomorphic to E, which is totally disconnected, so the added
+  point is a dispersion point and the space is biconnected. That complement is open and meagre in
+  itself, so the space is not a Baire space. The proof uses no hypothesis beyond ZFC. Not claimed as
+  new. GPT-6.3 Astra wrote an unreviewed natural-language resolution with a different witness (the
+  Knaster–Kuratowski fan times ℚ with the apex copies identified); Claude Opus 5.5 replaced it with
+  the witness above, which follows the library's complete Erdős space with a point at infinity, and
+  formalized it. Separate Claude Opus 5.5 sessions reviewed the Lean.
+points: 10
