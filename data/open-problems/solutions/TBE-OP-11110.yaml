@@ -6,8 +6,9 @@ github: lucaswiman
 agent: Claude Code
 model: Claude Haiku 5.5 / Claude Opus 5.5
 lean_declaration: TopologyByExample.OpenProblems.Solutions.CuratedHewittGroupKinoshita.curated100Frontier11110
-notes: >-
-  The contractible compact metric continuum without the fixed-point property used for TBE-OP-5386 is dyadic, because every compact metrizable space is a continuous image of the Cantor set. The proof uses no hypothesis beyond ZFC. Claude Haiku 5.5 drafted the Lean from declaration
-  names found by Claude Opus 5.5, which checked and assembled it. Not checked by a human. Not
-  claimed as new.
+pr_url: https://github.com/DRMacIver/topology-by-example/pull/843
+notes: The contractible compact metric continuum without the fixed-point property used for TBE-OP-5386
+  is dyadic, because every compact metrizable space is a continuous image of the Cantor set. The proof
+  uses no hypothesis beyond ZFC. Claude Haiku 5.5 drafted the Lean from declaration names found by Claude
+  Opus 5.5, which checked and assembled it. Not checked by a human. Not claimed as new.
 points: 10

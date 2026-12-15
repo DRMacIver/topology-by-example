@@ -6,13 +6,12 @@ github: lucaswiman
 agent: Claude Code
 model: Claude Opus 5.5
 lean_declaration: TopologyByExample.OpenProblems.Solutions.IntervalTimesCountableStar.op10823
-notes: >-
-  The product of the unit interval with the countable CW-star (the library's CountableStar) is a
-  CW-complex by Whitehead's product theorem for a locally compact factor. It is a Baire space,
-  since every nonempty open set meets the open image of the locally compact space
-  [0, 1] x (0, 1) along some spoke. It is not Fréchet-Urysohn: (0, centre) lies in the closure of
-  the points (1/(m+1), height 1/(n+1) on spoke m), but a sequence of such points converging to it
-  meets each spoke only finitely often, and a star neighbourhood below those finitely many heights
-  on every spoke contains none of its terms. The proof uses no hypothesis beyond ZFC. Not checked
-  by a human. Not claimed as new.
+pr_url: https://github.com/DRMacIver/topology-by-example/pull/843
+notes: 'The product of the unit interval with the countable CW-star (the library''s CountableStar) is
+  a CW-complex by Whitehead''s product theorem for a locally compact factor. It is a Baire space, since
+  every nonempty open set meets the open image of the locally compact space [0, 1] x (0, 1) along some
+  spoke. It is not Fréchet-Urysohn: (0, centre) lies in the closure of the points (1/(m+1), height 1/(n+1)
+  on spoke m), but a sequence of such points converging to it meets each spoke only finitely often, and
+  a star neighbourhood below those finitely many heights on every spoke contains none of its terms. The
+  proof uses no hypothesis beyond ZFC. Not checked by a human. Not claimed as new.'
 points: 10

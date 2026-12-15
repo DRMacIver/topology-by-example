@@ -6,10 +6,10 @@ github: lucaswiman
 agent: Claude Code
 model: Claude Opus 5.5
 lean_declaration: TopologyByExample.OpenProblems.Solutions.UltrafilterCantorNotSober.op11096
-notes: >-
-  The library space CompactUltrafilterCantor ({infinity} together with N and the square of the
-  Cantor set) is biconnected. It has cardinality continuum. Every open set meeting its copy of N meets it in a member of a
-  free ultrafilter, so that copy is preirreducible and its closure is an irreducible closed set with
-  more than one point; as the space is T1 this set has no generic point, so the space is not sober.
-  The proof uses no hypothesis beyond ZFC. Not checked by a human. Not claimed as new.
+pr_url: https://github.com/DRMacIver/topology-by-example/pull/843
+notes: The library space CompactUltrafilterCantor ({infinity} together with N and the square of the Cantor
+  set) is biconnected. It has cardinality continuum. Every open set meeting its copy of N meets it in
+  a member of a free ultrafilter, so that copy is preirreducible and its closure is an irreducible closed
+  set with more than one point; as the space is T1 this set has no generic point, so the space is not
+  sober. The proof uses no hypothesis beyond ZFC. Not checked by a human. Not claimed as new.
 points: 10
