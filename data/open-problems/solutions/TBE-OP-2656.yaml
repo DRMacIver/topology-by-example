@@ -12,3 +12,4 @@ notes: >-
   kernel to the space is constant or a left translation. Thus every homeomorphism is a left
   translation. Some do not commute, whereas uniqueness would identify left and right translations
   for any semitopological group structure. Claude Opus 5.5 reviewed the Lean proof.
+points: 60

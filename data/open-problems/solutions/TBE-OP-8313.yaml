@@ -1,0 +1,9 @@
+problem_id: TBE-OP-8313
+resolution: disproved
+date: 2026-12-14
+contributor: David R. MacIver
+github: DRMacIver
+agent: Antigravity
+model: Gemini 4 Neon
+lean_declaration: TopologyByExample.OpenProblems.Solutions.tbe_op_8313
+notes: "Disproved in ZFC: every pseudocompact submetrizable space has a coarser pseudocompact metrizable topology, which must be totally bounded, hence separable, giving cardinality at most c <= 2^c."

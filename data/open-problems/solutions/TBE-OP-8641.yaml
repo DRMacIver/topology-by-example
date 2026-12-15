@@ -16,3 +16,4 @@ notes: >-
   yields a well-ordered decreasing chain of traces with empty intersection, and such
   a chain has a set that splits every trace, so neither it nor its complement is
   big. Hence the intersection of the family meets A, so it is not contained in U.
+points: 20

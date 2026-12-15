@@ -10,3 +10,4 @@ notes: >-
   Use the group of TBE-OP-0473. The open rectangles in its square have the identity in the closure
   of their union, while no countable subfamily does. A Fréchet–Urysohn square would be countably
   tight. Claude Opus 5.5 reviewed the Lean proof.
+points: 180

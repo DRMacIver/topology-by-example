@@ -19,3 +19,4 @@ notes: >
   Cantor sets. Since R is separable, it contains a countable dense subgroup G whose Raikov completion is R.
   The cut-system binary-search retraction extends continuously to the completion, so CantorLeft and CantorRight
   are continuous images of the two factors and R is not R-factorizable by Reznichenko's obstruction.
+points: 60

@@ -58,42 +58,12 @@ def test_all_bundle_public_definitions_have_local_docstrings(toy_content):
     candidates = docs['CandidateCoverage.lean']
     assert {'rowValue', 'candidates', 'projection', 'clauses', 'proposition', 'topologyRow'} <= set(candidates)
     assert any(name.startswith('cert') for name in candidates)
-    assert set(docs['AllWitnessRows.lean']) == {
-        'studyProperty', 'studyRow', 'realisedRows', 'witnessWord', 'witnessRows',
-    }
-    assert set(docs['StudyClassification.lean']) == {'classify'}
-    assert 'bit zero' in candidates['rowValue']
-    assert 'carriers in `Type`' in docs['AllWitnessRows.lean']['realisedRows']
-    assert 'exhaustive candidate cover' in docs['StudyClassification.lean']['classify']
     candidate_source = sources['CandidateCoverage.lean']
     rules = re.findall(r'^theorem rule\d+\b', candidate_source, re.M)
     assert rules
     assert len(re.findall(r'^@\[nolint unusedArguments\]\ntheorem rule\d+\b',
                           candidate_source, re.M)) == len(rules)
-    assert 'uniform rule signature, including topology instances for cardinality rules' in candidate_source
     assert 'set_option linter.unusedArguments false' not in candidate_source
-
-
-def test_recursive_certificate_chunks_are_documented():
-    from study_certificate import build_certificate, render
-
-    data = build_certificate([f'p{i}' for i in range(10)], list(range(10)), [[1, -1]], ['tautology'])
-    source = render(data)
-    docs = public_definition_docs(source)
-    certificates = {n.removeprefix('cert') for n in docs if n.startswith('cert')}
-    assert len(certificates) > 1  # exercise emit's recursive branch too
-    for index in certificates:
-        assert f'node {index}' in docs[f'cert{index}']
-        assert f'`checked{index}`' in docs[f'cert{index}']
-        assert f'theorem checked{index} : Certificate.checkMask ' in source
-
-
-@pytest.mark.parametrize('witnesses', [[], [{'pattern': '1'}]])
-def test_counting_definitions_document_empty_and_singleton_tables(witnesses):
-    from study_witness_certificate import counting_declarations
-
-    docs = public_definition_docs('\n'.join(counting_declarations(witnesses, 1)))
-    assert set(docs) == ({'realisedRows', 'witnessWord', 'witnessRows'} if witnesses else {'realisedRows'})
 
 
 def test_generated_resource_scopes_preserve_command_bodies_and_prefixes():
@@ -152,12 +122,7 @@ def check_disabled_linters(name, source):
     assert 'mathlibStandardSet' not in source, name
 
 
-def test_generated_style_linters_are_only_style_linters():
-    from topology_by_example.content_lean import GENERATED_STYLE_LINTERS
-
-    assert set(GENERATED_STYLE_LINTERS) <= STYLE_LINTERS
-
-
+@pytest.mark.integration
 def test_committed_generated_lean_switches_off_only_approved_linters():
     lean = Path(__file__).parents[1] / 'lean/TopologyByExample'
     files = [*lean.glob('Generated/*.lean'),

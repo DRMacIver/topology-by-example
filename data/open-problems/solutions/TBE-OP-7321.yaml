@@ -9,3 +9,4 @@ lean_declaration: TopologyByExample.OpenProblems.Solutions.TbeOp6655.Obstruction
 notes: >-
   Without a common specialization, a well-ordering gives a continuous fixed-point-free map. A
   common specialization lies in no proper open set and yields a contraction.
+points: 60

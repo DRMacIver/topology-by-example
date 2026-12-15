@@ -10,3 +10,4 @@ notes: >-
   Use the half-summable sequence space. The compact metric domain of the counterexample is
   paracompact Hausdorff. See Michael, Some problems, Question 3.4, pp. 275–276. The proof uses
   finite simplices and a limiting level. Claude Opus 5.5 reviewed the Lean proof.
+points: 180
