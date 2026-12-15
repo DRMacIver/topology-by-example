@@ -8,6 +8,7 @@ module
 public import TopologyByExample.Spaces.ContactAction
 import TopologyByExample.Spaces.ThinTopology
 import Mathlib.Order.Filter.AtTopBot.Finset
+import Mathlib.GroupTheory.Subgroup.Center
 
 /-!
 # Discontinuous composition on a connected translation space
@@ -167,5 +168,41 @@ public theorem realize_limits (M : Model) (A : Type) [Subsingleton A]
   · exact hP.1.subset
   · intro D
     simp [hprod D]
+
+/-- The centre of an abelian incidence group is infinite when the group is. -/
+public theorem infinite_center_of_comm (M : Model) (comm : ∀ x y : M.G, x * y = y * x) :
+    Infinite (Subgroup.center M.G) :=
+  Infinite.of_injective
+    (fun y : M.G ↦ (⟨y, Subgroup.mem_center_iff.mpr fun x ↦ comm x y⟩ : Subgroup.center M.G))
+    (fun _ _ h ↦ congrArg Subtype.val h)
+
+/-- The centre of a product of a group with an infinite abelian group is infinite. -/
+public theorem infinite_center_prod (H K : Type) [Group H] [CommGroup K] [Infinite K] :
+    Infinite (Subgroup.center (H × K)) := by
+  have central (x : K) : ((1 : H), x) ∈ Subgroup.center (H × K) := by
+    apply Subgroup.mem_center_iff.mpr
+    rintro ⟨a, b⟩
+    exact Prod.ext ((mul_one a).trans (one_mul a).symm) (mul_comm b x)
+  exact Infinite.of_injective
+    (fun x : K ↦ (⟨(1, x), central x⟩ : Subgroup.center (H × K)))
+    (fun _ _ h ↦ congrArg Prod.snd (congrArg Subtype.val h))
+
+/-- The centre of the group of the cyclic incidence model is infinite. -/
+public instance : Infinite (Subgroup.center Incidence.cyclic.G) :=
+  infinite_center_of_comm Incidence.cyclic Incidence.cyclic_comm
+
+/-- The centre of the group of the ternary incidence model is infinite. -/
+public instance : Infinite (Subgroup.center Incidence.ternary.G) :=
+  infinite_center_of_comm Incidence.ternary Incidence.ternary_comm
+
+/-- The centre of the group of the mixed incidence model is infinite. -/
+public instance : Infinite (Subgroup.center Incidence.mixed.G) := by
+  have : Infinite (Multiplicative ℤ) := Incidence.cyclic.infinite
+  exact infinite_center_prod Incidence.D (Multiplicative ℤ)
+
+/-- The centre of the group of the periodic incidence model is infinite. -/
+public instance : Infinite (Subgroup.center Incidence.periodic.G) := by
+  have : Infinite (Incidence.V 2) := Incidence.boolean.infinite
+  exact infinite_center_prod Incidence.D (Incidence.V 2)
 
 end TopologyByExample.Spaces.ContactGraph

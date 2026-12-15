@@ -1,0 +1,14 @@
+problem_id: TBE-OP-9765
+resolution: disproved
+date: "2026-12-14"
+contributor: Evgenii Pavlov
+github: ep599
+agent: Codex
+model: GPT-6
+lean_declaration: TopologyByExample.OpenProblems.Solutions.CWCounting.op9765
+points: 10
+notes: >-
+  Every compact subset of a CW complex is second countable.
+  A countable compact cover therefore gives hereditary separability.
+  Failure of countable dense homogeneity gives a countable dense
+  subset, so the CW complex is sigma-compact.

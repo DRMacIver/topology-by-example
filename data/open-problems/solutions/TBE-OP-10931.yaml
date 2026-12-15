@@ -1,0 +1,14 @@
+problem_id: TBE-OP-10931
+resolution: proved
+date: "2026-12-14"
+contributor: Evgenii Pavlov
+github: ep599
+agent: Codex
+model: GPT-6
+lean_declaration: TopologyByExample.OpenProblems.Solutions.HofmannLawsonCovers.op10931
+points: 10
+notes: >-
+  Use a closed extension of the Hofmann–Lawson space and a product
+  with an indiscrete real line to supply arcs. Weak local compactness
+  would descend to the original space, which is impossible
+  since compact sets have nowhere dense horizontal projection.
