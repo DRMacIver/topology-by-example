@@ -30,6 +30,7 @@ public import TopologyByExample.Spaces.BiconnectedBridgeParacompactProfiles
 public import TopologyByExample.Spaces.BiconnectedBridgeProfiles
 public import TopologyByExample.Spaces.BiconnectedGroups.Example
 public import TopologyByExample.Spaces.BiconnectedGroups.Submetrizable
+public import TopologyByExample.Spaces.BranchSpace
 public import TopologyByExample.Spaces.BucketHandle
 public import TopologyByExample.Spaces.BucketHandleArcs
 public import TopologyByExample.Spaces.CWCylinderExamples
@@ -65,6 +66,7 @@ public import TopologyByExample.Spaces.DiscreteReals
 public import TopologyByExample.Spaces.DiscreteSourceCardinalities
 public import TopologyByExample.Spaces.DispersionCardinality
 public import TopologyByExample.Spaces.DispersionTailSolomonScattered
+public import TopologyByExample.Spaces.DyadicL2Group
 public import TopologyByExample.Spaces.Ellentuck
 public import TopologyByExample.Spaces.EllentuckAlmostDisjoint
 public import TopologyByExample.Spaces.EllentuckBaire
@@ -118,6 +120,7 @@ public import TopologyByExample.Spaces.PowerCardinalities
 public import TopologyByExample.Spaces.PrimeIdealTopology
 public import TopologyByExample.Spaces.PuncturedFanUltrafilterAttachment
 public import TopologyByExample.Spaces.PuncturedFedorchuk
+public import TopologyByExample.Spaces.RationalKTopology
 public import TopologyByExample.Spaces.RationalsPower
 public import TopologyByExample.Spaces.RealDirectSum
 public import TopologyByExample.Spaces.RealExtensions
@@ -171,6 +174,7 @@ public import TopologyByExample.Theorems.ClosedSetMetricCollapse
 public import TopologyByExample.Theorems.CocountableTopology
 public import TopologyByExample.Theorems.CofiniteTopology
 public import TopologyByExample.Theorems.CoherentOpenUnion
+public import TopologyByExample.Theorems.Collectionwise
 public import TopologyByExample.Theorems.CollectionwiseNormal
 public import TopologyByExample.Theorems.CompactAbelian.ProductChars
 public import TopologyByExample.Theorems.CompactHausdorffBatch2Harvest
@@ -290,6 +294,7 @@ public import TopologyByExample.Theorems.NetworkSquare
 public import TopologyByExample.Theorems.NetworkValues
 public import TopologyByExample.Theorems.Networks
 public import TopologyByExample.Theorems.NewHelperBaseMainClosures
+public import TopologyByExample.Theorems.NiemytzkiNonMetaLindelof
 public import TopologyByExample.Theorems.NormalityObstructions
 public import TopologyByExample.Theorems.OnePointWithTop
 public import TopologyByExample.Theorems.OpenNatExtension
@@ -328,6 +333,7 @@ public import TopologyByExample.Theorems.RealEmbeddings
 public import TopologyByExample.Theorems.RealLineIllustrations
 public import TopologyByExample.Theorems.Realcompact
 public import TopologyByExample.Theorems.RearrangementNumber.Riemann
+public import TopologyByExample.Theorems.Refinements
 public import TopologyByExample.Theorems.RegularOpenAlgebra
 public import TopologyByExample.Theorems.ResidualContinuumCardinalities
 public import TopologyByExample.Theorems.ScatteredGaps
@@ -821,6 +827,32 @@ example : T2Space TopologyByExample.BiconnectedGroups.Example :=
 -- Condition nonempty of biconnected-plane-power-group
 example : Nonempty TopologyByExample.BiconnectedGroups.Example :=
     inferInstance
+-- branch-space
+noncomputable example : TopologicalSpace TopologyByExample.BranchSpace := inferInstance
+-- branch-space: hereditarily-lindelof = false
+example : ¬(HereditarilyLindelofSpace TopologyByExample.BranchSpace) :=
+    TopologyByExample.BranchSpace.not_hereditarilyLindelofSpace
+-- branch-space: hereditarily-separable = true
+example : TopologyByExample.HereditarilySeparableSpace TopologyByExample.BranchSpace :=
+    inferInstance
+-- branch-space: lindelof = false
+example : ¬(LindelofSpace TopologyByExample.BranchSpace) :=
+    TopologyByExample.BranchSpace.not_lindelofSpace
+-- branch-space: metacompact = false
+example : ¬(TopologyByExample.MetacompactSpace TopologyByExample.BranchSpace) :=
+    TopologyByExample.BranchSpace.not_metacompactSpace
+-- branch-space: semiregular = true
+example : TopologyByExample.SemiregularSpace TopologyByExample.BranchSpace :=
+    inferInstance
+-- branch-space: separable = true
+example : TopologicalSpace.SeparableSpace TopologyByExample.BranchSpace :=
+    inferInstance
+-- branch-space: t0 = true
+example : T0Space TopologyByExample.BranchSpace :=
+    inferInstance
+-- branch-space: t1 = false
+example : ¬(T1Space TopologyByExample.BranchSpace) :=
+    TopologyByExample.BranchSpace.not_t1Space
 -- bridge-tree-deleted-plank-balogh
 noncomputable example : TopologicalSpace TopologyByExample.BridgeProfiles.DeletedPlankBalogh := inferInstance
 -- bridge-tree-deleted-plank-balogh: biconnected = true
@@ -1193,6 +1225,32 @@ example : Nonempty TopologyByExample.DispersionTailSolomonScattered :=
 -- Condition nontrivial of dispersion-tail-solomon-scattered
 example : Nontrivial TopologyByExample.DispersionTailSolomonScattered :=
     inferInstance
+-- dyadic-l2-group
+noncomputable example : TopologicalSpace TopologyByExample.DyadicL2Group := inferInstance
+-- dyadic-l2-group: admits-topological-group-structure = true
+example : TopologyByExample.AdmitsTopologicalGroupStructure TopologyByExample.DyadicL2Group :=
+    TopologyByExample.DyadicL2Group.admitsTopologicalGroupStructure
+-- dyadic-l2-group: completely-metrizable = true
+example : TopologicalSpace.IsCompletelyMetrizableSpace TopologyByExample.DyadicL2Group :=
+    inferInstance
+-- dyadic-l2-group: countable-dense-homogeneous = true
+example : TopologyByExample.CountableDenseHomogeneousSpace TopologyByExample.DyadicL2Group :=
+    TopologyByExample.DyadicL2Group.countableDenseHomogeneous
+-- dyadic-l2-group: linearly-orderable = false
+example : ¬(∃ o : LinearOrder TopologyByExample.DyadicL2Group, @OrderTopology TopologyByExample.DyadicL2Group _ o.toPreorder) :=
+    TopologyByExample.DyadicL2Group.not_linearlyOrderable
+-- dyadic-l2-group: separable = true
+example : TopologicalSpace.SeparableSpace TopologyByExample.DyadicL2Group :=
+    inferInstance
+-- dyadic-l2-group: strongly-locally-homogeneous = false
+example : ¬(TopologyByExample.StronglyLocallyHomogeneousSpace TopologyByExample.DyadicL2Group) :=
+    TopologyByExample.DyadicL2Group.not_stronglyLocallyHomogeneous
+-- dyadic-l2-group: totally-separated = true
+example : TotallySeparatedSpace TopologyByExample.DyadicL2Group :=
+    inferInstance
+-- dyadic-l2-group: zero-dimensional = false
+example : ¬(ZeroDimensionalSpace TopologyByExample.DyadicL2Group) :=
+    TopologyByExample.DyadicL2Group.not_zeroDimensional
 -- ellentuck-topology
 noncomputable example : TopologicalSpace TopologyByExample.Ellentuck := inferInstance
 -- ellentuck-topology: baire = true
@@ -2007,6 +2065,9 @@ example : TopologyByExample.LocallyArcConnectedSpace TopologyByExample.Niemytzki
 -- niemytzki-plane: locally-metrizable = true
 example : TopologyByExample.LocallyMetrizableSpace TopologyByExample.Niemytzki :=
     TopologyByExample.LocalMore.niemytzki
+-- niemytzki-plane: meta-lindelof = false
+example : ¬(TopologyByExample.MetaLindelofSpace TopologyByExample.Niemytzki) :=
+    TopologyByExample.SatV2.not_metaLindelofSpace
 -- niemytzki-plane: nowhere-locally-compact = false
 example : ¬(TopologyByExample.NowhereLocallyCompactSpace TopologyByExample.Niemytzki) :=
     TopologyByExample.Niemytzki.not_nowhere
@@ -2670,6 +2731,35 @@ example : T0Space (PrimeSpectrum ℤ) :=
     inferInstance
 -- Condition nonempty of prime-ideal-topology
 example : Nonempty (PrimeSpectrum ℤ) :=
+    inferInstance
+-- rational-k-topology
+noncomputable example : TopologicalSpace TopologyByExample.RationalKTopology := inferInstance
+-- rational-k-topology: baire = true
+example : BaireSpace TopologyByExample.RationalKTopology :=
+    TopologyByExample.RationalKTopology.baireSpace
+-- rational-k-topology: collectionwise-hausdorff = false
+example : ¬(TopologyByExample.CollectionwiseHausdorffSpace TopologyByExample.RationalKTopology) :=
+    TopologyByExample.RationalKTopology.not_collectionwiseHausdorffSpace
+-- rational-k-topology: countably-metacompact = false
+example : ¬(TopologyByExample.CountablyMetacompactSpace TopologyByExample.RationalKTopology) :=
+    TopologyByExample.RationalKTopology.not_countablyMetacompactSpace
+-- rational-k-topology: locally-connected = false
+example : ¬(LocallyConnectedSpace TopologyByExample.RationalKTopology) :=
+    TopologyByExample.RationalKTopology.not_locallyConnectedSpace
+-- rational-k-topology: locally-metrizable = true
+example : TopologyByExample.LocallyMetrizableSpace TopologyByExample.RationalKTopology :=
+    TopologyByExample.RationalKTopology.locallyMetrizableSpace
+-- rational-k-topology: regular = false
+example : ¬(RegularSpace TopologyByExample.RationalKTopology) :=
+    TopologyByExample.RationalKTopology.not_regularSpace
+-- rational-k-topology: second-countable = true
+example : SecondCountableTopology TopologyByExample.RationalKTopology :=
+    TopologyByExample.RationalKTopology.secondCountableTopology
+-- rational-k-topology: t2 = true
+example : T2Space TopologyByExample.RationalKTopology :=
+    TopologyByExample.RationalKTopology.t2Space
+-- Condition nonempty of rational-k-topology
+example : Nonempty TopologyByExample.RationalKTopology :=
     inferInstance
 -- rationals-open-extension
 noncomputable example : TopologicalSpace (TopologyByExample.OpenExtension ℚ) := inferInstance
