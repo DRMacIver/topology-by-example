@@ -1,0 +1,16 @@
+problem_id: TBE-OP-0103
+resolution: literature_resolution
+side: consistent_not
+date: "2026-12-15"
+contributor: Evgenii Pavlov
+github: ep599
+agent: Antigravity
+model: Gemini 4 Neon
+lean_declaration: TopologyByExample.OpenProblems.Solutions.AgySetTheoryWave4Katowice.not_distinctUniformUltrafilterSpacesHomeomorphic_of_gch
+forcing_declaration: TopologyByExample.Cardinals.gchConsistentWithZFC
+points: 90
+notes: >-
+  Consistent negative resolution under GCH (half award). Using the ZFC identity
+  #Clopen(U(κ)) = 2 ^ #κ for every infinite type κ, GCH makes κ ↦ 2 ^ κ strictly increasing
+  on infinite cardinals, so homeomorphic uniform ultrafilter spaces U(κ) ≃ₜ U(μ) must have
+  #κ = #μ. Paired with Cardinals.gchConsistentWithZFC.

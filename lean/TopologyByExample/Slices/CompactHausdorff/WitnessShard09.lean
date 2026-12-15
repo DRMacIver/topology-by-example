@@ -917,19 +917,18 @@ private theorem factN4CRSZGGZA2B : ¬(TopologyByExample.FSpace (spD2RF22KCW3X2))
 private theorem factWGKSDANLMGOW : TopologyByExample.ArcConnectedSpace (spD2RF22KCW3X2) := TopologyByExample.LongCircle.arcConnectedSpace
 private theorem factJJAHMHBDU2H3 : TopologyByExample.PathPreconnectedSpace (spD2RF22KCW3X2) :=
   propLogic2ONNXVYZFURY _ _ factWGKSDANLMGOW (fun _ ↦ «conditional_rule.arc-connected-implies-path-connected» (X := (spD2RF22KCW3X2)))
-private theorem factH3NIB7BW3ZA7 : ¬(LocallyPathConnectedSpace (spD2RF22KCW3X2)) := TopologyByExample.LongCircle.not_locallyPathConnectedSpace
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
 private theorem fact5LRWF6WIVF7E : ¬(∃ o : LinearOrder (spD2RF22KCW3X2), @OrderTopology (spD2RF22KCW3X2) _ o.toPreorder) := by
-  have h628 : (∃ o : LinearOrder (spD2RF22KCW3X2), @OrderTopology (spD2RF22KCW3X2) _ o.toPreorder) → (TopologyByExample.PathPreconnectedSpace (spD2RF22KCW3X2)) → (LocallyPathConnectedSpace (spD2RF22KCW3X2)) := by
+  have h628 : (TopologyByExample.PathPreconnectedSpace (spD2RF22KCW3X2)) → (∃ o : LinearOrder (spD2RF22KCW3X2), @OrderTopology (spD2RF22KCW3X2) _ o.toPreorder) → (FirstCountableTopology (spD2RF22KCW3X2)) := by
     clear * -
     let X : Type _ := spD2RF22KCW3X2
     intro h1 h2
-    let : TopologyByExample.PathPreconnectedSpace (spD2RF22KCW3X2) := h2
+    let : TopologyByExample.PathPreconnectedSpace (spD2RF22KCW3X2) := h1
     first
-    | exact («conditional_rule.linearly-orderable-path-connected-implies-locally-path-connected» (X := X) (h1 := h1) : LocallyPathConnectedSpace (spD2RF22KCW3X2))
-    | exact («conditional_rule.linearly-orderable-path-connected-implies-locally-path-connected» (X := X) (h1 := ⟨inferInstance, h1.choose_spec⟩) : LocallyPathConnectedSpace (spD2RF22KCW3X2))
-  have h625 : ¬(∃ o : LinearOrder (spD2RF22KCW3X2), @OrderTopology (spD2RF22KCW3X2) _ o.toPreorder) := propLogicT6Q6UI2ZKA6R (∃ o : LinearOrder (spD2RF22KCW3X2), @OrderTopology (spD2RF22KCW3X2) _ o.toPreorder) (LocallyPathConnectedSpace (spD2RF22KCW3X2)) (TopologyByExample.PathPreconnectedSpace (spD2RF22KCW3X2)) factJJAHMHBDU2H3 factH3NIB7BW3ZA7 h628
+    | exact («conditional_rule.path-connected-linearly-orderable-implies-first-countable» (X := X) (h2 := h2) : FirstCountableTopology (spD2RF22KCW3X2))
+    | exact («conditional_rule.path-connected-linearly-orderable-implies-first-countable» (X := X) (h2 := ⟨inferInstance, h2.choose_spec⟩) : FirstCountableTopology (spD2RF22KCW3X2))
+  have h625 : ¬(∃ o : LinearOrder (spD2RF22KCW3X2), @OrderTopology (spD2RF22KCW3X2) _ o.toPreorder) := propLogic7P4VMALEVM6E (FirstCountableTopology (spD2RF22KCW3X2)) (∃ o : LinearOrder (spD2RF22KCW3X2), @OrderTopology (spD2RF22KCW3X2) _ o.toPreorder) (TopologyByExample.PathPreconnectedSpace (spD2RF22KCW3X2)) factJJAHMHBDU2H3 factNHUPBJ6KSZDK h628
   exact h625
 private theorem factAAVZ4IJTZDN6 : ¬(TopologyByExample.DyadicSpace (spD2RF22KCW3X2)) :=
   propLogicBTI3WTX5LYSO _ _ factPOETG7NC6QTN (fun _ ↦ «conditional_rule.dyadic-implies-ccc» (X := (spD2RF22KCW3X2)))
