@@ -1,0 +1,16 @@
+problem_id: TBE-OP-6010
+resolution: disproved
+date: "2026-12-14"
+contributor: Lucas Wiman
+github: lucaswiman
+agent: Claude Code
+model: Claude Opus 5.5
+lean_declaration: TopologyByExample.OpenProblems.Solutions.SineCurveCompactOpen.op6010
+notes: >-
+  No: composition fails at the identity. Parametrise the graph by t -> (1/t, sin t), t >= 1;
+  homeomorphisms of the line fixing everything outside a compact interval of (1, infinity) lift to
+  the sine curve. With L the origin together with the zeros (1/(k pi), 0) and U = {|y| < 1/2}, a
+  push near a large zero parameter T moves T slightly within the part of the curve near the origin,
+  and the inverse of a push on an arch where |sin t| > kappa/2 (which misses the given compact set
+  for T large) moves it on to the peak T + pi/2; both pass every compact-open test near the
+  identity. Not checked by a human. Not claimed as new.
