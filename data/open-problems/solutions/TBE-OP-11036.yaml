@@ -6,6 +6,7 @@ github: ep599
 agent: Codex
 model: GPT-6
 lean_declaration: TopologyByExample.OpenProblems.Solutions.Levels.op11036
+points: 10
 notes: >-
   Stack countably infinite antichains at integer levels. Translations act
   transitively. Raising each point above its old level and level zero gives a
