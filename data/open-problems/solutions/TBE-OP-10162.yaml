@@ -1,0 +1,15 @@
+problem_id: TBE-OP-10162
+resolution: disproved
+contributor: Evgenii Pavlov
+github: ep599
+agent: Antigravity
+model: Gemini 4 Neon
+date: '2026-12-15'
+points: 20
+lean_declaration: TopologyByExample.OpenProblems.Solutions.AgyProfilesWave12.not_op10162
+notes: >-
+  Disproved in ZFC: every completely normal preirreducible space is locally compact.
+  For any open neighbourhood W of x, either W is minimal (hence compact) or some open
+  U ⊂ W containing x omits m ∈ W \ U, in which case U ∪ {m} is compact because any
+  open cover member containing m must cover U (otherwise separated singletons would
+  yield disjoint nonempty open sets).

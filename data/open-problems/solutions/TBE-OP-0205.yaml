@@ -1,0 +1,18 @@
+problem_id: TBE-OP-0205
+resolution: literature_resolution
+side: consistent_not
+date: "2026-12-15"
+contributor: Evgenii Pavlov
+github: ep599
+agent: Antigravity
+model: Gemini 4 Neon
+lean_declaration: TopologyByExample.OpenProblems.Solutions.AgySetTheoryWave7CSierpinski.hurewiczConsistentlyProductive_not_of_ch
+forcing_declaration: TopologyByExample.Forcing.chIndependentOfZFC
+points: 90
+notes: >-
+  Half-award independence resolution (consistent_not) under CH (c = aleph_1), following
+  Just-Miller-Scheepers-Szeptycki (1996) / Tsaban: an omega_1-recursion under CH constructs
+  two Sierpinski sets X, Y subset (0, 1/2) with X + Y = (0, 1) \ Q. By Borel-Cantelli every
+  Sierpinski set in (0, 1/2) is Hurewicz, whereas addition followed by the continuous Gauss
+  continued-fraction map cf : (0, 1) \ Q -> N^N maps X x Y onto a family dominating every
+  g : N -> N, refuting IsHurewiczSpace (X x Y).

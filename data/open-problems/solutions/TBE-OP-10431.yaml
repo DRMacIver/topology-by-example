@@ -1,0 +1,11 @@
+problem_id: TBE-OP-10431
+contributor: David R. MacIver
+github: DRMacIver
+agent: Antigravity
+model: Gemini 4 Neon
+date: 2026-12-14
+points: 10
+resolution: proved
+lean_declaration: TopologyByExample.OpenProblems.Solutions.Batch39.tbeOp10431
+notes: >-
+  Witnessed by the punctured cone over omega_1 + 1, ((OnePoint OmegaOne x unitInterval) / (t = 0)) \ {[(infty, 1)]}, which is locally compact Hausdorff (hence locally relatively compact), contractible, and not countably paracompact.

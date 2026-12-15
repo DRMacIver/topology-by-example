@@ -1,0 +1,15 @@
+problem_id: TBE-OP-2174
+resolution: literature_resolution
+side: consistent
+date: "2026-12-15"
+contributor: Evgenii Pavlov
+github: ep599
+agent: Antigravity
+model: Gemini 4 Neon
+lean_declaration: TopologyByExample.OpenProblems.Solutions.AgySetTheoryWave10B.mengerSubgroupOfIntPowNatOfCardD_of_ch
+forcing_declaration: TopologyByExample.Forcing.chIndependentOfZFC
+points: 30
+notes: >-
+  Half-award consistency resolution under CH (c = aleph_1 = d): the additive subgroup
+  G = {x : N -> Z | exists C, forall n, |x n| <= C} of bounded integer sequences is
+  sigma-compact (hence Menger) and has cardinality c = aleph_1 = d.

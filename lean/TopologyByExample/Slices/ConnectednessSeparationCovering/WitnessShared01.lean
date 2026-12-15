@@ -300,6 +300,7 @@ public import TopologyByExample.Theorems.UltrafilterAttachmentTransfers
 public import TopologyByExample.Theorems.UniformCone
 public import TopologyByExample.Theorems.UniqueSequentialLimits
 import TopologyByExample.Theorems.UpperMetacompactness
+public import TopologyByExample.Theorems.WarsawCircleHomology
 import TopologyByExample.Theorems.WithTopology
 import TopologyByExample.Theorems.ZeroSetCompactness
 import TopologyByExample.Theorems.ZeroSets
@@ -4172,8 +4173,9 @@ theorem factFHHHRMQ3MDYR : CompletelyRegularSpace TopologyByExample.WarsawCircle
   propLogicOVQ5B3QYRHE2 _ _ factV7D2I3YZLPIJ (fun _ ↦ «conditional_rule.dieudonne-complete-implies-completely-regular» (X := (TopologyByExample.WarsawCircle)))
 theorem factKFWVVVOPOCRP : CompletelyRegularSpace (TopologyByExample.IndiscreteTailBlowUp (TopologyByExample.WarsawCircle)) :=
   propLogicO42LYDPA36XR _ _ _ factRBWCHZMJBNWN factFHHHRMQ3MDYR («conditional_rule.indiscrete-tail-blowup-completely-regular» (X := (TopologyByExample.WarsawCircle)))
+theorem factU3AT6NXWIG6L : TopologyByExample.AcyclicSpace TopologyByExample.WarsawCircle := TopologyByExample.SatW1Warsaw.warsawCircle_acyclicSpace
 theorem factSWHPNOLJUO7E : PreconnectedSpace TopologyByExample.WarsawCircle :=
-  propLogicOVQ5B3QYRHE2 _ _ factVFBOURKP4OE7 (fun _ ↦ «conditional_rule.fixed-point-property-implies-connected» (X := (TopologyByExample.WarsawCircle)))
+  propLogic2ONNXVYZFURY _ _ factU3AT6NXWIG6L (fun _ ↦ «conditional_rule.acyclic-implies-connected» (X := (TopologyByExample.WarsawCircle)))
 theorem fact6BJE5EXF3PLT : PreconnectedSpace (TopologyByExample.IndiscreteTailBlowUp (TopologyByExample.WarsawCircle)) :=
   propLogicO42LYDPA36XR _ _ _ factRBWCHZMJBNWN factSWHPNOLJUO7E («conditional_rule.indiscrete-tail-blowup-connected» (X := (TopologyByExample.WarsawCircle)))
 theorem factGDBLUTVH22DQ : CountablyCompactSpace TopologyByExample.WarsawCircle :=

@@ -179,6 +179,7 @@ public import TopologyByExample.Theorems.Door
 public import TopologyByExample.Theorems.Dowker
 public import TopologyByExample.Theorems.DowkerCompactProduct
 public import TopologyByExample.Theorems.DuplicateCovering
+public import TopologyByExample.Theorems.EmbeddedArcs
 public import TopologyByExample.Theorems.EngelkingIntegration
 public import TopologyByExample.Theorems.EuclideanCharts
 public import TopologyByExample.Theorems.EuclideanEmbedding
@@ -373,6 +374,7 @@ public import TopologyByExample.Theorems.UniformCone
 public import TopologyByExample.Theorems.UniformConeCategory
 public import TopologyByExample.Theorems.UniformConeCompact
 public import TopologyByExample.Theorems.UniformConeCovering
+public import TopologyByExample.Theorems.UniformConeHereditarilyLindelofAndArcs
 public import TopologyByExample.Theorems.UniformConeTransfers
 public import TopologyByExample.Theorems.UniformSmallPaths
 public import TopologyByExample.Theorems.UniqueArcs
@@ -3799,6 +3801,10 @@ assert_standard_axioms TopologyByExample.StoneProduct.not_normalSpace
 example (X : Type u) [TopologicalSpace X] [Nonempty X] [CompactSpace X] :
     CompactSpace (TopologyByExample.UniformCone X) :=
     TopologyByExample.UniformCone.compactSpace
+-- uniform-cone-embedded-arc-connected: Uniform-height cones and connectedness by embedded arcs
+example (X : Type u) [TopologicalSpace X] :
+    ((T1Space X) → (TopologyByExample.EmbeddedArcs.Connected (TopologyByExample.UniformCone X))) ∧ ((TopologyByExample.EmbeddedArcs.Connected (TopologyByExample.UniformCone X)) → (T1Space X)) :=
+    ⟨fun h ↦ TopologyByExample.SatW1.uniformCone_embeddedArcs_connected_iff.mpr h, fun h ↦ TopologyByExample.SatW1.uniformCone_embeddedArcs_connected_iff.mp h⟩
 -- uniform-cone-frechet-urysohn-reflection: Uniform-height cones reflect the Fréchet–Urysohn property
 example (X : Type u) [TopologicalSpace X] :
     ((FrechetUrysohnSpace (TopologyByExample.UniformCone X)) → (FrechetUrysohnSpace X)) :=

@@ -22,6 +22,10 @@ public import TopologyByExample.Spaces.BaireSpace
 public import TopologyByExample.Spaces.BernsteinConnectedSet
 public import TopologyByExample.Spaces.BernsteinTPDCorkscrew
 import TopologyByExample.Spaces.CWManifoldLandmarks
+public import TopologyByExample.Spaces.CWThetaProductsCircle
+public import TopologyByExample.Spaces.CWWild
+public import TopologyByExample.Spaces.CWWildCylinder
+public import TopologyByExample.Spaces.CWWildOrbits
 public import TopologyByExample.Spaces.CantorSet
 public import TopologyByExample.Spaces.Circle
 public import TopologyByExample.Spaces.CircleTwoOrigins
@@ -55,6 +59,8 @@ import TopologyByExample.Theorems.CompactAbelian.ProductChars
 import TopologyByExample.Theorems.CompactHausdorffBatch2Harvest
 import TopologyByExample.Theorems.CompactPathlessCone
 import TopologyByExample.Theorems.CompactnessVariants
+import TopologyByExample.Theorems.CompletelyNormalCoherent
+import TopologyByExample.Theorems.ConeIntegers
 public import TopologyByExample.Theorems.Connectedness
 import TopologyByExample.Theorems.ConnectednessExtremes
 public import TopologyByExample.Theorems.CountableDispersionSet
@@ -73,6 +79,7 @@ import TopologyByExample.Theorems.DowkerAlephTwo.Topology
 import TopologyByExample.Theorems.Effros
 import TopologyByExample.Theorems.EuclideanEmbedding
 import TopologyByExample.Theorems.ExcludedPointTopologies
+import TopologyByExample.Theorems.ExtremallyDisconnectedOrder
 import TopologyByExample.Theorems.FilterAttachment
 import TopologyByExample.Theorems.FortSpaces
 import TopologyByExample.Theorems.FortissimoSpaces
@@ -99,6 +106,7 @@ import TopologyByExample.Theorems.Morita.ChibaPrzymusinskiRudin.BingSpace
 import TopologyByExample.Theorems.Morita.MichaelType
 import TopologyByExample.Theorems.OnePointWithTop
 import TopologyByExample.Theorems.OpenNatExtension
+import TopologyByExample.Theorems.OrderCountablyMetacompact
 import TopologyByExample.Theorems.PSpaces
 import TopologyByExample.Theorems.PSpacesPermanence
 import TopologyByExample.Theorems.Paracompactness
@@ -129,6 +137,7 @@ import TopologyByExample.Theorems.SigmaLocallyFiniteBase
 import TopologyByExample.Theorems.SineCurveArcs
 import TopologyByExample.Theorems.SingularHomologyMayerVietoris
 import TopologyByExample.Theorems.SlitCompletion
+import TopologyByExample.Theorems.SmallCardinalityLargeWeight
 import TopologyByExample.Theorems.SmallClasses
 import TopologyByExample.Theorems.StationaryGraphTail
 import TopologyByExample.Theorems.StationaryGraphTopology
@@ -141,6 +150,7 @@ import TopologyByExample.Theorems.SuslinCarrier
 import TopologyByExample.Theorems.TwinPoints
 import TopologyByExample.Theorems.UltraconnectedMetacompact
 import TopologyByExample.Theorems.UniformCone
+import TopologyByExample.Theorems.WarsawCircleHomology
 import TopologyByExample.Theorems.WithTopology
 import TopologyByExample.Theorems.ZeroSetCompactness
 import TopologyByExample.Theorems.ZeroSets
@@ -480,7 +490,7 @@ private theorem factUFQOQJCUXXWD : ¬(IndiscreteTopology (spDAZ6T6A57PK2)) :=
   propLogicBTI3WTX5LYSO _ _ factEU57CLE27V4M (fun _ ↦ «conditional_rule.indiscrete-nonempty-implies-admits-topological-group-structure» (X := (spDAZ6T6A57PK2)))
 private theorem factQTW6WU2L7DCX : ¬(ZeroDimensionalSpace (spDAZ6T6A57PK2)) :=
   propLogic35ABAMOZBBM3 _ _ _ factTFDWUWKYC2IF factUFQOQJCUXXWD (fun _ _ ↦ «conditional_rule.connected-zero-dimensional-implies-indiscrete» (X := (spDAZ6T6A57PK2)))
-private theorem factHDM2SGLIQ2IO : TopologyByExample.LocallyInjectivelyPathConnectedSpace (spDAZ6T6A57PK2) := TopologyByExample.Sphere.locallyInjectivelyPathConnectedSpace
+private theorem factHDM2SGLIQ2IO : TopologyByExample.LocallyArcConnectedSpace (spDAZ6T6A57PK2) := TopologyByExample.Sphere.locallyArcConnectedSpace
 private theorem fact5XRCRCFW6LPF : ¬(∃ o : LinearOrder (spDAZ6T6A57PK2), @OrderTopology (spDAZ6T6A57PK2) _ o.toPreorder) := TopologyByExample.CompactHausdorff.sphere_not_linearlyOrderable
 private theorem fact62WJA2LFVZFB : ¬(DiscreteTopology (spDAZ6T6A57PK2)) :=
   propLogicHSOW4744KAQM _ _ fact5XRCRCFW6LPF (fun _ ↦ «conditional_rule.discrete-implies-linearly-orderable» (X := (spDAZ6T6A57PK2)))
@@ -557,7 +567,7 @@ private theorem factRNFY5DU2ME4R : T2Space TopologyByExample.MetricFan :=
 private theorem factAGONW4SMB4EJ : ¬(TopologyByExample.RigidSpace TopologyByExample.MetricFan) := TopologyByExample.PolishSpaces.metricFan_not_rigid
 private theorem fact7GJU7K6BEH3V : ¬(Subsingleton TopologyByExample.MetricFan) :=
   propLogicBTI3WTX5LYSO _ _ factAGONW4SMB4EJ (fun _ ↦ «conditional_rule.subsingleton-implies-rigid» (X := (TopologyByExample.MetricFan)))
-private theorem factLWRW2U6LUJ2T : ¬(TopologyByExample.InjectivelyPathConnectedSpace TopologyByExample.MetricFan) :=
+private theorem factLWRW2U6LUJ2T : ¬(TopologyByExample.ArcConnectedSpace TopologyByExample.MetricFan) :=
   propLogicPO62FX7M2V75 _ _ _ factOZFMTKGZF4FC fact7GJU7K6BEH3V (fun _ _ ↦ «conditional_rule.arc-connected-scattered-implies-subsingleton» (X := (TopologyByExample.MetricFan)))
 private theorem factLVEUDNE4OYWN : ¬(TopologyByExample.PathPreconnectedSpace TopologyByExample.MetricFan) :=
   propLogic7P4VMALEVM6E _ _ _ factRNFY5DU2ME4R factLWRW2U6LUJ2T (fun _ _ ↦ «conditional_rule.hausdorff-path-connected-implies-arc-connected» (X := (TopologyByExample.MetricFan)))
@@ -707,10 +717,10 @@ private theorem factEOYQG2JCZF6E : TopologicalSpace.SeparableSpace TopologyByExa
   propLogic2ONNXVYZFURY _ _ fact25QZXQXUS6KN (fun _ ↦ «conditional_rule.countable-implies-separable» (X := (TopologyByExample.MetricFan)))
 private theorem factKIZ6MPPSKZ26 : TopologicalSpace.SeparableSpace (spTWQV4RORB3UF) :=
   propLogicNA4FZDH3CX7X _ _ _ Shared00.factTGINRJEPPBZW factEOYQG2JCZF6E (fun _ _ ↦ «conditional_rule.product-separable» (X := (Circle)) (Y := (TopologyByExample.MetricFan)))
-private theorem factVFBOURKP4OE7 : TopologyByExample.FixedPointProperty TopologyByExample.WarsawCircle := TopologyByExample.PolishSpaces.warsawCircle_fixedPointProperty
+private theorem factU3AT6NXWIG6L : TopologyByExample.AcyclicSpace TopologyByExample.WarsawCircle := TopologyByExample.SatW1Warsaw.warsawCircle_acyclicSpace
 private theorem factSWHPNOLJUO7E : PreconnectedSpace TopologyByExample.WarsawCircle :=
-  propLogicOVQ5B3QYRHE2 _ _ factVFBOURKP4OE7 (fun _ ↦ «conditional_rule.fixed-point-property-implies-connected» (X := (TopologyByExample.WarsawCircle)))
-private theorem factJO6OOQ5KKPNR : TopologyByExample.InjectivelyPathConnectedSpace TopologyByExample.WarsawCircle := TopologyByExample.WarsawCircle.injectivelyPathConnectedSpace
+  propLogic2ONNXVYZFURY _ _ factU3AT6NXWIG6L (fun _ ↦ «conditional_rule.acyclic-implies-connected» (X := (TopologyByExample.WarsawCircle)))
+private theorem factJO6OOQ5KKPNR : TopologyByExample.ArcConnectedSpace TopologyByExample.WarsawCircle := TopologyByExample.WarsawCircle.arcConnectedSpace
 private theorem factURPVAAIPVYSX : TopologyByExample.PathPreconnectedSpace TopologyByExample.WarsawCircle :=
   propLogic2ONNXVYZFURY _ _ factJO6OOQ5KKPNR (fun _ ↦ «conditional_rule.arc-connected-implies-path-connected» (X := (TopologyByExample.WarsawCircle)))
 private theorem factWTWTFZBQYAJ5 : ¬(LocallyConnectedSpace TopologyByExample.WarsawCircle) := TopologyByExample.WarsawCircle.not_locallyConnectedSpace
@@ -750,6 +760,7 @@ private theorem factL6XWXCO32MEV : ¬(TopologyByExample.ScatteredSpace TopologyB
 private theorem factKBLA5A5TI36D : ¬(TopologyByExample.PunctiformSpace TopologyByExample.WarsawCircle) :=
   propLogicHSOW4744KAQM _ _ factOCNGKZLOGZR2 (fun _ ↦ «conditional_rule.punctiform-implies-totally-path-disconnected» (X := (TopologyByExample.WarsawCircle)))
 private theorem factGBAJ4ANUTV7S : TopologyByExample.HasCountableDispersionSet TopologyByExample.WarsawCircle := TopologyByExample.PolishSpaces.warsawCircle_hasCountableDispersionSet
+private theorem factVFBOURKP4OE7 : TopologyByExample.FixedPointProperty TopologyByExample.WarsawCircle := TopologyByExample.PolishSpaces.warsawCircle_fixedPointProperty
 private theorem factNSUN6RKUZR5L : TopologicalSpace.IsCompletelyMetrizableSpace TopologyByExample.WarsawCircle := TopologyByExample.WarsawCircle.isCompletelyMetrizableSpace
 private theorem factKAGAYRYOVDX6 : TopologicalSpace.MetrizableSpace TopologyByExample.WarsawCircle :=
   propLogic2ONNXVYZFURY _ _ factNSUN6RKUZR5L (fun _ ↦ «conditional_rule.completely-metrizable-implies-metrizable» (X := (TopologyByExample.WarsawCircle)))

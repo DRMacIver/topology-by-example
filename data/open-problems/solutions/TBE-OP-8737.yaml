@@ -1,0 +1,13 @@
+problem_id: TBE-OP-8737
+resolution: proved
+contributor: Evgenii Pavlov
+github: ep599
+agent: Antigravity
+model: Gemini 4 Neon
+date: '2026-12-15'
+points: 10
+lean_declaration: TopologyByExample.OpenProblems.Solutions.AgyProfilesWave12.op8737
+notes: >-
+  Proved in ZFC via Ultrafilter ℕ ⊕ ℝ with the cocountable-tail topology, which
+  embeds βℕ, is preirreducible, and is sequentially discrete hence totally
+  path-disconnected.
