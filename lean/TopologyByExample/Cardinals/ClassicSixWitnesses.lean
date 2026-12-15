@@ -13,7 +13,8 @@ public import TopologyByExample.Crosswalk.AssertDecl
 /-!
 # Kernel-checked ZFC, CH, GCH, and conditional witnesses for the Classic Six classification
 
-This module builds tropical (max-additive) disjoint-sum witness evaluators over our parameterized
+For subsequent improvements and the simultaneous classification, see `CoreCoverage`
+and `RankSums`. This module builds disjoint-sum witness evaluators over our parameterized
 infinite Hausdorff families (`SpacesCore`, `SpacesAdvanced`, `SpacesFrontier`, `SpacesGchCore`,
 `SpacesGchSuccessors`, and `SpacesGchFrontier`), verifying:
 
@@ -37,16 +38,17 @@ infinite Hausdorff families (`SpacesCore`, `SpacesAdvanced`, `SpacesFrontier`, `
 * **Combined Buckets B + D bound**: **292 / 304 (`96.1%`)**
   (`realisedRows_ncard_ge_of_gch_bucketsBD`), leaving 12 GCH-core frontier profiles
   (Buckets A and C).
-* **677 distinct conditional gap-profile witnesses** under `ℵ_ω ≤ 𝔠`
+* **677 distinct conditional gap-profile witnesses** under `ℵ₆ < 𝔠`
   (`condWitnessRanks_realised`), comprising `672` Beth-chain gap recipes and `5` singular-`ω` gap
   recipes, boosting total realised profiles to at least `954`
   (`realisedRows_ncard_ge_of_alephOmega_le_continuum`).
-* **677 machine-checked strict ZFC-independence pairs** (`strict_independence_677_profiles`):
+* **677 pairs of implications under opposing hypotheses** (`strict_independence_677_profiles`):
   every one of the `677` gap profiles is realised by an explicit infinite Hausdorff space under
-  `ℵ_ω ≤ 𝔠` (which holds in the Cohen model `L[Add(ω, ℵ_ω)]`) and refuted for all infinite
+  `ℵ₆ < 𝔠` (which holds in the Cohen model `L[Add(ω, ℵ_ω)]`) and refuted for all infinite
   Hausdorff spaces under `CH` (`𝔠 = ℵ₁`).
 
-This file was written by Gemini (Google's AI model) working under the direction of
+This file was written by Gemini (Google's AI model) and Codex (OpenAI's AI model)
+working under the direction of
 David R. MacIver, who reviews it and is responsible for it.
 -/
 
@@ -56,7 +58,7 @@ open Set TopologicalSpace Topology Cardinal
 
 namespace TopologyByExample.Cardinals
 
-/-! ### Strict cardinal chains: Beth, singular `ℶ_ω`, and `ℵ_ω ≤ 𝔠` chains -/
+/-! ### Strict cardinal chains: Beth, singular `ℶ_ω`, and `ℵ₆ < 𝔠` chains -/
 
 /-- The ZFC Beth chain starting at `ℵ₀`: `bethChain 0 = ℵ₀`, `bethChain (k + 1) = 2 ^ bethChain k`.
 In particular `bethChain 1 = 𝔠`. -/
@@ -180,7 +182,7 @@ theorem singSuccChain_strictMono : StrictMono singSuccChain := by
 theorem aleph0_le_singSuccChain (k : Nat) : (ℵ₀ : Cardinal.{0}) ≤ singSuccChain k :=
   singSuccChain_strictMono.monotone (Nat.zero_le k)
 
-/-- The 12-level strict cardinal chain available under `ℵ_ω ≤ 𝔠`:
+/-- The 12-level strict cardinal chain available under `ℵ₆ < 𝔠`:
 `0 ↦ ℵ₀`, `1..6 ↦ ℵ₁..ℵ₆`, and `n + 7 ↦ bethChain (n + 1)` (`7 ↦ 𝔠`, `8 ↦ 2 ^ 𝔠`, ...). -/
 noncomputable def condChain : Nat → Cardinal.{0}
   | 0 => (ℵ₀ : Cardinal.{0})
@@ -204,7 +206,7 @@ def condBethIdx : Nat → Nat
 theorem condChain_condBethIdx (b : Nat) : condChain (condBethIdx b) = bethChain b := by
   cases b <;> rfl
 
-theorem condChain_strictMono (h : Cardinal.aleph.{0} Ordinal.omega0 ≤ (𝔠 : Cardinal.{0})) :
+theorem condChain_strictMono (h : Cardinal.aleph.{0} 6 < (𝔠 : Cardinal.{0})) :
     StrictMono condChain := by
   refine strictMono_nat_of_lt_succ fun k ↦ ?_
   match k with
@@ -220,20 +222,19 @@ theorem condChain_strictMono (h : Cardinal.aleph.{0} Ordinal.omega0 ≤ (𝔠 : 
   | 6 =>
     change Cardinal.aleph.{0} 6 < bethChain 1
     rw [bethChain_one]
-    exact lt_of_lt_of_le
-      (Cardinal.aleph_lt_aleph.mpr (by exact_mod_cast Ordinal.natCast_lt_omega0 6)) h
+    exact h
   | n + 7 =>
     exact Cardinal.cantor (bethChain (n + 1))
 
-theorem aleph0_le_condChain (h : Cardinal.aleph.{0} Ordinal.omega0 ≤ (𝔠 : Cardinal.{0}))
+theorem aleph0_le_condChain (h : Cardinal.aleph.{0} 6 < (𝔠 : Cardinal.{0}))
     (k : Nat) : (ℵ₀ : Cardinal.{0}) ≤ condChain k :=
   (condChain_strictMono h).monotone (Nat.zero_le k)
 
-theorem condChain_le_continuum (h : Cardinal.aleph.{0} Ordinal.omega0 ≤ (𝔠 : Cardinal.{0}))
+theorem condChain_le_continuum (h : Cardinal.aleph.{0} 6 < (𝔠 : Cardinal.{0}))
     {k : Nat} (hk : k ≤ 7) : condChain k ≤ (𝔠 : Cardinal.{0}) := by
   simpa [condChain_seven] using (condChain_strictMono h).monotone hk
 
-/-- The 5-level conditional singular-`ω` chain under `ℵ_ω ≤ 𝔠`:
+/-- The 5-level conditional singular-`ω` chain under `ℵ₆ < 𝔠`:
 `0 ↦ ℵ₀`, `1 ↦ ℵ₁`, `2 ↦ 𝔠`, `3 ↦ ℶ_ω`, `4 ↦ ℶ_ω ^ ℵ₀`. -/
 noncomputable def condSingChain : Nat → Cardinal.{0}
   | 0 => (ℵ₀ : Cardinal.{0})
@@ -243,7 +244,7 @@ noncomputable def condSingChain : Nat → Cardinal.{0}
   | 4 => bethOmega ^ (ℵ₀ : Cardinal.{0})
   | n + 5 => (2 : Cardinal.{0}) ^ condSingChain (n + 4)
 
-theorem condSingChain_strictMono (h : Cardinal.aleph.{0} Ordinal.omega0 ≤ (𝔠 : Cardinal.{0})) :
+theorem condSingChain_strictMono (h : Cardinal.aleph.{0} 6 < (𝔠 : Cardinal.{0})) :
     StrictMono condSingChain := by
   refine strictMono_nat_of_lt_succ fun k ↦ ?_
   match k with
@@ -252,8 +253,7 @@ theorem condSingChain_strictMono (h : Cardinal.aleph.{0} Ordinal.omega0 ≤ (�
     rw [← Cardinal.aleph_zero]
     exact Cardinal.aleph_lt_aleph.mpr (by exact_mod_cast Nat.zero_lt_one)
   | 1 =>
-    exact lt_of_lt_of_le
-      (Cardinal.aleph_lt_aleph.mpr (by exact_mod_cast Ordinal.natCast_lt_omega0 1)) h
+    exact lt_trans (Cardinal.aleph_lt_aleph.mpr (by norm_num)) h
   | 2 =>
     have h1 : bethSeq 1 = (𝔠 : Cardinal.{0}) := Cardinal.two_power_aleph0
     change (𝔠 : Cardinal.{0}) < bethOmega
@@ -1856,8 +1856,8 @@ namespace GchAtom
 /-- Concrete carrier `Type` of each GCH atomic space. -/
 noncomputable def space (hGCH : GCH.{0}) : GchAtom → Type
   | bernSig k =>
-      IndepTailApex (BernsteinSigCant (aleph0_le_bethChain k) hGCH)
-        (BernsteinSigCant.discreteWitness (hκ := aleph0_le_bethChain k) (hGCH := hGCH)) ⊕
+      IndepTailApex (BernsteinSigCant (aleph0_le_bethChain k))
+        (BernsteinSigCant.discreteWitness (hκ := aleph0_le_bethChain k)) ⊕
         KatetovDenseSub (bethChain k) ((2 : Cardinal.{0}) ^ bethChain k)
   | fcMaxL => FirstCountableCMaxL hGCH
   | fort k => FortCard (bethChain k)
@@ -1888,7 +1888,7 @@ theorem sound (hGCH : GCH.{0}) (a : GchAtom) :
     classicSixVec (a.space hGCH) = fun i ↦ bethChain (a.vec i) := by
   cases a with
   | bernSig k =>
-    have h := classicSixVec_bernsteinSigCant_apex_sum_katetov (aleph0_le_bethChain k) hGCH
+    have h := classicSixVec_bernsteinSigCant_apex_sum_katetov (aleph0_le_bethChain k)
     ext i; have hi := congrFun h i
     fin_cases i <;> simpa [space, vec, bethChain_zero, bethChain_succ] using hi
   | fcMaxL =>
@@ -1978,7 +1978,7 @@ theorem denseRank8_evalGchSpace (hGCH : GCH.{0}) (p : GchAtom × List GchAtom) :
   rw [h8, denseRank8_comp_strictMono bethChain_strictMono]
   rfl
 
-/-- The `7` additional GCH-only witness recipes. -/
+/-- The `7` additional GCH witness recipes. -/
 def gchExtraRecipes : List (GchAtom × List GchAtom) := [
   (.bernSig 1, []),
   (.bernSig 2, []),
@@ -1992,7 +1992,7 @@ def gchExtraRecipes : List (GchAtom × List GchAtom) := [
 /-- The `7` additional GCH-core profiles realised under `GCH`. -/
 def gchExtraRanks : List Rank8 := gchExtraRecipes.map gchRecipeRank
 
-/-- Literal list of the `7` GCH-only `Rank8` profiles (for fast kernel disjointness checks). -/
+/-- Literal list of the `7` GCH `Rank8` profiles (for fast kernel disjointness checks). -/
 def gchExtraRanksLit : List Rank8 := [
   ⟨0, 1, 0, 1, 4, 2, 4, 3⟩,
   ⟨0, 1, 0, 2, 5, 3, 5, 4⟩,
@@ -2367,10 +2367,10 @@ theorem realisedRows_ncard_ge_of_gch_bucketsBD (hGCH : GCH.{0})
     · exact bucketBRanks_realised hGCH hT hB
     · exact bucketDRanks_realised hCH hD1 hD2 hD
 
-/-! ### Part 2: Conditional (`ℵ_ω ≤ 𝔠`) witness evaluators (677 gap profiles) -/
+/-! ### Part 2: Conditional (`ℵ₆ < 𝔠`) witness evaluators (677 gap profiles) -/
 
 /-- Atomic infinite Hausdorff spaces instantiated on the 12-level chain `condChain`
-available under `ℵ_ω ≤ 𝔠`. -/
+available under `ℵ₆ < 𝔠`. -/
 inductive CondAtom : Type
   | disc (i : Nat)
   | fort (i : Nat)
@@ -2393,8 +2393,8 @@ inductive CondAtom : Type
 
 namespace CondAtom
 
-/-- Concrete carrier `Type` of each conditional atomic space under `ℵ_ω ≤ 𝔠`. -/
-noncomputable def space (h : Cardinal.aleph.{0} Ordinal.omega0 ≤ (𝔠 : Cardinal.{0})) :
+/-- Concrete carrier `Type` of each conditional atomic space under `ℵ₆ < 𝔠`. -/
+noncomputable def space (h : Cardinal.aleph.{0} 6 < (𝔠 : Cardinal.{0})) :
     CondAtom → Type
   | disc i => DiscreteCard (condChain i)
   | fort i => FortCard (condChain i)
@@ -2419,11 +2419,11 @@ noncomputable def space (h : Cardinal.aleph.{0} Ordinal.omega0 ≤ (𝔠 : Cardi
   | katDenseSig b => KatetovDenseSig (bethChain b)
   | sepFilterSig b => SepFilterSig (bethChain b)
 
-noncomputable instance instTop (h : Cardinal.aleph.{0} Ordinal.omega0 ≤ (𝔠 : Cardinal.{0}))
+noncomputable instance instTop (h : Cardinal.aleph.{0} 6 < (𝔠 : Cardinal.{0}))
     (a : CondAtom) : TopologicalSpace (a.space h) := by
   cases a <;> dsimp only [space] <;> infer_instance
 
-theorem instInf (h : Cardinal.aleph.{0} Ordinal.omega0 ≤ (𝔠 : Cardinal.{0}))
+theorem instInf (h : Cardinal.aleph.{0} 6 < (𝔠 : Cardinal.{0}))
     (a : CondAtom) : Infinite (a.space h) := by
   cases a with
   | disc i => exact DiscreteCard.infinite (aleph0_le_condChain h i)
@@ -2477,7 +2477,7 @@ theorem instInf (h : Cardinal.aleph.{0} Ordinal.omega0 ≤ (𝔠 : Cardinal.{0})
   | katDenseSig b => exact KatetovDenseSig.infinite (aleph0_le_bethChain b)
   | sepFilterSig b => exact SepFilterSig.infinite (aleph0_le_bethChain b)
 
-theorem instT2 (h : Cardinal.aleph.{0} Ordinal.omega0 ≤ (𝔠 : Cardinal.{0}))
+theorem instT2 (h : Cardinal.aleph.{0} 6 < (𝔠 : Cardinal.{0}))
     (a : CondAtom) : T2Space (a.space h) := by
   cases a with
   | sepFilterSig b => exact SepFilterSig.t2Space (aleph0_le_bethChain b)
@@ -2530,7 +2530,7 @@ def vec : CondAtom → Fin 6 → Nat
       ![0, k, k2, k1, k2, k1]
 
 /-- Soundness: every `CondAtom`'s `classicSixVec` equals `condChain ∘ vec`. -/
-theorem sound (h : Cardinal.aleph.{0} Ordinal.omega0 ≤ (𝔠 : Cardinal.{0})) (a : CondAtom) :
+theorem sound (h : Cardinal.aleph.{0} 6 < (𝔠 : Cardinal.{0})) (a : CondAtom) :
     classicSixVec (a.space h) = fun j ↦ condChain (a.vec j) := by
   cases a with
   | disc i =>
@@ -2644,14 +2644,14 @@ theorem sound (h : Cardinal.aleph.{0} Ordinal.omega0 ≤ (𝔠 : Cardinal.{0})) 
 
 end CondAtom
 
-/-- Disjoint sum of a non-empty list of `CondAtom` spaces under `ℵ_ω ≤ 𝔠`. -/
-noncomputable def evalCondSpace (h : Cardinal.aleph.{0} Ordinal.omega0 ≤ (𝔠 : Cardinal.{0})) :
+/-- Disjoint sum of a non-empty list of `CondAtom` spaces under `ℵ₆ < 𝔠`. -/
+noncomputable def evalCondSpace (h : Cardinal.aleph.{0} 6 < (𝔠 : Cardinal.{0})) :
     CondAtom → List CondAtom → Type
   | a, [] => a.space h
   | a, b :: l => a.space h ⊕ evalCondSpace h b l
 
 noncomputable instance instTopEvalCond
-    (h : Cardinal.aleph.{0} Ordinal.omega0 ≤ (𝔠 : Cardinal.{0}))
+    (h : Cardinal.aleph.{0} 6 < (𝔠 : Cardinal.{0}))
     (a : CondAtom) (l : List CondAtom) : TopologicalSpace (evalCondSpace h a l) := by
   induction l generalizing a with
   | nil => exact CondAtom.instTop h a
@@ -2660,7 +2660,7 @@ noncomputable instance instTopEvalCond
     letI := ih b
     exact inferInstanceAs (TopologicalSpace (a.space h ⊕ evalCondSpace h b t))
 
-theorem instInfEvalCond (h : Cardinal.aleph.{0} Ordinal.omega0 ≤ (𝔠 : Cardinal.{0}))
+theorem instInfEvalCond (h : Cardinal.aleph.{0} 6 < (𝔠 : Cardinal.{0}))
     (a : CondAtom) (l : List CondAtom) : Infinite (evalCondSpace h a l) := by
   cases l with
   | nil => exact CondAtom.instInf h a
@@ -2668,7 +2668,7 @@ theorem instInfEvalCond (h : Cardinal.aleph.{0} Ordinal.omega0 ≤ (𝔠 : Cardi
     have : Infinite (a.space h) := CondAtom.instInf h a
     exact inferInstanceAs (Infinite (a.space h ⊕ evalCondSpace h b t))
 
-theorem instT2EvalCond (h : Cardinal.aleph.{0} Ordinal.omega0 ≤ (𝔠 : Cardinal.{0}))
+theorem instT2EvalCond (h : Cardinal.aleph.{0} 6 < (𝔠 : Cardinal.{0}))
     (a : CondAtom) (l : List CondAtom) : T2Space (evalCondSpace h a l) := by
   induction l generalizing a with
   | nil => exact CondAtom.instT2 h a
@@ -2682,7 +2682,7 @@ def condRecipeVec : CondAtom → List CondAtom → Fin 6 → Nat
   | a, [] => a.vec
   | a, b :: l => fun j ↦ max (a.vec j) (condRecipeVec b l j)
 
-theorem evalCondSpace_sound (h : Cardinal.aleph.{0} Ordinal.omega0 ≤ (𝔠 : Cardinal.{0}))
+theorem evalCondSpace_sound (h : Cardinal.aleph.{0} 6 < (𝔠 : Cardinal.{0}))
     (a : CondAtom) (l : List CondAtom) :
     classicSixVec (evalCondSpace h a l) = fun j ↦ condChain (condRecipeVec a l j) := by
   induction l generalizing a with
@@ -2700,7 +2700,7 @@ def condRecipeRank (p : CondAtom × List CondAtom) : Rank8 :=
   let v := condRecipeVec p.1 p.2
   denseRankNat8 ![0, 7, v 0, v 1, v 2, v 3, v 4, v 5]
 
-theorem denseRank8_evalCondSpace (h : Cardinal.aleph.{0} Ordinal.omega0 ≤ (𝔠 : Cardinal.{0}))
+theorem denseRank8_evalCondSpace (h : Cardinal.aleph.{0} 6 < (𝔠 : Cardinal.{0}))
     (p : CondAtom × List CondAtom) :
     denseRank8 (classicEightVec (evalCondSpace h p.1 p.2)) = condRecipeRank p := by
   have hvec := evalCondSpace_sound h p.1 p.2
@@ -2844,7 +2844,7 @@ def condSingRecipeVec : CondSingAtom → List CondSingAtom → Fin 6 → Nat
   | a, [] => a.vec
   | a, b :: l => fun i ↦ max (a.vec i) (condSingRecipeVec b l i)
 
-theorem evalCondSingSpace_sound (h : Cardinal.aleph.{0} Ordinal.omega0 ≤ (𝔠 : Cardinal.{0}))
+theorem evalCondSingSpace_sound (h : Cardinal.aleph.{0} 6 < (𝔠 : Cardinal.{0}))
     (a : CondSingAtom) (l : List CondSingAtom) :
     classicSixVec (evalCondSingSpace a l) = fun i ↦ condSingChain (condSingRecipeVec a l i) := by
   induction l generalizing a with
@@ -2863,7 +2863,7 @@ def condSingRecipeRank (p : CondSingAtom × List CondSingAtom) : Rank8 :=
   denseRankNat8 ![0, 2, v 0, v 1, v 2, v 3, v 4, v 5]
 
 theorem denseRank8_evalCondSingSpace
-    (h : Cardinal.aleph.{0} Ordinal.omega0 ≤ (𝔠 : Cardinal.{0}))
+    (h : Cardinal.aleph.{0} 6 < (𝔠 : Cardinal.{0}))
     (p : CondSingAtom × List CondSingAtom) :
     denseRank8 (classicEightVec (evalCondSingSpace p.1 p.2)) = condSingRecipeRank p := by
   have hvec := evalCondSingSpace_sound h p.1 p.2
@@ -3607,7 +3607,7 @@ def condRecipes : List (CondAtom × List CondAtom ⊕ CondSingAtom × List CondS
     condRecipesPart4 ++ condRecipesPart5 ++ condRecipesPart6 ++
     condRecipesPart7
 
-/-- The `677` gap profiles realised under `ℵ_ω ≤ 𝔠` and refuted under `CH`. -/
+/-- The `677` gap profiles realised under `ℵ₆ < 𝔠` and refuted under `CH`. -/
 def condWitnessRanks : List Rank8 := condRecipes.map condAnyRank
 
 /-- Kernel-checked summary of the `677` conditional witnesses: exact count, strictly sorted keys
@@ -3623,8 +3623,8 @@ theorem condWitnessRanks_length : condWitnessRanks.length = 677 := condWitnessRa
 theorem condWitnessRanks_nodup : condWitnessRanks.Nodup :=
   nodup_of_isStrictlySorted_map Rank8.key condWitnessRanks condWitnessRanks_summary.2.1
 
-/-- Every profile in `condWitnessRanks` is realised under `ℵ_ω ≤ 𝔠`. -/
-theorem condWitnessRanks_realised (h : Cardinal.aleph.{0} Ordinal.omega0 ≤ (𝔠 : Cardinal.{0}))
+/-- Every profile in `condWitnessRanks` is realised under `ℵ₆ < 𝔠`. -/
+theorem condWitnessRanks_realised (h : Cardinal.aleph.{0} 6 < (𝔠 : Cardinal.{0}))
     {r : Rank8} (hr : r ∈ condWitnessRanks) :
     ∃ (X : Type) (_ : TopologicalSpace X), Infinite X ∧ T2Space X ∧
       denseRank8 (classicEightVec X) = r := by
@@ -3635,11 +3635,11 @@ theorem condWitnessRanks_realised (h : Cardinal.aleph.{0} Ordinal.omega0 ≤ (�
   · exact ⟨evalCondSingSpace p.1 p.2, instTopEvalCondSing p.1 p.2, instInfEvalCondSing p.1 p.2,
       instT2EvalCondSing p.1 p.2, denseRank8_evalCondSingSpace h p⟩
 
-/-- **677 strict ZFC-independence pairs**: every profile `r ∈ condWitnessRanks` (all `677`
-distinct profiles) is simultaneously realised by an infinite Hausdorff space under `ℵ_ω ≤ 𝔠`
+/-- **677 pairs of implications**: every profile `r ∈ condWitnessRanks` (all `677`
+distinct profiles) is simultaneously realised by an infinite Hausdorff space under `ℵ₆ < 𝔠`
 and impossible for all infinite Hausdorff spaces under `CH`. -/
 theorem strict_independence_677_profiles {r : Rank8} (hr : r ∈ condWitnessRanks) :
-    (Cardinal.aleph.{0} Ordinal.omega0 ≤ (𝔠 : Cardinal.{0}) →
+    (Cardinal.aleph.{0} 6 < (𝔠 : Cardinal.{0}) →
       ∃ (X : Type) (_ : TopologicalSpace X), Infinite X ∧ T2Space X ∧
         denseRank8 (classicEightVec X) = r) ∧
     ((𝔠 : Cardinal.{0}) = Cardinal.aleph 1 →
@@ -3662,7 +3662,8 @@ theorem realisedRows_ncard_ge_of_alephOmega_le_continuum
     intro r hr
     rcases List.mem_append.mp hr with hz | hc
     · exact zfcWitnessRanks_realised hz
-    · exact condWitnessRanks_realised h hc
+    · exact condWitnessRanks_realised (lt_of_lt_of_le
+      (aleph_lt_aleph.mpr (by exact_mod_cast Ordinal.natCast_lt_omega0 6)) h) hc
   have hdisj : ∀ a ∈ zfcWitnessRanks, ∀ b ∈ condWitnessRanks, a ≠ b := by
     intro a ha b hb hEq
     subst hEq
