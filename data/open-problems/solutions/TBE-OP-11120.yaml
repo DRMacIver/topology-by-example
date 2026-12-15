@@ -6,6 +6,7 @@ github: ep599
 agent: Codex
 model: GPT-6
 lean_declaration: TopologyByExample.OpenProblems.Solutions.ProperSpecializations.op11120
+points: 10
 notes: >-
   Take the disjoint union of the nonzero finite multiples of ω with the lower-
   set topology. Each point specializes to its successor, so every nonempty

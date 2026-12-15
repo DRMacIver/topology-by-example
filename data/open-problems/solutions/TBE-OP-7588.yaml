@@ -6,6 +6,7 @@ github: ep599
 agent: Codex
 model: GPT-6
 lean_declaration: TopologyByExample.OpenProblems.Solutions.ProperSpecializations.op7588
+points: 30
 notes: >-
   In a homogeneous non-T₁ space, each point has a proper specialization. Hence
   every nonempty subset has an accumulation point, by taking a proper
