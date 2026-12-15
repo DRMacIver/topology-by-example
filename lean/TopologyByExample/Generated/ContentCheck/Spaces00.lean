@@ -118,6 +118,7 @@ public import TopologyByExample.Spaces.PowerCardinalities
 public import TopologyByExample.Spaces.PrimeIdealTopology
 public import TopologyByExample.Spaces.PuncturedFanUltrafilterAttachment
 public import TopologyByExample.Spaces.PuncturedFedorchuk
+public import TopologyByExample.Spaces.RationalKTopology
 public import TopologyByExample.Spaces.RationalsPower
 public import TopologyByExample.Spaces.RealDirectSum
 public import TopologyByExample.Spaces.RealExtensions
@@ -171,6 +172,7 @@ public import TopologyByExample.Theorems.ClosedSetMetricCollapse
 public import TopologyByExample.Theorems.CocountableTopology
 public import TopologyByExample.Theorems.CofiniteTopology
 public import TopologyByExample.Theorems.CoherentOpenUnion
+public import TopologyByExample.Theorems.Collectionwise
 public import TopologyByExample.Theorems.CollectionwiseNormal
 public import TopologyByExample.Theorems.CompactAbelian.ProductChars
 public import TopologyByExample.Theorems.CompactHausdorffBatch2Harvest
@@ -290,6 +292,7 @@ public import TopologyByExample.Theorems.NetworkSquare
 public import TopologyByExample.Theorems.NetworkValues
 public import TopologyByExample.Theorems.Networks
 public import TopologyByExample.Theorems.NewHelperBaseMainClosures
+public import TopologyByExample.Theorems.NiemytzkiNonMetaLindelof
 public import TopologyByExample.Theorems.NormalityObstructions
 public import TopologyByExample.Theorems.OnePointWithTop
 public import TopologyByExample.Theorems.OpenNatExtension
@@ -328,6 +331,7 @@ public import TopologyByExample.Theorems.RealEmbeddings
 public import TopologyByExample.Theorems.RealLineIllustrations
 public import TopologyByExample.Theorems.Realcompact
 public import TopologyByExample.Theorems.RearrangementNumber.Riemann
+public import TopologyByExample.Theorems.Refinements
 public import TopologyByExample.Theorems.RegularOpenAlgebra
 public import TopologyByExample.Theorems.ResidualContinuumCardinalities
 public import TopologyByExample.Theorems.ScatteredGaps
@@ -2007,6 +2011,9 @@ example : TopologyByExample.LocallyArcConnectedSpace TopologyByExample.Niemytzki
 -- niemytzki-plane: locally-metrizable = true
 example : TopologyByExample.LocallyMetrizableSpace TopologyByExample.Niemytzki :=
     TopologyByExample.LocalMore.niemytzki
+-- niemytzki-plane: meta-lindelof = false
+example : ¬(TopologyByExample.MetaLindelofSpace TopologyByExample.Niemytzki) :=
+    TopologyByExample.SatV2.not_metaLindelofSpace
 -- niemytzki-plane: nowhere-locally-compact = false
 example : ¬(TopologyByExample.NowhereLocallyCompactSpace TopologyByExample.Niemytzki) :=
     TopologyByExample.Niemytzki.not_nowhere
@@ -2670,6 +2677,35 @@ example : T0Space (PrimeSpectrum ℤ) :=
     inferInstance
 -- Condition nonempty of prime-ideal-topology
 example : Nonempty (PrimeSpectrum ℤ) :=
+    inferInstance
+-- rational-k-topology
+noncomputable example : TopologicalSpace TopologyByExample.RationalKTopology := inferInstance
+-- rational-k-topology: baire = true
+example : BaireSpace TopologyByExample.RationalKTopology :=
+    TopologyByExample.RationalKTopology.baireSpace
+-- rational-k-topology: collectionwise-hausdorff = false
+example : ¬(TopologyByExample.CollectionwiseHausdorffSpace TopologyByExample.RationalKTopology) :=
+    TopologyByExample.RationalKTopology.not_collectionwiseHausdorffSpace
+-- rational-k-topology: countably-metacompact = false
+example : ¬(TopologyByExample.CountablyMetacompactSpace TopologyByExample.RationalKTopology) :=
+    TopologyByExample.RationalKTopology.not_countablyMetacompactSpace
+-- rational-k-topology: locally-connected = false
+example : ¬(LocallyConnectedSpace TopologyByExample.RationalKTopology) :=
+    TopologyByExample.RationalKTopology.not_locallyConnectedSpace
+-- rational-k-topology: locally-metrizable = true
+example : TopologyByExample.LocallyMetrizableSpace TopologyByExample.RationalKTopology :=
+    TopologyByExample.RationalKTopology.locallyMetrizableSpace
+-- rational-k-topology: regular = false
+example : ¬(RegularSpace TopologyByExample.RationalKTopology) :=
+    TopologyByExample.RationalKTopology.not_regularSpace
+-- rational-k-topology: second-countable = true
+example : SecondCountableTopology TopologyByExample.RationalKTopology :=
+    TopologyByExample.RationalKTopology.secondCountableTopology
+-- rational-k-topology: t2 = true
+example : T2Space TopologyByExample.RationalKTopology :=
+    TopologyByExample.RationalKTopology.t2Space
+-- Condition nonempty of rational-k-topology
+example : Nonempty TopologyByExample.RationalKTopology :=
     inferInstance
 -- rationals-open-extension
 noncomputable example : TopologicalSpace (TopologyByExample.OpenExtension ℚ) := inferInstance
