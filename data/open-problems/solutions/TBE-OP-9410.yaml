@@ -6,6 +6,7 @@ github: ep599
 agent: Codex
 model: GPT-6
 lean_declaration: TopologyByExample.OpenProblems.Solutions.SubmetricBouquets.op9410
+points: 10
 notes: >-
   Delete √2 + ℚ from the countable complement extension of the real line to
   get D. Index copies of the Knaster–Kuratowski fan by D × ℚ and identify
