@@ -102,6 +102,7 @@ theorem character_eq (s : Scheme κ μ) : character (Cells s) = ℵ₀ := by
     obtain ⟨n, hn⟩ := open_iff.mp hu x hx
     exact ⟨_, mem_range_self n, hn⟩
 
+/-- The isolated point carrying the given ordinary label. -/
 def ordinary (a : s.A) : Cells s := ⟨.inl a⟩
 
 theorem open_ordinary (a : s.A) : IsOpen ({ordinary a} : Set (Cells s)) := by

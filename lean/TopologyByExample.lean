@@ -157,6 +157,8 @@ public import TopologyByExample.Cardinals.SpacesHigherSuslin
 public import TopologyByExample.Cardinals.SpectrumCoverage
 public import TopologyByExample.Cardinals.SpectrumFull
 public import TopologyByExample.Cardinals.SpectrumLists
+public import TopologyByExample.Cardinals.SpectrumOne
+public import TopologyByExample.Cardinals.SpectrumOneModel
 public import TopologyByExample.Cardinals.SpectrumRelative
 public import TopologyByExample.Cardinals.Subspaces
 public import TopologyByExample.Cardinals.SuccessorGaps

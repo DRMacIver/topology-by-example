@@ -67,23 +67,32 @@ private theorem initial_bounds (M : CTM.{u}) :
       hκ (reverse_cardIn hP) (hasInjectionIn_cardIn hP)⟩
 
 /-- Raise both higher powers and the continuum while retaining the old
-lower bound on the number of countable sequences in ℵ_ω. -/
-theorem exists_ctm_singular_peak_gap (k n : ℕ) (M : CTM.{u})
-    (hCH : CHIn M.carrier) (hp : PowerOneLeTwoIn M.carrier) (hs : CountablePowerIn M.carrier n) :
+lower bound on the number of countable sequences in ℵ_ω. The predicate
+U can carry a further assumption through both countably closed steps,
+with V its consequence in the last ccc extension. -/
+theorem exists_ctm_singular_peak_gap_with (k n : ℕ) (M : CTM.{u})
+    (hCH : CHIn M.carrier) (hp : PowerOneLeTwoIn M.carrier) (hs : CountablePowerIn M.carrier n)
+    (U : CTM.{u} → Prop) (V : Set ZFSet.{u} → Prop) (hU : U M)
+    (hclosed : ∀ (A : CTM.{u}) (P : ForcingPoset A.carrier), IsCountablyClosedIn A.carrier P →
+      ∀ {G : Set ZFSet.{u}}, ∀ hG : IsGeneric P G, U A → U (A.extend P hG))
+    (hfinal : ∀ (A : CTM.{u}) (P : ForcingPoset A.carrier), HasCCC A.carrier P →
+      ∀ {G : Set ZFSet.{u}}, ∀ hG : IsGeneric P G, U A → V (A.extend P hG).carrier) :
     ∃ N : CTM.{u}, Satisfies N.carrier (continuumAtSentence (k + 3)) ∧
       Satisfies N.carrier powerAleph1GeDoubleSuccSentence ∧
       Satisfies N.carrier (.not powerAleph1EqPowerContinuumSentence) ∧
-      Satisfies N.carrier familySentence ∧ Satisfies N.carrier (countablePowerSentence n) := by
+      Satisfies N.carrier familySentence ∧ Satisfies N.carrier (countablePowerSentence n) ∧
+      V N.carrier := by
   obtain ⟨κ, hκ, hc, hΩ, hi, hpow⟩ := initial_bounds M
   let Λ := cardSuccIn M.carrier κ
   have hΛ : Λ ∈ M.carrier := cardSuccIn_mem hκ
   have hκΛ : κ ∈ Λ := mem_cardSuccIn_of_isOrdinal hκ hc.1
-  obtain ⟨N, hch, hsN, hk, hl, hck, hcl, hΩN, he, hpN, hL⟩ :=
+  obtain ⟨N, hch, ⟨hsN, hUN⟩, hk, hl, hck, hcl, hΩN, he, hpN, hL⟩ :=
     exists_ctm_peak_first_from M hCH hp hκ hc hΛ (isCardinalIn_cardSuccIn hκ) hκΛ hΩ hpow
-      (fun N ↦ CountablePowerIn N.carrier n) (fun _ hG ↦ hs.preserve
+      (fun N ↦ CountablePowerIn N.carrier n ∧ U N) (fun _ hG ↦ ⟨hs.preserve
         (subset_genericExtension _ hG.one_mem)
         (addOmega2Poset_preserves_alephOmega_of_power M hp hΛ hG)
-        (addOmega2Poset_preserves_cardSuccIn_of_power M hp hΛ hG))
+        (addOmega2Poset_preserves_cardSuccIn_of_power M hp hΛ hG),
+        hclosed M _ (addOmega2Poset_countablyClosed hΛ) hG hU⟩)
   have hiN : HasInjectionIn N.carrier
       (cardSuccIn N.carrier (cardSuccIn N.carrier (alephOmegaIn N.carrier))) κ := by
     refine hasInjectionIn_of_subset (cardSuccIn_mem (cardSuccIn_mem alephOmegaIn_mem)) ?_
@@ -92,21 +101,34 @@ theorem exists_ctm_singular_peak_gap (k n : ℕ) (M : CTM.{u})
   let P := addOmega1Poset N.carrier κ hk
   have hcc : HasAleph2CC N.carrier P := addOmega1Poset_aleph2_cc_of_ch hch hk
   have hclo := addOmega1Poset_isCountablyClosed hk
-  obtain ⟨L, ⟨hw, hsL⟩, hchL, _, c, hcm, d, hdm, hccard, hdcard, hcd, ha, hlow, hu, hdl⟩ :=
+  obtain ⟨L, ⟨hw, hsL, hUL⟩, hchL, _, c, hcm, d, hdm, hccard, hdcard, hcd, ha, hlow, hu, hdl⟩ :=
     exists_ctm_peak_second_from N hch hk hl hck hcl hκΛ hΩN hiN hpN hL
-      (fun L ↦ AfterCohen (k + 3) L ∧ CountablePowerIn L.carrier n)
+      (fun L ↦ AfterCohen (k + 3) L ∧ CountablePowerIn L.carrier n ∧ U L)
       (fun G hG ↦ ⟨afterCohen_of_generic (k + 3) N hch κ hk hΩN G hG,
         hsN.preserve (subset_genericExtension P hG.one_mem)
           (aleph2CC_and_countablyClosed_preserves_alephOmega N P hclo hcc hG)
-          (aleph2CC_and_countablyClosed_preserves_cardSuccIn N P hclo hcc hG)⟩)
+          (aleph2CC_and_countablyClosed_preserves_cardSuccIn N P hclo hcc hG),
+        hclosed N _ hclo hG hUN⟩)
   refine exists_ctm_peak_final_from k L hchL hcm hdm hccard hdcard hcd ha hlow hu hdl
-    (fun E ↦ Satisfies E familySentence ∧ Satisfies E (countablePowerSentence n)) ?_
+    (fun E ↦ Satisfies E familySentence ∧ Satisfies E (countablePowerSentence n) ∧ V E) ?_
   intro G hG
   let Q := cohenPoset L.carrier (alephNatIn L.carrier (k + 3)) (alephNatIn_mem (k + 3))
   have hccc : HasCCC L.carrier Q := cohenPoset_hasCCC (alephNatIn_mem _)
   exact ⟨hw G hG, (satisfies_countablePowerSentence_iff n).mpr
     (hsL.preserve (subset_genericExtension Q hG.one_mem) (ccc_alephOmegaIn_eq L Q hccc hG)
-      (fun hm hcard _ ↦ ccc_cardSuccIn_eq L Q hccc hG hm hcard))⟩
+      (fun hm hcard _ ↦ ccc_cardSuccIn_eq L Q hccc hG hm hcard)), hfinal L Q hccc hG hUL⟩
+
+/-- Raise both higher powers and the continuum while retaining the old
+lower bound on the number of countable sequences in ℵ_ω. -/
+theorem exists_ctm_singular_peak_gap (k n : ℕ) (M : CTM.{u})
+    (hCH : CHIn M.carrier) (hp : PowerOneLeTwoIn M.carrier) (hs : CountablePowerIn M.carrier n) :
+    ∃ N : CTM.{u}, Satisfies N.carrier (continuumAtSentence (k + 3)) ∧
+      Satisfies N.carrier powerAleph1GeDoubleSuccSentence ∧
+      Satisfies N.carrier (.not powerAleph1EqPowerContinuumSentence) ∧
+      Satisfies N.carrier familySentence ∧ Satisfies N.carrier (countablePowerSentence n) := by
+  obtain ⟨N, hc, hl, hu, hf, hseq, _⟩ := exists_ctm_singular_peak_gap_with k n M hCH hp hs
+    (fun _ ↦ True) (fun _ ↦ True) trivial (by intros; trivial) (by intros; trivial)
+  exact ⟨N, hc, hl, hu, hf, hseq⟩
 
 /-- The combined certificate requires an initial model with local cardinal
 arithmetic at ℵ₀ and ℵ₁ and a lower bound at ℵ_ω. -/
@@ -135,6 +157,7 @@ def singularFamilyPeakGapConsistentWithZFC (n : ℕ)
     obtain ⟨M, hCH, hp, hs⟩ := h
     exact exists_ctm_singular_peak_gap 4 (n + 1) M hCH hp hs
 
+assert_standard_axioms exists_ctm_singular_peak_gap_with
 assert_standard_axioms exists_ctm_singular_peak_gap
 assert_standard_axioms singularFamilyPeakGapConsistentWithZFC
 

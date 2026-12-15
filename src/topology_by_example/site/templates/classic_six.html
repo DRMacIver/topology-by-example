@@ -35,6 +35,7 @@ A different space may witness each one. The upper bounds hold for every choice o
     ("ℵ₆ < 𝔠 and at least five cardinals strictly between 𝔠 and 2^ℵ₁", ["plateau"], "plateau_lower", "zfc"),
     ("H and the countable power bound", ["spectrum"], "spectrum_exact", "exact"),
     ("H and ℵω⁺ < ℵω^ℵ₀", ["spectrum", "single"], "one_step_lower", "zfc"),
+    ("H, ℵω⁺ < ℵω^ℵ₀ and the second-successor bound", ["spectrum", "single"], "one_step_classification", "exact"),
     ("H and ℵω⁺⁺ < ℵω^ℵ₀", ["spectrum", "double"], "full_classification", "exact")] %}
   <tr><th scope="row">{{ label }}</th>
   <td>{{ cf.proof(ns ~ "Coverage." ~ theorem, ledger.together(*args)) }}</td>
@@ -44,9 +45,10 @@ A different space may witness each one. The upper bounds hold for every choice o
      ledger.n_sch if upper == "sch" else ledger.rows|length) }}{% endif %}</td></tr>
 {% endfor %}
 </tbody></table>
-<p>The last three lines use <a href="#joint">a common hypothesis H</a>.
+<p>The last four lines use <a href="#joint">a common hypothesis H</a>.
 It includes a combinatorial condition B on branches. The countable power bound
-says that κ<sup>ℵ₀</sup> ≤ κ⁺ for every κ &gt; 𝔠.</p>
+says that κ<sup>ℵ₀</sup> ≤ κ⁺ for every κ &gt; 𝔠.
+The second-successor bound allows κ⁺⁺ in place of κ⁺.</p>
 <p>The singular cardinals hypothesis (SCH) {{ cf.proof(ns ~ "not_realised_of_sch",
 "rules out " ~ (ledger.rows|length - ledger.n_sch) ~ " orders") }}.
 In each, χ = ℵ₀ and 𝔠 &lt; d, with some cardinal strictly between d and |X|.
@@ -109,13 +111,22 @@ satisfies H and the countable power bound. Together they give the exact list.</p
 have one intermediate level between d and |X|, and {{ ledger.statuses.double }} have two.
 With B and ℵ₂ &lt; 𝔠 &lt; ℵω, use a countable power at density ℵω.
 The first group needs room for ℵω⁺ below ℵω<sup>ℵ₀</sup>.
-The second also uses ℵω⁺⁺.
+The second also uses ℵω⁺⁺. Indeed, in each of the latter four orders
+d⁺⁺ &lt; |X| ≤ d<sup>ℵ₀</sup>. This
+{{ cf.proof(ns ~ "Coverage.doubleSuccObstructions_not_realised", "rules out those four") }}
+under the second-successor bound.</p>
+<p>
 The {{ cf.proof(ns ~ "Coverage.obstructionSplit", "model argument for these orders") }}
 requires an initial countable transitive model of ZFC with CH and at least ℵω⁺⁺
 countable sequences in ℵω for the first group, or ℵω⁺⁺⁺ for both groups. With 2<sup>ℵ₁</sup> = ℵ₂ in that initial model as well,
 {{ cf.proof(ns ~ "Coverage.spectrumGap", "the construction gives H and the required gap together") }}.
 Producing this initial model from a countable transitive model of ZFC with a supercompact cardinal is a
 {{ problem("TBE-OP-11161", "formalisation problem shared by all 32 orders") }}.</p>
+<p>For the intermediate total of {{ ledger.together("spectrum", "single") }},
+{{ cf.proof(ns ~ "Coverage.oneStepConsistentWithZFC", "a separate conditional construction") }}
+starts with CH, 2<sup>ℵ₁</sup> = ℵ₂ and ℵω⁺⁺ countable sequences in ℵω,
+assuming also κ<sup>ℵ₀</sup> ≤ κ⁺⁺ for every uncountable κ in the initial model.
+That extra upper bound is a separate assumption.</p>
 <h2 id="orders">Orders and witnesses</h2>
 <p>The eight digits give the ranks of {{ ledger.symbols|join(", ") }}, in that order.
 Equal digits mean equal cardinals. For example, <a href="#rank-01033023"><span class="rank-digits">01033023</span></a>

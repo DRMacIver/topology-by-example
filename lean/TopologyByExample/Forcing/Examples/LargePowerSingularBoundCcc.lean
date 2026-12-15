@@ -5,7 +5,7 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Forcing.Examples.LargePowerSingularBound
+public import TopologyByExample.Forcing.Examples.LargePowerSingularBound -- Internal bound
 import TopologyByExample.Forcing.Examples.LargePowerPeakClosed -- Cardinality of ranges
 import TopologyByExample.Crosswalk.AssertDecl
 
@@ -115,28 +115,29 @@ private theorem sequences_on_countable {S : ZFSet.{u}} (hS : S ∈ M)
   obtain ⟨hfM, hfunc⟩ := (TransitiveModel.mem_funsIn hW hW).mp hf
   exact (TransitiveModel.mem_powersetIn hWW).mpr ⟨hfM, hfunc.1⟩
 
-/-- In a ccc extension, the old bound suffices above the new continuum. -/
-theorem bound_ccc (M : CTM.{u}) (P : ForcingPoset M.carrier)
+/-- An infinite cardinal bounding both the old sequences and the new continuum
+bounds all new sequences in the ccc extension. -/
+theorem ccc_count_sequences (M : CTM.{u}) (P : ForcingPoset M.carrier)
     (hc : HasCCC M.carrier P) {G : Set ZFSet.{u}} (hG : IsGeneric P G)
-    (ho : OldBound M.carrier) : Bound (M.extend P hG).carrier := by
-  intro κ hκ hk hω hR _
+    {κ θ : ZFSet.{u}} (hκM : κ ∈ M.carrier) (hθ : θ ∈ (M.extend P hG).carrier)
+    (hs : IsCardinalIn (M.extend P hG).carrier θ) (hω : ZFSet.omega ⊆ θ)
+    (hR : HasInjectionIn (M.extend P hG).carrier
+      (TransitiveModel.powersetIn (M.extend P hG).carrier ZFSet.omega) θ)
+    (ho : HasInjectionIn (M.extend P hG).carrier
+      (TransitiveModel.funsIn M.carrier ZFSet.omega κ) θ) :
+    HasInjectionIn (M.extend P hG).carrier
+      (TransitiveModel.funsIn (M.extend P hG).carrier ZFSet.omega κ) θ := by
   let N := (M.extend P hG).carrier
   have hMN : M.carrier ⊆ N := subset_genericExtension P hG.one_mem
   have hW : ZFSet.omega.{u} ∈ N := TransitiveModel.omega_mem
-  have hκM := (isOrdinal_mem_genericExtension_iff hG hk.1).mp hκ
   have hOld := hMN (TransitiveModel.funsIn_mem TransitiveModel.omega_mem hκM)
-  have hNew := TransitiveModel.funsIn_mem hW hκ
-  have hSucc := cardSuccIn_mem hκ
-  have hs := isCardinalIn_cardSuccIn hκ
-  have hsub := hs.1.isTransitive _ (mem_cardSuccIn_of_isOrdinal hκ hk.1)
+  have hNew := TransitiveModel.funsIn_mem hW (hMN hκM)
   obtain ⟨F, hFM, hFn, hDom, hApp⟩ := mkFuncIn_mem hOld
     (fun g hg ↦ TransitiveModel.funsIn_mem hW (ran_mem (TransitiveModel.trans hOld hg)))
     definable2_sequences_on_range
-  refine hasInjectionIn_trans hNew (TransitiveModel.sUnion_mem (ran_mem hFM)) hSucc
+  refine hasInjectionIn_trans hNew (TransitiveModel.sUnion_mem (ran_mem hFM)) hθ
     (hasInjectionIn_of_subset hNew ?_)
-    (hasInjectionIn_sUnion_of_indexed_card hSucc hs
-      (fun _ hz ↦ hsub (hk.1.isTransitive _ hω hz)) hOld
-      (oldBound_extension M P hG ho hκM hk hω) hFM hFn hDom ?_)
+    (hasInjectionIn_sUnion_of_indexed_card hθ hs hω hOld ho hFM hFn hDom ?_)
   · intro f hf
     obtain ⟨g, hg, he⟩ := ccc_sequence_in_range M P hc hG hκM hf
     refine ZFSet.mem_sUnion.mpr ⟨apply F g,
@@ -149,10 +150,24 @@ theorem bound_ccc (M : CTM.{u}) (P : ForcingPoset M.carrier)
     have hfun := ((TransitiveModel.mem_funsIn TransitiveModel.omega_mem hκM).mp hg).2
     have hCount := hasInjectionIn_ran_of_func hW hgN hfun
     have hPow := TransitiveModel.powersetIn_mem hW
-    exact hasInjectionIn_trans (TransitiveModel.funsIn_mem hW (ran_mem hgN)) hPow hSucc
-      (sequences_on_countable (ran_mem hgN) hCount)
-      (hasInjectionIn_trans hPow hκ hSucc hR (hasInjectionIn_of_subset hκ hsub))
+    exact hasInjectionIn_trans (TransitiveModel.funsIn_mem hW (ran_mem hgN)) hPow hθ
+      (sequences_on_countable (ran_mem hgN) hCount) hR
 
+/-- In a ccc extension, the old bound suffices above the new continuum. -/
+theorem bound_ccc (M : CTM.{u}) (P : ForcingPoset M.carrier)
+    (hc : HasCCC M.carrier P) {G : Set ZFSet.{u}} (hG : IsGeneric P G)
+    (ho : OldBound M.carrier) : Bound (M.extend P hG).carrier := by
+  intro κ hκ hk hω hR _
+  have hκM := (isOrdinal_mem_genericExtension_iff hG hk.1).mp hκ
+  have hSucc := cardSuccIn_mem hκ
+  have hs := isCardinalIn_cardSuccIn hκ
+  have hsub := hs.1.isTransitive _ (mem_cardSuccIn_of_isOrdinal hκ hk.1)
+  exact ccc_count_sequences M P hc hG hκM hSucc hs (fun _ hz ↦ hsub (hk.1.isTransitive _ hω hz))
+    (hasInjectionIn_trans (TransitiveModel.powersetIn_mem TransitiveModel.omega_mem) hκ hSucc
+      hR (hasInjectionIn_of_subset hκ hsub))
+    (oldBound_extension M P hG ho hκM hk hω)
+
+assert_standard_axioms ccc_count_sequences
 assert_standard_axioms bound_ccc
 
 end TopologyByExample.Forcing.Singular

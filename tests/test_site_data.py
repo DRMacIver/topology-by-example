@@ -792,6 +792,7 @@ def test_classic_six(built):
             assert f'title="{NS}{w.theorem}"' in html
         for theorem in ("Coverage.gch_classification", "Coverage.two_gaps_lower", "Coverage.below_iff",
                         "Coverage.plateau_lower", "Coverage.smallDegree_of_arithmetic",
+                        "Coverage.one_step_classification", "Coverage.oneStepConsistentWithZFC",
                         "Coverage.full_classification", "Coverage.spectrum_exact", "Coverage.exactSpectrum",
                         "Coverage.obstructionSplit", "Coverage.spectrumGap", "Coverage.spectrum_complete"):
             assert f'title="{NS}{theorem}"' in html

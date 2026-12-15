@@ -116,6 +116,7 @@ abbrev Prefix (f : Family κ μ) (t : f.I) :=
 abbrev Pattern (f : Family κ μ) (J : Type) :=
   Σ n : ℕ, Σ t : f.I, (Fin n → Prefix f t) × (J → Finset (Slot f n))
 
+/-- Substitute the selected branches for the numbered slots of a demand. -/
 def decode {n : ℕ} (z : Fin n → f.B) (a : Slot f n) : Demand f :=
   (Sum.map z id a.1, a.2)
 

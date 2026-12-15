@@ -30,15 +30,19 @@ namespace SequencePuncture
 
 open PunctureSeq
 
+/-- A convergent sequence together with its limit. -/
 abbrev K := ↥(insert zeroNat (range unitNat))
 
+/-- The limit of the sequence. -/
 def lim : K := ⟨zeroNat, Or.inl rfl⟩
 
+/-- The term indexed by n. -/
 def term (n : ℕ) : K := ⟨unitNat n, Or.inr (mem_range_self _)⟩
 
 theorem tends : Tendsto term atTop (𝓝 lim) :=
   tendsto_subtype_rng.mpr tendsto_unitNat
 
+/-- Enumerate the sequence space, starting with its limit. -/
 def enum : ℕ → K
   | 0 => lim
   | n + 1 => term n
@@ -52,8 +56,10 @@ instance : Nonempty K := ⟨lim⟩
 
 variable {X : Type} [TopologicalSpace X] [T2Space X]
 
+/-- The vertical sequence above a, with its limit omitted. -/
 def seqSet (a : X) : Set (X × K) := {y | y.1 = a ∧ y.2 ≠ lim}
 
+/-- The set deleted from neighbourhoods at the selected limit points. -/
 def removed (S : Set X) (x : X × K) : Set (X × K) := by
   classical
   exact if x.2 = lim ∧ x.1 ∈ S then seqSet x.1 else ∅
@@ -220,6 +226,7 @@ theorem weight_ge (hS : weight X < #S) : #S ≤ weight (Point S) := by
   rw [mul_eq_max (aleph0_le_weight _) (aleph0_le_weight X)] at hle
   exact (le_max_iff.mp hle).resolve_right hS.not_ge
 
+/-- Cover the refined product by the countably many horizontal copies of X. -/
 def cover (x : ℕ × X) : Point S := ⟨x.2, enum x.1⟩
 
 omit [TopologicalSpace X] [T2Space X] [Infinite X] in
