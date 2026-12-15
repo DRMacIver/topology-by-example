@@ -1,0 +1,513 @@
+\chapter{Choosing levels on either side of the continuum}
+\label{ch:gaps}
+
+Can a separable Lindel\"of space have
+\[
+                    \chi=\cont<w<|X|=2^\cont ?
+\]
+The cube $\Cant^\cont$ has the right size and character, but its
+weight is only $\cont$. We shall see how to increase the weight
+to \emph{any} cardinal in the indicated interval, if there is one.
+The distinction between a local base and a base for the whole
+space will again be important.
+
+There is a second use for an interval of cardinals. Once a space
+has the right large values, we can use small summands to put the
+remaining quantities in almost any order. We begin where this
+method gives a complete answer. As before $o=\aleph_0$, the six
+entries of a vector are $(c,d,w,L,\chi,|X|)$, and the spaces we
+construct are infinite Hausdorff. All cardinal parameters are infinite.
+
+\section{When nothing exceeds the continuum}
+\label{sec:gaps-small}
+
+\begin{theorem}
+\label{thm:gaps-small}
+Assume $\aleph_6<\cont$. For an order in which all six quantities
+are at most $\cont$, write $m$ for the proposed size. Subject to
+$o$ being least and $o<\cont$, the necessary and sufficient conditions
+are
+\[
+    c\le d,\qquad \max\{d,L\}\le m,\qquad
+    \max\{d,L,\chi\}\le w\le\max\{m,\chi\}.
+\]
+There are $384$ orders with all six quantities strictly below
+$\cont$ and $383$ more with their maximum equal to $\cont$.
+\end{theorem}
+
+\begin{proof}
+Necessity follows from \cref{thm:hasse-web,thm:join-law}. Give the
+successive levels strictly between $o$ and $\cont$ the values
+$\aleph_1,\aleph_2,\ldots$ in order. We need at most six of them.
+Keep $\cont$ itself at the top.
+
+Here are the small summands from \cref{ch:tropical-spaces,ch:branches}.
+For $o\le u\le\cont$ let $H_u$ be a subspace of the Cantor set
+of size $u$. In the last line $u$ must be one of our chosen levels.
+\begin{center}
+\begin{tabular}{@{}ll@{}}
+\toprule
+Space & Vector\\
+\midrule
+$H_u$ & $(o,o,o,o,o,u)$\\
+Countable dense subspace of $\Cant^u$ & $(o,o,u,o,u,o)$\\
+Lower limit subspace of size $u$ & $(o,o,u,o,o,u)$\\
+Tangent discs at $u$ axis points & $(o,o,u,u,o,u)$\\
+$\AD(H_u)$ & $(u,u,u,o,o,u)$\\
+$\PR(H_u)$ & $(o,u,u,u,o,u)$\\
+$J_u$ & $(o,u,u,o,o,u)$\\
+\bottomrule
+\end{tabular}
+\end{center}
+Use a countably infinite discrete space for $J_o$. At an intermediate
+level use the second part of \cref{prop:final-segment}, since each
+such $u$ is a successor. For $J_{\cont}$ use finite labels on the line
+as in \cref{thm:finite-labels}. This last step allows $\cont$ to be
+singular.
+
+Take $J_d$ for density, $\AD(H_c)$ for cellularity, the tangent
+discs for $L$, the countable dense subspace for $\chi$, and $H_m$
+for size. Each vector lies below the target. To finish, take a
+lower limit subspace of size $\min\{w,m\}$. By \cref{thm:tropical-sum}
+the sum attains the required weight since
+\[
+                      \max\{\min\{w,m\},\chi\}=w .
+\]
+Indeed if $w>m$ then $w=\chi$. Thus six summands suffice even when
+several of the prescribed values coincide.
+
+To count, temporarily leave out $\cont$ and allow ranks from $0$ to
+$n$, with $o$ at zero. For fixed ranks $d,L,\chi,m$ with
+$m\ge\max\{d,L\}$ we have $d+1$ choices of $c$ and
+$1+\max\{m,\chi\}-\max\{d,L,\chi\}$ choices of $w$. Sum the product
+over these four ranks to get $f_n$. Write $g_n$ for the count
+when every positive rank through $n$ must be used. Since we can
+choose the $j$ positive ranks actually used in $\binom nj$ ways,
+\[
+                f_n=\sum_{j=0}^n\binom nj g_j .
+\]
+\begin{center}
+\begin{tabular}{@{}lrrrrrrr@{}}
+\toprule
+$n$ & 0 & 1 & 2 & 3 & 4 & 5 & 6\\
+\midrule
+$f_n$ & 1 & 15 & 89 & 341 & 1008 & 2506 & 5502\\
+$g_n$ & 1 & 14 & 60 & 118 & 119 & 60 & 12\\
+\bottomrule
+\end{tabular}
+\end{center}
+The last line sums to $384$. Each order allows a new largest
+level for $\cont$. All except the completely countable order also
+allow $\cont$ to share the largest level.
+\end{proof}
+
+For instance, when $d=w=m=\cont$ the other three quantities can
+be prescribed independently anywhere in $[o,\cont]$. In fact this
+assertion about \emph{values} needs no hypothesis on the continuum.
+Use $J_{\cont}$ and the summands for $c,L,\chi$ alone.
+
+\section{Removing a sequence from a neighbourhood}
+\label{sec:gap-punctures}
+
+The punctures of \cref{sec:puncture} raised the weight all the
+way to the size of the space. We can stop at any prescribed
+intermediate value by counting the fibres where we make the change
+to the local base.
+
+\begin{proposition}
+\label{prop:gap-puncture}
+Suppose
+\[
+          \kappa\le\theta\le 2^\kappa,
+          \qquad \theta<\mu\le 2^\theta .
+\]
+There is a Hausdorff space with vector
+\[
+                       (o,\kappa,\mu,o,\theta,2^\theta).
+\]
+\end{proposition}
+\begin{proof}
+Begin with
+\[
+          B=\SigZero(\kappa)\times\Cant^\theta\times\Cant^\omega .
+\]
+Absorbing the last factor into the middle one shows that
+$v(B)=(o,\kappa,\theta,o,\theta,2^\theta)$ by
+\cref{sec:thirteen-families}. Choose a dense set $D$ of size
+$\kappa$. Its projection on the middle factor misses $2^\theta$
+points. Choose a set $S$ of $\mu$ of the missed points.
+
+Use the construction of \cref{sec:puncture} only in the fibres
+indexed by $S$. Thus at $x_a=(0,a,0)$ for $a\in S$ replace each
+ordinary basic neighbourhood $V$ by $V\setminus E_a$, where
+\[
+              E_a=\{(0,a,e_n):n<\omega\}
+\]
+and $e_n$ has a single one at $n$ in the last factor. The local
+bases elsewhere stay unchanged. This topology lies between the
+ordinary topology and the one with punctures in all fibres missing
+$D$. The two identity maps from finer to coarser topologies are
+continuous surjections. Since both extreme spaces have $c=o$,
+$d=\kappa$ and $L=o$, these values persist by \cref{prop:operators}
+and the observation following it. The refinement is Hausdorff,
+and each point still needs at most $\theta$ basic neighbourhoods.
+
+The old base of size $\theta$, together with the sets obtained by
+subtracting one $E_a$ from one of its members, gives weight at
+most $\mu$. For the converse let $\mathcal U$ be any base of the
+refinement. For each $a\in S$ choose $U_a\in\mathcal U$ and an
+old basic set $V_a$ with
+\[
+            x_a\in V_a\setminus E_a\subseteq U_a
+                      \subseteq B\setminus E_a .
+\]
+The pairs $(U_a,V_a)$ are distinct. Indeed, if $a\ne b$ had
+the same pair, the common $V_a$ would contain a tail of $E_b$
+since it contains $x_b$ and is open in the old topology. This tail
+lies in $V_a\setminus E_a$, hence in $U_b$, a contradiction.
+Thus $\mu\le |\mathcal U|\cdot\theta$ and $\mu>\theta$ forces
+$|\mathcal U|\ge\mu$.
+
+Finally add an ordinary copy of $B$ as a disjoint summand to attain
+$\chi=\theta$ without changing any of the other five entries.
+\end{proof}
+
+For $\kappa=o$, $\theta=\cont$ and $\mu=\cont^+<2^\cont$ this
+answers our question. The order is \texttt{01002013}. Now suppose
+also that $\aleph_3<\cont$. Add the duplicate of $H_{\aleph_1}$,
+$\SigZero(\aleph_2)$, and the tangent discs at $\aleph_3$ axis
+points. The vector becomes
+\[
+        (\aleph_1,\aleph_2,\cont^+,\aleph_3,\cont,2^\cont).
+\]
+The corresponding order \texttt{04125346} has three levels between
+$o$ and $\cont$, and one between $\cont$ and its power set.
+
+\section{Taking sums on a fixed list of cardinals}
+\label{sec:gaps-sums}
+
+A few more constructions give many orders crossing the continuum.
+We give the details of the finite calculation so that a reader can
+recover the summands for each entry of \cref{app:witnesses} obtained this way.
+
+\subsection{Two successive powers}
+
+Put $b=2^a$ and $q=2^b$. Start with the following five spaces.
+Here $\mathcal K$ is the Kat\v{e}tov refinement of
+\cref{prop:dense-refinement} and $A$ denotes the independent-tail
+apex of \cref{thm:tail-apex}.
+
+\begin{center}
+\begin{tabular}{@{}ll@{}}
+\toprule
+Space & Vector\\
+\midrule
+$\AD(\Cant^a)$ & $(b,b,b,o,a,b)$\\
+$Y=\SigZero(a)\times\Cant^b$ & $(o,a,b,o,b,q)$\\
+Kat\v{e}tov refinement of $Y$ & $(o,a,q,q,b,q)$\\
+Copies of $Y$ with an extra point & $(o,a,q,o,q,q)$\\
+$A(\mathcal K(a,b))$ & $(o,a,q,b,q,b)$\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+The first two vectors were calculated in \cref{ch:tropical-spaces}.
+For the third, refine $Y$ using a dense set of size $a$. Its
+complement of size $q$ becomes closed discrete, forcing $L=w=q$.
+The dense set is open in the refinement and has its old topology.
+It retains cellularity $o$ and density $a$. Local character is
+bounded by $b$ and attains $b$ on that dense set by regularity of
+the original product and \cref{prop:operators}. For the fourth
+vector use the finite omissions in the late copies from
+\cref{sec:puncture}, taking $\lambda=b$ there. For the last one
+recall that $\mathcal K(a,b)$ has a discrete subspace of size $b$.
+
+Here are four further choices.
+\begin{center}
+\begin{tabular}{@{}ll@{}}
+\toprule
+Space & Vector\\
+\midrule
+$A(\SigZero(a))$ & $(o,a,b,o,b,a)$\\
+$A(Z\oplus\mathcal K(a,a))$ & $(o,a,q,a,q,b)$\\
+Punctures with $(\kappa,\theta,\mu)=(a,b,q)$ & $(o,a,q,o,b,q)$\\
+\Cref{thm:independent-cube} with $\kappa=\nu=o$ &
+  $(o,o,\beth_3,\cont,\beth_3,\beth_2)$\\
+\bottomrule
+\end{tabular}
+\end{center}
+For the second line choose a dense subset of $\Cant^b$ of size
+at most $a$. Take its union $Z$ with the zero vector and the $b$
+singleton supports. These last points form a discrete subspace,
+and together with zero they form a compact space. Indeed a
+neighbourhood of zero misses only finitely many of them. Thus
+$c(Z)=o$, $d(Z),L(Z)\le a$ and $|Z|=b$. The summand $\mathcal K(a,a)$
+attains both bounds $a$ before we add the apex.
+
+\subsection{A finite calculation}
+
+List the levels in increasing order. We will use a vector only if
+all its entries belong to the list. A convenient way to make the
+calculation is to replace each cardinal by its position on this
+\emph{common} list, starting at zero. Given the available vectors
+$v_1,\ldots,v_k$, put
+\[
+      S_0=\varnothing,\qquad
+      S_i=S_{i-1}\cup\{v_i\}\cup
+             \{\max(u,v_i):u\in S_{i-1}\}.
+\]
+The maximum is taken separately in each coordinate. By induction
+$S_i$ consists exactly of the sums available from the first $i$
+vectors, since repetitions have no effect. For each result prepend
+the positions of $o$ and $\cont$, remove unused levels, renumber
+from zero and count equal orders only once. One can recover an
+example by following the maxima backwards, or by using the
+coordinate test of \cref{cor:tropical-criterion}.
+
+Assume $\aleph_6<\cont$ and take the list
+\[
+           o,\ \aleph_1,\ldots,\aleph_6,\ \cont,\
+                         \beth_2,\beth_3,\beth_4,\beth_5 .
+\]
+Make the following four choices of available spaces, keeping all
+the earlier ones at each step.
+\begin{enumerate}
+\item Take $D(u),F(u),\SigZero(u)$ at every level. Use the first
+six lines of the table in \cref{sec:gaps-small} for every
+$u\le\cont$ on the list. Include the first table of this section,
+using $a=\beth_i$ for $0\le i\le5$, and omitting vectors that go
+past the end of the list.
+\item Include $J_u$ at the six intermediate levels below $\cont$.
+\item Add the second table of this section, again using the listed
+beths for $a$ whenever a parameter is needed.
+\item Include $J_{\cont}$.
+\end{enumerate}
+
+The last column below retains only orders having some level
+strictly between $o$ and $\cont$. For example, if the position of
+$\cont$ becomes 1 after renumbering, discard that order from the
+last column even if the summands used intermediate cardinals.
+
+\begin{center}
+\begin{tabular}{@{}lrrrr@{}}
+\toprule
+Step & Vectors given & Sums & Orders & With a level in $(o,\cont)$\\
+\midrule
+1 & 96  & 10\,541 & 826  & 672\\
+2 & 102 & 13\,180 & 1008 & 854\\
+3 & 115 & 14\,649 & 1178 & 949\\
+4 & 116 & 14\,992 & 1204 & 974\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+The first $672$ orders form most of \textsf{A1}. Steps 2 and 3
+give the $182+95=277$ orders of \textsf{A2}. The final $25$ are
+\textsf{A7}. These last orders admit a direct count. They have
+$d=w=m=\cont$, with $c,L,\chi$ all strictly below $\cont$ and at
+least one uncountable. The three quantities can use one, two or
+three distinct uncountable levels. With one level there are
+$2^3-1=7$ choices. With two levels we must use both, giving
+$3^3-2\cdot2^3+1=12$. With three levels we can permute them in
+six ways. All occur by \cref{thm:gaps-small}. Before the last
+step any summand of density $\cont$ either exceeds the target or
+has at least one of $c,L,\chi$ equal to $\cont$.
+
+\section{Singular cardinals and successors}
+\label{sec:gaps-singular}
+
+For the last five orders of \textsf{A1} take the five spaces
+from the same tree at the start of \cref{ch:classical}, with
+alphabet size $\lambda=\beth_\omega$. By \cref{lem:countable-jump}
+we have $\lambda^o>\lambda$. In each space the character is $o$
+and the other five entries are either $\lambda$ or $\lambda^o$.
+Adding $F(\aleph_1)$ therefore changes just the character.
+The resulting orders, in the order of that table, are
+\[
+  \texttt{02333314},\quad \texttt{02334314},\quad \texttt{02334414},
+  \quad \texttt{02344414},\quad \texttt{02444314}.
+\]
+For example the right-hand cylinders make weight as large as size
+while leaving $c=d=L=\lambda$.
+
+\subsection{Which entries lie in the gap?}
+
+It remains to account for \textsf{A3}--\textsf{A6}. Write
+$r=\aleph_1$, $s=\aleph_2$ and continue to assume $\aleph_6<\cont$.
+Only the positions of the cardinals mentioned in a vector and the
+two benchmarks count.
+
+\paragraph{The ranked cube, \textsf{A3}.}
+Use \cref{thm:ranked-cube} with $\lambda=\beth_\omega$ and its
+two additional summands to obtain
+\[
+                    (u,\lambda^+,\lambda^+,v,\lambda,\lambda^+).
+\]
+Choose $u,v$ in $\{o,r,\cont,\beth_2\}$ with at least one equal to
+$r$. This gives seven orders. The pairs $(r,s)$ and $(s,r)$
+give two more.
+
+\paragraph{The branch cube, \textsf{A4}.}
+Use \cref{thm:branch-cube} with $a=\cont$ or $\beth_3$ as density.
+Write $M=2^\delta$ where $\delta$ is least with $2^\delta>a$.
+The vector is
+\[
+                            (u,a,2^M,v,2^M,M).
+\]
+For $a=\cont$ choose $u,v$ from $\{o,r,\cont\}$, and for
+$a=\beth_3$ choose from $\{o,r,\cont,\beth_2,\beth_3\}$.
+Keep $v<a$ and require at least one of $u,v$ to equal $r$.
+There are four and eight choices respectively. In each case add
+$(r,s)$ and $(s,r)$, giving $6+10=16$ orders in all.
+Only $a<M<2^M$ is used in placing the last two levels.
+
+\paragraph{Successors, \textsf{A5}.}
+For $a=\cont$ or $\cont^+$ take $T(a)\oplus D(r)$ using
+\cref{prop:final-segment}. Optionally add $\mathcal K(a,a^+)$.
+The four results are
+\[
+                    (r,a^+,a^+,v,a,a^+),\qquad v=a\text{ or }a^+ .
+\]
+The last two use $\lambda=\beth_\omega$. For the first, add
+$F(\lambda)$ and $D(r)$ to the ranked cube. For the second, take
+$\lambda^+$ distinct points of $B=D(\lambda)^\omega$, meeting
+each first-entry class, and use the final-segment refinement of an
+enumeration of type $\lambda^+$. Its density is $\lambda^+$, its
+character countable and $c,L\le\lambda$ by the ordinary base bound
+in \cref{ch:branches}. The first-entry partition attains both
+bounds. Adding $F(r)$ gives the second of the vectors
+\[
+    (\lambda,\lambda^+,\lambda^+,r,\lambda,\lambda^+),\qquad
+    (\lambda,\lambda^+,\lambda^+,\lambda,r,\lambda^+).
+\]
+
+\paragraph{Independent coordinates, \textsf{A6}.}
+Take $\nu=r$ in \cref{thm:independent-cube}. With $a=\cont$
+or $\beth_2$, $b=2^a$ and $q=2^b$, the two vectors are
+\[
+                           (r,a,2^q,b,2^q,q).
+\]
+Together the seven families account for
+\[
+                   677+277+9+16+6+2+25=1012
+\]
+distinct orders, each with a level strictly between $o$ and $\cont$.
+
+\section{Five cardinals above the continuum}
+\label{sec:gaps-upper}
+
+Write $P(\theta)$ when at least five distinct cardinals lie strictly
+between $\cont$ and $2^\theta$. Assume $P(\cont)$ and write
+\[
+     u_0=\cont,\qquad u_{i+1}=u_i^+\quad(0\le i<5).
+\]
+Then $u_5<2^\cont$. We will use all five intermediate values,
+though a particular order may need fewer. In this section $u$ is
+one of $u_1,\ldots,u_5$.
+
+\begin{proposition}
+\label{prop:gaps-upper}
+Each of the following vectors is realised by an infinite Hausdorff
+space.
+\begin{center}
+\begin{tabular}{@{}ll@{}}
+\toprule
+Construction & Vector\\
+\midrule
+Final segments in $\Cant^\cont$ and a summand & $(o,u,u,\cont,\cont,u)$\\
+Duplicate of a cube subspace and a summand & $(u,u,u,\cont,\cont,u)$\\
+Punctured fibres & $(o,o,u,o,\cont,2^\cont)$\\
+Kat\v{e}tov refinement & $(o,o,u,u,\cont,u)$\\
+Restricted independent tails & $(o,o,u,o,u,\cont)$\\
+\bottomrule
+\end{tabular}
+\end{center}
+\end{proposition}
+\begin{proof}
+For the first line use $u$ distinct points, visiting each cylinder
+cofinally often. Indeed there are only $\cont$ cylinders and each
+has $2^\cont$ points. Schedule $u$ visits to each, in order type
+$u$ altogether, choosing a fresh point at each visit. Give these
+points their successive ranks. As in \cref{prop:final-segment},
+regularity of $u$ gives $d=u$, while cofinal visits ensure
+$c=o$. This time the ambient weight bounds both $L$ and $\chi$
+by $\cont$, even when the predecessor of $u$ is larger. Add
+$\mathcal K(\cont,\cont)$ to attain the two bounds. For the second
+line duplicate any subspace of $\Cant^\cont$ of size $u$ and add
+the same summand. The subspace has weight at most $\cont$ and
+the isolated copy forces $c=u$.
+
+The next two vectors follow from
+\cref{prop:gap-puncture,prop:dense-refinement} with cube width
+$\cont$. For the last take the space $Z$ of \cref{sec:gaps-sums}
+with $a=o$. It is separable and Lindel\"of, has weight at most
+$\cont$ and has a discrete subspace of size $\cont$. Use just
+$u$ members of the independent family in \cref{thm:tail-apex}.
+As before, each must occur among the finite tests of any refined
+local base at the apex. Conversely there are only $u$ finite tests
+and countably many cutoffs. Thus $\chi=u$, which also forces
+$w=u$ since the space has size $\cont$. The other values are
+unchanged by the choice of family.
+\end{proof}
+
+\subsection{The two counts}
+
+For \textsf{P} take the list
+\[
+                   o,\ \cont,\ u_1,\ldots,u_5,\ \beth_2,\beth_3 .
+\]
+Use all four steps of \cref{sec:gaps-sums} on this list, still
+omitting vectors with an entry outside the list. Thus the small
+parameters can be only $o$ and $\cont$, and the beth parameters
+range from $\beth_0$ to $\beth_3$. Add the five constructions
+of \cref{prop:gaps-upper} at each $u_i$, $1\le i\le5$.
+
+For \textsf{M} assume also $\aleph_3<\cont$. Insert
+$\aleph_1,\aleph_2,\aleph_3$ between $o$ and $\cont$ in this
+same list and repeat, including the small summands at the three
+inserted levels. For instance the order \texttt{04125346}
+of \cref{sec:gap-punctures} uses just one of the five upper
+constructions and three small summands.
+
+\begin{center}
+\begin{tabular}{@{}lrrr@{}}
+\toprule
+Intermediate levels below $\cont$ & Vectors given & Sums & Orders\\
+\midrule
+None & 74 & 6257 & 603\\
+Three & 104 & 17\,093 & 1531\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+To identify the contribution of the first line, apply the
+$\GCH$ tests of \cref{sec:exp-corollaries}. In the following
+display let the letters denote ranks after renumbering, with $m$
+again for size. The $603$ orders all have $\cont$ at rank 1.
+Count those satisfying
+\[
+\begin{gathered}
+   |w-m|\le1,\qquad m\le\max\{c,\chi\}+1,\qquad
+   m\le\max\{L,\chi\}+1,\\
+   m\le d+2,\qquad w\le\max\{d,L\}+2 .
+\end{gathered}
+\]
+For example $m\le d+2$ permits at most one level strictly between
+density and a larger size, since $|X|\le 2^{2^d}$.
+The count is $284$. The other $319$ orders are \textsf{P}.
+They illustrate why the absence of a level between $o$ and $\cont$
+says so little about the possible effects of $\GCH$ higher up.
+
+The second line includes all $603$ orders of the first. Of the
+remaining $928$, exactly $721$ have already occurred in
+\textsf{A1}--\textsf{A7}. The other $207$ are \textsf{M}, with
+$140$, $55$ and $12$ using respectively one, two and three levels
+strictly between $o$ and $\cont$.
+
+In subtracting overlaps we compare orders. The cardinals used to
+realise the same order twice may differ. In particular the second
+line only needs $\aleph_3<\cont$ in addition to $P(\cont)$, even
+for the orders it shares with constructions given under
+$\aleph_6<\cont$. Under the latter inequality and $P(\cont)$ all
+$1012+319+207=1538$ orders indexed by these nine keys occur
+together.

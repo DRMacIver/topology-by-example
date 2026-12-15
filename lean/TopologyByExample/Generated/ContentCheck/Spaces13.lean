@@ -23,6 +23,7 @@ public import TopologyByExample.Cardinals.StandardSequentialFan
 public import TopologyByExample.Cardinals.StandardStoneHyper
 public import TopologyByExample.Cardinals.StandardTail
 public import TopologyByExample.Operators.ClosedExtension
+public import TopologyByExample.Operators.CocountableRefinement
 public import TopologyByExample.Operators.CofinitePoint
 public import TopologyByExample.Operators.CoreExtensionTransfers
 public import TopologyByExample.Operators.CoreProductTransfers
@@ -56,7 +57,9 @@ public import TopologyByExample.Spaces.CWWild
 public import TopologyByExample.Spaces.CWWildCylinder
 public import TopologyByExample.Spaces.CWWildOrbits
 public import TopologyByExample.Spaces.CWWildProfiles
+public import TopologyByExample.Spaces.CantorSetCofiniteArcs
 public import TopologyByExample.Spaces.ClosedHalfPlane
+public import TopologyByExample.Spaces.CocountableColumnSpace
 public import TopologyByExample.Spaces.CofiniteLeftRayRat
 public import TopologyByExample.Spaces.CollapsedBernstein
 public import TopologyByExample.Spaces.CompactHausdorffBatch4ZfcSpaces
@@ -221,6 +224,7 @@ public import TopologyByExample.Theorems.IndependentLinkedMatrix
 public import TopologyByExample.Theorems.Indiscrete
 public import TopologyByExample.Theorems.InterlockingMetacompact
 public import TopologyByExample.Theorems.IntervalGaps
+public import TopologyByExample.Theorems.KCSquare
 public import TopologyByExample.Theorems.KappaDowker.Basic
 public import TopologyByExample.Theorems.KappaDowker.Cardinals
 public import TopologyByExample.Theorems.KappaDowker.Normal
@@ -446,6 +450,38 @@ example : Nonempty TopologyByExample.BridgeProfiles.PlankOrdinal :=
 -- Condition nontrivial of bridge-tree-plank-ordinal
 example : Nontrivial TopologyByExample.BridgeProfiles.PlankOrdinal :=
     inferInstance
+-- cantor-set-cofinite-arcs-x2
+noncomputable example : TopologicalSpace TopologyByExample.CantorCofiniteArcs := inferInstance
+-- cantor-set-cofinite-arcs-x2: arc-connected = true
+example : TopologyByExample.ArcConnectedSpace TopologyByExample.CantorCofiniteArcs :=
+    TopologyByExample.CantorCofiniteArcs.arcConnectedSpace
+-- cantor-set-cofinite-arcs-x2: compact-open-basis = true
+example : PrespectralSpace TopologyByExample.CantorCofiniteArcs :=
+    TopologyByExample.CantorCofiniteArcs.prespectralSpace
+-- cantor-set-cofinite-arcs-x2: compact = true
+example : CompactSpace TopologyByExample.CantorCofiniteArcs :=
+    TopologyByExample.CantorCofiniteArcs.compactSpace
+-- cantor-set-cofinite-arcs-x2: f-space = false
+example : ¬(TopologyByExample.FSpace TopologyByExample.CantorCofiniteArcs) :=
+    TopologyByExample.CantorCofiniteArcs.not_fSpace
+-- cantor-set-cofinite-arcs-x2: locally-arc-connected = true
+example : TopologyByExample.LocallyArcConnectedSpace TopologyByExample.CantorCofiniteArcs :=
+    TopologyByExample.CantorCofiniteArcs.locallyArcConnectedSpace
+-- cantor-set-cofinite-arcs-x2: second-category = true
+example : ¬ IsMeagre (Set.univ : Set TopologyByExample.CantorCofiniteArcs) :=
+    TopologyByExample.CantorCofiniteArcs.not_isMeagre_univ
+-- cantor-set-cofinite-arcs-x2: t0 = true
+example : T0Space TopologyByExample.CantorCofiniteArcs :=
+    TopologyByExample.CantorCofiniteArcs.t0Space
+-- cantor-set-cofinite-arcs-x2: t1 = false
+example : ¬(T1Space TopologyByExample.CantorCofiniteArcs) :=
+    TopologyByExample.CantorCofiniteArcs.not_t1Space
+-- Condition nonempty of cantor-set-cofinite-arcs-x2
+example : Nonempty TopologyByExample.CantorCofiniteArcs :=
+    inferInstance
+-- Condition nontrivial of cantor-set-cofinite-arcs-x2
+example : Nontrivial TopologyByExample.CantorCofiniteArcs :=
+    inferInstance
 -- circle-cross-sphere-oscillating-wedge
 noncomputable example : TopologicalSpace TopologyByExample.Wild.WTube := inferInstance
 -- circle-cross-sphere-oscillating-wedge: abelian-fundamental-group = true
@@ -633,6 +669,26 @@ noncomputable example := @TopologyByExample.ClosedTopologistsSineCurve.joined_if
 assert_standard_axioms TopologyByExample.ClosedTopologistsSineCurve.joined_iff
 -- Condition nonempty of closed-topologists-sine-curve
 example : Nonempty TopologyByExample.ClosedTopologistsSineCurve :=
+    inferInstance
+-- cocountable-column-space
+noncomputable example : TopologicalSpace TopologyByExample.CocountableColumnSpace := inferInstance
+-- cocountable-column-space: closed-retracts = false
+example : ¬(TopologyByExample.ClosedRetracts TopologyByExample.CocountableColumnSpace) :=
+    TopologyByExample.CocountableColumnSpace.not_closedRetracts
+-- cocountable-column-space: countable-tightness = false
+example : ¬(TopologyByExample.CountablyTightSpace TopologyByExample.CocountableColumnSpace) :=
+    TopologyByExample.CocountableColumnSpace.not_countablyTightSpace
+-- cocountable-column-space: kc-square = true
+example : TopologyByExample.KCSquare TopologyByExample.CocountableColumnSpace :=
+    TopologyByExample.CocountableColumnSpace.kcSquare
+-- cocountable-column-space: semiregular = true
+example : TopologyByExample.SemiregularSpace TopologyByExample.CocountableColumnSpace :=
+    TopologyByExample.CocountableColumnSpace.semiregularSpace
+-- cocountable-column-space: sober = false
+example : ¬(TopologyByExample.SoberSpace TopologyByExample.CocountableColumnSpace) :=
+    TopologyByExample.CocountableColumnSpace.not_soberSpace
+-- Condition nonempty of cocountable-column-space
+example : Nonempty TopologyByExample.CocountableColumnSpace :=
     inferInstance
 -- compact-cubes
 noncomputable example : TopologicalSpace TopologyByExample.CompactCubes := inferInstance

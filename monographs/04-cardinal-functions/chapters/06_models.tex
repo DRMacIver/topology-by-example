@@ -1,0 +1,272 @@
+\chapter{Which hypotheses can hold together?}
+\label{ch:models}
+
+\section{Models and implications}
+
+An order may force arithmetic information even when it makes
+no mention of exponentiation. We saw this most clearly for
+\texttt{02135406}. Its realisation would imply the failure of
+the singular cardinals hypothesis. What would it take to realise
+all such orders in the same universe?
+
+We give the model arguments here for readers familiar with forcing.
+There are two separate steps. The preceding chapters give ordinary
+mathematical implications from hypotheses to examples and exclusions.
+In this chapter we construct models of the hypotheses. To be precise,
+a consistency certificate for a hypothesis $A$ consists of a closed
+sentence of set theory, a proof that it expresses $A$ in the ambient
+universe of sets, and a countable transitive model of $\ZFC$ satisfying
+the sentence. Such a certificate precludes a refutation of the sentence
+by any calculus sound for these models. The ambient foundations for
+this argument allow the construction of a countable transitive model
+of $\ZFC$. We are not deriving the consistency of $\ZFC$ inside $\ZFC$.
+
+It is important to specify which sentence is interpreted. Given
+an order $r$, let $P_r$ mean that some infinite Hausdorff space has
+order $r$. The formal results give implications such as
+$A\Rightarrow P_r$ and $\GCH\Rightarrow\neg P_r$ in Lean's type
+theory. The formal model arguments concern the sentences for
+$A$ and $\GCH$. A direct formal proof of independence for a sentence
+expressing $P_r$ would require a further interpretation or a
+derivation in the set-theoretic calculus.
+
+\section{Adding subsets at three heights}
+
+As before put $\mu=\aleph_\omega$. Begin in a countable transitive
+ground model satisfying $\CH$ and $2^{\aleph_1}=\aleph_2$.
+A constructible ground satisfying $\GCH$ suffices for the first
+application. Later we shall want to retain a large countable power
+at $\mu$, so the two local equalities are useful. In the ground put
+\[
+                    \delta=\mu^+,\qquad
+           \kappa=2^\delta,\qquad \Lambda=\kappa^+ .
+\]
+Then $\kappa\ge\mu^{++}$ and $\kappa^{\aleph_1}=\kappa$, by
+coding subsets of $\delta\times\omega_1$ as subsets of $\delta$.
+In the constructible case $\kappa=\mu^{++}$.
+
+Write $\operatorname{Add}(\tau,I)$ for the forcing of partial
+functions $I\times\tau\to 2$ of size strictly less than $\tau$,
+ordered by extension. For each of the infinite regular $\tau$ used
+below, unions give lower bounds for descending sequences of length
+less than $\tau$. The generic gives $|I|$ distinct subsets of
+$\tau$, since two rows can be made to differ at a fresh coordinate.
+
+We recall the chain condition argument. If $\tau^{<\tau}=\tau$
+then every antichain has size at most $\tau$. Take a sufficiently
+large regular $\Theta$ and an elementary submodel of $H_\Theta$
+of size $\tau$, containing the antichain and the forcing, containing
+all ordinals below $\tau$ and closed under sequences of length
+less than $\tau$. Such a model is obtained by taking successive
+elementary hulls, including all those sequences at the next step
+and taking the union after $\tau$ steps. A condition of the
+antichain outside the model has a restriction to coordinates in the
+model that belongs to the model. By elementarity some condition
+of the antichain inside the model extends the restriction. All its
+coordinates are in the model, so the two conditions are compatible,
+a contradiction. Closure and this chain condition together preserve
+cardinals. Below and at $\tau$ no shorter enumeration is added,
+and above $\tau$ each value of a name for an ordinal has at most
+$\tau$ possibilities on a deciding antichain.
+
+\paragraph{First force with $\operatorname{Add}(\omega_2,\Lambda)$.}
+Here $\aleph_2^{\aleph_1}=\aleph_2$ by the second local equality.
+There are no new sequences of ordinals of length at most
+$\omega_1$. In particular $\CH$ persists and
+$\kappa^{\aleph_1}=\kappa$ still holds. We have made
+$2^{\aleph_2}\ge\Lambda$.
+
+\paragraph{Next force with $\operatorname{Add}(\omega_1,\kappa)$.}
+Under $\CH$ we have $\aleph_1^{\aleph_0}=\aleph_1$. The forcing
+is countably closed, of size $\kappa$, and has no antichain
+larger than $\aleph_1$. For a name for a subset of $\omega_1$,
+specify for each ordinal below $\omega_1$ the part of a deciding
+antichain that forces membership. The number of codes is at most
+\[
+                (\kappa^{\aleph_1})^{\aleph_1}=\kappa.
+\]
+Thus $2^{\aleph_1}=\kappa$, and $\CH$ still holds.
+
+\paragraph{Finally force with $\operatorname{Add}(\omega,\aleph_7)$.}
+The countable chain condition gives countable antichains. Under
+$\CH$ the old $\aleph_7^{\aleph_0}$ equals $\aleph_7$, by induction
+through the finite successors using boundedness of countable
+sequences. Counting names as before gives $\cont=\aleph_7$.
+For subsets of $\omega_1$ the number of names needed is at most
+$\aleph_7^{\aleph_1}\le(2^{\aleph_1})^{\aleph_1}=\kappa$ in the
+preceding model. The old subsets remain available. We now have
+\[
+       \mu^{++}\le 2^{\aleph_1}=\kappa
+               <\Lambda\le 2^{\aleph_2}\le 2^\cont.
+\]
+This is the arithmetic part of $H$.
+
+One can also arrange equality of the two upper powers while
+retaining enough levels for the first 2759 orders. Starting from
+$\GCH$, omit the first forcing and use $\mu^+$ rows in the second.
+Now count names for subsets of $\aleph_7$ using
+$(\mu^+)^{\aleph_7}=\mu^+$ in the ground. In the final forcing a
+name for such a subset can be coded by a ground subset of the
+product of the forcing with $\aleph_7$, a set of size $\aleph_7$
+immediately before this forcing. Hence the upper bound persists,
+giving $\cont=\aleph_7$ and $2^{\aleph_1}=2^\cont\ge\mu$.
+
+\section{Keeping the splitting property}
+
+Return to the three forcings. Take the generic rows from the
+second stage as branches, retaining only $\mu$ rows if necessary.
+Every proper initial segment has countable length and is already
+in the model preceding that stage. At each level there are at most
+$\aleph_1$ prefixes by $\CH$, and the bound persists through the
+last forcing. Fix a colouring $h\colon\omega_1\to\N$ with every
+colour unbounded, for instance by using the finite part of the
+ordinal. We prove the simultaneous matching property of
+\cref{def:branch-family}.
+
+Work just before the second stage. Denote its forcing by $P$ and
+the final forcing by $Q$. Since $Q$ consists of finite conditions
+on fixed ordinals and cardinals are preserved, it has the same
+members and order after forcing with $P$. We may work with
+$P\times Q$. Fix $r$ and $n$. Suppose a condition forces that a
+family of $r$-tuples of row indices has size greater than $\aleph_1$
+and contains no two distinct tuples matching at $n$.
+
+For each tuple $x$ that can belong to the family, choose a stronger
+condition $(p_x,q_x)$ forcing membership. There are more than
+$\aleph_1$ possibilities for $x$, since the set of all possibilities
+contains the eventual family. Enlarge the record of a condition
+as follows, using separate tags for all kinds of information.
+\begin{enumerate}
+\item Record the two partial functions themselves.
+\item For every row $a$ mentioned by $p_x$ or $x$ and each
+$i<r$, record the truth value of $a=x_i$.
+\item Record the equality pattern of $x$ on $r\times r$.
+For each $i<r$ and every $\gamma$ where it is defined, record
+$p_x(x_i,\gamma)$ at the address $(i,\gamma)$.
+\end{enumerate}
+These are countable partial binary functions on a common set.
+By the chain condition argument at $\omega_1$ two distinct tuples
+$x,y$ have compatible records.
+
+The given pairs of conditions agree on overlaps. Moreover if
+$x_i\ne y_i$, the row $x_i$ occurs nowhere in $p_y$ or $y$, by
+the second kind of record, and conversely for $y_i$. In this slot
+the two rows agree wherever both bits are prescribed. Choose
+$\eta$ above every prescribed level with $h(\eta)\ge n$. For
+each changed slot make the two rows equal below $\eta$, using the
+prescribed bit if present and zero otherwise. Put zero on the left
+and one on the right at $\eta$. Repeated rows cause no conflict,
+by the common equality pattern and the separation of changed rows.
+Only countably many bits have been prescribed. We have a common
+extension forcing membership of both tuples and matching in every
+slot, a contradiction. This proves $\mathcal B$ in the final model.
+
+
+\section{Counting and preserving sequences}
+
+The first two forcings add no countable sequences of ordinals.
+In particular, if the ground satisfies
+\[
+   \lambda^{\aleph_0}\le\lambda^{+j}
+                \qquad\text{for every uncountable cardinal }\lambda
+\]
+then this still holds before adding the Cohen reals. Here $j=1$
+or $2$. The constructible ground supplies the bound for $j=1$.
+
+In the last extension take a cardinal $\lambda$ above the new
+continuum. Every sequence in $\lambda$ is contained in a countable
+ground-model subset of $\lambda$. Indeed, in the preceding model
+take countable antichains deciding the individual values of a name
+and collect all the possibilities. Enumerate the resulting set by
+a sequence $g$. In the extension every sequence into this set is
+$g\circ t$ for some $t\colon\N\to\N$. There are at most
+$\lambda^{+j}$ choices of the old sequence and at most the new
+continuum many choices of $t$. Thus $Q_j$ holds in the extension.
+In particular we have obtained the joint hypothesis $H\land Q_1$
+of the case with exactly 2822 orders. No assertion of the full
+singular cardinals hypothesis in this extension is needed.
+
+For a lower bound at $\mu$, an injection in the initial model
+from a specified successor of $\mu$ into the set of sequences in
+$\mu$ is still an injection in the final model. The ordinals and
+cardinals used in this statement are preserved, and an old function
+is still a function with the same domain and values.
+
+\begin{theorem}
+In each line of the following table, suppose there is a countable
+transitive model of $\ZFC$ satisfying $\CH$, $2^{\aleph_1}=\aleph_2$
+and the stated extra ground assumptions. Then there is a countable transitive model
+of $\ZFC$ satisfying $H$ and the indicated final conditions. Write
+$\theta=\mu^{\aleph_0}$, evaluated in the model in question.
+\begin{center}
+\begin{tabular}{@{}ll@{}}
+\toprule
+Extra ground assumptions & Final conditions\\
+\midrule
+$\theta\ge\mu^{++}$ & $\theta>\mu^+$\\
+$\theta\ge\mu^{++}$ and the above bound for $j=2$ & $\theta>\mu^+$ and $Q_2$\\
+$\theta\ge\mu^{+3}$ & $\theta>\mu^{++}$\\
+\bottomrule
+\end{tabular}
+\end{center}
+\end{theorem}
+\begin{proof}
+Use the three forcings with the splitting argument, retaining the
+injection in each case. In the middle line use the preceding
+count of names for sequences as well.
+\end{proof}
+
+Thus the three lines provide hypotheses for at least 2850 orders,
+exactly 2850 orders, and all 2854 orders respectively. The additional
+upper bound in the middle line is a separate ground assumption.
+
+\section{Two questions left by the classification}
+
+\paragraph{A first-countable example.}
+\href{https://topologybyexample.com/problems/tbe-op-11191.html}{TBE-OP-11191}
+asks whether in $\ZFC$ there is an infinite Hausdorff space with
+\[
+             \aleph_0=\chi<c=L=\cont<d=w=N.
+\]
+It would suffice to find a first-countable Hausdorff space of
+size $\cont^+$ with $c,L\le\cont$. Indeed the sequence bound forces
+$d>\cont$, whence $d=w=N$ by \cref{thm:join-law}. Adding $\Disc(\cont)$
+fixes $c,L$.
+
+A related consistency result of Juh\'asz, Soukup and Szentmikl\'ossy
+\cite[Theorem~1]{jss-hereditary} controls even the hereditary
+Lindel\"of degree in a first-countable example larger than the
+continuum. Their closing question asks for hereditary or ordinary cover control in
+$\ZFC$. The isolated branches of \cref{thm:node-tree} give the
+ordinary cover bound unconditionally but raise cellularity too
+far. The walk colouring controls cellularity and leaves a large
+closed discrete set. The layered space combines the two bounds
+under the hypotheses of \cref{ch:layers}. This accounts for the
+positive consistency result and leaves the unconditional question.
+
+\paragraph{A starting model.}
+\href{https://topologybyexample.com/problems/tbe-op-11192.html}{TBE-OP-11192}
+concerns the formalisation of a known result. Starting with a
+countable transitive model of $\ZFC$ with a supercompact cardinal,
+obtain a countable transitive model of $\ZFC$ satisfying
+\[
+      \CH,\qquad 2^{\aleph_1}=\aleph_2,\qquad
+                       \mu^{\aleph_0}\ge\mu^{+3}.
+\]
+Theorem~36.5(i) of \cite[p.~673]{jech-set-theory}, with parameter
+$2$, gives a generic extension with $\GCH$ below $\mu$ and
+$2^\mu=\mu^{+3}$. For each $n$ code the subsets of $\aleph_n$ by
+ordinals below $\mu$, using $2^{\aleph_n}<\mu$. A subset of $\mu$
+is determined by its restrictions to these initial segments.
+The resulting sequence of codes gives $2^\mu\le\mu^{\aleph_0}$,
+and the reverse bound follows by coding graphs. This supplies the
+required lower bound. The large cardinal forcing in this step
+remains outside the formalisation.
+
+The same missing model input suffices for all 32 orders with a
+level between density and size in the first-countable case above
+the continuum. Twenty-eight use only the first extra level and
+four need both. This is why they share a question in the index.
+In contrast the order \texttt{01122102} already has a consistent
+sufficient hypothesis and an unresolved topological question in
+$\ZFC$.

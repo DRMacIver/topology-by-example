@@ -1,0 +1,110 @@
+
+\section{Putting the constructions together}
+\label{sec:classification-sums}
+
+The index assigns a single construction to each order. Many orders
+admit several constructions. Here we check which constructions
+can be used together. For clarity, the following counts are
+\emph{additions} to the preceding lines.
+\begin{center}
+\begin{tabular}{@{}llrr@{}}
+\toprule
+Key & Construction & Added & Total\\
+\midrule
+Z1--Z8 & Unconditional examples & 303 & 303\\
+A1--A7 & Levels below the continuum & 1012 & 1315\\
+P & Levels above the continuum & 319 & 1634\\
+M & Both intervals & 207 & 1841\\
+T1--T4 & Large power at $\aleph_1$ & 918 & 2759\\
+U, V & A second power and delayed paths & 8 & 2767\\
+G, B & Layered spaces and products & 55 & 2822\\
+B1 & One intervening level above density & 28 & 2850\\
+B2 & Two intervening levels above density & 4 & 2854\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+Here and below the check on two lists of orders is simply comparison
+of their sorted keys. One can instead mark a position in a table
+of length $8^8$ for each key interpreted in base eight. Marking an
+already marked position detects a duplicate. For equality, clear a
+mark for each member of the second list, checking that it was present
+and that no marks remain at the end.
+
+\paragraph{Up to 2759.}
+By \cref{ch:gaps} the added orders in A1--A7 require only
+$\aleph_6<\cont$. The two lists P and M are disjoint from these and
+the unconditional examples. P alone needs only five cardinals
+strictly between $\cont$ and $2^\cont$. Thus one may also start
+with Z1--Z8 and take P directly to get 622. M uses the same upper
+interval and three levels below $\cont$. To use all these lists
+and T1--T4, assume $\aleph_6<\cont$ and five cardinals strictly
+between $\cont$ and $2^{\aleph_1}$. By monotonicity we still have
+the required interval below $2^\cont$. The 918 additions from
+\cref{ch:high} consist of the 910 orders from the first calculation
+and eight more from varying the top power.
+
+\paragraph{The last 95.}
+Assume $H$ as in \cref{ch:overview} and put $\mu=\aleph_\omega$.
+We have the two intervals just used, and
+\[
+        \aleph_2<\cont<2^{\aleph_1}<2^\cont,\qquad
+        \cont<\mu,\qquad \mu^{++}<2^\mu.
+\]
+The last strict inequality follows from
+$\mu^{++}\le2^{\aleph_1}<2^\cont\le 2^\mu$.
+These comparisons give the five apex orders U and the three orders V
+of \cref{ch:high}. We are left with 87 orders.
+
+Here is a way to reproduce the remaining calculation without
+guessing any more spaces. Strike out the 2767 keys already used.
+In every remaining key, $c$ and $L$ are uncountable, $\chi=o$ and
+$d>\cont$. There are at most two levels in each of $(o,\cont)$
+and $(\cont,d)$. Put $d=\mu$. Assign the intervening levels in the
+first interval to the first few uncountable cardinals in order,
+and in the second to the first few successors of $\cont$. These
+all fit below $\mu$. The entries $c$ and $L$ may also tie with
+an endpoint. Since $w\le\max(N,\chi)$ and $c\le d\le N$, the only
+entries that can exceed $d$ are $w,L,N$, and $N$ is maximal.
+
+Subtract the rank of $d$ from that of $N$. The four possible
+differences give the following assignments, where
+$\theta=\mu^{\aleph_0}>\mu$ by K\"onig's theorem.
+\begin{center}
+\begin{tabular}{@{}crlll@{}}
+\toprule
+Difference & Orders & Above $d$, in order & Required bound & Key\\
+\midrule
+0 & 14 & None & & G, B\\
+1 & 41 & $\theta$ & & B\\
+2 & 28 & $\mu^+,\theta$ & $\mu^+<\theta$ & B1\\
+3 & 4 & $\mu^+,\mu^{++},\theta$ & $\mu^{++}<\theta$ & B2\\
+\bottomrule
+\end{tabular}
+\end{center}
+In the first line use $N=\mu$. In the other three use $N=\theta$.
+Now the conditions of \cref{thm:singular-sum} hold for each vector.
+This gives the last three lines of the cumulative table. For
+example, \texttt{02135406} asks for
+\[
+ o=\chi<c<\cont<d<L<w<N.
+\]
+Take $c=\aleph_1$, $d=\mu$, $L=\mu^+$, $w=\mu^{++}$ and
+$N=\theta$. The partial punctures raise the weight past the
+Lindel\"of degree, while the dense-set refinement on a subspace
+of size $\mu^+$ supplies that degree.
+
+\begin{proof}[Proof of \cref{thm:simultaneous}]
+The first 2822 orders require only $H$. Under $Q_1$ there are at
+most this many. Under $Q_2$ there are at most 2850, and if
+$\mu^+<\theta$ we have just constructed the additional 28.
+Finally if $\mu^{++}<\theta$ the last four orders occur as well.
+The complete list was an upper bound in $\ZFC$.
+\end{proof}
+
+The table also explains what remains to be settled. For each of
+the 2550 orders outside the GCH list we have a construction under
+a stated hypothesis and an exclusion under $\GCH$. In 2155 cases
+even $\CH$ suffices for the exclusion. To interpret these pairs of
+implications one must still check the consistency of the hypotheses.
+This is the question of the next chapter.

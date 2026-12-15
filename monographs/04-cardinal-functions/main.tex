@@ -1,0 +1,128 @@
+\documentclass[10pt,oneside,openany]{memoir}
+
+\input{generated/meta}
+\input{../preamble}
+
+% Local notation shorthands for Cardinal Functions of Topological Spaces
+\newcommand{\GCH}{\mathsf{GCH}}
+\newcommand{\MA}{\mathsf{MA}}
+\newcommand{\SH}{\mathsf{SH}}
+\newcommand{\piw}{\pi w}
+\newcommand{\pichi}{\pi\chi}
+\newcommand{\nw}{\mathrm{nw}}
+\newcommand{\hd}{\mathrm{hd}}
+\newcommand{\hL}{\mathrm{hL}}
+\newcommand{\AD}{\mathrm{AD}}
+\newcommand{\PR}{\mathrm{PR}}
+\newcommand{\SigZero}{\Sigma_0}
+\newcommand{\Cant}{\mathbf{2}}
+\newcommand{\Disc}{D}
+\newcommand{\Fort}{F}
+\newcommand{\Kat}{\kappa}
+\newcommand{\Ord}{\mathrm{Ord}}
+
+% Allow clean line breaks after underscores in Lean declaration names
+\let\origtextunderscore\_
+\renewcommand{\_}{\origtextunderscore\allowbreak}
+
+\begin{document}
+
+% ============================================================================
+% FRONT MATTER
+% ============================================================================
+\frontmatter
+
+\hypersetup{pageanchor=false}
+\begin{titlingpage}
+\thispagestyle{empty}
+\vspace*{2.4cm}
+\begin{center}
+  {\sffamily\large\color{amber} \MonographSeriesHeader}\\[0.6cm]
+  {\Huge\bfseries \MonographTitle}\\[0.8cm]
+  {\Large\itshape \MonographSubtitle}\\[2.2cm]
+  \rule{0.45\textwidth}{0.6pt}\\[1.0cm]
+  {\large A Mathematical Monograph\\
+   Produced under the Direction and Planning of David R.\ MacIver}\\[0.5cm]
+  {\normalsize Backed by Machine-Checked Proofs in Lean~4}\\[3.4cm]
+  {\small\sffamily Version \MonographVersion\ \textbullet\ \MonographDate}
+\end{center}
+\vfill
+\end{titlingpage}
+
+\clearpage
+\thispagestyle{empty}
+\vspace*{\fill}
+\noindent\textbf{About this volume}\par\medskip
+\noindent This is volume~4 of \emph{Topology by Example}.
+Its companion \href{https://topologybyexample.com/cardinals/}{website}
+provides individual space profiles, comparisons and a searchable
+\href{https://topologybyexample.com/cardinals/classic-six.html}{index of orders}.
+The mathematical sources and Lean~4 proofs are available from
+\url{https://github.com/DRMacIver/topology-by-example}.\par\medskip
+\noindent This volume has no human author. The original draft was written
+by Gemini (Google). Codex (OpenAI) revised the exposition, extended the
+formalisation and prepared this edition under the direction of
+David R.\ MacIver, who reviews the work and is responsible for it.\par\medskip
+\noindent Copyright \copyright\ \MonographYear\ David R.\ MacIver.
+The prose is licensed under Creative Commons Attribution~4.0 International.
+The Lean sources and build scripts are licensed under Apache~2.0.
+\clearpage
+
+\hypersetup{pageanchor=true}
+\input{chapters/00_preface}
+
+\tableofcontents*
+
+% ============================================================================
+% MAIN MATTER
+% ============================================================================
+\mainmatter
+
+\input{chapters/01_overview}
+
+\part{Foundations and \texorpdfstring{$\ZFC$}{ZFC} Inequalities}
+\label{part:foundations}
+\input{chapters/02_cardinal_functions}
+\input{chapters/02_finite}
+\input{chapters/03_zfc_inequalities}
+
+\part{Constructions}
+\label{part:constructions}
+\input{chapters/04_tropical_and_spaces}
+\input{chapters/04_examples}
+\input{chapters/04_classical}
+\input{chapters/04_branches}
+\input{chapters/04_gaps}
+\input{chapters/04_high}
+\input{chapters/04_layers}
+
+\part{The Classic Six}
+\label{part:classification}
+\input{chapters/05_classification_and_frontier}
+\input{chapters/06_models}
+
+% ============================================================================
+% APPENDICES
+% ============================================================================
+\appendix
+
+\chapter{The Forty Binary Comparison Properties}
+\label{app:properties}
+\input{generated/property_table}
+
+\chapter{Index of all orders}
+\label{app:witnesses}
+\input{generated/witness_tables}
+
+\chapter{Lean~4 Module and Theorem Index}
+\label{app:lean-index}
+\input{chapters/app_lean_index}
+
+% ============================================================================
+% BACK MATTER
+% ============================================================================
+\backmatter
+\bibliographystyle{plain}
+\bibliography{generated/references,extra_refs}
+
+\end{document}

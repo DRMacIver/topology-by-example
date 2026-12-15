@@ -10,6 +10,7 @@
 <script>document.documentElement.classList.add("js");</script>
 <link rel="stylesheet" href="{{ root }}static/style.css">
 <script src="{{ root }}static/site.js" defer></script>
+{% block head_links %}{% endblock %}
 <!--MATHJAX-->
 </head>
 <body class="tex-ignore{% block body_class %}{% endblock %}">

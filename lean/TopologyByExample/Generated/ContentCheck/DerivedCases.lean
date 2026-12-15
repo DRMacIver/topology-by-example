@@ -8,10 +8,12 @@ module
 public import TopologyByExample.Prelude
 public import TopologyByExample.Axioms.TowerNumber
 public import TopologyByExample.Cardinals.Qualitative
+public import TopologyByExample.Cardinals.StandardForkPower
 public import TopologyByExample.Cardinals.StandardKhalimsky
 public import TopologyByExample.Cardinals.StandardLines
 public import TopologyByExample.Cardinals.StandardLong
 public import TopologyByExample.Cardinals.StandardOmegaArensValues
+public import TopologyByExample.Cardinals.StandardSecondCountable
 public import TopologyByExample.Cardinals.StandardStoneBaire
 public import TopologyByExample.Cardinals.StandardStoneDiscrete
 public import TopologyByExample.Cardinals.StandardStoneDoubleUniform
@@ -29,6 +31,7 @@ public import TopologyByExample.ForbiddenTriples.Generated.Exclusions3
 public import TopologyByExample.ForbiddenTriples.LocalCharts
 public import TopologyByExample.ForbiddenTriples.Separation
 public import TopologyByExample.Operators.ClosedExtension
+public import TopologyByExample.Operators.CocountableRefinement
 public import TopologyByExample.Operators.CofiniteRefinement
 public import TopologyByExample.Operators.CoreCardinalityTransfers
 public import TopologyByExample.Operators.CoreDuplicateTransfers
@@ -44,6 +47,7 @@ public import TopologyByExample.Operators.OpenExtension
 public import TopologyByExample.Operators.PointwiseFunctionSpace
 public import TopologyByExample.Operators.Product
 public import TopologyByExample.Operators.ProductTransfers
+public import TopologyByExample.Operators.SmythPowerdomain
 public import TopologyByExample.Operators.SmythPowerdomain.Basic
 public import TopologyByExample.Operators.SmythPowerdomain.Rat
 public import TopologyByExample.Operators.Sum
@@ -202,6 +206,7 @@ public import TopologyByExample.Spaces.FiniteSupportCocountable
 public import TopologyByExample.Spaces.FiniteSupportExtension
 public import TopologyByExample.Spaces.FiniteSupportPaths
 public import TopologyByExample.Spaces.FiniteSupportSequences
+public import TopologyByExample.Spaces.ForkPower
 public import TopologyByExample.Spaces.FortissimoCardinalities
 public import TopologyByExample.Spaces.FragaRodriguesWallace
 public import TopologyByExample.Spaces.FranklinRajagopalan
@@ -263,6 +268,7 @@ public import TopologyByExample.Spaces.LexicographicHilbertCube
 public import TopologyByExample.Spaces.LexicographicIntegerOmegaOne
 public import TopologyByExample.Spaces.LexicographicPlaneGroup
 public import TopologyByExample.Spaces.LexicographicSquare
+public import TopologyByExample.Spaces.LineWithDoubledRationals
 public import TopologyByExample.Spaces.LiphamLocallyConnectedWitnesses
 public import TopologyByExample.Spaces.ListWedge
 public import TopologyByExample.Spaces.LongCircle
@@ -328,6 +334,7 @@ public import TopologyByExample.Spaces.RadialInterval
 public import TopologyByExample.Spaces.RadialMetric
 public import TopologyByExample.Spaces.RadialPlane
 public import TopologyByExample.Spaces.RationalErdosDimension
+public import TopologyByExample.Spaces.RationalKTopology
 public import TopologyByExample.Spaces.RationalSequence
 public import TopologyByExample.Spaces.RationalSequenceCompactification
 public import TopologyByExample.Spaces.RationalTangentDisc
@@ -15896,6 +15903,82 @@ example (branchAxiom1 : ¬(Cardinal.continuum.{0} = Cardinal.aleph 1)) : ¬(Card
 set_option maxHeartbeats 800000 in
 -- Reconstructing deep conditional proof trees needs extra elaboration steps.
 set_option linter.unusedTactic false in
+-- Derived case of fork-power/cardinality-c under ch: true
+example (branchAxiom1 : Cardinal.continuum.{0} = Cardinal.aleph 1) : Cardinal.mk TopologyByExample.ForkPower = Cardinal.continuum := by
+  classical
+  have h2 : Cardinal.mk TopologyByExample.ForkPower = Cardinal.aleph 1 := TopologyByExample.Cardinals.Standard.Fork.size_eq
+  have h3 : (Cardinal.mk TopologyByExample.ForkPower = Cardinal.aleph 1) → (Cardinal.mk TopologyByExample.ForkPower = Cardinal.continuum) := by
+    clear * - branchAxiom1
+    let a1 : Cardinal.continuum.{0} = Cardinal.aleph 1 := branchAxiom1
+    let X : Type _ := TopologyByExample.ForkPower
+    intro h1
+    exact («conditional_rule.ch-cardinality-aleph-one-implies-cardinality-c» (a1 := a1) (X := X) (h1 := h1) : Cardinal.mk TopologyByExample.ForkPower = Cardinal.continuum)
+  have h1 : Cardinal.mk TopologyByExample.ForkPower = Cardinal.continuum := propLogic5 (Cardinal.mk TopologyByExample.ForkPower = Cardinal.aleph 1) (Cardinal.mk TopologyByExample.ForkPower = Cardinal.continuum) h2 h3
+  exact h1
+
+set_option maxHeartbeats 800000 in
+-- Reconstructing deep conditional proof trees needs extra elaboration steps.
+set_option linter.unusedTactic false in
+-- Derived case of fork-power/cardinality-c under ~ch: false
+example (branchAxiom1 : ¬(Cardinal.continuum.{0} = Cardinal.aleph 1)) : ¬(Cardinal.mk TopologyByExample.ForkPower = Cardinal.continuum) := by
+  classical
+  have h3 : Cardinal.mk TopologyByExample.ForkPower = Cardinal.aleph 1 := TopologyByExample.Cardinals.Standard.Fork.size_eq
+  have h4 : (Cardinal.mk TopologyByExample.ForkPower = Cardinal.aleph 1) → (Cardinal.mk TopologyByExample.ForkPower < Cardinal.continuum) := by
+    clear * - branchAxiom1
+    let a1 : ¬(Cardinal.continuum.{0} = Cardinal.aleph 1) := branchAxiom1
+    let X : Type _ := TopologyByExample.ForkPower
+    intro h1
+    exact («conditional_rule.not-ch-cardinality-aleph-one-implies-cardinality-less-than-c» (a1 := a1) (X := X) (h1 := h1) : Cardinal.mk TopologyByExample.ForkPower < Cardinal.continuum)
+  have h2 : Cardinal.mk TopologyByExample.ForkPower < Cardinal.continuum := propLogic5 (Cardinal.mk TopologyByExample.ForkPower = Cardinal.aleph 1) (Cardinal.mk TopologyByExample.ForkPower < Cardinal.continuum) h3 h4
+  have h5 : (Cardinal.mk TopologyByExample.ForkPower = Cardinal.continuum) → (¬(Cardinal.mk TopologyByExample.ForkPower < Cardinal.continuum)) := by
+    clear * -
+    let X : Type _ := TopologyByExample.ForkPower
+    intro h1
+    exact («conditional_rule.cardinality-c-implies-not-cardinality-less-than-c» (X := X) (h1 := h1) : ¬(Cardinal.mk TopologyByExample.ForkPower < Cardinal.continuum))
+  have h1 : ¬(Cardinal.mk TopologyByExample.ForkPower = Cardinal.continuum) := propLogic13 (Cardinal.mk TopologyByExample.ForkPower = Cardinal.continuum) (Cardinal.mk TopologyByExample.ForkPower < Cardinal.continuum) h2 h5
+  exact h1
+
+set_option maxHeartbeats 800000 in
+-- Reconstructing deep conditional proof trees needs extra elaboration steps.
+set_option linter.unusedTactic false in
+-- Derived case of fork-power/cardinality-less-than-c under ch: false
+example (branchAxiom1 : Cardinal.continuum.{0} = Cardinal.aleph 1) : ¬(Cardinal.mk TopologyByExample.ForkPower < Cardinal.continuum) := by
+  classical
+  have h3 : Cardinal.mk TopologyByExample.ForkPower = Cardinal.aleph 1 := TopologyByExample.Cardinals.Standard.Fork.size_eq
+  have h4 : (Cardinal.mk TopologyByExample.ForkPower = Cardinal.aleph 1) → (¬(Countable TopologyByExample.ForkPower)) := by
+    clear * -
+    let X : Type _ := TopologyByExample.ForkPower
+    intro h1
+    exact («conditional_rule.cardinality-aleph-one-implies-uncountable» (X := X) (h1 := h1) : ¬(Countable TopologyByExample.ForkPower))
+  have h2 : ¬(Countable TopologyByExample.ForkPower) := propLogic2 (Cardinal.mk TopologyByExample.ForkPower = Cardinal.aleph 1) (Countable TopologyByExample.ForkPower) h3 h4
+  have h5 : (Cardinal.mk TopologyByExample.ForkPower < Cardinal.continuum) → (Countable TopologyByExample.ForkPower) := by
+    clear * - branchAxiom1
+    let a1 : Cardinal.continuum.{0} = Cardinal.aleph 1 := branchAxiom1
+    let X : Type _ := TopologyByExample.ForkPower
+    intro h1
+    exact («conditional_rule.ch-cardinality-less-than-c-implies-countable» (a1 := a1) (X := X) (h1 := h1) : Countable TopologyByExample.ForkPower)
+  have h1 : ¬(Cardinal.mk TopologyByExample.ForkPower < Cardinal.continuum) := propLogic4 (Cardinal.mk TopologyByExample.ForkPower < Cardinal.continuum) (Countable TopologyByExample.ForkPower) h2 h5
+  exact h1
+
+set_option maxHeartbeats 800000 in
+-- Reconstructing deep conditional proof trees needs extra elaboration steps.
+set_option linter.unusedTactic false in
+-- Derived case of fork-power/cardinality-less-than-c under ~ch: true
+example (branchAxiom1 : ¬(Cardinal.continuum.{0} = Cardinal.aleph 1)) : Cardinal.mk TopologyByExample.ForkPower < Cardinal.continuum := by
+  classical
+  have h2 : Cardinal.mk TopologyByExample.ForkPower = Cardinal.aleph 1 := TopologyByExample.Cardinals.Standard.Fork.size_eq
+  have h3 : (Cardinal.mk TopologyByExample.ForkPower = Cardinal.aleph 1) → (Cardinal.mk TopologyByExample.ForkPower < Cardinal.continuum) := by
+    clear * - branchAxiom1
+    let a1 : ¬(Cardinal.continuum.{0} = Cardinal.aleph 1) := branchAxiom1
+    let X : Type _ := TopologyByExample.ForkPower
+    intro h1
+    exact («conditional_rule.not-ch-cardinality-aleph-one-implies-cardinality-less-than-c» (a1 := a1) (X := X) (h1 := h1) : Cardinal.mk TopologyByExample.ForkPower < Cardinal.continuum)
+  have h1 : Cardinal.mk TopologyByExample.ForkPower < Cardinal.continuum := propLogic5 (Cardinal.mk TopologyByExample.ForkPower = Cardinal.aleph 1) (Cardinal.mk TopologyByExample.ForkPower < Cardinal.continuum) h2 h3
+  exact h1
+
+set_option maxHeartbeats 800000 in
+-- Reconstructing deep conditional proof trees needs extra elaboration steps.
+set_option linter.unusedTactic false in
 -- Derived case of fort-uncountable/cardinality-aleph-one under ch: true
 example (branchAxiom1 : Cardinal.continuum.{0} = Cardinal.aleph 1) : Cardinal.mk (OnePoint (WithDiscreteTopology ℝ)) = Cardinal.aleph 1 := by
   classical
@@ -22635,6 +22718,44 @@ example (branchAxiom1 : ¬(Cardinal.continuum.{0} = Cardinal.aleph 1)) : ¬(Card
 set_option maxHeartbeats 800000 in
 -- Reconstructing deep conditional proof trees needs extra elaboration steps.
 set_option linter.unusedTactic false in
+-- Derived case of line-with-doubled-rationals/cardinality-aleph-one under ch: true
+example (branchAxiom1 : Cardinal.continuum.{0} = Cardinal.aleph 1) : Cardinal.mk TopologyByExample.LineWithDoubledRationals = Cardinal.aleph 1 := by
+  classical
+  have h2 : Cardinal.mk TopologyByExample.LineWithDoubledRationals = Cardinal.continuum := TopologyByExample.Cardinals.Standard.mk_doubledRationals
+  have h3 : (Cardinal.mk TopologyByExample.LineWithDoubledRationals = Cardinal.continuum) → (Cardinal.mk TopologyByExample.LineWithDoubledRationals = Cardinal.aleph 1) := by
+    clear * - branchAxiom1
+    let a1 : Cardinal.continuum.{0} = Cardinal.aleph 1 := branchAxiom1
+    let X : Type _ := TopologyByExample.LineWithDoubledRationals
+    intro h1
+    exact («conditional_rule.ch-cardinality-c-implies-cardinality-aleph-one» (a1 := a1) (X := X) (h1 := h1) : Cardinal.mk TopologyByExample.LineWithDoubledRationals = Cardinal.aleph 1)
+  have h1 : Cardinal.mk TopologyByExample.LineWithDoubledRationals = Cardinal.aleph 1 := propLogic1 (Cardinal.mk TopologyByExample.LineWithDoubledRationals = Cardinal.aleph 1) (Cardinal.mk TopologyByExample.LineWithDoubledRationals = Cardinal.continuum) h2 h3
+  exact h1
+
+set_option maxHeartbeats 800000 in
+-- Reconstructing deep conditional proof trees needs extra elaboration steps.
+set_option linter.unusedTactic false in
+-- Derived case of line-with-doubled-rationals/cardinality-aleph-one under ~ch: false
+example (branchAxiom1 : ¬(Cardinal.continuum.{0} = Cardinal.aleph 1)) : ¬(Cardinal.mk TopologyByExample.LineWithDoubledRationals = Cardinal.aleph 1) := by
+  classical
+  have h3 : Cardinal.mk TopologyByExample.LineWithDoubledRationals = Cardinal.continuum := TopologyByExample.Cardinals.Standard.mk_doubledRationals
+  have h4 : (Cardinal.mk TopologyByExample.LineWithDoubledRationals = Cardinal.continuum) → (¬(Cardinal.mk TopologyByExample.LineWithDoubledRationals < Cardinal.continuum)) := by
+    clear * -
+    let X : Type _ := TopologyByExample.LineWithDoubledRationals
+    intro h1
+    exact («conditional_rule.cardinality-c-implies-not-cardinality-less-than-c» (X := X) (h1 := h1) : ¬(Cardinal.mk TopologyByExample.LineWithDoubledRationals < Cardinal.continuum))
+  have h2 : ¬(Cardinal.mk TopologyByExample.LineWithDoubledRationals < Cardinal.continuum) := propLogic2 (Cardinal.mk TopologyByExample.LineWithDoubledRationals = Cardinal.continuum) (Cardinal.mk TopologyByExample.LineWithDoubledRationals < Cardinal.continuum) h3 h4
+  have h5 : (Cardinal.mk TopologyByExample.LineWithDoubledRationals = Cardinal.aleph 1) → (Cardinal.mk TopologyByExample.LineWithDoubledRationals < Cardinal.continuum) := by
+    clear * - branchAxiom1
+    let a1 : ¬(Cardinal.continuum.{0} = Cardinal.aleph 1) := branchAxiom1
+    let X : Type _ := TopologyByExample.LineWithDoubledRationals
+    intro h1
+    exact («conditional_rule.not-ch-cardinality-aleph-one-implies-cardinality-less-than-c» (a1 := a1) (X := X) (h1 := h1) : Cardinal.mk TopologyByExample.LineWithDoubledRationals < Cardinal.continuum)
+  have h1 : ¬(Cardinal.mk TopologyByExample.LineWithDoubledRationals = Cardinal.aleph 1) := propLogic4 (Cardinal.mk TopologyByExample.LineWithDoubledRationals = Cardinal.aleph 1) (Cardinal.mk TopologyByExample.LineWithDoubledRationals < Cardinal.continuum) h2 h5
+  exact h1
+
+set_option maxHeartbeats 800000 in
+-- Reconstructing deep conditional proof trees needs extra elaboration steps.
+set_option linter.unusedTactic false in
 -- Derived case of list-wedge-deleted-plank-bouquet/cardinality-aleph-one under ch: true
 example (branchAxiom1 : Cardinal.continuum.{0} = Cardinal.aleph 1) : Cardinal.mk TopologyByExample.ListWedge.Plank = Cardinal.aleph 1 := by
   classical
@@ -27112,6 +27233,44 @@ example (branchAxiom1 : ¬(Cardinal.continuum.{0} = Cardinal.aleph 1)) : ¬(Card
     intro h1
     exact («conditional_rule.not-ch-cardinality-aleph-one-implies-cardinality-less-than-c» (a1 := a1) (X := X) (h1 := h1) : Cardinal.mk TopologyByExample.RationalExtensionPlane < Cardinal.continuum)
   have h1 : ¬(Cardinal.mk TopologyByExample.RationalExtensionPlane = Cardinal.aleph 1) := propLogic4 (Cardinal.mk TopologyByExample.RationalExtensionPlane = Cardinal.aleph 1) (Cardinal.mk TopologyByExample.RationalExtensionPlane < Cardinal.continuum) h2 h5
+  exact h1
+
+set_option maxHeartbeats 800000 in
+-- Reconstructing deep conditional proof trees needs extra elaboration steps.
+set_option linter.unusedTactic false in
+-- Derived case of rational-k-topology/cardinality-aleph-one under ch: true
+example (branchAxiom1 : Cardinal.continuum.{0} = Cardinal.aleph 1) : Cardinal.mk TopologyByExample.RationalKTopology = Cardinal.aleph 1 := by
+  classical
+  have h2 : Cardinal.mk TopologyByExample.RationalKTopology = Cardinal.continuum := TopologyByExample.Cardinals.Standard.mk_rationalK
+  have h3 : (Cardinal.mk TopologyByExample.RationalKTopology = Cardinal.continuum) → (Cardinal.mk TopologyByExample.RationalKTopology = Cardinal.aleph 1) := by
+    clear * - branchAxiom1
+    let a1 : Cardinal.continuum.{0} = Cardinal.aleph 1 := branchAxiom1
+    let X : Type _ := TopologyByExample.RationalKTopology
+    intro h1
+    exact («conditional_rule.ch-cardinality-c-implies-cardinality-aleph-one» (a1 := a1) (X := X) (h1 := h1) : Cardinal.mk TopologyByExample.RationalKTopology = Cardinal.aleph 1)
+  have h1 : Cardinal.mk TopologyByExample.RationalKTopology = Cardinal.aleph 1 := propLogic1 (Cardinal.mk TopologyByExample.RationalKTopology = Cardinal.aleph 1) (Cardinal.mk TopologyByExample.RationalKTopology = Cardinal.continuum) h2 h3
+  exact h1
+
+set_option maxHeartbeats 800000 in
+-- Reconstructing deep conditional proof trees needs extra elaboration steps.
+set_option linter.unusedTactic false in
+-- Derived case of rational-k-topology/cardinality-aleph-one under ~ch: false
+example (branchAxiom1 : ¬(Cardinal.continuum.{0} = Cardinal.aleph 1)) : ¬(Cardinal.mk TopologyByExample.RationalKTopology = Cardinal.aleph 1) := by
+  classical
+  have h3 : Cardinal.mk TopologyByExample.RationalKTopology = Cardinal.continuum := TopologyByExample.Cardinals.Standard.mk_rationalK
+  have h4 : (Cardinal.mk TopologyByExample.RationalKTopology = Cardinal.continuum) → (¬(Cardinal.mk TopologyByExample.RationalKTopology < Cardinal.continuum)) := by
+    clear * -
+    let X : Type _ := TopologyByExample.RationalKTopology
+    intro h1
+    exact («conditional_rule.cardinality-c-implies-not-cardinality-less-than-c» (X := X) (h1 := h1) : ¬(Cardinal.mk TopologyByExample.RationalKTopology < Cardinal.continuum))
+  have h2 : ¬(Cardinal.mk TopologyByExample.RationalKTopology < Cardinal.continuum) := propLogic2 (Cardinal.mk TopologyByExample.RationalKTopology = Cardinal.continuum) (Cardinal.mk TopologyByExample.RationalKTopology < Cardinal.continuum) h3 h4
+  have h5 : (Cardinal.mk TopologyByExample.RationalKTopology = Cardinal.aleph 1) → (Cardinal.mk TopologyByExample.RationalKTopology < Cardinal.continuum) := by
+    clear * - branchAxiom1
+    let a1 : ¬(Cardinal.continuum.{0} = Cardinal.aleph 1) := branchAxiom1
+    let X : Type _ := TopologyByExample.RationalKTopology
+    intro h1
+    exact («conditional_rule.not-ch-cardinality-aleph-one-implies-cardinality-less-than-c» (a1 := a1) (X := X) (h1 := h1) : Cardinal.mk TopologyByExample.RationalKTopology < Cardinal.continuum)
+  have h1 : ¬(Cardinal.mk TopologyByExample.RationalKTopology = Cardinal.aleph 1) := propLogic4 (Cardinal.mk TopologyByExample.RationalKTopology = Cardinal.aleph 1) (Cardinal.mk TopologyByExample.RationalKTopology < Cardinal.continuum) h2 h5
   exact h1
 
 set_option maxHeartbeats 800000 in
@@ -32747,6 +32906,44 @@ example (branchAxiom1 : ¬(Cardinal.continuum.{0} = Cardinal.aleph 1)) : ¬(Card
     intro h1
     exact («conditional_rule.not-ch-cardinality-aleph-one-implies-cardinality-less-than-c» (a1 := a1) (X := X) (h1 := h1) : Cardinal.mk TopologyByExample.SimplifiedArensSquare < Cardinal.continuum)
   have h1 : ¬(Cardinal.mk TopologyByExample.SimplifiedArensSquare = Cardinal.aleph 1) := propLogic4 (Cardinal.mk TopologyByExample.SimplifiedArensSquare = Cardinal.aleph 1) (Cardinal.mk TopologyByExample.SimplifiedArensSquare < Cardinal.continuum) h2 h10
+  exact h1
+
+set_option maxHeartbeats 800000 in
+-- Reconstructing deep conditional proof trees needs extra elaboration steps.
+set_option linter.unusedTactic false in
+-- Derived case of smyth-powerdomain-rationals/cardinality-aleph-one under ch: true
+example (branchAxiom1 : Cardinal.continuum.{0} = Cardinal.aleph 1) : Cardinal.mk (TopologyByExample.SmythPowerdomain ℚ) = Cardinal.aleph 1 := by
+  classical
+  have h2 : Cardinal.mk (TopologyByExample.SmythPowerdomain ℚ) = Cardinal.continuum := TopologyByExample.Cardinals.Standard.mk_smythRat
+  have h3 : (Cardinal.mk (TopologyByExample.SmythPowerdomain ℚ) = Cardinal.continuum) → (Cardinal.mk (TopologyByExample.SmythPowerdomain ℚ) = Cardinal.aleph 1) := by
+    clear * - branchAxiom1
+    let a1 : Cardinal.continuum.{0} = Cardinal.aleph 1 := branchAxiom1
+    let X : Type _ := TopologyByExample.SmythPowerdomain ℚ
+    intro h1
+    exact («conditional_rule.ch-cardinality-c-implies-cardinality-aleph-one» (a1 := a1) (X := X) (h1 := h1) : Cardinal.mk (TopologyByExample.SmythPowerdomain ℚ) = Cardinal.aleph 1)
+  have h1 : Cardinal.mk (TopologyByExample.SmythPowerdomain ℚ) = Cardinal.aleph 1 := propLogic1 (Cardinal.mk (TopologyByExample.SmythPowerdomain ℚ) = Cardinal.aleph 1) (Cardinal.mk (TopologyByExample.SmythPowerdomain ℚ) = Cardinal.continuum) h2 h3
+  exact h1
+
+set_option maxHeartbeats 800000 in
+-- Reconstructing deep conditional proof trees needs extra elaboration steps.
+set_option linter.unusedTactic false in
+-- Derived case of smyth-powerdomain-rationals/cardinality-aleph-one under ~ch: false
+example (branchAxiom1 : ¬(Cardinal.continuum.{0} = Cardinal.aleph 1)) : ¬(Cardinal.mk (TopologyByExample.SmythPowerdomain ℚ) = Cardinal.aleph 1) := by
+  classical
+  have h3 : Cardinal.mk (TopologyByExample.SmythPowerdomain ℚ) = Cardinal.continuum := TopologyByExample.Cardinals.Standard.mk_smythRat
+  have h4 : (Cardinal.mk (TopologyByExample.SmythPowerdomain ℚ) = Cardinal.continuum) → (¬(Cardinal.mk (TopologyByExample.SmythPowerdomain ℚ) < Cardinal.continuum)) := by
+    clear * -
+    let X : Type _ := TopologyByExample.SmythPowerdomain ℚ
+    intro h1
+    exact («conditional_rule.cardinality-c-implies-not-cardinality-less-than-c» (X := X) (h1 := h1) : ¬(Cardinal.mk (TopologyByExample.SmythPowerdomain ℚ) < Cardinal.continuum))
+  have h2 : ¬(Cardinal.mk (TopologyByExample.SmythPowerdomain ℚ) < Cardinal.continuum) := propLogic2 (Cardinal.mk (TopologyByExample.SmythPowerdomain ℚ) = Cardinal.continuum) (Cardinal.mk (TopologyByExample.SmythPowerdomain ℚ) < Cardinal.continuum) h3 h4
+  have h5 : (Cardinal.mk (TopologyByExample.SmythPowerdomain ℚ) = Cardinal.aleph 1) → (Cardinal.mk (TopologyByExample.SmythPowerdomain ℚ) < Cardinal.continuum) := by
+    clear * - branchAxiom1
+    let a1 : ¬(Cardinal.continuum.{0} = Cardinal.aleph 1) := branchAxiom1
+    let X : Type _ := TopologyByExample.SmythPowerdomain ℚ
+    intro h1
+    exact («conditional_rule.not-ch-cardinality-aleph-one-implies-cardinality-less-than-c» (a1 := a1) (X := X) (h1 := h1) : Cardinal.mk (TopologyByExample.SmythPowerdomain ℚ) < Cardinal.continuum)
+  have h1 : ¬(Cardinal.mk (TopologyByExample.SmythPowerdomain ℚ) = Cardinal.aleph 1) := propLogic4 (Cardinal.mk (TopologyByExample.SmythPowerdomain ℚ) = Cardinal.aleph 1) (Cardinal.mk (TopologyByExample.SmythPowerdomain ℚ) < Cardinal.continuum) h2 h5
   exact h1
 
 set_option maxHeartbeats 800000 in

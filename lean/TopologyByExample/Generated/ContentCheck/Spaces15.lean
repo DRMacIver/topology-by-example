@@ -12,15 +12,19 @@ public import TopologyByExample.Cardinals.Bases
 public import TopologyByExample.Cardinals.Basic
 public import TopologyByExample.Cardinals.Bridges
 public import TopologyByExample.Cardinals.CountableExtent
+public import TopologyByExample.Cardinals.StandardCountAppert
+public import TopologyByExample.Cardinals.StandardCountDensityZero
 public import TopologyByExample.Cardinals.StandardFortCube
 public import TopologyByExample.Cardinals.StandardLines
 public import TopologyByExample.Cardinals.StandardMixedProducts
+public import TopologyByExample.Cardinals.StandardQualitative
 public import TopologyByExample.Cardinals.StandardRays
 public import TopologyByExample.Cardinals.StandardStoneDoubleCompact
 public import TopologyByExample.Cardinals.StandardStoneHyper
 public import TopologyByExample.Cardinals.StandardTail
 public import TopologyByExample.Cardinals.StandardUpper
 public import TopologyByExample.Operators.ClosedExtension
+public import TopologyByExample.Operators.CocountableRefinement
 public import TopologyByExample.Operators.CoreProductTransfers
 public import TopologyByExample.Operators.CountablePower
 public import TopologyByExample.Operators.HedgehogCone
@@ -83,6 +87,7 @@ public import TopologyByExample.Spaces.FranklinRajagopalanSums
 public import TopologyByExample.Spaces.HomogeneousCellularity.CardinalInvariants
 public import TopologyByExample.Spaces.HomogeneousCellularity.Properties
 public import TopologyByExample.Spaces.JiaDcpo
+public import TopologyByExample.Spaces.KhalimskyBaireTree
 public import TopologyByExample.Spaces.LeftRay
 public import TopologyByExample.Spaces.LexicographicHomogeneous
 public import TopologyByExample.Spaces.LexicographicIntegerOmegaOne
@@ -123,6 +128,7 @@ public import TopologyByExample.Spaces.RigidCubeQuotient.Interval
 public import TopologyByExample.Spaces.RigidCubeQuotient.Properties
 public import TopologyByExample.Spaces.RudinManifold
 public import TopologyByExample.Spaces.RudinManifoldTopology
+public import TopologyByExample.Spaces.SpineOfTwoEndedQuadrants
 public import TopologyByExample.Spaces.SplitIntervalPseudoArc
 public import TopologyByExample.Spaces.StarMetrization
 public import TopologyByExample.Spaces.SuslinCantorCone
@@ -180,6 +186,7 @@ public import TopologyByExample.Theorems.ConeIntegers
 public import TopologyByExample.Theorems.Connectedness
 public import TopologyByExample.Theorems.ConnectednessExtremes
 public import TopologyByExample.Theorems.CountableDispersionSet
+public import TopologyByExample.Theorems.CoverGames
 public import TopologyByExample.Theorems.CoverMorePara
 public import TopologyByExample.Theorems.CuratedHundredResolutions
 public import TopologyByExample.Theorems.CutMore
@@ -204,6 +211,7 @@ public import TopologyByExample.Theorems.Dowker
 public import TopologyByExample.Theorems.DowkerAlephTwo.Ordinals
 public import TopologyByExample.Theorems.DowkerAlephTwo.Topology
 public import TopologyByExample.Theorems.Effros
+public import TopologyByExample.Theorems.EmbeddedArcs
 public import TopologyByExample.Theorems.EuclideanCharts
 public import TopologyByExample.Theorems.EventualBounds
 public import TopologyByExample.Theorems.ExcludedPointTopologies
@@ -303,6 +311,7 @@ public import TopologyByExample.Theorems.RightOrderTopologies
 public import TopologyByExample.Theorems.ScatteredGaps
 public import TopologyByExample.Theorems.SeparableCompression
 public import TopologyByExample.Theorems.Separation
+public import TopologyByExample.Theorems.SeparationMore
 public import TopologyByExample.Theorems.SeparationQuotient
 public import TopologyByExample.Theorems.SeparationVariants
 public import TopologyByExample.Theorems.SeqCompactProduct
@@ -484,6 +493,9 @@ example : ¬(ExtremallyDisconnected TopologyByExample.Appert) :=
 -- appert-space: totally-separated = true
 example : TotallySeparatedSpace TopologyByExample.Appert :=
     TopologyByExample.Appert.totallySeparatedSpace
+-- appert-space: first-countable = false
+example : ¬(FirstCountableTopology TopologyByExample.Appert) :=
+    mt TopologyByExample.Cardinals.character_eq_aleph0_iff.mpr (ne_of_gt (lt_of_lt_of_le (lt_of_lt_of_le Cardinal.aleph0_lt_aleph_one (TopologyByExample.Cardinals.Standard.aleph_one_le_dominating.trans TopologyByExample.Cardinals.Standard.dominating_le_densityZeroCof)) TopologyByExample.Cardinals.Standard.appert_character.ge))
 -- Condition nonempty of appert-space
 example : Nonempty TopologyByExample.Appert :=
     by nonempty_of_literal (TopologyByExample.Appert.not_extremallyDisconnected)
@@ -1430,6 +1442,29 @@ example : Nonempty TopologyByExample.JiaDcpo :=
     inferInstance
 -- Condition nontrivial of jia-dcpo
 example : Nontrivial TopologyByExample.JiaDcpo :=
+    inferInstance
+-- khalimsky-baire-tree
+noncomputable example : TopologicalSpace TopologyByExample.KhalimskyBaireTree := inferInstance
+-- khalimsky-baire-tree: menger = false
+example : ¬(TopologyByExample.CoverGames.Wins .point .fin .sequence TopologyByExample.KhalimskyBaireTree) :=
+    TopologyByExample.KhalimskyBaireTree.not_menger
+-- khalimsky-baire-tree: strongly-connected = true
+example : TopologyByExample.StronglyConnectedSpace TopologyByExample.KhalimskyBaireTree :=
+    TopologyByExample.KhalimskyBaireTree.instStronglyConnectedSpace
+-- khalimsky-baire-tree: strongly-paracompact = true
+example : TopologyByExample.StronglyParacompactSpace TopologyByExample.KhalimskyBaireTree :=
+    TopologyByExample.KhalimskyBaireTree.instStronglyParacompactSpace
+-- khalimsky-baire-tree: t0 = true
+example : T0Space TopologyByExample.KhalimskyBaireTree :=
+    TopologyByExample.KhalimskyBaireTree.instT0Space
+-- khalimsky-baire-tree: t1 = false
+example : ¬(T1Space TopologyByExample.KhalimskyBaireTree) :=
+    TopologyByExample.KhalimskyBaireTree.not_t1Space
+-- Condition nonempty of khalimsky-baire-tree
+example : Nonempty TopologyByExample.KhalimskyBaireTree :=
+    inferInstance
+-- Condition nontrivial of khalimsky-baire-tree
+example : Nontrivial TopologyByExample.KhalimskyBaireTree :=
     inferInstance
 -- klein-bottle-cylinder
 noncomputable example : TopologicalSpace (TopologyByExample.CWKleinBottle × unitInterval) := inferInstance
@@ -2401,6 +2436,23 @@ example : Nonempty TopologyByExample.RudinManifold.Space :=
     inferInstance
 -- Condition nontrivial of rudin-manifold
 example : Nontrivial TopologyByExample.RudinManifold.Space :=
+    inferInstance
+-- spine-of-two-ended-quadrants
+noncomputable example : TopologicalSpace TopologyByExample.SpineOfQuadrants := inferInstance
+-- spine-of-two-ended-quadrants: embedded-arc-connected = true
+example : TopologyByExample.EmbeddedArcs.Connected TopologyByExample.SpineOfQuadrants :=
+    TopologyByExample.SpineOfQuadrants.embeddedArcConnected
+-- spine-of-two-ended-quadrants: locally-hausdorff = false
+example : ¬(TopologyByExample.LocallyHausdorffSpace TopologyByExample.SpineOfQuadrants) :=
+    TopologyByExample.SpineOfQuadrants.not_locallyHausdorffSpace
+-- spine-of-two-ended-quadrants: semi-hausdorff = true
+example : TopologyByExample.SemiHausdorffSpace TopologyByExample.SpineOfQuadrants :=
+    TopologyByExample.SpineOfQuadrants.semiHausdorffSpace
+-- spine-of-two-ended-quadrants: unique-sequential-limits = false
+example : ¬(TopologyByExample.UniqueSequentialLimitsSpace TopologyByExample.SpineOfQuadrants) :=
+    TopologyByExample.SpineOfQuadrants.not_uniqueSequentialLimitsSpace
+-- Condition nonempty of spine-of-two-ended-quadrants
+example : Nonempty TopologyByExample.SpineOfQuadrants :=
     inferInstance
 -- three-real-lines
 noncomputable example : TopologicalSpace ((ℝ ⊕ ℝ) ⊕ ℝ) := inferInstance
