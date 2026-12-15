@@ -10,7 +10,7 @@ awards:
   date: '2026-12-15'
   points: 180
   lean_declaration: TopologyByExample.OpenProblems.Solutions.AgyProfilesEquiv2.op0741_iff_not_op0589
-  summary: >-
+  notes: >-
     Proves that NyikosBoundedCardLocallyCompactFcCc (TBE-OP-0741) is equivalent to the negation of
     PearlA12FirstCountableLocallyCompactCCArbitrarilyLarge (TBE-OP-0589), as having a cardinal
     upper bound is equivalent to not having arbitrarily large examples.

@@ -10,7 +10,7 @@ awards:
   date: '2026-12-15'
   points: 540
   lean_declaration: TopologyByExample.OpenProblems.Solutions.AgyProfilesEquiv2.op0091_iff_op0090
-  summary: >-
+  notes: >-
     Proves that WeaklyInfiniteDimCompactMetricIsCSpace (TBE-OP-0091) is equivalent to
     PolTorunczykWeaklyInfiniteDimCompactHasPropertyC (TBE-OP-0090), since IsCSpace and HasPropertyC
     differ only in the formulation of pairwise disjointness.
