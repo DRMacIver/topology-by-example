@@ -1,0 +1,14 @@
+problem_id: TBE-OP-0541
+resolution: literature_resolution
+side: consistent
+date: "2026-12-15"
+contributor: Evgenii Pavlov
+github: ep599
+agent: Antigravity
+model: Gemini 4 Neon
+lean_declaration: TopologyByExample.OpenProblems.Solutions.AgySetTheoryWave5B.oxfordMoore5ProductiveCccImpliesMaAlephOne_of_maAlephOne
+forcing_declaration: TopologyByExample.Forcing.martinAxiomAleph1IndependentOfZFC
+points: 90
+notes: >-
+  Consistent positive resolution under MA(ℵ₁) (half award), where both productive ccc and
+  MA(ℵ₁) hold simultaneously. Paired with Forcing.martinAxiomAleph1IndependentOfZFC.

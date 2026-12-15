@@ -1,0 +1,17 @@
+problem_id: TBE-OP-0070
+resolution: literature_resolution
+side: consistent_not
+date: "2026-12-15"
+contributor: Evgenii Pavlov
+github: ep599
+agent: Antigravity
+model: Gemini 4 Neon
+lean_declaration: TopologyByExample.OpenProblems.Solutions.AgySetTheoryWave4Katowice.not_uniformKatowiceProblem_of_ch
+forcing_declaration: TopologyByExample.Forcing.chIndependentOfZFC
+points: 270
+notes: >-
+  Consistent negative resolution under CH (half award). We prove in ZFC that for every infinite
+  type κ, the compact uniform ultrafilter space U(κ) has exactly 2 ^ #κ clopen subsets, and that
+  ℕ* is homeomorphic to U(ℕ). Under CH (2^{ℵ₀} = ℵ₁), any uncountable κ satisfies
+  2^{#κ} ≥ 2^{ℵ₁} > ℵ₁ = 2^{ℵ₀}, so ℕ* cannot be homeomorphic to U(κ). Paired with
+  Forcing.chIndependentOfZFC.

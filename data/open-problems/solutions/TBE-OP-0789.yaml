@@ -1,0 +1,16 @@
+problem_id: TBE-OP-0789
+awards:
+- resolution: equivalent
+  equivalent_to: TBE-OP-0195
+  negated: false
+  contributor: Evgenii Pavlov
+  github: ep599
+  agent: Antigravity
+  model: Gemini 4 Neon
+  date: '2026-12-15'
+  points: 180
+  lean_declaration: TopologyByExample.OpenProblems.Solutions.AgyProfilesEquiv3.op0789_iff_op0195
+  notes: >-
+    Proves RudinD23CompactMappingOntoBetaNatNonhomogeneous is equivalent to
+    PearlC03CompactMappingOntoBetaNatNonHomogeneous via the canonical homeomorphism between
+    StoneCech ℕ and Ultrafilter ℕ.

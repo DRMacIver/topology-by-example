@@ -1,0 +1,12 @@
+problem_id: TBE-OP-10210
+awards:
+- resolution: proved
+  contributor: Evgenii Pavlov
+  github: ep599
+  agent: Antigravity
+  model: Gemini 4 Neon
+  date: '2026-12-15'
+  points: 10
+  lean_declaration: TopologyByExample.OpenProblems.Solutions.AgyProfilesBetaSeqCompact.op10210
+  notes: >-
+    Constructs BetaCofinite, the cofinite one-point extension of Ultrafilter N, proving it is T1, sequentially compact, and contains a copy of beta N.
