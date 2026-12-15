@@ -5,7 +5,7 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Forcing.Examples.LargePowerPeakCodes
+public import TopologyByExample.Forcing.Examples.LargePowerPeakCodes -- Domain codes
 import TopologyByExample.Forcing.Examples.ModelProfiles
 import TopologyByExample.Crosswalk.AssertDecl
 
@@ -16,7 +16,7 @@ In a family of ℵ₃ conditions, the union of all domains has size
 at most ℵ₃. Inject that union into the power set of ω₂. Code each
 condition by a cutoff separating its domain and the collection of
 truncated codes at which it assigns zero. Equal codes force agreement
-on common coordinates, hence compatibility. Under GCH the set of
+on common coordinates, hence compatibility. If 2^ℵ₁ = ℵ₂ the set of
 available codes has size at most ℵ₂.
 
 This file was written by Codex (OpenAI's AI model) working under the direction
@@ -56,17 +56,44 @@ private def Codes (M : Set ZFSet.{u}) [TransitiveModel M] : ZFSet.{u} :=
 private theorem codes_mem : Codes M ∈ M :=
   TransitiveModel.prod_mem aleph2In_mem (smallSubsetsIn_mem (smallSubsetsIn_mem aleph2In_mem))
 
-private theorem codes_bound (hGCH : GCHIn M) : HasInjectionIn M (Codes M) (aleph2In M) := by
+/-- The power of ℵ₁ is at most ℵ₂, inside the model. -/
+abbrev PowerOneLeTwoIn (M : Set ZFSet.{u}) [TransitiveModel M] : Prop :=
+  HasInjectionIn M (TransitiveModel.powersetIn M (aleph1In M)) (aleph2In M)
+
+theorem powerOneLeTwoIn_of_gch (hGCH : GCHIn M) : PowerOneLeTwoIn M :=
+  hGCH _ aleph1In_mem isCardinalIn_aleph1In (omega_subset_alephNatIn 1)
+
+/-- A power set of any infinite cardinal at least ℵ₁ absorbs the ℵ₁ power. -/
+theorem powerSet_absorbs_aleph1 {δ κ : ZFSet.{u}}
+    (hδ : δ ∈ M) (hc : IsCardinalIn M δ) (h1δ : aleph1In M ⊆ δ)
+    (hκ : κ ∈ M) (hL : HasInjectionIn M κ (TransitiveModel.powersetIn M δ))
+    (hU : HasInjectionIn M (TransitiveModel.powersetIn M δ) κ) :
+    HasInjectionIn M (TransitiveModel.funsIn M (aleph1In M) κ) κ := by
+  have h1 : aleph1In M ∈ M := aleph1In_mem
+  have hP := TransitiveModel.powersetIn_mem hδ
+  have hD := TransitiveModel.prod_mem h1 hδ
+  have hProd := hasInjectionIn_prod_of_bounds hδ hc
+    (fun _ h ↦ h1δ (omega_subset_alephNatIn 1 h)) h1 hδ
+    (hasInjectionIn_of_subset h1 h1δ) (hasInjectionIn_refl hδ)
+  exact hasInjectionIn_trans (TransitiveModel.funsIn_mem h1 hκ)
+    (TransitiveModel.funsIn_mem h1 hP) hκ (hasInjectionIn_funsIn_right h1 hκ hP hL)
+    (hasInjectionIn_trans (TransitiveModel.funsIn_mem h1 hP)
+      (TransitiveModel.powersetIn_mem hD) hκ (hasInjectionIn_funsIn_powersetIn h1 hδ)
+      (hasInjectionIn_trans (TransitiveModel.powersetIn_mem hD) hP hκ
+        (hasInjectionIn_powersetIn_of_hasInjectionIn hD hδ hProd) hU))
+
+private theorem codes_bound (hp : PowerOneLeTwoIn M) :
+    HasInjectionIn M (Codes M) (aleph2In M) := by
   have h1 : aleph1In M ∈ M := aleph1In_mem
   have h2 : aleph2In M ∈ M := aleph2In_mem
-  obtain ⟨hreg, hω⟩ := isRegularCardinalIn_cardSuccIn h1 isCardinalIn_aleph1In
-    (omega_subset_alephNatIn 1)
-  have hpow := hasInjectionIn_funsIn_of_gch_regular hGCH h2 hreg hω aleph1In_mem_aleph2In
-    h2 (hasInjectionIn_refl h2)
+  have hpow := powerSet_absorbs_aleph1 h1 isCardinalIn_aleph1In (fun _ h ↦ h) h2
+    (hasInjectionIn_cardSuccIn_powersetIn h1) hp
   have hω₂ : ZFSet.omega.{u} ⊆ aleph2In M := omega_subset_alephNatIn 2
-  have hs := hasInjectionIn_smallSubsetsIn h2 hreg.1 hω₂ hpow h2 (hasInjectionIn_refl h2)
-  have hss := hasInjectionIn_smallSubsetsIn h2 hreg.1 hω₂ hpow (smallSubsetsIn_mem h2) hs
-  exact hasInjectionIn_prod_of_bounds h2 hreg.1 hω₂ h2
+  have hs := hasInjectionIn_smallSubsetsIn h2 isCardinalIn_aleph2In hω₂ hpow
+    h2 (hasInjectionIn_refl h2)
+  have hss := hasInjectionIn_smallSubsetsIn h2 isCardinalIn_aleph2In hω₂ hpow
+    (smallSubsetsIn_mem h2) hs
+  exact hasInjectionIn_prod_of_bounds h2 isCardinalIn_aleph2In hω₂ h2
     (smallSubsetsIn_mem (smallSubsetsIn_mem h2)) (hasInjectionIn_refl h2) hss
 
 private def Encodes (M : Set ZFSet.{u}) [TransitiveModel M] (D e p c : ZFSet.{u}) : Prop :=
@@ -173,8 +200,9 @@ private theorem eq_bit {b b' : ZFSet.{u}} (hb : b ∈ zfNat 2) (hb' : b' ∈ zfN
   · exact (he.mpr h₀).trans h₀.symm
   exact h₁.trans h₁'.symm
 
-/-- Under GCH any antichain of Add(ω₂, κ) has size at most ℵ₂. -/
-theorem addOmega2Poset_hasKappaCC (hGCH : GCHIn M) {κ : ZFSet.{u}} (hκM : κ ∈ M) :
+/-- Under 2^ℵ₁ = ℵ₂ any antichain of Add(ω₂, κ) has size at most ℵ₂. -/
+theorem addOmega2Poset_hasKappaCC_of_power (hpower : PowerOneLeTwoIn M)
+    {κ : ZFSet.{u}} (hκM : κ ∈ M) :
     HasKappaCC M (addOmega2Poset M κ hκM) (cardSuccIn M (aleph2In M)) := by
   have hT := TransitiveModel.trans (M := M)
   have h1 : aleph1In M ∈ M := aleph1In_mem
@@ -233,8 +261,13 @@ theorem addOmega2Poset_hasKappaCC (hGCH : GCHIn M) {κ : ZFSet.{u}} (hκM : κ �
     obtain ⟨x, hx, y, _, rfl⟩ := ZFSet.mem_prod.mp (hf.1.1 hpr)
     exact ZFSet.pair_mem_prod.mpr ⟨hx, mem_ran.mpr ⟨x, hpr⟩⟩
   exact not_hasInjectionIn_cardSuccIn h2 (hasInjectionIn_trans h3 hBM h2 ⟨f, hfM, hf'⟩
-    (hasInjectionIn_trans hBM codes_mem h2 hBC (codes_bound hGCH)))
+    (hasInjectionIn_trans hBM codes_mem h2 hBC (codes_bound hpower)))
 
+theorem addOmega2Poset_hasKappaCC (hGCH : GCHIn M) {κ : ZFSet.{u}} (hκM : κ ∈ M) :
+    HasKappaCC M (addOmega2Poset M κ hκM) (cardSuccIn M (aleph2In M)) :=
+  addOmega2Poset_hasKappaCC_of_power (powerOneLeTwoIn_of_gch hGCH) hκM
+
+assert_standard_axioms addOmega2Poset_hasKappaCC_of_power
 assert_standard_axioms addOmega2Poset_hasKappaCC
 
 end TopologyByExample.Forcing

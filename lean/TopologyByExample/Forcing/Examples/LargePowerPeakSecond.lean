@@ -93,27 +93,24 @@ theorem aleph2CC_powerset_aleph1_bound (M : CTM.{u}) (P : ForcingPoset M.carrier
 theorem hasInjectionIn_power_aleph1_of_equinumerous {κ : ZFSet.{u}}
     (hκ : κ ∈ M) (hL : HasInjectionIn M κ (TransitiveModel.powersetIn M (aleph1In M)))
     (hU : HasInjectionIn M (TransitiveModel.powersetIn M (aleph1In M)) κ) :
-    HasInjectionIn M (TransitiveModel.funsIn M (aleph1In M) κ) κ := by
-  have h1 : aleph1In M ∈ M := aleph1In_mem
-  have hP := TransitiveModel.powersetIn_mem h1
-  have h11 := TransitiveModel.prod_mem h1 h1
-  have h11P := TransitiveModel.powersetIn_mem h11
-  have hF := TransitiveModel.funsIn_mem h1 hκ
-  have hFP := TransitiveModel.funsIn_mem h1 hP
-  have hProd := hasInjectionIn_card_prod_self h1 isCardinalIn_aleph1In
-    (omega_subset_alephNatIn 1)
-  exact hasInjectionIn_trans hF hFP hκ (hasInjectionIn_funsIn_right h1 hκ hP hL)
-    (hasInjectionIn_trans hFP h11P hκ (hasInjectionIn_funsIn_powersetIn h1 h1)
-      (hasInjectionIn_trans h11P hP hκ
-        (hasInjectionIn_powersetIn_of_hasInjectionIn h11 h1 hProd) hU))
+    HasInjectionIn M (TransitiveModel.funsIn M (aleph1In M) κ) κ :=
+  powerSet_absorbs_aleph1 aleph1In_mem isCardinalIn_aleph1In (fun _ h ↦ h) hκ hL hU
 
-/-- The second extension has CH, a large power at ℵ₁, and a strictly
-larger power at ℵ₂. We retain explicit bounds κ and Λ for the final forcing. -/
-theorem exists_ctm_peak_second (W : CTM.{u} → Prop)
-    (hw : ∀ (M : CTM.{u}), CHIn M.carrier → ∀ κ, ∀ hκ : κ ∈ M.carrier,
-      alephOmegaIn M.carrier ⊆ κ → ∀ G, ∀ hG : IsGeneric (addOmega1Poset M.carrier κ hκ) G,
-        W (M.extend _ hG)) :
-    ∃ M : CTM.{u}, W M ∧ CHIn M.carrier ∧ PowerAleph1GeAlephOmegaIn M.carrier ∧
+/-- Add κ subsets of ω₁. The old power at ℵ₂ stays strictly larger,
+and any property W supplied by the generic construction is retained. -/
+theorem exists_ctm_peak_second_from (M : CTM.{u}) (hCH : CHIn M.carrier)
+    {κ Λ : ZFSet.{u}} (hκ : κ ∈ M.carrier) (hΛ : Λ ∈ M.carrier)
+    (hc : IsCardinalIn M.carrier κ) (hc' : IsCardinalIn M.carrier Λ) (hκΛ : κ ∈ Λ)
+    (hΩ : alephOmegaIn M.carrier ⊆ κ)
+    (hi : HasInjectionIn M.carrier
+      (cardSuccIn M.carrier (cardSuccIn M.carrier (alephOmegaIn M.carrier))) κ)
+    (hpow : HasInjectionIn M.carrier
+      (TransitiveModel.funsIn M.carrier (aleph1In M.carrier) κ) κ)
+    (hL : HasInjectionIn M.carrier Λ (TransitiveModel.powersetIn M.carrier (aleph2In M.carrier)))
+    (W : CTM.{u} → Prop)
+    (hw : ∀ G, ∀ hG : IsGeneric (addOmega1Poset M.carrier κ hκ) G, W (M.extend _ hG)) :
+    ∃ M : CTM.{u}, W M ∧ CHIn M.carrier ∧
+      PowerAleph1GeAlephOmegaIn M.carrier ∧
       ∃ κ ∈ M.carrier, ∃ Λ ∈ M.carrier,
       IsCardinalIn M.carrier κ ∧ IsCardinalIn M.carrier Λ ∧ κ ∈ Λ ∧
       alephOmegaIn M.carrier ⊆ κ ∧
@@ -122,7 +119,6 @@ theorem exists_ctm_peak_second (W : CTM.{u} → Prop)
         (TransitiveModel.powersetIn M.carrier (aleph1In M.carrier)) ∧
       HasInjectionIn M.carrier (TransitiveModel.funsIn M.carrier (aleph1In M.carrier) κ) κ ∧
       HasInjectionIn M.carrier Λ (TransitiveModel.powersetIn M.carrier (aleph2In M.carrier)) := by
-  obtain ⟨M, hCH, κ, hκ, Λ, hΛ, hc, hc', hκΛ, hΩ, hEq, hpow, hL⟩ := exists_ctm_peak_first.{u}
   have h₁κ : aleph1In M.carrier ⊆ κ := fun _ h => hΩ (alephNatIn_subset_alephOmegaIn 1 h)
   have h₂κ : aleph2In M.carrier ⊆ κ := fun _ h => hΩ (alephNatIn_subset_alephOmegaIn 2 h)
   have hωκ : ZFSet.omega ⊆ κ := fun _ h => hΩ (alephNatIn_subset_alephOmegaIn 0 h)
@@ -136,7 +132,7 @@ theorem exists_ctm_peak_second (W : CTM.{u} → Prop)
   have hΩN : alephOmegaIn N.carrier ⊆ κ := by
     rw [aleph2CC_and_countablyClosed_preserves_alephOmega M P hClosed hcc hG]
     exact hΩ
-  refine ⟨N, hw M hCH κ hκ hΩ G hG, countablyClosed_preserves_chIn M P hClosed hG hCH, ?_,
+  refine ⟨N, hw G hG, countablyClosed_preserves_chIn M P hClosed hG hCH, ?_,
     κ, hMN hκ, Λ, hMN hΛ,
     aleph2CC_preserves_cardinals_ge_aleph2 M P hcc hG hκ hc h₂κ,
     aleph2CC_preserves_cardinals_ge_aleph2 M P hcc hG hΛ hc'
@@ -153,8 +149,9 @@ theorem exists_ctm_peak_second (W : CTM.{u} → Prop)
       aleph2CC_and_countablyClosed_preserves_cardSuccIn M P hClosed hcc hG hA
         isCardinalIn_alephOmegaIn (alephNatIn_subset_alephOmegaIn 1),
       aleph2CC_and_countablyClosed_preserves_cardSuccIn M P hClosed hcc hG (cardSuccIn_mem hA)
-        (isCardinalIn_cardSuccIn hA) hd, hEq]
-    exact hLower
+        (isCardinalIn_cardSuccIn hA) hd]
+    exact hasInjectionIn_trans (hMN (cardSuccIn_mem (cardSuccIn_mem hA))) (hMN hκ)
+      (TransitiveModel.powersetIn_mem aleph1In_mem) (hi.in_larger_model hMN) hLower
   · refine hasInjectionIn_power_aleph1_of_equinumerous (hMN hκ) hLower ?_
     rw [countablyClosed_aleph1In_eq M P hClosed hG]
     exact aleph2CC_powerset_aleph1_bound M P hcc hG hκ hc hωκ
@@ -167,6 +164,34 @@ theorem exists_ctm_peak_second (W : CTM.{u} → Prop)
       (TransitiveModel.powersetIn_mem (hMN h₂M)) (hL.in_larger_model hMN)
       (hasInjectionIn_old_powerset hMN h₂M)
 
+/-- The second extension has CH, a large power at ℵ₁, and a strictly
+larger power at ℵ₂. We retain explicit bounds κ and Λ for the final forcing. -/
+theorem exists_ctm_peak_second (W : CTM.{u} → Prop)
+    (hw : ∀ (M : CTM.{u}), CHIn M.carrier → ∀ κ, ∀ hκ : κ ∈ M.carrier,
+      alephOmegaIn M.carrier ⊆ κ → ∀ G, ∀ hG : IsGeneric (addOmega1Poset M.carrier κ hκ) G,
+        W (M.extend _ hG)) :
+    ∃ M : CTM.{u}, W M ∧ CHIn M.carrier ∧ Singular.OldBound M.carrier ∧
+      PowerAleph1GeAlephOmegaIn M.carrier ∧
+      ∃ κ ∈ M.carrier, ∃ Λ ∈ M.carrier,
+      IsCardinalIn M.carrier κ ∧ IsCardinalIn M.carrier Λ ∧ κ ∈ Λ ∧
+      alephOmegaIn M.carrier ⊆ κ ∧
+      HasInjectionIn M.carrier
+        (cardSuccIn M.carrier (cardSuccIn M.carrier (alephOmegaIn M.carrier)))
+        (TransitiveModel.powersetIn M.carrier (aleph1In M.carrier)) ∧
+      HasInjectionIn M.carrier (TransitiveModel.funsIn M.carrier (aleph1In M.carrier) κ) κ ∧
+      HasInjectionIn M.carrier Λ (TransitiveModel.powersetIn M.carrier (aleph2In M.carrier)) := by
+  obtain ⟨M, hCH, ho, κ, hκ, Λ, hΛ, hc, hc', hκΛ, hΩ, hEq, hpow, hL⟩ := exists_ctm_peak_first.{u}
+  have hi : HasInjectionIn M.carrier
+      (cardSuccIn M.carrier (cardSuccIn M.carrier (alephOmegaIn M.carrier))) κ := by
+    rw [hEq]
+    exact hasInjectionIn_refl hκ
+  obtain ⟨N, ⟨hwN, hoN⟩, hchN, hN⟩ := exists_ctm_peak_second_from M hCH hκ hΛ hc hc' hκΛ
+    hΩ hi hpow hL (fun N ↦ W N ∧ Singular.OldBound N.carrier)
+    (fun G hG ↦ ⟨hw M hCH κ hκ hΩ G hG,
+      Singular.oldBound_closed M _ (addOmega1Poset_isCountablyClosed hκ) hG ho⟩)
+  exact ⟨N, hwN, hchN, hoN, hN⟩
+
+assert_standard_axioms exists_ctm_peak_second_from
 assert_standard_axioms exists_ctm_peak_second
 
 end TopologyByExample.Forcing

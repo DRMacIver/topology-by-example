@@ -128,21 +128,22 @@ theorem satisfies_powerAleph1LtPowerContinuumSentence_univ_iff :
     (Cardinal.power_le_power_left two_ne_zero Cardinal.aleph_one_le_continuum) h,
     fun h => h.ne⟩
 
-/-- The final extension adds enough Cohen reals for the continuum to
-reach ℵ_(n+3), retaining the strict power inequality. -/
-theorem exists_ctm_large_power_peak_with (n : ℕ) (W : CTM.{u} → Prop)
+/-- Add Cohen reals to a model with the two power bounds in place.
+The predicate V records further conclusions in this extension. -/
+theorem exists_ctm_peak_final_from (n : ℕ) (M : CTM.{u}) (hCH : CHIn M.carrier)
+    {κ Λ : ZFSet.{u}} (hκ : κ ∈ M.carrier) (hΛ : Λ ∈ M.carrier)
+    (hc : IsCardinalIn M.carrier κ) (hc' : IsCardinalIn M.carrier Λ) (hκΛ : κ ∈ Λ)
+    (hΩ : alephOmegaIn M.carrier ⊆ κ) (hp : PowerAleph1GeDoubleSuccIn M.carrier)
+    (hpow : HasInjectionIn M.carrier
+      (TransitiveModel.funsIn M.carrier (aleph1In M.carrier) κ) κ)
+    (hL : HasInjectionIn M.carrier Λ (TransitiveModel.powersetIn M.carrier (aleph2In M.carrier)))
     (V : Set ZFSet.{u} → Prop)
-    (hw : ∀ (M : CTM.{u}), CHIn M.carrier → ∀ κ, ∀ hκ : κ ∈ M.carrier,
-      alephOmegaIn M.carrier ⊆ κ → ∀ G, ∀ hG : IsGeneric (addOmega1Poset M.carrier κ hκ) G,
-        W (M.extend _ hG))
-    (hv : ∀ (M : CTM.{u}), W M → ∀ G, ∀ hG : IsGeneric
+    (hv : ∀ G, ∀ hG : IsGeneric
       (cohenPoset M.carrier (alephNatIn M.carrier (n + 3)) (alephNatIn_mem (n + 3))) G,
         V (M.extend _ hG).carrier) :
     ∃ N : CTM.{u}, Satisfies N.carrier (continuumAtSentence (n + 3)) ∧
       Satisfies N.carrier powerAleph1GeDoubleSuccSentence ∧
       Satisfies N.carrier (.not powerAleph1EqPowerContinuumSentence) ∧ V N.carrier := by
-  obtain ⟨M, hwM, hCH, _, κ, hκ, Λ, hΛ, hc, hc', hκΛ, hΩ, hp, hpow, hL⟩ :=
-    exists_ctm_peak_second.{u} W hw
   have hα := alephNatIn_mem (M := M.carrier) (n + 3)
   have hαcard := isCardinalIn_alephNatIn (M := M.carrier) (n + 3)
   have hωα := omega_subset_alephNatIn (M := M.carrier) (n + 3)
@@ -154,7 +155,7 @@ theorem exists_ctm_large_power_peak_with (n : ℕ) (W : CTM.{u} → Prop)
   have hEq := cohenPoset_alephNat_continuumEqAlephNat_of_ch M hCH (n + 2) hG
   refine ⟨N, (satisfies_continuumAtSentence_iff _).mpr hEq,
     satisfies_powerAleph1GeDoubleSuccSentence_iff.mpr
-      (ccc_preserves_powerAleph1GeDoubleSucc M P hccc hG hp), ?_, hv M hwM G hG⟩
+      (ccc_preserves_powerAleph1GeDoubleSucc M P hccc hG hp), ?_, hv G hG⟩
   have hW : ZFSet.omega.{u} ∈ M.carrier := TransitiveModel.omega_mem
   have hR := TransitiveModel.powersetIn_mem (hMN hW)
   have h2 : aleph2In M.carrier ∈ M.carrier := aleph2In_mem
@@ -192,6 +193,23 @@ theorem exists_ctm_large_power_peak_with (n : ℕ) (W : CTM.{u} → Prop)
 
 /-- The final extension adds enough Cohen reals for the continuum to
 reach ℵ_(n+3), retaining the strict power inequality. -/
+theorem exists_ctm_large_power_peak_with (n : ℕ) (W : CTM.{u} → Prop)
+    (V : Set ZFSet.{u} → Prop)
+    (hw : ∀ (M : CTM.{u}), CHIn M.carrier → ∀ κ, ∀ hκ : κ ∈ M.carrier,
+      alephOmegaIn M.carrier ⊆ κ → ∀ G, ∀ hG : IsGeneric (addOmega1Poset M.carrier κ hκ) G,
+        W (M.extend _ hG))
+    (hv : ∀ (M : CTM.{u}), W M → Singular.OldBound M.carrier → ∀ G, ∀ hG : IsGeneric
+      (cohenPoset M.carrier (alephNatIn M.carrier (n + 3)) (alephNatIn_mem (n + 3))) G,
+        V (M.extend _ hG).carrier) :
+    ∃ N : CTM.{u}, Satisfies N.carrier (continuumAtSentence (n + 3)) ∧
+      Satisfies N.carrier powerAleph1GeDoubleSuccSentence ∧
+      Satisfies N.carrier (.not powerAleph1EqPowerContinuumSentence) ∧ V N.carrier := by
+  obtain ⟨M, hwM, hCH, ho, _, κ, hκ, Λ, hΛ, hc, hc', hκΛ, hΩ, hp, hpow, hL⟩ :=
+    exists_ctm_peak_second.{u} W hw
+  exact exists_ctm_peak_final_from n M hCH hκ hΛ hc hc' hκΛ hΩ hp hpow hL V (hv M hwM ho)
+
+/-- The final extension adds enough Cohen reals for the continuum to
+reach ℵ_(n+3), retaining the strict power inequality. -/
 theorem exists_ctm_large_power_peak (n : ℕ) :
     ∃ N : CTM.{u}, Satisfies N.carrier (continuumAtSentence (n + 3)) ∧
       Satisfies N.carrier powerAleph1GeDoubleSuccSentence ∧
@@ -213,6 +231,7 @@ def largePowerPeakConsistentWithZFC :
       satisfies_powerAleph1LtPowerContinuumSentence_univ_iff)
   model := exists_ctm_large_power_peak.{0} 4
 
+assert_standard_axioms exists_ctm_peak_final_from
 assert_standard_axioms largePowerPeakConsistentWithZFC
 
 end TopologyByExample.Forcing

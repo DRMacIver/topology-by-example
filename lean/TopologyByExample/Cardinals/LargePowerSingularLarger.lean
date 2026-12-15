@@ -84,7 +84,7 @@ theorem mk_compl_le_lindelofDegree (D : Set X) : #(Dᶜ : Set X) ≤ lindelofDeg
     exact h.elim (fun he ↦ ⟨j, hjJ, congrArg Point.val he.symm⟩) fun h' ↦ (hx h'.2).elim
   exact (mk_le_mk_of_subset hsub).trans (mk_image_le.trans hj)
 
-private theorem exists_vec [Infinite X] [T2Space X] {κ μ θ : Cardinal.{0}}
+theorem exists_vec [Infinite X] [T2Space X] {κ μ θ : Cardinal.{0}}
     (hk : ℵ₀ ≤ κ) (hkm : κ ≤ μ) (hmt : μ ≤ θ)
     (hc : cellularity X ≤ κ) (hχ : character X = ℵ₀) (hs : card X = θ)
     (D : Set X) (hd : Dense D) (hD : #D ≤ μ) (hcD : θ ≤ #(Dᶜ : Set X)) :

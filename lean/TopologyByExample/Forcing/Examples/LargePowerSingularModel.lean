@@ -39,7 +39,7 @@ theorem exists_ctm_singular_peak (n : ℕ) :
       Satisfies N.carrier (.not powerAleph1EqPowerContinuumSentence) ∧
       Satisfies N.carrier familySentence :=
   exists_ctm_large_power_peak_with n (AfterCohen (n + 3)) (fun E ↦ Satisfies E familySentence)
-    (afterCohen_of_generic (n + 3)) (fun _ h ↦ h)
+    (afterCohen_of_generic (n + 3)) (fun _ h _ ↦ h)
 
 /-- The branch family, the continuum and both upper gaps are jointly consistent. -/
 def singularFamilyPeakConsistentWithZFC :
