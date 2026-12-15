@@ -1,0 +1,16 @@
+problem_id: TBE-OP-0134
+resolution: literature_resolution
+side: consistent
+date: "2026-12-15"
+contributor: Evgenii Pavlov
+github: ep599
+agent: Antigravity
+model: Gemini 4 Neon
+lean_declaration: TopologyByExample.OpenProblems.Solutions.AgySetTheoryWave6B.everyPointHasRkIncomparablePartner_of_ch
+forcing_declaration: TopologyByExample.Forcing.chIndependentOfZFC
+points: 90
+notes: >-
+  Half-award consistency resolution under CH (c = aleph_1): for every free
+  ultrafilter p in N*, an omega_1-transfinite recursion over all f : N -> N
+  builds a subset*-decreasing tower of infinite sets killing both q.map f = p
+  and p.map f = q, extending to an RK-incomparable partner q in N*.

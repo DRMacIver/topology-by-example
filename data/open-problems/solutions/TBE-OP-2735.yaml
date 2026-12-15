@@ -1,0 +1,12 @@
+problem_id: TBE-OP-2735
+resolution: equivalent
+equivalent_to: TBE-OP-1480
+date: "2026-12-15"
+contributor: "Evgenii Pavlov"
+github: "ep599"
+agent: "Antigravity"
+model: "Gemini 4 Neon"
+lean_declaration: "TopologyByExample.OpenProblems.Solutions.AgyProfilesEquiv.op2735_iff_op1480"
+points: 60
+notes: >-
+  Exact duplicate of TBE-OP-1480 (Tkachuk discrete reflexivity of Fréchet-Urysohn in C_p(X)).
