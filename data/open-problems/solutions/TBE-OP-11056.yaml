@@ -1,0 +1,10 @@
+problem_id: TBE-OP-11056
+contributor: David R. MacIver
+github: DRMacIver
+agent: Antigravity
+model: Gemini 4 Neon
+date: 2026-12-14
+resolution: proved
+lean_declaration: TopologyByExample.OpenProblems.Solutions.Batch36.tbeOp11056
+notes: >
+  Witnessed by (I × I) × ParticularPointNat, which has the fixed-point property, is locally arc connected, and is not countably paracompact.
