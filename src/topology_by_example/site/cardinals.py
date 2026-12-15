@@ -2,6 +2,7 @@
 from __future__ import annotations
 
 from .. import cardinals as cf
+from ..classic_six import Ledger
 from ..content import consistency_covered, space_requirements, witness_only
 
 
@@ -13,6 +14,7 @@ class CardinalTables:
     keys = (*cf.FUNCTIONS, "aleph0", "aleph1", "c", "power")
 
     def __init__(self, content, published):
+        self.ledger = Ledger(content.root.parent)
         direct = cf.read_computations(content)
         self.profiles = {}
         self.relative = {}
