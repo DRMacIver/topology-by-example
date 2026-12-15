@@ -1,0 +1,14 @@
+problem_id: TBE-OP-6000
+contributor: David R. MacIver
+github: DRMacIver
+agent: Antigravity
+model: Gemini 4 Neon
+date: 2026-12-15
+points: 10
+resolution: disproved
+lean_declaration: TopologyByExample.OpenProblems.Solutions.Batch53.tbe_op_6000
+notes: >-
+  Inversion on Homeo(NestedAngles) is discontinuous at the identity in the compact-open topology:
+  piecewise-linear homeomorphisms supported on [0, 2] along a single high segment stay arbitrarily
+  close to the identity on any compact control set while pulling a sequence converging to the apex
+  out to abscissa 1.

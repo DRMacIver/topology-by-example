@@ -1,0 +1,14 @@
+problem_id: TBE-OP-6010
+contributor: David R. MacIver
+github: DRMacIver
+agent: Antigravity
+model: Gemini 4 Neon
+date: 2026-12-15
+points: 10
+resolution: disproved
+lean_declaration: TopologyByExample.OpenProblems.Solutions.Batch53.tbe_op_6010
+notes: >-
+  Inversion on Homeo(TopologistsSineCurve) is discontinuous at the identity in the compact-open
+  topology: piecewise-linear homeomorphisms supported on a tiny interval [a, b] near 0 keep any
+  compact control set inside a prescribed neighbourhood of the origin while sending a peak
+  (1 / (Nπ + π/2), ±1) to the zero (1 / (Nπ), 0).
