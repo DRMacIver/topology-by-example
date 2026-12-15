@@ -649,6 +649,8 @@ and have a non-Menger square.
 - `TopologyByExample/Spaces/OmegaOnePower.lean`: its countable power `ℕ → OmegaOne`: ω-bounded,
   countably and sequentially compact, first countable, Hausdorff, not compact, not weakly
   locally compact, not Lindelöf, not separable; normal but not completely normal.
+- `TopologyByExample/Spaces/BabelCube.lean`: the Babel cube, the product of one copy of every
+  nonempty finite space, and the connected Babel cube, the product of the connected ones.
 - `TopologyByExample/Spaces/BaireSpace.lean`: the Baire space `ℕ → ℕ`: second countable and
   metrizable (instances), not σ-compact, not weakly locally compact.
 - `TopologyByExample/Spaces/BellLadderBoundedSpace.lean`: the bounded part of Bell's ladder space

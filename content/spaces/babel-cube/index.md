@@ -1,0 +1,41 @@
+---
+name: Babel cube
+aliases:
+- product of all finite spaces
+construction: base
+conditions:
+- condition: nonempty
+  status: lean
+  lean: instance
+lean:
+  type: TopologyByExample.BabelCube
+  module: TopologyByExample.Spaces.BabelCube
+forms:
+  subject: the Babel cube
+references:
+- {source: mccord-1966-finite-spaces, locator: "Theorems 1 and 2", note: "finite spaces have the weak homotopy types of finite simplicial complexes"}
+- {source: barmak-2011-finite-spaces, locator: "Chapter 1", note: "background on finite spaces"}
+---
+## Definition
+
+Let $\mathcal{F}$ be a set of representatives of the homeomorphism classes of nonempty finite
+topological spaces. The **Babel cube** is the product
+$$\mathcal{B} = \prod_{X \in \mathcal{F}} X$$
+with the product topology. A finite set carries only finitely many topologies, so $\mathcal{F}$ is
+countable.
+
+## Description
+
+The name refers to Borges's story *The Library of Babel*, a library containing every possible book
+of a fixed format: the Babel cube contains every nonempty finite space as a factor.
+
+The Babel cube is [compact](compact.md) and
+[second countable](second-countable.md), being a countable product of finite spaces. Every nonempty
+finite space is [a retract of it](results/finite-retracts.md), and this governs most of its other
+properties. The indiscrete two-point space shows that it is [not T₀](t0.md), the discrete two-point
+space that it is [not connected](connected.md), and the [pseudocircle](../pseudocircle/index.md)
+that it is [not normal](normal.md). Infinitely many of its factors are disconnected, so it is
+[not locally connected](locally-connected.md).
+
+The product of the connected factors alone is the
+[connected Babel cube](../connected-babel-cube/index.md).

@@ -2895,3 +2895,22 @@
   publisher: Advances in Mathematics 335, 170–179
   doi: 10.1016/j.aim.2018.06.016
   url: https://arxiv.org/abs/1806.10385
+
+- id: mccord-1966-finite-spaces
+  kind: reference
+  authors: [Michael C. McCord]
+  title: Singular homology groups and homotopy groups of finite topological spaces
+  year: 1966
+  journal: Duke Mathematical Journal
+  volume: 33
+  pages: 465–474
+  doi: 10.1215/S0012-7094-66-03352-7
+
+- id: barmak-2011-finite-spaces
+  kind: reference
+  authors: [Jonathan A. Barmak]
+  title: Algebraic Topology of Finite Topological Spaces and Applications
+  year: 2011
+  publisher: Springer
+  notes: Lecture Notes in Mathematics 2032
+  doi: 10.1007/978-3-642-22003-6

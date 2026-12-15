@@ -22,6 +22,7 @@ public import TopologyByExample.Operators.ProductTransfers
 public import TopologyByExample.Operators.SmythPowerdomain.Basic
 public import TopologyByExample.Operators.SmythPowerdomain.Rat
 public import TopologyByExample.Operators.Sum
+public import TopologyByExample.Spaces.BabelCube
 public import TopologyByExample.Spaces.BaireSpace
 public import TopologyByExample.Spaces.BiconnectedBridgeParacompactProfiles
 public import TopologyByExample.Spaces.CWKlein
@@ -545,6 +546,38 @@ example : Nonempty TopologyByExample.AlexandroffDuplicateCantor.Space :=
 -- Condition nontrivial of alexandroff-duplicate-cantor
 example : Nontrivial TopologyByExample.AlexandroffDuplicateCantor.Space :=
     TopologyByExample.AlexandroffDuplicateCantor.nontrivial
+-- babel-cube
+noncomputable example : TopologicalSpace TopologyByExample.BabelCube := inferInstance
+-- babel-cube: cardinality-c = true
+example : Cardinal.mk TopologyByExample.BabelCube = Cardinal.continuum :=
+    TopologyByExample.BabelCube.mk_eq_continuum
+-- babel-cube: compact = true
+example : CompactSpace TopologyByExample.BabelCube :=
+    inferInstance
+-- babel-cube: connected = false
+example : ¬(PreconnectedSpace TopologyByExample.BabelCube) :=
+    TopologyByExample.BabelCube.not_preconnectedSpace
+-- babel-cube: locally-compact = true
+example : LocallyCompactSpace TopologyByExample.BabelCube :=
+    TopologyByExample.BabelCube.locallyCompactSpace
+-- babel-cube: locally-connected = false
+example : ¬(LocallyConnectedSpace TopologyByExample.BabelCube) :=
+    TopologyByExample.BabelCube.not_locallyConnectedSpace
+-- babel-cube: normal = false
+example : ¬(NormalSpace TopologyByExample.BabelCube) :=
+    TopologyByExample.BabelCube.not_normalSpace
+-- babel-cube: second-countable = true
+example : SecondCountableTopology TopologyByExample.BabelCube :=
+    TopologyByExample.BabelCube.secondCountableTopology
+-- babel-cube: t0 = false
+example : ¬(T0Space TopologyByExample.BabelCube) :=
+    TopologyByExample.BabelCube.not_t0Space
+-- Result babel-cube/finite-retracts: Every nonempty finite space is a retract
+noncomputable example := @TopologyByExample.BabelCube.exists_retract
+assert_standard_axioms TopologyByExample.BabelCube.exists_retract
+-- Condition nonempty of babel-cube
+example : Nonempty TopologyByExample.BabelCube :=
+    inferInstance
 -- bridge-tree-bing-h
 noncomputable example : TopologicalSpace TopologyByExample.BridgeProfiles.BingH := inferInstance
 -- bridge-tree-bing-h: baire = false

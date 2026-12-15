@@ -22,6 +22,7 @@ public import TopologyByExample.Operators.SmythPowerdomain.Rat
 public import TopologyByExample.Operators.Sum
 public import TopologyByExample.Spaces.ArclessDecomposableContinuum
 public import TopologyByExample.Spaces.ArclessDecomposableProperties
+public import TopologyByExample.Spaces.BabelCube
 public import TopologyByExample.Spaces.BaireSpace
 public import TopologyByExample.Spaces.BiconnectedBridgeParacompactProfiles
 public import TopologyByExample.Spaces.BingPart01
@@ -189,6 +190,7 @@ public import TopologyByExample.Theorems.KatetovMetacompact
 public import TopologyByExample.Theorems.Lawrence.PressingDown
 public import TopologyByExample.Theorems.LinesWithOrigins
 public import TopologyByExample.Theorems.LinkedFilterRecursion
+public import TopologyByExample.Theorems.LocalHomotopy
 public import TopologyByExample.Theorems.LocalMoreCompact
 public import TopologyByExample.Theorems.LocalMoreMetric
 public import TopologyByExample.Theorems.LocalOrder
@@ -812,6 +814,53 @@ example (required_pos_ch : Cardinal.continuum.{0} = Cardinal.aleph 1) : Nonempty
 -- Condition nontrivial of cone-kunen-line
 example (required_pos_ch : Cardinal.continuum.{0} = Cardinal.aleph 1) : Nontrivial (TopologyByExample.ConeKunenLine.Space required_pos_ch) :=
     TopologyByExample.ConeKunenLine.nontrivial
+-- connected-babel-cube
+noncomputable example : TopologicalSpace TopologyByExample.ConnectedBabelCube := inferInstance
+-- connected-babel-cube: cardinality-c = true
+example : Cardinal.mk TopologyByExample.ConnectedBabelCube = Cardinal.continuum :=
+    TopologyByExample.ConnectedBabelCube.mk_eq_continuum
+-- connected-babel-cube: compact = true
+example : CompactSpace TopologyByExample.ConnectedBabelCube :=
+    inferInstance
+-- connected-babel-cube: hyperconnected = false
+example : ¬(PreirreducibleSpace TopologyByExample.ConnectedBabelCube) :=
+    TopologyByExample.ConnectedBabelCube.not_preirreducibleSpace
+-- connected-babel-cube: locally-compact = true
+example : LocallyCompactSpace TopologyByExample.ConnectedBabelCube :=
+    TopologyByExample.ConnectedBabelCube.locallyCompactSpace
+-- connected-babel-cube: locally-path-connected = true
+example : LocallyPathConnectedSpace TopologyByExample.ConnectedBabelCube :=
+    TopologyByExample.ConnectedBabelCube.locallyPathConnectedSpace
+-- connected-babel-cube: normal = false
+example : ¬(NormalSpace TopologyByExample.ConnectedBabelCube) :=
+    TopologyByExample.ConnectedBabelCube.not_normalSpace
+-- connected-babel-cube: path-connected = true
+example : TopologyByExample.PathPreconnectedSpace TopologyByExample.ConnectedBabelCube :=
+    TopologyByExample.ConnectedBabelCube.pathPreconnectedSpace
+-- connected-babel-cube: second-countable = true
+example : SecondCountableTopology TopologyByExample.ConnectedBabelCube :=
+    TopologyByExample.ConnectedBabelCube.secondCountableTopology
+-- connected-babel-cube: semilocally-simply-connected = false
+example : ¬(TopologyByExample.LocalHomotopy.SemiSimple (TopologyByExample.ConnectedBabelCube)) :=
+    TopologyByExample.ConnectedBabelCube.not_semiSimple
+-- connected-babel-cube: simply-connected = false
+example : ¬(SimplyConnectedSpace TopologyByExample.ConnectedBabelCube) :=
+    TopologyByExample.ConnectedBabelCube.not_simplyConnectedSpace
+-- connected-babel-cube: strongly-connected = true
+example : TopologyByExample.StronglyConnectedSpace TopologyByExample.ConnectedBabelCube :=
+    TopologyByExample.ConnectedBabelCube.stronglyConnectedSpace
+-- connected-babel-cube: t0 = false
+example : ¬(T0Space TopologyByExample.ConnectedBabelCube) :=
+    TopologyByExample.ConnectedBabelCube.not_t0Space
+-- Result connected-babel-cube/maps-to-t1-spaces: Every map to a T₁ space is constant
+noncomputable example := @TopologyByExample.ConnectedBabelCube.eq_of_t1Space
+assert_standard_axioms TopologyByExample.ConnectedBabelCube.eq_of_t1Space
+-- Result connected-babel-cube/finite-retracts: Every nonempty connected finite space is a retract
+noncomputable example := @TopologyByExample.ConnectedBabelCube.exists_retract
+assert_standard_axioms TopologyByExample.ConnectedBabelCube.exists_retract
+-- Condition nonempty of connected-babel-cube
+example : Nonempty TopologyByExample.ConnectedBabelCube :=
+    inferInstance
 -- figure-eight-cross-three-sphere-stick
 noncomputable example : TopologicalSpace TopologyByExample.GraphManifoldSticks.ThreeSphere.Stick := inferInstance
 -- figure-eight-cross-three-sphere-stick: abelian-fundamental-group = false
