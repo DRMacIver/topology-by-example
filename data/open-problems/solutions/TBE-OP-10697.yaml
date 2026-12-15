@@ -1,0 +1,20 @@
+problem_id: TBE-OP-10697
+resolution: proved
+date: '2026-12-14'
+contributor: Deklan Webster
+github: deklanw
+agent: Claude Code
+model: Claude Opus 5.5 / GPT-6.3 Astra
+lean_declaration: TopologyByExample.OpenProblems.Solutions.TbeOp10697.curated100Frontier10697
+notes: >-
+  Add to βℕ two points a and b above a free ultrafilter p: a set is open when its trace on βℕ is
+  open, it contains a and b if it contains p, and its trace together with p is a neighbourhood of p
+  if it contains a or b. The projection to βℕ is continuous and at most three-to-one, and convergent
+  sequences in βℕ are eventually constant, so no injective sequence converges; disjoint closed sets
+  have disjoint closed traces, separated in βℕ, so the space is normal; and the two open copies of
+  βℕ through a and through b are compact and saturated, with the noncompact intersection βℕ \ {p},
+  so the space is not coherent. The proof uses no hypothesis beyond ZFC. Not claimed as new. GPT-6.3
+  Astra wrote an unreviewed natural-language resolution gluing three copies of βℕ over ℕ; Claude
+  Opus 5.5 repaired it with the simpler witness above (the same idea) and formalized it. Separate
+  Claude Opus 5.5 sessions reviewed the Lean.
+points: 10
