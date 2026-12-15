@@ -9,11 +9,13 @@ public import TopologyByExample.Prelude
 public import TopologyByExample.Axioms.Diamond
 public import TopologyByExample.Axioms.SetTheoryFoundation
 public import TopologyByExample.Axioms.TowerNumber
+public import TopologyByExample.ForbiddenTriples.GamesExamples
 public import TopologyByExample.Operators.ClosedExtension
 public import TopologyByExample.Operators.CoreDuplicateTransfers
 public import TopologyByExample.Operators.CoreProductTransfers
 public import TopologyByExample.Operators.CountablePower
 public import TopologyByExample.Operators.DuplicateTransfers
+public import TopologyByExample.Operators.HedgehogCone
 public import TopologyByExample.Operators.OnePoint
 public import TopologyByExample.Operators.OpenExtension
 public import TopologyByExample.Operators.PointwiseFunctionSpace
@@ -121,6 +123,7 @@ public import TopologyByExample.Theorems.BaloghCantorBouquetMainClosures
 public import TopologyByExample.Theorems.BelowMeasurable
 public import TopologyByExample.Theorems.BiconnectedBridgeMainClosures
 public import TopologyByExample.Theorems.BingSupport
+public import TopologyByExample.Theorems.BlockPermutations
 public import TopologyByExample.Theorems.BoundedClosedHausdorff
 public import TopologyByExample.Theorems.BouquetClassicalProfiles
 public import TopologyByExample.Theorems.BridgeClassical
@@ -181,6 +184,7 @@ public import TopologyByExample.Theorems.FilterAttachment
 public import TopologyByExample.Theorems.FortSpaces
 public import TopologyByExample.Theorems.FortissimoSpaces
 public import TopologyByExample.Theorems.FullNormality
+public import TopologyByExample.Theorems.GeneralTopologyDefinitions
 public import TopologyByExample.Theorems.GridProperties
 public import TopologyByExample.Theorems.HewittRealcompactification
 public import TopologyByExample.Theorems.HomeomorphismGroupExamples
@@ -194,6 +198,7 @@ public import TopologyByExample.Theorems.IsolatedMore
 public import TopologyByExample.Theorems.KappaDowker.Basic
 public import TopologyByExample.Theorems.KappaDowker.Cardinals
 public import TopologyByExample.Theorems.KappaDowker.Normal
+public import TopologyByExample.Theorems.Lawrence.PressingDown
 public import TopologyByExample.Theorems.LinesWithOrigins
 public import TopologyByExample.Theorems.LinkedFilterRecursion
 public import TopologyByExample.Theorems.LocalHomotopy
@@ -2556,6 +2561,9 @@ example : ¬(T1Space Prop) :=
 -- sierpinski-space: ultraparacompact = true
 example : TopologyByExample.UltraparacompactSpace Prop :=
     TopologyByExample.sierpinski_ultra
+-- sierpinski-space: van-douwen-d-space = true
+example : TopologyByExample.VanDouwenDSpace (Prop) :=
+    TopologyByExample.ForbiddenTriples.sierpinski_d
 -- Result sierpinski-space/classifies-open-sets: Continuous maps to Sierpiński space are open sets
 noncomputable example := @continuous_Prop
 assert_standard_axioms continuous_Prop

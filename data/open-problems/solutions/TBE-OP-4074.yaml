@@ -1,0 +1,30 @@
+problem_id: TBE-OP-4074
+awards:
+  - resolution: literature_resolution
+    side: consistent
+    date: "2026-12-14"
+    contributor: "David R. MacIver"
+    github: "DRMacIver"
+    agent: "Claude Code"
+    model: "Claude Fable 5.2 / Claude Opus / Claude Sonnet"
+    lean_declaration: "TopologyByExample.OpenProblems.Solutions.VanDouwenLutzerPelantReedMoore.op4074"
+    forcing_declaration: "TopologyByExample.Forcing.chIndependentOfZFC"
+    points: 0
+    points_waived: true
+    notes: >-
+      From the Type B literature closure. Van Douwen, Lutzer, Pelant and Reed (Canad. J. Math. 32
+      (1980), Example 2.1, printed pp. 77-78): if X is a separable non-metrizable Moore space with
+      an uncountable discrete subspace, then X^omega is a separable Moore space that is not a union
+      of countably many metrizable subspaces. Under the continuum hypothesis a family of fewer than
+      the continuum many sets is countable, so X = the Niemytzki plane gives the statement. The
+      source treats this in ZFC for countable unions; the question asked under MA + not CH
+      (their Remark 2.2(b), printed p. 78, where the authors do not know the answer) is a different
+      problem and is not touched. The detailed proof is a reconstruction: the finer product topology
+      of the power of the discrete space is completely metrizable, hence Baire; a metrizable cover
+      member is dense in a cylinder, its trace is separable (a dense subset of a separable first
+      countable space), hence second countable, and an uncountable discrete subspace is built by
+      moving one free coordinate along the axis. Main-library theorems:
+      TopologyByExample.Develop.developable_pi_nat (a countable product of developable spaces is
+      developable) and TopologyByExample.MooreProduct.sUnion_ne_univ_of_metrizable_pi
+      (TopologyByExample/Theorems/MooreProductNotCountableUnionMetrizable.lean). The continuum
+      hypothesis is certified by chIndependentOfZFC.

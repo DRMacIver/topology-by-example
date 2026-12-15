@@ -1,0 +1,36 @@
+{% extends "base.html" %}
+{% import "_macros.html" as m with context %}
+{% import "_cardinal_macros.html" as cf with context %}
+{% block title %}{{ function.name }} · Cardinal functions{% endblock %}
+{% block main %}
+{% set t = site.cardinals %}
+{{ m.crumb("cardinals/index.html", "Cardinal functions") }}
+<h1>{{ function.name }} ({{ function.symbol }})</h1>
+<p>{% if function.domain %}Assume the space is {{ site.link("property", function.domain, root) }}. {% endif %}{{ function.definition }}
+{% if key != "size" %}If this number is finite, take ℵ₀ instead. {{ cf.proof(t.namespace ~ key, "Definition in Lean") }}.{% endif %}</p>
+<p>The condition {{ function.symbol }} {{ "≤" if key == "size" else "=" }} ℵ₀ is equivalent to
+{{ site.link("property", function.property, root) }}.</p>
+{% if key != "size" %}
+<h2>Comparisons</h2>
+<ul>
+{% for edge in t.orders if key in edge[:2] %}
+  <li>{{ cf.function_link(edge[0], true) }} ≤ {{ cf.function_link(edge[1], true) }}
+  {% if edge|length == 3 %} for {{ site.link("property", edge[2], root) }} spaces{% endif %}
+  ({{ cf.proof(t.namespace ~ edge[0] ~ "_le_" ~ edge[1], "proof") }})</li>
+{% endfor %}
+</ul>
+{% if key == "networkWeight" %}<p>The upper bound max(ℵ₀, |X|) uses the infinite floor.</p>{% endif %}
+{% endif %}
+<h2>Values on spaces</h2>
+<p>{{ t.counts[key] }} exact values. Each value links to its justification on the space page.</p>
+<div class="table-scroll" role="region" aria-label="Values by space" tabindex="0">
+<table class="detail">
+<thead><tr><th scope="col">Space</th><th scope="col">{{ function.name }}</th></tr></thead>
+<tbody>
+{% for sid in site.space_order %}
+<tr><th scope="row">{{ cf.space_name(sid) }}</th>
+<td><a href="{{ root }}{{ site.href('space', sid, 'cardinal-' ~ key) }}">{{ cf.result(sid, key, t.profiles[sid].values[key]) }}</a></td></tr>
+{% endfor %}
+</tbody></table>
+</div>
+{% endblock %}

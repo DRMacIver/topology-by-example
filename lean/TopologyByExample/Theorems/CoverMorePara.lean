@@ -60,7 +60,8 @@ theorem endpoint : ¬HereditarilyParacompactSpace OmegaOnePlusOneDoubledEndpoint
   have := subpara isOpenEmbedding_embed.isEmbedding
   exact OmegaOne.not_compactSpace compactSpace_of_paracompactSpace_of_countablyCompactSpace
 
-private theorem almostDiscrete (E : Set X) (he : E.Finite)
+/-- A space in which all points outside a finite set are isolated is hereditarily paracompact. -/
+theorem almostDiscrete (E : Set X) (he : E.Finite)
     (ho : ∀ x ∉ E, IsOpen ({x} : Set X)) : HereditarilyParacompactSpace X := by
   classical
   refine ⟨fun S ↦ ⟨fun α U hU hcov ↦ ?_⟩⟩

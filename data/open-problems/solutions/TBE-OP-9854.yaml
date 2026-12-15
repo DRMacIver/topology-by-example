@@ -1,0 +1,19 @@
+problem_id: TBE-OP-9854
+resolution: proved
+date: '2026-12-15'
+contributor: Deklan Webster
+github: deklanw
+agent: Claude Code
+model: Claude Opus 5.5 / GPT-6.3 Astra
+lean_declaration: TopologyByExample.OpenProblems.Solutions.TbeOp9854.curated100Frontier9854
+notes: >-
+  The uniform-height cone over Roy's lattice space. Roy's lattice space is countable, Urysohn and
+  connected with more than one point; being countable and Hausdorff, its paths are constant, so its
+  uniform cone has the fixed-point property (the same cone argument as for TBE-OP-10087). The cone
+  over an Urysohn space is Urysohn. Being countable and connected, Roy's lattice space is not
+  functionally Hausdorff, and neither is the cone, which contains a copy of it. The proof uses no
+  hypothesis beyond ZFC. Not claimed as new. GPT-6.3 Astra wrote an unreviewed natural-language
+  resolution with a different witness (a cone over a corkscrew space); Claude Opus 5.5 found Roy's
+  lattice space as the base in a repair and formalized it. Separate Claude Opus 5.5 sessions
+  reviewed the Lean.
+points: 10

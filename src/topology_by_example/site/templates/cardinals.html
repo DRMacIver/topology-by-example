@@ -1,0 +1,96 @@
+{% extends "base.html" %}
+{% import "_cardinal_macros.html" as cf with context %}
+{% block title %}Cardinal functions{% endblock %}
+{% block main %}
+{% set t = site.cardinals %}
+<h1>Cardinal functions</h1>
+<p>How large a basis does a space need? How many pairwise disjoint nonempty open sets can it have?
+Choose a function for its definition and values, or <a href="#compare">compare two quantities</a>.</p>
+<p>Here |X| is the actual number of points. For each other function we replace a finite value
+by ℵ₀. See also <a href="#finite">the unfloored functions on finite spaces</a>.
+The continuum 𝔠 is the cardinality of the real line. The symbol c denotes cellularity.</p>
+<p>Which orders of c, d, w, L, χ and |X| occur in infinite Hausdorff spaces?
+<a href="{{ root }}cardinals/classic-six.html">Explore the Classic Six</a>
+and filter the {{ t.ledger.rows|length }} candidates by order or hypothesis.</p>
+{% set mono = site.monograph_by_id.get("cardinal-invariants") %}
+{% if mono and mono.page_href %}<p>Read <a href="{{ root }}{{ mono.page_href }}"><cite>{{ mono.full_title }}</cite></a>.</p>{% endif %}
+<table class="detail">
+<thead><tr><th scope="col">Function</th><th scope="col">Symbol</th><th scope="col">Exact values</th><th scope="col">Upper bounds</th></tr></thead>
+<tbody>
+{% for k, f in t.functions.items() %}
+<tr><th scope="row">{{ cf.function_link(k) }}</th><td>{{ f.symbol }}</td>
+<td>{{ t.counts[k] }} of {{ site.space_order|length }}</td>
+<td>{% for e in t.orders if e[0] == k %}{{ cf.function_link(e[1], true) }}{% if e|length == 3 %} ({{ site.link("property", e[2], root) }}){% endif %}{% if not loop.last %}, {% endif %}{% endfor %}</td></tr>
+{% endfor %}
+</tbody></table>
+<p>The last column lists individual inequalities. For example, c ≤ d ≤ πw ≤ w.
+Two further bounds use a maximum.
+{{ cf.proof(t.namespace ~ "piWeight_eq_max_density_piCharacter", "πw = max(d, πχ)") }} and
+{{ cf.proof(t.namespace ~ "weight_le_max_card_character", "w ≤ max(ℵ₀, |X|, χ)") }}.</p>
+<section id="finite">
+<h2>Finite spaces without the minimum</h2>
+<p>In a finite space each point has a least open neighbourhood. Every basis contains all
+these neighbourhoods, and together they form a basis. Thus the
+{{ cf.proof(t.namespace ~ "Unfloored.weight_eq_mk_range_nhdsKer", "weight") }}
+counts distinct least neighbourhoods. The
+{{ cf.proof(t.namespace ~ "Unfloored.networkWeight_eq_weight", "network weight") }} has the same value.</p>
+<p>Minimal nonempty open sets are disjoint, and each nonempty open set contains one of them.
+Taking one point from each gives a smallest dense set. Hence
+{{ cf.proof(t.namespace ~ "Unfloored.density_eq_mk_minimalOpens", "density") }},
+{{ cf.proof(t.namespace ~ "Unfloored.cellularity_eq_mk_minimalOpens", "cellularity") }} and
+{{ cf.proof(t.namespace ~ "Unfloored.piWeight_eq_mk_minimalOpens", "π-weight") }}
+all count those sets. The
+{{ cf.proof(t.namespace ~ "Unfloored.lindelofDegree_eq_mk_maximalKernels", "Lindelöf degree") }}
+counts the inclusion-maximal least neighbourhoods.</p>
+<p>In a finite T₀ space, weight counts points, density counts isolated points and the
+Lindelöf degree counts closed points. For instance, on the three-point poset with
+one least element and two incomparable maximal elements, take the upper sets as opens.
+Then w = 3, d = 2 and L = 1.</p>
+<p>A subset is discrete exactly when its distinct points are
+{{ cf.proof(t.namespace ~ "Unfloored.isDiscrete_iff_isAntichain_specializes", "incomparable under specialisation") }}.
+The largest size of such a subset gives all three of s,
+{{ cf.proof(t.namespace ~ "Unfloored.hereditaryDensity_eq_spread", "hd") }} and
+{{ cf.proof(t.namespace ~ "Unfloored.hereditaryLindelof_eq_spread", "hL") }}.
+The {{ cf.proof(t.namespace ~ "Unfloored.extent_eq_mk_closed", "extent") }} counts closed points.</p>
+<p>On a nonempty finite space
+{{ cf.proof(t.namespace ~ "Unfloored.character_eq_one", "χ") }} =
+{{ cf.proof(t.namespace ~ "Unfloored.piCharacter_eq_one", "πχ") }} =
+{{ cf.proof(t.namespace ~ "Unfloored.tightness_eq_one", "t") }} = 1.
+On a finite T₁ space ψ is
+{{ cf.proof(t.namespace ~ "Unfloored.pseudocharacter_eq_one", "1 for two or more points") }}
+and {{ cf.proof(t.namespace ~ "Unfloored.pseudocharacter_eq_zero", "0 otherwise") }}.</p>
+</section>
+<section id="compare">
+<h2>Compare spaces</h2>
+<p>Choose a relation to find spaces where it holds. A bound may settle a comparison even
+when neither value is known exactly. Follow a value to its proof on the space page.
+For families, comparisons apply to the example shown.</p>
+<form class="cardinal-controls js-only">
+<label>Space <input type="search" name="query" autocomplete="off"></label>
+{% for field in ("left", "right") %}
+{% if field == "right" %}
+<label>Relation <select name="relation">
+<option value="">Any</option>
+{% for op in ["<","≤","=", "≥",">"] %}<option>{{ op }}</option>{% endfor %}
+</select></label>
+{% endif %}
+<label>{{ field|capitalize }} <select name="{{ field }}">
+{% for k in t.keys %}<option value="{{ loop.index0 }}"{% if (field == "left" and k == "density") or (field == "right" and k == "weight") %} selected{% endif %}>{{ t.symbols[k] }}{% if k in t.functions %} · {{ t.functions[k].name }}{% endif %}</option>{% endfor %}
+</select></label>
+{% endfor %}
+<button type="reset">Reset</button>
+<output aria-live="polite"></output>
+</form>
+<div class="table-scroll" role="region" aria-labelledby="cardinal-caption" tabindex="0">
+<table id="cardinal-grid" class="detail">
+<caption id="cardinal-caption">Values and bounds for the spaces in the catalogue</caption>
+<thead><tr><th scope="col">Space</th>{% for k in t.functions %}<th scope="col">{{ cf.function_link(k, true) }}</th>{% endfor %}</tr></thead>
+<tbody>
+{% for sid in site.space_order %}
+<tr data-order="{{ t.comparisons(sid) }}"><th scope="row">{{ cf.space_name(sid) }}</th>
+{% for k,v in t.profiles[sid].values.items() %}<td><a href="{{ root }}{{ site.href('space', sid, 'cardinal-' ~ k) }}">{{ cf.result(sid, k, v) }}</a></td>{% endfor %}</tr>
+{% endfor %}
+</tbody></table>
+</div>
+</section>
+{% endblock %}

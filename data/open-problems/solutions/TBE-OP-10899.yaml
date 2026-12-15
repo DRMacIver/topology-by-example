@@ -1,0 +1,17 @@
+problem_id: TBE-OP-10899
+resolution: proved
+date: '2026-12-15'
+contributor: Deklan Webster
+github: deklanw
+agent: Claude Code
+model: Claude Opus 5.5 / GPT-6.3 Astra
+lean_declaration: TopologyByExample.OpenProblems.Solutions.TbeOp10899.curated100Frontier10899
+notes: >-
+  A rigid finite T₀ space whose fundamental group is infinite abelian with torsion: the finite model
+  realising the profile 18359488 in the project's finite-space catalogue
+  (TopologyByExample.FinitePoset.FixedAbelian.nonzero), whose rigidity bit is set and whose
+  torsion-free fundamental group bit is not. The proof uses no hypothesis beyond ZFC. Not claimed as
+  new. GPT-6.3 Astra wrote an unreviewed natural-language resolution with a decorated face poset of
+  the projective plane; Claude Opus 5.5 repaired it with this rigid finite space of the same kind
+  and formalized it. Separate Claude Opus 5.5 sessions reviewed the Lean.
+points: 20

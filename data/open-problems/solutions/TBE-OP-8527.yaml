@@ -1,0 +1,16 @@
+problem_id: TBE-OP-8527
+resolution: proved
+date: '2026-12-15'
+contributor: Deklan Webster
+github: deklanw
+agent: Claude Code
+model: Claude Opus 5.5 / GPT-6.3 Astra
+lean_declaration: TopologyByExample.OpenProblems.Solutions.TbeOp8527.curated100Frontier8527
+notes: >-
+  A well-order of cardinality the successor of the continuum with the upper set topology. Separated
+  sets in a linear order with this topology cannot both be nonempty, so it is completely normal; any
+  two nonempty open sets meet, so it is ccc; and every base has at least as many members as there
+  are points. The proof uses no hypothesis beyond ZFC. Not claimed as new. GPT-6.3 Astra wrote an
+  unreviewed natural-language resolution; Claude Opus 5.5 formalized it, following Astra's witness.
+  Separate Claude Opus 5.5 sessions reviewed the Lean.
+points: 10

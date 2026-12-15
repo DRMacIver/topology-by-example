@@ -1,0 +1,18 @@
+problem_id: TBE-OP-10165
+resolution: disproved
+date: '2026-12-15'
+contributor: Deklan Webster
+github: deklanw
+agent: Claude Code
+model: Claude Opus 5.5 / GPT-6.3 Astra
+lean_declaration: TopologyByExample.OpenProblems.Solutions.TbeOp10165.not_curated100Frontier10165
+notes: >-
+  Every countably paracompact space with a σ-locally finite base is metacompact. With a base B = ⋃ B
+  n, each B n locally finite, and an open cover 𝒰, let G n be the union of the members of the B k, k
+  ≤ n, that lie inside some member of 𝒰. The countable open cover (G n) has a locally finite open
+  refinement 𝒱; the sets V ∩ b, with V ∈ 𝒱, V ⊆ G N and b a member of some B k, k ≤ N, inside a
+  member of 𝒰, form a point-finite open refinement of 𝒰. No separation axiom is used. The proof uses
+  no hypothesis beyond ZFC. Not claimed as new. GPT-6.3 Astra wrote an unreviewed natural-language
+  resolution; Claude Opus 5.5 formalized it, following Astra's argument. Separate Claude Opus 5.5
+  sessions reviewed the Lean.
+points: 20

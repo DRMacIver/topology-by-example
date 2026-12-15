@@ -134,7 +134,9 @@ conventions for disclosure and is transparent wherever a convention is unclear.
   (`ConsistentWithZFC`, or `H → P` with a certificate for `H`) is a half award (half the rating, rounded down)
   that leaves it open, whatever completes it pays the current rating minus what was paid, and an equivalence
   `P ↔ Q` with another open problem closes the lower-rated one; one file may hold several awards (`awards:`).
-  Owner-issued bonuses live in `data/open-problems/bonuses/`. Regenerate the link check with
+  A model question (catalogue `model_question: consistent_not` or `consistent`, e.g. "does A imply Q?" stated
+  as `A → Q`, answered by a certified countermodel) is closed in full by its named side alone; the opposite
+  side and equivalences are rejected. Owner-issued bonuses live in `data/open-problems/bonuses/`. Regenerate the link check with
   `tools/gen_open_problem_solution_check.py`; its `--orphans` report lists unawarded problems that a
   solution theorem seems to settle, for the owner to credit. Put the Lean
   proof under `lean/TopologyByExample/OpenProblems/Solutions/` — do **not** edit `lean/TopologyByExample.lean`
@@ -161,6 +163,9 @@ conventions for disclosure and is transparent wherever a convention is unclear.
   add one or more new catalogue entries with `"follow_up_to": "<ORIGINAL-ID>"` and fresh Lean `Prop`
   declarations rather than overwriting the original problem (when the intended hypothesis is unclear and
   several distinct variants are clearly interesting, adding a couple of linked follow-up problems is welcome).
+  A formalization bug is fixed in place while the problem has no award; once it has one, keep the statement,
+  say in its `status_notes` that it is a variation of the source's question, and add a follow-up entry with
+  the source's formulation (fresh Lean `Prop`, `"follow_up_to"`, rated on its own merits).
 - Git commits made by an agent carry a `Co-Authored-By` trailer naming that agent, as its tool prescribes.
 
 ## Repository map

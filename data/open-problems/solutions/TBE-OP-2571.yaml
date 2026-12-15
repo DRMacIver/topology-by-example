@@ -1,0 +1,30 @@
+problem_id: TBE-OP-2571
+awards:
+  - resolution: literature_resolution
+    side: consistent
+    date: "2026-12-14"
+    contributor: "David R. MacIver"
+    github: "DRMacIver"
+    agent: "Claude Code"
+    model: "Claude Fable 5.2 / Claude Opus / Claude Sonnet"
+    lean_declaration: "TopologyByExample.OpenProblems.Solutions.WatsonGchAlephOneCwhImpliesCwh.op2571"
+    forcing_declaration: "TopologyByExample.Forcing.diamondStatGchConsistentWithZFC"
+    points: 0
+    points_waived: true
+    notes: >-
+      From the Type B literature closure. Under diamond for stationary systems and GCH (both true in
+      L) Tall's induction (Handbook of Set-Theoretic Topology, Ch. 15, Thm 2.6 with Lemmas 2.7-2.12)
+      makes every first-countable normal T1 space collectionwise Hausdorff, with no use of the
+      aleph_1-collectionwise Hausdorff hypothesis, so the implication of the statement holds
+      trivially there. Shelah (Remarks on lambda-collectionwise Hausdorff spaces, Topology Proc. 2
+      (1977), Theorem 1, printed pp. 583-592) constructs, consistently and in models where GCH
+      fails, a locally compact locally countable normal Moore space that is aleph_1-collectionwise
+      Hausdorff but not aleph_2-collectionwise Hausdorff, which would refute the statement there;
+      that direction is not formalised, and the question under GCH alone (Watson's Problem 8)
+      is not touched, so this is a half award.
+      Main-library theorem:
+      TopologyByExample.FirstCountableCwh.isPointSeparated_of_diamondStat_of_gch
+      (TopologyByExample/Theorems/FirstCountableNormalCwh.lean and
+      FirstCountableNormalCwhSingular.lean); the solution only converts point-separation to the
+      statement's form. The diamond principle with GCH is certified by
+      diamondStatGchConsistentWithZFC.
