@@ -1847,25 +1847,25 @@ theorem factNT2VC4KLYSOY : ¬(TopologicalSpace.SeparableSpace TopologyByExample.
   propLogicBTI3WTX5LYSO _ _ factCEQFIM6KGYUS (fun _ ↦ «conditional_rule.separable-implies-countable-chain-condition» (X := (TopologyByExample.StoneCechUncountable.Space)))
 theorem factMQWKZXCZRCNU : ¬(TopologyByExample.HereditarilySeparableSpace TopologyByExample.StoneCechUncountable.Space) :=
   propLogicHSOW4744KAQM _ _ factNT2VC4KLYSOY (fun _ ↦ «conditional_rule.hereditarily-separable-implies-separable» (X := (TopologyByExample.StoneCechUncountable.Space)))
-theorem factWZEFGIL5NVIF : ¬(SeqCompactSpace TopologyByExample.StoneCechUncountable.Space) :=
-  propLogic7P4VMALEVM6E _ _ _ factRKTKDKRKRW43 factACWH7BKGJE2X (fun _ _ ↦ «conditional_rule.sequentially-discrete-sequentially-compact-implies-finite» (X := (TopologyByExample.StoneCechUncountable.Space)))
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
 theorem factGJWB7Q5BADCO : ¬(∃ o : LinearOrder TopologyByExample.StoneCechUncountable.Space, @OrderTopology TopologyByExample.StoneCechUncountable.Space _ o.toPreorder) := by
-  have h1096 : (∃ o : LinearOrder TopologyByExample.StoneCechUncountable.Space, @OrderTopology TopologyByExample.StoneCechUncountable.Space _ o.toPreorder) → (CountablyCompactSpace TopologyByExample.StoneCechUncountable.Space) → (SeqCompactSpace TopologyByExample.StoneCechUncountable.Space) := by
+  have h1094 : (∃ o : LinearOrder TopologyByExample.StoneCechUncountable.Space, @OrderTopology TopologyByExample.StoneCechUncountable.Space _ o.toPreorder) → (ExtremallyDisconnected TopologyByExample.StoneCechUncountable.Space) → (DiscreteTopology TopologyByExample.StoneCechUncountable.Space) := by
     clear * -
     let X : Type _ := TopologyByExample.StoneCechUncountable.Space
     intro h1 h2
-    let : CountablyCompactSpace TopologyByExample.StoneCechUncountable.Space := h2
+    let : ExtremallyDisconnected TopologyByExample.StoneCechUncountable.Space := h2
     first
-    | exact («conditional_rule.linearly-orderable-countably-compact-implies-sequentially-compact» (X := X) (h1 := h1) : SeqCompactSpace TopologyByExample.StoneCechUncountable.Space)
-    | exact («conditional_rule.linearly-orderable-countably-compact-implies-sequentially-compact» (X := X) (h1 := ⟨inferInstance, h1.choose_spec⟩) : SeqCompactSpace TopologyByExample.StoneCechUncountable.Space)
-  have h1093 : ¬(∃ o : LinearOrder TopologyByExample.StoneCechUncountable.Space, @OrderTopology TopologyByExample.StoneCechUncountable.Space _ o.toPreorder) := propLogicYBXLQPAK6EFF (CountablyCompactSpace TopologyByExample.StoneCechUncountable.Space) (∃ o : LinearOrder TopologyByExample.StoneCechUncountable.Space, @OrderTopology TopologyByExample.StoneCechUncountable.Space _ o.toPreorder) (SeqCompactSpace TopologyByExample.StoneCechUncountable.Space) factOVCSSG4VX3DL factWZEFGIL5NVIF h1096
+    | exact («conditional_rule.linearly-orderable-extremally-disconnected-implies-discrete» (X := X) (h1 := h1) : DiscreteTopology TopologyByExample.StoneCechUncountable.Space)
+    | exact («conditional_rule.linearly-orderable-extremally-disconnected-implies-discrete» (X := X) (h1 := ⟨inferInstance, h1.choose_spec⟩) : DiscreteTopology TopologyByExample.StoneCechUncountable.Space)
+  have h1093 : ¬(∃ o : LinearOrder TopologyByExample.StoneCechUncountable.Space, @OrderTopology TopologyByExample.StoneCechUncountable.Space _ o.toPreorder) := propLogic4Y7JZ2XRXGXJ (DiscreteTopology TopologyByExample.StoneCechUncountable.Space) (ExtremallyDisconnected TopologyByExample.StoneCechUncountable.Space) (∃ o : LinearOrder TopologyByExample.StoneCechUncountable.Space, @OrderTopology TopologyByExample.StoneCechUncountable.Space _ o.toPreorder) fact6SCC2KHDVEPZ fact3XMSGI2VJCYI h1094
   exact h1093
 theorem fact4KNO5KNGZKKL : ¬(TopologicalSpace.MetrizableSpace TopologyByExample.StoneCechUncountable.Space) :=
   propLogic35ABAMOZBBM3 _ _ _ factZBKXOEQZICEU fact5VOQ62F4YPLH (fun _ _ ↦ «conditional_rule.compact-metrizable-implies-dyadic» (X := (TopologyByExample.StoneCechUncountable.Space)))
 theorem factU4H6MKFACPT7 : ¬(PerfectlyNormalSpace TopologyByExample.StoneCechUncountable.Space) :=
   propLogic35ABAMOZBBM3 _ _ _ factOVCSSG4VX3DL factX6PZP6577HQY (fun _ _ ↦ «conditional_rule.countably-compact-perfectly-normal-implies-first-countable» (X := (TopologyByExample.StoneCechUncountable.Space)))
+theorem factWZEFGIL5NVIF : ¬(SeqCompactSpace TopologyByExample.StoneCechUncountable.Space) :=
+  propLogic7P4VMALEVM6E _ _ _ factRKTKDKRKRW43 factACWH7BKGJE2X (fun _ _ ↦ «conditional_rule.sequentially-discrete-sequentially-compact-implies-finite» (X := (TopologyByExample.StoneCechUncountable.Space)))
 theorem factQWF4JM6IN6RB : ¬(TopologyByExample.RadialSpace TopologyByExample.StoneCechUncountable.Space) :=
   propLogicD64B6PB763CN _ _ _ _ factZBKXOEQZICEU factESDLUMQW6EXJ factWZEFGIL5NVIF (fun _ _ _ ↦ «conditional_rule.radial-compact-t2-implies-sequentially-compact» (X := (TopologyByExample.StoneCechUncountable.Space)))
 theorem factCNCB7GYTHDXT : ¬(SequentialSpace TopologyByExample.StoneCechUncountable.Space) :=

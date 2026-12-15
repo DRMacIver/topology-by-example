@@ -11,7 +11,7 @@ public import Mathlib.Topology.Perfect
 /-!
 # Complements of countable sets in Baire spaces without isolated points
 
-* `TopologyByExample.Set.Countable.dense_compl_of_baireSpace`: in a Baire `T₁` space without
+* `TopologyByExample.dense_compl_of_countable_of_baireSpace`: in a Baire `T₁` space without
   isolated points, the complement of a countable set is dense.
 
 This file was written by Claude Fable 5.2 (Anthropic's AI model) working under the direction of
@@ -28,7 +28,7 @@ variable {X : Type*} [TopologicalSpace X]
 
 /-- In a Baire `T₁` space without isolated points, the complement of a countable set is
 dense. -/
-theorem Set.Countable.dense_compl_of_baireSpace [T1Space X] [BaireSpace X] [PerfectSpace X]
+theorem dense_compl_of_countable_of_baireSpace [T1Space X] [BaireSpace X] [PerfectSpace X]
     {D : Set X} (hD : D.Countable) : Dense Dᶜ := by
   have h : Dᶜ = ⋂ d ∈ D, ({d}ᶜ : Set X) := by
     ext x

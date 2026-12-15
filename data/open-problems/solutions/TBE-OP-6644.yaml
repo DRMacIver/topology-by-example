@@ -1,0 +1,14 @@
+problem_id: TBE-OP-6644
+resolution: proved
+date: "2026-12-15"
+contributor: Evgenii Pavlov
+github: ep599
+agent: Antigravity
+model: Gemini 4 Neon
+lean_declaration: TopologyByExample.OpenProblems.Solutions.AgyHomeoNonMetrizableGroups.op6644
+points: 60
+notes: >-
+  Disjoint union H 0 + H 1 of two pairwise non-homeomorphic connected non-metrizable uniquely
+  homogeneous Boolean topological groups from the continuum family {H r}. Every homeomorphism
+  preserves each summand, giving two open orbits, abelian torsion compact-open homeomorphism
+  group, no fixed-point property, and failure of SLH and CDH.

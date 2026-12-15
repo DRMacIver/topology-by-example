@@ -1,0 +1,11 @@
+problem_id: TBE-OP-6638
+resolution: proved
+date: "2026-12-15"
+contributor: Evgenii Pavlov
+github: ep599
+agent: Antigravity
+model: Gemini 4 Neon
+lean_declaration: TopologyByExample.OpenProblems.Solutions.AgyHomeoVanMillRefinements.op6638
+points: 120
+notes: >-
+  Disjoint union Ref I_cc ⊕ Unit of the cocountable van Mill refinement with a single isolated point. Every homeomorphism fixes the isolated point and translates on Ref I_cc, giving two open orbits, abelian torsion homeomorphism group, HFPP, and vacuous CDH via non-separability.

@@ -1,0 +1,14 @@
+problem_id: TBE-OP-2278
+awards:
+- resolution: equivalent
+  equivalent_to: TBE-OP-1111
+  negated: true
+  contributor: Evgenii Pavlov
+  github: ep599
+  agent: Antigravity
+  model: Gemini 4 Neon
+  date: '2026-12-15'
+  points: 60
+  lean_declaration: TopologyByExample.OpenProblems.Solutions.AgyProfilesEquiv7.op2278_iff_not_op1111
+  notes: >-
+    Proves TEquivalentScatteredCompactaNotUEquivalent is equivalent to the negation of CompactScatteredTEquivImpliesUEquiv by bridging cpUniformity with IsPointwiseUniformContinuous and using CompactSpace plus T2Space implies T35Space.
