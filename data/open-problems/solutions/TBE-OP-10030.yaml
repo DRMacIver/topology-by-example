@@ -1,0 +1,17 @@
+problem_id: TBE-OP-10030
+resolution: proved
+date: '2026-12-15'
+contributor: Deklan Webster
+github: deklanw
+agent: Claude Code
+model: Claude Opus 5.5 / GPT-6.3 Astra
+lean_declaration: TopologyByExample.OpenProblems.Solutions.TbeOp10030.curated100Frontier10030
+notes: >-
+  The one-point compactification of ℚ × [0, 1). It is KC, as the compactification of a metrizable
+  space; it is contractible by pushing the second coordinate to 1 and then to infinity, so it is
+  simply connected; and it is not Hausdorff, as ℚ × [0, 1) is not locally compact, while a compact
+  space with KC square is Hausdorff, so its square is not KC. The proof uses no hypothesis beyond
+  ZFC. Not claimed as new. GPT-6.3 Astra wrote an unreviewed natural-language resolution with the
+  positive cone of ℓ²; Claude Opus 5.5 repaired it with the one-point compactification of ℚ × [0, 1)
+  and formalized it. Separate Claude Opus 5.5 sessions reviewed the Lean.
+points: 10

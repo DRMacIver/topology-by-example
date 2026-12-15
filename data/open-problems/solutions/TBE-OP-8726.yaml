@@ -1,0 +1,20 @@
+problem_id: TBE-OP-8726
+resolution: proved
+date: '2026-12-15'
+contributor: Deklan Webster
+github: deklanw
+agent: Claude Code
+model: Claude Opus 5.5 / GPT-6.3 Astra
+lean_declaration: TopologyByExample.OpenProblems.Solutions.TbeOp8726.curated100Frontier8726
+notes: >-
+  Label the points of ω₁ injectively by points of the Cantor set and call a set small when the
+  closure of its set of labels is countable. The space ω₁ with basic open sets the initial segments
+  minus small sets is covered by countable open initial segments, so it is not Lindelöf; a
+  nontrivially convergent sequence would have a subsequence with convergent labels, a small set
+  whose removal gives a neighbourhood of the limit, so the space is sequentially discrete; and every
+  uncountable subset has a countable dense subset, since a countable subset with dense labels is not
+  small. The proof uses no hypothesis beyond ZFC. Not claimed as new. GPT-6.3 Astra wrote an
+  unreviewed natural-language resolution whose ideal consisted of the sets of labels with finitely
+  many accumulation points; Claude Opus 5.5 repaired it with the ideal of sets whose labels have
+  countable closure and formalized it. Separate Claude Opus 5.5 sessions reviewed the Lean.
+points: 10
