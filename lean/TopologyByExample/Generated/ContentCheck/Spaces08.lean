@@ -93,6 +93,7 @@ public import TopologyByExample.Spaces.HighDimDispersionPolishSpace
 public import TopologyByExample.Spaces.IncidenceBases
 public import TopologyByExample.Spaces.IndiscretePair
 public import TopologyByExample.Spaces.KhalimskyFan
+public import TopologyByExample.Spaces.KhalimskyHedgehogOmegaOne
 public import TopologyByExample.Spaces.MichaelLine
 public import TopologyByExample.Spaces.MichaelLineTimesIrrationals
 public import TopologyByExample.Spaces.MillerNyikosBlowUpSpaces
@@ -1217,6 +1218,32 @@ example : Nonempty TopologyByExample.KhalimskyFan :=
     inferInstance
 -- Condition nontrivial of khalimsky-fan
 example : Nontrivial TopologyByExample.KhalimskyFan :=
+    inferInstance
+-- khalimsky-hedgehog-omega-one
+noncomputable example : TopologicalSpace TopologyByExample.KhalimskyHedgehogOmegaOne := inferInstance
+-- khalimsky-hedgehog-omega-one: countable-chain-condition = false
+example : ¬(∀ S : Set (Set TopologyByExample.KhalimskyHedgehogOmegaOne), (∀ s ∈ S, IsOpen s ∧ s.Nonempty) → S.PairwiseDisjoint id → S.Countable) :=
+    TopologyByExample.KhalimskyHedgehogOmegaOne.not_countableChainCondition
+-- khalimsky-hedgehog-omega-one: hereditarily-paracompact = true
+example : TopologyByExample.HereditarilyParacompactSpace TopologyByExample.KhalimskyHedgehogOmegaOne :=
+    TopologyByExample.KhalimskyHedgehogOmegaOne.instHereditarilyParacompactSpace
+-- khalimsky-hedgehog-omega-one: lindelof = false
+example : ¬(LindelofSpace TopologyByExample.KhalimskyHedgehogOmegaOne) :=
+    TopologyByExample.KhalimskyHedgehogOmegaOne.not_lindelofSpace
+-- khalimsky-hedgehog-omega-one: strongly-connected = true
+example : TopologyByExample.StronglyConnectedSpace TopologyByExample.KhalimskyHedgehogOmegaOne :=
+    TopologyByExample.KhalimskyHedgehogOmegaOne.instStronglyConnectedSpace
+-- khalimsky-hedgehog-omega-one: t0 = true
+example : T0Space TopologyByExample.KhalimskyHedgehogOmegaOne :=
+    TopologyByExample.KhalimskyHedgehogOmegaOne.instT0Space
+-- khalimsky-hedgehog-omega-one: t1 = false
+example : ¬(T1Space TopologyByExample.KhalimskyHedgehogOmegaOne) :=
+    TopologyByExample.KhalimskyHedgehogOmegaOne.not_t1Space
+-- Condition nonempty of khalimsky-hedgehog-omega-one
+example : Nonempty TopologyByExample.KhalimskyHedgehogOmegaOne :=
+    inferInstance
+-- Condition nontrivial of khalimsky-hedgehog-omega-one
+example : Nontrivial TopologyByExample.KhalimskyHedgehogOmegaOne :=
     inferInstance
 -- klein-bottle
 noncomputable example : TopologicalSpace TopologyByExample.CWKleinBottle := inferInstance
