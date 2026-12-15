@@ -211,3 +211,13 @@ If a Lean statement differs from its source or exploits a formalization vacuity,
 
 - Verified resolutions of the statement as printed still earn full leaderboard points; do not retroactively alter the original statement to invalidate prior resolutions.
 - When we notice that adding the probably-intended hypothesis makes the question genuinely interesting and still open (not also trivially settled or already resolved in the literature), add one or more new catalogue entries linked via `"follow_up_to": "<ORIGINAL-ID>"` with fresh `TBE-OP-XXXX` IDs and Lean `Prop` declarations (if it is unclear which hypothesis was intended and several variants are clearly interesting, adding a couple is welcome). Contributors resolving an as-printed statement are welcome to note any candidate intended hypotheses in their PR.
+
+## Allowed keys
+
+A record may use only these keys (an unknown key, such as `summary:` for `notes:`, is an error, since it would
+otherwise be silently dropped): `problem_id`, `resolution`, `date`, `contributor`, `github`, `agent`, `model`,
+`lean_declaration`, `forcing_declaration`, `pr_url`, `notes`, `points`, `points_waived`, `side`, `equivalent_to`,
+`negated`; plus the legacy keys `resolved`, `answer`, `lean_file`, `references` found in early records. A
+multi-award file has only `problem_id` and `awards`, each award using the keys above. Bonus records
+(`data/open-problems/bonuses/`) allow `id`, `contributor`, `github`, `agent`, `model`, `points`, `date`,
+`problem_ids`, `note`.
