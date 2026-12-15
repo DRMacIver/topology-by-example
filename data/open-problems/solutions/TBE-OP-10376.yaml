@@ -1,0 +1,18 @@
+problem_id: TBE-OP-10376
+resolution: proved
+date: '2026-12-14'
+contributor: Deklan Webster
+github: deklanw
+agent: Claude Code
+model: Claude Opus 5.5 / GPT-6.3 Astra
+lean_declaration: TopologyByExample.OpenProblems.Solutions.TbeOp10376.curated100Frontier10376
+notes: >-
+  The rationals, topologised so that the nonempty open sets are the complements of the sets compact
+  in the usual topology. Translations are homeomorphisms, so the space is homogeneous; it is
+  compact, hence weakly locally compact; and it is not core-compact: an open set V with 1 ∈ V ⊆ ℚ \
+  {0} has a usually compact complement, so it contains a sequence v_m → 0, and the open sets ℚ \
+  ({0} ∪ {v_m : m ≥ n}) cover ℚ \ {0} while no finitely many of them cover V. The proof uses no
+  hypothesis beyond ZFC. Not claimed as new. GPT-6.3 Astra wrote an unreviewed natural-language
+  resolution; Claude Opus 5.5 formalized it, following Astra's witness. Separate Claude Opus 5.5
+  sessions reviewed the Lean.
+points: 10

@@ -1,0 +1,16 @@
+problem_id: TBE-OP-11151
+resolution: proved
+date: '2026-12-14'
+contributor: Deklan Webster
+github: deklanw
+agent: Claude Code
+model: Claude Opus 5.5 / GPT-6.3 Astra
+lean_declaration: TopologyByExample.OpenProblems.Solutions.TbeOp11151.curated100Frontier11151
+notes: >-
+  The disjoint sum of continuum many Sierpiński spaces. The smallest open neighbourhoods of the
+  points refine every open cover locally finitely in every subspace, so the space is hereditarily
+  paracompact; it is scattered; and removing a countable set leaves a whole connected summand, so
+  there is no countable dispersion set. The proof uses no hypothesis beyond ZFC. Not claimed as new.
+  GPT-6.3 Astra wrote an unreviewed natural-language resolution; Claude Opus 5.5 formalized it,
+  following Astra's witness. Separate Claude Opus 5.5 sessions reviewed the Lean.
+points: 10

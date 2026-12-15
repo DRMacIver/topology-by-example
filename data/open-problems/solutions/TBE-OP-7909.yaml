@@ -1,0 +1,20 @@
+problem_id: TBE-OP-7909
+resolution: proved
+date: '2026-12-14'
+contributor: Deklan Webster
+github: deklanw
+agent: Claude Code
+model: Claude Opus 5.5 / GPT-6.3 Astra
+lean_declaration: TopologyByExample.OpenProblems.Solutions.TbeOp7909.curated100Frontier7909
+notes: >-
+  Call a set of rationals small if its closure in ℝ is countable. Refine the topology of ℚ so that a
+  neighbourhood of q contains the rationals near q outside a small set not containing q, and adjoin
+  an apex whose neighbourhoods contain all rationals outside a small set. The apex is a dispersion
+  point; the range of a subsequence converging in the extended reals is small, so no sequence
+  converges nontrivially; and the whole space and the set of rationals are countable dense sets that
+  no homeomorphism carries onto each other. The proof uses no hypothesis beyond ZFC. Not claimed as
+  new. GPT-6.3 Astra wrote an unreviewed natural-language resolution with a different refinement of
+  the rationals; Claude Opus 5.5 repaired the witness to the one above (the same idea, with small
+  sets defined by countable closure in ℝ) and formalized it. Separate Claude Opus 5.5 sessions
+  reviewed the Lean.
+points: 10
