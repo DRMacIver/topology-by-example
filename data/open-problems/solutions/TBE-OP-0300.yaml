@@ -17,3 +17,4 @@ notes: >-
   Rudin, Proc. Amer. Math. Soc. 119 (1993), 303–307. The argument formalized is a reconstruction and
   was not compared with the proof in the paper. Claude Fable 5.2 wrote the proof and Claude Opus 5.5
   reviewed the mathematics and the Lean independently.
+points: 180

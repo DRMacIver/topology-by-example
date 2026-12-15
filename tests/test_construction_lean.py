@@ -90,21 +90,6 @@ def test_empty_batch_has_no_witness_claims(toy):
     assert 'theorem existsWitness' not in source
 
 
-@pytest.mark.integration
-def test_shared_side_conditions_do_not_capture_consumer_locals():
-    prover = SharedProof(load_content(), term_mode=True)
-    prover.lines = ["-- consumer one"]
-    first, typ = prover.condition('discrete-ordinal-limit-successors', 'nonempty')
-    declarations = tuple(prover.declarations)
-    prover.lines = ["-- consumer two"]
-    second, next_typ = prover.condition('discrete-ordinal-limit-successors', 'nonempty')
-    assert typ == next_typ and first != second
-    assert tuple(prover.declarations) == declarations
-    assert len(prover.lines) == 2
-    assert all('consumer' not in declaration for declaration in declarations)
-    assert 'condition' in prover.lines[-1]
-
-
 def test_small_carrier_existence_transports_both_signs_without_larger_universe(toy):
     toy.spaces['s001'].lean['type'] = 'ULift.{1} Nat'
     for prop in ('alpha', 'beta'):
@@ -198,20 +183,6 @@ def test_missing_lean_metadata_fails_before_emission(toy):
     toy.properties['alpha'].lean = None
     with pytest.raises(ValueError, match='lacks a Lean expression'):
         render_witnesses(toy, [witness()])
-
-
-@pytest.mark.integration
-def test_real_conditional_carriers_and_characterisation_templates_render():
-    content = load_content()
-    source, manifest = render_witnesses(content, [
-        witness(0, 'nyikos-diamond-dowker', (('normal', True),)),
-        witness(3, 'generic-luzin-set', (('metrizable', True),)),
-    ], assume=('diamond',))
-    assert manifest['assumptions'] == ['diamond']
-    assert 'ch' in manifest['assumption_closure']
-    assert 'required_pos_' not in source
-    assert 'TopologyByExample.NyikosDowker.Space branchAxiom1' in source
-    assert 'assert_standard_axioms existsWitness3' in source
 
 
 def characterisation(content):

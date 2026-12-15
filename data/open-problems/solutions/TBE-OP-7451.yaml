@@ -9,3 +9,4 @@ lean_declaration: TopologyByExample.OpenProblems.Solutions.TbeOp6655.Discrete.op
 notes: >-
   Adjoin vertices indexed by the finite subsets of the discrete double power set of the reals.
   The minimal open neighborhoods are regular open, and compact subsets are finite.
+points: 60

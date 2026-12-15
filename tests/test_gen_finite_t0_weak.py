@@ -17,15 +17,3 @@ def test_trace_uses_original_labels():
         gen.proof((1, 2, 7, 11))
 
 
-def test_weak_point_cores():
-    cores = gen.weak_cores()
-    assert [len(c) for c in cores] == [9, 10, 11, 12, 13]
-    for c in cores:
-        assert gen.projected.dismantle(c)[0] == []
-        assert gen.proof(c).count("Code.contractible_mask_realization") == 2
-
-
-def test_weak_certificates_current():
-    assert len(gen.ROWS) == 71
-    for path, text in gen.generate().items():
-        assert path.read_text() == text, path

@@ -10,3 +10,4 @@ notes: >-
   Well-order a set of cardinality above two to the continuum and take the lower sets as
   the open sets. Every nonempty subspace has a least point that is both isolated and
   dense. The specialization order reverses the well-order.
+points: 20

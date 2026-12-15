@@ -24,6 +24,8 @@ Let `X` be a linear order with its order topology.
   connectedness of `[x, y]` standing in for completeness. Consequently a linearly ordered space
   that is meagre in itself is totally separated
   (`TopologyByExample.totallySeparatedSpace_of_isMeagre_univ`).
+  In particular a nonempty connected linearly ordered space is of the second category in itself
+  (`TopologyByExample.not_isMeagre_univ_of_preconnectedSpace`).
 * `TopologyByExample.totallyPathDisconnectedSpace_of_rigidSpace`: a rigid linearly ordered space
   is totally path disconnected. An arc in `X` is a strictly monotone image of the unit interval,
   so it is an order interval `[a, b]`; reparametrising it by `t ↦ t ^ 2` and fixing every other
@@ -33,6 +35,9 @@ These are standard facts about ordered spaces.
 
 This file was written by Claude Fable 5.2 (Anthropic's AI model) working under the direction of
 Deklan Webster.
+The corollary `not_isMeagre_univ_of_preconnectedSpace` was added by Claude Opus 5.5 (Anthropic's
+AI model) working under the direction of David R. MacIver, who reviews it and is responsible for
+it.
 -/
 
 @[expose] public section
@@ -235,6 +240,23 @@ theorem totallySeparatedSpace_of_isMeagre_univ (h : IsMeagre (univ : Set X)) :
     TotallySeparatedSpace X :=
   totallySeparatedSpace_of_forall_not_isPreconnected_Icc fun _ _ hxy hc ↦
     not_isMeagre_univ_of_isPreconnected_Icc hxy hc h
+
+/-- A nonempty connected linearly ordered space is of the second category in itself. If it were
+meagre it would be totally separated, hence a single point, and a point of a one-point space lies
+in no nowhere dense set. -/
+theorem not_isMeagre_univ_of_preconnectedSpace [PreconnectedSpace X] [Nonempty X] :
+    ¬IsMeagre (univ : Set X) := by
+  intro h
+  have := totallySeparatedSpace_of_isMeagre_univ h
+  have := subsingleton_of_preconnected_totallyDisconnected (α := X)
+  obtain ⟨x⟩ := ‹Nonempty X›
+  rw [isMeagre_iff_countable_union_isNowhereDense] at h
+  obtain ⟨S, hS, -, hsub⟩ := h
+  obtain ⟨t, htS, hxt⟩ := mem_sUnion.1 (hsub (mem_univ x))
+  have ht : t = univ := eq_univ_of_forall fun y ↦ Subsingleton.elim x y ▸ hxt
+  have hint : interior (closure t) = ∅ := hS t htS
+  rw [ht, closure_univ, interior_univ] at hint
+  exact (univ_nonempty.ne_empty hint)
 
 /-! ### Arcs and rigidity -/
 

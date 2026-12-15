@@ -13,3 +13,4 @@ notes: >-
   tree. A continuous self-map moving the added point has only one possible old
   point in its image, and that point must be fixed. Countable sets remain
   closed, hence compact sets are finite.
+points: 10

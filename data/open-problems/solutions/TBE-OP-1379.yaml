@@ -10,3 +10,4 @@ notes: >-
   Take the whole half-summable sequence space for the closed convex range and use the compact metric
   obstruction. This specializes Michael, Some problems, Question 3.4 and Remark 3.5, pp. 275–276.
   Claude Opus 5.5 reviewed the Lean proof.
+points: 60

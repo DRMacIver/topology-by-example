@@ -11,3 +11,4 @@ lean_declaration: TopologyByExample.OpenProblems.Solutions.TbeOpContractibleOrde
 lean_file: lean/TopologyByExample/OpenProblems/Solutions/TbeOpContractibleOrder.lean
 notes: >-
   Refuted in ZFC via TopologyByExample.Theorems.ContractibleOrder: every contractible LOTS is metrizable, hence hereditarily paracompact.
+points: 10

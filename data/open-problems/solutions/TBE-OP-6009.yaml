@@ -11,3 +11,4 @@ notes: >-
   sequence of isolated points. Isolated points are dense by scatteredness.
   Two transpositions arbitrarily close to the identity can send a point of
   the compact convergent sequence outside a fixed neighbourhood of its limit.
+points: 20

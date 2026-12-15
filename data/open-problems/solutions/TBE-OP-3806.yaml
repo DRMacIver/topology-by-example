@@ -12,3 +12,4 @@ notes: >-
   homeomorphism fixing the identity to permute coordinates by an order automorphism. The well-order
   has none except the identity. Single-coordinate deviations give the lower bound on weight. Claude
   Opus 5.5 reviewed the Lean proof.
+points: 60
