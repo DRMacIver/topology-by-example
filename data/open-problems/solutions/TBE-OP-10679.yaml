@@ -9,3 +9,4 @@ lean_declaration: TopologyByExample.OpenProblems.Solutions.PerfectNormalSequence
 notes: >-
   A compact subspace of a perfectly normal space is first countable. An infinite compact
   subspace supplies an accumulation point and an injective sequence converging to it.
+points: 10

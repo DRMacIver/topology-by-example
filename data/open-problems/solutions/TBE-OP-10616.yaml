@@ -14,3 +14,4 @@ notes: >-
   point in its image, and that point must be fixed. Countable sets remain
   closed, hence compact sets are finite. Requiring successively greater depth
   gives a sequence of dense open sets with empty intersection.
+points: 10

@@ -6,6 +6,7 @@ Authors: David R. MacIver
 module
 
 public import TopologyByExample.OpenProblems.Definitions
+public import TopologyByExample.Theorems.TopologicalGroupDefinitions
 
 /-!
 # Extended Pure-Topology Definitions for Exhaustive Open-Problem Formalizations
@@ -280,11 +281,8 @@ def IsKappaNarrowGroup (G : Type u) [Group G] [TopologicalSpace G] (κ : Cardina
 /-- A topological group `G` is *`ℝ`-factorizable* (Tkachenko) if every continuous `f : G → ℝ`
 factors as `g ∘ π` for a continuous homomorphism `π : G → H` onto a second-countable Hausdorff
 topological group `H` and continuous `g : H → ℝ`. -/
-def IsRFactorizableGroup (G : Type u) [Group G] [TopologicalSpace G] : Prop :=
-  ∀ f : G → ℝ, Continuous f →
-    ∃ (H : Type u) (_ : Group H) (_ : TopologicalSpace H) (π : G →* H) (g : H → ℝ),
-      IsTopologicalGroup H ∧ T2Space H ∧ SecondCountableTopology H ∧
-      Continuous π ∧ Surjective π ∧ Continuous g ∧ ∀ x : G, f x = g (π x)
+abbrev IsRFactorizableGroup (G : Type u) [Group G] [TopologicalSpace G] : Prop :=
+  RFactorizableGroup G
 
 /-- A topological group `G` is *balanced* (SIN, small invariant neighborhoods) if every
 neighborhood of `1` contains a conjugation-invariant open neighborhood of `1`. -/
@@ -294,10 +292,8 @@ def IsBalancedGroup (G : Type u) [Group G] [TopologicalSpace G] : Prop :=
 
 /-- A Hausdorff topological group `G` is *totally minimal* if every continuous surjective
 homomorphism `G → H` onto a Hausdorff topological group is an open map. -/
-def IsTotallyMinimalGroup (G : Type u) [Group G] [TopologicalSpace G] : Prop :=
-  IsTopologicalGroup G ∧ T2Space G ∧
-    ∀ (H : Type u) [Group H] [TopologicalSpace H] (φ : G →* H),
-      IsTopologicalGroup H → T2Space H → Continuous φ → Surjective φ → IsOpenMap φ
+abbrev IsTotallyMinimalGroup (G : Type u) [Group G] [TopologicalSpace G] : Prop :=
+  TotallyMinimalGroup G
 
 /-- A Hausdorff topological group `G` is *locally minimal* if there is a neighborhood `V` of `1`
 such that no strictly coarser Hausdorff group topology keeps `V` a neighborhood of `1`. -/
@@ -310,10 +306,8 @@ def IsLocallyMinimalGroup (G : Type u) [Group G] [t : TopologicalSpace G] : Prop
 
 /-- A Hausdorff topological group `G` is *Raĭkov-complete* if it is closed in every Hausdorff
 topological group containing it as a topological subgroup. -/
-def IsRaikovCompleteGroup (G : Type u) [Group G] [TopologicalSpace G] : Prop :=
-  IsTopologicalGroup G ∧ T2Space G ∧
-    ∀ (H : Type u) [Group H] [TopologicalSpace H] (φ : G →* H),
-      IsTopologicalGroup H → T2Space H → IsEmbedding (φ : G → H) → IsClosed (range φ)
+abbrev IsRaikovCompleteGroup (G : Type u) [Group G] [TopologicalSpace G] : Prop :=
+  RaikovCompleteGroup G
 
 /-- A topological space `X` is a *Mal'tsev space* if it admits a continuous ternary operation
 `m : X × X × X → X` with `m(x, y, y) = x` and `m(x, x, y) = y`. -/

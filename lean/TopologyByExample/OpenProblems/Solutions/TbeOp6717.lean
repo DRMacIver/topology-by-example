@@ -9,12 +9,15 @@ public import TopologyByExample.OpenProblems.FrontierMined.Curated100Shard01
 public import TopologyByExample.OpenProblems.FrontierMined.Curated100Shard02
 public import TopologyByExample.OpenProblems.FrontierMined.Curated100Shard05
 public import TopologyByExample.OpenProblems.FrontierMined.Curated100Shard08
-public import TopologyByExample.OpenProblems.Solutions.CardinalRowReuse
+public import TopologyByExample.OpenProblems.FrontierMined.CompactHausdorff
+public import TopologyByExample.Axioms.Independence.CardinalCharacteristics
 import TopologyByExample.Spaces.CompactHausdorffBatch2Spaces
 import TopologyByExample.Spaces.CompactHausdorffBatch4Independence
 import TopologyByExample.Theorems.BingMetrization
 import TopologyByExample.Theorems.Category
 import TopologyByExample.Theorems.CompactHausdorffDyadicTheorems
+import TopologyByExample.Theorems.CompactHausdorffTransfers
+import TopologyByExample.Theorems.DyadicCardinalCriteria
 import TopologyByExample.Theorems.FixedMore
 import TopologyByExample.Theorems.OrdinalCardinalities
 import TopologyByExample.Theorems.PerfectCardinality
@@ -55,41 +58,42 @@ theorem iff_row5000 :
     exact ⟨X, t, hd, fun _ ↦ hn inferInstance, hb⟩
 
 /-- A dyadic compactum omitting βℕ can fail complete metrizability exactly when CH fails. -/
-theorem iff6717 : Curated100Frontier6717 ↔ ¬Cardinal.continuum.{0} = Cardinal.aleph 1 :=
-  iff_row5000.trans CardinalRowReuse.iff5000
+theorem iff6717 : Curated100Frontier6717 ↔ ¬Cardinal.continuum.{0} = Cardinal.aleph 1 := by
+  constructor
+  · rintro ⟨X, t, hd, hn, hb⟩ hCH
+    have : CompactSpace X := hd.out.1
+    refine hb (CompactHausdorff.containsBetaNat_of_dyadic_of_ch hCH fun hm ↦ hn ?_)
+    exact isCompletelyMetrizableSpace_of_metrizableSpace_of_weaklyLocallyCompactSpace
+  · intro h
+    have := CantorCubeOmegaOne.dyadicSpace
+    exact ⟨CantorCubeOmegaOne.Space, inferInstance, this,
+      fun _ ↦ CantorCubeOmegaOne.not_metrizableSpace inferInstance,
+      CantorCubeOmegaOne.not_containsBetaNat_of_ne_ch h⟩
 
 /-- Independence of TBE-OP-6717 via the negation of the CH sentence. -/
 def op6717 : IndependentOfZFC Curated100Frontier6717 :=
-  CardinalRowReuse.op5000.congr iff_row5000.symm
-
-private theorem mk_cube : #CantorCubeOmegaOne.Space = (2 : Cardinal.{0}) ^ aleph 1 := by
-  change #(OmegaOne → Bool) = _
-  rw [mk_arrow, lift_id, lift_id, mk_bool, OrdinalCardinalities.omegaOne]
+  chIndependentOfZFC.neg.congr iff6717.symm
 
 private theorem continuum_le_two_pow_aleph_one : continuum.{0} ≤ (2 : Cardinal) ^ aleph 1 := by
   rw [← two_power_aleph0]
   exact power_le_power_left (by norm_num) aleph0_lt_aleph_one.le
 
-private theorem cube_bound {X : Type} [TopologicalSpace X] [DyadicSpace X]
-    (hn : ¬FirstCountableTopology X) : (2 : Cardinal) ^ aleph 1 ≤ #X := by
-  have hm : ¬MetrizableSpace X := fun _ ↦ hn inferInstance
-  obtain ⟨e, he⟩ := CompactHausdorff.dyadic_not_metrizable_contains_cantorCube_omegaOne hm
-  exact mk_cube.ge.trans (mk_le_of_injective he.injective)
-
 /-- Every dyadic space of cardinality less than the continuum is first countable. -/
 theorem op6836 : ¬Curated100Frontier6836 := by
   rintro ⟨X, t, hlt, hd, hn⟩
-  exact hlt.not_ge (continuum_le_two_pow_aleph_one.trans (cube_bound hn))
+  exact hlt.not_ge (continuum_le_two_pow_aleph_one.trans
+    (CompactHausdorff.two_pow_aleph_one_le_mk_of_dyadic hn))
 
 /-- The Cantor cube of weight ℵ₁ attains the lower bound for TBE-OP-6843. -/
 theorem iff6843 :
     Curated100Frontier6843 ↔ (2 : Cardinal.{0}) ^ aleph 1 = continuum := by
   constructor
   · rintro ⟨X, t, hcard, hd, hn⟩
-    exact le_antisymm ((cube_bound hn).trans_eq hcard) continuum_le_two_pow_aleph_one
+    exact le_antisymm ((CompactHausdorff.two_pow_aleph_one_le_mk_of_dyadic hn).trans_eq hcard)
+      continuum_le_two_pow_aleph_one
   · intro h
     have := CantorCubeOmegaOne.dyadicSpace
-    refine ⟨CantorCubeOmegaOne.Space, inferInstance, mk_cube.trans h, this, ?_⟩
+    refine ⟨CantorCubeOmegaOne.Space, inferInstance, CantorCubeOmegaOne.mk_space.trans h, this, ?_⟩
     intro hfc
     exact CantorCubeOmegaOne.not_metrizableSpace CompactHausdorff.dyadic_firstCountable_metrizable
 
@@ -116,12 +120,21 @@ theorem iff6997_row5004 :
     exact hn inferInstance
 
 /-- The sequential compactness question is determined by the splitting number. -/
-theorem iff6997 : Curated100Frontier6997 ↔ ¬CardinalCharacteristics.splittingNumber = aleph 1 :=
-  iff6997_row5004.trans CardinalRowReuse.iff5004
+theorem iff6997 : Curated100Frontier6997 ↔ ¬CardinalCharacteristics.splittingNumber = aleph 1 := by
+  constructor
+  · rintro ⟨X, t, hd, hs, hn⟩ he
+    refine CompactHausdorff.not_seqCompactSpace_of_dyadic_of_splittingNumber_eq he
+      (fun hm ↦ hn (metrizableSpace_iff_sigmaLocallyFiniteBase.mp hm)) hs
+  · intro h
+    have := CantorCubeOmegaOne.dyadicSpace
+    refine ⟨CantorCubeOmegaOne.Space, inferInstance, this,
+      CantorCubeOmegaOne.seqCompactSpace_of_splittingNumber_ne_aleph_one h, fun hb ↦ ?_⟩
+    have := metrizableSpace_iff_sigmaLocallyFiniteBase.mpr hb
+    exact CantorCubeOmegaOne.not_metrizableSpace inferInstance
 
 /-- Independence of TBE-OP-6997 via the negation of the sentence asserting 𝔰 = ℵ₁. -/
 def op6997 : IndependentOfZFC Curated100Frontier6997 :=
-  CardinalRowReuse.op5004.congr iff6997_row5004.symm
+  splittingNumberEqAleph1IndependentOfZFC.neg.congr iff6997.symm
 
 /-- A dyadic compactum of size below the continuum must be sequentially compact. -/
 theorem op7607 : ¬Curated100Frontier7607 := by

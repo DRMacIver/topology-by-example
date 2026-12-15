@@ -1,0 +1,14 @@
+problem_id: TBE-OP-8493
+resolution: proved
+date: '2026-12-14'
+contributor: Evgenii Pavlov
+github: ep599
+agent: Codex
+model: GPT-6
+lean_declaration: TopologyByExample.OpenProblems.Solutions.SharedPeak.op8493
+notes: >-
+  Take countably many minimal points, each below a private maximal point and a
+  shared maximal point. The maximal successors distinguish the order, making
+  the upper-set topology semiregular. In any open refinement of the cover by
+  arms, distinct members are needed to cover the minima and all these members
+  contain the shared point.

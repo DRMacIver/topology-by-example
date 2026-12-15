@@ -328,31 +328,32 @@ open Set Filter Topology Cardinal
 -- Coordinate 287: unique-sequential-limits
 -- Coordinate 288: uniquely-homogeneous
 -- Coordinate 289: urysohn
--- Coordinate 290: w-space
--- Coordinate 291: weak-hausdorff
--- Coordinate 292: weakly-contractible
--- Coordinate 293: weakly-first-countable
--- Coordinate 294: weakly-infinite-dimensional
--- Coordinate 295: weakly-lindelof
--- Coordinate 296: weakly-locally-compact
--- Coordinate 297: weakly-locally-contractible
--- Coordinate 298: weakly-locally-simply-connected
--- Coordinate 299: weight-at-most-c
--- Coordinate 300: well-based
--- Coordinate 301: well-filtered
--- Coordinate 302: zero-dimensional
--- Coordinate 303: zero-set-f-space
--- Coordinate 304: ?nonempty
--- Coordinate 305: ?nontrivial
+-- Coordinate 290: van-douwen-d-space
+-- Coordinate 291: w-space
+-- Coordinate 292: weak-hausdorff
+-- Coordinate 293: weakly-contractible
+-- Coordinate 294: weakly-first-countable
+-- Coordinate 295: weakly-infinite-dimensional
+-- Coordinate 296: weakly-lindelof
+-- Coordinate 297: weakly-locally-compact
+-- Coordinate 298: weakly-locally-contractible
+-- Coordinate 299: weakly-locally-simply-connected
+-- Coordinate 300: weight-at-most-c
+-- Coordinate 301: well-based
+-- Coordinate 302: well-filtered
+-- Coordinate 303: zero-dimensional
+-- Coordinate 304: zero-set-f-space
+-- Coordinate 305: ?nonempty
+-- Coordinate 306: ?nontrivial
 @[expose] section
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
 /-- The topological proposition represented by each coordinate of the full Boolean theory. -/
-def proposition (X : Type u) [TopologicalSpace X] (i : Fin 306) : Prop := TopologyByExample.Generated.StudyTheory.proposition X i
+def proposition (X : Type u) [TopologicalSpace X] (i : Fin 307) : Prop := TopologyByExample.Generated.StudyTheory.proposition X i
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
 /-- The truth values of the full Boolean theory on a topological space. -/
-noncomputable def topologyRow (X : Type u) [TopologicalSpace X] : Row 306 := TopologyByExample.Generated.StudyTheory.topologyRow X
+noncomputable def topologyRow (X : Type u) [TopologicalSpace X] : Row 307 := TopologyByExample.Generated.StudyTheory.topologyRow X
 end
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.

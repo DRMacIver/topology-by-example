@@ -1,0 +1,18 @@
+problem_id: TBE-OP-6086
+resolution: proved
+date: '2026-12-14'
+contributor: Evgenii Pavlov
+github: ep599
+agent: Codex
+model: GPT-6
+lean_declaration: TopologyByExample.OpenProblems.Solutions.Adaptive.op6086
+notes: >-
+  Take the lower Vietoris space of nonempty finite subsets of a countable
+  space with rational heights. Adapt the cover argument of MacIver’s
+  CountableCoreExampleTopology to prove core compactness. Union gives
+  coherence. For each proposed compact neighbourhood of a singleton, choose
+  branch tails whose complements induce an open cover with no finite subcover.
+  Take the sum with the almost disjoint Noetherian space to prevent first
+  countability. Add the Scott chain with a limit as another summand to break
+  the Tᴅ property.
+points: 60

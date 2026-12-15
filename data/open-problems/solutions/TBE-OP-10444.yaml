@@ -9,3 +9,4 @@ lean_declaration: TopologyByExample.OpenProblems.Solutions.PerfectOrder.op10444
 notes: >-
   In a linearly ordered space with all closed sets Gδ, cofinal closed discrete sets at
   gaps yield locally finite open refinements. Every such refinement is point-finite.
+points: 10

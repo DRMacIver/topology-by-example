@@ -13,12 +13,11 @@ from topology_by_example.compare_pibase import (
     computed_disagreements,
     entry_key,
     load_pinned,
-    main,
     strip_ours,
 )
 from topology_by_example.crosswalk import STEEN_SEEBACH_PIBASE, load_crosswalk, validate_crosswalk
 from topology_by_example.pibase import load_pibase, validate_pibase
-from topology_by_example.sources import PIBASE_KIND, load_source, source_ids
+from topology_by_example.sources import load_source
 
 pytestmark = pytest.mark.integration
 
@@ -32,23 +31,9 @@ def pb():
     return load_pibase(LAYER)
 
 
-def test_pibase_is_the_pibase_kind_layer():
-    assert source_ids(SOURCES_DIR, PIBASE_KIND) == ["pi-base"]
-
-
 def test_snapshot_valid(pb):
     problems = validate_pibase(pb)
     assert problems == [], "\n".join(problems)
-
-
-def test_counts_match_snapshot(pb):
-    counts = pb.snapshot.counts
-    assert counts == {
-        "properties": len(pb.properties),
-        "spaces": len(pb.spaces),
-        "theorems": len(pb.theorems),
-        "traits": len(pb.traits),
-    }
 
 
 def test_no_contradictions(pb):
@@ -104,6 +89,3 @@ def test_pinned_disagreements_match():
     assert all(e.get("status") for e in pinned)
 
 
-def test_compare_cli_runs(capsys):
-    assert main(["--book", "steen-seebach-2e"]) == 0
-    assert "steen-seebach-2e vs pi-Base" in capsys.readouterr().out

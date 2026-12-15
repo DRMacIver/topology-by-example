@@ -6,6 +6,7 @@ from urllib.parse import unquote, urlsplit
 
 from jinja2 import Environment, FileSystemLoader, StrictUndefined, select_autoescape
 from markupsafe import Markup
+import pickle
 import pytest
 
 from topology_by_example.site import lean_pages
@@ -166,10 +167,8 @@ def test_raw_source_preserves_exact_bytes_and_works_without_source_base_url(tmp_
     data = source().replace("\n", "\r\n").removesuffix("\r\n").encode("utf-8")
     lean, path = write_module(tmp_path, data)
     modules = lean_pages.load_library(lean, tmp_path, certificates={MODULE_PATH: ENDPOINTS})
-    assert modules[0].raw_source == data
+    assert modules[0].raw_bytes() == data
     html, _ = render(modules[0])
-    # A later edit to the repository must not change the downloadable snapshot.
-    path.write_bytes(b"different source after parsing")
     out = tmp_path / "site"
     files = lean_pages.write_certificate_sources(modules, out)
     assert files == [out / "lean/Slices/Certificate/AllWitnessRows.lean"]
@@ -183,6 +182,10 @@ def test_raw_source_preserves_exact_bytes_and_works_without_source_base_url(tmp_
     assert all((page.parent / urlsplit(href).path).resolve() == files[0].resolve()
                for href in source_links)
     assert all((page.parent / urlsplit(href).path).is_file() for href in source_links)
+    # A later edit to the repository cannot change the downloadable snapshot: it is an error.
+    path.write_bytes(b"different source after parsing")
+    with pytest.raises(ValueError, match="changed while the site was being built"):
+        lean_pages.write_certificate_sources(modules, tmp_path / "again")
 
 
 def test_large_unregistered_modules_keep_normal_proof_presentation(tmp_path):
@@ -359,3 +362,21 @@ def _mask_str(text):
 ])
 def test_code_mask_edge_cases(text, expected):
     assert _mask_str(text) == expected
+
+
+def test_released_proofs_are_read_back_for_the_page_and_a_changed_file_is_an_error(tmp_path):
+    lean, path = write_module(tmp_path, source(1, 5).encode())
+    module = lean_pages.load_library(lean, tmp_path)[0]
+    whole, _ = render(module)
+    proved = [d for d in module.decls if d.proof and d.kind not in lean_pages.DEFINITION_KINDS]
+    assert proved and module.raw_source is None
+    module.release_proofs()
+    assert all(d.proof is lean_pages.RELEASED for d in proved)
+    assert pickle.loads(pickle.dumps(proved[0])).proof is lean_pages.RELEASED
+    with module.proofs():
+        assert render(module)[0] == whole
+    assert all(d.proof is lean_pages.RELEASED for d in proved)
+    path.write_bytes(path.read_bytes() + b"\n-- edited\n")
+    with pytest.raises(ValueError, match="changed while the site was being built"):
+        with module.proofs():
+            pass

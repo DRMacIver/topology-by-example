@@ -11,3 +11,4 @@ notes: >-
   Apply the small tree retractions of TBE-OP-0718. The same face extensions as in TBE-OP-0696 work
   with all nonempty compact sets. The Vietoris topology agrees with the Hausdorff metric topology.
   Claude Opus 5.5 reviewed the Lean proof.
+points: 60
