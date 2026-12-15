@@ -87,6 +87,8 @@ public import TopologyByExample.Spaces.MetricFan
 public import TopologyByExample.Spaces.MillerNyikosBlowUpSpaces
 public import TopologyByExample.Spaces.ModifiedFort
 public import TopologyByExample.Spaces.MultiFan
+public import TopologyByExample.Spaces.NoetherianTests
+public import TopologyByExample.Spaces.OmegaOneTopNoetherian
 public import TopologyByExample.Spaces.OpenNatBernsteinIndiscrete
 public import TopologyByExample.Spaces.OpenNatIndiscreteLoopCube
 public import TopologyByExample.Spaces.OpenProblemFrontierSpaces
@@ -1954,6 +1956,32 @@ example : Nonempty TopologyByExample.OmegaOneTailSierpinskiCircle :=
 -- Condition nontrivial of omega-one-tail-sierpinski-circle
 example : Nontrivial TopologyByExample.OmegaOneTailSierpinskiCircle :=
     TopologyByExample.OmegaOneTailSierpinskiCircle.nontrivial
+-- omega-one-top-noetherian
+noncomputable example : TopologicalSpace TopologyByExample.OmegaOneTopNoetherian := inferInstance
+-- omega-one-top-noetherian: countable-tightness = false
+example : ¬(TopologyByExample.CountablyTightSpace TopologyByExample.OmegaOneTopNoetherian) :=
+    TopologyByExample.OmegaOneTopNoetherian.not_countablyTightSpace
+-- omega-one-top-noetherian: hereditarily-connected = true
+example : TopologyByExample.HereditarilyConnectedSpace TopologyByExample.OmegaOneTopNoetherian :=
+    TopologyByExample.OmegaOneTopNoetherian.hereditarilyConnected
+-- omega-one-top-noetherian: k2-space = false
+example : ¬(CompactlyGeneratedSpace TopologyByExample.OmegaOneTopNoetherian) :=
+    TopologyByExample.OmegaOneTopNoetherian.not_k2
+-- omega-one-top-noetherian: noetherian = true
+example : TopologicalSpace.NoetherianSpace TopologyByExample.OmegaOneTopNoetherian :=
+    inferInstance
+-- omega-one-top-noetherian: p-space = true
+example : TopologyByExample.PSpace TopologyByExample.OmegaOneTopNoetherian :=
+    inferInstance
+-- omega-one-top-noetherian: rigid = true
+example : TopologyByExample.RigidSpace TopologyByExample.OmegaOneTopNoetherian :=
+    inferInstance
+-- Condition nonempty of omega-one-top-noetherian
+example : Nonempty TopologyByExample.OmegaOneTopNoetherian :=
+    inferInstance
+-- Condition nontrivial of omega-one-top-noetherian
+example : Nontrivial TopologyByExample.OmegaOneTopNoetherian :=
+    inferInstance
 -- opc-two-left-ray-omega-one
 noncomputable example : TopologicalSpace (OnePoint (TopologyByExample.LeftRay ⊕ TopologyByExample.LeftRay)) := inferInstance
 -- opc-two-left-ray-omega-one: ultraconnected = true

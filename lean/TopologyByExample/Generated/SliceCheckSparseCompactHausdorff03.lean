@@ -43,6 +43,7 @@ import TopologyByExample.Spaces.LongCircle
 import TopologyByExample.Spaces.MisraPart03
 import TopologyByExample.Spaces.MisraPart04
 import TopologyByExample.Spaces.MisraPart05
+import TopologyByExample.Spaces.NoetherianTests
 import TopologyByExample.Spaces.OmegaOne
 import TopologyByExample.Spaces.OmegaOnePower
 import TopologyByExample.Spaces.RationalSequence

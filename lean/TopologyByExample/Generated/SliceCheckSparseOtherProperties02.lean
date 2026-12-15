@@ -98,6 +98,7 @@ import TopologyByExample.Spaces.MisraPart04
 import TopologyByExample.Spaces.MisraPart05
 import TopologyByExample.Spaces.ModifiedTelophase
 import TopologyByExample.Spaces.NiemytzkiPlane
+import TopologyByExample.Spaces.NoetherianTests
 import TopologyByExample.Spaces.NovakCompleteNormal
 import TopologyByExample.Spaces.NovakPair
 import TopologyByExample.Spaces.NovakProperties

@@ -39,12 +39,14 @@ public import TopologyByExample.Spaces.CWThetaProductsCircle
 public import TopologyByExample.Spaces.CWWild
 public import TopologyByExample.Spaces.CWWildCylinder
 public import TopologyByExample.Spaces.CWWildOrbits
+public import TopologyByExample.Spaces.CofiniteSuspension
 public import TopologyByExample.Spaces.CompactHausdorffBatch10NSVGammaN
 public import TopologyByExample.Spaces.CompactHausdorffBatch4Independence
 public import TopologyByExample.Spaces.CompactHausdorffBatch6SLSpaces
 public import TopologyByExample.Spaces.ConcentricCircles
 public import TopologyByExample.Spaces.ErdosNormTopology
 public import TopologyByExample.Spaces.ErdosProfile
+public import TopologyByExample.Spaces.FewMapsLimits
 public import TopologyByExample.Spaces.GoodDowker
 public import TopologyByExample.Spaces.KnasterKuratowskiFan
 public import TopologyByExample.Spaces.MisraPart02
@@ -133,6 +135,7 @@ public import TopologyByExample.Theorems.CompactnessVariants
 public import TopologyByExample.Theorems.CompleteProperties
 public import TopologyByExample.Theorems.CompletelyMetrizableScatteredCard
 public import TopologyByExample.Theorems.CompletelyMetrizableUnion
+public import TopologyByExample.Theorems.ComponentHomology
 public import TopologyByExample.Theorems.Composants
 public import TopologyByExample.Theorems.CompressedRealMetric
 public import TopologyByExample.Theorems.Connectedness
@@ -626,6 +629,10 @@ example (X : Type u) [TopologicalSpace X] [TopologyByExample.ArcConnectedSpace X
 -- arc-like-fiber-diameter: Equivalent small-fibre conditions for arc-likeness
 noncomputable example := @TopologyByExample.ArcLike.hasIntervalMaps_iff_fiber_diameter
 assert_standard_axioms TopologyByExample.ArcLike.hasIntervalMaps_iff_fiber_diameter
+-- aspherical-finite-torsion-free-pi1-implies-trivial-first-homology: First homology of aspherical spaces with finite torsion-free fundamental groups
+example (X : Type u) [TopologicalSpace X] [TopologyByExample.AsphericalSpace X] [TopologyByExample.FiniteFundamentalGroupSpace X] [TopologyByExample.TorsionFreeFundamentalGroupSpace X] :
+    TopologyByExample.TrivialFirstHomologySpace X :=
+    TopologyByExample.ComponentHomology.trivialFirst
 -- at-most-power-continuum-not-less-implies-equal: If $|X|\leq 2^{\mathfrak c}$ and $|X|\not< 2^{\mathfrak c}$, then $|X|=2^{\mathfrak c}$
 example (X : Type u) [TopologicalSpace X] (h1 : Cardinal.mk X ≤ 2 ^ Cardinal.continuum) (h2 : ¬(Cardinal.mk X < 2 ^ Cardinal.continuum)) :
     Cardinal.mk X = 2 ^ Cardinal.continuum :=
@@ -1750,6 +1757,9 @@ assert_standard_axioms TopologyByExample.DendriteTheory.HasFiniteArcCover.finite
 example (X : Type u) [TopologicalSpace X] [TopologyByExample.FiniteCantorBendixsonRankSpace X] :
     TopologyByExample.ScatteredSpace X :=
     TopologyByExample.scatteredSpace_of_finiteCantorBendixsonRankSpace
+-- finite-generation-of-first-homology-from-fundamental-group: Finite generation of the first homology group from the fundamental group
+noncomputable example := @TopologyByExample.moduleFinite_firstHomology_of_fg_pi1
+assert_standard_axioms TopologyByExample.moduleFinite_firstHomology_of_fg_pi1
 -- finite-implies-alexandrov: Finite spaces are Alexandrov
 example (X : Type u) [TopologicalSpace X] [Finite X] :
     AlexandrovDiscrete X :=
@@ -3481,6 +3491,9 @@ example (X : Type u) [TopologicalSpace X] (h1 : (RegularSpace X ∧ T2Space X) �
 example (X : Type u) [TopologicalSpace X] [SimplyConnectedSpace X] :
     IsEmpty X ∨ SimplyConnectedSpace X :=
     TopologyByExample.uniquePathClass_of_simplyConnectedSpace
+-- simultaneous-ultrafilter-separation: Simultaneous separation from images of a free ultrafilter
+noncomputable example := @TopologyByExample.FewMapsLimits.simultaneous
+assert_standard_axioms TopologyByExample.FewMapsLimits.simultaneous
 -- small-nondiscrete-implies-has-focal-point: A nondiscrete space with at most two points has a focal point
 example (X : Type u) [TopologicalSpace X] (h1 : ¬(3 ≤ Cardinal.mk X)) (h2 : ¬(DiscreteTopology X)) :
     TopologyByExample.HasFocalPoint X :=
@@ -3883,6 +3896,9 @@ example (X : Type u) [TopologicalSpace X] [TotallySeparatedSpace X] :
 -- tower-number-at-most-continuum: The tower number is at most the continuum
 noncomputable example := @TopologyByExample.towerNumber_le_continuum
 assert_standard_axioms TopologyByExample.towerNumber_le_continuum
+-- trivial-positive-homotopy-implies-trivial-positive-homology: Vanishing of positive homology from vanishing of positive homotopy groups
+noncomputable example := @TopologyByExample.ComponentHomology.vanishing
+assert_standard_axioms TopologyByExample.ComponentHomology.vanishing
 -- truncated-bounded-metric: Truncation gives an equivalent bounded metric
 noncomputable example := @TopologyByExample.BoundedMetrics.cappedMetric_spec
 assert_standard_axioms TopologyByExample.BoundedMetrics.cappedMetric_spec

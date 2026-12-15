@@ -93,6 +93,7 @@ public import TopologyByExample.Spaces.MisraPart03
 public import TopologyByExample.Spaces.MisraPart04
 public import TopologyByExample.Spaces.MisraPart05
 public import TopologyByExample.Spaces.NestedInterval
+public import TopologyByExample.Spaces.NoetherianTests
 public import TopologyByExample.Spaces.NovakAccumulation
 public import TopologyByExample.Spaces.NovakCompactSets
 public import TopologyByExample.Spaces.NovakCompleteNormal

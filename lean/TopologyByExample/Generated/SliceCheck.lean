@@ -170,6 +170,7 @@ public import TopologyByExample.Spaces.MisraPart04
 public import TopologyByExample.Spaces.MisraPart05
 public import TopologyByExample.Spaces.Mysior
 public import TopologyByExample.Spaces.MysiorPlane
+public import TopologyByExample.Spaces.NoetherianTests
 public import TopologyByExample.Spaces.NonHausdorffBiconnectedAndDispersion
 public import TopologyByExample.Spaces.NovakNotNormal
 public import TopologyByExample.Spaces.NyikosPart03

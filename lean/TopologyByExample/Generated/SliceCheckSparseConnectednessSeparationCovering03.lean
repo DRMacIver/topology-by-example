@@ -87,6 +87,7 @@ import TopologyByExample.Spaces.MisraPart04
 import TopologyByExample.Spaces.MisraPart05
 import TopologyByExample.Spaces.MixedRay
 import TopologyByExample.Spaces.NaturalsContinuumPower
+import TopologyByExample.Spaces.NoetherianTests
 import TopologyByExample.Spaces.OmegaOne
 import TopologyByExample.Spaces.OmegaOnePower
 import TopologyByExample.Spaces.OpcHewittCondensations

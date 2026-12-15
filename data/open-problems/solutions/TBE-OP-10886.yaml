@@ -1,0 +1,14 @@
+problem_id: TBE-OP-10886
+resolution: proved
+date: '2026-12-15'
+contributor: David R. MacIver
+github: DRMacIver
+agent: Codex
+model: GPT-6
+lean_declaration: TopologyByExample.OpenProblems.Solutions.StoneCechLocal.op10886
+points: 10
+notes: >-
+  Use the same witness as for TBE-OP-10208 and Deklan Webster's proof that it
+  fails countable dense homogeneity. The whole space is a compact open
+  neighbourhood of each point.
+  The space βℕ is locally relatively compact and sequentially discrete but fails CDH.

@@ -122,6 +122,7 @@ public import TopologyByExample.Spaces.SineCurves
 public import TopologyByExample.Spaces.SmallFedorchuk
 public import TopologyByExample.Spaces.SplitIntervalPseudoArc
 public import TopologyByExample.Spaces.StoneCechNaturals
+public import TopologyByExample.Spaces.StoneanPairs
 public import TopologyByExample.Spaces.SwingleProfiles
 public import TopologyByExample.Spaces.Telophase
 public import TopologyByExample.Spaces.ThomasPlank
@@ -162,6 +163,7 @@ public import TopologyByExample.Theorems.ConnectednessExtremes
 public import TopologyByExample.Theorems.CorkscrewMillerMainClosures
 public import TopologyByExample.Theorems.CorkscrewTreeHomeoFixed
 public import TopologyByExample.Theorems.CountableDispersionSet
+public import TopologyByExample.Theorems.CoverGames
 public import TopologyByExample.Theorems.CozeroComplements
 public import TopologyByExample.Theorems.CutMore
 public import TopologyByExample.Theorems.CutPoints
@@ -2534,12 +2536,21 @@ example : CompactSpace (Ultrafilter ℕ) :=
 -- stone-cech-naturals: completely-normal = false
 example : ¬(CompletelyNormalSpace (Ultrafilter ℕ)) :=
     TopologyByExample.StoneCechNaturals.not_completelyNormalSpace
+-- stone-cech-naturals: countable-dense-homogeneous = false
+example : ¬(TopologyByExample.CountableDenseHomogeneousSpace (Ultrafilter ℕ)) :=
+    TopologyByExample.StoneCechNaturals.not_cdh
+-- stone-cech-naturals: countable-homeomorphism-group = false
+example : ¬(TopologyByExample.CountableHomeomorphismGroup (Ultrafilter ℕ)) :=
+    TopologyByExample.StoneCechNaturals.uncountable_homeo
 -- stone-cech-naturals: countable-pi-weight = true
 example : TopologyByExample.CountablePiWeight (Ultrafilter ℕ) :=
     TopologyByExample.CountablePiWeight.stone
 -- stone-cech-naturals: extremally-disconnected = true
 example : ExtremallyDisconnected (Ultrafilter ℕ) :=
     TopologyByExample.StoneCechNaturals.extremallyDisconnected
+-- stone-cech-naturals: finitely-many-orbits = false
+example : ¬(TopologyByExample.FinitelyManyOrbitsSpace (Ultrafilter ℕ)) :=
+    TopologyByExample.StoneCechNaturals.infinite_orbits
 -- stone-cech-naturals: has-isolated-point = true
 example : TopologyByExample.HasIsolatedPoint (Ultrafilter ℕ) :=
     TopologyByExample.IsolatedMore.stone
@@ -2549,6 +2560,9 @@ example : ¬(TopologyByExample.HereditarilyRealcompactSpace (Ultrafilter ℕ)) :
 -- stone-cech-naturals: homeomorphism-fixed-point-property = false
 example : ¬(TopologyByExample.HomeomorphismFixedPointProperty (Ultrafilter ℕ)) :=
     TopologyByExample.HomeoGroups.stoneCechNaturals_not_homeomorphismFixedPointProperty
+-- stone-cech-naturals: rothberger = false
+example : ¬(TopologyByExample.CoverGames.Wins .point .one .sequence (Ultrafilter ℕ)) :=
+    TopologyByExample.StoneCechNaturals.not_rothberger
 -- stone-cech-naturals: scattered = false
 example : ¬(TopologyByExample.ScatteredSpace (Ultrafilter ℕ)) :=
     TopologyByExample.StoneCechNaturals.not_scatteredSpace
@@ -2561,12 +2575,21 @@ example : ¬(SeqCompactSpace (Ultrafilter ℕ)) :=
 -- stone-cech-naturals: t2 = true
 example : T2Space (Ultrafilter ℕ) :=
     inferInstance
+-- stone-cech-naturals: torsion-homeomorphism-group = false
+example : ¬(TopologyByExample.TorsionHomeomorphismGroup (Ultrafilter ℕ)) :=
+    TopologyByExample.StoneCechNaturals.not_torsion
 -- Result stone-cech-naturals/universal-property: Every map from $\mathbb{N}$ to a compact Hausdorff space extends uniquely
 noncomputable example := @TopologyByExample.StoneCechNaturals.existsUnique_continuous_comp_pure_eq
 assert_standard_axioms TopologyByExample.StoneCechNaturals.existsUnique_continuous_comp_pure_eq
 -- Result stone-cech-naturals/discrete-subspace-continuum: A discrete subspace of cardinality $\mathfrak{c}$
 noncomputable example := @TopologyByExample.StoneCechNaturals.exists_discreteTopology_continuum_le_mk
 assert_standard_axioms TopologyByExample.StoneCechNaturals.exists_discreteTopology_continuum_le_mk
+-- Result stone-cech-naturals/homeomorphisms: Extending permutations
+noncomputable example := @TopologyByExample.StoneCechNaturals.bijective_extend
+assert_standard_axioms TopologyByExample.StoneCechNaturals.bijective_extend
+-- Result stone-cech-naturals/homeomorphism-count: Number of homeomorphisms
+noncomputable example := @TopologyByExample.StoneCechNaturals.homeo_card
+assert_standard_axioms TopologyByExample.StoneCechNaturals.homeo_card
 -- Result stone-cech-naturals/cardinality: Cardinality
 noncomputable example := @TopologyByExample.UltrafilterCardinalities.stoneCech
 assert_standard_axioms TopologyByExample.UltrafilterCardinalities.stoneCech

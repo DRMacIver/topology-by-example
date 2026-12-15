@@ -82,6 +82,7 @@ public import TopologyByExample.Spaces.ErdosSigmaCompact
 public import TopologyByExample.Spaces.ErdosSpace
 public import TopologyByExample.Spaces.ErdosStars
 public import TopologyByExample.Spaces.ExtensionCardinality
+public import TopologyByExample.Spaces.FewMapsLimits
 public import TopologyByExample.Spaces.FranklinRajagopalan
 public import TopologyByExample.Spaces.FranklinRajagopalanPower
 public import TopologyByExample.Spaces.FranklinRajagopalanPowerNormal
@@ -179,6 +180,7 @@ public import TopologyByExample.Theorems.ConeIntegers
 public import TopologyByExample.Theorems.Connectedness
 public import TopologyByExample.Theorems.ConnectednessExtremes
 public import TopologyByExample.Theorems.CountableDispersionSet
+public import TopologyByExample.Theorems.CountableEndomorphisms
 public import TopologyByExample.Theorems.CoverGames
 public import TopologyByExample.Theorems.CozeroComplements
 public import TopologyByExample.Theorems.CozeroMore
@@ -301,6 +303,7 @@ public import TopologyByExample.Theorems.ResidualContinuumCardinalities
 public import TopologyByExample.Theorems.ScatteredGaps
 public import TopologyByExample.Theorems.SeparableCompression
 public import TopologyByExample.Theorems.Separation
+public import TopologyByExample.Theorems.SeparationMore
 public import TopologyByExample.Theorems.SeparationQuotient
 public import TopologyByExample.Theorems.SeparationVariants
 public import TopologyByExample.Theorems.SeqCompactProduct
@@ -2121,6 +2124,41 @@ example : Nonempty TopologyByExample.ErdosSpace :=
     inferInstance
 -- Condition nontrivial of erdos-space
 example : Nontrivial TopologyByExample.ErdosSpace :=
+    inferInstance
+-- few-maps-limits
+noncomputable example : TopologicalSpace TopologyByExample.FewMapsLimits.Space := inferInstance
+-- few-maps-limits: connected-quasicomponents = false
+example : ¬(TopologyByExample.ConnectedQuasicomponents TopologyByExample.FewMapsLimits.Space) :=
+    TopologyByExample.FewMapsLimits.not_connectedQuasicomponents
+-- few-maps-limits: countable-endomorphisms = true
+example : TopologyByExample.CountableEndomorphisms TopologyByExample.FewMapsLimits.Space :=
+    TopologyByExample.FewMapsLimits.countableMaps
+-- few-maps-limits: cozero-complemented = false
+example : ¬(TopologyByExample.CozeroComplementedSpace TopologyByExample.FewMapsLimits.Space) :=
+    TopologyByExample.FewMapsLimits.not_cozeroComplemented
+-- few-maps-limits: f-space = false
+example : ¬(TopologyByExample.FSpace TopologyByExample.FewMapsLimits.Space) :=
+    TopologyByExample.FewMapsLimits.not_fSpace
+-- few-maps-limits: has-nontrivial-convergent-sequence = false
+example : ¬(TopologyByExample.HasNontrivialConvergentSequence TopologyByExample.FewMapsLimits.Space) :=
+    TopologyByExample.FewMapsLimits.not_sequence
+-- few-maps-limits: t1 = true
+example : T1Space TopologyByExample.FewMapsLimits.Space :=
+    inferInstance
+-- Result few-maps-limits/blocks: Maps between the hyperconnected blocks
+noncomputable example := @TopologyByExample.FewMapsLimits.classify_blocks
+assert_standard_axioms TopologyByExample.FewMapsLimits.classify_blocks
+-- Result few-maps-limits/thin: Infinite closed subsets
+noncomputable example := @TopologyByExample.FewMapsLimits.thin
+assert_standard_axioms TopologyByExample.FewMapsLimits.thin
+-- Result few-maps-limits/cozero: Unions of positive blocks are cozero sets
+noncomputable example := @TopologyByExample.FewMapsLimits.cozero_part
+assert_standard_axioms TopologyByExample.FewMapsLimits.cozero_part
+-- Condition nonempty of few-maps-limits
+example : Nonempty TopologyByExample.FewMapsLimits.Space :=
+    inferInstance
+-- Condition nontrivial of few-maps-limits
+example : Nontrivial TopologyByExample.FewMapsLimits.Space :=
     inferInstance
 -- finite-erdos-star
 noncomputable example : TopologicalSpace TopologyByExample.FiniteErdosStar.Space := inferInstance

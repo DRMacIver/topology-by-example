@@ -113,6 +113,7 @@ import TopologyByExample.Spaces.MisraPart05
 import TopologyByExample.Spaces.ModifiedFort
 import TopologyByExample.Spaces.NestedRectangles
 import TopologyByExample.Spaces.NiemytzkiPlane
+import TopologyByExample.Spaces.NoetherianTests
 import TopologyByExample.Spaces.NovakCompleteNormal
 import TopologyByExample.Spaces.NovakPair
 import TopologyByExample.Spaces.NovakProperties

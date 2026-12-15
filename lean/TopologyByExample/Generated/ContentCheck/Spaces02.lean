@@ -48,6 +48,7 @@ public import TopologyByExample.Spaces.ClosureComplementClosure
 public import TopologyByExample.Spaces.ClosureComplementOriginal
 public import TopologyByExample.Spaces.CoarseSeparation
 public import TopologyByExample.Spaces.CofiniteNat
+public import TopologyByExample.Spaces.CofiniteSuspension
 public import TopologyByExample.Spaces.CollapsedBernstein
 public import TopologyByExample.Spaces.CompactHausdorffBatch4Independence
 public import TopologyByExample.Spaces.CompactHausdorffBatch6Efimov
@@ -1055,6 +1056,41 @@ example : ¬(TopologyByExample.TotallyPathDisconnectedSpace TopologyByExample.Cl
 -- Condition nonempty of closure-fourteen-set-example
 example : Nonempty TopologyByExample.ClosureComplementSubsets.ClosureSpace :=
     TopologyByExample.ClosureComplementSubsets.nonempty_closure
+-- cofinite-suspension
+noncomputable example : TopologicalSpace TopologyByExample.CofiniteSuspension.Space := inferInstance
+-- cofinite-suspension: countable = true
+example : Countable TopologyByExample.CofiniteSuspension.Space :=
+    inferInstance
+-- cofinite-suspension: finite = false
+example : ¬(Finite TopologyByExample.CofiniteSuspension.Space) :=
+    TopologyByExample.CofiniteSuspension.notFinite
+-- cofinite-suspension: finitely-generated-fundamental-group = false
+example : ¬(TopologyByExample.FinitelyGeneratedFundamentalGroupSpace TopologyByExample.CofiniteSuspension.Space) :=
+    TopologyByExample.CofiniteSuspension.not_fg_pi1
+-- cofinite-suspension: finitely-generated-homology = false
+example : ¬(TopologyByExample.FinitelyGeneratedHomologySpace TopologyByExample.CofiniteSuspension.Space) :=
+    TopologyByExample.CofiniteSuspension.not_fg_homology
+-- cofinite-suspension: hyperconnected = true
+example : PreirreducibleSpace TopologyByExample.CofiniteSuspension.Space :=
+    TopologyByExample.CofiniteSuspension.hyperconnected
+-- cofinite-suspension: noetherian = true
+example : TopologicalSpace.NoetherianSpace TopologyByExample.CofiniteSuspension.Space :=
+    TopologyByExample.CofiniteSuspension.noetherian
+-- cofinite-suspension: path-connected = true
+example : TopologyByExample.PathPreconnectedSpace TopologyByExample.CofiniteSuspension.Space :=
+    TopologyByExample.CofiniteSuspension.pathConnected
+-- cofinite-suspension: trivial-first-homology = false
+example : ¬(TopologyByExample.TrivialFirstHomologySpace TopologyByExample.CofiniteSuspension.Space) :=
+    TopologyByExample.CofiniteSuspension.not_trivial
+-- Result cofinite-suspension/first-homology: Infinitely generated first homology
+noncomputable example := @TopologyByExample.CofiniteSuspension.not_moduleFinite
+assert_standard_axioms TopologyByExample.CofiniteSuspension.not_moduleFinite
+-- Condition nonempty of cofinite-suspension
+example : Nonempty TopologyByExample.CofiniteSuspension.Space :=
+    inferInstance
+-- Condition nontrivial of cofinite-suspension
+example : Nontrivial TopologyByExample.CofiniteSuspension.Space :=
+    inferInstance
 -- collapsed-bernstein-set
 noncomputable example : TopologicalSpace TopologyByExample.CollapsedBernstein.Space := inferInstance
 -- collapsed-bernstein-set: compact = false

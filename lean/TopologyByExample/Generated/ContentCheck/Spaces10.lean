@@ -79,6 +79,7 @@ public import TopologyByExample.Spaces.DomainTheorySpaces
 public import TopologyByExample.Spaces.DuplicateBranchSpace
 public import TopologyByExample.Spaces.ErdosStars
 public import TopologyByExample.Spaces.FiniteNonabelian
+public import TopologyByExample.Spaces.FiniteSupportScott
 public import TopologyByExample.Spaces.FortissimoCardinalities
 public import TopologyByExample.Spaces.GapGrid
 public import TopologyByExample.Spaces.Gustin
@@ -206,6 +207,7 @@ public import TopologyByExample.Theorems.FixedPlanes
 public import TopologyByExample.Theorems.FortSpaces
 public import TopologyByExample.Theorems.FortissimoSpaces
 public import TopologyByExample.Theorems.FullNormality
+public import TopologyByExample.Theorems.GenericPoints
 public import TopologyByExample.Theorems.GridProperties
 public import TopologyByExample.Theorems.HarmonicSequenceIllustrations
 public import TopologyByExample.Theorems.HasClosedPoint
@@ -1748,6 +1750,29 @@ example : Nonempty TopologyByExample.FigureEightSpectrum.Space :=
     inferInstance
 -- Condition nontrivial of figure-eight-spectrum
 example : Nontrivial TopologyByExample.FigureEightSpectrum.Space :=
+    inferInstance
+-- finite-support-scott
+noncomputable example : TopologicalSpace TopologyByExample.FiniteSupportScott.Space := inferInstance
+-- finite-support-scott: b-space = true
+example : TopologyByExample.BSpace TopologyByExample.FiniteSupportScott.Space :=
+    TopologyByExample.FiniteSupportScott.bSpace
+-- finite-support-scott: has-focal-point = true
+example : TopologyByExample.HasFocalPoint TopologyByExample.FiniteSupportScott.Space :=
+    TopologyByExample.FiniteSupportScott.focal
+-- finite-support-scott: k2-space = false
+example : ¬(CompactlyGeneratedSpace TopologyByExample.FiniteSupportScott.Space) :=
+    TopologyByExample.FiniteSupportScott.not_k2
+-- finite-support-scott: scott = true
+example : TopologyByExample.ScottTopologySpace TopologyByExample.FiniteSupportScott.Space :=
+    TopologyByExample.FiniteSupportScott.scott
+-- Result finite-support-scott/order: The specialisation order
+noncomputable example := @TopologyByExample.FiniteSupportScott.specialization
+assert_standard_axioms TopologyByExample.FiniteSupportScott.specialization
+-- Condition nonempty of finite-support-scott
+example : Nonempty TopologyByExample.FiniteSupportScott.Space :=
+    inferInstance
+-- Condition nontrivial of finite-support-scott
+example : Nontrivial TopologyByExample.FiniteSupportScott.Space :=
     inferInstance
 -- gustin-sequence-space
 noncomputable example : TopologicalSpace TopologyByExample.Gustin := inferInstance

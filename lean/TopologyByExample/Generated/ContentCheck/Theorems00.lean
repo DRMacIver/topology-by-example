@@ -161,6 +161,7 @@ public import TopologyByExample.Theorems.CountableScottSobriety
 public import TopologyByExample.Theorems.CountableSpread
 public import TopologyByExample.Theorems.CountablyCompactRegular
 public import TopologyByExample.Theorems.CountablyMetacompactProducts
+public import TopologyByExample.Theorems.CoverBounds
 public import TopologyByExample.Theorems.CoverGames
 public import TopologyByExample.Theorems.CoverPairs
 public import TopologyByExample.Theorems.CozeroComplements
@@ -671,6 +672,10 @@ example (X : Type u) [TopologicalSpace X] [TopologyByExample.ArtinianSpace X] [T
 example (X : Type u) [TopologicalSpace X] [TopologyByExample.ArtinianSpace X] :
     AlexandrovDiscrete X :=
     TopologyByExample.ArtinianSpace.alexandrov
+-- artinian-implies-finite-dimensional: Artinian spaces are finite-dimensional
+example (X : Type u) [TopologicalSpace X] [TopologyByExample.ArtinianSpace X] :
+    TopologyByExample.FiniteDimensionalSpace X :=
+    TopologyByExample.ArtinianSpace.finiteDimensional
 -- attached-lines-contains-beta-nat: Attaching lines preserves copies of βℕ
 example (X : Type u) [TopologicalSpace X] [TopologyByExample.ContainsBetaNat X] :
     TopologyByExample.ContainsBetaNat (TopologyByExample.AttachedLines X) :=
@@ -2164,6 +2169,10 @@ example (X : Type u) [TopologicalSpace X] [TopologyByExample.HomogeneousSpace X]
 example (X : Type u) [TopologicalSpace X] [TopologyByExample.HomogeneousSpace X] [SigmaCompactSpace X] [T2Space X] [BaireSpace X] :
     LocallyCompactSpace X :=
     TopologyByExample.PolishSpaces.homogeneous_sigmaCompact_t2_baire_locallyCompact
+-- hyperconnected-finite-dimensional-implies-countable-extent: Finite-dimensional hyperconnected spaces have countable extent
+example (X : Type u) [TopologicalSpace X] [PreirreducibleSpace X] [TopologyByExample.FiniteDimensionalSpace X] :
+    ∀ s : Set X, ¬ s.Countable → ∃ x, AccPt x (𝓟 s) :=
+    TopologyByExample.countableExtent_of_preirreducible_finiteDimensional
 -- hyperconnected-has-countable-dispersion-set-implies-separable: Hyperconnected spaces with a countable dispersion set are separable
 example (X : Type u) [TopologicalSpace X] [PreirreducibleSpace X] [TopologyByExample.HasCountableDispersionSet X] :
     TopologicalSpace.SeparableSpace X :=

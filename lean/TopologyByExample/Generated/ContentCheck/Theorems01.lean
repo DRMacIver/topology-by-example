@@ -177,6 +177,7 @@ public import TopologyByExample.Theorems.CompleteProperties
 public import TopologyByExample.Theorems.CompletelyMetrizableUnion
 public import TopologyByExample.Theorems.CompletelyNormalCoherent
 public import TopologyByExample.Theorems.CompletelyNormalConnectedScattered
+public import TopologyByExample.Theorems.ComponentHomology
 public import TopologyByExample.Theorems.Composants
 public import TopologyByExample.Theorems.ConnectedCardinality
 public import TopologyByExample.Theorems.Connectedness
@@ -351,6 +352,7 @@ public import TopologyByExample.Theorems.OrderedBound
 public import TopologyByExample.Theorems.OrderedDimension
 public import TopologyByExample.Theorems.OrderedOrbitCounts
 public import TopologyByExample.Theorems.OrdinalExamples
+public import TopologyByExample.Theorems.PSpaceAnticompact
 public import TopologyByExample.Theorems.PSpaces
 public import TopologyByExample.Theorems.PSpacesPermanence
 public import TopologyByExample.Theorems.PairDensity
@@ -715,6 +717,17 @@ example (X : Type u) [TopologicalSpace X] [TopologyByExample.ArtinianSpace X] :
 example (X : Type u) [TopologicalSpace X] [TopologyByExample.ArtinianSpace X] [T1Space X] :
     Finite X :=
     TopologyByExample.ArtinianSpace.finite
+-- aspherical-finite-torsion-free-pi1-finitely-generated-homology: Finite generation of homology for aspherical spaces with finite torsion-free fundamental groups
+noncomputable example := @TopologyByExample.ComponentHomology.fg_iff
+assert_standard_axioms TopologyByExample.ComponentHomology.fg_iff
+-- aspherical-finite-torsion-free-pi1-implies-not-euler-characteristic-zero: Nonvanishing Euler characteristic for aspherical spaces with finite torsion-free fundamental groups
+example (X : Type u) [TopologicalSpace X] [TopologyByExample.AsphericalSpace X] [TopologyByExample.FiniteFundamentalGroupSpace X] [TopologyByExample.TorsionFreeFundamentalGroupSpace X] [Nonempty X] :
+    ¬(TopologyByExample.EulerCharacteristicZeroSpace X) :=
+    TopologyByExample.ComponentHomology.not_euler
+-- aspherical-finite-torsion-free-pi1-implies-torsion-free-homology: Aspherical spaces with finite torsion-free fundamental groups have torsion-free homology
+example (X : Type u) [TopologicalSpace X] [TopologyByExample.AsphericalSpace X] [TopologyByExample.FiniteFundamentalGroupSpace X] [TopologyByExample.TorsionFreeFundamentalGroupSpace X] :
+    TopologyByExample.TorsionFreeHomologySpace X :=
+    TopologyByExample.ComponentHomology.torsionFree
 -- at-least-four-points-implies-at-least-three-points: Four distinct points suffice for three
 example (X : Type u) [TopologicalSpace X] (h1 : 4 ≤ Cardinal.mk X) :
     3 ≤ Cardinal.mk X :=

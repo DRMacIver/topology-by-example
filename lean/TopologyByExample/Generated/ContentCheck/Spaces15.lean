@@ -84,6 +84,7 @@ public import TopologyByExample.Spaces.ManyChainsTop.Basic
 public import TopologyByExample.Spaces.MisraPart03
 public import TopologyByExample.Spaces.MisraPart04
 public import TopologyByExample.Spaces.MisraPart05
+public import TopologyByExample.Spaces.NoetherianTests
 public import TopologyByExample.Spaces.NovakCompleteNormal
 public import TopologyByExample.Spaces.NovakPair
 public import TopologyByExample.Spaces.NovakProperties
@@ -114,6 +115,8 @@ public import TopologyByExample.Spaces.RudinManifold
 public import TopologyByExample.Spaces.RudinManifoldTopology
 public import TopologyByExample.Spaces.SplitIntervalPseudoArc
 public import TopologyByExample.Spaces.StarMetrization
+public import TopologyByExample.Spaces.StoneCechNaturals
+public import TopologyByExample.Spaces.StoneanPairs
 public import TopologyByExample.Spaces.SuslinCantorCone
 public import TopologyByExample.Spaces.T1NonLocallyConnectedBiconnected
 public import TopologyByExample.Spaces.Telophase
@@ -2366,6 +2369,26 @@ example : Nonempty TopologyByExample.RudinManifold.Space :=
 -- Condition nontrivial of rudin-manifold
 example : Nontrivial TopologyByExample.RudinManifold.Space :=
     inferInstance
+-- stone-cech-two-to-c
+noncomputable example : TopologicalSpace (Ultrafilter (Set ℝ)) := inferInstance
+-- stone-cech-two-to-c: compact = true
+example : CompactSpace (Ultrafilter (Set ℝ)) :=
+    inferInstance
+-- stone-cech-two-to-c: density-at-most-c = false
+example : ¬(TopologyByExample.Cardinals.density (Ultrafilter (Set ℝ)) ≤ Cardinal.continuum) :=
+    TopologyByExample.StoneCechNaturals.large_density
+-- stone-cech-two-to-c: extremally-disconnected = true
+example : ExtremallyDisconnected (Ultrafilter (Set ℝ)) :=
+    TopologyByExample.extremallyDisconnected_ultrafilter (Set ℝ)
+-- stone-cech-two-to-c: t2 = true
+example : T2Space (Ultrafilter (Set ℝ)) :=
+    inferInstance
+-- Condition nonempty of stone-cech-two-to-c
+example : Nonempty (Ultrafilter (Set ℝ)) :=
+    inferInstance
+-- Condition nontrivial of stone-cech-two-to-c
+example : Nontrivial (Ultrafilter (Set ℝ)) :=
+    TopologyByExample.StoneCechNaturals.large_nontrivial
 -- three-real-lines
 noncomputable example : TopologicalSpace ((ℝ ⊕ ℝ) ⊕ ℝ) := inferInstance
 -- Result three-real-lines/complement-closed-interior: Complementing the closed interior also gives three real lines

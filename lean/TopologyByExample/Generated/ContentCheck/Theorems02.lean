@@ -41,6 +41,7 @@ public import TopologyByExample.Operators.Wedge
 public import TopologyByExample.Operators.WedgeBlowUpCovering
 public import TopologyByExample.Operators.WedgeDomain
 public import TopologyByExample.Spaces.CocountableBouquet
+public import TopologyByExample.Spaces.CofiniteSuspension
 public import TopologyByExample.Spaces.ColumnLimitProfile
 public import TopologyByExample.Spaces.CompactHausdorffBatch13SuslinNSV
 public import TopologyByExample.Spaces.ConcentricCircles
@@ -401,6 +402,7 @@ public import TopologyByExample.Theorems.SmallClasses
 public import TopologyByExample.Theorems.SmallTranslations
 public import TopologyByExample.Theorems.SpecializationContractions
 public import TopologyByExample.Theorems.SpecializationPairs
+public import TopologyByExample.Theorems.SpectralPairs
 public import TopologyByExample.Theorems.StoneCechButterflyCH
 public import TopologyByExample.Theorems.StoneCechConstruction
 public import TopologyByExample.Theorems.StoneCechUniversal
@@ -1152,6 +1154,10 @@ example (X : Type u) [TopologicalSpace X] [TopologyByExample.CollectionwiseHausd
 example (X : Type u) [TopologicalSpace X] [TopologyByExample.CollectionwiseNormalSpace X] :
     NormalSpace X :=
     inferInstance
+-- compact-coherent-compact-open-basis-implies-connected-quasicomponents: Connected quasicomponents from compact open neighbourhoods
+example (X : Type u) [TopologicalSpace X] [CompactSpace X] [TopologyByExample.CoherentSpace X] [PrespectralSpace X] :
+    TopologyByExample.ConnectedQuasicomponents X :=
+    TopologyByExample.ConnectedQuasicomponents.of_coherent
 -- compact-embeddable-in-real-line-cdh-implies-zero-dim: Compact countable dense homogeneous subspaces of the real line are zero-dimensional
 example (X : Type u) [TopologicalSpace X] [CompactSpace X] [TopologyByExample.EmbeddableInRealLine X] [TopologyByExample.CountableDenseHomogeneousSpace X] :
     ZeroDimensionalSpace X :=
@@ -2325,6 +2331,9 @@ example (X : Type u) [TopologicalSpace X] :
 example (X : Type u) [TopologicalSpace X] :
     ((TopologyByExample.HasClosedPoint X) → (RegularSpace X) → (RegularSpace (TopologyByExample.IndiscreteTailBlowUp X))) ∧ ((TopologyByExample.HasClosedPoint X) → (RegularSpace (TopologyByExample.IndiscreteTailBlowUp X)) → (RegularSpace X)) :=
     ⟨fun hX h1 ↦ by let := hX; exact TopologyByExample.IndiscreteTailBlowUp.regularSpace_iff.mpr h1, fun hX h ↦ by let := hX; exact TopologyByExample.IndiscreteTailBlowUp.regularSpace_iff.mp h⟩
+-- infinitely-many-path-components-in-overlap: Infinitely many path components in an overlap obstruct finite generation of first homology
+noncomputable example := @TopologyByExample.not_moduleFinite_firstHomology_of_infinite_inter
+assert_standard_axioms TopologyByExample.not_moduleFinite_firstHomology_of_infinite_inter
 -- injective-continuous-scattered: A space mapping injectively and continuously into a scattered space is scattered
 noncomputable example := @TopologyByExample.ScatteredSpace.of_injective
 assert_standard_axioms TopologyByExample.ScatteredSpace.of_injective
@@ -3823,6 +3832,10 @@ example (X : Type u) [TopologicalSpace X] [TopologyByExample.SoberSpace X] :
 example (X : Type u) [TopologicalSpace X] [SpectralSpace X] :
     PrespectralSpace X :=
     TopologyByExample.Spectral.prespectral
+-- spectral-implies-k2-space: Spectral spaces are compactly generated
+example (X : Type u) [TopologicalSpace X] [SpectralSpace X] :
+    CompactlyGeneratedSpace X :=
+    TopologyByExample.Spectral.k2
 -- spectral-implies-sober: Spectral spaces are sober
 example (X : Type u) [TopologicalSpace X] [SpectralSpace X] :
     TopologyByExample.SoberSpace X :=
