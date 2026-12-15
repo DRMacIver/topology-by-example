@@ -172,6 +172,7 @@ public import TopologyByExample.Theorems.CoverGames
 public import TopologyByExample.Theorems.CozeroComplements
 public import TopologyByExample.Theorems.CozeroMore
 public import TopologyByExample.Theorems.CutMore
+public import TopologyByExample.Theorems.CutPointExamples
 public import TopologyByExample.Theorems.CutPoints
 public import TopologyByExample.Theorems.DenseFilterExpansion
 public import TopologyByExample.Theorems.DenseTraceBiconnected
@@ -593,6 +594,14 @@ noncomputable example : TopologicalSpace ((Circle × TopologyByExample.RealProje
 -- circle-rp2-cylinder: homogeneous = false
 example : ¬(TopologyByExample.HomogeneousSpace ((Circle × TopologyByExample.RealProjectivePlane) × unitInterval)) :=
     TopologyByExample.Cylinders.realProjectivePlaneCircle
+-- circle-with-attached-lines
+noncomputable example : TopologicalSpace (TopologyByExample.AttachedLines Circle) := inferInstance
+-- Condition nonempty of circle-with-attached-lines
+example : Nonempty (TopologyByExample.AttachedLines Circle) :=
+    inferInstance
+-- Condition nontrivial of circle-with-attached-lines
+example : Nontrivial (TopologyByExample.AttachedLines Circle) :=
+    inferInstance
 -- closed-long-ray
 noncomputable example : TopologicalSpace (OnePoint TopologyByExample.LongRay) := inferInstance
 -- closed-long-ray: cozero-complemented = true

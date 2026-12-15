@@ -948,6 +948,7 @@ public import TopologyByExample.Theorems.AlexandroffMetacompact
 public import TopologyByExample.Theorems.AlexandrovSpaces
 public import TopologyByExample.Theorems.AlmostDisjointFamily
 public import TopologyByExample.Theorems.AlmostDisjointnessPrinciples
+public import TopologyByExample.Theorems.AlphaPairs
 public import TopologyByExample.Theorems.AlternatingReciprocals
 public import TopologyByExample.Theorems.AntiSequential
 public import TopologyByExample.Theorems.AnticompactCoherent
@@ -1342,6 +1343,7 @@ public import TopologyByExample.Theorems.CrookedWalkRealization
 public import TopologyByExample.Theorems.CrookedWalks
 public import TopologyByExample.Theorems.CuratedHundredResolutions
 public import TopologyByExample.Theorems.DeLaVega
+public import TopologyByExample.Theorems.CutPointExamples
 public import TopologyByExample.Theorems.DeLaVega.ClosingOff
 public import TopologyByExample.Theorems.DeLaVega.GdeltaDensity
 public import TopologyByExample.Theorems.DeLaVega.Pseudobase
@@ -1529,6 +1531,7 @@ public import TopologyByExample.Theorems.InverseLimitConjugacy
 public import TopologyByExample.Theorems.IrrationalSlopeBiconnected
 public import TopologyByExample.Theorems.IsolatedComposition
 public import TopologyByExample.Theorems.IsolatedPointHomeoGroups
+public import TopologyByExample.Theorems.K3Pairs
 public import TopologyByExample.Theorems.KCSquare
 public import TopologyByExample.Theorems.KCSquareAttachments
 public import TopologyByExample.Theorems.KCSquareBridge

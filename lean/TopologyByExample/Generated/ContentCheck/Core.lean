@@ -91,6 +91,7 @@ public import TopologyByExample.Theorems.CountableSpread
 public import TopologyByExample.Theorems.CountablyInfinite
 public import TopologyByExample.Theorems.CoverGames
 public import TopologyByExample.Theorems.CozeroComplements
+public import TopologyByExample.Theorems.CutPointExamples
 public import TopologyByExample.Theorems.CutPoints
 public import TopologyByExample.Theorems.DenseFilterExpansion
 public import TopologyByExample.Theorems.Develop
@@ -3011,6 +3012,10 @@ example (X : Type u) [TopologicalSpace X] :
 -- alexandroff-duplicate
 example (X : Type u) [TopologicalSpace X] :
     TopologicalSpace (TopologyByExample.AlexandroffDuplicate X) :=
+    inferInstance
+-- attached-lines
+example (X : Type u) [TopologicalSpace X] :
+    TopologicalSpace (TopologyByExample.AttachedLines X) :=
     inferInstance
 -- closed-extension
 example (X : Type u) [TopologicalSpace X] :

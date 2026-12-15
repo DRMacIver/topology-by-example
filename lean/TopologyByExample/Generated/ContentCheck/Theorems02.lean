@@ -63,6 +63,7 @@ public import TopologyByExample.Theorems.AbelianOrbitFinite
 public import TopologyByExample.Theorems.AbelianSummands
 public import TopologyByExample.Theorems.AlexandrovSpaces
 public import TopologyByExample.Theorems.AlmostDisjointnessPrinciples
+public import TopologyByExample.Theorems.AlphaPairs
 public import TopologyByExample.Theorems.AlphaProperties
 public import TopologyByExample.Theorems.AntiSequential
 public import TopologyByExample.Theorems.ArcConnectedness
@@ -168,6 +169,7 @@ public import TopologyByExample.Theorems.CuratedPruningPass1
 public import TopologyByExample.Theorems.CuratedPruningPass2
 public import TopologyByExample.Theorems.CuratedPruningPass3
 public import TopologyByExample.Theorems.CutMore
+public import TopologyByExample.Theorems.CutPointExamples
 public import TopologyByExample.Theorems.CutPointProduct
 public import TopologyByExample.Theorems.CutPoints
 public import TopologyByExample.Theorems.DeletedProduct
@@ -230,6 +232,7 @@ public import TopologyByExample.Theorems.HyperconnectedDimension
 public import TopologyByExample.Theorems.IndecomposableContinua
 public import TopologyByExample.Theorems.IndiscreteFactorArcs
 public import TopologyByExample.Theorems.IsolatedPointHomeoGroups
+public import TopologyByExample.Theorems.K3Pairs
 public import TopologyByExample.Theorems.KCSquare
 public import TopologyByExample.Theorems.Katetov
 public import TopologyByExample.Theorems.LiphamLocallyConnectedObstructions
@@ -662,6 +665,44 @@ assert_standard_axioms TopologyByExample.ArcLike.HasIntervalMaps.exists_plane_em
 example (X : Type u) [TopologicalSpace X] [TopologyByExample.ArtinianSpace X] [T0Space X] :
     TopologyByExample.ScatteredSpace X :=
     TopologyByExample.ArtinianSpace.scattered
+-- attached-lines-abelian-fundamental-group-reflection: Attaching lines reflects abelian fundamental groups
+example (X : Type u) [TopologicalSpace X] :
+    ((TopologyByExample.AbelianFundamentalGroupSpace (TopologyByExample.AttachedLines X)) → (TopologyByExample.AbelianFundamentalGroupSpace X)) :=
+    fun h ↦ by let := h; exact TopologyByExample.AttachedLines.abelian
+-- attached-lines-alpha-4-reflects: Property $\alpha_4$ passes from a space with attached lines to the original space
+example (X : Type u) [TopologicalSpace X] :
+    ((TopologyByExample.Alpha.Space .four (TopologyByExample.AttachedLines X)) → (TopologyByExample.Alpha.Space .four X)) :=
+    fun h ↦ let _ := h; TopologyByExample.Alpha.lines
+-- attached-lines-cardinality-at-most-2-to-c: A cardinality bound for the base of a space with attached lines
+example (X : Type u) [TopologicalSpace X] :
+    ((Cardinal.mk (TopologyByExample.AttachedLines X) ≤ 2 ^ Cardinal.continuum) → (Cardinal.mk X ≤ 2 ^ Cardinal.continuum)) :=
+    TopologyByExample.AttachedLines.cardinal
+-- attached-lines-congruence: Homeomorphisms extend over attached lines
+noncomputable example := @TopologyByExample.AttachedLines.congr
+assert_standard_axioms TopologyByExample.AttachedLines.congr
+-- attached-lines-cut-point-space: Attaching lines to a nonempty connected T₁ space makes every point a cut point
+example (X : Type u) [TopologicalSpace X] [Nonempty X] :
+    ((PreconnectedSpace X) → (T1Space X) → (TopologyByExample.CutPointSpace (TopologyByExample.AttachedLines X))) :=
+    fun h k ↦ by let := h; let := k; exact TopologyByExample.AttachedLines.cutPointSpace
+-- attached-lines-dim-at-most-one-reflection: Attaching lines reflects covering dimension at most one
+example (X : Type u) [TopologicalSpace X] :
+    ((TopologyByExample.DimAtMostOneSpace (TopologyByExample.AttachedLines X)) → (TopologyByExample.DimAtMostOneSpace X)) :=
+    fun h ↦ by let := h; exact TopologyByExample.AttachedLines.dimAtMostOne
+-- attached-lines-finite-dimensional-reflection: The base of a space with attached lines inherits finite dimensionality
+example (X : Type u) [TopologicalSpace X] :
+    ((TopologyByExample.FiniteDimensionalSpace (TopologyByExample.AttachedLines X)) → (TopologyByExample.FiniteDimensionalSpace X)) :=
+    fun h ↦ by let := h; exact TopologyByExample.AttachedLines.finiteDimensional
+-- attached-lines-homotopy-equivalence: Attaching lines preserves homotopy type
+noncomputable example := @TopologyByExample.AttachedLines.homotopyEquiv
+assert_standard_axioms TopologyByExample.AttachedLines.homotopyEquiv
+-- attached-lines-path-connected: Attaching lines preserves path connectedness
+example (X : Type u) [TopologicalSpace X] [TopologyByExample.PathPreconnectedSpace X] :
+    TopologyByExample.PathPreconnectedSpace (TopologyByExample.AttachedLines X) :=
+    TopologyByExample.AttachedLines.pathConnected
+-- attached-lines-t2: Attaching lines preserves Hausdorffness
+example (X : Type u) [TopologicalSpace X] [T2Space X] :
+    T2Space (TopologyByExample.AttachedLines X) :=
+    TopologyByExample.AttachedLines.t2
 -- baire-hyperconnected-countable-dimensional-dense-singleton: Dense singletons in Baire hyperconnected countable-dimensional spaces
 noncomputable example := @TopologyByExample.exists_dense_singleton_of_baire_preirreducible_countableDimensional
 assert_standard_axioms TopologyByExample.exists_dense_singleton_of_baire_preirreducible_countableDimensional
@@ -673,6 +714,10 @@ example (X : Type u) [TopologicalSpace X] [TopologyByExample.BasicallyDisconnect
 example (X : Type u) [TopologicalSpace X] [TopologyByExample.BasicallyDisconnectedSpace X] :
     TopologyByExample.CozeroComplementedSpace X :=
     TopologyByExample.basicallyDisconnected_cozeroComplemented
+-- basically-disconnected-implies-strongly-zero-dimensional: Basically disconnected spaces are strongly zero-dimensional
+example (X : Type u) [TopologicalSpace X] [TopologyByExample.BasicallyDisconnectedSpace X] :
+    TopologyByExample.StronglyZeroDimensionalSpace X :=
+    TopologyByExample.stronglyZeroDimensional_of_basicallyDisconnected
 -- biconnected-continuous-images-real-functions: Real functions on images of locally connected spaces in biconnected spaces
 noncomputable example := @TopologyByExample.BiconnectedSpace.eq_comp_of_continuous
 assert_standard_axioms TopologyByExample.BiconnectedSpace.eq_comp_of_continuous
@@ -779,6 +824,10 @@ assert_standard_axioms TopologyByExample.CdhOrbits.discrete_of_countable_open
 -- cdh-orbit-decomposition: Orbit decomposition of second-countable countable dense homogeneous spaces
 noncomputable example := @TopologyByExample.CdhOrbits.decomposition
 assert_standard_axioms TopologyByExample.CdhOrbits.decomposition
+-- cech-complete-implies-k3-space: Čech-complete spaces are $k_3$-spaces
+example (X : Type u) [TopologicalSpace X] [TopologyByExample.CechCompleteSpace X] :
+    TopologyByExample.CompactTests.KThree X :=
+    TopologyByExample.CompactTests.three_of_cech
 -- cech-complete-paracompact-submetrizable-implies-metrizable: Paracompact submetrizable Čech-complete spaces are metrizable
 example (X : Type u) [TopologicalSpace X] [TopologyByExample.CechCompleteSpace X] [ParacompactSpace X] [TopologyByExample.SubmetrizableSpace X] :
     TopologicalSpace.MetrizableSpace X :=
@@ -1166,6 +1215,10 @@ example (X : Type u) [TopologicalSpace X] [PreconnectedSpace X] [Countable X] :
 example (X : Type u) [TopologicalSpace X] [PreconnectedSpace X] [DiscreteTopology X] [TopologyByExample.HasIsolatedPoint X] :
     TopologyByExample.AdmitsTopologicalGroupStructure X :=
     TopologyByExample.PolishSpaces.connected_discrete_isolated_group
+-- connected-door-implies-biconnected: Connected door spaces are biconnected
+example (X : Type u) [TopologicalSpace X] [PreconnectedSpace X] [TopologyByExample.DoorSpace X] :
+    TopologyByExample.BiconnectedSpace X :=
+    TopologyByExample.biconnected_of_connected_door
 -- connected-embeddable-in-real-line-implies-locally-connected: Connected subspaces of the real line are locally connected
 example (X : Type u) [TopologicalSpace X] [PreconnectedSpace X] [TopologyByExample.EmbeddableInRealLine X] :
     LocallyConnectedSpace X :=
@@ -1505,6 +1558,10 @@ example (X : Type u) [TopologicalSpace X] :
 -- countable-product-sequentially-compact: Countable products of sequentially compact spaces are sequentially compact
 noncomputable example := @TopologyByExample.seqCompactSpace_pi
 assert_standard_axioms TopologyByExample.seqCompactSpace_pi
+-- countable-sets-closed-implies-anticompact: Spaces with closed countable sets are anticompact
+example (X : Type u) [TopologicalSpace X] [TopologyByExample.CountableSetsClosed X] :
+    TopologyByExample.AnticompactSpace X :=
+    TopologyByExample.anticompact_of_countableSetsClosed
 -- countable-sober-locally-compact-coherent-implies-second-countable: Countable sober locally compact coherent spaces are second countable
 example (X : Type u) [TopologicalSpace X] [Countable X] [TopologyByExample.SoberSpace X] [LocallyCompactSpace X] [TopologyByExample.CoherentSpace X] :
     SecondCountableTopology X :=
@@ -1555,6 +1612,10 @@ example (X : Type u) [TopologicalSpace X] [TopologyByExample.CountablyParacompac
 example (X : Type u) [TopologicalSpace X] [TopologyByExample.CutPointSpace X] :
     TopologyByExample.HasCutPoint X :=
     TopologyByExample.CutPointSpace.hasCutPoint
+-- cut-point-space-implies-t-d: Cut-point spaces are $T_D$
+example (X : Type u) [TopologicalSpace X] [TopologyByExample.CutPointSpace X] :
+    TopologyByExample.TDSpace X :=
+    TopologyByExample.CutPointSpace.td
 -- cw-abelian-aspherical-not-contractible-implies-euler-zero: Vanishing Euler characteristic for noncontractible compact connected aspherical CW-complexes with abelian fundamental group
 example (X : Type u) [TopologicalSpace X] [TopologyByExample.CWComplexSpace X] [CompactSpace X] [PreconnectedSpace X] [TopologyByExample.AsphericalSpace X] [TopologyByExample.AbelianFundamentalGroupSpace X] (h6 : ¬(ContractibleSpace X)) :
     TopologyByExample.EulerCharacteristicZeroSpace X :=
@@ -1880,6 +1941,10 @@ assert_standard_axioms TopologyByExample.SelectionPrinciples.IsGammaCover.isOmeg
 example (X : Type u) [TopologicalSpace X] (h1 : IsGδ (Set.diagonal X)) [CompactlyGeneratedSpace X] :
     SequentialSpace X :=
     TopologyByExample.SatG.sequentialSpace_of_compactlyGenerated_gdelta_diagonal h1
+-- go-space-implies-alpha-1: Every GO-space has property $\alpha_1$
+example (X : Type u) [TopologicalSpace X] [TopologyByExample.GeneralizedOrderedSpace X] :
+    TopologyByExample.Alpha.Space .one X :=
+    TopologyByExample.Alpha.of_go
 -- good-ordinal-initial-stages: Countable metrizable initial stages of Good’s space
 noncomputable example := @TopologyByExample.GoodDowker.ordinal_initial_segments
 assert_standard_axioms TopologyByExample.GoodDowker.ordinal_initial_segments
@@ -2120,6 +2185,10 @@ example (X : Type u) [TopologicalSpace X] [CompactlyCoherentSpace X] [TopologyBy
 example (X : Type u) [TopologicalSpace X] [CompactlyGeneratedSpace X] [TopologyByExample.WeakHausdorffSpace X] :
     CompactlyGeneratedSpace X ∧ TopologyByExample.WeakHausdorffSpace X :=
     TopologyByExample.cgwh_of_compactlyGenerated_weakHausdorff
+-- k3-space-implies-t1: Every $k_3$-space is $T_1$
+example (X : Type u) [TopologicalSpace X] [TopologyByExample.CompactTests.KThree X] :
+    T1Space X :=
+    TopologyByExample.CompactTests.t1_of_three
 -- katetov-product-not-completely-normal: The product of a space that is not perfectly normal with a space with a nontrivial convergent sequence is not completely normal
 noncomputable example := @TopologyByExample.not_completelyNormalSpace_prod
 assert_standard_axioms TopologyByExample.not_completelyNormalSpace_prod
@@ -2344,6 +2413,10 @@ assert_standard_axioms TopologyByExample.NoSimpleClosedCurve.arc_subset_of_isPre
 example (X : Type u) [TopologicalSpace X] [TopologicalSpace.NoetherianSpace X] [TopologyByExample.DSpace X] [FirstCountableTopology X] :
     Countable X :=
     TopologyByExample.HarvestedImplications.countable_of_noetherian_dSpace_firstCountable
+-- noetherian-implies-basically-disconnected: Noetherian spaces are basically disconnected
+example (X : Type u) [TopologicalSpace X] [TopologicalSpace.NoetherianSpace X] :
+    TopologyByExample.BasicallyDisconnectedSpace X :=
+    TopologyByExample.basicallyDisconnected_noetherian
 -- noetherian-implies-compact-open-basis: Noetherian spaces have a basis of compact open sets
 example (X : Type u) [TopologicalSpace X] [TopologicalSpace.NoetherianSpace X] :
     PrespectralSpace X :=
@@ -3340,6 +3413,10 @@ example (X : Type u) [TopologicalSpace X] [TopologyByExample.Develop.Semi X] :
 example (X : Type u) [TopologicalSpace X] [TopologicalSpace.SeparableSpace X] [TopologyByExample.CountableDenseHomogeneousSpace X] :
     T0Space X :=
     TopologyByExample.separable_cdh_t0Space
+-- separable-countable-sets-closed-implies-countable: Separable spaces with closed countable sets are countable
+example (X : Type u) [TopologicalSpace X] [TopologicalSpace.SeparableSpace X] [TopologyByExample.CountableSetsClosed X] :
+    Countable X :=
+    TopologyByExample.countable_of_separable_countableSetsClosed
 -- separable-implies-countable-chain-condition: Separable spaces satisfy the countable chain condition
 example (X : Type u) [TopologicalSpace X] [TopologicalSpace.SeparableSpace X] :
     ∀ S : Set (Set X), (∀ s ∈ S, IsOpen s ∧ s.Nonempty) → S.PairwiseDisjoint id → S.Countable :=

@@ -66,6 +66,7 @@ public import TopologyByExample.Theorems.AbelianSummands
 public import TopologyByExample.Theorems.AlexandrovSpaces
 public import TopologyByExample.Theorems.AlmostDisjointFamily
 public import TopologyByExample.Theorems.AlmostDisjointnessPrinciples
+public import TopologyByExample.Theorems.AlphaPairs
 public import TopologyByExample.Theorems.AlphaProperties
 public import TopologyByExample.Theorems.AntiSequential
 public import TopologyByExample.Theorems.ArcConnectedObstructions
@@ -190,6 +191,7 @@ public import TopologyByExample.Theorems.CozeroTransfers
 public import TopologyByExample.Theorems.CuratedPruningPass1
 public import TopologyByExample.Theorems.CuratedPruningPass3
 public import TopologyByExample.Theorems.CutMore
+public import TopologyByExample.Theorems.CutPointExamples
 public import TopologyByExample.Theorems.CutPoints
 public import TopologyByExample.Theorems.DeletedAlmostDiscreteMetacompact
 public import TopologyByExample.Theorems.DendriteFiniteTrees
@@ -261,6 +263,7 @@ public import TopologyByExample.Theorems.IndecomposableInverseLimits
 public import TopologyByExample.Theorems.IndiscreteFactorArcs
 public import TopologyByExample.Theorems.InfiniteComponentBoundaryOrder
 public import TopologyByExample.Theorems.InseparableActions
+public import TopologyByExample.Theorems.K3Pairs
 public import TopologyByExample.Theorems.KCSquare
 public import TopologyByExample.Theorems.KOmegaSeparation
 public import TopologyByExample.Theorems.Katetov
@@ -669,6 +672,37 @@ example (X : Type u) [TopologicalSpace X] (h1 : 3 ≤ Cardinal.mk X) :
 example (X : Type u) [TopologicalSpace X] (h1 : Cardinal.mk X ≤ Cardinal.continuum) :
     Cardinal.mk X < 2 ^ Cardinal.continuum :=
     TopologyByExample.ltPowerContinuum_of_le_continuum h1
+-- attached-lines-aspherical-reflection: The base of a space with attached lines inherits asphericity
+example (X : Type u) [TopologicalSpace X] :
+    ((TopologyByExample.AsphericalSpace (TopologyByExample.AttachedLines X)) → (TopologyByExample.AsphericalSpace X)) :=
+    fun h ↦ by let := h; exact TopologyByExample.AttachedLines.aspherical
+-- attached-lines-cardinality-2-to-c: Attaching lines preserves cardinality two to the continuum
+example (X : Type u) [TopologicalSpace X] :
+    ((Cardinal.mk X = 2 ^ Cardinal.continuum) → (Cardinal.mk (TopologyByExample.AttachedLines X) = 2 ^ Cardinal.continuum)) :=
+    TopologyByExample.AttachedLines.cardinalEq
+-- attached-lines-coherent-reflection: The base of a space with attached lines inherits coherence
+example (X : Type u) [TopologicalSpace X] :
+    ((TopologyByExample.CoherentSpace (TopologyByExample.AttachedLines X)) → (TopologyByExample.CoherentSpace X)) :=
+    fun h ↦ by let := h; exact TopologyByExample.AttachedLines.coherent
+-- attached-lines-euler-characteristic-zero: Attaching lines preserves vanishing Euler characteristic
+example (X : Type u) [TopologicalSpace X] :
+    (TopologyByExample.EulerCharacteristicZeroSpace (TopologyByExample.AttachedLines X)) ↔ (TopologyByExample.EulerCharacteristicZeroSpace X) :=
+    TopologyByExample.AttachedLines.eulerZero
+-- attached-lines-finite-fundamental-group-reflection: Attaching lines reflects finite fundamental groups
+example (X : Type u) [TopologicalSpace X] :
+    ((TopologyByExample.FiniteFundamentalGroupSpace (TopologyByExample.AttachedLines X)) → (TopologyByExample.FiniteFundamentalGroupSpace X)) :=
+    fun h ↦ by let := h; exact TopologyByExample.AttachedLines.finitePiOne
+-- attached-lines-k1-space-reflection: The base of a space with attached lines inherits the $k_1$ property
+example (X : Type u) [TopologicalSpace X] :
+    ((CompactlyCoherentSpace (TopologyByExample.AttachedLines X)) → (CompactlyCoherentSpace X)) :=
+    fun h ↦ by let := h; exact TopologyByExample.AttachedLines.compactlyCoherent
+-- attached-lines-pseudoradial-reflection: The base of a space with attached lines inherits pseudoradiality
+example (X : Type u) [TopologicalSpace X] :
+    ((TopologyByExample.RadialMore.Pseudo (TopologyByExample.AttachedLines X)) → (TopologyByExample.RadialMore.Pseudo X)) :=
+    fun h ↦ by let := h; exact TopologyByExample.AttachedLines.pseudo
+-- attached-lines-zero-section: The zero section is a closed embedding
+noncomputable example := @TopologyByExample.AttachedLines.closedEmbedding
+assert_standard_axioms TopologyByExample.AttachedLines.closedEmbedding
 -- b-space-implies-c-space: $B$-spaces are $C$-spaces
 example (X : Type u) [TopologicalSpace X] [TopologyByExample.BSpace X] :
     TopologyByExample.CSpace X :=
@@ -778,6 +812,10 @@ example (X : Type u) [TopologicalSpace X] [TopologyByExample.CechCompleteSpace X
 example (X : Type u) [TopologicalSpace X] (h1 : CompactlyGeneratedSpace X ∧ TopologyByExample.WeakHausdorffSpace X) :
     CompactlyGeneratedSpace X :=
     TopologyByExample.compactlyGenerated_of_cgwh h1
+-- cgwh-implies-k3-space: Every CGWH space is a $k_3$-space
+example (X : Type u) [TopologicalSpace X] (h1 : CompactlyGeneratedSpace X ∧ TopologyByExample.WeakHausdorffSpace X) :
+    TopologyByExample.CompactTests.KThree X :=
+    TopologyByExample.CompactTests.three_of_cgwh h1
 -- cgwh-implies-weak-hausdorff: CGWH spaces are weak Hausdorff
 example (X : Type u) [TopologicalSpace X] (h1 : CompactlyGeneratedSpace X ∧ TopologyByExample.WeakHausdorffSpace X) :
     TopologyByExample.WeakHausdorffSpace X :=
@@ -1419,6 +1457,13 @@ example (X : Type u) [TopologicalSpace X] [TopologyByExample.PunctiformSpace X] 
 example (X : Type u) [TopologicalSpace X] [TopologyByExample.PunctiformSpace X] [T2Space X] [SecondCountableTopology X] [TopologyByExample.TorsionHomeomorphismGroup X] (h5 : ¬(TopologyByExample.HasIsolatedPoint X)) :
     TopologyByExample.NowhereLocallyCompactSpace X :=
     TopologyByExample.HomeoGroups.punctiform_torsion_nowhere h5
+-- cut-point-space-implies-not-hyperconnected: Cut-point spaces are never hyperconnected
+example (X : Type u) [TopologicalSpace X] [TopologyByExample.CutPointSpace X] :
+    ¬(PreirreducibleSpace X) :=
+    TopologyByExample.CutPointSpace.not_preirreducible
+-- cut-point-space-open-or-closed: Every point of a cut-point space is open or closed
+noncomputable example := @TopologyByExample.CutPointSpace.open_or_closed
+assert_standard_axioms TopologyByExample.CutPointSpace.open_or_closed
 -- cw-abelian-aspherical-torus: The torus homotopy type of a compact aspherical CW-complex with abelian fundamental group
 noncomputable example := @TopologyByExample.CWComplexes.cw_abelian_aspherical_torus
 assert_standard_axioms TopologyByExample.CWComplexes.cw_abelian_aspherical_torus
@@ -1985,6 +2030,10 @@ example (X : Type u) [TopologicalSpace X] [TopologyByExample.CompactTests.KOneHa
 example (X : Type u) [TopologicalSpace X] [CompactlyCoherentSpace X] [TopologyByExample.SubmetrizableSpace X] :
     SequentialSpace X :=
     TopologyByExample.CompactTests.one_submetric_seq
+-- k3-space-has-cofinite-topology-implies-finite: A $k_3$-space with the cofinite topology is finite
+example (X : Type u) [TopologicalSpace X] [TopologyByExample.CompactTests.KThree X] [TopologyByExample.HasCofiniteTopology X] :
+    Finite X :=
+    TopologyByExample.CompactTests.finite_of_three_cofinite
 -- k3-space-implies-k2-space: Every $k_3$-space is a $k_2$-space
 example (X : Type u) [TopologicalSpace X] [TopologyByExample.CompactTests.KThree X] :
     CompactlyGeneratedSpace X :=
@@ -3512,6 +3561,10 @@ example (X Y : Type u) [TopologicalSpace X] [TopologicalSpace Y] :
 example (X Y : Type u) [TopologicalSpace X] [TopologicalSpace Y] :
     ((TopologyByExample.AlmostDiscreteSpace X) → (DiscreteTopology Y) → (TopologyByExample.AlmostDiscreteSpace (X ⊕ Y))) ∧ ((DiscreteTopology X) → (TopologyByExample.AlmostDiscreteSpace Y) → (TopologyByExample.AlmostDiscreteSpace (X ⊕ Y))) ∧ ((TopologyByExample.AlmostDiscreteSpace (X ⊕ Y)) → (TopologyByExample.AlmostDiscreteSpace X) ∨ (DiscreteTopology X)) ∧ ((TopologyByExample.AlmostDiscreteSpace (X ⊕ Y)) → (TopologyByExample.AlmostDiscreteSpace Y) ∨ (DiscreteTopology Y)) ∧ ((TopologyByExample.AlmostDiscreteSpace (X ⊕ Y)) → (TopologyByExample.AlmostDiscreteSpace X) → (TopologyByExample.AlmostDiscreteSpace Y) → False) ∧ ((TopologyByExample.AlmostDiscreteSpace (X ⊕ Y)) → (DiscreteTopology X) → (DiscreteTopology Y) → False) :=
     ⟨fun h1 h2 ↦ (let _ := h1; let _ := h2; TopologyByExample.GapTransfers.almostDiscreteSpace_sum_of_left), fun h1 h2 ↦ (let _ := h1; let _ := h2; TopologyByExample.GapTransfers.almostDiscreteSpace_sum_of_right), fun h ↦ (TopologyByExample.GapTransfers.almostDiscreteSpace_sum_iff.1 h).imp And.left And.left, fun h ↦ (TopologyByExample.GapTransfers.almostDiscreteSpace_sum_iff.1 h).elim (fun x ↦ Or.inr x.2) (fun x ↦ Or.inl x.2), fun h h1 h2 ↦ (TopologyByExample.GapTransfers.almostDiscreteSpace_sum_iff.1 h).elim (fun x ↦ let _ := x.2; let ⟨p, hp, _⟩ := h2.exists_not_isOpen_singleton; hp (isOpen_discrete {p})) (fun x ↦ let _ := x.1; let ⟨p, hp, _⟩ := h1.exists_not_isOpen_singleton; hp (isOpen_discrete {p})), fun h h1 h2 ↦ (TopologyByExample.GapTransfers.almostDiscreteSpace_sum_iff.1 h).elim (fun x ↦ let _ := h1; let ⟨p, hp, _⟩ := x.1.exists_not_isOpen_singleton; hp (isOpen_discrete {p})) (fun x ↦ let _ := h2; let ⟨p, hp, _⟩ := x.2.exists_not_isOpen_singleton; hp (isOpen_discrete {p}))⟩
+-- sum-alpha-4-reflects: Property $\alpha_4$ passes from a disjoint sum to both summands
+example (X Y : Type u) [TopologicalSpace X] [TopologicalSpace Y] :
+    ((TopologyByExample.Alpha.Space .four (X ⊕ Y)) → (TopologyByExample.Alpha.Space .four X)) ∧ ((TopologyByExample.Alpha.Space .four (X ⊕ Y)) → (TopologyByExample.Alpha.Space .four Y)) :=
+    ⟨fun h ↦ let _ := h; (TopologyByExample.Alpha.summands (Y := Y)).1, fun h ↦ let _ := h; (TopologyByExample.Alpha.summands (X := X)).2⟩
 -- sum-coherent: A disjoint sum is coherent iff both summands are
 example (X Y : Type u) [TopologicalSpace X] [TopologicalSpace Y] :
     (TopologyByExample.CoherentSpace (X ⊕ Y)) ↔ (TopologyByExample.CoherentSpace X) ∧ (TopologyByExample.CoherentSpace Y) :=
@@ -6753,15 +6806,16 @@ example (X : Type u) [TopologicalSpace X] [Subsingleton X] :
     have v_cut_point_space : ¬(TopologyByExample.CutPointSpace Empty) := (i_2 v_biconnected)
     exact v_cut_point_space
   have s2 : ¬(TopologyByExample.CutPointSpace Unit) := by
-    have v_subsingleton : Subsingleton Unit := inferInstance
-    have i_1 : (Subsingleton Unit) → TopologyByExample.BiconnectedSpace Unit := by
+    have v_fixed_point_property : TopologyByExample.FixedPointProperty Unit := TopologyByExample.PolishSpaces.fixedPointProperty_of_unique
+    have v_embeddable_in_real_line : TopologyByExample.EmbeddableInRealLine Unit := TopologyByExample.PolishSpaces.embeddableInRealLine_of_subsingleton
+    have i_1 : (TopologyByExample.FixedPointProperty Unit) → (TopologyByExample.EmbeddableInRealLine Unit) → CompactSpace Unit := by
+      intro h1 h2
+      exact (TopologyByExample.PolishSpaces.fixedPointProperty_embeddableInRealLine_compact : CompactSpace Unit)
+    have v_compact : CompactSpace Unit := (i_1 v_fixed_point_property v_embeddable_in_real_line)
+    have i_2 : (TopologyByExample.CutPointSpace Unit) → ¬(CompactSpace Unit) := by
       intro h1
-      exact (inferInstance : TopologyByExample.BiconnectedSpace Unit)
-    have v_biconnected : TopologyByExample.BiconnectedSpace Unit := (i_1 v_subsingleton)
-    have i_2 : (TopologyByExample.BiconnectedSpace Unit) → ¬(TopologyByExample.CutPointSpace Unit) := by
-      intro h1
-      exact (TopologyByExample.BiconnectedSpace.not_cutPointSpace : ¬(TopologyByExample.CutPointSpace Unit))
-    have v_cut_point_space : ¬(TopologyByExample.CutPointSpace Unit) := (i_2 v_biconnected)
+      exact (TopologyByExample.CutPointSpace.not_compact : ¬(CompactSpace Unit))
+    have v_cut_point_space : ¬(TopologyByExample.CutPointSpace Unit) := fun hj ↦ (i_2 hj) v_compact
     exact v_cut_point_space
   rcases TopologyByExample.nonempty_homeomorph_empty_or_unit_of_subsingleton (X := X) with h | h
   · exact fun hx ↦ s1 ((TopologyByExample.Homeomorph.cutPointSpace_iff h.some).1 hx)
@@ -8651,51 +8705,41 @@ example (X : Type u) [TopologicalSpace X] [Subsingleton X] :
       intro h1
       exact (TopologyByExample.compactlyGenerated_of_sequential : CompactlyGeneratedSpace Empty)
     have v_k2_space : CompactlyGeneratedSpace Empty := (i_2 v_sequential)
-    have i_3 : (CompactlyGeneratedSpace Empty) → CompactlyCoherentSpace Empty := by
-      intro h1
-      exact (TopologyByExample.CompactTests.two_one : CompactlyCoherentSpace Empty)
-    have v_k1_space : CompactlyCoherentSpace Empty := (i_3 v_k2_space)
-    have i_4 : (TopologyByExample.CWComplexSpace Empty) → T2Space Empty := by
+    have i_3 : (TopologyByExample.CWComplexSpace Empty) → T2Space Empty := by
       intro h1
       exact (TopologyByExample.CWComplexes.cw_t2 : T2Space Empty)
-    have v_t2 : T2Space Empty := (i_4 v_cw_complex)
-    have i_5 : (T2Space Empty) → TopologyByExample.CompactTests.KOneHausdorff Empty := by
+    have v_t2 : T2Space Empty := (i_3 v_cw_complex)
+    have i_4 : (T2Space Empty) → TopologyByExample.LocallyHausdorffSpace Empty := by
       intro h1
-      exact (TopologyByExample.CompactTests.t2_k1h : TopologyByExample.CompactTests.KOneHausdorff Empty)
-    have v_k1_hausdorff : TopologyByExample.CompactTests.KOneHausdorff Empty := (i_5 v_t2)
-    have i_6 : (CompactlyCoherentSpace Empty) → (TopologyByExample.CompactTests.KOneHausdorff Empty) → TopologyByExample.CompactTests.KThree Empty := by
+      exact (TopologyByExample.LocallyHausdorffSpace.of_t2 : TopologyByExample.LocallyHausdorffSpace Empty)
+    have v_locally_hausdorff : TopologyByExample.LocallyHausdorffSpace Empty := (i_4 v_t2)
+    have i_5 : (CompactlyGeneratedSpace Empty) → (TopologyByExample.LocallyHausdorffSpace Empty) → TopologyByExample.CompactTests.KThree Empty := by
       intro h1 h2
-      exact (TopologyByExample.CompactTests.one_three : TopologyByExample.CompactTests.KThree Empty)
-    have v_k3_space : TopologyByExample.CompactTests.KThree Empty := (i_6 v_k1_space v_k1_hausdorff)
+      exact (TopologyByExample.CompactTests.three_of_locallyHausdorff : TopologyByExample.CompactTests.KThree Empty)
+    have v_k3_space : TopologyByExample.CompactTests.KThree Empty := (i_5 v_k2_space v_locally_hausdorff)
     exact v_k3_space
   have s2 : TopologyByExample.CompactTests.KThree Unit := by
-    have v_fixed_point_property : TopologyByExample.FixedPointProperty Unit := TopologyByExample.PolishSpaces.fixedPointProperty_of_unique
-    have v_embeddable_in_real_line : TopologyByExample.EmbeddableInRealLine Unit := TopologyByExample.PolishSpaces.embeddableInRealLine_of_subsingleton
-    have i_1 : (TopologyByExample.FixedPointProperty Unit) → (TopologyByExample.EmbeddableInRealLine Unit) → CompactSpace Unit := by
-      intro h1 h2
-      exact (TopologyByExample.PolishSpaces.fixedPointProperty_embeddableInRealLine_compact : CompactSpace Unit)
-    have v_compact : CompactSpace Unit := (i_1 v_fixed_point_property v_embeddable_in_real_line)
-    have i_2 : (CompactSpace Unit) → TopologyByExample.CompactTests.KOmega false Unit := by
-      intro h1
-      exact (TopologyByExample.CompactTests.compact_omega : TopologyByExample.CompactTests.KOmega false Unit)
-    have v_k_omega_1_space : TopologyByExample.CompactTests.KOmega false Unit := (i_2 v_compact)
     have v_cw_complex : TopologyByExample.CWComplexSpace Unit := TopologyByExample.CWManifolds.unit_cwComplexSpace
+    have i_1 : (TopologyByExample.CWComplexSpace Unit) → SequentialSpace Unit := by
+      intro h1
+      exact (TopologyByExample.CWComplexes.cw_sequential : SequentialSpace Unit)
+    have v_sequential : SequentialSpace Unit := (i_1 v_cw_complex)
+    have i_2 : (SequentialSpace Unit) → CompactlyGeneratedSpace Unit := by
+      intro h1
+      exact (TopologyByExample.compactlyGenerated_of_sequential : CompactlyGeneratedSpace Unit)
+    have v_k2_space : CompactlyGeneratedSpace Unit := (i_2 v_sequential)
     have i_3 : (TopologyByExample.CWComplexSpace Unit) → T2Space Unit := by
       intro h1
       exact (TopologyByExample.CWComplexes.cw_t2 : T2Space Unit)
     have v_t2 : T2Space Unit := (i_3 v_cw_complex)
-    have i_4 : (T2Space Unit) → TopologyByExample.CompactTests.KOneHausdorff Unit := by
+    have i_4 : (T2Space Unit) → TopologyByExample.LocallyHausdorffSpace Unit := by
       intro h1
-      exact (TopologyByExample.CompactTests.t2_k1h : TopologyByExample.CompactTests.KOneHausdorff Unit)
-    have v_k1_hausdorff : TopologyByExample.CompactTests.KOneHausdorff Unit := (i_4 v_t2)
-    have i_5 : (TopologyByExample.CompactTests.KOmega false Unit) → (TopologyByExample.CompactTests.KOneHausdorff Unit) → TopologyByExample.CompactTests.KOmega true Unit := by
+      exact (TopologyByExample.LocallyHausdorffSpace.of_t2 : TopologyByExample.LocallyHausdorffSpace Unit)
+    have v_locally_hausdorff : TopologyByExample.LocallyHausdorffSpace Unit := (i_4 v_t2)
+    have i_5 : (CompactlyGeneratedSpace Unit) → (TopologyByExample.LocallyHausdorffSpace Unit) → TopologyByExample.CompactTests.KThree Unit := by
       intro h1 h2
-      exact (TopologyByExample.CompactTests.omega_strong h1 : TopologyByExample.CompactTests.KOmega true Unit)
-    have v_k_omega_3_space : TopologyByExample.CompactTests.KOmega true Unit := (i_5 v_k_omega_1_space v_k1_hausdorff)
-    have i_6 : (TopologyByExample.CompactTests.KOmega true Unit) → TopologyByExample.CompactTests.KThree Unit := by
-      intro h1
-      exact (TopologyByExample.CompactTests.omega_three h1 : TopologyByExample.CompactTests.KThree Unit)
-    have v_k3_space : TopologyByExample.CompactTests.KThree Unit := (i_6 v_k_omega_3_space)
+      exact (TopologyByExample.CompactTests.three_of_locallyHausdorff : TopologyByExample.CompactTests.KThree Unit)
+    have v_k3_space : TopologyByExample.CompactTests.KThree Unit := (i_5 v_k2_space v_locally_hausdorff)
     exact v_k3_space
   rcases TopologyByExample.nonempty_homeomorph_empty_or_unit_of_subsingleton (X := X) with h | h
   · exact (TopologyByExample.CompactTests.three_iff h.some).2 s1
@@ -12650,40 +12694,28 @@ example (X : Type u) [TopologicalSpace X] [Subsingleton X] :
 example (X : Type u) [TopologicalSpace X] [Subsingleton X] :
     TopologyByExample.StronglyZeroDimensionalSpace X := by
   have s1 : TopologyByExample.StronglyZeroDimensionalSpace Empty := by
-    have v_cw_complex : TopologyByExample.CWComplexSpace Empty := TopologyByExample.empty_cwComplexSpace
-    have i_1 : (TopologyByExample.CWComplexSpace Empty) → ParacompactSpace Empty := by
-      intro h1
-      exact (TopologyByExample.CWComplexes.cw_paracompact : ParacompactSpace Empty)
-    have v_paracompact : ParacompactSpace Empty := (i_1 v_cw_complex)
-    have i_2 : (TopologyByExample.CWComplexSpace Empty) → T2Space Empty := by
-      intro h1
-      exact (TopologyByExample.CWComplexes.cw_t2 : T2Space Empty)
-    have v_t2 : T2Space Empty := (i_2 v_cw_complex)
-    have i_3 : (ParacompactSpace Empty) → (T2Space Empty) → NormalSpace Empty := by
-      intro h1 h2
-      exact (TopologyByExample.normalSpace_of_paracompactSpace_of_t2Space : NormalSpace Empty)
-    have v_normal : NormalSpace Empty := (i_3 v_paracompact v_t2)
     have v_subsingleton : Subsingleton Empty := inferInstance
-    have i_4 : (Subsingleton Empty) → TopologyByExample.BiconnectedSpace Empty := by
+    have i_1 : (Subsingleton Empty) → TopologyByExample.BiconnectedSpace Empty := by
       intro h1
       exact (inferInstance : TopologyByExample.BiconnectedSpace Empty)
-    have v_biconnected : TopologyByExample.BiconnectedSpace Empty := (i_4 v_subsingleton)
-    have i_5 : (TopologyByExample.CWComplexSpace Empty) → LocallyConnectedSpace Empty := by
+    have v_biconnected : TopologyByExample.BiconnectedSpace Empty := (i_1 v_subsingleton)
+    have v_cw_complex : TopologyByExample.CWComplexSpace Empty := TopologyByExample.empty_cwComplexSpace
+    have i_2 : (TopologyByExample.CWComplexSpace Empty) → LocallyConnectedSpace Empty := by
       intro h1
       exact (TopologyByExample.CWComplexes.cw_locallyConnected : LocallyConnectedSpace Empty)
-    have v_locally_connected : LocallyConnectedSpace Empty := (i_5 v_cw_complex)
-    have i_6 : (TopologyByExample.BiconnectedSpace Empty) → (LocallyConnectedSpace Empty) → TopologyByExample.StronglyConnectedSpace Empty := by
+    have v_locally_connected : LocallyConnectedSpace Empty := (i_2 v_cw_complex)
+    have i_3 : (TopologyByExample.BiconnectedSpace Empty) → (LocallyConnectedSpace Empty) → TopologyByExample.StronglyConnectedSpace Empty := by
       intro h1 h2
       exact (TopologyByExample.stronglyConnectedSpace_of_locallyConnectedSpace_of_biconnectedSpace : TopologyByExample.StronglyConnectedSpace Empty)
-    have v_strongly_connected : TopologyByExample.StronglyConnectedSpace Empty := (i_6 v_biconnected v_locally_connected)
-    have i_7 : (NormalSpace Empty) → (TopologyByExample.StronglyConnectedSpace Empty) → TopologyByExample.UltranormalSpace Empty := by
-      intro h1 h2
-      exact (TopologyByExample.SatM.ultranormalSpace_of_normal_stronglyConnected : TopologyByExample.UltranormalSpace Empty)
-    have v_ultranormal : TopologyByExample.UltranormalSpace Empty := (i_7 v_normal v_strongly_connected)
-    have i_8 : (TopologyByExample.UltranormalSpace Empty) → TopologyByExample.StronglyZeroDimensionalSpace Empty := by
+    have v_strongly_connected : TopologyByExample.StronglyConnectedSpace Empty := (i_3 v_biconnected v_locally_connected)
+    have i_4 : (TopologyByExample.StronglyConnectedSpace Empty) → TopologyByExample.BasicallyDisconnectedSpace Empty := by
       intro h1
-      exact (TopologyByExample.strong_of_ultranormal : TopologyByExample.StronglyZeroDimensionalSpace Empty)
-    have v_strongly_zero_dimensional : TopologyByExample.StronglyZeroDimensionalSpace Empty := (i_8 v_ultranormal)
+      exact (TopologyByExample.stronglyConnected_basicallyDisconnected : TopologyByExample.BasicallyDisconnectedSpace Empty)
+    have v_basically_disconnected : TopologyByExample.BasicallyDisconnectedSpace Empty := (i_4 v_strongly_connected)
+    have i_5 : (TopologyByExample.BasicallyDisconnectedSpace Empty) → TopologyByExample.StronglyZeroDimensionalSpace Empty := by
+      intro h1
+      exact (TopologyByExample.stronglyZeroDimensional_of_basicallyDisconnected : TopologyByExample.StronglyZeroDimensionalSpace Empty)
+    have v_strongly_zero_dimensional : TopologyByExample.StronglyZeroDimensionalSpace Empty := (i_5 v_basically_disconnected)
     exact v_strongly_zero_dimensional
   have s2 : TopologyByExample.StronglyZeroDimensionalSpace Unit := by
     have v_ordinal_space : TopologyByExample.OrdinalTopologySpace Unit := TopologyByExample.point_ordinalTopology

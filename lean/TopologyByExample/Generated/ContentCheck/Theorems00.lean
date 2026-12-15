@@ -53,6 +53,7 @@ public import TopologyByExample.Spaces.StarMetrization
 public import TopologyByExample.Theorems.AbelianSummands
 public import TopologyByExample.Theorems.AlexandrovSpaces
 public import TopologyByExample.Theorems.AlmostDisjointFamily
+public import TopologyByExample.Theorems.AlphaPairs
 public import TopologyByExample.Theorems.AlphaProperties
 public import TopologyByExample.Theorems.AntiSequential
 public import TopologyByExample.Theorems.ArcConnectedObstructions
@@ -163,6 +164,7 @@ public import TopologyByExample.Theorems.CuratedPruningPass1
 public import TopologyByExample.Theorems.CuratedPruningPass2
 public import TopologyByExample.Theorems.CuratedPruningPass3
 public import TopologyByExample.Theorems.CutMore
+public import TopologyByExample.Theorems.CutPointExamples
 public import TopologyByExample.Theorems.CutPoints
 public import TopologyByExample.Theorems.DendriteRetractions
 public import TopologyByExample.Theorems.DenseCompleteGDelta
@@ -617,6 +619,22 @@ example (X : Type u) [TopologicalSpace X] [TopologyByExample.ArtinianSpace X] [T
 example (X : Type u) [TopologicalSpace X] [TopologyByExample.ArtinianSpace X] :
     AlexandrovDiscrete X :=
     TopologyByExample.ArtinianSpace.alexandrov
+-- attached-lines-contains-beta-nat: Attaching lines preserves copies of βℕ
+example (X : Type u) [TopologicalSpace X] [TopologyByExample.ContainsBetaNat X] :
+    TopologyByExample.ContainsBetaNat (TopologyByExample.AttachedLines X) :=
+    TopologyByExample.AttachedLines.containsBetaNat
+-- attached-lines-countable-dimensional-reflection: The base of a space with attached lines inherits countable dimensionality
+example (X : Type u) [TopologicalSpace X] :
+    ((TopologyByExample.CountableDimensionalSpace (TopologyByExample.AttachedLines X)) → (TopologyByExample.CountableDimensionalSpace X)) :=
+    fun h ↦ by let := h; exact TopologyByExample.AttachedLines.countableDimensional
+-- attached-lines-t1: Attaching lines preserves $T_1$
+example (X : Type u) [TopologicalSpace X] [T1Space X] :
+    T1Space (TopologyByExample.AttachedLines X) :=
+    TopologyByExample.AttachedLines.t1
+-- attached-lines-torsion-free-homology-reflection: Attaching lines reflects torsion-free homology
+example (X : Type u) [TopologicalSpace X] :
+    ((TopologyByExample.TorsionFreeHomologySpace (TopologyByExample.AttachedLines X)) → (TopologyByExample.TorsionFreeHomologySpace X)) :=
+    TopologyByExample.AttachedLines.torsionFree
 -- baire-dense-subspace: A space with a dense Baire subspace is a Baire space
 noncomputable example := @TopologyByExample.baireSpace_of_dense
 assert_standard_axioms TopologyByExample.baireSpace_of_dense
@@ -752,6 +770,10 @@ assert_standard_axioms TopologyByExample.countablyMetacompactSpace_of_closed_dis
 -- closed-discrete-cover-clopen-separation: Clopen separation from countable closed discrete covers
 noncomputable example := @TopologyByExample.exists_isClopen_separator_of_closed_discrete_cover
 assert_standard_axioms TopologyByExample.exists_isClopen_separator_of_closed_discrete_cover
+-- closed-extension-alpha-4-reflects: Property $\alpha_4$ passes from a closed extension to the original space
+example (X : Type u) [TopologicalSpace X] :
+    ((TopologyByExample.Alpha.Space .four (TopologyByExample.ClosedExtension X)) → (TopologyByExample.Alpha.Space .four X)) :=
+    fun h ↦ let _ := h; TopologyByExample.Alpha.closed_ext
 -- closed-extension-biconnected-reflection: Biconnectedness descends from the closed extension of a connected space
 example (X : Type u) [TopologicalSpace X] :
     ((PreconnectedSpace X) → (TopologyByExample.BiconnectedSpace (TopologyByExample.ClosedExtension X)) → (TopologyByExample.BiconnectedSpace X)) :=
@@ -1583,6 +1605,14 @@ assert_standard_axioms TopologyByExample.CozeroComplementedSpace.projection
 example (X : Type u) [TopologicalSpace X] [TopologyByExample.PunctiformSpace X] [T2Space X] [SecondCountableTopology X] [TopologyByExample.CountableHomeomorphismGroup X] (h5 : ¬(TopologyByExample.HasIsolatedPoint X)) :
     TopologyByExample.NowhereLocallyCompactSpace X :=
     TopologyByExample.HomeoGroups.punctiform_countableHomeo_nowhere h5
+-- cut-point-space-implies-d-space: Cut-point spaces are $d$-spaces
+example (X : Type u) [TopologicalSpace X] [TopologyByExample.CutPointSpace X] :
+    TopologyByExample.DSpace X :=
+    TopologyByExample.CutPointSpace.dSpace
+-- cut-point-space-implies-has-closed-point: Cut-point spaces have closed points
+example (X : Type u) [TopologicalSpace X] [TopologyByExample.CutPointSpace X] :
+    TopologyByExample.HasClosedPoint X :=
+    TopologyByExample.CutPointSpace.closedPoint
 -- cw-abelian-aspherical-not-subsingleton-implies-h-space: H-space structure on compact connected aspherical CW-complexes with abelian fundamental group and at least two points
 example (X : Type u) [TopologicalSpace X] [TopologyByExample.CWComplexSpace X] [CompactSpace X] [PreconnectedSpace X] [TopologyByExample.AsphericalSpace X] [TopologyByExample.AbelianFundamentalGroupSpace X] (h6 : ¬(Subsingleton X)) :
     TopologyByExample.AdmitsHSpaceStructure X :=
@@ -2284,6 +2314,10 @@ example (X : Type u) [TopologicalSpace X] (h1 : TopologyByExample.LocalModels.Fi
 example (X : Type u) [TopologicalSpace X] (h1 : TopologyByExample.LocalModels.Charts X ℝ) :
     TopologyByExample.LocalModels.Charts X (Set.Ici (0 : ℝ)) :=
     TopologyByExample.halfLineCharts_of_line h1
+-- locally-orderable-implies-alpha-1: Locally orderable spaces have property $\alpha_1$
+example (X : Type u) [TopologicalSpace X] [TopologyByExample.LocallyOrderableSpace X] :
+    TopologyByExample.Alpha.Space .one X :=
+    TopologyByExample.Alpha.of_local_order
 -- locally-orderable-implies-semilocally-simply-connected: Locally orderable spaces are semilocally simply connected
 example (X : Type u) [TopologicalSpace X] [TopologyByExample.LocallyOrderableSpace X] :
     TopologyByExample.LocalHomotopy.SemiSimple (X) :=
@@ -2609,6 +2643,10 @@ assert_standard_axioms TopologyByExample.locallyArcConnectedSpace_of_isOpenEmbed
 example (X : Type u) [TopologicalSpace X] :
     (TopologyByExample.AbelianHomeomorphismGroup (TopologyByExample.OpenExtension X)) ↔ (TopologyByExample.AbelianHomeomorphismGroup X) :=
     TopologyByExample.HomeoGroups.openExtension_abelian_iff
+-- open-extension-alpha-4-reflects: Property $\alpha_4$ passes from an open extension to the original space
+example (X : Type u) [TopologicalSpace X] :
+    ((TopologyByExample.Alpha.Space .four (TopologyByExample.OpenExtension X)) → (TopologyByExample.Alpha.Space .four X)) :=
+    fun h ↦ let _ := h; TopologyByExample.Alpha.open_ext
 -- open-extension-b-space: An open extension is $B$-space iff the space is
 example (X : Type u) [TopologicalSpace X] :
     (TopologyByExample.BSpace (TopologyByExample.OpenExtension X)) ↔ (TopologyByExample.BSpace X) :=
