@@ -117,7 +117,7 @@ theorem exists_homeomorph (Y : Type*) [TopologicalSpace Y] [T0Space Y] [Finite Y
     (Finite.equivFin Y).trans (finCongr (Nat.succ_pred_eq_of_pos hpos).symm)
   let t : TopologicalSpace (Fin (Nat.card Y - 1 + 1)) := TopologicalSpace.induced e.symm ‹_›
   have ht : @T0Space _ t := by
-    letI := t
+    let _ := t
     exact IsEmbedding.t0Space (f := e.symm) ⟨⟨rfl⟩, e.symm.injective⟩
   let c : Code := ⟨Nat.card Y - 1, t, ht⟩
   let h : c.Space ≃ₜ Y :=
@@ -133,8 +133,8 @@ theorem card_factor {Y : Type*} [TopologicalSpace Y] {i : Index} (e : Y ≃ₜ F
 /-- Classes containing spaces of pairwise different cardinalities, one for each `n`, form an
 infinite set of classes. -/
 theorem infinite_of_card {Y : ℕ → Type*} [∀ n, TopologicalSpace (Y n)] [∀ n, T0Space (Y n)]
-    [∀ n, Finite (Y n)] [∀ n, Nonempty (Y n)] (hY : Injective fun n ↦ Nat.card (Y n)) {p : Index → Prop}
-    (hp : ∀ n i, Nonempty (Y n ≃ₜ Factor i) → p i) : {i | p i}.Infinite := by
+    [∀ n, Finite (Y n)] [∀ n, Nonempty (Y n)] (hY : Injective fun n ↦ Nat.card (Y n))
+    {p : Index → Prop} (hp : ∀ n i, Nonempty (Y n ≃ₜ Factor i) → p i) : {i | p i}.Infinite := by
   choose idx hidx using fun n ↦ exists_homeomorph (Y n)
   refine Set.infinite_of_injective_forall_mem (f := idx) (fun m n h ↦ hY ?_)
     fun n ↦ hp n _ (hidx n)
@@ -196,6 +196,11 @@ theorem not_t0Space_of_retract (s : C(Y, X)) (r : C(X, Y)) (h : ∀ y, r (s y) =
     (hY : ¬T0Space Y) : ¬T0Space X := fun hX ↦ hY <| by
   have := hX
   exact (IsEmbedding.of_leftInverse (f := r) (g := s) h r.continuous s.continuous).t0Space
+
+theorem not_t1Space_of_retract (s : C(Y, X)) (r : C(X, Y)) (h : ∀ y, r (s y) = y)
+    (hY : ¬T1Space Y) : ¬T1Space X := fun hX ↦ hY <| by
+  have := hX
+  exact (IsEmbedding.of_leftInverse (f := r) (g := s) h r.continuous s.continuous).t1Space
 
 theorem not_normalSpace_of_retract (s : C(Y, X)) (r : C(X, Y)) (h : ∀ y, r (s y) = y)
     (hY : ¬NormalSpace Y) : ¬NormalSpace X := fun hX ↦ hY ⟨fun A B hA hB hAB ↦ by
@@ -260,52 +265,54 @@ theorem not_semiSimple_pi {ι : Type*} {Z : ι → Type*} [∀ i, TopologicalSpa
 
 /-! ### Small spaces used as retracts -/
 
-/-- A type with the indiscrete topology. -/
-def Indiscrete (n : ℕ) : Type := Fin (n + 1)
+/-- The chain with `n + 1` points `0 < 1 < ⋯ < n`, whose open sets are the upper sets. -/
+def Chain (n : ℕ) : Type := Fin (n + 1)
 
-instance (n : ℕ) : TopologicalSpace (Indiscrete n) := ⊤
-instance (n : ℕ) : Fintype (Indiscrete n) := inferInstanceAs (Fintype (Fin _))
-instance (n : ℕ) : Nonempty (Indiscrete n) := inferInstanceAs (Nonempty (Fin _))
-instance (n : ℕ) : IndiscreteTopology (Indiscrete n) := ⟨rfl⟩
+instance (n : ℕ) : LinearOrder (Chain n) := inferInstanceAs (LinearOrder (Fin (n + 1)))
+instance (n : ℕ) : OrderBot (Chain n) := inferInstanceAs (OrderBot (Fin (n + 1)))
+instance (n : ℕ) : TopologicalSpace (Chain n) := Topology.upperSet (Chain n)
+instance (n : ℕ) : Topology.IsUpperSet (Chain n) := ⟨rfl⟩
+instance (n : ℕ) : Fintype (Chain n) := inferInstanceAs (Fintype (Fin _))
+instance (n : ℕ) : Finite (Chain n) := Finite.of_fintype _
+instance (n : ℕ) : Nonempty (Chain n) := inferInstanceAs (Nonempty (Fin _))
+instance (n : ℕ) : T0Space (Chain n) := Topology.IsUpperSet.t0Space
 
-instance (n : ℕ) : ConnectedSpace (Indiscrete n) where
-  toNonempty := inferInstance
-  isPreconnected_univ := by
-    refine isPreconnected_iff_subset_of_disjoint.2 fun u v hu hv huv _ ↦ ?_
-    rcases (TopologicalSpace.isOpen_top_iff u).1 hu with rfl | rfl
-    · rcases (TopologicalSpace.isOpen_top_iff v).1 hv with rfl | rfl
-      · simp_all
-      · exact Or.inr (subset_univ _)
-    · exact Or.inl (subset_univ _)
+/-- Every point of a chain specialises to its least point. -/
+theorem specializes_bot_chain {n : ℕ} (x : Chain n) : x ⤳ ⊥ :=
+  Topology.IsUpperSet.specializes_iff_le.2 bot_le
 
-theorem card_indiscrete (n : ℕ) : Nat.card (Indiscrete n) = n + 1 :=
+instance (n : ℕ) : ContractibleSpace (Chain n) :=
+  FinitePoset.contractibleSpace_of_forall_specializes ⊥ specializes_bot_chain
+
+instance (n : ℕ) : ConnectedSpace (Chain n) := inferInstance
+
+/-- The chain `Chain n` has `n + 1` points. -/
+theorem card_chain (n : ℕ) : Nat.card (Chain n) = n + 1 :=
   Nat.card_eq_fintype_card.trans (Fintype.card_fin _)
 
-theorem not_t0Space_indiscrete : ¬T0Space (Indiscrete 1) := fun h ↦ by
-  have hins : Inseparable (show Indiscrete 1 from (0 : Fin 2))
-      (show Indiscrete 1 from (1 : Fin 2)) :=
-    inseparable_iff_forall_isOpen.2 fun s hs ↦ by
-      rcases (TopologicalSpace.isOpen_top_iff s).1 hs with rfl | rfl <;> exact Iff.rfl
-  have hne : (0 : Fin 2) ≠ 1 := by decide
-  exact hne hins.eq
+/-- The two-point chain, the Sierpiński space, is not T₁. -/
+theorem not_t1Space_chain : ¬T1Space (Chain 1) := fun h ↦ by
+  have hne : (show Chain 1 from (1 : Fin 2)) ≠ ⊥ := by decide
+  exact hne (specializes_bot_chain _).eq
 
 instance : ConnectedSpace Pseudocircle :=
   @ConnectedSpace.mk _ _ Pseudocircle.preconnectedSpace inferInstance
 
 instance : PathConnectedSpace Pseudocircle := .of_locallyPathConnectedSpace
 
-/-- For each `n`, a connected finite space with `4 (n + 1)` points that is not simply connected. -/
-abbrev Loop (n : ℕ) : Type := Pseudocircle × Indiscrete n
+/-- For each `n`, a connected finite T₀ space with `4 (n + 1)` points that is not simply
+connected. -/
+abbrev Loop (n : ℕ) : Type := Pseudocircle × Chain n
 
 instance (n : ℕ) : PathConnectedSpace (Loop n) := .of_locallyPathConnectedSpace
 
 theorem not_simplyConnectedSpace_loop (n : ℕ) : ¬SimplyConnectedSpace (Loop n) :=
   not_simplyConnectedSpace_of_retract (X := Loop n)
-    ⟨fun y ↦ (y, show Indiscrete n from (0 : Fin (n + 1))), by fun_prop⟩
+    ⟨fun y ↦ (y, (⊥ : Chain n)), by fun_prop⟩
     ⟨Prod.fst, continuous_fst⟩ (fun _ ↦ rfl) HomotopyMore.pseudo
 
 theorem card_loop (n : ℕ) : Nat.card (Loop n) = 4 * (n + 1) := by
-  rw [Nat.card_prod, card_indiscrete, Nat.card_eq_fintype_card]
+  rw [Nat.card_prod, card_chain, Nat.card_eq_fintype_card]
   rfl
 
 /-- The discrete space with `n + 2` points. -/
@@ -389,8 +396,8 @@ theorem secondCountableTopology : SecondCountableTopology BabelCube :=
 
 instance : Nonempty BabelCube := inferInstanceAs (Nonempty (∀ i : Index, Factor i))
 
-/-- Every nonempty finite space is a retract of the Babel cube. -/
-theorem exists_retract (Y : Type*) [TopologicalSpace Y] [Finite Y] [Nonempty Y] :
+/-- Every nonempty finite T₀ space is a retract of the Babel cube. -/
+theorem exists_retract (Y : Type*) [TopologicalSpace Y] [T0Space Y] [Finite Y] [Nonempty Y] :
     ∃ s : C(Y, BabelCube), ∃ r : C(BabelCube, Y), ∀ y, r (s y) = y := by
   obtain ⟨i, ⟨e⟩⟩ := exists_homeomorph Y
   exact retract_of_homeomorph (Z := Factor) (Classical.arbitrary _) i e
@@ -406,9 +413,13 @@ theorem mk_eq_continuum : Cardinal.mk BabelCube = Cardinal.continuum :=
       rw [card_factor e]
       simp)
 
-theorem not_t0Space : ¬T0Space BabelCube := by
-  obtain ⟨s, r, h⟩ := exists_retract (Indiscrete 1)
-  exact not_t0Space_of_retract s r h not_t0Space_indiscrete
+/-- The Babel cube is T₀: it is a product of T₀ spaces. -/
+instance t0Space : T0Space BabelCube := inferInstanceAs (T0Space (∀ i : Index, Factor i))
+
+/-- The Babel cube is not T₁: the Sierpiński space is a retract. -/
+theorem not_t1Space : ¬T1Space BabelCube := by
+  obtain ⟨s, r, h⟩ := exists_retract (Chain 1)
+  exact not_t1Space_of_retract s r h not_t1Space_chain
 
 theorem not_normalSpace : ¬NormalSpace BabelCube := by
   obtain ⟨s, r, h⟩ := exists_retract Pseudocircle
@@ -455,8 +466,9 @@ theorem pathPreconnectedSpace : PathPreconnectedSpace ConnectedBabelCube :=
 theorem locallyPathConnectedSpace : LocallyPathConnectedSpace ConnectedBabelCube :=
   inferInstanceAs (LocallyPathConnectedSpace (∀ i : ConnectedIndex, Factor i.val))
 
-/-- Every nonempty connected finite space is a retract of the connected Babel cube. -/
-theorem exists_retract (Y : Type*) [TopologicalSpace Y] [Finite Y] [ConnectedSpace Y] :
+/-- Every nonempty connected finite T₀ space is a retract of the connected Babel cube. -/
+theorem exists_retract (Y : Type*) [TopologicalSpace Y] [T0Space Y] [Finite Y]
+    [ConnectedSpace Y] :
     ∃ s : C(Y, ConnectedBabelCube), ∃ r : C(ConnectedBabelCube, Y), ∀ y, r (s y) = y := by
   obtain ⟨i, ⟨e⟩⟩ := exists_homeomorph Y
   have : ConnectedSpace (Factor i) := connectedSpace_of_homeomorph e
@@ -468,20 +480,25 @@ theorem locallyCompactSpace : LocallyCompactSpace ConnectedBabelCube :=
 
 theorem mk_eq_continuum : Cardinal.mk ConnectedBabelCube = Cardinal.continuum := by
   refine mk_pi_eq_continuum (Z := fun i : ConnectedIndex ↦ Factor i.val) ?_
-  have hinf := infinite_of_card (Y := fun n ↦ Indiscrete (n + 1)) (fun m n hmn ↦ by
-    have h : Nat.card (Indiscrete (m + 1)) = Nat.card (Indiscrete (n + 1)) := hmn
-    rw [card_indiscrete, card_indiscrete] at h
+  have hinf := infinite_of_card (Y := fun n ↦ Chain (n + 1)) (fun m n hmn ↦ by
+    have h : Nat.card (Chain (m + 1)) = Nat.card (Chain (n + 1)) := hmn
+    rw [card_chain, card_chain] at h
     omega)
     (p := fun i ↦ ∃ h : ConnectedSpace (Factor i), 2 ≤ Nat.card (Factor i))
-    fun n i ⟨e⟩ ↦ ⟨connectedSpace_of_homeomorph e, by rw [card_factor e, card_indiscrete]; omega⟩
+    fun n i ⟨e⟩ ↦ ⟨connectedSpace_of_homeomorph e, by rw [card_factor e, card_chain]; omega⟩
   intro hfin
   refine hinf ((hfin.image Subtype.val).subset ?_)
   rintro i ⟨hc, h2⟩
   exact ⟨⟨i, hc⟩, h2, rfl⟩
 
-theorem not_t0Space : ¬T0Space ConnectedBabelCube := by
-  obtain ⟨s, r, h⟩ := exists_retract (Indiscrete 1)
-  exact not_t0Space_of_retract s r h not_t0Space_indiscrete
+/-- The connected Babel cube is T₀: it is a product of T₀ spaces. -/
+instance t0Space : T0Space ConnectedBabelCube :=
+  inferInstanceAs (T0Space (∀ i : ConnectedIndex, Factor i.val))
+
+/-- The connected Babel cube is not T₁: the Sierpiński space is a retract. -/
+theorem not_t1Space : ¬T1Space ConnectedBabelCube := by
+  obtain ⟨s, r, h⟩ := exists_retract (Chain 1)
+  exact not_t1Space_of_retract s r h not_t1Space_chain
 
 theorem not_normalSpace : ¬NormalSpace ConnectedBabelCube := by
   obtain ⟨s, r, h⟩ := exists_retract Pseudocircle

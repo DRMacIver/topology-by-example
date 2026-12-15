@@ -13,25 +13,26 @@ public import Mathlib.Data.Nat.Pairing
 # Self-similarity of the Babel cubes
 
 The *normal form* of the Babel cube is the product `∏_{(i, n) : Index × ℕ} Factor i`, in which
-every homeomorphism class of nonempty finite spaces occurs countably infinitely often.
+every homeomorphism class of nonempty finite T₀ spaces occurs countably infinitely often.
 
 * `BabelCube.nonempty_homeomorph_normalForm_of_infinite`: a countable product of nonempty finite
-  spaces in which every class occurs infinitely often is homeomorphic to the normal form;
+  T₀ spaces in which every class occurs infinitely often is homeomorphic to the normal form;
 * `BabelCube.nonempty_homeomorph_tail`: the product of the factors outside a finite set of
   classes is homeomorphic to the normal form, and so is the Babel cube itself;
 * `BabelCube.nonempty_homeomorph_prod`, `BabelCube.nonempty_homeomorph_pi_nat`: the Babel cube
-  absorbs countable products of nonempty finite spaces, and is homeomorphic to its countable
+  absorbs countable products of nonempty finite T₀ spaces, and is homeomorphic to its countable
   power;
 * `BabelCube.exists_open_homeomorph`: the Babel cube has a basis of open sets homeomorphic to it;
 * `BabelCube.nonempty_homeomorph_of_isCompact_isOpen`: every nonempty compact open subset of the
   Babel cube is homeomorphic to it.
 
-The same holds for the connected Babel cube, with connected finite spaces throughout.
+The same holds for the connected Babel cube, with connected finite T₀ spaces throughout.
 
 The key step for the tails is that, for each pair `p = (i, n)`, the class of
-`Factor i × Indiscrete (q - 1)` for a suitable prime `q = q p` lies outside the finite set, and
+`Factor i × Chain (q - 1)` for a suitable prime `q = q p` lies outside the finite set, and
 these classes are pairwise different: their cardinalities `|Factor i| * q` are, by primality,
-when each `q p` exceeds the cardinality of `Factor i`.
+when each `q p` exceeds the cardinality of `Factor i`. The chain `Chain (q - 1)` has `q` points
+and is connected and T₀, so the padded spaces are again (connected) finite T₀ spaces.
 
 This file was written by Claude (Anthropic's AI model) working under the direction of
 David R. MacIver, who reviews it and is responsible for it.
@@ -129,11 +130,11 @@ theorem nonempty_homeomorph_pi_prod_prod [Countable ι]
   exact ⟨(Homeomorph.sumPiEquivProdPi _ _ _).symm.trans f⟩
 
 /-- For a finite set `E` of classes there is an injective assignment `p ↦ φ p` of classes outside
-`E` such that `F (φ p)` is homeomorphic to `F p.1 × Indiscrete (n p)`. -/
-theorem exists_injective_prod_indiscrete [Countable ι] [∀ i, Finite (F i)] [∀ i, Nonempty (F i)]
-    (hmul : ∀ (i : ι) (n : ℕ), ∃ j, Nonempty (F j ≃ₜ F i × Indiscrete n)) (E : Finset ι) :
+`E` such that `F (φ p)` is homeomorphic to `F p.1 × Chain (n p)`. -/
+theorem exists_injective_prod_chain [Countable ι] [∀ i, Finite (F i)] [∀ i, Nonempty (F i)]
+    (hmul : ∀ (i : ι) (n : ℕ), ∃ j, Nonempty (F j ≃ₜ F i × Chain n)) (E : Finset ι) :
     ∃ φ : ι × ℕ → ι, Injective φ ∧ (∀ p, φ p ∉ E) ∧
-      ∃ n : ι × ℕ → ℕ, ∀ p, Nonempty (F (φ p) ≃ₜ F p.1 × Indiscrete (n p)) := by
+      ∃ n : ι × ℕ → ℕ, ∀ p, Nonempty (F (φ p) ≃ₜ F p.1 × Chain (n p)) := by
   obtain ⟨enc, henc⟩ := Countable.exists_injective_nat (ι × ℕ)
   let s : ι × ℕ → ℕ := fun p ↦ Nat.card (F p.1)
   let M : ℕ := E.sup fun e ↦ Nat.card (F e)
@@ -149,7 +150,7 @@ theorem exists_injective_prod_indiscrete [Countable ι] [∀ i, Finite (F i)] [�
   have hspos : ∀ p, 0 < s p := fun p ↦ Nat.card_pos
   choose φ hφ using fun p : ι × ℕ ↦ hmul p.1 (q p - 1)
   have hcard : ∀ p, Nat.card (F (φ p)) = s p * q p := fun p ↦ by
-    rw [Nat.card_congr (hφ p).some.toEquiv, Nat.card_prod, card_indiscrete]
+    rw [Nat.card_congr (hφ p).some.toEquiv, Nat.card_prod, card_chain]
     have := (hq p).two_le
     congr 1
     omega
@@ -176,11 +177,11 @@ theorem exists_injective_prod_indiscrete [Countable ι] [∀ i, Finite (F i)] [�
 `∏_{(i, n)} F i`. -/
 theorem nonempty_homeomorph_pi_prod_tail [Countable ι] [∀ i, Finite (F i)] [∀ i, Nonempty (F i)]
     (huniq : ∀ i j, Nonempty (F i ≃ₜ F j) → i = j)
-    (hmul : ∀ (i : ι) (n : ℕ), ∃ j, Nonempty (F j ≃ₜ F i × Indiscrete n))
-    (hind : ∀ n, ∃ i, Nonempty (Indiscrete n ≃ₜ F i)) (E : Finset ι) :
+    (hmul : ∀ (i : ι) (n : ℕ), ∃ j, Nonempty (F j ≃ₜ F i × Chain n))
+    (hind : ∀ n, ∃ i, Nonempty (Chain n ≃ₜ F i)) (E : Finset ι) :
     Nonempty ((∀ i : {i : ι // i ∉ E}, F i.val) ≃ₜ ∀ p : ι × ℕ, F p.1) := by
   classical
-  obtain ⟨φ, hinj, hE, n, hφ⟩ := exists_injective_prod_indiscrete hmul E
+  obtain ⟨φ, hinj, hE, n, hφ⟩ := exists_injective_prod_chain hmul E
   let φ' : ι × ℕ → {i : ι // i ∉ E} := fun p ↦ ⟨φ p, hE p⟩
   have hinj' : Injective φ' := fun p p' h ↦ hinj (congrArg Subtype.val h)
   let R : Type := {j : {i : ι // i ∉ E} // j ∉ range φ'}
@@ -189,10 +190,10 @@ theorem nonempty_homeomorph_pi_prod_tail [Countable ι] [∀ i, Finite (F i)] [�
   let h2 : (∀ j : {j : {i : ι // i ∉ E} // j ∈ range φ'}, F j.val.val) ≃ₜ ∀ p, F (φ p) :=
     (Homeomorph.piCongrLeft (Y := fun j : {j : {i : ι // i ∉ E} // j ∈ range φ'} ↦ F j.val.val)
       (Equiv.ofInjective φ' hinj')).symm
-  let h3 : (∀ p, F (φ p)) ≃ₜ (∀ p : ι × ℕ, F p.1) × ∀ p, Indiscrete (n p) :=
+  let h3 : (∀ p, F (φ p)) ≃ₜ (∀ p : ι × ℕ, F p.1) × ∀ p, Chain (n p) :=
     (Homeomorph.piCongrRight fun p ↦ (hφ p).some).trans (piProdHomeomorph _ _)
   obtain ⟨f⟩ := nonempty_homeomorph_pi_prod_prod huniq
-    (Sum.elim (fun p : ι × ℕ ↦ Indiscrete (n p)) (fun j : R ↦ F j.val.val)) (by
+    (Sum.elim (fun p : ι × ℕ ↦ Chain (n p)) (fun j : R ↦ F j.val.val)) (by
       rintro (p | j)
       · exact hind (n p)
       · exact ⟨j.val.val, ⟨.refl _⟩⟩)
@@ -277,10 +278,10 @@ theorem eq_of_homeomorph {i j : Index} (h : Nonempty (Factor i ≃ₜ Factor j))
   rw [← Quotient.out_eq i, ← Quotient.out_eq j]
   exact Quotient.sound h
 
-/-- The product of a factor with an indiscrete space is homeomorphic to a factor. -/
-theorem exists_homeomorph_prod_indiscrete (i : Index) (n : ℕ) :
-    ∃ j, Nonempty (Factor j ≃ₜ Factor i × Indiscrete n) := by
-  obtain ⟨j, ⟨e⟩⟩ := exists_homeomorph (Factor i × Indiscrete n)
+/-- The product of a factor with a chain is homeomorphic to a factor. -/
+theorem exists_homeomorph_prod_chain (i : Index) (n : ℕ) :
+    ∃ j, Nonempty (Factor j ≃ₜ Factor i × Chain n) := by
+  obtain ⟨j, ⟨e⟩⟩ := exists_homeomorph (Factor i × Chain n)
   exact ⟨j, ⟨e.symm⟩⟩
 
 /-- The normal form of the Babel cube: every class occurs countably infinitely often. -/
@@ -288,10 +289,10 @@ def NormalForm : Type := ∀ p : Index × ℕ, Factor p.1
 
 instance : TopologicalSpace NormalForm := Pi.topologicalSpace
 
-/-- A countable product of nonempty finite spaces in which every homeomorphism class occurs
+/-- A countable product of nonempty finite T₀ spaces in which every homeomorphism class occurs
 infinitely often is homeomorphic to the normal form. -/
 theorem nonempty_homeomorph_normalForm_of_infinite {K : Type} [Countable K] (Y : K → Type)
-    [∀ k, TopologicalSpace (Y k)] [∀ k, Finite (Y k)] [∀ k, Nonempty (Y k)]
+    [∀ k, TopologicalSpace (Y k)] [∀ k, T0Space (Y k)] [∀ k, Finite (Y k)] [∀ k, Nonempty (Y k)]
     (h : ∀ i : Index, {k | Nonempty (Y k ≃ₜ Factor i)}.Infinite) :
     Nonempty ((∀ k, Y k) ≃ₜ NormalForm) :=
   nonempty_homeomorph_pi_prod (fun _ _ ↦ eq_of_homeomorph) Y (fun k ↦ exists_homeomorph (Y k)) h
@@ -300,8 +301,8 @@ theorem nonempty_homeomorph_normalForm_of_infinite {K : Type} [Countable K] (Y :
 form. -/
 theorem nonempty_homeomorph_tail (E : Finset Index) :
     Nonempty ((∀ i : {i : Index // i ∉ E}, Factor i.val) ≃ₜ NormalForm) :=
-  nonempty_homeomorph_pi_prod_tail (fun _ _ ↦ eq_of_homeomorph) exists_homeomorph_prod_indiscrete
-    (fun n ↦ exists_homeomorph (Indiscrete n)) E
+  nonempty_homeomorph_pi_prod_tail (fun _ _ ↦ eq_of_homeomorph) exists_homeomorph_prod_chain
+    (fun n ↦ exists_homeomorph (Chain n)) E
 
 /-- The Babel cube is homeomorphic to its normal form. -/
 theorem nonempty_homeomorph_normalForm : Nonempty (BabelCube ≃ₜ NormalForm) := by
@@ -309,22 +310,23 @@ theorem nonempty_homeomorph_normalForm : Nonempty (BabelCube ≃ₜ NormalForm) 
   exact ⟨(Homeomorph.piCongrLeft (Y := Factor)
     (Equiv.subtypeUnivEquiv fun i ↦ Finset.notMem_empty i)).symm.trans f⟩
 
-/-- The normal form absorbs a countable product of nonempty finite spaces. -/
+/-- The normal form absorbs a countable product of nonempty finite T₀ spaces. -/
 theorem nonempty_homeomorph_normalForm_prod {K : Type} [Countable K] (Y : K → Type)
-    [∀ k, TopologicalSpace (Y k)] [∀ k, Finite (Y k)] [∀ k, Nonempty (Y k)] :
+    [∀ k, TopologicalSpace (Y k)] [∀ k, T0Space (Y k)] [∀ k, Finite (Y k)] [∀ k, Nonempty (Y k)] :
     Nonempty ((NormalForm × ∀ k, Y k) ≃ₜ NormalForm) :=
   nonempty_homeomorph_pi_prod_prod (fun _ _ ↦ eq_of_homeomorph) Y fun k ↦ exists_homeomorph (Y k)
 
-/-- The Babel cube absorbs a countable product of nonempty finite spaces. -/
+/-- The Babel cube absorbs a countable product of nonempty finite T₀ spaces. -/
 theorem nonempty_homeomorph_prod {K : Type} [Countable K] (Y : K → Type)
-    [∀ k, TopologicalSpace (Y k)] [∀ k, Finite (Y k)] [∀ k, Nonempty (Y k)] :
+    [∀ k, TopologicalSpace (Y k)] [∀ k, T0Space (Y k)] [∀ k, Finite (Y k)] [∀ k, Nonempty (Y k)] :
     Nonempty ((BabelCube × ∀ k, Y k) ≃ₜ BabelCube) := by
   obtain ⟨e⟩ := nonempty_homeomorph_normalForm
   obtain ⟨f⟩ := nonempty_homeomorph_normalForm_prod Y
   exact ⟨(e.prodCongr (.refl _)).trans (f.trans e.symm)⟩
 
-/-- The Babel cube absorbs a nonempty finite space. -/
-theorem nonempty_homeomorph_prod_finite (A : Type) [TopologicalSpace A] [Finite A] [Nonempty A] :
+/-- The Babel cube absorbs a nonempty finite T₀ space. -/
+theorem nonempty_homeomorph_prod_finite (A : Type) [TopologicalSpace A] [T0Space A] [Finite A]
+    [Nonempty A] :
     Nonempty ((BabelCube × A) ≃ₜ BabelCube) := by
   obtain ⟨f⟩ := nonempty_homeomorph_prod fun _ : Unit ↦ A
   exact ⟨((Homeomorph.refl _).prodCongr (Homeomorph.funUnique Unit A).symm).trans f⟩
@@ -383,17 +385,17 @@ theorem eq_of_homeomorph {i j : ConnectedIndex} (h : Nonempty (Factor i.val ≃�
     i = j :=
   Subtype.ext (BabelCube.eq_of_homeomorph h)
 
-/-- Every nonempty connected finite space is homeomorphic to a connected factor. -/
-theorem exists_homeomorph (Y : Type*) [TopologicalSpace Y] [Finite Y] [ConnectedSpace Y] :
+/-- Every nonempty connected finite T₀ space is homeomorphic to a connected factor. -/
+theorem exists_homeomorph (Y : Type*) [TopologicalSpace Y] [T0Space Y] [Finite Y]
+    [ConnectedSpace Y] :
     ∃ i : ConnectedIndex, Nonempty (Y ≃ₜ Factor i.val) := by
   obtain ⟨i, ⟨e⟩⟩ := BabelCube.exists_homeomorph Y
   exact ⟨⟨i, connectedSpace_of_homeomorph e⟩, ⟨e⟩⟩
 
-/-- The product of a connected factor with an indiscrete space is homeomorphic to a connected
-factor. -/
-theorem exists_homeomorph_prod_indiscrete (i : ConnectedIndex) (n : ℕ) :
-    ∃ j : ConnectedIndex, Nonempty (Factor j.val ≃ₜ Factor i.val × Indiscrete n) := by
-  obtain ⟨j, ⟨e⟩⟩ := exists_homeomorph (Factor i.val × Indiscrete n)
+/-- The product of a connected factor with a chain is homeomorphic to a connected factor. -/
+theorem exists_homeomorph_prod_chain (i : ConnectedIndex) (n : ℕ) :
+    ∃ j : ConnectedIndex, Nonempty (Factor j.val ≃ₜ Factor i.val × Chain n) := by
+  obtain ⟨j, ⟨e⟩⟩ := exists_homeomorph (Factor i.val × Chain n)
   exact ⟨j, ⟨e.symm⟩⟩
 
 /-- The normal form of the connected Babel cube: every connected class occurs countably
@@ -402,10 +404,11 @@ def NormalForm : Type := ∀ p : ConnectedIndex × ℕ, Factor p.1.val
 
 instance : TopologicalSpace NormalForm := Pi.topologicalSpace
 
-/-- A countable product of nonempty connected finite spaces in which every connected class occurs
-infinitely often is homeomorphic to the normal form. -/
+/-- A countable product of nonempty connected finite T₀ spaces in which every connected class
+occurs infinitely often is homeomorphic to the normal form. -/
 theorem nonempty_homeomorph_normalForm_of_infinite {K : Type} [Countable K] (Y : K → Type)
-    [∀ k, TopologicalSpace (Y k)] [∀ k, Finite (Y k)] [∀ k, ConnectedSpace (Y k)]
+    [∀ k, TopologicalSpace (Y k)] [∀ k, T0Space (Y k)] [∀ k, Finite (Y k)]
+    [∀ k, ConnectedSpace (Y k)]
     (h : ∀ i : ConnectedIndex, {k | Nonempty (Y k ≃ₜ Factor i.val)}.Infinite) :
     Nonempty ((∀ k, Y k) ≃ₜ NormalForm) :=
   nonempty_homeomorph_pi_prod (F := fun i : ConnectedIndex ↦ Factor i.val)
@@ -416,8 +419,8 @@ normal form. -/
 theorem nonempty_homeomorph_tail (E : Finset ConnectedIndex) :
     Nonempty ((∀ i : {i : ConnectedIndex // i ∉ E}, Factor i.val.val) ≃ₜ NormalForm) :=
   nonempty_homeomorph_pi_prod_tail (F := fun i : ConnectedIndex ↦ Factor i.val)
-    (fun _ _ ↦ eq_of_homeomorph) exists_homeomorph_prod_indiscrete
-    (fun n ↦ exists_homeomorph (Indiscrete n)) E
+    (fun _ _ ↦ eq_of_homeomorph) exists_homeomorph_prod_chain
+    (fun n ↦ exists_homeomorph (Chain n)) E
 
 /-- The connected Babel cube is homeomorphic to its normal form. -/
 theorem nonempty_homeomorph_normalForm : Nonempty (ConnectedBabelCube ≃ₜ NormalForm) := by
@@ -425,23 +428,26 @@ theorem nonempty_homeomorph_normalForm : Nonempty (ConnectedBabelCube ≃ₜ Nor
   exact ⟨(Homeomorph.piCongrLeft (Y := fun i : ConnectedIndex ↦ Factor i.val)
     (Equiv.subtypeUnivEquiv fun i ↦ Finset.notMem_empty i)).symm.trans f⟩
 
-/-- The normal form absorbs a countable product of nonempty connected finite spaces. -/
+/-- The normal form absorbs a countable product of nonempty connected finite T₀ spaces. -/
 theorem nonempty_homeomorph_normalForm_prod {K : Type} [Countable K] (Y : K → Type)
-    [∀ k, TopologicalSpace (Y k)] [∀ k, Finite (Y k)] [∀ k, ConnectedSpace (Y k)] :
+    [∀ k, TopologicalSpace (Y k)] [∀ k, T0Space (Y k)] [∀ k, Finite (Y k)]
+    [∀ k, ConnectedSpace (Y k)] :
     Nonempty ((NormalForm × ∀ k, Y k) ≃ₜ NormalForm) :=
   nonempty_homeomorph_pi_prod_prod (F := fun i : ConnectedIndex ↦ Factor i.val)
     (fun _ _ ↦ eq_of_homeomorph) Y fun k ↦ exists_homeomorph (Y k)
 
-/-- The connected Babel cube absorbs a countable product of nonempty connected finite spaces. -/
+/-- The connected Babel cube absorbs a countable product of nonempty connected finite T₀
+spaces. -/
 theorem nonempty_homeomorph_prod {K : Type} [Countable K] (Y : K → Type)
-    [∀ k, TopologicalSpace (Y k)] [∀ k, Finite (Y k)] [∀ k, ConnectedSpace (Y k)] :
+    [∀ k, TopologicalSpace (Y k)] [∀ k, T0Space (Y k)] [∀ k, Finite (Y k)]
+    [∀ k, ConnectedSpace (Y k)] :
     Nonempty ((ConnectedBabelCube × ∀ k, Y k) ≃ₜ ConnectedBabelCube) := by
   obtain ⟨e⟩ := nonempty_homeomorph_normalForm
   obtain ⟨f⟩ := nonempty_homeomorph_normalForm_prod Y
   exact ⟨(e.prodCongr (.refl _)).trans (f.trans e.symm)⟩
 
-/-- The connected Babel cube absorbs a nonempty connected finite space. -/
-theorem nonempty_homeomorph_prod_finite (A : Type) [TopologicalSpace A] [Finite A]
+/-- The connected Babel cube absorbs a nonempty connected finite T₀ space. -/
+theorem nonempty_homeomorph_prod_finite (A : Type) [TopologicalSpace A] [T0Space A] [Finite A]
     [ConnectedSpace A] : Nonempty ((ConnectedBabelCube × A) ≃ₜ ConnectedBabelCube) := by
   obtain ⟨f⟩ := nonempty_homeomorph_prod fun _ : Unit ↦ A
   exact ⟨((Homeomorph.refl _).prodCongr (Homeomorph.funUnique Unit A).symm).trans f⟩
