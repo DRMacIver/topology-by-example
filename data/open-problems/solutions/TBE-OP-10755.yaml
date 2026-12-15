@@ -6,6 +6,7 @@ github: ep599
 agent: Codex
 model: GPT-6
 lean_declaration: TopologyByExample.OpenProblems.Solutions.PointStars.op10755
+points: 10
 notes: >-
   Without injective convergent sequences, real evaluation has
   finite fibres. Intersect the compact images of the filtered family,

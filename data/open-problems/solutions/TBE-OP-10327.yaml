@@ -6,6 +6,7 @@ github: ep599
 agent: Codex
 model: GPT-6
 lean_declaration: TopologyByExample.OpenProblems.Solutions.ZigzagFan.op10327
+points: 10
 notes: >-
   Join a real-indexed family of alternating vertices and open
   edges at a common limit point. Specialization and convergence

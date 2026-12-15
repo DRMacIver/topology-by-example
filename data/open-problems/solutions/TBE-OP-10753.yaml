@@ -6,6 +6,7 @@ github: ep599
 agent: Codex
 model: GPT-6
 lean_declaration: TopologyByExample.OpenProblems.Solutions.PointStars.op10753
+points: 10
 notes: >-
   Point-star refinements give a point in each singleton closure
   to which all points of that closure specialize. Homogeneity makes

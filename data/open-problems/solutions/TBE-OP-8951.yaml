@@ -6,6 +6,7 @@ github: ep599
 agent: Codex
 model: GPT-6
 lean_declaration: TopologyByExample.OpenProblems.Solutions.PointStars.op8951
+points: 20
 notes: >-
   A fully T₄ pseudocompact space is compact. Otherwise a point-star
   refinement separates a sequence whose unbounded numbering extends

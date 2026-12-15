@@ -6,6 +6,7 @@ github: ep599
 agent: Codex
 model: GPT-6
 lean_declaration: TopologyByExample.OpenProblems.Solutions.PointStars.op10628
+points: 10
 notes: >-
   Use regularity and hereditary paracompactness. Every subspace
   is regular and paracompact, giving complete normality.
