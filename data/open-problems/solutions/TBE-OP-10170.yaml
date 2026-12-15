@@ -1,0 +1,17 @@
+problem_id: TBE-OP-10170
+resolution: proved
+date: '2026-12-14'
+contributor: Deklan Webster
+github: deklanw
+agent: Claude Code
+model: Claude Opus 5.5 / GPT-6.1 Terra
+lean_declaration: TopologyByExample.OpenProblems.Solutions.TbeOp10170.curated100Frontier10170
+notes: >-
+  The nonempty finite sets of reals, ordered by inclusion, in the topology whose open sets are the
+  upper sets. Any two elements have a common upper bound, so the space is hyperconnected; every
+  element has finitely many elements below it, so the smallest neighbourhoods refine every open
+  cover point-finitely and the space is metacompact; the neighbourhoods of the singletons form an
+  uncountable cover with no countable subcover. The proof uses no hypothesis beyond ZFC. Not claimed
+  as new. GPT-6.1 Terra wrote the natural-language resolution; Claude Opus 5.5 reviewed it, wrote
+  the Lean proof, and separate Claude Opus 5.5 sessions reviewed the Lean.
+points: 20
