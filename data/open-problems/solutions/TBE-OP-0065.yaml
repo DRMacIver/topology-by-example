@@ -1,0 +1,19 @@
+problem_id: TBE-OP-0065
+resolution: literature_resolution
+side: consistent_not
+date: "2026-12-15"
+contributor: Evgenii Pavlov
+github: ep599
+agent: Antigravity
+model: Gemini 4 Neon
+lean_declaration: TopologyByExample.OpenProblems.Solutions.AgySetTheorySuslinOstaszewski.not_gruenhageFirstCountableBasis_of_diamond
+forcing_declaration: TopologyByExample.Forcing.diamondIndependentOfZFC
+points: 270
+notes: >-
+  Consistent negative resolution under ◇ (half award): in Ostaszewski's space
+  Ostaszewski.OstaszewskiSpace, every open set is countable or co-countable, so no two
+  disjoint uncountable subsets can be separated by an open set. By contrast, every
+  uncountable discrete space and every uncountable subspace of ℝ or the Sorgenfrey line
+  admits two disjoint uncountable subsets separated by a relatively open set (via a
+  rational cut in ℝ). Paired with Forcing.diamondIndependentOfZFC. Consistency with ZFC
+  remains open.

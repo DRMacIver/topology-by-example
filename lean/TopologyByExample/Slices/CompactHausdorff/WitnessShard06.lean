@@ -761,8 +761,19 @@ private theorem fact35RTSZOWM35K : ZeroDimensionalSpace ((sp2XGA6Z7C6BFO) × (sp
   propLogic4Q5CNDSGR3JZ _ _ fact6KNDTE6ONL4G fact6KNDTE6ONL4G (fun _ _ ↦ «conditional_rule.product-zero-dimensional.forward» (X := (sp2XGA6Z7C6BFO)) (Y := (sp2XGA6Z7C6BFO)))
 private theorem fact7BMJLFS5WT7T : ZeroDimensionalSpace (spMR46ZFHR2TPU) :=
   propLogicKINAS5AIREAH _ _ _ factZIPIIYJQBRDN fact35RTSZOWM35K («conditional_rule.sum-zero-dimensional» (X := (spRNKIBVE2R7EL)) (Y := ((sp2XGA6Z7C6BFO) × (sp2XGA6Z7C6BFO))))
-private theorem factEX7IXIQKIYLT : ¬(ExtremallyDisconnected TopologyByExample.OmegaOne) :=
-  propLogicT6Q6UI2ZKA6R _ _ _ factGH3LC7OEYI4T factTEMCBTUMLK3V (fun _ _ ↦ «conditional_rule.extremally-disconnected-t2-implies-sequentially-discrete» (X := (TopologyByExample.OmegaOne)))
+set_option maxHeartbeats 0 in
+-- The generated table or proof scales with the selected finite theory and witness inventory.
+private theorem factEX7IXIQKIYLT : ¬(ExtremallyDisconnected TopologyByExample.OmegaOne) := by
+  have h431 : (∃ o : LinearOrder TopologyByExample.OmegaOne, @OrderTopology TopologyByExample.OmegaOne _ o.toPreorder) → (ExtremallyDisconnected TopologyByExample.OmegaOne) → (DiscreteTopology TopologyByExample.OmegaOne) := by
+    clear * -
+    let X : Type _ := TopologyByExample.OmegaOne
+    intro h1 h2
+    let : ExtremallyDisconnected TopologyByExample.OmegaOne := h2
+    first
+    | exact («conditional_rule.linearly-orderable-extremally-disconnected-implies-discrete» (X := X) (h1 := h1) : DiscreteTopology TopologyByExample.OmegaOne)
+    | exact («conditional_rule.linearly-orderable-extremally-disconnected-implies-discrete» (X := X) (h1 := ⟨inferInstance, h1.choose_spec⟩) : DiscreteTopology TopologyByExample.OmegaOne)
+  have h430 : ¬(ExtremallyDisconnected TopologyByExample.OmegaOne) := propLogic7P4VMALEVM6E (DiscreteTopology TopologyByExample.OmegaOne) (ExtremallyDisconnected TopologyByExample.OmegaOne) (∃ o : LinearOrder TopologyByExample.OmegaOne, @OrderTopology TopologyByExample.OmegaOne _ o.toPreorder) factGSBMQ3UJGMFN factL26MC52ZZ6NR h431
+  exact h430
 private theorem factZLQGQELZOXX5 : ¬(ExtremallyDisconnected (spRNKIBVE2R7EL)) :=
   propLogicFMFBO3QBI4TO _ _ factEX7IXIQKIYLT («conditional_rule.one-point-compactification-extremally-disconnected» (X := (TopologyByExample.OmegaOne)))
 private theorem factNNBQYAJMBKPM : ¬(ExtremallyDisconnected (spMR46ZFHR2TPU)) :=
