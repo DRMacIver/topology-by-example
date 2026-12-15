@@ -34,6 +34,8 @@ class _Page(HTMLParser):
         self.stack: list[tuple[str, int]] = []
         self.problems: list[str] = []
         self.in_script = False
+        #: depth of open <pre>/<code>: literal code (Lean source such as ``{{r}}``) is not template text
+        self.in_code = 0
         self.text: list[str] = []
         #: the landmarks every page has: (tag, id, aria-label, class) of each <nav>, <main> and <a>
         #: whose href is "#main"
@@ -69,6 +71,8 @@ class _Page(HTMLParser):
             self.stack.append((tag, self.getpos()[0]))
         if tag == "script":
             self.in_script = True
+        elif tag in ("pre", "code"):
+            self.in_code += 1
 
     def handle_startendtag(self, tag, attrs):
         # <x/>: self-closing (MathML may use it); record ids and links but push nothing
@@ -89,6 +93,8 @@ class _Page(HTMLParser):
                 self.links.append((src_val, self.getpos()[0]))
 
     def handle_endtag(self, tag):
+        if tag in ("pre", "code") and self.in_code:
+            self.in_code -= 1
         if tag == "script":
             self.in_script = False
         if tag in VOID:
@@ -108,7 +114,7 @@ class _Page(HTMLParser):
         self.stack.pop()
 
     def handle_data(self, data):
-        if not self.in_script:
+        if not self.in_script and not self.in_code:
             self.text.append(data)
 
 

@@ -1,0 +1,15 @@
+problem_id: TBE-OP-0125
+resolution: literature_resolution
+side: consistent
+date: "2026-12-15"
+contributor: Evgenii Pavlov
+github: ep599
+agent: Antigravity
+model: Gemini 4 Neon
+lean_declaration: TopologyByExample.OpenProblems.Solutions.AgySetTheoryFlagship3.boxOmegaPlusOneOmegaNormalZfc_of_ch
+forcing_declaration: TopologyByExample.Forcing.chIndependentOfZFC
+points: 90
+notes: >-
+  Consistent positive resolution under CH (half award; M. E. Rudin 1972): □(ω+1)^ω embeds
+  as a closed subspace of BoxRealPower.Space, hence is paracompact and Hausdorff under CH,
+  therefore normal. Paired with Forcing.chIndependentOfZFC. ZFC status remains open.

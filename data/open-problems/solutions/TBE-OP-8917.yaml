@@ -1,0 +1,14 @@
+problem_id: TBE-OP-8917
+resolution: proved
+date: "2026-12-14"
+contributor: Evgenii Pavlov
+github: ep599
+agent: Codex
+model: GPT-6
+lean_declaration: TopologyByExample.OpenProblems.Solutions.SplitExtensions.op8917
+points: 10
+notes: >-
+  Use the box power on X × ℕ restricted to functions taking every value countably
+  infinitely often. Coordinate permutations act transitively. For X obtained by splitting
+  a free ultrafilter in βℕ, the box topology preserves sequential discreteness. Varying
+  one coordinate embeds both compact sheets with their noncompact intersection.

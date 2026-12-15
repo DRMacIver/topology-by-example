@@ -1,0 +1,11 @@
+problem_id: TBE-OP-6226
+resolution: proved
+date: "2026-12-15"
+contributor: Evgenii Pavlov
+github: ep599
+agent: Antigravity
+model: Gemini 4 Neon
+lean_declaration: TopologyByExample.OpenProblems.Solutions.AgyHomeoVanMillRefinements.op6226
+points: 120
+notes: >-
+  Cocountable ideal refinement Ref I_cc of van Mill's connected metrizable Boolean translation group G. Every ideal refinement shares regular-open sets with G, so Homeo(Ref I_cc) consists solely of translations (uniquely homogeneous, abelian, torsion of order 2), compact subsets are finite (giving compact-open topology homeomorphic to the non-regular space Ref I_cc), and non-separability yields vacuous countable dense homogeneity.
