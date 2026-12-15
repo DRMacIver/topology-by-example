@@ -62,6 +62,7 @@ public import TopologyByExample.Spaces.DispersionCardinality
 public import TopologyByExample.Spaces.EverywhereDoubledLine
 public import TopologyByExample.Spaces.ExtensionCardinality
 public import TopologyByExample.Spaces.FedorchukSpine
+public import TopologyByExample.Spaces.FixedPointPseudocircle
 public import TopologyByExample.Spaces.FortissimoSierpinski
 public import TopologyByExample.Spaces.FranklinRajagopalanPowerNormal
 public import TopologyByExample.Spaces.FranklinRajagopalanSums

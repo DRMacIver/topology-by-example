@@ -35,6 +35,7 @@ import TopologyByExample.Spaces.CombSpace
 import TopologyByExample.Spaces.CountableBouquetOfCircles
 import TopologyByExample.Spaces.DisjointCubes
 import TopologyByExample.Spaces.ErdosStars
+import TopologyByExample.Spaces.FixedPointPseudocircle
 import TopologyByExample.Spaces.InfiniteCage
 import TopologyByExample.Spaces.IntegerBroom
 import TopologyByExample.Spaces.IntervalTwoPoints

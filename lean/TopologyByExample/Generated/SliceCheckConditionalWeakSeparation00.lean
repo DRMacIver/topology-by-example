@@ -30,6 +30,7 @@ public import TopologyByExample.Spaces.CWWild
 public import TopologyByExample.Spaces.CWWildCylinder
 public import TopologyByExample.Spaces.CWWildOrbits
 public import TopologyByExample.Spaces.CollapsedBernstein
+public import TopologyByExample.Spaces.FixedPointPseudocircle
 public import TopologyByExample.Spaces.OpenNatBernsteinIndiscrete
 public import TopologyByExample.Spaces.Plane
 public import TopologyByExample.Spaces.Presentation.Cells

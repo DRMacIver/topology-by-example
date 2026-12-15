@@ -31,6 +31,7 @@ public import TopologyByExample.Spaces.CWWildOrbits
 public import TopologyByExample.Spaces.ClosureComplementOriginal
 public import TopologyByExample.Spaces.CompactSuslinInterval
 public import TopologyByExample.Spaces.DiscreteNat
+public import TopologyByExample.Spaces.FixedPointPseudocircle
 public import TopologyByExample.Spaces.FranklinRajagopalan
 public import TopologyByExample.Spaces.FranklinRajagopalanPower
 public import TopologyByExample.Spaces.FranklinRajagopalanPowerNormal

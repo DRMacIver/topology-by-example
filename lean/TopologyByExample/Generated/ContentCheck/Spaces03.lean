@@ -80,6 +80,7 @@ public import TopologyByExample.Spaces.FiniteSupportCocountable
 public import TopologyByExample.Spaces.FiniteSupportExtension
 public import TopologyByExample.Spaces.FiniteSupportFilters
 public import TopologyByExample.Spaces.FiniteSupportPaths
+public import TopologyByExample.Spaces.FixedPointPseudocircle
 public import TopologyByExample.Spaces.FragaRodriguesWallace
 public import TopologyByExample.Spaces.FranklinRajagopalan
 public import TopologyByExample.Spaces.FranklinRajagopalanPowerNormal

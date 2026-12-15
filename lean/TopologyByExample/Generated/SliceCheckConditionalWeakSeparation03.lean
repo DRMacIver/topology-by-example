@@ -24,6 +24,7 @@ public import TopologyByExample.Operators.Sum
 public import TopologyByExample.Spaces.AppertSpace
 public import TopologyByExample.Spaces.CompactHausdorffFedorchuk
 public import TopologyByExample.Spaces.DiscreteReals
+public import TopologyByExample.Spaces.FixedPointPseudocircle
 public import TopologyByExample.Spaces.PuncturedFedorchuk
 public import TopologyByExample.Spaces.SmallFedorchuk
 public import TopologyByExample.Spaces.ThomasPlank

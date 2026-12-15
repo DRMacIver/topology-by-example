@@ -37,6 +37,7 @@ import TopologyByExample.Spaces.DisjointCubes
 import TopologyByExample.Spaces.ErdosClosure
 import TopologyByExample.Spaces.ErdosProfile
 import TopologyByExample.Spaces.ErdosStars
+import TopologyByExample.Spaces.FixedPointPseudocircle
 import TopologyByExample.Spaces.IntegerBroom
 import TopologyByExample.Spaces.IrrationalCoordinateArcs
 import TopologyByExample.Spaces.IrrationalCoordinatePlane

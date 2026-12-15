@@ -61,6 +61,8 @@ public import TopologyByExample.Spaces.EulerComponents
 public import TopologyByExample.Spaces.FiniteSupportCocountable
 public import TopologyByExample.Spaces.FiniteSupportExtension
 public import TopologyByExample.Spaces.FiniteSupportPaths
+public import TopologyByExample.Spaces.FixedPointPseudocircle
+public import TopologyByExample.Spaces.KannanRamp
 public import TopologyByExample.Spaces.LargeBlockTrees
 public import TopologyByExample.Spaces.MisraPart01
 public import TopologyByExample.Spaces.MisraPart03
@@ -286,6 +288,7 @@ public import TopologyByExample.Theorems.FiniteDimensionalSobriety
 public import TopologyByExample.Theorems.FiniteHomotopyExamples
 public import TopologyByExample.Theorems.FiniteNeighbourhoods
 public import TopologyByExample.Theorems.FinitePowerSelection
+public import TopologyByExample.Theorems.FiniteRankCover
 public import TopologyByExample.Theorems.FixedPointProduct
 public import TopologyByExample.Theorems.FixedPointProperty
 public import TopologyByExample.Theorems.FrechetProductMetric
@@ -405,6 +408,7 @@ public import TopologyByExample.Theorems.PathlessConeTransfers
 public import TopologyByExample.Theorems.PathlessDegreeZero
 public import TopologyByExample.Theorems.PerfectCountableProducts
 public import TopologyByExample.Theorems.PerfectSecondCountableProduct
+public import TopologyByExample.Theorems.PerfectShrinking
 public import TopologyByExample.Theorems.PerfectlyNormalCompact
 public import TopologyByExample.Theorems.PerfectlyNormalSigmaBasis
 public import TopologyByExample.Theorems.PiBases
@@ -1982,6 +1986,10 @@ example (X : Type u) [TopologicalSpace X] [T0Space X] [FirstCountableTopology X]
 example (X : Type u) [TopologicalSpace X] [TopologyByExample.FixedPointProperty X] :
     PreconnectedSpace X :=
     TopologyByExample.PolishSpaces.fixedPointProperty_preconnected
+-- fixed-point-property-implies-has-closed-point: Spaces with the fixed-point property have a closed point
+example (X : Type u) [TopologicalSpace X] [TopologyByExample.FixedPointProperty X] :
+    TopologyByExample.HasClosedPoint X :=
+    TopologyByExample.FixedPointProperty.hasClosedPoint
 -- frechet-urysohn-implies-radial: Fréchet–Urysohn spaces are radial
 example (X : Type u) [TopologicalSpace X] [FrechetUrysohnSpace X] :
     TopologyByExample.RadialSpace X :=
@@ -2360,6 +2368,9 @@ example (X : Type u) [TopologicalSpace X] (h1 : ∃ o : LinearOrder X, @OrderTop
 example (X : Type u) [TopologicalSpace X] (h1 : ∃ o : LinearOrder X, @OrderTopology X _ o.toPreorder) [TotallyDisconnectedSpace X] :
     TotallySeparatedSpace X :=
     by obtain ⟨o, h⟩ := h1; have : OrderTopology X := h; exact TopologyByExample.totallySeparatedSpace_of_orderTopology
+-- local-retractions-h-space-strict-unit: Small retracts near a homotopy unit inherit a strict unit
+noncomputable example := @TopologyByExample.KannanRamp.local_unit
+assert_standard_axioms TopologyByExample.KannanRamp.local_unit
 -- locally-arc-connected-implies-locally-path-connected: Locally arc connected spaces are locally path connected
 example (X : Type u) [TopologicalSpace X] [TopologyByExample.LocallyArcConnectedSpace X] :
     LocallyPathConnectedSpace X :=
@@ -2588,6 +2599,10 @@ example (X : Type u) [TopologicalSpace X] [NormalSpace X] [PreconnectedSpace X] 
 example (X : Type u) [TopologicalSpace X] [NormalSpace X] [TopologyByExample.CountableSpread X] :
     TopologyByExample.CollectionwiseNormalSpace X :=
     TopologyByExample.collectionwiseNormal_of_spread
+-- normal-finite-cantor-bendixson-rank-implies-countably-paracompact: Normal spaces of finite Cantor–Bendixson rank are countably paracompact
+example (X : Type u) [TopologicalSpace X] [NormalSpace X] [TopologyByExample.FiniteCantorBendixsonRankSpace X] :
+    TopologyByExample.CountablyParacompactSpace X :=
+    TopologyByExample.countablyParacompact_of_normal_finiteRank
 -- normal-finite-dimensional-implies-weakly-infinite-dimensional: Normal finite-dimensional spaces are weakly infinite-dimensional
 example (X : Type u) [TopologicalSpace X] [NormalSpace X] [TopologyByExample.FiniteDimensionalSpace X] :
     TopologyByExample.WeaklyInfiniteDimensionalSpace X :=
@@ -3004,6 +3019,10 @@ example (X : Type u) [TopologicalSpace X] :
 example (X : Type u) [TopologicalSpace X] :
     ((T25Space X) → (T25Space (TopologyByExample.PathlessCone X))) ∧ ((T25Space (TopologyByExample.PathlessCone X)) → (T25Space X)) :=
     ⟨fun _ ↦ TopologyByExample.PathlessCone.t25Space, fun _ ↦ TopologyByExample.PathlessCone.t25Space_of⟩
+-- perfectly-normal-implies-shrinking: Perfectly normal spaces are shrinking
+example (X : Type u) [TopologicalSpace X] [PerfectlyNormalSpace X] :
+    TopologyByExample.ShrinkingSpace X :=
+    TopologyByExample.shrinking_of_perfectlyNormal
 -- plane-chart-interval-approximation: Approximation of interval maps by ambient plane charts
 noncomputable example := @TopologyByExample.ArcLike.exists_approximating_plane_chart
 assert_standard_axioms TopologyByExample.ArcLike.exists_approximating_plane_chart
@@ -11878,15 +11897,15 @@ example (X : Type u) [TopologicalSpace X] [Subsingleton X] :
 example (X : Type u) [TopologicalSpace X] [Subsingleton X] :
     TopologyByExample.ShrinkingSpace X := by
   have s1 : TopologyByExample.ShrinkingSpace Empty := by
-    have v_embeddable_in_real_line : TopologyByExample.EmbeddableInRealLine Empty := TopologyByExample.PolishSpaces.embeddableInRealLine_of_isEmpty
-    have i_1 : (TopologyByExample.EmbeddableInRealLine Empty) → TopologyByExample.GeneralizedOrderedSpace Empty := by
+    have v_cw_complex : TopologyByExample.CWComplexSpace Empty := TopologyByExample.empty_cwComplexSpace
+    have i_1 : (TopologyByExample.CWComplexSpace Empty) → PerfectlyNormalSpace Empty := by
       intro h1
-      exact (TopologyByExample.go_of_real_embedding : TopologyByExample.GeneralizedOrderedSpace Empty)
-    have v_go_space : TopologyByExample.GeneralizedOrderedSpace Empty := (i_1 v_embeddable_in_real_line)
-    have i_2 : (TopologyByExample.GeneralizedOrderedSpace Empty) → TopologyByExample.ShrinkingSpace Empty := by
+      exact (TopologyByExample.CWComplexes.cw_perfectlyNormal : PerfectlyNormalSpace Empty)
+    have v_perfectly_normal : PerfectlyNormalSpace Empty := (i_1 v_cw_complex)
+    have i_2 : (PerfectlyNormalSpace Empty) → TopologyByExample.ShrinkingSpace Empty := by
       intro h1
-      exact (TopologyByExample.OrderedShrinking.shrinking : TopologyByExample.ShrinkingSpace Empty)
-    have v_shrinking : TopologyByExample.ShrinkingSpace Empty := (i_2 v_go_space)
+      exact (TopologyByExample.shrinking_of_perfectlyNormal : TopologyByExample.ShrinkingSpace Empty)
+    have v_shrinking : TopologyByExample.ShrinkingSpace Empty := (i_2 v_perfectly_normal)
     exact v_shrinking
   have s2 : TopologyByExample.ShrinkingSpace Unit := by
     have v_ordinal_space : TopologyByExample.OrdinalTopologySpace Unit := TopologyByExample.point_ordinalTopology
@@ -16764,19 +16783,21 @@ example (X : Type u) [TopologicalSpace X] [Nontrivial X] (h2 : ¬(3 ≤ Cardinal
     have v_countably_paracompact : TopologyByExample.CountablyParacompactSpace TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete := (i_2 v_perfectly_normal)
     exact v_countably_paracompact
   have s3 : TopologyByExample.CountablyParacompactSpace Prop := by
+    have v_completely_normal : CompletelyNormalSpace Prop := inferInstance
+    have i_1 : (CompletelyNormalSpace Prop) → NormalSpace Prop := by
+      intro h1
+      exact (inferInstance : NormalSpace Prop)
+    have v_normal : NormalSpace Prop := (i_1 v_completely_normal)
     have v_finite : Finite Prop := inferInstance
-    have i_1 : (Finite Prop) → CompactSpace Prop := by
-      intro h1
-      exact (Finite.compactSpace : CompactSpace Prop)
-    have v_compact : CompactSpace Prop := (i_1 v_finite)
-    have i_2 : (CompactSpace Prop) → CountablyCompactSpace Prop := by
-      intro h1
-      exact (inferInstance : CountablyCompactSpace Prop)
-    have v_countably_compact : CountablyCompactSpace Prop := (i_2 v_compact)
-    have i_3 : (CountablyCompactSpace Prop) → TopologyByExample.CountablyParacompactSpace Prop := by
-      intro h1
-      exact (inferInstance : TopologyByExample.CountablyParacompactSpace Prop)
-    have v_countably_paracompact : TopologyByExample.CountablyParacompactSpace Prop := (i_3 v_countably_compact)
+    have v_t0 : T0Space Prop := inferInstance
+    have i_2 : (Finite Prop) → (T0Space Prop) → TopologyByExample.FiniteCantorBendixsonRankSpace Prop := by
+      intro h1 h2
+      exact (TopologyByExample.finiteCantorBendixsonRankSpace_of_finite_of_t0Space : TopologyByExample.FiniteCantorBendixsonRankSpace Prop)
+    have v_finite_cantor_bendixson_rank : TopologyByExample.FiniteCantorBendixsonRankSpace Prop := (i_2 v_finite v_t0)
+    have i_3 : (NormalSpace Prop) → (TopologyByExample.FiniteCantorBendixsonRankSpace Prop) → TopologyByExample.CountablyParacompactSpace Prop := by
+      intro h1 h2
+      exact (TopologyByExample.countablyParacompact_of_normal_finiteRank : TopologyByExample.CountablyParacompactSpace Prop)
+    have v_countably_paracompact : TopologyByExample.CountablyParacompactSpace Prop := (i_3 v_normal v_finite_cantor_bendixson_rank)
     exact v_countably_paracompact
   rcases TopologyByExample.SmallCardinalities.classify_pair (X := X) h2 with h | h | h
   · exact (TopologyByExample.Homeomorph.countablyParacompactSpace_iff h.some).2 s1
@@ -17000,19 +17021,25 @@ example (X : Type u) [TopologicalSpace X] [Nontrivial X] (h2 : ¬(3 ≤ Cardinal
     have v_dowker : ¬(TopologyByExample.DowkerSpace (TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete)) := fun hj ↦ (i_3 hj) v_countably_paracompact
     exact v_dowker
   have s3 : ¬(TopologyByExample.DowkerSpace (Prop)) := by
-    have v_t1 : ¬(T1Space Prop) := TopologyByExample.Sierpinski.not_t1Space
-    have i_1 : (T2Space Prop) → T1Space Prop := by
+    have v_completely_normal : CompletelyNormalSpace Prop := inferInstance
+    have i_1 : (CompletelyNormalSpace Prop) → NormalSpace Prop := by
       intro h1
-      exact (inferInstance : T1Space Prop)
-    have v_t2 : ¬(T2Space Prop) := fun hj ↦ v_t1 (i_1 hj)
-    have i_2 : (NormalSpace Prop ∧ T2Space Prop) → T2Space Prop := by
+      exact (inferInstance : NormalSpace Prop)
+    have v_normal : NormalSpace Prop := (i_1 v_completely_normal)
+    have v_finite : Finite Prop := inferInstance
+    have v_t0 : T0Space Prop := inferInstance
+    have i_2 : (Finite Prop) → (T0Space Prop) → TopologyByExample.FiniteCantorBendixsonRankSpace Prop := by
+      intro h1 h2
+      exact (TopologyByExample.finiteCantorBendixsonRankSpace_of_finite_of_t0Space : TopologyByExample.FiniteCantorBendixsonRankSpace Prop)
+    have v_finite_cantor_bendixson_rank : TopologyByExample.FiniteCantorBendixsonRankSpace Prop := (i_2 v_finite v_t0)
+    have i_3 : (NormalSpace Prop) → (TopologyByExample.FiniteCantorBendixsonRankSpace Prop) → TopologyByExample.CountablyParacompactSpace Prop := by
+      intro h1 h2
+      exact (TopologyByExample.countablyParacompact_of_normal_finiteRank : TopologyByExample.CountablyParacompactSpace Prop)
+    have v_countably_paracompact : TopologyByExample.CountablyParacompactSpace Prop := (i_3 v_normal v_finite_cantor_bendixson_rank)
+    have i_4 : (TopologyByExample.DowkerSpace (Prop)) → ¬(TopologyByExample.CountablyParacompactSpace Prop) := by
       intro h1
-      exact (TopologyByExample.PropertyCombinations.NormalHausdorff.toT2 h1 : T2Space Prop)
-    have v_normal_hausdorff : ¬(NormalSpace Prop ∧ T2Space Prop) := fun hj ↦ v_t2 (i_2 hj)
-    have i_3 : (TopologyByExample.DowkerSpace (Prop)) → NormalSpace Prop ∧ T2Space Prop := by
-      intro h1
-      exact (TopologyByExample.DowkerSpace.normal h1 : NormalSpace Prop ∧ T2Space Prop)
-    have v_dowker : ¬(TopologyByExample.DowkerSpace (Prop)) := fun hj ↦ v_normal_hausdorff (i_3 hj)
+      exact (TopologyByExample.DowkerSpace.not_countablyParacompact h1 : ¬(TopologyByExample.CountablyParacompactSpace Prop))
+    have v_dowker : ¬(TopologyByExample.DowkerSpace (Prop)) := fun hj ↦ (i_4 hj) v_countably_paracompact
     exact v_dowker
   rcases TopologyByExample.SmallCardinalities.classify_pair (X := X) h2 with h | h | h
   · exact fun hx ↦ s1 ((TopologyByExample.DowkerSpace.invariant h.some).1 hx)
@@ -20917,27 +20944,14 @@ example (X : Type u) [TopologicalSpace X] [Nontrivial X] (h2 : ¬(3 ≤ Cardinal
     exact v_shrinking
   have s2 : TopologyByExample.ShrinkingSpace TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete := by
     have v_indiscrete : IndiscreteTopology TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete := inferInstance
-    have i_1 : (IndiscreteTopology TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete) → TopologyByExample.UltraconnectedSpace TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete := by
+    have i_1 : (IndiscreteTopology TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete) → PerfectlyNormalSpace TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete := by
       intro h1
-      exact (inferInstance : TopologyByExample.UltraconnectedSpace TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete)
-    have v_ultraconnected : TopologyByExample.UltraconnectedSpace TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete := (i_1 v_indiscrete)
-    have i_2 : (TopologyByExample.UltraconnectedSpace TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete) → NormalSpace TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete := by
+      exact (TopologyByExample.IndiscreteTopology.perfectlyNormalSpace : PerfectlyNormalSpace TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete)
+    have v_perfectly_normal : PerfectlyNormalSpace TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete := (i_1 v_indiscrete)
+    have i_2 : (PerfectlyNormalSpace TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete) → TopologyByExample.ShrinkingSpace TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete := by
       intro h1
-      exact (inferInstance : NormalSpace TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete)
-    have v_normal : NormalSpace TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete := (i_2 v_ultraconnected)
-    have v_finite : Finite TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete := inferInstance
-    have i_3 : (Finite TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete) → CompactSpace TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete := by
-      intro h1
-      exact (Finite.compactSpace : CompactSpace TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete)
-    have v_compact : CompactSpace TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete := (i_3 v_finite)
-    have i_4 : (CompactSpace TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete) → ParacompactSpace TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete := by
-      intro h1
-      exact (TopologyByExample.paracompactSpace_of_compactSpace : ParacompactSpace TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete)
-    have v_paracompact : ParacompactSpace TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete := (i_4 v_compact)
-    have i_5 : (NormalSpace TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete) → (ParacompactSpace TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete) → TopologyByExample.ShrinkingSpace TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete := by
-      intro h1 h2
-      exact (TopologyByExample.shrinking_of_normal_paracompact : TopologyByExample.ShrinkingSpace TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete)
-    have v_shrinking : TopologyByExample.ShrinkingSpace TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete := (i_5 v_normal v_paracompact)
+      exact (TopologyByExample.shrinking_of_perfectlyNormal : TopologyByExample.ShrinkingSpace TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete)
+    have v_shrinking : TopologyByExample.ShrinkingSpace TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete := (i_2 v_perfectly_normal)
     exact v_shrinking
   have s3 : TopologyByExample.ShrinkingSpace Prop := by
     have v_completely_normal : CompletelyNormalSpace Prop := inferInstance

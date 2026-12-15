@@ -61,6 +61,7 @@ public import TopologyByExample.Spaces.FiniteSupportCocountable
 public import TopologyByExample.Spaces.FiniteSupportExtension
 public import TopologyByExample.Spaces.FiniteSupportPaths
 public import TopologyByExample.Spaces.FivePresentation
+public import TopologyByExample.Spaces.FixedPointPseudocircle
 public import TopologyByExample.Spaces.FourteenRealSubsets
 public import TopologyByExample.Spaces.GoodDowker
 public import TopologyByExample.Spaces.IncidenceChain
@@ -80,6 +81,7 @@ public import TopologyByExample.Spaces.StarHomotopy
 public import TopologyByExample.Spaces.StoneCechNaturals
 public import TopologyByExample.Spaces.TodorcevicStrongS
 public import TopologyByExample.Spaces.TwoPoleExtension
+public import TopologyByExample.Spaces.UltraHeights
 public import TopologyByExample.Spaces.UltraconnectedSupports
 public import TopologyByExample.Spaces.VanMill.General
 public import TopologyByExample.Theorems.AbelianMinimal
@@ -181,6 +183,7 @@ public import TopologyByExample.Theorems.CompleteProperties
 public import TopologyByExample.Theorems.CompletelyMetrizableUnion
 public import TopologyByExample.Theorems.CompletelyNormalCoherent
 public import TopologyByExample.Theorems.Composants
+public import TopologyByExample.Theorems.ConnectedUltranormal
 public import TopologyByExample.Theorems.Connectedness
 public import TopologyByExample.Theorems.ConnectednessExtremes
 public import TopologyByExample.Theorems.ContinuousMapSecondCountable
@@ -1408,6 +1411,10 @@ example (X : Type u) [TopologicalSpace X] [PreconnectedSpace X] [TopologyByExamp
 example (X : Type u) [TopologicalSpace X] [PreconnectedSpace X] [TotallyDisconnectedSpace X] :
     DiscreteTopology X :=
     TopologyByExample.discreteTopology_of_preconnectedSpace
+-- connected-ultranormal-implies-ultraconnected: Connected ultranormal spaces are ultraconnected
+example (X : Type u) [TopologicalSpace X] [PreconnectedSpace X] [TopologyByExample.UltranormalSpace X] :
+    TopologyByExample.UltraconnectedSpace X :=
+    TopologyByExample.ultraconnected_of_connected_ultranormal
 -- contains-beta-nat-implies-not-countable-spread: A copy of $\beta\mathbb N$ precludes countable spread
 example (X : Type u) [TopologicalSpace X] [TopologyByExample.ContainsBetaNat X] :
     ¬(TopologyByExample.CountableSpread X) :=
@@ -2010,6 +2017,9 @@ assert_standard_axioms TopologyByExample.disjoint_stoneCech_hulls
 example (X : Type u) [TopologicalSpace X] [TopologyByExample.HasDispersionPoint X] [LocallyConnectedSpace X] :
     TopologyByExample.StronglyConnectedSpace X :=
     TopologyByExample.stronglyConnectedSpace_of_hasDispersionPoint_locallyConnected
+-- distinct-large-representatives: Distinct representatives of large sets
+noncomputable example := @TopologyByExample.UltraHeights.representatives
+assert_standard_axioms TopologyByExample.UltraHeights.representatives
 -- door-collectionwise-hausdorff-not-discrete-implies-almost-discrete: Nondiscrete collectionwise Hausdorff door spaces are almost discrete
 example (X : Type u) [TopologicalSpace X] [TopologyByExample.DoorSpace X] [TopologyByExample.CollectionwiseHausdorffSpace X] (h3 : ¬(DiscreteTopology X)) :
     TopologyByExample.AlmostDiscreteSpace X :=
@@ -2214,6 +2224,9 @@ example (X : Type u) [TopologicalSpace X] [FirstCountableTopology X] [TotallySep
 example (X : Type u) [TopologicalSpace X] [TopologyByExample.FixedPointProperty X] [TopologyByExample.EmbeddableInRealLine X] :
     CompactSpace X :=
     TopologyByExample.PolishSpaces.fixedPointProperty_embeddableInRealLine_compact
+-- fixed-point-property-singleton-closure-chains: Chains of singleton closures in spaces with the fixed-point property
+noncomputable example := @TopologyByExample.FixedPointProperty.chain
+assert_standard_axioms TopologyByExample.FixedPointProperty.chain
 -- fourteen-closure-complement-sets: A real subset with fourteen distinct closure–complement sets
 noncomputable example := @TopologyByExample.FourteenRealSubsets.card_reachable
 assert_standard_axioms TopologyByExample.FourteenRealSubsets.card_reachable

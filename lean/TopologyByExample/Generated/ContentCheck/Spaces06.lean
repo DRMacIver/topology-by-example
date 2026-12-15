@@ -85,6 +85,7 @@ public import TopologyByExample.Spaces.ErdosSpace
 public import TopologyByExample.Spaces.ErdosStars
 public import TopologyByExample.Spaces.ExtensionCardinality
 public import TopologyByExample.Spaces.FewMapsLimits
+public import TopologyByExample.Spaces.FixedPointPseudocircle
 public import TopologyByExample.Spaces.FranklinRajagopalan
 public import TopologyByExample.Spaces.FranklinRajagopalanPower
 public import TopologyByExample.Spaces.FranklinRajagopalanPowerNormal

@@ -36,6 +36,7 @@ public import TopologyByExample.Spaces.CollapsedBernstein
 public import TopologyByExample.Spaces.CompactSuslinInterval
 public import TopologyByExample.Spaces.ErdosNormExtension
 public import TopologyByExample.Spaces.ErdosNormExtensionHomeomorphisms
+public import TopologyByExample.Spaces.FixedPointPseudocircle
 public import TopologyByExample.Spaces.NyikosPart03
 public import TopologyByExample.Spaces.OpenNatBernsteinIndiscrete
 public import TopologyByExample.Spaces.Plane

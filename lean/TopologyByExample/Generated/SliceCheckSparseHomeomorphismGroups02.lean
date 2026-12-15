@@ -33,6 +33,7 @@ import TopologyByExample.Spaces.CWWildOrbits
 import TopologyByExample.Spaces.CompactHausdorffBatch4ZfcSpaces
 import TopologyByExample.Spaces.CompactHausdorffHighWeightSpaces
 import TopologyByExample.Spaces.DiscreteSourceCardinalities
+import TopologyByExample.Spaces.FixedPointPseudocircle
 import TopologyByExample.Spaces.HomeomorphismGroupSpaces
 import TopologyByExample.Spaces.IncidenceExamples
 import TopologyByExample.Spaces.LexicographicIntegerOmegaOne

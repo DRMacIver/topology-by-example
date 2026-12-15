@@ -76,6 +76,7 @@ public import TopologyByExample.Spaces.DoubleEndpointUS
 public import TopologyByExample.Spaces.DuncanSpace
 public import TopologyByExample.Spaces.DuplicateBranchSpace
 public import TopologyByExample.Spaces.ExtensionCardinality
+public import TopologyByExample.Spaces.FixedPointPseudocircle
 public import TopologyByExample.Spaces.FranklinRajagopalanInitial
 public import TopologyByExample.Spaces.FranklinRajagopalanPowerNormal
 public import TopologyByExample.Spaces.FranklinRajagopalanSums

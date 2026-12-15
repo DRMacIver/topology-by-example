@@ -84,6 +84,7 @@ public import TopologyByExample.Spaces.ErdosStars
 public import TopologyByExample.Spaces.EulerComponents
 public import TopologyByExample.Spaces.FiniteNonabelian
 public import TopologyByExample.Spaces.FiniteSupportScott
+public import TopologyByExample.Spaces.FixedPointPseudocircle
 public import TopologyByExample.Spaces.FortissimoCardinalities
 public import TopologyByExample.Spaces.GapGrid
 public import TopologyByExample.Spaces.Gustin
@@ -92,6 +93,7 @@ public import TopologyByExample.Spaces.Helly
 public import TopologyByExample.Spaces.HewittTelophase
 public import TopologyByExample.Spaces.HyperKannan
 public import TopologyByExample.Spaces.IntervalTwoPoints
+public import TopologyByExample.Spaces.KannanRamp
 public import TopologyByExample.Spaces.LayeredMoore
 public import TopologyByExample.Spaces.MichaelLine
 public import TopologyByExample.Spaces.MillerAttachmentSpaces
@@ -129,6 +131,7 @@ public import TopologyByExample.Spaces.ThomasPlank
 public import TopologyByExample.Spaces.TightNovak
 public import TopologyByExample.Spaces.TodorcevicStrongS
 public import TopologyByExample.Spaces.TodorcevicStrongSResults
+public import TopologyByExample.Spaces.UltraHeights
 public import TopologyByExample.Spaces.UltrafilterCorkscrewTreeSpaces
 public import TopologyByExample.Spaces.UncountablePetalBouquet
 public import TopologyByExample.Spaces.UnitInterval
@@ -1827,6 +1830,23 @@ example : Nonempty TopologyByExample.FiniteSupportScott.Space :=
 -- Condition nontrivial of finite-support-scott
 example : Nontrivial TopologyByExample.FiniteSupportScott.Space :=
     inferInstance
+-- fixed-point-pseudocircle
+noncomputable example : TopologicalSpace TopologyByExample.FixedPointPseudocircle.Space := inferInstance
+-- fixed-point-pseudocircle: euler-characteristic-zero = true
+example : TopologyByExample.EulerCharacteristicZeroSpace TopologyByExample.FixedPointPseudocircle.Space :=
+    TopologyByExample.FixedPointPseudocircle.eulerZero
+-- fixed-point-pseudocircle: fixed-point-property = true
+example : TopologyByExample.FixedPointProperty TopologyByExample.FixedPointPseudocircle.Space :=
+    TopologyByExample.FixedPointPseudocircle.fixedPoint
+-- Result fixed-point-pseudocircle/homology: The central pseudocircle induces homology isomorphisms
+noncomputable example := @TopologyByExample.FixedPointPseudocircle.homology
+assert_standard_axioms TopologyByExample.FixedPointPseudocircle.homology
+-- Condition nonempty of fixed-point-pseudocircle
+example : Nonempty TopologyByExample.FixedPointPseudocircle.Space :=
+    inferInstance
+-- Condition nontrivial of fixed-point-pseudocircle
+example : Nontrivial TopologyByExample.FixedPointPseudocircle.Space :=
+    inferInstance
 -- gustin-sequence-space
 noncomputable example : TopologicalSpace TopologyByExample.Gustin := inferInstance
 -- gustin-sequence-space: biconnected = false
@@ -2002,6 +2022,23 @@ noncomputable example : TopologicalSpace (TopologyByExample.OpenExtension (WithT
 -- indiscrete-three-open-extension: biconnected = false
 example : ¬(TopologyByExample.BiconnectedSpace (TopologyByExample.OpenExtension (WithTopology (Fin 3) ⊤))) :=
     TopologyByExample.not_biconnectedSpace_openExtension_indiscreteThree
+-- kannan-labelled-line
+noncomputable example : TopologicalSpace TopologyByExample.KannanRamp.Space := inferInstance
+-- kannan-labelled-line: contractible = true
+example : ContractibleSpace TopologyByExample.KannanRamp.Space :=
+    TopologyByExample.KannanRamp.contractible
+-- kannan-labelled-line: h-space = false
+example : ¬(TopologyByExample.AdmitsHSpaceStructure TopologyByExample.KannanRamp.Space) :=
+    TopologyByExample.KannanRamp.not_hspace
+-- kannan-labelled-line: t2 = true
+example : T2Space TopologyByExample.KannanRamp.Space :=
+    inferInstance
+-- Condition nonempty of kannan-labelled-line
+example : Nonempty TopologyByExample.KannanRamp.Space :=
+    inferInstance
+-- Condition nontrivial of kannan-labelled-line
+example : Nontrivial TopologyByExample.KannanRamp.Space :=
+    inferInstance
 -- layered-moore
 noncomputable example : TopologicalSpace TopologyByExample.LayeredMoore.Space := inferInstance
 -- layered-moore: functionally-hausdorff = false
@@ -3693,6 +3730,26 @@ assert_standard_axioms TopologyByExample.ClosedRealRaySums.complementInteriorClo
 -- Condition nonempty of two-closed-rays-and-interval
 example : Nonempty TopologyByExample.ClosedRealRaySums.Space :=
     TopologyByExample.ClosedRealRaySums.nonempty_space
+-- ultra-heights
+noncomputable example : TopologicalSpace TopologyByExample.UltraHeights.Space := inferInstance
+-- ultra-heights: core-compact = true
+example : TopologyByExample.CoreCompactSpace TopologyByExample.UltraHeights.Space :=
+    TopologyByExample.UltraHeights.core
+-- ultra-heights: k1-space = false
+example : ¬(CompactlyCoherentSpace TopologyByExample.UltraHeights.Space) :=
+    TopologyByExample.UltraHeights.not_one
+-- Result ultra-heights/representatives: Assigning distinct coordinates to closed families
+noncomputable example := @TopologyByExample.UltraHeights.existence
+assert_standard_axioms TopologyByExample.UltraHeights.existence
+-- Result ultra-heights/finite-projection: Finite projections of compact sets
+noncomputable example := @TopologyByExample.UltraHeights.projection_finite
+assert_standard_axioms TopologyByExample.UltraHeights.projection_finite
+-- Condition nonempty of ultra-heights
+example : Nonempty TopologyByExample.UltraHeights.Space :=
+    inferInstance
+-- Condition nontrivial of ultra-heights
+example : Nontrivial TopologyByExample.UltraHeights.Space :=
+    inferInstance
 -- ultrafilter-cantor-chain
 noncomputable example : TopologicalSpace TopologyByExample.UltrafilterCantorChain := inferInstance
 -- ultrafilter-cantor-chain: baire = false

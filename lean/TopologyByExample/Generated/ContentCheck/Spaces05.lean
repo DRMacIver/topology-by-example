@@ -71,6 +71,7 @@ public import TopologyByExample.Spaces.EulerComponents
 public import TopologyByExample.Spaces.FanCardinality
 public import TopologyByExample.Spaces.FibreLine
 public import TopologyByExample.Spaces.FivePresentation
+public import TopologyByExample.Spaces.FixedPointPseudocircle
 public import TopologyByExample.Spaces.ForkTips
 public import TopologyByExample.Spaces.FranklinRajagopalanPoint
 public import TopologyByExample.Spaces.FranklinRajagopalanPowerNormal

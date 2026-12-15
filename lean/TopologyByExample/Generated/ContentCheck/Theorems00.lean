@@ -55,6 +55,7 @@ public import TopologyByExample.Spaces.EulerComponents
 public import TopologyByExample.Spaces.FiniteSupportCocountable
 public import TopologyByExample.Spaces.FiniteSupportExtension
 public import TopologyByExample.Spaces.FiniteSupportPaths
+public import TopologyByExample.Spaces.FixedPointPseudocircle
 public import TopologyByExample.Spaces.GenericLuzinSelection
 public import TopologyByExample.Spaces.HewittBands
 public import TopologyByExample.Spaces.KannanBranches
@@ -65,6 +66,7 @@ public import TopologyByExample.Spaces.Presentation.Cells
 public import TopologyByExample.Spaces.Presentation.ConeHomology
 public import TopologyByExample.Spaces.RigidCozero
 public import TopologyByExample.Spaces.StarMetrization
+public import TopologyByExample.Spaces.UltraHeights
 public import TopologyByExample.Spaces.UltraconnectedSupports
 public import TopologyByExample.Theorems.AbelianSummands
 public import TopologyByExample.Theorems.AlexandrovSpaces
@@ -79,6 +81,7 @@ public import TopologyByExample.Theorems.ArcLikeCharacterization
 public import TopologyByExample.Theorems.ArcScattered
 public import TopologyByExample.Theorems.ArtinianHomology
 public import TopologyByExample.Theorems.ArtinianLoops
+public import TopologyByExample.Theorems.AttachedNormal
 public import TopologyByExample.Theorems.BelowMeasurable
 public import TopologyByExample.Theorems.BetaPairs
 public import TopologyByExample.Theorems.BiconnectedObstructions
@@ -337,6 +340,7 @@ public import TopologyByExample.Theorems.PathlessHomology
 public import TopologyByExample.Theorems.PerfectCountableProducts
 public import TopologyByExample.Theorems.PerfectMetacompact
 public import TopologyByExample.Theorems.PerfectSecondCountableProduct
+public import TopologyByExample.Theorems.PerfectShrinking
 public import TopologyByExample.Theorems.PerfectlyNormalSigmaBasis
 public import TopologyByExample.Theorems.PiBases
 public import TopologyByExample.Theorems.PiCharacterTransfers
@@ -725,6 +729,10 @@ example (X : Type u) [TopologicalSpace X] [TopologyByExample.ContainsBetaNat X] 
 example (X : Type u) [TopologicalSpace X] :
     ((TopologyByExample.CountableDimensionalSpace (TopologyByExample.AttachedLines X)) → (TopologyByExample.CountableDimensionalSpace X)) :=
     fun h ↦ by let := h; exact TopologyByExample.AttachedLines.countableDimensional
+-- attached-lines-normal: Attaching lines preserves normality
+example (X : Type u) [TopologicalSpace X] [NormalSpace X] :
+    NormalSpace (TopologyByExample.AttachedLines X) :=
+    TopologyByExample.AttachedLines.normal
 -- attached-lines-t1: Attaching lines preserves $T_1$
 example (X : Type u) [TopologicalSpace X] [T1Space X] :
     T1Space (TopologyByExample.AttachedLines X) :=
@@ -1428,6 +1436,9 @@ example (X : Type u) [TopologicalSpace X] [ContractibleSpace X] (h2 : ∃ o : Li
 -- coordinate-lines-closed-cover-rectangle: Rectangles in countable closed covers
 noncomputable example := @TopologyByExample.exists_rectangle_subset_closed_cover
 assert_standard_axioms TopologyByExample.exists_rectangle_subset_closed_cover
+-- core-compact-open-traces: Core compactness from traces of open sets
+noncomputable example := @TopologyByExample.UltraHeights.core_of_reflects
+assert_standard_axioms TopologyByExample.UltraHeights.core_of_reflects
 -- core-compact-t1-p-space-implies-discrete: Core-compact T₁ P-spaces are discrete
 example (X : Type u) [TopologicalSpace X] [TopologyByExample.PSpace X] [T1Space X] [TopologyByExample.CoreCompactSpace X] :
     DiscreteTopology X :=
@@ -1756,6 +1767,9 @@ assert_standard_axioms IsCountablyCompact.disjoint_nhdsSet_nhds_of_forall_disjoi
 example (X : Type u) [TopologicalSpace X] [TopologyByExample.CountablyParacompactSpace X] :
     TopologyByExample.CountablyMetacompactSpace X :=
     inferInstance
+-- countably-paracompact-sigma-shrinking: From a regular σ-shrinking to a shrinking
+noncomputable example := @TopologyByExample.shrinking_of_sigma
+assert_standard_axioms TopologyByExample.shrinking_of_sigma
 -- cozero-projection-separable: Projection along a nonempty separable factor preserves cozero sets
 noncomputable example := @TopologyByExample.CozeroComplementedSpace.projection
 assert_standard_axioms TopologyByExample.CozeroComplementedSpace.projection
@@ -2125,6 +2139,9 @@ example (X : Type u) [TopologicalSpace X] [FirstCountableTopology X] [T2Space X]
 example (X : Type u) [TopologicalSpace X] [FirstCountableTopology X] [ZeroDimensionalSpace X] [T1Space X] [Nonempty X] :
     TopologyByExample.AdmitsHSpaceStructure X :=
     TopologyByExample.admitsHSpace_of_firstCountable_zeroDimensional
+-- fixed-point-property-closed-specialization: Every point specialises to a closed point under the fixed-point property
+noncomputable example := @TopologyByExample.FixedPointProperty.closed_specialization
+assert_standard_axioms TopologyByExample.FixedPointProperty.closed_specialization
 -- fixed-point-property-implies-t0: Every space with the fixed point property is T₀
 example (X : Type u) [TopologicalSpace X] [TopologyByExample.FixedPointProperty X] :
     T0Space X :=

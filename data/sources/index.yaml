@@ -2937,3 +2937,10 @@
   journal: Fundamenta Mathematicae
   doi: 10.4064/fm994-1-2016
   url: https://u.cs.biu.ac.il/~tsaban/Pdf/PublishedBackUp/ArhanGpsBU.pdf
+- id: yajima-1989-shrinking
+  kind: reference
+  authors: [Yukinobu Yajima]
+  title: The shrinking property of Σ-products
+  year: 1989
+  journal: Tsukuba Journal of Mathematics
+  url: https://scispace.com/pdf/the-shrinking-property-of-sigma-products-2pre69y97m.pdf

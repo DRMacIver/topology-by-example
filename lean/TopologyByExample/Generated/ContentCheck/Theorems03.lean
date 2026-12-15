@@ -55,6 +55,7 @@ public import TopologyByExample.Spaces.FewMapsLimits
 public import TopologyByExample.Spaces.FiniteSupportCocountable
 public import TopologyByExample.Spaces.FiniteSupportExtension
 public import TopologyByExample.Spaces.FiniteSupportPaths
+public import TopologyByExample.Spaces.FixedPointPseudocircle
 public import TopologyByExample.Spaces.GoodDowker
 public import TopologyByExample.Spaces.KnasterKuratowskiFan
 public import TopologyByExample.Spaces.LargeBlockTrees
@@ -89,6 +90,7 @@ public import TopologyByExample.Theorems.ArcJoining
 public import TopologyByExample.Theorems.ArcLikeApproximation
 public import TopologyByExample.Theorems.ArcLikeCharacterization
 public import TopologyByExample.Theorems.ArcObstructions
+public import TopologyByExample.Theorems.AttachedNormal
 public import TopologyByExample.Theorems.BernsteinMeagreReservoir
 public import TopologyByExample.Theorems.BiconnectedObstructions
 public import TopologyByExample.Theorems.BinaryHomology
@@ -681,6 +683,10 @@ example (X : Type u) [TopologicalSpace X] (h1 : Cardinal.mk X ≤ 2 ^ Cardinal.c
 example (X : Type u) [TopologicalSpace X] [PreconnectedSpace X] :
     PreconnectedSpace (TopologyByExample.AttachedLines X) :=
     TopologyByExample.AttachedLines.connected
+-- attached-lines-countably-metacompact-reflection: Attaching lines reflects countable metacompactness
+example (X : Type u) [TopologicalSpace X] :
+    ((TopologyByExample.CountablyMetacompactSpace (TopologyByExample.AttachedLines X)) → (TopologyByExample.CountablyMetacompactSpace X)) :=
+    fun h ↦ by let := h; exact TopologyByExample.AttachedLines.metacompact
 -- attached-lines-density-at-most-c: Density bounds the number of attached lines
 example (X : Type u) [TopologicalSpace X] :
     ((TopologyByExample.Cardinals.density (TopologyByExample.AttachedLines X) ≤ Cardinal.continuum) → (Cardinal.mk X ≤ Cardinal.continuum)) :=

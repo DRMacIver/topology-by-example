@@ -58,6 +58,7 @@ import TopologyByExample.Spaces.CWWildCylinder
 import TopologyByExample.Spaces.CWWildOrbits
 import TopologyByExample.Spaces.CWWildPaired
 import TopologyByExample.Spaces.CWWildProfiles
+import TopologyByExample.Spaces.FixedPointPseudocircle
 import TopologyByExample.Spaces.Presentation.Cells
 import TopologyByExample.Spaces.Presentation.ConeHomology
 import TopologyByExample.Spaces.RealProjectivePlane

@@ -76,6 +76,7 @@ public import TopologyByExample.Spaces.EllentuckAlmostDisjoint
 public import TopologyByExample.Spaces.EllentuckBaire
 public import TopologyByExample.Spaces.EllentuckCompactness
 public import TopologyByExample.Spaces.EllentuckNormality
+public import TopologyByExample.Spaces.FixedPointPseudocircle
 public import TopologyByExample.Spaces.ForwardGrid
 public import TopologyByExample.Spaces.FragaRodriguesWallace
 public import TopologyByExample.Spaces.FranklinRajagopalanPowerNormal
@@ -90,6 +91,7 @@ public import TopologyByExample.Spaces.IndecomposableExamples
 public import TopologyByExample.Spaces.InfiniteCage
 public import TopologyByExample.Spaces.KannanHausdorff
 public import TopologyByExample.Spaces.KannanPropagation
+public import TopologyByExample.Spaces.KannanRamp
 public import TopologyByExample.Spaces.KannanSpace
 public import TopologyByExample.Spaces.KirchSpace
 public import TopologyByExample.Spaces.KnasterKuratowskiFan
@@ -1849,6 +1851,9 @@ example : ¬(TopologyByExample.CountablePiCharacter TopologyByExample.Kannan.Spa
 -- kannan-rajagopalan-hart: finite = false
 example : ¬(Finite TopologyByExample.Kannan.Space) :=
     TopologyByExample.Kannan.infinite_space
+-- kannan-rajagopalan-hart: h-space = false
+example : ¬(TopologyByExample.AdmitsHSpaceStructure TopologyByExample.Kannan.Space) :=
+    TopologyByExample.KannanRamp.label_not_hspace
 -- kannan-rajagopalan-hart: has-nontrivial-convergent-sequence = true
 example : TopologyByExample.HasNontrivialConvergentSequence TopologyByExample.Kannan.Space :=
     TopologyByExample.Kannan.nontrivialSequence

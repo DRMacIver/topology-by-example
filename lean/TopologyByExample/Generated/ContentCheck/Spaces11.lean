@@ -68,6 +68,7 @@ public import TopologyByExample.Spaces.DuncanSpaceHomeomorphisms
 public import TopologyByExample.Spaces.Earring
 public import TopologyByExample.Spaces.ExtensionCardinality
 public import TopologyByExample.Spaces.FanCardinality
+public import TopologyByExample.Spaces.FixedPointPseudocircle
 public import TopologyByExample.Spaces.ForkPower
 public import TopologyByExample.Spaces.FortRows
 public import TopologyByExample.Spaces.FortSeparation
@@ -81,6 +82,7 @@ public import TopologyByExample.Spaces.IndiscretePair
 public import TopologyByExample.Spaces.IndiscreteSums
 public import TopologyByExample.Spaces.InjectiveMADCompact
 public import TopologyByExample.Spaces.KhalimskyLine
+public import TopologyByExample.Spaces.KhalimskyRank
 public import TopologyByExample.Spaces.KhalimskySequenceInterval
 public import TopologyByExample.Spaces.LeftRay
 public import TopologyByExample.Spaces.LeftRayOmegaPlusOne
@@ -2306,6 +2308,9 @@ example : TopologyByExample.CutPointSpace TopologyByExample.KhalimskyLine :=
 -- khalimsky-line: d-space = true
 example : TopologyByExample.DSpace TopologyByExample.KhalimskyLine :=
     TopologyByExample.DomainTheorySeedValues.khalimskyLine_dSpace
+-- khalimsky-line: finite-cantor-bendixson-rank = true
+example : TopologyByExample.FiniteCantorBendixsonRankSpace TopologyByExample.KhalimskyLine :=
+    TopologyByExample.KhalimskyLine.finiteRank
 -- khalimsky-line: fixed-point-property = false
 example : ¬(TopologyByExample.FixedPointProperty TopologyByExample.KhalimskyLine) :=
     TopologyByExample.KhalimskyLine.not_fixedPointProperty
