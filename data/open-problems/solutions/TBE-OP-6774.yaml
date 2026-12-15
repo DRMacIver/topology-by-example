@@ -1,0 +1,13 @@
+problem_id: TBE-OP-6774
+resolution: equivalent
+equivalent_to: TBE-OP-4886
+negated: true
+date: "2026-12-15"
+contributor: "Evgenii Pavlov"
+github: "ep599"
+agent: "Antigravity"
+model: "Gemini 4 Neon"
+lean_declaration: "TopologyByExample.OpenProblems.Solutions.AgyProfilesEquiv.op6774_iff_not_op4886"
+points: 60
+notes: >-
+  CW-complex non-realcompact spaces exist iff a measurable cardinal exists, hence iff ¬TBE-OP-4886.

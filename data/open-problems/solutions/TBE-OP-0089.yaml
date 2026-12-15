@@ -1,0 +1,15 @@
+problem_id: TBE-OP-0089
+resolution: literature_resolution
+side: consistent_not
+date: "2026-12-15"
+contributor: Evgenii Pavlov
+github: ep599
+agent: Antigravity
+model: Gemini 4 Neon
+lean_declaration: TopologyByExample.OpenProblems.Solutions.AgySetTheoryCardinalsCh.not_ultrafilterNumberLessThanAlmostDisjointNumber_of_ch
+forcing_declaration: TopologyByExample.Forcing.chIndependentOfZFC
+points: 270
+notes: >-
+  Consistent negative resolution under CH (half award): in ZFC no free ultrafilter on ℕ
+  admits a countable filter base (giving ℵ₁ ≤ 𝔲), while under CH 𝔞 = ℵ₁, refuting 𝔲 < 𝔞.
+  Paired with Forcing.chIndependentOfZFC. Consistency of 𝔲 < 𝔞 in general remains open.
