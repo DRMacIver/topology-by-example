@@ -49,6 +49,7 @@ private theorem extraBase : Doubled.HasBase CompactUltrafilterDoubledCantor inft
   intro i hi
   exact by_contra fun hn ↦ hi (hf.mem_toFinset.mpr hn)
 
+/-- The two Cantor layers over the natural numbers with a free ultrafilter. -/
 def compactDoubleDiagram : Doubled.Diagram CompactUltrafilterDoubledCantor ℕ (hyperfilter ℕ) where
   d := nat
   b := base

@@ -52,7 +52,8 @@ end Strong
 
 open Spaces.WilanskyUltrafilterSpace
 
-def wilansky_tips : Tips Space Label where
+/-- The isolated points and ultrafilter tips of Wilansky’s space. -/
+def wilanskyTips : Tips Space Label where
   n := nat
   t := tip
   F := traceFilter
@@ -71,15 +72,15 @@ private theorem mk_label : #Label = 2 ^ 𝔠 := by
 theorem wilansky_size : #Space = 2 ^ 𝔠 := by
   rw [mk_sum, lift_id, lift_id, mk_nat, mk_label, add_comm, add_eq_left power_inf power_inf]
 
-theorem wilansky_extent : 2 ^ 𝔠 ≤ extent Space := mk_label.ge.trans wilansky_tips.extent
+theorem wilansky_extent : 2 ^ 𝔠 ≤ extent Space := mk_label.ge.trans wilanskyTips.extent
 
 theorem wilansky_character : character Space = 𝔠 :=
-  wilansky_tips.character fun p ↦ ⟨some (p, 0), rfl⟩
+  wilanskyTips.character fun p ↦ ⟨some (p, 0), rfl⟩
 
 theorem wilansky_pseudocharacter : pseudocharacter Space ≤ ℵ₀ := by
   have : UniqueSequentialLimitsSpace Space := Spaces.WilanskyUltrafilterSpace.unique
   have : T1Space Space := t1Space_of_uniqueSequentialLimitsSpace
-  exact pseudocharacter_le_of_countable_neighbourhoods wilansky_tips.neighbourhoods
+  exact pseudocharacter_le_of_countable_neighbourhoods wilanskyTips.neighbourhoods
 
 theorem opcWilansky_size : #(OnePoint Space) = 2 ^ 𝔠 := by
   change #(Option Space) = _
@@ -93,11 +94,11 @@ open _root_.OnePoint
 
 private theorem compact_finite {K : Set Space} (hc : IsClosed K) (hk : IsCompact K) :
     K.Finite := by
-  have hf := (hk.inter_right wilansky_tips.closed).finite
-    (wilansky_tips.discrete.mono inter_subset_right)
+  have hf := (hk.inter_right wilanskyTips.closed).finite
+    (wilanskyTips.discrete.mono inter_subset_right)
   apply (((finite_trace hc hk).image nat).union hf).subset
   intro x hx
-  rcases wilansky_tips.cover x with ⟨n, rfl⟩ | ⟨a, rfl⟩
+  rcases wilanskyTips.cover x with ⟨n, rfl⟩ | ⟨a, rfl⟩
   · exact Or.inl ⟨n, hx, rfl⟩
   exact Or.inr ⟨hx, mem_range_self a⟩
 
@@ -154,7 +155,7 @@ theorem opcWilansky_tightness : tightness (OnePoint Space) ≤ ℵ₀ := by
   intro A x hx
   cases x with
   | coe x =>
-    obtain ⟨V, ho, hxV, hc⟩ := wilansky_tips.neighbourhoods x
+    obtain ⟨V, ho, hxV, hc⟩ := wilanskyTips.neighbourhoods x
     let W := OnePoint.some '' V
     refine ⟨W ∩ A, inter_subset_right,
       le_aleph0_iff_set_countable.mpr ((hc.image _).mono inter_subset_left),

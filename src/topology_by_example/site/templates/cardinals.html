@@ -28,7 +28,7 @@ Two further bounds use a maximum.
 {{ cf.proof(t.namespace ~ "piWeight_eq_max_density_piCharacter", "πw = max(d, πχ)") }} and
 {{ cf.proof(t.namespace ~ "weight_le_max_card_character", "w ≤ max(ℵ₀, |X|, χ)") }}.</p>
 <h2 id="symbols">Reading the values</h2>
-<p>Some exact values depend on cardinal arithmetic or on the choice of an ultrafilter.
+<p>Some exact values are expressed using cardinal arithmetic or a specified ultrafilter.
 For example, ℵ₁ ≤ 𝔡 ≤ 𝔠, and CH gives 𝔡 = ℵ₁.
 When a function has several bounds, the table displays a strongest available bound
 on each side. The comparison controls also use bounds that cannot be compared
@@ -57,8 +57,7 @@ and {{ cf.proof(t.namespace ~ "Standard.uniformCharacter", "χ(𝒱)") }}</dt>
 <dd>The least size of a family of members of the indicated ultrafilter such that
 every member contains one from the family. The examples use a fixed free
 ultrafilter 𝒰 on ℕ and a fixed countably incomplete uniform ultrafilter 𝒱
-on ω₁ × ℕ. These values refer to those choices. Other ultrafilters can have
-different bases.</dd>
+on ω₁ × ℕ. These values refer to those choices.</dd>
 </dl>
 <h3>Further inequalities</h3>
 <ul>
@@ -115,6 +114,10 @@ The {{ cf.proof(t.namespace ~ "Unfloored.extent_eq_mk_closed", "extent") }} coun
 {{ cf.proof(t.namespace ~ "Unfloored.character_eq_one", "χ") }} =
 {{ cf.proof(t.namespace ~ "Unfloored.piCharacter_eq_one", "πχ") }} =
 {{ cf.proof(t.namespace ~ "Unfloored.tightness_eq_one", "t") }} = 1.
+On the empty space
+{{ cf.proof(t.namespace ~ "Unfloored.character_eq_zero", "χ") }} =
+{{ cf.proof(t.namespace ~ "Unfloored.piCharacter_eq_zero", "πχ") }} =
+{{ cf.proof(t.namespace ~ "Unfloored.tightness_eq_zero", "t") }} = 0.
 On a finite T₁ space ψ is
 {{ cf.proof(t.namespace ~ "Unfloored.pseudocharacter_eq_one", "1 for two or more points") }}
 and {{ cf.proof(t.namespace ~ "Unfloored.pseudocharacter_eq_zero", "0 otherwise") }}.</p>

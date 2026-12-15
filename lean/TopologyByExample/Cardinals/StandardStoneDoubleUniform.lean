@@ -30,6 +30,7 @@ namespace TopologyByExample.Cardinals.Standard
 
 open Filter UniformUltrafilterDoubledCantor
 
+/-- The two Cantor layers over the uniform ultrafilter space. -/
 def uniformDoubleDiagram :
     Doubled.Diagram UniformUltrafilterDoubledCantor UniformUltrafilterOmegaOne F where
   d := core

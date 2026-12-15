@@ -33,6 +33,7 @@ open Filter UniformUltrafilterOmegaOne
 
 namespace Layer
 
+/-- The index set of the uniform ultrafilter. -/
 abbrev D := UniformUltrafilterOmegaOne
 
 variable {X : Type} [TopologicalSpace X] {c : D → X} {x : X}

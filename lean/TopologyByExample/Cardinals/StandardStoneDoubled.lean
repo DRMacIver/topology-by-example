@@ -33,6 +33,7 @@ namespace Doubled
 
 open Filter TopologicalSpace
 
+/-- The Cantor set used by the two layers. -/
 abbrev C := ℕ → Bool
 
 theorem mk_c : #C = 𝔠 := by
