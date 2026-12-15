@@ -1,0 +1,19 @@
+problem_id: TBE-OP-10274
+resolution: disproved
+date: '2026-12-15'
+contributor: Deklan Webster
+github: deklanw
+agent: Claude Code
+model: Claude Opus 5.5 / GPT-6.3 Astra
+lean_declaration: TopologyByExample.OpenProblems.Solutions.TbeOp10274.not_curated100Frontier10274
+notes: >-
+  Every Alexandrov-discrete biconnected space is coherent. Every point a has a least open
+  neighbourhood, which is compact, and a compact saturated set is a finite union of these, so it
+  suffices that the intersection W of the least neighbourhoods of two points a and c is compact.
+  Otherwise W contains points w and w' with w' not specializing to w, and the disjoint two-point
+  sets {w, a} and {w', c} are connected, while in a biconnected space the complement of a connected
+  set with two points is totally disconnected. The proof uses no hypothesis beyond ZFC. Not claimed
+  as new. GPT-6.3 Astra wrote an unreviewed natural-language resolution; Claude Opus 5.5 formalized
+  its verdict with a different, shorter argument (two disjoint connected two-point sets, instead of
+  Astra's comparability-graph argument). Separate Claude Opus 5.5 sessions reviewed the Lean.
+points: 10

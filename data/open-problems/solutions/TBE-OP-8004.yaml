@@ -1,0 +1,17 @@
+problem_id: TBE-OP-8004
+resolution: proved
+date: '2026-12-15'
+contributor: Deklan Webster
+github: deklanw
+agent: Claude Code
+model: Claude Opus 5.5 / GPT-6.3 Astra
+lean_declaration: TopologyByExample.OpenProblems.Solutions.TbeOp8004.curated100Frontier8004
+notes: >-
+  In F × ℝ, where F is the Knaster–Kuratowski fan with apex v, the union of the graphs of the maps x
+  ↦ q·d(x, v), q ∈ ℚ. It is metrizable; it is connected, since each graph is connected and contains
+  (v, 0); off (v, 0) the first coordinate and the rational slope are continuous, so (v, 0) is a
+  dispersion point; and each graph is closed with empty interior, so the space is meagre. The proof
+  uses no hypothesis beyond ZFC. Not claimed as new. GPT-6.3 Astra wrote an unreviewed
+  natural-language resolution; Claude Opus 5.5 formalized it, following Astra's witness. Separate
+  Claude Opus 5.5 sessions reviewed the Lean.
+points: 20
