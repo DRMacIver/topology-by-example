@@ -72,6 +72,7 @@ public import TopologyByExample.Spaces.LongCircle
 public import TopologyByExample.Spaces.LongLexicographicOrder
 public import TopologyByExample.Spaces.LongRationalRay
 public import TopologyByExample.Spaces.MarkerSeparation
+public import TopologyByExample.Spaces.McCordSixPointTwoSphere
 public import TopologyByExample.Spaces.MillerAttachmentSpaces
 public import TopologyByExample.Spaces.MillerCorkscrewAttachments
 public import TopologyByExample.Spaces.MillerNyikosBlowUpSpaces
@@ -1072,6 +1073,41 @@ example : Nonempty TopologyByExample.LongRationalRay :=
     inferInstance
 -- Condition nontrivial of long-rational-ray
 example : Nontrivial TopologyByExample.LongRationalRay :=
+    inferInstance
+-- mccord-six-point-two-sphere
+noncomputable example : TopologicalSpace TopologyByExample.McCordSixPointTwoSphere.Space := inferInstance
+-- mccord-six-point-two-sphere: acyclic = false
+example : ¬(TopologyByExample.AcyclicSpace TopologyByExample.McCordSixPointTwoSphere.Space) :=
+    TopologyByExample.McCordSixPointTwoSphere.not_acyclicSpace
+-- mccord-six-point-two-sphere: aspherical = false
+example : ¬(TopologyByExample.AsphericalSpace TopologyByExample.McCordSixPointTwoSphere.Space) :=
+    TopologyByExample.McCordSixPointTwoSphere.not_asphericalSpace
+-- mccord-six-point-two-sphere: cardinality-less-than-c = true
+example : Cardinal.mk TopologyByExample.McCordSixPointTwoSphere.Space < Cardinal.continuum :=
+    TopologyByExample.McCordSixPointTwoSphere.cardinality_lt_continuum
+-- mccord-six-point-two-sphere: finitely-generated-homology = true
+example : TopologyByExample.FinitelyGeneratedHomologySpace TopologyByExample.McCordSixPointTwoSphere.Space :=
+    TopologyByExample.McCordSixPointTwoSphere.finitelyGeneratedHomologySpace
+-- mccord-six-point-two-sphere: has-isolated-point = true
+example : TopologyByExample.HasIsolatedPoint TopologyByExample.McCordSixPointTwoSphere.Space :=
+    TopologyByExample.McCordSixPointTwoSphere.hasIsolatedPoint
+-- mccord-six-point-two-sphere: k2-space = true
+example : CompactlyGeneratedSpace TopologyByExample.McCordSixPointTwoSphere.Space :=
+    TopologyByExample.McCordSixPointTwoSphere.compactlyGeneratedSpace
+-- mccord-six-point-two-sphere: k3-space = false
+example : ¬(TopologyByExample.CompactTests.KThree TopologyByExample.McCordSixPointTwoSphere.Space) :=
+    TopologyByExample.McCordSixPointTwoSphere.not_k3Space
+-- mccord-six-point-two-sphere: simply-connected = true
+example : SimplyConnectedSpace TopologyByExample.McCordSixPointTwoSphere.Space :=
+    TopologyByExample.McCordSixPointTwoSphere.simplyConnectedSpace
+-- mccord-six-point-two-sphere: torsion-free-homology = true
+example : TopologyByExample.TorsionFreeHomologySpace TopologyByExample.McCordSixPointTwoSphere.Space :=
+    TopologyByExample.McCordSixPointTwoSphere.torsionFreeHomologySpace
+-- Condition nonempty of mccord-six-point-two-sphere
+example : Nonempty TopologyByExample.McCordSixPointTwoSphere.Space :=
+    inferInstance
+-- Condition nontrivial of mccord-six-point-two-sphere
+example : Nontrivial TopologyByExample.McCordSixPointTwoSphere.Space :=
     inferInstance
 -- michael-bing-subspace
 noncomputable example : TopologicalSpace TopologyByExample.BingExampleG.Michael := inferInstance

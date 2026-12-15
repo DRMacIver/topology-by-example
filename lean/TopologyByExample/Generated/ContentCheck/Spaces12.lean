@@ -71,6 +71,7 @@ public import TopologyByExample.Spaces.FranklinRajagopalanSums
 public import TopologyByExample.Spaces.FreeUltrafilterTopology
 public import TopologyByExample.Spaces.HausdorffNormalCompactParacompactSpaces
 public import TopologyByExample.Spaces.IndiscretePair
+public import TopologyByExample.Spaces.InfiniteRealProjectiveSpace
 public import TopologyByExample.Spaces.IrrationalCoordinateArcs
 public import TopologyByExample.Spaces.IrrationalCoordinateCategory
 public import TopologyByExample.Spaces.IrrationalCoordinatePlane
@@ -1603,6 +1604,23 @@ example (required_pos_martins_2d_axiom_2d_sigma_2d_centred : TopologyByExample.S
 -- Condition nontrivial of gruenhage-nyikos-non-zd
 example (required_pos_martins_2d_axiom_2d_sigma_2d_centred : TopologyByExample.SetTheory.MartinsAxiomSigmaCentredFull) (required_neg_ch : ¬(Cardinal.continuum.{0} = Cardinal.aleph 1)) : Nontrivial (TopologyByExample.GruenhageNyikosNonZd.Space required_pos_martins_2d_axiom_2d_sigma_2d_centred required_neg_ch) :=
     TopologyByExample.GruenhageNyikosNonZd.nontrivial
+-- infinite-real-projective-space
+noncomputable example : TopologicalSpace TopologyByExample.InfiniteRealProjectiveSpace := inferInstance
+-- infinite-real-projective-space: aspherical = true
+example : TopologyByExample.AsphericalSpace TopologyByExample.InfiniteRealProjectiveSpace :=
+    TopologyByExample.InfiniteRealProjectiveSpace.asphericalSpace
+-- infinite-real-projective-space: cardinality-c = true
+example : Cardinal.mk TopologyByExample.InfiniteRealProjectiveSpace = Cardinal.continuum :=
+    TopologyByExample.InfiniteRealProjectiveSpace.cardinalityContinuum
+-- infinite-real-projective-space: finitely-generated-homology = false
+example : ¬(TopologyByExample.FinitelyGeneratedHomologySpace TopologyByExample.InfiniteRealProjectiveSpace) :=
+    TopologyByExample.InfiniteRealProjectiveSpace.not_finitelyGeneratedHomologySpace
+-- infinite-real-projective-space: rationally-acyclic = true
+example : TopologyByExample.RationallyAcyclicSpace TopologyByExample.InfiniteRealProjectiveSpace :=
+    TopologyByExample.InfiniteRealProjectiveSpace.rationallyAcyclicSpace
+-- Condition nonempty of infinite-real-projective-space
+example : Nonempty TopologyByExample.InfiniteRealProjectiveSpace :=
+    TopologyByExample.InfiniteRealProjectiveSpace.nonempty
 -- irrational-coordinate-plane
 noncomputable example : TopologicalSpace TopologyByExample.IrrationalCoordinatePlane := inferInstance
 -- irrational-coordinate-plane: arc-connected = true

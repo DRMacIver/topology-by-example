@@ -21,6 +21,7 @@ public import TopologyByExample.Operators.SmythPowerdomain.Rat
 public import TopologyByExample.Operators.Sum
 public import TopologyByExample.Spaces.ArclessDecomposableContinuum
 public import TopologyByExample.Spaces.ArclessDecomposableProperties
+public import TopologyByExample.Spaces.ArrowPointRealLine
 public import TopologyByExample.Spaces.BaireSpace
 public import TopologyByExample.Spaces.BiconnectedBridgeParacompactProfiles
 public import TopologyByExample.Spaces.BingPart01
@@ -372,6 +373,32 @@ example : Nonempty TopologyByExample.SineInsertionConstruction.Space :=
     inferInstance
 -- Condition nontrivial of arcless-hereditarily-decomposable-continuum
 example : Nontrivial TopologyByExample.SineInsertionConstruction.Space :=
+    inferInstance
+-- arrow-point-real-line
+noncomputable example : TopologicalSpace TopologyByExample.ArrowPointRealLine.Space := inferInstance
+-- arrow-point-real-line: compact-open-basis = true
+example : PrespectralSpace TopologyByExample.ArrowPointRealLine.Space :=
+    TopologyByExample.ArrowPointRealLine.prespectralSpace
+-- arrow-point-real-line: contractible = true
+example : ContractibleSpace TopologyByExample.ArrowPointRealLine.Space :=
+    TopologyByExample.ArrowPointRealLine.contractibleSpace
+-- arrow-point-real-line: has-isolated-point = false
+example : ¬(TopologyByExample.HasIsolatedPoint TopologyByExample.ArrowPointRealLine.Space) :=
+    TopologyByExample.ArrowPointRealLine.not_hasIsolatedPoint
+-- arrow-point-real-line: pseudocompact = false
+example : ¬(TopologyByExample.PseudocompactSpace TopologyByExample.ArrowPointRealLine.Space) :=
+    TopologyByExample.ArrowPointRealLine.not_pseudocompactSpace
+-- arrow-point-real-line: t0 = true
+example : T0Space TopologyByExample.ArrowPointRealLine.Space :=
+    TopologyByExample.ArrowPointRealLine.t0Space
+-- arrow-point-real-line: t1 = false
+example : ¬(T1Space TopologyByExample.ArrowPointRealLine.Space) :=
+    TopologyByExample.ArrowPointRealLine.not_t1Space
+-- Condition nonempty of arrow-point-real-line
+example : Nonempty TopologyByExample.ArrowPointRealLine.Space :=
+    inferInstance
+-- Condition nontrivial of arrow-point-real-line
+example : Nontrivial TopologyByExample.ArrowPointRealLine.Space :=
     inferInstance
 -- bing-example-g
 noncomputable example : TopologicalSpace TopologyByExample.BingExampleG.Space := inferInstance

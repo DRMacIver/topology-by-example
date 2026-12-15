@@ -126,6 +126,7 @@ public import TopologyByExample.Spaces.Telophase
 public import TopologyByExample.Spaces.ThomasPlank
 public import TopologyByExample.Spaces.UltrafilterCorkscrewTreeSpaces
 public import TopologyByExample.Spaces.UnitInterval
+public import TopologyByExample.Spaces.WedgeTwoAcyclicIcosahedralComplexes
 public import TopologyByExample.Spaces.WheelAdditionalProperties
 public import TopologyByExample.Theorems.AlexandrovSpaces
 public import TopologyByExample.Theorems.AlphaProperties
@@ -2799,5 +2800,13 @@ example : Nonempty TopologyByExample.UltrafilterCorkscrewTreeUnit :=
 -- Condition nontrivial of ultrafilter-corkscrew-tree-unit
 example : Nontrivial TopologyByExample.UltrafilterCorkscrewTreeUnit :=
     inferInstance
+-- wedge-two-acyclic-icosahedral-complexes
+noncomputable example : TopologicalSpace TopologyByExample.WedgeTwoIcosahedral.Space := inferInstance
+-- wedge-two-acyclic-icosahedral-complexes: acyclic = true
+example : TopologyByExample.AcyclicSpace TopologyByExample.WedgeTwoIcosahedral.Space :=
+    TopologyByExample.WedgeTwoIcosahedral.acyclic
+-- wedge-two-acyclic-icosahedral-complexes: finite-fundamental-group = false
+example : ¬(TopologyByExample.FiniteFundamentalGroupSpace TopologyByExample.WedgeTwoIcosahedral.Space) :=
+    TopologyByExample.WedgeTwoIcosahedral.not_finiteFundamentalGroup
 
 end TopologyByExample.Generated.ContentCheck.Spaces08

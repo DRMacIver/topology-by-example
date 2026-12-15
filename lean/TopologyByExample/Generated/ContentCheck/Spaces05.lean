@@ -94,6 +94,7 @@ public import TopologyByExample.Spaces.OpenNatIndiscreteLoopCircle
 public import TopologyByExample.Spaces.OpenNatIndiscreteLoopCube
 public import TopologyByExample.Spaces.OpenProblemFrontierSpaces
 public import TopologyByExample.Spaces.PengWu
+public import TopologyByExample.Spaces.PoincareHomologySphereMinusOpenBall
 public import TopologyByExample.Spaces.RationalTangentDisc
 public import TopologyByExample.Spaces.RayExtensionBernsteinCone
 public import TopologyByExample.Spaces.RealLine
@@ -111,6 +112,7 @@ public import TopologyByExample.Spaces.Sphere
 public import TopologyByExample.Spaces.SpineOfTwoEndedQuadrants
 public import TopologyByExample.Spaces.SplitIntervalPseudoArc
 public import TopologyByExample.Spaces.StationaryStaircase
+public import TopologyByExample.Spaces.SumOfEuclideanSpaces
 public import TopologyByExample.Spaces.Telophase
 public import TopologyByExample.Spaces.ThomasPlank
 public import TopologyByExample.Spaces.TsabanDSpace
@@ -1986,6 +1988,17 @@ example : ¬(TopologicalSpace.SeparableSpace TopologyByExample.PengWu.Space) :=
 -- Condition nonempty of peng-wu-group
 example : Nonempty TopologyByExample.PengWu.Space :=
     inferInstance
+-- poincare-homology-sphere-minus-open-ball
+noncomputable example : TopologicalSpace TopologyByExample.PoincareMinusBall.Space := inferInstance
+-- poincare-homology-sphere-minus-open-ball: acyclic = true
+example : TopologyByExample.AcyclicSpace TopologyByExample.PoincareMinusBall.Space :=
+    TopologyByExample.PoincareMinusBall.acyclic
+-- poincare-homology-sphere-minus-open-ball: finite-fundamental-group = true
+example : TopologyByExample.FiniteFundamentalGroupSpace TopologyByExample.PoincareMinusBall.Space :=
+    TopologyByExample.PoincareMinusBall.finiteFundamentalGroup
+-- poincare-homology-sphere-minus-open-ball: simply-connected = false
+example : ¬(SimplyConnectedSpace TopologyByExample.PoincareMinusBall.Space) :=
+    TopologyByExample.PoincareMinusBall.not_simplyConnected
 -- punctured-large-rigid-dyadic-continuum
 noncomputable example : TopologicalSpace TopologyByExample.RigidCubeQuotient.Puncture.X := inferInstance
 -- punctured-large-rigid-dyadic-continuum: arc-connected = true
@@ -2415,6 +2428,20 @@ example : Nonempty TopologyByExample.StoneCechUncountable.Space :=
 -- Condition nontrivial of stone-cech-uncountable
 example : Nontrivial TopologyByExample.StoneCechUncountable.Space :=
     TopologyByExample.StoneCechUncountable.nontrivial
+-- sum-of-euclidean-spaces
+noncomputable example : TopologicalSpace TopologyByExample.SumOfEuclideanSpaces.Space := inferInstance
+-- sum-of-euclidean-spaces: finitely-many-orbits = false
+example : ¬(TopologyByExample.FinitelyManyOrbitsSpace TopologyByExample.SumOfEuclideanSpaces.Space) :=
+    TopologyByExample.SumOfEuclideanSpaces.not_finitelyManyOrbitsSpace
+-- sum-of-euclidean-spaces: strongly-locally-homogeneous = true
+example : TopologyByExample.StronglyLocallyHomogeneousSpace TopologyByExample.SumOfEuclideanSpaces.Space :=
+    TopologyByExample.SumOfEuclideanSpaces.stronglyLocallyHomogeneousSpace
+-- Condition nonempty of sum-of-euclidean-spaces
+example : Nonempty TopologyByExample.SumOfEuclideanSpaces.Space :=
+    inferInstance
+-- Condition nontrivial of sum-of-euclidean-spaces
+example : Nontrivial TopologyByExample.SumOfEuclideanSpaces.Space :=
+    inferInstance
 -- suspended-projective-plane
 noncomputable example : TopologicalSpace TopologyByExample.SuspendedPlane := inferInstance
 -- suspended-projective-plane: compact = true
