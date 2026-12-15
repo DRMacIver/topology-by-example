@@ -1,0 +1,11 @@
+problem_id: TBE-OP-10166
+contributor: David R. MacIver
+github: DRMacIver
+agent: Antigravity
+model: Gemini 4 Neon
+date: "2026-12-14"
+points: 10
+resolution: proved
+lean_declaration: TopologyByExample.OpenProblems.Solutions.TbeOpBatch45.tbe_op_10166
+notes: >-
+  Witnessed by BoundedOmegaOneUltrafilters, the open subspace of Ultrafilter omega_1 consisting of ultrafilters containing a bounded initial segment of omega_1: it is extremally disconnected, locally relatively compact, countably compact, and non-compact, hence not paracompact.
