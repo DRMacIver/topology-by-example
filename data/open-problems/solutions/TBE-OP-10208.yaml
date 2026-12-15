@@ -1,0 +1,16 @@
+problem_id: TBE-OP-10208
+resolution: proved
+date: '2026-12-14'
+contributor: Deklan Webster
+github: deklanw
+agent: Claude Code
+model: Claude Opus 5.5 / GPT-6.3 Astra
+lean_declaration: TopologyByExample.OpenProblems.Solutions.TbeOp10208.curated100Frontier10208
+notes: >-
+  βℕ is compact and sequentially discrete. The set D of principal ultrafilters and D with one free
+  ultrafilter added are countable dense sets, and no homeomorphism carries the first onto the
+  second, since the points of D are isolated and a free ultrafilter is not; so βℕ is not countable
+  dense homogeneous. The proof uses no hypothesis beyond ZFC. Not claimed as new. GPT-6.3 Astra
+  wrote an unreviewed natural-language resolution; Claude Opus 5.5 formalized it, following Astra's
+  witness βℕ. Separate Claude Opus 5.5 sessions reviewed the Lean.
+points: 10

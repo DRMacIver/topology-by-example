@@ -1,0 +1,19 @@
+problem_id: TBE-OP-10364
+resolution: proved
+date: '2026-12-14'
+contributor: Deklan Webster
+github: deklanw
+agent: Claude Code
+model: Claude Opus 5.5 / GPT-6.3 Astra
+lean_declaration: TopologyByExample.OpenProblems.Solutions.TbeOp10364.curated100Frontier10364
+notes: >-
+  Fix a free ultrafilter p on ℕ and coarsen βℕ: the open sets are the empty set and the open subsets
+  of βℕ whose trace on ℕ belongs to p. The space is compact and T₁; the copy of ℕ is open and each
+  of its points is nowhere dense, so it is not a Baire space; and an infinite set always has an
+  infinite part avoided by some neighbourhood of a given point, so the space is sequentially
+  discrete, so it is σ-compact and weakly locally compact without nontrivial convergent sequences.
+  The proof uses no hypothesis beyond ZFC. Not claimed as new. GPT-6.3 Astra wrote an unreviewed
+  natural-language resolution with a different coarsening of βℕ; Claude Opus 5.5 repaired the
+  witness to the simpler one above and formalized it. Separate Claude Opus 5.5 sessions reviewed the
+  Lean.
+points: 10

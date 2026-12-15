@@ -1,0 +1,21 @@
+problem_id: TBE-OP-9950
+resolution: proved
+date: '2026-12-14'
+contributor: Deklan Webster
+github: deklanw
+agent: Claude Code
+model: Claude Opus 5.5 / GPT-6.3 Astra
+lean_declaration: TopologyByExample.OpenProblems.Solutions.TbeOp9950.curated100Frontier9950
+notes: >-
+  Join two points x and y by open arcs indexed by a set ι, and fix a filter F on ι. A set is open
+  when its traces on the arcs are open and, if it contains x, it contains an initial segment of
+  every arc and the first half of every arc indexed by some member of F, and symmetrically for y.
+  The space is locally arc connected. Take F a free ultrafilter on ℕ. Deleting x, y and the rational
+  points of the arcs leaves a totally disconnected set, so there is a countable dispersion set; the
+  midpoints of the arcs accumulate at x, but a sequence of them converging to x would make its
+  indices converge to F in βℕ, so the space is not sequential. The proof uses no hypothesis beyond
+  ZFC. Not claimed as new. GPT-6.3 Astra wrote an unreviewed natural-language resolution with a
+  hedgehog-type witness; Claude Opus 5.5 repaired it, realising Astra's idea of neighbourhoods
+  controlled by an ultrafilter on the theta space below, and formalized it. Separate Claude Opus 5.5
+  sessions reviewed the Lean.
+points: 10

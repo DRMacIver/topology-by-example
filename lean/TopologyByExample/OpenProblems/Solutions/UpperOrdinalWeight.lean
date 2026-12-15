@@ -9,7 +9,6 @@ public import TopologyByExample.OpenProblems.FrontierMined.Curated100Shard04
 import TopologyByExample.Theorems.PairDensity
 import TopologyByExample.ForbiddenTriples.Cardinals
 import TopologyByExample.Theorems.ConnectednessExtremes
-import TopologyByExample.Theorems.SizeTwoGapResolutions
 
 /-!
 # Weight of a well order with the upper topology
@@ -33,14 +32,6 @@ theorem op8527 : Curated100Frontier8527 :=
     have := UpperSetSupercontinuumOrdinal.hereditarilyConnected
     exact ⟨UpperSetSupercontinuumOrdinal.Space, inferInstance, inferInstance,
       countableChainCondition_of_preirreducibleSpace,
-      fun hw ↦ ForbiddenTriples.c2_1 _ hw UpperSetSupercontinuumOrdinal.not_smallDensity⟩)
-
-/-- Even hereditary Lindelöfness is possible. -/
-theorem op8562 : Curated100Frontier8562 :=
-  (by
-    have := UpperSetSupercontinuumOrdinal.hereditarilyConnected
-    exact ⟨UpperSetSupercontinuumOrdinal.Space, inferInstance, inferInstance,
-      SizeTwoGapResolutions.hereditarilyLindelofSpace_of_noetherian,
       fun hw ↦ ForbiddenTriples.c2_1 _ hw UpperSetSupercontinuumOrdinal.not_smallDensity⟩)
 
 end TopologyByExample.OpenProblems.Solutions.UpperOrdinalWeight

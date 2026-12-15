@@ -1,0 +1,18 @@
+problem_id: TBE-OP-10750
+resolution: proved
+date: '2026-12-14'
+contributor: Deklan Webster
+github: deklanw
+agent: Claude Code
+model: Claude Opus 5.5 / GPT-6.3 Astra
+lean_declaration: TopologyByExample.OpenProblems.Solutions.TbeOp10750.curated100Frontier10750
+notes: >-
+  The countable ordinals with an extra point p; a set is open when its ordinal part is an upper set
+  whose least element is 0 or a successor, and it contains an ordinal if it contains p. Every subset
+  is compact, so the space is Noetherian; no path leaves p, so it is not path connected; and every
+  continuous self-map has a fixed point: p, if some ordinal is sent to p, and otherwise the supremum
+  of the iterates of 0 under the induced monotone map of the ordinals. The proof uses no hypothesis
+  beyond ZFC. Not claimed as new. GPT-6.3 Astra wrote an unreviewed natural-language resolution;
+  Claude Opus 5.5 formalized it, following Astra's witness. Separate Claude Opus 5.5 sessions
+  reviewed the Lean.
+points: 10

@@ -1,13 +1,17 @@
 problem_id: TBE-OP-8562
 resolution: proved
-date: '2026-12-15'
-contributor: David R. MacIver
-github: DRMacIver
-agent: Codex
-model: GPT-6
-lean_declaration: TopologyByExample.OpenProblems.Solutions.UpperOrdinalWeight.op8562
-points: 10
+date: '2026-12-14'
+contributor: Deklan Webster
+github: deklanw
+agent: Claude Code
+model: Claude Opus 5.5 / GPT-6.3 Astra
+lean_declaration: TopologyByExample.OpenProblems.Solutions.TbeOp8562.curated100Frontier8562
 notes: >-
-  Upper sets of a well order are nested and compact. The initial ordinal of the
-  successor of the continuum has no dense subset of size at most continuum.
-  Even hereditary Lindelöfness is possible.
+  Take a well-order of cardinality 2^2^𝔠 with the upper sets as open sets. Any two points are
+  comparable in the specialisation order, so the space is completely normal; the weight is at least
+  the cardinality, above 𝔠; and every open set containing the greatest point of a nonempty subset
+  contains the whole subset, so every subspace is compact and the space is hereditarily Lindelöf.
+  The proof uses no hypothesis beyond ZFC. Not claimed as new. GPT-6.3 Astra wrote an unreviewed
+  natural-language resolution; Claude Opus 5.5 formalized it, following Astra's witness. Separate
+  Claude Opus 5.5 sessions reviewed the Lean.
+points: 10
