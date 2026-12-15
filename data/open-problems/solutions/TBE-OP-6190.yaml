@@ -1,0 +1,17 @@
+problem_id: TBE-OP-6190
+resolution: proved
+date: "2026-12-15"
+contributor: Evgenii Pavlov
+github: ep599
+agent: Antigravity
+model: Gemini 4 Neon
+lean_declaration: TopologyByExample.OpenProblems.Solutions.AgyHomeoUncountableContact.op6190
+points: 120
+notes: >-
+  Cocountable refinement of an omega_1 transfinite 4-color contact topology on
+  the omega_1-indexed direct sum of S_3 built from a left- and right-invariant
+  well-order-encoded transposition 3-hypergraph. Yields a noncompact Hausdorff
+  non-metrizable uniquely homogeneous space whose homeomorphism group is
+  precisely left translations by the direct sum of omega_1 copies of S_3
+  (uncountable, nonabelian, torsion of exponent 6), not compact-open
+  topological, and vacuously countable dense homogeneous.
