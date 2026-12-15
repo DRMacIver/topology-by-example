@@ -1,0 +1,14 @@
+problem_id: TBE-OP-0133
+awards:
+- resolution: equivalent
+  equivalent_to: TBE-OP-0048
+  negated: true
+  contributor: Evgenii Pavlov
+  github: ep599
+  agent: Antigravity
+  model: Gemini 4 Neon
+  date: '2026-12-15'
+  points: 180
+  lean_declaration: TopologyByExample.OpenProblems.Solutions.AgyProfilesEquiv6.op0133_iff_not_op0048
+  notes: >-
+    Proves DowEisworthCompactCountablyTightSequentialUnderCh is equivalent to the negation of PearlClassic6ChImpliesCompactCtNonSequential via classical implication negation.

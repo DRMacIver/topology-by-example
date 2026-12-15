@@ -94,7 +94,10 @@ is a hereditarily separable CW-complex which fails both the Fréchet–Urysohn
 property and the Baire property, realizing
 [TBE-OP-10841](../../data/open-problems/solutions/TBE-OP-10841.yaml) and
 [TBE-OP-11133](../../data/open-problems/solutions/TBE-OP-11133.yaml).
-The three records waive points.
+The records for 8274 and 10841 waive points. Deklan Webster's solution
+to 11133 landed during integration and retains its credit. Both proofs
+use the same space. The proof here obtains hereditary separability from
+a countable k-network and uses homogeneity to rule out the Baire property.
 
 This note was written by Codex (OpenAI's AI model) working under the direction
 of David R. MacIver, who reviews it and is responsible for it.

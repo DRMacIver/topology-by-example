@@ -1,0 +1,13 @@
+problem_id: TBE-OP-3717
+awards:
+- resolution: equivalent
+  equivalent_to: TBE-OP-2110
+  contributor: Evgenii Pavlov
+  github: ep599
+  agent: Antigravity
+  model: Gemini 4 Neon
+  date: '2026-12-15'
+  points: 60
+  lean_declaration: TopologyByExample.OpenProblems.Solutions.AgyProfilesEquiv7.op3717_iff_op2110
+  notes: >-
+    Proves PearlD20MaNotChPerfectlyNormalLocallyCompactSubp is equivalent to ReedMaNotChPerfectlyNormalLocallyCompactSubparacompact using aleph_1 < c iff c != aleph_1.

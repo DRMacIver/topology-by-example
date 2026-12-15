@@ -155,6 +155,7 @@ import TopologyByExample.Theorems.SuslinCarrier
 import TopologyByExample.Theorems.TwinPoints
 import TopologyByExample.Theorems.UltraconnectedMetacompact
 import TopologyByExample.Theorems.UniformCone
+import TopologyByExample.Theorems.WarsawCircleHomology
 import TopologyByExample.Theorems.WithTopology
 import TopologyByExample.Theorems.ZeroSetCompactness
 import TopologyByExample.Theorems.ZeroSets
@@ -719,9 +720,9 @@ private theorem factEOYQG2JCZF6E : TopologicalSpace.SeparableSpace TopologyByExa
   propLogic2ONNXVYZFURY _ _ fact25QZXQXUS6KN (fun _ ↦ «conditional_rule.countable-implies-separable» (X := (TopologyByExample.MetricFan)))
 private theorem factKIZ6MPPSKZ26 : TopologicalSpace.SeparableSpace (spTWQV4RORB3UF) :=
   propLogicNA4FZDH3CX7X _ _ _ Shared00.factTGINRJEPPBZW factEOYQG2JCZF6E (fun _ _ ↦ «conditional_rule.product-separable» (X := (Circle)) (Y := (TopologyByExample.MetricFan)))
-private theorem factVFBOURKP4OE7 : TopologyByExample.FixedPointProperty TopologyByExample.WarsawCircle := TopologyByExample.PolishSpaces.warsawCircle_fixedPointProperty
+private theorem factU3AT6NXWIG6L : TopologyByExample.AcyclicSpace TopologyByExample.WarsawCircle := TopologyByExample.SatW1Warsaw.warsawCircle_acyclicSpace
 private theorem factSWHPNOLJUO7E : PreconnectedSpace TopologyByExample.WarsawCircle :=
-  propLogicOVQ5B3QYRHE2 _ _ factVFBOURKP4OE7 (fun _ ↦ «conditional_rule.fixed-point-property-implies-connected» (X := (TopologyByExample.WarsawCircle)))
+  propLogic2ONNXVYZFURY _ _ factU3AT6NXWIG6L (fun _ ↦ «conditional_rule.acyclic-implies-connected» (X := (TopologyByExample.WarsawCircle)))
 private theorem factJO6OOQ5KKPNR : TopologyByExample.ArcConnectedSpace TopologyByExample.WarsawCircle := TopologyByExample.WarsawCircle.arcConnectedSpace
 private theorem factURPVAAIPVYSX : TopologyByExample.PathPreconnectedSpace TopologyByExample.WarsawCircle :=
   propLogic2ONNXVYZFURY _ _ factJO6OOQ5KKPNR (fun _ ↦ «conditional_rule.arc-connected-implies-path-connected» (X := (TopologyByExample.WarsawCircle)))
@@ -762,6 +763,7 @@ private theorem factL6XWXCO32MEV : ¬(TopologyByExample.ScatteredSpace TopologyB
 private theorem factKBLA5A5TI36D : ¬(TopologyByExample.PunctiformSpace TopologyByExample.WarsawCircle) :=
   propLogicHSOW4744KAQM _ _ factOCNGKZLOGZR2 (fun _ ↦ «conditional_rule.punctiform-implies-totally-path-disconnected» (X := (TopologyByExample.WarsawCircle)))
 private theorem factGBAJ4ANUTV7S : TopologyByExample.HasCountableDispersionSet TopologyByExample.WarsawCircle := TopologyByExample.PolishSpaces.warsawCircle_hasCountableDispersionSet
+private theorem factVFBOURKP4OE7 : TopologyByExample.FixedPointProperty TopologyByExample.WarsawCircle := TopologyByExample.PolishSpaces.warsawCircle_fixedPointProperty
 private theorem factNSUN6RKUZR5L : TopologicalSpace.IsCompletelyMetrizableSpace TopologyByExample.WarsawCircle := TopologyByExample.WarsawCircle.isCompletelyMetrizableSpace
 private theorem factKAGAYRYOVDX6 : TopologicalSpace.MetrizableSpace TopologyByExample.WarsawCircle :=
   propLogic2ONNXVYZFURY _ _ factNSUN6RKUZR5L (fun _ ↦ «conditional_rule.completely-metrizable-implies-metrizable» (X := (TopologyByExample.WarsawCircle)))

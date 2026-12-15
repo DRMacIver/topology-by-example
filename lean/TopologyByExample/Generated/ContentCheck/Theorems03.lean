@@ -355,6 +355,7 @@ public import TopologyByExample.Theorems.TripleCuts
 public import TopologyByExample.Theorems.UltranormalAndRealcompact
 public import TopologyByExample.Theorems.UniformCone
 public import TopologyByExample.Theorems.UniformConeCovering
+public import TopologyByExample.Theorems.UniformConeHereditarilyLindelofAndArcs
 public import TopologyByExample.Theorems.UniformConeLocalProperties
 public import TopologyByExample.Theorems.UniformConeMetacompact
 public import TopologyByExample.Theorems.UniformConePaths
@@ -4519,6 +4520,10 @@ example (X : Type u) [TopologicalSpace X] [TopologyByExample.DyadicSpace X] :
 example (X : Type u) [TopologicalSpace X] :
     (FirstCountableTopology (TopologyByExample.UniformCone X)) ↔ (FirstCountableTopology X) :=
     TopologyByExample.UniformCone.firstCountableTopology_iff
+-- uniform-cone-hereditarily-lindelof: Uniform-height cones and hereditary Lindelöfness
+example (X : Type u) [TopologicalSpace X] :
+    (HereditarilyLindelofSpace (TopologyByExample.UniformCone X)) ↔ (HereditarilyLindelofSpace X) :=
+    TopologyByExample.SatW1.uniformCone_hereditarilyLindelofSpace_iff
 -- uniform-cone-lindelof: Uniform-height cones and the Lindelöf property
 example (X : Type u) [TopologicalSpace X] :
     (LindelofSpace (TopologyByExample.UniformCone X)) ↔ (LindelofSpace X) :=

@@ -1,0 +1,16 @@
+problem_id: TBE-OP-1396
+resolution: literature_resolution
+side: consistent
+date: "2026-12-15"
+contributor: Evgenii Pavlov
+github: ep599
+agent: Antigravity
+model: Gemini 4 Neon
+lean_declaration: TopologyByExample.OpenProblems.Solutions.AgySetTheoryWave7A.generalizedDominatingLeReapingAtAlephOne_of_gch
+forcing_declaration: TopologyByExample.Cardinals.gchConsistentWithZFC
+points: 30
+notes: >-
+  Half-award consistency resolution under GCH (Cardinals.gchConsistentWithZFC):
+  d(aleph_1) <= aleph_1^{aleph_1} = 2^{aleph_1} = aleph_2, while transfinite
+  omega_1-recursion builds a subset B splitting every member of any family of
+  <= aleph_1 sets of size aleph_1, giving aleph_2 <= r(aleph_1).

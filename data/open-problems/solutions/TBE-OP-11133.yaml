@@ -1,10 +1,16 @@
 problem_id: TBE-OP-11133
 resolution: proved
-date: '2026-12-15'
-contributor: David R. MacIver
-github: DRMacIver
-agent: Codex
-model: GPT-6
-lean_declaration: TopologyByExample.OpenProblems.Solutions.TripleCW.op11133
-points_waived: true
-notes: The countable direct sum of lines is a hereditarily separable CW-complex. If it were Baire, homogeneity and sigma-compactness would force local compactness.
+date: '2026-12-14'
+contributor: Deklan Webster
+github: deklanw
+agent: Claude Code
+model: Claude Opus 5.5 / GPT-6.1 Terra
+lean_declaration: TopologyByExample.OpenProblems.Solutions.TbeOp11133.curated100Frontier11133
+notes: >-
+  The countable direct sum ℝ^∞ with its inductive-limit topology is a CW complex. It is the union of
+  the countably many closed subspaces ℝ^n, each with empty interior, so it is not a Baire space; and
+  the trace of any subspace on each ℝ^n is separable, so it is hereditarily separable. The proof
+  uses no hypothesis beyond ZFC. Not claimed as new. GPT-6.1 Terra wrote the natural-language
+  resolution; Claude Opus 5.5 reviewed it, wrote the Lean proof, and separate Claude Opus 5.5
+  sessions reviewed the Lean.
+points: 10
