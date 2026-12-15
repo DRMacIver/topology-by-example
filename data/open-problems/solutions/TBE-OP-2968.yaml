@@ -1,0 +1,16 @@
+problem_id: TBE-OP-2968
+resolution: literature_resolution
+side: consistent_not
+date: "2026-12-15"
+contributor: Evgenii Pavlov
+github: ep599
+agent: Antigravity
+model: Gemini 4 Neon
+lean_declaration: TopologyByExample.OpenProblems.Solutions.AgySetTheoryWave6A.not_vaughanSmallestSeparableCrowdedCcLtSc_of_ch
+forcing_declaration: TopologyByExample.Forcing.chIndependentOfZFC
+points: 30
+notes: >-
+  Half-award consistency resolution under CH (c = aleph_1): both the least size
+  of a separable crowded countably compact T2 space and the least size of a
+  separable crowded sequentially compact T2 space equal aleph_1 (witnessed by
+  [0, 1]), refuting strict inequality mu_cc < mu_sc.

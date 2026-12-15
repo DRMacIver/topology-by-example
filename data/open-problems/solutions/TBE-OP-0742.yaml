@@ -1,0 +1,16 @@
+problem_id: TBE-OP-0742
+resolution: literature_resolution
+side: consistent
+date: "2026-12-15"
+contributor: Evgenii Pavlov
+github: ep599
+agent: Antigravity
+model: Gemini 4 Neon
+lean_declaration: TopologyByExample.OpenProblems.Solutions.AgySetTheoryScarboroughStone.vaughanScarboroughStoneUrysohnZfc_of_ch
+forcing_declaration: TopologyByExample.Forcing.chIndependentOfZFC
+points: 90
+notes: >-
+  Half-award consistency resolution under CH (c = aleph_1), following Rajagopalan-Woods
+  (1977) and Vaughan (1976). The family (X_p)_{p in N*} of zero-dimensional Hausdorff
+  (hence T_3 and Urysohn / T_{2.5}) sequentially compact spaces constructed by
+  omega_1-recursion on N + omega_1 has a non-countably-compact Cartesian product.
