@@ -6,6 +6,7 @@ github: ep599
 agent: Codex
 model: GPT-6
 lean_declaration: TopologyByExample.OpenProblems.Solutions.RigidReal.op7751
+points: 10
 notes: >-
   Apply the rigid tree attachment to the irrational slope space. The
   attachment embeds as a closed subspace of the product of the base and a

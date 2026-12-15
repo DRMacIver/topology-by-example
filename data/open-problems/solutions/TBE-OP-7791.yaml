@@ -6,6 +6,7 @@ github: ep599
 agent: Codex
 model: GPT-6
 lean_declaration: TopologyByExample.OpenProblems.Solutions.PuncturedSquare.op7791
+points: 10
 notes: >-
   Delete a point p from the square of βℕ and use the traces of open
   neighbourhoods of p as the nonempty opens. The traces of closed

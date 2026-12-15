@@ -6,6 +6,7 @@ github: ep599
 agent: Codex
 model: GPT-6
 lean_declaration: TopologyByExample.OpenProblems.Solutions.RigidRay.op8388
+points: 10
 notes: >-
   In the Dedekind completion of the rigid ordered tree, take the open ray
   below the root. Every new cut is approached by a countable set, while the

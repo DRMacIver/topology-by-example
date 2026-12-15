@@ -6,6 +6,7 @@ github: ep599
 agent: Codex
 model: GPT-6
 lean_declaration: TopologyByExample.OpenProblems.Solutions.RigidGraph.op7617
+points: 30
 notes: >-
   Replace each oriented edge of a rigid bipartite graph by a rigid dendrite.
   The edge interiors are topologically distinguished and the closures recover
