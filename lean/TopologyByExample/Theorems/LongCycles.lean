@@ -6,6 +6,7 @@ Authors: Evgenii Pavlov
 module
 
 public import TopologyByExample.Theorems.ClopenTranslationSwap
+public import TopologyByExample.Theorems.HomeomorphismGroupCore
 public import TopologyByExample.Theorems.PolishSpacesProperties
 public import Mathlib.Logic.Equiv.Fin.Rotate
 public import Mathlib.Topology.Separation.CompletelyRegular
@@ -411,5 +412,16 @@ theorem slh_of_separable_metrizable_totallySeparated_torsion [MetrizableSpace X]
   exact
     OpenProblems.Solutions.ClopenTranslationSwap.stronglyLocallyHomogeneousSpace_of_zeroDimensional
       HomogeneousSpace.out
+
+/-- A disconnected separable metrizable strongly 2-homogeneous space with torsion homeomorphism
+group is strongly locally homogeneous. -/
+theorem slh_of_stronglyTwoHomogeneous_separable_metrizable_torsion_not_connected
+    [MetrizableSpace X] [SeparableSpace X] [StronglyTwoHomogeneousSpace X]
+    [TorsionHomeomorphismGroup X] (hd : ¬ PreconnectedSpace X) :
+    StronglyLocallyHomogeneousSpace X := by
+  have : TotallySeparatedSpace X := stronglyTwoHomogeneous_not_connected_totallySeparated hd
+  have : BihomogeneousSpace X := stronglyTwoHomogeneous_bihomogeneous
+  have : HomogeneousSpace X := PolishSpaces.bihomogeneous_homogeneous
+  exact slh_of_separable_metrizable_totallySeparated_torsion
 
 end TopologyByExample.HomeoGroups

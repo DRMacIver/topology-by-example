@@ -5,7 +5,7 @@ Authors: Lucas Wiman
 -/
 module
 
-public import TopologyByExample.OpenProblems.Solutions.UniformCDH
+public import TopologyByExample.Theorems.PolishSpacesUniformCDH
 public import TopologyByExample.OpenProblems.Solutions.CompleteErdos.BooleanModel
 
 /-!

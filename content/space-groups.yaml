@@ -24,7 +24,8 @@
 - id: set-topologies
   name: Discrete, indiscrete, cofinite and cocountable
   spaces: [discrete-spaces, indiscrete-spaces, odd-even, deleted-integer, doubled-discrete-reals, double-pointed-reals, countable-sum-sierpinski,
-           cofinite-topology, cocountable-topology, double-pointed-cocountable, hart-modified-cocountable]
+           cofinite-topology, cocountable-topology, double-pointed-cocountable, hart-modified-cocountable,
+           uniform-cone-cocountable-reals]
 - id: point-topologies
   name: Particular point, excluded point and Fort spaces
   spaces: [particular-point-topologies, excluded-point-topologies, either-or, rationals-open-extension,
@@ -36,7 +37,8 @@
            omega-one-power, finite-support-ordinal-power, omega-one-closed-extension, omega-one-power-closed-extension,
            cone-lexicographic-square, left-ray-omega-one, cofinite-left-ray-omega-one, cofinite-right-ray-omega-one-plus-one,
            right-order-topologies, right-order-integers, closed-ray-topologies, right-order-reals-times-discrete-reals,
-           nested-interval, nested-interval-continuum, poset-two-zeros, suslin-line]
+           nested-interval, nested-interval-continuum, poset-two-zeros, suslin-line,
+           countable-subsets-omega-one-times-omega-one, countable-subsets-omega-one, cp-omega-one-plus-one, lex-finitely-supported-integer-functions]
 - id: planks
   name: Planks
   spaces: [tychonoff-plank, deleted-tychonoff-plank, deleted-ordinal-square, alexandroff-plank, thomas-plank, dieudonne-plank, dieudonne-plank-aleph-one,
@@ -53,7 +55,8 @@
   spaces: [sorgenfrey-line, sorgenfrey-plane, k-topology, rational-sequence-topology, michael-line,
            michael-line-times-irrationals, indiscrete-rational-extension, indiscrete-irrational-extension,
            pointed-rational-extension, pointed-irrational-extension, discrete-rational-extension,
-           countable-complement-extension, deleted-sequence-of-intervals, reals-cocountable-point, tangora-connected-space]
+           countable-complement-extension, deleted-sequence-of-intervals, reals-cocountable-point, tangora-connected-space,
+           diagonal-sequence-line]
 - id: plane-topologies
   name: Topologies on the plane
   spaces: [niemytzki-plane, rational-extension-plane, butterfly-space, rational-tangent-disc,
@@ -83,7 +86,8 @@
   spaces: [concentric-circles, alexandroff-square, alexandroff-duplicate-cantor]
 - id: fans
   name: Fans and sequential spaces
-  spaces: [metric-fan, sequential-fan, opc-sequential-fan, arens-space, opc-arens-fort, franklin-compact]
+  spaces: [metric-fan, sequential-fan, opc-sequential-fan, arens-space, opc-arens-fort, franklin-compact,
+           club-fan]
 - id: hedgehogs
   name: Hedgehogs and wedges
   spaces: [post-office-metric, radial-metric, radial-interval, wheel-without-hub, countable-bouquet-of-circles, compact-supercontinuum-star, uniform-corkscrew-cone, suslin-cantor-cone]
@@ -98,7 +102,8 @@
 - id: counterexamples
   name: Other counterexamples
   spaces: [two-limit-sequence, two-limit-lattice, converging-sequence-non-hausdorff, mysior-space, mysior-plane, solomon-scattered,
-           vaughan-space, todorcevic-strong-s-space, todorcevic-corson-compact, ellentuck-topology, gao-space, mad-psi-space, stone-cech-remainder, weak-p-point-deletion, gillman-jerison-lambda, complete-erdos-space, weak-hilbert-space, erdos-space, bing-example-g, bing-example-h, michael-bing-subspace, rudin-dowker-space, carvalho-rodrigues-dowker-p-space, nyikos-diamond-dowker, good-dowker-manifold, rudin-realcompactification, fraga-rodrigues-countably-compact-group, fraga-rodrigues-wallace-semigroup]
+           vaughan-space, todorcevic-strong-s-space, todorcevic-corson-compact, ellentuck-topology, gao-space, mad-psi-space, stone-cech-remainder, weak-p-point-deletion, gillman-jerison-lambda, complete-erdos-space, weak-hilbert-space, erdos-space, bing-example-g, bing-example-h, michael-bing-subspace, rudin-dowker-space, carvalho-rodrigues-dowker-p-space, nyikos-diamond-dowker, good-dowker-manifold, rudin-realcompactification, fraga-rodrigues-countably-compact-group, fraga-rodrigues-wallace-semigroup,
+           power-set-erdos-star, double-power-set-erdos-star, rudin-cyclic-monotonically-normal-space, tsaban-space, uniform-cone-bing-example-h, marked-word-space]
 - id: franklin-rajagopalan
   name: Franklin–Rajagopalan spaces
   spaces: [franklin-rajagopalan-space, compact-franklin-rajagopalan, franklin-rajagopalan-point, franklin-rajagopalan-initial,
@@ -108,7 +113,8 @@
   name: Dispersion sets and clopen structure
   spaces: [complete-erdos-dispersion-space, complete-metric-biconnected-space,
            oscillatory-punctiform-graph, compact-clopen-transversal,
-           clopen-dispersion-tree, dispersion-point-double]
+           clopen-dispersion-tree, dispersion-point-double,
+           countable-deletion-apex]
 - id: compact-hausdorff-banach
   name: Compact Hausdorff, Corson, Eberlein, and Stone spaces
   spaces: [cantor-cube-continuum, cantor-cube-omega-one, tychonoff-cube-omega-one,
@@ -154,7 +160,8 @@
   spaces: [pol-compactum, rsw-space, compact-cubes, disjoint-cubes, hilbert-cube-with-tail,
            compact-uncountable-star, uncountable-petal-bouquet, rigid-dendrite,
            open-rigid-dendrite, rigid-hilbert-cube, rigid-real-power, rigid-square,
-           van-mill-boolean-group, punctured-van-mill-group]
+           van-mill-boolean-group, punctured-van-mill-group,
+           large-rigid-dyadic-continuum, punctured-large-rigid-dyadic-continuum, nonseparable-rigid-cw-complex-component, nonseparable-rigid-cw-complex, punctured-rigid-square-sum, rigid-rational-sequence-space]
 - id: scattered-and-dowker
   name: Scattered spaces, quotients, and Dowker constructions
   spaces: [balogh-dowker, solomon-repeated-isolated-levels, double-solomon,
@@ -163,7 +170,8 @@
            scattered-omega-one-nat-tail, scattered-plane-line-quotient,
            scattered-plane-two-line-quotient, diamond-scattered-interval-quotient,
            diamond-scattered-interval-double-quotient, stationary-graph-single-quotient,
-           stationary-graph-double-quotient]
+           stationary-graph-double-quotient,
+           stationary-staircase]
 - id: hewitt-and-bernstein
   name: Hewitt condensations, Bernstein spaces, and complete arc spaces
   spaces: [balogh-arc-space, balogh-bernstein-space, bing-h-arc-space, bing-h-bernstein-space,
@@ -195,7 +203,8 @@
            miller-nyikos-two-limit-blowup, miller-nyikos-urysohn-blowup,
            miller-power-corkscrew-blowup, miller-power-deleted-corkscrew-blowup,
            miller-power-sorgenfrey-blowup, swingle-arens-global, swingle-arens-local,
-           swingle-power-global, swingle-power-local, swingle-scott-global, swingle-scott-local]
+           swingle-power-global, swingle-power-local, swingle-scott-global, swingle-scott-local,
+           biconnected-plane-power-group]
 - id: dispersion-and-bouquets
   name: Dispersion trees, Knaster–Kuratowski bouquets, and metric ports
   spaces: [attached-compact-dispersion-cantor, attached-dispersion-cantor-chain,
@@ -213,7 +222,8 @@
            knaster-omega-one-plus-one-bouquet, knaster-omega-one-tychonoff-bouquet,
            knaster-rudin-bouquet, knaster-tychonoff-corkscrew-bouquet,
            knaster-tychonoff-plank-bouquet, metric-port-bouquet-balogh,
-           metric-port-bouquet-balogh-cube, metric-port-bouquet-ordinal]
+           metric-port-bouquet-balogh-cube, metric-port-bouquet-ordinal,
+           cocountable-attachment-stone-cech-naturals, large-cocountable-attachment-unit-interval, knaster-stone-cech-naturals-bouquet]
 - id: ultrafilter-trees-and-bridges
   name: Ultrafilter bridge trees and attachments
   spaces: [bridge-tree-balogh, bridge-tree-bing-h, bridge-tree-corkscrew,
@@ -248,3 +258,12 @@
            open-nat-sierpinski-circle, open-nat-tychonoff-plank, ray-extension-bernstein-cone,
            ray-extension-comb, ray-extension-rudin-arc, reverse-nat-extension-bernstein,
            reverse-nat-extension-cantor, reverse-nat-extension-omega-one]
+- id: rigid-trees
+  name: Rigid trees and rigid tree layers
+  spaces: [rigid-cardinal-tree, rigid-cardinal-tree-dense-point-extension, dense-open-rigid-cardinal-tree, rigid-ordered-tree, rigid-tree-layer, rigid-tree-layer-with-apex, open-extension-rigid-tree-layer, closed-extension-rigid-tree-layer, refined-rigid-tree, rigid-tree-naturals-continuum-power, rigid-tree-stone-cech-naturals, large-rigid-tree-continuum, large-rigid-tree-2-to-c, large-rigid-tree-2-to-2-to-c]
+- id: list-spaces-and-wedges
+  name: Countable list spaces and their wedges
+  spaces: [list-dispersion-space, list-wedge-deleted-plank-bouquet, list-wedge-large-discrete-bouquet, list-wedge-solomon-bouquet, list-wedge-stone-cech-bouquet]
+- id: finite-support-and-forks
+  name: Finite support extensions and forks
+  spaces: [finite-support-extension-real-line, finite-support-extension-cocountable-reals, finite-support-extension-crowded-ultrafilter, finite-support-extension-single-ultrafilter, fork-power, fork-with-nondiscrete-tips]

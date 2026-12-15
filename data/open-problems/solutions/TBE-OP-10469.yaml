@@ -1,0 +1,13 @@
+problem_id: TBE-OP-10469
+resolution: disproved
+date: "2026-12-14"
+contributor: "David R. MacIver"
+github: DRMacIver
+agent: "Claude Code"
+model: "Claude Opus 5.5"
+lean_declaration: TopologyByExample.OpenProblems.Solutions.CuratedRefutations.LinearlyOrderable.disproved10469
+notes: >-
+  A linearly ordered space that is meagre in itself is totally separated, since countably many
+  dense open sets have a common point in any connected interval [x, y] with x < y. A totally
+  separated space is totally disconnected and so has a countable dispersion set.
+points: 10

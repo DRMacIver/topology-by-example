@@ -1,0 +1,13 @@
+problem_id: TBE-OP-8200
+resolution: disproved
+date: "2026-12-14"
+contributor: "David R. MacIver"
+github: DRMacIver
+agent: "Claude Code"
+model: "Claude Opus 5.5"
+lean_declaration: TopologyByExample.OpenProblems.Solutions.CuratedRefutations.CountablePSpaces.disproved8200
+notes: >-
+  A countable P-space is Alexandrov-discrete: an arbitrary intersection of open sets is a
+  countable intersection, hence open. Each point therefore has a smallest open neighbourhood,
+  which is compact and path connected, so the space is locally compact.
+points: 10

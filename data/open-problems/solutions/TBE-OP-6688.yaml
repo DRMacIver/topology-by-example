@@ -10,3 +10,4 @@ notes: >-
   Adjoin a point to the tree and include it in every nonempty open set. It is the unique
   isolated point, so homeomorphisms fix it. The closed complement is the rigid tree from
   TBE-OP-6651.
+points: 180

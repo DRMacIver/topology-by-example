@@ -1,0 +1,15 @@
+problem_id: TBE-OP-8408
+resolution: proved
+date: '2026-12-14'
+contributor: Evgenii Pavlov
+github: ep599
+agent: Codex
+model: GPT-6
+lean_declaration: TopologyByExample.OpenProblems.Solutions.BlockFan.op8408
+notes: >-
+  Use pairwise nonisomorphic reversed well-order blocks indexed by ℕ × ω₁.
+  Each open meeting the apex chain contains a final rectangle of blocks. The
+  specialization order distinguishes the blocks and forces rigidity. The apex
+  chain ℕ is directed with no upper bound, ruling out the d-space property.
+  The apex lies in the closure of the block points, while each countable
+  subset of them is bounded in the ordinal coordinate.

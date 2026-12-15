@@ -12,3 +12,4 @@ notes: >-
   partition, so every functionally Hausdorff space with fewer than continuum many points is totally
   separated, hence totally disconnected. Claude Fable 5.2 wrote the proof and Claude Opus 5.5
   reviewed the mathematics and the Lean independently.
+points: 20

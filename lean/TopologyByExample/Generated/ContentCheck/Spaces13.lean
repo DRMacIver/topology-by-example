@@ -27,6 +27,8 @@ public import TopologyByExample.Spaces.ArensFort
 public import TopologyByExample.Spaces.BernsteinConnectedSet
 public import TopologyByExample.Spaces.BernsteinTPDCorkscrew
 public import TopologyByExample.Spaces.BiconnectedBridgeParacompactProfiles
+public import TopologyByExample.Spaces.BingExampleHCone
+public import TopologyByExample.Spaces.BingPart01
 public import TopologyByExample.Spaces.BoxComposition
 public import TopologyByExample.Spaces.BoxRealPower
 public import TopologyByExample.Spaces.CHBouquetOrdinalProfile
@@ -83,6 +85,7 @@ public import TopologyByExample.Spaces.LambdaPseudocompact
 public import TopologyByExample.Spaces.LambdaRemainder
 public import TopologyByExample.Spaces.LambdaRemainderDensity
 public import TopologyByExample.Spaces.LambdaRemainderDiagonal
+public import TopologyByExample.Spaces.ListWedge
 public import TopologyByExample.Spaces.MillerAttachmentSpaces
 public import TopologyByExample.Spaces.MillerNyikosBlowUpSpaces
 public import TopologyByExample.Spaces.MysiorPlane
@@ -135,6 +138,7 @@ public import TopologyByExample.Theorems.CocountableTopology
 public import TopologyByExample.Theorems.CofiniteTopology
 public import TopologyByExample.Theorems.CoherentOpenUnion
 public import TopologyByExample.Theorems.CollectionwiseNormal
+public import TopologyByExample.Theorems.CompactAbelian.ProductChars
 public import TopologyByExample.Theorems.CompactHausdorffBatch2Harvest
 public import TopologyByExample.Theorems.CompactHausdorffProperties
 public import TopologyByExample.Theorems.CompactPathlessCone
@@ -142,6 +146,7 @@ public import TopologyByExample.Theorems.CompactTests
 public import TopologyByExample.Theorems.CompactnessVariants
 public import TopologyByExample.Theorems.CompleteProperties
 public import TopologyByExample.Theorems.CompletelyNormalCoherent
+public import TopologyByExample.Theorems.ConeIntegers
 public import TopologyByExample.Theorems.Connectedness
 public import TopologyByExample.Theorems.ConnectednessExtremes
 public import TopologyByExample.Theorems.CoordinateCardinalities
@@ -263,6 +268,7 @@ public import TopologyByExample.Theorems.RayExtensions
 public import TopologyByExample.Theorems.Realcompact
 public import TopologyByExample.Theorems.RearrangementNumber.Riemann
 public import TopologyByExample.Theorems.Refinements
+public import TopologyByExample.Theorems.RegularOpenAlgebra
 public import TopologyByExample.Theorems.RightOrderOmegaOneTailBounded
 public import TopologyByExample.Theorems.RightOrderOmegaOneTailClosures
 public import TopologyByExample.Theorems.SampleTrivialResolutions
@@ -301,6 +307,7 @@ public import TopologyByExample.Theorems.TightMoreOrdinals
 public import TopologyByExample.Theorems.TwinPoints
 public import TopologyByExample.Theorems.UltraconnectedMetacompact
 public import TopologyByExample.Theorems.UniformCone
+public import TopologyByExample.Theorems.UniformConeCompact
 public import TopologyByExample.Theorems.UniqueSequentialLimits
 public import TopologyByExample.Theorems.WeaklyLindelof
 public import TopologyByExample.Theorems.WeightBounds
@@ -1513,6 +1520,23 @@ example : ¬(TopologyByExample.TorsionHomeomorphismGroup TopologyByExample.SizeT
 -- Condition nonempty of l1-supercontinuum
 example : Nonempty TopologyByExample.SizeThreeGapResolutions.L1SuperContinuum :=
     ⟨0⟩
+-- list-wedge-stone-cech-bouquet
+noncomputable example : TopologicalSpace TopologyByExample.ListWedge.Beta := inferInstance
+-- list-wedge-stone-cech-bouquet: contains-beta-nat = true
+example : TopologyByExample.ContainsBetaNat TopologyByExample.ListWedge.Beta :=
+    inferInstance
+-- list-wedge-stone-cech-bouquet: fixed-point-property = false
+example : ¬(TopologyByExample.FixedPointProperty TopologyByExample.ListWedge.Beta) :=
+    TopologyByExample.ListWedge.Beta.not_fixedPointProperty
+-- list-wedge-stone-cech-bouquet: has-dispersion-point = true
+example : TopologyByExample.HasDispersionPoint TopologyByExample.ListWedge.Beta :=
+    inferInstance
+-- list-wedge-stone-cech-bouquet: t1 = true
+example : T1Space TopologyByExample.ListWedge.Beta :=
+    inferInstance
+-- Condition nonempty of list-wedge-stone-cech-bouquet
+example : Nonempty TopologyByExample.ListWedge.Beta :=
+    inferInstance
 -- measure-fedorchuk-zd-prod
 noncomputable example (required_pos_diamond : TopologyByExample.OrdinalCombinatorics.Diamond) : TopologicalSpace (TopologyByExample.MeasureFedorchukZdProd.Space required_pos_diamond) := inferInstance
 -- measure-fedorchuk-zd-prod: cardinality-at-most-c = false
@@ -2598,6 +2622,20 @@ example : Nonempty TopologyByExample.UltrafilterCorkscrewTreeIrregularLattice :=
 -- Condition nontrivial of ultrafilter-corkscrew-tree-irregular-lattice
 example : Nontrivial TopologyByExample.UltrafilterCorkscrewTreeIrregularLattice :=
     inferInstance
+-- uniform-cone-bing-example-h
+noncomputable example : TopologicalSpace (TopologyByExample.UniformCone TopologyByExample.BingExampleH.Space) := inferInstance
+-- uniform-cone-bing-example-h: countable-tightness = false
+example : ¬(TopologyByExample.CountablyTightSpace (TopologyByExample.UniformCone TopologyByExample.BingExampleH.Space)) :=
+    TopologyByExample.BingExampleHCone.not_countablyTightSpace
+-- uniform-cone-bing-example-h: metacompact = false
+example : ¬(TopologyByExample.MetacompactSpace (TopologyByExample.UniformCone TopologyByExample.BingExampleH.Space)) :=
+    TopologyByExample.BingExampleHCone.not_metacompactSpace
+-- Condition nonempty of uniform-cone-bing-example-h
+example : Nonempty (TopologyByExample.UniformCone TopologyByExample.BingExampleH.Space) :=
+    inferInstance
+-- Condition nontrivial of uniform-cone-bing-example-h
+example : Nontrivial (TopologyByExample.UniformCone TopologyByExample.BingExampleH.Space) :=
+    TopologyByExample.UniformCone.nontrivial
 -- wheel-detached-spokes
 noncomputable example : TopologicalSpace TopologyByExample.WheelDetachedSpokes := inferInstance
 -- wheel-detached-spokes: connected = true

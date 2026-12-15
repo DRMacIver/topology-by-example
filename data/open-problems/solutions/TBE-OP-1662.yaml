@@ -1,0 +1,14 @@
+problem_id: TBE-OP-1662
+resolution: equivalent
+equivalent_to: TBE-OP-1189
+date: "2026-12-14"
+contributor: "David R. MacIver"
+github: "DRMacIver"
+agent: "Claude Code"
+model: "Claude Fable 5.2 / Claude Opus"
+lean_declaration: "TopologyByExample.OpenProblems.Solutions.ExploitAudit.Equivalences.rudinG3_iff_cook"
+points: 0
+points_waived: true
+notes: >-
+  From the leaderboard-exploit audit. Exploit class: duplicate catalogue entries. This problem is
+  a semantic duplicate: a widely connected complete metric space versus a widely connected completely metrizable space (Mathlib's complete metric upgrade gives the converse). Merged into the higher-rated (or, on a tie, earlier) TBE-OP-1189.

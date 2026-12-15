@@ -10,3 +10,4 @@ notes: >-
   With unique sequential limits, a path joining distinct points yields an injective path by
   passing to the Hausdorff quotient of the interval by equality of path values. This requires at
   least continuum many points.
+points: 40
