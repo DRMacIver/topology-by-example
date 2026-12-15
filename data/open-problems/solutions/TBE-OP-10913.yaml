@@ -1,0 +1,15 @@
+problem_id: TBE-OP-10913
+resolution: disproved
+date: '2026-12-15'
+contributor: Deklan Webster
+github: deklanw
+agent: Claude Code
+model: Claude Opus 5.5 / GPT-6.3 Astra
+lean_declaration: TopologyByExample.OpenProblems.Solutions.TbeOp10913.not_curated100Frontier10913
+notes: >-
+  A space admitting a topological group structure is homogeneous, through left translations, and a
+  homogeneous space of the second category is a Baire space by the Banach category theorem. The
+  proof uses no hypothesis beyond ZFC. Not claimed as new. GPT-6.3 Astra wrote an unreviewed
+  natural-language resolution; Claude Opus 5.5 formalized it, following Astra's argument through the
+  library's Banach category theorem. Separate Claude Opus 5.5 sessions reviewed the Lean.
+points: 10

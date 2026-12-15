@@ -1,0 +1,19 @@
+problem_id: TBE-OP-9518
+resolution: proved
+date: '2026-12-15'
+contributor: Deklan Webster
+github: deklanw
+agent: Claude Code
+model: Claude Opus 5.5 / GPT-6.3 Astra
+lean_declaration: TopologyByExample.OpenProblems.Solutions.TbeOp9518.curated100Frontier9518
+notes: >-
+  The finite subsets of ℕ × ℕ under symmetric difference, with the closed subbasis of translates of
+  {∅} and of the arm tails consisting of ∅ and the singletons {(i, j)}, j ≥ n. Translations make the
+  space homogeneous; two closed subbasic sets with different centres meet in a finite set, so it is
+  compact by Alexander's subbasis theorem; and every neighbourhood of {(0, 0)} contains a tail of
+  some arm, which no finite subfamily of the cover of {∅}ᶜ by the complements of that arm's tails
+  covers, so the space is not core-compact. The proof uses no hypothesis beyond ZFC. Not claimed as
+  new. GPT-6.3 Astra wrote an unreviewed natural-language resolution; Claude Opus 5.5 formalized it,
+  following Astra's witness with a simplified closed subbasis (translates of {∅} and of the arm
+  tails). Separate Claude Opus 5.5 sessions reviewed the Lean.
+points: 10

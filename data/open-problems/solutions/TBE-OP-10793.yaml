@@ -1,0 +1,18 @@
+problem_id: TBE-OP-10793
+resolution: proved
+date: '2026-12-15'
+contributor: Deklan Webster
+github: deklanw
+agent: Claude Code
+model: Claude Opus 5.5 / GPT-6.3 Astra
+lean_declaration: TopologyByExample.OpenProblems.Solutions.TbeOp10793.curated100Frontier10793
+notes: >-
+  The isolated points ℕ × ℝ together with a point ∞ whose neighbourhoods contain, from some level N
+  on, all points (n, r) with n ≥ N except countably many. Every set is a Gδ set and disjoint closed
+  sets are separated by a clopen set, so the space is perfectly normal; a base indexed by (ℕ × ℝ) ⊕
+  (ℕ × (ℕ → ℕ × ℝ)) gives weight at most 𝔠; and ∞ lies in the closure of the isolated points but not
+  in the closure of any countable set of them, so the space does not have countable tightness. The
+  proof uses no hypothesis beyond ZFC. Not claimed as new. GPT-6.3 Astra wrote an unreviewed
+  natural-language resolution with the isolated points ℕ × ω₁; Claude Opus 5.5 repaired the witness
+  to ℕ × ℝ and formalized it. Separate Claude Opus 5.5 sessions reviewed the Lean.
+points: 10
