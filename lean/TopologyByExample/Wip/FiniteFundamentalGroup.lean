@@ -7,6 +7,7 @@ module
 
 public import TopologyByExample.Wip.FiniteT0PosetFundamentalGroupoid
 public import TopologyByExample.Wip.FiniteT0PosetGroupPresented
+public import TopologyByExample.Wip.FiniteT0PresentationModel
 public import TopologyByExample.Wip.HomotopyGroupProduct
 public import TopologyByExample.Spaces.BabelCubeHomotopy
 public import TopologyByExample.Spaces.BabelCubeSelfSimilar
@@ -152,21 +153,12 @@ theorem exists_finite_fundamentalGroup_of_vertexGroup (G : Type u) [Group G] [Fi
     ⟨(FinitePoset.withUpperSetFundamentalGroupMulEquiv x).trans
       ((Groupoid.vertexGroupMulEquivEnd _).symm.trans e)⟩⟩
 
-/-- Every finitely presented group is a vertex group of the free groupoid of a finite partial
-order, at a point joined to every other point. -/
-def FinitePosetModels : Prop :=
-  ∀ (G : Type) [Group G] [Group.IsFinitelyPresented G], ∃ (P : Type) (_ : PartialOrder P)
-    (_ : Fintype P) (x : P), (∀ y, Nonempty (FreeGroupoid.mk x ⟶ FreeGroupoid.mk y)) ∧
-      Nonempty ((FreeGroupoid.mk x ⟶ FreeGroupoid.mk x) ≃* G)
-
-/-- If every finitely presented group is a vertex group of the free groupoid of a finite partial
-order (`FinitePosetModels`), then every finitely presented group is the fundamental group of a
-finite path-connected T₀ space. -/
-theorem exists_finite_fundamentalGroup_of_finitePosetModels (h : FinitePosetModels) (G : Type)
-    [Group G] [Group.IsFinitelyPresented G] :
+/-- **Every finitely presented group is the fundamental group of a finite space**: of a finite
+path-connected T₀ space. -/
+theorem exists_finite_fundamentalGroup (G : Type) [Group G] [Group.IsFinitelyPresented G] :
     ∃ (X : Type) (_ : TopologicalSpace X) (_ : Finite X) (_ : T0Space X)
       (_ : PathConnectedSpace X) (x : X), Nonempty (FundamentalGroup X x ≃* G) := by
-  obtain ⟨P, _, _, x, hconn, ⟨e⟩⟩ := h G
+  obtain ⟨P, _, _, x, hconn, ⟨e⟩⟩ := FinitePoset.exists_finite_poset_vertexGroup G
   exact exists_finite_fundamentalGroup_of_vertexGroup G x hconn e
 
 end Realisation
@@ -308,13 +300,12 @@ theorem infinite_setOf_fundamentalGroup_mulEquiv_of_exists (x : ConnectedBabelCu
   rintro i ⟨f⟩
   exact ⟨f.trans e⟩
 
-/-- If every finitely presented group is a vertex group of the free groupoid of a finite partial
-order (`FinitePosetModels`), then every finitely presented group is the fundamental group of
-infinitely many factors of the connected Babel cube. -/
-theorem infinite_setOf_fundamentalGroup_mulEquiv_of_finitePosetModels (h : FinitePosetModels)
+/-- Every finitely presented group is the fundamental group of infinitely many factors of the
+connected Babel cube. -/
+theorem infinite_setOf_fundamentalGroup_mulEquiv_of_isFinitelyPresented
     (x : ConnectedBabelCube) (G : Type) [Group G] [Group.IsFinitelyPresented G] :
     {i : ConnectedIndex | Nonempty (FundamentalGroup (Factor i.val) (x i) ≃* G)}.Infinite := by
-  obtain ⟨X, _, _, _, _, x₀, he⟩ := exists_finite_fundamentalGroup_of_finitePosetModels h G
+  obtain ⟨X, _, _, _, _, x₀, he⟩ := exists_finite_fundamentalGroup G
   exact infinite_setOf_fundamentalGroup_mulEquiv_of_exists x G
     ⟨X, inferInstance, inferInstance, inferInstance, x₀, he⟩
 
@@ -334,10 +325,10 @@ theorem nonempty_fundamentalGroup_mulEquiv_pi_prod (x : ConnectedBabelCube) {J :
   exact ⟨(fundamentalGroupMulEquiv x).trans e⟩
 
 /-- **Normal form of the fundamental group of the connected Babel cube**, for a system of
-representatives `G j` of the isomorphism classes of finitely presented groups, assuming
-`FinitePosetModels`: the fundamental group of the connected Babel cube is
+representatives `G j` of the isomorphism classes of finitely presented groups: the fundamental
+group of the connected Babel cube is
 `∏_{(j, n) : J × ℕ} G j`. -/
-theorem nonempty_fundamentalGroup_mulEquiv_pi_prod_of_finitePosetModels (h : FinitePosetModels)
+theorem nonempty_fundamentalGroup_mulEquiv_pi_prod_of_isFinitelyPresented
     (x : ConnectedBabelCube) {J : Type} (G : J → Type) [∀ j, Group (G j)]
     [∀ j, Group.IsFinitelyPresented (G j)] (huniq : ∀ j j', Nonempty (G j ≃* G j') → j = j')
     (hall : ∀ (H : Type) [Group H] [Group.IsFinitelyPresented H], ∃ j, Nonempty (H ≃* G j)) :
@@ -345,8 +336,7 @@ theorem nonempty_fundamentalGroup_mulEquiv_pi_prod_of_finitePosetModels (h : Fin
   refine nonempty_fundamentalGroup_mulEquiv_pi_prod x G huniq (fun i ↦ ?_) fun j ↦ ?_
   · have := isFinitelyPresented_fundamentalGroup_factor x i
     exact hall _
-  · obtain ⟨X, _, _, _, _, x₀, he⟩ :=
-      exists_finite_fundamentalGroup_of_finitePosetModels h (G j)
+  · obtain ⟨X, _, _, _, _, x₀, he⟩ := exists_finite_fundamentalGroup (G j)
     exact ⟨X, inferInstance, inferInstance, inferInstance, x₀, he⟩
 
 end ConnectedBabelCube
