@@ -524,8 +524,9 @@ private theorem factY6J4IOC6DBAT : TopologyByExample.UniqueSequentialLimitsSpace
 private theorem factDKR2ACZWJNJ2 : FirstCountableTopology TopologyByExample.OpenLongRay := TopologyByExample.OpenLongRay.instFirstCountableTopology
 private theorem factMYOXJE346TKI : TopologyByExample.KCSpace (spD2RF22KCW3X2) :=
   propLogic5Y3DNIZ7PJOH _ _ _ _ _ _ _ _ _ _ Shared01.factHRVL7DIBQ5TE factDKR2ACZWJNJ2 («conditional_rule.one-point-compactification-domain-transfers» (X := (TopologyByExample.OpenLongRay)))
+private theorem factSSSCJYWGMKME : WeaklyLocallyCompactSpace TopologyByExample.OpenLongRay := TopologyByExample.OpenLongRay.instWeaklyLocallyCompactSpace
 private theorem factCPTUS6S7DHNH : T2Space (spD2RF22KCW3X2) :=
-  propLogicEKXBWKHCEO2D _ _ _ Shared01.factHRVL7DIBQ5TE Shared01.factSSSCJYWGMKME («conditional_rule.one-point-compactification-t2» (X := (TopologyByExample.OpenLongRay)))
+  propLogicEKXBWKHCEO2D _ _ _ Shared01.factHRVL7DIBQ5TE factSSSCJYWGMKME («conditional_rule.one-point-compactification-t2» (X := (TopologyByExample.OpenLongRay)))
 private theorem factVQPGCVYLRCRH : TopologyByExample.KCSquare (spD2RF22KCW3X2) :=
   propLogicOVQ5B3QYRHE2 _ _ factCPTUS6S7DHNH (fun _ ↦ «conditional_rule.t2-implies-kc-square» (X := (spD2RF22KCW3X2)))
 private theorem factOUEST6CZUD25 : TopologyByExample.HasCofiniteTopology Bool :=

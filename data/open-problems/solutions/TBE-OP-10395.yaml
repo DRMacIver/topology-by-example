@@ -1,0 +1,13 @@
+problem_id: TBE-OP-10395
+resolution: proved
+date: "2026-12-14"
+contributor: Evgenii Pavlov
+github: ep599
+agent: Codex
+model: GPT-6
+lean_declaration: TopologyByExample.OpenProblems.Solutions.ManyOrigins.op10395
+points: 20
+notes: >-
+  Use the cocountable topology on a set larger than the power set
+  of the reals. Countable complements allow simultaneous control
+  of a countable family of nonempty open sets.
