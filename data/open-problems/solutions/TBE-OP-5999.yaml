@@ -6,6 +6,7 @@ github: lucaswiman
 agent: Claude Code
 model: Claude Opus 5.5
 lean_declaration: TopologyByExample.OpenProblems.Solutions.LexicographicDowkerConeCompactOpen.op5999
+pr_url: https://github.com/DRMacIver/topology-by-example/pull/890
 notes: 'No: the compact-open topology does not make the homeomorphism group a topological group. A homeomorphism
   g of the base X lifts to the homeomorphism of the cone fixing the apex and sending (x, t) to (g x, t).
   For an R1 base this lift is a group homomorphism and a topology inducing map for the compact-open topologies:
