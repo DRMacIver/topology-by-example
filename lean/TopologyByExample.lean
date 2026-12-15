@@ -37,10 +37,14 @@ public import TopologyByExample.Cardinals.ClassicSix
 public import TopologyByExample.Cardinals.ClassicSixWitnesses
 public import TopologyByExample.Cardinals.CountableExtent
 public import TopologyByExample.Cardinals.CountableSpread
+public import TopologyByExample.Cardinals.Density
 public import TopologyByExample.Cardinals.Finite
+public import TopologyByExample.Cardinals.FiniteBases
+public import TopologyByExample.Cardinals.FiniteLindelof
 public import TopologyByExample.Cardinals.GchConsistency
 public import TopologyByExample.Cardinals.Inequalities
 public import TopologyByExample.Cardinals.Operators
+public import TopologyByExample.Cardinals.Sizes
 public import TopologyByExample.Cardinals.SpacesAdvanced
 public import TopologyByExample.Cardinals.SpacesBucketD
 public import TopologyByExample.Cardinals.SpacesCore
@@ -151,6 +155,7 @@ public import TopologyByExample.Slices.FiniteT0.Audit
 public import TopologyByExample.Slices.FiniteT0.Beat
 public import TopologyByExample.Slices.FiniteT0.BeatDefs
 public import TopologyByExample.Slices.FiniteT0.BouquetClassifyingMap
+public import TopologyByExample.Slices.FiniteT0.Cardinals
 public import TopologyByExample.Slices.FiniteT0.Code
 public import TopologyByExample.Slices.FiniteT0.Constructions
 public import TopologyByExample.Slices.FiniteT0.ConstructionsSemiregular
