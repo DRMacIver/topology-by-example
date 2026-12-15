@@ -471,6 +471,7 @@ public import TopologyByExample.Slices.FiniteT0.MapSearchExamples
 public import TopologyByExample.Slices.FiniteT0.MapSearchOrder
 public import TopologyByExample.Slices.FiniteT0.Maps
 public import TopologyByExample.Slices.FiniteT0.McCordLift
+public import TopologyByExample.Slices.FiniteT0.OpenLattice
 public import TopologyByExample.Slices.FiniteT0.Profile
 public import TopologyByExample.Slices.FiniteT0.Stong
 public import TopologyByExample.Slices.FiniteT0.UpperBound
