@@ -78,6 +78,7 @@ a point enumeration with comparison and a proof of its complete profile.
 
 The generator was written by Codex (OpenAI's AI model) working under the direction
 of David R. MacIver, who reviews this work and is responsible for it.
+The sparse product recipes were added by Codex under the direction of Deklan Webster.
 -/
 
 @[expose] public section
