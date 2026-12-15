@@ -6,6 +6,7 @@ github: ep599
 agent: Codex
 model: GPT-6
 lean_declaration: TopologyByExample.OpenProblems.Solutions.CompactLayers.op9147
+points: 20
 notes: >-
   Anticompactness makes each compact closed neighbourhood finite. Hence every
   point has a least open neighbourhood. The family of all least open

@@ -6,6 +6,7 @@ github: ep599
 agent: Codex
 model: GPT-6
 lean_declaration: TopologyByExample.OpenProblems.Solutions.CompactLayers.op9824
+points: 10
 notes: >-
   Cover compact closed neighbourhoods by finitely many principal opens. Each
   point then belongs to a maximal principal open, and the maximal principal

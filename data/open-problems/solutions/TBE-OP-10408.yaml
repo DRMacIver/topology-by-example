@@ -6,6 +6,7 @@ github: ep599
 agent: Codex
 model: GPT-6
 lean_declaration: TopologyByExample.OpenProblems.Solutions.CompactLayers.op10408
+points: 10
 notes: >-
   Restrict the σ-locally finite base to opens with compact closure. Once the
   first finitely many layers cover such a closure, delete the closure from all

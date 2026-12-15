@@ -6,6 +6,7 @@ github: ep599
 agent: Codex
 model: GPT-6
 lean_declaration: TopologyByExample.OpenProblems.Solutions.CompactLayers.op8653
+points: 10
 notes: >-
   Lindelöfness gives a countable open cover by sets with compact closures.
   Once the first finitely many layers cover such a closure, delete the closure
