@@ -204,6 +204,7 @@ model: "Claude Opus"
 lean_declaration: "TopologyByExample.OpenProblems.Solutions.toy_sharpness_disproved"
 pr_url: "https://example.invalid/pr/1"
 notes: "Constructed finite counterexample."
+points: 20
 """,
         encoding="utf-8",
     )
@@ -217,6 +218,7 @@ agent: "Codex"
 model: "GPT-5"
 lean_declaration: "TopologyByExample.OpenProblems.Solutions.toy_conditional_lit"
 notes: "Formalized known theorem."
+points: 180
 """,
         encoding="utf-8",
     )
@@ -234,7 +236,11 @@ def test_real_catalogue_and_solutions_load():
     )
     solved_ids = {s.problem_id for s in cat.solutions}
     assert solved_ids <= set(cat.by_id)
-    assert cat.solved_count == len(solved_ids) == len(cat.solutions)
+    # The five one-sided awards reopened on 2026-12-14 are halves, which leave their problems open.
+    half = {s.problem_id for s in cat.solutions if s.side in ("consistent", "consistent_not")}
+    assert half == {p.id for p in cat.problems if p.is_half_solved} >= {
+        "TBE-OP-0012", "TBE-OP-0152", "TBE-OP-0269", "TBE-OP-0297", "TBE-OP-0555"}
+    assert cat.solved_count == len(solved_ids - half)
     assert cat.open_count == cat.total - cat.solved_count
     assert sum(r.solved for r in cat.contributor_leaderboard()) == cat.solved_count
 
@@ -305,6 +311,7 @@ github: "ada"
 agent: "Claude Code"
 model: "Claude Fable 5.2 / Claude Opus / GPT-5"
 lean_declaration: "TopologyByExample.OpenProblems.Solutions.toy_efimov"
+points: 2160
 """,
         encoding="utf-8",
     )
@@ -337,6 +344,8 @@ def test_difficulty_and_points(tmp_path):
     data = json.loads(cat_path.read_text())
     data["legacy_points"] = {"TBE-OP-0003": 70}
     cat_path.write_text(json.dumps(data))
+    pinned = sol_path / "TBE-OP-0003.yaml"
+    pinned.write_text(pinned.read_text().replace("points: 20\n", ""))
     cat = load_open_problems_catalogue(cat_path, sol_path)
     assert cat.contributor_leaderboard()[0].points == 70 + 180
     assert sorted(a.points for a in cat.agent_leaderboard()) == [70, 180]
@@ -351,6 +360,93 @@ def test_difficulty_and_points(tmp_path):
     cat_path.write_text(json.dumps(data))
     with pytest.raises(ValueError, match="invalid difficulty"):
         load_open_problems_catalogue(cat_path, sol_path)
+
+
+def test_points_waived_marks_solved_without_points(tmp_path):
+    cat_path, sol_path = _make_fixture_catalogue(tmp_path)
+    data = json.loads(cat_path.read_text())
+    # A frozen award on a waived problem is still waived; other frozen awards are untouched.
+    data["legacy_points"] = {"TBE-OP-0003": 70, "TBE-OP-0004": 99}
+    cat_path.write_text(json.dumps(data))
+    pinned = sol_path / "TBE-OP-0003.yaml"
+    pinned.write_text(pinned.read_text().replace("points: 20\n", ""))
+    path = sol_path / "TBE-OP-0004.yaml"
+    path.write_text(path.read_text().replace("points: 180\n", "points_waived: true\n"))
+    cat = load_open_problems_catalogue(cat_path, sol_path)
+    waived = cat.by_id["TBE-OP-0004"]
+    assert waived.is_solved and waived.points_waived and waived.solution.points_waived
+    assert waived.points == 0 and waived.nominal_points == 99
+    assert cat.by_id["TBE-OP-0003"].points == 70 and not cat.by_id["TBE-OP-0003"].points_waived
+    assert cat.solved_count == 2
+    [row] = cat.contributor_leaderboard()
+    assert (row.solved, row.points) == (2, 70)
+    assert {(a.agent, a.solved, a.points) for a in cat.agent_leaderboard()} == {
+        ("Claude Opus", 1, 70),
+        ("GPT-5", 1, 0),
+    }
+
+    path.write_text(path.read_text().replace("points_waived: true", 'points_waived: "yes"'))
+    with pytest.raises(ValueError, match="points_waived must be true or false"):
+        load_solutions(sol_path)
+
+
+def test_solved_awards_are_pinned_not_recomputed(tmp_path):
+    cat_path, sol_path = _make_fixture_catalogue(tmp_path)
+    data = json.loads(cat_path.read_text())
+    # Re-rating every problem changes only the points on offer for open problems.
+    for raw in data["problems"]:
+        raw["difficulty"] = "D1"
+        raw["difficulty_reason"] = "Re-rated."
+    cat_path.write_text(json.dumps(data))
+    cat = load_open_problems_catalogue(cat_path, sol_path)
+    assert (cat.by_id["TBE-OP-0003"].points, cat.by_id["TBE-OP-0004"].points) == (20, 180)
+    assert cat.contributor_leaderboard()[0].points == 200
+    assert cat.by_id["TBE-OP-0001"].points == problem_points("S", "D1")
+
+    path = sol_path / "TBE-OP-0004.yaml"
+    path.write_text(path.read_text().replace("points: 180\n", ""))
+    # An unpinned full award (merged from a pull request that predates pinning) floats at the
+    # live rating until it is pinned; the points guard reports it.
+    floating = load_open_problems_catalogue(cat_path, sol_path).by_id["TBE-OP-0004"]
+    assert floating.points == floating.rating
+    # A frozen legacy award needs no pin, and a pin must agree with it.
+    data["legacy_points"] = {"TBE-OP-0004": 70}
+    cat_path.write_text(json.dumps(data))
+    assert load_open_problems_catalogue(cat_path, sol_path).by_id["TBE-OP-0004"].points == 70
+    path.write_text(path.read_text() + "points: 71\n")
+    with pytest.raises(ValueError, match="frozen legacy award"):
+        load_open_problems_catalogue(cat_path, sol_path)
+    path.write_text(path.read_text().replace("points: 71", "points_waived: true\npoints: 5"))
+    with pytest.raises(ValueError, match="pins 0 points"):
+        load_solutions(sol_path)
+
+
+def test_points_waived_site_rendering(tmp_path):
+    import shutil
+
+    from test_site import FIXTURE, leanify
+
+    content_dir = leanify(shutil.copytree(FIXTURE, tmp_path / "content"))
+    cat_path, sol_path = _make_fixture_catalogue(tmp_path)
+    path = sol_path / "TBE-OP-0004.yaml"
+    path.write_text(path.read_text().replace("points: 180\n", "points_waived: true\n"))
+    out_dir = tmp_path / "site"
+    build_site(
+        out_dir,
+        content_dir,
+        config=SiteConfig(
+            lean_dir=None,
+            open_problems_catalogue=cat_path,
+            open_problems_solutions=sol_path,
+        ),
+        with_sources=False,
+    )
+    page = (out_dir / "problems" / "tbe-op-0004.html").read_text(encoding="utf-8")
+    assert "Verified resolution:" in page
+    assert "Points waived" in page and "its points were waived" in page
+    assert "Points waived" not in (out_dir / "problems" / "tbe-op-0003.html").read_text(encoding="utf-8")
+    lb = (out_dir / "problems" / "leaderboard.html").read_text(encoding="utf-8")
+    assert "<strong>20</strong>" in lb
 
 
 def test_pick_problem_cli_formats(tmp_path, capsys):

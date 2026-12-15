@@ -15,3 +15,4 @@ notes: >
   (d_2 - d_1) * 2^{m_2} in Z`. The affine maps `(m, d) |-> (m + a, 2^{-a}(d - d_0) + d_1)` act
   transitively by order-automorphisms, while the disjoint closed downsets `down(0, 0)` and
   `down(0, 1/2)` cannot be separated by disjoint open sets since `(1, 0)` lies above both.
+points: 10

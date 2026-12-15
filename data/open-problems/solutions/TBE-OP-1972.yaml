@@ -15,3 +15,4 @@ notes: >
   normal X with CoveringDimLe n X (via finite shrinking, Urysohn closure disjointness in
   StoneCech X, and finite swelling), embeds R and Circle into H to get a closed copy of [0,1]^2
   in H, and pushes it via the injective map stoneCechUnit into StoneCech H.
+points: 60

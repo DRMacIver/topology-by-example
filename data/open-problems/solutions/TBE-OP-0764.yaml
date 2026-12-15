@@ -13,3 +13,4 @@ notes: >-
   rectangles. Countably many layers yield a bound for all open inverse images. See Srivastava, A
   Course on Borel Sets, §4.3, p. 144, after Corollary 4.3.9. Claude Opus 5.5 reviewed the Lean
   proof.
+points: 180

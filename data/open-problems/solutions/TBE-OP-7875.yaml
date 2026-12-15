@@ -14,3 +14,4 @@ notes: >-
   scattered sequentially discrete space is anticompact. An anticompact space is coherent, because
   the intersection of two compact sets is finite. Claude Fable 5.2 wrote the proof and Claude Opus
   5.5 reviewed the mathematics and the Lean independently.
+points: 20
