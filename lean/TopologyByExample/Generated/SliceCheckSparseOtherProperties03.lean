@@ -256,7 +256,7 @@ namespace TopologyByExample.Generated.SliceCheckSparseOtherProperties03
 
 /-! Sparse study other-properties: table and witness carrier checks (shard 03). -/
 namespace «sparse.other-properties.shard03»
-open Set Filter Topology Cardinal
+open _root_.Set Filter Topology Cardinal
 -- Exact equalities can unfold large finite tables.
 set_option maxRecDepth 20000
 

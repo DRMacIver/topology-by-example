@@ -1,0 +1,15 @@
+problem_id: TBE-OP-1166
+resolution: proved
+date: '2026-12-14'
+contributor: Evgenii Pavlov
+github: ep599
+agent: Codex
+model: GPT-6
+lean_declaration: TopologyByExample.OpenProblems.Solutions.CriticalPowers.op1166
+points: 60
+notes: >-
+  Given n ≥ 1, construct a subgroup of a power of the 2-adic integers using a
+  linear functional killing all countably supported vectors. A common unit
+  moves any n elements into the subgroup, giving total minimality through the
+  nth power. A closed diagonal copy of the 2-adic integers witnesses failure
+  of minimality at n + 1.
