@@ -7,12 +7,12 @@ module
 
 public import TopologyByExample.Spaces.BabelCubeHomotopy
 public import TopologyByExample.Spaces.BabelCubeSelfSimilar
-public import TopologyByExample.Wip.Integrate.Theorems.HomotopyGroupProduct
-public import TopologyByExample.Wip.Integrate.Theorems.HomotopyGroupInseparable
-public import TopologyByExample.Wip.Integrate.Theorems.HomotopyGroupBasePoint
-public import TopologyByExample.Wip.Integrate.Theorems.FundamentalGroupTransfer
-public import TopologyByExample.Wip.Integrate.Slices.FiniteT0.FundamentalGroup
-public import TopologyByExample.Wip.Integrate.Slices.FiniteT0.HomotopyGroups
+public import TopologyByExample.Theorems.HomotopyGroupProduct
+public import TopologyByExample.Theorems.HomotopyGroupInseparable
+public import TopologyByExample.Theorems.HomotopyGroupBasePoint
+public import TopologyByExample.Theorems.FundamentalGroupTransfer
+public import TopologyByExample.Slices.FiniteT0.FundamentalGroup
+public import TopologyByExample.Slices.FiniteT0.HomotopyGroups
 
 /-!
 # Homotopy groups of the connected Babel cube
@@ -137,7 +137,7 @@ theorem exists_homotopyGroup_mulEquiv_realization (x : ConnectedBabelCube) (i : 
 /-- For a connected finite order space `α`, the connected factors homeomorphic to the products
 of `α` with the indiscrete spaces form an infinite set; so does every set of connected classes
 containing them. -/
-private theorem infinite_of_homeomorph_prod_indiscrete (α : Type) [PartialOrder α] [Fintype α]
+private theorem infinite_of_homeomorph_prod_indiscrete (α : Type) [PartialOrder α] [Finite α]
     [ConnectedSpace (WithUpperSet α)] {p : ConnectedIndex → Prop}
     (hp : ∀ m i, Nonempty (WithUpperSet α × Indiscrete m ≃ₜ Factor i.val) → p i) :
     {i | p i}.Infinite := by

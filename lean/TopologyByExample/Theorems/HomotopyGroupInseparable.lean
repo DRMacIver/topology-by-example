@@ -5,7 +5,7 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Wip.Integrate.Theorems.HomotopyGroupProduct
+public import TopologyByExample.Theorems.HomotopyGroupProduct
 
 /-!
 # Homotopy groups and inseparable points

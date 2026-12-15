@@ -194,10 +194,12 @@ public import TopologyByExample.Slices.FiniteT0.DecideProfile
 public import TopologyByExample.Slices.FiniteT0.DismantleCode
 public import TopologyByExample.Slices.FiniteT0.Euler
 public import TopologyByExample.Slices.FiniteT0.EulerCode
+public import TopologyByExample.Slices.FiniteT0.FundamentalGroup
 public import TopologyByExample.Slices.FiniteT0.HomologyBridge
 public import TopologyByExample.Slices.FiniteT0.HomologyChains
 public import TopologyByExample.Slices.FiniteT0.HomologyCone
 public import TopologyByExample.Slices.FiniteT0.HomologyGluing
+public import TopologyByExample.Slices.FiniteT0.HomotopyGroups
 public import TopologyByExample.Slices.FiniteT0.Lefschetz
 public import TopologyByExample.Slices.FiniteT0.LefschetzHopf
 public import TopologyByExample.Slices.FiniteT0.LefschetzSpace
@@ -207,6 +209,9 @@ public import TopologyByExample.Slices.FiniteT0.MapSearchExamples
 public import TopologyByExample.Slices.FiniteT0.MapSearchOrder
 public import TopologyByExample.Slices.FiniteT0.Maps
 public import TopologyByExample.Slices.FiniteT0.McCordLift
+public import TopologyByExample.Slices.FiniteT0.PosetFundamentalGroupoid
+public import TopologyByExample.Slices.FiniteT0.PosetGroupPresented
+public import TopologyByExample.Slices.FiniteT0.PresentationModel
 public import TopologyByExample.Slices.FiniteT0.Profile
 public import TopologyByExample.Slices.FiniteT0.Stong
 public import TopologyByExample.Slices.FiniteT0.UpperBound
@@ -258,6 +263,7 @@ public import TopologyByExample.Spaces.AttachedDispersionFan
 public import TopologyByExample.Spaces.BabelCube
 public import TopologyByExample.Spaces.BabelCubeCantor
 public import TopologyByExample.Spaces.BabelCubeHomotopy
+public import TopologyByExample.Spaces.BabelCubeHomotopyGroups
 public import TopologyByExample.Spaces.BabelCubePeano
 public import TopologyByExample.Spaces.BabelCubeProperties
 public import TopologyByExample.Spaces.BabelCubeSelfSimilar
@@ -1548,6 +1554,7 @@ public import TopologyByExample.Theorems.FullNormality
 public import TopologyByExample.Theorems.FullNormalityTransfers
 public import TopologyByExample.Theorems.FullParacompact
 public import TopologyByExample.Theorems.FunctionHomeoFixed
+public import TopologyByExample.Theorems.FundamentalGroupTransfer
 public import TopologyByExample.Theorems.GameNeutral
 public import TopologyByExample.Theorems.GapExtension
 public import TopologyByExample.Theorems.GdeltaSplitting
@@ -1582,6 +1589,9 @@ public import TopologyByExample.Theorems.HomeomorphismGroupExamples2
 public import TopologyByExample.Theorems.HomeomorphismGroupOperators
 public import TopologyByExample.Theorems.HomeomorphismGroupProperties
 public import TopologyByExample.Theorems.HomogeneousNoetherian
+public import TopologyByExample.Theorems.HomotopyGroupBasePoint
+public import TopologyByExample.Theorems.HomotopyGroupInseparable
+public import TopologyByExample.Theorems.HomotopyGroupProduct
 public import TopologyByExample.Theorems.HurewiczSquare.Main
 public import TopologyByExample.Theorems.HyperconnectedDimension
 public import TopologyByExample.Theorems.HyperconnectedDispersion

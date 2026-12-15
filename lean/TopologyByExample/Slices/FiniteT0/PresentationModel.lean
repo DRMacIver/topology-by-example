@@ -653,7 +653,7 @@ lemma psi_inv_glab {u v : Pt w} (h : u ≤ v) :
     simp [tau, sig, Groupoid.inv_eq_inv]
 
 /-- A morphism of `SingleObj G`, as an element of `G`. -/
-abbrev elem {G : Type u} [Group G] {a b : SingleObj G} (g : a ⟶ b) : G := g
+abbrev elem {G : Type u} {a b : SingleObj G} (g : a ⟶ b) : G := g
 
 /-- The chosen paths, indexed by the objects of the free groupoid. -/
 def tauF (x : FreeGroupoid (Pt w)) : FreeGroupoid.mk (bp : Pt w) ⟶ x := tau hw x.as.as

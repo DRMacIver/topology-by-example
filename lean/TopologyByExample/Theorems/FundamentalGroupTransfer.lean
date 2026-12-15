@@ -7,7 +7,7 @@ module
 
 public import Mathlib.AlgebraicTopology.FundamentalGroupoid.SimplyConnected
 public import Mathlib.AlgebraicTopology.FundamentalGroupoid.Product
-public import Mathlib.Logic.Denumerable
+public import Mathlib.Basic.Denumerable
 
 /-!
 # Fundamental groups and homeomorphisms, products and regrouping

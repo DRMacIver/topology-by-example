@@ -5,7 +5,10 @@ Authors: David R. MacIver
 -/
 module
 
+public import Mathlib.Topology.AlexandrovDiscrete
 public import Mathlib.Topology.Homotopy.HomotopyGroup
+public import Mathlib.Topology.Homotopy.Product
+public import Mathlib.Topology.NhdsKer
 
 /-!
 # Homotopy groups of products
@@ -26,8 +29,6 @@ the product of the homotopy groups:
   for every neighbourhood `U` of `x` some finite set `E` of coordinates has the subgroup trivial
   on `E` inside the image of `π_{n+1}(U, x)`, and that subgroup is the product of the homotopy
   groups of the remaining factors.
-
-These are specialised to `TopologyByExample.ConnectedBabelCube` in every degree `n + 1`.
 
 This file was written by Claude (Anthropic's AI model) working under the direction of
 David R. MacIver, who reviews it and is responsible for it.

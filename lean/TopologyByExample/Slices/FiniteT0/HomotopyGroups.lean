@@ -5,7 +5,7 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Wip.Integrate.Theorems.HomotopyGroupInseparable
+public import TopologyByExample.Theorems.HomotopyGroupInseparable
 public import TopologyByExample.Slices.FiniteT0.McCordLift
 public import TopologyByExample.Theorems.FiniteT0
 

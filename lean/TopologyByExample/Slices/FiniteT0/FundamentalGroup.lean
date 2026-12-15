@@ -5,9 +5,9 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Wip.Integrate.Slices.FiniteT0.PosetFundamentalGroupoid
-public import TopologyByExample.Wip.Integrate.Slices.FiniteT0.PosetGroupPresented
-public import TopologyByExample.Wip.Integrate.Slices.FiniteT0.PresentationModel
+public import TopologyByExample.Slices.FiniteT0.PosetFundamentalGroupoid
+public import TopologyByExample.Slices.FiniteT0.PosetGroupPresented
+public import TopologyByExample.Slices.FiniteT0.PresentationModel
 public import Mathlib.Topology.Specialization
 
 /-!
@@ -87,6 +87,7 @@ section Realisation
 variable {P : Type u} [PartialOrder P]
 
 instance : T0Space (WithUpperSet P) :=
+  letI : PartialOrder (WithUpperSet P) := ‹PartialOrder P›
   (t0Space_iff_inseparable _).2 fun _ _ h ↦
     le_antisymm (Topology.IsUpperSet.specializes_iff_le.1 h.specializes')
       (Topology.IsUpperSet.specializes_iff_le.1 h.specializes)
