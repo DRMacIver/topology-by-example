@@ -1,0 +1,13 @@
+problem_id: TBE-OP-6358
+resolution: proved
+date: "2026-12-15"
+contributor: Evgenii Pavlov
+github: ep599
+agent: Antigravity
+model: Gemini 4 Neon
+lean_declaration: TopologyByExample.OpenProblems.Solutions.AgyHomeoBlockActions.op6358
+points: 60
+notes: >-
+  BlockUltrafilter topology on the faithful 2-transitive torsion Möbius action PGL2(F2Bar) on P1(F2Bar)
+  with rigid almost-disjoint seed. Algebraic closure ensures HomeomorphismFixedPointProperty, and the
+  abelian parabolic subgroup fixing infinity obstructs CompactOpenHomeoGroup.
