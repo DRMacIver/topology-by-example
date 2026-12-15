@@ -15,7 +15,7 @@ import TopologyByExample.OpenProblems.FrontierMined.Curated100Shard08
 /-!
 # Wave 12 ZFC `Curated100` Obstructions and Constructions
 
-This module resolves eight `Curated100` frontier problems in ZFC across three
+This module resolves seven `Curated100` frontier problems in ZFC across three
 self-contained constructions and structural theorems:
 
 1. **Completely normal preirreducible spaces are locally compact** (`TBE-OP-10162`,
@@ -30,8 +30,8 @@ self-contained constructions and structural theorems:
    neighbourhoods). Hence `LocallyCompactSpace`, `WeaklyLocallyCompactSpace`, and
    `CoreCompactSpace` all hold automatically.
 
-2. **Nonempty finite subsets of `ℝ` with the upset topology** (`TBE-OP-10170`,
-   `TBE-OP-10527`, both proved):
+2. **Nonempty finite subsets of `ℝ` with the upset topology** (`TBE-OP-10527` proved;
+   also proves `op10170`; that problem is recorded by a separate pull request):
    On `X := {A : Finset ℝ // A.Nonempty}` with `U` open iff upward-closed under `⊆`,
    the space is `PreirreducibleSpace` (via `A ∪ B`), `MetacompactSpace` (the
    principal upsets `U_A = {B | A ⊆ B}` refine every open cover and are point-finite
