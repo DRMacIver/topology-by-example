@@ -24,7 +24,7 @@ connected by embedded arcs (no embedded arc can cross `[0.9 · p_n, 2.1 · p_n]`
 ## Main results
 
 * `IntervalAbsorbingTails.semiHausdorffSpace`, `.not_t2Space`
-* `IntervalAbsorbingTails.arcConnectedSpace`, `.locallyArcConnectedSpace`
+* `IntervalAbsorbingTails.injectivelyPathConnectedSpace`, `.locallyInjectivelyPathConnectedSpace`
 * `IntervalAbsorbingTails.not_embeddedArcConnected`, `.not_locallyEmbeddedArcConnected`
 
 This file was written by Gemini (Google's AI model) working under the direction of
@@ -761,7 +761,7 @@ private theorem exists_straight_path_in {V : Set IntervalAbsorbingTails}
   · exact (hxy' (by linarith)).elim
 
 /-- The space is arc connected via straight Euclidean segments. -/
-instance arcConnectedSpace : ArcConnectedSpace IntervalAbsorbingTails := by
+instance injectivelyPathConnectedSpace : InjectivelyPathConnectedSpace IntervalAbsorbingTails := by
   refine ⟨fun x y hxy ↦ ?_⟩
   have hconv :
       Convex ℝ ((fun t : Base ↦ t.val) '' (toX ⁻¹' (univ : Set IntervalAbsorbingTails))) := by
@@ -899,7 +899,8 @@ private theorem exists_tail_to_m_path {n : ℕ} {ε δ : ℝ} (hε : 0 < ε) (h�
 
 private theorem locallyArc_zero {x : IntervalAbsorbingTails} {U : Set IntervalAbsorbingTails}
     (hU : IsOpen U) (hxU : x ∈ U) (hx0 : ofX x = zeroPt) :
-    ∃ V : Set IntervalAbsorbingTails, IsOpen V ∧ x ∈ V ∧ V ⊆ U ∧ ArcConnectedSpace V := by
+    ∃ V : Set IntervalAbsorbingTails, IsOpen V ∧ x ∈ V ∧ V ⊆ U ∧ InjectivelyPathConnectedSpace V
+        := by
   obtain ⟨r, hr, hball⟩ := Metric.isOpen_iff.1 (isOpen_iff.1 hU).1 (ofX x) hxU
   obtain ⟨N, hN⟩ := exists_pVal_lt (lt_min hr one_pos)
   let η : ℝ := (5 / 6) * pVal N
@@ -946,7 +947,8 @@ private theorem locallyArc_zero {x : IntervalAbsorbingTails} {U : Set IntervalAb
 
 private theorem locallyArc_mPt {x : IntervalAbsorbingTails} {U : Set IntervalAbsorbingTails}
     (hU : IsOpen U) (hxU : x ∈ U) {n : ℕ} (hxn : ofX x = mPt n) :
-    ∃ V : Set IntervalAbsorbingTails, IsOpen V ∧ x ∈ V ∧ V ⊆ U ∧ ArcConnectedSpace V := by
+    ∃ V : Set IntervalAbsorbingTails, IsOpen V ∧ x ∈ V ∧ V ⊆ U ∧ InjectivelyPathConnectedSpace V
+        := by
   classical
   obtain ⟨ε₀, hε₀, hball⟩ := Metric.isOpen_iff.1 (isOpen_iff.1 hU).1 (mPt n) (hxn ▸ hxU)
   obtain ⟨δ₀, hδ₀, htail⟩ := (isOpen_iff.1 hU).2 n (hxn ▸ hxU)
@@ -986,7 +988,7 @@ private theorem locallyArc_mPt {x : IntervalAbsorbingTails} {U : Set IntervalAbs
         rw [Metric.mem_ball, Subtype.dist_eq, Real.dist_eq]
         exact lt_of_lt_of_le h1 (min_le_right _ _))
     · exact htail (ofX z) h2 (by linarith [min_le_right (pVal n / 4) δ₀])
-  have hVarc : ArcConnectedSpace V := by
+  have hVarc : InjectivelyPathConnectedSpace V := by
     refine ⟨fun a b hab ↦ ?_⟩
     let V₁ : Set IntervalAbsorbingTails := {z | |(ofX z).val - mVal n| < ε}
     let V₂ : Set IntervalAbsorbingTails := {z | pVal n < (ofX z).val ∧ (ofX z).val < pVal n + δ}
@@ -1113,7 +1115,8 @@ private theorem locallyArc_mPt {x : IntervalAbsorbingTails} {U : Set IntervalAbs
 
 private theorem locallyArc_other {x : IntervalAbsorbingTails} {U : Set IntervalAbsorbingTails}
     (hU : IsOpen U) (hxU : x ∈ U) (hx0 : ofX x ≠ zeroPt) (hxm : ∀ n, ofX x ≠ mPt n) :
-    ∃ V : Set IntervalAbsorbingTails, IsOpen V ∧ x ∈ V ∧ V ⊆ U ∧ ArcConnectedSpace V := by
+    ∃ V : Set IntervalAbsorbingTails, IsOpen V ∧ x ∈ V ∧ V ⊆ U ∧ InjectivelyPathConnectedSpace V
+        := by
   obtain ⟨r₀, hr₀, hball⟩ := Metric.isOpen_iff.1 (isOpen_iff.1 hU).1 (ofX x) hxU
   obtain ⟨r₁, hr₁, _, _, hrm, _⟩ := exists_radius_away_from_special
     (y := zeroPt) hx0 hx0 hxm
@@ -1157,7 +1160,8 @@ private theorem locallyArc_other {x : IntervalAbsorbingTails} {U : Set IntervalA
     ⟨fun a b hab ↦ exists_straight_path_in hVconv hab⟩⟩
 
 /-- The space is locally arc connected. -/
-instance locallyArcConnectedSpace : LocallyArcConnectedSpace IntervalAbsorbingTails := by
+instance locallyInjectivelyPathConnectedSpace : LocallyInjectivelyPathConnectedSpace
+    IntervalAbsorbingTails := by
   classical
   constructor
   intro x U hU hxU
@@ -1387,19 +1391,19 @@ theorem no_embedded_arc_between (n : ℕ) (γ : Path (toX (aPt n)) (toX (bPt n))
   exact Set.disjoint_left.1 huv htU htV
 
 /-- The space is not connected by embedded arcs. -/
-theorem not_embeddedArcConnected : ¬ EmbeddedArcs.Connected IntervalAbsorbingTails := by
+theorem not_embeddedArcConnected : ¬ ArcConnectedSpace IntervalAbsorbingTails := by
   intro h
   have hne : toX (aPt 0) ≠ toX (bPt 0) := fun heq ↦ by
     have := congrArg (fun z ↦ (ofX z).val) heq
     dsimp [aPt, bPt] at this; linarith [pVal_pos 0]
-  obtain ⟨γ, hγ⟩ := h.arc (toX (aPt 0)) (toX (bPt 0)) hne
+  obtain ⟨γ, hγ⟩ := h.exists_arc (toX (aPt 0)) (toX (bPt 0)) hne
   exact no_embedded_arc_between 0 γ hγ
 
 /-- The space is not locally connected by embedded arcs: no open neighbourhood of `0` is
 connected by embedded arcs. -/
-theorem not_locallyEmbeddedArcConnected : ¬ EmbeddedArcs.Local IntervalAbsorbingTails := by
+theorem not_locallyEmbeddedArcConnected : ¬ LocallyArcConnectedSpace IntervalAbsorbingTails := by
   intro h
-  obtain ⟨V, hVopen, h0V, _, hVconn⟩ := h.out (toX zeroPt) univ isOpen_univ (mem_univ _)
+  obtain ⟨V, hVopen, h0V, _, hVconn⟩ := h.exists_open (toX zeroPt) univ isOpen_univ (mem_univ _)
   obtain ⟨r, hr, hball⟩ := Metric.isOpen_iff.1 (isOpen_iff.1 hVopen).1 zeroPt h0V
   obtain ⟨n, hn⟩ := exists_pVal_lt (show 0 < r / 3 by positivity)
   have haV : toX (aPt n) ∈ V := hball (by
@@ -1413,7 +1417,7 @@ theorem not_locallyEmbeddedArcConnected : ¬ EmbeddedArcs.Local IntervalAbsorbin
   have hne : (⟨toX (aPt n), haV⟩ : V) ≠ ⟨toX (bPt n), hbV⟩ := fun heq ↦ by
     have := congrArg (fun z : V ↦ (ofX z.val).val) heq
     dsimp [aPt, bPt] at this; linarith [pVal_pos n]
-  obtain ⟨γ, hγ⟩ := hVconn.arc ⟨toX (aPt n), haV⟩ ⟨toX (bPt n), hbV⟩ hne
+  obtain ⟨γ, hγ⟩ := hVconn.exists_arc ⟨toX (aPt n), haV⟩ ⟨toX (bPt n), hbV⟩ hne
   exact no_embedded_arc_between n (γ.map continuous_subtypeVal)
     (Topology.IsEmbedding.subtypeVal.comp hγ)
 

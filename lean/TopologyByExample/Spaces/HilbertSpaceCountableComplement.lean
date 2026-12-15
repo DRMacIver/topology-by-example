@@ -29,7 +29,8 @@ point with cocountable neighbourhoods gives a winning strategy in the Rothberger
 
 ## Main results
 
-* `HilbertCountableComplement.arcConnectedSpace`, `.locallyArcConnectedSpace`
+* `HilbertCountableComplement.injectivelyPathConnectedSpace`,
+`.locallyInjectivelyPathConnectedSpace`
 * `HilbertCountableComplement.not_embeddedArcConnected`
 * `HilbertCountableComplement.preirreducibleSpace`, `.t1Space`, `.wins_history`
 * `HilbertCountableComplement.not_sigmaCompactSpace`, `.not_weaklyLocallyCompactSpace`
@@ -247,8 +248,9 @@ theorem exists_injective_path_avoiding {C : Set Ell2} (hC : C.Countable) {p q : 
     exact ha (mem_iUnion₂.2 ⟨_, ht, t, rfl⟩)
 
 /-- Every open subset of `HilbertCountableComplement` is arc connected. -/
-theorem arcConnectedSpace_of_isOpen {U : Set HilbertCountableComplement} (hU : IsOpen U) :
-    ArcConnectedSpace U := by
+theorem injectivelyPathConnectedSpace_of_isOpen {U : Set HilbertCountableComplement}
+    (hU : IsOpen U) :
+    InjectivelyPathConnectedSpace U := by
   refine ⟨fun x y hxy ↦ ?_⟩
   have hC : (toX ⁻¹' U)ᶜ.Countable := (isOpen_iff.1 hU).2 ⟨ofX x.val, x.property⟩
   have hpq : ofX x.val ≠ ofX y.val := fun h ↦ hxy (Subtype.ext (ofX_injective h))
@@ -261,7 +263,8 @@ theorem arcConnectedSpace_of_isOpen {U : Set HilbertCountableComplement} (hU : I
     fun t t' h ↦ hγi (toX_injective (congrArg Subtype.val h))⟩
 
 /-- The space is arc connected. -/
-instance arcConnectedSpace : ArcConnectedSpace HilbertCountableComplement := by
+instance injectivelyPathConnectedSpace : InjectivelyPathConnectedSpace HilbertCountableComplement
+    := by
   refine ⟨fun x y hxy ↦ ?_⟩
   obtain ⟨γ, hγc, hγi, hγ0, hγ1, _⟩ :=
     exists_injective_path_avoiding countable_empty (ofX_injective.ne hxy)
@@ -271,15 +274,16 @@ instance arcConnectedSpace : ArcConnectedSpace HilbertCountableComplement := by
     toX_injective.comp hγi⟩
 
 /-- The space is locally arc connected: every open set is arc connected. -/
-instance locallyArcConnectedSpace : LocallyArcConnectedSpace HilbertCountableComplement :=
-  ⟨fun _ U hU hx ↦ ⟨U, hU, hx, Subset.rfl, arcConnectedSpace_of_isOpen hU⟩⟩
+instance locallyInjectivelyPathConnectedSpace : LocallyInjectivelyPathConnectedSpace
+    HilbertCountableComplement :=
+  ⟨fun _ U hU hx ↦ ⟨U, hU, hx, Subset.rfl, injectivelyPathConnectedSpace_of_isOpen hU⟩⟩
 
 /-- The space is not connected by embedded arcs: any two nonempty open sets have countable
 complements, so their traces on an uncountable set meet. -/
-theorem not_embeddedArcConnected : ¬ EmbeddedArcs.Connected HilbertCountableComplement := by
+theorem not_embeddedArcConnected : ¬ ArcConnectedSpace HilbertCountableComplement := by
   intro h
   obtain ⟨x, y, hxy⟩ := exists_pair_ne HilbertCountableComplement
-  obtain ⟨p, hp⟩ := h.arc x y hxy
+  obtain ⟨p, hp⟩ := h.exists_arc x y hxy
   obtain ⟨u, v, hu, hv, h0u, h1v, huv⟩ := t2_separation (show (0 : unitInterval) ≠ 1 by simp)
   obtain ⟨U, hU, rfl⟩ := hp.isInducing.isOpen_iff.1 hu
   obtain ⟨V, hV, rfl⟩ := hp.isInducing.isOpen_iff.1 hv

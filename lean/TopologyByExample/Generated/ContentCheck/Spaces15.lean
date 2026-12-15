@@ -211,7 +211,6 @@ public import TopologyByExample.Theorems.Dowker
 public import TopologyByExample.Theorems.DowkerAlephTwo.Ordinals
 public import TopologyByExample.Theorems.DowkerAlephTwo.Topology
 public import TopologyByExample.Theorems.Effros
-public import TopologyByExample.Theorems.EmbeddedArcs
 public import TopologyByExample.Theorems.EuclideanCharts
 public import TopologyByExample.Theorems.EventualBounds
 public import TopologyByExample.Theorems.ExcludedPointTopologies
@@ -2440,7 +2439,7 @@ example : Nontrivial TopologyByExample.RudinManifold.Space :=
 -- spine-of-two-ended-quadrants
 noncomputable example : TopologicalSpace TopologyByExample.SpineOfQuadrants := inferInstance
 -- spine-of-two-ended-quadrants: embedded-arc-connected = true
-example : TopologyByExample.EmbeddedArcs.Connected TopologyByExample.SpineOfQuadrants :=
+example : TopologyByExample.ArcConnectedSpace TopologyByExample.SpineOfQuadrants :=
     TopologyByExample.SpineOfQuadrants.embeddedArcConnected
 -- spine-of-two-ended-quadrants: locally-hausdorff = false
 example : ¬(TopologyByExample.LocallyHausdorffSpace TopologyByExample.SpineOfQuadrants) :=

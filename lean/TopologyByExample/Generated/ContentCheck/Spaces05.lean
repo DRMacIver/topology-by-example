@@ -198,7 +198,6 @@ public import TopologyByExample.Theorems.Dowker
 public import TopologyByExample.Theorems.DowkerAlephTwo.Ordinals
 public import TopologyByExample.Theorems.DowkerAlephTwo.Topology
 public import TopologyByExample.Theorems.Effros
-public import TopologyByExample.Theorems.EmbeddedArcs
 public import TopologyByExample.Theorems.EuclideanEmbedding
 public import TopologyByExample.Theorems.ExcludedPointTopologies
 public import TopologyByExample.Theorems.ExtensionDispersion
@@ -2542,7 +2541,7 @@ example : ¬(TopologyByExample.ClosedRetracts TopologyByExample.TwoEndedQuadrant
 example : ContractibleSpace TopologyByExample.TwoEndedQuadrant :=
     TopologyByExample.TwoEndedQuadrant.contractibleSpace
 -- two-ended-quadrant: embedded-arc-connected = true
-example : TopologyByExample.EmbeddedArcs.Connected TopologyByExample.TwoEndedQuadrant :=
+example : TopologyByExample.ArcConnectedSpace TopologyByExample.TwoEndedQuadrant :=
     TopologyByExample.TwoEndedQuadrant.embeddedArcConnected
 -- two-ended-quadrant: first-countable = true
 example : FirstCountableTopology TopologyByExample.TwoEndedQuadrant :=

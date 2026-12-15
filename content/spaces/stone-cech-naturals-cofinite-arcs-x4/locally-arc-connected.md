@@ -1,7 +1,7 @@
 ---
 value: true
 status: lean
-lean: TopologyByExample.BetaNCofiniteArcs.locallyArcConnectedSpace
+lean: TopologyByExample.BetaNCofiniteArcs.locallyInjectivelyPathConnectedSpace
 ---
 Let $U \subseteq X$ be open and $z \in U$.
 

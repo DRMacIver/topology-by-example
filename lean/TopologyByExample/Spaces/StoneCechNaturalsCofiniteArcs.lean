@@ -21,8 +21,8 @@ by attaching a pairwise disjoint copy of `(0, 1)` carrying the cofinite topology
 unordered pair of distinct points `{x, y}` of `βℕ`, with every neighbourhood of `x` or `y` required
 to contain the whole attached arc.
 
-We prove `CompactSpace`, `ConnectedSpace`, `PrespectralSpace`, `ArcConnectedSpace`,
-`LocallyArcConnectedSpace`, `ContainsBetaNat`, `FSpace`, `T0Space`, and `¬ T1Space`.
+We prove `CompactSpace`, `ConnectedSpace`, `PrespectralSpace`, `InjectivelyPathConnectedSpace`,
+`LocallyInjectivelyPathConnectedSpace`, `ContainsBetaNat`, `FSpace`, `T0Space`, and `¬ T1Space`.
 
 This file was written by Gemini (Google's AI model) working under the direction of David R.
 MacIver, who reviews it and is responsible for it.
@@ -596,8 +596,9 @@ private theorem halfEdgePath_injective {x : Ultrafilter ℕ} {e : Edge} (hxe : x
     have hv := congrArg Subtype.val (Space.arc.inj h).2
     exact Subtype.ext (mul_left_cancel₀ s.prop.1.ne' hv)
 
-private theorem arcConnectedSpace_cofinite_edge {e : Edge} {U : Set Space} (hU : U ⊆ edgeSet e)
-    (hfin : (edgeSet e \ U).Finite) : ArcConnectedSpace U := by
+private theorem injectivelyPathConnectedSpace_cofinite_edge {e : Edge} {U : Set Space}
+    (hU : U ⊆ edgeSet e)
+    (hfin : (edgeSet e \ U).Finite) : InjectivelyPathConnectedSpace U := by
   refine ⟨fun p q hpq ↦ ?_⟩
   obtain ⟨sp, hsp⟩ := mem_edgeSet_iff.1 (hU p.prop)
   obtain ⟨sq, hsq⟩ := mem_edgeSet_iff.1 (hU q.prop)
@@ -782,9 +783,9 @@ private theorem exists_injective_path_in_basicOpen {V : Set (Ultrafilter ℕ)}
       have hsub : edgeSet e₁ ⊆ basicOpen V := by
         obtain ⟨x, hx, hxe⟩ := hp
         exact edgeSet_subset_basicOpen hx hxe
-      have : ArcConnectedSpace (edgeSet e₁) :=
-        arcConnectedSpace_cofinite_edge Subset.rfl (by simp)
-      obtain ⟨γ, hγinj⟩ := ArcConnectedSpace.exists_injective_path
+      have : InjectivelyPathConnectedSpace (edgeSet e₁) :=
+        injectivelyPathConnectedSpace_cofinite_edge Subset.rfl (by simp)
+      obtain ⟨γ, hγinj⟩ := InjectivelyPathConnectedSpace.exists_injective_path
         (⟨Space.arc e₁ s₁, ⟨s₁, rfl⟩⟩ : edgeSet e₁)
         (⟨Space.arc e₁ s₂, ⟨s₂, rfl⟩⟩ : edgeSet e₁)
         (fun h ↦ hpq (congrArg Subtype.val h))
@@ -854,8 +855,8 @@ private theorem exists_injective_path_in_basicOpen {V : Set (Ultrafilter ℕ)}
                 · rw [edgePathFun_interior hxy hz0 hz1] at hmeet
                   exact he₂_ne (Space.arc.inj hmeet).1
 
-private theorem arcConnectedSpace_basicOpen (V : Set (Ultrafilter ℕ)) :
-    ArcConnectedSpace (basicOpen V) := by
+private theorem injectivelyPathConnectedSpace_basicOpen (V : Set (Ultrafilter ℕ)) :
+    InjectivelyPathConnectedSpace (basicOpen V) := by
   refine ⟨fun p q hpq ↦ ?_⟩
   obtain ⟨γ, hγinj, hγin⟩ := exists_injective_path_in_basicOpen p.prop q.prop
     (fun h ↦ hpq (Subtype.ext h))
@@ -866,7 +867,7 @@ private theorem arcConnectedSpace_basicOpen (V : Set (Ultrafilter ℕ)) :
       target' := Subtype.ext γ.target }
   exact ⟨γ', fun s t h ↦ hγinj (congrArg Subtype.val h)⟩
 
-instance arcConnectedSpace : ArcConnectedSpace Space := by
+instance injectivelyPathConnectedSpace : InjectivelyPathConnectedSpace Space := by
   refine ⟨fun p q hpq ↦ ?_⟩
   have hp : p ∈ basicOpen univ := by rw [basicOpen_univ]; trivial
   have hq : q ∈ basicOpen univ := by rw [basicOpen_univ]; trivial
@@ -878,7 +879,7 @@ instance connectedSpace : ConnectedSpace Space := by
   have : PathConnectedSpace Space := PathPreconnectedSpace.pathConnectedSpace
   exact inferInstance
 
-instance locallyArcConnectedSpace : LocallyArcConnectedSpace Space := by
+instance locallyInjectivelyPathConnectedSpace : LocallyInjectivelyPathConnectedSpace Space := by
   refine ⟨fun z U hU hzU ↦ ?_⟩
   rcases z with x | ⟨e, s⟩
   · have hx : x ∈ Space.base ⁻¹' U := hzU
@@ -886,7 +887,7 @@ instance locallyArcConnectedSpace : LocallyArcConnectedSpace Space := by
       ultrafilterBasis_is_basis.mem_nhds_iff.1 (hU.1.mem_nhds hx)
     refine ⟨basicOpen {u : Ultrafilter ℕ | A ∈ u},
       isOpen_basicOpen (ultrafilter_isOpen_basic A), hxV, ?_,
-      arcConnectedSpace_basicOpen _⟩
+      injectivelyPathConnectedSpace_basicOpen _⟩
     intro w hw
     rcases w with y | ⟨e, t⟩
     · exact hVU hw
@@ -897,7 +898,7 @@ instance locallyArcConnectedSpace : LocallyArcConnectedSpace Space := by
         ⟨hw.1, fun hwU ↦ hw.2 ⟨hwU, hw.1⟩⟩
     refine ⟨U ∩ edgeSet e, isOpen_cofinite_edge inter_subset_right hfin,
       ⟨hzU, ⟨s, rfl⟩⟩, inter_subset_left,
-      arcConnectedSpace_cofinite_edge inter_subset_right hfin⟩
+      injectivelyPathConnectedSpace_cofinite_edge inter_subset_right hfin⟩
 
 end BetaNCofiniteArcs
 

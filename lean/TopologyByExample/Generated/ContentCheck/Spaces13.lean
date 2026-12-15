@@ -198,7 +198,6 @@ public import TopologyByExample.Theorems.Dowker
 public import TopologyByExample.Theorems.DowkerAlephTwo.Ordinals
 public import TopologyByExample.Theorems.DowkerAlephTwo.Topology
 public import TopologyByExample.Theorems.Effros
-public import TopologyByExample.Theorems.EmbeddedArcs
 public import TopologyByExample.Theorems.EndomorphismMore
 public import TopologyByExample.Theorems.EuclideanCharts
 public import TopologyByExample.Theorems.EuclideanEmbedding
@@ -456,8 +455,8 @@ example : Nontrivial TopologyByExample.BridgeProfiles.PlankOrdinal :=
 -- cantor-set-cofinite-arcs-x2
 noncomputable example : TopologicalSpace TopologyByExample.CantorCofiniteArcs := inferInstance
 -- cantor-set-cofinite-arcs-x2: arc-connected = true
-example : TopologyByExample.ArcConnectedSpace TopologyByExample.CantorCofiniteArcs :=
-    TopologyByExample.CantorCofiniteArcs.arcConnectedSpace
+example : TopologyByExample.InjectivelyPathConnectedSpace TopologyByExample.CantorCofiniteArcs :=
+    TopologyByExample.CantorCofiniteArcs.injectivelyPathConnectedSpace
 -- cantor-set-cofinite-arcs-x2: compact-open-basis = true
 example : PrespectralSpace TopologyByExample.CantorCofiniteArcs :=
     TopologyByExample.CantorCofiniteArcs.prespectralSpace
@@ -468,8 +467,8 @@ example : CompactSpace TopologyByExample.CantorCofiniteArcs :=
 example : ¬(TopologyByExample.FSpace TopologyByExample.CantorCofiniteArcs) :=
     TopologyByExample.CantorCofiniteArcs.not_fSpace
 -- cantor-set-cofinite-arcs-x2: locally-arc-connected = true
-example : TopologyByExample.LocallyArcConnectedSpace TopologyByExample.CantorCofiniteArcs :=
-    TopologyByExample.CantorCofiniteArcs.locallyArcConnectedSpace
+example : TopologyByExample.LocallyInjectivelyPathConnectedSpace TopologyByExample.CantorCofiniteArcs :=
+    TopologyByExample.CantorCofiniteArcs.locallyInjectivelyPathConnectedSpace
 -- cantor-set-cofinite-arcs-x2: second-category = true
 example : ¬ IsMeagre (Set.univ : Set TopologyByExample.CantorCofiniteArcs) :=
     TopologyByExample.CantorCofiniteArcs.not_isMeagre_univ
@@ -1460,7 +1459,7 @@ noncomputable example : TopologicalSpace TopologyByExample.InfiniteSimplexWeak :
 example : ¬(CompactSpace TopologyByExample.InfiniteSimplexWeak) :=
     TopologyByExample.InfiniteSimplexWeak.not_compactSpace
 -- infinite-simplex-weak-topology-a-infinity: embedded-arc-connected = true
-example : TopologyByExample.EmbeddedArcs.Connected TopologyByExample.InfiniteSimplexWeak :=
+example : TopologyByExample.ArcConnectedSpace TopologyByExample.InfiniteSimplexWeak :=
     inferInstance
 -- infinite-simplex-weak-topology-a-infinity: extremally-disconnected = false
 example : ¬(ExtremallyDisconnected TopologyByExample.InfiniteSimplexWeak) :=

@@ -10,6 +10,7 @@ public import TopologyByExample.Theorems.PolishSpacesProperties
 public import Mathlib.Analysis.SpecialFunctions.Complex.Arg
 public import Mathlib.Analysis.Complex.Exponential
 import Mathlib.NumberTheory.Real.Irrational
+import Mathlib.Analysis.SpecialFunctions.Complex.Log
 
 /-!
 # The irrational winding line on the 2-torus
@@ -22,13 +23,17 @@ injective homomorphism
 
 * `TopologyByExample.IrrationalWindingLine.admitsTopologicalGroupStructure`
 * `TopologyByExample.IrrationalWindingLine.homogeneousSpace`
-* `TopologyByExample.IrrationalWindingLine.arcConnectedSpace`
+* `TopologyByExample.IrrationalWindingLine.injectivelyPathConnectedSpace`,
+  `TopologyByExample.IrrationalWindingLine.t2Space` and
+  `TopologyByExample.IrrationalWindingLine.arcConnectedSpace`
 * `TopologyByExample.IrrationalWindingLine.not_locallyConnectedSpace`
 * `TopologyByExample.IrrationalWindingLine.not_locallyPathConnectedSpace`
-* `TopologyByExample.IrrationalWindingLine.not_locallyArcConnectedSpace`
+* `TopologyByExample.IrrationalWindingLine.not_locallyInjectivelyPathConnectedSpace`
 
 This file was written by Antigravity (Google's AI model) working under the direction of
-David R. MacIver, who reviews it and is responsible for it.
+David R. MacIver, who reviews it and is responsible for it. The Hausdorff property and arc
+connectedness with embedded arcs were added by Claude Opus 5.5 (Anthropic's AI model) working
+under the direction of David R. MacIver.
 -/
 
 @[expose] public section
@@ -129,13 +134,34 @@ theorem admitsTopologicalGroupStructure :
     { continuous_mul := continuous_add
       continuous_inv := continuous_neg }
 
+/-- The winding map is injective, since `√2` is irrational, so `IrrationalWindingLine` is
+Hausdorff. -/
+instance t2Space : T2Space IrrationalWindingLine := by
+  refine T2Space.of_injective_continuous (f := windingMap) ?_ continuous_induced_dom
+  intro s t h
+  simp only [windingMap, Prod.mk.injEq] at h
+  obtain ⟨k, hk⟩ := Complex.exp_eq_exp_iff_exists_int.1 h.1
+  obtain ⟨m, hm⟩ := Complex.exp_eq_exp_iff_exists_int.1 h.2
+  have hπ : (2 * (Real.pi : ℂ) * Complex.I) ≠ 0 := by simp [Real.pi_ne_zero, Complex.I_ne_zero]
+  have e1 : ((s.toReal : ℝ) : ℂ) = ((t.toReal + k : ℝ) : ℂ) := by
+    apply mul_left_cancel₀ hπ; push_cast; rw [hk]; ring
+  have e2 : ((Real.sqrt 2 * s.toReal : ℝ) : ℂ) = ((Real.sqrt 2 * t.toReal + m : ℝ) : ℂ) := by
+    apply mul_left_cancel₀ hπ; push_cast at hm ⊢; rw [hm]; ring
+  have e1' := Complex.ofReal_injective e1
+  have e2' := Complex.ofReal_injective e2
+  by_contra hne
+  have hk0 : k ≠ 0 := by
+    rintro rfl
+    exact hne (show s.toReal = t.toReal by simpa using e1')
+  exact (irrational_sqrt_two.mul_intCast hk0).ne_int m (by rw [e1'] at e2'; linarith)
+
 /-- `IrrationalWindingLine` is homogeneous (every topological group is homogeneous). -/
 theorem homogeneousSpace : HomogeneousSpace IrrationalWindingLine where
   out x y := ⟨Homeomorph.addRight (y - x), by simp⟩
 
 /-- `IrrationalWindingLine` is arc connected: linear segments in `ℝ` give continuous injective
 paths in `IrrationalWindingLine`. -/
-theorem arcConnectedSpace : ArcConnectedSpace IrrationalWindingLine where
+theorem injectivelyPathConnectedSpace : InjectivelyPathConnectedSpace IrrationalWindingLine where
   exists_injective_path x y hxy := by
     let x' : ℝ := x
     let y' : ℝ := y
@@ -158,6 +184,11 @@ theorem arcConnectedSpace : ArcConnectedSpace IrrationalWindingLine where
     rcases mul_eq_zero.1 h1 with hst' | hyx
     · linarith
     · exact (hxy (by change x' = y'; linarith)).elim
+
+/-- `IrrationalWindingLine` is arc connected. -/
+theorem arcConnectedSpace : ArcConnectedSpace IrrationalWindingLine :=
+  have := injectivelyPathConnectedSpace
+  .of_injectivelyPathConnectedSpace
 
 /-- Pigeonhole lemma: for any `δ > 0`, there is a positive integer `n ≥ 1` such that
 `√2 · n` is within `δ` of an integer. -/
@@ -384,7 +415,8 @@ theorem not_locallyPathConnectedSpace : ¬ LocallyPathConnectedSpace IrrationalW
   fun _ ↦ not_locallyConnectedSpace inferInstance
 
 /-- `IrrationalWindingLine` is not locally arc-connected. -/
-theorem not_locallyArcConnectedSpace : ¬ LocallyArcConnectedSpace IrrationalWindingLine :=
+theorem not_locallyInjectivelyPathConnectedSpace :
+    ¬ LocallyInjectivelyPathConnectedSpace IrrationalWindingLine :=
   fun _ ↦ not_locallyPathConnectedSpace inferInstance
 
 end IrrationalWindingLine

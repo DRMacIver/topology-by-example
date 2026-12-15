@@ -237,7 +237,6 @@ public import TopologyByExample.Theorems.Dowker
 public import TopologyByExample.Theorems.DowkerAlephTwo.Ordinals
 public import TopologyByExample.Theorems.DowkerAlephTwo.Topology
 public import TopologyByExample.Theorems.Effros
-public import TopologyByExample.Theorems.EmbeddedArcs
 public import TopologyByExample.Theorems.EuclideanCharts
 public import TopologyByExample.Theorems.EventualBounds
 public import TopologyByExample.Theorems.ExcludedPointTopologies
@@ -1206,16 +1205,16 @@ example : Nontrivial TopologyByExample.Spaces.IntegerShiftRigidSpace.Point :=
 -- interval-with-absorbing-tails-xq
 noncomputable example : TopologicalSpace TopologyByExample.IntervalAbsorbingTails := inferInstance
 -- interval-with-absorbing-tails-xq: arc-connected = true
-example : TopologyByExample.ArcConnectedSpace TopologyByExample.IntervalAbsorbingTails :=
+example : TopologyByExample.InjectivelyPathConnectedSpace TopologyByExample.IntervalAbsorbingTails :=
     inferInstance
 -- interval-with-absorbing-tails-xq: embedded-arc-connected = false
-example : ¬(TopologyByExample.EmbeddedArcs.Connected TopologyByExample.IntervalAbsorbingTails) :=
+example : ¬(TopologyByExample.ArcConnectedSpace TopologyByExample.IntervalAbsorbingTails) :=
     TopologyByExample.IntervalAbsorbingTails.not_embeddedArcConnected
 -- interval-with-absorbing-tails-xq: locally-arc-connected = true
-example : TopologyByExample.LocallyArcConnectedSpace TopologyByExample.IntervalAbsorbingTails :=
+example : TopologyByExample.LocallyInjectivelyPathConnectedSpace TopologyByExample.IntervalAbsorbingTails :=
     inferInstance
 -- interval-with-absorbing-tails-xq: locally-embedded-arc-connected = false
-example : ¬(TopologyByExample.EmbeddedArcs.Local TopologyByExample.IntervalAbsorbingTails) :=
+example : ¬(TopologyByExample.LocallyArcConnectedSpace TopologyByExample.IntervalAbsorbingTails) :=
     TopologyByExample.IntervalAbsorbingTails.not_locallyEmbeddedArcConnected
 -- interval-with-absorbing-tails-xq: semi-hausdorff = true
 example : TopologyByExample.SemiHausdorffSpace TopologyByExample.IntervalAbsorbingTails :=

@@ -1,7 +1,7 @@
 ---
 value: true
 status: lean
-lean: TopologyByExample.CantorCofiniteArcs.locallyArcConnectedSpace
+lean: TopologyByExample.CantorCofiniteArcs.locallyInjectivelyPathConnectedSpace
 ---
 Let $U \subseteq X$ be open and $x \in U$.
 

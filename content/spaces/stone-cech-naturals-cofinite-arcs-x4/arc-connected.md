@@ -1,7 +1,7 @@
 ---
 value: true
 status: lean
-lean: TopologyByExample.BetaNCofiniteArcs.arcConnectedSpace
+lean: TopologyByExample.BetaNCofiniteArcs.injectivelyPathConnectedSpace
 ---
 For distinct points $x, y \in \beta\mathbb{N}$, the map $\gamma_{x, y} : I \to X$ sending $0 \mapsto x$, $1 \mapsto y$, and $t \in (0, 1)$ to the corresponding point of $I_{\{x, y\}}$ is an injective path: preimages of open sets containing $x$ or $y$ contain $(0, 1)$ by the third openness condition, and preimages of open sets containing neither are empty or cofinite in $(0, 1)$. Similarly, for $s \in I_{\{x, y\}}$, the map sending $0 \mapsto x$ and $t \in (0, 1]$ to $s \cdot t \in I_{\{x, y\}}$ is an injective path from $x$ to $s$ inside $\{x\} \cup I_{\{x, y\}}$.
 

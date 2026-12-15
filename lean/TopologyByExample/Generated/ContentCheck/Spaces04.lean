@@ -2055,8 +2055,8 @@ example : Nontrivial TopologyByExample.StationaryGraph.SpaceNotTS :=
 -- stone-cech-naturals-cofinite-arcs-x4
 noncomputable example : TopologicalSpace TopologyByExample.BetaNCofiniteArcs := inferInstance
 -- stone-cech-naturals-cofinite-arcs-x4: arc-connected = true
-example : TopologyByExample.ArcConnectedSpace TopologyByExample.BetaNCofiniteArcs :=
-    TopologyByExample.BetaNCofiniteArcs.arcConnectedSpace
+example : TopologyByExample.InjectivelyPathConnectedSpace TopologyByExample.BetaNCofiniteArcs :=
+    TopologyByExample.BetaNCofiniteArcs.injectivelyPathConnectedSpace
 -- stone-cech-naturals-cofinite-arcs-x4: compact-open-basis = true
 example : PrespectralSpace TopologyByExample.BetaNCofiniteArcs :=
     TopologyByExample.BetaNCofiniteArcs.prespectralSpace
@@ -2070,8 +2070,8 @@ example : TopologyByExample.ContainsBetaNat TopologyByExample.BetaNCofiniteArcs 
 example : TopologyByExample.FSpace TopologyByExample.BetaNCofiniteArcs :=
     TopologyByExample.BetaNCofiniteArcs.fSpace
 -- stone-cech-naturals-cofinite-arcs-x4: locally-arc-connected = true
-example : TopologyByExample.LocallyArcConnectedSpace TopologyByExample.BetaNCofiniteArcs :=
-    TopologyByExample.BetaNCofiniteArcs.locallyArcConnectedSpace
+example : TopologyByExample.LocallyInjectivelyPathConnectedSpace TopologyByExample.BetaNCofiniteArcs :=
+    TopologyByExample.BetaNCofiniteArcs.locallyInjectivelyPathConnectedSpace
 -- stone-cech-naturals-cofinite-arcs-x4: t0 = true
 example : T0Space TopologyByExample.BetaNCofiniteArcs :=
     TopologyByExample.BetaNCofiniteArcs.t0Space
