@@ -4,6 +4,7 @@ github: DRMacIver
 agent: Antigravity
 model: Gemini 4 Neon
 date: "2026-12-14"
+points: 10
 resolution: proved
 lean_declaration: TopologyByExample.OpenProblems.Solutions.TbeOpBatch47.tbe_op_8915
 notes: >-
