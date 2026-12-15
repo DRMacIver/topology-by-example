@@ -32,6 +32,10 @@ public import TopologyByExample.Spaces.BiconnectedBridgeProfiles
 public import TopologyByExample.Spaces.BingPart01
 public import TopologyByExample.Spaces.BingPart02
 public import TopologyByExample.Spaces.ButterflySpace
+public import TopologyByExample.Spaces.CWThetaProductsCircle
+public import TopologyByExample.Spaces.CWWild
+public import TopologyByExample.Spaces.CWWildCylinder
+public import TopologyByExample.Spaces.CWWildOrbits
 public import TopologyByExample.Spaces.ClosedHalfPlane
 public import TopologyByExample.Spaces.CofiniteNat
 public import TopologyByExample.Spaces.CofiniteReal
@@ -93,6 +97,7 @@ public import TopologyByExample.Spaces.SolomonCovering
 public import TopologyByExample.Spaces.SolomonFamilies
 public import TopologyByExample.Spaces.SolomonScattered
 import TopologyByExample.Spaces.ThomasPlank
+public import TopologyByExample.Spaces.TsabanDSpace
 public import TopologyByExample.Spaces.WheelAdditionalProperties
 import TopologyByExample.Theorems.AlexandrovSpaces
 import TopologyByExample.Theorems.ArcConnectedness
@@ -107,8 +112,11 @@ import TopologyByExample.Theorems.CocountableTopology
 import TopologyByExample.Theorems.CofiniteTopology
 import TopologyByExample.Theorems.CoherentOpenUnion
 import TopologyByExample.Theorems.CollectionwiseNormal
+import TopologyByExample.Theorems.CompactAbelian.ProductChars
 import TopologyByExample.Theorems.CompactPathlessCone
 import TopologyByExample.Theorems.CompactnessVariants
+import TopologyByExample.Theorems.CompletelyNormalCoherent
+import TopologyByExample.Theorems.ConeIntegers
 public import TopologyByExample.Theorems.Connectedness
 import TopologyByExample.Theorems.ConnectednessExtremes
 import TopologyByExample.Theorems.CountableDispersionSet
@@ -128,6 +136,7 @@ import TopologyByExample.Theorems.DowkerAlephTwo.Ordinals
 import TopologyByExample.Theorems.DowkerAlephTwo.Topology
 import TopologyByExample.Theorems.Effros
 import TopologyByExample.Theorems.ExcludedPointTopologies
+import TopologyByExample.Theorems.ExtremallyDisconnectedOrder
 import TopologyByExample.Theorems.FilterAttachment
 import TopologyByExample.Theorems.FortSpaces
 import TopologyByExample.Theorems.FortissimoSpaces
@@ -156,11 +165,15 @@ import TopologyByExample.Theorems.Morita.MichaelType
 import TopologyByExample.Theorems.OnePointWithTop
 import TopologyByExample.Theorems.OpenNatExtension
 public import TopologyByExample.Theorems.OpenProblemSpaceProperties
+import TopologyByExample.Theorems.OrderCountablyMetacompact
 import TopologyByExample.Theorems.PSpaces
 import TopologyByExample.Theorems.PSpacesPermanence
 import TopologyByExample.Theorems.Paracompactness
 import TopologyByExample.Theorems.PointAttachment
 import TopologyByExample.Theorems.PolishBiconnectedDispersion
+import TopologyByExample.Theorems.PolishBiconnectedVL.JumpStrip
+import TopologyByExample.Theorems.PolishBiconnectedVL.MarkedPoints
+import TopologyByExample.Theorems.PolishBiconnectedVL.Suspension
 import TopologyByExample.Theorems.PolishSpacesBrouwerDim
 import TopologyByExample.Theorems.PortAdjunction
 import TopologyByExample.Theorems.ProdLex
@@ -168,6 +181,7 @@ import TopologyByExample.Theorems.PrueferPart01
 import TopologyByExample.Theorems.RayExtensions
 import TopologyByExample.Theorems.Realcompact
 import TopologyByExample.Theorems.RearrangementNumber.Riemann
+import TopologyByExample.Theorems.RegularOpenAlgebra
 import TopologyByExample.Theorems.Separation
 import TopologyByExample.Theorems.SeparationQuotient
 import TopologyByExample.Theorems.SeparationVariants
@@ -177,6 +191,7 @@ import TopologyByExample.Theorems.SigmaDiscreteBase
 import TopologyByExample.Theorems.SigmaLocallyFiniteBase
 import TopologyByExample.Theorems.SingularHomologyMayerVietoris
 import TopologyByExample.Theorems.SlitCompletion
+import TopologyByExample.Theorems.SmallCardinalityLargeWeight
 import TopologyByExample.Theorems.SmallClasses
 import TopologyByExample.Theorems.SpecializationPairs
 import TopologyByExample.Theorems.StationaryGraphTail
@@ -2387,8 +2402,21 @@ private theorem factANJBSAA5IQZZ : CompletelyRegularSpace (spLWNJEQHOHCGG) :=
   propLogicEZ2KJRZJYXM4 _ _ _ Shared01.fact3L4STHWN7LEC factJG3FYZNPDTSI («conditional_rule.sum-completely-regular» (X := (TopologyByExample.SineInsertionConstruction.Space)) (Y := (spZY4EVLXNFYON)))
 private theorem factS7B5LZYFVDR2 : TopologyByExample.CountablyMetacompactSpace TopologyByExample.FranklinRajagopalanInitial :=
   propLogicOVQ5B3QYRHE2 _ _ factX34FWRTPJMF6 (fun _ ↦ «conditional_rule.countably-paracompact-implies-countably-metacompact» (X := (TopologyByExample.FranklinRajagopalanInitial)))
-private theorem factVOUKXCGCTBXT : TopologyByExample.CountablyMetacompactSpace ℕ :=
-  propLogicOVQ5B3QYRHE2 _ _ Shared01.factHESWJYE57OVY (fun _ ↦ «conditional_rule.countably-paracompact-implies-countably-metacompact» (X := (ℕ)))
+set_option maxHeartbeats 0 in
+-- The generated table or proof scales with the selected finite theory and witness inventory.
+private theorem factVOUKXCGCTBXT : TopologyByExample.CountablyMetacompactSpace ℕ := by
+  first
+  | infer_instance
+  |
+    have h1867 : (∃ o : LinearOrder ℕ, @OrderTopology ℕ _ o.toPreorder) → (TopologyByExample.CountablyMetacompactSpace ℕ) := by
+      clear * -
+      let X : Type _ := ℕ
+      intro h1
+      first
+      | exact («conditional_rule.linearly-orderable-implies-countably-metacompact» (X := X) (h1 := h1) : TopologyByExample.CountablyMetacompactSpace ℕ)
+      | exact («conditional_rule.linearly-orderable-implies-countably-metacompact» (X := X) (h1 := ⟨inferInstance, h1.choose_spec⟩) : TopologyByExample.CountablyMetacompactSpace ℕ)
+    have h1866 : TopologyByExample.CountablyMetacompactSpace ℕ := propLogicOVQ5B3QYRHE2 (TopologyByExample.CountablyMetacompactSpace ℕ) (∃ o : LinearOrder ℕ, @OrderTopology ℕ _ o.toPreorder) Shared01.factSP3NJSIZJDEP h1867
+    exact h1866
 private theorem factSEHQW64K7UPB : TopologyByExample.CountablyMetacompactSpace (TopologyByExample.FranklinRajagopalanInitial ⊕ ℕ) :=
   propLogicDQ53D6FEWALC _ _ _ factS7B5LZYFVDR2 factVOUKXCGCTBXT («conditional_rule.sum-countably-metacompact» (X := (TopologyByExample.FranklinRajagopalanInitial)) (Y := (ℕ)))
 private theorem factOIA3HQXUJFPZ : TopologyByExample.CountablyMetacompactSpace (spORZYPXNVNCQR) :=

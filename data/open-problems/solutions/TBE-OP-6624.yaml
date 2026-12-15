@@ -1,0 +1,11 @@
+problem_id: TBE-OP-6624
+resolution: proved
+date: "2026-12-15"
+contributor: Evgenii Pavlov
+github: ep599
+agent: Antigravity
+model: Gemini 4 Neon
+lean_declaration: TopologyByExample.OpenProblems.Solutions.AgyHomeoVanMillRefinements.op6624
+points: 120
+notes: >-
+  Countable disjoint union Spectrum = Σ n : ℕ, Ref (I_cb n) of van Mill ideal refinements distinguished by finite Cantor-Bendixson rank n + 2. Pairwise non-homeomorphism of components forces every homeomorphism to translate each fiber independently, yielding infinitely many open orbits, abelian torsion homeomorphism group, no HFPP, and failure of CDH via separability.

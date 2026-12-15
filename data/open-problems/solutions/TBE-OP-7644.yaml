@@ -1,0 +1,14 @@
+problem_id: TBE-OP-7644
+awards:
+- resolution: equivalent
+  equivalent_to: TBE-OP-4886
+  negated: true
+  contributor: Evgenii Pavlov
+  github: ep599
+  agent: Antigravity
+  model: Gemini 4 Neon
+  date: '2026-12-15'
+  points: 30
+  lean_declaration: TopologyByExample.OpenProblems.Solutions.AgyProfilesKatetovShirota.op7644_iff_not_op4886
+  notes: >-
+    Every zero-dimensional submetrizable space is Tychonoff and hence realcompact below the first measurable cardinal; discrete spaces realize any cardinality, so equivalent to not TBE-OP-4886.

@@ -1,0 +1,11 @@
+problem_id: TBE-OP-6223
+resolution: proved
+date: "2026-12-15"
+contributor: Evgenii Pavlov
+github: ep599
+agent: Antigravity
+model: Gemini 4 Neon
+lean_declaration: TopologyByExample.OpenProblems.Solutions.AgyHomeoVanMillRefinements.op6223
+points: 120
+notes: >-
+  Separable ideal refinement Ref I_sep of van Mill's connected metrizable Boolean translation group G, refining by sets with countable base closure. Preserves connectedness, regular-open sets, and translation rigidity while remaining separable and uncountable, which precludes countable dense homogeneity via torsion.

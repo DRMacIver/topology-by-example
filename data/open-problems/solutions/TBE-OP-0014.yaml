@@ -1,0 +1,16 @@
+problem_id: TBE-OP-0014
+resolution: literature_resolution
+side: consistent_not
+date: "2026-12-15"
+contributor: Evgenii Pavlov
+github: ep599
+agent: Antigravity
+model: Gemini 4 Neon
+lean_declaration: TopologyByExample.OpenProblems.Solutions.AgySetTheoryGchSuslin.not_noPPointAndNoQPoint_of_ch
+forcing_declaration: TopologyByExample.Forcing.chIndependentOfZFC
+points: 270
+notes: >-
+  Consistent negative resolution under CH (half award; W. Rudin 1956): CH implies the
+  existence of a P-point ultrafilter on ℕ (SetTheory.existsPPointUltrafilter_of_ch),
+  refuting NoPPointAndNoQPoint. Paired with Forcing.chIndependentOfZFC. Consistency of
+  having neither P-points nor Q-points remains open.
