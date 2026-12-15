@@ -3452,7 +3452,7 @@ example (required_pos_ch : Cardinal.continuum.{0} = Cardinal.aleph 1) : Heredita
 example (required_pos_ch : Cardinal.continuum.{0} = Cardinal.aleph 1) : T2Space TopologyByExample.TsabanSpace :=
     inferInstance
 -- tsaban-space: van-douwen-d-space = false
-example (required_pos_ch : Cardinal.continuum.{0} = Cardinal.aleph 1) : ¬(TopologyByExample.VanDouwenDSpace TopologyByExample.TsabanSpace) :=
+example (required_pos_ch : Cardinal.continuum.{0} = Cardinal.aleph 1) : ¬(TopologyByExample.VanDouwenDSpace (TopologyByExample.TsabanSpace)) :=
     TopologyByExample.TsabanSpace.not_vanDouwenDSpace required_pos_ch
 -- tsaban-space: zero-dimensional = true
 example (required_pos_ch : Cardinal.continuum.{0} = Cardinal.aleph 1) : ZeroDimensionalSpace TopologyByExample.TsabanSpace :=

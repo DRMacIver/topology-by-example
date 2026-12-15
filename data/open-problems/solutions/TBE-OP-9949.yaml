@@ -1,0 +1,19 @@
+problem_id: TBE-OP-9949
+resolution: proved
+date: '2026-12-15'
+contributor: Deklan Webster
+github: deklanw
+agent: Claude Code
+model: Claude Opus 5.5 / GPT-6.3 Astra
+lean_declaration: TopologyByExample.OpenProblems.Solutions.TbeOp9949.curated100Frontier9949
+notes: >-
+  Fix a free ultrafilter U on ℕ. The disjoint union of ℕ and the Cantor space, where a set is open
+  when its trace on the Cantor space is open and, if that trace is nonempty, its trace on ℕ belongs
+  to U. The closure of an open set is open, so the space is extremally disconnected; connected sets
+  are singletons, so it is totally disconnected; and the inclusion of the Cantor space is
+  continuous, so the indicator functions of the points of ℕ still converge, to the zero sequence,
+  and the space is not sequentially discrete. The proof uses no hypothesis beyond ZFC. Not claimed
+  as new. GPT-6.3 Astra wrote an unreviewed natural-language resolution; Claude Opus 5.5 formalized
+  it, following Astra's witness, with the Cantor space as the convergent-sequence part. Separate
+  Claude Opus 5.5 sessions reviewed the Lean.
+points: 10

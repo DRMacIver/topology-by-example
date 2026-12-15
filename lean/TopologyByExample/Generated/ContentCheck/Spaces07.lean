@@ -28,6 +28,8 @@ public import TopologyByExample.Cardinals.StandardStoneUniform
 public import TopologyByExample.Cardinals.StandardTail
 public import TopologyByExample.Cardinals.StandardTreeProducts
 public import TopologyByExample.Cardinals.StandardWedge
+public import TopologyByExample.ForbiddenTriples.Cardinals
+public import TopologyByExample.ForbiddenTriples.LocalCharts
 public import TopologyByExample.Operators.ClosedExtension
 public import TopologyByExample.Operators.CofinitePoint
 public import TopologyByExample.Operators.CoreOnePointTransfers
@@ -466,6 +468,9 @@ example : (Cardinal.continuum.{0} = Cardinal.aleph 1) → (TopologyByExample.Con
 -- Case 2 of cantor-cube-omega-one/contains-beta-nat: ~ch → contains-beta-nat = false
 example : (¬(Cardinal.continuum.{0} = Cardinal.aleph 1)) → (¬(TopologyByExample.ContainsBetaNat TopologyByExample.CantorCubeOmegaOne.Space)) :=
     TopologyByExample.CantorCubeOmegaOne.not_containsBetaNat_of_ne_ch
+-- cantor-cube-omega-one: countable-pi-character = false
+example : ¬(TopologyByExample.CountablePiCharacter TopologyByExample.CantorCubeOmegaOne.Space) :=
+    TopologyByExample.ForbiddenTriples.cube_pi
 -- cantor-cube-omega-one: dyadic = true
 example : TopologyByExample.DyadicSpace TopologyByExample.CantorCubeOmegaOne.Space :=
     TopologyByExample.CantorCubeOmegaOne.dyadicSpace
@@ -493,9 +498,6 @@ example : TopologyByExample.WeightAtMostContinuum TopologyByExample.CantorCubeOm
 -- cantor-cube-omega-one: zero-dimensional = true
 example : ZeroDimensionalSpace TopologyByExample.CantorCubeOmegaOne.Space :=
     TopologyByExample.CantorCubeOmegaOne.zeroDimensionalSpace
--- cantor-cube-omega-one: countable-pi-character = false
-example : ¬(TopologyByExample.CountablePiCharacter TopologyByExample.CantorCubeOmegaOne.Space) :=
-    mt TopologyByExample.Cardinals.piCharacter_eq_aleph0_iff.mpr (ne_of_gt (lt_of_lt_of_le (Cardinal.aleph0_lt_aleph_one) TopologyByExample.Cardinals.Standard.cantorCubeOne_piCharacter))
 -- cantor-cube-omega-one: gdelta-points = false
 example : ¬(∀ x : TopologyByExample.CantorCubeOmegaOne.Space, IsGδ ({x} : Set TopologyByExample.CantorCubeOmegaOne.Space)) :=
     fun h ↦ by have := TopologyByExample.t1Space_of_gdeltaPoints h; exact (ne_of_gt (lt_of_lt_of_le (Cardinal.aleph0_lt_aleph_one) TopologyByExample.Cardinals.Standard.cantorCubeOne_pseudocharacter)) (TopologyByExample.Cardinals.pseudocharacter_eq_aleph0_iff.mpr h)
@@ -2282,6 +2284,9 @@ example : TopologyByExample.StronglyTwoHomogeneousSpace ℝ :=
 -- real-line: strongly-locally-homogeneous = true
 example : TopologyByExample.StronglyLocallyHomogeneousSpace ℝ :=
     TopologyByExample.HomeoGroups.real_slh
+-- real-line: topological-manifold-with-boundary = true
+example : TopologyByExample.LocalModels.Manifold true ℝ :=
+    TopologyByExample.ForbiddenTriples.real_manifold
 -- real-line: torsion-homeomorphism-group = false
 example : ¬(TopologyByExample.TorsionHomeomorphismGroup ℝ) :=
     TopologyByExample.HomeoGroups.real_not_torsion

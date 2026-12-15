@@ -1,0 +1,18 @@
+problem_id: TBE-OP-10173
+resolution: proved
+date: '2026-12-15'
+contributor: Deklan Webster
+github: deklanw
+agent: Claude Code
+model: Claude Opus 5.5 / GPT-6.3 Astra
+lean_declaration: TopologyByExample.OpenProblems.Solutions.TbeOp10173.curated100Frontier10173
+notes: >-
+  A countable space with three sequences of isolated points a_n, b_n, c_n, two points u and v, and a
+  point p whose only neighbourhood is the whole space; a neighbourhood of u contains final segments
+  of a and b, and one of v final segments of a and c. The space is connected and removing p leaves a
+  totally disconnected space, so p is a dispersion point; the basic neighbourhoods are regular open,
+  so the space is semiregular; and the compact open sets {u} ∪ a ∪ b and {v} ∪ a ∪ c meet in the
+  infinite discrete set a, so the space is not coherent. The proof uses no hypothesis beyond ZFC.
+  Not claimed as new. GPT-6.3 Astra wrote an unreviewed natural-language resolution; Claude Opus 5.5
+  formalized it, following Astra's witness. Separate Claude Opus 5.5 sessions reviewed the Lean.
+points: 10

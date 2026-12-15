@@ -1,0 +1,20 @@
+problem_id: TBE-OP-9784
+resolution: proved
+date: '2026-12-15'
+contributor: Deklan Webster
+github: deklanw
+agent: Claude Code
+model: Claude Opus 5.5 / GPT-6.3 Astra
+lean_declaration: TopologyByExample.OpenProblems.Solutions.TbeOp9784.curated100Frontier9784
+notes: >-
+  The countable ordinals, where a nonempty set V is open when it contains 0 and every y ∈ V has only
+  finitely many predecessors outside V. Every nonempty open set contains 0, so the space is
+  connected and every subspace containing 0 is separable; a connected set missing 0 is a point, so
+  the space is biconnected; in any subspace the points with finitely many predecessors in it form a
+  countable dense set; and the countable open initial segments cover the uncountable space, so it is
+  not hereditarily Lindelöf. The proof uses no hypothesis beyond ZFC. Not claimed as new. GPT-6.3
+  Astra wrote an unreviewed natural-language resolution; Claude Opus 5.5 replaced its witness (a
+  subset of the Cantor set of size ω₁ refined by initial segments, with a particular point adjoined)
+  by the simpler witness above, built on the same idea, and formalized it. Separate Claude Opus 5.5
+  sessions reviewed the Lean.
+points: 10

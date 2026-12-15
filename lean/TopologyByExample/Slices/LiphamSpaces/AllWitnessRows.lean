@@ -245,6 +245,40 @@ public import TopologyByExample.Cardinals.StandardWedge
 public import TopologyByExample.Cardinals.Subspaces
 public import TopologyByExample.Cardinals.SuccessorGaps
 public import TopologyByExample.Cardinals.Width
+public import TopologyByExample.ForbiddenTriples.Cardinals
+public import TopologyByExample.ForbiddenTriples.Games
+public import TopologyByExample.ForbiddenTriples.GamesCompact
+public import TopologyByExample.ForbiddenTriples.GamesExamples
+public import TopologyByExample.ForbiddenTriples.GamesFinite
+public import TopologyByExample.ForbiddenTriples.GamesMenger
+public import TopologyByExample.ForbiddenTriples.Generated.Exclusions0
+public import TopologyByExample.ForbiddenTriples.Generated.Exclusions1
+public import TopologyByExample.ForbiddenTriples.Generated.Exclusions2
+public import TopologyByExample.ForbiddenTriples.Generated.Exclusions3
+public import TopologyByExample.ForbiddenTriples.Generated.Rules
+public import TopologyByExample.ForbiddenTriples.Generated.Sharpness
+public import TopologyByExample.ForbiddenTriples.Generated.Witness0
+public import TopologyByExample.ForbiddenTriples.Generated.Witness1
+public import TopologyByExample.ForbiddenTriples.Generated.Witness2
+public import TopologyByExample.ForbiddenTriples.Generated.Witness3
+public import TopologyByExample.ForbiddenTriples.Generated.Witness4
+public import TopologyByExample.ForbiddenTriples.Generated.Witness5
+public import TopologyByExample.ForbiddenTriples.Generated.Witness6
+public import TopologyByExample.ForbiddenTriples.Generated.Witness7
+public import TopologyByExample.ForbiddenTriples.LocalChains
+public import TopologyByExample.ForbiddenTriples.LocalCharts
+public import TopologyByExample.ForbiddenTriples.LocalOrder
+public import TopologyByExample.ForbiddenTriples.LocalPaths
+public import TopologyByExample.ForbiddenTriples.LocalSpheres
+public import TopologyByExample.ForbiddenTriples.LocalTransitive
+public import TopologyByExample.ForbiddenTriples.Orbits
+public import TopologyByExample.ForbiddenTriples.Separation
+public import TopologyByExample.ForbiddenTriples.SeparationCovers
+public import TopologyByExample.ForbiddenTriples.SeparationExhaustion
+public import TopologyByExample.ForbiddenTriples.SeparationRadial
+public import TopologyByExample.ForbiddenTriples.SeparationSequences
+public import TopologyByExample.ForbiddenTriples.SeparationTransitive
+public import TopologyByExample.ForbiddenTriples.SeparationUniform
 public import TopologyByExample.Operators.ClosedExtension
 public import TopologyByExample.Operators.CofinitePoint
 public import TopologyByExample.Operators.CofiniteRefinement
@@ -396,8 +430,12 @@ public import TopologyByExample.Spaces.CWWildProfiles
 public import TopologyByExample.Spaces.CWWildPuncture
 public import TopologyByExample.Spaces.CWWildTwins
 public import TopologyByExample.Spaces.CWWildWedge
+public import TopologyByExample.Spaces.CantorCocountableExtension
+public import TopologyByExample.Spaces.CantorDoubledFinitePoints
+public import TopologyByExample.Spaces.CantorPlusCofinitePoint
 public import TopologyByExample.Spaces.CantorSet
 public import TopologyByExample.Spaces.CantorSetPerfect
+public import TopologyByExample.Spaces.CantorWithFiniteSets
 public import TopologyByExample.Spaces.CarvalhoRodriguesDowker
 public import TopologyByExample.Spaces.CccComplexSpace
 public import TopologyByExample.Spaces.ChenCapacity
@@ -425,8 +463,10 @@ public import TopologyByExample.Spaces.CoCompact
 public import TopologyByExample.Spaces.CoSober.Basic
 public import TopologyByExample.Spaces.CoSober.VanDouwen
 public import TopologyByExample.Spaces.CoarseBetaSpace
+public import TopologyByExample.Spaces.CoarseCantorSequenceProduct
 public import TopologyByExample.Spaces.CoarseSeparation
 public import TopologyByExample.Spaces.CocompactRat
+public import TopologyByExample.Spaces.CocompactRationals
 public import TopologyByExample.Spaces.CocountableAttachment
 public import TopologyByExample.Spaces.CocountableBlockSpace
 public import TopologyByExample.Spaces.CocountableFibreProperties
@@ -434,6 +474,7 @@ public import TopologyByExample.Spaces.CocountableFibreSpace
 public import TopologyByExample.Spaces.CocountableRealCone
 public import TopologyByExample.Spaces.CocountableReals
 public import TopologyByExample.Spaces.CodedCylinderSpace
+public import TopologyByExample.Spaces.CodedOmegaOneDeleted
 public import TopologyByExample.Spaces.CofiniteChains
 public import TopologyByExample.Spaces.CofiniteLeftRayOmegaOne
 public import TopologyByExample.Spaces.CofiniteLeftRayRat
@@ -552,6 +593,7 @@ public import TopologyByExample.Spaces.CosetTopologyGroup.Setup
 public import TopologyByExample.Spaces.CosetTopologyGroup.Space
 public import TopologyByExample.Spaces.CosetTopologyGroup.Triples
 public import TopologyByExample.Spaces.CountableBouquetOfCircles
+public import TopologyByExample.Spaces.CountableClosureDeleted
 public import TopologyByExample.Spaces.CountableClosureRefinedLine
 public import TopologyByExample.Spaces.CountableCofinalityOrdinals
 public import TopologyByExample.Spaces.CountableCofinalityTopology
@@ -562,6 +604,7 @@ public import TopologyByExample.Spaces.CountableCoreExampleTopology
 public import TopologyByExample.Spaces.CountableCoreProfile
 public import TopologyByExample.Spaces.CountableDeletionApex
 public import TopologyByExample.Spaces.CountableDenseExtensionBingExampleH
+public import TopologyByExample.Spaces.CountableExceptionHedgehog
 public import TopologyByExample.Spaces.CountableMetricHedgehog
 public import TopologyByExample.Spaces.CountableScottLattice
 public import TopologyByExample.Spaces.CountableScottLattice.Closed
@@ -569,6 +612,7 @@ public import TopologyByExample.Spaces.CountableScottLattice.Lattice
 public import TopologyByExample.Spaces.CountableScottLattice.Poset
 public import TopologyByExample.Spaces.CountableSpectrum
 public import TopologyByExample.Spaces.CountableSubsetsOmegaOne
+public import TopologyByExample.Spaces.CountableSubsetsRealPSpace
 public import TopologyByExample.Spaces.CountableSupportGroup
 public import TopologyByExample.Spaces.CountableUltrafilterGroup
 public import TopologyByExample.Spaces.CountableWedgeOmegaOnePlusOne
@@ -651,6 +695,7 @@ public import TopologyByExample.Spaces.ErdosClopen
 public import TopologyByExample.Spaces.ErdosClosure
 public import TopologyByExample.Spaces.ErdosDimension
 public import TopologyByExample.Spaces.ErdosHomogeneity
+public import TopologyByExample.Spaces.ErdosInfinity
 public import TopologyByExample.Spaces.ErdosMonotone
 public import TopologyByExample.Spaces.ErdosNonSigmaCompact
 public import TopologyByExample.Spaces.ErdosNormExtension
@@ -662,6 +707,7 @@ public import TopologyByExample.Spaces.ErdosSigmaCompact
 public import TopologyByExample.Spaces.ErdosSpace
 public import TopologyByExample.Spaces.ErdosSquare
 public import TopologyByExample.Spaces.ErdosStars
+public import TopologyByExample.Spaces.EventuallyConstantOmegaOneENat
 public import TopologyByExample.Spaces.EverywhereDoubledLine
 public import TopologyByExample.Spaces.ExtensionCardinality
 public import TopologyByExample.Spaces.FanCardinality
@@ -686,6 +732,7 @@ public import TopologyByExample.Spaces.FitzpatrickZhouCdhMetric.CompactOpen
 public import TopologyByExample.Spaces.FitzpatrickZhouCdhMetric.Fusion
 public import TopologyByExample.Spaces.FitzpatrickZhouCdhMetric.Moves
 public import TopologyByExample.Spaces.FitzpatrickZhouCdhMetric.Scale
+public import TopologyByExample.Spaces.FlipUltrafilterSequences
 public import TopologyByExample.Spaces.ForkPower
 public import TopologyByExample.Spaces.ForkTips
 public import TopologyByExample.Spaces.ForkTools
@@ -795,6 +842,7 @@ public import TopologyByExample.Spaces.IrrationalSlope
 public import TopologyByExample.Spaces.IrrationalWinding
 public import TopologyByExample.Spaces.IrregularLattice
 public import TopologyByExample.Spaces.IrregularLatticeBernsteinSpace
+public import TopologyByExample.Spaces.IsolatedRationalsLine
 public import TopologyByExample.Spaces.JiaDcpo
 public import TopologyByExample.Spaces.KInterval
 public import TopologyByExample.Spaces.KModifiedHewittBernsteinTPD
@@ -882,6 +930,8 @@ public import TopologyByExample.Spaces.LotCard
 public import TopologyByExample.Spaces.LotKey
 public import TopologyByExample.Spaces.LotOrder
 public import TopologyByExample.Spaces.MADPsiSpace
+public import TopologyByExample.Spaces.MadColumnsNoetherian
+public import TopologyByExample.Spaces.MadFamilySpace
 public import TopologyByExample.Spaces.ManyChainsTop
 public import TopologyByExample.Spaces.ManyChainsTop.Basic
 public import TopologyByExample.Spaces.MarkedWordSpace
@@ -962,10 +1012,13 @@ public import TopologyByExample.Spaces.OmegaOnePlusOneDoubledEndpoint
 public import TopologyByExample.Spaces.OmegaOnePlusOnePlusReverseOmega
 public import TopologyByExample.Spaces.OmegaOnePointMillerSet
 public import TopologyByExample.Spaces.OmegaOnePower
+public import TopologyByExample.Spaces.OmegaOneSuccFinsetCosets
 public import TopologyByExample.Spaces.OmegaOneSuccTailSpace
+public import TopologyByExample.Spaces.OmegaOneSuccUpperSets
 public import TopologyByExample.Spaces.OmegaOneTailSpace
 public import TopologyByExample.Spaces.OmegaOneTimesSuccessor
 public import TopologyByExample.Spaces.OmegaOneTopNoetherian
+public import TopologyByExample.Spaces.OmegaOneUpperPlusPoint
 public import TopologyByExample.Spaces.OmegaTimesOmegaOneInfinityPoint
 public import TopologyByExample.Spaces.OpcArensFort
 public import TopologyByExample.Spaces.OpcHewittCondensations
@@ -999,6 +1052,7 @@ public import TopologyByExample.Spaces.PeriodicComponents
 public import TopologyByExample.Spaces.PeriodicSpectrum
 public import TopologyByExample.Spaces.Plane
 public import TopologyByExample.Spaces.PlaneApex
+public import TopologyByExample.Spaces.PointedCofiniteLeftRayOmegaOne
 public import TopologyByExample.Spaces.PolBaire
 public import TopologyByExample.Spaces.PolLocalMetric
 public import TopologyByExample.Spaces.PolSpace
@@ -1021,6 +1075,7 @@ public import TopologyByExample.Spaces.PsiSpaceFrechetGroup
 public import TopologyByExample.Spaces.PuncturedFanUltrafilterAttachment
 public import TopologyByExample.Spaces.PuncturedFedorchuk
 public import TopologyByExample.Spaces.PuncturedInterval
+public import TopologyByExample.Spaces.PuncturedOrdinalCone
 public import TopologyByExample.Spaces.PuncturedRigidSquareSum
 public import TopologyByExample.Spaces.RSWHomeoGroup
 public import TopologyByExample.Spaces.RSWPol
@@ -1032,6 +1087,7 @@ public import TopologyByExample.Spaces.RatApex
 public import TopologyByExample.Spaces.RationalAffinePlaneCoLineSpace
 public import TopologyByExample.Spaces.RationalAffinePlaneHomeomorphisms
 public import TopologyByExample.Spaces.RationalComb
+public import TopologyByExample.Spaces.RationalEndTree
 public import TopologyByExample.Spaces.RationalErdosDimension
 public import TopologyByExample.Spaces.RationalIntervalsUpperSetSpace
 public import TopologyByExample.Spaces.RationalKTopology
@@ -1132,6 +1188,7 @@ public import TopologyByExample.Spaces.SimplifiedArensSquare
 public import TopologyByExample.Spaces.SineCurves
 public import TopologyByExample.Spaces.SingleUltrafilter
 public import TopologyByExample.Spaces.SmallFedorchuk
+public import TopologyByExample.Spaces.SmallSetLTwo
 public import TopologyByExample.Spaces.SolomonCovering
 public import TopologyByExample.Spaces.SolomonFamilies
 public import TopologyByExample.Spaces.SolomonMaximality
@@ -1181,10 +1238,12 @@ public import TopologyByExample.Spaces.TangoraConnected
 public import TopologyByExample.Spaces.TangoraProperties
 public import TopologyByExample.Spaces.Telophase
 public import TopologyByExample.Spaces.ThetaSpace
+public import TopologyByExample.Spaces.ThinDeletedReal
 public import TopologyByExample.Spaces.ThinTopology
 public import TopologyByExample.Spaces.ThirdRoot
 public import TopologyByExample.Spaces.ThomasCorkscrew
 public import TopologyByExample.Spaces.ThomasPlank
+public import TopologyByExample.Spaces.ThreeSequenceDispersionSpace
 public import TopologyByExample.Spaces.TightNovak
 public import TopologyByExample.Spaces.TightNovakSeparation
 public import TopologyByExample.Spaces.TodorcevicStrongS
@@ -1193,6 +1252,7 @@ public import TopologyByExample.Spaces.TopologistsSineCurveChain
 public import TopologyByExample.Spaces.TorsionHomeoNonCompactOpenSpace
 public import TopologyByExample.Spaces.TorsionNormal
 public import TopologyByExample.Spaces.Torus
+public import TopologyByExample.Spaces.TraceCodeSpace
 public import TopologyByExample.Spaces.TranslationHomeoFixed
 public import TopologyByExample.Spaces.TreeIncidence
 public import TopologyByExample.Spaces.TripledUltrafilter
@@ -1200,6 +1260,7 @@ public import TopologyByExample.Spaces.TsabanDSpace
 public import TopologyByExample.Spaces.TsabanDSpace.Construction
 public import TopologyByExample.Spaces.TsabanDSpace.Prelim
 public import TopologyByExample.Spaces.TwistedCantorLevels
+public import TopologyByExample.Spaces.TwoBottomChains
 public import TopologyByExample.Spaces.TwoLimitLattice
 public import TopologyByExample.Spaces.TwoLimitSequence
 public import TopologyByExample.Spaces.TychonoffCorkscrew
@@ -1208,10 +1269,12 @@ public import TopologyByExample.Spaces.TychonoffPlank
 public import TopologyByExample.Spaces.UltraconnectedBetaNat
 public import TopologyByExample.Spaces.UltrafilterAttachment
 public import TopologyByExample.Spaces.UltrafilterCantorCube
+public import TopologyByExample.Spaces.UltrafilterCantorSum
 public import TopologyByExample.Spaces.UltrafilterCofinite
 public import TopologyByExample.Spaces.UltrafilterCorkscrewTreeSpaces
 public import TopologyByExample.Spaces.UltrafilterDiscreteExtension
 public import TopologyByExample.Spaces.UltrafilterIncidence
+public import TopologyByExample.Spaces.UltrafilterLayers
 public import TopologyByExample.Spaces.UltrafilterLimitFan
 public import TopologyByExample.Spaces.UltrafilterRudinDowker
 public import TopologyByExample.Spaces.UncountableJohnstone
@@ -1220,9 +1283,11 @@ public import TopologyByExample.Spaces.UniformCorkscrewCone
 public import TopologyByExample.Spaces.UniformUltrafilterDoubledCantor
 public import TopologyByExample.Spaces.UniformUltrafilterOmegaOne
 public import TopologyByExample.Spaces.UnitInterval
+public import TopologyByExample.Spaces.UnitIntervalUpperENat
 public import TopologyByExample.Spaces.UniversalDendrite
 public import TopologyByExample.Spaces.UpperNatRigidSum
 public import TopologyByExample.Spaces.UpperSetFinsetReal
+public import TopologyByExample.Spaces.UpperUnitIntervalHalf
 public import TopologyByExample.Spaces.VanDouwenCompact
 public import TopologyByExample.Spaces.VanDouwenFrechet
 public import TopologyByExample.Spaces.VanDouwenProperties
@@ -1291,6 +1356,7 @@ public import TopologyByExample.Spaces.WheelAdditionalProperties
 public import TopologyByExample.Spaces.WheelDetachedSpokes
 public import TopologyByExample.Spaces.WheelWithoutHub
 public import TopologyByExample.Spaces.WilanskyUltrafilterSpace
+public import TopologyByExample.Spaces.WithGenericPoint
 public import TopologyByExample.Theorems.AbelianCog
 public import TopologyByExample.Theorems.AbelianMinimal
 public import TopologyByExample.Theorems.AbelianOpenOrbits
@@ -1300,6 +1366,7 @@ public import TopologyByExample.Theorems.AbelianSummands
 public import TopologyByExample.Theorems.AdjoinIsolatedPoint
 public import TopologyByExample.Theorems.AlexandroffCountablyMetacompact
 public import TopologyByExample.Theorems.AlexandroffMetacompact
+public import TopologyByExample.Theorems.AlexandrovBiconnectedCoherent
 public import TopologyByExample.Theorems.AlexandrovCountablyParacompact
 public import TopologyByExample.Theorems.AlexandrovDSpaceScattered
 public import TopologyByExample.Theorems.AlexandrovGroup
@@ -1586,6 +1653,7 @@ public import TopologyByExample.Theorems.CofiniteConnected
 public import TopologyByExample.Theorems.CofiniteHSpace
 public import TopologyByExample.Theorems.CofiniteHereditarilySeparable
 public import TopologyByExample.Theorems.CofiniteTopology
+public import TopologyByExample.Theorems.CofiniteTopologyHomogeneous
 public import TopologyByExample.Theorems.CoherentBaire
 public import TopologyByExample.Theorems.CoherentFirstLocal
 public import TopologyByExample.Theorems.CoherentOpenUnion
@@ -1702,6 +1770,8 @@ public import TopologyByExample.Theorems.CompletelyMetrizableScatteredCard
 public import TopologyByExample.Theorems.CompletelyMetrizableUnion
 public import TopologyByExample.Theorems.CompletelyNormalCoherent
 public import TopologyByExample.Theorems.CompletelyNormalConnectedScattered
+public import TopologyByExample.Theorems.CompletelyNormalDSpaceSober
+public import TopologyByExample.Theorems.CompletelyRegularPseudocompactBaire
 public import TopologyByExample.Theorems.Composants
 public import TopologyByExample.Theorems.CompressedMetricExamples
 public import TopologyByExample.Theorems.CompressedRealMetric
@@ -1775,6 +1845,7 @@ public import TopologyByExample.Theorems.CountableShrinkingRefinement
 public import TopologyByExample.Theorems.CountableSpread
 public import TopologyByExample.Theorems.CountableSpreadGDelta
 public import TopologyByExample.Theorems.CountableT1Metacompact
+public import TopologyByExample.Theorems.CountableWellFiltered
 public import TopologyByExample.Theorems.CountablyCompactFullNormality
 public import TopologyByExample.Theorems.CountablyCompactGDelta
 public import TopologyByExample.Theorems.CountablyCompactPSpace
@@ -2703,6 +2774,7 @@ public import TopologyByExample.Theorems.ScottLimit
 public import TopologyByExample.Theorems.ScottProductCore
 public import TopologyByExample.Theorems.ScottRanks
 public import TopologyByExample.Theorems.SecondCountable
+public import TopologyByExample.Theorems.SecondCountableSubmetrizable
 public import TopologyByExample.Theorems.SecondLimitOrdinal
 public import TopologyByExample.Theorems.SecondScottSobriety
 public import TopologyByExample.Theorems.SelectionBasic
@@ -2720,6 +2792,7 @@ public import TopologyByExample.Theorems.SelectiveUltrafilters
 public import TopologyByExample.Theorems.SemimetrizableProperties
 public import TopologyByExample.Theorems.SeparableCompression
 public import TopologyByExample.Theorems.SeparableHereditarilyParacompact
+public import TopologyByExample.Theorems.SeparablePSpaceLocallyConnected
 public import TopologyByExample.Theorems.SeparablePSpaceLocallyPathConnected
 public import TopologyByExample.Theorems.SeparableSubspace
 public import TopologyByExample.Theorems.SeparatedActions
@@ -2745,8 +2818,10 @@ public import TopologyByExample.Theorems.ShrinkingPatch
 public import TopologyByExample.Theorems.SiblingCompact
 public import TopologyByExample.Theorems.SiblingComposition
 public import TopologyByExample.Theorems.SierpinskiContinuum
+public import TopologyByExample.Theorems.SierpinskiProduct
 public import TopologyByExample.Theorems.SigmaBasisProduct
 public import TopologyByExample.Theorems.SigmaCompactMetacompact
+public import TopologyByExample.Theorems.SigmaCompactPerfectlyNormalWeight
 public import TopologyByExample.Theorems.SigmaCompactSubmetrizable
 public import TopologyByExample.Theorems.SigmaCompactZeroDimensional
 public import TopologyByExample.Theorems.SigmaDiscreteBase
@@ -2912,6 +2987,9 @@ public import TopologyByExample.Theorems.TriageBatch6Theorems
 public import TopologyByExample.Theorems.TriageBatch7Theorems
 public import TopologyByExample.Theorems.TriageBatch8Theorems
 public import TopologyByExample.Theorems.TriageBatch9Theorems
+public import TopologyByExample.Theorems.TripleCW
+public import TopologyByExample.Theorems.TripleCuts
+public import TopologyByExample.Theorems.TripleSpheres
 public import TopologyByExample.Theorems.TwinPoints
 public import TopologyByExample.Theorems.TwoOmegaSum
 public import TopologyByExample.Theorems.TwoPiecePunctures
@@ -2934,6 +3012,7 @@ public import TopologyByExample.Theorems.UniformCone
 public import TopologyByExample.Theorems.UniformConeCategory
 public import TopologyByExample.Theorems.UniformConeCompact
 public import TopologyByExample.Theorems.UniformConeCovering
+public import TopologyByExample.Theorems.UniformConeFixedPoint
 public import TopologyByExample.Theorems.UniformConeHereditarilyLindelofAndArcs
 public import TopologyByExample.Theorems.UniformConeLocalProperties
 public import TopologyByExample.Theorems.UniformConeMetacompact
@@ -3058,6 +3137,13 @@ set_option maxHeartbeats 0 in
 @[nolint unusedArguments]
 private abbrev «conditional_rule.biconnected-t2-locally-connected-implies-subsingleton» :=
   fun (X : Type _) [TopologicalSpace X] [TopologyByExample.BiconnectedSpace X] [T2Space X] [LocallyConnectedSpace X] ↦ (TopologyByExample.BiconnectedSpace.subsingleton_of_locallyConnectedSpace : Subsingleton X)
+
+-- Retain uniform template binders, including unused topology instances for cardinality rules.
+set_option maxHeartbeats 0 in
+-- The generated table or proof scales with the selected finite theory and witness inventory.
+@[nolint unusedArguments]
+private abbrev «conditional_rule.biconnected-ultraconnected-implies-omega-lindelof» :=
+  fun (X : Type _) [TopologicalSpace X] [TopologyByExample.BiconnectedSpace X] [TopologyByExample.UltraconnectedSpace X] ↦ (Classical.byContradiction (fun hn ↦ @TopologyByExample.ForbiddenTriples.T056 _ _ inferInstance hn inferInstance) : TopologyByExample.CoverGames.CountableSubcover .omega X)
 
 -- Retain uniform template binders, including unused topology instances for cardinality rules.
 set_option maxHeartbeats 0 in
@@ -3513,6 +3599,13 @@ set_option maxHeartbeats 0 in
 @[nolint unusedArguments]
 private abbrev «conditional_rule.not-t1-biconnected-not-dispersion-implies-finite» :=
   fun (X : Type _) [TopologicalSpace X] (h1 : ¬(T1Space X)) [TopologyByExample.BiconnectedSpace X] (h3 : ¬(TopologyByExample.HasDispersionPoint X)) ↦ (TopologyByExample.finite_of_not_t1_biconnected_not_dispersion h1 h3 : Finite X)
+
+-- Retain uniform template binders, including unused topology instances for cardinality rules.
+set_option maxHeartbeats 0 in
+-- The generated table or proof scales with the selected finite theory and witness inventory.
+@[nolint unusedArguments]
+private abbrev «conditional_rule.omega-lindelof-implies-lindelof» :=
+  fun (X : Type _) [TopologicalSpace X] (h1 : TopologyByExample.CoverGames.CountableSubcover .omega X) ↦ (Classical.byContradiction (fun hn ↦ @TopologyByExample.ForbiddenTriples.k2_2 _ _ h1 hn) : LindelofSpace X)
 
 -- Retain uniform template binders, including unused topology instances for cardinality rules.
 set_option maxHeartbeats 0 in
@@ -4954,30 +5047,32 @@ set_option maxHeartbeats 0 in
 theorem fact122 : TopologyByExample.BiconnectedSpace TopologyByExample.UltrafilterRudinDowker := TopologyByExample.UltrafilterRudinDowker.biconnectedSpace
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
-theorem fact123 : ¬(Finite TopologyByExample.UltrafilterRudinDowker) := by
-  have h147 : (Finite TopologyByExample.UltrafilterRudinDowker) → (BaireSpace TopologyByExample.UltrafilterRudinDowker) := by
+theorem fact123 : ¬(LindelofSpace TopologyByExample.UltrafilterRudinDowker) := TopologyByExample.MediumCluster4MainClosures.UltrafilterRudinDowkerClosures.not_lindelofSpace
+set_option maxHeartbeats 0 in
+-- The generated table or proof scales with the selected finite theory and witness inventory.
+theorem fact124 : ¬(TopologyByExample.CoverGames.CountableSubcover .omega TopologyByExample.UltrafilterRudinDowker) := by
+  have h147 : (TopologyByExample.CoverGames.CountableSubcover .omega TopologyByExample.UltrafilterRudinDowker) → (LindelofSpace TopologyByExample.UltrafilterRudinDowker) := by
     clear * -
     let X : Type _ := TopologyByExample.UltrafilterRudinDowker
     intro h1
-    let : Finite TopologyByExample.UltrafilterRudinDowker := h1
-    exact («conditional_rule.finite-implies-baire» (X := X) : BaireSpace TopologyByExample.UltrafilterRudinDowker)
-  have h146 : ¬(Finite TopologyByExample.UltrafilterRudinDowker) := propLogic4 (BaireSpace TopologyByExample.UltrafilterRudinDowker) (Finite TopologyByExample.UltrafilterRudinDowker) fact107 h147
+    exact («conditional_rule.omega-lindelof-implies-lindelof» (X := X) (h1 := h1) : LindelofSpace TopologyByExample.UltrafilterRudinDowker)
+  have h146 : ¬(TopologyByExample.CoverGames.CountableSubcover .omega TopologyByExample.UltrafilterRudinDowker) := propLogic4 (LindelofSpace TopologyByExample.UltrafilterRudinDowker) (TopologyByExample.CoverGames.CountableSubcover .omega TopologyByExample.UltrafilterRudinDowker) fact123 h147
   exact h146
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
-theorem fact124 : ¬(TopologyByExample.UltraconnectedSpace TopologyByExample.UltrafilterRudinDowker) := by
-  have h148 : (TopologyByExample.UltraconnectedSpace TopologyByExample.UltrafilterRudinDowker) → (TopologyByExample.BiconnectedSpace TopologyByExample.UltrafilterRudinDowker) → (¬(TopologyByExample.HasDispersionPoint TopologyByExample.UltrafilterRudinDowker)) → (Finite TopologyByExample.UltrafilterRudinDowker) := by
+theorem fact125 : ¬(TopologyByExample.UltraconnectedSpace TopologyByExample.UltrafilterRudinDowker) := by
+  have h148 : (TopologyByExample.BiconnectedSpace TopologyByExample.UltrafilterRudinDowker) → (TopologyByExample.UltraconnectedSpace TopologyByExample.UltrafilterRudinDowker) → (TopologyByExample.CoverGames.CountableSubcover .omega TopologyByExample.UltrafilterRudinDowker) := by
     clear * -
     let X : Type _ := TopologyByExample.UltrafilterRudinDowker
-    intro h1 h2 h3
-    let : TopologyByExample.UltraconnectedSpace TopologyByExample.UltrafilterRudinDowker := h1
-    let : TopologyByExample.BiconnectedSpace TopologyByExample.UltrafilterRudinDowker := h2
-    exact («conditional_rule.ultraconnected-biconnected-not-dispersion-implies-finite» (X := X) (h3 := h3) : Finite TopologyByExample.UltrafilterRudinDowker)
-  have h145 : ¬(TopologyByExample.UltraconnectedSpace TopologyByExample.UltrafilterRudinDowker) := propLogic16 (TopologyByExample.BiconnectedSpace TopologyByExample.UltrafilterRudinDowker) (Finite TopologyByExample.UltrafilterRudinDowker) (TopologyByExample.HasDispersionPoint TopologyByExample.UltrafilterRudinDowker) (TopologyByExample.UltraconnectedSpace TopologyByExample.UltrafilterRudinDowker) fact122 fact117 fact123 h148
+    intro h1 h2
+    let : TopologyByExample.BiconnectedSpace TopologyByExample.UltrafilterRudinDowker := h1
+    let : TopologyByExample.UltraconnectedSpace TopologyByExample.UltrafilterRudinDowker := h2
+    exact («conditional_rule.biconnected-ultraconnected-implies-omega-lindelof» (X := X) : TopologyByExample.CoverGames.CountableSubcover .omega TopologyByExample.UltrafilterRudinDowker)
+  have h145 : ¬(TopologyByExample.UltraconnectedSpace TopologyByExample.UltrafilterRudinDowker) := propLogic18 (TopologyByExample.BiconnectedSpace TopologyByExample.UltrafilterRudinDowker) (TopologyByExample.CoverGames.CountableSubcover .omega TopologyByExample.UltrafilterRudinDowker) (TopologyByExample.UltraconnectedSpace TopologyByExample.UltrafilterRudinDowker) fact122 fact124 h148
   exact h145
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
-theorem fact125 : ¬(NormalSpace TopologyByExample.UltrafilterRudinDowker) := by
+theorem fact126 : ¬(NormalSpace TopologyByExample.UltrafilterRudinDowker) := by
   have h149 : (NormalSpace TopologyByExample.UltrafilterRudinDowker) → (TopologyByExample.StronglyConnectedSpace TopologyByExample.UltrafilterRudinDowker) → (TopologyByExample.UltraconnectedSpace TopologyByExample.UltrafilterRudinDowker) := by
     clear * -
     let X : Type _ := TopologyByExample.UltrafilterRudinDowker
@@ -4985,39 +5080,39 @@ theorem fact125 : ¬(NormalSpace TopologyByExample.UltrafilterRudinDowker) := by
     let : NormalSpace TopologyByExample.UltrafilterRudinDowker := h1
     let : TopologyByExample.StronglyConnectedSpace TopologyByExample.UltrafilterRudinDowker := h2
     exact («conditional_rule.normal-strongly-connected-implies-ultraconnected» (X := X) : TopologyByExample.UltraconnectedSpace TopologyByExample.UltrafilterRudinDowker)
-  have h144 : ¬(NormalSpace TopologyByExample.UltrafilterRudinDowker) := propLogic11 (NormalSpace TopologyByExample.UltrafilterRudinDowker) (TopologyByExample.StronglyConnectedSpace TopologyByExample.UltrafilterRudinDowker) (TopologyByExample.UltraconnectedSpace TopologyByExample.UltrafilterRudinDowker) fact116 fact124 h149
+  have h144 : ¬(NormalSpace TopologyByExample.UltrafilterRudinDowker) := propLogic11 (NormalSpace TopologyByExample.UltrafilterRudinDowker) (TopologyByExample.StronglyConnectedSpace TopologyByExample.UltrafilterRudinDowker) (TopologyByExample.UltraconnectedSpace TopologyByExample.UltrafilterRudinDowker) fact116 fact125 h149
   exact h144
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
-theorem fact126 : ¬(TopologyByExample.CountablyMetacompactSpace TopologyByExample.UltrafilterRudinDowker) := TopologyByExample.UltrafilterRudinDowker.not_countablyMetacompactSpace
+theorem fact127 : ¬(TopologyByExample.CountablyMetacompactSpace TopologyByExample.UltrafilterRudinDowker) := TopologyByExample.UltrafilterRudinDowker.not_countablyMetacompactSpace
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
-theorem fact127 : ¬(TopologyByExample.CountablyParacompactSpace TopologyByExample.UltrafilterRudinDowker) := by
+theorem fact128 : ¬(TopologyByExample.CountablyParacompactSpace TopologyByExample.UltrafilterRudinDowker) := by
   have h152 : (TopologyByExample.CountablyParacompactSpace TopologyByExample.UltrafilterRudinDowker) → (TopologyByExample.CountablyMetacompactSpace TopologyByExample.UltrafilterRudinDowker) := by
     clear * -
     let X : Type _ := TopologyByExample.UltrafilterRudinDowker
     intro h1
     let : TopologyByExample.CountablyParacompactSpace TopologyByExample.UltrafilterRudinDowker := h1
     exact («conditional_rule.countably-paracompact-implies-countably-metacompact» (X := X) : TopologyByExample.CountablyMetacompactSpace TopologyByExample.UltrafilterRudinDowker)
-  have h151 : ¬(TopologyByExample.CountablyParacompactSpace TopologyByExample.UltrafilterRudinDowker) := propLogic4 (TopologyByExample.CountablyMetacompactSpace TopologyByExample.UltrafilterRudinDowker) (TopologyByExample.CountablyParacompactSpace TopologyByExample.UltrafilterRudinDowker) fact126 h152
+  have h151 : ¬(TopologyByExample.CountablyParacompactSpace TopologyByExample.UltrafilterRudinDowker) := propLogic4 (TopologyByExample.CountablyMetacompactSpace TopologyByExample.UltrafilterRudinDowker) (TopologyByExample.CountablyParacompactSpace TopologyByExample.UltrafilterRudinDowker) fact127 h152
   exact h151
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
-theorem fact128 : ¬(PerfectlyNormalSpace TopologyByExample.UltrafilterRudinDowker) := by
+theorem fact129 : ¬(PerfectlyNormalSpace TopologyByExample.UltrafilterRudinDowker) := by
   have h153 : (PerfectlyNormalSpace TopologyByExample.UltrafilterRudinDowker) → (TopologyByExample.CountablyParacompactSpace TopologyByExample.UltrafilterRudinDowker) := by
     clear * -
     let X : Type _ := TopologyByExample.UltrafilterRudinDowker
     intro h1
     let : PerfectlyNormalSpace TopologyByExample.UltrafilterRudinDowker := h1
     exact («conditional_rule.perfectly-normal-implies-countably-paracompact» (X := X) : TopologyByExample.CountablyParacompactSpace TopologyByExample.UltrafilterRudinDowker)
-  have h150 : ¬(PerfectlyNormalSpace TopologyByExample.UltrafilterRudinDowker) := propLogic4 (TopologyByExample.CountablyParacompactSpace TopologyByExample.UltrafilterRudinDowker) (PerfectlyNormalSpace TopologyByExample.UltrafilterRudinDowker) fact127 h153
+  have h150 : ¬(PerfectlyNormalSpace TopologyByExample.UltrafilterRudinDowker) := propLogic4 (TopologyByExample.CountablyParacompactSpace TopologyByExample.UltrafilterRudinDowker) (PerfectlyNormalSpace TopologyByExample.UltrafilterRudinDowker) fact128 h153
   exact h150
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
-theorem fact129 : TopologicalSpace.SeparableSpace TopologyByExample.UltrafilterRudinDowker := TopologyByExample.MediumCluster4MainClosures.UltrafilterRudinDowkerClosures.separableSpace
+theorem fact130 : TopologicalSpace.SeparableSpace TopologyByExample.UltrafilterRudinDowker := TopologyByExample.MediumCluster4MainClosures.UltrafilterRudinDowkerClosures.separableSpace
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
-theorem fact130 : ¬(TopologicalSpace.MetrizableSpace TopologyByExample.UltrafilterRudinDowker) := by
+theorem fact131 : ¬(TopologicalSpace.MetrizableSpace TopologyByExample.UltrafilterRudinDowker) := by
   have h155 : (TopologicalSpace.MetrizableSpace TopologyByExample.UltrafilterRudinDowker) → (FirstCountableTopology TopologyByExample.UltrafilterRudinDowker) := by
     clear * -
     let X : Type _ := TopologyByExample.UltrafilterRudinDowker
@@ -5028,7 +5123,7 @@ theorem fact130 : ¬(TopologicalSpace.MetrizableSpace TopologyByExample.Ultrafil
   exact h154
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
-theorem fact131 : ¬(TopologicalSpace.IsCompletelyMetrizableSpace TopologyByExample.UltrafilterRudinDowker) := by
+theorem fact132 : ¬(TopologicalSpace.IsCompletelyMetrizableSpace TopologyByExample.UltrafilterRudinDowker) := by
   have h157 : (TopologicalSpace.IsCompletelyMetrizableSpace TopologyByExample.UltrafilterRudinDowker) → (BaireSpace TopologyByExample.UltrafilterRudinDowker) := by
     clear * -
     let X : Type _ := TopologyByExample.UltrafilterRudinDowker
@@ -5039,9 +5134,6 @@ theorem fact131 : ¬(TopologicalSpace.IsCompletelyMetrizableSpace TopologyByExam
   exact h156
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
-theorem fact132 : ¬(LindelofSpace TopologyByExample.UltrafilterRudinDowker) := TopologyByExample.MediumCluster4MainClosures.UltrafilterRudinDowkerClosures.not_lindelofSpace
-set_option maxHeartbeats 0 in
--- The generated table or proof scales with the selected finite theory and witness inventory.
 theorem fact133 : ¬(ParacompactSpace TopologyByExample.UltrafilterRudinDowker) := by
   have h159 : (ParacompactSpace TopologyByExample.UltrafilterRudinDowker) → (TopologyByExample.CountablyParacompactSpace TopologyByExample.UltrafilterRudinDowker) := by
     clear * -
@@ -5049,7 +5141,7 @@ theorem fact133 : ¬(ParacompactSpace TopologyByExample.UltrafilterRudinDowker) 
     intro h1
     let : ParacompactSpace TopologyByExample.UltrafilterRudinDowker := h1
     exact («conditional_rule.paracompact-implies-countably-paracompact» (X := X) : TopologyByExample.CountablyParacompactSpace TopologyByExample.UltrafilterRudinDowker)
-  have h158 : ¬(ParacompactSpace TopologyByExample.UltrafilterRudinDowker) := propLogic4 (TopologyByExample.CountablyParacompactSpace TopologyByExample.UltrafilterRudinDowker) (ParacompactSpace TopologyByExample.UltrafilterRudinDowker) fact127 h159
+  have h158 : ¬(ParacompactSpace TopologyByExample.UltrafilterRudinDowker) := propLogic4 (TopologyByExample.CountablyParacompactSpace TopologyByExample.UltrafilterRudinDowker) (ParacompactSpace TopologyByExample.UltrafilterRudinDowker) fact128 h159
   exact h158
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
@@ -5063,7 +5155,7 @@ theorem fact135 : ¬(SigmaCompactSpace TopologyByExample.UltrafilterRudinDowker)
     intro h1
     let : SigmaCompactSpace TopologyByExample.UltrafilterRudinDowker := h1
     exact («conditional_rule.sigma-compact-implies-lindelof» (X := X) : LindelofSpace TopologyByExample.UltrafilterRudinDowker)
-  have h161 : ¬(SigmaCompactSpace TopologyByExample.UltrafilterRudinDowker) := propLogic4 (LindelofSpace TopologyByExample.UltrafilterRudinDowker) (SigmaCompactSpace TopologyByExample.UltrafilterRudinDowker) fact132 h162
+  have h161 : ¬(SigmaCompactSpace TopologyByExample.UltrafilterRudinDowker) := propLogic4 (LindelofSpace TopologyByExample.UltrafilterRudinDowker) (SigmaCompactSpace TopologyByExample.UltrafilterRudinDowker) fact123 h162
   exact h161
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
@@ -10648,11 +10740,11 @@ theorem existsRow2 : ∃ X : Type, ∃ t : TopologicalSpace X, @ambient X t ∧ 
 -- 0000001000000100100: ultrafilter-rudin-dowker
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
-theorem witness3 : (¬(T2Space TopologyByExample.UltrafilterRudinDowker)) ∧ (¬(RegularSpace TopologyByExample.UltrafilterRudinDowker)) ∧ (¬(CompletelyRegularSpace TopologyByExample.UltrafilterRudinDowker)) ∧ (¬(NormalSpace TopologyByExample.UltrafilterRudinDowker)) ∧ (¬(PerfectlyNormalSpace TopologyByExample.UltrafilterRudinDowker)) ∧ (¬(FirstCountableTopology TopologyByExample.UltrafilterRudinDowker)) ∧ (TopologicalSpace.SeparableSpace TopologyByExample.UltrafilterRudinDowker) ∧ (¬(SecondCountableTopology TopologyByExample.UltrafilterRudinDowker)) ∧ (¬(TopologicalSpace.MetrizableSpace TopologyByExample.UltrafilterRudinDowker)) ∧ (¬(TopologicalSpace.IsCompletelyMetrizableSpace TopologyByExample.UltrafilterRudinDowker)) ∧ (¬(LindelofSpace TopologyByExample.UltrafilterRudinDowker)) ∧ (¬(ParacompactSpace TopologyByExample.UltrafilterRudinDowker)) ∧ (¬(BaireSpace TopologyByExample.UltrafilterRudinDowker)) ∧ (TopologyByExample.HasCountableDispersionSet TopologyByExample.UltrafilterRudinDowker) ∧ (¬(CompactSpace TopologyByExample.UltrafilterRudinDowker)) ∧ (¬(SigmaCompactSpace TopologyByExample.UltrafilterRudinDowker)) ∧ (LocallyConnectedSpace TopologyByExample.UltrafilterRudinDowker) ∧ (¬(TopologyByExample.HomogeneousSpace TopologyByExample.UltrafilterRudinDowker)) ∧ (¬(TopologyByExample.CountableDenseHomogeneousSpace TopologyByExample.UltrafilterRudinDowker)) := ⟨fact109, fact113, fact121, fact125, fact128, fact110, fact129, fact111, fact130, fact131, fact132, fact133, fact107, fact134, fact136, fact135, fact137, fact138, fact139⟩
+theorem witness3 : (¬(T2Space TopologyByExample.UltrafilterRudinDowker)) ∧ (¬(RegularSpace TopologyByExample.UltrafilterRudinDowker)) ∧ (¬(CompletelyRegularSpace TopologyByExample.UltrafilterRudinDowker)) ∧ (¬(NormalSpace TopologyByExample.UltrafilterRudinDowker)) ∧ (¬(PerfectlyNormalSpace TopologyByExample.UltrafilterRudinDowker)) ∧ (¬(FirstCountableTopology TopologyByExample.UltrafilterRudinDowker)) ∧ (TopologicalSpace.SeparableSpace TopologyByExample.UltrafilterRudinDowker) ∧ (¬(SecondCountableTopology TopologyByExample.UltrafilterRudinDowker)) ∧ (¬(TopologicalSpace.MetrizableSpace TopologyByExample.UltrafilterRudinDowker)) ∧ (¬(TopologicalSpace.IsCompletelyMetrizableSpace TopologyByExample.UltrafilterRudinDowker)) ∧ (¬(LindelofSpace TopologyByExample.UltrafilterRudinDowker)) ∧ (¬(ParacompactSpace TopologyByExample.UltrafilterRudinDowker)) ∧ (¬(BaireSpace TopologyByExample.UltrafilterRudinDowker)) ∧ (TopologyByExample.HasCountableDispersionSet TopologyByExample.UltrafilterRudinDowker) ∧ (¬(CompactSpace TopologyByExample.UltrafilterRudinDowker)) ∧ (¬(SigmaCompactSpace TopologyByExample.UltrafilterRudinDowker)) ∧ (LocallyConnectedSpace TopologyByExample.UltrafilterRudinDowker) ∧ (¬(TopologyByExample.HomogeneousSpace TopologyByExample.UltrafilterRudinDowker)) ∧ (¬(TopologyByExample.CountableDenseHomogeneousSpace TopologyByExample.UltrafilterRudinDowker)) := ⟨fact109, fact113, fact121, fact126, fact129, fact110, fact130, fact111, fact131, fact132, fact123, fact133, fact107, fact134, fact136, fact135, fact137, fact138, fact139⟩
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
 theorem realises3 : studyRow (TopologyByExample.UltrafilterRudinDowker) = (fun i ↦ (73792 : Nat).testBit i.val) :=
-  mk_realises 73792 (dec_false fact109) (dec_false fact113) (dec_false fact121) (dec_false fact125) (dec_false fact128) (dec_false fact110) (dec_true fact129) (dec_false fact111) (dec_false fact130) (dec_false fact131) (dec_false fact132) (dec_false fact133) (dec_false fact107) (dec_true fact134) (dec_false fact136) (dec_false fact135) (dec_true fact137) (dec_false fact138) (dec_false fact139)
+  mk_realises 73792 (dec_false fact109) (dec_false fact113) (dec_false fact121) (dec_false fact126) (dec_false fact129) (dec_false fact110) (dec_true fact130) (dec_false fact111) (dec_false fact131) (dec_false fact132) (dec_false fact123) (dec_false fact133) (dec_false fact107) (dec_true fact134) (dec_false fact136) (dec_false fact135) (dec_true fact137) (dec_false fact138) (dec_false fact139)
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
 theorem existsRow3 : ∃ X : Type, ∃ t : TopologicalSpace X, @ambient X t ∧ @studyRow X t = (fun i ↦ (73792 : Nat).testBit i.val) :=

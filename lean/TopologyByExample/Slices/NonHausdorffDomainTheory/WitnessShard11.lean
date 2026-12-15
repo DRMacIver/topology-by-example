@@ -87,6 +87,7 @@ import TopologyByExample.Theorems.ConeIntegers
 import TopologyByExample.Theorems.Connectedness
 import TopologyByExample.Theorems.ConnectednessExtremes
 import TopologyByExample.Theorems.CountableDispersionSet
+import TopologyByExample.Theorems.CozeroComplements
 import TopologyByExample.Theorems.DenseFilterExpansion
 import TopologyByExample.Theorems.DiamondScatteredQuotient
 import TopologyByExample.Theorems.Disconnectedness
@@ -145,7 +146,6 @@ import TopologyByExample.Theorems.Realcompact
 import TopologyByExample.Theorems.RearrangementNumber.Riemann
 import TopologyByExample.Theorems.RegularOpenAlgebra
 import TopologyByExample.Theorems.Separation
-import TopologyByExample.Theorems.SeparationMore
 import TopologyByExample.Theorems.SeparationQuotient
 import TopologyByExample.Theorems.SeparationVariants
 import TopologyByExample.Theorems.SeqCompactProduct
@@ -3252,15 +3252,17 @@ private theorem factVGJH3L5R636P : ¬(TopologyByExample.TDSpace (spKKBK7ZX7MF2B)
 private theorem factCNSOYCI5U2RG : TopologyByExample.UltraconnectedSpace TopologyByExample.ChenDcpo := TopologyByExample.ChenDcpo.ultraconnectedSpace
 private theorem factWLCEE4EDSGCQ : NormalSpace TopologyByExample.ChenDcpo :=
   propLogicOVQ5B3QYRHE2 _ _ factCNSOYCI5U2RG (fun _ ↦ «conditional_rule.ultraconnected-implies-normal» (X := (TopologyByExample.ChenDcpo)))
-private theorem factO7YGEG4T42LG : TopologyByExample.PseudonormalSpace TopologyByExample.ChenDcpo :=
-  propLogic2ONNXVYZFURY _ _ factWLCEE4EDSGCQ (fun _ ↦ «conditional_rule.normal-implies-pseudonormal» (X := (TopologyByExample.ChenDcpo)))
 private theorem factPJWOMPFJHC2M : CompactSpace TopologyByExample.ChenDcpo := inferInstance
-private theorem factB3XZKFF72ZNO : WeaklyLocallyCompactSpace TopologyByExample.ChenDcpo :=
-  propLogic2ONNXVYZFURY _ _ factPJWOMPFJHC2M (fun _ ↦ «conditional_rule.compact-implies-weakly-locally-compact» (X := (TopologyByExample.ChenDcpo)))
-private theorem fact452AWS5Y3M6C : ¬(RegularSpace TopologyByExample.ChenDcpo) :=
-  propLogic4UB2S7LKD7V7 _ _ _ factB3XZKFF72ZNO Shared01.factET3L5ZPO7D5C (fun _ _ ↦ «conditional_rule.regular-weakly-locally-compact-implies-locally-compact» (X := (TopologyByExample.ChenDcpo)))
+private theorem factX65KH3REK2UO : ParacompactSpace TopologyByExample.ChenDcpo :=
+  propLogic2ONNXVYZFURY _ _ factPJWOMPFJHC2M (fun _ ↦ «conditional_rule.compact-implies-paracompact» (X := (TopologyByExample.ChenDcpo)))
+private theorem factJMYYB4NB2RAD : TopologyByExample.FullyT4Space TopologyByExample.ChenDcpo :=
+  propLogicNA4FZDH3CX7X _ _ _ factWLCEE4EDSGCQ factX65KH3REK2UO (fun _ _ ↦ «conditional_rule.normal-paracompact-implies-fully-t4» (X := (TopologyByExample.ChenDcpo)))
+private theorem factM5L6PEAR4ALK : TopologyByExample.BasicallyDisconnectedSpace TopologyByExample.ChenDcpo :=
+  propLogicOVQ5B3QYRHE2 _ _ Shared01.fact45PLS243VK7O (fun _ ↦ «conditional_rule.scott-implies-basically-disconnected» (X := (TopologyByExample.ChenDcpo)))
+private theorem factLKKADC4DCYZU : ¬(TopologyByExample.FullyT4Space TopologyByExample.ChenDcpo ∧ T1Space TopologyByExample.ChenDcpo) :=
+  propLogicZZGHTQPGM6GV _ _ _ factM5L6PEAR4ALK Shared01.factKAGWJNOGWMS5 (fun _ h2 ↦ «conditional_rule.basically-disconnected-fully-normal-implies-has-countable-dispersion-set» (X := (TopologyByExample.ChenDcpo)) (h2 := h2))
 private theorem fact35JKNYLQIY36 : ¬(T1Space TopologyByExample.ChenDcpo) :=
-  propLogicCEAWPNL42FWE _ _ _ factO7YGEG4T42LG fact452AWS5Y3M6C (fun _ _ ↦ «conditional_rule.t1-pseudonormal-implies-regular» (X := (TopologyByExample.ChenDcpo)))
+  propLogicHXGCY2TARWSJ _ _ _ factJMYYB4NB2RAD factLKKADC4DCYZU (fun _ _ ↦ «conditional_rule.fully-t4-t1-implies-fully-normal» (X := (TopologyByExample.ChenDcpo)))
 private theorem factSBWO7VMPBLEV : ¬(T1Space (spKKBK7ZX7MF2B)) :=
   propLogicFV2LFWBCLOWO _ _ _ fact35JKNYLQIY36 («conditional_rule.sum-t1» (X := (spVZMB33QYZ5YK)) (Y := (TopologyByExample.ChenDcpo)))
 private theorem factFUABFQCW5TPD : ¬(T2Space TopologyByExample.ChenDcpo) :=
@@ -3330,20 +3332,20 @@ private theorem factX3XXX3PMSL6H : ¬(TopologyByExample.TDSpace (spAYYV53QDT46V)
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
 private theorem conditionXTXZ76LX3J6V : Nonempty TopologyByExample.ChenDcpo := by
-  have h2905 : Nonempty TopologyByExample.ChenDcpo := inferInstance
-  exact h2905
+  have h2907 : Nonempty TopologyByExample.ChenDcpo := inferInstance
+  exact h2907
 private theorem factU6LHNMUJ6YYX : ¬(T1Space (TopologyByExample.ClosedExtension (TopologyByExample.ChenDcpo))) :=
-  have _h2906 : Nonempty TopologyByExample.ChenDcpo := conditionXTXZ76LX3J6V
+  have _h2908 : Nonempty TopologyByExample.ChenDcpo := conditionXTXZ76LX3J6V
   propLogicR6E4PL2BOPDS _ («conditional_rule.closed-extension-not-t1» (X := (TopologyByExample.ChenDcpo)))
 private theorem factGB4YK5O7FHWV : ¬(T1Space (spAYYV53QDT46V)) :=
   propLogicFV2LFWBCLOWO _ _ _ factU6LHNMUJ6YYX («conditional_rule.sum-t1» (X := (((WithDiscreteTopology ℝ) ⊕ (TopologyByExample.NatTwoTopsAlexSpace)) ⊕ ((TopologyByExample.TwoOmegaOneTopScottSpace) ⊕ ((TopologyByExample.PosetTwoZeros) × (TopologyByExample.UnitIntervalScottSpace))))) (Y := (TopologyByExample.ClosedExtension (TopologyByExample.ChenDcpo))))
 private theorem factGRW6IAKF5QK7 : ¬(TopologyByExample.KCSpace (TopologyByExample.ClosedExtension (TopologyByExample.ChenDcpo))) :=
-  have _h2911 : Nonempty TopologyByExample.ChenDcpo := conditionXTXZ76LX3J6V
+  have _h2913 : Nonempty TopologyByExample.ChenDcpo := conditionXTXZ76LX3J6V
   propLogicR6E4PL2BOPDS _ («conditional_rule.closed-extension-not-kc-space» (X := (TopologyByExample.ChenDcpo)))
 private theorem factOKC3ILEBNMYO : ¬(TopologyByExample.KCSpace (spAYYV53QDT46V)) :=
   propLogicFV2LFWBCLOWO _ _ _ factGRW6IAKF5QK7 («conditional_rule.sum-kc-space» (X := (((WithDiscreteTopology ℝ) ⊕ (TopologyByExample.NatTwoTopsAlexSpace)) ⊕ ((TopologyByExample.TwoOmegaOneTopScottSpace) ⊕ ((TopologyByExample.PosetTwoZeros) × (TopologyByExample.UnitIntervalScottSpace))))) (Y := (TopologyByExample.ClosedExtension (TopologyByExample.ChenDcpo))))
 private theorem factJBD2KRR4YO65 : ¬(T2Space (TopologyByExample.ClosedExtension (TopologyByExample.ChenDcpo))) :=
-  have _h2916 : Nonempty TopologyByExample.ChenDcpo := conditionXTXZ76LX3J6V
+  have _h2918 : Nonempty TopologyByExample.ChenDcpo := conditionXTXZ76LX3J6V
   propLogicR6E4PL2BOPDS _ («conditional_rule.closed-extension-not-t2» (X := (TopologyByExample.ChenDcpo)))
 private theorem factZGZVHD3OQKX3 : ¬(T2Space (spAYYV53QDT46V)) :=
   propLogicFV2LFWBCLOWO _ _ _ factJBD2KRR4YO65 («conditional_rule.sum-t2» (X := (((WithDiscreteTopology ℝ) ⊕ (TopologyByExample.NatTwoTopsAlexSpace)) ⊕ ((TopologyByExample.TwoOmegaOneTopScottSpace) ⊕ ((TopologyByExample.PosetTwoZeros) × (TopologyByExample.UnitIntervalScottSpace))))) (Y := (TopologyByExample.ClosedExtension (TopologyByExample.ChenDcpo))))
@@ -3376,7 +3378,7 @@ private theorem factEQGTGIULSWZC : ¬(TopologyByExample.CoherentSpace (spAYYV53Q
 private theorem factSOP7LD77ERZM : ¬(TopologicalSpace.NoetherianSpace (spAYYV53QDT46V)) :=
   propLogicFV2LFWBCLOWO _ _ _ Shared01.factEMYQMWM3QE5Q («conditional_rule.sum-noetherian» (X := (((WithDiscreteTopology ℝ) ⊕ (TopologyByExample.NatTwoTopsAlexSpace)) ⊕ ((TopologyByExample.TwoOmegaOneTopScottSpace) ⊕ ((TopologyByExample.PosetTwoZeros) × (TopologyByExample.UnitIntervalScottSpace))))) (Y := (TopologyByExample.ClosedExtension (TopologyByExample.ChenDcpo))))
 private theorem factOS4FPE5YTGCM : ¬(ZeroDimensionalSpace (TopologyByExample.ClosedExtension (TopologyByExample.ChenDcpo))) :=
-  have _h2949 : Nonempty TopologyByExample.ChenDcpo := conditionXTXZ76LX3J6V
+  have _h2951 : Nonempty TopologyByExample.ChenDcpo := conditionXTXZ76LX3J6V
   propLogicR6E4PL2BOPDS _ («conditional_rule.closed-extension-not-zero-dimensional» (X := (TopologyByExample.ChenDcpo)))
 private theorem factL2PD5PLKN2XJ : ¬(ZeroDimensionalSpace (spAYYV53QDT46V)) :=
   propLogicFV2LFWBCLOWO _ _ _ factOS4FPE5YTGCM («conditional_rule.sum-zero-dimensional» (X := (((WithDiscreteTopology ℝ) ⊕ (TopologyByExample.NatTwoTopsAlexSpace)) ⊕ ((TopologyByExample.TwoOmegaOneTopScottSpace) ⊕ ((TopologyByExample.PosetTwoZeros) × (TopologyByExample.UnitIntervalScottSpace))))) (Y := (TopologyByExample.ClosedExtension (TopologyByExample.ChenDcpo))))

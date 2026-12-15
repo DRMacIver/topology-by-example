@@ -1,0 +1,19 @@
+problem_id: TBE-OP-10102
+resolution: proved
+date: '2026-12-15'
+contributor: Deklan Webster
+github: deklanw
+agent: Claude Code
+model: Claude Opus 5.5 / GPT-6.3 Astra
+lean_declaration: TopologyByExample.OpenProblems.Solutions.TbeOp10102.curated100Frontier10102
+notes: >-
+  ℓ²(ω₁), whose closed sets are the whole space and the norm-closed sets supported in one countable
+  set of coordinates. Points are closed, two nonempty open sets meet, and the space has more than
+  one point, so it is T₁ and irreducible without a generic point: not sober. Two points of an open
+  set are joined by a norm-continuous polygon through a fresh coordinate, so every open set is
+  path-connected. A compact set is supported in countably many coordinates and norm-closed, so
+  compact sets are closed and the space is KC. The proof uses no hypothesis beyond ZFC. Not claimed
+  as new. GPT-6.3 Astra wrote an unreviewed natural-language resolution; Claude Opus 5.5 formalized
+  it, following Astra's witness on all of ℓ²(ω₁) in place of the finitely supported vectors.
+  Separate Claude Opus 5.5 sessions reviewed the Lean.
+points: 10

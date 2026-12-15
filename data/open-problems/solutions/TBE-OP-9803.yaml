@@ -1,0 +1,20 @@
+problem_id: TBE-OP-9803
+resolution: disproved
+date: '2026-12-15'
+contributor: Deklan Webster
+github: deklanw
+agent: Claude Code
+model: Claude Opus 5.5 / GPT-6.3 Astra
+lean_declaration: TopologyByExample.OpenProblems.Solutions.TbeOp9803.not_curated100Frontier9803
+notes: >-
+  Every locally compact P-space is locally connected. A compact P-space has only finitely many
+  minimal nonempty closed sets: otherwise, choosing points in infinitely many of them, each point
+  has an open neighbourhood, the intersection of the complements of the countably many chosen sets
+  missing it, that contains at most one chosen point, and finitely many of these neighbourhoods
+  cover the space. Every point is connected, through the closure of the point, to a minimal closed
+  set, so a compact P-space has finitely many components, each closed and hence open. Applied to a
+  compact neighbourhood inside a given neighbourhood, this gives a connected neighbourhood. No
+  separation axiom is used. The proof uses no hypothesis beyond ZFC. Not claimed as new. GPT-6.3
+  Astra wrote an unreviewed natural-language resolution; Claude Opus 5.5 formalized it, following
+  Astra's argument. Separate Claude Opus 5.5 sessions reviewed the Lean.
+points: 10

@@ -24,6 +24,7 @@ public import TopologyByExample.Cardinals.StandardStoneDiscrete
 public import TopologyByExample.Cardinals.StandardStoneHyper
 public import TopologyByExample.Cardinals.StandardTail
 public import TopologyByExample.Cardinals.StandardTreeProducts
+public import TopologyByExample.ForbiddenTriples.LocalTransitive
 public import TopologyByExample.Operators.ClosedExtension
 public import TopologyByExample.Operators.CofiniteRefinement
 public import TopologyByExample.Operators.CoreDuplicateTransfers
@@ -1354,6 +1355,9 @@ example : Countable (WithTopology Bool ⊤) :=
 -- indiscrete-pair: has-dispersion-point = true
 example : TopologyByExample.HasDispersionPoint (WithTopology Bool ⊤) :=
     TopologyByExample.DispersionExamples.indiscrete_pair_dispersion
+-- indiscrete-pair: uniquely-homogeneous = true
+example : TopologyByExample.UniquelyHomogeneousSpace (WithTopology Bool ⊤) :=
+    TopologyByExample.ForbiddenTriples.indiscrete_pair_uniquelyHomogeneous
 -- indiscrete-reals
 noncomputable example : TopologicalSpace (WithTopology (ℝ) ⊤) := inferInstance
 -- member indiscrete-reals of indiscrete-spaces: hypothesis nontrivial; witness X := WithTopology (ℝ) ⊤

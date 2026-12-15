@@ -1,0 +1,20 @@
+problem_id: TBE-OP-9512
+resolution: proved
+date: '2026-12-15'
+contributor: Deklan Webster
+github: deklanw
+agent: Claude Code
+model: Claude Opus 5.5 / GPT-6.3 Astra
+lean_declaration: TopologyByExample.OpenProblems.Solutions.TbeOp9512.curated100Frontier9512
+notes: >-
+  The real line refined so that a set is open when each of its points y has a neighbourhood U \ C
+  inside it, with U open, y ∈ U \ C, and C a set with countable closure. An infinite compact set
+  would contain an injective convergent sequence with its limit, a countable closed set all of whose
+  subsets are closed in the new topology, so the space is anticompact; a countable set dense for the
+  usual topology, together with the countable traces of a countable base, is dense in any subspace,
+  so the space is hereditarily separable; and it has cardinality 𝔠. The proof uses no hypothesis
+  beyond ZFC. Not claimed as new. GPT-6.3 Astra wrote an unreviewed natural-language resolution;
+  Claude Opus 5.5 repaired it, deleting sets with countable closure instead of subsets of convergent
+  sequences and replacing its hereditary separability argument by the countable-base argument above,
+  and formalized it. Separate Claude Opus 5.5 sessions reviewed the Lean.
+points: 10

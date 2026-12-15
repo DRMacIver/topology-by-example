@@ -1,0 +1,19 @@
+problem_id: TBE-OP-10735
+resolution: disproved
+date: '2026-12-15'
+contributor: Deklan Webster
+github: deklanw
+agent: Claude Code
+model: Claude Opus 5.5 / GPT-6.3 Astra
+lean_declaration: TopologyByExample.OpenProblems.Solutions.TbeOp10735.not_curated100Frontier10735
+notes: >-
+  Every compact P-space is sequentially compact. If only finitely many terms of a sequence lie in
+  every neighbourhood of x, the countably many other terms can each be excluded by an open
+  neighbourhood of x, and the intersection of these is open in a P-space; if infinitely many do,
+  they form a subsequence converging to x. Without a convergent subsequence the first case holds at
+  every point, and finitely many of the resulting neighbourhoods would cover the space while
+  containing only finitely many terms. No separation axiom is used. The proof uses no hypothesis
+  beyond ZFC. Not claimed as new. GPT-6.3 Astra wrote an unreviewed natural-language resolution;
+  Claude Opus 5.5 formalized it, following Astra's argument. Separate Claude Opus 5.5 sessions
+  reviewed the Lean.
+points: 10

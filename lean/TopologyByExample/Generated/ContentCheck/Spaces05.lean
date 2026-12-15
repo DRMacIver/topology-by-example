@@ -120,6 +120,8 @@ public import TopologyByExample.Spaces.SorgenfreyHomogeneous
 public import TopologyByExample.Spaces.SorgenfreyLine
 public import TopologyByExample.Spaces.SorgenfreyPlane
 public import TopologyByExample.Spaces.SparseGapGrid
+public import TopologyByExample.Spaces.SpecialLuzinMenger
+public import TopologyByExample.Spaces.SpecialLuzinSpace
 public import TopologyByExample.Spaces.Sphere
 public import TopologyByExample.Spaces.SplitIntervalPseudoArc
 public import TopologyByExample.Spaces.StationaryStaircase
@@ -2401,6 +2403,11 @@ example : ¬(TopologyByExample.UniqueSequentialLimitsSpace TopologyByExample.Spa
 -- sparse-gap-grid: weakly-locally-compact = false
 example : ¬(WeaklyLocallyCompactSpace TopologyByExample.Spaces.SparseGapGrid.X) :=
     TopologyByExample.Theorems.MediumCluster9MainClosures.sparseGapGrid_not_weaklyLocallyCompactSpace
+-- special-luzin-square
+noncomputable example (required_pos_ch : Cardinal.continuum.{0} = Cardinal.aleph 1) : TopologicalSpace (TopologyByExample.SpecialLuzinSpace × TopologyByExample.SpecialLuzinSpace) := inferInstance
+-- special-luzin-square: menger = false
+example (required_pos_ch : Cardinal.continuum.{0} = Cardinal.aleph 1) : ¬(TopologyByExample.CoverGames.Wins .point .fin .sequence (TopologyByExample.SpecialLuzinSpace × TopologyByExample.SpecialLuzinSpace)) :=
+    TopologyByExample.ForbiddenTriples.special_luzin_square_not_menger required_pos_ch
 -- sphere-cross-rp3
 noncomputable example : TopologicalSpace (TopologyByExample.EuclSphere 2 × TopologyByExample.RealProjectiveThreeSpace) := inferInstance
 -- sphere-cross-rp3: euler-characteristic-zero = true

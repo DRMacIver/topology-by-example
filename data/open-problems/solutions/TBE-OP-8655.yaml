@@ -1,0 +1,19 @@
+problem_id: TBE-OP-8655
+resolution: proved
+date: '2026-12-15'
+contributor: Deklan Webster
+github: deklanw
+agent: Claude Code
+model: Claude Opus 5.5 / GPT-6.3 Astra
+lean_declaration: TopologyByExample.OpenProblems.Solutions.TbeOp8655.curated100Frontier8655
+notes: >-
+  The eventually constant functions from ω₁ to ℕ∞, with the topology of pointwise convergence
+  refined by declaring open, for each n, the set G_n of functions whose eventual value is a natural
+  number at least n. The identity onto the pointwise topology is a continuous injection into a
+  Hausdorff regular space, so the space is Urysohn; the sets G_n are open and dense with empty
+  intersection, so it is not Baire; and a sequence is constant beyond a common countable ordinal, so
+  a subsequence converges, and the space is sequentially compact, hence countably compact. The proof
+  uses no hypothesis beyond ZFC. Not claimed as new. GPT-6.3 Astra wrote an unreviewed
+  natural-language resolution; Claude Opus 5.5 formalized it, following Astra's witness, with ℕ∞ in
+  place of the one-point compactification of ℕ. Separate Claude Opus 5.5 sessions reviewed the Lean.
+points: 10

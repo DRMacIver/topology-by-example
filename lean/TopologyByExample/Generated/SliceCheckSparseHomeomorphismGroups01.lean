@@ -33,6 +33,7 @@ import TopologyByExample.Spaces.CompleteErdosInfinity
 import TopologyByExample.Spaces.CompleteErdosSpace
 import TopologyByExample.Spaces.DiscreteSourceCardinalities
 import TopologyByExample.Spaces.DispersionDouble
+import TopologyByExample.Spaces.ErdosInfinity
 import TopologyByExample.Spaces.ErdosProfile
 import TopologyByExample.Spaces.ErdosSpace
 import TopologyByExample.Spaces.IncidenceExamples

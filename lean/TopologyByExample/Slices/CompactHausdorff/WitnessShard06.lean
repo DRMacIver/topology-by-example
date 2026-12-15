@@ -64,6 +64,7 @@ import TopologyByExample.Theorems.CompactHausdorffExamples
 import TopologyByExample.Theorems.CompactHausdorffExistingHarvest
 public import TopologyByExample.Theorems.CompactHausdorffProperties
 import TopologyByExample.Theorems.CompactPathlessCone
+import TopologyByExample.Theorems.CompactTests
 import TopologyByExample.Theorems.CompactnessVariants
 import TopologyByExample.Theorems.CompleteProperties
 import TopologyByExample.Theorems.CompletelyNormalCoherent
@@ -72,6 +73,7 @@ import TopologyByExample.Theorems.Connectedness
 import TopologyByExample.Theorems.ConnectednessExtremes
 import TopologyByExample.Theorems.CoordinateCardinalities
 import TopologyByExample.Theorems.CountableDispersionSet
+import TopologyByExample.Theorems.CountableSpread
 import TopologyByExample.Theorems.CozeroComplements
 import TopologyByExample.Theorems.CozeroMore
 import TopologyByExample.Theorems.DenseFilterExpansion
@@ -138,6 +140,7 @@ import TopologyByExample.Theorems.Realcompact
 import TopologyByExample.Theorems.RearrangementNumber.Riemann
 import TopologyByExample.Theorems.RegularOpenAlgebra
 import TopologyByExample.Theorems.Separation
+import TopologyByExample.Theorems.SeparationMore
 import TopologyByExample.Theorems.SeparationQuotient
 import TopologyByExample.Theorems.SeparationVariants
 import TopologyByExample.Theorems.SeqCompactProduct
@@ -1237,14 +1240,14 @@ private theorem fact3J4DPILXR5LT : TopologyByExample.HasNontrivialConvergentSequ
 private theorem fact6UDTLPZUTNLE : TopologyByExample.HereditarilyParacompactSpace TopologyByExample.ConnectedEberleinComb.Space := TopologyByExample.ConnectedEberleinComb.hereditarilyParacompactSpace
 private theorem factYY2626KMTCUC : ¬(TopologyByExample.ContainsBetaNat TopologyByExample.ConnectedEberleinComb.Space) :=
   propLogic2LID34P6SCUI _ _ fact6UDTLPZUTNLE (fun _ ↦ «conditional_rule.contains-beta-nat-implies-not-hereditarily-paracompact» (X := (TopologyByExample.ConnectedEberleinComb.Space)))
-private theorem factLPCJHUR5N456 : SigmaCompactSpace TopologyByExample.ConnectedEberleinComb.Space :=
-  propLogic2ONNXVYZFURY _ _ factM57FXZ6FXGKJ (fun _ ↦ «conditional_rule.compact-implies-sigma-compact» (X := (TopologyByExample.ConnectedEberleinComb.Space)))
-private theorem fact7BX4SPDVHMI4 : LindelofSpace TopologyByExample.ConnectedEberleinComb.Space :=
-  propLogicOVQ5B3QYRHE2 _ _ factLPCJHUR5N456 (fun _ ↦ «conditional_rule.sigma-compact-implies-lindelof» (X := (TopologyByExample.ConnectedEberleinComb.Space)))
-private theorem fact3ZUBGRTGI4LJ : ¬(HereditarilyLindelofSpace TopologyByExample.ConnectedEberleinComb.Space) :=
-  propLogicBTI3WTX5LYSO _ _ factOLIYHP7KYUMK (fun _ ↦ «conditional_rule.hereditarily-lindelof-implies-countable-chain-condition» (X := (TopologyByExample.ConnectedEberleinComb.Space)))
+private theorem factU4OCP2QRD2AA : TopologyByExample.CompactTests.KOmega false TopologyByExample.ConnectedEberleinComb.Space :=
+  propLogic2ONNXVYZFURY _ _ factM57FXZ6FXGKJ (fun _ ↦ «conditional_rule.compact-implies-k-omega-1-space» (X := (TopologyByExample.ConnectedEberleinComb.Space)))
+private theorem factMXVZCUMMTRWW : ¬(TopologyByExample.CountableSpread TopologyByExample.ConnectedEberleinComb.Space) :=
+  propLogicBTI3WTX5LYSO _ _ factOLIYHP7KYUMK (fun _ ↦ «conditional_rule.countable-spread-implies-countable-chain-condition» (X := (TopologyByExample.ConnectedEberleinComb.Space)))
+private theorem factNSDAT5WHEVJC : ¬(TopologyByExample.GDeltaSpace TopologyByExample.ConnectedEberleinComb.Space) :=
+  propLogic4UB2S7LKD7V7 _ _ _ factU4OCP2QRD2AA factMXVZCUMMTRWW (fun _ h2 ↦ «conditional_rule.gdelta-space-k-omega-1-space-implies-countable-spread» (X := (TopologyByExample.ConnectedEberleinComb.Space)) (h2 := h2))
 private theorem factXQ7J4CSVJBM5 : ¬(PerfectlyNormalSpace TopologyByExample.ConnectedEberleinComb.Space) :=
-  propLogicHXGCY2TARWSJ _ _ _ fact7BX4SPDVHMI4 fact3ZUBGRTGI4LJ (fun _ _ ↦ «conditional_rule.lindelof-perfectly-normal-implies-hereditarily-lindelof» (X := (TopologyByExample.ConnectedEberleinComb.Space)))
+  propLogicBTI3WTX5LYSO _ _ factNSDAT5WHEVJC (fun _ ↦ «conditional_rule.perfectly-normal-implies-gdelta-space» (X := (TopologyByExample.ConnectedEberleinComb.Space)))
 private theorem factVTODWJI2GJ3B : CompletelyNormalSpace TopologyByExample.ConnectedEberleinComb.Space :=
   propLogicNA4FZDH3CX7X _ _ _ fact6UDTLPZUTNLE factYHCFGEKZOSC5 (fun _ _ ↦ «conditional_rule.hereditarily-paracompact-t2-implies-completely-normal» (X := (TopologyByExample.ConnectedEberleinComb.Space)))
 private theorem factRP6YJDGTQ3ZU : ¬(TopologyByExample.HereditarilySeparableSpace TopologyByExample.ConnectedEberleinComb.Space) :=
@@ -1264,8 +1267,10 @@ private theorem factDTSRNFKGB3E4 : ¬(PreirreducibleSpace TopologyByExample.Conn
   propLogicBTI3WTX5LYSO _ _ factOLIYHP7KYUMK (fun _ ↦ «conditional_rule.hyperconnected-implies-countable-chain-condition» (X := (TopologyByExample.ConnectedEberleinComb.Space)))
 private theorem factEVH6WJNYVS4Z : ¬(ExtremallyDisconnected TopologyByExample.ConnectedEberleinComb.Space) :=
   propLogicYBXLQPAK6EFF _ _ _ factGZ52VVVUREGB factDTSRNFKGB3E4 (fun _ _ ↦ «conditional_rule.extremally-disconnected-connected-implies-hyperconnected» (X := (TopologyByExample.ConnectedEberleinComb.Space)))
+private theorem factXTQY4SVMK4RG : TopologyByExample.FunctionallyHausdorffSpace TopologyByExample.ConnectedEberleinComb.Space :=
+  propLogicNA4FZDH3CX7X _ _ _ factU4OCP2QRD2AA factYHCFGEKZOSC5 (fun h1 _ ↦ «conditional_rule.k-omega-1-space-t2-implies-functionally-hausdorff» (X := (TopologyByExample.ConnectedEberleinComb.Space)) (h1 := h1))
 private theorem factKBPUHSCB67SA : ¬(TopologyByExample.FSpace TopologyByExample.ConnectedEberleinComb.Space) :=
-  propLogicC4LLWLEAFANP _ _ _ _ _ factM57FXZ6FXGKJ factYHCFGEKZOSC5 fact6YMIA35YAZ2H factYY2626KMTCUC (fun _ _ _ h4 ↦ «conditional_rule.f-space-compact-t2-infinite-implies-contains-beta-nat» (X := (TopologyByExample.ConnectedEberleinComb.Space)) (h4 := h4))
+  propLogicNXLAYIACK4BU _ _ _ factXTQY4SVMK4RG fact2MIKWXOKAOSM (fun _ _ ↦ «conditional_rule.functionally-hausdorff-f-space-implies-sequentially-discrete» (X := (TopologyByExample.ConnectedEberleinComb.Space)))
 private theorem fact4KH3RKLCHPEU : TopologyByExample.EberleinCompactSpace TopologyByExample.ConnectedEberleinComb.Space := TopologyByExample.ConnectedEberleinComb.eberleinCompactSpace
 private theorem fact34MEGHSFZEQC : TopologyByExample.CorsonCompactSpace TopologyByExample.ConnectedEberleinComb.Space :=
   propLogicOVQ5B3QYRHE2 _ _ fact4KH3RKLCHPEU (fun _ ↦ «conditional_rule.eberlein-compact-implies-corson-compact» (X := (TopologyByExample.ConnectedEberleinComb.Space)))

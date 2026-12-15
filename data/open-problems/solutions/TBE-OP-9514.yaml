@@ -1,0 +1,20 @@
+problem_id: TBE-OP-9514
+resolution: proved
+date: '2026-12-15'
+contributor: Deklan Webster
+github: deklanw
+agent: Claude Code
+model: Claude Opus 5.5 / GPT-6.3 Astra
+lean_declaration: TopologyByExample.OpenProblems.Solutions.TbeOp9514.curated100Frontier9514
+notes: >-
+  An injection of the countable ordinals into the Cantor set codes each ordinal; a set V of ordinals
+  is open when each y ∈ V has an open set U and a set C with countable closure in the Cantor set,
+  with the code of y in U \ C, such that every z ≤ y whose code lies in U \ C is in V. The countable
+  initial segments are open and cover the space, so it is not Lindelöf; the coding map is
+  continuous, which makes the space anticompact as for the deleted real line; and countable sets of
+  countable ordinals being bounded, every subspace has a countable dense set. The proof uses no
+  hypothesis beyond ZFC. Not claimed as new. GPT-6.3 Astra wrote an unreviewed natural-language
+  resolution; Claude Opus 5.5 formalized it, following Astra's witness, deleting sets with countable
+  closure and with a cleaned-up hereditary separability argument. Separate Claude Opus 5.5 sessions
+  reviewed the Lean.
+points: 10

@@ -21,6 +21,7 @@ public import TopologyByExample.Cardinals.StandardQualitative
 public import TopologyByExample.Cardinals.StandardStoneCofinite
 public import TopologyByExample.Cardinals.StandardStoneHyper
 public import TopologyByExample.Cardinals.StandardStoneSplit
+public import TopologyByExample.ForbiddenTriples.GamesExamples
 public import TopologyByExample.Operators.ClosedExtension
 public import TopologyByExample.Operators.CofinitePoint
 public import TopologyByExample.Operators.CoreDuplicateTransfers
@@ -1744,6 +1745,9 @@ example : (¬(Cardinal.continuum.{0} = Cardinal.aleph 1)) → (Cardinal.mk (Topo
 -- fortissimo-aleph-one: linearly-orderable = true
 example : ∃ o : LinearOrder (TopologyByExample.Fortissimo TopologyByExample.FortissimoCardinalities.AlephOne), @OrderTopology (TopologyByExample.Fortissimo TopologyByExample.FortissimoCardinalities.AlephOne) _ o.toPreorder :=
     TopologyByExample.BlockOrders.fortissimo
+-- fortissimo-aleph-one: strategically-k-rothberger = true
+example : TopologyByExample.CoverGames.Wins .compact .one .history (TopologyByExample.Fortissimo TopologyByExample.FortissimoCardinalities.AlephOne) :=
+    TopologyByExample.ForbiddenTriples.fortissimo_strategic_k
 -- fortissimo-aleph-one: weight-at-most-c = true
 example : TopologyByExample.WeightAtMostContinuum (TopologyByExample.Fortissimo TopologyByExample.FortissimoCardinalities.AlephOne) :=
     TopologyByExample.Fortissimo.weightAtMostContinuum (TopologyByExample.FortissimoCardinalities.alephOne_cardinal.trans_le Cardinal.aleph_one_le_continuum)

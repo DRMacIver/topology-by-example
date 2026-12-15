@@ -1,0 +1,19 @@
+problem_id: TBE-OP-10866
+resolution: proved
+date: '2026-12-15'
+contributor: Deklan Webster
+github: deklanw
+agent: Claude Code
+model: Claude Opus 5.5 / GPT-6.3 Astra
+lean_declaration: TopologyByExample.OpenProblems.Solutions.TbeOp10866.curated100Frontier10866
+notes: >-
+  Fix a maximal almost disjoint family of infinite subsets of ℕ containing the columns of ℕ × ℕ. The
+  points are the natural numbers, a point b_A for each member A, and a point g; the proper closed
+  sets are the finite unions of the sets {b_A} ∪ A together with finite subsets of ℕ. Descending
+  chains of closed sets are finite, so the space is Noetherian; the point closures are distinct and
+  every irreducible closed set has a generic point, so it is sober; and g is in the closure of ℕ,
+  while by maximality no linearly ordered subset of ℕ converges to g, so the space is not radial.
+  The proof uses no hypothesis beyond ZFC. Not claimed as new. GPT-6.3 Astra wrote an unreviewed
+  natural-language resolution; Claude Opus 5.5 formalized it, following Astra's witness. Separate
+  Claude Opus 5.5 sessions reviewed the Lean.
+points: 10
