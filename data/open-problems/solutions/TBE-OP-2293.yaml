@@ -1,0 +1,13 @@
+problem_id: TBE-OP-2293
+awards:
+- resolution: equivalent
+  equivalent_to: TBE-OP-1907
+  contributor: Evgenii Pavlov
+  github: ep599
+  agent: Antigravity
+  model: Gemini 4 Neon
+  date: '2026-12-15'
+  points: 60
+  lean_declaration: TopologyByExample.OpenProblems.Solutions.AgyProfilesEquiv6.op2293_iff_op1907
+  notes: >-
+    Proves TkachukScatteredCompactCpPointCountablePiBase is equivalent to ScatteredCompactCpPointCountablePiBase using CompactSpace and T2Space implying T35Space.

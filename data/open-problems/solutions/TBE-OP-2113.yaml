@@ -1,0 +1,15 @@
+problem_id: TBE-OP-2113
+resolution: literature_resolution
+side: consistent_not
+date: "2026-12-15"
+contributor: Evgenii Pavlov
+github: ep599
+agent: Antigravity
+model: Gemini 4 Neon
+lean_declaration: TopologyByExample.OpenProblems.Solutions.AgySetTheoryWave6A.not_hartVanMillSmallCharUltrafilterNoPPointBelow_of_ch
+forcing_declaration: TopologyByExample.Forcing.chIndependentOfZFC
+points: 30
+notes: >-
+  Half-award consistency resolution under CH (c = aleph_1): no point p in N* has
+  character strictly below c = aleph_1, since a countable neighborhood base at a
+  free ultrafilter is ruled out by diagonalization and even/odd splitting.

@@ -123,12 +123,14 @@ public import TopologyByExample.Theorems.CompactTests
 public import TopologyByExample.Theorems.Compactness
 public import TopologyByExample.Theorems.CompactnessVariants
 public import TopologyByExample.Theorems.CompleteProperties
+public import TopologyByExample.Theorems.CompletelyMetrizableScatteredCard
 public import TopologyByExample.Theorems.CompletelyMetrizableUnion
 public import TopologyByExample.Theorems.Composants
 public import TopologyByExample.Theorems.CompressedRealMetric
 public import TopologyByExample.Theorems.Connectedness
 public import TopologyByExample.Theorems.ConnectednessExtremes
 public import TopologyByExample.Theorems.ContinuumArcs
+public import TopologyByExample.Theorems.ContractibleOrder
 public import TopologyByExample.Theorems.CoreCompactTransfers
 public import TopologyByExample.Theorems.CountableClopenEnvelopes
 public import TopologyByExample.Theorems.CountableClosedMetacompactCover
@@ -211,9 +213,12 @@ public import TopologyByExample.Theorems.InverseApproximationLimit
 public import TopologyByExample.Theorems.KCSquare
 public import TopologyByExample.Theorems.KOmegaSeparation
 public import TopologyByExample.Theorems.Katetov
+public import TopologyByExample.Theorems.LocalBaseBounds
 public import TopologyByExample.Theorems.LocalHomotopy
 public import TopologyByExample.Theorems.LocalOrder
 public import TopologyByExample.Theorems.LocalProperties
+public import TopologyByExample.Theorems.LocallyCompactGroup
+public import TopologyByExample.Theorems.LocallyConnectedOrder
 public import TopologyByExample.Theorems.LocallyOneEuclideanConnected
 public import TopologyByExample.Theorems.LocallyPseudometrizableBaire
 public import TopologyByExample.Theorems.LongCycles
@@ -225,6 +230,7 @@ public import TopologyByExample.Theorems.MultipleOriginArcs
 public import TopologyByExample.Theorems.NagataSmirnov
 public import TopologyByExample.Theorems.Networks
 public import TopologyByExample.Theorems.NoetherianParacompact
+public import TopologyByExample.Theorems.NoetherianWellFiltered
 public import TopologyByExample.Theorems.NormalDimension
 public import TopologyByExample.Theorems.OnePointWithTop
 public import TopologyByExample.Theorems.OpenExtensionArcs
@@ -285,6 +291,7 @@ public import TopologyByExample.Theorems.PseudoProperties
 public import TopologyByExample.Theorems.PunctiformActions
 public import TopologyByExample.Theorems.QuasiSoberCompactOpenBasis
 public import TopologyByExample.Theorems.RadialMore
+public import TopologyByExample.Theorems.RadialSequentiallyDiscrete
 public import TopologyByExample.Theorems.RealEmbeddings
 public import TopologyByExample.Theorems.Realcompact
 public import TopologyByExample.Theorems.RearrangementNumber.Main
@@ -403,6 +410,10 @@ example (X : Type u) [TopologicalSpace X] [TopologyByExample.AbelianHomeomorphis
 example (X : Type u) [TopologicalSpace X] [TopologyByExample.AcyclicSpace X] :
     TopologyByExample.FinitelyGeneratedHomologySpace X :=
     TopologyByExample.CWComplexes.acyclic_finitelyGeneratedHomology
+-- admits-group-structure-sigma-compact-weakly-locally-compact-implies-countable-chain-condition: σ-compact weakly locally compact topological groups satisfy the countable chain condition
+example (X : Type u) [TopologicalSpace X] [TopologyByExample.AdmitsTopologicalGroupStructure X] [SigmaCompactSpace X] [WeaklyLocallyCompactSpace X] :
+    ∀ S : Set (Set X), (∀ s ∈ S, IsOpen s ∧ s.Nonempty) → S.PairwiseDisjoint id → S.Countable :=
+    by obtain ⟨g, hg⟩ := (inferInstance : TopologyByExample.AdmitsTopologicalGroupStructure X).out; exact fun S hSo hSdisj => TopologyByExample.countable_pairwiseDisjoint_open_of_sigmaCompact_locallyCompact_group S hSo hSdisj
 -- alexandroff-duplicate-abelian-homeomorphism-group: Commutativity of the homeomorphism group descends from the Alexandroff duplicate
 example (X : Type u) [TopologicalSpace X] :
     ((TopologyByExample.AbelianHomeomorphismGroup (TopologyByExample.AlexandroffDuplicate X)) → (TopologyByExample.AbelianHomeomorphismGroup X)) :=
@@ -946,6 +957,10 @@ example (X : Type u) [TopologicalSpace X] [TopologicalSpace.IsCompletelyMetrizab
 example (X : Type u) [TopologicalSpace X] [TopologicalSpace.IsCompletelyMetrizableSpace X] :
     TopologicalSpace.MetrizableSpace X :=
     TopologyByExample.metrizableSpace_of_isCompletelyMetrizableSpace
+-- completely-metrizable-not-scattered-implies-not-cardinality-less-than-c: Non-scattered completely metrizable spaces have cardinality at least the continuum
+example (X : Type u) [TopologicalSpace X] [TopologicalSpace.IsCompletelyMetrizableSpace X] (h2 : ¬(TopologyByExample.ScatteredSpace X)) :
+    ¬(Cardinal.mk X < Cardinal.continuum) :=
+    not_lt.mpr (TopologyByExample.continuum_le_cardinal_of_completelyMetrizable_not_scattered h2)
 -- completely-regular-countable-chain-condition-implies-cozero-complemented: Completely regular spaces satisfying the countable chain condition are cozero complemented
 example (X : Type u) [TopologicalSpace X] [CompletelyRegularSpace X] (h2 : ∀ S : Set (Set X), (∀ s ∈ S, IsOpen s ∧ s.Nonempty) → S.PairwiseDisjoint id → S.Countable) :
     TopologyByExample.CozeroComplementedSpace X :=
@@ -1041,6 +1056,10 @@ example (X : Type u) [TopologicalSpace X] [ContractibleSpace X] :
 example (X : Type u) [TopologicalSpace X] [ContractibleSpace X] :
     TopologyByExample.LocalHomotopy.WeakLocalContractible (X) :=
     TopologyByExample.LocalHomotopy.weak_of_contractible
+-- contractible-linearly-orderable-implies-sigma-compact: Contractible linearly orderable spaces are σ-compact
+example (X : Type u) [TopologicalSpace X] [ContractibleSpace X] (h2 : ∃ o : LinearOrder X, @OrderTopology X _ o.toPreorder) :
+    SigmaCompactSpace X :=
+    by obtain ⟨o, h⟩ := h2; have : OrderTopology X := h; exact TopologyByExample.sigmaCompactSpace_of_contractibleSpace_orderTopology
 -- convex-set-path-connected: Two points of a convex set are joined by a path inside it
 noncomputable example := @TopologyByExample.joinedIn_of_convex
 assert_standard_axioms TopologyByExample.joinedIn_of_convex
@@ -1919,6 +1938,14 @@ example (X : Type u) [TopologicalSpace X] [LocallyConnectedSpace X] [TopologyByE
 example (X : Type u) [TopologicalSpace X] [LocallyConnectedSpace X] :
     TopologyByExample.LocalHomotopy.OpenComponents (X) :=
     TopologyByExample.LocalHomotopy.components_of_local
+-- locally-connected-linearly-orderable-implies-locally-compact: Locally connected linearly orderable spaces are locally compact
+example (X : Type u) [TopologicalSpace X] [LocallyConnectedSpace X] (h2 : ∃ o : LinearOrder X, @OrderTopology X _ o.toPreorder) :
+    LocallyCompactSpace X :=
+    by obtain ⟨o, h⟩ := h2; have : OrderTopology X := h; exact TopologyByExample.locallyCompactSpace_of_locallyConnectedSpace_orderTopology
+-- locally-connected-zero-dimensional-implies-sigma-locally-finite-base: Locally connected zero-dimensional spaces have a σ-locally finite base
+example (X : Type u) [TopologicalSpace X] [LocallyConnectedSpace X] [ZeroDimensionalSpace X] :
+    TopologyByExample.SigmaLocallyFiniteBase X :=
+    TopologyByExample.LocalBaseBounds.sigmaLocallyFiniteBase
 -- locally-connected-zero-dimensional-lindelof-implies-second-countable: Locally connected zero-dimensional Lindelöf spaces are second countable
 example (X : Type u) [TopologicalSpace X] [LocallyConnectedSpace X] [ZeroDimensionalSpace X] [LindelofSpace X] :
     SecondCountableTopology X :=
@@ -2048,6 +2075,10 @@ example (X : Type u) [TopologicalSpace X] [TopologicalSpace.NoetherianSpace X] :
 example (X : Type u) [TopologicalSpace X] [TopologicalSpace.NoetherianSpace X] :
     TopologyByExample.CoherentSpace X :=
     TopologyByExample.coherentSpace_of_noetherianSpace
+-- noetherian-quasi-sober-implies-separable: Noetherian quasi-sober spaces are separable
+example (X : Type u) [TopologicalSpace X] [TopologicalSpace.NoetherianSpace X] [QuasiSober X] :
+    TopologicalSpace.SeparableSpace X :=
+    TopologyByExample.noetherian_quasiSober_separable
 -- noetherian-sober-first-countable-implies-countable: Noetherian sober first-countable spaces are countable
 example (X : Type u) [TopologicalSpace X] [TopologicalSpace.NoetherianSpace X] [TopologyByExample.SoberSpace X] [FirstCountableTopology X] :
     Countable X :=
@@ -2369,6 +2400,10 @@ example (X : Type u) [TopologicalSpace X] [TopologyByExample.PathPreconnectedSpa
 example (X : Type u) [TopologicalSpace X] [TopologyByExample.PathPreconnectedSpace X] [TopologyByExample.AdmitsHSpaceStructure X] :
     TopologyByExample.AbelianFundamentalGroupSpace X :=
     TopologyByExample.CWComplexes.pathPreconnected_admitsHSpaceStructure_abelianFundamentalGroup
+-- path-connected-linearly-orderable-implies-first-countable: Path connected linearly orderable spaces are first countable
+example (X : Type u) [TopologicalSpace X] [TopologyByExample.PathPreconnectedSpace X] (h2 : ∃ o : LinearOrder X, @OrderTopology X _ o.toPreorder) :
+    FirstCountableTopology X :=
+    by obtain ⟨o, h⟩ := h2; have : OrderTopology X := h; exact TopologyByExample.firstCountableTopology_of_pathPreconnected_orderTopology
 -- pathless-cone-compact: Uniform cones with lexicographic height and compactness
 example (X : Type u) [TopologicalSpace X] :
     (CompactSpace (TopologyByExample.PathlessCone X)) ↔ (CompactSpace X) :=
@@ -2814,6 +2849,10 @@ example (X : Type u) [TopologicalSpace X] [TopologyByExample.RadialSpace X] [Com
 example (X : Type u) [TopologicalSpace X] [TopologyByExample.RadialSpace X] [TopologyByExample.CountablyTightSpace X] :
     FrechetUrysohnSpace X :=
     TopologyByExample.CompactHausdorff.radial_countablyTight_frechetUrysohn
+-- radial-sequentially-discrete-implies-countable-dense-homogeneous: Radial sequentially discrete spaces are countable dense homogeneous
+example (X : Type u) [TopologicalSpace X] [TopologyByExample.RadialSpace X] [TopologyByExample.SequentiallyDiscreteSpace X] :
+    TopologyByExample.CountableDenseHomogeneousSpace X :=
+    TopologyByExample.radial_sequentiallyDiscrete_countableDenseHomogeneous
 -- rationally-acyclic-implies-not-euler-characteristic-zero: Rationally acyclic spaces do not have Euler characteristic zero
 example (X : Type u) [TopologicalSpace X] [TopologyByExample.RationallyAcyclicSpace X] :
     ¬(TopologyByExample.EulerCharacteristicZeroSpace X) :=
@@ -3039,6 +3078,10 @@ example (X : Type u) [TopologicalSpace X] [TopologyByExample.RadialMore.SigmaCon
 example (X : Type u) [TopologicalSpace X] (h1 : SigmaCompactSpace X ∧ WeaklyLocallyCompactSpace X) :
     WeaklyLocallyCompactSpace X :=
     TopologyByExample.weaklyLocallyCompactSpace_of_sigmaLocallyCompact h1
+-- sigma-locally-finite-base-ultraconnected-implies-second-countable: Ultraconnected spaces with a σ-locally finite base are second countable
+example (X : Type u) [TopologicalSpace X] [TopologyByExample.SigmaLocallyFiniteBase X] [TopologyByExample.UltraconnectedSpace X] :
+    SecondCountableTopology X :=
+    TopologyByExample.LocalBaseBounds.secondCountable
 -- sigma-locally-finite-k-network-implies-sigma-locally-finite-network: A σ-locally finite $k$-network is a σ-locally finite network
 example (X : Type u) [TopologicalSpace X] [TopologyByExample.SigmaLocallyFiniteKNetwork X] :
     TopologyByExample.SigmaLocallyFiniteNetwork X :=
