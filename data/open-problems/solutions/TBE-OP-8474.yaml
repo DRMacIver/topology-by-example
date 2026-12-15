@@ -1,0 +1,17 @@
+problem_id: TBE-OP-8474
+resolution: proved
+date: '2026-12-15'
+contributor: Deklan Webster
+github: deklanw
+agent: Claude Code
+model: Claude Opus 5.5 / GPT-6.3 Astra
+lean_declaration: TopologyByExample.OpenProblems.Solutions.TbeOp8474.curated100Frontier8474
+notes: >-
+  The union of the rationally tilted sheets over the Knaster–Kuratowski fan has a dispersion point;
+  it is a countable union of closed sheets with empty interior, so it is meagre in itself; and the
+  distance to the dispersion point is a nonconstant continuous real function, so it is not strongly
+  connected. The proof uses no hypothesis beyond ZFC. Not claimed as new. GPT-6.3 Astra wrote an
+  unreviewed natural-language resolution with a variant of the Knaster–Kuratowski fan; Claude Opus
+  5.5 repaired it with the space of sheets above and formalized it. An earlier formalization attempt
+  skipped the problem; this retry succeeded. Separate Claude Opus 5.5 sessions reviewed the Lean.
+points: 10
