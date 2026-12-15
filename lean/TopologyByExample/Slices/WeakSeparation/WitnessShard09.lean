@@ -61,6 +61,8 @@ import TopologyByExample.Theorems.CompactAbelian.ProductChars
 public import TopologyByExample.Theorems.CompactHausdorffProperties
 import TopologyByExample.Theorems.CompactPathlessCone
 import TopologyByExample.Theorems.CompactnessVariants
+import TopologyByExample.Theorems.CompletelyNormalCoherent
+import TopologyByExample.Theorems.ConeIntegers
 import TopologyByExample.Theorems.Connectedness
 import TopologyByExample.Theorems.ConnectednessExtremes
 import TopologyByExample.Theorems.CountableDispersionSet
@@ -80,6 +82,7 @@ import TopologyByExample.Theorems.DowkerAlephTwo.Ordinals
 import TopologyByExample.Theorems.DowkerAlephTwo.Topology
 import TopologyByExample.Theorems.Effros
 import TopologyByExample.Theorems.ExcludedPointTopologies
+import TopologyByExample.Theorems.ExtremallyDisconnectedOrder
 import TopologyByExample.Theorems.FamilyMainClosures
 import TopologyByExample.Theorems.FilterAttachment
 import TopologyByExample.Theorems.FortSpaces
@@ -110,6 +113,7 @@ import TopologyByExample.Theorems.Morita.ChibaPrzymusinskiRudin.BingSpace
 import TopologyByExample.Theorems.Morita.MichaelType
 import TopologyByExample.Theorems.OnePointWithTop
 import TopologyByExample.Theorems.OpenNatExtension
+import TopologyByExample.Theorems.OrderCountablyMetacompact
 import TopologyByExample.Theorems.PSpaces
 import TopologyByExample.Theorems.PSpacesPermanence
 import TopologyByExample.Theorems.Paracompactness
@@ -135,6 +139,7 @@ import TopologyByExample.Theorems.SigmaDiscreteBase
 import TopologyByExample.Theorems.SigmaLocallyFiniteBase
 import TopologyByExample.Theorems.SingularHomologyMayerVietoris
 import TopologyByExample.Theorems.SlitCompletion
+import TopologyByExample.Theorems.SmallCardinalityLargeWeight
 public import TopologyByExample.Theorems.SmallClasses
 import TopologyByExample.Theorems.StationaryGraphTail
 import TopologyByExample.Theorems.StationaryGraphTopology
@@ -450,22 +455,26 @@ private theorem factIADFNA4ZUQU5 : ¬(CountablyCompactSpace (spU65CBXRJ4N65)) :=
   propLogic6X4LPGK4BAIJ _ _ _ fact4MLMLQG7GJDV («conditional_rule.sum-countably-compact» (X := (TopologyByExample.CocountableTopology ℝ)) (Y := (Ultrafilter ℕ)))
 private theorem factRONXHIBWZ2L3 : ¬(TopologyByExample.AnticompactSpace (spU65CBXRJ4N65)) :=
   propLogicFV2LFWBCLOWO _ _ _ Shared01.factCPQ72SXFAZY2 («conditional_rule.sum-anticompact» (X := (TopologyByExample.CocountableTopology ℝ)) (Y := (Ultrafilter ℕ)))
-private theorem factMZCSB2DRZJTY : TopologyByExample.WellFilteredSpace (TopologyByExample.CocountableTopology ℝ) :=
-  propLogic2ONNXVYZFURY _ _ factS2ZYD3JQYMCW (fun _ ↦ «conditional_rule.anticompact-implies-well-filtered» (X := (TopologyByExample.CocountableTopology ℝ)))
-private theorem factVJNTBZ3P3KTQ : TopologyByExample.CoherentSpace (TopologyByExample.CocountableTopology ℝ) :=
-  propLogic2ONNXVYZFURY _ _ factS2ZYD3JQYMCW (fun _ ↦ «conditional_rule.anticompact-implies-coherent» (X := (TopologyByExample.CocountableTopology ℝ)))
+private theorem factVGEHWAY5Z7LA : LindelofSpace (TopologyByExample.CocountableTopology ℝ) :=
+  (by
+    let X := ℝ
+    exact (TopologyByExample.CocountableTopology.lindelofSpace))
+private theorem factKMHKCSVCZNM5 : ¬(TopologyByExample.CoreCompactSpace (TopologyByExample.CocountableTopology ℝ)) :=
+  propLogicPO62FX7M2V75 _ _ _ factVGEHWAY5Z7LA factGCGCAKY2SAHU (fun _ _ ↦ «conditional_rule.core-compact-lindelof-implies-sigma-relatively-compact» (X := (TopologyByExample.CocountableTopology ℝ)))
 private theorem factUCCCVOKGH3GO : ¬(LocallyCompactSpace (TopologyByExample.CocountableTopology ℝ)) :=
-  propLogic6HZANLTP7APJ _ _ _ _ _ factSLNXFEIEW5TO factMZCSB2DRZJTY factVJNTBZ3P3KTQ fact5UOXRVU5EYUJ (fun _ _ _ _ ↦ «conditional_rule.t1-well-filtered-coherent-locally-compact-implies-t2» (X := (TopologyByExample.CocountableTopology ℝ)))
+  propLogicBTI3WTX5LYSO _ _ factKMHKCSVCZNM5 (fun _ ↦ «conditional_rule.locally-compact-implies-core-compact» (X := (TopologyByExample.CocountableTopology ℝ)))
 private theorem factRWHE7J73UOPW : ¬(LocallyCompactSpace (spU65CBXRJ4N65)) :=
   propLogic6X4LPGK4BAIJ _ _ _ factUCCCVOKGH3GO («conditional_rule.sum-locally-compact» (X := (TopologyByExample.CocountableTopology ℝ)) (Y := (Ultrafilter ℕ)))
+private theorem factVJNTBZ3P3KTQ : TopologyByExample.CoherentSpace (TopologyByExample.CocountableTopology ℝ) :=
+  propLogic2ONNXVYZFURY _ _ factS2ZYD3JQYMCW (fun _ ↦ «conditional_rule.anticompact-implies-coherent» (X := (TopologyByExample.CocountableTopology ℝ)))
 private theorem factBR6CCZXE3YNR : TopologyByExample.CoherentSpace (spU65CBXRJ4N65) :=
   propLogicEZ2KJRZJYXM4 _ _ _ factVJNTBZ3P3KTQ Shared01.fact625UULXUUVFE («conditional_rule.sum-coherent» (X := (TopologyByExample.CocountableTopology ℝ)) (Y := (Ultrafilter ℕ)))
 private theorem factSVZUFPVECQCQ : ¬(TopologyByExample.CountablyTightSpace (TopologyByExample.CocountableTopology ℝ)) :=
-  have h227 : Uncountable ℝ := TopologyByExample.CocountableReal.uncountable
-  let : Uncountable ℝ := h227
+  have h228 : Uncountable ℝ := TopologyByExample.CocountableReal.uncountable
+  let : Uncountable ℝ := h228
   (by
     let X := ℝ
-    let h_uncountable := h227
+    let h_uncountable := h228
     exact (TopologyByExample.FamilyMainClosures.cocountable_not_countablyTightSpace))
 private theorem factTNO4H6BDXV4U : ¬(SequentialSpace (TopologyByExample.CocountableTopology ℝ)) :=
   propLogicBTI3WTX5LYSO _ _ factSVZUFPVECQCQ (fun _ ↦ «conditional_rule.sequential-implies-countable-tightness» (X := (TopologyByExample.CocountableTopology ℝ)))

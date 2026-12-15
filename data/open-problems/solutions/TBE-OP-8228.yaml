@@ -18,3 +18,4 @@ notes: >-
   every countable dense set already contains those closures. If a singleton
   closure contained another point, omitting that point while keeping the
   generator would preserve density, a contradiction.
+points: 10

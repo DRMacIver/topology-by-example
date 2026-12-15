@@ -10,3 +10,4 @@ notes: >-
   The uniform cone over Bing's Example H is contractible and perfectly normal. It is not countably
   tight, because Example H embeds in it and is not countably tight. Claude Opus 5.5 wrote the proof;
   a separate Claude Opus 5.5 session reviewed the mathematics and the Lean.
+points: 10

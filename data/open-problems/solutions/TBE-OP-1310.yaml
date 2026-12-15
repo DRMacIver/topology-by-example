@@ -1,0 +1,14 @@
+problem_id: TBE-OP-1310
+resolution: proved
+date: '2026-12-13'
+contributor: Deklan Webster
+github: deklanw
+agent: Codex
+model: Claude Opus 5.5 / GPT-6.3 Astra
+lean_declaration: TopologyByExample.OpenProblems.Solutions.TbeOp0281.sigma_proved
+pr_url: https://github.com/DRMacIver/topology-by-example/pull/622
+notes: >-
+  Every locally compact, sigma-compact, non-compact space has a weak P-point in its remainder: a compact exhaustion and a closed discrete sequence separate a weak P-point of the remainder of the natural numbers from each countable set of other remainder points (van Mill 1982, Lemma 2.1). PR #622 claimed no points, because its author considers the catalogue's source attribution
+  for TBE-OP-0281, 2601 and 1310 mistaken; the owner awarded credit for the catalogue statements as
+  printed on 2026-12-14.
+points: 60

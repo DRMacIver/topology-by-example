@@ -11,3 +11,4 @@ notes: >-
   functions separating the space from each of those sets. The resulting map to the Hilbert cube has
   no fiber meeting both the space and its remainder. Its restriction is perfect onto its image, so
   the comparison in TBE-OP-1162 applies. Claude Opus 5.5 reviewed the Lean proof.
+points: 60

@@ -15,3 +15,4 @@ notes: >
   sigma-compact locally compact topological group whose left Haar measure assigns positive measure
   to every nonempty open set and finite measure to each compact piece of a countable compact cover.
   Reusable theorem in `TopologyByExample.Theorems.LocallyCompactGroup`.
+points: 10

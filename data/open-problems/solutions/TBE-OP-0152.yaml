@@ -15,3 +15,5 @@ notes: >-
   T1) hereditarily Lindelöf subspace of 2^{ω₁} that is not a D-space, paired
   with the library's certified consistency of CH (Forcing.chIndependentOfZFC).
   Not claimed as new.
+side: consistent_not
+points: 90

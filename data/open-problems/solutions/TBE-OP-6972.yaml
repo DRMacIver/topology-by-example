@@ -9,3 +9,4 @@ lean_declaration: TopologyByExample.OpenProblems.Solutions.TbeOp6700.Lists.op697
 notes: >-
   Use the countable list space of TBE-OP-6700. It is second countable and T₁, the empty list is
   a dispersion point and the shift has no fixed point.
+points: 60

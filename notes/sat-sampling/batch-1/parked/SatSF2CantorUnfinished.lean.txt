@@ -1,0 +1,305 @@
+/-
+Copyright (c) 2026 David R. MacIver. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: David R. MacIver
+-/
+module
+
+public import Mathlib.Analysis.SpecificLimits.Basic
+public import Mathlib.Analysis.Normed.Group.FunctionSeries
+public import Mathlib.Topology.Order.IntermediateValue
+
+/-!
+# The Cantor function
+
+`TopologyByExample.CantorStaircase.cantorFun : ℝ → ℝ` is the Cantor function, extended by `0` on
+`(-∞, 0]` and by `1` on `[1, ∞)`. It is the uniform limit of the iterates of the operator
+`step f t = f (3 t) / 2` for `t ≤ 1/3`, `1/2` for `t ∈ [1/3, 2/3]` and `(1 + f (3 t - 2)) / 2`
+for `t ≥ 2/3`, started at the clamp of the identity.
+
+We prove that it is continuous, monotone, equal to `0` and `1` outside `(0, 1)`, equal to `1/2` on
+`[1/3, 2/3]`, satisfies the two self-similarity equations, and that the open set
+`cantorLocallyConstant` of points near which it is constant is dense.
+
+This file was written by Claude (Anthropic's AI model) working under the direction of David R.
+MacIver, who reviews it and is responsible for it.
+-/
+
+@[expose] public section
+
+open Set Filter Topology
+
+namespace TopologyByExample
+
+namespace CantorStaircase
+
+/-- One step of the self-similar iteration defining the Cantor function. -/
+noncomputable def step (f : ℝ → ℝ) (t : ℝ) : ℝ :=
+  if t ≤ 1 / 3 then f (3 * t) / 2 else if t ≤ 2 / 3 then 1 / 2 else (1 + f (3 * t - 2)) / 2
+
+/-- The iterates, started at the clamp of the identity to `[0, 1]`. -/
+noncomputable def approx : ℕ → ℝ → ℝ
+  | 0 => fun t ↦ max 0 (min t 1)
+  | n + 1 => step (approx n)
+
+/-- The conditions preserved by `step`. -/
+structure Good (f : ℝ → ℝ) : Prop where
+  /-- `f` is continuous. -/
+  cont : Continuous f
+  /-- `f` is monotone. -/
+  mono : Monotone f
+  /-- `f` vanishes on `(-∞, 0]`. -/
+  zero : ∀ t ≤ 0, f t = 0
+  /-- `f` is `1` on `[1, ∞)`. -/
+  one : ∀ t, 1 ≤ t → f t = 1
+
+theorem Good.nonneg {f : ℝ → ℝ} (h : Good f) (t : ℝ) : 0 ≤ f t := by
+  have := h.mono (min_le_left t 0)
+  rw [h.zero _ (min_le_right t 0)] at this
+  exact this
+
+theorem Good.le_one {f : ℝ → ℝ} (h : Good f) (t : ℝ) : f t ≤ 1 := by
+  have := h.mono (le_max_left t 1)
+  rw [h.one _ (le_max_right t 1)] at this
+  exact this
+
+theorem Good.step {f : ℝ → ℝ} (h : Good f) : Good (step f) := by
+  have h0 := h.zero 0 le_rfl
+  have h1 := h.one 1 le_rfl
+  refine ⟨?_, ?_, ?_, ?_⟩
+  · have hg2 : Continuous fun t : ℝ ↦
+        if t ≤ 2 / 3 then (1 / 2 : ℝ) else (1 + f (3 * t - 2)) / 2 := by
+      refine Continuous.if_le continuous_const ?_ continuous_id continuous_const ?_
+      · exact (continuous_const.add (h.cont.comp (by fun_prop))).div_const 2
+      · intro x hx
+        have : x = 2 / 3 := hx
+        subst this
+        norm_num [h0]
+    unfold CantorStaircase.step
+    refine Continuous.if_le ((h.cont.comp (by fun_prop)).div_const 2) hg2 continuous_id
+      continuous_const ?_
+    intro x hx
+    have : x = 1 / 3 := hx
+    subst this
+    norm_num [h1]
+  · intro a b hab
+    unfold CantorStaircase.step
+    have m1 : f (3 * a) ≤ f (3 * b) := h.mono (by linarith)
+    have m2 : f (3 * a - 2) ≤ f (3 * b - 2) := h.mono (by linarith)
+    have a1 := h.le_one (3 * a)
+    have a2 := h.nonneg (3 * b - 2)
+    have a3 := h.nonneg (3 * a - 2)
+    have a4 := h.le_one (3 * b)
+    split_ifs <;> linarith
+  · intro t ht
+    have h3 : t ≤ 1 / 3 := by linarith
+    simp only [CantorStaircase.step, h3, ↓reduceIte, h.zero (3 * t) (by linarith)]
+    norm_num
+  · intro t ht
+    have h3 : ¬ t ≤ 1 / 3 := by linarith
+    have h4 : ¬ t ≤ 2 / 3 := by linarith
+    simp only [CantorStaircase.step, h3, h4, ↓reduceIte, h.one (3 * t - 2) (by linarith)]
+    norm_num
+
+theorem good_approx (n : ℕ) : Good (approx n) := by
+  induction n with
+  | zero =>
+    refine ⟨?_, ?_, ?_, ?_⟩
+    · exact continuous_const.max (continuous_id.min continuous_const)
+    · intro a b hab
+      exact max_le_max le_rfl (min_le_min hab le_rfl)
+    · intro t ht
+      simp [approx, ht]
+    · intro t ht
+      simp [approx, ht]
+  | succ n ih => exact ih.step
+
+theorem step_sub_le {f g : ℝ → ℝ} {δ : ℝ} (h : ∀ s, |f s - g s| ≤ δ) (t : ℝ) :
+    |step f t - step g t| ≤ δ / 2 := by
+  unfold CantorStaircase.step
+  have h1 := abs_le.1 (h (3 * t))
+  have h2 := abs_le.1 (h (3 * t - 2))
+  rw [abs_le]
+  split_ifs <;> constructor <;> linarith [h1.1, h1.2, h2.1, h2.2]
+
+theorem approx_sub_le (n : ℕ) (t : ℝ) : |approx (n + 1) t - approx n t| ≤ (1 / 2) ^ n := by
+  induction n generalizing t with
+  | zero =>
+    have h0 := good_approx 0
+    have h1 := good_approx 1
+    rw [abs_le]
+    have := h0.nonneg t; have := h0.le_one t; have := h1.nonneg t; have := h1.le_one t
+    constructor <;> simp <;> linarith
+  | succ n ih =>
+    have := step_sub_le (f := approx (n + 1)) (g := approx n) ih t
+    simpa [approx, pow_succ, mul_comm, div_eq_mul_inv] using this
+
+theorem summable_approx_sub (t : ℝ) : Summable fun n ↦ approx (n + 1) t - approx n t :=
+  Summable.of_norm_bounded (summable_geometric_of_lt_one (by norm_num) (by norm_num))
+    fun n ↦ approx_sub_le n t
+
+/-- The Cantor function. -/
+noncomputable def cantorFun (t : ℝ) : ℝ := approx 0 t + ∑' n, (approx (n + 1) t - approx n t)
+
+theorem continuous_cantorFun : Continuous cantorFun := by
+  have h0 : Continuous (approx 0) := (good_approx 0).cont
+  have : Continuous fun t ↦ ∑' n, (approx (n + 1) t - approx n t) :=
+    continuous_tsum (fun n ↦ ((good_approx (n + 1)).cont.sub (good_approx n).cont))
+      (summable_geometric_of_lt_one (by norm_num) (by norm_num : (1 / 2 : ℝ) < 1))
+      fun n t ↦ by simpa using approx_sub_le n t
+  exact h0.add this
+
+theorem tendsto_approx (t : ℝ) : Tendsto (fun n ↦ approx n t) atTop (𝓝 (cantorFun t)) := by
+  have h := (summable_approx_sub t).hasSum.tendsto_sum_nat
+  have h2 := h.const_add (approx 0 t)
+  refine h2.congr fun n ↦ ?_
+  rw [Finset.sum_range_sub (fun i ↦ approx i t)]
+  ring
+
+theorem cantorFun_monotone : Monotone cantorFun := by
+  intro a b hab
+  exact le_of_tendsto_of_tendsto' (tendsto_approx a) (tendsto_approx b)
+    fun n ↦ (good_approx n).mono hab
+
+theorem cantorFun_eq_zero {t : ℝ} (ht : t ≤ 0) : cantorFun t = 0 :=
+  tendsto_nhds_unique (tendsto_approx t)
+    (tendsto_const_nhds.congr fun n ↦ ((good_approx n).zero t ht).symm)
+
+theorem cantorFun_eq_one {t : ℝ} (ht : 1 ≤ t) : cantorFun t = 1 :=
+  tendsto_nhds_unique (tendsto_approx t)
+    (tendsto_const_nhds.congr fun n ↦ ((good_approx n).one t ht).symm)
+
+theorem cantorFun_step (t : ℝ) : cantorFun t = step cantorFun t := by
+  have h1 : Tendsto (fun n ↦ approx (n + 1) t) atTop (𝓝 (cantorFun t)) :=
+    (tendsto_approx t).comp (tendsto_add_atTop_nat 1)
+  have h2 : Tendsto (fun n ↦ approx (n + 1) t) atTop (𝓝 (step cantorFun t)) := by
+    simp only [approx, step]
+    split_ifs
+    · exact (tendsto_approx _).div_const 2
+    · exact tendsto_const_nhds
+    · exact ((tendsto_approx _).const_add 1).div_const 2
+  exact tendsto_nhds_unique h1 h2
+
+theorem cantorFun_of_le_third {t : ℝ} (ht : t ≤ 1 / 3) : cantorFun t = cantorFun (3 * t) / 2 := by
+  conv_lhs => rw [cantorFun_step t]
+  simp only [step, ht, ↓reduceIte]
+
+theorem cantorFun_of_two_thirds_lt {t : ℝ} (ht : 2 / 3 < t) :
+    cantorFun t = (1 + cantorFun (3 * t - 2)) / 2 := by
+  have h3 : ¬ t ≤ 1 / 3 := by linarith
+  have h4 : ¬ t ≤ 2 / 3 := by linarith
+  conv_lhs => rw [cantorFun_step t]
+  simp only [step, h3, h4, ↓reduceIte]
+
+theorem cantorFun_of_mem_Icc {t : ℝ} (ht : t ∈ Icc (1 / 3 : ℝ) (2 / 3)) : cantorFun t = 1 / 2 := by
+  rcases eq_or_lt_of_le ht.1 with h | h
+  · rw [← h, cantorFun_of_le_third (by norm_num)]
+    norm_num [cantorFun_eq_one]
+  · have h3 : ¬ t ≤ 1 / 3 := by linarith
+    conv_lhs => rw [cantorFun_step t]
+    simp only [step, h3, ht.2, ↓reduceIte]
+
+/-- The points near which the Cantor function is constant. -/
+def locConst : Set ℝ :=
+  {t | ∃ a b, a < t ∧ t < b ∧ ∀ s ∈ Ioo a b, cantorFun s = cantorFun t}
+
+theorem isOpen_locConst : IsOpen locConst := by
+  refine isOpen_iff_forall_mem_open.2 fun t ⟨a, b, hat, htb, h⟩ ↦ ⟨Ioo a b, ?_, isOpen_Ioo, hat, htb⟩
+  intro t' ht'
+  exact ⟨a, b, ht'.1, ht'.2, fun s hs ↦ (h s hs).trans (h t' ht').symm⟩
+
+private theorem dense_aux (n : ℕ) :
+    ∀ u v : ℝ, (1 / 3) ^ n < v - u → ∃ t ∈ Ioo u v, t ∈ locConst := by
+  induction n with
+  | zero =>
+    intro u v huv
+    simp only [pow_zero] at huv
+    by_cases hu : u < 0
+    · refine ⟨(u + min v 0) / 2, ⟨?_, ?_⟩, ?_⟩
+      · have : u < min v 0 := lt_min (by linarith) hu
+        linarith
+      · have := min_le_left v 0; have : u < min v 0 := lt_min (by linarith) hu; linarith
+      · have : u < min v 0 := lt_min (by linarith) hu
+        have h0 := min_le_right v 0
+        refine ⟨(u + min v 0) / 2 - 1, 0, by linarith, by linarith, fun s hs ↦ ?_⟩
+        rw [cantorFun_eq_zero hs.2.le, cantorFun_eq_zero (by linarith)]
+    · have hv : 1 < v := by linarith [not_lt.1 hu]
+      have : max u 1 < v := max_lt (by linarith) hv
+      refine ⟨(max u 1 + v) / 2, ⟨?_, ?_⟩, ?_⟩
+      · linarith [le_max_left u 1]
+      · linarith
+      · have h1 := le_max_right u 1
+        refine ⟨1, (max u 1 + v) / 2 + 1, by linarith, by linarith, fun s hs ↦ ?_⟩
+        rw [cantorFun_eq_one hs.1.le, cantorFun_eq_one (by linarith)]
+  | succ n ih =>
+    intro u v huv
+    have hpow : (1 / 3 : ℝ) ^ (n + 1) = (1 / 3) ^ n / 3 := by ring
+    by_cases hu : u < 0
+    · have : u < min v 0 := lt_min (by rw [pow_succ] at huv; nlinarith [pow_pos (by norm_num : (0:ℝ) < 1/3) n]) hu
+      have h0 := min_le_right v 0
+      have h1 := min_le_left v 0
+      refine ⟨(u + min v 0) / 2, ⟨by linarith, by linarith⟩, ?_⟩
+      refine ⟨(u + min v 0) / 2 - 1, 0, by linarith, by linarith, fun s hs ↦ ?_⟩
+      rw [cantorFun_eq_zero hs.2.le, cantorFun_eq_zero (by linarith)]
+    by_cases hv : 1 < v
+    · have : max u 1 < v := max_lt (by linarith [pow_pos (by norm_num : (0:ℝ) < 1/3) (n + 1)]) hv
+      have h1 := le_max_right u 1
+      have h2 := le_max_left u 1
+      refine ⟨(max u 1 + v) / 2, ⟨by linarith, by linarith⟩, ?_⟩
+      refine ⟨1, (max u 1 + v) / 2 + 1, by linarith, by linarith, fun s hs ↦ ?_⟩
+      rw [cantorFun_eq_one hs.1.le, cantorFun_eq_one (by linarith)]
+    push Not at hu hv
+    by_cases hm : u < 2 / 3 ∧ 1 / 3 < v
+    · obtain ⟨hm1, hm2⟩ := hm
+      have hlt : max u (1 / 3) < min v (2 / 3) :=
+        max_lt_iff.2 ⟨lt_min (by linarith [pow_pos (by norm_num : (0:ℝ) < 1/3) (n + 1)]) hm1,
+          lt_min hm2 (by norm_num)⟩
+      have a1 := le_max_left u (1 / 3)
+      have a2 := le_max_right u (1 / 3)
+      have a3 := min_le_left v (2 / 3)
+      have a4 := min_le_right v (2 / 3)
+      refine ⟨(max u (1 / 3) + min v (2 / 3)) / 2, ⟨by linarith, by linarith⟩, ?_⟩
+      refine ⟨1 / 3, 2 / 3, by linarith, by linarith, fun s hs ↦ ?_⟩
+      rw [cantorFun_of_mem_Icc ⟨hs.1.le, hs.2.le⟩, cantorFun_of_mem_Icc ⟨by linarith, by linarith⟩]
+    · rw [not_and_or] at hm
+      push Not at hm
+      rcases hm with hm | hm
+      · -- `2/3 ≤ u`
+        have hlen : (1 / 3 : ℝ) ^ n < (3 * v - 2) - (3 * u - 2) := by
+          have : (1 / 3 : ℝ) ^ (n + 1) = (1 / 3) ^ n / 3 := hpow
+          linarith
+        obtain ⟨t', ht', a', b', ha', hb', h'⟩ := ih (3 * u - 2) (3 * v - 2) hlen
+        refine ⟨(t' + 2) / 3, ⟨by linarith [ht'.1], by linarith [ht'.2]⟩, ?_⟩
+        refine ⟨max ((a' + 2) / 3) (2 / 3), (b' + 2) / 3, ?_, by linarith, fun s hs ↦ ?_⟩
+        · exact max_lt (by linarith) (by linarith [ht'.1])
+        · have h23 : 2 / 3 < s := lt_of_le_of_lt (le_max_right _ _) hs.1
+          have hmem : 3 * s - 2 ∈ Ioo a' b' :=
+            ⟨by linarith [le_max_left ((a' + 2) / 3) (2 / 3), hs.1], by linarith [hs.2]⟩
+          have e1 := cantorFun_of_two_thirds_lt h23
+          have e2 := cantorFun_of_two_thirds_lt (t := (t' + 2) / 3) (by linarith [ht'.1])
+          rw [show 3 * ((t' + 2) / 3) - 2 = t' by ring] at e2
+          rw [e1, e2, h' _ hmem]
+      · -- `v ≤ 1/3`
+        have hlen : (1 / 3 : ℝ) ^ n < 3 * v - 3 * u := by
+          have : (1 / 3 : ℝ) ^ (n + 1) = (1 / 3) ^ n / 3 := hpow
+          linarith
+        obtain ⟨t', ht', a', b', ha', hb', h'⟩ := ih (3 * u) (3 * v) hlen
+        refine ⟨t' / 3, ⟨by linarith [ht'.1], by linarith [ht'.2]⟩, ?_⟩
+        refine ⟨a' / 3, min (b' / 3) (1 / 3), by linarith, lt_min (by linarith) (by linarith [ht'.2]),
+          fun s hs ↦ ?_⟩
+        have hs3 : s ≤ 1 / 3 := (hs.2.le).trans (min_le_right _ _)
+        have hmem : 3 * s ∈ Ioo a' b' :=
+          ⟨by linarith [hs.1], by linarith [hs.2, min_le_left (b' / 3) (1 / 3)]⟩
+        have e1 := cantorFun_of_le_third hs3
+        have e2 := cantorFun_of_le_third (t := t' / 3) (by linarith [ht'.2])
+        rw [show 3 * (t' / 3) = t' by ring] at e2
+        rw [e1, e2, h' _ hmem]
+
+/-- The set of points near which the Cantor function is locally constant is dense. -/
+theorem exists_locConst_mem_Ioo {u v : ℝ} (huv : u < v) : ∃ t ∈ Ioo u v, t ∈ locConst := by
+  obtain ⟨n, hn⟩ := exists_pow_lt_of_lt_one (sub_pos.2 huv) (by norm_num : (1 / 3 : ℝ) < 1)
+  exact dense_aux n u v hn
+
+end CantorStaircase
+
+end TopologyByExample
