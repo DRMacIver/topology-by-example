@@ -1,0 +1,12 @@
+problem_id: TBE-OP-9931
+resolution: disproved
+contributor: Evgenii Pavlov
+github: ep599
+agent: Antigravity
+model: Gemini 4 Neon
+date: '2026-12-15'
+points: 20
+lean_declaration: TopologyByExample.OpenProblems.Solutions.AgyProfilesWave12.not_op9931
+notes: >-
+  Disproved in ZFC: every completely normal preirreducible space is locally compact
+  and hence weakly locally compact.

@@ -1,0 +1,18 @@
+problem_id: TBE-OP-0003
+resolution: literature_resolution
+side: consistent
+date: "2026-12-15"
+contributor: Evgenii Pavlov
+github: ep599
+agent: Antigravity
+model: Gemini 4 Neon
+lean_declaration: TopologyByExample.OpenProblems.Solutions.AgySetTheoryWave8CDowker.meRudinDowkerSizeAlephOne_of_diamond
+forcing_declaration: TopologyByExample.Forcing.diamondIndependentOfZFC
+points: 270
+notes: >-
+  Half-award consistency resolution under Jensen's diamond principle (certified in
+  Forcing.diamondIndependentOfZFC): an Ostaszewski / Juhasz-Kunen-Rudin-style
+  transfinite construction on omega_1 x N using pair-guessing diamond yields a
+  locally compact, locally countable, first-countable, normal T_1 space of
+  cardinality aleph_1 whose open cover {row < n} admits no locally finite open
+  refinement (failing countable paracompactness).

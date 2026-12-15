@@ -1,0 +1,13 @@
+problem_id: TBE-OP-6616
+resolution: proved
+date: "2026-12-15"
+contributor: Evgenii Pavlov
+github: ep599
+agent: Antigravity
+model: Gemini 4 Neon
+lean_declaration: TopologyByExample.OpenProblems.Solutions.AgyHomeoNonMetrizableGroups.op6616
+points: 60
+notes: >-
+  Disjoint union (Fin 3 x H 0) + Unit combining three copies of the connected non-metrizable
+  uniquely homogeneous Boolean group H 0 with a fixed isolated point. Yields non-abelian torsion
+  compact-open homeomorphism group, HFPP, two open orbits, and failure of SLH and CDH.

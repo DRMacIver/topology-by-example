@@ -1,0 +1,15 @@
+problem_id: TBE-OP-6639
+resolution: proved
+date: "2026-12-15"
+contributor: Evgenii Pavlov
+github: ep599
+agent: Antigravity
+model: Gemini 4 Neon
+lean_declaration: TopologyByExample.OpenProblems.Solutions.AgyHomeoNonMetrizableGroups.op6639
+points: 60
+notes: >-
+  Countable disjoint union Sigma (n : Nat), H n of pairwise non-homeomorphic connected
+  non-metrizable uniquely homogeneous Boolean groups. Homeomorphisms act independently by
+  translations on each fiber, giving countably many open orbits, abelian torsion compact-open
+  homeomorphism group homeomorphic to Pi n, H n, no fixed-point property, and failure of SLH and
+  CDH.

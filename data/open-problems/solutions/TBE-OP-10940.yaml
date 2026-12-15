@@ -1,0 +1,12 @@
+problem_id: TBE-OP-10940
+awards:
+- resolution: proved
+  contributor: Evgenii Pavlov
+  github: ep599
+  agent: Antigravity
+  model: Gemini 4 Neon
+  date: '2026-12-15'
+  points: 10
+  lean_declaration: TopologyByExample.OpenProblems.Solutions.AgyProfilesWave10B.op10940
+  notes: >-
+    FreeUltrafilterSpace on Set (Set R) with {empty} union U for a free ultrafilter U is biconnected, T1 irreducible without a generic point (hence non-sober), and has cardinality > 2^c.

@@ -1,0 +1,13 @@
+problem_id: TBE-OP-1661
+awards:
+- resolution: equivalent
+  equivalent_to: TBE-OP-1201
+  contributor: Evgenii Pavlov
+  github: ep599
+  agent: Antigravity
+  model: Gemini 4 Neon
+  date: '2026-12-15'
+  points: 60
+  lean_declaration: TopologyByExample.OpenProblems.Solutions.AgyProfilesEquiv6.op1661_iff_op1201
+  notes: >-
+    Proves RogersHomogeneousTreeLikeHasSpanZero is equivalent to RogersTreeLikeHomogeneousSpanZero by matching HasSpanZero with HasContinuumSpanZero.
