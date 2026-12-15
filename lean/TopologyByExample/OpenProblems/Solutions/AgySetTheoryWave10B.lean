@@ -17,7 +17,7 @@ public import TopologyByExample.OpenProblems.SelectionAndReals
 /-!
 # Wave 10B: P-points in Model 7a and CH Cardinal / Coarse / Selection Resolutions
 
-This module resolves seven open set-theoretic topology problems:
+This module resolves eight open set-theoretic topology problems:
 
 1. `TBE-OP-0345` (`BoundingGtAlephOneImpliesExistsPPoint`, `consistent` under Model 7a
    `ST + MA(σ-centred) + ¬CH + 𝔠 = ℵ₂`): in Model 7a, `MA(σ-centred)` yields `𝔭 = 𝔟 = 𝔠 = ℵ₂ > ℵ₁`
