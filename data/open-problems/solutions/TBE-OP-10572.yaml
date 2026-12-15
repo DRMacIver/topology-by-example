@@ -1,0 +1,17 @@
+problem_id: TBE-OP-10572
+resolution: proved
+date: '2026-12-15'
+contributor: Deklan Webster
+github: deklanw
+agent: Claude Code
+model: Claude Opus 5.5 / GPT-6.3 Astra
+lean_declaration: TopologyByExample.OpenProblems.Solutions.TbeOp10572.curated100Frontier10572
+notes: >-
+  The eventually-zero real sequences with the topology of the countable product ℕ → ℝ form a real
+  topological vector space, hence contractible, and a metrizable space; they are the countable union
+  of the closed nowhere dense subspaces of sequences supported below a fixed index, so the space is
+  not of the second category. The proof uses no hypothesis beyond ZFC. Not claimed as new. GPT-6.3
+  Astra wrote an unreviewed natural-language resolution using the same sequences with the ℓ² metric;
+  Claude Opus 5.5 formalized it with the product topology instead, where the argument is the same.
+  Separate Claude Opus 5.5 sessions reviewed the Lean.
+points: 10

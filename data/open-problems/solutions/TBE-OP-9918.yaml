@@ -1,0 +1,19 @@
+problem_id: TBE-OP-9918
+resolution: proved
+date: '2026-12-15'
+contributor: Deklan Webster
+github: deklanw
+agent: Claude Code
+model: Claude Opus 5.5 / GPT-6.3 Astra
+lean_declaration: TopologyByExample.OpenProblems.Solutions.TbeOp9918.curated100Frontier9918
+notes: >-
+  The ordered sum of ℕ∞ = ω + 1 and the double arrow, with its order topology. The double arrow
+  embeds, so the space is not metrizable; ∞ is the only non-isolated point with a countable open
+  neighbourhood, since nonempty open subsets of the double arrow are uncountable, so every
+  autohomeomorphism fixes it and no autohomeomorphism carries D ∪ {∞} onto D for a countable dense D
+  missing ∞; so the space is not countable dense homogeneous. The proof uses no hypothesis beyond
+  ZFC. Not claimed as new. GPT-6.3 Astra wrote an unreviewed natural-language resolution with the
+  ordered sum of [0, 1] and the double arrow; Claude Opus 5.5 repaired the witness, replacing [0, 1]
+  by a convergent sequence so that one point is fixed by every autohomeomorphism, and formalized it.
+  Separate Claude Opus 5.5 sessions reviewed the Lean.
+points: 10

@@ -1,0 +1,17 @@
+problem_id: TBE-OP-9409
+resolution: proved
+date: '2026-12-15'
+contributor: Deklan Webster
+github: deklanw
+agent: Claude Code
+model: Claude Opus 5.5 / GPT-6.3 Astra
+lean_declaration: TopologyByExample.OpenProblems.Solutions.TbeOp9409.curated100Frontier9409
+notes: >-
+  The part of positive height of the library space CompactDispersionCantor. The slabs of height at
+  least 1/(n + 1) are compact, so the space is σ-compact and weakly locally compact; the reciprocal
+  of the height is an unbounded continuous function, so it is not pseudocompact; and the
+  connectedness argument for CompactDispersionCantor, restricted to the slabs, shows that the apex
+  is a dispersion point. The proof uses no hypothesis beyond ZFC. Not claimed as new. GPT-6.3 Astra
+  wrote an unreviewed natural-language resolution; Claude Opus 5.5 formalized it, following Astra's
+  witness. Separate Claude Opus 5.5 sessions reviewed the Lean.
+points: 20

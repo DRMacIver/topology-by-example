@@ -1,0 +1,16 @@
+problem_id: TBE-OP-9391
+resolution: proved
+date: '2026-12-15'
+contributor: Deklan Webster
+github: deklanw
+agent: Claude Code
+model: Claude Opus 5.5 / GPT-6.3 Astra
+lean_declaration: TopologyByExample.OpenProblems.Solutions.TbeOp9391.curated100Frontier9391
+notes: >-
+  The uniform-height cone over [0, ω₁] with its final point doubled. The cone is contractible;
+  unique sequential limits pass from the base to the cone, since two limits have the same height and
+  at positive height the cone is a product with (0, 1]; and the base, which is not KC, is a closed
+  subspace, so the cone is not KC. The proof uses no hypothesis beyond ZFC. Not claimed as new.
+  GPT-6.3 Astra wrote an unreviewed natural-language resolution; Claude Opus 5.5 formalized it,
+  following Astra's witness. Separate Claude Opus 5.5 sessions reviewed the Lean.
+points: 10

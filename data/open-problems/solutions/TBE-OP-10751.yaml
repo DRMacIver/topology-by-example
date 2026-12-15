@@ -1,0 +1,19 @@
+problem_id: TBE-OP-10751
+resolution: proved
+date: '2026-12-15'
+contributor: Deklan Webster
+github: deklanw
+agent: Claude Code
+model: Claude Opus 5.5 / GPT-6.3 Astra
+lean_declaration: TopologyByExample.OpenProblems.Solutions.TbeOp10751.curated100Frontier10751
+notes: >-
+  One isolated leaf for each real number and two further points t and b: a set containing t must
+  contain all but countably many leaves, and a set containing b must contain every leaf. Countable
+  intersections of open sets are open, so this is a P-space. A continuous self-map sends every leaf
+  into every neighbourhood of the image of b; if that image is a leaf it is fixed, and if it is t
+  then every leaf goes to t and t is fixed, so the space has the fixed-point property. A path meets
+  only countably many leaves, so the preimage of t is clopen and no path joins t to b. The proof
+  uses no hypothesis beyond ZFC. Not claimed as new. GPT-6.3 Astra wrote an unreviewed
+  natural-language resolution; Claude Opus 5.5 formalized it, following Astra's witness. Separate
+  Claude Opus 5.5 sessions reviewed the Lean.
+points: 10

@@ -318604,7 +318604,7 @@
       "id": "TBE-OP-11191",
       "difficulty": "D4",
       "difficulty_reason": "Walk colourings can control cellularity and branch constructions can control Lindelöf degree. The unmodified walk colouring used here permits compatible refinements across any two sets of size 𝔠⁺, obstructing the separation of the accumulation points needed by the latter.",
-      "literature_search": "I checked Juhász, Soukup and Szentmiklóssy, A consistent example of a hereditarily c-Lindelöf first countable space of size greater than c, Theorem 1 and their closing question. They obtain a consistent example with hereditary control. The branch and node construction in this study gives the ordinary Lindelöf bound in ZFC with cellularity above the continuum. I found no ZFC resolution of the simultaneous requirements."
+      "literature_search": "A search of Juhász, Soukup and Szentmiklóssy, A consistent example of a hereditarily c-Lindelöf first countable space of size greater than c, Theorem 1 and their closing question, found a consistent example with hereditary control. The branch and node construction in this study gives the ordinary Lindelöf bound in ZFC with cellularity above the continuum. The search found no ZFC resolution of the simultaneous requirements."
     },
     {
       "lean_name": "TopologyByExample.OpenProblems.FrontierMined.ModelWithLargeCountablePowerAtAlephOmega",
@@ -318634,7 +318634,7 @@
       "id": "TBE-OP-11192",
       "difficulty": "D1",
       "difficulty_reason": "The mathematical conclusion follows from Jech, Set Theory, Theorem 36.5(i) with α = 2. The forcing proof requires substantial formalisation.",
-      "literature_search": "I checked Jech, Set Theory, Theorem 36.5(i), p. 673. With α = 2 it gives GCH below ℵω and 2^ℵω = ℵ_(ω+3). Coding a subset of ℵω by its restrictions to the ℵₙ gives the required countable power."
+      "literature_search": "A check of Jech, Set Theory, Theorem 36.5(i), p. 673, shows that with α = 2 it gives GCH below ℵω and 2^ℵω = ℵ_(ω+3). Coding a subset of ℵω by its restrictions to the ℵₙ gives the required countable power."
     },
     {
       "lean_name": "TopologyByExample.OpenProblems.FrontierMined.SmallRemainderPiCharacter",

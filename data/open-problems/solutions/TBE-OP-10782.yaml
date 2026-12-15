@@ -1,0 +1,17 @@
+problem_id: TBE-OP-10782
+resolution: proved
+date: '2026-12-15'
+contributor: Deklan Webster
+github: deklanw
+agent: Claude Code
+model: Claude Opus 5.5 / GPT-6.3 Astra
+lean_declaration: TopologyByExample.OpenProblems.Solutions.TbeOp10782.curated100Frontier10782
+notes: >-
+  βℕ with a free ultrafilter p replaced by a fork: two further points over p, with the point over p
+  below both. Point-star refinements of βℕ pull back along the projection, so the space is fully T₄;
+  the two open copies of βℕ through either top point are compact and saturated, but their
+  intersection βℕ \ {p} is not compact, so the space is not coherent; and an injective convergent
+  sequence would project to one in βℕ, which has none. The proof uses no hypothesis beyond ZFC. Not
+  claimed as new. GPT-6.3 Astra wrote an unreviewed natural-language resolution; Claude Opus 5.5
+  formalized it, following Astra's witness. Separate Claude Opus 5.5 sessions reviewed the Lean.
+points: 10
