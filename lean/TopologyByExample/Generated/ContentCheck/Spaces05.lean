@@ -23,6 +23,7 @@ public import TopologyByExample.Cardinals.StandardQualitative
 public import TopologyByExample.Cardinals.StandardStoneValues
 public import TopologyByExample.Cardinals.StandardTail
 public import TopologyByExample.Operators.ClosedExtension
+public import TopologyByExample.Operators.CocountableRefinement
 public import TopologyByExample.Operators.CoreExtensionTransfers
 public import TopologyByExample.Operators.CountablePower
 public import TopologyByExample.Operators.HedgehogCone

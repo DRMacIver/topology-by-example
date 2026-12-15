@@ -24,6 +24,7 @@ public import TopologyByExample.Cardinals.StandardSequentialFan
 public import TopologyByExample.Cardinals.StandardStoneWilansky
 public import TopologyByExample.Cardinals.StandardTightNovak
 public import TopologyByExample.Operators.ClosedExtension
+public import TopologyByExample.Operators.CocountableRefinement
 public import TopologyByExample.Operators.CorePowerTransfers
 public import TopologyByExample.Operators.CoreProductTransfers
 public import TopologyByExample.Operators.CountablePower

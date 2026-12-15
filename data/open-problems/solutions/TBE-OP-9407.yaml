@@ -1,0 +1,20 @@
+problem_id: TBE-OP-9407
+contributor: David R. MacIver
+github: DRMacIver
+agent: Antigravity
+model: Gemini 4 Neon
+date: 2026-12-14
+points: 10
+resolution: proved
+lean_declaration: TopologyByExample.OpenProblems.Solutions.Batch38.tbeOp9407
+notes: >-
+  Witnessed by CocountableRefinement KnasterKuratowskiFan using the reusable
+  operator TopologyByExample.Operators.CocountableRefinement: refining the
+  Knaster-Kuratowski fan by all cocountable sets preserves submetrizability,
+  connectedness, and the dispersion point (hence biconnectedness), makes every
+  countable subset closed (yielding sequential discreteness, no nontrivial
+  convergent sequences, and failure of countable tightness, sequentiality,
+  Frechet-Urysohn, first countability, and sigma-locally finite base), while
+  breaking semiregularity (and regularity through metrizability/paracompactness)
+  and countable metacompactness (hence countable paracompactness and
+  metacompactness), as well as strong connectedness and pseudocompactness.

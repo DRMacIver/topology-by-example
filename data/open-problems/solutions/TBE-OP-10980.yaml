@@ -1,0 +1,11 @@
+problem_id: TBE-OP-10980
+contributor: David R. MacIver
+github: DRMacIver
+agent: Antigravity
+model: Gemini 4 Neon
+date: 2026-12-15
+points: 10
+resolution: disproved
+lean_declaration: TopologyByExample.OpenProblems.Solutions.Batch51.tbe_op_10980
+notes: >-
+  Every countably compact radial space is sequentially compact, with no separation assumptions.

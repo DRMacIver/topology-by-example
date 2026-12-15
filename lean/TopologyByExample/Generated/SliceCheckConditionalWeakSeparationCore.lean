@@ -10,6 +10,7 @@ public import TopologyByExample.Axioms.TowerNumber
 public import TopologyByExample.Cardinals.StandardQualitative
 public import TopologyByExample.ForbiddenTriples.Generated.Exclusions3
 public import TopologyByExample.Operators.ClosedExtension
+public import TopologyByExample.Operators.CocountableRefinement
 public import TopologyByExample.Operators.CoreProductTransfers
 public import TopologyByExample.Operators.CountablePower
 public import TopologyByExample.Operators.HedgehogCone
