@@ -33,6 +33,7 @@ open OrdinalCombinatorics
 /-- Indices of levels. -/
 abbrev Stage := OrdinalCombinatorics.OmegaOne
 
+/-- The least countable ordinal is the initial stage. -/
 local instance : OrderBot Stage := WellFoundedLT.toOrderBot Stage
 
 /-- The compact weak Hausdorff space used at each level. -/

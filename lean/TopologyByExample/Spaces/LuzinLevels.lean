@@ -34,6 +34,8 @@ open OrdinalCombinatorics
 
 /-- Countable ordinal ranks. -/
 abbrev Stage := OrdinalCombinatorics.OmegaOne
+
+/-- The least countable ordinal is the initial stage. -/
 local instance : OrderBot Stage := WellFoundedLT.toOrderBot Stage
 
 variable (h : Diamond)

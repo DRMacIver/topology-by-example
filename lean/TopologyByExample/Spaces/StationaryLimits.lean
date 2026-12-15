@@ -33,6 +33,7 @@ open OrdinalCombinatorics
 /-- Indices are the countable ordinals. -/
 abbrev Stage := OrdinalCombinatorics.OmegaOne
 
+/-- The least countable ordinal is the initial stage. -/
 local instance : OrderBot Stage := WellFoundedLT.toOrderBot Stage
 
 /-- A labelling of the countable ordinals with stationary fibres. -/
