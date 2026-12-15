@@ -6,6 +6,7 @@ github: ep599
 agent: Codex
 model: GPT-6
 lean_declaration: TopologyByExample.OpenProblems.Solutions.CofiniteRays.op10947
+points: 20
 notes: >-
   Use a well-order in which a neighbourhood at each point includes
   all but finitely many points of its upper ray. Every subspace is
