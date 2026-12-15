@@ -12,3 +12,4 @@ notes: >-
   gives crooked iterates of an odd perturbation of doubling. The itinerary shift excludes fixed
   points, and nesting of intersecting subcontinua in the natural extension gives hereditary
   indecomposability. Claude Opus 5.5 reviewed the Lean proof.
+points: 180

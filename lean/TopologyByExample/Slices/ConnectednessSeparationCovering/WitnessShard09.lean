@@ -59,6 +59,7 @@ public import TopologyByExample.Spaces.RealLine
 public import TopologyByExample.Spaces.RealsContinuumPower
 public import TopologyByExample.Spaces.RightOrderOmegaOneTailSpaces
 public import TopologyByExample.Spaces.RigidContinuumCube
+public import TopologyByExample.Spaces.RudinBoxHomeomorphisms
 public import TopologyByExample.Spaces.RudinPart01
 public import TopologyByExample.Spaces.RudinPart02
 public import TopologyByExample.Spaces.RudinPart03
@@ -83,6 +84,7 @@ import TopologyByExample.Theorems.CocountableTopology
 import TopologyByExample.Theorems.CofiniteTopology
 import TopologyByExample.Theorems.CoherentOpenUnion
 import TopologyByExample.Theorems.CollectionwiseNormal
+import TopologyByExample.Theorems.CompactAbelian.ProductChars
 import TopologyByExample.Theorems.CompactHausdorffProperties
 import TopologyByExample.Theorems.CompactPathlessCone
 import TopologyByExample.Theorems.CompactnessVariants
@@ -153,6 +155,7 @@ import TopologyByExample.Theorems.PrueferPart01
 import TopologyByExample.Theorems.RayExtensions
 import TopologyByExample.Theorems.Realcompact
 import TopologyByExample.Theorems.RearrangementNumber.Riemann
+import TopologyByExample.Theorems.RegularOpenAlgebra
 import TopologyByExample.Theorems.RightOrderOmegaOneTailClosures
 public import TopologyByExample.Theorems.RightOrderTopologies
 import TopologyByExample.Theorems.Separation
@@ -3857,12 +3860,17 @@ private theorem factO34KM26A57O7 : ¬(TopologyByExample.StronglyConnectedSpace (
   have _h3344 : Nonempty ((TopologyByExample.ErdosNormExtension) ⊕ (ℕ → ℕ)) := conditionOBT4LNAYUEL7
   have _h3345 : Nonempty TopologyByExample.BingExampleH.Space := condition4G47LJR26IJL
   propLogicR6E4PL2BOPDS _ («conditional_rule.sum-not-strongly-connected» (X := ((TopologyByExample.ErdosNormExtension) ⊕ (ℕ → ℕ))) (Y := (TopologyByExample.BingExampleH.Space)))
-private theorem fact344NQGVQIHRB : ExtremallyDisconnected ℕ :=
-  propLogic2ONNXVYZFURY _ _ factRSWT63ZE73VV (fun _ ↦ «conditional_rule.discrete-implies-extremally-disconnected» (X := (ℕ)))
-private theorem factG5PORWJIVUXF : TopologyByExample.SequentiallyDiscreteSpace ℕ :=
-  propLogicB6XQEAJICZUX _ _ _ fact344NQGVQIHRB factSKNEE3JBF5W7 (fun _ _ ↦ «conditional_rule.extremally-disconnected-t2-implies-sequentially-discrete» (X := (ℕ)))
+private theorem factHOXYCXMPGV2K : Countable ℕ :=
+  have h3353 : Countable ℕ := inferInstance
+  let : Countable ℕ := h3353
+  (by
+    let X := ℕ
+    let h_countable := h3353
+    exact (inferInstance))
+private theorem factZW5LIOBLCAT2 : Cardinal.mk ℕ < Cardinal.continuum :=
+  propLogicOVQ5B3QYRHE2 _ _ factHOXYCXMPGV2K (fun _ ↦ «conditional_rule.countable-implies-cardinality-less-than-c» (X := (ℕ)))
 private theorem factYH63BDNP45YY : TopologyByExample.TotallyPathDisconnectedSpace ℕ :=
-  propLogic2ONNXVYZFURY _ _ factG5PORWJIVUXF (fun _ ↦ «conditional_rule.sequentially-discrete-implies-totally-path-disconnected» (X := (ℕ)))
+  propLogicIRMZMUXRMMDI _ _ _ factSKNEE3JBF5W7 factZW5LIOBLCAT2 (fun _ h2 ↦ «conditional_rule.t2-cardinality-less-than-c-implies-totally-path-disconnected» (X := (ℕ)) (h2 := h2))
 private theorem factNP27VFGVYMOH : TopologyByExample.TotallyPathDisconnectedSpace (ℕ → ℕ) :=
   propLogic4PMWLDHUWOJX _ _ factYH63BDNP45YY («conditional_rule.countable-power-totally-path-disconnected» (X := (ℕ)))
 private theorem factJEHG3GATL6DV : TopologyByExample.TotallyPathDisconnectedSpace ((TopologyByExample.ErdosNormExtension) ⊕ (ℕ → ℕ)) :=

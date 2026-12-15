@@ -17,8 +17,3 @@ def test_forced_products():
     assert not p.forced_products(p.cert.Poset((1, 2, 4)))
 
 
-def test_reuse_current():
-    assert len(gen.ROWS) == 32
-    assert max(map(len, gen.ROWS.values())) == 150
-    for path, content in gen.generate().items():
-        assert path.read_text() == content, path

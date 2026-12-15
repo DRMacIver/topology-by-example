@@ -219,13 +219,7 @@ abbrev HasOpenG (X : Type u) [TopologicalSpace X] : Prop :=
 /-- A space `X` is *acyclically monotonically normal* (Roscoe) if it is `T₁` and admits a
 monotone normality operator forbidding cycles of distinct points. -/
 abbrev IsAcyclicallyMonotonicallyNormal (X : Type u) [TopologicalSpace X] : Prop :=
-  T1Space X ∧ ∃ H : X → Set X → Set X,
-    (∀ x U, IsOpen U → x ∈ U → IsOpen (H x U) ∧ x ∈ H x U ∧ H x U ⊆ U) ∧
-    (∀ x U V, IsOpen U → IsOpen V → x ∈ U → U ⊆ V → H x U ⊆ H x V) ∧
-    (∀ x y, x ≠ y → Disjoint (H x ({y}ᶜ)) (H y ({x}ᶜ))) ∧
-    ∀ (n : ℕ) (x : Fin (n + 2) → X), Injective x →
-      (⋂ i : Fin (n + 2),
-        H (x i) ({x ⟨(i.val + 1) % (n + 2), Nat.mod_lt _ (Nat.succ_pos _)⟩}ᶜ)) = ∅
+  AcyclicallyMonotonicallyNormal X
 
 /-- A space `Y` belongs to the class *`MOBI₄`* (Arhangel'skii) if it is obtained from a
 metrizable space by a finite chain of open-compact continuous surjections through normal `T₁`

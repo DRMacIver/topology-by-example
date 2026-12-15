@@ -11,6 +11,7 @@ public import TopologyByExample.Axioms.Independence.CardinalCharacteristics
 import TopologyByExample.Cardinals.SpacesAdvanced
 import TopologyByExample.Spaces.CompactHausdorffBatch4Independence
 import TopologyByExample.Theorems.CompactHausdorffDyadicTheorems
+import TopologyByExample.Theorems.DyadicCardinalCriteria
 import TopologyByExample.Theorems.Compactness
 
 /-!
@@ -38,9 +39,7 @@ theorem iff5000 : CompactHausdorffRowMUA3x005NotMetrizableAndNotContainsBetaNatA
     ¬Cardinal.continuum.{0} = Cardinal.aleph 1 := by
   constructor
   · rintro ⟨X, t, hc, hn, hd, hm, ht⟩ hCH
-    obtain ⟨f, hf⟩ := CompactHausdorff.dyadic_not_metrizable_contains_cantorCube_omegaOne hm
-    obtain ⟨⟨g, hg⟩⟩ := CantorCubeOmegaOne.containsBetaNat_of_ch hCH
-    exact hn ⟨⟨f ∘ g, hf.comp hg⟩⟩
+    exact hn (CompactHausdorff.containsBetaNat_of_dyadic_of_ch hCH hm)
   · intro h
     exact ⟨CantorCubeOmegaOne.Space, inferInstance, inferInstance,
       CantorCubeOmegaOne.not_containsBetaNat_of_ne_ch h, CantorCubeOmegaOne.dyadicSpace,
@@ -57,11 +56,8 @@ theorem iff5004 : CompactHausdorffRowMUA3x009NotFirstCountableAndSequentiallyCom
     ¬CardinalCharacteristics.splittingNumber = Cardinal.aleph 1 := by
   constructor
   · rintro ⟨X, t, hc, hd, hn, hs, ht⟩ he
-    have hm : ¬MetrizableSpace X := fun _ ↦ hn inferInstance
-    obtain ⟨f, hf⟩ := CompactHausdorff.dyadic_not_metrizable_contains_cantorCube_omegaOne hm
-    have hcl := hf.continuous.isClosedEmbedding hf.injective
-    exact CantorCubeOmegaOne.not_seqCompactSpace_of_splittingNumber_eq_aleph_one he
-      hcl.seqCompactSpace
+    exact CompactHausdorff.not_seqCompactSpace_of_dyadic_of_splittingNumber_eq he
+      (fun _ ↦ hn inferInstance) hs
   · intro h
     refine ⟨CantorCubeOmegaOne.Space, inferInstance, inferInstance, CantorCubeOmegaOne.dyadicSpace,
       ?_, CantorCubeOmegaOne.seqCompactSpace_of_splittingNumber_ne_aleph_one h, inferInstance⟩

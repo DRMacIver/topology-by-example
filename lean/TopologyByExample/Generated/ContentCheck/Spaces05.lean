@@ -57,11 +57,13 @@ public import TopologyByExample.Spaces.DeletedOrdinalProperties
 public import TopologyByExample.Spaces.DeletedOrdinalSquare
 public import TopologyByExample.Spaces.DeletedSequenceOfIntervals
 public import TopologyByExample.Spaces.DeletedTychonoffPlank
+public import TopologyByExample.Spaces.DenseTree
 public import TopologyByExample.Spaces.DiscreteNat
 public import TopologyByExample.Spaces.DiscreteReals
 public import TopologyByExample.Spaces.DiscreteSourceCardinalities
 public import TopologyByExample.Spaces.DomainFullT4
 public import TopologyByExample.Spaces.FanCardinality
+public import TopologyByExample.Spaces.ForkTips
 public import TopologyByExample.Spaces.FranklinRajagopalanPoint
 public import TopologyByExample.Spaces.FranklinRajagopalanPowerNormal
 public import TopologyByExample.Spaces.FranklinRajagopalanSums
@@ -73,6 +75,7 @@ public import TopologyByExample.Spaces.HewittStarIndiscreteLoop
 public import TopologyByExample.Spaces.HomeomorphismGroupSpaces
 public import TopologyByExample.Spaces.IntegerBroom
 public import TopologyByExample.Spaces.KnasterOmegaOneBouquet
+public import TopologyByExample.Spaces.LargeRigidTree
 public import TopologyByExample.Spaces.LeftRay
 public import TopologyByExample.Spaces.LongCircle
 public import TopologyByExample.Spaces.MisraPart03
@@ -95,15 +98,19 @@ public import TopologyByExample.Spaces.RayExtensionBernsteinCone
 public import TopologyByExample.Spaces.RealLine
 public import TopologyByExample.Spaces.RightOrderOmegaOneTailSpaces
 public import TopologyByExample.Spaces.RigidContinuumCube
+public import TopologyByExample.Spaces.RigidCubeQuotient.Puncture
 public import TopologyByExample.Spaces.RigidNowhereLocallyCompactPolish
+public import TopologyByExample.Spaces.RigidTreeProperties
 public import TopologyByExample.Spaces.SorgenfreyHomogeneous
 public import TopologyByExample.Spaces.SorgenfreyLine
 public import TopologyByExample.Spaces.SorgenfreyPlane
 public import TopologyByExample.Spaces.SparseGapGrid
 public import TopologyByExample.Spaces.Sphere
 public import TopologyByExample.Spaces.SplitIntervalPseudoArc
+public import TopologyByExample.Spaces.StationaryStaircase
 public import TopologyByExample.Spaces.Telophase
 public import TopologyByExample.Spaces.ThomasPlank
+public import TopologyByExample.Spaces.TsabanDSpace
 public import TopologyByExample.Spaces.TychonoffPlank
 public import TopologyByExample.Spaces.UnitInterval
 public import TopologyByExample.Spaces.WheelAdditionalProperties
@@ -125,6 +132,7 @@ public import TopologyByExample.Theorems.CofiniteTopology
 public import TopologyByExample.Theorems.CoherentOpenUnion
 public import TopologyByExample.Theorems.CollectionwiseNormal
 public import TopologyByExample.Theorems.CombBroomArcs
+public import TopologyByExample.Theorems.CompactAbelian.ProductChars
 public import TopologyByExample.Theorems.CompactHausdorffExamples
 public import TopologyByExample.Theorems.CompactHausdorffExistingHarvest
 public import TopologyByExample.Theorems.CompactHausdorffProperties
@@ -134,6 +142,7 @@ public import TopologyByExample.Theorems.CompactnessVariants
 public import TopologyByExample.Theorems.ComplementTopologyDispersion
 public import TopologyByExample.Theorems.CompleteProperties
 public import TopologyByExample.Theorems.CompletelyNormalCoherent
+public import TopologyByExample.Theorems.ConeIntegers
 public import TopologyByExample.Theorems.Connectedness
 public import TopologyByExample.Theorems.ConnectednessExtremes
 public import TopologyByExample.Theorems.CountableDimensionObstructions
@@ -253,6 +262,7 @@ public import TopologyByExample.Theorems.RealCardinalities
 public import TopologyByExample.Theorems.Realcompact
 public import TopologyByExample.Theorems.RearrangementNumber.Riemann
 public import TopologyByExample.Theorems.Refinements
+public import TopologyByExample.Theorems.RegularOpenAlgebra
 public import TopologyByExample.Theorems.RightOrderOmegaOneTailBounded
 public import TopologyByExample.Theorems.RightOrderOmegaOneTailClosures
 public import TopologyByExample.Theorems.RightOrderTopologies
@@ -1085,6 +1095,38 @@ example : Nonempty TopologyByExample.DeletedTychonoffPlank :=
 -- Condition nontrivial of deleted-tychonoff-plank
 example : Nontrivial TopologyByExample.DeletedTychonoffPlank :=
     inferInstance
+-- dense-open-rigid-cardinal-tree
+noncomputable example : TopologicalSpace TopologyByExample.Spaces.DenseTree.Y := inferInstance
+-- dense-open-rigid-cardinal-tree: anticompact = true
+example : TopologyByExample.AnticompactSpace TopologyByExample.Spaces.DenseTree.Y :=
+    inferInstance
+-- dense-open-rigid-cardinal-tree: countable-tightness = false
+example : ¬(TopologyByExample.CountablyTightSpace TopologyByExample.Spaces.DenseTree.Y) :=
+    TopologyByExample.Spaces.DenseTree.not_countablyTightSpace
+-- dense-open-rigid-cardinal-tree: has-isolated-point = false
+example : ¬(TopologyByExample.HasIsolatedPoint TopologyByExample.Spaces.DenseTree.Y) :=
+    TopologyByExample.Spaces.DenseTree.not_hasIsolatedPoint
+-- dense-open-rigid-cardinal-tree: hyperconnected = true
+example : PreirreducibleSpace TopologyByExample.Spaces.DenseTree.Y :=
+    inferInstance
+-- dense-open-rigid-cardinal-tree: lindelof = false
+example : ¬(LindelofSpace TopologyByExample.Spaces.DenseTree.Y) :=
+    TopologyByExample.Spaces.DenseTree.not_lindelofSpace
+-- dense-open-rigid-cardinal-tree: rigid = true
+example : TopologyByExample.RigidSpace TopologyByExample.Spaces.DenseTree.Y :=
+    inferInstance
+-- dense-open-rigid-cardinal-tree: sequentially-discrete = true
+example : TopologyByExample.SequentiallyDiscreteSpace TopologyByExample.Spaces.DenseTree.Y :=
+    inferInstance
+-- dense-open-rigid-cardinal-tree: sober = false
+example : ¬(TopologyByExample.SoberSpace TopologyByExample.Spaces.DenseTree.Y) :=
+    TopologyByExample.Spaces.DenseTree.not_soberSpace
+-- dense-open-rigid-cardinal-tree: t1 = true
+example : T1Space TopologyByExample.Spaces.DenseTree.Y :=
+    inferInstance
+-- dense-open-rigid-cardinal-tree: weight-at-most-c = false
+example : ¬(TopologyByExample.WeightAtMostContinuum TopologyByExample.Spaces.DenseTree.Y) :=
+    TopologyByExample.Spaces.DenseTree.not_weightAtMostContinuum
 -- discrete-reals-open-extension
 noncomputable example : TopologicalSpace (TopologyByExample.OpenExtension (WithDiscreteTopology ℝ)) := inferInstance
 -- excluded-point-countable
@@ -1322,6 +1364,29 @@ example (required_pos_diamond : TopologyByExample.OrdinalCombinatorics.Diamond) 
 -- Condition nontrivial of fedorchuk-cone-partial-duplicate
 example (required_pos_diamond : TopologyByExample.OrdinalCombinatorics.Diamond) : Nontrivial (TopologyByExample.FedorchukConePartialDuplicate.Space required_pos_diamond) :=
     TopologyByExample.FedorchukConePartialDuplicate.nontrivial
+-- fork-with-nondiscrete-tips
+noncomputable example : TopologicalSpace TopologyByExample.ForkTips := inferInstance
+-- fork-with-nondiscrete-tips: anticompact = true
+example : TopologyByExample.AnticompactSpace TopologyByExample.ForkTips :=
+    inferInstance
+-- fork-with-nondiscrete-tips: contractible = true
+example : ContractibleSpace TopologyByExample.ForkTips :=
+    inferInstance
+-- fork-with-nondiscrete-tips: countable-chain-condition = false
+example : ¬(∀ S : Set (Set TopologyByExample.ForkTips), (∀ s ∈ S, IsOpen s ∧ s.Nonempty) → S.PairwiseDisjoint id → S.Countable) :=
+    TopologyByExample.ForkTips.not_ccc
+-- fork-with-nondiscrete-tips: fixed-point-property = true
+example : TopologyByExample.FixedPointProperty TopologyByExample.ForkTips :=
+    inferInstance
+-- fork-with-nondiscrete-tips: locally-connected = false
+example : ¬(LocallyConnectedSpace TopologyByExample.ForkTips) :=
+    TopologyByExample.ForkTips.not_locallyConnected
+-- fork-with-nondiscrete-tips: p-space = true
+example : TopologyByExample.PSpace TopologyByExample.ForkTips :=
+    inferInstance
+-- Condition nonempty of fork-with-nondiscrete-tips
+example : Nonempty TopologyByExample.ForkTips :=
+    ⟨TopologyByExample.ForkTips.centre⟩
 -- franklin-rajagopalan-point
 noncomputable example : TopologicalSpace TopologyByExample.FranklinRajagopalanPoint := inferInstance
 -- Case 1 of franklin-rajagopalan-point/cardinality-c: tower-number-continuum → cardinality-c = true
@@ -1689,6 +1754,50 @@ example : Nonempty TopologyByExample.KnasterOmegaOneBouquet :=
 -- Condition nontrivial of knaster-omega-one-bouquet
 example : Nontrivial TopologyByExample.KnasterOmegaOneBouquet :=
     inferInstance
+-- large-rigid-tree-2-to-2-to-c
+noncomputable example : TopologicalSpace (TopologyByExample.LargeRigidTree.Space (ℝ × Set (Set ℝ))) := inferInstance
+-- large-rigid-tree-2-to-2-to-c: anticompact = true
+example : TopologyByExample.AnticompactSpace (TopologyByExample.LargeRigidTree.Space (ℝ × Set (Set ℝ))) :=
+    inferInstance
+-- large-rigid-tree-2-to-2-to-c: cardinality-at-most-2-to-c = false
+example : ¬(Cardinal.mk (TopologyByExample.LargeRigidTree.Space (ℝ × Set (Set ℝ))) ≤ 2 ^ Cardinal.continuum) :=
+    TopologyByExample.LargeRigidTree.realDoublePowerset_not_cardinality_le
+-- large-rigid-tree-2-to-2-to-c: countable-chain-condition = false
+example : ¬(∀ S : Set (Set (TopologyByExample.LargeRigidTree.Space (ℝ × Set (Set ℝ)))), (∀ s ∈ S, IsOpen s ∧ s.Nonempty) → S.PairwiseDisjoint id → S.Countable) :=
+    TopologyByExample.LargeRigidTree.not_ccc ((ℝ × Set (Set ℝ)))
+-- large-rigid-tree-2-to-2-to-c: countable-tightness = false
+example : ¬(TopologyByExample.CountablyTightSpace (TopologyByExample.LargeRigidTree.Space (ℝ × Set (Set ℝ)))) :=
+    TopologyByExample.LargeRigidTree.not_countablyTight ((ℝ × Set (Set ℝ)))
+-- large-rigid-tree-2-to-2-to-c: extremally-disconnected = true
+example : ExtremallyDisconnected (TopologyByExample.LargeRigidTree.Space (ℝ × Set (Set ℝ))) :=
+    inferInstance
+-- large-rigid-tree-2-to-2-to-c: hereditarily-paracompact = true
+example : TopologyByExample.HereditarilyParacompactSpace (TopologyByExample.LargeRigidTree.Space (ℝ × Set (Set ℝ))) :=
+    inferInstance
+-- large-rigid-tree-2-to-2-to-c: lindelof = false
+example : ¬(LindelofSpace (TopologyByExample.LargeRigidTree.Space (ℝ × Set (Set ℝ)))) :=
+    TopologyByExample.LargeRigidTree.not_lindelof ((ℝ × Set (Set ℝ)))
+-- large-rigid-tree-2-to-2-to-c: perfectly-normal = true
+example : PerfectlyNormalSpace (TopologyByExample.LargeRigidTree.Space (ℝ × Set (Set ℝ))) :=
+    inferInstance
+-- large-rigid-tree-2-to-2-to-c: radial = false
+example : ¬(TopologyByExample.RadialSpace (TopologyByExample.LargeRigidTree.Space (ℝ × Set (Set ℝ)))) :=
+    TopologyByExample.LargeRigidTree.not_radial ((ℝ × Set (Set ℝ)))
+-- large-rigid-tree-2-to-2-to-c: rigid = true
+example : TopologyByExample.RigidSpace (TopologyByExample.LargeRigidTree.Space (ℝ × Set (Set ℝ))) :=
+    inferInstance
+-- large-rigid-tree-2-to-2-to-c: second-category = false
+example : ¬(¬ IsMeagre (Set.univ : Set (TopologyByExample.LargeRigidTree.Space (ℝ × Set (Set ℝ))))) :=
+    fun h => h (TopologyByExample.LargeRigidTree.meagre (ℝ × Set (Set ℝ)))
+-- large-rigid-tree-2-to-2-to-c: submetrizable = true
+example : TopologyByExample.SubmetrizableSpace (TopologyByExample.LargeRigidTree.Space (ℝ × Set (Set ℝ))) :=
+    inferInstance
+-- large-rigid-tree-2-to-2-to-c: zero-dimensional = true
+example : ZeroDimensionalSpace (TopologyByExample.LargeRigidTree.Space (ℝ × Set (Set ℝ))) :=
+    inferInstance
+-- Condition nonempty of large-rigid-tree-2-to-2-to-c
+example : Nonempty (TopologyByExample.LargeRigidTree.Space (ℝ × Set (Set ℝ))) :=
+    inferInstance
 -- nested-interval-continuum
 noncomputable example : TopologicalSpace TopologyByExample.NestedIntervalContinuum.Space := inferInstance
 -- nested-interval-continuum: arc-connected = true
@@ -1836,6 +1945,38 @@ example : ¬(TopologicalSpace.SeparableSpace TopologyByExample.PengWu.Space) :=
     TopologyByExample.PengWu.not_separable
 -- Condition nonempty of peng-wu-group
 example : Nonempty TopologyByExample.PengWu.Space :=
+    inferInstance
+-- punctured-large-rigid-dyadic-continuum
+noncomputable example : TopologicalSpace TopologyByExample.RigidCubeQuotient.Puncture.X := inferInstance
+-- punctured-large-rigid-dyadic-continuum: arc-connected = true
+example : TopologyByExample.ArcConnectedSpace TopologyByExample.RigidCubeQuotient.Puncture.X :=
+    TopologyByExample.RigidCubeQuotient.Puncture.arcConnectedSpace
+-- punctured-large-rigid-dyadic-continuum: contains-beta-nat = true
+example : TopologyByExample.ContainsBetaNat TopologyByExample.RigidCubeQuotient.Puncture.X :=
+    TopologyByExample.RigidCubeQuotient.Puncture.containsBetaNat
+-- punctured-large-rigid-dyadic-continuum: countably-metacompact = false
+example : ¬(TopologyByExample.CountablyMetacompactSpace TopologyByExample.RigidCubeQuotient.Puncture.X) :=
+    TopologyByExample.RigidCubeQuotient.Puncture.not_countablyMetacompactSpace
+-- punctured-large-rigid-dyadic-continuum: limit-point-compact = false
+example : ¬(∀ s : Set TopologyByExample.RigidCubeQuotient.Puncture.X, s.Infinite → ∃ x, AccPt x (𝓟 s)) :=
+    TopologyByExample.RigidCubeQuotient.Puncture.not_limitPointCompact
+-- punctured-large-rigid-dyadic-continuum: locally-arc-connected = true
+example : TopologyByExample.LocallyArcConnectedSpace TopologyByExample.RigidCubeQuotient.Puncture.X :=
+    TopologyByExample.RigidCubeQuotient.Puncture.locallyArcConnectedSpace
+-- punctured-large-rigid-dyadic-continuum: locally-compact = true
+example : LocallyCompactSpace TopologyByExample.RigidCubeQuotient.Puncture.X :=
+    TopologyByExample.RigidCubeQuotient.Puncture.locallyCompactSpace
+-- punctured-large-rigid-dyadic-continuum: normal = false
+example : ¬(NormalSpace TopologyByExample.RigidCubeQuotient.Puncture.X) :=
+    TopologyByExample.RigidCubeQuotient.Puncture.not_normalSpace
+-- punctured-large-rigid-dyadic-continuum: rigid = true
+example : TopologyByExample.RigidSpace TopologyByExample.RigidCubeQuotient.Puncture.X :=
+    TopologyByExample.RigidCubeQuotient.Puncture.rigidSpace
+-- punctured-large-rigid-dyadic-continuum: separable = false
+example : ¬(TopologicalSpace.SeparableSpace TopologyByExample.RigidCubeQuotient.Puncture.X) :=
+    TopologyByExample.RigidCubeQuotient.Puncture.not_separableSpace
+-- punctured-large-rigid-dyadic-continuum: t2 = true
+example : T2Space TopologyByExample.RigidCubeQuotient.Puncture.X :=
     inferInstance
 -- rational-tangent-disc
 noncomputable example : TopologicalSpace TopologyByExample.RationalTangentDisc := inferInstance
@@ -2156,6 +2297,26 @@ noncomputable example : TopologicalSpace (TopologyByExample.EuclSphere 2 × Topo
 -- sphere-cross-rp3: euler-characteristic-zero = true
 example : TopologyByExample.EulerCharacteristicZeroSpace (TopologyByExample.EuclSphere 2 × TopologyByExample.RealProjectiveThreeSpace) :=
     TopologyByExample.SphereManifolds.RealProjectiveThreeSpace.eulerProduct
+-- stationary-staircase
+noncomputable example : TopologicalSpace TopologyByExample.StationaryStaircase := inferInstance
+-- stationary-staircase: cardinality-aleph-one = true
+example : Cardinal.mk TopologyByExample.StationaryStaircase = Cardinal.aleph 1 :=
+    TopologyByExample.StationaryStaircase.mk_eq_aleph_one
+-- Case 1 of stationary-staircase/cardinality-less-than-c: ch → cardinality-less-than-c = false
+example : (Cardinal.continuum.{0} = Cardinal.aleph 1) → (¬(Cardinal.mk TopologyByExample.StationaryStaircase < Cardinal.continuum)) :=
+    TopologyByExample.OrdinalCardinalities.not_less_of_ch TopologyByExample.StationaryStaircase.mk_eq_aleph_one
+-- Case 2 of stationary-staircase/cardinality-less-than-c: ~ch → cardinality-less-than-c = true
+example : (¬(Cardinal.continuum.{0} = Cardinal.aleph 1)) → (Cardinal.mk TopologyByExample.StationaryStaircase < Cardinal.continuum) :=
+    TopologyByExample.StationaryStaircase.mk_lt_continuum
+-- stationary-staircase: countably-metacompact = false
+example : ¬(TopologyByExample.CountablyMetacompactSpace TopologyByExample.StationaryStaircase) :=
+    TopologyByExample.StationaryStaircase.not_countablyMetacompactSpace
+-- stationary-staircase: totally-separated = true
+example : TotallySeparatedSpace TopologyByExample.StationaryStaircase :=
+    inferInstance
+-- Condition nonempty of stationary-staircase
+example : Nonempty TopologyByExample.StationaryStaircase :=
+    by nonempty_of_literal (TopologyByExample.StationaryStaircase.not_countablyMetacompactSpace)
 -- stone-cech-uncountable
 noncomputable example : TopologicalSpace TopologyByExample.StoneCechUncountable.Space := inferInstance
 -- stone-cech-uncountable: cardinality-at-most-2-to-c = false

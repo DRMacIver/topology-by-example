@@ -1,0 +1,14 @@
+problem_id: TBE-OP-0281
+resolution: disproved
+date: '2026-12-13'
+contributor: Deklan Webster
+github: deklanw
+agent: Codex
+model: Claude Opus 5.5 / GPT-6.3 Astra
+lean_declaration: TopologyByExample.OpenProblems.Solutions.TbeOp0281.disproved
+pr_url: https://github.com/DRMacIver/topology-by-example/pull/622
+notes: >-
+  LocallyCompactNonCompactRemainderHasWeakPPoint is false: remove a Cantor set over one point of an uncountable cube from the product of two cubes; the result is separable, locally compact and pseudocompact, and its remainder is a Cantor set, with no weak P-points. PR #622 claimed no points, because its author considers the catalogue's source attribution
+  for TBE-OP-0281, 2601 and 1310 mistaken; the owner awarded credit for the catalogue statements as
+  printed on 2026-12-14.
+points: 180

@@ -16,3 +16,4 @@ notes: >-
   infimum, so it lies in some later G_n, and C_n is closed because the classes are open.
   Applied to the finite unions of a countable open cover, such a shrinking gives a
   point-finite open refinement of the cover.
+points: 20

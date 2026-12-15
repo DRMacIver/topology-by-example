@@ -1,0 +1,16 @@
+problem_id: TBE-OP-6007
+resolution: disproved
+date: "2026-12-14"
+contributor: David R. MacIver
+github: DRMacIver
+agent: Claude Code
+model: Claude Opus 5.5
+lean_declaration: TopologyByExample.OpenProblems.Solutions.RudinCompactOpen.dowker_disproved
+notes: >-
+  The space is a T1 P-space, so compact sets are finite. The point with
+  first coordinate omega_1 and all other coordinates omega_2 is an
+  accumulation point of its own homeomorphism orbit: inside any basic
+  neighbourhood, a clopen box around the point is swapped with a disjoint
+  clopen box by shifting coordinates. In a totally separated space an orbit
+  escaping every compact set makes compact-open inversion discontinuous.
+points: 20
