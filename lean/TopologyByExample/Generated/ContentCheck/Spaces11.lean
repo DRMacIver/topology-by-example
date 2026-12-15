@@ -68,6 +68,7 @@ public import TopologyByExample.Spaces.Earring
 public import TopologyByExample.Spaces.ExtensionCardinality
 public import TopologyByExample.Spaces.FanCardinality
 public import TopologyByExample.Spaces.ForkPower
+public import TopologyByExample.Spaces.FortRows
 public import TopologyByExample.Spaces.FortissimoCardinalities
 public import TopologyByExample.Spaces.FortissimoTwoToC
 public import TopologyByExample.Spaces.FranklinRajagopalanPowerNormal
@@ -207,6 +208,7 @@ public import TopologyByExample.Theorems.ExcludedPointTopologies
 public import TopologyByExample.Theorems.ExtremallyDisconnectedOrder
 public import TopologyByExample.Theorems.FamilyMainClosures
 public import TopologyByExample.Theorems.FilterAttachment
+public import TopologyByExample.Theorems.FiniteHomotopyExamples
 public import TopologyByExample.Theorems.FixedFree
 public import TopologyByExample.Theorems.FixedOrders
 public import TopologyByExample.Theorems.FixedPlanes
@@ -311,6 +313,7 @@ public import TopologyByExample.Theorems.RegularOpenAlgebra
 public import TopologyByExample.Theorems.RightOrderSourceRepresentatives
 public import TopologyByExample.Theorems.RightOrderTopologies
 public import TopologyByExample.Theorems.RightRayArcs
+public import TopologyByExample.Theorems.RigidCountableHomotopy
 public import TopologyByExample.Theorems.ScatteredGaps
 public import TopologyByExample.Theorems.Separation
 public import TopologyByExample.Theorems.SeparationMore
@@ -1538,6 +1541,23 @@ example : ¬(¬ IsMeagre (Set.univ : Set TopologyByExample.ForkPower)) :=
 -- Condition nonempty of fork-power
 example : Nonempty TopologyByExample.ForkPower :=
     inferInstance
+-- fort-rows
+noncomputable example : TopologicalSpace TopologyByExample.FortRows.Space := inferInstance
+-- fort-rows: almost-discrete = true
+example : TopologyByExample.AlmostDiscreteSpace TopologyByExample.FortRows.Space :=
+    inferInstance
+-- fort-rows: countable-sets-closed = true
+example : TopologyByExample.CountableSetsClosed TopologyByExample.FortRows.Space :=
+    inferInstance
+-- fort-rows: cozero-complemented = false
+example : ¬(TopologyByExample.CozeroComplementedSpace TopologyByExample.FortRows.Space) :=
+    TopologyByExample.FortRows.not_cozero
+-- Condition nonempty of fort-rows
+example : Nonempty TopologyByExample.FortRows.Space :=
+    inferInstance
+-- Condition nontrivial of fort-rows
+example : Nontrivial TopologyByExample.FortRows.Space :=
+    inferInstance
 -- fort-uncountable
 noncomputable example : TopologicalSpace (OnePoint (WithDiscreteTopology ℝ)) := inferInstance
 -- member fort-uncountable of fort-spaces: hypothesis uncountable; witness X := WithDiscreteTopology ℝ
@@ -1913,6 +1933,47 @@ example : Cardinal.mk (TopologyByExample.Fortissimo ℝ) = Cardinal.continuum :=
 -- fortissimo-uncountable: weight-at-most-c = true
 example : TopologyByExample.WeightAtMostContinuum (TopologyByExample.Fortissimo ℝ) :=
     TopologyByExample.Fortissimo.weightAtMostContinuum (by change Cardinal.mk (Option ℝ) ≤ Cardinal.continuum; rw [Cardinal.mk_option, Cardinal.mk_real, Cardinal.add_eq_left Cardinal.aleph0_le_continuum (Cardinal.one_le_aleph0.trans Cardinal.aleph0_le_continuum)])
+-- four-point-circle-earring
+noncomputable example : TopologicalSpace TopologyByExample.FiniteCircleEarring.Space := inferInstance
+-- four-point-circle-earring: coherent = true
+example : TopologyByExample.CoherentSpace TopologyByExample.FiniteCircleEarring.Space :=
+    TopologyByExample.FiniteCircleEarring.coherent
+-- four-point-circle-earring: compact-open-basis = true
+example : PrespectralSpace TopologyByExample.FiniteCircleEarring.Space :=
+    TopologyByExample.FiniteCircleEarring.compactOpenBasis
+-- four-point-circle-earring: compact = true
+example : CompactSpace TopologyByExample.FiniteCircleEarring.Space :=
+    TopologyByExample.FiniteCircleEarring.compact
+-- four-point-circle-earring: countably-infinite = true
+example : Cardinal.mk TopologyByExample.FiniteCircleEarring.Space = Cardinal.aleph0 :=
+    TopologyByExample.FiniteCircleEarring.countablyInfinite
+-- four-point-circle-earring: finite-cantor-bendixson-rank = true
+example : TopologyByExample.FiniteCantorBendixsonRankSpace TopologyByExample.FiniteCircleEarring.Space :=
+    TopologyByExample.FiniteCircleEarring.rank
+-- four-point-circle-earring: finitely-generated-fundamental-group = false
+example : ¬(TopologyByExample.FinitelyGeneratedFundamentalGroupSpace TopologyByExample.FiniteCircleEarring.Space) :=
+    TopologyByExample.FiniteCircleEarring.not_fg
+-- four-point-circle-earring: finitely-generated-homology = false
+example : ¬(TopologyByExample.FinitelyGeneratedHomologySpace TopologyByExample.FiniteCircleEarring.Space) :=
+    TopologyByExample.FiniteCircleEarring.not_fgHomology
+-- four-point-circle-earring: path-connected = true
+example : TopologyByExample.PathPreconnectedSpace TopologyByExample.FiniteCircleEarring.Space :=
+    TopologyByExample.FiniteCircleEarring.pathConnected
+-- four-point-circle-earring: semilocally-simply-connected = false
+example : ¬(TopologyByExample.LocalHomotopy.SemiSimple (TopologyByExample.FiniteCircleEarring.Space)) :=
+    TopologyByExample.FiniteCircleEarring.not_semiSimple
+-- four-point-circle-earring: trivial-first-homology = false
+example : ¬(TopologyByExample.TrivialFirstHomologySpace TopologyByExample.FiniteCircleEarring.Space) :=
+    TopologyByExample.FiniteCircleEarring.not_trivialFirstHomology
+-- Result four-point-circle-earring/characters: Infinitely many characters of order two
+noncomputable example := @TopologyByExample.FiniteCircleEarring.infinite_characters
+assert_standard_axioms TopologyByExample.FiniteCircleEarring.infinite_characters
+-- Condition nonempty of four-point-circle-earring
+example : Nonempty TopologyByExample.FiniteCircleEarring.Space :=
+    inferInstance
+-- Condition nontrivial of four-point-circle-earring
+example : Nontrivial TopologyByExample.FiniteCircleEarring.Space :=
+    inferInstance
 -- golomb-space
 noncomputable example : TopologicalSpace TopologyByExample.GolombSpace := inferInstance
 -- golomb-space: biconnected = false

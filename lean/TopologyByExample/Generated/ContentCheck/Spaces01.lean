@@ -187,6 +187,7 @@ public import TopologyByExample.Theorems.EuclideanEmbedding
 public import TopologyByExample.Theorems.ExcludedPointTopologies
 public import TopologyByExample.Theorems.ExtremallyDisconnectedOrder
 public import TopologyByExample.Theorems.FilterAttachment
+public import TopologyByExample.Theorems.FiniteHomotopyExamples
 public import TopologyByExample.Theorems.FixedFan
 public import TopologyByExample.Theorems.FortSpaces
 public import TopologyByExample.Theorems.FortissimoSpaces
@@ -270,6 +271,7 @@ public import TopologyByExample.Theorems.RearrangementNumber.Riemann
 public import TopologyByExample.Theorems.RegularOpenAlgebra
 public import TopologyByExample.Theorems.RightOrderOmegaOneTailBounded
 public import TopologyByExample.Theorems.RightOrderOmegaOneTailClosures
+public import TopologyByExample.Theorems.RigidCountableHomotopy
 public import TopologyByExample.Theorems.ScatteredGaps
 public import TopologyByExample.Theorems.Separation
 public import TopologyByExample.Theorems.SeparationMore
@@ -279,6 +281,7 @@ public import TopologyByExample.Theorems.SeqCompactProduct
 public import TopologyByExample.Theorems.SequentialInverseLimit
 public import TopologyByExample.Theorems.SigmaDiscreteBase
 public import TopologyByExample.Theorems.SigmaLocallyFiniteBase
+public import TopologyByExample.Theorems.SignSphereHomotopy
 public import TopologyByExample.Theorems.SineCurveArcs
 public import TopologyByExample.Theorems.SineOrbits
 public import TopologyByExample.Theorems.SinglePointUnique
@@ -622,6 +625,8 @@ example : Nonempty TopologyByExample.S1ClusterCT2NonUrysohnCM :=
 -- Condition nontrivial of corkscrew-dispersion-tree-non-urysohn
 example : Nontrivial TopologyByExample.S1ClusterCT2NonUrysohnCM :=
     TopologyByExample.S1ClusterCT2NonUrysohnCM.nontrivial
+-- countable-sum-antipodal-sign-triples
+noncomputable example : TopologicalSpace (ℕ × TopologyByExample.SignTriples.Space) := inferInstance
 -- deleted-bernstein-niemytzki-corkscrew
 noncomputable example : TopologicalSpace TopologyByExample.BernsteinNiemytzkiCorkscrew.Deleted := inferInstance
 -- deleted-bernstein-niemytzki-corkscrew: completely-regular = false
@@ -2174,6 +2179,38 @@ example : T1Space TopologyByExample.Spaces.RationalAffinePlaneCoLineSpace.Space 
 -- Condition nonempty of rational-affine-plane-co-line-space
 example : Nonempty TopologyByExample.Spaces.RationalAffinePlaneCoLineSpace.Space :=
     ⟨⟨(0,0)⟩⟩
+-- rigid-fan-earring-extension
+noncomputable example : TopologicalSpace TopologyByExample.RigidHomotopyExtension.Space := inferInstance
+-- rigid-fan-earring-extension: alpha-4 = false
+example : ¬(TopologyByExample.Alpha.Space .four TopologyByExample.RigidHomotopyExtension.Space) :=
+    TopologyByExample.RigidHomotopyExtension.not_alphaFour
+-- rigid-fan-earring-extension: countable-pi-weight = true
+example : TopologyByExample.CountablePiWeight TopologyByExample.RigidHomotopyExtension.Space :=
+    TopologyByExample.RigidHomotopyExtension.countablePiWeight
+-- rigid-fan-earring-extension: finitely-generated-fundamental-group = false
+example : ¬(TopologyByExample.FinitelyGeneratedFundamentalGroupSpace TopologyByExample.RigidHomotopyExtension.Space) :=
+    TopologyByExample.RigidHomotopyExtension.not_fg
+-- rigid-fan-earring-extension: finitely-generated-homology = false
+example : ¬(TopologyByExample.FinitelyGeneratedHomologySpace TopologyByExample.RigidHomotopyExtension.Space) :=
+    TopologyByExample.RigidHomotopyExtension.not_fgHomology
+-- rigid-fan-earring-extension: rigid = true
+example : TopologyByExample.RigidSpace TopologyByExample.RigidHomotopyExtension.Space :=
+    TopologyByExample.RigidHomotopyExtension.rigid
+-- rigid-fan-earring-extension: semilocally-simply-connected = false
+example : ¬(TopologyByExample.LocalHomotopy.SemiSimple (TopologyByExample.RigidHomotopyExtension.Space)) :=
+    TopologyByExample.RigidHomotopyExtension.not_semiSimple
+-- rigid-fan-earring-extension: t1 = false
+example : ¬(T1Space TopologyByExample.RigidHomotopyExtension.Space) :=
+    TopologyByExample.RigidHomotopyExtension.not_t1
+-- rigid-fan-earring-extension: torsion-free-homology = false
+example : ¬(TopologyByExample.TorsionFreeHomologySpace TopologyByExample.RigidHomotopyExtension.Space) :=
+    TopologyByExample.RigidHomotopyExtension.not_torsionFreeHomology
+-- rigid-fan-earring-extension: trivial-first-homology = false
+example : ¬(TopologyByExample.TrivialFirstHomologySpace TopologyByExample.RigidHomotopyExtension.Space) :=
+    TopologyByExample.RigidHomotopyExtension.not_trivialFirstHomology
+-- Condition nonempty of rigid-fan-earring-extension
+example : Nonempty TopologyByExample.RigidHomotopyExtension.Space :=
+    inferInstance
 -- rigid-tree-naturals-continuum-power
 noncomputable example : TopologicalSpace TopologyByExample.RigidTreeAttachment.Power := inferInstance
 -- rigid-tree-naturals-continuum-power: cardinality-at-most-c = false

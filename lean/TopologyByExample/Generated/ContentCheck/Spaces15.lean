@@ -70,6 +70,7 @@ public import TopologyByExample.Spaces.FranklinRajagopalanPowerNormal
 public import TopologyByExample.Spaces.FranklinRajagopalanSums
 public import TopologyByExample.Spaces.HomogeneousCellularity.CardinalInvariants
 public import TopologyByExample.Spaces.HomogeneousCellularity.Properties
+public import TopologyByExample.Spaces.IncidenceChain
 public import TopologyByExample.Spaces.JiaDcpo
 public import TopologyByExample.Spaces.LeftRay
 public import TopologyByExample.Spaces.LexicographicHomogeneous
@@ -144,6 +145,7 @@ public import TopologyByExample.Theorems.CardinalityOnlyMainClosures
 public import TopologyByExample.Theorems.CardinalitySpaceCoverage
 public import TopologyByExample.Theorems.CardinalityTransfers
 public import TopologyByExample.Theorems.CauchySequenceCompletion
+public import TopologyByExample.Theorems.ChainBases
 public import TopologyByExample.Theorems.CircleLocallyContractible
 public import TopologyByExample.Theorems.ClopenExamples
 public import TopologyByExample.Theorems.ClosedDiscreteMetacompactExamples
@@ -167,6 +169,7 @@ public import TopologyByExample.Theorems.ConeIntegers
 public import TopologyByExample.Theorems.Connectedness
 public import TopologyByExample.Theorems.ConnectednessExtremes
 public import TopologyByExample.Theorems.CountableDispersionSet
+public import TopologyByExample.Theorems.CoverGames
 public import TopologyByExample.Theorems.CoverMorePara
 public import TopologyByExample.Theorems.CuratedHundredResolutions
 public import TopologyByExample.Theorems.CutMore
@@ -288,6 +291,7 @@ public import TopologyByExample.Theorems.RightOrderTopologies
 public import TopologyByExample.Theorems.ScatteredGaps
 public import TopologyByExample.Theorems.SeparableCompression
 public import TopologyByExample.Theorems.Separation
+public import TopologyByExample.Theorems.SeparationMore
 public import TopologyByExample.Theorems.SeparationQuotient
 public import TopologyByExample.Theorems.SeparationVariants
 public import TopologyByExample.Theorems.SeqCompactProduct
@@ -619,6 +623,9 @@ example : TopologyByExample.EmbeddableInRealLine (ℕ → Bool) :=
 -- cantor-set: linearly-orderable = true
 example : ∃ o : LinearOrder (ℕ → Bool), @OrderTopology (ℕ → Bool) _ o.toPreorder :=
     TopologyByExample.CompactHausdorff.cantorSet_linearlyOrderable
+-- cantor-set: rothberger = false
+example : ¬(TopologyByExample.CoverGames.Wins .point .one .sequence (ℕ → Bool)) :=
+    TopologyByExample.cantor_not_rothberger
 -- cantor-set: strongly-2-homogeneous = true
 example : TopologyByExample.StronglyTwoHomogeneousSpace (ℕ → Bool) :=
     TopologyByExample.HomeoGroups.cantor_stronglyTwoHomogeneous
@@ -1332,6 +1339,41 @@ noncomputable example := @TopologyByExample.HomogeneousCellularity.HomogeneousCe
 assert_standard_axioms TopologyByExample.HomogeneousCellularity.HomogeneousCellularityAlephOne.topCellularity_eq_and_topWeight_eq
 -- Condition nonempty of homogeneous-cellularity-aleph-one
 example : Nonempty TopologyByExample.HomogeneousCellularity.HomogeneousCellularityAlephOne :=
+    inferInstance
+-- incidence-chain
+noncomputable example : TopologicalSpace TopologyByExample.IncidenceChain.Space := inferInstance
+-- incidence-chain: countably-paracompact = false
+example : ¬(TopologyByExample.CountablyParacompactSpace TopologyByExample.IncidenceChain.Space) :=
+    TopologyByExample.IncidenceChain.not_countablyParacompact
+-- incidence-chain: functionally-hausdorff = false
+example : ¬(TopologyByExample.FunctionallyHausdorffSpace TopologyByExample.IncidenceChain.Space) :=
+    TopologyByExample.IncidenceChain.not_functionallyHausdorff
+-- incidence-chain: meta-lindelof = false
+example : ¬(TopologyByExample.MetaLindelofSpace TopologyByExample.IncidenceChain.Space) :=
+    TopologyByExample.IncidenceChain.not_metaLindelof
+-- incidence-chain: pseudonormal = false
+example : ¬(TopologyByExample.PseudonormalSpace TopologyByExample.IncidenceChain.Space) :=
+    TopologyByExample.IncidenceChain.not_pseudonormal
+-- incidence-chain: regular = true
+example : RegularSpace TopologyByExample.IncidenceChain.Space :=
+    inferInstance
+-- incidence-chain: sigma-locally-finite-k-network = true
+example : TopologyByExample.SigmaLocallyFiniteKNetwork TopologyByExample.IncidenceChain.Space :=
+    inferInstance
+-- incidence-chain: t1 = true
+example : T1Space TopologyByExample.IncidenceChain.Space :=
+    inferInstance
+-- Result incidence-chain/meeting-neighbourhoods: Neighbourhoods of a sequence of vertices
+noncomputable example := @TopologyByExample.IncidenceChain.intersects
+assert_standard_axioms TopologyByExample.IncidenceChain.intersects
+-- Result incidence-chain/common-end-values: Equal values at the ends
+noncomputable example := @TopologyByExample.IncidenceChain.same_ends
+assert_standard_axioms TopologyByExample.IncidenceChain.same_ends
+-- Condition nonempty of incidence-chain
+example : Nonempty TopologyByExample.IncidenceChain.Space :=
+    inferInstance
+-- Condition nontrivial of incidence-chain
+example : Nontrivial TopologyByExample.IncidenceChain.Space :=
     inferInstance
 -- jia-dcpo
 noncomputable example : TopologicalSpace TopologyByExample.JiaDcpo := inferInstance

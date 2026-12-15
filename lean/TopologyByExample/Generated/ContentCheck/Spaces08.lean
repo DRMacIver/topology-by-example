@@ -112,6 +112,7 @@ public import TopologyByExample.Spaces.RealsCocountablePoint
 public import TopologyByExample.Spaces.RealsContinuumPower
 public import TopologyByExample.Spaces.RightOrderOmegaOneTailSpaces
 public import TopologyByExample.Spaces.RigidContinuumCube
+public import TopologyByExample.Spaces.RigidCozero
 public import TopologyByExample.Spaces.RigidTreeExtensions
 public import TopologyByExample.Spaces.RigidTreeLayer
 public import TopologyByExample.Spaces.ScottArensBernsteinSpace
@@ -161,6 +162,7 @@ public import TopologyByExample.Theorems.ConnectednessExtremes
 public import TopologyByExample.Theorems.CorkscrewMillerMainClosures
 public import TopologyByExample.Theorems.CorkscrewTreeHomeoFixed
 public import TopologyByExample.Theorems.CountableDispersionSet
+public import TopologyByExample.Theorems.CozeroComplements
 public import TopologyByExample.Theorems.CutMore
 public import TopologyByExample.Theorems.CutPoints
 public import TopologyByExample.Theorems.DenseFilterExpansion
@@ -227,6 +229,7 @@ public import TopologyByExample.Theorems.Morita.BingH
 public import TopologyByExample.Theorems.Morita.ChibaPrzymusinskiRudin.BingSpace
 public import TopologyByExample.Theorems.Morita.MichaelType
 public import TopologyByExample.Theorems.NetworkExtensions
+public import TopologyByExample.Theorems.NetworkKernels
 public import TopologyByExample.Theorems.Networks
 public import TopologyByExample.Theorems.NewHelperBaseMainClosures
 public import TopologyByExample.Theorems.OnePointWithTop
@@ -1523,6 +1526,12 @@ example (required_pos_diamond : TopologyByExample.OrdinalCombinatorics.Diamond) 
 -- nyikos-diamond-dowker: first-countable = true
 example (required_pos_diamond : TopologyByExample.OrdinalCombinatorics.Diamond) : FirstCountableTopology (TopologyByExample.NyikosDowker.Space required_pos_diamond) :=
     inferInstance
+-- nyikos-diamond-dowker: hereditarily-separable = true
+example (required_pos_diamond : TopologyByExample.OrdinalCombinatorics.Diamond) : TopologyByExample.HereditarilySeparableSpace (TopologyByExample.NyikosDowker.Space required_pos_diamond) :=
+    by exact TopologyByExample.NyikosDowker.hereditarilySeparable required_pos_diamond
+-- nyikos-diamond-dowker: locally-countable = true
+example (required_pos_diamond : TopologyByExample.OrdinalCombinatorics.Diamond) : TopologyByExample.LocallyCountableSpace (TopologyByExample.NyikosDowker.Space required_pos_diamond) :=
+    by exact TopologyByExample.NyikosDowker.locallyCountable required_pos_diamond
 -- nyikos-diamond-dowker: scattered = true
 example (required_pos_diamond : TopologyByExample.OrdinalCombinatorics.Diamond) : TopologyByExample.ScatteredSpace (TopologyByExample.NyikosDowker.Space required_pos_diamond) :=
     inferInstance
@@ -2380,6 +2389,17 @@ example : Nonempty TopologyByExample.RigidNonCoherent :=
 -- Condition nontrivial of rigid-non-coherent
 example : Nontrivial TopologyByExample.RigidNonCoherent :=
     TopologyByExample.RigidNonCoherent.instNontrivial
+-- rigid-rationals
+noncomputable example : TopologicalSpace TopologyByExample.RigidRationals.Space := inferInstance
+-- rigid-rationals: cozero-complemented = false
+example : ¬(TopologyByExample.CozeroComplementedSpace TopologyByExample.RigidRationals.Space) :=
+    TopologyByExample.RigidRationals.not_cozero
+-- rigid-rationals: rigid = true
+example : TopologyByExample.RigidSpace TopologyByExample.RigidRationals.Space :=
+    TopologyByExample.RigidRationals.rigid
+-- Condition nonempty of rigid-rationals
+example : Nonempty TopologyByExample.RigidRationals.Space :=
+    inferInstance
 -- scattered-plane-line-quotient
 noncomputable example (required_pos_ch : Cardinal.continuum.{0} = Cardinal.aleph 1) : TopologicalSpace (TopologyByExample.CHScattered.Single required_pos_ch) := inferInstance
 -- scattered-plane-line-quotient: first-countable = false

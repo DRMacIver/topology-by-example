@@ -49,6 +49,7 @@ public import TopologyByExample.Spaces.CompactHausdorffBatch7Track1
 public import TopologyByExample.Spaces.ConcentricCircles
 public import TopologyByExample.Spaces.GenericLuzinSelection
 public import TopologyByExample.Spaces.HewittBands
+public import TopologyByExample.Spaces.RigidCozero
 public import TopologyByExample.Spaces.StarMetrization
 public import TopologyByExample.Theorems.AbelianSummands
 public import TopologyByExample.Theorems.AlexandrovSpaces
@@ -174,6 +175,7 @@ public import TopologyByExample.Theorems.DenseOpenRefinement
 public import TopologyByExample.Theorems.Develop
 public import TopologyByExample.Theorems.Developments
 public import TopologyByExample.Theorems.DimensionOrigins
+public import TopologyByExample.Theorems.DimensionPairs
 public import TopologyByExample.Theorems.DispersionHomotopy
 public import TopologyByExample.Theorems.DispersionPoint
 public import TopologyByExample.Theorems.DispersionT0
@@ -208,6 +210,7 @@ public import TopologyByExample.Theorems.FullNormalityTransfers
 public import TopologyByExample.Theorems.GDeltaProperties
 public import TopologyByExample.Theorems.GeneralTopologyDefinitions
 public import TopologyByExample.Theorems.GenericPoints
+public import TopologyByExample.Theorems.GoodManifoldPairs
 public import TopologyByExample.Theorems.GreedyAverage
 public import TopologyByExample.Theorems.GridProperties
 public import TopologyByExample.Theorems.HalfLineCharts
@@ -386,6 +389,7 @@ public import TopologyByExample.Theorems.SumDevelopable
 public import TopologyByExample.Theorems.SumKSpaceReflections
 public import TopologyByExample.Theorems.T0BiconnectedNoDispersionObstructions
 public import TopologyByExample.Theorems.TightnessNetworkBounds
+public import TopologyByExample.Theorems.TorontoPairs
 public import TopologyByExample.Theorems.TotallyPathDisconnectedHomotopy
 public import TopologyByExample.Theorems.TowerCardinalityCases
 public import TopologyByExample.Theorems.TriageBatch10Theorems
@@ -609,6 +613,9 @@ example (X : Type u) [TopologicalSpace X] [TopologyByExample.AlmostDiscreteSpace
 example (X : Type u) [TopologicalSpace X] (h1 : TopologyByExample.Alpha.Space .one X) :
     TopologyByExample.Alpha.Space .half X :=
     TopologyByExample.Alpha.one_half h1
+-- alpha-properties-hereditary: The sequence amalgamation properties are hereditary
+noncomputable example := @TopologyByExample.Alpha.of_embedding
+assert_standard_axioms TopologyByExample.Alpha.of_embedding
 -- anticompact-countable-network-implies-countable-k-network: In an anticompact space a countable network is a countable $k$-network
 example (X : Type u) [TopologicalSpace X] [TopologyByExample.AnticompactSpace X] [TopologyByExample.CountableNetwork X] :
     TopologyByExample.CountableKNetwork X :=
@@ -1852,6 +1859,10 @@ assert_standard_axioms TopologyByExample.countablyParacompactSpace_iff_normalSpa
 example (X : Type u) [TopologicalSpace X] [TopologyByExample.DyadicSpace X] :
     CompactSpace X :=
     TopologyByExample.CompactHausdorff.dyadic_compact
+-- embeddable-in-euclidean-space-implies-countable-dimensional: Subspaces of Euclidean spaces are countable-dimensional
+example (X : Type u) [TopologicalSpace X] [TopologyByExample.EuclideanEmbeddable X] :
+    TopologyByExample.CountableDimensionalSpace X :=
+    TopologyByExample.EuclideanEmbeddable.countableDimensional
 -- embeddable-in-euclidean-space-implies-second-countable: Spaces embeddable in Euclidean space are second countable
 example (X : Type u) [TopologicalSpace X] [TopologyByExample.EuclideanEmbeddable X] :
     SecondCountableTopology X :=
@@ -2215,6 +2226,10 @@ assert_standard_axioms TopologyByExample.BingExampleG.compatible_of_bounded
 -- infinite-maximal-almost-disjoint-family: There exists an infinite maximal almost-disjoint family
 noncomputable example := @TopologyByExample.exists_infinite_maximalAlmostDisjointFamily
 assert_standard_axioms TopologyByExample.exists_infinite_maximalAlmostDisjointFamily
+-- infinite-toronto-finitely-many-open-sets-implies-indiscrete: Infinite Toronto spaces with finitely many open sets are indiscrete
+example (X : Type u) [TopologicalSpace X] [TopologyByExample.TorontoSpace X] (h2 : ¬(Finite X)) (h3 : Finite (TopologicalSpace.Opens X)) :
+    IndiscreteTopology X :=
+    by have : Infinite X := not_finite_iff_infinite.mp h2; exact TopologyByExample.TorontoSpace.indiscrete_of_finiteOpens h3
 -- jones-lemma-completely-normal-separable: In a separable completely normal space every discrete subspace has at most continuum many subsets
 noncomputable example := @TopologyByExample.two_pow_mk_le_continuum_of_completelyNormalSpace
 assert_standard_axioms TopologyByExample.two_pow_mk_le_continuum_of_completelyNormalSpace
@@ -2358,6 +2373,10 @@ example (X : Type u) [TopologicalSpace X] [TopologyByExample.CountableSpread X] 
 example (X : Type u) [TopologicalSpace X] [TopologyByExample.LocallyCountableSpace X] [LindelofSpace X] :
     Countable X :=
     TopologyByExample.LocallyCountableSpace.countable
+-- locally-euclidean-half-space-implies-locally-compact: Euclidean half-space charts give local compactness
+example (X : Type u) [TopologicalSpace X] (h1 : TopologyByExample.LocalModels.Variable true X) :
+    LocallyCompactSpace X :=
+    TopologyByExample.LocalModels.compact_of_half h1
 -- locally-euclidean-implies-locally-metrizable: Every space that is locally Euclidean is locally metrizable
 example (X : Type u) [TopologicalSpace X] (h1 : TopologyByExample.LocalModels.Variable false X) :
     TopologyByExample.LocallyMetrizableSpace X :=
@@ -2569,6 +2588,10 @@ example (X : Type u) [TopologicalSpace X] [TopologicalSpace.SeparableSpace X] [T
 example (X : Type u) [TopologicalSpace X] (h1 : TopologyByExample.CoverGames.Wins .omega .one .sequence X) :
     TopologyByExample.CoverGames.Wins .omega .fin .sequence X :=
     TopologyByExample.CoverGames.Wins.finite h1
+-- omega-rothberger-implies-rothberger: $\omega$-Rothberger spaces are Rothberger
+example (X : Type u) [TopologicalSpace X] (h1 : TopologyByExample.CoverGames.Wins .omega .one .sequence X) :
+    TopologyByExample.CoverGames.Wins .point .one .sequence X :=
+    TopologyByExample.CoverGames.rothberger_of_omega h1
 -- one-point-compactification-almost-discrete-t1-locally-hausdorff: The one-point compactification of an almost discrete T₁ space is locally Hausdorff
 example (X : Type u) [TopologicalSpace X] :
     ((T1Space X) → (TopologyByExample.AlmostDiscreteSpace X) → (TopologyByExample.LocallyHausdorffSpace (OnePoint X))) :=
@@ -3451,6 +3474,9 @@ example (X : Type u) [TopologicalSpace X] [RegularSpace X] [TopologyByExample.Si
 -- retained-stage-union-dense: Retained stages are dense in a split inverse limit
 noncomputable example := @TopologyByExample.SequentialInverseLimit.dense_retainedStage_union
 assert_standard_axioms TopologyByExample.SequentialInverseLimit.dense_retainedStage_union
+-- rigid-extension-cozero-isolated: Cozero complementation in the rigid extension forces an isolated point
+noncomputable example := @TopologyByExample.RigidRetraction.isolated_of_cozero
+assert_standard_axioms TopologyByExample.RigidRetraction.isolated_of_cozero
 -- rigid-implies-t0: Every rigid space is T₀
 example (X : Type u) [TopologicalSpace X] [TopologyByExample.RigidSpace X] :
     T0Space X :=
@@ -3666,6 +3692,12 @@ example (X : Type u) [TopologicalSpace X] [TopologyByExample.StronglyKCSpace X] 
 -- strongly-kc-power-countable-index: A strongly KC power of a nontrivial space has countable index set
 noncomputable example := @TopologyByExample.countable_index_of_stronglyKC_power
 assert_standard_axioms TopologyByExample.countable_index_of_stronglyKC_power
+-- strongly-locally-homogeneous-from-open-cover: Strong local homogeneity from an open cover
+noncomputable example := @TopologyByExample.StronglyLocallyHomogeneousSpace.of_open_cover
+assert_standard_axioms TopologyByExample.StronglyLocallyHomogeneousSpace.of_open_cover
+-- strongly-zero-dimensional-from-interval-omission: Clopen separators from omitted real values
+noncomputable example := @TopologyByExample.StronglyZeroDimensionalSpace.of_interval_omission
+assert_standard_axioms TopologyByExample.StronglyZeroDimensionalSpace.of_interval_omission
 -- submetacompact-implies-countably-metacompact: Submetacompact spaces are countably metacompact
 example (X : Type u) [TopologicalSpace X] [TopologyByExample.SubmetacompactSpace X] :
     TopologyByExample.CountablyMetacompactSpace X :=

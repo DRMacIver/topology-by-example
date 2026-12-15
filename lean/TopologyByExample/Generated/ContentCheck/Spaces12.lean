@@ -116,6 +116,7 @@ public import TopologyByExample.Spaces.VaughanLocalCountability
 public import TopologyByExample.Spaces.VaughanSpace
 public import TopologyByExample.Spaces.WheelAdditionalProperties
 public import TopologyByExample.Theorems.AlexandrovSpaces
+public import TopologyByExample.Theorems.AlphaProperties
 public import TopologyByExample.Theorems.ArcConnectedness
 public import TopologyByExample.Theorems.ArcTransfers
 public import TopologyByExample.Theorems.BaloghCantorBouquetMainClosures
@@ -254,6 +255,7 @@ public import TopologyByExample.Theorems.ResidualContinuumCardinalities
 public import TopologyByExample.Theorems.RightOrderOmegaOneTailBounded
 public import TopologyByExample.Theorems.RightOrderOmegaOneTailClosures
 public import TopologyByExample.Theorems.RightOrderTopologies
+public import TopologyByExample.Theorems.ScottPairs
 public import TopologyByExample.Theorems.SeparatedActions
 public import TopologyByExample.Theorems.Separation
 public import TopologyByExample.Theorems.SeparationMore
@@ -2520,6 +2522,32 @@ example : ¬(TopologyByExample.SoberSpace TopologyByExample.ScaleDcpo) :=
     TopologyByExample.ScaleDcpo.not_soberSpace
 -- Condition nonempty of scale-dcpo
 example : Nonempty TopologyByExample.ScaleDcpo :=
+    inferInstance
+-- sierpinski-continuum-power
+noncomputable example : TopologicalSpace TopologyByExample.SierpinskiPower.Space := inferInstance
+-- sierpinski-continuum-power: alpha-4 = false
+example : ¬(TopologyByExample.Alpha.Space .four TopologyByExample.SierpinskiPower.Space) :=
+    TopologyByExample.SierpinskiPower.not_alphaFour
+-- sierpinski-continuum-power: b-space = true
+example : TopologyByExample.BSpace TopologyByExample.SierpinskiPower.Space :=
+    TopologyByExample.SierpinskiPower.bSpace
+-- sierpinski-continuum-power: coherent = true
+example : TopologyByExample.CoherentSpace TopologyByExample.SierpinskiPower.Space :=
+    TopologyByExample.SierpinskiPower.coherent
+-- sierpinski-continuum-power: compact = true
+example : CompactSpace TopologyByExample.SierpinskiPower.Space :=
+    TopologyByExample.SierpinskiPower.compact
+-- sierpinski-continuum-power: contains-beta-nat = true
+example : TopologyByExample.ContainsBetaNat TopologyByExample.SierpinskiPower.Space :=
+    TopologyByExample.SierpinskiPower.containsBeta
+-- sierpinski-continuum-power: d-space = true
+example : TopologyByExample.DSpace TopologyByExample.SierpinskiPower.Space :=
+    TopologyByExample.SierpinskiPower.dSpace
+-- Condition nonempty of sierpinski-continuum-power
+example : Nonempty TopologyByExample.SierpinskiPower.Space :=
+    inferInstance
+-- Condition nontrivial of sierpinski-continuum-power
+example : Nontrivial TopologyByExample.SierpinskiPower.Space :=
     inferInstance
 -- sierpinski-space
 noncomputable example : TopologicalSpace Prop := inferInstance

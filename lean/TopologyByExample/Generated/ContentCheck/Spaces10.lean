@@ -196,6 +196,7 @@ public import TopologyByExample.Theorems.ExcludedPointTopologies
 public import TopologyByExample.Theorems.ExtremallyDisconnectedOrder
 public import TopologyByExample.Theorems.FilterAttachment
 public import TopologyByExample.Theorems.FinalTopologyArcs
+public import TopologyByExample.Theorems.FiniteHomotopyExamples
 public import TopologyByExample.Theorems.FixedMore
 public import TopologyByExample.Theorems.FixedPlanes
 public import TopologyByExample.Theorems.FortSpaces
@@ -302,6 +303,7 @@ public import TopologyByExample.Theorems.SeqCompactProduct
 public import TopologyByExample.Theorems.SequentialInverseLimit
 public import TopologyByExample.Theorems.SigmaDiscreteBase
 public import TopologyByExample.Theorems.SigmaLocallyFiniteBase
+public import TopologyByExample.Theorems.SignSphereHomotopy
 public import TopologyByExample.Theorems.SingularHomologyMayerVietoris
 public import TopologyByExample.Theorems.SlitCompletion
 public import TopologyByExample.Theorems.SmallCardinalityLargeWeight
@@ -418,6 +420,53 @@ example (α : Ordinal.{0}) :
 example (α : Ordinal.{0}) :
     WeaklyLocallyCompactSpace (Set.Iio α) :=
     TopologyByExample.OrdinalSpace.weaklyLocallyCompactSpace
+-- antipodal-sign-triples
+noncomputable example : TopologicalSpace TopologyByExample.SignTriples.Space := inferInstance
+-- antipodal-sign-triples: abelian-fundamental-group = true
+example : TopologyByExample.AbelianFundamentalGroupSpace TopologyByExample.SignTriples.Space :=
+    TopologyByExample.SignTriples.abelianFundamentalGroup
+-- antipodal-sign-triples: aspherical = false
+example : ¬(TopologyByExample.AsphericalSpace TopologyByExample.SignTriples.Space) :=
+    TopologyByExample.SignTriples.quotient_not_aspherical
+-- antipodal-sign-triples: dim-at-most-one = false
+example : ¬(TopologyByExample.DimAtMostOneSpace TopologyByExample.SignTriples.Space) :=
+    TopologyByExample.SignTriples.not_dimAtMostOne
+-- antipodal-sign-triples: finite-fundamental-group = true
+example : TopologyByExample.FiniteFundamentalGroupSpace TopologyByExample.SignTriples.Space :=
+    TopologyByExample.SignTriples.finiteFundamentalGroup
+-- antipodal-sign-triples: finite = true
+example : Finite TopologyByExample.SignTriples.Space :=
+    TopologyByExample.SignTriples.finite
+-- antipodal-sign-triples: path-connected = true
+example : TopologyByExample.PathPreconnectedSpace TopologyByExample.SignTriples.Space :=
+    TopologyByExample.SignTriples.path_connected
+-- antipodal-sign-triples: t0 = true
+example : T0Space TopologyByExample.SignTriples.Space :=
+    TopologyByExample.SignTriples.t0
+-- antipodal-sign-triples: t1 = false
+example : ¬(T1Space TopologyByExample.SignTriples.Space) :=
+    TopologyByExample.SignTriples.not_t1
+-- antipodal-sign-triples: torsion-free-fundamental-group = false
+example : ¬(TopologyByExample.TorsionFreeFundamentalGroupSpace TopologyByExample.SignTriples.Space) :=
+    TopologyByExample.SignTriples.not_torsionFreeFundamentalGroup
+-- antipodal-sign-triples: torsion-free-homology = false
+example : ¬(TopologyByExample.TorsionFreeHomologySpace TopologyByExample.SignTriples.Space) :=
+    TopologyByExample.SignTriples.not_torsionFreeHomology
+-- Result antipodal-sign-triples/fibres: Fibres of the sign projection
+noncomputable example := @TopologyByExample.SignTriples.project_eq_iff
+assert_standard_axioms TopologyByExample.SignTriples.project_eq_iff
+-- Result antipodal-sign-triples/double-covering: The sign projection is a double covering
+noncomputable example := @TopologyByExample.SignTriples.quotient_covering
+assert_standard_axioms TopologyByExample.SignTriples.quotient_covering
+-- Result antipodal-sign-triples/fundamental-group: The fundamental group is cyclic of order two
+noncomputable example := @TopologyByExample.SignTriples.fundamentalGroup
+assert_standard_axioms TopologyByExample.SignTriples.fundamentalGroup
+-- Condition nonempty of antipodal-sign-triples
+example : Nonempty TopologyByExample.SignTriples.Space :=
+    TopologyByExample.SignTriples.nonempty
+-- Condition nontrivial of antipodal-sign-triples
+example : Nontrivial TopologyByExample.SignTriples.Space :=
+    TopologyByExample.SignTriples.nontrivial
 -- beta-half-line-identified-pair
 noncomputable example : TopologicalSpace TopologyByExample.BetaHalfLineIdentifiedPair.Space := inferInstance
 -- beta-half-line-identified-pair: compact = true

@@ -25,6 +25,7 @@ public import TopologyByExample.Operators.Wedge
 public import TopologyByExample.Spaces.AntipodalSequences
 public import TopologyByExample.Spaces.BaireSpace
 public import TopologyByExample.Spaces.BiconnectedBridgeParacompactProfiles
+public import TopologyByExample.Spaces.BranchingLine
 public import TopologyByExample.Spaces.CWKlein
 public import TopologyByExample.Spaces.CWKleinAttachments
 public import TopologyByExample.Spaces.CWKleinCells
@@ -125,6 +126,7 @@ public import TopologyByExample.Spaces.Sphere
 public import TopologyByExample.Spaces.SplitIntervalPseudoArc
 public import TopologyByExample.Spaces.SuslinCantorCone
 public import TopologyByExample.Spaces.SwingleProfiles
+public import TopologyByExample.Spaces.SymmetricFan
 public import TopologyByExample.Spaces.Telophase
 public import TopologyByExample.Spaces.ThomasPlank
 public import TopologyByExample.Spaces.TightNovak
@@ -137,6 +139,7 @@ public import TopologyByExample.Spaces.WheelAdditionalProperties
 public import TopologyByExample.Spaces.WheelWithoutHub
 public import TopologyByExample.Spaces.WilanskyUltrafilterSpace
 public import TopologyByExample.Theorems.AlexandrovSpaces
+public import TopologyByExample.Theorems.AlphaProperties
 public import TopologyByExample.Theorems.ArcConnectedness
 public import TopologyByExample.Theorems.ArcExampleCoverage
 public import TopologyByExample.Theorems.ArcTransfers
@@ -201,6 +204,7 @@ public import TopologyByExample.Theorems.DowkerAlephTwo.Topology
 public import TopologyByExample.Theorems.Effros
 public import TopologyByExample.Theorems.EmbeddedArcs
 public import TopologyByExample.Theorems.ErdosInfinityFixed
+public import TopologyByExample.Theorems.EuclideanCharts
 public import TopologyByExample.Theorems.EuclideanEmbedding
 public import TopologyByExample.Theorems.EventualBounds
 public import TopologyByExample.Theorems.ExcludedPointTopologies
@@ -548,6 +552,29 @@ example : Nonempty TopologyByExample.AlexandroffDuplicateCantor.Space :=
 -- Condition nontrivial of alexandroff-duplicate-cantor
 example : Nontrivial TopologyByExample.AlexandroffDuplicateCantor.Space :=
     TopologyByExample.AlexandroffDuplicateCantor.nontrivial
+-- branching-line
+noncomputable example : TopologicalSpace TopologyByExample.BranchingLine.Space := inferInstance
+-- branching-line: cozero-complemented = false
+example : ¬(TopologyByExample.CozeroComplementedSpace TopologyByExample.BranchingLine.Space) :=
+    TopologyByExample.BranchingLine.not_cozero
+-- branching-line: has-cut-point = true
+example : TopologyByExample.HasCutPoint TopologyByExample.BranchingLine.Space :=
+    TopologyByExample.BranchingLine.has_cut
+-- branching-line: homogeneous = true
+example : TopologyByExample.HomogeneousSpace TopologyByExample.BranchingLine.Space :=
+    TopologyByExample.BranchingLine.homogeneous
+-- branching-line: locally-one-euclidean = true
+example : TopologyByExample.LocalModels.Charts TopologyByExample.BranchingLine.Space ℝ :=
+    TopologyByExample.BranchingLine.charts
+-- Result branching-line/branches: Open branches
+noncomputable example := @TopologyByExample.BranchingLine.embedding
+assert_standard_axioms TopologyByExample.BranchingLine.embedding
+-- Condition nonempty of branching-line
+example : Nonempty TopologyByExample.BranchingLine.Space :=
+    inferInstance
+-- Condition nontrivial of branching-line
+example : Nontrivial TopologyByExample.BranchingLine.Space :=
+    inferInstance
 -- bridge-tree-bing-h
 noncomputable example : TopologicalSpace TopologyByExample.BridgeProfiles.BingH := inferInstance
 -- bridge-tree-bing-h: baire = false
@@ -3043,6 +3070,23 @@ example : Nonempty TopologyByExample.SwingleArensLocal :=
 -- Condition nontrivial of swingle-arens-local
 example : Nontrivial TopologyByExample.SwingleArensLocal :=
     TopologyByExample.SwingleArensLocal.nontrivial
+-- symmetric-fan
+noncomputable example : TopologicalSpace TopologyByExample.SymmetricFan.Point := inferInstance
+-- symmetric-fan: alpha-4 = false
+example : ¬(TopologyByExample.Alpha.Space .four TopologyByExample.SymmetricFan.Point) :=
+    TopologyByExample.SymmetricFan.not_alphaFour
+-- symmetric-fan: countable = true
+example : Countable TopologyByExample.SymmetricFan.Point :=
+    inferInstance
+-- symmetric-fan: symmetrizable = true
+example : TopologyByExample.Develop.Symmetrizable TopologyByExample.SymmetricFan.Point :=
+    TopologyByExample.SymmetricFan.symmetrizable
+-- Condition nonempty of symmetric-fan
+example : Nonempty TopologyByExample.SymmetricFan.Point :=
+    inferInstance
+-- Condition nontrivial of symmetric-fan
+example : Nontrivial TopologyByExample.SymmetricFan.Point :=
+    inferInstance
 -- tight-novak
 noncomputable example : TopologicalSpace TopologyByExample.TightNovak.Space := inferInstance
 -- tight-novak: anticompact = true

@@ -207,6 +207,7 @@ public import TopologyByExample.Theorems.FixedMore
 public import TopologyByExample.Theorems.FortSpaces
 public import TopologyByExample.Theorems.FortissimoSpaces
 public import TopologyByExample.Theorems.FullNormality
+public import TopologyByExample.Theorems.GoodManifoldPairs
 public import TopologyByExample.Theorems.GridProperties
 public import TopologyByExample.Theorems.HewittRealcompactification
 public import TopologyByExample.Theorems.HomeomorphismGroupBoost
@@ -225,6 +226,7 @@ public import TopologyByExample.Theorems.KappaDowker.Cardinals
 public import TopologyByExample.Theorems.KappaDowker.Normal
 public import TopologyByExample.Theorems.LinesWithOrigins
 public import TopologyByExample.Theorems.LinkedFilterRecursion
+public import TopologyByExample.Theorems.LocalHomotopy
 public import TopologyByExample.Theorems.LocalMoreObstructions
 public import TopologyByExample.Theorems.LocalMoreRays
 public import TopologyByExample.Theorems.LocalOrder
@@ -1712,6 +1714,9 @@ example : TopologyByExample.EmbeddableInRealLine Bool :=
     TopologyByExample.PolishSpaces.bool_embeddableInRealLine
 -- good-dowker-manifold
 noncomputable example (required_pos_club_2d_guessing_2d_star : TopologyByExample.OrdinalCombinatorics.ClubGuessingStar) : TopologicalSpace (TopologyByExample.GoodManifold.Space required_pos_club_2d_guessing_2d_star) := inferInstance
+-- good-dowker-manifold: acyclic = true
+example (required_pos_club_2d_guessing_2d_star : TopologyByExample.OrdinalCombinatorics.ClubGuessingStar) : TopologyByExample.AcyclicSpace (TopologyByExample.GoodManifold.Space required_pos_club_2d_guessing_2d_star) :=
+    by exact TopologyByExample.GoodManifold.acyclic required_pos_club_2d_guessing_2d_star
 -- good-dowker-manifold: arc-connected = true
 example (required_pos_club_2d_guessing_2d_star : TopologyByExample.OrdinalCombinatorics.ClubGuessingStar) : TopologyByExample.ArcConnectedSpace (TopologyByExample.GoodManifold.Space required_pos_club_2d_guessing_2d_star) :=
     inferInstance
@@ -1733,18 +1738,33 @@ example (required_pos_club_2d_guessing_2d_star : TopologyByExample.OrdinalCombin
 -- good-dowker-manifold: has-countable-dispersion-set = false
 example (required_pos_club_2d_guessing_2d_star : TopologyByExample.OrdinalCombinatorics.ClubGuessingStar) : ¬(TopologyByExample.HasCountableDispersionSet (TopologyByExample.GoodManifold.Space required_pos_club_2d_guessing_2d_star)) :=
     TopologyByExample.Theorems.MediumCluster9MainClosures.goodManifold_not_hasCountableDispersionSet required_pos_club_2d_guessing_2d_star
+-- good-dowker-manifold: has-cut-point = false
+example (required_pos_club_2d_guessing_2d_star : TopologyByExample.OrdinalCombinatorics.ClubGuessingStar) : ¬(TopologyByExample.HasCutPoint (TopologyByExample.GoodManifold.Space required_pos_club_2d_guessing_2d_star)) :=
+    by exact TopologyByExample.GoodManifold.no_cut_point required_pos_club_2d_guessing_2d_star
 -- good-dowker-manifold: locally-arc-connected = true
 example (required_pos_club_2d_guessing_2d_star : TopologyByExample.OrdinalCombinatorics.ClubGuessingStar) : TopologyByExample.LocallyArcConnectedSpace (TopologyByExample.GoodManifold.Space required_pos_club_2d_guessing_2d_star) :=
     inferInstance
 -- good-dowker-manifold: locally-compact = true
 example (required_pos_club_2d_guessing_2d_star : TopologyByExample.OrdinalCombinatorics.ClubGuessingStar) : LocallyCompactSpace (TopologyByExample.GoodManifold.Space required_pos_club_2d_guessing_2d_star) :=
     TopologyByExample.Theorems.MediumCluster9MainClosures.goodManifold_locallyCompactSpace required_pos_club_2d_guessing_2d_star
+-- good-dowker-manifold: locally-n-euclidean = true
+example (required_pos_club_2d_guessing_2d_star : TopologyByExample.OrdinalCombinatorics.ClubGuessingStar) : TopologyByExample.LocalModels.Fixed false (TopologyByExample.GoodManifold.Space required_pos_club_2d_guessing_2d_star) :=
+    by exact TopologyByExample.GoodManifold.charts required_pos_club_2d_guessing_2d_star
 -- good-dowker-manifold: normal = true
 example (required_pos_club_2d_guessing_2d_star : TopologyByExample.OrdinalCombinatorics.ClubGuessingStar) : NormalSpace (TopologyByExample.GoodManifold.Space required_pos_club_2d_guessing_2d_star) :=
     by exact TopologyByExample.GoodManifold.normalSpace required_pos_club_2d_guessing_2d_star
+-- good-dowker-manifold: strongly-locally-homogeneous = true
+example (required_pos_club_2d_guessing_2d_star : TopologyByExample.OrdinalCombinatorics.ClubGuessingStar) : TopologyByExample.StronglyLocallyHomogeneousSpace (TopologyByExample.GoodManifold.Space required_pos_club_2d_guessing_2d_star) :=
+    by exact TopologyByExample.GoodManifold.stronglyLocal required_pos_club_2d_guessing_2d_star
 -- good-dowker-manifold: t2 = true
 example (required_pos_club_2d_guessing_2d_star : TopologyByExample.OrdinalCombinatorics.ClubGuessingStar) : T2Space (TopologyByExample.GoodManifold.Space required_pos_club_2d_guessing_2d_star) :=
     inferInstance
+-- good-dowker-manifold: weakly-contractible = true
+example (required_pos_club_2d_guessing_2d_star : TopologyByExample.OrdinalCombinatorics.ClubGuessingStar) : TopologyByExample.LocalHomotopy.WeakContractible ((TopologyByExample.GoodManifold.Space required_pos_club_2d_guessing_2d_star)) :=
+    by exact TopologyByExample.GoodManifold.weakContractible required_pos_club_2d_guessing_2d_star
+-- Result good-dowker-manifold/compact-in-plane: Compact sets lie in plane stages
+noncomputable example := @TopologyByExample.GoodManifold.compact_in_plane
+assert_standard_axioms TopologyByExample.GoodManifold.compact_in_plane
 -- Condition nonempty of good-dowker-manifold
 example (required_pos_club_2d_guessing_2d_star : TopologyByExample.OrdinalCombinatorics.ClubGuessingStar) : Nonempty (TopologyByExample.GoodManifold.Space required_pos_club_2d_guessing_2d_star) :=
     inferInstance

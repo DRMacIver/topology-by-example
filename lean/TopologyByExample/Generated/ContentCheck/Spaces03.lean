@@ -214,6 +214,7 @@ public import TopologyByExample.Theorems.ExcludedPointTopologies
 public import TopologyByExample.Theorems.ExtremallyDisconnectedOrder
 public import TopologyByExample.Theorems.FamilyMainClosures
 public import TopologyByExample.Theorems.FilterAttachment
+public import TopologyByExample.Theorems.FiniteHomotopyExamples
 public import TopologyByExample.Theorems.FixedFree
 public import TopologyByExample.Theorems.FixedPlanes
 public import TopologyByExample.Theorems.FortSpaces
@@ -306,6 +307,7 @@ public import TopologyByExample.Theorems.SeqCompactProduct
 public import TopologyByExample.Theorems.SequentialInverseLimit
 public import TopologyByExample.Theorems.SigmaDiscreteBase
 public import TopologyByExample.Theorems.SigmaLocallyFiniteBase
+public import TopologyByExample.Theorems.SignSphereHomotopy
 public import TopologyByExample.Theorems.SingularHomologyMayerVietoris
 public import TopologyByExample.Theorems.SizeTwoGapResolutions
 public import TopologyByExample.Theorems.SlitCompletion
@@ -2085,6 +2087,29 @@ example : Nonempty TopologyByExample.NonseparableRigidCW.RootComponent :=
 -- Condition nontrivial of nonseparable-rigid-cw-complex-component
 example : Nontrivial TopologyByExample.NonseparableRigidCW.RootComponent :=
     TopologyByExample.RigidCW.Data.component_nontrivial TopologyByExample.NonseparableRigidCW.cellData TopologyByExample.NonseparableRigidCW.root
+-- nonzero-sign-triples
+noncomputable example : TopologicalSpace TopologyByExample.SignTriples.Sheet := inferInstance
+-- nonzero-sign-triples: aspherical = false
+example : ¬(TopologyByExample.AsphericalSpace TopologyByExample.SignTriples.Sheet) :=
+    TopologyByExample.SignTriples.not_aspherical
+-- nonzero-sign-triples: finite = true
+example : Finite TopologyByExample.SignTriples.Sheet :=
+    inferInstance
+-- nonzero-sign-triples: simply-connected = true
+example : SimplyConnectedSpace TopologyByExample.SignTriples.Sheet :=
+    TopologyByExample.SignTriples.simplyConnected
+-- nonzero-sign-triples: t0 = true
+example : T0Space TopologyByExample.SignTriples.Sheet :=
+    inferInstance
+-- Result nonzero-sign-triples/lift: Lifting a continuous family of sign triples to the two-sphere
+noncomputable example := @TopologyByExample.SignTriples.lift
+assert_standard_axioms TopologyByExample.SignTriples.lift
+-- Condition nonempty of nonzero-sign-triples
+example : Nonempty TopologyByExample.SignTriples.Sheet :=
+    TopologyByExample.SignTriples.sheet_nonempty
+-- Condition nontrivial of nonzero-sign-triples
+example : Nontrivial TopologyByExample.SignTriples.Sheet :=
+    TopologyByExample.SignTriples.sheet_nontrivial
 -- novak-space-square
 noncomputable example : TopologicalSpace (TopologyByExample.NovakSpace.Carrier × TopologyByExample.NovakSpace.Carrier) := inferInstance
 -- novak-space-square: countably-compact = false

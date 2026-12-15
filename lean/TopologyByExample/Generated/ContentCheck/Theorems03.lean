@@ -91,7 +91,9 @@ public import TopologyByExample.Theorems.CdhComponents
 public import TopologyByExample.Theorems.CdhGerms
 public import TopologyByExample.Theorems.CdhLocalConnectedness
 public import TopologyByExample.Theorems.CdhStabilizers
+public import TopologyByExample.Theorems.CellDimension
 public import TopologyByExample.Theorems.ChaberCountablyCompact
+public import TopologyByExample.Theorems.ChainBases
 public import TopologyByExample.Theorems.ClopenComposition
 public import TopologyByExample.Theorems.ClopenLocalHomogeneity
 public import TopologyByExample.Theorems.ClosedCoverTransfers
@@ -170,6 +172,7 @@ public import TopologyByExample.Theorems.DenseCompleteGDelta
 public import TopologyByExample.Theorems.DenseOpenRefinement
 public import TopologyByExample.Theorems.Develop
 public import TopologyByExample.Theorems.DieudonneRealcompact
+public import TopologyByExample.Theorems.DimensionPairs
 public import TopologyByExample.Theorems.Disconnectedness
 public import TopologyByExample.Theorems.DiscreteKernels
 public import TopologyByExample.Theorems.DispersionCriteria
@@ -201,6 +204,7 @@ public import TopologyByExample.Theorems.FactorTransfers
 public import TopologyByExample.Theorems.FewMapsConsequences
 public import TopologyByExample.Theorems.FiniteArcCovers
 public import TopologyByExample.Theorems.FiniteDimensionalSobriety
+public import TopologyByExample.Theorems.FiniteHomotopyExamples
 public import TopologyByExample.Theorems.FiniteOrbitsRank
 public import TopologyByExample.Theorems.FiniteSupportKernel
 public import TopologyByExample.Theorems.FixedMore
@@ -212,6 +216,7 @@ public import TopologyByExample.Theorems.GDeltaProperties
 public import TopologyByExample.Theorems.GeneralTopologyDefinitions
 public import TopologyByExample.Theorems.GenericPoints
 public import TopologyByExample.Theorems.GoSpaceMonotonicallyNormal
+public import TopologyByExample.Theorems.GoodManifoldPairs
 public import TopologyByExample.Theorems.GridProperties
 public import TopologyByExample.Theorems.HSpaceProducts
 public import TopologyByExample.Theorems.HahnMazurkiewicz
@@ -330,6 +335,7 @@ public import TopologyByExample.Theorems.ScatteredActions
 public import TopologyByExample.Theorems.ScatteredAnticompact
 public import TopologyByExample.Theorems.ScatteredMetricGDelta
 public import TopologyByExample.Theorems.ScatteredObstructions
+public import TopologyByExample.Theorems.ScottPairs
 public import TopologyByExample.Theorems.SelectionCardinalResults
 public import TopologyByExample.Theorems.SelectionPrinciples
 public import TopologyByExample.Theorems.Separation
@@ -440,6 +446,9 @@ example (X : Type u) [TopologicalSpace X] [TopologyByExample.AbelianHomeomorphis
 example (X : Type u) [TopologicalSpace X] [TopologyByExample.AbelianHomeomorphismGroup X] [TopologyByExample.OpenOrbitsSpace X] [TotallyDisconnectedSpace X] :
     DiscreteTopology X :=
     TopologyByExample.HomeoGroups.discrete_of_abelian_openOrbits_totallyDisconnected
+-- acyclic-from-compact-subsets: Acyclicity from contractible subspaces containing compact sets
+noncomputable example := @TopologyByExample.AcyclicSpace.of_compact_subsets
+assert_standard_axioms TopologyByExample.AcyclicSpace.of_compact_subsets
 -- acyclic-implies-finitely-generated-homology: Acyclic spaces have finitely generated homology
 example (X : Type u) [TopologicalSpace X] [TopologyByExample.AcyclicSpace X] :
     TopologyByExample.FinitelyGeneratedHomologySpace X :=
@@ -697,6 +706,10 @@ example (X : Type u) [TopologicalSpace X] [TopologyByExample.CSpace X] :
 example (X : Type u) [TopologicalSpace X] (h1 : Cardinal.mk X ≤ Cardinal.continuum) :
     Cardinal.mk X ≤ 2 ^ Cardinal.continuum :=
     TopologyByExample.CompactHausdorff.cardinalityAtMostContinuum_le_two_to_c h1
+-- cardinality-less-than-c-implies-strongly-zero-dimensional: Spaces smaller than the continuum are strongly zero-dimensional
+example (X : Type u) [TopologicalSpace X] (h1 : Cardinal.mk X < Cardinal.continuum) :
+    TopologyByExample.StronglyZeroDimensionalSpace X :=
+    TopologyByExample.StronglyZeroDimensionalSpace.of_small h1
 -- ccc-hereditarily-paracompact-implies-countable-spread: Spaces with the countable chain condition and every subspace paracompact have countable spread
 example (X : Type u) [TopologicalSpace X] (h1 : ∀ S : Set (Set X), (∀ s ∈ S, IsOpen s ∧ s.Nonempty) → S.PairwiseDisjoint id → S.Countable) [TopologyByExample.HereditarilyParacompactSpace X] :
     TopologyByExample.CountableSpread X :=
@@ -1224,6 +1237,9 @@ assert_standard_axioms TopologyByExample.nonempty_homeomorph_Icc_of_countable_de
 -- countable-dense-intervals-first-countable: A linearly ordered space whose closed intervals have countable order-dense subsets is first countable
 noncomputable example := @TopologyByExample.firstCountableTopology_of_countable_dense
 assert_standard_axioms TopologyByExample.firstCountableTopology_of_countable_dense
+-- countable-dimensional-from-countable-cover: Countable covers by countable-dimensional subspaces
+noncomputable example := @TopologyByExample.CountableDimensionalSpace.of_cover
+assert_standard_axioms TopologyByExample.CountableDimensionalSpace.of_cover
 -- countable-dimensional-second-countable-completely-normal-implies-weakly-infinite-dimensional: Second countable completely normal countable-dimensional spaces are weakly infinite-dimensional
 example (X : Type u) [TopologicalSpace X] [SecondCountableTopology X] [CompletelyNormalSpace X] [TopologyByExample.CountableDimensionalSpace X] :
     TopologyByExample.WeaklyInfiniteDimensionalSpace X :=
@@ -1754,6 +1770,10 @@ example (X : Type u) [TopologicalSpace X] [Finite X] [T0Space X] :
 example (X : Type u) [TopologicalSpace X] [TopologyByExample.FiniteFundamentalGroupSpace X] [TopologyByExample.TorsionFreeFundamentalGroupSpace X] :
     TopologyByExample.LocalHomotopy.SemiSimple (X) :=
     TopologyByExample.LocalHomotopy.semiSimple_of_finite_torsionFree
+-- finitely-many-open-sets-implies-countable-dimensional: Spaces with finitely many open sets are countable-dimensional
+example (X : Type u) [TopologicalSpace X] (h1 : Finite (TopologicalSpace.Opens X)) :
+    TopologyByExample.CountableDimensionalSpace X :=
+    TopologyByExample.FiniteOpens.countableDimensional h1
 -- finitely-many-open-sets-implies-noetherian: Every space with finitely many open sets is Noetherian
 example (X : Type u) [TopologicalSpace X] (h1 : Finite (TopologicalSpace.Opens X)) :
     TopologicalSpace.NoetherianSpace X :=
@@ -2148,6 +2168,14 @@ example (X : Type u) [TopologicalSpace X] [LocallyConnectedSpace X] [ZeroDimensi
 example (X : Type u) [TopologicalSpace X] [TopologyByExample.EmbeddedArcs.Local X] :
     TopologyByExample.LocallyArcConnectedSpace X :=
     TopologyByExample.EmbeddedArcs.local_arc
+-- locally-euclidean-half-space-implies-locally-contractible: Euclidean half-space charts give local contractibility
+example (X : Type u) [TopologicalSpace X] (h1 : TopologyByExample.LocalModels.Variable true X) :
+    TopologyByExample.LocalHomotopy.LocalContractible (X) :=
+    TopologyByExample.LocalModels.localContractible_of_half h1
+-- locally-finite-implies-countable-dimensional: Locally finite spaces are countable-dimensional
+example (X : Type u) [TopologicalSpace X] [TopologyByExample.LocallyFiniteSpace X] :
+    TopologyByExample.CountableDimensionalSpace X :=
+    TopologyByExample.LocallyFiniteSpace.countableDimensional
 -- locally-finite-implies-locally-countable: Locally finite spaces are locally countable
 example (X : Type u) [TopologicalSpace X] [TopologyByExample.LocallyFiniteSpace X] :
     TopologyByExample.LocallyCountableSpace X :=
@@ -2630,6 +2658,10 @@ example (X : Type u) [TopologicalSpace X] [ParacompactSpace X] :
 example (X : Type u) [TopologicalSpace X] [ParacompactSpace X] [TopologyByExample.ScatteredSpace X] [TopologyByExample.HasDispersionPoint X] :
     CompactSpace X :=
     TopologyByExample.compactSpace_of_paracompactSpace_of_scatteredSpace_of_hasDispersionPoint
+-- path-connected-abelian-fundamental-group-trivial-first-homology-implies-simply-connected: Vanishing first homology detects simple connectivity for abelian fundamental groups
+example (X : Type u) [TopologicalSpace X] [TopologyByExample.PathPreconnectedSpace X] [TopologyByExample.AbelianFundamentalGroupSpace X] [TopologyByExample.TrivialFirstHomologySpace X] [Nonempty X] :
+    SimplyConnectedSpace X :=
+    TopologyByExample.simple_of_path_abelian_h1
 -- path-connected-finite-torsion-free-pi1-implies-simply-connected: Nonempty path-connected spaces with finite torsion-free fundamental group are simply connected
 example (X : Type u) [TopologicalSpace X] [TopologyByExample.PathPreconnectedSpace X] [TopologyByExample.FiniteFundamentalGroupSpace X] [TopologyByExample.TorsionFreeFundamentalGroupSpace X] [Nonempty X] :
     SimplyConnectedSpace X :=
@@ -3235,6 +3267,10 @@ example (X : Type u) [TopologicalSpace X] [TopologyByExample.ScatteredSpace X] [
 example (X : Type u) [TopologicalSpace X] [TopologyByExample.ScottTopologySpace X] :
     TopologyByExample.BasicallyDisconnectedSpace X :=
     TopologyByExample.SatF.basicallyDisconnected_of_scott
+-- scott-implies-locally-path-connected: The Scott topology is locally path connected
+example (X : Type u) [TopologicalSpace X] [TopologyByExample.ScottTopologySpace X] :
+    LocallyPathConnectedSpace X :=
+    TopologyByExample.ScottTopologySpace.locallyPathConnected
 -- scott-implies-open-components: Spaces with the Scott topology have open components
 example (X : Type u) [TopologicalSpace X] [TopologyByExample.ScottTopologySpace X] :
     TopologyByExample.LocalHomotopy.OpenComponents (X) :=

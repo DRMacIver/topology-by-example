@@ -410,6 +410,11 @@ def coverage(content, *, extra=(), progress=lambda _: None):
         # existence of a measurable cardinal has no relative consistency claim.
         large = {f'{kind} space on a measurable cardinal': {(kind, True), ('below-measurable', False)}
                  for kind in ('discrete', 'indiscrete')}
+        door = 'existence-door-not-countable-dimensional'
+        if door in content.theorems:
+            # The reverse direction gives an example. Its size follows from
+            # door-below-measurable-implies-countable-dimensional.
+            large[door] = {('door', True), ('countable-dimensional', False)}
         record(remaining, theory, large, 'measurable cardinal', check_exclusions=False)
         closed = {k: theory.consequences(row, k) for k, row in profiles.items()}
         with closing(Theory(variables, [*rules, ('BelowMeasurable.iff_no_measurable_subset', [small])])) as sub:

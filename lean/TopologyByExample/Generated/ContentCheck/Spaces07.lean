@@ -161,6 +161,7 @@ public import TopologyByExample.Theorems.CantorBendixsonRank
 public import TopologyByExample.Theorems.CantorDoubleLimits
 public import TopologyByExample.Theorems.CardinalityOnlyMainClosures
 public import TopologyByExample.Theorems.CauchySequenceCompletion
+public import TopologyByExample.Theorems.ChainBases
 public import TopologyByExample.Theorems.ClopenDispersionTreeDimension
 public import TopologyByExample.Theorems.ClosedRetracts
 public import TopologyByExample.Theorems.ClosedSetMetricCollapse
@@ -493,6 +494,9 @@ noncomputable example : TopologicalSpace TopologyByExample.CantorCubeTwoToC.Spac
 -- cantor-cube-two-to-c: admits-topological-group-structure = true
 example : TopologyByExample.AdmitsTopologicalGroupStructure TopologyByExample.CantorCubeTwoToC.Space :=
     TopologyByExample.boolPower_admitsTopologicalGroupStructure
+-- cantor-cube-two-to-c: alpha-4 = false
+example : ¬(TopologyByExample.Alpha.Space .four TopologyByExample.CantorCubeTwoToC.Space) :=
+    TopologyByExample.CantorCubeTwoToC.not_alphaFour
 -- cantor-cube-two-to-c: cardinality-at-most-2-to-c = false
 example : ¬(Cardinal.mk TopologyByExample.CantorCubeTwoToC.Space ≤ 2 ^ Cardinal.continuum) :=
     TopologyByExample.CardinalityOnlyMainClosures.cantorCubeTwoToC_not_cardinalityAtMostTwoToC
