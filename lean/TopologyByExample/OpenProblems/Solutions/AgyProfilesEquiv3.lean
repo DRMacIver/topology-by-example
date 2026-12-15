@@ -26,12 +26,13 @@ public import TopologyByExample.OpenProblems.SetTheoreticFlagship
 public import TopologyByExample.OpenProblems.TkachukCpOpenProblems
 
 /-!
-# Exact and negated equivalences across 22 duplicate open problem pairs
+# Exact and negated equivalences across 24 duplicate open problem pairs
 
-This module proves 22 logical equivalences (direct and negated) between independently recorded
+This module proves 24 logical equivalences (direct and negated) between independently recorded
 open problems in the catalogue:
 
-* 4 A-tier pairs (`TBE-OP-0278 ↔ ¬TBE-OP-0130`, `TBE-OP-0789 ↔ ¬TBE-OP-0294`,
+* 6 A-tier pairs (`TBE-OP-0148 ↔ TBE-OP-0048`, `TBE-OP-0278 ↔ ¬TBE-OP-0130`,
+  `TBE-OP-0294 ↔ ¬TBE-OP-0195`, `TBE-OP-0789 ↔ TBE-OP-0195`,
   `TBE-OP-0712 ↔ ¬TBE-OP-0707`, `TBE-OP-0929 ↔ TBE-OP-0720`);
 * 18 B-tier pairs (`TBE-OP-1017 ↔ TBE-OP-0400`, `TBE-OP-1999 ↔ TBE-OP-0315`,
   `TBE-OP-2921 ↔ TBE-OP-0337`, `TBE-OP-1569 ↔ ¬TBE-OP-0451`, `TBE-OP-0969 ↔ TBE-OP-0739`,
