@@ -1,0 +1,15 @@
+problem_id: TBE-OP-10452
+resolution: proved
+date: "2026-12-14"
+contributor: Evgenii Pavlov
+github: ep599
+agent: Codex
+model: GPT-6
+lean_declaration: TopologyByExample.OpenProblems.Solutions.CofiniteRays.op10452
+points: 10
+notes: >-
+  Use a well-order in which a neighbourhood at each point includes
+  all but finitely many points of its upper ray. Every subspace is
+  compact. Every continuous image of a second-countable space in
+  this space is countable, so the T₁ property excludes nonconstant
+  paths.
