@@ -47,6 +47,7 @@ public import TopologyByExample.Spaces.CompactHausdorffBatch4Independence
 public import TopologyByExample.Spaces.CompactHausdorffBatch6ZfcEdF
 public import TopologyByExample.Spaces.CompactHausdorffBatch7Track1
 public import TopologyByExample.Spaces.ConcentricCircles
+public import TopologyByExample.Spaces.DoorPairs
 public import TopologyByExample.Spaces.EulerComponents
 public import TopologyByExample.Spaces.FiniteSupportCocountable
 public import TopologyByExample.Spaces.FiniteSupportExtension
@@ -353,6 +354,7 @@ public import TopologyByExample.Theorems.PowerDimensions
 public import TopologyByExample.Theorems.PrespectralPower
 public import TopologyByExample.Theorems.ProductWeakSeparationTransfers
 public import TopologyByExample.Theorems.PropertyCombinations
+public import TopologyByExample.Theorems.ProximalCovers
 public import TopologyByExample.Theorems.PseudoProperties
 public import TopologyByExample.Theorems.PunctiformActions
 public import TopologyByExample.Theorems.PuncturedPlane
@@ -1884,6 +1886,10 @@ example (X : Type u) [TopologicalSpace X] [TopologyByExample.HasDispersionPoint 
 example (X : Type u) [TopologicalSpace X] [TopologyByExample.DoorSpace X] [Nonempty X] :
     TopologyByExample.HasClosedPoint X :=
     TopologyByExample.DoorSpace.hasClosedPoint
+-- door-implies-t-d: Door spaces are $T_D$
+example (X : Type u) [TopologicalSpace X] [TopologyByExample.DoorSpace X] :
+    TopologyByExample.TDSpace X :=
+    TopologyByExample.DoorSpace.td
 -- door-implies-t0: Every door space is T₀
 example (X : Type u) [TopologicalSpace X] [TopologyByExample.DoorSpace X] :
     T0Space X :=
@@ -3535,6 +3541,10 @@ example (X Y : Type u) [TopologicalSpace X] [TopologicalSpace Y] [Nonempty Y] :
 example (X Y : Type u) [TopologicalSpace X] [TopologicalSpace Y] [Nonempty Y] :
     ((DiscreteTopology Y) → (NormalSpace X) → (NormalSpace (X × Y))) ∧ ((DiscreteTopology Y) → (NormalSpace (X × Y)) → (NormalSpace X)) :=
     ⟨fun _ ↦ TopologyByExample.normalSpace_prod_iff_of_discreteTopology_right.2, fun _ ↦ TopologyByExample.normalSpace_prod_iff_of_discreteTopology_right.1⟩
+-- proximal-implies-countably-paracompact: Proximal spaces are countably paracompact
+example (X : Type u) [TopologicalSpace X] [TopologyByExample.ProximalSpace X] :
+    TopologyByExample.CountablyParacompactSpace X :=
+    TopologyByExample.ProximalSpace.countablyParacompact
 -- pseudo-intersection-number-continuum-compact-t2-card-at-most-c-implies-sequentially-compact: Under $\mathfrak{p} = \mathfrak{c}$, compact Hausdorff spaces of cardinality at most continuum are sequentially compact
 noncomputable example := @TopologyByExample.CompactHausdorff.pseudoIntersectionNumber_eq_continuum_compact_t2_cardAtMostContinuum_seqCompact
 assert_standard_axioms TopologyByExample.CompactHausdorff.pseudoIntersectionNumber_eq_continuum_compact_t2_cardAtMostContinuum_seqCompact
@@ -4249,6 +4259,10 @@ assert_standard_axioms TopologyByExample.HomeoGroups.ultrafilter_exists_free_inv
 example (X : Type u) [TopologicalSpace X] [TopologyByExample.UltrametrizableSpace X] :
     TopologyByExample.GeneralizedOrderedSpace X :=
     TopologyByExample.UltrametrizableSpace.generalizedOrdered
+-- ultranormal-implies-connected-quasicomponents: Ultranormal spaces have connected quasicomponents
+example (X : Type u) [TopologicalSpace X] [TopologyByExample.UltranormalSpace X] :
+    TopologyByExample.ConnectedQuasicomponents X :=
+    TopologyByExample.UltranormalSpace.connectedQuasicomponents
 -- ultranormal-implies-dim-at-most-one: Ultranormal spaces have covering dimension at most one
 example (X : Type u) [TopologicalSpace X] [TopologyByExample.UltranormalSpace X] :
     TopologyByExample.DimAtMostOneSpace X :=

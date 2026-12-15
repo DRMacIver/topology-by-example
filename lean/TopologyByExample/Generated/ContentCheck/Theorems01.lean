@@ -53,6 +53,7 @@ public import TopologyByExample.Spaces.CompactHausdorffBatch7Track1
 public import TopologyByExample.Spaces.ConcentricCircles
 public import TopologyByExample.Spaces.ContinuumCubeProducts
 public import TopologyByExample.Spaces.CountableRank
+public import TopologyByExample.Spaces.DoorPairs
 public import TopologyByExample.Spaces.EulerComponents
 public import TopologyByExample.Spaces.FiniteSupportCocountable
 public import TopologyByExample.Spaces.FiniteSupportExtension
@@ -414,6 +415,7 @@ public import TopologyByExample.Theorems.PowerContinuum
 public import TopologyByExample.Theorems.PrespectralPower
 public import TopologyByExample.Theorems.ProductWeakSeparationTransfers
 public import TopologyByExample.Theorems.PropertyCombinations
+public import TopologyByExample.Theorems.ProximalCovers
 public import TopologyByExample.Theorems.PseudoProperties
 public import TopologyByExample.Theorems.PseudocompactCovers
 public import TopologyByExample.Theorems.PseudocompactProduct
@@ -1741,6 +1743,10 @@ assert_standard_axioms TopologyByExample.CardinalCharacteristics.exists_dominati
 example (X : Type u) [TopologicalSpace X] [TopologyByExample.DoorSpace X] [TopologyByExample.BelowMeasurable X] :
     TopologyByExample.CountableDimensionalSpace X :=
     TopologyByExample.DoorSpace.countableDimensional_of_below
+-- door-implies-coherent: Door spaces are coherent
+example (X : Type u) [TopologicalSpace X] [TopologyByExample.DoorSpace X] :
+    TopologyByExample.CoherentSpace X :=
+    TopologyByExample.DoorSpace.coherent
 -- door-implies-torsion-free-homology: Door spaces have torsion-free homology
 example (X : Type u) [TopologicalSpace X] [TopologyByExample.DoorSpace X] :
     TopologyByExample.TorsionFreeHomologySpace X :=
@@ -1749,6 +1755,10 @@ example (X : Type u) [TopologicalSpace X] [TopologyByExample.DoorSpace X] :
 example (X : Type u) [TopologicalSpace X] [TopologyByExample.DoorSpace X] :
     TopologyByExample.VanDouwenDSpace (X) :=
     TopologyByExample.VanDouwenDSpace.of_door
+-- door-implies-well-filtered: Door spaces are well-filtered
+example (X : Type u) [TopologicalSpace X] [TopologyByExample.DoorSpace X] :
+    TopologyByExample.WellFilteredSpace X :=
+    TopologyByExample.DoorSpace.wellFiltered
 -- door-t2-not-discrete-implies-almost-discrete: Every nondiscrete Hausdorff door space is almost discrete
 example (X : Type u) [TopologicalSpace X] [TopologyByExample.DoorSpace X] [T2Space X] (h3 : ¬(DiscreteTopology X)) :
     TopologyByExample.AlmostDiscreteSpace X :=
@@ -3364,6 +3374,10 @@ example (X Y : Type u) [TopologicalSpace X] [TopologicalSpace Y] [Nonempty X] :
 -- proper-countably-compact-preimage: Proper inverse images preserve countable compactness
 noncomputable example := @TopologyByExample.isCountablyCompact_preimage_of_isProperMap
 assert_standard_axioms TopologyByExample.isCountablyCompact_preimage_of_isProperMap
+-- proximal-implies-collectionwise-normal: Proximal spaces are collectionwise normal
+example (X : Type u) [TopologicalSpace X] [TopologyByExample.ProximalSpace X] :
+    TopologyByExample.CollectionwiseNormalSpace X :=
+    TopologyByExample.ProximalSpace.collectionwiseNormal
 -- proximal-separable-implies-second-countable: Separable proximal spaces are second countable
 example (X : Type u) [TopologicalSpace X] [TopologyByExample.ProximalSpace X] [TopologicalSpace.SeparableSpace X] :
     SecondCountableTopology X :=

@@ -11,6 +11,7 @@ import TopologyByExample.Slices.WeakSeparation.WitnessShared00
 import TopologyByExample.Axioms.TowerNumber
 import TopologyByExample.Operators.ClosedExtension
 import TopologyByExample.Operators.CountablePower
+import TopologyByExample.Operators.HedgehogCone
 import TopologyByExample.Operators.OnePoint
 public import TopologyByExample.Operators.OpenExtension
 import TopologyByExample.Operators.PointwiseFunctionSpace
@@ -40,6 +41,7 @@ public import TopologyByExample.Spaces.WeakPPointDeletion
 import TopologyByExample.Theorems.AlexandrovSpaces
 import TopologyByExample.Theorems.ArcConnectedness
 import TopologyByExample.Theorems.ArcTransfers
+import TopologyByExample.Theorems.BlockPermutations
 import TopologyByExample.Theorems.BoundedClosedHausdorff
 import TopologyByExample.Theorems.CWComplexProperties
 import TopologyByExample.Theorems.CauchySequenceCompletion
@@ -48,9 +50,12 @@ import TopologyByExample.Theorems.CocountableTopology
 import TopologyByExample.Theorems.CofiniteTopology
 import TopologyByExample.Theorems.CoherentOpenUnion
 import TopologyByExample.Theorems.CollectionwiseNormal
+import TopologyByExample.Theorems.CompactAbelian.ProductChars
 public import TopologyByExample.Theorems.CompactHausdorffProperties
 import TopologyByExample.Theorems.CompactPathlessCone
 import TopologyByExample.Theorems.CompactnessVariants
+import TopologyByExample.Theorems.CompletelyNormalCoherent
+import TopologyByExample.Theorems.ConeIntegers
 import TopologyByExample.Theorems.Connectedness
 import TopologyByExample.Theorems.ConnectednessExtremes
 import TopologyByExample.Theorems.CountableDispersionSet
@@ -68,6 +73,7 @@ import TopologyByExample.Theorems.DowkerAlephTwo.Ordinals
 import TopologyByExample.Theorems.DowkerAlephTwo.Topology
 import TopologyByExample.Theorems.Effros
 import TopologyByExample.Theorems.ExcludedPointTopologies
+import TopologyByExample.Theorems.ExtremallyDisconnectedOrder
 import TopologyByExample.Theorems.FilterAttachment
 import TopologyByExample.Theorems.FortSpaces
 import TopologyByExample.Theorems.FortissimoSpaces
@@ -82,6 +88,7 @@ public import TopologyByExample.Theorems.KCSquare
 import TopologyByExample.Theorems.KappaDowker.Basic
 import TopologyByExample.Theorems.KappaDowker.Cardinals
 import TopologyByExample.Theorems.KappaDowker.Normal
+import TopologyByExample.Theorems.Lawrence.PressingDown
 import TopologyByExample.Theorems.LinesWithOrigins
 import TopologyByExample.Theorems.LinkedFilterRecursion
 import TopologyByExample.Theorems.LowerSetTopology
@@ -95,16 +102,22 @@ import TopologyByExample.Theorems.Morita.ChibaPrzymusinskiRudin.BingSpace
 import TopologyByExample.Theorems.Morita.MichaelType
 import TopologyByExample.Theorems.OnePointWithTop
 import TopologyByExample.Theorems.OpenNatExtension
+import TopologyByExample.Theorems.OrderCountablyMetacompact
 import TopologyByExample.Theorems.PSpaces
 import TopologyByExample.Theorems.PSpacesPermanence
 import TopologyByExample.Theorems.Paracompactness
 import TopologyByExample.Theorems.PolishBiconnectedDispersion
+import TopologyByExample.Theorems.PolishBiconnectedVL.JumpStrip
+import TopologyByExample.Theorems.PolishBiconnectedVL.MarkedPoints
+import TopologyByExample.Theorems.PolishBiconnectedVL.Suspension
 import TopologyByExample.Theorems.PolishSpacesBrouwerDim
 import TopologyByExample.Theorems.PortAdjunction
 import TopologyByExample.Theorems.ProdLex
 import TopologyByExample.Theorems.PrueferPart01
 import TopologyByExample.Theorems.RayExtensions
 import TopologyByExample.Theorems.Realcompact
+import TopologyByExample.Theorems.RearrangementNumber.Riemann
+import TopologyByExample.Theorems.RegularOpenAlgebra
 import TopologyByExample.Theorems.Separation
 import TopologyByExample.Theorems.SeparationQuotient
 import TopologyByExample.Theorems.SeparationVariants
@@ -114,6 +127,7 @@ import TopologyByExample.Theorems.SigmaDiscreteBase
 import TopologyByExample.Theorems.SigmaLocallyFiniteBase
 import TopologyByExample.Theorems.SingularHomologyMayerVietoris
 import TopologyByExample.Theorems.SlitCompletion
+import TopologyByExample.Theorems.SmallCardinalityLargeWeight
 public import TopologyByExample.Theorems.SmallClasses
 import TopologyByExample.Theorems.StationaryGraphTail
 import TopologyByExample.Theorems.StationaryGraphTopology
@@ -324,6 +338,10 @@ private theorem factCVKU6HRNELND : TopologyByExample.CountablyTightSpace (sp7KH4
   propLogicEZ2KJRZJYXM4 _ _ _ Shared00.fact4MXIWDIUEE4V Shared00.factVAM5EEI4ANUB («conditional_rule.sum-countable-tightness» (X := (TopologyByExample.OpenExtension (WithDiscreteTopology ℝ) ⊕ Bool)) (Y := (spG5WSHL2CNAP4)))
 private theorem factNKECEUL7MDL7 : LocallyCompactSpace TopologyByExample.Pseudocircle :=
   propLogic2ONNXVYZFURY _ _ Shared00.fact7BGIUMWKOD75 (fun _ ↦ «conditional_rule.alexandrov-implies-locally-compact» (X := (TopologyByExample.Pseudocircle)))
+private theorem factPKPADI3YFGIT : FirstCountableTopology TopologyByExample.Pseudocircle :=
+  propLogic2ONNXVYZFURY _ _ Shared00.fact7BGIUMWKOD75 (fun _ ↦ «conditional_rule.alexandrov-implies-first-countable» (X := (TopologyByExample.Pseudocircle)))
+private theorem factSGAIIIG2DBPH : FrechetUrysohnSpace TopologyByExample.Pseudocircle :=
+  propLogic2ONNXVYZFURY _ _ factPKPADI3YFGIT (fun _ ↦ «conditional_rule.first-countable-implies-frechet-urysohn» (X := (TopologyByExample.Pseudocircle)))
 private theorem factXCGMEEFKXSDH : T1Space (sp6RYLYCSDI42I) :=
   propLogicWZFWVUAVDWQS _ _ _ Shared00.factFASTWX2SKCV5 Shared00.factKHL7KR6KH3NS («conditional_rule.sum-t1» (X := (TopologyByExample.OrdinalFan)) (Y := (TopologyByExample.CoherentFan)))
 private theorem factHMMBLUN6HQ6R : ¬(TopologyByExample.UniqueSequentialLimitsSpace (sp6RYLYCSDI42I)) :=
@@ -580,11 +598,11 @@ theorem existsRow53 : ∃ X : Type, ∃ t : TopologicalSpace X, @Core.studyRow X
 -- 000001111111101: pseudocircle
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
-theorem witness65 : (¬(T1Space TopologyByExample.Pseudocircle)) ∧ (¬(TopologyByExample.UniqueSequentialLimitsSpace TopologyByExample.Pseudocircle)) ∧ (¬(TopologyByExample.KCSpace TopologyByExample.Pseudocircle)) ∧ (¬(TopologyByExample.KCSquare TopologyByExample.Pseudocircle)) ∧ (¬(T2Space TopologyByExample.Pseudocircle)) ∧ (CompactSpace TopologyByExample.Pseudocircle) ∧ (CountablyCompactSpace TopologyByExample.Pseudocircle) ∧ (TopologyByExample.AnticompactSpace TopologyByExample.Pseudocircle) ∧ (LocallyCompactSpace TopologyByExample.Pseudocircle) ∧ (TopologyByExample.CoherentSpace TopologyByExample.Pseudocircle) ∧ (SequentialSpace TopologyByExample.Pseudocircle) ∧ (FrechetUrysohnSpace TopologyByExample.Pseudocircle) ∧ (FirstCountableTopology TopologyByExample.Pseudocircle) ∧ (¬(TopologyByExample.SequentiallyDiscreteSpace TopologyByExample.Pseudocircle)) ∧ (TopologyByExample.CountablyTightSpace TopologyByExample.Pseudocircle) := ⟨Shared00.fact34CCXNAA3QFB, Shared00.factOVN5V5KTVPOC, Shared00.factMGTF6IEM324M, Shared00.factILOPTXO4UQJP, Shared00.factJSIYQN4TR6J5, Shared00.fact6ZH7T7DNAPMG, Shared00.factV5GT5Z5MUQ4I, Shared00.factOML3ZEI3A7EC, factNKECEUL7MDL7, Shared00.factXTBV43ODHIBJ, Shared00.factTP6TFTRQAUD6, Shared00.factSGAIIIG2DBPH, Shared00.factPKPADI3YFGIT, Shared00.factUZ2TBF6LYRQM, Shared00.fact3OKG3GXUB6BT⟩
+theorem witness65 : (¬(T1Space TopologyByExample.Pseudocircle)) ∧ (¬(TopologyByExample.UniqueSequentialLimitsSpace TopologyByExample.Pseudocircle)) ∧ (¬(TopologyByExample.KCSpace TopologyByExample.Pseudocircle)) ∧ (¬(TopologyByExample.KCSquare TopologyByExample.Pseudocircle)) ∧ (¬(T2Space TopologyByExample.Pseudocircle)) ∧ (CompactSpace TopologyByExample.Pseudocircle) ∧ (CountablyCompactSpace TopologyByExample.Pseudocircle) ∧ (TopologyByExample.AnticompactSpace TopologyByExample.Pseudocircle) ∧ (LocallyCompactSpace TopologyByExample.Pseudocircle) ∧ (TopologyByExample.CoherentSpace TopologyByExample.Pseudocircle) ∧ (SequentialSpace TopologyByExample.Pseudocircle) ∧ (FrechetUrysohnSpace TopologyByExample.Pseudocircle) ∧ (FirstCountableTopology TopologyByExample.Pseudocircle) ∧ (¬(TopologyByExample.SequentiallyDiscreteSpace TopologyByExample.Pseudocircle)) ∧ (TopologyByExample.CountablyTightSpace TopologyByExample.Pseudocircle) := ⟨Shared00.fact34CCXNAA3QFB, Shared00.factOVN5V5KTVPOC, Shared00.factMGTF6IEM324M, Shared00.factILOPTXO4UQJP, Shared00.factJSIYQN4TR6J5, Shared00.fact6ZH7T7DNAPMG, Shared00.factV5GT5Z5MUQ4I, Shared00.factOML3ZEI3A7EC, factNKECEUL7MDL7, Shared00.factXTBV43ODHIBJ, Shared00.factTP6TFTRQAUD6, factSGAIIIG2DBPH, factPKPADI3YFGIT, Shared00.factUZ2TBF6LYRQM, Shared00.fact3OKG3GXUB6BT⟩
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
 theorem realises65 : Core.studyRow (TopologyByExample.Pseudocircle) = (fun i ↦ (24544 : Nat).testBit i.val) :=
-  Core.mk_realises 24544 (dec_false Shared00.fact34CCXNAA3QFB) (dec_false Shared00.factOVN5V5KTVPOC) (dec_false Shared00.factMGTF6IEM324M) (dec_false Shared00.factILOPTXO4UQJP) (dec_false Shared00.factJSIYQN4TR6J5) (dec_true Shared00.fact6ZH7T7DNAPMG) (dec_true Shared00.factV5GT5Z5MUQ4I) (dec_true Shared00.factOML3ZEI3A7EC) (dec_true factNKECEUL7MDL7) (dec_true Shared00.factXTBV43ODHIBJ) (dec_true Shared00.factTP6TFTRQAUD6) (dec_true Shared00.factSGAIIIG2DBPH) (dec_true Shared00.factPKPADI3YFGIT) (dec_false Shared00.factUZ2TBF6LYRQM) (dec_true Shared00.fact3OKG3GXUB6BT)
+  Core.mk_realises 24544 (dec_false Shared00.fact34CCXNAA3QFB) (dec_false Shared00.factOVN5V5KTVPOC) (dec_false Shared00.factMGTF6IEM324M) (dec_false Shared00.factILOPTXO4UQJP) (dec_false Shared00.factJSIYQN4TR6J5) (dec_true Shared00.fact6ZH7T7DNAPMG) (dec_true Shared00.factV5GT5Z5MUQ4I) (dec_true Shared00.factOML3ZEI3A7EC) (dec_true factNKECEUL7MDL7) (dec_true Shared00.factXTBV43ODHIBJ) (dec_true Shared00.factTP6TFTRQAUD6) (dec_true factSGAIIIG2DBPH) (dec_true factPKPADI3YFGIT) (dec_false Shared00.factUZ2TBF6LYRQM) (dec_true Shared00.fact3OKG3GXUB6BT)
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
 theorem existsRow65 : ∃ X : Type, ∃ t : TopologicalSpace X, @Core.studyRow X t = (fun i ↦ (24544 : Nat).testBit i.val) := by
@@ -593,7 +611,7 @@ theorem existsRow65 : ∃ X : Type, ∃ t : TopologicalSpace X, @Core.studyRow X
   | let smallEquiv := (equivShrink.{0} (TopologyByExample.Pseudocircle)).symm
     let := smallEquiv.topologicalSpace
     refine ⟨Shrink.{0} (TopologyByExample.Pseudocircle), inferInstance, ?_⟩
-    exact Core.mk_realises 24544 (dec_false ((not_congr (TopologyByExample.Homeomorph.t1Space_iff smallEquiv.homeomorph)).mpr Shared00.fact34CCXNAA3QFB)) (dec_false ((not_congr (TopologyByExample.Homeomorph.uniqueSequentialLimitsSpace_iff smallEquiv.homeomorph)).mpr Shared00.factOVN5V5KTVPOC)) (dec_false ((not_congr (TopologyByExample.Homeomorph.kcSpace_iff smallEquiv.homeomorph)).mpr Shared00.factMGTF6IEM324M)) (dec_false ((not_congr (TopologyByExample.Homeomorph.kcSquare_iff smallEquiv.homeomorph)).mpr Shared00.factILOPTXO4UQJP)) (dec_false ((not_congr (TopologyByExample.Homeomorph.t2Space_iff smallEquiv.homeomorph)).mpr Shared00.factJSIYQN4TR6J5)) (dec_true ((TopologyByExample.Homeomorph.compactSpace_iff smallEquiv.homeomorph).mpr Shared00.fact6ZH7T7DNAPMG)) (dec_true ((TopologyByExample.Homeomorph.countablyCompactSpace_iff smallEquiv.homeomorph).mpr Shared00.factV5GT5Z5MUQ4I)) (dec_true ((TopologyByExample.Homeomorph.anticompactSpace_iff smallEquiv.homeomorph).mpr Shared00.factOML3ZEI3A7EC)) (dec_true ((TopologyByExample.Homeomorph.locallyCompactSpace_iff smallEquiv.homeomorph).mpr factNKECEUL7MDL7)) (dec_true ((TopologyByExample.Homeomorph.coherentSpace_iff smallEquiv.homeomorph).mpr Shared00.factXTBV43ODHIBJ)) (dec_true ((TopologyByExample.Homeomorph.sequentialSpace_iff smallEquiv.homeomorph).mpr Shared00.factTP6TFTRQAUD6)) (dec_true ((TopologyByExample.Homeomorph.frechetUrysohnSpace_iff smallEquiv.homeomorph).mpr Shared00.factSGAIIIG2DBPH)) (dec_true ((TopologyByExample.Homeomorph.firstCountableTopology_iff smallEquiv.homeomorph).mpr Shared00.factPKPADI3YFGIT)) (dec_false ((not_congr (TopologyByExample.Homeomorph.sequentiallyDiscreteSpace_iff smallEquiv.homeomorph)).mpr Shared00.factUZ2TBF6LYRQM)) (dec_true ((TopologyByExample.Homeomorph.countablyTightSpace_iff smallEquiv.homeomorph).mpr Shared00.fact3OKG3GXUB6BT))
+    exact Core.mk_realises 24544 (dec_false ((not_congr (TopologyByExample.Homeomorph.t1Space_iff smallEquiv.homeomorph)).mpr Shared00.fact34CCXNAA3QFB)) (dec_false ((not_congr (TopologyByExample.Homeomorph.uniqueSequentialLimitsSpace_iff smallEquiv.homeomorph)).mpr Shared00.factOVN5V5KTVPOC)) (dec_false ((not_congr (TopologyByExample.Homeomorph.kcSpace_iff smallEquiv.homeomorph)).mpr Shared00.factMGTF6IEM324M)) (dec_false ((not_congr (TopologyByExample.Homeomorph.kcSquare_iff smallEquiv.homeomorph)).mpr Shared00.factILOPTXO4UQJP)) (dec_false ((not_congr (TopologyByExample.Homeomorph.t2Space_iff smallEquiv.homeomorph)).mpr Shared00.factJSIYQN4TR6J5)) (dec_true ((TopologyByExample.Homeomorph.compactSpace_iff smallEquiv.homeomorph).mpr Shared00.fact6ZH7T7DNAPMG)) (dec_true ((TopologyByExample.Homeomorph.countablyCompactSpace_iff smallEquiv.homeomorph).mpr Shared00.factV5GT5Z5MUQ4I)) (dec_true ((TopologyByExample.Homeomorph.anticompactSpace_iff smallEquiv.homeomorph).mpr Shared00.factOML3ZEI3A7EC)) (dec_true ((TopologyByExample.Homeomorph.locallyCompactSpace_iff smallEquiv.homeomorph).mpr factNKECEUL7MDL7)) (dec_true ((TopologyByExample.Homeomorph.coherentSpace_iff smallEquiv.homeomorph).mpr Shared00.factXTBV43ODHIBJ)) (dec_true ((TopologyByExample.Homeomorph.sequentialSpace_iff smallEquiv.homeomorph).mpr Shared00.factTP6TFTRQAUD6)) (dec_true ((TopologyByExample.Homeomorph.frechetUrysohnSpace_iff smallEquiv.homeomorph).mpr factSGAIIIG2DBPH)) (dec_true ((TopologyByExample.Homeomorph.firstCountableTopology_iff smallEquiv.homeomorph).mpr factPKPADI3YFGIT)) (dec_false ((not_congr (TopologyByExample.Homeomorph.sequentiallyDiscreteSpace_iff smallEquiv.homeomorph)).mpr Shared00.factUZ2TBF6LYRQM)) (dec_true ((TopologyByExample.Homeomorph.countablyTightSpace_iff smallEquiv.homeomorph).mpr Shared00.fact3OKG3GXUB6BT))
 -- 100000100111001: sum(ordinal-fan, coherent-fan)
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.

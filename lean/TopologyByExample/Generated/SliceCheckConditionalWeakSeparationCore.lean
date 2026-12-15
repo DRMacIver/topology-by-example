@@ -19,6 +19,7 @@ public import TopologyByExample.Operators.ProductTransfers
 public import TopologyByExample.Operators.SmythPowerdomain.Basic
 public import TopologyByExample.Operators.SmythPowerdomain.Rat
 public import TopologyByExample.Operators.Sum
+public import TopologyByExample.Spaces.DoorPairs
 public import TopologyByExample.Spaces.StarMetrization
 public import TopologyByExample.Theorems.AlexandrovSpaces
 public import TopologyByExample.Theorems.AntiSequential
@@ -547,6 +548,12 @@ theorem «conditional_rule.discrete-implies-cw-complex» (X : Type _) [Topologic
 
 -- Retain uniform template binders, including unused topology instances for cardinality rules.
 @[nolint unusedArguments]
+theorem «conditional_rule.discrete-implies-door» (X : Type _) [TopologicalSpace X] [DiscreteTopology X] :
+    TopologyByExample.DoorSpace X :=
+  TopologyByExample.DoorSpace.of_discrete
+
+-- Retain uniform template binders, including unused topology instances for cardinality rules.
+@[nolint unusedArguments]
 theorem «conditional_rule.discrete-implies-extremally-disconnected» (X : Type _) [TopologicalSpace X] [DiscreteTopology X] :
     ExtremallyDisconnected X :=
   inferInstance
@@ -580,6 +587,12 @@ theorem «conditional_rule.discrete-implies-metrizable» (X : Type _) [Topologic
 theorem «conditional_rule.discrete-implies-toronto» (X : Type _) [TopologicalSpace X] [DiscreteTopology X] :
     TopologyByExample.TorontoSpace X :=
   TopologyByExample.TorontoSpace.of_discrete
+
+-- Retain uniform template binders, including unused topology instances for cardinality rules.
+@[nolint unusedArguments]
+theorem «conditional_rule.door-implies-coherent» (X : Type _) [TopologicalSpace X] [TopologyByExample.DoorSpace X] :
+    TopologyByExample.CoherentSpace X :=
+  TopologyByExample.DoorSpace.coherent
 
 -- Retain uniform template binders, including unused topology instances for cardinality rules.
 @[nolint unusedArguments]

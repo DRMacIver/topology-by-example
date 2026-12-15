@@ -10,6 +10,7 @@ import TopologyByExample.Slices.ConnectednessSeparationCovering.WitnessShared01
 import TopologyByExample.Axioms.TowerNumber
 public import TopologyByExample.Operators.ClosedExtension
 import TopologyByExample.Operators.CountablePower
+import TopologyByExample.Operators.HedgehogCone
 import TopologyByExample.Operators.OnePoint
 public import TopologyByExample.Operators.OpenExtension
 public import TopologyByExample.Operators.PointBlowUp
@@ -20,6 +21,7 @@ import TopologyByExample.Operators.SmythPowerdomain.Basic
 import TopologyByExample.Operators.SmythPowerdomain.Rat
 import TopologyByExample.Operators.Sum
 public import TopologyByExample.Operators.Wedge
+public import TopologyByExample.Spaces.AntipodalSequences
 public import TopologyByExample.Spaces.BernsteinConnectedSet
 public import TopologyByExample.Spaces.BernsteinNiemytzkiCorkscrew
 public import TopologyByExample.Spaces.BernsteinTPDCorkscrew
@@ -69,6 +71,7 @@ import TopologyByExample.Theorems.AlexandrovSpaces
 public import TopologyByExample.Theorems.ArcConnectedness
 import TopologyByExample.Theorems.ArcTransfers
 import TopologyByExample.Theorems.BaloghCantorBouquetMainClosures
+import TopologyByExample.Theorems.BlockPermutations
 import TopologyByExample.Theorems.BoundedClosedHausdorff
 import TopologyByExample.Theorems.CWComplexProperties
 import TopologyByExample.Theorems.CantorDoubleLimits
@@ -88,6 +91,7 @@ import TopologyByExample.Theorems.ConeIntegers
 public import TopologyByExample.Theorems.Connectedness
 import TopologyByExample.Theorems.ConnectednessExtremes
 import TopologyByExample.Theorems.CountableDispersionSet
+import TopologyByExample.Theorems.CountableEndomorphisms
 import TopologyByExample.Theorems.DenseFilterExpansion
 import TopologyByExample.Theorems.DiamondScatteredQuotient
 import TopologyByExample.Theorems.Disconnectedness
@@ -105,6 +109,7 @@ import TopologyByExample.Theorems.Effros
 import TopologyByExample.Theorems.ExcludedPointTopologies
 import TopologyByExample.Theorems.ExtremallyDisconnectedOrder
 import TopologyByExample.Theorems.FilterAttachment
+import TopologyByExample.Theorems.FiniteCovers
 import TopologyByExample.Theorems.FortSpaces
 import TopologyByExample.Theorems.FortissimoSpaces
 import TopologyByExample.Theorems.FullNormality
@@ -120,6 +125,7 @@ import TopologyByExample.Theorems.IsolatedMore
 import TopologyByExample.Theorems.KappaDowker.Basic
 import TopologyByExample.Theorems.KappaDowker.Cardinals
 import TopologyByExample.Theorems.KappaDowker.Normal
+import TopologyByExample.Theorems.Lawrence.PressingDown
 import TopologyByExample.Theorems.LinesWithOrigins
 import TopologyByExample.Theorems.LinkedFilterRecursion
 import TopologyByExample.Theorems.LowerSetTopology
@@ -137,6 +143,7 @@ import TopologyByExample.Theorems.Morita.MichaelType
 import TopologyByExample.Theorems.OnePointWithTop
 import TopologyByExample.Theorems.OpenNatExtension
 import TopologyByExample.Theorems.OrderCountablyMetacompact
+import TopologyByExample.Theorems.OrdinalClosure
 import TopologyByExample.Theorems.PSpaces
 import TopologyByExample.Theorems.PSpacesPermanence
 import TopologyByExample.Theorems.Paracompactness
@@ -5711,21 +5718,21 @@ private theorem factKTB2NBT5TNTI : TopologyByExample.FunctionallyHausdorffSpace 
   propLogicWZFWVUAVDWQS _ _ _ Shared01.factIIAVJ3IW74HW factPEUVVML2QTN4 («conditional_rule.sum-functionally-hausdorff» (X := (unitInterval)) (Y := (TopologyByExample.DoubleArrow)))
 private theorem factX65CACBGWJBR : TopologyByExample.FunctionallyHausdorffSpace (sp63QIHHBZKCBW) :=
   propLogicWZFWVUAVDWQS _ _ _ Shared01.factIIAVJ3IW74HW factKTB2NBT5TNTI («conditional_rule.sum-functionally-hausdorff» (X := (unitInterval)) (Y := ((unitInterval) ⊕ (TopologyByExample.DoubleArrow))))
-private theorem fact74RGDEXZJQW6 : ∃ o : CompleteLinearOrder TopologyByExample.DoubleArrow, letI := o; OrderTopology TopologyByExample.DoubleArrow := TopologyByExample.DoubleArrow.exists_completeLinearOrder_orderTopology
+private theorem fact74RGDEXZJQW6 : ∃ o : CompleteLinearOrder TopologyByExample.DoubleArrow, @OrderTopology TopologyByExample.DoubleArrow inferInstance o.toLinearOrder.toPartialOrder.toPreorder := by first | exact TopologyByExample.DoubleArrow.completeOrderWitness | exact ⟨inferInstance, inferInstance⟩
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
 private theorem factWYYTXTCRNNG4 : CompactSpace TopologyByExample.DoubleArrow := by
   first
   | infer_instance
   |
-    have h5202 : (∃ o : CompleteLinearOrder TopologyByExample.DoubleArrow, letI := o; OrderTopology TopologyByExample.DoubleArrow) → (CompactSpace TopologyByExample.DoubleArrow) := by
+    have h5202 : (∃ o : CompleteLinearOrder TopologyByExample.DoubleArrow, @OrderTopology TopologyByExample.DoubleArrow inferInstance o.toLinearOrder.toPartialOrder.toPreorder) → (CompactSpace TopologyByExample.DoubleArrow) := by
       clear * -
       let X : Type _ := TopologyByExample.DoubleArrow
       intro h1
       first
       | exact («conditional_rule.complete-linearly-orderable-implies-compact» (X := X) (h1 := h1) : CompactSpace TopologyByExample.DoubleArrow)
       | exact («conditional_rule.complete-linearly-orderable-implies-compact» (X := X) (h1 := ⟨inferInstance, h1.choose_spec⟩) : CompactSpace TopologyByExample.DoubleArrow)
-    have h5201 : CompactSpace TopologyByExample.DoubleArrow := propLogicOVQ5B3QYRHE2 (CompactSpace TopologyByExample.DoubleArrow) (∃ o : CompleteLinearOrder TopologyByExample.DoubleArrow, letI := o; OrderTopology TopologyByExample.DoubleArrow) fact74RGDEXZJQW6 h5202
+    have h5201 : CompactSpace TopologyByExample.DoubleArrow := propLogicOVQ5B3QYRHE2 (CompactSpace TopologyByExample.DoubleArrow) (∃ o : CompleteLinearOrder TopologyByExample.DoubleArrow, @OrderTopology TopologyByExample.DoubleArrow inferInstance o.toLinearOrder.toPartialOrder.toPreorder) fact74RGDEXZJQW6 h5202
     exact h5201
 private theorem factDGU55P33JTTY : WeaklyLocallyCompactSpace TopologyByExample.DoubleArrow :=
   propLogic2ONNXVYZFURY _ _ factWYYTXTCRNNG4 (fun _ ↦ «conditional_rule.compact-implies-weakly-locally-compact» (X := (TopologyByExample.DoubleArrow)))
@@ -5756,14 +5763,14 @@ private theorem factU3PRJYDN7N5L : ∃ o : LinearOrder TopologyByExample.DoubleA
   | infer_instance
   | exact ⟨inferInstance, inferInstance⟩
   |
-    have h5225 : (∃ o : CompleteLinearOrder TopologyByExample.DoubleArrow, letI := o; OrderTopology TopologyByExample.DoubleArrow) → (∃ o : LinearOrder TopologyByExample.DoubleArrow, @OrderTopology TopologyByExample.DoubleArrow _ o.toPreorder) := by
+    have h5225 : (∃ o : CompleteLinearOrder TopologyByExample.DoubleArrow, @OrderTopology TopologyByExample.DoubleArrow inferInstance o.toLinearOrder.toPartialOrder.toPreorder) → (∃ o : LinearOrder TopologyByExample.DoubleArrow, @OrderTopology TopologyByExample.DoubleArrow _ o.toPreorder) := by
       clear * -
       let X : Type _ := TopologyByExample.DoubleArrow
       intro h1
       first
       | exact («conditional_rule.complete-linearly-orderable-implies-linearly-orderable» (X := X) (h1 := h1) : ∃ o : LinearOrder TopologyByExample.DoubleArrow, @OrderTopology TopologyByExample.DoubleArrow _ o.toPreorder)
       | exact («conditional_rule.complete-linearly-orderable-implies-linearly-orderable» (X := X) (h1 := ⟨inferInstance, h1.choose_spec⟩) : ∃ o : LinearOrder TopologyByExample.DoubleArrow, @OrderTopology TopologyByExample.DoubleArrow _ o.toPreorder)
-    have h5224 : ∃ o : LinearOrder TopologyByExample.DoubleArrow, @OrderTopology TopologyByExample.DoubleArrow _ o.toPreorder := propLogic2ONNXVYZFURY (∃ o : CompleteLinearOrder TopologyByExample.DoubleArrow, letI := o; OrderTopology TopologyByExample.DoubleArrow) (∃ o : LinearOrder TopologyByExample.DoubleArrow, @OrderTopology TopologyByExample.DoubleArrow _ o.toPreorder) fact74RGDEXZJQW6 h5225
+    have h5224 : ∃ o : LinearOrder TopologyByExample.DoubleArrow, @OrderTopology TopologyByExample.DoubleArrow _ o.toPreorder := propLogic2ONNXVYZFURY (∃ o : CompleteLinearOrder TopologyByExample.DoubleArrow, @OrderTopology TopologyByExample.DoubleArrow inferInstance o.toLinearOrder.toPartialOrder.toPreorder) (∃ o : LinearOrder TopologyByExample.DoubleArrow, @OrderTopology TopologyByExample.DoubleArrow _ o.toPreorder) fact74RGDEXZJQW6 h5225
     exact h5224
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
@@ -6859,17 +6866,19 @@ private theorem factBOO6DJ5LCQNL : ¬(TopologyByExample.StronglyConnectedSpace T
   propLogicBTI3WTX5LYSO _ _ factYET7AG73DJLR (fun _ ↦ «conditional_rule.strongly-connected-implies-connected» (X := (TopologyByExample.DoubleArrow)))
 private theorem fact7VR2GSCPEPBW : ZeroDimensionalSpace TopologyByExample.DoubleArrow :=
   propLogicQKUOGBVUO4YN _ _ _ _ fact6RFMG6WABC4G factPI6UDWACMIBI factDGU55P33JTTY (fun _ _ _ ↦ «conditional_rule.t2-totally-disconnected-weakly-locally-compact-implies-zero-dimensional» (X := (TopologyByExample.DoubleArrow)))
-private theorem factUL2H63YSMLYB : ¬(TopologyByExample.BiconnectedSpace TopologyByExample.Pseudocircle) := TopologyByExample.Pseudocircle.not_biconnected
-private theorem factCMWZEIAGYJRY : ¬(Subsingleton TopologyByExample.Pseudocircle) :=
-  propLogicBTI3WTX5LYSO _ _ factUL2H63YSMLYB (fun _ ↦ «conditional_rule.subsingleton-implies-biconnected» (X := (TopologyByExample.Pseudocircle)))
-private theorem factMGTGEVXJRQUP : ¬(TotallyDisconnectedSpace TopologyByExample.Pseudocircle) :=
-  propLogic35ABAMOZBBM3 _ _ _ factH5OVDKGYSPVJ factCMWZEIAGYJRY (fun _ _ ↦ «conditional_rule.connected-totally-disconnected-implies-subsingleton» (X := (TopologyByExample.Pseudocircle)))
+private theorem fact3MSELEEO43BW : TopologyByExample.EulerCharacteristicZeroSpace TopologyByExample.Pseudocircle := TopologyByExample.Pseudocircle.eulerZero
+private theorem factD5KJINPZMQ7D : ¬(TopologyByExample.TotallyPathDisconnectedSpace TopologyByExample.Pseudocircle) :=
+  have _h6199 : Nonempty TopologyByExample.Pseudocircle := conditionMXLZ5IKIYXHZ
+  propLogicMWKKQGY7A2YT _ _ fact3MSELEEO43BW (fun _ ↦ «conditional_rule.nonempty-totally-path-disconnected-implies-not-euler-characteristic-zero» (X := (TopologyByExample.Pseudocircle)))
 private theorem fact34CCXNAA3QFB : ¬(T1Space TopologyByExample.Pseudocircle) :=
-  propLogicZZGHTQPGM6GV _ _ _ factFQQWFDXWNAK7 factMGTGEVXJRQUP (fun _ _ ↦ «conditional_rule.scattered-t1-implies-totally-disconnected» (X := (TopologyByExample.Pseudocircle)))
+  propLogicZZGHTQPGM6GV _ _ _ fact4XKKTA4HI2NT factD5KJINPZMQ7D (fun _ _ ↦ «conditional_rule.countable-t1-implies-totally-path-disconnected» (X := (TopologyByExample.Pseudocircle)))
 private theorem factJSIYQN4TR6J5 : ¬(T2Space TopologyByExample.Pseudocircle) :=
   propLogic35ABAMOZBBM3 _ _ _ fact6ZH7T7DNAPMG factLGJHL2SNGUFK (fun _ _ ↦ «conditional_rule.compact-t2-implies-normal» (X := (TopologyByExample.Pseudocircle)))
 private theorem fact5RQ7ZVQHMSRO : ¬(T25Space TopologyByExample.Pseudocircle) :=
   propLogicBTI3WTX5LYSO _ _ factJSIYQN4TR6J5 (fun _ ↦ «conditional_rule.urysohn-implies-t2» (X := (TopologyByExample.Pseudocircle)))
+private theorem factUL2H63YSMLYB : ¬(TopologyByExample.BiconnectedSpace TopologyByExample.Pseudocircle) := TopologyByExample.Pseudocircle.not_biconnected
+private theorem factCMWZEIAGYJRY : ¬(Subsingleton TopologyByExample.Pseudocircle) :=
+  propLogicBTI3WTX5LYSO _ _ factUL2H63YSMLYB (fun _ ↦ «conditional_rule.subsingleton-implies-biconnected» (X := (TopologyByExample.Pseudocircle)))
 private theorem factM4RXRZKGZERF : ¬(TopologyByExample.FunctionallyHausdorffSpace TopologyByExample.Pseudocircle) :=
   propLogicNXLAYIACK4BU _ _ _ factIBJQRZKUHS4N factCMWZEIAGYJRY (fun _ _ ↦ «conditional_rule.strongly-connected-functionally-hausdorff-implies-subsingleton» (X := (TopologyByExample.Pseudocircle)))
 private theorem factL7U37ELEF5BK : ¬(TopologyByExample.SemiregularSpace TopologyByExample.Pseudocircle) := TopologyByExample.Pseudocircle.not_semiregularSpace
@@ -6883,33 +6892,29 @@ private theorem factPIJSMBPE32RZ : ¬(PerfectlyNormalSpace TopologyByExample.Pse
   propLogicBTI3WTX5LYSO _ _ factAN5VQITVJYCF (fun _ ↦ «conditional_rule.perfectly-normal-implies-completely-normal» (X := (TopologyByExample.Pseudocircle)))
 private theorem factH5OR6JTISX44 : ¬(TopologyByExample.ArcConnectedSpace TopologyByExample.Pseudocircle) :=
   propLogicPO62FX7M2V75 _ _ _ factFQQWFDXWNAK7 factCMWZEIAGYJRY (fun _ _ ↦ «conditional_rule.arc-connected-scattered-implies-subsingleton» (X := (TopologyByExample.Pseudocircle)))
-private theorem factIKSTJWJVW5UD : ¬(PreirreducibleSpace TopologyByExample.Pseudocircle) := TopologyByExample.Pseudocircle.not_preirreducibleSpace
-private theorem fact2LPAN5D7GHBS : ¬(ExtremallyDisconnected TopologyByExample.Pseudocircle) :=
-  propLogicYBXLQPAK6EFF _ _ _ factH5OVDKGYSPVJ factIKSTJWJVW5UD (fun _ _ ↦ «conditional_rule.extremally-disconnected-connected-implies-hyperconnected» (X := (TopologyByExample.Pseudocircle)))
+private theorem factG3WY36ACAK7N : ¬(ZeroDimensionalSpace TopologyByExample.Pseudocircle) :=
+  have _h6223 : Nonempty TopologyByExample.Pseudocircle := conditionMXLZ5IKIYXHZ
+  propLogicMWKKQGY7A2YT _ _ fact3MSELEEO43BW (fun _ ↦ «conditional_rule.nonempty-zero-dimensional-implies-not-euler-characteristic-zero» (X := (TopologyByExample.Pseudocircle)))
 private theorem factXE4ZXLMYEZIZ : ¬(DiscreteTopology TopologyByExample.Pseudocircle) :=
-  propLogicHSOW4744KAQM _ _ fact2LPAN5D7GHBS (fun _ ↦ «conditional_rule.discrete-implies-extremally-disconnected» (X := (TopologyByExample.Pseudocircle)))
+  propLogicHSOW4744KAQM _ _ factG3WY36ACAK7N (fun _ ↦ «conditional_rule.discrete-implies-zero-dimensional» (X := (TopologyByExample.Pseudocircle)))
 private theorem fact5FKJL45DZ3YO : ¬(TopologyByExample.LocallyArcConnectedSpace TopologyByExample.Pseudocircle) :=
   propLogic4UB2S7LKD7V7 _ _ _ factFQQWFDXWNAK7 factXE4ZXLMYEZIZ (fun _ _ ↦ «conditional_rule.locally-arc-connected-scattered-implies-discrete» (X := (TopologyByExample.Pseudocircle)))
 private theorem factMM5EQZXZLFDY : ¬(TopologyByExample.HasDispersionPoint TopologyByExample.Pseudocircle) :=
   propLogicBTI3WTX5LYSO _ _ factUL2H63YSMLYB (fun _ ↦ «conditional_rule.dispersion-point-implies-biconnected» (X := (TopologyByExample.Pseudocircle)))
-private theorem factD5KJINPZMQ7D : ¬(TopologyByExample.TotallyPathDisconnectedSpace TopologyByExample.Pseudocircle) :=
-  propLogic4Y7JZ2XRXGXJ _ _ _ factSJNRXBGK4A4O factXE4ZXLMYEZIZ (fun _ _ ↦ «conditional_rule.totally-path-disconnected-locally-path-connected-implies-discrete» (X := (TopologyByExample.Pseudocircle)))
+private theorem factMGTGEVXJRQUP : ¬(TotallyDisconnectedSpace TopologyByExample.Pseudocircle) :=
+  propLogicHSOW4744KAQM _ _ factD5KJINPZMQ7D (fun _ ↦ «conditional_rule.totally-disconnected-implies-totally-path-disconnected» (X := (TopologyByExample.Pseudocircle)))
 private theorem fact52EZPTKCJC3T : ¬(TotallySeparatedSpace TopologyByExample.Pseudocircle) :=
   propLogicBTI3WTX5LYSO _ _ factJSIYQN4TR6J5 (fun _ ↦ «conditional_rule.totally-separated-implies-t2» (X := (TopologyByExample.Pseudocircle)))
-private theorem factUWD6JL7SJ27V : ¬(IndiscreteTopology TopologyByExample.Pseudocircle) :=
-  propLogicBTI3WTX5LYSO _ _ factIKSTJWJVW5UD (fun _ ↦ «conditional_rule.indiscrete-implies-hyperconnected» (X := (TopologyByExample.Pseudocircle)))
-private theorem factG3WY36ACAK7N : ¬(ZeroDimensionalSpace TopologyByExample.Pseudocircle) :=
-  propLogic35ABAMOZBBM3 _ _ _ factH5OVDKGYSPVJ factUWD6JL7SJ27V (fun _ _ ↦ «conditional_rule.connected-zero-dimensional-implies-indiscrete» (X := (TopologyByExample.Pseudocircle)))
 private theorem factXA5SQS7EBIFW : ¬(TopologicalSpace.MetrizableSpace TopologyByExample.Pseudocircle) :=
   propLogicHSOW4744KAQM _ _ factSGG7F346NSJP (fun _ ↦ «conditional_rule.metrizable-implies-regular» (X := (TopologyByExample.Pseudocircle)))
 private theorem factNZSABSXCPWDK : ¬(TopologicalSpace.IsCompletelyMetrizableSpace TopologyByExample.Pseudocircle) :=
   propLogicHSOW4744KAQM _ _ factXA5SQS7EBIFW (fun _ ↦ «conditional_rule.completely-metrizable-implies-metrizable» (X := (TopologyByExample.Pseudocircle)))
-private theorem factV5GT5Z5MUQ4I : CountablyCompactSpace TopologyByExample.Pseudocircle :=
-  propLogic2ONNXVYZFURY _ _ fact6ZH7T7DNAPMG (fun _ ↦ «conditional_rule.compact-implies-countably-compact» (X := (TopologyByExample.Pseudocircle)))
-private theorem factR4D67AFKXS2F : TopologyByExample.CountablyParacompactSpace TopologyByExample.Pseudocircle :=
-  propLogic2ONNXVYZFURY _ _ factV5GT5Z5MUQ4I (fun _ ↦ «conditional_rule.countably-compact-implies-countably-paracompact» (X := (TopologyByExample.Pseudocircle)))
+private theorem factBMA2SGKYOENS : TopologyByExample.CountableEndomorphisms TopologyByExample.Pseudocircle :=
+  propLogicOVQ5B3QYRHE2 _ _ factAMTIYRPTY3SR (fun _ ↦ «conditional_rule.finite-implies-countable-endomorphisms» (X := (TopologyByExample.Pseudocircle)))
+private theorem fact47PM3T3HTBRU : TopologyByExample.MetacompactSpace TopologyByExample.Pseudocircle :=
+  propLogic2ONNXVYZFURY _ _ factBMA2SGKYOENS (fun _ ↦ «conditional_rule.countable-endomorphisms-implies-metacompact» (X := (TopologyByExample.Pseudocircle)))
 private theorem factYA46TO6DXDHB : TopologyByExample.CountablyMetacompactSpace TopologyByExample.Pseudocircle :=
-  propLogicOVQ5B3QYRHE2 _ _ factR4D67AFKXS2F (fun _ ↦ «conditional_rule.countably-paracompact-implies-countably-metacompact» (X := (TopologyByExample.Pseudocircle)))
+  propLogicOVQ5B3QYRHE2 _ _ fact47PM3T3HTBRU (fun _ ↦ «conditional_rule.metacompact-implies-countably-metacompact» (X := (TopologyByExample.Pseudocircle)))
 private theorem factHBZ6X6GTKJRA : ParacompactSpace TopologyByExample.Pseudocircle :=
   propLogic2ONNXVYZFURY _ _ fact6ZH7T7DNAPMG (fun _ ↦ «conditional_rule.compact-implies-paracompact» (X := (TopologyByExample.Pseudocircle)))
 -- 111111000000000000000000000000: sum(mysior-space, reals-continuum-power)

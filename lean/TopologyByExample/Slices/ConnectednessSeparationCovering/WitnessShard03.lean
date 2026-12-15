@@ -10,6 +10,7 @@ import TopologyByExample.Slices.ConnectednessSeparationCovering.WitnessShared00
 import TopologyByExample.Axioms.TowerNumber
 import TopologyByExample.Operators.ClosedExtension
 import TopologyByExample.Operators.CountablePower
+import TopologyByExample.Operators.HedgehogCone
 import TopologyByExample.Operators.OnePoint
 public import TopologyByExample.Operators.OpenExtension
 public import TopologyByExample.Operators.PointBlowUp
@@ -51,6 +52,7 @@ public import TopologyByExample.Spaces.MisraPart01
 public import TopologyByExample.Spaces.MisraPart03
 public import TopologyByExample.Spaces.MisraPart04
 public import TopologyByExample.Spaces.MisraPart05
+public import TopologyByExample.Spaces.NoetherianTests
 public import TopologyByExample.Spaces.OmegaOne
 public import TopologyByExample.Spaces.OmegaOnePower
 public import TopologyByExample.Spaces.OpcHewittCondensations
@@ -75,6 +77,7 @@ import TopologyByExample.Theorems.AlexandrovSpaces
 public import TopologyByExample.Theorems.ArcConnectedness
 import TopologyByExample.Theorems.ArcTransfers
 import TopologyByExample.Theorems.BiconnectedBridgeMainClosures
+import TopologyByExample.Theorems.BlockPermutations
 import TopologyByExample.Theorems.BoundedClosedHausdorff
 import TopologyByExample.Theorems.BridgeClassical
 import TopologyByExample.Theorems.BridgeTreeLiphamProfiles
@@ -125,6 +128,7 @@ import TopologyByExample.Theorems.IntervalGaps
 import TopologyByExample.Theorems.KappaDowker.Basic
 import TopologyByExample.Theorems.KappaDowker.Cardinals
 import TopologyByExample.Theorems.KappaDowker.Normal
+import TopologyByExample.Theorems.Lawrence.PressingDown
 import TopologyByExample.Theorems.LinesWithOrigins
 import TopologyByExample.Theorems.LinkedFilterRecursion
 import TopologyByExample.Theorems.LocalOrder
@@ -6019,12 +6023,20 @@ private theorem factQV3ITEY5ZUC5 : ¬(TopologyByExample.LocallyArcConnectedSpace
   propLogicI3DQJTH56BIC _ _ _ factNKU36NVYY4WE («conditional_rule.open-extension-locally-arc-connected» (X := (TopologyByExample.OpenExtension (TopologyByExample.IrregularLattice))))
 private theorem factMFPVGEK6CJRI : ¬(TopologyByExample.LocallyArcConnectedSpace (spDM3V2NZ75S3N)) :=
   propLogicMCLWPFQYMM7N _ _ _ _ _ factKV2YH7VKVEC3 fact6HUHGYTW3X5Z factQV3ITEY5ZUC5 («conditional_rule.wedge-locally-arc-connected» (X := (TopologyByExample.ClosedPointWedge (TopologyByExample.OpenExtension (TopologyByExample.KhalimskyOmegaOne)) (TopologyByExample.Pseudocircle))) (Y := (TopologyByExample.OpenExtension (TopologyByExample.OpenExtension (TopologyByExample.IrregularLattice)))))
+private theorem factBZMRPEREAFUR : ¬(ContractibleSpace (spDM3V2NZ75S3N)) :=
+  propLogicNXBXYWRXBIWK _ _ _ _ _ factKV2YH7VKVEC3 fact6HUHGYTW3X5Z Shared00.factW6HNZUML7M7T («conditional_rule.wedge-contractible-reflects» (X := (TopologyByExample.ClosedPointWedge (TopologyByExample.OpenExtension (TopologyByExample.KhalimskyOmegaOne)) (TopologyByExample.Pseudocircle))) (Y := (TopologyByExample.OpenExtension (TopologyByExample.OpenExtension (TopologyByExample.IrregularLattice)))))
+set_option maxHeartbeats 0 in
+-- The generated table or proof scales with the selected finite theory and witness inventory.
+private theorem conditionVJXBUQ2LI5TZ : Nonempty (spDM3V2NZ75S3N) := by
+  have h5462 : Nonempty (spDM3V2NZ75S3N) := inferInstance
+  exact h5462
+private theorem factR7TM5CD5CQRK : ¬(TopologyByExample.BiconnectedSpace (spDM3V2NZ75S3N)) :=
+  have _h5463 : Nonempty (spDM3V2NZ75S3N) := conditionVJXBUQ2LI5TZ
+  propLogicNDFIW4KYMVYV _ _ _ factDDL4P6SXNWS5 factBZMRPEREAFUR (fun _ _ ↦ «conditional_rule.nonempty-path-connected-biconnected-implies-contractible» (X := (spDM3V2NZ75S3N)))
 private theorem factZDBTCN5KP3YV : ¬(TopologyByExample.HasCountableDispersionSet (spDM3V2NZ75S3N)) :=
   propLogicEVT3ASG3S7OF _ _ _ _ _ factKV2YH7VKVEC3 fact6HUHGYTW3X5Z Shared00.factMTR6O2MAWEGX («conditional_rule.wedge-has-countable-dispersion-set» (X := (TopologyByExample.ClosedPointWedge (TopologyByExample.OpenExtension (TopologyByExample.KhalimskyOmegaOne)) (TopologyByExample.Pseudocircle))) (Y := (TopologyByExample.OpenExtension (TopologyByExample.OpenExtension (TopologyByExample.IrregularLattice)))))
 private theorem factM5GGYXVAYY42 : ¬(TopologyByExample.HasDispersionPoint (spDM3V2NZ75S3N)) :=
   propLogicBTI3WTX5LYSO _ _ factZDBTCN5KP3YV (fun _ ↦ «conditional_rule.dispersion-point-implies-countable-dispersion-set» (X := (spDM3V2NZ75S3N)))
-private theorem factR7TM5CD5CQRK : ¬(TopologyByExample.BiconnectedSpace (spDM3V2NZ75S3N)) :=
-  propLogicF6NSBJ5JMA4U _ _ _ _ factM4GPYGXB3L7D factM5GGYXVAYY42 fact4IEVAL4UR5TT (fun h1 _ h3 ↦ «conditional_rule.not-t1-biconnected-not-dispersion-implies-completely-normal» (X := (spDM3V2NZ75S3N)) (h1 := h1) (h3 := h3))
 private theorem factH5BJRBIHO32U : TopologyByExample.StronglyConnectedSpace (spDM3V2NZ75S3N) :=
   propLogicO7CHVQ2DCDCU _ _ _ _ _ factKV2YH7VKVEC3 fact6HUHGYTW3X5Z Shared00.fact6Y35OH7HBRUY factJDPWJ42N444M («conditional_rule.wedge-strongly-connected» (X := (TopologyByExample.ClosedPointWedge (TopologyByExample.OpenExtension (TopologyByExample.KhalimskyOmegaOne)) (TopologyByExample.Pseudocircle))) (Y := (TopologyByExample.OpenExtension (TopologyByExample.OpenExtension (TopologyByExample.IrregularLattice)))))
 private theorem factVZJ36VE2NB2B : ¬(TopologyByExample.TotallyPathDisconnectedSpace (TopologyByExample.OpenExtension (TopologyByExample.OpenExtension (TopologyByExample.IrregularLattice)))) :=

@@ -11,6 +11,7 @@ import TopologyByExample.Slices.CompactConnectedCWComplexes.WitnessShared00
 import TopologyByExample.Axioms.TowerNumber
 import TopologyByExample.Operators.ClosedExtension
 import TopologyByExample.Operators.CountablePower
+import TopologyByExample.Operators.HedgehogCone
 import TopologyByExample.Operators.OnePoint
 import TopologyByExample.Operators.OpenExtension
 import TopologyByExample.Operators.PointwiseFunctionSpace
@@ -19,6 +20,7 @@ import TopologyByExample.Operators.ProductTransfers
 import TopologyByExample.Operators.SmythPowerdomain.Basic
 import TopologyByExample.Operators.SmythPowerdomain.Rat
 import TopologyByExample.Operators.Sum
+public import TopologyByExample.Spaces.AntipodalSequences
 public import TopologyByExample.Spaces.CWCompactLandmarks
 public import TopologyByExample.Spaces.CWCylinderExamples
 public import TopologyByExample.Spaces.CWGraphManifoldSticks
@@ -36,6 +38,7 @@ import TopologyByExample.Spaces.WheelAdditionalProperties
 import TopologyByExample.Theorems.AlexandrovSpaces
 import TopologyByExample.Theorems.ArcConnectedness
 import TopologyByExample.Theorems.ArcTransfers
+import TopologyByExample.Theorems.BlockPermutations
 import TopologyByExample.Theorems.BoundedClosedHausdorff
 public import TopologyByExample.Theorems.CWComplexProperties
 import TopologyByExample.Theorems.CauchySequenceCompletion
@@ -44,8 +47,11 @@ import TopologyByExample.Theorems.CocountableTopology
 import TopologyByExample.Theorems.CofiniteTopology
 import TopologyByExample.Theorems.CoherentOpenUnion
 import TopologyByExample.Theorems.CollectionwiseNormal
+import TopologyByExample.Theorems.CompactAbelian.ProductChars
 import TopologyByExample.Theorems.CompactPathlessCone
 import TopologyByExample.Theorems.CompactnessVariants
+import TopologyByExample.Theorems.CompletelyNormalCoherent
+import TopologyByExample.Theorems.ConeIntegers
 import TopologyByExample.Theorems.Connectedness
 import TopologyByExample.Theorems.ConnectednessExtremes
 import TopologyByExample.Theorems.CountableDispersionSet
@@ -63,6 +69,7 @@ import TopologyByExample.Theorems.DowkerAlephTwo.Ordinals
 import TopologyByExample.Theorems.DowkerAlephTwo.Topology
 import TopologyByExample.Theorems.Effros
 import TopologyByExample.Theorems.ExcludedPointTopologies
+import TopologyByExample.Theorems.ExtremallyDisconnectedOrder
 import TopologyByExample.Theorems.FilterAttachment
 import TopologyByExample.Theorems.FortSpaces
 import TopologyByExample.Theorems.FortissimoSpaces
@@ -77,6 +84,7 @@ import TopologyByExample.Theorems.IntervalGaps
 import TopologyByExample.Theorems.KappaDowker.Basic
 import TopologyByExample.Theorems.KappaDowker.Cardinals
 import TopologyByExample.Theorems.KappaDowker.Normal
+import TopologyByExample.Theorems.Lawrence.PressingDown
 import TopologyByExample.Theorems.LinesWithOrigins
 import TopologyByExample.Theorems.LinkedFilterRecursion
 import TopologyByExample.Theorems.LowerSetTopology
@@ -89,6 +97,7 @@ import TopologyByExample.Theorems.Morita.ChibaPrzymusinskiRudin.BingSpace
 import TopologyByExample.Theorems.Morita.MichaelType
 import TopologyByExample.Theorems.OnePointWithTop
 import TopologyByExample.Theorems.OpenNatExtension
+import TopologyByExample.Theorems.OrderCountablyMetacompact
 import TopologyByExample.Theorems.PSpaces
 import TopologyByExample.Theorems.PSpacesPermanence
 import TopologyByExample.Theorems.Paracompactness
@@ -104,6 +113,7 @@ import TopologyByExample.Theorems.PrueferPart01
 import TopologyByExample.Theorems.RayExtensions
 import TopologyByExample.Theorems.Realcompact
 import TopologyByExample.Theorems.RearrangementNumber.Riemann
+import TopologyByExample.Theorems.RegularOpenAlgebra
 import TopologyByExample.Theorems.Separation
 import TopologyByExample.Theorems.SeparationQuotient
 import TopologyByExample.Theorems.SeparationVariants
@@ -113,6 +123,7 @@ import TopologyByExample.Theorems.SigmaDiscreteBase
 import TopologyByExample.Theorems.SigmaLocallyFiniteBase
 import TopologyByExample.Theorems.SingularHomologyMayerVietoris
 import TopologyByExample.Theorems.SlitCompletion
+import TopologyByExample.Theorems.SmallCardinalityLargeWeight
 import TopologyByExample.Theorems.SmallClasses
 import TopologyByExample.Theorems.StationaryGraphTail
 import TopologyByExample.Theorems.StationaryGraphTopology
@@ -279,18 +290,21 @@ private theorem factDRIRGUMMSLZW : ¬(TopologyByExample.AcyclicSpace TopologyByE
   propLogicHSOW4744KAQM _ _ factOWBFAXCEBRHC (fun _ ↦ «conditional_rule.acyclic-implies-rationally-acyclic» (X := (TopologyByExample.Wild.WTube)))
 private theorem factMOXJETNQXP2J : TopologyByExample.CWComplexSpace TopologyByExample.Wild.WTube := TopologyByExample.Wild.WTube.cw
 private theorem factNIPPTFCZ5ZWP : PreconnectedSpace TopologyByExample.Wild.WTube := TopologyByExample.Wild.WTube.connected
-private theorem factAFRKZ3P5CNVO : ¬(TopologyByExample.FixedPointProperty TopologyByExample.Wild.WTube) := TopologyByExample.Wild.WTube.fpp
+private theorem factMEDBMZNTBVZS : TopologyByExample.PathPreconnectedSpace TopologyByExample.Wild.WTube :=
+  propLogicIRMZMUXRMMDI _ _ _ factMOXJETNQXP2J factNIPPTFCZ5ZWP (fun _ _ ↦ «conditional_rule.cw-complex-connected-implies-path-connected» (X := (TopologyByExample.Wild.WTube)))
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
 private theorem conditionZ47JE5JTCGPT : Nonempty TopologyByExample.Wild.WTube := by
-  have h77 : Nonempty TopologyByExample.Wild.WTube := inferInstance
-  exact h77
-private theorem fact2275UKHWEAYN : ¬(Subsingleton TopologyByExample.Wild.WTube) :=
-  have _h78 : Nonempty TopologyByExample.Wild.WTube := conditionZ47JE5JTCGPT
-  propLogicBTI3WTX5LYSO _ _ factAFRKZ3P5CNVO (fun _ ↦ «conditional_rule.nonempty-subsingleton-implies-fixed-point-property» (X := (TopologyByExample.Wild.WTube)))
+  have h78 : Nonempty TopologyByExample.Wild.WTube := inferInstance
+  exact h78
 private theorem factSP5NQLAHO6AL : ¬(TopologyByExample.TrivialFirstHomologySpace TopologyByExample.Wild.WTube) :=
-  propLogicAWY5DHRS6NP6 _ _ _ _ _ _ factMOXJETNQXP2J factNIPPTFCZ5ZWP factUUOIWUZEMKED fact2275UKHWEAYN factOGZGBIM2HNZT (fun _ _ _ _ h5 ↦ «conditional_rule.cw-connected-abelian-pi1-trivial-h1-not-subsingleton-implies-simply-connected» (X := (TopologyByExample.Wild.WTube)) (h5 := h5))
+  have _h79 : Nonempty TopologyByExample.Wild.WTube := conditionZ47JE5JTCGPT
+  propLogicMRIYWJYDYRXC _ _ _ _ factMEDBMZNTBVZS factUUOIWUZEMKED factOGZGBIM2HNZT (fun _ _ _ ↦ «conditional_rule.path-connected-abelian-fundamental-group-trivial-first-homology-implies-simply-connected» (X := (TopologyByExample.Wild.WTube)))
 private theorem fact4VHCGPHJPOOK : TopologyByExample.TorsionFreeHomologySpace TopologyByExample.Wild.WTube := TopologyByExample.Wild.WTube.hom
+private theorem factAFRKZ3P5CNVO : ¬(TopologyByExample.FixedPointProperty TopologyByExample.Wild.WTube) := TopologyByExample.Wild.WTube.fpp
+private theorem fact2275UKHWEAYN : ¬(Subsingleton TopologyByExample.Wild.WTube) :=
+  have _h82 : Nonempty TopologyByExample.Wild.WTube := conditionZ47JE5JTCGPT
+  propLogicBTI3WTX5LYSO _ _ factAFRKZ3P5CNVO (fun _ ↦ «conditional_rule.nonempty-subsingleton-implies-fixed-point-property» (X := (TopologyByExample.Wild.WTube)))
 private theorem factQ46CE33UJ7Q4 : CompactSpace TopologyByExample.Wild.WTube := TopologyByExample.Wild.WTube.compact
 private theorem factVSX735MIQ2XT : ¬(TopologyByExample.FinitelyManyOrbitsSpace TopologyByExample.Wild.WTube) := TopologyByExample.Wild.WTube.orbits
 private theorem factVSQHGT6OQ54H : ¬(TopologyByExample.DimAtMostOneSpace TopologyByExample.Wild.WTube) :=
@@ -307,73 +321,64 @@ private theorem factWUH7ETDI2ODO : ¬(SimplyConnectedSpace (spEBB2OJ6DO3QH)) :=
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
 private theorem conditionNUI6SG3HHH2A : Nonempty TopologyByExample.RealProjectiveThreeSpace := by
-  have h92 : Nonempty TopologyByExample.RealProjectiveThreeSpace := inferInstance
-  exact h92
+  have h95 : Nonempty TopologyByExample.RealProjectiveThreeSpace := inferInstance
+  exact h95
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
 private theorem conditionVFLEODVY2N7W : Nonempty unitInterval := by
-  have h94 : Nonempty unitInterval := inferInstance
-  exact h94
+  have h97 : Nonempty unitInterval := inferInstance
+  exact h97
 private theorem factVQZX75GA6VYM : TopologyByExample.AbelianFundamentalGroupSpace (spEBB2OJ6DO3QH) :=
-  have _h93 : Nonempty TopologyByExample.RealProjectiveThreeSpace := conditionNUI6SG3HHH2A
-  have _h95 : Nonempty unitInterval := conditionVFLEODVY2N7W
+  have _h96 : Nonempty TopologyByExample.RealProjectiveThreeSpace := conditionNUI6SG3HHH2A
+  have _h98 : Nonempty unitInterval := conditionVFLEODVY2N7W
   propLogicDQ53D6FEWALC _ _ _ Shared00.factCV7A7ZRRN2A2 Shared00.factERXVCC552O46 («conditional_rule.product-abelian-fundamental-group» (X := (TopologyByExample.RealProjectiveThreeSpace)) (Y := (unitInterval)))
 private theorem factZKNUTDLSIRQE : TopologyByExample.FiniteFundamentalGroupSpace (spEBB2OJ6DO3QH) :=
-  have _h98 : Nonempty TopologyByExample.RealProjectiveThreeSpace := conditionNUI6SG3HHH2A
-  have _h99 : Nonempty unitInterval := conditionVFLEODVY2N7W
+  have _h101 : Nonempty TopologyByExample.RealProjectiveThreeSpace := conditionNUI6SG3HHH2A
+  have _h102 : Nonempty unitInterval := conditionVFLEODVY2N7W
   propLogicDQ53D6FEWALC _ _ _ Shared00.factULTGDLTIJFZC Shared00.factP63KEP37MBU5 («conditional_rule.product-finite-fundamental-group» (X := (TopologyByExample.RealProjectiveThreeSpace)) (Y := (unitInterval)))
 private theorem fact7KEILLCFXSQ2 : ¬(TopologyByExample.TorsionFreeFundamentalGroupSpace (spEBB2OJ6DO3QH)) :=
-  have _h102 : Nonempty TopologyByExample.RealProjectiveThreeSpace := conditionNUI6SG3HHH2A
-  have _h103 : Nonempty unitInterval := conditionVFLEODVY2N7W
+  have _h105 : Nonempty TopologyByExample.RealProjectiveThreeSpace := conditionNUI6SG3HHH2A
+  have _h106 : Nonempty unitInterval := conditionVFLEODVY2N7W
   propLogic5AHXCUDKUIYD _ _ _ Shared00.fact6SGH6676X5FU («conditional_rule.product-torsion-free-fundamental-group» (X := (TopologyByExample.RealProjectiveThreeSpace)) (Y := (unitInterval)))
 private theorem fact6CDJIJ5AA7HQ : ¬(TopologyByExample.AsphericalSpace (spEBB2OJ6DO3QH)) :=
-  have _h106 : Nonempty TopologyByExample.RealProjectiveThreeSpace := conditionNUI6SG3HHH2A
-  have _h107 : Nonempty unitInterval := conditionVFLEODVY2N7W
+  have _h109 : Nonempty TopologyByExample.RealProjectiveThreeSpace := conditionNUI6SG3HHH2A
+  have _h110 : Nonempty unitInterval := conditionVFLEODVY2N7W
   propLogic5AHXCUDKUIYD _ _ _ Shared00.fact7UF5BDYYGYVS («conditional_rule.product-aspherical» (X := (TopologyByExample.RealProjectiveThreeSpace)) (Y := (unitInterval)))
 private theorem factE5DI3NOK4WKR : TopologyByExample.AdmitsHSpaceStructure (spEBB2OJ6DO3QH) :=
   propLogicDQ53D6FEWALC _ _ _ Shared00.factQ5X6QQZBTMRZ Shared00.factVBLXYDUTCYOT («conditional_rule.product-h-space» (X := (TopologyByExample.RealProjectiveThreeSpace)) (Y := (unitInterval)))
 private theorem factMT4FNB55WIGS : ¬(TopologyByExample.AcyclicSpace (spEBB2OJ6DO3QH)) :=
-  have _h112 : Nonempty TopologyByExample.RealProjectiveThreeSpace := conditionNUI6SG3HHH2A
-  have _h113 : Nonempty unitInterval := conditionVFLEODVY2N7W
+  have _h115 : Nonempty TopologyByExample.RealProjectiveThreeSpace := conditionNUI6SG3HHH2A
+  have _h116 : Nonempty unitInterval := conditionVFLEODVY2N7W
   propLogicGLM7WZDV2DA5 _ _ _ Shared00.factYDSX5KX3LI6Y («conditional_rule.product-acyclic-reflects» (X := (TopologyByExample.RealProjectiveThreeSpace)) (Y := (unitInterval)))
 private theorem factKCWCXR6CESBK : ¬(TopologyByExample.RationallyAcyclicSpace (spEBB2OJ6DO3QH)) :=
-  have _h116 : Nonempty TopologyByExample.RealProjectiveThreeSpace := conditionNUI6SG3HHH2A
-  have _h117 : Nonempty unitInterval := conditionVFLEODVY2N7W
+  have _h119 : Nonempty TopologyByExample.RealProjectiveThreeSpace := conditionNUI6SG3HHH2A
+  have _h120 : Nonempty unitInterval := conditionVFLEODVY2N7W
   propLogicGLM7WZDV2DA5 _ _ _ Shared00.factNTPL772U47HB («conditional_rule.product-rationally-acyclic-reflects» (X := (TopologyByExample.RealProjectiveThreeSpace)) (Y := (unitInterval)))
 private theorem factRPLCDDR3C7TI : ¬(TopologyByExample.TrivialFirstHomologySpace (spEBB2OJ6DO3QH)) :=
-  have _h120 : Nonempty TopologyByExample.RealProjectiveThreeSpace := conditionNUI6SG3HHH2A
-  have _h121 : Nonempty unitInterval := conditionVFLEODVY2N7W
+  have _h123 : Nonempty TopologyByExample.RealProjectiveThreeSpace := conditionNUI6SG3HHH2A
+  have _h124 : Nonempty unitInterval := conditionVFLEODVY2N7W
   propLogicGLM7WZDV2DA5 _ _ _ Shared00.factGMZAXFQUN576 («conditional_rule.product-trivial-first-homology-reflects» (X := (TopologyByExample.RealProjectiveThreeSpace)) (Y := (unitInterval)))
 private theorem fact5ZX5SE7MW3MC : ¬(TopologyByExample.TorsionFreeHomologySpace (spEBB2OJ6DO3QH)) :=
-  have _h124 : Nonempty TopologyByExample.RealProjectiveThreeSpace := conditionNUI6SG3HHH2A
-  have _h125 : Nonempty unitInterval := conditionVFLEODVY2N7W
+  have _h127 : Nonempty TopologyByExample.RealProjectiveThreeSpace := conditionNUI6SG3HHH2A
+  have _h128 : Nonempty unitInterval := conditionVFLEODVY2N7W
   propLogicGLM7WZDV2DA5 _ _ _ Shared00.factCDZ7VQJEU7NH («conditional_rule.product-torsion-free-homology-reflects» (X := (TopologyByExample.RealProjectiveThreeSpace)) (Y := (unitInterval)))
 private theorem factQHWAJWCPPFHD : TopologyByExample.EulerCharacteristicZeroSpace (spEBB2OJ6DO3QH) :=
   propLogicJXWDVQTSGLB3 _ _ _ _ _ Shared00.factKUOPZWI4E7GA Shared00.factOCPARYWET3OJ («conditional_rule.product-euler-characteristic-zero-contractible-factor» (X := (TopologyByExample.RealProjectiveThreeSpace)) (Y := (unitInterval)))
 private theorem factHYUTFDCAEYZG : ¬(TopologyByExample.FixedPointProperty (spEBB2OJ6DO3QH)) :=
   propLogicGLM7WZDV2DA5 _ _ _ Shared00.fact4Z37QLB7IGBY («conditional_rule.product-not-fixed-point-property-clauses» (X := (TopologyByExample.RealProjectiveThreeSpace)) (Y := (unitInterval)))
-set_option maxHeartbeats 0 in
--- The generated table or proof scales with the selected finite theory and witness inventory.
-private theorem factB2SIU7QO6VRV : ¬(∃ o : LinearOrder TopologyByExample.RealProjectiveThreeSpace, @OrderTopology TopologyByExample.RealProjectiveThreeSpace _ o.toPreorder) := by
-  have h135 : (∃ o : LinearOrder TopologyByExample.RealProjectiveThreeSpace, @OrderTopology TopologyByExample.RealProjectiveThreeSpace _ o.toPreorder) → (TopologyByExample.AsphericalSpace TopologyByExample.RealProjectiveThreeSpace) := by
-    clear * -
-    let X : Type _ := TopologyByExample.RealProjectiveThreeSpace
-    intro h1
-    first
-    | exact («conditional_rule.linearly-orderable-implies-aspherical» (X := X) (h1 := h1) : TopologyByExample.AsphericalSpace TopologyByExample.RealProjectiveThreeSpace)
-    | exact («conditional_rule.linearly-orderable-implies-aspherical» (X := X) (h1 := ⟨inferInstance, h1.choose_spec⟩) : TopologyByExample.AsphericalSpace TopologyByExample.RealProjectiveThreeSpace)
-  have h134 : ¬(∃ o : LinearOrder TopologyByExample.RealProjectiveThreeSpace, @OrderTopology TopologyByExample.RealProjectiveThreeSpace _ o.toPreorder) := propLogicBTI3WTX5LYSO (TopologyByExample.AsphericalSpace TopologyByExample.RealProjectiveThreeSpace) (∃ o : LinearOrder TopologyByExample.RealProjectiveThreeSpace, @OrderTopology TopologyByExample.RealProjectiveThreeSpace _ o.toPreorder) Shared00.fact7UF5BDYYGYVS h135
-  exact h134
+private theorem factR6233EVU3YN6 : ¬(ZeroDimensionalSpace TopologyByExample.RealProjectiveThreeSpace) :=
+  have _h138 : Nonempty TopologyByExample.RealProjectiveThreeSpace := conditionNUI6SG3HHH2A
+  propLogicMWKKQGY7A2YT _ _ Shared00.factOCPARYWET3OJ (fun _ ↦ «conditional_rule.nonempty-zero-dimensional-implies-not-euler-characteristic-zero» (X := (TopologyByExample.RealProjectiveThreeSpace)))
 private theorem factWHPETW6CD242 : ¬(DiscreteTopology TopologyByExample.RealProjectiveThreeSpace) :=
-  propLogicHSOW4744KAQM _ _ factB2SIU7QO6VRV (fun _ ↦ «conditional_rule.discrete-implies-linearly-orderable» (X := (TopologyByExample.RealProjectiveThreeSpace)))
+  propLogicHSOW4744KAQM _ _ factR6233EVU3YN6 (fun _ ↦ «conditional_rule.discrete-implies-zero-dimensional» (X := (TopologyByExample.RealProjectiveThreeSpace)))
 private theorem factPOMOFYAG6E33 : ¬(DiscreteTopology (spEBB2OJ6DO3QH)) :=
-  have _h137 : Nonempty unitInterval := conditionVFLEODVY2N7W
+  have _h141 : Nonempty unitInterval := conditionVFLEODVY2N7W
   propLogicAHLBXSEGHYIE _ _ factWHPETW6CD242 («conditional_rule.product-discrete-first-factor» (X := (TopologyByExample.RealProjectiveThreeSpace)) (Y := (unitInterval)))
 private theorem factHXWOZFTJPBX6 : ¬(Subsingleton (spEBB2OJ6DO3QH)) :=
   propLogicBTI3WTX5LYSO _ _ factPOMOFYAG6E33 (fun _ ↦ «conditional_rule.subsingleton-implies-discrete» (X := (spEBB2OJ6DO3QH)))
 private theorem factLUT2WBSR5GWW : ¬(TopologyByExample.DimAtMostOneSpace (spEBB2OJ6DO3QH)) :=
-  have _h141 : Nonempty TopologyByExample.RealProjectiveThreeSpace := conditionNUI6SG3HHH2A
-  have _h142 : Nonempty unitInterval := conditionVFLEODVY2N7W
+  have _h145 : Nonempty TopologyByExample.RealProjectiveThreeSpace := conditionNUI6SG3HHH2A
+  have _h146 : Nonempty unitInterval := conditionVFLEODVY2N7W
   propLogicGLM7WZDV2DA5 _ _ _ Shared00.factLAK6VNNGUWKS («conditional_rule.product-dim-at-most-one-reflects» (X := (TopologyByExample.RealProjectiveThreeSpace)) (Y := (unitInterval)))
 private theorem factNYWRLAM2YKSR : ¬(TopologyByExample.HomogeneousSpace (spEBB2OJ6DO3QH)) := TopologyByExample.Cylinders.realProjectiveThreeSpace
 private theorem fact3HUYXTLOFS6K : ¬(TopologyByExample.BihomogeneousSpace (spEBB2OJ6DO3QH)) :=
@@ -383,8 +388,8 @@ private theorem fact2VKTJ5FA7FE4 : ¬(TopologyByExample.AdmitsTopologicalGroupSt
 private theorem factYTQ2BUI4UWJ5 : TopologyByExample.FinitelyManyOrbitsSpace (spEBB2OJ6DO3QH) :=
   propLogicB6XQEAJICZUX _ _ _ Shared00.factKXQRTE5POGLN Shared00.factXFQCT3HWLR65 (fun _ _ ↦ «conditional_rule.product-finitely-many-orbits» (X := (TopologyByExample.RealProjectiveThreeSpace)) (Y := (unitInterval)))
 private theorem fact62BITR23HTXY : ¬(TopologyByExample.HomeomorphismFixedPointProperty (spEBB2OJ6DO3QH)) :=
-  have _h151 : Nonempty TopologyByExample.RealProjectiveThreeSpace := conditionNUI6SG3HHH2A
-  have _h152 : Nonempty unitInterval := conditionVFLEODVY2N7W
+  have _h155 : Nonempty TopologyByExample.RealProjectiveThreeSpace := conditionNUI6SG3HHH2A
+  have _h156 : Nonempty unitInterval := conditionVFLEODVY2N7W
   propLogicGLM7WZDV2DA5 _ _ _ Shared00.factNRYQRQGWKQDW («conditional_rule.product-hfpp-reflects» (X := (TopologyByExample.RealProjectiveThreeSpace)) (Y := (unitInterval)))
 private theorem factSBVG47F7Y3PB : TopologyByExample.CWComplexSpace (spEBB2OJ6DO3QH) :=
   propLogicAOTHPQLZEUFV _ _ _ _ _ Shared00.factGLAI7NN7NWMU Shared00.fact6JIIX4VPO64F Shared00.factQ7XVQMLE23S5 («conditional_rule.product-cw-complex-locally-compact» (X := (TopologyByExample.RealProjectiveThreeSpace)) (Y := (unitInterval)))
@@ -417,10 +422,10 @@ private theorem factKB22M3CCRKR3 : ¬(TopologyByExample.FixedPointProperty Topol
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
 private theorem conditionNI2LSANWX2UD : Nonempty TopologyByExample.GraphManifoldSticks.RealProjectiveThreeSpace.Stick := by
-  have h173 : Nonempty TopologyByExample.GraphManifoldSticks.RealProjectiveThreeSpace.Stick := inferInstance
-  exact h173
+  have h177 : Nonempty TopologyByExample.GraphManifoldSticks.RealProjectiveThreeSpace.Stick := inferInstance
+  exact h177
 private theorem factQ35U6XYUIM4L : ¬(Subsingleton TopologyByExample.GraphManifoldSticks.RealProjectiveThreeSpace.Stick) :=
-  have _h174 : Nonempty TopologyByExample.GraphManifoldSticks.RealProjectiveThreeSpace.Stick := conditionNI2LSANWX2UD
+  have _h178 : Nonempty TopologyByExample.GraphManifoldSticks.RealProjectiveThreeSpace.Stick := conditionNI2LSANWX2UD
   propLogicBTI3WTX5LYSO _ _ factKB22M3CCRKR3 (fun _ ↦ «conditional_rule.nonempty-subsingleton-implies-fixed-point-property» (X := (TopologyByExample.GraphManifoldSticks.RealProjectiveThreeSpace.Stick)))
 private theorem fact3OA3OBMMEV5T : CompactSpace TopologyByExample.GraphManifoldSticks.RealProjectiveThreeSpace.Stick := TopologyByExample.GraphManifoldSticks.RealProjectiveThreeSpace.compact
 private theorem factSSFLZTPCWUNM : ¬(TopologyByExample.DimAtMostOneSpace TopologyByExample.GraphManifoldSticks.RealProjectiveThreeSpace.Stick) :=
@@ -446,17 +451,20 @@ private theorem factH4VJZEVUPVQC : ¬(TopologyByExample.AcyclicSpace TopologyByE
   propLogicHSOW4744KAQM _ _ factQ4KRRKZUE6YT (fun _ ↦ «conditional_rule.acyclic-implies-rationally-acyclic» (X := (TopologyByExample.SphereManifolds.RealProjectiveThreeSpace.Stick)))
 private theorem factOGFOH3BNU2F4 : TopologyByExample.CWComplexSpace TopologyByExample.SphereManifolds.RealProjectiveThreeSpace.Stick := TopologyByExample.SphereManifolds.RealProjectiveThreeSpace.cw
 private theorem factTQ45ANV3BDX6 : PreconnectedSpace TopologyByExample.SphereManifolds.RealProjectiveThreeSpace.Stick := TopologyByExample.SphereManifolds.RealProjectiveThreeSpace.connected
-private theorem fact5KAZPO3V6MVW : ¬(TopologyByExample.FixedPointProperty TopologyByExample.SphereManifolds.RealProjectiveThreeSpace.Stick) := TopologyByExample.SphereManifolds.RealProjectiveThreeSpace.noFpp
+private theorem factBKZTHJIIDLB5 : TopologyByExample.PathPreconnectedSpace TopologyByExample.SphereManifolds.RealProjectiveThreeSpace.Stick :=
+  propLogicIRMZMUXRMMDI _ _ _ factOGFOH3BNU2F4 factTQ45ANV3BDX6 (fun _ _ ↦ «conditional_rule.cw-complex-connected-implies-path-connected» (X := (TopologyByExample.SphereManifolds.RealProjectiveThreeSpace.Stick)))
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
 private theorem conditionKOBBSY3IACJQ : Nonempty TopologyByExample.SphereManifolds.RealProjectiveThreeSpace.Stick := by
-  have h190 : Nonempty TopologyByExample.SphereManifolds.RealProjectiveThreeSpace.Stick := inferInstance
-  exact h190
-private theorem factIDAKMCKCWUPA : ¬(Subsingleton TopologyByExample.SphereManifolds.RealProjectiveThreeSpace.Stick) :=
-  have _h191 : Nonempty TopologyByExample.SphereManifolds.RealProjectiveThreeSpace.Stick := conditionKOBBSY3IACJQ
-  propLogicBTI3WTX5LYSO _ _ fact5KAZPO3V6MVW (fun _ ↦ «conditional_rule.nonempty-subsingleton-implies-fixed-point-property» (X := (TopologyByExample.SphereManifolds.RealProjectiveThreeSpace.Stick)))
+  have h195 : Nonempty TopologyByExample.SphereManifolds.RealProjectiveThreeSpace.Stick := inferInstance
+  exact h195
 private theorem factWO22RQUFJYYD : ¬(TopologyByExample.TrivialFirstHomologySpace TopologyByExample.SphereManifolds.RealProjectiveThreeSpace.Stick) :=
-  propLogicAWY5DHRS6NP6 _ _ _ _ _ _ factOGFOH3BNU2F4 factTQ45ANV3BDX6 factWTMPXWNODOU5 factIDAKMCKCWUPA factYDIBKLUTU74H (fun _ _ _ _ h5 ↦ «conditional_rule.cw-connected-abelian-pi1-trivial-h1-not-subsingleton-implies-simply-connected» (X := (TopologyByExample.SphereManifolds.RealProjectiveThreeSpace.Stick)) (h5 := h5))
+  have _h196 : Nonempty TopologyByExample.SphereManifolds.RealProjectiveThreeSpace.Stick := conditionKOBBSY3IACJQ
+  propLogicMRIYWJYDYRXC _ _ _ _ factBKZTHJIIDLB5 factWTMPXWNODOU5 factYDIBKLUTU74H (fun _ _ _ ↦ «conditional_rule.path-connected-abelian-fundamental-group-trivial-first-homology-implies-simply-connected» (X := (TopologyByExample.SphereManifolds.RealProjectiveThreeSpace.Stick)))
+private theorem fact5KAZPO3V6MVW : ¬(TopologyByExample.FixedPointProperty TopologyByExample.SphereManifolds.RealProjectiveThreeSpace.Stick) := TopologyByExample.SphereManifolds.RealProjectiveThreeSpace.noFpp
+private theorem factIDAKMCKCWUPA : ¬(Subsingleton TopologyByExample.SphereManifolds.RealProjectiveThreeSpace.Stick) :=
+  have _h200 : Nonempty TopologyByExample.SphereManifolds.RealProjectiveThreeSpace.Stick := conditionKOBBSY3IACJQ
+  propLogicBTI3WTX5LYSO _ _ fact5KAZPO3V6MVW (fun _ ↦ «conditional_rule.nonempty-subsingleton-implies-fixed-point-property» (X := (TopologyByExample.SphereManifolds.RealProjectiveThreeSpace.Stick)))
 private theorem factO4HHM7HFVUKB : ¬(TopologyByExample.TorsionFreeHomologySpace TopologyByExample.SphereManifolds.RealProjectiveThreeSpace.Stick) :=
   propLogic7XZ2SKPDBWYI _ _ _ _ _ _ factOGFOH3BNU2F4 factTQ45ANV3BDX6 factWTMPXWNODOU5 factIDAKMCKCWUPA fact5TDLP6G5QKIS (fun _ _ _ _ h5 ↦ «conditional_rule.cw-connected-abelian-pi1-torsion-free-homology-not-subsingleton-implies-torsion-free-pi1» (X := (TopologyByExample.SphereManifolds.RealProjectiveThreeSpace.Stick)) (h5 := h5))
 private theorem factDXUHVSM3U7C5 : CompactSpace TopologyByExample.SphereManifolds.RealProjectiveThreeSpace.Stick := TopologyByExample.SphereManifolds.RealProjectiveThreeSpace.compact

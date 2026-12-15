@@ -21,6 +21,7 @@ public import TopologyByExample.Operators.SmythPowerdomain
 public import TopologyByExample.Operators.SmythPowerdomain.Basic
 import TopologyByExample.Operators.SmythPowerdomain.Rat
 import TopologyByExample.Operators.Sum
+public import TopologyByExample.Spaces.AntipodalSequences
 import TopologyByExample.Spaces.ArensPlane
 public import TopologyByExample.Spaces.ArensSquare
 public import TopologyByExample.Spaces.BiconnectedBridgeParacompactProfiles
@@ -54,6 +55,7 @@ public import TopologyByExample.Spaces.LongRay
 public import TopologyByExample.Spaces.MisraPart03
 public import TopologyByExample.Spaces.MisraPart04
 public import TopologyByExample.Spaces.MisraPart05
+public import TopologyByExample.Spaces.NoetherianTests
 public import TopologyByExample.Spaces.NovakCompleteNormal
 public import TopologyByExample.Spaces.NovakPair
 public import TopologyByExample.Spaces.NovakProperties
@@ -84,12 +86,12 @@ import TopologyByExample.Theorems.CompactAbelian.ProductChars
 import TopologyByExample.Theorems.CompactPathlessCone
 import TopologyByExample.Theorems.CompactTests
 import TopologyByExample.Theorems.CompactnessVariants
-import TopologyByExample.Theorems.ComplementTopologyDispersion
 import TopologyByExample.Theorems.CompletelyNormalCoherent
 import TopologyByExample.Theorems.ConeIntegers
 import TopologyByExample.Theorems.Connectedness
 import TopologyByExample.Theorems.ConnectednessExtremes
 import TopologyByExample.Theorems.CountableDispersionSet
+import TopologyByExample.Theorems.CountableEndomorphisms
 import TopologyByExample.Theorems.DenseFilterExpansion
 import TopologyByExample.Theorems.DiamondScatteredQuotient
 import TopologyByExample.Theorems.Disconnectedness
@@ -122,7 +124,6 @@ import TopologyByExample.Theorems.KappaDowker.Normal
 import TopologyByExample.Theorems.Lawrence.PressingDown
 import TopologyByExample.Theorems.LinesWithOrigins
 import TopologyByExample.Theorems.LinkedFilterRecursion
-import TopologyByExample.Theorems.LocalHomotopy
 import TopologyByExample.Theorems.LocalProperties
 import TopologyByExample.Theorems.LowerSetTopology
 import TopologyByExample.Theorems.Metacompactness
@@ -4035,14 +4036,18 @@ private theorem factF4VNX75J5Y4K : ¬(ZeroDimensionalSpace (TopologyByExample.Co
   propLogicCEAWPNL42FWE _ _ _ factI73TBQKDRY4P factEWHYE2FSHLLD (fun _ _ ↦ «conditional_rule.zero-dimensional-t0-implies-totally-separated» (X := (TopologyByExample.CofinitePoint (TopologyByExample.ArensSquare))))
 private theorem fact2SOSVOGRPS72 : ¬(ZeroDimensionalSpace (spXHU3RIKKK4LV)) :=
   propLogic6X4LPGK4BAIJ _ _ _ factF4VNX75J5Y4K («conditional_rule.sum-zero-dimensional» (X := (TopologyByExample.CofinitePoint (TopologyByExample.ArensSquare))) (Y := (ℕ → CofiniteTopology ℕ)))
+private theorem factJJZKER2DPTBE : ¬(TopologyByExample.CountableEndomorphisms TopologyByExample.ArensSquare) :=
+  propLogicHSOW4744KAQM _ _ fact6NCKWZT5AEYB (fun _ ↦ «conditional_rule.countable-endomorphisms-implies-pseudocompact» (X := (TopologyByExample.ArensSquare)))
 private theorem factHBJYVPPSWDWB : ¬(Finite TopologyByExample.ArensSquare) :=
-  propLogicBTI3WTX5LYSO _ _ factGZTZ4YWZS6LK (fun _ ↦ «conditional_rule.finite-implies-compact» (X := (TopologyByExample.ArensSquare)))
+  propLogicBTI3WTX5LYSO _ _ factJJZKER2DPTBE (fun _ ↦ «conditional_rule.finite-implies-countable-endomorphisms» (X := (TopologyByExample.ArensSquare)))
 private theorem factMLFHY7NSYJAL : ¬(Finite (TopologyByExample.CofinitePoint (TopologyByExample.ArensSquare))) :=
   propLogicNKU4AAMQSKQG _ _ factHBJYVPPSWDWB («conditional_rule.cofinite-point-finite» (X := (TopologyByExample.ArensSquare)))
 private theorem factTZFBKSPNL4VX : ¬(Finite (spXHU3RIKKK4LV)) :=
   propLogic6X4LPGK4BAIJ _ _ _ factMLFHY7NSYJAL («conditional_rule.sum-finite» (X := (TopologyByExample.CofinitePoint (TopologyByExample.ArensSquare))) (Y := (ℕ → CofiniteTopology ℕ)))
+private theorem factX5TZ4XDJTGTY : ¬(DiscreteTopology (CofiniteTopology ℕ)) :=
+  propLogicBTI3WTX5LYSO _ _ Shared01.factJCEBDQ4ON5VU (fun _ ↦ «conditional_rule.discrete-implies-countable-dense-homogeneous» (X := (CofiniteTopology ℕ)))
 private theorem factCT6MJBS3DEC7 : ¬(TotallyDisconnectedSpace (CofiniteTopology ℕ)) :=
-  propLogic35ABAMOZBBM3 _ _ _ Shared01.factX5L76W6PFZST Shared01.factX5TZ4XDJTGTY (fun _ _ ↦ «conditional_rule.connected-totally-disconnected-implies-discrete» (X := (CofiniteTopology ℕ)))
+  propLogic35ABAMOZBBM3 _ _ _ Shared01.factX5L76W6PFZST factX5TZ4XDJTGTY (fun _ _ ↦ «conditional_rule.connected-totally-disconnected-implies-discrete» (X := (CofiniteTopology ℕ)))
 private theorem fact52MFWFYCTT5Z : ¬(TopologyByExample.HasCountableDispersionSet (ℕ → CofiniteTopology ℕ)) :=
   propLogic44LXJA634E5O _ _ _ factCT6MJBS3DEC7 («conditional_rule.countable-power-not-cds-of-not-td» (X := (CofiniteTopology ℕ)))
 private theorem factNY2FQBCM5A6H : ¬(Countable (ℕ → CofiniteTopology ℕ)) :=
@@ -4140,28 +4145,11 @@ private theorem factUIPKRI5RFSD3 : ¬(LocallyPathConnectedSpace (spNFBQPVHTLFTM)
 private theorem fact3HGVZRBQ25E6 : ¬(AlexandrovDiscrete (spNFBQPVHTLFTM)) :=
   propLogicHSOW4744KAQM _ _ factUIPKRI5RFSD3 (fun _ ↦ «conditional_rule.alexandrov-implies-locally-path-connected» (X := (spNFBQPVHTLFTM)))
 private theorem factWAS64YJKQ5YJ : ¬(TopologyByExample.ScottTopologySpace (spNFBQPVHTLFTM)) :=
-  propLogic7P4VMALEVM6E _ _ _ factTZD5ZDM7SGWD fact3HGVZRBQ25E6 (fun _ _ ↦ «conditional_rule.t-d-scott-implies-alexandrov» (X := (spNFBQPVHTLFTM)))
-private theorem factA763VN5DATJU : TopologyByExample.TotallyPathDisconnectedSpace (ℕ → CofiniteTopology ℕ) :=
-  propLogic4PMWLDHUWOJX _ _ Shared01.factMZGGLJDGJZYE («conditional_rule.countable-power-totally-path-disconnected» (X := (CofiniteTopology ℕ)))
-private theorem factJDXNHEKS3CFH : TopologyByExample.TotallyPathDisconnectedSpace (spNFBQPVHTLFTM) :=
-  propLogicKYWSBY647C7G _ _ factA763VN5DATJU («conditional_rule.alexandroff-duplicate-totally-path-disconnected» (X := (ℕ → CofiniteTopology ℕ)))
-private theorem factOD2GQSTPLONZ : ¬(TopologyByExample.BiconnectedSpace (CofiniteTopology ℕ)) :=
-  have h3642 : Infinite ℕ := inferInstance
-  let : Infinite ℕ := h3642
-  (by
-    let X := ℕ
-    let h_infinite := h3642
-    exact (TopologyByExample.CofiniteTopology.not_biconnected))
-private theorem factBJBERGI4ZUUD : ¬(Subsingleton (CofiniteTopology ℕ)) :=
-  propLogicBTI3WTX5LYSO _ _ factOD2GQSTPLONZ (fun _ ↦ «conditional_rule.subsingleton-implies-biconnected» (X := (CofiniteTopology ℕ)))
-private theorem factSXZVASY22K2U : ¬(DiscreteTopology (ℕ → CofiniteTopology ℕ)) :=
-  propLogicQVVFWS6YJUX6 _ _ factBJBERGI4ZUUD («conditional_rule.countable-power-discrete» (X := (CofiniteTopology ℕ)))
-private theorem factH5XITV76WJ6K : ¬(DiscreteTopology (spNFBQPVHTLFTM)) :=
-  propLogic65OWCPMFE6TS _ _ factSXZVASY22K2U («conditional_rule.alexandroff-duplicate-discrete» (X := (ℕ → CofiniteTopology ℕ)))
-private theorem factWTEFFZFSCYXU : ¬(TopologyByExample.LocalHomotopy.OpenPathComponents ((spNFBQPVHTLFTM))) :=
-  propLogic7P4VMALEVM6E _ _ _ factJDXNHEKS3CFH factH5XITV76WJ6K (fun _ h2 ↦ «conditional_rule.totally-path-disconnected-open-path-components-implies-discrete» (X := (spNFBQPVHTLFTM)) (h2 := h2))
+  propLogicBTI3WTX5LYSO _ _ factUIPKRI5RFSD3 (fun _ ↦ «conditional_rule.scott-implies-locally-path-connected» (X := (spNFBQPVHTLFTM)))
+private theorem factOM7ZQTTOLL4Q : ¬(LocallyContractibleSpace ((spNFBQPVHTLFTM))) :=
+  propLogicHSOW4744KAQM _ _ factUIPKRI5RFSD3 (fun h1 ↦ «conditional_rule.lc-implies-locally-path-connected» (X := (spNFBQPVHTLFTM)) (h1 := h1))
 private theorem fact7LJKBMUQKFTA : ¬(TopologyByExample.CSpace (spNFBQPVHTLFTM)) :=
-  propLogicHSOW4744KAQM _ _ factWTEFFZFSCYXU (fun _ ↦ «conditional_rule.c-space-implies-open-path-components» (X := (spNFBQPVHTLFTM)))
+  propLogicHSOW4744KAQM _ _ factOM7ZQTTOLL4Q (fun _ ↦ «conditional_rule.c-space-implies-lc» (X := (spNFBQPVHTLFTM)))
 private theorem factXKI7M7JQMPLF : ¬(TopologyByExample.BSpace (spNFBQPVHTLFTM)) :=
   propLogicHSOW4744KAQM _ _ fact7LJKBMUQKFTA (fun _ ↦ «conditional_rule.b-space-implies-c-space» (X := (spNFBQPVHTLFTM)))
 private theorem factTXON5OG3MECD : TopologyByExample.CoreCompactSpace (ℕ → CofiniteTopology ℕ) :=
@@ -4563,14 +4551,8 @@ private theorem factXMWITQURDZN4 : ¬(AlexandrovDiscrete (TopologyByExample.Alex
   propLogicHSOW4744KAQM _ _ factDEHCKWW37UKB (fun _ ↦ «conditional_rule.alexandrov-implies-locally-path-connected» (X := (TopologyByExample.AlexandroffDuplicate (TopologyByExample.CofinitePoint TopologyByExample.CodedCylinderSpace.Point))))
 private theorem factBPFO47SJUHBG : ¬(AlexandrovDiscrete (spGN57VDN6PHAD)) :=
   propLogicFV2LFWBCLOWO _ _ _ factXMWITQURDZN4 («conditional_rule.sum-alexandrov» (X := (spQN3MGIHM5J32)) (Y := (TopologyByExample.AlexandroffDuplicate (TopologyByExample.CofinitePoint TopologyByExample.CodedCylinderSpace.Point))))
-private theorem fact4ZYI23LRUZTW : Countable (TopologyByExample.AlexandroffDuplicate (TopologyByExample.CofinitePoint TopologyByExample.CodedCylinderSpace.Point)) :=
-  propLogicKYWSBY647C7G _ _ Shared01.factKZPPCV5GSEJP («conditional_rule.alexandroff-duplicate-countable» (X := (TopologyByExample.CofinitePoint TopologyByExample.CodedCylinderSpace.Point)))
-private theorem factWHRVI5SEKOEX : FirstCountableTopology (TopologyByExample.AlexandroffDuplicate (TopologyByExample.CofinitePoint TopologyByExample.CodedCylinderSpace.Point)) :=
-  propLogicBSCFMXXAWFVF _ _ _ Shared01.factCTE5UTSPR4AV Shared01.factYJQA267IDXJO («conditional_rule.alexandroff-duplicate-first-countable» (X := (TopologyByExample.CofinitePoint TopologyByExample.CodedCylinderSpace.Point)))
-private theorem factMYKH3H5HIP7J : ¬(LocallyCompactSpace (TopologyByExample.AlexandroffDuplicate (TopologyByExample.CofinitePoint TopologyByExample.CodedCylinderSpace.Point))) :=
-  propLogic65OWCPMFE6TS _ _ Shared01.factUETT2XUE3VAZ («conditional_rule.alexandroff-duplicate-locally-compact» (X := (TopologyByExample.CofinitePoint TopologyByExample.CodedCylinderSpace.Point)))
 private theorem fact57MIUEVZDGRK : ¬(TopologyByExample.ScottTopologySpace (TopologyByExample.AlexandroffDuplicate (TopologyByExample.CofinitePoint TopologyByExample.CodedCylinderSpace.Point))) :=
-  propLogicSIMARXJ2U5FZ _ _ _ _ fact4ZYI23LRUZTW factWHRVI5SEKOEX factMYKH3H5HIP7J (fun _ _ _ ↦ «conditional_rule.countable-first-countable-scott-implies-locally-compact» (X := (TopologyByExample.AlexandroffDuplicate (TopologyByExample.CofinitePoint TopologyByExample.CodedCylinderSpace.Point))))
+  propLogicBTI3WTX5LYSO _ _ factDEHCKWW37UKB (fun _ ↦ «conditional_rule.scott-implies-locally-path-connected» (X := (TopologyByExample.AlexandroffDuplicate (TopologyByExample.CofinitePoint TopologyByExample.CodedCylinderSpace.Point))))
 private theorem factYZSQ36WA2GJ3 : ¬(TopologyByExample.ScottTopologySpace (spGN57VDN6PHAD)) :=
   propLogicFV2LFWBCLOWO _ _ _ fact57MIUEVZDGRK («conditional_rule.sum-scott» (X := (spQN3MGIHM5J32)) (Y := (TopologyByExample.AlexandroffDuplicate (TopologyByExample.CofinitePoint TopologyByExample.CodedCylinderSpace.Point))))
 private theorem fact4IZMRVHZGLLI : ¬(PrespectralSpace (TopologyByExample.AlexandroffDuplicate (TopologyByExample.CofinitePoint TopologyByExample.CodedCylinderSpace.Point))) :=
@@ -4579,6 +4561,8 @@ private theorem factRCBBLLGO3LRO : ¬(TopologyByExample.BSpace (TopologyByExampl
   propLogicHSOW4744KAQM _ _ fact4IZMRVHZGLLI (fun _ ↦ «conditional_rule.b-space-implies-compact-open-basis» (X := (TopologyByExample.AlexandroffDuplicate (TopologyByExample.CofinitePoint TopologyByExample.CodedCylinderSpace.Point))))
 private theorem factT5GJBPWWIP4W : ¬(TopologyByExample.BSpace (spGN57VDN6PHAD)) :=
   propLogicFV2LFWBCLOWO _ _ _ factRCBBLLGO3LRO («conditional_rule.sum-b-space» (X := (spQN3MGIHM5J32)) (Y := (TopologyByExample.AlexandroffDuplicate (TopologyByExample.CofinitePoint TopologyByExample.CodedCylinderSpace.Point))))
+private theorem factMYKH3H5HIP7J : ¬(LocallyCompactSpace (TopologyByExample.AlexandroffDuplicate (TopologyByExample.CofinitePoint TopologyByExample.CodedCylinderSpace.Point))) :=
+  propLogic65OWCPMFE6TS _ _ Shared01.factUETT2XUE3VAZ («conditional_rule.alexandroff-duplicate-locally-compact» (X := (TopologyByExample.CofinitePoint TopologyByExample.CodedCylinderSpace.Point)))
 private theorem factTRT5QIGJYN2T : ¬(TopologyByExample.CSpace (TopologyByExample.AlexandroffDuplicate (TopologyByExample.CofinitePoint TopologyByExample.CodedCylinderSpace.Point))) :=
   propLogicHSOW4744KAQM _ _ factMYKH3H5HIP7J (fun _ ↦ «conditional_rule.c-space-implies-locally-compact» (X := (TopologyByExample.AlexandroffDuplicate (TopologyByExample.CofinitePoint TopologyByExample.CodedCylinderSpace.Point))))
 private theorem fact2L7TYMO2RRRE : ¬(TopologyByExample.CSpace (spGN57VDN6PHAD)) :=
@@ -4613,6 +4597,8 @@ private theorem factH6ZJ32JURJM6 : ¬(Finite (spGN57VDN6PHAD)) :=
   propLogicFV2LFWBCLOWO _ _ _ factJLU34BSXKJBR («conditional_rule.sum-finite» (X := (spQN3MGIHM5J32)) (Y := (TopologyByExample.AlexandroffDuplicate (TopologyByExample.CofinitePoint TopologyByExample.CodedCylinderSpace.Point))))
 private theorem factNLAS2U7K4FAN : ¬(Countable (spGN57VDN6PHAD)) :=
   propLogic6X4LPGK4BAIJ _ _ _ fact2HVEB6VBZNL2 («conditional_rule.sum-countable» (X := (spQN3MGIHM5J32)) (Y := (TopologyByExample.AlexandroffDuplicate (TopologyByExample.CofinitePoint TopologyByExample.CodedCylinderSpace.Point))))
+private theorem factWHRVI5SEKOEX : FirstCountableTopology (TopologyByExample.AlexandroffDuplicate (TopologyByExample.CofinitePoint TopologyByExample.CodedCylinderSpace.Point)) :=
+  propLogicBSCFMXXAWFVF _ _ _ Shared01.factCTE5UTSPR4AV Shared01.factYJQA267IDXJO («conditional_rule.alexandroff-duplicate-first-countable» (X := (TopologyByExample.CofinitePoint TopologyByExample.CodedCylinderSpace.Point)))
 private theorem factEYUG3Y7Y4AFS : FirstCountableTopology (spGN57VDN6PHAD) :=
   propLogicEZ2KJRZJYXM4 _ _ _ factHDPASUENUTYH factWHRVI5SEKOEX («conditional_rule.sum-first-countable» (X := (spQN3MGIHM5J32)) (Y := (TopologyByExample.AlexandroffDuplicate (TopologyByExample.CofinitePoint TopologyByExample.CodedCylinderSpace.Point))))
 private theorem factLPNSZQ6WBYEO : ¬(SecondCountableTopology (spGN57VDN6PHAD)) :=

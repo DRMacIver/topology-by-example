@@ -53,6 +53,7 @@ public import TopologyByExample.Spaces.MetricFan
 public import TopologyByExample.Spaces.MisraPart03
 public import TopologyByExample.Spaces.MisraPart04
 public import TopologyByExample.Spaces.MisraPart05
+public import TopologyByExample.Spaces.NoetherianTests
 public import TopologyByExample.Spaces.OmegaOne
 public import TopologyByExample.Spaces.OmegaOnePower
 public import TopologyByExample.Spaces.OpcArensFort
@@ -4329,14 +4330,12 @@ private theorem factFXT5CFTVXKDI : ¬(FirstCountableTopology (spMBCDMNMLJODO)) :
   propLogicWCNE5ABPFISL _ _ _ factYJM4NA34T6JK («conditional_rule.alexandroff-duplicate-first-countable» (X := (spZCYI5MZZQZG5)))
 private theorem factVMC2FNYWGWKF : ¬(AlexandrovDiscrete (spMBCDMNMLJODO)) :=
   propLogicHSOW4744KAQM _ _ factFXT5CFTVXKDI (fun _ ↦ «conditional_rule.alexandrov-implies-first-countable» (X := (spMBCDMNMLJODO)))
-private theorem factFVWVT5QY42LV : Countable (spMBCDMNMLJODO) :=
-  propLogic4PMWLDHUWOJX _ _ factAB55M3LAUTWL («conditional_rule.alexandroff-duplicate-countable» (X := (spZCYI5MZZQZG5)))
-private theorem factAWU5AELL46JM : ¬(SequentialSpace (spZCYI5MZZQZG5)) :=
-  propLogicFV2LFWBCLOWO _ _ _ Shared00.factVNYYN6UG2NXT («conditional_rule.sum-sequential» (X := (TopologyByExample.TwoLimitSequence)) (Y := (spHQZ5DPMU75A6)))
-private theorem factMRB3YK5EDWEO : ¬(SequentialSpace (spMBCDMNMLJODO)) :=
-  propLogicNKU4AAMQSKQG _ _ factAWU5AELL46JM («conditional_rule.alexandroff-duplicate-sequential» (X := (spZCYI5MZZQZG5)))
+private theorem factBOGVJHBUF46D : ¬(LocallyPathConnectedSpace (spZCYI5MZZQZG5)) :=
+  propLogicFV2LFWBCLOWO _ _ _ Shared00.factKFQZ6EUTJ3QQ («conditional_rule.sum-locally-path-connected» (X := (TopologyByExample.TwoLimitSequence)) (Y := (spHQZ5DPMU75A6)))
+private theorem factHNM6GUS7G7YB : ¬(LocallyPathConnectedSpace (spMBCDMNMLJODO)) :=
+  propLogicAHLBXSEGHYIE _ _ factBOGVJHBUF46D («conditional_rule.alexandroff-duplicate-locally-path-connected» (X := (spZCYI5MZZQZG5)))
 private theorem fact37KQSPDWORZ6 : ¬(TopologyByExample.ScottTopologySpace (spMBCDMNMLJODO)) :=
-  propLogicZZGHTQPGM6GV _ _ _ factFVWVT5QY42LV factMRB3YK5EDWEO (fun _ _ ↦ «conditional_rule.countable-scott-implies-sequential» (X := (spMBCDMNMLJODO)))
+  propLogicBTI3WTX5LYSO _ _ factHNM6GUS7G7YB (fun _ ↦ «conditional_rule.scott-implies-locally-path-connected» (X := (spMBCDMNMLJODO)))
 private theorem factNWS5H6YJAAL7 : ¬(PrespectralSpace (spMBCDMNMLJODO)) :=
   propLogicNKU4AAMQSKQG _ _ factDGZC5GOU4I6G («conditional_rule.alexandroff-duplicate-compact-open-basis» (X := (spZCYI5MZZQZG5)))
 private theorem factHWCMCHNNV5XJ : ¬(TopologyByExample.BSpace (spMBCDMNMLJODO)) :=
@@ -4361,6 +4360,8 @@ private theorem factCR5PTU6TDNKO : ¬(ZeroDimensionalSpace (spMBCDMNMLJODO)) :=
   propLogicNKU4AAMQSKQG _ _ fact6OPBQMINURDQ («conditional_rule.alexandroff-duplicate-zero-dimensional» (X := (spZCYI5MZZQZG5)))
 private theorem fact7BR3CEC4KQLC : ¬(Finite (spMBCDMNMLJODO)) :=
   propLogicNKU4AAMQSKQG _ _ fact45C4CTLITSK7 («conditional_rule.alexandroff-duplicate-finite» (X := (spZCYI5MZZQZG5)))
+private theorem factFVWVT5QY42LV : Countable (spMBCDMNMLJODO) :=
+  propLogic4PMWLDHUWOJX _ _ factAB55M3LAUTWL («conditional_rule.alexandroff-duplicate-countable» (X := (spZCYI5MZZQZG5)))
 private theorem factP42EIK5R5PW7 : ¬(SecondCountableTopology (spMBCDMNMLJODO)) :=
   propLogicBTI3WTX5LYSO _ _ factFXT5CFTVXKDI (fun _ ↦ «conditional_rule.second-countable-implies-first-countable» (X := (spMBCDMNMLJODO)))
 private theorem factZE2TCERGRAEH : BaireSpace (spMBCDMNMLJODO) :=
@@ -4385,12 +4386,10 @@ private theorem factJ2WUBTSMJ3G6 : ¬(FirstCountableTopology (spHMB3U4RAG2M5)) :
   propLogicFBZTHO7HZHWT _ _ _ Shared00.factTWDGKMLI7HJG («conditional_rule.alexandroff-duplicate-first-countable» (X := (spHQZ5DPMU75A6)))
 private theorem factMQR3HGRJMMAU : ¬(AlexandrovDiscrete (spHMB3U4RAG2M5)) :=
   propLogicHSOW4744KAQM _ _ factJ2WUBTSMJ3G6 (fun _ ↦ «conditional_rule.alexandrov-implies-first-countable» (X := (spHMB3U4RAG2M5)))
-private theorem factL4HRM4SGIEPZ : Countable (spHMB3U4RAG2M5) :=
-  propLogicKYWSBY647C7G _ _ Shared00.factWA3DVWK7R46Y («conditional_rule.alexandroff-duplicate-countable» (X := (spHQZ5DPMU75A6)))
-private theorem factU55VUP5HDBXZ : ¬(SequentialSpace (spHMB3U4RAG2M5)) :=
-  propLogic65OWCPMFE6TS _ _ Shared00.factVNYYN6UG2NXT («conditional_rule.alexandroff-duplicate-sequential» (X := (spHQZ5DPMU75A6)))
+private theorem factVS67GXONQGOJ : ¬(LocallyPathConnectedSpace (spHMB3U4RAG2M5)) :=
+  propLogicFMFBO3QBI4TO _ _ Shared00.factKFQZ6EUTJ3QQ («conditional_rule.alexandroff-duplicate-locally-path-connected» (X := (spHQZ5DPMU75A6)))
 private theorem fact4ZXCVBKYBGIH : ¬(TopologyByExample.ScottTopologySpace (spHMB3U4RAG2M5)) :=
-  propLogicZZGHTQPGM6GV _ _ _ factL4HRM4SGIEPZ factU55VUP5HDBXZ (fun _ _ ↦ «conditional_rule.countable-scott-implies-sequential» (X := (spHMB3U4RAG2M5)))
+  propLogicBTI3WTX5LYSO _ _ factVS67GXONQGOJ (fun _ ↦ «conditional_rule.scott-implies-locally-path-connected» (X := (spHMB3U4RAG2M5)))
 private theorem factFNYZ5MCXA3KQ : ¬(PrespectralSpace (spHMB3U4RAG2M5)) :=
   propLogic65OWCPMFE6TS _ _ Shared00.fact5AGMKKNXWLIL («conditional_rule.alexandroff-duplicate-compact-open-basis» (X := (spHQZ5DPMU75A6)))
 private theorem fact3FFZVPGI5PGC : ¬(TopologyByExample.BSpace (spHMB3U4RAG2M5)) :=
@@ -4411,6 +4410,8 @@ private theorem factKBQTH7FA3XCZ : ¬(ZeroDimensionalSpace (spHMB3U4RAG2M5)) :=
   propLogic65OWCPMFE6TS _ _ Shared00.factYY7CH3SAKMRL («conditional_rule.alexandroff-duplicate-zero-dimensional» (X := (spHQZ5DPMU75A6)))
 private theorem factD62MAXNAMHHB : ¬(Finite (spHMB3U4RAG2M5)) :=
   propLogic65OWCPMFE6TS _ _ Shared00.factV3ITTPINIIJF («conditional_rule.alexandroff-duplicate-finite» (X := (spHQZ5DPMU75A6)))
+private theorem factL4HRM4SGIEPZ : Countable (spHMB3U4RAG2M5) :=
+  propLogicKYWSBY647C7G _ _ Shared00.factWA3DVWK7R46Y («conditional_rule.alexandroff-duplicate-countable» (X := (spHQZ5DPMU75A6)))
 private theorem factMYENNNH5NZFH : ¬(SecondCountableTopology (spHMB3U4RAG2M5)) :=
   propLogicBTI3WTX5LYSO _ _ factJ2WUBTSMJ3G6 (fun _ ↦ «conditional_rule.second-countable-implies-first-countable» (X := (spHMB3U4RAG2M5)))
 private theorem fact4EIJVA2OBUXM : BaireSpace (spHMB3U4RAG2M5) :=

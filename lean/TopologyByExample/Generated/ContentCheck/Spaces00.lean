@@ -75,6 +75,7 @@ public import TopologyByExample.Spaces.EllentuckAlmostDisjoint
 public import TopologyByExample.Spaces.EllentuckBaire
 public import TopologyByExample.Spaces.EllentuckCompactness
 public import TopologyByExample.Spaces.EllentuckNormality
+public import TopologyByExample.Spaces.ForwardGrid
 public import TopologyByExample.Spaces.FragaRodriguesWallace
 public import TopologyByExample.Spaces.FranklinRajagopalanPowerNormal
 public import TopologyByExample.Spaces.FranklinRajagopalanSums
@@ -1377,6 +1378,29 @@ example (required_pos_diamond : TopologyByExample.OrdinalCombinatorics.Diamond) 
     inferInstance
 -- Condition nontrivial of fedorchuk-compactum
 example (required_pos_diamond : TopologyByExample.OrdinalCombinatorics.Diamond) : Nontrivial (TopologyByExample.Fedorchuk.Space required_pos_diamond) :=
+    inferInstance
+-- forward-grid
+noncomputable example : TopologicalSpace TopologyByExample.ForwardGrid.Forward := inferInstance
+-- forward-grid: compact-open-homeo-group = false
+example : ¬(TopologyByExample.CompactOpenHomeoGroup TopologyByExample.ForwardGrid.Forward) :=
+    TopologyByExample.ForwardGrid.not_compactOpen
+-- forward-grid: countable-endomorphisms = true
+example : TopologyByExample.CountableEndomorphisms TopologyByExample.ForwardGrid.Forward :=
+    TopologyByExample.ForwardGrid.countableMaps
+-- forward-grid: t2 = true
+example : T2Space TopologyByExample.ForwardGrid.Forward :=
+    inferInstance
+-- Result forward-grid/original: Continuous self-maps of the two grids
+noncomputable example := @TopologyByExample.ForwardGrid.original
+assert_standard_axioms TopologyByExample.ForwardGrid.original
+-- Result forward-grid/translations: Compact-open convergence of factorial translations
+noncomputable example := @TopologyByExample.ForwardGrid.forward_limit
+assert_standard_axioms TopologyByExample.ForwardGrid.forward_limit
+-- Condition nonempty of forward-grid
+example : Nonempty TopologyByExample.ForwardGrid.Forward :=
+    inferInstance
+-- Condition nontrivial of forward-grid
+example : Nontrivial TopologyByExample.ForwardGrid.Forward :=
     inferInstance
 -- fourteen-set-complement
 noncomputable example : TopologicalSpace TopologyByExample.ClosureComplementSubsets.ComplementSpace := inferInstance

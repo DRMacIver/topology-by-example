@@ -10,6 +10,7 @@ import TopologyByExample.Slices.PolishSpaces.WitnessShared01
 import TopologyByExample.Axioms.TowerNumber
 import TopologyByExample.Operators.ClosedExtension
 import TopologyByExample.Operators.CountablePower
+import TopologyByExample.Operators.HedgehogCone
 import TopologyByExample.Operators.OnePoint
 import TopologyByExample.Operators.OpenExtension
 import TopologyByExample.Operators.PointwiseFunctionSpace
@@ -18,6 +19,7 @@ import TopologyByExample.Operators.ProductTransfers
 import TopologyByExample.Operators.SmythPowerdomain.Basic
 import TopologyByExample.Operators.SmythPowerdomain.Rat
 import TopologyByExample.Operators.Sum
+public import TopologyByExample.Spaces.AntipodalSequences
 public import TopologyByExample.Spaces.ArclessDecomposableContinuum
 public import TopologyByExample.Spaces.ArclessDecomposableProperties
 import TopologyByExample.Spaces.BernsteinConnectedSet
@@ -51,6 +53,7 @@ public import TopologyByExample.Spaces.SuslinCantorCone
 import TopologyByExample.Theorems.AlexandrovSpaces
 import TopologyByExample.Theorems.ArcConnectedness
 import TopologyByExample.Theorems.ArcTransfers
+import TopologyByExample.Theorems.BlockPermutations
 import TopologyByExample.Theorems.BoundedClosedHausdorff
 import TopologyByExample.Theorems.CWComplexProperties
 import TopologyByExample.Theorems.CauchySequenceCompletion
@@ -95,6 +98,7 @@ import TopologyByExample.Theorems.IntervalGaps
 import TopologyByExample.Theorems.KappaDowker.Basic
 import TopologyByExample.Theorems.KappaDowker.Cardinals
 import TopologyByExample.Theorems.KappaDowker.Normal
+import TopologyByExample.Theorems.Lawrence.PressingDown
 import TopologyByExample.Theorems.LinesWithOrigins
 import TopologyByExample.Theorems.LinkedFilterRecursion
 import TopologyByExample.Theorems.LocalHomotopy
@@ -1146,7 +1150,7 @@ private theorem fact53ZRZNFOGX2B : ¬(DiscreteTopology (spZGCL443FUE7F)) :=
 private theorem factCPNT2WSQPOUS : ¬(PreconnectedSpace (spZGCL443FUE7F)) :=
   propLogicT6Q6UI2ZKA6R _ _ _ factMCAM5MGA7LSX fact53ZRZNFOGX2B (fun _ _ ↦ «conditional_rule.connected-totally-disconnected-implies-discrete» (X := (spZGCL443FUE7F)))
 private theorem factLOOJRTBLYANT : ¬(TopologyByExample.LocalHomotopy.OpenPathComponents ((ℕ → Bool))) :=
-  propLogic7P4VMALEVM6E _ _ _ Shared01.factJENTAEOU43NR Shared01.factM6MNJHGZ2VKI (fun _ h2 ↦ «conditional_rule.totally-path-disconnected-open-path-components-implies-discrete» (X := (ℕ → Bool)) (h2 := h2))
+  propLogic4UB2S7LKD7V7 _ _ _ Shared01.factJENTAEOU43NR Shared01.factM6MNJHGZ2VKI (fun h1 _ ↦ «conditional_rule.open-path-components-totally-path-disconnected-implies-discrete» (X := (ℕ → Bool)) (h1 := h1))
 private theorem factV6CPJUS2POT3 : ¬(TopologyByExample.LocalHomotopy.OpenPathComponents ((spZGCL443FUE7F))) :=
   propLogic6LDRQV7FJAA5 _ _ _ factLOOJRTBLYANT («conditional_rule.sum-open-path-components» (X := (ℕ → Bool)) (Y := (OnePoint (ℕ))))
 private theorem factVYCDK65BNAYH : ¬(TopologyByExample.PathPreconnectedSpace (spZGCL443FUE7F)) :=

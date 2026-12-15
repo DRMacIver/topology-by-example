@@ -47,6 +47,7 @@ public import TopologyByExample.Spaces.CofiniteSuspension
 public import TopologyByExample.Spaces.ColumnLimitProfile
 public import TopologyByExample.Spaces.CompactHausdorffBatch13SuslinNSV
 public import TopologyByExample.Spaces.ConcentricCircles
+public import TopologyByExample.Spaces.DoorPairs
 public import TopologyByExample.Spaces.ErdosMonotone
 public import TopologyByExample.Spaces.ErdosNonSigmaCompact
 public import TopologyByExample.Spaces.ErdosProfile
@@ -97,6 +98,7 @@ public import TopologyByExample.Theorems.BinaryCW
 public import TopologyByExample.Theorems.BinaryHomology
 public import TopologyByExample.Theorems.BinaryHomotopy
 public import TopologyByExample.Theorems.BingMetrization
+public import TopologyByExample.Theorems.CSpaceContraction
 public import TopologyByExample.Theorems.CWCompact1D
 public import TopologyByExample.Theorems.CWCompactTheorems
 public import TopologyByExample.Theorems.CWComplexExclusions
@@ -375,6 +377,7 @@ public import TopologyByExample.Theorems.ProdLex
 public import TopologyByExample.Theorems.ProductIndiscreteCollectionwise
 public import TopologyByExample.Theorems.ProductTransfersExtra
 public import TopologyByExample.Theorems.PropertyCombinations
+public import TopologyByExample.Theorems.ProximalCovers
 public import TopologyByExample.Theorems.PseudoProperties
 public import TopologyByExample.Theorems.PseudocompactCovers
 public import TopologyByExample.Theorems.PunctiformActions
@@ -855,6 +858,10 @@ assert_standard_axioms TopologyByExample.DendriteSpace.exists_embedding_into_bra
 example (X : Type u) [TopologicalSpace X] [TopologyByExample.CSpace X] :
     TopologyByExample.BasicallyDisconnectedSpace X :=
     TopologyByExample.SatF.basicallyDisconnected_of_cSpace
+-- c-space-implies-locally-contractible: $C$-spaces are locally contractible
+example (X : Type u) [TopologicalSpace X] [TopologyByExample.CSpace X] :
+    TopologyByExample.LocalHomotopy.LocalContractible (X) :=
+    TopologyByExample.LocalHomotopy.local_of_cSpace
 -- c-space-implies-open-path-components: $C$-spaces have open path components
 example (X : Type u) [TopologicalSpace X] [TopologyByExample.CSpace X] :
     TopologyByExample.LocalHomotopy.OpenPathComponents (X) :=
@@ -863,7 +870,7 @@ example (X : Type u) [TopologicalSpace X] [TopologyByExample.CSpace X] :
 example (X : Type u) [TopologicalSpace X] (h1 : Cardinal.mk X = 2 ^ Cardinal.continuum) :
     Cardinal.mk X ≤ 2 ^ Cardinal.continuum :=
     Classical.byContradiction (@TopologyByExample.ForbiddenTriples.c1_2 _ h1)
--- cardinality-2-to-c-implies-not-cardinality-less-than-2-to-c: If $|X|=2^{\mathfrak c}$, then $|X|\not<2^{\mathfrak c}$
+-- cardinality-2-to-c-implies-not-cardinality-less-than-2-to-c: If $|X|=2^{\mathfrak c}$, then $|X|\geq 2^{\mathfrak c}$
 example (X : Type u) [TopologicalSpace X] (h1 : Cardinal.mk X = 2 ^ Cardinal.continuum) :
     ¬(Cardinal.mk X < 2 ^ Cardinal.continuum) :=
     fun h ↦ @TopologyByExample.ForbiddenTriples.c1_3 _ h1 h
@@ -1989,6 +1996,9 @@ example (X : Type u) [TopologicalSpace X] [TopologyByExample.EmbeddableInRealLin
 example (X : Type u) [TopologicalSpace X] [TopologyByExample.EmbeddedArcs.Connected X] :
     T1Space X :=
     TopologyByExample.EmbeddedArcs.t1
+-- entourage-locally-finite-cover: Locally finite covers with small closures
+noncomputable example := @TopologyByExample.ProximalSpace.small_cover
+assert_standard_axioms TopologyByExample.ProximalSpace.small_cover
 -- euler-characteristic-zero-implies-open-components: Spaces with Euler characteristic zero have open components
 example (X : Type u) [TopologicalSpace X] [TopologyByExample.EulerCharacteristicZeroSpace X] :
     TopologyByExample.LocalHomotopy.OpenComponents (X) :=
@@ -4787,6 +4797,9 @@ example (X : Type u) [TopologicalSpace X] (h1 : ∀ x : X, IsGδ ({x} : Set X)) 
 example (X : Type u) [TopologicalSpace X] [T0Space X] [TopologyByExample.WellFilteredSpace X] [TopologyByExample.CoreCompactSpace X] :
     TopologyByExample.SoberSpace X :=
     TopologyByExample.soberSpace_of_wellFiltered_of_coreCompact
+-- well-filtered-finite-nonisolated-compacts: Well-filteredness from finite intersections with the nonisolated points
+noncomputable example := @TopologyByExample.wellFiltered_of_finite_nonisolated_compacts
+assert_standard_axioms TopologyByExample.wellFiltered_of_finite_nonisolated_compacts
 -- well-filtered-locally-compact-t0-implies-sober: Locally compact well-filtered T₀ spaces are sober
 example (X : Type u) [TopologicalSpace X] [T0Space X] [TopologyByExample.WellFilteredSpace X] [LocallyCompactSpace X] :
     TopologyByExample.SoberSpace X :=

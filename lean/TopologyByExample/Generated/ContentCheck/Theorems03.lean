@@ -45,6 +45,7 @@ public import TopologyByExample.Spaces.CompactHausdorffBatch10NSVGammaN
 public import TopologyByExample.Spaces.CompactHausdorffBatch4Independence
 public import TopologyByExample.Spaces.CompactHausdorffBatch6SLSpaces
 public import TopologyByExample.Spaces.ConcentricCircles
+public import TopologyByExample.Spaces.DoorPairs
 public import TopologyByExample.Spaces.ErdosNormTopology
 public import TopologyByExample.Spaces.ErdosProfile
 public import TopologyByExample.Spaces.EulerComponents
@@ -62,6 +63,7 @@ public import TopologyByExample.Spaces.MisraPart05
 public import TopologyByExample.Spaces.OpenSpectrum
 public import TopologyByExample.Spaces.OrbitPairs
 public import TopologyByExample.Spaces.PuncturedFanUltrafilterAttachment
+public import TopologyByExample.Spaces.QuasicomponentPairs
 public import TopologyByExample.Spaces.RationalsPower
 public import TopologyByExample.Spaces.RealExtensions
 public import TopologyByExample.Spaces.RigidBouquetPlane
@@ -656,7 +658,7 @@ example (X : Type u) [TopologicalSpace X] [TopologyByExample.ArtinianSpace X] :
 example (X : Type u) [TopologicalSpace X] [TopologyByExample.AsphericalSpace X] [TopologyByExample.FiniteFundamentalGroupSpace X] [TopologyByExample.TorsionFreeFundamentalGroupSpace X] :
     TopologyByExample.TrivialFirstHomologySpace X :=
     TopologyByExample.ComponentHomology.trivialFirst
--- at-most-power-continuum-not-less-implies-equal: If $|X|\leq 2^{\mathfrak c}$ and $|X|\not< 2^{\mathfrak c}$, then $|X|=2^{\mathfrak c}$
+-- at-most-power-continuum-not-less-implies-equal: If $|X|\leq 2^{\mathfrak c}$ and $|X|\geq 2^{\mathfrak c}$, then $|X|=2^{\mathfrak c}$
 example (X : Type u) [TopologicalSpace X] (h1 : Cardinal.mk X ≤ 2 ^ Cardinal.continuum) (h2 : ¬(Cardinal.mk X < 2 ^ Cardinal.continuum)) :
     Cardinal.mk X = 2 ^ Cardinal.continuum :=
     Classical.byContradiction (@TopologyByExample.ForbiddenTriples.c1_1 _ h1 h2)
@@ -1724,6 +1726,12 @@ example (X : Type u) [TopologicalSpace X] [TopologyByExample.HasDispersionPoint 
 -- dispersion-point-totally-path-disconnected: A T₁ space that is totally disconnected after removing one point is totally path disconnected
 noncomputable example := @TopologyByExample.totallyPathDisconnectedSpace_of_isTotallyDisconnected_compl
 assert_standard_axioms TopologyByExample.totallyPathDisconnectedSpace_of_isTotallyDisconnected_compl
+-- door-compact-finite-nonisolated: Compact subsets of a door space meet only finitely many nonisolated points
+noncomputable example := @TopologyByExample.DoorSpace.finite_nonisolated
+assert_standard_axioms TopologyByExample.DoorSpace.finite_nonisolated
+-- door-compact-intersection: Intersections of compact subsets of a door space
+noncomputable example := @TopologyByExample.DoorSpace.compact_inter
+assert_standard_axioms TopologyByExample.DoorSpace.compact_inter
 -- door-implies-aspherical: Door spaces are aspherical
 example (X : Type u) [TopologicalSpace X] [TopologyByExample.DoorSpace X] :
     TopologyByExample.AsphericalSpace X :=
@@ -3610,6 +3618,10 @@ example (X : Type u) [TopologicalSpace X] [TopologyByExample.StronglyConnectedSp
 example (X : Type u) [TopologicalSpace X] [TopologyByExample.StronglyConnectedSpace X] :
     TopologyByExample.PseudocompactSpace X :=
     inferInstance
+-- strongly-locally-homogeneous-implies-connected-quasicomponents: Strongly locally homogeneous spaces have connected quasicomponents
+example (X : Type u) [TopologicalSpace X] [TopologyByExample.StronglyLocallyHomogeneousSpace X] :
+    TopologyByExample.ConnectedQuasicomponents X :=
+    TopologyByExample.StronglyLocallyHomogeneousSpace.connectedQuasicomponents
 -- strongly-locally-homogeneous-totally-separated-implies-zero-dimensional: Totally separated strongly locally homogeneous spaces are zero-dimensional
 example (X : Type u) [TopologicalSpace X] [TopologyByExample.StronglyLocallyHomogeneousSpace X] [TotallySeparatedSpace X] :
     ZeroDimensionalSpace X :=

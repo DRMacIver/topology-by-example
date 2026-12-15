@@ -10,6 +10,7 @@ import TopologyByExample.Slices.ConnectednessSeparationCovering.WitnessShared00
 import TopologyByExample.Axioms.TowerNumber
 public import TopologyByExample.Operators.ClosedExtension
 import TopologyByExample.Operators.CountablePower
+import TopologyByExample.Operators.HedgehogCone
 import TopologyByExample.Operators.OnePoint
 public import TopologyByExample.Operators.OpenExtension
 public import TopologyByExample.Operators.PointBlowUp
@@ -74,6 +75,7 @@ import TopologyByExample.Theorems.AlexandrovSpaces
 public import TopologyByExample.Theorems.ArcConnectedness
 import TopologyByExample.Theorems.ArcTransfers
 import TopologyByExample.Theorems.BiconnectedBridgeMainClosures
+import TopologyByExample.Theorems.BlockPermutations
 import TopologyByExample.Theorems.BoundedClosedHausdorff
 import TopologyByExample.Theorems.BridgeClassical
 import TopologyByExample.Theorems.CWComplexProperties
@@ -120,6 +122,7 @@ import TopologyByExample.Theorems.FilterAttachment
 import TopologyByExample.Theorems.FortSpaces
 import TopologyByExample.Theorems.FortissimoSpaces
 import TopologyByExample.Theorems.FullNormality
+import TopologyByExample.Theorems.GenericPoints
 public import TopologyByExample.Theorems.GridProperties
 import TopologyByExample.Theorems.HasClosedPoint
 import TopologyByExample.Theorems.HewittRealcompactification
@@ -130,6 +133,7 @@ import TopologyByExample.Theorems.IntervalGaps
 import TopologyByExample.Theorems.KappaDowker.Basic
 import TopologyByExample.Theorems.KappaDowker.Cardinals
 import TopologyByExample.Theorems.KappaDowker.Normal
+import TopologyByExample.Theorems.Lawrence.PressingDown
 import TopologyByExample.Theorems.LinesWithOrigins
 import TopologyByExample.Theorems.LinkedFilterRecursion
 import TopologyByExample.Theorems.LowerSetTopology
@@ -163,6 +167,7 @@ import TopologyByExample.Theorems.PrueferPart01
 import TopologyByExample.Theorems.RayExtensions
 import TopologyByExample.Theorems.Realcompact
 import TopologyByExample.Theorems.RearrangementNumber.Riemann
+import TopologyByExample.Theorems.Refinements
 import TopologyByExample.Theorems.RegularOpenAlgebra
 public import TopologyByExample.Theorems.RightOrderTopologies
 import TopologyByExample.Theorems.Separation
@@ -6429,13 +6434,21 @@ private theorem fact7N6PJI66N5KU : ¬(TopologyByExample.BiconnectedSpace (spRIWT
 private theorem factAZQFEM7YKLPD : ¬(TopologyByExample.HasDispersionPoint (spRIWTYGPBKT3H)) :=
   propLogicG455BV54XJ3S _ _ Shared00.factBDSDDYLN7TYW («conditional_rule.open-extension-dispersion-point» (X := (TopologyByExample.KhalimskyOmegaOne)))
 private theorem factXAF47AFJN3R4 : ¬(TopologyByExample.BiconnectedSpace TopologyByExample.WarsawCircle) :=
-  propLogicYBXLQPAK6EFF _ _ _ Shared00.factJO6OOQ5KKPNR Shared00.fact66LLZK3TRYVF (fun _ _ ↦ «conditional_rule.biconnected-arc-connected-implies-subsingleton» (X := (TopologyByExample.WarsawCircle)))
+  have _h5771 : Nonempty TopologyByExample.WarsawCircle := conditionEZYW4T4Q7QP5
+  propLogicNDFIW4KYMVYV _ _ _ Shared00.factURPVAAIPVYSX Shared00.factZSLIHLRR7CCA (fun _ _ ↦ «conditional_rule.nonempty-path-connected-biconnected-implies-contractible» (X := (TopologyByExample.WarsawCircle)))
 private theorem factUXHQLNDBAYCS : ¬(TotallyDisconnectedSpace TopologyByExample.WarsawCircle) :=
   propLogic35ABAMOZBBM3 _ _ _ Shared00.factSWHPNOLJUO7E factJDTZL6VSOXHD (fun _ _ ↦ «conditional_rule.connected-totally-disconnected-implies-discrete» (X := (TopologyByExample.WarsawCircle)))
 private theorem factR2JK4ARANG36 : ¬(TotallySeparatedSpace TopologyByExample.WarsawCircle) :=
   propLogicBTI3WTX5LYSO _ _ factUXHQLNDBAYCS (fun _ ↦ «conditional_rule.totally-separated-implies-totally-disconnected» (X := (TopologyByExample.WarsawCircle)))
+private theorem fact5SSNQRVCKECF : LindelofSpace TopologyByExample.WarsawCircle :=
+  propLogicOVQ5B3QYRHE2 _ _ factE7JM2LWU6UTG (fun _ ↦ «conditional_rule.second-countable-implies-lindelof» (X := (TopologyByExample.WarsawCircle)))
+private theorem factAQGEKS6MPUOI : ¬(TopologyByExample.HasFocalPoint TopologyByExample.WarsawCircle) :=
+  propLogicBTI3WTX5LYSO _ _ Shared00.factZSLIHLRR7CCA (fun _ ↦ «conditional_rule.has-focal-point-implies-contractible» (X := (TopologyByExample.WarsawCircle)))
+private theorem fact2KN3QUDHIQA2 : ¬(TopologyByExample.UltraparacompactSpace TopologyByExample.WarsawCircle) :=
+  have _h5783 : Nonempty TopologyByExample.WarsawCircle := conditionEZYW4T4Q7QP5
+  propLogicCEAWPNL42FWE _ _ _ Shared00.factSWHPNOLJUO7E factAQGEKS6MPUOI (fun _ _ ↦ «conditional_rule.ultraparacompact-connected-implies-has-focal-point» (X := (TopologyByExample.WarsawCircle)))
 private theorem fact2XTZDQQIQ2A3 : ¬(ZeroDimensionalSpace TopologyByExample.WarsawCircle) :=
-  propLogic35ABAMOZBBM3 _ _ _ Shared00.factSWHPNOLJUO7E Shared00.factLZ4HLW4ZDCPJ (fun _ _ ↦ «conditional_rule.connected-zero-dimensional-implies-indiscrete» (X := (TopologyByExample.WarsawCircle)))
+  propLogicCEAWPNL42FWE _ _ _ fact5SSNQRVCKECF fact2KN3QUDHIQA2 (fun _ _ ↦ «conditional_rule.zero-dimensional-lindelof-implies-ultraparacompact» (X := (TopologyByExample.WarsawCircle)))
 -- 000000000000000000000000000000: sum(mysior-space, nested-interval)
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.

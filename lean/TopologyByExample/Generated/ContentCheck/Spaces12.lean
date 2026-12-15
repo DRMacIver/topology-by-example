@@ -72,6 +72,7 @@ public import TopologyByExample.Spaces.FranklinRajagopalanPowerNormal
 public import TopologyByExample.Spaces.FranklinRajagopalanSums
 public import TopologyByExample.Spaces.FreeUltrafilterTopology
 public import TopologyByExample.Spaces.HausdorffNormalCompactParacompactSpaces
+public import TopologyByExample.Spaces.IncidenceCycles
 public import TopologyByExample.Spaces.IndiscretePair
 public import TopologyByExample.Spaces.IrrationalCoordinateArcs
 public import TopologyByExample.Spaces.IrrationalCoordinateCategory
@@ -1636,6 +1637,32 @@ example (required_pos_martins_2d_axiom_2d_sigma_2d_centred : TopologyByExample.S
 -- Condition nontrivial of gruenhage-nyikos-non-zd
 example (required_pos_martins_2d_axiom_2d_sigma_2d_centred : TopologyByExample.SetTheory.MartinsAxiomSigmaCentredFull) (required_neg_ch : ¬(Cardinal.continuum.{0} = Cardinal.aleph 1)) : Nontrivial (TopologyByExample.GruenhageNyikosNonZd.Space required_pos_martins_2d_axiom_2d_sigma_2d_centred required_neg_ch) :=
     TopologyByExample.GruenhageNyikosNonZd.nontrivial
+-- incidence-cycles
+noncomputable example : TopologicalSpace TopologyByExample.IncidenceCycles.Space := inferInstance
+-- incidence-cycles: countable-endomorphisms = true
+example : TopologyByExample.CountableEndomorphisms TopologyByExample.IncidenceCycles.Space :=
+    TopologyByExample.IncidenceCycles.countableMaps
+-- incidence-cycles: noetherian = true
+example : TopologicalSpace.NoetherianSpace TopologyByExample.IncidenceCycles.Space :=
+    TopologyByExample.IncidenceCycles.noetherian
+-- incidence-cycles: t1 = false
+example : ¬(T1Space TopologyByExample.IncidenceCycles.Space) :=
+    TopologyByExample.IncidenceCycles.not_t1
+-- incidence-cycles: well-filtered = false
+example : ¬(TopologyByExample.WellFilteredSpace TopologyByExample.IncidenceCycles.Space) :=
+    TopologyByExample.IncidenceCycles.not_wellFiltered
+-- Result incidence-cycles/infinite-image: Infinite-image maps on the incidence space
+noncomputable example := @TopologyByExample.IncidenceCycles.infinite_image
+assert_standard_axioms TopologyByExample.IncidenceCycles.infinite_image
+-- Result incidence-cycles/infinite-fibre: A self-map with an infinite fibre is almost constant
+noncomputable example := @TopologyByExample.IncidenceCycles.almost_constant
+assert_standard_axioms TopologyByExample.IncidenceCycles.almost_constant
+-- Condition nonempty of incidence-cycles
+example : Nonempty TopologyByExample.IncidenceCycles.Space :=
+    inferInstance
+-- Condition nontrivial of incidence-cycles
+example : Nontrivial TopologyByExample.IncidenceCycles.Space :=
+    inferInstance
 -- irrational-coordinate-plane
 noncomputable example : TopologicalSpace TopologyByExample.IrrationalCoordinatePlane := inferInstance
 -- irrational-coordinate-plane: arc-connected = true

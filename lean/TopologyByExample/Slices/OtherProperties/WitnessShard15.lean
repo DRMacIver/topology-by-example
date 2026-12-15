@@ -10,6 +10,7 @@ import TopologyByExample.Slices.OtherProperties.WitnessShared01
 import TopologyByExample.Axioms.TowerNumber
 public import TopologyByExample.Operators.ClosedExtension
 import TopologyByExample.Operators.CountablePower
+import TopologyByExample.Operators.HedgehogCone
 import TopologyByExample.Operators.OnePoint
 public import TopologyByExample.Operators.OpenExtension
 public import TopologyByExample.Operators.PointBlowUp
@@ -21,6 +22,7 @@ import TopologyByExample.Operators.SmythPowerdomain.Rat
 public import TopologyByExample.Operators.Sum
 public import TopologyByExample.Operators.Wedge
 public import TopologyByExample.Spaces.AlexandroffSquare
+public import TopologyByExample.Spaces.AntipodalSequences
 public import TopologyByExample.Spaces.ArclessDecomposableContinuum
 public import TopologyByExample.Spaces.ArclessDecomposableProperties
 public import TopologyByExample.Spaces.ArensFort
@@ -88,7 +90,9 @@ public import TopologyByExample.Spaces.MisraPart03
 public import TopologyByExample.Spaces.MisraPart04
 public import TopologyByExample.Spaces.MisraPart05
 public import TopologyByExample.Spaces.NestedInterval
+public import TopologyByExample.Spaces.NiemytzkiOver
 public import TopologyByExample.Spaces.NiemytzkiPlane
+public import TopologyByExample.Spaces.NoetherianTests
 public import TopologyByExample.Spaces.NovakCompleteNormal
 public import TopologyByExample.Spaces.NovakNotNormal
 public import TopologyByExample.Spaces.NovakPair
@@ -122,6 +126,7 @@ import TopologyByExample.Theorems.AlexandrovSpaces
 import TopologyByExample.Theorems.ArcConnectedness
 import TopologyByExample.Theorems.ArcTransfers
 import TopologyByExample.Theorems.BaloghCantorBouquetMainClosures
+import TopologyByExample.Theorems.BlockPermutations
 import TopologyByExample.Theorems.BoundedClosedHausdorff
 import TopologyByExample.Theorems.CWComplexProperties
 import TopologyByExample.Theorems.CauchySequenceCompletion
@@ -171,6 +176,7 @@ import TopologyByExample.Theorems.IntervalGaps
 import TopologyByExample.Theorems.KappaDowker.Basic
 import TopologyByExample.Theorems.KappaDowker.Cardinals
 import TopologyByExample.Theorems.KappaDowker.Normal
+import TopologyByExample.Theorems.Lawrence.PressingDown
 import TopologyByExample.Theorems.LinesWithOrigins
 import TopologyByExample.Theorems.LinkedFilterRecursion
 import TopologyByExample.Theorems.LowerSetTopology
@@ -185,6 +191,7 @@ import TopologyByExample.Theorems.MultipleLimits
 import TopologyByExample.Theorems.OnePointWithTop
 import TopologyByExample.Theorems.OpenNatExtension
 import TopologyByExample.Theorems.OrderCountablyMetacompact
+import TopologyByExample.Theorems.OrderExtra
 import TopologyByExample.Theorems.PSpaces
 import TopologyByExample.Theorems.PSpacesPermanence
 import TopologyByExample.Theorems.Paracompactness
@@ -12729,10 +12736,14 @@ private theorem fact76JF3O7UBUFR : LindelofSpace TopologyByExample.RSWSpace :=
 private theorem factZDGOE44GW5IA : LindelofSpace (spRBZGJCU5O36Z) :=
   propLogicKYWSBY647C7G _ _ fact76JF3O7UBUFR («conditional_rule.alexandroff-duplicate-lindelof» (X := (TopologyByExample.RSWSpace)))
 private theorem factXXBER7L7FV5J : ¬(TopologyByExample.WeaklyInfiniteDimensionalSpace TopologyByExample.RSWSpace) := TopologyByExample.rswSpace_not_weaklyInfiniteDimensional
-private theorem factM6J66YFFA5PK : ¬(TopologyByExample.CountableDimensionalSpace TopologyByExample.RSWSpace) :=
-  propLogicAWLGMXG4S3EI _ _ _ _ factFJEZG4KTESZG factWLPVZUAUU4KX factXXBER7L7FV5J (fun _ _ _ ↦ «conditional_rule.countable-dimensional-second-countable-completely-normal-implies-weakly-infinite-dimensional» (X := (TopologyByExample.RSWSpace)))
+private theorem factSTAAKZ4UXG45 : ¬(TopologyByExample.GeneralizedOrderedSpace TopologyByExample.RSWSpace) :=
+  propLogicHSOW4744KAQM _ _ factXXBER7L7FV5J (fun _ ↦ «conditional_rule.go-space-implies-weakly-infinite-dimensional» (X := (TopologyByExample.RSWSpace)))
+private theorem factRXOXASSDTLGO : ¬(TopologyByExample.UltrametrizableSpace TopologyByExample.RSWSpace) :=
+  propLogicBTI3WTX5LYSO _ _ factSTAAKZ4UXG45 (fun _ ↦ «conditional_rule.ultrametrizable-implies-go-space» (X := (TopologyByExample.RSWSpace)))
+private theorem factURSOLJ46GCGQ : ¬(ZeroDimensionalSpace TopologyByExample.RSWSpace) :=
+  propLogicHCJW77YT22FH _ _ _ _ factFJEZG4KTESZG factCDKTORFZXB7I factRXOXASSDTLGO (fun _ _ _ ↦ «conditional_rule.second-countable-zero-dimensional-t1-implies-ultrametrizable» (X := (TopologyByExample.RSWSpace)))
 private theorem factVPJEB5H4UXQ5 : ¬(Countable TopologyByExample.RSWSpace) :=
-  propLogicHSOW4744KAQM _ _ factM6J66YFFA5PK (fun _ ↦ «conditional_rule.countable-implies-countable-dimensional» (X := (TopologyByExample.RSWSpace)))
+  propLogicYBXLQPAK6EFF _ _ _ factYYWFHKNIGXRB factURSOLJ46GCGQ (fun _ _ ↦ «conditional_rule.countable-completely-regular-implies-zero-dimensional» (X := (TopologyByExample.RSWSpace)))
 private theorem factPYWBL4CFUXV6 : ¬(∀ S : Set (Set (spRBZGJCU5O36Z)), (∀ s ∈ S, IsOpen s ∧ s.Nonempty) → S.PairwiseDisjoint id → S.Countable) :=
   propLogicAHLBXSEGHYIE _ _ factVPJEB5H4UXQ5 («conditional_rule.alexandroff-duplicate-countable-chain-condition» (X := (TopologyByExample.RSWSpace)))
 private theorem factQPHU5V7DUSCC : ¬(HereditarilyLindelofSpace (spRBZGJCU5O36Z)) :=
@@ -12742,10 +12753,10 @@ private theorem factY5HRCD6U2PZC : ¬(PerfectlyNormalSpace (spRBZGJCU5O36Z)) :=
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
 private theorem conditionQCNIAT7XBREJ : Nonempty TopologyByExample.RSWSpace := by
-  have h11912 : Nonempty TopologyByExample.RSWSpace := @Nontrivial.to_nonempty _ (not_subsingleton_iff_nontrivial.mp fun _ ↦ TopologyByExample.rswSpace_not_connected inferInstance)
-  exact h11912
+  have h11916 : Nonempty TopologyByExample.RSWSpace := @Nontrivial.to_nonempty _ (not_subsingleton_iff_nontrivial.mp fun _ ↦ TopologyByExample.rswSpace_not_connected inferInstance)
+  exact h11916
 private theorem factDAUSABJLKXNB : ¬(PreconnectedSpace (spRBZGJCU5O36Z)) :=
-  have _h11913 : Nonempty TopologyByExample.RSWSpace := conditionQCNIAT7XBREJ
+  have _h11917 : Nonempty TopologyByExample.RSWSpace := conditionQCNIAT7XBREJ
   propLogicR6E4PL2BOPDS _ («conditional_rule.alexandroff-duplicate-connected» (X := (TopologyByExample.RSWSpace)))
 private theorem fact4CRLMGEIKI3V : ¬(TopologyByExample.PathPreconnectedSpace (spRBZGJCU5O36Z)) :=
   propLogicBTI3WTX5LYSO _ _ factDAUSABJLKXNB (fun _ ↦ «conditional_rule.path-connected-implies-connected» (X := (spRBZGJCU5O36Z)))
@@ -12766,8 +12777,6 @@ private theorem fact6LZUW5YCWDT6 : TotallyDisconnectedSpace (spRBZGJCU5O36Z) :=
   propLogicKYWSBY647C7G _ _ factC4AZTVB7FEHL («conditional_rule.alexandroff-duplicate-totally-disconnected» (X := (TopologyByExample.RSWSpace)))
 private theorem factGLL6KAWJGHFD : TotallySeparatedSpace (spRBZGJCU5O36Z) :=
   propLogicKYWSBY647C7G _ _ factDVT4JGD4JG4I («conditional_rule.alexandroff-duplicate-totally-separated» (X := (TopologyByExample.RSWSpace)))
-private theorem factURSOLJ46GCGQ : ¬(ZeroDimensionalSpace TopologyByExample.RSWSpace) :=
-  propLogicBTI3WTX5LYSO _ _ factM6J66YFFA5PK (fun _ ↦ «conditional_rule.zero-dimensional-implies-countable-dimensional» (X := (TopologyByExample.RSWSpace)))
 private theorem factFMFGWWNVR6LD : ¬(ZeroDimensionalSpace (spRBZGJCU5O36Z)) :=
   propLogic65OWCPMFE6TS _ _ factURSOLJ46GCGQ («conditional_rule.alexandroff-duplicate-zero-dimensional» (X := (TopologyByExample.RSWSpace)))
 private theorem factRFBLP74GS4AI : FirstCountableTopology TopologyByExample.RSWSpace :=
@@ -12838,15 +12847,15 @@ private theorem factOEJAV4EHALSV : PerfectlyNormalSpace (spRMLD7KLYOC54) :=
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
 private theorem conditionSJTURTOYWLAN : Nonempty TopologyByExample.OpenProblemFrontierSpaces.MooreZfcLSpace := by
-  have h12001 : Nonempty TopologyByExample.OpenProblemFrontierSpaces.MooreZfcLSpace := TopologyByExample.OpenProblemFrontierSpaces.mooreZfcLSpace_nonempty
-  exact h12001
+  have h12003 : Nonempty TopologyByExample.OpenProblemFrontierSpaces.MooreZfcLSpace := TopologyByExample.OpenProblemFrontierSpaces.mooreZfcLSpace_nonempty
+  exact h12003
 private theorem factYKCAVWEENXIG : ¬(PreconnectedSpace (spRMLD7KLYOC54)) :=
-  have _h12000 : Nonempty TopologyByExample.CollapsedErdosInfinity := conditionYTYSWL6MIKDD
-  have _h12002 : Nonempty TopologyByExample.OpenProblemFrontierSpaces.MooreZfcLSpace := conditionSJTURTOYWLAN
+  have _h12002 : Nonempty TopologyByExample.CollapsedErdosInfinity := conditionYTYSWL6MIKDD
+  have _h12004 : Nonempty TopologyByExample.OpenProblemFrontierSpaces.MooreZfcLSpace := conditionSJTURTOYWLAN
   propLogicR6E4PL2BOPDS _ («conditional_rule.sum-not-connected» (X := (TopologyByExample.CollapsedErdosInfinity)) (Y := (TopologyByExample.OpenProblemFrontierSpaces.MooreZfcLSpace)))
 private theorem factI36IRGLZ5HYB : ¬(TopologyByExample.PathPreconnectedSpace (spRMLD7KLYOC54)) :=
-  have _h12005 : Nonempty TopologyByExample.CollapsedErdosInfinity := conditionYTYSWL6MIKDD
-  have _h12006 : Nonempty TopologyByExample.OpenProblemFrontierSpaces.MooreZfcLSpace := conditionSJTURTOYWLAN
+  have _h12007 : Nonempty TopologyByExample.CollapsedErdosInfinity := conditionYTYSWL6MIKDD
+  have _h12008 : Nonempty TopologyByExample.OpenProblemFrontierSpaces.MooreZfcLSpace := conditionSJTURTOYWLAN
   propLogicR6E4PL2BOPDS _ («conditional_rule.sum-not-path-connected» (X := (TopologyByExample.CollapsedErdosInfinity)) (Y := (TopologyByExample.OpenProblemFrontierSpaces.MooreZfcLSpace)))
 private theorem factCCJ2ZFUD6LFG : ¬(LocallyConnectedSpace (spRMLD7KLYOC54)) :=
   propLogic6X4LPGK4BAIJ _ _ _ Shared01.factEK4TJBXBNI4E («conditional_rule.sum-locally-connected» (X := (TopologyByExample.CollapsedErdosInfinity)) (Y := (TopologyByExample.OpenProblemFrontierSpaces.MooreZfcLSpace)))

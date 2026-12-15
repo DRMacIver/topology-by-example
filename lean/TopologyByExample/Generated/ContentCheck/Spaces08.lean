@@ -65,6 +65,7 @@ public import TopologyByExample.Spaces.DispersionCardinality
 public import TopologyByExample.Spaces.DispersionDouble
 public import TopologyByExample.Spaces.DomainFullT4
 public import TopologyByExample.Spaces.DomainTheorySpaces
+public import TopologyByExample.Spaces.DoorPairs
 public import TopologyByExample.Spaces.DoubledDiscreteReals
 public import TopologyByExample.Spaces.DuncanSpace
 public import TopologyByExample.Spaces.FiniteSupportCocountable
@@ -109,6 +110,7 @@ public import TopologyByExample.Spaces.PseudoArc
 public import TopologyByExample.Spaces.PseudoArcNotPseudoContractible
 public import TopologyByExample.Spaces.PuncturedInterval
 public import TopologyByExample.Spaces.PuncturedTori
+public import TopologyByExample.Spaces.QuasicomponentPairs
 public import TopologyByExample.Spaces.RayExtensionBernsteinCone
 public import TopologyByExample.Spaces.RayExtensionRudinArc
 public import TopologyByExample.Spaces.RealLine
@@ -2808,6 +2810,23 @@ assert_standard_axioms TopologyByExample.SineCurves.closure_sineCurve
 -- Condition nonempty of topologists-sine-curve
 example : Nonempty TopologyByExample.TopologistsSineCurve :=
     inferInstance
+-- twin-ultrafilter-limits
+noncomputable example : TopologicalSpace TopologyByExample.TwinUltrafilterLimits.Space := inferInstance
+-- twin-ultrafilter-limits: connected-quasicomponents = false
+example : ¬(TopologyByExample.ConnectedQuasicomponents TopologyByExample.TwinUltrafilterLimits.Space) :=
+    TopologyByExample.TwinUltrafilterLimits.not_connectedQuasicomponents
+-- twin-ultrafilter-limits: door = true
+example : TopologyByExample.DoorSpace TopologyByExample.TwinUltrafilterLimits.Space :=
+    TopologyByExample.TwinUltrafilterLimits.door
+-- twin-ultrafilter-limits: t1 = true
+example : T1Space TopologyByExample.TwinUltrafilterLimits.Space :=
+    inferInstance
+-- Condition nonempty of twin-ultrafilter-limits
+example : Nonempty TopologyByExample.TwinUltrafilterLimits.Space :=
+    inferInstance
+-- Condition nontrivial of twin-ultrafilter-limits
+example : Nontrivial TopologyByExample.TwinUltrafilterLimits.Space :=
+    inferInstance
 -- two-pole-antipodal-sign-triples
 noncomputable example : TopologicalSpace (TopologyByExample.TwoPoleExtension TopologyByExample.SignTriples.Space) := inferInstance
 -- Condition nonempty of two-pole-antipodal-sign-triples
@@ -2883,6 +2902,29 @@ example : Nonempty TopologyByExample.UltrafilterCorkscrewTreeUnit :=
     inferInstance
 -- Condition nontrivial of ultrafilter-corkscrew-tree-unit
 example : Nontrivial TopologyByExample.UltrafilterCorkscrewTreeUnit :=
+    inferInstance
+-- weighted-integer-group
+noncomputable example : TopologicalSpace TopologyByExample.WeightedIntegerGroup.Space := inferInstance
+-- weighted-integer-group: admits-topological-group-structure = true
+example : TopologyByExample.AdmitsTopologicalGroupStructure TopologyByExample.WeightedIntegerGroup.Space :=
+    TopologyByExample.WeightedIntegerGroup.group
+-- weighted-integer-group: connected-quasicomponents = false
+example : ¬(TopologyByExample.ConnectedQuasicomponents TopologyByExample.WeightedIntegerGroup.Space) :=
+    TopologyByExample.WeightedIntegerGroup.not_connectedQuasicomponents
+-- weighted-integer-group: totally-disconnected = true
+example : TotallyDisconnectedSpace TopologyByExample.WeightedIntegerGroup.Space :=
+    TopologyByExample.WeightedIntegerGroup.disconnected
+-- Result weighted-integer-group/heights: Clopen sets determine clopen sets of heights
+noncomputable example := @TopologyByExample.WeightedIntegerGroup.large_clopen
+assert_standard_axioms TopologyByExample.WeightedIntegerGroup.large_clopen
+-- Result weighted-integer-group/integers: The integer subgroup lies in one quasicomponent
+noncomputable example := @TopologyByExample.WeightedIntegerGroup.integer_agree
+assert_standard_axioms TopologyByExample.WeightedIntegerGroup.integer_agree
+-- Condition nonempty of weighted-integer-group
+example : Nonempty TopologyByExample.WeightedIntegerGroup.Space :=
+    inferInstance
+-- Condition nontrivial of weighted-integer-group
+example : Nontrivial TopologyByExample.WeightedIntegerGroup.Space :=
     inferInstance
 
 end TopologyByExample.Generated.ContentCheck.Spaces08

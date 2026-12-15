@@ -356,21 +356,21 @@ set_option maxHeartbeats 0 in
 /-- The truth values of the full Boolean theory on a topological space. -/
 noncomputable def topologyRow (X : Type u) [TopologicalSpace X] : Row 307 := TopologyByExample.Generated.StudyTheory.topologyRow X
 end
-private theorem satisfies1946 (X : Type u) [TopologicalSpace X] (h_amb : Nontrivial X) : Satisfies [(⟨185, of_decide_eq_true rfl⟩, true)] (topologyRow X) :=
+private theorem satisfies2458 (X : Type u) [TopologicalSpace X] (h_amb : Nontrivial X) : Satisfies [(⟨185, of_decide_eq_true rfl⟩, true)] (topologyRow X) :=
   Satisfies.singleton_true (P := proposition X) (h_amb)
-private theorem satisfies1947 (X : Type u) [TopologicalSpace X] (h_amb : T1Space X) : Satisfies [(⟨269, of_decide_eq_true rfl⟩, true)] (topologyRow X) :=
+private theorem satisfies2459 (X : Type u) [TopologicalSpace X] (h_amb : T1Space X) : Satisfies [(⟨269, of_decide_eq_true rfl⟩, true)] (topologyRow X) :=
   Satisfies.singleton_true (P := proposition X) (h_amb)
-private theorem satisfies1948 (X : Type u) [TopologicalSpace X] (h_amb : TopologyByExample.BiconnectedSpace X) : Satisfies [(⟨24, of_decide_eq_true rfl⟩, true)] (topologyRow X) :=
+private theorem satisfies2460 (X : Type u) [TopologicalSpace X] (h_amb : TopologyByExample.BiconnectedSpace X) : Satisfies [(⟨24, of_decide_eq_true rfl⟩, true)] (topologyRow X) :=
   Satisfies.singleton_true (P := proposition X) (h_amb)
-private theorem satisfies1949 (X : Type u) [TopologicalSpace X] (h_amb : ¬ TopologyByExample.HasDispersionPoint X) : Satisfies [(⟨84, of_decide_eq_true rfl⟩, true)] (topologyRow X) :=
+private theorem satisfies2461 (X : Type u) [TopologicalSpace X] (h_amb : ¬ TopologyByExample.HasDispersionPoint X) : Satisfies [(⟨84, of_decide_eq_true rfl⟩, true)] (topologyRow X) :=
   Satisfies.singleton_true (P := proposition X) (h_amb)
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
 theorem topology_satisfies (X : Type u) [TopologicalSpace X] (h_amb_0 : Nontrivial X) (h_amb_1 : T1Space X) (h_amb_2 : TopologyByExample.BiconnectedSpace X) (h_amb_3 : ¬ TopologyByExample.HasDispersionPoint X) : ∀ i, Satisfies (clauses i) (topologyRow X) := fun i ↦
-  if h : i.val < 1946 then by
+  if h : i.val < 2458 then by
     rw [clauses, dite_eq_left h]
     exact TopologyByExample.Generated.StudyTheory.topology_satisfies X ⟨i.val, h⟩
-  else if h0 : i.val < 1948 then if h1 : i.val < 1947 then Eq.subst (motive := fun j ↦ Satisfies (clauses j) (topologyRow X)) (Fin.ext (Nat.le_antisymm (Nat.le_of_lt_succ h1) (Nat.not_lt.mp h)) : i = ⟨1946, of_decide_eq_true rfl⟩).symm (satisfies1946 X h_amb_0) else Eq.subst (motive := fun j ↦ Satisfies (clauses j) (topologyRow X)) (Fin.ext (Nat.le_antisymm (Nat.le_of_lt_succ h0) (Nat.not_lt.mp h1)) : i = ⟨1947, of_decide_eq_true rfl⟩).symm (satisfies1947 X h_amb_1) else if h1 : i.val < 1949 then Eq.subst (motive := fun j ↦ Satisfies (clauses j) (topologyRow X)) (Fin.ext (Nat.le_antisymm (Nat.le_of_lt_succ h1) (Nat.not_lt.mp h0)) : i = ⟨1948, of_decide_eq_true rfl⟩).symm (satisfies1948 X h_amb_2) else Eq.subst (motive := fun j ↦ Satisfies (clauses j) (topologyRow X)) (Fin.ext (Nat.le_antisymm (Nat.le_of_lt_succ i.isLt) (Nat.not_lt.mp h1)) : i = ⟨1949, of_decide_eq_true rfl⟩).symm (satisfies1949 X h_amb_3)
+  else if h0 : i.val < 2460 then if h1 : i.val < 2459 then Eq.subst (motive := fun j ↦ Satisfies (clauses j) (topologyRow X)) (Fin.ext (Nat.le_antisymm (Nat.le_of_lt_succ h1) (Nat.not_lt.mp h)) : i = ⟨2458, of_decide_eq_true rfl⟩).symm (satisfies2458 X h_amb_0) else Eq.subst (motive := fun j ↦ Satisfies (clauses j) (topologyRow X)) (Fin.ext (Nat.le_antisymm (Nat.le_of_lt_succ h0) (Nat.not_lt.mp h1)) : i = ⟨2459, of_decide_eq_true rfl⟩).symm (satisfies2459 X h_amb_1) else if h1 : i.val < 2461 then Eq.subst (motive := fun j ↦ Satisfies (clauses j) (topologyRow X)) (Fin.ext (Nat.le_antisymm (Nat.le_of_lt_succ h1) (Nat.not_lt.mp h0)) : i = ⟨2460, of_decide_eq_true rfl⟩).symm (satisfies2460 X h_amb_2) else Eq.subst (motive := fun j ↦ Satisfies (clauses j) (topologyRow X)) (Fin.ext (Nat.le_antisymm (Nat.le_of_lt_succ i.isLt) (Nat.not_lt.mp h1)) : i = ⟨2461, of_decide_eq_true rfl⟩).symm (satisfies2461 X h_amb_3)
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
 theorem topology_coverage (X : Type u) [TopologicalSpace X] (h_amb_0 : Nontrivial X) (h_amb_1 : T1Space X) (h_amb_2 : TopologyByExample.BiconnectedSpace X) (h_amb_3 : ¬ TopologyByExample.HasDispersionPoint X) : ∃ j, (fun i ↦ topologyRow X (projection i)) = candidates j :=

@@ -515,6 +515,7 @@ public import TopologyByExample.Spaces.DivisorTopology
 public import TopologyByExample.Spaces.DomainFullT4
 public import TopologyByExample.Spaces.DomainTheoryFrontierSpaces
 public import TopologyByExample.Spaces.DomainTheorySpaces
+public import TopologyByExample.Spaces.DoorPairs
 public import TopologyByExample.Spaces.DoubleArrow
 public import TopologyByExample.Spaces.DoubleEndpointUS
 public import TopologyByExample.Spaces.DoubleNovak
@@ -577,6 +578,7 @@ public import TopologyByExample.Spaces.FortRows
 public import TopologyByExample.Spaces.FortissimoCardinalities
 public import TopologyByExample.Spaces.FortissimoSierpinski
 public import TopologyByExample.Spaces.FortissimoTwoToC
+public import TopologyByExample.Spaces.ForwardGrid
 public import TopologyByExample.Spaces.FourteenRealSubsets
 public import TopologyByExample.Spaces.FragaRodriguesWallace
 public import TopologyByExample.Spaces.FranklinRajagopalan
@@ -651,6 +653,7 @@ public import TopologyByExample.Spaces.HyperbolicRegionProperties
 public import TopologyByExample.Spaces.IncidenceActions
 public import TopologyByExample.Spaces.IncidenceBases
 public import TopologyByExample.Spaces.IncidenceChain
+public import TopologyByExample.Spaces.IncidenceCycles
 public import TopologyByExample.Spaces.IncidenceExamples
 public import TopologyByExample.Spaces.IncidenceLabels
 public import TopologyByExample.Spaces.IncidenceTopology
@@ -855,6 +858,7 @@ public import TopologyByExample.Spaces.PuncturedFanUltrafilterAttachment
 public import TopologyByExample.Spaces.PuncturedFedorchuk
 public import TopologyByExample.Spaces.PuncturedInterval
 public import TopologyByExample.Spaces.PuncturedTori
+public import TopologyByExample.Spaces.QuasicomponentPairs
 public import TopologyByExample.Spaces.RSWHomeoGroup
 public import TopologyByExample.Spaces.RadialCubes
 public import TopologyByExample.Spaces.RadialInterval
@@ -911,6 +915,7 @@ public import TopologyByExample.Spaces.ScatteredOmegaOneNatTail
 public import TopologyByExample.Spaces.ScheduledLine
 public import TopologyByExample.Spaces.ScottArensBernsteinSpace
 public import TopologyByExample.Spaces.ScottArensSquare
+public import TopologyByExample.Spaces.ScottCircles
 public import TopologyByExample.Spaces.ScottPowerSetOmegaOne
 public import TopologyByExample.Spaces.SelectorTopology
 public import TopologyByExample.Spaces.SeqCompactNonUrysohn
@@ -1137,6 +1142,7 @@ public import TopologyByExample.Theorems.ButterflyNonextension
 public import TopologyByExample.Theorems.ButterflyNotSigmaLocallyFiniteKNetwork
 public import TopologyByExample.Theorems.ButterflySemimetrizable
 public import TopologyByExample.Theorems.CHPunctureNonnormal
+public import TopologyByExample.Theorems.CSpaceContraction
 public import TopologyByExample.Theorems.CWAbelian
 public import TopologyByExample.Theorems.CWAspherical
 public import TopologyByExample.Theorems.CWBranchProducts
@@ -2018,6 +2024,7 @@ public import TopologyByExample.Theorems.ProdLex
 public import TopologyByExample.Theorems.ProductIndiscreteCollectionwise
 public import TopologyByExample.Theorems.ProductTransfersExtra
 public import TopologyByExample.Theorems.ProductWeakSeparationTransfers
+public import TopologyByExample.Theorems.ProximalCovers
 public import TopologyByExample.Theorems.PrueferPart01
 public import TopologyByExample.Theorems.PrueferPart02
 public import TopologyByExample.Theorems.PseudocompactProduct

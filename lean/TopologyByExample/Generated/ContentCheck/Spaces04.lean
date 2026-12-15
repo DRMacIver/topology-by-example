@@ -97,6 +97,7 @@ public import TopologyByExample.Spaces.RigidCompactCombAttachment
 public import TopologyByExample.Spaces.RigidContinuumCube
 public import TopologyByExample.Spaces.RigidDendrite
 public import TopologyByExample.Spaces.RudinTree
+public import TopologyByExample.Spaces.ScottCircles
 public import TopologyByExample.Spaces.Sphere
 public import TopologyByExample.Spaces.StationaryGraphQuotients
 public import TopologyByExample.Spaces.SwingleProfiles
@@ -204,6 +205,7 @@ public import TopologyByExample.Theorems.KatetovMetacompact
 public import TopologyByExample.Theorems.Lawrence.PressingDown
 public import TopologyByExample.Theorems.LinesWithOrigins
 public import TopologyByExample.Theorems.LinkedFilterRecursion
+public import TopologyByExample.Theorems.LocalHomotopy
 public import TopologyByExample.Theorems.LocalMoreCompact
 public import TopologyByExample.Theorems.LocalMoreMetric
 public import TopologyByExample.Theorems.LocalOrder
@@ -2269,6 +2271,35 @@ example : TopologyByExample.PathPreconnectedSpace TopologyByExample.TwinTailedCi
     inferInstance
 -- Condition nonempty of twin-tailed-circle
 example : Nonempty TopologyByExample.TwinTailedCircle :=
+    inferInstance
+-- two-chain-scott-circles
+noncomputable example : TopologicalSpace TopologyByExample.ScottCircles.Point := inferInstance
+-- two-chain-scott-circles: compact = true
+example : CompactSpace TopologyByExample.ScottCircles.Point :=
+    TopologyByExample.ScottCircles.compact
+-- two-chain-scott-circles: countable = true
+example : Countable TopologyByExample.ScottCircles.Point :=
+    inferInstance
+-- two-chain-scott-circles: d-space = true
+example : TopologyByExample.DSpace TopologyByExample.ScottCircles.Point :=
+    inferInstance
+-- two-chain-scott-circles: path-connected = true
+example : TopologyByExample.PathPreconnectedSpace TopologyByExample.ScottCircles.Point :=
+    TopologyByExample.ScottCircles.pathConnected
+-- two-chain-scott-circles: scott = true
+example : TopologyByExample.ScottTopologySpace TopologyByExample.ScottCircles.Point :=
+    inferInstance
+-- two-chain-scott-circles: semilocally-simply-connected = false
+example : ¬(TopologyByExample.LocalHomotopy.SemiSimple (TopologyByExample.ScottCircles.Point)) :=
+    TopologyByExample.ScottCircles.not_semiSimple
+-- Result two-chain-scott-circles/retracts: Four-point circles as retracts
+noncomputable example := @TopologyByExample.ScottCircles.circle_retract
+assert_standard_axioms TopologyByExample.ScottCircles.circle_retract
+-- Condition nonempty of two-chain-scott-circles
+example : Nonempty TopologyByExample.ScottCircles.Point :=
+    inferInstance
+-- Condition nontrivial of two-chain-scott-circles
+example : Nontrivial TopologyByExample.ScottCircles.Point :=
     inferInstance
 -- two-closed-rays-interval-and-point
 noncomputable example : TopologicalSpace (TopologyByExample.ClosedRealRaySums.Space ⊕ Unit) := inferInstance

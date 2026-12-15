@@ -69,6 +69,7 @@ public import TopologyByExample.Spaces.DeletedOrdinalSquare
 public import TopologyByExample.Spaces.DeletedTychonoffPlank
 public import TopologyByExample.Spaces.DiscreteNat
 public import TopologyByExample.Spaces.DiscreteSourceCardinalities
+public import TopologyByExample.Spaces.DoorPairs
 public import TopologyByExample.Spaces.DoubleEndpointUS
 public import TopologyByExample.Spaces.DuncanSpace
 public import TopologyByExample.Spaces.DuplicateBranchSpace
@@ -3141,6 +3142,9 @@ example : ¬(BaireSpace TopologyByExample.UniformUltrafilterOmegaOne) :=
 -- uniform-ultrafilter-omega1: biconnected = true
 example : TopologyByExample.BiconnectedSpace TopologyByExample.UniformUltrafilterOmegaOne :=
     TopologyByExample.UniformUltrafilterOmegaOne.biconnectedSpace
+-- uniform-ultrafilter-omega1: door = true
+example : TopologyByExample.DoorSpace TopologyByExample.UniformUltrafilterOmegaOne :=
+    TopologyByExample.UniformUltrafilterOmegaOne.door
 -- uniform-ultrafilter-omega1: first-countable = false
 example : ¬(FirstCountableTopology TopologyByExample.UniformUltrafilterOmegaOne) :=
     TopologyByExample.UniformUltrafilterOmegaOne.not_firstCountableTopology

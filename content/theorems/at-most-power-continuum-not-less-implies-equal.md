@@ -1,5 +1,5 @@
 ---
-name: 'If $|X|\leq 2^{\mathfrak c}$ and $|X|\not< 2^{\mathfrak c}$, then $|X|=2^{\mathfrak c}$'
+name: 'If $|X|\leq 2^{\mathfrak c}$ and $|X|\geq 2^{\mathfrak c}$, then $|X|=2^{\mathfrak c}$'
 kind: implication
 hypotheses: [cardinality-at-most-2-to-c, ~cardinality-less-than-2-to-c]
 conclusion: cardinality-2-to-c
