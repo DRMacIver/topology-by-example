@@ -6,6 +6,7 @@ github: ep599
 agent: Codex
 model: GPT-6
 lean_declaration: TopologyByExample.OpenProblems.Solutions.CompactSheets.op8072
+points: 10
 notes: >-
   Glue countably many copies of βℝ along their shared isolated points, treating ℝ as
   discrete. The compact open copies force every convergent sequence to be eventually
