@@ -1,0 +1,305 @@
+\chapter{Inequalities in \texorpdfstring{$\ZFC$}{ZFC}}
+\label{ch:zfc-inequalities}
+
+\section{Moving between measurements}
+\label{sec:hasse-web}
+
+We impose the countable minimum throughout this chapter. Write
+$m=\max\{\aleph_0,|X|\}$ and suppress the argument $X$ when all
+quantities refer to the same space.
+
+\begin{theorem}[Elementary inequalities]
+\label{thm:hasse-web}
+On any space,
+\[
+\begin{gathered}
+ c\le d\le\piw\le w,\qquad d,L\le\nw\le\min\{w,m\},\\
+ \pichi\le\min\{\chi,\piw\},\qquad t\le\chi\le w,\\
+ e\le\min\{s,L\},\qquad c\le s,\qquad
+ s\le\min\{\hd,\hL\},\\
+ t\le\hd,\qquad d\le\hd\le\nw,\qquad L\le\hL\le\nw.
+\end{gathered}
+\]
+On a $\Tone$ space, $\psi\le\min\{\chi,m\}$. On a Hausdorff space
+we also have $\psi\le\hL$.
+\end{theorem}
+
+\begin{proof}
+A dense set must contribute different points to different members
+of a disjoint open family. One point per member of a $\pi$-base
+gives a dense set. The nonempty members of a base form a $\pi$-base.
+Every global $\pi$-base works at every point, and a neighbourhood
+base at a point is a local $\pi$-base there. A base restricts to a
+neighbourhood base by retaining the sets containing the point.
+
+Both a base and the family of all singletons are networks. Choose a
+point in each nonempty member of a network to obtain a dense set.
+Given an open cover, choose for each network member lying inside some
+cover element one such element. The choices cover the space. Networks
+restrict to subspaces, giving both hereditary bounds.
+
+One point per member of a disjoint open family gives a discrete
+subspace. A discrete space has density and Lindel\"of degree equal to
+its floored cardinality. A closed discrete set $D$ has size at most
+$L$. Cover its complement by the complement itself and use one open
+set per point of $D$ meeting $D$ only there. Any subcover retains
+all of the latter sets.
+
+Given $x\in\cl A$, select a member of $A$ in each basic neighbourhood
+of $x$. The chosen set still has $x$ in its closure. Alternatively
+take any dense subset of the subspace $A$. Its closure in $X$ contains
+$\cl A$, which gives the bound by $\hd$.
+
+Under $\Tone$ a local base at $x$ has intersection $\{x\}$, as
+does the family of complements of all other singletons. Under
+Hausdorff separation, choose disjoint neighbourhoods $U_y$ of $x$
+and $V_y$ of $y$ for every $y\ne x$. At most $\hL$ of the $V_y$
+cover $X\setminus\{x\}$. The corresponding $U_y$ isolate $x$ by
+intersection.
+\end{proof}
+
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}[
+  node distance=1.4cm and 1.9cm,
+  inv/.style={draw=linknavy, rounded corners=2pt, fill=boxbg, minimum width=1.2cm, minimum height=0.65cm, font=\small},
+  bench/.style={draw=amber, dashed, rounded corners=2pt, fill=white, minimum width=1.1cm, minimum height=0.6cm, font=\small},
+  arr/.style={-{Stealth[length=2.2mm]}, thick, linknavy}
+]
+  \node[bench] (a0) {$\aleph_0$};
+  \node[inv, above=0.9cm of a0] (c) {$c(X)$};
+  \node[inv, above=0.9cm of c] (d) {$d(X)$};
+  \node[inv, right=1.8cm of d] (L) {$L(X)$};
+  \node[inv, left=1.8cm of d] (chi) {$\chi(X)$};
+  \node[inv, above=1.1cm of d, xshift=-0.9cm] (w) {$w(X)$};
+  \node[inv, above=1.1cm of L, xshift=-0.7cm] (card) {$\card{X}$};
+  \node[bench, right=2.4cm of a0] (cont) {$\cont = 2^{\aleph_0}$};
+
+  \draw[arr] (a0) -- (c);
+  \draw[arr] (a0) -- (chi);
+  \draw[arr] (a0) -- (L);
+  \draw[arr, amber, dashed] (a0) -- (cont);
+  \draw[arr] (c) -- (d);
+  \draw[arr] (d) -- (w);
+  \draw[arr] (d) -- (card);
+  \draw[arr] (L) -- (w);
+  \draw[arr] (L) -- (card);
+  \draw[arr] (chi) -- (w);
+\end{tikzpicture}
+\caption{The elementary inequalities on the Classic Six in infinite Hausdorff spaces. Arrows point to the larger quantity. Only the dashed arrow is strict.}
+\label{fig:classic-six-hasse}
+\end{figure}
+
+\begin{theorem}[Two bounds by maxima]
+\label{thm:join-law}
+For every space,
+\[
+       w\le\max\{m,\chi\},\qquad \piw=\max\{d,\pichi\}.
+\]
+\end{theorem}
+\begin{proof}
+The union of a local base at each point is a base. For a $\pi$-base
+we need only the union of local $\pi$-bases at the points of a
+dense set. An open set meeting that dense set at $x$ contains a member
+of the family at $x$. Multiplication of infinite cardinals takes
+their maximum. The reverse inequality for $\piw$ is in
+\cref{thm:hasse-web}.
+\end{proof}
+
+For example, if $w>|X|$ on an infinite space, then $w=\chi$.
+On a separable space, $\piw=\pichi$. This last equality is useful
+even on a countable set, where the local $\pi$-bases can be
+uncountable.
+
+\section{Counting codes}
+\label{sec:elementary-exp}
+
+\begin{theorem}[Exponential bounds]
+\label{thm:elementary-exp}
+Always $w\le 2^m$. Under $\Tzero$ we have $m\le 2^w$, and under
+regularity $w\le 2^d$. In a Hausdorff space the two bounds of
+Posp\'{\i}\v{s}il~\cite{pospisil-1937} give
+\[
+                 m\le d^\chi,\qquad m\le 2^{2^d}.
+\]
+\end{theorem}
+\begin{proof}
+The whole topology is a base. Under $\Tzero$ the set of basic
+neighbourhoods of a point determines the point. In what follows
+take a dense set $D$ of size at most $d$. In a regular space the regular open sets
+form a base, and each such set $U$ is determined by $U\cap D$
+since $U$ is the interior of $\cl{U\cap D}$.
+
+Suppose $X$ is Hausdorff. At each point $x$ list a local base
+$(B_i(x))_{i<\chi}$ with repetitions. For each finite $F\subseteq\chi$
+choose a point of $D$ in the intersection of the $B_i(x)$ for $i\in F$.
+These choices form a net converging to $x$, indexed by finite subsets
+ordered by inclusion. There are at most $d^\chi$ such nets, and each
+has at most one limit. For the second bound record, at $x$, the
+family of traces on $D$ of its open neighbourhoods. Distinct points
+have different records. A trace of a neighbourhood of $x$ disjoint
+from a neighbourhood of $y$ cannot be a trace at $y$, since any two
+open neighbourhoods of $y$ meet in a point of $D$.
+\end{proof}
+
+\section{Closing a set under choices}
+\label{sec:flagship-exp}
+
+Two cardinality bounds and a density bound use the same accounting.
+Fix local bases $\mathcal B_x$ of size at most $\chi$. Suppose
+$\lambda$ and $\mu$ are infinite cardinals with
+\[
+                   \chi\le\mu,\qquad \mu^\lambda=\mu .
+\]
+In particular $\lambda^+\le 2^\lambda\le\mu$. Starting with at most
+$\mu$ points, we can take $\lambda^+$ successive stages of additions,
+retaining every earlier point and adding at most $\mu$ at a time.
+The final union $A$ has size at most $\mu$. Every set of at most
+$\lambda$ points of $A$ is present by some stage, by regularity of
+$\lambda^+$.
+
+Here are two useful choices of what to add. At a stage with points
+$S$, work with the family $\mathcal B(S)=\bigcup_{x\in S}\mathcal B_x$.
+For every union of at most $\lambda$ members that misses some point of
+$X$, add one missed point. Alternatively consider sets of the form
+\begin{equation}
+ W=\bigcup_{i\in I}\cl{\bigcup\mathcal U_i},\qquad
+ |I|\le\lambda,\quad \mathcal U_i\subseteq\mathcal B(S),\quad
+ |\mathcal U_i|\le\lambda .
+ \label{eq:avoid}
+\end{equation}
+Whenever $W\ne X$, add one point outside $W$. Both rules cost at most
+$\mu$ points, since $|\mathcal B(S)|\le\mu$ and
+$(\mu^\lambda)^\lambda=\mu$. In either case the resulting rule holds
+for $A$ itself. All the centres used in a particular request are
+present together by some stage.
+
+\begin{lemma}[Closure bound]
+\label{lem:closure-bound}
+Suppose $X$ is Hausdorff, $\chi\le\lambda$ and $|S|\le2^\lambda$.
+Then $|\cl S|\le2^\lambda$.
+\end{lemma}
+\begin{proof}
+Local bases restrict to subspaces. Apply \cref{thm:elementary-exp}
+to $\cl S$ with dense set $S$, and use
+$(2^\lambda)^\lambda=2^\lambda$.
+\end{proof}
+
+\begin{theorem}[Arhangel'ski\u{\i}~\cite{arhangelskii-1969}]
+\label{thm:arhangelskii}
+For a Hausdorff space, $m\le 2^{\chi L}$.
+\end{theorem}
+\begin{proof}
+Use $\lambda=\max\{\chi,L\}$, $\mu=2^\lambda$, and the first
+choice rule. Also add the closure of the current set at each stage.
+This costs at most $\mu$ by \cref{lem:closure-bound}. The final set
+$A$ is closed. Indeed $t\le\lambda$, so any closure point of $A$ is
+already in the closure of at most $\lambda$ points, all present by
+some stage.
+
+If $p\notin A$, choose a basic neighbourhood at each point of $A$
+missing $p$. Together with $X\setminus A$ these cover $X$. At most
+$\lambda$ of the basic neighbourhoods suffice to cover $A$, yet their
+union misses $p$. The first rule gives a point of $A$ outside this
+union, a contradiction.
+\end{proof}
+
+For the second rule we will use a simple observation. If $G$ is open,
+take a maximal pairwise disjoint family $\mathcal U$ of members of
+$\mathcal B(A)$ lying in $G$. Such a family exists by taking unions
+of chains. Then
+\[
+ |\mathcal U|\le c,\qquad A\cap G\subseteq\cl{\bigcup\mathcal U}.
+\]
+A point of $A\cap G$ outside the closure would have a basic
+neighbourhood that could be added to the family.
+
+\begin{theorem}[Hajnal--Juh\'asz~\cite{hajnal-juhasz-1967}]
+\label{thm:hajnal-juhasz}
+For a Hausdorff space, $m\le2^{c\chi}$.
+\end{theorem}
+\begin{proof}
+Use $\lambda=\max\{c,\chi\}$, $\mu=2^\lambda$, and the second rule.
+If $p\notin A$, the complements of the closures of the basic
+neighbourhoods of $p$ cover $A$. Indeed, disjoint open neighbourhoods
+separate $p$ from each point of $A$. Each of these complements $G$
+is open and satisfies $p\notin\cl G$. Apply the observation to each
+$G$. The union of the resulting closures covers $A$, misses $p$
+and has the form \cref{eq:avoid}. The second rule gives a
+contradiction.
+\end{proof}
+
+\section{Two more Hausdorff bounds}
+\label{sec:sharp-hausdorff}
+
+\begin{theorem}
+\label{thm:density-chi-cL}
+For a Hausdorff space, $d\le\chi^{cL}$.
+\end{theorem}
+\begin{proof}
+Use $\lambda=\max\{c,L\}$, $\mu=\chi^\lambda$ and the second rule.
+Suppose $p$ has an open neighbourhood $V$ disjoint from $A$.
+For each $y\in X\setminus V$ choose an open neighbourhood $G_y$
+of $y$ with $p\notin\cl{G_y}$. Together with $V$ these cover $X$.
+Hence at most $\lambda$ of the $G_y$ cover $A$. Apply the observation
+to these open sets. As before the resulting $W$ covers $A$ and
+misses $p$, contradicting the second rule. Thus $A$ is dense.
+\end{proof}
+
+The preceding two arguments differ in how the sets $G$ are found.
+A local base at the missing point covers all other points by
+complements of closures. A small subcover suffices if the missing
+point has a whole neighbourhood to spare.
+
+\begin{theorem}
+\label{thm:weight-dL}
+For a Hausdorff space, $w\le2^{2^{dL}}$.
+\end{theorem}
+\begin{proof}
+Take a dense set $D$ of size at most $d$. We construct a network
+of size at most $2^{dL}$ using sets
+\[
+       X\setminus \bigcup_{i<L}\cl{A_i},\qquad A_i\subseteq D.
+\]
+Given $x\in U$ open, cover $X\setminus U$ by open sets $V_y$ with
+$x\notin\cl{V_y}$, one for each $y$ outside $U$. Use $U$ to
+complete the cover and retain at most $L$ members covering the
+complement. For these $V_y$ take $A_i=D\cap V_y$, padding with empty
+sets. Since $\cl{D\cap V_y}=\cl{V_y}$, the network member contains
+$x$ and lies in $U$. There are at most $(2^d)^L$ choices. Every open
+set is a union of network members, so even the whole topology has size
+at most $2^{2^{dL}}$.
+\end{proof}
+
+\section{What the comparisons see}
+\label{sec:exp-corollaries}
+
+\begin{corollary}[The six $\ZFC$ exponential constraints at $\aleph_0$]
+\label{cor:six-zfc-exp}
+Every infinite Hausdorff space $X$ satisfies the following implications.
+\begin{align*}
+  w(X) = \aleph_0 &\implies \card{X} \le \cont, \\
+  \card{X} = \aleph_0 &\implies w(X) \le \cont, \\
+  d(X) \le \cont \;\land\; \chi(X) = \aleph_0 &\implies \card{X} \le \cont, \\
+  \chi(X) = \aleph_0 \;\land\; L(X) = \aleph_0 &\implies \card{X} \le \cont, \\
+  c(X) = \aleph_0 \;\land\; \chi(X) = \aleph_0 &\implies \card{X} \le \cont, \\
+  c(X) = \aleph_0 \;\land\; L(X) = \aleph_0 \;\land\; \chi(X) \le \cont &\implies d(X) \le \cont.
+\end{align*}
+\end{corollary}
+
+\begin{proof}
+Apply the exponential bounds above with
+$\aleph_0^{\aleph_0}=\cont^{\aleph_0}=\cont$.
+\end{proof}
+
+These six implications can be read directly from a weak order.
+For example, the last one prevents a space with countable cellularity,
+countable Lindel\"of degree and character at most $\cont$ from
+having density above $\cont$.
+
+Under $\CH$ no level lies strictly between $\aleph_0$ and $\cont$.
+Under $\GCH$ any inequality $\nu\le2^\kappa$ with $\kappa$ infinite
+precludes a level strictly between $\kappa$ and $\nu$. Likewise
+$\nu\le 2^{2^\kappa}$ permits at most one such level. This is one
+reason to retain even the double exponential bounds when classifying
+orders.

@@ -10,13 +10,19 @@ public import TopologyByExample.Axioms.Diamond
 public import TopologyByExample.Axioms.TowerNumber
 public import TopologyByExample.Cardinals.Bases
 public import TopologyByExample.Cardinals.Basic
+public import TopologyByExample.Cardinals.CountableExtent
 public import TopologyByExample.Cardinals.CountableSpread
+public import TopologyByExample.Cardinals.Inequalities
+public import TopologyByExample.Cardinals.StandardDominatingReal
 public import TopologyByExample.Cardinals.StandardExamples
+public import TopologyByExample.Cardinals.StandardFanProducts
 public import TopologyByExample.Cardinals.StandardLong
+public import TopologyByExample.Cardinals.StandardNovakDouble
 public import TopologyByExample.Cardinals.StandardPlank
 public import TopologyByExample.Cardinals.StandardQualitative
 public import TopologyByExample.Cardinals.StandardSequentialFan
 public import TopologyByExample.Cardinals.StandardStoneWilansky
+public import TopologyByExample.Cardinals.StandardTightNovak
 public import TopologyByExample.Operators.ClosedExtension
 public import TopologyByExample.Operators.CorePowerTransfers
 public import TopologyByExample.Operators.CoreProductTransfers
@@ -1596,6 +1602,24 @@ example : ¬(FrechetUrysohnSpace (ℕ → TopologyByExample.CorePowerTransfers.R
 -- countable-power-real-cofinite-fan: sequential = false
 example : ¬(SequentialSpace (ℕ → TopologyByExample.CorePowerTransfers.RealCofiniteFan)) :=
     TopologyByExample.CorePowerTransfers.RealCofiniteFan.not_sequentialSpace_pi_nat
+-- countable-power-real-cofinite-fan: countable-chain-condition = false
+example : ¬(∀ S : Set (Set (ℕ → TopologyByExample.CorePowerTransfers.RealCofiniteFan)), (∀ s ∈ S, IsOpen s ∧ s.Nonempty) → S.PairwiseDisjoint id → S.Countable) :=
+    mt TopologyByExample.Cardinals.cellularity_eq_aleph0_iff.mpr (ne_of_gt (lt_of_lt_of_le (Cardinal.aleph0_lt_continuum) TopologyByExample.Cardinals.Standard.FanProduct.cellularity_power))
+-- countable-power-real-cofinite-fan: countable-extent = false
+example : ¬(∀ s : Set (ℕ → TopologyByExample.CorePowerTransfers.RealCofiniteFan), ¬ s.Countable → ∃ x, AccPt x (𝓟 s)) :=
+    mt TopologyByExample.Cardinals.extent_eq_aleph0_iff.mpr (ne_of_gt (lt_of_lt_of_le (Cardinal.aleph0_lt_continuum) TopologyByExample.Cardinals.Standard.FanProduct.extent_power))
+-- countable-power-real-cofinite-fan: gdelta-points = false
+example : ¬(∀ x : (ℕ → TopologyByExample.CorePowerTransfers.RealCofiniteFan), IsGδ ({x} : Set (ℕ → TopologyByExample.CorePowerTransfers.RealCofiniteFan))) :=
+    fun h ↦ by have := TopologyByExample.t1Space_of_gdeltaPoints h; exact (ne_of_gt (lt_of_lt_of_le (Cardinal.aleph0_lt_continuum) TopologyByExample.Cardinals.Standard.FanProduct.pseudocharacter_power)) (TopologyByExample.Cardinals.pseudocharacter_eq_aleph0_iff.mpr h)
+-- countable-power-real-cofinite-fan: weight-at-most-c = false
+example : ¬(TopologyByExample.WeightAtMostContinuum (ℕ → TopologyByExample.CorePowerTransfers.RealCofiniteFan)) :=
+    mt TopologyByExample.Cardinals.weight_le_continuum_iff.mpr (not_le_of_gt (TopologyByExample.Cardinals.Standard.continuum_lt_dominatingReal.trans_le (TopologyByExample.Cardinals.Standard.FanProduct.character_power.trans (TopologyByExample.Cardinals.character_le_weight _))))
+-- countable-power-real-cofinite-fan: first-countable = false
+example : ¬(FirstCountableTopology (ℕ → TopologyByExample.CorePowerTransfers.RealCofiniteFan)) :=
+    mt TopologyByExample.Cardinals.character_eq_aleph0_iff.mpr (ne_of_gt (lt_of_lt_of_le (Cardinal.aleph0_lt_continuum.trans TopologyByExample.Cardinals.Standard.continuum_lt_dominatingReal) TopologyByExample.Cardinals.Standard.FanProduct.character_power))
+-- countable-power-real-cofinite-fan: countable-pi-character = true
+example : TopologyByExample.CountablePiCharacter (ℕ → TopologyByExample.CorePowerTransfers.RealCofiniteFan) :=
+    TopologyByExample.Cardinals.piCharacter_eq_aleph0_iff.mp (le_antisymm TopologyByExample.Cardinals.Standard.FanProduct.piCharacter_power (TopologyByExample.Cardinals.aleph0_le_piCharacter _))
 -- Condition nonempty of countable-power-real-cofinite-fan
 example : Nonempty (ℕ → TopologyByExample.CorePowerTransfers.RealCofiniteFan) :=
     inferInstance
@@ -3183,6 +3207,24 @@ noncomputable example : TopologicalSpace (TopologyByExample.SequentialFan × Top
 -- sequential-fan-times-continuum-fan: countable-tightness = false
 example : ¬(TopologyByExample.CountablyTightSpace (TopologyByExample.SequentialFan × TopologyByExample.CoreProductTransfers.ContinuumSequentialFan)) :=
     TopologyByExample.CoreProductTransfers.sequentialFanTimesContinuumFan_not_countablyTightSpace
+-- sequential-fan-times-continuum-fan: countable-chain-condition = false
+example : ¬(∀ S : Set (Set (TopologyByExample.SequentialFan × TopologyByExample.CoreProductTransfers.ContinuumSequentialFan)), (∀ s ∈ S, IsOpen s ∧ s.Nonempty) → S.PairwiseDisjoint id → S.Countable) :=
+    mt TopologyByExample.Cardinals.cellularity_eq_aleph0_iff.mpr (ne_of_gt (lt_of_lt_of_le (Cardinal.aleph0_lt_continuum) TopologyByExample.Cardinals.Standard.FanProduct.cellularity_lower))
+-- sequential-fan-times-continuum-fan: countable-extent = false
+example : ¬(∀ s : Set (TopologyByExample.SequentialFan × TopologyByExample.CoreProductTransfers.ContinuumSequentialFan), ¬ s.Countable → ∃ x, AccPt x (𝓟 s)) :=
+    mt TopologyByExample.Cardinals.extent_eq_aleph0_iff.mpr (ne_of_gt (lt_of_lt_of_le (Cardinal.aleph0_lt_continuum) TopologyByExample.Cardinals.Standard.FanProduct.extent_lower))
+-- sequential-fan-times-continuum-fan: weight-at-most-c = false
+example : ¬(TopologyByExample.WeightAtMostContinuum (TopologyByExample.SequentialFan × TopologyByExample.CoreProductTransfers.ContinuumSequentialFan)) :=
+    mt TopologyByExample.Cardinals.weight_le_continuum_iff.mpr (not_le_of_gt (TopologyByExample.Cardinals.Standard.continuum_lt_dominatingReal.trans_le (TopologyByExample.Cardinals.Standard.FanProduct.character_eq.ge.trans (TopologyByExample.Cardinals.character_le_weight _))))
+-- sequential-fan-times-continuum-fan: first-countable = false
+example : ¬(FirstCountableTopology (TopologyByExample.SequentialFan × TopologyByExample.CoreProductTransfers.ContinuumSequentialFan)) :=
+    mt TopologyByExample.Cardinals.character_eq_aleph0_iff.mpr (ne_of_gt (lt_of_lt_of_le (Cardinal.aleph0_lt_continuum.trans TopologyByExample.Cardinals.Standard.continuum_lt_dominatingReal) TopologyByExample.Cardinals.Standard.FanProduct.character_eq.ge))
+-- sequential-fan-times-continuum-fan: countable-pi-character = true
+example : TopologyByExample.CountablePiCharacter (TopologyByExample.SequentialFan × TopologyByExample.CoreProductTransfers.ContinuumSequentialFan) :=
+    TopologyByExample.Cardinals.piCharacter_eq_aleph0_iff.mp (le_antisymm TopologyByExample.Cardinals.Standard.FanProduct.piCharacter_bound (TopologyByExample.Cardinals.aleph0_le_piCharacter _))
+-- sequential-fan-times-continuum-fan: gdelta-points = true
+example : ∀ x : (TopologyByExample.SequentialFan × TopologyByExample.CoreProductTransfers.ContinuumSequentialFan), IsGδ ({x} : Set (TopologyByExample.SequentialFan × TopologyByExample.CoreProductTransfers.ContinuumSequentialFan)) :=
+    TopologyByExample.Cardinals.pseudocharacter_eq_aleph0_iff.mp (TopologyByExample.Cardinals.Standard.FanProduct.pseudocharacter_eq)
 -- Condition nonempty of sequential-fan-times-continuum-fan
 example : Nonempty (TopologyByExample.SequentialFan × TopologyByExample.CoreProductTransfers.ContinuumSequentialFan) :=
     inferInstance
@@ -3321,6 +3363,24 @@ example : T2Space TopologyByExample.TightNovak.Space :=
 -- tight-novak: totally-separated = true
 example : TotallySeparatedSpace TopologyByExample.TightNovak.Space :=
     TopologyByExample.TightNovak.totallySeparatedSpace
+-- tight-novak: cardinality-2-to-c = true
+example : Cardinal.mk TopologyByExample.TightNovak.Space = 2 ^ Cardinal.continuum :=
+    TopologyByExample.Cardinals.Standard.tightNovak_size
+-- tight-novak: countable-spread = false
+example : ¬(TopologyByExample.CountableSpread TopologyByExample.TightNovak.Space) :=
+    mt TopologyByExample.Cardinals.spread_eq_aleph0_iff.mpr (ne_of_gt (lt_of_lt_of_le (Cardinal.aleph0_lt_continuum.trans (Cardinal.cantor _)) TopologyByExample.Cardinals.Standard.tightNovak_spread))
+-- tight-novak: weight-at-most-c = false
+example : ¬(TopologyByExample.WeightAtMostContinuum TopologyByExample.TightNovak.Space) :=
+    mt TopologyByExample.Cardinals.weight_le_continuum_iff.mpr (not_le_of_gt ((Cardinal.cantor _).trans_le (TopologyByExample.Cardinals.Standard.tightNovak_lindelofDegree.trans (TopologyByExample.Cardinals.lindelofDegree_le_weight _))))
+-- tight-novak: lindelof = false
+example : ¬(LindelofSpace TopologyByExample.TightNovak.Space) :=
+    mt TopologyByExample.Cardinals.lindelofDegree_eq_aleph0_iff.mpr (ne_of_gt (lt_of_lt_of_le (Cardinal.aleph0_lt_continuum.trans (Cardinal.cantor _)) TopologyByExample.Cardinals.Standard.tightNovak_lindelofDegree))
+-- tight-novak: countable-pi-weight = true
+example : TopologyByExample.CountablePiWeight TopologyByExample.TightNovak.Space :=
+    TopologyByExample.Cardinals.piWeight_eq_aleph0_iff.mp (le_antisymm TopologyByExample.Cardinals.Standard.tightNovak_piWeight (TopologyByExample.Cardinals.aleph0_le_piWeight _))
+-- tight-novak: first-countable = false
+example : ¬(FirstCountableTopology TopologyByExample.TightNovak.Space) :=
+    mt TopologyByExample.Cardinals.character_eq_aleph0_iff.mpr (ne_of_gt (lt_of_lt_of_le (Cardinal.aleph0_lt_continuum) TopologyByExample.Cardinals.Standard.tightNovak_character))
 -- torus-oscillating-wedge
 noncomputable example : TopologicalSpace TopologyByExample.Wild.WTorus := inferInstance
 -- torus-oscillating-wedge: aspherical = true

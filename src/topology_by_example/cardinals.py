@@ -64,6 +64,7 @@ CONSTANTS = {
     "powerOne": "2^ℵ₁", "power": "2^𝔠", "doublePowerOne": "2^(2^ℵ₁)", "doublePower": "2^(2^𝔠)",
     "cofContinuum": "cf(𝔠)", "logPower": "log(2^𝔠)", "sepCountable": "sepω(𝔠)",
     "dominatingReal": "cof(ℕ^𝔠, ≤)", "uniformWeight": "max(𝔠, χ(𝒱))",
+    "boundingStar": "𝔟*", "densityZeroCof": "cof(𝒵₀)", "ordinalFanCof": "cof(P)",
     "dominating": "𝔡", "dominatingOne": "𝔡(ω₁)", "hyperCharacter": "χ(𝒰)", "uniformCharacter": "χ(𝒱)",
 }
 STANDARD = NS + "Standard."
@@ -72,6 +73,12 @@ SUCCESSORS = (("aleph0", "aleph1"), ("aleph1", "aleph2"), ("c", "succC"))
 # Relations on the constants. The generator verifies the indicated bounds on
 # each characteristic, including the two fixed choices of ultrafilter.
 INTERVALS = {
+    "boundingStar": ("aleph1", "dominating", STANDARD + "aleph_one_le_boundingStar",
+                     STANDARD + "boundingStar_le_dominatingNumber"),
+    "densityZeroCof": ("dominating", "c", STANDARD + "dominating_le_densityZeroCof",
+                       STANDARD + "densityZeroCof_le_continuum"),
+    "ordinalFanCof": ("aleph1", "powerOne", STANDARD + "aleph_one_le_ordinalFanCof",
+                      STANDARD + "ordinalFanCof_le_power_one"),
     "cofContinuum": ("aleph1", "c", STANDARD + "aleph_one_le_cofContinuum", "Ordinal.cof_ord_le"),
     "logPower": ("aleph1", "c", STANDARD + "aleph_one_le_logPower", STANDARD + "logPower_le_continuum"),
     "sepCountable": ("aleph1", "c", STANDARD + "aleph_one_le_sepCountable", STANDARD + "sepCountable_le_continuum"),
@@ -513,15 +520,18 @@ def _projections(a: str, op: str, b: str, name: str):
         a, b, le = b, a, name + ".ge"
     if b not in FLOORED or b == "card":
         return
-    if a in ("succC", "power", "dominatingReal") and b in ("cellularity", "density", "weight", "character"):
+    if a in ("succC", "power", "dominatingReal") and b in (
+            "cellularity", "density", "weight", "character", "lindelofDegree"):
         lower = {"succC": "(Order.lt_succ _)", "power": "(Cardinal.cantor _)",
                  "dominatingReal": STANDARD + "continuum_lt_dominatingReal"}[a]
-        upper = {"cellularity": "density", "character": "weight"}.get(b, b)
+        upper = {"cellularity": "density", "character": "weight", "lindelofDegree": "weight"}.get(b, b)
         bound = f"{le}.trans ({NS}{b}_le_{upper} _)" if b != upper else le
         yield upper + "-at-most-c", False, f"not_le_of_gt ({lower}.trans_le ({bound}))"
     # Any cardinal at least aleph one rules out the countable value.
     if a in INTERVALS:
         lo, _, lower, _ = INTERVALS[a]
+        if lo == "dominating":
+            lo, lower = "aleph1", f"({STANDARD}aleph_one_le_dominating.trans {lower})"
         lt = f"lt_of_lt_of_le Cardinal.aleph0_lt_aleph_one {lower}" if lo == "aleph1" else (
             f"lt_trans Cardinal.aleph0_lt_aleph_one (lt_of_lt_of_le (Cardinal.aleph_lt_aleph.mpr "
             f"(show (1 : Ordinal) < 2 by norm_num)) {lower})")

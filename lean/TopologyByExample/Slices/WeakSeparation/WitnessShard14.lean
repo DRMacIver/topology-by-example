@@ -9,6 +9,8 @@ import Mathlib.Topology.Homeomorph.TransferInstance
 public import TopologyByExample.Slices.WeakSeparation.WitnessCore
 import TopologyByExample.Slices.WeakSeparation.WitnessShared01
 import TopologyByExample.Axioms.TowerNumber
+import TopologyByExample.Cardinals.Basic
+import TopologyByExample.Cardinals.StandardNovakDouble
 import TopologyByExample.Operators.ClosedExtension
 import TopologyByExample.Operators.CountablePower
 import TopologyByExample.Operators.HedgehogCone
@@ -466,8 +468,7 @@ private theorem factZ4NEFJGMIHJO : ¬(SequentialSpace TopologyByExample.DoubleTi
   propLogicYBXLQPAK6EFF _ _ _ factOE55R4CNLIVB factLTH2DEZVRE63 (fun _ _ ↦ «conditional_rule.sequential-countably-compact-implies-sequentially-compact» (X := (TopologyByExample.DoubleTightNovak.Space)))
 private theorem factTAPI7KAYYBOF : ¬(FrechetUrysohnSpace TopologyByExample.DoubleTightNovak.Space) :=
   propLogicHSOW4744KAQM _ _ factZ4NEFJGMIHJO (fun _ ↦ «conditional_rule.frechet-urysohn-implies-sequential» (X := (TopologyByExample.DoubleTightNovak.Space)))
-private theorem factUAQNLLKJGEQ2 : ¬(FirstCountableTopology TopologyByExample.DoubleTightNovak.Space) :=
-  propLogicT6Q6UI2ZKA6R _ _ _ factSWYYZXIM7KFP factGHGTJ32SIDWY (fun _ _ ↦ «conditional_rule.first-countable-unique-sequential-limits-implies-t2» (X := (TopologyByExample.DoubleTightNovak.Space)))
+private theorem factUAQNLLKJGEQ2 : ¬(FirstCountableTopology TopologyByExample.DoubleTightNovak.Space) := mt TopologyByExample.Cardinals.character_eq_aleph0_iff.mpr (ne_of_gt (lt_of_lt_of_le (Cardinal.aleph0_lt_continuum) TopologyByExample.Cardinals.Standard.doubleTightNovak_character))
 private theorem factJKDRAKEZWUS6 : TopologyByExample.SequentiallyDiscreteSpace TopologyByExample.DoubleTightNovak.Space :=
   propLogicB6XQEAJICZUX _ _ _ fact62UYFLW5EIRF factW4EJ2HTA32L2 (fun _ _ ↦ «conditional_rule.anticompact-t1-implies-sequentially-discrete» (X := (TopologyByExample.DoubleTightNovak.Space)))
 private theorem factDENPRG2XSBDQ : TopologyByExample.CountablyTightSpace TopologyByExample.DoubleTightNovak.Space := TopologyByExample.DoubleTightNovak.countablyTightSpace

@@ -1,0 +1,10 @@
+{% extends "base.html" %}
+{% block title %}{{ mono.full_title }}{% endblock %}
+{% block head_links %}
+<link rel="canonical" href="{{ root }}{{ mono.page_href }}">
+<meta http-equiv="refresh" content="0; url={{ root }}{{ mono.page_href }}">
+{% endblock %}
+{% block main %}
+<h1>{{ mono.full_title }}</h1>
+<p>This book now appears as <a href="{{ root }}{{ mono.page_href }}">Volume {{ mono.volume }}</a>.</p>
+{% endblock %}

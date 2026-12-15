@@ -1,0 +1,313 @@
+\chapter{The power set of the first uncountable cardinal}
+\label{ch:high}
+
+\section{Two intervals of cardinals}
+
+Take $\aleph_6<\cont$ and $\cont^{+5}<2^{\aleph_1}$, where the
+superscript denotes five successive cardinal successors. We use
+the following increasing list, starting at position zero.
+\[
+  \aleph_0,\ldots,\aleph_6,\quad
+  \cont,\cont^+,\ldots,\cont^{+5},\quad
+  2^{\aleph_1},\ 2^{2^{\aleph_1}},\ldots
+\]
+From position 13 onwards take successive power sets. The small base
+of a separable cube can now support spaces of several different sizes
+above the continuum. The cube we use has weight $\aleph_1$.
+This is what changes when we move from the assumption
+$\cont^{+5}<2^\cont$ to the present stronger one.
+
+For clarity we give vectors of \emph{positions} in this list.
+Before taking a rank, take the maxima of positions and insert 0 and
+7 for the two reference cardinals. Let $8\le j\le12$, and write
+$\eta$ for the cardinal at position $j$. Throughout this section
+$\rho=\aleph_1$.
+
+\begin{center}
+\begin{tabular}{@{}lrrrrrr@{}}
+\toprule
+Construction & $c$ & $d$ & $w$ & $L$ & $\chi$ & size\\
+\midrule
+$\Cant^\rho$ & 0&0&1&0&1&13\\
+Fully punctured cube & 0&0&13&0&1&13\\
+$\AD(\Cant^\rho)$ & 13&13&13&0&1&13\\
+Apex over $\rho$ points & 0&0&13&0&13&1\\
+Apex over $2^\rho$ points and a sum & 0&1&14&1&14&13\\
+$\mathcal K(\rho,\eta)$ & 0&1&$j$&$j$&1&$j$\\
+Final segments & 0&$j$&$j$&1&1&$j$\\
+Duplicate of a subspace and a sum & $j$&$j$&$j$&1&1&$j$\\
+Partly punctured cube & 0&0&$j$&0&1&13\\
+Refinement along a countable set & 0&0&$j$&$j$&1&$j$\\
+Restricted marks & 1&$j$&$j$&0&1&13\\
+At most one mark & $j$&$j$&$j$&0&1&13\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+Here are details for the adaptations in the table.
+
+\paragraph{Punctures.}
+Use $\Cant^\rho\times\Cant^\omega$ in \cref{sec:puncture}.
+Choose a countable dense set and puncture $\eta$ fibres missing it,
+or all $2^\rho$ available fibres. The undeleted dense subspace
+retains its old topology. The proof there gives the asserted weight,
+countable density, Lindel\"ofness and character $\rho$.
+
+\paragraph{Apexes.}
+In $\Cant^\rho$ take a countable dense set together with zero and
+the unit vectors. This is a separable Lindel\"of space of size
+$\rho$ with a discrete subspace of that size.
+Apply \cref{thm:tail-apex}. For the larger example use instead
+$\Cant^{2^\rho}$, a dense set of size at most $\rho$, zero and the
+unit vectors. The last two parts together are compact, so this time
+we get $c\le\aleph_0$, $d,L\le\rho$ and size $2^\rho$. Apply the
+same apex construction and take a sum with $\mathcal K(\rho,\rho)$
+to give equality in the two bounds by $\rho$.
+
+\paragraph{Final segments and duplicates.}
+Choose $\eta$ points of $\Cant^\rho$, enumerating them so each
+nonempty cylinder occurs cofinally often. This is possible by
+scheduling the $\rho$ cylinders $\eta$ times each and choosing fresh
+points. Refine by final segments as in \cref{prop:final-segment}.
+The cofinal occurrence gives countable cellularity by compatibility
+of the cylinders. The density is $\eta$ by regularity of the
+successor $\eta$. The base of the cube bounds both $L$ and $\chi$
+by $\rho$. A duplicate of an arbitrary $\eta$-point subspace of the
+cube also has $L,\chi\le\rho$, and has $\eta$ isolated points.
+In both cases add $\mathcal K(\rho,\rho)$.
+
+\paragraph{Refinements and marks.}
+The two dense-set refinements are precisely
+\cref{prop:dense-refinement}. Use \cref{thm:marked-cube} with
+$\eta$ permitted marks for the last two lines, restricting to at
+most one mark in the last line. In both cases include the Fort
+summand of size $\rho$.
+
+To reproduce the calculation, allow also the following spaces.
+At positions 0 through 14 take the discrete, Fort and finite-support spaces.
+Up to position 7 use a subspace of the usual line, of the lower
+limit line, or of the tangent-disc plane as in
+\cref{ch:tropical-spaces}, a countable dense subspace of the cube
+of the indicated weight, and the duplicate and the Pixley--Roy
+space of a metrizable subspace of the line of that size. Use the
+vector $(0,i,i,0,0,i)$ for $1\le i\le7$ from
+\cref{prop:final-segment,thm:finite-labels}. The maximum criterion
+of \cref{cor:tropical-criterion} then gives all 910 orders indexed
+by T1 and T2. Of these, 24 have no level strictly between the
+reference cardinals. The other 886 have such a level. We assign
+orders already obtained in earlier lists to their earlier construction.
+
+\section{Moving the top level}
+
+There are eight further orders in which the top is the power of
+a cardinal we choose afresh. Let $a,b$ be cardinals at positions
+$j,k$ between 1 and 12 and put $\theta=\min\{a,b\}$.
+Since $2^\theta\ge 2^\rho$, all the levels through position 12
+are strictly below it. Take the full marked space of
+\cref{thm:marked-cube} for $\theta$, the single-mark version
+with $a$ permitted marks, and $\SigZero(b)$. With the Fort summand
+the result has
+\[
+                  v=(a,2^\theta,2^\theta,\aleph_0,b,2^\theta).
+\]
+Take the following pairs, in the order shown under each key.
+\begin{align*}
+ \mathrm{T3}\quad &(8,7),\ (9,8),\\
+ \mathrm{T4}\quad &(1,1),\ (1,7),\ (7,1),\ (8,1),\ (1,2),\ (2,1).
+\end{align*}
+For example $(9,8)$ uses $a=\cont^{++}$, $b=\cont^+$ and
+$2^\theta=2^{\cont^+}$. It gives \texttt{01344024}. Together
+the four T lists add $910+8$ orders to the previous $1841$.
+
+For the five orders indexed by U assume only
+$\aleph_2<\cont<2^{\aleph_1}<2^\cont$. Use the separable cube of
+weight $\aleph_1$ for the size $2^{\aleph_1}$. Put an independent
+apex over the union of a countable dense set, the zero vector and
+the unit vectors in $\Cant^\cont$. This second summand is separable
+and Lindel\"of and gives character and weight $2^\cont$. Add a Fort
+space, a finite-support cube and the tangent-disc subspace, using
+the three cardinals $a,d,\ell$ respectively. We obtain
+\[
+                   (a,d,2^\cont,\ell,2^\cont,2^{\aleph_1})
+\]
+by taking the indices of $a,d,\ell$ in the aleph sequence to be
+$(0,0,0)$, $(0,0,1)$, $(0,1,0)$, $(1,1,0)$ and $(1,2,0)$.
+In all five cases even a local base at the apex needs more sets
+than the space has points.
+
+\section{A singular character strictly below density}
+\label{sec:scale-cones}
+
+For the last three orders of this chapter we need a different
+device. We will have countable cellularity and Lindel\"of degree,
+with $\chi$ larger than the continuum but smaller than the density.
+We build a family of paths such that isolating the individual paths
+in an auxiliary space preserves Lindel\"ofness of all its finite
+powers. In the final space we can then require a path to be present
+without specifying where it starts.
+
+\begin{theorem}
+\label{thm:scale-cones}
+Let $\mu=\aleph_\omega$ and $\lambda=\mu^+$. For each
+$\lambda\le w\le 2^\mu$ there is a Hausdorff space with
+\[
+                    (\aleph_0,\lambda,w,\aleph_0,\mu,2^\mu).
+\]
+\end{theorem}
+
+\subsection{An increasing sequence of words}
+
+Let $I$ be the initial ordinal of $\mu$. Choose words
+$b_\alpha\in I^\omega$ for $\alpha<\lambda$ with
+\[
+   b_\alpha(n)<\aleph_{n+1},\qquad
+   \alpha<\beta\ \Longrightarrow\ b_\alpha(n)<b_\beta(n)
+                 \text{ for all sufficiently large }n .
+\]
+At stage $\beta$ inject the earlier indices into $I$. In coordinate
+$n$ choose a value strictly above those of all words with assigned
+index below $\aleph_n$. This uses regularity of $\aleph_{n+1}$.
+Every earlier word is considered eventually.
+
+Put $D=F(\mu)^\omega$ using $I$ as the discrete set in $F(\mu)$.
+Thus each letter is either a member of $I$ or the compactifying
+point $\infty$. Write $B=\{b_\alpha:\alpha<\lambda\}$. Let $D'$
+have the topology obtained from the compact space $D$ by isolating
+every member of $B$.
+
+\begin{lemma}
+\label{lem:avoid-scale}
+Let $C$ be a nonempty compact subspace of $D^m$, with $m$ finite.
+Fix $J\subseteq\{0,\ldots,m-1\}$. If each fibre
+$\{x\in C:x_i=b_\alpha\}$ for $i\in J$, $\alpha<\lambda$ has
+empty interior in $C$, there is an $x\in C$ with $x_i\notin B$
+for all $i\in J$.
+\end{lemma}
+\begin{proof}
+First suppose $C$ is second countable. Fix $i\in J$. We claim the
+set with $x_i\in B$ is meagre. Otherwise let $\gamma$ be least
+such that
+\[
+             A=\{x\in C:x_i=b_\alpha\text{ for some }\alpha<\gamma\}
+\]
+is nonmeagre. Each fibre is closed nowhere dense, so $\gamma$ is
+a limit ordinal. For $x\in A$ the members of $A$ with index higher
+than that of $x$ still form a nonmeagre set.
+
+Choose a countable dense subset $E$ of $A$. For $x\in A$ and
+$n\in\N$ take the closed set of $y\in C$ satisfying
+\[
+      k\ge n,\quad x_i(k),y_i(k)\in I
+                 \quad\Longrightarrow\quad x_i(k)<y_i(k).
+\]
+A failure is witnessed by isolated letters. The union over $n$
+contains all later members of $A$. The boundaries of the closed
+sets are nowhere dense. Hence the interior of one of them meets
+$A$, so contains a member of $E$. Such a member must have strictly
+higher index than $x$, by eventual strict increase of the words.
+This covers $A$ by countably many meagre initial segments, one
+for each member of $E$, a contradiction. The claim follows.
+Apply the Baire category theorem on $C$ for the finitely many
+coordinates in $J$.
+
+For arbitrary $C$ we build a compact second-countable subspace
+retaining the empty-interior hypothesis. Start with a single point
+and enlarge the countable sample at each of countably many stages.
+Use all letters in $I$ appearing so far. A test is a finite conjunction of conditions, each requiring a
+position to equal or differ from a sampled letter. For each test
+add a point of $C$ passing it if possible. Also,
+for each $i\in J$, if the $i$th word varies on this part of $C$,
+add two witnesses of the variation.
+
+The closure $T$ of the union of the samples uses only a countable
+alphabet together with $\infty$, hence is second countable. The
+tests from the construction form a base on $T$. If $x_i=b_\alpha$
+throughout a nonempty relatively open part of $T$, take a nonempty
+test inside that part. Its letters were available at some common
+stage. The two witnesses would have been added if the word varied
+on the corresponding part of $C$. Thus the fibre had interior in
+$C$, a contradiction. Apply the first case to $T$.
+\end{proof}
+
+\begin{lemma}
+All finite powers of $D'$ are Lindel\"of.
+\end{lemma}
+\begin{proof}
+Fix an open cover of $(D')^m$. In this proof compactness and
+relative interiors refer to the original topology on $D^m$.
+Suppose some compact set fails to be covered by countably many
+cover members. Choose such a $C$ maximising the number of
+coordinates fixed throughout $C$ at words of $B$. Remove from
+$C$ the union of the relatively open parts that are countably
+covered. The compact remainder $C'$ is nonempty by compactness.
+Every compact subset of $C$ disjoint from $C'$ is countably covered.
+
+Let $i$ be a coordinate not already fixed at a word of $B$.
+If $x_i=b_\alpha$ on a relatively open nonempty part of $C'$,
+take a closed neighbourhood $H$ in $C$ of a point of that part
+with $H\cap C'$ contained in the fibre. The part of $H$ in the
+fibre is compact and countably covered by maximality. Its complement
+in $H$ is the union over $n$ of the sets where $x_i(n)\ne b_\alpha(n)$.
+Each is compact, since the prescribed letter is isolated, and misses
+$C'$. Thus $H$ is countably covered, contradicting the choice of
+its centre.
+
+Apply \cref{lem:avoid-scale} to $C'$ and all the as yet unfixed
+coordinates. At the resulting point every refined basic neighbourhood
+restricts to an ordinary neighbourhood in $C$. Indeed each isolation
+requirement holds on all of $C$. A cover member there already covers
+such a relative neighbourhood, contradicting membership in $C'$.
+The whole compact product is therefore countably covered.
+\end{proof}
+
+\subsection{The space of delayed paths}
+
+\begin{proof}[Proof of \cref{thm:scale-cones}]
+Use as coordinates all finite words in $I$, a set of size $\mu$.
+For $b\in D$ and $N\in\N$ let
+\[
+        P(b,N)=\{b|_n:n\ge N,\ b|_n\in I^n\}.
+\]
+Take as points all finite unions of these sets, including the empty
+union. Use the subspace topology from the binary cube on the
+coordinates, and additionally make each of the following sets open.
+\[
+       O_\alpha=\{x:b_\alpha|_n\in x
+                        \text{ for arbitrarily large }n\}.
+\]
+A point lies in $O_\alpha$ precisely when one of its finitely many
+defining paths is $b_\alpha$. Otherwise a first mismatch with each
+path gives a common bound. In particular each point belongs to
+only finitely many $O_\alpha$.
+
+For any fixed list of delays, taking the union defines a continuous
+map from the corresponding finite power of $D'$. An ordinary bit
+test uses only finitely many tests for isolated letters, which
+are clopen in $F(\mu)$. A requirement $O_\alpha$ pulls back to
+the union of the conditions that some word equals the isolated
+$b_\alpha$. There are countably many such lists, so the resulting
+space is Lindel\"of.
+
+Any finite set of coordinates can itself be realised. Use one path
+per coordinate, visible starting at its length, with every later
+letter $\infty$. Moreover any finite list of $O_\alpha$ requirements
+can be imposed without changing a finite prescription of bits, by
+starting the additional paths late enough. Thus two basic opens
+meet whenever their ordinary bit tests are compatible. The countable
+chain condition follows from that of the cube.
+
+A dense set must meet all $\lambda$ sets $O_\alpha$ and each point
+meets only finitely many. Hence $d\ge\lambda$. There are only
+$\lambda$ basic open sets, and at a given point one can impose
+all of its positive $O_\alpha$ requirements at once, giving
+$\chi\le\mu$. The size is at most $2^\mu$. A sum with the full
+cube $\Cant^\mu$ fixes both character and size without raising the
+density above $\lambda$. To increase the weight to $w$, take the
+sum with the partial puncture of \cref{prop:gap-puncture} at
+density and character $\mu$.
+\end{proof}
+
+When $\cont<\mu$ and $\mu^{++}<2^\mu$, use $w=\mu^+$, $2^\mu$
+and $\mu^{++}$ respectively. The resulting orders
+\texttt{01033024}, \texttt{01034024} and \texttt{01034025} form
+the list V.

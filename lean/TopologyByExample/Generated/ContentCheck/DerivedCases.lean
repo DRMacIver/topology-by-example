@@ -9,10 +9,12 @@ public import TopologyByExample.Prelude
 public import TopologyByExample.Axioms.TowerNumber
 public import TopologyByExample.Cardinals.Basic
 public import TopologyByExample.Cardinals.Qualitative
+public import TopologyByExample.Cardinals.StandardForkPower
 public import TopologyByExample.Cardinals.StandardKhalimsky
 public import TopologyByExample.Cardinals.StandardLines
 public import TopologyByExample.Cardinals.StandardLong
 public import TopologyByExample.Cardinals.StandardOmegaArensValues
+public import TopologyByExample.Cardinals.StandardSecondCountable
 public import TopologyByExample.Cardinals.StandardStoneBaire
 public import TopologyByExample.Cardinals.StandardStoneDiscrete
 public import TopologyByExample.Cardinals.StandardStoneDoubleUniform
@@ -45,6 +47,7 @@ public import TopologyByExample.Operators.OpenExtension
 public import TopologyByExample.Operators.PointwiseFunctionSpace
 public import TopologyByExample.Operators.Product
 public import TopologyByExample.Operators.ProductTransfers
+public import TopologyByExample.Operators.SmythPowerdomain
 public import TopologyByExample.Operators.SmythPowerdomain.Basic
 public import TopologyByExample.Operators.SmythPowerdomain.Rat
 public import TopologyByExample.Operators.Sum
@@ -211,6 +214,7 @@ public import TopologyByExample.Spaces.FiniteSupportPaths
 public import TopologyByExample.Spaces.FiniteSupportSequences
 public import TopologyByExample.Spaces.FivePresentation
 public import TopologyByExample.Spaces.FixedPointPseudocircle
+public import TopologyByExample.Spaces.ForkPower
 public import TopologyByExample.Spaces.FortissimoCardinalities
 public import TopologyByExample.Spaces.FragaRodriguesWallace
 public import TopologyByExample.Spaces.FranklinRajagopalan
@@ -346,6 +350,7 @@ public import TopologyByExample.Spaces.RadialInterval
 public import TopologyByExample.Spaces.RadialMetric
 public import TopologyByExample.Spaces.RadialPlane
 public import TopologyByExample.Spaces.RationalErdosDimension
+public import TopologyByExample.Spaces.RationalKTopology
 public import TopologyByExample.Spaces.RationalSequence
 public import TopologyByExample.Spaces.RationalSequenceCompactification
 public import TopologyByExample.Spaces.RationalTangentDisc
@@ -529,7 +534,6 @@ public import TopologyByExample.Theorems.Dowker
 public import TopologyByExample.Theorems.DowkerAlephTwo.Ordinals
 public import TopologyByExample.Theorems.DowkerAlephTwo.Topology
 public import TopologyByExample.Theorems.Effros
-public import TopologyByExample.Theorems.EmbeddedArcs
 public import TopologyByExample.Theorems.EngelkingIntegration
 public import TopologyByExample.Theorems.EuclideanCharts
 public import TopologyByExample.Theorems.EuclideanEmbedding
@@ -549,7 +553,6 @@ public import TopologyByExample.Theorems.GDeltaProperties
 public import TopologyByExample.Theorems.GoodManifoldPairs
 public import TopologyByExample.Theorems.GridProperties
 public import TopologyByExample.Theorems.GroupPowerCharts
-public import TopologyByExample.Theorems.HalfLineCharts
 public import TopologyByExample.Theorems.HarvestedImplications
 public import TopologyByExample.Theorems.HasClosedPoint
 public import TopologyByExample.Theorems.HewittRealcompactification
@@ -1521,11 +1524,6 @@ private abbrev «conditional_rule.locally-countable-locally-metrizable-implies-l
 
 -- Retain uniform template binders, including unused topology instances for cardinality rules.
 @[nolint unusedArguments]
-private abbrev «conditional_rule.locally-embedded-arc-connected-implies-locally-arc-connected» :=
-  fun (X : Type _) [TopologicalSpace X] [TopologyByExample.EmbeddedArcs.Local X] ↦ (TopologyByExample.EmbeddedArcs.local_arc : TopologyByExample.LocallyArcConnectedSpace X)
-
--- Retain uniform template binders, including unused topology instances for cardinality rules.
-@[nolint unusedArguments]
 private abbrev «conditional_rule.locally-euclidean-implies-locally-contractible» :=
   fun (X : Type _) [TopologicalSpace X] (h1 : TopologyByExample.LocalModels.Variable false X) ↦ (Classical.byContradiction (fun hn ↦ @TopologyByExample.ForbiddenTriples.a11_3 _ _ h1 hn) : TopologyByExample.LocalHomotopy.LocalContractible (X))
 
@@ -1541,31 +1539,6 @@ private abbrev «conditional_rule.locally-euclidean-implies-weakly-locally-compa
 
 -- Retain uniform template binders, including unused topology instances for cardinality rules.
 @[nolint unusedArguments]
-private abbrev «conditional_rule.locally-half-line-implies-locally-n-euclidean-half-space» :=
-  fun (X : Type _) [TopologicalSpace X] (h1 : TopologyByExample.LocalModels.Charts X (Set.Ici (0 : ℝ))) ↦ (TopologyByExample.LocalModels.half_fixed h1 : TopologyByExample.LocalModels.Fixed true X)
-
--- Retain uniform template binders, including unused topology instances for cardinality rules.
-@[nolint unusedArguments]
-private abbrev «conditional_rule.locally-half-line-implies-locally-orderable» :=
-  fun (X : Type _) [TopologicalSpace X] (h1 : TopologyByExample.LocalModels.Charts X (Set.Ici (0 : ℝ))) ↦ (TopologyByExample.LocalModels.half_order h1 : TopologyByExample.LocallyOrderableSpace X)
-
--- Retain uniform template binders, including unused topology instances for cardinality rules.
-@[nolint unusedArguments]
-private abbrev «conditional_rule.locally-half-line-implies-locally-path-connected» :=
-  fun (X : Type _) [TopologicalSpace X] (h1 : TopologyByExample.LocalModels.Charts X (Set.Ici (0 : ℝ))) ↦ (TopologyByExample.LocalModels.half_path h1 : LocallyPathConnectedSpace X)
-
--- Retain uniform template binders, including unused topology instances for cardinality rules.
-@[nolint unusedArguments]
-private abbrev «conditional_rule.locally-hausdorff-implies-t1» :=
-  fun (X : Type _) [TopologicalSpace X] [TopologyByExample.LocallyHausdorffSpace X] ↦ (TopologyByExample.LocallyHausdorffSpace.t1 : T1Space X)
-
--- Retain uniform template binders, including unused topology instances for cardinality rules.
-@[nolint unusedArguments]
-private abbrev «conditional_rule.locally-hausdorff-locally-path-connected-implies-locally-embedded-arc-connected» :=
-  fun (X : Type _) [TopologicalSpace X] [TopologyByExample.LocallyHausdorffSpace X] [LocallyPathConnectedSpace X] ↦ (TopologyByExample.EmbeddedArcs.of_local_hausdorff_path : TopologyByExample.EmbeddedArcs.Local X)
-
--- Retain uniform template binders, including unused topology instances for cardinality rules.
-@[nolint unusedArguments]
 private abbrev «conditional_rule.locally-metrizable-implies-first-countable» :=
   fun (X : Type _) [TopologicalSpace X] [TopologyByExample.LocallyMetrizableSpace X] ↦ (TopologyByExample.LocallyMetrizableSpace.first_countable : FirstCountableTopology X)
 
@@ -1573,11 +1546,6 @@ private abbrev «conditional_rule.locally-metrizable-implies-first-countable» :
 @[nolint unusedArguments]
 private abbrev «conditional_rule.locally-n-euclidean-half-space-isolated-implies-discrete» :=
   fun (X : Type _) [TopologicalSpace X] (h1 : TopologyByExample.LocalModels.Fixed true X) [TopologyByExample.HasIsolatedPoint X] ↦ (TopologyByExample.LocalModels.discrete_of_isolated h1 : DiscreteTopology X)
-
--- Retain uniform template binders, including unused topology instances for cardinality rules.
-@[nolint unusedArguments]
-private abbrev «conditional_rule.locally-n-euclidean-half-space-markov-rothberger-implies-t2» :=
-  fun (X : Type _) [TopologicalSpace X] (h1 : TopologyByExample.LocalModels.Fixed true X) (h2 : TopologyByExample.CoverGames.Wins .point .one .current X) ↦ (Classical.byContradiction (fun hn ↦ @TopologyByExample.ForbiddenTriples.T693 _ _ h1 h2 hn) : T2Space X)
 
 -- Retain uniform template binders, including unused topology instances for cardinality rules.
 @[nolint unusedArguments]
@@ -1593,16 +1561,6 @@ private abbrev «conditional_rule.locally-n-euclidean-implies-locally-euclidean�
 @[nolint unusedArguments]
 private abbrev «conditional_rule.locally-n-euclidean-implies-locally-n-euclidean-half-space» :=
   fun (X : Type _) [TopologicalSpace X] (h1 : TopologyByExample.LocalModels.Fixed false X) ↦ (TopologyByExample.LocalModels.half_fixed_of_fixed h1 : TopologyByExample.LocalModels.Fixed true X)
-
--- Retain uniform template binders, including unused topology instances for cardinality rules.
-@[nolint unusedArguments]
-private abbrev «conditional_rule.locally-one-euclidean-implies-locally-half-line» :=
-  fun (X : Type _) [TopologicalSpace X] (h1 : TopologyByExample.LocalModels.Charts X ℝ) ↦ (TopologyByExample.halfLineCharts_of_line h1 : TopologyByExample.LocalModels.Charts X (Set.Ici (0 : ℝ)))
-
--- Retain uniform template binders, including unused topology instances for cardinality rules.
-@[nolint unusedArguments]
-private abbrev «conditional_rule.locally-orderable-implies-locally-hausdorff» :=
-  fun (X : Type _) [TopologicalSpace X] [TopologyByExample.LocallyOrderableSpace X] ↦ (TopologyByExample.LocallyOrderableSpace.locally_hausdorff : TopologyByExample.LocallyHausdorffSpace X)
 
 -- Retain uniform template binders, including unused topology instances for cardinality rules.
 @[nolint unusedArguments]
@@ -17089,6 +17047,82 @@ example (branchAxiom1 : ¬(Cardinal.continuum.{0} = Cardinal.aleph 1)) : ¬(Card
 set_option maxHeartbeats 800000 in
 -- Reconstructing deep conditional proof trees needs extra elaboration steps.
 set_option linter.unusedTactic false in
+-- Derived case of fork-power/cardinality-c under ch: true
+example (branchAxiom1 : Cardinal.continuum.{0} = Cardinal.aleph 1) : Cardinal.mk TopologyByExample.ForkPower = Cardinal.continuum := by
+  classical
+  have h2 : Cardinal.mk TopologyByExample.ForkPower = Cardinal.aleph 1 := TopologyByExample.Cardinals.Standard.Fork.size_eq
+  have h3 : (Cardinal.mk TopologyByExample.ForkPower = Cardinal.aleph 1) → (Cardinal.mk TopologyByExample.ForkPower = Cardinal.continuum) := by
+    clear * - branchAxiom1
+    let a1 : Cardinal.continuum.{0} = Cardinal.aleph 1 := branchAxiom1
+    let X : Type _ := TopologyByExample.ForkPower
+    intro h1
+    exact («conditional_rule.ch-cardinality-aleph-one-implies-cardinality-c» (a1 := a1) (X := X) (h1 := h1) : Cardinal.mk TopologyByExample.ForkPower = Cardinal.continuum)
+  have h1 : Cardinal.mk TopologyByExample.ForkPower = Cardinal.continuum := propLogic5 (Cardinal.mk TopologyByExample.ForkPower = Cardinal.aleph 1) (Cardinal.mk TopologyByExample.ForkPower = Cardinal.continuum) h2 h3
+  exact h1
+
+set_option maxHeartbeats 800000 in
+-- Reconstructing deep conditional proof trees needs extra elaboration steps.
+set_option linter.unusedTactic false in
+-- Derived case of fork-power/cardinality-c under ~ch: false
+example (branchAxiom1 : ¬(Cardinal.continuum.{0} = Cardinal.aleph 1)) : ¬(Cardinal.mk TopologyByExample.ForkPower = Cardinal.continuum) := by
+  classical
+  have h3 : Cardinal.mk TopologyByExample.ForkPower = Cardinal.aleph 1 := TopologyByExample.Cardinals.Standard.Fork.size_eq
+  have h4 : (Cardinal.mk TopologyByExample.ForkPower = Cardinal.aleph 1) → (Cardinal.mk TopologyByExample.ForkPower < Cardinal.continuum) := by
+    clear * - branchAxiom1
+    let a1 : ¬(Cardinal.continuum.{0} = Cardinal.aleph 1) := branchAxiom1
+    let X : Type _ := TopologyByExample.ForkPower
+    intro h1
+    exact («conditional_rule.not-ch-cardinality-aleph-one-implies-cardinality-less-than-c» (a1 := a1) (X := X) (h1 := h1) : Cardinal.mk TopologyByExample.ForkPower < Cardinal.continuum)
+  have h2 : Cardinal.mk TopologyByExample.ForkPower < Cardinal.continuum := propLogic5 (Cardinal.mk TopologyByExample.ForkPower = Cardinal.aleph 1) (Cardinal.mk TopologyByExample.ForkPower < Cardinal.continuum) h3 h4
+  have h5 : (Cardinal.mk TopologyByExample.ForkPower = Cardinal.continuum) → (¬(Cardinal.mk TopologyByExample.ForkPower < Cardinal.continuum)) := by
+    clear * -
+    let X : Type _ := TopologyByExample.ForkPower
+    intro h1
+    exact («conditional_rule.cardinality-c-implies-not-cardinality-less-than-c» (X := X) (h1 := h1) : ¬(Cardinal.mk TopologyByExample.ForkPower < Cardinal.continuum))
+  have h1 : ¬(Cardinal.mk TopologyByExample.ForkPower = Cardinal.continuum) := propLogic17 (Cardinal.mk TopologyByExample.ForkPower = Cardinal.continuum) (Cardinal.mk TopologyByExample.ForkPower < Cardinal.continuum) h2 h5
+  exact h1
+
+set_option maxHeartbeats 800000 in
+-- Reconstructing deep conditional proof trees needs extra elaboration steps.
+set_option linter.unusedTactic false in
+-- Derived case of fork-power/cardinality-less-than-c under ch: false
+example (branchAxiom1 : Cardinal.continuum.{0} = Cardinal.aleph 1) : ¬(Cardinal.mk TopologyByExample.ForkPower < Cardinal.continuum) := by
+  classical
+  have h3 : Cardinal.mk TopologyByExample.ForkPower = Cardinal.aleph 1 := TopologyByExample.Cardinals.Standard.Fork.size_eq
+  have h4 : (Cardinal.mk TopologyByExample.ForkPower = Cardinal.aleph 1) → (¬(Countable TopologyByExample.ForkPower)) := by
+    clear * -
+    let X : Type _ := TopologyByExample.ForkPower
+    intro h1
+    exact («conditional_rule.cardinality-aleph-one-implies-uncountable» (X := X) (h1 := h1) : ¬(Countable TopologyByExample.ForkPower))
+  have h2 : ¬(Countable TopologyByExample.ForkPower) := propLogic2 (Cardinal.mk TopologyByExample.ForkPower = Cardinal.aleph 1) (Countable TopologyByExample.ForkPower) h3 h4
+  have h5 : (Cardinal.mk TopologyByExample.ForkPower < Cardinal.continuum) → (Countable TopologyByExample.ForkPower) := by
+    clear * - branchAxiom1
+    let a1 : Cardinal.continuum.{0} = Cardinal.aleph 1 := branchAxiom1
+    let X : Type _ := TopologyByExample.ForkPower
+    intro h1
+    exact («conditional_rule.ch-cardinality-less-than-c-implies-countable» (a1 := a1) (X := X) (h1 := h1) : Countable TopologyByExample.ForkPower)
+  have h1 : ¬(Cardinal.mk TopologyByExample.ForkPower < Cardinal.continuum) := propLogic4 (Cardinal.mk TopologyByExample.ForkPower < Cardinal.continuum) (Countable TopologyByExample.ForkPower) h2 h5
+  exact h1
+
+set_option maxHeartbeats 800000 in
+-- Reconstructing deep conditional proof trees needs extra elaboration steps.
+set_option linter.unusedTactic false in
+-- Derived case of fork-power/cardinality-less-than-c under ~ch: true
+example (branchAxiom1 : ¬(Cardinal.continuum.{0} = Cardinal.aleph 1)) : Cardinal.mk TopologyByExample.ForkPower < Cardinal.continuum := by
+  classical
+  have h2 : Cardinal.mk TopologyByExample.ForkPower = Cardinal.aleph 1 := TopologyByExample.Cardinals.Standard.Fork.size_eq
+  have h3 : (Cardinal.mk TopologyByExample.ForkPower = Cardinal.aleph 1) → (Cardinal.mk TopologyByExample.ForkPower < Cardinal.continuum) := by
+    clear * - branchAxiom1
+    let a1 : ¬(Cardinal.continuum.{0} = Cardinal.aleph 1) := branchAxiom1
+    let X : Type _ := TopologyByExample.ForkPower
+    intro h1
+    exact («conditional_rule.not-ch-cardinality-aleph-one-implies-cardinality-less-than-c» (a1 := a1) (X := X) (h1 := h1) : Cardinal.mk TopologyByExample.ForkPower < Cardinal.continuum)
+  have h1 : Cardinal.mk TopologyByExample.ForkPower < Cardinal.continuum := propLogic5 (Cardinal.mk TopologyByExample.ForkPower = Cardinal.aleph 1) (Cardinal.mk TopologyByExample.ForkPower < Cardinal.continuum) h2 h3
+  exact h1
+
+set_option maxHeartbeats 800000 in
+-- Reconstructing deep conditional proof trees needs extra elaboration steps.
+set_option linter.unusedTactic false in
 -- Derived case of fort-uncountable/cardinality-aleph-one under ch: true
 example (branchAxiom1 : Cardinal.continuum.{0} = Cardinal.aleph 1) : Cardinal.mk (OnePoint (WithDiscreteTopology ℝ)) = Cardinal.aleph 1 := by
   classical
@@ -24095,83 +24129,14 @@ set_option linter.unusedTactic false in
 -- Derived case of line-with-doubled-rationals/cardinality-aleph-one under ch: true
 example (branchAxiom1 : Cardinal.continuum.{0} = Cardinal.aleph 1) : Cardinal.mk TopologyByExample.LineWithDoubledRationals = Cardinal.aleph 1 := by
   classical
-  have h3 : SecondCountableTopology TopologyByExample.LineWithDoubledRationals := TopologyByExample.LineWithDoubledRationals.secondCountableTopology
-  have h9 : TopologyByExample.LocalModels.Charts TopologyByExample.LineWithDoubledRationals ℝ := TopologyByExample.LineWithDoubledRationals.charts
-  have h10 : (TopologyByExample.LocalModels.Charts TopologyByExample.LineWithDoubledRationals ℝ) → (TopologyByExample.LocalModels.Charts TopologyByExample.LineWithDoubledRationals (Set.Ici (0 : ℝ))) := by
-    clear * -
-    let X : Type _ := TopologyByExample.LineWithDoubledRationals
-    intro h1
-    exact («conditional_rule.locally-one-euclidean-implies-locally-half-line» (X := X) (h1 := h1) : TopologyByExample.LocalModels.Charts TopologyByExample.LineWithDoubledRationals (Set.Ici (0 : ℝ)))
-  have h8 : TopologyByExample.LocalModels.Charts TopologyByExample.LineWithDoubledRationals (Set.Ici (0 : ℝ)) := propLogic1 (TopologyByExample.LocalModels.Charts TopologyByExample.LineWithDoubledRationals (Set.Ici (0 : ℝ))) (TopologyByExample.LocalModels.Charts TopologyByExample.LineWithDoubledRationals ℝ) h9 h10
-  have h11 : (TopologyByExample.LocalModels.Charts TopologyByExample.LineWithDoubledRationals (Set.Ici (0 : ℝ))) → (TopologyByExample.LocallyOrderableSpace TopologyByExample.LineWithDoubledRationals) := by
-    clear * -
-    let X : Type _ := TopologyByExample.LineWithDoubledRationals
-    intro h1
-    exact («conditional_rule.locally-half-line-implies-locally-orderable» (X := X) (h1 := h1) : TopologyByExample.LocallyOrderableSpace TopologyByExample.LineWithDoubledRationals)
-  have h7 : TopologyByExample.LocallyOrderableSpace TopologyByExample.LineWithDoubledRationals := propLogic5 (TopologyByExample.LocalModels.Charts TopologyByExample.LineWithDoubledRationals (Set.Ici (0 : ℝ))) (TopologyByExample.LocallyOrderableSpace TopologyByExample.LineWithDoubledRationals) h8 h11
-  have h12 : (TopologyByExample.LocallyOrderableSpace TopologyByExample.LineWithDoubledRationals) → (TopologyByExample.LocallyHausdorffSpace TopologyByExample.LineWithDoubledRationals) := by
-    clear * -
-    let X : Type _ := TopologyByExample.LineWithDoubledRationals
-    intro h1
-    let : TopologyByExample.LocallyOrderableSpace TopologyByExample.LineWithDoubledRationals := h1
-    exact («conditional_rule.locally-orderable-implies-locally-hausdorff» (X := X) : TopologyByExample.LocallyHausdorffSpace TopologyByExample.LineWithDoubledRationals)
-  have h6 : TopologyByExample.LocallyHausdorffSpace TopologyByExample.LineWithDoubledRationals := propLogic1 (TopologyByExample.LocallyHausdorffSpace TopologyByExample.LineWithDoubledRationals) (TopologyByExample.LocallyOrderableSpace TopologyByExample.LineWithDoubledRationals) h7 h12
-  have h13 : (TopologyByExample.LocallyHausdorffSpace TopologyByExample.LineWithDoubledRationals) → (T1Space TopologyByExample.LineWithDoubledRationals) := by
-    clear * -
-    let X : Type _ := TopologyByExample.LineWithDoubledRationals
-    intro h1
-    let : TopologyByExample.LocallyHausdorffSpace TopologyByExample.LineWithDoubledRationals := h1
-    exact («conditional_rule.locally-hausdorff-implies-t1» (X := X) : T1Space TopologyByExample.LineWithDoubledRationals)
-  have h5 : T1Space TopologyByExample.LineWithDoubledRationals := propLogic5 (TopologyByExample.LocallyHausdorffSpace TopologyByExample.LineWithDoubledRationals) (T1Space TopologyByExample.LineWithDoubledRationals) h6 h13
-  have h14 : (T1Space TopologyByExample.LineWithDoubledRationals) → (T0Space TopologyByExample.LineWithDoubledRationals) := by
-    clear * -
-    let X : Type _ := TopologyByExample.LineWithDoubledRationals
-    intro h1
-    let : T1Space TopologyByExample.LineWithDoubledRationals := h1
-    exact («conditional_rule.t1-implies-t0» (X := X) : T0Space TopologyByExample.LineWithDoubledRationals)
-  have h4 : T0Space TopologyByExample.LineWithDoubledRationals := propLogic1 (T0Space TopologyByExample.LineWithDoubledRationals) (T1Space TopologyByExample.LineWithDoubledRationals) h5 h14
-  have h19 : (TopologyByExample.LocalModels.Charts TopologyByExample.LineWithDoubledRationals (Set.Ici (0 : ℝ))) → (TopologyByExample.LocalModels.Fixed true TopologyByExample.LineWithDoubledRationals) := by
-    clear * -
-    let X : Type _ := TopologyByExample.LineWithDoubledRationals
-    intro h1
-    exact («conditional_rule.locally-half-line-implies-locally-n-euclidean-half-space» (X := X) (h1 := h1) : TopologyByExample.LocalModels.Fixed true TopologyByExample.LineWithDoubledRationals)
-  have h18 : TopologyByExample.LocalModels.Fixed true TopologyByExample.LineWithDoubledRationals := propLogic5 (TopologyByExample.LocalModels.Charts TopologyByExample.LineWithDoubledRationals (Set.Ici (0 : ℝ))) (TopologyByExample.LocalModels.Fixed true TopologyByExample.LineWithDoubledRationals) h8 h19
-  have h20 : ¬(T2Space TopologyByExample.LineWithDoubledRationals) := TopologyByExample.LineWithDoubledRationals.not_t2Space
-  have h21 : (TopologyByExample.LocalModels.Fixed true TopologyByExample.LineWithDoubledRationals) → (TopologyByExample.CoverGames.Wins .point .one .current TopologyByExample.LineWithDoubledRationals) → (T2Space TopologyByExample.LineWithDoubledRationals) := by
-    clear * -
-    let X : Type _ := TopologyByExample.LineWithDoubledRationals
-    intro h1 h2
-    exact («conditional_rule.locally-n-euclidean-half-space-markov-rothberger-implies-t2» (X := X) (h1 := h1) (h2 := h2) : T2Space TopologyByExample.LineWithDoubledRationals)
-  have h17 : ¬(TopologyByExample.CoverGames.Wins .point .one .current TopologyByExample.LineWithDoubledRationals) := propLogic12 (TopologyByExample.LocalModels.Fixed true TopologyByExample.LineWithDoubledRationals) (TopologyByExample.CoverGames.Wins .point .one .current TopologyByExample.LineWithDoubledRationals) (T2Space TopologyByExample.LineWithDoubledRationals) h18 h20 h21
-  have h22 : (Countable TopologyByExample.LineWithDoubledRationals) → (TopologyByExample.CoverGames.Wins .point .one .current TopologyByExample.LineWithDoubledRationals) := by
-    clear * -
-    let X : Type _ := TopologyByExample.LineWithDoubledRationals
-    intro h1
-    let : Countable TopologyByExample.LineWithDoubledRationals := h1
-    exact («conditional_rule.countable-implies-markov-rothberger» (X := X) : TopologyByExample.CoverGames.Wins .point .one .current TopologyByExample.LineWithDoubledRationals)
-  have h16 : ¬(Countable TopologyByExample.LineWithDoubledRationals) := propLogic4 (Countable TopologyByExample.LineWithDoubledRationals) (TopologyByExample.CoverGames.Wins .point .one .current TopologyByExample.LineWithDoubledRationals) h17 h22
-  have h23 : (Cardinal.mk TopologyByExample.LineWithDoubledRationals < Cardinal.continuum) → (Countable TopologyByExample.LineWithDoubledRationals) := by
-    clear * - branchAxiom1
-    let a1 : Cardinal.continuum.{0} = Cardinal.aleph 1 := branchAxiom1
-    let X : Type _ := TopologyByExample.LineWithDoubledRationals
-    intro h1
-    exact («conditional_rule.ch-cardinality-less-than-c-implies-countable» (a1 := a1) (X := X) (h1 := h1) : Countable TopologyByExample.LineWithDoubledRationals)
-  have h15 : ¬(Cardinal.mk TopologyByExample.LineWithDoubledRationals < Cardinal.continuum) := propLogic4 (Cardinal.mk TopologyByExample.LineWithDoubledRationals < Cardinal.continuum) (Countable TopologyByExample.LineWithDoubledRationals) h16 h23
-  have h24 : (SecondCountableTopology TopologyByExample.LineWithDoubledRationals) → (T0Space TopologyByExample.LineWithDoubledRationals) → (¬(Cardinal.mk TopologyByExample.LineWithDoubledRationals < Cardinal.continuum)) → (Cardinal.mk TopologyByExample.LineWithDoubledRationals = Cardinal.continuum) := by
-    clear * -
-    let X : Type _ := TopologyByExample.LineWithDoubledRationals
-    intro h1 h2 h3
-    let : SecondCountableTopology TopologyByExample.LineWithDoubledRationals := h1
-    let : T0Space TopologyByExample.LineWithDoubledRationals := h2
-    exact («conditional_rule.second-countable-t0-not-smaller-than-continuum-implies-cardinality-c» (X := X) (h3 := h3) : Cardinal.mk TopologyByExample.LineWithDoubledRationals = Cardinal.continuum)
-  have h2 : Cardinal.mk TopologyByExample.LineWithDoubledRationals = Cardinal.continuum := propLogic6 (Cardinal.mk TopologyByExample.LineWithDoubledRationals = Cardinal.continuum) (Cardinal.mk TopologyByExample.LineWithDoubledRationals < Cardinal.continuum) (SecondCountableTopology TopologyByExample.LineWithDoubledRationals) (T0Space TopologyByExample.LineWithDoubledRationals) h3 h4 h15 h24
-  have h25 : (Cardinal.mk TopologyByExample.LineWithDoubledRationals = Cardinal.continuum) → (Cardinal.mk TopologyByExample.LineWithDoubledRationals = Cardinal.aleph 1) := by
+  have h2 : Cardinal.mk TopologyByExample.LineWithDoubledRationals = Cardinal.continuum := TopologyByExample.Cardinals.Standard.mk_doubledRationals
+  have h3 : (Cardinal.mk TopologyByExample.LineWithDoubledRationals = Cardinal.continuum) → (Cardinal.mk TopologyByExample.LineWithDoubledRationals = Cardinal.aleph 1) := by
     clear * - branchAxiom1
     let a1 : Cardinal.continuum.{0} = Cardinal.aleph 1 := branchAxiom1
     let X : Type _ := TopologyByExample.LineWithDoubledRationals
     intro h1
     exact («conditional_rule.ch-cardinality-c-implies-cardinality-aleph-one» (a1 := a1) (X := X) (h1 := h1) : Cardinal.mk TopologyByExample.LineWithDoubledRationals = Cardinal.aleph 1)
-  have h1 : Cardinal.mk TopologyByExample.LineWithDoubledRationals = Cardinal.aleph 1 := propLogic1 (Cardinal.mk TopologyByExample.LineWithDoubledRationals = Cardinal.aleph 1) (Cardinal.mk TopologyByExample.LineWithDoubledRationals = Cardinal.continuum) h2 h25
+  have h1 : Cardinal.mk TopologyByExample.LineWithDoubledRationals = Cardinal.aleph 1 := propLogic1 (Cardinal.mk TopologyByExample.LineWithDoubledRationals = Cardinal.aleph 1) (Cardinal.mk TopologyByExample.LineWithDoubledRationals = Cardinal.continuum) h2 h3
   exact h1
 
 set_option maxHeartbeats 800000 in
@@ -24180,76 +24145,20 @@ set_option linter.unusedTactic false in
 -- Derived case of line-with-doubled-rationals/cardinality-aleph-one under ~ch: false
 example (branchAxiom1 : ¬(Cardinal.continuum.{0} = Cardinal.aleph 1)) : ¬(Cardinal.mk TopologyByExample.LineWithDoubledRationals = Cardinal.aleph 1) := by
   classical
-  have h8 : TopologyByExample.LocalModels.Charts TopologyByExample.LineWithDoubledRationals ℝ := TopologyByExample.LineWithDoubledRationals.charts
-  have h9 : (TopologyByExample.LocalModels.Charts TopologyByExample.LineWithDoubledRationals ℝ) → (TopologyByExample.LocalModels.Charts TopologyByExample.LineWithDoubledRationals (Set.Ici (0 : ℝ))) := by
+  have h3 : Cardinal.mk TopologyByExample.LineWithDoubledRationals = Cardinal.continuum := TopologyByExample.Cardinals.Standard.mk_doubledRationals
+  have h4 : (Cardinal.mk TopologyByExample.LineWithDoubledRationals = Cardinal.continuum) → (¬(Cardinal.mk TopologyByExample.LineWithDoubledRationals < Cardinal.continuum)) := by
     clear * -
     let X : Type _ := TopologyByExample.LineWithDoubledRationals
     intro h1
-    exact («conditional_rule.locally-one-euclidean-implies-locally-half-line» (X := X) (h1 := h1) : TopologyByExample.LocalModels.Charts TopologyByExample.LineWithDoubledRationals (Set.Ici (0 : ℝ)))
-  have h7 : TopologyByExample.LocalModels.Charts TopologyByExample.LineWithDoubledRationals (Set.Ici (0 : ℝ)) := propLogic1 (TopologyByExample.LocalModels.Charts TopologyByExample.LineWithDoubledRationals (Set.Ici (0 : ℝ))) (TopologyByExample.LocalModels.Charts TopologyByExample.LineWithDoubledRationals ℝ) h8 h9
-  have h10 : (TopologyByExample.LocalModels.Charts TopologyByExample.LineWithDoubledRationals (Set.Ici (0 : ℝ))) → (TopologyByExample.LocallyOrderableSpace TopologyByExample.LineWithDoubledRationals) := by
-    clear * -
-    let X : Type _ := TopologyByExample.LineWithDoubledRationals
-    intro h1
-    exact («conditional_rule.locally-half-line-implies-locally-orderable» (X := X) (h1 := h1) : TopologyByExample.LocallyOrderableSpace TopologyByExample.LineWithDoubledRationals)
-  have h6 : TopologyByExample.LocallyOrderableSpace TopologyByExample.LineWithDoubledRationals := propLogic5 (TopologyByExample.LocalModels.Charts TopologyByExample.LineWithDoubledRationals (Set.Ici (0 : ℝ))) (TopologyByExample.LocallyOrderableSpace TopologyByExample.LineWithDoubledRationals) h7 h10
-  have h11 : (TopologyByExample.LocallyOrderableSpace TopologyByExample.LineWithDoubledRationals) → (TopologyByExample.LocallyHausdorffSpace TopologyByExample.LineWithDoubledRationals) := by
-    clear * -
-    let X : Type _ := TopologyByExample.LineWithDoubledRationals
-    intro h1
-    let : TopologyByExample.LocallyOrderableSpace TopologyByExample.LineWithDoubledRationals := h1
-    exact («conditional_rule.locally-orderable-implies-locally-hausdorff» (X := X) : TopologyByExample.LocallyHausdorffSpace TopologyByExample.LineWithDoubledRationals)
-  have h5 : TopologyByExample.LocallyHausdorffSpace TopologyByExample.LineWithDoubledRationals := propLogic1 (TopologyByExample.LocallyHausdorffSpace TopologyByExample.LineWithDoubledRationals) (TopologyByExample.LocallyOrderableSpace TopologyByExample.LineWithDoubledRationals) h6 h11
-  have h13 : (TopologyByExample.LocalModels.Charts TopologyByExample.LineWithDoubledRationals (Set.Ici (0 : ℝ))) → (LocallyPathConnectedSpace TopologyByExample.LineWithDoubledRationals) := by
-    clear * -
-    let X : Type _ := TopologyByExample.LineWithDoubledRationals
-    intro h1
-    exact («conditional_rule.locally-half-line-implies-locally-path-connected» (X := X) (h1 := h1) : LocallyPathConnectedSpace TopologyByExample.LineWithDoubledRationals)
-  have h12 : LocallyPathConnectedSpace TopologyByExample.LineWithDoubledRationals := propLogic5 (TopologyByExample.LocalModels.Charts TopologyByExample.LineWithDoubledRationals (Set.Ici (0 : ℝ))) (LocallyPathConnectedSpace TopologyByExample.LineWithDoubledRationals) h7 h13
-  have h14 : (TopologyByExample.LocallyHausdorffSpace TopologyByExample.LineWithDoubledRationals) → (LocallyPathConnectedSpace TopologyByExample.LineWithDoubledRationals) → (TopologyByExample.EmbeddedArcs.Local TopologyByExample.LineWithDoubledRationals) := by
-    clear * -
-    let X : Type _ := TopologyByExample.LineWithDoubledRationals
-    intro h1 h2
-    let : TopologyByExample.LocallyHausdorffSpace TopologyByExample.LineWithDoubledRationals := h1
-    let : LocallyPathConnectedSpace TopologyByExample.LineWithDoubledRationals := h2
-    exact («conditional_rule.locally-hausdorff-locally-path-connected-implies-locally-embedded-arc-connected» (X := X) : TopologyByExample.EmbeddedArcs.Local TopologyByExample.LineWithDoubledRationals)
-  have h4 : TopologyByExample.EmbeddedArcs.Local TopologyByExample.LineWithDoubledRationals := propLogic15 (TopologyByExample.EmbeddedArcs.Local TopologyByExample.LineWithDoubledRationals) (TopologyByExample.LocallyHausdorffSpace TopologyByExample.LineWithDoubledRationals) (LocallyPathConnectedSpace TopologyByExample.LineWithDoubledRationals) h5 h12 h14
-  have h15 : (TopologyByExample.EmbeddedArcs.Local TopologyByExample.LineWithDoubledRationals) → (TopologyByExample.LocallyArcConnectedSpace TopologyByExample.LineWithDoubledRationals) := by
-    clear * -
-    let X : Type _ := TopologyByExample.LineWithDoubledRationals
-    intro h1
-    let : TopologyByExample.EmbeddedArcs.Local TopologyByExample.LineWithDoubledRationals := h1
-    exact («conditional_rule.locally-embedded-arc-connected-implies-locally-arc-connected» (X := X) : TopologyByExample.LocallyArcConnectedSpace TopologyByExample.LineWithDoubledRationals)
-  have h3 : TopologyByExample.LocallyArcConnectedSpace TopologyByExample.LineWithDoubledRationals := propLogic1 (TopologyByExample.LocallyArcConnectedSpace TopologyByExample.LineWithDoubledRationals) (TopologyByExample.EmbeddedArcs.Local TopologyByExample.LineWithDoubledRationals) h4 h15
-  have h18 : ¬(T2Space TopologyByExample.LineWithDoubledRationals) := TopologyByExample.LineWithDoubledRationals.not_t2Space
-  have h19 : (TopologicalSpace.MetrizableSpace TopologyByExample.LineWithDoubledRationals) → (T2Space TopologyByExample.LineWithDoubledRationals) := by
-    clear * -
-    let X : Type _ := TopologyByExample.LineWithDoubledRationals
-    intro h1
-    let : TopologicalSpace.MetrizableSpace TopologyByExample.LineWithDoubledRationals := h1
-    exact («conditional_rule.metrizable-implies-t2» (X := X) : T2Space TopologyByExample.LineWithDoubledRationals)
-  have h17 : ¬(TopologicalSpace.MetrizableSpace TopologyByExample.LineWithDoubledRationals) := propLogic4 (TopologicalSpace.MetrizableSpace TopologyByExample.LineWithDoubledRationals) (T2Space TopologyByExample.LineWithDoubledRationals) h18 h19
-  have h20 : (DiscreteTopology TopologyByExample.LineWithDoubledRationals) → (TopologicalSpace.MetrizableSpace TopologyByExample.LineWithDoubledRationals) := by
-    clear * -
-    let X : Type _ := TopologyByExample.LineWithDoubledRationals
-    intro h1
-    let : DiscreteTopology TopologyByExample.LineWithDoubledRationals := h1
-    exact («conditional_rule.discrete-implies-metrizable» (X := X) : TopologicalSpace.MetrizableSpace TopologyByExample.LineWithDoubledRationals)
-  have h16 : ¬(DiscreteTopology TopologyByExample.LineWithDoubledRationals) := propLogic4 (DiscreteTopology TopologyByExample.LineWithDoubledRationals) (TopologicalSpace.MetrizableSpace TopologyByExample.LineWithDoubledRationals) h17 h20
-  have h21 : (TopologyByExample.LocallyArcConnectedSpace TopologyByExample.LineWithDoubledRationals) → (Cardinal.mk TopologyByExample.LineWithDoubledRationals < Cardinal.continuum) → (DiscreteTopology TopologyByExample.LineWithDoubledRationals) := by
-    clear * -
-    let X : Type _ := TopologyByExample.LineWithDoubledRationals
-    intro h1 h2
-    let : TopologyByExample.LocallyArcConnectedSpace TopologyByExample.LineWithDoubledRationals := h1
-    exact («conditional_rule.locally-arc-connected-less-than-continuum-implies-discrete» (X := X) (h2 := h2) : DiscreteTopology TopologyByExample.LineWithDoubledRationals)
-  have h2 : ¬(Cardinal.mk TopologyByExample.LineWithDoubledRationals < Cardinal.continuum) := propLogic24 (Cardinal.mk TopologyByExample.LineWithDoubledRationals < Cardinal.continuum) (DiscreteTopology TopologyByExample.LineWithDoubledRationals) (TopologyByExample.LocallyArcConnectedSpace TopologyByExample.LineWithDoubledRationals) h3 h16 h21
-  have h22 : (Cardinal.mk TopologyByExample.LineWithDoubledRationals = Cardinal.aleph 1) → (Cardinal.mk TopologyByExample.LineWithDoubledRationals < Cardinal.continuum) := by
+    exact («conditional_rule.cardinality-c-implies-not-cardinality-less-than-c» (X := X) (h1 := h1) : ¬(Cardinal.mk TopologyByExample.LineWithDoubledRationals < Cardinal.continuum))
+  have h2 : ¬(Cardinal.mk TopologyByExample.LineWithDoubledRationals < Cardinal.continuum) := propLogic2 (Cardinal.mk TopologyByExample.LineWithDoubledRationals = Cardinal.continuum) (Cardinal.mk TopologyByExample.LineWithDoubledRationals < Cardinal.continuum) h3 h4
+  have h5 : (Cardinal.mk TopologyByExample.LineWithDoubledRationals = Cardinal.aleph 1) → (Cardinal.mk TopologyByExample.LineWithDoubledRationals < Cardinal.continuum) := by
     clear * - branchAxiom1
     let a1 : ¬(Cardinal.continuum.{0} = Cardinal.aleph 1) := branchAxiom1
     let X : Type _ := TopologyByExample.LineWithDoubledRationals
     intro h1
     exact («conditional_rule.not-ch-cardinality-aleph-one-implies-cardinality-less-than-c» (a1 := a1) (X := X) (h1 := h1) : Cardinal.mk TopologyByExample.LineWithDoubledRationals < Cardinal.continuum)
-  have h1 : ¬(Cardinal.mk TopologyByExample.LineWithDoubledRationals = Cardinal.aleph 1) := propLogic4 (Cardinal.mk TopologyByExample.LineWithDoubledRationals = Cardinal.aleph 1) (Cardinal.mk TopologyByExample.LineWithDoubledRationals < Cardinal.continuum) h2 h22
+  have h1 : ¬(Cardinal.mk TopologyByExample.LineWithDoubledRationals = Cardinal.aleph 1) := propLogic4 (Cardinal.mk TopologyByExample.LineWithDoubledRationals = Cardinal.aleph 1) (Cardinal.mk TopologyByExample.LineWithDoubledRationals < Cardinal.continuum) h2 h5
   exact h1
 
 set_option maxHeartbeats 800000 in
@@ -28857,6 +28766,44 @@ example (branchAxiom1 : ¬(Cardinal.continuum.{0} = Cardinal.aleph 1)) : ¬(Card
     intro h1
     exact («conditional_rule.not-ch-cardinality-aleph-one-implies-cardinality-less-than-c» (a1 := a1) (X := X) (h1 := h1) : Cardinal.mk TopologyByExample.RationalExtensionPlane < Cardinal.continuum)
   have h1 : ¬(Cardinal.mk TopologyByExample.RationalExtensionPlane = Cardinal.aleph 1) := propLogic4 (Cardinal.mk TopologyByExample.RationalExtensionPlane = Cardinal.aleph 1) (Cardinal.mk TopologyByExample.RationalExtensionPlane < Cardinal.continuum) h2 h5
+  exact h1
+
+set_option maxHeartbeats 800000 in
+-- Reconstructing deep conditional proof trees needs extra elaboration steps.
+set_option linter.unusedTactic false in
+-- Derived case of rational-k-topology/cardinality-aleph-one under ch: true
+example (branchAxiom1 : Cardinal.continuum.{0} = Cardinal.aleph 1) : Cardinal.mk TopologyByExample.RationalKTopology = Cardinal.aleph 1 := by
+  classical
+  have h2 : Cardinal.mk TopologyByExample.RationalKTopology = Cardinal.continuum := TopologyByExample.Cardinals.Standard.mk_rationalK
+  have h3 : (Cardinal.mk TopologyByExample.RationalKTopology = Cardinal.continuum) → (Cardinal.mk TopologyByExample.RationalKTopology = Cardinal.aleph 1) := by
+    clear * - branchAxiom1
+    let a1 : Cardinal.continuum.{0} = Cardinal.aleph 1 := branchAxiom1
+    let X : Type _ := TopologyByExample.RationalKTopology
+    intro h1
+    exact («conditional_rule.ch-cardinality-c-implies-cardinality-aleph-one» (a1 := a1) (X := X) (h1 := h1) : Cardinal.mk TopologyByExample.RationalKTopology = Cardinal.aleph 1)
+  have h1 : Cardinal.mk TopologyByExample.RationalKTopology = Cardinal.aleph 1 := propLogic1 (Cardinal.mk TopologyByExample.RationalKTopology = Cardinal.aleph 1) (Cardinal.mk TopologyByExample.RationalKTopology = Cardinal.continuum) h2 h3
+  exact h1
+
+set_option maxHeartbeats 800000 in
+-- Reconstructing deep conditional proof trees needs extra elaboration steps.
+set_option linter.unusedTactic false in
+-- Derived case of rational-k-topology/cardinality-aleph-one under ~ch: false
+example (branchAxiom1 : ¬(Cardinal.continuum.{0} = Cardinal.aleph 1)) : ¬(Cardinal.mk TopologyByExample.RationalKTopology = Cardinal.aleph 1) := by
+  classical
+  have h3 : Cardinal.mk TopologyByExample.RationalKTopology = Cardinal.continuum := TopologyByExample.Cardinals.Standard.mk_rationalK
+  have h4 : (Cardinal.mk TopologyByExample.RationalKTopology = Cardinal.continuum) → (¬(Cardinal.mk TopologyByExample.RationalKTopology < Cardinal.continuum)) := by
+    clear * -
+    let X : Type _ := TopologyByExample.RationalKTopology
+    intro h1
+    exact («conditional_rule.cardinality-c-implies-not-cardinality-less-than-c» (X := X) (h1 := h1) : ¬(Cardinal.mk TopologyByExample.RationalKTopology < Cardinal.continuum))
+  have h2 : ¬(Cardinal.mk TopologyByExample.RationalKTopology < Cardinal.continuum) := propLogic2 (Cardinal.mk TopologyByExample.RationalKTopology = Cardinal.continuum) (Cardinal.mk TopologyByExample.RationalKTopology < Cardinal.continuum) h3 h4
+  have h5 : (Cardinal.mk TopologyByExample.RationalKTopology = Cardinal.aleph 1) → (Cardinal.mk TopologyByExample.RationalKTopology < Cardinal.continuum) := by
+    clear * - branchAxiom1
+    let a1 : ¬(Cardinal.continuum.{0} = Cardinal.aleph 1) := branchAxiom1
+    let X : Type _ := TopologyByExample.RationalKTopology
+    intro h1
+    exact («conditional_rule.not-ch-cardinality-aleph-one-implies-cardinality-less-than-c» (a1 := a1) (X := X) (h1 := h1) : Cardinal.mk TopologyByExample.RationalKTopology < Cardinal.continuum)
+  have h1 : ¬(Cardinal.mk TopologyByExample.RationalKTopology = Cardinal.aleph 1) := propLogic4 (Cardinal.mk TopologyByExample.RationalKTopology = Cardinal.aleph 1) (Cardinal.mk TopologyByExample.RationalKTopology < Cardinal.continuum) h2 h5
   exact h1
 
 set_option maxHeartbeats 800000 in
@@ -34643,6 +34590,44 @@ example (branchAxiom1 : ¬(Cardinal.continuum.{0} = Cardinal.aleph 1)) : ¬(Card
     intro h1
     exact («conditional_rule.not-ch-cardinality-aleph-one-implies-cardinality-less-than-c» (a1 := a1) (X := X) (h1 := h1) : Cardinal.mk TopologyByExample.SimplifiedArensSquare < Cardinal.continuum)
   have h1 : ¬(Cardinal.mk TopologyByExample.SimplifiedArensSquare = Cardinal.aleph 1) := propLogic4 (Cardinal.mk TopologyByExample.SimplifiedArensSquare = Cardinal.aleph 1) (Cardinal.mk TopologyByExample.SimplifiedArensSquare < Cardinal.continuum) h2 h10
+  exact h1
+
+set_option maxHeartbeats 800000 in
+-- Reconstructing deep conditional proof trees needs extra elaboration steps.
+set_option linter.unusedTactic false in
+-- Derived case of smyth-powerdomain-rationals/cardinality-aleph-one under ch: true
+example (branchAxiom1 : Cardinal.continuum.{0} = Cardinal.aleph 1) : Cardinal.mk (TopologyByExample.SmythPowerdomain ℚ) = Cardinal.aleph 1 := by
+  classical
+  have h2 : Cardinal.mk (TopologyByExample.SmythPowerdomain ℚ) = Cardinal.continuum := TopologyByExample.Cardinals.Standard.mk_smythRat
+  have h3 : (Cardinal.mk (TopologyByExample.SmythPowerdomain ℚ) = Cardinal.continuum) → (Cardinal.mk (TopologyByExample.SmythPowerdomain ℚ) = Cardinal.aleph 1) := by
+    clear * - branchAxiom1
+    let a1 : Cardinal.continuum.{0} = Cardinal.aleph 1 := branchAxiom1
+    let X : Type _ := TopologyByExample.SmythPowerdomain ℚ
+    intro h1
+    exact («conditional_rule.ch-cardinality-c-implies-cardinality-aleph-one» (a1 := a1) (X := X) (h1 := h1) : Cardinal.mk (TopologyByExample.SmythPowerdomain ℚ) = Cardinal.aleph 1)
+  have h1 : Cardinal.mk (TopologyByExample.SmythPowerdomain ℚ) = Cardinal.aleph 1 := propLogic1 (Cardinal.mk (TopologyByExample.SmythPowerdomain ℚ) = Cardinal.aleph 1) (Cardinal.mk (TopologyByExample.SmythPowerdomain ℚ) = Cardinal.continuum) h2 h3
+  exact h1
+
+set_option maxHeartbeats 800000 in
+-- Reconstructing deep conditional proof trees needs extra elaboration steps.
+set_option linter.unusedTactic false in
+-- Derived case of smyth-powerdomain-rationals/cardinality-aleph-one under ~ch: false
+example (branchAxiom1 : ¬(Cardinal.continuum.{0} = Cardinal.aleph 1)) : ¬(Cardinal.mk (TopologyByExample.SmythPowerdomain ℚ) = Cardinal.aleph 1) := by
+  classical
+  have h3 : Cardinal.mk (TopologyByExample.SmythPowerdomain ℚ) = Cardinal.continuum := TopologyByExample.Cardinals.Standard.mk_smythRat
+  have h4 : (Cardinal.mk (TopologyByExample.SmythPowerdomain ℚ) = Cardinal.continuum) → (¬(Cardinal.mk (TopologyByExample.SmythPowerdomain ℚ) < Cardinal.continuum)) := by
+    clear * -
+    let X : Type _ := TopologyByExample.SmythPowerdomain ℚ
+    intro h1
+    exact («conditional_rule.cardinality-c-implies-not-cardinality-less-than-c» (X := X) (h1 := h1) : ¬(Cardinal.mk (TopologyByExample.SmythPowerdomain ℚ) < Cardinal.continuum))
+  have h2 : ¬(Cardinal.mk (TopologyByExample.SmythPowerdomain ℚ) < Cardinal.continuum) := propLogic2 (Cardinal.mk (TopologyByExample.SmythPowerdomain ℚ) = Cardinal.continuum) (Cardinal.mk (TopologyByExample.SmythPowerdomain ℚ) < Cardinal.continuum) h3 h4
+  have h5 : (Cardinal.mk (TopologyByExample.SmythPowerdomain ℚ) = Cardinal.aleph 1) → (Cardinal.mk (TopologyByExample.SmythPowerdomain ℚ) < Cardinal.continuum) := by
+    clear * - branchAxiom1
+    let a1 : ¬(Cardinal.continuum.{0} = Cardinal.aleph 1) := branchAxiom1
+    let X : Type _ := TopologyByExample.SmythPowerdomain ℚ
+    intro h1
+    exact («conditional_rule.not-ch-cardinality-aleph-one-implies-cardinality-less-than-c» (a1 := a1) (X := X) (h1 := h1) : Cardinal.mk (TopologyByExample.SmythPowerdomain ℚ) < Cardinal.continuum)
+  have h1 : ¬(Cardinal.mk (TopologyByExample.SmythPowerdomain ℚ) = Cardinal.aleph 1) := propLogic4 (Cardinal.mk (TopologyByExample.SmythPowerdomain ℚ) = Cardinal.aleph 1) (Cardinal.mk (TopologyByExample.SmythPowerdomain ℚ) < Cardinal.continuum) h2 h5
   exact h1
 
 set_option maxHeartbeats 800000 in

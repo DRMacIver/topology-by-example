@@ -93,6 +93,9 @@ theorem real_pseudocharacter : pseudocharacter ContinuumSequentialFan = ℵ₀ :
 
 theorem real_tightness : tightness ContinuumSequentialFan ≤ ℵ₀ := real.tightness_bound
 
+/-- The continuum fan has the Hausdorff separation of the spoke construction. -/
+instance : T2Space CoreProductTransfers.ContinuumSequentialFan := seq.t2
+
 theorem seq_character : character CoreProductTransfers.ContinuumSequentialFan = dominatingReal :=
   seq.character_eq (mk_nat.trans_le aleph0_le_continuum)
 

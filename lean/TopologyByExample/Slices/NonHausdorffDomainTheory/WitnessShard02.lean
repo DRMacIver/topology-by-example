@@ -4407,7 +4407,7 @@ private theorem factLOCD5JQGQPGQ : ¬(AlexandrovDiscrete (spJW5ZAZ6BE7R2)) :=
 private theorem factNWBOBXMPR5SI : Countable (TopologyByExample.CofinitePoint TopologyByExample.CountableCoreExample.Point) :=
   propLogicKYWSBY647C7G _ _ Shared00.factF47ZORDBEGF6 («conditional_rule.cofinite-point-countable» (X := (TopologyByExample.CountableCoreExample.Point)))
 private theorem fact6KM3ITW6CWP5 : ¬(TopologyByExample.ScottTopologySpace (TopologyByExample.CofinitePoint TopologyByExample.CountableCoreExample.Point)) :=
-  propLogicMRIYWJYDYRXC _ _ _ _ factNWBOBXMPR5SI Shared00.factICZWEKOJCG3K Shared00.factHHEU3SVGFQ5O (fun _ _ _ ↦ «conditional_rule.countable-core-compact-scott-implies-locally-compact» (X := (TopologyByExample.CofinitePoint TopologyByExample.CountableCoreExample.Point)))
+  propLogicEE4JCWCB7VBZ _ _ _ _ factNWBOBXMPR5SI Shared00.factICZWEKOJCG3K Shared00.factOL5NZO2IJWHW (fun _ _ _ ↦ «conditional_rule.countable-core-compact-scott-implies-second-countable» (X := (TopologyByExample.CofinitePoint TopologyByExample.CountableCoreExample.Point)))
 private theorem factQITLIKBWXSNB : ¬(TopologyByExample.ScottTopologySpace (spJW5ZAZ6BE7R2)) :=
   propLogic6X4LPGK4BAIJ _ _ _ fact6KM3ITW6CWP5 («conditional_rule.sum-scott» (X := (TopologyByExample.CofinitePoint TopologyByExample.CountableCoreExample.Point)) (Y := (TopologyByExample.Pseudocircle)))
 private theorem fact663XGMPR6GN6 : ¬(PrespectralSpace (TopologyByExample.CofinitePoint TopologyByExample.CountableCoreExample.Point)) :=
@@ -4434,14 +4434,16 @@ private theorem factRWKSDDU3W7JJ : ¬(TopologicalSpace.NoetherianSpace (Topology
   propLogic65OWCPMFE6TS _ _ Shared00.fact5WMH3KHI7MUR («conditional_rule.cofinite-point-noetherian» (X := (TopologyByExample.CountableCoreExample.Point)))
 private theorem factXZHL65X4VL7B : ¬(TopologicalSpace.NoetherianSpace (spJW5ZAZ6BE7R2)) :=
   propLogic6X4LPGK4BAIJ _ _ _ factRWKSDDU3W7JJ («conditional_rule.sum-noetherian» (X := (TopologyByExample.CofinitePoint TopologyByExample.CountableCoreExample.Point)) (Y := (TopologyByExample.Pseudocircle)))
-private theorem fact4HATSQA7VBT2 : ¬(TotallySeparatedSpace (TopologyByExample.CofinitePoint TopologyByExample.CountableCoreExample.Point)) :=
-  propLogicBTI3WTX5LYSO _ _ Shared00.factY5H3ARUUFUCB (fun _ ↦ «conditional_rule.totally-separated-implies-t2» (X := (TopologyByExample.CofinitePoint TopologyByExample.CountableCoreExample.Point)))
+private theorem factXRTYDRYTW4H5 : PreconnectedSpace (TopologyByExample.CofinitePoint TopologyByExample.CountableCoreExample.Point) :=
+  propLogic67XSLXA7E6PV _ _ _ _ _ Shared00.factN5AON7R6MPFH Shared00.factJX76LUOQU4RI («conditional_rule.cofinite-point-connected» (X := (TopologyByExample.CountableCoreExample.Point)))
+private theorem factFXO4PNVJZABC : ¬(IndiscreteTopology (TopologyByExample.CofinitePoint TopologyByExample.CountableCoreExample.Point)) :=
+  propLogicHSOW4744KAQM _ _ Shared00.factOL5NZO2IJWHW (fun _ ↦ «conditional_rule.indiscrete-implies-second-countable» (X := (TopologyByExample.CofinitePoint TopologyByExample.CountableCoreExample.Point)))
 private theorem factV3DT5NS33RWO : ¬(ZeroDimensionalSpace (TopologyByExample.CofinitePoint TopologyByExample.CountableCoreExample.Point)) :=
-  propLogicCEAWPNL42FWE _ _ _ Shared00.factIPW3SVMLMY6Q fact4HATSQA7VBT2 (fun _ _ ↦ «conditional_rule.zero-dimensional-t0-implies-totally-separated» (X := (TopologyByExample.CofinitePoint TopologyByExample.CountableCoreExample.Point)))
+  propLogic35ABAMOZBBM3 _ _ _ factXRTYDRYTW4H5 factFXO4PNVJZABC (fun _ _ ↦ «conditional_rule.connected-zero-dimensional-implies-indiscrete» (X := (TopologyByExample.CofinitePoint TopologyByExample.CountableCoreExample.Point)))
 private theorem factWCOJI652EVFD : ¬(ZeroDimensionalSpace (spJW5ZAZ6BE7R2)) :=
   propLogic6X4LPGK4BAIJ _ _ _ factV3DT5NS33RWO («conditional_rule.sum-zero-dimensional» (X := (TopologyByExample.CofinitePoint TopologyByExample.CountableCoreExample.Point)) (Y := (TopologyByExample.Pseudocircle)))
 private theorem factP6ZHEUKUQ5ZF : ¬(Finite (TopologyByExample.CofinitePoint TopologyByExample.CountableCoreExample.Point)) :=
-  propLogic65OWCPMFE6TS _ _ Shared00.fact3MZATBUIDRXR («conditional_rule.cofinite-point-finite» (X := (TopologyByExample.CountableCoreExample.Point)))
+  propLogicHSOW4744KAQM _ _ Shared00.factOL5NZO2IJWHW (fun _ ↦ «conditional_rule.finite-implies-second-countable» (X := (TopologyByExample.CofinitePoint TopologyByExample.CountableCoreExample.Point)))
 private theorem factJ3TAEGKV6BLF : ¬(Finite (spJW5ZAZ6BE7R2)) :=
   propLogic6X4LPGK4BAIJ _ _ _ factP6ZHEUKUQ5ZF («conditional_rule.sum-finite» (X := (TopologyByExample.CofinitePoint TopologyByExample.CountableCoreExample.Point)) (Y := (TopologyByExample.Pseudocircle)))
 private theorem factVLATG2MP6ABG : Countable (spJW5ZAZ6BE7R2) :=

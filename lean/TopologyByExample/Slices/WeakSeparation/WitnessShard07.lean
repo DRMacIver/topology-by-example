@@ -611,8 +611,9 @@ private theorem factN6YDTLFOMV2O : TopologyByExample.KCSpace (spB2UVVJ2KYKI4) :=
   propLogicEZ2KJRZJYXM4 _ _ _ Shared00.factODCF73VOTHS3 Shared00.factWJPGPM6HKYUS («conditional_rule.sum-kc-space» (X := (TopologyByExample.OrdinalFan)) (Y := (TopologyByExample.TightNovak.Space)))
 private theorem factEUEH5GAVQZ7S : TopologyByExample.KCSquare (spB2UVVJ2KYKI4) :=
   propLogicEZ2KJRZJYXM4 _ _ _ Shared00.fact3G7TWKCXWRM5 Shared00.factZCLDBZBPHG5J («conditional_rule.sum-kc-square» (X := (TopologyByExample.OrdinalFan)) (Y := (TopologyByExample.TightNovak.Space)))
+private theorem factILLEOBLBR47C : ¬(T2Space TopologyByExample.OrdinalFan) := TopologyByExample.OrdinalFan.not_t2Space
 private theorem fact3AYVSO7WEZWR : ¬(T2Space (spB2UVVJ2KYKI4)) :=
-  propLogic6X4LPGK4BAIJ _ _ _ Shared00.factILLEOBLBR47C («conditional_rule.sum-t2» (X := (TopologyByExample.OrdinalFan)) (Y := (TopologyByExample.TightNovak.Space)))
+  propLogic6X4LPGK4BAIJ _ _ _ factILLEOBLBR47C («conditional_rule.sum-t2» (X := (TopologyByExample.OrdinalFan)) (Y := (TopologyByExample.TightNovak.Space)))
 private theorem factNKJFLXNGMEBL : ¬(CompactSpace (spB2UVVJ2KYKI4)) :=
   propLogic6X4LPGK4BAIJ _ _ _ Shared00.factETJRB76AHZ7C («conditional_rule.sum-compact» (X := (TopologyByExample.OrdinalFan)) (Y := (TopologyByExample.TightNovak.Space)))
 private theorem factKGDRCSGUNUL2 : CountablyCompactSpace (spB2UVVJ2KYKI4) :=

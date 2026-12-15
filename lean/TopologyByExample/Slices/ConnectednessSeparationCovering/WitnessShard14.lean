@@ -5507,7 +5507,7 @@ private theorem fact6UXXBK2YRMOT : ¬(TopologyByExample.ArcConnectedSpace Topolo
 private theorem factOD47N7ARODK2 : ¬(TopologyByExample.BiconnectedSpace TopologyByExample.Appert) :=
   propLogicHSOW4744KAQM _ _ Shared01.factAFIY25CAOXW7 (fun _ ↦ «conditional_rule.biconnected-implies-connected» (X := (TopologyByExample.Appert)))
 private theorem factRMBIYR7U7ICH : ¬(TopologyByExample.HasDispersionPoint TopologyByExample.Appert) :=
-  propLogicBTI3WTX5LYSO _ _ factOD47N7ARODK2 (fun _ ↦ «conditional_rule.dispersion-point-implies-biconnected» (X := (TopologyByExample.Appert)))
+  propLogicSVMN6TSMX6EO _ _ _ _ Shared01.fact3R6BYFTTXDCU Shared01.factY73BQNC3R56T Shared01.factVQXT77SLGWHF (fun _ _ _ ↦ «conditional_rule.paracompact-scattered-dispersion-point-implies-compact» (X := (TopologyByExample.Appert)))
 private theorem factIQ6SROBZVAHZ : TopologyByExample.ArcConnectedSpace (spZTHKRCP6NPUY) :=
   propLogicQ2XXCAEDUIB6 _ («conditional_rule.uniform-cone-arc-connected-unconditional» (X := (TopologyByExample.BernsteinPlane.carrier)))
 private theorem factT35NGZVWZZ2M : ¬(LocallyPathConnectedSpace (spZTHKRCP6NPUY)) :=

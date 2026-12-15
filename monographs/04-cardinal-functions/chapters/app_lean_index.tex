@@ -1,0 +1,133 @@
+\newcommand{\cmod}[1]{\href{https://github.com/DRMacIver/topology-by-example/blob/main/lean/TopologyByExample/Cardinals/#1.lean}{\texttt{#1}}}
+\newcommand{\fmodlink}[1]{\href{https://github.com/DRMacIver/topology-by-example/blob/main/lean/TopologyByExample/Forcing/Examples/#1.lean}{\texttt{#1}}}
+\begingroup
+\raggedright
+\noindent The module names below link to the proofs. Unless otherwise
+specified they are relative to \texttt{TopologyByExample.Cardinals}.
+The names of declarations omit this common prefix.
+
+\section*{Definitions and inequalities}
+
+\paragraph{The fifteen quantities.}
+Start with \cmod{Basic}. For local bases and networks consult
+\cmod{Bases}. The relation between the two $\pi$-functions is
+\texttt{piWeight\_eq\_max\_density\_piCharacter} in \cmod{Density}.
+The connections with binary properties are in \cmod{Bridges}
+and \cmod{Qualitative}.
+
+\paragraph{Finite spaces.}
+In the namespace \texttt{Unfloored}, see \cmod{Finite},
+\cmod{FiniteBases}, \cmod{FiniteLindelof} and \cmod{Width}.
+The theorem \texttt{profile} in \cmod{FiniteProfile} collects the
+computations. In \cmod{FiniteClassification} the three theorems
+\texttt{t0\_profile\_iff}, \texttt{finite\_profile\_iff} and
+\texttt{empty\_profile\_iff} give the exact conditions.
+
+\paragraph{Exponential inequalities.}
+The following are in \cmod{Inequalities}. In this table
+$X$ is Hausdorff and $N=\max\{|X|,\aleph_0\}$.
+\begin{center}
+\begingroup\footnotesize
+\begin{tabular}{@{}ll@{}}
+\toprule
+Bound & Declaration\\
+\midrule
+$N\le d^\chi$ & \texttt{card\_le\_density\_pow\_character}\\
+$N\le 2^{2^d}$ & \texttt{card\_le\_two\_pow\_two\_pow\_density}\\
+$N\le 2^{\chi L}$ & \texttt{card\_le\_two\_pow\_character\_mul\_lindelofDegree}\\
+$N\le 2^{c\chi}$ & \texttt{card\_le\_two\_pow\_cellularity\_mul\_character}\\
+$d\le\chi^{cL}$ & \texttt{density\_le\_character\_pow\_cellularity\_mul\_lindelofDegree}\\
+$w\le 2^{2^{dL}}$ & \texttt{weight\_le\_two\_pow\_two\_pow\_density\_mul\_lindelofDegree}\\
+\bottomrule
+\end{tabular}
+\endgroup
+\end{center}
+
+\paragraph{Individual spaces.}
+See
+\cmod{StandardCubeValues}, \cmod{StandardStoneCofinality}
+and \cmod{StandardCountAppert}. For \cref{ch:fifteen-examples} the last two include
+\texttt{Standard.remainder\_piCharacter\_of\_regular} and
+\texttt{Standard.appert\_character} respectively.
+
+\clearpage
+\section*{Constructions by key}
+Use the middle column to open the module and search for the
+declaration in the last column. A theorem may cover several keys.
+In particular the last theorem for B2 covers B1 as well.
+\begin{center}
+\begingroup
+\small\setlength{\tabcolsep}{3pt}
+\renewcommand{\arraystretch}{1.21}
+\input{generated/proof_index}
+\endgroup
+\end{center}
+
+The index is generated from the same lists as the
+\href{https://topologybyexample.com/cardinals/classic-six.html}{electronic table}.
+The module
+\href{https://github.com/DRMacIver/topology-by-example/blob/main/lean/TopologyByExample/Generated/CardinalRanks.lean}{\texttt{Generated.CardinalRanks}}
+checks the exported digits against the computed lists in Lean.
+For example, the order \texttt{01122102} uses key G in the
+table above. For its alternative construction from $\mathcal B$,
+see also \cmod{LargePowerSingularRecipes} and the general sum
+theorem \texttt{SingularTests.exists\_sum\_general} in
+\cmod{LargePowerSingularSum}.
+
+\clearpage
+\section*{Classification and models}
+
+\paragraph{The upper bounds.}
+In \cmod{ClassicSix} the theorem \texttt{candidates\_counts}
+gives the list lengths and \texttt{Rank8.row\_injective\_of\_valid}
+connects distinct orders to distinct comparison tables.
+\cmod{LargePowerSingularSCH} gives the countable power test,
+\texttt{sch\_counts} and the obstruction at countable cofinality.
+For the second successor see \cmod{SpectrumOne}.
+
+\paragraph{The attainable orders.}
+The following declarations are in the namespace \texttt{Coverage}.
+\begin{center}
+\begingroup\footnotesize
+\begin{tabular}{@{}lll@{}}
+\toprule
+Result & Module & Declaration\\
+\midrule
+304 & \cmod{LargePowerBranchClassification} & \texttt{gch\_classification}\\
+Below $\cont$ & \cmod{BelowContinuum} & \texttt{below\_iff}\\
+At least 1315 & \cmod{RankSums} & \texttt{large\_continuum\_lower}\\
+At least 622 & \cmod{PowerCoverage} & \texttt{large\_power\_lower}\\
+At least 1841 & \cmod{PowerCoverage} & \texttt{two\_gaps\_lower}\\
+At least 2759 & \cmod{PlateauCoverage} & \texttt{plateau\_lower}\\
+2822 & \cmod{SpectrumCoverage} & \texttt{spectrum\_exact}\\
+2850 & \cmod{SpectrumOne} & \texttt{one\_step\_classification}\\
+2854 & \cmod{SpectrumFull} & \texttt{full\_classification}\\
+\bottomrule
+\end{tabular}
+\endgroup
+\end{center}
+Each line has the hypotheses stated in the body of the book.
+Some theorems identify the list by membership in both directions,
+so the number follows by counting the corresponding list.
+
+\paragraph{Model constructions.}
+For the equal upper powers see
+\fmodlink{LargePowerPlateauCertificate} in the forcing examples.
+The three successive forcings are developed in
+\fmodlink{LargePowerPeakFirst} and
+\fmodlink{LargePowerPeakCertificate}. The simultaneous splitting
+argument is assembled in \fmodlink{LargePowerSingularModel}.
+\cmod{SpectrumFull} includes the two certificates
+\texttt{Coverage.exactSpectrum} and \texttt{Coverage.spectrumGap}.
+The second requires a starting model. The corresponding result
+with an additional upper bound is
+\texttt{Coverage.oneStepConsistentWithZFC} in
+\cmod{SpectrumOneModel}.
+
+\paragraph{Open questions.}
+The statements and the scope of the model certificates are linked
+from \href{https://topologybyexample.com/problems/tbe-op-11191.html}{TBE-OP-11191}
+and \href{https://topologybyexample.com/problems/tbe-op-11192.html}{TBE-OP-11192}.
+The first has a positive result under $\GCH$. The second records
+the formalisation still needed for a common starting model.
+\par\endgroup

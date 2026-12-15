@@ -27,12 +27,12 @@ requires an extra hypothesis.
 | --- | ---: | ---: | ---: |
 | Main 68 | 2,278 | 2,271 | 2,278 |
 | Curated 100 | 4,950 | 4,935 | 4,950 |
-| All 305 | 46,360 | 45,852 | 46,343 |
+| All 305 | 46,360 | 45,859 | 46,343 |
 
-Of the 185,440 pair assignments, 176,707 have a direct unconditional
+Of the 185,440 pair assignments, 176,714 have a direct unconditional
 witness and 7,941 are excluded in ZFC.
-Another 775 have conditional evidence. Among these, 517 have evidence
-in both directions, 127 have examples alone, and 131 have exclusions alone.
+Another 768 have conditional evidence. Among these, 517 have evidence
+in both directions, 120 have examples alone, and 131 have exclusions alone.
 
 The following 15 cells occur in open questions. A cell may represent
 a variant of a published question. Each entry gives its own scope.

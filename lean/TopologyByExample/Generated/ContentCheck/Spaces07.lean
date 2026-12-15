@@ -15,9 +15,13 @@ public import TopologyByExample.Cardinals.Bridges
 public import TopologyByExample.Cardinals.CountableExtent
 public import TopologyByExample.Cardinals.CountableSpread
 public import TopologyByExample.Cardinals.Sizes
+public import TopologyByExample.Cardinals.StandardCountDuplicate
 public import TopologyByExample.Cardinals.StandardCubeValues
 public import TopologyByExample.Cardinals.StandardKhalimsky
 public import TopologyByExample.Cardinals.StandardMoreOrdinals
+public import TopologyByExample.Cardinals.StandardNovak
+public import TopologyByExample.Cardinals.StandardNovakCharacter
+public import TopologyByExample.Cardinals.StandardNovakPowers
 public import TopologyByExample.Cardinals.StandardOrdinals
 public import TopologyByExample.Cardinals.StandardProducts
 public import TopologyByExample.Cardinals.StandardQualitative
@@ -962,6 +966,24 @@ example : ¬(∀ s : Set (ℕ → TopologyByExample.NovakSpace.Carrier), s.Infin
 -- countable-power-novak-space: pseudocompact = false
 example : ¬(TopologyByExample.PseudocompactSpace (ℕ → TopologyByExample.NovakSpace.Carrier)) :=
     TopologyByExample.CorePowerTransfers.not_pseudocompactSpace_pi_nat_novak
+-- countable-power-novak-space: cardinality-2-to-c = true
+example : Cardinal.mk (ℕ → TopologyByExample.NovakSpace.Carrier) = 2 ^ Cardinal.continuum :=
+    TopologyByExample.Cardinals.Standard.novakPower_size
+-- countable-power-novak-space: countable-spread = false
+example : ¬(TopologyByExample.CountableSpread (ℕ → TopologyByExample.NovakSpace.Carrier)) :=
+    mt TopologyByExample.Cardinals.spread_eq_aleph0_iff.mpr (ne_of_gt (lt_of_lt_of_le (Cardinal.aleph0_lt_continuum) TopologyByExample.Cardinals.Standard.novakPower_spread))
+-- countable-power-novak-space: countable-tightness = false
+example : ¬(TopologyByExample.CountablyTightSpace (ℕ → TopologyByExample.NovakSpace.Carrier)) :=
+    mt TopologyByExample.Cardinals.tightness_eq_aleph0_iff.mpr (ne_of_gt (lt_of_lt_of_le (Cardinal.aleph0_lt_continuum) TopologyByExample.Cardinals.Standard.novakPower_tightness))
+-- countable-power-novak-space: gdelta-points = false
+example : ¬(∀ x : (ℕ → TopologyByExample.NovakSpace.Carrier), IsGδ ({x} : Set (ℕ → TopologyByExample.NovakSpace.Carrier))) :=
+    fun h ↦ by have := TopologyByExample.t1Space_of_gdeltaPoints h; exact (ne_of_gt (lt_of_lt_of_le (Cardinal.aleph0_lt_continuum) TopologyByExample.Cardinals.Standard.novakPower_pseudocharacter)) (TopologyByExample.Cardinals.pseudocharacter_eq_aleph0_iff.mpr h)
+-- countable-power-novak-space: lindelof = false
+example : ¬(LindelofSpace (ℕ → TopologyByExample.NovakSpace.Carrier)) :=
+    mt TopologyByExample.Cardinals.lindelofDegree_eq_aleph0_iff.mpr (ne_of_gt (lt_of_lt_of_le (Cardinal.aleph0_lt_continuum) TopologyByExample.Cardinals.Standard.novakPower_lindelofDegree))
+-- countable-power-novak-space: countable-pi-weight = true
+example : TopologyByExample.CountablePiWeight (ℕ → TopologyByExample.NovakSpace.Carrier) :=
+    TopologyByExample.Cardinals.piWeight_eq_aleph0_iff.mp (le_antisymm TopologyByExample.Cardinals.Standard.novakPower_piWeight (TopologyByExample.Cardinals.aleph0_le_piWeight _))
 -- Condition nonempty of countable-power-novak-space
 example : Nonempty (ℕ → TopologyByExample.NovakSpace.Carrier) :=
     inferInstance
@@ -1060,6 +1082,12 @@ example : Nontrivial (TopologyByExample.AlexandroffDuplicate (TopologyByExample.
     TopologyByExample.AlexandroffDuplicate.nontrivial
 -- duplicate-countable-branch-space
 noncomputable example : TopologicalSpace (TopologyByExample.AlexandroffDuplicate TopologyByExample.CountableCoreExample.Point) := inferInstance
+-- duplicate-countable-branch-space: second-countable = false
+example : ¬(SecondCountableTopology (TopologyByExample.AlexandroffDuplicate TopologyByExample.CountableCoreExample.Point)) :=
+    mt TopologyByExample.Cardinals.weight_eq_aleph0_iff.mpr (ne_of_gt (lt_of_lt_of_le (Cardinal.aleph0_lt_continuum) TopologyByExample.Cardinals.Standard.duplicateBranch_weight))
+-- duplicate-countable-branch-space: countable-pi-weight = true
+example : TopologyByExample.CountablePiWeight (TopologyByExample.AlexandroffDuplicate TopologyByExample.CountableCoreExample.Point) :=
+    TopologyByExample.Cardinals.piWeight_eq_aleph0_iff.mp (TopologyByExample.Cardinals.Standard.duplicateBranch_piWeight)
 -- Condition nonempty of duplicate-countable-branch-space
 example : Nonempty (TopologyByExample.AlexandroffDuplicate TopologyByExample.CountableCoreExample.Point) :=
     TopologyByExample.AlexandroffDuplicate.nonempty
@@ -1851,6 +1879,15 @@ example : T2Space TopologyByExample.NovakSpace.Carrier :=
 -- novak-space: weakly-locally-compact = false
 example : ¬(WeaklyLocallyCompactSpace TopologyByExample.NovakSpace.Carrier) :=
     TopologyByExample.NovakSpace.not_weaklyLocallyCompactSpace
+-- novak-space: gdelta-points = false
+example : ¬(∀ x : TopologyByExample.NovakSpace.Carrier, IsGδ ({x} : Set TopologyByExample.NovakSpace.Carrier)) :=
+    fun h ↦ by have := TopologyByExample.t1Space_of_gdeltaPoints h; exact (ne_of_gt (lt_of_lt_of_le (Cardinal.aleph0_lt_continuum) TopologyByExample.Cardinals.Standard.novak_pseudocharacter)) (TopologyByExample.Cardinals.pseudocharacter_eq_aleph0_iff.mpr h)
+-- novak-space: lindelof = false
+example : ¬(LindelofSpace TopologyByExample.NovakSpace.Carrier) :=
+    mt TopologyByExample.Cardinals.lindelofDegree_eq_aleph0_iff.mpr (ne_of_gt (lt_of_lt_of_le (Cardinal.aleph0_lt_continuum) TopologyByExample.Cardinals.Standard.novak_lindelofDegree))
+-- novak-space: countable-pi-weight = true
+example : TopologyByExample.CountablePiWeight TopologyByExample.NovakSpace.Carrier :=
+    TopologyByExample.Cardinals.piWeight_eq_aleph0_iff.mp (le_antisymm TopologyByExample.Cardinals.Standard.novak_piWeight (TopologyByExample.Cardinals.aleph0_le_piWeight _))
 -- Result novak-space/cardinality: Cardinality of Novak’s space
 noncomputable example := @TopologyByExample.NovakSpace.cardinal_carrier
 assert_standard_axioms TopologyByExample.NovakSpace.cardinal_carrier

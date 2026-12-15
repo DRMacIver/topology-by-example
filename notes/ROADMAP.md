@@ -1,6 +1,6 @@
 # Roadmap: current state and outstanding work
 
-Maintained 13 December 2026. Read this after [`AGENTS.md`](../AGENTS.md). For monograph-series
+Maintained 13 December 2026. Cardinal functions updated 15 December 2026. Read this after [`AGENTS.md`](../AGENTS.md). For monograph-series
 strategy and future volume prospectuses, see
 [the monograph series roadmap](monograph-series-roadmap.md).
 
@@ -12,11 +12,11 @@ cardinal functions, an open-problems desk, and two formalised foundational textb
 
 | Component | Current verified scale |
 | --- | --- |
-| Canonical spaces | **731** rows (684 individual spaces + 13 parameterised families covering 47 rows) |
+| Canonical spaces at the Volume 4 audit | **949** entries (898 individual spaces and 51 members of 13 parameterised families) |
 | Canonical properties | **302** (68 main, 234 supporting) |
 | Canonical theorems | **3,250** (all Lean-verified) |
 | Operators / axioms / consistency regimes | **16** operators / **21** set-theoretic axioms / **16** certified joint-consistency regimes |
-| Monographs | **10** (2 numbered volumes, 1 companion work, 7 WIP monographs) |
+| Monographs | **13** (4 numbered volumes, 1 companion work, 8 WIP monographs) |
 | Pinned source differences | **86** (Steen & Seebach 2e and π-Base) |
 | Open problems desk | **6,600** formalized Lean 4 problems across 10 domains (**1,678** recorded solutions) |
 | Lean 4 library (`TopologyByExample`) | **5,817** files, **~2.68M** lines (`Forcing/`: 187k, `Cardinals/`: 22.7k, `OpenProblems/`: 639k, `Slices/`: 921k, `Spaces/`: 299k, `Theorems/`: 340k, `Generated/`: 234k), plus imported proof subpackages (`HilbertSmith/`: 106k, `Vaught/`: 215k, `OAI/`: 12.8k) |
@@ -44,12 +44,16 @@ tracks exact and one-way deductions on the original 3,903 opaque questions.
    - Reserving one terminal child at each split in the Fedorchuk system yields a large hereditarily separable sequentially compact space under diamond. The opposite implication uses MA(ℵ₁). LargeSequentialProfiles checks TBE-OP-4844 (former triple 7) and all twenty-four large, countably tight, sequentially compact profiles of weight at most the continuum, including the connected completely normal ones via the interval construction.
    - Dow's random-real model gives external witnesses for triples 1 and 5 (TBE-OP-4522 and TBE-OP-4836). The topological reductions in `SmallTightProfiles` and `SmallEfimov` cover fourteen complete profiles. Including published models gives **260** two-sided, **27** witness-only and **122** exclusion-only cases. Four triples still lack witnesses.
    - See [the v0.9.0 frontier audit](compact-hausdorff-study/frontier-audit-v0.9.0.md) and [the v0.3.0 handoff note](compact-hausdorff-study/handoff-v0.3.0.md) for historical progression.
-3. **Companion Work — *Set Theory by Example*** (`monographs/companions/set-theory-by-example/`, `v0.5.0`):
+3. **Volume 3 — [*Finite T0 Spaces*](../monographs/03-finite-t0-spaces/)** covers the classification of 32 properties of finite spaces.
+4. **Volume 4 — [*Cardinal Functions of Topological Spaces*](../monographs/04-cardinal-functions/)** (v1.0.0)
+   - All 15 functions appear on individual spaces and family members with proof links, bounds and unknowns. The 15 December audit found 10,315 exact values. All applicable values are known for 543 entries, including every family member. The [finite classification](https://topologybyexample.com/cardinals/index.html#finite) includes values without a countable minimum for all 26 finite examples and a realisability test.
+   - The [web companion](https://topologybyexample.com/cardinals/classic-six.html) and the book use the same checked list of 2,854 orders. Exactly 304 occur under GCH. We have unconditional examples for 303. The simultaneous counts of 2,822, 2,850 and 2,854 have distinct hypotheses. See [the model arguments](cardinal-functions/spectrum/) for the two relative results.
+   - TBE-OP-11191 asks for the remaining unconditional construction. TBE-OP-11192 covers the formalisation of the common ground model for the 32 high-power cases. TBE-OP-11193 through TBE-OP-11199 cover specific space calculations and model questions. See [the calculations](cardinal-functions/examples/).
+5. **Companion Work — *Set Theory by Example*** (`monographs/companions/set-theory-by-example/`, `v0.5.0`):
    - Backed by `lean/TopologyByExample/Forcing/` (51 files, 187,380 lines) and `lean/TopologyByExample/Axioms/` (15 files, 6,507 lines).
    - Covers 22 set-theoretic axioms + supercompact cardinals, van Douwen's diagram, $\Delta$-system lemma, $\diamondsuit$-to-Souslin, $\mathsf{MA}$, Ketonen's $P$-point theorem, Luzin sets, internal $H(\theta)$, Axiom A, Laver forcing, countable-support iterated proper forcing with Shelah's preservation theorem and $\aleph_2$-p.i.c., and internal ultrapowers with Laver's diamond.
    - Constructs **15 flagship countable transitive models of ZFC** (including Gödel's $L \models \diamondsuit_{\mathrm{stat}}$, the Souslin-preserving $\sigma$-centred NSV model, the Laver model, and Baumgartner's full $\mathsf{PFA}$ model from a supercompact cardinal), verifies **257 / 330** simultaneous-satisfiability cells, proves syntactic ZFC independence for **19 core axioms** plus syntactic relative consistency of $\mathsf{PFA}$ from a supercompact cardinal, and certifies **16 / 16 (100%)** of `content/consistency.yaml`.
-4. **Work-in-progress monographs (`monographs/wip/`):**
-   - ***Cardinal Functions of Topological Spaces*** (`cardinal-invariants`, `v0.3.0`, `lean/TopologyByExample/Cardinals/`): 15 classical cardinal functions under the $\aleph_0$-floor convention, Hasse web, Pospíšil / Arhangel'skiĭ / Hajnal–Juhász theorems, tropical operator calculus, and the Classic Six classification on infinite Hausdorff spaces (2,862 ZFC-valid weak orders, 703 under $\mathsf{CH}$, 306 under $\mathsf{GCH}$; **174** ZFC witnesses, **677** gap witnesses under $\aleph_\omega \le \mathfrak{c}$, and **677** machine-checked strict ZFC-independence pairs).
+6. **Work-in-progress monographs (`monographs/wip/`):**
    - ***Non-Hausdorff Topology and Domain Theory*** (`non-hausdorff-domain-theory`, `v0.7.1`, `ambient: [t0]`): 23 properties of $T_0$ spaces, **1,426 / 1,510 (94.4%)** witnessed in ZFC with **0** unresolved pairs and 6 complete layers (Hausdorff, Alexandroff, algebraic domains, continuous domains, spectral spaces, stably compact spaces), plus formalisations of Hofmann–Mislove, Hofmann–Lawson, Xi–Lawson, Erné's ABC, Day–Kelly, Nachbin–Hochster patch duality, and Kleene's fixed-point theorem.
    - ***Polish Spaces*** (`polish-spaces`, `v0.5.1`, `ambient: [completely-metrizable, separable]`): 31 properties, **2,660** candidates, **262** ZFC witnesses across all 6 dimension strata (closing discrete, scattered, zero-dimensional, linearly orderable and real-embeddable strata), formalising Herrlich, Brouwer, Alexandroff–Urysohn, Hurewicz–Tumarkin, Whyburn, Ungar/Effros, Milnor's hairy ball, Keller's Hilbert cube homogeneity, Bing's pseudo-arc homogeneity, Rubin–Schori–Walsh, and Pol's compactum.
    - ***Homeomorphism Groups*** (`homeomorphism-groups`, `v0.13.0`, `ambient: [t0]`): 23 properties of $\mathrm{Homeo}(X)$, **3,257** candidates, **203** ZFC witnesses, formalising Arens's compact-open group theorems, Ford's strong local homogeneity, orbit and stabiliser obstructions for CDH spaces, and van Mill’s translation subgroup theorem. Both [van Mill’s group](../content/spaces/van-mill-boolean-group/index.md) and its [rigid puncture](../content/spaces/punctured-van-mill-group/index.md) are settled across 258 of the 302 canonical properties (including all 23 study properties).
@@ -106,8 +110,8 @@ witnesses are computed and have no Lean certificates.
 1. **Public visibility & site parity:** Keep the published site, `README.md`, monograph landing pages, Lean library browser, and space groupings aligned with the verified theory (including web companion pages for *Set Theory by Example* and *Cardinal Functions*, interactive axiom/model tables, and direct links from `axioms/` to formal forcing certificates).
 2. **Maturing WIP monographs toward numbered volumes:**
    - **Volume 2 (*Compact Hausdorff Spaces*):** Certify the external Dow and Dow–Tall models for the remaining conditional exclusions and resolve the 27 witness-only and 122 exclusion-only cases (including the four remaining triples without witnesses) in `v0.17.3`.
-   - **Volume 3 (*Continua*, `ambient: [compact, connected, t2]`):** Build directly on Volume 2's compact Hausdorff machinery (see [monograph-series-roadmap.md](monograph-series-roadmap.md#3-volume-3-prospectus-continua-metric-and-non-metric)).
-   - **WIP monographs (*Cardinal Functions*, *Non-Hausdorff & Domain Theory*, *Polish Spaces*, *Homeomorphism Groups*):** Drive down unresolved frontiers via reusable operator transfers, textbook theorem harvesting (`tools/lean_index.py harvest`), and targeted ZFC/conditional constructions; promote *Cardinal Functions* and *Non-Hausdorff & Domain Theory* as they cross maturity milestones.
+   - **Proposed volume (*Continua*, `ambient: [compact, connected, t2]`):** Build directly on Volume 2's compact Hausdorff machinery (see [monograph-series-roadmap.md](monograph-series-roadmap.md#3-volume-3-prospectus-continua-metric-and-non-metric)).
+   - For *Non-Hausdorff & Domain Theory*, *Polish Spaces* and *Homeomorphism Groups*, pursue the remaining cases using operator transfers, textbook theorems (`tools/lean_index.py harvest`) and targeted ZFC or conditional constructions. Promote *Non-Hausdorff & Domain Theory* when ready.
 3. **Open Problems desk & forcing extensions:** Continue accepting and producing kernel-verified solutions in `lean/TopologyByExample/OpenProblems/Solutions/` + `data/open-problems/solutions/`, expanding `TopologyByExample/Forcing/` to fill remaining simultaneous-satisfiability cells in *Set Theory by Example* (73 / 330 remaining) and support Type C independence proofs.
 4. **Tier-2 textbook bridges:** Prove `Bridge.lean` equivalences in `lean/Textbooks/Engelking/` and `Halbeisen/` on demand whenever harvesting a theorem resolves a study candidate or open problem.
 5. **Partial-profile policy:** Continue prioritising study-relevant coordinates for new spaces without forcing full-grid settlement; leave missing facts honestly as "currently unknown" and distinguish researched open problems from unformalised gaps.
@@ -136,7 +140,7 @@ One full finishing gate covers each substantial integrated batch: `uv run pytest
 
 - [Publication audit](publication-audit.md) records standalone paper candidates and citation findings.
 
-- [Monograph series roadmap](monograph-series-roadmap.md): focused-category strategy and Volume 3 (*Continua*) prospectus.
+- [Monograph series roadmap](monograph-series-roadmap.md): focused-category strategy and the *Continua* prospectus.
 - [Unified completion plan](../plans/unified-completion.md) and [programme history](../plans/unified-completion-history.md): historical execution plan for the 28-property automation programme (batches 1–7, superseded by Volume 1's complete 30-property classification).
 - [Study automation batch records](study-automation/): batches 1–7, dependency-bound proof reuse, connected long-plank pilot, and Miller support parcels.
 - [Biconnected CDH Polish spaces and dimension](connectedness-separation-study/cdh-dimension/README.md) records the library lemmas and the unresolved finite-stage question.

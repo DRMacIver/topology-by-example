@@ -12,9 +12,15 @@ public import TopologyByExample.Axioms.TowerNumber
 public import TopologyByExample.Cardinals.Bases
 public import TopologyByExample.Cardinals.Basic
 public import TopologyByExample.Cardinals.CountableSpread
+public import TopologyByExample.Cardinals.StandardCountRationals
 public import TopologyByExample.Cardinals.StandardCubeValues
+public import TopologyByExample.Cardinals.StandardFanOrder
+public import TopologyByExample.Cardinals.StandardFanTrue
 public import TopologyByExample.Cardinals.StandardMixedProducts
+public import TopologyByExample.Cardinals.StandardNovakCofinite
+public import TopologyByExample.Cardinals.StandardOrdinalFan
 public import TopologyByExample.Cardinals.StandardQualitative
+public import TopologyByExample.Cardinals.StandardSecondCountable
 public import TopologyByExample.Cardinals.StandardSequentialFan
 public import TopologyByExample.Cardinals.StandardSimpleProducts
 public import TopologyByExample.Cardinals.StandardStoneHyper
@@ -2362,6 +2368,24 @@ example : ¬(TopologyByExample.UniqueSequentialLimitsSpace TopologyByExample.Spa
 -- novak-cofinite-extension: weakly-locally-compact = false
 example : ¬(WeaklyLocallyCompactSpace TopologyByExample.Spaces.NovakCofiniteExtension.Space) :=
     TopologyByExample.NewHelperBaseMainClosures.novakCofiniteExtension_not_weaklyLocallyCompact
+-- novak-cofinite-extension: cardinality-2-to-c = true
+example : Cardinal.mk TopologyByExample.Spaces.NovakCofiniteExtension.Space = 2 ^ Cardinal.continuum :=
+    TopologyByExample.Cardinals.Standard.novakCofinite_size
+-- novak-cofinite-extension: weight-at-most-c = true
+example : TopologyByExample.WeightAtMostContinuum TopologyByExample.Spaces.NovakCofiniteExtension.Space :=
+    TopologyByExample.Cardinals.weight_le_continuum_iff.mp (TopologyByExample.Cardinals.Standard.novakCofinite_weight)
+-- novak-cofinite-extension: countable-spread = false
+example : ¬(TopologyByExample.CountableSpread TopologyByExample.Spaces.NovakCofiniteExtension.Space) :=
+    mt TopologyByExample.Cardinals.spread_eq_aleph0_iff.mpr (ne_of_gt (lt_of_lt_of_le (Cardinal.aleph0_lt_continuum) TopologyByExample.Cardinals.Standard.novakCofinite_spread))
+-- novak-cofinite-extension: gdelta-points = false
+example : ¬(∀ x : TopologyByExample.Spaces.NovakCofiniteExtension.Space, IsGδ ({x} : Set TopologyByExample.Spaces.NovakCofiniteExtension.Space)) :=
+    fun h ↦ by have := TopologyByExample.t1Space_of_gdeltaPoints h; exact (ne_of_gt (lt_of_lt_of_le (Cardinal.aleph0_lt_continuum) TopologyByExample.Cardinals.Standard.novakCofinite_pseudocharacter)) (TopologyByExample.Cardinals.pseudocharacter_eq_aleph0_iff.mpr h)
+-- novak-cofinite-extension: lindelof = false
+example : ¬(LindelofSpace TopologyByExample.Spaces.NovakCofiniteExtension.Space) :=
+    mt TopologyByExample.Cardinals.lindelofDegree_eq_aleph0_iff.mpr (ne_of_gt (lt_of_lt_of_le (Cardinal.aleph0_lt_continuum) TopologyByExample.Cardinals.Standard.novakCofinite_lindelofDegree))
+-- novak-cofinite-extension: countable-pi-character = false
+example : ¬(TopologyByExample.CountablePiCharacter TopologyByExample.Spaces.NovakCofiniteExtension.Space) :=
+    mt TopologyByExample.Cardinals.piCharacter_eq_aleph0_iff.mpr (ne_of_gt (lt_of_lt_of_le (Cardinal.aleph0_lt_continuum) TopologyByExample.Cardinals.Standard.novakCofinite_piCharacter))
 -- Condition nonempty of novak-cofinite-extension
 example : Nonempty TopologyByExample.Spaces.NovakCofiniteExtension.Space :=
     inferInstance
@@ -2432,6 +2456,9 @@ example : ¬(TopologyByExample.SemiHausdorffSpace (OnePoint ℚ × OnePoint ℚ)
 -- opc-rationals-square: semiregular = false
 example : ¬(TopologyByExample.SemiregularSpace (OnePoint ℚ × OnePoint ℚ)) :=
     TopologyByExample.OpcRationalsSquare.not_semiregularSpace
+-- opc-rationals-square: first-countable = false
+example : ¬(FirstCountableTopology (OnePoint ℚ × OnePoint ℚ)) :=
+    mt TopologyByExample.Cardinals.character_eq_aleph0_iff.mpr (ne_of_gt (lt_of_lt_of_le (lt_of_lt_of_le Cardinal.aleph0_lt_aleph_one TopologyByExample.Cardinals.Standard.aleph_one_le_dominating) TopologyByExample.Cardinals.Standard.opc_rationals_square_character.ge))
 -- open-extension-many-chains-top-scott
 noncomputable example : TopologicalSpace (TopologyByExample.OpenExtension TopologyByExample.OpenProblems.Solutions.TbeOp5131.ManyChainsTop) := inferInstance
 -- Condition nonempty of open-extension-many-chains-top-scott
@@ -2469,6 +2496,21 @@ example : ¬(T2Space TopologyByExample.OrdinalFan) :=
 -- ordinal-fan: weakly-locally-compact = false
 example : ¬(WeaklyLocallyCompactSpace TopologyByExample.OrdinalFan) :=
     TopologyByExample.MediumCluster3MainClosures.ordinalFan_not_weaklyLocallyCompactSpace
+-- ordinal-fan: cardinality-aleph-one = true
+example : Cardinal.mk TopologyByExample.OrdinalFan = Cardinal.aleph 1 :=
+    TopologyByExample.Cardinals.Standard.mk_ordinalFan
+-- ordinal-fan: countable-pi-character = true
+example : TopologyByExample.CountablePiCharacter TopologyByExample.OrdinalFan :=
+    TopologyByExample.Cardinals.piCharacter_eq_aleph0_iff.mp (le_antisymm TopologyByExample.Cardinals.Standard.piCharacter_ordinalFan (TopologyByExample.Cardinals.aleph0_le_piCharacter _))
+-- ordinal-fan: gdelta-points = true
+example : ∀ x : TopologyByExample.OrdinalFan, IsGδ ({x} : Set TopologyByExample.OrdinalFan) :=
+    TopologyByExample.Cardinals.pseudocharacter_eq_aleph0_iff.mp (TopologyByExample.Cardinals.Standard.pseudocharacter_ordinalFan)
+-- ordinal-fan: second-countable = false
+example : ¬(SecondCountableTopology TopologyByExample.OrdinalFan) :=
+    mt TopologyByExample.Cardinals.weight_eq_aleph0_iff.mpr (ne_of_gt (lt_of_lt_of_le (lt_of_lt_of_le Cardinal.aleph0_lt_aleph_one TopologyByExample.Cardinals.Standard.aleph_one_le_ordinalFanCof) TopologyByExample.Cardinals.Standard.weight_ordinalFan.ge))
+-- ordinal-fan: first-countable = false
+example : ¬(FirstCountableTopology TopologyByExample.OrdinalFan) :=
+    mt TopologyByExample.Cardinals.character_eq_aleph0_iff.mpr (ne_of_gt (lt_of_lt_of_le (lt_of_lt_of_le Cardinal.aleph0_lt_aleph_one TopologyByExample.Cardinals.Standard.aleph_one_le_ordinalFanCof) TopologyByExample.Cardinals.Standard.character_ordinalFan.ge))
 -- ostaszewski-compactification
 noncomputable example (required_pos_diamond : TopologyByExample.OrdinalCombinatorics.Diamond) : TopologicalSpace (TopologyByExample.Ostaszewski.OstaszewskiCompact required_pos_diamond) := inferInstance
 -- ostaszewski-compactification: cardinality-at-most-c = true
@@ -2981,6 +3023,9 @@ example : SecondCountableTopology TopologyByExample.RationalKTopology :=
 -- rational-k-topology: t2 = true
 example : T2Space TopologyByExample.RationalKTopology :=
     TopologyByExample.RationalKTopology.t2Space
+-- rational-k-topology: cardinality-c = true
+example : Cardinal.mk TopologyByExample.RationalKTopology = Cardinal.continuum :=
+    TopologyByExample.Cardinals.Standard.mk_rationalK
 -- Condition nonempty of rational-k-topology
 example : Nonempty TopologyByExample.RationalKTopology :=
     inferInstance

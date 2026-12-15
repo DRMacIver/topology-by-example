@@ -1,0 +1,284 @@
+\chapter{Separating weight, character and size}
+\label{ch:classical}
+
+\section{Five spaces from the same tree}
+
+A single strict cardinal inequality can be used in several different
+places in a vector. Fix an infinite $\kappa$, put $o=\aleph_0$ and
+write $\theta=\kappa^{\aleph_0}$. For now suppose $\kappa<\theta$.
+Here are five choices of topology or carrier. Each uses the tree of
+finite strings from an alphabet of size $\kappa$.
+
+\begin{center}
+\begin{tabular}{@{}lcccccc@{}}
+\toprule
+Space & $c$ & $d$ & $w$ & $L$ & $\chi$ & size \\
+\midrule
+Branch space $Y$ & $\kappa$ & $\kappa$ & $\kappa$ & $\kappa$ & $o$ & $\theta$ \\
+Right-hand cylinders & $\kappa$ & $\kappa$ & $\theta$ & $\kappa$ & $o$ & $\theta$ \\
+Isolated nodes & $\kappa$ & $\kappa$ & $\theta$ & $\theta$ & $o$ & $\theta$ \\
+$\PR(Y)\oplus D(\kappa)$ & $\kappa$ & $\theta$ & $\theta$ & $\theta$ & $o$ & $\theta$ \\
+$\AD(Y)$ & $\theta$ & $\theta$ & $\theta$ & $\kappa$ & $o$ & $\theta$ \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+For $Y$ use the infinite strings in the product topology with the
+alphabet discrete. There are $\kappa$ cylinders specified by finite
+prefixes, and those specified by the first letter form a partition
+into $\kappa$ nonempty open sets. Countably many prefix lengths suffice
+at any one point. This gives the first line. The last two follow from
+the calculations of \cref{ch:tropical-spaces}.
+
+For the second line well-order the alphabet with no last element.
+Order the branches lexicographically. At $x$ use the neighbourhoods
+\[
+          R(x,n)=\{y:y|_n=x|_n,\ y\ge x\}.
+\]
+They form local bases since $y\in R(x,n)$ implies
+$R(y,n)\subseteq R(x,n)$. The topology refines the product topology,
+so remains Hausdorff. The eventually constant sequences are dense,
+since we can increase the letter at $n$ and continue constantly.
+The neighbourhood $R(x,0)$ requires a basic set with minimum $x$,
+forcing weight $\theta$.
+
+The subtle entry is $L$. Refine a cover by choosing one $R(x,n_x)$
+at each $x$ and group these sets by their defining prefix. Within
+one group it suffices to choose a countable coinitial subset of
+the left endpoints. To obtain one, successively choose the least
+possible next letter among endpoints agreeing with the prefix so
+far. If the resulting branch is an endpoint, it alone suffices.
+Otherwise, for each length choose any endpoint having the chosen
+prefix of that length. Every endpoint eventually departs from the
+constructed branch, and at the first difference it is larger.
+So the countably many choices suffice. There are at most $\kappa$
+groups and the partition by first letter still gives the lower bound.
+
+For the third line keep both nodes and branches. Isolate the nodes.
+At each branch take that point together with all but finitely many
+of its initial segments. Different branches have only finitely many
+common initial segments. Thus the space is Hausdorff. The nodes
+are dense and the branches form a closed discrete subspace. These two
+observations give all the entries.
+
+\begin{lemma}
+\label{lem:countable-jump}
+If $\kappa$ is a sum of countably many smaller cardinals, then
+$\kappa<\kappa^{\aleph_0}$.
+\end{lemma}
+\begin{proof}
+Partition an indexing set of size $\kappa$ into the corresponding
+pieces. In any list of functions indexed by this set, choose the
+$n$th value of a new function to differ from the $n$th values of
+all functions on the $n$th piece.
+\end{proof}
+
+Take $\beth_0=o$, $\beth_{n+1}=2^{\beth_n}$ and
+$\beth_\omega=\sup_{n<\omega}\beth_n$. The lemma gives a strict jump
+at $\beth_\omega$, well above $\cont$. This matters when a diagram
+of inequalities already uses several levels below $\kappa$.
+Indeed $\beth_\omega^{\aleph_0}=2^{\beth_\omega}$. A subset of
+$\beth_\omega$ can be coded by its restrictions to the $\beth_n$,
+each of which has fewer than $\beth_\omega$ possible values.
+The same proof applies to every strong limit cardinal of countable
+cofinality.
+
+\section{Two changes to a countable union of compacta}
+\label{sec:puncture}
+
+For $o\le\kappa\le\lambda\le 2^\kappa$ take
+$Y=\SigZero(\kappa)\times\Cant^\lambda$ and put $\tau=2^\lambda$.
+We know that $v(Y)=(o,\kappa,\lambda,o,\lambda,\tau)$.
+First we raise $w$ and $\chi$ together. Then we raise $w$ alone.
+
+\subsection{Omitting finite sets in the late copies}
+
+Take countably many disjoint copies of $Y$ and one new point $p$.
+An open set containing $p$ must be open on each copy and omit at
+most finitely many points in each sufficiently late copy. A whole
+copy can be avoided at $p$, so the space is Hausdorff. Its open dense
+sum is a countable union of clopen copies of $Y$. Thus the cellularity
+and density persist, and the whole space is Lindel\"of.
+
+There are at most $\tau^{\aleph_0}=\tau$ choices of the starting
+index and the sequence of finite omissions for basic neighbourhoods.
+Conversely, given fewer than $\tau$ basic neighbourhoods, choose a
+$y$ omitted in none of their sufficiently late copies. This is possible
+because $\tau$ is uncountable and a union of fewer than $\tau$
+countable sets has size less than $\tau$. The neighbourhood omitting
+that $y$ in every copy contains none of the proposed basic
+neighbourhoods. The vector is therefore
+\[
+                     (o,\kappa,\tau,o,\tau,\tau).
+\]
+
+\subsection{Deleting convergent sequences}
+
+Start afresh with $Y\times\Cant^\omega$. The last factor does not
+change the vector. Choose a dense set $D$ of size $\kappa$. For
+$\tau$ many $a\in\Cant^\lambda$, the fibre
+$\{(0,a)\}\times\Cant^\omega$ misses $D$. For each such $a$ write
+\[
+        p_a=(0,a,0),\qquad S_a=\{(0,a,e_n):n<\omega\},
+\]
+where $e_n$ is the indicator of $\{n\}$. At $p_a$ replace every
+old basic neighbourhood $V$ by $V\setminus S_a$. Leave the old
+neighbourhoods elsewhere. This gives a topology because $S_a$
+converges to $p_a$ with no other accumulation point. Every other
+point outside $S_a$ can avoid it by an old neighbourhood.
+
+The new topology is Hausdorff. The set $D$ remains dense with its old
+topology. Cellularity is therefore unchanged, and density cannot drop
+under a refinement. The old local bases give the upper bound $\lambda$
+for character, and at points of $D$ they still give equality. For
+any cover take one such modified basic neighbourhood per point and
+restore the deleted sequences. Countably many of the resulting old
+neighbourhoods cover the space. Upon deleting the sequences again at
+most countably many points need further cover members.
+
+Let $\mathcal B$ be a base for the modified space and $\mathcal V$
+an old base of size $\lambda$. For each $a$ choose
+$B_a\in\mathcal B$ and $V_a\in\mathcal V$ with
+\[
+        p_a\in V_a\setminus S_a\subseteq B_a\subseteq X\setminus S_a ,
+\]
+where $X$ is the common underlying set. Distinct $a,b$ cannot give
+the same pair. The common $V_a$ would contain a tail of $S_a$ and
+deleting $S_b$ would leave it there, contrary to $B_b=B_a$. Hence
+$\tau\le |\mathcal B|\lambda$. The vector is
+\[
+                     (o,\kappa,\tau,o,\lambda,\tau).
+\]
+
+\section{An axis with many neighbourhoods}
+
+The tangent discs in \cref{sec:filters} supplied a discrete axis
+inside a separable space. Here is a way of arranging that effect
+for arbitrary infinite density $\kappa$. Put $\lambda=2^\kappa$.
+Choose a dense set $D$ of size $\kappa$ in
+$\SigZero(\kappa)\times\Cant^\lambda$ and write $r$ for its
+projection onto the cube, considered as a map into the cube.
+Take countably many open copies of $D$. Add one point $x_i$ for
+each $i<\lambda$, using as neighbourhoods
+\[
+       \{x_i\}\cup\{(d,n):n\ge N,\ r(d)\in V\}
+\]
+for neighbourhoods $V$ of the unit vector $e_i$ in the cube.
+Finally add a point $p$ whose open neighbourhoods have on the axis
+$\{x_i:i<\lambda\}$ a trace in the independent filter of
+\cref{sec:filters}, using $2^\lambda$ generators. Require openness
+at all the included points as before.
+
+Any single copy can be omitted by starting the tails later. Distinct
+axis points separate in the cube. To separate $x_i$ from $p$, use
+the condition that bit $i$ is one at $x_i$, and require bit $i$
+zero for all tails at the remaining axis points. This works since
+we may omit $x_i$ at $p$. Thus we have a Hausdorff space.
+The open sum is dense and has cellularity $o$ and density $\kappa$.
+Indeed, each copy has size $\kappa$, and any dense subset of $D$
+is dense in the original product, which has density $\kappa$.
+Every permitted trace at $p$ is realised by including all the
+copies. The filter gives character $2^\lambda$ at $p$, and the
+complement in the axis of one generator is closed discrete.
+This yields
+\[
+                    (o,\kappa,2^\lambda,\lambda,2^\lambda,\lambda).
+\]
+
+\section{Large discrete subspaces of small Lindel\"of degree}
+\label{sec:large-discrete}
+
+A large closed discrete subspace forces a large Lindel\"of degree.
+For the construction of a point of large character in
+\cref{thm:tail-apex} we need only a discrete subspace of the same
+cardinality as the space. Here are ways to supply one.
+
+\subsection{Compact sets of prefix tests}
+
+Let $\lambda$ be an uncountable strong limit cardinal of countable cofinality.
+Choose infinite cardinals $\mu_n$ increasing to $\lambda$ with
+$2^{\mu_n}\le\mu_{n+1}$. Write $I=\prod_{n<\omega}\mu_n$. Then
+$|I|=2^\lambda$. The upper bound follows from
+$|I|\le\lambda^{\aleph_0}$. For the lower bound encode a subset of
+$\lambda$ by placing its restriction to $\mu_n$ in coordinate $n+1$.
+
+In $\Cant^I$ consider the functions whose values on $I$ depend only
+on a fixed finite initial segment of their argument. For a fixed
+length these form a compact set of size at most $\lambda$, as the
+continuous image of the cube indexed by prefixes of that length.
+Their union is dense, since sufficiently long prefixes separate
+any finite set of distinct elements of $I$. Add the zero vector
+and all the vectors supported at one point. The latter form a
+discrete subspace of size $2^\lambda$, and together with zero
+they form a compact set. The union is still a countable union of
+compacta and has countable cellularity by density. Its density is
+exactly $\lambda$. Indeed, the prefix tests give the upper bound,
+and no smaller set can be dense in the full cube, by the strong
+limit hypothesis and the formula for the density of a cube.
+Thus with $2^\lambda$ points we can keep $c=L=o$, $d=\lambda$ and
+$s=2^\lambda$.
+
+A smaller version works at $\lambda=o$. In $\Cant^\cont$ use
+any countable dense subset in place of the prefix tests, and add
+the same compact set of unit vectors and zero.
+
+\subsection{Splitting a closed remainder}
+
+We can instead take a separable space with $2^\cont$ points if
+we allow $L$ to rise to $\cont$. Start with $\beta\N$.
+Every infinite closed subset has size $2^\cont$. To prove this,
+split off successively disjoint clopen sets each meeting the closed
+set $K$. At each step separate two points of the remaining part
+by complementary clopens, retaining an infinite part for the next
+step. Pick a point of $K$ in each clopen set. The corresponding
+subsets of $\N$ are disjoint, so the ultrafilter construction of
+\cref{sec:example-remainder} embeds $\beta\N$ into the closure of
+the chosen points, hence into $K$.
+
+There are at most $2^\cont$ closed sets because the weight is $\cont$.
+Enumerate the infinite closed subsets of $\N^*$ in a list of length
+$2^\cont$, allowing repetitions. From each choose two fresh points.
+At each step fewer than $2^\cont$ have been used. Let $E$ consist
+of the first choices. It has size $2^\cont$ but contains no infinite
+closed subset of $\beta\N$, because each such subset contained in
+the remainder has a second choice outside $E$.
+
+At $p\in E$ shrink the ordinary neighbourhood $V$ to
+$\{p\}\cup(V\cap\N)$. Leave all other local bases unchanged.
+The new neighbourhoods at $p$ are open since all the other points
+in them are isolated. The topology remains Hausdorff, $\N$ remains
+dense, and $E$ is discrete. From an open cover select at most $\cont$
+members covering the complement of $E$, by using the old base there.
+More precisely, use one covering set for each old basic open set
+contained in some covering set. The union of these basic sets has
+closed complement contained in $E$, hence only finitely many points
+remain. This proves $L\le\cont$.
+
+Apply \cref{thm:tail-apex} and take a sum with the tangent-disc
+example on $\cont$ points. This last step raises $L$ to exactly
+$\cont$ if necessary. We get
+\[
+       (o,o,2^{2^\cont},\cont,2^{2^\cont},2^\cont).
+\]
+
+\subsection{Successor levels}
+
+Here is another use of the same counting argument. Suppose
+$\theta=\kappa^{\aleph_0}>\kappa$. In the branch space of the first
+section choose $\kappa^+$ distinct points, arranging every cylinder
+to contain $\kappa^+$ of them. This is possible by recursion over
+the $\kappa^+$ requirements, since each cylinder has size $\theta$.
+Enumerate the chosen subspace in type $\kappa^+$, and refine the
+topology by all final segments. A local base at index $\alpha$
+consists of the cylinders there intersected with $[\alpha,\kappa^+)$.
+The density is $\kappa^+$ by regularity, and the character is countable.
+Two such basic neighbourhoods using the same cylinder always meet.
+Each cover by basic neighbourhoods reduces to at most $\kappa$ of
+them by taking the earliest starting index for each cylinder.
+The partition by first letter still witnesses both lower bounds.
+Consequently this space has vector
+\[
+               (\kappa,\kappa^+,\kappa^+,\kappa,o,\kappa^+).
+\]
+This construction uses a level immediately above $\kappa$, whether
+or not the full branch space has that size.

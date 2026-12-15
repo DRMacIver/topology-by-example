@@ -15,10 +15,14 @@ public import TopologyByExample.Cardinals.Basic
 public import TopologyByExample.Cardinals.CountableExtent
 public import TopologyByExample.Cardinals.CountableSpread
 public import TopologyByExample.Cardinals.FiniteProfileSigns
+public import TopologyByExample.Cardinals.Inequalities
 public import TopologyByExample.Cardinals.Sizes
+public import TopologyByExample.Cardinals.StandardCountDuplicate
 public import TopologyByExample.Cardinals.StandardCubeValues
 public import TopologyByExample.Cardinals.StandardLines
 public import TopologyByExample.Cardinals.StandardLoopCube
+public import TopologyByExample.Cardinals.StandardNovakDouble
+public import TopologyByExample.Cardinals.StandardNovakPowers
 public import TopologyByExample.Cardinals.StandardOrdinals
 public import TopologyByExample.Cardinals.StandardPlank
 public import TopologyByExample.Cardinals.StandardStoneWilansky
@@ -842,6 +846,12 @@ example : Nontrivial TopologyByExample.CofiniteNatChain :=
     inferInstance
 -- cofinite-point-duplicate-countable-branch-space
 noncomputable example : TopologicalSpace (TopologyByExample.CofinitePoint (TopologyByExample.AlexandroffDuplicate TopologyByExample.CountableCoreExample.Point)) := inferInstance
+-- cofinite-point-duplicate-countable-branch-space: second-countable = false
+example : ¬(SecondCountableTopology (TopologyByExample.CofinitePoint (TopologyByExample.AlexandroffDuplicate TopologyByExample.CountableCoreExample.Point))) :=
+    mt TopologyByExample.Cardinals.weight_eq_aleph0_iff.mpr (ne_of_gt (lt_of_lt_of_le (Cardinal.aleph0_lt_continuum) TopologyByExample.Cardinals.Standard.cofiniteDuplicateBranch_weight))
+-- cofinite-point-duplicate-countable-branch-space: countable-pi-weight = true
+example : TopologyByExample.CountablePiWeight (TopologyByExample.CofinitePoint (TopologyByExample.AlexandroffDuplicate TopologyByExample.CountableCoreExample.Point)) :=
+    TopologyByExample.Cardinals.piWeight_eq_aleph0_iff.mp (TopologyByExample.Cardinals.Standard.cofiniteDuplicateBranch_piWeight)
 -- Condition nonempty of cofinite-point-duplicate-countable-branch-space
 example : Nonempty (TopologyByExample.CofinitePoint (TopologyByExample.AlexandroffDuplicate TopologyByExample.CountableCoreExample.Point)) :=
     inferInstance
@@ -1545,6 +1555,24 @@ example : ¬(T2Space TopologyByExample.DoubleTightNovak.Space) :=
 -- double-tight-novak: totally-disconnected = true
 example : TotallyDisconnectedSpace TopologyByExample.DoubleTightNovak.Space :=
     TopologyByExample.MainClosures.doubleTightNovak_totallyDisconnectedSpace
+-- double-tight-novak: cardinality-2-to-c = true
+example : Cardinal.mk TopologyByExample.DoubleTightNovak.Space = 2 ^ Cardinal.continuum :=
+    TopologyByExample.Cardinals.Standard.doubleTightNovak_size
+-- double-tight-novak: countable-spread = false
+example : ¬(TopologyByExample.CountableSpread TopologyByExample.DoubleTightNovak.Space) :=
+    mt TopologyByExample.Cardinals.spread_eq_aleph0_iff.mpr (ne_of_gt (lt_of_lt_of_le (Cardinal.aleph0_lt_continuum.trans (Cardinal.cantor _)) TopologyByExample.Cardinals.Standard.doubleTightNovak_spread))
+-- double-tight-novak: weight-at-most-c = false
+example : ¬(TopologyByExample.WeightAtMostContinuum TopologyByExample.DoubleTightNovak.Space) :=
+    mt TopologyByExample.Cardinals.weight_le_continuum_iff.mpr (not_le_of_gt ((Cardinal.cantor _).trans_le (TopologyByExample.Cardinals.Standard.doubleTightNovak_lindelofDegree.trans (TopologyByExample.Cardinals.lindelofDegree_le_weight _))))
+-- double-tight-novak: lindelof = false
+example : ¬(LindelofSpace TopologyByExample.DoubleTightNovak.Space) :=
+    mt TopologyByExample.Cardinals.lindelofDegree_eq_aleph0_iff.mpr (ne_of_gt (lt_of_lt_of_le (Cardinal.aleph0_lt_continuum.trans (Cardinal.cantor _)) TopologyByExample.Cardinals.Standard.doubleTightNovak_lindelofDegree))
+-- double-tight-novak: countable-pi-weight = true
+example : TopologyByExample.CountablePiWeight TopologyByExample.DoubleTightNovak.Space :=
+    TopologyByExample.Cardinals.piWeight_eq_aleph0_iff.mp (le_antisymm TopologyByExample.Cardinals.Standard.doubleTightNovak_piWeight (TopologyByExample.Cardinals.aleph0_le_piWeight _))
+-- double-tight-novak: first-countable = false
+example : ¬(FirstCountableTopology TopologyByExample.DoubleTightNovak.Space) :=
+    mt TopologyByExample.Cardinals.character_eq_aleph0_iff.mpr (ne_of_gt (lt_of_lt_of_le (Cardinal.aleph0_lt_continuum) TopologyByExample.Cardinals.Standard.doubleTightNovak_character))
 -- efimov-non-tight-ord-ad-prod-conn
 noncomputable example (required_pos_diamond : TopologyByExample.OrdinalCombinatorics.Diamond) : TopologicalSpace (TopologyByExample.EfimovNonTightOrdADProdConn.Space required_pos_diamond) := inferInstance
 -- efimov-non-tight-ord-ad-prod-conn: compact = true
@@ -2483,6 +2511,27 @@ example : BaireSpace (TopologyByExample.Spaces.NovakCofiniteExtension.Space × T
 -- novak-cofinite-extension-square: countably-metacompact = false
 example : ¬(TopologyByExample.CountablyMetacompactSpace (TopologyByExample.Spaces.NovakCofiniteExtension.Space × TopologyByExample.Spaces.NovakCofiniteExtension.Space)) :=
     TopologyByExample.Spaces.NovakCofiniteExtension.not_countablyMetacompactSpace_square
+-- novak-cofinite-extension-square: cardinality-2-to-c = true
+example : Cardinal.mk (TopologyByExample.Spaces.NovakCofiniteExtension.Space × TopologyByExample.Spaces.NovakCofiniteExtension.Space) = 2 ^ Cardinal.continuum :=
+    TopologyByExample.Cardinals.Standard.novakCofiniteSquare_size
+-- novak-cofinite-extension-square: weight-at-most-c = true
+example : TopologyByExample.WeightAtMostContinuum (TopologyByExample.Spaces.NovakCofiniteExtension.Space × TopologyByExample.Spaces.NovakCofiniteExtension.Space) :=
+    TopologyByExample.Cardinals.weight_le_continuum_iff.mp (TopologyByExample.Cardinals.Standard.novakCofiniteSquare_weight)
+-- novak-cofinite-extension-square: countable-spread = false
+example : ¬(TopologyByExample.CountableSpread (TopologyByExample.Spaces.NovakCofiniteExtension.Space × TopologyByExample.Spaces.NovakCofiniteExtension.Space)) :=
+    mt TopologyByExample.Cardinals.spread_eq_aleph0_iff.mpr (ne_of_gt (lt_of_lt_of_le (Cardinal.aleph0_lt_continuum) TopologyByExample.Cardinals.Standard.novakCofiniteSquare_spread))
+-- novak-cofinite-extension-square: countable-tightness = false
+example : ¬(TopologyByExample.CountablyTightSpace (TopologyByExample.Spaces.NovakCofiniteExtension.Space × TopologyByExample.Spaces.NovakCofiniteExtension.Space)) :=
+    mt TopologyByExample.Cardinals.tightness_eq_aleph0_iff.mpr (ne_of_gt (lt_of_lt_of_le (Cardinal.aleph0_lt_continuum) TopologyByExample.Cardinals.Standard.novakCofiniteSquare_tightness))
+-- novak-cofinite-extension-square: gdelta-points = false
+example : ¬(∀ x : (TopologyByExample.Spaces.NovakCofiniteExtension.Space × TopologyByExample.Spaces.NovakCofiniteExtension.Space), IsGδ ({x} : Set (TopologyByExample.Spaces.NovakCofiniteExtension.Space × TopologyByExample.Spaces.NovakCofiniteExtension.Space))) :=
+    fun h ↦ by have := TopologyByExample.t1Space_of_gdeltaPoints h; exact (ne_of_gt (lt_of_lt_of_le (Cardinal.aleph0_lt_continuum) TopologyByExample.Cardinals.Standard.novakCofiniteSquare_pseudocharacter)) (TopologyByExample.Cardinals.pseudocharacter_eq_aleph0_iff.mpr h)
+-- novak-cofinite-extension-square: lindelof = false
+example : ¬(LindelofSpace (TopologyByExample.Spaces.NovakCofiniteExtension.Space × TopologyByExample.Spaces.NovakCofiniteExtension.Space)) :=
+    mt TopologyByExample.Cardinals.lindelofDegree_eq_aleph0_iff.mpr (ne_of_gt (lt_of_lt_of_le (Cardinal.aleph0_lt_continuum) TopologyByExample.Cardinals.Standard.novakCofiniteSquare_lindelofDegree))
+-- novak-cofinite-extension-square: countable-pi-character = false
+example : ¬(TopologyByExample.CountablePiCharacter (TopologyByExample.Spaces.NovakCofiniteExtension.Space × TopologyByExample.Spaces.NovakCofiniteExtension.Space)) :=
+    mt TopologyByExample.Cardinals.piCharacter_eq_aleph0_iff.mpr (ne_of_gt (lt_of_lt_of_le (Cardinal.aleph0_lt_continuum) TopologyByExample.Cardinals.Standard.novakCofiniteSquare_piCharacter))
 -- Condition nonempty of novak-cofinite-extension-square
 example : Nonempty (TopologyByExample.Spaces.NovakCofiniteExtension.Space × TopologyByExample.Spaces.NovakCofiniteExtension.Space) :=
     inferInstance
