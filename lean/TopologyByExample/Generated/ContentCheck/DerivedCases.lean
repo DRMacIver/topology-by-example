@@ -40,6 +40,7 @@ public import TopologyByExample.Spaces.AlteredLongRay
 public import TopologyByExample.Spaces.ArclessDecomposableContinuum
 public import TopologyByExample.Spaces.ArclessDecomposableProperties
 public import TopologyByExample.Spaces.AttachedDispersionFan
+public import TopologyByExample.Spaces.BabelCube
 public import TopologyByExample.Spaces.BaireMetricC
 public import TopologyByExample.Spaces.BaireSpace
 public import TopologyByExample.Spaces.BaloghSpaces
@@ -172,6 +173,7 @@ public import TopologyByExample.Spaces.EllentuckBaire
 public import TopologyByExample.Spaces.EllentuckNormality
 public import TopologyByExample.Spaces.ErdosCardinality
 public import TopologyByExample.Spaces.ErdosClosure
+public import TopologyByExample.Spaces.ErdosInfinity
 public import TopologyByExample.Spaces.ErdosNormExtension
 public import TopologyByExample.Spaces.ErdosProfile
 public import TopologyByExample.Spaces.ErdosSpace
@@ -2864,6 +2866,44 @@ example (branchAxiom1 : ¬(Cardinal.continuum.{0} = Cardinal.aleph 1)) : ¬(Card
     intro h1
     exact («conditional_rule.not-ch-cardinality-aleph-one-implies-cardinality-less-than-c» (a1 := a1) (X := X) (h1 := h1) : Cardinal.mk TopologyByExample.AttachedKnasterOmegaOneTychonoffBouquet < Cardinal.continuum)
   have h1 : ¬(Cardinal.mk TopologyByExample.AttachedKnasterOmegaOneTychonoffBouquet = Cardinal.aleph 1) := propLogic4 (Cardinal.mk TopologyByExample.AttachedKnasterOmegaOneTychonoffBouquet = Cardinal.aleph 1) (Cardinal.mk TopologyByExample.AttachedKnasterOmegaOneTychonoffBouquet < Cardinal.continuum) h2 h5
+  exact h1
+
+set_option maxHeartbeats 800000 in
+-- Reconstructing deep conditional proof trees needs extra elaboration steps.
+set_option linter.unusedTactic false in
+-- Derived case of babel-cube/cardinality-aleph-one under ch: true
+example (branchAxiom1 : Cardinal.continuum.{0} = Cardinal.aleph 1) : Cardinal.mk TopologyByExample.BabelCube = Cardinal.aleph 1 := by
+  classical
+  have h2 : Cardinal.mk TopologyByExample.BabelCube = Cardinal.continuum := TopologyByExample.BabelCube.mk_eq_continuum
+  have h3 : (Cardinal.mk TopologyByExample.BabelCube = Cardinal.continuum) → (Cardinal.mk TopologyByExample.BabelCube = Cardinal.aleph 1) := by
+    clear * - branchAxiom1
+    let a1 : Cardinal.continuum.{0} = Cardinal.aleph 1 := branchAxiom1
+    let X : Type _ := TopologyByExample.BabelCube
+    intro h1
+    exact («conditional_rule.ch-cardinality-c-implies-cardinality-aleph-one» (a1 := a1) (X := X) (h1 := h1) : Cardinal.mk TopologyByExample.BabelCube = Cardinal.aleph 1)
+  have h1 : Cardinal.mk TopologyByExample.BabelCube = Cardinal.aleph 1 := propLogic1 (Cardinal.mk TopologyByExample.BabelCube = Cardinal.aleph 1) (Cardinal.mk TopologyByExample.BabelCube = Cardinal.continuum) h2 h3
+  exact h1
+
+set_option maxHeartbeats 800000 in
+-- Reconstructing deep conditional proof trees needs extra elaboration steps.
+set_option linter.unusedTactic false in
+-- Derived case of babel-cube/cardinality-aleph-one under ~ch: false
+example (branchAxiom1 : ¬(Cardinal.continuum.{0} = Cardinal.aleph 1)) : ¬(Cardinal.mk TopologyByExample.BabelCube = Cardinal.aleph 1) := by
+  classical
+  have h3 : Cardinal.mk TopologyByExample.BabelCube = Cardinal.continuum := TopologyByExample.BabelCube.mk_eq_continuum
+  have h4 : (Cardinal.mk TopologyByExample.BabelCube = Cardinal.continuum) → (¬(Cardinal.mk TopologyByExample.BabelCube < Cardinal.continuum)) := by
+    clear * -
+    let X : Type _ := TopologyByExample.BabelCube
+    intro h1
+    exact («conditional_rule.cardinality-c-implies-not-cardinality-less-than-c» (X := X) (h1 := h1) : ¬(Cardinal.mk TopologyByExample.BabelCube < Cardinal.continuum))
+  have h2 : ¬(Cardinal.mk TopologyByExample.BabelCube < Cardinal.continuum) := propLogic2 (Cardinal.mk TopologyByExample.BabelCube = Cardinal.continuum) (Cardinal.mk TopologyByExample.BabelCube < Cardinal.continuum) h3 h4
+  have h5 : (Cardinal.mk TopologyByExample.BabelCube = Cardinal.aleph 1) → (Cardinal.mk TopologyByExample.BabelCube < Cardinal.continuum) := by
+    clear * - branchAxiom1
+    let a1 : ¬(Cardinal.continuum.{0} = Cardinal.aleph 1) := branchAxiom1
+    let X : Type _ := TopologyByExample.BabelCube
+    intro h1
+    exact («conditional_rule.not-ch-cardinality-aleph-one-implies-cardinality-less-than-c» (a1 := a1) (X := X) (h1 := h1) : Cardinal.mk TopologyByExample.BabelCube < Cardinal.continuum)
+  have h1 : ¬(Cardinal.mk TopologyByExample.BabelCube = Cardinal.aleph 1) := propLogic4 (Cardinal.mk TopologyByExample.BabelCube = Cardinal.aleph 1) (Cardinal.mk TopologyByExample.BabelCube < Cardinal.continuum) h2 h5
   exact h1
 
 set_option maxHeartbeats 800000 in
@@ -10265,6 +10305,44 @@ example (branchAxiom1 : ¬(Cardinal.continuum.{0} = Cardinal.aleph 1)) : ¬(Card
     intro h1
     exact («conditional_rule.not-ch-cardinality-aleph-one-implies-cardinality-less-than-c» (a1 := a1) (X := X) (h1 := h1) : Cardinal.mk TopologyByExample.ConeLexicographicSquare < Cardinal.continuum)
   have h1 : ¬(Cardinal.mk TopologyByExample.ConeLexicographicSquare = Cardinal.aleph 1) := propLogic4 (Cardinal.mk TopologyByExample.ConeLexicographicSquare = Cardinal.aleph 1) (Cardinal.mk TopologyByExample.ConeLexicographicSquare < Cardinal.continuum) h2 h5
+  exact h1
+
+set_option maxHeartbeats 800000 in
+-- Reconstructing deep conditional proof trees needs extra elaboration steps.
+set_option linter.unusedTactic false in
+-- Derived case of connected-babel-cube/cardinality-aleph-one under ch: true
+example (branchAxiom1 : Cardinal.continuum.{0} = Cardinal.aleph 1) : Cardinal.mk TopologyByExample.ConnectedBabelCube = Cardinal.aleph 1 := by
+  classical
+  have h2 : Cardinal.mk TopologyByExample.ConnectedBabelCube = Cardinal.continuum := TopologyByExample.ConnectedBabelCube.mk_eq_continuum
+  have h3 : (Cardinal.mk TopologyByExample.ConnectedBabelCube = Cardinal.continuum) → (Cardinal.mk TopologyByExample.ConnectedBabelCube = Cardinal.aleph 1) := by
+    clear * - branchAxiom1
+    let a1 : Cardinal.continuum.{0} = Cardinal.aleph 1 := branchAxiom1
+    let X : Type _ := TopologyByExample.ConnectedBabelCube
+    intro h1
+    exact («conditional_rule.ch-cardinality-c-implies-cardinality-aleph-one» (a1 := a1) (X := X) (h1 := h1) : Cardinal.mk TopologyByExample.ConnectedBabelCube = Cardinal.aleph 1)
+  have h1 : Cardinal.mk TopologyByExample.ConnectedBabelCube = Cardinal.aleph 1 := propLogic1 (Cardinal.mk TopologyByExample.ConnectedBabelCube = Cardinal.aleph 1) (Cardinal.mk TopologyByExample.ConnectedBabelCube = Cardinal.continuum) h2 h3
+  exact h1
+
+set_option maxHeartbeats 800000 in
+-- Reconstructing deep conditional proof trees needs extra elaboration steps.
+set_option linter.unusedTactic false in
+-- Derived case of connected-babel-cube/cardinality-aleph-one under ~ch: false
+example (branchAxiom1 : ¬(Cardinal.continuum.{0} = Cardinal.aleph 1)) : ¬(Cardinal.mk TopologyByExample.ConnectedBabelCube = Cardinal.aleph 1) := by
+  classical
+  have h3 : Cardinal.mk TopologyByExample.ConnectedBabelCube = Cardinal.continuum := TopologyByExample.ConnectedBabelCube.mk_eq_continuum
+  have h4 : (Cardinal.mk TopologyByExample.ConnectedBabelCube = Cardinal.continuum) → (¬(Cardinal.mk TopologyByExample.ConnectedBabelCube < Cardinal.continuum)) := by
+    clear * -
+    let X : Type _ := TopologyByExample.ConnectedBabelCube
+    intro h1
+    exact («conditional_rule.cardinality-c-implies-not-cardinality-less-than-c» (X := X) (h1 := h1) : ¬(Cardinal.mk TopologyByExample.ConnectedBabelCube < Cardinal.continuum))
+  have h2 : ¬(Cardinal.mk TopologyByExample.ConnectedBabelCube < Cardinal.continuum) := propLogic2 (Cardinal.mk TopologyByExample.ConnectedBabelCube = Cardinal.continuum) (Cardinal.mk TopologyByExample.ConnectedBabelCube < Cardinal.continuum) h3 h4
+  have h5 : (Cardinal.mk TopologyByExample.ConnectedBabelCube = Cardinal.aleph 1) → (Cardinal.mk TopologyByExample.ConnectedBabelCube < Cardinal.continuum) := by
+    clear * - branchAxiom1
+    let a1 : ¬(Cardinal.continuum.{0} = Cardinal.aleph 1) := branchAxiom1
+    let X : Type _ := TopologyByExample.ConnectedBabelCube
+    intro h1
+    exact («conditional_rule.not-ch-cardinality-aleph-one-implies-cardinality-less-than-c» (a1 := a1) (X := X) (h1 := h1) : Cardinal.mk TopologyByExample.ConnectedBabelCube < Cardinal.continuum)
+  have h1 : ¬(Cardinal.mk TopologyByExample.ConnectedBabelCube = Cardinal.aleph 1) := propLogic4 (Cardinal.mk TopologyByExample.ConnectedBabelCube = Cardinal.aleph 1) (Cardinal.mk TopologyByExample.ConnectedBabelCube < Cardinal.continuum) h2 h5
   exact h1
 
 set_option maxHeartbeats 800000 in
