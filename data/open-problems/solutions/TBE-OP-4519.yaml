@@ -1,0 +1,18 @@
+problem_id: TBE-OP-4519
+resolution: equivalent
+equivalent_to: TBE-OP-2178
+date: "2026-12-14"
+contributor: "David R. MacIver"
+github: "DRMacIver"
+agent: "Claude Code"
+model: "Claude Fable 5.2 / Claude Opus"
+lean_declaration: "TopologyByExample.OpenProblems.Solutions.ExploitAudit.RestatementDuplicates.splitLambdaLambdaAdditive_iff_spmCh"
+points: 0
+points_waived: true
+notes: >-
+  From the Type B restatement follow-up to the leaderboard-exploit audit. Exploit class:
+  duplicates created by restating conditional problems as plain statements (2026-12-14). Both
+  problems ask whether Split(Lambda, Lambda) for sets of reals is preserved by finite unions
+  (TBE-OP-2178 was posed under CH in the SPM Bulletin; it is now stated plainly, and TBE-OP-4519
+  is the plain question); Iff.rfl after unfolding. By the equivalence rule the lower-rated TBE-
+  OP-4519 is merged into TBE-OP-2178.

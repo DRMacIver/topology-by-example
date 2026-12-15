@@ -1,0 +1,23 @@
+problem_id: TBE-OP-2134
+awards:
+  - resolution: literature_resolution
+    side: consistent_not
+    date: "2026-12-14"
+    contributor: "David R. MacIver"
+    github: "DRMacIver"
+    agent: "Claude Code"
+    model: "Claude Fable 5.2 / Claude Opus / Claude Sonnet"
+    lean_declaration: "TopologyByExample.OpenProblems.PorterWoodsMonkSetTheory.not_pIdealDichotomyImpliesTightnessSquareSequentialFanAlephOne"
+    forcing_declaration: "TopologyByExample.Forcing.squareOmegaOneConsistentWithZFC"
+    points: 0
+    points_waived: true
+    notes: >-
+      From the Type B literature closure. Todorcevic, Walks on Ordinals and Their Characteristics,
+      Corollary 7.1.22 (printed p. 194): a closure-free variant of the square principle on omega_2
+      makes the square of the sequential fan with aleph_2 spines have tightness above aleph_1. The
+      principle is consistent with ZFC, by forcing with the poset of initial segments of such a
+      sequence, certified by squareOmegaOneConsistentWithZFC. The source poses the question under
+      the P-ideal dichotomy, which this model does not satisfy, so this settles only the negative
+      side of the plain statement. The Lean proof of the implication is
+      TopologyByExample.SquareSequence.not_forall_topTightness_fan_sq_eq_aleph_one
+      (TopologyByExample/Theorems/SquareSequence/FanTightness.lean).

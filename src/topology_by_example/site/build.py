@@ -163,6 +163,7 @@ OUT_DIRS = {**KIND_DIRS, "operator": "constructions", "slice": "monographs"}
 #: count is shown or None); the pages of a kind's directory count as that destination's section.
 NAV_GROUPS = (
     ("Catalogue", (("spaces/index.html", "Spaces", "space"), ("properties/index.html", "Properties", "property"),
+                   ("cardinals/index.html", "Cardinal functions", None),
                    ("theorems/index.html", "Theorems", "theorem"),
                    ("constructions/index.html", "Constructions", "operator"))),
     ("Explore", (("grid.html", "The grid", None), ("implications/index.html", "Implications", None),
@@ -784,6 +785,8 @@ class Site:
         # facts (values of secondary properties): all of them can be premises of a derivation
         self.fact_cells = all_facts(c)
         self.cell.update({(x.space, x.property): x for x in self.fact_cells})
+        from .cardinals import CardinalTables
+        self.cardinals = CardinalTables(self.all, c) if (c.root / "cardinals.yaml").exists() else None
         self._compute_facts()
         # --strict checks each published study's coordinates, not unrelated profile gaps.
         required_cells = {(sid, p) for sl in full.slices.values() if sl.sparse is None
@@ -1275,6 +1278,11 @@ class Site:
                 self.listed_facts[x.space].append(x)
         shown = {(x.space, x.property) for xs in self.listed_facts.values() for x in xs}
         todo = [x for x in self.cells] + [x for xs in self.listed_facts.values() for x in xs]
+        if self.cardinals:
+            for key in sorted(self.cardinals.used):
+                if key not in shown and not self.c.properties[key[1]].main:
+                    shown.add(key)
+                    todo.append(self.cell[key])
         while todo:
             x = todo.pop()
             d = x.derivation
@@ -3821,6 +3829,8 @@ class Site:
         for heading, items in NAV_GROUPS:
             xs = []
             for path, label, kind in items:
+                if path.startswith("cardinals/") and not self.cardinals:
+                    continue
                 if path.startswith("lean/") and not self.lean_modules:
                     continue
                 if kind == "slice":
@@ -5064,6 +5074,11 @@ class Site:
             ("find.html", "find.html", dict),
             ("errata.html", "errata.html", dict),
         ]
+        if self.cardinals:
+            specs.append(("cardinals/index.html", "cardinals.html", dict))
+            for key, function in self.cardinals.functions.items():
+                specs.append((f"cardinals/{key}.html", "cardinal.html",
+                              functools.partial(dict, key=key, function=function)))
         for fid, f in c.families.items():
             specs.append((self.page_path("family", fid), "family.html", functools.partial(dict, rid=fid, rec=f)))
         for kind, table, tmpl in (("property", c.properties, "property.html"), ("space", c.spaces, "space.html"),

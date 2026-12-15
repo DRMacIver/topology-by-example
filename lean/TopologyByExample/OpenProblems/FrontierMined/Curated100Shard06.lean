@@ -4969,100 +4969,100 @@ def Curated100Frontier10034 : Prop :=
 
 /-! ### Follow-ups with arcs as embeddings -/
 
-/-- TBE-OP-11167: Space: arc connected, has a countable dispersion set, not Fréchet–Urysohn (with
+/-- TBE-OP-11198: Space: arc connected, has a countable dispersion set, not Fréchet–Urysohn (with
 arcs). Does there exist a topological space that is arc connected, has a countable dispersion set,
 and is not Fréchet–Urysohn, where arcs are embeddings of [0, 1]? -/
-def Curated100Frontier11167 : Prop :=
+def Curated100Frontier11198 : Prop :=
   ∃ (X : Type) (_ : TopologicalSpace X),
     TopologyByExample.ArcConnectedSpace X ∧
     TopologyByExample.HasCountableDispersionSet X ∧
     ¬(FrechetUrysohnSpace X)
 
-/-- TBE-OP-11168: Space: arc connected, has a countable dispersion set, not sequential (with arcs).
+/-- TBE-OP-11199: Space: arc connected, has a countable dispersion set, not sequential (with arcs).
 Does there exist a topological space that is arc connected, has a countable dispersion set, and is
 not sequential, where arcs are embeddings of [0, 1]? -/
-def Curated100Frontier11168 : Prop :=
+def Curated100Frontier11199 : Prop :=
   ∃ (X : Type) (_ : TopologicalSpace X),
     TopologyByExample.ArcConnectedSpace X ∧
     TopologyByExample.HasCountableDispersionSet X ∧
     ¬(SequentialSpace X)
 
-/-- TBE-OP-11169: Space: arc connected, contains a copy of $\beta\mathbb{N}$, has a countable
+/-- TBE-OP-11200: Space: arc connected, contains a copy of $\beta\mathbb{N}$, has a countable
 dispersion set (with arcs). Does there exist a topological space that is arc connected, contains a
 copy of $\beta\mathbb{N}$, and has a countable dispersion set, where arcs are embeddings of [0, 1]?
 -/
-def Curated100Frontier11169 : Prop :=
+def Curated100Frontier11200 : Prop :=
   ∃ (X : Type) (_ : TopologicalSpace X),
     TopologyByExample.ArcConnectedSpace X ∧
     TopologyByExample.ContainsBetaNat X ∧
     TopologyByExample.HasCountableDispersionSet X
 
-/-- TBE-OP-11174: Space: arc connected, extremally disconnected, not weight at most $\mathfrak{c}$
+/-- TBE-OP-11205: Space: arc connected, extremally disconnected, not weight at most $\mathfrak{c}$
 (with arcs). Does there exist a topological space that is arc connected, is extremally disconnected,
 and does not have weight at most $\mathfrak{c}$, where arcs are embeddings of [0, 1]? -/
-def Curated100Frontier11174 : Prop :=
+def Curated100Frontier11205 : Prop :=
   ∃ (X : Type) (_ : TopologicalSpace X),
     TopologyByExample.ArcConnectedSpace X ∧
     ExtremallyDisconnected X ∧
     ¬(TopologyByExample.WeightAtMostContinuum X)
 
-/-- TBE-OP-11181: Space: locally arc connected, semiregular, not coherent (with arcs). Does there
+/-- TBE-OP-11212: Space: locally arc connected, semiregular, not coherent (with arcs). Does there
 exist a topological space that is locally arc connected, is semiregular, and is not coherent, where
 arcs are embeddings of [0, 1]? -/
-def Curated100Frontier11181 : Prop :=
+def Curated100Frontier11212 : Prop :=
   ∃ (X : Type) (_ : TopologicalSpace X),
     TopologyByExample.LocallyArcConnectedSpace X ∧
     TopologyByExample.SemiregularSpace X ∧
     ¬(TopologyByExample.CoherentSpace X)
 
-/-- TBE-OP-11184: Space: has a countable dispersion set, locally arc connected, not sequential (with
+/-- TBE-OP-11215: Space: has a countable dispersion set, locally arc connected, not sequential (with
 arcs). Does there exist a topological space that has a countable dispersion set, is locally arc
 connected, and is not sequential, where arcs are embeddings of [0, 1]? -/
-def Curated100Frontier11184 : Prop :=
+def Curated100Frontier11215 : Prop :=
   ∃ (X : Type) (_ : TopologicalSpace X),
     TopologyByExample.HasCountableDispersionSet X ∧
     TopologyByExample.LocallyArcConnectedSpace X ∧
     ¬(SequentialSpace X)
 
-/-- TBE-OP-11185: Space: arc connected, KC square, not sober (with arcs). Does there exist a
+/-- TBE-OP-11216: Space: arc connected, KC square, not sober (with arcs). Does there exist a
 topological space that is arc connected, has a KC square, and is not sober, where arcs are
 embeddings of [0, 1]? -/
-def Curated100Frontier11185 : Prop :=
+def Curated100Frontier11216 : Prop :=
   ∃ (X : Type) (_ : TopologicalSpace X),
     TopologyByExample.ArcConnectedSpace X ∧
     TopologyByExample.KCSquare X ∧
     ¬(TopologyByExample.SoberSpace X)
 
-/-- TBE-OP-11190: Space: simply connected, unique sequential limits, not arc connected (with arcs).
+/-- TBE-OP-11221: Space: simply connected, unique sequential limits, not arc connected (with arcs).
 Does there exist a topological space that is simply connected, has unique sequential limits, and is
 not arc connected, where arcs are embeddings of [0, 1]? -/
-def Curated100Frontier11190 : Prop :=
+def Curated100Frontier11221 : Prop :=
   ∃ (X : Type) (_ : TopologicalSpace X),
     SimplyConnectedSpace X ∧
     TopologyByExample.UniqueSequentialLimitsSpace X ∧
     ¬(TopologyByExample.ArcConnectedSpace X)
 
-/-- TBE-OP-11191: Space: contractible, unique sequential limits, not arc connected (with arcs). Does
+/-- TBE-OP-11222: Space: contractible, unique sequential limits, not arc connected (with arcs). Does
 there exist a topological space that is contractible, has unique sequential limits, and is not arc
 connected, where arcs are embeddings of [0, 1]? -/
-def Curated100Frontier11191 : Prop :=
+def Curated100Frontier11222 : Prop :=
   ∃ (X : Type) (_ : TopologicalSpace X),
     ContractibleSpace X ∧
     TopologyByExample.UniqueSequentialLimitsSpace X ∧
     ¬(TopologyByExample.ArcConnectedSpace X)
 
-/-- TBE-OP-11192: Space: locally path connected, unique sequential limits, not locally arc connected
+/-- TBE-OP-11223: Space: locally path connected, unique sequential limits, not locally arc connected
 (with arcs). Does there exist a topological space that is locally path connected, has unique
 sequential limits, and is not locally arc connected, where arcs are embeddings of [0, 1]? -/
-def Curated100Frontier11192 : Prop :=
+def Curated100Frontier11223 : Prop :=
   ∃ (X : Type) (_ : TopologicalSpace X),
     LocallyPathConnectedSpace X ∧
     TopologyByExample.UniqueSequentialLimitsSpace X ∧
     ¬(TopologyByExample.LocallyArcConnectedSpace X)
-/-- TBE-OP-11195: Space: locally arc connected, unique sequential limits, not well-filtered (with
+/-- TBE-OP-11226: Space: locally arc connected, unique sequential limits, not well-filtered (with
 arcs). Does there exist a topological space that is locally arc connected, has unique sequential
 limits, and is not well-filtered, where arcs are embeddings of [0, 1]? -/
-def Curated100Frontier11195 : Prop :=
+def Curated100Frontier11226 : Prop :=
   ∃ (X : Type) (_ : TopologicalSpace X),
     TopologyByExample.LocallyArcConnectedSpace X ∧
     TopologyByExample.UniqueSequentialLimitsSpace X ∧

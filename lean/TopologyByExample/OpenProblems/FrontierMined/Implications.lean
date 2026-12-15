@@ -488,7 +488,7 @@ def TransferProductTychonoffCountablyMetacompact : Prop :=
 
 /-! ### Follow-ups with arcs as embeddings -/
 
-/-- TBE-OP-11193: Does a countable power reflect arc-connectedness? (with arcs). If the countable
+/-- TBE-OP-11224: Does a countable power reflect arc-connectedness? (with arcs). If the countable
 power X^ℕ of a topological space X is arc-connected, must X itself be arc-connected, where arcs are
 embeddings of [0, 1]? -/
 def TransferCountablePowerReflectsArcs : Prop :=

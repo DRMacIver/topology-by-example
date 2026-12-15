@@ -4938,10 +4938,10 @@ def Curated100Frontier8342 : Prop :=
 
 /-! ### Follow-ups with arcs as embeddings -/
 
-/-- TBE-OP-11183: Space: locally arc connected, unique sequential limits, not Hausdorff (with arcs).
+/-- TBE-OP-11214: Space: locally arc connected, unique sequential limits, not Hausdorff (with arcs).
 Does there exist a topological space that is locally arc connected, has unique sequential limits,
 and is not Hausdorff, where arcs are embeddings of [0, 1]? -/
-def Curated100Frontier11183 : Prop :=
+def Curated100Frontier11214 : Prop :=
   ∃ (X : Type) (_ : TopologicalSpace X),
     TopologyByExample.LocallyArcConnectedSpace X ∧
     TopologyByExample.UniqueSequentialLimitsSpace X ∧

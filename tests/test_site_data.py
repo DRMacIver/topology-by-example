@@ -737,3 +737,27 @@ def test_catalogue_answer_paths_have_live_lean_proofs(built):
             for edge in zip(path, path[1:]):
                 module, decl = site.lean_decl[site.answer_proofs[edge]]
                 assert module.page + '#' + site_build.fragment(decl.anchor) in html
+
+
+@pytest.mark.integration
+def test_cardinal_functions(built):
+    """Members have their own anchors and exact sizes use the underlying type."""
+    site = built.site
+    t = site.cardinals
+    assert len(t.functions) == 15
+    assert set(t.profiles) == set(site.c.spaces)
+    for sid in ("sierpinski-space", "real-line", "finite-discrete", "sorgenfrey-line"):
+        html = space_html(built, sid)
+        for key in t.functions:
+            assert html.count(f'id="cardinal-{key}"') == 1
+    assert t.profiles["sierpinski-space"].values["size"].exact == "2"
+    assert "Undefined outside T₁" in space_html(built, "sierpinski-space")
+    assert ("finite-discrete", "size") in t.witness
+    line = t.profiles["sorgenfrey-line"]
+    assert line.values["networkWeight"].exact == line.values["weight"].exact == "c"
+    assert line.values["density"].exact == line.values["piWeight"].exact == "aleph0"
+    assert line.order.compare("density", "weight") == "<"
+    grid = (built.out / "cardinals" / "index.html").read_text()
+    assert grid.count("data-order=") == len(t.profiles)
+    for k in t.functions:
+        assert (built.out / "cardinals" / f"{k}.html").is_file()
