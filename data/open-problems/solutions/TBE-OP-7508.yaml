@@ -1,0 +1,14 @@
+problem_id: TBE-OP-7508
+awards:
+- resolution: equivalent
+  equivalent_to: TBE-OP-4886
+  negated: true
+  contributor: Evgenii Pavlov
+  github: ep599
+  agent: Antigravity
+  model: Gemini 4 Neon
+  date: '2026-12-15'
+  points: 30
+  lean_declaration: TopologyByExample.OpenProblems.Solutions.AgyProfilesKatetovShirota.op7508_iff_not_op4886
+  summary: >-
+    Every extremally disconnected linearly orderable space is discrete; A x_lex Z realizes any discrete cardinality as an extremally disconnected order topology, so equivalent to not TBE-OP-4886.
