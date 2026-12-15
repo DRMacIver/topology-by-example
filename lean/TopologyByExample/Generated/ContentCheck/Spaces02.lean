@@ -24,6 +24,7 @@ public import TopologyByExample.Operators.SmythPowerdomain.Rat
 public import TopologyByExample.Operators.Sum
 public import TopologyByExample.Spaces.AlteredLongRay
 public import TopologyByExample.Spaces.AntipodalSequences
+public import TopologyByExample.Spaces.BetaNWithOpenPointOverTwoUltrafilters
 public import TopologyByExample.Spaces.BiconnectedBridgeParacompactProfiles
 public import TopologyByExample.Spaces.BiconnectedBridgeProfiles
 public import TopologyByExample.Spaces.BingPart01
@@ -645,6 +646,29 @@ noncomputable example := @TopologyByExample.AlteredLongRay.not_regular_at_infty
 assert_standard_axioms TopologyByExample.AlteredLongRay.not_regular_at_infty
 -- Condition nonempty of altered-long-ray
 example : Nonempty TopologyByExample.AlteredLongRay :=
+    inferInstance
+-- beta-n-with-open-point-over-two-ultrafilters
+noncomputable example : TopologicalSpace TopologyByExample.BetaNWithOpenPoint := inferInstance
+-- beta-n-with-open-point-over-two-ultrafilters: compact = true
+example : CompactSpace TopologyByExample.BetaNWithOpenPoint :=
+    TopologyByExample.BetaNWithOpenPoint.compactSpace
+-- beta-n-with-open-point-over-two-ultrafilters: f-space = true
+example : TopologyByExample.FSpace TopologyByExample.BetaNWithOpenPoint :=
+    TopologyByExample.BetaNWithOpenPoint.fSpace
+-- beta-n-with-open-point-over-two-ultrafilters: t0 = true
+example : T0Space TopologyByExample.BetaNWithOpenPoint :=
+    TopologyByExample.BetaNWithOpenPoint.t0Space
+-- beta-n-with-open-point-over-two-ultrafilters: t1 = false
+example : ¬(T1Space TopologyByExample.BetaNWithOpenPoint) :=
+    TopologyByExample.BetaNWithOpenPoint.not_t1Space
+-- beta-n-with-open-point-over-two-ultrafilters: zero-set-f-space = false
+example : ¬(TopologyByExample.ZeroSetFSpace TopologyByExample.BetaNWithOpenPoint) :=
+    TopologyByExample.BetaNWithOpenPoint.not_zeroSetFSpace
+-- Condition nonempty of beta-n-with-open-point-over-two-ultrafilters
+example : Nonempty TopologyByExample.BetaNWithOpenPoint :=
+    inferInstance
+-- Condition nontrivial of beta-n-with-open-point-over-two-ultrafilters
+example : Nontrivial TopologyByExample.BetaNWithOpenPoint :=
     inferInstance
 -- branching-chains-scott
 noncomputable example : TopologicalSpace TopologyByExample.BranchingChains.Point := inferInstance

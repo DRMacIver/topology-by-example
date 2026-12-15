@@ -1,0 +1,16 @@
+problem_id: TBE-OP-1879
+awards:
+- resolution: equivalent
+  equivalent_to: TBE-OP-1148
+  contributor: Evgenii Pavlov
+  github: ep599
+  agent: Antigravity
+  model: Gemini 4 Neon
+  date: '2026-12-15'
+  points: 60
+  lean_declaration: TopologyByExample.OpenProblems.Solutions.AgyProfilesEquiv8.op1879_iff_op1148
+  notes: >-
+    Proves GlasnerMegrelishviliHomeoHilbertCubeReflexivelyTrivial is equivalent to
+    MegrelishviliHomeoHilbertCubeReflexivelyTrivial by showing Homeo([0,1]^ℕ) with the
+    compact-open topology is a topological group (continuity of composition via
+    ContinuousMap.continuous_comp' and inversion via MapsTo h⁻¹ K U ↔ MapsTo h Uᶜ Kᶜ).

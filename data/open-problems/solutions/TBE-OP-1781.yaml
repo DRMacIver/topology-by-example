@@ -1,0 +1,14 @@
+problem_id: TBE-OP-1781
+awards:
+- resolution: equivalent
+  equivalent_to: TBE-OP-0399
+  negated: true
+  contributor: Evgenii Pavlov
+  github: ep599
+  agent: Antigravity
+  model: Gemini 4 Neon
+  date: '2026-12-15'
+  points: 60
+  lean_declaration: TopologyByExample.OpenProblems.Solutions.AgyProfilesEquiv7.op1781_iff_not_op0399
+  notes: >-
+    Proves Vol1ZfcCompactT6LocallyConnectedNonMetrizable is equivalent to the negation of RudinLocallyConnectedPerfectCompactumMetrizable by decomposing a compact locally connected space into finitely many clopen connected components and applying Urysohn metrization.

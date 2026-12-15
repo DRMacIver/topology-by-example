@@ -1,0 +1,15 @@
+problem_id: TBE-OP-10013
+resolution: proved
+date: '2026-12-14'
+contributor: Deklan Webster
+github: deklanw
+agent: Claude Code
+model: Claude Opus 5.5 / GPT-6.1 Terra
+lean_declaration: TopologyByExample.OpenProblems.Solutions.TbeOp10013.curated100Frontier10013
+notes: >-
+  The ultrafilter corkscrew tree over the Stone-Čech compactification of the natural numbers is
+  Hausdorff and strongly connected (every continuous real-valued function on it is constant), and
+  its stage-0 copy of the base is a closed embedding of βℕ. The proof uses no hypothesis beyond ZFC.
+  Not claimed as new. GPT-6.1 Terra wrote the natural-language resolution; Claude Opus 5.5 reviewed
+  it, wrote the Lean proof, and separate Claude Opus 5.5 sessions reviewed the Lean.
+points: 10

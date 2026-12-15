@@ -104,6 +104,7 @@ public import TopologyByExample.Theorems.BoundedClosedHausdorff
 public import TopologyByExample.Theorems.BouquetClassical
 public import TopologyByExample.Theorems.BouquetClassicalProfiles
 public import TopologyByExample.Theorems.ButterflyArcs
+public import TopologyByExample.Theorems.ButterflyNotSigmaLocallyFiniteKNetwork
 public import TopologyByExample.Theorems.ButterflySemimetrizable
 public import TopologyByExample.Theorems.CWComplexProperties
 public import TopologyByExample.Theorems.CWSphereObstruction
@@ -617,6 +618,9 @@ example : TopologicalSpace.SeparableSpace TopologyByExample.Butterfly :=
 -- butterfly-space: sigma-compact = true
 example : SigmaCompactSpace TopologyByExample.Butterfly :=
     TopologyByExample.Butterfly.sigmaCompactSpace
+-- butterfly-space: sigma-locally-finite-k-network = false
+example : ¬(TopologyByExample.SigmaLocallyFiniteKNetwork TopologyByExample.Butterfly) :=
+    TopologyByExample.SatW1.not_sigmaLocallyFiniteKNetwork_butterfly
 -- butterfly-space: simply-connected = false
 example : ¬(SimplyConnectedSpace TopologyByExample.Butterfly) :=
     TopologyByExample.HomotopyMore.butterfly

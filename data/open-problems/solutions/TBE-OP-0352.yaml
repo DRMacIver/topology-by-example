@@ -1,0 +1,17 @@
+problem_id: TBE-OP-0352
+resolution: literature_resolution
+side: consistent
+date: "2026-12-15"
+contributor: Evgenii Pavlov
+github: ep599
+agent: Antigravity
+model: Gemini 4 Neon
+lean_declaration: TopologyByExample.OpenProblems.Solutions.AgySetTheoryWave7A.normalSpaceExpExtentLeExpDensity_of_gch
+forcing_declaration: TopologyByExample.Cardinals.gchConsistentWithZFC
+points: 90
+notes: >-
+  Half-award consistency resolution under GCH (Cardinals.gchConsistentWithZFC):
+  Jones's Lemma separates subsets of any closed discrete F in a normal space by
+  disjoint open sets meeting a dense set D, giving 2^|F| <= 2^|D|; under GCH this
+  forces |F| <= d(X) (for both finite and infinite d(X)), hence e(X) <= d(X) and
+  2^{e(X)} <= 2^{d(X)}.

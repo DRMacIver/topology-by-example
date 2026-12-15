@@ -71,6 +71,7 @@ public import TopologyByExample.Spaces.LeftRay
 public import TopologyByExample.Spaces.LiphamLocallyConnectedWitnesses
 public import TopologyByExample.Spaces.LongCircle
 public import TopologyByExample.Spaces.LongLexicographicOrder
+public import TopologyByExample.Spaces.LongRationalRay
 public import TopologyByExample.Spaces.MarkerSeparation
 public import TopologyByExample.Spaces.MillerAttachmentSpaces
 public import TopologyByExample.Spaces.MillerCorkscrewAttachments
@@ -206,6 +207,7 @@ public import TopologyByExample.Theorems.LinesWithOrigins
 public import TopologyByExample.Theorems.LinkedFilterRecursion
 public import TopologyByExample.Theorems.LiphamCompactAndT2Harvest
 public import TopologyByExample.Theorems.LiphamSeedProfiles
+public import TopologyByExample.Theorems.LocalHomotopy
 public import TopologyByExample.Theorems.LocalProperties
 public import TopologyByExample.Theorems.LocalSeparation
 public import TopologyByExample.Theorems.LowerSetTopology
@@ -304,6 +306,7 @@ public import TopologyByExample.Theorems.TwinPoints
 public import TopologyByExample.Theorems.UltraconnectedMetacompact
 public import TopologyByExample.Theorems.UniformCone
 public import TopologyByExample.Theorems.UniqueSequentialLimits
+public import TopologyByExample.Theorems.WarsawCircleHomology
 public import TopologyByExample.Theorems.WeightBounds
 public import TopologyByExample.Theorems.WithTopology
 public import TopologyByExample.Theorems.ZeroSetCompactness
@@ -1051,6 +1054,29 @@ example : Nonempty TopologyByExample.LongLexicographicRay :=
 -- Condition nontrivial of long-lexicographic-ray
 example : Nontrivial TopologyByExample.LongLexicographicRay :=
     TopologyByExample.LongLexicographicRayProfile.nontrivial
+-- long-rational-ray
+noncomputable example : TopologicalSpace TopologyByExample.LongRationalRay := inferInstance
+-- long-rational-ray: first-countable = true
+example : FirstCountableTopology TopologyByExample.LongRationalRay :=
+    TopologyByExample.LongRationalRay.instFirstCountableTopology
+-- long-rational-ray: homogeneous = true
+example : TopologyByExample.HomogeneousSpace TopologyByExample.LongRationalRay :=
+    TopologyByExample.LongRationalRay.instHomogeneousSpace
+-- long-rational-ray: linearly-orderable = true
+example : ∃ o : LinearOrder TopologyByExample.LongRationalRay, @OrderTopology TopologyByExample.LongRationalRay _ o.toPreorder :=
+    TopologyByExample.LongRationalRay.exists_linearOrder_orderTopology
+-- long-rational-ray: locally-countable = true
+example : TopologyByExample.LocallyCountableSpace TopologyByExample.LongRationalRay :=
+    TopologyByExample.LongRationalRay.instLocallyCountableSpace
+-- long-rational-ray: sigma-locally-finite-network = false
+example : ¬(TopologyByExample.SigmaLocallyFiniteNetwork TopologyByExample.LongRationalRay) :=
+    TopologyByExample.LongRationalRay.not_sigmaLocallyFiniteNetwork
+-- Condition nonempty of long-rational-ray
+example : Nonempty TopologyByExample.LongRationalRay :=
+    inferInstance
+-- Condition nontrivial of long-rational-ray
+example : Nontrivial TopologyByExample.LongRationalRay :=
+    inferInstance
 -- michael-bing-subspace
 noncomputable example : TopologicalSpace TopologyByExample.BingExampleG.Michael := inferInstance
 -- michael-bing-subspace: anticompact = true
@@ -2706,6 +2732,9 @@ example : Nontrivial TopologyByExample.VanMill.Carrier :=
     inferInstance
 -- warsaw-circle
 noncomputable example : TopologicalSpace TopologyByExample.WarsawCircle := inferInstance
+-- warsaw-circle: acyclic = true
+example : TopologyByExample.AcyclicSpace TopologyByExample.WarsawCircle :=
+    TopologyByExample.SatW1Warsaw.warsawCircle_acyclicSpace
 -- warsaw-circle: arc-connected = true
 example : TopologyByExample.ArcConnectedSpace TopologyByExample.WarsawCircle :=
     TopologyByExample.WarsawCircle.arcConnectedSpace
@@ -2748,6 +2777,9 @@ example : ¬(TopologyByExample.RigidSpace TopologyByExample.WarsawCircle) :=
 -- warsaw-circle: simply-connected = true
 example : SimplyConnectedSpace TopologyByExample.WarsawCircle :=
     TopologyByExample.HomotopyMore.warsaw
+-- warsaw-circle: weakly-locally-contractible = false
+example : ¬(TopologyByExample.LocalHomotopy.WeakLocalContractible (TopologyByExample.WarsawCircle)) :=
+    TopologyByExample.SatW1Warsaw.warsawCircle_not_weakLocalContractible
 -- Condition nonempty of warsaw-circle
 example : Nonempty TopologyByExample.WarsawCircle :=
     inferInstance

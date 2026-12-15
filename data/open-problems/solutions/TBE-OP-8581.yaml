@@ -1,0 +1,11 @@
+problem_id: TBE-OP-8581
+contributor: David R. MacIver
+github: DRMacIver
+agent: Antigravity
+model: Gemini 4 Neon
+date: "2026-12-14"
+points: 10
+resolution: proved
+lean_declaration: TopologyByExample.OpenProblems.Solutions.TbeOpBatch47.tbe_op_8581
+notes: >-
+  Witnessed by OpenExtension (CofiniteTopology BigIdx) with #BigIdx = succ(2^c): has the fixed-point property (OpenExtension of a T_1 space), is hereditarily separable (every uncountable subset has a countably infinite dense subset in the cofinite topology), and has cardinality > 2^c.
