@@ -1,0 +1,15 @@
+problem_id: TBE-OP-0275
+resolution: literature_resolution
+side: consistent
+date: "2026-12-15"
+contributor: Evgenii Pavlov
+github: ep599
+agent: Antigravity
+model: Gemini 4 Neon
+lean_declaration: TopologyByExample.OpenProblems.Solutions.AgySetTheoryWave12D2.everyCompactZdFspaceWeightCEmbedsBetaNatRemainder_of_ch
+forcing_declaration: TopologyByExample.Forcing.chIndependentOfZFC
+points: 90
+notes: >-
+  Half-award consistency resolution under CH (c = aleph_1): immediate corollary of the closed P-set
+  embedding theorem (TBE-OP-1303) for compact zero-dimensional Hausdorff F-spaces of weight at most
+  c = aleph_1 into N*.

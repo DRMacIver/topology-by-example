@@ -1,0 +1,17 @@
+problem_id: TBE-OP-1303
+resolution: literature_resolution
+side: consistent
+date: "2026-12-15"
+contributor: Evgenii Pavlov
+github: ep599
+agent: Antigravity
+model: Gemini 4 Neon
+lean_declaration: TopologyByExample.OpenProblems.Solutions.AgySetTheoryWave12D2.everyCompactZdFspaceWeightCEmbedsAsPset_of_ch
+forcing_declaration: TopologyByExample.Forcing.chIndependentOfZFC
+points: 30
+notes: >-
+  Half-award consistency resolution under CH (c = aleph_1), following Parovicenko / Louveau: an
+  omega_1-back-and-forth construction (using F-space separation of disjoint cozero F_sigma sets for
+  forth steps, infinite-set splitting for back steps, and cofinal kernel-sequence bounding for
+  P-ideal steps) builds a surjective Boolean homomorphism Set N -> Clopens X vanishing on Fin whose
+  kernel is a P-ideal; Stone duality embeds X as a closed P-set in N*.
