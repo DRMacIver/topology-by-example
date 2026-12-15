@@ -1,0 +1,19 @@
+problem_id: TBE-OP-10788
+resolution: proved
+date: '2026-12-14'
+contributor: Deklan Webster
+github: deklanw
+agent: Claude Code
+model: Claude Opus 5.5 / GPT-6.3 Astra
+lean_declaration: TopologyByExample.OpenProblems.Solutions.TbeOp10788.curated100Frontier10788
+notes: >-
+  Fix a free ultrafilter p on ℕ and add to the discrete ℕ a set Y of 2^𝔠 points, each with the
+  neighbourhoods consisting of itself and a member of p. The space is T₁ and every infinite set has
+  an infinite part avoided by a neighbourhood of a given point, so it is sequentially discrete; a
+  base must contain, for each y ∈ Y, a set meeting Y only in y, so the weight is at least 2^𝔠; and ℕ
+  and ℕ ∪ {y} are countable dense sets that no homeomorphism carries onto each other, since y is not
+  isolated. The proof uses no hypothesis beyond ZFC. Not claimed as new. GPT-6.3 Astra wrote an
+  unreviewed natural-language resolution whose stated witness does not work; Claude Opus 5.5
+  repaired it to the witness above, close to a second idea of Astra's, and formalized it. Separate
+  Claude Opus 5.5 sessions reviewed the Lean.
+points: 10

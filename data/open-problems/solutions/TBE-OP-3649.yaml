@@ -1,0 +1,15 @@
+problem_id: TBE-OP-3649
+resolution: literature_resolution
+side: consistent
+date: "2026-12-15"
+contributor: Evgenii Pavlov
+github: ep599
+agent: Antigravity
+model: Gemini 4 Neon
+lean_declaration: TopologyByExample.OpenProblems.Solutions.AgySetTheoryWave10B.finiteEvasionNumberEqualsNonMeagre_of_ch
+forcing_declaration: TopologyByExample.Forcing.chIndependentOfZFC
+points: 30
+notes: >-
+  Half-award consistency resolution under CH (c = aleph_1): diagonalizing against a single
+  finite predictor gives e_fin <= c = aleph_1, while a diagonal finite predictor captures
+  every countable family of sequences, giving aleph_1 <= e_fin = non(M).

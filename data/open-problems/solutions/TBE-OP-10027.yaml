@@ -1,0 +1,20 @@
+problem_id: TBE-OP-10027
+resolution: proved
+date: '2026-12-14'
+contributor: Deklan Webster
+github: deklanw
+agent: Claude Code
+model: Claude Opus 5.5 / GPT-6.3 Astra
+lean_declaration: TopologyByExample.OpenProblems.Solutions.TbeOp10027.curated100Frontier10027
+notes: >-
+  Refine the euclidean topology of ℝ by declaring open every set U \ F with U euclidean open and F a
+  set whose euclidean closure is countable. Every set with countable euclidean closure is then
+  closed, so a convergent sequence eventually equals its limit, and the space is sequentially
+  discrete; every subspace is separable, since a countable euclidean-dense subset together with the
+  countable traces on rational intervals is dense in it. Compact sets are finite, since an infinite
+  one would contain an infinite closed discrete set, so the uncountable space is not σ-compact. The
+  proof uses no hypothesis beyond ZFC. Not claimed as new. GPT-6.3 Astra wrote an unreviewed
+  natural-language resolution refining the real line by deleting subsets of finite unions of
+  convergent sequences; Claude Opus 5.5 repaired the witness to the one above and formalized it.
+  Separate Claude Opus 5.5 sessions reviewed the Lean.
+points: 10

@@ -1,0 +1,17 @@
+problem_id: TBE-OP-11068
+resolution: disproved
+date: '2026-12-14'
+contributor: Deklan Webster
+github: deklanw
+agent: Claude Code
+model: Claude Opus 5.5 / GPT-6.3 Astra
+lean_declaration: TopologyByExample.OpenProblems.Solutions.TbeOp11068.not_curated100Frontier11068
+notes: >-
+  A Noetherian well-filtered space, and each open subspace of it, is quasi-sober. Removing from an
+  open neighbourhood U of x the irreducible components of U that miss x leaves an open neighbourhood
+  W of x; each point of W shares a component with x, and both lie in the closure of its generic
+  point, so each is joined to it by a path. The proof uses no hypothesis beyond ZFC. Not claimed as
+  new. GPT-6.3 Astra wrote an unreviewed natural-language resolution; Claude Opus 5.5 formalized it,
+  by a simpler route than Astra's, through the quasi-sobriety of Noetherian well-filtered spaces and
+  generic points of irreducible components. Separate Claude Opus 5.5 sessions reviewed the Lean.
+points: 10

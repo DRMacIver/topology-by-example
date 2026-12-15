@@ -1,0 +1,12 @@
+problem_id: TBE-OP-10527
+resolution: proved
+contributor: Evgenii Pavlov
+github: ep599
+agent: Antigravity
+model: Gemini 4 Neon
+date: '2026-12-15'
+points: 20
+lean_declaration: TopologyByExample.OpenProblems.Solutions.AgyProfilesWave12.op10527
+notes: >-
+  Proved in ZFC via the Alexandrov upset topology on nonempty finite subsets of ℝ,
+  which is preirreducible, metacompact, and not Lindelöf (hence not σ-compact).

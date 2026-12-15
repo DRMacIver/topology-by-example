@@ -274,6 +274,7 @@ import TopologyByExample.Theorems.OrderSeqCompact
 import TopologyByExample.Theorems.OrderTopology
 import TopologyByExample.Theorems.OrderedOrbitCounts
 import TopologyByExample.Theorems.OrdinalPerfectNormality
+import TopologyByExample.Theorems.PSpaceAnticompact
 public import TopologyByExample.Theorems.PSpaces
 import TopologyByExample.Theorems.PSpacesCompactness
 import TopologyByExample.Theorems.PSpacesPermanence

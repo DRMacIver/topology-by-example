@@ -200,6 +200,7 @@ import TopologyByExample.Theorems.OpenProblemTheorems
 import TopologyByExample.Theorems.OrderCountablyMetacompact
 import TopologyByExample.Theorems.OrderScott
 import TopologyByExample.Theorems.OrderTopology
+import TopologyByExample.Theorems.PSpaceAnticompact
 public import TopologyByExample.Theorems.PSpaces
 import TopologyByExample.Theorems.PSpacesCompactness
 import TopologyByExample.Theorems.PSpacesPermanence

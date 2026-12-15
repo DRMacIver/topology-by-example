@@ -1,0 +1,17 @@
+problem_id: TBE-OP-10599
+resolution: proved
+date: '2026-12-14'
+contributor: Deklan Webster
+github: deklanw
+agent: Claude Code
+model: Claude Opus 5.5 / GPT-6.3 Astra
+lean_declaration: TopologyByExample.OpenProblems.Solutions.TbeOp10599.curated100Frontier10599
+notes: >-
+  Let G be the group of finitely supported functions ω₁ → ℤ/2, H(α) the subgroup of those supported
+  in (0, α), and topologise G by the complements of the cosets of the H(α). Any two such cosets are
+  disjoint or nested, so every subset is compact and the space is Noetherian; translations make it
+  homogeneous. A countable set lies in a proper closed set, so the space is not separable. The proof
+  uses no hypothesis beyond ZFC. Not claimed as new. GPT-6.3 Astra wrote an unreviewed
+  natural-language resolution; Claude Opus 5.5 formalized it, following Astra's idea of a Noetherian
+  coset space, reorganised as a single space. Separate Claude Opus 5.5 sessions reviewed the Lean.
+points: 10
