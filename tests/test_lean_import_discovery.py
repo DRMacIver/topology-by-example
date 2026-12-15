@@ -46,3 +46,19 @@ def test_named_instance_with_priority_can_be_imported_directly(tmp_path):
     assert needed_hand_written_modules(
         "TopologyByExample.exampleNat", tmp_path, include_core_instances=False,
     ) == ["TopologyByExample.Theorems.Aux"]
+
+
+def test_forbidden_triple_lemmas_but_not_generated_certificates(tmp_path):
+    folder = tmp_path / "TopologyByExample" / "ForbiddenTriples"
+    generated = folder / "Generated"
+    generated.mkdir(parents=True)
+    (folder / "Games.lean").write_text(
+        "namespace TopologyByExample.ForbiddenTriples\ntheorem k1_1 : True := trivial\n"
+    )
+    (generated / "Sharpness.lean").write_text(
+        "namespace TopologyByExample.ForbiddenTriples\ntheorem T001_pairs : True := trivial\n"
+    )
+    assert needed_hand_written_modules(
+        "TopologyByExample.ForbiddenTriples.k1_1 TopologyByExample.ForbiddenTriples.T001_pairs",
+        tmp_path,
+    ) == ["TopologyByExample.ForbiddenTriples.Games"]
