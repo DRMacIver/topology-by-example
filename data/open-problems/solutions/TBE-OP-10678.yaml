@@ -1,10 +1,17 @@
 problem_id: TBE-OP-10678
-points: 10
 resolution: disproved
 date: '2026-12-14'
-contributor: David R. MacIver
-github: DRMacIver
-agent: Antigravity
-model: Gemini 4 Neon
-lean_declaration: TopologyByExample.OpenProblems.Solutions.tbe_op_10678
-notes: "Disproved: every P-space without nontrivial convergent sequences is anticompact (TopologyByExample.anticompactSpace_of_pSpace_of_not_hasNontrivialConvergentSequence)."
+contributor: Deklan Webster
+github: deklanw
+agent: Claude Code
+model: Claude Opus 5.5 / GPT-6.1 Terra
+lean_declaration: TopologyByExample.OpenProblems.Solutions.TbeOp10678.not_curated100Frontier10678
+notes: >-
+  In a P-space with no injective convergent sequence every compact set is finite. Given distinct
+  points a_i of an infinite compact set, the sets U_n = ⋂_{i ≥ n} (closure {a_i})ᶜ are open and
+  increasing; they cover the space, since a point in the closure of infinitely many {a_i} would be a
+  limit of an injective sequence, so one of them contains the compact set, which is impossible as
+  U_n misses a_n. The proof uses no hypothesis beyond ZFC. Not claimed as new. GPT-6.1 Terra wrote
+  the natural-language resolution; Claude Opus 5.5 reviewed it, wrote the Lean proof, and separate
+  Claude Opus 5.5 sessions reviewed the Lean.
+points: 10

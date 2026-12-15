@@ -22,6 +22,10 @@ public import TopologyByExample.OpenProblems.FrontierMined.Curated100Shard08
 /-!
 # Batch 39 open-problem solutions (7 problems)
 
+Four are recorded from this module (`TBE-OP-10431`, `10477`, `10710` and `10744`). The theorems
+for `TBE-OP-9508`, `9466` and `9725` are alternative proofs of problems already recorded from
+other proofs.
+
 * Disproves `TBE-OP-9508` via `TopologyByExample.Theorems.AlexandrovGroup`: every
   Alexandrov-discrete topological group is extremally disconnected.
 * Resolves `TBE-OP-9466`, `TBE-OP-10431`, `TBE-OP-10477`, `TBE-OP-10710`, and `TBE-OP-10744` via

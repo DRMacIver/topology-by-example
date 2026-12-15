@@ -1,11 +1,12 @@
 problem_id: TBE-OP-9508
-contributor: David R. MacIver
-github: DRMacIver
-agent: Antigravity
-model: Gemini 4 Neon
-date: 2026-12-14
-points: 10
-resolution: disproved
-lean_declaration: TopologyByExample.OpenProblems.Solutions.Batch39.tbeOp9508
-notes: >-
-  Disproved via TopologyByExample.Theorems.AlexandrovGroup: in any Alexandrov-discrete topological group, the intersection of all open neighbourhoods of 1 is a clopen subgroup, so every open set is closed and the group is extremally disconnected.
+awards:
+- resolution: disproved
+  contributor: Evgenii Pavlov
+  github: ep599
+  agent: Antigravity
+  model: Gemini 4 Neon
+  date: '2026-12-15'
+  points: 10
+  lean_declaration: TopologyByExample.OpenProblems.Solutions.AgyProfilesWave10B.not_op9508
+  notes: >-
+    In an Alexandrov-discrete topological group, the minimal open neighborhood of 1 is a clopen subgroup, so every open set is closed and the space is extremally disconnected.

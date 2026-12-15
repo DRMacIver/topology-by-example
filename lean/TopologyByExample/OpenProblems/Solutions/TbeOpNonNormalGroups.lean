@@ -16,8 +16,10 @@ import TopologyByExample.OpenProblems.FrontierMined.Curated100Shard08
 /-!
 # Solutions to 8 frontier open problems on non-normal topological groups
 
-We resolve 8 frontier-mined open problems on non-normal topological groups in ZFC using two
-constructions:
+We prove 8 frontier-mined open problems on non-normal topological groups in ZFC using two
+constructions. Four are recorded from this module (`TBE-OP-10266`, `10541`, `9964` and `10644`);
+`TBE-OP-9748`, `9773`, `10542` and `10647` are alternative proofs of problems already recorded
+from other proofs.
 
 1. `SigmaZMod2 × (ℝ → ZMod 2)` (4 problems: `TBE-OP-10266`, `10541`, `9964`, `10644`):
    the product of the `Σ`-product `Σ(ℝ → ZMod 2)` (countably supported functions `ℝ → ZMod 2`)

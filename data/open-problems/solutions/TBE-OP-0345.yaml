@@ -1,0 +1,15 @@
+problem_id: TBE-OP-0345
+resolution: literature_resolution
+side: consistent
+date: "2026-12-15"
+contributor: Evgenii Pavlov
+github: ep599
+agent: Antigravity
+model: Gemini 4 Neon
+lean_declaration: TopologyByExample.OpenProblems.Solutions.AgySetTheoryWave10B.boundingGtAlephOneImpliesExistsPPoint_of_model7a
+forcing_declaration: TopologyByExample.Forcing.model7aConsistentWithZFC
+points: 90
+notes: >-
+  Half-award consistency resolution in Model 7a (ST + MA(sigma-centred) + not CH + c = aleph_2):
+  MA(sigma-centred) implies p = b = c = aleph_2 > aleph_1 (making the antecedent b > aleph_1
+  genuinely non-vacuous) and implies the existence of a P-point ultrafilter on N.

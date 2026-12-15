@@ -1,0 +1,17 @@
+problem_id: TBE-OP-3003
+resolution: literature_resolution
+side: consistent
+date: "2026-12-15"
+contributor: Evgenii Pavlov
+github: ep599
+agent: Antigravity
+model: Gemini 4 Neon
+lean_declaration: TopologyByExample.OpenProblems.Solutions.AgySetTheoryWave7A.rudinD10PPointImpliesChainOfLengthContinuumPoint_of_ch
+forcing_declaration: TopologyByExample.Forcing.chIndependentOfZFC
+points: 30
+notes: >-
+  Half-award consistency resolution under CH (c = aleph_1, where P-points exist):
+  given any P-point u in N*, transfinite omega_1-recursion builds a strictly
+  subset*-decreasing cofinal base (B_alpha)_{alpha < omega_1} of u whose basic
+  clopen neighborhoods in BetaNatRemainder form a strictly decreasing omega_1-chain
+  intersecting to {u}.

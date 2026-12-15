@@ -13,13 +13,13 @@ public import TopologyByExample.OpenProblems.FrontierMined.Curated100Shard07
 public import TopologyByExample.OpenProblems.FrontierMined.Curated100Shard08
 
 /-!
-# Batch 36: Alexandrov Countable Paracompactness, Hofmann–Lawson, and `I² × ParticularPointNat`
+# Batch 36: Alexandrov countable paracompactness and `I² × ParticularPointNat`
 
-This module resolves 7 open frontier problems:
+This module proves 6 open frontier problems. Four are recorded from this module (`TBE-OP-10935`,
+`10936`, `11052` and `11056`); `TBE-OP-9604` and `10593` are alternative proofs of problems already
+recorded from other proofs.
 * `TBE-OP-9604` (disproved): every locally relatively compact Alexandrov-discrete space is countably
   paracompact (`countablyParacompactSpace_of_alexandrovDiscrete_locallyRelativelyCompact`).
-* `TBE-OP-11103` (proved): `HofmannLawsonSpace` is coherent, core-compact, and not weakly locally
-  compact.
 * `TBE-OP-10593`, `TBE-OP-10935`, `TBE-OP-10936`, `TBE-OP-11052`, `TBE-OP-11056` (proved):
   `(I × I) × ParticularPointNat` has the fixed-point property, is arc connected and locally arc
   connected, and is neither countably metacompact, countably paracompact, semiregular, nor strongly

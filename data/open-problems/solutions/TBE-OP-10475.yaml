@@ -1,0 +1,18 @@
+problem_id: TBE-OP-10475
+resolution: proved
+date: '2026-12-14'
+contributor: Deklan Webster
+github: deklanw
+agent: Claude Code
+model: Claude Opus 5.5 / GPT-6.1 Terra
+lean_declaration: TopologyByExample.OpenProblems.Solutions.TbeOp10475.curated100Frontier10475
+notes: >-
+  Counting (2^2^𝔠 ultrafilters on ℝ against 2^𝔠 families of sets indexed by ℝ) gives an ultrafilter
+  on ℝ with no base indexed by ℝ; it is free. Adjoin to the discrete reals one point whose
+  neighbourhoods trace members of that ultrafilter: the space is totally disconnected, and a basis
+  of size at most 𝔠 would give a base of the ultrafilter indexed by ℝ, so its weight exceeds 𝔠. Its
+  open extension has cardinality 𝔠, has a dispersion point, and still has weight above 𝔠. The proof
+  uses no hypothesis beyond ZFC. Not claimed as new. GPT-6.1 Terra wrote the natural-language
+  resolution; Claude Opus 5.5 reviewed it, wrote the Lean proof, and separate Claude Opus 5.5
+  sessions reviewed the Lean.
+points: 10

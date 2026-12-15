@@ -1,0 +1,17 @@
+problem_id: TBE-OP-10680
+resolution: proved
+date: '2026-12-14'
+contributor: Deklan Webster
+github: deklanw
+agent: Claude Code
+model: Claude Opus 5.5 / GPT-6.1 Terra
+lean_declaration: TopologyByExample.OpenProblems.Solutions.TbeOp10680.curated100Frontier10680
+notes: >-
+  Take the real line with one extra isolated point lying in every neighbourhood of 0, realised as a
+  subspace of the product of the line with Sierpiński space. Shrinking the real coordinate contracts
+  it; the real coordinate is an unbounded continuous function, so it is not pseudocompact; and since
+  the extra point is open, no injective path joins it to 0, so it is not arc connected. The proof
+  uses no hypothesis beyond ZFC. Not claimed as new. GPT-6.1 Terra wrote the natural-language
+  resolution; Claude Opus 5.5 reviewed it, wrote the Lean proof, and separate Claude Opus 5.5
+  sessions reviewed the Lean.
+points: 10

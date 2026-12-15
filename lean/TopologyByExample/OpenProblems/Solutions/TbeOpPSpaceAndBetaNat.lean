@@ -12,7 +12,11 @@ import TopologyByExample.OpenProblems.FrontierMined.Curated100Shard07
 import TopologyByExample.OpenProblems.FrontierMined.Curated100Shard08
 
 /-!
-# Solutions to 9 frontier open problems on P-spaces, `βℕ`, and sequentially discrete spaces
+# Proofs of 9 frontier open problems on P-spaces, `βℕ`, and sequentially discrete spaces
+
+Three are recorded from this module (`TBE-OP-10458`, `10470` and `10702`). The theorems for
+`TBE-OP-10678`, `10208`, `10462`, `6816`, `7193` and `7896` are alternative proofs of problems
+that are recorded from other proofs or elsewhere.
 
 1. Via `PSpaceAnticompact` (3 refutations: `TBE-OP-10458`, `10470`, `10678`): every P-space without
    nontrivial convergent sequences is anticompact, hence coherent and well-filtered.
