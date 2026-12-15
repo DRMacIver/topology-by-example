@@ -256,6 +256,7 @@ public import TopologyByExample.Theorems.SigmaLocallyFiniteBase
 import TopologyByExample.Theorems.SingularHomologyMayerVietoris
 import TopologyByExample.Theorems.SizeTwoGapResolutions
 import TopologyByExample.Theorems.SlitCompletion
+import TopologyByExample.Theorems.SmallCardinalities
 import TopologyByExample.Theorems.SmallCardinalityLargeWeight
 public import TopologyByExample.Theorems.SmallClasses
 import TopologyByExample.Theorems.SpecializationContractions
@@ -1919,6 +1920,14 @@ set_option maxHeartbeats 0 in
 theorem «conditional_rule.arc-connected-implies-path-connected» (X : Type _) [TopologicalSpace X] [TopologyByExample.ArcConnectedSpace X] :
     TopologyByExample.PathPreconnectedSpace X :=
   inferInstance
+
+-- Retain uniform template binders, including unused topology instances for cardinality rules.
+set_option maxHeartbeats 0 in
+-- The generated table or proof scales with the selected finite theory and witness inventory.
+@[nolint unusedArguments]
+theorem «conditional_rule.at-least-three-points-implies-nontrivial» (X : Type _) [TopologicalSpace X] (h1 : 3 ≤ Cardinal.mk X) :
+    ¬(Subsingleton X) :=
+  TopologyByExample.SmallCardinalities.not_subsingleton h1
 
 -- Retain uniform template binders, including unused topology instances for cardinality rules.
 set_option maxHeartbeats 0 in

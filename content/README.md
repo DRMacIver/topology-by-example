@@ -1176,3 +1176,13 @@ using `uv run tools/gen_content_check.py`. Do not repeat values already implied
 by the property profile and comparison rules. In particular, leave an unchecked
 value absent. A serious unsuccessful attempt belongs in the open problems
 catalogue, distinguishing a formalisation gap from a mathematical question.
+
+For a finite space, `finite-cardinals.yaml` also records the five independent
+inputs to its unfloored profile. Each item has the form
+`[space, weight, density, Lindelöf degree, spread, extent, declaration]`.
+These are nonnegative integers. The declaration proves
+`Unfloored.Profile X n w d L s e` for the space's actual type and verified
+size `n`. The remaining values follow from the finite-space theorems.
+The generator checks each projection separately and includes pseudocharacter
+only for T₁ examples. This table uses the same family representatives as the
+ordinary cardinal computations.

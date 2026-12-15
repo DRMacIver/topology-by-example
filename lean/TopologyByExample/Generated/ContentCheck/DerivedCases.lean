@@ -7,6 +7,8 @@ module
 
 public import TopologyByExample.Prelude
 public import TopologyByExample.Axioms.TowerNumber
+public import TopologyByExample.Cardinals.Basic
+public import TopologyByExample.Cardinals.Qualitative
 public import TopologyByExample.ForbiddenTriples.Cardinals
 public import TopologyByExample.ForbiddenTriples.Games
 public import TopologyByExample.ForbiddenTriples.Generated.Exclusions0
@@ -734,6 +736,7 @@ open Set Filter Topology Cardinal
 
 namespace TopologyByExample.Generated.ContentCheck.DerivedCases
 set_option linter.unreachableTactic false
+set_option linter.longDeclaration false
 
 -- Retain uniform template binders, including unused topology instances for cardinality rules.
 @[nolint unusedArguments]
@@ -782,11 +785,6 @@ private abbrev «conditional_rule.biconnected-not-t0-implies-finite» :=
 
 -- Retain uniform template binders, including unused topology instances for cardinality rules.
 @[nolint unusedArguments]
-private abbrev «conditional_rule.cardinality-aleph-one-implies-cardinality-at-most-c» :=
-  fun (X : Type _) [TopologicalSpace X] (h1 : Cardinal.mk X = Cardinal.aleph 1) ↦ (TopologyByExample.CardinalityAlephOne.atMostContinuum h1 : Cardinal.mk X ≤ Cardinal.continuum)
-
--- Retain uniform template binders, including unused topology instances for cardinality rules.
-@[nolint unusedArguments]
 private abbrev «conditional_rule.cardinality-at-most-c-implies-density-at-most-c» :=
   fun (X : Type _) [TopologicalSpace X] (h1 : Cardinal.mk X ≤ Cardinal.continuum) ↦ (TopologyByExample.SmallDensity.of_card h1 : TopologyByExample.Cardinals.density X ≤ Cardinal.continuum)
 
@@ -824,6 +822,11 @@ private abbrev «conditional_rule.cardinality-less-than-c-implies-strongly-zero-
 @[nolint unusedArguments]
 private abbrev «conditional_rule.cech-complete-markov-rothberger-implies-finite-dimensional» :=
   fun (X : Type _) [TopologicalSpace X] [TopologyByExample.CechCompleteSpace X] (h2 : TopologyByExample.CoverGames.Wins .point .one .current X) ↦ (Classical.byContradiction (fun hn ↦ @TopologyByExample.ForbiddenTriples.T877 _ _ inferInstance hn h2) : TopologyByExample.FiniteDimensionalSpace X)
+
+-- Retain uniform template binders, including unused topology instances for cardinality rules.
+@[nolint unusedArguments]
+private abbrev «conditional_rule.ch-cardinality-aleph-one-implies-cardinality-c» :=
+  fun (a1 : Cardinal.continuum.{0} = Cardinal.aleph 1) (X : Type _) [TopologicalSpace X] (h1 : Cardinal.mk X = Cardinal.aleph 1) ↦ (TopologyByExample.Cardinals.mk_eq_continuum_of_ch a1 h1 : Cardinal.mk X = Cardinal.continuum)
 
 -- Retain uniform template binders, including unused topology instances for cardinality rules.
 @[nolint unusedArguments]
@@ -9487,20 +9490,14 @@ set_option linter.unusedTactic false in
 -- Derived case of club-fan/cardinality-c under ch: true
 example (branchAxiom1 : Cardinal.continuum.{0} = Cardinal.aleph 1) : Cardinal.mk (TopologyByExample.ClubFan ℕ) = Cardinal.continuum := by
   classical
-  have h3 : Cardinal.mk (TopologyByExample.ClubFan ℕ) = Cardinal.aleph 1 := TopologyByExample.ClubFan.mk_eq_aleph_one
-  have h4 : (Cardinal.mk (TopologyByExample.ClubFan ℕ) = Cardinal.aleph 1) → (Cardinal.mk (TopologyByExample.ClubFan ℕ) ≤ Cardinal.continuum) := by
-    clear * -
+  have h2 : Cardinal.mk (TopologyByExample.ClubFan ℕ) = Cardinal.aleph 1 := TopologyByExample.ClubFan.mk_eq_aleph_one
+  have h3 : (Cardinal.mk (TopologyByExample.ClubFan ℕ) = Cardinal.aleph 1) → (Cardinal.mk (TopologyByExample.ClubFan ℕ) = Cardinal.continuum) := by
+    clear * - branchAxiom1
+    let a1 : Cardinal.continuum.{0} = Cardinal.aleph 1 := branchAxiom1
     let X : Type _ := TopologyByExample.ClubFan ℕ
     intro h1
-    exact («conditional_rule.cardinality-aleph-one-implies-cardinality-at-most-c» (X := X) (h1 := h1) : Cardinal.mk (TopologyByExample.ClubFan ℕ) ≤ Cardinal.continuum)
-  have h2 : Cardinal.mk (TopologyByExample.ClubFan ℕ) ≤ Cardinal.continuum := propLogic5 (Cardinal.mk (TopologyByExample.ClubFan ℕ) = Cardinal.aleph 1) (Cardinal.mk (TopologyByExample.ClubFan ℕ) ≤ Cardinal.continuum) h3 h4
-  have h5 : ¬(Cardinal.mk (TopologyByExample.ClubFan ℕ) < Cardinal.continuum) := (show (Cardinal.continuum.{0} = Cardinal.aleph 1) → (¬(Cardinal.mk (TopologyByExample.ClubFan ℕ) < Cardinal.continuum)) from TopologyByExample.OrdinalCardinalities.not_less_of_ch TopologyByExample.ClubFan.mk_eq_aleph_one) branchAxiom1
-  have h6 : (Cardinal.mk (TopologyByExample.ClubFan ℕ) ≤ Cardinal.continuum) → (¬(Cardinal.mk (TopologyByExample.ClubFan ℕ) < Cardinal.continuum)) → (Cardinal.mk (TopologyByExample.ClubFan ℕ) = Cardinal.continuum) := by
-    clear * -
-    let X : Type _ := TopologyByExample.ClubFan ℕ
-    intro h1 h2
-    exact («conditional_rule.cardinality-at-most-c-not-less-implies-cardinality-c» (X := X) (h1 := h1) (h2 := h2) : Cardinal.mk (TopologyByExample.ClubFan ℕ) = Cardinal.continuum)
-  have h1 : Cardinal.mk (TopologyByExample.ClubFan ℕ) = Cardinal.continuum := propLogic19 (Cardinal.mk (TopologyByExample.ClubFan ℕ) ≤ Cardinal.continuum) (Cardinal.mk (TopologyByExample.ClubFan ℕ) = Cardinal.continuum) (Cardinal.mk (TopologyByExample.ClubFan ℕ) < Cardinal.continuum) h2 h5 h6
+    exact («conditional_rule.ch-cardinality-aleph-one-implies-cardinality-c» (a1 := a1) (X := X) (h1 := h1) : Cardinal.mk (TopologyByExample.ClubFan ℕ) = Cardinal.continuum)
+  have h1 : Cardinal.mk (TopologyByExample.ClubFan ℕ) = Cardinal.continuum := propLogic5 (Cardinal.mk (TopologyByExample.ClubFan ℕ) = Cardinal.aleph 1) (Cardinal.mk (TopologyByExample.ClubFan ℕ) = Cardinal.continuum) h2 h3
   exact h1
 
 set_option maxHeartbeats 800000 in
@@ -26815,34 +26812,14 @@ set_option linter.unusedTactic false in
 -- Derived case of peng-wu-group/cardinality-c under ch: true
 example (branchAxiom1 : Cardinal.continuum.{0} = Cardinal.aleph 1) : Cardinal.mk TopologyByExample.PengWu.Space = Cardinal.continuum := by
   classical
-  have h3 : Cardinal.mk TopologyByExample.PengWu.Space = Cardinal.aleph 1 := TopologyByExample.PengWu.cardinality
-  have h4 : (Cardinal.mk TopologyByExample.PengWu.Space = Cardinal.aleph 1) → (Cardinal.mk TopologyByExample.PengWu.Space ≤ Cardinal.continuum) := by
-    clear * -
-    let X : Type _ := TopologyByExample.PengWu.Space
-    intro h1
-    exact («conditional_rule.cardinality-aleph-one-implies-cardinality-at-most-c» (X := X) (h1 := h1) : Cardinal.mk TopologyByExample.PengWu.Space ≤ Cardinal.continuum)
-  have h2 : Cardinal.mk TopologyByExample.PengWu.Space ≤ Cardinal.continuum := propLogic5 (Cardinal.mk TopologyByExample.PengWu.Space = Cardinal.aleph 1) (Cardinal.mk TopologyByExample.PengWu.Space ≤ Cardinal.continuum) h3 h4
-  have h7 : ¬(TopologicalSpace.SeparableSpace TopologyByExample.PengWu.Space) := TopologyByExample.PengWu.not_separable
-  have h8 : (Countable TopologyByExample.PengWu.Space) → (TopologicalSpace.SeparableSpace TopologyByExample.PengWu.Space) := by
-    clear * -
-    let X : Type _ := TopologyByExample.PengWu.Space
-    intro h1
-    let : Countable TopologyByExample.PengWu.Space := h1
-    exact («conditional_rule.countable-implies-separable» (X := X) : TopologicalSpace.SeparableSpace TopologyByExample.PengWu.Space)
-  have h6 : ¬(Countable TopologyByExample.PengWu.Space) := propLogic4 (Countable TopologyByExample.PengWu.Space) (TopologicalSpace.SeparableSpace TopologyByExample.PengWu.Space) h7 h8
-  have h9 : (Cardinal.mk TopologyByExample.PengWu.Space < Cardinal.continuum) → (Countable TopologyByExample.PengWu.Space) := by
+  have h2 : Cardinal.mk TopologyByExample.PengWu.Space = Cardinal.aleph 1 := TopologyByExample.PengWu.cardinality
+  have h3 : (Cardinal.mk TopologyByExample.PengWu.Space = Cardinal.aleph 1) → (Cardinal.mk TopologyByExample.PengWu.Space = Cardinal.continuum) := by
     clear * - branchAxiom1
     let a1 : Cardinal.continuum.{0} = Cardinal.aleph 1 := branchAxiom1
     let X : Type _ := TopologyByExample.PengWu.Space
     intro h1
-    exact («conditional_rule.ch-cardinality-less-than-c-implies-countable» (a1 := a1) (X := X) (h1 := h1) : Countable TopologyByExample.PengWu.Space)
-  have h5 : ¬(Cardinal.mk TopologyByExample.PengWu.Space < Cardinal.continuum) := propLogic4 (Cardinal.mk TopologyByExample.PengWu.Space < Cardinal.continuum) (Countable TopologyByExample.PengWu.Space) h6 h9
-  have h10 : (Cardinal.mk TopologyByExample.PengWu.Space ≤ Cardinal.continuum) → (¬(Cardinal.mk TopologyByExample.PengWu.Space < Cardinal.continuum)) → (Cardinal.mk TopologyByExample.PengWu.Space = Cardinal.continuum) := by
-    clear * -
-    let X : Type _ := TopologyByExample.PengWu.Space
-    intro h1 h2
-    exact («conditional_rule.cardinality-at-most-c-not-less-implies-cardinality-c» (X := X) (h1 := h1) (h2 := h2) : Cardinal.mk TopologyByExample.PengWu.Space = Cardinal.continuum)
-  have h1 : Cardinal.mk TopologyByExample.PengWu.Space = Cardinal.continuum := propLogic19 (Cardinal.mk TopologyByExample.PengWu.Space ≤ Cardinal.continuum) (Cardinal.mk TopologyByExample.PengWu.Space = Cardinal.continuum) (Cardinal.mk TopologyByExample.PengWu.Space < Cardinal.continuum) h2 h5 h10
+    exact («conditional_rule.ch-cardinality-aleph-one-implies-cardinality-c» (a1 := a1) (X := X) (h1 := h1) : Cardinal.mk TopologyByExample.PengWu.Space = Cardinal.continuum)
+  have h1 : Cardinal.mk TopologyByExample.PengWu.Space = Cardinal.continuum := propLogic5 (Cardinal.mk TopologyByExample.PengWu.Space = Cardinal.aleph 1) (Cardinal.mk TopologyByExample.PengWu.Space = Cardinal.continuum) h2 h3
   exact h1
 
 set_option maxHeartbeats 800000 in
@@ -36891,20 +36868,14 @@ set_option linter.unusedTactic false in
 -- Derived case of stationary-staircase/cardinality-c under ch: true
 example (branchAxiom1 : Cardinal.continuum.{0} = Cardinal.aleph 1) : Cardinal.mk TopologyByExample.StationaryStaircase = Cardinal.continuum := by
   classical
-  have h3 : Cardinal.mk TopologyByExample.StationaryStaircase = Cardinal.aleph 1 := TopologyByExample.StationaryStaircase.mk_eq_aleph_one
-  have h4 : (Cardinal.mk TopologyByExample.StationaryStaircase = Cardinal.aleph 1) → (Cardinal.mk TopologyByExample.StationaryStaircase ≤ Cardinal.continuum) := by
-    clear * -
+  have h2 : Cardinal.mk TopologyByExample.StationaryStaircase = Cardinal.aleph 1 := TopologyByExample.StationaryStaircase.mk_eq_aleph_one
+  have h3 : (Cardinal.mk TopologyByExample.StationaryStaircase = Cardinal.aleph 1) → (Cardinal.mk TopologyByExample.StationaryStaircase = Cardinal.continuum) := by
+    clear * - branchAxiom1
+    let a1 : Cardinal.continuum.{0} = Cardinal.aleph 1 := branchAxiom1
     let X : Type _ := TopologyByExample.StationaryStaircase
     intro h1
-    exact («conditional_rule.cardinality-aleph-one-implies-cardinality-at-most-c» (X := X) (h1 := h1) : Cardinal.mk TopologyByExample.StationaryStaircase ≤ Cardinal.continuum)
-  have h2 : Cardinal.mk TopologyByExample.StationaryStaircase ≤ Cardinal.continuum := propLogic5 (Cardinal.mk TopologyByExample.StationaryStaircase = Cardinal.aleph 1) (Cardinal.mk TopologyByExample.StationaryStaircase ≤ Cardinal.continuum) h3 h4
-  have h5 : ¬(Cardinal.mk TopologyByExample.StationaryStaircase < Cardinal.continuum) := (show (Cardinal.continuum.{0} = Cardinal.aleph 1) → (¬(Cardinal.mk TopologyByExample.StationaryStaircase < Cardinal.continuum)) from TopologyByExample.OrdinalCardinalities.not_less_of_ch TopologyByExample.StationaryStaircase.mk_eq_aleph_one) branchAxiom1
-  have h6 : (Cardinal.mk TopologyByExample.StationaryStaircase ≤ Cardinal.continuum) → (¬(Cardinal.mk TopologyByExample.StationaryStaircase < Cardinal.continuum)) → (Cardinal.mk TopologyByExample.StationaryStaircase = Cardinal.continuum) := by
-    clear * -
-    let X : Type _ := TopologyByExample.StationaryStaircase
-    intro h1 h2
-    exact («conditional_rule.cardinality-at-most-c-not-less-implies-cardinality-c» (X := X) (h1 := h1) (h2 := h2) : Cardinal.mk TopologyByExample.StationaryStaircase = Cardinal.continuum)
-  have h1 : Cardinal.mk TopologyByExample.StationaryStaircase = Cardinal.continuum := propLogic19 (Cardinal.mk TopologyByExample.StationaryStaircase ≤ Cardinal.continuum) (Cardinal.mk TopologyByExample.StationaryStaircase = Cardinal.continuum) (Cardinal.mk TopologyByExample.StationaryStaircase < Cardinal.continuum) h2 h5 h6
+    exact («conditional_rule.ch-cardinality-aleph-one-implies-cardinality-c» (a1 := a1) (X := X) (h1 := h1) : Cardinal.mk TopologyByExample.StationaryStaircase = Cardinal.continuum)
+  have h1 : Cardinal.mk TopologyByExample.StationaryStaircase = Cardinal.continuum := propLogic5 (Cardinal.mk TopologyByExample.StationaryStaircase = Cardinal.aleph 1) (Cardinal.mk TopologyByExample.StationaryStaircase = Cardinal.continuum) h2 h3
   exact h1
 
 set_option maxHeartbeats 800000 in

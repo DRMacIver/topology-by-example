@@ -9,6 +9,8 @@ public import TopologyByExample.Prelude
 public import TopologyByExample.Axioms.ProperForcingAxiom
 public import TopologyByExample.Axioms.SetTheoryFoundation
 public import TopologyByExample.Axioms.TowerNumber
+public import TopologyByExample.Cardinals.Basic
+public import TopologyByExample.Cardinals.Qualitative
 public import TopologyByExample.ForbiddenTriples.Cardinals
 public import TopologyByExample.ForbiddenTriples.Games
 public import TopologyByExample.ForbiddenTriples.GamesCompact
@@ -4966,6 +4968,10 @@ example (X : Type u) [TopologicalSpace X] [T1Space X] [Nonempty X] :
 example (X : Type u) [TopologicalSpace X] [T1Space X] [TopologyByExample.WellFilteredSpace X] [TopologyByExample.CoherentSpace X] [FirstCountableTopology X] :
     TopologyByExample.KCSpace X :=
     TopologyByExample.HarvestedImplications.kc_of_t1_wellFiltered_coherent_firstCountable
+-- t2-hereditarily-lindelof-implies-gdelta-points: Points of a hereditarily Lindelöf Hausdorff space are $G_\delta$
+example (X : Type u) [TopologicalSpace X] [T2Space X] [HereditarilyLindelofSpace X] :
+    ∀ x : X, IsGδ ({x} : Set X) :=
+    TopologyByExample.Cardinals.gdelta_points_of_hereditarilyLindelof
 -- t2-implies-closed-retracts: Hausdorff spaces have closed retracts
 example (X : Type u) [TopologicalSpace X] [T2Space X] :
     TopologyByExample.ClosedRetracts X :=

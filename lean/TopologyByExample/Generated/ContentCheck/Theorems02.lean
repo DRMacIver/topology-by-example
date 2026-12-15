@@ -10,6 +10,9 @@ public import TopologyByExample.Axioms.Diamond
 public import TopologyByExample.Axioms.ProperForcingAxiom
 public import TopologyByExample.Axioms.SetTheoryFoundation
 public import TopologyByExample.Axioms.TowerNumber
+public import TopologyByExample.Cardinals.Basic
+public import TopologyByExample.Cardinals.Inequalities
+public import TopologyByExample.Cardinals.Qualitative
 public import TopologyByExample.ForbiddenTriples.Cardinals
 public import TopologyByExample.ForbiddenTriples.Games
 public import TopologyByExample.ForbiddenTriples.GamesCompact
@@ -1131,6 +1134,10 @@ example (X : Type u) [TopologicalSpace X] (h1 : CompactlyGeneratedSpace X ∧ To
 example (X : Type u) [TopologicalSpace X] (h1 : CompactlyGeneratedSpace X ∧ TopologyByExample.WeakHausdorffSpace X) [TopologicalSpace.NoetherianSpace X] :
     TopologyByExample.LocallyArcConnectedSpace X :=
     Classical.byContradiction (fun hn ↦ @TopologyByExample.ForbiddenTriples.T148 _ _ h1 hn inferInstance)
+-- ch-cardinality-aleph-one-implies-cardinality-c: Under CH a space of size $\aleph_1$ has cardinality continuum
+example (a1 : Cardinal.continuum.{0} = Cardinal.aleph 1) (X : Type u) [TopologicalSpace X] (h1 : Cardinal.mk X = Cardinal.aleph 1) :
+    Cardinal.mk X = Cardinal.continuum :=
+    TopologyByExample.Cardinals.mk_eq_continuum_of_ch a1 h1
 -- ch-closed-p-point-copy: A closed remainder copy making a prescribed point a P-point
 noncomputable example := @TopologyByExample.StoneCechRemainder.exists_closed_pPoint_copy
 assert_standard_axioms TopologyByExample.StoneCechRemainder.exists_closed_pPoint_copy
@@ -4774,6 +4781,10 @@ example (X : Type u) [TopologicalSpace X] [TopologicalSpace.SeparableSpace X] [T
 example (X : Type u) [TopologicalSpace X] [TopologyByExample.SeparableCompression X] (h2 : TopologyByExample.LocalHomotopy.WeakContractible (X)) :
     TopologyByExample.ArcConnectedSpace X :=
     Classical.byContradiction (fun hn ↦ @TopologyByExample.ForbiddenTriples.T484 _ _ hn inferInstance h2)
+-- separable-countable-pi-character-implies-countable-pi-weight: Countable $\pi$-character on a separable space gives countable $\pi$-weight
+example (X : Type u) [TopologicalSpace X] [TopologicalSpace.SeparableSpace X] [TopologyByExample.CountablePiCharacter X] :
+    TopologyByExample.CountablePiWeight X :=
+    TopologyByExample.Cardinals.countablePiWeight_of_separable
 -- separable-countable-sets-closed-implies-countable: Separable spaces with closed countable sets are countable
 example (X : Type u) [TopologicalSpace X] [TopologicalSpace.SeparableSpace X] [TopologyByExample.CountableSetsClosed X] :
     Countable X :=

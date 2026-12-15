@@ -6,6 +6,9 @@ Authors: David R. MacIver
 module
 
 public import TopologyByExample.OpenProblems.Definitions
+public import TopologyByExample.Cardinals.CoreCoverage
+public import TopologyByExample.Forcing.LargeCardinals.Supercompact
+public import TopologyByExample.Forcing.Examples.LargePowerSingularCountablePower
 
 /-!
 # Newly admitted frontier questions
@@ -25,5 +28,25 @@ open TopologyByExample.OpenProblems
 open scoped Cardinal
 
 namespace TopologyByExample.OpenProblems.FrontierMined
+
+/-- A first-countable space above the continuum with small cellularity and Lindelöf degree
+[Topology by Example, the Classic Six, order 01122102; Type A (ZFC)]. Is there an infinite
+first-countable Hausdorff space X with c(X) = L(X) = 𝔠 < d(X) = w(X) = |X|? -/
+def FirstCountableSmallCellularityAndDegree : Prop :=
+  TopologyByExample.Cardinals.Coverage.Realised TopologyByExample.Cardinals.Coverage.smallDegree
+
+/-- Formalising a large countable power at ℵω from a supercompact cardinal [Topology by Example,
+the Classic Six, the 32 orders excluded by the countable power bound; Type B (Conditional)]. Given
+a countable transitive model of ZFC with a supercompact cardinal, construct a countable transitive
+model of ZFC satisfying CH, 2^ℵ₁ = ℵ₂ and (ℵω)^ℵ₀ ≥ ℵ_(ω+3). -/
+def ModelWithLargeCountablePowerAtAlephOmega : Prop :=
+  (∃ M : TopologyByExample.Forcing.CTM.{0},
+    ∃ κ, TopologyByExample.Forcing.IsSupercompactIn M.carrier κ) →
+  ∃ N : TopologyByExample.Forcing.CTM.{0}, TopologyByExample.Forcing.CHIn N.carrier ∧
+    TopologyByExample.Forcing.HasInjectionIn N.carrier
+      (TopologyByExample.Forcing.TransitiveModel.powersetIn N.carrier
+        (TopologyByExample.Forcing.aleph1In N.carrier))
+      (TopologyByExample.Forcing.aleph2In N.carrier) ∧
+    TopologyByExample.Forcing.Singular.CountablePowerIn N.carrier 3
 
 end TopologyByExample.OpenProblems.FrontierMined

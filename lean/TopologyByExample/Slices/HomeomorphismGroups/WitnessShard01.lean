@@ -137,6 +137,7 @@ import TopologyByExample.Theorems.SigmaDiscreteBase
 import TopologyByExample.Theorems.SigmaLocallyFiniteBase
 import TopologyByExample.Theorems.SingularHomologyMayerVietoris
 import TopologyByExample.Theorems.SlitCompletion
+import TopologyByExample.Theorems.SmallCardinalities
 import TopologyByExample.Theorems.SmallCardinalityLargeWeight
 import TopologyByExample.Theorems.SmallClasses
 import TopologyByExample.Theorems.SpaceProperties.OpcSumNatHomeo
@@ -485,8 +486,9 @@ private theorem fact2UKKGO4OJB7U : TopologyByExample.FinitelyManyOrbitsSpace (sp
   propLogicNA4FZDH3CX7X _ _ _ Shared00.factL2OVGAPPLGFR fact2LSAG477G2VW (fun _ _ ↦ «conditional_rule.sum-finitely-many-orbits» (X := (TopologyByExample.FourPointCrown)) (Y := (TopologyByExample.ThreePointDiscrete)))
 private theorem factZSR7GCUGRB6H : ¬(TopologyByExample.OpenOrbitsSpace (spWV6V77O2AEYY)) :=
   propLogic6X4LPGK4BAIJ _ _ _ Shared00.fact5X55OSTYJJVY («conditional_rule.sum-open-orbits» (X := (TopologyByExample.FourPointCrown)) (Y := (TopologyByExample.ThreePointDiscrete)))
+private theorem factTFE5L26QJBME : 3 ≤ Cardinal.mk TopologyByExample.ThreePointDiscrete := by rw [TopologyByExample.SmallCardinalities.fin_three]
 private theorem factDVV5S4OU5EL6 : ¬(Subsingleton TopologyByExample.ThreePointDiscrete) :=
-  propLogicBTI3WTX5LYSO _ _ factTMBKODIPO373 (fun _ ↦ «conditional_rule.subsingleton-implies-abelian-homeomorphism-group» (X := (TopologyByExample.ThreePointDiscrete)))
+  propLogic5WFBFOOQH3TN _ _ factTFE5L26QJBME (fun h1 ↦ «conditional_rule.at-least-three-points-implies-nontrivial» (X := (TopologyByExample.ThreePointDiscrete)) (h1 := h1))
 private theorem factAFY5EKNV56VH : ¬(TopologyByExample.HomeomorphismFixedPointProperty TopologyByExample.ThreePointDiscrete) :=
   propLogicZZGHTQPGM6GV _ _ _ factSDAF2PBZ4M5X factDVV5S4OU5EL6 (fun _ _ ↦ «conditional_rule.discrete-hfpp-implies-subsingleton» (X := (TopologyByExample.ThreePointDiscrete)))
 private theorem factAGJ6ORQWCWTB : ¬(TopologyByExample.HomeomorphismFixedPointProperty (spWV6V77O2AEYY)) :=

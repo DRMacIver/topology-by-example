@@ -9,6 +9,8 @@ public import TopologyByExample.Prelude
 public import TopologyByExample.Axioms.BinarySouslinTree
 public import TopologyByExample.Axioms.Diamond
 public import TopologyByExample.Axioms.TowerNumber
+public import TopologyByExample.Cardinals.Basic
+public import TopologyByExample.Cardinals.Sizes
 public import TopologyByExample.ForbiddenTriples.Cardinals
 public import TopologyByExample.ForbiddenTriples.LocalCharts
 public import TopologyByExample.Operators.ClosedExtension
@@ -2101,6 +2103,12 @@ noncomputable example : TopologicalSpace (OnePoint Prop) := inferInstance
 -- opc-sierpinski-space: connected = false
 example : ¬(PreconnectedSpace (OnePoint Prop)) :=
     TopologyByExample.CoreOnePointTransfers.not_preconnectedSpace_onePoint_sierpinski
+-- opc-sierpinski-space: at-least-three-points = true
+example : 3 ≤ Cardinal.mk (OnePoint Prop) :=
+    by rw [TopologyByExample.Cardinals.Sizes.onePointSierpinski]
+-- opc-sierpinski-space: at-least-four-points = false
+example : ¬(4 ≤ Cardinal.mk (OnePoint Prop)) :=
+    by rw [TopologyByExample.Cardinals.Sizes.onePointSierpinski]; norm_num
 -- Condition nonempty of opc-sierpinski-space
 example : Nonempty (OnePoint Prop) :=
     inferInstance

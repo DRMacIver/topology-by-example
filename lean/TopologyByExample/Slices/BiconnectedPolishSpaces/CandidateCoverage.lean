@@ -356,21 +356,21 @@ set_option maxHeartbeats 0 in
 /-- The truth values of the full Boolean theory on a topological space. -/
 noncomputable def topologyRow (X : Type u) [TopologicalSpace X] : Row 307 := TopologyByExample.Generated.StudyTheory.topologyRow X
 end
-private theorem satisfies3377 (X : Type u) [TopologicalSpace X] (h_amb : TopologyByExample.BiconnectedSpace X) : Satisfies [(⟨24, of_decide_eq_true rfl⟩, true)] (topologyRow X) :=
+private theorem satisfies3380 (X : Type u) [TopologicalSpace X] (h_amb : TopologyByExample.BiconnectedSpace X) : Satisfies [(⟨24, of_decide_eq_true rfl⟩, true)] (topologyRow X) :=
   Satisfies.singleton_true (P := proposition X) (h_amb)
-private theorem satisfies3378 (X : Type u) [TopologicalSpace X] (h_amb : TopologicalSpace.IsCompletelyMetrizableSpace X) : Satisfies [(⟨45, of_decide_eq_true rfl⟩, true)] (topologyRow X) :=
+private theorem satisfies3381 (X : Type u) [TopologicalSpace X] (h_amb : TopologicalSpace.IsCompletelyMetrizableSpace X) : Satisfies [(⟨45, of_decide_eq_true rfl⟩, true)] (topologyRow X) :=
   Satisfies.singleton_true (P := proposition X) (h_amb)
-private theorem satisfies3379 (X : Type u) [TopologicalSpace X] (h_amb : TopologicalSpace.SeparableSpace X) : Satisfies [(⟨232, of_decide_eq_true rfl⟩, true)] (topologyRow X) :=
+private theorem satisfies3382 (X : Type u) [TopologicalSpace X] (h_amb : TopologicalSpace.SeparableSpace X) : Satisfies [(⟨232, of_decide_eq_true rfl⟩, true)] (topologyRow X) :=
   Satisfies.singleton_true (P := proposition X) (h_amb)
-private theorem satisfies3380 (X : Type u) [TopologicalSpace X] (h_amb : Nontrivial X) : Satisfies [(⟨185, of_decide_eq_true rfl⟩, true)] (topologyRow X) :=
+private theorem satisfies3383 (X : Type u) [TopologicalSpace X] (h_amb : Nontrivial X) : Satisfies [(⟨185, of_decide_eq_true rfl⟩, true)] (topologyRow X) :=
   Satisfies.singleton_true (P := proposition X) (h_amb)
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
 theorem topology_satisfies (X : Type u) [TopologicalSpace X] (h_amb_0 : TopologyByExample.BiconnectedSpace X) (h_amb_1 : TopologicalSpace.IsCompletelyMetrizableSpace X) (h_amb_2 : TopologicalSpace.SeparableSpace X) (h_amb_3 : Nontrivial X) : ∀ i, Satisfies (clauses i) (topologyRow X) := fun i ↦
-  if h : i.val < 3377 then by
+  if h : i.val < 3380 then by
     rw [clauses, dite_eq_left h]
     exact TopologyByExample.Generated.StudyTheory.topology_satisfies X ⟨i.val, h⟩
-  else if h0 : i.val < 3379 then if h1 : i.val < 3378 then Eq.subst (motive := fun j ↦ Satisfies (clauses j) (topologyRow X)) (Fin.ext (Nat.le_antisymm (Nat.le_of_lt_succ h1) (Nat.not_lt.mp h)) : i = ⟨3377, of_decide_eq_true rfl⟩).symm (satisfies3377 X h_amb_0) else Eq.subst (motive := fun j ↦ Satisfies (clauses j) (topologyRow X)) (Fin.ext (Nat.le_antisymm (Nat.le_of_lt_succ h0) (Nat.not_lt.mp h1)) : i = ⟨3378, of_decide_eq_true rfl⟩).symm (satisfies3378 X h_amb_1) else if h1 : i.val < 3380 then Eq.subst (motive := fun j ↦ Satisfies (clauses j) (topologyRow X)) (Fin.ext (Nat.le_antisymm (Nat.le_of_lt_succ h1) (Nat.not_lt.mp h0)) : i = ⟨3379, of_decide_eq_true rfl⟩).symm (satisfies3379 X h_amb_2) else Eq.subst (motive := fun j ↦ Satisfies (clauses j) (topologyRow X)) (Fin.ext (Nat.le_antisymm (Nat.le_of_lt_succ i.isLt) (Nat.not_lt.mp h1)) : i = ⟨3380, of_decide_eq_true rfl⟩).symm (satisfies3380 X h_amb_3)
+  else if h0 : i.val < 3382 then if h1 : i.val < 3381 then Eq.subst (motive := fun j ↦ Satisfies (clauses j) (topologyRow X)) (Fin.ext (Nat.le_antisymm (Nat.le_of_lt_succ h1) (Nat.not_lt.mp h)) : i = ⟨3380, of_decide_eq_true rfl⟩).symm (satisfies3380 X h_amb_0) else Eq.subst (motive := fun j ↦ Satisfies (clauses j) (topologyRow X)) (Fin.ext (Nat.le_antisymm (Nat.le_of_lt_succ h0) (Nat.not_lt.mp h1)) : i = ⟨3381, of_decide_eq_true rfl⟩).symm (satisfies3381 X h_amb_1) else if h1 : i.val < 3383 then Eq.subst (motive := fun j ↦ Satisfies (clauses j) (topologyRow X)) (Fin.ext (Nat.le_antisymm (Nat.le_of_lt_succ h1) (Nat.not_lt.mp h0)) : i = ⟨3382, of_decide_eq_true rfl⟩).symm (satisfies3382 X h_amb_2) else Eq.subst (motive := fun j ↦ Satisfies (clauses j) (topologyRow X)) (Fin.ext (Nat.le_antisymm (Nat.le_of_lt_succ i.isLt) (Nat.not_lt.mp h1)) : i = ⟨3383, of_decide_eq_true rfl⟩).symm (satisfies3383 X h_amb_3)
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
 theorem topology_coverage (X : Type u) [TopologicalSpace X] (h_amb_0 : TopologyByExample.BiconnectedSpace X) (h_amb_1 : TopologicalSpace.IsCompletelyMetrizableSpace X) (h_amb_2 : TopologicalSpace.SeparableSpace X) (h_amb_3 : Nontrivial X) : ∃ j, (fun i ↦ topologyRow X (projection i)) = candidates j :=

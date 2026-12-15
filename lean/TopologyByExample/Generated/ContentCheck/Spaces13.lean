@@ -9,6 +9,7 @@ public import TopologyByExample.Prelude
 public import TopologyByExample.Axioms.BinarySouslinTree
 public import TopologyByExample.Axioms.Diamond
 public import TopologyByExample.Axioms.TowerNumber
+public import TopologyByExample.Cardinals.Sizes
 public import TopologyByExample.Operators.ClosedExtension
 public import TopologyByExample.Operators.CofinitePoint
 public import TopologyByExample.Operators.CoreExtensionTransfers
@@ -307,6 +308,7 @@ public import TopologyByExample.Theorems.SineOrbits
 public import TopologyByExample.Theorems.SingularHomologyMayerVietoris
 public import TopologyByExample.Theorems.SizeThreeGapResolutions
 public import TopologyByExample.Theorems.SlitCompletion
+public import TopologyByExample.Theorems.SmallCardinalities
 public import TopologyByExample.Theorems.SmallCardinalityLargeWeight
 public import TopologyByExample.Theorems.SmallClasses
 public import TopologyByExample.Theorems.SpecializationPairs
@@ -1310,6 +1312,9 @@ example : T0Space TopologyByExample.FourPointCrown :=
 -- four-point-crown: t1 = false
 example : ¬(T1Space TopologyByExample.FourPointCrown) :=
     TopologyByExample.FourPointCrown.not_t1Space
+-- four-point-crown: at-least-four-points = true
+example : 4 ≤ Cardinal.mk TopologyByExample.FourPointCrown :=
+    by rw [TopologyByExample.Cardinals.Sizes.fourPointCrown]
 -- Condition nonempty of four-point-crown
 example : Nonempty TopologyByExample.FourPointCrown :=
     inferInstance
@@ -2543,6 +2548,9 @@ example : TopologyByExample.HomeomorphismFixedPointProperty (Prop × Prop) :=
 -- sierpinski-square: rigid = false
 example : ¬(TopologyByExample.RigidSpace (Prop × Prop)) :=
     TopologyByExample.HomeoGroups.sierpinskiSquare_not_rigid
+-- sierpinski-square: at-least-four-points = true
+example : 4 ≤ Cardinal.mk (Prop × Prop) :=
+    by rw [TopologyByExample.Cardinals.Sizes.sierpinskiSquare]
 -- Result sierpinski-square/diamond-poset: The Alexandrov topology of the diamond
 noncomputable example := @TopologyByExample.SierpinskiSquare.isUpperSet
 assert_standard_axioms TopologyByExample.SierpinskiSquare.isUpperSet
@@ -2664,6 +2672,12 @@ example : DiscreteTopology TopologyByExample.ThreePointDiscrete :=
 -- three-point-discrete: finite = true
 example : Finite TopologyByExample.ThreePointDiscrete :=
     inferInstance
+-- three-point-discrete: at-least-three-points = true
+example : 3 ≤ Cardinal.mk TopologyByExample.ThreePointDiscrete :=
+    by rw [TopologyByExample.SmallCardinalities.fin_three]
+-- three-point-discrete: at-least-four-points = false
+example : ¬(4 ≤ Cardinal.mk TopologyByExample.ThreePointDiscrete) :=
+    by rw [TopologyByExample.SmallCardinalities.fin_three]; norm_num
 -- Condition nonempty of three-point-discrete
 example : Nonempty TopologyByExample.ThreePointDiscrete :=
     inferInstance

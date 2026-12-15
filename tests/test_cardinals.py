@@ -98,3 +98,19 @@ def test_browser_comparisons():
           assert.equal(Array.from('<≤=≥>?').filter(x => f(x, op)).join(''), expected);
         }
     """, str(source)], check=True)
+
+
+def test_continuum_hypotheses_and_provenance():
+    bounds = {"~first-countable", "weight-at-most-c"}
+    assert deduce(frozenset(bounds)).values["character"].exact is None
+    p = deduce(frozenset(bounds | {"@ch"}))
+    assert p.values["character"].exact == "aleph1"
+    assert p.values["character"].proof.axioms == ("ch",)
+    assert not p.values["density"].proof.axioms or p.values["density"].upper.term == "aleph1"
+    assert p.order.binary("density-at-most-c")
+    q = deduce(frozenset({"~@ch", "cardinality-aleph-one"}))
+    assert q.order.binary("cardinality-less-than-c")
+    assert q.order.paths["aleph1", "c"][1].axioms == ("~ch",)
+    assert deduce(frozenset({"cardinality-aleph-one"})).order.binary("cardinality-less-than-c") is None
+    with pytest.raises(ValueError, match="inconsistent"):
+        deduce(frozenset({"@ch", "~@ch"}))

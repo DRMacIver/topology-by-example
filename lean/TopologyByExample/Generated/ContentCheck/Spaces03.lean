@@ -9,6 +9,7 @@ public import TopologyByExample.Prelude
 public import TopologyByExample.Axioms.Diamond
 public import TopologyByExample.Axioms.SetTheoryFoundation
 public import TopologyByExample.Axioms.TowerNumber
+public import TopologyByExample.Cardinals.Sizes
 public import TopologyByExample.ForbiddenTriples.LocalTransitive
 public import TopologyByExample.Operators.ClosedExtension
 public import TopologyByExample.Operators.CofiniteRefinement
@@ -1243,6 +1244,9 @@ example : TopologyByExample.PathPreconnectedSpace TopologyByExample.FinitePoset.
 -- finite-presentation-22851dff: t0 = true
 example : T0Space TopologyByExample.FinitePoset.Pi1Cert.Examples.sample22851dffSpaceCode.Space :=
     inferInstance
+-- finite-presentation-22851dff: at-least-four-points = true
+example : 4 ≤ Cardinal.mk TopologyByExample.FinitePoset.Pi1Cert.Examples.sample22851dffSpaceCode.Space :=
+    by rw [TopologyByExample.Cardinals.Sizes.finitePresentation]; norm_num
 -- finite-support-extension-single-ultrafilter
 noncomputable example : TopologicalSpace TopologyByExample.FiniteSupportExtension.SingleFilter := inferInstance
 -- finite-support-extension-single-ultrafilter: anticompact = true

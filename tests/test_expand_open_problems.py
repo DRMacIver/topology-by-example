@@ -306,6 +306,7 @@ def test_mine_and_admit_roundtrip(tmp_path, toy_content):
                 "importance_score": 78,
                 "difficulty": "D2",
                 "difficulty_reason": "A concrete construction is available.",
+                "literature_search": "Test search.",
                 "logical_type": "Type A (ZFC)",
                 "domain": "general-ordered-topology",
                 "provenance": "frontier-mined",
@@ -355,6 +356,7 @@ def test_mine_and_admit_roundtrip(tmp_path, toy_content):
 
     loaded = load_open_problems_catalogue(cat_path, sol_dir)
     assert loaded.by_id["TBE-OP-0011"].lean_module == ADMISSIONS_MODULE
+    assert loaded.by_id["TBE-OP-0011"].literature_search == "Test search."
     assert loaded.total == 2
     assert "TBE-OP-0011" in loaded.by_id
     assert loaded.by_id["TBE-OP-0011"].tier == "B"
