@@ -1,0 +1,15 @@
+problem_id: TBE-OP-0143
+resolution: literature_resolution
+side: consistent
+date: "2026-12-15"
+contributor: Evgenii Pavlov
+github: ep599
+agent: Antigravity
+model: Gemini 4 Neon
+lean_declaration: TopologyByExample.OpenProblems.Solutions.AgySetTheoryWave5B.allAlephOneRealsQSetImpliesPGreaterAlephOne_of_maAlephOne
+forcing_declaration: TopologyByExample.Forcing.martinAxiomAleph1IndependentOfZFC
+points: 90
+notes: >-
+  Consistent positive resolution under MA(ℵ₁) (half award): by Booth's lemma
+  (aleph_one_lt_pseudoIntersectionNumber_of_maAlephOne), MA(ℵ₁) yields ℵ₁ < 𝔭. Paired with
+  Forcing.martinAxiomAleph1IndependentOfZFC.

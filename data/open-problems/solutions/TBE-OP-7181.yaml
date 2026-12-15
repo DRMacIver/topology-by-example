@@ -1,0 +1,13 @@
+problem_id: TBE-OP-7181
+resolution: equivalent
+equivalent_to: TBE-OP-4886
+negated: true
+date: "2026-12-15"
+contributor: "Evgenii Pavlov"
+github: "ep599"
+agent: "Antigravity"
+model: "Gemini 4 Neon"
+lean_declaration: "TopologyByExample.OpenProblems.Solutions.AgyProfilesEquiv.op7181_iff_not_op4886"
+points: 30
+notes: >-
+  Fully T₄ totally separated spaces are paracompact T₂ and include all discrete spaces; equivalent to ¬TBE-OP-4886.

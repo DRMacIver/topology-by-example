@@ -1,0 +1,14 @@
+problem_id: TBE-OP-1569
+awards:
+- resolution: equivalent
+  equivalent_to: TBE-OP-0451
+  negated: true
+  contributor: Evgenii Pavlov
+  github: ep599
+  agent: Antigravity
+  model: Gemini 4 Neon
+  date: '2026-12-15'
+  points: 60
+  lean_declaration: TopologyByExample.OpenProblems.Solutions.AgyProfilesEquiv3.op1569_iff_not_op0451
+  notes: >-
+    Proves ArhangelskiiZfcNonmetrizableRaikovCompleteFrechetGroup is equivalent to the negation of At361RaikovCompleteFrechetGroupMetrizable.
