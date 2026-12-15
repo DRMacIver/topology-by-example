@@ -1159,11 +1159,11 @@ def GarciaFerreiraMinimalComfortOrderEquivalence : Prop :=
 
 /-- García-Ferreira / Comfort Question 1A.8: Martin's Axiom and downward-directedness of `≤_{C,G}`
 [van-mill-reed-1990-open-problems, Ch. 21 (Comfort), Question 1A.8 (?482), p. 319;
-Type B (Conditional)]. Does Martin's Axiom imply that `ω*` is not downward directed under the
-Comfort group preorder `≤_{C,G}`? -/
+Type C (Consistency)]. Does Martin's Axiom imply that `ω*` is not downward directed under the
+Comfort group preorder `≤_{C,G}`? The source asks this under MA; the statement here drops that
+hypothesis, so a proof from it shows the statement consistent. -/
 def GarciaFerreiraMaNotDownwardDirectedGroupOrder : Prop :=
-  TopologyByExample.SetTheory.MartinsAxiom →
-    ¬ ∀ p q : BetaNatRemainder, ∃ r : BetaNatRemainder, ComfortGroupLe r p ∧ ComfortGroupLe r q
+  ¬ ∀ p q : BetaNatRemainder, ∃ r : BetaNatRemainder, ComfortGroupLe r p ∧ ComfortGroupLe r q
 
 /-- Comfort's Question 1A.10(a): closed embedding of `ω ∪ {p}` into a `p`-sequential group
 [van-mill-reed-1990-open-problems, Ch. 21 (Comfort), Question 1A.10(a) (?484), p. 320;

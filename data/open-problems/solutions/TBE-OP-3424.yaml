@@ -1,0 +1,22 @@
+problem_id: TBE-OP-3424
+resolution: literature_resolution
+side: consistent_not
+date: "2026-12-14"
+contributor: "David R. MacIver"
+github: "DRMacIver"
+agent: "Claude Code"
+model: "Claude Fable 5.2 / Claude Opus / Claude Sonnet"
+lean_declaration: "TopologyByExample.OpenProblems.Solutions.PfaOca.PcPoints.not_op3424"
+forcing_declaration: "TopologyByExample.Forcing.pfaTowerAleph2ConsistentRelativeToSupercompact"
+points: 0
+points_waived: true
+notes: >-
+  From the Type B literature closure. Under PFA the Open Coloring Axiom holds
+  (SetTheory.oca_of_pfa), hence every autohomeomorphism of the remainder of beta N is trivial
+  (De Bondt, Farah and Vignati, arXiv:2307.06731; earlier results of Shelah-Steprans and
+  Velickovic), and a trivial autohomeomorphism acts on points by a map N -> N. Under
+  tower number = continuum there are two tower-generated ultrafilters p, q, each the intersection of a strictly decreasing well-ordered chain of length c of clopen sets,
+  with q not the image of p under any map N -> N (TowerUltrafilter.exists_pair_points, a
+  transfinite recursion of length t = c in the library). The consistency is of
+  PFA + t = c + c = aleph_2, relative to a supercompact cardinal
+  (Forcing.pfaTowerAleph2ConsistentRelativeToSupercompact). The question is catalogued from Rudin's Lecture Notes, Problem D10 (part 2), p. 109 (Kunen's homogeneity question for c-chain points). Whether the statement is consistent (the source asks it under MA + not CH) is not settled here, so this is a half award. The construction of the two points is a standard tower recursion, written out here without a checked citation: no reference was checked for it.

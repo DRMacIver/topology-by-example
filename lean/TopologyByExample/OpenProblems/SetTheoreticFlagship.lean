@@ -384,10 +384,19 @@ def DowkerSpaceCardAtMostP : Prop :=
     IsDowkerSpace X ∧ #X ≤ CardinalCharacteristics.pseudoIntersectionNumber
 
 /-- CH and locally compact Dowker spaces [pearl-2007-open-problems-ii, Ch. 27, Problem 13,
-p. 236]: does the Continuum Hypothesis imply the existence of a locally compact Dowker space? -/
+p. 236]: does the Continuum Hypothesis imply the existence of a locally compact Dowker space? The
+source asks this under CH; the statement here drops that hypothesis, so a proof from it shows the
+statement consistent. -/
 def ChImpliesLocallyCompactDowker : Prop :=
+  ∃ (X : Type) (_ : TopologicalSpace X), IsDowkerSpace X ∧ LocallyCompactSpace X
+
+/-- CH and locally compact Dowker spaces [pearl-2007-open-problems-ii, Ch. 27, Problem 13, p. 236]:
+does the Continuum Hypothesis imply the existence of a locally compact Dowker space? This is the
+question as the source poses it, under CH; TBE-OP-0753 states the conclusion alone. It is a model
+question: a model of CH in which the conclusion fails answers it. -/
+def ChImpliesLocallyCompactDowkerConditional : Prop :=
   Cardinal.continuum.{0} = Cardinal.aleph 1 →
-    ∃ (X : Type) (_ : TopologicalSpace X), IsDowkerSpace X ∧ LocallyCompactSpace X
+    ChImpliesLocallyCompactDowker
 
 /-- Para-Lindelöf Dowker space [pearl-2007-open-problems-ii, Ch. 27, Problem 16, p. 237;
 van-mill-reed-1990-open-problems, Ch. 4, Problem 40, p. 53]: does there exist a para-Lindelöf

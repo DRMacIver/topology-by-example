@@ -929,10 +929,10 @@ theorem dowkerSpaceCardAtMostP_of_diamond (h : Diamond) :
   exact ⟨DowkerPt, dowkerTop pd, isDowkerSpace_dowkerTop pd,
     mk_dowkerPt.le.trans CardinalCharacteristics.aleph_one_le_pseudoIntersectionNumber⟩
 
-/-- Under `◇` (which implies `CH`, so non-vacuously), `CH` implies the existence of a locally
+/-- Under `◇` (which implies `CH`, so non-vacuously), the existence of a locally
 compact Dowker space (`TBE-OP-0753`, A-tier). -/
 theorem chImpliesLocallyCompactDowker_of_diamond (h : Diamond) :
     SetTheoreticFlagship.ChImpliesLocallyCompactDowker :=
-  fun _ => locallyCompactDowkerSpaceZfc_of_diamond h
+  locallyCompactDowkerSpaceZfc_of_diamond h
 
 end TopologyByExample.OpenProblems.Solutions.AgySetTheoryWave8CDowker
