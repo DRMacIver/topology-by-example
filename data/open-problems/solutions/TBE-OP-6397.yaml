@@ -1,0 +1,13 @@
+problem_id: TBE-OP-6397
+resolution: proved
+date: "2026-12-15"
+contributor: Evgenii Pavlov
+github: ep599
+agent: Antigravity
+model: Gemini 4 Neon
+lean_declaration: TopologyByExample.OpenProblems.Solutions.AgyHomeoBlockActions.op6397
+points: 120
+notes: >-
+  BlockNoncompact topology on the infinite dihedral action D_infty on Z with rigid almost-disjoint
+  seed. Realizes non-abelian non-torsion bihomogeneous non-strongly-2-homogeneous Homeo(X) = D_infty
+  without HFPP and with discrete compact-open topology via a closed discrete transversal.

@@ -1,0 +1,16 @@
+problem_id: TBE-OP-0524
+resolution: literature_resolution
+side: consistent
+date: "2026-12-15"
+contributor: Evgenii Pavlov
+github: ep599
+agent: Antigravity
+model: Gemini 4 Neon
+lean_declaration: TopologyByExample.OpenProblems.Solutions.AgySetTheoryWave4Katowice.propertyKImpliesTwoPowAlephZeroEqTwoPowAlephOne_of_binarySouslinTree
+forcing_declaration: TopologyByExample.Forcing.binarySouslinTreeIndependentOfZFC
+points: 90
+notes: >-
+  Consistent positive resolution under ExistsBinarySouslinTree (half award): a normal binary
+  ω₁-Suslin tree under prefix extension is a ccc forcing poset whose pairwise compatible
+  subsets are countable chains, refuting statement (K) and establishing the implication.
+  Paired with Forcing.binarySouslinTreeIndependentOfZFC.

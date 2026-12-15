@@ -1,0 +1,17 @@
+problem_id: TBE-OP-0396
+resolution: literature_resolution
+side: consistent
+date: "2026-12-15"
+contributor: Evgenii Pavlov
+github: ep599
+agent: Antigravity
+model: Gemini 4 Neon
+lean_declaration: TopologyByExample.OpenProblems.Solutions.AgySetTheoryWave5DGamma.s1GammaGammaSetOfRealsOfCardB_of_ch
+forcing_declaration: TopologyByExample.Forcing.chIndependentOfZFC
+points: 90
+notes: >-
+  Half-award consistency resolution under CH (c = aleph_1): Galvin and Miller (1984)
+  constructed a gamma-set X of reals of cardinality aleph_1 = b via an omega_1-recursion
+  producing a subset*-decreasing tower in P(N)/Fin embedded via the middle-thirds Cantor
+  map into R. Since every gamma-set satisfies S_1(Omega, Gamma) and Gamma subseteq Omega,
+  X satisfies S_1(Gamma, Gamma) and has cardinality b.

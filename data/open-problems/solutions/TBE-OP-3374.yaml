@@ -1,0 +1,16 @@
+problem_id: TBE-OP-3374
+resolution: literature_resolution
+side: consistent
+date: "2026-12-15"
+contributor: Evgenii Pavlov
+github: ep599
+agent: Antigravity
+model: Gemini 4 Neon
+lean_declaration: TopologyByExample.OpenProblems.Solutions.AgySetTheoryWave5B.predictionNumberEqualsDominatingNumber_of_ch
+forcing_declaration: TopologyByExample.Forcing.chIndependentOfZFC
+points: 30
+notes: >-
+  Consistent positive resolution under CH (half award). We prove in ZFC that ℵ₁ ≤ 𝔳 ≤ 𝔠 by
+  diagonalizing a sequence f : ℕ → ℕ against any countable family of predictors via
+  f n = 1 + ∑_{k ≤ n} π_k(f|_n), and that 𝔡 = ℵ₁ under CH, yielding 𝔳 = ℵ₁ = 𝔡. Paired with
+  Forcing.chIndependentOfZFC.
