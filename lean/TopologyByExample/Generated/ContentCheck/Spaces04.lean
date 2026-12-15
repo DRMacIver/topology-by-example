@@ -39,6 +39,7 @@ public import TopologyByExample.Spaces.ClosedRealRayProperties
 public import TopologyByExample.Spaces.ClosedRealRaySums
 public import TopologyByExample.Spaces.CoCompact
 public import TopologyByExample.Spaces.CofiniteLeftRayRat
+public import TopologyByExample.Spaces.CombCylinderFixedPoint
 public import TopologyByExample.Spaces.CompactHausdorffBatch12ConnectedT5
 public import TopologyByExample.Spaces.CompactHausdorffBatch6SLSpaces
 public import TopologyByExample.Spaces.CompactHausdorffHighWeightSpaces
@@ -46,6 +47,7 @@ public import TopologyByExample.Spaces.DiscreteNat
 public import TopologyByExample.Spaces.DuncanSpace
 public import TopologyByExample.Spaces.FiniteRSWProfile
 public import TopologyByExample.Spaces.FiniteRSWSum
+public import TopologyByExample.Spaces.FiniteSupportCocountable
 public import TopologyByExample.Spaces.FranklinRajagopalanPowerNormal
 public import TopologyByExample.Spaces.FranklinRajagopalanSums
 public import TopologyByExample.Spaces.FreeUltrafilterTopology
@@ -57,6 +59,7 @@ public import TopologyByExample.Spaces.IrregularLatticeBernsteinSpace
 public import TopologyByExample.Spaces.KatetovSubspace
 public import TopologyByExample.Spaces.KhalimskyOmegaOne
 public import TopologyByExample.Spaces.KnasterNyikosBouquet
+public import TopologyByExample.Spaces.LargeRigidTree
 public import TopologyByExample.Spaces.LongLine
 public import TopologyByExample.Spaces.LongOrderBounds
 public import TopologyByExample.Spaces.LongSpaceCardinalities
@@ -82,6 +85,7 @@ public import TopologyByExample.Spaces.RightOrderOmegaOneTailSpaces
 public import TopologyByExample.Spaces.RigidCompactCombAttachment
 public import TopologyByExample.Spaces.RigidContinuumCube
 public import TopologyByExample.Spaces.RigidDendrite
+public import TopologyByExample.Spaces.RudinTree
 public import TopologyByExample.Spaces.Sphere
 public import TopologyByExample.Spaces.StationaryGraphQuotients
 public import TopologyByExample.Spaces.SwingleProfiles
@@ -92,11 +96,13 @@ public import TopologyByExample.Theorems.ArcConnectedness
 public import TopologyByExample.Theorems.ArcTransfers
 public import TopologyByExample.Theorems.BaloghCantorBouquetMainClosures
 public import TopologyByExample.Theorems.BelowMeasurable
+public import TopologyByExample.Theorems.BingExampleGShrinking
 public import TopologyByExample.Theorems.BingSupport
 public import TopologyByExample.Theorems.BoundedClosedHausdorff
 public import TopologyByExample.Theorems.BouquetClassical
 public import TopologyByExample.Theorems.BouquetClassicalProfiles
 public import TopologyByExample.Theorems.ButterflyArcs
+public import TopologyByExample.Theorems.ButterflySemimetrizable
 public import TopologyByExample.Theorems.CWComplexProperties
 public import TopologyByExample.Theorems.CWSphereObstruction
 public import TopologyByExample.Theorems.CantorBendixsonRank
@@ -111,6 +117,7 @@ public import TopologyByExample.Theorems.CofiniteTopology
 public import TopologyByExample.Theorems.CoherentOpenUnion
 public import TopologyByExample.Theorems.Collectionwise
 public import TopologyByExample.Theorems.CollectionwiseNormal
+public import TopologyByExample.Theorems.CompactAbelian.ProductChars
 public import TopologyByExample.Theorems.CompactHausdorffBatch2Harvest
 public import TopologyByExample.Theorems.CompactHausdorffProperties
 public import TopologyByExample.Theorems.CompactOrbitExamples
@@ -119,6 +126,7 @@ public import TopologyByExample.Theorems.CompactPathlessCone
 public import TopologyByExample.Theorems.CompactnessVariants
 public import TopologyByExample.Theorems.ComplementTopologyDispersion
 public import TopologyByExample.Theorems.CompletelyNormalCoherent
+public import TopologyByExample.Theorems.ConeIntegers
 public import TopologyByExample.Theorems.Connectedness
 public import TopologyByExample.Theorems.ConnectednessExtremes
 public import TopologyByExample.Theorems.CoordinateCardinalities
@@ -202,6 +210,7 @@ public import TopologyByExample.Theorems.MysiorMetacompact
 public import TopologyByExample.Theorems.NetworkValues
 public import TopologyByExample.Theorems.Networks
 public import TopologyByExample.Theorems.OnePointWithTop
+public import TopologyByExample.Theorems.OpenExtensionNetworkTransfers
 public import TopologyByExample.Theorems.OpenNatExtension
 public import TopologyByExample.Theorems.OpenProblemSpaceProperties
 public import TopologyByExample.Theorems.OrderCountablyMetacompact
@@ -228,6 +237,8 @@ public import TopologyByExample.Theorems.PrueferPart01
 public import TopologyByExample.Theorems.RayExtensions
 public import TopologyByExample.Theorems.Realcompact
 public import TopologyByExample.Theorems.RearrangementNumber.Riemann
+public import TopologyByExample.Theorems.Refinements
+public import TopologyByExample.Theorems.RegularOpenAlgebra
 public import TopologyByExample.Theorems.RightOrderOmegaOneTailBounded
 public import TopologyByExample.Theorems.RightOrderOmegaOneTailClosures
 public import TopologyByExample.Theorems.SeparableCompression
@@ -415,6 +426,9 @@ example : TopologyByExample.ScatteredSpace TopologyByExample.BingExampleG.Space 
 -- bing-example-g: sequentially-discrete = false
 example : ¬(TopologyByExample.SequentiallyDiscreteSpace TopologyByExample.BingExampleG.Space) :=
     TopologyByExample.Theorems.T1BiconnectedBingMainClosures.BingExampleG.not_sequentiallyDiscreteSpace
+-- bing-example-g: shrinking = true
+example : TopologyByExample.ShrinkingSpace TopologyByExample.BingExampleG.Space :=
+    TopologyByExample.BingExampleG.shrinkingSpace
 -- bing-example-g: weakly-locally-compact = false
 example : ¬(WeaklyLocallyCompactSpace TopologyByExample.BingExampleG.Space) :=
     TopologyByExample.BingExampleG.not_weaklyLocallyCompactSpace
@@ -529,6 +543,9 @@ example : HereditarilyLindelofSpace TopologyByExample.Butterfly :=
 -- butterfly-space: locally-arc-connected = true
 example : TopologyByExample.LocallyArcConnectedSpace TopologyByExample.Butterfly :=
     TopologyByExample.Butterfly.locallyArcConnectedSpace
+-- butterfly-space: monotonically-normal = true
+example : TopologyByExample.MonotonicallyNormalSpace TopologyByExample.Butterfly :=
+    TopologyByExample.SatV2.monotonicallyNormal_butterfly
 -- butterfly-space: path-connected = true
 example : TopologyByExample.PathPreconnectedSpace TopologyByExample.Butterfly :=
     TopologyByExample.Butterfly.pathPreconnectedSpace
@@ -538,6 +555,9 @@ example : RegularSpace TopologyByExample.Butterfly :=
 -- butterfly-space: second-countable = false
 example : ¬(SecondCountableTopology TopologyByExample.Butterfly) :=
     TopologyByExample.Butterfly.not_secondCountableTopology
+-- butterfly-space: semimetrizable = true
+example : TopologyByExample.Develop.Semi TopologyByExample.Butterfly :=
+    TopologyByExample.SatV2.semi_butterfly
 -- butterfly-space: separable = true
 example : TopologicalSpace.SeparableSpace TopologyByExample.Butterfly :=
     TopologyByExample.Butterfly.separableSpace
@@ -828,6 +848,26 @@ example : ¬(TopologyByExample.TrivialFirstHomologySpace TopologyByExample.Graph
 -- Condition nonempty of figure-eight-cross-three-sphere-stick
 example : Nonempty TopologyByExample.GraphManifoldSticks.ThreeSphere.Stick :=
     inferInstance
+-- finite-support-extension-cocountable-reals
+noncomputable example : TopologicalSpace TopologyByExample.FiniteSupportExtension.CocountableReals := inferInstance
+-- finite-support-extension-cocountable-reals: anticompact = true
+example : TopologyByExample.AnticompactSpace TopologyByExample.FiniteSupportExtension.CocountableReals :=
+    inferInstance
+-- finite-support-extension-cocountable-reals: countable-tightness = false
+example : ¬(TopologyByExample.CountablyTightSpace TopologyByExample.FiniteSupportExtension.CocountableReals) :=
+    TopologyByExample.FiniteSupportExtension.CocountableReals.not_countablyTightSpace
+-- finite-support-extension-cocountable-reals: p-space = true
+example : TopologyByExample.PSpace TopologyByExample.FiniteSupportExtension.CocountableReals :=
+    TopologyByExample.FiniteSupportExtension.CocountableReals.pSpace
+-- finite-support-extension-cocountable-reals: ultraconnected = true
+example : TopologyByExample.UltraconnectedSpace TopologyByExample.FiniteSupportExtension.CocountableReals :=
+    inferInstance
+-- Condition nonempty of finite-support-extension-cocountable-reals
+example : Nonempty TopologyByExample.FiniteSupportExtension.CocountableReals :=
+    inferInstance
+-- Condition nontrivial of finite-support-extension-cocountable-reals
+example : Nontrivial TopologyByExample.FiniteSupportExtension.CocountableReals :=
+    inferInstance
 -- fort-two-to-c
 noncomputable example : TopologicalSpace TopologyByExample.FortTwoToC.Space := inferInstance
 -- fort-two-to-c: almost-discrete = true
@@ -868,6 +908,9 @@ example : ¬(TopologyByExample.ClosedRetracts (TopologyByExample.UltrafilterTopo
 -- free-ultrafilter-topology: countable-endomorphisms = false
 example : ¬(TopologyByExample.CountableEndomorphisms (TopologyByExample.UltrafilterTopology (Filter.hyperfilter ℕ))) :=
     TopologyByExample.MoreEndomorphisms.ultrafilter (Filter.hyperfilter ℕ)
+-- free-ultrafilter-topology: countable-pi-weight = false
+example : ¬(TopologyByExample.CountablePiWeight (TopologyByExample.UltrafilterTopology (Filter.hyperfilter ℕ))) :=
+    TopologyByExample.SatX3.not_countablePiWeight_hyperfilter
 -- free-ultrafilter-topology: countable = true
 example : Countable (TopologyByExample.UltrafilterTopology (Filter.hyperfilter ℕ)) :=
     inferInstance
@@ -1173,6 +1216,50 @@ example : Nonempty TopologyByExample.KnasterOmegaOnePlusOneBouquet :=
 -- Condition nontrivial of knaster-omega-one-plus-one-bouquet
 example : Nontrivial TopologyByExample.KnasterOmegaOnePlusOneBouquet :=
     TopologyByExample.KnasterOmegaOnePlusOneBouquet.nontrivial
+-- large-rigid-tree-continuum
+noncomputable example : TopologicalSpace (TopologyByExample.LargeRigidTree.Space (ℝ)) := inferInstance
+-- large-rigid-tree-continuum: anticompact = true
+example : TopologyByExample.AnticompactSpace (TopologyByExample.LargeRigidTree.Space (ℝ)) :=
+    inferInstance
+-- large-rigid-tree-continuum: cardinality-c = true
+example : Cardinal.mk (TopologyByExample.LargeRigidTree.Space (ℝ)) = Cardinal.continuum :=
+    TopologyByExample.LargeRigidTree.real_cardinality
+-- large-rigid-tree-continuum: countable-chain-condition = false
+example : ¬(∀ S : Set (Set (TopologyByExample.LargeRigidTree.Space (ℝ))), (∀ s ∈ S, IsOpen s ∧ s.Nonempty) → S.PairwiseDisjoint id → S.Countable) :=
+    TopologyByExample.LargeRigidTree.not_ccc (ℝ)
+-- large-rigid-tree-continuum: countable-tightness = false
+example : ¬(TopologyByExample.CountablyTightSpace (TopologyByExample.LargeRigidTree.Space (ℝ))) :=
+    TopologyByExample.LargeRigidTree.not_countablyTight (ℝ)
+-- large-rigid-tree-continuum: extremally-disconnected = true
+example : ExtremallyDisconnected (TopologyByExample.LargeRigidTree.Space (ℝ)) :=
+    inferInstance
+-- large-rigid-tree-continuum: hereditarily-paracompact = true
+example : TopologyByExample.HereditarilyParacompactSpace (TopologyByExample.LargeRigidTree.Space (ℝ)) :=
+    inferInstance
+-- large-rigid-tree-continuum: lindelof = false
+example : ¬(LindelofSpace (TopologyByExample.LargeRigidTree.Space (ℝ))) :=
+    TopologyByExample.LargeRigidTree.not_lindelof (ℝ)
+-- large-rigid-tree-continuum: perfectly-normal = true
+example : PerfectlyNormalSpace (TopologyByExample.LargeRigidTree.Space (ℝ)) :=
+    inferInstance
+-- large-rigid-tree-continuum: radial = false
+example : ¬(TopologyByExample.RadialSpace (TopologyByExample.LargeRigidTree.Space (ℝ))) :=
+    TopologyByExample.LargeRigidTree.not_radial (ℝ)
+-- large-rigid-tree-continuum: rigid = true
+example : TopologyByExample.RigidSpace (TopologyByExample.LargeRigidTree.Space (ℝ)) :=
+    inferInstance
+-- large-rigid-tree-continuum: second-category = false
+example : ¬(¬ IsMeagre (Set.univ : Set (TopologyByExample.LargeRigidTree.Space (ℝ)))) :=
+    fun h => h (TopologyByExample.LargeRigidTree.meagre ℝ)
+-- large-rigid-tree-continuum: submetrizable = true
+example : TopologyByExample.SubmetrizableSpace (TopologyByExample.LargeRigidTree.Space (ℝ)) :=
+    inferInstance
+-- large-rigid-tree-continuum: zero-dimensional = true
+example : ZeroDimensionalSpace (TopologyByExample.LargeRigidTree.Space (ℝ)) :=
+    inferInstance
+-- Condition nonempty of large-rigid-tree-continuum
+example : Nonempty (TopologyByExample.LargeRigidTree.Space (ℝ)) :=
+    inferInstance
 -- long-line
 noncomputable example : TopologicalSpace TopologyByExample.LongLine := inferInstance
 -- long-line: cardinality-c = true
@@ -1709,6 +1796,9 @@ example : TopologicalSpace.IsCompletelyMetrizableSpace TopologyByExample.Spaces.
 -- rigid-compact-comb-attachment: contractible = true
 example : ContractibleSpace TopologyByExample.Spaces.RigidCompactCombAttachment.Space :=
     TopologyByExample.Spaces.RigidCompactCombAttachment.contractibleSpace
+-- rigid-compact-comb-attachment: fixed-point-property = true
+example : TopologyByExample.FixedPointProperty TopologyByExample.Spaces.RigidCompactCombAttachment.Space :=
+    TopologyByExample.Spaces.RigidCompactCombAttachment.fixedPointProperty
 -- rigid-compact-comb-attachment: has-countable-dispersion-set = false
 example : ¬(TopologyByExample.HasCountableDispersionSet TopologyByExample.Spaces.RigidCompactCombAttachment.Space) :=
     TopologyByExample.Theorems.DispersionSetOnlyMainClosures.rigidCompactCombAttachment_not_hasCountableDispersionSet
@@ -1747,6 +1837,14 @@ example : Nonempty TopologyByExample.FiniteRSW.SumSpace :=
 -- Condition nontrivial of rsw-section-sum
 example : Nontrivial TopologyByExample.FiniteRSW.SumSpace :=
     TopologyByExample.FiniteRSW.sum_nontrivial
+-- rudin-cyclic-monotonically-normal-space
+noncomputable example : TopologicalSpace TopologyByExample.RudinTree := inferInstance
+-- rudin-cyclic-monotonically-normal-space: monotonically-normal = true
+example : TopologyByExample.MonotonicallyNormalSpace TopologyByExample.RudinTree :=
+    TopologyByExample.RudinTree.instMonotonicallyNormalSpace
+-- rudin-cyclic-monotonically-normal-space: t1 = true
+example : T1Space TopologyByExample.RudinTree :=
+    TopologyByExample.RudinTree.instT1Space
 -- sphere
 noncomputable example : TopologicalSpace (Metric.sphere (0 : EuclideanSpace ℝ (Fin 3)) 1) := inferInstance
 -- sphere: admits-topological-group-structure = false

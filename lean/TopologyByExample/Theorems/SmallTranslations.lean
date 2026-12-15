@@ -250,3 +250,25 @@ theorem finite_of_firstCountable_totallySeparated_group_torsion
   exact hr n n hpos le_rfl ((same n).symm.trans (congrFun he (p n)))
 
 end TopologyByExample.HomeoGroups
+
+namespace TopologyByExample.HomeoGroups
+
+variable {X : Type*} [TopologicalSpace X]
+
+/-- A first-countable totally separated space that admits a topological group structure and
+whose homeomorphisms all have finite order is finite. -/
+theorem finite_of_admitsTopologicalGroupStructure_firstCountable_totallySeparated_torsion
+    [AdmitsTopologicalGroupStructure X] [FirstCountableTopology X] [TotallySeparatedSpace X]
+    [TorsionHomeomorphismGroup X] : Finite X := by
+  obtain ⟨_, _⟩ := AdmitsTopologicalGroupStructure.out (X := X)
+  exact finite_of_firstCountable_totallySeparated_group_torsion
+
+/-- A disconnected strongly 2-homogeneous metrizable space that admits a topological group
+structure and whose homeomorphisms all have finite order is finite. -/
+theorem finite_of_stronglyTwoHomogeneous_metrizable_torsion_not_connected
+    [StronglyTwoHomogeneousSpace X] [MetrizableSpace X] [TorsionHomeomorphismGroup X]
+    [AdmitsTopologicalGroupStructure X] (hd : ¬ PreconnectedSpace X) : Finite X := by
+  have : TotallySeparatedSpace X := stronglyTwoHomogeneous_not_connected_totallySeparated hd
+  exact finite_of_admitsTopologicalGroupStructure_firstCountable_totallySeparated_torsion
+
+end TopologyByExample.HomeoGroups

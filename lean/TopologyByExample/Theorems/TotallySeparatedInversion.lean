@@ -145,3 +145,21 @@ theorem locallyCompact_of_totallySeparated_homogeneous_compactOpenHomeoGroup
     infer_instance
 
 end TopologyByExample.HomeoGroups
+
+namespace TopologyByExample.HomeoGroups
+
+variable {X : Type*} [TopologicalSpace X]
+
+/-- A disconnected strongly 2-homogeneous space whose homeomorphism group is a topological
+group in the compact-open topology is strongly locally homogeneous. -/
+theorem slh_of_stronglyTwoHomogeneous_compactOpenHomeoGroup_not_connected
+    [StronglyTwoHomogeneousSpace X] [CompactOpenHomeoGroup X] (hd : ¬ PreconnectedSpace X) :
+    StronglyLocallyHomogeneousSpace X := by
+  have : TotallySeparatedSpace X := stronglyTwoHomogeneous_not_connected_totallySeparated hd
+  have : BihomogeneousSpace X := stronglyTwoHomogeneous_bihomogeneous
+  have : HomogeneousSpace X := PolishSpaces.bihomogeneous_homogeneous
+  have : LocallyCompactSpace X :=
+    locallyCompact_of_totallySeparated_homogeneous_compactOpenHomeoGroup
+  exact stronglyTwoHomogeneous_weaklyLocallyCompact_not_connected_slh hd
+
+end TopologyByExample.HomeoGroups

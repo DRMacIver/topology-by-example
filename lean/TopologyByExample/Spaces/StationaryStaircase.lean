@@ -186,11 +186,15 @@ theorem not_countablyMetacompactSpace : ¬ CountablyMetacompactSpace StationaryS
 
 /-! ### Cardinality -/
 
+/-- The stationary staircase has `ℵ₁` points. -/
+theorem mk_eq_aleph_one : #StationaryStaircase = ℵ₁ := by
+  change #Ω = ℵ₁
+  simp
+
 /-- If the continuum hypothesis fails, the stationary staircase, which has `ℵ₁` points, has fewer
 than continuum many points. -/
-theorem mk_lt_continuum (h : continuum.{0} ≠ ℵ₁) : #StationaryStaircase < 𝔠 := by
-  have hΩ : #Ω = ℵ₁ := by simp
-  exact hΩ ▸ lt_of_le_of_ne aleph_one_le_continuum h.symm
+theorem mk_lt_continuum (h : continuum.{0} ≠ ℵ₁) : #StationaryStaircase < 𝔠 :=
+  mk_eq_aleph_one ▸ lt_of_le_of_ne aleph_one_le_continuum h.symm
 
 end StationaryStaircase
 

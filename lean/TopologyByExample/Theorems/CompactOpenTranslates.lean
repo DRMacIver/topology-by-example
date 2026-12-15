@@ -7,6 +7,7 @@ module
 
 public import TopologyByExample.Theorems.ClopenLocalHomogeneity
 public import TopologyByExample.Theorems.ClopenComposition
+public import TopologyByExample.Theorems.TotallySeparatedInversion
 public import Mathlib.Topology.Algebra.Group.Basic
 
 /-!
@@ -17,6 +18,11 @@ The map sending x to xK is locally constant. Its fibres form a clopen partition,
 and translations identify any two fibres. Thus each permutation of the labels lifts
 to a homeomorphism of G. If all homeomorphisms have finite order, there can only be
 finitely many labels. Finitely many translates of K then cover G.
+
+A locally compact zero-dimensional group has such a neighbourhood K. Consequently a
+disconnected strongly 2-homogeneous, strongly locally homogeneous space with a torsion
+homeomorphism group that is a topological group in the compact-open topology is compact as
+soon as it admits a topological group structure.
 
 This file was written by Codex (OpenAI's AI model) working under the direction of Evgenii Pavlov.
 -/
@@ -116,5 +122,45 @@ theorem compact_of_torsion_compact_open [TorsionHomeomorphismGroup G]
       simpa using h1
     exact mem_iUnion.mpr ⟨q x, (r (q x))⁻¹ * x, hx, mul_inv_cancel_left _ _⟩
   exact ⟨cover ▸ isCompact_iUnion fun i ↦ hk.image (continuous_const.mul continuous_id)⟩
+
+end TopologyByExample.HomeoGroups
+
+namespace TopologyByExample.HomeoGroups
+
+/-- A locally compact zero-dimensional topological group whose homeomorphisms all have finite
+order is compact. -/
+theorem compactSpace_of_locallyCompact_zeroDimensional_torsion {G : Type*} [TopologicalSpace G]
+    [Group G] [IsTopologicalGroup G] [LocallyCompactSpace G] [ZeroDimensionalSpace G]
+    [TorsionHomeomorphismGroup G] : CompactSpace G := by
+  obtain ⟨K, hK, hk, _⟩ := exists_compact_subset isOpen_univ (mem_univ (1 : G))
+  have hb := (zeroDimensionalSpace_iff_isTopologicalBasis_isClopen (X := G)).mp ‹_›
+  obtain ⟨U, hU, hu, hsub⟩ := hb.exists_subset_of_mem_open hk isOpen_interior
+  exact compact_of_torsion_compact_open
+    (hK.of_isClosed_subset hU.1 (hsub.trans interior_subset)) hU.2 hu
+
+variable {X : Type*} [TopologicalSpace X]
+
+/-- A locally compact zero-dimensional space that admits a topological group structure and whose
+homeomorphisms all have finite order is compact. -/
+theorem compactSpace_of_admitsTopologicalGroupStructure_locallyCompact_zeroDimensional_torsion
+    [AdmitsTopologicalGroupStructure X] [LocallyCompactSpace X] [ZeroDimensionalSpace X]
+    [TorsionHomeomorphismGroup X] : CompactSpace X := by
+  obtain ⟨_, _⟩ := AdmitsTopologicalGroupStructure.out (X := X)
+  exact compactSpace_of_locallyCompact_zeroDimensional_torsion
+
+/-- A disconnected strongly 2-homogeneous, strongly locally homogeneous space that admits a
+topological group structure, whose homeomorphism group is torsion and is a topological group in
+the compact-open topology, is compact. -/
+theorem compactSpace_of_stronglyTwoHomogeneous_slh_torsion_compactOpenHomeoGroup
+    [StronglyTwoHomogeneousSpace X] [StronglyLocallyHomogeneousSpace X]
+    [TorsionHomeomorphismGroup X] [CompactOpenHomeoGroup X] [AdmitsTopologicalGroupStructure X]
+    (hd : ¬ PreconnectedSpace X) : CompactSpace X := by
+  have : TotallySeparatedSpace X := stronglyTwoHomogeneous_not_connected_totallySeparated hd
+  have : ZeroDimensionalSpace X := slh_totallySeparated_zeroDimensional
+  have : BihomogeneousSpace X := stronglyTwoHomogeneous_bihomogeneous
+  have : HomogeneousSpace X := PolishSpaces.bihomogeneous_homogeneous
+  have : LocallyCompactSpace X :=
+    locallyCompact_of_totallySeparated_homogeneous_compactOpenHomeoGroup
+  exact compactSpace_of_admitsTopologicalGroupStructure_locallyCompact_zeroDimensional_torsion
 
 end TopologyByExample.HomeoGroups

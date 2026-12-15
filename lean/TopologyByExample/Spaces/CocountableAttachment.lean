@@ -42,6 +42,8 @@ namespace CocountableAttachment
 
 variable {X D : Type*} [TopologicalSpace X]
 
+instance [Nonempty X] : Nonempty (CocountableAttachment X D) := ⟨old (Classical.arbitrary X)⟩
+
 instance : TopologicalSpace (CocountableAttachment X D) where
   IsOpen s := IsOpen (old ⁻¹' s) ∧ (s.Nonempty → (fresh ⁻¹' s)ᶜ.Countable)
   isOpen_univ := by simp
@@ -168,6 +170,13 @@ instance [HereditarilyLindelofSpace X] :
 
 /-- The interval with more than two to the continuum many new points. -/
 abbrev Large := CocountableAttachment unitInterval (Set (Set ℝ))
+
+/-- With uncountably many new points, the attachment to the interval is hyperconnected. -/
+instance Large.preirreducibleSpace : PreirreducibleSpace Large := by
+  have : Uncountable (Set (Set ℝ)) := by
+    rw [← Cardinal.aleph0_lt_mk_iff, Cardinal.mk_set, Cardinal.mk_set, Cardinal.mk_real]
+    exact (Cardinal.aleph0_lt_continuum.trans (Cardinal.cantor _)).trans (Cardinal.cantor _)
+  infer_instance
 
 /-- The new points alone already exceed the indicated bound. -/
 theorem Large.large : ¬ #Large ≤ 2 ^ 𝔠 := by

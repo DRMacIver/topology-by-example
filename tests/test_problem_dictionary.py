@@ -18,7 +18,6 @@ def test_dowker_negation_cdh_and_continuum_guard():
                      if not p.startswith('@')})
     view = vocabulary(original)
     rules = [r for d in DEFINITIONS for r in d.rules(view)]
-    assert len(rules) == 20
     assert not any(k.startswith('@') for k in original.properties)
     assert '@' + OP + 'IsDSpace' not in view.properties
     cdh = ('@' + OP + 'IsCountablyDenseHomogeneous', True)

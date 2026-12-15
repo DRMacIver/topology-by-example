@@ -1,0 +1,15 @@
+problem_id: TBE-OP-8700
+resolution: proved
+date: '2026-12-14'
+contributor: Evgenii Pavlov
+github: ep599
+agent: Codex
+model: GPT-6
+lean_declaration: TopologyByExample.OpenProblems.Solutions.Levels.op8700
+points: 10
+notes: >-
+  Stack countably infinite antichains at integer levels and take the power
+  indexed by the opens of βℕ. Translations act transitively. Coordinatewise
+  lower and upper bounds give ultraconnectedness and hyperconnectedness. Two-
+  point chains in the factors give a Sierpiński cube containing βℕ. Bounds on
+  one coordinate give a countable cover by nowhere dense sets.

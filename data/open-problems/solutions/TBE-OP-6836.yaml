@@ -9,3 +9,4 @@ lean_declaration: TopologyByExample.OpenProblems.Solutions.TbeOp6717.op6836
 notes: >-
   A dyadic compactum that fails first countability contains the Cantor cube of weight ℵ₁, whose
   cardinality is at least the continuum.
+points: 120

@@ -5,7 +5,8 @@ Authors: Lucas Wiman
 -/
 module
 
-public import TopologyByExample.OpenProblems.Solutions.CountableSupport.FiniteDiscreteProps
+public import TopologyByExample.OpenProblems.ArhangelskiiTkachenkoGroups2
+public import TopologyByExample.Spaces.SigmaProduct.Extent
 public import Mathlib.Topology.Instances.ZMod
 
 /-!
@@ -22,7 +23,8 @@ non-compact Hausdorff group qualifies, since such a group has countable extent, 
 and is `ℝ`-factorizable (countably compact groups are precompact, and precompact groups are
 `ℝ`-factorizable by Corollary 8.1.17 of the book). The witness here is the Σ-product of
 uncountably many copies of the two-element group, the countably supported elements of `{0, 1}^ℝ`;
-its `ℝ`-factorizability is proved directly in `CountableSupport.FiniteDiscreteProps`. The Remark
+its `ℝ`-factorizability follows from the countable factorization of continuous real functions
+(`SigmaProduct.rFactorizableGroup`). The Remark
 printed after the problem cites a normal, countably compact, hereditarily separable, non-compact
 group constructed by Hajnal and Juhász under CH; the printed question does not ask for hereditary
 separability.
@@ -36,8 +38,11 @@ Lucas Wiman (lucaswiman).
 
 @[expose] public section
 
+open Set Function
+open TopologyByExample.OpenProblems
 open TopologyByExample.OpenProblems.ArhangelskiiTkachenkoGroups2
-open TopologyByExample.OpenProblems.Solutions.CountableSupport
+open TopologyByExample.SigmaProduct
+open scoped Cardinal
 
 namespace TopologyByExample.OpenProblems.Solutions.TbeOp1141
 
@@ -54,6 +59,6 @@ theorem not_countable_real : ¬ Countable ℝ := fun h =>
 countable extent that is not Lindelöf: the countably supported elements of `{0, 1}^ℝ`. -/
 theorem proved : RFactorizableCountableExtentNonLindelofZFC :=
   ⟨sigmaProduct ℝ Two, inferInstance, inferInstance, inferInstance, inferInstance,
-    isRFactorizableGroup, topExtent_le, not_lindelofSpace not_countable_real⟩
+    rFactorizableGroup, topExtent_le, not_lindelofSpace not_countable_real⟩
 
 end TopologyByExample.OpenProblems.Solutions.TbeOp1141

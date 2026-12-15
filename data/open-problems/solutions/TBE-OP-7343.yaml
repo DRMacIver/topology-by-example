@@ -1,0 +1,11 @@
+problem_id: TBE-OP-7343
+resolution: proved
+date: '2026-12-15'
+contributor: David R. MacIver
+github: DRMacIver
+agent: Codex
+model: GPT-6
+lean_declaration: TopologyByExample.OpenProblems.Solutions.TripleConsequences.op7343
+notes: The biconnected plane power group is submetrizable but has uncountable tightness. Radiality
+  would make it sequential since its points are Gδ.
+points: 30

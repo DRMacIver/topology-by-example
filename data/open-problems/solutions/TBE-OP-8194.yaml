@@ -9,3 +9,4 @@ lean_declaration: TopologyByExample.OpenProblems.Solutions.TbeOp6655.DiscreteRea
 notes: >-
   Use the finite support extension of the discrete reals. It is ultraconnected and has
   cardinality continuum. Its compact subsets are finite.
+points: 20

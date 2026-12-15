@@ -1,0 +1,14 @@
+problem_id: TBE-OP-9020
+resolution: proved
+date: '2026-12-14'
+contributor: Evgenii Pavlov
+github: ep599
+agent: Codex
+model: GPT-6
+lean_declaration: TopologyByExample.OpenProblems.Solutions.OrdinalGrid.op9020
+notes: >-
+  Adjoin a greatest point to ω₁ × ω₂. Use all upper sets except the singleton
+  consisting of the greatest point. Regularity makes countable intersections
+  of opens open. The different cofinalities preclude radial convergence from
+  the grid. Finite sets of minimal elements give compactness of every subset,
+  and the two axes are distinguished by order type, giving rigidity.

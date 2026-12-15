@@ -18,3 +18,4 @@ notes: >
   and proves that Z is not Scott-domain representable because every bounded-complete continuous
   dcpo satisfies a finite-intersection-property compactness principle on upper closures of way-below
   elements (via directed suprema and Zorn's lemma), which Z violates by pigeonhole on 2^omega.
+points: 60

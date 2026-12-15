@@ -13,3 +13,4 @@ notes: >-
   tree. A continuous self-map moving the added point has only one possible old
   point in its image, and that point must be fixed. The alphabet is larger than
   the power set of the reals.
+points: 20

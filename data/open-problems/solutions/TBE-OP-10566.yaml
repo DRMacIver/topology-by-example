@@ -16,3 +16,4 @@ notes: >-
   with `ℵ₁ < 𝔠` points in which every compact set is finite, so it is not weakly locally compact.
   Claude Fable 5.2 wrote the proof and Claude Opus 5.5 reviewed the mathematics and the Lean
   independently.
+points: 40

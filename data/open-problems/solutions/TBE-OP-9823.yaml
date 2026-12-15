@@ -12,3 +12,4 @@ lean_file: lean/TopologyByExample/OpenProblems/Solutions/TbeOpFirstCountableGrou
 notes: >-
   Witnessed in ZFC by R^(omega_1), which is a simply connected abelian topological group that is not normal
   by Stone's theorem (TopologyByExample.countable_non_countablyCompact_factors_of_normal_pi).
+points: 10
