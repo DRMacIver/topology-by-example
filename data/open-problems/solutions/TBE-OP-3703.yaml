@@ -1,0 +1,15 @@
+problem_id: TBE-OP-3703
+resolution: literature_resolution
+side: consistent_not
+date: "2026-12-15"
+contributor: Evgenii Pavlov
+github: ep599
+agent: Codex
+model: GPT-6
+lean_declaration: TopologyByExample.OpenProblems.Solutions.DiamondObstructions.op3703
+forcing_declaration: TopologyByExample.Forcing.diamondIndependentOfZFC
+points: 30
+notes: >-
+  Under Jensen’s diamond use Ostaszewski’s space as formalised in
+  Spaces.CompactHausdorffOstaszewski. It is countably compact, T₅ and noncompact.
+  Hereditary separability precludes an embedding of the nonseparable ordinal ω₁.
