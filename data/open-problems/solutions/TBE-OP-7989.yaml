@@ -6,6 +6,7 @@ github: ep599
 agent: Codex
 model: GPT-6
 lean_declaration: TopologyByExample.OpenProblems.Solutions.CWCounting.op7989
+points: 10
 notes: >-
   A locally compact CW complex is a topological sum of metrizable
   components and is therefore metrizable. First countability gives

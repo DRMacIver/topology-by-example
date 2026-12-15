@@ -6,6 +6,7 @@ github: ep599
 agent: Codex
 model: GPT-6
 lean_declaration: TopologyByExample.OpenProblems.Solutions.StarWeight.op9532
+points: 10
 notes: >-
   Take a CW star with more than two to the continuum many spokes.
   The tips inject the set of spokes into the star.

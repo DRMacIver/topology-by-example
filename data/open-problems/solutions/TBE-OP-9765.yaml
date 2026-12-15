@@ -6,6 +6,7 @@ github: ep599
 agent: Codex
 model: GPT-6
 lean_declaration: TopologyByExample.OpenProblems.Solutions.CWCounting.op9765
+points: 10
 notes: >-
   Every compact subset of a CW complex is second countable.
   A countable compact cover therefore gives hereditary separability.

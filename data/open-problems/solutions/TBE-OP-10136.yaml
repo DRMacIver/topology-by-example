@@ -6,6 +6,7 @@ github: ep599
 agent: Codex
 model: GPT-6
 lean_declaration: TopologyByExample.OpenProblems.Solutions.CWCounting.op10136
+points: 10
 notes: >-
   The lexicographic plane is a topological sum of uncountably
   many copies of the real line. Each countable set misses a
