@@ -1,0 +1,14 @@
+problem_id: TBE-OP-6648
+resolution: proved
+date: "2026-12-15"
+contributor: Evgenii Pavlov
+github: ep599
+agent: Antigravity
+model: Gemini 4 Neon
+lean_declaration: TopologyByExample.OpenProblems.Solutions.AgyHomeoNonMetrizableGroups.op6648
+points: 60
+notes: >-
+  Disjoint union H 0 + Unit of a connected non-metrizable uniquely homogeneous Boolean topological
+  group with a single isolated point. The isolated point is fixed by every homeomorphism, giving
+  HFPP, two open orbits, abelian torsion compact-open homeomorphism group, and failure of SLH and
+  CDH.
