@@ -324,6 +324,7 @@ public import TopologyByExample.Spaces.AsymmetricBaireMillerSet
 public import TopologyByExample.Spaces.AttachedDispersionFan
 public import TopologyByExample.Spaces.BabelCube
 public import TopologyByExample.Spaces.BabelCubeCantor
+public import TopologyByExample.Spaces.BabelCubeFull
 public import TopologyByExample.Spaces.BabelCubeHomotopy
 public import TopologyByExample.Spaces.BabelCubeHomotopyGroups
 public import TopologyByExample.Spaces.BabelCubePeano
