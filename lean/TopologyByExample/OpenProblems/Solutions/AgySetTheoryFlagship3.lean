@@ -17,29 +17,21 @@ public import TopologyByExample.Theorems.FullNormality
 /-!
 # Box Product Covering and Normality Resolutions under CH (Batch 3)
 
-This module resolves nine open problems on countable box products `□ℝ^ω` and `□(ω+1)^ω` from
+This module records three open problems on countable box products `□(ω+1)^ω` and `□ℝ^ω`, using
 M. E. Rudin's 1972 Continuum Hypothesis theorem (`BoxRealPower.paracompact_of_ch`), paired with
 `TopologyByExample.Forcing.chIndependentOfZFC`:
 
-1. `TBE-OP-0095` (`RealBoxProductParacompact`, `consistent` under CH): direct from
-   `BoxRealPower.paracompact_of_ch`.
-2. `TBE-OP-0062` (`RealBoxProductNormal`, `consistent` under CH): paracompact Hausdorff implies
-   normal.
-3. `TBE-OP-4880` (`RealBoxProductFullyNormal`, `consistent` under CH): normal paracompact implies
-   fully `T₄`.
-4. `TBE-OP-4943` (`BoxRealPowerCountablyParacompact`, `consistent` under CH): fully `T₄` implies
-   countably paracompact.
-5. `TBE-OP-4881` (`RealBoxProductCountablyMetacompact`, `consistent` under CH): countably
-   paracompact implies countably metacompact.
-6. `TBE-OP-4942` (`BoxRealPowerMetacompact`, `consistent` under CH): paracompact implies
-   metacompact (locally finite refinements are point-finite).
-7. `TBE-OP-0037` (`BoxOmegaPlusOneOmegaParacompact`, `consistent` under CH): `OnePoint ℕ` embeds
+1. `TBE-OP-0037` (`BoxOmegaPlusOneOmegaParacompact`, `consistent` under CH): `OnePoint ℕ` embeds
    as a closed subspace `{0} ∪ {1 / (n + 1)}` of `ℝ`, inducing a closed embedding of `□(ω+1)^ω`
    into `□ℝ^ω`, and paracompactness passes to closed subspaces.
-8. `TBE-OP-0125` (`BoxOmegaPlusOneOmegaNormalZfc`, `consistent` under CH): paracompact Hausdorff
+2. `TBE-OP-0125` (`BoxOmegaPlusOneOmegaNormalZfc`, `consistent` under CH): paracompact Hausdorff
    implies normal.
-9. `TBE-OP-0358` (`RudinVaughanBoxOmegaPlusOneOmegaNormal`, `equivalent` to `TBE-OP-0125`):
+3. `TBE-OP-0358` (`RudinVaughanBoxOmegaPlusOneOmegaNormal`, `equivalent` to `TBE-OP-0125`):
    definitionally identical statement.
+
+The file also proves CH statements related to `TBE-OP-0095`, `TBE-OP-0062`, `TBE-OP-4880`,
+`TBE-OP-4943`, `TBE-OP-4881` and `TBE-OP-4942` (paracompactness, normality and related covering
+properties of `□ℝ^ω`); these are not recorded as awards.
 
 This file was written by Antigravity (Google's Gemini 4 Neon) working under the direction of
 Evgenii Pavlov.
