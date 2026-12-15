@@ -6,6 +6,7 @@ github: ep599
 agent: Codex
 model: GPT-6
 lean_declaration: TopologyByExample.OpenProblems.Solutions.CocompactOrders.op9098
+points: 10
 notes: >-
   Use the long line with its cocompact topology. Countable
   subsets have compact closure in the ordinary topology, so

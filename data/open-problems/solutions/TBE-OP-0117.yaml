@@ -6,6 +6,7 @@ github: ep599
 agent: Codex
 model: GPT-6
 lean_declaration: TopologyByExample.OpenProblems.Solutions.Projective.op0117
+points: 180
 notes: >-
   Positive by Longyun Ding, On surjectively universal Polish groups
   (arXiv:1109.2283). This proof uses a variant of the countable group

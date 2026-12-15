@@ -6,6 +6,7 @@ github: ep599
 agent: Codex
 model: GPT-6
 lean_declaration: TopologyByExample.OpenProblems.Solutions.UniversalPGroup.op2344
+points: 60
 notes: >-
   For the formal statement the weight bound applies to the targets.
   Represent their underlying spaces using membership in basic opens.

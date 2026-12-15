@@ -6,6 +6,7 @@ github: ep599
 agent: Codex
 model: GPT-6
 lean_declaration: TopologyByExample.OpenProblems.Solutions.ConvexThickening.op9762
+points: 10
 notes: >-
   Embed the space as point masses in a convex space of finitely
   supported monotone set functions with complementary values

@@ -6,6 +6,7 @@ github: ep599
 agent: Codex
 model: GPT-6
 lean_declaration: TopologyByExample.OpenProblems.Solutions.TwoPoles.op7467
+points: 30
 notes: >-
   Isolate every real except zero and one, which have cocountable
   neighbourhoods. The two exceptional points cannot be separated.

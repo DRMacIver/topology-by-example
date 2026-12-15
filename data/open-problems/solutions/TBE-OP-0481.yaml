@@ -6,6 +6,7 @@ github: ep599
 agent: Codex
 model: GPT-6
 lean_declaration: TopologyByExample.OpenProblems.Solutions.QuasiSlots.op0481
+points: 180
 notes: >-
   Negative. Theorem 1.4 of Dikranjan and Lukács, On the quasi-component
   of pseudocompact abelian groups (arXiv:1007.4285), allows the two-element

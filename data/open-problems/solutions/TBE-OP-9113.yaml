@@ -6,6 +6,7 @@ github: ep599
 agent: Codex
 model: GPT-6
 lean_declaration: TopologyByExample.OpenProblems.Solutions.WindingGroup.op9113
+points: 10
 notes: >-
   Take the image of the reals under the winding homomorphism
   whose nth coordinate is x/n modulo one, for positive n. Paths
