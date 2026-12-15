@@ -2208,7 +2208,7 @@ def HomeomorphismPolishMetricSpacesBorelReducibleToAnalytic : Prop :=
 
 /-- Countably paracompact separable spaces and collectionwise normality
 [handbook-set-theoretic-topology, Ch. 15, Problem 5(b), p. 723]: every countably paracompact
-separable `T₃` space is collectionwise normal. This is the conclusion of TBE-OP-11156
+separable `T₃` space is collectionwise normal. This is the conclusion of TBE-OP-11160
 (`TallCountablyParacompactSeparableCollectionwiseNormalConditional`), which asks whether
 `2^{ℵ₀} < 2^{ℵ₁}` implies it. -/
 def TallCountablyParacompactSeparableCollectionwiseNormal : Prop :=
