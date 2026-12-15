@@ -10,6 +10,7 @@ import TopologyByExample.Slices.CompactHausdorff.WitnessShared01
 import TopologyByExample.Axioms.TowerNumber
 import TopologyByExample.Operators.ClosedExtension
 import TopologyByExample.Operators.CountablePower
+import TopologyByExample.Operators.HedgehogCone
 import TopologyByExample.Operators.OnePoint
 import TopologyByExample.Operators.OpenExtension
 import TopologyByExample.Operators.PointwiseFunctionSpace
@@ -36,10 +37,12 @@ public import TopologyByExample.Spaces.LongCircle
 public import TopologyByExample.Spaces.MisraPart03
 public import TopologyByExample.Spaces.MisraPart04
 public import TopologyByExample.Spaces.MisraPart05
+public import TopologyByExample.Spaces.NoetherianTests
 public import TopologyByExample.Spaces.OmegaOne
 public import TopologyByExample.Spaces.OmegaOnePlusOne
 public import TopologyByExample.Spaces.OmegaOnePower
 public import TopologyByExample.Spaces.OpenNatIndiscreteLoopCube
+public import TopologyByExample.Spaces.Presentation.Cells
 public import TopologyByExample.Spaces.RigidContinuumCube
 public import TopologyByExample.Spaces.SplitIntervalPseudoArc
 public import TopologyByExample.Spaces.SuslinCantorCone
@@ -47,6 +50,7 @@ public import TopologyByExample.Spaces.TsabanDSpace
 import TopologyByExample.Theorems.AlexandrovSpaces
 import TopologyByExample.Theorems.ArcConnectedness
 import TopologyByExample.Theorems.ArcTransfers
+import TopologyByExample.Theorems.BlockPermutations
 import TopologyByExample.Theorems.BoundedClosedHausdorff
 import TopologyByExample.Theorems.CWComplexProperties
 import TopologyByExample.Theorems.CauchySequenceCompletion
@@ -92,6 +96,7 @@ import TopologyByExample.Theorems.IntervalGaps
 import TopologyByExample.Theorems.KappaDowker.Basic
 import TopologyByExample.Theorems.KappaDowker.Cardinals
 import TopologyByExample.Theorems.KappaDowker.Normal
+import TopologyByExample.Theorems.Lawrence.PressingDown
 import TopologyByExample.Theorems.LinesWithOrigins
 import TopologyByExample.Theorems.LinkedFilterRecursion
 import TopologyByExample.Theorems.LowerSetTopology

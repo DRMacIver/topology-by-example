@@ -10,6 +10,7 @@ import TopologyByExample.Slices.HomeomorphismGroups.WitnessShared00
 import TopologyByExample.Axioms.TowerNumber
 public import TopologyByExample.Operators.ClosedExtension
 import TopologyByExample.Operators.CountablePower
+import TopologyByExample.Operators.HedgehogCone
 import TopologyByExample.Operators.OnePoint
 import TopologyByExample.Operators.OpenExtension
 import TopologyByExample.Operators.PointwiseFunctionSpace
@@ -18,6 +19,7 @@ import TopologyByExample.Operators.ProductTransfers
 import TopologyByExample.Operators.SmythPowerdomain.Basic
 import TopologyByExample.Operators.SmythPowerdomain.Rat
 import TopologyByExample.Operators.Sum
+public import TopologyByExample.Spaces.AntipodalSequences
 public import TopologyByExample.Spaces.BaireSpace
 public import TopologyByExample.Spaces.Brooms
 import TopologyByExample.Spaces.CWManifoldLandmarks
@@ -27,8 +29,11 @@ public import TopologyByExample.Spaces.CWWildCylinder
 public import TopologyByExample.Spaces.CWWildOrbits
 public import TopologyByExample.Spaces.DiscreteSourceCardinalities
 public import TopologyByExample.Spaces.DuncanSpace
+public import TopologyByExample.Spaces.FixedPointPseudocircle
 import TopologyByExample.Spaces.PeriodicComponents
 public import TopologyByExample.Spaces.PeriodicSpectrum
+public import TopologyByExample.Spaces.Presentation.Cells
+public import TopologyByExample.Spaces.Presentation.ConeHomology
 public import TopologyByExample.Spaces.RigidContinuumCube
 public import TopologyByExample.Spaces.RigidDendrite
 import TopologyByExample.Spaces.Sierpinski
@@ -38,6 +43,7 @@ public import TopologyByExample.Spaces.Sphere
 import TopologyByExample.Theorems.AlexandrovSpaces
 import TopologyByExample.Theorems.ArcConnectedness
 import TopologyByExample.Theorems.ArcTransfers
+import TopologyByExample.Theorems.BlockPermutations
 import TopologyByExample.Theorems.BoundedClosedHausdorff
 import TopologyByExample.Theorems.BroomOrbits
 import TopologyByExample.Theorems.CWComplexProperties
@@ -89,6 +95,7 @@ import TopologyByExample.Theorems.IntervalGaps
 import TopologyByExample.Theorems.KappaDowker.Basic
 import TopologyByExample.Theorems.KappaDowker.Cardinals
 import TopologyByExample.Theorems.KappaDowker.Normal
+import TopologyByExample.Theorems.Lawrence.PressingDown
 import TopologyByExample.Theorems.LinesWithOrigins
 import TopologyByExample.Theorems.LinkedFilterRecursion
 import TopologyByExample.Theorems.LowerSetTopology

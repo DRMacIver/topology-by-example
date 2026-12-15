@@ -8,6 +8,9 @@ public import TopologyByExample.Prelude
 import TopologyByExample.Axioms.TowerNumber
 import TopologyByExample.ForbiddenTriples.Games
 import TopologyByExample.ForbiddenTriples.GamesCompact
+import TopologyByExample.ForbiddenTriples.Generated.Exclusions1
+import TopologyByExample.ForbiddenTriples.Generated.Exclusions2
+import TopologyByExample.ForbiddenTriples.Generated.Exclusions3
 import TopologyByExample.ForbiddenTriples.Orbits
 import TopologyByExample.ForbiddenTriples.SeparationTransitive
 public import TopologyByExample.Operators.ClosedExtension

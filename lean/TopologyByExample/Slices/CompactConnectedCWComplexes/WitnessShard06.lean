@@ -34,7 +34,10 @@ public import TopologyByExample.Spaces.CWWildOrbits
 public import TopologyByExample.Spaces.CWWildProfiles
 import TopologyByExample.Spaces.Circle
 import TopologyByExample.Spaces.CircleTwoOrigins
+public import TopologyByExample.Spaces.FixedPointPseudocircle
 import TopologyByExample.Spaces.OpenNatIndiscreteLoopCircle
+public import TopologyByExample.Spaces.Presentation.Cells
+public import TopologyByExample.Spaces.Presentation.ConeHomology
 public import TopologyByExample.Spaces.RealProjectivePlane
 import TopologyByExample.Spaces.WheelAdditionalProperties
 import TopologyByExample.Theorems.AlexandrovSpaces

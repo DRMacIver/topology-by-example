@@ -28,7 +28,10 @@ public import TopologyByExample.Spaces.CWWildOrbits
 public import TopologyByExample.Spaces.Circle
 public import TopologyByExample.Spaces.CircleTwoOrigins
 public import TopologyByExample.Spaces.ClosureComplementOriginal
+public import TopologyByExample.Spaces.FixedPointPseudocircle
 public import TopologyByExample.Spaces.OpenNatIndiscreteLoopCircle
+public import TopologyByExample.Spaces.Presentation.Cells
+public import TopologyByExample.Spaces.Presentation.ConeHomology
 public import TopologyByExample.Spaces.RealProjectivePlane
 public import TopologyByExample.Spaces.RigidContinuumCube
 public import TopologyByExample.Spaces.Sphere

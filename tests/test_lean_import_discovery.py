@@ -48,7 +48,7 @@ def test_named_instance_with_priority_can_be_imported_directly(tmp_path):
     ) == ["TopologyByExample.Theorems.Aux"]
 
 
-def test_forbidden_triple_lemmas_but_not_generated_certificates(tmp_path):
+def test_forbidden_triple_sharpness_is_imported_only_when_referenced(tmp_path):
     folder = tmp_path / "TopologyByExample" / "ForbiddenTriples"
     generated = folder / "Generated"
     generated.mkdir(parents=True)
@@ -58,7 +58,10 @@ def test_forbidden_triple_lemmas_but_not_generated_certificates(tmp_path):
     (generated / "Sharpness.lean").write_text(
         "namespace TopologyByExample.ForbiddenTriples\ntheorem T001_pairs : True := trivial\n"
     )
-    assert needed_hand_written_modules(
-        "TopologyByExample.ForbiddenTriples.k1_1 TopologyByExample.ForbiddenTriples.T001_pairs",
-        tmp_path,
-    ) == ["TopologyByExample.ForbiddenTriples.Games"]
+    ns = "TopologyByExample.ForbiddenTriples"
+    # Sharpness pulls in all witness modules. A reference to a game lemma
+    # alone must not bring the entire certificate into the generated check.
+    assert needed_hand_written_modules(f"{ns}.k1_1", tmp_path) == [f"{ns}.Games"]
+    assert needed_hand_written_modules(f"{ns}.k1_1 {ns}.T001_pairs", tmp_path) == [
+        f"{ns}.Games", f"{ns}.Generated.Sharpness",
+    ]

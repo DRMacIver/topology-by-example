@@ -3036,6 +3036,7 @@ public import TopologyByExample.Theorems.YokoyamaDeGrootDual
 public import TopologyByExample.Theorems.ZeroSetCompactness
 public import TopologyByExample.Theorems.ZeroSetExtension
 public import TopologyByExample.Theorems.ZeroSets
+import TopologyByExample.ForbiddenTriples.Generated.Exclusions0
 /-!
 Generated proofs of the signed study properties for explicit witness spaces.
 
