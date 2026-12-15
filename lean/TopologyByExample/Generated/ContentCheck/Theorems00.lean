@@ -71,6 +71,7 @@ public import TopologyByExample.Theorems.ArcConnectedness
 public import TopologyByExample.Theorems.ArcLikeApproximation
 public import TopologyByExample.Theorems.ArcLikeCharacterization
 public import TopologyByExample.Theorems.ArcScattered
+public import TopologyByExample.Theorems.ArtinianHomology
 public import TopologyByExample.Theorems.ArtinianLoops
 public import TopologyByExample.Theorems.BelowMeasurable
 public import TopologyByExample.Theorems.BetaPairs
@@ -365,6 +366,7 @@ public import TopologyByExample.Theorems.Realcompact
 public import TopologyByExample.Theorems.ReciprocalSubsets
 public import TopologyByExample.Theorems.RefinementSequences
 public import TopologyByExample.Theorems.Refinements
+public import TopologyByExample.Theorems.RigidStarTree
 public import TopologyByExample.Theorems.SampleTrivialResolutions
 public import TopologyByExample.Theorems.ScaleHurewicz
 public import TopologyByExample.Theorems.ScatteredActions
@@ -592,6 +594,10 @@ example (X : Type u) [TopologicalSpace X] [AlexandrovDiscrete X] [R0Space X] :
 example (X : Type u) [TopologicalSpace X] [AlexandrovDiscrete X] [T1Space X] :
     DiscreteTopology X :=
     inferInstance
+-- alexandrov-ultraconnected-nonempty-implies-weakly-contractible: Nonempty ultraconnected Alexandrov spaces are weakly contractible
+example (X : Type u) [TopologicalSpace X] [AlexandrovDiscrete X] [TopologyByExample.UltraconnectedSpace X] [Nonempty X] :
+    TopologyByExample.LocalHomotopy.WeakContractible (X) :=
+    TopologyByExample.LocalHomotopy.weak_of_ultraconnected
 -- algebraic-domain-characterisation: Characterisation of algebraic domains as sober $B$-spaces
 noncomputable example := @TopologyByExample.bSpace_dSpace_iff_algebraicDcpo_scott
 assert_standard_axioms TopologyByExample.bSpace_dSpace_iff_algebraicDcpo_scott
@@ -3614,6 +3620,9 @@ example (X : Type u) [TopologicalSpace X] [RegularSpace X] [TopologyByExample.Si
 -- retained-stage-union-dense: Retained stages are dense in a split inverse limit
 noncomputable example := @TopologyByExample.SequentialInverseLimit.dense_retainedStage_union
 assert_standard_axioms TopologyByExample.SequentialInverseLimit.dense_retainedStage_union
+-- rigid-cylinder-block: A rigid hyperconnected extension of a cylinder
+noncomputable example := @TopologyByExample.RigidStarTree.block
+assert_standard_axioms TopologyByExample.RigidStarTree.block
 -- rigid-extension-cozero-isolated: Cozero complementation in the rigid extension forces an isolated point
 noncomputable example := @TopologyByExample.RigidRetraction.isolated_of_cozero
 assert_standard_axioms TopologyByExample.RigidRetraction.isolated_of_cozero

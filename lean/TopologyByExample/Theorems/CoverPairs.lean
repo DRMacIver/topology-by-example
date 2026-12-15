@@ -5,6 +5,7 @@ Authors: David R. MacIver
 -/
 module
 
+import all TopologyByExample.ForbiddenTriples.Games
 public import TopologyByExample.Theorems.CoverGames
 public import TopologyByExample.Theorems.CompactTests
 public import TopologyByExample.Theorems.DomainTheoryProperties
@@ -154,13 +155,13 @@ private theorem capture {s : Set X} (h : Pick s) (m : ℕ)
   obtain ⟨W, ⟨_, F, hf, hfin, hc⟩, hs⟩ := finite_piece h hu m
   exact ⟨F, hf, hfin, fun t ht hm ↦ hc t ht (hm.trans hs)⟩
 
-/-- Finite choices from ω-covers suffice on a countable union of relatively compact sets. -/
-theorem omega_of_sigmaRelative [h : SigmaRelative X] : Wins .omega .fin .sequence X := by
+/-- The finite selections only require the inning number and the current cover. -/
+theorem markovOmega_of_sigmaRelative [h : SigmaRelative X] : Wins .omega .fin .current X := by
   classical
   obtain ⟨s, he, hs⟩ := h.out
   obtain ⟨g, hg⟩ := exists_surjective_nat (Finset ℕ × ℕ)
   choose! F hf hfin hc using fun n ↦ capture (pick_piece hs (g n).1) (g n).2
-  refine ⟨fun U n ↦ F n (U n), fun U V n hn ↦ congrArg (F n) (hn n trivial), ?_⟩
+  refine ⟨fun U n ↦ F n (U n), fun U V n hn ↦ congrArg (F n) (hn n rfl), ?_⟩
   intro U hu
   refine ⟨fun n ↦ ⟨hf n _ (hu n), hfin n _ (hu n)⟩, ?_⟩
   intro A hA
@@ -175,6 +176,15 @@ theorem omega_of_sigmaRelative [h : SigmaRelative X] : Wins .omega .fin .sequenc
     exact mem_iUnion₂.mpr ⟨i x, (hA.image i).mem_toFinset.mpr (mem_image_of_mem i hx), hi x⟩)
   rw [empty_union, hA.coe_toFinset] at hsub
   exact ⟨u, mem_iUnion.mpr ⟨n, hm⟩, hsub⟩
+
+/-- Finite choices from ω-covers suffice on a countable union of relatively compact sets. -/
+theorem omega_of_sigmaRelative [SigmaRelative X] : Wins .omega .fin .sequence X :=
+  markovOmega_of_sigmaRelative.strategic.selection
+
+/-- On anticompact spaces the same Markov rule handles compact targets. -/
+theorem markovK_of_anticompact_relative [ha : AnticompactSpace X] [SigmaRelative X] :
+    Wins .compact .fin .current X :=
+  (ForbiddenTriples.anticompact_games X ha _ _).mp markovOmega_of_sigmaRelative
 
 end TopologyByExample.CoverGames
 

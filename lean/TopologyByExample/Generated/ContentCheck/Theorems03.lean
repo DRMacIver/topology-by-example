@@ -68,6 +68,7 @@ public import TopologyByExample.Spaces.RationalsPower
 public import TopologyByExample.Spaces.RealExtensions
 public import TopologyByExample.Spaces.RigidBouquetPlane
 public import TopologyByExample.Spaces.SingularToronto
+public import TopologyByExample.Spaces.StarHomotopy
 public import TopologyByExample.Spaces.TwoPoleExtension
 public import TopologyByExample.Spaces.UltraconnectedSupports
 public import TopologyByExample.Theorems.AbelianCog
@@ -271,6 +272,7 @@ public import TopologyByExample.Theorems.LongPowerHomotopy
 public import TopologyByExample.Theorems.MeasurableExamples
 public import TopologyByExample.Theorems.Metacompactness
 public import TopologyByExample.Theorems.MetricOpenExtensionMetacompact
+public import TopologyByExample.Theorems.MonotoneCover
 public import TopologyByExample.Theorems.MonotoneMapsAndLimits
 public import TopologyByExample.Theorems.MultipleOriginArcs
 public import TopologyByExample.Theorems.NagataSmirnov
@@ -295,6 +297,7 @@ public import TopologyByExample.Theorems.OrderTopology
 public import TopologyByExample.Theorems.OrderedBound
 public import TopologyByExample.Theorems.OrderedDimension
 public import TopologyByExample.Theorems.OrderedOrbitCounts
+public import TopologyByExample.Theorems.OrderedShrinking
 public import TopologyByExample.Theorems.OrdinalExamples
 public import TopologyByExample.Theorems.OrdinalRayArcs
 public import TopologyByExample.Theorems.PSpaceAnticompact
@@ -379,6 +382,7 @@ public import TopologyByExample.Theorems.SmallHomotopy
 public import TopologyByExample.Theorems.SpecializingArcEndpoints
 public import TopologyByExample.Theorems.StoneCechClosedCopies
 public import TopologyByExample.Theorems.StoneMetricProducts
+public import TopologyByExample.Theorems.StrategicSelection
 public import TopologyByExample.Theorems.StronglyConnectedCovering
 public import TopologyByExample.Theorems.StronglyConnectedHomology
 public import TopologyByExample.Theorems.Submetrizable
@@ -1945,10 +1949,17 @@ example (X : Type u) [TopologicalSpace X] [TopologyByExample.GeneralizedOrderedS
 example (X : Type u) [TopologicalSpace X] [TopologyByExample.GeneralizedOrderedSpace X] :
     TopologyByExample.MonotonicallyNormalSpace X :=
     TopologyByExample.SatV2.monotonicallyNormal_of_generalizedOrdered
+-- go-space-implies-shrinking: GO-spaces are shrinking
+example (X : Type u) [TopologicalSpace X] [TopologyByExample.GeneralizedOrderedSpace X] :
+    TopologyByExample.ShrinkingSpace X :=
+    TopologyByExample.OrderedShrinking.shrinking
 -- go-space-implies-weakly-infinite-dimensional: Every GO-space is weakly infinite-dimensional
 example (X : Type u) [TopologicalSpace X] [TopologyByExample.GeneralizedOrderedSpace X] :
     TopologyByExample.WeaklyInfiniteDimensionalSpace X :=
     TopologyByExample.GeneralizedOrderedSpace.weaklyInfiniteDimensional
+-- go-space-locally-finite-squares: Locally finite closed covers for diagonal neighbourhoods in GO-spaces
+noncomputable example := @TopologyByExample.OrderedShrinking.squares
+assert_standard_axioms TopologyByExample.OrderedShrinking.squares
 -- go-space-two-zero-dimensional-subspaces: Two zero-dimensional pieces of an ordered space
 noncomputable example := @TopologyByExample.GeneralizedOrderedSpace.two_zero_dimensional
 assert_standard_axioms TopologyByExample.GeneralizedOrderedSpace.two_zero_dimensional
@@ -2407,6 +2418,10 @@ assert_standard_axioms TopologyByExample.MisraSparse.not_connectedSpace
 -- monotone-inverse-limit-projection-fibers: Connected fibres of monotone inverse-limit projections
 noncomputable example := @TopologyByExample.SequentialInverseLimit.hasConnectedFibers_projection
 assert_standard_axioms TopologyByExample.SequentialInverseLimit.hasConnectedFibers_projection
+-- monotonically-normal-implies-countably-metacompact: Monotonically normal spaces are countably metacompact
+example (X : Type u) [TopologicalSpace X] [TopologyByExample.MonotonicallyNormalSpace X] :
+    TopologyByExample.CountablyMetacompactSpace X :=
+    TopologyByExample.MonotonicallyNormalSpace.countablyMetacompact
 -- monotonically-normal-implies-t1: Monotonically normal spaces are T₁
 example (X : Type u) [TopologicalSpace X] [TopologyByExample.MonotonicallyNormalSpace X] :
     T1Space X :=
@@ -3594,6 +3609,14 @@ assert_standard_axioms TopologyByExample.StoneCechNaturals.exists_closed_not_ext
 example (X : Type u) [TopologicalSpace X] (h1 : TopologyByExample.CoverGames.Wins .point .fin .history X) :
     TopologyByExample.CoverGames.Wins .point .fin .sequence X :=
     TopologyByExample.CoverGames.Wins.selection h1
+-- strategically-menger-implies-omega-menger: Strategically Menger spaces are $\omega$-Menger
+example (X : Type u) [TopologicalSpace X] (h1 : TopologyByExample.CoverGames.Wins .point .fin .history X) :
+    TopologyByExample.CoverGames.Wins .omega .fin .sequence X :=
+    TopologyByExample.CoverGames.Wins.omegaSelection h1
+-- strategically-rothberger-implies-omega-rothberger: Strategically Rothberger spaces are $\omega$-Rothberger
+example (X : Type u) [TopologicalSpace X] (h1 : TopologyByExample.CoverGames.Wins .point .one .history X) :
+    TopologyByExample.CoverGames.Wins .omega .one .sequence X :=
+    TopologyByExample.CoverGames.Wins.omegaSelection h1
 -- strongly-2-homogeneous-not-connected-implies-totally-separated: Disconnected strongly 2-homogeneous spaces are totally separated
 example (X : Type u) [TopologicalSpace X] [TopologyByExample.StronglyTwoHomogeneousSpace X] (h2 : ¬(PreconnectedSpace X)) :
     TotallySeparatedSpace X :=
@@ -4130,6 +4153,9 @@ example (X : Type u) [TopologicalSpace X] (h1 : Cardinal.mk X < Cardinal.continu
 example (X : Type u) [TopologicalSpace X] [TopologyByExample.UniquelyHomogeneousSpace X] :
     TopologyByExample.HomogeneousSpace X :=
     TopologyByExample.HomeoGroups.uniquelyHomogeneous_homogeneous
+-- uniquely-homogeneous-semilocal: Semilocal simple connectivity descends from the uniquely homogeneous extension
+noncomputable example := @TopologyByExample.RigidStarTree.semiSimple
+assert_standard_axioms TopologyByExample.RigidStarTree.semiSimple
 -- urysohns-lemma: Urysohn's lemma
 noncomputable example := @exists_continuous_zero_one_of_isClosed
 assert_standard_axioms exists_continuous_zero_one_of_isClosed

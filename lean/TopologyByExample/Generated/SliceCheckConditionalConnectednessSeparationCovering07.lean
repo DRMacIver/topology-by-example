@@ -44,6 +44,7 @@ public import TopologyByExample.Theorems.ClosedSetMetricCollapse
 public import TopologyByExample.Theorems.CocountableTopology
 public import TopologyByExample.Theorems.CofiniteTopology
 public import TopologyByExample.Theorems.CoherentOpenUnion
+public import TopologyByExample.Theorems.Collectionwise
 public import TopologyByExample.Theorems.CollectionwiseNormal
 public import TopologyByExample.Theorems.CompactAbelian.ProductChars
 public import TopologyByExample.Theorems.CompactPathlessCone
@@ -577,11 +578,11 @@ theorem fact33 (branchAxiom1 : Cardinal.continuum.{0} = Cardinal.aleph 1) : ¬(Z
 theorem fact34 (branchAxiom1 : Cardinal.continuum.{0} = Cardinal.aleph 1) : ¬(TopologyByExample.ScatteredSpace TopologyByExample.MillerBiconnectedSet) :=
   propLogic54 _ _ _ (fact0 branchAxiom1) (fact23 branchAxiom1) (fun _ _ ↦ «conditional_rule.scattered-metrizable-implies-completely-metrizable» (X := (TopologyByExample.MillerBiconnectedSet)))
 @[nolint unusedArguments]
-theorem fact35 (branchAxiom1 : Cardinal.continuum.{0} = Cardinal.aleph 1) : TopologyByExample.CountablyParacompactSpace TopologyByExample.MillerBiconnectedSet :=
-  propLogic1 _ _ (fact12 branchAxiom1) (fun _ ↦ «conditional_rule.perfectly-normal-implies-countably-paracompact» (X := (TopologyByExample.MillerBiconnectedSet)))
+theorem fact35 (branchAxiom1 : Cardinal.continuum.{0} = Cardinal.aleph 1) : TopologyByExample.MonotonicallyNormalSpace TopologyByExample.MillerBiconnectedSet :=
+  propLogic0 _ _ (fact0 branchAxiom1) (fun _ ↦ «conditional_rule.metrizable-implies-monotonically-normal» (X := (TopologyByExample.MillerBiconnectedSet)))
 @[nolint unusedArguments]
 theorem fact36 (branchAxiom1 : Cardinal.continuum.{0} = Cardinal.aleph 1) : TopologyByExample.CountablyMetacompactSpace TopologyByExample.MillerBiconnectedSet :=
-  propLogic1 _ _ (fact35 branchAxiom1) (fun _ ↦ «conditional_rule.countably-paracompact-implies-countably-metacompact» (X := (TopologyByExample.MillerBiconnectedSet)))
+  propLogic1 _ _ (fact35 branchAxiom1) (fun _ ↦ «conditional_rule.monotonically-normal-implies-countably-metacompact» (X := (TopologyByExample.MillerBiconnectedSet)))
 @[nolint unusedArguments]
 theorem fact37 (branchAxiom1 : Cardinal.continuum.{0} = Cardinal.aleph 1) : ¬(WeaklyLocallyCompactSpace TopologyByExample.MillerBiconnectedSet) :=
   propLogic64 _ _ _ (fact0 branchAxiom1) (fact23 branchAxiom1) (fun _ _ ↦ «conditional_rule.metrizable-weakly-locally-compact-implies-completely-metrizable» (X := (TopologyByExample.MillerBiconnectedSet)))
@@ -685,27 +686,30 @@ theorem fact30 (branchAxiom1 : Cardinal.continuum.{0} = Cardinal.aleph 1) : ¬(Z
 theorem fact31 (branchAxiom1 : Cardinal.continuum.{0} = Cardinal.aleph 1) : ¬(TopologyByExample.ScatteredSpace (TopologyByExample.MillerPowerDeletedCorkscrewBlowUp branchAxiom1)) :=
   propLogic38 _ _ _ (fact13 branchAxiom1) (fact16 branchAxiom1) (fun _ _ ↦ «conditional_rule.biconnected-scattered-implies-strongly-connected» (X := (TopologyByExample.MillerPowerDeletedCorkscrewBlowUp branchAxiom1)))
 @[nolint unusedArguments]
-theorem fact32 (branchAxiom1 : Cardinal.continuum.{0} = Cardinal.aleph 1) : ¬(TopologicalSpace.MetrizableSpace (TopologyByExample.MillerPowerDeletedCorkscrewBlowUp branchAxiom1)) :=
-  propLogic6 _ _ (fact12 branchAxiom1) (fun _ ↦ «conditional_rule.metrizable-implies-perfectly-normal» (X := (TopologyByExample.MillerPowerDeletedCorkscrewBlowUp branchAxiom1)))
+theorem fact32 (branchAxiom1 : Cardinal.continuum.{0} = Cardinal.aleph 1) : ¬(TopologyByExample.MonotonicallyNormalSpace (TopologyByExample.MillerPowerDeletedCorkscrewBlowUp branchAxiom1)) :=
+  propLogic5 _ _ (fact10 branchAxiom1) (fun _ ↦ «conditional_rule.monotonically-normal-implies-countably-metacompact» (X := (TopologyByExample.MillerPowerDeletedCorkscrewBlowUp branchAxiom1)))
 @[nolint unusedArguments]
-theorem fact33 (branchAxiom1 : Cardinal.continuum.{0} = Cardinal.aleph 1) : ¬(TopologyByExample.DieudonneCompleteSpace (TopologyByExample.MillerPowerDeletedCorkscrewBlowUp branchAxiom1)) :=
+theorem fact33 (branchAxiom1 : Cardinal.continuum.{0} = Cardinal.aleph 1) : ¬(TopologicalSpace.MetrizableSpace (TopologyByExample.MillerPowerDeletedCorkscrewBlowUp branchAxiom1)) :=
+  propLogic6 _ _ (fact32 branchAxiom1) (fun _ ↦ «conditional_rule.metrizable-implies-monotonically-normal» (X := (TopologyByExample.MillerPowerDeletedCorkscrewBlowUp branchAxiom1)))
+@[nolint unusedArguments]
+theorem fact34 (branchAxiom1 : Cardinal.continuum.{0} = Cardinal.aleph 1) : ¬(TopologyByExample.DieudonneCompleteSpace (TopologyByExample.MillerPowerDeletedCorkscrewBlowUp branchAxiom1)) :=
   propLogic5 _ _ (fact6 branchAxiom1) (fun _ ↦ «conditional_rule.dieudonne-complete-implies-completely-regular» (X := (TopologyByExample.MillerPowerDeletedCorkscrewBlowUp branchAxiom1)))
 @[nolint unusedArguments]
-theorem fact34 (branchAxiom1 : Cardinal.continuum.{0} = Cardinal.aleph 1) : ¬(TopologicalSpace.IsCompletelyMetrizableSpace (TopologyByExample.MillerPowerDeletedCorkscrewBlowUp branchAxiom1)) :=
-  propLogic6 _ _ (fact33 branchAxiom1) (fun _ ↦ «conditional_rule.completely-metrizable-implies-dieudonne-complete» (X := (TopologyByExample.MillerPowerDeletedCorkscrewBlowUp branchAxiom1)))
+theorem fact35 (branchAxiom1 : Cardinal.continuum.{0} = Cardinal.aleph 1) : ¬(TopologicalSpace.IsCompletelyMetrizableSpace (TopologyByExample.MillerPowerDeletedCorkscrewBlowUp branchAxiom1)) :=
+  propLogic6 _ _ (fact34 branchAxiom1) (fun _ ↦ «conditional_rule.completely-metrizable-implies-dieudonne-complete» (X := (TopologyByExample.MillerPowerDeletedCorkscrewBlowUp branchAxiom1)))
 @[nolint unusedArguments]
-theorem fact35 (branchAxiom1 : Cardinal.continuum.{0} = Cardinal.aleph 1) : ¬(CountablyCompactSpace (TopologyByExample.MillerPowerDeletedCorkscrewBlowUp branchAxiom1)) :=
+theorem fact36 (branchAxiom1 : Cardinal.continuum.{0} = Cardinal.aleph 1) : ¬(CountablyCompactSpace (TopologyByExample.MillerPowerDeletedCorkscrewBlowUp branchAxiom1)) :=
   propLogic6 _ _ (fact15 branchAxiom1) (fun _ ↦ «conditional_rule.countably-compact-implies-pseudocompact» (X := (TopologyByExample.MillerPowerDeletedCorkscrewBlowUp branchAxiom1)))
 @[nolint unusedArguments]
-theorem fact36 (branchAxiom1 : Cardinal.continuum.{0} = Cardinal.aleph 1) : ¬(CompactSpace (TopologyByExample.MillerPowerDeletedCorkscrewBlowUp branchAxiom1)) :=
-  propLogic6 _ _ (fact35 branchAxiom1) (fun _ ↦ «conditional_rule.compact-implies-countably-compact» (X := (TopologyByExample.MillerPowerDeletedCorkscrewBlowUp branchAxiom1)))
+theorem fact37 (branchAxiom1 : Cardinal.continuum.{0} = Cardinal.aleph 1) : ¬(CompactSpace (TopologyByExample.MillerPowerDeletedCorkscrewBlowUp branchAxiom1)) :=
+  propLogic6 _ _ (fact36 branchAxiom1) (fun _ ↦ «conditional_rule.compact-implies-countably-compact» (X := (TopologyByExample.MillerPowerDeletedCorkscrewBlowUp branchAxiom1)))
 @[nolint unusedArguments]
-theorem fact37 (branchAxiom1 : Cardinal.continuum.{0} = Cardinal.aleph 1) : ¬(ParacompactSpace (TopologyByExample.MillerPowerDeletedCorkscrewBlowUp branchAxiom1)) :=
+theorem fact38 (branchAxiom1 : Cardinal.continuum.{0} = Cardinal.aleph 1) : ¬(ParacompactSpace (TopologyByExample.MillerPowerDeletedCorkscrewBlowUp branchAxiom1)) :=
   propLogic5 _ _ (fact11 branchAxiom1) (fun _ ↦ «conditional_rule.paracompact-implies-countably-paracompact» (X := (TopologyByExample.MillerPowerDeletedCorkscrewBlowUp branchAxiom1)))
 end conditionalProof27
 open conditionalProof27 in
 theorem conditionalWitness27 (branchAxiom1 : Cardinal.continuum.{0} = Cardinal.aleph 1) : (T0Space (TopologyByExample.MillerPowerDeletedCorkscrewBlowUp branchAxiom1)) ∧ (T1Space (TopologyByExample.MillerPowerDeletedCorkscrewBlowUp branchAxiom1)) ∧ (T2Space (TopologyByExample.MillerPowerDeletedCorkscrewBlowUp branchAxiom1)) ∧ (T25Space (TopologyByExample.MillerPowerDeletedCorkscrewBlowUp branchAxiom1)) ∧ (TopologyByExample.FunctionallyHausdorffSpace (TopologyByExample.MillerPowerDeletedCorkscrewBlowUp branchAxiom1)) ∧ (RegularSpace (TopologyByExample.MillerPowerDeletedCorkscrewBlowUp branchAxiom1)) ∧ (¬(CompletelyRegularSpace (TopologyByExample.MillerPowerDeletedCorkscrewBlowUp branchAxiom1))) ∧ (¬(NormalSpace (TopologyByExample.MillerPowerDeletedCorkscrewBlowUp branchAxiom1))) ∧ (¬(CompletelyNormalSpace (TopologyByExample.MillerPowerDeletedCorkscrewBlowUp branchAxiom1))) ∧ (¬(PerfectlyNormalSpace (TopologyByExample.MillerPowerDeletedCorkscrewBlowUp branchAxiom1))) ∧ (PreconnectedSpace (TopologyByExample.MillerPowerDeletedCorkscrewBlowUp branchAxiom1)) ∧ (¬(TopologyByExample.PathPreconnectedSpace (TopologyByExample.MillerPowerDeletedCorkscrewBlowUp branchAxiom1))) ∧ (¬(TopologyByExample.ArcConnectedSpace (TopologyByExample.MillerPowerDeletedCorkscrewBlowUp branchAxiom1))) ∧ (¬(LocallyConnectedSpace (TopologyByExample.MillerPowerDeletedCorkscrewBlowUp branchAxiom1))) ∧ (¬(LocallyPathConnectedSpace (TopologyByExample.MillerPowerDeletedCorkscrewBlowUp branchAxiom1))) ∧ (¬(TopologyByExample.LocallyArcConnectedSpace (TopologyByExample.MillerPowerDeletedCorkscrewBlowUp branchAxiom1))) ∧ (TopologyByExample.BiconnectedSpace (TopologyByExample.MillerPowerDeletedCorkscrewBlowUp branchAxiom1)) ∧ (¬(TopologyByExample.HasDispersionPoint (TopologyByExample.MillerPowerDeletedCorkscrewBlowUp branchAxiom1))) ∧ (¬(TopologyByExample.StronglyConnectedSpace (TopologyByExample.MillerPowerDeletedCorkscrewBlowUp branchAxiom1))) ∧ (TopologyByExample.TotallyPathDisconnectedSpace (TopologyByExample.MillerPowerDeletedCorkscrewBlowUp branchAxiom1)) ∧ (¬(TotallyDisconnectedSpace (TopologyByExample.MillerPowerDeletedCorkscrewBlowUp branchAxiom1))) ∧ (¬(TotallySeparatedSpace (TopologyByExample.MillerPowerDeletedCorkscrewBlowUp branchAxiom1))) ∧ (¬(ZeroDimensionalSpace (TopologyByExample.MillerPowerDeletedCorkscrewBlowUp branchAxiom1))) ∧ (¬(TopologyByExample.ScatteredSpace (TopologyByExample.MillerPowerDeletedCorkscrewBlowUp branchAxiom1))) ∧ (¬(DiscreteTopology (TopologyByExample.MillerPowerDeletedCorkscrewBlowUp branchAxiom1))) ∧ (¬(TopologicalSpace.MetrizableSpace (TopologyByExample.MillerPowerDeletedCorkscrewBlowUp branchAxiom1))) ∧ (¬(TopologicalSpace.IsCompletelyMetrizableSpace (TopologyByExample.MillerPowerDeletedCorkscrewBlowUp branchAxiom1))) ∧ (¬(TopologyByExample.CountablyMetacompactSpace (TopologyByExample.MillerPowerDeletedCorkscrewBlowUp branchAxiom1))) ∧ (¬(CompactSpace (TopologyByExample.MillerPowerDeletedCorkscrewBlowUp branchAxiom1))) ∧ (¬(ParacompactSpace (TopologyByExample.MillerPowerDeletedCorkscrewBlowUp branchAxiom1))) :=
-  ⟨(fact2 branchAxiom1), (fact1 branchAxiom1), (fact0 branchAxiom1), (fact4 branchAxiom1), (fact3 branchAxiom1), (fact5 branchAxiom1), (fact6 branchAxiom1), (fact8 branchAxiom1), (fact9 branchAxiom1), (fact12 branchAxiom1), (fact14 branchAxiom1), (fact17 branchAxiom1), (fact21 branchAxiom1), (fact22 branchAxiom1), (fact23 branchAxiom1), (fact26 branchAxiom1), (fact13 branchAxiom1), (fact18 branchAxiom1), (fact16 branchAxiom1), (fact27 branchAxiom1), (fact28 branchAxiom1), (fact29 branchAxiom1), (fact30 branchAxiom1), (fact31 branchAxiom1), (fact25 branchAxiom1), (fact32 branchAxiom1), (fact34 branchAxiom1), (fact10 branchAxiom1), (fact36 branchAxiom1), (fact37 branchAxiom1)⟩
+  ⟨(fact2 branchAxiom1), (fact1 branchAxiom1), (fact0 branchAxiom1), (fact4 branchAxiom1), (fact3 branchAxiom1), (fact5 branchAxiom1), (fact6 branchAxiom1), (fact8 branchAxiom1), (fact9 branchAxiom1), (fact12 branchAxiom1), (fact14 branchAxiom1), (fact17 branchAxiom1), (fact21 branchAxiom1), (fact22 branchAxiom1), (fact23 branchAxiom1), (fact26 branchAxiom1), (fact13 branchAxiom1), (fact18 branchAxiom1), (fact16 branchAxiom1), (fact27 branchAxiom1), (fact28 branchAxiom1), (fact29 branchAxiom1), (fact30 branchAxiom1), (fact31 branchAxiom1), (fact25 branchAxiom1), (fact33 branchAxiom1), (fact35 branchAxiom1), (fact10 branchAxiom1), (fact37 branchAxiom1), (fact38 branchAxiom1)⟩
 
 namespace conditionalProof45
 @[nolint unusedArguments]

@@ -119,6 +119,7 @@ public import TopologyByExample.Spaces.SingleUltrafilter
 public import TopologyByExample.Spaces.Sphere
 public import TopologyByExample.Spaces.SwingleProfiles
 public import TopologyByExample.Spaces.UltrafilterCorkscrewTreeSpaces
+public import TopologyByExample.Spaces.UltrafilterLevels
 public import TopologyByExample.Spaces.WheelDetachedSpokes
 public import TopologyByExample.Theorems.AlexandrovSpaces
 public import TopologyByExample.Theorems.AlphaProperties
@@ -161,6 +162,7 @@ public import TopologyByExample.Theorems.CorkscrewMillerMainClosures
 public import TopologyByExample.Theorems.CorkscrewTreeHomeoFixed
 public import TopologyByExample.Theorems.CountableDispersionSet
 public import TopologyByExample.Theorems.CountableEndomorphisms
+public import TopologyByExample.Theorems.CoverGames
 public import TopologyByExample.Theorems.CoverMorePara
 public import TopologyByExample.Theorems.CoverMoreReal
 public import TopologyByExample.Theorems.CozeroComplements
@@ -2719,6 +2721,38 @@ example : Nonempty TopologyByExample.UltrafilterCorkscrewTreeIrregularLattice :=
     inferInstance
 -- Condition nontrivial of ultrafilter-corkscrew-tree-irregular-lattice
 example : Nontrivial TopologyByExample.UltrafilterCorkscrewTreeIrregularLattice :=
+    inferInstance
+-- ultrafilter-levels
+noncomputable example : TopologicalSpace TopologyByExample.UltrafilterLevels.Space := inferInstance
+-- ultrafilter-levels: anticompact = true
+example : TopologyByExample.AnticompactSpace TopologyByExample.UltrafilterLevels.Space :=
+    TopologyByExample.UltrafilterLevels.anticompact
+-- ultrafilter-levels: countable = false
+example : ¬(Countable TopologyByExample.UltrafilterLevels.Space) :=
+    TopologyByExample.UltrafilterLevels.not_countable
+-- ultrafilter-levels: rothberger = false
+example : ¬(TopologyByExample.CoverGames.Wins .point .one .sequence TopologyByExample.UltrafilterLevels.Space) :=
+    TopologyByExample.UltrafilterLevels.not_rothberger
+-- ultrafilter-levels: sigma-relatively-compact = true
+example : TopologyByExample.CoverGames.SigmaRelative TopologyByExample.UltrafilterLevels.Space :=
+    TopologyByExample.UltrafilterLevels.relative
+-- ultrafilter-levels: t1 = true
+example : T1Space TopologyByExample.UltrafilterLevels.Space :=
+    inferInstance
+-- Result ultrafilter-levels/interval: A map onto a real interval
+noncomputable example := @TopologyByExample.UltrafilterLevels.interval
+assert_standard_axioms TopologyByExample.UltrafilterLevels.interval
+-- Result ultrafilter-levels/bounded: Relatively compact sets have bounded height
+noncomputable example := @TopologyByExample.UltrafilterLevels.bounded
+assert_standard_axioms TopologyByExample.UltrafilterLevels.bounded
+-- Result ultrafilter-levels/separation: Separating the compact cover games
+noncomputable example := @TopologyByExample.UltrafilterLevels.separation
+assert_standard_axioms TopologyByExample.UltrafilterLevels.separation
+-- Condition nonempty of ultrafilter-levels
+example : Nonempty TopologyByExample.UltrafilterLevels.Space :=
+    inferInstance
+-- Condition nontrivial of ultrafilter-levels
+example : Nontrivial TopologyByExample.UltrafilterLevels.Space :=
     inferInstance
 -- uniform-cone-bing-example-h
 noncomputable example : TopologicalSpace (TopologyByExample.UniformCone TopologyByExample.BingExampleH.Space) := inferInstance

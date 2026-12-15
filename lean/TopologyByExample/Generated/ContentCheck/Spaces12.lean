@@ -112,6 +112,7 @@ public import TopologyByExample.Spaces.SorgenfreyLine
 public import TopologyByExample.Spaces.SorgenfreyPlane
 public import TopologyByExample.Spaces.SplitIntervalPseudoArc
 public import TopologyByExample.Spaces.SplitOriginHewittBernsteinTPD
+public import TopologyByExample.Spaces.StarHomotopy
 public import TopologyByExample.Spaces.StationaryGraphQuotients
 public import TopologyByExample.Spaces.StoneCechRemainder
 public import TopologyByExample.Spaces.Telophase
@@ -1637,6 +1638,41 @@ example (required_pos_martins_2d_axiom_2d_sigma_2d_centred : TopologyByExample.S
 -- Condition nontrivial of gruenhage-nyikos-non-zd
 example (required_pos_martins_2d_axiom_2d_sigma_2d_centred : TopologyByExample.SetTheory.MartinsAxiomSigmaCentredFull) (required_neg_ch : ¬(Cardinal.continuum.{0} = Cardinal.aleph 1)) : Nontrivial (TopologyByExample.GruenhageNyikosNonZd.Space required_pos_martins_2d_axiom_2d_sigma_2d_centred required_neg_ch) :=
     TopologyByExample.GruenhageNyikosNonZd.nontrivial
+-- homogeneous-star-extension
+noncomputable example : TopologicalSpace TopologyByExample.RigidStarTree.Example.Space := inferInstance
+-- homogeneous-star-extension: abelian-fundamental-group = false
+example : ¬(TopologyByExample.AbelianFundamentalGroupSpace TopologyByExample.RigidStarTree.Example.Space) :=
+    TopologyByExample.RigidStarTree.Example.not_abelian
+-- homogeneous-star-extension: aspherical = false
+example : ¬(TopologyByExample.AsphericalSpace TopologyByExample.RigidStarTree.Example.Space) :=
+    TopologyByExample.RigidStarTree.Example.not_aspherical
+-- homogeneous-star-extension: contains-beta-nat = true
+example : TopologyByExample.ContainsBetaNat TopologyByExample.RigidStarTree.Example.Space :=
+    TopologyByExample.RigidStarTree.Example.beta
+-- homogeneous-star-extension: finitely-generated-fundamental-group = false
+example : ¬(TopologyByExample.FinitelyGeneratedFundamentalGroupSpace TopologyByExample.RigidStarTree.Example.Space) :=
+    TopologyByExample.RigidStarTree.Example.not_fg
+-- homogeneous-star-extension: semilocally-simply-connected = false
+example : ¬(TopologyByExample.LocalHomotopy.SemiSimple (TopologyByExample.RigidStarTree.Example.Space)) :=
+    TopologyByExample.RigidStarTree.Example.not_semiSimple
+-- homogeneous-star-extension: torsion-free-fundamental-group = false
+example : ¬(TopologyByExample.TorsionFreeFundamentalGroupSpace TopologyByExample.RigidStarTree.Example.Space) :=
+    TopologyByExample.RigidStarTree.Example.not_tf
+-- homogeneous-star-extension: torsion-free-homology = false
+example : ¬(TopologyByExample.TorsionFreeHomologySpace TopologyByExample.RigidStarTree.Example.Space) :=
+    TopologyByExample.RigidStarTree.Example.not_torsionFreeHomology
+-- homogeneous-star-extension: trivial-first-homology = false
+example : ¬(TopologyByExample.TrivialFirstHomologySpace TopologyByExample.RigidStarTree.Example.Space) :=
+    TopologyByExample.RigidStarTree.Example.not_trivialFirstHomology
+-- homogeneous-star-extension: uniquely-homogeneous = true
+example : TopologyByExample.UniquelyHomogeneousSpace TopologyByExample.RigidStarTree.Example.Space :=
+    TopologyByExample.RigidStarTree.Example.unique
+-- Condition nonempty of homogeneous-star-extension
+example : Nonempty TopologyByExample.RigidStarTree.Example.Space :=
+    inferInstance
+-- Condition nontrivial of homogeneous-star-extension
+example : Nontrivial TopologyByExample.RigidStarTree.Example.Space :=
+    inferInstance
 -- incidence-cycles
 noncomputable example : TopologicalSpace TopologyByExample.IncidenceCycles.Space := inferInstance
 -- incidence-cycles: countable-endomorphisms = true

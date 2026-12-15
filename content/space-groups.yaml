@@ -75,7 +75,7 @@
            golomb-space, kirch-space, irrational-slope, gustin-sequence-space, roy-lattice-space, roy-lattice-subspace]
 - id: ultrafilters
   name: Ultrafilter spaces
-  spaces: [single-ultrafilter, free-ultrafilter-topology, strong-ultrafilter, stone-cech-naturals,
+  spaces: [single-ultrafilter, free-ultrafilter-topology, ultrafilter-levels, strong-ultrafilter, stone-cech-naturals,
            stone-cech-uncountable, stone-cech-two-to-c, beta-nat-identified-pair, beta-half-line-remainder,
            beta-half-line-high-weight-remainder, beta-half-line-identified-pair,
            katetov-subspace, novak-space]
@@ -103,7 +103,7 @@
            nested-angles, infinite-cage, wheel-detached-spokes, integer-broom, bernstein-connected-set]
 - id: counterexamples
   name: Other counterexamples
-  spaces: [kannan-rajagopalan-hart, kannan-fan, kannan-limits, kannan-branches, kannan-grid, forward-grid, hyper-kannan, few-maps-limits, homogeneous-block-tree, large-block-tree-power, large-block-tree-double-power, marked-block-tree, rigid-block-tree, fan-block-tree, branching-line, scheduled-line, incidence-chain, incidence-cycles, two-limit-sequence, twin-ultrafilter-limits, two-limit-lattice, converging-sequence-non-hausdorff, mysior-space, mysior-plane, solomon-scattered,
+  spaces: [kannan-rajagopalan-hart, kannan-fan, kannan-limits, kannan-branches, kannan-grid, forward-grid, hyper-kannan, few-maps-limits, homogeneous-block-tree, homogeneous-star-extension, large-block-tree-power, large-block-tree-double-power, marked-block-tree, rigid-block-tree, fan-block-tree, branching-line, scheduled-line, incidence-chain, incidence-cycles, two-limit-sequence, twin-ultrafilter-limits, two-limit-lattice, converging-sequence-non-hausdorff, mysior-space, mysior-plane, solomon-scattered,
            vaughan-space, todorcevic-strong-s-space, todorcevic-corson-compact, ellentuck-topology, gao-space, mad-psi-space, layer-psi, stone-cech-remainder, weak-p-point-deletion, gillman-jerison-lambda, complete-erdos-space, weak-hilbert-space, erdos-space, bing-example-g, bing-example-h, michael-bing-subspace, rudin-dowker-space, rudin-dowker-sum-bing-g, carvalho-rodrigues-dowker-p-space, nyikos-diamond-dowker, good-dowker-manifold, rudin-realcompactification, fraga-rodrigues-countably-compact-group, fraga-rodrigues-wallace-semigroup,
            power-set-erdos-star, double-power-set-erdos-star, rudin-cyclic-monotonically-normal-space, tsaban-space, uniform-cone-bing-example-h, marked-word-space]
 - id: franklin-rajagopalan
@@ -150,7 +150,7 @@
 - id: domains-and-non-hausdorff
   name: Domains, Scott topologies, and non-Hausdorff $T_0$ spaces
   spaces: [hofmann-lawson-space, johnstone-dcpo, nat-top-scott, omega-one-succ-scott,
-           finite-support-scott, power-nat-scott, sierpinski-continuum-power, real-scott, unit-interval-scott, two-chains-top-scott, two-chain-scott-circles,
+           finite-support-scott, power-nat-scott, sierpinski-continuum-power, real-scott, unit-interval-scott, two-chains-top-scott, two-chain-scott-circles, descending-circles,
            two-omega-one-top-scott, omega-one-top-noetherian, nat-upper-alexandrov, nat-upper-closed-extension,
            nat-two-tops-alexandrov, omega-one-two-copies-alexandrov, non-coherent-alexandrov,
            almost-disjoint-noetherian-nat, selector-topology, spec-reals, figure-eight-spectrum, khalimsky-omega-one,

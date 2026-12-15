@@ -496,6 +496,7 @@ public import TopologyByExample.Spaces.DeletedSequenceOfIntervals
 public import TopologyByExample.Spaces.DeletedTychonoffCorkscrew
 public import TopologyByExample.Spaces.DeletedTychonoffPlank
 public import TopologyByExample.Spaces.DiagonalSequenceLine
+public import TopologyByExample.Spaces.DescendingCircles
 public import TopologyByExample.Spaces.DiamondScatteredInterval
 public import TopologyByExample.Spaces.DieudonnePlank
 public import TopologyByExample.Spaces.DieudonnePlankCardinality
@@ -961,6 +962,7 @@ public import TopologyByExample.Spaces.Sphere
 public import TopologyByExample.Spaces.SplitIntervalPseudoArc
 public import TopologyByExample.Spaces.SplitOriginHewittBernsteinTPD
 public import TopologyByExample.Spaces.SplitOriginHewittCorkscrew
+public import TopologyByExample.Spaces.StarHomotopy
 public import TopologyByExample.Spaces.StarMetrization
 public import TopologyByExample.Spaces.StationaryGraphQuotients
 public import TopologyByExample.Spaces.StoneCechNaturals
@@ -1008,6 +1010,7 @@ public import TopologyByExample.Spaces.UltrafilterAttachment
 public import TopologyByExample.Spaces.UltrafilterCofinite
 public import TopologyByExample.Spaces.UltrafilterCorkscrewTreeSpaces
 public import TopologyByExample.Spaces.UltrafilterDiscreteExtension
+public import TopologyByExample.Spaces.UltrafilterLevels
 public import TopologyByExample.Spaces.UltrafilterRudinDowker
 public import TopologyByExample.Spaces.UncountableJohnstone
 public import TopologyByExample.Spaces.UncountablePetalBouquet
@@ -1071,6 +1074,7 @@ public import TopologyByExample.Theorems.ArcScattered
 public import TopologyByExample.Theorems.ArcSubspaceTools
 public import TopologyByExample.Theorems.ArcTransfers
 public import TopologyByExample.Theorems.ArithmeticProgressionBiconnected
+public import TopologyByExample.Theorems.ArtinianHomology
 public import TopologyByExample.Theorems.ArtinianLoops
 public import TopologyByExample.Theorems.AuxiliaryStudyTheorems
 public import TopologyByExample.Theorems.AvoidingFibreRecursion
@@ -1189,6 +1193,7 @@ public import TopologyByExample.Theorems.CWLocalContraction
 public import TopologyByExample.Theorems.CWLocalCycles
 public import TopologyByExample.Theorems.CWLocalFilling
 public import TopologyByExample.Theorems.CWNormal
+public import TopologyByExample.Theorems.CWOpenContraction
 public import TopologyByExample.Theorems.CWOrderedChains
 public import TopologyByExample.Theorems.CWOrderedRegions
 public import TopologyByExample.Theorems.CWProductStabilizer
@@ -1762,6 +1767,7 @@ public import TopologyByExample.Theorems.MediumCluster6MainClosures
 public import TopologyByExample.Theorems.MediumCluster7MainClosures
 public import TopologyByExample.Theorems.MediumCluster8MainClosures
 public import TopologyByExample.Theorems.MediumCluster9MainClosures
+public import TopologyByExample.Theorems.MonotoneCover
 public import TopologyByExample.Theorems.MooreProductNotCountableUnionMetrizable
 public import TopologyByExample.Theorems.Metacompactness
 public import TopologyByExample.Theorems.MetricCrookedChains
@@ -1933,6 +1939,7 @@ public import TopologyByExample.Theorems.OrderedOrbitCounts
 public import TopologyByExample.Theorems.OrderedOrbitCountsPlus
 public import TopologyByExample.Theorems.OrderedPaths
 public import TopologyByExample.Theorems.OrderedPerfectNormal
+public import TopologyByExample.Theorems.OrderedShrinking
 public import TopologyByExample.Theorems.OrdinalCardinalities
 public import TopologyByExample.Theorems.OrdinalCardinalityRemainder
 public import TopologyByExample.Theorems.OrdinalClosure
@@ -2072,6 +2079,7 @@ public import TopologyByExample.Theorems.RightOrderTopologies
 public import TopologyByExample.Theorems.RightRayArcs
 public import TopologyByExample.Theorems.RigidCountableHomotopy
 public import TopologyByExample.Theorems.RigidRetraction
+public import TopologyByExample.Theorems.RigidStarTree
 public import TopologyByExample.Theorems.SampleTrivialResolutions
 public import TopologyByExample.Theorems.Sapirovskii.Basic
 public import TopologyByExample.Theorems.Sapirovskii.Converse
@@ -2174,6 +2182,7 @@ public import TopologyByExample.Theorems.FirstCountableNormalCwh
 public import TopologyByExample.Theorems.FirstCountableNormalCwhSingular
 public import TopologyByExample.Theorems.FleissnerAronszajnNormal
 public import TopologyByExample.Theorems.MartinAxiomCentredSubfamily
+public import TopologyByExample.Theorems.StrategicSelection
 public import TopologyByExample.Theorems.SzentmiklossyFirstCountableLSpace
 public import TopologyByExample.Theorems.SpecialAronszajnCountablyParacompact
 public import TopologyByExample.Theorems.SpecialLuzinProduct

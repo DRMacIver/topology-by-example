@@ -62,6 +62,7 @@ public import TopologyByExample.Spaces.DeletedOrdinalSquare
 public import TopologyByExample.Spaces.DeletedSequenceOfIntervals
 public import TopologyByExample.Spaces.DeletedTychonoffPlank
 public import TopologyByExample.Spaces.DenseTree
+public import TopologyByExample.Spaces.DescendingCircles
 public import TopologyByExample.Spaces.DiscreteNat
 public import TopologyByExample.Spaces.DiscreteReals
 public import TopologyByExample.Spaces.DiscreteSourceCardinalities
@@ -214,6 +215,7 @@ public import TopologyByExample.Theorems.KappaDowker.Normal
 public import TopologyByExample.Theorems.Lawrence.PressingDown
 public import TopologyByExample.Theorems.LinesWithOrigins
 public import TopologyByExample.Theorems.LinkedFilterRecursion
+public import TopologyByExample.Theorems.LocalHomotopy
 public import TopologyByExample.Theorems.LocalMorePlanks
 public import TopologyByExample.Theorems.LocalMoreRays
 public import TopologyByExample.Theorems.LocalOrder
@@ -1149,6 +1151,32 @@ example : T1Space TopologyByExample.Spaces.DenseTree.Y :=
 -- dense-open-rigid-cardinal-tree: weight-at-most-c = false
 example : ¬(TopologyByExample.WeightAtMostContinuum TopologyByExample.Spaces.DenseTree.Y) :=
     TopologyByExample.Spaces.DenseTree.not_weightAtMostContinuum
+-- descending-circles
+noncomputable example : TopologicalSpace TopologyByExample.DescendingCircles.Point := inferInstance
+-- descending-circles: compact = true
+example : CompactSpace TopologyByExample.DescendingCircles.Point :=
+    TopologyByExample.DescendingCircles.compact
+-- descending-circles: countable = true
+example : Countable TopologyByExample.DescendingCircles.Point :=
+    inferInstance
+-- descending-circles: lc = true
+example : LocallyContractibleSpace (TopologyByExample.DescendingCircles.Point) :=
+    TopologyByExample.DescendingCircles.lc
+-- descending-circles: t0 = true
+example : T0Space TopologyByExample.DescendingCircles.Point :=
+    inferInstance
+-- descending-circles: weakly-locally-simply-connected = false
+example : ¬(TopologyByExample.LocalHomotopy.WeakLocalSimple (TopologyByExample.DescendingCircles.Point)) :=
+    TopologyByExample.DescendingCircles.not_weak
+-- Result descending-circles/retracts: A four-point circle in every neighbourhood of the limit point
+noncomputable example := @TopologyByExample.DescendingCircles.circle_retract
+assert_standard_axioms TopologyByExample.DescendingCircles.circle_retract
+-- Condition nonempty of descending-circles
+example : Nonempty TopologyByExample.DescendingCircles.Point :=
+    inferInstance
+-- Condition nontrivial of descending-circles
+example : Nontrivial TopologyByExample.DescendingCircles.Point :=
+    inferInstance
 -- discrete-reals-open-extension
 noncomputable example : TopologicalSpace (TopologyByExample.OpenExtension (WithDiscreteTopology ℝ)) := inferInstance
 -- excluded-point-countable

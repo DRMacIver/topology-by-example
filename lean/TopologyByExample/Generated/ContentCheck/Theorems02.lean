@@ -69,6 +69,7 @@ public import TopologyByExample.Spaces.NovakProperties
 public import TopologyByExample.Spaces.OpenSpectrum
 public import TopologyByExample.Spaces.OrbitPairs
 public import TopologyByExample.Spaces.RadialCubes
+public import TopologyByExample.Spaces.StarHomotopy
 public import TopologyByExample.Spaces.StoneCechNaturals
 public import TopologyByExample.Spaces.TodorcevicStrongS
 public import TopologyByExample.Spaces.TwoPoleExtension
@@ -87,6 +88,7 @@ public import TopologyByExample.Theorems.ArcIndiscreteProduct
 public import TopologyByExample.Theorems.ArcLikePlanarity
 public import TopologyByExample.Theorems.ArcObstructions
 public import TopologyByExample.Theorems.ArcScattered
+public import TopologyByExample.Theorems.ArtinianHomology
 public import TopologyByExample.Theorems.AuxiliaryStudyTheorems
 public import TopologyByExample.Theorems.BelowMeasurable
 public import TopologyByExample.Theorems.BetaPairs
@@ -107,6 +109,7 @@ public import TopologyByExample.Theorems.CWComplexProperties
 public import TopologyByExample.Theorems.CWGraphRank
 public import TopologyByExample.Theorems.CWHopf
 public import TopologyByExample.Theorems.CWNormal
+public import TopologyByExample.Theorems.CWOpenContraction
 public import TopologyByExample.Theorems.CWSubmetrizable
 public import TopologyByExample.Theorems.CWTorus
 public import TopologyByExample.Theorems.CantorBendixsonRank
@@ -289,6 +292,7 @@ public import TopologyByExample.Theorems.MeasurableExamples
 public import TopologyByExample.Theorems.MengerNotHurewicz
 public import TopologyByExample.Theorems.Metacompactness
 public import TopologyByExample.Theorems.MetricSigmaBasis
+public import TopologyByExample.Theorems.MonotoneCover
 public import TopologyByExample.Theorems.MonotoneMapsAndLimits
 public import TopologyByExample.Theorems.NagataSmirnov
 public import TopologyByExample.Theorems.NestedSubcontinua
@@ -324,6 +328,7 @@ public import TopologyByExample.Theorems.OrderTopology
 public import TopologyByExample.Theorems.OrderTopologyIllustrations
 public import TopologyByExample.Theorems.OrderedDimension
 public import TopologyByExample.Theorems.OrderedOrbitCounts
+public import TopologyByExample.Theorems.OrderedShrinking
 public import TopologyByExample.Theorems.OrdinalClosure
 public import TopologyByExample.Theorems.OrdinalExamples
 public import TopologyByExample.Theorems.OrdinalPerfectNormality
@@ -391,6 +396,7 @@ public import TopologyByExample.Theorems.RefinementSequences
 public import TopologyByExample.Theorems.Refinements
 public import TopologyByExample.Theorems.RetractMetacompactness
 public import TopologyByExample.Theorems.RightOrderOmegaOneTailBounded
+public import TopologyByExample.Theorems.RigidStarTree
 public import TopologyByExample.Theorems.SampleTrivialResolutions
 public import TopologyByExample.Theorems.ScaleRealExamples
 public import TopologyByExample.Theorems.ScatteredActions
@@ -674,6 +680,9 @@ example (X : Type u) [TopologicalSpace X] [AlexandrovDiscrete X] :
 example (X : Type u) [TopologicalSpace X] [AlexandrovDiscrete X] [QuasiSober X] :
     TopologyByExample.ScottTopologySpace X :=
     TopologyByExample.scott_of_alexandrov_quasiSober
+-- alexandrov-ultraconnected-nullhomotopy: Compact-domain maps into nonempty ultraconnected Alexandrov spaces are nullhomotopic
+noncomputable example := @TopologyByExample.LocalHomotopy.nullhomotopic_ultraconnected
+assert_standard_axioms TopologyByExample.LocalHomotopy.nullhomotopic_ultraconnected
 -- almost-discrete-countable-chain-condition-implies-countable: Almost discrete spaces satisfying the countable chain condition are countable
 example (X : Type u) [TopologicalSpace X] [TopologyByExample.AlmostDiscreteSpace X] (h2 : ∀ S : Set (Set X), (∀ s ∈ S, IsOpen s ∧ s.Nonempty) → S.PairwiseDisjoint id → S.Countable) :
     Countable X :=
@@ -713,6 +722,10 @@ example (X : Type u) [TopologicalSpace X] [TopologyByExample.AnticompactSpace X]
 example (X : Type u) [TopologicalSpace X] [TopologyByExample.AnticompactSpace X] [TopologyByExample.LocallyArcConnectedSpace X] :
     DiscreteTopology X :=
     TopologyByExample.SizeThreeGapResolutions.discreteTopology_of_anticompact_locallyArcConnected
+-- anticompact-sigma-relatively-compact-implies-markov-k-menger: Anticompact $\sigma$-relatively compact spaces are Markov $k$-Menger
+example (X : Type u) [TopologicalSpace X] [TopologyByExample.AnticompactSpace X] [TopologyByExample.CoverGames.SigmaRelative X] :
+    TopologyByExample.CoverGames.Wins .compact .fin .current X :=
+    TopologyByExample.CoverGames.markovK_of_anticompact_relative
 -- anticompact-t1-weakly-locally-compact-implies-discrete: Weakly locally compact T₁ anticompact spaces are discrete
 example (X : Type u) [TopologicalSpace X] [TopologyByExample.AnticompactSpace X] [T1Space X] [WeaklyLocallyCompactSpace X] :
     DiscreteTopology X :=
@@ -1820,6 +1833,10 @@ example (X : Type u) [TopologicalSpace X] [TopologyByExample.CWComplexSpace X] [
 example (X : Type u) [TopologicalSpace X] [TopologyByExample.CWComplexSpace X] :
     TopologyByExample.CountableDimensionalSpace X :=
     TopologyByExample.CWComplexes.countableDimensional
+-- cw-complex-implies-locally-contractible: CW-complexes are locally contractible
+example (X : Type u) [TopologicalSpace X] [TopologyByExample.CWComplexSpace X] :
+    TopologyByExample.LocalHomotopy.LocalContractible (X) :=
+    TopologyByExample.CWOpenContraction.locallyContractible
 -- cw-complex-implies-paracompact: CW-complexes are paracompact
 example (X : Type u) [TopologicalSpace X] [TopologyByExample.CWComplexSpace X] :
     ParacompactSpace X :=
@@ -2190,6 +2207,10 @@ example (X : Type u) [TopologicalSpace X] [TopologyByExample.GeneralizedOrderedS
 example (X : Type u) [TopologicalSpace X] [TopologyByExample.GeneralizedOrderedSpace X] :
     TopologyByExample.RadialSpace X :=
     TopologyByExample.radial_go
+-- go-space-implies-strongly-collectionwise-normal: GO-spaces are strongly collectionwise normal
+example (X : Type u) [TopologicalSpace X] [TopologyByExample.GeneralizedOrderedSpace X] :
+    TopologyByExample.StronglyCollectionwiseNormalSpace X :=
+    TopologyByExample.OrderedShrinking.stronglyCollectionwiseNormal
 -- good-ordinal-initial-stages: Countable metrizable initial stages of Good’s space
 noncomputable example := @TopologyByExample.GoodDowker.ordinal_initial_segments
 assert_standard_axioms TopologyByExample.GoodDowker.ordinal_initial_segments
@@ -2711,6 +2732,9 @@ example (X : Type u) [TopologicalSpace X] [TopologicalSpace.MetrizableSpace X] :
 example (X : Type u) [TopologicalSpace X] [TopologicalSpace.MetrizableSpace X] :
     TopologyByExample.SigmaLocallyFiniteBase X :=
     TopologyByExample.sigmaLocallyFiniteBase_of_metrizableSpace
+-- monotonically-normal-closed-shrinking: Closed shrinkings of increasing open covers in monotonically normal spaces
+noncomputable example := @TopologyByExample.MonotonicallyNormalSpace.closed_shrinking
+assert_standard_axioms TopologyByExample.MonotonicallyNormalSpace.closed_shrinking
 -- nested-subcontinua-paths-constant: Nested subcontinua force paths to be constant
 noncomputable example := @TopologyByExample.HasNestedSubcontinua.totallyPathDisconnectedSpace
 assert_standard_axioms TopologyByExample.HasNestedSubcontinua.totallyPathDisconnectedSpace
@@ -4576,6 +4600,15 @@ example (X : Type u) [TopologicalSpace X] :
 example (X : Type u) [TopologicalSpace X] :
     ((CompactSpace X) → (WeaklyLocallyCompactSpace (TopologyByExample.UniformCone X))) ∧ ((WeaklyLocallyCompactSpace (TopologyByExample.UniformCone X)) → (CompactSpace X)) :=
     ⟨TopologyByExample.UniformCone.weaklyLocallyCompactSpace_iff.mpr, TopologyByExample.UniformCone.weaklyLocallyCompactSpace_iff.mp⟩
+-- uniquely-homogeneous-aspherical: Asphericity descends from the uniquely homogeneous extension
+noncomputable example := @TopologyByExample.RigidStarTree.aspherical
+assert_standard_axioms TopologyByExample.RigidStarTree.aspherical
+-- uniquely-homogeneous-extension: An embedding in a uniquely homogeneous space preserving maps from connected metric domains
+noncomputable example := @TopologyByExample.RigidStarTree.extension
+assert_standard_axioms TopologyByExample.RigidStarTree.extension
+-- uniquely-homogeneous-fundamental-group: Fundamental groups in the uniquely homogeneous extension
+noncomputable example := @TopologyByExample.RigidStarTree.fundamental_split
+assert_standard_axioms TopologyByExample.RigidStarTree.fundamental_split
 -- uniquely-homogeneous-hfpp-implies-subsingleton: Uniquely homogeneous spaces with the homeomorphism fixed-point property have at most one point
 example (X : Type u) [TopologicalSpace X] [TopologyByExample.UniquelyHomogeneousSpace X] [TopologyByExample.HomeomorphismFixedPointProperty X] :
     Subsingleton X :=

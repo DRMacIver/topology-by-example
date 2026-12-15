@@ -193,6 +193,7 @@ public import TopologyByExample.Spaces.T1NonLocallyConnectedBiconnected
 public import TopologyByExample.Spaces.TightNovak
 public import TopologyByExample.Spaces.TodorcevicStrongS
 public import TopologyByExample.Spaces.TsabanDSpace
+public import TopologyByExample.Spaces.UltrafilterLevels
 public import TopologyByExample.Spaces.VaughanSpace
 public import TopologyByExample.Theorems.AlexandrovSpaces
 public import TopologyByExample.Theorems.ArcConnectedness
@@ -4571,6 +4572,11 @@ noncomputable example := @TopologyByExample.FranklinRajagopalanPower.not_complet
 /-- info: 'TopologyByExample.FranklinRajagopalanPower.not_completelyNormalSpace' depends on axioms: [propext, Classical.choice, Quot.sound] -/
 #guard_msgs (whitespace := lax) in
 #print axioms TopologyByExample.FranklinRajagopalanPower.not_completelyNormalSpace
+-- problem k-menger-k-rothberger: TopologyByExample.UltrafilterLevels.separation
+noncomputable example := @TopologyByExample.UltrafilterLevels.separation
+/-- info: 'TopologyByExample.UltrafilterLevels.separation' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms TopologyByExample.UltrafilterLevels.separation
 -- problem novak-normality: TopologyByExample.NovakSpace.not_normalSpace
 noncomputable example := @TopologyByExample.NovakSpace.not_normalSpace
 /-- info: 'TopologyByExample.NovakSpace.not_normalSpace' depends on axioms: [propext, Classical.choice, Quot.sound] -/
@@ -4641,6 +4647,16 @@ noncomputable example := @TopologyByExample.BoxRealPower.paracompact_of_ch
 /-- info: 'TopologyByExample.BoxRealPower.paracompact_of_ch' depends on axioms: [propext, Classical.choice, Quot.sound] -/
 #guard_msgs (whitespace := lax) in
 #print axioms TopologyByExample.BoxRealPower.paracompact_of_ch
+-- problem relatively-hemicompact-not-hemicompact: TopologyByExample.UltrafilterLevels.bounded
+noncomputable example := @TopologyByExample.UltrafilterLevels.bounded
+/-- info: 'TopologyByExample.UltrafilterLevels.bounded' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms TopologyByExample.UltrafilterLevels.bounded
+-- problem relatively-hemicompact-not-hemicompact: TopologyByExample.UltrafilterLevels.not_hemi
+noncomputable example := @TopologyByExample.UltrafilterLevels.not_hemi
+/-- info: 'TopologyByExample.UltrafilterLevels.not_hemi' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms TopologyByExample.UltrafilterLevels.not_hemi
 -- problem separable-countably-compact-non-normal: TopologyByExample.Slices.S5.exists_realises_nonNormalOpenRows_iff
 noncomputable example := @TopologyByExample.Slices.S5.exists_realises_nonNormalOpenRows_iff
 /-- info: 'TopologyByExample.Slices.S5.exists_realises_nonNormalOpenRows_iff' depends on axioms: [propext, Classical.choice, Quot.sound] -/
