@@ -9,7 +9,9 @@ public import TopologyByExample.Slices.ConnectednessSeparationCovering.WitnessCo
 import TopologyByExample.Slices.ConnectednessSeparationCovering.WitnessShared00
 import TopologyByExample.Axioms.TowerNumber
 public import TopologyByExample.Operators.ClosedExtension
+import TopologyByExample.Operators.CocountableRefinement
 import TopologyByExample.Operators.CountablePower
+import TopologyByExample.Operators.HedgehogCone
 import TopologyByExample.Operators.OnePoint
 public import TopologyByExample.Operators.OpenExtension
 public import TopologyByExample.Operators.PointBlowUp
@@ -58,6 +60,7 @@ public import TopologyByExample.Spaces.MisraPart04
 public import TopologyByExample.Spaces.MisraPart05
 public import TopologyByExample.Spaces.MixedRay
 public import TopologyByExample.Spaces.NestedInterval
+public import TopologyByExample.Spaces.NiemytzkiOver
 public import TopologyByExample.Spaces.NiemytzkiPlane
 public import TopologyByExample.Spaces.NovakCompleteNormal
 public import TopologyByExample.Spaces.NovakPair
@@ -94,6 +97,7 @@ public import TopologyByExample.Theorems.ArcConnectedness
 import TopologyByExample.Theorems.ArcTransfers
 import TopologyByExample.Theorems.BaloghCantorBouquetMainClosures
 import TopologyByExample.Theorems.BiconnectedBridgeMainClosures
+import TopologyByExample.Theorems.BlockPermutations
 import TopologyByExample.Theorems.BoundedClosedHausdorff
 import TopologyByExample.Theorems.BridgeTreeLiphamProfiles
 import TopologyByExample.Theorems.CWComplexProperties
@@ -115,6 +119,7 @@ import TopologyByExample.Theorems.ConnectednessExtremes
 import TopologyByExample.Theorems.CorkscrewMillerMainClosures
 import TopologyByExample.Theorems.CorkscrewTreeHomeoFixed
 import TopologyByExample.Theorems.CountableDispersionSet
+import TopologyByExample.Theorems.CoverGames
 import TopologyByExample.Theorems.CozeroComplements
 import TopologyByExample.Theorems.CozeroMore
 import TopologyByExample.Theorems.DenseFilterExpansion
@@ -138,6 +143,7 @@ import TopologyByExample.Theorems.FilterAttachment
 import TopologyByExample.Theorems.FortSpaces
 import TopologyByExample.Theorems.FortissimoSpaces
 import TopologyByExample.Theorems.FullNormality
+import TopologyByExample.Theorems.GenericPoints
 public import TopologyByExample.Theorems.GridProperties
 import TopologyByExample.Theorems.HasClosedPoint
 import TopologyByExample.Theorems.HewittRealcompactification
@@ -149,6 +155,7 @@ import TopologyByExample.Theorems.IntervalGaps
 import TopologyByExample.Theorems.KappaDowker.Basic
 import TopologyByExample.Theorems.KappaDowker.Cardinals
 import TopologyByExample.Theorems.KappaDowker.Normal
+import TopologyByExample.Theorems.Lawrence.PressingDown
 import TopologyByExample.Theorems.LinesWithOrigins
 import TopologyByExample.Theorems.LinkedFilterRecursion
 import TopologyByExample.Theorems.LiphamCompactAndT2Harvest
@@ -6838,28 +6845,10 @@ private theorem factSIKINKFYB2LB : T0Space (TopologyByExample.OpenExtension (Top
   propLogic4PMWLDHUWOJX _ _ Shared00.factAWPEVI57EA5E («conditional_rule.open-extension-t0» (X := (TopologyByExample.MADPsiSpace)))
 private theorem factONC6WIDCY5WE : T0Space (sp47IZWXSPQJLH) :=
   propLogic4PMWLDHUWOJX _ _ factSIKINKFYB2LB («conditional_rule.open-extension-t0» (X := (TopologyByExample.OpenExtension (TopologyByExample.MADPsiSpace))))
-private theorem factQYGQUAEH2CDJ : FirstCountableTopology (TopologyByExample.OpenExtension (TopologyByExample.MADPsiSpace)) :=
-  propLogic4PMWLDHUWOJX _ _ Shared00.factUCDNEQRGNPQV («conditional_rule.open-extension-first-countable» (X := (TopologyByExample.MADPsiSpace)))
-private theorem factL6PZKMWK2RFU : FirstCountableTopology (sp47IZWXSPQJLH) :=
-  propLogic4PMWLDHUWOJX _ _ factQYGQUAEH2CDJ («conditional_rule.open-extension-first-countable» (X := (TopologyByExample.OpenExtension (TopologyByExample.MADPsiSpace))))
-private theorem factBV2NACUEKMFL : TopologyByExample.CoherentSpace TopologyByExample.MADPsiSpace :=
-  propLogicOVQ5B3QYRHE2 _ _ Shared00.factOGT5JGG4IQXD (fun _ ↦ «conditional_rule.regular-implies-coherent» (X := (TopologyByExample.MADPsiSpace)))
-private theorem factY2RPFXH3BK7B : TopologyByExample.CoherentSpace (TopologyByExample.OpenExtension (TopologyByExample.MADPsiSpace)) :=
-  propLogic4PMWLDHUWOJX _ _ factBV2NACUEKMFL («conditional_rule.open-extension-coherent» (X := (TopologyByExample.MADPsiSpace)))
-private theorem factNY3MR5KWVBDG : TopologyByExample.CoherentSpace (sp47IZWXSPQJLH) :=
-  propLogic4PMWLDHUWOJX _ _ factY2RPFXH3BK7B («conditional_rule.open-extension-coherent» (X := (TopologyByExample.OpenExtension (TopologyByExample.MADPsiSpace))))
-private theorem factYWTY7WT7SEAT : BaireSpace TopologyByExample.MADPsiSpace :=
-  propLogicOVQ5B3QYRHE2 _ _ Shared00.factPUSCMQLUCQA6 (fun _ ↦ «conditional_rule.scattered-implies-baire» (X := (TopologyByExample.MADPsiSpace)))
-private theorem factIWTK3CUHBQ2X : BaireSpace (TopologyByExample.OpenExtension (TopologyByExample.MADPsiSpace)) :=
-  propLogic4PMWLDHUWOJX _ _ factYWTY7WT7SEAT («conditional_rule.open-extension-baire» (X := (TopologyByExample.MADPsiSpace)))
-private theorem fact25GIKMXAL6M5 : BaireSpace (sp47IZWXSPQJLH) :=
-  propLogic4PMWLDHUWOJX _ _ factIWTK3CUHBQ2X («conditional_rule.open-extension-baire» (X := (TopologyByExample.OpenExtension (TopologyByExample.MADPsiSpace))))
-private theorem fact2O6KNDE542IO : CompactSpace (sp47IZWXSPQJLH) :=
-  propLogicQ2XXCAEDUIB6 _ («conditional_rule.open-extension-compact» (X := (TopologyByExample.OpenExtension (TopologyByExample.MADPsiSpace))))
-private theorem factKIC76K2TWNL6 : TopologyByExample.ScatteredSpace (TopologyByExample.OpenExtension (TopologyByExample.MADPsiSpace)) :=
-  propLogic4PMWLDHUWOJX _ _ Shared00.factPUSCMQLUCQA6 («conditional_rule.open-extension-scattered» (X := (TopologyByExample.MADPsiSpace)))
-private theorem fact5RFIXZL7AOFV : TopologyByExample.ScatteredSpace (sp47IZWXSPQJLH) :=
-  propLogic4PMWLDHUWOJX _ _ factKIC76K2TWNL6 («conditional_rule.open-extension-scattered» (X := (TopologyByExample.OpenExtension (TopologyByExample.MADPsiSpace))))
+private theorem factZGY5F76QXQI2 : TopologyByExample.HasFocalPoint (sp47IZWXSPQJLH) :=
+  propLogicQ2XXCAEDUIB6 _ («conditional_rule.open-extension-has-focal-point» (X := (TopologyByExample.OpenExtension (TopologyByExample.MADPsiSpace))))
+private theorem factCMVF36OYGE7U : TopologyByExample.CoverGames.Wins .point .one .current (sp47IZWXSPQJLH) :=
+  propLogic2ONNXVYZFURY _ _ factZGY5F76QXQI2 (fun _ ↦ «conditional_rule.has-focal-point-implies-markov-rothberger» (X := (sp47IZWXSPQJLH)))
 private theorem factQHG42BIU3NSU : Cardinal.mk TopologyByExample.MADPsiSpace = Cardinal.continuum := TopologyByExample.MADPsiSpace.cardinality_continuum
 private theorem fact5HDU2J6P5GUS : ¬(Cardinal.mk TopologyByExample.MADPsiSpace < Cardinal.continuum) :=
   propLogic5WFBFOOQH3TN _ _ factQHG42BIU3NSU (fun h1 ↦ «conditional_rule.cardinality-c-implies-not-cardinality-less-than-c» (X := (TopologyByExample.MADPsiSpace)) (h1 := h1))
@@ -6869,16 +6858,26 @@ private theorem fact23VTMMN3WKDO : ¬(Countable (TopologyByExample.OpenExtension
   propLogicNKU4AAMQSKQG _ _ fact3NVYY33WUFXB («conditional_rule.open-extension-countable» (X := (TopologyByExample.MADPsiSpace)))
 private theorem factLXR2SMHTU4OR : ¬(Countable (sp47IZWXSPQJLH)) :=
   propLogicNKU4AAMQSKQG _ _ fact23VTMMN3WKDO («conditional_rule.open-extension-countable» (X := (TopologyByExample.OpenExtension (TopologyByExample.MADPsiSpace))))
+private theorem factRBXF5QD4E5DO : ¬(T1Space (sp47IZWXSPQJLH)) :=
+  propLogic4Y7JZ2XRXGXJ _ _ _ factCMVF36OYGE7U factLXR2SMHTU4OR (fun _ h2 ↦ «conditional_rule.t1-markov-rothberger-implies-countable» (X := (sp47IZWXSPQJLH)) (h2 := h2))
+private theorem fact2O6KNDE542IO : CompactSpace (sp47IZWXSPQJLH) :=
+  propLogicQ2XXCAEDUIB6 _ («conditional_rule.open-extension-compact» (X := (TopologyByExample.OpenExtension (TopologyByExample.MADPsiSpace))))
+private theorem factKIC76K2TWNL6 : TopologyByExample.ScatteredSpace (TopologyByExample.OpenExtension (TopologyByExample.MADPsiSpace)) :=
+  propLogic4PMWLDHUWOJX _ _ Shared00.factPUSCMQLUCQA6 («conditional_rule.open-extension-scattered» (X := (TopologyByExample.MADPsiSpace)))
+private theorem fact5RFIXZL7AOFV : TopologyByExample.ScatteredSpace (sp47IZWXSPQJLH) :=
+  propLogic4PMWLDHUWOJX _ _ factKIC76K2TWNL6 («conditional_rule.open-extension-scattered» (X := (TopologyByExample.OpenExtension (TopologyByExample.MADPsiSpace))))
+private theorem factQYGQUAEH2CDJ : FirstCountableTopology (TopologyByExample.OpenExtension (TopologyByExample.MADPsiSpace)) :=
+  propLogic4PMWLDHUWOJX _ _ Shared00.factUCDNEQRGNPQV («conditional_rule.open-extension-first-countable» (X := (TopologyByExample.MADPsiSpace)))
+private theorem factL6PZKMWK2RFU : FirstCountableTopology (sp47IZWXSPQJLH) :=
+  propLogic4PMWLDHUWOJX _ _ factQYGQUAEH2CDJ («conditional_rule.open-extension-first-countable» (X := (TopologyByExample.OpenExtension (TopologyByExample.MADPsiSpace))))
 private theorem fact2F3XF7GEMGVF : ¬(T2Space (sp47IZWXSPQJLH)) :=
   propLogicECFLC7Y7R4XN _ _ _ _ _ fact2O6KNDE542IO fact5RFIXZL7AOFV factL6PZKMWK2RFU factLXR2SMHTU4OR (fun _ _ _ _ ↦ «conditional_rule.compact-t2-scattered-first-countable-implies-countable» (X := (sp47IZWXSPQJLH)))
-private theorem factRBXF5QD4E5DO : ¬(T1Space (sp47IZWXSPQJLH)) :=
-  propLogicIPO7HJRHSK25 _ _ _ _ _ factL6PZKMWK2RFU factNY3MR5KWVBDG fact25GIKMXAL6M5 fact2F3XF7GEMGVF (fun _ _ _ _ ↦ «conditional_rule.t1-first-countable-coherent-baire-implies-t2» (X := (sp47IZWXSPQJLH)))
 private theorem factJOX37XJ7SDZP : ¬(T25Space (sp47IZWXSPQJLH)) :=
   propLogicBTI3WTX5LYSO _ _ fact2F3XF7GEMGVF (fun _ ↦ «conditional_rule.urysohn-implies-t2» (X := (sp47IZWXSPQJLH)))
 private theorem fact4XPP6XMO5MR2 : TopologyByExample.StronglyConnectedSpace (sp47IZWXSPQJLH) :=
   propLogicQ2XXCAEDUIB6 _ («conditional_rule.open-extension-strongly-connected» (X := (TopologyByExample.OpenExtension (TopologyByExample.MADPsiSpace))))
 private theorem fact5MCHXJ7PHFNS : ¬(DiscreteTopology (TopologyByExample.OpenExtension (TopologyByExample.MADPsiSpace))) :=
-  have _h6150 : Nonempty TopologyByExample.MADPsiSpace := conditionFVZWT4R3XZNF
+  have _h6142 : Nonempty TopologyByExample.MADPsiSpace := conditionFVZWT4R3XZNF
   propLogicR6E4PL2BOPDS _ («conditional_rule.open-extension-not-discrete» (X := (TopologyByExample.MADPsiSpace)))
 private theorem factEL6DMPFGGG2A : ¬(Subsingleton (TopologyByExample.OpenExtension (TopologyByExample.MADPsiSpace))) :=
   propLogicBTI3WTX5LYSO _ _ fact5MCHXJ7PHFNS (fun _ ↦ «conditional_rule.subsingleton-implies-discrete» (X := (TopologyByExample.OpenExtension (TopologyByExample.MADPsiSpace))))
@@ -6893,15 +6892,15 @@ private theorem factTJKHL3P7ARKI : ¬(RegularSpace (sp47IZWXSPQJLH)) :=
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
 private theorem fact4PSG6XCJUKPT : ¬(∃ o : LinearOrder TopologyByExample.MADPsiSpace, @OrderTopology TopologyByExample.MADPsiSpace _ o.toPreorder) := by
-  have h6164 : (∃ o : LinearOrder TopologyByExample.MADPsiSpace, @OrderTopology TopologyByExample.MADPsiSpace _ o.toPreorder) → (TopologyByExample.CountablyParacompactSpace TopologyByExample.MADPsiSpace) := by
+  have h6156 : (∃ o : LinearOrder TopologyByExample.MADPsiSpace, @OrderTopology TopologyByExample.MADPsiSpace _ o.toPreorder) → (TopologyByExample.CountablyParacompactSpace TopologyByExample.MADPsiSpace) := by
     clear * -
     let X : Type _ := TopologyByExample.MADPsiSpace
     intro h1
     first
     | exact («conditional_rule.linearly-orderable-implies-countably-paracompact» (X := X) (h1 := h1) : TopologyByExample.CountablyParacompactSpace TopologyByExample.MADPsiSpace)
     | exact («conditional_rule.linearly-orderable-implies-countably-paracompact» (X := X) (h1 := ⟨inferInstance, h1.choose_spec⟩) : TopologyByExample.CountablyParacompactSpace TopologyByExample.MADPsiSpace)
-  have h6163 : ¬(∃ o : LinearOrder TopologyByExample.MADPsiSpace, @OrderTopology TopologyByExample.MADPsiSpace _ o.toPreorder) := propLogicBTI3WTX5LYSO (TopologyByExample.CountablyParacompactSpace TopologyByExample.MADPsiSpace) (∃ o : LinearOrder TopologyByExample.MADPsiSpace, @OrderTopology TopologyByExample.MADPsiSpace _ o.toPreorder) Shared00.factJORVD7266KIY h6164
-  exact h6163
+  have h6155 : ¬(∃ o : LinearOrder TopologyByExample.MADPsiSpace, @OrderTopology TopologyByExample.MADPsiSpace _ o.toPreorder) := propLogicBTI3WTX5LYSO (TopologyByExample.CountablyParacompactSpace TopologyByExample.MADPsiSpace) (∃ o : LinearOrder TopologyByExample.MADPsiSpace, @OrderTopology TopologyByExample.MADPsiSpace _ o.toPreorder) Shared00.factJORVD7266KIY h6156
+  exact h6155
 private theorem fact4IC43UUUYQTS : ¬(SecondCountableTopology TopologyByExample.MADPsiSpace) :=
   propLogicQIXLOE244LTL _ _ _ _ Shared00.factBIKBFRTOPS3S Shared00.factRW267KMB6R2P fact4PSG6XCJUKPT (fun _ _ _ ↦ «conditional_rule.zero-dimensional-second-countable-t1-implies-linearly-orderable» (X := (TopologyByExample.MADPsiSpace)))
 private theorem factX7SAYQXDL3PM : ¬(SecondCountableTopology (TopologyByExample.OpenExtension (TopologyByExample.MADPsiSpace))) :=
@@ -6941,7 +6940,7 @@ private theorem factF5YNBOHRXA3Q : ¬(TopologyByExample.LocallyArcConnectedSpace
 private theorem factZC3QFS5SUBPG : TopologyByExample.UltraconnectedSpace (sp47IZWXSPQJLH) :=
   propLogicQ2XXCAEDUIB6 _ («conditional_rule.open-extension-ultraconnected» (X := (TopologyByExample.OpenExtension (TopologyByExample.MADPsiSpace))))
 private theorem factIQF7NOGDL4TU : ¬(TotallyDisconnectedSpace (TopologyByExample.OpenExtension (TopologyByExample.MADPsiSpace))) :=
-  have _h6201 : Nonempty TopologyByExample.MADPsiSpace := conditionFVZWT4R3XZNF
+  have _h6193 : Nonempty TopologyByExample.MADPsiSpace := conditionFVZWT4R3XZNF
   propLogicR6E4PL2BOPDS _ («conditional_rule.open-extension-not-totally-disconnected» (X := (TopologyByExample.MADPsiSpace)))
 private theorem factQ5SLPJQ2LFNO : ¬(TopologyByExample.HasDispersionPoint (sp47IZWXSPQJLH)) :=
   propLogicG455BV54XJ3S _ _ factIQF7NOGDL4TU («conditional_rule.open-extension-dispersion-point» (X := (TopologyByExample.OpenExtension (TopologyByExample.MADPsiSpace))))

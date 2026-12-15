@@ -10,7 +10,9 @@ public import TopologyByExample.Slices.WeakSeparation.WitnessCore
 import TopologyByExample.Slices.WeakSeparation.WitnessShared00
 import TopologyByExample.Axioms.TowerNumber
 import TopologyByExample.Operators.ClosedExtension
+import TopologyByExample.Operators.CocountableRefinement
 import TopologyByExample.Operators.CountablePower
+import TopologyByExample.Operators.HedgehogCone
 import TopologyByExample.Operators.OnePoint
 import TopologyByExample.Operators.OpenExtension
 import TopologyByExample.Operators.PointwiseFunctionSpace
@@ -46,6 +48,7 @@ public import TopologyByExample.Spaces.RayExtensionBernsteinCone
 import TopologyByExample.Theorems.AlexandrovSpaces
 import TopologyByExample.Theorems.ArcConnectedness
 import TopologyByExample.Theorems.ArcTransfers
+import TopologyByExample.Theorems.BlockPermutations
 import TopologyByExample.Theorems.BoundedClosedHausdorff
 import TopologyByExample.Theorems.CWComplexProperties
 import TopologyByExample.Theorems.CauchySequenceCompletion
@@ -72,7 +75,6 @@ import TopologyByExample.Theorems.DiscreteCompactExtensionTopology
 import TopologyByExample.Theorems.DispersionPoint
 import TopologyByExample.Theorems.DomainTheoryOperatorTransfers
 public import TopologyByExample.Theorems.DomainTheoryProperties
-import TopologyByExample.Theorems.Door
 import TopologyByExample.Theorems.DoubleJones
 import TopologyByExample.Theorems.Dowker
 import TopologyByExample.Theorems.DowkerAlephTwo.Ordinals
@@ -94,8 +96,10 @@ public import TopologyByExample.Theorems.KCSquare
 import TopologyByExample.Theorems.KappaDowker.Basic
 import TopologyByExample.Theorems.KappaDowker.Cardinals
 import TopologyByExample.Theorems.KappaDowker.Normal
+import TopologyByExample.Theorems.Lawrence.PressingDown
 import TopologyByExample.Theorems.LinesWithOrigins
 import TopologyByExample.Theorems.LinkedFilterRecursion
+import TopologyByExample.Theorems.LocalProperties
 import TopologyByExample.Theorems.LowerSetTopology
 import TopologyByExample.Theorems.Metacompactness
 import TopologyByExample.Theorems.Morita.Balogh.Basic
@@ -298,11 +302,9 @@ private theorem factATBF3R6UFPWY : ¬(TopologyByExample.SequentiallyDiscreteSpac
   propLogicHSOW4744KAQM _ _ factKNHQOW2L7XSK (fun _ ↦ «conditional_rule.sequentially-discrete-implies-totally-path-disconnected» (X := (TopologyByExample.LeftRay)))
 private theorem factHZ32Q7FJEEFT : ¬(TopologyByExample.SequentiallyDiscreteSpace (sp4RXA4TCX2DP4)) :=
   propLogicEORSNBC7IGRK _ _ _ factATBF3R6UFPWY («conditional_rule.sum-sequentially-discrete» (X := (TopologyByExample.MultiFan)) (Y := (TopologyByExample.LeftRay)))
-private theorem factRGBULMXP6ZR2 : TopologyByExample.ArtinianSpace TopologyByExample.LeftRay := TopologyByExample.LeftRay.artinian
-private theorem factA6VWSBJ7UOTT : TopologyByExample.HereditarilySeparableSpace TopologyByExample.LeftRay :=
-  propLogic2ONNXVYZFURY _ _ factRGBULMXP6ZR2 (fun _ ↦ «conditional_rule.artinian-implies-hereditarily-separable» (X := (TopologyByExample.LeftRay)))
+private theorem factZD4WRAWX24DL : TopologyByExample.LocallyCountableSpace TopologyByExample.LeftRay := TopologyByExample.LeftRay.locallyCountable
 private theorem fact4LU3ZPAU6JSK : TopologyByExample.CountablyTightSpace TopologyByExample.LeftRay :=
-  propLogicOVQ5B3QYRHE2 _ _ factA6VWSBJ7UOTT (fun _ ↦ «conditional_rule.hereditarily-separable-implies-countable-tightness» (X := (TopologyByExample.LeftRay)))
+  propLogicOVQ5B3QYRHE2 _ _ factZD4WRAWX24DL (fun _ ↦ «conditional_rule.locally-countable-implies-countable-tightness» (X := (TopologyByExample.LeftRay)))
 private theorem factXRIXGDTSN3R7 : TopologyByExample.CountablyTightSpace (sp4RXA4TCX2DP4) :=
   propLogicWZFWVUAVDWQS _ _ _ Shared00.factYOASZGDLHPCT fact4LU3ZPAU6JSK («conditional_rule.sum-countable-tightness» (X := (TopologyByExample.MultiFan)) (Y := (TopologyByExample.LeftRay)))
 private theorem fact6DFCYDJMMIQN : T1Space (spFRJOFHCAWYQQ) :=
