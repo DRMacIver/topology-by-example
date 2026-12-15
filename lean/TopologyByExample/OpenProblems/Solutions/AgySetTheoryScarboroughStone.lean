@@ -16,9 +16,10 @@ public import TopologyByExample.Theorems.OrdinalCardinalities
 /-!
 # CH Counterexample to the Scarborough–Stone Problem (`TBE-OP-0011`, `TBE-OP-0742`)
 
-This module formalizes a consistency resolution under the Continuum Hypothesis (`𝔠 = ℵ₁`) of:
+This module formalizes, under the Continuum Hypothesis (`𝔠 = ℵ₁`), the following:
 
-1. `TBE-OP-0011` (`ScarboroughStoneProblem`, S-tier D5, CH `consistent_not`): assuming CH, there
+1. `TBE-OP-0011` (`ScarboroughStoneProblem`): it also re-derives the known CH counterexample related
+   to `TBE-OP-0011`, which is not credited (see `Escape.lean`). Assuming CH, there
    exists a family `(X_p)_{p ∈ ℕ*}` of zero-dimensional Hausdorff (hence Tychonoff / completely
    regular and Urysohn / `T_{2.5}`) first-countable sequentially compact spaces whose Cartesian
    product `∏_p X_p` is not countably compact.
