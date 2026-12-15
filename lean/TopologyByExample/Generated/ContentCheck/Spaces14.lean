@@ -66,6 +66,7 @@ public import TopologyByExample.Spaces.DoubleNovak
 public import TopologyByExample.Spaces.DoubleOriginPlane
 public import TopologyByExample.Spaces.DyadicSolenoid
 public import TopologyByExample.Spaces.DyadicSolenoidArcs
+public import TopologyByExample.Spaces.EvaluationGlue
 public import TopologyByExample.Spaces.FanCardinality
 public import TopologyByExample.Spaces.FiniteRealIntervalSums
 public import TopologyByExample.Spaces.FiniteSupportOrdinalPower
@@ -85,6 +86,7 @@ public import TopologyByExample.Spaces.LongCircle
 public import TopologyByExample.Spaces.LongOrderBounds
 public import TopologyByExample.Spaces.LongRay
 public import TopologyByExample.Spaces.LongSpaceCardinalities
+public import TopologyByExample.Spaces.LuzinLevels
 public import TopologyByExample.Spaces.MetricFan
 public import TopologyByExample.Spaces.MillerNyikosBlowUpSpaces
 public import TopologyByExample.Spaces.ModifiedFort
@@ -283,6 +285,7 @@ public import TopologyByExample.Theorems.RegularOpenAlgebra
 public import TopologyByExample.Theorems.RightOrderOmegaOneTailBounded
 public import TopologyByExample.Theorems.RightOrderOmegaOneTailClosures
 public import TopologyByExample.Theorems.ScatteredGaps
+public import TopologyByExample.Theorems.SeparableCompression
 public import TopologyByExample.Theorems.Separation
 public import TopologyByExample.Theorems.SeparationMore
 public import TopologyByExample.Theorems.SeparationQuotient
@@ -1038,6 +1041,23 @@ example : Nonempty TopologyByExample.DyadicSolenoid.Space :=
 -- Condition nontrivial of dyadic-solenoid
 example : Nontrivial TopologyByExample.DyadicSolenoid.Space :=
     inferInstance
+-- evaluation-glue
+noncomputable example : TopologicalSpace TopologyByExample.EvaluationGlue.Space := inferInstance
+-- evaluation-glue: coherent = false
+example : ¬(TopologyByExample.CoherentSpace TopologyByExample.EvaluationGlue.Space) :=
+    TopologyByExample.EvaluationGlue.fails
+-- evaluation-glue: compact = true
+example : CompactSpace TopologyByExample.EvaluationGlue.Space :=
+    TopologyByExample.EvaluationGlue.compactSpace
+-- evaluation-glue: weak-hausdorff = true
+example : TopologyByExample.WeakHausdorffSpace TopologyByExample.EvaluationGlue.Space :=
+    TopologyByExample.EvaluationGlue.weak
+-- Condition nonempty of evaluation-glue
+example : Nonempty TopologyByExample.EvaluationGlue.Space :=
+    inferInstance
+-- Condition nontrivial of evaluation-glue
+example : Nontrivial TopologyByExample.EvaluationGlue.Space :=
+    inferInstance
 -- finite-support-ordinal-power
 noncomputable example : TopologicalSpace TopologyByExample.FiniteSupportOrdinalPower.Space := inferInstance
 -- finite-support-ordinal-power: alpha-1 = true
@@ -1585,6 +1605,38 @@ example : ¬(SeqCompactSpace (TopologyByExample.LongRay × TopologyByExample.Con
     TopologyByExample.ContinuumCubeProducts.not_seqCompactSpace_prod TopologyByExample.LongRay
 -- Condition nonempty of long-ray-times-continuum-cube
 example : Nonempty (TopologyByExample.LongRay × TopologyByExample.ContinuumCube) :=
+    inferInstance
+-- luzin-levels
+noncomputable example (required_pos_diamond : TopologyByExample.OrdinalCombinatorics.Diamond) : TopologicalSpace (TopologyByExample.LuzinLevels.Space required_pos_diamond) := inferInstance
+-- luzin-levels: countably-metacompact = false
+example (required_pos_diamond : TopologyByExample.OrdinalCombinatorics.Diamond) : ¬(TopologyByExample.CountablyMetacompactSpace (TopologyByExample.LuzinLevels.Space required_pos_diamond)) :=
+    TopologyByExample.LuzinLevels.not_countablyMetacompact required_pos_diamond
+-- luzin-levels: normal = true
+example (required_pos_diamond : TopologyByExample.OrdinalCombinatorics.Diamond) : NormalSpace (TopologyByExample.LuzinLevels.Space required_pos_diamond) :=
+    TopologyByExample.LuzinLevels.normal required_pos_diamond
+-- luzin-levels: separable-compression = true
+example (required_pos_diamond : TopologyByExample.OrdinalCombinatorics.Diamond) : TopologyByExample.SeparableCompression (TopologyByExample.LuzinLevels.Space required_pos_diamond) :=
+    TopologyByExample.LuzinLevels.compression required_pos_diamond
+-- luzin-levels: t2 = true
+example (required_pos_diamond : TopologyByExample.OrdinalCombinatorics.Diamond) : T2Space (TopologyByExample.LuzinLevels.Space required_pos_diamond) :=
+    inferInstance
+-- Result luzin-levels/labels: Distinct Luzin labels for all ranks and heights
+noncomputable example := @TopologyByExample.LuzinLevels.exists_labels
+assert_standard_axioms TopologyByExample.LuzinLevels.exists_labels
+-- Result luzin-levels/regions: Open regions of condensation at bounded heights
+noncomputable example := @TopologyByExample.LuzinLevels.regions
+assert_standard_axioms TopologyByExample.LuzinLevels.regions
+-- Result luzin-levels/simultaneous: Simultaneous closure on a higher level
+noncomputable example := @TopologyByExample.LuzinLevels.simultaneous
+assert_standard_axioms TopologyByExample.LuzinLevels.simultaneous
+-- Result luzin-levels/segments: Separation on bounded initial segments
+noncomputable example := @TopologyByExample.LuzinLevels.segments
+assert_standard_axioms TopologyByExample.LuzinLevels.segments
+-- Condition nonempty of luzin-levels
+example (required_pos_diamond : TopologyByExample.OrdinalCombinatorics.Diamond) : Nonempty (TopologyByExample.LuzinLevels.Space required_pos_diamond) :=
+    inferInstance
+-- Condition nontrivial of luzin-levels
+example (required_pos_diamond : TopologyByExample.OrdinalCombinatorics.Diamond) : Nontrivial (TopologyByExample.LuzinLevels.Space required_pos_diamond) :=
     inferInstance
 -- metric-fan
 noncomputable example : TopologicalSpace TopologyByExample.MetricFan := inferInstance

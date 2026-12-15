@@ -124,6 +124,7 @@ public import TopologyByExample.Theorems.CWNormal
 public import TopologyByExample.Theorems.CWOpenContraction
 public import TopologyByExample.Theorems.CWSubmetrizable
 public import TopologyByExample.Theorems.CWTorus
+public import TopologyByExample.Theorems.CWWeakDimension
 public import TopologyByExample.Theorems.CantorBendixsonRank
 public import TopologyByExample.Theorems.CardinalArithmeticCases
 public import TopologyByExample.Theorems.CardinalityAlephOne
@@ -1877,6 +1878,9 @@ example (X : Type u) [TopologicalSpace X] [TopologyByExample.CWComplexSpace X] [
 example (X : Type u) [TopologicalSpace X] [TopologyByExample.CWComplexSpace X] [CompactSpace X] :
     TopologyByExample.FinitelyGeneratedFundamentalGroupSpace X :=
     TopologyByExample.CWComplexes.cw_compact_finitelyGeneratedFundamentalGroup
+-- cw-complex-closed-euclidean-layers: Closed sums of compact Euclidean subspaces covering a CW-complex
+noncomputable example := @TopologyByExample.CWComplexes.closed_layer_cover
+assert_standard_axioms TopologyByExample.CWComplexes.closed_layer_cover
 -- cw-complex-compact-implies-metrizable: Compact CW-complexes are metrizable
 example (X : Type u) [TopologicalSpace X] [TopologyByExample.CWComplexSpace X] [CompactSpace X] :
     TopologicalSpace.MetrizableSpace X :=
@@ -1905,6 +1909,10 @@ example (X : Type u) [TopologicalSpace X] [TopologyByExample.CWComplexSpace X] :
 example (X : Type u) [TopologicalSpace X] [TopologyByExample.CWComplexSpace X] :
     TopologyByExample.SubmetrizableSpace X :=
     TopologyByExample.cw_submetrizable
+-- cw-complex-implies-weakly-infinite-dimensional: CW-complexes are weakly infinite-dimensional
+example (X : Type u) [TopologicalSpace X] [TopologyByExample.CWComplexSpace X] :
+    TopologyByExample.WeaklyInfiniteDimensionalSpace X :=
+    TopologyByExample.CWComplexes.weaklyInfiniteDimensional
 -- day-kelly-exponentiability: Day–Kelly exponentiability theorem
 noncomputable example := @TopologyByExample.coreCompactSpace_iff_exponentiable_sierpinski
 assert_standard_axioms TopologyByExample.coreCompactSpace_iff_exponentiable_sierpinski

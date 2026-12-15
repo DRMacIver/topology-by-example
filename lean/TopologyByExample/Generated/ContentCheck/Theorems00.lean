@@ -52,6 +52,7 @@ public import TopologyByExample.Spaces.ConcentricCircles
 public import TopologyByExample.Spaces.CozeroStarTree
 public import TopologyByExample.Spaces.DoorPairs
 public import TopologyByExample.Spaces.EulerComponents
+public import TopologyByExample.Spaces.EvaluationGlue
 public import TopologyByExample.Spaces.FiniteSupportCocountable
 public import TopologyByExample.Spaces.FiniteSupportExtension
 public import TopologyByExample.Spaces.FiniteSupportPaths
@@ -1174,6 +1175,9 @@ assert_standard_axioms TopologyByExample.separatedNhds_union_of_isCompact_of_isC
 example (X : Type u) [TopologicalSpace X] [CompactSpace X] [PreconnectedSpace X] [T2Space X] :
     TopologyByExample.RadialMore.SigmaConnected X :=
     TopologyByExample.RadialMore.compact
+-- compact-doubling: Doubling a compact space
+noncomputable example := @TopologyByExample.EvaluationGlue.compact
+assert_standard_axioms TopologyByExample.EvaluationGlue.compact
 -- compact-ellis: Ellis's theorem for compact Hausdorff spaces with separately continuous group multiplication
 noncomputable example := @TopologyByExample.HomeoGroups.isTopologicalGroup_of_compact_separatelyContinuousMul
 assert_standard_axioms TopologyByExample.HomeoGroups.isTopologicalGroup_of_compact_separatelyContinuousMul
@@ -2019,6 +2023,9 @@ example (X : Type u) [TopologicalSpace X] [TopologyByExample.EmbedsInWGroup X] [
 -- euler-characteristic-zero-finitely-many-path-components: Spaces with Euler characteristic zero have finitely many path components
 noncomputable example := @TopologyByExample.EulerComponents.finite_components
 assert_standard_axioms TopologyByExample.EulerComponents.finite_components
+-- evaluation-points-compact-images: Compact Hausdorff images meet few evaluation points
+noncomputable example := @TopologyByExample.EvaluationGlue.meets
+assert_standard_axioms TopologyByExample.EvaluationGlue.meets
 -- existence-above-measurable: Existence of a set carrying a free countably complete ultrafilter
 noncomputable example := @TopologyByExample.BelowMeasurable.exists_not_below_iff
 assert_standard_axioms TopologyByExample.BelowMeasurable.exists_not_below_iff
@@ -4495,6 +4502,9 @@ example (X : Type u) [TopologicalSpace X] [TopologyByExample.WSpace X] :
 example (X : Type u) [TopologicalSpace X] (h1 : Cardinal.mk X < Cardinal.continuum) [TopologyByExample.WeakHausdorffSpace X] :
     TopologyByExample.TotallyPathDisconnectedSpace X :=
     TopologyByExample.SatH.totallyPathDisconnectedSpace_of_weakHausdorff_of_mk_lt_continuum h1
+-- weak-hausdorff-powers: Powers of weak Hausdorff spaces
+noncomputable example := @TopologyByExample.EvaluationGlue.power
+assert_standard_axioms TopologyByExample.EvaluationGlue.power
 -- weak-p-not-p-existence: A weak P-point which is not a P-point
 noncomputable example := @TopologyByExample.SpecialPoints.exists_weakPPoint_not_pPoint
 assert_standard_axioms TopologyByExample.SpecialPoints.exists_weakPPoint_not_pPoint

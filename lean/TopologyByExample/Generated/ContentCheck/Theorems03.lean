@@ -51,6 +51,7 @@ public import TopologyByExample.Spaces.DoorPairs
 public import TopologyByExample.Spaces.ErdosNormTopology
 public import TopologyByExample.Spaces.ErdosProfile
 public import TopologyByExample.Spaces.EulerComponents
+public import TopologyByExample.Spaces.EvaluationGlue
 public import TopologyByExample.Spaces.FewMapsLimits
 public import TopologyByExample.Spaces.FiniteSupportCocountable
 public import TopologyByExample.Spaces.FiniteSupportExtension
@@ -105,6 +106,7 @@ public import TopologyByExample.Theorems.CWComplexProperties
 public import TopologyByExample.Theorems.CWGraphRank
 public import TopologyByExample.Theorems.CWNormal
 public import TopologyByExample.Theorems.CWTorus
+public import TopologyByExample.Theorems.CWWeakDimension
 public import TopologyByExample.Theorems.CantorBendixsonRank
 public import TopologyByExample.Theorems.CardinalArithmeticCases
 public import TopologyByExample.Theorems.CardinalityAlephOne
@@ -422,6 +424,7 @@ public import TopologyByExample.Theorems.UniformConePaths
 public import TopologyByExample.Theorems.UniformConeTightnessReflection
 public import TopologyByExample.Theorems.UniformConeTransfers
 public import TopologyByExample.Theorems.UniqueSequentialLimits
+public import TopologyByExample.Theorems.VectorDowker
 public import TopologyByExample.Theorems.WeakConvergence
 public import TopologyByExample.Theorems.WeakConvergenceSum
 public import TopologyByExample.Theorems.WeakSeparationPFA
@@ -1836,6 +1839,9 @@ example (X : Type u) [TopologicalSpace X] [IsEmpty X] :
 -- euclidean-strong-local-homogeneity: Strong local homogeneity of Euclidean space
 noncomputable example := @TopologyByExample.LocalModels.euclidean_slh
 assert_standard_axioms TopologyByExample.LocalModels.euclidean_slh
+-- evaluation-points-noncompact: Evaluation points form a noncompact set
+noncomputable example := @TopologyByExample.EvaluationGlue.ev_not_compact
+assert_standard_axioms TopologyByExample.EvaluationGlue.ev_not_compact
 -- existence-discrete-above-measurable: Discrete spaces of cardinality at least some measurable cardinal
 noncomputable example := @TopologyByExample.BelowMeasurable.exists_discrete_iff
 assert_standard_axioms TopologyByExample.BelowMeasurable.exists_discrete_iff
@@ -2511,6 +2517,9 @@ example (X : Type u) [TopologicalSpace X] [TopologicalSpace.NoetherianSpace X] [
 example (X : Type u) [TopologicalSpace X] [TopologicalSpace.NoetherianSpace X] [TopologyByExample.SoberSpace X] [FirstCountableTopology X] :
     Countable X :=
     TopologyByExample.countable_of_noetherian_of_sober_of_firstCountable
+-- noncompact-gluing-not-coherent: Noncompact identification obstructs coherence
+noncomputable example := @TopologyByExample.EvaluationGlue.not_coherent
+assert_standard_axioms TopologyByExample.EvaluationGlue.not_coherent
 -- nonempty-path-connected-biconnected-implies-contractible: Nonempty path-connected biconnected spaces are contractible
 example (X : Type u) [TopologicalSpace X] [TopologyByExample.PathPreconnectedSpace X] [TopologyByExample.BiconnectedSpace X] [Nonempty X] :
     ContractibleSpace X :=
@@ -2547,6 +2556,10 @@ example (X : Type u) [TopologicalSpace X] (h1 : NormalSpace X ∧ T2Space X) :
 example (X : Type u) [TopologicalSpace X] [NormalSpace X] (h2 : Cardinal.mk X < Cardinal.continuum) :
     TopologyByExample.DimAtMostOneSpace X :=
     TopologyByExample.PolishSpaces.dimAtMostOne_of_normal_small h2
+-- normal-real-tvs-implies-countably-paracompact: Normal real topological vector spaces are countably paracompact
+example (X : Type u) [TopologicalSpace X] [NormalSpace X] [TopologyByExample.RealVectorTopologySpace X] :
+    TopologyByExample.CountablyParacompactSpace X :=
+    TopologyByExample.RealVectorTopologySpace.countably_paracompact
 -- normal-strongly-zero-dimensional-implies-ultranormal: Normal strongly zero-dimensional spaces are ultranormal
 example (X : Type u) [TopologicalSpace X] [NormalSpace X] [TopologyByExample.StronglyZeroDimensionalSpace X] :
     TopologyByExample.UltranormalSpace X :=
@@ -4241,6 +4254,9 @@ assert_standard_axioms exists_continuous_zero_one_of_isClosed
 -- van-douwen-d-space-from-closed-subspace: Extending the D-space property across isolated points
 noncomputable example := @TopologyByExample.VanDouwenDSpace.of_closed_subspace
 assert_standard_axioms TopologyByExample.VanDouwenDSpace.of_closed_subspace
+-- vector-local-coordinate: A continuous coordinate for short translations
+noncomputable example := @TopologyByExample.RealVectorTopologySpace.local_coordinate
+assert_standard_axioms TopologyByExample.RealVectorTopologySpace.local_coordinate
 -- w-space-hemicompact-implies-weakly-locally-compact: Hemicompact $W$-spaces are weakly locally compact
 example (X : Type u) [TopologicalSpace X] [TopologyByExample.WSpace X] [TopologyByExample.CompactTests.Hemicompact X] :
     WeaklyLocallyCompactSpace X :=
@@ -4252,6 +4268,9 @@ example (X : Type u) [TopologicalSpace X] [TopologyByExample.WSpace X] :
 -- weak-hausdorff-compact-hausdorff-image: Compact Hausdorff images in weak Hausdorff spaces
 noncomputable example := @TopologyByExample.CompactTests.hausdorff_image
 assert_standard_axioms TopologyByExample.CompactTests.hausdorff_image
+-- weak-hausdorff-gluing: Doubling a weak Hausdorff space along a thin set
+noncomputable example := @TopologyByExample.EvaluationGlue.glued_weak
+assert_standard_axioms TopologyByExample.EvaluationGlue.glued_weak
 -- weakly-contractible-implies-acyclic: Weakly contractible spaces are acyclic
 example (X : Type u) [TopologicalSpace X] (h1 : TopologyByExample.LocalHomotopy.WeakContractible (X)) :
     TopologyByExample.AcyclicSpace X :=
@@ -4260,6 +4279,9 @@ example (X : Type u) [TopologicalSpace X] (h1 : TopologyByExample.LocalHomotopy.
 example (X : Type u) [TopologicalSpace X] (h1 : TopologyByExample.LocalHomotopy.WeakContractible (X)) :
     ¬(IsEmpty X) :=
     fun h ↦ @TopologyByExample.ForbiddenTriples.a12_2 _ _ h1 h
+-- weakly-infinite-dimensional-closed-cover: Weak infinite dimension and countable closed covers
+noncomputable example := @TopologyByExample.WeaklyInfiniteDimensionalSpace.of_closed_cover
+assert_standard_axioms TopologyByExample.WeaklyInfiniteDimensionalSpace.of_closed_cover
 -- weakly-lindelof-sigma-locally-finite-base-implies-second-countable: A weakly Lindelöf space with a σ-locally finite base is second countable
 example (X : Type u) [TopologicalSpace X] [TopologyByExample.WeaklyLindelofSpace X] [TopologyByExample.SigmaLocallyFiniteBase X] :
     SecondCountableTopology X :=

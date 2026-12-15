@@ -58,6 +58,7 @@ public import TopologyByExample.Spaces.ContinuumCubeProducts
 public import TopologyByExample.Spaces.CountableRank
 public import TopologyByExample.Spaces.DoorPairs
 public import TopologyByExample.Spaces.EulerComponents
+public import TopologyByExample.Spaces.EvaluationGlue
 public import TopologyByExample.Spaces.FiniteSupportCocountable
 public import TopologyByExample.Spaces.FiniteSupportExtension
 public import TopologyByExample.Spaces.FiniteSupportPaths
@@ -129,11 +130,13 @@ public import TopologyByExample.Theorems.CWComplexExclusions
 public import TopologyByExample.Theorems.CWComplexOperators
 public import TopologyByExample.Theorems.CWComplexProperties
 public import TopologyByExample.Theorems.CWLefschetz
+public import TopologyByExample.Theorems.CWMonotoneNormal
 public import TopologyByExample.Theorems.CWNormal
 public import TopologyByExample.Theorems.CWOpenContraction
 public import TopologyByExample.Theorems.CWSubmetrizable
 public import TopologyByExample.Theorems.CWTorsion
 public import TopologyByExample.Theorems.CWTorus
+public import TopologyByExample.Theorems.CWWeakDimension
 public import TopologyByExample.Theorems.CWWhiteheadContractible
 public import TopologyByExample.Theorems.CantorBendixsonRank
 public import TopologyByExample.Theorems.CardinalArithmeticCases
@@ -383,7 +386,6 @@ public import TopologyByExample.Theorems.OrderIntervals
 public import TopologyByExample.Theorems.OrderMore
 public import TopologyByExample.Theorems.OrderPairs
 public import TopologyByExample.Theorems.OrderTopology
-public import TopologyByExample.Theorems.OrderedBound
 public import TopologyByExample.Theorems.OrderedContraction
 public import TopologyByExample.Theorems.OrderedDimension
 public import TopologyByExample.Theorems.OrderedOrbitCounts
@@ -518,6 +520,7 @@ public import TopologyByExample.Theorems.UniformCone
 public import TopologyByExample.Theorems.UniformConeCompact
 public import TopologyByExample.Theorems.UniformConeCovering
 public import TopologyByExample.Theorems.UniqueSequentialLimits
+public import TopologyByExample.Theorems.VectorDowker
 public import TopologyByExample.Theorems.VectorOrbits
 public import TopologyByExample.Theorems.WeakSeparationSum
 public import TopologyByExample.Theorems.WeakSphere
@@ -1683,6 +1686,10 @@ example (X : Type u) [TopologicalSpace X] [TopologyByExample.CWComplexSpace X] [
 example (X : Type u) [TopologicalSpace X] [TopologyByExample.CWComplexSpace X] (h2 : ∀ s : Set X, ¬ s.Countable → ∃ x, AccPt x (𝓟 s)) :
     TopologicalSpace.SeparableSpace X :=
     TopologyByExample.CWComplexes.cw_countableExtent_separable h2
+-- cw-complex-implies-monotonically-normal: CW-complexes are monotonically normal
+example (X : Type u) [TopologicalSpace X] [TopologyByExample.CWComplexSpace X] :
+    TopologyByExample.MonotonicallyNormalSpace X :=
+    TopologyByExample.CWMonotoneNormal.monotoneNormal
 -- cw-complex-separable-implies-sigma-compact: Separable CW-complexes are σ-compact
 example (X : Type u) [TopologicalSpace X] [TopologyByExample.CWComplexSpace X] [TopologicalSpace.SeparableSpace X] :
     SigmaCompactSpace X :=
@@ -3165,6 +3172,10 @@ example (X Y : Type u) [TopologicalSpace X] [TopologicalSpace Y] :
 example (X Y : Type u) [TopologicalSpace X] [TopologicalSpace Y] :
     ((DiscreteTopology X) → (TopologyByExample.CountableDenseHomogeneousSpace Y) → (TopologyByExample.CountableDenseHomogeneousSpace (X × Y))) ∧ ((TopologyByExample.CountableDenseHomogeneousSpace X) → (DiscreteTopology Y) → (TopologyByExample.CountableDenseHomogeneousSpace (X × Y))) :=
     ⟨fun h1 h2 ↦ by let := h1; let := h2; exact TopologyByExample.PolishSpaces.prod_cdh_of_discrete_cdh, fun h1 h2 ↦ by let := h1; let := h2; exact TopologyByExample.PolishSpaces.prod_cdh_of_cdh_discrete⟩
+-- product-discrete-weakly-infinite-dimensional: Discrete sums of copies of a weakly infinite-dimensional space
+example (X Y : Type u) [TopologicalSpace X] [TopologicalSpace Y] :
+    ((DiscreteTopology X) → (TopologyByExample.WeaklyInfiniteDimensionalSpace Y) → (TopologyByExample.WeaklyInfiniteDimensionalSpace (X × Y))) :=
+    fun h k ↦ by let := h; let := k; exact TopologyByExample.WeaklyInfiniteDimensionalSpace.discrete_prod
 -- product-embeddable-in-real-line-reflects: A nonempty product embeds in the real line only if both factors do
 example (X Y : Type u) [TopologicalSpace X] [TopologicalSpace Y] [Nonempty X] [Nonempty Y] :
     ((TopologyByExample.EmbeddableInRealLine (X × Y)) → (TopologyByExample.EmbeddableInRealLine X)) ∧ ((TopologyByExample.EmbeddableInRealLine (X × Y)) → (TopologyByExample.EmbeddableInRealLine Y)) :=
@@ -4428,9 +4439,16 @@ assert_standard_axioms TopologyByExample.RigidStarTree.homology_split
 example (X : Type u) [TopologicalSpace X] [T25Space X] :
     T2Space X :=
     inferInstance
+-- vector-interval-neighbourhood: An interval factor in a closed neighbourhood of zero
+noncomputable example := @TopologyByExample.RealVectorTopologySpace.interval_neighbourhood
+assert_standard_axioms TopologyByExample.RealVectorTopologySpace.interval_neighbourhood
 -- vector-scalar-displacement: Homeomorphisms by displacement in one direction
 noncomputable example := @TopologyByExample.RealVectorTopologySpace.bump
 assert_standard_axioms TopologyByExample.RealVectorTopologySpace.bump
+-- weak-hausdorff-implies-k2-hausdorff: Weak Hausdorff spaces are $k_2$-Hausdorff
+example (X : Type u) [TopologicalSpace X] [TopologyByExample.WeakHausdorffSpace X] :
+    TopologyByExample.CompactTests.KTwoHausdorff X :=
+    TopologyByExample.EvaluationGlue.k_two
 -- weak-hausdorff-implies-t1: Weak Hausdorff spaces are T₁
 example (X : Type u) [TopologicalSpace X] [TopologyByExample.WeakHausdorffSpace X] :
     T1Space X :=
@@ -6089,19 +6107,19 @@ example (X : Type u) [TopologicalSpace X] [Subsingleton X] :
 example (X : Type u) [TopologicalSpace X] [Subsingleton X] :
     TopologyByExample.CollectionwiseNormalSpace X := by
   have s1 : TopologyByExample.CollectionwiseNormalSpace Empty := by
-    have v_embeddable_in_real_line : TopologyByExample.EmbeddableInRealLine Empty := TopologyByExample.PolishSpaces.embeddableInRealLine_of_isEmpty
-    have i_1 : (TopologyByExample.EmbeddableInRealLine Empty) → TopologyByExample.GeneralizedOrderedSpace Empty := by
+    have v_cw_complex : TopologyByExample.CWComplexSpace Empty := TopologyByExample.empty_cwComplexSpace
+    have i_1 : (TopologyByExample.CWComplexSpace Empty) → TopologyByExample.MonotonicallyNormalSpace Empty := by
       intro h1
-      exact (TopologyByExample.go_of_real_embedding : TopologyByExample.GeneralizedOrderedSpace Empty)
-    have v_go_space : TopologyByExample.GeneralizedOrderedSpace Empty := (i_1 v_embeddable_in_real_line)
-    have i_2 : (TopologyByExample.GeneralizedOrderedSpace Empty) → TopologyByExample.StronglyCollectionwiseNormalSpace Empty := by
+      exact (TopologyByExample.CWMonotoneNormal.monotoneNormal : TopologyByExample.MonotonicallyNormalSpace Empty)
+    have v_monotonically_normal : TopologyByExample.MonotonicallyNormalSpace Empty := (i_1 v_cw_complex)
+    have i_2 : (TopologyByExample.MonotonicallyNormalSpace Empty) → TopologyByExample.HereditarilyCollectionwiseNormalSpace Empty := by
       intro h1
-      exact (TopologyByExample.OrderedShrinking.stronglyCollectionwiseNormal : TopologyByExample.StronglyCollectionwiseNormalSpace Empty)
-    have v_strongly_collectionwise_normal : TopologyByExample.StronglyCollectionwiseNormalSpace Empty := (i_2 v_go_space)
-    have i_3 : (TopologyByExample.StronglyCollectionwiseNormalSpace Empty) → TopologyByExample.CollectionwiseNormalSpace Empty := by
+      exact (TopologyByExample.hereditaryCollectionwise_of_monotoneNormal : TopologyByExample.HereditarilyCollectionwiseNormalSpace Empty)
+    have v_hereditarily_collectionwise_normal : TopologyByExample.HereditarilyCollectionwiseNormalSpace Empty := (i_2 v_monotonically_normal)
+    have i_3 : (TopologyByExample.HereditarilyCollectionwiseNormalSpace Empty) → TopologyByExample.CollectionwiseNormalSpace Empty := by
       intro h1
-      exact (TopologyByExample.collectionwise_of_strongCollectionwise : TopologyByExample.CollectionwiseNormalSpace Empty)
-    have v_collectionwise_normal : TopologyByExample.CollectionwiseNormalSpace Empty := (i_3 v_strongly_collectionwise_normal)
+      exact (TopologyByExample.collectionwise_of_hereditary : TopologyByExample.CollectionwiseNormalSpace Empty)
+    have v_collectionwise_normal : TopologyByExample.CollectionwiseNormalSpace Empty := (i_3 v_hereditarily_collectionwise_normal)
     exact v_collectionwise_normal
   have s2 : TopologyByExample.CollectionwiseNormalSpace Unit := by
     have v_ordinal_space : TopologyByExample.OrdinalTopologySpace Unit := TopologyByExample.point_ordinalTopology
@@ -8414,34 +8432,26 @@ example (X : Type u) [TopologicalSpace X] [Subsingleton X] :
 example (X : Type u) [TopologicalSpace X] [Subsingleton X] :
     TopologyByExample.HereditarilyCollectionwiseNormalSpace X := by
   have s1 : TopologyByExample.HereditarilyCollectionwiseNormalSpace Empty := by
-    have v_embeddable_in_real_line : TopologyByExample.EmbeddableInRealLine Empty := TopologyByExample.PolishSpaces.embeddableInRealLine_of_isEmpty
-    have i_1 : (TopologyByExample.EmbeddableInRealLine Empty) → TopologicalSpace.MetrizableSpace Empty := by
+    have v_cw_complex : TopologyByExample.CWComplexSpace Empty := TopologyByExample.empty_cwComplexSpace
+    have i_1 : (TopologyByExample.CWComplexSpace Empty) → TopologyByExample.MonotonicallyNormalSpace Empty := by
       intro h1
-      exact (TopologyByExample.embeddableInRealLine_metrizable : TopologicalSpace.MetrizableSpace Empty)
-    have v_metrizable : TopologicalSpace.MetrizableSpace Empty := (i_1 v_embeddable_in_real_line)
-    have i_2 : (TopologicalSpace.MetrizableSpace Empty) → TopologyByExample.MonotonicallyNormalSpace Empty := by
-      intro h1
-      exact (TopologyByExample.monotoneNormal_of_metrizable : TopologyByExample.MonotonicallyNormalSpace Empty)
-    have v_monotonically_normal : TopologyByExample.MonotonicallyNormalSpace Empty := (i_2 v_metrizable)
-    have i_3 : (TopologyByExample.MonotonicallyNormalSpace Empty) → TopologyByExample.HereditarilyCollectionwiseNormalSpace Empty := by
+      exact (TopologyByExample.CWMonotoneNormal.monotoneNormal : TopologyByExample.MonotonicallyNormalSpace Empty)
+    have v_monotonically_normal : TopologyByExample.MonotonicallyNormalSpace Empty := (i_1 v_cw_complex)
+    have i_2 : (TopologyByExample.MonotonicallyNormalSpace Empty) → TopologyByExample.HereditarilyCollectionwiseNormalSpace Empty := by
       intro h1
       exact (TopologyByExample.hereditaryCollectionwise_of_monotoneNormal : TopologyByExample.HereditarilyCollectionwiseNormalSpace Empty)
-    have v_hereditarily_collectionwise_normal : TopologyByExample.HereditarilyCollectionwiseNormalSpace Empty := (i_3 v_monotonically_normal)
+    have v_hereditarily_collectionwise_normal : TopologyByExample.HereditarilyCollectionwiseNormalSpace Empty := (i_2 v_monotonically_normal)
     exact v_hereditarily_collectionwise_normal
   have s2 : TopologyByExample.HereditarilyCollectionwiseNormalSpace Unit := by
-    have v_embeddable_in_real_line : TopologyByExample.EmbeddableInRealLine Unit := TopologyByExample.PolishSpaces.embeddableInRealLine_of_subsingleton
-    have i_1 : (TopologyByExample.EmbeddableInRealLine Unit) → TopologicalSpace.MetrizableSpace Unit := by
+    have v_cw_complex : TopologyByExample.CWComplexSpace Unit := TopologyByExample.CWManifolds.unit_cwComplexSpace
+    have i_1 : (TopologyByExample.CWComplexSpace Unit) → TopologyByExample.MonotonicallyNormalSpace Unit := by
       intro h1
-      exact (TopologyByExample.embeddableInRealLine_metrizable : TopologicalSpace.MetrizableSpace Unit)
-    have v_metrizable : TopologicalSpace.MetrizableSpace Unit := (i_1 v_embeddable_in_real_line)
-    have i_2 : (TopologicalSpace.MetrizableSpace Unit) → TopologyByExample.MonotonicallyNormalSpace Unit := by
-      intro h1
-      exact (TopologyByExample.monotoneNormal_of_metrizable : TopologyByExample.MonotonicallyNormalSpace Unit)
-    have v_monotonically_normal : TopologyByExample.MonotonicallyNormalSpace Unit := (i_2 v_metrizable)
-    have i_3 : (TopologyByExample.MonotonicallyNormalSpace Unit) → TopologyByExample.HereditarilyCollectionwiseNormalSpace Unit := by
+      exact (TopologyByExample.CWMonotoneNormal.monotoneNormal : TopologyByExample.MonotonicallyNormalSpace Unit)
+    have v_monotonically_normal : TopologyByExample.MonotonicallyNormalSpace Unit := (i_1 v_cw_complex)
+    have i_2 : (TopologyByExample.MonotonicallyNormalSpace Unit) → TopologyByExample.HereditarilyCollectionwiseNormalSpace Unit := by
       intro h1
       exact (TopologyByExample.hereditaryCollectionwise_of_monotoneNormal : TopologyByExample.HereditarilyCollectionwiseNormalSpace Unit)
-    have v_hereditarily_collectionwise_normal : TopologyByExample.HereditarilyCollectionwiseNormalSpace Unit := (i_3 v_monotonically_normal)
+    have v_hereditarily_collectionwise_normal : TopologyByExample.HereditarilyCollectionwiseNormalSpace Unit := (i_2 v_monotonically_normal)
     exact v_hereditarily_collectionwise_normal
   rcases TopologyByExample.nonempty_homeomorph_empty_or_unit_of_subsingleton (X := X) with h | h
   · exact (TopologyByExample.Homeomorph.hereditaryCollectionwise_iff h.some).2 s1
@@ -10238,26 +10248,18 @@ example (X : Type u) [TopologicalSpace X] [Subsingleton X] :
 example (X : Type u) [TopologicalSpace X] [Subsingleton X] :
     TopologyByExample.MonotonicallyNormalSpace X := by
   have s1 : TopologyByExample.MonotonicallyNormalSpace Empty := by
-    have v_embeddable_in_real_line : TopologyByExample.EmbeddableInRealLine Empty := TopologyByExample.PolishSpaces.embeddableInRealLine_of_isEmpty
-    have i_1 : (TopologyByExample.EmbeddableInRealLine Empty) → TopologicalSpace.MetrizableSpace Empty := by
+    have v_cw_complex : TopologyByExample.CWComplexSpace Empty := TopologyByExample.empty_cwComplexSpace
+    have i_1 : (TopologyByExample.CWComplexSpace Empty) → TopologyByExample.MonotonicallyNormalSpace Empty := by
       intro h1
-      exact (TopologyByExample.embeddableInRealLine_metrizable : TopologicalSpace.MetrizableSpace Empty)
-    have v_metrizable : TopologicalSpace.MetrizableSpace Empty := (i_1 v_embeddable_in_real_line)
-    have i_2 : (TopologicalSpace.MetrizableSpace Empty) → TopologyByExample.MonotonicallyNormalSpace Empty := by
-      intro h1
-      exact (TopologyByExample.monotoneNormal_of_metrizable : TopologyByExample.MonotonicallyNormalSpace Empty)
-    have v_monotonically_normal : TopologyByExample.MonotonicallyNormalSpace Empty := (i_2 v_metrizable)
+      exact (TopologyByExample.CWMonotoneNormal.monotoneNormal : TopologyByExample.MonotonicallyNormalSpace Empty)
+    have v_monotonically_normal : TopologyByExample.MonotonicallyNormalSpace Empty := (i_1 v_cw_complex)
     exact v_monotonically_normal
   have s2 : TopologyByExample.MonotonicallyNormalSpace Unit := by
-    have v_embeddable_in_real_line : TopologyByExample.EmbeddableInRealLine Unit := TopologyByExample.PolishSpaces.embeddableInRealLine_of_subsingleton
-    have i_1 : (TopologyByExample.EmbeddableInRealLine Unit) → TopologicalSpace.MetrizableSpace Unit := by
+    have v_cw_complex : TopologyByExample.CWComplexSpace Unit := TopologyByExample.CWManifolds.unit_cwComplexSpace
+    have i_1 : (TopologyByExample.CWComplexSpace Unit) → TopologyByExample.MonotonicallyNormalSpace Unit := by
       intro h1
-      exact (TopologyByExample.embeddableInRealLine_metrizable : TopologicalSpace.MetrizableSpace Unit)
-    have v_metrizable : TopologicalSpace.MetrizableSpace Unit := (i_1 v_embeddable_in_real_line)
-    have i_2 : (TopologicalSpace.MetrizableSpace Unit) → TopologyByExample.MonotonicallyNormalSpace Unit := by
-      intro h1
-      exact (TopologyByExample.monotoneNormal_of_metrizable : TopologyByExample.MonotonicallyNormalSpace Unit)
-    have v_monotonically_normal : TopologyByExample.MonotonicallyNormalSpace Unit := (i_2 v_metrizable)
+      exact (TopologyByExample.CWMonotoneNormal.monotoneNormal : TopologyByExample.MonotonicallyNormalSpace Unit)
+    have v_monotonically_normal : TopologyByExample.MonotonicallyNormalSpace Unit := (i_1 v_cw_complex)
     exact v_monotonically_normal
   rcases TopologyByExample.nonempty_homeomorph_empty_or_unit_of_subsingleton (X := X) with h | h
   · exact (TopologyByExample.Homeomorph.monotoneNormal_iff h.some).2 s1
@@ -13915,26 +13917,18 @@ example (X : Type u) [TopologicalSpace X] [Subsingleton X] :
 example (X : Type u) [TopologicalSpace X] [Subsingleton X] :
     TopologyByExample.WeaklyInfiniteDimensionalSpace X := by
   have s1 : TopologyByExample.WeaklyInfiniteDimensionalSpace Empty := by
-    have v_embeddable_in_real_line : TopologyByExample.EmbeddableInRealLine Empty := TopologyByExample.PolishSpaces.embeddableInRealLine_of_isEmpty
-    have i_1 : (TopologyByExample.EmbeddableInRealLine Empty) → TopologyByExample.GeneralizedOrderedSpace Empty := by
+    have v_cw_complex : TopologyByExample.CWComplexSpace Empty := TopologyByExample.empty_cwComplexSpace
+    have i_1 : (TopologyByExample.CWComplexSpace Empty) → TopologyByExample.WeaklyInfiniteDimensionalSpace Empty := by
       intro h1
-      exact (TopologyByExample.go_of_real_embedding : TopologyByExample.GeneralizedOrderedSpace Empty)
-    have v_go_space : TopologyByExample.GeneralizedOrderedSpace Empty := (i_1 v_embeddable_in_real_line)
-    have i_2 : (TopologyByExample.GeneralizedOrderedSpace Empty) → TopologyByExample.WeaklyInfiniteDimensionalSpace Empty := by
-      intro h1
-      exact (TopologyByExample.GeneralizedOrderedSpace.weaklyInfiniteDimensional : TopologyByExample.WeaklyInfiniteDimensionalSpace Empty)
-    have v_weakly_infinite_dimensional : TopologyByExample.WeaklyInfiniteDimensionalSpace Empty := (i_2 v_go_space)
+      exact (TopologyByExample.CWComplexes.weaklyInfiniteDimensional : TopologyByExample.WeaklyInfiniteDimensionalSpace Empty)
+    have v_weakly_infinite_dimensional : TopologyByExample.WeaklyInfiniteDimensionalSpace Empty := (i_1 v_cw_complex)
     exact v_weakly_infinite_dimensional
   have s2 : TopologyByExample.WeaklyInfiniteDimensionalSpace Unit := by
-    have v_embeddable_in_real_line : TopologyByExample.EmbeddableInRealLine Unit := TopologyByExample.PolishSpaces.embeddableInRealLine_of_subsingleton
-    have i_1 : (TopologyByExample.EmbeddableInRealLine Unit) → TopologyByExample.GeneralizedOrderedSpace Unit := by
+    have v_cw_complex : TopologyByExample.CWComplexSpace Unit := TopologyByExample.CWManifolds.unit_cwComplexSpace
+    have i_1 : (TopologyByExample.CWComplexSpace Unit) → TopologyByExample.WeaklyInfiniteDimensionalSpace Unit := by
       intro h1
-      exact (TopologyByExample.go_of_real_embedding : TopologyByExample.GeneralizedOrderedSpace Unit)
-    have v_go_space : TopologyByExample.GeneralizedOrderedSpace Unit := (i_1 v_embeddable_in_real_line)
-    have i_2 : (TopologyByExample.GeneralizedOrderedSpace Unit) → TopologyByExample.WeaklyInfiniteDimensionalSpace Unit := by
-      intro h1
-      exact (TopologyByExample.GeneralizedOrderedSpace.weaklyInfiniteDimensional : TopologyByExample.WeaklyInfiniteDimensionalSpace Unit)
-    have v_weakly_infinite_dimensional : TopologyByExample.WeaklyInfiniteDimensionalSpace Unit := (i_2 v_go_space)
+      exact (TopologyByExample.CWComplexes.weaklyInfiniteDimensional : TopologyByExample.WeaklyInfiniteDimensionalSpace Unit)
+    have v_weakly_infinite_dimensional : TopologyByExample.WeaklyInfiniteDimensionalSpace Unit := (i_1 v_cw_complex)
     exact v_weakly_infinite_dimensional
   rcases TopologyByExample.nonempty_homeomorph_empty_or_unit_of_subsingleton (X := X) with h | h
   · exact (TopologyByExample.Homeomorph.weaklyInfiniteDimensionalSpace_iff h.some).2 s1
@@ -22346,15 +22340,18 @@ example (X : Type u) [TopologicalSpace X] [Nontrivial X] (h2 : ¬(3 ≤ Cardinal
 example (X : Type u) [TopologicalSpace X] [Nontrivial X] (h2 : ¬(3 ≤ Cardinal.mk X)) :
     TopologyByExample.WeaklyInfiniteDimensionalSpace X := by
   have s1 : TopologyByExample.WeaklyInfiniteDimensionalSpace Bool := by
-    have v_embeddable_in_real_line : TopologyByExample.EmbeddableInRealLine Bool := TopologyByExample.PolishSpaces.bool_embeddableInRealLine
-    have i_1 : (TopologyByExample.EmbeddableInRealLine Bool) → TopologyByExample.GeneralizedOrderedSpace Bool := by
+    have v_discrete : DiscreteTopology Bool := by
+      exact (by
+        let X := Bool
+        exact (inferInstance))
+    have i_1 : (DiscreteTopology Bool) → TopologyByExample.CWComplexSpace Bool := by
       intro h1
-      exact (TopologyByExample.go_of_real_embedding : TopologyByExample.GeneralizedOrderedSpace Bool)
-    have v_go_space : TopologyByExample.GeneralizedOrderedSpace Bool := (i_1 v_embeddable_in_real_line)
-    have i_2 : (TopologyByExample.GeneralizedOrderedSpace Bool) → TopologyByExample.WeaklyInfiniteDimensionalSpace Bool := by
+      exact (TopologyByExample.CWComplexes.discrete_cwComplexSpace : TopologyByExample.CWComplexSpace Bool)
+    have v_cw_complex : TopologyByExample.CWComplexSpace Bool := (i_1 v_discrete)
+    have i_2 : (TopologyByExample.CWComplexSpace Bool) → TopologyByExample.WeaklyInfiniteDimensionalSpace Bool := by
       intro h1
-      exact (TopologyByExample.GeneralizedOrderedSpace.weaklyInfiniteDimensional : TopologyByExample.WeaklyInfiniteDimensionalSpace Bool)
-    have v_weakly_infinite_dimensional : TopologyByExample.WeaklyInfiniteDimensionalSpace Bool := (i_2 v_go_space)
+      exact (TopologyByExample.CWComplexes.weaklyInfiniteDimensional : TopologyByExample.WeaklyInfiniteDimensionalSpace Bool)
+    have v_weakly_infinite_dimensional : TopologyByExample.WeaklyInfiniteDimensionalSpace Bool := (i_2 v_cw_complex)
     exact v_weakly_infinite_dimensional
   have s2 : TopologyByExample.WeaklyInfiniteDimensionalSpace TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete := by
     have v_indiscrete : IndiscreteTopology TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete := inferInstance

@@ -57,7 +57,9 @@ open PolishSpaces
 
 private theorem compact_layer [T2Space X] [cw : Topology.CWComplex (univ : Set X)]
     (n : ℕ) (K : Set (Fin n → ℝ)) (hk : IsCompact K) (hs : K ⊆ Metric.ball 0 1) :
-    CountableDimensionalSpace (⋃ i : cw.cell n, cw.map n i '' K) := by
+    IsClosed (⋃ i : cw.cell n, cw.map n i '' K) ∧
+      ∃ _ : TopologicalSpace (cw.cell n), DiscreteTopology (cw.cell n) ∧
+        Nonempty ((cw.cell n × K) ≃ₜ (⋃ i : cw.cell n, cw.map n i '' K)) := by
   let : TopologicalSpace (cw.cell n) := ⊥
   have : DiscreteTopology (cw.cell n) := ⟨rfl⟩
   let f : cw.cell n × K → X := fun p ↦ cw.map n p.1 p.2
@@ -116,25 +118,22 @@ private theorem compact_layer [T2Space X] [cw : Topology.CWComplex (univ : Set X
     rintro ⟨⟨i, y⟩, rfl⟩
     exact mem_iUnion.mpr ⟨i, mem_image_of_mem _ y.property⟩
   rw [hr]
-  have : EuclideanEmbeddable K := ⟨Fin n, inferInstance, _, IsEmbedding.subtypeVal⟩
-  have : CountableDimensionalSpace K := EuclideanEmbeddable.countableDimensional
-  have : CountableDimensionalSpace (cw.cell n) := zeroDimensional_countableDimensional
-  exact (Homeomorph.countableDimensionalSpace_iff he.isEmbedding.toHomeomorph).mp
-    prod_countableDimensional
+  exact ⟨he.isClosed_range, inferInstance, inferInstance, ⟨he.isEmbedding.toHomeomorph⟩⟩
 
-/-- Compact exhaustions in all dimensions give countably many countable-dimensional
-subspaces covering a CW-complex. -/
-theorem countableDimensional [h : CWComplexSpace X] : CountableDimensionalSpace X := by
-  have : T2Space X := h.t2
-  obtain ⟨cw⟩ := h.cw
-  let : Topology.CWComplex (univ : Set X) := cw
+/-- A CW-complex is a countable union of closed subspaces, each a discrete
+sum of copies of a compact Euclidean subspace. -/
+theorem closed_layer_cover [T2Space X] [cw : Topology.CWComplex (univ : Set X)] :
+    ∃ D : ℕ → Set X, univ ⊆ ⋃ k, D k ∧ ∀ k, IsClosed (D k) ∧
+      ∃ (n : ℕ) (K : Set (Fin n → ℝ)), IsCompact K ∧
+        ∃ _ : TopologicalSpace (cw.cell n), DiscreteTopology (cw.cell n) ∧
+          Nonempty ((cw.cell n × K) ≃ₜ D k) := by
   have aux (n : ℕ) : IsSigmaCompact (Metric.ball (0 : Fin n → ℝ) 1) := by
     have : LocallyCompactSpace (Metric.ball (0 : Fin n → ℝ) 1) :=
       Metric.isOpen_ball.isOpenEmbedding_subtypeVal.locallyCompactSpace
     exact isSigmaCompact_iff_sigmaCompactSpace.mpr inferInstance
   choose K hk he using aux
   let L (p : ℕ × ℕ) := ⋃ i : cw.cell p.1, cw.map p.1 i '' K p.1 p.2
-  apply CountableDimensionalSpace.of_cover (fun k ↦ L (Nat.unpair k))
+  refine ⟨fun k ↦ L (Nat.unpair k), ?_, ?_⟩
   · intro x _
     have hcov := Topology.CWComplex.iUnion_openCell_eq_complex (C := (univ : Set X))
     obtain ⟨n, i, y, hy, rfl⟩ := mem_iUnion₂.mp (hcov.symm ▸ mem_univ x)
@@ -143,7 +142,25 @@ theorem countableDimensional [h : CWComplexSpace X] : CountableDimensionalSpace 
     rw [Nat.unpair_pair]
     exact mem_iUnion.mpr ⟨i, mem_image_of_mem _ hk⟩
   intro k
-  exact compact_layer _ _ (hk _ _) ((subset_iUnion _ _).trans (he _).subset)
+  let p := Nat.unpair k
+  obtain ⟨hc, he'⟩ := compact_layer (X := X) p.1 (K p.1 p.2) (hk _ _)
+    ((subset_iUnion _ _).trans (he _).subset)
+  exact ⟨hc, p.1, K p.1 p.2, hk _ _, he'⟩
+
+/-- Compact exhaustions in all dimensions give countably many countable-dimensional
+subspaces covering a CW-complex. -/
+theorem countableDimensional [h : CWComplexSpace X] : CountableDimensionalSpace X := by
+  have : T2Space X := h.t2
+  obtain ⟨cw⟩ := h.cw
+  let : Topology.CWComplex (univ : Set X) := cw
+  obtain ⟨D, hd, he⟩ := closed_layer_cover (X := X)
+  apply CountableDimensionalSpace.of_cover D hd
+  intro k
+  obtain ⟨_, n, K, _, t, ht, ⟨e⟩⟩ := he k
+  have : EuclideanEmbeddable K := ⟨Fin n, inferInstance, _, IsEmbedding.subtypeVal⟩
+  have : CountableDimensionalSpace K := EuclideanEmbeddable.countableDimensional
+  have : CountableDimensionalSpace (cw.cell n) := zeroDimensional_countableDimensional
+  exact (Homeomorph.countableDimensionalSpace_iff e).mp prod_countableDimensional
 
 end CWComplexes
 

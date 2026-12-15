@@ -629,6 +629,7 @@ public import TopologyByExample.Spaces.ErdosSpace
 public import TopologyByExample.Spaces.ErdosStars
 public import TopologyByExample.Spaces.EverywhereDoubledLine
 public import TopologyByExample.Spaces.EulerComponents
+public import TopologyByExample.Spaces.EvaluationGlue
 public import TopologyByExample.Spaces.ExtensionCardinality
 public import TopologyByExample.Spaces.FanCardinality
 public import TopologyByExample.Spaces.FanTree
@@ -818,6 +819,7 @@ public import TopologyByExample.Spaces.LongSpaceCardinalities
 public import TopologyByExample.Spaces.LowerOrdinal
 public import TopologyByExample.Spaces.LowerToronto
 public import TopologyByExample.Spaces.LuzinDeletion
+public import TopologyByExample.Spaces.LuzinLevels
 public import TopologyByExample.Spaces.MADPsiSpace
 public import TopologyByExample.Spaces.ManyChainsTop
 public import TopologyByExample.Spaces.ManyLines
@@ -1289,6 +1291,7 @@ public import TopologyByExample.Theorems.CWLefschetz
 public import TopologyByExample.Theorems.CWLocalContraction
 public import TopologyByExample.Theorems.CWLocalCycles
 public import TopologyByExample.Theorems.CWLocalFilling
+public import TopologyByExample.Theorems.CWMonotoneNormal
 public import TopologyByExample.Theorems.CWNormal
 public import TopologyByExample.Theorems.CWOpenContraction
 public import TopologyByExample.Theorems.CWOrderedChains
@@ -1321,6 +1324,7 @@ public import TopologyByExample.Theorems.CWTorus
 public import TopologyByExample.Theorems.CWTorusEquiv
 public import TopologyByExample.Theorems.CWTupleChains
 public import TopologyByExample.Theorems.CWTwinCells
+public import TopologyByExample.Theorems.CWWeakDimension
 public import TopologyByExample.Theorems.CWWhiteheadContractible
 public import TopologyByExample.Theorems.CantorBendixsonRank
 public import TopologyByExample.Theorems.CantorDoubleLimits
@@ -2416,6 +2420,7 @@ public import TopologyByExample.Theorems.UniqueTranslations
 public import TopologyByExample.Theorems.UniversalDendriteNonRigid
 public import TopologyByExample.Theorems.UpperMetacompactness
 public import TopologyByExample.Theorems.UpperPlaneMetacompactExamples
+public import TopologyByExample.Theorems.VectorDowker
 public import TopologyByExample.Theorems.VectorOrbits
 public import TopologyByExample.Theorems.VidnyanszkyCoanalyticInduction
 public import TopologyByExample.Theorems.WGroupEmbeddings

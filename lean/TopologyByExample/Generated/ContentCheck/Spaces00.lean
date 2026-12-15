@@ -76,6 +76,7 @@ public import TopologyByExample.Spaces.EllentuckAlmostDisjoint
 public import TopologyByExample.Spaces.EllentuckBaire
 public import TopologyByExample.Spaces.EllentuckCompactness
 public import TopologyByExample.Spaces.EllentuckNormality
+public import TopologyByExample.Spaces.EvaluationGlue
 public import TopologyByExample.Spaces.FixedPointPseudocircle
 public import TopologyByExample.Spaces.ForwardGrid
 public import TopologyByExample.Spaces.FragaRodriguesWallace
@@ -1368,6 +1369,20 @@ noncomputable example := @TopologyByExample.VanDouwenOmega.not_countablyMetacomp
 assert_standard_axioms TopologyByExample.VanDouwenOmega.not_countablyMetacompactSpace
 -- Condition nonempty of ellentuck-topology
 example : Nonempty TopologyByExample.Ellentuck :=
+    inferInstance
+-- evaluation-power
+noncomputable example : TopologicalSpace TopologyByExample.EvaluationGlue.Ambient := inferInstance
+-- evaluation-power: compact = true
+example : CompactSpace TopologyByExample.EvaluationGlue.Ambient :=
+    inferInstance
+-- evaluation-power: weak-hausdorff = true
+example : TopologyByExample.WeakHausdorffSpace TopologyByExample.EvaluationGlue.Ambient :=
+    TopologyByExample.EvaluationGlue.ambient_weak
+-- Condition nonempty of evaluation-power
+example : Nonempty TopologyByExample.EvaluationGlue.Ambient :=
+    inferInstance
+-- Condition nontrivial of evaluation-power
+example : Nontrivial TopologyByExample.EvaluationGlue.Ambient :=
     inferInstance
 -- fedorchuk-compactum
 noncomputable example (required_pos_diamond : TopologyByExample.OrdinalCombinatorics.Diamond) : TopologicalSpace (TopologyByExample.Fedorchuk.Space required_pos_diamond) := inferInstance
