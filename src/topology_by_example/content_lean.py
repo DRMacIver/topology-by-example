@@ -511,14 +511,30 @@ class _ValueProver:
     def lit(self, prop: str, value: bool) -> str:
         return _lit(self.c, prop, value, self.ty)
 
+    def family_term(self, key: str) -> str:
+        """Specialise a family proof to this member, keeping local binders scoped."""
+        from .conditional_lean import ConditionalProof
+
+        proof = ConditionalProof(self.c, (), initial_lines=[])
+        term = proof.family(self.sid, key)
+        body = "\n".join([*proof.lines, f"exact {term}"])
+        return "by\n" + "\n".join("  " + line for line in body.splitlines())
+
     def condition(self, cid: str) -> str:
         sc = self.sp.conditions.get(cid)
-        if sc is None or sc.status != "lean":
-            raise ValueError(f"{self.sid}: the side condition {cid} is not recorded with a Lean proof")
         name = f"c_{_ident(cid)}"
         if name not in self.done.values():
             e = _substitute_x(self.c.conditions[cid].lean, self.ty)
-            self.lines.append(f"have {name} : {e} := {_proof(sc.lean, sc.lean_proof)}")
+            if sc and sc.status == "lean":
+                term = _proof(sc.lean, sc.lean_proof)
+            else:
+                from .content import applicable_family_values
+                values = applicable_family_values(self.c, self.sid) if self.sp.family else ()
+                fv = next((v for v in values if v.condition == cid and v.status == "lean"), None)
+                if fv is None:
+                    raise ValueError(f"{self.sid}: no Lean proof of side condition {cid}")
+                term = self.family_term(fv.key)
+            self.lines.extend(f"have {name} : {e} := {term}".splitlines())
             self.done["?" + cid] = name
         return name
 
@@ -529,13 +545,14 @@ class _ValueProver:
         d = self.row.derivations[prop]
         name = f"v_{_ident(prop)}"
         if d.asserted:
-            if d.family is not None:
-                raise ValueError(f"{self.sid}/{prop}: taken from the family value {d.family}; a characterisation "
-                                 "listing a member of a family is not supported yet")
-            v = self.sp.values[prop]
-            if v.status != "lean":
+            if d.status != "lean":
                 raise ValueError(f"{self.sid}/{prop}: not Lean-verified")
-            self.lines.append(f"have {name} : {self.lit(prop, d.value)} := {_proof(v.lean, v.lean_proof)}")
+            if d.family is not None:
+                term = self.family_term(d.family)
+            else:
+                v = self.sp.values[prop]
+                term = _proof(v.lean, v.lean_proof)
+            self.lines.extend(f"have {name} : {self.lit(prop, d.value)} := {term}".splitlines())
             self.done[prop] = name
             return name
         t = self.c.theorems[d.theorem]

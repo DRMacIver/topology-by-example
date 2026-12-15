@@ -739,8 +739,9 @@ gives only the values that remain (see "Reasons").
 The generated `ContentCheck.lean` proves each Lean-verified induced clause from the characterisation,
 the invariance lemma and the listed spaces' values, each proved by compiling its derivation (asserted
 values by their declarations, then each implication step stated at the space's type and applied
-directly or by contraposition; a value given by a transfer theorem is not supported, so a listed
-space should be a base space). So the composition itself is checked, not only its parts.
+directly or by contraposition). A family value is specialised using the listed space's explicit
+membership witness and the required side conditions. A value given by a transfer theorem is
+unsupported, so use base spaces in the list. Lean checks the resulting composition.
 
 The validator checks that the list is **sharp**: every listed space satisfies the hypotheses and has
 the conditions established (from its row derived without characterisations); otherwise the list names
