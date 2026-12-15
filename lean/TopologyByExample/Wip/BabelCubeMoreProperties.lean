@@ -17,6 +17,27 @@ public import Mathlib.Analysis.Real.Cardinality
 
 Further values of `TopologyByExample.BabelCube` and `TopologyByExample.ConnectedBabelCube`.
 
+## The values
+
+* both are coherent (`coherentSpace`) and Baire, hence of the second category in themselves
+  (`baireSpace`, `not_isMeagre_univ`): general facts about products of finite spaces;
+* neither is semiregular nor extremally disconnected (`not_semiregularSpace`,
+  `not_extremallyDisconnected`): the pseudocircle is a factor;
+* neither has a countable dispersion set (`not_hasCountableDispersionSet`): the indiscrete
+  two-point space is a factor and the products are uncountable;
+* the connected cube is arc connected and locally arc connected (`arcConnectedSpace`,
+  `locallyArcConnectedSpace`): infinitely many factors are indiscrete, and an injective map of
+  the interval into their product is continuous.
+
+## Results
+
+* `BabelCube.coherentSpace_pi`, `BabelCube.baireSpace_pi`: every product of finite spaces is
+  coherent and Baire;
+* `BabelCube.not_semiregularSpace_pi`, `BabelCube.not_extremallyDisconnected_pi`,
+  `BabelCube.not_hasCountableDispersionSet_pi`: obstructions coming from one factor;
+* `BabelCube.arcConnectedSpace_pi`, `BabelCube.locallyArcConnectedSpace_pi`: products of path
+  connected spaces with enough indiscrete factors are (locally) arc connected.
+
 This file was written by Claude (Anthropic's AI model) working under the direction of
 David R. MacIver, who reviews it and is responsible for it.
 -/
@@ -310,7 +331,8 @@ are indiscrete and their product has at least the cardinality of the continuum: 
 in the other coordinates, and an injective map of the interval in the coordinates of `R`, which
 is continuous because those factors are indiscrete. -/
 theorem arcConnectedSpace_pi [∀ i, PathConnectedSpace (Z i)] (R : Set ι)
-    (hR : ∀ i ∈ R, IndiscreteTopology (Z i)) (hc : Cardinal.continuum ≤ Cardinal.mk (∀ i : R, Z i)) :
+    (hR : ∀ i ∈ R, IndiscreteTopology (Z i))
+    (hc : Cardinal.continuum ≤ Cardinal.mk (∀ i : R, Z i)) :
     ArcConnectedSpace (∀ i, Z i) := by
   classical
   refine ⟨fun x y hxy ↦ ?_⟩
@@ -487,7 +509,8 @@ theorem not_hasCountableDispersionSet : ¬HasCountableDispersionSet BabelCube :=
   obtain ⟨j, ⟨e⟩⟩ := exists_homeomorph (Indiscrete 1)
   exact not_hasCountableDispersionSet_pi (Z := Factor) j
     (a := e (show Indiscrete 1 from (0 : Fin 2))) (b := e (show Indiscrete 1 from (1 : Fin 2)))
-    (fun h ↦ absurd (e.injective h) (by change (0 : Fin 2) ≠ 1; decide)) ((inseparable_indiscrete _ _).map e.continuous)
+    (fun h ↦ absurd (e.injective h) (by change (0 : Fin 2) ≠ 1; decide))
+    ((inseparable_indiscrete _ _).map e.continuous)
     not_countable
 
 /-- The Babel cube is a Baire space. -/
@@ -534,7 +557,8 @@ theorem not_hasCountableDispersionSet : ¬HasCountableDispersionSet ConnectedBab
   exact not_hasCountableDispersionSet_pi (Z := fun i : ConnectedIndex ↦ Factor i.val)
     ⟨j, connectedSpace_of_homeomorph e⟩
     (a := e (show Indiscrete 1 from (0 : Fin 2))) (b := e (show Indiscrete 1 from (1 : Fin 2)))
-    (fun h ↦ absurd (e.injective h) (by change (0 : Fin 2) ≠ 1; decide)) ((inseparable_indiscrete _ _).map e.continuous)
+    (fun h ↦ absurd (e.injective h) (by change (0 : Fin 2) ≠ 1; decide))
+    ((inseparable_indiscrete _ _).map e.continuous)
     not_countable
 
 /-- The connected Babel cube is a Baire space. -/
@@ -551,9 +575,8 @@ theorem coherentSpace : CoherentSpace ConnectedBabelCube :=
 
 /-- Infinitely many factors of the connected Babel cube are indiscrete with at least two
 points. -/
-theorem infinite_indiscrete :
-    {i : ConnectedIndex | IndiscreteTopology (Factor i.val) ∧ 2 ≤ Nat.card (Factor i.val)}.Infinite
-    := by
+theorem infinite_indiscrete : {i : ConnectedIndex |
+    IndiscreteTopology (Factor i.val) ∧ 2 ≤ Nat.card (Factor i.val)}.Infinite := by
   have hinf := infinite_of_card (Y := fun n ↦ Indiscrete (n + 1)) (fun m n hmn ↦ by
     have h : Nat.card (Indiscrete (m + 1)) = Nat.card (Indiscrete (n + 1)) := hmn
     rw [card_indiscrete, card_indiscrete] at h
