@@ -11,6 +11,8 @@ public import Mathlib.Data.Finsupp.Pointwise
 public import Mathlib.Topology.Algebra.Group.Basic
 public import TopologyByExample.Theorems.CWComplexExclusions
 public import TopologyByExample.Theorems.HomeomorphismGroupProperties
+public import Mathlib.Topology.Baire.Lemmas
+public import TopologyByExample.Theorems.CompactHausdorffProperties
 
 /-!
 # The countable direct sum of real lines `ℝ^∞`
@@ -24,6 +26,9 @@ group fails to be a topological group in the compact-open topology (`¬CompactOp
 In particular, it shows that finite-dimensionality cannot be dropped from the theorem that
 homogeneous finite-dimensional CW-complexes are locally compact, and provides a connected
 CW-complex witness for both `¬FiniteDimensionalSpace` and `¬CompactOpenHomeoGroup`.
+
+It is hereditarily separable, and it is not a Baire space: it is the union of the countably many
+closed subspaces `ℝ^n`, each with empty interior.
 
 This file was written by Gemini (Google's AI model) working under the direction of David R. MacIver,
 who reviews it and is responsible for it.
@@ -1998,6 +2003,91 @@ theorem not_finiteDimensionalSpace : ¬FiniteDimensionalSpace RealDirectSum := b
   have := cwComplexSpace
   have := homogeneousSpace
   exact not_locallyCompactSpace CWComplexes.cw_finiteDimensional_homogeneous_locallyCompact
+
+
+/-- A point lies in the image of `embedN n` exactly when its coordinates from `n` on vanish. -/
+theorem mem_range_embedN_iff {n : ℕ} {x : RealDirectSum} :
+    x ∈ range (embedN n) ↔ ∀ k, n ≤ k → x k = 0 := by
+  constructor
+  · rintro ⟨v, rfl⟩ k hk
+    simp [embedN_apply, show ¬k < n by omega]
+  · intro hx
+    refine ⟨fun i ↦ x i.val, ext fun k ↦ ?_⟩
+    rw [embedN_apply]
+    split_ifs with h
+    · rfl
+    · exact (hx k (by omega)).symm
+
+/-- The finite-dimensional subspaces `range (embedN n)` are closed. -/
+theorem isClosed_range_embedN (n : ℕ) : IsClosed (range (embedN n)) := by
+  have : range (embedN n) = ⋂ k, ⋂ (_ : n ≤ k), (fun x : RealDirectSum ↦ x k) ⁻¹' {0} := by
+    ext x
+    rw [mem_range_embedN_iff]
+    simp
+  rw [this]
+  exact isClosed_iInter fun k ↦ isClosed_iInter fun _ ↦
+    isClosed_singleton.preimage (continuous_eval k)
+
+/-- The finite-dimensional subspaces `range (embedN n)` have empty interior. -/
+theorem interior_range_embedN (n : ℕ) : interior (range (embedN n)) = ∅ := by
+  refine eq_empty_iff_forall_notMem.2 fun x hx ↦ ?_
+  obtain ⟨v, rfl⟩ := interior_subset hx
+  let g : ℝ → RealDirectSum := fun t ↦
+    embedN (n + 1) fun i ↦ if h : (i : ℕ) < n then v ⟨i, h⟩ else t
+  have hg : Continuous g := by
+    refine (continuous_embedN (n + 1)).comp (continuous_pi fun i ↦ ?_)
+    by_cases h : (i : ℕ) < n
+    · simp only [h, ↓reduceDIte]
+      exact continuous_const
+    · simp only [h, ↓reduceDIte]
+      exact continuous_id
+  have hg0 : g 0 = embedN n v := by
+    refine ext fun k ↦ ?_
+    simp only [g, embedN_apply]
+    by_cases hk : k < n
+    · simp [hk, show k < n + 1 by omega]
+    · by_cases hk' : k < n + 1 <;> simp [hk, hk']
+  have hnhds : g ⁻¹' interior (range (embedN n)) ∈ 𝓝 (0 : ℝ) :=
+    hg.continuousAt.preimage_mem_nhds (isOpen_interior.mem_nhds (hg0 ▸ hx))
+  obtain ⟨ε, hε, hball⟩ := Metric.mem_nhds_iff.1 hnhds
+  have ht : ε / 2 ∈ g ⁻¹' interior (range (embedN n)) :=
+    hball (by simpa [abs_of_pos hε] using half_lt_self hε)
+  have hmem := mem_range_embedN_iff.1 (interior_subset ht) n le_rfl
+  have hε0 : ε = 0 := by simpa [g, embedN_apply] using hmem
+  exact hε.ne' hε0
+
+/-- `RealDirectSum` is not a Baire space. -/
+theorem not_baireSpace : ¬BaireSpace RealDirectSum := by
+  intro _
+  have : Nonempty RealDirectSum := nonempty
+  have hcover : ⋃ n, range (embedN n) = univ :=
+    eq_univ_of_forall fun x ↦ mem_iUnion.2 <| (exists_embedN x).elim fun n hn ↦ ⟨n, hn⟩
+  obtain ⟨n, hn⟩ := nonempty_interior_of_iUnion_of_closed isClosed_range_embedN hcover
+  simp [interior_range_embedN] at hn
+
+/-- `RealDirectSum` is hereditarily separable. -/
+theorem hereditarilySeparableSpace : HereditarilySeparableSpace RealDirectSum := by
+  refine ⟨fun S ↦ ?_⟩
+  -- For each `n`, a countable dense subset of the trace of `S` on `ℝ^n`.
+  have hD : ∀ n, ∃ D : Set (Fin n → ℝ), D.Countable ∧ D ⊆ embedN n ⁻¹' S ∧
+      embedN n ⁻¹' S ⊆ closure D := by
+    intro n
+    obtain ⟨D, hDc, hDd⟩ := exists_countable_dense (embedN n ⁻¹' S)
+    refine ⟨(↑) '' D, hDc.image _, by rintro _ ⟨y, -, rfl⟩; exact y.property, ?_⟩
+    exact Subtype.dense_iff.1 hDd
+  choose D hDc hDS hDcl using hD
+  let T : Set RealDirectSum := ⋃ n, embedN n '' D n
+  have hTS : T ⊆ S := iUnion_subset fun n ↦ image_subset_iff.2 (hDS n)
+  have hST : S ⊆ closure T := by
+    intro x hx
+    obtain ⟨n, v, rfl⟩ := exists_embedN x
+    have hv : v ∈ closure (D n) := hDcl n hx
+    exact closure_mono (subset_iUnion (fun n ↦ embedN n '' D n) n)
+      (image_closure_subset_closure_image (continuous_embedN n) (mem_image_of_mem _ hv))
+  refine ⟨⟨(↑) ⁻¹' T, ?_, ?_⟩⟩
+  · exact (countable_iUnion fun n ↦ (hDc n).image _).preimage Subtype.val_injective
+  · rw [Subtype.dense_iff]
+    rwa [Subtype.image_preimage_coe, inter_eq_right.2 hTS]
 
 end RealDirectSum
 
