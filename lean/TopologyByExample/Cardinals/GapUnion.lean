@@ -33,7 +33,7 @@ namespace TopologyByExample.Cardinals
 
 /-- Merge by recursion on a comparison budget so kernel reduction sees
 each step directly. If the budget runs out, keep all remaining keys. -/
-private def mergeKeys : Nat → List Nat → List Nat → List Nat
+def mergeKeys : Nat → List Nat → List Nat → List Nat
   | 0, xs, ys => xs ++ ys
   | _ + 1, [], ys => ys
   | _ + 1, x :: xs, [] => x :: xs
@@ -58,7 +58,7 @@ private theorem mergeKeys_perm (n : Nat) (xs ys : List Nat) :
         · exact List.perm_cons_append_cons y (ih (x :: xs) ys)
 
 /-- Replacing concatenation by repeated merging preserves every occurrence. -/
-private theorem mergeLists_perm (n : Nat) (xss : List (List Nat)) :
+theorem mergeLists_perm (n : Nat) (xss : List (List Nat)) :
     (xss.foldr (mergeKeys n) []).Perm xss.flatten := by
   induction xss with
   | nil => exact List.Perm.refl _
