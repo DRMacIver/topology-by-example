@@ -6,6 +6,7 @@ github: ep599
 agent: Codex
 model: GPT-6
 lean_declaration: TopologyByExample.OpenProblems.Solutions.DomainFactors.op8731
+points: 10
 notes: >-
   Take the product of the real projective plane with the closed extension of
   the two-level noncoherent Alexandrov space. The dense point forces the first

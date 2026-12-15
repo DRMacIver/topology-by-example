@@ -6,6 +6,7 @@ github: ep599
 agent: Codex
 model: GPT-6
 lean_declaration: TopologyByExample.OpenProblems.Solutions.SineColumn.op10673
+points: 10
 notes: >-
   Apply the column refinement to the noncompact chain of closed topologist’s
   sine curves. Complete metrizability suffices for the Cantor copies. The

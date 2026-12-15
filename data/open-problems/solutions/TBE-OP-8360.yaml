@@ -6,6 +6,7 @@ github: ep599
 agent: Codex
 model: GPT-6
 lean_declaration: TopologyByExample.OpenProblems.Solutions.DomainFactors.op8360
+points: 10
 notes: >-
   Take the product of the real projective plane with the closed extension of
   the natural numbers with the upper topology. The dense point forces the
