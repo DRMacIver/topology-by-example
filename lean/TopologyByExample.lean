@@ -30,10 +30,14 @@ public import TopologyByExample.Axioms.PseudoIntersectionAlephOne
 public import TopologyByExample.Axioms.SetTheoryFoundation
 public import TopologyByExample.Axioms.TowerNumber
 public import TopologyByExample.BooleanAlgebra.MinimalExtension
+public import TopologyByExample.Cardinals.Bases
 public import TopologyByExample.Cardinals.Basic
+public import TopologyByExample.Cardinals.Bridges
 public import TopologyByExample.Cardinals.ClassicSix
 public import TopologyByExample.Cardinals.ClassicSixWitnesses
 public import TopologyByExample.Cardinals.CountableExtent
+public import TopologyByExample.Cardinals.CountableSpread
+public import TopologyByExample.Cardinals.Finite
 public import TopologyByExample.Cardinals.GchConsistency
 public import TopologyByExample.Cardinals.Inequalities
 public import TopologyByExample.Cardinals.Operators
@@ -45,6 +49,7 @@ public import TopologyByExample.Cardinals.SpacesGchCore
 public import TopologyByExample.Cardinals.SpacesGchFrontier
 public import TopologyByExample.Cardinals.SpacesGchSuccessors
 public import TopologyByExample.Cardinals.SpacesHigherSuslin
+public import TopologyByExample.Cardinals.Subspaces
 public import TopologyByExample.Core
 public import TopologyByExample.Crosswalk.AssertDecl
 public import TopologyByExample.Crosswalk.MathlibCheck
