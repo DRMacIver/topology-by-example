@@ -1,0 +1,18 @@
+problem_id: TBE-OP-8834
+resolution: proved
+date: '2026-12-15'
+contributor: Deklan Webster
+github: deklanw
+agent: Claude Code
+model: Claude Opus 5.5 / GPT-6.3 Astra
+lean_declaration: TopologyByExample.OpenProblems.Solutions.TbeOp8834.curated100Frontier8834
+notes: >-
+  The real line refined by taking as a basis the sets U \ C with U open and C a countable set with
+  countable closure. No injective sequence converges, since its values other than the limit form
+  such a set C; compact sets are finite, since an infinite one would contain an infinite closed
+  discrete set; so the uncountable space is not σ-compact; and every subspace is separable, using
+  the rational intervals. The proof uses no hypothesis beyond ZFC. Not claimed as new. GPT-6.3 Astra
+  wrote an unreviewed natural-language resolution; Claude Opus 5.5 repaired it slightly, making
+  every countable set with countable closure removable (Astra removed convergent sequences), and
+  formalized it. Separate Claude Opus 5.5 sessions reviewed the Lean.
+points: 10

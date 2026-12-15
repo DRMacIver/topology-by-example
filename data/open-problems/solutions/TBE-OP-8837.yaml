@@ -1,0 +1,20 @@
+problem_id: TBE-OP-8837
+resolution: proved
+date: '2026-12-15'
+contributor: Deklan Webster
+github: deklanw
+agent: Claude Code
+model: Claude Opus 5.5 / GPT-6.3 Astra
+lean_declaration: TopologyByExample.OpenProblems.Solutions.TbeOp8837.curated100Frontier8837
+notes: >-
+  In the product of continuum many copies of ℤ/2, the subgroup of the vectors f such that f or f + 1
+  has countable support. A sequence in it has a subsequence supported, up to adding 1, in one
+  countable set, where a further subsequence converges, so the group is sequentially compact. The
+  vector 1 is in the closure of the finitely supported vectors, but no subset of them converges to 1
+  under any linear order: a countable cofinal subset misses a coordinate, and otherwise countably
+  many thresholds are bounded by an element with infinite support. So the group is not radial. The
+  proof uses no hypothesis beyond ZFC. Not claimed as new. GPT-6.3 Astra wrote an unreviewed
+  natural-language resolution; Claude Opus 5.5 formalized it, following Astra's witness;
+  non-radiality is proved for every linear order. Separate Claude Opus 5.5 sessions reviewed the
+  Lean.
+points: 10

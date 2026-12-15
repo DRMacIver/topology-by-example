@@ -1,0 +1,19 @@
+problem_id: TBE-OP-10979
+resolution: proved
+date: '2026-12-15'
+contributor: Deklan Webster
+github: deklanw
+agent: Claude Code
+model: Claude Opus 5.5 / GPT-6.3 Astra
+lean_declaration: TopologyByExample.OpenProblems.Solutions.TbeOp10979.curated100Frontier10979
+notes: >-
+  The countable subsets of ℝ with an extra point p; a set is open when its part of countable sets is
+  closed under subsets and, if it contains p, it contains all but countably many singletons.
+  Countable intersections of open sets are open, so this is a P-space; the union of countably many
+  countable sets is a point, which gives countable compactness; and a compact set containing a
+  neighbourhood of p would admit a countable cover with no finite subcover, so the space is not
+  weakly locally compact. The proof uses no hypothesis beyond ZFC. Not claimed as new. GPT-6.3 Astra
+  wrote an unreviewed natural-language resolution; Claude Opus 5.5 formalized it, following Astra's
+  witness, with a simplified argument that it is not weakly locally compact. Separate Claude Opus
+  5.5 sessions reviewed the Lean.
+points: 10

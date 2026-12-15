@@ -1,0 +1,20 @@
+problem_id: TBE-OP-10330
+resolution: proved
+date: '2026-12-15'
+contributor: Deklan Webster
+github: deklanw
+agent: Claude Code
+model: Claude Opus 5.5 / GPT-6.3 Astra
+lean_declaration: TopologyByExample.OpenProblems.Solutions.TbeOp10330.curated100Frontier10330
+notes: >-
+  The finite sets of indices in ω₁ + 1; for a countable level α and a point x, C(α, x) is the set of
+  points agreeing with x above α, and the closed sets are the whole space and the finite unions of
+  such classes. Symmetric difference with a fixed finite set is a homeomorphism, so the space is
+  homogeneous; every subset is compact, by well-founded induction on the level, so it is Noetherian;
+  and the points not containing the top index form a set that is sequentially closed, since a
+  sequence involves only countably many indices, but not closed, so the space is not sequential. The
+  proof uses no hypothesis beyond ZFC. Not claimed as new. GPT-6.3 Astra wrote an unreviewed
+  natural-language resolution; Claude Opus 5.5 formalized it, following Astra's witness, proving
+  Noetherianity as compactness of every subset by well-founded induction on the coset level.
+  Separate Claude Opus 5.5 sessions reviewed the Lean.
+points: 10
