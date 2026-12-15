@@ -6,13 +6,14 @@ Authors: Deklan Webster
 module
 
 public import TopologyByExample.OpenProblems.FrontierMined.Curated100Shard06
-public import TopologyByExample.Theorems.UniformConeFixedPoint
+public import TopologyByExample.Theorems.TotallyDisconnectedConeFixedPoint
 
 /-!
 # TBE-OP-9689
 
 TBE-OP-9689: the cone over Bing's Example H has the fixed-point property and is perfectly normal,
-but is not fully normal. The proof uses `TopologyByExample.Theorems.UniformConeFixedPoint`.
+but is not fully normal. The proof uses
+`TopologyByExample.Theorems.TotallyDisconnectedConeFixedPoint`.
 
 This file was written by Claude Opus 5.5 (Anthropic's AI model) working under the direction of
 Deklan Webster.
@@ -24,7 +25,7 @@ open Set Filter Topology
 
 namespace TopologyByExample.OpenProblems.Solutions.TbeOp9689
 
-open TopologyByExample.UniformConeFixedPoint
+open TopologyByExample.TotallyDisconnectedConeFixedPoint
 
 /-- TBE-OP-9689: the cone over Bing's Example H has the fixed-point property and is perfectly
 normal, but is not fully normal. -/

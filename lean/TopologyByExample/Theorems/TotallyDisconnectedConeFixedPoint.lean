@@ -24,7 +24,7 @@ top, so it first vanishes at some positive height `t₀`. Up to `t₀` the image
 its projection to the base is a connected set, hence a single point, namely `b`; so the point at
 height `t₀` on the spine over `b` is fixed.
 
-The declarations are in the namespace `TopologyByExample.UniformConeFixedPoint`.
+The declarations are in the namespace `TopologyByExample.TotallyDisconnectedConeFixedPoint`.
 
 This file was written by Claude Opus 5.5 (Anthropic's AI model) working under the direction of
 Deklan Webster.
@@ -34,7 +34,7 @@ Deklan Webster.
 
 open Set Filter Topology
 
-namespace TopologyByExample.UniformConeFixedPoint
+namespace TopologyByExample.TotallyDisconnectedConeFixedPoint
 
 variable {B : Type*} [TopologicalSpace B]
 
@@ -131,4 +131,4 @@ theorem fixedPointProperty_uniformCone [TotallyDisconnectedSpace B] :
   congr
   exact Subtype.ext hr
 
-end TopologyByExample.UniformConeFixedPoint
+end TopologyByExample.TotallyDisconnectedConeFixedPoint
