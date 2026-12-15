@@ -21,6 +21,8 @@ public import Mathlib.Tactic.DeriveFintype
 
 namespace TopologyByExample.FinitePoset.PresentationModel
 
+open CategoryTheory
+
 universe u
 
 variable {S R : Type u}
@@ -237,18 +239,19 @@ variable {w}
 @[simp] lemma pre_zero (r : R) : pre w r 0 = 1 := by
   simp [pre, ← FreeGroup.one_eq_mk]
 
-lemma pre_succ_mod (r : R) {j : ℕ} (hj : j < (w r).length) :
+lemma pre_succ_mod (r : R) (j : Fin (w r).length) :
     pre w r ((j + 1) % (w r).length) =
       pre w r j * PresentedGroup.mk _ (FreeGroup.mk [(w r)[j]]) := by
   have key : pre w r j * PresentedGroup.mk _ (FreeGroup.mk [(w r)[j]]) = pre w r (j + 1) := by
-    rw [pre, pre, ← map_mul, FreeGroup.mul_mk, List.take_succ, List.getElem?_eq_getElem hj]
+    rw [pre, pre, ← map_mul, FreeGroup.mul_mk, List.take_add_one,
+      List.getElem?_eq_getElem j.isLt]
     rfl
   rw [key]
   rcases Nat.lt_or_ge (j + 1) (w r).length with h | h
   · rw [Nat.mod_eq_of_lt h]
-  · obtain rfl : j + 1 = (w r).length := le_antisymm hj h
-    rw [Nat.mod_self, pre_zero, pre, List.take_length]
-    exact (PresentedGroup.one_of_mem ⟨r, rfl⟩).symm
+  · have e : (j : ℕ) + 1 = (w r).length := le_antisymm j.isLt h
+    rw [e, Nat.mod_self, pre_zero, pre, List.take_length]
+    exact (PresentedGroup.one_of_mem (Set.mem_range_self (f := fun r ↦ FreeGroup.mk (w r)) r)).symm
 
 variable (w) in
 /-- The label of the relation from the cycle point `(j, k)` of `r` to the cone point of `r`. -/
@@ -282,10 +285,309 @@ lemma mu_cond {r : R} {j j' : Fin (w r).length} {k k' : Fin 4}
   · rw [Fin.ext h1]; simp [mu, img]
   · rw [Fin.ext h1]
     simp only [mu, img]
-    rw [pre_succ_mod r j'.isLt, mul_assoc, ← map_mul, ← Bouquet.lab_letter]
+    rw [pre_succ_mod r j', mul_assoc, ← map_mul, ← Bouquet.lab_letter]
   · simp only [mu, img, Bouquet.lab_base, map_one, mul_one]
     rw [← h1]
 
+@[simp] lemma glab_self (u : Pt w) : glab u u = 1 := by
+  cases u <;> simp [glab, toB]
+
+lemma glab_trans {u v z : Pt w} (h₁ : u ≤ v) (h₂ : v ≤ z) : glab u z = glab v z * glab u v := by
+  by_cases hz : ∀ r, z ≠ cone r
+  · have hv := ne_cone_of_le h₂ hz
+    rw [glab_of_ne_cone hz, glab_of_ne_cone hz, glab_of_ne_cone hv, ← map_mul,
+      Bouquet.lab_trans (toB_mono h₁ hv) (toB_mono h₂ hz)]
+  push Not at hz
+  obtain ⟨r, rfl⟩ := hz
+  cases v <;> cases u <;> try first | exact (h₁ : False).elim | exact (h₂ : False).elim
+  case cyc.cyc =>
+    obtain ⟨rfl, h₁⟩ := h₁
+    exact mu_cond h₁
+  all_goals simp [glab]
+
+variable (w) in
+/-- The labels as a functor from the model to the presented group. -/
+def labFunctor : Pt w ⥤ SingleObj (PresentedGroup (rels w)) where
+  obj _ := SingleObj.star _
+  map {u v} _ := glab u v
+  map_id u := (glab_self u).trans (SingleObj.id_as_one (PresentedGroup (rels w)) _).symm
+  map_comp {u v z} f g := by
+    rw [SingleObj.comp_as_mul]
+    exact glab_trans (leOfHom f) (leOfHom g)
+
+@[simp] lemma ofB_le_ofB {x y : Bouquet S} : (ofB x : Pt w) ≤ ofB y ↔ x ≤ y := Iff.rfl
+
+lemma base_le_up (e : Bool) (s : S) : (ofB .base : Pt w) ≤ ofB (.up e s) := trivial
+
+lemma low_le_up (e : Bool) (s : S) : (ofB (.low s) : Pt w) ≤ ofB (.up e s) := rfl
+
+lemma cyc_le_ofB (r : R) (j : Fin (w r).length) (k : Fin 4) :
+    cyc r j k ≤ ofB (img (w r)[j] k) := le_refl (img (w r)[j] k)
+
+lemma cyc_le_cone (r : R) (j : Fin (w r).length) (k : Fin 4) : cyc r j k ≤ cone r := rfl
+
 end Pt
+
+/-! ### Paths in the free groupoid -/
+
+open FreeGroupoid
+
+/-- The arrow of the free groupoid given by a relation of the model. -/
+abbrev arr {u v : Pt w} (h : u ≤ v) : FreeGroupoid.mk u ⟶ FreeGroupoid.mk v := homMk (homOfLE h)
+
+lemma arr_comp {u v z : Pt w} (h₁ : u ≤ v) (h₂ : v ≤ z) :
+    arr h₁ ≫ arr h₂ = arr (h₁.trans h₂) :=
+  ((of _).map_comp _ _).symm
+
+@[simp] lemma arr_refl (u : Pt w) : arr (le_refl u) = 𝟙 _ := (of _).map_id u
+
+/-- The base point of the model. -/
+abbrev bp : Pt w := .ofB .base
+
+/-- The chosen paths from the base point to the points of the bouquet. -/
+def tauB : (x : Bouquet S) → (FreeGroupoid.mk (bp : Pt w) ⟶ FreeGroupoid.mk (Pt.ofB x : Pt w))
+  | .base => 𝟙 _
+  | .up e s => arr (Pt.base_le_up e s)
+  | .low s => arr (Pt.base_le_up true s) ≫ inv (arr (Pt.low_le_up true s))
+
+variable (w) in
+/-- The loop of the generator `s`: once around the `s`-th pseudocircle. -/
+def loop (s : S) : FreeGroupoid.mk (bp : Pt w) ⟶ FreeGroupoid.mk bp :=
+  tauB (.low s) ≫ arr (Pt.low_le_up false s) ≫ inv (arr (Pt.base_le_up false s))
+
+variable (w) in
+/-- The homomorphism from the free group sending each generator to its loop. -/
+def psi0 : FreeGroup S →* (FreeGroupoid.mk (bp : Pt w) ⟶ FreeGroupoid.mk bp) :=
+  FreeGroup.lift (loop w)
+
+lemma psi0_inv_lab {x y : Bouquet S} (h : x ≤ y) :
+    psi0 w (Bouquet.lab x y)⁻¹ = tauB x ≫ arr (Pt.ofB_le_ofB.2 h : (Pt.ofB x : Pt w) ≤ .ofB y) ≫
+      inv (tauB y) := by
+  cases x <;> cases y <;> try exact (h : False).elim
+  case low.low s t => obtain rfl : s = t := h; simp
+  case low.up s e t =>
+    obtain rfl : s = t := h
+    cases e
+    · simp [psi0, loop, tauB]
+    · simp [tauB]
+  case up.up e s e' t =>
+    obtain ⟨rfl, rfl⟩ : e = e' ∧ s = t := h
+    simp
+  all_goals simp [tauB]
+
+
+section Paths
+
+variable (hw : ∀ r, w r ≠ [])
+
+/-- The first index of the (nonempty) word `w r`. -/
+def first (r : R) : Fin (w r).length := ⟨0, List.length_pos_iff.2 (hw r)⟩
+
+/-- The chosen path from the base point to a cycle point. -/
+def tauCyc (r : R) (j : Fin (w r).length) (k : Fin 4) :
+    FreeGroupoid.mk (bp : Pt w) ⟶ FreeGroupoid.mk (.cyc r j k) :=
+  tauB (img (w r)[j] k) ≫ inv (arr (Pt.cyc_le_ofB r j k))
+
+/-- The chosen paths from the base point to the points of the model. -/
+def tau : (u : Pt w) → (FreeGroupoid.mk (bp : Pt w) ⟶ FreeGroupoid.mk u)
+  | .ofB x => tauB x
+  | .cyc r j k => tauCyc r j k
+  | .cone r => tauCyc r (first hw r) 0 ≫ arr (Pt.cyc_le_cone r _ 0)
+
+@[simp] lemma tau_bp : tau hw (bp : Pt w) = 𝟙 _ := rfl
+
+lemma tau_of_ne_cone {u : Pt w} (hu : ∀ r, u ≠ .cone r) :
+    tau hw u = tauB (Pt.toB u) ≫ inv (arr (Pt.le_ofB_toB hu)) := by
+  cases u
+  case ofB x => simp [tau, Pt.toB]
+  case cyc r j k => rfl
+  case cone r => exact (hu r rfl).elim
+
+end Paths
+
+/-- The chosen path from the base point to a point that is not a cone point. -/
+def tauNC (u : Pt w) (hu : ∀ r, u ≠ .cone r) :
+    FreeGroupoid.mk (bp : Pt w) ⟶ FreeGroupoid.mk u :=
+  tauB (Pt.toB u) ≫ inv (arr (Pt.le_ofB_toB hu))
+
+lemma tau_eq_tauNC (hw : ∀ r, w r ≠ []) {u : Pt w} (hu : ∀ r, u ≠ .cone r) :
+    tau hw u = tauNC u hu :=
+  tau_of_ne_cone hw hu
+
+/-- The key identity: away from the cone points, the loop through a relation is the image of
+the inverse of its label. -/
+lemma psi0_inv_lab_eq {u v : Pt w} (h : u ≤ v) (hv : ∀ r, v ≠ .cone r) :
+    psi0 w (Bouquet.lab (Pt.toB u) (Pt.toB v))⁻¹ =
+      tauNC u (Pt.ne_cone_of_le h hv) ≫ arr h ≫ inv (tauNC v hv) := by
+  have hu := Pt.ne_cone_of_le h hv
+  rw [tauNC, tauNC, psi0_inv_lab (Pt.toB_mono h hv)]
+  have e : arr h ≫ arr (Pt.le_ofB_toB hv) =
+      arr (Pt.le_ofB_toB hu) ≫ arr (Pt.ofB_le_ofB.2 (Pt.toB_mono h hv)) := by
+    rw [arr_comp, arr_comp]
+  simp only [Category.assoc, IsIso.inv_comp, IsIso.inv_inv, reassoc_of% e,
+    IsIso.inv_hom_id_assoc]
+
+/-- The chosen path from the base point through a cycle point to the cone point. -/
+def sig (r : R) (j : Fin (w r).length) (k : Fin 4) :
+    FreeGroupoid.mk (bp : Pt w) ⟶ FreeGroupoid.mk (.cone r) :=
+  tauCyc r j k ≫ arr (Pt.cyc_le_cone r j k)
+
+lemma psi0_inv_lab_cyc {r : R} {j j' : Fin (w r).length} {k k' : Fin 4}
+    (h : CycLe (w r).length j k j' k') :
+    psi0 w (Bouquet.lab (img (w r)[j] k) (img (w r)[j'] k'))⁻¹ = sig r j k ≫ inv (sig r j' k') := by
+  have h' : (Pt.cyc r j k : Pt w) ≤ .cyc r j' k' := ⟨rfl, h⟩
+  refine (psi0_inv_lab_eq h' (fun _ ↦ nofun)).trans ?_
+  rw [sig, sig, ← arr_comp h' (Pt.cyc_le_cone r j' k')]
+  simp [tauNC, tauCyc, Pt.toB]
+
+/-- The next index along a cycle. -/
+def next {n : ℕ} (j : Fin n) : Fin n := ⟨(j + 1) % n, Nat.mod_lt _ (j.pos)⟩
+
+lemma eq_of_one_eq_comp_inv {X Y : FreeGroupoid (Pt w)} {f g : X ⟶ Y} (h : 𝟙 X = f ≫ inv g) :
+    f = g := by
+  rw [← Category.comp_id f, ← IsIso.inv_hom_id g, ← Category.assoc, ← h, Category.id_comp]
+
+lemma sig_one (r : R) (j : Fin (w r).length) : sig r j 1 = sig r j 0 := by
+  have e := psi0_inv_lab_cyc (r := r) (j := j) (j' := j) (k := 0) (k' := 1)
+    (Or.inr (Or.inl ⟨rfl, rfl, rfl⟩))
+  simp only [img, Bouquet.lab_base, inv_one, map_one, Groupoid.vertexGroup_one] at e
+  exact (eq_of_one_eq_comp_inv e).symm
+
+lemma sig_three (r : R) (j : Fin (w r).length) : sig r j 3 = sig r (next j) 0 := by
+  have e := psi0_inv_lab_cyc (r := r) (j := next j) (j' := j) (k := 0) (k' := 3)
+    (Or.inr (Or.inr (Or.inr (Or.inr ⟨rfl, rfl, rfl⟩))))
+  simp only [img, Bouquet.lab_base, inv_one, map_one, Groupoid.vertexGroup_one] at e
+  exact (eq_of_one_eq_comp_inv e).symm
+
+lemma psi0_lab_two (r : R) (j : Fin (w r).length) :
+    psi0 w (Bouquet.lab (.low (w r)[j].1) (.up (w r)[j].2 (w r)[j].1)) =
+      sig r j 0 ≫ inv (sig r j 2) := by
+  have e := psi0_inv_lab_cyc (r := r) (j := j) (j' := j) (k := 2) (k' := 1)
+    (Or.inr (Or.inr (Or.inl ⟨rfl, rfl, rfl⟩)))
+  simp only [img] at e
+  rw [← inv_inv (psi0 w _), ← map_inv, e, sig_one]
+  simp [Groupoid.inv_eq_inv]
+
+lemma psi0_lab_two' (r : R) (j : Fin (w r).length) :
+    psi0 w (Bouquet.lab (.low (w r)[j].1) (.up (!(w r)[j].2) (w r)[j].1)) =
+      sig r (next j) 0 ≫ inv (sig r j 2) := by
+  have e := psi0_inv_lab_cyc (r := r) (j := j) (j' := j) (k := 2) (k' := 3)
+    (Or.inr (Or.inr (Or.inr (Or.inl ⟨rfl, rfl, rfl⟩))))
+  simp only [img] at e
+  rw [← inv_inv (psi0 w _), ← map_inv, e, sig_three]
+  simp [Groupoid.inv_eq_inv]
+
+/-- Running once along the stretch of the cycle over one letter gives the loop of the letter. -/
+lemma psi0_letter (r : R) (j : Fin (w r).length) :
+    psi0 w (FreeGroup.mk [(w r)[j]]) = sig r j 0 ≫ inv (sig r (next j) 0) := by
+  have hl := Bouquet.lab_letter (w r)[j]
+  rw [eq_mul_inv_iff_mul_eq.2 hl.symm, map_mul, map_inv, psi0_lab_two, psi0_lab_two']
+  simp [Groupoid.inv_eq_inv]
+
+/-- The index `m mod n` along the cycle of `r`. -/
+def modIdx (r : R) (hr : 0 < (w r).length) (m : ℕ) : Fin (w r).length :=
+  ⟨m % (w r).length, Nat.mod_lt _ hr⟩
+
+/-- Running along the cycle over the first `m` letters gives the loop of their product. -/
+lemma psi0_take (r : R) (hr : 0 < (w r).length) :
+    ∀ m ≤ (w r).length, psi0 w (FreeGroup.mk ((w r).take m)) =
+      sig r (modIdx r hr 0) 0 ≫ inv (sig r (modIdx r hr m) 0)
+  | 0, _ => by simp [← FreeGroup.one_eq_mk]
+  | m + 1, hm => by
+    have hm' : m < (w r).length := hm
+    rw [List.take_add_one, List.getElem?_eq_getElem hm', Option.toList_some, ← FreeGroup.mul_mk,
+      map_mul, psi0_take r hr m hm'.le]
+    have hj : modIdx r hr m = ⟨m, hm'⟩ := Fin.ext (Nat.mod_eq_of_lt hm')
+    have hn : modIdx r hr (m + 1) = next ⟨m, hm'⟩ := rfl
+    rw [hj, hn, show psi0 w (FreeGroup.mk [(w r)[m]]) = _ from psi0_letter r ⟨m, hm'⟩]
+    simp [Groupoid.vertexGroup_mul]
+
+/-- Each relator maps to the trivial loop. -/
+lemma psi0_rel (hw : ∀ r, w r ≠ []) (r : R) : psi0 w (FreeGroup.mk (w r)) = 1 := by
+  have hr := List.length_pos_iff.2 (hw r)
+  have := psi0_take r hr (w r).length le_rfl
+  rw [List.take_length] at this
+  rw [this]
+  have : modIdx r hr (w r).length = modIdx r hr 0 := Fin.ext (by simp [modIdx])
+  simp [this]
+
+
+/-! ### The two homomorphisms -/
+
+section Iso
+
+variable (hw : ∀ r, w r ≠ [])
+
+/-- The homomorphism from the presented group to the vertex group at the base point. -/
+def psi : PresentedGroup (rels w) →* (FreeGroupoid.mk (bp : Pt w) ⟶ FreeGroupoid.mk bp) :=
+  PresentedGroup.toGroup (f := loop w) (by rintro _ ⟨r, rfl⟩; exact psi0_rel hw r)
+
+lemma psi_mk (x : FreeGroup S) : psi hw (PresentedGroup.mk _ x) = psi0 w x := rfl
+
+lemma modIdx_zero (r : R) (hr : 0 < (w r).length) : modIdx r hr 0 = first hw r :=
+  Fin.ext (Nat.zero_mod _)
+
+lemma psi_pre (r : R) (j : Fin (w r).length) :
+    psi hw (pre w r j) = sig r (first hw r) 0 ≫ inv (sig r j 0) := by
+  have hr := List.length_pos_iff.2 (hw r)
+  rw [pre, psi_mk, psi0_take r hr j j.isLt.le, modIdx_zero hw]
+  congr 3
+  exact Fin.ext (Nat.mod_eq_of_lt j.isLt)
+
+lemma psi_mu (r : R) (j : Fin (w r).length) (k : Fin 4) :
+    psi hw (mu w r j k) = sig r (first hw r) 0 ≫ inv (sig r j k) := by
+  match k with
+  | 0 => exact psi_pre hw r j
+  | 1 => rw [sig_one]; exact psi_pre hw r j
+  | 2 =>
+    simp only [mu]
+    rw [map_mul, psi_pre, psi_mk, psi0_lab_two]
+    simp
+  | 3 =>
+    simp only [mu]
+    rw [sig_three]
+    have hr := List.length_pos_iff.2 (hw r)
+    rw [pre, psi_mk, psi0_take r hr _ (Nat.mod_lt _ hr).le, modIdx_zero hw]
+    congr 3
+    exact Fin.ext (Nat.mod_mod _ _)
+
+/-- The second key identity: the loop through any relation is the image of the inverse of its
+label in the presented group. -/
+lemma psi_inv_glab {u v : Pt w} (h : u ≤ v) :
+    psi hw (Pt.glab u v)⁻¹ = tau hw u ≫ arr h ≫ inv (tau hw v) := by
+  by_cases hv : ∀ r, v ≠ .cone r
+  · rw [Pt.glab_of_ne_cone hv, ← map_inv, psi_mk, psi0_inv_lab_eq h hv,
+      tau_eq_tauNC hw hv, tau_eq_tauNC hw (Pt.ne_cone_of_le h hv)]
+  push Not at hv
+  obtain ⟨r, rfl⟩ := hv
+  cases u
+  case ofB => exact (h : False).elim
+  case cone r' =>
+    obtain rfl : r' = r := h
+    simp [Pt.glab]
+  case cyc r' j k =>
+    obtain rfl : r' = r := h
+    change psi hw (mu w r' j k)⁻¹ = _
+    rw [map_inv, psi_mu]
+    simp [tau, sig, Groupoid.inv_eq_inv]
+
+/-- A morphism of `SingleObj G`, as an element of `G`. -/
+abbrev val {G : Type u} [Group G] {a b : SingleObj G} (g : a ⟶ b) : G := g
+
+lemma psi_inv_lift_map {x y : FreeGroupoid (Pt w)} (f : x ⟶ y) :
+    psi hw (val ((lift (Pt.labFunctor w)).map f))⁻¹ =
+      tau hw x.as.as ≫ f ≫ inv (tau hw y.as.as) := by
+  induction f using FreeGroupoid.hom_rec with
+  | homMk f => exact psi_inv_glab hw (leOfHom f)
+  | inv f hf =>
+    rw [Functor.map_inv, SingleObj.inv_as_inv, val, inv_inv, ← inv_inv (psi hw _), ← map_inv]
+    erw [hf]
+    simp [Groupoid.inv_eq_inv]
+  | comp f g hf hg =>
+    rw [Functor.map_comp, SingleObj.comp_as_mul, val, mul_inv_rev, map_mul]
+    erw [hf, hg]
+    simp
+
+end Iso
 
 end TopologyByExample.FinitePoset.PresentationModel
