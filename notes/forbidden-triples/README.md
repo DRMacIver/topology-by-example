@@ -104,8 +104,9 @@ theorem exists elsewhere in Lean.
    with all three pairs witnessed and a derivation of impossibility.
    The absence of a known space by itself proves nothing.
 2. Remove rows already excluded by the baseline. For a stricter screen,
-   pool even the three conditional implications and 413 old catalogue
-   clauses. This deliberately treats every mixed literature resolution
+   pool even the three conditional implications and 413 original catalogue
+   clauses. On integrating main through `f3b9786f7`, the same test passed
+   with 435 catalogue clauses. This deliberately treats every mixed literature resolution
    as a disproof when filtering. Those extra clauses are never used to
    prove anything. The screen omits the two catalogue disproofs obtained
    in this work. Every selected row passes even this stricter test.

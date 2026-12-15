@@ -54,9 +54,14 @@ sequence. T019 gives a countability result using a dense set and local
 π-bases.
 
 The [catalogue applications](../../lean/TopologyByExample/OpenProblems/Solutions/ForbiddenTriples.lean)
-also record eleven ZFC outcomes. The two exclusions are TBE-OP-8860 and
+give eleven ZFC proofs. The two exclusions are TBE-OP-8860 and
 TBE-OP-9483. The [biconnected group](../../content/spaces/biconnected-plane-power-group/index.md)
-realizes TBE-OP-7343. The [right order topology on the integers](../../content/spaces/right-order-integers/index.md)
+realizes TBE-OP-7343.
+
+For the other eight problems Evgenii Pavlov's
+[solutions using integer levels and integer sequences](../../lean/TopologyByExample/OpenProblems/Solutions/Levels.lean)
+landed during the search. The awards remain with those solutions. Here are
+alternative examples. The [right order topology on the integers](../../content/spaces/right-order-integers/index.md)
 realizes TBE-OP-9519, 9817, 9847, 10077, 10306 and 10382. The upper set
 topology on the open long ray realizes TBE-OP-10471 and 10856.
 
