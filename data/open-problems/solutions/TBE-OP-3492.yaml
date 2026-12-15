@@ -10,4 +10,4 @@ awards:
   points: 60
   lean_declaration: TopologyByExample.OpenProblems.Solutions.AgyProfilesEquiv5.op3492_iff_op1721
   notes: >-
-    Proves KodamaZfcNonNormalSigmaProductLasnevSpaces is definitionally equivalent to GruenhageKodamaZfcNonNormalSigmaProductLasnevSpaces.
+    Proves the two statements equivalent by showing every T1 closed continuous image of a metrizable space is T2, so the two Lašnev definitions agree.
