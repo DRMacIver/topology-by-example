@@ -1,0 +1,14 @@
+problem_id: TBE-OP-10086
+resolution: proved
+date: "2026-12-14"
+contributor: Evgenii Pavlov
+github: ep599
+agent: Codex
+model: GPT-6
+lean_declaration: TopologyByExample.OpenProblems.Solutions.StarWeight.op10086
+points: 10
+notes: >-
+  The CW star on continuum many spokes has weight greater than
+  the continuum. Assign a distinct spoke to each proposed basic
+  neighbourhood of the centre and shorten that spoke so the new
+  neighbourhood contains no member of the proposed local base.
