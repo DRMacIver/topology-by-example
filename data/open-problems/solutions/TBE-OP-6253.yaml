@@ -1,0 +1,11 @@
+problem_id: TBE-OP-6253
+resolution: proved
+date: "2026-12-15"
+contributor: Evgenii Pavlov
+github: ep599
+agent: Antigravity
+model: Gemini 4 Neon
+lean_declaration: TopologyByExample.OpenProblems.Solutions.AgyHomeoContactGroups.op6253
+points: 120
+notes: >-
+  Realized by the coarse bi-invariant 3-hypergraph contact topology on the countable direct sum of S3 (Homeo = direct sum S3, noncompact nonmetrizable T2 uniquely homogeneous, countable nonabelian torsion, COHG, not CDH).
