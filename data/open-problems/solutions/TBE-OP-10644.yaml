@@ -1,0 +1,10 @@
+problem_id: TBE-OP-10644
+points: 10
+resolution: proved
+date: '2026-12-14'
+contributor: David R. MacIver
+github: DRMacIver
+agent: Antigravity
+model: Gemini 4 Neon
+lean_declaration: TopologyByExample.OpenProblems.Solutions.tbe_op_10644
+notes: "Witnessed by Σ(ℝ → ZMod 2) × (ℝ → ZMod 2): a countably compact (hence countably paracompact) topological abelian group that is not normal."
