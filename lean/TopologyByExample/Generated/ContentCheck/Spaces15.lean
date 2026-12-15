@@ -140,6 +140,7 @@ public import TopologyByExample.Theorems.CardinalityOnlyMainClosures
 public import TopologyByExample.Theorems.CardinalitySpaceCoverage
 public import TopologyByExample.Theorems.CardinalityTransfers
 public import TopologyByExample.Theorems.CauchySequenceCompletion
+public import TopologyByExample.Theorems.CircleLocallyContractible
 public import TopologyByExample.Theorems.ClopenExamples
 public import TopologyByExample.Theorems.ClosedDiscreteMetacompactExamples
 public import TopologyByExample.Theorems.ClosedRayTopologies
@@ -156,6 +157,7 @@ public import TopologyByExample.Theorems.CompactHausdorffExistingHarvest
 public import TopologyByExample.Theorems.CompactHausdorffProperties
 public import TopologyByExample.Theorems.CompactPathlessCone
 public import TopologyByExample.Theorems.CompactnessVariants
+public import TopologyByExample.Theorems.CompleteProperties
 public import TopologyByExample.Theorems.CompletelyNormalCoherent
 public import TopologyByExample.Theorems.ConeIntegers
 public import TopologyByExample.Theorems.Connectedness
@@ -220,6 +222,7 @@ public import TopologyByExample.Theorems.LinesWithOrigins
 public import TopologyByExample.Theorems.LinkedFilterRecursion
 public import TopologyByExample.Theorems.LiphamCompactAndT2Harvest
 public import TopologyByExample.Theorems.LiphamZfcHarvest
+public import TopologyByExample.Theorems.LocalHomotopy
 public import TopologyByExample.Theorems.LocalMoreMetric
 public import TopologyByExample.Theorems.LocalOrder
 public import TopologyByExample.Theorems.LocalProperties
@@ -243,6 +246,7 @@ public import TopologyByExample.Theorems.NetworkExtensions
 public import TopologyByExample.Theorems.NetworkRadial
 public import TopologyByExample.Theorems.Networks
 public import TopologyByExample.Theorems.NoetherianValues
+public import TopologyByExample.Theorems.OmegaOneShrinking
 public import TopologyByExample.Theorems.OnePointWithTop
 public import TopologyByExample.Theorems.OpenNatExtension
 public import TopologyByExample.Theorems.OpenProblemSpaceProperties
@@ -272,6 +276,7 @@ public import TopologyByExample.Theorems.RadialMore
 public import TopologyByExample.Theorems.RayExtensions
 public import TopologyByExample.Theorems.Realcompact
 public import TopologyByExample.Theorems.RearrangementNumber.Riemann
+public import TopologyByExample.Theorems.Refinements
 public import TopologyByExample.Theorems.RegularOpenAlgebra
 public import TopologyByExample.Theorems.RightOrderOmegaOneTailBounded
 public import TopologyByExample.Theorems.RightOrderOmegaOneTailClosures
@@ -310,6 +315,7 @@ public import TopologyByExample.Theorems.TriageBatch8Theorems
 public import TopologyByExample.Theorems.TwinPoints
 public import TopologyByExample.Theorems.UltraconnectedMetacompact
 public import TopologyByExample.Theorems.UltrafilterAttachmentTransfers
+public import TopologyByExample.Theorems.UltranormalAndRealcompact
 public import TopologyByExample.Theorems.UniformCone
 public import TopologyByExample.Theorems.UniqueSequentialLimits
 public import TopologyByExample.Theorems.WeaklyLindelof
@@ -689,6 +695,9 @@ example : ¬(∃ o : LinearOrder Circle, @OrderTopology Circle _ o.toPreorder) :
 -- circle: locally-arc-connected = true
 example : TopologyByExample.LocallyArcConnectedSpace Circle :=
     TopologyByExample.locallyArcConnectedSpace_circle
+-- circle: locally-contractible = true
+example : TopologyByExample.LocalHomotopy.LocalContractible (Circle) :=
+    TopologyByExample.SatV3.circle_localContractible
 -- circle: locally-one-euclidean = true
 example : TopologyByExample.LocalModels.Charts Circle ℝ :=
     TopologyByExample.LocalModels.circle
@@ -1795,6 +1804,12 @@ example : TopologyByExample.ProximalSpace TopologyByExample.OmegaOne :=
 -- omega-one: scattered = true
 example : TopologyByExample.ScatteredSpace TopologyByExample.OmegaOne :=
     TopologyByExample.OmegaOne.scatteredSpace
+-- omega-one: shrinking = true
+example : TopologyByExample.ShrinkingSpace TopologyByExample.OmegaOne :=
+    TopologyByExample.SatV2.shrinkingSpace_omegaOne
+-- omega-one: ultranormal = true
+example : TopologyByExample.UltranormalSpace TopologyByExample.OmegaOne :=
+    TopologyByExample.SatV3.omegaOne_ultranormalSpace
 -- omega-one: weakly-lindelof = false
 example : ¬(TopologyByExample.WeaklyLindelofSpace TopologyByExample.OmegaOne) :=
     TopologyByExample.WeaklyLindelofSpace.not_of_bounded TopologyByExample.OmegaOne.bddAbove_of_countable
