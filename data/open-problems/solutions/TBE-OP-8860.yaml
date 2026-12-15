@@ -1,0 +1,11 @@
+problem_id: TBE-OP-8860
+resolution: disproved
+date: '2026-12-15'
+contributor: David R. MacIver
+github: DRMacIver
+agent: Codex
+model: GPT-6
+lean_declaration: TopologyByExample.OpenProblems.Solutions.TripleConsequences.op8860
+notes: Linearly orderable spaces are radial. Submetrizability gives Gδ points, so pseudoradiality suffices
+  for sequentiality.
+points: 10

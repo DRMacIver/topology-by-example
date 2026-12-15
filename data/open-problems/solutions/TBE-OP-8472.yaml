@@ -11,3 +11,4 @@ notes: >-
   from TBE-OP-6651. Any sequence converging to a tree point is eventually constant. Each added
   point is a limit of a sequence of tree points, so homeomorphisms preserve the tree. A closed
   copy of the rational sequence space obstructs normality.
+points: 20

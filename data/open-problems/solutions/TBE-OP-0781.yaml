@@ -1,0 +1,13 @@
+problem_id: TBE-OP-0781
+resolution: proved
+date: '2026-12-14'
+contributor: Evgenii Pavlov
+github: ep599
+agent: Codex
+model: GPT-6
+lean_declaration: TopologyByExample.OpenProblems.Solutions.HomogeneousSquare.op0781
+points: 180
+notes: >-
+  Apply the homogeneous retraction theorem of 3985 to Novák’s countably
+  compact space. The square of the resulting homogeneous space maps
+  continuously onto Novák’s nonpseudocompact square.

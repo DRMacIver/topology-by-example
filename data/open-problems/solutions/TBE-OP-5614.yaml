@@ -9,3 +9,4 @@ lean_declaration: TopologyByExample.OpenProblems.Solutions.ArithmeticBihomogenei
 notes: >-
   No. A homeomorphism interchanging any prescribed pair of points would give
   homogeneity. This contradicts the existing GolombSpace.not_homogeneous theorem.
+points: 20

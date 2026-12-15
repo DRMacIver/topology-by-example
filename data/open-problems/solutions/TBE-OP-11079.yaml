@@ -14,3 +14,4 @@ notes: >
   `D` is separable: if `D` is not dense, `(closure D)^c` is a nonempty open preconnected subset of
   `D^c`, hence a singleton `{u_0}`, which is open and nonempty in a hyperconnected space and thus
   dense. Reusable theorem in `TopologyByExample.Theorems.HyperconnectedDispersion`.
+points: 10

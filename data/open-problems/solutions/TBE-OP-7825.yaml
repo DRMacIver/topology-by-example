@@ -10,3 +10,4 @@ notes: >-
   Adjoin an excluded point to the rigid tree of TBE-OP-6651. Its only open neighborhood is the
   whole space. Every homeomorphism fixes that point, so rigidity passes to the extension.
   Removing it leaves the totally separated tree.
+points: 20

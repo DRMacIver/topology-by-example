@@ -1,0 +1,14 @@
+problem_id: TBE-OP-8642
+resolution: proved
+date: '2026-12-14'
+contributor: Evgenii Pavlov
+github: ep599
+agent: Codex
+model: GPT-6
+lean_declaration: TopologyByExample.OpenProblems.Solutions.JoinCover.op8642
+points: 20
+notes: >-
+  Take the face poset of the join of three copies of the symmetric group on
+  three letters and quotient by simultaneous left translation. Monodromy
+  realizes every permutation. A lift of the square of a transposition loop
+  contracts using the third colour, yielding torsion.
