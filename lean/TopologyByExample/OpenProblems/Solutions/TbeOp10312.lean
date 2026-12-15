@@ -6,13 +6,13 @@ Authors: Deklan Webster
 module
 
 public import TopologyByExample.OpenProblems.FrontierMined.Curated100Shard07
-public import TopologyByExample.Theorems.CountablyParacompactSubmetrizable
+public import TopologyByExample.Theorems.SubmetrizableCountablyParacompactRegular
 
 /-!
 # TBE-OP-10312
 
 TBE-OP-10312: every countably paracompact submetrizable space is regular. The proof uses
-`TopologyByExample.Theorems.CountablyParacompactSubmetrizable`.
+`TopologyByExample.Theorems.SubmetrizableCountablyParacompactRegular`.
 
 This file was written by Claude Opus 5.5 (Anthropic's AI model) working under the direction of
 Deklan Webster.
@@ -24,7 +24,7 @@ open Set Topology TopologicalSpace Metric
 
 namespace TopologyByExample.OpenProblems.Solutions.TbeOp10312
 
-open TopologyByExample.CountablyParacompactSubmetrizable
+open TopologyByExample.SubmetrizableCountablyParacompactRegular
 
 /-- TBE-OP-10312: every countably paracompact submetrizable space is regular. -/
 theorem not_curated100Frontier10312 :

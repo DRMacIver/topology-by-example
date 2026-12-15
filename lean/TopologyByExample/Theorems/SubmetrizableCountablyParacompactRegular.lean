@@ -18,7 +18,7 @@ not contained in `U` miss `x`, and their union is closed by local finiteness; th
 members is an open set containing the complement of `U`, so its complement is a closed
 neighbourhood of `x` inside `U`.
 
-The results are in the namespace `TopologyByExample.CountablyParacompactSubmetrizable`.
+The results are in the namespace `TopologyByExample.SubmetrizableCountablyParacompactRegular`.
 
 This file was written by Claude Opus 5.5 (Anthropic's AI model) working under the direction of
 Deklan Webster.
@@ -28,7 +28,7 @@ Deklan Webster.
 
 open Set Topology TopologicalSpace Metric
 
-namespace TopologyByExample.CountablyParacompactSubmetrizable
+namespace TopologyByExample.SubmetrizableCountablyParacompactRegular
 
 /-- In a metrizable space every point has a countable family of open sets, each with a
 neighbourhood of the point disjoint from it, covering the complement of the point. -/
@@ -123,4 +123,4 @@ theorem regularSpace_of_countablyParacompact_of_submetrizable {X : Type*}
   · exact Filter.mem_of_superset (hgc.isOpen_compl.mem_nhds hxg) (compl_subset_compl.2 hwg)
   · exact (compl_subset_comm.1 hUw).trans hUs
 
-end TopologyByExample.CountablyParacompactSubmetrizable
+end TopologyByExample.SubmetrizableCountablyParacompactRegular
