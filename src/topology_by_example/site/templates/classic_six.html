@@ -23,24 +23,34 @@ A different space may witness each one. The upper bounds hold for every choice o
 <tbody>
 {% for label, args, theorem, upper in [
     ("ZFC", [], "zfc_lower", "zfc"),
+    ("SCH", ["sch"], "zfc_lower", "sch"),
     ("CH", ["ch"], "zfc_lower", "ch"),
     ("GCH", ["gch"], "zfc_lower", "gch"),
-    ("GCH and higher Souslin trees", ["gch", "trees"], "higher_souslin_lower", "gch"),
-    ("CH and both base systems", ["ch", "bases"], "first_countable_lower", "ch"),
-    ("GCH, the trees and both base systems", ["gch", "trees", "bases"], "joint_exact", "gch"),
+    ("GCH and the base system on ℵ₂", ["gch", "bases"], "exact_of_base_system", "gch"),
     ("CH and five cardinals between 𝔠 and 2^𝔠", ["ch", "power"], "large_power_lower", "ch"),
     ("ℵ₆ < 𝔠", ["large"], "large_continuum_lower", "zfc"),
-    ("ℵ₆ < 𝔠 and five cardinals between 𝔠 and 2^𝔠", ["large", "power"], "two_gaps_lower", "zfc")] %}
+    ("ℵ₆ < 𝔠 and five cardinals between 𝔠 and 2^𝔠", ["large", "power"], "two_gaps_lower", "zfc"),
+    ("ℵ₆ < 𝔠 and five cardinals between 𝔠 and 2^ℵ₁", ["plateau"], "plateau_lower", "zfc")] %}
   <tr><th scope="row">{{ label }}</th>
   <td>{{ cf.proof(ns ~ "Coverage." ~ theorem, ledger.together(*args)) }}</td>
   <td>{{ cf.proof(ns ~ "realisedRows_ncard_le_" ~ upper,
-     ledger.n_gch if upper == "gch" else ledger.n_ch if upper == "ch" else ledger.rows|length) }}</td></tr>
+     ledger.n_gch if upper == "gch" else ledger.n_ch if upper == "ch" else
+     ledger.n_sch if upper == "sch" else ledger.rows|length) }}</td></tr>
 {% endfor %}
 </tbody></table>
-<p>The higher Souslin trees have heights ℵ₂, ℵ₃ and ℵ₄.
-The two base systems describe first-countable spaces on ℵ₂.
+<p>The singular cardinals hypothesis (SCH) {{ cf.proof(ns ~ "not_realised_of_sch",
+"rules out " ~ (ledger.rows|length - ledger.n_sch) ~ " orders") }}.
+In each, χ = ℵ₀ and 𝔠 &lt; d, with some cardinal strictly between d and |X|.
+First countability gives |X| ≤ d<sup>ℵ₀</sup>, while SCH bounds this power by d⁺.
+In fact, an example would {{ cf.proof(ns ~ "exists_countable_power_gap_of_violatesSch",
+"give a cardinal μ of countable cofinality") }} with
+𝔠 &lt; μ ≤ d and μ⁺ &lt; μ<sup>ℵ₀</sup>.</p>
+<p>Under GCH the exact count {{ cf.proof(ns ~ "Coverage.core_exact", "depends on one order") }}.
+Does some first-countable Hausdorff space have c = L = 𝔠 &lt; d = w = |X|?
+A {{ cf.proof(ns ~ "Coverage.smallDegree_realised", "system of neighbourhood bases on ℵ₂") }}
+gives <a href="#rank-01122102">this order</a> under CH.
 There is a {{ cf.proof(ns ~ "gchAndHigherSouslinTrees123AndBucketDConsistentWithZFC",
-"single model for the joint hypotheses") }} in the last GCH case.
+"model with GCH and such a system") }}.
 The {{ cf.proof(ns ~ "Coverage.core_perm", "partition of the GCH candidates") }}
 uses no extra assumptions.</p>
 <p>When ℵ₆ &lt; 𝔠, all {{ cf.proof(ns ~ "Coverage.below_iff", ledger.below) }}
@@ -52,13 +62,18 @@ This gives {{ cf.proof(ns ~ "Coverage.largePowerRankSplit", ledger.statuses.powe
 further profiles, all possible under CH and excluded by GCH.
 With ℵ₃ &lt; 𝔠 as well, there are
 {{ cf.proof(ns ~ "Coverage.mixedPowerRankSplit", ledger.statuses.mixed) }}
-more profiles excluded by CH. The last line of the table applies, for example, in a
+more profiles excluded by CH. Both bounds apply in a
 {{ cf.proof("TopologyByExample.Forcing.twoGapsConsistentWithZFC", "model with 𝔠 = ℵ₇ and 2^𝔠 ≥ ℵω") }}.</p>
+<p>Many more orders arise when even the power set of ℵ₁ is large.
+The final hypothesis adds {{ cf.proof(ns ~ "Coverage.plateauRankSplit", ledger.statuses.plateau) }}
+profiles, each excluded by GCH. It holds in a
+{{ cf.proof("TopologyByExample.Forcing.largePowerPlateauConsistentWithZFC",
+"model with 𝔠 = ℵ₇ and ℵω ≤ 2^ℵ₁ = 2^𝔠") }}.</p>
 <p>Across all the hypotheses, {{ ledger.n_witnesses }} profiles have witnesses.
 For the remaining {{ ledger.n_unresolved }} profiles no witness is recorded.</p>
 <h2 id="orders">Orders and witnesses</h2>
 <p>The eight digits give the ranks of {{ ledger.symbols|join(", ") }}, in that order.
-Equal digits mean equal cardinals. For example, <a href="#rank-01033023"><code>01033023</code></a>
+Equal digits mean equal cardinals. For example, <a href="#rank-01033023"><span class="rank-digits">01033023</span></a>
 means ℵ₀ = c = L &lt; 𝔠 &lt; χ &lt; d = w = |X|. Here c is cellularity.
 The number of distinct levels strictly between ℵ₀ and 𝔠 is the second digit minus one.</p>
 <form class="profile-controls js-only">
@@ -66,6 +81,9 @@ The number of distinct levels strictly between ℵ₀ and 𝔠 is the second dig
 <label>Witness <select name="kind"><option value="">Any</option>
 {% for key, name in ledger.assumptions.items() if ledger.statuses[key] %}<option value="{{ key }}">{{ name }}</option>{% endfor %}
 <option value="unresolved">No witness recorded</option>
+</select></label>
+<label>Excluded under <select name="excluded"><option value="">Any</option>
+<option value="ch">CH</option><option value="gch">GCH</option><option value="sch">SCH</option>
 </select></label>
 <label>Intermediate levels <select name="levels"><option value="">Any</option>
 {% for i in range(7) %}<option>{{ i }}</option>{% endfor %}</select></label>
@@ -87,12 +105,12 @@ The number of distinct levels strictly between ℵ₀ and 𝔠 is the second dig
 <th scope="col">Witness and hypotheses</th><th scope="col">Excluded under</th></tr></thead>
 <tbody>
 {% for r in ledger.rows %}
-<tr id="rank-{{ r.rank }}" data-kind="{{ r.status }}">
-<th scope="row"><a href="#rank-{{ r.rank }}"><code>{{ r.rank }}</code></a></th>
+<tr id="rank-{{ r.rank }}" data-kind="{{ r.status }}" data-excluded="{{ 'ch gch' if r.excluded == 'ch' else r.excluded or '' }}{{ ' sch' if r.excluded_sch else '' }}">
+<th scope="row"><a href="#rank-{{ r.rank }}"><span class="rank-digits">{{ r.rank }}</span></a></th>
 <td>{{ r.order }}</td>
 <td>{% if r.witness %}{{ cf.proof(ns ~ r.witness.theorem, r.witness.construction) }}
 ({{ ledger.assumptions[r.status] }}){% else %}No witness recorded{% endif %}</td>
-<td>{% if r.excluded %}{% set ex = ledger.exclusions[r.excluded] %}{{ cf.proof(ns ~ ex[1], ex[0]) }}{% else %}—{% endif %}</td>
+<td>{% if r.excluded %}{% set ex = ledger.exclusions[r.excluded] %}{{ cf.proof(ns ~ ex[1], ex[0]) }}{% if r.excluded_sch %}, {{ cf.proof(ns ~ "not_realised_of_sch", "SCH") }}{% endif %}{% else %}—{% endif %}</td>
 </tr>
 {% endfor %}
 </tbody>

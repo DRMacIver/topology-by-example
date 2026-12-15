@@ -3,12 +3,13 @@ Copyright (c) 2026 David R. MacIver. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: David R. MacIver
 -/
-import TopologyByExample.Cardinals.PowerCoverage
+import TopologyByExample.Cardinals.LargePowerSingularSCH
+import TopologyByExample.Cardinals.PlateauCoverage
 
 /-!
 # Export the Classic Six candidate and witness lists
 
-After building `TopologyByExample.Cardinals.PowerCoverage`, run from the Lean package:
+After building `TopologyByExample.Cardinals.PlateauCoverage`, run from the Lean package:
 
     lake env lean --run ../tools/RankExport.lean > TopologyByExample/Generated/CardinalRanks.lean
 
@@ -23,6 +24,7 @@ open TopologyByExample.Cardinals
 
 private def lists : List (String × List Rank8) := [
   ("zfcCandidates", zfcCandidates),
+  ("schObstructions", schObstructions),
   ("chCandidates", chCandidates),
   ("gchCandidates", gchCandidates),
   ("zfcWitnessRanks", zfcWitnessRanks),
@@ -33,7 +35,12 @@ private def lists : List (String × List Rank8) := [
   ("[Coverage.high]", [Coverage.high]),
   ("IndependentCube.gaps", IndependentCube.gaps),
   ("bucketBRanksLit", bucketBRanksLit),
-  ("bucketDRanksLit", bucketDRanksLit),
+  ("[walkRank]", [walkRank]),
+  ("[Coverage.smallDegree]", [Coverage.smallDegree]),
+  ("peakChRanks", peakChRanks),
+  ("peakGapRanks", peakGapRanks),
+  ("plateauChRanks", plateauChRanks),
+  ("plateauGapRanks", plateauGapRanks),
   ("condWitnessRanks", condWitnessRanks),
   ("gapSums", gapSums),
   ("RankedCube.gaps", RankedCube.gaps),
@@ -50,8 +57,10 @@ Authors: David R. MacIver
 -/
 module
 
-meta import TopologyByExample.Cardinals.PowerCoverage
-public import TopologyByExample.Cardinals.PowerCoverage
+meta import TopologyByExample.Cardinals.LargePowerSingularSCH
+meta import TopologyByExample.Cardinals.PlateauCoverage
+public import TopologyByExample.Cardinals.LargePowerSingularSCH
+public import TopologyByExample.Cardinals.PlateauCoverage
 
 /-!
 # Classic Six profiles for the site and monograph

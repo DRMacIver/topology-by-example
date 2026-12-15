@@ -775,5 +775,6 @@ def test_classic_six(built):
     if built.site.lean_modules:
         for w in WITNESSES.values():
             assert f'title="{NS}{w.theorem}"' in html
-        for theorem in ("Coverage.joint_exact", "Coverage.two_gaps_lower", "Coverage.below_iff"):
+        for theorem in ("Coverage.exact_of_base_system", "Coverage.two_gaps_lower", "Coverage.below_iff",
+                        "Coverage.plateau_lower", "Coverage.core_exact"):
             assert f'title="{NS}{theorem}"' in html

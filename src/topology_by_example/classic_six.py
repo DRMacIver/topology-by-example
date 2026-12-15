@@ -40,8 +40,14 @@ WITNESSES = {
     "largePowerRanks": Witness("power", "Sums above the continuum", "largePowerRanks_realised"),
     "mixedPowerRanks": Witness("mixed", "Sums on both sides of 𝔠", "mixedPowerRanks_realised"),
     "topGaps": Witness("large", "Finite labels on the real line", "topGaps_realised"),
-    "bucketBRanksLit": Witness("trees", "Higher Souslin trees", "bucketBRanks_realised"),
-    "bucketDRanksLit": Witness("bases", "First-countable bases", "bucketDRanks_realised"),
+    "bucketBRanksLit": Witness("zfc", "Marked finite subsets of a cube", "markedRanks_realised"),
+    "[walkRank]": Witness("zfc", "Walks on ordinals", "walkRank_realised"),
+    "[Coverage.smallDegree]": Witness(
+        "bases", "First-countable base system", "Coverage.smallDegree_realised"),
+    "peakChRanks": Witness("plateau", "Marked cubes and sums", "peakRanks_realised"),
+    "peakGapRanks": Witness("plateau", "Marked cubes and sums", "peakRanks_realised"),
+    "plateauChRanks": Witness("plateau", "Cubes and sums", "plateauRanks_realised"),
+    "plateauGapRanks": Witness("plateau", "Cubes and sums", "plateauRanks_realised"),
     "condWitnessRanks": Witness("large", "Finite sums", "strict_independence_677_profiles"),
     "gapSums": Witness("large", "Additional sums", "strict_independence_gapSums"),
     "RankedCube.gaps": Witness("large", "Ranked cube", "strict_independence_gapRanks"),
@@ -52,10 +58,11 @@ ASSUMPTIONS = {
     "zfc": "ZFC",
     "ch": "CH",
     "gch": "GCH",
-    "trees": "GCH and higher Souslin trees",
-    "bases": "CH and both base systems",
+    "sch": "SCH",
+    "bases": "CH and the base system on ℵ₂",
     "large": "ℵ₆ < 𝔠",
     "power": "Five cardinals between 𝔠 and 2^𝔠",
+    "plateau": "ℵ₆ < 𝔠 and five cardinals between 𝔠 and 2^ℵ₁",
     "mixed": "ℵ₃ < 𝔠 and five cardinals between 𝔠 and 2^𝔠",
 }
 EXCLUSIONS = {
@@ -69,6 +76,7 @@ class Row:
     rank: str
     witness: Witness | None
     excluded: str | None
+    excluded_sch: bool
 
     @property
     def gap(self) -> int:
@@ -100,7 +108,7 @@ def read_lists(path: Path) -> dict[str, frozenset[str]]:
         if len(rows) * 8 != len(code):
             raise ValueError(f"Repeated rank in {name}")
         out[name] = rows
-    expected = {"zfcCandidates", "chCandidates", "gchCandidates", *WITNESSES}
+    expected = {"zfcCandidates", "schObstructions", "chCandidates", "gchCandidates", *WITNESSES}
     if out.keys() != expected or len(out) != source.count("run_cmd do"):
         raise ValueError(f"Unexpected Classic Six rank lists in {path}: {expected ^ out.keys()}")
     return out
@@ -125,14 +133,22 @@ class Ledger:
                 if code in witness or code not in candidates:
                     raise ValueError(f"Duplicate or inadmissible profile {code} in {name}")
                 witness[code] = item
-        if gch != {k for k, w in witness.items() if w.assumption in {"zfc", "trees", "bases"}}:
+        if gch != {k for k, w in witness.items() if w.assumption in {"zfc", "bases"}}:
             raise ValueError("The GCH profile partition has changed")
         if any(k in ch and v.assumption in {"large", "mixed"} for k, v in witness.items()):
             raise ValueError("A claimed gap profile is compatible with CH")
         if any(k not in ch - gch and v.assumption == "power" for k, v in witness.items()):
             raise ValueError("Power witnesses must satisfy the CH rule and fail the GCH rule")
+        if ((lists["plateauChRanks"] | lists["peakChRanks"]) - (ch - gch)
+                or (lists["plateauGapRanks"] | lists["peakGapRanks"]) & ch):
+            raise ValueError("Incorrect partition of witnesses using the power set of ℵ₁")
+        sch = lists["schObstructions"]
+        if sch != {k for k in candidates if k[6] == k[0] and k[1] < k[3]
+                   and int(k[3]) + 1 < int(k[7])}:
+            raise ValueError("Inconsistent SCH obstruction")
+        self.n_sch = len(candidates) - len(sch)
         self.rows = tuple(Row(k, witness.get(k), "ch" if k not in ch else
-                              "gch" if k not in gch else None) for k in sorted(candidates))
+                              "gch" if k not in gch else None, k in sch) for k in sorted(candidates))
         self.statuses = Counter(r.status for r in self.rows)
         self.by_gap = Counter(r.gap for r in self.rows)
         self.witnessed = Counter(r.gap for r in self.rows if r.witness)
@@ -147,10 +163,10 @@ class Ledger:
         active = {"zfc", *assumptions}
         if "gch" in active:
             active.add("ch")
-        if "trees" in active and "gch" not in active:
-            raise ValueError("The tree construction uses GCH")
+        if "plateau" in active:
+            active.update({"large", "power"})
         if "bases" in active and "ch" not in active:
-            raise ValueError("The base systems use CH")
+            raise ValueError("The base system uses CH")
         if "mixed" in active:
             active.add("power")
         if "power" in active and "large" in active:
@@ -161,4 +177,6 @@ class Ledger:
             raise ValueError("CH precludes the large-continuum construction")
         if not active <= ASSUMPTIONS.keys():
             raise ValueError("Unknown hypothesis")
+        if "sch" in active and any(r.excluded_sch and r.status in active for r in self.rows):
+            raise ValueError("An assumed construction conflicts with SCH")
         return sum(self.statuses[k] for k in active)

@@ -2475,7 +2475,8 @@
     update();
   }
 
-  function profileMatches(code, status, filters) {
+  function profileMatches(code, status, filters, exclusions) {
+    if (filters.excluded && !(exclusions || "").split(" ").includes(filters.excluded)) return false;
     if (filters.kind && filters.kind !== status) return false;
     if (filters.levels && Number(filters.levels) !== Number(code[1]) - 1) return false;
     if (!code.startsWith(filters.code)) return false;
@@ -2489,12 +2490,12 @@
     var rows = Array.from(table.tBodies[0].rows);
     var summary = form.querySelector("output");
     function update() {
-      var filters = {kind: fields.kind.value, code: fields.code.value.trim(),
+      var filters = {kind: fields.kind.value, excluded: fields.excluded.value, code: fields.code.value.trim(),
         levels: fields.levels.value, left: fields.left.value, right: fields.right.value,
         relation: fields.relation.value};
       var count = 0;
       rows.forEach(function (row) {
-        var match = profileMatches(row.id.slice(5), row.dataset.kind, filters);
+        var match = profileMatches(row.id.slice(5), row.dataset.kind, filters, row.dataset.excluded);
         row.hidden = !match;
         if (match) count++;
       });
