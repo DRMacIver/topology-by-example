@@ -31,6 +31,7 @@ public import TopologyByExample.ForbiddenTriples.Generated.Exclusions3
 public import TopologyByExample.ForbiddenTriples.LocalCharts
 public import TopologyByExample.ForbiddenTriples.Separation
 public import TopologyByExample.Operators.ClosedExtension
+public import TopologyByExample.Operators.CocountableRefinement
 public import TopologyByExample.Operators.CofiniteRefinement
 public import TopologyByExample.Operators.CoreCardinalityTransfers
 public import TopologyByExample.Operators.CoreDuplicateTransfers

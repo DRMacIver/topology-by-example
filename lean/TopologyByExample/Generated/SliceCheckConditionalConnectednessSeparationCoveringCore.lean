@@ -15,6 +15,7 @@ public import TopologyByExample.ForbiddenTriples.Generated.Exclusions3
 public import TopologyByExample.ForbiddenTriples.LocalPaths
 public import TopologyByExample.ForbiddenTriples.SeparationRadial
 public import TopologyByExample.Operators.ClosedExtension
+public import TopologyByExample.Operators.CocountableRefinement
 public import TopologyByExample.Operators.CoreCardinalityTransfers
 public import TopologyByExample.Operators.CoreOnePointTransfers
 public import TopologyByExample.Operators.CorePowerTransfers

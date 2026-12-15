@@ -25,6 +25,7 @@ import TopologyByExample.Slices.CompactConnectedCWComplexes.WitnessShard14
 import TopologyByExample.Slices.CompactConnectedCWComplexes.WitnessShard15
 import TopologyByExample.Axioms.TowerNumber
 import TopologyByExample.Operators.ClosedExtension
+import TopologyByExample.Operators.CocountableRefinement
 import TopologyByExample.Operators.CountablePower
 import TopologyByExample.Operators.HedgehogCone
 import TopologyByExample.Operators.OnePoint

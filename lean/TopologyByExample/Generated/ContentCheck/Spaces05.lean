@@ -23,6 +23,7 @@ public import TopologyByExample.Cardinals.StandardQualitative
 public import TopologyByExample.Cardinals.StandardStoneValues
 public import TopologyByExample.Cardinals.StandardTail
 public import TopologyByExample.Operators.ClosedExtension
+public import TopologyByExample.Operators.CocountableRefinement
 public import TopologyByExample.Operators.CoreExtensionTransfers
 public import TopologyByExample.Operators.CountablePower
 public import TopologyByExample.Operators.HedgehogCone
@@ -125,11 +126,13 @@ public import TopologyByExample.Spaces.SparseGapGrid
 public import TopologyByExample.Spaces.SpecialLuzinMenger
 public import TopologyByExample.Spaces.SpecialLuzinSpace
 public import TopologyByExample.Spaces.Sphere
+public import TopologyByExample.Spaces.SpineOfTwoEndedQuadrants
 public import TopologyByExample.Spaces.SplitIntervalPseudoArc
 public import TopologyByExample.Spaces.StationaryStaircase
 public import TopologyByExample.Spaces.Telophase
 public import TopologyByExample.Spaces.ThomasPlank
 public import TopologyByExample.Spaces.TsabanDSpace
+public import TopologyByExample.Spaces.TwoEndedQuadrant
 public import TopologyByExample.Spaces.TychonoffPlank
 public import TopologyByExample.Spaces.UnitInterval
 public import TopologyByExample.Spaces.WheelAdditionalProperties
@@ -195,6 +198,7 @@ public import TopologyByExample.Theorems.Dowker
 public import TopologyByExample.Theorems.DowkerAlephTwo.Ordinals
 public import TopologyByExample.Theorems.DowkerAlephTwo.Topology
 public import TopologyByExample.Theorems.Effros
+public import TopologyByExample.Theorems.EmbeddedArcs
 public import TopologyByExample.Theorems.EuclideanEmbedding
 public import TopologyByExample.Theorems.ExcludedPointTopologies
 public import TopologyByExample.Theorems.ExtensionDispersion
@@ -227,6 +231,7 @@ public import TopologyByExample.Theorems.LinkedFilterRecursion
 public import TopologyByExample.Theorems.LocalMorePlanks
 public import TopologyByExample.Theorems.LocalMoreRays
 public import TopologyByExample.Theorems.LocalOrder
+public import TopologyByExample.Theorems.LocalProperties
 public import TopologyByExample.Theorems.LowerSetTopology
 public import TopologyByExample.Theorems.MediumCluster10MainClosures
 public import TopologyByExample.Theorems.MediumCluster1MainClosures
@@ -2528,6 +2533,35 @@ example : ¬(TopologyByExample.TorsionFreeHomologySpace TopologyByExample.Wild.W
 -- Condition nonempty of suspended-projective-plane-oscillating-wedge
 example : Nonempty TopologyByExample.Wild.WSuspendedPlane :=
     TopologyByExample.Wild.WSuspendedPlane.nonempty
+-- two-ended-quadrant
+noncomputable example : TopologicalSpace TopologyByExample.TwoEndedQuadrant := inferInstance
+-- two-ended-quadrant: closed-retracts = false
+example : ¬(TopologyByExample.ClosedRetracts TopologyByExample.TwoEndedQuadrant) :=
+    TopologyByExample.TwoEndedQuadrant.not_closedRetracts
+-- two-ended-quadrant: contractible = true
+example : ContractibleSpace TopologyByExample.TwoEndedQuadrant :=
+    TopologyByExample.TwoEndedQuadrant.contractibleSpace
+-- two-ended-quadrant: embedded-arc-connected = true
+example : TopologyByExample.EmbeddedArcs.Connected TopologyByExample.TwoEndedQuadrant :=
+    TopologyByExample.TwoEndedQuadrant.embeddedArcConnected
+-- two-ended-quadrant: first-countable = true
+example : FirstCountableTopology TopologyByExample.TwoEndedQuadrant :=
+    TopologyByExample.TwoEndedQuadrant.firstCountableTopology
+-- two-ended-quadrant: locally-hausdorff = true
+example : TopologyByExample.LocallyHausdorffSpace TopologyByExample.TwoEndedQuadrant :=
+    TopologyByExample.TwoEndedQuadrant.locallyHausdorffSpace
+-- two-ended-quadrant: semiregular = true
+example : TopologyByExample.SemiregularSpace TopologyByExample.TwoEndedQuadrant :=
+    TopologyByExample.TwoEndedQuadrant.semiregularSpace
+-- two-ended-quadrant: sober = true
+example : TopologyByExample.SoberSpace TopologyByExample.TwoEndedQuadrant :=
+    TopologyByExample.TwoEndedQuadrant.soberSpace
+-- two-ended-quadrant: unique-sequential-limits = false
+example : ¬(TopologyByExample.UniqueSequentialLimitsSpace TopologyByExample.TwoEndedQuadrant) :=
+    TopologyByExample.TwoEndedQuadrant.not_uniqueSequentialLimitsSpace
+-- Condition nonempty of two-ended-quadrant
+example : Nonempty TopologyByExample.TwoEndedQuadrant :=
+    inferInstance
 -- tychonoff-plank
 noncomputable example : TopologicalSpace (OnePoint TopologyByExample.OmegaOne × Set.Iio (Ordinal.omega0 + 1 : Ordinal.{0})) := inferInstance
 -- tychonoff-plank: alpha-1 = true

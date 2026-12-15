@@ -27,6 +27,7 @@ public import TopologyByExample.Cardinals.StandardTail
 public import TopologyByExample.Cardinals.StandardTreeProducts
 public import TopologyByExample.ForbiddenTriples.LocalTransitive
 public import TopologyByExample.Operators.ClosedExtension
+public import TopologyByExample.Operators.CocountableRefinement
 public import TopologyByExample.Operators.CofiniteRefinement
 public import TopologyByExample.Operators.CoreDuplicateTransfers
 public import TopologyByExample.Operators.CorePowerTransfers

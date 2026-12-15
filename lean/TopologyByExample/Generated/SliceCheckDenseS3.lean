@@ -11,6 +11,7 @@ import TopologyByExample.Slices.S3.Complete
 import TopologyByExample.Slices.S3.Conditional
 import TopologyByExample.Axioms.TowerNumber
 import TopologyByExample.Operators.ClosedExtension
+import TopologyByExample.Operators.CocountableRefinement
 import TopologyByExample.Operators.CountablePower
 import TopologyByExample.Operators.HedgehogCone
 import TopologyByExample.Operators.OnePoint

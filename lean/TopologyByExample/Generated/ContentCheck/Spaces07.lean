@@ -35,6 +35,7 @@ public import TopologyByExample.Cardinals.StandardWedge
 public import TopologyByExample.ForbiddenTriples.Cardinals
 public import TopologyByExample.ForbiddenTriples.LocalCharts
 public import TopologyByExample.Operators.ClosedExtension
+public import TopologyByExample.Operators.CocountableRefinement
 public import TopologyByExample.Operators.CofinitePoint
 public import TopologyByExample.Operators.CoreOnePointTransfers
 public import TopologyByExample.Operators.CorePowerTransfers
@@ -169,6 +170,7 @@ public import TopologyByExample.Spaces.UniformCorkscrewCone
 public import TopologyByExample.Spaces.UniformUltrafilterDoubledCantor
 public import TopologyByExample.Spaces.UniformUltrafilterOmegaOne
 public import TopologyByExample.Spaces.UnitInterval
+public import TopologyByExample.Spaces.UpperTopologyLexDirectSum
 public import TopologyByExample.Spaces.WeakPPointDeletion
 public import TopologyByExample.Theorems.AlexandrovSpaces
 public import TopologyByExample.Theorems.AlphaProperties
@@ -3241,6 +3243,26 @@ example : Nonempty TopologyByExample.UniformUltrafilterOmegaOne :=
 -- Condition nontrivial of uniform-ultrafilter-omega1
 example : Nontrivial TopologyByExample.UniformUltrafilterOmegaOne :=
     TopologyByExample.UniformUltrafilterOmegaOne.nontrivial
+-- upper-topology-lex-direct-sum-omega-one-z
+noncomputable example : TopologicalSpace TopologyByExample.SatW2UpperLexSum.Space := inferInstance
+-- upper-topology-lex-direct-sum-omega-one-z: compact = false
+example : ¬(CompactSpace TopologyByExample.SatW2UpperLexSum.Space) :=
+    TopologyByExample.SatW2UpperLexSum.not_compactSpace
+-- upper-topology-lex-direct-sum-omega-one-z: open-orbits = true
+example : TopologyByExample.OpenOrbitsSpace TopologyByExample.SatW2UpperLexSum.Space :=
+    inferInstance
+-- upper-topology-lex-direct-sum-omega-one-z: r0 = false
+example : ¬(R0Space TopologyByExample.SatW2UpperLexSum.Space) :=
+    TopologyByExample.SatW2UpperLexSum.not_r0Space
+-- upper-topology-lex-direct-sum-omega-one-z: sequentially-compact = true
+example : SeqCompactSpace TopologyByExample.SatW2UpperLexSum.Space :=
+    inferInstance
+-- Condition nonempty of upper-topology-lex-direct-sum-omega-one-z
+example : Nonempty TopologyByExample.SatW2UpperLexSum.Space :=
+    inferInstance
+-- Condition nontrivial of upper-topology-lex-direct-sum-omega-one-z
+example : Nontrivial TopologyByExample.SatW2UpperLexSum.Space :=
+    inferInstance
 -- weak-p-point-deletion
 noncomputable example : TopologicalSpace TopologyByExample.WeakPPointDeletion := inferInstance
 -- weak-p-point-deletion: cardinality-at-most-2-to-c = true

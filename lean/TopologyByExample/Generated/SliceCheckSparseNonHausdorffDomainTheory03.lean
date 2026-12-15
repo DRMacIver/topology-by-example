@@ -13,6 +13,7 @@ import TopologyByExample.Slices.NonHausdorffDomainTheory.WitnessShard14
 import TopologyByExample.Slices.NonHausdorffDomainTheory.WitnessShard15
 import TopologyByExample.Axioms.TowerNumber
 import TopologyByExample.Operators.ClosedExtension
+import TopologyByExample.Operators.CocountableRefinement
 import TopologyByExample.Operators.CofinitePoint
 import TopologyByExample.Operators.CountablePower
 import TopologyByExample.Operators.HedgehogCone

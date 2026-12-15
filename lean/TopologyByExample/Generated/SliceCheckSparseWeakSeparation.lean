@@ -25,6 +25,7 @@ import TopologyByExample.Slices.WeakSeparation.WitnessShard14
 import TopologyByExample.Slices.WeakSeparation.WitnessShard15
 import TopologyByExample.Axioms.TowerNumber
 import TopologyByExample.Operators.ClosedExtension
+import TopologyByExample.Operators.CocountableRefinement
 import TopologyByExample.Operators.CountablePower
 import TopologyByExample.Operators.HedgehogCone
 import TopologyByExample.Operators.OnePoint
