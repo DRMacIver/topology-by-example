@@ -4876,121 +4876,121 @@ def Curated100Frontier11155 : Prop :=
 
 /-! ### Follow-ups with arcs as embeddings -/
 
-/-- TBE-OP-11196: Space: arc connected, has a countable dispersion set, not radial (with arcs). Does
+/-- TBE-OP-11203: Space: arc connected, has a countable dispersion set, not radial (with arcs). Does
 there exist a topological space that is arc connected, has a countable dispersion set, and is not
 radial, where arcs are embeddings of [0, 1]? -/
-def Curated100Frontier11196 : Prop :=
+def Curated100Frontier11203 : Prop :=
   ∃ (X : Type) (_ : TopologicalSpace X),
     TopologyByExample.ArcConnectedSpace X ∧
     TopologyByExample.HasCountableDispersionSet X ∧
     ¬(TopologyByExample.RadialSpace X)
 
-/-- TBE-OP-11197: Space: arc connected, has a countable dispersion set, not cardinality at most
+/-- TBE-OP-11204: Space: arc connected, has a countable dispersion set, not cardinality at most
 $2^{\mathfrak{c}}$ (with arcs). Does there exist a topological space that is arc connected, has a
 countable dispersion set, and does not have cardinality at most $2^{\mathfrak{c}}$, where arcs are
 embeddings of [0, 1]? -/
-def Curated100Frontier11197 : Prop :=
+def Curated100Frontier11204 : Prop :=
   ∃ (X : Type) (_ : TopologicalSpace X),
     TopologyByExample.ArcConnectedSpace X ∧
     TopologyByExample.HasCountableDispersionSet X ∧
     ¬(Cardinal.mk X ≤ 2 ^ Cardinal.continuum)
 
-/-- TBE-OP-11198: Space: arc connected, has a countable dispersion set, not weight at most
+/-- TBE-OP-11205: Space: arc connected, has a countable dispersion set, not weight at most
 $\mathfrak{c}$ (with arcs). Does there exist a topological space that is arc connected, has a
 countable dispersion set, and does not have weight at most $\mathfrak{c}$, where arcs are embeddings
 of [0, 1]? -/
-def Curated100Frontier11198 : Prop :=
+def Curated100Frontier11205 : Prop :=
   ∃ (X : Type) (_ : TopologicalSpace X),
     TopologyByExample.ArcConnectedSpace X ∧
     TopologyByExample.HasCountableDispersionSet X ∧
     ¬(TopologyByExample.WeightAtMostContinuum X)
 
-/-- TBE-OP-11204: Space: contains a copy of $\beta\mathbb{N}$, extremally disconnected, locally arc
+/-- TBE-OP-11211: Space: contains a copy of $\beta\mathbb{N}$, extremally disconnected, locally arc
 connected (with arcs). Does there exist a topological space that contains a copy of
 $\beta\mathbb{N}$, is extremally disconnected, and is locally arc connected, where arcs are
 embeddings of [0, 1]? -/
-def Curated100Frontier11204 : Prop :=
+def Curated100Frontier11211 : Prop :=
   ∃ (X : Type) (_ : TopologicalSpace X),
     TopologyByExample.ContainsBetaNat X ∧
     ExtremallyDisconnected X ∧
     TopologyByExample.LocallyArcConnectedSpace X
 
-/-- TBE-OP-11209: Space: arc connected, core-compact, not weakly locally compact (with arcs). Does
+/-- TBE-OP-11216: Space: arc connected, core-compact, not weakly locally compact (with arcs). Does
 there exist a topological space that is arc connected, is core-compact, and is not weakly locally
 compact, where arcs are embeddings of [0, 1]? -/
-def Curated100Frontier11209 : Prop :=
+def Curated100Frontier11216 : Prop :=
   ∃ (X : Type) (_ : TopologicalSpace X),
     TopologyByExample.ArcConnectedSpace X ∧
     TopologyByExample.CoreCompactSpace X ∧
     ¬(WeaklyLocallyCompactSpace X)
 
-/-- TBE-OP-11210: Space: core-compact, locally arc connected, not locally compact (with arcs). Does
+/-- TBE-OP-11217: Space: core-compact, locally arc connected, not locally compact (with arcs). Does
 there exist a topological space that is core-compact, is locally arc connected, and is not locally
 compact, where arcs are embeddings of [0, 1]? -/
-def Curated100Frontier11210 : Prop :=
+def Curated100Frontier11217 : Prop :=
   ∃ (X : Type) (_ : TopologicalSpace X),
     TopologyByExample.CoreCompactSpace X ∧
     TopologyByExample.LocallyArcConnectedSpace X ∧
     ¬(LocallyCompactSpace X)
 
-/-- TBE-OP-11211: Space: core-compact, locally arc connected, not weakly locally compact (with
+/-- TBE-OP-11218: Space: core-compact, locally arc connected, not weakly locally compact (with
 arcs). Does there exist a topological space that is core-compact, is locally arc connected, and is
 not weakly locally compact, where arcs are embeddings of [0, 1]? -/
-def Curated100Frontier11211 : Prop :=
+def Curated100Frontier11218 : Prop :=
   ∃ (X : Type) (_ : TopologicalSpace X),
     TopologyByExample.CoreCompactSpace X ∧
     TopologyByExample.LocallyArcConnectedSpace X ∧
     ¬(WeaklyLocallyCompactSpace X)
 
-/-- TBE-OP-11224: Space: arc connected, rigid, not semiregular (with arcs). Does there exist a
+/-- TBE-OP-11231: Space: arc connected, rigid, not semiregular (with arcs). Does there exist a
 topological space that is arc connected, is rigid, and is not semiregular, where arcs are embeddings
 of [0, 1]? -/
-def Curated100Frontier11224 : Prop :=
+def Curated100Frontier11231 : Prop :=
   ∃ (X : Type) (_ : TopologicalSpace X),
     TopologyByExample.ArcConnectedSpace X ∧
     TopologyByExample.RigidSpace X ∧
     ¬(TopologyByExample.SemiregularSpace X)
 
-/-- TBE-OP-11225: Space: has a countable dispersion set, locally arc connected, not well-filtered
+/-- TBE-OP-11232: Space: has a countable dispersion set, locally arc connected, not well-filtered
 (with arcs). Does there exist a topological space that has a countable dispersion set, is locally
 arc connected, and is not well-filtered, where arcs are embeddings of [0, 1]? -/
-def Curated100Frontier11225 : Prop :=
+def Curated100Frontier11232 : Prop :=
   ∃ (X : Type) (_ : TopologicalSpace X),
     TopologyByExample.HasCountableDispersionSet X ∧
     TopologyByExample.LocallyArcConnectedSpace X ∧
     ¬(TopologyByExample.WellFilteredSpace X)
 
-/-- TBE-OP-11226: Space: arc connected, fixed-point property, not countably metacompact (with arcs).
+/-- TBE-OP-11233: Space: arc connected, fixed-point property, not countably metacompact (with arcs).
 Does there exist a topological space that is arc connected, has the fixed-point property, and is not
 countably metacompact, where arcs are embeddings of [0, 1]? -/
-def Curated100Frontier11226 : Prop :=
+def Curated100Frontier11233 : Prop :=
   ∃ (X : Type) (_ : TopologicalSpace X),
     TopologyByExample.ArcConnectedSpace X ∧
     TopologyByExample.FixedPointProperty X ∧
     ¬(TopologyByExample.CountablyMetacompactSpace X)
 
-/-- TBE-OP-11227: Space: arc connected, fixed-point property, not countably paracompact (with arcs).
+/-- TBE-OP-11234: Space: arc connected, fixed-point property, not countably paracompact (with arcs).
 Does there exist a topological space that is arc connected, has the fixed-point property, and is not
 countably paracompact, where arcs are embeddings of [0, 1]? -/
-def Curated100Frontier11227 : Prop :=
+def Curated100Frontier11234 : Prop :=
   ∃ (X : Type) (_ : TopologicalSpace X),
     TopologyByExample.ArcConnectedSpace X ∧
     TopologyByExample.FixedPointProperty X ∧
     ¬(TopologyByExample.CountablyParacompactSpace X)
 
-/-- TBE-OP-11228: Space: fixed-point property, locally arc connected, not countably metacompact
+/-- TBE-OP-11235: Space: fixed-point property, locally arc connected, not countably metacompact
 (with arcs). Does there exist a topological space that has the fixed-point property, is locally arc
 connected, and is not countably metacompact, where arcs are embeddings of [0, 1]? -/
-def Curated100Frontier11228 : Prop :=
+def Curated100Frontier11235 : Prop :=
   ∃ (X : Type) (_ : TopologicalSpace X),
     TopologyByExample.FixedPointProperty X ∧
     TopologyByExample.LocallyArcConnectedSpace X ∧
     ¬(TopologyByExample.CountablyMetacompactSpace X)
 
-/-- TBE-OP-11229: Space: fixed-point property, locally arc connected, not countably paracompact
+/-- TBE-OP-11236: Space: fixed-point property, locally arc connected, not countably paracompact
 (with arcs). Does there exist a topological space that has the fixed-point property, is locally arc
 connected, and is not countably paracompact, where arcs are embeddings of [0, 1]? -/
-def Curated100Frontier11229 : Prop :=
+def Curated100Frontier11236 : Prop :=
   ∃ (X : Type) (_ : TopologicalSpace X),
     TopologyByExample.FixedPointProperty X ∧
     TopologyByExample.LocallyArcConnectedSpace X ∧

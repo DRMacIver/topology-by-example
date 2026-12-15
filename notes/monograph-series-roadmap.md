@@ -2,6 +2,12 @@
 
 Recorded 5 December 2026; status updated 9 December 2026. This note captures the owner's strategic direction for the *Topology by Example* monograph series and the supporting infrastructure needed to grow the project into a semi-autonomous combinatorial research programme.
 
+**Numbering update, 15 December 2026.** [*Finite T0 Spaces*](../monographs/03-finite-t0-spaces/)
+and [*Cardinal Functions of Topological Spaces*](../monographs/04-cardinal-functions/)
+became Volumes 3 and 4. The prospectus for *Continua* and the inventory below
+retain the December 9 plan. See the [current roadmap](ROADMAP.md) for the
+published results and the remaining questions.
+
 ## 1. Strategic Shift: Focused-Category Monographs
 
 Volume 1 (*Separation, Connectedness, and Covering*) demonstrated that the formalised classification pipeline — Lean 4 obstruction cores, operator transfer calculi, SAT-backed sparse exhaustion certificates, and data-backed LaTeX monographs — works at scale across arbitrary topological spaces. However, classifying arbitrary spaces devotes a large share of combinatorial effort to non-$T_0$, non-Hausdorff, and disconnected constructions.

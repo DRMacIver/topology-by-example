@@ -24,14 +24,30 @@ public import TopologyByExample.Cardinals.FiniteLindelof
 public import TopologyByExample.Cardinals.FiniteProfile
 public import TopologyByExample.Cardinals.Inequalities
 public import TopologyByExample.Cardinals.StandardArens
+public import TopologyByExample.Cardinals.StandardBoundingStar
 public import TopologyByExample.Cardinals.StandardBox
 public import TopologyByExample.Cardinals.StandardCPlus
+public import TopologyByExample.Cardinals.StandardCofiniteFan
 public import TopologyByExample.Cardinals.StandardCompact
+public import TopologyByExample.Cardinals.StandardCountAppert
+public import TopologyByExample.Cardinals.StandardCountArens
+public import TopologyByExample.Cardinals.StandardCountBranch
+public import TopologyByExample.Cardinals.StandardCountColumn
+public import TopologyByExample.Cardinals.StandardCountDensityZero
+public import TopologyByExample.Cardinals.StandardCountDuplicate
+public import TopologyByExample.Cardinals.StandardCountNoetherian
+public import TopologyByExample.Cardinals.StandardCountRationals
+public import TopologyByExample.Cardinals.StandardCountSparse
 public import TopologyByExample.Cardinals.StandardCubeValues
 public import TopologyByExample.Cardinals.StandardDominatingOne
 public import TopologyByExample.Cardinals.StandardDominatingReal
 public import TopologyByExample.Cardinals.StandardExamples
 public import TopologyByExample.Cardinals.StandardExtraFort
+public import TopologyByExample.Cardinals.StandardFanOrder
+public import TopologyByExample.Cardinals.StandardFanProducts
+public import TopologyByExample.Cardinals.StandardFanTightness
+public import TopologyByExample.Cardinals.StandardFanTrue
+public import TopologyByExample.Cardinals.StandardForkPower
 public import TopologyByExample.Cardinals.StandardFortCube
 public import TopologyByExample.Cardinals.StandardFortissimoExamples
 public import TopologyByExample.Cardinals.StandardKhalimsky
@@ -44,10 +60,17 @@ public import TopologyByExample.Cardinals.StandardMixedProducts
 public import TopologyByExample.Cardinals.StandardMoreOrdinals
 public import TopologyByExample.Cardinals.StandardNatPower
 public import TopologyByExample.Cardinals.StandardNetwork
+public import TopologyByExample.Cardinals.StandardNovak
+public import TopologyByExample.Cardinals.StandardNovakCharacter
+public import TopologyByExample.Cardinals.StandardNovakCofinite
+public import TopologyByExample.Cardinals.StandardNovakDouble
+public import TopologyByExample.Cardinals.StandardNovakPowers
+public import TopologyByExample.Cardinals.StandardNovakTail
 public import TopologyByExample.Cardinals.StandardOmegaArens
 public import TopologyByExample.Cardinals.StandardOmegaArensValues
 public import TopologyByExample.Cardinals.StandardOnePoint
 public import TopologyByExample.Cardinals.StandardOrdinalExtra
+public import TopologyByExample.Cardinals.StandardOrdinalFan
 public import TopologyByExample.Cardinals.StandardOrdinals
 public import TopologyByExample.Cardinals.StandardOrigins
 public import TopologyByExample.Cardinals.StandardPlank
@@ -56,6 +79,8 @@ public import TopologyByExample.Cardinals.StandardQualitative
 public import TopologyByExample.Cardinals.StandardRays
 public import TopologyByExample.Cardinals.StandardRigidCube
 public import TopologyByExample.Cardinals.StandardRules
+public import TopologyByExample.Cardinals.StandardScaleSizes
+public import TopologyByExample.Cardinals.StandardSecondCountable
 public import TopologyByExample.Cardinals.StandardSequentialFan
 public import TopologyByExample.Cardinals.StandardSimpleProducts
 public import TopologyByExample.Cardinals.StandardStoneBaire
@@ -76,6 +101,8 @@ public import TopologyByExample.Cardinals.StandardStoneValues
 public import TopologyByExample.Cardinals.StandardStoneWilansky
 public import TopologyByExample.Cardinals.StandardTail
 public import TopologyByExample.Cardinals.StandardTailExamples
+public import TopologyByExample.Cardinals.StandardTightBounds
+public import TopologyByExample.Cardinals.StandardTightNovak
 public import TopologyByExample.Cardinals.StandardTreeProducts
 public import TopologyByExample.Cardinals.StandardUpper
 public import TopologyByExample.Cardinals.StandardWedge
@@ -86,9 +113,12 @@ public import TopologyByExample.Operators.CofinitePoint
 public import TopologyByExample.Operators.CorePowerTransfers
 public import TopologyByExample.Operators.CoreProductTransfers
 public import TopologyByExample.Operators.OpenExtension
+public import TopologyByExample.Operators.SmythPowerdomain.Basic
 public import TopologyByExample.Spaces.AlexandroffPlank
 public import TopologyByExample.Spaces.AlteredLongRay
+public import TopologyByExample.Spaces.AppertSpace
 public import TopologyByExample.Spaces.ArensFort
+public import TopologyByExample.Spaces.ArensSpace
 public import TopologyByExample.Spaces.BetaNWithOpenPointOverTwoUltrafilters
 public import TopologyByExample.Spaces.BiconnectedBridgeParacompactProfiles
 public import TopologyByExample.Spaces.BiconnectedBridgeProfiles
@@ -96,12 +126,16 @@ public import TopologyByExample.Spaces.BoxRealPower
 public import TopologyByExample.Spaces.CofiniteLeftRayOmegaOne
 public import TopologyByExample.Spaces.CofiniteRightRayOmegaOnePlusOne
 public import TopologyByExample.Spaces.CohenModifiedPlank
+public import TopologyByExample.Spaces.ColumnLimitGrid
 public import TopologyByExample.Spaces.CompactHausdorffBatch2Spaces
 public import TopologyByExample.Spaces.CompactHausdorffBatch4Independence
 public import TopologyByExample.Spaces.CompactHausdorffBatch4ZfcSpaces
 public import TopologyByExample.Spaces.CompactHausdorffHighWeightSpaces
 public import TopologyByExample.Spaces.CompactUltrafilterSpaces
+public import TopologyByExample.Spaces.ConcentricCircles
 public import TopologyByExample.Spaces.ContinuumCube
+public import TopologyByExample.Spaces.CountableCoreExampleBranches
+public import TopologyByExample.Spaces.CountableCoreProfile
 public import TopologyByExample.Spaces.CountableWedgeOmegaOnePlusOne
 public import TopologyByExample.Spaces.CuratedPruningPass2Spaces
 public import TopologyByExample.Spaces.DeletedDieudonnePlank
@@ -112,9 +146,12 @@ public import TopologyByExample.Spaces.DeletedTychonoffPlank
 public import TopologyByExample.Spaces.DieudonnePlankCardinality
 public import TopologyByExample.Spaces.DiscreteSourceCardinalities
 public import TopologyByExample.Spaces.DomainTheoryFrontierSpaces
+public import TopologyByExample.Spaces.DomainTheorySpaces
+public import TopologyByExample.Spaces.DoubleNovak
 public import TopologyByExample.Spaces.DoubleUltrafilter
 public import TopologyByExample.Spaces.FinitePresentation22851dff
 public import TopologyByExample.Spaces.FiniteSupportOrdinalPower
+public import TopologyByExample.Spaces.ForkPower
 public import TopologyByExample.Spaces.FortissimoCardinalities
 public import TopologyByExample.Spaces.FortissimoSierpinski
 public import TopologyByExample.Spaces.FortissimoTwoToC
@@ -128,6 +165,7 @@ public import TopologyByExample.Spaces.LeftRay
 public import TopologyByExample.Spaces.LexicographicHilbertCube
 public import TopologyByExample.Spaces.LexicographicPlaneGroup
 public import TopologyByExample.Spaces.LexicographicSquare
+public import TopologyByExample.Spaces.LineWithDoubledRationals
 public import TopologyByExample.Spaces.LiphamLocallyConnectedWitnesses
 public import TopologyByExample.Spaces.LongCircle
 public import TopologyByExample.Spaces.LongLexicographicOrder
@@ -142,9 +180,12 @@ public import TopologyByExample.Spaces.MisraPart04
 public import TopologyByExample.Spaces.MisraPart05
 public import TopologyByExample.Spaces.NaturalsContinuumPower
 public import TopologyByExample.Spaces.NaturalsSupercontinuumPower
+public import TopologyByExample.Spaces.NoetherianMAD
+public import TopologyByExample.Spaces.NovakCofiniteExtension
 public import TopologyByExample.Spaces.NovakCompleteNormal
 public import TopologyByExample.Spaces.NovakPair
 public import TopologyByExample.Spaces.NovakProperties
+public import TopologyByExample.Spaces.NovakSpace
 public import TopologyByExample.Spaces.OmegaOne
 public import TopologyByExample.Spaces.OmegaOnePlusOneDoubledEndpoint
 public import TopologyByExample.Spaces.OmegaOnePlusOnePlusReverseOmega
@@ -152,7 +193,10 @@ public import TopologyByExample.Spaces.OmegaOnePower
 public import TopologyByExample.Spaces.OpenNatIndiscreteLoopCube
 public import TopologyByExample.Spaces.OpenNatTychonoffPlank
 public import TopologyByExample.Spaces.OpenProblemFrontierSpaces
+public import TopologyByExample.Spaces.OpenProblemLiteratureSpaces
+public import TopologyByExample.Spaces.OrdinalFan
 public import TopologyByExample.Spaces.Pseudocircle
+public import TopologyByExample.Spaces.RationalKTopology
 public import TopologyByExample.Spaces.RealsCocountablePoint
 public import TopologyByExample.Spaces.RealsContinuumPower
 public import TopologyByExample.Spaces.ReverseNatExtensionOmegaOne
@@ -160,20 +204,24 @@ public import TopologyByExample.Spaces.RightOrderOmegaOneTailSpaces
 public import TopologyByExample.Spaces.RigidContinuumCube
 public import TopologyByExample.Spaces.RigidTreeExamples
 public import TopologyByExample.Spaces.RigidTreeLayer
+public import TopologyByExample.Spaces.ScaleDcpo
 public import TopologyByExample.Spaces.ScatteredOmegaOneInterval
 public import TopologyByExample.Spaces.ScatteredOmegaOneNatTail
 public import TopologyByExample.Spaces.SequentialFan
 public import TopologyByExample.Spaces.SingleUltrafilter
 public import TopologyByExample.Spaces.SorgenfreyLine
 public import TopologyByExample.Spaces.SorgenfreyPlane
+public import TopologyByExample.Spaces.SparseGapGrid
 public import TopologyByExample.Spaces.SplitIntervalPseudoArc
 public import TopologyByExample.Spaces.StoneCechRemainder
 public import TopologyByExample.Spaces.StrongUltrafilter
+public import TopologyByExample.Spaces.TightNovak
 public import TopologyByExample.Spaces.TsabanDSpace
 public import TopologyByExample.Spaces.UltrafilterCofinite
 public import TopologyByExample.Spaces.UltrafilterDiscreteExtension
 public import TopologyByExample.Spaces.UniformUltrafilterDoubledCantor
 public import TopologyByExample.Spaces.UniformUltrafilterOmegaOne
+public import TopologyByExample.Spaces.VaughanSpace
 public import TopologyByExample.Spaces.WilanskyUltrafilterSpace
 public import TopologyByExample.Theorems.CocountableTopology
 public import TopologyByExample.Theorems.CompactHausdorffProperties
@@ -569,6 +617,15 @@ example {X : Type} [TopologicalSpace X] (h0 : TopologyByExample.Cardinals.densit
 example {X : Type} [TopologicalSpace X] (h0 : TopologyByExample.Cardinals.density X ≤ (max 𝔠 TopologyByExample.Cardinals.Standard.uniformCharacter : Cardinal)) (h1 : TopologyByExample.Cardinals.piCharacter X ≤ (max 𝔠 TopologyByExample.Cardinals.Standard.uniformCharacter : Cardinal)) : TopologyByExample.Cardinals.piWeight X ≤ (max 𝔠 TopologyByExample.Cardinals.Standard.uniformCharacter : Cardinal) :=
   TopologyByExample.Cardinals.piWeight_le_of_density_piCharacter h0 h1
 
+example {X : Type} [TopologicalSpace X] (h0 : TopologyByExample.Cardinals.density X ≤ (TopologyByExample.Cardinals.Standard.boundingStar : Cardinal)) (h1 : TopologyByExample.Cardinals.piCharacter X ≤ (TopologyByExample.Cardinals.Standard.boundingStar : Cardinal)) : TopologyByExample.Cardinals.piWeight X ≤ (TopologyByExample.Cardinals.Standard.boundingStar : Cardinal) :=
+  TopologyByExample.Cardinals.piWeight_le_of_density_piCharacter h0 h1
+
+example {X : Type} [TopologicalSpace X] (h0 : TopologyByExample.Cardinals.density X ≤ (TopologyByExample.Cardinals.Standard.densityZeroCof : Cardinal)) (h1 : TopologyByExample.Cardinals.piCharacter X ≤ (TopologyByExample.Cardinals.Standard.densityZeroCof : Cardinal)) : TopologyByExample.Cardinals.piWeight X ≤ (TopologyByExample.Cardinals.Standard.densityZeroCof : Cardinal) :=
+  TopologyByExample.Cardinals.piWeight_le_of_density_piCharacter h0 h1
+
+example {X : Type} [TopologicalSpace X] (h0 : TopologyByExample.Cardinals.density X ≤ (TopologyByExample.Cardinals.Standard.ordinalFanCof : Cardinal)) (h1 : TopologyByExample.Cardinals.piCharacter X ≤ (TopologyByExample.Cardinals.Standard.ordinalFanCof : Cardinal)) : TopologyByExample.Cardinals.piWeight X ≤ (TopologyByExample.Cardinals.Standard.ordinalFanCof : Cardinal) :=
+  TopologyByExample.Cardinals.piWeight_le_of_density_piCharacter h0 h1
+
 example {X : Type} [TopologicalSpace X] (h0 : TopologyByExample.Cardinals.density X ≤ (TopologyByExample.CardinalCharacteristics.dominatingNumber : Cardinal)) (h1 : TopologyByExample.Cardinals.piCharacter X ≤ (TopologyByExample.CardinalCharacteristics.dominatingNumber : Cardinal)) : TopologyByExample.Cardinals.piWeight X ≤ (TopologyByExample.CardinalCharacteristics.dominatingNumber : Cardinal) :=
   TopologyByExample.Cardinals.piWeight_le_of_density_piCharacter h0 h1
 
@@ -668,6 +725,15 @@ example {X : Type} [TopologicalSpace X] (h0 : TopologyByExample.Cardinals.card X
 example {X : Type} [TopologicalSpace X] (h0 : TopologyByExample.Cardinals.card X ≤ (max 𝔠 TopologyByExample.Cardinals.Standard.uniformCharacter : Cardinal)) (h1 : TopologyByExample.Cardinals.character X ≤ (max 𝔠 TopologyByExample.Cardinals.Standard.uniformCharacter : Cardinal)) : TopologyByExample.Cardinals.weight X ≤ (max 𝔠 TopologyByExample.Cardinals.Standard.uniformCharacter : Cardinal) :=
   TopologyByExample.Cardinals.weight_le_of_card_character h0 h1
 
+example {X : Type} [TopologicalSpace X] (h0 : TopologyByExample.Cardinals.card X ≤ (TopologyByExample.Cardinals.Standard.boundingStar : Cardinal)) (h1 : TopologyByExample.Cardinals.character X ≤ (TopologyByExample.Cardinals.Standard.boundingStar : Cardinal)) : TopologyByExample.Cardinals.weight X ≤ (TopologyByExample.Cardinals.Standard.boundingStar : Cardinal) :=
+  TopologyByExample.Cardinals.weight_le_of_card_character h0 h1
+
+example {X : Type} [TopologicalSpace X] (h0 : TopologyByExample.Cardinals.card X ≤ (TopologyByExample.Cardinals.Standard.densityZeroCof : Cardinal)) (h1 : TopologyByExample.Cardinals.character X ≤ (TopologyByExample.Cardinals.Standard.densityZeroCof : Cardinal)) : TopologyByExample.Cardinals.weight X ≤ (TopologyByExample.Cardinals.Standard.densityZeroCof : Cardinal) :=
+  TopologyByExample.Cardinals.weight_le_of_card_character h0 h1
+
+example {X : Type} [TopologicalSpace X] (h0 : TopologyByExample.Cardinals.card X ≤ (TopologyByExample.Cardinals.Standard.ordinalFanCof : Cardinal)) (h1 : TopologyByExample.Cardinals.character X ≤ (TopologyByExample.Cardinals.Standard.ordinalFanCof : Cardinal)) : TopologyByExample.Cardinals.weight X ≤ (TopologyByExample.Cardinals.Standard.ordinalFanCof : Cardinal) :=
+  TopologyByExample.Cardinals.weight_le_of_card_character h0 h1
+
 example {X : Type} [TopologicalSpace X] (h0 : TopologyByExample.Cardinals.card X ≤ (TopologyByExample.CardinalCharacteristics.dominatingNumber : Cardinal)) (h1 : TopologyByExample.Cardinals.character X ≤ (TopologyByExample.CardinalCharacteristics.dominatingNumber : Cardinal)) : TopologyByExample.Cardinals.weight X ≤ (TopologyByExample.CardinalCharacteristics.dominatingNumber : Cardinal) :=
   TopologyByExample.Cardinals.weight_le_of_card_character h0 h1
 
@@ -761,6 +827,21 @@ example : 2 ^ (2^ℵ₁ : Cardinal) = (2 ^ ((2 : Cardinal) ^ ℵ₁) : Cardinal)
 example : (2^ℵ₁ : Cardinal) < 2 ^ (2^ℵ₁ : Cardinal) := Cardinal.cantor _
 example : 2 ^ (2^𝔠 : Cardinal) = (2 ^ ((2 : Cardinal) ^ 𝔠) : Cardinal) := rfl
 example : (2^𝔠 : Cardinal) < 2 ^ (2^𝔠 : Cardinal) := Cardinal.cantor _
+example : (ℵ₁ : Cardinal) ≤ (TopologyByExample.Cardinals.Standard.boundingStar : Cardinal) := TopologyByExample.Cardinals.Standard.aleph_one_le_boundingStar
+example : (TopologyByExample.Cardinals.Standard.boundingStar : Cardinal) ≤ (TopologyByExample.CardinalCharacteristics.dominatingNumber : Cardinal) := TopologyByExample.Cardinals.Standard.boundingStar_le_dominatingNumber
+assert_standard_axioms TopologyByExample.Cardinals.Standard.aleph_one_le_boundingStar
+assert_standard_axioms TopologyByExample.Cardinals.Standard.boundingStar_le_dominatingNumber
+
+example : (TopologyByExample.CardinalCharacteristics.dominatingNumber : Cardinal) ≤ (TopologyByExample.Cardinals.Standard.densityZeroCof : Cardinal) := TopologyByExample.Cardinals.Standard.dominating_le_densityZeroCof
+example : (TopologyByExample.Cardinals.Standard.densityZeroCof : Cardinal) ≤ (𝔠 : Cardinal) := TopologyByExample.Cardinals.Standard.densityZeroCof_le_continuum
+assert_standard_axioms TopologyByExample.Cardinals.Standard.dominating_le_densityZeroCof
+assert_standard_axioms TopologyByExample.Cardinals.Standard.densityZeroCof_le_continuum
+
+example : (ℵ₁ : Cardinal) ≤ (TopologyByExample.Cardinals.Standard.ordinalFanCof : Cardinal) := TopologyByExample.Cardinals.Standard.aleph_one_le_ordinalFanCof
+example : (TopologyByExample.Cardinals.Standard.ordinalFanCof : Cardinal) ≤ (2^ℵ₁ : Cardinal) := TopologyByExample.Cardinals.Standard.ordinalFanCof_le_power_one
+assert_standard_axioms TopologyByExample.Cardinals.Standard.aleph_one_le_ordinalFanCof
+assert_standard_axioms TopologyByExample.Cardinals.Standard.ordinalFanCof_le_power_one
+
 example : (ℵ₁ : Cardinal) ≤ ((𝔠 : Cardinal.{0}).ord.cof : Cardinal) := TopologyByExample.Cardinals.Standard.aleph_one_le_cofContinuum
 example : ((𝔠 : Cardinal.{0}).ord.cof : Cardinal) ≤ (𝔠 : Cardinal) := Ordinal.cof_ord_le _
 assert_standard_axioms TopologyByExample.Cardinals.Standard.aleph_one_le_cofContinuum
@@ -2632,10 +2713,50 @@ example : TopologyByExample.Cardinals.lindelofDegree TopologyByExample.OmegaOneT
   TopologyByExample.Cardinals.Standard.lindelofDegree_tail
 assert_standard_axioms TopologyByExample.Cardinals.Standard.lindelofDegree_tail
 
+example : Cardinal.mk TopologyByExample.OmegaOneTailNovak = (2^𝔠 : Cardinal) :=
+  TopologyByExample.Cardinals.Standard.tailNovak_size
+assert_standard_axioms TopologyByExample.Cardinals.Standard.tailNovak_size
+
+example : TopologyByExample.Cardinals.weight TopologyByExample.OmegaOneTailNovak ≤ (𝔠 : Cardinal) :=
+  TopologyByExample.Cardinals.Standard.tailNovak_weight
+assert_standard_axioms TopologyByExample.Cardinals.Standard.tailNovak_weight
+
+example : (𝔠 : Cardinal) ≤ TopologyByExample.Cardinals.spread TopologyByExample.OmegaOneTailNovak :=
+  TopologyByExample.Cardinals.Standard.tailNovak_spread
+assert_standard_axioms TopologyByExample.Cardinals.Standard.tailNovak_spread
+
+example : (𝔠 : Cardinal) ≤ TopologyByExample.Cardinals.tightness TopologyByExample.OmegaOneTailNovak :=
+  TopologyByExample.Cardinals.Standard.tailNovak_tightness
+assert_standard_axioms TopologyByExample.Cardinals.Standard.tailNovak_tightness
+
+example : TopologyByExample.Cardinals.piCharacter TopologyByExample.OmegaOneTailNovak ≤ (ℵ₀ : Cardinal) :=
+  TopologyByExample.Cardinals.Standard.tailNovak_piCharacter
+assert_standard_axioms TopologyByExample.Cardinals.Standard.tailNovak_piCharacter
+
 -- omega-one-tail-novak-indiscrete
 example : TopologyByExample.Cardinals.lindelofDegree TopologyByExample.OmegaOneTailNovakIndiscrete = (ℵ₁ : Cardinal) :=
   TopologyByExample.Cardinals.Standard.lindelofDegree_tail
 assert_standard_axioms TopologyByExample.Cardinals.Standard.lindelofDegree_tail
+
+example : Cardinal.mk TopologyByExample.OmegaOneTailNovakIndiscrete = (2^𝔠 : Cardinal) :=
+  TopologyByExample.Cardinals.Standard.tailNovakIndiscrete_size
+assert_standard_axioms TopologyByExample.Cardinals.Standard.tailNovakIndiscrete_size
+
+example : TopologyByExample.Cardinals.weight TopologyByExample.OmegaOneTailNovakIndiscrete ≤ (𝔠 : Cardinal) :=
+  TopologyByExample.Cardinals.Standard.tailNovakIndiscrete_weight
+assert_standard_axioms TopologyByExample.Cardinals.Standard.tailNovakIndiscrete_weight
+
+example : (𝔠 : Cardinal) ≤ TopologyByExample.Cardinals.spread TopologyByExample.OmegaOneTailNovakIndiscrete :=
+  TopologyByExample.Cardinals.Standard.tailNovakIndiscrete_spread
+assert_standard_axioms TopologyByExample.Cardinals.Standard.tailNovakIndiscrete_spread
+
+example : (𝔠 : Cardinal) ≤ TopologyByExample.Cardinals.tightness TopologyByExample.OmegaOneTailNovakIndiscrete :=
+  TopologyByExample.Cardinals.Standard.tailNovakIndiscrete_tightness
+assert_standard_axioms TopologyByExample.Cardinals.Standard.tailNovakIndiscrete_tightness
+
+example : TopologyByExample.Cardinals.piCharacter TopologyByExample.OmegaOneTailNovakIndiscrete ≤ (ℵ₀ : Cardinal) :=
+  TopologyByExample.Cardinals.Standard.tailNovakIndiscrete_piCharacter
+assert_standard_axioms TopologyByExample.Cardinals.Standard.tailNovakIndiscrete_piCharacter
 
 -- omega-one-tail-omega-one
 example : Cardinal.mk TopologyByExample.OmegaOneTailOmegaOne = (ℵ₁ : Cardinal) :=
@@ -2733,6 +2854,449 @@ assert_standard_axioms TopologyByExample.Cardinals.Standard.pseudocharacter_cohe
 example : (ℵ₁ : Cardinal) ≤ TopologyByExample.Cardinals.extent TopologyByExample.CohenModifiedPlank :=
   TopologyByExample.Cardinals.Standard.extent_cohen
 assert_standard_axioms TopologyByExample.Cardinals.Standard.extent_cohen
+
+-- fitzpatrick-zhou-cdh-non-polish-metric
+example : Cardinal.mk TopologyByExample.OpenProblemLiteratureSpaces.FitzpatrickZhouCdhNonPolishMetric = (ℵ₁ : Cardinal) :=
+  TopologyByExample.Cardinals.Standard.fitzpatrickZhou_size
+assert_standard_axioms TopologyByExample.Cardinals.Standard.fitzpatrickZhou_size
+
+-- scale-dcpo
+example : Cardinal.mk TopologyByExample.ScaleDcpo = (TopologyByExample.CardinalCharacteristics.dominatingNumber : Cardinal) :=
+  TopologyByExample.Cardinals.Standard.scaleDcpo_size
+assert_standard_axioms TopologyByExample.Cardinals.Standard.scaleDcpo_size
+
+-- rational-k-topology
+example : Cardinal.mk TopologyByExample.RationalKTopology = (𝔠 : Cardinal) :=
+  TopologyByExample.Cardinals.Standard.mk_rationalK
+assert_standard_axioms TopologyByExample.Cardinals.Standard.mk_rationalK
+
+-- line-with-doubled-rationals
+example : Cardinal.mk TopologyByExample.LineWithDoubledRationals = (𝔠 : Cardinal) :=
+  TopologyByExample.Cardinals.Standard.mk_doubledRationals
+assert_standard_axioms TopologyByExample.Cardinals.Standard.mk_doubledRationals
+
+-- smyth-powerdomain-rationals
+example : Cardinal.mk (TopologyByExample.SmythPowerdomain ℚ) = (𝔠 : Cardinal) :=
+  TopologyByExample.Cardinals.Standard.mk_smythRat
+assert_standard_axioms TopologyByExample.Cardinals.Standard.mk_smythRat
+
+-- almost-disjoint-noetherian-nat
+example : (𝔠 : Cardinal) ≤ TopologyByExample.Cardinals.piWeight TopologyByExample.AlmostDisjointNoetherianNat :=
+  TopologyByExample.Cardinals.Standard.almostDisjoint_piWeight
+assert_standard_axioms TopologyByExample.Cardinals.Standard.almostDisjoint_piWeight
+
+-- appert-space
+example : TopologyByExample.Cardinals.character TopologyByExample.Appert = (TopologyByExample.Cardinals.Standard.densityZeroCof : Cardinal) :=
+  TopologyByExample.Cardinals.Standard.appert_character
+assert_standard_axioms TopologyByExample.Cardinals.Standard.appert_character
+
+-- arens-space
+example : TopologyByExample.Cardinals.character TopologyByExample.ArensSpace = (TopologyByExample.CardinalCharacteristics.dominatingNumber : Cardinal) :=
+  TopologyByExample.Cardinals.Standard.arens_character
+assert_standard_axioms TopologyByExample.Cardinals.Standard.arens_character
+
+-- cofinite-point-countable-branch-space
+example : (𝔠 : Cardinal) ≤ TopologyByExample.Cardinals.weight (TopologyByExample.CofinitePoint TopologyByExample.CountableCoreExample.Point) :=
+  TopologyByExample.Cardinals.Standard.cofiniteBranch_weight
+assert_standard_axioms TopologyByExample.Cardinals.Standard.cofiniteBranch_weight
+
+example : TopologyByExample.Cardinals.piWeight (TopologyByExample.CofinitePoint TopologyByExample.CountableCoreExample.Point) = (ℵ₀ : Cardinal) :=
+  TopologyByExample.Cardinals.Standard.cofiniteBranch_piWeight
+assert_standard_axioms TopologyByExample.Cardinals.Standard.cofiniteBranch_piWeight
+
+-- cofinite-point-duplicate-countable-branch-space
+example : (𝔠 : Cardinal) ≤ TopologyByExample.Cardinals.weight (TopologyByExample.CofinitePoint (TopologyByExample.AlexandroffDuplicate TopologyByExample.CountableCoreExample.Point)) :=
+  TopologyByExample.Cardinals.Standard.cofiniteDuplicateBranch_weight
+assert_standard_axioms TopologyByExample.Cardinals.Standard.cofiniteDuplicateBranch_weight
+
+example : TopologyByExample.Cardinals.piWeight (TopologyByExample.CofinitePoint (TopologyByExample.AlexandroffDuplicate TopologyByExample.CountableCoreExample.Point)) = (ℵ₀ : Cardinal) :=
+  TopologyByExample.Cardinals.Standard.cofiniteDuplicateBranch_piWeight
+assert_standard_axioms TopologyByExample.Cardinals.Standard.cofiniteDuplicateBranch_piWeight
+
+-- countable-branch-space
+example : (𝔠 : Cardinal) ≤ TopologyByExample.Cardinals.weight TopologyByExample.CountableCoreExample.Point :=
+  TopologyByExample.Cardinals.Standard.branch_weight
+assert_standard_axioms TopologyByExample.Cardinals.Standard.branch_weight
+
+example : TopologyByExample.Cardinals.piWeight TopologyByExample.CountableCoreExample.Point = (ℵ₀ : Cardinal) :=
+  TopologyByExample.Cardinals.Standard.branch_piWeight
+assert_standard_axioms TopologyByExample.Cardinals.Standard.branch_piWeight
+
+-- duplicate-countable-branch-space
+example : (𝔠 : Cardinal) ≤ TopologyByExample.Cardinals.weight (TopologyByExample.AlexandroffDuplicate TopologyByExample.CountableCoreExample.Point) :=
+  TopologyByExample.Cardinals.Standard.duplicateBranch_weight
+assert_standard_axioms TopologyByExample.Cardinals.Standard.duplicateBranch_weight
+
+example : TopologyByExample.Cardinals.piWeight (TopologyByExample.AlexandroffDuplicate TopologyByExample.CountableCoreExample.Point) = (ℵ₀ : Cardinal) :=
+  TopologyByExample.Cardinals.Standard.duplicateBranch_piWeight
+assert_standard_axioms TopologyByExample.Cardinals.Standard.duplicateBranch_piWeight
+
+-- noetherian-mad
+example : (𝔠 : Cardinal) ≤ TopologyByExample.Cardinals.piWeight TopologyByExample.NoetherianMAD.Space :=
+  TopologyByExample.Cardinals.Standard.noetherianMAD_piWeight
+assert_standard_axioms TopologyByExample.Cardinals.Standard.noetherianMAD_piWeight
+
+-- opc-column-limit-grid
+example : TopologyByExample.Cardinals.character (OnePoint TopologyByExample.ColumnLimitGrid) = (TopologyByExample.CardinalCharacteristics.dominatingNumber : Cardinal) :=
+  TopologyByExample.Cardinals.Standard.opc_column_character
+assert_standard_axioms TopologyByExample.Cardinals.Standard.opc_column_character
+
+-- opc-rationals
+example : TopologyByExample.Cardinals.character (OnePoint ℚ) = (TopologyByExample.CardinalCharacteristics.dominatingNumber : Cardinal) :=
+  TopologyByExample.Cardinals.Standard.opc_rationals_character
+assert_standard_axioms TopologyByExample.Cardinals.Standard.opc_rationals_character
+
+-- opc-rationals-square
+example : TopologyByExample.Cardinals.character (OnePoint ℚ × OnePoint ℚ) = (TopologyByExample.CardinalCharacteristics.dominatingNumber : Cardinal) :=
+  TopologyByExample.Cardinals.Standard.opc_rationals_square_character
+assert_standard_axioms TopologyByExample.Cardinals.Standard.opc_rationals_square_character
+
+-- sparse-gap-grid
+example : TopologyByExample.Cardinals.character TopologyByExample.Spaces.SparseGapGrid.X ≤ (TopologyByExample.CardinalCharacteristics.dominatingNumber : Cardinal) :=
+  TopologyByExample.Cardinals.Standard.sparse_character
+assert_standard_axioms TopologyByExample.Cardinals.Standard.sparse_character
+
+example : (TopologyByExample.CardinalCharacteristics.dominatingNumber : Cardinal) ≤ TopologyByExample.Cardinals.piWeight TopologyByExample.Spaces.SparseGapGrid.X :=
+  TopologyByExample.Cardinals.Standard.sparse_piWeight
+assert_standard_axioms TopologyByExample.Cardinals.Standard.sparse_piWeight
+
+-- countable-power-real-cofinite-fan
+example : (TopologyByExample.Cardinals.Standard.boundingStar : Cardinal) ≤ TopologyByExample.Cardinals.tightness (ℕ → TopologyByExample.CorePowerTransfers.RealCofiniteFan) :=
+  TopologyByExample.Cardinals.Standard.FanProduct.tightness_power
+assert_standard_axioms TopologyByExample.Cardinals.Standard.FanProduct.tightness_power
+
+example : (𝔠 : Cardinal) ≤ TopologyByExample.Cardinals.cellularity (ℕ → TopologyByExample.CorePowerTransfers.RealCofiniteFan) :=
+  TopologyByExample.Cardinals.Standard.FanProduct.cellularity_power
+assert_standard_axioms TopologyByExample.Cardinals.Standard.FanProduct.cellularity_power
+
+example : (𝔠 : Cardinal) ≤ TopologyByExample.Cardinals.extent (ℕ → TopologyByExample.CorePowerTransfers.RealCofiniteFan) :=
+  TopologyByExample.Cardinals.Standard.FanProduct.extent_power
+assert_standard_axioms TopologyByExample.Cardinals.Standard.FanProduct.extent_power
+
+example : (𝔠 : Cardinal) ≤ TopologyByExample.Cardinals.pseudocharacter (ℕ → TopologyByExample.CorePowerTransfers.RealCofiniteFan) :=
+  TopologyByExample.Cardinals.Standard.FanProduct.pseudocharacter_power
+assert_standard_axioms TopologyByExample.Cardinals.Standard.FanProduct.pseudocharacter_power
+
+example : (TopologyByExample.Cardinals.Standard.dominatingReal : Cardinal) ≤ TopologyByExample.Cardinals.character (ℕ → TopologyByExample.CorePowerTransfers.RealCofiniteFan) :=
+  TopologyByExample.Cardinals.Standard.FanProduct.character_power
+assert_standard_axioms TopologyByExample.Cardinals.Standard.FanProduct.character_power
+
+example : TopologyByExample.Cardinals.piCharacter (ℕ → TopologyByExample.CorePowerTransfers.RealCofiniteFan) ≤ (ℵ₀ : Cardinal) :=
+  TopologyByExample.Cardinals.Standard.FanProduct.piCharacter_power
+assert_standard_axioms TopologyByExample.Cardinals.Standard.FanProduct.piCharacter_power
+
+example : TopologyByExample.Cardinals.weight (ℕ → TopologyByExample.CorePowerTransfers.RealCofiniteFan) ≤ (TopologyByExample.Cardinals.Standard.dominatingReal : Cardinal) :=
+  TopologyByExample.Cardinals.Standard.FanProduct.weight_power
+assert_standard_axioms TopologyByExample.Cardinals.Standard.FanProduct.weight_power
+
+-- sequential-fan-times-continuum-fan
+example : (𝔠 : Cardinal) ≤ TopologyByExample.Cardinals.cellularity (TopologyByExample.SequentialFan × TopologyByExample.CoreProductTransfers.ContinuumSequentialFan) :=
+  TopologyByExample.Cardinals.Standard.FanProduct.cellularity_lower
+assert_standard_axioms TopologyByExample.Cardinals.Standard.FanProduct.cellularity_lower
+
+example : (𝔠 : Cardinal) ≤ TopologyByExample.Cardinals.extent (TopologyByExample.SequentialFan × TopologyByExample.CoreProductTransfers.ContinuumSequentialFan) :=
+  TopologyByExample.Cardinals.Standard.FanProduct.extent_lower
+assert_standard_axioms TopologyByExample.Cardinals.Standard.FanProduct.extent_lower
+
+example : TopologyByExample.Cardinals.character (TopologyByExample.SequentialFan × TopologyByExample.CoreProductTransfers.ContinuumSequentialFan) = (TopologyByExample.Cardinals.Standard.dominatingReal : Cardinal) :=
+  TopologyByExample.Cardinals.Standard.FanProduct.character_eq
+assert_standard_axioms TopologyByExample.Cardinals.Standard.FanProduct.character_eq
+
+example : TopologyByExample.Cardinals.piCharacter (TopologyByExample.SequentialFan × TopologyByExample.CoreProductTransfers.ContinuumSequentialFan) ≤ (ℵ₀ : Cardinal) :=
+  TopologyByExample.Cardinals.Standard.FanProduct.piCharacter_bound
+assert_standard_axioms TopologyByExample.Cardinals.Standard.FanProduct.piCharacter_bound
+
+example : TopologyByExample.Cardinals.pseudocharacter (TopologyByExample.SequentialFan × TopologyByExample.CoreProductTransfers.ContinuumSequentialFan) = (ℵ₀ : Cardinal) :=
+  TopologyByExample.Cardinals.Standard.FanProduct.pseudocharacter_eq
+assert_standard_axioms TopologyByExample.Cardinals.Standard.FanProduct.pseudocharacter_eq
+
+example : TopologyByExample.Cardinals.tightness (TopologyByExample.SequentialFan × TopologyByExample.CoreProductTransfers.ContinuumSequentialFan) = (TopologyByExample.Cardinals.Standard.boundingStar : Cardinal) :=
+  TopologyByExample.Cardinals.Standard.FanProduct.tightness_eq
+assert_standard_axioms TopologyByExample.Cardinals.Standard.FanProduct.tightness_eq
+
+-- fork-power
+example : (ℵ₁ : Cardinal) ≤ TopologyByExample.Cardinals.piCharacter TopologyByExample.ForkPower :=
+  TopologyByExample.Cardinals.Standard.Fork.piCharacter_lower
+assert_standard_axioms TopologyByExample.Cardinals.Standard.Fork.piCharacter_lower
+
+example : TopologyByExample.Cardinals.weight TopologyByExample.ForkPower ≤ (ℵ₁ : Cardinal) :=
+  TopologyByExample.Cardinals.Standard.Fork.weight_bound
+assert_standard_axioms TopologyByExample.Cardinals.Standard.Fork.weight_bound
+
+example : TopologyByExample.Cardinals.lindelofDegree TopologyByExample.ForkPower ≤ (ℵ₀ : Cardinal) :=
+  TopologyByExample.Cardinals.Standard.Fork.lindelof
+assert_standard_axioms TopologyByExample.Cardinals.Standard.Fork.lindelof
+
+example : Cardinal.mk TopologyByExample.ForkPower = (ℵ₁ : Cardinal) :=
+  TopologyByExample.Cardinals.Standard.Fork.size_eq
+assert_standard_axioms TopologyByExample.Cardinals.Standard.Fork.size_eq
+
+-- vaughan-space
+example : Cardinal.mk TopologyByExample.VaughanSpace = (ℵ₁ : Cardinal) :=
+  TopologyByExample.Cardinals.Standard.mk_vaughan
+assert_standard_axioms TopologyByExample.Cardinals.Standard.mk_vaughan
+
+-- ordinal-fan
+example : Cardinal.mk TopologyByExample.OrdinalFan = (ℵ₁ : Cardinal) :=
+  TopologyByExample.Cardinals.Standard.mk_ordinalFan
+assert_standard_axioms TopologyByExample.Cardinals.Standard.mk_ordinalFan
+
+example : TopologyByExample.Cardinals.piCharacter TopologyByExample.OrdinalFan ≤ (ℵ₀ : Cardinal) :=
+  TopologyByExample.Cardinals.Standard.piCharacter_ordinalFan
+assert_standard_axioms TopologyByExample.Cardinals.Standard.piCharacter_ordinalFan
+
+example : TopologyByExample.Cardinals.pseudocharacter TopologyByExample.OrdinalFan = (ℵ₀ : Cardinal) :=
+  TopologyByExample.Cardinals.Standard.pseudocharacter_ordinalFan
+assert_standard_axioms TopologyByExample.Cardinals.Standard.pseudocharacter_ordinalFan
+
+example : TopologyByExample.Cardinals.weight TopologyByExample.OrdinalFan = (TopologyByExample.Cardinals.Standard.ordinalFanCof : Cardinal) :=
+  TopologyByExample.Cardinals.Standard.weight_ordinalFan
+assert_standard_axioms TopologyByExample.Cardinals.Standard.weight_ordinalFan
+
+example : TopologyByExample.Cardinals.character TopologyByExample.OrdinalFan = (TopologyByExample.Cardinals.Standard.ordinalFanCof : Cardinal) :=
+  TopologyByExample.Cardinals.Standard.character_ordinalFan
+assert_standard_axioms TopologyByExample.Cardinals.Standard.character_ordinalFan
+
+-- novak-space
+example : (𝔠 : Cardinal) ≤ TopologyByExample.Cardinals.spread TopologyByExample.NovakSpace.Carrier :=
+  TopologyByExample.Cardinals.Standard.novak_spread
+assert_standard_axioms TopologyByExample.Cardinals.Standard.novak_spread
+
+example : (𝔠 : Cardinal) ≤ TopologyByExample.Cardinals.tightness TopologyByExample.NovakSpace.Carrier :=
+  TopologyByExample.Cardinals.Standard.novak_tightness
+assert_standard_axioms TopologyByExample.Cardinals.Standard.novak_tightness
+
+example : (𝔠 : Cardinal) ≤ TopologyByExample.Cardinals.pseudocharacter TopologyByExample.NovakSpace.Carrier :=
+  TopologyByExample.Cardinals.Standard.novak_pseudocharacter
+assert_standard_axioms TopologyByExample.Cardinals.Standard.novak_pseudocharacter
+
+example : (𝔠 : Cardinal) ≤ TopologyByExample.Cardinals.lindelofDegree TopologyByExample.NovakSpace.Carrier :=
+  TopologyByExample.Cardinals.Standard.novak_lindelofDegree
+assert_standard_axioms TopologyByExample.Cardinals.Standard.novak_lindelofDegree
+
+example : TopologyByExample.Cardinals.piWeight TopologyByExample.NovakSpace.Carrier ≤ (ℵ₀ : Cardinal) :=
+  TopologyByExample.Cardinals.Standard.novak_piWeight
+assert_standard_axioms TopologyByExample.Cardinals.Standard.novak_piWeight
+
+-- double-novak
+example : Cardinal.mk TopologyByExample.DoubleNovak.Space = (2^𝔠 : Cardinal) :=
+  TopologyByExample.Cardinals.Standard.doubleNovak_size
+assert_standard_axioms TopologyByExample.Cardinals.Standard.doubleNovak_size
+
+example : TopologyByExample.Cardinals.weight TopologyByExample.DoubleNovak.Space ≤ (𝔠 : Cardinal) :=
+  TopologyByExample.Cardinals.Standard.doubleNovak_weight
+assert_standard_axioms TopologyByExample.Cardinals.Standard.doubleNovak_weight
+
+example : (𝔠 : Cardinal) ≤ TopologyByExample.Cardinals.spread TopologyByExample.DoubleNovak.Space :=
+  TopologyByExample.Cardinals.Standard.doubleNovak_spread
+assert_standard_axioms TopologyByExample.Cardinals.Standard.doubleNovak_spread
+
+example : (𝔠 : Cardinal) ≤ TopologyByExample.Cardinals.tightness TopologyByExample.DoubleNovak.Space :=
+  TopologyByExample.Cardinals.Standard.doubleNovak_tightness
+assert_standard_axioms TopologyByExample.Cardinals.Standard.doubleNovak_tightness
+
+example : (𝔠 : Cardinal) ≤ TopologyByExample.Cardinals.pseudocharacter TopologyByExample.DoubleNovak.Space :=
+  TopologyByExample.Cardinals.Standard.doubleNovak_pseudocharacter
+assert_standard_axioms TopologyByExample.Cardinals.Standard.doubleNovak_pseudocharacter
+
+example : (𝔠 : Cardinal) ≤ TopologyByExample.Cardinals.lindelofDegree TopologyByExample.DoubleNovak.Space :=
+  TopologyByExample.Cardinals.Standard.doubleNovak_lindelofDegree
+assert_standard_axioms TopologyByExample.Cardinals.Standard.doubleNovak_lindelofDegree
+
+example : TopologyByExample.Cardinals.piWeight TopologyByExample.DoubleNovak.Space ≤ (ℵ₀ : Cardinal) :=
+  TopologyByExample.Cardinals.Standard.doubleNovak_piWeight
+assert_standard_axioms TopologyByExample.Cardinals.Standard.doubleNovak_piWeight
+
+-- tight-novak
+example : Cardinal.mk TopologyByExample.TightNovak.Space = (2^𝔠 : Cardinal) :=
+  TopologyByExample.Cardinals.Standard.tightNovak_size
+assert_standard_axioms TopologyByExample.Cardinals.Standard.tightNovak_size
+
+example : (2^𝔠 : Cardinal) ≤ TopologyByExample.Cardinals.spread TopologyByExample.TightNovak.Space :=
+  TopologyByExample.Cardinals.Standard.tightNovak_spread
+assert_standard_axioms TopologyByExample.Cardinals.Standard.tightNovak_spread
+
+example : (2^𝔠 : Cardinal) ≤ TopologyByExample.Cardinals.lindelofDegree TopologyByExample.TightNovak.Space :=
+  TopologyByExample.Cardinals.Standard.tightNovak_lindelofDegree
+assert_standard_axioms TopologyByExample.Cardinals.Standard.tightNovak_lindelofDegree
+
+example : TopologyByExample.Cardinals.piWeight TopologyByExample.TightNovak.Space ≤ (ℵ₀ : Cardinal) :=
+  TopologyByExample.Cardinals.Standard.tightNovak_piWeight
+assert_standard_axioms TopologyByExample.Cardinals.Standard.tightNovak_piWeight
+
+example : (𝔠 : Cardinal) ≤ TopologyByExample.Cardinals.character TopologyByExample.TightNovak.Space :=
+  TopologyByExample.Cardinals.Standard.tightNovak_character
+assert_standard_axioms TopologyByExample.Cardinals.Standard.tightNovak_character
+
+example : TopologyByExample.Cardinals.pseudocharacter TopologyByExample.TightNovak.Space ≤ (𝔠 : Cardinal) :=
+  TopologyByExample.Cardinals.Standard.tightNovak_pseudocharacter
+assert_standard_axioms TopologyByExample.Cardinals.Standard.tightNovak_pseudocharacter
+
+example : TopologyByExample.Cardinals.weight TopologyByExample.TightNovak.Space ≤ (2 ^ ((2 : Cardinal) ^ 𝔠) : Cardinal) :=
+  TopologyByExample.Cardinals.Standard.tightNovak_weight
+assert_standard_axioms TopologyByExample.Cardinals.Standard.tightNovak_weight
+
+-- double-tight-novak
+example : Cardinal.mk TopologyByExample.DoubleTightNovak.Space = (2^𝔠 : Cardinal) :=
+  TopologyByExample.Cardinals.Standard.doubleTightNovak_size
+assert_standard_axioms TopologyByExample.Cardinals.Standard.doubleTightNovak_size
+
+example : (2^𝔠 : Cardinal) ≤ TopologyByExample.Cardinals.spread TopologyByExample.DoubleTightNovak.Space :=
+  TopologyByExample.Cardinals.Standard.doubleTightNovak_spread
+assert_standard_axioms TopologyByExample.Cardinals.Standard.doubleTightNovak_spread
+
+example : (2^𝔠 : Cardinal) ≤ TopologyByExample.Cardinals.lindelofDegree TopologyByExample.DoubleTightNovak.Space :=
+  TopologyByExample.Cardinals.Standard.doubleTightNovak_lindelofDegree
+assert_standard_axioms TopologyByExample.Cardinals.Standard.doubleTightNovak_lindelofDegree
+
+example : TopologyByExample.Cardinals.piWeight TopologyByExample.DoubleTightNovak.Space ≤ (ℵ₀ : Cardinal) :=
+  TopologyByExample.Cardinals.Standard.doubleTightNovak_piWeight
+assert_standard_axioms TopologyByExample.Cardinals.Standard.doubleTightNovak_piWeight
+
+example : (𝔠 : Cardinal) ≤ TopologyByExample.Cardinals.character TopologyByExample.DoubleTightNovak.Space :=
+  TopologyByExample.Cardinals.Standard.doubleTightNovak_character
+assert_standard_axioms TopologyByExample.Cardinals.Standard.doubleTightNovak_character
+
+example : TopologyByExample.Cardinals.pseudocharacter TopologyByExample.DoubleTightNovak.Space ≤ (𝔠 : Cardinal) :=
+  TopologyByExample.Cardinals.Standard.doubleTightNovak_pseudocharacter
+assert_standard_axioms TopologyByExample.Cardinals.Standard.doubleTightNovak_pseudocharacter
+
+example : TopologyByExample.Cardinals.weight TopologyByExample.DoubleTightNovak.Space ≤ (2 ^ ((2 : Cardinal) ^ 𝔠) : Cardinal) :=
+  TopologyByExample.Cardinals.Standard.doubleTightNovak_weight
+assert_standard_axioms TopologyByExample.Cardinals.Standard.doubleTightNovak_weight
+
+-- novak-cofinite-extension
+example : Cardinal.mk TopologyByExample.Spaces.NovakCofiniteExtension.Space = (2^𝔠 : Cardinal) :=
+  TopologyByExample.Cardinals.Standard.novakCofinite_size
+assert_standard_axioms TopologyByExample.Cardinals.Standard.novakCofinite_size
+
+example : TopologyByExample.Cardinals.weight TopologyByExample.Spaces.NovakCofiniteExtension.Space ≤ (𝔠 : Cardinal) :=
+  TopologyByExample.Cardinals.Standard.novakCofinite_weight
+assert_standard_axioms TopologyByExample.Cardinals.Standard.novakCofinite_weight
+
+example : (𝔠 : Cardinal) ≤ TopologyByExample.Cardinals.spread TopologyByExample.Spaces.NovakCofiniteExtension.Space :=
+  TopologyByExample.Cardinals.Standard.novakCofinite_spread
+assert_standard_axioms TopologyByExample.Cardinals.Standard.novakCofinite_spread
+
+example : (𝔠 : Cardinal) ≤ TopologyByExample.Cardinals.tightness TopologyByExample.Spaces.NovakCofiniteExtension.Space :=
+  TopologyByExample.Cardinals.Standard.novakCofinite_tightness
+assert_standard_axioms TopologyByExample.Cardinals.Standard.novakCofinite_tightness
+
+example : (𝔠 : Cardinal) ≤ TopologyByExample.Cardinals.pseudocharacter TopologyByExample.Spaces.NovakCofiniteExtension.Space :=
+  TopologyByExample.Cardinals.Standard.novakCofinite_pseudocharacter
+assert_standard_axioms TopologyByExample.Cardinals.Standard.novakCofinite_pseudocharacter
+
+example : (𝔠 : Cardinal) ≤ TopologyByExample.Cardinals.lindelofDegree TopologyByExample.Spaces.NovakCofiniteExtension.Space :=
+  TopologyByExample.Cardinals.Standard.novakCofinite_lindelofDegree
+assert_standard_axioms TopologyByExample.Cardinals.Standard.novakCofinite_lindelofDegree
+
+example : (𝔠 : Cardinal) ≤ TopologyByExample.Cardinals.piCharacter TopologyByExample.Spaces.NovakCofiniteExtension.Space :=
+  TopologyByExample.Cardinals.Standard.novakCofinite_piCharacter
+assert_standard_axioms TopologyByExample.Cardinals.Standard.novakCofinite_piCharacter
+
+-- novak-cofinite-extension-square
+example : Cardinal.mk (TopologyByExample.Spaces.NovakCofiniteExtension.Space × TopologyByExample.Spaces.NovakCofiniteExtension.Space) = (2^𝔠 : Cardinal) :=
+  TopologyByExample.Cardinals.Standard.novakCofiniteSquare_size
+assert_standard_axioms TopologyByExample.Cardinals.Standard.novakCofiniteSquare_size
+
+example : TopologyByExample.Cardinals.weight (TopologyByExample.Spaces.NovakCofiniteExtension.Space × TopologyByExample.Spaces.NovakCofiniteExtension.Space) ≤ (𝔠 : Cardinal) :=
+  TopologyByExample.Cardinals.Standard.novakCofiniteSquare_weight
+assert_standard_axioms TopologyByExample.Cardinals.Standard.novakCofiniteSquare_weight
+
+example : (𝔠 : Cardinal) ≤ TopologyByExample.Cardinals.spread (TopologyByExample.Spaces.NovakCofiniteExtension.Space × TopologyByExample.Spaces.NovakCofiniteExtension.Space) :=
+  TopologyByExample.Cardinals.Standard.novakCofiniteSquare_spread
+assert_standard_axioms TopologyByExample.Cardinals.Standard.novakCofiniteSquare_spread
+
+example : (𝔠 : Cardinal) ≤ TopologyByExample.Cardinals.tightness (TopologyByExample.Spaces.NovakCofiniteExtension.Space × TopologyByExample.Spaces.NovakCofiniteExtension.Space) :=
+  TopologyByExample.Cardinals.Standard.novakCofiniteSquare_tightness
+assert_standard_axioms TopologyByExample.Cardinals.Standard.novakCofiniteSquare_tightness
+
+example : (𝔠 : Cardinal) ≤ TopologyByExample.Cardinals.pseudocharacter (TopologyByExample.Spaces.NovakCofiniteExtension.Space × TopologyByExample.Spaces.NovakCofiniteExtension.Space) :=
+  TopologyByExample.Cardinals.Standard.novakCofiniteSquare_pseudocharacter
+assert_standard_axioms TopologyByExample.Cardinals.Standard.novakCofiniteSquare_pseudocharacter
+
+example : (𝔠 : Cardinal) ≤ TopologyByExample.Cardinals.lindelofDegree (TopologyByExample.Spaces.NovakCofiniteExtension.Space × TopologyByExample.Spaces.NovakCofiniteExtension.Space) :=
+  TopologyByExample.Cardinals.Standard.novakCofiniteSquare_lindelofDegree
+assert_standard_axioms TopologyByExample.Cardinals.Standard.novakCofiniteSquare_lindelofDegree
+
+example : (𝔠 : Cardinal) ≤ TopologyByExample.Cardinals.piCharacter (TopologyByExample.Spaces.NovakCofiniteExtension.Space × TopologyByExample.Spaces.NovakCofiniteExtension.Space) :=
+  TopologyByExample.Cardinals.Standard.novakCofiniteSquare_piCharacter
+assert_standard_axioms TopologyByExample.Cardinals.Standard.novakCofiniteSquare_piCharacter
+
+-- countable-power-novak-cofinite-extension
+example : Cardinal.mk (ℕ → TopologyByExample.Spaces.NovakCofiniteExtension.Space) = (2^𝔠 : Cardinal) :=
+  TopologyByExample.Cardinals.Standard.novakCofinitePower_size
+assert_standard_axioms TopologyByExample.Cardinals.Standard.novakCofinitePower_size
+
+example : TopologyByExample.Cardinals.weight (ℕ → TopologyByExample.Spaces.NovakCofiniteExtension.Space) ≤ (𝔠 : Cardinal) :=
+  TopologyByExample.Cardinals.Standard.novakCofinitePower_weight
+assert_standard_axioms TopologyByExample.Cardinals.Standard.novakCofinitePower_weight
+
+example : (𝔠 : Cardinal) ≤ TopologyByExample.Cardinals.spread (ℕ → TopologyByExample.Spaces.NovakCofiniteExtension.Space) :=
+  TopologyByExample.Cardinals.Standard.novakCofinitePower_spread
+assert_standard_axioms TopologyByExample.Cardinals.Standard.novakCofinitePower_spread
+
+example : (𝔠 : Cardinal) ≤ TopologyByExample.Cardinals.tightness (ℕ → TopologyByExample.Spaces.NovakCofiniteExtension.Space) :=
+  TopologyByExample.Cardinals.Standard.novakCofinitePower_tightness
+assert_standard_axioms TopologyByExample.Cardinals.Standard.novakCofinitePower_tightness
+
+example : (𝔠 : Cardinal) ≤ TopologyByExample.Cardinals.pseudocharacter (ℕ → TopologyByExample.Spaces.NovakCofiniteExtension.Space) :=
+  TopologyByExample.Cardinals.Standard.novakCofinitePower_pseudocharacter
+assert_standard_axioms TopologyByExample.Cardinals.Standard.novakCofinitePower_pseudocharacter
+
+example : (𝔠 : Cardinal) ≤ TopologyByExample.Cardinals.lindelofDegree (ℕ → TopologyByExample.Spaces.NovakCofiniteExtension.Space) :=
+  TopologyByExample.Cardinals.Standard.novakCofinitePower_lindelofDegree
+assert_standard_axioms TopologyByExample.Cardinals.Standard.novakCofinitePower_lindelofDegree
+
+example : (𝔠 : Cardinal) ≤ TopologyByExample.Cardinals.piCharacter (ℕ → TopologyByExample.Spaces.NovakCofiniteExtension.Space) :=
+  TopologyByExample.Cardinals.Standard.novakCofinitePower_piCharacter
+assert_standard_axioms TopologyByExample.Cardinals.Standard.novakCofinitePower_piCharacter
+
+-- novak-space-square
+example : (𝔠 : Cardinal) ≤ TopologyByExample.Cardinals.spread (TopologyByExample.NovakSpace.Carrier × TopologyByExample.NovakSpace.Carrier) :=
+  TopologyByExample.Cardinals.Standard.novakSquare_spread
+assert_standard_axioms TopologyByExample.Cardinals.Standard.novakSquare_spread
+
+example : (𝔠 : Cardinal) ≤ TopologyByExample.Cardinals.tightness (TopologyByExample.NovakSpace.Carrier × TopologyByExample.NovakSpace.Carrier) :=
+  TopologyByExample.Cardinals.Standard.novakSquare_tightness
+assert_standard_axioms TopologyByExample.Cardinals.Standard.novakSquare_tightness
+
+example : (𝔠 : Cardinal) ≤ TopologyByExample.Cardinals.pseudocharacter (TopologyByExample.NovakSpace.Carrier × TopologyByExample.NovakSpace.Carrier) :=
+  TopologyByExample.Cardinals.Standard.novakSquare_pseudocharacter
+assert_standard_axioms TopologyByExample.Cardinals.Standard.novakSquare_pseudocharacter
+
+example : (𝔠 : Cardinal) ≤ TopologyByExample.Cardinals.lindelofDegree (TopologyByExample.NovakSpace.Carrier × TopologyByExample.NovakSpace.Carrier) :=
+  TopologyByExample.Cardinals.Standard.novakSquare_lindelofDegree
+assert_standard_axioms TopologyByExample.Cardinals.Standard.novakSquare_lindelofDegree
+
+example : TopologyByExample.Cardinals.piCharacter (TopologyByExample.NovakSpace.Carrier × TopologyByExample.NovakSpace.Carrier) ≤ (ℵ₀ : Cardinal) :=
+  TopologyByExample.Cardinals.Standard.novakSquare_piCharacter
+assert_standard_axioms TopologyByExample.Cardinals.Standard.novakSquare_piCharacter
+
+-- countable-power-novak-space
+example : Cardinal.mk (ℕ → TopologyByExample.NovakSpace.Carrier) = (2^𝔠 : Cardinal) :=
+  TopologyByExample.Cardinals.Standard.novakPower_size
+assert_standard_axioms TopologyByExample.Cardinals.Standard.novakPower_size
+
+example : (𝔠 : Cardinal) ≤ TopologyByExample.Cardinals.spread (ℕ → TopologyByExample.NovakSpace.Carrier) :=
+  TopologyByExample.Cardinals.Standard.novakPower_spread
+assert_standard_axioms TopologyByExample.Cardinals.Standard.novakPower_spread
+
+example : (𝔠 : Cardinal) ≤ TopologyByExample.Cardinals.tightness (ℕ → TopologyByExample.NovakSpace.Carrier) :=
+  TopologyByExample.Cardinals.Standard.novakPower_tightness
+assert_standard_axioms TopologyByExample.Cardinals.Standard.novakPower_tightness
+
+example : (𝔠 : Cardinal) ≤ TopologyByExample.Cardinals.pseudocharacter (ℕ → TopologyByExample.NovakSpace.Carrier) :=
+  TopologyByExample.Cardinals.Standard.novakPower_pseudocharacter
+assert_standard_axioms TopologyByExample.Cardinals.Standard.novakPower_pseudocharacter
+
+example : (𝔠 : Cardinal) ≤ TopologyByExample.Cardinals.lindelofDegree (ℕ → TopologyByExample.NovakSpace.Carrier) :=
+  TopologyByExample.Cardinals.Standard.novakPower_lindelofDegree
+assert_standard_axioms TopologyByExample.Cardinals.Standard.novakPower_lindelofDegree
+
+example : TopologyByExample.Cardinals.piWeight (ℕ → TopologyByExample.NovakSpace.Carrier) ≤ (ℵ₀ : Cardinal) :=
+  TopologyByExample.Cardinals.Standard.novakPower_piWeight
+assert_standard_axioms TopologyByExample.Cardinals.Standard.novakPower_piWeight
 
 -- discrete-three, without the infinite floor
 assert_standard_axioms TopologyByExample.Cardinals.Unfloored.Examples.discreteThree

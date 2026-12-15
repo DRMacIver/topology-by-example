@@ -12,9 +12,12 @@ public import TopologyByExample.Cardinals.Bases
 public import TopologyByExample.Cardinals.Basic
 public import TopologyByExample.Cardinals.Bridges
 public import TopologyByExample.Cardinals.CountableExtent
+public import TopologyByExample.Cardinals.StandardCountAppert
+public import TopologyByExample.Cardinals.StandardCountDensityZero
 public import TopologyByExample.Cardinals.StandardFortCube
 public import TopologyByExample.Cardinals.StandardLines
 public import TopologyByExample.Cardinals.StandardMixedProducts
+public import TopologyByExample.Cardinals.StandardQualitative
 public import TopologyByExample.Cardinals.StandardRays
 public import TopologyByExample.Cardinals.StandardStoneDoubleCompact
 public import TopologyByExample.Cardinals.StandardStoneHyper
@@ -484,6 +487,9 @@ example : ¬(ExtremallyDisconnected TopologyByExample.Appert) :=
 -- appert-space: totally-separated = true
 example : TotallySeparatedSpace TopologyByExample.Appert :=
     TopologyByExample.Appert.totallySeparatedSpace
+-- appert-space: first-countable = false
+example : ¬(FirstCountableTopology TopologyByExample.Appert) :=
+    mt TopologyByExample.Cardinals.character_eq_aleph0_iff.mpr (ne_of_gt (lt_of_lt_of_le (lt_of_lt_of_le Cardinal.aleph0_lt_aleph_one (TopologyByExample.Cardinals.Standard.aleph_one_le_dominating.trans TopologyByExample.Cardinals.Standard.dominating_le_densityZeroCof)) TopologyByExample.Cardinals.Standard.appert_character.ge))
 -- Condition nonempty of appert-space
 example : Nonempty TopologyByExample.Appert :=
     by nonempty_of_literal (TopologyByExample.Appert.not_extremallyDisconnected)

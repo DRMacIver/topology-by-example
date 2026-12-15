@@ -1,0 +1,846 @@
+\chapter{Branches, marks and finite labels}
+\label{ch:branches}
+
+\section{Three ways to change a vector}
+
+Suppose we want a Lindel\"of space of countable cellularity whose
+density is greater than its character. The finite-support cube has
+the first two properties, but its density and character are equal.
+We could try well-ordering points of a cube and making all final
+segments open. This can increase the density. The difficulty is
+keeping the space Lindel\"of. We shall see how to do this by placing
+the new points along paths in a tree.
+
+There are several other uses for trees here. In one construction
+the branches are coordinates of a cube. In another they are
+isolated points, with just enough extra points to keep the
+Lindel\"of degree small. We start with three operations that will
+allow us to specify some entries of a vector independently of the
+others. As in \cref{ch:tropical-spaces}, we write $o=\aleph_0$ and
+give the entries in the order $(c,d,w,L,\chi,|X|)$. All cardinal
+parameters in the constructions are infinite.
+
+\subsection{An apex with independent tails}
+
+\begin{theorem}
+\label{thm:tail-apex}
+Suppose $Y$ is Hausdorff of size $\tau$ and has a discrete subspace
+of size $\tau$. There is a Hausdorff space $A(Y)$ with
+\[
+          v(A(Y))=(c(Y),d(Y),2^\tau,L(Y),2^\tau,\tau).
+\]
+\end{theorem}
+\begin{proof}
+On the discrete subspace $S$ choose an independent family of
+$2^\tau$ subsets by \cref{thm:indep-family}. Write these as
+$S\cap U_i$ for open subsets $U_i$ of $Y$, $i<2^\tau$. We need
+no closedness of $S$.
+
+Take countably many open copies of $Y$, indexed by $n<\omega$,
+and add a point $a$. Its basic neighbourhoods are
+\[
+       \{a\}\ \cup\
+       \left([m,\omega)\times\bigcap_{i\in F}U_i\right),
+       \qquad m<\omega,\quad F\subseteq 2^\tau\text{ finite}.
+\]
+Intersections take the larger cutoff and the union of the finite
+sets. Each copy is clopen, so we have Hausdorff separation. The
+copies together are dense by independence. Taking dense sets or
+subcovers one copy at a time, with one extra cover member for $a$,
+gives the bounds on $d$ and $L$. A disjoint open family can be
+counted by its nonempty traces on the copies. The reverse
+inequalities follow from one clopen copy.
+
+Refine a local base at $a$ to basic sets. If some $i$ occurred
+in none of their finite sets, each would contain points outside
+$\{a\}\cup(\omega\times U_i)$. Indeed independence gives a point
+of $S$ in all the finitely many required open sets and outside
+$U_i$. Thus the finite sets cover $2^\tau$, forcing character
+$2^\tau$. This also gives the weight since the entire topology
+has at most $2^\tau$ members.
+\end{proof}
+
+For instance the singleton supports in $\SigZero(\kappa)$ form a
+discrete subspace of size $\kappa$. The apex gives a Lindel\"of
+space with $c=o$, $d=|X|=\kappa$ and $w=\chi=2^\kappa$.
+To get $d<|X|$ we will need large discrete subspaces inside spaces
+of smaller density.
+
+\subsection{A Kat\v{e}tov refinement}
+
+Let $D$ be dense in a Hausdorff space $B$. At each point $x$ use
+as basic neighbourhoods
+\[
+             \{x\}\cup(V\cap D),
+             \qquad x\in V,\quad V\text{ open in }B.
+\]
+These sets are open in the resulting topology, which refines the
+given one. The set $D$ is now open and dense, with its old topology.
+Its complement is closed discrete. This operation is particularly
+useful when $D$ is small and the complement large.
+
+\begin{proposition}
+\label{prop:dense-refinement}
+For $\kappa\le\mu\le 2^\kappa$ there is a Hausdorff space
+$\mathcal K(\kappa,\mu)$ with
+\[
+          v(\mathcal K(\kappa,\mu))=(o,\kappa,\mu,\mu,\kappa,\mu).
+\]
+For $\theta\le\cont$ and $\theta<\mu\le 2^\theta$ one can also
+obtain $(o,o,\mu,\mu,\theta,\mu)$.
+\end{proposition}
+\begin{proof}
+Start with $\SigZero(\kappa)\times\Cant^\kappa$. Choose a dense
+set $D$ of size $\kappa$ and $\mu$ further points $E$ outside $D$,
+possible since the product has size $2^\kappa$. Refine the subspace
+$B=D\cup E$ as above. Cellularity is countable by density of $D$
+both in the product and in the refinement. The density of $D$ is
+$\kappa$, since every dense subset of it is dense in the product.
+This is also the density after refinement, since $D$ is open dense.
+Local bases in the product give local bases of size at most $\kappa$
+after restriction and refinement. At points of $D$ character is
+still $\kappa$ by \cref{prop:operators}. Finally the closed discrete
+$E$ forces $L\ge\mu$, and the union of the local bases gives
+$w\le\mu$.
+
+For the second vector use $\Cant^\theta$ and a countable dense set
+$D$, available by \cref{sec:combinatorial-engines}. The computation
+is the same, with local character $\theta$ on $D$.
+\end{proof}
+
+\subsection{Final segments}
+
+Let $P$ be a subspace of a Hausdorff space $B$ and assign to each
+$x\in P$ an ordinal $r(x)$. Refine the topology on $P$ by taking
+\[
+       U(x,V)=\{y\in P:y\in V,\ r(y)\ge r(x)\},
+       \qquad x\in V,\quad V\text{ open in }B
+\]
+as basic neighbourhoods at $x$. We call $r(x)$ the rank of the
+point. Points may have equal ranks. Transitivity of the rank
+comparison shows that the indicated sets are open. Local character
+is at most $\chi(B)$ and the space is Hausdorff.
+
+There is a useful cover argument even when there are very many
+ranks. For each point choose a basic neighbourhood subordinate to
+the cover, with $V$ taken from a fixed base of $B$. For each $V$
+used, keep just one choice of least rank. It includes all choices
+using that $V$. Thus $L\le w(B)$, and the same argument works on
+any subspace, with the weight of its unrefined topology as bound.
+Also $c\le w(B)$ since two basic sets using the same $V$ intersect
+at the point of larger rank.
+
+\begin{proposition}
+\label{prop:final-segment}
+There is a Hausdorff space $T(\kappa)$ with
+\[
+                    v(T(\kappa))=(o,\kappa^+,\kappa^+,\kappa,
+                                      \kappa,\kappa^+).
+\]
+When $\kappa^+\le\cont$ one can also obtain
+$(o,\kappa^+,\kappa^+,o,o,\kappa^+)$.
+\end{proposition}
+\begin{proof}
+Choose distinct $x_\alpha\in\Cant^\kappa$ for $\alpha<\kappa^+$,
+of rank $\alpha$. Start with the $\kappa$ singleton supports.
+Arrange that each nonempty cylinder is visited cofinally often
+after these. There are $\kappa$ cylinders to schedule, each with
+$2^\kappa$ points to choose from, and at each stage we have used
+at most $\kappa$ points. For example partition the remaining
+indices into $\kappa$ sets of size $\kappa^+$, one per cylinder.
+
+A dense set must meet every tail, so has size $\kappa^+$ by
+regularity. Local bases of size $\kappa$ suffice, giving weight
+$\kappa^+$. Each local base, refined to basic neighbourhoods using
+cylinders, must mention every coordinate. A missing coordinate can
+be changed while satisfying the cylinder arbitrarily late, so
+the base would fail to refine the test fixing that bit. Thus
+$\chi=\kappa$. Compatible cylinders still meet beyond any two
+cutoffs, giving countable cellularity. The initial segment of
+singleton supports is closed since its complement is a tail, and
+discrete by the coordinate tests. This gives $L\ge\kappa$, matching
+the cover bound above.
+
+For the second assertion take any $\kappa^+$ distinct points of
+$\Cant^\omega$ and give them the successive ranks. The same
+density argument works, and second countability of the Cantor set
+gives all three countable bounds.
+\end{proof}
+
+The second assertion is useful at successor cardinals below the
+continuum. There is a way to reach the continuum itself even if it
+is singular.
+
+\section{Finite labels on the real line}
+
+\begin{theorem}
+\label{thm:finite-labels}
+A Hausdorff refinement of the real line has vector
+\[
+                      (o,\cont,\cont,o,o,\cont).
+\]
+It realises the order \texttt{01011001}.
+\end{theorem}
+\begin{proof}
+We want to label each real by a finite set of reals so that
+\emph{every} label occurs in \emph{every} uncountable closed set
+of the ordinary line.
+
+Recall why any such closed set has size $\cont$. In an open interval
+meeting it uncountably, discard the union of all rational basic
+intervals that meet it only countably, losing only countably many
+of its points. Two remaining points give disjoint closed intervals
+inside the original one, as small as we please, each meeting the
+set uncountably in its interior. Repeat this splitting down a binary
+tree, taking diameters tending to zero. Each branch gives a distinct
+point of the closed set.
+
+There are at most $\cont$ closed sets by second countability. List
+the pairs $(F,H)$ of a finite label and an uncountable closed set
+in order type $\cont$. At each stage give a fresh point of $H$ the
+label $F$. Fewer than $\cont$ points have been used at any stage.
+Give all remaining points the empty label.
+
+With $\ell(x)$ denoting the label at $x$, use neighbourhoods
+\[
+                       V\cap\{y:\ell(x)\subseteq\ell(y)\}
+\]
+for ordinary basic intervals $V$ about $x$. Inclusion of labels
+is transitive, so these form open local bases. The space is first
+countable and Hausdorff. Any two basic neighbourhoods using the same
+interval meet, since that interval contains an uncountable closed
+set and hence a point labelled by the union of the two labels.
+Using rational endpoints gives countable cellularity.
+
+At all points of empty label an open cover can be refined by ordinary
+intervals. Countably many such intervals suffice to cover those
+points. The remainder is an ordinary closed set missing the empty
+label, hence countable. This proves the Lindel\"of property.
+
+For each real $a$, the set of points whose labels contain $a$ is
+nonempty and open. The finite labels of any dense set must therefore
+cover the line. Thus $d=\cont$, and the countable local bases give
+$w=\cont$ as well.
+\end{proof}
+
+\section{Paths at increasing ranks}
+
+The final-segment construction made $L$ large by putting a large
+closed discrete set at the beginning. We now start with an entire
+finite-support cube at the lowest rank. It is Lindel\"of, so we can
+cover it with countably many cylinders. What matters is how many
+coordinates we need to describe the points these cylinders miss.
+
+\begin{theorem}
+\label{thm:ranked-cube}
+If $\kappa^{\aleph_0}>\kappa$, there is a Hausdorff space with
+\[
+                     (o,\kappa^+,\kappa^+,o,\kappa,\kappa^+).
+\]
+\end{theorem}
+\begin{proof}
+Take a set $K$ of size $\kappa$ and distinct $f_\alpha\in K^\omega$
+for $\alpha<\kappa^+$. The coordinate set
+\[
+                     J=K\times K^{<\omega}
+\]
+consists of $\kappa$ copies of the tree of finite sequences. Call
+the first coordinate the root. Write a cylinder request $D=(F,G)$
+as disjoint finite sets of coordinates to be made one and zero
+respectively. Assign to each request its own root $s_D$ avoiding
+all roots in $F\cup G$. This is possible by allotting each request
+infinitely many candidates from disjoint sets.
+
+At rank $\alpha$ put one point $z(D,\alpha)$ for each request, with
+support
+\[
+              F\ \cup\
+              \{(s_D,f_\alpha\upharpoonright n):n<\omega\}.
+\]
+It meets the request, so every rank is dense in the cube. The support
+has infinitely many nodes at just one root, recovering $D$. At this
+root it recovers $f_\alpha$ and hence $\alpha$. These points are
+therefore all distinct. Place the finite-support points at a common
+rank below all the $\alpha$'s, and use the final-segment refinement.
+
+The size is $\kappa^+$ and meeting all the tails requires $\kappa^+$
+points. Compatible cylinders meet at arbitrarily high ranks, giving
+countable cellularity as before. Character is at most $\kappa$ and
+attains $\kappa$ at zero. There the basic neighbourhoods have no
+rank restriction, and a missing coordinate in a local base of
+cylinders would leave its singleton support in every member. Thus
+$w=\kappa^+$.
+
+Given an open cover, take countably many ordinary cylinders covering
+the finite-support points and subordinate on the entire space to
+members of the cover. This is possible since those points have
+lowest rank and form a $\sigma$-compact subspace. Write $C$ for the
+countable union of the coordinate sets tested by these cylinders.
+Any missed point has infinitely many ones in $C$. Otherwise those
+ones alone would make a finite-support point missed by all the
+same cylinders.
+
+Now a missed $z(D,\alpha)$ has nodes in $C$ at unbounded lengths
+along its path. Its whole path therefore lies in the downward
+closure of $C$ in the trees, a countable set since each node has
+only finitely many predecessors. Also $s_D$ must occur as a root
+in $C$, leaving only countably many possible requests $D$. Add
+their finite sets $F$ to the downward closure. We have confined
+the supports of \emph{all} missed points to a single countable set.
+In the ordinary cube topology they now have a countable base.
+Taking a least rank for each base member used, as in the cover
+argument preceding \cref{prop:final-segment}, finishes the cover
+with countably many more choices.
+\end{proof}
+
+Summing with $\Fort(\mu)$ and $T(\nu)$ gives
+\[
+              (\mu,\kappa^+,\kappa^+,\nu,\kappa,\kappa^+),
+              \qquad \mu,\nu\le\kappa .
+\]
+Indeed $\nu^+\le\kappa^+$ and $\Fort(\mu)$ is compact.
+For an unconditional choice put
+$\beth_0=o$, $\beth_{i+1}=2^{\beth_i}$ and
+$\kappa=\beth_\omega=\sup_{i<\omega}\beth_i$.
+If the sequences in $\kappa^\omega$ could be listed in $\kappa$
+places, partition the places into countably many sets of sizes
+$\beth_i$. At coordinate $i$ take a value different from all those
+used in the $i$th set. This contradicts the listing.
+
+Set $\mu=\beth_i$ and $\nu=\beth_j$. We get eleven orders by taking
+\[
+            (i,j)\in \{0,1,2\}^2\cup\{(2,3),(3,2)\}.
+\]
+The last two choices put two distinct levels between $\cont$ and
+$\chi$. For example $(2,3)$ gives
+$o<\cont<c<L<\chi<d=w=|X|$. When $\aleph_2<\cont$ the same
+construction allows one or two levels strictly between $o$ and
+$\cont$ instead, using $\aleph_1$ and $\aleph_2$.
+
+\section{Branches as coordinates}
+
+We next ask for small density and large character. The apex of
+\cref{thm:tail-apex} can give character larger than the size of
+the space. Its input must contain a discrete subspace as large as
+the whole space, so there is a risk of making the Lindel\"of degree
+large at the same time. A union of levels inside a cube will give
+the required discrete set while keeping $L=o$.
+
+\begin{theorem}
+\label{thm:branch-cube}
+Let $\lambda$ be the least cardinal with $2^\lambda>\kappa$ and
+put $M=2^\lambda$. For $\mu\le\kappa$ and $\nu\le M$ there is a
+Hausdorff space with vector
+\[
+                         (\mu,\kappa,2^M,\nu,2^M,M).
+\]
+\end{theorem}
+\begin{proof}
+View $\lambda$ as its initial ordinal. We have $\lambda\le\kappa$.
+For $|K|=\kappa$ take as coordinates the labelled branches
+$B=K\times\Cant^\lambda$. At each cut $a\le\lambda$ put
+\[
+   p_a(k,b)=(k,b\upharpoonright a),\qquad
+   Y_a=\{u\circ p_a:u\in\SigZero(p_a[B])\}\subseteq\Cant^B .
+\]
+Here the argument of $\SigZero$ specifies the coordinate set.
+A point on level $a$ has value one on the branches through finitely
+many chosen labelled nodes at the cut and zero elsewhere.
+Give $Y=\bigcup_{a\le\lambda}Y_a$
+the ordinary subspace topology. The levels may overlap.
+
+Each level is $\sigma$-compact by continuity of the pullback.
+We claim by transfinite induction on $a$ that the union through
+level $a$ is Lindel\"of. From a cover of this union take countably
+many subordinate cylinders covering $Y_a$. Let $C$ be the countable
+set of labelled branches tested. For every pair in $C$ with equal
+label and distinct images under $p_a$, choose a coordinate $i<a$
+where the two branches differ. For each chosen $i$, cover the union
+through level $i$ by countably many members of the cover, using the
+induction hypothesis.
+
+Consider a level $b\le a$ above every chosen $i$. On $C$, equality
+of images under $p_b$ is then equivalent to equality of images
+under $p_a$. A point of $Y_b$ is one on only finitely many classes
+of this partition of $C$. Turn on the corresponding finitely many
+nodes at cut $a$, obtaining a point of $Y_a$ that agrees on $C$.
+The original cylinders therefore cover this point of $Y_b$ too.
+This proves the claim. In particular there is no cofinality
+assumption at a limit cut.
+
+The proper levels together are dense in the full cube. Indeed
+finitely many distinct labelled branches already have distinct
+images at a common cut $a<\lambda$, and there we can prescribe
+their values arbitrarily. Each proper level has size at most
+$\kappa$ by minimality of $\lambda$. There are at most $\kappa$
+such levels, so $d(Y)\le\kappa$. Conversely each point uses only
+finitely many labels, and a dense set must use them all. Thus
+$d(Y)=\kappa$, and $c(Y)=o$ by density in the cube.
+The top level is the finite-support space on $B$ itself. Its
+singleton supports give a discrete subspace of size $|B|=M$,
+which is also the size of $Y$.
+
+Now $A(Y)$ has vector $(o,\kappa,2^M,o,2^M,M)$. Add
+$\Fort(\mu)$ to set the cellularity and
+$\mathcal K(\min\{\kappa,\nu\},\nu)$
+to set the Lindel\"of degree. The latter is available by
+\cref{prop:dense-refinement}, since if $\nu>\kappa$ we have
+$\nu\le M\le2^\kappa$.
+\end{proof}
+
+For $\kappa=\cont$, $\nu=o$ and $\mu=o$ or $\cont$ we obtain
+\texttt{01013032} and \texttt{01113032}. The strict inequalities
+$\cont<M<2^M$ suffice. No equality between $2^\lambda$ and
+$2^{\cont}$ is needed. If there are intermediate cardinals below
+$\cont$ we can also use them for either $\mu$ or $\nu$.
+
+\section{A large discrete set in one fibre}
+
+The preceding theorem can separate $d$, $|X|$ and $\chi$ by
+successive strict inequalities. To put $L$ strictly between $d$
+and $|X|$ as well, we want room for one more cardinal. We will use
+a stronger independence property than the finite prescriptions of
+\cref{thm:indep-family}.
+
+\begin{lemma}
+\label{lem:coordinate-independence}
+Put $\mu=2^\kappa$ and let $|J|=\mu$. There is a set $\mathcal A$ of
+$2^\mu$ points of $\Cant^J$ such that for any subset of $\mathcal A$ of
+size at most $\kappa$, every binary function on it is the
+restriction of a single coordinate projection.
+\end{lemma}
+\begin{proof}
+Take $|I|=\kappa$. Index the points $x_b$ by $b\in\Cant^J$ and
+use as coordinates all triples
+\[
+       g:I\times I\longrightarrow J,\qquad
+       u:I\longrightarrow\Cant^{I\times I},\qquad
+       v:I\longrightarrow\Cant .
+\]
+There are $\mu$ such triples since $\mu^\kappa=\mu$, so we may
+identify the coordinate set with $J$. Put
+\[
+       x_b(g,u,v)=1
+       \quad\Longleftrightarrow\quad
+       b\circ g=u(i)\text{ for some }i\in I\text{ with }v(i)=1 .
+\]
+List any nonempty set of at most $\kappa$ indices as $(b_i)_{i\in I}$
+allowing repetitions. If $b_i\ne b_j$ let $g(i,j)$ distinguish
+them, choosing the other values arbitrarily. Then the different
+indices have different traces on $g$. Use $u(i)=b_i\circ g$ and
+let $v(i)$ be the requested bit for $b_i$. This works for every
+prescription on the indices, and in particular shows that all
+the $x_b$ are distinct.
+\end{proof}
+
+\begin{theorem}
+\label{thm:independent-cube}
+For $\mu=2^\kappa$ and $\nu\le\kappa$ there is a Hausdorff space
+with vector
+\[
+                       (\nu,\kappa,2^{2^\mu},\mu,2^{2^\mu},2^\mu).
+\]
+\end{theorem}
+\begin{proof}
+Fix $\mathcal A$ as in \cref{lem:coordinate-independence}. For
+$S\subseteq\mathcal A$ of size $\kappa$ we have
+\[
+                   \cl S\cap\mathcal A=S,\qquad |\cl S|\ge\mu .
+\]
+To exclude any one point of $\mathcal A\setminus S$ choose a bit equal to one
+there and zero on $S$. For the second assertion index $S$ by the
+finite subsets of $I$, where $|I|=\kappa$. For each $i\in I$ choose
+a coordinate giving the bit for membership of $i$. Reading these
+coordinates maps $\cl S$ continuously to $\Cant^I$. Its compact
+image contains every finite-support point, so is the whole cube.
+
+In $B=\SigZero(\kappa)\times\Cant^J$ choose a dense set $D$ of
+size $\kappa$ and place $\mathcal A$ in one fibre over a fixed point of
+$\SigZero(\kappa)$. Write $E$ for this copy of $\mathcal A$ with $D$ removed,
+and $Z=B\setminus(D\cup E)$. Then $|E|=2^\mu$. Any closed set
+in $B$ missing $Z$ has size at most $\kappa$. Indeed if it included
+$\kappa$ points $S$ of $E$, it would contain their closure in that
+fibre. This closure has size at least $\mu$ but is contained in
+$S\cup D$ by the first consequence above, an impossibility.
+
+Keep ordinary neighbourhoods at points of $Z$. At the other points
+use the Kat\v{e}tov refinement with dense set $D$. These prescriptions
+give open bases since ordinary opens remain open and the refined
+neighbourhoods at $x$ contain only points of $D$ besides $x$.
+In this new space $Y$, the set $D$ remains open dense with its
+original topology, so $c(Y)=o$ and $d(Y)=\kappa$. The set $E$ is
+discrete. To cover $Z$, choose ordinary basic neighbourhoods
+subordinate to the cover. There are at most $\mu$ distinct choices
+from a fixed base of $B$. Their union leaves an ordinary closed set
+missing $Z$, of size at most $\kappa$. Consequently $L(Y)\le\mu$.
+
+Since $|E|=|Y|$, form $A(Y)$ by \cref{thm:tail-apex}. Add
+$\mathcal K(\kappa,\mu)$ to attain $L=\mu$ and $\Fort(\nu)$ to attain
+$c=\nu$. This gives the stated vector by \cref{thm:tropical-sum}.
+\end{proof}
+
+Taking $\kappa=\beth_i$, $\nu=\beth_j$ gives six orders for
+\[
+                  (i,j)=(1,0),(2,0),(1,1),(2,1),(2,2),(3,2).
+\]
+For example $(3,2)$ gives
+$\cont<c<d<L<|X|<w=\chi$. If $\aleph_1<\cont$, choosing
+$\nu=\aleph_1$ and $\kappa=\cont$ or $2^\cont$ puts cellularity
+strictly between $o$ and $\cont$.
+
+\section{Marked finite subsets}
+
+We return to Lindel\"of spaces with density larger than character.
+With the path construction the density was a successor cardinal and
+we needed $\kappa^{\aleph_0}>\kappa$. If we allow cellularity as
+large as character, the density can reach $2^\kappa$ for
+\emph{every} infinite $\kappa$.
+
+\begin{theorem}
+\label{thm:marked-cube}
+For $\nu\le\kappa\le\mu\le2^\kappa$ there is a Hausdorff space
+with vector
+\[
+                       (\kappa,\mu,\mu,\nu,\kappa,2^\kappa).
+\]
+\end{theorem}
+\begin{proof}
+Take $|I|=\kappa$ and call the points of $K=\Cant^I$ vertices.
+A point of our space is a pair $(S,R)$ of finite sets of vertices
+with $R\subseteq S$. Think of $S$ as the support and $R$ as the
+vertices carrying marks. We allow the empty support. For finite
+$t\subseteq I$ write
+\[
+                 S|t=\{x\upharpoonright t:x\in S\}.
+\]
+A basic neighbourhood at $(S,R)$ prescribes the two sets
+\[
+                 S|t,\qquad R\cap F
+\]
+for finite $t\subseteq I$ and finite $F\subseteq K$. Thus the
+first test observes the support through finitely many coordinates.
+The second can ask whether an individual vertex is marked.
+
+The test on the unions of two parameter sets refines both tests, and
+each test gives clopen classes. Different markings can be distinguished
+directly. Different supports can also be distinguished since a finite
+$t$ separates any given finite set of vertices, by choosing one
+coordinate per unequal pair. This proves Hausdorff separation.
+
+To refine a neighbourhood at $(S,R)$ enlarge $t$ to separate all
+vertices of $S\cup F$. Now we can replace the marking test on $F$
+by one on $S$. Indeed a vertex of $F\setminus S$ cannot even occur
+in a support with the same trace on the enlarged $t$. This gives
+$\chi\le\kappa$. There are also only $\kappa$ possible triples
+\[
+                        (t,S|t,R|t)
+\]
+for these refined neighbourhoods. Any two using the same triple
+meet at the union of the two supports with the union of the two
+markings. To see this, a vertex common to the supports has the same
+marking status in both, since the projection on $t$ is injective
+on each support and the two projected markings agree. A vertex
+belonging to only one support keeps its marking status under
+union. Thus $c\le\kappa$.
+
+The subspace with singleton supports is compact. To prove this,
+choose from an open cover a subordinate basic neighbourhood with
+tests $t_x,F_x$ at each $(\{x\},\varnothing)$. The ordinary cylinders
+matching $x$ on $t_x$ cover $K$. Finitely many suffice, and the
+corresponding neighbourhoods cover all the unmarked singletons.
+They also cover every marked singleton $(\{y\},\{y\})$ with $y$
+outside the finite union of the chosen $F_x$. Cover the finitely
+many exceptions separately.
+
+Taking the union of supports and the union of marks defines a
+continuous operation, since both tests on the result are determined
+by the same tests on the two inputs. Finite powers of the singleton
+subspace are compact, and their images under iterated union together
+with the empty pair exhaust the space. Consequently the whole space
+is $\sigma$-compact.
+
+Now allow marks only from a fixed $A\subseteq K$ of size $\mu$.
+The restriction is closed, since a forbidden mark is detected by
+one test. It remains $\sigma$-compact and has size $2^\kappa$ by
+the unmarked singletons. The proof of $c\le\kappa$ still works,
+as the union introduces no forbidden mark. The weight is at most
+$\mu$, since we need test only the permitted marks. For every
+$x\in A$ there is a nonempty open set requiring a mark at $x$.
+The markings of a dense set must therefore cover $A$, giving
+$d\ge\mu$. This proves $d=w=\mu$. Finally add $\Fort(\kappa)$
+to attain $c=\chi=\kappa$ and $\Disc(\nu)$ to set $L=\nu$.
+\end{proof}
+
+For $\mu=2^\kappa$, $\kappa=\beth_i$, $\nu=\beth_j$ the choices
+\[
+                        (i,j)=(1,0),(2,0),(2,1),(3,2)
+\]
+give four orders. The last one has
+$\cont<L<c=\chi<d=w=|X|$.
+
+There is also a way to raise the cellularity to $\mu$ without
+changing the other entries. Restrict to pairs with at most one
+mark before adding the summands. The restriction is closed since
+the presence of two marks is open. Now the $\mu$ open sets
+requiring the respective marks are pairwise disjoint. The upper
+bounds on weight and character still hold, and all the unmarked
+singletons remain.
+
+\section{Isolated branches}
+
+How large can a first countable Hausdorff space be if its
+Lindel\"of degree is at most the continuum? We use branches again,
+this time as points of the space.
+
+\begin{theorem}
+\label{thm:node-tree}
+Let $\lambda$ be least with $M=2^\lambda>\cont$. There is a
+Hausdorff space with vector
+\[
+                            (M,M,M,\cont,o,M).
+\]
+It realises \texttt{01222102}.
+\end{theorem}
+\begin{proof}
+Isolate every binary branch on $\lambda$. Add as nodes the binary
+functions $p$ with domain an initial segment of the form
+\[
+                     R_p=\bigcup_{n<\omega}[0,s_n],
+                     \qquad s_n<\lambda .
+\]
+A node records only the domain and the function on it. The choice
+of sequence is immaterial. Nodes and isolated branches are separate
+kinds of points.
+
+There are exactly $\cont$ nodes. Indeed $\lambda\le\cont$, and
+for each $s<\lambda$ there are at most $\cont$ binary functions on
+$[0,s]$ by minimality of $\lambda$. Countably many such restrictions
+specify a node, and $\cont^{\aleph_0}=\cont$. Conversely we can
+specify bits arbitrarily on the first $\omega$ coordinates of a
+node with this domain.
+
+For $i\in R_p$ a basic neighbourhood of $p$ consists of $p$ and all
+isolated branches that agree with $p$ through $i$ but disagree
+somewhere in $R_p$. These neighbourhoods are open, and the
+countably many $s_n$ suffice at $p$. An isolated branch extending
+$p$ is excluded from every such neighbourhood. A branch differing
+from $p$ is excluded once the cutoff reaches a difference.
+Nodes differing on a common coordinate are separated by taking
+both cutoffs there. If instead $q$ properly extends $p$, take a
+cutoff in $R_q\setminus R_p$ at $q$. Every branch in this
+neighbourhood extends $p$ and hence misses every neighbourhood
+of the indicated form at $p$. This proves Hausdorff separation.
+
+Every infinite set $S$ of isolated branches has an accumulation
+node. Starting with $S_0=S$, let $s_n$ be the least coordinate on
+which the branches in $S_n$ vary. Keep an infinite subset $S_{n+1}$
+on which this bit is constant. All the retained branches agree
+through $s_n$, and the next split is strictly later. The compatible
+restrictions through the $s_n$ define a node $p$. Given a cutoff
+$i\in R_p$, take $n$ with $i\le s_n$. Every member of $S_{n+1}$
+agrees with $p$ through $i$, while at least one differs from it
+at $s_{n+1}$. Thus each neighbourhood meets $S$.
+
+Cover the nodes by at most $\cont$ members of an open cover. Only
+finitely many isolated branches can remain, since an infinite
+remainder would have an accumulation node. The nodes themselves
+are closed discrete of size $\cont$, so $L=\cont$. The isolated
+branches force $c=d=w=|X|=M$, using first countability for the
+upper bound on weight.
+\end{proof}
+
+This distinction between ordinary and hereditary Lindel\"of degree
+matters. The isolated branches form a discrete subspace of size
+$M$, so here $\hL=M$.
+
+\section{A walk colouring and first countability}
+
+The preceding construction kept $L$ at $\cont$ and made $c$ large.
+We now keep $c$ at $\cont$ and make $L$ large. We need many points
+without many disjoint open sets. We shall again use finite sets
+with labels. Two such sets can be combined when the labels are
+small enough compared with the colours on pairs of coordinates.
+
+\subsection{Walking down an ordinal}
+
+A block is a nonempty finite set of ordinals below $\kappa^+$.
+Call a family of blocks cofinal if for each $\gamma<\kappa^+$
+there is a block in the family lying entirely above $\gamma$.
+Write $A<B$ if each element of $A$ is below each element of $B$.
+
+\begin{theorem}
+\label{thm:walk-colouring}
+There is a colouring $h:[\kappa^+]^2\longrightarrow\omega$ such
+that for every cofinal family of blocks and every $n<\omega$ there
+are two blocks $A<B$ in the family with
+\[
+              h(\alpha,\beta)\ge n
+              \quad(\alpha\in A,\ \beta\in B).
+\]
+\end{theorem}
+
+This is a finite-block consequence of a colouring theorem of
+Todor\v{c}evi\'c \cite[Corollary~4.8 and Remark~7]{lambie-hanson-rinot-2018}.
+Indeed a cofinal family contains a strictly ordered sequence of
+$\kappa^+$ blocks by regularity, and we can thin it to $\kappa^+$
+blocks of one finite size. Here is a direct proof of the form we
+need.
+
+\begin{proof}
+For each $\beta<\kappa^+$ fix an injection $e_\beta:\beta\to\kappa$.
+For $\alpha<\beta$ let $t(\alpha,\beta)$ be the element of
+$[\alpha,\beta)$ with least $e_\beta$-value. From $\beta$ step to
+$t(\alpha,\beta)$ and repeat until reaching $\alpha$. Strict descent
+makes the walk finite. Let $h(\alpha,\beta)$ be its length, so that
+\[
+             h(\alpha,\beta)=1+h(\alpha,t(\alpha,\beta))
+                  \quad(\alpha<\beta),\qquad h(\alpha,\alpha)=0.
+\]
+For fixed $\beta$ the value $e_\beta(t(\alpha,\beta))$ is
+nondecreasing in $\alpha$ and increases strictly at each change
+of the first step.
+
+We need one uniformity fact for a given cofinal family. There is
+a $\gamma<\kappa^+$ such that for every $\delta>\gamma$ below
+$\kappa^+$ some block $B_\delta$ above $\delta$ satisfies
+\[
+           t(\gamma,\beta)=t(\delta,\beta)
+                            \quad\text{for all }\beta\in B_\delta .
+\]
+To see this, for each $\eta<\kappa^+$ take a block $A_\eta$ above
+$\eta$. The maximum of the finitely many $e_\beta(\eta)$ for
+$\beta\in A_\eta$ has a fixed value $j<\kappa$ for unboundedly
+many $\eta$, by regularity of $\kappa^+$.
+
+If the fact failed, every $\gamma$ would have a bad $\delta$.
+Choose $\kappa$ such intervals $[\gamma_i,\delta_i]$ in strictly
+increasing order, each starting above all earlier intervals. Choose
+one of the indicated $\eta$ above them all. For each $i$ there
+is $\beta_i\in A_\eta$ with
+$t(\gamma_i,\beta_i)\ne t(\delta_i,\beta_i)$, since $A_\eta$ lies
+above $\delta_i$. The assignment
+\[
+          i\longmapsto
+          \bigl(\beta_i,e_{\beta_i}(t(\gamma_i,\beta_i))\bigr)
+\]
+is injective. Whenever the first component repeats, the strict
+increase on the earlier interval forces a larger second component.
+But the values lie in $A_\eta\times[0,j]$, of size less than
+$\kappa$ even for singular $\kappa$. This proves the fact.
+
+Now induct on $n$, for all cofinal families at once. At zero choose
+any two strictly ordered blocks. For the step, use the uniformity
+fact and form the enlarged blocks
+\[
+          E_\delta=B_\delta\cup\{\delta\}
+             \cup\{t(\delta,\beta):\beta\in B_\delta\},
+             \qquad \gamma<\delta<\kappa^+ .
+\]
+They are cofinal. Choose $E_\delta<E_\epsilon$ with all cross
+colours at least $n$ by induction. If $\alpha\in B_\delta$ and
+$\beta\in B_\epsilon$ then $\gamma<\alpha<\epsilon<\beta$.
+The first step from $\beta$ is the same towards $\gamma$ and
+$\epsilon$, hence also towards $\alpha$ by monotonicity of its
+$e_\beta$-value. This step belongs to $E_\epsilon$. The rest of
+the walk therefore takes at least $n$ steps, as required.
+\end{proof}
+
+\subsection{A point with a marker}
+
+\begin{theorem}
+\label{thm:walk-space}
+For every infinite $\kappa$ there is a Hausdorff space with vector
+\[
+                          (\kappa,\kappa^+,\kappa^+,\kappa^+,o,\kappa^+).
+\]
+\end{theorem}
+\begin{proof}
+Work with finite sets $p\subseteq\kappa^+\times\omega$. Call the
+first entries coordinates, the second labels. A coordinate may
+carry several labels. Assign each such $p$ a distinct marker
+$m_p<\kappa^+$ outside its coordinates, by allotting disjoint
+infinite sets of candidates as in \cref{thm:ranked-cube}. Modify $h$ of
+\cref{thm:walk-colouring} by raising the colour on each pair
+involving $m_p$ to at least the largest label in $p$ for nonempty
+$p$. Each pair has just two endpoints so we can do this
+simultaneously by taking maxima. The conclusion of the theorem is
+preserved. Keep the letter $h$ for the new colouring.
+
+Call $p$ admissible when
+\[
+              \min\{i,j\}\le h(\alpha,\beta)
+              \quad\text{whenever }(\alpha,i),(\beta,j)\in p
+                      \text{ and }\alpha\ne\beta .
+\]
+Our points are the nonempty admissible sets. A basic neighbourhood
+of $p$ of height $n$ consists of $p$ and all points $q$ extending
+$p$ and containing $(m_p,k)$ for some $k\ge n$. In particular we
+can extend $p$ just by $(m_p,n)$, by the modification of $h$.
+The neighbourhoods are open since any further extension retains
+the required pair. They form countable local bases. To separate
+$p\ne q$, use a common height larger than every label already
+present in either and larger than $h(m_p,m_q)$. Neither centre
+belongs to the other neighbourhood, and a common extension with
+both markers at this height or higher would violate admissibility.
+
+We claim that among $\kappa^+$ admissible finite sets, indexed with
+possible repetitions, two have admissible union. Pass to $\kappa^+$
+indices with fixed finite size and a common finite bound $n$ on
+the labels. Induct on that size, allowing empty sets for the
+induction. Size zero is immediate. If a particular pair $(\alpha,i)$
+occurs $\kappa^+$ times, restrict to those indices, erase the pair
+and apply induction. Restoring it preserves admissibility of the
+union since every comparison involving it was satisfied in one
+of the two original sets. Otherwise each coordinate occurs at most
+$\kappa$ times, since it has only finitely many possible labels
+here. The coordinate sets are then cofinal blocks. Indeed at most
+$\kappa$ indices meet any given proper initial segment. Apply
+\cref{thm:walk-colouring} with the bound $n$. The two resulting
+blocks have all cross colours high enough for the union.
+
+Given $\kappa^+$ basic neighbourhoods, extend each centre by
+its marker carrying the required height. The claim supplies
+an admissible union of two extensions, which lies in both
+neighbourhoods. Hence $c\le\kappa$.
+
+The singletons $\{(\alpha,0)\}$ form a closed discrete subspace.
+In fact each neighbourhood of height one meets this family only
+possibly at its centre. Thus $L\ge\kappa^+$. Every dense family
+must use every coordinate by meeting neighbourhoods of these same
+points. This gives $d\ge\kappa^+$. There are just $\kappa^+$
+points and countable local bases, so $d=w=L=|X|=\kappa^+$.
+A summand $\Disc(\kappa)$ makes $c=\kappa$.
+\end{proof}
+
+\section{One comparison still to make}
+\label{sec:small-degree}
+
+Here are three first countable orders with
+$\cont<d=w=|X|$. Write $\tau$ for this common larger cardinal,
+which may differ from one example to the next.
+\begin{center}
+\begin{tabular}{@{}lccl@{}}
+\toprule
+Order & $c$ & $L$ & Construction\\
+\midrule
+\texttt{01222102} & $\tau$ & $\cont$ & Isolated branches, \cref{thm:node-tree}\\
+\texttt{01122202} & $\cont$ & $\tau$ & \Cref{thm:walk-space} with $\kappa=\cont$\\
+\texttt{01122102} & $\cont$ & $\cont$ & Layers in \cref{ch:layers}\\
+\bottomrule
+\end{tabular}
+\end{center}
+Taking the sum of the first two makes both $c$ and $L$ larger
+than $\cont$. The isolated branches
+prevent small cellularity, and the closed discrete family of
+zero-labelled singletons prevents small Lindel\"of degree.
+The last order occurs under $\GCH$ and also under the hypothesis
+$H$ of \cref{thm:simultaneous}. Obtaining it in $\ZFC$ remains
+open here.
+
+For the unconditional count in \cref{ch:classification}, the
+choices singled out above give 26 distinct orders. There is one
+from the labelled line, eleven from paths at increasing ranks,
+two from branches as coordinates, six from the independent set
+in one fibre, four from marked finite sets and the first two in
+the table. Together with the other 277 orders these give the
+lower bound of 303.

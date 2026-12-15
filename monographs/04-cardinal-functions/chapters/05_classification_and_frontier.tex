@@ -1,0 +1,157 @@
+\chapter{Which orders occur?}
+\label{ch:classification}
+
+\section{A finite list from the inequalities}
+\label{def:encoding}
+
+Write $o=\aleph_0$ and $N=|X|$. Our list has eight places, in the
+order $o,\cont,c,d,w,L,\chi,N$. Give each place the number of
+\emph{distinct} values strictly below its value. Comparing any two
+entries gives the same answer before and after this operation.
+Indeed if $a<b$, the strict predecessors of $b$ include all those of
+$a$ and also $a$. The ranks used form an initial segment of the
+natural numbers starting at zero.
+
+Conversely a complete table of comparisons gives both the equality
+classes and their order, so one can count the preceding classes.
+Of the 64 comparisons $a\le b$, eight diagonal entries and seven
+others starting at $o$ are true. The reverse comparison $\cont\le o$
+is false. Finally \cref{thm:hasse-web} gives eight more true entries,
+including the transitive consequences. This leaves the forty
+questions in \cref{app:properties}. In particular two distinct
+orders cannot give the same answers to those questions.
+
+First omit $\cont$. Use integers from 0 through 6, assign 0 to $o$
+and let the six remaining integers satisfy
+\[
+  c\le d,\qquad \max(d,L)\le N,\qquad
+  \max(d,L,\chi)\le w\le\max(N,\chi).
+\]
+The last inequality is \cref{thm:join-law}. For each choice of
+$c,d,L,\chi,N$ use a single loop over the indicated interval for
+$w$. Keep a tuple only if every positive integer below its maximum
+occurs in it. Here is the count by maximum $m$.
+\begin{center}
+\begin{tabular}{@{}lrrrrrrr@{}}
+\toprule
+$m$ & 0 & 1 & 2 & 3 & 4 & 5 & 6\\
+\midrule
+Orders before insertion & 1 & 14 & 60 & 118 & 119 & 60 & 12\\
+\bottomrule
+\end{tabular}
+\end{center}
+There are 384 orders. Inserting $\cont$ into one of them gives
+$m$ possible ties with an existing positive level and $m+1$ possible
+new levels, immediately after any one of the old levels. In the
+latter case increase the integers of all subsequent levels by one.
+Removing $\cont$ and closing the gap if necessary recovers both
+the old order and the kind of insertion, so this counts each
+possibility just once.
+
+There are now 3056 orders. Apply the six tests in
+\cref{cor:six-zfc-exp} to the eight entries, discarding a tuple
+whenever the antecedent holds and the conclusion fails. The following
+table counts what survives, according to the number of distinct
+levels strictly between $o$ and $\cont$.
+\begin{center}
+\begin{tabular}{@{}lrrrrrrr@{}}
+\toprule
+Intermediate levels & 0 & 1 & 2 & 3 & 4 & 5 & 6\\
+\midrule
+Candidates & 699 & 686 & 632 & 481 & 260 & 84 & 12\\
+\bottomrule
+\end{tabular}
+\end{center}
+Thus 2854 candidates remain. The first column contains all the
+possibilities under $\CH$. The twelve in the last column have
+every one of the six quantities strictly below $\cont$, all distinct
+and uncountable.
+
+\section{The effect of GCH}
+
+Under $\GCH$ start with the first column. For each of the pairs
+\[
+  (w,N),\quad (N,w),\quad (\max(c,\chi),N),\quad
+                                      (\max(L,\chi),N)
+\]
+remove every tuple with a level strictly above the first entry and
+strictly below the second. These tests come from the four single
+power bounds in \cref{ch:zfc-inequalities}. For the pairs
+\[
+                   (d,N),\qquad (\max(d,L),w)
+\]
+remove the tuples with two or more such levels, by the two double
+power bounds. The remaining list has 304 members. Each test works
+by subtracting ranks. For instance the first one removes precisely
+those orders with the rank of $N$ at least two greater than that
+of $w$.
+
+\begin{theorem}
+Exactly 304 orders occur under $\GCH$. Of them 303 have
+unconditional constructions in this book.
+\end{theorem}
+\begin{proof}
+The finite sums described below give 277. The constructions in
+\cref{ch:branches} give 26 more. They are recorded as Z1 and
+Z2--Z8 respectively in \cref{app:witnesses}. Sort the eight-digit
+keys lexicographically. The 303 keys are distinct, each passes
+the tests just given, and none equals \texttt{01122102}. This
+last order follows from \cref{cor:last-gch}.
+\end{proof}
+
+\input{chapters/05_sums}
+
+\section{When the number of sequences matters}
+
+Write $\operatorname{cf}\kappa$ for cofinality. We use the singular
+cardinals hypothesis in the following form for infinite $\kappa$.
+\[
+        2^{\operatorname{cf}\kappa}<\kappa
+        \quad\Longrightarrow\quad
+        \kappa^{\operatorname{cf}\kappa}=\kappa^+ .
+\]
+In particular it gives this equality for every cardinal of countable
+cofinality above $\cont$. The elementary upper bound
+$\kappa^\kappa=2^\kappa$ and K\"onig's theorem show that $\GCH$
+implies this hypothesis.
+
+\begin{lemma}
+\label{lem:power-obstruction}
+Let $j=1$ or $2$. If $\lambda>\cont$ and
+$\lambda^{\aleph_0}>\lambda^{+j}$, then for some
+$\cont<\rho\le\lambda$ of countable cofinality,
+$\rho^{\aleph_0}>\rho^{+j}$.
+\end{lemma}
+\begin{proof}
+Take the least counterexample $\rho$ to the power bound above
+$\cont$. If $\rho$ has uncountable cofinality every sequence is
+bounded. There are $\rho$ initial segments to consider. An initial
+segment of size $\sigma\le\cont$ supports at most $\cont$ sequences.
+For $\cont<\sigma<\rho$ minimality gives at most
+$\sigma^{+j}\le\rho^{+(j-1)}$ sequences. Even after taking the
+union we have at most $\rho^{+(j-1)}$, a contradiction.
+\end{proof}
+
+The hypothesis $Q_j$ of \cref{ch:overview} is the power bound
+$\lambda^{\aleph_0}\le\lambda^{+j}$ for all $\lambda>\cont$.
+It follows that the singular cardinals hypothesis implies $Q_1$.
+For any first-countable Hausdorff space, fixing a sequence in
+a dense set converging to each point gives
+$N\le d^{\aleph_0}$. Thus if $\chi=o$ and $d>\cont$ there are
+at most $j-1$ levels strictly between $d$ and $N$ under $Q_j$.
+
+There are exactly 32 violations of the test for $Q_1$ among the
+2854 orders. To find them, require the seventh digit to be zero,
+the fourth to exceed the second and the eighth to exceed the
+fourth by at least two. In 28 cases the difference is two. The
+remaining four are
+\[
+ \texttt{01124305},\qquad \texttt{01224305},\qquad
+ \texttt{01235406},\qquad \texttt{02135406}.
+\]
+In each the difference is three. Thus $Q_1$ gives an upper bound
+of 2822 and $Q_2$ gives 2850. In particular the four orders above
+require a singular power exceeding even the second successor,
+by \cref{lem:power-obstruction}.
+
+\input{chapters/05_simultaneous}

@@ -249,13 +249,13 @@ monograph_highlights:
     - title: Van Douwen’s diagram and combinatorial foundations
       blurb: Proves the classical ZFC web among $\mathfrak{p}, \mathfrak{t}, \mathfrak{b}, \mathfrak{d}, \mathfrak{s}, \mathfrak{r}, \mathfrak{a}$, the $\Delta$-system lemma, Jensen’s $\diamondsuit$-to-Souslin construction, Ketonen’s $P$-point theorem, and all fifteen multi-axiom joint-consistency regimes.
       lean_role: axioms
-  cardinal-invariants:
-    - title: Flagship exponential inequalities of Pospíšil, Arhangel’skiĭ, and Hajnal–Juhász
-      blurb: Develops fifteen classical cardinal functions under the $\aleph_0$-floor convention, their elementary Hasse web, the join law $w \le \max(|X|, \chi)$, and the core exponential bounds $|X| \le 2^{2^d}$, $|X| \le 2^{\chi \cdot L}$, and $|X| \le 2^{c \cdot \chi}$.
+  04-cardinal-functions:
+    - title: Fifteen functions on finite spaces
+      blurb: Without a countable minimum, least neighbourhoods and the order of specialisation determine each value on its domain. Pseudocharacter requires the $T_1$ axiom. The classification gives necessary and sufficient conditions for the numbers to occur together.
       lean_role: cardinals
-    - title: Tropical witness calculus for topological operators
-      blurb: Formalises tropical sum, product, and power laws propagating cardinal invariants systematically across parameterized families of Hausdorff spaces.
+    - title: The Classic Six on infinite Hausdorff spaces
+      blurb: The inequalities leave 2,854 possible orders of $(c,d,w,L,\chi,|X|)$ relative to $\aleph_0$ and $\mathfrak{c}$. Exactly 304 occur under GCH. We give unconditional examples for 303 of them.
       lean_role: cardinals
-    - title: The Classic Six classification and 677 ZFC-independence pairs
-      blurb: Classifies the six core invariants $(c, d, w, L, \chi, |X|)$ against $\{\aleph_0, 2^{\aleph_0}\}$ across 40 binary order properties on infinite Hausdorff spaces—yielding 174 ZFC witnesses, 677 additional gap witnesses under $\aleph_\omega \le \mathfrak{c}$, and 677 strict ZFC-independence pairs.
+    - title: How many orders can occur together?
+      blurb: A family of branches with simultaneous splitting and bounds on powers give exactly 2,822 orders. Larger countable powers at $\aleph_\omega$ allow 28 more or all 32 remaining orders. The model constructions for those extra orders assume a ground model with a large countable power.
       lean_role: cardinals

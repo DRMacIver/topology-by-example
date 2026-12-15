@@ -19,6 +19,7 @@ public import TopologyByExample.Cardinals.Inequalities
 public import TopologyByExample.Cardinals.StandardDominatingOne
 public import TopologyByExample.Cardinals.StandardLong
 public import TopologyByExample.Cardinals.StandardMoreOrdinals
+public import TopologyByExample.Cardinals.StandardNovakTail
 public import TopologyByExample.Cardinals.StandardOmegaArens
 public import TopologyByExample.Cardinals.StandardOmegaArensValues
 public import TopologyByExample.Cardinals.StandardOnePoint
@@ -3377,6 +3378,18 @@ example : WeaklyLocallyCompactSpace TopologyByExample.OmegaOneTailNovakIndiscret
 -- omega-one-tail-novak-indiscrete: lindelof = false
 example : ¬(LindelofSpace TopologyByExample.OmegaOneTailNovakIndiscrete) :=
     mt TopologyByExample.Cardinals.lindelofDegree_eq_aleph0_iff.mpr (ne_of_gt (lt_of_lt_of_le (Cardinal.aleph0_lt_aleph_one) TopologyByExample.Cardinals.Standard.lindelofDegree_tail.ge))
+-- omega-one-tail-novak-indiscrete: cardinality-2-to-c = true
+example : Cardinal.mk TopologyByExample.OmegaOneTailNovakIndiscrete = 2 ^ Cardinal.continuum :=
+    TopologyByExample.Cardinals.Standard.tailNovakIndiscrete_size
+-- omega-one-tail-novak-indiscrete: weight-at-most-c = true
+example : TopologyByExample.WeightAtMostContinuum TopologyByExample.OmegaOneTailNovakIndiscrete :=
+    TopologyByExample.Cardinals.weight_le_continuum_iff.mp (TopologyByExample.Cardinals.Standard.tailNovakIndiscrete_weight)
+-- omega-one-tail-novak-indiscrete: countable-spread = false
+example : ¬(TopologyByExample.CountableSpread TopologyByExample.OmegaOneTailNovakIndiscrete) :=
+    mt TopologyByExample.Cardinals.spread_eq_aleph0_iff.mpr (ne_of_gt (lt_of_lt_of_le (Cardinal.aleph0_lt_continuum) TopologyByExample.Cardinals.Standard.tailNovakIndiscrete_spread))
+-- omega-one-tail-novak-indiscrete: countable-pi-character = true
+example : TopologyByExample.CountablePiCharacter TopologyByExample.OmegaOneTailNovakIndiscrete :=
+    TopologyByExample.Cardinals.piCharacter_eq_aleph0_iff.mp (le_antisymm TopologyByExample.Cardinals.Standard.tailNovakIndiscrete_piCharacter (TopologyByExample.Cardinals.aleph0_le_piCharacter _))
 -- Condition nonempty of omega-one-tail-novak-indiscrete
 example : Nonempty TopologyByExample.OmegaOneTailNovakIndiscrete :=
     TopologyByExample.OmegaOneTailNovakIndiscrete.nonempty

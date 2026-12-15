@@ -4962,37 +4962,37 @@ def Curated100Frontier8906 : Prop :=
 
 /-! ### Follow-ups with arcs as embeddings -/
 
-/-- TBE-OP-11205: Space: arc connected, contains a copy of $\beta\mathbb{N}$, extremally
+/-- TBE-OP-11212: Space: arc connected, contains a copy of $\beta\mathbb{N}$, extremally
 disconnected (with arcs). Does there exist a topological space that is arc connected, contains a
 copy of $\beta\mathbb{N}$, and is extremally disconnected, where arcs are embeddings of [0, 1]? -/
-def Curated100Frontier11205 : Prop :=
+def Curated100Frontier11212 : Prop :=
   ∃ (X : Type) (_ : TopologicalSpace X),
     TopologyByExample.ArcConnectedSpace X ∧
     TopologyByExample.ContainsBetaNat X ∧
     ExtremallyDisconnected X
 
-/-- TBE-OP-11212: Space: arc connected, hereditarily Lindelöf, not weight at most $\mathfrak{c}$
+/-- TBE-OP-11219: Space: arc connected, hereditarily Lindelöf, not weight at most $\mathfrak{c}$
 (with arcs). Does there exist a topological space that is arc connected, is hereditarily Lindelöf,
 and does not have weight at most $\mathfrak{c}$, where arcs are embeddings of [0, 1]? -/
-def Curated100Frontier11212 : Prop :=
+def Curated100Frontier11219 : Prop :=
   ∃ (X : Type) (_ : TopologicalSpace X),
     TopologyByExample.ArcConnectedSpace X ∧
     HereditarilyLindelofSpace X ∧
     ¬(TopologyByExample.WeightAtMostContinuum X)
 
-/-- TBE-OP-11216: Space: path connected, unique sequential limits, not arc connected (with arcs).
+/-- TBE-OP-11223: Space: path connected, unique sequential limits, not arc connected (with arcs).
 Does there exist a topological space that is path connected, has unique sequential limits, and is
 not arc connected, where arcs are embeddings of [0, 1]? -/
-def Curated100Frontier11216 : Prop :=
+def Curated100Frontier11223 : Prop :=
   ∃ (X : Type) (_ : TopologicalSpace X),
     TopologyByExample.PathPreconnectedSpace X ∧
     TopologyByExample.UniqueSequentialLimitsSpace X ∧
     ¬(TopologyByExample.ArcConnectedSpace X)
 
-/-- TBE-OP-11220: Space: locally arc connected, unique sequential limits, not coherent (with arcs).
+/-- TBE-OP-11227: Space: locally arc connected, unique sequential limits, not coherent (with arcs).
 Does there exist a topological space that is locally arc connected, has unique sequential limits,
 and is not coherent, where arcs are embeddings of [0, 1]? -/
-def Curated100Frontier11220 : Prop :=
+def Curated100Frontier11227 : Prop :=
   ∃ (X : Type) (_ : TopologicalSpace X),
     TopologyByExample.LocallyArcConnectedSpace X ∧
     TopologyByExample.UniqueSequentialLimitsSpace X ∧

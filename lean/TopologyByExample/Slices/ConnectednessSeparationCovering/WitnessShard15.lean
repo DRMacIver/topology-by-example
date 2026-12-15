@@ -6987,7 +6987,7 @@ private theorem factZ6ZDIJWCG2C6 : ParacompactSpace (TopologyByExample.OpenExten
 private theorem factWXYM6KCZHI6E : ParacompactSpace (spTSI3IEFEVWGX) :=
   propLogicMARAV6SXHC4R _ _ _ _ _ Shared01.factF7W3CP5ON3JU Shared01.factX5UBEW72L7JC Shared01.fact2ZAFJENO2SA4 factZ6ZDIJWCG2C6 («conditional_rule.wedge-paracompact» (X := (unitInterval)) (Y := (TopologyByExample.OpenExtension (TopologyByExample.Butterfly))))
 private theorem factX7BJWSTIBEYQ : ¬(Finite TopologyByExample.Appert) :=
-  propLogicBTI3WTX5LYSO _ _ Shared01.factSZM7IJ3Y4YDU (fun _ ↦ «conditional_rule.finite-implies-alexandrov» (X := (TopologyByExample.Appert)))
+  propLogicHSOW4744KAQM _ _ Shared01.factSICT7HESAI4G (fun _ ↦ «conditional_rule.finite-implies-second-countable» (X := (TopologyByExample.Appert)))
 private theorem factHOPVBVOSGR4P : ¬(Finite ((TopologyByExample.Appert) ⊕ (sp3DJ7WPUEZHKM))) :=
   propLogic6LDRQV7FJAA5 _ _ _ factX7BJWSTIBEYQ («conditional_rule.sum-finite» (X := (TopologyByExample.Appert)) (Y := (sp3DJ7WPUEZHKM)))
 private theorem factAEM3FOYGUIQ7 : ¬(Finite (spWFBXXK3MXKV5)) :=

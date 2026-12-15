@@ -2012,8 +2012,15 @@ def test_site_monographs(tmp_path):
         "summary: Work-in-progress collection.\n",
         encoding="utf-8",
     )
+    (mono_src / "04-cardinal-functions").mkdir()
+    (mono_src / "04-cardinal-functions/monograph.yaml").write_text(
+        "id: 04-cardinal-functions\nstatus: series\nvolume: 4\ntitle: Cardinal Functions\n"
+        "version: '1.0.0'\ndate: '2026-12-15'\n",
+        encoding="utf-8",
+    )
     pdfs = tmp_path / "built_pdfs"
     pdfs.mkdir()
+    (pdfs / "04-cardinal-functions.pdf").write_bytes(b"%PDF-1.4\n% vol 4\n")
     (pdfs / "01-toy-volume.pdf").write_bytes(b"%PDF-1.4\n% vol 1\n")
     (pdfs / "other-properties.pdf").write_bytes(b"%PDF-1.4\n% wip\n")
 
@@ -2030,7 +2037,7 @@ def test_site_monographs(tmp_path):
     assert (res_plain.out / "monographs" / "other-properties.html").is_file()
     assert not (res_plain.out / "monographs" / "01-toy-volume.pdf").exists()
 
-    # With monographs_dir: copies both PDFs, separates series and WIP on index and monographs/index.html
+    # With monographs_dir: copies the PDFs, separates series and WIP on index and monographs/index.html
     res_m = build_site(
         tmp_path / "site_mono",
         content,
@@ -2042,6 +2049,10 @@ def test_site_monographs(tmp_path):
     assert (res_m.out / "monographs" / "other-properties.html").is_file()
     assert (res_m.out / "monographs" / "01-toy-volume.pdf").read_bytes() == (pdfs / "01-toy-volume.pdf").read_bytes()
     assert (res_m.out / "monographs" / "other-properties.pdf").read_bytes() == (pdfs / "other-properties.pdf").read_bytes()
+    old_page = (res_m.out / "monographs/cardinal-invariants.html").read_text(encoding="utf-8")
+    assert 'content="0; url=../monographs/04-cardinal-functions.html"' in old_page
+    assert ((res_m.out / "monographs/cardinal-invariants.pdf").read_bytes() ==
+            (pdfs / "04-cardinal-functions.pdf").read_bytes())
     idx_html = (res_m.out / "index.html").read_text(encoding="utf-8")
     assert "Topology by Example 1: Toy Volume" in idx_html
     assert 'href="monographs/01-toy-volume.html"' in idx_html
