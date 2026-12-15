@@ -11,7 +11,7 @@ public import TopologyByExample.Theorems.PolishSpacesZeroDimChar
 /-!
 # The Babel cube is the Cantor set times the connected Babel cube
 
-* `ConnectedBabelCube.nonempty_homeomorph_prod_connectedComponents`: for a finite space `F`,
+* `ConnectedBabelCube.nonempty_homeomorph_prod_connectedComponents`: for a finite T₀ space `F`,
   the product of the connected Babel cube with `F` is homeomorphic to its product with the
   (finite, discrete) space of components of `F`;
 * `BabelCube.nonempty_homeomorph_cantor_prod`: the Babel cube is homeomorphic to the product of
@@ -81,12 +81,12 @@ theorem connectedSpace_fiber_connectedComponents {F : Type*} [TopologicalSpace F
     exact isConnected_connectedComponent
   exact isConnected_iff_connectedSpace.1 h
 
-/-- If a space `C` absorbs every nonempty connected finite space, then for a finite space `F`,
-`C × F` is homeomorphic to `C` times the space of components of `F`. -/
+/-- If a space `C` absorbs every nonempty connected finite T₀ space, then for a finite T₀ space
+`F`, `C × F` is homeomorphic to `C` times the space of components of `F`. -/
 theorem nonempty_homeomorph_prod_connectedComponents_of {C : Type*} [TopologicalSpace C]
-    (hC : ∀ (A : Type) [TopologicalSpace A] [Finite A] [ConnectedSpace A],
+    (hC : ∀ (A : Type) [TopologicalSpace A] [T0Space A] [Finite A] [ConnectedSpace A],
       Nonempty ((C × A) ≃ₜ C))
-    (F : Type) [TopologicalSpace F] [Finite F] :
+    (F : Type) [TopologicalSpace F] [T0Space F] [Finite F] :
     Nonempty ((C × F) ≃ₜ C × ConnectedComponents F) := by
   have := connectedSpace_fiber_connectedComponents (F := F)
   let h := fun j : ConnectedComponents F ↦ (hC {x : F // (x : ConnectedComponents F) = j}).some
@@ -139,15 +139,16 @@ end BabelCube
 
 namespace ConnectedBabelCube
 
-/-- For a finite space `F`, the product of the connected Babel cube with `F` is homeomorphic to
-its product with the space of components of `F`. -/
-theorem nonempty_homeomorph_prod_connectedComponents (F : Type) [TopologicalSpace F] [Finite F] :
+/-- For a finite T₀ space `F`, the product of the connected Babel cube with `F` is homeomorphic
+to its product with the space of components of `F`. -/
+theorem nonempty_homeomorph_prod_connectedComponents (F : Type) [TopologicalSpace F] [T0Space F]
+    [Finite F] :
     Nonempty ((ConnectedBabelCube × F) ≃ₜ ConnectedBabelCube × ConnectedComponents F) :=
   BabelCube.nonempty_homeomorph_prod_connectedComponents_of
-    (fun A _ _ _ ↦ nonempty_homeomorph_prod_finite A) F
+    (fun A _ _ _ _ ↦ nonempty_homeomorph_prod_finite A) F
 
 /-- The connected Babel cube is homeomorphic to its power indexed by the classes of nonempty
-finite spaces. -/
+finite T₀ spaces. -/
 theorem nonempty_homeomorph_pi_index :
     Nonempty ((BabelCube.Index → ConnectedBabelCube) ≃ₜ ConnectedBabelCube) := by
   have hinf : Infinite BabelCube.Index := Set.infinite_univ_iff.1 <|

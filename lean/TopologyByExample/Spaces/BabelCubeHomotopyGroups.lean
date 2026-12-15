@@ -33,6 +33,9 @@ finite spaces.
   complex, and at some point of the factor for any given point of the complex;
   `infinite_setOf_homotopyGroup_mulEquiv_realization_at` gives the version at the given point of
   the complex;
+* `genLoop_homotopic_of_specializes`, `nonempty_homotopyGroup_prod_chain_mulEquiv`: generalized
+  loops whose values specialise pointwise are homotopic, so the product with a chain does not
+  change the homotopy groups;
 * `isFinitelyPresented_fundamentalGroup_factor`: the factor groups of the fundamental group are
   finitely presented;
 * `infinite_setOf_fundamentalGroup_mulEquiv`: the fundamental group of a finite path-connected
@@ -134,21 +137,84 @@ theorem exists_homotopyGroup_mulEquiv_realization (x : ConnectedBabelCube) (i : 
   have : ConnectedSpace (Factor i.val) := i.property
   exact exists_homotopyGroup_mulEquiv_realization_of_connectedSpace (Factor i.val) (x i) n
 
+/-- Two generalized loops are homotopic relative to the boundary if each value of the second
+specialises to the corresponding value of the first: the homotopy is the first loop at time `0`
+and the second loop afterwards. -/
+theorem genLoop_homotopic_of_specializes {N X : Type*} [TopologicalSpace X] {x : X}
+    {p q : GenLoop N X x} (h : ∀ t, q t ⤳ p t) : GenLoop.Homotopic p q := by
+  classical
+  refine ⟨{ toFun := fun s ↦ if s.1 = 0 then p s.2 else q s.2
+            continuous_toFun := ?_
+            map_zero_left := fun t ↦ by simp
+            map_one_left := fun t ↦ by simp
+            prop' := fun τ t ht ↦ ?_ }⟩
+  · rw [continuous_def]
+    intro W hW
+    have hC : IsClosed ({s : I × (N → I) | s.1 = 0} ∩ (fun s ↦ p s.2) ⁻¹' Wᶜ) :=
+      (isClosed_singleton.preimage continuous_fst).inter
+        (hW.isClosed_compl.preimage (p.val.continuous.comp continuous_snd))
+    convert ((hW.preimage q.val.continuous).preimage continuous_snd).inter hC.isOpen_compl
+      using 1
+    ext s
+    simp only [mem_preimage, mem_inter_iff, mem_compl_iff, mem_ofPred_eq, not_and, not_not]
+    split_ifs with hs
+    · exact ⟨fun hp ↦ ⟨(h s.2).mem_open hW hp, fun _ ↦ hp⟩, fun hp ↦ hp.2 hs⟩
+    · exact ⟨fun hq ↦ ⟨hq, fun h0 ↦ absurd h0 hs⟩, fun hq ↦ hq.1⟩
+  · change (if τ = 0 then p t else q t) = p t
+    split_ifs
+    · rfl
+    · exact (q.property t ht).trans (p.property t ht).symm
+
+/-- If every point of `Z` specialises to `z`, the projection `Y × Z → Y` induces a bijection of
+homotopy sets at `(y, z)`. -/
+theorem homotopyGroupMap_fst_bijective_of_specializes {N Y Z : Type*} [TopologicalSpace Y]
+    [TopologicalSpace Z] (y : Y) {z : Z} (hz : ∀ z', z' ⤳ z) :
+    Bijective (homotopyGroupMap (N := N) (ContinuousMap.fst : C(Y × Z, Y)) (y, z)) := by
+  let g : C(Y, Y × Z) := ⟨fun y' ↦ (y', z), by fun_prop⟩
+  have hx : g (ContinuousMap.fst (y, z)) = (y, z) := rfl
+  have hgf : ∀ w : Y × Z, w ⤳ g (ContinuousMap.fst w) := fun w ↦
+    (specializes_rfl (x := w.1)).prod (hz w.2)
+  refine ⟨fun a b hab ↦ ?_, fun b ↦ ?_⟩
+  · induction a using Quotient.inductionOn with | h p => ?_
+    induction b using Quotient.inductionOn with | h q => ?_
+    have hab' : (⟦genLoopMap ContinuousMap.fst (y, z) p⟧ : HomotopyGroup N Y y) =
+        ⟦genLoopMap ContinuousMap.fst (y, z) q⟧ := hab
+    have h : GenLoop.Homotopic (genLoopMap ContinuousMap.fst (y, z) p)
+        (genLoopMap ContinuousMap.fst (y, z) q) := Quotient.exact hab'
+    have h' : GenLoop.Homotopic (genLoopMapOfEq g hx (genLoopMap ContinuousMap.fst (y, z) p))
+        (genLoopMapOfEq g hx (genLoopMap ContinuousMap.fst (y, z) q)) :=
+      ContinuousMap.HomotopicRel.comp_continuousMap h g
+    exact Quotient.sound <|
+      ((genLoop_homotopic_of_specializes fun t ↦ hgf (p t)).symm.trans h').trans
+        (genLoop_homotopic_of_specializes fun t ↦ hgf (q t))
+  · induction b using Quotient.inductionOn with | h q => ?_
+    exact ⟨⟦genLoopMapOfEq g hx q⟧, congrArg (fun r ↦ (⟦r⟧ : HomotopyGroup N Y y))
+      (GenLoop.ext _ _ fun t ↦ rfl)⟩
+
+/-- The product with a chain does not change the homotopy groups. -/
+theorem nonempty_homotopyGroup_prod_chain_mulEquiv {Y : Type*} [TopologicalSpace Y] (n m : ℕ)
+    (y : Y) (c : Chain m) :
+    Nonempty (HomotopyGroup.Pi (n + 1) (Y × Chain m) (y, c) ≃* HomotopyGroup.Pi (n + 1) Y y) := by
+  obtain ⟨E⟩ := nonempty_homotopyGroup_mulEquiv_of_joined
+    ((Joined.refl y).prod (PathConnectedSpace.joined c ⊥)) n
+  exact ⟨E.trans (MulEquiv.ofBijective (homotopyGroupMapHom ContinuousMap.fst (y, ⊥))
+    (homotopyGroupMap_fst_bijective_of_specializes y specializes_bot_chain))⟩
+
 /-- For a connected finite order space `α`, the connected factors homeomorphic to the products
-of `α` with the indiscrete spaces form an infinite set; so does every set of connected classes
-containing them. -/
-private theorem infinite_of_homeomorph_prod_indiscrete (α : Type) [PartialOrder α] [Finite α]
+of `α` with the chains form an infinite set; so does every set of connected classes containing
+them. -/
+private theorem infinite_of_homeomorph_prod_chain (α : Type) [PartialOrder α] [Finite α]
     [ConnectedSpace (WithUpperSet α)] {p : ConnectedIndex → Prop}
-    (hp : ∀ m i, Nonempty (WithUpperSet α × Indiscrete m ≃ₜ Factor i.val) → p i) :
+    (hp : ∀ m i, Nonempty (WithUpperSet α × Chain m ≃ₜ Factor i.val) → p i) :
     {i | p i}.Infinite := by
   have : Finite (WithUpperSet α) := inferInstanceAs (Finite α)
-  choose idx hidx using fun m ↦ exists_homeomorph (WithUpperSet α × Indiscrete m)
+  choose idx hidx using fun m ↦ exists_homeomorph (WithUpperSet α × Chain m)
   refine Set.infinite_of_injective_forall_mem (f := idx) (fun m k h ↦ ?_)
     fun m ↦ hp m _ (hidx m)
   have h₁ := Nat.card_congr (hidx m).some.toEquiv
   have h₂ := Nat.card_congr (hidx k).some.toEquiv
   rw [h] at h₁
-  rw [Nat.card_prod, card_indiscrete] at h₁ h₂
+  rw [Nat.card_prod, card_chain] at h₁ h₂
   have hpos : 0 < Nat.card (WithUpperSet α) := Nat.card_pos
   have := Nat.eq_of_mul_eq_mul_left hpos (h₁.trans h₂.symm)
   omega
@@ -161,11 +227,11 @@ theorem infinite_setOf_homotopyGroup_mulEquiv_realization (x : ConnectedBabelCub
     {i : ConnectedIndex | ∃ w : McCord.Realization α,
       Nonempty (HomotopyGroup.Pi (n + 1) (Factor i.val) (x i) ≃*
         HomotopyGroup.Pi (n + 1) (McCord.Realization α) w)}.Infinite := by
-  refine infinite_of_homeomorph_prod_indiscrete α fun m i ⟨e⟩ ↦ ?_
+  refine infinite_of_homeomorph_prod_chain α fun m i ⟨e⟩ ↦ ?_
   let y := e.symm (x i)
+  obtain ⟨E⟩ := nonempty_homotopyGroup_prod_chain_mulEquiv n m y.1 y.2
   exact exists_realization_of_withUpperSet n y.1
-    (((homotopyGroupMulEquivOfHomeomorph e.symm (x i)).trans
-      (homotopyGroupProdIndiscreteMulEquiv y.1 y.2)))
+    (((homotopyGroupMulEquivOfHomeomorph e.symm (x i)).trans E))
 
 /-- For every finite partial order `α` whose upper set topology is connected and every point `w`
 of its order complex, there are infinitely many connected classes `i` such that
@@ -175,12 +241,12 @@ theorem infinite_setOf_exists_homotopyGroup_mulEquiv_realization (n : ℕ) (α :
     {i : ConnectedIndex | ∃ y : Factor i.val,
       Nonempty (HomotopyGroup.Pi (n + 1) (Factor i.val) y ≃*
         HomotopyGroup.Pi (n + 1) (McCord.Realization α) w)}.Infinite := by
-  refine infinite_of_homeomorph_prod_indiscrete α fun m i ⟨e⟩ ↦ ?_
-  let b : Indiscrete m := Classical.arbitrary _
-  exact ⟨e (McCord.Realization.comparison w, b),
+  refine infinite_of_homeomorph_prod_chain α fun m i ⟨e⟩ ↦ ?_
+  obtain ⟨E⟩ := nonempty_homotopyGroup_prod_chain_mulEquiv n m
+    (McCord.Realization.comparison w) (⊥ : Chain m)
+  exact ⟨e (McCord.Realization.comparison w, ⊥),
     ⟨(homotopyGroupMulEquivOfHomeomorph e _).symm.trans
-      ((homotopyGroupProdIndiscreteMulEquiv _ b).trans
-        (McCord.Realization.homotopyGroupMulEquiv n w).symm)⟩⟩
+      (E.trans (McCord.Realization.homotopyGroupMulEquiv n w).symm)⟩⟩
 
 
 end Realization
@@ -217,18 +283,18 @@ theorem isFinitelyPresented_fundamentalGroup_factor (x : ConnectedBabelCube)
 
 /-- The fundamental group of a finite path-connected space `X` is the fundamental group of
 infinitely many factors of the connected Babel cube: those of the classes of the spaces
-`X × Indiscrete n`. -/
+`X × Chain n`. -/
 theorem infinite_setOf_fundamentalGroup_mulEquiv (x : ConnectedBabelCube) (X : Type*)
-    [TopologicalSpace X] [Finite X] [PathConnectedSpace X] (x₀ : X) :
+    [TopologicalSpace X] [T0Space X] [Finite X] [PathConnectedSpace X] (x₀ : X) :
     {i : ConnectedIndex |
       Nonempty (FundamentalGroup (Factor i.val) (x i) ≃* FundamentalGroup X x₀)}.Infinite := by
   let p : Index → Prop := fun i ↦ ∃ h : ConnectedSpace (Factor i),
     Nonempty (FundamentalGroup (Factor i) (x ⟨i, h⟩) ≃* FundamentalGroup X x₀)
-  have hinj : Function.Injective fun n ↦ Nat.card (X × Indiscrete n) := fun m n hmn ↦ by
-    simp only [Nat.card_prod, card_indiscrete] at hmn
+  have hinj : Function.Injective fun n ↦ Nat.card (X × Chain n) := fun m n hmn ↦ by
+    simp only [Nat.card_prod, card_chain] at hmn
     have := Nat.eq_of_mul_eq_mul_left (Nat.card_pos (α := X)) hmn
     omega
-  have hp : {i | p i}.Infinite := infinite_of_card (Y := fun n ↦ X × Indiscrete n) hinj
+  have hp : {i | p i}.Infinite := infinite_of_card (Y := fun n ↦ X × Chain n) hinj
     fun n i ⟨e⟩ ↦ ⟨connectedSpace_of_homeomorph e,
       ⟨(fundamentalGroupMulEquivOfHomeomorph e.symm _).trans
         (nonempty_fundamentalGroup_prod_mulEquiv _ x₀).some⟩⟩
@@ -236,13 +302,13 @@ theorem infinite_setOf_fundamentalGroup_mulEquiv (x : ConnectedBabelCube) (X : T
   rintro i ⟨h, hne⟩
   exact ⟨⟨i, h⟩, hne, rfl⟩
 
-/-- A group realised as the fundamental group of a finite path-connected space is the
+/-- A group realised as the fundamental group of a finite path-connected T₀ space is the
 fundamental group of infinitely many factors of the connected Babel cube. -/
 theorem infinite_setOf_fundamentalGroup_mulEquiv_of_exists (x : ConnectedBabelCube) (G : Type*)
-    [Group G] (hG : ∃ (X : Type) (_ : TopologicalSpace X) (_ : Finite X)
+    [Group G] (hG : ∃ (X : Type) (_ : TopologicalSpace X) (_ : Finite X) (_ : T0Space X)
       (_ : PathConnectedSpace X) (x₀ : X), Nonempty (FundamentalGroup X x₀ ≃* G)) :
     {i : ConnectedIndex | Nonempty (FundamentalGroup (Factor i.val) (x i) ≃* G)}.Infinite := by
-  obtain ⟨X, _, _, _, x₀, ⟨e⟩⟩ := hG
+  obtain ⟨X, _, _, _, _, x₀, ⟨e⟩⟩ := hG
   refine (infinite_setOf_fundamentalGroup_mulEquiv x X x₀).mono ?_
   rintro i ⟨f⟩
   exact ⟨f.trans e⟩
@@ -254,16 +320,16 @@ theorem infinite_setOf_fundamentalGroup_mulEquiv_of_isFinitelyPresented
     {i : ConnectedIndex | Nonempty (FundamentalGroup (Factor i.val) (x i) ≃* G)}.Infinite := by
   obtain ⟨X, _, _, _, _, x₀, he⟩ := exists_finite_fundamentalGroup G
   exact infinite_setOf_fundamentalGroup_mulEquiv_of_exists x G
-    ⟨X, inferInstance, inferInstance, inferInstance, x₀, he⟩
+    ⟨X, inferInstance, inferInstance, inferInstance, inferInstance, x₀, he⟩
 
 /-- **Normal form of the fundamental group of the connected Babel cube.** Let `G j` be pairwise
 non-isomorphic groups such that the fundamental group of every factor is isomorphic to some
-`G j`, and each `G j` is the fundamental group of a finite path-connected space. Then the
+`G j`, and each `G j` is the fundamental group of a finite path-connected T₀ space. Then the
 fundamental group of the connected Babel cube is `∏_{(j, n) : J × ℕ} G j`. -/
 theorem nonempty_fundamentalGroup_mulEquiv_pi_prod (x : ConnectedBabelCube) {J : Type}
     (G : J → Type) [∀ j, Group (G j)] (huniq : ∀ j j', Nonempty (G j ≃* G j') → j = j')
     (hex : ∀ i : ConnectedIndex, ∃ j, Nonempty (FundamentalGroup (Factor i.val) (x i) ≃* G j))
-    (hreal : ∀ j, ∃ (X : Type) (_ : TopologicalSpace X) (_ : Finite X)
+    (hreal : ∀ j, ∃ (X : Type) (_ : TopologicalSpace X) (_ : Finite X) (_ : T0Space X)
       (_ : PathConnectedSpace X) (x₀ : X), Nonempty (FundamentalGroup X x₀ ≃* G j)) :
     Nonempty (FundamentalGroup ConnectedBabelCube x ≃* ∀ p : J × ℕ, G p.1) := by
   obtain ⟨e⟩ := nonempty_mulEquiv_pi_prod G huniq
@@ -284,7 +350,7 @@ theorem nonempty_fundamentalGroup_mulEquiv_pi_prod_of_isFinitelyPresented
   · have := isFinitelyPresented_fundamentalGroup_factor x i
     exact hall _
   · obtain ⟨X, _, _, _, _, x₀, he⟩ := exists_finite_fundamentalGroup (G j)
-    exact ⟨X, inferInstance, inferInstance, inferInstance, x₀, he⟩
+    exact ⟨X, inferInstance, inferInstance, inferInstance, inferInstance, x₀, he⟩
 
 
 end Fundamental

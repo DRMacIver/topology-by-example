@@ -8,19 +8,25 @@ module
 public import TopologyByExample.Spaces.BabelCubeSelfSimilar
 
 /-!
-# Universality of the connected Babel cube
+# Universality of the Babel cubes
 
-Every second countable space of cardinality at most the continuum embeds in the connected Babel
-cube `ConnectedBabelCube`.
+The spaces that embed in the connected Babel cube `ConnectedBabelCube` are exactly the second
+countable T₀ spaces, and the same holds for the Babel cube `BabelCube`.
 
-The space `X` embeds in `(ℕ → Prop) × (ℕ → Indiscrete 1)`: the first coordinate records
-membership in the sets of a countable basis (Sierpiński space `Prop` is connected), and the
-second is an arbitrary injection into the indiscrete factor, which does not change the topology
-but makes the map injective.  The connected Babel cube absorbs both countable products of
-connected finite spaces, so the product embeds in it.
+A second countable T₀ space `X` embeds in a countable power of Sierpiński space `Prop`, by
+recording membership in the sets of a countable basis: the map induces the topology of `X`, and
+it is injective because `X` is T₀. Sierpiński space is a connected finite T₀ space, so both cubes
+absorb its countable powers, and the power embeds in them. Conversely both cubes are second
+countable and T₀, and both properties pass to subspaces.
 
 * `BabelCube.connectedSpace_prop`: Sierpiński space is connected;
-* `ConnectedBabelCube.exists_isEmbedding`: the universal embedding.
+* `BabelCube.exists_isEmbedding_prop`: the embedding into a power of Sierpiński space;
+* `ConnectedBabelCube.nonempty_isEmbedding_iff`, `BabelCube.nonempty_isEmbedding_iff`: the
+  universal embeddings;
+* `BabelCube.exists_isEmbedding_connectedBabelCube`,
+  `ConnectedBabelCube.exists_isEmbedding_babelCube`,
+  `BabelCube.not_nonempty_homeomorph_connectedBabelCube`: each cube embeds in the other, and they
+  are not homeomorphic (the Babel cube is not connected).
 
 This file was written by Claude (Anthropic's AI model) working under the direction of
 David R. MacIver, who reviews it and is responsible for it.
@@ -82,6 +88,13 @@ theorem exists_isInducing_prop (X : Type) [TopologicalSpace X] [SecondCountableT
     ext y
     simp [iUnion_subtype]
 
+/-- A second countable T₀ space embeds in a countable power of Sierpiński space. -/
+theorem exists_isEmbedding_prop (X : Type) [TopologicalSpace X] [T0Space X]
+    [SecondCountableTopology X] :
+    ∃ (K : Type) (_ : Countable K) (g : X → K → Prop), IsEmbedding g := by
+  obtain ⟨K, hK, g, hg⟩ := exists_isInducing_prop X
+  exact ⟨K, hK, g, hg.isEmbedding⟩
+
 /-- A space absorbing a factor `A` in a product admits an embedding of `A`. -/
 theorem exists_isEmbedding_of_prod {C A : Type} [TopologicalSpace C] [TopologicalSpace A]
     [Nonempty C] (e : (C × A) ≃ₜ C) :
@@ -89,34 +102,45 @@ theorem exists_isEmbedding_of_prod {C A : Type} [TopologicalSpace C] [Topologica
   obtain ⟨c⟩ := ‹Nonempty C›
   exact ⟨fun a ↦ e (c, a), e.isEmbedding.comp (isEmbedding_prodMkRight c)⟩
 
+/-- Every second countable T₀ space embeds in the Babel cube. -/
+theorem exists_isEmbedding (X : Type) [TopologicalSpace X] [T0Space X]
+    [SecondCountableTopology X] : ∃ f : X → BabelCube, IsEmbedding f := by
+  obtain ⟨K, hK, g, hg⟩ := exists_isEmbedding_prop X
+  obtain ⟨e⟩ := nonempty_homeomorph_prod (K := K) fun _ ↦ Prop
+  obtain ⟨u, hu⟩ := exists_isEmbedding_of_prod e
+  exact ⟨u ∘ g, hu.comp hg⟩
+
+/-- A space that embeds in the Babel cube is second countable and T₀. -/
+theorem secondCountableTopology_and_t0Space_of_isEmbedding {X : Type} [TopologicalSpace X]
+    {f : X → BabelCube} (hf : IsEmbedding f) : SecondCountableTopology X ∧ T0Space X := by
+  have := secondCountableTopology
+  exact ⟨hf.isInducing.secondCountableTopology, hf.t0Space⟩
+
+/-- The spaces that embed in the Babel cube are exactly the second countable T₀ spaces. -/
+theorem nonempty_isEmbedding_iff (X : Type) [TopologicalSpace X] :
+    (∃ f : X → BabelCube, IsEmbedding f) ↔ SecondCountableTopology X ∧ T0Space X :=
+  ⟨fun ⟨_, hf⟩ ↦ secondCountableTopology_and_t0Space_of_isEmbedding hf,
+    fun ⟨_, _⟩ ↦ exists_isEmbedding X⟩
+
 end BabelCube
 
 namespace ConnectedBabelCube
 
-/-- Every second countable space of cardinality at most the continuum embeds in the connected
-Babel cube. -/
-theorem exists_isEmbedding (X : Type) [TopologicalSpace X] [SecondCountableTopology X]
-    (hX : Cardinal.mk X ≤ Cardinal.continuum) :
-    ∃ f : X → ConnectedBabelCube, IsEmbedding f := by
+/-- Every second countable T₀ space embeds in the connected Babel cube. -/
+theorem exists_isEmbedding (X : Type) [TopologicalSpace X] [T0Space X]
+    [SecondCountableTopology X] : ∃ f : X → ConnectedBabelCube, IsEmbedding f := by
   have := BabelCube.connectedSpace_prop
-  obtain ⟨K, hK, g, hg⟩ := BabelCube.exists_isInducing_prop X
-  obtain ⟨h⟩ : Nonempty (X ↪ (ℕ → Bool)) := by
-    rw [← Cardinal.le_def]
-    simpa using hX
-  let ι : Bool → BabelCube.Indiscrete 1 := fun b ↦ (finTwoEquiv.symm b : Fin 2)
-  have hι : Injective ι := fun a b hab ↦ finTwoEquiv.symm.injective hab
-  let q : X → (ℕ → BabelCube.Indiscrete 1) := fun x n ↦ ι (h x n)
-  have hq : Injective q := fun x y hxy ↦ h.injective <| funext fun n ↦ hι (congrFun hxy n)
-  have hqc : Continuous q := continuous_pi fun n ↦ continuous_of_indiscreteTopology
-  have hf : IsEmbedding fun x ↦ (g x, q x) := by
-    refine ⟨?_, fun x y hxy ↦ hq (congrArg Prod.snd hxy)⟩
-    exact IsInducing.of_comp (hg.continuous.prodMk hqc) continuous_fst
-      (f := fun x ↦ (g x, q x)) (g := Prod.fst) hg
-  obtain ⟨e₁⟩ := nonempty_homeomorph_prod (K := K) fun _ ↦ Prop
-  obtain ⟨e₂⟩ := nonempty_homeomorph_prod (K := ℕ) fun _ ↦ BabelCube.Indiscrete 1
-  obtain ⟨u, hu⟩ := BabelCube.exists_isEmbedding_of_prod e₁
-  refine ⟨fun x ↦ e₂ (u (g x), q x), ?_⟩
-  exact e₂.isEmbedding.comp ((hu.prodMap IsEmbedding.id).comp hf)
+  obtain ⟨K, hK, g, hg⟩ := BabelCube.exists_isEmbedding_prop X
+  obtain ⟨e⟩ := nonempty_homeomorph_prod (K := K) fun _ ↦ Prop
+  obtain ⟨u, hu⟩ := BabelCube.exists_isEmbedding_of_prod e
+  exact ⟨u ∘ g, hu.comp hg⟩
+
+/-- A space that embeds in the connected Babel cube is second countable and T₀. -/
+theorem secondCountableTopology_and_t0Space_of_isEmbedding {X : Type} [TopologicalSpace X]
+    {f : X → ConnectedBabelCube} (hf : IsEmbedding f) :
+    SecondCountableTopology X ∧ T0Space X := by
+  have := secondCountableTopology
+  exact ⟨hf.isInducing.secondCountableTopology, hf.t0Space⟩
 
 /-- A space that embeds in the connected Babel cube is second countable and has at most
 continuum many points. -/
@@ -127,14 +151,35 @@ theorem secondCountableTopology_and_mk_le_of_isEmbedding {X : Type} [Topological
   exact ⟨hf.isInducing.secondCountableTopology,
     (Cardinal.mk_le_of_injective hf.injective).trans mk_eq_continuum.le⟩
 
-/-- The spaces that embed in the connected Babel cube are exactly the second-countable spaces
-with at most continuum many points. -/
+/-- The spaces that embed in the connected Babel cube are exactly the second countable T₀
+spaces. -/
 theorem nonempty_isEmbedding_iff (X : Type) [TopologicalSpace X] :
-    (∃ f : X → ConnectedBabelCube, IsEmbedding f) ↔
-      SecondCountableTopology X ∧ Cardinal.mk X ≤ Cardinal.continuum :=
-  ⟨fun ⟨_, hf⟩ ↦ secondCountableTopology_and_mk_le_of_isEmbedding hf,
-    fun ⟨_, h⟩ ↦ exists_isEmbedding X h⟩
+    (∃ f : X → ConnectedBabelCube, IsEmbedding f) ↔ SecondCountableTopology X ∧ T0Space X :=
+  ⟨fun ⟨_, hf⟩ ↦ secondCountableTopology_and_t0Space_of_isEmbedding hf,
+    fun ⟨_, _⟩ ↦ exists_isEmbedding X⟩
+
+/-- The Babel cube embeds in the connected Babel cube. -/
+theorem exists_isEmbedding_babelCube : ∃ f : BabelCube → ConnectedBabelCube, IsEmbedding f := by
+  have := BabelCube.secondCountableTopology
+  exact exists_isEmbedding BabelCube
 
 end ConnectedBabelCube
+
+namespace BabelCube
+
+/-- The connected Babel cube embeds in the Babel cube. -/
+theorem exists_isEmbedding_connectedBabelCube :
+    ∃ f : ConnectedBabelCube → BabelCube, IsEmbedding f := by
+  have := ConnectedBabelCube.secondCountableTopology
+  exact exists_isEmbedding ConnectedBabelCube
+
+/-- The Babel cube and the connected Babel cube are not homeomorphic: the first is not connected,
+the second is. -/
+theorem not_nonempty_homeomorph_connectedBabelCube :
+    ¬Nonempty (BabelCube ≃ₜ ConnectedBabelCube) := fun ⟨e⟩ ↦
+  not_preconnectedSpace ⟨by simpa using
+    (isPreconnected_univ (α := ConnectedBabelCube)).image e.symm e.symm.continuous.continuousOn⟩
+
+end BabelCube
 
 end TopologyByExample
