@@ -16,3 +16,4 @@ notes: >-
   points converges to the extra point, because the closed unbounded set of closure points of a
   suitable function misses a member of every tail. Claude Fable 5.2 wrote the proof and Claude Opus
   5.5 reviewed the mathematics and the Lean independently.
+points: 20

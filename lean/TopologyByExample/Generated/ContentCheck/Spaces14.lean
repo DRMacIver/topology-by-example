@@ -133,6 +133,7 @@ public import TopologyByExample.Theorems.CocountableTopology
 public import TopologyByExample.Theorems.CofiniteTopology
 public import TopologyByExample.Theorems.CoherentOpenUnion
 public import TopologyByExample.Theorems.CollectionwiseNormal
+public import TopologyByExample.Theorems.CompactAbelian.ProductChars
 public import TopologyByExample.Theorems.CompactHausdorffExistingHarvest
 public import TopologyByExample.Theorems.CompactHausdorffProperties
 public import TopologyByExample.Theorems.CompactParacompactProfiles
@@ -141,6 +142,7 @@ public import TopologyByExample.Theorems.CompactTests
 public import TopologyByExample.Theorems.CompactnessVariants
 public import TopologyByExample.Theorems.CompleteProperties
 public import TopologyByExample.Theorems.CompletelyNormalCoherent
+public import TopologyByExample.Theorems.ConeIntegers
 public import TopologyByExample.Theorems.Connectedness
 public import TopologyByExample.Theorems.ConnectednessExtremes
 public import TopologyByExample.Theorems.CorkscrewMillerMainClosures
@@ -186,6 +188,7 @@ public import TopologyByExample.Theorems.FullNormality
 public import TopologyByExample.Theorems.GDeltaProperties
 public import TopologyByExample.Theorems.GridProperties
 public import TopologyByExample.Theorems.HewittRealcompactification
+public import TopologyByExample.Theorems.HofmannLawsonCovering
 public import TopologyByExample.Theorems.HomeomorphismGroupBoost
 public import TopologyByExample.Theorems.HomeomorphismGroupExamples2
 public import TopologyByExample.Theorems.HomeomorphismGroupProperties
@@ -260,6 +263,7 @@ public import TopologyByExample.Theorems.RealEmbeddings
 public import TopologyByExample.Theorems.Realcompact
 public import TopologyByExample.Theorems.RearrangementNumber.Riemann
 public import TopologyByExample.Theorems.Refinements
+public import TopologyByExample.Theorems.RegularOpenAlgebra
 public import TopologyByExample.Theorems.RightOrderOmegaOneTailBounded
 public import TopologyByExample.Theorems.RightOrderOmegaOneTailClosures
 public import TopologyByExample.Theorems.ScatteredGaps
@@ -1330,6 +1334,9 @@ example : SecondCountableTopology TopologyByExample.HofmannLawsonSpace :=
 -- hofmann-lawson-space: semiregular = false
 example : ¬(TopologyByExample.SemiregularSpace TopologyByExample.HofmannLawsonSpace) :=
     TopologyByExample.hofmannLawsonSpace_not_semiregularSpace
+-- hofmann-lawson-space: sigma-compact = false
+example : ¬(SigmaCompactSpace TopologyByExample.HofmannLawsonSpace) :=
+    TopologyByExample.SatV1.hofmannLawson_not_sigmaCompactSpace
 -- hofmann-lawson-space: strongly-connected = false
 example : ¬(TopologyByExample.StronglyConnectedSpace TopologyByExample.HofmannLawsonSpace) :=
     TopologyByExample.hofmannLawsonSpace_not_stronglyConnectedSpace

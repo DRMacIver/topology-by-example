@@ -1,0 +1,16 @@
+problem_id: TBE-OP-0887
+resolution: disproved
+date: '2026-12-14'
+contributor: Evgenii Pavlov
+github: ep599
+agent: Codex
+model: GPT-6
+lean_declaration: TopologyByExample.OpenProblems.Solutions.ModCompact.op0887
+points: 180
+notes: >-
+  Use the torsion subgroup of a product of more than continuum many
+  circles. Any separating group of characters is uncountable and
+  torsion-free, so it maps onto the rationals. In a putative realization
+  as a quotient of a minimal group by a compact kernel, extend this map to
+  the character group of the compact completion. The common annihilator of
+  its kernel witnesses failure of minimality.

@@ -23,6 +23,10 @@ public import TopologyByExample.Spaces.BaireSpace
 public import TopologyByExample.Spaces.BernsteinConnectedSet
 public import TopologyByExample.Spaces.BernsteinTPDCorkscrew
 public import TopologyByExample.Spaces.CWManifoldLandmarks
+public import TopologyByExample.Spaces.CWThetaProductsCircle
+public import TopologyByExample.Spaces.CWWild
+public import TopologyByExample.Spaces.CWWildCylinder
+public import TopologyByExample.Spaces.CWWildOrbits
 public import TopologyByExample.Spaces.CantorSet
 public import TopologyByExample.Spaces.Circle
 public import TopologyByExample.Spaces.CircleTwoOrigins
@@ -74,15 +78,19 @@ public import TopologyByExample.Theorems.CocountableTopology
 import TopologyByExample.Theorems.CofiniteTopology
 import TopologyByExample.Theorems.CoherentOpenUnion
 import TopologyByExample.Theorems.CollectionwiseNormal
+import TopologyByExample.Theorems.CompactAbelian.ProductChars
 public import TopologyByExample.Theorems.CompactHausdorffExamples
 public import TopologyByExample.Theorems.CompactHausdorffProperties
 import TopologyByExample.Theorems.CompactPathlessCone
 import TopologyByExample.Theorems.CompactnessVariants
+import TopologyByExample.Theorems.CompletelyNormalCoherent
+import TopologyByExample.Theorems.ConeIntegers
 public import TopologyByExample.Theorems.Connectedness
 import TopologyByExample.Theorems.ConnectednessExtremes
 import TopologyByExample.Theorems.CountableDimensionObstructions
 public import TopologyByExample.Theorems.CountableDispersionSet
 public import TopologyByExample.Theorems.CountableEndomorphisms
+public import TopologyByExample.Theorems.CozeroComplements
 import TopologyByExample.Theorems.DenseFilterExpansion
 import TopologyByExample.Theorems.DiamondScatteredQuotient
 import TopologyByExample.Theorems.Disconnectedness
@@ -98,6 +106,7 @@ import TopologyByExample.Theorems.DowkerAlephTwo.Ordinals
 import TopologyByExample.Theorems.DowkerAlephTwo.Topology
 import TopologyByExample.Theorems.Effros
 import TopologyByExample.Theorems.ExcludedPointTopologies
+import TopologyByExample.Theorems.ExtremallyDisconnectedOrder
 public import TopologyByExample.Theorems.FamilyMainClosures
 import TopologyByExample.Theorems.FilterAttachment
 import TopologyByExample.Theorems.FortSpaces
@@ -130,12 +139,16 @@ import TopologyByExample.Theorems.Morita.MichaelType
 public import TopologyByExample.Theorems.NoetherianValues
 import TopologyByExample.Theorems.OnePointWithTop
 import TopologyByExample.Theorems.OpenNatExtension
+import TopologyByExample.Theorems.OrderCountablyMetacompact
 public import TopologyByExample.Theorems.OrderMore
 public import TopologyByExample.Theorems.OrderMoreUpper
 public import TopologyByExample.Theorems.PSpaces
 import TopologyByExample.Theorems.PSpacesPermanence
 import TopologyByExample.Theorems.Paracompactness
 import TopologyByExample.Theorems.PolishBiconnectedDispersion
+import TopologyByExample.Theorems.PolishBiconnectedVL.JumpStrip
+import TopologyByExample.Theorems.PolishBiconnectedVL.MarkedPoints
+import TopologyByExample.Theorems.PolishBiconnectedVL.Suspension
 import TopologyByExample.Theorems.PolishSpacesBrouwerDim
 public import TopologyByExample.Theorems.PolishSpacesClassic1
 public import TopologyByExample.Theorems.PolishSpacesClassic2
@@ -150,6 +163,7 @@ import TopologyByExample.Theorems.PrueferPart01
 import TopologyByExample.Theorems.RayExtensions
 import TopologyByExample.Theorems.Realcompact
 import TopologyByExample.Theorems.RearrangementNumber.Riemann
+import TopologyByExample.Theorems.RegularOpenAlgebra
 public import TopologyByExample.Theorems.RightOrderTopologies
 public import TopologyByExample.Theorems.RightRayArcs
 import TopologyByExample.Theorems.SampleTrivialResolutions
@@ -162,6 +176,7 @@ import TopologyByExample.Theorems.SigmaDiscreteBase
 public import TopologyByExample.Theorems.SigmaLocallyFiniteBase
 import TopologyByExample.Theorems.SingularHomologyMayerVietoris
 import TopologyByExample.Theorems.SlitCompletion
+import TopologyByExample.Theorems.SmallCardinalityLargeWeight
 public import TopologyByExample.Theorems.SmallClasses
 import TopologyByExample.Theorems.StationaryGraphTail
 import TopologyByExample.Theorems.StationaryGraphTopology
@@ -238,16 +253,16 @@ theorem fact3HNWCMST3GC6 : ¬(CompactSpace (WithDiscreteTopology ℝ)) :=
   propLogicNXLAYIACK4BU _ _ _ factK3FZUPELK5WB factZE45X2SKL3TN (fun _ _ ↦ «conditional_rule.discrete-compact-implies-finite» (X := (WithDiscreteTopology ℝ)))
 theorem factQK3BAC6JLWFY : ¬(CompactSpace (ℕ → WithDiscreteTopology ℝ)) :=
   propLogicNKU4AAMQSKQG _ _ fact3HNWCMST3GC6 («conditional_rule.countable-power-compact» (X := (WithDiscreteTopology ℝ)))
-theorem factISXZDUCPQPHH : TopologicalSpace.MetrizableSpace (WithDiscreteTopology ℝ) :=
-  propLogic2ONNXVYZFURY _ _ factK3FZUPELK5WB (fun _ ↦ «conditional_rule.discrete-implies-metrizable» (X := (WithDiscreteTopology ℝ)))
-theorem factYZ7D7U77WUOJ : T2Space (WithDiscreteTopology ℝ) :=
-  propLogic2ONNXVYZFURY _ _ factISXZDUCPQPHH (fun _ ↦ «conditional_rule.metrizable-implies-t2» (X := (WithDiscreteTopology ℝ)))
-theorem factTDS56W6IHSKK : T2Space (ℕ → WithDiscreteTopology ℝ) :=
-  propLogic4PMWLDHUWOJX _ _ factYZ7D7U77WUOJ («conditional_rule.countable-power-t2» (X := (WithDiscreteTopology ℝ)))
 theorem fact6W3HEVMWPQFC : ZeroDimensionalSpace (WithDiscreteTopology ℝ) :=
   propLogic2ONNXVYZFURY _ _ factK3FZUPELK5WB (fun _ ↦ «conditional_rule.discrete-implies-zero-dimensional» (X := (WithDiscreteTopology ℝ)))
-theorem factDZM6JGXEPQ3B : ZeroDimensionalSpace (ℕ → WithDiscreteTopology ℝ) :=
-  propLogic4PMWLDHUWOJX _ _ fact6W3HEVMWPQFC («conditional_rule.countable-power-zero-dimensional» (X := (WithDiscreteTopology ℝ)))
+theorem fact3K75A7Z5AE6E : TopologyByExample.ScatteredSpace (WithDiscreteTopology ℝ) :=
+  propLogic2ONNXVYZFURY _ _ factK3FZUPELK5WB (fun _ ↦ «conditional_rule.discrete-implies-scattered» (X := (WithDiscreteTopology ℝ)))
+theorem factFXLCPT3ASATC : T0Space (WithDiscreteTopology ℝ) :=
+  propLogic2ONNXVYZFURY _ _ fact3K75A7Z5AE6E (fun _ ↦ «conditional_rule.scattered-implies-t0» (X := (WithDiscreteTopology ℝ)))
+theorem factBYIIO5I6IPXX : TotallySeparatedSpace (WithDiscreteTopology ℝ) :=
+  propLogicILAKSUV5ZV37 _ _ _ fact6W3HEVMWPQFC factFXLCPT3ASATC (fun _ _ ↦ «conditional_rule.zero-dimensional-t0-implies-totally-separated» (X := (WithDiscreteTopology ℝ)))
+theorem factRPVJUOGCE5H6 : TotallySeparatedSpace (ℕ → WithDiscreteTopology ℝ) :=
+  propLogic4PMWLDHUWOJX _ _ factBYIIO5I6IPXX («conditional_rule.countable-power-totally-separated» (X := (WithDiscreteTopology ℝ)))
 theorem fact3T6EW3ZSVBJ5 : TopologyByExample.AdmitsTopologicalGroupStructure (WithDiscreteTopology ℝ) := TopologyByExample.HomeoGroups.discreteReals_admitsGroup
 theorem factPJSHMPQU5QP4 : TopologyByExample.BihomogeneousSpace (WithDiscreteTopology ℝ) :=
   propLogic2ONNXVYZFURY _ _ fact3T6EW3ZSVBJ5 (fun _ ↦ «conditional_rule.admits-topological-group-structure-implies-bihomogeneous» (X := (WithDiscreteTopology ℝ)))
@@ -255,22 +270,16 @@ theorem factQIQAPTNGZWDQ : TopologyByExample.HomogeneousSpace (WithDiscreteTopol
   propLogic2ONNXVYZFURY _ _ factPJSHMPQU5QP4 (fun _ ↦ «conditional_rule.bihomogeneous-implies-homogeneous» (X := (WithDiscreteTopology ℝ)))
 theorem fact2JNLU6OJMLGD : TopologyByExample.HomogeneousSpace (ℕ → WithDiscreteTopology ℝ) :=
   propLogic2ONNXVYZFURY _ _ factQIQAPTNGZWDQ (fun _ ↦ «conditional_rule.countable-power-homogeneous» (X := (WithDiscreteTopology ℝ)))
-theorem factMJ7X2VPBUGIW : TopologyByExample.NowhereLocallyCompactSpace (ℕ → WithDiscreteTopology ℝ) :=
-  propLogicKCAFC6BMS3ZN _ _ _ _ fact3HNWCMST3GC6 («conditional_rule.countable-power-polish-clauses» (X := (WithDiscreteTopology ℝ)))
-set_option maxHeartbeats 0 in
--- The generated table or proof scales with the selected finite theory and witness inventory.
-theorem conditionLMFMKNSDCFTR : Nonempty (ℕ → WithDiscreteTopology ℝ) := by
-  have h32 : Nonempty (ℕ → WithDiscreteTopology ℝ) := inferInstance
-  exact h32
+theorem factU7EIR3FDZGPU : ¬(LocallyCompactSpace (ℕ → WithDiscreteTopology ℝ)) :=
+  propLogicT2NUDEUJ2DD7 _ _ _ fact3HNWCMST3GC6 («conditional_rule.countable-power-locally-compact» (X := (WithDiscreteTopology ℝ)))
 theorem factGGWRXHIC62J2 : ¬(TopologyByExample.CompactOpenHomeoGroup (ℕ → WithDiscreteTopology ℝ)) :=
-  have _h33 : Nonempty (ℕ → WithDiscreteTopology ℝ) := conditionLMFMKNSDCFTR
-  propLogicOXFEYNOTWVKS _ _ _ _ _ factTDS56W6IHSKK factDZM6JGXEPQ3B fact2JNLU6OJMLGD factMJ7X2VPBUGIW (fun _ _ _ _ ↦ «conditional_rule.homogeneous-zero-dimensional-nowhere-locally-compact-t2-implies-not-compact-open-homeo-group» (X := (ℕ → WithDiscreteTopology ℝ)))
+  propLogicDO3MC2H3PK2H _ _ _ _ factRPVJUOGCE5H6 fact2JNLU6OJMLGD factU7EIR3FDZGPU (fun _ _ _ ↦ «conditional_rule.totally-separated-homogeneous-compact-open-homeo-group-implies-locally-compact» (X := (ℕ → WithDiscreteTopology ℝ)))
 theorem factKGEKHVUOHFYR : ¬(Countable (WithDiscreteTopology ℝ)) :=
-  have h40 : Uncountable (WithDiscreteTopology ℝ) := ⟨TopologyByExample.DiscreteReals.not_countable⟩
-  let : Uncountable (WithDiscreteTopology ℝ) := h40
+  have h38 : Uncountable (WithDiscreteTopology ℝ) := ⟨TopologyByExample.DiscreteReals.not_countable⟩
+  let : Uncountable (WithDiscreteTopology ℝ) := h38
   (by
     let X := WithDiscreteTopology ℝ
-    let h_uncountable := h40
+    let h_uncountable := h38
     exact (not_countable))
 theorem fact7DOPPSE2MYTN : ¬(∀ S : Set (Set (WithDiscreteTopology ℝ)), (∀ s ∈ S, IsOpen s ∧ s.Nonempty) → S.PairwiseDisjoint id → S.Countable) :=
   propLogic4UB2S7LKD7V7 _ _ _ factK3FZUPELK5WB factKGEKHVUOHFYR (fun h1 _ ↦ «conditional_rule.countable-chain-condition-discrete-implies-countable» (X := (WithDiscreteTopology ℝ)) (h1 := h1))
@@ -281,14 +290,12 @@ theorem factFIKQ2BBQSTRE : ¬(TopologicalSpace.SeparableSpace (ℕ → WithDiscr
 theorem factRVFYDAIE7BQS : TopologyByExample.CountableDenseHomogeneousSpace (ℕ → WithDiscreteTopology ℝ) :=
   propLogicCMPIRBUYC3IY _ _ factFIKQ2BBQSTRE (fun h1 ↦ «conditional_rule.not-separable-implies-countable-dense-homogeneous» (X := (ℕ → WithDiscreteTopology ℝ)) (h1 := h1))
 theorem factWN7XC62U3HIZ : ¬(TopologyByExample.CountableHomeomorphismGroup (ℕ → WithDiscreteTopology ℝ)) :=
-  have _h46 : Nontrivial (WithDiscreteTopology ℝ) := condition2K6KRVR2LTCO
+  have _h44 : Nontrivial (WithDiscreteTopology ℝ) := condition2K6KRVR2LTCO
   propLogicUPTMO4QO3ZH6 _ _ _ _ («conditional_rule.countable-power-homeo-obstructions» (X := (WithDiscreteTopology ℝ)))
 theorem factVQDULEIEZN2V : ¬(Subsingleton (WithDiscreteTopology ℝ)) :=
   propLogicBTI3WTX5LYSO _ _ factZE45X2SKL3TN (fun _ ↦ «conditional_rule.subsingleton-implies-finite» (X := (WithDiscreteTopology ℝ)))
 theorem factQDH6AOJTMZWH : ¬(DiscreteTopology (ℕ → WithDiscreteTopology ℝ)) :=
   propLogicQVVFWS6YJUX6 _ _ factVQDULEIEZN2V («conditional_rule.countable-power-discrete» (X := (WithDiscreteTopology ℝ)))
-theorem fact3K75A7Z5AE6E : TopologyByExample.ScatteredSpace (WithDiscreteTopology ℝ) :=
-  propLogic2ONNXVYZFURY _ _ factK3FZUPELK5WB (fun _ ↦ «conditional_rule.discrete-implies-scattered» (X := (WithDiscreteTopology ℝ)))
 theorem factOEESMOPXC6SE : ¬(SecondCountableTopology (WithDiscreteTopology ℝ)) :=
   propLogic4Y7JZ2XRXGXJ _ _ _ fact3K75A7Z5AE6E factKGEKHVUOHFYR (fun _ _ ↦ «conditional_rule.scattered-second-countable-implies-countable» (X := (WithDiscreteTopology ℝ)))
 theorem factW62W5AKY4R4X : ¬(SecondCountableTopology (ℕ → WithDiscreteTopology ℝ)) :=
@@ -303,29 +310,33 @@ theorem factFWDWS3W55STY : ¬(TopologyByExample.HomeomorphismFixedPointProperty 
   propLogicZZGHTQPGM6GV _ _ _ factK3FZUPELK5WB factVQDULEIEZN2V (fun _ _ ↦ «conditional_rule.discrete-hfpp-implies-subsingleton» (X := (WithDiscreteTopology ℝ)))
 theorem factDO7UM62I33SA : ¬(TopologyByExample.HomeomorphismFixedPointProperty (ℕ → WithDiscreteTopology ℝ)) :=
   propLogicAHLBXSEGHYIE _ _ factFWDWS3W55STY («conditional_rule.countable-power-hfpp-reflects» (X := (WithDiscreteTopology ℝ)))
-theorem factU7EIR3FDZGPU : ¬(LocallyCompactSpace (ℕ → WithDiscreteTopology ℝ)) :=
-  propLogicT2NUDEUJ2DD7 _ _ _ fact3HNWCMST3GC6 («conditional_rule.countable-power-locally-compact» (X := (WithDiscreteTopology ℝ)))
 theorem factKX3O56LCA4ZP : ¬(PreconnectedSpace (WithDiscreteTopology ℝ)) :=
   propLogicNXLAYIACK4BU _ _ _ factK3FZUPELK5WB factVQDULEIEZN2V (fun _ _ ↦ «conditional_rule.discrete-connected-implies-subsingleton» (X := (WithDiscreteTopology ℝ)))
 theorem factCW4TX75IATJ4 : ¬(LocallyConnectedSpace (ℕ → WithDiscreteTopology ℝ)) :=
   propLogicT2NUDEUJ2DD7 _ _ _ factKX3O56LCA4ZP («conditional_rule.countable-power-locally-connected» (X := (WithDiscreteTopology ℝ)))
+theorem factISXZDUCPQPHH : TopologicalSpace.MetrizableSpace (WithDiscreteTopology ℝ) :=
+  propLogic2ONNXVYZFURY _ _ factK3FZUPELK5WB (fun _ ↦ «conditional_rule.discrete-implies-metrizable» (X := (WithDiscreteTopology ℝ)))
 theorem factVFHU6BQV4GG2 : TopologicalSpace.MetrizableSpace (ℕ → WithDiscreteTopology ℝ) :=
   propLogic4PMWLDHUWOJX _ _ factISXZDUCPQPHH («conditional_rule.countable-power-metrizable» (X := (WithDiscreteTopology ℝ)))
 theorem factDY2QQQKSG7ZQ : TopologyByExample.OpenOrbitsSpace (ℕ → WithDiscreteTopology ℝ) :=
   propLogic2ONNXVYZFURY _ _ fact2JNLU6OJMLGD (fun _ ↦ «conditional_rule.homogeneous-implies-open-orbits» (X := (ℕ → WithDiscreteTopology ℝ)))
 theorem factT2OETKWZDQXY : ¬(TopologyByExample.RigidSpace (ℕ → WithDiscreteTopology ℝ)) :=
-  have _h79 : Nontrivial (WithDiscreteTopology ℝ) := condition2K6KRVR2LTCO
+  have _h75 : Nontrivial (WithDiscreteTopology ℝ) := condition2K6KRVR2LTCO
   propLogic5C5RQVHIR7VH _ _ («conditional_rule.countable-power-nontrivial-clauses» (X := (WithDiscreteTopology ℝ)))
+theorem factDZM6JGXEPQ3B : ZeroDimensionalSpace (ℕ → WithDiscreteTopology ℝ) :=
+  propLogic4PMWLDHUWOJX _ _ fact6W3HEVMWPQFC («conditional_rule.countable-power-zero-dimensional» (X := (WithDiscreteTopology ℝ)))
 theorem factDTZJAAOB7JCX : TopologyByExample.StronglyLocallyHomogeneousSpace (ℕ → WithDiscreteTopology ℝ) :=
   propLogicILAKSUV5ZV37 _ _ _ factDZM6JGXEPQ3B factDY2QQQKSG7ZQ (fun _ _ ↦ «conditional_rule.open-orbits-zero-dimensional-implies-strongly-locally-homogeneous» (X := (ℕ → WithDiscreteTopology ℝ)))
-theorem factFXLCPT3ASATC : T0Space (WithDiscreteTopology ℝ) :=
-  propLogic2ONNXVYZFURY _ _ fact3K75A7Z5AE6E (fun _ ↦ «conditional_rule.scattered-implies-t0» (X := (WithDiscreteTopology ℝ)))
 theorem factFBQU5KX725OI : T0Space (ℕ → WithDiscreteTopology ℝ) :=
   propLogic4PMWLDHUWOJX _ _ factFXLCPT3ASATC («conditional_rule.countable-power-t0» (X := (WithDiscreteTopology ℝ)))
+theorem factYZ7D7U77WUOJ : T2Space (WithDiscreteTopology ℝ) :=
+  propLogic2ONNXVYZFURY _ _ factISXZDUCPQPHH (fun _ ↦ «conditional_rule.metrizable-implies-t2» (X := (WithDiscreteTopology ℝ)))
 theorem factKREAG4TBOH5B : T1Space (WithDiscreteTopology ℝ) :=
   propLogicOVQ5B3QYRHE2 _ _ factYZ7D7U77WUOJ (fun _ ↦ «conditional_rule.t2-implies-t1» (X := (WithDiscreteTopology ℝ)))
 theorem factZRHZEX2EPO5S : T1Space (ℕ → WithDiscreteTopology ℝ) :=
   propLogic4PMWLDHUWOJX _ _ factKREAG4TBOH5B («conditional_rule.countable-power-t1» (X := (WithDiscreteTopology ℝ)))
+theorem factTDS56W6IHSKK : T2Space (ℕ → WithDiscreteTopology ℝ) :=
+  propLogic4PMWLDHUWOJX _ _ factYZ7D7U77WUOJ («conditional_rule.countable-power-t2» (X := (WithDiscreteTopology ℝ)))
 theorem factQGMYVE2D5JXA : ¬(TopologyByExample.TorsionHomeomorphismGroup (ℕ → WithDiscreteTopology ℝ)) :=
   have _h92 : Nontrivial (WithDiscreteTopology ℝ) := condition2K6KRVR2LTCO
   propLogicFX5GQOJ22DN7 _ _ _ _ («conditional_rule.countable-power-homeo-obstructions» (X := (WithDiscreteTopology ℝ)))
@@ -466,9 +477,9 @@ theorem factX7BCVK6VND5K : ¬(TopologyByExample.HomeomorphismFixedPointProperty 
 theorem factUNL7SH7CXXZM : ¬(TopologyByExample.RigidSpace TopologyByExample.Spaces.Incidence.Periodic.spectrum.total) :=
   propLogicBTI3WTX5LYSO _ _ factJWEYFAX4M4VB (fun _ ↦ «conditional_rule.rigid-implies-finite-homeomorphism-group» (X := (TopologyByExample.Spaces.Incidence.Periodic.spectrum.total)))
 theorem fact3QYG2VNCWAFR : ¬(TopologicalSpace.SeparableSpace TopologyByExample.Spaces.Incidence.Periodic.spectrum.total) := TopologyByExample.Spaces.Incidence.Periodic.notSeparable
-theorem factKC6GB75ND7X6 : ¬(TopologyByExample.StronglyLocallyHomogeneousSpace TopologyByExample.Spaces.Incidence.Periodic.spectrum.total) :=
-  propLogicIJ26MKNSFQHJ _ _ _ _ factBSS7UQKQBHIL fact4HZT25GQMDCV fact53S7DRD7JJKK (fun _ _ _ ↦ «conditional_rule.slh-abelian-t0-implies-discrete» (X := (TopologyByExample.Spaces.Incidence.Periodic.spectrum.total)))
 theorem factMGJ33CSVCMOX : TopologyByExample.TorsionHomeomorphismGroup TopologyByExample.Spaces.Incidence.Periodic.spectrum.total := TopologyByExample.Spaces.Incidence.Periodic.System.periodic TopologyByExample.Spaces.Incidence.Periodic.spectrum
+theorem factKC6GB75ND7X6 : ¬(TopologyByExample.StronglyLocallyHomogeneousSpace TopologyByExample.Spaces.Incidence.Periodic.spectrum.total) :=
+  propLogic2I2ZZXXGPT5M _ _ _ _ fact3AL74IFUBIJZ factMGJ33CSVCMOX factANZ7ISNLWEWF (fun _ _ _ ↦ «conditional_rule.t1-slh-torsion-implies-finitely-many-orbits» (X := (TopologyByExample.Spaces.Incidence.Periodic.spectrum.total)))
 theorem factA4UHBKNU3NSK : ¬(TotallyDisconnectedSpace TopologyByExample.Spaces.Incidence.Periodic.spectrum.total) :=
   propLogicBTI3WTX5LYSO _ _ factTS4GKEASWY4F (fun _ ↦ «conditional_rule.totally-disconnected-implies-countable-dispersion-set» (X := (TopologyByExample.Spaces.Incidence.Periodic.spectrum.total)))
 theorem factSGSWLF2DLM72 : ¬(TotallySeparatedSpace TopologyByExample.Spaces.Incidence.Periodic.spectrum.total) :=
@@ -687,33 +698,33 @@ theorem fact53BZCRRL74LC : ¬(TotallySeparatedSpace Circle) :=
   propLogicBTI3WTX5LYSO _ _ factSBM5QDAJRNIY (fun _ ↦ «conditional_rule.totally-separated-implies-totally-disconnected» (X := (Circle)))
 theorem factMXVWA6YAETVL : TopologyByExample.WellFilteredSpace Circle :=
   propLogic2ONNXVYZFURY _ _ factF4RIIKJRLRUL (fun _ ↦ «conditional_rule.regular-implies-well-filtered» (X := (Circle)))
-theorem factXDITB54EFPHH : TopologyByExample.StronglyTwoHomogeneousSpace (TopologyByExample.CocountableTopology ℝ) := TopologyByExample.HomeoGroups.cocountableReal_stronglyTwoHomogeneous
-theorem fact2H7TOVOJAFFH : TopologyByExample.BihomogeneousSpace (TopologyByExample.CocountableTopology ℝ) :=
-  propLogicOVQ5B3QYRHE2 _ _ factXDITB54EFPHH (fun _ ↦ «conditional_rule.strongly-2-homogeneous-implies-bihomogeneous» (X := (TopologyByExample.CocountableTopology ℝ)))
-theorem factQPFG2XZNSRYZ : ¬(TopologyByExample.ClosedRetracts (TopologyByExample.CocountableTopology ℝ)) :=
-  have h381 : Uncountable ℝ := TopologyByExample.CocountableReal.uncountable
-  let : Uncountable ℝ := h381
-  (by
-    let X := ℝ
-    let h_uncountable := h381
-    exact (TopologyByExample.CocountableTopology.not_closedRetracts))
 theorem fact2CNDQHD2RQF5 : TopologyByExample.PSpace (TopologyByExample.CocountableTopology ℝ) :=
   (by
     let X := ℝ
     exact (TopologyByExample.SampleTrivialResolutions.cocountableTopology_pSpace))
-theorem factXN5V43UDCZ4L : ¬(TopologyByExample.CountableDimensionalSpace (TopologyByExample.CocountableTopology ℝ)) :=
-  have h387 : Uncountable ℝ := TopologyByExample.CocountableReal.uncountable
-  let : Uncountable ℝ := h387
+theorem factMIXEBUR2NABF : TopologyByExample.BasicallyDisconnectedSpace (TopologyByExample.CocountableTopology ℝ) :=
+  propLogicOVQ5B3QYRHE2 _ _ fact2CNDQHD2RQF5 (fun _ ↦ «conditional_rule.p-space-implies-basically-disconnected» (X := (TopologyByExample.CocountableTopology ℝ)))
+theorem factXDITB54EFPHH : TopologyByExample.StronglyTwoHomogeneousSpace (TopologyByExample.CocountableTopology ℝ) := TopologyByExample.HomeoGroups.cocountableReal_stronglyTwoHomogeneous
+theorem fact2H7TOVOJAFFH : TopologyByExample.BihomogeneousSpace (TopologyByExample.CocountableTopology ℝ) :=
+  propLogicOVQ5B3QYRHE2 _ _ factXDITB54EFPHH (fun _ ↦ «conditional_rule.strongly-2-homogeneous-implies-bihomogeneous» (X := (TopologyByExample.CocountableTopology ℝ)))
+theorem factQPFG2XZNSRYZ : ¬(TopologyByExample.ClosedRetracts (TopologyByExample.CocountableTopology ℝ)) :=
+  have h384 : Uncountable ℝ := TopologyByExample.CocountableReal.uncountable
+  let : Uncountable ℝ := h384
   (by
     let X := ℝ
-    let h_uncountable := h387
+    let h_uncountable := h384
+    exact (TopologyByExample.CocountableTopology.not_closedRetracts))
+theorem factXN5V43UDCZ4L : ¬(TopologyByExample.CountableDimensionalSpace (TopologyByExample.CocountableTopology ℝ)) :=
+  have h388 : Uncountable ℝ := TopologyByExample.CocountableReal.uncountable
+  let : Uncountable ℝ := h388
+  (by
+    let X := ℝ
+    let h_uncountable := h388
     exact (TopologyByExample.CocountableTopology.not_countableDimensional))
 theorem factKK2KANF6RTMC : ¬(ZeroDimensionalSpace (TopologyByExample.CocountableTopology ℝ)) :=
   propLogicBTI3WTX5LYSO _ _ factXN5V43UDCZ4L (fun _ ↦ «conditional_rule.zero-dimensional-implies-countable-dimensional» (X := (TopologyByExample.CocountableTopology ℝ)))
-theorem factP5QM7ULVOPPU : ¬(RegularSpace (TopologyByExample.CocountableTopology ℝ)) :=
-  propLogicZZGHTQPGM6GV _ _ _ fact2CNDQHD2RQF5 factKK2KANF6RTMC (fun _ _ ↦ «conditional_rule.p-space-regular-zero-dimensional» (X := (TopologyByExample.CocountableTopology ℝ)))
 theorem factGJXCDHAL7ER6 : ¬(CompletelyRegularSpace (TopologyByExample.CocountableTopology ℝ)) :=
-  propLogicHSOW4744KAQM _ _ factP5QM7ULVOPPU (fun _ ↦ «conditional_rule.completely-regular-implies-regular» (X := (TopologyByExample.CocountableTopology ℝ)))
+  propLogicZZGHTQPGM6GV _ _ _ factMIXEBUR2NABF factKK2KANF6RTMC (fun _ _ ↦ «conditional_rule.basically-disconnected-completely-regular-implies-zero-dimensional» (X := (TopologyByExample.CocountableTopology ℝ)))
 theorem factCQWQVR4B5RDS : TopologyByExample.CountableDenseHomogeneousSpace (TopologyByExample.CocountableTopology ℝ) := TopologyByExample.HomeoGroups.cocountableReal_cdh
 theorem factC6Y36MNIEWSJ : TopologyByExample.HomogeneousSpace (TopologyByExample.CocountableTopology ℝ) :=
   propLogic2ONNXVYZFURY _ _ fact2H7TOVOJAFFH (fun _ ↦ «conditional_rule.bihomogeneous-implies-homogeneous» (X := (TopologyByExample.CocountableTopology ℝ)))

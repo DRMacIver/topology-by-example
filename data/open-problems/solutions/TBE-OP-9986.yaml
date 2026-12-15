@@ -9,3 +9,4 @@ lean_declaration: TopologyByExample.OpenProblems.Solutions.TbeOp6664.Consequence
 notes: >-
   Use the biconnected Hausdorff group of TBE-OP-6664. It has a countable dense subset, a closed
   discrete subset of cardinality continuum and uncountable tightness.
+points: 20

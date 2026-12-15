@@ -9,3 +9,4 @@ lean_declaration: TopologyByExample.OpenProblems.Solutions.TbeOp0223.disproved01
 notes: >-
   Use the finite cut refinement together with the closed discrete family of initial segment
   indicators. Claude Opus 5.5 reviewed the Lean proof.
+points: 180

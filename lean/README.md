@@ -252,6 +252,21 @@ correct and complete for witnesses combined by any `Combinator` (`solve_correct_
 (`solve_correct_prod`, `exists_realises_iff_consistent_prod`, `ncard_setOf_realises_prod`). All of
 it depends only on `propext`, `Classical.choice` and `Quot.sound`.
 
+## Forbidden triples
+
+`TopologyByExample.ForbiddenTriples.Generated.Sharpness` assembles a
+[connected collection of signed triples](../notes/forbidden-triples/README.md).
+For each identifier `Tnnn`, the namespace `TopologyByExample.ForbiddenTriples`
+contains the exclusion `Tnnn`, the three pair witnesses `Tnnn_pairs`, and,
+where the exclusion uses failure of CH, the bundle `TnnnSplit` relating both
+directions to the checked CH models. Regenerate the proof modules with
+`uv run notes/forbidden-triples/generate.py` from the repository root.
+
+`Spaces/OpenLongRayUpper.lean` treats the upper set topology on the open long ray.
+`Spaces/SpecialLuzinMenger.lean` and `Theorems/SpecialLuzinProduct.lean` show
+under CH that a metrizable Menger space can fail the ω-Menger property
+and have a non-Menger square.
+
 ## Files
 
 - `TopologyByExample/Sanity.lean`: trivial instance-search facts that check the toolchain.
@@ -549,6 +564,11 @@ it depends only on `propext`, `Classical.choice` and `Quot.sound`.
   (the one-point compactification of `L × [0, 1)`): compact, first countable, Hausdorff, path
   connected, locally connected, not locally path connected, not separable, not completely
   normal.
+- `TopologyByExample/Spaces/ConeDihedral/`: the cone-dihedral space `ℤ × D∞`, whose closed subbase
+  is built from cone-compact sets of integers and a gadget in the infinite dihedral group:
+  `Group.lean` (the group and the gadget), `Space.lean` (compact, T₁, not Hausdorff, not
+  discrete), `Rigid.lean` (every autohomeomorphism is a left translation) and `CompactOpen.lean`
+  (inversion in the homeomorphism group is discontinuous in the compact-open topology).
 - `TopologyByExample/Spaces/LeftRay.lean`: the left ray topology on `ω₁`
   (`TopologyByExample.LeftRay`): T₀, not T₁, completely normal, first countable, separable,
   sequentially compact, weakly locally compact, not Lindelöf, path and locally path connected.
@@ -796,6 +816,9 @@ it depends only on `propext`, `Classical.choice` and `Quot.sound`.
   σ-compactness and weak local compactness of binary products of nonempty spaces, and
   compactness of `ℕ → X`; a union of two sequentially compact sets is sequentially compact; a
   countable compact space is sequentially compact.
+- `TopologyByExample/Theorems/ConeIntegers.lean`: the cone topology on `ℤ` (basic open sets
+  `j + 2 ^ m ℕ`): Hausdorff, with jointly continuous addition; its compact sets are bounded below
+  and closed under finite unions, intersections and translation.
 - `TopologyByExample/Theorems/Connectedness.lean`: path connectedness without nonemptiness
   (`PathPreconnectedSpace`) and the implications between the connectedness properties that
   Mathlib lacks: totally disconnected ⇒ T₁; preconnected (or locally connected) and totally

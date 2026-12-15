@@ -2754,3 +2754,11 @@
   url: https://lean-lang.org
   notes: Proof assistant used to machine-check every space, property value, theorem, and classification
     certificate on this site.
+- id: zdomskyy-2018-menger
+  kind: reference
+  authors: [Lyubomyr Zdomskyy]
+  title: Products of Menger spaces in the Miller model
+  year: 2018
+  publisher: Advances in Mathematics 335, 170–179
+  doi: 10.1016/j.aim.2018.06.016
+  url: https://arxiv.org/abs/1806.10385

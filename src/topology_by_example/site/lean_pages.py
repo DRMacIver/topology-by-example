@@ -37,9 +37,12 @@ Registration is supplied by the site's sparse manifests, never inferred from sou
 
 from __future__ import annotations
 
+import contextlib
 import dataclasses
+import hashlib
 import html
 import re
+import sys
 from dataclasses import dataclass, field
 from functools import lru_cache
 from pathlib import Path, PurePosixPath
@@ -91,6 +94,27 @@ _RESULT_LABEL = re.compile(r"^-- Result ([a-z0-9]+(?:-[a-z0-9]+)*/[a-z0-9]+(?:-[
 _DERIVED_LABEL = re.compile(r"^-- Derived case of ([a-z0-9-]+/[a-z0-9-]+) under (~?[a-z0-9-]+):")
 
 
+class _ReleasedProof:
+    """Stands for the proof of a declaration whose text is not in memory (:meth:`Module.proofs`
+    reads it back). It is true, like the text it stands for, and survives pickling as itself."""
+
+    __slots__ = ()
+
+    def __repr__(self) -> str:
+        return "RELEASED"
+
+    def __reduce__(self) -> str:
+        return "RELEASED"
+
+
+RELEASED = _ReleasedProof()
+
+#: the kinds of declaration whose body is a definition, which other pages show (a statement in the
+#: open-problems catalogue, a short definition shown whole); the rest have proofs, which only the
+#: module's own page shows
+DEFINITION_KINDS = ("def", "abbrev", "opaque")
+
+
 @dataclass
 class Decl:
     kind: str
@@ -101,11 +125,18 @@ class Decl:
     opens: tuple[str, ...]
     doc: str | None
     statement: str  # the command up to the start of the proof (attributes and modifiers included)
-    proof: str | None  # the rest (from ":=", "where" or the first "|" line), if any
+    #: the rest (from ":=", "where" or the first "|" line), if any; :data:`RELEASED` while the
+    #: module holds its proofs on disk only (:meth:`Module.release_proofs`)
+    proof: str | _ReleasedProof | None
     label: str | None = None  # a column-0 comment directly before an example
     #: for an example of the generated content check: the content item it states, as
     #: ("theorem"|"property"|"space"|"operator", id) or ("value", "space/property")
     subject: tuple[str, str] | None = None
+
+    def __post_init__(self) -> None:
+        # one string per kind and per namespace, not one per declaration
+        self.kind = sys.intern(self.kind)
+        self.namespace = sys.intern(self.namespace)
 
     @property
     def short(self) -> str | None:
@@ -121,6 +152,9 @@ class Item:
     namespace: str = ""
     opens: tuple[str, ...] = ()
 
+    def __post_init__(self) -> None:
+        self.namespace = sys.intern(self.namespace)
+
 
 @dataclass
 class Module:
@@ -131,11 +165,61 @@ class Module:
     role: str
     certificate_mode: bool = False
     endpoint_names: frozenset[str] = frozenset()
+    #: the exact source of a certificate-mode module parsed from text; a module read from a file
+    #: (:func:`load_library`) has ``source_file`` and ``source_sha256`` instead, and its bytes are
+    #: read again when wanted (:meth:`raw_bytes`)
     raw_source: bytes | None = field(default=None, repr=False)
+    source_file: Path | None = None
+    source_sha256: str | None = None
+    proofs_released: bool = False
     #: for a large generated module presented compactly (:func:`compact_module`): the anchors of
     #: the declarations whose statements are shown (those the site links to)
     endpoint_anchors: frozenset[str] = frozenset()
     compact: bool = False  # presented by compact_module
+
+    def raw_bytes(self) -> bytes:
+        """The module's exact source: the bytes that were parsed. A file that has changed since
+        is an error, so what is shown or offered for download cannot drift from the parse."""
+        if self.raw_source is not None:
+            return self.raw_source
+        if self.source_file is None:
+            raise ValueError(f"module has no source: {self.name}")
+        data = self.source_file.read_bytes()
+        if hashlib.sha256(data).hexdigest() != self.source_sha256:
+            raise ValueError(f"{self.path} changed while the site was being built")
+        return data
+
+    def release_proofs(self) -> None:
+        """Stop holding the text of the proofs of a module read from a file (not the bodies of
+        definitions, :data:`DEFINITION_KINDS`): each becomes :data:`RELEASED` until
+        :meth:`proofs` reads the file again. Certificate-mode and compact modules, which show
+        few proofs, keep theirs."""
+        if self.source_file is None or self.certificate_mode or self.proofs_released:
+            return
+        for d in self.decls:
+            if d.proof is not None and d.kind not in DEFINITION_KINDS:
+                d.proof = RELEASED
+        self.proofs_released = True
+
+    @contextlib.contextmanager
+    def proofs(self) -> Iterator[None]:
+        """While this is entered, released proofs are present again (parsed from the file, which
+        must be unchanged)."""
+        if not self.proofs_released:
+            yield
+            return
+        fresh = parse_module(self.raw_bytes().decode("utf-8"), self.name, self.path).decls
+        mine = self.decls
+        if [d.anchor for d in fresh] != [d.anchor for d in mine]:
+            raise ValueError(f"{self.path}: the declarations parsed differently the second time")
+        released = [(d, f.proof) for d, f in zip(mine, fresh) if d.proof is RELEASED]
+        for d, proof in released:
+            d.proof = proof
+        try:
+            yield
+        finally:
+            for d, _ in released:
+                d.proof = RELEASED
 
     def is_endpoint(self, d: Decl) -> bool:
         """Is the declaration's statement shown on a certificate-mode page?"""
@@ -841,7 +925,9 @@ def load_library(lean_dir: Path, repo_root: Path, *,
             certificate_endpoints=certificates[rel.as_posix()] if registered else None)
         if registered:
             found.add(rel.as_posix())
-            module.raw_source = data
+        module.raw_source = None
+        module.source_file = path
+        module.source_sha256 = hashlib.sha256(data).hexdigest()
         out.append(module)
     missing = certificates.keys() - found
     if missing:
@@ -855,10 +941,11 @@ def load_library(lean_dir: Path, repo_root: Path, *,
 COMPACT_PREFIX = f"{LIBRARY}.Generated."
 
 
-def compact_module(module: Module, anchors: Collection[str], raw: bytes) -> None:
+def compact_module(module: Module, anchors: Collection[str], raw: bytes | None = None) -> None:
     """Present a generated check module compactly: its docstrings, the declarations at ``anchors``
     (those the site links to) as on a full page (statement, and proof or definition collapsed), an
-    index of every declaration (each keeps its anchor), and the exact source as a download."""
+    index of every declaration (each keeps its anchor), and the exact source as a download
+    (``raw``, for a module that was not read from a file)."""
     items = []
     for item in module.items:
         if item.kind == "context":
@@ -870,21 +957,25 @@ def compact_module(module: Module, anchors: Collection[str], raw: bytes) -> None
     module.certificate_mode = True
     module.compact = True
     module.endpoint_anchors = frozenset(anchors)
-    module.raw_source = raw
+    if raw is not None:
+        module.raw_source = raw
+    elif module.source_file is None:
+        raise ValueError(f"compact module has no source: {module.name}")
 
 
 def write_certificate_sources(modules: Collection[Module], out: Path) -> list[Path]:
     """Write exact bytes parsed for registered certificates to managed output.
 
-    Call after the site's output directory is prepared. No repository source is
-    reread, so the downloadable file cannot drift from the parsed declarations.
+    Call after the site's output directory is prepared. A source read from a file is read
+    again and must have the digest of the bytes that were parsed (:meth:`Module.raw_bytes`),
+    so the downloadable file cannot drift from the parsed declarations.
     """
     written = []
     root = out.resolve()
     for module in modules:
         if not module.certificate_mode:
             continue
-        if module.raw_source is None or module.raw_page is None:
+        if (module.raw_source is None and module.source_file is None) or module.raw_page is None:
             raise ValueError(f"certificate has no raw source: {module.name}")
         relative = PurePosixPath(module.raw_page)
         if (relative.is_absolute() or ".." in relative.parts or "\\" in str(relative)
@@ -894,7 +985,7 @@ def write_certificate_sources(modules: Collection[Module], out: Path) -> list[Pa
         if not target.resolve().is_relative_to(root):
             raise ValueError(f"certificate output escapes the site: {target}")
         target.parent.mkdir(parents=True, exist_ok=True)
-        target.write_bytes(module.raw_source)
+        target.write_bytes(module.raw_bytes())
         written.append(target)
     return written
 

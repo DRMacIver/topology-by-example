@@ -14,3 +14,4 @@ notes: >-
   finite tuples of levels and increasingly many grid points. Unboundedness controls the column
   limits, and separation of the transition intervals keeps each stage closed. Claude Opus 5.5
   reviewed the Lean proof.
+points: 180

@@ -12,6 +12,8 @@ public import TopologyByExample.Theorems.CardinalInvariantDefinitions
 public import TopologyByExample.Theorems.SmallDiagonal
 public import TopologyByExample.Theorems.CompactHausdorffProperties
 public import TopologyByExample.Theorems.ArcConnectedness
+public import TopologyByExample.Theorems.CpDefinitions
+public import TopologyByExample.Theorems.GeneralTopologyDefinitions
 public import Mathlib.Analysis.SpecialFunctions.Bernstein
 public import Mathlib.MeasureTheory.Covering.Besicovitch
 public import Mathlib.Analysis.SpecialFunctions.Trigonometric.Arctan
@@ -56,9 +58,8 @@ universe u v
 /-- A topological space `X` is a *D-space* (van Douwen) if for every neighborhood assignment
 `N : X → Set X` (with `x ∈ N x` and `IsOpen (N x)`), there exists a closed discrete subset
 `D : Set X` such that `⋃ d ∈ D, N d = univ`. -/
-def IsDSpace (X : Type u) [TopologicalSpace X] : Prop :=
-  ∀ N : X → Set X, (∀ x, x ∈ N x ∧ IsOpen (N x)) →
-    ∃ D : Set X, IsClosed D ∧ IsDiscrete D ∧ ⋃ d ∈ D, N d = univ
+abbrev IsDSpace (X : Type u) [TopologicalSpace X] : Prop :=
+  VanDouwenDSpace X
 
 /-- A topological space `X` is *linearly Lindelöf* if every open cover of `X` that is linearly
 ordered by set inclusion has a countable subcover. -/
@@ -120,11 +121,8 @@ def IsScreenable (X : Type u) [TopologicalSpace X] : Prop :=
 
 /-- A topological space `X` is *subparacompact* if every open cover has a `σ`-discrete closed
 refinement. -/
-def IsSubparacompact (X : Type u) [TopologicalSpace X] : Prop :=
-  ∀ 𝒰 : Set (Set X), (∀ U ∈ 𝒰, IsOpen U) → ⋃₀ 𝒰 = univ →
-    ∃ (ι : ℕ → Type u) (F : ∀ n, ι n → Set X),
-      (∀ n, IsDiscreteFamily (F n) ∧ ∀ i, IsClosed (F n i) ∧ ∃ U ∈ 𝒰, F n i ⊆ U) ∧
-      ⋃ n, ⋃ i, F n i = univ
+abbrev IsSubparacompact (X : Type u) [TopologicalSpace X] : Prop :=
+  SigmaDiscreteClosedRefinable X
 
 /-- A topological space `X` is *meta-Lindelöf* if every open cover has a point-countable open
 refinement. -/
@@ -317,20 +315,9 @@ def IsWeakPPoint {X : Type u} [TopologicalSpace X] (x : X) : Prop :=
 
 /-! ### 3. Cardinal Invariants of Topological Spaces and the Continuum -/
 
-/-- The *weight* `w(X)` of a topological space: the minimum cardinality of a topological basis
-(raw unfloored cardinal via `sInf`; likewise for the remaining cardinal invariants below). -/
-noncomputable def topWeight (X : Type u) [TopologicalSpace X] : Cardinal.{u} :=
-  sInf {κ : Cardinal.{u} | ∃ B : Set (Set X), IsTopologicalBasis B ∧ #B = κ}
-
 /-- The *density* `d(X)` of a topological space: the minimum cardinality of a dense subset. -/
 noncomputable def topDensity (X : Type u) [TopologicalSpace X] : Cardinal.{u} :=
   sInf {κ : Cardinal.{u} | ∃ D : Set X, Dense D ∧ #D = κ}
-
-/-- The *cellularity* `c(X)` (Souslin number): the supremum of cardinalities of pairwise
-disjoint families of nonempty open sets. -/
-noncomputable def topCellularity (X : Type u) [TopologicalSpace X] : Cardinal.{u} :=
-  sSup {κ : Cardinal.{u} | ∃ 𝒰 : Set (Set X),
-    (∀ U ∈ 𝒰, IsOpen U ∧ U.Nonempty) ∧ 𝒰.PairwiseDisjoint id ∧ #𝒰 = κ}
 
 /-- The *character* `χ(x, X)` at a point `x : X`: minimum cardinality of a neighborhood base
 at `x`. -/
@@ -346,10 +333,6 @@ noncomputable def topCharacter (X : Type u) [TopologicalSpace X] : Cardinal.{u} 
 /-- The *spread* `s(X)`: supremum of cardinalities of discrete subspaces of `X`. -/
 noncomputable def topSpread (X : Type u) [TopologicalSpace X] : Cardinal.{u} :=
   sSup {κ : Cardinal.{u} | ∃ D : Set X, IsDiscrete D ∧ #D = κ}
-
-/-- The *extent* `e(X)`: supremum of cardinalities of closed discrete subspaces of `X`. -/
-noncomputable def topExtent (X : Type u) [TopologicalSpace X] : Cardinal.{u} :=
-  sSup {κ : Cardinal.{u} | ∃ D : Set X, IsClosed D ∧ IsDiscrete D ∧ #D = κ}
 
 /-- The *netweight* `nw(X)`: minimum cardinality of a network for `X`. -/
 noncomputable def topNetWeight (X : Type u) [TopologicalSpace X] : Cardinal.{u} :=
@@ -528,15 +511,8 @@ def AreTEquivalent (X : Type u) [TopologicalSpace X] (Y : Type v) [TopologicalSp
 
 /-- Two spaces `X` and `Y` are *`l`-equivalent* if there is a linear homeomorphism between
 `C_p(X)` and `C_p(Y)`. -/
-def AreLEquivalent (X : Type u) [TopologicalSpace X] (Y : Type v) [TopologicalSpace Y] : Prop :=
-  ∃ h : CpSpace X ≃ₜ CpSpace Y,
-    (∀ f g : CpSpace X, ∀ x : Y,
-      (h ⟨fun t => f.val t + g.val t, f.property.add g.property⟩).val x =
-      (h f).val x + (h g).val x) ∧
-    (∀ (c : ℝ) (f : CpSpace X) (x : Y),
-      (h ⟨fun t => c * f.val t,
-        (continuous_const : Continuous fun _ : X => c).mul f.property⟩).val x =
-      c * (h f).val x)
+abbrev AreLEquivalent (X : Type u) [TopologicalSpace X] (Y : Type v) [TopologicalSpace Y] : Prop :=
+  LEquivalent X Y
 
 /-! ### 7. Topological Groups and Topological Algebra -/
 
