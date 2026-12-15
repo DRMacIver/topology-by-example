@@ -14,3 +14,4 @@ notes: >
   a coarser metrizable topology inherits the countable chain condition, is Hausdorff and
   first-countable, and therefore has cardinality at most `c` by the Hajnal-Juhasz inequality.
   Reusable theorem in `TopologyByExample.Theorems.SubmetrizableCccCard`.
+points: 10

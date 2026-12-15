@@ -12,3 +12,4 @@ notes: >-
   point and is injective, which contradicts sequential discreteness, so a sequentially discrete
   linearly ordered space is anticompact. Claude Fable 5.2 wrote the proof and Claude Opus 5.5
   reviewed the mathematics and the Lean independently.
+points: 20

@@ -1,0 +1,15 @@
+problem_id: TBE-OP-6870
+resolution: proved
+date: '2026-12-14'
+contributor: Evgenii Pavlov
+github: ep599
+agent: Codex
+model: GPT-6
+lean_declaration: TopologyByExample.OpenProblems.Solutions.SplitFan.op6870
+points: 30
+notes: >-
+  Place copies of the split ultrafilter space over ℚ × ℕ^ℕ. Allow
+  neighbourhoods to omit countably many other copies. Add a point whose
+  neighbourhoods contain all but countably many copies. The rational
+  coordinate gives a countable nowhere dense cover. A compact subset of one
+  copy fails to be closed.

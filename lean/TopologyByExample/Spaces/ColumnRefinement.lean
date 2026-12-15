@@ -251,14 +251,14 @@ theorem submetrizableSpace [MetrizableSpace X] : @SubmetrizableSpace X p.topolog
 
 section Existence
 
-variable [CompactSpace X] [MetrizableSpace X] [PerfectSpace X]
+variable [IsCompletelyMetrizableSpace X] [PerfectSpace X]
 
 private theorem copy {R U : Set X} (hR : R.Countable) (hU : IsOpen U) (hne : U.Nonempty) :
     ∃ d : C ↪ X, Continuous d ∧ range d ⊆ U ∧ Disjoint (range d) R := by
-  let := metrizableSpaceMetric X
+  let := upgradeIsCompletelyMetrizable X
   obtain ⟨x, hx⟩ := hne
-  obtain ⟨V, hV, hxV, hVU, -⟩ := exists_open_between_and_isCompact_closure
-    (isCompact_singleton (x := x)) hU (singleton_subset_iff.mpr hx)
+  obtain ⟨V, hV, hxV, hVU⟩ := (isCompact_singleton (x := x)).exists_isOpen_closure_subset
+    (by rw [nhdsSet_singleton]; exact hU.mem_nhds hx)
   obtain ⟨f, hfV, hfc, hfi⟩ := hV.perfect_closure.exists_nat_bool_injection
     (Set.Nonempty.closure ⟨x, hxV (mem_singleton x)⟩)
   obtain ⟨g, hgc, hgi, hgf, hgR⟩ :=
@@ -325,6 +325,7 @@ theorem rigidDendrite_frame :
     ∃ p : Frame RigidDendrite, IsTotallyDisconnected p.Rᶜ := by
   have := RigidDendrite.compactSpace
   have := RigidDendrite.metrizableSpace
+  let := metrizableSpaceMetric RigidDendrite
   have := RigidDendrite.nontrivial
   have := RigidDendrite.connectedSpace
   have := RigidDendrite.secondCountableTopology

@@ -12,3 +12,4 @@ notes: >-
   dense homogeneity holds vacuously under the definition used here. Cofinite convergence of
   single-coordinate deviations precludes metrizability. Three-point recovery gives continuity of the
   compact-open group operations. Claude Opus 5.5 reviewed the Lean proof.
+points: 120

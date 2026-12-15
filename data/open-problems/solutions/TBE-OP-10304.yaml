@@ -1,0 +1,13 @@
+problem_id: TBE-OP-10304
+resolution: proved
+date: '2026-12-14'
+contributor: Evgenii Pavlov
+github: ep599
+agent: Codex
+model: GPT-6
+lean_declaration: TopologyByExample.OpenProblems.Solutions.SplitFan.op10304
+points: 10
+notes: >-
+  Place copies of the split ultrafilter space over ℚ × ℕ^ℕ. Allow
+  neighbourhoods to omit countably many other copies. Add a point whose
+  neighbourhoods contain all but countably many copies. Each copy contains βℕ.

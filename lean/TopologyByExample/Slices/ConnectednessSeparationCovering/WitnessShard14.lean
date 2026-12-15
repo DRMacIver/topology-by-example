@@ -28,6 +28,10 @@ public import TopologyByExample.Spaces.BernsteinTPDCorkscrew
 public import TopologyByExample.Spaces.BiconnectedBridgeParacompactProfiles
 public import TopologyByExample.Spaces.BingPart01
 public import TopologyByExample.Spaces.BingPart02
+public import TopologyByExample.Spaces.CWThetaProductsCircle
+public import TopologyByExample.Spaces.CWWild
+public import TopologyByExample.Spaces.CWWildCylinder
+public import TopologyByExample.Spaces.CWWildOrbits
 public import TopologyByExample.Spaces.ClosureComplementOriginal
 public import TopologyByExample.Spaces.CofiniteNat
 public import TopologyByExample.Spaces.CollapsedBernstein
@@ -76,6 +80,8 @@ import TopologyByExample.Theorems.CollectionwiseNormal
 import TopologyByExample.Theorems.CompactAbelian.ProductChars
 import TopologyByExample.Theorems.CompactPathlessCone
 import TopologyByExample.Theorems.CompactnessVariants
+import TopologyByExample.Theorems.CompletelyNormalCoherent
+import TopologyByExample.Theorems.ConeIntegers
 public import TopologyByExample.Theorems.Connectedness
 import TopologyByExample.Theorems.ConnectednessExtremes
 import TopologyByExample.Theorems.CountableDispersionSet
@@ -93,6 +99,7 @@ import TopologyByExample.Theorems.DowkerAlephTwo.Ordinals
 import TopologyByExample.Theorems.DowkerAlephTwo.Topology
 import TopologyByExample.Theorems.Effros
 import TopologyByExample.Theorems.ExcludedPointTopologies
+import TopologyByExample.Theorems.ExtremallyDisconnectedOrder
 import TopologyByExample.Theorems.FamilyMainClosures
 import TopologyByExample.Theorems.FilterAttachment
 public import TopologyByExample.Theorems.FortSpaces
@@ -111,6 +118,7 @@ import TopologyByExample.Theorems.KappaDowker.Cardinals
 import TopologyByExample.Theorems.KappaDowker.Normal
 import TopologyByExample.Theorems.LinesWithOrigins
 import TopologyByExample.Theorems.LinkedFilterRecursion
+import TopologyByExample.Theorems.LocalHomotopy
 import TopologyByExample.Theorems.LocalOrder
 import TopologyByExample.Theorems.LocalProperties
 import TopologyByExample.Theorems.LowerSetTopology
@@ -125,6 +133,7 @@ import TopologyByExample.Theorems.Morita.ChibaPrzymusinskiRudin.BingSpace
 import TopologyByExample.Theorems.Morita.MichaelType
 import TopologyByExample.Theorems.OnePointWithTop
 import TopologyByExample.Theorems.OpenNatExtension
+import TopologyByExample.Theorems.OrderCountablyMetacompact
 import TopologyByExample.Theorems.OrdinalRayArcs
 import TopologyByExample.Theorems.PSpaces
 import TopologyByExample.Theorems.PSpacesPermanence
@@ -156,6 +165,7 @@ import TopologyByExample.Theorems.SigmaDiscreteBase
 import TopologyByExample.Theorems.SigmaLocallyFiniteBase
 import TopologyByExample.Theorems.SingularHomologyMayerVietoris
 import TopologyByExample.Theorems.SlitCompletion
+import TopologyByExample.Theorems.SmallCardinalityLargeWeight
 import TopologyByExample.Theorems.SmallClasses
 import TopologyByExample.Theorems.StationaryGraphTail
 import TopologyByExample.Theorems.StationaryGraphTopology
@@ -5337,10 +5347,10 @@ private theorem factWDO6LQORKXZX : ¬(CompactSpace (spOCG7Z7DOFRB3)) :=
 private theorem factYKDEW4M7FOCW : ParacompactSpace (spOCG7Z7DOFRB3) :=
   propLogic6VE3T535C3BS _ _ _ _ _ Shared01.factWLXEYVK4DA6V Shared01.factPNGX2YXEMNX2 Shared01.fact6AVYWI3SI6JE Shared01.factE4ALJHUXET6B («conditional_rule.wedge-paracompact» (X := (TopologyByExample.BernsteinPlane.carrier)) (Y := (TopologyByExample.LexicographicHilbertCube)))
 private theorem factEMLS7IH2LZ6B : PreconnectedSpace TopologyByExample.CollapsedBernstein.Space := inferInstance
-private theorem factLI4NBFFVJ4X7 : ¬(Subsingleton TopologyByExample.CollapsedBernstein.Space) :=
-  propLogicBTI3WTX5LYSO _ _ factG2V43ECXGLVK (fun _ ↦ «conditional_rule.subsingleton-implies-discrete» (X := (TopologyByExample.CollapsedBernstein.Space)))
+private theorem fact7CTRY3FVNRMZ : ¬(TopologyByExample.LocalHomotopy.OpenPathComponents (TopologyByExample.CollapsedBernstein.Space)) :=
+  propLogic7P4VMALEVM6E _ _ _ fact5QMM6OIPVTPU factG2V43ECXGLVK (fun _ h2 ↦ «conditional_rule.totally-path-disconnected-open-path-components-implies-discrete» (X := (TopologyByExample.CollapsedBernstein.Space)) (h2 := h2))
 private theorem factNY4QLNLJ6DFP : ¬(TopologyByExample.PathPreconnectedSpace TopologyByExample.CollapsedBernstein.Space) :=
-  propLogicNDFIW4KYMVYV _ _ _ fact5QMM6OIPVTPU factLI4NBFFVJ4X7 (fun _ _ ↦ «conditional_rule.totally-path-disconnected-path-connected-implies-subsingleton» (X := (TopologyByExample.CollapsedBernstein.Space)))
+  propLogicBTI3WTX5LYSO _ _ fact7CTRY3FVNRMZ (fun _ ↦ «conditional_rule.path-connected-implies-open-path-components» (X := (TopologyByExample.CollapsedBernstein.Space)))
 private theorem factQJ3UA3ULFNIW : ¬(TopologyByExample.ArcConnectedSpace TopologyByExample.CollapsedBernstein.Space) :=
   propLogicHSOW4744KAQM _ _ factNY4QLNLJ6DFP (fun _ ↦ «conditional_rule.arc-connected-implies-path-connected» (X := (TopologyByExample.CollapsedBernstein.Space)))
 private theorem fact7H3XZXBNQVJO : ¬(CountablyCompactSpace TopologyByExample.CollapsedBernstein.Space) :=

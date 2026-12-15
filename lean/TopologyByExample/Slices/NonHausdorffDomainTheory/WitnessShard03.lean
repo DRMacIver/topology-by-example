@@ -73,6 +73,7 @@ import TopologyByExample.Theorems.CofiniteTopology
 import TopologyByExample.Theorems.CoherentOpenUnion
 import TopologyByExample.Theorems.CollectionwiseNormal
 import TopologyByExample.Theorems.CompactAbelian.ProductChars
+import TopologyByExample.Theorems.CompactHausdorffProperties
 import TopologyByExample.Theorems.CompactPathlessCone
 import TopologyByExample.Theorems.CompactnessVariants
 import TopologyByExample.Theorems.CompletelyNormalCoherent
@@ -3911,10 +3912,10 @@ private theorem factWRRBPZ2LKGZH : CompactSpace ((TopologyByExample.ClosedExtens
   propLogicWZFWVUAVDWQS _ _ _ Shared00.factMWJ5I7UBE46H factZZIFOKLGS7S3 («conditional_rule.sum-compact» (X := (TopologyByExample.ClosedExtension (Topology.WithUpper (Icc (0 : ℚ) 1)))) (Y := (OnePoint ℕ)))
 private theorem factLYPF53UIS2QL : CompactSpace (spGSMRSZDANCCP) :=
   propLogicWZFWVUAVDWQS _ _ _ Shared00.fact2BEZ2Z6XGLTX factWRRBPZ2LKGZH («conditional_rule.sum-compact» (X := (TopologyByExample.ClosedExtension ((Topology.WithUpperSet (Set.Icc (0 : ℚ) 1)) ⊕ ((TopologyByExample.AlmostDisjointNoetherianNat) × (TopologyByExample.NatTopScottSpace))))) (Y := ((TopologyByExample.ClosedExtension (Topology.WithUpper (Icc (0 : ℚ) 1))) ⊕ (OnePoint ℕ))))
-private theorem fact6I6RUEFHQVHH : TopologyByExample.SoberSpace (OnePoint ℕ) :=
-  propLogic6EVPMKMUMNJM _ _ _ _ _ _ _ _ _ _ Shared00.factSKNEE3JBF5W7 («conditional_rule.one-point-compactification-domain-transfers» (X := (ℕ)))
+private theorem factL73NZQYGU76H : TopologyByExample.HereditarilyParacompactSpace (OnePoint ℕ) :=
+  propLogicNWOGHX4ZCO42 _ _ _ _ Shared00.factSKNEE3JBF5W7 Shared00.factCB4WWIUZAGXW Shared00.factQCVMVQCGXYVL («conditional_rule.one-point-compactification-hereditarily-paracompact» (X := (ℕ)))
 private theorem factU34KEEJGTFXE : LocallyCompactSpace (OnePoint ℕ) :=
-  propLogicILAKSUV5ZV37 _ _ _ fact6I6RUEFHQVHH factHF4M3UPN3MIV (fun _ _ ↦ «conditional_rule.sober-core-compact-implies-locally-compact» (X := (OnePoint ℕ)))
+  propLogicVXPYTCAQVOBL _ _ _ factHF4M3UPN3MIV factL73NZQYGU76H (fun _ _ ↦ «conditional_rule.core-compact-hereditarily-paracompact-implies-locally-compact» (X := (OnePoint ℕ)))
 private theorem factLUWAX6KOXLZF : LocallyCompactSpace ((TopologyByExample.ClosedExtension (Topology.WithUpper (Icc (0 : ℚ) 1))) ⊕ (OnePoint ℕ)) :=
   propLogicWZFWVUAVDWQS _ _ _ Shared00.factUY5BLGCCOQMU factU34KEEJGTFXE («conditional_rule.sum-locally-compact» (X := (TopologyByExample.ClosedExtension (Topology.WithUpper (Icc (0 : ℚ) 1)))) (Y := (OnePoint ℕ)))
 private theorem factT4GSKDPM7XIF : LocallyCompactSpace (spGSMRSZDANCCP) :=
@@ -4431,6 +4432,8 @@ private theorem factSBBR6P5HPBEN : ¬(T2Space (spA76NWGYAVLOM)) :=
   propLogic65OWCPMFE6TS _ _ factPXWWZ6SF3M2O («conditional_rule.alexandroff-duplicate-t2» (X := (TopologyByExample.CofiniteLeftRayRat)))
 private theorem factRZ6W27KUOQBJ : ¬(TopologyByExample.WellFilteredSpace (spA76NWGYAVLOM)) :=
   propLogic65OWCPMFE6TS _ _ Shared00.fact5KRYXAUPCZJE («conditional_rule.alexandroff-duplicate-well-filtered» (X := (TopologyByExample.CofiniteLeftRayRat)))
+private theorem factNAPAGBMOLGG7 : ¬(TopologyByExample.SoberSpace (spA76NWGYAVLOM)) :=
+  propLogicFMFBO3QBI4TO _ _ Shared00.factOVBQY24BHIWE («conditional_rule.alexandroff-duplicate-reflects-sober» (X := (TopologyByExample.CofiniteLeftRayRat)))
 private theorem factNVWPH5RPCBNC : ¬(ZeroDimensionalSpace (spA76NWGYAVLOM)) :=
   propLogic65OWCPMFE6TS _ _ Shared00.fact67256VU7ACFD («conditional_rule.alexandroff-duplicate-zero-dimensional» (X := (TopologyByExample.CofiniteLeftRayRat)))
 private theorem factDJIJJK35D5CY : ¬(Finite (spA76NWGYAVLOM)) :=
@@ -4446,7 +4449,7 @@ private theorem factOW5W6AS4CGU4 : TopologyByExample.DSpace (spD2O3VVAPVMTZ) :=
 private theorem factQVDRPCB4VSM7 : ¬(TopologyByExample.WellFilteredSpace (spD2O3VVAPVMTZ)) :=
   propLogic6LDRQV7FJAA5 _ _ _ factRZ6W27KUOQBJ («conditional_rule.sum-well-filtered» (X := (spA76NWGYAVLOM)) (Y := (Prop)))
 private theorem factEN2FOHDCYZBE : ¬(TopologyByExample.SoberSpace (spD2O3VVAPVMTZ)) :=
-  propLogic6LDRQV7FJAA5 _ _ _ Shared00.factNAPAGBMOLGG7 («conditional_rule.sum-sober» (X := (spA76NWGYAVLOM)) (Y := (Prop)))
+  propLogic6LDRQV7FJAA5 _ _ _ factNAPAGBMOLGG7 («conditional_rule.sum-sober» (X := (spA76NWGYAVLOM)) (Y := (Prop)))
 private theorem factYHRUQHSZAWXZ : ¬(ZeroDimensionalSpace (spD2O3VVAPVMTZ)) :=
   propLogic6LDRQV7FJAA5 _ _ _ factNVWPH5RPCBNC («conditional_rule.sum-zero-dimensional» (X := (spA76NWGYAVLOM)) (Y := (Prop)))
 private theorem factLYLXOJD3LDB6 : ¬(Finite (spD2O3VVAPVMTZ)) :=
@@ -4464,7 +4467,7 @@ private theorem factUDJ55NQTROWY : TopologyByExample.DSpace (spGVILYILKDOHT) :=
 private theorem factG3CS3I7K5JRN : ¬(TopologyByExample.WellFilteredSpace (spGVILYILKDOHT)) :=
   propLogic6X4LPGK4BAIJ _ _ _ factRZ6W27KUOQBJ («conditional_rule.sum-well-filtered» (X := (spA76NWGYAVLOM)) (Y := (TopologyByExample.NatTopScottSpace)))
 private theorem factXBCKKV63KCVO : ¬(TopologyByExample.SoberSpace (spGVILYILKDOHT)) :=
-  propLogic6X4LPGK4BAIJ _ _ _ Shared00.factNAPAGBMOLGG7 («conditional_rule.sum-sober» (X := (spA76NWGYAVLOM)) (Y := (TopologyByExample.NatTopScottSpace)))
+  propLogic6X4LPGK4BAIJ _ _ _ factNAPAGBMOLGG7 («conditional_rule.sum-sober» (X := (spA76NWGYAVLOM)) (Y := (TopologyByExample.NatTopScottSpace)))
 private theorem factALOA264B5TXI : ¬(AlexandrovDiscrete (spGVILYILKDOHT)) :=
   propLogic6X4LPGK4BAIJ _ _ _ Shared00.factQC6354WZ3RYI («conditional_rule.sum-alexandrov» (X := (spA76NWGYAVLOM)) (Y := (TopologyByExample.NatTopScottSpace)))
 private theorem factH2XT4A674LHM : ¬(TopologyByExample.ScottTopologySpace (spGVILYILKDOHT)) :=
@@ -4576,15 +4579,15 @@ private theorem factUGNBREKW77IP : T0Space (sp6ZWHPIKBMDRU) :=
 private theorem factXE2Y6QS4BX7I : ¬(TopologyByExample.TDSpace (spTSGK3GBOVVSH)) :=
   propLogicFV2LFWBCLOWO _ _ _ Shared00.factI2B5UCXSD645 («conditional_rule.sum-t-d» (X := ((TopologyByExample.NatTopScottSpace) ⊕ ((TopologyByExample.NatUpperSpace) ⊕ ((TopologyByExample.KhalimskyLine) × (TopologyByExample.NonCoherentAlexandrovSpace))))) (Y := (Topology.WithUpper (Icc (0 : ℚ) 1))))
 private theorem factPCDW2KFWFVKT : ¬ IsMeagre (Set.univ : Set (Topology.WithUpper (Icc (0 : ℚ) 1))) :=
-  have h4137 : ∃ x : (Icc (0 : ℚ) 1), IsTop x := ⟨⊤, isTop_top⟩
-  have h4138 : ∀ s : Set (Icc (0 : ℚ) 1), s.Countable → BddAbove s := (by
+  have h4139 : ∃ x : (Icc (0 : ℚ) 1), IsTop x := ⟨⊤, isTop_top⟩
+  have h4140 : ∀ s : Set (Icc (0 : ℚ) 1), s.Countable → BddAbove s := (by
     let X := Icc (0 : ℚ) 1
-    let h_has_top := h4137
+    let h_has_top := h4139
     exact (by solve_by_elim only [Nonempty.intro h_has_top.choose, TopologyByExample.RightOrderTopologies.countableBounded_of_isTop h_has_top]))
   (by
     let X := Icc (0 : ℚ) 1
-    let h_has_top := h4137
-    let h_countable_bounded := h4138
+    let h_has_top := h4139
+    let h_countable_bounded := h4140
     exact (TopologyByExample.RightOrderTopologies.not_isMeagre_univ h_countable_bounded))
 private theorem factRHTVDKGUJ6D3 : ¬(TopologyByExample.HasIsolatedPoint (Topology.WithUpper (Icc (0 : ℚ) 1))) := TopologyByExample.IsolatedMore.rat
 private theorem factSTHM4VNLMP3B : ¬(T1Space (Topology.WithUpper (Icc (0 : ℚ) 1))) :=
@@ -5616,11 +5619,11 @@ theorem existsRow1315 : ∃ X : Type, ∃ t : TopologicalSpace X, @Core.ambient 
 -- 11001000000101000001111: duplicate-cofinite-left-ray-rationals
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
-theorem witness1321 : (TopologyByExample.TDSpace (TopologyByExample.AlexandroffDuplicate TopologyByExample.CofiniteLeftRayRat)) ∧ (T1Space (TopologyByExample.AlexandroffDuplicate TopologyByExample.CofiniteLeftRayRat)) ∧ (¬(TopologyByExample.KCSpace (TopologyByExample.AlexandroffDuplicate TopologyByExample.CofiniteLeftRayRat))) ∧ (¬(T2Space (TopologyByExample.AlexandroffDuplicate TopologyByExample.CofiniteLeftRayRat))) ∧ (TopologyByExample.DSpace (TopologyByExample.AlexandroffDuplicate TopologyByExample.CofiniteLeftRayRat)) ∧ (¬(TopologyByExample.WellFilteredSpace (TopologyByExample.AlexandroffDuplicate TopologyByExample.CofiniteLeftRayRat))) ∧ (¬(TopologyByExample.SoberSpace (TopologyByExample.AlexandroffDuplicate TopologyByExample.CofiniteLeftRayRat))) ∧ (¬(AlexandrovDiscrete (TopologyByExample.AlexandroffDuplicate TopologyByExample.CofiniteLeftRayRat))) ∧ (¬(TopologyByExample.ScottTopologySpace (TopologyByExample.AlexandroffDuplicate TopologyByExample.CofiniteLeftRayRat))) ∧ (¬(TopologyByExample.BSpace (TopologyByExample.AlexandroffDuplicate TopologyByExample.CofiniteLeftRayRat))) ∧ (¬(TopologyByExample.CSpace (TopologyByExample.AlexandroffDuplicate TopologyByExample.CofiniteLeftRayRat))) ∧ (TopologyByExample.CoreCompactSpace (TopologyByExample.AlexandroffDuplicate TopologyByExample.CofiniteLeftRayRat)) ∧ (¬(CompactSpace (TopologyByExample.AlexandroffDuplicate TopologyByExample.CofiniteLeftRayRat))) ∧ (LocallyCompactSpace (TopologyByExample.AlexandroffDuplicate TopologyByExample.CofiniteLeftRayRat)) ∧ (¬(PrespectralSpace (TopologyByExample.AlexandroffDuplicate TopologyByExample.CofiniteLeftRayRat))) ∧ (¬(TopologyByExample.CoherentSpace (TopologyByExample.AlexandroffDuplicate TopologyByExample.CofiniteLeftRayRat))) ∧ (¬(TopologicalSpace.NoetherianSpace (TopologyByExample.AlexandroffDuplicate TopologyByExample.CofiniteLeftRayRat))) ∧ (¬(ZeroDimensionalSpace (TopologyByExample.AlexandroffDuplicate TopologyByExample.CofiniteLeftRayRat))) ∧ (¬(Finite (TopologyByExample.AlexandroffDuplicate TopologyByExample.CofiniteLeftRayRat))) ∧ (Countable (TopologyByExample.AlexandroffDuplicate TopologyByExample.CofiniteLeftRayRat)) ∧ (FirstCountableTopology (TopologyByExample.AlexandroffDuplicate TopologyByExample.CofiniteLeftRayRat)) ∧ (SecondCountableTopology (TopologyByExample.AlexandroffDuplicate TopologyByExample.CofiniteLeftRayRat)) ∧ (BaireSpace (TopologyByExample.AlexandroffDuplicate TopologyByExample.CofiniteLeftRayRat)) := ⟨Shared00.factF34CE3JQMQZT, Shared00.fact5XZDVZW7CPES, fact6IQ6HWR2G75E, factSBBR6P5HPBEN, Shared00.factZATYZ4VYW5GI, factRZ6W27KUOQBJ, Shared00.factNAPAGBMOLGG7, Shared00.factQC6354WZ3RYI, Shared00.fact5YJQMGDBRVXA, Shared00.factJFAQTJGMQKAK, Shared00.fact3C4C7VHVPKHZ, Shared00.factF5PJOY5UOTZS, Shared00.fact5E6Z7HIKRPRT, Shared00.factAHQYXLPW25VF, Shared00.factL3BAK5ZV44WL, Shared00.factMJY23NGOKOAW, Shared00.factRQ5G7ROOWVFU, factNVWPH5RPCBNC, factDJIJJK35D5CY, Shared00.factNGC2646OXHNY, Shared00.fact4LAMQ5FNXVOO, Shared00.factDBTDKT6BKU7M, Shared00.factPQX5IZ3IJVC3⟩
+theorem witness1321 : (TopologyByExample.TDSpace (TopologyByExample.AlexandroffDuplicate TopologyByExample.CofiniteLeftRayRat)) ∧ (T1Space (TopologyByExample.AlexandroffDuplicate TopologyByExample.CofiniteLeftRayRat)) ∧ (¬(TopologyByExample.KCSpace (TopologyByExample.AlexandroffDuplicate TopologyByExample.CofiniteLeftRayRat))) ∧ (¬(T2Space (TopologyByExample.AlexandroffDuplicate TopologyByExample.CofiniteLeftRayRat))) ∧ (TopologyByExample.DSpace (TopologyByExample.AlexandroffDuplicate TopologyByExample.CofiniteLeftRayRat)) ∧ (¬(TopologyByExample.WellFilteredSpace (TopologyByExample.AlexandroffDuplicate TopologyByExample.CofiniteLeftRayRat))) ∧ (¬(TopologyByExample.SoberSpace (TopologyByExample.AlexandroffDuplicate TopologyByExample.CofiniteLeftRayRat))) ∧ (¬(AlexandrovDiscrete (TopologyByExample.AlexandroffDuplicate TopologyByExample.CofiniteLeftRayRat))) ∧ (¬(TopologyByExample.ScottTopologySpace (TopologyByExample.AlexandroffDuplicate TopologyByExample.CofiniteLeftRayRat))) ∧ (¬(TopologyByExample.BSpace (TopologyByExample.AlexandroffDuplicate TopologyByExample.CofiniteLeftRayRat))) ∧ (¬(TopologyByExample.CSpace (TopologyByExample.AlexandroffDuplicate TopologyByExample.CofiniteLeftRayRat))) ∧ (TopologyByExample.CoreCompactSpace (TopologyByExample.AlexandroffDuplicate TopologyByExample.CofiniteLeftRayRat)) ∧ (¬(CompactSpace (TopologyByExample.AlexandroffDuplicate TopologyByExample.CofiniteLeftRayRat))) ∧ (LocallyCompactSpace (TopologyByExample.AlexandroffDuplicate TopologyByExample.CofiniteLeftRayRat)) ∧ (¬(PrespectralSpace (TopologyByExample.AlexandroffDuplicate TopologyByExample.CofiniteLeftRayRat))) ∧ (¬(TopologyByExample.CoherentSpace (TopologyByExample.AlexandroffDuplicate TopologyByExample.CofiniteLeftRayRat))) ∧ (¬(TopologicalSpace.NoetherianSpace (TopologyByExample.AlexandroffDuplicate TopologyByExample.CofiniteLeftRayRat))) ∧ (¬(ZeroDimensionalSpace (TopologyByExample.AlexandroffDuplicate TopologyByExample.CofiniteLeftRayRat))) ∧ (¬(Finite (TopologyByExample.AlexandroffDuplicate TopologyByExample.CofiniteLeftRayRat))) ∧ (Countable (TopologyByExample.AlexandroffDuplicate TopologyByExample.CofiniteLeftRayRat)) ∧ (FirstCountableTopology (TopologyByExample.AlexandroffDuplicate TopologyByExample.CofiniteLeftRayRat)) ∧ (SecondCountableTopology (TopologyByExample.AlexandroffDuplicate TopologyByExample.CofiniteLeftRayRat)) ∧ (BaireSpace (TopologyByExample.AlexandroffDuplicate TopologyByExample.CofiniteLeftRayRat)) := ⟨Shared00.factF34CE3JQMQZT, Shared00.fact5XZDVZW7CPES, fact6IQ6HWR2G75E, factSBBR6P5HPBEN, Shared00.factZATYZ4VYW5GI, factRZ6W27KUOQBJ, factNAPAGBMOLGG7, Shared00.factQC6354WZ3RYI, Shared00.fact5YJQMGDBRVXA, Shared00.factJFAQTJGMQKAK, Shared00.fact3C4C7VHVPKHZ, Shared00.factF5PJOY5UOTZS, Shared00.fact5E6Z7HIKRPRT, Shared00.factAHQYXLPW25VF, Shared00.factL3BAK5ZV44WL, Shared00.factMJY23NGOKOAW, Shared00.factRQ5G7ROOWVFU, factNVWPH5RPCBNC, factDJIJJK35D5CY, Shared00.factNGC2646OXHNY, Shared00.fact4LAMQ5FNXVOO, Shared00.factDBTDKT6BKU7M, Shared00.factPQX5IZ3IJVC3⟩
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
 theorem realises1321 : Core.studyRow (TopologyByExample.AlexandroffDuplicate TopologyByExample.CofiniteLeftRayRat) = (fun i ↦ (7874579 : Nat).testBit i.val) :=
-  Core.mk_realises 7874579 (dec_true Shared00.factF34CE3JQMQZT) (dec_true Shared00.fact5XZDVZW7CPES) (dec_false fact6IQ6HWR2G75E) (dec_false factSBBR6P5HPBEN) (dec_true Shared00.factZATYZ4VYW5GI) (dec_false factRZ6W27KUOQBJ) (dec_false Shared00.factNAPAGBMOLGG7) (dec_false Shared00.factQC6354WZ3RYI) (dec_false Shared00.fact5YJQMGDBRVXA) (dec_false Shared00.factJFAQTJGMQKAK) (dec_false Shared00.fact3C4C7VHVPKHZ) (dec_true Shared00.factF5PJOY5UOTZS) (dec_false Shared00.fact5E6Z7HIKRPRT) (dec_true Shared00.factAHQYXLPW25VF) (dec_false Shared00.factL3BAK5ZV44WL) (dec_false Shared00.factMJY23NGOKOAW) (dec_false Shared00.factRQ5G7ROOWVFU) (dec_false factNVWPH5RPCBNC) (dec_false factDJIJJK35D5CY) (dec_true Shared00.factNGC2646OXHNY) (dec_true Shared00.fact4LAMQ5FNXVOO) (dec_true Shared00.factDBTDKT6BKU7M) (dec_true Shared00.factPQX5IZ3IJVC3)
+  Core.mk_realises 7874579 (dec_true Shared00.factF34CE3JQMQZT) (dec_true Shared00.fact5XZDVZW7CPES) (dec_false fact6IQ6HWR2G75E) (dec_false factSBBR6P5HPBEN) (dec_true Shared00.factZATYZ4VYW5GI) (dec_false factRZ6W27KUOQBJ) (dec_false factNAPAGBMOLGG7) (dec_false Shared00.factQC6354WZ3RYI) (dec_false Shared00.fact5YJQMGDBRVXA) (dec_false Shared00.factJFAQTJGMQKAK) (dec_false Shared00.fact3C4C7VHVPKHZ) (dec_true Shared00.factF5PJOY5UOTZS) (dec_false Shared00.fact5E6Z7HIKRPRT) (dec_true Shared00.factAHQYXLPW25VF) (dec_false Shared00.factL3BAK5ZV44WL) (dec_false Shared00.factMJY23NGOKOAW) (dec_false Shared00.factRQ5G7ROOWVFU) (dec_false factNVWPH5RPCBNC) (dec_false factDJIJJK35D5CY) (dec_true Shared00.factNGC2646OXHNY) (dec_true Shared00.fact4LAMQ5FNXVOO) (dec_true Shared00.factDBTDKT6BKU7M) (dec_true Shared00.factPQX5IZ3IJVC3)
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
 theorem existsRow1321 : ∃ X : Type, ∃ t : TopologicalSpace X, @Core.ambient X t ∧ @Core.studyRow X t = (fun i ↦ (7874579 : Nat).testBit i.val) :=

@@ -14,3 +14,4 @@ notes: >-
   Peng and Liuzhen Wu with an earlier announcement of the counterexample. The proof adds only the
   implication between the two forms. Claude Fable 5.2 wrote the proof and Claude Opus 5.5 reviewed
   the mathematics and the Lean independently.
+points: 180

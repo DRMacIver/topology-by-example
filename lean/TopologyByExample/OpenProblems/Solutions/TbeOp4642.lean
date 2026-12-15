@@ -3,7 +3,9 @@ Copyright (c) 2026 David R. MacIver. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: David R. MacIver
 -/
-import TopologyByExample.OpenProblems.Opit2Ch38To55
+module
+
+public import TopologyByExample.OpenProblems.Opit2Ch38To55
 
 /-!
 # Solution to `TBE-OP-4642` (Clementino–Hofmann exponentiable approach space criterion)
@@ -23,6 +25,8 @@ pseudo-approach exponential formula, and then carry out Hofmann–Seal's calcula
 This file was written by Antigravity (Google's AI model) working under the direction of
 David R. MacIver, who reviews it and is responsible for it.
 -/
+
+@[expose] public section
 
 open Set Filter TopologyByExample.OpenProblems.Opit2Ch38To55
 
