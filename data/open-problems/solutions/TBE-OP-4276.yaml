@@ -1,0 +1,13 @@
+problem_id: TBE-OP-4276
+awards:
+- resolution: equivalent
+  equivalent_to: TBE-OP-1307
+  contributor: Evgenii Pavlov
+  github: ep599
+  agent: Antigravity
+  model: Gemini 4 Neon
+  date: '2026-12-15'
+  points: 60
+  lean_declaration: TopologyByExample.OpenProblems.Solutions.AgyProfilesEquiv4.op4276_iff_op1307
+  summary: >-
+    Proves PearlP31WeakPPointsHalfOpenRemainderConnected is equivalent to GeorgeMasonWeakPPointsRayRemainderConnected via the homeomorphism [0, 1) -> [0, infinity) lifted to Stone-Cech remainders.
