@@ -61,9 +61,9 @@ ASSUMPTIONS = {
     "sch": "SCH",
     "bases": "CH and the base system on ℵ₂",
     "large": "ℵ₆ < 𝔠",
-    "power": "Five cardinals between 𝔠 and 2^𝔠",
-    "plateau": "ℵ₆ < 𝔠 and five cardinals between 𝔠 and 2^ℵ₁",
-    "mixed": "ℵ₃ < 𝔠 and five cardinals between 𝔠 and 2^𝔠",
+    "power": "At least five cardinals strictly between 𝔠 and 2^𝔠",
+    "plateau": "ℵ₆ < 𝔠 and at least five cardinals strictly between 𝔠 and 2^ℵ₁",
+    "mixed": "ℵ₃ < 𝔠 and at least five cardinals strictly between 𝔠 and 2^𝔠",
 }
 EXCLUSIONS = {
     "ch": ("CH", "gapProfile_not_realised_of_ch"),
