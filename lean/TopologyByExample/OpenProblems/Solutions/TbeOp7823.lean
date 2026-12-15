@@ -112,7 +112,7 @@ connected and radial but not sequential. -/
 theorem curated100Frontier7823 :
     TopologyByExample.OpenProblems.FrontierMined.Curated100Frontier7823 :=
   ⟨Space, inferInstance, UpperRay.locallyInjectivelyPathConnectedSpace existsLine,
-  UpperRay.radialSpace,
+    UpperRay.radialSpace,
     UpperRay.notSequentialSpace (mk ⊤ 0) bounded (fun _ ha => denseBelow ha)
       ⟨mk ((⊥ : OmegaOne) : WithTop OmegaOne) 0, mkLtMk.2 (Or.inl (WithTop.coe_lt_top _))⟩⟩
 

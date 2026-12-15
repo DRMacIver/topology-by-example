@@ -18,8 +18,8 @@ public import Mathlib.Topology.Compactification.OnePoint.Basic
 /-!
 # Locally injectively path connected, unique sequential limits, no KC square (TBE-OP-8697)
 
-There is a locally injectively path connected space with unique sequential limits that does not have
-a KC
+There is a locally injectively path connected space with unique sequential limits that does not
+have a KC
 square.
 
 Let `H ⊆ ℂ` consist of `0` and the open segments `{t (1 + i / (n + 1)) | 0 < t < 1}`, `n ∈ ℕ`: a
@@ -30,8 +30,8 @@ one-point compactification `H ∪ {∞}`.
   of `0` converge in `ℂ` to the point `c ∉ H`. Hence the compact space `H ∪ {∞}` is not Hausdorff,
   and so its square is not KC.
 * `H` is Hausdorff, hence KC, so its one-point compactification has unique sequential limits.
-* Local injective path connectedness. At `0`, the traces of the balls on `H` are unions of segments
-through
+* Local injective path connectedness. At `0`, the traces of the balls on `H` are unions of
+  segments through
   `0`; at another point, a small convex neighbourhood meets `H` in an open segment of its spine. At
   `∞`, a neighbourhood contains the complement of a compact `K ⊆ H`; enlarge `K` to the compact
   set `{s z | z ∈ K ∪ {0}, 0 ≤ s ≤ 1}`. The rest of `H` is then closed upwards along each spine,
@@ -189,8 +189,8 @@ theorem exists_origin {U : Set H} (hU : IsOpen U) (hx : o ∈ U) :
     rw [dist_zero_right] at hw ⊢
     rw [norm_smul, Real.norm_of_nonneg hd]
     nlinarith [norm_nonneg w.val]
-  exact (Homeomorph.injectivelyPathConnectedSpace_iff (IsEmbedding.subtypeVal.homeomorphImage
-  _)).mpr
+  exact (Homeomorph.injectivelyPathConnectedSpace_iff
+    (IsEmbedding.subtypeVal.homeomorphImage _)).mpr
     (injectivelyPathConnectedSpace_of_starConvex hstar)
 
 /-- Near a point of a spine, the fan is an open segment of that spine. -/
@@ -264,8 +264,8 @@ theorem exists_window {n : ℕ} {s : ℝ} (hs0 : 0 < s) (hs1 : s < 1) {U : Set H
     have hconv : Convex ℝ (Subtype.val '' (Subtype.val ⁻¹' O : Set H)) := by
       rw [heq]
       exact (convex_Ioo a b).linear_image _
-    exact (Homeomorph.injectivelyPathConnectedSpace_iff (IsEmbedding.subtypeVal.homeomorphImage
-    _)).mpr
+    exact (Homeomorph.injectivelyPathConnectedSpace_iff
+      (IsEmbedding.subtypeVal.homeomorphImage _)).mpr
       (injectivelyPathConnectedSpace_of_convex hconv)
 
 /-- The fan is locally injectively path connected. -/
@@ -463,7 +463,7 @@ theorem continuous_scale : Continuous scale :=
   ((continuous_subtypeVal.comp continuous_snd).smul
     (continuous_subtypeVal.comp continuous_fst)).subtype_mk _
 
-/-- Small ainjectively path-connected neighbourhoods of `∞`. -/
+/-- Small injectively path-connected neighbourhoods of `∞`. -/
 theorem exists_infty {U : Set (OnePoint H)} (hU : IsOpen U) (hx : ∞ ∈ U) :
     ∃ V : Set (OnePoint H), IsOpen V ∧ ∞ ∈ V ∧ V ⊆ U ∧ InjectivelyPathConnectedSpace V := by
   obtain ⟨-, hK⟩ := (isOpen_iff_of_mem hx).1 hU
@@ -512,8 +512,8 @@ theorem exists_infty {U : Set (OnePoint H)} (hU : IsOpen U) (hx : ∞ ∈ U) :
         exact fun ⟨w, _, hw⟩ ↦ coe_ne_infty w hw
 
 /-- The one-point compactification of the fan is locally injectively path connected. -/
-theorem locallyInjectivelyPathConnectedSpace_onePoint : LocallyInjectivelyPathConnectedSpace
-(OnePoint H) := by
+theorem locallyInjectivelyPathConnectedSpace_onePoint :
+    LocallyInjectivelyPathConnectedSpace (OnePoint H) := by
   have := locallyInjectivelyPathConnectedSpace
   refine ⟨fun x U hU hx ↦ ?_⟩
   induction x using OnePoint.rec with
@@ -523,8 +523,8 @@ theorem locallyInjectivelyPathConnectedSpace_onePoint : LocallyInjectivelyPathCo
 end SpineFan
 
 /-- TBE-OP-8697: the one-point compactification of a fan of segments converging to a missing
-segment is locally injectively path connected and has unique sequential limits, but its square is
-not KC. -/
+segment is locally injectively path connected and has unique sequential limits, but its square
+is not KC. -/
 theorem curated100Frontier8697 :
     TopologyByExample.OpenProblems.FrontierMined.Curated100Frontier8697 :=
   ⟨OnePoint SpineFan.H, inferInstance, SpineFan.locallyInjectivelyPathConnectedSpace_onePoint,
