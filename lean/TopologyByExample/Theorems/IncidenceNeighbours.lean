@@ -105,6 +105,26 @@ theorem preconnectedY : PreconnectedSpace M.Y := by
   have : Infinite M.Y := inferInstanceAs (Infinite M.X)
   exact infinite_univ ((hf.union (h U hu x hx)).subset fun z _ ↦ em (z ∈ U))
 
+/-- Any two nonempty open subsets of the noncompact incidence space meet. A nonempty open
+set is infinite, so it contains a point sharing an irreducible block with a point of the
+other open set. -/
+instance preirreducibleSpace_Y : PreirreducibleSpace M.Y := by
+  constructor
+  rintro U V hu hv ⟨x, _, hx⟩ ⟨y, _, hy⟩
+  have hi : U.Infinite := by
+    obtain ⟨d, hd⟩ := M.labels.infinite.nonempty
+    let i := (M.old x).val * d⁻¹
+    have hb : x ∈ M.B i := by
+      change ((M.old x).val * d⁻¹)⁻¹ * (M.old x).val ∈ M.S
+      simpa [mul_assoc] using hd
+    intro hf
+    exact (block_inf M.labels i) (((hu i x hx hb).union hf).subset fun a ha ↦
+      (em (a ∈ U)).elim Or.inr fun hn ↦ Or.inl ⟨ha, hn⟩)
+  obtain ⟨z, hz, hn⟩ := (hi.sdiff (M.neighboursY y)).nonempty
+  obtain ⟨B, _, hr, _, _, hyB, hzB⟩ := not_not.mp hn
+  obtain ⟨p, _, hp⟩ := hr U V hu hv ⟨z, hzB, hz⟩ ⟨y, hyB, hy⟩
+  exact ⟨p, trivial, hp⟩
+
 /-- Each group point shares a minimal infinite closed irreducible subset
 with all but finitely many points of the ultrafilter incidence space. -/
 theorem neighboursW (x : M.W (Fin 0)) : {y | ¬ Neighbours x y}.Finite := by

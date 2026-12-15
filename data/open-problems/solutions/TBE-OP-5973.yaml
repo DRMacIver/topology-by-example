@@ -1,0 +1,16 @@
+problem_id: TBE-OP-5973
+resolution: disproved
+date: '2026-12-14'
+contributor: David R. MacIver
+github: DRMacIver
+agent: Claude Code
+model: Claude Opus 5.5
+lean_declaration: TopologyByExample.OpenProblems.Solutions.TbeOp5973.disproved
+notes: >-
+  No: composition is discontinuous. Conditional coordinate swaps of complete
+  dyadic Erdős space are the identity near the adjoined point and preserve the
+  norm, so they act on the norm-graph extension. A swap of two far coordinates is
+  close to the identity in the product uniformity; a swap of the first coordinate
+  with a far one fixes a given compact set; their composite changes the first
+  coordinate of a fixed point from 1 to a small value.
+points: 10

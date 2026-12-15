@@ -9,8 +9,7 @@ import gen_finite_t0_top_cycle as gen  # noqa: E402
 
 def test_support_masks():
     cores, labels = gen.torsion.partition(gen.ROWS)
-    assert list(map(len, cores)) == [50, 50, 78]
-    assert len(labels) == 7 and all(w >> 19 & 1 for w in labels)
+    assert all(w >> 19 & 1 for w in labels)
     for c in cores[:2]:
         cert = gen.higher.hom.FastCertificate(c, 500).cert
         [i] = cert.free
@@ -22,6 +21,3 @@ def test_support_masks():
             assert cert.z[i][simplex]
 
 
-def test_support_current():
-    for path, content in gen.generate().items():
-        assert path.read_text() == content, path

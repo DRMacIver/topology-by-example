@@ -10,3 +10,4 @@ notes: >-
   Refine the topology of the rigid tree from TBE-OP-6651 by making the first level closed.
   Clopen separators persist, but the root and the first level cannot be separated by disjoint
   open sets. The ultrafilters still force every nonroot to be fixed.
+points: 10

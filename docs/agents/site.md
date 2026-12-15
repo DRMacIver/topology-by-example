@@ -56,8 +56,10 @@ published output from 292 MB to 253 MB (`ContentCheck` 9.3 → 3.2 MB, `SliceChe
 the conditional shard `…04` 7.7 → 0.76 MB, `…Core` 1.5 → 0.22 MB); `build --full-lean-pages` (`SiteConfig.full_lean_pages`) restores the full pages.
 
 **Parallel build.** `build_site(..., jobs=N)` / `site build --jobs N` renders the pages and
-parses each one for the check in N processes (`site/parallel.py`); the parent merges the pages,
-replays in page order what rendering records in the exclusions, and resolves links across pages
+parses each one for the check in N processes (`site/parallel.py`). Each page is written to a
+staging directory beside the output as soon as it is rendered, and only its scan (ids and links)
+is kept in memory; the staging directory replaces the output once every page has rendered. The
+parent replays in page order what rendering records in the exclusions, and resolves links across pages
 (`check.check_output`, whose page count is `BuildResult.checked_pages`). Output files,
 exclusions and check results are the same for every N (tested on the fixture; `jobs=1` is the
 old in-process path). The default is `$TBX_SITE_JOBS` if set, else the CPUs, at most 12, for a
@@ -65,6 +67,25 @@ site of at least 200 pages. Workers are forked when no other thread runs (the CL
 workflow), sharing the computed `Site`; otherwise (a pytest-xdist worker has execnet's reader
 thread) they are spawned and receive the `Site` pickled without its renderer and template
 environment (`Site.__getstate__`).
+
+**Memory.** Building the `Site` for the real content takes about 1.3 GB (measured 2026-12-14), and
+each spawned render worker holds a copy. What keeps it there:
+
+- *Derived-value caches are shared between the content views.* `full`, `pub` and `c` are filters
+  of one content; where the same rows follow from two of them, the later one takes the earlier
+  one's caches with `Content.share_derived_caches` (rows, grounded clauses and their pool), so
+  nothing is derived or stored twice. Do not hand caches between views any other way.
+- *Rows of expressions are not kept.* `Content._rows` is a `RowCache`: rows of spaces stay, rows
+  of expressions (one per example of every study) are trimmed after each study is computed and
+  capped at `EXPRESSION_ROWS_KEPT` afterwards. Rendering derives again the few it shows.
+- *Grounded clauses are pooled.* The entries of `Content._combine_cache` differ in a few clauses
+  only, so they share their clauses through `Content._combine_pool`.
+- *Lean sources are read again, not held.* A module read from a file keeps its path and SHA-256,
+  not its bytes; the download of a certificate module is copied from the file, which must still
+  have that digest (`Module.raw_bytes`). After the site is computed each ordinary module releases
+  the text of its proofs (`Module.release_proofs`), and its own page reads them back while it
+  renders (`Module.proofs`, entered by `Site.render_html`). Bodies of definitions stay in memory:
+  other pages show them.
 
 
 **The site lists only what has been proved in Lean; unformalised content never appears in a publishing

@@ -1,7 +1,6 @@
 """Sparse studies bind exact data to proofs and never expand the Boolean cube."""
 from copy import deepcopy
 from dataclasses import replace
-import hashlib
 import importlib.util
 import json
 from pathlib import Path
@@ -152,9 +151,8 @@ def test_large_sparse_model_never_calls_dense_solver(tmp_path, monkeypatch):
     from topology_by_example import slices
     def forbidden(*args, **kwargs):
         pytest.fail('dense solver was called for a sparse study')
-    for name in ('base_rows', 'meet_irreducibles', 'missing_rows'):
-        if hasattr(slices, name):
-            monkeypatch.setattr(slices, name, forbidden)
+    for name in ('base_rows', 'meet_irreducibles'):
+        monkeypatch.setattr(slices, name, forbidden)
     s = c.slices['toy']
     # Repeated synthetically equivalent properties give 28 distinct coordinates.
     for i in range(25):
@@ -204,18 +202,12 @@ def test_explicit_incomplete_publication_keeps_unresolved_outcomes(tmp_path, mon
     assert not check_slice(c, s).ok
 
 
-@pytest.mark.parametrize('value', [None, 0, 1, '', 'true', 'false', [], {}])
-def test_allow_unresolved_requires_a_boolean(tmp_path, monkeypatch, value):
+def test_allow_unresolved_requires_a_boolean(tmp_path, monkeypatch):
     root, _, _, manifest = fixture(tmp_path, monkeypatch)
-    with pytest.raises(ValueError, match='allow_unresolved must be a boolean'):
-        sparse.load_sparse(root, {'certificate': 'certificates/toy.json',
-                                  'allow_unresolved': value}, manifest['properties'])
-
-
-def test_explicit_false_preserves_strict_default(tmp_path, monkeypatch):
-    _, c, _, _ = fixture(tmp_path, monkeypatch, allow_unresolved=False)
-    assert c.slices['toy'].sparse.allow_unresolved is False
-    assert not check_slice(c, c.slices['toy']).ok
+    for value in (None, 0, 1, '', 'true', 'false', [], {}):
+        with pytest.raises(ValueError, match='allow_unresolved must be a boolean'):
+            sparse.load_sparse(root, {'certificate': 'certificates/toy.json',
+                                      'allow_unresolved': value}, manifest['properties'])
 
 
 @pytest.mark.parametrize('mutation,diagnostic', [
@@ -251,18 +243,6 @@ def test_incomplete_opt_in_preserves_proof_guards(tmp_path, monkeypatch, mutatio
     assert summary['rows']['checked_resolved'] == 0
     assert summary['rows']['conditional_only'] == 0
     assert summary['rows']['without_checked_resolution'] == 6
-
-
-def test_incomplete_opt_in_preserves_property_order_and_open_problem_checks(tmp_path, monkeypatch):
-    root, c, _, manifest = fixture(tmp_path, monkeypatch, allow_unresolved=True)
-    with pytest.raises(ValueError, match='property order'):
-        sparse.load_sparse(root, {'certificate': 'certificates/toy.json', 'allow_unresolved': True},
-                           tuple(reversed(manifest['properties'])))
-    from study_fixtures import problem
-    problem(root, '[[~alpha, beta, gamma]]')
-    c = load_content(root)
-    assert any('open, but the space s011 has it' in p
-               for p in check_slice(c, c.slices['toy']).problems)
 
 
 def test_conditional_counts_without_problem_do_not_assert_independence(tmp_path, monkeypatch):

@@ -11,3 +11,4 @@ notes: >-
   winding ray accumulates on a triod. The formal argument constructs a retraction of the hyperspace
   onto a cone over a spiral using the deficits at the three tips. A fixed-point-free map on that
   cone gives the desired self-map. Claude Opus 5.5 reviewed the Lean proof.
+points: 180

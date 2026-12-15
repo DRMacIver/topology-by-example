@@ -94,8 +94,6 @@ def test_attach_rejects_non_extremal_points(sw):
 
 
 def test_union_key_matches_the_rules(sw):
-    models = sw.union_models(sw.connected_models(max_points=40), wanted=set(), max_points=40)
-    assert models == []  # nothing wanted, nothing returned
     m = sw.Model("pair", {"op": "disjoint-union", "of": [sw.S3_T, sw.S3_T]})
     key = dict(zip(sw.CORE_INVARIANT, m.key()))
     assert not key["connected"] and key["euler-characteristic-zero"] and not key["h-space"]

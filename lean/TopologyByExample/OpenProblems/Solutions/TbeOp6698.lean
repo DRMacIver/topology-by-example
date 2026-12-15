@@ -6,8 +6,7 @@ Authors: Deklan Webster
 module
 
 public import TopologyByExample.OpenProblems.FrontierMined.Curated100Shard01
-public import TopologyByExample.Spaces.RigidCellLabels
-public import TopologyByExample.Spaces.RigidCW
+public import TopologyByExample.Spaces.NonseparableRigidCW
 
 /-!
 # A nonseparable rigid CW-complex
@@ -19,15 +18,11 @@ This file was written by Codex (OpenAI's AI model) working under the direction o
 Deklan Webster.
 -/
 
-public noncomputable section
+public section
 
 namespace TopologyByExample.OpenProblems.Solutions.TbeOp6698
 
-open RigidCellLabels
-
-/-- Use the cardinal labels and enumerations from the ordinal fixed point construction. -/
-abbrev cellData : RigidCW.Data :=
-  ⟨CellIndex, label, label_injective, continuum_le_label, levelEquiv, fiberEquiv, a₀⟩
+open NonseparableRigidCW
 
 /-- A rigid CW-complex need not be separable. -/
 theorem op6698 : FrontierMined.Curated100Frontier6698 :=

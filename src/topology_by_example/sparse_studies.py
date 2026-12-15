@@ -1174,7 +1174,7 @@ def render_conditional_check(c, s, conditional_shard_map: dict[int, tuple[str, s
     """Conditional witness checks (sharded re-exports or inline) inside ``SliceCheck.lean``."""
     from .content_lean import _lit, axiom_statement
     lines = ['', f'/-! Sparse study {s.id}: conditional witness checks. -/',
-             f'namespace «sparse.{s.id}»', 'open Set Filter Topology Cardinal', '']
+             f'namespace «sparse.{s.id}»', 'open _root_.Set Filter Topology Cardinal', '']
     if conditional_shard_map is None:
         lines += _render_inline_conditional_witnesses(c, s)
         return lines + [f'end «sparse.{s.id}»', '']
@@ -1317,7 +1317,7 @@ def render_sparse_check_modules(c, s, lean_dir: Path | None = None, *,
             lines = [
                 '', f'/-! Sparse study {s.id}: table and witness carrier checks (shard {idx:02d}). -/',
                 f'namespace «sparse.{s.id}.shard{idx:02d}»',
-                'open Set Filter Topology Cardinal',
+                'open _root_.Set Filter Topology Cardinal',
                 '-- Exact equalities can unfold large finite tables.',
                 'set_option maxRecDepth 20000', '',
                 *_batched_examples(_slice(cand_items, idx)),
@@ -1359,7 +1359,7 @@ def render_check(c, s, *, conditional_shard_map: dict[int, tuple[str, str]] | No
     n, k, w = len(s.properties), m['candidate_count'], m['witness_count']
     d, proof = m['declarations'], s.lean
     lines = ['', f'/-! Sparse study {s.id}: exact properties, tables and witness carriers. -/',
-             f'namespace «sparse.{s.id}»', 'open Set Filter Topology Cardinal',
+             f'namespace «sparse.{s.id}»', 'open _root_.Set Filter Topology Cardinal',
              '-- Exact equalities can unfold large finite tables.',
              'set_option maxRecDepth 20000', '']
     lines += [f'example : Fin {k} → Fin {n} → Bool := {d["candidates"]}',

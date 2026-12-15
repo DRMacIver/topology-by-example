@@ -41,8 +41,11 @@ import TopologyByExample.Theorems.CocountableTopology
 import TopologyByExample.Theorems.CofiniteTopology
 import TopologyByExample.Theorems.CoherentOpenUnion
 import TopologyByExample.Theorems.CollectionwiseNormal
+import TopologyByExample.Theorems.CompactAbelian.ProductChars
 import TopologyByExample.Theorems.CompactPathlessCone
 import TopologyByExample.Theorems.CompactnessVariants
+import TopologyByExample.Theorems.CompletelyNormalCoherent
+import TopologyByExample.Theorems.ConeIntegers
 import TopologyByExample.Theorems.Connectedness
 import TopologyByExample.Theorems.ConnectednessExtremes
 import TopologyByExample.Theorems.CountableDispersionSet
@@ -60,6 +63,7 @@ import TopologyByExample.Theorems.DowkerAlephTwo.Ordinals
 import TopologyByExample.Theorems.DowkerAlephTwo.Topology
 import TopologyByExample.Theorems.Effros
 import TopologyByExample.Theorems.ExcludedPointTopologies
+import TopologyByExample.Theorems.ExtremallyDisconnectedOrder
 import TopologyByExample.Theorems.FilterAttachment
 import TopologyByExample.Theorems.FortSpaces
 import TopologyByExample.Theorems.FortissimoSpaces
@@ -86,6 +90,7 @@ import TopologyByExample.Theorems.Morita.ChibaPrzymusinskiRudin.BingSpace
 import TopologyByExample.Theorems.Morita.MichaelType
 import TopologyByExample.Theorems.OnePointWithTop
 import TopologyByExample.Theorems.OpenNatExtension
+import TopologyByExample.Theorems.OrderCountablyMetacompact
 import TopologyByExample.Theorems.PSpaces
 import TopologyByExample.Theorems.PSpacesPermanence
 import TopologyByExample.Theorems.Paracompactness
@@ -102,6 +107,7 @@ import TopologyByExample.Theorems.PrueferPart01
 import TopologyByExample.Theorems.RayExtensions
 import TopologyByExample.Theorems.Realcompact
 import TopologyByExample.Theorems.RearrangementNumber.Riemann
+import TopologyByExample.Theorems.RegularOpenAlgebra
 import TopologyByExample.Theorems.Separation
 import TopologyByExample.Theorems.SeparationQuotient
 import TopologyByExample.Theorems.SeparationVariants
@@ -111,6 +117,7 @@ import TopologyByExample.Theorems.SigmaDiscreteBase
 import TopologyByExample.Theorems.SigmaLocallyFiniteBase
 public import TopologyByExample.Theorems.SingularHomologyMayerVietoris
 import TopologyByExample.Theorems.SlitCompletion
+import TopologyByExample.Theorems.SmallCardinalityLargeWeight
 import TopologyByExample.Theorems.SmallClasses
 import TopologyByExample.Theorems.StationaryGraphTail
 import TopologyByExample.Theorems.StationaryGraphTopology
@@ -167,10 +174,9 @@ private theorem factSMOZ6FG4HOHM : ¬(ContractibleSpace TopologyByExample.RP2Sti
   propLogicHSOW4744KAQM _ _ factVHU6ALZFPLJ3 (fun _ ↦ «conditional_rule.contractible-implies-simply-connected» (X := (TopologyByExample.RP2Stick)))
 private theorem fact4NQQONCRI6GC : TopologyByExample.AbelianFundamentalGroupSpace TopologyByExample.RP2Stick := TopologyByExample.RP2Stick.abelian
 private theorem factLSHV2LECZPTF : TopologyByExample.FiniteFundamentalGroupSpace TopologyByExample.RP2Stick := TopologyByExample.RP2Stick.finite
-private theorem factTZCPXNXJA4DX : TopologyByExample.CWComplexSpace TopologyByExample.RP2Stick := TopologyByExample.RP2Stick.cw
-private theorem factD3AJHD6OJET4 : PreconnectedSpace TopologyByExample.RP2Stick := TopologyByExample.RP2Stick.connected
+private theorem factQ2OSDTKKSDZC : TopologyByExample.RationallyAcyclicSpace TopologyByExample.RP2Stick := TopologyByExample.RP2Stick.rational
 private theorem fact3MCOW2AKZSE3 : TopologyByExample.PathPreconnectedSpace TopologyByExample.RP2Stick :=
-  propLogicIRMZMUXRMMDI _ _ _ factTZCPXNXJA4DX factD3AJHD6OJET4 (fun _ _ ↦ «conditional_rule.cw-complex-connected-implies-path-connected» (X := (TopologyByExample.RP2Stick)))
+  propLogicOVQ5B3QYRHE2 _ _ factQ2OSDTKKSDZC (fun _ ↦ «conditional_rule.rationally-acyclic-implies-path-connected» (X := (TopologyByExample.RP2Stick)))
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
 private theorem condition5PENEABKVEGD : Nonempty TopologyByExample.RP2Stick := by
@@ -179,8 +185,9 @@ private theorem condition5PENEABKVEGD : Nonempty TopologyByExample.RP2Stick := b
 private theorem fact2WZ6APJXKRIK : ¬(TopologyByExample.TorsionFreeFundamentalGroupSpace TopologyByExample.RP2Stick) :=
   have _h11 : Nonempty TopologyByExample.RP2Stick := condition5PENEABKVEGD
   propLogicMRIYWJYDYRXC _ _ _ _ fact3MCOW2AKZSE3 factLSHV2LECZPTF factVHU6ALZFPLJ3 (fun _ _ _ ↦ «conditional_rule.path-connected-finite-torsion-free-pi1-implies-simply-connected» (X := (TopologyByExample.RP2Stick)))
+private theorem factTZCPXNXJA4DX : TopologyByExample.CWComplexSpace TopologyByExample.RP2Stick := TopologyByExample.RP2Stick.cw
 private theorem fact3GSCKVK26JZB : CompactSpace TopologyByExample.RP2Stick := TopologyByExample.RP2Stick.compact
-private theorem factQ2OSDTKKSDZC : TopologyByExample.RationallyAcyclicSpace TopologyByExample.RP2Stick := TopologyByExample.RP2Stick.rational
+private theorem factD3AJHD6OJET4 : PreconnectedSpace TopologyByExample.RP2Stick := TopologyByExample.RP2Stick.connected
 private theorem fact56HMAZ6HB3IJ : ¬(TopologyByExample.EulerCharacteristicZeroSpace TopologyByExample.RP2Stick) :=
   propLogic27A7SAUGIGCQ _ _ factQ2OSDTKKSDZC (fun _ ↦ «conditional_rule.rationally-acyclic-implies-not-euler-characteristic-zero» (X := (TopologyByExample.RP2Stick)))
 private theorem fact4DBEMTECS5GF : ¬(TopologyByExample.AsphericalSpace TopologyByExample.RP2Stick) :=

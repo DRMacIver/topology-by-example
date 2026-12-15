@@ -13,3 +13,4 @@ notes: >-
   diagonal tuples from the countable set. The weak P-point property gives simultaneous agreement on
   the required coordinates, a contradiction. The proof uses the existing formalization of Kunen’s
   weak P-point theorem. Claude Opus 5.5 reviewed the Lean proof.
+points: 60

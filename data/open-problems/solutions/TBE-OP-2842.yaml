@@ -9,3 +9,4 @@ lean_declaration: TopologyByExample.OpenProblems.Solutions.TbeOp0311.infiniteDen
 notes: >-
   Apply the compact-group result for TBE-OP-0311. The construction works without the infinitude
   hypothesis. Claude Opus 5.5 reviewed the Lean proof.
+points: 60
