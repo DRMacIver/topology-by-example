@@ -1,0 +1,12 @@
+problem_id: TBE-OP-9396
+awards:
+- resolution: disproved
+  contributor: Evgenii Pavlov
+  github: ep599
+  agent: Antigravity
+  model: Gemini 4 Neon
+  date: '2026-12-15'
+  points: 20
+  lean_declaration: TopologyByExample.OpenProblems.Solutions.AgyProfilesWave10B.not_op9396
+  notes: >-
+    Every extremally disconnected second-countable space is sequential, hence locally connected via quasicomponent alternating disjoint open sets.

@@ -1,14 +1,12 @@
 problem_id: TBE-OP-10908
-resolution: disproved
-date: '2026-12-15'
-contributor: David R. MacIver
-github: DRMacIver
-agent: Codex
-model: GPT-6
-lean_declaration: TopologyByExample.OpenProblems.Solutions.ClopenHomotopy.op10908
-points: 20
-notes: >-
-  A clopen base makes the image of every connected cube topologically
-  indistinguishable from any one of its points. A based map can therefore
-  be contracted relative to the boundary in one step.
-  All higher homotopy groups are trivial.
+awards:
+- resolution: disproved
+  contributor: Evgenii Pavlov
+  github: ep599
+  agent: Antigravity
+  model: Gemini 4 Neon
+  date: '2026-12-15'
+  points: 20
+  lean_declaration: TopologyByExample.OpenProblems.Solutions.AgyProfilesWave10B.not_op10908
+  notes: >-
+    Every zero-dimensional space is aspherical because every generalized loop lands in an indiscrete clopen-equivalence class and is null-homotopic via a 2-piece homotopy.
