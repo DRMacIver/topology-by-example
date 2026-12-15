@@ -20,6 +20,10 @@ import TopologyByExample.Operators.SmythPowerdomain.Rat
 import TopologyByExample.Operators.Sum
 public import TopologyByExample.Operators.Wedge
 import TopologyByExample.Spaces.CWManifoldLandmarks
+import TopologyByExample.Spaces.CWThetaProductsCircle
+import TopologyByExample.Spaces.CWWild
+import TopologyByExample.Spaces.CWWildCylinder
+import TopologyByExample.Spaces.CWWildOrbits
 import TopologyByExample.Spaces.ClosureComplementOriginal
 public import TopologyByExample.Spaces.CompactHausdorffBatch2Spaces
 public import TopologyByExample.Spaces.CompactHausdorffBatch8QuickWins
@@ -50,10 +54,13 @@ import TopologyByExample.Theorems.CocountableTopology
 import TopologyByExample.Theorems.CofiniteTopology
 import TopologyByExample.Theorems.CoherentOpenUnion
 import TopologyByExample.Theorems.CollectionwiseNormal
+import TopologyByExample.Theorems.CompactAbelian.ProductChars
 import TopologyByExample.Theorems.CompactHausdorffExamples
 public import TopologyByExample.Theorems.CompactHausdorffProperties
 import TopologyByExample.Theorems.CompactPathlessCone
 import TopologyByExample.Theorems.CompactnessVariants
+import TopologyByExample.Theorems.CompletelyNormalCoherent
+import TopologyByExample.Theorems.ConeIntegers
 import TopologyByExample.Theorems.Connectedness
 import TopologyByExample.Theorems.ConnectednessExtremes
 import TopologyByExample.Theorems.ConvexLocalArcs
@@ -72,6 +79,7 @@ import TopologyByExample.Theorems.DowkerAlephTwo.Ordinals
 import TopologyByExample.Theorems.DowkerAlephTwo.Topology
 import TopologyByExample.Theorems.Effros
 import TopologyByExample.Theorems.ExcludedPointTopologies
+import TopologyByExample.Theorems.ExtremallyDisconnectedOrder
 import TopologyByExample.Theorems.FilterAttachment
 public import TopologyByExample.Theorems.FortSpaces
 import TopologyByExample.Theorems.FortissimoSpaces
@@ -101,11 +109,15 @@ import TopologyByExample.Theorems.Morita.ChibaPrzymusinskiRudin.BingSpace
 import TopologyByExample.Theorems.Morita.MichaelType
 import TopologyByExample.Theorems.OnePointWithTop
 import TopologyByExample.Theorems.OpenNatExtension
+import TopologyByExample.Theorems.OrderCountablyMetacompact
 import TopologyByExample.Theorems.PSpaces
 import TopologyByExample.Theorems.PSpacesPermanence
 import TopologyByExample.Theorems.Paracompactness
 import TopologyByExample.Theorems.PointGames
 import TopologyByExample.Theorems.PolishBiconnectedDispersion
+import TopologyByExample.Theorems.PolishBiconnectedVL.JumpStrip
+import TopologyByExample.Theorems.PolishBiconnectedVL.MarkedPoints
+import TopologyByExample.Theorems.PolishBiconnectedVL.Suspension
 import TopologyByExample.Theorems.PolishSpacesBrouwerDim
 import TopologyByExample.Theorems.PolishSpacesExamples
 import TopologyByExample.Theorems.PolishSpacesProperties
@@ -115,6 +127,7 @@ import TopologyByExample.Theorems.PrueferPart01
 import TopologyByExample.Theorems.RayExtensions
 import TopologyByExample.Theorems.Realcompact
 import TopologyByExample.Theorems.RearrangementNumber.Riemann
+import TopologyByExample.Theorems.RegularOpenAlgebra
 import TopologyByExample.Theorems.Separation
 import TopologyByExample.Theorems.SeparationQuotient
 import TopologyByExample.Theorems.SeparationVariants
@@ -124,6 +137,7 @@ import TopologyByExample.Theorems.SigmaDiscreteBase
 import TopologyByExample.Theorems.SigmaLocallyFiniteBase
 import TopologyByExample.Theorems.SingularHomologyMayerVietoris
 import TopologyByExample.Theorems.SlitCompletion
+import TopologyByExample.Theorems.SmallCardinalityLargeWeight
 import TopologyByExample.Theorems.SmallClasses
 import TopologyByExample.Theorems.StationaryGraphTail
 import TopologyByExample.Theorems.StationaryGraphTopology
@@ -719,10 +733,19 @@ private theorem fact62JPNCBVRHQM : ¬(ZeroDimensionalSpace unitInterval) :=
   propLogicCEAWPNL42FWE _ _ _ factRUTNTL5GGJM3 factE2CNKZ7YCZ4Q (fun _ _ ↦ «conditional_rule.zero-dimensional-t0-implies-totally-separated» (X := (unitInterval)))
 private theorem factSMTSV6VQK7TM : ¬(ZeroDimensionalSpace (spROBJVJRRFLPH)) :=
   propLogicZ3UQKDYSAYKN _ _ fact62JPNCBVRHQM («conditional_rule.sum-zero-dimensional» (X := (unitInterval)) (Y := (unitInterval)))
-private theorem factSS6P6ERTSIAR : T2Space unitInterval :=
-  propLogic2ONNXVYZFURY _ _ factPWAVRZOKONXE (fun _ ↦ «conditional_rule.metrizable-implies-t2» (X := (unitInterval)))
-private theorem factXW3OOPFCRJAX : ¬(ExtremallyDisconnected unitInterval) :=
-  propLogicPO62FX7M2V75 _ _ _ factSS6P6ERTSIAR factE2CNKZ7YCZ4Q (fun _ _ ↦ «conditional_rule.extremally-disconnected-t2-implies-totally-separated» (X := (unitInterval)))
+set_option maxHeartbeats 0 in
+-- The generated table or proof scales with the selected finite theory and witness inventory.
+private theorem factXW3OOPFCRJAX : ¬(ExtremallyDisconnected unitInterval) := by
+  have h462 : (∃ o : LinearOrder unitInterval, @OrderTopology unitInterval _ o.toPreorder) → (ExtremallyDisconnected unitInterval) → (DiscreteTopology unitInterval) := by
+    clear * -
+    let X : Type _ := unitInterval
+    intro h1 h2
+    let : ExtremallyDisconnected unitInterval := h2
+    first
+    | exact («conditional_rule.linearly-orderable-extremally-disconnected-implies-discrete» (X := X) (h1 := h1) : DiscreteTopology unitInterval)
+    | exact («conditional_rule.linearly-orderable-extremally-disconnected-implies-discrete» (X := X) (h1 := ⟨inferInstance, h1.choose_spec⟩) : DiscreteTopology unitInterval)
+  have h461 : ¬(ExtremallyDisconnected unitInterval) := propLogic7P4VMALEVM6E (DiscreteTopology unitInterval) (ExtremallyDisconnected unitInterval) (∃ o : LinearOrder unitInterval, @OrderTopology unitInterval _ o.toPreorder) fact3J46DJHMDNEY fact2ITWKRYHGREN h462
+  exact h461
 private theorem factOKRYXPSDCC36 : ¬(ExtremallyDisconnected (spROBJVJRRFLPH)) :=
   propLogicZ3UQKDYSAYKN _ _ factXW3OOPFCRJAX («conditional_rule.sum-extremally-disconnected» (X := (unitInterval)) (Y := (unitInterval)))
 private theorem factPCGTQ5B7U2IJ : RegularSpace unitInterval :=
@@ -732,7 +755,7 @@ private theorem factZIWMFJ6BCU2E : WeaklyLocallyCompactSpace unitInterval :=
 private theorem factBNPGHMNFRXOD : CompletelyRegularSpace unitInterval :=
   propLogicNA4FZDH3CX7X _ _ _ factPCGTQ5B7U2IJ factZIWMFJ6BCU2E (fun _ _ ↦ «conditional_rule.regular-weakly-locally-compact-implies-completely-regular» (X := (unitInterval)))
 private theorem fact7PPZYF5KTVV3 : ¬(TopologyByExample.FSpace unitInterval) :=
-  propLogicXQ3FXTAH5SJH _ _ _ _ factBNPGHMNFRXOD factSS6P6ERTSIAR factZLVWTKGY52HJ (fun _ _ _ ↦ «conditional_rule.f-space-completely-regular-t2-implies-not-has-nontrivial-convergent-sequence» (X := (unitInterval)))
+  propLogicHCJW77YT22FH _ _ _ _ factBNPGHMNFRXOD factSPL5QBGFTYGE factXW3OOPFCRJAX (fun _ _ h3 ↦ «conditional_rule.completely-regular-f-space-ccc-implies-extremally-disconnected» (X := (unitInterval)) (h3 := h3))
 private theorem fact6XIIH3CZUBZ5 : ¬(TopologyByExample.FSpace (spROBJVJRRFLPH)) :=
   propLogicZ3UQKDYSAYKN _ _ fact7PPZYF5KTVV3 («conditional_rule.sum-f-space» (X := (unitInterval)) (Y := (unitInterval)))
 set_option maxHeartbeats 0 in
@@ -742,13 +765,13 @@ private theorem factTSDVCMEN3FYK : ∃ o : LinearOrder (spROBJVJRRFLPH), @OrderT
   | infer_instance
   | exact ⟨inferInstance, inferInstance⟩
   |
-    have h477 : (((CompactSpace unitInterval) → (CompactSpace unitInterval) → (∃ o : LinearOrder unitInterval, @OrderTopology unitInterval _ o.toPreorder) → (∃ o : LinearOrder unitInterval, @OrderTopology unitInterval _ o.toPreorder) → (∃ o : LinearOrder (spROBJVJRRFLPH), @OrderTopology (spROBJVJRRFLPH) _ o.toPreorder)) ∧ ((CompactSpace unitInterval) → (CompactSpace unitInterval) → (∃ o : LinearOrder (spROBJVJRRFLPH), @OrderTopology (spROBJVJRRFLPH) _ o.toPreorder) → (∃ o : LinearOrder unitInterval, @OrderTopology unitInterval _ o.toPreorder)) ∧ ((CompactSpace unitInterval) → (CompactSpace unitInterval) → (∃ o : LinearOrder (spROBJVJRRFLPH), @OrderTopology (spROBJVJRRFLPH) _ o.toPreorder) → (∃ o : LinearOrder unitInterval, @OrderTopology unitInterval _ o.toPreorder))) := by
+    have h475 : (((CompactSpace unitInterval) → (CompactSpace unitInterval) → (∃ o : LinearOrder unitInterval, @OrderTopology unitInterval _ o.toPreorder) → (∃ o : LinearOrder unitInterval, @OrderTopology unitInterval _ o.toPreorder) → (∃ o : LinearOrder (spROBJVJRRFLPH), @OrderTopology (spROBJVJRRFLPH) _ o.toPreorder)) ∧ ((CompactSpace unitInterval) → (CompactSpace unitInterval) → (∃ o : LinearOrder (spROBJVJRRFLPH), @OrderTopology (spROBJVJRRFLPH) _ o.toPreorder) → (∃ o : LinearOrder unitInterval, @OrderTopology unitInterval _ o.toPreorder)) ∧ ((CompactSpace unitInterval) → (CompactSpace unitInterval) → (∃ o : LinearOrder (spROBJVJRRFLPH), @OrderTopology (spROBJVJRRFLPH) _ o.toPreorder) → (∃ o : LinearOrder unitInterval, @OrderTopology unitInterval _ o.toPreorder))) := by
       clear * -
       let X : Type _ := unitInterval
       let Y : Type _ := unitInterval
       exact («conditional_rule.sum-linearly-orderable-compact» (X := X) (Y := Y) : ((CompactSpace unitInterval) → (CompactSpace unitInterval) → (∃ o : LinearOrder unitInterval, @OrderTopology unitInterval _ o.toPreorder) → (∃ o : LinearOrder unitInterval, @OrderTopology unitInterval _ o.toPreorder) → (∃ o : LinearOrder (spROBJVJRRFLPH), @OrderTopology (spROBJVJRRFLPH) _ o.toPreorder)) ∧ ((CompactSpace unitInterval) → (CompactSpace unitInterval) → (∃ o : LinearOrder (spROBJVJRRFLPH), @OrderTopology (spROBJVJRRFLPH) _ o.toPreorder) → (∃ o : LinearOrder unitInterval, @OrderTopology unitInterval _ o.toPreorder)) ∧ ((CompactSpace unitInterval) → (CompactSpace unitInterval) → (∃ o : LinearOrder (spROBJVJRRFLPH), @OrderTopology (spROBJVJRRFLPH) _ o.toPreorder) → (∃ o : LinearOrder unitInterval, @OrderTopology unitInterval _ o.toPreorder)))
-    have h476 : ∃ o : LinearOrder (spROBJVJRRFLPH), @OrderTopology (spROBJVJRRFLPH) _ o.toPreorder := propLogicGN6HEYSAUIFX (CompactSpace unitInterval) (∃ o : LinearOrder unitInterval, @OrderTopology unitInterval _ o.toPreorder) (∃ o : LinearOrder (spROBJVJRRFLPH), @OrderTopology (spROBJVJRRFLPH) _ o.toPreorder) fact4WUNBJAIIFDP fact4WUNBJAIIFDP fact3J46DJHMDNEY fact3J46DJHMDNEY h477
-    exact h476
+    have h474 : ∃ o : LinearOrder (spROBJVJRRFLPH), @OrderTopology (spROBJVJRRFLPH) _ o.toPreorder := propLogicGN6HEYSAUIFX (CompactSpace unitInterval) (∃ o : LinearOrder unitInterval, @OrderTopology unitInterval _ o.toPreorder) (∃ o : LinearOrder (spROBJVJRRFLPH), @OrderTopology (spROBJVJRRFLPH) _ o.toPreorder) fact4WUNBJAIIFDP fact4WUNBJAIIFDP fact3J46DJHMDNEY fact3J46DJHMDNEY h475
+    exact h474
 private theorem fact7R4GO6A2U2NP : TopologyByExample.DyadicSpace unitInterval :=
   propLogicB6XQEAJICZUX _ _ _ fact4WUNBJAIIFDP factPWAVRZOKONXE (fun _ _ ↦ «conditional_rule.compact-metrizable-implies-dyadic» (X := (unitInterval)))
 private theorem factBCA2VTA4ZR4Y : TopologyByExample.DyadicSpace (spROBJVJRRFLPH) :=
@@ -764,14 +787,16 @@ private theorem factCOLUCXBW25M6 : TopologyByExample.CorsonCompactSpace (spROBJV
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
 private theorem conditionVFLEODVY2N7W : Nonempty unitInterval := by
-  have h491 : Nonempty unitInterval := inferInstance
-  exact h491
+  have h489 : Nonempty unitInterval := inferInstance
+  exact h489
 private theorem factANAKCQ2QTE2Y : ¬(PreconnectedSpace (spROBJVJRRFLPH)) :=
-  have _h492 : Nonempty unitInterval := conditionVFLEODVY2N7W
-  have _h493 : Nonempty unitInterval := conditionVFLEODVY2N7W
+  have _h490 : Nonempty unitInterval := conditionVFLEODVY2N7W
+  have _h491 : Nonempty unitInterval := conditionVFLEODVY2N7W
   propLogicR6E4PL2BOPDS _ («conditional_rule.sum-not-connected» (X := (unitInterval)) (Y := (unitInterval)))
 private theorem factTXJCZ2WMHPEY : CompactSpace (spROBJVJRRFLPH) :=
   propLogicY4TS5ZRCONYK _ _ fact4WUNBJAIIFDP fact4WUNBJAIIFDP («conditional_rule.sum-compact» (X := (unitInterval)) (Y := (unitInterval)))
+private theorem factSS6P6ERTSIAR : T2Space unitInterval :=
+  propLogic2ONNXVYZFURY _ _ factPWAVRZOKONXE (fun _ ↦ «conditional_rule.metrizable-implies-t2» (X := (unitInterval)))
 private theorem factWMTPECIN65CA : T2Space (spROBJVJRRFLPH) :=
   propLogicY4TS5ZRCONYK _ _ factSS6P6ERTSIAR factSS6P6ERTSIAR («conditional_rule.sum-t2» (X := (unitInterval)) (Y := (unitInterval)))
 private theorem factHJHOXXDISLR4 : ¬(FirstCountableTopology TopologyByExample.HellyModDoubleArrow.Space) := TopologyByExample.HellyModDoubleArrow.not_firstCountableTopology

@@ -1,0 +1,14 @@
+problem_id: TBE-OP-10328
+resolution: disproved
+date: "2026-12-14"
+contributor: Evgenii Pavlov
+github: ep599
+agent: Codex
+model: GPT-6
+lean_declaration: TopologyByExample.OpenProblems.Solutions.CompactRefinements.op10328
+points: 10
+notes: >-
+  Use a locally finite open refinement by sets contained in
+  compact sets. Only finitely many members meet a given compact
+  set, and they cover its closure. This gives compact closures
+  without a separation assumption.
