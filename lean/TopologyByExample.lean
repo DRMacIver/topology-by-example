@@ -2377,6 +2377,7 @@ public import TopologyByExample.Theorems.TightnessNetworkBounds
 public import TopologyByExample.Theorems.TodorcevicPart01
 public import TopologyByExample.Theorems.TodorcevicPart02
 public import TopologyByExample.Theorems.TopologicalGroupDefinitions
+public import TopologyByExample.Theorems.TorontoBeta
 public import TopologyByExample.Theorems.TorontoPairs
 public import TopologyByExample.Theorems.TorontoTraces
 public import TopologyByExample.Theorems.TorsionOrbits

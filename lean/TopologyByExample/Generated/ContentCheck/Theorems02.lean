@@ -483,6 +483,7 @@ public import TopologyByExample.Theorems.T1BiconnectedTPD
 public import TopologyByExample.Theorems.TelgarskyMenger
 public import TopologyByExample.Theorems.TightP
 public import TopologyByExample.Theorems.TightnessNetworkBounds
+public import TopologyByExample.Theorems.TorontoBeta
 public import TopologyByExample.Theorems.TorontoPairs
 public import TopologyByExample.Theorems.TorontoTraces
 public import TopologyByExample.Theorems.TotallySeparatedInversion
@@ -2629,6 +2630,12 @@ assert_standard_axioms TopologyByExample.SelectionPrinciples.IsGammaCover.isOmeg
 example (a1 : TopologyByExample.Cardinals.GCH.{u}) (X : Type u) [TopologicalSpace X] [TopologyByExample.TorontoSpace X] :
     TopologyByExample.StronglyZeroDimensionalSpace X :=
     TopologyByExample.TorontoTraces.strong a1
+-- gch-toronto-no-closed-beta-nat: Under GCH, Toronto spaces contain no closed copy of βℕ
+noncomputable example := @TopologyByExample.TorontoBeta.no_closed
+assert_standard_axioms TopologyByExample.TorontoBeta.no_closed
+-- gch-toronto-small-traces: Under GCH, few closure labels occur over small subsets of a Toronto space
+noncomputable example := @TopologyByExample.TorontoBeta.few
+assert_standard_axioms TopologyByExample.TorontoBeta.few
 -- gdelta-diagonal-k2-space-implies-sequential: Compactly generated spaces with a $G_\delta$-diagonal are sequential
 example (X : Type u) [TopologicalSpace X] (h1 : IsGδ (Set.diagonal X)) [CompactlyGeneratedSpace X] :
     SequentialSpace X :=
@@ -5405,6 +5412,12 @@ example (X : Type u) [TopologicalSpace X] (h1 : TopologyByExample.LocalModels.Ma
 example (X : Type u) [TopologicalSpace X] (h1 : TopologyByExample.LocalModels.Manifold true X) [TotallyDisconnectedSpace X] :
     Countable X :=
     Classical.byContradiction (fun hn ↦ @TopologyByExample.ForbiddenTriples.m1_1 _ _ h1 inferInstance hn)
+-- toronto-closed-beta-nat: From a copy of βℕ to a closed copy in a Toronto space
+noncomputable example := @TopologyByExample.TorontoBeta.closed_copy
+assert_standard_axioms TopologyByExample.TorontoBeta.closed_copy
+-- toronto-small-closed: Proper closed subsets of Toronto spaces without isolated points
+noncomputable example := @TopologyByExample.TorontoBeta.small_closed
+assert_standard_axioms TopologyByExample.TorontoBeta.small_closed
 -- torsion-free-homology-for-path-components: Torsion-free homology passes to unions of path components
 noncomputable example := @TopologyByExample.ComponentInclusion.torsionFree_of_components
 assert_standard_axioms TopologyByExample.ComponentInclusion.torsionFree_of_components

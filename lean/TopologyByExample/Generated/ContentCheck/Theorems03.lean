@@ -425,6 +425,7 @@ public import TopologyByExample.Theorems.SumOpenPathComponents
 public import TopologyByExample.Theorems.SuslinTreeCompletion
 public import TopologyByExample.Theorems.T0BiconnectedNoDispersionObstructions
 public import TopologyByExample.Theorems.TightnessNetworkBounds
+public import TopologyByExample.Theorems.TorontoBeta
 public import TopologyByExample.Theorems.TorontoTraces
 public import TopologyByExample.Theorems.TotallyPathDisconnectedHomotopy
 public import TopologyByExample.Theorems.Towers
@@ -2413,6 +2414,9 @@ example (X : Type u) [TopologicalSpace X] [TopologyByExample.FullyT4Space X] [To
 example (X : Type u) [TopologicalSpace X] [TopologyByExample.FunctionallyHausdorffSpace X] [TopologyByExample.FSpace X] :
     TopologyByExample.SequentiallyDiscreteSpace X :=
     Classical.byContradiction (fun hn ↦ @TopologyByExample.ForbiddenTriples.f1_1 _ _ inferInstance inferInstance hn)
+-- gch-toronto-pairs: Pairs of points with equal closure labels in a Toronto space
+noncomputable example := @TopologyByExample.TorontoBeta.pairs
+assert_standard_axioms TopologyByExample.TorontoBeta.pairs
 -- gch-toronto-uniform-traces: Under GCH, nonisolated points have the same closure traces
 noncomputable example := @TopologyByExample.TorontoTraces.uniform_gch
 assert_standard_axioms TopologyByExample.TorontoTraces.uniform_gch

@@ -514,6 +514,7 @@ public import TopologyByExample.Theorems.SumKSpaceReflections
 public import TopologyByExample.Theorems.TailHomeoFixed
 public import TopologyByExample.Theorems.TightP
 public import TopologyByExample.Theorems.TodorcevicPart02
+public import TopologyByExample.Theorems.TorontoBeta
 public import TopologyByExample.Theorems.TorontoTraces
 public import TopologyByExample.Theorems.TorsionLocalOrbits
 public import TopologyByExample.Theorems.TorsionOrbits
@@ -2433,6 +2434,10 @@ example (X : Type u) [TopologicalSpace X] [TopologyByExample.FunctionallyHausdor
 example (a1 : TopologyByExample.Cardinals.GCH.{u}) (X : Type u) [TopologicalSpace X] [TopologyByExample.TorontoSpace X] :
     TopologyByExample.CozeroComplementedSpace X :=
     TopologyByExample.TorontoTraces.cozero a1
+-- gch-toronto-implies-not-contains-beta-nat: Under GCH, Toronto spaces contain no copy of βℕ
+example (a1 : TopologyByExample.Cardinals.GCH.{u}) (X : Type u) [TopologicalSpace X] [TopologyByExample.TorontoSpace X] :
+    ¬(TopologyByExample.ContainsBetaNat X) :=
+    TopologyByExample.TorontoBeta.no_beta a1
 -- gdelta-diagonal-implies-gdelta-points: A $G_\delta$-diagonal gives $G_\delta$ points
 example (X : Type u) [TopologicalSpace X] (h1 : IsGδ (Set.diagonal X)) :
     ∀ x : X, IsGδ ({x} : Set X) :=
@@ -2749,6 +2754,10 @@ assert_standard_axioms exists_seq_infinite_isOpen_pairwise_disjoint
 example (X : Type u) [TopologicalSpace X] (h1 : ¬(Finite X)) :
     4 ≤ Cardinal.mk X :=
     TopologyByExample.SmallCardinalities.four_of_not_finite h1
+-- infinite-toronto-isolated-implies-scattered: Infinite Toronto spaces with an isolated point are scattered
+example (X : Type u) [TopologicalSpace X] (h1 : ¬(Finite X)) [TopologyByExample.TorontoSpace X] [TopologyByExample.HasIsolatedPoint X] :
+    TopologyByExample.ScatteredSpace X :=
+    by have : Infinite X := not_finite_iff_infinite.mp h1; exact TopologyByExample.TorontoBeta.scattered
 -- interval-fan-fixed-point-property: Fixed points on interval fans over totally path disconnected spaces
 example (X : Type u) [TopologicalSpace X] :
     ((TopologyByExample.TotallyPathDisconnectedSpace X) → (TopologyByExample.FixedPointProperty (TopologyByExample.IntervalFan X))) :=
