@@ -1,0 +1,18 @@
+problem_id: TBE-OP-0145
+resolution: literature_resolution
+side: consistent_not
+date: '2026-12-15'
+contributor: David R. MacIver
+github: DRMacIver
+agent: Codex
+model: GPT-6
+lean_declaration: TopologyByExample.OpenProblems.Solutions.TbeOp0145.not_menger_productive
+forcing_declaration: TopologyByExample.Forcing.chIndependentOfZFC
+points: 90
+notes: >-
+  Under CH the special Luzin set of integer sequences is Rothberger and its
+  square fails Menger by the full sumset argument. Embedding the sequences
+  into the real line gives two equal Menger factors. This proves one side
+  for the underlying productivity statement. Zdomskyy, Products of Menger
+  spaces in the Miller model, Theorem 1.1, answers the printed consistency
+  question affirmatively. The Miller model direction is outside this proof.

@@ -1,0 +1,222 @@
+# Round 1: checked results
+
+Every entry passed an independent check (see `results/*.check.md`). Informal proofs only; nothing is in Lean or `content/`.
+
+
+## Provisional theorems (forbidden combinations) (54)
+
+- Every Čech complete hemicompact space is weakly locally compact (hence locally compact, locally relatively compact, core-compact and σ-locally compact), via point-countable type.
+  - combination: cech-complete, hemicompact, not weakly-locally-compact (impossible; `A-cech-hemicompact.md`)
+- Every hemicompact W-space is weakly locally compact (no separation axiom needed); generalises the first countable case.
+  - combination: hemicompact, w-space, not weakly-locally-compact (impossible; `A-cech-hemicompact.md`)
+- Every regular k_{ω,1}-space is hemicompact (pass to the Kolmogorov quotient).
+  - combination: not hemicompact, k-omega-1-space, regular (impossible; `A-cech-hemicompact.md`)
+- Every k_{ω,3}-space is Hausdorff (indeed normal).
+  - combination: k-omega-3-space, not t2 (impossible; `A-cech-hemicompact.md`)
+- Every sequential Hausdorff space is strongly KC.
+  - combination: sequential, not strongly-kc, t2 (impossible; `A-cech-hemicompact.md`)
+- Every proximal T0 space is strongly KC (Hausdorff and Fréchet–Urysohn).
+  - combination: proximal, not strongly-kc, t0 (impossible; `A-cech-hemicompact.md`)
+- A Lindelöf core-compact space is σ-relatively compact (each point has V ≪ X; take a countable subcover); so menger + core-compact + not σ-rel-compact / not Markov Menger is impossible.
+  - combination: core-compact, lindelof, not sigma-relatively-compact (impossible; `E-menger.md`)
+- A regular strategically Menger space in which closed sets are G_δ is σ-compact (Telgársky / Banakh–Zdomskyy / Aurichi–Dias argument).
+  - combination: gdelta-space, regular, not sigma-compact, strategically-menger (impossible; `E-menger.md`)
+- A strategically Rothberger space with G_δ points is countable (Galvin).
+  - combination: not countable, gdelta-points, strategically-rothberger (impossible; `E-menger.md`)
+- In a regular space bounded sets have compact closure, so σ-relatively compact regular spaces are σ-compact.
+  - combination: regular, not sigma-compact, sigma-relatively-compact (impossible; `E-menger.md`)
+- A quasi-sober core-compact space is locally compact (Kolmogorov quotient + Hofmann–Lawson for sober spaces).
+  - combination: core-compact, not locally-compact, quasi-sober (impossible; `B-core-compact.md`)
+- Quasi-sober core-compact spaces are locally compact, hence weakly locally compact.
+  - combination: core-compact, quasi-sober, not weakly-locally-compact (impossible; `B-core-compact.md`)
+- A quasi-sober locally compact space is Baire (its Kolmogorov quotient is sober, hence well-filtered, and locally compact).
+  - combination: not baire, locally-compact, quasi-sober (impossible; `B-core-compact.md`)
+- A quasi-sober core-compact space is locally compact, hence Baire.
+  - combination: not baire, core-compact, quasi-sober (impossible; `B-core-compact.md`)
+- A space with a basis of compact open sets is locally compact; quasi-sober locally compact spaces are Baire.
+  - combination: not baire, compact-open-basis, quasi-sober (impossible; `B-core-compact.md`)
+- Chaber: countably compact + G_delta-diagonal implies compact, so Hausdorff + G_delta-diagonal implies strongly KC; each listed third (with T1 from the diagonal) implies T2
+  - combination: gdelta-diagonal, not strongly-kc, t2 (impossible; `G-lpc-gdelta.md`)
+- A k2-space with a G_delta-diagonal is sequential (maps from compact Hausdorff spaces factor through compact metric spaces); covers k3 and CGWH and countable tightness
+  - combination: gdelta-diagonal, k2-space, not sequential (impossible; `G-lpc-gdelta.md`)
+- Countable spread makes every locally finite family of nonempty sets countable, so a sigma-locally finite network is a countable network
+  - combination: countable-spread, not hereditarily-separable, sigma-locally-finite-network (impossible; `G-lpc-gdelta.md`)
+- A locally countable space of countable spread is hereditarily separable (uncountable left-separated subspace yields uncountable discrete one)
+  - combination: countable-spread, not hereditarily-separable, locally-countable (impossible; `G-lpc-gdelta.md`)
+- ccc + every open subspace paracompact implies countable spread (locally finite open families in ccc spaces are countable)
+  - combination: countable-chain-condition, not countable-spread, hereditarily-paracompact (impossible; `G-lpc-gdelta.md`)
+- Every C-space is the topological sum of its order components, so every cozero set is clopen: C-spaces are F-spaces.
+  - combination: c-space, not f-space (impossible; `F-compact-open-basis.md`)
+- In a C-space every cozero set is clopen, so C-spaces are basically disconnected.
+  - combination: not basically-disconnected, c-space (impossible; `F-compact-open-basis.md`)
+- In a C-space every cozero set is clopen, hence a zero set, so C-spaces are F-spaces in the zero-set sense.
+  - combination: c-space, not zero-set-f-space (impossible; `F-compact-open-basis.md`)
+- A Scott-topologised space is the sum of its order components, so every cozero set is clopen and the space is an F-space.
+  - combination: not f-space, scott (impossible; `F-compact-open-basis.md`)
+- Scott-topologised spaces are basically disconnected (cozero sets are clopen).
+  - combination: not basically-disconnected, scott (impossible; `F-compact-open-basis.md`)
+- The components of a C-space are its order components, which are open.
+  - combination: c-space, not open-components (impossible; `F-compact-open-basis.md`)
+- The components of a Scott-topologised space are its order components, which are open.
+  - combination: not open-components, scott (impossible; `F-compact-open-basis.md`)
+- Components of a C-space are clopen, so quasicomponents equal components.
+  - combination: c-space, not connected-quasicomponents (impossible; `F-compact-open-basis.md`)
+- In a C-space the connected sets up(y) form neighbourhood bases, so C-spaces are locally connected.
+  - combination: c-space, not locally-connected (impossible; `F-compact-open-basis.md`)
+- Quasi-sober spaces are well-filtered (pass to the T0 quotient, which is sober).
+  - combination: quasi-sober, not well-filtered (impossible; `F-compact-open-basis.md`)
+- A k2-Hausdorff space in which every point has a compact Hausdorff neighbourhood is Hausdorff; so cob + k2H + locally Hausdorff implies T2 and zero-dimensional.
+  - combination: compact-open-basis, k2-hausdorff, locally-hausdorff, not t2 (impossible; `F-compact-open-basis.md`)
+- Every T1 (indeed R0) fully T4 space is Dieudonné complete (the open-cover uniformity is compatible and complete).
+  - combination: not dieudonne-complete, fully-t4, t1 (impossible; `C-dieudonne-realcompact.md`)
+- Paracompact Hausdorff spaces are Dieudonné complete (via normal paracompact => fully T4, then Theorem A); covers metrizable, strongly paracompact + T2-type, regular + sigma-locally-finite base.
+  - combination: not dieudonne-complete, paracompact, t2 (impossible; `C-dieudonne-realcompact.md`)
+- Semimetrizable spaces are semi-stratifiable, hence every open cover has a sigma-discrete closed refinement, hence subparacompact.
+  - combination: semimetrizable, not subparacompact (impossible; `C-dieudonne-realcompact.md`)
+- Collectionwise normal semimetrizable spaces are paracompact Hausdorff (sigma-discrete closed refinement expanded by CWN, then Michael), hence Dieudonné complete.
+  - combination: collectionwise-normal, not paracompact, semimetrizable (impossible; `C-dieudonne-realcompact.md`)
+- Hereditarily realcompact spaces are strongly KC: countably compact subspaces are compact, and the space is Hausdorff.
+  - combination: hereditarily-realcompact, not strongly-kc (impossible; `C-dieudonne-realcompact.md`)
+- Completely regular basically disconnected spaces are zero-dimensional.
+  - combination: basically-disconnected, completely-regular, not zero-dimensional (impossible; `C-dieudonne-realcompact.md`)
+- Completely regular T0 basically disconnected spaces are zero-dimensional T1, hence totally disconnected (and punctiform).
+  - combination: basically-disconnected, completely-regular, t0, not totally-disconnected (impossible; `C-dieudonne-realcompact.md`)
+- Completely regular T0 basically disconnected spaces are punctiform.
+  - combination: basically-disconnected, completely-regular, not punctiform, t0 (impossible; `C-dieudonne-realcompact.md`)
+- Semimetrizable normal spaces are perfectly normal (semimetrizable spaces are semi-stratifiable, so closed sets are G-delta).
+  - combination: normal, not perfectly-normal, semimetrizable (impossible; `D-generalized-metric.md`)
+- Collectionwise normal semimetrizable spaces are paracompact (semi-stratifiable implies subparacompact; CWN + subparacompact + T1 implies paracompact).
+  - combination: collectionwise-normal, not paracompact, semimetrizable (impossible; `D-generalized-metric.md`)
+- Hereditarily collectionwise normal semimetrizable spaces are hereditarily paracompact.
+  - combination: hereditarily-collectionwise-normal, not hereditarily-paracompact, semimetrizable (impossible; `D-generalized-metric.md`)
+- Hausdorff symmetrizable Frechet-Urysohn spaces are semimetrizable.
+  - combination: frechet-urysohn, not semimetrizable, symmetrizable, t2 (impossible; `D-generalized-metric.md`)
+- Separable subspaces of topological W-groups are pseudometrizable (countable W-spaces are first countable; closure of a first countable subgroup is first countable).
+  - combination: embeds-in-w-group, not pseudometrizable, separable (impossible; `D-generalized-metric.md`)
+- Countable W-spaces are first countable.
+  - combination: countable, not first-countable, w-space (impossible; `D-generalized-metric.md`)
+- A well-based space with G-delta points is first countable.
+  - combination: not first-countable, gdelta-points, well-based (impossible; `D-generalized-metric.md`)
+- Rationally acyclic (and acyclic) spaces are path connected; with the recorded path-connected => sigma-connected and => open path components this kills rationally-acyclic + not-sigma-connected and + not-open-path-components.
+  - combination: not path-connected, rationally-acyclic (impossible; `H-homotopy.md`)
+- Finitely generated H_0 gives finitely many path components, hence finitely many (clopen) components: open components.
+  - combination: finitely-generated-homology, not open-components (impossible; `H-homotopy.md`)
+- Finitely many components are clopen, so quasicomponents equal components.
+  - combination: not connected-quasicomponents, finitely-generated-homology (impossible; `H-homotopy.md`)
+- A connected basically disconnected space is strongly connected (hence pseudocompact).
+  - combination: basically-disconnected, connected, not strongly-connected (impossible; `H-homotopy.md`)
+- In an F-space every real function is constant on path components; so a path-connected F-space is strongly connected (hence pseudocompact).
+  - combination: f-space, path-connected, not strongly-connected (impossible; `H-homotopy.md`)
+- A k2-Hausdorff space with a nonconstant path contains a continuous injective image of a nondegenerate Peano continuum, so has at least c points.
+  - combination: cardinality-less-than-c, k2-hausdorff, not totally-path-disconnected (impossible; `H-homotopy.md`)
+- In a US space the coincidence relation of a path is closed, so a nonconstant path forces at least c points.
+  - combination: cardinality-less-than-c, not totally-path-disconnected, unique-sequential-limits (impossible; `H-homotopy.md`)
+- In a weak Hausdorff space path images are compact Hausdorff, so a nonconstant path forces at least c points.
+  - combination: cardinality-less-than-c, not totally-path-disconnected, weak-hausdorff (impossible; `H-homotopy.md`)
+
+## Excluded: open or independent (25)
+
+- Impossible for T1 (or regular) spaces; a non-T1 ultraconnected example would settle this and the pseudonormal, collectionwise-normal and dimension variants.
+  - combination: core-compact, normal, not weakly-locally-compact (open; `B-core-compact.md`)
+- Impossible for hyperconnected T1 spaces; general case unresolved.
+  - combination: core-compact, hereditarily-paracompact, not weakly-locally-compact (open; `B-core-compact.md`)
+- Impossible for first countable spaces (first countable + unique sequential limits implies Hausdorff); general case unresolved.
+  - combination: not cgwh, core-compact, k2-hausdorff (open; `B-core-compact.md`)
+- Impossible for first countable spaces; locally compact KC spaces are Hausdorff, but k2-Hausdorff spaces need not be KC.
+  - combination: not cgwh, k2-hausdorff, locally-compact (open; `B-core-compact.md`)
+- Impossible for first countable spaces; general case unresolved.
+  - combination: k2-hausdorff, locally-compact, not strongly-choquet (open; `B-core-compact.md`)
+- Locally compact regular spaces are Baire; semiregular case unresolved.
+  - combination: not baire, locally-compact, semiregular (open; `B-core-compact.md`)
+- Impossible for first countable spaces; a non-first-countable doubled-limit construction is the natural candidate.
+  - combination: not baire, locally-compact, unique-sequential-limits (open; `B-core-compact.md`)
+- Is every k2-Hausdorff space with a basis of compact open sets Hausdorff? (equivalent to every item of line 1)
+  - combination: compact-open-basis, k2-hausdorff, not t2 (open; `F-compact-open-basis.md`)
+- No witness or proof found.
+  - combination: not baire, compact-open-basis, unique-sequential-limits (open; `F-compact-open-basis.md`)
+- No witness or proof found.
+  - combination: compact-open-basis, not locally-relatively-compact, semiregular (open; `F-compact-open-basis.md`)
+- No witness or proof found; most of lines 7 and 9 reduce to whether k2H/US + locally path connected implies T2.
+  - combination: k2-hausdorff, locally-path-connected, not t2 (open; `F-compact-open-basis.md`)
+- No witness or proof found.
+  - combination: k2-hausdorff, not well-filtered (open; `F-compact-open-basis.md`)
+- ZFC proves: a metrizable (equivalently completely metrizable, equivalently discrete) non-realcompact space exists iff a measurable cardinal exists.
+  - combination: metrizable, not realcompact (independent; `C-dieudonne-realcompact.md`)
+- Same as metrizable: equivalent in ZFC to the existence of a measurable cardinal (discrete space of measurable size).
+  - combination: completely-metrizable, not realcompact (independent; `C-dieudonne-realcompact.md`)
+- Unknown whether a pseudonormal (or normal, completely normal, shrinking, WID) semimetrizable space can fail Dieudonné completeness; such an example must be subparacompact and non-CWN.
+  - combination: not dieudonne-complete, pseudonormal, semimetrizable (open; `C-dieudonne-realcompact.md`)
+- Is every normal semimetrizable (normal Moore) space Dieudonné complete? Not settled here.
+  - combination: not dieudonne-complete, normal, semimetrizable (open; `C-dieudonne-realcompact.md`)
+- Impossible for spaces of non-measurable cardinality (completely regular submetrizable such spaces are realcompact); with a measurable cardinal unresolved.
+  - combination: not dieudonne-complete, normal, submetrizable (open; `C-dieudonne-realcompact.md`)
+- Normal spaces with a G-delta diagonal failing Dieudonné completeness: not settled.
+  - combination: not dieudonne-complete, gdelta-diagonal, normal (open; `C-dieudonne-realcompact.md`)
+- Not settled; also open for not-sigma-space, not-gdelta-space, not-hereditarily-paracompact.
+  - combination: monotonically-normal, not perfectly-normal, symmetrizable (open; `D-generalized-metric.md`)
+- Would follow from 'symmetrizable implies subparacompact' (possibly Burke; unverified).
+  - combination: hereditarily-collectionwise-normal, not hereditarily-paracompact, symmetrizable (open; `D-generalized-metric.md`)
+- Not settled; compact and separable cases are metrizable.
+  - combination: not locally-metrizable, proximal, semimetrizable (open; `D-generalized-metric.md`)
+- Not settled.
+  - combination: not embeds-in-w-group, proximal (open; `D-generalized-metric.md`)
+- Expected: a normal space with ind 0 and 2 <= dim < infinity (normal finite-dimensional spaces are WID); no verified reference found
+  - combination: not dim-at-most-one, weakly-infinite-dimensional, zero-dimensional (open; `H-homotopy.md`)
+- ZFC: |X| >= cov(M) (impossible under CH/MA); consistent via a quotient of [0,1] by Stern's partition into aleph_1 closed sets with c > aleph_1
+  - combination: cardinality-less-than-c, t1, not totally-path-disconnected (independent; `H-homotopy.md`)
+- Impossible under cov(M) = c (G_delta points imply T1); ZFC status undetermined
+  - combination: cardinality-less-than-c, gdelta-points, not totally-path-disconnected (open; `H-homotopy.md`)
+
+## Witness spaces (51)
+
+- **Countable wedge of [0, ω_1] at ω_1 (quotient of ω × [0, ω_1] collapsing ω × {ω_1}).** (29 values) — `A-cech-hemicompact.md`
+- **Rationals × two-point indiscrete space.** (18 values) — `A-cech-hemicompact.md`
+- **ZFC Menger non-σ-compact set of reals of size 𝔡 (recorded theorem menger-not-hurewicz-real-example) with Theorem T.** (8 values) — `E-menger.md`
+- **Uniform-height cone C_u(F) over the fortissimo space (ZFC).** (10 values) — `E-menger.md`
+- **Closed extension F⁺ of the fortissimo space (ZFC).** (17 values) — `E-menger.md`
+- **Product of the fortissimo space with the rationals (ZFC).** (8 values) — `E-menger.md`
+- **Fortissimo space on a set of cardinality 2^𝔠 (ZFC); fortissimo-aleph-one under ¬CH, fortissimo-aleph-two under CH.** (7 values) — `E-menger.md`
+- **Sum of ω+1 (countable-successor-ordinal) and the Sierpiński space (ZFC).** (8 values) — `E-menger.md`
+- **The closed extension of the coded cylinder space.** (16 values) — `B-core-compact.md`
+- **The Hofmann–Lawson space: Menger via the lattice isomorphism with the sigma-compact product [0,1] x (0,1)_lower; not sigma-compact by Baire category on the projections plus the recorded diagonal argument.** (12 values) — `B-core-compact.md`
+- **The product of the cofinite naturals and the real line.** (11 values) — `B-core-compact.md`
+- **I2 x Niemytzki plane (product of the indiscrete pair with the Niemytzki plane)** (14 values) — `G-lpc-gdelta.md`
+- **I2 x Arens-Fort space** (10 values) — `G-lpc-gdelta.md`
+- **I2 x beta-N (or beta-N sum indiscrete pair)** (3 values) — `G-lpc-gdelta.md`
+- **beta-N x discrete N** (10 values) — `G-lpc-gdelta.md`
+- **Knaster-Kuratowski fan (recorded): strongly paracompact by Smirnov (Lindelof regular), not ultraparacompact since connected** (7 values) — `G-lpc-gdelta.md`
+- **Sorgenfrey line (recorded): not linearly orderable since a separable LOTS with G_delta-diagonal has a co-countable second-countable subspace** (4 values) — `G-lpc-gdelta.md`
+- **Circle (recorded): not a GO-space since no point disconnects it** (5 values) — `G-lpc-gdelta.md`
+- **The power set of omega_1 with its Scott topology.** (9 values) — `F-compact-open-basis.md`
+- **Cantor set with a cofinite arc of size continuum attached across each dyadic gap (X2).** (14 values) — `F-compact-open-basis.md`
+- **Cofinite naturals times the Cantor set.** (6 values) — `F-compact-open-basis.md`
+- **Disjoint sum of beta N, N and the deleted Tychonoff plank.** (5 values) — `F-compact-open-basis.md`
+- **beta N with a cofinite arc of size continuum attached between every pair of points (X4).** (14 values) — `F-compact-open-basis.md`
+- **double-ultrafilter (beta N with a free ultrafilter doubled).** (7 values) — `F-compact-open-basis.md`
+- **Product of the real line with a cocountable point and the rationals.** (3 values) — `F-compact-open-basis.md`
+- **Disjoint sum of the real line with a cocountable point and an uncountable discrete space.** (3 values) — `F-compact-open-basis.md`
+- **omega-one: monotonically normal, locally metrizable, shrinking (Fodor), not Dieudonné complete (countably compact DC spaces are compact).** (9 values) — `C-dieudonne-realcompact.md`
+- **Niemytzki plane: hereditarily realcompact (subspaces submetrizable, completely regular, size <= c), not meta-Lindelöf (tangent-disc cover), subparacompact.** (8 values) — `C-dieudonne-realcompact.md`
+- **Bing's Example G is shrinking: a normal space whose non-isolated points form a closed discrete set is shrinking.** (3 values) — `C-dieudonne-realcompact.md`
+- **Rationals x indiscrete pair: pseudometrizable (so proximal), not T0 (so not realcompact), meagre in itself, not locally connected.** (8 values) — `C-dieudonne-realcompact.md`
+- **Disjoint sum of a MAD Psi-space and the plane: Moore, not realcompact (closed Psi), not locally orderable (discs).** (4 values) — `C-dieudonne-realcompact.md`
+- **butterfly-space (monotonically normal and semimetrizable; no sigma-locally finite k-network; does not embed in a W-group)** (29 values) — `D-generalized-metric.md`
+- **sorgenfrey-line (monotonically normal; not symmetrizable; does not embed in a W-group)** (9 values) — `D-generalized-metric.md`
+- **michael-line (monotonically normal, not symmetrizable)** (4 values) — `D-generalized-metric.md`
+- **Y = (omega x omega_1) with one point at infinity, the subspace (omega x omega_1) + {(omega,infinity)} of (omega+1) x A(omega_1)** (18 values) — `D-generalized-metric.md`
+- **butterfly space x rationals** (7 values) — `D-generalized-metric.md`
+- **butterfly space x discrete space of cardinality 2^c** (5 values) — `D-generalized-metric.md`
+- **Countable CW wedge of real projective planes** (12 values) — `H-homotopy.md`
+- **Wedge of two copies of the acyclic presentation 2-complex of the binary icosahedral group (punctured Poincare sphere)** (9 values) — `H-homotopy.md`
+- **warsaw-circle: weakly contractible (hence acyclic, aspherical) and no point of the limit segment has a contractible neighbourhood** (9 values) — `H-homotopy.md`
+- **circle (each point has an arc neighbourhood)** (4 values) — `H-homotopy.md`
+- **Disjoint sum real-projective-plane + arens-fort-space** (10 values) — `H-homotopy.md`
+- **McCord's 6-point finite model of the 2-sphere (iterated non-Hausdorff suspension of S^0)** (13 values) — `H-homotopy.md`
+- **closed-topologists-sine-curve (H_0 = Z^2, higher homology zero, limit segment a non-open path component)** (5 values) — `H-homotopy.md`
+- **Disjoint sum of R^n over n >= 1 (orbits separated by invariance of domain)** (2 values) — `H-homotopy.md`
+- **Arrow-point real line: R plus points c^+, c^- with one-sided neighbourhoods; retracts by a homotopy onto R** (9 values) — `H-homotopy.md`
+- **real-line wedge sierpinski-space (open point glued to a point of R)** (7 values) — `H-homotopy.md`
+- **sphere wedge sierpinski-space** (7 values) — `H-homotopy.md`
+- **real-direct-sum wedge sierpinski-space** (6 values) — `H-homotopy.md`
+- **sphere x particular-point-finite** (6 values) — `H-homotopy.md`
+- **Disjoint sum closed-square + carvalho-rodrigues-dowker-p-space** (7 values) — `H-homotopy.md`

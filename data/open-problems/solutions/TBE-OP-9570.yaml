@@ -12,3 +12,4 @@ notes: >-
   of its complement accumulates inside it. Intersecting one open set per
   witness point rules this out. The least open neighbourhood of each point is
   compact.
+points: 10

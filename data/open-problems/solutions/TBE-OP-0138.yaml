@@ -13,3 +13,4 @@ notes: >-
   nonempty finite Hausdorff space has a singleton local π-base at each point. Transfer the existing
   equivalence with CH and the corresponding independence certificate. Claude Opus 5.5 reviewed the
   Lean proof.
+points: 180

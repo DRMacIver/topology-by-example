@@ -14,3 +14,4 @@ notes: >-
   This transfer follows the method of Okunev as presented in Krupski, On the t-equivalence relation,
   §2. The proof uses the neighborhood basis developed for TBE-OP-3534. Claude Opus 5.5 reviewed the
   Lean proof.
+points: 60

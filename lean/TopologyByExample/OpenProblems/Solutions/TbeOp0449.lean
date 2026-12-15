@@ -36,7 +36,7 @@ open Set Function Topology TopologicalSpace Filter
 namespace TopologyByExample.OpenProblems.Solutions.TbeOp0449
 
 
-open Sky TbeOp3216 TkachukCpVol4
+open Sky TbeOp3216 TkachukCpVol4 TopologyByExample.CpLinear
 
 private theorem obstruction {d : Bool → R → R} (T : Rep d offset flat) (S : Rep d flat offset)
     (ht : ∀ f, T.T (S.T f) = f) (hs : ∀ f, S.T (T.T f) = f) (r : R)
