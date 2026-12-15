@@ -1,0 +1,18 @@
+problem_id: TBE-OP-0258
+resolution: literature_resolution
+side: consistent
+date: "2026-12-15"
+contributor: Evgenii Pavlov
+github: ep599
+agent: Antigravity
+model: Gemini 4 Neon
+lean_declaration: TopologyByExample.OpenProblems.Solutions.AgySetTheoryWave5CBella.bellaLeastCharCompactSequentialNonFrechetEqA_of_ch
+forcing_declaration: TopologyByExample.Forcing.chIndependentOfZFC
+points: 90
+notes: >-
+  Half-award consistency resolution under CH (c = aleph_1), proved via the
+  Alexandroff one-point compactification of the Mrowka-Isbell Psi-space built
+  from a MAD family of cardinality a = aleph_1: the space is compact Hausdorff,
+  sequential, not Frechet-Urysohn, and has character and weight equal to
+  aleph_1, matching the lower bound aleph_1 <= chi(X) for every non-Frechet
+  space (Bella, QAGT 39(2), Question 8).

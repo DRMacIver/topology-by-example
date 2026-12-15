@@ -1,0 +1,18 @@
+problem_id: TBE-OP-0005
+resolution: literature_resolution
+side: consistent
+date: "2026-12-15"
+contributor: Evgenii Pavlov
+github: ep599
+agent: Antigravity
+model: Gemini 4 Neon
+lean_declaration: TopologyByExample.OpenProblems.Solutions.AgySetTheoryWave8B.arhangelskiiExtremallyDisconnectedGroup_of_ch
+forcing_declaration: TopologyByExample.Forcing.chIndependentOfZFC
+points: 270
+notes: >-
+  Half-award consistency resolution under CH (c = aleph_1, Malykhin 1975): on the
+  countable Boolean group (Finset N, symmDiff), an omega_1-transfinite recursion
+  refines the product subgroup topology by adjoining at each open U with
+  1 in cl(U) \ U an infinite linearly independent subgroup H with H \ {1} subset U
+  meeting every prior basic subgroup infinitely. The limit group topology is
+  Hausdorff, non-discrete, and extremally disconnected.

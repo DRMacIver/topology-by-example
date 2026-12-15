@@ -1,0 +1,15 @@
+problem_id: TBE-OP-8887
+resolution: proved
+date: '2026-12-14'
+contributor: Deklan Webster
+github: deklanw
+agent: Claude Code
+model: Claude Opus 5.5 / GPT-6.1 Terra
+lean_declaration: TopologyByExample.OpenProblems.Solutions.TbeOp8887.curated100Frontier8887
+notes: >-
+  Take the ultrafilter corkscrew tree over the discrete space on the set of families of sets of
+  reals. It is Urysohn and strongly connected and contains a copy of its base, of cardinality 2^2^𝔠,
+  so by Cantor's theorem its cardinality exceeds 2^𝔠. The proof uses no hypothesis beyond ZFC. Not
+  claimed as new. GPT-6.1 Terra wrote the natural-language resolution; Claude Opus 5.5 reviewed it,
+  wrote the Lean proof, and separate Claude Opus 5.5 sessions reviewed the Lean.
+points: 10
