@@ -24,6 +24,10 @@ public import TopologyByExample.Spaces.BernsteinConnectedSet
 public import TopologyByExample.Spaces.BernsteinTPDCorkscrew
 public import TopologyByExample.Spaces.CWCompactLandmarks
 public import TopologyByExample.Spaces.CWManifoldLandmarks
+public import TopologyByExample.Spaces.CWThetaProductsCircle
+public import TopologyByExample.Spaces.CWWild
+public import TopologyByExample.Spaces.CWWildCylinder
+public import TopologyByExample.Spaces.CWWildOrbits
 public import TopologyByExample.Spaces.CantorSet
 import TopologyByExample.Spaces.Circle
 import TopologyByExample.Spaces.CircleTwoOrigins
@@ -57,8 +61,11 @@ import TopologyByExample.Theorems.CocountableTopology
 import TopologyByExample.Theorems.CofiniteTopology
 import TopologyByExample.Theorems.CoherentOpenUnion
 import TopologyByExample.Theorems.CollectionwiseNormal
+import TopologyByExample.Theorems.CompactAbelian.ProductChars
 import TopologyByExample.Theorems.CompactPathlessCone
 import TopologyByExample.Theorems.CompactnessVariants
+import TopologyByExample.Theorems.CompletelyNormalCoherent
+import TopologyByExample.Theorems.ConeIntegers
 public import TopologyByExample.Theorems.Connectedness
 import TopologyByExample.Theorems.ConnectednessExtremes
 public import TopologyByExample.Theorems.CountableDispersionSet
@@ -77,6 +84,7 @@ import TopologyByExample.Theorems.DowkerAlephTwo.Ordinals
 import TopologyByExample.Theorems.DowkerAlephTwo.Topology
 import TopologyByExample.Theorems.Effros
 import TopologyByExample.Theorems.ExcludedPointTopologies
+import TopologyByExample.Theorems.ExtremallyDisconnectedOrder
 import TopologyByExample.Theorems.FilterAttachment
 import TopologyByExample.Theorems.FortSpaces
 import TopologyByExample.Theorems.FortissimoSpaces
@@ -104,10 +112,14 @@ import TopologyByExample.Theorems.Morita.MichaelType
 import TopologyByExample.Theorems.OnePointWithTop
 import TopologyByExample.Theorems.OpenNatExtension
 public import TopologyByExample.Theorems.OpenProblemSpaceProperties
+import TopologyByExample.Theorems.OrderCountablyMetacompact
 import TopologyByExample.Theorems.PSpaces
 import TopologyByExample.Theorems.PSpacesPermanence
 import TopologyByExample.Theorems.Paracompactness
 import TopologyByExample.Theorems.PolishBiconnectedDispersion
+import TopologyByExample.Theorems.PolishBiconnectedVL.JumpStrip
+import TopologyByExample.Theorems.PolishBiconnectedVL.MarkedPoints
+import TopologyByExample.Theorems.PolishBiconnectedVL.Suspension
 import TopologyByExample.Theorems.PolishSpacesBrouwerDim
 import TopologyByExample.Theorems.PolishSpacesCDHAndTail
 public import TopologyByExample.Theorems.PolishSpacesProperties
@@ -117,6 +129,7 @@ import TopologyByExample.Theorems.PrueferPart01
 import TopologyByExample.Theorems.RayExtensions
 import TopologyByExample.Theorems.Realcompact
 import TopologyByExample.Theorems.RearrangementNumber.Riemann
+import TopologyByExample.Theorems.RegularOpenAlgebra
 import TopologyByExample.Theorems.Separation
 import TopologyByExample.Theorems.SeparationQuotient
 import TopologyByExample.Theorems.SeparationVariants
@@ -126,6 +139,7 @@ import TopologyByExample.Theorems.SigmaDiscreteBase
 import TopologyByExample.Theorems.SigmaLocallyFiniteBase
 import TopologyByExample.Theorems.SingularHomologyMayerVietoris
 import TopologyByExample.Theorems.SlitCompletion
+import TopologyByExample.Theorems.SmallCardinalityLargeWeight
 import TopologyByExample.Theorems.SmallClasses
 import TopologyByExample.Theorems.StationaryGraphTail
 import TopologyByExample.Theorems.StationaryGraphTopology
@@ -357,15 +371,15 @@ private theorem factOCZHIIBVEYOP : ¬(TopologyByExample.AdmitsTopologicalGroupSt
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
 private theorem factECKF2NZMSUHE : ¬(∃ o : LinearOrder TopologyByExample.RationalTangentDisc, @OrderTopology TopologyByExample.RationalTangentDisc _ o.toPreorder) := by
-  have h134 : (SecondCountableTopology TopologyByExample.RationalTangentDisc) → (∃ o : LinearOrder TopologyByExample.RationalTangentDisc, @OrderTopology TopologyByExample.RationalTangentDisc _ o.toPreorder) → (TopologyByExample.EmbeddableInRealLine TopologyByExample.RationalTangentDisc) := by
+  have h134 : (PreconnectedSpace TopologyByExample.RationalTangentDisc) → (∃ o : LinearOrder TopologyByExample.RationalTangentDisc, @OrderTopology TopologyByExample.RationalTangentDisc _ o.toPreorder) → (LocallyCompactSpace TopologyByExample.RationalTangentDisc) := by
     clear * -
     let X : Type _ := TopologyByExample.RationalTangentDisc
     intro h1 h2
-    let : SecondCountableTopology TopologyByExample.RationalTangentDisc := h1
+    let : PreconnectedSpace TopologyByExample.RationalTangentDisc := h1
     first
-    | exact («conditional_rule.second-countable-linearly-orderable-implies-embeddable-in-real-line» (X := X) (h2 := h2) : TopologyByExample.EmbeddableInRealLine TopologyByExample.RationalTangentDisc)
-    | exact («conditional_rule.second-countable-linearly-orderable-implies-embeddable-in-real-line» (X := X) (h2 := ⟨inferInstance, h2.choose_spec⟩) : TopologyByExample.EmbeddableInRealLine TopologyByExample.RationalTangentDisc)
-  have h133 : ¬(∃ o : LinearOrder TopologyByExample.RationalTangentDisc, @OrderTopology TopologyByExample.RationalTangentDisc _ o.toPreorder) := propLogic7P4VMALEVM6E (TopologyByExample.EmbeddableInRealLine TopologyByExample.RationalTangentDisc) (∃ o : LinearOrder TopologyByExample.RationalTangentDisc, @OrderTopology TopologyByExample.RationalTangentDisc _ o.toPreorder) (SecondCountableTopology TopologyByExample.RationalTangentDisc) Shared01.factBO3QIG6P7HFA Shared01.factKCFVGGSSRM6R h134
+    | exact («conditional_rule.connected-linearly-orderable-implies-locally-compact» (X := X) (h2 := h2) : LocallyCompactSpace TopologyByExample.RationalTangentDisc)
+    | exact («conditional_rule.connected-linearly-orderable-implies-locally-compact» (X := X) (h2 := ⟨inferInstance, h2.choose_spec⟩) : LocallyCompactSpace TopologyByExample.RationalTangentDisc)
+  have h133 : ¬(∃ o : LinearOrder TopologyByExample.RationalTangentDisc, @OrderTopology TopologyByExample.RationalTangentDisc _ o.toPreorder) := propLogicZZGHTQPGM6GV (PreconnectedSpace TopologyByExample.RationalTangentDisc) (∃ o : LinearOrder TopologyByExample.RationalTangentDisc, @OrderTopology TopologyByExample.RationalTangentDisc _ o.toPreorder) (LocallyCompactSpace TopologyByExample.RationalTangentDisc) Shared01.fact526JNMM4QRA7 Shared01.factMX3ZUIDF2KM2 h134
   exact h133
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
@@ -471,21 +485,21 @@ private theorem fact7XZMN7RIHKMS : ¬(TopologyByExample.RigidSpace TopologyByExa
   propLogicJMRY2EAP4NAE _ _ _ Shared01.fact6TTNJ44ZKYAK («conditional_rule.sum-not-rigid-clauses» (X := (unitInterval)) (Y := (Bool)))
 private theorem factOXNQCHJ2OPA2 : ¬(TopologyByExample.RigidSpace (spH3IOECHIQIVS)) :=
   propLogicNACS6WE5I6RT _ _ _ fact7XZMN7RIHKMS («conditional_rule.sum-not-rigid-clauses» (X := (TopologyByExample.IntervalTwoPoints.Space)) (Y := (TopologyByExample.RationalTangentDisc)))
-private theorem fact37MOMULVIFQZ : ¬(TopologyByExample.EmbeddableInRealLine (spH3IOECHIQIVS)) :=
-  propLogicFV2LFWBCLOWO _ _ _ Shared01.factKCFVGGSSRM6R («conditional_rule.sum-embeddable-in-real-line» (X := (TopologyByExample.IntervalTwoPoints.Space)) (Y := (TopologyByExample.RationalTangentDisc)))
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
 private theorem factJGLXNFV46ZAT : ¬(∃ o : LinearOrder (spH3IOECHIQIVS), @OrderTopology (spH3IOECHIQIVS) _ o.toPreorder) := by
-  have h233 : (SecondCountableTopology (spH3IOECHIQIVS)) → (∃ o : LinearOrder (spH3IOECHIQIVS), @OrderTopology (spH3IOECHIQIVS) _ o.toPreorder) → (TopologyByExample.EmbeddableInRealLine (spH3IOECHIQIVS)) := by
+  have h231 : (LocallyConnectedSpace (spH3IOECHIQIVS)) → (∃ o : LinearOrder (spH3IOECHIQIVS), @OrderTopology (spH3IOECHIQIVS) _ o.toPreorder) → (LocallyCompactSpace (spH3IOECHIQIVS)) := by
     clear * -
     let X : Type _ := spH3IOECHIQIVS
     intro h1 h2
-    let : SecondCountableTopology (spH3IOECHIQIVS) := h1
+    let : LocallyConnectedSpace (spH3IOECHIQIVS) := h1
     first
-    | exact («conditional_rule.second-countable-linearly-orderable-implies-embeddable-in-real-line» (X := X) (h2 := h2) : TopologyByExample.EmbeddableInRealLine (spH3IOECHIQIVS))
-    | exact («conditional_rule.second-countable-linearly-orderable-implies-embeddable-in-real-line» (X := X) (h2 := ⟨inferInstance, h2.choose_spec⟩) : TopologyByExample.EmbeddableInRealLine (spH3IOECHIQIVS))
-  have h230 : ¬(∃ o : LinearOrder (spH3IOECHIQIVS), @OrderTopology (spH3IOECHIQIVS) _ o.toPreorder) := propLogic7P4VMALEVM6E (TopologyByExample.EmbeddableInRealLine (spH3IOECHIQIVS)) (∃ o : LinearOrder (spH3IOECHIQIVS), @OrderTopology (spH3IOECHIQIVS) _ o.toPreorder) (SecondCountableTopology (spH3IOECHIQIVS)) factNBCD5OY2CTJH fact37MOMULVIFQZ h233
+    | exact («conditional_rule.locally-connected-linearly-orderable-implies-locally-compact» (X := X) (h2 := h2) : LocallyCompactSpace (spH3IOECHIQIVS))
+    | exact («conditional_rule.locally-connected-linearly-orderable-implies-locally-compact» (X := X) (h2 := ⟨inferInstance, h2.choose_spec⟩) : LocallyCompactSpace (spH3IOECHIQIVS))
+  have h230 : ¬(∃ o : LinearOrder (spH3IOECHIQIVS), @OrderTopology (spH3IOECHIQIVS) _ o.toPreorder) := propLogicNDFIW4KYMVYV (∃ o : LinearOrder (spH3IOECHIQIVS), @OrderTopology (spH3IOECHIQIVS) _ o.toPreorder) (LocallyCompactSpace (spH3IOECHIQIVS)) (LocallyConnectedSpace (spH3IOECHIQIVS)) factWYQGTQAP7KQH factDMHIL4CYDMSR h231
   exact h230
+private theorem fact37MOMULVIFQZ : ¬(TopologyByExample.EmbeddableInRealLine (spH3IOECHIQIVS)) :=
+  propLogicFV2LFWBCLOWO _ _ _ Shared01.factKCFVGGSSRM6R («conditional_rule.sum-embeddable-in-real-line» (X := (TopologyByExample.IntervalTwoPoints.Space)) (Y := (TopologyByExample.RationalTangentDisc)))
 private theorem fact72B2A4HHTS3A : ¬(TopologyByExample.DimAtMostOneSpace (spH3IOECHIQIVS)) :=
   propLogicFV2LFWBCLOWO _ _ _ Shared01.factPSJR4VSVAZUK («conditional_rule.sum-dim-at-most-one» (X := (TopologyByExample.IntervalTwoPoints.Space)) (Y := (TopologyByExample.RationalTangentDisc)))
 private theorem factFVVXXCUMQPAF : TopologyByExample.FiniteDimensionalSpace TopologyByExample.IntervalTwoPoints.Space :=
@@ -1977,8 +1991,10 @@ private theorem factSLUTEKULACBY : ¬(TopologyByExample.FiniteDimensionalSpace (
   propLogicYVBQRYXDBRBZ _ _ _ Shared01.fact6SSVONLYLHAJ («conditional_rule.product-finite-dimensional-reflects» (X := (ℕ → ℕ)) (Y := (TopologyByExample.CountableErdosStar.Space)))
 private theorem factMVNP3LXMYCRJ : TopologyByExample.CountableDimensionalSpace (spDGTJXK5NLB7I) :=
   propLogicZ5QG5UVBVFQI _ _ _ Shared01.factIVZVLOMIR6MT Shared01.factBKFH3FUBJNF5 (fun _ _ ↦ «conditional_rule.product-countable-dimensional-preserves» (X := (ℕ → ℕ)) (Y := (TopologyByExample.CountableErdosStar.Space)))
+private theorem factQ4W7S2NVTA36 : TopologicalSpace.MetrizableSpace (ℕ → ℕ) :=
+  propLogic4PMWLDHUWOJX _ _ Shared01.fact3PQJRGBLGRZY («conditional_rule.countable-power-metrizable» (X := (ℕ)))
 private theorem fact3FPBW7WIDVV4 : TopologicalSpace.MetrizableSpace (spDGTJXK5NLB7I) :=
-  propLogicZ5QG5UVBVFQI _ _ _ Shared01.factQ4W7S2NVTA36 Shared01.fact6ZWK5OJLEPOJ (fun _ _ ↦ «conditional_rule.product-metrizable.forward» (X := (ℕ → ℕ)) (Y := (TopologyByExample.CountableErdosStar.Space)))
+  propLogicZ5QG5UVBVFQI _ _ _ factQ4W7S2NVTA36 Shared01.fact6ZWK5OJLEPOJ (fun _ _ ↦ «conditional_rule.product-metrizable.forward» (X := (ℕ → ℕ)) (Y := (TopologyByExample.CountableErdosStar.Space)))
 private theorem factLFZWTSZJTHS2 : PerfectlyNormalSpace (spDGTJXK5NLB7I) :=
   propLogic2ONNXVYZFURY _ _ fact3FPBW7WIDVV4 (fun _ ↦ «conditional_rule.metrizable-implies-perfectly-normal» (X := (spDGTJXK5NLB7I)))
 private theorem factGSLENQDF6Q62 : CompletelyNormalSpace (spDGTJXK5NLB7I) :=

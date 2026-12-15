@@ -88,6 +88,7 @@ public import TopologyByExample.Spaces.NovakProperties
 public import TopologyByExample.Spaces.OmegaOne
 public import TopologyByExample.Spaces.OmegaOnePlusOne
 public import TopologyByExample.Spaces.OmegaOnePower
+public import TopologyByExample.Spaces.OmegaTimesOmegaOneInfinityPoint
 public import TopologyByExample.Spaces.OpenNatBernsteinIndiscrete
 public import TopologyByExample.Spaces.OpenNatIndiscreteLoopCircle
 public import TopologyByExample.Spaces.OpenNatIndiscreteLoopCube
@@ -101,6 +102,7 @@ public import TopologyByExample.Spaces.RigidContinuumCube
 public import TopologyByExample.Spaces.RigidCubeQuotient.Puncture
 public import TopologyByExample.Spaces.RigidNowhereLocallyCompactPolish
 public import TopologyByExample.Spaces.RigidTreeProperties
+public import TopologyByExample.Spaces.ScottPowerSetOmegaOne
 public import TopologyByExample.Spaces.SorgenfreyHomogeneous
 public import TopologyByExample.Spaces.SorgenfreyLine
 public import TopologyByExample.Spaces.SorgenfreyPlane
@@ -130,6 +132,7 @@ public import TopologyByExample.Theorems.ClosedSetMetricCollapse
 public import TopologyByExample.Theorems.CocountableTopology
 public import TopologyByExample.Theorems.CofiniteTopology
 public import TopologyByExample.Theorems.CoherentOpenUnion
+public import TopologyByExample.Theorems.Collectionwise
 public import TopologyByExample.Theorems.CollectionwiseNormal
 public import TopologyByExample.Theorems.CombBroomArcs
 public import TopologyByExample.Theorems.CompactAbelian.ProductChars
@@ -281,6 +284,7 @@ public import TopologyByExample.Theorems.SlitCompletion
 public import TopologyByExample.Theorems.SmallCardinalities
 public import TopologyByExample.Theorems.SmallCardinalityLargeWeight
 public import TopologyByExample.Theorems.SmallClasses
+public import TopologyByExample.Theorems.SorgenfreyNonOrderable
 public import TopologyByExample.Theorems.SpecializationPairs
 public import TopologyByExample.Theorems.SpecializingArcEndpoints
 public import TopologyByExample.Theorems.StationaryGraphTail
@@ -1918,6 +1922,38 @@ example : Nonempty TopologyByExample.OmegaOneTailKirch :=
 -- Condition nontrivial of omega-one-tail-kirch
 example : Nontrivial TopologyByExample.OmegaOneTailKirch :=
     TopologyByExample.OmegaOneTailKirch.nontrivial
+-- omega-times-omega-one-plus-infinity-point
+noncomputable example : TopologicalSpace TopologyByExample.SatSD.OmegaTimesOmegaOneInfinityPoint := inferInstance
+-- omega-times-omega-one-plus-infinity-point: embeds-in-w-group = true
+example : TopologyByExample.EmbedsInWGroup TopologyByExample.SatSD.OmegaTimesOmegaOneInfinityPoint :=
+    TopologyByExample.SatSD.OmegaTimesOmegaOneInfinityPoint.embedsInWGroup
+-- omega-times-omega-one-plus-infinity-point: first-countable = false
+example : ¬(FirstCountableTopology TopologyByExample.SatSD.OmegaTimesOmegaOneInfinityPoint) :=
+    TopologyByExample.SatSD.OmegaTimesOmegaOneInfinityPoint.not_firstCountableTopology
+-- omega-times-omega-one-plus-infinity-point: gdelta-diagonal = true
+example : IsGδ (Set.diagonal TopologyByExample.SatSD.OmegaTimesOmegaOneInfinityPoint) :=
+    TopologyByExample.SatSD.OmegaTimesOmegaOneInfinityPoint.isGδ_diagonal
+-- omega-times-omega-one-plus-infinity-point: hereditarily-paracompact = true
+example : TopologyByExample.HereditarilyParacompactSpace TopologyByExample.SatSD.OmegaTimesOmegaOneInfinityPoint :=
+    TopologyByExample.SatSD.OmegaTimesOmegaOneInfinityPoint.hereditarilyParacompactSpace
+-- omega-times-omega-one-plus-infinity-point: locally-compact = false
+example : ¬(LocallyCompactSpace TopologyByExample.SatSD.OmegaTimesOmegaOneInfinityPoint) :=
+    TopologyByExample.SatSD.OmegaTimesOmegaOneInfinityPoint.not_locallyCompactSpace
+-- omega-times-omega-one-plus-infinity-point: monotonically-normal = true
+example : TopologyByExample.MonotonicallyNormalSpace TopologyByExample.SatSD.OmegaTimesOmegaOneInfinityPoint :=
+    TopologyByExample.SatSD.OmegaTimesOmegaOneInfinityPoint.monotonicallyNormalSpace
+-- omega-times-omega-one-plus-infinity-point: proximal = true
+example : TopologyByExample.ProximalSpace TopologyByExample.SatSD.OmegaTimesOmegaOneInfinityPoint :=
+    TopologyByExample.SatSD.OmegaTimesOmegaOneInfinityPoint.proximalSpace
+-- omega-times-omega-one-plus-infinity-point: separable = false
+example : ¬(TopologicalSpace.SeparableSpace TopologyByExample.SatSD.OmegaTimesOmegaOneInfinityPoint) :=
+    TopologyByExample.SatSD.OmegaTimesOmegaOneInfinityPoint.not_separableSpace
+-- omega-times-omega-one-plus-infinity-point: t2 = true
+example : T2Space TopologyByExample.SatSD.OmegaTimesOmegaOneInfinityPoint :=
+    TopologyByExample.SatSD.OmegaTimesOmegaOneInfinityPoint.t2Space
+-- Condition nonempty of omega-times-omega-one-plus-infinity-point
+example : Nonempty TopologyByExample.SatSD.OmegaTimesOmegaOneInfinityPoint :=
+    inferInstance
 -- opc-discrete-naturals
 noncomputable example : TopologicalSpace (OnePoint ℕ) := inferInstance
 -- Condition nonempty of opc-discrete-naturals
@@ -2127,6 +2163,32 @@ example : ¬(Subsingleton TopologyByExample.RP3Stick) :=
 -- Condition nonempty of rp3-stick
 example : Nonempty TopologyByExample.RP3Stick :=
     inferInstance
+-- scott-power-set-omega-one
+noncomputable example : TopologicalSpace TopologyByExample.ScottPowerSetOmegaOne := inferInstance
+-- scott-power-set-omega-one: b-space = true
+example : TopologyByExample.BSpace TopologyByExample.ScottPowerSetOmegaOne :=
+    inferInstance
+-- scott-power-set-omega-one: compact = true
+example : CompactSpace TopologyByExample.ScottPowerSetOmegaOne :=
+    inferInstance
+-- scott-power-set-omega-one: connected = true
+example : PreconnectedSpace TopologyByExample.ScottPowerSetOmegaOne :=
+    inferInstance
+-- scott-power-set-omega-one: d-space = true
+example : TopologyByExample.DSpace TopologyByExample.ScottPowerSetOmegaOne :=
+    inferInstance
+-- scott-power-set-omega-one: radial = false
+example : ¬(TopologyByExample.RadialSpace TopologyByExample.ScottPowerSetOmegaOne) :=
+    TopologyByExample.ScottPowerSetOmegaOne.not_radialSpace
+-- scott-power-set-omega-one: t0 = true
+example : T0Space TopologyByExample.ScottPowerSetOmegaOne :=
+    inferInstance
+-- scott-power-set-omega-one: t1 = false
+example : ¬(T1Space TopologyByExample.ScottPowerSetOmegaOne) :=
+    TopologyByExample.ScottPowerSetOmegaOne.not_t1Space
+-- Condition nonempty of scott-power-set-omega-one
+example : Nonempty TopologyByExample.ScottPowerSetOmegaOne :=
+    inferInstance
 -- sierpinski-cube
 noncomputable example : TopologicalSpace TopologyByExample.SierpinskiCube := inferInstance
 -- sierpinski-cube: abelian-homeomorphism-group = false
@@ -2194,6 +2256,9 @@ example : TopologyByExample.HomogeneousSpace TopologyByExample.SorgenfreyLine :=
 -- sorgenfrey-line: lindelof = true
 example : LindelofSpace TopologyByExample.SorgenfreyLine :=
     TopologyByExample.SorgenfreyLine.instLindelofSpace
+-- sorgenfrey-line: linearly-orderable = false
+example : ¬(∃ o : LinearOrder TopologyByExample.SorgenfreyLine, @OrderTopology TopologyByExample.SorgenfreyLine _ o.toPreorder) :=
+    TopologyByExample.SatV1.sorgenfreyLine_not_linearlyOrderable
 -- sorgenfrey-line: menger = false
 example : ¬(TopologyByExample.CoverGames.Wins .point .fin .sequence TopologyByExample.SorgenfreyLine) :=
     TopologyByExample.MengerMore.sorgenfrey

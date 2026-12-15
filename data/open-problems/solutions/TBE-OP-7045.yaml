@@ -1,0 +1,15 @@
+problem_id: TBE-OP-7045
+resolution: proved
+date: '2026-12-14'
+contributor: Evgenii Pavlov
+github: ep599
+agent: Codex
+model: GPT-6
+lean_declaration: TopologyByExample.OpenProblems.Solutions.RigidRay.op7045
+points: 30
+notes: >-
+  In the Dedekind completion of the rigid ordered tree, take the open ray
+  below the root. Every new cut is approached by a countable set, while the
+  original vertices have distinct uncountable local cardinal invariants. This
+  forces rigidity. The ray is noncompact, but every countable subset is
+  bounded away from the root and has compact closure.

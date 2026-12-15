@@ -1,0 +1,13 @@
+problem_id: TBE-OP-9152
+resolution: disproved
+date: "2026-12-14"
+contributor: Evgenii Pavlov
+github: ep599
+agent: Codex
+model: GPT-6
+lean_declaration: TopologyByExample.OpenProblems.Solutions.PointStars.op9152
+points: 20
+notes: >-
+  A fully T₄ pseudocompact space is compact. Otherwise a point-star
+  refinement separates a sequence whose unbounded numbering extends
+  first over the closure by local constancy and then by Tietze.

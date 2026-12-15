@@ -26,6 +26,10 @@ public import TopologyByExample.Spaces.BernsteinTPDCorkscrew
 public import TopologyByExample.Spaces.BiconnectedBridgeParacompactProfiles
 public import TopologyByExample.Spaces.BiconnectedBridgeProfiles
 public import TopologyByExample.Spaces.BingPart02
+public import TopologyByExample.Spaces.CWThetaProductsCircle
+public import TopologyByExample.Spaces.CWWild
+public import TopologyByExample.Spaces.CWWildCylinder
+public import TopologyByExample.Spaces.CWWildOrbits
 public import TopologyByExample.Spaces.CollapsedBernstein
 public import TopologyByExample.Spaces.ContinuumCube
 public import TopologyByExample.Spaces.CorkscrewDispersionTreeNonUrysohn
@@ -64,6 +68,7 @@ public import TopologyByExample.Spaces.RayExtensionBernsteinCone
 public import TopologyByExample.Spaces.RealLine
 public import TopologyByExample.Spaces.RightOrderOmegaOneTailSpaces
 public import TopologyByExample.Spaces.RigidContinuumCube
+import TopologyByExample.Spaces.RudinBoxHomeomorphisms
 import TopologyByExample.Spaces.RudinPart01
 import TopologyByExample.Spaces.RudinPart02
 import TopologyByExample.Spaces.RudinPart03
@@ -73,6 +78,7 @@ public import TopologyByExample.Spaces.SimpleProducts
 public import TopologyByExample.Spaces.SplitIntervalPseudoArc
 public import TopologyByExample.Spaces.SwingleProfiles
 import TopologyByExample.Spaces.ThomasPlank
+public import TopologyByExample.Spaces.TsabanDSpace
 import TopologyByExample.Theorems.AlexandrovSpaces
 public import TopologyByExample.Theorems.ArcConnectedness
 import TopologyByExample.Theorems.ArcTransfers
@@ -86,10 +92,13 @@ import TopologyByExample.Theorems.CocountableTopology
 import TopologyByExample.Theorems.CofiniteTopology
 import TopologyByExample.Theorems.CoherentOpenUnion
 import TopologyByExample.Theorems.CollectionwiseNormal
+import TopologyByExample.Theorems.CompactAbelian.ProductChars
 import TopologyByExample.Theorems.CompactHausdorffProperties
 import TopologyByExample.Theorems.CompactPathlessCone
 import TopologyByExample.Theorems.CompactnessVariants
 import TopologyByExample.Theorems.CompleteProperties
+import TopologyByExample.Theorems.CompletelyNormalCoherent
+import TopologyByExample.Theorems.ConeIntegers
 public import TopologyByExample.Theorems.Connectedness
 import TopologyByExample.Theorems.ConnectednessExtremes
 import TopologyByExample.Theorems.CountableDispersionSet
@@ -110,6 +119,7 @@ import TopologyByExample.Theorems.DowkerAlephTwo.Ordinals
 import TopologyByExample.Theorems.DowkerAlephTwo.Topology
 import TopologyByExample.Theorems.Effros
 import TopologyByExample.Theorems.ExcludedPointTopologies
+import TopologyByExample.Theorems.ExtremallyDisconnectedOrder
 import TopologyByExample.Theorems.FilterAttachment
 public import TopologyByExample.Theorems.FortSpaces
 import TopologyByExample.Theorems.FortissimoSpaces
@@ -126,6 +136,7 @@ import TopologyByExample.Theorems.KappaDowker.Cardinals
 import TopologyByExample.Theorems.KappaDowker.Normal
 import TopologyByExample.Theorems.LinesWithOrigins
 import TopologyByExample.Theorems.LinkedFilterRecursion
+import TopologyByExample.Theorems.LocalHomotopy
 import TopologyByExample.Theorems.LowerSetTopology
 import TopologyByExample.Theorems.MediumCluster10MainClosures
 import TopologyByExample.Theorems.MediumCluster6MainClosures
@@ -139,6 +150,7 @@ import TopologyByExample.Theorems.Morita.ChibaPrzymusinskiRudin.BingSpace
 import TopologyByExample.Theorems.Morita.MichaelType
 import TopologyByExample.Theorems.OnePointWithTop
 import TopologyByExample.Theorems.OpenNatExtension
+import TopologyByExample.Theorems.OrderCountablyMetacompact
 import TopologyByExample.Theorems.PSpaces
 import TopologyByExample.Theorems.PSpacesPermanence
 import TopologyByExample.Theorems.Paracompactness
@@ -155,6 +167,7 @@ import TopologyByExample.Theorems.PrueferPart01
 import TopologyByExample.Theorems.RayExtensions
 import TopologyByExample.Theorems.Realcompact
 import TopologyByExample.Theorems.RearrangementNumber.Riemann
+import TopologyByExample.Theorems.RegularOpenAlgebra
 import TopologyByExample.Theorems.RightOrderOmegaOneTailClosures
 public import TopologyByExample.Theorems.RightOrderSourceRepresentatives
 public import TopologyByExample.Theorems.RightOrderTopologies
@@ -168,6 +181,7 @@ import TopologyByExample.Theorems.SigmaDiscreteBase
 import TopologyByExample.Theorems.SigmaLocallyFiniteBase
 import TopologyByExample.Theorems.SingularHomologyMayerVietoris
 import TopologyByExample.Theorems.SlitCompletion
+import TopologyByExample.Theorems.SmallCardinalityLargeWeight
 import TopologyByExample.Theorems.SmallClasses
 import TopologyByExample.Theorems.StationaryGraphTail
 import TopologyByExample.Theorems.StationaryGraphTopology
@@ -6619,10 +6633,10 @@ private theorem factRM7N26KOTQGL : PreconnectedSpace TopologyByExample.SplitInte
 private theorem factAHS5ZU3BRUUO : ¬(TopologicalSpace.MetrizableSpace TopologyByExample.SplitIntervalPseudoArc.Space) := TopologyByExample.SplitIntervalPseudoArc.not_metrizableSpace
 private theorem factQPD4ZCZ6VBDU : ¬(DiscreteTopology TopologyByExample.SplitIntervalPseudoArc.Space) :=
   propLogicHSOW4744KAQM _ _ factAHS5ZU3BRUUO (fun _ ↦ «conditional_rule.discrete-implies-metrizable» (X := (TopologyByExample.SplitIntervalPseudoArc.Space)))
-private theorem factMJBWDQ723DCP : ¬(Subsingleton TopologyByExample.SplitIntervalPseudoArc.Space) :=
-  propLogicBTI3WTX5LYSO _ _ factQPD4ZCZ6VBDU (fun _ ↦ «conditional_rule.subsingleton-implies-discrete» (X := (TopologyByExample.SplitIntervalPseudoArc.Space)))
+private theorem factP55C4IZGV7Y3 : ¬(TopologyByExample.LocalHomotopy.OpenPathComponents (TopologyByExample.SplitIntervalPseudoArc.Space)) :=
+  propLogic7P4VMALEVM6E _ _ _ factZAX3MUNBE63G factQPD4ZCZ6VBDU (fun _ h2 ↦ «conditional_rule.totally-path-disconnected-open-path-components-implies-discrete» (X := (TopologyByExample.SplitIntervalPseudoArc.Space)) (h2 := h2))
 private theorem factK5YYKZMXJMUV : ¬(TopologyByExample.PathPreconnectedSpace TopologyByExample.SplitIntervalPseudoArc.Space) :=
-  propLogicNDFIW4KYMVYV _ _ _ factZAX3MUNBE63G factMJBWDQ723DCP (fun _ _ ↦ «conditional_rule.totally-path-disconnected-path-connected-implies-subsingleton» (X := (TopologyByExample.SplitIntervalPseudoArc.Space)))
+  propLogicBTI3WTX5LYSO _ _ factP55C4IZGV7Y3 (fun _ ↦ «conditional_rule.path-connected-implies-open-path-components» (X := (TopologyByExample.SplitIntervalPseudoArc.Space)))
 private theorem factIM7RUDPL5IDK : ¬(TopologyByExample.ArcConnectedSpace TopologyByExample.SplitIntervalPseudoArc.Space) :=
   propLogicHSOW4744KAQM _ _ factK5YYKZMXJMUV (fun _ ↦ «conditional_rule.arc-connected-implies-path-connected» (X := (TopologyByExample.SplitIntervalPseudoArc.Space)))
 private theorem factNYUWM6KQOUYJ : ¬(LocallyConnectedSpace TopologyByExample.SplitIntervalPseudoArc.Space) := TopologyByExample.SplitIntervalPseudoArc.not_locallyConnectedSpace
