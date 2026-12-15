@@ -651,6 +651,14 @@ and have a non-Menger square.
   locally compact, not Lindelöf, not separable; normal but not completely normal.
 - `TopologyByExample/Spaces/BabelCube.lean`: the Babel cube, the product of one copy of every
   nonempty finite space, and the connected Babel cube, the product of the connected ones.
+  Companion files: `BabelCubeSelfSimilar.lean` (normal forms; `B ≃ₜ B^ℕ`, absorption of countable
+  products of finite spaces, open and compact open copies), `BabelCubeCantor.lean`
+  (`B ≃ₜ (ℕ → Bool) × C`, components), `BabelCubePeano.lean` (a continuous surjection from the
+  interval onto `C`), `BabelCubeUniversal.lean` (every second-countable space of size at most
+  `𝔠` embeds in `C`), `BabelCubeHomotopy.lean` (the fundamental group of a product; images of
+  local fundamental groups) and `BabelCubeProperties.lean` (coherent, Baire, not semiregular, not
+  extremally disconnected, no countable dispersion set; `C` arc connected and locally arc
+  connected).
 - `TopologyByExample/Spaces/BaireSpace.lean`: the Baire space `ℕ → ℕ`: second countable and
   metrizable (instances), not σ-compact, not weakly locally compact.
 - `TopologyByExample/Spaces/BellLadderBoundedSpace.lean`: the bounded part of Bell's ladder space

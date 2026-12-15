@@ -5,7 +5,7 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Wip.BabelCubeSelfSimilar
+public import TopologyByExample.Spaces.BabelCubeSelfSimilar
 
 /-!
 # Universality of the connected Babel cube

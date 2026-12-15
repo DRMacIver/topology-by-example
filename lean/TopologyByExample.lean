@@ -256,6 +256,12 @@ public import TopologyByExample.Spaces.ArithmeticProgression
 public import TopologyByExample.Spaces.AsymmetricBaireMillerSet
 public import TopologyByExample.Spaces.AttachedDispersionFan
 public import TopologyByExample.Spaces.BabelCube
+public import TopologyByExample.Spaces.BabelCubeCantor
+public import TopologyByExample.Spaces.BabelCubeHomotopy
+public import TopologyByExample.Spaces.BabelCubePeano
+public import TopologyByExample.Spaces.BabelCubeProperties
+public import TopologyByExample.Spaces.BabelCubeSelfSimilar
+public import TopologyByExample.Spaces.BabelCubeUniversal
 public import TopologyByExample.Spaces.BaireMetricC
 public import TopologyByExample.Spaces.BaireSpace
 public import TopologyByExample.Spaces.BaloghSpaces

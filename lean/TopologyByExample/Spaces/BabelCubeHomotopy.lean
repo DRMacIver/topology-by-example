@@ -276,6 +276,28 @@ theorem exists_trivialOnSubgroup_le_imageSubgroup {U : Set ConnectedBabelCube}
   BabelCube.exists_trivialOnSubgroup_le_imageSubgroup (Z := fun i : ConnectedIndex ↦ Factor i.val)
     hU
 
+/-- The fundamental group of the connected Babel cube at any point is isomorphic to the product
+of the fundamental groups of the factors. -/
+theorem nonempty_fundamentalGroup_mulEquiv (x : ConnectedBabelCube) :
+    Nonempty (FundamentalGroup ConnectedBabelCube x ≃*
+      ∀ i : ConnectedIndex, FundamentalGroup (Factor i.val) (x i)) :=
+  ⟨fundamentalGroupMulEquiv x⟩
+
+/-- In the connected Babel cube, the image of the fundamental group of any neighbourhood `U` of a
+point contains the subgroup of elements trivial on some finite set `E` of coordinates, and that
+subgroup is isomorphic to the product of the fundamental groups of the factors outside `E`. -/
+theorem exists_directFactor_le_imageSubgroup {U : Set ConnectedBabelCube}
+    {x : ConnectedBabelCube} (hU : U ∈ 𝓝 x) :
+    ∃ E : Finset ConnectedIndex,
+      trivialOnSubgroup (Z := fun i : ConnectedIndex ↦ Factor i.val) x E ≤
+        imageSubgroup U x (mem_of_mem_nhds hU) ∧
+      Nonempty (trivialOnSubgroup (Z := fun i : ConnectedIndex ↦ Factor i.val) x E ≃*
+        ∀ i : {i // i ∉ (E : Set ConnectedIndex)},
+          FundamentalGroup (Factor i.val.val) (x i.val)) := by
+  classical
+  obtain ⟨E, hE⟩ := exists_trivialOnSubgroup_le_imageSubgroup hU
+  exact ⟨E, hE, ⟨trivialOnSubgroupMulEquiv (Z := fun i : ConnectedIndex ↦ Factor i.val) x E⟩⟩
+
 end ConnectedBabelCube
 
 end TopologyByExample
