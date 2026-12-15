@@ -1,7 +1,7 @@
 ---
 value: true
 status: lean
-lean: TopologyByExample.ConnectedBabelCube.arcConnectedSpace
+lean: TopologyByExample.ConnectedBabelCube.injectivelyPathConnectedSpace
 ---
 For points $a, b$ of a finite space write $N_a$ for the smallest open neighbourhood of $a$, the
 intersection of its finitely many open neighbourhoods; so $b \in N_a$ if and only if

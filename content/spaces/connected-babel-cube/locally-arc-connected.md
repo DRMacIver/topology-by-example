@@ -1,7 +1,7 @@
 ---
 value: true
 status: lean
-lean: TopologyByExample.ConnectedBabelCube.locallyArcConnectedSpace
+lean: TopologyByExample.ConnectedBabelCube.locallyInjectivelyPathConnectedSpace
 ---
 Let $x \in \mathcal{C}$ and let $U$ be an open set containing $x$. Since
 [every point has a base of open copies of the cube](results/open-copies.md), there is an open set

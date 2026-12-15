@@ -4888,13 +4888,13 @@ def Curated100Frontier10594 : Prop :=
     TopologyByExample.SigmaLocallyFiniteBase X ∧
     ¬(TopologyByExample.SubmetrizableSpace X)
 
-/-- TBE-OP-10595: Space: has a countable dispersion set, locally arc connected, not sober. Does
-there exist a topological space that has a countable dispersion set, is locally arc connected,
-and is not sober? -/
+/-- TBE-OP-10595: Space: has a countable dispersion set, locally injectively path connected, not
+sober. Does there exist a topological space that has a countable dispersion set, is locally
+injectively path connected, and is not sober? -/
 def Curated100Frontier10595 : Prop :=
   ∃ (X : Type) (_ : TopologicalSpace X),
     TopologyByExample.HasCountableDispersionSet X ∧
-    TopologyByExample.LocallyArcConnectedSpace X ∧
+    TopologyByExample.LocallyInjectivelyPathConnectedSpace X ∧
     ¬(TopologyByExample.SoberSpace X)
 
 /-- TBE-OP-10596: Space: hereditarily Lindelöf, P-space, not weight at most $\mathfrak{c}$. Does
@@ -4987,5 +4987,14 @@ def Curated100Frontier11230 : Prop :=
     TopologyByExample.ArcConnectedSpace X ∧
     TopologyByExample.UniqueSequentialLimitsSpace X ∧
     ¬(TopologyByExample.CoherentSpace X)
+
+/-- TBE-OP-11237: Space: has a countable dispersion set, locally arc connected, not sober (with
+arcs). Does there exist a topological space that has a countable dispersion set, is locally arc
+connected, and is not sober, where arcs are embeddings of [0, 1]? -/
+def Curated100Frontier11237 : Prop :=
+  ∃ (X : Type) (_ : TopologicalSpace X),
+    TopologyByExample.HasCountableDispersionSet X ∧
+    TopologyByExample.LocallyArcConnectedSpace X ∧
+    ¬(TopologyByExample.SoberSpace X)
 
 end TopologyByExample.OpenProblems.FrontierMined

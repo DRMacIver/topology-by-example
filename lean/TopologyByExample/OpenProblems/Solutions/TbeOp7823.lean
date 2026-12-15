@@ -11,11 +11,12 @@ public import TopologyByExample.Spaces.OmegaOne
 public import TopologyByExample.Theorems.UpperRayLinearOrder
 
 /-!
-# A locally arc connected radial space that is not sequential (TBE-OP-7823)
+# A locally injectively path connected radial space that is not sequential (TBE-OP-7823)
 
 The linear order `(ω₁ + 1) ×ₗ [0, ∞)` with its upper topology, whose open sets are the open rays
 `(a, →)` together with the empty set and the whole space. Above each point lies an injective
-continuous copy of the real line, so every open set is arc connected; the upper topology of a
+continuous copy of the real line, so every open set is injectively path connected; the upper
+topology of a
 linear order is radial; and the lower ray of the point `(ω₁, 0)` is sequentially closed but not
 closed, since a countable set of points below `(ω₁, 0)` is bounded below it.
 
@@ -110,7 +111,8 @@ theorem denseBelow {a : Space} (ha : a < mk ⊤ 0) : ∃ z, a < z ∧ z < mk ⊤
 connected and radial but not sequential. -/
 theorem curated100Frontier7823 :
     TopologyByExample.OpenProblems.FrontierMined.Curated100Frontier7823 :=
-  ⟨Space, inferInstance, UpperRay.locallyArcConnectedSpace existsLine, UpperRay.radialSpace,
+  ⟨Space, inferInstance, UpperRay.locallyInjectivelyPathConnectedSpace existsLine,
+  UpperRay.radialSpace,
     UpperRay.notSequentialSpace (mk ⊤ 0) bounded (fun _ ha => denseBelow ha)
       ⟨mk ((⊥ : OmegaOne) : WithTop OmegaOne) 0, mkLtMk.2 (Or.inl (WithTop.coe_lt_top _))⟩⟩
 

@@ -13,7 +13,7 @@ public import TopologyByExample.Theorems.DomainTheoryProperties
 public import TopologyByExample.Theorems.PolishSpacesProperties
 
 /-!
-# A rigid locally arc connected space that is not a `d`-space (TBE-OP-10804)
+# A rigid locally injectively path connected space that is not a `d`-space (TBE-OP-10804)
 
 Replace each rational `q` of the real line by a finite chain of length `encode q + 2` and keep each
 irrational as a single point, ordered lexicographically, and give the result its upper topology.
@@ -23,7 +23,7 @@ irrational as a single point, ordered lexicographically, and give the result its
   of the rational chains are distinct, it fixes each of them, and then by density it fixes every
   point. A homeomorphism of an upper topology is an order automorphism, so the space is rigid.
 * Above every point lies an injective continuous copy of the real line, so the space is locally
-  arc connected (`TopologyByExample.UpperRay.locallyArcConnectedSpace`).
+  injectively path connected (`TopologyByExample.UpperRay.locallyInjectivelyPathConnectedSpace`).
 * The whole space is directed and has no largest element, so it is not a `d`-space.
 
 This file was written by Claude Opus 5.5 (Anthropic's AI model) working under the direction of
@@ -291,9 +291,9 @@ theorem notDSpace : ¬ DSpace Space := by
   exact (specLEIff.1 (hs.1 (g 0) (mem_univ _))).not_gt (hg 0)
 
 /-- TBE-OP-10804 has a positive answer: the decorated real line with its upper topology is
-locally arc connected and rigid but not a `d`-space. -/
+locally injectively path connected and rigid but not a `d`-space. -/
 theorem curated100Frontier10804 :
     TopologyByExample.OpenProblems.FrontierMined.Curated100Frontier10804 :=
-  ⟨Space, inferInstance, UpperRay.locallyArcConnectedSpace existsLine, rigid, notDSpace⟩
+  ⟨Space, inferInstance, UpperRay.locallyInjectivelyPathConnectedSpace existsLine, rigid, notDSpace⟩
 
 end TopologyByExample.OpenProblems.Solutions.TbeOp10804

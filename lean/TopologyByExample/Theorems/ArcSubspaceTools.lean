@@ -41,4 +41,14 @@ theorem LocallyInjectivelyPathConnectedSpace.exists_open_image {X Y : Type*}
   exact ⟨f '' W, hf.isOpenMap W hW, mem_image_of_mem _ hxW, image_subset_iff.mpr hWU,
     (Homeomorph.injectivelyPathConnectedSpace_iff (hf.isEmbedding.homeomorphImage W)).mp hA⟩
 
+/-- An open chart carries a local basis of arc-connected open sets to its image. -/
+theorem LocallyArcConnectedSpace.exists_open_image {X Y : Type*}
+    [TopologicalSpace X] [TopologicalSpace Y] [LocallyArcConnectedSpace X]
+    {f : X → Y} (hf : IsOpenEmbedding f) (x : X) {U : Set Y} (hU : IsOpen U) (hx : f x ∈ U) :
+    ∃ V : Set Y, IsOpen V ∧ f x ∈ V ∧ V ⊆ U ∧ ArcConnectedSpace V := by
+  obtain ⟨W, hW, hxW, hWU, hA⟩ := LocallyArcConnectedSpace.exists_open x (f ⁻¹' U)
+    (hU.preimage hf.continuous) hx
+  exact ⟨f '' W, hf.isOpenMap W hW, mem_image_of_mem _ hxW, image_subset_iff.mpr hWU,
+    (Homeomorph.arcConnectedSpace_iff (hf.isEmbedding.homeomorphImage W)).mp hA⟩
+
 end TopologyByExample

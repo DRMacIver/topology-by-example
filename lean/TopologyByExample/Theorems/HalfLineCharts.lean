@@ -33,7 +33,7 @@ variable {X Y M : Type*} [TopologicalSpace X] [TopologicalSpace Y] [TopologicalS
 
 /-- The arc argument needs Hausdorffness only in a neighbourhood of the point. -/
 theorem EmbeddedArcs.of_local_hausdorff_path [LocallyHausdorffSpace X]
-    [LocallyPathConnectedSpace X] : EmbeddedArcs.Local X := by
+    [LocallyPathConnectedSpace X] : LocallyArcConnectedSpace X := by
   refine ⟨fun x U hu hx ↦ ?_⟩
   obtain ⟨W, hw, ht⟩ := LocallyHausdorffSpace.out x
   let V := pathComponentIn (U ∩ interior W) x
@@ -42,7 +42,7 @@ theorem EmbeddedArcs.of_local_hausdorff_path [LocallyHausdorffSpace X]
   have : T2Space V := (IsEmbedding.inclusion hv).t2Space
   have : PathConnectedSpace V := isPathConnected_iff_pathConnectedSpace.mp
     (isPathConnected_pathComponentIn h)
-  have : ArcConnectedSpace V := arcConnectedSpace_of_t2_pathPreconnected
+  have : InjectivelyPathConnectedSpace V := injectivelyPathConnectedSpace_of_t2_pathPreconnected
   exact ⟨V, (hu.inter isOpen_interior).pathComponentIn x, mem_pathComponentIn_self h,
     pathComponentIn_subset.trans inter_subset_left, EmbeddedArcs.of_arc⟩
 

@@ -74,7 +74,9 @@ theorem curated100Frontier10625 :
   have H := hyp hij
   have := cellData.component_connected root
   have := cellData.component_pathConnected root
-  have := cellData.component_locallyArcConnected root
+  have := cellData.component_locallyInjectivelyPathConnected root
+  have : LocallyArcConnectedSpace RootComponent :=
+    .of_locallyInjectivelyPathConnectedSpace
   have := cellData.component_rigid root
   exact ⟨Space rootPt (side i), inferInstance, locallyArcConnectedSpace H, rigidSpace H,
     not_coherentSpace H⟩

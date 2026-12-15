@@ -3057,11 +3057,12 @@ def Curated100Frontier8684 : Prop :=
     TopologyByExample.StronglyConnectedSpace X ∧
     ¬(Cardinal.mk X ≤ 2 ^ Cardinal.continuum)
 
-/-- TBE-OP-8685: Space: locally arc connected, unique sequential limits, not KC. Does there exist a
-topological space that is locally arc connected, has unique sequential limits, and is not KC? -/
+/-- TBE-OP-8685: Space: locally injectively path connected, unique sequential limits, not KC.
+Does there exist a topological space that is locally injectively path connected, has unique
+sequential limits, and is not KC? -/
 def Curated100Frontier8685 : Prop :=
   ∃ (X : Type) (_ : TopologicalSpace X),
-    TopologyByExample.LocallyArcConnectedSpace X ∧
+    TopologyByExample.LocallyInjectivelyPathConnectedSpace X ∧
     TopologyByExample.UniqueSequentialLimitsSpace X ∧
     ¬(TopologyByExample.KCSpace X)
 
@@ -3160,12 +3161,12 @@ def Curated100Frontier8696 : Prop :=
     (SigmaCompactSpace X ∧ WeaklyLocallyCompactSpace X) ∧
     ¬(TopologyByExample.CountablyParacompactSpace X)
 
-/-- TBE-OP-8697: Space: locally arc connected, unique sequential limits, not KC square. Does there
-exist a topological space that is locally arc connected, has unique sequential limits, and does
-not have a KC square? -/
+/-- TBE-OP-8697: Space: locally injectively path connected, unique sequential limits, not KC
+square. Does there exist a topological space that is locally injectively path connected, has
+unique sequential limits, and does not have a KC square? -/
 def Curated100Frontier8697 : Prop :=
   ∃ (X : Type) (_ : TopologicalSpace X),
-    TopologyByExample.LocallyArcConnectedSpace X ∧
+    TopologyByExample.LocallyInjectivelyPathConnectedSpace X ∧
     TopologyByExample.UniqueSequentialLimitsSpace X ∧
     ¬(TopologyByExample.KCSquare X)
 
@@ -4997,5 +4998,23 @@ def Curated100Frontier11227 : Prop :=
     TopologyByExample.LocallyArcConnectedSpace X ∧
     TopologyByExample.UniqueSequentialLimitsSpace X ∧
     ¬(TopologyByExample.CoherentSpace X)
+
+/-- TBE-OP-11239: Space: locally arc connected, unique sequential limits, not KC (with arcs).
+Does there exist a topological space that is locally arc connected, has unique sequential limits,
+and is not KC, where arcs are embeddings of [0, 1]? -/
+def Curated100Frontier11239 : Prop :=
+  ∃ (X : Type) (_ : TopologicalSpace X),
+    TopologyByExample.LocallyArcConnectedSpace X ∧
+    TopologyByExample.UniqueSequentialLimitsSpace X ∧
+    ¬(TopologyByExample.KCSpace X)
+
+/-- TBE-OP-11240: Space: locally arc connected, unique sequential limits, not KC square (with
+arcs). Does there exist a topological space that is locally arc connected, has unique sequential
+limits, and does not have a KC square, where arcs are embeddings of [0, 1]? -/
+def Curated100Frontier11240 : Prop :=
+  ∃ (X : Type) (_ : TopologicalSpace X),
+    TopologyByExample.LocallyArcConnectedSpace X ∧
+    TopologyByExample.UniqueSequentialLimitsSpace X ∧
+    ¬(TopologyByExample.KCSquare X)
 
 end TopologyByExample.OpenProblems.FrontierMined

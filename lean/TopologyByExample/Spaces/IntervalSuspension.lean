@@ -20,7 +20,7 @@ if it contains the top point only when it contains a final segment of every spin
 of all but finitely many spines.
 
 * Each spine, closed up by the two poles, is an arc, and the basic neighbourhoods are stars around
-  a pole or intervals in a spine; so the space is locally arc connected.
+  a pole or intervals in a spine; so the space is locally injectively path connected.
 * Two points other than the two poles have disjoint neighbourhoods. A sequence converging to both
   poles either visits one spine infinitely often, and then cannot approach both ends of it, or
   visits each spine finitely often, and then avoids a neighbourhood of the bottom point.
@@ -445,7 +445,7 @@ theorem segInjective (i : ℝ) {a b : ℝ} (ha : a ∈ Icc (0 : ℝ) 1) (hb : b 
 /-- A space all of whose pairs of distinct points are joined by arcs inside `V` is arc
 connected as a subspace. -/
 theorem arcSub {V : Set Pt} (hV : ∀ x ∈ V, ∀ y ∈ V, x ≠ y →
-    ∃ p : Path x y, Injective p ∧ ∀ u, p u ∈ V) : ArcConnectedSpace V := by
+    ∃ p : Path x y, Injective p ∧ ∀ u, p u ∈ V) : InjectivelyPathConnectedSpace V := by
   refine ⟨fun x y hxy ↦ ?_⟩
   obtain ⟨p, hp, hpV⟩ := hV x x.property y y.property fun h ↦ hxy (Subtype.ext h)
   refine ⟨⟨⟨fun u ↦ ⟨p u, hpV u⟩, p.continuous.subtype_mk _⟩, Subtype.ext p.source,
@@ -468,7 +468,7 @@ theorem segArc {V : Set Pt} (i : ℝ) {x y : Pt} (hxy : x ≠ y) (hx : G i (pos 
 connected. -/
 theorem starArc {V : Set Pt} {e : ℝ} (he : e = 0 ∨ e = 1)
     (hstar : ∀ i t, t ∈ Icc (0 : ℝ) 1 → G i t ∈ V → ∀ v ∈ uIcc e t, G i v ∈ V) :
-    ArcConnectedSpace V := by
+    InjectivelyPathConnectedSpace V := by
   have hpole (i j : ℝ) : G i e = G j e := by
     rcases he with rfl | rfl
     · rw [gLe i le_rfl, gLe j le_rfl]
@@ -574,8 +574,8 @@ theorem starArc {V : Set Pt} {e : ℝ} (he : e = 0 ∨ e = 1)
       exact hstar (lab y) (pos y) (posMem y) ((gPosLab y).symm ▸ hyV) v hv⟩
 
 
-/-- The space is locally arc connected. -/
-theorem locallyArcConnectedSpace : LocallyArcConnectedSpace Pt := by
+/-- The space is locally injectively path connected. -/
+theorem locallyInjectivelyPathConnectedSpace : LocallyInjectivelyPathConnectedSpace Pt := by
   refine ⟨fun x U hU hx ↦ ?_⟩
   cases x with
   | bot =>

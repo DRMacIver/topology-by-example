@@ -41,7 +41,7 @@ open scoped ENNReal
 namespace TopologyByExample.BoundedHedgehog
 
 open TopologyByExample.CountableExceptionHedgehog
-  (restrictPath arcConnectedSpace_of trans_injective)
+  (restrictPath injectivelyPathConnectedSpace_of trans_injective)
 
 /-- The spine indices. -/
 abbrev I : Type := ℕ × ℝ
@@ -278,10 +278,10 @@ theorem legPathMemStar {U : Set Space} {i : I} {s : ℝ} (hs : arm i s ∈ star 
   · rw [h]
     exact armMemStar.2 fun t' ht' ↦ armMemStar.1 hs t' (ht'.trans hts)
 
-/-- Stars are arc connected. -/
-theorem arcConnectedSpaceStar {U : Set Space} :
-    TopologyByExample.ArcConnectedSpace (star U) := by
-  refine arcConnectedSpace_of fun x hx y hy hxy ↦ ?_
+/-- Stars are injectively path connected. -/
+theorem injectivelyPathConnectedSpaceStar {U : Set Space} :
+    TopologyByExample.InjectivelyPathConnectedSpace (star U) := by
+  refine injectivelyPathConnectedSpace_of fun x hx y hy hxy ↦ ?_
   rcases eqHubOrArm x with rfl | ⟨i, a, rfl⟩ <;>
     rcases eqHubOrArm y with rfl | ⟨j, b, rfl⟩
   · exact absurd rfl hxy
@@ -329,17 +329,18 @@ theorem isOpenArmImageIoo (i : I) (c d : ℝ) : IsOpen (arm i '' Ioo c d) := by
   · obtain ⟨t, -, ht⟩ := h
     exact absurd ht (armNeHub i t)
 
-/-- The hedgehog is locally arc connected. -/
-theorem locallyArcConnectedSpace : TopologyByExample.LocallyArcConnectedSpace Space := by
+/-- The hedgehog is locally injectively path connected. -/
+theorem locallyInjectivelyPathConnectedSpace :
+    TopologyByExample.LocallyInjectivelyPathConnectedSpace Space := by
   refine ⟨fun x U hU hx ↦ ?_⟩
   rcases eqHubOrArm x with rfl | ⟨i, t, rfl⟩
-  · exact ⟨star U, isOpenStar hU hx, hubMemStar U, starSubset hx, arcConnectedSpaceStar⟩
+  · exact ⟨star U, isOpenStar hU hx, hubMemStar U, starSubset hx, injectivelyPathConnectedSpaceStar⟩
   · obtain ⟨ε, hε, hball⟩ := Metric.isOpen_iff.1 (hU.1 i) t hx
     refine ⟨arm i '' Ioo (t - ε) (t + ε), isOpenArmImageIoo i _ _,
       ⟨t, ⟨by linarith, by linarith⟩, rfl⟩, ?_, ?_⟩
     · rintro _ ⟨r, hr, rfl⟩
       exact hball (by rw [Real.ball_eq_Ioo]; exact hr)
-    · refine arcConnectedSpace_of fun x hx y hy hxy ↦ ?_
+    · refine injectivelyPathConnectedSpace_of fun x hx y hy hxy ↦ ?_
       obtain ⟨a, ha, rfl⟩ := hx
       obtain ⟨b, hb, rfl⟩ := hy
       have hab : a ≠ b := fun h ↦ hxy (by rw [h])
@@ -479,5 +480,16 @@ theorem submetrizableSpace : TopologyByExample.SubmetrizableSpace Space := by
     continuous_iff_le_induced.1 continuousToTarget, ?_⟩⟩
   let _ : TopologicalSpace Space := TopologicalSpace.induced toTarget inferInstance
   exact (Topology.IsEmbedding.mk ⟨rfl⟩ injectiveToTarget).metrizableSpace
+
+/-- The hedgehog is Hausdorff, being submetrizable. -/
+theorem t2Space : T2Space Space :=
+  haveI := submetrizableSpace
+  inferInstance
+
+/-- The hedgehog is locally arc connected: it is Hausdorff, so its injective paths are arcs. -/
+theorem locallyArcConnectedSpace : TopologyByExample.LocallyArcConnectedSpace Space :=
+  haveI := t2Space
+  haveI := locallyInjectivelyPathConnectedSpace
+  .of_locallyInjectivelyPathConnectedSpace
 
 end TopologyByExample.BoundedHedgehog

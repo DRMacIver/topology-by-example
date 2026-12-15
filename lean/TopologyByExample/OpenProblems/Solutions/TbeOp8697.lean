@@ -16,9 +16,10 @@ public import Mathlib.Analysis.Complex.Basic
 public import Mathlib.Topology.Compactification.OnePoint.Basic
 
 /-!
-# A locally arc connected space with unique sequential limits without KC square (TBE-OP-8697)
+# Locally injectively path connected, unique sequential limits, no KC square (TBE-OP-8697)
 
-There is a locally arc connected space with unique sequential limits that does not have a KC
+There is a locally injectively path connected space with unique sequential limits that does not have
+a KC
 square.
 
 Let `H ⊆ ℂ` consist of `0` and the open segments `{t (1 + i / (n + 1)) | 0 < t < 1}`, `n ∈ ℕ`: a
@@ -29,7 +30,8 @@ one-point compactification `H ∪ {∞}`.
   of `0` converge in `ℂ` to the point `c ∉ H`. Hence the compact space `H ∪ {∞}` is not Hausdorff,
   and so its square is not KC.
 * `H` is Hausdorff, hence KC, so its one-point compactification has unique sequential limits.
-* Local arc connectedness. At `0`, the traces of the balls on `H` are unions of segments through
+* Local injective path connectedness. At `0`, the traces of the balls on `H` are unions of segments
+through
   `0`; at another point, a small convex neighbourhood meets `H` in an open segment of its spine. At
   `∞`, a neighbourhood contains the complement of a compact `K ⊆ H`; enlarge `K` to the compact
   set `{s z | z ∈ K ∪ {0}, 0 ≤ s ≤ 1}`. The rest of `H` is then closed upwards along each spine,
@@ -168,11 +170,11 @@ theorem uniqueSequentialLimitsSpace : UniqueSequentialLimitsSpace (OnePoint H) :
   have : KCSpace H := kcSpace_of_t2Space
   exact uniqueSequentialLimitsSpace_onePoint_of_kcSpace
 
-/-! ### Local arc connectedness of the fan -/
+/-! ### Local injective path connectedness of the fan -/
 
 /-- Near the origin, the fan is star-shaped. -/
 theorem exists_origin {U : Set H} (hU : IsOpen U) (hx : o ∈ U) :
-    ∃ V : Set H, IsOpen V ∧ o ∈ V ∧ V ⊆ U ∧ ArcConnectedSpace V := by
+    ∃ V : Set H, IsOpen V ∧ o ∈ V ∧ V ⊆ U ∧ InjectivelyPathConnectedSpace V := by
   obtain ⟨ε, hε, hball⟩ := Metric.isOpen_iff.1 hU o hx
   refine ⟨Metric.ball o ε, Metric.isOpen_ball, Metric.mem_ball_self hε, hball, ?_⟩
   have hstar : StarConvex ℝ 0 (Subtype.val '' Metric.ball o ε) := by
@@ -187,14 +189,15 @@ theorem exists_origin {U : Set H} (hU : IsOpen U) (hx : o ∈ U) :
     rw [dist_zero_right] at hw ⊢
     rw [norm_smul, Real.norm_of_nonneg hd]
     nlinarith [norm_nonneg w.val]
-  exact (Homeomorph.arcConnectedSpace_iff (IsEmbedding.subtypeVal.homeomorphImage _)).mpr
-    (arcConnectedSpace_of_starConvex hstar)
+  exact (Homeomorph.injectivelyPathConnectedSpace_iff (IsEmbedding.subtypeVal.homeomorphImage
+  _)).mpr
+    (injectivelyPathConnectedSpace_of_starConvex hstar)
 
 /-- Near a point of a spine, the fan is an open segment of that spine. -/
 theorem exists_window {n : ℕ} {s : ℝ} (hs0 : 0 < s) (hs1 : s < 1) {U : Set H} (hU : IsOpen U)
     (hx : (⟨sp n s, sp_mem hs0.le hs1⟩ : H) ∈ U) :
     ∃ V : Set H, IsOpen V ∧ (⟨sp n s, sp_mem hs0.le hs1⟩ : H) ∈ V ∧ V ⊆ U ∧
-      ArcConnectedSpace V := by
+      InjectivelyPathConnectedSpace V := by
   obtain ⟨ε, hε, hball⟩ := Metric.isOpen_iff.1 hU _ hx
   obtain ⟨δ, hδ, hδε⟩ := Metric.continuous_iff.1 (continuous_sp n) s ε hε
   set a := max (s / 2) (s - δ / 2) with ha
@@ -261,11 +264,12 @@ theorem exists_window {n : ℕ} {s : ℝ} (hs0 : 0 < s) (hs1 : s < 1) {U : Set H
     have hconv : Convex ℝ (Subtype.val '' (Subtype.val ⁻¹' O : Set H)) := by
       rw [heq]
       exact (convex_Ioo a b).linear_image _
-    exact (Homeomorph.arcConnectedSpace_iff (IsEmbedding.subtypeVal.homeomorphImage _)).mpr
-      (arcConnectedSpace_of_convex hconv)
+    exact (Homeomorph.injectivelyPathConnectedSpace_iff (IsEmbedding.subtypeVal.homeomorphImage
+    _)).mpr
+      (injectivelyPathConnectedSpace_of_convex hconv)
 
-/-- The fan is locally arc connected. -/
-theorem locallyArcConnectedSpace : LocallyArcConnectedSpace H := by
+/-- The fan is locally injectively path connected. -/
+theorem locallyInjectivelyPathConnectedSpace : LocallyInjectivelyPathConnectedSpace H := by
   refine ⟨fun x U hU hx ↦ ?_⟩
   rcases x.property with h0 | ⟨n, s, hs0, hs1, he⟩
   · have hxo : x = o := Subtype.ext h0
@@ -387,10 +391,10 @@ theorem exists_path_subtype {Y : Type*} [TopologicalSpace Y] {S : Set Y} {x y : 
      target' := Subtype.ext p.target },
    fun _ _ e ↦ hp (congrArg Subtype.val e)⟩
 
-/-- A set whose finite points run up their spines inside the set is arc connected. -/
-theorem arcConnectedSpace_of_upward {V : Set (OnePoint H)}
+/-- A set whose finite points run up their spines inside the set is injectively path connected. -/
+theorem injectivelyPathConnectedSpace_of_upward {V : Set (OnePoint H)}
     (hV : ∀ x ∈ V, x ≠ ∞ → ∃ n a, 0 < a ∧ a < 1 ∧ x = g n a ∧ ∀ b, a ≤ b → g n b ∈ V) :
-    ArcConnectedSpace V := by
+    InjectivelyPathConnectedSpace V := by
   have hseg {n : ℕ} {a b c : ℝ} (hc : ∀ d, c ≤ d → g n d ∈ V) (hca : c ≤ a) (hcb : c ≤ b)
       (t : unitInterval) : seg n a b t ∈ V := by
     rw [seg_apply]
@@ -459,9 +463,9 @@ theorem continuous_scale : Continuous scale :=
   ((continuous_subtypeVal.comp continuous_snd).smul
     (continuous_subtypeVal.comp continuous_fst)).subtype_mk _
 
-/-- Small arc-connected neighbourhoods of `∞`. -/
+/-- Small ainjectively path-connected neighbourhoods of `∞`. -/
 theorem exists_infty {U : Set (OnePoint H)} (hU : IsOpen U) (hx : ∞ ∈ U) :
-    ∃ V : Set (OnePoint H), IsOpen V ∧ ∞ ∈ V ∧ V ⊆ U ∧ ArcConnectedSpace V := by
+    ∃ V : Set (OnePoint H), IsOpen V ∧ ∞ ∈ V ∧ V ⊆ U ∧ InjectivelyPathConnectedSpace V := by
   obtain ⟨-, hK⟩ := (isOpen_iff_of_mem hx).1 hU
   set K : Set H := ((↑) ⁻¹' U : Set H)ᶜ
   set L : Set H := scale '' (insert o K ×ˢ univ)
@@ -477,7 +481,7 @@ theorem exists_infty {U : Set (OnePoint H)} (hU : IsOpen U) (hx : ∞ ∈ U) :
     | coe z =>
       exact hxV ⟨z, ⟨(z, 1), ⟨mem_insert_of_mem o hxU, mem_univ _⟩,
         Subtype.ext (one_smul ℝ _)⟩, rfl⟩
-  · apply arcConnectedSpace_of_upward
+  · apply injectivelyPathConnectedSpace_of_upward
     intro x hxV hxi
     induction x using OnePoint.rec with
     | infty => exact (hxi rfl).elim
@@ -507,9 +511,10 @@ theorem exists_infty {U : Set (OnePoint H)} (hU : IsOpen U) (hx : ∞ ∈ U) :
       · rw [g_eq_infty_iff.2 (not_lt.1 hb1)]
         exact fun ⟨w, _, hw⟩ ↦ coe_ne_infty w hw
 
-/-- The one-point compactification of the fan is locally arc connected. -/
-theorem locallyArcConnectedSpace_onePoint : LocallyArcConnectedSpace (OnePoint H) := by
-  have := locallyArcConnectedSpace
+/-- The one-point compactification of the fan is locally injectively path connected. -/
+theorem locallyInjectivelyPathConnectedSpace_onePoint : LocallyInjectivelyPathConnectedSpace
+(OnePoint H) := by
+  have := locallyInjectivelyPathConnectedSpace
   refine ⟨fun x U hU hx ↦ ?_⟩
   induction x using OnePoint.rec with
   | infty => exact exists_infty hU hx
@@ -518,10 +523,11 @@ theorem locallyArcConnectedSpace_onePoint : LocallyArcConnectedSpace (OnePoint H
 end SpineFan
 
 /-- TBE-OP-8697: the one-point compactification of a fan of segments converging to a missing
-segment is locally arc connected and has unique sequential limits, but its square is not KC. -/
+segment is locally injectively path connected and has unique sequential limits, but its square is
+not KC. -/
 theorem curated100Frontier8697 :
     TopologyByExample.OpenProblems.FrontierMined.Curated100Frontier8697 :=
-  ⟨OnePoint SpineFan.H, inferInstance, SpineFan.locallyArcConnectedSpace_onePoint,
+  ⟨OnePoint SpineFan.H, inferInstance, SpineFan.locallyInjectivelyPathConnectedSpace_onePoint,
     SpineFan.uniqueSequentialLimitsSpace, SpineFan.not_kcSquare⟩
 
 end TopologyByExample.OpenProblems.Solutions.TbeOp8697

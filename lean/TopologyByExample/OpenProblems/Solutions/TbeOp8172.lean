@@ -90,8 +90,8 @@ lemma tendsto_pt_two_pow : Tendsto (fun k : ℕ ↦ pt (2 ^ k)) atTop (𝓝 0) :
   have : ((2 : ℝ) ^ (k - n)) = ((2 ^ (k - n) : ℕ) : ℝ) := by push_cast; rfl
   rw [this, ← nsmul_one, AddCircle.coe_nsmul, AddCircle.coe_period, smul_zero]
 
-/-- The solenoid line is arc connected. -/
-theorem arcConnectedSpace : ArcConnectedSpace SolenoidLine := by
+/-- Distinct points of the solenoid line are joined by injective paths: segments of the line. -/
+theorem injectivelyPathConnectedSpace : InjectivelyPathConnectedSpace SolenoidLine := by
   refine ⟨fun x y hxy ↦ ?_⟩
   obtain ⟨a, ha⟩ := x.property
   obtain ⟨b, hb⟩ := y.property
@@ -109,6 +109,11 @@ theorem arcConnectedSpace : ArcConnectedSpace SolenoidLine := by
     injective_solenoidParam (congrArg Subtype.val hst)
   have h2 : (b - a) ≠ 0 := sub_ne_zero.2 hab.symm
   exact Subtype.ext (mul_right_cancel₀ h2 (add_left_cancel h1))
+
+/-- The solenoid line is arc connected: it is Hausdorff, so its injective paths are arcs. -/
+theorem arcConnectedSpace : ArcConnectedSpace SolenoidLine :=
+  haveI := injectivelyPathConnectedSpace
+  .of_injectivelyPathConnectedSpace
 
 /-- The solenoid line is homogeneous, being a topological group. -/
 theorem homogeneousSpace : HomogeneousSpace SolenoidLine :=

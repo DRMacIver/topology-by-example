@@ -101,7 +101,9 @@ theorem locallyPathConnectedSpace : LocallyPathConnectedSpace grid := by
 /-- The rational grid is locally arc connected. -/
 theorem locallyArcConnectedSpace : LocallyArcConnectedSpace grid := by
   have := locallyPathConnectedSpace
-  exact locallyArcConnectedSpace_of_t2_locallyPathConnected
+  have : LocallyInjectivelyPathConnectedSpace grid :=
+    locallyInjectivelyPathConnectedSpace_of_t2_locallyPathConnected
+  exact .of_locallyInjectivelyPathConnectedSpace
 
 /-- A real function on the grid that never takes a rational value on a preconnected set is
 constant on it. -/

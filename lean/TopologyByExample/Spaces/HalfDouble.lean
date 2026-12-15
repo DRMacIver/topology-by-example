@@ -494,7 +494,9 @@ theorem locallyArcConnectedSpace [T2Space R] [LocallyArcConnectedSpace R] (H : H
         exact isPathConnected_iff_pathConnectedSpace.mpr inferInstance
       have : PathConnectedSpace (twinNbhd p A V) :=
         isPathConnected_iff_pathConnectedSpace.mp (isPathConnected_twinNbhd H hpV hVp)
-      exact arcConnectedSpace_of_t2_pathPreconnected
+      have : InjectivelyPathConnectedSpace (twinNbhd p A V) :=
+        injectivelyPathConnectedSpace_of_t2_pathPreconnected
+      exact .of_injectivelyPathConnectedSpace
 
 /-- The new space is not coherent. -/
 theorem not_coherentSpace [T2Space R] [PathConnectedSpace R] (H : Hyp p A) :

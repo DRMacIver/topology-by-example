@@ -4,7 +4,7 @@ kind: implication
 hypotheses: [real-tvs-topology]
 conclusion: locally-arc-connected
 status: lean
-lean: TopologyByExample.locallyArcConnected_of_vector
+lean: TopologyByExample.locallyInjectivelyPathConnected_of_vector
 ---
 ## Statement
 

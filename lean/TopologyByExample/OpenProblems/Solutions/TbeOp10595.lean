@@ -9,10 +9,11 @@ public import TopologyByExample.OpenProblems.FrontierMined.Curated100Shard07
 public import TopologyByExample.Spaces.LineTwoTops
 
 /-!
-# A locally arc connected space with a countable dispersion set that is not sober (TBE-OP-10595)
+# Locally injectively path connected, countable dispersion set, not sober (TBE-OP-10595)
 
 The real line with two indistinguishable points whose only neighbourhood is the whole space
-(`TopologyByExample.LineTwoTops.Sp`) is locally arc connected and has a countable dispersion set;
+(`TopologyByExample.LineTwoTops.Sp`) is locally injectively path connected and has a countable
+dispersion set;
 it is not `T₀`, hence not sober.
 
 This file was written by Claude Opus 5.5 (Anthropic's AI model) working under the direction of
@@ -27,6 +28,6 @@ namespace TopologyByExample.OpenProblems.Solutions.TbeOp10595
 theorem curated100Frontier10595 :
     TopologyByExample.OpenProblems.FrontierMined.Curated100Frontier10595 :=
   ⟨LineTwoTops.Sp, inferInstance, LineTwoTops.hasCountableDispersionSet,
-    LineTwoTops.locallyArcConnectedSpace, fun h ↦ LineTwoTops.notT0Space h.toT0Space⟩
+    LineTwoTops.locallyInjectivelyPathConnectedSpace, fun h ↦ LineTwoTops.notT0Space h.toT0Space⟩
 
 end TopologyByExample.OpenProblems.Solutions.TbeOp10595

@@ -509,11 +509,12 @@ def Curated100Frontier7822 : Prop :=
     TopologyByExample.RigidSpace X ∧
     ¬(TopologyByExample.PSpace X)
 
-/-- TBE-OP-7823: Space: locally arc connected, radial, not sequential. Does there exist a
-topological space that is locally arc connected, is radial, and is not sequential? -/
+/-- TBE-OP-7823: Space: locally injectively path connected, radial, not sequential. Does there
+exist a topological space that is locally injectively path connected, is radial, and is not
+sequential? -/
 def Curated100Frontier7823 : Prop :=
   ∃ (X : Type) (_ : TopologicalSpace X),
-    TopologyByExample.LocallyArcConnectedSpace X ∧
+    TopologyByExample.LocallyInjectivelyPathConnectedSpace X ∧
     TopologyByExample.RadialSpace X ∧
     ¬(SequentialSpace X)
 
@@ -4935,5 +4936,14 @@ def Curated100Frontier8342 : Prop :=
     TopologyByExample.HasCountableDispersionSet X ∧
     TopologyByExample.RigidSpace X ∧
     ¬(SigmaCompactSpace X)
+
+/-- TBE-OP-11238: Space: locally arc connected, radial, not sequential (with arcs). Does there
+exist a topological space that is locally arc connected, is radial, and is not sequential, where
+arcs are embeddings of [0, 1]? -/
+def Curated100Frontier11238 : Prop :=
+  ∃ (X : Type) (_ : TopologicalSpace X),
+    TopologyByExample.LocallyArcConnectedSpace X ∧
+    TopologyByExample.RadialSpace X ∧
+    ¬(SequentialSpace X)
 
 end TopologyByExample.OpenProblems.FrontierMined
