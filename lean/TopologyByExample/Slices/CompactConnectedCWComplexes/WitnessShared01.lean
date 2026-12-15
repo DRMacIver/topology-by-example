@@ -9,6 +9,7 @@ public import TopologyByExample.Slices.CompactConnectedCWComplexes.WitnessCore
 import TopologyByExample.Axioms.TowerNumber
 import TopologyByExample.Operators.ClosedExtension
 import TopologyByExample.Operators.CountablePower
+import TopologyByExample.Operators.HedgehogCone
 import TopologyByExample.Operators.OnePoint
 import TopologyByExample.Operators.OpenExtension
 import TopologyByExample.Operators.PointwiseFunctionSpace
@@ -17,6 +18,7 @@ import TopologyByExample.Operators.ProductTransfers
 import TopologyByExample.Operators.SmythPowerdomain.Basic
 import TopologyByExample.Operators.SmythPowerdomain.Rat
 import TopologyByExample.Operators.Sum
+public import TopologyByExample.Spaces.AntipodalSequences
 public import TopologyByExample.Spaces.CWManifoldLandmarks
 public import TopologyByExample.Spaces.CWThetaProductsCircle
 public import TopologyByExample.Spaces.CWWedgeLandmarks
@@ -26,7 +28,10 @@ public import TopologyByExample.Spaces.CWWildOrbits
 public import TopologyByExample.Spaces.Circle
 public import TopologyByExample.Spaces.CircleTwoOrigins
 public import TopologyByExample.Spaces.ClosureComplementOriginal
+public import TopologyByExample.Spaces.FixedPointPseudocircle
 public import TopologyByExample.Spaces.OpenNatIndiscreteLoopCircle
+public import TopologyByExample.Spaces.Presentation.Cells
+public import TopologyByExample.Spaces.Presentation.ConeHomology
 public import TopologyByExample.Spaces.RealProjectivePlane
 public import TopologyByExample.Spaces.RigidContinuumCube
 public import TopologyByExample.Spaces.Sphere
@@ -38,6 +43,7 @@ import TopologyByExample.Theorems.AlexandrovSpaces
 public import TopologyByExample.Theorems.ArcConnectedness
 public import TopologyByExample.Theorems.ArcPathTools
 import TopologyByExample.Theorems.ArcTransfers
+import TopologyByExample.Theorems.BlockPermutations
 import TopologyByExample.Theorems.BoundedClosedHausdorff
 public import TopologyByExample.Theorems.CWComplexProperties
 public import TopologyByExample.Theorems.CWRP2Antipodal
@@ -48,10 +54,13 @@ import TopologyByExample.Theorems.CocountableTopology
 import TopologyByExample.Theorems.CofiniteTopology
 import TopologyByExample.Theorems.CoherentOpenUnion
 import TopologyByExample.Theorems.CollectionwiseNormal
+import TopologyByExample.Theorems.CompactAbelian.ProductChars
 public import TopologyByExample.Theorems.CompactHausdorffBatch2Harvest
 public import TopologyByExample.Theorems.CompactHausdorffExamples
 import TopologyByExample.Theorems.CompactPathlessCone
 import TopologyByExample.Theorems.CompactnessVariants
+import TopologyByExample.Theorems.CompletelyNormalCoherent
+import TopologyByExample.Theorems.ConeIntegers
 public import TopologyByExample.Theorems.Connectedness
 import TopologyByExample.Theorems.ConnectednessExtremes
 import TopologyByExample.Theorems.CountableDispersionSet
@@ -69,6 +78,7 @@ import TopologyByExample.Theorems.DowkerAlephTwo.Ordinals
 import TopologyByExample.Theorems.DowkerAlephTwo.Topology
 import TopologyByExample.Theorems.Effros
 import TopologyByExample.Theorems.ExcludedPointTopologies
+import TopologyByExample.Theorems.ExtremallyDisconnectedOrder
 import TopologyByExample.Theorems.FilterAttachment
 import TopologyByExample.Theorems.FortSpaces
 import TopologyByExample.Theorems.FortissimoSpaces
@@ -84,6 +94,7 @@ import TopologyByExample.Theorems.IntervalGaps
 import TopologyByExample.Theorems.KappaDowker.Basic
 import TopologyByExample.Theorems.KappaDowker.Cardinals
 import TopologyByExample.Theorems.KappaDowker.Normal
+import TopologyByExample.Theorems.Lawrence.PressingDown
 import TopologyByExample.Theorems.LinesWithOrigins
 import TopologyByExample.Theorems.LinkedFilterRecursion
 import TopologyByExample.Theorems.LowerSetTopology
@@ -96,6 +107,8 @@ import TopologyByExample.Theorems.Morita.ChibaPrzymusinskiRudin.BingSpace
 import TopologyByExample.Theorems.Morita.MichaelType
 import TopologyByExample.Theorems.OnePointWithTop
 import TopologyByExample.Theorems.OpenNatExtension
+import TopologyByExample.Theorems.OrderCountablyMetacompact
+public import TopologyByExample.Theorems.OrderExtra
 import TopologyByExample.Theorems.PSpaces
 import TopologyByExample.Theorems.PSpacesPermanence
 import TopologyByExample.Theorems.Paracompactness
@@ -114,6 +127,7 @@ import TopologyByExample.Theorems.PrueferPart01
 import TopologyByExample.Theorems.RayExtensions
 import TopologyByExample.Theorems.Realcompact
 import TopologyByExample.Theorems.RearrangementNumber.Riemann
+import TopologyByExample.Theorems.RegularOpenAlgebra
 import TopologyByExample.Theorems.Separation
 import TopologyByExample.Theorems.SeparationQuotient
 import TopologyByExample.Theorems.SeparationVariants
@@ -123,6 +137,7 @@ import TopologyByExample.Theorems.SigmaDiscreteBase
 import TopologyByExample.Theorems.SigmaLocallyFiniteBase
 import TopologyByExample.Theorems.SingularHomologyMayerVietoris
 import TopologyByExample.Theorems.SlitCompletion
+import TopologyByExample.Theorems.SmallCardinalityLargeWeight
 import TopologyByExample.Theorems.SmallClasses
 import TopologyByExample.Theorems.StationaryGraphTail
 import TopologyByExample.Theorems.StationaryGraphTopology
@@ -377,31 +392,34 @@ theorem factS4LGU2DRFLIA : PreconnectedSpace unitInterval :=
   propLogicOVQ5B3QYRHE2 _ _ factIVXFGWZB3ELY (fun _ ↦ «conditional_rule.fixed-point-property-implies-connected» (X := (unitInterval)))
 theorem fact6JIIX4VPO64F : TopologyByExample.CWComplexSpace unitInterval := TopologyByExample.CWManifolds.unitInterval_cwComplexSpace
 theorem factDQ6VXZR7LGYD : TopologyByExample.DimAtMostOneSpace unitInterval := TopologyByExample.PolishSpaces.unitInterval_dimAtMostOne
+theorem factCXLT2KSOIZ5H : TopologyByExample.EmbeddableInRealLine unitInterval := TopologyByExample.PolishSpaces.unitInterval_embeddableInRealLine
 theorem factPBYDCH2OKAYR : TopologyByExample.RationallyAcyclicSpace unitInterval :=
   propLogic2ONNXVYZFURY _ _ factKUOPZWI4E7GA (fun _ ↦ «conditional_rule.contractible-implies-rationally-acyclic» (X := (unitInterval)))
 theorem factBFEQHTSZOIDB : ¬(TopologyByExample.EulerCharacteristicZeroSpace unitInterval) :=
   propLogic27A7SAUGIGCQ _ _ factPBYDCH2OKAYR (fun _ ↦ «conditional_rule.rationally-acyclic-implies-not-euler-characteristic-zero» (X := (unitInterval)))
-theorem factOCJTHFF7Y6HF : SimplyConnectedSpace unitInterval :=
-  propLogic2ONNXVYZFURY _ _ factKUOPZWI4E7GA (fun _ ↦ «conditional_rule.contractible-implies-simply-connected» (X := (unitInterval)))
+theorem factLZSFFNQ5REDI : TopologyByExample.GeneralizedOrderedSpace unitInterval :=
+  propLogic2ONNXVYZFURY _ _ factCXLT2KSOIZ5H (fun _ ↦ «conditional_rule.embeddable-in-real-line-implies-go-space» (X := (unitInterval)))
 theorem factP63KEP37MBU5 : TopologyByExample.FiniteFundamentalGroupSpace unitInterval :=
-  propLogicOVQ5B3QYRHE2 _ _ factOCJTHFF7Y6HF (fun _ ↦ «conditional_rule.simply-connected-implies-finite-fundamental-group» (X := (unitInterval)))
+  propLogicOVQ5B3QYRHE2 _ _ factLZSFFNQ5REDI (fun _ ↦ «conditional_rule.go-space-implies-finite-fundamental-group» (X := (unitInterval)))
 theorem factXFQCT3HWLR65 : TopologyByExample.FinitelyManyOrbitsSpace unitInterval := TopologyByExample.HomeoGroups.unitInterval_finitelyManyOrbits
 theorem factVBLXYDUTCYOT : TopologyByExample.AdmitsHSpaceStructure unitInterval := TopologyByExample.CWManifolds.unitInterval_admitsHSpaceStructure
+theorem factOCJTHFF7Y6HF : SimplyConnectedSpace unitInterval :=
+  propLogic2ONNXVYZFURY _ _ factKUOPZWI4E7GA (fun _ ↦ «conditional_rule.contractible-implies-simply-connected» (X := (unitInterval)))
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
 theorem factWZYTKGVRDETY : TopologyByExample.TorsionFreeFundamentalGroupSpace unitInterval := by
   first
   | infer_instance
   |
-    have h130 : (∃ o : LinearOrder unitInterval, @OrderTopology unitInterval _ o.toPreorder) → (TopologyByExample.TorsionFreeFundamentalGroupSpace unitInterval) := by
+    have h132 : (∃ o : LinearOrder unitInterval, @OrderTopology unitInterval _ o.toPreorder) → (TopologyByExample.TorsionFreeFundamentalGroupSpace unitInterval) := by
       clear * -
       let X : Type _ := unitInterval
       intro h1
       first
       | exact («conditional_rule.linearly-orderable-implies-torsion-free-fundamental-group» (X := X) (h1 := h1) : TopologyByExample.TorsionFreeFundamentalGroupSpace unitInterval)
       | exact («conditional_rule.linearly-orderable-implies-torsion-free-fundamental-group» (X := X) (h1 := ⟨inferInstance, h1.choose_spec⟩) : TopologyByExample.TorsionFreeFundamentalGroupSpace unitInterval)
-    have h129 : TopologyByExample.TorsionFreeFundamentalGroupSpace unitInterval := propLogic2ONNXVYZFURY (∃ o : LinearOrder unitInterval, @OrderTopology unitInterval _ o.toPreorder) (TopologyByExample.TorsionFreeFundamentalGroupSpace unitInterval) fact3J46DJHMDNEY h130
-    exact h129
+    have h131 : TopologyByExample.TorsionFreeFundamentalGroupSpace unitInterval := propLogic2ONNXVYZFURY (∃ o : LinearOrder unitInterval, @OrderTopology unitInterval _ o.toPreorder) (TopologyByExample.TorsionFreeFundamentalGroupSpace unitInterval) fact3J46DJHMDNEY h132
+    exact h131
 theorem fact72EY3N6E63R5 : TopologyByExample.TorsionFreeHomologySpace unitInterval :=
   propLogicEQZXJHKU5NX6 _ _ _ _ fact6JIIX4VPO64F fact4WUNBJAIIFDP factDQ6VXZR7LGYD (fun _ _ _ ↦ «conditional_rule.cw-compact-dim1-implies-torsion-free-homology» (X := (unitInterval)))
 theorem factAXCPW6GDAWAS : TopologyByExample.TrivialFirstHomologySpace unitInterval :=

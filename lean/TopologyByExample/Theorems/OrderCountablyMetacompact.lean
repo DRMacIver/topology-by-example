@@ -40,8 +40,8 @@ lie in `G n`. It is closed because inside each class it is a finite union of clo
 
 linearly ordered space, order topology, countably metacompact, countably paracompact
 
-This file was written by Claude (Anthropic's AI model) working under the direction of
-David R. MacIver, who reviews it and is responsible for it.
+This file was written by Claude (Anthropic's AI model) and extended by Codex (OpenAI's AI
+model) working under the direction of David R. MacIver, who reviews it and is responsible for it.
 -/
 
 @[expose] public section
@@ -95,9 +95,13 @@ theorem countablyMetacompactSpace_of_exists_closed_shrinking
 
 section Order
 
-variable [LinearOrder X] [OrderTopology X]
+variable [LinearOrder X]
 
-/-- In a linearly ordered space, a point of the closure of an order-connected set that does not
+section Convex
+
+variable [ClosedIicTopology X] [ClosedIciTopology X]
+
+/-- With open rays, a point of the closure of an order-connected set that does not
 belong to the set is its supremum or its infimum. -/
 theorem isLUB_or_isGLB_of_mem_closure_of_notMem {S : Set X} [hS : OrdConnected S] {w : X}
     (hw : w ∈ closure S) (hwS : w ∉ S) : IsLUB S w ∨ IsGLB S w := by
@@ -116,7 +120,7 @@ theorem isLUB_or_isGLB_of_mem_closure_of_notMem {S : Set X} [hS : OrdConnected S
     obtain ⟨s, hsu, hsS⟩ := mem_closure_iff.1 hw (Iio u) isOpen_Iio (lt_of_not_ge hlt)
     exact (hu hsS).not_gt hsu
 
-/-- In a linearly ordered space covered by an increasing sequence of sets, the closure of an
+/-- With open rays and an increasing sequence of sets covering the space, the closure of an
 order-connected subset of one of them is contained in a later one. -/
 theorem exists_closure_subset_of_ordConnected {G : ℕ → Set X} (hG : Monotone G)
     (hGu : ⋃ n, G n = univ) {S : Set X} [OrdConnected S] {m : ℕ} (hS : S ⊆ G m) :
@@ -137,9 +141,10 @@ theorem exists_closure_subset_of_ordConnected {G : ℕ → Set X} (hG : Monotone
     · exact hG ((le_max_left _ _).trans (le_max_right _ _)) (h₁ w h)
     · exact hG ((le_max_right _ _).trans (le_max_right _ _)) (h₂ w h)
 
-/-- In a linearly ordered space, every increasing sequence of open sets covering the space can be
-shrunk to a sequence of closed sets covering the space. -/
-theorem exists_closed_shrinking_of_orderTopology (G : ℕ → Set X) (hG : Monotone G)
+/-- Open rays and a convex neighbourhood basis suffice for closed shrinkings. -/
+theorem exists_closed_shrinking_of_convex_basis
+    (hb : ∀ x : X, ∀ U ∈ 𝓝 x, ∃ V ∈ 𝓝 x, OrdConnected V ∧ V ⊆ U)
+    (G : ℕ → Set X) (hG : Monotone G)
     (hGo : ∀ n, IsOpen (G n)) (hGu : ⋃ n, G n = univ) :
     ∃ C : ℕ → Set X, (∀ n, IsClosed (C n)) ∧ (∀ n, C n ⊆ G n) ∧ ⋃ n, C n = univ := by
   -- Two points are equivalent if the interval between them lies in some `G n`.
@@ -163,8 +168,9 @@ theorem exists_closed_shrinking_of_orderTopology (G : ℕ → Set X) (hG : Monot
   · -- Near `z` the set is a finite union of closed sets, because the class of `z` is open.
     refine isClosed_of_closure_subset fun z hz ↦ ?_
     obtain ⟨k, hk⟩ := mem_iUnion.1 (hGu.symm ▸ mem_univ z)
-    have hN : ordConnectedComponent (G k) z ∈ 𝓝 z :=
-      ordConnectedComponent_mem_nhds.2 ((hGo k).mem_nhds hk)
+    obtain ⟨V, hv, hc, hsub⟩ := hb z _ ((hGo k).mem_nhds hk)
+    have hN : ordConnectedComponent (G k) z ∈ 𝓝 z := mem_of_superset hv fun y hy ↦
+      mem_ordConnectedComponent.mpr ((hc.uIcc_subset (mem_of_mem_nhds hv) hy).trans hsub)
     let F : Set X := ⋃ m ∈ {m | m ≤ n ∧ T m (p z) ⊆ G n}, T m (p z)
     have hfin : {m | m ≤ n ∧ T m (p z) ⊆ G n}.Finite := (finite_Iic n).subset fun m hm ↦ hm.1
     have hF : IsClosed F := hfin.isClosed_biUnion fun m _ ↦ isClosed_closure
@@ -185,6 +191,19 @@ theorem exists_closed_shrinking_of_orderTopology (G : ℕ → Set X) (hG : Monot
       (S := ordConnectedComponent (G m) (p z)) (m := m) ordConnectedComponent_subset
     exact mem_iUnion.2 ⟨max m n, m, le_max_left _ _,
       subset_closure (mem_ordConnectedComponent.2 hm), hn.trans (hG (le_max_right _ _))⟩
+
+end Convex
+
+variable [OrderTopology X]
+
+/-- In a linearly ordered space, every increasing sequence of open sets covering the space can be
+shrunk to a sequence of closed sets covering the space. -/
+theorem exists_closed_shrinking_of_orderTopology (G : ℕ → Set X) (hG : Monotone G)
+    (hGo : ∀ n, IsOpen (G n)) (hGu : ⋃ n, G n = univ) :
+    ∃ C : ℕ → Set X, (∀ n, IsClosed (C n)) ∧ (∀ n, C n ⊆ G n) ∧ ⋃ n, C n = univ := by
+  refine exists_closed_shrinking_of_convex_basis ?_ G hG hGo hGu
+  intro x U hu
+  exact ⟨_, ordConnectedComponent_mem_nhds.2 hu, inferInstance, ordConnectedComponent_subset⟩
 
 /-- A linearly ordered space with the order topology is countably metacompact. -/
 instance (priority := 100) OrderTopology.countablyMetacompactSpace :

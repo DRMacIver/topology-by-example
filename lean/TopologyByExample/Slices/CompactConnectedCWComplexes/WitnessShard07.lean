@@ -11,6 +11,7 @@ import TopologyByExample.Slices.CompactConnectedCWComplexes.WitnessShared00
 import TopologyByExample.Axioms.TowerNumber
 import TopologyByExample.Operators.ClosedExtension
 import TopologyByExample.Operators.CountablePower
+import TopologyByExample.Operators.HedgehogCone
 import TopologyByExample.Operators.OnePoint
 import TopologyByExample.Operators.OpenExtension
 import TopologyByExample.Operators.PointwiseFunctionSpace
@@ -19,6 +20,7 @@ import TopologyByExample.Operators.ProductTransfers
 import TopologyByExample.Operators.SmythPowerdomain.Basic
 import TopologyByExample.Operators.SmythPowerdomain.Rat
 import TopologyByExample.Operators.Sum
+public import TopologyByExample.Spaces.AntipodalSequences
 public import TopologyByExample.Spaces.CWGraphManifoldSticks
 public import TopologyByExample.Spaces.CWGraphProducts
 import TopologyByExample.Spaces.CWManifoldLandmarks
@@ -30,13 +32,17 @@ public import TopologyByExample.Spaces.CWWildOrbits
 public import TopologyByExample.Spaces.CWWildProfiles
 public import TopologyByExample.Spaces.Circle
 public import TopologyByExample.Spaces.CircleTwoOrigins
+public import TopologyByExample.Spaces.FixedPointPseudocircle
 public import TopologyByExample.Spaces.OpenNatIndiscreteLoopCircle
+public import TopologyByExample.Spaces.Presentation.Cells
+public import TopologyByExample.Spaces.Presentation.ConeHomology
 public import TopologyByExample.Spaces.RealProjectivePlane
 public import TopologyByExample.Spaces.Sphere
 public import TopologyByExample.Spaces.WheelAdditionalProperties
 import TopologyByExample.Theorems.AlexandrovSpaces
 import TopologyByExample.Theorems.ArcConnectedness
 import TopologyByExample.Theorems.ArcTransfers
+import TopologyByExample.Theorems.BlockPermutations
 import TopologyByExample.Theorems.BoundedClosedHausdorff
 public import TopologyByExample.Theorems.CWComplexProperties
 import TopologyByExample.Theorems.CauchySequenceCompletion
@@ -45,8 +51,11 @@ import TopologyByExample.Theorems.CocountableTopology
 import TopologyByExample.Theorems.CofiniteTopology
 import TopologyByExample.Theorems.CoherentOpenUnion
 import TopologyByExample.Theorems.CollectionwiseNormal
+import TopologyByExample.Theorems.CompactAbelian.ProductChars
 import TopologyByExample.Theorems.CompactPathlessCone
 import TopologyByExample.Theorems.CompactnessVariants
+import TopologyByExample.Theorems.CompletelyNormalCoherent
+import TopologyByExample.Theorems.ConeIntegers
 import TopologyByExample.Theorems.Connectedness
 import TopologyByExample.Theorems.ConnectednessExtremes
 import TopologyByExample.Theorems.CountableDispersionSet
@@ -64,6 +73,7 @@ import TopologyByExample.Theorems.DowkerAlephTwo.Ordinals
 import TopologyByExample.Theorems.DowkerAlephTwo.Topology
 import TopologyByExample.Theorems.Effros
 import TopologyByExample.Theorems.ExcludedPointTopologies
+import TopologyByExample.Theorems.ExtremallyDisconnectedOrder
 import TopologyByExample.Theorems.FilterAttachment
 import TopologyByExample.Theorems.FortSpaces
 import TopologyByExample.Theorems.FortissimoSpaces
@@ -78,6 +88,7 @@ import TopologyByExample.Theorems.IntervalGaps
 import TopologyByExample.Theorems.KappaDowker.Basic
 import TopologyByExample.Theorems.KappaDowker.Cardinals
 import TopologyByExample.Theorems.KappaDowker.Normal
+import TopologyByExample.Theorems.Lawrence.PressingDown
 import TopologyByExample.Theorems.LinesWithOrigins
 import TopologyByExample.Theorems.LinkedFilterRecursion
 import TopologyByExample.Theorems.LowerSetTopology
@@ -90,6 +101,7 @@ import TopologyByExample.Theorems.Morita.ChibaPrzymusinskiRudin.BingSpace
 import TopologyByExample.Theorems.Morita.MichaelType
 import TopologyByExample.Theorems.OnePointWithTop
 import TopologyByExample.Theorems.OpenNatExtension
+import TopologyByExample.Theorems.OrderCountablyMetacompact
 import TopologyByExample.Theorems.PSpaces
 import TopologyByExample.Theorems.PSpacesPermanence
 import TopologyByExample.Theorems.Paracompactness
@@ -106,6 +118,7 @@ import TopologyByExample.Theorems.PrueferPart01
 import TopologyByExample.Theorems.RayExtensions
 import TopologyByExample.Theorems.Realcompact
 import TopologyByExample.Theorems.RearrangementNumber.Riemann
+import TopologyByExample.Theorems.RegularOpenAlgebra
 import TopologyByExample.Theorems.Separation
 import TopologyByExample.Theorems.SeparationQuotient
 import TopologyByExample.Theorems.SeparationVariants
@@ -115,6 +128,7 @@ import TopologyByExample.Theorems.SigmaDiscreteBase
 import TopologyByExample.Theorems.SigmaLocallyFiniteBase
 import TopologyByExample.Theorems.SingularHomologyMayerVietoris
 import TopologyByExample.Theorems.SlitCompletion
+import TopologyByExample.Theorems.SmallCardinalityLargeWeight
 import TopologyByExample.Theorems.SmallClasses
 import TopologyByExample.Theorems.StationaryGraphTail
 import TopologyByExample.Theorems.StationaryGraphTopology
@@ -195,19 +209,20 @@ private theorem fact6LUT6WAKB5BB : ¬(TopologyByExample.RationallyAcyclicSpace T
   propLogicMWKKQGY7A2YT _ _ fact2NJJ3ETKKDPJ (fun _ ↦ «conditional_rule.rationally-acyclic-implies-not-euler-characteristic-zero» (X := (TopologyByExample.Wild.WTubeP3)))
 private theorem factJNEXLORSA4R2 : ¬(TopologyByExample.AcyclicSpace TopologyByExample.Wild.WTubeP3) :=
   propLogicHSOW4744KAQM _ _ fact6LUT6WAKB5BB (fun _ ↦ «conditional_rule.acyclic-implies-rationally-acyclic» (X := (TopologyByExample.Wild.WTubeP3)))
-private theorem factDMKFU3NBNQWX : ¬(TopologyByExample.FixedPointProperty TopologyByExample.Wild.WTubeP3) := TopologyByExample.Wild.WTubeP3.fpp
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
 private theorem conditionWSCYNLO7NYBA : Nonempty TopologyByExample.Wild.WTubeP3 := by
-  have h21 : Nonempty TopologyByExample.Wild.WTubeP3 := inferInstance
-  exact h21
-private theorem fact3OGAU2YZHGFL : ¬(Subsingleton TopologyByExample.Wild.WTubeP3) :=
-  have _h22 : Nonempty TopologyByExample.Wild.WTubeP3 := conditionWSCYNLO7NYBA
-  propLogicBTI3WTX5LYSO _ _ factDMKFU3NBNQWX (fun _ ↦ «conditional_rule.nonempty-subsingleton-implies-fixed-point-property» (X := (TopologyByExample.Wild.WTubeP3)))
+  have h20 : Nonempty TopologyByExample.Wild.WTubeP3 := inferInstance
+  exact h20
 private theorem factNR5XJHU2KBG2 : ¬(TopologyByExample.TrivialFirstHomologySpace TopologyByExample.Wild.WTubeP3) :=
-  propLogicAWY5DHRS6NP6 _ _ _ _ _ _ factV6LPI3MU2CQC factZ7OQDDHRFJVQ factKOG4YGKWAC2N fact3OGAU2YZHGFL factIDBJ4GNPZA2W (fun _ _ _ _ h5 ↦ «conditional_rule.cw-connected-abelian-pi1-trivial-h1-not-subsingleton-implies-simply-connected» (X := (TopologyByExample.Wild.WTubeP3)) (h5 := h5))
+  have _h21 : Nonempty TopologyByExample.Wild.WTubeP3 := conditionWSCYNLO7NYBA
+  propLogicMRIYWJYDYRXC _ _ _ _ factU6OFQR35UQFS factKOG4YGKWAC2N factIDBJ4GNPZA2W (fun _ _ _ ↦ «conditional_rule.path-connected-abelian-fundamental-group-trivial-first-homology-implies-simply-connected» (X := (TopologyByExample.Wild.WTubeP3)))
 private theorem factJXJ2EBDVWFOJ : ¬(TopologyByExample.TorsionFreeHomologySpace TopologyByExample.Wild.WTubeP3) :=
-  propLogic7XZ2SKPDBWYI _ _ _ _ _ _ factV6LPI3MU2CQC factZ7OQDDHRFJVQ factKOG4YGKWAC2N fact3OGAU2YZHGFL factDGI4AKMNDAIO (fun _ _ _ _ h5 ↦ «conditional_rule.cw-connected-abelian-pi1-torsion-free-homology-not-subsingleton-implies-torsion-free-pi1» (X := (TopologyByExample.Wild.WTubeP3)) (h5 := h5))
+  propLogicMRIYWJYDYRXC _ _ _ _ factU6OFQR35UQFS factKOG4YGKWAC2N factDGI4AKMNDAIO (fun _ _ _ ↦ «conditional_rule.path-connected-abelian-fundamental-group-torsion-free-homology-implies-torsion-free-fundamental-group» (X := (TopologyByExample.Wild.WTubeP3)))
+private theorem factDMKFU3NBNQWX : ¬(TopologyByExample.FixedPointProperty TopologyByExample.Wild.WTubeP3) := TopologyByExample.Wild.WTubeP3.fpp
+private theorem fact3OGAU2YZHGFL : ¬(Subsingleton TopologyByExample.Wild.WTubeP3) :=
+  have _h26 : Nonempty TopologyByExample.Wild.WTubeP3 := conditionWSCYNLO7NYBA
+  propLogicBTI3WTX5LYSO _ _ factDMKFU3NBNQWX (fun _ ↦ «conditional_rule.nonempty-subsingleton-implies-fixed-point-property» (X := (TopologyByExample.Wild.WTubeP3)))
 private theorem factCQP4UZLOQH6R : CompactSpace TopologyByExample.Wild.WTubeP3 := TopologyByExample.Wild.WTubeP3.compact
 private theorem factG6TNTVE4F6KR : ¬(TopologyByExample.FinitelyManyOrbitsSpace TopologyByExample.Wild.WTubeP3) := TopologyByExample.Wild.WTubeP3.orbits
 private theorem factCF7AWDOJNACI : ¬(TopologyByExample.DimAtMostOneSpace TopologyByExample.Wild.WTubeP3) :=
@@ -224,42 +239,42 @@ private theorem fact4BC5UPBUTPHQ : ¬(SimplyConnectedSpace (spH7IBP2N5MPW4)) :=
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
 private theorem condition2ODRA4EEM3T5 : Nonempty TopologyByExample.ThetaGraph := by
-  have h39 : Nonempty TopologyByExample.ThetaGraph := inferInstance
-  exact h39
+  have h40 : Nonempty TopologyByExample.ThetaGraph := inferInstance
+  exact h40
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
 private theorem conditionVFLEODVY2N7W : Nonempty unitInterval := by
-  have h41 : Nonempty unitInterval := inferInstance
-  exact h41
+  have h42 : Nonempty unitInterval := inferInstance
+  exact h42
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
 private theorem conditionQCVBDH32XE7U : Nonempty (TopologyByExample.ThetaGraph × unitInterval) := by
-  have h40 : Nonempty TopologyByExample.ThetaGraph := condition2ODRA4EEM3T5
-  let : Nonempty TopologyByExample.ThetaGraph := h40
-  have h42 : Nonempty unitInterval := conditionVFLEODVY2N7W
-  let : Nonempty unitInterval := h42
-  have h38 : Nonempty (TopologyByExample.ThetaGraph × unitInterval) := inferInstance
-  exact h38
+  have h41 : Nonempty TopologyByExample.ThetaGraph := condition2ODRA4EEM3T5
+  let : Nonempty TopologyByExample.ThetaGraph := h41
+  have h43 : Nonempty unitInterval := conditionVFLEODVY2N7W
+  let : Nonempty unitInterval := h43
+  have h39 : Nonempty (TopologyByExample.ThetaGraph × unitInterval) := inferInstance
+  exact h39
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
 private theorem conditionGK37OLYGYFC6 : Nonempty TopologyByExample.RealProjectivePlane := by
-  have h44 : Nonempty TopologyByExample.RealProjectivePlane := TopologyByExample.RealProjectivePlane.nonempty
-  exact h44
+  have h45 : Nonempty TopologyByExample.RealProjectivePlane := TopologyByExample.RealProjectivePlane.nonempty
+  exact h45
 private theorem factLXYPQD6ACK47 : ¬(TopologyByExample.AbelianFundamentalGroupSpace (spH7IBP2N5MPW4)) :=
-  have _h43 : Nonempty (TopologyByExample.ThetaGraph × unitInterval) := conditionQCVBDH32XE7U
-  have _h45 : Nonempty TopologyByExample.RealProjectivePlane := conditionGK37OLYGYFC6
+  have _h44 : Nonempty (TopologyByExample.ThetaGraph × unitInterval) := conditionQCVBDH32XE7U
+  have _h46 : Nonempty TopologyByExample.RealProjectivePlane := conditionGK37OLYGYFC6
   propLogic6LDRQV7FJAA5 _ _ _ Shared00.factDKUVD54BVGRO («conditional_rule.product-abelian-fundamental-group» (X := (TopologyByExample.ThetaGraph × unitInterval)) (Y := (TopologyByExample.RealProjectivePlane)))
 private theorem fact57M4CBRZIU6X : ¬(TopologyByExample.FiniteFundamentalGroupSpace (spH7IBP2N5MPW4)) :=
-  have _h48 : Nonempty (TopologyByExample.ThetaGraph × unitInterval) := conditionQCVBDH32XE7U
-  have _h49 : Nonempty TopologyByExample.RealProjectivePlane := conditionGK37OLYGYFC6
+  have _h49 : Nonempty (TopologyByExample.ThetaGraph × unitInterval) := conditionQCVBDH32XE7U
+  have _h50 : Nonempty TopologyByExample.RealProjectivePlane := conditionGK37OLYGYFC6
   propLogic6LDRQV7FJAA5 _ _ _ Shared00.factFWYGMIL3S76X («conditional_rule.product-finite-fundamental-group» (X := (TopologyByExample.ThetaGraph × unitInterval)) (Y := (TopologyByExample.RealProjectivePlane)))
 private theorem factRJLC2UAA53Y3 : ¬(TopologyByExample.TorsionFreeFundamentalGroupSpace (spH7IBP2N5MPW4)) :=
-  have _h52 : Nonempty (TopologyByExample.ThetaGraph × unitInterval) := conditionQCVBDH32XE7U
-  have _h53 : Nonempty TopologyByExample.RealProjectivePlane := conditionGK37OLYGYFC6
+  have _h53 : Nonempty (TopologyByExample.ThetaGraph × unitInterval) := conditionQCVBDH32XE7U
+  have _h54 : Nonempty TopologyByExample.RealProjectivePlane := conditionGK37OLYGYFC6
   propLogicEORSNBC7IGRK _ _ _ Shared00.factY6QL6AWZJUFR («conditional_rule.product-torsion-free-fundamental-group» (X := (TopologyByExample.ThetaGraph × unitInterval)) (Y := (TopologyByExample.RealProjectivePlane)))
 private theorem factKEWOGXJDMYW5 : ¬(TopologyByExample.AsphericalSpace (spH7IBP2N5MPW4)) :=
-  have _h56 : Nonempty (TopologyByExample.ThetaGraph × unitInterval) := conditionQCVBDH32XE7U
-  have _h57 : Nonempty TopologyByExample.RealProjectivePlane := conditionGK37OLYGYFC6
+  have _h57 : Nonempty (TopologyByExample.ThetaGraph × unitInterval) := conditionQCVBDH32XE7U
+  have _h58 : Nonempty TopologyByExample.RealProjectivePlane := conditionGK37OLYGYFC6
   propLogicEORSNBC7IGRK _ _ _ Shared00.factKYXLUS2GD654 («conditional_rule.product-aspherical» (X := (TopologyByExample.ThetaGraph × unitInterval)) (Y := (TopologyByExample.RealProjectivePlane)))
 private theorem factWTMSDJLVDPRE : ¬(TopologyByExample.AdmitsHSpaceStructure (spH7IBP2N5MPW4)) :=
   propLogicEORSNBC7IGRK _ _ _ Shared00.factIJPOXKRQSJOQ («conditional_rule.product-h-space» (X := (TopologyByExample.ThetaGraph × unitInterval)) (Y := (TopologyByExample.RealProjectivePlane)))
@@ -267,8 +282,8 @@ private theorem factJRO53N7NDBWI : ¬(TopologyByExample.TorsionFreeHomologySpace
 private theorem factPSLB5NT52IMQ : ¬(TopologyByExample.AcyclicSpace (spH7IBP2N5MPW4)) :=
   propLogicHSOW4744KAQM _ _ factJRO53N7NDBWI (fun _ ↦ «conditional_rule.acyclic-implies-torsion-free-homology» (X := (spH7IBP2N5MPW4)))
 private theorem factNWSYES6HYS65 : ¬(TopologyByExample.RationallyAcyclicSpace (spH7IBP2N5MPW4)) :=
-  have _h64 : Nonempty (TopologyByExample.ThetaGraph × unitInterval) := conditionQCVBDH32XE7U
-  have _h65 : Nonempty TopologyByExample.RealProjectivePlane := conditionGK37OLYGYFC6
+  have _h65 : Nonempty (TopologyByExample.ThetaGraph × unitInterval) := conditionQCVBDH32XE7U
+  have _h66 : Nonempty TopologyByExample.RealProjectivePlane := conditionGK37OLYGYFC6
   propLogicAQEP42RROULG _ _ _ Shared00.factDBR3NI2MU3WM («conditional_rule.product-rationally-acyclic-reflects» (X := (TopologyByExample.ThetaGraph × unitInterval)) (Y := (TopologyByExample.RealProjectivePlane)))
 private theorem factIII5H5QRLDLQ : ¬(TopologyByExample.TrivialFirstHomologySpace (spH7IBP2N5MPW4)) := TopologyByExample.GraphProducts.RealProjectivePlane.firstHomology
 private theorem fact3OV76D6GENS5 : ¬(TopologyByExample.EulerCharacteristicZeroSpace (spH7IBP2N5MPW4)) := TopologyByExample.GraphProducts.RealProjectivePlane.euler
@@ -277,8 +292,8 @@ private theorem fact2N7SNDMCFXNA : ¬(TopologyByExample.FixedPointProperty (spH7
 private theorem factHKVUH2EICANV : ¬(Subsingleton (spH7IBP2N5MPW4)) :=
   propLogicHSOW4744KAQM _ _ factJRO53N7NDBWI (fun _ ↦ «conditional_rule.subsingleton-implies-torsion-free-homology» (X := (spH7IBP2N5MPW4)))
 private theorem factPCST2545Y7XM : ¬(TopologyByExample.DimAtMostOneSpace (spH7IBP2N5MPW4)) :=
-  have _h72 : Nonempty (TopologyByExample.ThetaGraph × unitInterval) := conditionQCVBDH32XE7U
-  have _h73 : Nonempty TopologyByExample.RealProjectivePlane := conditionGK37OLYGYFC6
+  have _h73 : Nonempty (TopologyByExample.ThetaGraph × unitInterval) := conditionQCVBDH32XE7U
+  have _h74 : Nonempty TopologyByExample.RealProjectivePlane := conditionGK37OLYGYFC6
   propLogicYVBQRYXDBRBZ _ _ _ Shared00.factNGJEC4ITQDTL («conditional_rule.product-dim-at-most-one-reflects» (X := (TopologyByExample.ThetaGraph × unitInterval)) (Y := (TopologyByExample.RealProjectivePlane)))
 private theorem factHWRLMNDXNAF7 : ¬(TopologyByExample.HomogeneousSpace (spH7IBP2N5MPW4)) := TopologyByExample.GraphProducts.RealProjectivePlane.nonhomogeneous
 private theorem factUPEL4KQCOH22 : ¬(TopologyByExample.AdmitsTopologicalGroupStructure (spH7IBP2N5MPW4)) :=
@@ -286,8 +301,8 @@ private theorem factUPEL4KQCOH22 : ¬(TopologyByExample.AdmitsTopologicalGroupSt
 private theorem fact4MH5WWMKVHGW : TopologyByExample.FinitelyManyOrbitsSpace (spH7IBP2N5MPW4) :=
   propLogicZ5QG5UVBVFQI _ _ _ Shared00.factWLOLV4VFKFFR Shared00.factSQI22LHU7FOE (fun _ _ ↦ «conditional_rule.product-finitely-many-orbits» (X := (TopologyByExample.ThetaGraph × unitInterval)) (Y := (TopologyByExample.RealProjectivePlane)))
 private theorem factPNS2N2EEGSXN : ¬(TopologyByExample.HomeomorphismFixedPointProperty (spH7IBP2N5MPW4)) :=
-  have _h80 : Nonempty (TopologyByExample.ThetaGraph × unitInterval) := conditionQCVBDH32XE7U
-  have _h81 : Nonempty TopologyByExample.RealProjectivePlane := conditionGK37OLYGYFC6
+  have _h81 : Nonempty (TopologyByExample.ThetaGraph × unitInterval) := conditionQCVBDH32XE7U
+  have _h82 : Nonempty TopologyByExample.RealProjectivePlane := conditionGK37OLYGYFC6
   propLogicAQEP42RROULG _ _ _ Shared00.factSDEXYO7SGJ2T («conditional_rule.product-hfpp-reflects» (X := (TopologyByExample.ThetaGraph × unitInterval)) (Y := (TopologyByExample.RealProjectivePlane)))
 private theorem factSJK2YCFHF7FR : TopologyByExample.CWComplexSpace (spH7IBP2N5MPW4) :=
   propLogicMIM6DNLFJOFV _ _ _ _ _ Shared00.factQCIRBMWFOEW2 Shared00.factB2Y7EOFMGUHM Shared00.fact4NW5TMX3M7MA («conditional_rule.product-cw-complex-locally-compact» (X := (TopologyByExample.ThetaGraph × unitInterval)) (Y := (TopologyByExample.RealProjectivePlane)))
@@ -321,10 +336,10 @@ private theorem factNP3QN72FXBRN : ¬(TopologyByExample.EulerCharacteristicZeroS
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
 private theorem conditionE6ZHIUOQTDUZ : Nonempty TopologyByExample.GraphManifoldSticks.RealProjectivePlane.Stick := by
-  have h102 : Nonempty TopologyByExample.GraphManifoldSticks.RealProjectivePlane.Stick := inferInstance
-  exact h102
+  have h103 : Nonempty TopologyByExample.GraphManifoldSticks.RealProjectivePlane.Stick := inferInstance
+  exact h103
 private theorem factF67JVDBTSEFA : ¬(Subsingleton TopologyByExample.GraphManifoldSticks.RealProjectivePlane.Stick) :=
-  have _h103 : Nonempty TopologyByExample.GraphManifoldSticks.RealProjectivePlane.Stick := conditionE6ZHIUOQTDUZ
+  have _h104 : Nonempty TopologyByExample.GraphManifoldSticks.RealProjectivePlane.Stick := conditionE6ZHIUOQTDUZ
   propLogicBTI3WTX5LYSO _ _ factMCDB2QOFXXVV (fun _ ↦ «conditional_rule.nonempty-subsingleton-implies-fixed-point-property» (X := (TopologyByExample.GraphManifoldSticks.RealProjectivePlane.Stick)))
 private theorem factQTUHB3Y6I3LI : ¬(TopologyByExample.DimAtMostOneSpace TopologyByExample.GraphManifoldSticks.RealProjectivePlane.Stick) :=
   propLogicEE4JCWCB7VBZ _ _ _ _ factMP6R7QALQ52Z factTJAUMZO22ZZ2 fact3XKOYPHC3LHE (fun _ _ _ ↦ «conditional_rule.cw-compact-dim1-implies-torsion-free-homology» (X := (TopologyByExample.GraphManifoldSticks.RealProjectivePlane.Stick)))

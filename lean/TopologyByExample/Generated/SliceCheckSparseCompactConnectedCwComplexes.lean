@@ -36,6 +36,7 @@ import TopologyByExample.Operators.ProductTransfers
 import TopologyByExample.Operators.SmythPowerdomain.Basic
 import TopologyByExample.Operators.SmythPowerdomain.Rat
 import TopologyByExample.Operators.Sum
+import TopologyByExample.Spaces.AntipodalSequences
 import TopologyByExample.Spaces.CWCompactLandmarks
 import TopologyByExample.Spaces.CWGraphManifoldSticks
 import TopologyByExample.Spaces.CWKleinAttachments
@@ -58,6 +59,9 @@ import TopologyByExample.Spaces.CWWildCylinder
 import TopologyByExample.Spaces.CWWildOrbits
 import TopologyByExample.Spaces.CWWildPaired
 import TopologyByExample.Spaces.CWWildProfiles
+import TopologyByExample.Spaces.FixedPointPseudocircle
+import TopologyByExample.Spaces.Presentation.Cells
+import TopologyByExample.Spaces.Presentation.ConeHomology
 import TopologyByExample.Spaces.RealProjectivePlane
 import TopologyByExample.Theorems.AlexandrovSpaces
 import TopologyByExample.Theorems.ArcConnectedness

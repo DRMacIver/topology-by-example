@@ -166,7 +166,11 @@ def test_slices_project_but_never_list_induced_clauses(root):
     assert theory_projection_problems(c, s) == []
 
 
-def test_generator_output(root):
+@pytest.mark.parametrize("custom_proof", [False, True])
+def test_generator_output(root, custom_proof):
+    if custom_proof:
+        p = root / "theorems" / "alpha-implies-beta.md"
+        p.write_text(p.read_text().replace("lean: instance", "lean: Toy.X\nlean_proof: Toy.X X"))
     for s, ty in (("top", "ToyTop"), ("s110", "ToyS110")):
         p = root / "spaces" / s / "index.md"
         p.write_text(p.read_text().replace("lean: null", f"lean: {{type: {ty}, module: Toy}}"))
@@ -188,6 +192,9 @@ def test_generator_output(root):
     text = "\n".join(_induced(c, beta))
     # top's beta is derived from its alpha by "alpha => beta", stated at its type and applied
     assert "have i_1 : (ToyAlpha ToyTop) → ToyBeta ToyTop := by" in text
+    if custom_proof:
+        assert "exact (Toy.X ToyTop : ToyBeta ToyTop)" in text
+        assert "Toy.X X" not in text
     assert "have v_beta : ToyBeta ToyTop := (i_1 v_alpha)" in text
     assert "rcases Toy.char (X := X) with h | h" in text
     assert "  · exact (Toy.beta_iff h.some).2 s2" in text

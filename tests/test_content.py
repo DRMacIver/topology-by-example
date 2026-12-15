@@ -638,7 +638,8 @@ def test_render_lean(toy):
     text = render(toy, lean_dir=FIXTURE)  # no hand-written modules there
     assert "example (X : Type u) [TopologicalSpace X] [ToyAlpha X] :\n    ToyBeta X :=\n    inferInstance" in text
     assert "-- sum-alpha: status proved" in text
-    assert "TopologicalSpace (X ⊕ Y)" in text
+    assert ("noncomputable example (X Y : Type u) [TopologicalSpace X] [TopologicalSpace Y] :\n"
+            "    TopologicalSpace (X ⊕ Y) :=\n    inferInstance") in text
 
 
 def test_clause_sets_compared_by_logical_equivalence():

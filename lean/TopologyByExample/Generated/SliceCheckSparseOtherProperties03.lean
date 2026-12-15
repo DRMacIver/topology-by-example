@@ -96,6 +96,7 @@ import TopologyByExample.Spaces.ModifiedFort
 import TopologyByExample.Spaces.ModifiedTelophase
 import TopologyByExample.Spaces.NiemytzkiOver
 import TopologyByExample.Spaces.NiemytzkiPlane
+import TopologyByExample.Spaces.NoetherianTests
 import TopologyByExample.Spaces.NovakCompleteNormal
 import TopologyByExample.Spaces.NovakPair
 import TopologyByExample.Spaces.NovakProperties
@@ -108,6 +109,7 @@ import TopologyByExample.Spaces.OpenNatIndiscreteLoopCube
 import TopologyByExample.Spaces.OpenProblemFrontierSpaces
 import TopologyByExample.Spaces.OverlappingInterval
 import TopologyByExample.Spaces.PosetTwoZeros
+import TopologyByExample.Spaces.Presentation.Cells
 import TopologyByExample.Spaces.RSWPol
 import TopologyByExample.Spaces.RadialInterval
 import TopologyByExample.Spaces.RadialMetric

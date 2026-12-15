@@ -22,6 +22,7 @@ import TopologyByExample.Operators.ProductTransfers
 import TopologyByExample.Operators.SmythPowerdomain.Basic
 import TopologyByExample.Operators.SmythPowerdomain.Rat
 import TopologyByExample.Operators.Sum
+public import TopologyByExample.Spaces.AntipodalSequences
 import TopologyByExample.Spaces.BernsteinConnectedSet
 import TopologyByExample.Spaces.BernsteinTPDCorkscrew
 public import TopologyByExample.Spaces.CWThetaProductsCircle
@@ -35,11 +36,14 @@ public import TopologyByExample.Spaces.ClosureComplementOriginal
 public import TopologyByExample.Spaces.CofiniteNat
 import TopologyByExample.Spaces.CollapsedBernstein
 public import TopologyByExample.Spaces.CompactHausdorffHighWeightSpaces
+public import TopologyByExample.Spaces.FixedPointPseudocircle
 import TopologyByExample.Spaces.HalfOpenInterval
 public import TopologyByExample.Spaces.HomeomorphismGroupSpaces
 public import TopologyByExample.Spaces.NaturalsSupercontinuumPower
 import TopologyByExample.Spaces.OpenNatBernsteinIndiscrete
 public import TopologyByExample.Spaces.OpenNatIndiscreteLoopCircle
+public import TopologyByExample.Spaces.Presentation.Cells
+public import TopologyByExample.Spaces.Presentation.ConeHomology
 public import TopologyByExample.Spaces.PseudoArc
 import TopologyByExample.Spaces.RayExtensionBernsteinCone
 import TopologyByExample.Spaces.RealLine
@@ -51,6 +55,7 @@ public import TopologyByExample.Spaces.UnitInterval
 public import TopologyByExample.Spaces.VanMill.All
 public import TopologyByExample.Spaces.VanMill.Construction
 import TopologyByExample.Spaces.VanMill.Main
+import TopologyByExample.Spaces.VanMill.Powers
 public import TopologyByExample.Spaces.WheelAdditionalProperties
 import TopologyByExample.Theorems.AlexandrovSpaces
 import TopologyByExample.Theorems.ArcConnectedness
@@ -201,8 +206,9 @@ private noncomputable abbrev spAMKKGURA4SJ7 := ℕ → (TopologyByExample.Natura
 private noncomputable abbrev spVI7NRMCSDGDF := (Unit) ⊕ (TopologyByExample.RigidDendrite)
 private noncomputable abbrev spZZW65C32ZN65 := (Circle) ⊕ (ℝ × Set.Ico (0 : ℝ) 1)
 private noncomputable abbrev spM5UCXF2ZD2BL := (CofiniteTopology ℕ) ⊕ (Unit)
+private theorem factLVJBCTU7ZSYT : ¬(TopologyByExample.AbelianHomeomorphismGroup unitInterval) := TopologyByExample.HomeoGroups.unitInterval_not_abelian
 private theorem factGFZSDJJIK2FV : ¬(TopologyByExample.RigidSpace unitInterval) :=
-  propLogicBTI3WTX5LYSO _ _ Shared01.factLVJBCTU7ZSYT (fun _ ↦ «conditional_rule.rigid-implies-abelian-homeomorphism-group» (X := (unitInterval)))
+  propLogicBTI3WTX5LYSO _ _ factLVJBCTU7ZSYT (fun _ ↦ «conditional_rule.rigid-implies-abelian-homeomorphism-group» (X := (unitInterval)))
 private theorem factP4SLVQTDDE4Y : ¬(TopologyByExample.RigidSpace ((Unit) ⊕ (unitInterval))) :=
   propLogicJTINVRQPEKBV _ _ _ factGFZSDJJIK2FV («conditional_rule.sum-not-rigid-clauses» (X := (Unit)) (Y := (unitInterval)))
 private theorem fact45A7SH5DQAM6 : ¬(TopologyByExample.CountableHomeomorphismGroup unitInterval) := TopologyByExample.HomeoGroups.unitInterval_not_countableHomeo
@@ -213,7 +219,7 @@ private theorem factLNTDUGHP3H7P : ¬(TopologyByExample.FiniteHomeomorphismGroup
 private theorem fact3VAE4XG6XOHY : ¬(TopologyByExample.CountableHomeomorphismGroup ((Unit) ⊕ (unitInterval))) :=
   propLogicJTINVRQPEKBV _ _ _ fact45A7SH5DQAM6 («conditional_rule.sum-countable-homeo-reflects» (X := (Unit)) (Y := (unitInterval)))
 private theorem factZ6WADMGYZCXK : ¬(TopologyByExample.AbelianHomeomorphismGroup ((Unit) ⊕ (unitInterval))) :=
-  propLogicJTINVRQPEKBV _ _ _ Shared01.factLVJBCTU7ZSYT («conditional_rule.sum-abelian-homeo-reflects» (X := (Unit)) (Y := (unitInterval)))
+  propLogicJTINVRQPEKBV _ _ _ factLVJBCTU7ZSYT («conditional_rule.sum-abelian-homeo-reflects» (X := (Unit)) (Y := (unitInterval)))
 private theorem factGQDQHHCK6LLV : ¬(TopologyByExample.TorsionHomeomorphismGroup unitInterval) := TopologyByExample.HomeoGroups.unitInterval_not_torsion
 private theorem factLRHNEEXXXNIE : ¬(TopologyByExample.TorsionHomeomorphismGroup ((Unit) ⊕ (unitInterval))) :=
   propLogicJTINVRQPEKBV _ _ _ factGQDQHHCK6LLV («conditional_rule.sum-torsion-homeo-reflects» (X := (Unit)) (Y := (unitInterval)))
@@ -663,8 +669,10 @@ private theorem fact3VPJ4QXIAMAN : ¬(TopologyByExample.HomeomorphismFixedPointP
   propLogic6XSIBGJM5SVG _ _ _ Shared01.factBKJEVG7OKWW4 Shared01.fact3EBIVY5BB55T («conditional_rule.sum-hfpp-reflects» (X := (Circle)) (Y := (ℝ × Set.Ico (0 : ℝ) 1)))
 private theorem factFBPG6PV4YUQ4 : ¬(TopologyByExample.StronglyLocallyHomogeneousSpace (spZZW65C32ZN65)) :=
   propLogicFV2LFWBCLOWO _ _ _ Shared01.fact2O2XJ42J3O4K («conditional_rule.sum-strongly-locally-homogeneous» (X := (Circle)) (Y := (ℝ × Set.Ico (0 : ℝ) 1)))
+private theorem factPYHLCNXAWHYE : SecondCountableTopology (Set.Ico (0 : ℝ) 1) :=
+  propLogic2ONNXVYZFURY _ _ Shared01.factCZ72Q7INLM26 (fun _ ↦ «conditional_rule.embeddable-in-real-line-implies-second-countable» (X := (Set.Ico (0 : ℝ) 1)))
 private theorem fact46OCAPTM34WR : SecondCountableTopology (ℝ × Set.Ico (0 : ℝ) 1) :=
-  propLogicIRMZMUXRMMDI _ _ _ Shared01.factLYEEXVTCGFNW Shared01.factPYHLCNXAWHYE (fun _ _ ↦ «conditional_rule.product-second-countable» (X := (ℝ)) (Y := (Set.Ico (0 : ℝ) 1)))
+  propLogicIRMZMUXRMMDI _ _ _ Shared01.factLYEEXVTCGFNW factPYHLCNXAWHYE (fun _ _ ↦ «conditional_rule.product-second-countable» (X := (ℝ)) (Y := (Set.Ico (0 : ℝ) 1)))
 private theorem factQ4RHXT6JUDSZ : SecondCountableTopology (spZZW65C32ZN65) :=
   propLogicEZ2KJRZJYXM4 _ _ _ Shared01.factZMIH2WLE7WN7 fact46OCAPTM34WR («conditional_rule.sum-second-countable» (X := (Circle)) (Y := (ℝ × Set.Ico (0 : ℝ) 1)))
 private theorem factV6QXNCJUS4JK : ¬(TopologyByExample.CountableDenseHomogeneousSpace (spZZW65C32ZN65)) :=
@@ -694,20 +702,20 @@ private theorem factHKBHRWEZOIVI : ¬(TopologyByExample.TorsionHomeomorphismGrou
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
 private theorem conditionVOUPCFAS55WX : Nontrivial (CofiniteTopology ℕ) := by
-  have h431 : Infinite ℕ := inferInstance
-  let : Infinite ℕ := h431
-  have h430 : Nontrivial (CofiniteTopology ℕ) := (by
+  have h433 : Infinite ℕ := inferInstance
+  let : Infinite ℕ := h433
+  have h432 : Nontrivial (CofiniteTopology ℕ) := (by
     let X := ℕ
-    let h_infinite := h431
+    let h_infinite := h433
     exact (inferInstance))
-  exact h430
+  exact h432
 private theorem factULEBEO6IOWJ4 : TopologyByExample.CompactOpenHomeoGroup (spEHCMTYBJJRK7) :=
-  have _h432 : Nontrivial (CofiniteTopology ℕ) := conditionVOUPCFAS55WX
-  have _h433 : Nonempty TopologyByExample.CantorCubeTwoToC.Space := conditionRVJRPSX6ZI6J
+  have _h434 : Nontrivial (CofiniteTopology ℕ) := conditionVOUPCFAS55WX
+  have _h435 : Nonempty TopologyByExample.CantorCubeTwoToC.Space := conditionRVJRPSX6ZI6J
   propLogicKVLQAL5UGSQ3 _ _ _ _ _ Shared01.factX5L76W6PFZST Shared01.factDH3VPJGBKDPK Shared01.factRVO4HR4FUZVT Shared01.factJJ4JKWPA5NVN («conditional_rule.sum-ctd-compact-open» (X := (CofiniteTopology ℕ)) (Y := (TopologyByExample.CantorCubeTwoToC.Space)))
 private theorem fact4KIMOCRQFNQR : ¬(TopologyByExample.HomogeneousSpace (spEHCMTYBJJRK7)) :=
-  have _h436 : Nontrivial (CofiniteTopology ℕ) := conditionVOUPCFAS55WX
-  have _h437 : Nonempty TopologyByExample.CantorCubeTwoToC.Space := conditionRVJRPSX6ZI6J
+  have _h438 : Nontrivial (CofiniteTopology ℕ) := conditionVOUPCFAS55WX
+  have _h439 : Nonempty TopologyByExample.CantorCubeTwoToC.Space := conditionRVJRPSX6ZI6J
   propLogic44ASQB3A7L6N _ _ _ _ _ _ _ _ _ _ _ Shared01.factX5L76W6PFZST Shared01.factDH3VPJGBKDPK («conditional_rule.sum-connected-td-symmetry» (X := (CofiniteTopology ℕ)) (Y := (TopologyByExample.CantorCubeTwoToC.Space)))
 private theorem factXGS5SAVGRQJT : ¬(TopologyByExample.BihomogeneousSpace (spEHCMTYBJJRK7)) :=
   propLogicHSOW4744KAQM _ _ fact4KIMOCRQFNQR (fun _ ↦ «conditional_rule.bihomogeneous-implies-homogeneous» (X := (spEHCMTYBJJRK7)))
@@ -716,22 +724,22 @@ private theorem factCKWKNQV2UJPD : ¬(T2Space (spEHCMTYBJJRK7)) :=
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
 private theorem conditionOZY6SENHPORN : Nonempty (CofiniteTopology ℕ) := by
-  have h446 : Infinite ℕ := inferInstance
-  let : Infinite ℕ := h446
-  have h445 : Nonempty (CofiniteTopology ℕ) := (by
+  have h448 : Infinite ℕ := inferInstance
+  let : Infinite ℕ := h448
+  have h447 : Nonempty (CofiniteTopology ℕ) := (by
     let X := ℕ
-    let h_infinite := h446
+    let h_infinite := h448
     exact (inferInstance))
-  exact h445
+  exact h447
 private theorem factB5KHV64GCVFA : ¬(PreirreducibleSpace (spEHCMTYBJJRK7)) :=
-  have _h447 : Nonempty (CofiniteTopology ℕ) := conditionOZY6SENHPORN
-  have _h448 : Nonempty TopologyByExample.CantorCubeTwoToC.Space := conditionRVJRPSX6ZI6J
+  have _h449 : Nonempty (CofiniteTopology ℕ) := conditionOZY6SENHPORN
+  have _h450 : Nonempty TopologyByExample.CantorCubeTwoToC.Space := conditionRVJRPSX6ZI6J
   propLogicR6E4PL2BOPDS _ («conditional_rule.sum-not-hyperconnected» (X := (CofiniteTopology ℕ)) (Y := (TopologyByExample.CantorCubeTwoToC.Space)))
 private theorem factVV45EKS66OW5 : ¬(TopologyByExample.StronglyTwoHomogeneousSpace (spEHCMTYBJJRK7)) :=
   propLogicMOXRQAPASZVF _ _ _ factCKWKNQV2UJPD factB5KHV64GCVFA (fun _ h2 ↦ «conditional_rule.strongly-2-homogeneous-not-t2-implies-hyperconnected» (X := (spEHCMTYBJJRK7)) (h2 := h2))
 private theorem factFNAGSXQ24O43 : ¬(PreconnectedSpace (spEHCMTYBJJRK7)) :=
-  have _h453 : Nonempty (CofiniteTopology ℕ) := conditionOZY6SENHPORN
-  have _h454 : Nonempty TopologyByExample.CantorCubeTwoToC.Space := conditionRVJRPSX6ZI6J
+  have _h455 : Nonempty (CofiniteTopology ℕ) := conditionOZY6SENHPORN
+  have _h456 : Nonempty TopologyByExample.CantorCubeTwoToC.Space := conditionRVJRPSX6ZI6J
   propLogicR6E4PL2BOPDS _ («conditional_rule.sum-not-connected» (X := (CofiniteTopology ℕ)) (Y := (TopologyByExample.CantorCubeTwoToC.Space)))
 private theorem factF5U52KPMEUFP : ¬(DiscreteTopology (spEHCMTYBJJRK7)) :=
   propLogicFV2LFWBCLOWO _ _ _ Shared01.fact4TP4JYPY73PA («conditional_rule.sum-discrete» (X := (CofiniteTopology ℕ)) (Y := (TopologyByExample.CantorCubeTwoToC.Space)))
@@ -774,26 +782,26 @@ private theorem fact63MD5PZOZMET : ¬(TopologyByExample.AbelianHomeomorphismGrou
 private theorem factMPXWINBGS5NR : ¬(TopologyByExample.TorsionHomeomorphismGroup (spM5UCXF2ZD2BL)) :=
   propLogicNACS6WE5I6RT _ _ _ Shared01.factQJBOJONHV6PR («conditional_rule.sum-torsion-homeo-reflects» (X := (CofiniteTopology ℕ)) (Y := (Unit)))
 private theorem fact3SM3FBJGCTGO : TopologyByExample.CompactOpenHomeoGroup (spM5UCXF2ZD2BL) :=
-  have _h496 : Nontrivial (CofiniteTopology ℕ) := conditionVOUPCFAS55WX
-  have _h497 : Nonempty Unit := condition5OMHYXXV3FMG
+  have _h498 : Nontrivial (CofiniteTopology ℕ) := conditionVOUPCFAS55WX
+  have _h499 : Nonempty Unit := condition5OMHYXXV3FMG
   propLogicKVLQAL5UGSQ3 _ _ _ _ _ Shared01.factX5L76W6PFZST Shared01.fact6RO6MRN2JPXT Shared01.factRVO4HR4FUZVT Shared01.fact6KX7BNVQRFFG («conditional_rule.sum-ctd-compact-open» (X := (CofiniteTopology ℕ)) (Y := (Unit)))
 private theorem factRQFPG6C54SWD : ¬(TopologyByExample.HomogeneousSpace (spM5UCXF2ZD2BL)) :=
-  have _h500 : Nontrivial (CofiniteTopology ℕ) := conditionVOUPCFAS55WX
-  have _h501 : Nonempty Unit := condition5OMHYXXV3FMG
+  have _h502 : Nontrivial (CofiniteTopology ℕ) := conditionVOUPCFAS55WX
+  have _h503 : Nonempty Unit := condition5OMHYXXV3FMG
   propLogic44ASQB3A7L6N _ _ _ _ _ _ _ _ _ _ _ Shared01.factX5L76W6PFZST Shared01.fact6RO6MRN2JPXT («conditional_rule.sum-connected-td-symmetry» (X := (CofiniteTopology ℕ)) (Y := (Unit)))
 private theorem factAIMC7SRXP2XF : ¬(TopologyByExample.BihomogeneousSpace (spM5UCXF2ZD2BL)) :=
   propLogicHSOW4744KAQM _ _ factRQFPG6C54SWD (fun _ ↦ «conditional_rule.bihomogeneous-implies-homogeneous» (X := (spM5UCXF2ZD2BL)))
 private theorem factEQWVYA2G4JAX : ¬(T2Space (spM5UCXF2ZD2BL)) :=
   propLogic6X4LPGK4BAIJ _ _ _ Shared01.factFJR63YRR3QDS («conditional_rule.sum-t2» (X := (CofiniteTopology ℕ)) (Y := (Unit)))
 private theorem factKTBT2JPWUFAA : ¬(PreirreducibleSpace (spM5UCXF2ZD2BL)) :=
-  have _h509 : Nonempty (CofiniteTopology ℕ) := conditionOZY6SENHPORN
-  have _h510 : Nonempty Unit := condition5OMHYXXV3FMG
+  have _h511 : Nonempty (CofiniteTopology ℕ) := conditionOZY6SENHPORN
+  have _h512 : Nonempty Unit := condition5OMHYXXV3FMG
   propLogicR6E4PL2BOPDS _ («conditional_rule.sum-not-hyperconnected» (X := (CofiniteTopology ℕ)) (Y := (Unit)))
 private theorem factZ3KMTTKGI667 : ¬(TopologyByExample.StronglyTwoHomogeneousSpace (spM5UCXF2ZD2BL)) :=
   propLogicMOXRQAPASZVF _ _ _ factEQWVYA2G4JAX factKTBT2JPWUFAA (fun _ h2 ↦ «conditional_rule.strongly-2-homogeneous-not-t2-implies-hyperconnected» (X := (spM5UCXF2ZD2BL)) (h2 := h2))
 private theorem factL3ANWCAMUDQL : ¬(PreconnectedSpace (spM5UCXF2ZD2BL)) :=
-  have _h515 : Nonempty (CofiniteTopology ℕ) := conditionOZY6SENHPORN
-  have _h516 : Nonempty Unit := condition5OMHYXXV3FMG
+  have _h517 : Nonempty (CofiniteTopology ℕ) := conditionOZY6SENHPORN
+  have _h518 : Nonempty Unit := condition5OMHYXXV3FMG
   propLogicR6E4PL2BOPDS _ («conditional_rule.sum-not-connected» (X := (CofiniteTopology ℕ)) (Y := (Unit)))
 private theorem fact4GASC6NT57OU : ¬(DiscreteTopology (spM5UCXF2ZD2BL)) :=
   propLogic6X4LPGK4BAIJ _ _ _ Shared01.factX5TZ4XDJTGTY («conditional_rule.sum-discrete» (X := (CofiniteTopology ℕ)) (Y := (Unit)))
@@ -804,8 +812,8 @@ private theorem factDMM55SXHPPME : TopologyByExample.FinitelyManyOrbitsSpace (sp
 private theorem factY54B2EGMHKP5 : TopologyByExample.OpenOrbitsSpace (spM5UCXF2ZD2BL) :=
   propLogicEZ2KJRZJYXM4 _ _ _ Shared01.factSEJJBNTGHRKK Shared01.factIQA5ETZ4WE6D («conditional_rule.sum-open-orbits» (X := (CofiniteTopology ℕ)) (Y := (Unit)))
 private theorem factRIXZHBD7DEZ5 : TopologyByExample.HomeomorphismFixedPointProperty (spM5UCXF2ZD2BL) :=
-  have _h526 : Nontrivial (CofiniteTopology ℕ) := conditionVOUPCFAS55WX
-  have _h527 : Nonempty Unit := condition5OMHYXXV3FMG
+  have _h528 : Nontrivial (CofiniteTopology ℕ) := conditionVOUPCFAS55WX
+  have _h529 : Nonempty Unit := condition5OMHYXXV3FMG
   propLogicV6SBFFCWOE6F _ _ _ _ Shared01.factX5L76W6PFZST Shared01.fact6RO6MRN2JPXT Shared01.factVI2MFZXAHSYN («conditional_rule.sum-ctd-hfpp-right» (X := (CofiniteTopology ℕ)) (Y := (Unit)))
 private theorem factWWXG5L6UTJNA : TopologyByExample.StronglyLocallyHomogeneousSpace (spM5UCXF2ZD2BL) :=
   propLogicEZ2KJRZJYXM4 _ _ _ Shared01.factBW5AC2VPIGY2 Shared01.factJ6SKHGAGWVHS («conditional_rule.sum-strongly-locally-homogeneous» (X := (CofiniteTopology ℕ)) (Y := (Unit)))
@@ -830,42 +838,42 @@ private theorem factULNZJNAB6IZ3 : ¬(TopologyByExample.RigidSpace (sp3U74GXXBV7
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
 private theorem conditionNTKKHZOR5DM6 : Nonempty TopologyByExample.OpenRigidDendrite := by
-  have h552 : Nonempty TopologyByExample.OpenRigidDendrite := (let _ := TopologyByExample.OpenRigidDendrite.nontrivial; inferInstance)
-  exact h552
+  have h554 : Nonempty TopologyByExample.OpenRigidDendrite := (let _ := TopologyByExample.OpenRigidDendrite.nontrivial; inferInstance)
+  exact h554
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
 private theorem conditionSCHLCCGWEZ37 : Nonempty (TopologyByExample.OpenRigidDendrite ⊕ (TopologyByExample.OpenRigidDendrite ⊕ TopologyByExample.OpenRigidDendrite)) := by
-  have h553 : Nonempty TopologyByExample.OpenRigidDendrite := conditionNTKKHZOR5DM6
-  let : Nonempty TopologyByExample.OpenRigidDendrite := h553
-  have h551 : Nonempty (TopologyByExample.OpenRigidDendrite ⊕ (TopologyByExample.OpenRigidDendrite ⊕ TopologyByExample.OpenRigidDendrite)) := inferInstance
-  exact h551
+  have h555 : Nonempty TopologyByExample.OpenRigidDendrite := conditionNTKKHZOR5DM6
+  let : Nonempty TopologyByExample.OpenRigidDendrite := h555
+  have h553 : Nonempty (TopologyByExample.OpenRigidDendrite ⊕ (TopologyByExample.OpenRigidDendrite ⊕ TopologyByExample.OpenRigidDendrite)) := inferInstance
+  exact h553
 private theorem factNR5WVGBJYXYB : TopologyByExample.FiniteHomeomorphismGroup (sp3U74GXXBV77K) :=
-  have _h550 : Nonempty Unit := condition5OMHYXXV3FMG
-  have _h554 : Nonempty (TopologyByExample.OpenRigidDendrite ⊕ (TopologyByExample.OpenRigidDendrite ⊕ TopologyByExample.OpenRigidDendrite)) := conditionSCHLCCGWEZ37
+  have _h552 : Nonempty Unit := condition5OMHYXXV3FMG
+  have _h556 : Nonempty (TopologyByExample.OpenRigidDendrite ⊕ (TopologyByExample.OpenRigidDendrite ⊕ TopologyByExample.OpenRigidDendrite)) := conditionSCHLCCGWEZ37
   propLogicZF5VVIBR6TYK _ _ _ _ _ Shared01.fact56263QZYBQ4A Shared01.factMRLWKAAAPLYF Shared01.factQGQNNO6HWIOY Shared01.factMTOKYK6RXLOZ («conditional_rule.sum-dn-finite-homeo» (X := (Unit)) (Y := (TopologyByExample.OpenRigidDendrite ⊕ (TopologyByExample.OpenRigidDendrite ⊕ TopologyByExample.OpenRigidDendrite))))
 private theorem fact7HMQTNCY5K73 : TopologyByExample.CountableHomeomorphismGroup (sp3U74GXXBV77K) :=
-  have _h557 : Nonempty Unit := condition5OMHYXXV3FMG
-  have _h558 : Nonempty (TopologyByExample.OpenRigidDendrite ⊕ (TopologyByExample.OpenRigidDendrite ⊕ TopologyByExample.OpenRigidDendrite)) := conditionSCHLCCGWEZ37
+  have _h559 : Nonempty Unit := condition5OMHYXXV3FMG
+  have _h560 : Nonempty (TopologyByExample.OpenRigidDendrite ⊕ (TopologyByExample.OpenRigidDendrite ⊕ TopologyByExample.OpenRigidDendrite)) := conditionSCHLCCGWEZ37
   propLogicLO4KU3IO7IMS _ _ _ _ _ Shared01.fact56263QZYBQ4A Shared01.factKLZ5NKU754W7 Shared01.factBNGXWQ3LWKLC Shared01.factMTOKYK6RXLOZ («conditional_rule.sum-dn-countable-homeo» (X := (Unit)) (Y := (TopologyByExample.OpenRigidDendrite ⊕ (TopologyByExample.OpenRigidDendrite ⊕ TopologyByExample.OpenRigidDendrite))))
 private theorem factAJHHC56SCTPQ : ¬(TopologyByExample.AbelianHomeomorphismGroup (sp3U74GXXBV77K)) :=
   propLogicYVBQRYXDBRBZ _ _ _ Shared01.factNKNKZXEBNDPL («conditional_rule.sum-abelian-homeo-reflects» (X := (Unit)) (Y := (TopologyByExample.OpenRigidDendrite ⊕ (TopologyByExample.OpenRigidDendrite ⊕ TopologyByExample.OpenRigidDendrite))))
 private theorem factZ6RK6Y4FVTF6 : TopologyByExample.TorsionHomeomorphismGroup (sp3U74GXXBV77K) :=
-  have _h563 : Nonempty Unit := condition5OMHYXXV3FMG
-  have _h564 : Nonempty (TopologyByExample.OpenRigidDendrite ⊕ (TopologyByExample.OpenRigidDendrite ⊕ TopologyByExample.OpenRigidDendrite)) := conditionSCHLCCGWEZ37
+  have _h565 : Nonempty Unit := condition5OMHYXXV3FMG
+  have _h566 : Nonempty (TopologyByExample.OpenRigidDendrite ⊕ (TopologyByExample.OpenRigidDendrite ⊕ TopologyByExample.OpenRigidDendrite)) := conditionSCHLCCGWEZ37
   propLogicLMLLR55AU2CK _ _ _ _ _ Shared01.fact56263QZYBQ4A Shared01.factYWKN43VUY37S Shared01.factZSUHCUGHHOXJ Shared01.factMTOKYK6RXLOZ («conditional_rule.sum-dn-torsion-homeo» (X := (Unit)) (Y := (TopologyByExample.OpenRigidDendrite ⊕ (TopologyByExample.OpenRigidDendrite ⊕ TopologyByExample.OpenRigidDendrite))))
 private theorem factNJ2QYAASYC5R : TopologyByExample.CompactOpenHomeoGroup (sp3U74GXXBV77K) :=
-  have _h567 : Nonempty Unit := condition5OMHYXXV3FMG
-  have _h568 : Nonempty (TopologyByExample.OpenRigidDendrite ⊕ (TopologyByExample.OpenRigidDendrite ⊕ TopologyByExample.OpenRigidDendrite)) := conditionSCHLCCGWEZ37
+  have _h569 : Nonempty Unit := condition5OMHYXXV3FMG
+  have _h570 : Nonempty (TopologyByExample.OpenRigidDendrite ⊕ (TopologyByExample.OpenRigidDendrite ⊕ TopologyByExample.OpenRigidDendrite)) := conditionSCHLCCGWEZ37
   propLogicLO4KU3IO7IMS _ _ _ _ _ Shared01.fact56263QZYBQ4A Shared01.fact6KX7BNVQRFFG Shared01.factMN55CKCDYSKJ Shared01.factMTOKYK6RXLOZ («conditional_rule.sum-dn-compact-open» (X := (Unit)) (Y := (TopologyByExample.OpenRigidDendrite ⊕ (TopologyByExample.OpenRigidDendrite ⊕ TopologyByExample.OpenRigidDendrite))))
 private theorem factDZ4LR6TZYRBA : ¬(TopologyByExample.HomogeneousSpace (sp3U74GXXBV77K)) :=
-  have _h571 : Nonempty Unit := condition5OMHYXXV3FMG
-  have _h572 : Nonempty (TopologyByExample.OpenRigidDendrite ⊕ (TopologyByExample.OpenRigidDendrite ⊕ TopologyByExample.OpenRigidDendrite)) := conditionSCHLCCGWEZ37
+  have _h573 : Nonempty Unit := condition5OMHYXXV3FMG
+  have _h574 : Nonempty (TopologyByExample.OpenRigidDendrite ⊕ (TopologyByExample.OpenRigidDendrite ⊕ TopologyByExample.OpenRigidDendrite)) := conditionSCHLCCGWEZ37
   propLogic7BHHHPH6HATM _ _ _ _ _ Shared01.fact6RO6MRN2JPXT Shared01.factMYCIUQKCSB6H («conditional_rule.sum-mismatch-not-homogeneous» (X := (Unit)) (Y := (TopologyByExample.OpenRigidDendrite ⊕ (TopologyByExample.OpenRigidDendrite ⊕ TopologyByExample.OpenRigidDendrite))))
 private theorem factHNO5ROYW5JSJ : ¬(TopologyByExample.BihomogeneousSpace (sp3U74GXXBV77K)) :=
   propLogicHSOW4744KAQM _ _ factDZ4LR6TZYRBA (fun _ ↦ «conditional_rule.bihomogeneous-implies-homogeneous» (X := (sp3U74GXXBV77K)))
 private theorem factTA6CRZTXYHE2 : ¬(PreconnectedSpace (sp3U74GXXBV77K)) :=
-  have _h578 : Nonempty Unit := condition5OMHYXXV3FMG
-  have _h579 : Nonempty (TopologyByExample.OpenRigidDendrite ⊕ (TopologyByExample.OpenRigidDendrite ⊕ TopologyByExample.OpenRigidDendrite)) := conditionSCHLCCGWEZ37
+  have _h580 : Nonempty Unit := condition5OMHYXXV3FMG
+  have _h581 : Nonempty (TopologyByExample.OpenRigidDendrite ⊕ (TopologyByExample.OpenRigidDendrite ⊕ TopologyByExample.OpenRigidDendrite)) := conditionSCHLCCGWEZ37
   propLogicR6E4PL2BOPDS _ («conditional_rule.sum-not-connected» (X := (Unit)) (Y := (TopologyByExample.OpenRigidDendrite ⊕ (TopologyByExample.OpenRigidDendrite ⊕ TopologyByExample.OpenRigidDendrite))))
 private theorem factOAFX22BAJJ3M : ¬(TotallySeparatedSpace (sp3U74GXXBV77K)) :=
   propLogicEORSNBC7IGRK _ _ _ Shared01.factFUKELX2BLOR3 («conditional_rule.sum-totally-separated» (X := (Unit)) (Y := (TopologyByExample.OpenRigidDendrite ⊕ (TopologyByExample.OpenRigidDendrite ⊕ TopologyByExample.OpenRigidDendrite))))
@@ -876,14 +884,14 @@ private theorem factSUXBRP374X4Y : ¬(DiscreteTopology (sp3U74GXXBV77K)) :=
 private theorem factTWA527RY5A6Z : ¬(TopologyByExample.UniquelyHomogeneousSpace (sp3U74GXXBV77K)) :=
   propLogicLWJE4IVQAAPA _ _ _ factTA6CRZTXYHE2 factSUXBRP374X4Y (fun _ h2 ↦ «conditional_rule.uniquely-homogeneous-not-connected-implies-discrete» (X := (sp3U74GXXBV77K)) (h2 := h2))
 private theorem fact36YRD4BYFSLP : ¬(TopologyByExample.FinitelyManyOrbitsSpace (sp3U74GXXBV77K)) :=
-  have _h589 : Nonempty Unit := condition5OMHYXXV3FMG
-  have _h590 : Nonempty (TopologyByExample.OpenRigidDendrite ⊕ (TopologyByExample.OpenRigidDendrite ⊕ TopologyByExample.OpenRigidDendrite)) := conditionSCHLCCGWEZ37
+  have _h591 : Nonempty Unit := condition5OMHYXXV3FMG
+  have _h592 : Nonempty (TopologyByExample.OpenRigidDendrite ⊕ (TopologyByExample.OpenRigidDendrite ⊕ TopologyByExample.OpenRigidDendrite)) := conditionSCHLCCGWEZ37
   propLogic2I2UEC7WLPYO _ _ _ _ Shared01.fact56263QZYBQ4A Shared01.factMTOKYK6RXLOZ Shared01.factDCKW7ERRPXLZ («conditional_rule.sum-dn-finitely-many-orbits-right» (X := (Unit)) (Y := (TopologyByExample.OpenRigidDendrite ⊕ (TopologyByExample.OpenRigidDendrite ⊕ TopologyByExample.OpenRigidDendrite))))
 private theorem fact25POY6DCJWTA : ¬(TopologyByExample.OpenOrbitsSpace (sp3U74GXXBV77K)) :=
   propLogicEORSNBC7IGRK _ _ _ Shared01.factTVSSW2OXBQ3Z («conditional_rule.sum-open-orbits» (X := (Unit)) (Y := (TopologyByExample.OpenRigidDendrite ⊕ (TopologyByExample.OpenRigidDendrite ⊕ TopologyByExample.OpenRigidDendrite))))
 private theorem factEBZH37AENXSZ : TopologyByExample.HomeomorphismFixedPointProperty (sp3U74GXXBV77K) :=
-  have _h595 : Nonempty Unit := condition5OMHYXXV3FMG
-  have _h596 : Nonempty (TopologyByExample.OpenRigidDendrite ⊕ (TopologyByExample.OpenRigidDendrite ⊕ TopologyByExample.OpenRigidDendrite)) := conditionSCHLCCGWEZ37
+  have _h597 : Nonempty Unit := condition5OMHYXXV3FMG
+  have _h598 : Nonempty (TopologyByExample.OpenRigidDendrite ⊕ (TopologyByExample.OpenRigidDendrite ⊕ TopologyByExample.OpenRigidDendrite)) := conditionSCHLCCGWEZ37
   propLogicGY2CZYN4FBJT _ _ _ _ Shared01.fact56263QZYBQ4A Shared01.factVI2MFZXAHSYN Shared01.factMTOKYK6RXLOZ («conditional_rule.sum-dn-hfpp-left» (X := (Unit)) (Y := (TopologyByExample.OpenRigidDendrite ⊕ (TopologyByExample.OpenRigidDendrite ⊕ TopologyByExample.OpenRigidDendrite))))
 private theorem factMIDZ6ZHVUDVM : ¬(TopologyByExample.StronglyLocallyHomogeneousSpace (sp3U74GXXBV77K)) :=
   propLogicEORSNBC7IGRK _ _ _ Shared01.factRZW3WNP4MHD4 («conditional_rule.sum-strongly-locally-homogeneous» (X := (Unit)) (Y := (TopologyByExample.OpenRigidDendrite ⊕ (TopologyByExample.OpenRigidDendrite ⊕ TopologyByExample.OpenRigidDendrite))))
@@ -910,15 +918,15 @@ private theorem factWPKO7RQ7G5SO : T0Space (sp3U74GXXBV77K) :=
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
 private theorem condition4BBS3GEXIDUD : Nontrivial TopologyByExample.PseudoArcConstruction.Space := by
-  have h622 : Nontrivial TopologyByExample.PseudoArcConstruction.Space := inferInstance
-  exact h622
+  have h624 : Nontrivial TopologyByExample.PseudoArcConstruction.Space := inferInstance
+  exact h624
 private theorem fact6XEB4EV6U4EX : ¬(TopologyByExample.RigidSpace (ℕ → TopologyByExample.PseudoArcConstruction.Space)) :=
-  have _h623 : Nontrivial TopologyByExample.PseudoArcConstruction.Space := condition4BBS3GEXIDUD
+  have _h625 : Nontrivial TopologyByExample.PseudoArcConstruction.Space := condition4BBS3GEXIDUD
   propLogic5C5RQVHIR7VH _ _ («conditional_rule.countable-power-nontrivial-clauses» (X := (TopologyByExample.PseudoArcConstruction.Space)))
 private theorem factGNDN7CTBOJTX : ¬(TopologyByExample.RigidSpace (spJBPIJ6OONQLY)) :=
   propLogicAQEP42RROULG _ _ _ fact6XEB4EV6U4EX («conditional_rule.sum-not-rigid-clauses» (X := (ℕ → TopologyByExample.PseudoArcConstruction.Space)) (Y := (Unit)))
 private theorem factUATBCOK6HLE7 : ¬(TopologyByExample.CountableHomeomorphismGroup (ℕ → TopologyByExample.PseudoArcConstruction.Space)) :=
-  have _h629 : Nontrivial TopologyByExample.PseudoArcConstruction.Space := condition4BBS3GEXIDUD
+  have _h631 : Nontrivial TopologyByExample.PseudoArcConstruction.Space := condition4BBS3GEXIDUD
   propLogicUPTMO4QO3ZH6 _ _ _ _ («conditional_rule.countable-power-homeo-obstructions» (X := (TopologyByExample.PseudoArcConstruction.Space)))
 private theorem factQXSC5JTUWTJ4 : ¬(TopologyByExample.FiniteHomeomorphismGroup (ℕ → TopologyByExample.PseudoArcConstruction.Space)) :=
   propLogicBTI3WTX5LYSO _ _ factUATBCOK6HLE7 (fun _ ↦ «conditional_rule.finite-homeo-implies-countable-homeo» (X := (ℕ → TopologyByExample.PseudoArcConstruction.Space)))
@@ -927,12 +935,12 @@ private theorem factKDA5DTZETI7N : ¬(TopologyByExample.FiniteHomeomorphismGroup
 private theorem factGWPEAJKQAEKV : ¬(TopologyByExample.CountableHomeomorphismGroup (spJBPIJ6OONQLY)) :=
   propLogicAQEP42RROULG _ _ _ factUATBCOK6HLE7 («conditional_rule.sum-countable-homeo-reflects» (X := (ℕ → TopologyByExample.PseudoArcConstruction.Space)) (Y := (Unit)))
 private theorem fact2NAN6P4NHLK5 : ¬(TopologyByExample.AbelianHomeomorphismGroup (ℕ → TopologyByExample.PseudoArcConstruction.Space)) :=
-  have _h637 : Nontrivial TopologyByExample.PseudoArcConstruction.Space := condition4BBS3GEXIDUD
+  have _h639 : Nontrivial TopologyByExample.PseudoArcConstruction.Space := condition4BBS3GEXIDUD
   propLogicK6Q4DY2NJH63 _ _ _ _ («conditional_rule.countable-power-homeo-obstructions» (X := (TopologyByExample.PseudoArcConstruction.Space)))
 private theorem factKBSXA5BFLLAQ : ¬(TopologyByExample.AbelianHomeomorphismGroup (spJBPIJ6OONQLY)) :=
   propLogicAQEP42RROULG _ _ _ fact2NAN6P4NHLK5 («conditional_rule.sum-abelian-homeo-reflects» (X := (ℕ → TopologyByExample.PseudoArcConstruction.Space)) (Y := (Unit)))
 private theorem factECVOPMZTE6BN : ¬(TopologyByExample.TorsionHomeomorphismGroup (ℕ → TopologyByExample.PseudoArcConstruction.Space)) :=
-  have _h642 : Nontrivial TopologyByExample.PseudoArcConstruction.Space := condition4BBS3GEXIDUD
+  have _h644 : Nontrivial TopologyByExample.PseudoArcConstruction.Space := condition4BBS3GEXIDUD
   propLogicFX5GQOJ22DN7 _ _ _ _ («conditional_rule.countable-power-homeo-obstructions» (X := (TopologyByExample.PseudoArcConstruction.Space)))
 private theorem factFU6OYVEBVFMB : ¬(TopologyByExample.TorsionHomeomorphismGroup (spJBPIJ6OONQLY)) :=
   propLogicAQEP42RROULG _ _ _ factECVOPMZTE6BN («conditional_rule.sum-torsion-homeo-reflects» (X := (ℕ → TopologyByExample.PseudoArcConstruction.Space)) (Y := (Unit)))
@@ -947,29 +955,29 @@ private theorem factQN6XXUYMEOY3 : T2Space (ℕ → TopologyByExample.PseudoArcC
 private theorem fact52XZCKKWA775 : TopologyByExample.CompactOpenHomeoGroup (ℕ → TopologyByExample.PseudoArcConstruction.Space) :=
   propLogicB6XQEAJICZUX _ _ _ factSQYWQ4PUNCGW factQN6XXUYMEOY3 (fun _ _ ↦ «conditional_rule.compact-t2-implies-compact-open-homeo-group» (X := (ℕ → TopologyByExample.PseudoArcConstruction.Space)))
 private theorem fact22GOI2P5YV46 : ¬(TopologyByExample.HasIsolatedPoint (ℕ → TopologyByExample.PseudoArcConstruction.Space)) :=
-  have _h655 : Nontrivial TopologyByExample.PseudoArcConstruction.Space := condition4BBS3GEXIDUD
+  have _h657 : Nontrivial TopologyByExample.PseudoArcConstruction.Space := condition4BBS3GEXIDUD
   propLogicARDEPOENCL2G _ _ («conditional_rule.countable-power-nontrivial-clauses» (X := (TopologyByExample.PseudoArcConstruction.Space)))
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
 private theorem conditionNCWM4EBGMSKM : Nonempty (ℕ → TopologyByExample.PseudoArcConstruction.Space) := by
-  have h657 : Nonempty (ℕ → TopologyByExample.PseudoArcConstruction.Space) := inferInstance
-  exact h657
+  have h659 : Nonempty (ℕ → TopologyByExample.PseudoArcConstruction.Space) := inferInstance
+  exact h659
 private theorem fact3TFUGTNLSTNJ : TopologyByExample.CompactOpenHomeoGroup (spJBPIJ6OONQLY) :=
-  have _h658 : Nonempty (ℕ → TopologyByExample.PseudoArcConstruction.Space) := conditionNCWM4EBGMSKM
-  have _h659 : Nonempty Unit := condition5OMHYXXV3FMG
+  have _h660 : Nonempty (ℕ → TopologyByExample.PseudoArcConstruction.Space) := conditionNCWM4EBGMSKM
+  have _h661 : Nonempty Unit := condition5OMHYXXV3FMG
   propLogicLO4KU3IO7IMS _ _ _ _ _ Shared01.fact56263QZYBQ4A fact52XZCKKWA775 Shared01.fact6KX7BNVQRFFG fact22GOI2P5YV46 («conditional_rule.sum-nd-compact-open» (X := (ℕ → TopologyByExample.PseudoArcConstruction.Space)) (Y := (Unit)))
 private theorem factB5MH4FFS4CP4 : ¬(LocallyConnectedSpace TopologyByExample.PseudoArcConstruction.Space) := TopologyByExample.PseudoArcConstruction.not_locallyConnectedSpace
 private theorem factABQDUDOQLIZB : ¬(LocallyConnectedSpace (ℕ → TopologyByExample.PseudoArcConstruction.Space)) :=
   propLogicVSZOQKSYJEAT _ _ _ factB5MH4FFS4CP4 («conditional_rule.countable-power-locally-connected» (X := (TopologyByExample.PseudoArcConstruction.Space)))
 private theorem fact5KZGZYANGPWD : ¬(TopologyByExample.HomogeneousSpace (spJBPIJ6OONQLY)) :=
-  have _h664 : Nonempty (ℕ → TopologyByExample.PseudoArcConstruction.Space) := conditionNCWM4EBGMSKM
-  have _h665 : Nonempty Unit := condition5OMHYXXV3FMG
+  have _h666 : Nonempty (ℕ → TopologyByExample.PseudoArcConstruction.Space) := conditionNCWM4EBGMSKM
+  have _h667 : Nonempty Unit := condition5OMHYXXV3FMG
   propLogicQWYIEXF7PNPU _ _ _ factABQDUDOQLIZB Shared01.factZQSFFM3NNBZF («conditional_rule.sum-locally-connected-mismatch-not-homogeneous» (X := (ℕ → TopologyByExample.PseudoArcConstruction.Space)) (Y := (Unit)))
 private theorem factBYFXHUFS2UKK : ¬(TopologyByExample.BihomogeneousSpace (spJBPIJ6OONQLY)) :=
   propLogicHSOW4744KAQM _ _ fact5KZGZYANGPWD (fun _ ↦ «conditional_rule.bihomogeneous-implies-homogeneous» (X := (spJBPIJ6OONQLY)))
 private theorem fact2STGM6KSDES3 : ¬(PreconnectedSpace (spJBPIJ6OONQLY)) :=
-  have _h671 : Nonempty (ℕ → TopologyByExample.PseudoArcConstruction.Space) := conditionNCWM4EBGMSKM
-  have _h672 : Nonempty Unit := condition5OMHYXXV3FMG
+  have _h673 : Nonempty (ℕ → TopologyByExample.PseudoArcConstruction.Space) := conditionNCWM4EBGMSKM
+  have _h674 : Nonempty Unit := condition5OMHYXXV3FMG
   propLogicR6E4PL2BOPDS _ («conditional_rule.sum-not-connected» (X := (ℕ → TopologyByExample.PseudoArcConstruction.Space)) (Y := (Unit)))
 private theorem factWYU3IXPJXOVW : ¬(TopologyByExample.HasCountableDispersionSet TopologyByExample.PseudoArcConstruction.Space) := TopologyByExample.PolishSpaces.pseudoArc_not_hasCountableDispersionSet
 private theorem factF43IHOCOTB66 : ¬(TotallyDisconnectedSpace TopologyByExample.PseudoArcConstruction.Space) :=
@@ -1003,8 +1011,8 @@ private theorem factJOOIAMUVKFXG : TopologyByExample.OpenOrbitsSpace (ℕ → To
 private theorem factZR3MPGTLSMHI : TopologyByExample.OpenOrbitsSpace (spJBPIJ6OONQLY) :=
   propLogicWZFWVUAVDWQS _ _ _ factJOOIAMUVKFXG Shared01.factIQA5ETZ4WE6D («conditional_rule.sum-open-orbits» (X := (ℕ → TopologyByExample.PseudoArcConstruction.Space)) (Y := (Unit)))
 private theorem factMWSHEV2OSYWR : TopologyByExample.HomeomorphismFixedPointProperty (spJBPIJ6OONQLY) :=
-  have _h702 : Nonempty (ℕ → TopologyByExample.PseudoArcConstruction.Space) := conditionNCWM4EBGMSKM
-  have _h703 : Nonempty Unit := condition5OMHYXXV3FMG
+  have _h704 : Nonempty (ℕ → TopologyByExample.PseudoArcConstruction.Space) := conditionNCWM4EBGMSKM
+  have _h705 : Nonempty Unit := condition5OMHYXXV3FMG
   propLogicGY2CZYN4FBJT _ _ _ _ Shared01.fact56263QZYBQ4A Shared01.factVI2MFZXAHSYN fact22GOI2P5YV46 («conditional_rule.sum-nd-hfpp-right» (X := (ℕ → TopologyByExample.PseudoArcConstruction.Space)) (Y := (Unit)))
 private theorem factTFTEAY4XJBH7 : WeaklyLocallyCompactSpace TopologyByExample.PseudoArcConstruction.Space :=
   propLogic2ONNXVYZFURY _ _ factPI2Q42V52REO (fun _ ↦ «conditional_rule.compact-implies-weakly-locally-compact» (X := (TopologyByExample.PseudoArcConstruction.Space)))
@@ -1097,10 +1105,10 @@ private theorem factQUQ7B55NXP43 : ¬(TopologyByExample.HasDispersionPoint Topol
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
 private theorem conditionIS765K66R67R : Nonempty TopologyByExample.VanMill.Carrier := by
-  have h787 : Nonempty TopologyByExample.VanMill.Carrier := inferInstance
-  exact h787
+  have h789 : Nonempty TopologyByExample.VanMill.Carrier := inferInstance
+  exact h789
 private theorem factAAAXETB2E4QL : ¬(Subsingleton TopologyByExample.VanMill.Carrier) :=
-  have _h788 : Nonempty TopologyByExample.VanMill.Carrier := conditionIS765K66R67R
+  have _h790 : Nonempty TopologyByExample.VanMill.Carrier := conditionIS765K66R67R
   propLogicBTI3WTX5LYSO _ _ factQUQ7B55NXP43 (fun _ ↦ «conditional_rule.nonempty-subsingleton-implies-dispersion-point» (X := (TopologyByExample.VanMill.Carrier)))
 private theorem fact3R6NCJUCBCBF : ¬(TopologyByExample.HomeomorphismFixedPointProperty TopologyByExample.VanMill.Carrier) :=
   propLogicZZGHTQPGM6GV _ _ _ factKU4H2MIWQI33 factAAAXETB2E4QL (fun _ _ ↦ «conditional_rule.admits-group-hfpp-implies-subsingleton» (X := (TopologyByExample.VanMill.Carrier)))
@@ -1109,8 +1117,13 @@ private theorem factPIVZVF5WXWMN : ¬(TopologyByExample.StronglyLocallyHomogeneo
 private theorem fact7K4H74JBULKS : SecondCountableTopology TopologyByExample.VanMill.Carrier := inferInstance
 private theorem factGRGREB2HCEJN : TopologicalSpace.SeparableSpace TopologyByExample.VanMill.Carrier :=
   propLogic2ONNXVYZFURY _ _ fact7K4H74JBULKS (fun _ ↦ «conditional_rule.second-countable-implies-separable» (X := (TopologyByExample.VanMill.Carrier)))
+private theorem fact53D7T4Y6QBQZ : ¬(TopologyByExample.WeaklyInfiniteDimensionalSpace TopologyByExample.VanMill.Carrier) := TopologyByExample.VanMill.not_weaklyInfiniteDimensional
+private theorem factT5TULWQZRJP4 : ¬(TopologyByExample.CWComplexSpace TopologyByExample.VanMill.Carrier) :=
+  propLogicHSOW4744KAQM _ _ fact53D7T4Y6QBQZ (fun _ ↦ «conditional_rule.cw-complex-implies-weakly-infinite-dimensional» (X := (TopologyByExample.VanMill.Carrier)))
+private theorem factJ64QIA7PU7BE : ¬(DiscreteTopology TopologyByExample.VanMill.Carrier) :=
+  propLogicBTI3WTX5LYSO _ _ factT5TULWQZRJP4 (fun _ ↦ «conditional_rule.discrete-implies-cw-complex» (X := (TopologyByExample.VanMill.Carrier)))
 private theorem fact6IDW6RDPV7HT : ¬(TopologyByExample.CountableDenseHomogeneousSpace TopologyByExample.VanMill.Carrier) :=
-  propLogic5BCOJZKOQKEX _ _ _ _ factGRGREB2HCEJN factWB7HFJP3SW42 fact3W7PNF2MFZPJ (fun _ _ _ ↦ «conditional_rule.separable-cdh-abelian-implies-countable» (X := (TopologyByExample.VanMill.Carrier)))
+  propLogicZYMMWGFEU2BH _ _ _ _ factGRGREB2HCEJN fact5PPH2DETESGE factJ64QIA7PU7BE (fun _ _ _ ↦ «conditional_rule.separable-cdh-uniquely-homogeneous-implies-discrete» (X := (TopologyByExample.VanMill.Carrier)))
 private theorem factP7KGXOTRBB4F : TopologyByExample.PunctiformSpace TopologyByExample.VanMill.Carrier := inferInstance
 private theorem factFBTS35HAZZR7 : TopologyByExample.TotallyPathDisconnectedSpace TopologyByExample.VanMill.Carrier :=
   propLogic2ONNXVYZFURY _ _ factP7KGXOTRBB4F (fun _ ↦ «conditional_rule.punctiform-implies-totally-path-disconnected» (X := (TopologyByExample.VanMill.Carrier)))
@@ -1130,10 +1143,6 @@ private theorem factK7Q4LLWWVWSL : ¬(TotallyDisconnectedSpace TopologyByExample
   propLogicBTI3WTX5LYSO _ _ factDRTUV6D7ZONZ (fun _ ↦ «conditional_rule.totally-disconnected-implies-countable-dispersion-set» (X := (TopologyByExample.VanMill.Carrier)))
 private theorem factMZ2XVV5R533V : ¬(CompactSpace TopologyByExample.VanMill.Carrier) :=
   propLogicPO62FX7M2V75 _ _ _ factP7KGXOTRBB4F factK7Q4LLWWVWSL (fun _ _ ↦ «conditional_rule.compact-punctiform-implies-totally-disconnected» (X := (TopologyByExample.VanMill.Carrier)))
-private theorem factJLMPY7RRPLSM : ¬(TopologyByExample.ScatteredSpace TopologyByExample.VanMill.Carrier) :=
-  propLogic7P4VMALEVM6E _ _ _ fact7K4H74JBULKS fact3W7PNF2MFZPJ (fun _ _ ↦ «conditional_rule.scattered-second-countable-implies-countable» (X := (TopologyByExample.VanMill.Carrier)))
-private theorem factJ64QIA7PU7BE : ¬(DiscreteTopology TopologyByExample.VanMill.Carrier) :=
-  propLogicHSOW4744KAQM _ _ factJLMPY7RRPLSM (fun _ ↦ «conditional_rule.discrete-implies-scattered» (X := (TopologyByExample.VanMill.Carrier)))
 private theorem factT6TLE4TP2WFT : PreconnectedSpace TopologyByExample.VanMill.Carrier :=
   propLogic64LFZQ3K5FAQ _ _ _ fact5PPH2DETESGE factJ64QIA7PU7BE (fun _ h2 ↦ «conditional_rule.uniquely-homogeneous-not-connected-implies-discrete» (X := (TopologyByExample.VanMill.Carrier)) (h2 := h2))
 private theorem factDPL53ERZIZBO : TopologyByExample.SigmaLocallyFiniteBase TopologyByExample.VanMill.Carrier :=
@@ -1155,11 +1164,11 @@ theorem existsRow15 : ∃ X : Type, ∃ t : TopologicalSpace X, @Core.ambient X 
 -- 00000100001010001111100: unit-interval
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
-theorem witness16 : (¬(TopologyByExample.RigidSpace unitInterval)) ∧ (¬(TopologyByExample.FiniteHomeomorphismGroup unitInterval)) ∧ (¬(TopologyByExample.CountableHomeomorphismGroup unitInterval)) ∧ (¬(TopologyByExample.AbelianHomeomorphismGroup unitInterval)) ∧ (¬(TopologyByExample.TorsionHomeomorphismGroup unitInterval)) ∧ (TopologyByExample.CompactOpenHomeoGroup unitInterval) ∧ (¬(TopologyByExample.HomogeneousSpace unitInterval)) ∧ (¬(TopologyByExample.BihomogeneousSpace unitInterval)) ∧ (¬(TopologyByExample.StronglyTwoHomogeneousSpace unitInterval)) ∧ (¬(TopologyByExample.UniquelyHomogeneousSpace unitInterval)) ∧ (TopologyByExample.FinitelyManyOrbitsSpace unitInterval) ∧ (¬(TopologyByExample.OpenOrbitsSpace unitInterval)) ∧ (TopologyByExample.HomeomorphismFixedPointProperty unitInterval) ∧ (¬(TopologyByExample.StronglyLocallyHomogeneousSpace unitInterval)) ∧ (¬(TopologyByExample.CountableDenseHomogeneousSpace unitInterval)) ∧ (¬(TopologyByExample.AdmitsTopologicalGroupStructure unitInterval)) ∧ (T1Space unitInterval) ∧ (T2Space unitInterval) ∧ (CompactSpace unitInterval) ∧ (PreconnectedSpace unitInterval) ∧ (TopologicalSpace.MetrizableSpace unitInterval) ∧ (¬(DiscreteTopology unitInterval)) ∧ (¬(Finite unitInterval)) := ⟨factGFZSDJJIK2FV, factCYP4SB35YYAA, fact45A7SH5DQAM6, Shared01.factLVJBCTU7ZSYT, factGQDQHHCK6LLV, Shared01.fact5JPBM4WDLINM, Shared01.factEMRU5SGVZJPA, factP6UGMGSTBWJO, fact5CNKUXZC3NKR, factC2AWSOCZBH6H, Shared01.factXFQCT3HWLR65, Shared01.factA5JIJKCBSY3V, Shared01.fact22KFVVZJBSGR, Shared01.factYLYQLWGB652H, Shared01.factUN2MJVDYFL6M, factV3HTXN5P3LTO, Shared01.factG5PJV4MCKXPT, Shared01.factSS6P6ERTSIAR, Shared01.fact4WUNBJAIIFDP, Shared01.factS4LGU2DRFLIA, Shared01.factPWAVRZOKONXE, Shared01.fact2ITWKRYHGREN, factIRWK4BDDJAYP⟩
+theorem witness16 : (¬(TopologyByExample.RigidSpace unitInterval)) ∧ (¬(TopologyByExample.FiniteHomeomorphismGroup unitInterval)) ∧ (¬(TopologyByExample.CountableHomeomorphismGroup unitInterval)) ∧ (¬(TopologyByExample.AbelianHomeomorphismGroup unitInterval)) ∧ (¬(TopologyByExample.TorsionHomeomorphismGroup unitInterval)) ∧ (TopologyByExample.CompactOpenHomeoGroup unitInterval) ∧ (¬(TopologyByExample.HomogeneousSpace unitInterval)) ∧ (¬(TopologyByExample.BihomogeneousSpace unitInterval)) ∧ (¬(TopologyByExample.StronglyTwoHomogeneousSpace unitInterval)) ∧ (¬(TopologyByExample.UniquelyHomogeneousSpace unitInterval)) ∧ (TopologyByExample.FinitelyManyOrbitsSpace unitInterval) ∧ (¬(TopologyByExample.OpenOrbitsSpace unitInterval)) ∧ (TopologyByExample.HomeomorphismFixedPointProperty unitInterval) ∧ (¬(TopologyByExample.StronglyLocallyHomogeneousSpace unitInterval)) ∧ (¬(TopologyByExample.CountableDenseHomogeneousSpace unitInterval)) ∧ (¬(TopologyByExample.AdmitsTopologicalGroupStructure unitInterval)) ∧ (T1Space unitInterval) ∧ (T2Space unitInterval) ∧ (CompactSpace unitInterval) ∧ (PreconnectedSpace unitInterval) ∧ (TopologicalSpace.MetrizableSpace unitInterval) ∧ (¬(DiscreteTopology unitInterval)) ∧ (¬(Finite unitInterval)) := ⟨factGFZSDJJIK2FV, factCYP4SB35YYAA, fact45A7SH5DQAM6, factLVJBCTU7ZSYT, factGQDQHHCK6LLV, Shared01.fact5JPBM4WDLINM, Shared01.factEMRU5SGVZJPA, factP6UGMGSTBWJO, fact5CNKUXZC3NKR, factC2AWSOCZBH6H, Shared01.factXFQCT3HWLR65, Shared01.factA5JIJKCBSY3V, Shared01.fact22KFVVZJBSGR, Shared01.factYLYQLWGB652H, Shared01.factUN2MJVDYFL6M, factV3HTXN5P3LTO, Shared01.factG5PJV4MCKXPT, Shared01.factSS6P6ERTSIAR, Shared01.fact4WUNBJAIIFDP, Shared01.factS4LGU2DRFLIA, Shared01.factPWAVRZOKONXE, Shared01.fact2ITWKRYHGREN, factIRWK4BDDJAYP⟩
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
 theorem realises16 : Core.studyRow (unitInterval) = (fun i ↦ (2036768 : Nat).testBit i.val) :=
-  Core.mk_realises 2036768 (dec_false factGFZSDJJIK2FV) (dec_false factCYP4SB35YYAA) (dec_false fact45A7SH5DQAM6) (dec_false Shared01.factLVJBCTU7ZSYT) (dec_false factGQDQHHCK6LLV) (dec_true Shared01.fact5JPBM4WDLINM) (dec_false Shared01.factEMRU5SGVZJPA) (dec_false factP6UGMGSTBWJO) (dec_false fact5CNKUXZC3NKR) (dec_false factC2AWSOCZBH6H) (dec_true Shared01.factXFQCT3HWLR65) (dec_false Shared01.factA5JIJKCBSY3V) (dec_true Shared01.fact22KFVVZJBSGR) (dec_false Shared01.factYLYQLWGB652H) (dec_false Shared01.factUN2MJVDYFL6M) (dec_false factV3HTXN5P3LTO) (dec_true Shared01.factG5PJV4MCKXPT) (dec_true Shared01.factSS6P6ERTSIAR) (dec_true Shared01.fact4WUNBJAIIFDP) (dec_true Shared01.factS4LGU2DRFLIA) (dec_true Shared01.factPWAVRZOKONXE) (dec_false Shared01.fact2ITWKRYHGREN) (dec_false factIRWK4BDDJAYP)
+  Core.mk_realises 2036768 (dec_false factGFZSDJJIK2FV) (dec_false factCYP4SB35YYAA) (dec_false fact45A7SH5DQAM6) (dec_false factLVJBCTU7ZSYT) (dec_false factGQDQHHCK6LLV) (dec_true Shared01.fact5JPBM4WDLINM) (dec_false Shared01.factEMRU5SGVZJPA) (dec_false factP6UGMGSTBWJO) (dec_false fact5CNKUXZC3NKR) (dec_false factC2AWSOCZBH6H) (dec_true Shared01.factXFQCT3HWLR65) (dec_false Shared01.factA5JIJKCBSY3V) (dec_true Shared01.fact22KFVVZJBSGR) (dec_false Shared01.factYLYQLWGB652H) (dec_false Shared01.factUN2MJVDYFL6M) (dec_false factV3HTXN5P3LTO) (dec_true Shared01.factG5PJV4MCKXPT) (dec_true Shared01.factSS6P6ERTSIAR) (dec_true Shared01.fact4WUNBJAIIFDP) (dec_true Shared01.factS4LGU2DRFLIA) (dec_true Shared01.factPWAVRZOKONXE) (dec_false Shared01.fact2ITWKRYHGREN) (dec_false factIRWK4BDDJAYP)
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
 theorem existsRow16 : ∃ X : Type, ∃ t : TopologicalSpace X, @Core.ambient X t ∧ @Core.studyRow X t = (fun i ↦ (2036768 : Nat).testBit i.val) :=

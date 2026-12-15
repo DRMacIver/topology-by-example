@@ -14,6 +14,7 @@ public import TopologyByExample.Cardinals.Basic
 public import TopologyByExample.Cardinals.Bridges
 public import TopologyByExample.Cardinals.CountableExtent
 public import TopologyByExample.Cardinals.CountableSpread
+public import TopologyByExample.Cardinals.FiniteProfileSigns
 public import TopologyByExample.Cardinals.Inequalities
 public import TopologyByExample.Cardinals.Sizes
 public import TopologyByExample.Cardinals.StandardCPlus
@@ -43,6 +44,7 @@ public import TopologyByExample.Operators.ProductTransfers
 public import TopologyByExample.Operators.SmythPowerdomain.Basic
 public import TopologyByExample.Operators.SmythPowerdomain.Rat
 public import TopologyByExample.Operators.Sum
+public import TopologyByExample.Spaces.AntipodalSequences
 public import TopologyByExample.Spaces.BaloghSpaces
 public import TopologyByExample.Spaces.BasicSeparation
 public import TopologyByExample.Spaces.BernsteinConnectedSet
@@ -59,6 +61,7 @@ public import TopologyByExample.Spaces.CWWild
 public import TopologyByExample.Spaces.CWWildCylinder
 public import TopologyByExample.Spaces.CWWildOrbits
 public import TopologyByExample.Spaces.ClosureComplementOriginal
+public import TopologyByExample.Spaces.CocountableBouquet
 public import TopologyByExample.Spaces.CocountableRealCone
 public import TopologyByExample.Spaces.CocountableReals
 public import TopologyByExample.Spaces.CofiniteChains
@@ -80,6 +83,7 @@ public import TopologyByExample.Spaces.ConeLexicographicSquare
 public import TopologyByExample.Spaces.ConvergingSequenceNonHausdorff
 public import TopologyByExample.Spaces.CorkscrewDispersionTreeUnit
 public import TopologyByExample.Spaces.CuratedPruningPass3Spaces
+public import TopologyByExample.Spaces.CutChain
 public import TopologyByExample.Spaces.DiscreteNat
 public import TopologyByExample.Spaces.DomainFullT4
 public import TopologyByExample.Spaces.DomainTheoryFrontierSpaces
@@ -95,6 +99,7 @@ public import TopologyByExample.Spaces.FiniteSupportCocountable
 public import TopologyByExample.Spaces.FiniteSupportExtension
 public import TopologyByExample.Spaces.FiniteSupportFilters
 public import TopologyByExample.Spaces.FiniteSupportPaths
+public import TopologyByExample.Spaces.FixedPointPseudocircle
 public import TopologyByExample.Spaces.FragaRodriguesWallace
 public import TopologyByExample.Spaces.FranklinRajagopalan
 public import TopologyByExample.Spaces.FranklinRajagopalanPowerNormal
@@ -105,6 +110,7 @@ public import TopologyByExample.Spaces.InterlaceCompact
 public import TopologyByExample.Spaces.IrrationalSlope
 public import TopologyByExample.Spaces.KnasterDeletedCorkscrewBouquet
 public import TopologyByExample.Spaces.KnasterRudinBouquet
+public import TopologyByExample.Spaces.LayerPsi
 public import TopologyByExample.Spaces.LeftRay
 public import TopologyByExample.Spaces.LexicographicDowkerCone
 public import TopologyByExample.Spaces.LexicographicHilbertCube
@@ -128,6 +134,8 @@ public import TopologyByExample.Spaces.OpenNatCantorIndiscrete
 public import TopologyByExample.Spaces.OpenNatIndiscreteLoopCircle
 public import TopologyByExample.Spaces.OpenProblemFrontierSpaces
 public import TopologyByExample.Spaces.PolishInterlace
+public import TopologyByExample.Spaces.Presentation.Cells
+public import TopologyByExample.Spaces.Presentation.ConeHomology
 public import TopologyByExample.Spaces.PseudoArc
 public import TopologyByExample.Spaces.PuncturedFanUltrafilterAttachment
 public import TopologyByExample.Spaces.RationalSequence
@@ -172,6 +180,7 @@ public import TopologyByExample.Theorems.BouquetClassical
 public import TopologyByExample.Theorems.BouquetClassicalProfiles
 public import TopologyByExample.Theorems.BroomOrbits
 public import TopologyByExample.Theorems.CWComplexProperties
+public import TopologyByExample.Theorems.CantorBendixsonRank
 public import TopologyByExample.Theorems.CardinalityAlephOne
 public import TopologyByExample.Theorems.CardinalityBoundCoverage
 public import TopologyByExample.Theorems.CardinalityOnlyMainClosures
@@ -179,6 +188,7 @@ public import TopologyByExample.Theorems.CauchySequenceCompletion
 public import TopologyByExample.Theorems.ClosedRetracts
 public import TopologyByExample.Theorems.ClosedSetMetricCollapse
 public import TopologyByExample.Theorems.CocountableTopology
+public import TopologyByExample.Theorems.CofinitePairs
 public import TopologyByExample.Theorems.CofiniteTopology
 public import TopologyByExample.Theorems.CoherentOpenUnion
 public import TopologyByExample.Theorems.CollectionwiseNormal
@@ -192,6 +202,7 @@ public import TopologyByExample.Theorems.CompactOrbitExamples
 public import TopologyByExample.Theorems.CompactParacompactProfiles
 public import TopologyByExample.Theorems.CompactPathlessCone
 public import TopologyByExample.Theorems.CompactnessVariants
+public import TopologyByExample.Theorems.CompleteProperties
 public import TopologyByExample.Theorems.CompletelyNormalCoherent
 public import TopologyByExample.Theorems.ConeIntegers
 public import TopologyByExample.Theorems.Connectedness
@@ -233,6 +244,7 @@ public import TopologyByExample.Theorems.ExcludedPointTopologies
 public import TopologyByExample.Theorems.ExtremallyDisconnectedOrder
 public import TopologyByExample.Theorems.FamilyMainClosures
 public import TopologyByExample.Theorems.FilterAttachment
+public import TopologyByExample.Theorems.FiniteHomotopyExamples
 public import TopologyByExample.Theorems.FixedFree
 public import TopologyByExample.Theorems.FixedPlanes
 public import TopologyByExample.Theorems.FortSpaces
@@ -260,6 +272,7 @@ public import TopologyByExample.Theorems.KappaDowker.Normal
 public import TopologyByExample.Theorems.Lawrence.PressingDown
 public import TopologyByExample.Theorems.LinesWithOrigins
 public import TopologyByExample.Theorems.LinkedFilterRecursion
+public import TopologyByExample.Theorems.LocalHomotopy
 public import TopologyByExample.Theorems.LocalMoreBoundary
 public import TopologyByExample.Theorems.LocalMoreMetric
 public import TopologyByExample.Theorems.LocalProperties
@@ -289,11 +302,13 @@ public import TopologyByExample.Theorems.OpenNatExtension
 public import TopologyByExample.Theorems.OpenProblemSpaceProperties
 public import TopologyByExample.Theorems.OpenProblemSpacesMainClosures
 public import TopologyByExample.Theorems.OrderCountablyMetacompact
+public import TopologyByExample.Theorems.OrderExtra
 public import TopologyByExample.Theorems.OrderedOrbitCountsPlus
 public import TopologyByExample.Theorems.OrdinalCardinalities
 public import TopologyByExample.Theorems.OrdinalRayArcs
 public import TopologyByExample.Theorems.PSpaces
 public import TopologyByExample.Theorems.PSpacesPermanence
+public import TopologyByExample.Theorems.PairVectors
 public import TopologyByExample.Theorems.Paracompactness
 public import TopologyByExample.Theorems.PiBases
 public import TopologyByExample.Theorems.PointGames
@@ -326,6 +341,7 @@ public import TopologyByExample.Theorems.SeqCompactProduct
 public import TopologyByExample.Theorems.SequentialInverseLimit
 public import TopologyByExample.Theorems.SigmaDiscreteBase
 public import TopologyByExample.Theorems.SigmaLocallyFiniteBase
+public import TopologyByExample.Theorems.SignSphereHomotopy
 public import TopologyByExample.Theorems.SingularHomologyMayerVietoris
 public import TopologyByExample.Theorems.SizeTwoGapResolutions
 public import TopologyByExample.Theorems.SlitCompletion
@@ -753,6 +769,38 @@ example : Nonempty TopologyByExample.ClosedLongRayCPlus.Space :=
 -- Condition nontrivial of closed-long-ray-c-plus
 example : Nontrivial TopologyByExample.ClosedLongRayCPlus.Space :=
     TopologyByExample.ClosedLongRayCPlus.nontrivial
+-- cocountable-bouquet
+noncomputable example : TopologicalSpace TopologyByExample.CocountableBouquet.Space := inferInstance
+-- cocountable-bouquet: finitely-generated-fundamental-group = false
+example : ¬(TopologyByExample.FinitelyGeneratedFundamentalGroupSpace TopologyByExample.CocountableBouquet.Space) :=
+    TopologyByExample.CocountableBouquet.not_fg
+-- cocountable-bouquet: finitely-generated-homology = false
+example : ¬(TopologyByExample.FinitelyGeneratedHomologySpace TopologyByExample.CocountableBouquet.Space) :=
+    TopologyByExample.CocountableBouquet.not_fgHomology
+-- cocountable-bouquet: has-nontrivial-convergent-sequence = false
+example : ¬(TopologyByExample.HasNontrivialConvergentSequence TopologyByExample.CocountableBouquet.Space) :=
+    TopologyByExample.CocountableBouquet.not_sequence
+-- cocountable-bouquet: p-space = true
+example : TopologyByExample.PSpace TopologyByExample.CocountableBouquet.Space :=
+    TopologyByExample.CocountableBouquet.pSpace
+-- cocountable-bouquet: path-connected = true
+example : TopologyByExample.PathPreconnectedSpace TopologyByExample.CocountableBouquet.Space :=
+    TopologyByExample.CocountableBouquet.pathConnected
+-- cocountable-bouquet: semilocally-simply-connected = false
+example : ¬(TopologyByExample.LocalHomotopy.SemiSimple (TopologyByExample.CocountableBouquet.Space)) :=
+    TopologyByExample.CocountableBouquet.not_semiSimple
+-- cocountable-bouquet: trivial-first-homology = false
+example : ¬(TopologyByExample.TrivialFirstHomologySpace TopologyByExample.CocountableBouquet.Space) :=
+    TopologyByExample.CocountableBouquet.not_trivialFirstHomology
+-- Result cocountable-bouquet/characters: Infinitely many characters of the fundamental group
+noncomputable example := @TopologyByExample.CocountableBouquet.infinite_characters
+assert_standard_axioms TopologyByExample.CocountableBouquet.infinite_characters
+-- Condition nonempty of cocountable-bouquet
+example : Nonempty TopologyByExample.CocountableBouquet.Space :=
+    inferInstance
+-- Condition nontrivial of cocountable-bouquet
+example : Nontrivial TopologyByExample.CocountableBouquet.Space :=
+    inferInstance
 -- cofinite-real-chain
 noncomputable example : TopologicalSpace TopologyByExample.CofiniteRealChain := inferInstance
 -- cofinite-real-chain: arc-connected = true
@@ -1306,6 +1354,23 @@ noncomputable example : TopologicalSpace (TopologyByExample.FranklinRajagopalan 
 -- franklin-rajagopalan-plus-compactification: cardinality-c = true
 example : Cardinal.mk (TopologyByExample.FranklinRajagopalan ⊕ OnePoint TopologyByExample.RationalSequence) = Cardinal.continuum :=
     TopologyByExample.TowerCardinalityCases.plusCompactification
+-- incidence-chain-without-ends
+noncomputable example : TopologicalSpace TopologyByExample.CutChain.Core := inferInstance
+-- incidence-chain-without-ends: finite-dimensional = false
+example : ¬(TopologyByExample.FiniteDimensionalSpace TopologyByExample.CutChain.Core) :=
+    TopologyByExample.CutChain.not_finite_dimensional
+-- incidence-chain-without-ends: zero-dimensional = true
+example : ZeroDimensionalSpace TopologyByExample.CutChain.Core :=
+    TopologyByExample.CutChain.zero
+-- Result incidence-chain-without-ends/forced-intersection: Finite covers with forced intersection
+noncomputable example := @TopologyByExample.CutChain.forced
+assert_standard_axioms TopologyByExample.CutChain.forced
+-- Condition nonempty of incidence-chain-without-ends
+example : Nonempty TopologyByExample.CutChain.Core :=
+    inferInstance
+-- Condition nontrivial of incidence-chain-without-ends
+example : Nontrivial TopologyByExample.CutChain.Core :=
+    inferInstance
 -- indiscrete-naturals
 noncomputable example : TopologicalSpace (WithTopology (ℕ) ⊤) := inferInstance
 -- member indiscrete-naturals of indiscrete-spaces: hypothesis nontrivial; witness X := WithTopology (ℕ) ⊤
@@ -1381,6 +1446,36 @@ example : TopologyByExample.HasDispersionPoint (WithTopology Bool ⊤) :=
 -- indiscrete-pair: uniquely-homogeneous = true
 example : TopologyByExample.UniquelyHomogeneousSpace (WithTopology Bool ⊤) :=
     TopologyByExample.ForbiddenTriples.indiscrete_pair_uniquelyHomogeneous
+-- indiscrete-power-set-reals
+noncomputable example : TopologicalSpace (WithTopology (Set ℝ) ⊤) := inferInstance
+-- member indiscrete-power-set-reals of indiscrete-spaces: hypothesis nontrivial; witness X := WithTopology (Set ℝ) ⊤
+noncomputable example : TopologicalSpace (WithTopology (Set ℝ) ⊤) := inferInstance
+noncomputable example : IndiscreteTopology (WithTopology (Set ℝ) ⊤) := inferInstance
+example : Nontrivial (WithTopology (Set ℝ) ⊤) :=
+    TopologyByExample.HasCofiniteTopology.indiscrete_nontrivial
+-- indiscrete-power-set-reals: compact = true, from indiscrete-spaces/compact, for every parameter of the hypothesis
+example (X : Type u) [TopologicalSpace X] [IndiscreteTopology X] [h_nontrivial : Nontrivial X] :
+    CompactSpace X := by
+  exact inferInstance
+-- indiscrete-power-set-reals: indiscrete = true, from indiscrete-spaces/indiscrete, for every parameter of the hypothesis
+example (X : Type u) [TopologicalSpace X] [IndiscreteTopology X] [h_nontrivial : Nontrivial X] :
+    IndiscreteTopology X := by
+  exact inferInstance
+-- indiscrete-power-set-reals: nonempty = true, from indiscrete-spaces/nonempty, for every parameter of the hypothesis
+example (X : Type u) [TopologicalSpace X] [IndiscreteTopology X] [h_nontrivial : Nontrivial X] :
+    Nonempty X := by
+  exact inferInstance
+-- indiscrete-power-set-reals: subsingleton = false, from indiscrete-spaces/nontrivial, for every parameter of the hypothesis
+example (X : Type u) [TopologicalSpace X] [IndiscreteTopology X] [h_nontrivial : Nontrivial X] :
+    ¬(Subsingleton X) := by
+  exact not_subsingleton X
+-- indiscrete-power-set-reals: second-countable = true, from indiscrete-spaces/second-countable, for every parameter of the hypothesis
+example (X : Type u) [TopologicalSpace X] [IndiscreteTopology X] [h_nontrivial : Nontrivial X] :
+    SecondCountableTopology X := by
+  exact inferInstance
+-- indiscrete-power-set-reals: cardinality-2-to-c = true
+example : Cardinal.mk (WithTopology (Set ℝ) ⊤) = 2 ^ Cardinal.continuum :=
+    TopologyByExample.HasCofiniteTopology.indiscrete_card
 -- indiscrete-reals
 noncomputable example : TopologicalSpace (WithTopology (ℝ) ⊤) := inferInstance
 -- member indiscrete-reals of indiscrete-spaces: hypothesis nontrivial; witness X := WithTopology (ℝ) ⊤
@@ -1423,6 +1518,9 @@ example : ¬(TopologyByExample.HasCountableDispersionSet (WithTopology (ℝ) ⊤
 -- indiscrete-reals: locally-arc-connected = true
 example : TopologyByExample.LocallyInjectivelyPathConnectedSpace (WithTopology (ℝ) ⊤) :=
     TopologyByExample.ArcExampleCoverage.indiscrete_local
+-- indiscrete-reals: real-tvs-topology = true
+example : TopologyByExample.RealVectorTopologySpace (WithTopology (ℝ) ⊤) :=
+    TopologyByExample.indiscreteReals_vectorTopology
 -- indiscrete-supercontinuum
 noncomputable example : TopologicalSpace (WithTopology TopologyByExample.SizeTwoGapResolutions.SuperContinuum ⊤) := inferInstance
 -- member indiscrete-supercontinuum of indiscrete-spaces: hypothesis nontrivial; witness X := WithTopology TopologyByExample.SizeTwoGapResolutions.SuperContinuum ⊤
@@ -1736,6 +1834,47 @@ example (required_pos_ch : Cardinal.continuum.{0} = Cardinal.aleph 1) : Nonempty
 -- Condition nontrivial of kunen-ch-corson-compactum
 example (required_pos_ch : Cardinal.continuum.{0} = Cardinal.aleph 1) : Nontrivial (TopologyByExample.KunenChCorson.Space required_pos_ch) :=
     TopologyByExample.KunenChCorson.nontrivial
+-- layer-psi
+noncomputable example : TopologicalSpace TopologyByExample.LayerPsi.Space := inferInstance
+-- layer-psi: compact-open-basis = true
+example : PrespectralSpace TopologyByExample.LayerPsi.Space :=
+    inferInstance
+-- layer-psi: finite-cantor-bendixson-rank = true
+example : TopologyByExample.FiniteCantorBendixsonRankSpace TopologyByExample.LayerPsi.Space :=
+    TopologyByExample.LayerPsi.finite_rank
+-- layer-psi: first-countable = true
+example : FirstCountableTopology TopologyByExample.LayerPsi.Space :=
+    inferInstance
+-- layer-psi: locally-countable = true
+example : TopologyByExample.LocallyCountableSpace TopologyByExample.LayerPsi.Space :=
+    inferInstance
+-- layer-psi: separable = true
+example : TopologicalSpace.SeparableSpace TopologyByExample.LayerPsi.Space :=
+    inferInstance
+-- layer-psi: strongly-zero-dimensional = false
+example : ¬(TopologyByExample.StronglyZeroDimensionalSpace TopologyByExample.LayerPsi.Space) :=
+    TopologyByExample.LayerPsi.not_strong
+-- layer-psi: t2 = true
+example : T2Space TopologyByExample.LayerPsi.Space :=
+    inferInstance
+-- layer-psi: zero-dimensional = true
+example : ZeroDimensionalSpace TopologyByExample.LayerPsi.Space :=
+    inferInstance
+-- Result layer-psi/adjacent-pairs: Oppositely coloured pairs with a common limiting height
+noncomputable example := @TopologyByExample.LayerPsi.track_exists
+assert_standard_axioms TopologyByExample.LayerPsi.track_exists
+-- Result layer-psi/almost-disjoint: Almost disjointness of the chosen sets
+noncomputable example := @TopologyByExample.LayerPsi.almost_disjoint
+assert_standard_axioms TopologyByExample.LayerPsi.almost_disjoint
+-- Result layer-psi/height: Continuous extension of height
+noncomputable example := @TopologyByExample.LayerPsi.continuous_height
+assert_standard_axioms TopologyByExample.LayerPsi.continuous_height
+-- Condition nonempty of layer-psi
+example : Nonempty TopologyByExample.LayerPsi.Space :=
+    inferInstance
+-- Condition nontrivial of layer-psi
+example : Nontrivial TopologyByExample.LayerPsi.Space :=
+    inferInstance
 -- left-ray-omega-one
 noncomputable example : TopologicalSpace TopologyByExample.LeftRay := inferInstance
 -- left-ray-omega-one: arc-connected = false
@@ -1907,7 +2046,7 @@ noncomputable example : TopologicalSpace TopologyByExample.LexicographicHilbertC
 example : Cardinal.mk TopologyByExample.LexicographicHilbertCube = Cardinal.continuum :=
     TopologyByExample.LexicographicHilbertCube.cardinality_continuum
 -- lexicographic-hilbert-cube: complete-linearly-orderable = true
-example : ∃ o : CompleteLinearOrder TopologyByExample.LexicographicHilbertCube, letI := o; OrderTopology TopologyByExample.LexicographicHilbertCube :=
+example : ∃ o : CompleteLinearOrder TopologyByExample.LexicographicHilbertCube, @OrderTopology TopologyByExample.LexicographicHilbertCube inferInstance o.toLinearOrder.toPartialOrder.toPreorder :=
     TopologyByExample.LexicographicHilbertCube.completeLinearOrder
 -- lexicographic-hilbert-cube: connected = true
 example : PreconnectedSpace TopologyByExample.LexicographicHilbertCube :=
@@ -2111,6 +2250,32 @@ example : Nonempty TopologyByExample.NonseparableRigidCW.RootComponent :=
 -- Condition nontrivial of nonseparable-rigid-cw-complex-component
 example : Nontrivial TopologyByExample.NonseparableRigidCW.RootComponent :=
     TopologyByExample.RigidCW.Data.component_nontrivial TopologyByExample.NonseparableRigidCW.cellData TopologyByExample.NonseparableRigidCW.root
+-- nonzero-sign-triples
+noncomputable example : TopologicalSpace TopologyByExample.SignTriples.Sheet := inferInstance
+-- nonzero-sign-triples: aspherical = false
+example : ¬(TopologyByExample.AsphericalSpace TopologyByExample.SignTriples.Sheet) :=
+    TopologyByExample.SignTriples.not_aspherical
+-- nonzero-sign-triples: finite = true
+example : Finite TopologyByExample.SignTriples.Sheet :=
+    inferInstance
+-- nonzero-sign-triples: simply-connected = true
+example : SimplyConnectedSpace TopologyByExample.SignTriples.Sheet :=
+    TopologyByExample.SignTriples.simplyConnected
+-- nonzero-sign-triples: t0 = true
+example : T0Space TopologyByExample.SignTriples.Sheet :=
+    inferInstance
+-- nonzero-sign-triples: at-least-four-points = true
+example : 4 ≤ Cardinal.mk TopologyByExample.SignTriples.Sheet :=
+    by rw [TopologyByExample.Cardinals.Unfloored.SignRanks.sheet_size]; norm_num
+-- Result nonzero-sign-triples/lift: Lifting a continuous family of sign triples to the two-sphere
+noncomputable example := @TopologyByExample.SignTriples.lift
+assert_standard_axioms TopologyByExample.SignTriples.lift
+-- Condition nonempty of nonzero-sign-triples
+example : Nonempty TopologyByExample.SignTriples.Sheet :=
+    TopologyByExample.SignTriples.sheet_nonempty
+-- Condition nontrivial of nonzero-sign-triples
+example : Nontrivial TopologyByExample.SignTriples.Sheet :=
+    TopologyByExample.SignTriples.sheet_nontrivial
 -- novak-space-square
 noncomputable example : TopologicalSpace (TopologyByExample.NovakSpace.Carrier × TopologyByExample.NovakSpace.Carrier) := inferInstance
 -- novak-space-square: countably-compact = false

@@ -25,6 +25,7 @@ import TopologyByExample.Operators.SmythPowerdomain.Basic
 import TopologyByExample.Operators.SmythPowerdomain.Rat
 import TopologyByExample.Operators.Sum
 import TopologyByExample.Operators.Wedge
+import TopologyByExample.Spaces.AntipodalSequences
 import TopologyByExample.Spaces.ArclessDecomposableContinuum
 import TopologyByExample.Spaces.CWManifoldLandmarks
 import TopologyByExample.Spaces.CWThetaProductsCircle
@@ -35,10 +36,13 @@ import TopologyByExample.Spaces.CombSpace
 import TopologyByExample.Spaces.CountableBouquetOfCircles
 import TopologyByExample.Spaces.DisjointCubes
 import TopologyByExample.Spaces.ErdosStars
+import TopologyByExample.Spaces.FixedPointPseudocircle
 import TopologyByExample.Spaces.InfiniteCage
 import TopologyByExample.Spaces.IntegerBroom
 import TopologyByExample.Spaces.IntervalTwoPoints
 import TopologyByExample.Spaces.MetricFan
+import TopologyByExample.Spaces.Presentation.Cells
+import TopologyByExample.Spaces.Presentation.ConeHomology
 import TopologyByExample.Spaces.PseudoArc
 import TopologyByExample.Spaces.RationalTangentDisc
 import TopologyByExample.Spaces.RigidAttachments

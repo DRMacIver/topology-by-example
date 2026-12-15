@@ -39,6 +39,7 @@ public import TopologyByExample.Axioms.ProperForcingAxiom
 public import TopologyByExample.Axioms.SetTheoryFoundation
 public import TopologyByExample.Axioms.TowerNumber
 public import TopologyByExample.Cardinals.Basic
+public import TopologyByExample.Cardinals.Inequalities
 public import TopologyByExample.Operators.ClosedExtension
 public import TopologyByExample.Operators.CocountableRefinement
 public import TopologyByExample.Operators.CofinitePoint
@@ -55,9 +56,18 @@ public import TopologyByExample.Operators.SmythPowerdomain.Basic
 public import TopologyByExample.Operators.SmythPowerdomain.Rat
 public import TopologyByExample.Operators.Sum
 public import TopologyByExample.Operators.Wedge
+public import TopologyByExample.Spaces.CocountableCopies
 public import TopologyByExample.Spaces.CompactHausdorffBatch10NSVGammaN
 public import TopologyByExample.Spaces.CompactHausdorffBatch13SuslinNSV
 public import TopologyByExample.Spaces.ConcentricCircles
+public import TopologyByExample.Spaces.FiniteSupportCocountable
+public import TopologyByExample.Spaces.FiniteSupportExtension
+public import TopologyByExample.Spaces.FiniteSupportPaths
+public import TopologyByExample.Spaces.FixedPointPseudocircle
+public import TopologyByExample.Spaces.IntervalFan
+public import TopologyByExample.Spaces.OpenSpectrum
+public import TopologyByExample.Spaces.PointStar
+public import TopologyByExample.Spaces.TwoPoleExtension
 public import TopologyByExample.Theorems.AlexandrovSpaces
 public import TopologyByExample.Theorems.AlphaProperties
 public import TopologyByExample.Theorems.ArcConnectedness
@@ -95,6 +105,7 @@ public import TopologyByExample.Theorems.CountableSpread
 public import TopologyByExample.Theorems.CountablyInfinite
 public import TopologyByExample.Theorems.CoverGames
 public import TopologyByExample.Theorems.CozeroComplements
+public import TopologyByExample.Theorems.CutPointExamples
 public import TopologyByExample.Theorems.CutPoints
 public import TopologyByExample.Theorems.DenseFilterExpansion
 public import TopologyByExample.Theorems.Develop
@@ -452,7 +463,7 @@ example (X : Type u) [TopologicalSpace X] : Prop :=
     CompactSpace X
 -- complete-linearly-orderable
 example (X : Type u) [TopologicalSpace X] : Prop :=
-    ∃ o : CompleteLinearOrder X, letI := o; OrderTopology X
+    ∃ o : CompleteLinearOrder X, @OrderTopology X inferInstance o.toLinearOrder.toPartialOrder.toPreorder
 -- completely-metrizable
 example (X : Type u) [TopologicalSpace X] : Prop :=
     TopologicalSpace.IsCompletelyMetrizableSpace X
@@ -1414,7 +1425,7 @@ example {X : Type u} {Y : Type v} [TopologicalSpace X] [TopologicalSpace Y] (e :
     TopologyByExample.Homeomorph.compactSpace_iff e
 -- complete-linearly-orderable
 example {X : Type u} {Y : Type v} [TopologicalSpace X] [TopologicalSpace Y] (e : X ≃ₜ Y) :
-    (∃ o : CompleteLinearOrder X, letI := o; OrderTopology X) ↔ (∃ o : CompleteLinearOrder Y, letI := o; OrderTopology Y) :=
+    (∃ o : CompleteLinearOrder X, @OrderTopology X inferInstance o.toLinearOrder.toPartialOrder.toPreorder) ↔ (∃ o : CompleteLinearOrder Y, @OrderTopology Y inferInstance o.toLinearOrder.toPartialOrder.toPreorder) :=
     TopologyByExample.Homeomorph.completeLinearlyOrderable_iff e
 -- completely-metrizable
 example {X : Type u} {Y : Type v} [TopologicalSpace X] [TopologicalSpace Y] (e : X ≃ₜ Y) :
@@ -2591,6 +2602,9 @@ example : Prop :=
 -- diamond
 example : Prop :=
     TopologyByExample.OrdinalCombinatorics.Diamond
+-- gch
+example : Prop :=
+    TopologyByExample.Cardinals.GCH.{u}
 -- martins-axiom-aleph-one
 example : Prop :=
     TopologyByExample.SetTheory.MartinsAxiomKappa (Cardinal.aleph 1)
@@ -3014,67 +3028,95 @@ example (X : Type u) [TopologicalSpace X] :
 /-! ## Operators: each construction is a topological space -/
 
 -- alexandroff-duplicate
-example (X : Type u) [TopologicalSpace X] :
+noncomputable example (X : Type u) [TopologicalSpace X] :
     TopologicalSpace (TopologyByExample.AlexandroffDuplicate X) :=
     inferInstance
+-- attached-lines
+noncomputable example (X : Type u) [TopologicalSpace X] :
+    TopologicalSpace (TopologyByExample.AttachedLines X) :=
+    inferInstance
 -- closed-extension
-example (X : Type u) [TopologicalSpace X] :
+noncomputable example (X : Type u) [TopologicalSpace X] :
     TopologicalSpace (TopologyByExample.ClosedExtension X) :=
     inferInstance
+-- cocountable-copies
+noncomputable example (X : Type u) [TopologicalSpace X] :
+    TopologicalSpace (TopologyByExample.CocountableCopies X) :=
+    inferInstance
 -- cofinite-point
-example (X : Type u) [TopologicalSpace X] :
+noncomputable example (X : Type u) [TopologicalSpace X] :
     TopologicalSpace (TopologyByExample.CofinitePoint X) :=
     inferInstance
 -- cofinite-refinement
-example (X : Type u) [TopologicalSpace X] :
+noncomputable example (X : Type u) [TopologicalSpace X] :
     TopologicalSpace (TopologyByExample.CofiniteRefinement X) :=
     inferInstance
 -- countable-power
-example (X : Type u) [TopologicalSpace X] :
+noncomputable example (X : Type u) [TopologicalSpace X] :
     TopologicalSpace (ℕ → X) :=
     inferInstance
+-- finite-support-extension
+noncomputable example (X : Type u) [TopologicalSpace X] :
+    TopologicalSpace (TopologyByExample.FiniteSupportExtension X) :=
+    inferInstance
 -- indiscrete-loop-blowup
-example (X : Type u) [TopologicalSpace X] :
+noncomputable example (X : Type u) [TopologicalSpace X] :
     TopologicalSpace (TopologyByExample.IndiscreteLoopBlowUp X) :=
     inferInstance
 -- indiscrete-tail-blowup
-example (X : Type u) [TopologicalSpace X] :
+noncomputable example (X : Type u) [TopologicalSpace X] :
     TopologicalSpace (TopologyByExample.IndiscreteTailBlowUp X) :=
     inferInstance
+-- interval-fan
+noncomputable example (X : Type u) [TopologicalSpace X] :
+    TopologicalSpace (TopologyByExample.IntervalFan X) :=
+    inferInstance
 -- one-point-compactification
-example (X : Type u) [TopologicalSpace X] :
+noncomputable example (X : Type u) [TopologicalSpace X] :
     TopologicalSpace (OnePoint X) :=
     inferInstance
 -- open-extension
-example (X : Type u) [TopologicalSpace X] :
+noncomputable example (X : Type u) [TopologicalSpace X] :
     TopologicalSpace (TopologyByExample.OpenExtension X) :=
     inferInstance
 -- pathless-cone
-example (X : Type u) [TopologicalSpace X] :
+noncomputable example (X : Type u) [TopologicalSpace X] :
     TopologicalSpace (TopologyByExample.PathlessCone X) :=
     inferInstance
+-- point-star
+noncomputable example (X : Type u) [TopologicalSpace X] :
+    TopologicalSpace (TopologyByExample.PointStar X) :=
+    inferInstance
 -- pointwise-function-space
-example (X Y : Type u) [TopologicalSpace X] [TopologicalSpace Y] :
+noncomputable example (X Y : Type u) [TopologicalSpace X] [TopologicalSpace Y] :
     TopologicalSpace (TopologyByExample.PointwiseFunctionSpace X Y) :=
     inferInstance
+-- prime-open-filters
+noncomputable example (X : Type u) [TopologicalSpace X] :
+    TopologicalSpace (TopologyByExample.OpenSpectrum X) :=
+    inferInstance
 -- product
-example (X Y : Type u) [TopologicalSpace X] [TopologicalSpace Y] :
+noncomputable example (X Y : Type u) [TopologicalSpace X] [TopologicalSpace Y] :
     TopologicalSpace (X × Y) :=
     inferInstance
 -- smyth-powerdomain
-example (X : Type u) [TopologicalSpace X] :
+noncomputable example (X : Type u) [TopologicalSpace X] :
     TopologicalSpace (TopologyByExample.SmythPowerdomain X) :=
     inferInstance
 -- sum
-example (X Y : Type u) [TopologicalSpace X] [TopologicalSpace Y] :
+noncomputable example (X Y : Type u) [TopologicalSpace X] [TopologicalSpace Y] :
     TopologicalSpace (X ⊕ Y) :=
     inferInstance
+-- two-pole-extension
+noncomputable example (X : Type u) [TopologicalSpace X] :
+    TopologicalSpace (TopologyByExample.TwoPoleExtension X) :=
+    inferInstance
 -- uniform-cone
-example (X : Type u) [TopologicalSpace X] :
+noncomputable example (X : Type u) [TopologicalSpace X] :
     TopologicalSpace (TopologyByExample.UniformCone X) :=
     inferInstance
 -- wedge
-example (X Y : Type u) [TopologicalSpace X] [TopologicalSpace Y] :
+noncomputable example (X Y : Type u) [TopologicalSpace X] [TopologicalSpace Y] :
     TopologicalSpace (TopologyByExample.ClosedPointWedge X Y) :=
     inferInstance
 

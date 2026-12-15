@@ -128,6 +128,7 @@ import TopologyByExample.Theorems.Morita.MichaelType
 import TopologyByExample.Theorems.OnePointWithTop
 import TopologyByExample.Theorems.OpenNatExtension
 import TopologyByExample.Theorems.OrderCountablyMetacompact
+import TopologyByExample.Theorems.OrderExtra
 import TopologyByExample.Theorems.PSpaces
 import TopologyByExample.Theorems.PSpacesPermanence
 import TopologyByExample.Theorems.Paracompactness
@@ -3227,9 +3228,9 @@ private theorem fact6IKZQRVZOIRA : ¬(CompactSpace (spINSWYGGQI4KD)) :=
 private theorem factEOU5NZJMOZ36 : ¬(ParacompactSpace (spINSWYGGQI4KD)) :=
   propLogic6X4LPGK4BAIJ _ _ _ Shared00.fact4PPCF5KEVCD5 («conditional_rule.sum-paracompact» (X := (TopologyByExample.HalfDisc)) (Y := (TopologyByExample.OverlappingInterval)))
 private theorem factHU3VQFNZMDUD : ¬(TopologyByExample.BiconnectedSpace (spZKWQTG4HIWLA)) :=
-  propLogicPO62FX7M2V75 _ _ _ Shared00.factPTHT4XKOZXLL Shared00.factEEGDZPO5N73Y (fun _ _ ↦ «conditional_rule.biconnected-path-connected-implies-strongly-connected» (X := (spZKWQTG4HIWLA)))
+  propLogicBTI3WTX5LYSO _ _ Shared00.factZEOHKRK3V4E4 (fun _ ↦ «conditional_rule.biconnected-implies-abelian-fundamental-group» (X := (spZKWQTG4HIWLA)))
 private theorem fact5UNGZO5XWBKK : ¬(TopologyByExample.HasDispersionPoint (spZKWQTG4HIWLA)) :=
-  propLogicPO62FX7M2V75 _ _ _ Shared00.factRMOLGOJSZPMB Shared00.factEEGDZPO5N73Y (fun _ _ ↦ «conditional_rule.dispersion-point-locally-connected-implies-strongly-connected» (X := (spZKWQTG4HIWLA)))
+  propLogicBTI3WTX5LYSO _ _ factHU3VQFNZMDUD (fun _ ↦ «conditional_rule.dispersion-point-implies-biconnected» (X := (spZKWQTG4HIWLA)))
 private theorem factLLF2D44KSVBI : T0Space (spISVOKF7ECDGK) :=
   propLogicO7CHVQ2DCDCU _ _ _ _ _ Shared00.factRMZMNFQC4PUY Shared00.fact66KA75VVHT43 Shared00.factWSXGKIIIY36V Shared00.fact3HY44FXNJB6P («conditional_rule.wedge-t0» (X := (TopologyByExample.HalfDisc)) (Y := (TopologyByExample.OverlappingInterval)))
 private theorem factJVL2GNGOOP26 : ¬(T1Space (spISVOKF7ECDGK)) :=
@@ -6756,10 +6757,10 @@ private theorem fact4Z7QPQFI5O6P : TopologyByExample.ScatteredSpace Empty :=
   propLogic2ONNXVYZFURY _ _ factK6OMSBUQEZPY (fun _ ↦ «conditional_rule.discrete-implies-scattered» (X := (Empty)))
 private theorem factEQSG62R6TUD2 : TopologicalSpace.IsCompletelyMetrizableSpace Empty :=
   propLogicOVQ5B3QYRHE2 _ _ factK6OMSBUQEZPY (fun _ ↦ «conditional_rule.discrete-implies-completely-metrizable» (X := (Empty)))
-private theorem factPMKF7P5U7EPX : TopologyByExample.CountablyParacompactSpace Empty :=
-  propLogicOVQ5B3QYRHE2 _ _ fact72WCT2SFRRHQ (fun _ ↦ «conditional_rule.perfectly-normal-implies-countably-paracompact» (X := (Empty)))
+private theorem factYB6LZSJYXWZN : TopologyByExample.GeneralizedOrderedSpace Empty :=
+  propLogic2ONNXVYZFURY _ _ factYN235X3CUN62 (fun _ ↦ «conditional_rule.embeddable-in-real-line-implies-go-space» (X := (Empty)))
 private theorem factA237DR4GLVPD : TopologyByExample.CountablyMetacompactSpace Empty :=
-  propLogicOVQ5B3QYRHE2 _ _ factPMKF7P5U7EPX (fun _ ↦ «conditional_rule.countably-paracompact-implies-countably-metacompact» (X := (Empty)))
+  propLogicOVQ5B3QYRHE2 _ _ factYB6LZSJYXWZN (fun _ ↦ «conditional_rule.go-space-implies-countably-metacompact» (X := (Empty)))
 private theorem factMFA5B72KH4CY : Finite Empty :=
   propLogicOVQ5B3QYRHE2 _ _ factZXPK3ODLJRV2 (fun _ ↦ «conditional_rule.subsingleton-implies-finite» (X := (Empty)))
 private theorem factMPG5YROZ3UGD : CompactSpace Empty :=

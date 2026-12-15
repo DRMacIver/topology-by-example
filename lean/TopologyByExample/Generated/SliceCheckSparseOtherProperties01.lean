@@ -103,6 +103,7 @@ import TopologyByExample.Spaces.KirchSpace
 import TopologyByExample.Spaces.LambdaMetacompactness
 import TopologyByExample.Spaces.LambdaPseudocompact
 import TopologyByExample.Spaces.LambdaRemainder
+import TopologyByExample.Spaces.LayerPsi
 import TopologyByExample.Spaces.LeftRay
 import TopologyByExample.Spaces.LexicographicHilbertCube
 import TopologyByExample.Spaces.LexicographicSquare
@@ -118,6 +119,7 @@ import TopologyByExample.Spaces.MisraPart04
 import TopologyByExample.Spaces.MisraPart05
 import TopologyByExample.Spaces.NiemytzkiOver
 import TopologyByExample.Spaces.NiemytzkiPlane
+import TopologyByExample.Spaces.NoetherianTests
 import TopologyByExample.Spaces.OmegaOne
 import TopologyByExample.Spaces.OmegaOnePower
 import TopologyByExample.Spaces.OpcHewittCondensations
@@ -125,6 +127,7 @@ import TopologyByExample.Spaces.OpenNatBernsteinIndiscrete
 import TopologyByExample.Spaces.OpenNatIndiscreteLoopCube
 import TopologyByExample.Spaces.OpenProblemFrontierSpaces
 import TopologyByExample.Spaces.ParacompactCantorChains
+import TopologyByExample.Spaces.Presentation.Cells
 import TopologyByExample.Spaces.RadialMetric
 import TopologyByExample.Spaces.RadialPlane
 import TopologyByExample.Spaces.RationalSequence

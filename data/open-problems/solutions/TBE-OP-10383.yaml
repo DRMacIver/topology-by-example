@@ -1,0 +1,14 @@
+problem_id: TBE-OP-10383
+resolution: proved
+date: '2026-12-15'
+contributor: David R. MacIver
+github: DRMacIver
+agent: Codex
+model: GPT-6
+lean_declaration: TopologyByExample.OpenProblems.Solutions.RealcompactDowkerExample.op10383
+points: 10
+notes: >-
+  The marked Balogh space has a continuous countable-to-one map to Cantor space,
+  which gives hereditary realcompactness. Its initial segments of levels obstruct
+  countable metacompactness.
+  In particular, the space is normal.

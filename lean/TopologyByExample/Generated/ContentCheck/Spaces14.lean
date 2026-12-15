@@ -33,6 +33,7 @@ public import TopologyByExample.Operators.SmythPowerdomain.Basic
 public import TopologyByExample.Operators.SmythPowerdomain.Rat
 public import TopologyByExample.Operators.Sum
 public import TopologyByExample.Spaces.AlexandroffSquare
+public import TopologyByExample.Spaces.AntipodalSequences
 public import TopologyByExample.Spaces.BellLadderBoundedSpace
 public import TopologyByExample.Spaces.BernsteinConnectedSet
 public import TopologyByExample.Spaces.BernsteinPlane
@@ -77,9 +78,11 @@ public import TopologyByExample.Spaces.DoubleNovak
 public import TopologyByExample.Spaces.DoubleOriginPlane
 public import TopologyByExample.Spaces.DyadicSolenoid
 public import TopologyByExample.Spaces.DyadicSolenoidArcs
+public import TopologyByExample.Spaces.EvaluationGlue
 public import TopologyByExample.Spaces.FanCardinality
 public import TopologyByExample.Spaces.FiniteRealIntervalSums
 public import TopologyByExample.Spaces.FiniteSupportOrdinalPower
+public import TopologyByExample.Spaces.FixedPointPseudocircle
 public import TopologyByExample.Spaces.HewittBands
 public import TopologyByExample.Spaces.HewittBiconnected
 public import TopologyByExample.Spaces.HewittCompactSets
@@ -96,15 +99,21 @@ public import TopologyByExample.Spaces.LongCircle
 public import TopologyByExample.Spaces.LongOrderBounds
 public import TopologyByExample.Spaces.LongRay
 public import TopologyByExample.Spaces.LongSpaceCardinalities
+public import TopologyByExample.Spaces.LuzinLevels
 public import TopologyByExample.Spaces.MetricFan
 public import TopologyByExample.Spaces.MillerNyikosBlowUpSpaces
 public import TopologyByExample.Spaces.ModifiedFort
 public import TopologyByExample.Spaces.MultiFan
+public import TopologyByExample.Spaces.NoetherianTests
+public import TopologyByExample.Spaces.OmegaOneTopNoetherian
 public import TopologyByExample.Spaces.OpenNatBernsteinIndiscrete
 public import TopologyByExample.Spaces.OpenNatIndiscreteLoopCube
 public import TopologyByExample.Spaces.OpenProblemFrontierSpaces
 public import TopologyByExample.Spaces.OpenProblemLiteratureSpaces
 public import TopologyByExample.Spaces.OrdinalSupportHomeo
+public import TopologyByExample.Spaces.PairedLuzin
+public import TopologyByExample.Spaces.Presentation.Cells
+public import TopologyByExample.Spaces.Presentation.ConeHomology
 public import TopologyByExample.Spaces.Pseudocircle
 public import TopologyByExample.Spaces.PuncturedFanUltrafilterAttachment
 public import TopologyByExample.Spaces.RayExtensionBernsteinCone
@@ -115,6 +124,7 @@ public import TopologyByExample.Spaces.RigidContinuumCube
 public import TopologyByExample.Spaces.ScatteredDoubleSolomon
 public import TopologyByExample.Spaces.SeqCompactCorkscrewHomeomorphisms
 public import TopologyByExample.Spaces.SplitIntervalPseudoArc
+public import TopologyByExample.Spaces.StationaryLimits
 public import TopologyByExample.Spaces.T1NonLocallyConnectedBiconnected
 public import TopologyByExample.Spaces.Tangora
 public import TopologyByExample.Spaces.TangoraConnected
@@ -201,6 +211,7 @@ public import TopologyByExample.Theorems.ExcludedPointTopologies
 public import TopologyByExample.Theorems.ExtremallyDisconnectedOrder
 public import TopologyByExample.Theorems.FanCardinality
 public import TopologyByExample.Theorems.FilterAttachment
+public import TopologyByExample.Theorems.FiniteCovers
 public import TopologyByExample.Theorems.FixedFree
 public import TopologyByExample.Theorems.FixedPlanes
 public import TopologyByExample.Theorems.FortSpaces
@@ -227,6 +238,7 @@ public import TopologyByExample.Theorems.Lawrence.PressingDown
 public import TopologyByExample.Theorems.LinesWithOrigins
 public import TopologyByExample.Theorems.LinkedFilterRecursion
 public import TopologyByExample.Theorems.LiphamSeedProfiles
+public import TopologyByExample.Theorems.LocalHomotopy
 public import TopologyByExample.Theorems.LocalMoreCompact
 public import TopologyByExample.Theorems.LocalMoreMetric
 public import TopologyByExample.Theorems.LocalOrder
@@ -290,6 +302,7 @@ public import TopologyByExample.Theorems.RegularOpenAlgebra
 public import TopologyByExample.Theorems.RightOrderOmegaOneTailBounded
 public import TopologyByExample.Theorems.RightOrderOmegaOneTailClosures
 public import TopologyByExample.Theorems.ScatteredGaps
+public import TopologyByExample.Theorems.SeparableCompression
 public import TopologyByExample.Theorems.Separation
 public import TopologyByExample.Theorems.SeparationMore
 public import TopologyByExample.Theorems.SeparationQuotient
@@ -324,6 +337,7 @@ public import TopologyByExample.Theorems.TwinPoints
 public import TopologyByExample.Theorems.UltraconnectedMetacompact
 public import TopologyByExample.Theorems.UniformCone
 public import TopologyByExample.Theorems.UniqueSequentialLimits
+public import TopologyByExample.Theorems.WeakSphere
 public import TopologyByExample.Theorems.WeaklyLindelof
 public import TopologyByExample.Theorems.WeightBounds
 public import TopologyByExample.Theorems.WeightExamples
@@ -1100,6 +1114,23 @@ example : Nonempty TopologyByExample.DyadicSolenoid.Space :=
 -- Condition nontrivial of dyadic-solenoid
 example : Nontrivial TopologyByExample.DyadicSolenoid.Space :=
     inferInstance
+-- evaluation-glue
+noncomputable example : TopologicalSpace TopologyByExample.EvaluationGlue.Space := inferInstance
+-- evaluation-glue: coherent = false
+example : ¬(TopologyByExample.CoherentSpace TopologyByExample.EvaluationGlue.Space) :=
+    TopologyByExample.EvaluationGlue.fails
+-- evaluation-glue: compact = true
+example : CompactSpace TopologyByExample.EvaluationGlue.Space :=
+    TopologyByExample.EvaluationGlue.compactSpace
+-- evaluation-glue: weak-hausdorff = true
+example : TopologyByExample.WeakHausdorffSpace TopologyByExample.EvaluationGlue.Space :=
+    TopologyByExample.EvaluationGlue.weak
+-- Condition nonempty of evaluation-glue
+example : Nonempty TopologyByExample.EvaluationGlue.Space :=
+    inferInstance
+-- Condition nontrivial of evaluation-glue
+example : Nontrivial TopologyByExample.EvaluationGlue.Space :=
+    inferInstance
 -- finite-support-ordinal-power
 noncomputable example : TopologicalSpace TopologyByExample.FiniteSupportOrdinalPower.Space := inferInstance
 -- finite-support-ordinal-power: alpha-1 = true
@@ -1639,6 +1670,9 @@ example : SeqCompactSpace TopologyByExample.LongRay :=
 -- long-ray: simply-connected = true
 example : SimplyConnectedSpace TopologyByExample.LongRay :=
     TopologyByExample.HomotopyMore.longRaySimple
+-- long-ray: weakly-contractible = true
+example : TopologyByExample.LocalHomotopy.WeakContractible (TopologyByExample.LongRay) :=
+    TopologyByExample.LocalHomotopy.longRay_weak
 -- long-ray: weakly-lindelof = false
 example : ¬(TopologyByExample.WeaklyLindelofSpace TopologyByExample.LongRay) :=
     TopologyByExample.WeaklyLindelofSpace.not_of_bounded TopologyByExample.LongRay.bddAbove_of_countable
@@ -1700,6 +1734,38 @@ example : TopologyByExample.Cardinals.density (TopologyByExample.LongRay × Topo
     TopologyByExample.Cardinals.Standard.longRayCube_density.trans Cardinal.aleph_one_le_continuum
 -- Condition nonempty of long-ray-times-continuum-cube
 example : Nonempty (TopologyByExample.LongRay × TopologyByExample.ContinuumCube) :=
+    inferInstance
+-- luzin-levels
+noncomputable example (required_pos_diamond : TopologyByExample.OrdinalCombinatorics.Diamond) : TopologicalSpace (TopologyByExample.LuzinLevels.Space required_pos_diamond) := inferInstance
+-- luzin-levels: countably-metacompact = false
+example (required_pos_diamond : TopologyByExample.OrdinalCombinatorics.Diamond) : ¬(TopologyByExample.CountablyMetacompactSpace (TopologyByExample.LuzinLevels.Space required_pos_diamond)) :=
+    TopologyByExample.LuzinLevels.not_countablyMetacompact required_pos_diamond
+-- luzin-levels: normal = true
+example (required_pos_diamond : TopologyByExample.OrdinalCombinatorics.Diamond) : NormalSpace (TopologyByExample.LuzinLevels.Space required_pos_diamond) :=
+    TopologyByExample.LuzinLevels.normal required_pos_diamond
+-- luzin-levels: separable-compression = true
+example (required_pos_diamond : TopologyByExample.OrdinalCombinatorics.Diamond) : TopologyByExample.SeparableCompression (TopologyByExample.LuzinLevels.Space required_pos_diamond) :=
+    TopologyByExample.LuzinLevels.compression required_pos_diamond
+-- luzin-levels: t2 = true
+example (required_pos_diamond : TopologyByExample.OrdinalCombinatorics.Diamond) : T2Space (TopologyByExample.LuzinLevels.Space required_pos_diamond) :=
+    inferInstance
+-- Result luzin-levels/labels: Distinct Luzin labels for all ranks and heights
+noncomputable example := @TopologyByExample.LuzinLevels.exists_labels
+assert_standard_axioms TopologyByExample.LuzinLevels.exists_labels
+-- Result luzin-levels/regions: Open regions of condensation at bounded heights
+noncomputable example := @TopologyByExample.LuzinLevels.regions
+assert_standard_axioms TopologyByExample.LuzinLevels.regions
+-- Result luzin-levels/simultaneous: Simultaneous closure on a higher level
+noncomputable example := @TopologyByExample.LuzinLevels.simultaneous
+assert_standard_axioms TopologyByExample.LuzinLevels.simultaneous
+-- Result luzin-levels/segments: Separation on bounded initial segments
+noncomputable example := @TopologyByExample.LuzinLevels.segments
+assert_standard_axioms TopologyByExample.LuzinLevels.segments
+-- Condition nonempty of luzin-levels
+example (required_pos_diamond : TopologyByExample.OrdinalCombinatorics.Diamond) : Nonempty (TopologyByExample.LuzinLevels.Space required_pos_diamond) :=
+    inferInstance
+-- Condition nontrivial of luzin-levels
+example (required_pos_diamond : TopologyByExample.OrdinalCombinatorics.Diamond) : Nontrivial (TopologyByExample.LuzinLevels.Space required_pos_diamond) :=
     inferInstance
 -- metric-fan
 noncomputable example : TopologicalSpace TopologyByExample.MetricFan := inferInstance
@@ -2084,6 +2150,32 @@ example : Nonempty TopologyByExample.OmegaOneTailSierpinskiCircle :=
 -- Condition nontrivial of omega-one-tail-sierpinski-circle
 example : Nontrivial TopologyByExample.OmegaOneTailSierpinskiCircle :=
     TopologyByExample.OmegaOneTailSierpinskiCircle.nontrivial
+-- omega-one-top-noetherian
+noncomputable example : TopologicalSpace TopologyByExample.OmegaOneTopNoetherian := inferInstance
+-- omega-one-top-noetherian: countable-tightness = false
+example : ¬(TopologyByExample.CountablyTightSpace TopologyByExample.OmegaOneTopNoetherian) :=
+    TopologyByExample.OmegaOneTopNoetherian.not_countablyTightSpace
+-- omega-one-top-noetherian: hereditarily-connected = true
+example : TopologyByExample.HereditarilyConnectedSpace TopologyByExample.OmegaOneTopNoetherian :=
+    TopologyByExample.OmegaOneTopNoetherian.hereditarilyConnected
+-- omega-one-top-noetherian: k2-space = false
+example : ¬(CompactlyGeneratedSpace TopologyByExample.OmegaOneTopNoetherian) :=
+    TopologyByExample.OmegaOneTopNoetherian.not_k2
+-- omega-one-top-noetherian: noetherian = true
+example : TopologicalSpace.NoetherianSpace TopologyByExample.OmegaOneTopNoetherian :=
+    inferInstance
+-- omega-one-top-noetherian: p-space = true
+example : TopologyByExample.PSpace TopologyByExample.OmegaOneTopNoetherian :=
+    inferInstance
+-- omega-one-top-noetherian: rigid = true
+example : TopologyByExample.RigidSpace TopologyByExample.OmegaOneTopNoetherian :=
+    inferInstance
+-- Condition nonempty of omega-one-top-noetherian
+example : Nonempty TopologyByExample.OmegaOneTopNoetherian :=
+    inferInstance
+-- Condition nontrivial of omega-one-top-noetherian
+example : Nontrivial TopologyByExample.OmegaOneTopNoetherian :=
+    inferInstance
 -- opc-two-left-ray-omega-one
 noncomputable example : TopologicalSpace (OnePoint (TopologyByExample.LeftRay ⊕ TopologyByExample.LeftRay)) := inferInstance
 -- opc-two-left-ray-omega-one: ultraconnected = true
@@ -2092,8 +2184,31 @@ example : TopologyByExample.UltraconnectedSpace (OnePoint (TopologyByExample.Lef
 -- Condition nonempty of opc-two-left-ray-omega-one
 example : Nonempty (OnePoint (TopologyByExample.LeftRay ⊕ TopologyByExample.LeftRay)) :=
     inferInstance
+-- paired-luzin
+noncomputable example (required_pos_ch : Cardinal.continuum.{0} = Cardinal.aleph 1) : TopologicalSpace TopologyByExample.PairedLuzin.Point := inferInstance
+-- paired-luzin: omega-lindelof = false
+example (required_pos_ch : Cardinal.continuum.{0} = Cardinal.aleph 1) : ¬(TopologyByExample.CoverGames.CountableSubcover .omega TopologyByExample.PairedLuzin.Point) :=
+    TopologyByExample.PairedLuzin.not_omegaLindelof required_pos_ch
+-- paired-luzin: rothberger = true
+example (required_pos_ch : Cardinal.continuum.{0} = Cardinal.aleph 1) : TopologyByExample.CoverGames.Wins .point .one .sequence TopologyByExample.PairedLuzin.Point :=
+    TopologyByExample.PairedLuzin.rothberger required_pos_ch
+-- Result paired-luzin/concentration: Concentration on the two dense sets of parameters
+noncomputable example := @TopologyByExample.PairedLuzin.concentrated
+assert_standard_axioms TopologyByExample.PairedLuzin.concentrated
+-- Result paired-luzin/finite-pairs: Neighbourhoods containing finitely many matched pairs
+noncomputable example := @TopologyByExample.PairedLuzin.finite_pairs
+assert_standard_axioms TopologyByExample.PairedLuzin.finite_pairs
+-- Condition nonempty of paired-luzin
+example (required_pos_ch : Cardinal.continuum.{0} = Cardinal.aleph 1) : Nonempty TopologyByExample.PairedLuzin.Point :=
+    inferInstance
+-- Condition nontrivial of paired-luzin
+example (required_pos_ch : Cardinal.continuum.{0} = Cardinal.aleph 1) : Nontrivial TopologyByExample.PairedLuzin.Point :=
+    inferInstance
 -- pseudocircle
 noncomputable example : TopologicalSpace TopologyByExample.Pseudocircle := inferInstance
+-- pseudocircle: abelian-fundamental-group = true
+example : TopologyByExample.AbelianFundamentalGroupSpace TopologyByExample.Pseudocircle :=
+    TopologyByExample.Pseudocircle.abelian
 -- pseudocircle: alexandrov = true
 example : AlexandrovDiscrete TopologyByExample.Pseudocircle :=
     inferInstance
@@ -2106,6 +2221,12 @@ example : ¬(TopologyByExample.BiconnectedSpace TopologyByExample.Pseudocircle) 
 -- pseudocircle: connected = true
 example : PreconnectedSpace TopologyByExample.Pseudocircle :=
     TopologyByExample.Pseudocircle.preconnectedSpace
+-- pseudocircle: euler-characteristic-zero = true
+example : TopologyByExample.EulerCharacteristicZeroSpace TopologyByExample.Pseudocircle :=
+    TopologyByExample.Pseudocircle.eulerZero
+-- pseudocircle: finite-fundamental-group = false
+example : ¬(TopologyByExample.FiniteFundamentalGroupSpace TopologyByExample.Pseudocircle) :=
+    TopologyByExample.Pseudocircle.not_finite
 -- pseudocircle: finite = true
 example : Finite TopologyByExample.Pseudocircle :=
     inferInstance
@@ -2130,9 +2251,27 @@ example : ¬(SimplyConnectedSpace TopologyByExample.Pseudocircle) :=
 -- pseudocircle: t0 = true
 example : T0Space TopologyByExample.Pseudocircle :=
     inferInstance
+-- pseudocircle: torsion-free-fundamental-group = true
+example : TopologyByExample.TorsionFreeFundamentalGroupSpace TopologyByExample.Pseudocircle :=
+    TopologyByExample.Pseudocircle.torsionFree
+-- pseudocircle: torsion-free-homology = true
+example : TopologyByExample.TorsionFreeHomologySpace TopologyByExample.Pseudocircle :=
+    TopologyByExample.Pseudocircle.torsionFreeHomology
+-- pseudocircle: trivial-first-homology = false
+example : ¬(TopologyByExample.TrivialFirstHomologySpace TopologyByExample.Pseudocircle) :=
+    TopologyByExample.Pseudocircle.not_trivialFirst
 -- Result pseudocircle/quotient-of-circle: A quotient of the circle
 noncomputable example := @TopologyByExample.Pseudocircle.isQuotientMap_ofCircle
 assert_standard_axioms TopologyByExample.Pseudocircle.isQuotientMap_ofCircle
+-- Result pseudocircle/first-homology: The first homology group has rank one
+noncomputable example := @TopologyByExample.Pseudocircle.h1
+assert_standard_axioms TopologyByExample.Pseudocircle.h1
+-- Result pseudocircle/higher-homology: Homology vanishes above degree one
+noncomputable example := @TopologyByExample.Pseudocircle.higher
+assert_standard_axioms TopologyByExample.Pseudocircle.higher
+-- Result pseudocircle/fundamental-group: The fundamental group is infinite cyclic
+noncomputable example := @TopologyByExample.Pseudocircle.fundamentalGroup
+assert_standard_axioms TopologyByExample.Pseudocircle.fundamentalGroup
 -- Condition nonempty of pseudocircle
 example : Nonempty TopologyByExample.Pseudocircle :=
     inferInstance
@@ -2350,6 +2489,44 @@ example : T1Space TopologyByExample.OpenProblemFrontierSpaces.SeqCompactTychonof
 -- Condition nonempty of seq-compact-tychonoff-corkscrew
 example : Nonempty TopologyByExample.OpenProblemFrontierSpaces.SeqCompactTychonoffCorkscrew :=
     by nonempty_of_literal (TopologyByExample.OpenProblemFrontierSpaces.seqCompactTychonoffCorkscrew_not_completelyRegular)
+-- stationary-limits
+noncomputable example : TopologicalSpace TopologyByExample.StationaryLimits.Space := inferInstance
+-- stationary-limits: closed-retracts = true
+example : TopologyByExample.ClosedRetracts TopologyByExample.StationaryLimits.Space :=
+    TopologyByExample.StationaryLimits.closed_retracts
+-- stationary-limits: compact = true
+example : CompactSpace TopologyByExample.StationaryLimits.Space :=
+    TopologyByExample.StationaryLimits.compact
+-- stationary-limits: k3-space = true
+example : TopologyByExample.CompactTests.KThree TopologyByExample.StationaryLimits.Space :=
+    TopologyByExample.StationaryLimits.three
+-- stationary-limits: t1 = true
+example : T1Space TopologyByExample.StationaryLimits.Space :=
+    inferInstance
+-- stationary-limits: well-filtered = false
+example : ¬(TopologyByExample.WellFilteredSpace TopologyByExample.StationaryLimits.Space) :=
+    TopologyByExample.StationaryLimits.fails
+-- Result stationary-limits/labels: Stationary fibres on $\omega_1$
+noncomputable example := @TopologyByExample.StationaryLimits.exists_labels
+assert_standard_axioms TopologyByExample.StationaryLimits.exists_labels
+-- Result stationary-limits/ladders: Ladders with prescribed second limit
+noncomputable example := @TopologyByExample.StationaryLimits.ladder
+assert_standard_axioms TopologyByExample.StationaryLimits.ladder
+-- Result stationary-limits/closed-countable: Proper closed sets are countable
+noncomputable example := @TopologyByExample.StationaryLimits.closed_countable
+assert_standard_axioms TopologyByExample.StationaryLimits.closed_countable
+-- Result stationary-limits/compact-tails: Compact final segments
+noncomputable example := @TopologyByExample.StationaryLimits.compact_tail
+assert_standard_axioms TopologyByExample.StationaryLimits.compact_tail
+-- Result stationary-limits/retractions: Retractions are constant or the identity
+noncomputable example := @TopologyByExample.StationaryLimits.retractions
+assert_standard_axioms TopologyByExample.StationaryLimits.retractions
+-- Condition nonempty of stationary-limits
+example : Nonempty TopologyByExample.StationaryLimits.Space :=
+    inferInstance
+-- Condition nontrivial of stationary-limits
+example : Nontrivial TopologyByExample.StationaryLimits.Space :=
+    inferInstance
 -- t1-core-compact-non-locally-compact
 noncomputable example : TopologicalSpace TopologyByExample.OpenProblemLiteratureSpaces.T1CoreCompactNonLocallyCompact := inferInstance
 -- t1-core-compact-non-locally-compact: baire = false

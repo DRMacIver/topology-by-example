@@ -2710,6 +2710,7 @@ def _conditions_status(c: Content | None, t: Theorem, subjects: Mapping[str | No
 #: Other constructors still record their conditions explicitly.
 CONDITION_TRANSFERS: dict[tuple[str, str], str] = {
     (NONEMPTY, "product"): "all", (NONEMPTY, "sum"): "any",
+    (NONEMPTY, "attached-lines"): "all",
     (NONEMPTY, "uniform-cone"): "always",
     (NONEMPTY, "wedge"): "always",
     (NONEMPTY, "indiscrete-tail-blowup"): "always",

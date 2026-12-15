@@ -82,6 +82,7 @@ import TopologyByExample.Spaces.MixedRay
 import TopologyByExample.Spaces.Mysior
 import TopologyByExample.Spaces.NiemytzkiOver
 import TopologyByExample.Spaces.NiemytzkiPlane
+import TopologyByExample.Spaces.NoetherianTests
 import TopologyByExample.Spaces.OmegaOne
 import TopologyByExample.Spaces.OmegaOnePower
 import TopologyByExample.Spaces.OpcHewittCondensations
@@ -90,6 +91,7 @@ import TopologyByExample.Spaces.OpenNatHewittStar
 import TopologyByExample.Spaces.OpenNatIndiscreteLoopCircle
 import TopologyByExample.Spaces.OpenNatIndiscreteLoopCube
 import TopologyByExample.Spaces.OverlappingInterval
+import TopologyByExample.Spaces.Presentation.Cells
 import TopologyByExample.Spaces.PseudoArc
 import TopologyByExample.Spaces.Pseudocircle
 import TopologyByExample.Spaces.PuncturedFanUltrafilterAttachment

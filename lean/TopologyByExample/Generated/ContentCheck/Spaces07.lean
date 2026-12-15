@@ -50,6 +50,8 @@ public import TopologyByExample.Operators.ProductTransfers
 public import TopologyByExample.Operators.SmythPowerdomain.Basic
 public import TopologyByExample.Operators.SmythPowerdomain.Rat
 public import TopologyByExample.Operators.Sum
+public import TopologyByExample.Spaces.AffineHyperplanes
+public import TopologyByExample.Spaces.AntipodalSequences
 public import TopologyByExample.Spaces.ArensHomeoFixed
 public import TopologyByExample.Spaces.BaireSpace
 public import TopologyByExample.Spaces.BasicSeparation
@@ -58,6 +60,7 @@ public import TopologyByExample.Spaces.BernsteinTPDCorkscrew
 public import TopologyByExample.Spaces.BiconnectedBridgeParacompactProfiles
 public import TopologyByExample.Spaces.BiconnectedBridgeProfiles
 public import TopologyByExample.Spaces.BingPart02
+public import TopologyByExample.Spaces.BranchVectors
 public import TopologyByExample.Spaces.CWCylinderExamples
 public import TopologyByExample.Spaces.CWGraphManifoldSticks
 public import TopologyByExample.Spaces.CWManifoldLandmarks
@@ -72,6 +75,7 @@ public import TopologyByExample.Spaces.ClosedRealRayProperties
 public import TopologyByExample.Spaces.ClosedRealRaySums
 public import TopologyByExample.Spaces.ClosureComplementOriginal
 public import TopologyByExample.Spaces.CodedCylinderSpace
+public import TopologyByExample.Spaces.CofiniteSuspension
 public import TopologyByExample.Spaces.CofiniteWithDiscreteTail
 public import TopologyByExample.Spaces.CohenModifiedPlank
 public import TopologyByExample.Spaces.CollapsedBernstein
@@ -93,10 +97,12 @@ public import TopologyByExample.Spaces.DeletedOrdinalSquare
 public import TopologyByExample.Spaces.DeletedTychonoffPlank
 public import TopologyByExample.Spaces.DiscreteNat
 public import TopologyByExample.Spaces.DiscreteSourceCardinalities
+public import TopologyByExample.Spaces.DoorPairs
 public import TopologyByExample.Spaces.DoubleEndpointUS
 public import TopologyByExample.Spaces.DuncanSpace
 public import TopologyByExample.Spaces.DuplicateBranchSpace
 public import TopologyByExample.Spaces.ExtensionCardinality
+public import TopologyByExample.Spaces.FixedPointPseudocircle
 public import TopologyByExample.Spaces.FranklinRajagopalanInitial
 public import TopologyByExample.Spaces.FranklinRajagopalanPowerNormal
 public import TopologyByExample.Spaces.FranklinRajagopalanSums
@@ -109,8 +115,10 @@ public import TopologyByExample.Spaces.IntegerShiftRigidSpace
 public import TopologyByExample.Spaces.IntervalWithAbsorbingTails
 public import TopologyByExample.Spaces.KhalimskyOmegaOneOpen
 public import TopologyByExample.Spaces.KnasterNonUrysohnBouquet
+public import TopologyByExample.Spaces.LargeBlockTrees
 public import TopologyByExample.Spaces.LeftRay
 public import TopologyByExample.Spaces.LongCircle
+public import TopologyByExample.Spaces.LowerToronto
 public import TopologyByExample.Spaces.MarkedWordSpace
 public import TopologyByExample.Spaces.MillerCorkscrewAttachments
 public import TopologyByExample.Spaces.MillerNyikosBlowUpSpaces
@@ -120,6 +128,7 @@ public import TopologyByExample.Spaces.MisraPart03
 public import TopologyByExample.Spaces.MisraPart04
 public import TopologyByExample.Spaces.MisraPart05
 public import TopologyByExample.Spaces.NestedInterval
+public import TopologyByExample.Spaces.NoetherianTests
 public import TopologyByExample.Spaces.NovakAccumulation
 public import TopologyByExample.Spaces.NovakCompactSets
 public import TopologyByExample.Spaces.NovakCompleteNormal
@@ -146,6 +155,8 @@ public import TopologyByExample.Spaces.PolBaire
 public import TopologyByExample.Spaces.PolLocalMetric
 public import TopologyByExample.Spaces.PolSpace
 public import TopologyByExample.Spaces.PowerCardinalities
+public import TopologyByExample.Spaces.Presentation.Cells
+public import TopologyByExample.Spaces.Presentation.ConeHomology
 public import TopologyByExample.Spaces.PuncturedFedorchuk
 public import TopologyByExample.Spaces.PuncturedRigidSquareSum
 public import TopologyByExample.Spaces.RationalSequence
@@ -160,6 +171,7 @@ public import TopologyByExample.Spaces.RigidTreeAttachment
 public import TopologyByExample.Spaces.RigidTreeExamples
 public import TopologyByExample.Spaces.RudinPart04
 public import TopologyByExample.Spaces.ScottArensBernsteinSpace
+public import TopologyByExample.Spaces.SelectorTopology
 public import TopologyByExample.Spaces.SimplifiedArensSquare
 public import TopologyByExample.Spaces.SorgenfreyLine
 public import TopologyByExample.Spaces.SorgenfreyPlane
@@ -167,6 +179,7 @@ public import TopologyByExample.Spaces.SplitIntervalPseudoArc
 public import TopologyByExample.Spaces.Telophase
 public import TopologyByExample.Spaces.ThomasPlank
 public import TopologyByExample.Spaces.TsabanDSpace
+public import TopologyByExample.Spaces.TwoPoleExtension
 public import TopologyByExample.Spaces.UniformCorkscrewCone
 public import TopologyByExample.Spaces.UniformUltrafilterDoubledCantor
 public import TopologyByExample.Spaces.UniformUltrafilterOmegaOne
@@ -190,6 +203,7 @@ public import TopologyByExample.Theorems.CantorBendixsonRank
 public import TopologyByExample.Theorems.CantorDoubleLimits
 public import TopologyByExample.Theorems.CardinalityOnlyMainClosures
 public import TopologyByExample.Theorems.CauchySequenceCompletion
+public import TopologyByExample.Theorems.ChainBases
 public import TopologyByExample.Theorems.ClopenDispersionTreeDimension
 public import TopologyByExample.Theorems.ClosedRetracts
 public import TopologyByExample.Theorems.ClosedSetMetricCollapse
@@ -198,6 +212,7 @@ public import TopologyByExample.Theorems.CofiniteTopology
 public import TopologyByExample.Theorems.CoherentOpenUnion
 public import TopologyByExample.Theorems.Collectionwise
 public import TopologyByExample.Theorems.CollectionwiseNormal
+public import TopologyByExample.Theorems.CollectionwisePairs
 public import TopologyByExample.Theorems.CompactAbelian.ProductChars
 public import TopologyByExample.Theorems.CompactHausdorffBatch3Harvest
 public import TopologyByExample.Theorems.CompactHausdorffExamples
@@ -212,6 +227,7 @@ public import TopologyByExample.Theorems.Connectedness
 public import TopologyByExample.Theorems.ConnectednessExtremes
 public import TopologyByExample.Theorems.CoordinateCardinalities
 public import TopologyByExample.Theorems.CountableDispersionSet
+public import TopologyByExample.Theorems.CountableEndomorphisms
 public import TopologyByExample.Theorems.CountableSpread
 public import TopologyByExample.Theorems.CoverGames
 public import TopologyByExample.Theorems.CoverMorePara
@@ -232,6 +248,7 @@ public import TopologyByExample.Theorems.DispersionPoint
 public import TopologyByExample.Theorems.DispersionSetOnlyMainClosures
 public import TopologyByExample.Theorems.DomainTheoryOperatorTransfers
 public import TopologyByExample.Theorems.DomainTheoryProperties
+public import TopologyByExample.Theorems.Door
 public import TopologyByExample.Theorems.DoubleJones
 public import TopologyByExample.Theorems.Dowker
 public import TopologyByExample.Theorems.DowkerAlephTwo.Ordinals
@@ -239,6 +256,7 @@ public import TopologyByExample.Theorems.DowkerAlephTwo.Topology
 public import TopologyByExample.Theorems.Effros
 public import TopologyByExample.Theorems.EmbeddedArcs
 public import TopologyByExample.Theorems.EuclideanCharts
+public import TopologyByExample.Theorems.EuclideanEmbedding
 public import TopologyByExample.Theorems.EventualBounds
 public import TopologyByExample.Theorems.ExcludedPointTopologies
 public import TopologyByExample.Theorems.ExtremallyDisconnectedOrder
@@ -259,6 +277,7 @@ public import TopologyByExample.Theorems.HomogeneousMore
 public import TopologyByExample.Theorems.IndependentLinkedMatrix
 public import TopologyByExample.Theorems.Indiscrete
 public import TopologyByExample.Theorems.IntervalGaps
+public import TopologyByExample.Theorems.KannanFan
 public import TopologyByExample.Theorems.KappaDowker.Basic
 public import TopologyByExample.Theorems.KappaDowker.Cardinals
 public import TopologyByExample.Theorems.KappaDowker.Normal
@@ -299,6 +318,7 @@ public import TopologyByExample.Theorems.OrdinalCardinalities
 public import TopologyByExample.Theorems.OrdinalCardinalityRemainder
 public import TopologyByExample.Theorems.PSpaces
 public import TopologyByExample.Theorems.PSpacesPermanence
+public import TopologyByExample.Theorems.PairVectors
 public import TopologyByExample.Theorems.ParaIsolated
 public import TopologyByExample.Theorems.Paracompactness
 public import TopologyByExample.Theorems.PiBases
@@ -319,6 +339,7 @@ public import TopologyByExample.Theorems.PositiveExtentExamples
 public import TopologyByExample.Theorems.PowerGroups
 public import TopologyByExample.Theorems.ProdLex
 public import TopologyByExample.Theorems.PrueferPart01
+public import TopologyByExample.Theorems.PuncturedPlane
 public import TopologyByExample.Theorems.RadialMore
 public import TopologyByExample.Theorems.RayExtensions
 public import TopologyByExample.Theorems.RealLineIllustrations
@@ -418,6 +439,29 @@ namespace TopologyByExample.Generated.ContentCheck.Spaces07
 
 /-! ## Spaces, families, asserted values, results, and side conditions -/
 
+-- affine-hyperplanes
+noncomputable example : TopologicalSpace TopologyByExample.AffineHyperplanes.Space := inferInstance
+-- affine-hyperplanes: coherent = false
+example : ¬(TopologyByExample.CoherentSpace TopologyByExample.AffineHyperplanes.Space) :=
+    TopologyByExample.AffineHyperplanes.not_coherent
+-- affine-hyperplanes: strongly-2-homogeneous = true
+example : TopologyByExample.StronglyTwoHomogeneousSpace TopologyByExample.AffineHyperplanes.Space :=
+    TopologyByExample.AffineHyperplanes.two
+-- affine-hyperplanes: t1 = true
+example : T1Space TopologyByExample.AffineHyperplanes.Space :=
+    inferInstance
+-- Result affine-hyperplanes/convergence: A sequence converging to every point of a line
+noncomputable example := @TopologyByExample.AffineHyperplanes.tendsto_seq
+assert_standard_axioms TopologyByExample.AffineHyperplanes.tendsto_seq
+-- Result affine-hyperplanes/discrete-range: Discreteness of the perturbed sequence
+noncomputable example := @TopologyByExample.AffineHyperplanes.discrete
+assert_standard_axioms TopologyByExample.AffineHyperplanes.discrete
+-- Condition nonempty of affine-hyperplanes
+example : Nonempty TopologyByExample.AffineHyperplanes.Space :=
+    inferInstance
+-- Condition nontrivial of affine-hyperplanes
+example : Nontrivial TopologyByExample.AffineHyperplanes.Space :=
+    inferInstance
 -- baire-space
 noncomputable example : TopologicalSpace (ℕ → ℕ) := inferInstance
 -- baire-space: admits-topological-group-structure = true
@@ -443,6 +487,26 @@ noncomputable example := @TopologyByExample.BaireSpace.nonempty_homeomorph_int_p
 assert_standard_axioms TopologyByExample.BaireSpace.nonempty_homeomorph_int_pi_int
 -- Condition nonempty of baire-space
 example : Nonempty (ℕ → ℕ) :=
+    inferInstance
+-- branch-vectors
+noncomputable example : TopologicalSpace TopologyByExample.BranchVectors.Space := inferInstance
+-- branch-vectors: has-cut-point = false
+example : ¬(TopologyByExample.HasCutPoint TopologyByExample.BranchVectors.Space) :=
+    TopologyByExample.BranchVectors.no_cut
+-- branch-vectors: real-tvs-topology = true
+example : TopologyByExample.RealVectorTopologySpace TopologyByExample.BranchVectors.Space :=
+    TopologyByExample.BranchVectors.tvs
+-- branch-vectors: t2 = true
+example : T2Space TopologyByExample.BranchVectors.Space :=
+    inferInstance
+-- Result branch-vectors/cozero: Failure of cozero complementation under Martin's axiom at $\aleph_1$
+noncomputable example := @TopologyByExample.BranchVectors.not_cozero
+assert_standard_axioms TopologyByExample.BranchVectors.not_cozero
+-- Condition nonempty of branch-vectors
+example : Nonempty TopologyByExample.BranchVectors.Space :=
+    inferInstance
+-- Condition nontrivial of branch-vectors
+example : Nontrivial TopologyByExample.BranchVectors.Space :=
     inferInstance
 -- cantor-cube-omega-one
 noncomputable example : TopologicalSpace TopologyByExample.CantorCubeOmegaOne.Space := inferInstance
@@ -529,6 +593,9 @@ noncomputable example : TopologicalSpace TopologyByExample.CantorCubeTwoToC.Spac
 -- cantor-cube-two-to-c: admits-topological-group-structure = true
 example : TopologyByExample.AdmitsTopologicalGroupStructure TopologyByExample.CantorCubeTwoToC.Space :=
     TopologyByExample.boolPower_admitsTopologicalGroupStructure
+-- cantor-cube-two-to-c: alpha-4 = false
+example : ¬(TopologyByExample.Alpha.Space .four TopologyByExample.CantorCubeTwoToC.Space) :=
+    TopologyByExample.CantorCubeTwoToC.not_alphaFour
 -- cantor-cube-two-to-c: cardinality-at-most-2-to-c = false
 example : ¬(Cardinal.mk TopologyByExample.CantorCubeTwoToC.Space ≤ 2 ^ Cardinal.continuum) :=
     TopologyByExample.CardinalityOnlyMainClosures.cantorCubeTwoToC_not_cardinalityAtMostTwoToC
@@ -995,6 +1062,20 @@ assert_standard_axioms TopologyByExample.DeletedDiameter.isClosed_isDiscrete_mk_
 -- Condition nonempty of deleted-diameter
 example : Nonempty TopologyByExample.DeletedDiameter :=
     inferInstance
+-- double-cofinite-suspension
+noncomputable example : TopologicalSpace (TopologyByExample.TwoPoleExtension TopologyByExample.CofiniteSuspension.Space) := inferInstance
+-- double-cofinite-suspension: finitely-generated-homology = false
+example : ¬(TopologyByExample.FinitelyGeneratedHomologySpace (TopologyByExample.TwoPoleExtension TopologyByExample.CofiniteSuspension.Space)) :=
+    TopologyByExample.TwoPoleExtension.not_fg
+-- Result double-cofinite-suspension/second-homology: Infinitely generated second homology
+noncomputable example := @TopologyByExample.TwoPoleExtension.not_moduleFinite
+assert_standard_axioms TopologyByExample.TwoPoleExtension.not_moduleFinite
+-- Condition nonempty of double-cofinite-suspension
+example : Nonempty (TopologyByExample.TwoPoleExtension TopologyByExample.CofiniteSuspension.Space) :=
+    inferInstance
+-- Condition nontrivial of double-cofinite-suspension
+example : Nontrivial (TopologyByExample.TwoPoleExtension TopologyByExample.CofiniteSuspension.Space) :=
+    inferInstance
 -- duplicate-cofinite-point-coded-cylinder-space
 noncomputable example : TopologicalSpace (TopologyByExample.AlexandroffDuplicate (TopologyByExample.CofinitePoint TopologyByExample.CodedCylinderSpace.Point)) := inferInstance
 -- Condition nonempty of duplicate-cofinite-point-coded-cylinder-space
@@ -1186,6 +1267,50 @@ example : Nonempty TopologyByExample.HyperbolicRegion :=
 -- Condition nontrivial of hyperbolic-region
 example : Nontrivial TopologyByExample.HyperbolicRegion :=
     inferInstance
+-- integer-punctured-plane
+noncomputable example : TopologicalSpace TopologyByExample.IntegerPuncturedPlane.Space := inferInstance
+-- integer-punctured-plane: abelian-fundamental-group = false
+example : ¬(TopologyByExample.AbelianFundamentalGroupSpace TopologyByExample.IntegerPuncturedPlane.Space) :=
+    TopologyByExample.IntegerPuncturedPlane.not_abelian
+-- integer-punctured-plane: countable-dimensional = true
+example : TopologyByExample.CountableDimensionalSpace TopologyByExample.IntegerPuncturedPlane.Space :=
+    TopologyByExample.IntegerPuncturedPlane.countableDimensional
+-- integer-punctured-plane: embeddable-in-euclidean-space = true
+example : TopologyByExample.EuclideanEmbeddable TopologyByExample.IntegerPuncturedPlane.Space :=
+    TopologyByExample.IntegerPuncturedPlane.embeds
+-- integer-punctured-plane: finitely-generated-fundamental-group = false
+example : ¬(TopologyByExample.FinitelyGeneratedFundamentalGroupSpace TopologyByExample.IntegerPuncturedPlane.Space) :=
+    TopologyByExample.IntegerPuncturedPlane.not_fg
+-- integer-punctured-plane: finitely-generated-homology = false
+example : ¬(TopologyByExample.FinitelyGeneratedHomologySpace TopologyByExample.IntegerPuncturedPlane.Space) :=
+    TopologyByExample.IntegerPuncturedPlane.not_fgHomology
+-- integer-punctured-plane: has-cut-point = false
+example : ¬(TopologyByExample.HasCutPoint TopologyByExample.IntegerPuncturedPlane.Space) :=
+    TopologyByExample.IntegerPuncturedPlane.no_cut
+-- integer-punctured-plane: path-connected = true
+example : TopologyByExample.PathPreconnectedSpace TopologyByExample.IntegerPuncturedPlane.Space :=
+    TopologyByExample.IntegerPuncturedPlane.pathConnected
+-- integer-punctured-plane: strongly-locally-homogeneous = true
+example : TopologyByExample.StronglyLocallyHomogeneousSpace TopologyByExample.IntegerPuncturedPlane.Space :=
+    TopologyByExample.IntegerPuncturedPlane.stronglyLocal
+-- integer-punctured-plane: topological-manifold = true
+example : TopologyByExample.LocalModels.Manifold false TopologyByExample.IntegerPuncturedPlane.Space :=
+    TopologyByExample.IntegerPuncturedPlane.manifold
+-- Result integer-punctured-plane/open: The integer-punctured plane is open
+noncomputable example := @TopologyByExample.IntegerPuncturedPlane.isOpen_region
+assert_standard_axioms TopologyByExample.IntegerPuncturedPlane.isOpen_region
+-- Result integer-punctured-plane/fundamental-group-quotients: Every countable group occurs as a quotient
+noncomputable example := @TopologyByExample.IntegerPuncturedPlane.quotient_group
+assert_standard_axioms TopologyByExample.IntegerPuncturedPlane.quotient_group
+-- Result integer-punctured-plane/free-quotient: A free quotient of infinite rank
+noncomputable example := @TopologyByExample.IntegerPuncturedPlane.free_quotient
+assert_standard_axioms TopologyByExample.IntegerPuncturedPlane.free_quotient
+-- Condition nonempty of integer-punctured-plane
+example : Nonempty TopologyByExample.IntegerPuncturedPlane.Space :=
+    inferInstance
+-- Condition nontrivial of integer-punctured-plane
+example : Nontrivial TopologyByExample.IntegerPuncturedPlane.Space :=
+    inferInstance
 -- integer-shift-rigid-space
 noncomputable example : TopologicalSpace TopologyByExample.Spaces.IntegerShiftRigidSpace.Point := inferInstance
 -- integer-shift-rigid-space: countable-homeomorphism-group = true
@@ -1267,6 +1392,29 @@ example (required_pos_binary_2d_souslin_2d_tree : TopologyByExample.SuslinLine.E
 -- Condition nontrivial of irred-suslin-fedorchuk-77
 example (required_pos_binary_2d_souslin_2d_tree : TopologyByExample.SuslinLine.ExistsBinarySouslinTree) (required_pos_continuum_2d_power_2d_aleph_2d_one : 2 ^ (Cardinal.aleph 1 : Cardinal.{0}) = Cardinal.continuum) (required_pos_splitting_2d_number_2d_aleph_2d_one : TopologyByExample.CardinalCharacteristics.splittingNumber = Cardinal.aleph 1) : Nontrivial (TopologyByExample.IrredSuslinFedorchuk77.Space required_pos_binary_2d_souslin_2d_tree required_pos_splitting_2d_number_2d_aleph_2d_one required_pos_continuum_2d_power_2d_aleph_2d_one) :=
     TopologyByExample.IrredSuslinFedorchuk77.nontrivial required_pos_binary_2d_souslin_2d_tree required_pos_splitting_2d_number_2d_aleph_2d_one required_pos_continuum_2d_power_2d_aleph_2d_one
+-- kannan-fan
+noncomputable example : TopologicalSpace TopologyByExample.KannanFan.Space := inferInstance
+-- kannan-fan: alpha-4 = false
+example : ¬(TopologyByExample.Alpha.Space .four TopologyByExample.KannanFan.Space) :=
+    TopologyByExample.KannanFan.not_alphaFour
+-- kannan-fan: coherent = false
+example : ¬(TopologyByExample.CoherentSpace TopologyByExample.KannanFan.Space) :=
+    TopologyByExample.KannanFan.not_coherent
+-- kannan-fan: countable-endomorphisms = true
+example : TopologyByExample.CountableEndomorphisms TopologyByExample.KannanFan.Space :=
+    TopologyByExample.KannanFan.countableMaps
+-- kannan-fan: t1 = true
+example : T1Space TopologyByExample.KannanFan.Space :=
+    inferInstance
+-- kannan-fan: t2 = false
+example : ¬(T2Space TopologyByExample.KannanFan.Space) :=
+    TopologyByExample.KannanFan.not_t2
+-- Condition nonempty of kannan-fan
+example : Nonempty TopologyByExample.KannanFan.Space :=
+    inferInstance
+-- Condition nontrivial of kannan-fan
+example : Nontrivial TopologyByExample.KannanFan.Space :=
+    inferInstance
 -- khalimsky-omega-one-open
 noncomputable example : TopologicalSpace TopologyByExample.KhalimskyOmegaOneOpen := inferInstance
 -- khalimsky-omega-one-open: connected = true
@@ -1393,6 +1541,67 @@ example : Nonempty TopologyByExample.KnasterNonUrysohnBouquet :=
 -- Condition nontrivial of knaster-non-urysohn-bouquet
 example : Nontrivial TopologyByExample.KnasterNonUrysohnBouquet :=
     TopologyByExample.KnasterNonUrysohnBouquet.nontrivial
+-- large-block-tree-power
+noncomputable example : TopologicalSpace (TopologyByExample.LargeBlockTrees.Tree TopologyByExample.LargeBlockTrees.Power) := inferInstance
+-- large-block-tree-power: cardinality-2-to-c = true
+example : Cardinal.mk (TopologyByExample.LargeBlockTrees.Tree TopologyByExample.LargeBlockTrees.Power) = 2 ^ Cardinal.continuum :=
+    TopologyByExample.LargeBlockTrees.power_size
+-- large-block-tree-power: closed-discrete-continuum = true
+example : ∃ s : Set (TopologyByExample.LargeBlockTrees.Tree TopologyByExample.LargeBlockTrees.Power), IsClosed s ∧ IsDiscrete s ∧ Cardinal.continuum ≤ Cardinal.mk s :=
+    TopologyByExample.LargeBlockTrees.power_discrete
+-- large-block-tree-power: countable-sets-closed = true
+example : TopologyByExample.CountableSetsClosed (TopologyByExample.LargeBlockTrees.Tree TopologyByExample.LargeBlockTrees.Power) :=
+    TopologyByExample.LargeBlockTrees.countable_closed
+-- large-block-tree-power: cut-point-space = true
+example : TopologyByExample.CutPointSpace (TopologyByExample.LargeBlockTrees.Tree TopologyByExample.LargeBlockTrees.Power) :=
+    TopologyByExample.LargeBlockTrees.cut
+-- large-block-tree-power: density-at-most-c = false
+example : ¬(TopologyByExample.Cardinals.density (TopologyByExample.LargeBlockTrees.Tree TopologyByExample.LargeBlockTrees.Power) ≤ Cardinal.continuum) :=
+    TopologyByExample.LargeBlockTrees.power_density
+-- large-block-tree-power: meta-lindelof = false
+example : ¬(TopologyByExample.MetaLindelofSpace (TopologyByExample.LargeBlockTrees.Tree TopologyByExample.LargeBlockTrees.Power)) :=
+    TopologyByExample.LargeBlockTrees.power_not_meta
+-- large-block-tree-power: uniquely-homogeneous = true
+example : TopologyByExample.UniquelyHomogeneousSpace (TopologyByExample.LargeBlockTrees.Tree TopologyByExample.LargeBlockTrees.Power) :=
+    TopologyByExample.LargeBlockTrees.unique
+-- large-block-tree-power: weakly-lindelof = false
+example : ¬(TopologyByExample.WeaklyLindelofSpace (TopologyByExample.LargeBlockTrees.Tree TopologyByExample.LargeBlockTrees.Power)) :=
+    TopologyByExample.LargeBlockTrees.not_weak
+-- Condition nonempty of large-block-tree-power
+example : Nonempty (TopologyByExample.LargeBlockTrees.Tree TopologyByExample.LargeBlockTrees.Power) :=
+    inferInstance
+-- Condition nontrivial of large-block-tree-power
+example : Nontrivial (TopologyByExample.LargeBlockTrees.Tree TopologyByExample.LargeBlockTrees.Power) :=
+    inferInstance
+-- lower-toronto
+noncomputable example : TopologicalSpace TopologyByExample.LowerToronto.Space := inferInstance
+-- lower-toronto: coherent = false
+example : ¬(TopologyByExample.CoherentSpace TopologyByExample.LowerToronto.Space) :=
+    TopologyByExample.LowerToronto.not_coherent
+-- lower-toronto: f-space = false
+example : ¬(TopologyByExample.FSpace TopologyByExample.LowerToronto.Space) :=
+    TopologyByExample.LowerToronto.not_f_space
+-- lower-toronto: scattered = true
+example : TopologyByExample.ScatteredSpace TopologyByExample.LowerToronto.Space :=
+    TopologyByExample.LowerToronto.scattered
+-- lower-toronto: t1 = true
+example : T1Space TopologyByExample.LowerToronto.Space :=
+    inferInstance
+-- lower-toronto: toronto = true
+example : TopologyByExample.TorontoSpace TopologyByExample.LowerToronto.Space :=
+    TopologyByExample.LowerToronto.toronto
+-- Result lower-toronto/finite-ordinals: Finite ordinals are isolated
+noncomputable example := @TopologyByExample.LowerToronto.clopen_fin
+assert_standard_axioms TopologyByExample.LowerToronto.clopen_fin
+-- Result lower-toronto/convergence: Simultaneous limits of the finite ordinals
+noncomputable example := @TopologyByExample.LowerToronto.tendsto_fin
+assert_standard_axioms TopologyByExample.LowerToronto.tendsto_fin
+-- Condition nonempty of lower-toronto
+example : Nonempty TopologyByExample.LowerToronto.Space :=
+    inferInstance
+-- Condition nontrivial of lower-toronto
+example : Nontrivial TopologyByExample.LowerToronto.Space :=
+    inferInstance
 -- marked-word-space
 noncomputable example : TopologicalSpace TopologyByExample.MarkedWordSpace := inferInstance
 -- marked-word-space: countably-metacompact = false
@@ -2348,6 +2557,9 @@ example : TopologyByExample.StronglyLocallyHomogeneousSpace ℝ :=
 -- real-line: topological-manifold-with-boundary = true
 example : TopologyByExample.LocalModels.Manifold true ℝ :=
     TopologyByExample.ForbiddenTriples.real_manifold
+-- real-line: toronto = false
+example : ¬(TopologyByExample.TorontoSpace ℝ) :=
+    TopologyByExample.real_not_toronto
 -- real-line: torsion-homeomorphism-group = false
 example : ¬(TopologyByExample.TorsionHomeomorphismGroup ℝ) :=
     TopologyByExample.HomeoGroups.real_not_torsion
@@ -2624,6 +2836,26 @@ example : Nonempty TopologyByExample.ScottArensBernsteinSpace :=
 -- Condition nontrivial of scott-arens-bernstein-space
 example : Nontrivial TopologyByExample.ScottArensBernsteinSpace :=
     TopologyByExample.ScottArensBernsteinSpace.nontrivial
+-- selector-topology
+noncomputable example : TopologicalSpace TopologyByExample.SelectorTopology.Point := inferInstance
+-- selector-topology: alpha-4 = false
+example : ¬(TopologyByExample.Alpha.Space .four TopologyByExample.SelectorTopology.Point) :=
+    TopologyByExample.SelectorTopology.not_four
+-- selector-topology: countable = true
+example : Countable TopologyByExample.SelectorTopology.Point :=
+    inferInstance
+-- selector-topology: noetherian = true
+example : TopologicalSpace.NoetherianSpace TopologyByExample.SelectorTopology.Point :=
+    TopologyByExample.SelectorTopology.noetherian
+-- Result selector-topology/maximal: Existence of a maximal family of partial selectors
+noncomputable example := @TopologyByExample.SelectorTopology.maximal
+assert_standard_axioms TopologyByExample.SelectorTopology.maximal
+-- Condition nonempty of selector-topology
+example : Nonempty TopologyByExample.SelectorTopology.Point :=
+    inferInstance
+-- Condition nontrivial of selector-topology
+example : Nontrivial TopologyByExample.SelectorTopology.Point :=
+    inferInstance
 -- simplified-arens-square
 noncomputable example : TopologicalSpace TopologyByExample.SimplifiedArensSquare := inferInstance
 -- simplified-arens-square: has-countable-dispersion-set = false
@@ -2874,6 +3106,9 @@ example : Cardinal.mk TopologyByExample.ThomasPlank = Cardinal.continuum :=
 -- thomas-plank: closed-discrete-continuum = true
 example : ∃ s : Set TopologyByExample.ThomasPlank, IsClosed s ∧ IsDiscrete s ∧ Cardinal.continuum ≤ Cardinal.mk s :=
     TopologyByExample.ThomasPlank.exists_closed_discrete_continuum_le
+-- thomas-plank: collectionwise-hausdorff = false
+example : ¬(TopologyByExample.CollectionwiseHausdorffSpace TopologyByExample.ThomasPlank) :=
+    TopologyByExample.ThomasPlank.not_collectionwiseHausdorff
 -- thomas-plank: countable-chain-condition = false
 example : ¬(∀ S : Set (Set TopologyByExample.ThomasPlank), (∀ s ∈ S, IsOpen s ∧ s.Nonempty) → S.PairwiseDisjoint id → S.Countable) :=
     TopologyByExample.ThomasPlank.not_countableChainCondition
@@ -3211,6 +3446,9 @@ example : ¬(BaireSpace TopologyByExample.UniformUltrafilterOmegaOne) :=
 -- uniform-ultrafilter-omega1: biconnected = true
 example : TopologyByExample.BiconnectedSpace TopologyByExample.UniformUltrafilterOmegaOne :=
     TopologyByExample.UniformUltrafilterOmegaOne.biconnectedSpace
+-- uniform-ultrafilter-omega1: door = true
+example : TopologyByExample.DoorSpace TopologyByExample.UniformUltrafilterOmegaOne :=
+    TopologyByExample.UniformUltrafilterOmegaOne.door
 -- uniform-ultrafilter-omega1: first-countable = false
 example : ¬(FirstCountableTopology TopologyByExample.UniformUltrafilterOmegaOne) :=
     TopologyByExample.UniformUltrafilterOmegaOne.not_firstCountableTopology

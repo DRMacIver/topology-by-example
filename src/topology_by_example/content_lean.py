@@ -194,6 +194,10 @@ _INST_LINE_RE = re.compile(
 _IMPORT_LINE_RE = re.compile(
     r"^(?:public )?(?:meta )?import(?: all)? (TopologyByExample\.[A-Za-z0-9_.]+)"
 )
+_SECTION_LINE_RE = re.compile(
+    r"^(?:@\[.*?\]\s*)*(?:(?:public|private|noncomputable|meta)\s+)*"
+    r"section(?:\s+([A-Za-z0-9_.]+))?\s*$"
+)
 _TBE_REF_RE = re.compile(r"TopologyByExample(?:\.[A-Za-z0-9_']+)+")
 _DOTTED_REF_RE = re.compile(r"\b[A-Za-z_][A-Za-z0-9_']*(?:\.[A-Za-z_][A-Za-z0-9_']+)+")
 
@@ -230,7 +234,7 @@ def _hand_written_index(lean_dir: Path = LEAN_DIR):
                 for seg in m.group(1).split("."):
                     stack.append(("ns", seg))
                 continue
-            m = re.match(r"^section(?:\s+([A-Za-z0-9_.]+))?\s*$", s)
+            m = _SECTION_LINE_RE.match(s)
             if m:
                 stack.append(("sec", m.group(1)))
                 continue
@@ -507,14 +511,30 @@ class _ValueProver:
     def lit(self, prop: str, value: bool) -> str:
         return _lit(self.c, prop, value, self.ty)
 
+    def family_term(self, key: str) -> str:
+        """Specialise a family proof to this member, keeping local binders scoped."""
+        from .conditional_lean import ConditionalProof
+
+        proof = ConditionalProof(self.c, (), initial_lines=[])
+        term = proof.family(self.sid, key)
+        body = "\n".join([*proof.lines, f"exact {term}"])
+        return "by\n" + "\n".join("  " + line for line in body.splitlines())
+
     def condition(self, cid: str) -> str:
         sc = self.sp.conditions.get(cid)
-        if sc is None or sc.status != "lean":
-            raise ValueError(f"{self.sid}: the side condition {cid} is not recorded with a Lean proof")
         name = f"c_{_ident(cid)}"
         if name not in self.done.values():
             e = _substitute_x(self.c.conditions[cid].lean, self.ty)
-            self.lines.append(f"have {name} : {e} := {_proof(sc.lean, sc.lean_proof)}")
+            if sc and sc.status == "lean":
+                term = _proof(sc.lean, sc.lean_proof)
+            else:
+                from .content import applicable_family_values
+                values = applicable_family_values(self.c, self.sid) if self.sp.family else ()
+                fv = next((v for v in values if v.condition == cid and v.status == "lean"), None)
+                if fv is None:
+                    raise ValueError(f"{self.sid}: no Lean proof of side condition {cid}")
+                term = self.family_term(fv.key)
+            self.lines.extend(f"have {name} : {e} := {term}".splitlines())
             self.done["?" + cid] = name
         return name
 
@@ -525,13 +545,14 @@ class _ValueProver:
         d = self.row.derivations[prop]
         name = f"v_{_ident(prop)}"
         if d.asserted:
-            if d.family is not None:
-                raise ValueError(f"{self.sid}/{prop}: taken from the family value {d.family}; a characterisation "
-                                 "listing a member of a family is not supported yet")
-            v = self.sp.values[prop]
-            if v.status != "lean":
+            if d.status != "lean":
                 raise ValueError(f"{self.sid}/{prop}: not Lean-verified")
-            self.lines.append(f"have {name} : {self.lit(prop, d.value)} := {_proof(v.lean, v.lean_proof)}")
+            if d.family is not None:
+                term = self.family_term(d.family)
+            else:
+                v = self.sp.values[prop]
+                term = _proof(v.lean, v.lean_proof)
+            self.lines.extend(f"have {name} : {self.lit(prop, d.value)} := {term}".splitlines())
             self.done[prop] = name
             return name
         t = self.c.theorems[d.theorem]
@@ -549,6 +570,10 @@ class _ValueProver:
         concl = "False" if t.conclusion is None else self.lit(*t.conclusion)
         names = [f"h{i}" for i in range(1, len(t.hypotheses) + 1)] + [f"c{i}" for i in range(1, len(t.conditions) + 1)]
         proof = _proof(t.lean, t.lean_proof)
+        # Here X in a custom proof denotes the listed space, not the arbitrary
+        # space X in the surrounding characterisation theorem.
+        if t.lean_proof is not None:
+            proof = _substitute_x(proof, self.ty)
         if t.lean_proof is None and t.lean != "instance":
             explicit = [f"h{i}" for i, (p, v) in enumerate(t.hypotheses, start=1)
                         if not (v and CLASS_EXPR_RE.match(self.c.properties[p].lean or ""))]
@@ -780,6 +805,21 @@ def _render_shard_file(
     return "\n".join(lines)
 
 
+def _operator_checks(c: Content) -> list[str]:
+    """Check that each construction has a topology, including noncomputable ones."""
+    lines = ["", "/-! ## Operators: each construction is a topological space -/", ""]
+    for oid, o in c.operators.items():
+        if o.lean is None:
+            lines.append(f"-- {oid}: no Lean construction")
+            continue
+        vars_ = list(ARG_VARS[: o.arity])
+        lines.append(f"-- {oid}")
+        lines.append(f"noncomputable example {' '.join(_space_binders(vars_))} :")
+        lines.append(f"    TopologicalSpace ({o.lean.format(**{f'arg{i}': v for i, v in enumerate(vars_, start=1)})}) :=")
+        lines.append("    inferInstance")
+    return lines
+
+
 def render_content_files(
     c: Content, mathlib_cw=None, lean_dir: Path = LEAN_DIR
 ) -> tuple[str, dict[str, str]]:
@@ -850,16 +890,7 @@ def render_content_files(
             core_lines.append(f"    ({_lit(c, pid, value, 'X')}) → ({cond.lean}) :=")
             core_lines.append(f"    {cond.implied_by_proof}")
 
-    core_lines += ["", "/-! ## Operators: each construction is a topological space -/", ""]
-    for oid, o in c.operators.items():
-        if o.lean is None:
-            core_lines.append(f"-- {oid}: no Lean construction")
-            continue
-        vars_ = list(ARG_VARS[: o.arity])
-        core_lines.append(f"-- {oid}")
-        core_lines.append(f"example {' '.join(_space_binders(vars_))} :")
-        core_lines.append(f"    TopologicalSpace ({o.lean.format(**{f'arg{i}': v for i, v in enumerate(vars_, start=1)})}) :=")
-        core_lines.append("    inferInstance")
+    core_lines += _operator_checks(c)
 
     shards: dict[str, str] = {}
     core_mod = f"{GENERATED_MODULE}.Core"
@@ -1028,7 +1059,7 @@ def render_content_files(
             extra_mathlib=[f"TopologyByExample.Cardinals.{name}" for name in
                            ("Bases", "Bridges", "CountableExtent", "CountableSpread", "Density",
                             "FiniteProfileElementary", "FiniteProfileIndiscrete", "FiniteProfileOrders",
-                            "FiniteProfilePresentation", "Qualitative", "Sizes")],
+                            "FiniteProfilePresentation", "FiniteProfileSigns", "Qualitative", "Sizes")],
         )
 
     root_imports = "\n".join(f"public import {m}" for m in sorted(shards))
@@ -1120,16 +1151,7 @@ def render(c: Content, mathlib_cw=None, lean_dir: Path = LEAN_DIR) -> str:
             lines.append(f"    ({_lit(c, pid, value, 'X')}) → ({cond.lean}) :=")
             lines.append(f"    {cond.implied_by_proof}")
 
-    lines += ["", "/-! ## Operators: each construction is a topological space -/", ""]
-    for oid, o in c.operators.items():
-        if o.lean is None:
-            lines.append(f"-- {oid}: no Lean construction")
-            continue
-        vars_ = list(ARG_VARS[: o.arity])
-        lines.append(f"-- {oid}")
-        lines.append(f"example {' '.join(_space_binders(vars_))} :")
-        lines.append(f"    TopologicalSpace ({o.lean.format(**{f'arg{i}': v for i, v in enumerate(vars_, start=1)})}) :=")
-        lines.append("    inferInstance")
+    lines += _operator_checks(c)
 
     lines += ["", "/-! ## Spaces: each Lean type carries a topology -/", ""]
     for sid, sp in c.spaces.items():

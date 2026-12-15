@@ -418,3 +418,16 @@ def test_one_member_family_page(fam, tmp_path):
     assert any(s["i"] == "mem-a" and s["u"] == "families/toy-family.html#m-mem-a" for s in gdata["spaces"])
     spaces = (out / "spaces" / "index.html").read_text(encoding="utf-8")
     assert '<li class="family-entry"' in spaces
+
+
+def test_characterisation_specializes_family_at_its_witness(fam):
+    from topology_by_example.content_lean import _ValueProver
+
+    c = load_content(leanify(fam))
+    prover = _ValueProver(c, 'mem-a')
+    prover.prove('alpha')
+    proof = '\n'.join(prover.lines)
+    assert 'have v_alpha : ToyAlpha (Toy HugeToy) := by' in proof
+    assert 'let X := HugeToy' in proof
+    assert 'Toy.big_of_huge h_huge' in proof
+    assert 'exact (Toy.decl)' in proof

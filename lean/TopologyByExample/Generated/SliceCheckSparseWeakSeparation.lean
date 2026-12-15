@@ -70,6 +70,7 @@ import TopologyByExample.Spaces.MisraPart04
 import TopologyByExample.Spaces.MisraPart05
 import TopologyByExample.Spaces.MultiFan
 import TopologyByExample.Spaces.NoetherianMAD
+import TopologyByExample.Spaces.NoetherianTests
 import TopologyByExample.Spaces.NovakCompleteNormal
 import TopologyByExample.Spaces.NovakPair
 import TopologyByExample.Spaces.NovakProperties
@@ -79,6 +80,7 @@ import TopologyByExample.Spaces.OmegaOnePlusOneDoubledEndpoint
 import TopologyByExample.Spaces.OmegaOnePower
 import TopologyByExample.Spaces.OrdinalFan
 import TopologyByExample.Spaces.PosetTwoZeros
+import TopologyByExample.Spaces.Presentation.Cells
 import TopologyByExample.Spaces.Pseudocircle
 import TopologyByExample.Spaces.PuncturedFedorchuk
 import TopologyByExample.Spaces.RankExtension

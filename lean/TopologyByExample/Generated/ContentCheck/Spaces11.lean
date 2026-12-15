@@ -40,7 +40,9 @@ public import TopologyByExample.Operators.ProductTransfers
 public import TopologyByExample.Operators.SmythPowerdomain.Basic
 public import TopologyByExample.Operators.SmythPowerdomain.Rat
 public import TopologyByExample.Operators.Sum
+public import TopologyByExample.Operators.Wedge
 public import TopologyByExample.Spaces.AlexandroffPlank
+public import TopologyByExample.Spaces.AntipodalSequences
 public import TopologyByExample.Spaces.ArensFort
 public import TopologyByExample.Spaces.BaloghSpaces
 public import TopologyByExample.Spaces.BernsteinConnectedSet
@@ -84,7 +86,10 @@ public import TopologyByExample.Spaces.DuncanSpaceHomeomorphisms
 public import TopologyByExample.Spaces.Earring
 public import TopologyByExample.Spaces.ExtensionCardinality
 public import TopologyByExample.Spaces.FanCardinality
+public import TopologyByExample.Spaces.FixedPointPseudocircle
 public import TopologyByExample.Spaces.ForkPower
+public import TopologyByExample.Spaces.FortRows
+public import TopologyByExample.Spaces.FortSeparation
 public import TopologyByExample.Spaces.FortissimoCardinalities
 public import TopologyByExample.Spaces.FortissimoTwoToC
 public import TopologyByExample.Spaces.FranklinRajagopalanPowerNormal
@@ -95,6 +100,7 @@ public import TopologyByExample.Spaces.IndiscretePair
 public import TopologyByExample.Spaces.IndiscreteSums
 public import TopologyByExample.Spaces.InjectiveMADCompact
 public import TopologyByExample.Spaces.KhalimskyLine
+public import TopologyByExample.Spaces.KhalimskyRank
 public import TopologyByExample.Spaces.KhalimskySequenceInterval
 public import TopologyByExample.Spaces.LeftRay
 public import TopologyByExample.Spaces.LeftRayOmegaPlusOne
@@ -107,6 +113,7 @@ public import TopologyByExample.Spaces.MisraPart03
 public import TopologyByExample.Spaces.MisraPart04
 public import TopologyByExample.Spaces.MisraPart05
 public import TopologyByExample.Spaces.NoetherianMAD
+public import TopologyByExample.Spaces.NoetherianTests
 public import TopologyByExample.Spaces.NonHausdorffBiconnectedAndDispersion
 public import TopologyByExample.Spaces.NovakCompleteNormal
 public import TopologyByExample.Spaces.NovakPair
@@ -118,8 +125,11 @@ public import TopologyByExample.Spaces.OmegaOnePlusOne
 public import TopologyByExample.Spaces.OmegaOnePower
 public import TopologyByExample.Spaces.OpenNatBernsteinIndiscrete
 public import TopologyByExample.Spaces.OpenNatIndiscreteLoopCircle
+public import TopologyByExample.Spaces.OpenSpectrum
 public import TopologyByExample.Spaces.OscillatoryGraph
 public import TopologyByExample.Spaces.OscillatoryHomeoFixed
+public import TopologyByExample.Spaces.Presentation.Cells
+public import TopologyByExample.Spaces.Presentation.ConeHomology
 public import TopologyByExample.Spaces.PuncturedFedorchuk
 public import TopologyByExample.Spaces.RankExtension
 public import TopologyByExample.Spaces.RayExtensionBernsteinCone
@@ -133,6 +143,7 @@ public import TopologyByExample.Spaces.ScatteredOmegaOneInterval
 public import TopologyByExample.Spaces.SmallFedorchuk
 public import TopologyByExample.Spaces.SplitOriginHewittCorkscrew
 public import TopologyByExample.Spaces.StarMetrization
+public import TopologyByExample.Spaces.SymmetricRows
 public import TopologyByExample.Spaces.T1NonLocallyConnectedBiconnected
 public import TopologyByExample.Spaces.T2TorsionNonCompactOpenSpace
 public import TopologyByExample.Spaces.ThomasPlank
@@ -226,6 +237,7 @@ public import TopologyByExample.Theorems.ExcludedPointTopologies
 public import TopologyByExample.Theorems.ExtremallyDisconnectedOrder
 public import TopologyByExample.Theorems.FamilyMainClosures
 public import TopologyByExample.Theorems.FilterAttachment
+public import TopologyByExample.Theorems.FiniteHomotopyExamples
 public import TopologyByExample.Theorems.FixedFree
 public import TopologyByExample.Theorems.FixedOrders
 public import TopologyByExample.Theorems.FixedPlanes
@@ -333,6 +345,7 @@ public import TopologyByExample.Theorems.RegularOpenAlgebra
 public import TopologyByExample.Theorems.RightOrderSourceRepresentatives
 public import TopologyByExample.Theorems.RightOrderTopologies
 public import TopologyByExample.Theorems.RightRayArcs
+public import TopologyByExample.Theorems.RigidCountableHomotopy
 public import TopologyByExample.Theorems.ScatteredGaps
 public import TopologyByExample.Theorems.Separation
 public import TopologyByExample.Theorems.SeparationMore
@@ -1133,6 +1146,14 @@ example : Nonempty TopologyByExample.ConnectedEberleinComb.Space :=
 -- Condition nontrivial of connected-eberlein-comb
 example : Nontrivial TopologyByExample.ConnectedEberleinComb.Space :=
     TopologyByExample.ConnectedEberleinComb.nontrivial
+-- countable-power-figure-eight
+noncomputable example : TopologicalSpace (ℕ → TopologyByExample.FigureEight) := inferInstance
+-- Condition nonempty of countable-power-figure-eight
+example : Nonempty (ℕ → TopologyByExample.FigureEight) :=
+    inferInstance
+-- Condition nontrivial of countable-power-figure-eight
+example : Nontrivial (ℕ → TopologyByExample.FigureEight) :=
+    TopologyByExample.FigureEightSpectrum.nontrivial_power
 -- countable-star
 noncomputable example : TopologicalSpace TopologyByExample.CountableStar := inferInstance
 -- countable-star: compact-open-homeo-group = true
@@ -1608,6 +1629,26 @@ example : Cardinal.mk TopologyByExample.ForkPower = Cardinal.aleph 1 :=
 -- Condition nonempty of fork-power
 example : Nonempty TopologyByExample.ForkPower :=
     inferInstance
+-- fort-rows
+noncomputable example : TopologicalSpace TopologyByExample.FortRows.Space := inferInstance
+-- fort-rows: almost-discrete = true
+example : TopologyByExample.AlmostDiscreteSpace TopologyByExample.FortRows.Space :=
+    inferInstance
+-- fort-rows: countable-sets-closed = true
+example : TopologyByExample.CountableSetsClosed TopologyByExample.FortRows.Space :=
+    inferInstance
+-- fort-rows: cozero-complemented = false
+example : ¬(TopologyByExample.CozeroComplementedSpace TopologyByExample.FortRows.Space) :=
+    TopologyByExample.FortRows.not_cozero
+-- fort-rows: f-space = false
+example : ¬(TopologyByExample.FSpace TopologyByExample.FortRows.Space) :=
+    TopologyByExample.FortRows.not_f_space
+-- Condition nonempty of fort-rows
+example : Nonempty TopologyByExample.FortRows.Space :=
+    inferInstance
+-- Condition nontrivial of fort-rows
+example : Nontrivial TopologyByExample.FortRows.Space :=
+    inferInstance
 -- fort-uncountable
 noncomputable example : TopologicalSpace (OnePoint (WithDiscreteTopology ℝ)) := inferInstance
 -- member fort-uncountable of fort-spaces: hypothesis uncountable; witness X := WithDiscreteTopology ℝ
@@ -1921,6 +1962,9 @@ example (X : Type u) [h_uncountable : Uncountable X] :
 example (X : Type u) [h_uncountable : Uncountable X] :
     ZeroDimensionalSpace (TopologyByExample.Fortissimo X) := by
   exact TopologyByExample.Fortissimo.zeroDimensionalSpace
+-- fortissimo-two-to-c: cardinality-2-to-c = true
+example : Cardinal.mk (TopologyByExample.Fortissimo (Set ℝ)) = 2 ^ Cardinal.continuum :=
+    TopologyByExample.FortissimoTwoToC.cardinal
 -- fortissimo-two-to-c: cardinality-at-most-2-to-c = true
 example : Cardinal.mk (TopologyByExample.Fortissimo (Set ℝ)) ≤ 2 ^ Cardinal.continuum :=
     TopologyByExample.FortissimoTwoToC.atMost
@@ -1933,9 +1977,6 @@ example : ¬(Cardinal.mk (TopologyByExample.Fortissimo (Set ℝ)) < Cardinal.con
 -- fortissimo-two-to-c: countable-pi-character = false
 example : ¬(TopologyByExample.CountablePiCharacter (TopologyByExample.Fortissimo (Set ℝ))) :=
     mt TopologyByExample.Cardinals.piCharacter_eq_aleph0_iff.mpr (ne_of_gt (lt_of_lt_of_le (Cardinal.aleph0_lt_aleph_one) TopologyByExample.Cardinals.Standard.fortissimo_power_piCharacter.ge))
--- fortissimo-two-to-c: cardinality-2-to-c = true
-example : Cardinal.mk (TopologyByExample.Fortissimo (Set ℝ)) = 2 ^ Cardinal.continuum :=
-    TopologyByExample.FortissimoTwoToC.cardinal
 -- Result fortissimo-two-to-c/cardinality: Cardinality
 noncomputable example := @TopologyByExample.FortissimoTwoToC.cardinal
 assert_standard_axioms TopologyByExample.FortissimoTwoToC.cardinal
@@ -2001,6 +2042,47 @@ example : TopologyByExample.WeightAtMostContinuum (TopologyByExample.Fortissimo 
 -- fortissimo-uncountable: countable-pi-character = false
 example : ¬(TopologyByExample.CountablePiCharacter (TopologyByExample.Fortissimo ℝ)) :=
     mt TopologyByExample.Cardinals.piCharacter_eq_aleph0_iff.mpr (ne_of_gt (lt_of_lt_of_le (Cardinal.aleph0_lt_aleph_one) TopologyByExample.Cardinals.Standard.fortissimo_real_piCharacter.ge))
+-- four-point-circle-earring
+noncomputable example : TopologicalSpace TopologyByExample.FiniteCircleEarring.Space := inferInstance
+-- four-point-circle-earring: coherent = true
+example : TopologyByExample.CoherentSpace TopologyByExample.FiniteCircleEarring.Space :=
+    TopologyByExample.FiniteCircleEarring.coherent
+-- four-point-circle-earring: compact-open-basis = true
+example : PrespectralSpace TopologyByExample.FiniteCircleEarring.Space :=
+    TopologyByExample.FiniteCircleEarring.compactOpenBasis
+-- four-point-circle-earring: compact = true
+example : CompactSpace TopologyByExample.FiniteCircleEarring.Space :=
+    TopologyByExample.FiniteCircleEarring.compact
+-- four-point-circle-earring: countably-infinite = true
+example : Cardinal.mk TopologyByExample.FiniteCircleEarring.Space = Cardinal.aleph0 :=
+    TopologyByExample.FiniteCircleEarring.countablyInfinite
+-- four-point-circle-earring: finite-cantor-bendixson-rank = true
+example : TopologyByExample.FiniteCantorBendixsonRankSpace TopologyByExample.FiniteCircleEarring.Space :=
+    TopologyByExample.FiniteCircleEarring.rank
+-- four-point-circle-earring: finitely-generated-fundamental-group = false
+example : ¬(TopologyByExample.FinitelyGeneratedFundamentalGroupSpace TopologyByExample.FiniteCircleEarring.Space) :=
+    TopologyByExample.FiniteCircleEarring.not_fg
+-- four-point-circle-earring: finitely-generated-homology = false
+example : ¬(TopologyByExample.FinitelyGeneratedHomologySpace TopologyByExample.FiniteCircleEarring.Space) :=
+    TopologyByExample.FiniteCircleEarring.not_fgHomology
+-- four-point-circle-earring: path-connected = true
+example : TopologyByExample.PathPreconnectedSpace TopologyByExample.FiniteCircleEarring.Space :=
+    TopologyByExample.FiniteCircleEarring.pathConnected
+-- four-point-circle-earring: semilocally-simply-connected = false
+example : ¬(TopologyByExample.LocalHomotopy.SemiSimple (TopologyByExample.FiniteCircleEarring.Space)) :=
+    TopologyByExample.FiniteCircleEarring.not_semiSimple
+-- four-point-circle-earring: trivial-first-homology = false
+example : ¬(TopologyByExample.TrivialFirstHomologySpace TopologyByExample.FiniteCircleEarring.Space) :=
+    TopologyByExample.FiniteCircleEarring.not_trivialFirstHomology
+-- Result four-point-circle-earring/characters: Infinitely many characters of order two
+noncomputable example := @TopologyByExample.FiniteCircleEarring.infinite_characters
+assert_standard_axioms TopologyByExample.FiniteCircleEarring.infinite_characters
+-- Condition nonempty of four-point-circle-earring
+example : Nonempty TopologyByExample.FiniteCircleEarring.Space :=
+    inferInstance
+-- Condition nontrivial of four-point-circle-earring
+example : Nontrivial TopologyByExample.FiniteCircleEarring.Space :=
+    inferInstance
 -- golomb-space
 noncomputable example : TopologicalSpace TopologyByExample.GolombSpace := inferInstance
 -- golomb-space: biconnected = false
@@ -2313,6 +2395,9 @@ example : TopologyByExample.CutPointSpace TopologyByExample.KhalimskyLine :=
 -- khalimsky-line: d-space = true
 example : TopologyByExample.DSpace TopologyByExample.KhalimskyLine :=
     TopologyByExample.DomainTheorySeedValues.khalimskyLine_dSpace
+-- khalimsky-line: finite-cantor-bendixson-rank = true
+example : TopologyByExample.FiniteCantorBendixsonRankSpace TopologyByExample.KhalimskyLine :=
+    TopologyByExample.KhalimskyLine.finiteRank
 -- khalimsky-line: fixed-point-property = false
 example : ¬(TopologyByExample.FixedPointProperty TopologyByExample.KhalimskyLine) :=
     TopologyByExample.KhalimskyLine.not_fixedPointProperty
@@ -2886,6 +2971,8 @@ example : ¬(TopologyByExample.SemiregularSpace TopologyByExample.RankExtension)
 -- rank-extension: unique-sequential-limits = true
 example : TopologyByExample.UniqueSequentialLimitsSpace TopologyByExample.RankExtension :=
     TopologyByExample.RankExtension.uniqueSequentialLimitsSpace
+-- real-line-sierpinski-wedge
+noncomputable example : TopologicalSpace (TopologyByExample.ClosedPointWedge ℝ Prop) := inferInstance
 -- reverse-nat-extension-bernstein
 noncomputable example : TopologicalSpace TopologyByExample.ReverseNatExtensionBernstein := inferInstance
 -- reverse-nat-extension-bernstein: arc-connected = false
@@ -3964,6 +4051,23 @@ example : Nonempty TopologyByExample.SplitOriginHewittCorkscrew.Space :=
     inferInstance
 -- Condition nontrivial of split-origin-hewitt-corkscrew
 example : Nontrivial TopologyByExample.SplitOriginHewittCorkscrew.Space :=
+    inferInstance
+-- symmetric-rows
+noncomputable example : TopologicalSpace TopologyByExample.SymmetricRows.Space := inferInstance
+-- symmetric-rows: countably-metacompact = false
+example : ¬(TopologyByExample.CountablyMetacompactSpace TopologyByExample.SymmetricRows.Space) :=
+    TopologyByExample.SymmetricRows.not_countablyMetacompact
+-- symmetric-rows: symmetrizable = true
+example : TopologyByExample.Develop.Symmetrizable TopologyByExample.SymmetricRows.Space :=
+    inferInstance
+-- Result symmetric-rows/common-point: A common point for neighbourhoods of the row origins
+noncomputable example := @TopologyByExample.SymmetricRows.common
+assert_standard_axioms TopologyByExample.SymmetricRows.common
+-- Condition nonempty of symmetric-rows
+example : Nonempty TopologyByExample.SymmetricRows.Space :=
+    inferInstance
+-- Condition nontrivial of symmetric-rows
+example : Nontrivial TopologyByExample.SymmetricRows.Space :=
     inferInstance
 -- t2-torsion-non-compact-open-double
 noncomputable example : TopologicalSpace TopologyByExample.Spaces.T2TorsionNonCompactOpenSpace.DoublePoint := inferInstance

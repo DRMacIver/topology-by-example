@@ -57,7 +57,7 @@ FUNCTIONS = {
                                    "The supremum of the Lindelöf degrees of all subspaces."),
 }
 NS = "TopologyByExample.Cardinals."
-SMALL = ("zero", "one", "2", "3", "4", "8", "93")
+SMALL = ("zero", "one", "2", "3", "4", "8", "13", "26", "93", "2197")
 CONSTANTS = {
     "zero": "0", "one": "1", **{k: k for k in SMALL[2:]},
     "aleph0": "ℵ₀", "aleph1": "ℵ₁", "aleph2": "ℵ₂", "c": "𝔠", "succC": "𝔠⁺",

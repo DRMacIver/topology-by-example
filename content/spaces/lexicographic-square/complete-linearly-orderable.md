@@ -1,7 +1,7 @@
 ---
 value: true
 status: lean
-lean: TopologyByExample.LexicographicSquare.exists_completeLinearOrder_orderTopology
+lean: TopologyByExample.LexicographicSquare.completeOrderWitness
 ---
 ## Proof
 
