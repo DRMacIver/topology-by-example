@@ -12,3 +12,4 @@ notes: >-
   CountableCoreExampleTopology to prove core compactness. Union gives
   coherence. For each proposed compact neighbourhood of a singleton, choose
   branch tails whose complements induce an open cover with no finite subcover.
+points: 10

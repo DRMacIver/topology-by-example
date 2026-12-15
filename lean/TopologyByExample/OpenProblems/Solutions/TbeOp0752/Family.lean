@@ -22,7 +22,7 @@ This file was written by Codex (OpenAI's AI model) working under the direction o
 
 namespace TopologyByExample.OpenProblems.Solutions.TbeOp0752
 
-open Set CardinalCharacteristics
+open Set CardinalCharacteristics TopologyByExample.BaireBranches
 
 /-- An uncountable almost disjoint family on which acceptance controls the matrix. -/
 theorem exists_few : ∃ A : Set (Set ℕ), IsAlmostDisjointFamily A ∧ ¬ A.Countable ∧ Few A :=

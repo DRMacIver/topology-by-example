@@ -42,6 +42,7 @@ public import TopologyByExample.Spaces.OmegaOneTimesSuccessor
 public import TopologyByExample.Spaces.Telophase
 public import TopologyByExample.Spaces.ThomasPlank
 public import TopologyByExample.Spaces.TightNovak
+public import TopologyByExample.Spaces.TsabanDSpace
 import TopologyByExample.Theorems.AlexandrovSpaces
 import TopologyByExample.Theorems.ArcConnectedness
 import TopologyByExample.Theorems.ArcTransfers
@@ -53,6 +54,7 @@ import TopologyByExample.Theorems.CocountableTopology
 import TopologyByExample.Theorems.CofiniteTopology
 import TopologyByExample.Theorems.CoherentOpenUnion
 import TopologyByExample.Theorems.CollectionwiseNormal
+import TopologyByExample.Theorems.CompactAbelian.ProductChars
 public import TopologyByExample.Theorems.CompactHausdorffProperties
 import TopologyByExample.Theorems.CompactPathlessCone
 import TopologyByExample.Theorems.CompactnessVariants
@@ -103,6 +105,9 @@ import TopologyByExample.Theorems.PSpaces
 import TopologyByExample.Theorems.PSpacesPermanence
 import TopologyByExample.Theorems.Paracompactness
 import TopologyByExample.Theorems.PolishBiconnectedDispersion
+import TopologyByExample.Theorems.PolishBiconnectedVL.JumpStrip
+import TopologyByExample.Theorems.PolishBiconnectedVL.MarkedPoints
+import TopologyByExample.Theorems.PolishBiconnectedVL.Suspension
 import TopologyByExample.Theorems.PolishSpacesBrouwerDim
 import TopologyByExample.Theorems.PortAdjunction
 import TopologyByExample.Theorems.ProdLex
@@ -110,6 +115,7 @@ import TopologyByExample.Theorems.PrueferPart01
 import TopologyByExample.Theorems.RayExtensions
 import TopologyByExample.Theorems.Realcompact
 import TopologyByExample.Theorems.RearrangementNumber.Riemann
+import TopologyByExample.Theorems.RegularOpenAlgebra
 import TopologyByExample.Theorems.Separation
 import TopologyByExample.Theorems.SeparationQuotient
 import TopologyByExample.Theorems.SeparationVariants
@@ -234,12 +240,10 @@ private theorem factKZG6RSYDJHHS : FrechetUrysohnSpace (sp56MDKWF3K2LL) :=
   propLogicEZ2KJRZJYXM4 _ _ _ Shared01.factPNHK3FYS57ZE Shared01.factTOWZTXYV4FJK («conditional_rule.sum-frechet-urysohn» (X := (TopologyByExample.Telophase)) (Y := (TopologyByExample.ThomasPlank)))
 private theorem factP2FWLGVEQZIH : ¬(FirstCountableTopology (sp56MDKWF3K2LL)) :=
   propLogicFV2LFWBCLOWO _ _ _ Shared01.fact6GGYV7OHGJFK («conditional_rule.sum-first-countable» (X := (TopologyByExample.Telophase)) (Y := (TopologyByExample.ThomasPlank)))
-private theorem factFWV6X2CMN6ZH : ¬(Subsingleton TopologyByExample.Telophase) :=
-  propLogicBTI3WTX5LYSO _ _ Shared01.fact7DIWDRK3OCSP (fun _ ↦ «conditional_rule.subsingleton-implies-arc-connected» (X := (TopologyByExample.Telophase)))
-private theorem fact5HHAKEX7IBUC : ¬(TopologyByExample.TotallyPathDisconnectedSpace TopologyByExample.Telophase) :=
-  propLogicCEAWPNL42FWE _ _ _ Shared01.factAWDY676TP3JI factFWV6X2CMN6ZH (fun _ _ ↦ «conditional_rule.totally-path-disconnected-path-connected-implies-subsingleton» (X := (TopologyByExample.Telophase)))
+private theorem factJQW7XUVCHZLQ : HereditarilyLindelofSpace TopologyByExample.Telophase :=
+  propLogicOVQ5B3QYRHE2 _ _ Shared01.factAPZA6JVM3FJ3 (fun _ ↦ «conditional_rule.second-countable-implies-hereditarily-lindelof» (X := (TopologyByExample.Telophase)))
 private theorem factB44DH52LEUUU : ¬(TopologyByExample.SequentiallyDiscreteSpace TopologyByExample.Telophase) :=
-  propLogicHSOW4744KAQM _ _ fact5HHAKEX7IBUC (fun _ ↦ «conditional_rule.sequentially-discrete-implies-totally-path-disconnected» (X := (TopologyByExample.Telophase)))
+  propLogic4Y7JZ2XRXGXJ _ _ _ factJQW7XUVCHZLQ factMFRIY6AAJOGG (fun _ _ ↦ «conditional_rule.sequentially-discrete-hereditarily-lindelof-implies-anticompact» (X := (TopologyByExample.Telophase)))
 private theorem factJ63KXSGMP3QQ : ¬(TopologyByExample.SequentiallyDiscreteSpace (sp56MDKWF3K2LL)) :=
   propLogic6X4LPGK4BAIJ _ _ _ factB44DH52LEUUU («conditional_rule.sum-sequentially-discrete» (X := (TopologyByExample.Telophase)) (Y := (TopologyByExample.ThomasPlank)))
 private theorem factWIYE6FJRAFNJ : TopologyByExample.CountablyTightSpace (sp56MDKWF3K2LL) :=

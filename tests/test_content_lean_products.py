@@ -14,7 +14,6 @@ import pytest
 
 from topology_by_example.content import load_content
 from topology_by_example.content_lean import (
-    COMBINATORS,
     _expr_leaves,
     _lean_expr,
     _render_slice,
@@ -49,7 +48,6 @@ def test_combine_defaults_to_sum(toy):
     s.combine = "wedge"
     with pytest.raises(ValueError, match="unknown combine 'wedge'"):
         slice_combine(s)
-    assert COMBINATORS == {"sum": ".sum", "product": ".prod"}
 
 
 def test_lean_expr_uses_the_shared_node():

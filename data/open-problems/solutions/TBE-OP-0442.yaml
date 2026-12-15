@@ -13,3 +13,4 @@ notes: >-
   matching them by the coloring bounds hereditary Lindelöf degree by ℵ₁. The coloring proof draws on
   Shelah, Colouring and non-productivity of ℵ₂-c.c., §1, and Moore’s oscillation method. Claude Opus
   5.5 reviewed the Lean proof.
+points: 180

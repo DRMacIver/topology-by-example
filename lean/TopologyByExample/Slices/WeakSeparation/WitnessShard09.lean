@@ -44,6 +44,7 @@ public import TopologyByExample.Spaces.MisraPart05
 public import TopologyByExample.Spaces.OmegaOne
 public import TopologyByExample.Spaces.OmegaOnePlusOneDoubledEndpoint
 public import TopologyByExample.Spaces.OmegaOnePower
+public import TopologyByExample.Spaces.TsabanDSpace
 import TopologyByExample.Theorems.AlexandrovSpaces
 import TopologyByExample.Theorems.ArcConnectedness
 import TopologyByExample.Theorems.ArcTransfers
@@ -56,6 +57,7 @@ public import TopologyByExample.Theorems.CocountableTopology
 import TopologyByExample.Theorems.CofiniteTopology
 import TopologyByExample.Theorems.CoherentOpenUnion
 import TopologyByExample.Theorems.CollectionwiseNormal
+import TopologyByExample.Theorems.CompactAbelian.ProductChars
 public import TopologyByExample.Theorems.CompactHausdorffProperties
 import TopologyByExample.Theorems.CompactPathlessCone
 import TopologyByExample.Theorems.CompactnessVariants
@@ -63,7 +65,6 @@ import TopologyByExample.Theorems.Connectedness
 import TopologyByExample.Theorems.ConnectednessExtremes
 import TopologyByExample.Theorems.CountableDispersionSet
 import TopologyByExample.Theorems.CoverGames
-import TopologyByExample.Theorems.CoverMorePara
 import TopologyByExample.Theorems.DenseFilterExpansion
 import TopologyByExample.Theorems.DiamondScatteredQuotient
 import TopologyByExample.Theorems.Disconnectedness
@@ -113,6 +114,9 @@ import TopologyByExample.Theorems.PSpaces
 import TopologyByExample.Theorems.PSpacesPermanence
 import TopologyByExample.Theorems.Paracompactness
 import TopologyByExample.Theorems.PolishBiconnectedDispersion
+import TopologyByExample.Theorems.PolishBiconnectedVL.JumpStrip
+import TopologyByExample.Theorems.PolishBiconnectedVL.MarkedPoints
+import TopologyByExample.Theorems.PolishBiconnectedVL.Suspension
 import TopologyByExample.Theorems.PolishSpacesBrouwerDim
 import TopologyByExample.Theorems.PortAdjunction
 import TopologyByExample.Theorems.ProdLex
@@ -120,6 +124,7 @@ import TopologyByExample.Theorems.PrueferPart01
 import TopologyByExample.Theorems.RayExtensions
 import TopologyByExample.Theorems.Realcompact
 import TopologyByExample.Theorems.RearrangementNumber.Riemann
+import TopologyByExample.Theorems.RegularOpenAlgebra
 import TopologyByExample.Theorems.SampleTrivialResolutions
 import TopologyByExample.Theorems.Separation
 import TopologyByExample.Theorems.SeparationQuotient
@@ -355,12 +360,9 @@ private theorem factPHH7N63HJQWA : ¬(FrechetUrysohnSpace TopologyByExample.Omeg
   propLogicHSOW4744KAQM _ _ fact4ZH25WFSDC5X (fun _ ↦ «conditional_rule.frechet-urysohn-implies-sequential» (X := (TopologyByExample.OmegaOnePlusOneDoubledEndpoint)))
 private theorem factTPW23OEYPWKF : ¬(FirstCountableTopology TopologyByExample.OmegaOnePlusOneDoubledEndpoint) :=
   propLogicHSOW4744KAQM _ _ factPHH7N63HJQWA (fun _ ↦ «conditional_rule.first-countable-implies-frechet-urysohn» (X := (TopologyByExample.OmegaOnePlusOneDoubledEndpoint)))
-private theorem fact22MWGDOEBNOM : SeqCompactSpace TopologyByExample.OmegaOnePlusOneDoubledEndpoint := TopologyByExample.OmegaOnePlusOneDoubledEndpoint.seqCompactSpace
-private theorem factY37AVERDRSNM : ¬(TopologyByExample.HereditarilyParacompactSpace TopologyByExample.OmegaOnePlusOneDoubledEndpoint) := TopologyByExample.CoverMore.endpoint
-private theorem factLHN4QF3YXLKG : ¬(Finite TopologyByExample.OmegaOnePlusOneDoubledEndpoint) :=
-  propLogicHSOW4744KAQM _ _ factY37AVERDRSNM (fun _ ↦ «conditional_rule.finite-implies-hereditarily-paracompact» (X := (TopologyByExample.OmegaOnePlusOneDoubledEndpoint)))
+private theorem factS5LGFHWTG7GN : TopologyByExample.ScatteredSpace TopologyByExample.OmegaOnePlusOneDoubledEndpoint := TopologyByExample.OmegaOnePlusOneDoubledEndpoint.scatteredSpace
 private theorem factS4AJRIXSGFJG : ¬(TopologyByExample.SequentiallyDiscreteSpace TopologyByExample.OmegaOnePlusOneDoubledEndpoint) :=
-  propLogic4Y7JZ2XRXGXJ _ _ _ fact22MWGDOEBNOM factLHN4QF3YXLKG (fun _ _ ↦ «conditional_rule.sequentially-discrete-sequentially-compact-implies-finite» (X := (TopologyByExample.OmegaOnePlusOneDoubledEndpoint)))
+  propLogic4Y7JZ2XRXGXJ _ _ _ factS5LGFHWTG7GN factM6WGMPPH65MR (fun _ _ ↦ «conditional_rule.sequentially-discrete-scattered-implies-anticompact» (X := (TopologyByExample.OmegaOnePlusOneDoubledEndpoint)))
 private theorem fact3JZWC4A2R5DE : ¬(TopologyByExample.CountablyTightSpace TopologyByExample.OmegaOnePlusOneDoubledEndpoint) := TopologyByExample.OmegaOnePlusOneDoubledEndpoint.not_countablyTightSpace
 private theorem factGYLOVBVNPJJO : TopologyByExample.TotallyPathDisconnectedSpace TopologyByExample.InjectiveMAD.Compactification := TopologyByExample.MediumCluster3MainClosures.injectiveMAD_totallyPathDisconnectedSpace
 private theorem factCBS7RXPM2FMD : T1Space TopologyByExample.InjectiveMAD.Compactification :=
@@ -412,22 +414,22 @@ private theorem fact24YHBVSELDXB : TopologyByExample.KCSquare (TopologyByExample
 private theorem factIO5JSZTRKCV3 : TopologyByExample.KCSquare (spU65CBXRJ4N65) :=
   propLogicEZ2KJRZJYXM4 _ _ _ fact24YHBVSELDXB Shared01.fact2BH6GXJHCAF3 («conditional_rule.sum-kc-square» (X := (TopologyByExample.CocountableTopology ℝ)) (Y := (Ultrafilter ℕ)))
 private theorem factQPFG2XZNSRYZ : ¬(TopologyByExample.ClosedRetracts (TopologyByExample.CocountableTopology ℝ)) :=
-  have h196 : Uncountable ℝ := TopologyByExample.CocountableReal.uncountable
-  let : Uncountable ℝ := h196
+  have h194 : Uncountable ℝ := TopologyByExample.CocountableReal.uncountable
+  let : Uncountable ℝ := h194
   (by
     let X := ℝ
-    let h_uncountable := h196
+    let h_uncountable := h194
     exact (TopologyByExample.CocountableTopology.not_closedRetracts))
 private theorem fact5UOXRVU5EYUJ : ¬(T2Space (TopologyByExample.CocountableTopology ℝ)) :=
   propLogicBTI3WTX5LYSO _ _ factQPFG2XZNSRYZ (fun _ ↦ «conditional_rule.t2-implies-closed-retracts» (X := (TopologyByExample.CocountableTopology ℝ)))
 private theorem factRHEGQ4VLI7HJ : ¬(T2Space (spU65CBXRJ4N65)) :=
   propLogic6X4LPGK4BAIJ _ _ _ fact5UOXRVU5EYUJ («conditional_rule.sum-t2» (X := (TopologyByExample.CocountableTopology ℝ)) (Y := (Ultrafilter ℕ)))
 private theorem factGCGCAKY2SAHU : ¬(TopologyByExample.CoverGames.SigmaRelative (TopologyByExample.CocountableTopology ℝ)) :=
-  have h203 : Uncountable ℝ := TopologyByExample.CocountableReal.uncountable
-  let : Uncountable ℝ := h203
+  have h201 : Uncountable ℝ := TopologyByExample.CocountableReal.uncountable
+  let : Uncountable ℝ := h201
   (by
     let X := ℝ
-    let h_uncountable := h203
+    let h_uncountable := h201
     exact (TopologyByExample.CoverGames.not_sigma_cocountable))
 private theorem factFY2PW5VHG3HH : ¬(SigmaCompactSpace (TopologyByExample.CocountableTopology ℝ)) :=
   propLogicHSOW4744KAQM _ _ factGCGCAKY2SAHU (fun _ ↦ «conditional_rule.sigma-compact-implies-sigma-relatively-compact» (X := (TopologyByExample.CocountableTopology ℝ)))
@@ -459,11 +461,11 @@ private theorem factRWHE7J73UOPW : ¬(LocallyCompactSpace (spU65CBXRJ4N65)) :=
 private theorem factBR6CCZXE3YNR : TopologyByExample.CoherentSpace (spU65CBXRJ4N65) :=
   propLogicEZ2KJRZJYXM4 _ _ _ factVJNTBZ3P3KTQ Shared01.fact625UULXUUVFE («conditional_rule.sum-coherent» (X := (TopologyByExample.CocountableTopology ℝ)) (Y := (Ultrafilter ℕ)))
 private theorem factSVZUFPVECQCQ : ¬(TopologyByExample.CountablyTightSpace (TopologyByExample.CocountableTopology ℝ)) :=
-  have h229 : Uncountable ℝ := TopologyByExample.CocountableReal.uncountable
-  let : Uncountable ℝ := h229
+  have h227 : Uncountable ℝ := TopologyByExample.CocountableReal.uncountable
+  let : Uncountable ℝ := h227
   (by
     let X := ℝ
-    let h_uncountable := h229
+    let h_uncountable := h227
     exact (TopologyByExample.FamilyMainClosures.cocountable_not_countablyTightSpace))
 private theorem factTNO4H6BDXV4U : ¬(SequentialSpace (TopologyByExample.CocountableTopology ℝ)) :=
   propLogicBTI3WTX5LYSO _ _ factSVZUFPVECQCQ (fun _ ↦ «conditional_rule.sequential-implies-countable-tightness» (X := (TopologyByExample.CocountableTopology ℝ)))

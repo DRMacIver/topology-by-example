@@ -1,0 +1,15 @@
+problem_id: TBE-OP-10847
+resolution: proved
+date: '2026-12-14'
+contributor: Evgenii Pavlov
+github: ep599
+agent: Codex
+model: GPT-6
+lean_declaration: TopologyByExample.OpenProblems.Solutions.EvenTails.op10847
+notes: >-
+  On ℕ with an extra point ∞, take the singletons, the tails with ∞ adjoined
+  and the even numbers with ∞ adjoined. Give this countable family the upper-
+  set topology for reverse inclusion. The singletons detect inclusion, so
+  principal opens are regular open. Iteration from the least element either
+  stabilizes or climbs the tails and forces a fixed point at {∞}. The chain of
+  tails has supremum {∞} outside its closure, ruling out the d-space property.

@@ -11,3 +11,4 @@ notes: >-
   small sets. Every continuous real function is continuous for the original
   compact topology and hence bounded. A Baire category argument on a reserved
   Cantor copy rules out a point-finite refinement of a countable open cover.
+points: 10
