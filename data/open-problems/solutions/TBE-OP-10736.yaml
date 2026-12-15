@@ -1,0 +1,17 @@
+problem_id: TBE-OP-10736
+resolution: disproved
+date: '2026-12-14'
+contributor: Deklan Webster
+github: deklanw
+agent: Claude Code
+model: Claude Opus 5.5 / GPT-6.3 Astra
+lean_declaration: TopologyByExample.OpenProblems.Solutions.TbeOp10736.not_curated100Frontier10736
+notes: >-
+  Let u be a sequence in a compact radial space with cluster point x. If infinitely many terms lie
+  in every neighbourhood of x they form a convergent subsequence. Otherwise x is in the closure of a
+  tail of u, so a well-ordered subset of the tail without a greatest element converges to x; it is
+  countable, so a cofinal sequence in it converges to x, and its indices tend to infinity, giving a
+  convergent subsequence. The proof uses no hypothesis beyond ZFC. Not claimed as new. GPT-6.3 Astra
+  wrote an unreviewed natural-language resolution; Claude Opus 5.5 formalized it, following Astra's
+  argument, reorganised. Separate Claude Opus 5.5 sessions reviewed the Lean.
+points: 10

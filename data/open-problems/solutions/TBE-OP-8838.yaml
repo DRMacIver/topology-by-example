@@ -1,0 +1,18 @@
+problem_id: TBE-OP-8838
+resolution: proved
+date: '2026-12-14'
+contributor: Deklan Webster
+github: deklanw
+agent: Claude Code
+model: Claude Opus 5.5 / GPT-6.3 Astra
+lean_declaration: TopologyByExample.OpenProblems.Solutions.TbeOp8838.curated100Frontier8838
+notes: >-
+  The subgroup H of the product group (ℤ/2)^ℝ of functions that are constant off a countable set. A
+  sequence has a subsequence whose terms eventually equal a common constant off a countable set S,
+  and a further subsequence converges on S, so H is sequentially compact; the functions of countable
+  support form a sequentially closed subset whose closure contains the constant 1, so H is not
+  sequential. The proof uses no hypothesis beyond ZFC. Not claimed as new. GPT-6.3 Astra wrote an
+  unreviewed natural-language resolution with the subgroup indexed by ω₁; Claude Opus 5.5 repaired
+  the witness to the index set ℝ and formalized it. Separate Claude Opus 5.5 sessions reviewed the
+  Lean.
+points: 10

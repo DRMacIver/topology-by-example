@@ -1,0 +1,18 @@
+problem_id: TBE-OP-10772
+resolution: proved
+date: '2026-12-14'
+contributor: Deklan Webster
+github: deklanw
+agent: Claude Code
+model: Claude Opus 5.5 / GPT-6.3 Astra
+lean_declaration: TopologyByExample.OpenProblems.Solutions.TbeOp10772.curated100Frontier10772
+notes: >-
+  Take a well-order of cardinality 2^2^𝔠 with the lower sets as open sets. Any two points are
+  comparable in the specialisation order, so the space is completely normal; every base contains the
+  smallest neighbourhood of each point, so the weight is at least the cardinality, above 𝔠;
+  homeomorphisms preserve the order and so are the identity; and the least point of a nonempty
+  subspace is dense in it, so the space is hereditarily separable, rigid, and of cardinality above
+  2^𝔠. The proof uses no hypothesis beyond ZFC. Not claimed as new. GPT-6.3 Astra wrote an
+  unreviewed natural-language resolution; Claude Opus 5.5 formalized it, following Astra's witness.
+  Separate Claude Opus 5.5 sessions reviewed the Lean.
+points: 10
