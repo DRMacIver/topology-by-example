@@ -1,0 +1,20 @@
+problem_id: TBE-OP-3404
+resolution: literature_resolution
+side: consistent_not
+date: "2026-12-14"
+contributor: "David R. MacIver"
+github: "DRMacIver"
+agent: "Claude Code"
+model: "Claude Fable 5.2 / Claude Opus / Claude Sonnet"
+lean_declaration: "TopologyByExample.OpenProblems.Solutions.LawrenceBoxProduct.not_op3404_of_two_pow_aleph_one_eq_continuum"
+forcing_declaration: "TopologyByExample.Forcing.powerAleph1EqContinuumIndependentOfZFC"
+points: 0
+points_waived: true
+notes: >-
+  From Lawrence's corollary (Trans. Amer. Math. Soc. 348 (1996) 187-203, printed p. 201): under
+  2^aleph_1 = c the Sigma-product in the box product of omega_1 copies of omega+1 is not normal, hence, being
+  Hausdorff, not paracompact. The hypothesis 2^aleph_1 = c is certified by
+  powerAleph1EqContinuumIndependentOfZFC, so the negation of the Lean statement (paracompactness of the
+  Sigma-product) is consistent. Caution: 2^aleph_1 = c refutes CH, so this half does not address the source's
+  question, whether CH implies that the Sigma-product is paracompact (a question of Williams, printed p. 202);
+  that question remains open.

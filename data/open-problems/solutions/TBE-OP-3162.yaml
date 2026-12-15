@@ -1,0 +1,17 @@
+problem_id: TBE-OP-3162
+resolution: equivalent
+equivalent_to: TBE-OP-0438
+date: "2026-12-14"
+contributor: "David R. MacIver"
+github: "DRMacIver"
+agent: "Claude Code"
+model: "Claude Fable 5.2 / Claude Opus"
+lean_declaration: "TopologyByExample.OpenProblems.Solutions.ExploitAudit.RestatementDuplicates.tkachukGchCompact_iff_tkachukCompact"
+points: 0
+points_waived: true
+notes: >-
+  From the Type B restatement follow-up to the leaderboard-exploit audit. Exploit class:
+  duplicates created by restating conditional problems as plain statements (2026-12-14). Both
+  problems now ask whether C_p(K) is psi-separable for every compact Hausdorff K (TBE-OP-3162
+  was Tkachuk's GCH version, TBE-OP-0438 his ZFC question); Iff.rfl. Merged into the higher-
+  rated TBE-OP-0438.

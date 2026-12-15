@@ -1,0 +1,16 @@
+problem_id: TBE-OP-8272
+resolution: disproved
+date: '2026-12-14'
+contributor: Deklan Webster
+github: deklanw
+agent: Claude Code
+model: Claude Opus 5.5 / GPT-6.3 Astra
+lean_declaration: TopologyByExample.OpenProblems.Solutions.TbeOp8272.not_curated100Frontier8272
+notes: >-
+  A biconnected space that is not T₀ has at most three points, two of them inseparable. Two disjoint
+  nonempty open sets would not cover the space, and together with the inseparable pair they would
+  give four distinct points; so any two nonempty open sets meet and the space is extremally
+  disconnected. The proof uses no hypothesis beyond ZFC. Not claimed as new. GPT-6.3 Astra wrote an
+  unreviewed natural-language resolution; Claude Opus 5.5 formalized it, following Astra's argument.
+  Separate Claude Opus 5.5 sessions reviewed the Lean.
+points: 20

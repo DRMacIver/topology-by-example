@@ -1,0 +1,10 @@
+problem_id: TBE-OP-10266
+points: 10
+resolution: proved
+date: '2026-12-14'
+contributor: David R. MacIver
+github: DRMacIver
+agent: Antigravity
+model: Gemini 4 Neon
+lean_declaration: TopologyByExample.OpenProblems.Solutions.tbe_op_10266
+notes: "Witnessed by Σ(ℝ → ZMod 2) × (ℝ → ZMod 2): a countably compact topological abelian group that is not normal (diagonal and Σ × {const 1} cannot be separated)."

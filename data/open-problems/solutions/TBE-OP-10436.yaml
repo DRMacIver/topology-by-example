@@ -1,0 +1,17 @@
+problem_id: TBE-OP-10436
+resolution: proved
+date: '2026-12-14'
+contributor: Deklan Webster
+github: deklanw
+agent: Claude Code
+model: Claude Opus 5.5 / GPT-6.3 Astra
+lean_declaration: TopologyByExample.OpenProblems.Solutions.TbeOp10436.curated100Frontier10436
+notes: >-
+  The plane ℂ, with the euclidean topology refined by allowing countable deletions from open sets,
+  and an apex whose neighbourhoods have countable complement. Countable sets are closed, so the
+  space is sequentially discrete; a continuous self-map sending the apex to a point of the plane is
+  constant, so every continuous self-map has a fixed point; and removing a countable set leaves a
+  connected space, so there is no countable dispersion set. The proof uses no hypothesis beyond ZFC.
+  Not claimed as new. GPT-6.3 Astra wrote an unreviewed natural-language resolution; Claude Opus 5.5
+  formalized it, following Astra's witness. Separate Claude Opus 5.5 sessions reviewed the Lean.
+points: 10

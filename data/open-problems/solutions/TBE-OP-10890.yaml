@@ -1,0 +1,17 @@
+problem_id: TBE-OP-10890
+resolution: proved
+date: '2026-12-14'
+contributor: Deklan Webster
+github: deklanw
+agent: Claude Code
+model: Claude Opus 5.5 / GPT-6.3 Astra
+lean_declaration: TopologyByExample.OpenProblems.Solutions.TbeOp10890.curated100Frontier10890
+notes: >-
+  Add to ℝ a point d, a set being open when its trace on ℝ is open and, if it contains 0 or d, it is
+  the whole space. Then 0 and d are inseparable, so the space is not T₀ and not a d-space; segments
+  and paths to d are arcs, so the space is locally arc connected; and removing the countable set ℚ ∪
+  {d} leaves the irrationals, so ℚ ∪ {d} is a dispersion set. The proof uses no hypothesis beyond
+  ZFC. Not claimed as new. GPT-6.3 Astra wrote an unreviewed natural-language resolution; Claude
+  Opus 5.5 repaired it with the simpler witness above and formalized it. Separate Claude Opus 5.5
+  sessions reviewed the Lean.
+points: 10

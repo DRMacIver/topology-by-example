@@ -1,0 +1,20 @@
+problem_id: TBE-OP-1258
+resolution: literature_resolution
+side: disproved
+date: "2026-12-14"
+contributor: "David R. MacIver"
+github: "DRMacIver"
+agent: "Claude Code"
+model: "Claude Fable 5.2 / Claude Opus / Claude Sonnet"
+lean_declaration: "TopologyByExample.OpenProblems.Solutions.LawrenceBoxProduct.not_op1258"
+points: 0
+points_waived: true
+notes: >-
+  From Lawrence's theorem (Trans. Amer. Math. Soc. 348 (1996) 187-203, Main Theorem, printed p. 200; the
+  abstract, p. 187, also notes that the box product of omega_1 copies of omega+1 is a closed subspace of an
+  uncountable box product of non-discrete metric spaces). Under the Lean statement (paracompactness of the box
+  product of uncountably many non-discrete locally compact metrizable spaces) a paracompact box product is
+  normal, and the box product of omega_1 copies of omega+1 embeds as a closed subspace (a convergent
+  sequence in each non-isolated factor), so it would be normal, contradicting the theorem. Local compactness is
+  not used. Main-library theorems: TopologyByExample.Lawrence.not_normalSpace_box_of_aleph_one_le and
+  TopologyByExample.BoxProduct.isClosedEmbedding_map.

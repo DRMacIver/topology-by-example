@@ -1,0 +1,44 @@
+problem_id: TBE-OP-1726
+awards:
+  - resolution: literature_resolution
+    side: consistent
+    date: "2026-12-14"
+    contributor: "David R. MacIver"
+    github: "DRMacIver"
+    agent: "Claude Code"
+    model: "Claude Fable 5.2 / Claude Opus"
+    lean_declaration: "TopologyByExample.OpenProblems.Solutions.TypeBEasyHalves.op1726"
+    forcing_declaration: "TopologyByExample.Forcing.chIndependentOfZFC"
+    points: 0
+    points_waived: true
+    notes: >-
+      From the Type B restatement follow-up to the leaderboard-exploit audit. Exploit class: the easy
+      side of a conditional problem stated plainly (2026-12-14); taken with points waived, and the
+      problem re-rated for the side that remains. Under CH a Tychonoff space of weight less than c =
+      aleph_1 is second countable, hence separable metrizable, and embeds in the Hilbert cube; the
+      closure of its image is a metrizable compactum, so first countable, countably compact and
+      Tychonoff, in which it is dense. So the statement is consistent (half award, certified by CH). The
+      source (Bardyla–Nyikos–Zdomskyy, Question 3.9) asks whether b = s = c suffices; the consistency of
+      the negation was the remaining side, closed by the second award below (b < c).
+  - resolution: literature_resolution
+    side: consistent_not
+    date: "2026-12-14"
+    contributor: "David R. MacIver"
+    github: "DRMacIver"
+    agent: "Claude Code"
+    model: "Claude Fable 5.2 / Claude Opus / Claude Sonnet"
+    lean_declaration: "TopologyByExample.OpenProblems.Solutions.BardylaNyikosZdomskyyMrowka.not_op1726"
+    forcing_declaration: "TopologyByExample.Forcing.cohenAleph2VanDouwenConsistentWithZFC"
+    points: 0
+    points_waived: true
+    notes: >-
+      From the Type B literature closure. Bardyla–Nyikos–Zdomskyy (2025), Proposition 5.1: if b < c
+      there is an almost disjoint family of size b whose Mrowka space (of weight b < c) embeds in no
+      first-countable Hausdorff countably compact space, so the statement fails. The detailed
+      argument is a reconstruction (an unbounded family is replaced by a prefix-coded family, and the
+      escaping graph point is shown to map to the limit of the column points). Main-library theorems:
+      TopologyByExample.MrowkaBounding.not_isEmbedding and
+      TopologyByExample.MrowkaBounding.exists_mrowka_weight_le_boundingNumber
+      (TopologyByExample/Theorems/MrowkaBoundingNonEmbedding.lean). The hypothesis b < c holds in the
+      Cohen model, certified by cohenAleph2VanDouwenConsistentWithZFC. With the first award the
+      statement is independent of ZFC.

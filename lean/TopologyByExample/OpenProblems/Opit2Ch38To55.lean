@@ -2361,16 +2361,27 @@ def PestovInfiniteSymmetricGroupKirchbergProperty : Prop :=
 /-! ### Chapter 52: Koszmider, Compact Spaces and Banach Spaces `C(K)` -/
 
 /-- Koszmider Question 2(b): under `MA + ¬CH`, is `C(K)` Boolean for compacta of weight `< 𝔠`?
-[pearl-2007-open-problems-ii, Ch. 52, Question 2(b), p. 570; Type B (Conditional)].
+[pearl-2007-open-problems-ii, Ch. 52, Question 2(b), p. 570; Type C (Consistency)].
 Assuming Martin's Axiom and the negation of the Continuum Hypothesis, if `K` is a compact
 Hausdorff space of weight strictly less than `𝔠`, must `C(K)` be Banach-isomorphic to `C(L)`
-for some totally disconnected compact Hausdorff space `L`? -/
+for some totally disconnected compact Hausdorff space `L`? The source asks this under MA + ¬CH; the
+statement here drops that hypothesis, so a proof from it shows the statement consistent. -/
 def KoszmiderMaNotChSmallWeightCkBoolean : Prop :=
-  (MartinsAxiom ∧ Cardinal.continuum.{0} ≠ ℵ₁) →
   ∀ (K : Type) [TopologicalSpace K],
     CompactSpace K → T2Space K → topWeight K < 𝔠 →
     ∃ (L : Type) (_ : TopologicalSpace L),
       CompactSpace L ∧ T2Space L ∧ TotallyDisconnectedSpace L ∧ AreBanachIsomorphicCK K L
+
+/-- Koszmider Question 2(b): under `MA + ¬CH`, is `C(K)` Boolean for compacta of weight `< 𝔠`?
+[pearl-2007-open-problems-ii, Ch. 52, Question 2(b), p. 570; Type B (Conditional)]. Assuming
+Martin's Axiom and the negation of the Continuum Hypothesis, if `K` is a compact Hausdorff space of
+weight strictly less than `𝔠`, must `C(K)` be Banach-isomorphic to `C(L)` for some totally
+disconnected compact Hausdorff space `L`? This is the question as the source poses it, under MA +
+¬CH; TBE-OP-1012 states the conclusion alone. It is a model question: a model of MA + ¬CH in which
+the conclusion fails answers it. -/
+def KoszmiderMaNotChSmallWeightCkBooleanConditional : Prop :=
+  (MartinsAxiom ∧ Cardinal.continuum.{0} ≠ ℵ₁) →
+    KoszmiderMaNotChSmallWeightCkBoolean
 
 /-- Koszmider Question 3: nonseparable Boolean `C(L)` as a subquotient of every nonseparable
 `C(K)` [pearl-2007-open-problems-ii, Ch. 52, Question 3, p. 570; Type A (ZFC)].

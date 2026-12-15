@@ -1,0 +1,20 @@
+problem_id: TBE-OP-10889
+resolution: proved
+date: '2026-12-14'
+contributor: Deklan Webster
+github: deklanw
+agent: Claude Code
+model: Claude Opus 5.5 / GPT-6.3 Astra
+lean_declaration: TopologyByExample.OpenProblems.Solutions.TbeOp10889.curated100Frontier10889
+notes: >-
+  Take ℚ × ℕ∞, where a neighbourhood of (x, a) contains all (y, b) with y near x and b ≥ a, and
+  adjoin an apex whose neighbourhoods contain all but finitely many fibres {y} × ℕ∞. Every
+  neighbourhood of the apex meets every nonempty open set, and a continuous self-map not fixing the
+  apex sends everything into one fibre, where it is monotone, so the Knaster–Tarski theorem gives a
+  fixed point. The finite levels of a fibre form a directed set whose only upper bound, the top of
+  the fibre, is not in their closure, so the space is not a d-space. The fibres and the apex are
+  closed nowhere dense sets, so the space is meagre in itself. The proof uses no hypothesis beyond
+  ZFC. Not claimed as new. GPT-6.3 Astra wrote an unreviewed natural-language resolution; Claude
+  Opus 5.5 formalized it, following Astra's witness. Separate Claude Opus 5.5 sessions reviewed the
+  Lean.
+points: 10

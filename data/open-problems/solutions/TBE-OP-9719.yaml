@@ -1,0 +1,18 @@
+problem_id: TBE-OP-9719
+resolution: proved
+date: '2026-12-14'
+contributor: Deklan Webster
+github: deklanw
+agent: Claude Code
+model: Claude Opus 5.5 / GPT-6.3 Astra
+lean_declaration: TopologyByExample.OpenProblems.Solutions.TbeOp9719.curated100Frontier9719
+notes: >-
+  The indicator functions of the countable and the cocountable subsets of ℝ, as a subspace of the
+  Cantor cube 2^ℝ. Pointwise exclusive or acts transitively by homeomorphisms, so the space is
+  homogeneous; every sequence has a subsequence converging in the space, so it is sequentially
+  compact; and the constant function 1 is in the closure of the finitely supported functions but of
+  no countable family of them, so the space is not countably tight. The proof uses no hypothesis
+  beyond ZFC. Not claimed as new. GPT-6.3 Astra wrote an unreviewed natural-language resolution;
+  Claude Opus 5.5 formalized it, following Astra's witness with ℝ in place of ω₁ as the index set.
+  Separate Claude Opus 5.5 sessions reviewed the Lean.
+points: 10

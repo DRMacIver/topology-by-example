@@ -15,6 +15,7 @@ public import TopologyByExample.Operators.CoreExtensionTransfers
 public import TopologyByExample.Operators.CoreProductTransfers
 public import TopologyByExample.Operators.CountablePower
 public import TopologyByExample.Operators.DuplicateTransfers
+public import TopologyByExample.Operators.HedgehogCone
 public import TopologyByExample.Operators.OnePoint
 public import TopologyByExample.Operators.OpenExtension
 public import TopologyByExample.Operators.PointwiseFunctionSpace
@@ -122,6 +123,7 @@ public import TopologyByExample.Theorems.ArcConnectedness
 public import TopologyByExample.Theorems.ArcTransfers
 public import TopologyByExample.Theorems.BaloghCantorBouquetMainClosures
 public import TopologyByExample.Theorems.BiconnectedBridgeMainClosures
+public import TopologyByExample.Theorems.BlockPermutations
 public import TopologyByExample.Theorems.BoundedClosedHausdorff
 public import TopologyByExample.Theorems.BouquetClassical
 public import TopologyByExample.Theorems.BouquetClassicalProfiles
@@ -134,6 +136,7 @@ public import TopologyByExample.Theorems.CardinalitySpaceCoverage
 public import TopologyByExample.Theorems.CauchySequenceCompletion
 public import TopologyByExample.Theorems.ClosedRetracts
 public import TopologyByExample.Theorems.ClosedSetMetricCollapse
+public import TopologyByExample.Theorems.ClosedSineCurveHomology
 public import TopologyByExample.Theorems.CocountableTopology
 public import TopologyByExample.Theorems.CofiniteTopology
 public import TopologyByExample.Theorems.CoherentOpenUnion
@@ -208,6 +211,7 @@ public import TopologyByExample.Theorems.IntervalGaps
 public import TopologyByExample.Theorems.KappaDowker.Basic
 public import TopologyByExample.Theorems.KappaDowker.Cardinals
 public import TopologyByExample.Theorems.KappaDowker.Normal
+public import TopologyByExample.Theorems.Lawrence.PressingDown
 public import TopologyByExample.Theorems.LinesWithOrigins
 public import TopologyByExample.Theorems.LinkedFilterRecursion
 public import TopologyByExample.Theorems.LocalCountabilityObstructions
@@ -564,6 +568,9 @@ example : TopologyByExample.EuclideanEmbeddable TopologyByExample.ClosedTopologi
 -- closed-topologists-sine-curve: embeddable-in-real-line = false
 example : ¬(TopologyByExample.EmbeddableInRealLine TopologyByExample.ClosedTopologistsSineCurve) :=
     TopologyByExample.PolishSpaces.closedSineCurve_not_embeddableInRealLine
+-- closed-topologists-sine-curve: finitely-generated-homology = true
+example : TopologyByExample.FinitelyGeneratedHomologySpace TopologyByExample.ClosedTopologistsSineCurve :=
+    TopologyByExample.SatW1SineCurve.closedSineCurve_finitelyGeneratedHomologySpace
 -- closed-topologists-sine-curve: finitely-many-orbits = true
 example : TopologyByExample.FinitelyManyOrbitsSpace TopologyByExample.ClosedTopologistsSineCurve :=
     TopologyByExample.HomeoGroups.SineOrbits.closed_finitelyManyOrbits
@@ -582,6 +589,9 @@ example : ¬(TopologyByExample.HomogeneousSpace TopologyByExample.ClosedTopologi
 -- closed-topologists-sine-curve: locally-connected = false
 example : ¬(LocallyConnectedSpace TopologyByExample.ClosedTopologistsSineCurve) :=
     TopologyByExample.ClosedTopologistsSineCurve.not_locallyConnectedSpace
+-- closed-topologists-sine-curve: open-path-components = false
+example : ¬(TopologyByExample.LocalHomotopy.OpenPathComponents (TopologyByExample.ClosedTopologistsSineCurve)) :=
+    TopologyByExample.SatW1SineCurve.closedSineCurve_not_openPathComponents
 -- closed-topologists-sine-curve: path-connected = false
 example : ¬(TopologyByExample.PathPreconnectedSpace TopologyByExample.ClosedTopologistsSineCurve) :=
     TopologyByExample.ClosedTopologistsSineCurve.not_pathPreconnectedSpace
@@ -591,9 +601,15 @@ example : ¬(TopologyByExample.RigidSpace TopologyByExample.ClosedTopologistsSin
 -- closed-topologists-sine-curve: semilocally-simply-connected = true
 example : TopologyByExample.LocalHomotopy.SemiSimple (TopologyByExample.ClosedTopologistsSineCurve) :=
     TopologyByExample.HomotopyMore.closedSine
+-- closed-topologists-sine-curve: torsion-free-homology = true
+example : TopologyByExample.TorsionFreeHomologySpace TopologyByExample.ClosedTopologistsSineCurve :=
+    TopologyByExample.SatW1SineCurve.closedSineCurve_torsionFreeHomologySpace
 -- closed-topologists-sine-curve: totally-path-disconnected = false
 example : ¬(TopologyByExample.TotallyPathDisconnectedSpace TopologyByExample.ClosedTopologistsSineCurve) :=
     TopologyByExample.ClosedTopologistsSineCurve.not_totallyPathDisconnectedSpace
+-- closed-topologists-sine-curve: trivial-first-homology = true
+example : TopologyByExample.TrivialFirstHomologySpace TopologyByExample.ClosedTopologistsSineCurve :=
+    TopologyByExample.SatW1SineCurve.closedSineCurve_trivialFirstHomologySpace
 -- Result closed-topologists-sine-curve/closure-of-the-graph: The closed sine curve is the closure of the graph
 noncomputable example := @TopologyByExample.SineCurves.closure_graph
 assert_standard_axioms TopologyByExample.SineCurves.closure_graph

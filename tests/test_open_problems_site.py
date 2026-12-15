@@ -237,7 +237,15 @@ def test_real_catalogue_and_solutions_load():
     solved_ids = {s.problem_id for s in cat.solutions}
     assert solved_ids <= set(cat.by_id)
     # The five one-sided awards reopened on 2026-12-14 are halves, which leave their problems open.
-    half = {s.problem_id for s in cat.solutions if s.side in ("consistent", "consistent_not")}
+    # A problem is half solved when its awards all show the same one direction consistent (both
+    # directions together settle it as independent) and it is not a model question, which one
+    # award on its named side closes in full.
+    sides_by_problem: dict[str, set[str]] = {}
+    for s in cat.solutions:
+        sides_by_problem.setdefault(s.problem_id, set()).add(s.side)
+    half = {pid for pid, sides in sides_by_problem.items()
+            if len(sides) == 1 and sides <= {"consistent", "consistent_not"}
+            and not cat.by_id[pid].is_model_question}
     assert half == {p.id for p in cat.problems if p.is_half_solved} >= {
         "TBE-OP-0012", "TBE-OP-0152", "TBE-OP-0269", "TBE-OP-0297", "TBE-OP-0555"}
     assert cat.solved_count == len(solved_ids - half)

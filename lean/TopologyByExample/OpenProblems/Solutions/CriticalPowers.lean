@@ -535,7 +535,7 @@ public theorem op1992 : DikranjanHePengPseudocompactMinimalCritPowerBetweenOneAn
 /-- The strongly pseudocompact version holds even without the cardinal hypothesis. -/
 public theorem op1993 :
     DikranjanHePengStronglyPseudocompactFiniteCritPowerUnderTwoPowAleph1EqC := by
-  intro _ n hn
+  intro n hn
   obtain ⟨G, g, t, _, hs, _, _, hn, he, _⟩ := examples n hn
   exact ⟨G, g, t, hs, hn, he⟩
 

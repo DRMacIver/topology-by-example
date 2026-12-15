@@ -1,0 +1,20 @@
+problem_id: TBE-OP-8686
+resolution: proved
+date: '2026-12-14'
+contributor: Deklan Webster
+github: deklanw
+agent: Claude Code
+model: Claude Opus 5.5 / GPT-6.3 Astra
+lean_declaration: TopologyByExample.OpenProblems.Solutions.TbeOp8686.curated100Frontier8686
+notes: >-
+  Join two points a and b by strands {i} × (0, 1), i ∈ ℝ, with the usual neighbourhoods inside each
+  strand; a neighbourhood of a contains an initial segment of every strand and reaches past the
+  midpoint on all but finitely many strands, and a neighbourhood of b contains a final segment of
+  every strand and reaches back past the midpoint on all but countably many. The basic
+  neighbourhoods are unions of arcs, so the space is locally path connected; a sequence meets only
+  countably many strands, so sequential limits are unique. The set K of a and the first halves of
+  all strands is compact but has b in its closure, so the space is not KC. The proof uses no
+  hypothesis beyond ZFC. Not claimed as new. GPT-6.3 Astra wrote an unreviewed natural-language
+  resolution; Claude Opus 5.5 formalized it, following Astra's witness. Separate Claude Opus 5.5
+  sessions reviewed the Lean.
+points: 20

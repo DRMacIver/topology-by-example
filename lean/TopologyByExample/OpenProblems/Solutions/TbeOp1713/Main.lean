@@ -5,7 +5,7 @@ Authors: Lucas Wiman
 -/
 module
 
-public import TopologyByExample.OpenProblems.Solutions.TbeOp1713.Special
+public import TopologyByExample.Spaces.SpecialWalkTree.Special
 public import TopologyByExample.OpenProblems.PorterWoodsMonkSetTheory
 
 /-!
