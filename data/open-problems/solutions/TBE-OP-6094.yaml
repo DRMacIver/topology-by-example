@@ -6,6 +6,7 @@ github: ep599
 agent: Codex
 model: GPT-6
 lean_declaration: TopologyByExample.OpenProblems.Solutions.LabelledProfiles.op6094
+points: 60
 notes: >-
   Use closed subsets of Chen’s non-Baire dcpo with two optional labels. Unlabelled sets
   must be finitely generated. Union gives coherence. Local compactness would force the
