@@ -101,7 +101,7 @@ def _refutation(c: Content, query: Replay, proofs: dict[str, str]) -> list[str]:
         args = [facts[h] for h in t.hypotheses]
         if t.conditions:
             args.append(f"(not_isEmpty_iff.mp {facts['empty-space-property', False]})")
-        term = " ".join([f"@{proofs[t.id]} X _", *args])
+        term = " ".join([proofs[t.id], *args])
         if t.conclusion is None:
             return term
         other = facts[opposite(t.conclusion)]
@@ -150,6 +150,14 @@ def render_replays(c: Content, pb: PiBase) -> list[str]:
         "-- Statements adapted from pi-Base/data (CC BY 4.0). See data/sources/pi-base/NOTICE.md.",
         "-- Replay generator by Codex (OpenAI), directed by David R. MacIver.",
     ]
+    # A private lemma about cardinalities alone has no topology parameter.
+    size_properties = {
+        "empty-space-property", "subsingleton", "nondegenerate", "at-least-three-points",
+        "at-least-four-points", "finite", "countable", "countably-infinite", "below-measurable",
+        "cardinality-aleph-one", "cardinality-less-than-c", "cardinality-at-most-c",
+        "cardinality-c", "cardinality-less-than-2-to-c", "cardinality-at-most-2-to-c",
+        "cardinality-2-to-c",
+    }
     proofs = {}
     for query in replays(c, pb):
         if not query.support:
@@ -157,15 +165,21 @@ def render_replays(c: Content, pb: PiBase) -> list[str]:
         for tid in query.support:
             if tid not in proofs:
                 name = f"rule{len(proofs)}"
-                proofs[tid] = name
-                first, *rest = _implication(c, c.theorems[tid])
+                rule = c.theorems[tid]
+                first, *rest = _implication(c, rule)
+                if rule.properties() <= size_properties:
+                    first = first.replace(" [TopologicalSpace X]", "", 1)
+                    proofs[tid] = f"@{name} X"
+                else:
+                    proofs[tid] = f"@{name} X _"
                 lines.extend(["", f"-- {tid}", first.replace("example ", f"private theorem {name} "), *rest])
         target = " → ".join(f"({_lit(c, p, v, 'X')})" for p, v in (*query.hypotheses, query.conclusion))
         direct = c.theorems[query.support[0]]
-        if len(query.support) == 1 and not direct.conditions and direct.hypotheses == query.hypotheses and direct.conclusion == query.conclusion:
+        if (len(query.support) == 1 and not direct.conditions and direct.hypotheses == query.hypotheses
+                and direct.conclusion == query.conclusion):
             lines.extend(["", f"/-- pi-Base {query.uid}. -/",
                           f"public theorem {query.uid} (X : Type u) [TopologicalSpace X] :",
-                          f"    {target} := @{proofs[direct.id]} X _"])
+                          f"    {target} := {proofs[direct.id]}"])
             continue
         lines.extend(["", f"/-- pi-Base {query.uid}. -/",
                       f"public theorem {query.uid} (X : Type u) [TopologicalSpace X] :",

@@ -799,17 +799,17 @@ private theorem rule55 (X : Type u) [TopologicalSpace X] [TopologyByExample.Anti
     Classical.byContradiction (fun hn ↦ @TopologyByExample.ForbiddenTriples.T595 _ _ inferInstance hn inferInstance)
 
 -- at-least-four-points-implies-at-least-three-points
-private theorem rule56 (X : Type u) [TopologicalSpace X] (h1 : 4 ≤ Cardinal.mk X) :
+private theorem rule56 (X : Type u) (h1 : 4 ≤ Cardinal.mk X) :
     3 ≤ Cardinal.mk X :=
     TopologyByExample.SmallCardinalities.three_of_four h1
 
 -- at-least-three-points-implies-nontrivial
-private theorem rule57 (X : Type u) [TopologicalSpace X] (h1 : 3 ≤ Cardinal.mk X) :
+private theorem rule57 (X : Type u) (h1 : 3 ≤ Cardinal.mk X) :
     ¬(Subsingleton X) :=
     TopologyByExample.SmallCardinalities.not_subsingleton h1
 
 -- cardinality-less-than-c-implies-cardinality-at-most-c
-private theorem rule58 (X : Type u) [TopologicalSpace X] (h1 : Cardinal.mk X < Cardinal.continuum) :
+private theorem rule58 (X : Type u) (h1 : Cardinal.mk X < Cardinal.continuum) :
     Cardinal.mk X ≤ Cardinal.continuum :=
     TopologyByExample.CompactHausdorff.cardinalityLessThanContinuum_le h1
 
@@ -824,7 +824,7 @@ private theorem rule60 (X : Type u) [TopologicalSpace X] [ContractibleSpace X] :
     TopologyByExample.CWComplexes.contractible_simplyConnected
 
 -- countable-implies-cardinality-less-than-c
-private theorem rule61 (X : Type u) [TopologicalSpace X] [Countable X] :
+private theorem rule61 (X : Type u) [Countable X] :
     Cardinal.mk X < Cardinal.continuum :=
     TopologyByExample.countable_cardinalityLessThanContinuum
 
@@ -839,7 +839,7 @@ private theorem rule63 (X : Type u) [TopologicalSpace X] [DiscreteTopology X] (h
     TopologyByExample.SeparableCompression.discrete h2
 
 -- empty-implies-subsingleton
-private theorem rule64 (X : Type u) [TopologicalSpace X] [IsEmpty X] :
+private theorem rule64 (X : Type u) [IsEmpty X] :
     Subsingleton X :=
     inferInstance
 
@@ -859,7 +859,7 @@ private theorem rule67 (X : Type u) [TopologicalSpace X] [Finite X] :
     Finite.compactSpace
 
 -- finite-implies-countable
-private theorem rule68 (X : Type u) [TopologicalSpace X] [Finite X] :
+private theorem rule68 (X : Type u) [Finite X] :
     Countable X :=
     inferInstance
 
@@ -874,7 +874,7 @@ private theorem rule70 (X : Type u) [TopologicalSpace X] [TopologyByExample.HasD
     Classical.byContradiction (fun hn ↦ @TopologyByExample.ForbiddenTriples.T280 _ _ hn inferInstance h2)
 
 -- infinite-implies-at-least-four-points
-private theorem rule71 (X : Type u) [TopologicalSpace X] (h1 : ¬(Finite X)) :
+private theorem rule71 (X : Type u) (h1 : ¬(Finite X)) :
     4 ≤ Cardinal.mk X :=
     TopologyByExample.SmallCardinalities.four_of_not_finite h1
 
@@ -917,18 +917,18 @@ private theorem rule78 (X : Type u) [TopologicalSpace X] [Subsingleton X] :
 public theorem T000041 (X : Type u) [TopologicalSpace X] :
     (TopologyByExample.HasDispersionPoint X) → (¬(IsEmpty X)) := by
   intro h0 h1
-  have h2 : Subsingleton X := Classical.byContradiction fun h ↦ h (@rule64 X _ h1)
-  have h3 : ¬(3 ≤ Cardinal.mk X) := fun h ↦ @rule57 X _ h h2
-  have h4 : ¬(4 ≤ Cardinal.mk X) := fun h ↦ h3 (@rule56 X _ h)
-  have h5 : Finite X := Classical.byContradiction fun h ↦ h4 (@rule71 X _ h)
+  have h2 : Subsingleton X := Classical.byContradiction fun h ↦ h (@rule64 X h1)
+  have h3 : ¬(3 ≤ Cardinal.mk X) := fun h ↦ @rule57 X h h2
+  have h4 : ¬(4 ≤ Cardinal.mk X) := fun h ↦ h3 (@rule56 X h)
+  have h5 : Finite X := Classical.byContradiction fun h ↦ h4 (@rule71 X h)
   have h6 : AlexandrovDiscrete X := Classical.byContradiction fun h ↦ h (@rule65 X _ h5)
   have h7 : TopologyByExample.PSpace X := Classical.byContradiction fun h ↦ h (@rule53 X _ h6)
   have h8 : TopologyByExample.AnticompactSpace X := Classical.byContradiction fun h ↦ h (@rule66 X _ h5)
   have h9 : CompactSpace X := Classical.byContradiction fun h ↦ h (@rule67 X _ h5)
   have h10 : TopologyByExample.CompactTests.KOmega false X := Classical.byContradiction fun h ↦ h (@rule59 X _ h9)
-  have h11 : Countable X := Classical.byContradiction fun h ↦ h (@rule68 X _ h5)
-  have h12 : Cardinal.mk X < Cardinal.continuum := Classical.byContradiction fun h ↦ h (@rule61 X _ h11)
-  have h13 : Cardinal.mk X ≤ Cardinal.continuum := Classical.byContradiction fun h ↦ h (@rule58 X _ h12)
+  have h11 : Countable X := Classical.byContradiction fun h ↦ h (@rule68 X h5)
+  have h12 : Cardinal.mk X < Cardinal.continuum := Classical.byContradiction fun h ↦ h (@rule61 X h11)
+  have h13 : Cardinal.mk X ≤ Cardinal.continuum := Classical.byContradiction fun h ↦ h (@rule58 X h12)
   have h14 : TopologyByExample.CoverGames.Wins .omega .one .sequence X := Classical.byContradiction fun h ↦ h (@rule62 X _ h11)
   have h15 : ¬(SimplyConnectedSpace X) := fun h ↦ @rule75 X _ h h1
   have h16 : ¬(ContractibleSpace X) := fun h ↦ h15 (@rule60 X _ h)
@@ -1008,15 +1008,15 @@ public theorem T000042 (X : Type u) [TopologicalSpace X] :
   have h6 : ¬(IsGδ (Set.diagonal X)) := fun h ↦ h5 (@rule86 X _ h)
   have h7 : ¬(TopologyByExample.CountableNetwork X) := fun h ↦ h6 (@rule81 X _ h3 h)
   have h8 : ¬(Countable X) := fun h ↦ h7 (@rule24 X _ h)
-  have h9 : ¬(Finite X) := fun h ↦ h8 (@rule68 X _ h)
+  have h9 : ¬(Finite X) := fun h ↦ h8 (@rule68 X h)
   have h10 : ¬(TopologyByExample.HomogeneousSpace X) := fun h ↦ h1 (@rule88 X _ h h4)
   have h11 : ¬(TopologyByExample.BihomogeneousSpace X) := fun h ↦ h10 (@rule80 X _ h)
   have h12 : ¬(TopologyByExample.AdmitsTopologicalGroupStructure X) := fun h ↦ h11 (@rule79 X _ h)
   have h13 : IsEmpty X := Classical.byContradiction fun h ↦ h12 (@rule85 X _ h0 (not_isEmpty_iff.mp h))
-  have h14 : Subsingleton X := Classical.byContradiction fun h ↦ h (@rule64 X _ h13)
-  have h15 : ¬(3 ≤ Cardinal.mk X) := fun h ↦ @rule57 X _ h h14
-  have h16 : ¬(4 ≤ Cardinal.mk X) := fun h ↦ h15 (@rule56 X _ h)
-  exact h16 (@rule71 X _ h9)
+  have h14 : Subsingleton X := Classical.byContradiction fun h ↦ h (@rule64 X h13)
+  have h15 : ¬(3 ≤ Cardinal.mk X) := fun h ↦ @rule57 X h h14
+  have h16 : ¬(4 ≤ Cardinal.mk X) := fun h ↦ h15 (@rule56 X h)
+  exact h16 (@rule71 X h9)
 
 -- scattered-t1-implies-totally-disconnected
 private theorem rule89 (X : Type u) [TopologicalSpace X] [TopologyByExample.ScatteredSpace X] [T1Space X] :
@@ -1330,11 +1330,11 @@ public theorem T000066 (X : Type u) [TopologicalSpace X] :
 
 /-- pi-Base T000067. -/
 public theorem T000067 (X : Type u) [TopologicalSpace X] :
-    (Countable X) → (Cardinal.mk X < Cardinal.continuum) := @rule61 X _
+    (Countable X) → (Cardinal.mk X < Cardinal.continuum) := @rule61 X
 
 /-- pi-Base T000068. -/
 public theorem T000068 (X : Type u) [TopologicalSpace X] :
-    (Cardinal.mk X < Cardinal.continuum) → (Cardinal.mk X ≤ Cardinal.continuum) := @rule58 X _
+    (Cardinal.mk X < Cardinal.continuum) → (Cardinal.mk X ≤ Cardinal.continuum) := @rule58 X
 
 -- hyperconnected-implies-strongly-connected
 private theorem rule123 (X : Type u) [TopologicalSpace X] [PreirreducibleSpace X] :
@@ -2019,22 +2019,22 @@ public theorem T000137 (X : Type u) [TopologicalSpace X] :
     (TopologyByExample.SigmaLocallyFiniteBase X) → (TopologyByExample.SigmaLocallyFiniteKNetwork X) := @rule187 X _
 
 -- cardinality-c-implies-not-cardinality-less-than-c
-private theorem rule188 (X : Type u) [TopologicalSpace X] (h1 : Cardinal.mk X = Cardinal.continuum) :
+private theorem rule188 (X : Type u) (h1 : Cardinal.mk X = Cardinal.continuum) :
     ¬(Cardinal.mk X < Cardinal.continuum) :=
     TopologyByExample.cardinalityContinuum_not_less h1
 
 /-- pi-Base T000138. -/
 public theorem T000138 (X : Type u) [TopologicalSpace X] :
-    (Cardinal.mk X = Cardinal.continuum) → (¬(Cardinal.mk X < Cardinal.continuum)) := @rule188 X _
+    (Cardinal.mk X = Cardinal.continuum) → (¬(Cardinal.mk X < Cardinal.continuum)) := @rule188 X
 
 -- cardinality-c-implies-cardinality-at-most-c
-private theorem rule189 (X : Type u) [TopologicalSpace X] (h1 : Cardinal.mk X = Cardinal.continuum) :
+private theorem rule189 (X : Type u) (h1 : Cardinal.mk X = Cardinal.continuum) :
     Cardinal.mk X ≤ Cardinal.continuum :=
     TopologyByExample.CompactHausdorff.cardinalityContinuum_le h1
 
 /-- pi-Base T000139. -/
 public theorem T000139 (X : Type u) [TopologicalSpace X] :
-    (Cardinal.mk X = Cardinal.continuum) → (Cardinal.mk X ≤ Cardinal.continuum) := @rule189 X _
+    (Cardinal.mk X = Cardinal.continuum) → (Cardinal.mk X ≤ Cardinal.continuum) := @rule189 X
 
 -- menger-implies-lindelof
 private theorem rule190 (X : Type u) [TopologicalSpace X] (h1 : TopologyByExample.CoverGames.Wins .point .fin .sequence X) :
@@ -2524,7 +2524,7 @@ public theorem T000186 (X : Type u) [TopologicalSpace X] :
 
 /-- pi-Base T000187. -/
 public theorem T000187 (X : Type u) [TopologicalSpace X] :
-    (Finite X) → (Countable X) := @rule68 X _
+    (Finite X) → (Countable X) := @rule68 X
 
 -- sequentially-discrete-sequentially-compact-implies-finite
 private theorem rule239 (X : Type u) [TopologicalSpace X] [TopologyByExample.SequentiallyDiscreteSpace X] [SeqCompactSpace X] :
@@ -2549,22 +2549,22 @@ public theorem T000189 (X : Type u) [TopologicalSpace X] :
     (Finite X) → (Finite (TopologicalSpace.Opens X)) := @rule240 X _
 
 -- cardinality-aleph-one-implies-cardinality-at-most-c
-private theorem rule241 (X : Type u) [TopologicalSpace X] (h1 : Cardinal.mk X = Cardinal.aleph 1) :
+private theorem rule241 (X : Type u) (h1 : Cardinal.mk X = Cardinal.aleph 1) :
     Cardinal.mk X ≤ Cardinal.continuum :=
     TopologyByExample.CardinalityAlephOne.atMostContinuum h1
 
 /-- pi-Base T000190. -/
 public theorem T000190 (X : Type u) [TopologicalSpace X] :
-    (Cardinal.mk X = Cardinal.aleph 1) → (Cardinal.mk X ≤ Cardinal.continuum) := @rule241 X _
+    (Cardinal.mk X = Cardinal.aleph 1) → (Cardinal.mk X ≤ Cardinal.continuum) := @rule241 X
 
 -- cardinality-aleph-one-implies-uncountable
-private theorem rule242 (X : Type u) [TopologicalSpace X] (h1 : Cardinal.mk X = Cardinal.aleph 1) :
+private theorem rule242 (X : Type u) (h1 : Cardinal.mk X = Cardinal.aleph 1) :
     ¬(Countable X) :=
     TopologyByExample.CardinalityAlephOne.not_countable h1
 
 /-- pi-Base T000191. -/
 public theorem T000191 (X : Type u) [TopologicalSpace X] :
-    (Cardinal.mk X = Cardinal.aleph 1) → (¬(Countable X)) := @rule242 X _
+    (Cardinal.mk X = Cardinal.aleph 1) → (¬(Countable X)) := @rule242 X
 
 -- t2-implies-locally-hausdorff
 private theorem rule243 (X : Type u) [TopologicalSpace X] [T2Space X] :
@@ -2686,11 +2686,11 @@ public theorem T000204 (X : Type u) [TopologicalSpace X] :
   have h12 : TopologyByExample.ScatteredSpace X := Classical.byContradiction fun h ↦ h (@rule197 X _ h0)
   have h13 : ¬(CompactSpace X) := fun h ↦ h11 (@rule251 X _ h h9 h12 h8)
   have h14 : IsEmpty X := Classical.byContradiction fun h ↦ h3 (@rule85 X _ h0 (not_isEmpty_iff.mp h))
-  have h15 : Subsingleton X := Classical.byContradiction fun h ↦ h (@rule64 X _ h14)
-  have h16 : ¬(3 ≤ Cardinal.mk X) := fun h ↦ @rule57 X _ h h15
-  have h17 : ¬(4 ≤ Cardinal.mk X) := fun h ↦ h16 (@rule56 X _ h)
+  have h15 : Subsingleton X := Classical.byContradiction fun h ↦ h (@rule64 X h14)
+  have h16 : ¬(3 ≤ Cardinal.mk X) := fun h ↦ @rule57 X h h15
+  have h17 : ¬(4 ≤ Cardinal.mk X) := fun h ↦ h16 (@rule56 X h)
   have h18 : ¬(Finite X) := fun h ↦ h13 (@rule67 X _ h)
-  exact h17 (@rule71 X _ h18)
+  exact h17 (@rule71 X h18)
 
 -- radial-implies-pseudoradial
 private theorem rule256 (X : Type u) [TopologicalSpace X] [TopologyByExample.RadialSpace X] :
@@ -2739,7 +2739,7 @@ public theorem T000208 (X : Type u) [TopologicalSpace X] :
     (IndiscreteTopology X) → (¬(Subsingleton X)) → (¬(TopologyByExample.HasIsolatedPoint X)) := by
   intro h0 h1 h2
   have h3 : ¬(DiscreteTopology X) := fun h ↦ h1 (@rule259 X _ h h0)
-  have h4 : ¬(IsEmpty X) := fun h ↦ h1 (@rule64 X _ h)
+  have h4 : ¬(IsEmpty X) := fun h ↦ h1 (@rule64 X h)
   have h5 : ¬(TopologyByExample.HomogeneousSpace X) := fun h ↦ h3 (@rule260 X _ h h2)
   have h6 : ¬(TopologyByExample.BihomogeneousSpace X) := fun h ↦ h5 (@rule80 X _ h)
   have h7 : ¬(TopologyByExample.AdmitsTopologicalGroupStructure X) := fun h ↦ h6 (@rule79 X _ h)
@@ -3014,11 +3014,11 @@ public theorem T000233 (X : Type u) [TopologicalSpace X] :
   have h6 : ¬(TopologicalSpace.IsCompletelyMetrizableSpace X) := fun h ↦ h2 (@rule284 X _ h h5)
   have h7 : ¬(ContractibleSpace X) := fun h ↦ h6 (@rule288 X _ h h4)
   have h8 : IsEmpty X := Classical.byContradiction fun h ↦ h7 (@rule287 X _ h0 h1 (not_isEmpty_iff.mp h))
-  have h9 : Subsingleton X := Classical.byContradiction fun h ↦ h (@rule64 X _ h8)
-  have h10 : ¬(3 ≤ Cardinal.mk X) := fun h ↦ @rule57 X _ h h9
-  have h11 : ¬(4 ≤ Cardinal.mk X) := fun h ↦ h10 (@rule56 X _ h)
+  have h9 : Subsingleton X := Classical.byContradiction fun h ↦ h (@rule64 X h8)
+  have h10 : ¬(3 ≤ Cardinal.mk X) := fun h ↦ @rule57 X h h9
+  have h11 : ¬(4 ≤ Cardinal.mk X) := fun h ↦ h10 (@rule56 X h)
   have h12 : ¬(Finite X) := fun h ↦ h3 (@rule65 X _ h)
-  exact h11 (@rule71 X _ h12)
+  exact h11 (@rule71 X h12)
 
 -- strongly-kc-implies-kc-space
 private theorem rule289 (X : Type u) [TopologicalSpace X] [TopologyByExample.StronglyKCSpace X] :
@@ -3190,7 +3190,7 @@ public theorem T000249 (X : Type u) [TopologicalSpace X] :
     (Subsingleton X) → (IndiscreteTopology X) := @rule303 X _
 
 -- subsingleton-implies-finite
-private theorem rule304 (X : Type u) [TopologicalSpace X] [Subsingleton X] :
+private theorem rule304 (X : Type u) [Subsingleton X] :
     Finite X :=
     inferInstance
 
@@ -3198,7 +3198,7 @@ private theorem rule304 (X : Type u) [TopologicalSpace X] [Subsingleton X] :
 public theorem T000250 (X : Type u) [TopologicalSpace X] :
     (¬(Finite X)) → (¬(Subsingleton X)) := by
   intro h0 h1
-  exact h0 (@rule304 X _ h1)
+  exact h0 (@rule304 X h1)
 
 -- indiscrete-implies-finitely-many-open-sets
 private theorem rule305 (X : Type u) [TopologicalSpace X] [IndiscreteTopology X] :
@@ -3580,7 +3580,7 @@ public theorem T000293 (X : Type u) [TopologicalSpace X] :
 public theorem T000295 (X : Type u) [TopologicalSpace X] :
     (¬(Subsingleton X)) → (¬(IsEmpty X)) := by
   intro h0 h1
-  exact h0 (@rule64 X _ h1)
+  exact h0 (@rule64 X h1)
 
 -- hyperconnected-completely-normal-implies-hereditarily-connected
 private theorem rule343 (X : Type u) [TopologicalSpace X] [PreirreducibleSpace X] [CompletelyNormalSpace X] :
@@ -3767,18 +3767,18 @@ private theorem rule361 (X : Type u) [TopologicalSpace X] [SigmaCompactSpace X] 
 public theorem T000315 (X : Type u) [TopologicalSpace X] :
     (IsEmpty X) → (¬(¬ IsMeagre (Set.univ : Set X))) := by
   intro h0 h1
-  have h2 : Subsingleton X := Classical.byContradiction fun h ↦ h (@rule64 X _ h0)
-  have h3 : ¬(3 ≤ Cardinal.mk X) := fun h ↦ @rule57 X _ h h2
-  have h4 : ¬(4 ≤ Cardinal.mk X) := fun h ↦ h3 (@rule56 X _ h)
-  have h5 : Finite X := Classical.byContradiction fun h ↦ h4 (@rule71 X _ h)
+  have h2 : Subsingleton X := Classical.byContradiction fun h ↦ h (@rule64 X h0)
+  have h3 : ¬(3 ≤ Cardinal.mk X) := fun h ↦ @rule57 X h h2
+  have h4 : ¬(4 ≤ Cardinal.mk X) := fun h ↦ h3 (@rule56 X h)
+  have h5 : Finite X := Classical.byContradiction fun h ↦ h4 (@rule71 X h)
   have h6 : AlexandrovDiscrete X := Classical.byContradiction fun h ↦ h (@rule65 X _ h5)
   have h7 : TopologyByExample.PSpace X := Classical.byContradiction fun h ↦ h (@rule53 X _ h6)
   have h8 : TopologyByExample.AnticompactSpace X := Classical.byContradiction fun h ↦ h (@rule66 X _ h5)
   have h9 : CompactSpace X := Classical.byContradiction fun h ↦ h (@rule67 X _ h5)
   have h10 : SigmaCompactSpace X := Classical.byContradiction fun h ↦ h (@rule9 X _ h9)
-  have h11 : Countable X := Classical.byContradiction fun h ↦ h (@rule68 X _ h5)
-  have h12 : Cardinal.mk X < Cardinal.continuum := Classical.byContradiction fun h ↦ h (@rule61 X _ h11)
-  have h13 : Cardinal.mk X ≤ Cardinal.continuum := Classical.byContradiction fun h ↦ h (@rule58 X _ h12)
+  have h11 : Countable X := Classical.byContradiction fun h ↦ h (@rule68 X h5)
+  have h12 : Cardinal.mk X < Cardinal.continuum := Classical.byContradiction fun h ↦ h (@rule61 X h11)
+  have h13 : Cardinal.mk X ≤ Cardinal.continuum := Classical.byContradiction fun h ↦ h (@rule58 X h12)
   have h14 : TopologyByExample.CoverGames.Wins .omega .one .sequence X := Classical.byContradiction fun h ↦ h (@rule62 X _ h11)
   have h15 : ¬(SimplyConnectedSpace X) := fun h ↦ @rule75 X _ h h0
   have h16 : ¬(ContractibleSpace X) := fun h ↦ h15 (@rule60 X _ h)
@@ -4087,10 +4087,10 @@ public theorem T000346 (X : Type u) [TopologicalSpace X] :
   have h2 : CompletelyRegularSpace X := Classical.byContradiction fun h ↦ h (@rule383 X _ h0)
   have h3 : TopologyByExample.BihomogeneousSpace X := Classical.byContradiction fun h ↦ h (@rule79 X _ h0)
   have h4 : TopologyByExample.HomogeneousSpace X := Classical.byContradiction fun h ↦ h (@rule80 X _ h3)
-  have h5 : Subsingleton X := Classical.byContradiction fun h ↦ h (@rule64 X _ h1)
-  have h6 : ¬(3 ≤ Cardinal.mk X) := fun h ↦ @rule57 X _ h h5
-  have h7 : ¬(4 ≤ Cardinal.mk X) := fun h ↦ h6 (@rule56 X _ h)
-  have h8 : Finite X := Classical.byContradiction fun h ↦ h7 (@rule71 X _ h)
+  have h5 : Subsingleton X := Classical.byContradiction fun h ↦ h (@rule64 X h1)
+  have h6 : ¬(3 ≤ Cardinal.mk X) := fun h ↦ @rule57 X h h5
+  have h7 : ¬(4 ≤ Cardinal.mk X) := fun h ↦ h6 (@rule56 X h)
+  have h8 : Finite X := Classical.byContradiction fun h ↦ h7 (@rule71 X h)
   have h9 : CompactSpace X := Classical.byContradiction fun h ↦ h (@rule67 X _ h8)
   have h10 : ∀ S : Set (Set X), (∀ s ∈ S, IsOpen s ∧ s.Nonempty) → S.PairwiseDisjoint id → S.Countable := Classical.byContradiction fun h ↦ h (@rule384 X _ h9 h0)
   have h11 : TopologyByExample.FSpace X := Classical.byContradiction fun h ↦ h (@rule387 X _ h8)
@@ -4378,13 +4378,13 @@ public theorem T000381 (X : Type u) [TopologicalSpace X] :
   exact h2 (@rule420 X _ h1)
 
 -- cardinality-at-most-2-to-c-implies-below-measurable
-private theorem rule421 (X : Type u) [TopologicalSpace X] (h1 : Cardinal.mk X ≤ 2 ^ Cardinal.continuum) :
+private theorem rule421 (X : Type u) (h1 : Cardinal.mk X ≤ 2 ^ Cardinal.continuum) :
     TopologyByExample.BelowMeasurable X :=
     TopologyByExample.BelowMeasurable.two_continuum h1
 
 /-- pi-Base T000383. -/
 public theorem T000383 (X : Type u) [TopologicalSpace X] :
-    (Cardinal.mk X ≤ 2 ^ Cardinal.continuum) → (TopologyByExample.BelowMeasurable X) := @rule421 X _
+    (Cardinal.mk X ≤ 2 ^ Cardinal.continuum) → (TopologyByExample.BelowMeasurable X) := @rule421 X
 
 -- completely-regular-t0-lindelof-implies-realcompact
 private theorem rule422 (X : Type u) [TopologicalSpace X] [CompletelyRegularSpace X] [T0Space X] [LindelofSpace X] :
@@ -4483,22 +4483,22 @@ public theorem T000389 (X : Type u) [TopologicalSpace X] :
   exact h2 (@rule430 X _ h1 h0)
 
 -- at-most-c-implies-less-than-2-to-c
-private theorem rule431 (X : Type u) [TopologicalSpace X] (h1 : Cardinal.mk X ≤ Cardinal.continuum) :
+private theorem rule431 (X : Type u) (h1 : Cardinal.mk X ≤ Cardinal.continuum) :
     Cardinal.mk X < 2 ^ Cardinal.continuum :=
     TopologyByExample.ltPowerContinuum_of_le_continuum h1
 
 /-- pi-Base T000390. -/
 public theorem T000390 (X : Type u) [TopologicalSpace X] :
-    (Cardinal.mk X ≤ Cardinal.continuum) → (Cardinal.mk X < 2 ^ Cardinal.continuum) := @rule431 X _
+    (Cardinal.mk X ≤ Cardinal.continuum) → (Cardinal.mk X < 2 ^ Cardinal.continuum) := @rule431 X
 
 -- cardinality-at-most-c-not-less-implies-cardinality-c
-private theorem rule432 (X : Type u) [TopologicalSpace X] (h1 : Cardinal.mk X ≤ Cardinal.continuum) (h2 : ¬(Cardinal.mk X < Cardinal.continuum)) :
+private theorem rule432 (X : Type u) (h1 : Cardinal.mk X ≤ Cardinal.continuum) (h2 : ¬(Cardinal.mk X < Cardinal.continuum)) :
     Cardinal.mk X = Cardinal.continuum :=
     TopologyByExample.CompactHausdorff.cardinalityContinuum_of_le_of_not_lt h1 h2
 
 /-- pi-Base T000391. -/
 public theorem T000391 (X : Type u) [TopologicalSpace X] :
-    (Cardinal.mk X ≤ Cardinal.continuum) → (¬(Cardinal.mk X < Cardinal.continuum)) → (Cardinal.mk X = Cardinal.continuum) := @rule432 X _
+    (Cardinal.mk X ≤ Cardinal.continuum) → (¬(Cardinal.mk X < Cardinal.continuum)) → (Cardinal.mk X = Cardinal.continuum) := @rule432 X
 
 -- extremally-disconnected-semiregular-implies-zero-dimensional
 private theorem rule433 (X : Type u) [TopologicalSpace X] [ExtremallyDisconnected X] [TopologyByExample.SemiregularSpace X] :
@@ -4780,15 +4780,15 @@ public theorem T000427 (X : Type u) [TopologicalSpace X] :
 
 /-- pi-Base T000428. -/
 public theorem T000428 (X : Type u) [TopologicalSpace X] :
-    (3 ≤ Cardinal.mk X) → (¬(Subsingleton X)) := @rule57 X _
+    (3 ≤ Cardinal.mk X) → (¬(Subsingleton X)) := @rule57 X
 
 /-- pi-Base T000430. -/
 public theorem T000430 (X : Type u) [TopologicalSpace X] :
-    (4 ≤ Cardinal.mk X) → (3 ≤ Cardinal.mk X) := @rule56 X _
+    (4 ≤ Cardinal.mk X) → (3 ≤ Cardinal.mk X) := @rule56 X
 
 /-- pi-Base T000431. -/
 public theorem T000431 (X : Type u) [TopologicalSpace X] :
-    (¬(Finite X)) → (4 ≤ Cardinal.mk X) := @rule71 X _
+    (¬(Finite X)) → (4 ≤ Cardinal.mk X) := @rule71 X
 
 -- k1-space-hemicompact-implies-k-omega-1-space
 private theorem rule459 (X : Type u) [TopologicalSpace X] [CompactlyCoherentSpace X] [TopologyByExample.CompactTests.Hemicompact X] :
@@ -4897,13 +4897,13 @@ private theorem rule470 (X : Type u) [TopologicalSpace X] [TopologyByExample.Sca
 public theorem T000446 (X : Type u) [TopologicalSpace X] :
     (TopologyByExample.FixedPointProperty X) → (¬(IsEmpty X)) := by
   intro h0 h1
-  have h2 : Subsingleton X := Classical.byContradiction fun h ↦ h (@rule64 X _ h1)
-  have h3 : ¬(3 ≤ Cardinal.mk X) := fun h ↦ @rule57 X _ h h2
-  have h4 : ¬(4 ≤ Cardinal.mk X) := fun h ↦ h3 (@rule56 X _ h)
+  have h2 : Subsingleton X := Classical.byContradiction fun h ↦ h (@rule64 X h1)
+  have h3 : ¬(3 ≤ Cardinal.mk X) := fun h ↦ @rule57 X h h2
+  have h4 : ¬(4 ≤ Cardinal.mk X) := fun h ↦ h3 (@rule56 X h)
   have h5 : PreconnectedSpace X := Classical.byContradiction fun h ↦ h (@rule464 X _ h0)
   have h6 : TopologyByExample.HomeomorphismFixedPointProperty X := Classical.byContradiction fun h ↦ h (@rule69 X _ h0)
   have h7 : T0Space X := Classical.byContradiction fun h ↦ h (@rule469 X _ h0)
-  have h8 : Finite X := Classical.byContradiction fun h ↦ h4 (@rule71 X _ h)
+  have h8 : Finite X := Classical.byContradiction fun h ↦ h4 (@rule71 X h)
   have h9 : TopologyByExample.ScatteredSpace X := Classical.byContradiction fun h ↦ h (@rule388 X _ h8 h7)
   have h10 : TopologyByExample.HasIsolatedPoint X := Classical.byContradiction fun h ↦ @rule470 X _ h9 h h0
   have h11 : ¬(SimplyConnectedSpace X) := fun h ↦ @rule75 X _ h h1
@@ -4984,31 +4984,31 @@ public theorem T000453 (X : Type u) [TopologicalSpace X] :
     (NormalSpace X) → (ParacompactSpace X) → (TopologyByExample.FullyT4Space X) := @rule111 X _
 
 -- countably-infinite-implies-countable
-private theorem rule478 (X : Type u) [TopologicalSpace X] (h1 : Cardinal.mk X = Cardinal.aleph0) :
+private theorem rule478 (X : Type u) (h1 : Cardinal.mk X = Cardinal.aleph0) :
     Countable X :=
     TopologyByExample.countable_of_cardinalityAleph0 h1
 
 /-- pi-Base T000454. -/
 public theorem T000454 (X : Type u) [TopologicalSpace X] :
-    (Cardinal.mk X = Cardinal.aleph0) → (Countable X) := @rule478 X _
+    (Cardinal.mk X = Cardinal.aleph0) → (Countable X) := @rule478 X
 
 -- countably-infinite-implies-infinite
-private theorem rule479 (X : Type u) [TopologicalSpace X] (h1 : Cardinal.mk X = Cardinal.aleph0) :
+private theorem rule479 (X : Type u) (h1 : Cardinal.mk X = Cardinal.aleph0) :
     ¬(Finite X) :=
     TopologyByExample.not_finite_of_cardinalityAleph0 h1
 
 /-- pi-Base T000455. -/
 public theorem T000455 (X : Type u) [TopologicalSpace X] :
-    (Cardinal.mk X = Cardinal.aleph0) → (¬(Finite X)) := @rule479 X _
+    (Cardinal.mk X = Cardinal.aleph0) → (¬(Finite X)) := @rule479 X
 
 -- countable-infinite-implies-countably-infinite
-private theorem rule480 (X : Type u) [TopologicalSpace X] [Countable X] (h2 : ¬(Finite X)) :
+private theorem rule480 (X : Type u) [Countable X] (h2 : ¬(Finite X)) :
     Cardinal.mk X = Cardinal.aleph0 :=
     TopologyByExample.cardinalityAleph0_of_countable_not_finite h2
 
 /-- pi-Base T000456. -/
 public theorem T000456 (X : Type u) [TopologicalSpace X] :
-    (Countable X) → (¬(Finite X)) → (Cardinal.mk X = Cardinal.aleph0) := @rule480 X _
+    (Countable X) → (¬(Finite X)) → (Cardinal.mk X = Cardinal.aleph0) := @rule480 X
 
 -- corson-compact-implies-compact
 private theorem rule481 (X : Type u) [TopologicalSpace X] [TopologyByExample.CorsonCompactSpace X] :
@@ -5513,10 +5513,10 @@ public theorem T000524 (X : Type u) [TopologicalSpace X] :
   have h9 : TopologyByExample.LocallyHausdorffSpace X := Classical.byContradiction fun h ↦ h (@rule224 X _ h8)
   have h10 : T1Space X := Classical.byContradiction fun h ↦ h (@rule222 X _ h9)
   have h11 : ¬(Countable X) := fun h ↦ h1 (@rule365 X _ h h10 h5)
-  have h12 : ¬(Finite X) := fun h ↦ h11 (@rule68 X _ h)
-  have h13 : 4 ≤ Cardinal.mk X := Classical.byContradiction fun h ↦ h (@rule71 X _ h12)
-  have h14 : 3 ≤ Cardinal.mk X := Classical.byContradiction fun h ↦ h (@rule56 X _ h13)
-  have h15 : ¬(Subsingleton X) := fun h ↦ @rule57 X _ h14 h
+  have h12 : ¬(Finite X) := fun h ↦ h11 (@rule68 X h)
+  have h13 : 4 ≤ Cardinal.mk X := Classical.byContradiction fun h ↦ h (@rule71 X h12)
+  have h14 : 3 ≤ Cardinal.mk X := Classical.byContradiction fun h ↦ h (@rule56 X h13)
+  have h15 : ¬(Subsingleton X) := fun h ↦ @rule57 X h14 h
   exact h15 (@rule353 X _ h7 h1)
 
 -- corson-compact-separable-implies-metrizable
@@ -6097,7 +6097,7 @@ public theorem T000588 (X : Type u) [TopologicalSpace X] :
   intro h0 h1 h2
   apply Classical.byContradiction
   intro h3
-  have h4 : ¬(Subsingleton X) := fun h ↦ @rule57 X _ h2 h
+  have h4 : ¬(Subsingleton X) := fun h ↦ @rule57 X h2 h
   exact h3 (@rule587 X _ h0 h4 h1)
 
 -- compact-ultraconnected-nonempty-implies-contractible
@@ -6307,7 +6307,7 @@ public theorem T000602 (X : Type u) [TopologicalSpace X] :
       have h9 : TopologyByExample.ScatteredSpace X := Classical.byContradiction fun h ↦ h (@rule197 X _ h7)
       exact @rule606 X _ h9 h8 h1
     · have h8 : ¬(Subsingleton X) := fun h ↦ h7 (@rule302 X _ h)
-      have h9 : ¬(IsEmpty X) := fun h ↦ h8 (@rule64 X _ h)
+      have h9 : ¬(IsEmpty X) := fun h ↦ h8 (@rule64 X h)
       have h10 : ¬(TopologyByExample.UltraparacompactSpace X) := fun h ↦ h3 (@rule567 X _ h h5 h9)
       have h11 : ¬(TopologyByExample.PartitionTopologySpace X) := fun h ↦ h10 (@rule488 X _ h)
       have h12 : ¬(IndiscreteTopology X) := fun h ↦ h11 (@rule471 X _ h)
@@ -6502,18 +6502,18 @@ private theorem rule627 (X : Type u) [TopologicalSpace X] (h1 : TopologyByExampl
 public theorem T000621 (X : Type u) [TopologicalSpace X] :
     (TopologyByExample.HasClosedPoint X) → (¬(IsEmpty X)) := by
   intro h0 h1
-  have h2 : Subsingleton X := Classical.byContradiction fun h ↦ h (@rule64 X _ h1)
-  have h3 : ¬(3 ≤ Cardinal.mk X) := fun h ↦ @rule57 X _ h h2
-  have h4 : ¬(4 ≤ Cardinal.mk X) := fun h ↦ h3 (@rule56 X _ h)
-  have h5 : Finite X := Classical.byContradiction fun h ↦ h4 (@rule71 X _ h)
+  have h2 : Subsingleton X := Classical.byContradiction fun h ↦ h (@rule64 X h1)
+  have h3 : ¬(3 ≤ Cardinal.mk X) := fun h ↦ @rule57 X h h2
+  have h4 : ¬(4 ≤ Cardinal.mk X) := fun h ↦ h3 (@rule56 X h)
+  have h5 : Finite X := Classical.byContradiction fun h ↦ h4 (@rule71 X h)
   have h6 : AlexandrovDiscrete X := Classical.byContradiction fun h ↦ h (@rule65 X _ h5)
   have h7 : TopologyByExample.PSpace X := Classical.byContradiction fun h ↦ h (@rule53 X _ h6)
   have h8 : TopologyByExample.AnticompactSpace X := Classical.byContradiction fun h ↦ h (@rule66 X _ h5)
   have h9 : CompactSpace X := Classical.byContradiction fun h ↦ h (@rule67 X _ h5)
   have h10 : TopologyByExample.CompactTests.KOmega false X := Classical.byContradiction fun h ↦ h (@rule59 X _ h9)
-  have h11 : Countable X := Classical.byContradiction fun h ↦ h (@rule68 X _ h5)
-  have h12 : Cardinal.mk X < Cardinal.continuum := Classical.byContradiction fun h ↦ h (@rule61 X _ h11)
-  have h13 : Cardinal.mk X ≤ Cardinal.continuum := Classical.byContradiction fun h ↦ h (@rule58 X _ h12)
+  have h11 : Countable X := Classical.byContradiction fun h ↦ h (@rule68 X h5)
+  have h12 : Cardinal.mk X < Cardinal.continuum := Classical.byContradiction fun h ↦ h (@rule61 X h11)
+  have h13 : Cardinal.mk X ≤ Cardinal.continuum := Classical.byContradiction fun h ↦ h (@rule58 X h12)
   have h14 : TopologyByExample.CoverGames.Wins .omega .one .sequence X := Classical.byContradiction fun h ↦ h (@rule62 X _ h11)
   have h15 : ¬(SimplyConnectedSpace X) := fun h ↦ @rule75 X _ h h1
   have h16 : ¬(ContractibleSpace X) := fun h ↦ h15 (@rule60 X _ h)
@@ -6667,7 +6667,7 @@ public theorem T000634 (X : Type u) [TopologicalSpace X] :
   have h3 : TopologyByExample.HomeomorphismFixedPointProperty X := Classical.byContradiction fun h ↦ h (@rule638 X _ h0)
   have h4 : ¬(TopologyByExample.OpenOrbitsSpace X) := fun h ↦ @rule639 X _ h0 h
   have h5 : IsEmpty X := Classical.byContradiction fun h ↦ h1 (@rule640 X _ h2 (not_isEmpty_iff.mp h))
-  have h6 : Subsingleton X := Classical.byContradiction fun h ↦ h (@rule64 X _ h5)
+  have h6 : Subsingleton X := Classical.byContradiction fun h ↦ h (@rule64 X h5)
   have h7 : ¬(TopologyByExample.HomogeneousSpace X) := fun h ↦ h4 (@rule641 X _ h)
   have h8 : ¬(TopologyByExample.BihomogeneousSpace X) := fun h ↦ h7 (@rule80 X _ h)
   have h9 : ¬(TopologyByExample.AdmitsTopologicalGroupStructure X) := fun h ↦ h8 (@rule79 X _ h)
@@ -7657,7 +7657,7 @@ private theorem rule735 (X : Type u) [TopologicalSpace X] [TopologyByExample.Hom
     (fun hn ↦ @TopologyByExample.ForbiddenTriples.s11_1 _ _ inferInstance inferInstance hn)
 
 -- not-subsingleton-implies-nondegenerate
-private theorem rule736 (X : Type u) [TopologicalSpace X] (h1 : ¬(Subsingleton X)) :
+private theorem rule736 (X : Type u) (h1 : ¬(Subsingleton X)) :
     Nontrivial X :=
     not_subsingleton_iff_nontrivial.1 ‹¬ Subsingleton X›
 
@@ -7667,7 +7667,7 @@ public theorem T000796 (X : Type u) [TopologicalSpace X] :
   intro h0 h1 h2
   have h3 : TopologyByExample.HomeomorphismFixedPointProperty X := Classical.byContradiction fun h ↦ h (@rule69 X _ h2)
   have h4 : ¬(Nontrivial X) := fun h ↦ @rule735 X _ h3 h0 h
-  exact h4 (@rule736 X _ h1)
+  exact h4 (@rule736 X h1)
 
 -- has-cofinite-topology-implies-w-space
 private theorem rule737 (X : Type u) [TopologicalSpace X] [TopologyByExample.HasCofiniteTopology X] :
@@ -8081,18 +8081,18 @@ public theorem T000858 (X : Type u) [TopologicalSpace X] :
   have h2 : ¬(TopologyByExample.LocalHomotopy.LocalSimple (X)) := fun h ↦ h1 (@rule772 X _ h)
   have h3 : ¬(SimplyConnectedSpace X) := fun h ↦ h1 (@rule780 X _ h)
   have h4 : IsEmpty X := Classical.byContradiction fun h ↦ h3 (@rule779 X _ h0 h)
-  have h5 : Subsingleton X := Classical.byContradiction fun h ↦ h (@rule64 X _ h4)
-  have h6 : ¬(3 ≤ Cardinal.mk X) := fun h ↦ @rule57 X _ h h5
-  have h7 : ¬(4 ≤ Cardinal.mk X) := fun h ↦ h6 (@rule56 X _ h)
-  have h8 : Finite X := Classical.byContradiction fun h ↦ h7 (@rule71 X _ h)
+  have h5 : Subsingleton X := Classical.byContradiction fun h ↦ h (@rule64 X h4)
+  have h6 : ¬(3 ≤ Cardinal.mk X) := fun h ↦ @rule57 X h h5
+  have h7 : ¬(4 ≤ Cardinal.mk X) := fun h ↦ h6 (@rule56 X h)
+  have h8 : Finite X := Classical.byContradiction fun h ↦ h7 (@rule71 X h)
   have h9 : AlexandrovDiscrete X := Classical.byContradiction fun h ↦ h (@rule65 X _ h8)
   have h10 : TopologyByExample.PSpace X := Classical.byContradiction fun h ↦ h (@rule53 X _ h9)
   have h11 : TopologyByExample.AnticompactSpace X := Classical.byContradiction fun h ↦ h (@rule66 X _ h8)
   have h12 : CompactSpace X := Classical.byContradiction fun h ↦ h (@rule67 X _ h8)
   have h13 : TopologyByExample.CompactTests.KOmega false X := Classical.byContradiction fun h ↦ h (@rule59 X _ h12)
-  have h14 : Countable X := Classical.byContradiction fun h ↦ h (@rule68 X _ h8)
-  have h15 : Cardinal.mk X < Cardinal.continuum := Classical.byContradiction fun h ↦ h (@rule61 X _ h14)
-  have h16 : Cardinal.mk X ≤ Cardinal.continuum := Classical.byContradiction fun h ↦ h (@rule58 X _ h15)
+  have h14 : Countable X := Classical.byContradiction fun h ↦ h (@rule68 X h8)
+  have h15 : Cardinal.mk X < Cardinal.continuum := Classical.byContradiction fun h ↦ h (@rule61 X h14)
+  have h16 : Cardinal.mk X ≤ Cardinal.continuum := Classical.byContradiction fun h ↦ h (@rule58 X h15)
   have h17 : TopologyByExample.CoverGames.Wins .omega .one .sequence X := Classical.byContradiction fun h ↦ h (@rule62 X _ h14)
   have h18 : TopologicalSpace.NoetherianSpace X := Classical.byContradiction fun h ↦ h (@rule777 X _ h8)
   have h19 : ¬(TopologyByExample.CompactTests.KOmega true X) := fun h ↦ h2 (@rule778 X _ h h18)
@@ -8626,39 +8626,39 @@ public theorem T000943 (X : Type u) [TopologicalSpace X] :
   exact h7 (@rule826 X _ h2)
 
 -- cardinality-less-than-2-to-c-implies-cardinality-at-most-2-to-c
-private theorem rule830 (X : Type u) [TopologicalSpace X] (h1 : Cardinal.mk X < 2 ^ Cardinal.continuum) :
+private theorem rule830 (X : Type u) (h1 : Cardinal.mk X < 2 ^ Cardinal.continuum) :
     Cardinal.mk X ≤ 2 ^ Cardinal.continuum :=
     Classical.byContradiction (fun hn ↦ @TopologyByExample.ForbiddenTriples.c1_4 _ h1 hn)
 
 /-- pi-Base T000945. -/
 public theorem T000945 (X : Type u) [TopologicalSpace X] :
-    (Cardinal.mk X < 2 ^ Cardinal.continuum) → (Cardinal.mk X ≤ 2 ^ Cardinal.continuum) := @rule830 X _
+    (Cardinal.mk X < 2 ^ Cardinal.continuum) → (Cardinal.mk X ≤ 2 ^ Cardinal.continuum) := @rule830 X
 
 -- cardinality-2-to-c-implies-cardinality-at-most-2-to-c
-private theorem rule831 (X : Type u) [TopologicalSpace X] (h1 : Cardinal.mk X = 2 ^ Cardinal.continuum) :
+private theorem rule831 (X : Type u) (h1 : Cardinal.mk X = 2 ^ Cardinal.continuum) :
     Cardinal.mk X ≤ 2 ^ Cardinal.continuum :=
     Classical.byContradiction (fun hn ↦ @TopologyByExample.ForbiddenTriples.c1_2 _ h1 hn)
 
 /-- pi-Base T000946. -/
 public theorem T000946 (X : Type u) [TopologicalSpace X] :
-    (Cardinal.mk X = 2 ^ Cardinal.continuum) → (Cardinal.mk X ≤ 2 ^ Cardinal.continuum) := @rule831 X _
+    (Cardinal.mk X = 2 ^ Cardinal.continuum) → (Cardinal.mk X ≤ 2 ^ Cardinal.continuum) := @rule831 X
 
 -- cardinality-2-to-c-implies-not-cardinality-less-than-2-to-c
-private theorem rule832 (X : Type u) [TopologicalSpace X] (h1 : Cardinal.mk X = 2 ^ Cardinal.continuum) :
+private theorem rule832 (X : Type u) (h1 : Cardinal.mk X = 2 ^ Cardinal.continuum) :
     ¬(Cardinal.mk X < 2 ^ Cardinal.continuum) :=
     (fun hn ↦ @TopologyByExample.ForbiddenTriples.c1_3 _ h1 hn)
 
 /-- pi-Base T000947. -/
 public theorem T000947 (X : Type u) [TopologicalSpace X] :
-    (Cardinal.mk X = 2 ^ Cardinal.continuum) → (¬(Cardinal.mk X < 2 ^ Cardinal.continuum)) := @rule832 X _
+    (Cardinal.mk X = 2 ^ Cardinal.continuum) → (¬(Cardinal.mk X < 2 ^ Cardinal.continuum)) := @rule832 X
 
 -- cardinality-at-most-2-to-c-not-less-implies-cardinality-2-to-c
-private theorem rule833 (X : Type u) [TopologicalSpace X] (h1 : Cardinal.mk X ≤ 2 ^ Cardinal.continuum) (h2 : ¬(Cardinal.mk X < 2 ^ Cardinal.continuum)) :
+private theorem rule833 (X : Type u) (h1 : Cardinal.mk X ≤ 2 ^ Cardinal.continuum) (h2 : ¬(Cardinal.mk X < 2 ^ Cardinal.continuum)) :
     Cardinal.mk X = 2 ^ Cardinal.continuum :=
     TopologyByExample.Cardinals.power_eq_of_le_not_lt h1 h2
 
 /-- pi-Base T000948. -/
 public theorem T000948 (X : Type u) [TopologicalSpace X] :
-    (Cardinal.mk X ≤ 2 ^ Cardinal.continuum) → (¬(Cardinal.mk X < 2 ^ Cardinal.continuum)) → (Cardinal.mk X = 2 ^ Cardinal.continuum) := @rule833 X _
+    (Cardinal.mk X ≤ 2 ^ Cardinal.continuum) → (¬(Cardinal.mk X < 2 ^ Cardinal.continuum)) → (Cardinal.mk X = 2 ^ Cardinal.continuum) := @rule833 X
 
 end TopologyByExample.Generated.ContentCheck.PiBase
