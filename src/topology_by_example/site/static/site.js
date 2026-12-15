@@ -2442,7 +2442,7 @@
   }
 
   function initCardinals(form) {
-    var grid = document.getElementById("cardinal-grid");
+    var grid = document.getElementById(form.getAttribute("aria-controls"));
     var fields = form.elements;
     var n = fields.left.options.length;
     var entries = Array.from(grid.tBodies[0].rows, function (row) {

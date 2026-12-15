@@ -10,6 +10,8 @@ public import TopologyByExample.Axioms.Diamond
 public import TopologyByExample.Axioms.ProperForcingAxiom
 public import TopologyByExample.Axioms.SetTheoryFoundation
 public import TopologyByExample.Axioms.TowerNumber
+public import TopologyByExample.Cardinals.Basic
+public import TopologyByExample.Cardinals.Qualitative
 public import TopologyByExample.Operators.ClosedExtension
 public import TopologyByExample.Operators.CofinitePoint
 public import TopologyByExample.Operators.CofiniteRefinement
@@ -707,6 +709,14 @@ example (X : Type u) [TopologicalSpace X] [TopologyByExample.CSpace X] :
 example (X : Type u) [TopologicalSpace X] [TopologyByExample.CSpace X] :
     TopologyByExample.LocalHomotopy.OpenPathComponents (X) :=
     TopologyByExample.SatM.openPathComponents_of_cSpace
+-- cardinality-2-to-c-implies-cardinality-at-most-2-to-c: Cardinality $2^{\mathfrak c}$ gives the upper bound $2^{\mathfrak c}$
+example (X : Type u) [TopologicalSpace X] (h1 : Cardinal.mk X = 2 ^ Cardinal.continuum) :
+    Cardinal.mk X ≤ 2 ^ Cardinal.continuum :=
+    TopologyByExample.Cardinals.power_le_of_eq h1
+-- cardinality-2-to-c-implies-not-cardinality-less-than-2-to-c: Cardinality $2^{\mathfrak c}$ excludes a strict bound by $2^{\mathfrak c}$
+example (X : Type u) [TopologicalSpace X] (h1 : Cardinal.mk X = 2 ^ Cardinal.continuum) :
+    ¬(Cardinal.mk X < 2 ^ Cardinal.continuum) :=
+    TopologyByExample.Cardinals.power_not_lt_of_eq h1
 -- cardinality-aleph-one-implies-uncountable: A space of cardinality $\aleph_1$ is uncountable
 example (X : Type u) [TopologicalSpace X] (h1 : Cardinal.mk X = Cardinal.aleph 1) :
     ¬(Countable X) :=
@@ -723,6 +733,10 @@ example (X : Type u) [TopologicalSpace X] (h1 : Cardinal.mk X ≤ Cardinal.conti
 example (X : Type u) [TopologicalSpace X] (h1 : Cardinal.mk X = Cardinal.continuum) :
     ¬(Cardinal.mk X < Cardinal.continuum) :=
     TopologyByExample.cardinalityContinuum_not_less h1
+-- cardinality-less-than-2-to-c-implies-cardinality-at-most-2-to-c: A strict upper bound of $2^{\mathfrak c}$ implies the weak bound
+example (X : Type u) [TopologicalSpace X] (h1 : Cardinal.mk X < 2 ^ Cardinal.continuum) :
+    Cardinal.mk X ≤ 2 ^ Cardinal.continuum :=
+    TopologyByExample.Cardinals.power_le_of_lt h1
 -- cardinality-less-than-c-implies-not-closed-discrete-continuum: Spaces of cardinality less than $\mathfrak{c}$ have no closed discrete subset of cardinality $\mathfrak{c}$
 example (X : Type u) [TopologicalSpace X] (h1 : Cardinal.mk X < Cardinal.continuum) :
     ¬(∃ s : Set X, IsClosed s ∧ IsDiscrete s ∧ Cardinal.continuum ≤ Cardinal.mk s) :=
@@ -747,6 +761,10 @@ example (X : Type u) [TopologicalSpace X] [TopologyByExample.CechCompleteSpace X
 -- cech-pospisil: The Čech–Pospíšil lower-character theorem
 noncomputable example := @TopologyByExample.CardinalFunctions.two_power_le_cardinal_of_le_localCharacter
 assert_standard_axioms TopologyByExample.CardinalFunctions.two_power_le_cardinal_of_le_localCharacter
+-- ch-cardinality-aleph-one-implies-cardinality-c: Under CH a space of size $\aleph_1$ has cardinality continuum
+example (a1 : Cardinal.continuum.{0} = Cardinal.aleph 1) (X : Type u) [TopologicalSpace X] (h1 : Cardinal.mk X = Cardinal.aleph 1) :
+    Cardinal.mk X = Cardinal.continuum :=
+    TopologyByExample.Cardinals.mk_eq_continuum_of_ch a1 h1
 -- ch-closed-p-point-copy: A closed remainder copy making a prescribed point a P-point
 noncomputable example := @TopologyByExample.StoneCechRemainder.exists_closed_pPoint_copy
 assert_standard_axioms TopologyByExample.StoneCechRemainder.exists_closed_pPoint_copy
@@ -3240,6 +3258,10 @@ example (X : Type u) [TopologicalSpace X] [TopologyByExample.Develop.Semi X] :
 example (X : Type u) [TopologicalSpace X] [TopologicalSpace.SeparableSpace X] [TopologyByExample.CountableDenseHomogeneousSpace X] :
     T0Space X :=
     TopologyByExample.separable_cdh_t0Space
+-- separable-countable-pi-character-implies-countable-pi-weight: Countable $\pi$-character on a separable space gives countable $\pi$-weight
+example (X : Type u) [TopologicalSpace X] [TopologicalSpace.SeparableSpace X] [TopologyByExample.CountablePiCharacter X] :
+    TopologyByExample.CountablePiWeight X :=
+    TopologyByExample.Cardinals.countablePiWeight_of_separable
 -- separable-implies-countable-chain-condition: Separable spaces satisfy the countable chain condition
 example (X : Type u) [TopologicalSpace X] [TopologicalSpace.SeparableSpace X] :
     ∀ S : Set (Set X), (∀ s ∈ S, IsOpen s ∧ s.Nonempty) → S.PairwiseDisjoint id → S.Countable :=

@@ -8,6 +8,8 @@ module
 public import TopologyByExample.Prelude
 public import TopologyByExample.Axioms.SetTheoryFoundation
 public import TopologyByExample.Axioms.TowerNumber
+public import TopologyByExample.Cardinals.Basic
+public import TopologyByExample.Cardinals.Qualitative
 public import TopologyByExample.Operators.ClosedExtension
 public import TopologyByExample.Operators.CofinitePoint
 public import TopologyByExample.Operators.CofiniteRefinement
@@ -705,6 +707,10 @@ assert_standard_axioms TopologyByExample.HomeoGroups.mk_pointwiseStabilizer_of_s
 example (X : Type u) [TopologicalSpace X] [TopologyByExample.CechCompleteSpace X] [PerfectlyNormalSpace X] :
     FirstCountableTopology X :=
     TopologyByExample.firstCountable_of_cech_perfectlyNormal
+-- ch-cardinality-c-implies-cardinality-aleph-one: Under CH a space of size continuum has cardinality $\aleph_1$
+example (a1 : Cardinal.continuum.{0} = Cardinal.aleph 1) (X : Type u) [TopologicalSpace X] (h1 : Cardinal.mk X = Cardinal.continuum) :
+    Cardinal.mk X = Cardinal.aleph 1 :=
+    TopologyByExample.Cardinals.mk_eq_aleph_one_of_ch a1 h1
 -- ch-cardinality-less-than-c-implies-countable: Under CH, every space of cardinality less than continuum is countable
 example (a1 : Cardinal.continuum.{0} = Cardinal.aleph 1) (X : Type u) [TopologicalSpace X] (h1 : Cardinal.mk X < Cardinal.continuum) :
     Countable X :=
@@ -3710,6 +3716,10 @@ example (X : Type u) [TopologicalSpace X] [T1Space X] [TopologyByExample.HasIsol
 example (X : Type u) [TopologicalSpace X] [T1Space X] [TopologyByExample.WellFilteredSpace X] [TopologyByExample.CoherentSpace X] [LocallyCompactSpace X] :
     T2Space X :=
     TopologyByExample.t2Space_of_t1_of_wellFiltered_of_coherent_of_locallyCompact
+-- t2-first-countable-density-at-most-c-implies-cardinality-at-most-c: First-countable Hausdorff spaces of density at most continuum
+example (X : Type u) [TopologicalSpace X] [T2Space X] [FirstCountableTopology X] (h3 : TopologyByExample.Cardinals.density X ≤ Cardinal.continuum) :
+    Cardinal.mk X ≤ Cardinal.continuum :=
+    TopologyByExample.Cardinals.mk_le_continuum_of_smallDensity h3
 -- t2-implies-kc: Hausdorff spaces are KC
 example (X : Type u) [TopologicalSpace X] [T2Space X] :
     TopologyByExample.KCSpace X :=

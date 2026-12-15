@@ -8,6 +8,9 @@ module
 public import TopologyByExample.Prelude
 public import TopologyByExample.Axioms.Diamond
 public import TopologyByExample.Axioms.TowerNumber
+public import TopologyByExample.Cardinals.Bridges
+public import TopologyByExample.Cardinals.Density
+public import TopologyByExample.Cardinals.Sizes
 public import TopologyByExample.Operators.ClosedExtension
 public import TopologyByExample.Operators.CoreExtensionTransfers
 public import TopologyByExample.Operators.CountablePower
@@ -1638,6 +1641,9 @@ noncomputable example : TopologicalSpace (TopologyByExample.ClosedExtension (Wit
 -- indiscrete-three-closed-extension: biconnected = false
 example : ¬(TopologyByExample.BiconnectedSpace (TopologyByExample.ClosedExtension (WithTopology (Fin 3) ⊤))) :=
     TopologyByExample.not_biconnectedSpace_closedExtension_indiscreteThree
+-- indiscrete-three-closed-extension: at-least-four-points = true
+example : 4 ≤ Cardinal.mk (TopologyByExample.ClosedExtension (WithTopology (Fin 3) ⊤)) :=
+    by rw [TopologyByExample.Cardinals.Sizes.indiscreteThreeClosedExtension]
 -- integer-broom
 noncomputable example : TopologicalSpace TopologyByExample.IntegerBroom := inferInstance
 -- integer-broom: biconnected = false
@@ -2218,6 +2224,9 @@ example : ¬(T1Space TopologyByExample.SierpinskiCube) :=
 -- sierpinski-cube: ultraconnected = true
 example : TopologyByExample.UltraconnectedSpace TopologyByExample.SierpinskiCube :=
     TopologyByExample.SierpinskiCube.ultraconnectedSpace
+-- sierpinski-cube: at-least-four-points = true
+example : 4 ≤ Cardinal.mk TopologyByExample.SierpinskiCube :=
+    by rw [TopologyByExample.Cardinals.Sizes.sierpinskiCube]; norm_num
 -- Condition nonempty of sierpinski-cube
 example : Nonempty TopologyByExample.SierpinskiCube :=
     inferInstance
@@ -2292,6 +2301,9 @@ example : T2Space TopologyByExample.SorgenfreyLine :=
 -- sorgenfrey-line: zero-dimensional = true
 example : ZeroDimensionalSpace TopologyByExample.SorgenfreyLine :=
     TopologyByExample.SorgenfreyLine.instZeroDimensionalSpace
+-- sorgenfrey-line: hereditarily-separable = true
+example : TopologyByExample.HereditarilySeparableSpace TopologyByExample.SorgenfreyLine :=
+    TopologyByExample.Cardinals.hereditaryDensity_countable_iff.mp (TopologyByExample.Cardinals.sorgenfrey_hereditaryDensity)
 -- Result sorgenfrey-line/finer-than-euclidean: The topology is finer than the Euclidean topology
 noncomputable example := @TopologyByExample.SorgenfreyLine.continuous_toReal
 assert_standard_axioms TopologyByExample.SorgenfreyLine.continuous_toReal

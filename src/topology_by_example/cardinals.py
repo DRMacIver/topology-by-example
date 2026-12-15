@@ -93,6 +93,7 @@ BRIDGES.update({
     "cardinality-2-to-c": Bridge("size", "=", "power"),
     "cardinality-at-most-2-to-c": Bridge("size", "≤", "power"),
     "cardinality-less-than-2-to-c": Bridge("size", "<", "power"),
+    "density-at-most-c": Bridge("density", "≤", "c"),
     "weight-at-most-c": Bridge("weight", "≤", "c", NS + "weight_le_continuum_iff"),
 })
 
@@ -150,10 +151,12 @@ class Trail:
     """Leaf properties (signed), named results and direct computations used."""
     facts: tuple[str, ...] = ()
     results: tuple[str, ...] = ()
+    axioms: tuple[str, ...] = ()
 
     def __add__(self, other: Trail) -> Trail:
         return Trail(tuple(dict.fromkeys(self.facts + other.facts)),
-                     tuple(dict.fromkeys(self.results + other.results)))
+                     tuple(dict.fromkeys(self.results + other.results)),
+                     tuple(dict.fromkeys(self.axioms + other.axioms)))
 
 
 @dataclass(frozen=True)
@@ -291,6 +294,12 @@ def deduce(facts: frozenset[str], direct: tuple[tuple[str, str, str, str], ...] 
         g.add(a, b, Trail(), True)
     for a, b, strict in (("aleph0", "aleph1", True), ("aleph1", "c", False), ("c", "power", True)):
         g.add(a, b, Trail(), strict)
+    # The selected axioms already include construction requirements and
+    # their verified consequences. Keep them separate from binary facts.
+    if "@ch" in facts:
+        g.add("c", "aleph1", Trail(axioms=("ch",)))
+    if "~@ch" in facts:
+        g.add("aleph1", "c", Trail(axioms=("~ch",)), True)
     g.add("zero", "size", Trail())
     unequal = []
     for pid, bridge in BRIDGES.items():
@@ -369,8 +378,123 @@ def profile(facts: frozenset[str], direct: tuple[tuple[str, str, str, str], ...]
 
 
 def premises(c, sid: str, axioms: tuple[str, ...] = ()) -> frozenset[str]:
-    from .content import space_row
+    from .content import axiom_closure, space_requirements, space_row
 
     row = space_row(c, sid, axioms)
-    return frozenset(pid if d.value else "~" + pid for pid, d in row.derivations.items()
-                     if pid in INPUTS and d.status == "lean")
+    context = axiom_closure(c, (*axioms, *space_requirements(c, sid)))
+    facts = {pid if d.value else "~" + pid for pid, d in row.derivations.items()
+             if pid in INPUTS and d.status == "lean"}
+    if "ch" in context:
+        facts.add("@ch")
+    if "~ch" in context:
+        facts.add("~@ch")
+    return frozenset(facts)
+
+
+def direct_values(c) -> None:
+    """Read each direct computation also in the binary vocabulary.
+
+    Only project a statement proved by a single input. Keep its source and
+    declaration for display and check the conversion with the space proofs.
+    All further deductions use the ordinary property engine, including
+    contrapositions, conditions, and family scope.
+    """
+    from .content import Value
+
+    for sid, items in read_computations(c).items():
+        sp = c.spaces[sid]
+        for a, op, b, name in items:
+            finite = a == "size" and op == "=" and b in SMALL
+            order = Order()
+            if finite:
+                for left, right in zip(SMALL, SMALL[1:]):
+                    order.add(left, right, Trail(), True)
+            order.add(a, b, Trail(), op == "<")
+            if op == "=":
+                order.add(b, a, Trail())
+            for pid, bridge in BRIDGES.items():
+                if bridge.domain or pid not in c.properties or pid in sp.values:
+                    continue
+                relation = order.binary(pid)
+                if relation is None:
+                    continue
+                if finite:
+                    # Adjacent thresholds suffice. The other inequalities
+                    # follow from the usual implications between thresholds.
+                    thresholds = {
+                        "zero": ("empty-space-property",),
+                        "one": ("subsingleton", "empty-space-property"),
+                        "2": ("subsingleton", "at-least-three-points"),
+                        "3": ("at-least-three-points", "at-least-four-points"),
+                    }
+                    if pid not in thresholds.get(b, ("at-least-four-points",)):
+                        continue
+                    proof = f"by rw [{name}]"
+                    if b not in (bridge.left, bridge.right):
+                        proof += "; norm_num"
+                elif (bridge.left, bridge.op, bridge.right) == (a, op, b):
+                    proof = name
+                else:
+                    continue
+                if bridge.proof != "Iff.rfl":
+                    convert = f"{bridge.proof}.mp" if relation else f"mt {bridge.proof}.mpr"
+                    proof = f"{convert} ({proof})"
+                sp.values[pid] = Value(
+                    sid, pid, "true" if relation else "false", (), "lean",
+                    name, proof, (), "", c.root / "cardinals.yaml")
+
+@dataclass(frozen=True)
+class FiniteProfile:
+    """An unfloored calculation, with equality for every applicable field."""
+    theorem: str
+    parameters: tuple[int, int, int, int, int, int]
+    values: dict[str, int | None]
+
+    def comparisons(self) -> str:
+        def compare(a, b):
+            if a is None or b is None:
+                return "?"
+            return "<" if a < b else ">" if a > b else "="
+
+        return "".join(compare(self.values[a], self.values[b]) for a in FUNCTIONS for b in FUNCTIONS)
+
+
+def finite_profiles(c) -> dict[str, FiniteProfile]:
+    """Read the five independent inputs. Size comes from the ordinary profile.
+
+    The Lean generator checks the profile parameters and every displayed value
+    on the named type, including the T₁ constraint on pseudocharacter.
+    """
+    path = c.root / "finite-cardinals.yaml"
+    if not path.exists():
+        return {}
+    records = safe_load_yaml(path.read_text(encoding="utf8"))
+    if not isinstance(records, list):
+        raise ValueError(f"{path}: expected a list")
+    direct = read_computations(c)
+    out = {}
+    for row in records:
+        if (not isinstance(row, list) or len(row) != 7 or not isinstance(row[0], str)
+                or row[0] not in c.spaces or not c.spaces[row[0]].lean
+                or not all(type(x) is int and x >= 0 for x in row[1:-1])
+                or not isinstance(row[-1], str) or not re.fullmatch(r"[a-zA-Z_][.a-zA-Z0-9_']*", row[-1])):
+            raise ValueError(f"{path}: invalid finite profile {row!r}")
+        sid, w, d, degree, spread, extent, theorem = row
+        if sid in out:
+            raise ValueError(f"{path}: duplicate finite profile for {sid}")
+        facts = premises(c, sid)
+        size = profile(facts, direct.get(sid, ())).values["size"].exact
+        if size not in SMALL:
+            raise ValueError(f"{path}: {sid} has no exact finite cardinality")
+        n = int(CONSTANTS[size])
+        if max(w, d, degree, spread, extent) > n:
+            raise ValueError(f"{path}: a finite invariant exceeds the size of {sid}")
+        point = int(n > 0)
+        out[sid] = FiniteProfile(theorem, (n, w, d, degree, spread, extent), {
+            "size": n, "weight": w, "density": d, "lindelofDegree": degree,
+            "cellularity": d, "character": point, "networkWeight": w, "piWeight": d,
+            "piCharacter": point, "tightness": point, "spread": spread, "extent": extent,
+            "hereditaryDensity": spread, "hereditaryLindelof": spread,
+            "pseudocharacter": int(n > 1) if "t1" in facts else None,
+        })
+    return out

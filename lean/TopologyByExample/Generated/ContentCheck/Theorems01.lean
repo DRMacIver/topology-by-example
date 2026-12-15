@@ -8,6 +8,8 @@ module
 public import TopologyByExample.Prelude
 public import TopologyByExample.Axioms.SetTheoryFoundation
 public import TopologyByExample.Axioms.TowerNumber
+public import TopologyByExample.Cardinals.Basic
+public import TopologyByExample.Cardinals.Qualitative
 public import TopologyByExample.Operators.ClosedExtension
 public import TopologyByExample.Operators.CofinitePoint
 public import TopologyByExample.Operators.CofiniteRefinement
@@ -710,6 +712,10 @@ assert_standard_axioms TopologyByExample.BiconnectedBridgeTree.homeomorphismFixe
 -- brown-monotone-union: Brown's monotone union theorem
 noncomputable example := @TopologyByExample.BrownMonotone.nonempty_homeomorph_of_open_exhaustion
 assert_standard_axioms TopologyByExample.BrownMonotone.nonempty_homeomorph_of_open_exhaustion
+-- cardinality-at-most-2-to-c-not-less-implies-cardinality-2-to-c: Equality in the cardinality bound $2^{\mathfrak c}$
+example (X : Type u) [TopologicalSpace X] (h1 : Cardinal.mk X ≤ 2 ^ Cardinal.continuum) (h2 : ¬(Cardinal.mk X < 2 ^ Cardinal.continuum)) :
+    Cardinal.mk X = 2 ^ Cardinal.continuum :=
+    TopologyByExample.Cardinals.power_eq_of_le_not_lt h1 h2
 -- cardinality-c-implies-cardinality-at-most-c: Every space of cardinality $\mathfrak{c}$ has cardinality at most $\mathfrak{c}$
 example (X : Type u) [TopologicalSpace X] (h1 : Cardinal.mk X = Cardinal.continuum) :
     Cardinal.mk X ≤ Cardinal.continuum :=
@@ -2171,6 +2177,10 @@ example (X : Type u) [TopologicalSpace X] [NormalSpace X] [TopologyByExample.Pse
 example (X : Type u) [TopologicalSpace X] [NormalSpace X] [R0Space X] :
     CompletelyRegularSpace X :=
     inferInstance
+-- not-ch-cardinality-aleph-one-implies-cardinality-less-than-c: When CH fails a space of size $\aleph_1$ is smaller than the continuum
+example (a1 : ¬(Cardinal.continuum.{0} = Cardinal.aleph 1)) (X : Type u) [TopologicalSpace X] (h1 : Cardinal.mk X = Cardinal.aleph 1) :
+    Cardinal.mk X < Cardinal.continuum :=
+    TopologyByExample.Cardinals.mk_lt_continuum_of_not_ch a1 h1
 -- not-has-nontrivial-convergent-sequence-t1-implies-sequentially-discrete: T₁ spaces with no nontrivial convergent sequence are sequentially discrete
 example (X : Type u) [TopologicalSpace X] [T1Space X] (h2 : ¬(TopologyByExample.HasNontrivialConvergentSequence X)) :
     TopologyByExample.SequentiallyDiscreteSpace X :=
@@ -4903,6 +4913,60 @@ example (X : Type u) [TopologicalSpace X] [Subsingleton X] :
   rcases TopologyByExample.nonempty_homeomorph_empty_or_unit_of_subsingleton (X := X) with h | h
   · exact (TopologyByExample.Homeomorph.cSpace_iff h.some).2 s1
   · exact (TopologyByExample.Homeomorph.cSpace_iff h.some).2 s2
+-- subsingleton-characterisation ⇒ ~cardinality-2-to-c
+example (X : Type u) [TopologicalSpace X] [Subsingleton X] :
+    ¬(Cardinal.mk X = 2 ^ Cardinal.continuum) := by
+  have s1 : ¬(Cardinal.mk Empty = 2 ^ Cardinal.continuum) := by
+    have v_embeddable_in_real_line : TopologyByExample.EmbeddableInRealLine Empty := TopologyByExample.PolishSpaces.embeddableInRealLine_of_isEmpty
+    have i_1 : (TopologyByExample.EmbeddableInRealLine Empty) → SecondCountableTopology Empty := by
+      intro h1
+      exact (TopologyByExample.embeddableInRealLine_secondCountable : SecondCountableTopology Empty)
+    have v_second_countable : SecondCountableTopology Empty := (i_1 v_embeddable_in_real_line)
+    have v_rigid : TopologyByExample.RigidSpace Empty := TopologyByExample.PolishSpaces.rigid_of_isEmpty
+    have i_2 : (TopologyByExample.RigidSpace Empty) → T0Space Empty := by
+      intro h1
+      exact (TopologyByExample.rigid_t0Space : T0Space Empty)
+    have v_t0 : T0Space Empty := (i_2 v_rigid)
+    have i_3 : (SecondCountableTopology Empty) → (T0Space Empty) → Cardinal.mk Empty ≤ Cardinal.continuum := by
+      intro h1 h2
+      exact (TopologyByExample.CompactHausdorff.secondCountable_t0_cardinalityAtMostContinuum : Cardinal.mk Empty ≤ Cardinal.continuum)
+    have v_cardinality_at_most_c : Cardinal.mk Empty ≤ Cardinal.continuum := (i_3 v_second_countable v_t0)
+    have i_4 : (Cardinal.mk Empty ≤ Cardinal.continuum) → Cardinal.mk Empty < 2 ^ Cardinal.continuum := by
+      intro h1
+      exact (TopologyByExample.ltPowerContinuum_of_le_continuum h1 : Cardinal.mk Empty < 2 ^ Cardinal.continuum)
+    have v_cardinality_less_than_2_to_c : Cardinal.mk Empty < 2 ^ Cardinal.continuum := (i_4 v_cardinality_at_most_c)
+    have i_5 : (Cardinal.mk Empty = 2 ^ Cardinal.continuum) → ¬(Cardinal.mk Empty < 2 ^ Cardinal.continuum) := by
+      intro h1
+      exact (TopologyByExample.Cardinals.power_not_lt_of_eq h1 : ¬(Cardinal.mk Empty < 2 ^ Cardinal.continuum))
+    have v_cardinality_2_to_c : ¬(Cardinal.mk Empty = 2 ^ Cardinal.continuum) := fun hj ↦ (i_5 hj) v_cardinality_less_than_2_to_c
+    exact v_cardinality_2_to_c
+  have s2 : ¬(Cardinal.mk Unit = 2 ^ Cardinal.continuum) := by
+    have v_embeddable_in_real_line : TopologyByExample.EmbeddableInRealLine Unit := TopologyByExample.PolishSpaces.embeddableInRealLine_of_subsingleton
+    have i_1 : (TopologyByExample.EmbeddableInRealLine Unit) → SecondCountableTopology Unit := by
+      intro h1
+      exact (TopologyByExample.embeddableInRealLine_secondCountable : SecondCountableTopology Unit)
+    have v_second_countable : SecondCountableTopology Unit := (i_1 v_embeddable_in_real_line)
+    have v_fixed_point_property : TopologyByExample.FixedPointProperty Unit := TopologyByExample.PolishSpaces.fixedPointProperty_of_unique
+    have i_2 : (TopologyByExample.FixedPointProperty Unit) → T0Space Unit := by
+      intro h1
+      exact (TopologyByExample.fixedPointProperty_t0Space : T0Space Unit)
+    have v_t0 : T0Space Unit := (i_2 v_fixed_point_property)
+    have i_3 : (SecondCountableTopology Unit) → (T0Space Unit) → Cardinal.mk Unit ≤ Cardinal.continuum := by
+      intro h1 h2
+      exact (TopologyByExample.CompactHausdorff.secondCountable_t0_cardinalityAtMostContinuum : Cardinal.mk Unit ≤ Cardinal.continuum)
+    have v_cardinality_at_most_c : Cardinal.mk Unit ≤ Cardinal.continuum := (i_3 v_second_countable v_t0)
+    have i_4 : (Cardinal.mk Unit ≤ Cardinal.continuum) → Cardinal.mk Unit < 2 ^ Cardinal.continuum := by
+      intro h1
+      exact (TopologyByExample.ltPowerContinuum_of_le_continuum h1 : Cardinal.mk Unit < 2 ^ Cardinal.continuum)
+    have v_cardinality_less_than_2_to_c : Cardinal.mk Unit < 2 ^ Cardinal.continuum := (i_4 v_cardinality_at_most_c)
+    have i_5 : (Cardinal.mk Unit = 2 ^ Cardinal.continuum) → ¬(Cardinal.mk Unit < 2 ^ Cardinal.continuum) := by
+      intro h1
+      exact (TopologyByExample.Cardinals.power_not_lt_of_eq h1 : ¬(Cardinal.mk Unit < 2 ^ Cardinal.continuum))
+    have v_cardinality_2_to_c : ¬(Cardinal.mk Unit = 2 ^ Cardinal.continuum) := fun hj ↦ (i_5 hj) v_cardinality_less_than_2_to_c
+    exact v_cardinality_2_to_c
+  rcases TopologyByExample.nonempty_homeomorph_empty_or_unit_of_subsingleton (X := X) with h | h
+  · exact fun hx ↦ s1 ((TopologyByExample.Homeomorph.powerContinuum_iff h.some).1 hx)
+  · exact fun hx ↦ s2 ((TopologyByExample.Homeomorph.powerContinuum_iff h.some).1 hx)
 -- subsingleton-characterisation ⇒ ~cardinality-aleph-one
 example (X : Type u) [TopologicalSpace X] [Subsingleton X] :
     ¬(Cardinal.mk X = Cardinal.aleph 1) := by

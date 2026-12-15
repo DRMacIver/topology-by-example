@@ -50,6 +50,14 @@ public import TopologyByExample.Cardinals.Density
 public import TopologyByExample.Cardinals.Finite
 public import TopologyByExample.Cardinals.FiniteBases
 public import TopologyByExample.Cardinals.FiniteLindelof
+public import TopologyByExample.Cardinals.FiniteProfile
+public import TopologyByExample.Cardinals.FiniteProfileBounds
+public import TopologyByExample.Cardinals.FiniteProfileCheck
+public import TopologyByExample.Cardinals.FiniteProfileElementary
+public import TopologyByExample.Cardinals.FiniteProfileIndiscrete
+public import TopologyByExample.Cardinals.FiniteProfileOrders
+public import TopologyByExample.Cardinals.FiniteProfilePresentation
+public import TopologyByExample.Cardinals.FiniteProfileTables
 public import TopologyByExample.Cardinals.GapSums
 public import TopologyByExample.Cardinals.GapUnion
 public import TopologyByExample.Cardinals.GchConsistency
@@ -123,6 +131,7 @@ public import TopologyByExample.Cardinals.LargePowerWalk
 public import TopologyByExample.Cardinals.Operators
 public import TopologyByExample.Cardinals.PlateauCoverage
 public import TopologyByExample.Cardinals.PowerCoverage
+public import TopologyByExample.Cardinals.Qualitative
 public import TopologyByExample.Cardinals.RankSums
 public import TopologyByExample.Cardinals.RankedCube
 public import TopologyByExample.Cardinals.RankedCubeBounds

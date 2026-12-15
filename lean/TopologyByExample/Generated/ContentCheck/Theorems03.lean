@@ -9,6 +9,8 @@ public import TopologyByExample.Prelude
 public import TopologyByExample.Axioms.ProperForcingAxiom
 public import TopologyByExample.Axioms.SetTheoryFoundation
 public import TopologyByExample.Axioms.TowerNumber
+public import TopologyByExample.Cardinals.Basic
+public import TopologyByExample.Cardinals.Qualitative
 public import TopologyByExample.Operators.ClosedExtension
 public import TopologyByExample.Operators.CofinitePoint
 public import TopologyByExample.Operators.CofiniteRefinement
@@ -3422,6 +3424,10 @@ example (X : Type u) [TopologicalSpace X] [T1Space X] [Nonempty X] :
 example (X : Type u) [TopologicalSpace X] [T1Space X] [TopologyByExample.WellFilteredSpace X] [TopologyByExample.CoherentSpace X] [FirstCountableTopology X] :
     TopologyByExample.KCSpace X :=
     TopologyByExample.HarvestedImplications.kc_of_t1_wellFiltered_coherent_firstCountable
+-- t2-hereditarily-lindelof-implies-gdelta-points: Points of a hereditarily Lindelöf Hausdorff space are $G_\delta$
+example (X : Type u) [TopologicalSpace X] [T2Space X] [HereditarilyLindelofSpace X] :
+    ∀ x : X, IsGδ ({x} : Set X) :=
+    TopologyByExample.Cardinals.gdelta_points_of_hereditarilyLindelof
 -- t2-implies-closed-retracts: Hausdorff spaces have closed retracts
 example (X : Type u) [TopologicalSpace X] [T2Space X] :
     TopologyByExample.ClosedRetracts X :=
@@ -3738,6 +3744,10 @@ example (X Y : Type u) [TopologicalSpace X] [TopologicalSpace Y] :
 example (X Y : Type u) [TopologicalSpace X] [TopologicalSpace Y] :
     ((TopologyByExample.HasClosedPoint X) → (TopologyByExample.HasClosedPoint Y) → (ZeroDimensionalSpace X) → (ZeroDimensionalSpace Y) → (ZeroDimensionalSpace (TopologyByExample.ClosedPointWedge X Y))) ∧ ((TopologyByExample.HasClosedPoint X) → (TopologyByExample.HasClosedPoint Y) → (ZeroDimensionalSpace (TopologyByExample.ClosedPointWedge X Y)) → (ZeroDimensionalSpace X)) ∧ ((TopologyByExample.HasClosedPoint X) → (TopologyByExample.HasClosedPoint Y) → (ZeroDimensionalSpace (TopologyByExample.ClosedPointWedge X Y)) → (ZeroDimensionalSpace Y)) :=
     ⟨fun hX hY h1 h2 ↦ by let := hX; let := hY; let := h1; let := h2; exact TopologyByExample.ClosedPointWedge.zeroDimensionalSpace_iff.mpr ⟨inferInstance, inferInstance⟩, fun hX hY h ↦ by let := hX; let := hY; exact (TopologyByExample.ClosedPointWedge.zeroDimensionalSpace_iff.mp h).1, fun hX hY h ↦ by let := hX; let := hY; exact (TopologyByExample.ClosedPointWedge.zeroDimensionalSpace_iff.mp h).2⟩
+-- weight-at-most-c-implies-density-at-most-c: Weight at most continuum bounds the density
+example (X : Type u) [TopologicalSpace X] [TopologyByExample.WeightAtMostContinuum X] :
+    TopologyByExample.Cardinals.density X ≤ Cardinal.continuum :=
+    TopologyByExample.Cardinals.density_le_continuum_of_smallWeight
 -- well-order-not-perfectly-normal: A well order in which countable sets are bounded is not perfectly normal
 noncomputable example := @TopologyByExample.not_perfectlyNormalSpace_of_bddAbove_of_countable
 assert_standard_axioms TopologyByExample.not_perfectlyNormalSpace_of_bddAbove_of_countable
