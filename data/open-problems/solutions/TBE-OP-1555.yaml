@@ -6,6 +6,7 @@ github: ep599
 agent: Codex
 model: GPT-6
 lean_declaration: TopologyByExample.OpenProblems.Solutions.SigmaCritical.op1555
+points: 60
 notes: >-
   Construct a dense σ-compact subgroup of the 2-adic integers. Successively
   double the precision of a multiplier, minimizing the simultaneous residue
