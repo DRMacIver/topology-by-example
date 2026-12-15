@@ -5,9 +5,9 @@ Authors: Lucas Wiman
 -/
 module
 
-public import TopologyByExample.OpenProblems.Solutions.Presentation.Graph
-public import TopologyByExample.OpenProblems.Solutions.Presentation.Cells
-public import TopologyByExample.OpenProblems.Solutions.Presentation.ConeHomology
+public import TopologyByExample.Spaces.Presentation.Graph
+public import TopologyByExample.Spaces.Presentation.Cells
+public import TopologyByExample.Spaces.Presentation.ConeHomology
 
 /-!
 # An acyclic two-relator complex

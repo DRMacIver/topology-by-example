@@ -5,9 +5,9 @@ Authors: Lucas Wiman
 -/
 module
 
-public import TopologyByExample.OpenProblems.Solutions.Presentation.Cover
-public import TopologyByExample.OpenProblems.Solutions.Presentation.Walk
-public import TopologyByExample.OpenProblems.Solutions.Presentation.Petals
+public import TopologyByExample.Spaces.Presentation.Cover
+public import TopologyByExample.Spaces.Presentation.Walk
+public import TopologyByExample.Spaces.Presentation.Petals
 
 /-!
 # Numbering lifts of paths in the figure eight

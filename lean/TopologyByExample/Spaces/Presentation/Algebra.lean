@@ -5,7 +5,7 @@ Authors: Lucas Wiman
 -/
 module
 
-public import TopologyByExample.OpenProblems.Solutions.Presentation.Walk
+public import TopologyByExample.Spaces.Presentation.Walk
 
 /-!
 # Closing the last relation among walks

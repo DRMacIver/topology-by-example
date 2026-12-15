@@ -5,9 +5,9 @@ Authors: Lucas Wiman
 -/
 module
 
-public import TopologyByExample.OpenProblems.Solutions.Presentation.Cover
-public import TopologyByExample.OpenProblems.Solutions.Presentation.Cone
-public import TopologyByExample.OpenProblems.Solutions.Presentation.Petals
+public import TopologyByExample.Spaces.Presentation.Cover
+public import TopologyByExample.Spaces.Presentation.Cone
+public import TopologyByExample.Spaces.Presentation.Petals
 
 /-!
 # Numbered sheets on a presentation complex

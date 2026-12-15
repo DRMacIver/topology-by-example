@@ -5,7 +5,7 @@ Authors: Lucas Wiman
 -/
 module
 
-public import TopologyByExample.OpenProblems.Solutions.Presentation.Cone
+public import TopologyByExample.Spaces.Presentation.Cone
 
 /-!
 # Acyclic mapping cones

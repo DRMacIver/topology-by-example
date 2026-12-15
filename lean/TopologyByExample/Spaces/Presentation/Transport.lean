@@ -5,8 +5,8 @@ Authors: Lucas Wiman
 -/
 module
 
-public import TopologyByExample.OpenProblems.Solutions.Presentation.Relations
-public import TopologyByExample.OpenProblems.Solutions.Presentation.Algebra
+public import TopologyByExample.Spaces.Presentation.Relations
+public import TopologyByExample.Spaces.Presentation.Algebra
 
 /-!
 # Transport of lifted relations along a continuous map

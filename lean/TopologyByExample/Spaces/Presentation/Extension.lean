@@ -5,8 +5,8 @@ Authors: Lucas Wiman
 -/
 module
 
-public import TopologyByExample.OpenProblems.Solutions.Presentation.Relations
-public import TopologyByExample.OpenProblems.Solutions.Presentation.Number
+public import TopologyByExample.Spaces.Presentation.Relations
+public import TopologyByExample.Spaces.Presentation.Number
 
 /-!
 # Extending the five-sheeted covering across the relations

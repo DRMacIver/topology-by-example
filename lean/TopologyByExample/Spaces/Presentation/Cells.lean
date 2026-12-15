@@ -6,7 +6,7 @@ Authors: Lucas Wiman
 module
 
 public import TopologyByExample.Spaces.CWWedgeLandmarks
-public import TopologyByExample.OpenProblems.Solutions.Presentation.Cone
+public import TopologyByExample.Spaces.Presentation.Cone
 
 /-!
 # Cells of the mapping cone of a map between bouquets
