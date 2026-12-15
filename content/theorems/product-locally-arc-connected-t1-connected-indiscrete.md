@@ -6,8 +6,8 @@ clauses:
   - [~arg1.t1, ~arg1.connected, ~arg1.locally-arc-connected, ~arg2.indiscrete, result.locally-arc-connected]
 conditions: [arg1.nontrivial]
 status: lean
-lean: TopologyByExample.locallyArcConnectedSpace_t1_preconnected_prod_indiscrete
-lean_proof: "fun _ _ _ _ ↦ TopologyByExample.locallyArcConnectedSpace_t1_preconnected_prod_indiscrete"
+lean: TopologyByExample.locallyInjectivelyPathConnectedSpace_t1_preconnected_prod_indiscrete
+lean_proof: "fun _ _ _ _ ↦ TopologyByExample.locallyInjectivelyPathConnectedSpace_t1_preconnected_prod_indiscrete"
 ---
 ## Statement
 

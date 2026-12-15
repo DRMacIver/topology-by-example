@@ -349,7 +349,7 @@ end PhiHelpers
 section ArcContraction
 
 variable {X : Type*} [MetricSpace X] [LocallyConnectedSpace X] [LocallyPathConnectedSpace X]
-  [ArcConnectedSpace X] (hX : NoSimpleClosedCurve X) (x₀ : X) (q : ℕ → X)
+  [InjectivelyPathConnectedSpace X] (hX : NoSimpleClosedCurve X) (x₀ : X) (q : ℕ → X)
 
 omit [LocallyConnectedSpace X] in
 include hX in
@@ -361,7 +361,7 @@ private lemma arcMeasure_mono {x y : X} (hy : y ∈ arcHull x₀ x) :
   exact arcMax_le_of_forall q fun z hz ↦
     le_arcMax q (arcHull_subset_arcHull hX (left_mem_arcHull x₀ x) hy hz)
 
-omit [LocallyConnectedSpace X] [ArcConnectedSpace X] in
+omit [LocallyConnectedSpace X] [InjectivelyPathConnectedSpace X] in
 include hX in
 private lemma arcHull_prefix_of_injective_path {a b : X} (p : Path a b) (hp : Function.Injective p)
     (t : I) : arcHull a (p t) = p '' Icc 0 t := by
@@ -400,7 +400,7 @@ private lemma arcMeasure_strictMono (hq : DenseRange q) {x y : X}
     (hy : y ∈ arcHull x₀ x) (hyx : y ≠ x) : arcMeasure q x₀ y < arcMeasure q x₀ x := by
   have hx0 : x₀ ≠ x := fun h ↦ by
     subst h; rw [arcHull_self] at hy; exact hyx hy
-  obtain ⟨p, hp⟩ := ArcConnectedSpace.exists_injective_path x₀ x hx0
+  obtain ⟨p, hp⟩ := InjectivelyPathConnectedSpace.exists_injective_path x₀ x hx0
   have hy_range : y ∈ range p := (range_eq_arcHull hX p hp).symm ▸ hy
   obtain ⟨t, rfl⟩ := hy_range
   have ht1 : t ≠ 1 := fun h ↦ hyx (by rw [h, p.target])
@@ -510,7 +510,7 @@ private lemma exists_unique_arcPoint (hq : DenseRange q) (t : I) (x : X) :
     refine ⟨x₀, ⟨left_mem_arcHull x₀ x₀, by ring⟩, fun z hz ↦ ?_⟩
     rw [arcHull_self] at hz
     exact hz.1
-  · obtain ⟨p, hp⟩ := ArcConnectedSpace.exists_injective_path x₀ x hx
+  · obtain ⟨p, hp⟩ := InjectivelyPathConnectedSpace.exists_injective_path x₀ x hx
     have hrange : range p = arcHull x₀ x := range_eq_arcHull hX p hp
     have hmono : StrictMono (arcMeasure q x₀ ∘ p) := fun a b hab ↦ by
       have ha_mem : p a ∈ arcHull x₀ (p b) := by
@@ -580,7 +580,7 @@ private lemma continuousAt_contractFun_ne (hq : DenseRange q) (t : I) {x : X} (h
   set L := arcMeasure q x₀
   set z := H (t, x)
   have hz_spec := contractFun_spec hX x₀ q hq t x
-  obtain ⟨p, hp⟩ := ArcConnectedSpace.exists_injective_path x₀ x hx0
+  obtain ⟨p, hp⟩ := InjectivelyPathConnectedSpace.exists_injective_path x₀ x hx0
   have hrange : range p = arcHull x₀ x := range_eq_arcHull hX p hp
   have hLmono : StrictMono (L ∘ p) := fun a b hab ↦ by
     have ha_mem : p a ∈ arcHull x₀ (p b) := by
@@ -716,7 +716,7 @@ private lemma continuousAt_contractFun_ne (hq : DenseRange q) (t : I) {x : X} (h
         have hwW : w ∈ W := arcHull_subset hWc.isPreconnected hxW hx'W hwx'x
         exact (hWK hwW hw).elim
     have hx'0 : x₀ ≠ x' := fun h ↦ hWK hx'W (h ▸ left_mem_arcHull x₀ (p b))
-    obtain ⟨r, hr⟩ := ArcConnectedSpace.exists_injective_path x₀ x' hx'0
+    obtain ⟨r, hr⟩ := InjectivelyPathConnectedSpace.exists_injective_path x₀ x' hx'0
     have hrrange : range r = arcHull x₀ x' := range_eq_arcHull hX r hr
     obtain ⟨u₀, hu₀⟩ : p b ∈ range r := hrrange.symm ▸ hK_sub (right_mem_arcHull x₀ (p b))
     obtain ⟨u, hu⟩ : z' ∈ range r := hrrange.symm ▸ hz'_spec.1
@@ -773,7 +773,7 @@ private theorem contractible_of_polish_locallyConnected_dimAtMostOne_fpp
   have _ : PathConnectedSpace X := by
     rw [pathConnectedSpace_iff_univ]
     exact isOpen_univ.isConnected_iff_isPathConnected.1 isConnected_univ
-  have _ : ArcConnectedSpace X := by
+  have _ : InjectivelyPathConnectedSpace X := by
     refine ⟨fun a b hab ↦ ?_⟩
     obtain ⟨p⟩ := PathConnectedSpace.joined a b
     obtain ⟨r, hr, _⟩ := PathLoopErasure.path_contains_injective p hab

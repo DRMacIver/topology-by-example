@@ -7,6 +7,7 @@ module
 
 public import TopologyByExample.OpenProblems.FrontierMined.Curated100Shard03
 public import TopologyByExample.Spaces.ThetaSpace
+import TopologyByExample.Theorems.UniqueSequentialPaths
 
 /-!
 # TBE-OP-8257
@@ -33,7 +34,7 @@ namespace TopologyByExample.OpenProblems.Solutions.TbeOp8257
 Hausdorff. -/
 theorem curated100Frontier8257 : Curated100Frontier8257 := by
   have := kcSpace cocountable_compl_mem
-  exact ⟨TP (cocountable : Filter ℝ), inferInstance, inferInstance,
+  exact ⟨TP (cocountable : Filter ℝ), inferInstance, .of_kcSpace inferInstance,
     uniqueSequentialLimitsSpace_of_kcSpace, @not_t2Space _ _ cocountable_neBot⟩
 
 end TopologyByExample.OpenProblems.Solutions.TbeOp8257

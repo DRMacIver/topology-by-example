@@ -153,7 +153,7 @@ private theorem through [Nontrivial B] (x y : X B) :
     exact ⟨label x, c, hc.symm, on_line _ _ x (.inl rfl), on_line _ _ y (.inl h.symm)⟩
   exact ⟨label x, label y, h, on_line _ _ x (.inl rfl), on_line _ _ y (.inr rfl)⟩
 
-private instance [Nontrivial B] : ArcConnectedSpace (X B) where
+private instance [Nontrivial B] : InjectivelyPathConnectedSpace (X B) where
   exists_injective_path x y h := by
     obtain ⟨b, c, hbc, ⟨r, rfl⟩, ⟨s, rfl⟩⟩ := through x y
     have hrs : s - r ≠ 0 := sub_ne_zero.mpr fun he ↦ h (congrArg _ he.symm)
@@ -251,7 +251,7 @@ private instance [T1Space B] : T1Space (X B) where
       rw [he]
       exact isClosed_eq continuous_fst continuous_const
 
-private theorem separable {Y : Type} [TopologicalSpace Y] [ArcConnectedSpace Y]
+private theorem separable {Y : Type} [TopologicalSpace Y] [InjectivelyPathConnectedSpace Y]
     [d : HasCountableDispersionSet Y] : SeparableSpace Y := by
   cases subsingleton_or_nontrivial Y
   · infer_instance
@@ -259,7 +259,7 @@ private theorem separable {Y : Type} [TopologicalSpace Y] [ArcConnectedSpace Y]
   refine ⟨D, hc, dense_iff_inter_open.mpr ?_⟩
   rintro U ho ⟨x, hx⟩
   obtain ⟨y, hne⟩ := exists_ne x
-  obtain ⟨p, hp⟩ := ArcConnectedSpace.exists_injective_path _ _ hne.symm
+  obtain ⟨p, hp⟩ := InjectivelyPathConnectedSpace.exists_injective_path _ _ hne.symm
   have h : p ⁻¹' U ∈ 𝓝 (0 : I) := (ho.preimage p.continuous).mem_nhds (by simpa using hx)
   obtain ⟨t, ht, hs⟩ := exists_Ico_subset_of_mem_nhds h ⟨1, zero_lt_one⟩
   by_contra hm

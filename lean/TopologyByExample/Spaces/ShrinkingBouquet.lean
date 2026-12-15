@@ -478,9 +478,9 @@ theorem intervalPath (n : ℕ) {s₁ s₂ : Ioo (0 : ℝ) 1} (hne : s₁ ≠ s�
   · exact ⟨v, h, e ▸ hmin, e ▸ hmax⟩
 
 /-- A set is arc connected if any two distinct points are joined by an injective path in it. -/
-theorem arcConnectedSpaceOfPaths {X : Type*} [TopologicalSpace X] (V : Set X)
+theorem injectivelyPathConnectedSpaceOfPaths {X : Type*} [TopologicalSpace X] (V : Set X)
     (h : ∀ x ∈ V, ∀ y ∈ V, x ≠ y → ∃ p : Path x y, Function.Injective p ∧ ∀ t, p t ∈ V) :
-    ArcConnectedSpace V := by
+    InjectivelyPathConnectedSpace V := by
   refine ⟨fun x y hxy ↦ ?_⟩
   obtain ⟨p, hp, hpV⟩ := h x x.property y y.property fun e ↦ hxy (Subtype.ext e)
   exact ⟨⟨⟨fun t ↦ ⟨p t, hpV t⟩, p.continuous.subtype_mk _⟩, Subtype.ext p.source,
@@ -498,14 +498,14 @@ theorem spokeOrigin {k : ℕ} {y : Bouquet} {p : Path (origin k) y} (hp : Functi
   hp (h.trans p.source.symm)
 
 /-- Small intervals and the basic neighbourhoods of the origins are arc connected. -/
-instance : LocallyArcConnectedSpace Bouquet := by
+instance : LocallyInjectivelyPathConnectedSpace Bouquet := by
   refine ⟨fun x U hU hxU ↦ ?_⟩
   cases x with
   | arc n s =>
     obtain ⟨ε, hε, hball⟩ := Metric.isOpen_iff.1 (hU.1 n) s hxU
     refine ⟨arc n '' Metric.ball s ε, isOpenMapArc n _ Metric.isOpen_ball,
       ⟨s, Metric.mem_ball_self hε, rfl⟩, fun _ ⟨s', hs', h⟩ ↦ h ▸ hball hs',
-      arcConnectedSpaceOfPaths _ ?_⟩
+      injectivelyPathConnectedSpaceOfPaths _ ?_⟩
     rintro _ ⟨s₁, hs₁, rfl⟩ _ ⟨s₂, hs₂, rfl⟩ hne
     have hne' : s₁ ≠ s₂ := fun h ↦ hne (h ▸ rfl)
     obtain ⟨p, hp, hpv⟩ := intervalPath n hne'
@@ -582,7 +582,7 @@ instance : LocallyArcConnectedSpace Bouquet := by
       rcases hpv t with h | ⟨v, h, h1, h2⟩
       · rw [h]; exact hk
       · rw [h]; exact hspokeV hk hs v h1 h2
-    refine ⟨V, hVopen, hxU, hVU, arcConnectedSpaceOfPaths V ?_⟩
+    refine ⟨V, hVopen, hxU, hVU, injectivelyPathConnectedSpaceOfPaths V ?_⟩
     intro x hx y hy hxy
     cases x with
     | origin k =>

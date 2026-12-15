@@ -1447,7 +1447,7 @@ private theorem factN7G3ABN5CIJ3 : ¬(TopologyByExample.AdmitsTopologicalGroupSt
   propLogicHSOW4744KAQM _ _ factNG4RI3VXZRYK (fun _ ↦ «conditional_rule.admits-topological-group-structure-implies-bihomogeneous» (X := (sp6QCEZXGZKK4R)))
 private theorem factAIYVQIRNKXOC : ¬(∃ o : LinearOrder (sp6QCEZXGZKK4R), @OrderTopology (sp6QCEZXGZKK4R) _ o.toPreorder) :=
   propLogicEVT3ASG3S7OF _ _ _ _ _ Shared01.factU7327HKGUHSV Shared01.factSQYWQ4PUNCGW Shared01.factMVCELT3VKN66 («conditional_rule.sum-linearly-orderable-compact» (X := (TopologyByExample.SineInsertionConstruction.Space)) (Y := (ℕ → TopologyByExample.PseudoArcConstruction.Space)))
-private theorem factJLY76XOWTGOI : ¬(TopologyByExample.ArcConnectedSpace TopologyByExample.FiniteErdosStar.Space) :=
+private theorem factJLY76XOWTGOI : ¬(TopologyByExample.InjectivelyPathConnectedSpace TopologyByExample.FiniteErdosStar.Space) :=
   propLogicNXLAYIACK4BU _ _ _ Shared01.factCPCYOJ55LJNT Shared01.factISY6MUSB6UAT (fun _ _ ↦ «conditional_rule.biconnected-arc-connected-implies-subsingleton» (X := (TopologyByExample.FiniteErdosStar.Space)))
 private theorem factNICORL4ZFPLJ : ¬(TopologyByExample.PathPreconnectedSpace TopologyByExample.FiniteErdosStar.Space) :=
   propLogic7P4VMALEVM6E _ _ _ Shared01.factMNBQEYNCISEJ factJLY76XOWTGOI (fun _ _ ↦ «conditional_rule.hausdorff-path-connected-implies-arc-connected» (X := (TopologyByExample.FiniteErdosStar.Space)))

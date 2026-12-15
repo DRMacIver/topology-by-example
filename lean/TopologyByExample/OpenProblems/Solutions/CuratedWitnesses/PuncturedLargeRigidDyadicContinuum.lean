@@ -36,7 +36,7 @@ open FrontierMined TopologyByExample.RigidCubeQuotient.Puncture
 /-- The punctured large rigid dyadic continuum, as a carrier for the witnesses below. -/
 abbrev X : Type := TopologyByExample.RigidCubeQuotient.Puncture.X
 
-attribute [local instance] locallyCompactSpace locallyArcConnectedSpace
+attribute [local instance] locallyCompactSpace locallyInjectivelyPathConnectedSpace
 
 private theorem locallyRelativelyCompact : LocallyRelativelyCompactSpace X :=
   have := weaklyLocallyCompactSpace_of_locallyCompactSpace (X := X)
@@ -49,13 +49,17 @@ private theorem not_countablyParacompactSpace : ¬CountablyParacompactSpace X :=
 /-- TBE-OP-9199: a locally arc connected, locally relatively compact space that is not countably
 paracompact. -/
 theorem op9199 : Curated100Frontier9199 :=
-  ⟨X, inferInstance, locallyArcConnectedSpace, locallyRelativelyCompact,
+  ⟨X, inferInstance, (haveI
+      := locallyInjectivelyPathConnectedSpace; .of_locallyInjectivelyPathConnectedSpace),
+      locallyRelativelyCompact,
     not_countablyParacompactSpace⟩
 
 /-- TBE-OP-9466: an arc connected, locally relatively compact space that is not countably
 paracompact. -/
 theorem op9466 : Curated100Frontier9466 :=
-  ⟨X, inferInstance, arcConnectedSpace, locallyRelativelyCompact, not_countablyParacompactSpace⟩
+  ⟨X, inferInstance, (haveI := injectivelyPathConnectedSpace; .of_injectivelyPathConnectedSpace),
+      locallyRelativelyCompact,
+      not_countablyParacompactSpace⟩
 
 /-- TBE-OP-9725: a locally connected, locally relatively compact space that is not countably
 paracompact. -/

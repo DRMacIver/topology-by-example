@@ -7,8 +7,8 @@ clauses:
   - [~arg1.has-closed-point, ~arg2.has-closed-point, ~result.arc-connected, arg1.arc-connected]
   - [~arg1.has-closed-point, ~arg2.has-closed-point, ~result.arc-connected, arg2.arc-connected]
 status: lean
-lean: TopologyByExample.ClosedPointWedge.arcConnectedSpace_iff
-lean_proof: "⟨fun hX hY h1 h2 ↦ by let := hX; let := hY; let := h1; let := h2; exact TopologyByExample.ClosedPointWedge.arcConnectedSpace_iff.mpr ⟨inferInstance, inferInstance⟩, fun hX hY h ↦ by let := hX; let := hY; exact (TopologyByExample.ClosedPointWedge.arcConnectedSpace_iff.mp h).1, fun hX hY h ↦ by let := hX; let := hY; exact (TopologyByExample.ClosedPointWedge.arcConnectedSpace_iff.mp h).2⟩"
+lean: TopologyByExample.ClosedPointWedge.injectivelyPathConnectedSpace_iff
+lean_proof: "⟨fun hX hY h1 h2 ↦ by let := hX; let := hY; let := h1; let := h2; exact TopologyByExample.ClosedPointWedge.injectivelyPathConnectedSpace_iff.mpr ⟨inferInstance, inferInstance⟩, fun hX hY h ↦ by let := hX; let := hY; exact (TopologyByExample.ClosedPointWedge.injectivelyPathConnectedSpace_iff.mp h).1, fun hX hY h ↦ by let := hX; let := hY; exact (TopologyByExample.ClosedPointWedge.injectivelyPathConnectedSpace_iff.mp h).2⟩"
 ---
 ## Statement
 

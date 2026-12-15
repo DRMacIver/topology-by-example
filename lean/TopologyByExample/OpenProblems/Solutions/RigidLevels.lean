@@ -227,7 +227,9 @@ public theorem op10842 : Curated100Frontier10842 :=
 /-- TBE-OP-11024. Locally arc-connected rigid meagre space. -/
 public theorem op11024 : Curated100Frontier11024 :=
   let x : Z := ⟨0,cellData.a₀⟩
-  ⟨cellData.Component x,inferInstance,cellData.component_locallyArcConnected x,
+  ⟨cellData.Component x,inferInstance,(haveI
+      := cellData.component_locallyInjectivelyPathConnected x;
+      .of_locallyInjectivelyPathConnectedSpace),
     cellData.component_rigid x,no_baire_component cellData x⟩
 
 /-- TBE-OP-11060. Meagre rigid space with no countable dispersion set. -/
@@ -237,7 +239,8 @@ public theorem op11060 : Curated100Frontier11060 :=
 /-- TBE-OP-11093. Arc-connected rigid meagre space. -/
 public theorem op11093 : Curated100Frontier11093 :=
   let x : Z := ⟨0,cellData.a₀⟩
-  ⟨cellData.Component x,inferInstance,cellData.component_arcConnected x,
+  ⟨cellData.Component x,inferInstance,(haveI
+      := cellData.component_injectivelyPathConnected x; .of_injectivelyPathConnectedSpace),
     cellData.component_rigid x,no_baire_component cellData x⟩
 
 /-- TBE-OP-11112. Meagre inhomogeneous CW complex. -/

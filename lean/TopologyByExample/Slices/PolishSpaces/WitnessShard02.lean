@@ -220,7 +220,7 @@ private theorem factCRCF4RK7HBBM : PreconnectedSpace TopologyByExample.ExtendedT
   propLogicOVQ5B3QYRHE2 _ _ factTEU5WQUBZ5T6 (fun _ ↦ «conditional_rule.has-cut-point-implies-connected» (X := (TopologyByExample.ExtendedTopologistsSineCurve)))
 private theorem factOQWSWJIHXQQ2 : PreconnectedSpace (spTCA7UT44Y2JB) :=
   propLogicNA4FZDH3CX7X _ _ _ factCRCF4RK7HBBM Shared00.factZCGSKWEGSZHV (fun _ _ ↦ «conditional_rule.product-connected.forward» (X := (TopologyByExample.ExtendedTopologistsSineCurve)) (Y := (TopologyByExample.RigidRealPower)))
-private theorem factPINIII3M3OPO : TopologyByExample.ArcConnectedSpace TopologyByExample.ExtendedTopologistsSineCurve := TopologyByExample.ExtendedTopologistsSineCurve.arcConnectedSpace
+private theorem factPINIII3M3OPO : TopologyByExample.InjectivelyPathConnectedSpace TopologyByExample.ExtendedTopologistsSineCurve := TopologyByExample.ExtendedTopologistsSineCurve.injectivelyPathConnectedSpace
 private theorem factTUKVVLNDXHDT : TopologyByExample.PathPreconnectedSpace TopologyByExample.ExtendedTopologistsSineCurve :=
   propLogic2ONNXVYZFURY _ _ factPINIII3M3OPO (fun _ ↦ «conditional_rule.arc-connected-implies-path-connected» (X := (TopologyByExample.ExtendedTopologistsSineCurve)))
 private theorem factMIXJVRTFYS6M : TopologyByExample.PathPreconnectedSpace (spTCA7UT44Y2JB) :=
@@ -516,7 +516,7 @@ private theorem factKD2LQPBSZLV4 : ¬(TopologyByExample.BiconnectedSpace Topolog
 private theorem factC5QQSQC4VY3A : ¬(TopologyByExample.HasCountableDispersionSet TopologyByExample.HyperbolicRegion) := TopologyByExample.PolishSpaces.hyperbolicRegion_not_hasCountableDispersionSet
 private theorem factUGHDACOHO5KB : ¬(TopologyByExample.HasDispersionPoint TopologyByExample.HyperbolicRegion) :=
   propLogicBTI3WTX5LYSO _ _ factC5QQSQC4VY3A (fun _ ↦ «conditional_rule.dispersion-point-implies-countable-dispersion-set» (X := (TopologyByExample.HyperbolicRegion)))
-private theorem factUHDMTUTYMSHW : TopologyByExample.LocallyArcConnectedSpace TopologyByExample.HyperbolicRegion := inferInstance
+private theorem factUHDMTUTYMSHW : TopologyByExample.LocallyInjectivelyPathConnectedSpace TopologyByExample.HyperbolicRegion := inferInstance
 private theorem factG2K34QZMGRRK : LocallyPathConnectedSpace TopologyByExample.HyperbolicRegion :=
   propLogic2ONNXVYZFURY _ _ factUHDMTUTYMSHW (fun _ ↦ «conditional_rule.locally-arc-connected-implies-locally-path-connected» (X := (TopologyByExample.HyperbolicRegion)))
 private theorem factVJWABB3U3RJC : ¬(TopologyByExample.CountableDenseHomogeneousSpace TopologyByExample.HyperbolicRegion) := TopologyByExample.PolishSpaces.hyperbolicRegion_not_countableDenseHomogeneous
@@ -1106,7 +1106,7 @@ private theorem fact7KR5ETIWFP2Z : TopologyByExample.BiconnectedSpace Empty :=
   propLogicOVQ5B3QYRHE2 _ _ factZXPK3ODLJRV2 (fun _ ↦ «conditional_rule.subsingleton-implies-biconnected» (X := (Empty)))
 private theorem fact446MT3KNFPDZ : PreconnectedSpace Empty :=
   propLogic2ONNXVYZFURY _ _ fact7KR5ETIWFP2Z (fun _ ↦ «conditional_rule.biconnected-implies-connected» (X := (Empty)))
-private theorem fact2345AONK7LLR : TopologyByExample.ArcConnectedSpace Empty :=
+private theorem fact2345AONK7LLR : TopologyByExample.InjectivelyPathConnectedSpace Empty :=
   propLogicOVQ5B3QYRHE2 _ _ factZXPK3ODLJRV2 (fun _ ↦ «conditional_rule.subsingleton-implies-arc-connected» (X := (Empty)))
 private theorem factIPJOOULR7C7X : TopologyByExample.PathPreconnectedSpace Empty :=
   propLogic2ONNXVYZFURY _ _ fact2345AONK7LLR (fun _ ↦ «conditional_rule.arc-connected-implies-path-connected» (X := (Empty)))

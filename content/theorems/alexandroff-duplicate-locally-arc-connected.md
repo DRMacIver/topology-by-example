@@ -5,7 +5,7 @@ operator: alexandroff-duplicate
 clauses:
   - [~result.locally-arc-connected, arg1.locally-arc-connected]
 status: lean
-lean: TopologyByExample.AlexandroffDuplicate.locallyArcConnectedSpace_of_duplicate
+lean: TopologyByExample.AlexandroffDuplicate.locallyInjectivelyPathConnectedSpace_of_duplicate
 ---
 ## Statement
 

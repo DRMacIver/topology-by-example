@@ -897,7 +897,8 @@ private theorem isMetricContinuum_X : IsMetricContinuum X := by
       norm_num [ClosedTopologistsSineCurve.origin, ClosedTopologistsSineCurve.one] at this⟩
   exact ⟨⟨hnt, inferInstance, inferInstance, inferInstance⟩, inferInstance⟩
 
-private theorem not_arcConnectedSpace_univ_X : ¬ ArcConnectedSpace ↥(univ : Set X) := by
+private theorem not_injectivelyPathConnectedSpace_univ_X : ¬ InjectivelyPathConnectedSpace ↥(univ :
+    Set X) := by
   intro h
   have hne : (⟨ClosedTopologistsSineCurve.origin, mem_univ _⟩ : ↥(univ : Set X)) ≠
       ⟨ClosedTopologistsSineCurve.one, mem_univ _⟩ := fun heq ↦ by
@@ -923,7 +924,7 @@ theorem not_tymchatynConnectedLocalSeparatingPointsArcwiseConnected :
     have hL : ConnectedSpace ↥{p : ↥C | IsLocalSeparatingPoint p} :=
       e.symm.surjective.connectedSpace e.symm.continuous
     exact isConnected_iff_connectedSpace.2 hL) univ isConnected_univ
-  exact not_arcConnectedSpace_univ_X harc
+  exact not_injectivelyPathConnectedSpace_univ_X inferInstance
 
 /-- Resolution of `TBE-OP-4446` (Pyrih 2000): the closed topologist's sine curve refutes
 Tymchatyn's Problem 67. -/
@@ -934,6 +935,6 @@ theorem not_tymchatynLocalSeparatingPointsNotCountableClosedUnion :
     have : CompactSpace ↥C := isCompact_iff_compactSpace.1 hCcpt
     obtain ⟨r, s, hrs, ⟨e⟩⟩ := exists_homeo_Ioo_localSeparatingPoints C hCcpt hCconn hCnt
     exact not_countable_closed_union_of_homeo_Ioo hrs e F hF hdisj hcov) univ isConnected_univ
-  exact not_arcConnectedSpace_univ_X harc
+  exact not_injectivelyPathConnectedSpace_univ_X inferInstance
 
 end TopologyByExample.OpenProblems.Solutions.PyrihSineCurveLocalSeparating

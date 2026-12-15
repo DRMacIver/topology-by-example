@@ -36,8 +36,9 @@ open TopologyByExample TopologyByExample.OpenProblems TopologyByExample.OpenProb
 /-- TBE-OP-5223 holds: `Gao.Space × Helly.Space` witnesses the row. -/
 theorem proved :
     OtherPropertiesRowMUA9x094ConnectedAndLocallyConnectedAndNotLocallyPathCoH791BBF := by
-  have : ArcConnectedSpace Helly.Space := Helly.arcConnectedSpace
-  have : LocallyArcConnectedSpace Helly.Space := Helly.locallyArcConnectedSpace
+  have : InjectivelyPathConnectedSpace Helly.Space := Helly.injectivelyPathConnectedSpace
+  have : LocallyInjectivelyPathConnectedSpace Helly.Space
+      := Helly.locallyInjectivelyPathConnectedSpace
   have : LocallyConnectedSpace Gao.Space :=
     locallyConnectedSpace_iff_connected_subsets.2 fun x s hs ↦ by
       obtain ⟨U, hUs, hUo, hxU⟩ := mem_nhds_iff.1 hs

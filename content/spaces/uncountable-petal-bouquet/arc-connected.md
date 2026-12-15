@@ -1,7 +1,7 @@
 ---
 value: true
 status: lean
-lean: TopologyByExample.UncountablePetalBouquet.arcConnectedSpace
+lean: TopologyByExample.UncountablePetalBouquet.injectivelyPathConnectedSpace
 ---
 ## Proof
 

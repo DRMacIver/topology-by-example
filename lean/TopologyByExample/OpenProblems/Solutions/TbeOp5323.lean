@@ -44,17 +44,17 @@ open TopologyByExample TopologyByExample.OpenProblems TopologyByExample.OpenProb
 the continuum cube realises the row. -/
 theorem proved :
     OtherPropertiesRowMUA9x209T0AndNormalAndNotCompletelyNormalAndNotConnecteH25B84B := by
-  have := CountableBouquet.locallyArcConnectedSpace
+  have := CountableBouquet.locallyInjectivelyPathConnectedSpace
   have := CountableBouquet.not_firstCountableTopology
   have : ¬WeaklyLocallyCompactSpace CountableBouquet := fun _ ↦
     CountableBouquet.not_firstCountableTopology
       firstCountableTopology_of_weaklyLocallyCompactSpace_of_perfectlyNormalSpace
-  have := CompactUncountableStar.locallyArcConnectedSpace
+  have := CompactUncountableStar.locallyInjectivelyPathConnectedSpace
   have := CompactUncountableStar.completelyNormalSpace
   have := CompactHausdorff.compactUncountableStar_not_firstCountable
   have : ¬TopologicalSpace.SeparableSpace CompactUncountableStar := fun _ ↦
     CompactHausdorff.compactUncountableStar_not_ccc countableChainCondition_of_separableSpace
-  have := ContinuumCube.locallyArcConnectedSpace
+  have := ContinuumCube.locallyInjectivelyPathConnectedSpace
   have := ContinuumCube.not_completelyNormalSpace
   have := ContinuumCube.separableSpace
   refine ⟨CountableBouquet ⊕ (CompactUncountableStar ⊕ ContinuumCube), inferInstance, ?_⟩

@@ -4,7 +4,7 @@ kind: implication
 hypotheses: [locally-arc-connected, scattered]
 conclusion: discrete
 status: lean
-lean: TopologyByExample.discreteTopology_of_locallyArcConnectedSpace_of_scatteredSpace
+lean: TopologyByExample.discreteTopology_of_locallyInjectivelyPathConnectedSpace_of_scatteredSpace
 ---
 ## Statement
 

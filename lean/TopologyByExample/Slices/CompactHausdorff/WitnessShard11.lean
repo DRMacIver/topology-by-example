@@ -726,7 +726,7 @@ private theorem factNSLQLGZK7ROO : TopologyByExample.HereditarilySeparableSpace 
   propLogicOVQ5B3QYRHE2 _ _ factMKMWRJW6O4OG (fun _ ↦ «conditional_rule.second-countable-implies-hereditarily-separable» (X := (unitInterval)))
 private theorem factVTII3SO6LRIO : TopologyByExample.HereditarilySeparableSpace (spROBJVJRRFLPH) :=
   propLogicY4TS5ZRCONYK _ _ factNSLQLGZK7ROO factNSLQLGZK7ROO («conditional_rule.sum-hereditarily-separable» (X := (unitInterval)) (Y := (unitInterval)))
-private theorem factDNN4XBDOGLKJ : TopologyByExample.LocallyArcConnectedSpace unitInterval := TopologyByExample.locallyArcConnectedSpace_unitInterval
+private theorem factDNN4XBDOGLKJ : TopologyByExample.LocallyInjectivelyPathConnectedSpace unitInterval := TopologyByExample.locallyInjectivelyPathConnectedSpace_unitInterval
 private theorem fact2ITWKRYHGREN : ¬(DiscreteTopology unitInterval) :=
   propLogicBTI3WTX5LYSO _ _ factUN2MJVDYFL6M (fun _ ↦ «conditional_rule.discrete-implies-countable-dense-homogeneous» (X := (unitInterval)))
 private theorem factLZJEORGIEESC : ¬(TopologyByExample.ScatteredSpace unitInterval) :=
@@ -973,12 +973,12 @@ private theorem factNMGHZNL5JFJB : SeqCompactSpace TopologyByExample.CompactSupe
 private theorem factUZKEMMWXGLD7 : SeqCompactSpace (spRBNNZHQMBTGP) :=
   propLogicO7CHVQ2DCDCU _ _ _ _ _ factBI3ZXBUNPWKE Shared01.factRQXBCIJ7576Y factNMGHZNL5JFJB Shared01.factVZAZKBSYJXWU («conditional_rule.wedge-sequentially-compact» (X := (TopologyByExample.CompactSupercontinuumStar.Space)) (Y := (TopologyByExample.LexicographicSquare)))
 private theorem factGS5LLJKJLRTH : PreconnectedSpace TopologyByExample.CompactSupercontinuumStar.Space := TopologyByExample.CompactSupercontinuumStar.preconnectedSpace
-private theorem factDJVSQMCECWSP : TopologyByExample.LocallyArcConnectedSpace TopologyByExample.CompactSupercontinuumStar.Space := TopologyByExample.MediumCluster5MainClosures.CompactSupercontinuumStarClosures.locallyArcConnectedSpace
+private theorem factDJVSQMCECWSP : TopologyByExample.LocallyInjectivelyPathConnectedSpace TopologyByExample.CompactSupercontinuumStar.Space := TopologyByExample.MediumCluster5MainClosures.CompactSupercontinuumStarClosures.locallyInjectivelyPathConnectedSpace
 private theorem factGI7CC2Z6X7VP : LocallyPathConnectedSpace TopologyByExample.CompactSupercontinuumStar.Space :=
   propLogic2ONNXVYZFURY _ _ factDJVSQMCECWSP (fun _ ↦ «conditional_rule.locally-arc-connected-implies-locally-path-connected» (X := (TopologyByExample.CompactSupercontinuumStar.Space)))
 private theorem factZ62XLZ5BTEUM : TopologyByExample.PathPreconnectedSpace TopologyByExample.CompactSupercontinuumStar.Space :=
   propLogicVXPYTCAQVOBL _ _ _ factGS5LLJKJLRTH factGI7CC2Z6X7VP (fun _ _ ↦ «conditional_rule.connected-locally-path-connected-implies-path-connected» (X := (TopologyByExample.CompactSupercontinuumStar.Space)))
-private theorem fact6IAVVMMF6RI6 : TopologyByExample.ArcConnectedSpace TopologyByExample.CompactSupercontinuumStar.Space :=
+private theorem fact6IAVVMMF6RI6 : TopologyByExample.InjectivelyPathConnectedSpace TopologyByExample.CompactSupercontinuumStar.Space :=
   propLogicZ5QG5UVBVFQI _ _ _ factG5LSWRJ6WG7V factZ62XLZ5BTEUM (fun _ _ ↦ «conditional_rule.hausdorff-path-connected-implies-arc-connected» (X := (TopologyByExample.CompactSupercontinuumStar.Space)))
 private theorem fact6KPMFCWQW45F : ¬(TopologyByExample.HasDispersionPoint TopologyByExample.CompactSupercontinuumStar.Space) :=
   propLogicBTI3WTX5LYSO _ _ factCZWNRMI7H5NC (fun _ ↦ «conditional_rule.dispersion-point-implies-countable-dispersion-set» (X := (TopologyByExample.CompactSupercontinuumStar.Space)))

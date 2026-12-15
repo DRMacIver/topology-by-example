@@ -60,9 +60,10 @@ theorem completelyNormalSpace : CompletelyNormalSpace RayExtensionBernsteinCone 
   exact inferInstance
 
 /-- `RayExtensionBernsteinCone` is arc connected. -/
-theorem arcConnectedSpace : ArcConnectedSpace RayExtensionBernsteinCone := by
-  let _ : ArcConnectedSpace (UniformCone BernsteinPlane.carrier) :=
-    UniformCone.arcConnectedSpace_any
+theorem injectivelyPathConnectedSpace : InjectivelyPathConnectedSpace RayExtensionBernsteinCone
+    := by
+  let _ : InjectivelyPathConnectedSpace (UniformCone BernsteinPlane.carrier) :=
+    UniformCone.injectivelyPathConnectedSpace_any
   exact inferInstance
 
 /-- `RayExtensionBernsteinCone` is locally connected. -/

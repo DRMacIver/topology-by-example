@@ -49,7 +49,7 @@ theorem proved :
   have := Butterfly.hereditarilyLindelofSpace
   have : PerfectlyNormalSpace Butterfly :=
     perfectlyNormalSpace_of_regularSpace_of_hereditarilyLindelofSpace
-  have := Butterfly.locallyArcConnectedSpace
+  have := Butterfly.locallyInjectivelyPathConnectedSpace
   have := Butterfly.separableSpace
   have := Butterfly.not_secondCountableTopology
   have := BernsteinPlane.locallyConnectedSpace

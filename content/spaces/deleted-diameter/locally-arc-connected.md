@@ -1,7 +1,7 @@
 ---
 value: true
 status: lean
-lean: TopologyByExample.DeletedDiameter.locallyArcConnectedSpace
+lean: TopologyByExample.DeletedDiameter.locallyInjectivelyPathConnectedSpace
 ---
 We show that every basic open neighbourhood $B_r(p)$ is arc connected. Every point
 $q \in B_r(p) \setminus \{p\}$ has second coordinate $q_2 \ne p_2$, so the straight-line segment

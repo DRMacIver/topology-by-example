@@ -1,7 +1,7 @@
 ---
 value: true
 status: lean
-lean: TopologyByExample.HewittStarIndiscreteLoop.arcConnectedSpace
+lean: TopologyByExample.HewittStarIndiscreteLoop.injectivelyPathConnectedSpace
 ---
 Let $x, y \in X$ be distinct. We construct an injective continuous path in $X$ from $x$ to $y$.
 

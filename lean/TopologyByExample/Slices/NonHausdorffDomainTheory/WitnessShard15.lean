@@ -2244,7 +2244,7 @@ private theorem conditionOP4FUN3DOIKL : Nonempty (spOY5S2HNTWTDD) := by
 private theorem fact6W25MJK4DA77 : ¬(TopologyByExample.TotallyPathDisconnectedSpace (TopologyByExample.OpenExtension (spOY5S2HNTWTDD))) :=
   have _h1871 : Nonempty (spOY5S2HNTWTDD) := conditionOP4FUN3DOIKL
   propLogicR6E4PL2BOPDS _ («conditional_rule.open-extension-not-totally-path-disconnected» (X := (spOY5S2HNTWTDD)))
-private theorem factNQQ66NK7OUVF : ¬(TopologyByExample.ArcConnectedSpace (spYMBEUQGPIYJN)) :=
+private theorem factNQQ66NK7OUVF : ¬(TopologyByExample.InjectivelyPathConnectedSpace (spYMBEUQGPIYJN)) :=
   propLogicFMFBO3QBI4TO _ _ fact6W25MJK4DA77 («conditional_rule.closed-extension-nonconstant-path-not-arc-connected» (X := (TopologyByExample.OpenExtension (spOY5S2HNTWTDD))))
 private theorem fact3JFNZSULHJH6 : ¬(T2Space (spYMBEUQGPIYJN)) :=
   propLogic4Y7JZ2XRXGXJ _ _ _ factV7N7TTASYUEH factNQQ66NK7OUVF (fun _ _ ↦ «conditional_rule.hausdorff-path-connected-implies-arc-connected» (X := (spYMBEUQGPIYJN)))
@@ -3041,7 +3041,7 @@ private theorem factCYKNWRIHBOE5 : TopologyByExample.PathPreconnectedSpace (spAJ
 private theorem fact5QE4GH3FWWWZ : ¬(TopologyByExample.TotallyPathDisconnectedSpace (TopologyByExample.OpenExtension (sp6JK4HGFHLZU7))) :=
   have _h2640 : Nonempty (sp6JK4HGFHLZU7) := condition27DA7RZXT3MK
   propLogicR6E4PL2BOPDS _ («conditional_rule.open-extension-not-totally-path-disconnected» (X := (sp6JK4HGFHLZU7)))
-private theorem fact3A7WNL5QJLEW : ¬(TopologyByExample.ArcConnectedSpace (spAJBABZ44556A)) :=
+private theorem fact3A7WNL5QJLEW : ¬(TopologyByExample.InjectivelyPathConnectedSpace (spAJBABZ44556A)) :=
   propLogicFMFBO3QBI4TO _ _ fact5QE4GH3FWWWZ («conditional_rule.closed-extension-nonconstant-path-not-arc-connected» (X := (TopologyByExample.OpenExtension (sp6JK4HGFHLZU7))))
 private theorem factEYWXUBWKRMK3 : ¬(T2Space (spAJBABZ44556A)) :=
   propLogic4Y7JZ2XRXGXJ _ _ _ factCYKNWRIHBOE5 fact3A7WNL5QJLEW (fun _ _ ↦ «conditional_rule.hausdorff-path-connected-implies-arc-connected» (X := (spAJBABZ44556A)))

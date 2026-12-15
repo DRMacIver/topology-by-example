@@ -109,7 +109,7 @@ private instance [TotallyDisconnectedSpace B] : HasDispersionPoint (X B Unit) wh
 
 private theorem generic_arcs {Y : Type} [TopologicalSpace Y] (f : ℝ → Y)
     (hi : Function.Injective f) (hg : ∀ U : Set Y, IsOpen U → U.Nonempty → ∀ r, f r ∈ U) :
-    ArcConnectedSpace Y where
+    InjectivelyPathConnectedSpace Y where
   exists_injective_path x y hxy := by
     classical
     have bound (z : Y) : ∃ b : ℝ, ∀ t > b, f t ≠ z := by
@@ -141,10 +141,10 @@ private theorem generic_arcs {Y : Type} [TopologicalSpace Y] (f : ℝ → Y)
     split at e <;> split at e
     all_goals grind only
 
-private instance : ArcConnectedSpace (X B ℝ) :=
+private instance : InjectivelyPathConnectedSpace (X B ℝ) :=
   generic_arcs generic (fun _ _ e ↦ generic.inj e) (fun _ ho ↦ ho.2)
 
-private instance : LocallyArcConnectedSpace (X B ℝ) where
+private instance : LocallyInjectivelyPathConnectedSpace (X B ℝ) where
   exists_open x U ho hx := by
     let f (r : ℝ) : U := ⟨generic r, ho.2 ⟨x, hx⟩ r⟩
     refine ⟨U, ho, hx, Subset.rfl, generic_arcs f ?_ ?_⟩

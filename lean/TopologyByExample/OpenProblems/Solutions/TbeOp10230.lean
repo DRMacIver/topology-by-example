@@ -31,7 +31,10 @@ open TopologyByExample.RealLineIsolatedPointAtZero
 theorem curated100Frontier10230 :
     TopologyByExample.OpenProblems.FrontierMined.Curated100Frontier10230 :=
   haveI := RealLineIsolatedPointAtZero.contractibleSpace
-  ⟨Space, inferInstance, inferInstance, not_arcConnectedSpace, not_pseudocompactSpace⟩
+  ⟨Space, inferInstance, inferInstance,
+    fun h ↦ not_injectivelyPathConnectedSpace
+      (@ArcConnectedSpace.injectivelyPathConnectedSpace _ _ h),
+    not_pseudocompactSpace⟩
 
 
 end TopologyByExample.OpenProblems.Solutions.TbeOp10230

@@ -1746,7 +1746,7 @@ example : Nontrivial TopologyByExample.IncidenceCycles.Space :=
 -- irrational-coordinate-plane
 noncomputable example : TopologicalSpace TopologyByExample.IrrationalCoordinatePlane := inferInstance
 -- irrational-coordinate-plane: arc-connected = true
-example : TopologyByExample.ArcConnectedSpace TopologyByExample.IrrationalCoordinatePlane :=
+example : TopologyByExample.InjectivelyPathConnectedSpace TopologyByExample.IrrationalCoordinatePlane :=
     inferInstance
 -- irrational-coordinate-plane: cardinality-c = true
 example : Cardinal.mk TopologyByExample.IrrationalCoordinatePlane = Cardinal.continuum :=
@@ -1770,7 +1770,7 @@ example : ¬(TopologyByExample.FixedPointProperty TopologyByExample.IrrationalCo
 example : ¬(TopologyByExample.HasCountableDispersionSet TopologyByExample.IrrationalCoordinatePlane) :=
     TopologyByExample.PolishSpaces.irrationalCoordinatePlane_not_hasCountableDispersionSet
 -- irrational-coordinate-plane: locally-arc-connected = true
-example : TopologyByExample.LocallyArcConnectedSpace TopologyByExample.IrrationalCoordinatePlane :=
+example : TopologyByExample.LocallyInjectivelyPathConnectedSpace TopologyByExample.IrrationalCoordinatePlane :=
     inferInstance
 -- irrational-coordinate-plane: nowhere-locally-compact = true
 example : TopologyByExample.NowhereLocallyCompactSpace TopologyByExample.IrrationalCoordinatePlane :=
@@ -2282,8 +2282,8 @@ example : Nontrivial TopologyByExample.NonHomogeneousUniformUltrafilterOmegaOne 
 -- omega-one-tail-rationals-indiscrete
 noncomputable example : TopologicalSpace TopologyByExample.OmegaOneTailRationalsIndiscrete := inferInstance
 -- omega-one-tail-rationals-indiscrete: arc-connected = false
-example : ¬(TopologyByExample.ArcConnectedSpace TopologyByExample.OmegaOneTailRationalsIndiscrete) :=
-    TopologyByExample.OmegaOneTailRationalsIndiscrete.not_arcConnectedSpace
+example : ¬(TopologyByExample.InjectivelyPathConnectedSpace TopologyByExample.OmegaOneTailRationalsIndiscrete) :=
+    TopologyByExample.OmegaOneTailRationalsIndiscrete.not_injectivelyPathConnectedSpace
 -- omega-one-tail-rationals-indiscrete: biconnected = false
 example : ¬(TopologyByExample.BiconnectedSpace TopologyByExample.OmegaOneTailRationalsIndiscrete) :=
     TopologyByExample.OmegaOneTailRationalsIndiscrete.not_biconnectedSpace
@@ -2410,8 +2410,8 @@ example : ¬(TopologyByExample.HasCountableDispersionSet TopologyByExample.Power
 example : PreirreducibleSpace TopologyByExample.PowerNatScottSpace :=
     TopologyByExample.PowerNatScottSpace.preirreducibleSpace
 -- power-nat-scott: locally-arc-connected = true
-example : TopologyByExample.LocallyArcConnectedSpace TopologyByExample.PowerNatScottSpace :=
-    TopologyByExample.powerNatScottSpace_locallyArcConnectedSpace
+example : TopologyByExample.LocallyInjectivelyPathConnectedSpace TopologyByExample.PowerNatScottSpace :=
+    TopologyByExample.powerNatScottSpace_locallyInjectivelyPathConnectedSpace
 -- power-nat-scott: noetherian = false
 example : ¬(TopologicalSpace.NoetherianSpace TopologyByExample.PowerNatScottSpace) :=
     TopologyByExample.PowerNatScottSpace.not_noetherianSpace

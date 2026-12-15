@@ -1,7 +1,7 @@
 ---
 value: false
 status: lean
-lean: TopologyByExample.CircleDoubledSequence.not_locallyArcConnectedSpace
+lean: TopologyByExample.CircleDoubledSequence.not_locallyInjectivelyPathConnectedSpace
 ---
 ## Proof
 

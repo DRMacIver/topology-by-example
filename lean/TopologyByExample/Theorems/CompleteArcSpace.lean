@@ -33,8 +33,8 @@ lie in `W`.
   `TopologyByExample.CompleteArcSpace.pathConnectedSpace`,
   `TopologyByExample.CompleteArcSpace.connectedSpace`,
   `TopologyByExample.CompleteArcSpace.locallyPathConnectedSpace`,
-  `TopologyByExample.CompleteArcSpace.arcConnectedSpace`,
-  `TopologyByExample.CompleteArcSpace.locallyArcConnectedSpace`: connectedness and local
+  `TopologyByExample.CompleteArcSpace.injectivelyPathConnectedSpace`,
+  `TopologyByExample.CompleteArcSpace.locallyInjectivelyPathConnectedSpace`: connectedness and local
   connectedness properties of `CompleteArcSpace X`.
 * `TopologyByExample.CompleteArcSpace.not_countablyMetacompactSpace_of_not`,
   `TopologyByExample.CompleteArcSpace.not_completelyNormalSpace_of_not`,
@@ -781,8 +781,9 @@ instance pathConnectedSpace [Nonempty X] : PathConnectedSpace (CompleteArcSpace 
 instance connectedSpace [Nonempty X] : ConnectedSpace (CompleteArcSpace X) := inferInstance
 
 /-- `CompleteArcSpace X` is arc connected whenever `X` is Hausdorff. -/
-instance arcConnectedSpace [T2Space X] : ArcConnectedSpace (CompleteArcSpace X) :=
-  arcConnectedSpace_of_t2_pathPreconnected
+instance injectivelyPathConnectedSpace [T2Space X] : InjectivelyPathConnectedSpace
+    (CompleteArcSpace X) :=
+  injectivelyPathConnectedSpace_of_t2_pathPreconnected
 
 /-- `CompleteArcSpace X` is locally path connected. -/
 instance locallyPathConnectedSpace : LocallyPathConnectedSpace (CompleteArcSpace X) := by
@@ -882,8 +883,9 @@ instance locallyPathConnectedSpace : LocallyPathConnectedSpace (CompleteArcSpace
 instance locallyConnectedSpace : LocallyConnectedSpace (CompleteArcSpace X) := inferInstance
 
 /-- `CompleteArcSpace X` is locally arc connected whenever `X` is Hausdorff. -/
-instance locallyArcConnectedSpace [T2Space X] : LocallyArcConnectedSpace (CompleteArcSpace X) :=
-  locallyArcConnectedSpace_of_t2_locallyPathConnected
+instance locallyInjectivelyPathConnectedSpace [T2Space X] : LocallyInjectivelyPathConnectedSpace
+    (CompleteArcSpace X) :=
+  locallyInjectivelyPathConnectedSpace_of_t2_locallyPathConnected
 
 /-! ### Closed-hereditary negative transfers -/
 

@@ -229,18 +229,18 @@ private theorem no_linearlyOrderable : ¬(∃ o : LinearOrder X, @OrderTopology 
   apply no_firstCountable
   exact firstCountableTopology_of_linearlyOrderable_of_ccc h has_countableChainCondition
 
-private theorem no_locallyArcConnected : ¬(LocallyArcConnectedSpace X) := by
+private theorem no_locallyInjectivelyPathConnected : ¬(LocallyInjectivelyPathConnectedSpace X) := by
   intro h
   have := h
   apply not_discrete
-  exact SizeThreeGapResolutions.discreteTopology_of_anticompact_locallyArcConnected
+  exact SizeThreeGapResolutions.discreteTopology_of_anticompact_locallyInjectivelyPathConnected
 
 private theorem no_locallyPathConnected : ¬(LocallyPathConnectedSpace X) := by
   intro h
   have := has_t2
   have := h
-  apply no_locallyArcConnected
-  exact locallyArcConnectedSpace_of_t2_locallyPathConnected
+  apply no_locallyInjectivelyPathConnected
+  exact locallyInjectivelyPathConnectedSpace_of_t2_locallyPathConnected
 
 private theorem has_totallyPathDisconnected : TotallyPathDisconnectedSpace X :=
   SequentiallyDiscreteSpace.totallyPathDisconnectedSpace
@@ -443,18 +443,18 @@ private theorem has_semiregular : SemiregularSpace X := by
   have := has_regular
   exact inferInstance
 
-private theorem no_arcConnected : ¬(ArcConnectedSpace X) := by
+private theorem no_injectivelyPathConnected : ¬(InjectivelyPathConnectedSpace X) := by
   intro h
   have := h
   apply not_discrete
-  exact SizeThreeGapResolutions.discreteTopology_of_anticompact_arcConnected
+  exact SizeThreeGapResolutions.discreteTopology_of_anticompact_injectivelyPathConnected
 
 private theorem no_pathConnected : ¬(PathPreconnectedSpace X) := by
   intro h
   have := has_t2
   have := h
-  apply no_arcConnected
-  exact arcConnectedSpace_of_t2_pathPreconnected
+  apply no_injectivelyPathConnected
+  exact injectivelyPathConnectedSpace_of_t2_pathPreconnected
 
 private theorem no_ultraconnected : ¬(UltraconnectedSpace X) := by
   intro h

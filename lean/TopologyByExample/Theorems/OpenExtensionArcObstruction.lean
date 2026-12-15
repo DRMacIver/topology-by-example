@@ -33,9 +33,10 @@ namespace TopologyByExample
 namespace OpenExtension
 
 /-- The open extension of a totally path-disconnected space is not arc connected. -/
-theorem not_arcConnectedSpace_of_totallyPathDisconnectedSpace {X : Type*} [TopologicalSpace X]
+theorem not_injectivelyPathConnectedSpace_of_totallyPathDisconnectedSpace {X : Type*}
+    [TopologicalSpace X]
     [Nonempty X] [TotallyPathDisconnectedSpace X] :
-    ¬ArcConnectedSpace (OpenExtension X) := by
+    ¬InjectivelyPathConnectedSpace (OpenExtension X) := by
   intro hac
   obtain ⟨x₀⟩ := ‹Nonempty X›
   have hne : (OpenExtension.point : OpenExtension X) ≠ OpenExtension.some x₀ := by

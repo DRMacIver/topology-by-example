@@ -27,7 +27,7 @@ namespace TopologyByExample.OpenProblems.Solutions.TbeOp11003
 /-- TBE-OP-11003: there is a locally arc connected Noetherian space that is not radial. -/
 theorem curated100Frontier11003 :
     TopologyByExample.OpenProblems.FrontierMined.Curated100Frontier11003 :=
-  ⟨MadNoetherian.Space, inferInstance, MadNoetherian.locallyArcConnectedSpace,
+  ⟨MadNoetherian.Space, inferInstance, MadNoetherian.locallyInjectivelyPathConnectedSpace,
     MadNoetherian.noetherianSpace, MadNoetherian.not_radialSpace⟩
 
 end TopologyByExample.OpenProblems.Solutions.TbeOp11003

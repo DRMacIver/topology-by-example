@@ -1,7 +1,7 @@
 ---
 value: true
 status: lean
-lean: TopologyByExample.OpcHewittCondensedComb.arcConnectedSpace
+lean: TopologyByExample.OpcHewittCondensedComb.injectivelyPathConnectedSpace
 ---
 ## Proof
 

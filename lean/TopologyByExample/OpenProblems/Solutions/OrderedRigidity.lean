@@ -141,7 +141,7 @@ theorem op8261 : Curated100Frontier8261 :=
 /-- TBE-OP-8389 — linearly orderable, rigid, not locally arc connected. -/
 theorem op8389 : Curated100Frontier8389 :=
   ⟨X, inferInstance, ordered, inferInstance,
-    CountableClosed.notLocallyArcConnected closed crowded⟩
+    (fun _ ↦ CountableClosed.notLocallyInjectivelyPathConnected closed crowded inferInstance)⟩
 
 /-- TBE-OP-8445 — linearly orderable, rigid, not path connected. -/
 theorem op8445 : Curated100Frontier8445 :=

@@ -946,8 +946,8 @@ example : Nonempty TopologyByExample.Wild.PTube :=
 -- circle-two-origins
 noncomputable example : TopologicalSpace TopologyByExample.CircleTwoOrigins := inferInstance
 -- circle-two-origins: arc-connected = true
-example : TopologyByExample.ArcConnectedSpace TopologyByExample.CircleTwoOrigins :=
-    TopologyByExample.WithOrigins.arcConnectedSpace_circle
+example : TopologyByExample.InjectivelyPathConnectedSpace TopologyByExample.CircleTwoOrigins :=
+    TopologyByExample.WithOrigins.injectivelyPathConnectedSpace_circle
 -- circle-two-origins: baire = true
 example : BaireSpace TopologyByExample.CircleTwoOrigins :=
     TopologyByExample.CircleTwoOrigins.baireSpace
@@ -973,7 +973,7 @@ example : TopologyByExample.CozeroComplementedSpace TopologyByExample.CircleTwoO
 example : TopologyByExample.Develop.Developable TopologyByExample.CircleTwoOrigins :=
     TopologyByExample.Develop.circle
 -- circle-two-origins: embedded-arc-connected = false
-example : ¬(TopologyByExample.EmbeddedArcs.Connected TopologyByExample.CircleTwoOrigins) :=
+example : ¬(TopologyByExample.ArcConnectedSpace TopologyByExample.CircleTwoOrigins) :=
     TopologyByExample.EmbeddedArcs.circle
 -- circle-two-origins: finite-dimensional = true
 example : TopologyByExample.FiniteDimensionalSpace TopologyByExample.CircleTwoOrigins :=
@@ -991,8 +991,8 @@ example : ¬(TopologyByExample.HasCutPoint TopologyByExample.CircleTwoOrigins) :
 example : TopologyByExample.HereditarilyParacompactSpace TopologyByExample.CircleTwoOrigins :=
     TopologyByExample.CoverMore.circle
 -- circle-two-origins: locally-arc-connected = true
-example : TopologyByExample.LocallyArcConnectedSpace TopologyByExample.CircleTwoOrigins :=
-    TopologyByExample.WithOrigins.locallyArcConnectedSpace
+example : TopologyByExample.LocallyInjectivelyPathConnectedSpace TopologyByExample.CircleTwoOrigins :=
+    TopologyByExample.WithOrigins.locallyInjectivelyPathConnectedSpace
 -- circle-two-origins: locally-compact = true
 example : LocallyCompactSpace TopologyByExample.CircleTwoOrigins :=
     TopologyByExample.DomainTheorySeedValues.circleTwoOrigins_locallyCompactSpace
@@ -1244,8 +1244,8 @@ example : TopologyByExample.HereditarilySeparableSpace TopologyByExample.Deleted
 example : TopologyByExample.HomogeneousSpace TopologyByExample.DeletedRadius :=
     TopologyByExample.DeletedDiscPlane.homogeneous
 -- deleted-radius: locally-arc-connected = true
-example : TopologyByExample.LocallyArcConnectedSpace TopologyByExample.DeletedRadius :=
-    TopologyByExample.DeletedRadius.locallyArcConnectedSpace
+example : TopologyByExample.LocallyInjectivelyPathConnectedSpace TopologyByExample.DeletedRadius :=
+    TopologyByExample.DeletedRadius.locallyInjectivelyPathConnectedSpace
 -- deleted-radius: locally-metrizable = false
 example : ¬(TopologyByExample.LocallyMetrizableSpace TopologyByExample.DeletedRadius) :=
     TopologyByExample.LocalMore.radius
@@ -2165,8 +2165,8 @@ example : FirstCountableTopology TopologyByExample.HalfDisc :=
 example : ¬(TopologyByExample.HasCountableDispersionSet TopologyByExample.HalfDisc) :=
     TopologyByExample.Theorems.DispersionSetOnlyMainClosures.halfDisc_not_hasCountableDispersionSet
 -- half-disc: locally-arc-connected = true
-example : TopologyByExample.LocallyArcConnectedSpace TopologyByExample.HalfDisc :=
-    TopologyByExample.HalfDisc.locallyArcConnectedSpace
+example : TopologyByExample.LocallyInjectivelyPathConnectedSpace TopologyByExample.HalfDisc :=
+    TopologyByExample.HalfDisc.locallyInjectivelyPathConnectedSpace
 -- half-disc: locally-metrizable = true
 example : TopologyByExample.LocallyMetrizableSpace TopologyByExample.HalfDisc :=
     TopologyByExample.LocalMore.half_disc
@@ -2236,8 +2236,8 @@ example : ¬(TopologyByExample.HomogeneousSpace TopologyByExample.HawaiianEarrin
 example : ¬(∃ o : LinearOrder TopologyByExample.HawaiianEarring, @OrderTopology TopologyByExample.HawaiianEarring _ o.toPreorder) :=
     TopologyByExample.CompactHausdorff.hawaiianEarring_not_linearlyOrderable
 -- hawaiian-earring: locally-arc-connected = true
-example : TopologyByExample.LocallyArcConnectedSpace TopologyByExample.HawaiianEarring :=
-    TopologyByExample.HawaiianEarring.locallyArcConnectedSpace
+example : TopologyByExample.LocallyInjectivelyPathConnectedSpace TopologyByExample.HawaiianEarring :=
+    TopologyByExample.HawaiianEarring.locallyInjectivelyPathConnectedSpace
 -- hawaiian-earring: metrizable = true
 example : TopologicalSpace.MetrizableSpace TopologyByExample.HawaiianEarring :=
     TopologyByExample.HawaiianEarring.metrizableSpace
@@ -2750,8 +2750,8 @@ noncomputable example : TopologicalSpace TopologyByExample.OmegaOneTwoCopiesAlex
 example : AlexandrovDiscrete TopologyByExample.OmegaOneTwoCopiesAlexSpace :=
     TopologyByExample.OmegaOneTwoCopiesAlexSpace.instAlexandrovDiscrete
 -- omega-one-two-copies-alexandrov: arc-connected = false
-example : ¬(TopologyByExample.ArcConnectedSpace TopologyByExample.OmegaOneTwoCopiesAlexSpace) :=
-    TopologyByExample.omegaOneTwoCopiesAlexSpace_not_arcConnectedSpace
+example : ¬(TopologyByExample.InjectivelyPathConnectedSpace TopologyByExample.OmegaOneTwoCopiesAlexSpace) :=
+    TopologyByExample.omegaOneTwoCopiesAlexSpace_not_injectivelyPathConnectedSpace
 -- omega-one-two-copies-alexandrov: baire = true
 example : BaireSpace TopologyByExample.OmegaOneTwoCopiesAlexSpace :=
     TopologyByExample.OmegaOneTwoCopiesAlexSpace.instBaireSpace
@@ -2786,8 +2786,8 @@ example : ¬(TopologyByExample.HasCountableDispersionSet TopologyByExample.Omega
 example : PreirreducibleSpace TopologyByExample.OmegaOneTwoCopiesAlexSpace :=
     TopologyByExample.OmegaOneTwoCopiesAlexSpace.preirreducibleSpace
 -- omega-one-two-copies-alexandrov: locally-arc-connected = false
-example : ¬(TopologyByExample.LocallyArcConnectedSpace TopologyByExample.OmegaOneTwoCopiesAlexSpace) :=
-    TopologyByExample.omegaOneTwoCopiesAlexSpace_not_locallyArcConnectedSpace
+example : ¬(TopologyByExample.LocallyInjectivelyPathConnectedSpace TopologyByExample.OmegaOneTwoCopiesAlexSpace) :=
+    TopologyByExample.omegaOneTwoCopiesAlexSpace_not_locallyInjectivelyPathConnectedSpace
 -- omega-one-two-copies-alexandrov: noetherian = true
 example : TopologicalSpace.NoetherianSpace TopologyByExample.OmegaOneTwoCopiesAlexSpace :=
     TopologyByExample.OmegaOneTwoCopiesAlexSpace.instNoetherianSpace
@@ -2975,8 +2975,8 @@ noncomputable example : TopologicalSpace (TopologyByExample.ClosedPointWedge ℝ
 -- reverse-nat-extension-bernstein
 noncomputable example : TopologicalSpace TopologyByExample.ReverseNatExtensionBernstein := inferInstance
 -- reverse-nat-extension-bernstein: arc-connected = false
-example : ¬(TopologyByExample.ArcConnectedSpace TopologyByExample.ReverseNatExtensionBernstein) :=
-    TopologyByExample.ReverseNatExtensionBernstein.not_arcConnectedSpace
+example : ¬(TopologyByExample.InjectivelyPathConnectedSpace TopologyByExample.ReverseNatExtensionBernstein) :=
+    TopologyByExample.ReverseNatExtensionBernstein.not_injectivelyPathConnectedSpace
 -- reverse-nat-extension-bernstein: biconnected = false
 example : ¬(TopologyByExample.BiconnectedSpace TopologyByExample.ReverseNatExtensionBernstein) :=
     TopologyByExample.ReverseNatExtensionBernstein.not_biconnectedSpace
@@ -3274,7 +3274,7 @@ example (X : Type u) [LinearOrder X] (h_has_bot : ∃ x : X, IsBot x) [h_no_top 
 example : ¬(AlexandrovDiscrete (Topology.WithUpper TopologyByExample.OmegaOne)) :=
     TopologyByExample.RightOrderSourceRepresentatives.omega_not_alexandrov
 -- right-order-omega-one: arc-connected = false
-example : ¬(TopologyByExample.ArcConnectedSpace (Topology.WithUpper TopologyByExample.OmegaOne)) :=
+example : ¬(TopologyByExample.InjectivelyPathConnectedSpace (Topology.WithUpper TopologyByExample.OmegaOne)) :=
     TopologyByExample.OrdinalRayArcs.right.1
 -- right-order-omega-one: cardinality-aleph-one = true
 example : Cardinal.mk (Topology.WithUpper TopologyByExample.OmegaOne) = Cardinal.aleph 1 :=
@@ -3301,7 +3301,7 @@ example : (¬(Cardinal.continuum.{0} = Cardinal.aleph 1)) → (Cardinal.mk (Topo
 example : TopologyByExample.FixedPointProperty (Topology.WithUpper TopologyByExample.OmegaOne) :=
     TopologyByExample.FixedOrders.ordinal
 -- right-order-omega-one: locally-arc-connected = false
-example : ¬(TopologyByExample.LocallyArcConnectedSpace (Topology.WithUpper TopologyByExample.OmegaOne)) :=
+example : ¬(TopologyByExample.LocallyInjectivelyPathConnectedSpace (Topology.WithUpper TopologyByExample.OmegaOne)) :=
     TopologyByExample.OrdinalRayArcs.right.2
 -- right-order-omega-one: noetherian = true
 example : TopologicalSpace.NoetherianSpace (Topology.WithUpper TopologyByExample.OmegaOne) :=
@@ -3564,7 +3564,7 @@ example (X : Type u) [LinearOrder X] [h_no_bot : NoMinOrder X] [h_no_top : NoMax
     WeaklyLocallyCompactSpace (Topology.WithUpper X) := by
   exact TopologyByExample.RightOrderTopologies.weaklyLocallyCompactSpace
 -- right-order-reals: arc-connected = true
-example : TopologyByExample.ArcConnectedSpace (Topology.WithUpper ℝ) :=
+example : TopologyByExample.InjectivelyPathConnectedSpace (Topology.WithUpper ℝ) :=
     TopologyByExample.RightRayArcs.arc
 -- right-order-reals: bihomogeneous = false
 example : ¬(TopologyByExample.BihomogeneousSpace (Topology.WithUpper ℝ)) :=
@@ -3588,7 +3588,7 @@ example : ¬(TopologyByExample.HasCountableDispersionSet (Topology.WithUpper ℝ
 example : ¬(TopologyByExample.HomeomorphismFixedPointProperty (Topology.WithUpper ℝ)) :=
     TopologyByExample.HomeoGroups.rightOrderReal_not_hfpp
 -- right-order-reals: locally-arc-connected = true
-example : TopologyByExample.LocallyArcConnectedSpace (Topology.WithUpper ℝ) :=
+example : TopologyByExample.LocallyInjectivelyPathConnectedSpace (Topology.WithUpper ℝ) :=
     TopologyByExample.RightRayArcs.local_arc
 -- right-order-reals: strongly-locally-homogeneous = true
 example : TopologyByExample.StronglyLocallyHomogeneousSpace (Topology.WithUpper ℝ) :=
@@ -3847,8 +3847,8 @@ example (X : Type u) [LinearOrder X] (h_has_bot : ∃ x : X, IsBot x) (h_has_top
     WeaklyLocallyCompactSpace (Topology.WithUpper X) := by
   exact TopologyByExample.RightOrderTopologies.weaklyLocallyCompactSpace
 -- right-order-unit-interval: arc-connected = true
-example : TopologyByExample.ArcConnectedSpace (Topology.WithUpper (Icc (0 : ℝ) 1)) :=
-    TopologyByExample.RealRayArcs.arcConnectedSpace (X := Set.Icc (0 : ℝ) 1)
+example : TopologyByExample.InjectivelyPathConnectedSpace (Topology.WithUpper (Icc (0 : ℝ) 1)) :=
+    TopologyByExample.RealRayArcs.injectivelyPathConnectedSpace (X := Set.Icc (0 : ℝ) 1)
 -- right-order-unit-interval: cardinality-c = true
 example : Cardinal.mk (Topology.WithUpper (Icc (0 : ℝ) 1)) = Cardinal.continuum :=
     TopologyByExample.RightOrderSourceRepresentatives.interval_cardinality
@@ -3862,8 +3862,8 @@ example : ¬(TopologyByExample.HasCountableDispersionSet (Topology.WithUpper (Ic
 example : ¬(TopologyByExample.HasIsolatedPoint (Topology.WithUpper (Icc (0 : ℝ) 1))) :=
     TopologyByExample.IsolatedMore.unit
 -- right-order-unit-interval: locally-arc-connected = true
-example : TopologyByExample.LocallyArcConnectedSpace (Topology.WithUpper (Icc (0 : ℝ) 1)) :=
-    TopologyByExample.RealRayArcs.locallyArcConnectedSpace (X := Set.Icc (0 : ℝ) 1)
+example : TopologyByExample.LocallyInjectivelyPathConnectedSpace (Topology.WithUpper (Icc (0 : ℝ) 1)) :=
+    TopologyByExample.RealRayArcs.locallyInjectivelyPathConnectedSpace (X := Set.Icc (0 : ℝ) 1)
 -- right-order-unit-interval: sober = true
 example : TopologyByExample.SoberSpace (Topology.WithUpper (Icc (0 : ℝ) 1)) :=
     TopologyByExample.RightOrderSourceRepresentatives.interval_sober

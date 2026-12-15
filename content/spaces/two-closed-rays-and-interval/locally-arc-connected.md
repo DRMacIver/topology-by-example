@@ -1,7 +1,7 @@
 ---
 value: true
 status: lean
-lean: TopologyByExample.ClosedRealRaySums.locallyArcConnected_space
+lean: TopologyByExample.ClosedRealRaySums.locallyInjectivelyPathConnected_space
 ---
 ## Proof
 

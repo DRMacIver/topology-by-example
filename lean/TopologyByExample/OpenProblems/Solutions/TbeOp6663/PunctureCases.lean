@@ -107,51 +107,70 @@ theorem op9667 : Curated100Frontier9667 :=
 
 /-- TBE-OP-9968 follows from the punctured interval quotient. -/
 theorem op9968 : Curated100Frontier9968 :=
-  ⟨X, inferInstance, arcConnectedSpace, rigidSpace, not_normalSpace⟩
+  ⟨X, inferInstance, (haveI := injectivelyPathConnectedSpace; .of_injectivelyPathConnectedSpace),
+      rigidSpace, not_normalSpace⟩
 
 /-- TBE-OP-10065 follows from the punctured interval quotient. -/
 theorem op10065 : Curated100Frontier10065 :=
-  ⟨X, inferInstance, arcConnectedSpace, rigidSpace, no_para⟩
+  ⟨X, inferInstance, (haveI := injectivelyPathConnectedSpace; .of_injectivelyPathConnectedSpace),
+      rigidSpace, no_para⟩
 
 /-- TBE-OP-10107 follows from the punctured interval quotient. -/
 theorem op10107 : Curated100Frontier10107 :=
-  ⟨X, inferInstance, locallyArcConnectedSpace, rigidSpace, no_para⟩
+  ⟨X, inferInstance, (haveI
+      := locallyInjectivelyPathConnectedSpace; .of_locallyInjectivelyPathConnectedSpace),
+      rigidSpace, no_para⟩
 
 /-- TBE-OP-10197 follows from the punctured interval quotient. -/
 theorem op10197 : Curated100Frontier10197 :=
-  ⟨X, inferInstance, arcConnectedSpace, rigidSpace, not_countablyMetacompactSpace⟩
+  ⟨X, inferInstance, (haveI := injectivelyPathConnectedSpace; .of_injectivelyPathConnectedSpace),
+      rigidSpace, not_countablyMetacompactSpace⟩
 
 /-- TBE-OP-10198 follows from the punctured interval quotient. -/
 theorem op10198 : Curated100Frontier10198 :=
-  ⟨X, inferInstance, arcConnectedSpace, rigidSpace, no_fully⟩
+  ⟨X, inferInstance, (haveI := injectivelyPathConnectedSpace; .of_injectivelyPathConnectedSpace),
+      rigidSpace, no_fully⟩
 
 /-- TBE-OP-10253 follows from the punctured interval quotient. -/
 theorem op10253 : Curated100Frontier10253 :=
-  ⟨X, inferInstance, locallyArcConnectedSpace, rigidSpace, not_countablyMetacompactSpace⟩
+  ⟨X, inferInstance, (haveI
+      := locallyInjectivelyPathConnectedSpace; .of_locallyInjectivelyPathConnectedSpace),
+      rigidSpace,
+      not_countablyMetacompactSpace⟩
 
 /-- TBE-OP-10257 follows from the punctured interval quotient. -/
 theorem op10257 : Curated100Frontier10257 :=
-  ⟨X, inferInstance, locallyArcConnectedSpace, rigidSpace, no_fully⟩
+  ⟨X, inferInstance, (haveI
+      := locallyInjectivelyPathConnectedSpace; .of_locallyInjectivelyPathConnectedSpace),
+      rigidSpace, no_fully⟩
 
 /-- TBE-OP-10284 follows from the punctured interval quotient. -/
 theorem op10284 : Curated100Frontier10284 :=
-  ⟨X, inferInstance, arcConnectedSpace, rigidSpace, no_countablyPara⟩
+  ⟨X, inferInstance, (haveI := injectivelyPathConnectedSpace; .of_injectivelyPathConnectedSpace),
+      rigidSpace, no_countablyPara⟩
 
 /-- TBE-OP-10285 follows from the punctured interval quotient. -/
 theorem op10285 : Curated100Frontier10285 :=
-  ⟨X, inferInstance, arcConnectedSpace, rigidSpace, no_meta⟩
+  ⟨X, inferInstance, (haveI := injectivelyPathConnectedSpace; .of_injectivelyPathConnectedSpace),
+      rigidSpace, no_meta⟩
 
 /-- TBE-OP-10339 follows from the punctured interval quotient. -/
 theorem op10339 : Curated100Frontier10339 :=
-  ⟨X, inferInstance, locallyArcConnectedSpace, rigidSpace, no_meta⟩
+  ⟨X, inferInstance, (haveI
+      := locallyInjectivelyPathConnectedSpace; .of_locallyInjectivelyPathConnectedSpace),
+      rigidSpace, no_meta⟩
 
 /-- TBE-OP-10385 follows from the punctured interval quotient. -/
 theorem op10385 : Curated100Frontier10385 :=
-  ⟨X, inferInstance, locallyArcConnectedSpace, rigidSpace, no_countablyPara⟩
+  ⟨X, inferInstance, (haveI
+      := locallyInjectivelyPathConnectedSpace; .of_locallyInjectivelyPathConnectedSpace),
+      rigidSpace, no_countablyPara⟩
 
 /-- TBE-OP-10762 follows from the punctured interval quotient. -/
 theorem op10762 : Curated100Frontier10762 :=
-  ⟨X, inferInstance, locallyArcConnectedSpace, rigidSpace, not_normalSpace⟩
+  ⟨X, inferInstance, (haveI
+      := locallyInjectivelyPathConnectedSpace; .of_locallyInjectivelyPathConnectedSpace),
+      rigidSpace, not_normalSpace⟩
 
 /-- TBE-OP-10763 follows from the punctured interval quotient. -/
 theorem op10763 : Curated100Frontier10763 :=

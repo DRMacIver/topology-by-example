@@ -33,6 +33,8 @@ namespace TopologyByExample.OpenProblems.Solutions.TbeOp6683
 
 open FrontierMined
 
+/-! ### Injective paths in KC spaces -/
+
 /-! ### Compact neighbourhoods -/
 
 /-- TBE-OP-6683. A locally relatively compact space with KC square is regular. -/
@@ -116,62 +118,70 @@ theorem op8690 : ¬ Curated100Frontier8690 := by
 /-- TBE-OP-8881. Path connectedness and uniqueness of sequential limits give arc connectedness. -/
 theorem op8881 : ¬ Curated100Frontier8881 := by
   rintro ⟨X, t, hP, hUS, hn⟩
-  exact hn arcConnectedSpace_of_uniqueSequentialLimitsSpace
+  exact hn injectivelyPathConnectedSpace_of_uniqueSequentialLimitsSpace
 
 /-- TBE-OP-8953. A path-connected KC space is arc connected. -/
 theorem op8953 : ¬ Curated100Frontier8953 := by
   rintro ⟨X, t, hKC, hP, hn⟩
-  exact hn arcConnectedSpace_of_uniqueSequentialLimitsSpace
+  exact hn (.of_kcSpace
+    injectivelyPathConnectedSpace_of_uniqueSequentialLimitsSpace)
 
 /-- TBE-OP-8978. A contractible space with KC square is arc connected. -/
 theorem op8978 : ¬ Curated100Frontier8978 := by
   rintro ⟨X, t, hC, hKC, hn⟩
-  exact hn arcConnectedSpace_of_uniqueSequentialLimitsSpace
+  exact hn (.of_kcSpace
+    injectivelyPathConnectedSpace_of_uniqueSequentialLimitsSpace)
 
 /-- TBE-OP-9073. A contractible KC space is arc connected. -/
 theorem op9073 : ¬ Curated100Frontier9073 := by
   rintro ⟨X, t, hC, hKC, hn⟩
-  exact hn arcConnectedSpace_of_uniqueSequentialLimitsSpace
+  exact hn (.of_kcSpace
+    injectivelyPathConnectedSpace_of_uniqueSequentialLimitsSpace)
 
 /-- TBE-OP-9074. A simply connected space with KC square is arc connected. -/
 theorem op9074 : ¬ Curated100Frontier9074 := by
   rintro ⟨X, t, hKC, hS, hn⟩
-  exact hn arcConnectedSpace_of_uniqueSequentialLimitsSpace
+  exact hn (.of_kcSpace
+    injectivelyPathConnectedSpace_of_uniqueSequentialLimitsSpace)
 
 /-- TBE-OP-9192. A path-connected space with KC square is arc connected. -/
 theorem op9192 : ¬ Curated100Frontier9192 := by
   rintro ⟨X, t, hKC, hP, hn⟩
-  exact hn arcConnectedSpace_of_uniqueSequentialLimitsSpace
+  exact hn (.of_kcSpace
+    injectivelyPathConnectedSpace_of_uniqueSequentialLimitsSpace)
 
 /-- TBE-OP-9421. A locally path-connected space with KC square is locally arc connected. -/
 theorem op9421 : ¬ Curated100Frontier9421 := by
   rintro ⟨X, t, hKC, hL, hn⟩
-  exact hn locallyArcConnectedSpace_of_uniqueSequentialLimitsSpace
+  exact hn (.of_kcSpace
+    locallyInjectivelyPathConnectedSpace_of_uniqueSequentialLimitsSpace)
 
 /-- TBE-OP-9431. A simply connected KC space is arc connected. -/
 theorem op9431 : ¬ Curated100Frontier9431 := by
   rintro ⟨X, t, hKC, hS, hn⟩
-  exact hn arcConnectedSpace_of_uniqueSequentialLimitsSpace
+  exact hn (.of_kcSpace
+    injectivelyPathConnectedSpace_of_uniqueSequentialLimitsSpace)
 
 /-- TBE-OP-9475. A locally path-connected KC space is locally arc connected. -/
 theorem op9475 : ¬ Curated100Frontier9475 := by
   rintro ⟨X, t, hKC, hL, hn⟩
-  exact hn locallyArcConnectedSpace_of_uniqueSequentialLimitsSpace
+  exact hn (.of_kcSpace
+    locallyInjectivelyPathConnectedSpace_of_uniqueSequentialLimitsSpace)
 
 /-- TBE-OP-9656. Simple connectedness and unique sequential limits give arc connectedness. -/
 theorem op9656 : ¬ Curated100Frontier9656 := by
   rintro ⟨X, t, hS, hUS, hn⟩
-  exact hn arcConnectedSpace_of_uniqueSequentialLimitsSpace
+  exact hn injectivelyPathConnectedSpace_of_uniqueSequentialLimitsSpace
 
 /-- TBE-OP-9912. Contractibility and unique sequential limits give arc connectedness. -/
 theorem op9912 : ¬ Curated100Frontier9912 := by
   rintro ⟨X, t, hC, hUS, hn⟩
-  exact hn arcConnectedSpace_of_uniqueSequentialLimitsSpace
+  exact hn injectivelyPathConnectedSpace_of_uniqueSequentialLimitsSpace
 
 /-- TBE-OP-9962. Unique sequential limits turn local path connectedness into local
 arc connectedness. -/
 theorem op9962 : ¬ Curated100Frontier9962 := by
   rintro ⟨X, t, hL, hUS, hn⟩
-  exact hn locallyArcConnectedSpace_of_uniqueSequentialLimitsSpace
+  exact hn locallyInjectivelyPathConnectedSpace_of_uniqueSequentialLimitsSpace
 
 end TopologyByExample.OpenProblems.Solutions.TbeOp6683

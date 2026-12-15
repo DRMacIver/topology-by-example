@@ -363,7 +363,7 @@ private theorem isEmbedding_symm {Y : Type*} [TopologicalSpace Y] {a b : Y}
 
 /-- The uniform-height cone is connected by embedded arcs if and only if its base is `T₁`. -/
 theorem uniformCone_embeddedArcs_connected_iff :
-    EmbeddedArcs.Connected (UniformCone X) ↔ T1Space X := by
+    ArcConnectedSpace (UniformCone X) ↔ T1Space X := by
   constructor
   · intro h
     have : T1Space (UniformCone X) := EmbeddedArcs.t1

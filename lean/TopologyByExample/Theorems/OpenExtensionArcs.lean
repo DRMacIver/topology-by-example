@@ -64,15 +64,15 @@ private theorem replaceSource_injective {x y : X} (p : Path x y)
     simp [hs] at h
   exact hp (some_injective (by simpa [hs, ht] using h))
 
-private theorem exists_injective_path_from_point [ArcConnectedSpace X] [Nontrivial X]
+private theorem exists_injective_path_from_point [InjectivelyPathConnectedSpace X] [Nontrivial X]
     (x : X) : ∃ p : Path point (some x), Function.Injective p := by
   obtain ⟨y, hy⟩ := exists_ne x
-  obtain ⟨p, hp⟩ := ArcConnectedSpace.exists_injective_path y x hy
+  obtain ⟨p, hp⟩ := InjectivelyPathConnectedSpace.exists_injective_path y x hy
   exact ⟨replaceSource p, replaceSource_injective p hp⟩
 
 /-- The open extension of a nontrivial arc-connected space is arc connected. -/
-theorem arcConnectedSpace [ArcConnectedSpace X] [Nontrivial X] :
-    ArcConnectedSpace (OpenExtension X) := by
+theorem injectivelyPathConnectedSpace [InjectivelyPathConnectedSpace X] [Nontrivial X] :
+    InjectivelyPathConnectedSpace (OpenExtension X) := by
   refine ⟨fun a b hab ↦ ?_⟩
   induction a using OpenExtension.rec with
   | point =>
@@ -85,32 +85,33 @@ theorem arcConnectedSpace [ArcConnectedSpace X] [Nontrivial X] :
       obtain ⟨p, hp⟩ := exists_injective_path_from_point x
       exact ⟨p.symm, hp.comp unitInterval.symm_bijective.injective⟩
     | coe y =>
-      obtain ⟨p, hp⟩ := ArcConnectedSpace.exists_injective_path x y
+      obtain ⟨p, hp⟩ := InjectivelyPathConnectedSpace.exists_injective_path x y
         (fun he ↦ hab (congrArg some he))
       exact ⟨p.map continuous_some, some_injective.comp hp⟩
 
 /-- An arc-connected space that is not totally path disconnected has an arc-connected
 open extension. -/
-theorem arcConnectedSpace_of_not_totallyPathDisconnected [ArcConnectedSpace X]
-    (hX : ¬TotallyPathDisconnectedSpace X) : ArcConnectedSpace (OpenExtension X) := by
+theorem injectivelyPathConnectedSpace_of_not_totallyPathDisconnected
+    [InjectivelyPathConnectedSpace X]
+    (hX : ¬TotallyPathDisconnectedSpace X) : InjectivelyPathConnectedSpace (OpenExtension X) := by
   rcases subsingleton_or_nontrivial X with h | h
   · let := h
     exact (hX inferInstance).elim
   · let := h
-    exact arcConnectedSpace
+    exact injectivelyPathConnectedSpace
 
 /-- The open extension is locally arc connected exactly when the original space is locally
 arc connected and the whole extension is arc connected. -/
-theorem locallyArcConnectedSpace_iff :
-    LocallyArcConnectedSpace (OpenExtension X) ↔
-      LocallyArcConnectedSpace X ∧ ArcConnectedSpace (OpenExtension X) := by
+theorem locallyInjectivelyPathConnectedSpace_iff :
+    LocallyInjectivelyPathConnectedSpace (OpenExtension X) ↔
+      LocallyInjectivelyPathConnectedSpace X ∧ InjectivelyPathConnectedSpace (OpenExtension X) := by
   constructor
   · intro h
-    refine ⟨locallyArcConnectedSpace_of_isOpenEmbedding isOpenEmbedding_some, ?_⟩
+    refine ⟨locallyInjectivelyPathConnectedSpace_of_isOpenEmbedding isOpenEmbedding_some, ?_⟩
     obtain ⟨V, hV, hpV, -, hA⟩ := h.exists_open point univ isOpen_univ (mem_univ _)
     have he : V = univ := eq_univ_of_isOpen_of_point_mem hV hpV
     subst V
-    exact (Homeomorph.arcConnectedSpace_iff (Homeomorph.Set.univ _)).mp hA
+    exact (Homeomorph.injectivelyPathConnectedSpace_iff (Homeomorph.Set.univ _)).mp hA
   · rintro ⟨hX, hA⟩
     refine ⟨fun z U hU hz ↦ ?_⟩
     induction z using OpenExtension.rec with
@@ -118,8 +119,8 @@ theorem locallyArcConnectedSpace_iff :
       have he : U = univ := eq_univ_of_isOpen_of_point_mem hU hz
       subst U
       exact ⟨univ, isOpen_univ, mem_univ _, subset_rfl,
-        (Homeomorph.arcConnectedSpace_iff (Homeomorph.Set.univ _)).mpr hA⟩
+        (Homeomorph.injectivelyPathConnectedSpace_iff (Homeomorph.Set.univ _)).mpr hA⟩
     | coe x =>
-      exact LocallyArcConnectedSpace.exists_open_image isOpenEmbedding_some x hU hz
+      exact LocallyInjectivelyPathConnectedSpace.exists_open_image isOpenEmbedding_some x hU hz
 
 end TopologyByExample.OpenExtension

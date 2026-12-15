@@ -176,7 +176,7 @@ theorem arcJoined_of_le {x y : X} (hxy : x.2 ≤ y.2) : ArcJoined x y := by
     exact ⟨labelled α hxy, injective_labelled hα hxy⟩
 
 /-- `X` is arc connected. -/
-theorem arcConnectedSpace : ArcConnectedSpace X := by
+theorem injectivelyPathConnectedSpace : InjectivelyPathConnectedSpace X := by
   refine ⟨fun x y hne => ?_⟩
   rcases le_total x.2 y.2 with h | h
   · exact arcJoined_of_le h hne

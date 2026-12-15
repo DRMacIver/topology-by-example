@@ -3,7 +3,7 @@ name: Local arc connectedness for final topologies given by locally injective ma
 kind: general
 concerns: {properties: [t2, locally-arc-connected, arc-connected]}
 status: lean
-lean: TopologyByExample.locallyArcConnectedSpace_of_final
+lean: TopologyByExample.locallyInjectivelyPathConnectedSpace_of_final
 ---
 ## Statement
 

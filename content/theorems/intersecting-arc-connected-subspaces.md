@@ -3,7 +3,7 @@ name: The union of two intersecting arc connected subspaces of a Hausdorff space
 kind: general
 concerns: {properties: [arc-connected, t2]}
 status: lean
-lean: TopologyByExample.arcConnectedSpace_union
+lean: TopologyByExample.injectivelyPathConnectedSpace_union
 ---
 ## Statement
 

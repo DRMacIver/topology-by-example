@@ -33,9 +33,10 @@ theorem curated100Frontier11091 :
     TopologyByExample.OpenProblems.FrontierMined.Curated100Frontier11091 := by
   have _ : Nontrivial RigidDendrite := RigidDendrite.nontrivial
   have _ : PathConnectedSpace RigidDendrite := RigidDendrite.pathConnectedSpace
-  have _ : ArcConnectedSpace RigidDendrite := arcConnectedSpace_of_t2_pathPreconnected
+  have _ : InjectivelyPathConnectedSpace RigidDendrite
+      := injectivelyPathConnectedSpace_of_t2_pathPreconnected
   have _ : RigidSpace RigidDendrite := RigidDendrite.rigidSpace
-  exact ⟨RigidDendrite × Prop, inferInstance, SierpinskiProduct.arcConnectedSpace,
+  exact ⟨RigidDendrite × Prop, inferInstance, SierpinskiProduct.injectivelyPathConnectedSpace,
     SierpinskiProduct.rigidSpace, SierpinskiProduct.not_semiregularSpace⟩
 
 end TopologyByExample.OpenProblems.Solutions.TbeOp11091

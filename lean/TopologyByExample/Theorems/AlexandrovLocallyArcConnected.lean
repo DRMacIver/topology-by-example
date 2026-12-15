@@ -20,7 +20,7 @@ arc from `y` to `x` inside `V`. Doing the same from `z` along the reversed arc g
 `z` to `x`, and the two arcs meet only at `x` because they follow `γ` on parameters before and
 after a parameter where `γ` is outside `V`. Their concatenation is an arc from `y` to `z` in `V`.
 
-Main result: `TopologyByExample.locallyArcConnectedSpace_of_alexandrovDiscrete`.
+Main result: `TopologyByExample.locallyInjectivelyPathConnectedSpace_of_alexandrovDiscrete`.
 
 This file was written by Claude Opus 5.5 (Anthropic's AI model) working under the direction of
 Deklan Webster.
@@ -152,10 +152,11 @@ theorem exists_arc_to {w q : X} (γ : Path w q) (hγ : Function.Injective γ) (h
       exact (hs rfl).elim
 
 /-- The minimal neighbourhood is arc connected. -/
-theorem arcConnectedSpace_of_minimal [ArcConnectedSpace X] : ArcConnectedSpace V := by
+theorem injectivelyPathConnectedSpace_of_minimal
+    [InjectivelyPathConnectedSpace X] : InjectivelyPathConnectedSpace V := by
   refine ⟨fun y z hyz ↦ ?_⟩
   have hyz' : (y : X) ≠ z := fun h ↦ hyz (Subtype.ext h)
-  obtain ⟨γ, hγ⟩ := ArcConnectedSpace.exists_injective_path (y : X) z hyz'
+  obtain ⟨γ, hγ⟩ := InjectivelyPathConnectedSpace.exists_injective_path (y : X) z hyz'
   suffices h : ∃ p : Path (y : X) z, Function.Injective p ∧ ∀ s, p s ∈ V by
     obtain ⟨p, hp, hpV⟩ := h
     refine ⟨⟨⟨fun s ↦ ⟨p s, hpV s⟩, p.continuous.subtype_mk _⟩, Subtype.ext p.source,
@@ -201,12 +202,13 @@ theorem arcConnectedSpace_of_minimal [ArcConnectedSpace X] : ArcConnectedSpace V
 end Minimal
 
 /-- An arc connected Alexandrov space is locally arc connected. -/
-theorem locallyArcConnectedSpace_of_alexandrovDiscrete [AlexandrovDiscrete X]
-    [ArcConnectedSpace X] : LocallyArcConnectedSpace X where
+theorem locallyInjectivelyPathConnectedSpace_of_alexandrovDiscrete [AlexandrovDiscrete X]
+    [InjectivelyPathConnectedSpace X] : LocallyInjectivelyPathConnectedSpace X where
   exists_open x U hU hxU := by
     have hmin : ∀ O, IsOpen O → x ∈ O → nhdsKer {x} ⊆ O := fun O hO hxO ↦
       nhdsKer_singleton_subset_iff_mem_nhds.2 (hO.mem_nhds hxO)
     exact ⟨nhdsKer {x}, isOpen_nhdsKer, subset_nhdsKer (mem_singleton x), hmin U hU hxU,
-      arcConnectedSpace_of_minimal isOpen_nhdsKer (subset_nhdsKer (mem_singleton x)) hmin⟩
+      injectivelyPathConnectedSpace_of_minimal isOpen_nhdsKer (subset_nhdsKer
+          (mem_singleton x)) hmin⟩
 
 end TopologyByExample

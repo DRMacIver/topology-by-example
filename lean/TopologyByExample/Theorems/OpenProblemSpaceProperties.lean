@@ -86,9 +86,9 @@ theorem countablePower_sorgenfreyLine_not_countablyParacompact :
     (hleft.isClosedEmbedding hr he).countablyParacompactSpace
 
 /-- The countable power of the line with two origins is arc-connected. -/
-theorem countablePower_lineTwoOrigins_arcConnected :
-    ArcConnectedSpace (ℕ → LineWithOrigins Bool) :=
-  TopologyByExample.SpaceProperties.LineTwoOriginsPowerArc.arcConnectedSpace
+theorem countablePower_lineTwoOrigins_injectivelyPathConnected :
+    InjectivelyPathConnectedSpace (ℕ → LineWithOrigins Bool) :=
+  TopologyByExample.SpaceProperties.LineTwoOriginsPowerArc.injectivelyPathConnectedSpace
 
 /-- `ℕ × OnePoint ℕ` does not have a compact-open topological homeomorphism group. -/
 theorem nat_prod_onePointNat_not_compactOpenHomeoGroup :

@@ -850,7 +850,7 @@ theorem cardinal_eq_continuum : Cardinal.mk X = Cardinal.continuum := by
     Cardinal.mul_eq_right Cardinal.aleph0_le_continuum Cardinal.aleph0_le_continuum
       Cardinal.aleph0_ne_zero]
 
-theorem not_arcConnectedSpace : ¬ArcConnectedSpace X := by
+theorem not_injectivelyPathConnectedSpace : ¬InjectivelyPathConnectedSpace X := by
   intro h
   obtain ⟨γ, hγinj⟩ := h.exists_injective_path (⟨0, 0⟩ : X) ⟨0, 1⟩ (fun heq ↦ by
     have := congrArg X.r heq; norm_num at this)

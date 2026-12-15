@@ -1,7 +1,7 @@
 ---
 value: true
 status: lean
-lean: TopologyByExample.OpcHewittStarDoubledCircle.arcConnectedSpace
+lean: TopologyByExample.OpcHewittStarDoubledCircle.injectivelyPathConnectedSpace
 ---
 ## Proof
 

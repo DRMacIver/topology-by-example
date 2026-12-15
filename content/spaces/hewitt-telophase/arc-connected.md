@@ -1,7 +1,7 @@
 ---
 value: false
 status: lean
-lean: TopologyByExample.HewittTelophase.not_arcConnectedSpace
+lean: TopologyByExample.HewittTelophase.not_injectivelyPathConnectedSpace
 ---
 Suppose for contradiction that there is an injective continuous path $\gamma : [0, 1] \to X$ from $\iota(0_0)$ to $\iota(0_1)$.
 

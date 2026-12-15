@@ -1243,7 +1243,7 @@ private theorem factY32SD5LD6UAK : TopologyByExample.BiconnectedSpace TopologyBy
 private theorem factYVKK2PIKVZ5E : ¬(TopologyByExample.RigidSpace TopologyByExample.ErdosStar.Space) := TopologyByExample.ErdosStar.not_rigid
 private theorem factKU5Q7UHN7EXC : ¬(Subsingleton TopologyByExample.ErdosStar.Space) :=
   propLogicBTI3WTX5LYSO _ _ factYVKK2PIKVZ5E (fun _ ↦ «conditional_rule.subsingleton-implies-rigid» (X := (TopologyByExample.ErdosStar.Space)))
-private theorem factVQYO56SFI4O4 : ¬(TopologyByExample.ArcConnectedSpace TopologyByExample.ErdosStar.Space) :=
+private theorem factVQYO56SFI4O4 : ¬(TopologyByExample.InjectivelyPathConnectedSpace TopologyByExample.ErdosStar.Space) :=
   propLogicNXLAYIACK4BU _ _ _ factY32SD5LD6UAK factKU5Q7UHN7EXC (fun _ _ ↦ «conditional_rule.biconnected-arc-connected-implies-subsingleton» (X := (TopologyByExample.ErdosStar.Space)))
 private theorem factLAJ2ZGDFRGLR : ¬(TopologyByExample.PathPreconnectedSpace TopologyByExample.ErdosStar.Space) :=
   propLogic7P4VMALEVM6E _ _ _ factDP7CR3IN4OOU factVQYO56SFI4O4 (fun _ _ ↦ «conditional_rule.hausdorff-path-connected-implies-arc-connected» (X := (TopologyByExample.ErdosStar.Space)))

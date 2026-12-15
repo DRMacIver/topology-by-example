@@ -3,7 +3,7 @@ name: Real intervals give local arc connectedness in the order topology
 kind: general
 concerns: {properties: [locally-arc-connected, linearly-orderable]}
 status: lean
-lean: TopologyByExample.locallyArcConnectedSpace_of_intervals
+lean: TopologyByExample.locallyInjectivelyPathConnectedSpace_of_intervals
 ---
 ## Statement
 

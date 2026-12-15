@@ -34,8 +34,8 @@ open TopologyByExample TopologyByExample.OpenProblems TopologyByExample.OpenProb
 locally path connected, regular, and sequentially compact. -/
 theorem proved :
     OtherPropertiesRowMUA5x095RegularAndNotConnectedAndLocallyPathConnectedAnH858FDA := by
-  have : LocallyArcConnectedSpace CompactUncountableStar :=
-    CompactUncountableStar.locallyArcConnectedSpace
+  have : LocallyInjectivelyPathConnectedSpace CompactUncountableStar :=
+    CompactUncountableStar.locallyInjectivelyPathConnectedSpace
   have : CompactSpace CompactUncountableStar := CompactUncountableStar.compactSpace
   have : T2Space CompactUncountableStar := CompactUncountableStar.t2Space
   have : EberleinCompactSpace CompactUncountableStar :=

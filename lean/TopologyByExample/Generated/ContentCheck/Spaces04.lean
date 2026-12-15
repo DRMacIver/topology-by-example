@@ -629,8 +629,8 @@ example : ¬(TopologyByExample.HasCountableDispersionSet TopologyByExample.Butte
 example : HereditarilyLindelofSpace TopologyByExample.Butterfly :=
     TopologyByExample.Butterfly.hereditarilyLindelofSpace
 -- butterfly-space: locally-arc-connected = true
-example : TopologyByExample.LocallyArcConnectedSpace TopologyByExample.Butterfly :=
-    TopologyByExample.Butterfly.locallyArcConnectedSpace
+example : TopologyByExample.LocallyInjectivelyPathConnectedSpace TopologyByExample.Butterfly :=
+    TopologyByExample.Butterfly.locallyInjectivelyPathConnectedSpace
 -- butterfly-space: monotonically-normal = true
 example : TopologyByExample.MonotonicallyNormalSpace TopologyByExample.Butterfly :=
     TopologyByExample.SatV2.monotonicallyNormal_butterfly
@@ -882,8 +882,8 @@ example : Nontrivial TopologyByExample.CofiniteSigns.Space :=
 -- cone-kunen-line
 noncomputable example (required_pos_ch : Cardinal.continuum.{0} = Cardinal.aleph 1) : TopologicalSpace (TopologyByExample.ConeKunenLine.Space required_pos_ch) := inferInstance
 -- cone-kunen-line: arc-connected = true
-example (required_pos_ch : Cardinal.continuum.{0} = Cardinal.aleph 1) : TopologyByExample.ArcConnectedSpace (TopologyByExample.ConeKunenLine.Space required_pos_ch) :=
-    TopologyByExample.MediumCluster5MainClosures.ConeKunenLineClosures.arcConnectedSpace
+example (required_pos_ch : Cardinal.continuum.{0} = Cardinal.aleph 1) : TopologyByExample.InjectivelyPathConnectedSpace (TopologyByExample.ConeKunenLine.Space required_pos_ch) :=
+    TopologyByExample.MediumCluster5MainClosures.ConeKunenLineClosures.injectivelyPathConnectedSpace
 -- cone-kunen-line: cardinality-at-most-c = true
 example (required_pos_ch : Cardinal.continuum.{0} = Cardinal.aleph 1) : Cardinal.mk (TopologyByExample.ConeKunenLine.Space required_pos_ch) ≤ Cardinal.continuum :=
     TopologyByExample.ConeKunenLine.cardinalityAtMostContinuum
@@ -1529,8 +1529,8 @@ example : ¬(TopologyByExample.HasCountableDispersionSet TopologyByExample.LongL
 example : ∃ o : LinearOrder TopologyByExample.LongLine, @OrderTopology TopologyByExample.LongLine _ o.toPreorder :=
     TopologyByExample.LongLine.exists_linearOrder_orderTopology
 -- long-line: locally-arc-connected = true
-example : TopologyByExample.LocallyArcConnectedSpace TopologyByExample.LongLine :=
-    TopologyByExample.LongLine.locallyArcConnectedSpace
+example : TopologyByExample.LocallyInjectivelyPathConnectedSpace TopologyByExample.LongLine :=
+    TopologyByExample.LongLine.locallyInjectivelyPathConnectedSpace
 -- long-line: locally-one-euclidean = true
 example : TopologyByExample.LocalModels.Charts TopologyByExample.LongLine ℝ :=
     TopologyByExample.LocalModels.long_line
@@ -1888,8 +1888,8 @@ example : Nonempty (OnePoint (ℕ → ℕ)) :=
 -- open-nat-hewitt-star
 noncomputable example : TopologicalSpace TopologyByExample.OpenNatHewittStar := inferInstance
 -- open-nat-hewitt-star: arc-connected = true
-example : TopologyByExample.ArcConnectedSpace TopologyByExample.OpenNatHewittStar :=
-    TopologyByExample.OpenNatHewittStar.arcConnectedSpace
+example : TopologyByExample.InjectivelyPathConnectedSpace TopologyByExample.OpenNatHewittStar :=
+    TopologyByExample.OpenNatHewittStar.injectivelyPathConnectedSpace
 -- open-nat-hewitt-star: cardinality-c = true
 example : Cardinal.mk TopologyByExample.OpenNatHewittStar = Cardinal.continuum :=
     TopologyByExample.MediumCluster4MainClosures.OpenNatHewittStarClosures.mk_eq_continuum
@@ -1918,8 +1918,8 @@ example : TopologyByExample.AdmitsHSpaceStructure TopologyByExample.OpenNatHewit
 example : ¬(TopologyByExample.HasCountableDispersionSet TopologyByExample.OpenNatHewittStar) :=
     TopologyByExample.MediumCluster4MainClosures.OpenNatHewittStarClosures.not_hasCountableDispersionSet
 -- open-nat-hewitt-star: locally-arc-connected = false
-example : ¬(TopologyByExample.LocallyArcConnectedSpace TopologyByExample.OpenNatHewittStar) :=
-    TopologyByExample.OpenNatHewittStar.not_locallyArcConnectedSpace
+example : ¬(TopologyByExample.LocallyInjectivelyPathConnectedSpace TopologyByExample.OpenNatHewittStar) :=
+    TopologyByExample.OpenNatHewittStar.not_locallyInjectivelyPathConnectedSpace
 -- open-nat-hewitt-star: locally-compact = false
 example : ¬(LocallyCompactSpace TopologyByExample.OpenNatHewittStar) :=
     TopologyByExample.MediumCluster4MainClosures.OpenNatHewittStarClosures.not_locallyCompactSpace
@@ -2181,8 +2181,8 @@ example : ¬(TopologyByExample.HomeomorphismFixedPointProperty (Metric.sphere (0
 example : ¬(∃ o : LinearOrder (Metric.sphere (0 : EuclideanSpace ℝ (Fin 3)) 1), @OrderTopology (Metric.sphere (0 : EuclideanSpace ℝ (Fin 3)) 1) _ o.toPreorder) :=
     TopologyByExample.CompactHausdorff.sphere_not_linearlyOrderable
 -- sphere: locally-arc-connected = true
-example : TopologyByExample.LocallyArcConnectedSpace (Metric.sphere (0 : EuclideanSpace ℝ (Fin 3)) 1) :=
-    TopologyByExample.Sphere.locallyArcConnectedSpace
+example : TopologyByExample.LocallyInjectivelyPathConnectedSpace (Metric.sphere (0 : EuclideanSpace ℝ (Fin 3)) 1) :=
+    TopologyByExample.Sphere.locallyInjectivelyPathConnectedSpace
 -- sphere: locally-n-euclidean = true
 example : TopologyByExample.LocalModels.Fixed false (Metric.sphere (0 : EuclideanSpace ℝ (Fin 3)) 1) :=
     TopologyByExample.LocalModels.sphere

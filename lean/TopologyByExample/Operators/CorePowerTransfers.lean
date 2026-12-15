@@ -41,7 +41,7 @@ topological properties:
   `BiconnectedSpace (ℕ → X) ↔ Subsingleton X`, and
   `HasDispersionPoint (ℕ → X) ↔ Nonempty X ∧ Subsingleton X`.
 * Counterexamples refuting:
-  * reflection of `LocallyArcConnectedSpace` (`ℕ → WithTopology Bool ⊤`);
+  * reflection of `LocallyInjectivelyPathConnectedSpace` (`ℕ → WithTopology Bool ⊤`);
   * preservation of `PseudocompactSpace`, `CountablyCompactSpace`, and limit-point compactness
     (`ℕ → NovakSpace.Carrier`);
   * preservation of `CountablyMetacompactSpace` (`ℕ → NovakCofiniteExtension.Space`);
@@ -743,8 +743,8 @@ theorem hasDispersionPoint_pi_nat_iff :
 /-! ### 5. Counterexamples to false transfer rules -/
 
 /-- The two-point indiscrete space is not locally arc connected. -/
-theorem not_locallyArcConnectedSpace_indiscretePair :
-    ¬ LocallyArcConnectedSpace (WithTopology Bool ⊤) := by
+theorem not_locallyInjectivelyPathConnectedSpace_indiscretePair :
+    ¬ LocallyInjectivelyPathConnectedSpace (WithTopology Bool ⊤) := by
   intro h
   let p0 : WithTopology Bool ⊤ := (WithTopology.equiv Bool ⊤).symm false
   let p1 : WithTopology Bool ⊤ := (WithTopology.equiv Bool ⊤).symm true
@@ -792,11 +792,11 @@ private theorem indiscreteTopology_pi_nat_indiscretePair :
     exact not_nonempty_iff_eq_empty.1 hne
 
 /-- The countable power of the two-point indiscrete space is locally arc connected. -/
-theorem locallyArcConnectedSpace_pi_nat_indiscretePair :
-    LocallyArcConnectedSpace (ℕ → WithTopology Bool ⊤) := by
+theorem locallyInjectivelyPathConnectedSpace_pi_nat_indiscretePair :
+    LocallyInjectivelyPathConnectedSpace (ℕ → WithTopology Bool ⊤) := by
   classical
   have : IndiscreteTopology (ℕ → WithTopology Bool ⊤) := indiscreteTopology_pi_nat_indiscretePair
-  have hArc : ArcConnectedSpace (ℕ → WithTopology Bool ⊤) := by
+  have hArc : InjectivelyPathConnectedSpace (ℕ → WithTopology Bool ⊤) := by
     refine ⟨fun x y hxy ↦ ?_⟩
     have hcard : #(unitInterval) = #(ℕ → WithTopology Bool ⊤) := by
       rw [Cardinal.mk_Icc_real (by norm_num : (0 : ℝ) < 1), Cardinal.mk_pi,
@@ -823,7 +823,7 @@ theorem locallyArcConnectedSpace_pi_nat_indiscretePair :
     · exact (notMem_empty _ hx).elim
     · rfl
   refine ⟨univ, isOpen_univ, mem_univ _, hUuniv ▸ Subset.rfl, ?_⟩
-  exact (Homeomorph.arcConnectedSpace_iff (Homeomorph.Set.univ _)).2 hArc
+  exact (Homeomorph.injectivelyPathConnectedSpace_iff (Homeomorph.Set.univ _)).2 hArc
 
 /-- The countable power of Novak's space is not pseudocompact. -/
 theorem not_pseudocompactSpace_pi_nat_novak :

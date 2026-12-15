@@ -24,22 +24,22 @@ instance : Nonempty IrrationalCoordinatePlane := by
   exact ⟨⟨(a, 0), Or.inl ha⟩⟩
 
 /-- The irrational-coordinate plane is arc connected. -/
-instance : ArcConnectedSpace IrrationalCoordinatePlane := by
+instance : InjectivelyPathConnectedSpace IrrationalCoordinatePlane := by
   obtain ⟨a, ha, _⟩ := exists_irrational_btwn (show (0 : ℝ) < 1 by norm_num)
   have he : frame univ univ = irrationalCoordinateSet := by
     ext p
     simp [frame, irrationalCoordinateSet]
-  change ArcConnectedSpace irrationalCoordinateSet
+  change InjectivelyPathConnectedSpace irrationalCoordinateSet
   rw [← he]
-  exact arcConnectedSpace_frame convex_univ convex_univ (mem_univ a) (mem_univ a) ha ha
+  exact injectivelyPathConnectedSpace_frame convex_univ convex_univ (mem_univ a) (mem_univ a) ha ha
 
 /-- The trace of a rectangle containing an irrational grid point is arc connected. -/
-theorem arcConnectedSpace_rectangle {s t : Set ℝ} (hs : Convex ℝ s) (ht : Convex ℝ t)
+theorem injectivelyPathConnectedSpace_rectangle {s t : Set ℝ} (hs : Convex ℝ s) (ht : Convex ℝ t)
     {a b : ℝ} (ha : a ∈ s) (hb : b ∈ t) (hia : Irrational a) (hib : Irrational b) :
-    ArcConnectedSpace {p : IrrationalCoordinatePlane | p.val.1 ∈ s ∧ p.val.2 ∈ t} := by
+    InjectivelyPathConnectedSpace {p : IrrationalCoordinatePlane | p.val.1 ∈ s ∧ p.val.2 ∈ t} := by
   let V : Set IrrationalCoordinatePlane := {p | p.val.1 ∈ s ∧ p.val.2 ∈ t}
   let e := IsEmbedding.subtypeVal.homeomorphImage V
-  apply (Homeomorph.arcConnectedSpace_iff e).mpr
+  apply (Homeomorph.injectivelyPathConnectedSpace_iff e).mpr
   have he : Subtype.val '' V = frame s t := by
     ext p
     constructor
@@ -48,10 +48,10 @@ theorem arcConnectedSpace_rectangle {s t : Set ℝ} (hs : Convex ℝ s) (ht : Co
     · rintro ⟨hp, hq, hi⟩
       exact ⟨⟨p, hi⟩, ⟨hp, hq⟩, rfl⟩
   rw [he]
-  exact arcConnectedSpace_frame hs ht ha hb hia hib
+  exact injectivelyPathConnectedSpace_frame hs ht ha hb hia hib
 
 /-- Small open rectangles give a basis of arc-connected neighbourhoods. -/
-instance : LocallyArcConnectedSpace IrrationalCoordinatePlane := by
+instance : LocallyInjectivelyPathConnectedSpace IrrationalCoordinatePlane := by
   refine ⟨fun x U hU hx ↦ ?_⟩
   obtain ⟨W, hW, hWU⟩ := isOpen_induced_iff.mp hU
   have hxW : x.val ∈ W := by change x ∈ Subtype.val ⁻¹' W; rwa [hWU]
@@ -66,7 +66,7 @@ instance : LocallyArcConnectedSpace IrrationalCoordinatePlane := by
     exact hst ⟨hlr hp.1, hdu hp.2⟩
   · obtain ⟨a, ha, hal, har⟩ := exists_irrational_btwn (hxlr.1.trans hxlr.2)
     obtain ⟨b, hb, hbd, hbu⟩ := exists_irrational_btwn (hxdu.1.trans hxdu.2)
-    exact arcConnectedSpace_rectangle (convex_Ioo l r) (convex_Ioo d u)
+    exact injectivelyPathConnectedSpace_rectangle (convex_Ioo l r) (convex_Ioo d u)
       ⟨hal, har⟩ ⟨hbd, hbu⟩ ha hb
 
 end TopologyByExample.IrrationalCoordinatePlane

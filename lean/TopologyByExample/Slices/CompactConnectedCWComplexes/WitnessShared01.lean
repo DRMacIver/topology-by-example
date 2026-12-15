@@ -190,7 +190,7 @@ theorem factYLJMLOZTVLK4 : TopologyByExample.AbelianFundamentalGroupSpace Circle
 theorem fact4CHUTI2GBRTX : ¬(TopologyByExample.TrivialFirstHomologySpace Circle) := TopologyByExample.CWManifolds.circle_not_trivialFirstHomology
 theorem fact3CRPV7TX6EO2 : ¬(TopologyByExample.AcyclicSpace Circle) :=
   propLogicHSOW4744KAQM _ _ fact4CHUTI2GBRTX (fun _ ↦ «conditional_rule.acyclic-implies-trivial-first-homology» (X := (Circle)))
-theorem factTSC4N3S2LMXY : TopologyByExample.ArcConnectedSpace Circle := TopologyByExample.arcConnectedSpace_circle
+theorem factTSC4N3S2LMXY : TopologyByExample.InjectivelyPathConnectedSpace Circle := TopologyByExample.injectivelyPathConnectedSpace_circle
 theorem factO3ML7JGPAGWD : TopologyByExample.BihomogeneousSpace Circle :=
   propLogic2ONNXVYZFURY _ _ factUGFSLWTW37TR (fun _ ↦ «conditional_rule.admits-topological-group-structure-implies-bihomogeneous» (X := (Circle)))
 theorem factZDGZINGKFVX6 : CompactSpace Circle := TopologyByExample.Circle.compactSpace

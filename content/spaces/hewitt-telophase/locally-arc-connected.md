@@ -1,7 +1,7 @@
 ---
 value: true
 status: lean
-lean: TopologyByExample.HewittTelophase.locallyArcConnectedSpace
+lean: TopologyByExample.HewittTelophase.locallyInjectivelyPathConnectedSpace
 ---
 We first show that $X$ is locally path connected, and then prove that removing either origin leaves an open Hausdorff subspace of $X$.
 

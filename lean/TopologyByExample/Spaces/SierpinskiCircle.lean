@@ -479,7 +479,7 @@ private theorem circle_exists_injective_path (z₁ z₂ : Circle) (hne : z₁ �
            target' := by simp [f, hexp_w, w] }, hf_inj⟩
 
 /-- `SierpinskiCircle` is arc connected. -/
-instance arcConnectedSpace : ArcConnectedSpace SierpinskiCircle := by
+instance injectivelyPathConnectedSpace : InjectivelyPathConnectedSpace SierpinskiCircle := by
   refine ⟨fun w₁ w₂ hne ↦ ?_⟩
   cases w₁ with
   | dup =>
@@ -571,7 +571,8 @@ private theorem circle_eq_of_im_eq_of_re_neg {c₁ c₂ : Circle}
 
 /-- `SierpinskiCircle` is not locally arc connected: no arc-connected open neighbourhood of `dup`
 lies inside the open left semicircle `retract ⁻¹' {c | c.re < 0}`. -/
-theorem not_locallyArcConnectedSpace : ¬LocallyArcConnectedSpace SierpinskiCircle := by
+theorem not_locallyInjectivelyPathConnectedSpace : ¬LocallyInjectivelyPathConnectedSpace
+    SierpinskiCircle := by
   intro hLAC
   let S : Set Circle := { c : Circle | (c : ℂ).re < 0 }
   have hSopen : IsOpen S :=

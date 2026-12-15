@@ -926,7 +926,7 @@ private theorem factACKY772PQP7K : ¬(TopologyByExample.CorsonCompactSpace (spEV
   have _h677 : Nonempty TopologyByExample.Helly.Space := conditionMUVINPMIHQEM
   have _h678 : Nonempty (TopologyByExample.UniformCone (TopologyByExample.CompactFranklinRajagopalan)) := conditionDZBT7BDXA77V
   propLogic6X4LPGK4BAIJ _ _ _ factUWHX45Y3O24W («conditional_rule.product-corson-compact» (X := (TopologyByExample.Helly.Space)) (Y := (TopologyByExample.UniformCone (TopologyByExample.CompactFranklinRajagopalan))))
-private theorem factCMTKERZXCQRV : TopologyByExample.ArcConnectedSpace TopologyByExample.Helly.Space := TopologyByExample.Helly.arcConnectedSpace
+private theorem factCMTKERZXCQRV : TopologyByExample.InjectivelyPathConnectedSpace TopologyByExample.Helly.Space := TopologyByExample.Helly.injectivelyPathConnectedSpace
 private theorem factX7BX2YS4PUDN : TopologyByExample.PathPreconnectedSpace TopologyByExample.Helly.Space :=
   propLogic2ONNXVYZFURY _ _ factCMTKERZXCQRV (fun _ ↦ «conditional_rule.arc-connected-implies-path-connected» (X := (TopologyByExample.Helly.Space)))
 private theorem fact6IRTXPYGLMN7 : PreconnectedSpace TopologyByExample.Helly.Space :=

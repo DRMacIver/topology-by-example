@@ -40,8 +40,8 @@ theorem proved :
     OtherPropertiesRowMUA8x204UrysohnAndNotRegularAndConnectedAndNotPathConneHDFFA3E := by
   have := ContinuumCube.compactSpace
   have := ContinuumCube.t2Space
-  have := ContinuumCube.arcConnectedSpace
-  have := ContinuumCube.locallyArcConnectedSpace
+  have := ContinuumCube.injectivelyPathConnectedSpace
+  have := ContinuumCube.locallyInjectivelyPathConnectedSpace
   have := ContinuumCube.separableSpace
   have hNotFC : ¬FirstCountableTopology ContinuumCube := fun _ ↦
     ContinuumCube.not_seqCompactSpace inferInstance
@@ -50,7 +50,7 @@ theorem proved :
   have : FunctionallyHausdorffSpace DeletedRadius :=
     SubmetrizableSpace.functionallyHausdorffSpace
   have := DeletedRadius.pathPreconnectedSpace
-  have := DeletedRadius.locallyArcConnectedSpace
+  have := DeletedRadius.locallyInjectivelyPathConnectedSpace
   have := DeletedRadius.separableSpace
   have := DeletedRadius.hereditarilyLindelofSpace
   have hNotReg : ¬RegularSpace DeletedRadius := fun _ ↦

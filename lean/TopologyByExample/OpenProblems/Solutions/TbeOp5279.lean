@@ -41,17 +41,17 @@ witnesses the row. -/
 theorem proved :
     OtherPropertiesRowMUA8x157RegularAndNotCompletelyNormalAndPathConnectedAnHF54334 := by
   have : HasClosedPoint LongRay := hasClosedPoint_of_t1Space
-  have := LongRay.locallyArcConnectedSpace
+  have := LongRay.locallyInjectivelyPathConnectedSpace
   have hNotLin : ¬LindelofSpace LongRay := fun _ ↦
     LongRay.not_compactSpace LindelofSpace.compactSpace
   have : HasClosedPoint Helly.Space := hasClosedPoint_of_t1Space
-  have := Helly.arcConnectedSpace
-  have := Helly.locallyArcConnectedSpace
+  have := Helly.injectivelyPathConnectedSpace
+  have := Helly.locallyInjectivelyPathConnectedSpace
   have := Helly.not_completelyNormalSpace
   have := CompactUncountableStar.compactSpace
   have := CompactUncountableStar.t2Space
-  have := CompactUncountableStar.arcConnectedSpace
-  have := CompactUncountableStar.locallyArcConnectedSpace
+  have := CompactUncountableStar.injectivelyPathConnectedSpace
+  have := CompactUncountableStar.locallyInjectivelyPathConnectedSpace
   have := CompactHausdorff.compactUncountableStar_eberleinCompact
   have : CorsonCompactSpace CompactUncountableStar := CompactHausdorff.eberleinCompact_corsonCompact
   have : FrechetUrysohnSpace CompactUncountableStar :=

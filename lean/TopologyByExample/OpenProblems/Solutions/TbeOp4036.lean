@@ -620,7 +620,7 @@ lemma L_starConvex : StarConvex ℝ A L := by
 
 lemma negL_starConvex : StarConvex ℝ (-A) (-L) := L_starConvex.neg
 
-instance : ArcConnectedSpace X := by
+instance : InjectivelyPathConnectedSpace X := by
   let a : X := ⟨A, A_mem_Xs⟩
   let o : X := ⟨0, zero_mem_Xs⟩
   let b : X := ⟨-A, Or.inr (by simpa using A_mem_L)⟩

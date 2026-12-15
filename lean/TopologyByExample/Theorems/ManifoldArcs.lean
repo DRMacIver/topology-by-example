@@ -22,24 +22,25 @@ open Set Topology Metric
 namespace TopologyByExample
 
 /-- A space locally modelled on a locally arc-connected space is locally arc connected. -/
-theorem locallyArcConnectedSpace_of_chartedSpace (H X : Type*) [TopologicalSpace H]
-    [TopologicalSpace X] [ChartedSpace H X] [LocallyArcConnectedSpace H] :
-    LocallyArcConnectedSpace X := by
+theorem locallyInjectivelyPathConnectedSpace_of_chartedSpace (H X : Type*) [TopologicalSpace H]
+    [TopologicalSpace X] [ChartedSpace H X] [LocallyInjectivelyPathConnectedSpace H] :
+    LocallyInjectivelyPathConnectedSpace X := by
   refine ⟨fun x U hU hx ↦ ?_⟩
   let e := chartAt H x
-  let : LocallyArcConnectedSpace e.symm.source := locallyArcConnectedSpace_open e.symm.open_source
+  let : LocallyInjectivelyPathConnectedSpace e.symm.source
+      := locallyInjectivelyPathConnectedSpace_open e.symm.open_source
   let u : e.target := ⟨e x, e.map_source (mem_chart_source H x)⟩
   have he : e.symm.source.domRestrict e.symm u = x := e.left_inv (mem_chart_source H x)
-  exact he ▸ LocallyArcConnectedSpace.exists_open_image
+  exact he ▸ LocallyInjectivelyPathConnectedSpace.exists_open_image
     e.symm.isOpenEmbedding_restrict u hU (he ▸ hx)
 
 local notation "E" => EuclideanSpace ℝ (Fin 3)
 local notation "S²" => sphere (0 : E) 1
 
 /-- The stereographic charts give arc-connected open neighbourhoods on the sphere. -/
-theorem Sphere.locallyArcConnectedSpace : LocallyArcConnectedSpace S² := by
-  let := locallyArcConnectedSpace_of_normedSpace (F := EuclideanSpace ℝ (Fin 2))
-  exact locallyArcConnectedSpace_of_chartedSpace (EuclideanSpace ℝ (Fin 2)) _
+theorem Sphere.locallyInjectivelyPathConnectedSpace : LocallyInjectivelyPathConnectedSpace S² := by
+  let := locallyInjectivelyPathConnectedSpace_of_normedSpace (F := EuclideanSpace ℝ (Fin 2))
+  exact locallyInjectivelyPathConnectedSpace_of_chartedSpace (EuclideanSpace ℝ (Fin 2)) _
 
 namespace RealProjectivePlane
 
@@ -63,8 +64,9 @@ theorem isOpenMap_ofSphere : IsOpenMap ofSphere := by
   exact hU.union (hU.preimage continuous_neg)
 
 /-- The quotient by antipodal identification is locally arc connected. -/
-theorem locallyArcConnectedSpace : LocallyArcConnectedSpace RealProjectivePlane := by
-  let := Sphere.locallyArcConnectedSpace
+theorem locallyInjectivelyPathConnectedSpace : LocallyInjectivelyPathConnectedSpace
+    RealProjectivePlane := by
+  let := Sphere.locallyInjectivelyPathConnectedSpace
   refine ⟨fun z U hU hz ↦ ?_⟩
   obtain ⟨x, rfl⟩ := surjective_ofSphere z
   have hx : x ≠ -x := by
@@ -78,10 +80,11 @@ theorem locallyArcConnectedSpace : LocallyArcConnectedSpace RealProjectivePlane 
   let W := (A ∩ (fun y : S² ↦ -y) ⁻¹' B) ∩ ofSphere ⁻¹' U
   have hW : IsOpen W :=
     (hA.inter (hB.preimage continuous_neg)).inter (hU.preimage continuous_ofSphere)
-  obtain ⟨V, hV, hxV, hVW, hAV⟩ := LocallyArcConnectedSpace.exists_open x W hW ⟨⟨hAx, hBx⟩, hz⟩
+  obtain ⟨V, hV, hxV, hVW, hAV⟩ := LocallyInjectivelyPathConnectedSpace.exists_open x W hW ⟨⟨hAx,
+      hBx⟩, hz⟩
   refine ⟨ofSphere '' V, isOpenMap_ofSphere _ hV, mem_image_of_mem _ hxV,
     image_subset_iff.mpr (fun _ h ↦ (hVW h).2), ?_⟩
-  apply arcConnectedSpace_image_of_continuousOn continuous_ofSphere.continuousOn _ hAV
+  apply injectivelyPathConnectedSpace_image_of_continuousOn continuous_ofSphere.continuousOn _ hAV
   intro y hy u hu he
   rcases (ofSphere_eq_iff _ _).mp he with h | h
   · exact h

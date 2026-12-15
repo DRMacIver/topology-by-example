@@ -34,7 +34,7 @@ open TopologyByExample.OpenProblems.Solutions.Sweep30E2Wedges
 /-- TBE-OP-5288 holds: `RightOrderOmegaOneTail CountableBouquet` witnesses the row. -/
 theorem proved :
     OtherPropertiesRowMUA7x166T0AndCompletelyNormalAndLocallyConnectedAndNotFH3CC9A9 := by
-  have := CountableBouquet.locallyArcConnectedSpace
+  have := CountableBouquet.locallyInjectivelyPathConnectedSpace
   refine ⟨RightOrderOmegaOneTail CountableBouquet, inferInstance,
     RightOrderOmegaOneTail.not_compactSpace, inferInstance,
     fun h ↦ CountableBouquet.not_firstCountableTopology (rot_firstCountableTopology_iff.1 h),

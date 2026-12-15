@@ -326,7 +326,7 @@ private theorem not_weak : ¬WeaklyLocallyCompactSpace Y := by
 
 private theorem arcs {Z : Type} [TopologicalSpace Z] [UltraconnectedSpace Z]
     (tag : Z → ℝ) (change : Z → ℝ → Z) (he : ∀ z r, tag (change z r) = r)
-    (hs : ∀ z r, change z r ⤳ z ∧ z ⤳ change z r) : ArcConnectedSpace Z where
+    (hs : ∀ z r, change z r ⤳ z ∧ z ⤳ change z r) : InjectivelyPathConnectedSpace Z where
   exists_injective_path x y hxy := by
     classical
     obtain ⟨p⟩ := PathPreconnectedSpace.joined x y
@@ -373,11 +373,11 @@ private theorem below (x : X) (r : ℝ) : x ≤ retag x r :=
 private theorem above (x : X) (r : ℝ) : retag x r ≤ x :=
   ⟨le_rfl, fun _ _ ↦ rfl⟩
 
-private instance : ArcConnectedSpace X :=
+private instance : InjectivelyPathConnectedSpace X :=
   arcs X.r retag (fun _ _ ↦ rfl) fun x r ↦
     ⟨specializes_iff_le.mpr (below x r), specializes_iff_le.mpr (above _ r)⟩
 
-private instance : LocallyArcConnectedSpace X where
+private instance : LocallyInjectivelyPathConnectedSpace X where
   exists_open x U hu hx := by
     refine ⟨Ici x, cone_open x, self_mem_Ici, fun _ h ↦ isOpen_iff_isUpperSet.mp hu h hx, ?_⟩
     have : UltraconnectedSpace (Ici x) := by

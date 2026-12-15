@@ -43,7 +43,7 @@ theorem proved :
     by_contra h
     rw [not_nonempty_iff] at h
     exact TopologistsSineCurveChain.not_compact inferInstance
-  have : ArcConnectedSpace Helly.Space := Helly.arcConnectedSpace
+  have : InjectivelyPathConnectedSpace Helly.Space := Helly.injectivelyPathConnectedSpace
   have : LindelofSpace (Helly.Space × TopologistsSineCurveChain.Space) :=
     lindelofSpace_prod_of_compactSpace_left
   have hnot2 : ¬SecondCountableTopology Helly.Space := fun _ ↦

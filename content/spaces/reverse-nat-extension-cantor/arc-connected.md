@@ -1,7 +1,7 @@
 ---
 value: false
 status: lean
-lean: TopologyByExample.ReverseNatExtensionCantor.not_arcConnectedSpace
+lean: TopologyByExample.ReverseNatExtensionCantor.not_injectivelyPathConnectedSpace
 ---
 ## Proof
 

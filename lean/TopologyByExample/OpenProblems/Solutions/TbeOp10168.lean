@@ -30,7 +30,8 @@ has a countable dispersion set and is locally arc connected, but is not T₀. -/
 theorem curated100Frontier10168 :
     TopologyByExample.OpenProblems.FrontierMined.Curated100Frontier10168 :=
   ⟨RealWithTwoGenericPoints, inferInstance, RealWithTwoGenericPoints.hasCountableDispersionSet,
-    RealWithTwoGenericPoints.locallyArcConnectedSpace, RealWithTwoGenericPoints.not_t0Space⟩
+    RealWithTwoGenericPoints.locallyInjectivelyPathConnectedSpace,
+        RealWithTwoGenericPoints.not_t0Space⟩
 
 
 end TopologyByExample.OpenProblems.Solutions.TbeOp10168

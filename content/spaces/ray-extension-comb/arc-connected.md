@@ -1,7 +1,7 @@
 ---
 value: true
 status: lean
-lean: TopologyByExample.RayExtensionComb.arcConnectedSpace
+lean: TopologyByExample.RayExtensionComb.injectivelyPathConnectedSpace
 ---
 ## Proof
 

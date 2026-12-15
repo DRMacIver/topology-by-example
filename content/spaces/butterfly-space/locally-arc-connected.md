@@ -1,7 +1,7 @@
 ---
 value: true
 status: lean
-lean: TopologyByExample.Butterfly.locallyArcConnectedSpace
+lean: TopologyByExample.Butterfly.locallyInjectivelyPathConnectedSpace
 ---
 ## Proof
 

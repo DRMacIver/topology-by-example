@@ -47,7 +47,7 @@ open TopologyByExample TopologyByExample.OpenProblems TopologyByExample.OpenProb
 countable bouquet of circles realises the row. -/
 theorem proved :
     OtherPropertiesRowMUA8x241T0AndCompletelyNormalAndNotPathConnectedAndLocaH3A7D1F := by
-  have := CountableBouquet.locallyArcConnectedSpace
+  have := CountableBouquet.locallyInjectivelyPathConnectedSpace
   have := BernsteinPlane.locallyConnectedSpace
   have hP : ¬LocallyPathConnectedSpace BernsteinPlane.carrier := fun _ ↦ by
     have := BernsteinPlane.totally_path_disconnected

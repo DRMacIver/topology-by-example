@@ -46,7 +46,7 @@ theorem proved :
   have := ConeLexicographicSquare.not_separableSpace
   have := ConeLexicographicSquare.not_secondCountableTopology
   have := ConeLexicographicSquare.not_completelyNormalSpace
-  have := CountableBouquet.locallyArcConnectedSpace
+  have := CountableBouquet.locallyInjectivelyPathConnectedSpace
   have := CountableBouquet.not_firstCountableTopology
   have : ¬WeaklyLocallyCompactSpace CountableBouquet := fun _ ↦
     CountableBouquet.not_firstCountableTopology

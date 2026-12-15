@@ -26,7 +26,7 @@ open Set Topology TopologicalSpace
 namespace TopologyByExample.DendriteTheory
 
 variable {X : Type*} [MetricSpace X] [CompactSpace X] [LocallyPathConnectedSpace X]
-variable [ArcConnectedSpace X] (hX : NoSimpleClosedCurve X) (a : X) (d : ℕ → X)
+variable [InjectivelyPathConnectedSpace X] (hX : NoSimpleClosedCurve X) (a : X) (d : ℕ → X)
 
 /-- Finitely many source-prefix extensions fit within any prescribed total plane error. -/
 theorem exists_later_planePrefix {n m : ℕ} (hnm : n ≤ m)
@@ -73,7 +73,7 @@ theorem DendriteSpace.exists_plane_embedding {X : Type*} [TopologicalSpace X]
   let : LocallyConnectedSpace X := hX.2.2.2.1
   let := metrizableSpaceMetric X
   let : LocallyPathConnectedSpace X := LocallyConnectedPaths.locallyPathConnectedSpace
-  let : ArcConnectedSpace X := Peano.arcConnectedSpace
+  let : InjectivelyPathConnectedSpace X := Peano.injectivelyPathConnectedSpace
   let a : X := Classical.choice inferInstance
   exact DendriteTheory.exists_plane_embedding hX.2.2.2.2 a (denseSeq X) (denseRange_denseSeq X)
 

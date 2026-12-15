@@ -33,7 +33,7 @@ This file resolves the remaining transfer questions for the one-point compactifi
   countable dispersion set.
 * `preirreducibleSpace_of_onePoint`: one-point compactification reflects hyperconnectedness.
 * `kcSpace_of_onePoint`: one-point compactification reflects the KC property.
-* `locallyArcConnectedSpace_of_onePoint`: one-point compactification reflects local arc
+* `locallyInjectivelyPathConnectedSpace_of_onePoint`: one-point compactification reflects local arc
   connectedness.
 * `semiregularSpace_of_onePoint`: one-point compactification reflects semiregularity.
 * `uniqueSequentialLimitsSpace_of_onePoint`: one-point compactification reflects unique
@@ -47,7 +47,7 @@ This file resolves the remaining transfer questions for the one-point compactifi
 * `not_preconnectedSpace_onePoint_of_compact_nonempty`,
   `not_preconnectedSpace_onePoint_sierpinski`: the one-point compactification of a nonempty
   compact space (in particular `Prop`) is disconnected.
-* `arcConnectedSpace_onePoint_real_sum`: `OnePoint (ℝ ⊕ ℝ)` is arc connected.
+* `injectivelyPathConnectedSpace_onePoint_real_sum`: `OnePoint (ℝ ⊕ ℝ)` is arc connected.
 * `secondCategory_onePoint_of_compact`, `secondCategory_onePoint_cofiniteNat`: the one-point
   compactification of a compact space (in particular `CofiniteTopology ℕ`) is of second category.
 * `ultraconnectedSpace_onePoint_two_leftRay`: `OnePoint (LeftRay ⊕ LeftRay)` is ultraconnected.
@@ -198,10 +198,12 @@ theorem kcSpace_of_onePoint [KCSpace (OnePoint X)] : KCSpace X where
       hcl.preimage OnePoint.continuous_coe
 
 /-- If `OnePoint X` is locally arc connected, then so is `X`, an open subspace. -/
-theorem locallyArcConnectedSpace_of_onePoint [LocallyArcConnectedSpace (OnePoint X)] :
-    LocallyArcConnectedSpace X where
+theorem locallyInjectivelyPathConnectedSpace_of_onePoint [LocallyInjectivelyPathConnectedSpace
+    (OnePoint X)] :
+    LocallyInjectivelyPathConnectedSpace X where
   exists_open x U hU hxU := by
-    obtain ⟨V, hV, hxV, hVU, hArc⟩ := LocallyArcConnectedSpace.exists_open (x : OnePoint X)
+    obtain ⟨V, hV, hxV, hVU, hArc⟩ := LocallyInjectivelyPathConnectedSpace.exists_open
+        (x : OnePoint X)
       (((↑) : X → OnePoint X) '' U) (OnePoint.isOpenEmbedding_coe.isOpenMap _ hU)
       (mem_image_of_mem _ hxU)
     let W : Set X := ((↑) : X → OnePoint X) ⁻¹' V
@@ -233,7 +235,7 @@ theorem locallyArcConnectedSpace_of_onePoint [LocallyArcConnectedSpace (OnePoint
             exact (hV_sub_range z.property).choose_spec
           rw [hcomp]
           exact continuous_subtypeVal }
-    exact ⟨W, hW_open, hxW, hWU, arcConnectedSpace_of_homeomorph he.symm hArc⟩
+    exact ⟨W, hW_open, hxW, hWU, injectivelyPathConnectedSpace_of_homeomorph he.symm hArc⟩
 
 /-- If `OnePoint X` is semiregular, then so is `X`, an open subspace. -/
 theorem semiregularSpace_of_onePoint [SemiregularSpace (OnePoint X)] : SemiregularSpace X where
@@ -511,7 +513,8 @@ private theorem rayLeft_range (x : ℝ) (t : unitInterval) :
 /-- `OnePoint (ℝ ⊕ ℝ)` is arc connected: two points on the same copy of `ℝ` are joined by a
 linear segment, a point and `∞` by `rayLeft` or its mirror image, and points on opposite copies
 by concatenating the two rays at `∞`. -/
-theorem arcConnectedSpace_onePoint_real_sum : ArcConnectedSpace (OnePoint (ℝ ⊕ ℝ)) where
+theorem injectivelyPathConnectedSpace_onePoint_real_sum : InjectivelyPathConnectedSpace (OnePoint
+    (ℝ ⊕ ℝ)) where
   exists_injective_path a b hab := by
     have linPath : ∀ (x y : ℝ), x ≠ y →
         ∃ p : Path ((Sum.inl x : ℝ ⊕ ℝ) : OnePoint (ℝ ⊕ ℝ))

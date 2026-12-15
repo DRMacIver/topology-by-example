@@ -1,7 +1,7 @@
 ---
 value: true
 status: lean
-lean: TopologyByExample.RationalTangentDisc.locallyArcConnectedSpace
+lean: TopologyByExample.RationalTangentDisc.locallyInjectivelyPathConnectedSpace
 ---
 The space $X$ is open in the
 [locally arc connected Niemytzki plane](../niemytzki-plane/locally-arc-connected.md):

@@ -1157,7 +1157,7 @@ private theorem fact7X7QFNMNI6OC : TopologicalSpace.SeparableSpace (spZVUYDOQC5Q
 private theorem factBFRGLX2EOOJY : ContractibleSpace TopologyByExample.RigidDendrite := TopologyByExample.RigidDendrite.contractibleSpace
 private theorem factZLUB55SMCSBR : TopologyByExample.PathPreconnectedSpace TopologyByExample.RigidDendrite :=
   propLogic2ONNXVYZFURY _ _ factBFRGLX2EOOJY (fun _ ↦ «conditional_rule.contractible-implies-path-connected» (X := (TopologyByExample.RigidDendrite)))
-private theorem factENPRA4KVNTAW : TopologyByExample.LocallyArcConnectedSpace TopologyByExample.RigidDendrite :=
+private theorem factENPRA4KVNTAW : TopologyByExample.LocallyInjectivelyPathConnectedSpace TopologyByExample.RigidDendrite :=
   propLogicZ5QG5UVBVFQI _ _ _ Shared01.factMKBUQYRUGJAX Shared01.fact5CAENBKXGFLI (fun _ _ ↦ «conditional_rule.hausdorff-locally-path-connected-implies-locally-arc-connected» (X := (TopologyByExample.RigidDendrite)))
 private theorem fact4PK2TPPQYQRP : ¬(TopologyByExample.BiconnectedSpace TopologyByExample.RigidDendrite) :=
   propLogicT6Q6UI2ZKA6R _ _ _ factENPRA4KVNTAW Shared01.factTVPPVCXOZJQN (fun _ _ ↦ «conditional_rule.biconnected-locally-arc-connected-implies-discrete» (X := (TopologyByExample.RigidDendrite)))

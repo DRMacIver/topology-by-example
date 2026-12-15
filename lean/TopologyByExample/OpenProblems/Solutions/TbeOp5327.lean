@@ -40,8 +40,8 @@ theorem proved :
   have : HasClosedPoint ℝ := hasClosedPoint_of_t1Space
   have := RealLine.not_compactSpace
   have : HasClosedPoint Helly.Space := hasClosedPoint_of_t1Space
-  have := Helly.arcConnectedSpace
-  have := Helly.locallyArcConnectedSpace
+  have := Helly.injectivelyPathConnectedSpace
+  have := Helly.locallyInjectivelyPathConnectedSpace
   have := Helly.not_completelyNormalSpace
   have hNotSep : ¬TopologicalSpace.SeparableSpace (WithDiscreteTopology ℝ) := fun h ↦ by
     obtain ⟨D, hDc, hDd⟩ := h.exists_countable_dense

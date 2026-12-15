@@ -122,8 +122,8 @@ private theorem pathPreconnected_tail {Y : Type*} [TopologicalSpace Y] [PathConn
       · exact hjoin_1
   exact ⟨fun x y ↦ (hjoin_base x).trans (hjoin_base y).symm⟩
 
-private theorem not_arcConnected_tail {Y : Type*} [TopologicalSpace Y] (y₀ : Y) :
-    ¬ ArcConnectedSpace (Tail Y y₀) := by
+private theorem not_injectivelyPathConnected_tail {Y : Type*} [TopologicalSpace Y] (y₀ : Y) :
+    ¬ InjectivelyPathConnectedSpace (Tail Y y₀) := by
   intro hArc
   obtain ⟨p, hp_inj⟩ := hArc.exists_injective_path (Tail.inr 1) (Tail.inl y₀) (by simp)
   let V : Set (Tail Y y₀) := {Tail.inr 0, Tail.inr 1}
@@ -202,7 +202,7 @@ path-connected, non-arc-connected space with non-abelian fundamental group. -/
 theorem curated100Frontier11128 : Curated100Frontier11128 := by
   obtain ⟨y₀⟩ : Nonempty KleinBottle := inferInstance
   refine ⟨Tail KleinBottle y₀, instTailTop, pathPreconnected_tail y₀, ?_,
-    not_arcConnected_tail y₀⟩
+    (fun _ ↦ not_injectivelyPathConnected_tail y₀ inferInstance)⟩
   intro hAb
   apply KleinBottle.not_abelianFundamentalGroupSpace
   refine ⟨fun x a b ↦ ?_⟩
@@ -217,7 +217,7 @@ theorem curated100Frontier11130 : Curated100Frontier11130 := by
     CWManifolds.realProjectiveThreeSpace_pathConnectedSpace
   obtain ⟨y₀⟩ : Nonempty RealProjectiveThreeSpace := inferInstance
   refine ⟨Tail RealProjectiveThreeSpace y₀, instTailTop, pathPreconnected_tail y₀,
-    not_arcConnected_tail y₀, ?_⟩
+    (fun _ ↦ not_injectivelyPathConnected_tail y₀ inferInstance), ?_⟩
   intro hTF
   apply CWManifolds.realProjectiveThreeSpace_not_torsionFreeFundamentalGroup
   refine ⟨fun x g n hn hgn ↦ ?_⟩

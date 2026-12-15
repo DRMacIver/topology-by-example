@@ -30,25 +30,28 @@ namespace TopologyByExample
 variable {X Y : Type*} [TopologicalSpace X] [TopologicalSpace Y]
 
 /-- An open embedding transfers an arc-connected neighborhood basis at each point in its range. -/
-private theorem exists_open_arc_of_openEmbedding [LocallyArcConnectedSpace X] {f : X → Y}
+private theorem exists_open_arc_of_openEmbedding [LocallyInjectivelyPathConnectedSpace X] {f : X →
+    Y}
     (hf : IsOpenEmbedding f) (x : X) (U : Set Y) (hU : IsOpen U) (hx : f x ∈ U) :
-    ∃ V : Set Y, IsOpen V ∧ f x ∈ V ∧ V ⊆ U ∧ ArcConnectedSpace V := by
-  obtain ⟨W, ho, hw, hs, hArc⟩ := LocallyArcConnectedSpace.exists_open x (f ⁻¹' U)
+    ∃ V : Set Y, IsOpen V ∧ f x ∈ V ∧ V ⊆ U ∧ InjectivelyPathConnectedSpace V := by
+  obtain ⟨W, ho, hw, hs, hArc⟩ := LocallyInjectivelyPathConnectedSpace.exists_open x (f ⁻¹' U)
     (hU.preimage hf.continuous) hx
   exact ⟨f '' W, hf.isOpenMap W ho, mem_image_of_mem f hw, image_subset_iff.mpr hs,
-    (Homeomorph.arcConnectedSpace_iff (hf.isEmbedding.homeomorphImage W)).mp hArc⟩
+    (Homeomorph.injectivelyPathConnectedSpace_iff (hf.isEmbedding.homeomorphImage W)).mp hArc⟩
 
 /-- Multiplying a point preserves local arc connectedness in a T₁ space. -/
-theorem WithOrigins.locallyArcConnectedSpace {ι : Type*} {p : X} [T1Space X]
-    [LocallyArcConnectedSpace X] : LocallyArcConnectedSpace (WithOrigins X p ι) := by
+theorem WithOrigins.locallyInjectivelyPathConnectedSpace {ι : Type*} {p : X} [T1Space X]
+    [LocallyInjectivelyPathConnectedSpace X] : LocallyInjectivelyPathConnectedSpace
+        (WithOrigins X p ι) := by
   refine ⟨fun q U hU hq ↦ ?_⟩
   obtain ⟨x, i, rfl⟩ := exists_mk q
   exact exists_open_arc_of_openEmbedding (isOpenEmbedding_chart i) x U hU hq
 
 /-- Each of the charts of the everywhere doubled line transfers the real line's local arcs. -/
-theorem EverywhereDoubledLine.locallyArcConnectedSpace :
-    LocallyArcConnectedSpace EverywhereDoubledLine := by
-  let : LocallyArcConnectedSpace ℝ := locallyArcConnectedSpace_of_normedSpace
+theorem EverywhereDoubledLine.locallyInjectivelyPathConnectedSpace :
+    LocallyInjectivelyPathConnectedSpace EverywhereDoubledLine := by
+  let : LocallyInjectivelyPathConnectedSpace ℝ
+      := locallyInjectivelyPathConnectedSpace_of_normedSpace
   refine ⟨fun q U hU hq ↦ ?_⟩
   simpa using exists_open_arc_of_openEmbedding (isOpenEmbedding_chart q) (coord q) U hU
     (by simpa using hq)
@@ -94,9 +97,9 @@ private theorem injective_path_constant_coord {x y : X} (p : Path x y) (hp : Fun
 
 /-- When the base embeds continuously in the real line, two different origins cannot be
 joined by an injective path. -/
-theorem WithOrigins.not_arcConnectedSpace {ι : Type*} [Nontrivial ι] {p : X} [T1Space X]
+theorem WithOrigins.not_injectivelyPathConnectedSpace {ι : Type*} [Nontrivial ι] {p : X} [T1Space X]
     (f : X → ℝ) (hf : Continuous f) (hi : Function.Injective f) :
-    ¬ ArcConnectedSpace (WithOrigins X p ι) := by
+    ¬ InjectivelyPathConnectedSpace (WithOrigins X p ι) := by
   intro ha
   obtain ⟨i, j, hij⟩ := exists_pair_ne ι
   obtain ⟨q, hq⟩ := ha.exists_injective_path (origin i) (origin j) (origin_injective.ne hij)
@@ -127,23 +130,27 @@ theorem WithOrigins.not_arcConnectedSpace {ι : Type*} [Nontrivial ι] {p : X} [
   exact hij (origin_injective (by simpa [A] using h1 : origin j = origin i)).symm
 
 /-- The line with any number of origins is locally arc connected. -/
-theorem locallyArcConnectedSpace_lineWithOrigins {ι : Type*} :
-    LocallyArcConnectedSpace (LineWithOrigins ι) := by
-  let : LocallyArcConnectedSpace ℝ := locallyArcConnectedSpace_of_normedSpace
-  exact WithOrigins.locallyArcConnectedSpace
+theorem locallyInjectivelyPathConnectedSpace_lineWithOrigins {ι : Type*} :
+    LocallyInjectivelyPathConnectedSpace (LineWithOrigins ι) := by
+  let : LocallyInjectivelyPathConnectedSpace ℝ
+      := locallyInjectivelyPathConnectedSpace_of_normedSpace
+  exact WithOrigins.locallyInjectivelyPathConnectedSpace
 
 /-- The line with at least two origins is not arc connected. -/
-theorem not_arcConnectedSpace_lineWithOrigins {ι : Type*} [Nontrivial ι] :
-    ¬ ArcConnectedSpace (LineWithOrigins ι) :=
-  WithOrigins.not_arcConnectedSpace id continuous_id Function.injective_id
+theorem not_injectivelyPathConnectedSpace_lineWithOrigins {ι : Type*} [Nontrivial ι] :
+    ¬ InjectivelyPathConnectedSpace (LineWithOrigins ι) :=
+  WithOrigins.not_injectivelyPathConnectedSpace id continuous_id Function.injective_id
 
 /-- The telophase space is locally arc connected. -/
-theorem Telophase.locallyArcConnectedSpace : LocallyArcConnectedSpace Telophase := by
-  let : LocallyArcConnectedSpace unitInterval := locallyArcConnectedSpace_unitInterval
-  exact WithOrigins.locallyArcConnectedSpace
+theorem Telophase.locallyInjectivelyPathConnectedSpace : LocallyInjectivelyPathConnectedSpace
+    Telophase := by
+  let : LocallyInjectivelyPathConnectedSpace unitInterval
+      := locallyInjectivelyPathConnectedSpace_unitInterval
+  exact WithOrigins.locallyInjectivelyPathConnectedSpace
 
 /-- The two copies of the endpoint prevent arc connectedness of the telophase space. -/
-theorem Telophase.not_arcConnectedSpace : ¬ ArcConnectedSpace Telophase :=
-  WithOrigins.not_arcConnectedSpace Subtype.val continuous_subtypeVal Subtype.val_injective
+theorem Telophase.not_injectivelyPathConnectedSpace : ¬ InjectivelyPathConnectedSpace Telophase :=
+  WithOrigins.not_injectivelyPathConnectedSpace Subtype.val continuous_subtypeVal
+      Subtype.val_injective
 
 end TopologyByExample

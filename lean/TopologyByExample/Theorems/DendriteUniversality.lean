@@ -27,7 +27,8 @@ open Set Topology TopologicalSpace
 namespace TopologyByExample.DendriteTheory
 
 variable {X Y : Type*} [MetricSpace X] [CompactSpace X] [LocallyPathConnectedSpace X]
-variable [ArcConnectedSpace X] [MetricSpace Y] [LocallyPathConnectedSpace Y] [ArcConnectedSpace Y]
+variable [InjectivelyPathConnectedSpace X] [MetricSpace Y] [LocallyPathConnectedSpace Y]
+    [InjectivelyPathConnectedSpace Y]
 variable (hX : NoSimpleClosedCurve X) (a : X) (d : ℕ → X) (P : Set Y)
 variable (hY : NoSimpleClosedCurve Y) (hP : MeetsSubcontinua P) (hPc : P.Countable)
 variable (hbranch : ∀ p ∈ P, Infinite (ConnectedComponents ({p}ᶜ : Set Y)))
@@ -88,9 +89,9 @@ theorem DendriteSpace.exists_embedding_into_branching {X Y : Type*}
   let := metrizableSpaceMetric X
   let := metrizableSpaceMetric Y
   let : LocallyPathConnectedSpace X := LocallyConnectedPaths.locallyPathConnectedSpace
-  let : ArcConnectedSpace X := Peano.arcConnectedSpace
+  let : InjectivelyPathConnectedSpace X := Peano.injectivelyPathConnectedSpace
   let : LocallyPathConnectedSpace Y := LocallyConnectedPaths.locallyPathConnectedSpace
-  let : ArcConnectedSpace Y := Peano.arcConnectedSpace
+  let : InjectivelyPathConnectedSpace Y := Peano.injectivelyPathConnectedSpace
   let a : X := Classical.choice inferInstance
   exact DendriteTheory.exists_embedding_into_branching_target hX.2.2.2.2 a (denseSeq X) P
     hY.2.2.2.2 hP hPc hbranch (denseRange_denseSeq X) hPne

@@ -17,7 +17,7 @@ the hub. A set `U` is open when its trace on each spine is open, and, if `∗ �
 lower ray of every spine and all of every spine except for countably many spines.
 
 * The space has cardinality `𝔠`.
-* It is locally arc connected (arcs here are injective paths): a point of a spine has small
+* It is Hausdorff, and locally arc connected: a point of a spine has small
   open intervals of its spine as neighbourhoods; an open set `U ∋ ∗` contains the open *star*
   of points `(i, t)` with `(i, t') ∈ U` for all `t' ≤ t`, and two points of the star are joined
   inside it by an arc along a spine or through the hub, using `u ↦ (i, s + 1 - 1/u)` near the hub.
@@ -26,7 +26,8 @@ lower ray of every spine and all of every spine except for countably many spines
   many spines from a neighbourhood of the hub.
 
 This file was written by Claude Opus 5.5 (Anthropic's AI model) working under the direction of
-Deklan Webster.
+Deklan Webster. The Hausdorff property was added by Claude Opus 5.5 working under the direction of
+David R. MacIver.
 -/
 
 @[expose] public section
@@ -107,9 +108,9 @@ def restrictPath {X : Type*} [TopologicalSpace X] {V : Set X} {x y : X} (p : Pat
   target' := Subtype.ext p.target
 
 /-- A set in which any two distinct points are joined by an injective path is arc connected. -/
-theorem arcConnectedSpace_of {X : Type*} [TopologicalSpace X] {V : Set X}
+theorem injectivelyPathConnectedSpace_of {X : Type*} [TopologicalSpace X] {V : Set X}
     (h : ∀ x ∈ V, ∀ y ∈ V, x ≠ y → ∃ p : Path x y, Injective p ∧ ∀ u, p u ∈ V) :
-    TopologyByExample.ArcConnectedSpace V := by
+    TopologyByExample.InjectivelyPathConnectedSpace V := by
   refine ⟨fun x y hxy ↦ ?_⟩
   obtain ⟨p, hp, hpV⟩ := h x.val x.property y.val y.property fun h' ↦ hxy (Subtype.ext h')
   exact ⟨restrictPath p hpV, fun u v huv ↦ hp (congrArg Subtype.val huv)⟩
@@ -298,9 +299,9 @@ theorem legPath_mem_star {U : Set Space} {i s : ℝ} (hs : arm i s ∈ star U) (
     exact arm_mem_star.2 fun t' ht' ↦ arm_mem_star.1 hs t' (ht'.trans hts)
 
 /-- Stars are arc connected. -/
-theorem arcConnectedSpace_star {U : Set Space} :
-    TopologyByExample.ArcConnectedSpace (star U) := by
-  refine arcConnectedSpace_of fun x hx y hy hxy ↦ ?_
+theorem injectivelyPathConnectedSpace_star {U : Set Space} :
+    TopologyByExample.InjectivelyPathConnectedSpace (star U) := by
+  refine injectivelyPathConnectedSpace_of fun x hx y hy hxy ↦ ?_
   rcases eq_hub_or_arm x with rfl | ⟨i, a, rfl⟩ <;>
     rcases eq_hub_or_arm y with rfl | ⟨j, b, rfl⟩
   · exact absurd rfl hxy
@@ -349,21 +350,83 @@ theorem isOpen_arm_image_Ioo (i c d : ℝ) : IsOpen (arm i '' Ioo c d) := by
     exact absurd ht (arm_ne_hub i t)
 
 /-- The hedgehog is locally arc connected. -/
-theorem locallyArcConnectedSpace : TopologyByExample.LocallyArcConnectedSpace Space := by
+theorem locallyInjectivelyPathConnectedSpace :
+    TopologyByExample.LocallyInjectivelyPathConnectedSpace Space := by
   refine ⟨fun x U hU hx ↦ ?_⟩
   rcases eq_hub_or_arm x with rfl | ⟨i, t, rfl⟩
-  · exact ⟨star U, isOpen_star hU hx, hub_mem_star U, star_subset hx, arcConnectedSpace_star⟩
+  · exact ⟨star U, isOpen_star hU hx, hub_mem_star U, star_subset hx,
+      injectivelyPathConnectedSpace_star⟩
   · obtain ⟨ε, hε, hball⟩ := Metric.isOpen_iff.1 (hU.1 i) t hx
     refine ⟨arm i '' Ioo (t - ε) (t + ε), isOpen_arm_image_Ioo i _ _,
       ⟨t, ⟨by linarith, by linarith⟩, rfl⟩, ?_, ?_⟩
     · rintro _ ⟨r, hr, rfl⟩
       exact hball (by rw [Real.ball_eq_Ioo]; exact hr)
-    · refine arcConnectedSpace_of fun x hx y hy hxy ↦ ?_
+    · refine injectivelyPathConnectedSpace_of fun x hx y hy hxy ↦ ?_
       obtain ⟨a, ha, rfl⟩ := hx
       obtain ⟨b, hb, rfl⟩ := hy
       have hab : a ≠ b := fun h ↦ hxy (by rw [h])
       exact ⟨segPath i a b, segPath_injective hab, fun u ↦
         ⟨_, seg_mem (convex_Ioo _ _) ha hb u, rfl⟩⟩
+
+/-- The hub together with everything off the upper part `[c, ∞)` of spine `i`. -/
+theorem isOpen_away (i c : ℝ) : IsOpen {z : Space | ∀ s, z = arm i s → s < c} := by
+  refine ⟨fun j ↦ ?_, fun _ ↦ ⟨fun j ↦ ⟨c, fun t ht s hs ↦ (arm_inj.1 hs).2 ▸ ht⟩, ?_⟩⟩
+  · by_cases hij : j = i
+    · subst hij
+      convert isOpen_Iio (a := c) using 1
+      ext t
+      simp only [mem_preimage, mem_ofPred_eq, mem_Iio]
+      exact ⟨fun h ↦ h t rfl, fun h s hs ↦ (arm_inj.1 hs).2 ▸ h⟩
+    · convert isOpen_univ using 1
+      ext t
+      simp only [mem_preimage, mem_ofPred_eq, mem_univ, iff_true]
+      exact fun s hs ↦ absurd (arm_inj.1 hs).1 hij
+  · refine (countable_singleton i).mono ?_
+    rintro j ⟨t, ht⟩
+    by_contra hji
+    exact ht fun s hs ↦ absurd (arm_inj.1 hs).1 hji
+
+/-- The hub and a spine point have disjoint neighbourhoods. -/
+theorem separate_hub (i t : ℝ) : ∃ u v : Set Space, IsOpen u ∧ IsOpen v ∧ hub ∈ u ∧
+    arm i t ∈ v ∧ Disjoint u v := by
+  refine ⟨_, _, isOpen_away i (t - 1), isOpen_arm_image_Ioo i (t - 1) (t + 1),
+    fun s hs ↦ absurd hs.symm (arm_ne_hub i s), ⟨t, ⟨by linarith, by linarith⟩, rfl⟩, ?_⟩
+  refine Set.disjoint_left.2 fun z hz ⟨s, hs, hzs⟩ ↦ ?_
+  exact absurd (hz s hzs.symm) (not_lt.2 hs.1.le)
+
+/-- Two points of one spine have disjoint neighbourhoods. -/
+theorem separate_arm (i : ℝ) {t u : ℝ} (htu : t < u) : ∃ v w : Set Space, IsOpen v ∧
+    IsOpen w ∧ arm i t ∈ v ∧ arm i u ∈ w ∧ Disjoint v w := by
+  refine ⟨_, _, isOpen_arm_image_Ioo i (t - 1) ((t + u) / 2),
+    isOpen_arm_image_Ioo i ((t + u) / 2) (u + 1), ⟨t, ⟨by linarith, by linarith⟩, rfl⟩,
+    ⟨u, ⟨by linarith, by linarith⟩, rfl⟩, ?_⟩
+  refine Set.disjoint_left.2 fun z ⟨a, ha, haz⟩ ⟨b, hb, hbz⟩ ↦ ?_
+  have := (arm_inj.1 (hbz.trans haz.symm)).2
+  linarith [ha.2, hb.1]
+
+/-- The hedgehog is Hausdorff. -/
+instance : T2Space Space := by
+  refine ⟨fun x y hxy ↦ ?_⟩
+  rcases eq_hub_or_arm x with rfl | ⟨i, t, rfl⟩ <;> rcases eq_hub_or_arm y with rfl | ⟨j, u, rfl⟩
+  · exact absurd rfl hxy
+  · exact separate_hub j u
+  · obtain ⟨v, w, hv, hw, hx, hy, hd⟩ := separate_hub i t
+    exact ⟨w, v, hw, hv, hy, hx, hd.symm⟩
+  · by_cases hij : i = j
+    · subst hij
+      rcases lt_or_gt_of_ne (fun h : t = u ↦ hxy (by rw [h])) with h | h
+      · exact separate_arm i h
+      · obtain ⟨v, w, hv, hw, hx, hy, hd⟩ := separate_arm i h
+        exact ⟨w, v, hw, hv, hy, hx, hd.symm⟩
+    · refine ⟨_, _, isOpen_arm_image_Ioo i (t - 1) (t + 1), isOpen_arm_image_Ioo j (u - 1) (u + 1),
+        ⟨t, ⟨by linarith, by linarith⟩, rfl⟩, ⟨u, ⟨by linarith, by linarith⟩, rfl⟩, ?_⟩
+      exact Set.disjoint_left.2 fun z ⟨a, _, haz⟩ ⟨b, _, hbz⟩ ↦
+        hij (arm_inj.1 (haz.trans hbz.symm)).1
+
+/-- The hedgehog is locally connected by arcs. -/
+theorem locallyArcConnectedSpace : TopologyByExample.LocallyArcConnectedSpace Space :=
+  have := locallyInjectivelyPathConnectedSpace
+  .of_locallyInjectivelyPathConnectedSpace
 
 /-! ### Tightness and cardinality -/
 

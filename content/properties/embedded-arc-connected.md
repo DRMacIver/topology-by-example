@@ -3,7 +3,7 @@ name: Connected by embedded arcs
 role: secondary
 cross_ids:
   pi-base: P000095
-lean: TopologyByExample.EmbeddedArcs.Connected X
+lean: TopologyByExample.ArcConnectedSpace X
 lean_invariant: TopologyByExample.EmbeddedArcs.connected_iff
 forms:
   adjective: connected by embedded arcs
