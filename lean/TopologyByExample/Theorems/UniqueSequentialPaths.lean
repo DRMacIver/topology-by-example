@@ -18,7 +18,8 @@ that the quotient map is closed, so the quotient is Hausdorff. An arc there maps
 an injective path in the original space.
 
 This file was written by Codex (OpenAI's AI model) working under the direction of
-Deklan Webster.
+Deklan Webster. The section on KC spaces, where injective paths are arcs, was added by Claude Opus
+5.5 (Anthropic's AI model) working under the direction of David R. MacIver.
 -/
 
 public section
@@ -113,5 +114,35 @@ theorem totallyPathDisconnectedSpace_of_uniqueSequentialLimitsSpace_of_mk_lt_con
   apply h.not_ge
   simpa only [mk_unitInterval, lift_continuum, lift_uzero] using
     lift_mk_le_lift_mk_of_injective hr
+
+/-! ### KC spaces -/
+
+omit [UniqueSequentialLimitsSpace X] in
+/-- In a KC space, an injective path is a closed map, hence an arc. -/
+theorem ArcConnectedSpace.of_kcSpace [KCSpace X] (h : InjectivelyPathConnectedSpace X) :
+    ArcConnectedSpace X := by
+  refine ⟨fun x y hxy ↦ ?_⟩
+  obtain ⟨p, hp⟩ := h.exists_injective_path x y hxy
+  refine ⟨p, (IsClosedEmbedding.of_continuous_injective_isClosedMap p.continuous hp
+    fun C hC ↦ ?_).isEmbedding⟩
+  exact KCSpace.isClosed_of_isCompact _ (hC.isCompact.image p.continuous)
+
+omit [UniqueSequentialLimitsSpace X] in
+/-- Subspaces of KC spaces are KC. -/
+theorem kcSpace_subtype [KCSpace X] (V : Set X) : KCSpace V := by
+  refine ⟨fun s hs ↦ ?_⟩
+  have h := KCSpace.isClosed_of_isCompact _ (hs.image continuous_subtypeVal)
+  have h2 : IsClosed ((Subtype.val : V → X) ⁻¹' (Subtype.val '' s)) :=
+    h.preimage continuous_subtypeVal
+  rwa [Subtype.val_injective.preimage_image] at h2
+
+omit [UniqueSequentialLimitsSpace X] in
+/-- In a KC space, local injective path connectedness is local arc connectedness. -/
+theorem LocallyArcConnectedSpace.of_kcSpace [KCSpace X]
+    (h : LocallyInjectivelyPathConnectedSpace X) : LocallyArcConnectedSpace X := by
+  refine ⟨fun x U hU hx ↦ ?_⟩
+  obtain ⟨V, hv, hxv, hs, hc⟩ := h.exists_open x U hU hx
+  have := kcSpace_subtype V
+  exact ⟨V, hv, hxv, hs, .of_kcSpace hc⟩
 
 end TopologyByExample

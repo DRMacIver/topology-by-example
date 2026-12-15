@@ -733,7 +733,9 @@ private lemma puncturedLongRay_not_countablyParacompact :
 
 /-- Solution to TBE-OP-9466. -/
 theorem tbeOp9466 : TopologyByExample.OpenProblems.FrontierMined.Curated100Frontier9466 :=
-  ⟨PuncturedConeOmegaOne, inferInstance, puncturedCone_injectivelyPathConnected,
+  ⟨PuncturedConeOmegaOne, inferInstance, (haveI := puncturedCone_t2
+    haveI := puncturedCone_injectivelyPathConnected
+    .of_injectivelyPathConnectedSpace),
     puncturedCone_locallyRelativelyCompact, puncturedCone_not_countablyParacompact⟩
 
 /-- Solution to TBE-OP-9725. -/

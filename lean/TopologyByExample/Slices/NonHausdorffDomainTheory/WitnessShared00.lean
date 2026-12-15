@@ -68,6 +68,7 @@ public import TopologyByExample.Spaces.DuncanSpace
 public import TopologyByExample.Spaces.DuplicateBranchSpace
 public import TopologyByExample.Spaces.EitherOr
 public import TopologyByExample.Spaces.ErdosClopen
+public import TopologyByExample.Spaces.ErdosInfinity
 public import TopologyByExample.Spaces.ErdosProfile
 public import TopologyByExample.Spaces.ErdosProperties
 public import TopologyByExample.Spaces.ErdosSigmaCompact

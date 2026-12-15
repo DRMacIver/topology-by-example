@@ -29,7 +29,8 @@ open TopologyByExample.OpenProblems.FrontierMined
 /-- TBE-OP-10680: a contractible space that is neither arc connected nor pseudocompact. -/
 theorem curated100Frontier10680 : Curated100Frontier10680 :=
   ⟨LineWithStickyPoint, inferInstance, LineWithStickyPoint.contractibleSpace,
-    LineWithStickyPoint.not_injectivelyPathConnectedSpace,
+    fun h ↦ LineWithStickyPoint.not_injectivelyPathConnectedSpace
+      (haveI := h; inferInstance),
         LineWithStickyPoint.not_pseudocompactSpace⟩
 
 end TopologyByExample.OpenProblems.Solutions.TbeOp10680

@@ -7,6 +7,7 @@ module
 
 public import TopologyByExample.Theorems.ArcConnectedness
 public import TopologyByExample.Theorems.UniqueSequentialLimits
+import TopologyByExample.Theorems.UniqueSequentialPaths
 public import TopologyByExample.Theorems.DomainTheoryOperatorTransfers
 public import TopologyByExample.Theorems.InjectivePathConcat
 public import TopologyByExample.OpenProblems.FrontierMined.Curated100Shard04
@@ -283,7 +284,7 @@ theorem not_t2Space : ¬ T2Space (OnePoint E) := by
 /-- TBE-OP-8692 has a positive answer. -/
 theorem curated100Frontier8692 :
     TopologyByExample.OpenProblems.FrontierMined.Curated100Frontier8692 :=
-  ⟨OnePoint E, inferInstance, TopologyByExample.OnePoint.kcSpace_of_t2_of_firstCountable,
-    locallyInjectivelyPathConnectedSpace, not_t2Space⟩
+  have : KCSpace (OnePoint E) := TopologyByExample.OnePoint.kcSpace_of_t2_of_firstCountable
+  ⟨OnePoint E, inferInstance, this, .of_kcSpace locallyInjectivelyPathConnectedSpace, not_t2Space⟩
 
 end TopologyByExample.OpenProblems.Solutions.TbeOp8692

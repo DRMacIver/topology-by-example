@@ -40,7 +40,8 @@ theorem curated100Frontier10722 :
     RigidDendrite.not_hasIsolatedPoint ⟨x, hx⟩
   have := Spaces.OpenDense.t1Space hY
   exact ⟨Spaces.OpenDense.X RigidDendrite, inferInstance,
-      Spaces.OpenDense.injectivelyPathConnectedSpace,
+    Spaces.OpenDense.arcConnectedSpace fun _ hγ hinj ↦
+      RigidDendrite.interior_range_eq_empty_of_injective hγ hinj,
     Spaces.OpenDense.rigidSpace hY, Spaces.OpenDense.notSober⟩
 
 end TopologyByExample.OpenProblems.Solutions.TbeOp10722

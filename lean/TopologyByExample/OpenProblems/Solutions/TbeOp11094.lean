@@ -134,6 +134,7 @@ theorem not_isMeagre_univ : ¬ IsMeagre (univ : Set S) := by
 /-- `TBE-OP-11094` has a positive answer. -/
 theorem curated100Frontier11094 :
     TopologyByExample.OpenProblems.FrontierMined.Curated100Frontier11094 :=
-  ⟨S, inferInstance, injectivelyPathConnectedSpace, not_isMeagre_univ, not_baireSpace⟩
+  ⟨S, inferInstance, (haveI := injectivelyPathConnectedSpace
+    .of_injectivelyPathConnectedSpace), not_isMeagre_univ, not_baireSpace⟩
 
 end TopologyByExample.OpenProblems.Solutions.TbeOp11094
