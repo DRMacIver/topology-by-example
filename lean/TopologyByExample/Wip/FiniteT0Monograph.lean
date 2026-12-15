@@ -8,10 +8,13 @@ module
 public import TopologyByExample.Slices.FiniteT0.OpenLattice
 public import TopologyByExample.Wip.FiniteT0BabelLocal
 public import TopologyByExample.Wip.FiniteT0BabelTail
+public import TopologyByExample.Wip.FiniteT0Cancellation
 public import TopologyByExample.Wip.FiniteT0Compact
 public import TopologyByExample.Wip.FiniteT0RefinementArbitrary
 public import TopologyByExample.Wip.FiniteT0SmallSplittingHomology
 public import TopologyByExample.Wip.FiniteT0SparseProductSize
+public import TopologyByExample.Wip.FiniteT0SurfaceSymmetry
+public import TopologyByExample.Wip.FiniteT0VoltageConnected
 
 /-!
 # Finite spaces, the witness catalogue and the Babel products
