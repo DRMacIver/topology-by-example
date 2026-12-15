@@ -16,7 +16,7 @@
            real-projective-plane]
 - id: metric
   name: Other metrizable spaces
-  spaces: [rationals, cantor-set, real-power, hilbert-cube, rationals-power, baire-space,
+  spaces: [rationals, cantor-set, real-power, punctured-real-power, antipodal-sequences, hilbert-cube, rationals-power, baire-space,
            baire-metric-c, finite-support-sequences, special-luzin-set, generic-luzin-set, reciprocal-sequence-and-interval, punctured-open-interval, three-real-lines, four-real-lines, two-closed-intervals, three-closed-intervals, two-closed-rays-and-interval, two-closed-rays-and-two-intervals, two-closed-rays-interval-and-point, closure-fourteen-set-example, fourteen-set-original, fourteen-set-complement, closed-interval-two-points, duncan-space, irrational-coordinate-plane, hyperbolic-region, real-line-plus-point, real-line-times-naturals, rationals-times-discrete-reals]
 - id: continuum-products
   name: Infinite products and subspaces
@@ -37,6 +37,7 @@
            omega-one-power, finite-support-ordinal-power, omega-one-closed-extension, omega-one-power-closed-extension,
            cone-lexicographic-square, left-ray-omega-one, cofinite-left-ray-omega-one, cofinite-right-ray-omega-one-plus-one,
            right-order-topologies, right-order-integers, closed-ray-topologies, right-order-reals-times-discrete-reals,
+           upper-set-supercontinuum-ordinal,
            nested-interval, nested-interval-continuum, poset-two-zeros, suslin-line,
            countable-subsets-omega-one-times-omega-one, countable-subsets-omega-one, cp-omega-one-plus-one, lex-finitely-supported-integer-functions]
 - id: planks
@@ -159,7 +160,7 @@
   name: Polish, infinite-dimensional, and rigid spaces
   spaces: [pol-compactum, rsw-space, compact-cubes, disjoint-cubes, hilbert-cube-with-tail,
            compact-uncountable-star, uncountable-petal-bouquet, rigid-dendrite,
-           open-rigid-dendrite, rigid-hilbert-cube, rigid-real-power, rigid-square,
+           open-rigid-dendrite, rigid-hilbert-cube, rigid-real-power, rigid-square, rigid-bouquet-plane,
            van-mill-boolean-group, punctured-van-mill-group,
            large-rigid-dyadic-continuum, punctured-large-rigid-dyadic-continuum, nonseparable-rigid-cw-complex-component, nonseparable-rigid-cw-complex, punctured-rigid-square-sum, rigid-rational-sequence-space]
 - id: scattered-and-dowker

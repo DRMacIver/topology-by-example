@@ -23,6 +23,7 @@ public import TopologyByExample.Operators.ProductTransfers
 public import TopologyByExample.Operators.SmythPowerdomain.Basic
 public import TopologyByExample.Operators.SmythPowerdomain.Rat
 public import TopologyByExample.Operators.Sum
+public import TopologyByExample.Spaces.AntipodalSequences
 public import TopologyByExample.Spaces.ArensFort
 public import TopologyByExample.Spaces.BernsteinConnectedSet
 public import TopologyByExample.Spaces.BernsteinTPDCorkscrew
@@ -239,12 +240,14 @@ public import TopologyByExample.Theorems.Networks
 public import TopologyByExample.Theorems.OnePointWithTop
 public import TopologyByExample.Theorems.OpenNatExtension
 public import TopologyByExample.Theorems.OrderCountablyMetacompact
+public import TopologyByExample.Theorems.OrderExtra
 public import TopologyByExample.Theorems.OrderMore
 public import TopologyByExample.Theorems.OrderMoreCozero
 public import TopologyByExample.Theorems.OrdinalCardinalities
 public import TopologyByExample.Theorems.OrdinalCardinalityRemainder
 public import TopologyByExample.Theorems.PSpaces
 public import TopologyByExample.Theorems.PSpacesPermanence
+public import TopologyByExample.Theorems.PairVectors
 public import TopologyByExample.Theorems.Paracompactness
 public import TopologyByExample.Theorems.PointGames
 public import TopologyByExample.Theorems.PolishBiconnectedDispersion
@@ -1505,6 +1508,9 @@ example : TopologyByExample.ArcConnectedSpace TopologyByExample.SizeThreeGapReso
 -- l1-supercontinuum: cardinality-at-most-2-to-c = false
 example : ¬(Cardinal.mk TopologyByExample.SizeThreeGapResolutions.L1SuperContinuum ≤ 2 ^ Cardinal.continuum) :=
     TopologyByExample.SizeThreeGapResolutions.l1SuperContinuum_not_cardinalityAtMostTwoToC
+-- l1-supercontinuum: closed-discrete-continuum = true
+example : ∃ s : Set TopologyByExample.SizeThreeGapResolutions.L1SuperContinuum, IsClosed s ∧ IsDiscrete s ∧ Cardinal.continuum ≤ Cardinal.mk s :=
+    TopologyByExample.l1SuperContinuum_closedDiscreteContinuum
 -- l1-supercontinuum: completely-metrizable = true
 example : TopologicalSpace.IsCompletelyMetrizableSpace TopologyByExample.SizeThreeGapResolutions.L1SuperContinuum :=
     TopologyByExample.SizeThreeGapResolutions.l1SuperContinuum_completelyMetrizable
@@ -1514,6 +1520,9 @@ example : ContractibleSpace TopologyByExample.SizeThreeGapResolutions.L1SuperCon
 -- l1-supercontinuum: locally-arc-connected = true
 example : TopologyByExample.LocallyArcConnectedSpace TopologyByExample.SizeThreeGapResolutions.L1SuperContinuum :=
     TopologyByExample.SizeThreeGapResolutions.l1SuperContinuum_locallyArcConnected
+-- l1-supercontinuum: real-tvs-topology = true
+example : TopologyByExample.RealVectorTopologySpace TopologyByExample.SizeThreeGapResolutions.L1SuperContinuum :=
+    TopologyByExample.vectorTopology
 -- l1-supercontinuum: torsion-homeomorphism-group = false
 example : ¬(TopologyByExample.TorsionHomeomorphismGroup TopologyByExample.SizeThreeGapResolutions.L1SuperContinuum) :=
     TopologyByExample.SampleTrivialResolutions.l1SuperContinuum_not_torsionHomeo
@@ -2101,6 +2110,20 @@ noncomputable example : TopologicalSpace (TopologyByExample.OpenExtension (ℝ �
 -- punctured-open-interval-open-extension: arc-connected = true
 example : TopologyByExample.ArcConnectedSpace (TopologyByExample.OpenExtension (ℝ ⊕ ℝ)) :=
     TopologyByExample.arcConnectedSpace_openExtension_realSum
+-- punctured-real-power
+noncomputable example : TopologicalSpace TopologyByExample.AntipodalSequences.Punctured := inferInstance
+-- punctured-real-power: contractible = true
+example : ContractibleSpace TopologyByExample.AntipodalSequences.Punctured :=
+    TopologyByExample.AntipodalSequences.punctured_contractible
+-- punctured-real-power: polish = true
+example : TopologicalSpace.SeparableSpace TopologyByExample.AntipodalSequences.Punctured ∧ TopologicalSpace.IsCompletelyMetrizableSpace TopologyByExample.AntipodalSequences.Punctured :=
+    TopologyByExample.AntipodalSequences.punctured_polish
+-- Condition nonempty of punctured-real-power
+example : Nonempty TopologyByExample.AntipodalSequences.Punctured :=
+    TopologyByExample.AntipodalSequences.punctured_nonempty
+-- Condition nontrivial of punctured-real-power
+example : Nontrivial TopologyByExample.AntipodalSequences.Punctured :=
+    TopologyByExample.AntipodalSequences.punctured_nontrivial
 -- real-indexed-sequential-fan
 noncomputable example : TopologicalSpace TopologyByExample.ContinuumSequentialFan := inferInstance
 -- real-indexed-sequential-fan: cardinality-c = true

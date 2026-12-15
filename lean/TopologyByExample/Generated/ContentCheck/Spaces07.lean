@@ -23,6 +23,7 @@ public import TopologyByExample.Operators.ProductTransfers
 public import TopologyByExample.Operators.SmythPowerdomain.Basic
 public import TopologyByExample.Operators.SmythPowerdomain.Rat
 public import TopologyByExample.Operators.Sum
+public import TopologyByExample.Spaces.AntipodalSequences
 public import TopologyByExample.Spaces.ArensHomeoFixed
 public import TopologyByExample.Spaces.BaireSpace
 public import TopologyByExample.Spaces.BasicSeparation
@@ -200,6 +201,7 @@ public import TopologyByExample.Theorems.DispersionPoint
 public import TopologyByExample.Theorems.DispersionSetOnlyMainClosures
 public import TopologyByExample.Theorems.DomainTheoryOperatorTransfers
 public import TopologyByExample.Theorems.DomainTheoryProperties
+public import TopologyByExample.Theorems.Door
 public import TopologyByExample.Theorems.DoubleJones
 public import TopologyByExample.Theorems.Dowker
 public import TopologyByExample.Theorems.DowkerAlephTwo.Ordinals
@@ -264,6 +266,7 @@ public import TopologyByExample.Theorems.OrdinalCardinalities
 public import TopologyByExample.Theorems.OrdinalCardinalityRemainder
 public import TopologyByExample.Theorems.PSpaces
 public import TopologyByExample.Theorems.PSpacesPermanence
+public import TopologyByExample.Theorems.PairVectors
 public import TopologyByExample.Theorems.ParaIsolated
 public import TopologyByExample.Theorems.Paracompactness
 public import TopologyByExample.Theorems.PiBases
@@ -2157,6 +2160,9 @@ example : TopologyByExample.StronglyTwoHomogeneousSpace ℝ :=
 -- real-line: strongly-locally-homogeneous = true
 example : TopologyByExample.StronglyLocallyHomogeneousSpace ℝ :=
     TopologyByExample.HomeoGroups.real_slh
+-- real-line: toronto = false
+example : ¬(TopologyByExample.TorontoSpace ℝ) :=
+    TopologyByExample.real_not_toronto
 -- real-line: torsion-homeomorphism-group = false
 example : ¬(TopologyByExample.TorsionHomeomorphismGroup ℝ) :=
     TopologyByExample.HomeoGroups.real_not_torsion

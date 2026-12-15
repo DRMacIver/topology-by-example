@@ -12,7 +12,7 @@ Spaces locally modelled on the half-line are locally orderable.
 
 ## Proof
 
-Take the path component of the image of the point in a chart. This is open in the
+Take the path component of the image point within the chart image. This is open in the
 half-line since the half-line is locally path connected. It is an interval, so its
 subspace topology agrees with the order topology. Pull its order back to the
 corresponding neighbourhood in the space. $\blacksquare$

@@ -21,6 +21,7 @@ public import TopologyByExample.Operators.ProductTransfers
 public import TopologyByExample.Operators.SmythPowerdomain.Basic
 public import TopologyByExample.Operators.SmythPowerdomain.Rat
 public import TopologyByExample.Operators.Sum
+public import TopologyByExample.Spaces.AntipodalSequences
 public import TopologyByExample.Spaces.ArensSpace
 public import TopologyByExample.Spaces.BernsteinConnectedSet
 public import TopologyByExample.Spaces.BernsteinNiemytzkiCorkscrew
@@ -237,6 +238,7 @@ public import TopologyByExample.Theorems.OrderedOrbitCounts
 public import TopologyByExample.Theorems.OrdinalCardinalities
 public import TopologyByExample.Theorems.PSpaces
 public import TopologyByExample.Theorems.PSpacesPermanence
+public import TopologyByExample.Theorems.PairVectors
 public import TopologyByExample.Theorems.ParaIsolated
 public import TopologyByExample.Theorems.Paracompactness
 public import TopologyByExample.Theorems.PiBases
@@ -267,6 +269,7 @@ public import TopologyByExample.Theorems.RightOrderOmegaOneTailBounded
 public import TopologyByExample.Theorems.RightOrderOmegaOneTailClosures
 public import TopologyByExample.Theorems.ScatteredGaps
 public import TopologyByExample.Theorems.Separation
+public import TopologyByExample.Theorems.SeparationMore
 public import TopologyByExample.Theorems.SeparationQuotient
 public import TopologyByExample.Theorems.SeparationVariants
 public import TopologyByExample.Theorems.SeqCompactProduct
@@ -1360,6 +1363,9 @@ example : ¬(CompactlyCoherentSpace TopologyByExample.NaturalsContinuumPower) :=
 -- naturals-continuum-power: pseudocompact = false
 example : ¬(TopologyByExample.PseudocompactSpace TopologyByExample.NaturalsContinuumPower) :=
     TopologyByExample.NaturalsContinuumPower.not_pseudocompactSpace
+-- naturals-continuum-power: pseudonormal = false
+example : ¬(TopologyByExample.PseudonormalSpace TopologyByExample.NaturalsContinuumPower) :=
+    TopologyByExample.NaturalsContinuumPower.not_pseudonormal
 -- naturals-continuum-power: pseudoradial = false
 example : ¬(TopologyByExample.RadialMore.Pseudo TopologyByExample.NaturalsContinuumPower) :=
     TopologyByExample.RadialMore.power

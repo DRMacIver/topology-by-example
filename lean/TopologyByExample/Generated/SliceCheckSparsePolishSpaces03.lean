@@ -23,6 +23,7 @@ import TopologyByExample.Operators.SmythPowerdomain.Basic
 import TopologyByExample.Operators.SmythPowerdomain.Rat
 import TopologyByExample.Operators.Sum
 import TopologyByExample.Operators.Wedge
+import TopologyByExample.Spaces.AntipodalSequences
 import TopologyByExample.Spaces.ArclessDecomposableContinuum
 import TopologyByExample.Spaces.CWThetaProductsCircle
 import TopologyByExample.Spaces.CWWild

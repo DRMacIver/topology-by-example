@@ -19,6 +19,7 @@ public import TopologyByExample.Operators.ProductTransfers
 public import TopologyByExample.Operators.SmythPowerdomain.Basic
 public import TopologyByExample.Operators.SmythPowerdomain.Rat
 public import TopologyByExample.Operators.Sum
+public import TopologyByExample.Spaces.AntipodalSequences
 public import TopologyByExample.Spaces.ArclessDecomposableContinuum
 public import TopologyByExample.Spaces.ArclessDecomposableProperties
 public import TopologyByExample.Spaces.BaireSpace
@@ -327,6 +328,50 @@ namespace TopologyByExample.Generated.ContentCheck.Spaces04
 
 /-! ## Spaces, families, asserted values, results, and side conditions -/
 
+-- antipodal-sequences
+noncomputable example : TopologicalSpace TopologyByExample.AntipodalSequences.Space := inferInstance
+-- antipodal-sequences: abelian-fundamental-group = true
+example : TopologyByExample.AbelianFundamentalGroupSpace TopologyByExample.AntipodalSequences.Space :=
+    TopologyByExample.AntipodalSequences.abelianFundamentalGroup
+-- antipodal-sequences: aspherical = true
+example : TopologyByExample.AsphericalSpace TopologyByExample.AntipodalSequences.Space :=
+    TopologyByExample.AntipodalSequences.aspherical
+-- antipodal-sequences: finite-fundamental-group = true
+example : TopologyByExample.FiniteFundamentalGroupSpace TopologyByExample.AntipodalSequences.Space :=
+    TopologyByExample.AntipodalSequences.finiteFundamentalGroup
+-- antipodal-sequences: path-connected = true
+example : TopologyByExample.PathPreconnectedSpace TopologyByExample.AntipodalSequences.Space :=
+    TopologyByExample.AntipodalSequences.path_connected
+-- antipodal-sequences: second-countable = true
+example : SecondCountableTopology TopologyByExample.AntipodalSequences.Space :=
+    TopologyByExample.AntipodalSequences.second_countable
+-- antipodal-sequences: t2 = true
+example : T2Space TopologyByExample.AntipodalSequences.Space :=
+    TopologyByExample.AntipodalSequences.hausdorff
+-- antipodal-sequences: torsion-free-fundamental-group = false
+example : ¬(TopologyByExample.TorsionFreeFundamentalGroupSpace TopologyByExample.AntipodalSequences.Space) :=
+    TopologyByExample.AntipodalSequences.not_torsionFreeFundamentalGroup
+-- antipodal-sequences: torsion-free-homology = false
+example : ¬(TopologyByExample.TorsionFreeHomologySpace TopologyByExample.AntipodalSequences.Space) :=
+    TopologyByExample.AntipodalSequences.not_torsionFreeHomology
+-- antipodal-sequences: trivial-first-homology = false
+example : ¬(TopologyByExample.TrivialFirstHomologySpace TopologyByExample.AntipodalSequences.Space) :=
+    TopologyByExample.AntipodalSequences.not_trivialFirstHomology
+-- Result antipodal-sequences/fibres: Fibres of the sign quotient
+noncomputable example := @TopologyByExample.AntipodalSequences.project_eq_iff
+assert_standard_axioms TopologyByExample.AntipodalSequences.project_eq_iff
+-- Result antipodal-sequences/double-covering: The sign quotient is a double covering
+noncomputable example := @TopologyByExample.AntipodalSequences.quotient_covering
+assert_standard_axioms TopologyByExample.AntipodalSequences.quotient_covering
+-- Result antipodal-sequences/fundamental-group: The fundamental group is cyclic of order two
+noncomputable example := @TopologyByExample.AntipodalSequences.fundamentalGroup
+assert_standard_axioms TopologyByExample.AntipodalSequences.fundamentalGroup
+-- Condition nonempty of antipodal-sequences
+example : Nonempty TopologyByExample.AntipodalSequences.Space :=
+    TopologyByExample.AntipodalSequences.nonempty
+-- Condition nontrivial of antipodal-sequences
+example : Nontrivial TopologyByExample.AntipodalSequences.Space :=
+    TopologyByExample.AntipodalSequences.nontrivial
 -- arcless-hereditarily-decomposable-continuum
 noncomputable example : TopologicalSpace TopologyByExample.SineInsertionConstruction.Space := inferInstance
 -- arcless-hereditarily-decomposable-continuum: biconnected = false

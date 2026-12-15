@@ -182,6 +182,7 @@ public import TopologyByExample.Theorems.DimensionOrigins
 public import TopologyByExample.Theorems.Disconnectedness
 public import TopologyByExample.Theorems.DiscreteNaturalsPower
 public import TopologyByExample.Theorems.DispersionHomeoFixed
+public import TopologyByExample.Theorems.DispersionHomotopy
 public import TopologyByExample.Theorems.DispersionLocallyConnectedObstructions
 public import TopologyByExample.Theorems.DispersionPoint
 public import TopologyByExample.Theorems.DomainTheoryCore
@@ -207,6 +208,7 @@ public import TopologyByExample.Theorems.FewOrbitActions
 public import TopologyByExample.Theorems.FinalTopologyArcs
 public import TopologyByExample.Theorems.FiniteDimensionalSobriety
 public import TopologyByExample.Theorems.FirstCountableGroup
+public import TopologyByExample.Theorems.FixedPointProduct
 public import TopologyByExample.Theorems.FullNormality
 public import TopologyByExample.Theorems.FullParacompact
 public import TopologyByExample.Theorems.FunctionHomeoFixed
@@ -279,7 +281,9 @@ public import TopologyByExample.Theorems.PPointHomogeneity
 public import TopologyByExample.Theorems.PSpaces
 public import TopologyByExample.Theorems.PSpacesCompactness
 public import TopologyByExample.Theorems.PSpacesPermanence
+public import TopologyByExample.Theorems.PairDensity
 public import TopologyByExample.Theorems.PairLoops
+public import TopologyByExample.Theorems.PairVectors
 public import TopologyByExample.Theorems.ParaClosures
 public import TopologyByExample.Theorems.ParaDirected
 public import TopologyByExample.Theorems.ParaIsolated
@@ -670,6 +674,18 @@ example (X : Type u) [TopologicalSpace X] [TopologyByExample.BasicallyDisconnect
 -- biconnected-continuous-images-real-functions: Real functions on images of locally connected spaces in biconnected spaces
 noncomputable example := @TopologyByExample.BiconnectedSpace.eq_comp_of_continuous
 assert_standard_axioms TopologyByExample.BiconnectedSpace.eq_comp_of_continuous
+-- biconnected-implies-aspherical: Biconnected spaces are aspherical
+example (X : Type u) [TopologicalSpace X] [TopologyByExample.BiconnectedSpace X] :
+    TopologyByExample.AsphericalSpace X :=
+    TopologyByExample.BiconnectedSpace.aspherical
+-- biconnected-implies-torsion-free-homology: Biconnected spaces have torsion-free homology
+example (X : Type u) [TopologicalSpace X] [TopologyByExample.BiconnectedSpace X] :
+    TopologyByExample.TorsionFreeHomologySpace X :=
+    TopologyByExample.BiconnectedSpace.torsionFreeHomology
+-- biconnected-implies-trivial-first-homology: Biconnected spaces have trivial first homology
+example (X : Type u) [TopologicalSpace X] [TopologyByExample.BiconnectedSpace X] :
+    TopologyByExample.TrivialFirstHomologySpace X :=
+    TopologyByExample.BiconnectedSpace.trivialFirstHomology
 -- biconnected-locally-arc-connected-implies-discrete: Locally arc-connected biconnected spaces are discrete
 example (X : Type u) [TopologicalSpace X] [TopologyByExample.BiconnectedSpace X] [TopologyByExample.LocallyArcConnectedSpace X] :
     DiscreteTopology X :=
@@ -681,6 +697,9 @@ example (X : Type u) [TopologicalSpace X] [TopologyByExample.BiconnectedSpace X]
 -- biconnected-not-t0-three-point-bound: Biconnected spaces that are not T₀ have at most three points
 noncomputable example := @TopologyByExample.BiconnectedSpace.exists_three_cover_of_not_t0
 assert_standard_axioms TopologyByExample.BiconnectedSpace.exists_three_cover_of_not_t0
+-- biconnected-positive-singular-homology: Positive singular homology of biconnected spaces vanishes
+noncomputable example := @TopologyByExample.BiconnectedSpace.subsingleton_singularHomology
+assert_standard_axioms TopologyByExample.BiconnectedSpace.subsingleton_singularHomology
 -- biconnected-scattered-implies-strongly-connected: Biconnected scattered spaces are strongly connected
 example (X : Type u) [TopologicalSpace X] [TopologyByExample.BiconnectedSpace X] [TopologyByExample.ScatteredSpace X] :
     TopologyByExample.StronglyConnectedSpace X :=
@@ -2147,7 +2166,7 @@ example (X : Type u) [TopologicalSpace X] (h1 : ∃ o : LinearOrder X, @OrderTop
 -- linearly-orderable-implies-countably-metacompact: Linearly orderable spaces are countably metacompact
 example (X : Type u) [TopologicalSpace X] (h1 : ∃ o : LinearOrder X, @OrderTopology X _ o.toPreorder) :
     TopologyByExample.CountablyMetacompactSpace X :=
-    by obtain ⟨o, h⟩ := h1; have : OrderTopology X := h; exact TopologyByExample.OrderTopology.countablyMetacompactSpace
+    by obtain ⟨o, h⟩ := h1; exact @TopologyByExample.OrderTopology.countablyMetacompactSpace X _ o h
 -- linearly-orderable-implies-locally-orderable: Linearly orderable spaces are locally orderable
 example (X : Type u) [TopologicalSpace X] (h1 : ∃ o : LinearOrder X, @OrderTopology X _ o.toPreorder) :
     TopologyByExample.LocallyOrderableSpace X :=
@@ -2365,6 +2384,10 @@ example (X : Type u) [TopologicalSpace X] [NormalSpace X] [TopologyByExample.Str
 example (X : Type u) [TopologicalSpace X] (h1 : ¬(TopologicalSpace.SeparableSpace X)) :
     TopologyByExample.CountableDenseHomogeneousSpace X :=
     TopologyByExample.not_separable_countableDenseHomogeneous h1
+-- not-t1-biconnected-not-dispersion-implies-has-generic-point: Non-T₁ biconnected spaces without a dispersion point have a generic point
+example (X : Type u) [TopologicalSpace X] (h1 : ¬(T1Space X)) [TopologyByExample.BiconnectedSpace X] (h3 : ¬(TopologyByExample.HasDispersionPoint X)) :
+    TopologyByExample.HasGenericPoint X :=
+    TopologyByExample.BiconnectedSpace.generic_of_not_t1_of_not_dispersion h1 h3
 -- not-t1-biconnected-not-dispersion-locally-connected-implies-finite: Non-T₁ biconnected locally connected spaces without a dispersion point are finite
 example (X : Type u) [TopologicalSpace X] (h1 : ¬(T1Space X)) [TopologyByExample.BiconnectedSpace X] (h3 : ¬(TopologyByExample.HasDispersionPoint X)) [LocallyConnectedSpace X] :
     Finite X :=
@@ -3170,6 +3193,10 @@ example (X : Type u) [TopologicalSpace X] [TopologyByExample.RealVectorTopologyS
 example (X : Type u) [TopologicalSpace X] [TopologyByExample.RealVectorTopologySpace X] :
     TopologyByExample.ArcConnectedSpace X :=
     TopologyByExample.arcConnected_of_vector
+-- real-tvs-topology-implies-locally-contractible: Real topological vector spaces are locally contractible
+example (X : Type u) [TopologicalSpace X] [TopologyByExample.RealVectorTopologySpace X] :
+    TopologyByExample.LocalHomotopy.LocalContractible (X) :=
+    TopologyByExample.locallyContractible_of_vector
 -- real-ultrafilter-criterion: An ultrafilter criterion for realcompactness
 noncomputable example := @TopologyByExample.RealcompactSpace.of_real_ultrafilters
 assert_standard_axioms TopologyByExample.RealcompactSpace.of_real_ultrafilters
@@ -3207,6 +3234,9 @@ example (X : Type u) [TopologicalSpace X] [RegularSpace X] [TopologyByExample.Co
 -- retract-countably-metacompact: Retracts of countably metacompact spaces are countably metacompact
 noncomputable example := @TopologyByExample.countablyMetacompactSpace_of_retract
 assert_standard_axioms TopologyByExample.countablyMetacompactSpace_of_retract
+-- retract-torsion-free-fundamental-group: Torsion-free fundamental groups pass to retracts
+noncomputable example := @TopologyByExample.torsionFreeFundamentalGroupSpace_of_retract
+assert_standard_axioms TopologyByExample.torsionFreeFundamentalGroupSpace_of_retract
 -- right-order-tail-not-omega-bounded: A right-order tail extension is never ω-bounded
 noncomputable example := @TopologyByExample.RightOrderOmegaOneTail.not_omegaBounded
 assert_standard_axioms TopologyByExample.RightOrderOmegaOneTail.not_omegaBounded
@@ -3955,6 +3985,10 @@ example (X : Type u) [TopologicalSpace X] :
 example (X : Type u) [TopologicalSpace X] :
     (CountablyCompactSpace (TopologyByExample.UniformCone X)) ↔ (CountablyCompactSpace X) :=
     TopologyByExample.UniformCone.countablyCompactSpace_iff
+-- uniform-cone-density-at-most-c: The uniform-height cone has density at most continuum iff its base does
+example (X : Type u) [TopologicalSpace X] :
+    (TopologyByExample.Cardinals.density (TopologyByExample.UniformCone X) ≤ Cardinal.continuum) ↔ (TopologyByExample.Cardinals.density X ≤ Cardinal.continuum) :=
+    TopologyByExample.SmallDensity.uniformCone
 -- uniform-cone-locally-arc-connected: Uniform-height cones preserve local arc connectedness
 example (X : Type u) [TopologicalSpace X] :
     ((TopologyByExample.LocallyArcConnectedSpace X) → (TopologyByExample.LocallyArcConnectedSpace (TopologyByExample.UniformCone X))) :=

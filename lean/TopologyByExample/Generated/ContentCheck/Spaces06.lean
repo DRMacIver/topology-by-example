@@ -21,6 +21,7 @@ public import TopologyByExample.Operators.ProductTransfers
 public import TopologyByExample.Operators.SmythPowerdomain.Basic
 public import TopologyByExample.Operators.SmythPowerdomain.Rat
 public import TopologyByExample.Operators.Sum
+public import TopologyByExample.Spaces.AntipodalSequences
 public import TopologyByExample.Spaces.BaireSpace
 public import TopologyByExample.Spaces.BiconnectedBridgeParacompactProfiles
 public import TopologyByExample.Spaces.CWKlein
@@ -266,6 +267,7 @@ public import TopologyByExample.Theorems.OrderMore
 public import TopologyByExample.Theorems.OrdinalCardinalities
 public import TopologyByExample.Theorems.PSpaces
 public import TopologyByExample.Theorems.PSpacesPermanence
+public import TopologyByExample.Theorems.PairDensity
 public import TopologyByExample.Theorems.Paracompactness
 public import TopologyByExample.Theorems.PlankDiscreteEdges
 public import TopologyByExample.Theorems.PolishBiconnectedDispersion
@@ -1103,6 +1105,9 @@ example : Cardinal.mk TopologyByExample.CompactSupercontinuumStar.Space ≤ 2 ^ 
 -- compact-supercontinuum-star: connected = true
 example : PreconnectedSpace TopologyByExample.CompactSupercontinuumStar.Space :=
     TopologyByExample.CompactSupercontinuumStar.preconnectedSpace
+-- compact-supercontinuum-star: density-at-most-c = false
+example : ¬(TopologyByExample.Cardinals.density TopologyByExample.CompactSupercontinuumStar.Space ≤ Cardinal.continuum) :=
+    TopologyByExample.CompactSupercontinuumStar.not_smallDensity
 -- compact-supercontinuum-star: eberlein-compact = true
 example : TopologyByExample.EberleinCompactSpace TopologyByExample.CompactSupercontinuumStar.Space :=
     TopologyByExample.CompactSupercontinuumStar.eberleinCompactSpace

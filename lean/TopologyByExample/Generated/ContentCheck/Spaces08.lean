@@ -21,6 +21,7 @@ public import TopologyByExample.Operators.ProductTransfers
 public import TopologyByExample.Operators.SmythPowerdomain.Basic
 public import TopologyByExample.Operators.SmythPowerdomain.Rat
 public import TopologyByExample.Operators.Sum
+public import TopologyByExample.Spaces.AntipodalSequences
 public import TopologyByExample.Spaces.ArensPlane
 public import TopologyByExample.Spaces.ArensSquare
 public import TopologyByExample.Spaces.BaireSpace
@@ -238,6 +239,7 @@ public import TopologyByExample.Theorems.OrderMoreUpper
 public import TopologyByExample.Theorems.OrdinalCardinalities
 public import TopologyByExample.Theorems.PSpaces
 public import TopologyByExample.Theorems.PSpacesPermanence
+public import TopologyByExample.Theorems.PairVectors
 public import TopologyByExample.Theorems.Paracompactness
 public import TopologyByExample.Theorems.PiBases
 public import TopologyByExample.Theorems.PolishBiconnectedDispersion
@@ -2275,15 +2277,24 @@ example : TopologyByExample.AdmitsTopologicalGroupStructure TopologyByExample.Re
 -- reals-continuum-power: baire = true
 example : BaireSpace TopologyByExample.RealsContinuumPower :=
     TopologyByExample.RealsContinuumPower.baireSpace
+-- reals-continuum-power: cardinality-2-to-c = true
+example : Cardinal.mk TopologyByExample.RealsContinuumPower = 2 ^ Cardinal.continuum :=
+    TopologyByExample.RealsContinuumPower.cardinality
 -- reals-continuum-power: cardinality-c = false
 example : ¬(Cardinal.mk TopologyByExample.RealsContinuumPower = Cardinal.continuum) :=
     TopologyByExample.RealsContinuumPower.not_cardinalityContinuum
+-- reals-continuum-power: closed-discrete-continuum = true
+example : ∃ s : Set TopologyByExample.RealsContinuumPower, IsClosed s ∧ IsDiscrete s ∧ Cardinal.continuum ≤ Cardinal.mk s :=
+    TopologyByExample.RealsContinuumPower.closedDiscreteContinuum
 -- reals-continuum-power: compact-open-homeo-group = false
 example : ¬(TopologyByExample.CompactOpenHomeoGroup TopologyByExample.RealsContinuumPower) :=
     TopologyByExample.HomeoGroups.realsContinuumPower_not_compactOpenHomeoGroup
 -- reals-continuum-power: completely-regular = true
 example : CompletelyRegularSpace TopologyByExample.RealsContinuumPower :=
     inferInstance
+-- reals-continuum-power: contains-beta-nat = true
+example : TopologyByExample.ContainsBetaNat TopologyByExample.RealsContinuumPower :=
+    TopologyByExample.RealsContinuumPower.containsBetaNat
 -- reals-continuum-power: countable-tightness = false
 example : ¬(TopologyByExample.CountablyTightSpace TopologyByExample.RealsContinuumPower) :=
     TopologyByExample.TailCleanupMainClosures.realsContinuumPower_not_countablyTightSpace
@@ -2305,6 +2316,12 @@ example : TopologyByExample.PathPreconnectedSpace TopologyByExample.RealsContinu
 -- reals-continuum-power: pseudocompact = false
 example : ¬(TopologyByExample.PseudocompactSpace TopologyByExample.RealsContinuumPower) :=
     TopologyByExample.RealsContinuumPower.not_pseudocompactSpace
+-- reals-continuum-power: pseudonormal = false
+example : ¬(TopologyByExample.PseudonormalSpace TopologyByExample.RealsContinuumPower) :=
+    TopologyByExample.RealsContinuumPower.not_pseudonormal
+-- reals-continuum-power: real-tvs-topology = true
+example : TopologyByExample.RealVectorTopologySpace TopologyByExample.RealsContinuumPower :=
+    TopologyByExample.vectorTopology
 -- reals-continuum-power: separable = true
 example : TopologicalSpace.SeparableSpace TopologyByExample.RealsContinuumPower :=
     TopologyByExample.RealsContinuumPower.separableSpace

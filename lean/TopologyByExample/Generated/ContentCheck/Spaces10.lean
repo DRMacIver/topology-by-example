@@ -24,6 +24,7 @@ public import TopologyByExample.Operators.ProductTransfers
 public import TopologyByExample.Operators.SmythPowerdomain.Basic
 public import TopologyByExample.Operators.SmythPowerdomain.Rat
 public import TopologyByExample.Operators.Sum
+public import TopologyByExample.Spaces.AntipodalSequences
 public import TopologyByExample.Spaces.BiconnectedBridgeParacompactProfiles
 public import TopologyByExample.Spaces.BiconnectedBridgeProfiles
 public import TopologyByExample.Spaces.CWCompactLandmarks
@@ -103,6 +104,7 @@ public import TopologyByExample.Spaces.RadialPlane
 public import TopologyByExample.Spaces.Rationals
 public import TopologyByExample.Spaces.RefinedErdosInfinity
 public import TopologyByExample.Spaces.RightOrderOmegaOneTailSpaces
+public import TopologyByExample.Spaces.RigidBouquetPlane
 public import TopologyByExample.Spaces.RigidContinuumCube
 public import TopologyByExample.Spaces.RigidTreeProperties
 public import TopologyByExample.Spaces.Sphere
@@ -255,8 +257,10 @@ public import TopologyByExample.Theorems.OrdinalCardinalities
 public import TopologyByExample.Theorems.OrdinalPerfectNormality
 public import TopologyByExample.Theorems.PSpaces
 public import TopologyByExample.Theorems.PSpacesPermanence
+public import TopologyByExample.Theorems.PairVectors
 public import TopologyByExample.Theorems.ParaDirected
 public import TopologyByExample.Theorems.Paracompactness
+public import TopologyByExample.Theorems.PiBases
 public import TopologyByExample.Theorems.PointGames
 public import TopologyByExample.Theorems.PolishBiconnectedDispersion
 public import TopologyByExample.Theorems.PolishBiconnectedVL.JumpStrip
@@ -2296,6 +2300,9 @@ example : TopologyByExample.FixedPointProperty Unit :=
 -- one-point-space: locally-n-euclidean = true
 example : TopologyByExample.LocalModels.Fixed false Unit :=
     TopologyByExample.LocalModels.point
+-- one-point-space: ordinal-space = true
+example : TopologyByExample.OrdinalTopologySpace Unit :=
+    TopologyByExample.point_ordinalTopology
 -- one-point-space: rigid = true
 example : TopologyByExample.RigidSpace Unit :=
     TopologyByExample.PolishSpaces.rigid_of_subsingleton
@@ -2706,6 +2713,29 @@ noncomputable example := @TopologyByExample.RefinedErdosInfinity.exists_deletedS
 assert_standard_axioms TopologyByExample.RefinedErdosInfinity.exists_deletedSet
 -- Condition nonempty of refined-erdos-infinity
 example : Nonempty TopologyByExample.RefinedErdosInfinity :=
+    inferInstance
+-- rigid-bouquet-plane
+noncomputable example : TopologicalSpace TopologyByExample.RigidBouquetPlane.Space := inferInstance
+-- rigid-bouquet-plane: abelian-fundamental-group = false
+example : ¬(TopologyByExample.AbelianFundamentalGroupSpace TopologyByExample.RigidBouquetPlane.Space) :=
+    TopologyByExample.RigidBouquetPlane.not_abelian
+-- rigid-bouquet-plane: aspherical = false
+example : ¬(TopologyByExample.AsphericalSpace TopologyByExample.RigidBouquetPlane.Space) :=
+    TopologyByExample.RigidBouquetPlane.not_aspherical
+-- rigid-bouquet-plane: countable-pi-weight = true
+example : TopologyByExample.CountablePiWeight TopologyByExample.RigidBouquetPlane.Space :=
+    TopologyByExample.RigidBouquetPlane.countablePiWeight
+-- rigid-bouquet-plane: rigid = true
+example : TopologyByExample.RigidSpace TopologyByExample.RigidBouquetPlane.Space :=
+    TopologyByExample.RigidBouquetPlane.rigid
+-- rigid-bouquet-plane: t1 = false
+example : ¬(T1Space TopologyByExample.RigidBouquetPlane.Space) :=
+    TopologyByExample.RigidBouquetPlane.not_t1Space
+-- rigid-bouquet-plane: torsion-free-fundamental-group = false
+example : ¬(TopologyByExample.TorsionFreeFundamentalGroupSpace TopologyByExample.RigidBouquetPlane.Space) :=
+    TopologyByExample.RigidBouquetPlane.not_torsionFree
+-- Condition nonempty of rigid-bouquet-plane
+example : Nonempty TopologyByExample.RigidBouquetPlane.Space :=
     inferInstance
 -- rigid-cardinal-tree
 noncomputable example : TopologicalSpace TopologyByExample.Spaces.RigidTree.Tree := inferInstance

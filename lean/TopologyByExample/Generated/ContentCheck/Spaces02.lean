@@ -23,6 +23,7 @@ public import TopologyByExample.Operators.SmythPowerdomain.Basic
 public import TopologyByExample.Operators.SmythPowerdomain.Rat
 public import TopologyByExample.Operators.Sum
 public import TopologyByExample.Spaces.AlteredLongRay
+public import TopologyByExample.Spaces.AntipodalSequences
 public import TopologyByExample.Spaces.BiconnectedBridgeParacompactProfiles
 public import TopologyByExample.Spaces.BiconnectedBridgeProfiles
 public import TopologyByExample.Spaces.BranchingChains
@@ -256,6 +257,7 @@ public import TopologyByExample.Theorems.OrdinalCardinalities
 public import TopologyByExample.Theorems.OriginsMetacompact
 public import TopologyByExample.Theorems.PSpaces
 public import TopologyByExample.Theorems.PSpacesPermanence
+public import TopologyByExample.Theorems.PairDensity
 public import TopologyByExample.Theorems.ParaClosures
 public import TopologyByExample.Theorems.Paracompactness
 public import TopologyByExample.Theorems.PointGames
@@ -4240,6 +4242,29 @@ example : Nonempty TopologyByExample.UltrafilterHalfCompactExtension :=
 -- Condition nontrivial of ultrafilter-half-compact-extension
 example : Nontrivial TopologyByExample.UltrafilterHalfCompactExtension :=
     TopologyByExample.UltrafilterHalfCompactExtension.nontrivial
+-- upper-set-supercontinuum-ordinal
+noncomputable example : TopologicalSpace TopologyByExample.UpperSetSupercontinuumOrdinal.Space := inferInstance
+-- upper-set-supercontinuum-ordinal: alexandrov = true
+example : AlexandrovDiscrete TopologyByExample.UpperSetSupercontinuumOrdinal.Space :=
+    inferInstance
+-- upper-set-supercontinuum-ordinal: cardinality-at-most-2-to-c = true
+example : Cardinal.mk TopologyByExample.UpperSetSupercontinuumOrdinal.Space ≤ 2 ^ Cardinal.continuum :=
+    TopologyByExample.UpperSetSupercontinuumOrdinal.cardinality
+-- upper-set-supercontinuum-ordinal: density-at-most-c = false
+example : ¬(TopologyByExample.Cardinals.density TopologyByExample.UpperSetSupercontinuumOrdinal.Space ≤ Cardinal.continuum) :=
+    TopologyByExample.UpperSetSupercontinuumOrdinal.not_smallDensity
+-- upper-set-supercontinuum-ordinal: hereditarily-connected = true
+example : TopologyByExample.HereditarilyConnectedSpace TopologyByExample.UpperSetSupercontinuumOrdinal.Space :=
+    TopologyByExample.UpperSetSupercontinuumOrdinal.hereditarilyConnected
+-- upper-set-supercontinuum-ordinal: noetherian = true
+example : TopologicalSpace.NoetherianSpace TopologyByExample.UpperSetSupercontinuumOrdinal.Space :=
+    inferInstance
+-- upper-set-supercontinuum-ordinal: rigid = true
+example : TopologyByExample.RigidSpace TopologyByExample.UpperSetSupercontinuumOrdinal.Space :=
+    inferInstance
+-- Condition nonempty of upper-set-supercontinuum-ordinal
+example : Nonempty TopologyByExample.UpperSetSupercontinuumOrdinal.Space :=
+    TopologyByExample.UpperSetSupercontinuumOrdinal.nonempty
 -- wazewski-universal-dendrite
 noncomputable example : TopologicalSpace TopologyByExample.UniversalDendriteConstruction.Space := inferInstance
 -- wazewski-universal-dendrite: arc-connected = true

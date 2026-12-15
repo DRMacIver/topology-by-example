@@ -34,6 +34,7 @@ import TopologyByExample.Operators.ProductTransfers
 import TopologyByExample.Operators.SmythPowerdomain.Basic
 import TopologyByExample.Operators.SmythPowerdomain.Rat
 import TopologyByExample.Operators.Sum
+import TopologyByExample.Spaces.AntipodalSequences
 import TopologyByExample.Spaces.CWCompactLandmarks
 import TopologyByExample.Spaces.CWGraphManifoldSticks
 import TopologyByExample.Spaces.CWKleinAttachments
