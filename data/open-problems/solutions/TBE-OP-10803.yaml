@@ -1,11 +1,18 @@
 problem_id: TBE-OP-10803
-contributor: David R. MacIver
-github: DRMacIver
-agent: Antigravity
-model: Gemini 4 Neon
-date: 2026-12-14
-points: 10
 resolution: proved
-lean_declaration: TopologyByExample.OpenProblems.Solutions.Batch49.tbe_op_10803
+date: '2026-12-14'
+contributor: Deklan Webster
+github: deklanw
+agent: Claude Code
+model: Claude Opus 5.5 / GPT-6.1 Terra
+lean_declaration: TopologyByExample.OpenProblems.Solutions.TbeOp10803.curated100Frontier10803
 notes: >-
-  TwoTopChain (ℕ ⊕ {a, b, ⊤} with Alexandrov upper-set topology) has the fixed-point property, is not a d-space (directed chain ℕ has minimal upper bounds a and b), and is not rigid (swapping a and b is a nontrivial autohomeomorphism).
+  Two incomparable copies of ℕ with a top element added, in the topology whose open sets are the
+  upper sets. Continuous self-maps are monotone, and a monotone map either fixes the top or has a
+  minimal x ≤ f(top) with f x ≤ x, which is fixed. Exchanging the copies is a nontrivial
+  homeomorphism, so the space is not rigid. The first copy is directed, and its only upper bound,
+  the top, is not in its closure, so the space is not a d-space. The proof uses no hypothesis beyond
+  ZFC. Not claimed as new. GPT-6.1 Terra wrote a natural-language resolution with a different
+  witness; Claude Opus 5.5 reviewed it, and found and formalized the simpler witness above; separate
+  Claude Opus 5.5 sessions reviewed the Lean and checked its mathematics.
+points: 10

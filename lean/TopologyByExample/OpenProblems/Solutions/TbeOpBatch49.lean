@@ -21,7 +21,11 @@ public import TopologyByExample.Theorems.SeparationVariants
 /-!
 # Batch 49: Hedgehog cones over Sorgenfrey plane and Dowker P-space, plus TwoTopChain
 
-This module resolves 22 frontier-mined open problems in ZFC:
+This module proves 22 frontier-mined open problems in ZFC. Ten of them are recorded under
+`data/open-problems/solutions` from this module: `TBE-OP-8552`, `8826`, `8829`, `9238`, `9329`,
+`9387`, `9450`, `9692`, `9844` and `9855`. The other twelve (`TBE-OP-8625`, `8802`, `9815`,
+`10221`, `10381`, `10591`, `10636`, `10705`, `10803`, `10993`, `10994` and `11058`) are already
+recorded from other proofs, and the theorems here are alternative proofs of them.
 
 1. **15 problems via `HedgehogCone (ℝₗ × ℝₗ)`** (the hedgehog cone over the Sorgenfrey plane):
    - `TBE-OP-8625` (FPP, submetrizable, not fully normal)
@@ -46,7 +50,7 @@ This module resolves 22 frontier-mined open problems in ZFC:
    - `TBE-OP-10381` (FPP, semiregular, not countably metacompact)
    - `TBE-OP-10705` (FPP, not countably metacompact, not pseudocompact)
 
-3. **2 problems via `TwoTopChain`** (`ℕ ⊕ {a, b, ⊤}` with Alexandrov upper-set topology):
+3. **2 problems (`TBE-OP-10803` and `TBE-OP-11058`) via `TwoTopChain`** (`ℕ ⊕ {a, b, ⊤}` with Alexandrov upper-set topology):
    - `TBE-OP-10803` (FPP, not d-space, not rigid)
    - `TBE-OP-11058` (FPP, has a countable dispersion set, not d-space)
 

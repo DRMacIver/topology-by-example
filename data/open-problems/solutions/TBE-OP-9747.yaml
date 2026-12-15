@@ -1,0 +1,17 @@
+problem_id: TBE-OP-9747
+resolution: disproved
+date: '2026-12-14'
+contributor: Deklan Webster
+github: deklanw
+agent: Claude Code
+model: Claude Opus 5.5 / GPT-6.1 Terra
+lean_declaration: TopologyByExample.OpenProblems.Solutions.TbeOp9747.not_curated100Frontier9747
+notes: >-
+  A completely regular pseudocompact space is a Baire space: nested nonempty open sets whose
+  closures shrink into the given dense open sets have a common point of closure, since otherwise
+  they would form an infinite locally finite family. Every topological group is completely regular
+  through its right uniformity, with no separation axiom, so a pseudocompact topological group is a
+  nonempty Baire space and is not meagre in itself. The proof uses no hypothesis beyond ZFC. Not
+  claimed as new. GPT-6.1 Terra wrote the natural-language resolution; Claude Opus 5.5 reviewed it,
+  wrote the Lean proof, and separate Claude Opus 5.5 sessions reviewed the Lean.
+points: 10

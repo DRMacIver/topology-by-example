@@ -1,0 +1,13 @@
+problem_id: TBE-OP-2082
+awards:
+- resolution: equivalent
+  equivalent_to: TBE-OP-1217
+  contributor: Evgenii Pavlov
+  github: ep599
+  agent: Antigravity
+  model: Gemini 4 Neon
+  date: '2026-12-15'
+  points: 60
+  lean_declaration: TopologyByExample.OpenProblems.Solutions.AgyProfilesEquiv7.op2082_iff_op1217
+  notes: >-
+    Proves PrajsContinuousSurjectionInducesHyperspaceSurjection is equivalent to NadlerSurjectionContinuaImpliesSurjectionHyperspaces by currying the continuous surjection.

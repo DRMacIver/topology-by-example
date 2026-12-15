@@ -16,6 +16,7 @@ public import TopologyByExample.Operators.CofiniteRefinement
 public import TopologyByExample.Operators.CoreExtensionTransfers
 public import TopologyByExample.Operators.CoreOnePointTransfers
 public import TopologyByExample.Operators.CountablePower
+public import TopologyByExample.Operators.HedgehogCone
 public import TopologyByExample.Operators.OnePoint
 public import TopologyByExample.Operators.OpenExtension
 public import TopologyByExample.Operators.PointwiseFunctionSpace
@@ -63,6 +64,7 @@ public import TopologyByExample.Spaces.CountableCofinalityTopology
 public import TopologyByExample.Spaces.CountableCoreExampleBranches
 public import TopologyByExample.Spaces.CountableCoreProfile
 public import TopologyByExample.Spaces.CountableSubsetsOmegaOne
+public import TopologyByExample.Spaces.CountableWedgeOmegaOnePlusOne
 public import TopologyByExample.Spaces.DeletedOrdinalCompactification
 public import TopologyByExample.Spaces.DeletedOrdinalFunctions
 public import TopologyByExample.Spaces.DeletedOrdinalProperties
@@ -1143,6 +1145,41 @@ assert_standard_axioms TopologyByExample.BookIllustrations.even_reciprocals
 -- Result countable-successor-ordinal/irrational-cuts: Irrational cuts of the convergent sequence
 noncomputable example := @TopologyByExample.BookConvergentSequence.irrational_cut_clopen
 assert_standard_axioms TopologyByExample.BookConvergentSequence.irrational_cut_clopen
+-- countable-wedge-omega-one-plus-one
+noncomputable example : TopologicalSpace TopologyByExample.CountableWedgeOmegaOne := inferInstance
+-- countable-wedge-omega-one-plus-one: countable-tightness = false
+example : ¬(TopologyByExample.CountablyTightSpace TopologyByExample.CountableWedgeOmegaOne) :=
+    TopologyByExample.CountableWedgeOmegaOne.not_countablyTightSpace
+-- countable-wedge-omega-one-plus-one: k-omega-3-space = true
+example : TopologyByExample.CompactTests.KOmega true TopologyByExample.CountableWedgeOmegaOne :=
+    TopologyByExample.CountableWedgeOmegaOne.kOmegaThree
+-- countable-wedge-omega-one-plus-one: pseudocompact = false
+example : ¬(TopologyByExample.PseudocompactSpace TopologyByExample.CountableWedgeOmegaOne) :=
+    TopologyByExample.CountableWedgeOmegaOne.not_pseudocompactSpace
+-- countable-wedge-omega-one-plus-one: scattered = true
+example : TopologyByExample.ScatteredSpace TopologyByExample.CountableWedgeOmegaOne :=
+    TopologyByExample.CountableWedgeOmegaOne.scatteredSpace
+-- countable-wedge-omega-one-plus-one: separable = false
+example : ¬(TopologicalSpace.SeparableSpace TopologyByExample.CountableWedgeOmegaOne) :=
+    TopologyByExample.CountableWedgeOmegaOne.not_separableSpace
+-- countable-wedge-omega-one-plus-one: strongly-kc = false
+example : ¬(TopologyByExample.StronglyKCSpace TopologyByExample.CountableWedgeOmegaOne) :=
+    TopologyByExample.CountableWedgeOmegaOne.not_stronglyKCSpace
+-- countable-wedge-omega-one-plus-one: weakly-locally-compact = false
+example : ¬(WeaklyLocallyCompactSpace TopologyByExample.CountableWedgeOmegaOne) :=
+    TopologyByExample.CountableWedgeOmegaOne.not_weaklyLocallyCompactSpace
+-- countable-wedge-omega-one-plus-one: well-based = true
+example : TopologyByExample.RadialMore.WellBased TopologyByExample.CountableWedgeOmegaOne :=
+    TopologyByExample.CountableWedgeOmegaOne.wellBased
+-- countable-wedge-omega-one-plus-one: zero-dimensional = true
+example : ZeroDimensionalSpace TopologyByExample.CountableWedgeOmegaOne :=
+    TopologyByExample.CountableWedgeOmegaOne.zeroDimensionalSpace
+-- Condition nonempty of countable-wedge-omega-one-plus-one
+example : Nonempty TopologyByExample.CountableWedgeOmegaOne :=
+    inferInstance
+-- Condition nontrivial of countable-wedge-omega-one-plus-one
+example : Nontrivial TopologyByExample.CountableWedgeOmegaOne :=
+    inferInstance
 -- deleted-ordinal-square
 noncomputable example : TopologicalSpace TopologyByExample.DeletedOrdinalSquare := inferInstance
 -- deleted-ordinal-square: cardinality-at-most-2-to-c = true

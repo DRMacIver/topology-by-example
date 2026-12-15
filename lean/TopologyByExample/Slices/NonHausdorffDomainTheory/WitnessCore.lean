@@ -19,6 +19,7 @@ import TopologyByExample.Operators.DomainPowers
 import TopologyByExample.Operators.DuplicateKC
 import TopologyByExample.Operators.DuplicateSeparation
 import TopologyByExample.Operators.DuplicateTransfers
+import TopologyByExample.Operators.HedgehogCone
 import TopologyByExample.Operators.OnePoint
 public import TopologyByExample.Operators.OpenExtension
 import TopologyByExample.Operators.PointwiseFunctionSpace
