@@ -12,7 +12,7 @@ cardinal functions, an open-problems desk, and two formalised foundational textb
 
 | Component | Current verified scale |
 | --- | --- |
-| Canonical spaces | **731** rows (684 individual spaces + 13 parameterised families covering 47 rows) |
+| Canonical spaces at the Volume 4 audit | **949** entries (898 individual spaces and 51 members of 13 parameterised families) |
 | Canonical properties | **302** (68 main, 234 supporting) |
 | Canonical theorems | **3,250** (all Lean-verified) |
 | Operators / axioms / consistency regimes | **16** operators / **21** set-theoretic axioms / **16** certified joint-consistency regimes |
@@ -46,7 +46,7 @@ tracks exact and one-way deductions on the original 3,903 opaque questions.
    - See [the v0.9.0 frontier audit](compact-hausdorff-study/frontier-audit-v0.9.0.md) and [the v0.3.0 handoff note](compact-hausdorff-study/handoff-v0.3.0.md) for historical progression.
 3. **Volume 3 — [*Finite T0 Spaces*](../monographs/03-finite-t0-spaces/)** covers the classification of 32 properties of finite spaces.
 4. **Volume 4 — [*Cardinal Functions of Topological Spaces*](../monographs/04-cardinal-functions/)** (v1.0.0)
-   - All 15 functions appear on individual spaces and family members with proof links, bounds and unknowns. The finite classification includes values without a countable minimum on the specialisation preorder and a realisability test.
+   - All 15 functions appear on individual spaces and family members with proof links, bounds and unknowns. The 15 December audit found 10,315 exact values. All applicable values are known for 543 entries, including every family member. The [finite classification](https://topologybyexample.com/cardinals/index.html#finite) includes values without a countable minimum for all 26 finite examples and a realisability test.
    - The [web companion](https://topologybyexample.com/cardinals/classic-six.html) and the book use the same checked list of 2,854 orders. Exactly 304 occur under GCH. We have unconditional examples for 303. The simultaneous counts of 2,822, 2,850 and 2,854 have distinct hypotheses. See [the model arguments](cardinal-functions/spectrum/) for the two relative results.
    - TBE-OP-11191 asks for the remaining unconditional construction. TBE-OP-11192 covers the formalisation of the common ground model for the 32 high-power cases. TBE-OP-11193 through TBE-OP-11199 cover specific space calculations and model questions. See [the calculations](cardinal-functions/examples/).
 5. **Companion Work — *Set Theory by Example*** (`monographs/companions/set-theory-by-example/`, `v0.5.0`):
@@ -111,7 +111,7 @@ witnesses are computed and have no Lean certificates.
 2. **Maturing WIP monographs toward numbered volumes:**
    - **Volume 2 (*Compact Hausdorff Spaces*):** Certify the external Dow and Dow–Tall models for the remaining conditional exclusions and resolve the 27 witness-only and 122 exclusion-only cases (including the four remaining triples without witnesses) in `v0.17.3`.
    - **Proposed volume (*Continua*, `ambient: [compact, connected, t2]`):** Build directly on Volume 2's compact Hausdorff machinery (see [monograph-series-roadmap.md](monograph-series-roadmap.md#3-volume-3-prospectus-continua-metric-and-non-metric)).
-   - **WIP monographs (*Non-Hausdorff & Domain Theory*, *Polish Spaces*, *Homeomorphism Groups*):** Drive down unresolved frontiers via reusable operator transfers, textbook theorem harvesting (`tools/lean_index.py harvest`), and targeted ZFC/conditional constructions; promote *Cardinal Functions* and *Non-Hausdorff & Domain Theory* as they cross maturity milestones.
+   - For *Non-Hausdorff & Domain Theory*, *Polish Spaces* and *Homeomorphism Groups*, pursue the remaining cases using operator transfers, textbook theorems (`tools/lean_index.py harvest`) and targeted ZFC or conditional constructions. Promote *Non-Hausdorff & Domain Theory* when ready.
 3. **Open Problems desk & forcing extensions:** Continue accepting and producing kernel-verified solutions in `lean/TopologyByExample/OpenProblems/Solutions/` + `data/open-problems/solutions/`, expanding `TopologyByExample/Forcing/` to fill remaining simultaneous-satisfiability cells in *Set Theory by Example* (73 / 330 remaining) and support Type C independence proofs.
 4. **Tier-2 textbook bridges:** Prove `Bridge.lean` equivalences in `lean/Textbooks/Engelking/` and `Halbeisen/` on demand whenever harvesting a theorem resolves a study candidate or open problem.
 5. **Partial-profile policy:** Continue prioritising study-relevant coordinates for new spaces without forcing full-grid settlement; leave missing facts honestly as "currently unknown" and distinguish researched open problems from unformalised gaps.
