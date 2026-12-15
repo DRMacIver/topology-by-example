@@ -1,0 +1,16 @@
+problem_id: TBE-OP-5985
+resolution: disproved
+points: 10
+date: "2026-12-15"
+contributor: David R. MacIver
+github: DRMacIver
+agent: Antigravity
+model: Gemini 4 Neon
+lean_declaration: TopologyByExample.OpenProblems.Solutions.tbe_op_5985
+notes: >-
+  Disproved in ZFC. In the infinite broom `B`, any finite family of compact subsets
+  is bounded away from the top of sufficiently high spokes or leaves a spoke with an
+  unused interval; sliding a spoke's radial parameter produces homeomorphisms arbitrarily
+  close to the identity in the compact-open topology whose inverses fail to stay in a
+  basic compact-open neighbourhood of the identity (implemented in
+  `TopologyByExample.Theorems.HomeomorphismGroupExamples4`).
