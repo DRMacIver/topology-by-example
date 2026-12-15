@@ -11,6 +11,7 @@ public import TopologyByExample.Axioms.SetTheoryFoundation
 public import TopologyByExample.Axioms.TowerNumber
 public import TopologyByExample.Cardinals.Basic
 public import TopologyByExample.Cardinals.Qualitative
+public import TopologyByExample.Cardinals.StandardQualitative
 public import TopologyByExample.Operators.ClosedExtension
 public import TopologyByExample.Operators.CofinitePoint
 public import TopologyByExample.Operators.CofiniteRefinement
@@ -2959,6 +2960,10 @@ example (X : Type u) [TopologicalSpace X] [TopologyByExample.ScatteredSpace X] [
 example (X : Type u) [TopologicalSpace X] [TopologyByExample.ScatteredSpace X] [T1Space X] [TopologyByExample.RigidSpace X] :
     DiscreteTopology X :=
     TopologyByExample.PolishSpaces.scattered_t1_rigid_discrete
+-- scattered-tightness-pi-character: Countable tightness gives countable $\pi$-character in scattered spaces
+example (X : Type u) [TopologicalSpace X] [TopologyByExample.ScatteredSpace X] [TopologyByExample.CountablyTightSpace X] :
+    TopologyByExample.CountablePiCharacter X :=
+    TopologyByExample.Cardinals.Standard.countablePiCharacter_of_scattered
 -- scott-implies-basically-disconnected: Spaces with the Scott topology are basically disconnected
 example (X : Type u) [TopologicalSpace X] [TopologyByExample.ScottTopologySpace X] :
     TopologyByExample.BasicallyDisconnectedSpace X :=

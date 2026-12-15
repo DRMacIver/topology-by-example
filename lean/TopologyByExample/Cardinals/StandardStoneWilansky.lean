@@ -110,7 +110,7 @@ private theorem finite_compl (U : Set (OnePoint Space)) (ho : IsOpen U) (hx : �
   | infty => exact (hy hx).elim
   | coe x => exact ⟨x, hy, rfl⟩
 
-private theorem wilansky_t1 : T1Space Space := by
+instance wilansky_t1 : T1Space Space := by
   have : UniqueSequentialLimitsSpace Space := Spaces.WilanskyUltrafilterSpace.unique
   exact t1Space_of_uniqueSequentialLimitsSpace
 

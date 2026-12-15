@@ -2441,6 +2441,50 @@
       (requested === "≥" && (known === ">" || known === "="));
   }
 
+  // Unfloored.finite_profile_iff, including the exceptional empty space.
+  function finiteRealisation(n, r, a, b, q, e) {
+    var counts = [n, r, a, b, q, e];
+    if (!counts.every(function (v) { return Number.isSafeInteger(v) && v >= 0; })) {
+      return { reason: "Enter six nonnegative whole numbers in the safe integer range." };
+    }
+    if (n === 0) {
+      return counts.every(function (v) { return v === 0; }) ?
+        { possible: true, reason: "The empty space has these values." } :
+        { possible: false, reason: "The empty space requires six zeros." };
+    }
+    if (!a || !b || a > q || b > q) {
+      return { possible: false, reason: "Both density and Lindelöf degree must lie between 1 and the spread." };
+    }
+    var extra = Number(a < q) + Number(b < q);
+    if (r - q < extra) {
+      return { possible: false, reason: "The weight must be at least the spread plus " + extra + "." };
+    }
+    if (e > b) return { possible: false, reason: "Extent exceeds the Lindelöf degree." };
+    if (n - r < b - e) {
+      return { possible: false, reason: "The number of points must be at least the weight plus " + (b - e) + "." };
+    }
+    if (r < n && e === r) {
+      return { possible: false, reason: "Extent equal to weight leaves no class that can be repeated." };
+    }
+    return { possible: true, reason: (n === r ? "A T₀ space" : "A space with indistinguishable points") +
+      " has these values. One construction uses a chain of " + (r - q + 1) +
+      " and " + (q - 1) + " further elements. The number of extra copies is " + (n - r) + "." };
+  }
+
+  function initFiniteTest(form) {
+    function update() {
+      var result = finiteRealisation.apply(null, ["n", "r", "a", "b", "q", "e"].map(function (key) {
+        return form.elements.namedItem(key).valueAsNumber;
+      }));
+      form.querySelector("output").textContent =
+        (result.possible === false ? "Impossible. " : "") + result.reason;
+    }
+    form.addEventListener("input", update);
+    form.addEventListener("reset", function () { window.setTimeout(update, 0); });
+    form.addEventListener("submit", function (event) { event.preventDefault(); update(); });
+    update();
+  }
+
   function initCardinals(form) {
     var grid = document.getElementById(form.getAttribute("aria-controls"));
     var fields = form.elements;
@@ -2520,6 +2564,7 @@
 
 
   function init() {
+    Array.prototype.forEach.call(document.querySelectorAll("#finite-test"), initFiniteTest);
     Array.prototype.forEach.call(document.querySelectorAll(".cardinal-controls"), initCardinals);
     Array.prototype.forEach.call(document.querySelectorAll(".profile-controls"), initProfiles);
     var diagrams = document.querySelector(".diagram-browser");
@@ -2548,6 +2593,7 @@
 
   if (typeof module !== "undefined" && module.exports) {
     module.exports = {
+      finiteRealisation: finiteRealisation,
       cardinalMatches: cardinalMatches,
       profileMatches: profileMatches,
       decideCombination: decideCombination,

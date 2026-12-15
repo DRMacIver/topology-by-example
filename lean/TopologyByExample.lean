@@ -184,6 +184,7 @@ public import TopologyByExample.Cardinals.StandardFortCube
 public import TopologyByExample.Cardinals.StandardFortissimo
 public import TopologyByExample.Cardinals.StandardFortissimoExamples
 public import TopologyByExample.Cardinals.StandardKhalimsky
+public import TopologyByExample.Cardinals.StandardLargeFans
 public import TopologyByExample.Cardinals.StandardLimits
 public import TopologyByExample.Cardinals.StandardLines
 public import TopologyByExample.Cardinals.StandardLong
@@ -209,6 +210,7 @@ public import TopologyByExample.Cardinals.StandardRules
 public import TopologyByExample.Cardinals.StandardSeparation
 public import TopologyByExample.Cardinals.StandardSequentialFan
 public import TopologyByExample.Cardinals.StandardSimpleProducts
+public import TopologyByExample.Cardinals.StandardSpokes
 public import TopologyByExample.Cardinals.StandardStoneBaire
 public import TopologyByExample.Cardinals.StandardStoneBeta
 public import TopologyByExample.Cardinals.StandardStoneCofinality

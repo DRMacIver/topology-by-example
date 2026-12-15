@@ -5,7 +5,7 @@
 {% set t = site.cardinals %}
 <h1>Cardinal functions</h1>
 <p>How large a basis does a space need? How many pairwise disjoint nonempty open sets can it have?
-Choose a function for its definition and values, or <a href="#compare">compare two quantities</a>.</p>
+Choose a function for its definition and values, <a href="#symbols">look up the symbols</a>, or <a href="#compare">compare two quantities</a>.</p>
 <p>Here |X| is the actual number of points. For each other function we replace a finite value
 by ℵ₀. See also <a href="#finite">the unfloored functions on finite spaces</a>.
 The continuum 𝔠 is the cardinality of the real line. The symbol c denotes cellularity.</p>
@@ -27,6 +27,47 @@ and filter the {{ t.ledger.rows|length }} candidates by order or hypothesis.</p>
 Two further bounds use a maximum.
 {{ cf.proof(t.namespace ~ "piWeight_eq_max_density_piCharacter", "πw = max(d, πχ)") }} and
 {{ cf.proof(t.namespace ~ "weight_le_max_card_character", "w ≤ max(ℵ₀, |X|, χ)") }}.</p>
+<h2 id="symbols">Reading the values</h2>
+<p>Some exact values depend on cardinal arithmetic or on the choice of an ultrafilter.
+For example, ℵ₁ ≤ 𝔡 ≤ 𝔠, and CH gives 𝔡 = ℵ₁.
+When a function has several bounds, the table displays a strongest available bound
+on each side. The comparison controls also use bounds that cannot be compared
+with the displayed ones.</p>
+<dl>
+<dt>ℵ₂, 𝔠⁺ and cf(𝔠)</dt>
+<dd>The successor of ℵ₁, the successor of the continuum, and the cofinality of
+the continuum. For regular 𝔠 we have cf(𝔠) = 𝔠.</dd>
+<dt>{{ cf.proof(t.namespace ~ "Standard.logPower", "log(2^𝔠)") }}</dt>
+<dd>The least κ with 2^𝔠 ≤ 2^κ. It lies between ℵ₁ and 𝔠 inclusive.</dd>
+<dt>{{ cf.proof(t.namespace ~ "Standard.countableSeparation", "sepω(𝔠)") }}</dt>
+<dd>The least infinite κ for which there are 𝔠 subsets of κ, no one covered
+by a countable union of the others. This gives the network weight of the
+cocountable topology on the reals.
+{{ cf.proof(t.namespace ~ "Standard.sepCountable_eq_aleph_one_of_le_aleph_two", "It equals ℵ₁ when 𝔠 ≤ ℵ₂") }}.</dd>
+<dt>{{ cf.proof("TopologyByExample.CardinalCharacteristics.dominatingNumber", "𝔡") }}
+and {{ cf.proof(t.namespace ~ "Standard.dominatingOne", "𝔡(ω₁)") }}</dt>
+<dd>The least size of an eventually dominating family of functions from ω to ω,
+or from ω₁ to ω₁, respectively. Every function must be bounded above by
+one family member outside a bounded initial segment.</dd>
+<dt>{{ cf.proof(t.namespace ~ "Standard.dominatingReal", "cof(ℕ^𝔠, ≤)") }}</dt>
+<dd>The least size of a family of functions from ℝ to ℕ dominating all such
+functions at every coordinate. This cardinal is strictly larger than 𝔠 and at most 2^𝔠.</dd>
+<dt>{{ cf.proof(t.namespace ~ "Standard.hyperCharacter", "χ(𝒰)") }}
+and {{ cf.proof(t.namespace ~ "Standard.uniformCharacter", "χ(𝒱)") }}</dt>
+<dd>The least size of a family of members of the indicated ultrafilter such that
+every member contains one from the family. The examples use a fixed free
+ultrafilter 𝒰 on ℕ and a fixed countably incomplete uniform ultrafilter 𝒱
+on ω₁ × ℕ. These values refer to those choices. Other ultrafilters can have
+different bases.</dd>
+</dl>
+<h3>Further inequalities</h3>
+<ul>
+{% for rule in t.conditional %}
+<li>{{ cf.function_link(rule.left, true) }} ≤ {{ cf.function_link(rule.right, true) }}
+for {% for g in rule.guards %}{{ site.link("property", g, root) }} {% endfor %}spaces
+({{ cf.proof(t.namespace ~ rule.theorem, "proof") }})</li>
+{% endfor %}
+</ul>
 {% macro controls(grid, keys) %}
 <form class="cardinal-controls js-only" aria-controls="{{ grid }}">
 <label>Space <input type="search" name="query" autocomplete="off"></label>
@@ -77,6 +118,32 @@ The {{ cf.proof(t.namespace ~ "Unfloored.extent_eq_mk_closed", "extent") }} coun
 On a finite T₁ space ψ is
 {{ cf.proof(t.namespace ~ "Unfloored.pseudocharacter_eq_one", "1 for two or more points") }}
 and {{ cf.proof(t.namespace ~ "Unfloored.pseudocharacter_eq_zero", "0 otherwise") }}.</p>
+{% if "finite-presentation-22851dff" in t.unfloored %}
+<h3 id="finite-realisation">Which finite values can occur?</h3>
+<p>Write n for the number of points, r for the weight and q for the spread.
+Let a be the density, b the Lindelöf degree and e the extent. For n &gt; 0,
+{{ cf.proof(t.namespace ~ "Unfloored.finite_profile_iff", "these conditions are necessary and sufficient") }}.</p>
+<ul>
+<li>Both a and b lie between 1 and q inclusive.</li>
+<li>Start with q. Add one if a &lt; q and one if b &lt; q. The result must be at most r.</li>
+<li>We have 0 ≤ e ≤ b and r + (b − e) ≤ n. If r &lt; n then e &lt; r.</li>
+</ul>
+<p>For a {{ cf.proof(t.namespace ~ "Unfloored.t0_profile_iff", "T₀ space") }} take r = n and e = b.
+The {{ cf.proof(t.namespace ~ "Unfloored.empty_profile_iff", "empty space") }} gives six zeros.</p>
+<p>The {{ site.link("space", "finite-presentation-22851dff", root, "cardinals") }}
+has density 6, Lindelöf degree 42 and spread 45.
+These three values {{ cf.proof(t.namespace ~ "Unfloored.example_triple_iff", "first occur at 47 points") }}.</p>
+<form id="finite-test" class="profile-controls js-only">
+<fieldset><legend>Test six values</legend>
+{% for k, label, v in [("n","Points",47),("r","Weight",47),("a","Density",6),
+                       ("b","Lindelöf degree",42),("q","Spread",45),("e","Extent",42)] %}
+<label>{{ label }} <input type="number" name="{{ k }}" min="0" step="1" value="{{ v }}" required></label>
+{% endfor %}
+<button type="reset">Reset example</button>
+<output aria-live="polite"></output>
+</fieldset>
+</form>
+{% endif %}
 {% if t.unfloored %}
 <h3 id="finite-comparison">Compare finite spaces</h3>
 <p>Each value counts the actual number required, even when it is zero.

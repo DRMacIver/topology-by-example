@@ -19,10 +19,19 @@
   ({{ cf.proof(t.namespace ~ edge[0] ~ "_le_" ~ edge[1], "proof") }})</li>
 {% endfor %}
 </ul>
+{% if t.conditional|selectattr("left", "equalto", key)|list %}
+<ul>
+{% for rule in t.conditional if rule.left == key %}
+  <li>{{ cf.function_link(rule.left, true) }} ≤ {{ cf.function_link(rule.right, true) }}
+  for {% for g in rule.guards %}{{ site.link("property", g, root) }} {% endfor %}spaces
+  ({{ cf.proof(t.namespace ~ rule.theorem, "proof") }})</li>
+{% endfor %}
+</ul>
+{% endif %}
 {% if key == "networkWeight" %}<p>The upper bound max(ℵ₀, |X|) uses the infinite floor.</p>{% endif %}
 {% endif %}
 <h2>Values on spaces</h2>
-<p>{{ t.counts[key] }} exact values. Each value links to its justification on the space page.</p>
+<p>{{ t.counts[key] }} exact values. Each value links to its justification on the space page. <a href="{{ root }}cardinals/index.html#symbols">Symbols</a></p>
 <div class="table-scroll" role="region" aria-label="Values by space" tabindex="0">
 <table class="detail">
 <thead><tr><th scope="col">Space</th><th scope="col">{{ function.name }}</th></tr></thead>

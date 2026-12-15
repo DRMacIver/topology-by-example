@@ -10,6 +10,7 @@ public import TopologyByExample.Axioms.SetTheoryFoundation
 public import TopologyByExample.Axioms.TowerNumber
 public import TopologyByExample.Cardinals.Basic
 public import TopologyByExample.Cardinals.Qualitative
+public import TopologyByExample.Cardinals.StandardQualitative
 public import TopologyByExample.Operators.ClosedExtension
 public import TopologyByExample.Operators.CofinitePoint
 public import TopologyByExample.Operators.CofiniteRefinement
@@ -3075,6 +3076,10 @@ example (X : Type u) [TopologicalSpace X] [TopologyByExample.RigidSpace X] (h2 :
 example (X : Type u) [TopologicalSpace X] (h1 : TopologyByExample.CoverGames.Wins .point .one .sequence X) :
     TopologyByExample.CoverGames.Wins .point .fin .sequence X :=
     TopologyByExample.CoverGames.Wins.finite h1
+-- scattered-countable-spread-hereditarily-separable: Countable spread gives hereditary separability in scattered spaces
+example (X : Type u) [TopologicalSpace X] [TopologyByExample.ScatteredSpace X] [TopologyByExample.CountableSpread X] :
+    TopologyByExample.HereditarilySeparableSpace X :=
+    TopologyByExample.Cardinals.Standard.hereditarilySeparable_of_scattered
 -- scattered-implies-t-d: Scattered spaces are $T_D$
 example (X : Type u) [TopologicalSpace X] [TopologyByExample.ScatteredSpace X] :
     TopologyByExample.TDSpace X :=
