@@ -64,6 +64,7 @@ public import TopologyByExample.Spaces.ConeLexicographicSquare
 public import TopologyByExample.Spaces.ConvergingSequenceNonHausdorff
 public import TopologyByExample.Spaces.CorkscrewDispersionTreeUnit
 public import TopologyByExample.Spaces.CuratedPruningPass3Spaces
+public import TopologyByExample.Spaces.CutChain
 public import TopologyByExample.Spaces.DiscreteNat
 public import TopologyByExample.Spaces.DomainFullT4
 public import TopologyByExample.Spaces.DomainTheoryFrontierSpaces
@@ -1294,6 +1295,23 @@ noncomputable example : TopologicalSpace (TopologyByExample.FranklinRajagopalan 
 -- franklin-rajagopalan-plus-compactification: cardinality-c = true
 example : Cardinal.mk (TopologyByExample.FranklinRajagopalan ⊕ OnePoint TopologyByExample.RationalSequence) = Cardinal.continuum :=
     TopologyByExample.TowerCardinalityCases.plusCompactification
+-- incidence-chain-without-ends
+noncomputable example : TopologicalSpace TopologyByExample.CutChain.Core := inferInstance
+-- incidence-chain-without-ends: finite-dimensional = false
+example : ¬(TopologyByExample.FiniteDimensionalSpace TopologyByExample.CutChain.Core) :=
+    TopologyByExample.CutChain.not_finite_dimensional
+-- incidence-chain-without-ends: zero-dimensional = true
+example : ZeroDimensionalSpace TopologyByExample.CutChain.Core :=
+    TopologyByExample.CutChain.zero
+-- Result incidence-chain-without-ends/forced-intersection: Finite covers with forced intersection
+noncomputable example := @TopologyByExample.CutChain.forced
+assert_standard_axioms TopologyByExample.CutChain.forced
+-- Condition nonempty of incidence-chain-without-ends
+example : Nonempty TopologyByExample.CutChain.Core :=
+    inferInstance
+-- Condition nontrivial of incidence-chain-without-ends
+example : Nontrivial TopologyByExample.CutChain.Core :=
+    inferInstance
 -- indiscrete-naturals
 noncomputable example : TopologicalSpace (WithTopology (ℕ) ⊤) := inferInstance
 -- member indiscrete-naturals of indiscrete-spaces: hypothesis nontrivial; witness X := WithTopology (ℕ) ⊤

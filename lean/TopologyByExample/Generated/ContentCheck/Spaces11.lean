@@ -123,6 +123,7 @@ public import TopologyByExample.Spaces.ScatteredOmegaOneInterval
 public import TopologyByExample.Spaces.SmallFedorchuk
 public import TopologyByExample.Spaces.SplitOriginHewittCorkscrew
 public import TopologyByExample.Spaces.StarMetrization
+public import TopologyByExample.Spaces.SymmetricRows
 public import TopologyByExample.Spaces.T1NonLocallyConnectedBiconnected
 public import TopologyByExample.Spaces.T2TorsionNonCompactOpenSpace
 public import TopologyByExample.Spaces.ThomasPlank
@@ -3949,6 +3950,23 @@ example : Nonempty TopologyByExample.SplitOriginHewittCorkscrew.Space :=
     inferInstance
 -- Condition nontrivial of split-origin-hewitt-corkscrew
 example : Nontrivial TopologyByExample.SplitOriginHewittCorkscrew.Space :=
+    inferInstance
+-- symmetric-rows
+noncomputable example : TopologicalSpace TopologyByExample.SymmetricRows.Space := inferInstance
+-- symmetric-rows: countably-metacompact = false
+example : ¬(TopologyByExample.CountablyMetacompactSpace TopologyByExample.SymmetricRows.Space) :=
+    TopologyByExample.SymmetricRows.not_countablyMetacompact
+-- symmetric-rows: symmetrizable = true
+example : TopologyByExample.Develop.Symmetrizable TopologyByExample.SymmetricRows.Space :=
+    inferInstance
+-- Result symmetric-rows/common-point: A common point for neighbourhoods of the row origins
+noncomputable example := @TopologyByExample.SymmetricRows.common
+assert_standard_axioms TopologyByExample.SymmetricRows.common
+-- Condition nonempty of symmetric-rows
+example : Nonempty TopologyByExample.SymmetricRows.Space :=
+    inferInstance
+-- Condition nontrivial of symmetric-rows
+example : Nontrivial TopologyByExample.SymmetricRows.Space :=
     inferInstance
 -- t2-torsion-non-compact-open-double
 noncomputable example : TopologicalSpace TopologyByExample.Spaces.T2TorsionNonCompactOpenSpace.DoublePoint := inferInstance

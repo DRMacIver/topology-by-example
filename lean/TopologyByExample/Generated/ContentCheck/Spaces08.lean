@@ -85,6 +85,7 @@ public import TopologyByExample.Spaces.HighDimDispersionPartition
 public import TopologyByExample.Spaces.HighDimDispersionPolishSpace
 public import TopologyByExample.Spaces.IncidenceBases
 public import TopologyByExample.Spaces.IndiscretePair
+public import TopologyByExample.Spaces.IsolatedEnd
 public import TopologyByExample.Spaces.KhalimskyFan
 public import TopologyByExample.Spaces.MichaelLine
 public import TopologyByExample.Spaces.MichaelLineTimesIrrationals
@@ -1169,6 +1170,26 @@ example : ¬(TopologyByExample.WeaklyInfiniteDimensionalSpace TopologyByExample.
 -- Condition nonempty of high-dim-dispersion-polish-space
 example : Nonempty TopologyByExample.Spaces.HighDimDispersionPolishSpace.Space :=
     ⟨TopologyByExample.Spaces.HighDimDispersionPolishSpace.hasDispersionPoint.exists_point.choose⟩
+-- isolated-end
+noncomputable example : TopologicalSpace TopologyByExample.IsolatedEnd := inferInstance
+-- isolated-end: k1-space = false
+example : ¬(CompactlyCoherentSpace TopologyByExample.IsolatedEnd) :=
+    TopologyByExample.IsolatedEnd.not_k1
+-- isolated-end: omega-bounded = true
+example : ∀ s : Set TopologyByExample.IsolatedEnd, s.Countable → IsCompact (closure s) :=
+    TopologyByExample.IsolatedEnd.omegaBounded
+-- isolated-end: sequentially-compact = true
+example : SeqCompactSpace TopologyByExample.IsolatedEnd :=
+    inferInstance
+-- isolated-end: t2 = true
+example : T2Space TopologyByExample.IsolatedEnd :=
+    inferInstance
+-- Condition nonempty of isolated-end
+example : Nonempty TopologyByExample.IsolatedEnd :=
+    inferInstance
+-- Condition nontrivial of isolated-end
+example : Nontrivial TopologyByExample.IsolatedEnd :=
+    inferInstance
 -- ivanov-conn-square
 noncomputable example (required_pos_diamond : TopologyByExample.OrdinalCombinatorics.Diamond) : TopologicalSpace (TopologyByExample.IvanovConnSquare.Space required_pos_diamond) := inferInstance
 -- ivanov-conn-square: cardinality-at-most-c = false

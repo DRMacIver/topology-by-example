@@ -235,6 +235,7 @@ public import TopologyByExample.Theorems.FiniteHomotopyExamples
 public import TopologyByExample.Theorems.FiniteNeighbourhoods
 public import TopologyByExample.Theorems.FiniteOrbitsRank
 public import TopologyByExample.Theorems.FiniteSupportKernel
+public import TopologyByExample.Theorems.FiniteZeroCover
 public import TopologyByExample.Theorems.FixedMore
 public import TopologyByExample.Theorems.FullNormalCountableParacompact
 public import TopologyByExample.Theorems.FullNormality
@@ -277,6 +278,7 @@ public import TopologyByExample.Theorems.LongCycles
 public import TopologyByExample.Theorems.LongLineMultiplication
 public import TopologyByExample.Theorems.LongOrderArcs
 public import TopologyByExample.Theorems.LongPowerHomotopy
+public import TopologyByExample.Theorems.ManifoldDimension
 public import TopologyByExample.Theorems.MeasurableExamples
 public import TopologyByExample.Theorems.Metacompactness
 public import TopologyByExample.Theorems.MetricOpenExtensionMetacompact
@@ -303,6 +305,7 @@ public import TopologyByExample.Theorems.OrderJumps
 public import TopologyByExample.Theorems.OrderPairs
 public import TopologyByExample.Theorems.OrderTopology
 public import TopologyByExample.Theorems.OrderedBound
+public import TopologyByExample.Theorems.OrderedContraction
 public import TopologyByExample.Theorems.OrderedDimension
 public import TopologyByExample.Theorems.OrderedOrbitCounts
 public import TopologyByExample.Theorems.OrderedShrinking
@@ -1784,6 +1787,10 @@ assert_standard_axioms TopologyByExample.DoorSpace.swap
 example (X : Type u) [TopologicalSpace X] [TopologyByExample.DyadicSpace X] :
     ∀ S : Set (Set X), (∀ s ∈ S, IsOpen s ∧ s.Nonempty) → S.PairwiseDisjoint id → S.Countable :=
     TopologyByExample.CompactHausdorff.dyadic_ccc
+-- embeddable-in-euclidean-space-implies-finite-dimensional: Subspaces of Euclidean spaces have finite covering dimension
+example (X : Type u) [TopologicalSpace X] [TopologyByExample.EuclideanEmbeddable X] :
+    TopologyByExample.FiniteDimensionalSpace X :=
+    TopologyByExample.EuclideanEmbeddable.finite_dimensional
 -- embeddable-in-euclidean-space-implies-metrizable: Spaces embeddable in Euclidean space are metrizable
 example (X : Type u) [TopologicalSpace X] [TopologyByExample.EuclideanEmbeddable X] :
     TopologicalSpace.MetrizableSpace X :=
@@ -1872,6 +1879,9 @@ example (X : Type u) [TopologicalSpace X] [Finite X] :
 example (X : Type u) [TopologicalSpace X] [Finite X] :
     SecondCountableTopology X :=
     inferInstance
+-- finite-open-euclidean-embeddings: Euclidean embeddings from finite open covers
+noncomputable example := @TopologyByExample.EuclideanEmbeddable.finite_open_cover
+assert_standard_axioms TopologyByExample.EuclideanEmbeddable.finite_open_cover
 -- finite-support-extension-homology: The inclusion in a finite support extension is injective on homology under local contractibility conditions
 noncomputable example := @TopologyByExample.FiniteSupportExtension.injective
 assert_standard_axioms TopologyByExample.FiniteSupportExtension.injective
@@ -1901,6 +1911,9 @@ example (X : Type u) [TopologicalSpace X] [Finite X] [T0Space X] :
 example (X : Type u) [TopologicalSpace X] [TopologyByExample.FiniteFundamentalGroupSpace X] [TopologyByExample.TorsionFreeFundamentalGroupSpace X] :
     TopologyByExample.LocalHomotopy.SemiSimple (X) :=
     TopologyByExample.LocalHomotopy.semiSimple_of_finite_torsionFree
+-- finite-zero-dimensional-cover: Finite covers by zero-dimensional subspaces
+noncomputable example := @TopologyByExample.PolishSpaces.finiteDimensional_of_finite_zero_cover
+assert_standard_axioms TopologyByExample.PolishSpaces.finiteDimensional_of_finite_zero_cover
 -- finitely-many-open-sets-implies-countable-dimensional: Spaces with finitely many open sets are countable-dimensional
 example (X : Type u) [TopologicalSpace X] (h1 : Finite (TopologicalSpace.Opens X)) :
     TopologyByExample.CountableDimensionalSpace X :=
@@ -2809,6 +2822,9 @@ assert_standard_axioms TopologyByExample.Peano.locallyArcConnectedSpace_open
 -- ordered-basis-subgroup-cover: Subgroup covers in spaces with a basis of path-connected ordered sets
 noncomputable example := @TopologyByExample.LocalOrderCover.subgroup_cover
 assert_standard_axioms TopologyByExample.LocalOrderCover.subgroup_cover
+-- ordered-charts-convex-intersections: Path-connected sets meet ordered charts in convex sets when first homology vanishes
+noncomputable example := @TopologyByExample.OrderedContraction.chart_convex
+assert_standard_axioms TopologyByExample.OrderedContraction.chart_convex
 -- ordinal-space-density-at-most-c-implies-cardinality-at-most-c: A density bound on ordinal spaces
 example (X : Type u) [TopologicalSpace X] [TopologyByExample.OrdinalTopologySpace X] (h2 : TopologyByExample.Cardinals.density X ≤ Cardinal.continuum) :
     Cardinal.mk X ≤ Cardinal.continuum :=

@@ -281,6 +281,7 @@ public import TopologyByExample.Theorems.LocallyRelativelyCompactStronglyParacom
 public import TopologyByExample.Theorems.LongPowerHomotopy
 public import TopologyByExample.Theorems.LowerSetTopology
 public import TopologyByExample.Theorems.MADLabelled
+public import TopologyByExample.Theorems.ManifoldDimension
 public import TopologyByExample.Theorems.MathiasAnalytic
 public import TopologyByExample.Theorems.MeasurableExamples
 public import TopologyByExample.Theorems.Metacompactness
@@ -314,6 +315,7 @@ public import TopologyByExample.Theorems.OrderPairs
 public import TopologyByExample.Theorems.OrderRefinement
 public import TopologyByExample.Theorems.OrderTopology
 public import TopologyByExample.Theorems.OrderTopologyIllustrations
+public import TopologyByExample.Theorems.OrderedContraction
 public import TopologyByExample.Theorems.OrdinalExamples
 public import TopologyByExample.Theorems.PSpaces
 public import TopologyByExample.Theorems.PSpacesCompactness
@@ -409,6 +411,7 @@ public import TopologyByExample.Theorems.SorgenfreyPerfectProducts
 public import TopologyByExample.Theorems.SorgenfreyResidual
 public import TopologyByExample.Theorems.SpecializationContractions
 public import TopologyByExample.Theorems.SplitInverseSequenceDensity
+public import TopologyByExample.Theorems.SpreadNormal
 public import TopologyByExample.Theorems.StoneCechClosedCopies
 public import TopologyByExample.Theorems.StoneCechConstruction
 public import TopologyByExample.Theorems.StoneCechHomeoFixed
@@ -1293,6 +1296,10 @@ assert_standard_axioms TopologyByExample.isCompletelyMetrizableSpace_of_union_eq
 example (X : Type u) [TopologicalSpace X] [CompletelyNormalSpace X] [TopologyByExample.CoreCompactSpace X] :
     WeaklyLocallyCompactSpace X :=
     TopologyByExample.SatQ.weaklyLocallyCompact_of_completelyNormal
+-- completely-normal-countable-spread-implies-hereditarily-collectionwise-normal: Completely normal spaces of countable spread are hereditarily collectionwise normal
+example (X : Type u) [TopologicalSpace X] [CompletelyNormalSpace X] [TopologyByExample.CountableSpread X] :
+    TopologyByExample.HereditarilyCollectionwiseNormalSpace X :=
+    TopologyByExample.hereditaryCollectionwiseNormal_of_spread
 -- completely-normal-implies-normal: Completely normal spaces are normal
 example (X : Type u) [TopologicalSpace X] [CompletelyNormalSpace X] :
     NormalSpace X :=
@@ -2558,6 +2565,10 @@ example (X : Type u) [TopologicalSpace X] (h1 : TopologyByExample.LocalModels.Ch
 example (X : Type u) [TopologicalSpace X] [TopologyByExample.LocallyOrderableSpace X] :
     TopologyByExample.Alpha.Space .one X :=
     TopologyByExample.Alpha.of_local_order
+-- locally-orderable-implies-aspherical: Locally orderable spaces are aspherical
+example (X : Type u) [TopologicalSpace X] [TopologyByExample.LocallyOrderableSpace X] :
+    TopologyByExample.AsphericalSpace X :=
+    TopologyByExample.OrderedContraction.aspherical
 -- locally-orderable-implies-radial: Every locally orderable space is radial
 example (X : Type u) [TopologicalSpace X] [TopologyByExample.LocallyOrderableSpace X] :
     TopologyByExample.RadialSpace X :=
@@ -3626,6 +3637,9 @@ assert_standard_axioms TopologyByExample.radial_of_single_exception
 example (X : Type u) [TopologicalSpace X] [R0Space X] (h2 : TopologyByExample.VanDouwenDSpace (X)) :
     T1Space X :=
     Classical.byContradiction (@TopologyByExample.ForbiddenTriples.k12_1 _ _ inferInstance h2)
+-- rationality-patterns: Zero-dimensional subspaces from rationality patterns
+noncomputable example := @TopologyByExample.EuclideanEmbeddable.patterns
+assert_standard_axioms TopologyByExample.EuclideanEmbeddable.patterns
 -- rationally-acyclic-fg-homology-abelian-pi1-implies-finite-pi1: Finiteness of the abelian fundamental group of a rationally acyclic space
 example (X : Type u) [TopologicalSpace X] [TopologyByExample.RationallyAcyclicSpace X] [TopologyByExample.FinitelyGeneratedHomologySpace X] [TopologyByExample.AbelianFundamentalGroupSpace X] :
     TopologyByExample.FiniteFundamentalGroupSpace X :=

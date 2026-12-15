@@ -141,6 +141,7 @@ public import TopologyByExample.Theorems.AlexandrovSpaces
 public import TopologyByExample.Theorems.AlphaProperties
 public import TopologyByExample.Theorems.ArcConnectedness
 public import TopologyByExample.Theorems.ArcTransfers
+public import TopologyByExample.Theorems.BelowMeasurable
 public import TopologyByExample.Theorems.BiconnectedBridgeMainClosures
 public import TopologyByExample.Theorems.BlockPermutations
 public import TopologyByExample.Theorems.BoundedClosedHausdorff
@@ -304,6 +305,7 @@ public import TopologyByExample.Theorems.RadialMore
 public import TopologyByExample.Theorems.RayExtensions
 public import TopologyByExample.Theorems.RealLineIllustrations
 public import TopologyByExample.Theorems.Realcompact
+public import TopologyByExample.Theorems.RealcompactFibres
 public import TopologyByExample.Theorems.RearrangementNumber.Riemann
 public import TopologyByExample.Theorems.Refinements
 public import TopologyByExample.Theorems.RegularOpenAlgebra
@@ -1607,6 +1609,9 @@ example (X : Type u) [TopologicalSpace X] [DiscreteTopology X] [h_uncountable : 
 example (X : Type u) [TopologicalSpace X] [DiscreteTopology X] [h_uncountable : Uncountable X] :
     ¬(Countable X) := by
   exact not_countable
+-- discrete-supercontinuum: below-measurable = true
+example : TopologyByExample.BelowMeasurable TopologyByExample.SizeTwoGapResolutions.DiscreteSuperContinuum :=
+    TopologyByExample.SizeTwoGapResolutions.discrete_below
 -- discrete-supercontinuum: cardinality-at-most-2-to-c = false
 example : ¬(Cardinal.mk TopologyByExample.SizeTwoGapResolutions.DiscreteSuperContinuum ≤ 2 ^ Cardinal.continuum) :=
     TopologyByExample.SizeTwoGapResolutions.discreteSuperContinuum_not_cardinalityAtMostTwoToContinuum

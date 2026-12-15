@@ -102,6 +102,7 @@ public import TopologyByExample.Spaces.ListWedge
 public import TopologyByExample.Spaces.LongCircle
 public import TopologyByExample.Spaces.ManyChainsTop
 public import TopologyByExample.Spaces.ManyChainsTop.Basic
+public import TopologyByExample.Spaces.MarkedBalogh
 public import TopologyByExample.Spaces.MillerDiamondCompactAttachment
 public import TopologyByExample.Spaces.MisraPart03
 public import TopologyByExample.Spaces.MisraPart04
@@ -317,6 +318,7 @@ public import TopologyByExample.Theorems.OnePointWithTop
 public import TopologyByExample.Theorems.OpenNatExtension
 public import TopologyByExample.Theorems.OpenProblemSpacesMainClosures
 public import TopologyByExample.Theorems.OrderCountablyMetacompact
+public import TopologyByExample.Theorems.OrderExtra
 public import TopologyByExample.Theorems.OrderMoreUpper
 public import TopologyByExample.Theorems.OrderedOrbitCounts
 public import TopologyByExample.Theorems.OverlappingIntervalArcs
@@ -2023,6 +2025,41 @@ example : ZeroDimensionalSpace TopologyByExample.OpenProblemFrontierSpaces.Kules
 -- Condition nonempty of kulesza-space
 example : Nonempty TopologyByExample.OpenProblemFrontierSpaces.KuleszaSpace :=
     by nonempty_of_literal (TopologyByExample.OpenProblemFrontierSpaces.kuleszaSpace_not_weaklyLocallyCompact)
+-- marked-balogh
+noncomputable example : TopologicalSpace TopologyByExample.MarkedBalogh.Space := inferInstance
+-- marked-balogh: completely-normal = true
+example : CompletelyNormalSpace TopologyByExample.MarkedBalogh.Space :=
+    inferInstance
+-- marked-balogh: countably-metacompact = false
+example : ¬(TopologyByExample.CountablyMetacompactSpace TopologyByExample.MarkedBalogh.Space) :=
+    TopologyByExample.MarkedBalogh.not_countablyMetacompact
+-- marked-balogh: gdelta-diagonal = true
+example : IsGδ (Set.diagonal TopologyByExample.MarkedBalogh.Space) :=
+    TopologyByExample.MarkedBalogh.gdelta
+-- marked-balogh: hereditarily-realcompact = true
+example : TopologyByExample.HereditarilyRealcompactSpace TopologyByExample.MarkedBalogh.Space :=
+    TopologyByExample.MarkedBalogh.hereditaryRealcompact
+-- marked-balogh: meta-lindelof = true
+example : TopologyByExample.MetaLindelofSpace TopologyByExample.MarkedBalogh.Space :=
+    TopologyByExample.MarkedBalogh.metaLindelof
+-- marked-balogh: t1 = true
+example : T1Space TopologyByExample.MarkedBalogh.Space :=
+    inferInstance
+-- marked-balogh: zero-dimensional = true
+example : ZeroDimensionalSpace TopologyByExample.MarkedBalogh.Space :=
+    inferInstance
+-- Result marked-balogh/transformation: A diagonal transformation with shifting marks
+noncomputable example := @TopologyByExample.MarkedBalogh.exists_data
+assert_standard_axioms TopologyByExample.MarkedBalogh.exists_data
+-- Result marked-balogh/projection: A continuous countable-to-one map to Cantor space
+noncomputable example := @TopologyByExample.MarkedBalogh.projection
+assert_standard_axioms TopologyByExample.MarkedBalogh.projection
+-- Condition nonempty of marked-balogh
+example : Nonempty TopologyByExample.MarkedBalogh.Space :=
+    inferInstance
+-- Condition nontrivial of marked-balogh
+example : Nontrivial TopologyByExample.MarkedBalogh.Space :=
+    inferInstance
 -- miller-diamond-compact-attachment
 noncomputable example (required_pos_diamond : TopologyByExample.OrdinalCombinatorics.Diamond) : TopologicalSpace (TopologyByExample.S2MillerRefinements.MillerDiamondCompact required_pos_diamond) := inferInstance
 -- miller-diamond-compact-attachment: biconnected = true

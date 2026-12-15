@@ -32,7 +32,7 @@
            fort-spaces, fort-two-to-c, fort-rows, fortissimo-spaces, two-cardinal-p-space, fortissimo-sierpinski, modified-fort, arens-fort-space, branch-fan]
 - id: ordered
   name: Ordinals and ordered spaces
-  spaces: [countable-ordinal-spaces, countable-infinite-rank-ordinal, omega-one, omega-one-plus-one, omega-one-plus-one-plus-reverse-omega, closed-ordinal-c-plus,
+  spaces: [countable-ordinal-spaces, countable-infinite-rank-ordinal, omega-one, isolated-end, omega-one-plus-one, omega-one-plus-one-plus-reverse-omega, closed-ordinal-c-plus,
            initial-ordinal-two-to-c, initial-ordinal-successor-two-to-c,
            lexicographic-square, lexicographic-hilbert-cube, lexicographic-integer-omega-one, double-arrow, strong-parallel-line, omega-one-times-successor,
            omega-one-power, finite-support-ordinal-power, omega-one-closed-extension, omega-one-power-closed-extension,
@@ -88,7 +88,7 @@
   spaces: [concentric-circles, alexandroff-square, alexandroff-duplicate-cantor]
 - id: fans
   name: Fans and sequential spaces
-  spaces: [alpha-matrices, metric-fan, symmetric-fan, sequential-fan, opc-sequential-fan, arens-space, opc-arens-fort, franklin-compact,
+  spaces: [alpha-matrices, metric-fan, symmetric-rows, symmetric-fan, sequential-fan, opc-sequential-fan, arens-space, opc-arens-fort, franklin-compact,
            club-fan]
 - id: hedgehogs
   name: Hedgehogs and wedges
@@ -113,7 +113,7 @@
            franklin-rajagopalan-plank, franklin-rajagopalan-power, franklin-rajagopalan-power-plus-compactification]
 - id: dispersion-and-clopens
   name: Dispersion sets and clopen structure
-  spaces: [mixed-limits, complete-erdos-dispersion-space, complete-metric-biconnected-space,
+  spaces: [mixed-limits, incidence-chain-without-ends, complete-erdos-dispersion-space, complete-metric-biconnected-space,
            oscillatory-punctiform-graph, compact-clopen-transversal,
            clopen-dispersion-tree, dispersion-point-double,
            countable-deletion-apex]
@@ -166,7 +166,7 @@
            large-rigid-dyadic-continuum, punctured-large-rigid-dyadic-continuum, nonseparable-rigid-cw-complex-component, nonseparable-rigid-cw-complex, punctured-rigid-square-sum, rigid-rational-sequence-space]
 - id: scattered-and-dowker
   name: Scattered spaces, quotients, and Dowker constructions
-  spaces: [balogh-dowker, rigid-dowker, solomon-repeated-isolated-levels, double-solomon,
+  spaces: [balogh-dowker, marked-balogh, rigid-dowker, solomon-repeated-isolated-levels, double-solomon,
            double-solomon-repeated-isolated-levels, scattered-double-interval,
            scattered-omega-one-interval, scattered-omega-one-double-top,
            scattered-omega-one-nat-tail, scattered-plane-line-quotient,

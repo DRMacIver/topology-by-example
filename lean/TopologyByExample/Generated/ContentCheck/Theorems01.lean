@@ -345,6 +345,7 @@ public import TopologyByExample.Theorems.LocallyPseudometrizableBaire
 public import TopologyByExample.Theorems.LocallyRelativelyCompactStronglyParacompact
 public import TopologyByExample.Theorems.LongLineMultiplication
 public import TopologyByExample.Theorems.LowerSetTopology
+public import TopologyByExample.Theorems.ManifoldDimension
 public import TopologyByExample.Theorems.MeasurableExamples
 public import TopologyByExample.Theorems.Metacompactness
 public import TopologyByExample.Theorems.MetricOpenExtensionMetacompact
@@ -380,6 +381,7 @@ public import TopologyByExample.Theorems.OrderMore
 public import TopologyByExample.Theorems.OrderPairs
 public import TopologyByExample.Theorems.OrderTopology
 public import TopologyByExample.Theorems.OrderedBound
+public import TopologyByExample.Theorems.OrderedContraction
 public import TopologyByExample.Theorems.OrderedDimension
 public import TopologyByExample.Theorems.OrderedOrbitCounts
 public import TopologyByExample.Theorems.OrderedShrinking
@@ -476,6 +478,7 @@ public import TopologyByExample.Theorems.SmallFiberEmbeddings
 public import TopologyByExample.Theorems.SmallHomotopy
 public import TopologyByExample.Theorems.SpecialPoints
 public import TopologyByExample.Theorems.SpecializationContractions
+public import TopologyByExample.Theorems.SpreadNormal
 public import TopologyByExample.Theorems.StoneCechClosedCopies
 public import TopologyByExample.Theorems.StoneCechZeroSetPresentation
 public import TopologyByExample.Theorems.StrongZeroPairs
@@ -1777,6 +1780,9 @@ example (X : Type u) [TopologicalSpace X] [DiscreteTopology X] [TopologyByExampl
 -- disjoint-connected-subsets-of-biconnected: Disjoint connected subsets of a biconnected space
 noncomputable example := @TopologyByExample.BiconnectedSpace.subsingleton_or_subsingleton
 assert_standard_axioms TopologyByExample.BiconnectedSpace.subsingleton_or_subsingleton
+-- disjoint-open-euclidean-embeddings: Combining embeddings on disjoint open sets
+noncomputable example := @TopologyByExample.EuclideanEmbeddable.disjoint_union
+assert_standard_axioms TopologyByExample.EuclideanEmbeddable.disjoint_union
 -- dispersion-point-iff-one-or-two-in-hereditarily-connected-spaces: Dispersion points in hereditarily connected spaces
 noncomputable example := @TopologyByExample.hasDispersionPoint_iff_finite_card_le_two
 assert_standard_axioms TopologyByExample.hasDispersionPoint_iff_finite_card_le_two
@@ -2578,6 +2584,10 @@ assert_standard_axioms TopologyByExample.PolishSpaces.weaklyInfiniteDimensional_
 example (X : Type u) [TopologicalSpace X] [NormalSpace X] [PreconnectedSpace X] [TopologyByExample.LocallyArcConnectedSpace X] :
     TopologyByExample.ArcConnectedSpace X :=
     TopologyByExample.arcConnectedSpace_of_normal_preconnected_locallyArcConnected
+-- normal-countable-spread-implies-collectionwise-normal: Normal spaces of countable spread are collectionwise normal
+example (X : Type u) [TopologicalSpace X] [NormalSpace X] [TopologyByExample.CountableSpread X] :
+    TopologyByExample.CollectionwiseNormalSpace X :=
+    TopologyByExample.collectionwiseNormal_of_spread
 -- normal-finite-dimensional-implies-weakly-infinite-dimensional: Normal finite-dimensional spaces are weakly infinite-dimensional
 example (X : Type u) [TopologicalSpace X] [NormalSpace X] [TopologyByExample.FiniteDimensionalSpace X] :
     TopologyByExample.WeaklyInfiniteDimensionalSpace X :=
@@ -2881,6 +2891,9 @@ assert_standard_axioms TopologyByExample.HomeoGroups.not_compactOpenHomeoGroup_o
 -- order-one-on-well-ordered-family: Open refinements of order one on a well-ordered family
 noncomputable example := @TopologyByExample.NetworkPairs.separate_layer
 assert_standard_axioms TopologyByExample.NetworkPairs.separate_layer
+-- ordered-charts-compact-nullhomotopy: Contracting compact Hausdorff sources in spaces with an ordered basis
+noncomputable example := @TopologyByExample.OrderedContraction.compact_null
+assert_standard_axioms TopologyByExample.OrderedContraction.compact_null
 -- ordered-countable-bounded-not-weakly-lindelof: An order without a greatest element in which countable sets are bounded above
 noncomputable example := @TopologyByExample.WeaklyLindelofSpace.not_of_bounded
 assert_standard_axioms TopologyByExample.WeaklyLindelofSpace.not_of_bounded
@@ -2949,6 +2962,9 @@ example (X : Type u) [TopologicalSpace X] [TopologyByExample.PartitionTopologySp
 -- patch-topology-stably-compact: Patch topology of a stably compact space is compact Hausdorff
 noncomputable example := @TopologyByExample.patchTopology_compact_t2
 assert_standard_axioms TopologyByExample.patchTopology_compact_t2
+-- path-component-refinement-aspherical: Testing asphericity on refined path components
+noncomputable example := @TopologyByExample.OrderedContraction.of_layers
+assert_standard_axioms TopologyByExample.OrderedContraction.of_layers
 -- path-connected-dispersion-point-dichotomy: Neighbourhood dichotomy at a dispersion point
 noncomputable example := @TopologyByExample.dispersion_specialization_dichotomy
 assert_standard_axioms TopologyByExample.dispersion_specialization_dichotomy
@@ -4189,6 +4205,10 @@ example (X : Type u) [TopologicalSpace X] [T2Space X] [SequentialSpace X] [Topol
 example (X : Type u) [TopologicalSpace X] (h1 : TopologyByExample.LocalModels.Manifold false X) :
     T2Space X :=
     TopologyByExample.LocalModels.hausdorff h1
+-- topological-manifold-with-boundary-implies-embeddable-in-euclidean-space: Topological manifolds with boundary embed in Euclidean space
+example (X : Type u) [TopologicalSpace X] (h1 : TopologyByExample.LocalModels.Manifold true X) :
+    TopologyByExample.EuclideanEmbeddable X :=
+    TopologyByExample.EuclideanEmbeddable.manifold h1
 -- topological-manifold-with-boundary-implies-t2: Topological manifolds with boundary are Hausdorff
 example (X : Type u) [TopologicalSpace X] (h1 : TopologyByExample.LocalModels.Manifold true X) :
     T2Space X :=
@@ -4550,6 +4570,9 @@ assert_standard_axioms TopologyByExample.not_normalSpace_prod_withTop
 example (X : Type u) [TopologicalSpace X] [ZeroDimensionalSpace X] [TopologicalSpace.IsCompletelyMetrizableSpace X] [SecondCountableTopology X] [TopologyByExample.RigidSpace X] :
     DiscreteTopology X :=
     TopologyByExample.PolishSpaces.zeroDimensional_polish_rigid_discrete
+-- zero-dimensional-countable-closed-sum: The countable closed sum theorem for zero-dimensionality
+noncomputable example := @TopologyByExample.PolishSpaces.zeroDimensionalSpace_of_countable_isClosed_union
+assert_standard_axioms TopologyByExample.PolishSpaces.zeroDimensionalSpace_of_countable_isClosed_union
 -- zero-dimensional-implies-aspherical: Zero-dimensional spaces are aspherical
 example (X : Type u) [TopologicalSpace X] [ZeroDimensionalSpace X] :
     TopologyByExample.AsphericalSpace X :=

@@ -51,6 +51,7 @@ public import TopologyByExample.Spaces.ColumnLimitProfile
 public import TopologyByExample.Spaces.CompactHausdorffBatch13SuslinNSV
 public import TopologyByExample.Spaces.ConcentricCircles
 public import TopologyByExample.Spaces.CozeroStarTree
+public import TopologyByExample.Spaces.CutChain
 public import TopologyByExample.Spaces.DoorPairs
 public import TopologyByExample.Spaces.ErdosMonotone
 public import TopologyByExample.Spaces.ErdosNonSigmaCompact
@@ -96,6 +97,7 @@ public import TopologyByExample.Theorems.ArcObstructions
 public import TopologyByExample.Theorems.ArcScattered
 public import TopologyByExample.Theorems.ArtinianHomology
 public import TopologyByExample.Theorems.AuxiliaryStudyTheorems
+public import TopologyByExample.Theorems.BaloghCatalogue
 public import TopologyByExample.Theorems.BelowMeasurable
 public import TopologyByExample.Theorems.BetaPairs
 public import TopologyByExample.Theorems.BiconnectedObstructions
@@ -299,6 +301,7 @@ public import TopologyByExample.Theorems.LocallyCompactGroup
 public import TopologyByExample.Theorems.LocallyPseudometrizableBaire
 public import TopologyByExample.Theorems.LongPowerHomotopy
 public import TopologyByExample.Theorems.LowerSetTopology
+public import TopologyByExample.Theorems.ManifoldDimension
 public import TopologyByExample.Theorems.MeasurableExamples
 public import TopologyByExample.Theorems.MengerNotHurewicz
 public import TopologyByExample.Theorems.Metacompactness
@@ -403,6 +406,7 @@ public import TopologyByExample.Theorems.RealLineBiconnectedObstruction
 public import TopologyByExample.Theorems.RealLineIllustrations
 public import TopologyByExample.Theorems.RealUltrafilters
 public import TopologyByExample.Theorems.Realcompact
+public import TopologyByExample.Theorems.RealcompactFibres
 public import TopologyByExample.Theorems.RefinementSequences
 public import TopologyByExample.Theorems.Refinements
 public import TopologyByExample.Theorems.RetractMetacompactness
@@ -1582,6 +1586,9 @@ example (X : Type u) [TopologicalSpace X] [TopologyByExample.CountableNetwork X]
 example (X : Type u) [TopologicalSpace X] [TopologyByExample.CountableNetwork X] [T0Space X] :
     Cardinal.mk X ≤ Cardinal.continuum :=
     Classical.byContradiction (@TopologyByExample.ForbiddenTriples.c10_1 _ _ inferInstance inferInstance)
+-- countable-open-euclidean-embeddings: Euclidean embeddings from countable open covers of bounded dimension
+noncomputable example := @TopologyByExample.EuclideanEmbeddable.countable_cover
+assert_standard_axioms TopologyByExample.EuclideanEmbeddable.countable_cover
 -- countable-p-space-implies-alexandrov: Countable P-spaces are Alexandrov-discrete
 example (X : Type u) [TopologicalSpace X] [Countable X] [TopologyByExample.PSpace X] :
     AlexandrovDiscrete X :=
@@ -1768,6 +1775,9 @@ example (X : Type u) [TopologicalSpace X] :
 example (X : Type u) [TopologicalSpace X] :
     ((WeaklyLocallyCompactSpace (ℕ → X)) → (CompactSpace X)) ∧ ((CompactSpace X) → (WeaklyLocallyCompactSpace (ℕ → X))) :=
     ⟨TopologyByExample.weaklyLocallyCompactSpace_pi_nat_iff.1, TopologyByExample.weaklyLocallyCompactSpace_pi_nat_iff.2⟩
+-- countable-predicate-catalogues: Countably many representatives for finite families of predicates
+noncomputable example := @TopologyByExample.Balogh.exists_rawCatalogue
+assert_standard_axioms TopologyByExample.Balogh.exists_rawCatalogue
 -- countable-product-sequentially-compact: Countable products of sequentially compact spaces are sequentially compact
 noncomputable example := @TopologyByExample.seqCompactSpace_pi
 assert_standard_axioms TopologyByExample.seqCompactSpace_pi
@@ -2062,6 +2072,9 @@ example (X : Type u) [TopologicalSpace X] [TopologyByExample.EulerCharacteristic
 -- existence-door-not-countable-dimensional: Existence of a door space that is not countable-dimensional
 noncomputable example := @TopologyByExample.DoorSpace.exists_not_countableDimensional_iff
 assert_standard_axioms TopologyByExample.DoorSpace.exists_not_countableDimensional_iff
+-- existence-eberlein-not-hereditarily-realcompact: An Eberlein compact space with a discrete subspace of measurable size
+noncomputable example := @TopologyByExample.BelowMeasurable.exists_eberlein_not_hereditary
+assert_standard_axioms TopologyByExample.BelowMeasurable.exists_eberlein_not_hereditary
 -- existence-indiscrete-above-measurable: Indiscrete spaces of cardinality at least some measurable cardinal
 noncomputable example := @TopologyByExample.BelowMeasurable.exists_indiscrete_iff
 assert_standard_axioms TopologyByExample.BelowMeasurable.exists_indiscrete_iff
@@ -2318,6 +2331,10 @@ example (X : Type u) [TopologicalSpace X] [HereditarilyLindelofSpace X] :
 example (X : Type u) [TopologicalSpace X] [HereditarilyLindelofSpace X] :
     LindelofSpace X :=
     inferInstance
+-- hereditarily-paracompact-hausdorff-below-measurable-implies-hereditarily-realcompact: Hereditary paracompactness and the measurable cardinal bound
+example (X : Type u) [TopologicalSpace X] [TopologyByExample.HereditarilyParacompactSpace X] [T2Space X] [TopologyByExample.BelowMeasurable X] :
+    TopologyByExample.HereditarilyRealcompactSpace X :=
+    TopologyByExample.hereditaryRealcompact_of_paracompact_below
 -- hereditarily-paracompact-implies-paracompact: Hereditarily paracompact spaces are paracompact
 example (X : Type u) [TopologicalSpace X] [TopologyByExample.HereditarilyParacompactSpace X] :
     ParacompactSpace X :=
@@ -3776,6 +3793,9 @@ assert_standard_axioms TopologyByExample.RealcompactSpace.of_real_ultrafilters
 -- realcompact-closed-subspaces: Closed subspaces of realcompact spaces are realcompact
 noncomputable example := @TopologyByExample.IsClosed.realcompactSpace
 assert_standard_axioms TopologyByExample.IsClosed.realcompactSpace
+-- realcompact-countable-fibres: Countable fibres over a realcompact metrizable space
+noncomputable example := @TopologyByExample.hereditaryRealcompact_of_countable_fibres
+assert_standard_axioms TopologyByExample.hereditaryRealcompact_of_countable_fibres
 -- realcompact-implies-completely-regular: Realcompact spaces are completely regular
 example (X : Type u) [TopologicalSpace X] [TopologyByExample.RealcompactSpace X] :
     CompletelyRegularSpace X :=
@@ -4935,6 +4955,12 @@ assert_standard_axioms TopologyByExample.scatteredSpace_of_isOpen_Iic
 -- well-order-conditionally-complete: Every bounded subset of a well-ordered set has a least upper bound
 noncomputable example := @TopologyByExample.exists_isLUB_and_exists_isGLB_of_wellFoundedLT
 assert_standard_axioms TopologyByExample.exists_isLUB_and_exists_isGLB_of_wellFoundedLT
+-- zero-dimensional-chart-cover: Combining covers by zero-dimensional subspaces
+noncomputable example := @TopologyByExample.EuclideanEmbeddable.combine
+assert_standard_axioms TopologyByExample.EuclideanEmbeddable.combine
+-- zero-dimensional-disjoint-neighbourhoods: Disjoint open refinements near a zero-dimensional subspace
+noncomputable example := @TopologyByExample.EuclideanEmbeddable.disjoint_cover
+assert_standard_axioms TopologyByExample.EuclideanEmbeddable.disjoint_cover
 -- zero-dimensional-implies-torsion-free-fundamental-group: Zero-dimensional spaces have torsion-free fundamental groups
 example (X : Type u) [TopologicalSpace X] [ZeroDimensionalSpace X] :
     TopologyByExample.TorsionFreeFundamentalGroupSpace X :=

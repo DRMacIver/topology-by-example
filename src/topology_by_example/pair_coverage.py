@@ -450,6 +450,12 @@ def coverage(content, *, extra=(), progress=lambda _: None):
             # The reverse direction gives an example. Its size follows from
             # door-below-measurable-implies-countable-dimensional.
             large[door] = {('door', True), ('countable-dimensional', False)}
+        fort = 'existence-eberlein-not-hereditarily-realcompact'
+        if fort in content.theorems:
+            theorem = content.theorems[fort]
+            if (theorem.status == 'lean' and theorem.lean ==
+                    'TopologyByExample.BelowMeasurable.exists_eberlein_not_hereditary'):
+                large[fort] = {('eberlein-compact', True), ('hereditarily-realcompact', False)}
         record(remaining, theory, large, 'measurable cardinal', check_exclusions=False)
         closed = {k: theory.consequences(row, k) for k, row in profiles.items()}
         with closing(Theory(variables, [*rules, ('BelowMeasurable.iff_no_measurable_subset', [small])])) as sub:
