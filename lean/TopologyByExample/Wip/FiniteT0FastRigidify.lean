@@ -45,7 +45,8 @@ private theorem maps_old (h : ∀ x, IsMax x → x ∈ S) {e : Equiv.Perm (Decor
   | top t => exact (old h x ((isMax_apply_iff_of_preservesOrder he _).mp
       (hy.symm ▸ isMax_top t))).elim
 
-private theorem leaves {e : Equiv.Perm (Decoration X S)} (he : PreservesOrder e)
+/-- An automorphism preserving the original poset moves each leaf with its attachment. -/
+theorem leaves {e : Equiv.Perm (Decoration X S)} (he : PreservesOrder e)
     {f : Equiv.Perm X} (hf : PreservesOrder f) (ho : ∀ x, e (of x) = of (f x))
     (t : S) : ∃ u : S, e (top t) = top u ∧ f t = u.val := by
   have hl := (he _ _).mpr (of_le_top.mpr (le_refl t.val) : (of t.val : Decoration X S) ≤ top t)
@@ -63,7 +64,8 @@ private theorem leaves {e : Equiv.Perm (Decoration X S)} (he : PreservesOrder e)
     rw [← he, ho, hu, hx]
     exact of_le_top.mpr le_rfl
 
-private theorem restrict
+/-- Restrict an automorphism to the old points and recover the decoration set. -/
+theorem restrict
     (h : ∀ {g : Equiv.Perm (Decoration X S)}, PreservesOrder g →
       ∀ x : X, ∃ y : X, g (of x) = of y)
     {e : Equiv.Perm (Decoration X S)} (he : PreservesOrder e) :
@@ -103,7 +105,8 @@ private theorem beat {e : Equiv.Perm X} (he : PreservesOrder e) {x : X}
   have lt (z : X) : e z < e x ↔ z < x := by rw [lt_iff_le_not_ge, he, he, lt_iff_le_not_ge]
   exact ⟨y, (lt y).mp ha, fun z hz ↦ (he _ _).mp (hmax _ ((lt z).mpr hz))⟩
 
-private theorem semi_old (hb : ∀ x : X, IsMax x → ¬ IsDownBeatPoint x)
+/-- If no original maximum is down-beat, the original points are invariant. -/
+theorem semi_old (hb : ∀ x : X, IsMax x → ¬ IsDownBeatPoint x)
     {g : Equiv.Perm (Decoration X S)} (hg : PreservesOrder g) (x : X) :
     ∃ y : X, g (of x) = of y := by
   cases hy : g (of x) with
