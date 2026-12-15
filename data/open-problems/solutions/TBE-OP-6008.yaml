@@ -13,3 +13,4 @@ notes: >-
   neighbourhood, a clopen box around the point is swapped with a disjoint
   clopen box by shifting coordinates. In a totally separated space an orbit
   escaping every compact set makes compact-open inversion discontinuous.
+points: 20

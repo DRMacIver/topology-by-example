@@ -14,3 +14,4 @@ notes: >-
   making compact subsets finite. Thus the translations converge to the
   identity along a filter in the compact-open topology but their products do
   not. Every nonidentity translation is fixed-point-free.
+points: 120

@@ -13,3 +13,4 @@ notes: >
   Proves that every Noetherian quasi-sober (in particular, Noetherian sober) topological space is
   separable: it has only finitely many irreducible components, and choosing a generic point in each
   yields a finite dense subset. Reusable theorem in `TopologyByExample.Theorems.NoetherianWellFiltered`.
+points: 10

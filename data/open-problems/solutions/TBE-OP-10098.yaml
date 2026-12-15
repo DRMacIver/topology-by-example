@@ -1,0 +1,14 @@
+problem_id: TBE-OP-10098
+resolution: proved
+date: "2026-12-14"
+contributor: Evgenii Pavlov
+github: ep599
+agent: Codex
+model: GPT-6
+lean_declaration: TopologyByExample.OpenProblems.Solutions.CocompactOrders.op10098
+points: 10
+notes: >-
+  Use the long line with its cocompact topology. Countable
+  subsets have compact closure in the ordinary topology, so
+  sequential convergence is unchanged. The closed tails become
+  compact and have empty intersection.

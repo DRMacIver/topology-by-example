@@ -13,3 +13,4 @@ notes: >-
   sides. A monochromatic triangle then places one group element in two different fibres. The
   triangle uses Lucas Wiman’s formalization of Ramsey’s theorem in TbeOp3455. Claude Opus 5.5
   reviewed the Lean proof.
+points: 180

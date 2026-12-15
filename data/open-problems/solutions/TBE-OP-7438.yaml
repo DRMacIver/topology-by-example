@@ -9,3 +9,4 @@ lean_declaration: TopologyByExample.OpenProblems.Solutions.TbeOp6700.BetaFacts.o
 notes: >-
   Join the list space of TBE-OP-6700 at its dispersion point to a Knaster–Kuratowski bouquet
   indexed by the Stone–Čech compactification of the natural numbers. Both summands are retracts.
+points: 60

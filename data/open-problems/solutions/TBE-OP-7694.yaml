@@ -10,3 +10,4 @@ notes: >-
   Inject the first uncountable ordinal into Cantor space and refine the induced topology
   by declaring initial segments open. Every subspace is separable, while the countable
   initial segments cover the space without a countable subcover.
+points: 120

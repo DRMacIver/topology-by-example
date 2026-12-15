@@ -9,3 +9,4 @@ lean_declaration: TopologyByExample.OpenProblems.Solutions.HereditaryCovering.op
 notes: >-
   Well-order a set of cardinality continuum and take the lower sets as the open sets.
   Every nonempty subspace has a least point that is both isolated and dense.
+points: 40

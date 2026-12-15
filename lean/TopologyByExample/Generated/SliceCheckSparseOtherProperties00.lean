@@ -279,7 +279,7 @@ namespace TopologyByExample.Generated.SliceCheckSparseOtherProperties00
 
 /-! Sparse study other-properties: exact properties, tables and witness carriers. -/
 namespace «sparse.other-properties»
-open Set Filter Topology Cardinal
+open _root_.Set Filter Topology Cardinal
 -- Exact equalities can unfold large finite tables.
 set_option maxRecDepth 20000
 
