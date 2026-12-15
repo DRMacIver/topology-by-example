@@ -185,6 +185,7 @@ public import TopologyByExample.Theorems.Refinements
 import TopologyByExample.Theorems.RegularOpenAlgebra
 import TopologyByExample.Theorems.Separation
 import TopologyByExample.Theorems.SeparationQuotient
+import TopologyByExample.Theorems.SeparationQuotientProduct
 import TopologyByExample.Theorems.SeparationVariants
 import TopologyByExample.Theorems.SeqCompactProduct
 import TopologyByExample.Theorems.SequentialInverseLimit
@@ -467,7 +468,7 @@ theorem factO3ML7JGPAGWD : TopologyByExample.BihomogeneousSpace Circle :=
 theorem factX3D5YINU6XVZ : ¬(TopologyByExample.TorsionHomeomorphismGroup Circle) := TopologyByExample.HomeoGroups.circle_not_torsion
 theorem fact5XGENBAJDT2P : ¬(TopologyByExample.AbelianHomeomorphismGroup Circle) :=
   propLogicNXLAYIACK4BU _ _ _ factO3ML7JGPAGWD factX3D5YINU6XVZ (fun _ _ ↦ «conditional_rule.bihomogeneous-abelian-homeo-implies-torsion-homeo» (X := (Circle)))
-theorem factTSC4N3S2LMXY : TopologyByExample.ArcConnectedSpace Circle := TopologyByExample.arcConnectedSpace_circle
+theorem factTSC4N3S2LMXY : TopologyByExample.InjectivelyPathConnectedSpace Circle := TopologyByExample.injectivelyPathConnectedSpace_circle
 theorem factZDGZINGKFVX6 : CompactSpace Circle := TopologyByExample.Circle.compactSpace
 theorem fact5BWAV6W2AMRC : CompletelyRegularSpace Circle :=
   propLogic2ONNXVYZFURY _ _ factUGFSLWTW37TR (fun _ ↦ «conditional_rule.admits-group-implies-completely-regular» (X := (Circle)))
@@ -557,7 +558,7 @@ theorem factAPXYBEMWEO22 : TopologicalSpace.IsCompletelyMetrizableSpace (ℝ × 
 theorem factNJHBFIV6BQT5 : TopologyByExample.PathPreconnectedSpace ℝ := TopologyByExample.RealLine.pathPreconnectedSpace
 theorem factGL3NJRTX2I7V : PreconnectedSpace ℝ :=
   propLogicOVQ5B3QYRHE2 _ _ factNJHBFIV6BQT5 (fun _ ↦ «conditional_rule.path-connected-implies-connected» (X := (ℝ)))
-theorem factETMFB3GLU4DU : TopologyByExample.ArcConnectedSpace (Set.Ico (0 : ℝ) 1) := TopologyByExample.arcConnectedSpace_halfOpenInterval
+theorem factETMFB3GLU4DU : TopologyByExample.InjectivelyPathConnectedSpace (Set.Ico (0 : ℝ) 1) := TopologyByExample.injectivelyPathConnectedSpace_halfOpenInterval
 theorem factM3M7SFLNNL4D : TopologyByExample.PathPreconnectedSpace (Set.Ico (0 : ℝ) 1) :=
   propLogic2ONNXVYZFURY _ _ factETMFB3GLU4DU (fun _ ↦ «conditional_rule.arc-connected-implies-path-connected» (X := (Set.Ico (0 : ℝ) 1)))
 theorem fact3L6H6WHKYNVI : PreconnectedSpace (Set.Ico (0 : ℝ) 1) :=

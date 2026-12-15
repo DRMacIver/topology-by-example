@@ -4420,8 +4420,8 @@ example (X : Type u) [TopologicalSpace X] [TopologyByExample.RationallyAcyclicSp
     TopologyByExample.CWComplexes.rationallyAcyclic_fgHomology_abelian_finiteFundamentalGroup
 -- real-tvs-topology-implies-locally-arc-connected: Real topological vector spaces are locally arc connected
 example (X : Type u) [TopologicalSpace X] [TopologyByExample.RealVectorTopologySpace X] :
-    TopologyByExample.LocallyArcConnectedSpace X :=
-    TopologyByExample.locallyArcConnected_of_vector
+    TopologyByExample.LocallyInjectivelyPathConnectedSpace X :=
+    TopologyByExample.locallyInjectivelyPathConnected_of_vector
 -- real-tvs-topology-implies-strongly-locally-homogeneous: Real topological vector spaces are strongly locally homogeneous
 example (X : Type u) [TopologicalSpace X] [TopologyByExample.RealVectorTopologySpace X] :
     TopologyByExample.StronglyLocallyHomogeneousSpace X :=

@@ -188,6 +188,7 @@ public import TopologyByExample.Theorems.Refinements
 import TopologyByExample.Theorems.RegularOpenAlgebra
 import TopologyByExample.Theorems.Separation
 import TopologyByExample.Theorems.SeparationQuotient
+import TopologyByExample.Theorems.SeparationQuotientProduct
 import TopologyByExample.Theorems.SeparationVariants
 import TopologyByExample.Theorems.SeqCompactProduct
 import TopologyByExample.Theorems.SequentialInverseLimit
@@ -660,7 +661,7 @@ theorem factXVIM4DI57N57 : TotallySeparatedSpace (ℕ → Bool) :=
 theorem factHCNIYY7Z4PX2 : TopologyByExample.WeaklyInfiniteDimensionalSpace (ℕ → Bool) :=
   propLogic2ONNXVYZFURY _ _ factJIQS2QB5LDXI (fun _ ↦ «conditional_rule.go-space-implies-weakly-infinite-dimensional» (X := (ℕ → Bool)))
 theorem factUGFSLWTW37TR : TopologyByExample.AdmitsTopologicalGroupStructure Circle := TopologyByExample.PolishSpaces.circle_admitsTopologicalGroupStructure
-theorem factTSC4N3S2LMXY : TopologyByExample.ArcConnectedSpace Circle := TopologyByExample.arcConnectedSpace_circle
+theorem factTSC4N3S2LMXY : TopologyByExample.InjectivelyPathConnectedSpace Circle := TopologyByExample.injectivelyPathConnectedSpace_circle
 theorem factO3ML7JGPAGWD : TopologyByExample.BihomogeneousSpace Circle :=
   propLogic2ONNXVYZFURY _ _ factUGFSLWTW37TR (fun _ ↦ «conditional_rule.admits-topological-group-structure-implies-bihomogeneous» (X := (Circle)))
 theorem factZDGZINGKFVX6 : CompactSpace Circle := TopologyByExample.Circle.compactSpace
@@ -800,7 +801,7 @@ theorem factTUP2ARYO5GNJ : ¬(TopologyByExample.NowhereLocallyCompactSpace (Set.
   propLogic27A7SAUGIGCQ _ _ factPYPP4KO26BZQ (fun _ ↦ «conditional_rule.nonempty-weakly-locally-compact-implies-not-nowhere-locally-compact» (X := (Set.Ico (0 : ℝ) 1)))
 theorem factLG6D4WBLN4CU : ¬(TopologyByExample.NowhereLocallyCompactSpace (ℝ × Set.Ico (0 : ℝ) 1)) :=
   propLogic26GIZXE643U6 _ _ _ factMT4LNVY7BDJQ factTUP2ARYO5GNJ («conditional_rule.product-nowhere-locally-compact-clauses» (X := (ℝ)) (Y := (Set.Ico (0 : ℝ) 1)))
-theorem factETMFB3GLU4DU : TopologyByExample.ArcConnectedSpace (Set.Ico (0 : ℝ) 1) := TopologyByExample.arcConnectedSpace_halfOpenInterval
+theorem factETMFB3GLU4DU : TopologyByExample.InjectivelyPathConnectedSpace (Set.Ico (0 : ℝ) 1) := TopologyByExample.injectivelyPathConnectedSpace_halfOpenInterval
 theorem factM3M7SFLNNL4D : TopologyByExample.PathPreconnectedSpace (Set.Ico (0 : ℝ) 1) :=
   propLogic2ONNXVYZFURY _ _ factETMFB3GLU4DU (fun _ ↦ «conditional_rule.arc-connected-implies-path-connected» (X := (Set.Ico (0 : ℝ) 1)))
 theorem factEI6OMLV4HYPQ : ¬(TopologyByExample.FixedPointProperty (Set.Ico (0 : ℝ) 1)) := TopologyByExample.PolishSpaces.halfOpenInterval_not_fixedPointProperty
@@ -880,7 +881,7 @@ theorem factJNKXW2JR2CG2 : ¬(ZeroDimensionalSpace (ℝ × Set.Ico (0 : ℝ) 1))
   have _h501 : Nonempty ℝ := conditionAS4LBJNNV7EO
   have _h502 : Nonempty (Set.Ico (0 : ℝ) 1) := conditionQMMU5MYLGAEB
   propLogic7WTFSRG6QWBW _ _ _ fact2UPJVHSH2MDN («conditional_rule.product-zero-dimensional» (X := (ℝ)) (Y := (Set.Ico (0 : ℝ) 1)))
-theorem fact5AM7CWMOD6SE : TopologyByExample.ArcConnectedSpace TopologyByExample.CombSpace := TopologyByExample.CombSpace.arcConnectedSpace
+theorem fact5AM7CWMOD6SE : TopologyByExample.InjectivelyPathConnectedSpace TopologyByExample.CombSpace := TopologyByExample.CombSpace.injectivelyPathConnectedSpace
 theorem fact2Z52AN6GOSPH : ¬(TopologyByExample.RigidSpace TopologyByExample.CombSpace) := TopologyByExample.PolishSpaces.combSpace_not_rigid
 theorem factFLDWCXMYT4O7 : ¬(Subsingleton TopologyByExample.CombSpace) :=
   propLogicBTI3WTX5LYSO _ _ fact2Z52AN6GOSPH (fun _ ↦ «conditional_rule.subsingleton-implies-rigid» (X := (TopologyByExample.CombSpace)))
@@ -1035,7 +1036,7 @@ theorem factASJP3TT2HGJZ : TopologyByExample.BiconnectedSpace TopologyByExample.
 theorem fact4LOAZ7XPHCP5 : ¬(TopologyByExample.RigidSpace TopologyByExample.CountableErdosStar.Space) := TopologyByExample.CountableErdosStar.not_rigid
 theorem factSBHVI5AG2ASJ : ¬(Subsingleton TopologyByExample.CountableErdosStar.Space) :=
   propLogicBTI3WTX5LYSO _ _ fact4LOAZ7XPHCP5 (fun _ ↦ «conditional_rule.subsingleton-implies-rigid» (X := (TopologyByExample.CountableErdosStar.Space)))
-theorem factMGZC5NO7UY7N : ¬(TopologyByExample.ArcConnectedSpace TopologyByExample.CountableErdosStar.Space) :=
+theorem factMGZC5NO7UY7N : ¬(TopologyByExample.InjectivelyPathConnectedSpace TopologyByExample.CountableErdosStar.Space) :=
   propLogicNXLAYIACK4BU _ _ _ factASJP3TT2HGJZ factSBHVI5AG2ASJ (fun _ _ ↦ «conditional_rule.biconnected-arc-connected-implies-subsingleton» (X := (TopologyByExample.CountableErdosStar.Space)))
 theorem factPKNNCNXOI3V3 : TopologicalSpace.IsCompletelyMetrizableSpace TopologyByExample.CountableErdosStar.Space := TopologyByExample.CountableErdosStar.isCompletelyMetrizableSpace
 theorem fact5CK6UXY6SMON : BaireSpace TopologyByExample.CountableErdosStar.Space :=
@@ -1519,7 +1520,7 @@ theorem factGR4MK4YAUWN7 : TopologyByExample.CountableDenseHomogeneousSpace (ℕ
 theorem factPWAVRZOKONXE : TopologicalSpace.MetrizableSpace unitInterval := TopologyByExample.UnitInterval.metrizableSpace
 theorem factSS6P6ERTSIAR : T2Space unitInterval :=
   propLogic2ONNXVYZFURY _ _ factPWAVRZOKONXE (fun _ ↦ «conditional_rule.metrizable-implies-t2» (X := (unitInterval)))
-theorem factDNN4XBDOGLKJ : TopologyByExample.LocallyArcConnectedSpace unitInterval := TopologyByExample.locallyArcConnectedSpace_unitInterval
+theorem factDNN4XBDOGLKJ : TopologyByExample.LocallyInjectivelyPathConnectedSpace unitInterval := TopologyByExample.locallyInjectivelyPathConnectedSpace_unitInterval
 theorem factJ5UVTUZT4RFM : LocallyPathConnectedSpace unitInterval :=
   propLogic2ONNXVYZFURY _ _ factDNN4XBDOGLKJ (fun _ ↦ «conditional_rule.locally-arc-connected-implies-locally-path-connected» (X := (unitInterval)))
 theorem factUN2MJVDYFL6M : ¬(TopologyByExample.CountableDenseHomogeneousSpace unitInterval) := TopologyByExample.PolishSpaces.unitInterval_not_countableDenseHomogeneous
@@ -1569,7 +1570,7 @@ theorem conditionAMBQH76BDV23 : Nonempty (ℕ → unitInterval) := by
 theorem factQ5ECNQGK56BM : ¬(TopologyByExample.NowhereLocallyCompactSpace (ℕ → unitInterval)) :=
   have _h1044 : Nonempty (ℕ → unitInterval) := conditionAMBQH76BDV23
   propLogic27A7SAUGIGCQ _ _ factOIEFSBJ7OE5E (fun _ ↦ «conditional_rule.nonempty-weakly-locally-compact-implies-not-nowhere-locally-compact» (X := (ℕ → unitInterval)))
-theorem factNUJAZKMKE3X3 : TopologyByExample.ArcConnectedSpace unitInterval := TopologyByExample.arcConnectedSpace_unitInterval
+theorem factNUJAZKMKE3X3 : TopologyByExample.InjectivelyPathConnectedSpace unitInterval := TopologyByExample.injectivelyPathConnectedSpace_unitInterval
 theorem factAFQNB75WNNXD : TopologyByExample.PathPreconnectedSpace unitInterval :=
   propLogic2ONNXVYZFURY _ _ factNUJAZKMKE3X3 (fun _ ↦ «conditional_rule.arc-connected-implies-path-connected» (X := (unitInterval)))
 theorem factU5W7F2OCOP5P : TopologyByExample.PathPreconnectedSpace (ℕ → unitInterval) :=
@@ -1626,7 +1627,7 @@ theorem factZNDV625VWTK2 : ¬(TopologyByExample.HasCountableDispersionSet Topolo
 theorem factMHW7TSDRPKK3 : TopologyByExample.NowhereLocallyCompactSpace TopologyByExample.IrrationalCoordinatePlane := TopologyByExample.PolishSpaces.irrationalCoordinatePlane_nowhereLocallyCompact
 theorem factLIL2HYB5KA52 : ¬(TopologyByExample.HasIsolatedPoint TopologyByExample.IrrationalCoordinatePlane) :=
   propLogic2LID34P6SCUI _ _ factMHW7TSDRPKK3 (fun _ ↦ «conditional_rule.has-isolated-point-implies-not-nowhere-locally-compact» (X := (TopologyByExample.IrrationalCoordinatePlane)))
-theorem factEXBBTR3MEI5D : TopologyByExample.LocallyArcConnectedSpace TopologyByExample.IrrationalCoordinatePlane := inferInstance
+theorem factEXBBTR3MEI5D : TopologyByExample.LocallyInjectivelyPathConnectedSpace TopologyByExample.IrrationalCoordinatePlane := inferInstance
 theorem factPXQGS5XOLADR : LocallyPathConnectedSpace TopologyByExample.IrrationalCoordinatePlane :=
   propLogic2ONNXVYZFURY _ _ factEXBBTR3MEI5D (fun _ ↦ «conditional_rule.locally-arc-connected-implies-locally-path-connected» (X := (TopologyByExample.IrrationalCoordinatePlane)))
 theorem factNDFQ6DZMFJTG : LocallyConnectedSpace TopologyByExample.IrrationalCoordinatePlane :=
@@ -2005,7 +2006,7 @@ theorem factNW5OFE5Z7ZJJ : ¬(TopologyByExample.DimAtMostOneSpace ((ℕ → unit
 theorem factKOYWHMN6GSDX : ¬(DiscreteTopology ((ℕ → unitInterval) × (TopologyByExample.RationalTangentDisc))) :=
   have _h1414 : Nonempty TopologyByExample.RationalTangentDisc := conditionHVMGW7HRRZW2
   propLogicFMFBO3QBI4TO _ _ factYWXVSCYXAMHD («conditional_rule.product-discrete-first-factor» (X := (ℕ → unitInterval)) (Y := (TopologyByExample.RationalTangentDisc)))
-theorem factQU5ZUGJNG37S : TopologyByExample.LocallyArcConnectedSpace TopologyByExample.RationalTangentDisc := TopologyByExample.RationalTangentDisc.locallyArcConnectedSpace
+theorem factQU5ZUGJNG37S : TopologyByExample.LocallyInjectivelyPathConnectedSpace TopologyByExample.RationalTangentDisc := TopologyByExample.RationalTangentDisc.locallyInjectivelyPathConnectedSpace
 theorem factSLZTVVSYBITW : LocallyPathConnectedSpace TopologyByExample.RationalTangentDisc :=
   propLogic2ONNXVYZFURY _ _ factQU5ZUGJNG37S (fun _ ↦ «conditional_rule.locally-arc-connected-implies-locally-path-connected» (X := (TopologyByExample.RationalTangentDisc)))
 theorem factSYKP65UA33FC : ¬(DiscreteTopology TopologyByExample.RationalTangentDisc) :=

@@ -937,8 +937,8 @@ example (required_pos_ch : Cardinal.continuum.{0} = Cardinal.aleph 1) : Nontrivi
 -- connected-babel-cube
 noncomputable example : TopologicalSpace TopologyByExample.ConnectedBabelCube := inferInstance
 -- connected-babel-cube: arc-connected = true
-example : TopologyByExample.ArcConnectedSpace TopologyByExample.ConnectedBabelCube :=
-    TopologyByExample.ConnectedBabelCube.arcConnectedSpace
+example : TopologyByExample.InjectivelyPathConnectedSpace TopologyByExample.ConnectedBabelCube :=
+    TopologyByExample.ConnectedBabelCube.injectivelyPathConnectedSpace
 -- connected-babel-cube: door = false
 example : ¬(TopologyByExample.DoorSpace TopologyByExample.ConnectedBabelCube) :=
     TopologyByExample.ConnectedBabelCube.not_doorSpace
@@ -949,8 +949,8 @@ example : ¬(TopologyByExample.FixedPointProperty TopologyByExample.ConnectedBab
 example : ¬(TopologyByExample.HasCountableDispersionSet TopologyByExample.ConnectedBabelCube) :=
     TopologyByExample.ConnectedBabelCube.not_hasCountableDispersionSet
 -- connected-babel-cube: locally-arc-connected = true
-example : TopologyByExample.LocallyArcConnectedSpace TopologyByExample.ConnectedBabelCube :=
-    TopologyByExample.ConnectedBabelCube.locallyArcConnectedSpace
+example : TopologyByExample.LocallyInjectivelyPathConnectedSpace TopologyByExample.ConnectedBabelCube :=
+    TopologyByExample.ConnectedBabelCube.locallyInjectivelyPathConnectedSpace
 -- connected-babel-cube: rigid = false
 example : ¬(TopologyByExample.RigidSpace TopologyByExample.ConnectedBabelCube) :=
     TopologyByExample.ConnectedBabelCube.not_rigidSpace

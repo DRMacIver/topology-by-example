@@ -649,7 +649,7 @@ example (X : Type u) [TopologicalSpace X] (h1 : (RegularSpace X ∧ T2Space X) �
     TopologyByExample.Networks.AlephZero.network h1
 -- aleph-zero-space-lc-implies-locally-arc-connected: A space that is an $\aleph_0$-space and $LC$ is locally arc connected
 example (X : Type u) [TopologicalSpace X] (h1 : (RegularSpace X ∧ T2Space X) ∧ TopologyByExample.CountableKNetwork X) (h2 : LocallyContractibleSpace (X)) :
-    TopologyByExample.LocallyArcConnectedSpace X :=
+    TopologyByExample.LocallyInjectivelyPathConnectedSpace X :=
     Classical.byContradiction (fun hn ↦ @TopologyByExample.ForbiddenTriples.T344 _ _ h1 h2 hn)
 -- alexandroff-duplicate-anticompact: Anticompactness and Alexandroff duplicates
 example (X : Type u) [TopologicalSpace X] :
@@ -693,8 +693,8 @@ example (X : Type u) [TopologicalSpace X] :
     TopologyByExample.AlexandroffDuplicate.lindelofSpace_iff
 -- alexandroff-duplicate-locally-arc-connected: Local arc connectedness passes from an Alexandroff duplicate to its space
 example (X : Type u) [TopologicalSpace X] :
-    ((TopologyByExample.LocallyArcConnectedSpace (TopologyByExample.AlexandroffDuplicate X)) → (TopologyByExample.LocallyArcConnectedSpace X)) :=
-    TopologyByExample.AlexandroffDuplicate.locallyArcConnectedSpace_of_duplicate
+    ((TopologyByExample.LocallyInjectivelyPathConnectedSpace (TopologyByExample.AlexandroffDuplicate X)) → (TopologyByExample.LocallyInjectivelyPathConnectedSpace X)) :=
+    TopologyByExample.AlexandroffDuplicate.locallyInjectivelyPathConnectedSpace_of_duplicate
 -- alexandroff-duplicate-locally-compact: An Alexandroff duplicate is locally compact iff the space is
 example (X : Type u) [TopologicalSpace X] :
     (LocallyCompactSpace (TopologyByExample.AlexandroffDuplicate X)) ↔ (LocallyCompactSpace X) :=
@@ -790,9 +790,9 @@ example (X : Type u) [TopologicalSpace X] (h1 : TopologyByExample.Alpha.Space .t
 noncomputable example := @TopologyByExample.TwoOmegaSum.alternatingHomeomorph
 assert_standard_axioms TopologyByExample.TwoOmegaSum.alternatingHomeomorph
 -- anticompact-arc-connected-implies-discrete: Every anticompact arc connected space is discrete
-example (X : Type u) [TopologicalSpace X] [TopologyByExample.AnticompactSpace X] [TopologyByExample.ArcConnectedSpace X] :
+example (X : Type u) [TopologicalSpace X] [TopologyByExample.AnticompactSpace X] [TopologyByExample.InjectivelyPathConnectedSpace X] :
     DiscreteTopology X :=
-    TopologyByExample.SizeThreeGapResolutions.discreteTopology_of_anticompact_arcConnected
+    TopologyByExample.SizeThreeGapResolutions.discreteTopology_of_anticompact_injectivelyPathConnected
 -- anticompact-compact-implies-finite: Anticompact compact spaces are finite
 example (X : Type u) [TopologicalSpace X] [TopologyByExample.AnticompactSpace X] [CompactSpace X] :
     Finite X :=
@@ -830,11 +830,11 @@ example (X : Type u) [TopologicalSpace X] [TopologyByExample.AnticompactSpace X]
     TopologyByExample.SequentiallyDiscreteSpace X :=
     TopologyByExample.AnticompactSpace.sequentiallyDiscreteSpace
 -- arc-connected-countable-sets-closed-implies-indiscrete: A space that is arc connected and has all countable subsets closed is indiscrete
-example (X : Type u) [TopologicalSpace X] [TopologyByExample.ArcConnectedSpace X] [TopologyByExample.CountableSetsClosed X] :
+example (X : Type u) [TopologicalSpace X] [TopologyByExample.InjectivelyPathConnectedSpace X] [TopologyByExample.CountableSetsClosed X] :
     IndiscreteTopology X :=
     Classical.byContradiction (fun hn ↦ @TopologyByExample.ForbiddenTriples.T237 _ _ inferInstance inferInstance hn)
 -- arc-connected-locally-countable-implies-subsingleton: Arc-connected locally countable spaces have at most one point
-example (X : Type u) [TopologicalSpace X] [TopologyByExample.ArcConnectedSpace X] [TopologyByExample.LocallyCountableSpace X] :
+example (X : Type u) [TopologicalSpace X] [TopologyByExample.InjectivelyPathConnectedSpace X] [TopologyByExample.LocallyCountableSpace X] :
     Subsingleton X :=
     TopologyByExample.SatI.subsingleton_of_locallyCountable
 -- arc-like-inverse-limit-characterization: Arc-like continua as inverse limits of arcs
@@ -1210,16 +1210,16 @@ example (X : Type u) [TopologicalSpace X] :
     TopologyByExample.ClosedExtension.locallyCompactSpace_iff
 -- closed-extension-nonconstant-path-not-arc-connected: A nonconstant path in a space obstructs arc connectedness of its closed extension
 example (X : Type u) [TopologicalSpace X] :
-    ((TopologyByExample.ArcConnectedSpace (TopologyByExample.ClosedExtension X)) → (TopologyByExample.TotallyPathDisconnectedSpace X)) :=
+    ((TopologyByExample.InjectivelyPathConnectedSpace (TopologyByExample.ClosedExtension X)) → (TopologyByExample.TotallyPathDisconnectedSpace X)) :=
     fun h ↦ by
   by_contra hX
-  exact TopologyByExample.ClosedExtension.not_arcConnectedSpace_of_not_totallyPathDisconnected hX h
+  exact TopologyByExample.ClosedExtension.not_injectivelyPathConnectedSpace_of_not_totallyPathDisconnected hX h
 -- closed-extension-nonconstant-path-not-locally-arc-connected: A nonconstant path in a space obstructs local arc connectedness of its closed extension
 example (X : Type u) [TopologicalSpace X] :
-    ((TopologyByExample.LocallyArcConnectedSpace (TopologyByExample.ClosedExtension X)) → (TopologyByExample.TotallyPathDisconnectedSpace X)) :=
+    ((TopologyByExample.LocallyInjectivelyPathConnectedSpace (TopologyByExample.ClosedExtension X)) → (TopologyByExample.TotallyPathDisconnectedSpace X)) :=
     fun h ↦ by
   by_contra hX
-  exact TopologyByExample.ClosedExtension.not_locallyArcConnectedSpace_of_not_totallyPathDisconnected hX h
+  exact TopologyByExample.ClosedExtension.not_locallyInjectivelyPathConnectedSpace_of_not_totallyPathDisconnected hX h
 -- closed-extension-not-kc-space: The closed extension of a nonempty space is not KC
 example (X : Type u) [TopologicalSpace X] [Nonempty X] :
     ((TopologyByExample.KCSpace (TopologyByExample.ClosedExtension X)) → False) :=
@@ -1575,9 +1575,9 @@ example (X : Type u) [TopologicalSpace X] [PreconnectedSpace X] (h2 : ∃ o : Li
     LocallyCompactSpace X :=
     by obtain ⟨o, h⟩ := h2; have : OrderTopology X := h; exact TopologyByExample.locallyCompactSpace_of_preconnectedSpace_orderTopology
 -- connected-locally-arc-connected-hausdorff-implies-arc-connected: Connected locally arc connected Hausdorff spaces are arc connected
-example (X : Type u) [TopologicalSpace X] [PreconnectedSpace X] [TopologyByExample.LocallyArcConnectedSpace X] [T2Space X] :
-    TopologyByExample.ArcConnectedSpace X :=
-    TopologyByExample.arcConnectedSpace_of_preconnected_locallyArcConnected
+example (X : Type u) [TopologicalSpace X] [PreconnectedSpace X] [TopologyByExample.LocallyInjectivelyPathConnectedSpace X] [T2Space X] :
+    TopologyByExample.InjectivelyPathConnectedSpace X :=
+    TopologyByExample.injectivelyPathConnectedSpace_of_preconnected_locally
 -- connected-locally-euclidean-half-space-implies-path-connected: A space that is connected and locally a Euclidean half-space is path connected
 example (X : Type u) [TopologicalSpace X] [PreconnectedSpace X] (h2 : TopologyByExample.LocalModels.Variable true X) :
     TopologyByExample.PathPreconnectedSpace X :=
@@ -2133,7 +2133,7 @@ example (X : Type u) [TopologicalSpace X] [DiscreteTopology X] :
     inferInstance
 -- discrete-implies-locally-arc-connected: Discrete spaces are locally arc connected
 example (X : Type u) [TopologicalSpace X] [DiscreteTopology X] :
-    TopologyByExample.LocallyArcConnectedSpace X :=
+    TopologyByExample.LocallyInjectivelyPathConnectedSpace X :=
     inferInstance
 -- discrete-implies-locally-n-euclidean: Discrete spaces are locally zero-dimensional Euclidean spaces
 example (X : Type u) [TopologicalSpace X] [DiscreteTopology X] :
@@ -2220,7 +2220,7 @@ example (X : Type u) [TopologicalSpace X] [TopologyByExample.EberleinCompactSpac
     TopologyByExample.CompactHausdorff.eberleinCompact_ccc_metrizable h2
 -- eberlein-compact-lc-implies-locally-arc-connected: A space that is Eberlein compact and $LC$ is locally arc connected
 example (X : Type u) [TopologicalSpace X] [TopologyByExample.EberleinCompactSpace X] (h2 : LocallyContractibleSpace (X)) :
-    TopologyByExample.LocallyArcConnectedSpace X :=
+    TopologyByExample.LocallyInjectivelyPathConnectedSpace X :=
     Classical.byContradiction (fun hn ↦ @TopologyByExample.ForbiddenTriples.T307 _ _ inferInstance h2 hn)
 -- embeddable-in-real-line-homogeneous-not-td-implies-locally-compact: Homogeneous non-totally-disconnected subspaces of the real line are locally compact
 example (X : Type u) [TopologicalSpace X] [TopologyByExample.EmbeddableInRealLine X] [TopologyByExample.HomogeneousSpace X] (h3 : ¬(TotallyDisconnectedSpace X)) :
@@ -2243,11 +2243,11 @@ example (X : Type u) [TopologicalSpace X] [TopologyByExample.EmbeddableInRealLin
     ZeroDimensionalSpace X :=
     TopologyByExample.PolishSpaces.embeddableInRealLine_punctiform_zeroDimensional
 -- embedded-arc-connected-has-isolated-point-implies-markov-k-menger: A space that is connected by embedded arcs and has an isolated point is Markov k-Menger
-example (X : Type u) [TopologicalSpace X] [TopologyByExample.EmbeddedArcs.Connected X] [TopologyByExample.HasIsolatedPoint X] :
+example (X : Type u) [TopologicalSpace X] [TopologyByExample.ArcConnectedSpace X] [TopologyByExample.HasIsolatedPoint X] :
     TopologyByExample.CoverGames.Wins .compact .fin .current X :=
     Classical.byContradiction (fun hn ↦ @TopologyByExample.ForbiddenTriples.T387 _ _ inferInstance inferInstance hn)
 -- embedded-arc-connected-ultraparacompact-implies-omega-menger: A space that is connected by embedded arcs and ultraparacompact is ω-Menger
-example (X : Type u) [TopologicalSpace X] [TopologyByExample.EmbeddedArcs.Connected X] [TopologyByExample.UltraparacompactSpace X] :
+example (X : Type u) [TopologicalSpace X] [TopologyByExample.ArcConnectedSpace X] [TopologyByExample.UltraparacompactSpace X] :
     TopologyByExample.CoverGames.Wins .omega .fin .sequence X :=
     Classical.byContradiction (fun hn ↦ @TopologyByExample.ForbiddenTriples.T749 _ _ inferInstance hn inferInstance)
 -- empty-implies-locally-half-line: The empty space is locally modelled on $[0,\infty)$
@@ -2535,8 +2535,8 @@ example (X : Type u) [TopologicalSpace X] [TopologyByExample.HasGenericPoint X] 
     TopologyByExample.HasGenericPoint.hyperconnected
 -- hausdorff-locally-path-connected-implies-locally-arc-connected: Hausdorff locally path connected spaces are locally arc connected
 example (X : Type u) [TopologicalSpace X] [T2Space X] [LocallyPathConnectedSpace X] :
-    TopologyByExample.LocallyArcConnectedSpace X :=
-    TopologyByExample.locallyArcConnectedSpace_of_t2_locallyPathConnected
+    TopologyByExample.LocallyInjectivelyPathConnectedSpace X :=
+    TopologyByExample.locallyInjectivelyPathConnectedSpace_of_t2_locallyPathConnected
 -- hausdorff-path-contains-arc: A Hausdorff path contains an arc between its endpoints
 noncomputable example := @TopologyByExample.PathLoopErasure.path_contains_injective
 assert_standard_axioms TopologyByExample.PathLoopErasure.path_contains_injective
@@ -2644,8 +2644,8 @@ assert_standard_axioms TopologyByExample.SequentialInverseLimit.indecomposableSp
 noncomputable example := @TopologyByExample.IndecomposableSpace.not_pathPreconnectedSpace
 assert_standard_axioms TopologyByExample.IndecomposableSpace.not_pathPreconnectedSpace
 -- indiscrete-arc-connected-implies-locally-arc-connected: Indiscrete arc-connected spaces are locally arc connected
-example (X : Type u) [TopologicalSpace X] [IndiscreteTopology X] [TopologyByExample.ArcConnectedSpace X] :
-    TopologyByExample.LocallyArcConnectedSpace X :=
+example (X : Type u) [TopologicalSpace X] [IndiscreteTopology X] [TopologyByExample.InjectivelyPathConnectedSpace X] :
+    TopologyByExample.LocallyInjectivelyPathConnectedSpace X :=
     TopologyByExample.ArcExampleCoverage.indiscrete_local_general
 -- indiscrete-implies-compact: Indiscrete spaces are compact
 example (X : Type u) [TopologicalSpace X] [IndiscreteTopology X] :
@@ -2741,8 +2741,8 @@ example (X : Type u) [TopologicalSpace X] :
     ⟨fun hX h1 ↦ by let := hX; exact TopologyByExample.IndiscreteTailBlowUp.firstCountableTopology_iff.mpr h1, fun hX h ↦ by let := hX; exact TopologyByExample.IndiscreteTailBlowUp.firstCountableTopology_iff.mp h⟩
 -- indiscrete-tail-blowup-not-arc-connected: Indiscrete tail blow-ups are not arc connected
 example (X : Type u) [TopologicalSpace X] :
-    ((TopologyByExample.HasClosedPoint X) → (TopologyByExample.ArcConnectedSpace (TopologyByExample.IndiscreteTailBlowUp X)) → False) :=
-    fun hX h ↦ by let := hX; exact TopologyByExample.IndiscreteTailBlowUp.not_arcConnectedSpace h
+    ((TopologyByExample.HasClosedPoint X) → (TopologyByExample.InjectivelyPathConnectedSpace (TopologyByExample.IndiscreteTailBlowUp X)) → False) :=
+    fun hX h ↦ by let := hX; exact TopologyByExample.IndiscreteTailBlowUp.not_injectivelyPathConnectedSpace h
 -- indiscrete-tail-blowup-paracompact: Indiscrete tail blow-ups and paracompactness
 example (X : Type u) [TopologicalSpace X] :
     ((TopologyByExample.HasClosedPoint X) → (ParacompactSpace X) → (ParacompactSpace (TopologyByExample.IndiscreteTailBlowUp X))) ∧ ((TopologyByExample.HasClosedPoint X) → (ParacompactSpace (TopologyByExample.IndiscreteTailBlowUp X)) → (ParacompactSpace X)) :=
@@ -2854,7 +2854,7 @@ example (X : Type u) [TopologicalSpace X] (h1 : TopologyByExample.CompactTests.K
     (fun hn ↦ @TopologyByExample.ForbiddenTriples.T813 _ _ hn h1 h2)
 -- k-omega-3-space-simply-connected-implies-embedded-arc-connected: A space that is a $k_{\omega,3}$-space and simply connected is connected by embedded arcs
 example (X : Type u) [TopologicalSpace X] (h1 : TopologyByExample.CompactTests.KOmega true X) [SimplyConnectedSpace X] :
-    TopologyByExample.EmbeddedArcs.Connected X :=
+    TopologyByExample.ArcConnectedSpace X :=
     Classical.byContradiction (fun hn ↦ @TopologyByExample.ForbiddenTriples.T323 _ _ hn h1 inferInstance)
 -- k-omega-3-space-ultraparacompact-implies-totally-separated: A space that is a $k_{\omega,3}$-space and ultraparacompact is totally separated
 example (X : Type u) [TopologicalSpace X] (h1 : TopologyByExample.CompactTests.KOmega true X) [TopologyByExample.UltraparacompactSpace X] :
@@ -2931,7 +2931,7 @@ example (X : Type u) [TopologicalSpace X] (h1 : LocallyContractibleSpace (X)) [T
     Classical.byContradiction (fun hn ↦ @TopologyByExample.ForbiddenTriples.T621 _ _ h1 hn inferInstance)
 -- lc-totally-path-disconnected-implies-locally-arc-connected: A space that is $LC$ and totally path disconnected is locally arc connected
 example (X : Type u) [TopologicalSpace X] (h1 : LocallyContractibleSpace (X)) [TopologyByExample.TotallyPathDisconnectedSpace X] :
-    TopologyByExample.LocallyArcConnectedSpace X :=
+    TopologyByExample.LocallyInjectivelyPathConnectedSpace X :=
     Classical.byContradiction (fun hn ↦ @TopologyByExample.ForbiddenTriples.T814 _ _ h1 hn inferInstance)
 -- lc-totally-path-disconnected-implies-strongly-collectionwise-normal: A space that is $LC$ and totally path disconnected is strongly collectionwise normal
 example (X : Type u) [TopologicalSpace X] (h1 : LocallyContractibleSpace (X)) [TopologyByExample.TotallyPathDisconnectedSpace X] :
@@ -2973,16 +2973,16 @@ example (X : Type u) [TopologicalSpace X] (h1 : ∃ o : LinearOrder X, @OrderTop
 noncomputable example := @TopologyByExample.KannanRamp.local_unit
 assert_standard_axioms TopologyByExample.KannanRamp.local_unit
 -- locally-arc-connected-implies-locally-path-connected: Locally arc connected spaces are locally path connected
-example (X : Type u) [TopologicalSpace X] [TopologyByExample.LocallyArcConnectedSpace X] :
+example (X : Type u) [TopologicalSpace X] [TopologyByExample.LocallyInjectivelyPathConnectedSpace X] :
     LocallyPathConnectedSpace X :=
     inferInstance
 -- locally-arc-connected-less-than-continuum-implies-discrete: Locally arc-connected spaces smaller than continuum are discrete
-example (X : Type u) [TopologicalSpace X] [TopologyByExample.LocallyArcConnectedSpace X] (h2 : Cardinal.mk X < Cardinal.continuum) :
+example (X : Type u) [TopologicalSpace X] [TopologyByExample.LocallyInjectivelyPathConnectedSpace X] (h2 : Cardinal.mk X < Cardinal.continuum) :
     DiscreteTopology X :=
-    TopologyByExample.discreteTopology_of_locallyArcConnectedSpace_of_cardinalityLessThanContinuum h2
+    TopologyByExample.discreteTopology_of_locallyInjectivelyPathConnectedSpace_of_cardinalityLessThanContinuum h2
 -- locally-arc-connected-t2-implies-locally-embedded-arc-connected: Locally arc connected Hausdorff spaces are locally connected by embedded arcs
-example (X : Type u) [TopologicalSpace X] [TopologyByExample.LocallyArcConnectedSpace X] [T2Space X] :
-    TopologyByExample.EmbeddedArcs.Local X :=
+example (X : Type u) [TopologicalSpace X] [TopologyByExample.LocallyInjectivelyPathConnectedSpace X] [T2Space X] :
+    TopologyByExample.LocallyArcConnectedSpace X :=
     TopologyByExample.EmbeddedArcs.of_local_arc
 -- locally-compact-charts: Charts in a locally compact space give local compactness
 noncomputable example := @TopologyByExample.LocalModels.Charts.locally_compact
@@ -3265,9 +3265,9 @@ example (X : Type u) [TopologicalSpace X] [TopologyByExample.BiconnectedSpace X]
 noncomputable example := @TopologyByExample.PolishSpaces.weaklyInfiniteDimensional_of_closed_cover
 assert_standard_axioms TopologyByExample.PolishSpaces.weaklyInfiniteDimensional_of_closed_cover
 -- normal-connected-locally-arc-connected-implies-arc-connected: Normal connected locally arc-connected spaces are arc connected
-example (X : Type u) [TopologicalSpace X] [NormalSpace X] [PreconnectedSpace X] [TopologyByExample.LocallyArcConnectedSpace X] :
-    TopologyByExample.ArcConnectedSpace X :=
-    TopologyByExample.arcConnectedSpace_of_normal_preconnected_locallyArcConnected
+example (X : Type u) [TopologicalSpace X] [NormalSpace X] [PreconnectedSpace X] [TopologyByExample.LocallyInjectivelyPathConnectedSpace X] :
+    TopologyByExample.InjectivelyPathConnectedSpace X :=
+    TopologyByExample.injectivelyPathConnectedSpace_of_normal_preconnected_locally
 -- normal-countable-spread-implies-collectionwise-normal: Normal spaces of countable spread are collectionwise normal
 example (X : Type u) [TopologicalSpace X] [NormalSpace X] [TopologyByExample.CountableSpread X] :
     TopologyByExample.CollectionwiseNormalSpace X :=
@@ -3447,8 +3447,8 @@ example (X : Type u) [TopologicalSpace X] :
     ⟨TopologyByExample.PolishSpaces.onePoint_not_nowhereLocallyCompact, fun h ↦ by let := h; exact TopologyByExample.PolishSpaces.onePoint_hasCountableDispersionSet, fun h ↦ by let := h; exact TopologyByExample.PolishSpaces.onePoint_countableDimensional, fun h1 h2 ↦ by let := h1; let := h2; exact TopologyByExample.PolishSpaces.onePoint_embeddableInRealLine_of_discrete_countable⟩
 -- one-point-compactification-real-tvs-locally-embedded-arc-connected: One-point compactification of a non-locally-compact Hausdorff real TVS is locally connected by embedded arcs
 example (X : Type u) [TopologicalSpace X] :
-    ((TopologyByExample.RealVectorTopologySpace X) → (T2Space X) → (LocallyCompactSpace X) ∨ (TopologyByExample.EmbeddedArcs.Local (OnePoint X))) :=
-    fun h1 h2 ↦ by let := h1; let := h2; exact or_iff_not_imp_left.mpr TopologyByExample.SatW1.locallyEmbeddedArcConnected_onePoint_of_realVectorTopologySpace
+    ((TopologyByExample.RealVectorTopologySpace X) → (T2Space X) → (LocallyCompactSpace X) ∨ (TopologyByExample.LocallyArcConnectedSpace (OnePoint X))) :=
+    fun h1 h2 ↦ by let := h1; let := h2; exact or_iff_not_imp_left.mpr TopologyByExample.SatW1.locallyArcConnected_onePoint_of_realVectorTopologySpace
 -- one-point-compactification-reflects-coherent: A coherent one-point compactification has a coherent base space
 example (X : Type u) [TopologicalSpace X] :
     ((TopologyByExample.CoherentSpace (OnePoint X)) → (TopologyByExample.CoherentSpace X)) :=
@@ -3992,8 +3992,8 @@ example (X Y : Type u) [TopologicalSpace X] [TopologicalSpace Y] [Nonempty X] [N
     ⟨fun h ↦ (let _ := h; (TopologyByExample.HomeoGroups.prod_hfpp_reflects (X := X) (Y := Y)).1), fun h ↦ (let _ := h; (TopologyByExample.HomeoGroups.prod_hfpp_reflects (X := X) (Y := Y)).2)⟩
 -- product-indiscrete-arc-connected: An indiscrete space times a nontrivial arc connected space is arc connected
 example (X Y : Type u) [TopologicalSpace X] [TopologicalSpace Y] [Nontrivial Y] :
-    ((TopologyByExample.ArcConnectedSpace Y) → (IndiscreteTopology X) → (TopologyByExample.ArcConnectedSpace (X × Y))) :=
-    fun _ _ ↦ TopologyByExample.arcConnectedSpace_indiscrete_prod
+    ((TopologyByExample.InjectivelyPathConnectedSpace Y) → (IndiscreteTopology X) → (TopologyByExample.InjectivelyPathConnectedSpace (X × Y))) :=
+    fun _ _ ↦ TopologyByExample.injectivelyPathConnectedSpace_indiscrete_prod
 -- product-indiscrete-extremally-disconnected: A product with a nonempty indiscrete second factor is extremally disconnected iff the first factor is
 example (X Y : Type u) [TopologicalSpace X] [TopologicalSpace Y] [Nonempty Y] :
     ((IndiscreteTopology Y) → (ExtremallyDisconnected X) → (ExtremallyDisconnected (X × Y))) ∧ ((IndiscreteTopology Y) → (ExtremallyDisconnected (X × Y)) → (ExtremallyDisconnected X)) :=
@@ -4020,11 +4020,11 @@ example (X Y : Type u) [TopologicalSpace X] [TopologicalSpace Y] [Nonempty X] [N
     ⟨fun h ↦ @TopologyByExample.kcSpace_of_prod_left X Y _ _ _ h, fun h ↦ @TopologyByExample.kcSpace_of_prod_right X Y _ _ _ h⟩
 -- product-large-indiscrete-path-connected: A large indiscrete space times a path connected space is arc connected
 example (X Y : Type u) [TopologicalSpace X] [TopologicalSpace Y] :
-    ((TopologyByExample.PathPreconnectedSpace Y) → (IndiscreteTopology X) → (Cardinal.mk X < Cardinal.continuum) ∨ (TopologyByExample.ArcConnectedSpace (X × Y))) :=
+    ((TopologyByExample.PathPreconnectedSpace Y) → (IndiscreteTopology X) → (Cardinal.mk X < Cardinal.continuum) ∨ (TopologyByExample.InjectivelyPathConnectedSpace (X × Y))) :=
     fun _ _ ↦ by
   by_cases h : Cardinal.mk X < Cardinal.continuum
   · exact Or.inl h
-  · exact Or.inr (TopologyByExample.arcConnectedSpace_indiscrete_prod_of_not_small h)
+  · exact Or.inr (TopologyByExample.injectivelyPathConnectedSpace_indiscrete_prod_of_not_small h)
 -- product-lindelof-second-factor: If a product is Lindelöf and its first factor is nonempty, its second factor is Lindelöf
 example (X Y : Type u) [TopologicalSpace X] [TopologicalSpace Y] [Nonempty X] :
     ((LindelofSpace (X × Y)) → (LindelofSpace Y)) :=
@@ -4067,11 +4067,11 @@ example (X Y : Type u) [TopologicalSpace X] [TopologicalSpace Y] [TopologyByExam
     TopologyByExample.LocallyMetrizableSpace.prod
 -- product-locally-path-connected-large-indiscrete: A locally path connected space times a large indiscrete space is locally arc connected
 example (X Y : Type u) [TopologicalSpace X] [TopologicalSpace Y] :
-    ((LocallyPathConnectedSpace X) → (IndiscreteTopology Y) → (Cardinal.mk Y < Cardinal.continuum) ∨ (TopologyByExample.LocallyArcConnectedSpace (X × Y))) :=
+    ((LocallyPathConnectedSpace X) → (IndiscreteTopology Y) → (Cardinal.mk Y < Cardinal.continuum) ∨ (TopologyByExample.LocallyInjectivelyPathConnectedSpace (X × Y))) :=
     fun _ _ ↦ by
   by_cases h : Cardinal.mk Y < Cardinal.continuum
   · exact Or.inl h
-  · exact Or.inr (TopologyByExample.locallyArcConnectedSpace_prod_indiscrete_of_not_small h)
+  · exact Or.inr (TopologyByExample.locallyInjectivelyPathConnectedSpace_prod_indiscrete_of_not_small h)
 -- product-locally-path-connected: A product of two nonempty spaces is locally path connected iff both factors are
 example (X Y : Type u) [TopologicalSpace X] [TopologicalSpace Y] [Nonempty X] [Nonempty Y] :
     (LocallyPathConnectedSpace (X × Y)) ↔ (LocallyPathConnectedSpace X) ∧ (LocallyPathConnectedSpace Y) :=
@@ -5433,8 +5433,8 @@ example (X : Type u) [TopologicalSpace X] (h1 : TopologyByExample.LocalHomotopy.
     TopologyByExample.LocalHomotopy.semi_of_weak h1
 -- wedge-arc-connected: Closed-point wedges and arc connected
 example (X Y : Type u) [TopologicalSpace X] [TopologicalSpace Y] :
-    ((TopologyByExample.HasClosedPoint X) → (TopologyByExample.HasClosedPoint Y) → (TopologyByExample.ArcConnectedSpace X) → (TopologyByExample.ArcConnectedSpace Y) → (TopologyByExample.ArcConnectedSpace (TopologyByExample.ClosedPointWedge X Y))) ∧ ((TopologyByExample.HasClosedPoint X) → (TopologyByExample.HasClosedPoint Y) → (TopologyByExample.ArcConnectedSpace (TopologyByExample.ClosedPointWedge X Y)) → (TopologyByExample.ArcConnectedSpace X)) ∧ ((TopologyByExample.HasClosedPoint X) → (TopologyByExample.HasClosedPoint Y) → (TopologyByExample.ArcConnectedSpace (TopologyByExample.ClosedPointWedge X Y)) → (TopologyByExample.ArcConnectedSpace Y)) :=
-    ⟨fun hX hY h1 h2 ↦ by let := hX; let := hY; let := h1; let := h2; exact TopologyByExample.ClosedPointWedge.arcConnectedSpace_iff.mpr ⟨inferInstance, inferInstance⟩, fun hX hY h ↦ by let := hX; let := hY; exact (TopologyByExample.ClosedPointWedge.arcConnectedSpace_iff.mp h).1, fun hX hY h ↦ by let := hX; let := hY; exact (TopologyByExample.ClosedPointWedge.arcConnectedSpace_iff.mp h).2⟩
+    ((TopologyByExample.HasClosedPoint X) → (TopologyByExample.HasClosedPoint Y) → (TopologyByExample.InjectivelyPathConnectedSpace X) → (TopologyByExample.InjectivelyPathConnectedSpace Y) → (TopologyByExample.InjectivelyPathConnectedSpace (TopologyByExample.ClosedPointWedge X Y))) ∧ ((TopologyByExample.HasClosedPoint X) → (TopologyByExample.HasClosedPoint Y) → (TopologyByExample.InjectivelyPathConnectedSpace (TopologyByExample.ClosedPointWedge X Y)) → (TopologyByExample.InjectivelyPathConnectedSpace X)) ∧ ((TopologyByExample.HasClosedPoint X) → (TopologyByExample.HasClosedPoint Y) → (TopologyByExample.InjectivelyPathConnectedSpace (TopologyByExample.ClosedPointWedge X Y)) → (TopologyByExample.InjectivelyPathConnectedSpace Y)) :=
+    ⟨fun hX hY h1 h2 ↦ by let := hX; let := hY; let := h1; let := h2; exact TopologyByExample.ClosedPointWedge.injectivelyPathConnectedSpace_iff.mpr ⟨inferInstance, inferInstance⟩, fun hX hY h ↦ by let := hX; let := hY; exact (TopologyByExample.ClosedPointWedge.injectivelyPathConnectedSpace_iff.mp h).1, fun hX hY h ↦ by let := hX; let := hY; exact (TopologyByExample.ClosedPointWedge.injectivelyPathConnectedSpace_iff.mp h).2⟩
 -- wedge-cardinality-at-most-2-to-c-reflects: Closed-point wedges reflect cardinality at most $2^{\mathfrak{c}}$
 example (X Y : Type u) [TopologicalSpace X] [TopologicalSpace Y] :
     ((TopologyByExample.HasClosedPoint X) → (TopologyByExample.HasClosedPoint Y) → (Cardinal.mk (TopologyByExample.ClosedPointWedge X Y) ≤ 2 ^ Cardinal.continuum) → (Cardinal.mk X ≤ 2 ^ Cardinal.continuum)) ∧ ((TopologyByExample.HasClosedPoint X) → (TopologyByExample.HasClosedPoint Y) → (Cardinal.mk (TopologyByExample.ClosedPointWedge X Y) ≤ 2 ^ Cardinal.continuum) → (Cardinal.mk Y ≤ 2 ^ Cardinal.continuum)) :=
@@ -6154,24 +6154,24 @@ example (X : Type u) [TopologicalSpace X] [Subsingleton X] :
   · exact (TopologyByExample.Homeomorph.anticompactSpace_iff h.some).2 s2
 -- subsingleton-characterisation ⇒ arc-connected
 example (X : Type u) [TopologicalSpace X] [Subsingleton X] :
-    TopologyByExample.ArcConnectedSpace X := by
-  have s1 : TopologyByExample.ArcConnectedSpace Empty := by
+    TopologyByExample.InjectivelyPathConnectedSpace X := by
+  have s1 : TopologyByExample.InjectivelyPathConnectedSpace Empty := by
     have v_subsingleton : Subsingleton Empty := inferInstance
-    have i_1 : (Subsingleton Empty) → TopologyByExample.ArcConnectedSpace Empty := by
+    have i_1 : (Subsingleton Empty) → TopologyByExample.InjectivelyPathConnectedSpace Empty := by
       intro h1
-      exact (inferInstance : TopologyByExample.ArcConnectedSpace Empty)
-    have v_arc_connected : TopologyByExample.ArcConnectedSpace Empty := (i_1 v_subsingleton)
+      exact (inferInstance : TopologyByExample.InjectivelyPathConnectedSpace Empty)
+    have v_arc_connected : TopologyByExample.InjectivelyPathConnectedSpace Empty := (i_1 v_subsingleton)
     exact v_arc_connected
-  have s2 : TopologyByExample.ArcConnectedSpace Unit := by
+  have s2 : TopologyByExample.InjectivelyPathConnectedSpace Unit := by
     have v_subsingleton : Subsingleton Unit := inferInstance
-    have i_1 : (Subsingleton Unit) → TopologyByExample.ArcConnectedSpace Unit := by
+    have i_1 : (Subsingleton Unit) → TopologyByExample.InjectivelyPathConnectedSpace Unit := by
       intro h1
-      exact (inferInstance : TopologyByExample.ArcConnectedSpace Unit)
-    have v_arc_connected : TopologyByExample.ArcConnectedSpace Unit := (i_1 v_subsingleton)
+      exact (inferInstance : TopologyByExample.InjectivelyPathConnectedSpace Unit)
+    have v_arc_connected : TopologyByExample.InjectivelyPathConnectedSpace Unit := (i_1 v_subsingleton)
     exact v_arc_connected
   rcases TopologyByExample.nonempty_homeomorph_empty_or_unit_of_subsingleton (X := X) with h | h
-  · exact (TopologyByExample.Homeomorph.arcConnectedSpace_iff h.some).2 s1
-  · exact (TopologyByExample.Homeomorph.arcConnectedSpace_iff h.some).2 s2
+  · exact (TopologyByExample.Homeomorph.injectivelyPathConnectedSpace_iff h.some).2 s1
+  · exact (TopologyByExample.Homeomorph.injectivelyPathConnectedSpace_iff h.some).2 s2
 -- subsingleton-characterisation ⇒ artinian
 example (X : Type u) [TopologicalSpace X] [Subsingleton X] :
     TopologyByExample.ArtinianSpace X := by
@@ -8556,38 +8556,38 @@ example (X : Type u) [TopologicalSpace X] [Subsingleton X] :
   · exact (TopologyByExample.Homeomorph.embeddableInRealLine_iff h.some).2 s2
 -- subsingleton-characterisation ⇒ embedded-arc-connected
 example (X : Type u) [TopologicalSpace X] [Subsingleton X] :
-    TopologyByExample.EmbeddedArcs.Connected X := by
-  have s1 : TopologyByExample.EmbeddedArcs.Connected Empty := by
+    TopologyByExample.ArcConnectedSpace X := by
+  have s1 : TopologyByExample.ArcConnectedSpace Empty := by
     have v_subsingleton : Subsingleton Empty := inferInstance
-    have i_1 : (Subsingleton Empty) → TopologyByExample.ArcConnectedSpace Empty := by
+    have i_1 : (Subsingleton Empty) → TopologyByExample.InjectivelyPathConnectedSpace Empty := by
       intro h1
-      exact (inferInstance : TopologyByExample.ArcConnectedSpace Empty)
-    have v_arc_connected : TopologyByExample.ArcConnectedSpace Empty := (i_1 v_subsingleton)
+      exact (inferInstance : TopologyByExample.InjectivelyPathConnectedSpace Empty)
+    have v_arc_connected : TopologyByExample.InjectivelyPathConnectedSpace Empty := (i_1 v_subsingleton)
     have v_cw_complex : TopologyByExample.CWComplexSpace Empty := TopologyByExample.empty_cwComplexSpace
     have i_2 : (TopologyByExample.CWComplexSpace Empty) → T2Space Empty := by
       intro h1
       exact (TopologyByExample.CWComplexes.cw_t2 : T2Space Empty)
     have v_t2 : T2Space Empty := (i_2 v_cw_complex)
-    have i_3 : (TopologyByExample.ArcConnectedSpace Empty) → (T2Space Empty) → TopologyByExample.EmbeddedArcs.Connected Empty := by
+    have i_3 : (TopologyByExample.InjectivelyPathConnectedSpace Empty) → (T2Space Empty) → TopologyByExample.ArcConnectedSpace Empty := by
       intro h1 h2
-      exact (TopologyByExample.EmbeddedArcs.of_arc : TopologyByExample.EmbeddedArcs.Connected Empty)
-    have v_embedded_arc_connected : TopologyByExample.EmbeddedArcs.Connected Empty := (i_3 v_arc_connected v_t2)
+      exact (TopologyByExample.EmbeddedArcs.of_arc : TopologyByExample.ArcConnectedSpace Empty)
+    have v_embedded_arc_connected : TopologyByExample.ArcConnectedSpace Empty := (i_3 v_arc_connected v_t2)
     exact v_embedded_arc_connected
-  have s2 : TopologyByExample.EmbeddedArcs.Connected Unit := by
+  have s2 : TopologyByExample.ArcConnectedSpace Unit := by
     have v_subsingleton : Subsingleton Unit := inferInstance
-    have i_1 : (Subsingleton Unit) → TopologyByExample.ArcConnectedSpace Unit := by
+    have i_1 : (Subsingleton Unit) → TopologyByExample.InjectivelyPathConnectedSpace Unit := by
       intro h1
-      exact (inferInstance : TopologyByExample.ArcConnectedSpace Unit)
-    have v_arc_connected : TopologyByExample.ArcConnectedSpace Unit := (i_1 v_subsingleton)
+      exact (inferInstance : TopologyByExample.InjectivelyPathConnectedSpace Unit)
+    have v_arc_connected : TopologyByExample.InjectivelyPathConnectedSpace Unit := (i_1 v_subsingleton)
     have v_cw_complex : TopologyByExample.CWComplexSpace Unit := TopologyByExample.CWManifolds.unit_cwComplexSpace
     have i_2 : (TopologyByExample.CWComplexSpace Unit) → T2Space Unit := by
       intro h1
       exact (TopologyByExample.CWComplexes.cw_t2 : T2Space Unit)
     have v_t2 : T2Space Unit := (i_2 v_cw_complex)
-    have i_3 : (TopologyByExample.ArcConnectedSpace Unit) → (T2Space Unit) → TopologyByExample.EmbeddedArcs.Connected Unit := by
+    have i_3 : (TopologyByExample.InjectivelyPathConnectedSpace Unit) → (T2Space Unit) → TopologyByExample.ArcConnectedSpace Unit := by
       intro h1 h2
-      exact (TopologyByExample.EmbeddedArcs.of_arc : TopologyByExample.EmbeddedArcs.Connected Unit)
-    have v_embedded_arc_connected : TopologyByExample.EmbeddedArcs.Connected Unit := (i_3 v_arc_connected v_t2)
+      exact (TopologyByExample.EmbeddedArcs.of_arc : TopologyByExample.ArcConnectedSpace Unit)
+    have v_embedded_arc_connected : TopologyByExample.ArcConnectedSpace Unit := (i_3 v_arc_connected v_t2)
     exact v_embedded_arc_connected
   rcases TopologyByExample.nonempty_homeomorph_empty_or_unit_of_subsingleton (X := X) with h | h
   · exact (TopologyByExample.EmbeddedArcs.connected_iff h.some).2 s1
@@ -10265,32 +10265,32 @@ example (X : Type u) [TopologicalSpace X] [Subsingleton X] :
   · exact (TopologyByExample.Homeomorph.linearlyOrderable_iff h.some).2 s2
 -- subsingleton-characterisation ⇒ locally-arc-connected
 example (X : Type u) [TopologicalSpace X] [Subsingleton X] :
-    TopologyByExample.LocallyArcConnectedSpace X := by
-  have s1 : TopologyByExample.LocallyArcConnectedSpace Empty := by
+    TopologyByExample.LocallyInjectivelyPathConnectedSpace X := by
+  have s1 : TopologyByExample.LocallyInjectivelyPathConnectedSpace Empty := by
     have v_subsingleton : Subsingleton Empty := inferInstance
     have i_1 : (Subsingleton Empty) → DiscreteTopology Empty := by
       intro h1
       exact (inferInstance : DiscreteTopology Empty)
     have v_discrete : DiscreteTopology Empty := (i_1 v_subsingleton)
-    have i_2 : (DiscreteTopology Empty) → TopologyByExample.LocallyArcConnectedSpace Empty := by
+    have i_2 : (DiscreteTopology Empty) → TopologyByExample.LocallyInjectivelyPathConnectedSpace Empty := by
       intro h1
-      exact (inferInstance : TopologyByExample.LocallyArcConnectedSpace Empty)
-    have v_locally_arc_connected : TopologyByExample.LocallyArcConnectedSpace Empty := (i_2 v_discrete)
+      exact (inferInstance : TopologyByExample.LocallyInjectivelyPathConnectedSpace Empty)
+    have v_locally_arc_connected : TopologyByExample.LocallyInjectivelyPathConnectedSpace Empty := (i_2 v_discrete)
     exact v_locally_arc_connected
-  have s2 : TopologyByExample.LocallyArcConnectedSpace Unit := by
+  have s2 : TopologyByExample.LocallyInjectivelyPathConnectedSpace Unit := by
     have v_subsingleton : Subsingleton Unit := inferInstance
     have i_1 : (Subsingleton Unit) → DiscreteTopology Unit := by
       intro h1
       exact (inferInstance : DiscreteTopology Unit)
     have v_discrete : DiscreteTopology Unit := (i_1 v_subsingleton)
-    have i_2 : (DiscreteTopology Unit) → TopologyByExample.LocallyArcConnectedSpace Unit := by
+    have i_2 : (DiscreteTopology Unit) → TopologyByExample.LocallyInjectivelyPathConnectedSpace Unit := by
       intro h1
-      exact (inferInstance : TopologyByExample.LocallyArcConnectedSpace Unit)
-    have v_locally_arc_connected : TopologyByExample.LocallyArcConnectedSpace Unit := (i_2 v_discrete)
+      exact (inferInstance : TopologyByExample.LocallyInjectivelyPathConnectedSpace Unit)
+    have v_locally_arc_connected : TopologyByExample.LocallyInjectivelyPathConnectedSpace Unit := (i_2 v_discrete)
     exact v_locally_arc_connected
   rcases TopologyByExample.nonempty_homeomorph_empty_or_unit_of_subsingleton (X := X) with h | h
-  · exact (TopologyByExample.Homeomorph.locallyArcConnectedSpace_iff h.some).2 s1
-  · exact (TopologyByExample.Homeomorph.locallyArcConnectedSpace_iff h.some).2 s2
+  · exact (TopologyByExample.Homeomorph.locallyInjectivelyPathConnectedSpace_iff h.some).2 s1
+  · exact (TopologyByExample.Homeomorph.locallyInjectivelyPathConnectedSpace_iff h.some).2 s2
 -- subsingleton-characterisation ⇒ locally-compact
 example (X : Type u) [TopologicalSpace X] [Subsingleton X] :
     LocallyCompactSpace X := by
@@ -10402,46 +10402,46 @@ example (X : Type u) [TopologicalSpace X] [Subsingleton X] :
   · exact (TopologyByExample.Homeomorph.locallyCountableSpace_iff h.some).2 s2
 -- subsingleton-characterisation ⇒ locally-embedded-arc-connected
 example (X : Type u) [TopologicalSpace X] [Subsingleton X] :
-    TopologyByExample.EmbeddedArcs.Local X := by
-  have s1 : TopologyByExample.EmbeddedArcs.Local Empty := by
+    TopologyByExample.LocallyArcConnectedSpace X := by
+  have s1 : TopologyByExample.LocallyArcConnectedSpace Empty := by
     have v_subsingleton : Subsingleton Empty := inferInstance
     have i_1 : (Subsingleton Empty) → DiscreteTopology Empty := by
       intro h1
       exact (inferInstance : DiscreteTopology Empty)
     have v_discrete : DiscreteTopology Empty := (i_1 v_subsingleton)
-    have i_2 : (DiscreteTopology Empty) → TopologyByExample.LocallyArcConnectedSpace Empty := by
+    have i_2 : (DiscreteTopology Empty) → TopologyByExample.LocallyInjectivelyPathConnectedSpace Empty := by
       intro h1
-      exact (inferInstance : TopologyByExample.LocallyArcConnectedSpace Empty)
-    have v_locally_arc_connected : TopologyByExample.LocallyArcConnectedSpace Empty := (i_2 v_discrete)
+      exact (inferInstance : TopologyByExample.LocallyInjectivelyPathConnectedSpace Empty)
+    have v_locally_arc_connected : TopologyByExample.LocallyInjectivelyPathConnectedSpace Empty := (i_2 v_discrete)
     have v_cw_complex : TopologyByExample.CWComplexSpace Empty := TopologyByExample.empty_cwComplexSpace
     have i_3 : (TopologyByExample.CWComplexSpace Empty) → T2Space Empty := by
       intro h1
       exact (TopologyByExample.CWComplexes.cw_t2 : T2Space Empty)
     have v_t2 : T2Space Empty := (i_3 v_cw_complex)
-    have i_4 : (TopologyByExample.LocallyArcConnectedSpace Empty) → (T2Space Empty) → TopologyByExample.EmbeddedArcs.Local Empty := by
+    have i_4 : (TopologyByExample.LocallyInjectivelyPathConnectedSpace Empty) → (T2Space Empty) → TopologyByExample.LocallyArcConnectedSpace Empty := by
       intro h1 h2
-      exact (TopologyByExample.EmbeddedArcs.of_local_arc : TopologyByExample.EmbeddedArcs.Local Empty)
-    have v_locally_embedded_arc_connected : TopologyByExample.EmbeddedArcs.Local Empty := (i_4 v_locally_arc_connected v_t2)
+      exact (TopologyByExample.EmbeddedArcs.of_local_arc : TopologyByExample.LocallyArcConnectedSpace Empty)
+    have v_locally_embedded_arc_connected : TopologyByExample.LocallyArcConnectedSpace Empty := (i_4 v_locally_arc_connected v_t2)
     exact v_locally_embedded_arc_connected
-  have s2 : TopologyByExample.EmbeddedArcs.Local Unit := by
+  have s2 : TopologyByExample.LocallyArcConnectedSpace Unit := by
     have v_subsingleton : Subsingleton Unit := inferInstance
     have i_1 : (Subsingleton Unit) → DiscreteTopology Unit := by
       intro h1
       exact (inferInstance : DiscreteTopology Unit)
     have v_discrete : DiscreteTopology Unit := (i_1 v_subsingleton)
-    have i_2 : (DiscreteTopology Unit) → TopologyByExample.LocallyArcConnectedSpace Unit := by
+    have i_2 : (DiscreteTopology Unit) → TopologyByExample.LocallyInjectivelyPathConnectedSpace Unit := by
       intro h1
-      exact (inferInstance : TopologyByExample.LocallyArcConnectedSpace Unit)
-    have v_locally_arc_connected : TopologyByExample.LocallyArcConnectedSpace Unit := (i_2 v_discrete)
+      exact (inferInstance : TopologyByExample.LocallyInjectivelyPathConnectedSpace Unit)
+    have v_locally_arc_connected : TopologyByExample.LocallyInjectivelyPathConnectedSpace Unit := (i_2 v_discrete)
     have v_cw_complex : TopologyByExample.CWComplexSpace Unit := TopologyByExample.CWManifolds.unit_cwComplexSpace
     have i_3 : (TopologyByExample.CWComplexSpace Unit) → T2Space Unit := by
       intro h1
       exact (TopologyByExample.CWComplexes.cw_t2 : T2Space Unit)
     have v_t2 : T2Space Unit := (i_3 v_cw_complex)
-    have i_4 : (TopologyByExample.LocallyArcConnectedSpace Unit) → (T2Space Unit) → TopologyByExample.EmbeddedArcs.Local Unit := by
+    have i_4 : (TopologyByExample.LocallyInjectivelyPathConnectedSpace Unit) → (T2Space Unit) → TopologyByExample.LocallyArcConnectedSpace Unit := by
       intro h1 h2
-      exact (TopologyByExample.EmbeddedArcs.of_local_arc : TopologyByExample.EmbeddedArcs.Local Unit)
-    have v_locally_embedded_arc_connected : TopologyByExample.EmbeddedArcs.Local Unit := (i_4 v_locally_arc_connected v_t2)
+      exact (TopologyByExample.EmbeddedArcs.of_local_arc : TopologyByExample.LocallyArcConnectedSpace Unit)
+    have v_locally_embedded_arc_connected : TopologyByExample.LocallyArcConnectedSpace Unit := (i_4 v_locally_arc_connected v_t2)
     exact v_locally_embedded_arc_connected
   rcases TopologyByExample.nonempty_homeomorph_empty_or_unit_of_subsingleton (X := X) with h | h
   · exact (TopologyByExample.EmbeddedArcs.local_iff h.some).2 s1
@@ -10756,17 +10756,17 @@ example (X : Type u) [TopologicalSpace X] [Subsingleton X] :
     TopologyByExample.LocalHomotopy.LocalSimple (X) := by
   have s1 : TopologyByExample.LocalHomotopy.LocalSimple (Empty) := by
     have v_subsingleton : Subsingleton Empty := inferInstance
-    have i_1 : (Subsingleton Empty) → TopologyByExample.ArcConnectedSpace Empty := by
+    have i_1 : (Subsingleton Empty) → TopologyByExample.InjectivelyPathConnectedSpace Empty := by
       intro h1
-      exact (inferInstance : TopologyByExample.ArcConnectedSpace Empty)
-    have v_arc_connected : TopologyByExample.ArcConnectedSpace Empty := (i_1 v_subsingleton)
+      exact (inferInstance : TopologyByExample.InjectivelyPathConnectedSpace Empty)
+    have v_arc_connected : TopologyByExample.InjectivelyPathConnectedSpace Empty := (i_1 v_subsingleton)
     have v_embeddable_in_real_line : TopologyByExample.EmbeddableInRealLine Empty := TopologyByExample.PolishSpaces.embeddableInRealLine_of_isEmpty
     have v_nowhere_locally_compact : TopologyByExample.NowhereLocallyCompactSpace Empty := TopologyByExample.PolishSpaces.nowhereLocallyCompact_of_isEmpty
     have i_2 : (TopologyByExample.EmbeddableInRealLine Empty) → (TopologyByExample.NowhereLocallyCompactSpace Empty) → ZeroDimensionalSpace Empty := by
       intro h1 h2
       exact (TopologyByExample.PolishSpaces.embeddableInRealLine_nowhereLocallyCompact_zeroDimensional : ZeroDimensionalSpace Empty)
     have v_zero_dimensional : ZeroDimensionalSpace Empty := (i_2 v_embeddable_in_real_line v_nowhere_locally_compact)
-    have i_3 : (TopologyByExample.ArcConnectedSpace Empty) → (ZeroDimensionalSpace Empty) → TopologyByExample.LocalHomotopy.LocalSimple (Empty) := by
+    have i_3 : (TopologyByExample.InjectivelyPathConnectedSpace Empty) → (ZeroDimensionalSpace Empty) → TopologyByExample.LocalHomotopy.LocalSimple (Empty) := by
       intro h1 h2
       exact (Classical.byContradiction (fun hn ↦ @TopologyByExample.ForbiddenTriples.T656 _ _ inferInstance hn inferInstance) : TopologyByExample.LocalHomotopy.LocalSimple (Empty))
     have v_locally_simply_connected : TopologyByExample.LocalHomotopy.LocalSimple (Empty) := (i_3 v_arc_connected v_zero_dimensional)
@@ -11699,11 +11699,11 @@ example (X : Type u) [TopologicalSpace X] [Subsingleton X] :
     TopologyByExample.PathPreconnectedSpace X := by
   have s1 : TopologyByExample.PathPreconnectedSpace Empty := by
     have v_subsingleton : Subsingleton Empty := inferInstance
-    have i_1 : (Subsingleton Empty) → TopologyByExample.ArcConnectedSpace Empty := by
+    have i_1 : (Subsingleton Empty) → TopologyByExample.InjectivelyPathConnectedSpace Empty := by
       intro h1
-      exact (inferInstance : TopologyByExample.ArcConnectedSpace Empty)
-    have v_arc_connected : TopologyByExample.ArcConnectedSpace Empty := (i_1 v_subsingleton)
-    have i_2 : (TopologyByExample.ArcConnectedSpace Empty) → TopologyByExample.PathPreconnectedSpace Empty := by
+      exact (inferInstance : TopologyByExample.InjectivelyPathConnectedSpace Empty)
+    have v_arc_connected : TopologyByExample.InjectivelyPathConnectedSpace Empty := (i_1 v_subsingleton)
+    have i_2 : (TopologyByExample.InjectivelyPathConnectedSpace Empty) → TopologyByExample.PathPreconnectedSpace Empty := by
       intro h1
       exact (inferInstance : TopologyByExample.PathPreconnectedSpace Empty)
     have v_path_connected : TopologyByExample.PathPreconnectedSpace Empty := (i_2 v_arc_connected)
@@ -12805,11 +12805,11 @@ example (X : Type u) [TopologicalSpace X] [Subsingleton X] :
     TopologyByExample.RadialMore.SigmaConnected X := by
   have s1 : TopologyByExample.RadialMore.SigmaConnected Empty := by
     have v_subsingleton : Subsingleton Empty := inferInstance
-    have i_1 : (Subsingleton Empty) → TopologyByExample.ArcConnectedSpace Empty := by
+    have i_1 : (Subsingleton Empty) → TopologyByExample.InjectivelyPathConnectedSpace Empty := by
       intro h1
-      exact (inferInstance : TopologyByExample.ArcConnectedSpace Empty)
-    have v_arc_connected : TopologyByExample.ArcConnectedSpace Empty := (i_1 v_subsingleton)
-    have i_2 : (TopologyByExample.ArcConnectedSpace Empty) → TopologyByExample.PathPreconnectedSpace Empty := by
+      exact (inferInstance : TopologyByExample.InjectivelyPathConnectedSpace Empty)
+    have v_arc_connected : TopologyByExample.InjectivelyPathConnectedSpace Empty := (i_1 v_subsingleton)
+    have i_2 : (TopologyByExample.InjectivelyPathConnectedSpace Empty) → TopologyByExample.PathPreconnectedSpace Empty := by
       intro h1
       exact (inferInstance : TopologyByExample.PathPreconnectedSpace Empty)
     have v_path_connected : TopologyByExample.PathPreconnectedSpace Empty := (i_2 v_arc_connected)
@@ -14826,17 +14826,17 @@ example (X : Type u) [TopologicalSpace X] [Subsingleton X] :
     TopologyByExample.LocalHomotopy.WeakLocalSimple (X) := by
   have s1 : TopologyByExample.LocalHomotopy.WeakLocalSimple (Empty) := by
     have v_subsingleton : Subsingleton Empty := inferInstance
-    have i_1 : (Subsingleton Empty) → TopologyByExample.ArcConnectedSpace Empty := by
+    have i_1 : (Subsingleton Empty) → TopologyByExample.InjectivelyPathConnectedSpace Empty := by
       intro h1
-      exact (inferInstance : TopologyByExample.ArcConnectedSpace Empty)
-    have v_arc_connected : TopologyByExample.ArcConnectedSpace Empty := (i_1 v_subsingleton)
+      exact (inferInstance : TopologyByExample.InjectivelyPathConnectedSpace Empty)
+    have v_arc_connected : TopologyByExample.InjectivelyPathConnectedSpace Empty := (i_1 v_subsingleton)
     have v_embeddable_in_real_line : TopologyByExample.EmbeddableInRealLine Empty := TopologyByExample.PolishSpaces.embeddableInRealLine_of_isEmpty
     have v_nowhere_locally_compact : TopologyByExample.NowhereLocallyCompactSpace Empty := TopologyByExample.PolishSpaces.nowhereLocallyCompact_of_isEmpty
     have i_2 : (TopologyByExample.EmbeddableInRealLine Empty) → (TopologyByExample.NowhereLocallyCompactSpace Empty) → ZeroDimensionalSpace Empty := by
       intro h1 h2
       exact (TopologyByExample.PolishSpaces.embeddableInRealLine_nowhereLocallyCompact_zeroDimensional : ZeroDimensionalSpace Empty)
     have v_zero_dimensional : ZeroDimensionalSpace Empty := (i_2 v_embeddable_in_real_line v_nowhere_locally_compact)
-    have i_3 : (TopologyByExample.ArcConnectedSpace Empty) → (ZeroDimensionalSpace Empty) → TopologyByExample.LocalHomotopy.LocalSimple (Empty) := by
+    have i_3 : (TopologyByExample.InjectivelyPathConnectedSpace Empty) → (ZeroDimensionalSpace Empty) → TopologyByExample.LocalHomotopy.LocalSimple (Empty) := by
       intro h1 h2
       exact (Classical.byContradiction (fun hn ↦ @TopologyByExample.ForbiddenTriples.T656 _ _ inferInstance hn inferInstance) : TopologyByExample.LocalHomotopy.LocalSimple (Empty))
     have v_locally_simply_connected : TopologyByExample.LocalHomotopy.LocalSimple (Empty) := (i_3 v_arc_connected v_zero_dimensional)
@@ -15330,11 +15330,11 @@ example (X : Type u) [TopologicalSpace X] [Nontrivial X] (h2 : ¬(3 ≤ Cardinal
       exact (by
         let X := Bool
         exact (inferInstance))
-    have i_1 : (DiscreteTopology Bool) → TopologyByExample.LocallyArcConnectedSpace Bool := by
+    have i_1 : (DiscreteTopology Bool) → TopologyByExample.LocallyInjectivelyPathConnectedSpace Bool := by
       intro h1
-      exact (inferInstance : TopologyByExample.LocallyArcConnectedSpace Bool)
-    have v_locally_arc_connected : TopologyByExample.LocallyArcConnectedSpace Bool := (i_1 v_discrete)
-    have i_2 : (TopologyByExample.LocallyArcConnectedSpace Bool) → LocallyPathConnectedSpace Bool := by
+      exact (inferInstance : TopologyByExample.LocallyInjectivelyPathConnectedSpace Bool)
+    have v_locally_arc_connected : TopologyByExample.LocallyInjectivelyPathConnectedSpace Bool := (i_1 v_discrete)
+    have i_2 : (TopologyByExample.LocallyInjectivelyPathConnectedSpace Bool) → LocallyPathConnectedSpace Bool := by
       intro h1
       exact (inferInstance : LocallyPathConnectedSpace Bool)
     have v_locally_path_connected : LocallyPathConnectedSpace Bool := (i_2 v_locally_arc_connected)
@@ -15560,8 +15560,8 @@ example (X : Type u) [TopologicalSpace X] [Nontrivial X] (h2 : ¬(3 ≤ Cardinal
   · exact (TopologyByExample.Homeomorph.anticompactSpace_iff h.some).2 s3
 -- two-point-characterisation ⇒ ~arc-connected
 example (X : Type u) [TopologicalSpace X] [Nontrivial X] (h2 : ¬(3 ≤ Cardinal.mk X)) :
-    ¬(TopologyByExample.ArcConnectedSpace X) := by
-  have s1 : ¬(TopologyByExample.ArcConnectedSpace Bool) := by
+    ¬(TopologyByExample.InjectivelyPathConnectedSpace X) := by
+  have s1 : ¬(TopologyByExample.InjectivelyPathConnectedSpace Bool) := by
     have v_discrete : DiscreteTopology Bool := by
       exact (by
         let X := Bool
@@ -15577,12 +15577,12 @@ example (X : Type u) [TopologicalSpace X] [Nontrivial X] (h2 : ¬(3 ≤ Cardinal
         let X := Bool
         let h_nontrivial := h1
         exact (not_subsingleton X))
-    have i_2 : (TopologyByExample.ArcConnectedSpace Bool) → (TopologyByExample.ScatteredSpace Bool) → Subsingleton Bool := by
+    have i_2 : (TopologyByExample.InjectivelyPathConnectedSpace Bool) → (TopologyByExample.ScatteredSpace Bool) → Subsingleton Bool := by
       intro h1 h2
-      exact (TopologyByExample.subsingleton_of_arcConnectedSpace_of_scatteredSpace : Subsingleton Bool)
-    have v_arc_connected : ¬(TopologyByExample.ArcConnectedSpace Bool) := fun hj ↦ v_subsingleton (i_2 hj v_scattered)
+      exact (TopologyByExample.subsingleton_of_injectivelyPathConnectedSpace_of_scatteredSpace : Subsingleton Bool)
+    have v_arc_connected : ¬(TopologyByExample.InjectivelyPathConnectedSpace Bool) := fun hj ↦ v_subsingleton (i_2 hj v_scattered)
     exact v_arc_connected
-  have s2 : ¬(TopologyByExample.ArcConnectedSpace TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete) := by
+  have s2 : ¬(TopologyByExample.InjectivelyPathConnectedSpace TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete) := by
     have v_finite : Finite TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete := inferInstance
     have i_1 : (Finite TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete) → TopologyByExample.AnticompactSpace TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete := by
       intro h1
@@ -15594,12 +15594,12 @@ example (X : Type u) [TopologicalSpace X] [Nontrivial X] (h2 : ¬(3 ≤ Cardinal
       intro h1 h2
       exact (subsingleton_iff_discrete_and_indiscrete.2 ⟨inferInstance, inferInstance⟩ : Subsingleton TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete)
     have v_discrete : ¬(DiscreteTopology TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete) := fun hj ↦ v_subsingleton (i_2 hj v_indiscrete)
-    have i_3 : (TopologyByExample.AnticompactSpace TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete) → (TopologyByExample.ArcConnectedSpace TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete) → DiscreteTopology TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete := by
+    have i_3 : (TopologyByExample.AnticompactSpace TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete) → (TopologyByExample.InjectivelyPathConnectedSpace TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete) → DiscreteTopology TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete := by
       intro h1 h2
-      exact (TopologyByExample.SizeThreeGapResolutions.discreteTopology_of_anticompact_arcConnected : DiscreteTopology TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete)
-    have v_arc_connected : ¬(TopologyByExample.ArcConnectedSpace TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete) := fun hj ↦ v_discrete (i_3 v_anticompact hj)
+      exact (TopologyByExample.SizeThreeGapResolutions.discreteTopology_of_anticompact_injectivelyPathConnected : DiscreteTopology TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete)
+    have v_arc_connected : ¬(TopologyByExample.InjectivelyPathConnectedSpace TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete) := fun hj ↦ v_discrete (i_3 v_anticompact hj)
     exact v_arc_connected
-  have s3 : ¬(TopologyByExample.ArcConnectedSpace Prop) := by
+  have s3 : ¬(TopologyByExample.InjectivelyPathConnectedSpace Prop) := by
     have v_finite : Finite Prop := inferInstance
     have i_1 : (Finite Prop) → TopologyByExample.AnticompactSpace Prop := by
       intro h1
@@ -15610,15 +15610,15 @@ example (X : Type u) [TopologicalSpace X] [Nontrivial X] (h2 : ¬(3 ≤ Cardinal
       intro h1
       exact (TopologyByExample.AlmostDiscreteSpace.not_discreteTopology : ¬(DiscreteTopology Prop))
     have v_discrete : ¬(DiscreteTopology Prop) := (i_2 v_almost_discrete)
-    have i_3 : (TopologyByExample.AnticompactSpace Prop) → (TopologyByExample.ArcConnectedSpace Prop) → DiscreteTopology Prop := by
+    have i_3 : (TopologyByExample.AnticompactSpace Prop) → (TopologyByExample.InjectivelyPathConnectedSpace Prop) → DiscreteTopology Prop := by
       intro h1 h2
-      exact (TopologyByExample.SizeThreeGapResolutions.discreteTopology_of_anticompact_arcConnected : DiscreteTopology Prop)
-    have v_arc_connected : ¬(TopologyByExample.ArcConnectedSpace Prop) := fun hj ↦ v_discrete (i_3 v_anticompact hj)
+      exact (TopologyByExample.SizeThreeGapResolutions.discreteTopology_of_anticompact_injectivelyPathConnected : DiscreteTopology Prop)
+    have v_arc_connected : ¬(TopologyByExample.InjectivelyPathConnectedSpace Prop) := fun hj ↦ v_discrete (i_3 v_anticompact hj)
     exact v_arc_connected
   rcases TopologyByExample.SmallCardinalities.classify_pair (X := X) h2 with h | h | h
-  · exact fun hx ↦ s1 ((TopologyByExample.Homeomorph.arcConnectedSpace_iff h.some).1 hx)
-  · exact fun hx ↦ s2 ((TopologyByExample.Homeomorph.arcConnectedSpace_iff h.some).1 hx)
-  · exact fun hx ↦ s3 ((TopologyByExample.Homeomorph.arcConnectedSpace_iff h.some).1 hx)
+  · exact fun hx ↦ s1 ((TopologyByExample.Homeomorph.injectivelyPathConnectedSpace_iff h.some).1 hx)
+  · exact fun hx ↦ s2 ((TopologyByExample.Homeomorph.injectivelyPathConnectedSpace_iff h.some).1 hx)
+  · exact fun hx ↦ s3 ((TopologyByExample.Homeomorph.injectivelyPathConnectedSpace_iff h.some).1 hx)
 -- two-point-characterisation ⇒ artinian
 example (X : Type u) [TopologicalSpace X] [Nontrivial X] (h2 : ¬(3 ≤ Cardinal.mk X)) :
     TopologyByExample.ArtinianSpace X := by
@@ -17839,8 +17839,8 @@ example (X : Type u) [TopologicalSpace X] [Nontrivial X] (h2 : ¬(3 ≤ Cardinal
   · exact fun hx ↦ s3 ((TopologyByExample.DowkerSpace.invariant h.some).1 hx)
 -- two-point-characterisation ⇒ ~embedded-arc-connected
 example (X : Type u) [TopologicalSpace X] [Nontrivial X] (h2 : ¬(3 ≤ Cardinal.mk X)) :
-    ¬(TopologyByExample.EmbeddedArcs.Connected X) := by
-  have s1 : ¬(TopologyByExample.EmbeddedArcs.Connected Bool) := by
+    ¬(TopologyByExample.ArcConnectedSpace X) := by
+  have s1 : ¬(TopologyByExample.ArcConnectedSpace Bool) := by
     have v_discrete : DiscreteTopology Bool := by
       exact (by
         let X := Bool
@@ -17856,16 +17856,16 @@ example (X : Type u) [TopologicalSpace X] [Nontrivial X] (h2 : ¬(3 ≤ Cardinal
         let X := Bool
         let h_nontrivial := h1
         exact (not_subsingleton X))
-    have i_2 : (TopologyByExample.ArcConnectedSpace Bool) → (TopologyByExample.ScatteredSpace Bool) → Subsingleton Bool := by
+    have i_2 : (TopologyByExample.InjectivelyPathConnectedSpace Bool) → (TopologyByExample.ScatteredSpace Bool) → Subsingleton Bool := by
       intro h1 h2
-      exact (TopologyByExample.subsingleton_of_arcConnectedSpace_of_scatteredSpace : Subsingleton Bool)
-    have v_arc_connected : ¬(TopologyByExample.ArcConnectedSpace Bool) := fun hj ↦ v_subsingleton (i_2 hj v_scattered)
-    have i_3 : (TopologyByExample.EmbeddedArcs.Connected Bool) → TopologyByExample.ArcConnectedSpace Bool := by
+      exact (TopologyByExample.subsingleton_of_injectivelyPathConnectedSpace_of_scatteredSpace : Subsingleton Bool)
+    have v_arc_connected : ¬(TopologyByExample.InjectivelyPathConnectedSpace Bool) := fun hj ↦ v_subsingleton (i_2 hj v_scattered)
+    have i_3 : (TopologyByExample.ArcConnectedSpace Bool) → TopologyByExample.InjectivelyPathConnectedSpace Bool := by
       intro h1
-      exact (TopologyByExample.EmbeddedArcs.arc : TopologyByExample.ArcConnectedSpace Bool)
-    have v_embedded_arc_connected : ¬(TopologyByExample.EmbeddedArcs.Connected Bool) := fun hj ↦ v_arc_connected (i_3 hj)
+      exact (TopologyByExample.EmbeddedArcs.arc : TopologyByExample.InjectivelyPathConnectedSpace Bool)
+    have v_embedded_arc_connected : ¬(TopologyByExample.ArcConnectedSpace Bool) := fun hj ↦ v_arc_connected (i_3 hj)
     exact v_embedded_arc_connected
-  have s2 : ¬(TopologyByExample.EmbeddedArcs.Connected TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete) := by
+  have s2 : ¬(TopologyByExample.ArcConnectedSpace TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete) := by
     have v_indiscrete : IndiscreteTopology TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete := inferInstance
     have v_subsingleton : ¬(Subsingleton TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete) := mt Cardinal.le_one_iff_subsingleton.mpr (by rw [TopologyByExample.SmallCardinalities.pair]; norm_num)
     have i_1 : (IndiscreteTopology TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete) → (T0Space TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete) → Subsingleton TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete := by
@@ -17876,17 +17876,17 @@ example (X : Type u) [TopologicalSpace X] [Nontrivial X] (h2 : ¬(3 ≤ Cardinal
       intro h1
       exact (inferInstance : T0Space TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete)
     have v_t1 : ¬(T1Space TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete) := fun hj ↦ v_t0 (i_2 hj)
-    have i_3 : (TopologyByExample.EmbeddedArcs.Connected TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete) → T1Space TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete := by
+    have i_3 : (TopologyByExample.ArcConnectedSpace TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete) → T1Space TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete := by
       intro h1
       exact (TopologyByExample.EmbeddedArcs.t1 : T1Space TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete)
-    have v_embedded_arc_connected : ¬(TopologyByExample.EmbeddedArcs.Connected TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete) := fun hj ↦ v_t1 (i_3 hj)
+    have v_embedded_arc_connected : ¬(TopologyByExample.ArcConnectedSpace TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete) := fun hj ↦ v_t1 (i_3 hj)
     exact v_embedded_arc_connected
-  have s3 : ¬(TopologyByExample.EmbeddedArcs.Connected Prop) := by
+  have s3 : ¬(TopologyByExample.ArcConnectedSpace Prop) := by
     have v_t1 : ¬(T1Space Prop) := TopologyByExample.Sierpinski.not_t1Space
-    have i_1 : (TopologyByExample.EmbeddedArcs.Connected Prop) → T1Space Prop := by
+    have i_1 : (TopologyByExample.ArcConnectedSpace Prop) → T1Space Prop := by
       intro h1
       exact (TopologyByExample.EmbeddedArcs.t1 : T1Space Prop)
-    have v_embedded_arc_connected : ¬(TopologyByExample.EmbeddedArcs.Connected Prop) := fun hj ↦ v_t1 (i_1 hj)
+    have v_embedded_arc_connected : ¬(TopologyByExample.ArcConnectedSpace Prop) := fun hj ↦ v_t1 (i_1 hj)
     exact v_embedded_arc_connected
   rcases TopologyByExample.SmallCardinalities.classify_pair (X := X) h2 with h | h | h
   · exact fun hx ↦ s1 ((TopologyByExample.EmbeddedArcs.connected_iff h.some).1 hx)
@@ -19759,11 +19759,11 @@ example (X : Type u) [TopologicalSpace X] [Nontrivial X] (h2 : ¬(3 ≤ Cardinal
       exact (by
         let X := Bool
         exact (inferInstance))
-    have i_1 : (DiscreteTopology Bool) → TopologyByExample.LocallyArcConnectedSpace Bool := by
+    have i_1 : (DiscreteTopology Bool) → TopologyByExample.LocallyInjectivelyPathConnectedSpace Bool := by
       intro h1
-      exact (inferInstance : TopologyByExample.LocallyArcConnectedSpace Bool)
-    have v_locally_arc_connected : TopologyByExample.LocallyArcConnectedSpace Bool := (i_1 v_discrete)
-    have i_2 : (TopologyByExample.LocallyArcConnectedSpace Bool) → LocallyPathConnectedSpace Bool := by
+      exact (inferInstance : TopologyByExample.LocallyInjectivelyPathConnectedSpace Bool)
+    have v_locally_arc_connected : TopologyByExample.LocallyInjectivelyPathConnectedSpace Bool := (i_1 v_discrete)
+    have i_2 : (TopologyByExample.LocallyInjectivelyPathConnectedSpace Bool) → LocallyPathConnectedSpace Bool := by
       intro h1
       exact (inferInstance : LocallyPathConnectedSpace Bool)
     have v_locally_path_connected : LocallyPathConnectedSpace Bool := (i_2 v_locally_arc_connected)
@@ -20723,11 +20723,11 @@ example (X : Type u) [TopologicalSpace X] [Nontrivial X] (h2 : ¬(3 ≤ Cardinal
       exact (by
         let X := Bool
         exact (inferInstance))
-    have i_1 : (DiscreteTopology Bool) → TopologyByExample.LocallyArcConnectedSpace Bool := by
+    have i_1 : (DiscreteTopology Bool) → TopologyByExample.LocallyInjectivelyPathConnectedSpace Bool := by
       intro h1
-      exact (inferInstance : TopologyByExample.LocallyArcConnectedSpace Bool)
-    have v_locally_arc_connected : TopologyByExample.LocallyArcConnectedSpace Bool := (i_1 v_discrete)
-    have i_2 : (TopologyByExample.LocallyArcConnectedSpace Bool) → LocallyPathConnectedSpace Bool := by
+      exact (inferInstance : TopologyByExample.LocallyInjectivelyPathConnectedSpace Bool)
+    have v_locally_arc_connected : TopologyByExample.LocallyInjectivelyPathConnectedSpace Bool := (i_1 v_discrete)
+    have i_2 : (TopologyByExample.LocallyInjectivelyPathConnectedSpace Bool) → LocallyPathConnectedSpace Bool := by
       intro h1
       exact (inferInstance : LocallyPathConnectedSpace Bool)
     have v_locally_path_connected : LocallyPathConnectedSpace Bool := (i_2 v_locally_arc_connected)
@@ -21167,13 +21167,13 @@ example (X : Type u) [TopologicalSpace X] [Nontrivial X] (h2 : ¬(3 ≤ Cardinal
         let X := Bool
         let h_nontrivial := h1
         exact (not_subsingleton X))
-    have i_2 : (TopologyByExample.ArcConnectedSpace Bool) → (TopologyByExample.ScatteredSpace Bool) → Subsingleton Bool := by
+    have i_2 : (TopologyByExample.InjectivelyPathConnectedSpace Bool) → (TopologyByExample.ScatteredSpace Bool) → Subsingleton Bool := by
       intro h1 h2
-      exact (TopologyByExample.subsingleton_of_arcConnectedSpace_of_scatteredSpace : Subsingleton Bool)
-    have v_arc_connected : ¬(TopologyByExample.ArcConnectedSpace Bool) := fun hj ↦ v_subsingleton (i_2 hj v_scattered)
-    have i_3 : (TopologyByExample.RealVectorTopologySpace Bool) → TopologyByExample.ArcConnectedSpace Bool := by
+      exact (TopologyByExample.subsingleton_of_injectivelyPathConnectedSpace_of_scatteredSpace : Subsingleton Bool)
+    have v_arc_connected : ¬(TopologyByExample.InjectivelyPathConnectedSpace Bool) := fun hj ↦ v_subsingleton (i_2 hj v_scattered)
+    have i_3 : (TopologyByExample.RealVectorTopologySpace Bool) → TopologyByExample.InjectivelyPathConnectedSpace Bool := by
       intro h1
-      exact (TopologyByExample.arcConnected_of_vector : TopologyByExample.ArcConnectedSpace Bool)
+      exact (TopologyByExample.injectivelyPathConnected_of_vector : TopologyByExample.InjectivelyPathConnectedSpace Bool)
     have v_real_tvs_topology : ¬(TopologyByExample.RealVectorTopologySpace Bool) := fun hj ↦ v_arc_connected (i_3 hj)
     exact v_real_tvs_topology
   have s2 : ¬(TopologyByExample.RealVectorTopologySpace TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete) := by
@@ -21188,13 +21188,13 @@ example (X : Type u) [TopologicalSpace X] [Nontrivial X] (h2 : ¬(3 ≤ Cardinal
       intro h1 h2
       exact (subsingleton_iff_discrete_and_indiscrete.2 ⟨inferInstance, inferInstance⟩ : Subsingleton TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete)
     have v_discrete : ¬(DiscreteTopology TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete) := fun hj ↦ v_subsingleton (i_2 hj v_indiscrete)
-    have i_3 : (TopologyByExample.AnticompactSpace TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete) → (TopologyByExample.ArcConnectedSpace TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete) → DiscreteTopology TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete := by
+    have i_3 : (TopologyByExample.AnticompactSpace TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete) → (TopologyByExample.InjectivelyPathConnectedSpace TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete) → DiscreteTopology TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete := by
       intro h1 h2
-      exact (TopologyByExample.SizeThreeGapResolutions.discreteTopology_of_anticompact_arcConnected : DiscreteTopology TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete)
-    have v_arc_connected : ¬(TopologyByExample.ArcConnectedSpace TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete) := fun hj ↦ v_discrete (i_3 v_anticompact hj)
-    have i_4 : (TopologyByExample.RealVectorTopologySpace TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete) → TopologyByExample.ArcConnectedSpace TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete := by
+      exact (TopologyByExample.SizeThreeGapResolutions.discreteTopology_of_anticompact_injectivelyPathConnected : DiscreteTopology TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete)
+    have v_arc_connected : ¬(TopologyByExample.InjectivelyPathConnectedSpace TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete) := fun hj ↦ v_discrete (i_3 v_anticompact hj)
+    have i_4 : (TopologyByExample.RealVectorTopologySpace TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete) → TopologyByExample.InjectivelyPathConnectedSpace TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete := by
       intro h1
-      exact (TopologyByExample.arcConnected_of_vector : TopologyByExample.ArcConnectedSpace TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete)
+      exact (TopologyByExample.injectivelyPathConnected_of_vector : TopologyByExample.InjectivelyPathConnectedSpace TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete)
     have v_real_tvs_topology : ¬(TopologyByExample.RealVectorTopologySpace TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete) := fun hj ↦ v_arc_connected (i_4 hj)
     exact v_real_tvs_topology
   have s3 : ¬(TopologyByExample.RealVectorTopologySpace Prop) := by
@@ -21208,13 +21208,13 @@ example (X : Type u) [TopologicalSpace X] [Nontrivial X] (h2 : ¬(3 ≤ Cardinal
       intro h1
       exact (TopologyByExample.AlmostDiscreteSpace.not_discreteTopology : ¬(DiscreteTopology Prop))
     have v_discrete : ¬(DiscreteTopology Prop) := (i_2 v_almost_discrete)
-    have i_3 : (TopologyByExample.AnticompactSpace Prop) → (TopologyByExample.ArcConnectedSpace Prop) → DiscreteTopology Prop := by
+    have i_3 : (TopologyByExample.AnticompactSpace Prop) → (TopologyByExample.InjectivelyPathConnectedSpace Prop) → DiscreteTopology Prop := by
       intro h1 h2
-      exact (TopologyByExample.SizeThreeGapResolutions.discreteTopology_of_anticompact_arcConnected : DiscreteTopology Prop)
-    have v_arc_connected : ¬(TopologyByExample.ArcConnectedSpace Prop) := fun hj ↦ v_discrete (i_3 v_anticompact hj)
-    have i_4 : (TopologyByExample.RealVectorTopologySpace Prop) → TopologyByExample.ArcConnectedSpace Prop := by
+      exact (TopologyByExample.SizeThreeGapResolutions.discreteTopology_of_anticompact_injectivelyPathConnected : DiscreteTopology Prop)
+    have v_arc_connected : ¬(TopologyByExample.InjectivelyPathConnectedSpace Prop) := fun hj ↦ v_discrete (i_3 v_anticompact hj)
+    have i_4 : (TopologyByExample.RealVectorTopologySpace Prop) → TopologyByExample.InjectivelyPathConnectedSpace Prop := by
       intro h1
-      exact (TopologyByExample.arcConnected_of_vector : TopologyByExample.ArcConnectedSpace Prop)
+      exact (TopologyByExample.injectivelyPathConnected_of_vector : TopologyByExample.InjectivelyPathConnectedSpace Prop)
     have v_real_tvs_topology : ¬(TopologyByExample.RealVectorTopologySpace Prop) := fun hj ↦ v_arc_connected (i_4 hj)
     exact v_real_tvs_topology
   rcases TopologyByExample.SmallCardinalities.classify_pair (X := X) h2 with h | h | h

@@ -144,6 +144,7 @@ import TopologyByExample.Theorems.Refinements
 import TopologyByExample.Theorems.RegularOpenAlgebra
 import TopologyByExample.Theorems.Separation
 import TopologyByExample.Theorems.SeparationQuotient
+import TopologyByExample.Theorems.SeparationQuotientProduct
 import TopologyByExample.Theorems.SeparationVariants
 import TopologyByExample.Theorems.SeqCompactProduct
 import TopologyByExample.Theorems.SequentialInverseLimit
@@ -572,7 +573,7 @@ private theorem factOZFMTKGZF4FC : TopologyByExample.ScatteredSpace TopologyByEx
 private theorem factAGONW4SMB4EJ : ¬(TopologyByExample.RigidSpace TopologyByExample.MetricFan) := TopologyByExample.PolishSpaces.metricFan_not_rigid
 private theorem fact7GJU7K6BEH3V : ¬(Subsingleton TopologyByExample.MetricFan) :=
   propLogicBTI3WTX5LYSO _ _ factAGONW4SMB4EJ (fun _ ↦ «conditional_rule.subsingleton-implies-rigid» (X := (TopologyByExample.MetricFan)))
-private theorem factLWRW2U6LUJ2T : ¬(TopologyByExample.ArcConnectedSpace TopologyByExample.MetricFan) :=
+private theorem factLWRW2U6LUJ2T : ¬(TopologyByExample.InjectivelyPathConnectedSpace TopologyByExample.MetricFan) :=
   propLogicPO62FX7M2V75 _ _ _ factOZFMTKGZF4FC fact7GJU7K6BEH3V (fun _ _ ↦ «conditional_rule.arc-connected-scattered-implies-subsingleton» (X := (TopologyByExample.MetricFan)))
 private theorem factLVEUDNE4OYWN : ¬(TopologyByExample.PathPreconnectedSpace TopologyByExample.MetricFan) :=
   propLogic7P4VMALEVM6E _ _ _ factRNFY5DU2ME4R factLWRW2U6LUJ2T (fun _ _ ↦ «conditional_rule.hausdorff-path-connected-implies-arc-connected» (X := (TopologyByExample.MetricFan)))
@@ -734,7 +735,7 @@ private theorem factKIZ6MPPSKZ26 : TopologicalSpace.SeparableSpace (spTWQV4RORB3
 private theorem factU3AT6NXWIG6L : TopologyByExample.AcyclicSpace TopologyByExample.WarsawCircle := TopologyByExample.SatW1Warsaw.warsawCircle_acyclicSpace
 private theorem factSWHPNOLJUO7E : PreconnectedSpace TopologyByExample.WarsawCircle :=
   propLogic2ONNXVYZFURY _ _ factU3AT6NXWIG6L (fun _ ↦ «conditional_rule.acyclic-implies-connected» (X := (TopologyByExample.WarsawCircle)))
-private theorem factJO6OOQ5KKPNR : TopologyByExample.ArcConnectedSpace TopologyByExample.WarsawCircle := TopologyByExample.WarsawCircle.arcConnectedSpace
+private theorem factJO6OOQ5KKPNR : TopologyByExample.InjectivelyPathConnectedSpace TopologyByExample.WarsawCircle := TopologyByExample.WarsawCircle.injectivelyPathConnectedSpace
 private theorem factURPVAAIPVYSX : TopologyByExample.PathPreconnectedSpace TopologyByExample.WarsawCircle :=
   propLogic2ONNXVYZFURY _ _ factJO6OOQ5KKPNR (fun _ ↦ «conditional_rule.arc-connected-implies-path-connected» (X := (TopologyByExample.WarsawCircle)))
 private theorem factWTWTFZBQYAJ5 : ¬(LocallyConnectedSpace TopologyByExample.WarsawCircle) := TopologyByExample.WarsawCircle.not_locallyConnectedSpace

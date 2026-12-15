@@ -40,6 +40,11 @@ public import TopologyByExample.Operators.Sum
 public import TopologyByExample.Operators.Wedge
 public import TopologyByExample.Spaces.AlternatingLine
 public import TopologyByExample.Spaces.AntipodalSequences
+public import TopologyByExample.Spaces.BabelCube
+public import TopologyByExample.Spaces.BabelCubeCantor
+public import TopologyByExample.Spaces.BabelCubeProperties
+public import TopologyByExample.Spaces.BabelCubeSelfSimilar
+public import TopologyByExample.Spaces.BabelCubeUniversal
 public import TopologyByExample.Spaces.BaireSpace
 public import TopologyByExample.Spaces.BiconnectedBridgeParacompactProfiles
 public import TopologyByExample.Spaces.BranchingLine
@@ -334,6 +339,7 @@ public import TopologyByExample.Theorems.SeparableCompression
 public import TopologyByExample.Theorems.Separation
 public import TopologyByExample.Theorems.SeparationMore
 public import TopologyByExample.Theorems.SeparationQuotient
+public import TopologyByExample.Theorems.SeparationQuotientProduct
 public import TopologyByExample.Theorems.SeparationVariants
 public import TopologyByExample.Theorems.SeqCompactProduct
 public import TopologyByExample.Theorems.SequentialInverseLimit
@@ -600,6 +606,83 @@ example : Nonempty TopologyByExample.AlternatingLine.Space :=
 -- Condition nontrivial of alternating-line
 example : Nontrivial TopologyByExample.AlternatingLine.Space :=
     inferInstance
+-- babel-cube
+noncomputable example : TopologicalSpace TopologyByExample.BabelCube := inferInstance
+-- babel-cube: cardinality-c = true
+example : Cardinal.mk TopologyByExample.BabelCube = Cardinal.continuum :=
+    TopologyByExample.BabelCube.mk_eq_continuum
+-- babel-cube: connected = false
+example : ¬(PreconnectedSpace TopologyByExample.BabelCube) :=
+    TopologyByExample.BabelCube.not_preconnectedSpace
+-- babel-cube: door = false
+example : ¬(TopologyByExample.DoorSpace TopologyByExample.BabelCube) :=
+    TopologyByExample.BabelCube.not_doorSpace
+-- babel-cube: extremally-disconnected = false
+example : ¬(ExtremallyDisconnected TopologyByExample.BabelCube) :=
+    TopologyByExample.BabelCube.not_extremallyDisconnected
+-- babel-cube: has-countable-dispersion-set = false
+example : ¬(TopologyByExample.HasCountableDispersionSet TopologyByExample.BabelCube) :=
+    TopologyByExample.BabelCube.not_hasCountableDispersionSet
+-- babel-cube: locally-connected = false
+example : ¬(LocallyConnectedSpace TopologyByExample.BabelCube) :=
+    TopologyByExample.BabelCube.not_locallyConnectedSpace
+-- babel-cube: normal = false
+example : ¬(NormalSpace TopologyByExample.BabelCube) :=
+    TopologyByExample.BabelCube.not_normalSpace
+-- babel-cube: rigid = false
+example : ¬(TopologyByExample.RigidSpace TopologyByExample.BabelCube) :=
+    TopologyByExample.BabelCube.not_rigidSpace
+-- babel-cube: second-countable = true
+example : SecondCountableTopology TopologyByExample.BabelCube :=
+    TopologyByExample.BabelCube.secondCountableTopology
+-- babel-cube: semiregular = false
+example : ¬(TopologyByExample.SemiregularSpace TopologyByExample.BabelCube) :=
+    TopologyByExample.BabelCube.not_semiregularSpace
+-- babel-cube: spectral = true
+example : SpectralSpace TopologyByExample.BabelCube :=
+    TopologyByExample.BabelCube.spectralSpace
+-- babel-cube: t-d = false
+example : ¬(TopologyByExample.TDSpace TopologyByExample.BabelCube) :=
+    TopologyByExample.BabelCube.not_tdSpace
+-- Result babel-cube/finite-retracts: Every nonempty finite T₀ space is a retract
+noncomputable example := @TopologyByExample.BabelCube.exists_retract
+assert_standard_axioms TopologyByExample.BabelCube.exists_retract
+-- Result babel-cube/product-with-finite-spaces: Absorbing countable products of finite T₀ spaces
+noncomputable example := @TopologyByExample.BabelCube.nonempty_homeomorph_prod
+assert_standard_axioms TopologyByExample.BabelCube.nonempty_homeomorph_prod
+-- Result babel-cube/power: The Babel cube is homeomorphic to its countable power
+noncomputable example := @TopologyByExample.BabelCube.nonempty_homeomorph_pi_nat
+assert_standard_axioms TopologyByExample.BabelCube.nonempty_homeomorph_pi_nat
+-- Result babel-cube/open-copies: Every point has a base of open copies of the cube
+noncomputable example := @TopologyByExample.BabelCube.exists_open_homeomorph
+assert_standard_axioms TopologyByExample.BabelCube.exists_open_homeomorph
+-- Result babel-cube/compact-open-sets: Nonempty compact open sets are copies of the cube
+noncomputable example := @TopologyByExample.BabelCube.nonempty_homeomorph_of_isCompact_isOpen
+assert_standard_axioms TopologyByExample.BabelCube.nonempty_homeomorph_of_isCompact_isOpen
+-- Result babel-cube/cantor-decomposition: The Babel cube is the Cantor set times the connected cube
+noncomputable example := @TopologyByExample.BabelCube.nonempty_homeomorph_cantor_prod
+assert_standard_axioms TopologyByExample.BabelCube.nonempty_homeomorph_cantor_prod
+-- Result babel-cube/components: The components are copies of the connected cube
+noncomputable example := @TopologyByExample.BabelCube.nonempty_homeomorph_connectedComponent
+assert_standard_axioms TopologyByExample.BabelCube.nonempty_homeomorph_connectedComponent
+-- Result babel-cube/component-space: The space of components is the Cantor set
+noncomputable example := @TopologyByExample.BabelCube.nonempty_homeomorph_connectedComponents
+assert_standard_axioms TopologyByExample.BabelCube.nonempty_homeomorph_connectedComponents
+-- Result babel-cube/universal-embedding: The subspaces are the second-countable T₀ spaces
+noncomputable example := @TopologyByExample.BabelCube.nonempty_isEmbedding_iff
+assert_standard_axioms TopologyByExample.BabelCube.nonempty_isEmbedding_iff
+-- Result babel-cube/embeds-connected-cube: The connected Babel cube embeds in the Babel cube
+noncomputable example := @TopologyByExample.BabelCube.exists_isEmbedding_connectedBabelCube
+assert_standard_axioms TopologyByExample.BabelCube.exists_isEmbedding_connectedBabelCube
+-- Result babel-cube/not-homeomorphic-connected-cube: The Babel cube is not homeomorphic to the connected Babel cube
+noncomputable example := @TopologyByExample.BabelCube.not_nonempty_homeomorph_connectedBabelCube
+assert_standard_axioms TopologyByExample.BabelCube.not_nonempty_homeomorph_connectedBabelCube
+-- Result babel-cube/td-points: The $T_D$ points
+noncomputable example := @TopologyByExample.BabelCube.isLocallyClosed_singleton_iff
+assert_standard_axioms TopologyByExample.BabelCube.isLocallyClosed_singleton_iff
+-- Condition nonempty of babel-cube
+example : Nonempty TopologyByExample.BabelCube :=
+    inferInstance
 -- branching-line
 noncomputable example : TopologicalSpace TopologyByExample.BranchingLine.Space := inferInstance
 -- branching-line: cozero-complemented = false
@@ -742,7 +825,7 @@ example : 𝔠 ≤ #(Set (Set ℝ)) :=
     TopologyByExample.HasCofiniteTopology.continuum_le_doublePower
 -- cofinite-double-power-set-reals: arc-connected = true, from cofinite-topology/arc-connected, for every parameter of the hypothesis
 example (X : Type u) (h_continuum : 𝔠 ≤ #X) :
-    TopologyByExample.ArcConnectedSpace (CofiniteTopology X) := by
+    TopologyByExample.InjectivelyPathConnectedSpace (CofiniteTopology X) := by
   exact TopologyByExample.ArcExampleCoverage.cofinite_arc h_continuum
 -- cofinite-double-power-set-reals: compact = true, from cofinite-topology/compact, for every parameter of the hypothesis
 example (X : Type u) (h_continuum : 𝔠 ≤ #X) :
@@ -780,7 +863,7 @@ example (X : Type u) (h_continuum : 𝔠 ≤ #X) :
   exact TopologyByExample.CofiniteTopology.preirreducibleSpace
 -- cofinite-double-power-set-reals: locally-arc-connected = true, from cofinite-topology/locally-arc-connected, for every parameter of the hypothesis
 example (X : Type u) (h_continuum : 𝔠 ≤ #X) :
-    TopologyByExample.LocallyArcConnectedSpace (CofiniteTopology X) := by
+    TopologyByExample.LocallyInjectivelyPathConnectedSpace (CofiniteTopology X) := by
   exact TopologyByExample.ArcExampleCoverage.cofinite_local h_continuum
 -- cofinite-double-power-set-reals: locally-connected = true, from cofinite-topology/locally-connected, for every parameter of the hypothesis
 example (X : Type u) (h_continuum : 𝔠 ≤ #X) :
@@ -812,7 +895,7 @@ example (X : Type u) (h_continuum : 𝔠 ≤ #X) :
   exact TopologyByExample.CofiniteTopology.not_biconnected
 -- cofinite-double-power-set-reals: embedded-arc-connected = false, from cofinite-topology/not-embedded-arc-connected, for every parameter of the hypothesis
 example (X : Type u) (h_continuum : 𝔠 ≤ #X) :
-    ¬(TopologyByExample.EmbeddedArcs.Connected (CofiniteTopology X)) := by
+    ¬(TopologyByExample.ArcConnectedSpace (CofiniteTopology X)) := by
   have h_uncountable : Uncountable X := TopologyByExample.CofiniteTopology.uncountable_of_continuum_le h_continuum
   have h_infinite : Infinite X := inferInstance
   exact TopologyByExample.EmbeddedArcs.cofinite
@@ -834,7 +917,7 @@ example (X : Type u) (h_continuum : 𝔠 ≤ #X) :
   exact TopologyByExample.CofiniteTopology.not_t2Space
 -- cofinite-double-power-set-reals: locally-embedded-arc-connected = false, from cofinite-topology/not-locally-embedded-arc-connected, for every parameter of the hypothesis
 example (X : Type u) (h_continuum : 𝔠 ≤ #X) :
-    ¬(TopologyByExample.EmbeddedArcs.Local (CofiniteTopology X)) := by
+    ¬(TopologyByExample.LocallyArcConnectedSpace (CofiniteTopology X)) := by
   have h_uncountable : Uncountable X := TopologyByExample.CofiniteTopology.uncountable_of_continuum_le h_continuum
   have h_infinite : Infinite X := inferInstance
   exact TopologyByExample.EmbeddedArcs.cofinite_local
@@ -1038,7 +1121,7 @@ example : 𝔠 ≤ #(Set ℝ) :=
     TopologyByExample.HasCofiniteTopology.continuum_le_power
 -- cofinite-power-set-reals: arc-connected = true, from cofinite-topology/arc-connected, for every parameter of the hypothesis
 example (X : Type u) (h_continuum : 𝔠 ≤ #X) :
-    TopologyByExample.ArcConnectedSpace (CofiniteTopology X) := by
+    TopologyByExample.InjectivelyPathConnectedSpace (CofiniteTopology X) := by
   exact TopologyByExample.ArcExampleCoverage.cofinite_arc h_continuum
 -- cofinite-power-set-reals: compact = true, from cofinite-topology/compact, for every parameter of the hypothesis
 example (X : Type u) (h_continuum : 𝔠 ≤ #X) :
@@ -1076,7 +1159,7 @@ example (X : Type u) (h_continuum : 𝔠 ≤ #X) :
   exact TopologyByExample.CofiniteTopology.preirreducibleSpace
 -- cofinite-power-set-reals: locally-arc-connected = true, from cofinite-topology/locally-arc-connected, for every parameter of the hypothesis
 example (X : Type u) (h_continuum : 𝔠 ≤ #X) :
-    TopologyByExample.LocallyArcConnectedSpace (CofiniteTopology X) := by
+    TopologyByExample.LocallyInjectivelyPathConnectedSpace (CofiniteTopology X) := by
   exact TopologyByExample.ArcExampleCoverage.cofinite_local h_continuum
 -- cofinite-power-set-reals: locally-connected = true, from cofinite-topology/locally-connected, for every parameter of the hypothesis
 example (X : Type u) (h_continuum : 𝔠 ≤ #X) :
@@ -1108,7 +1191,7 @@ example (X : Type u) (h_continuum : 𝔠 ≤ #X) :
   exact TopologyByExample.CofiniteTopology.not_biconnected
 -- cofinite-power-set-reals: embedded-arc-connected = false, from cofinite-topology/not-embedded-arc-connected, for every parameter of the hypothesis
 example (X : Type u) (h_continuum : 𝔠 ≤ #X) :
-    ¬(TopologyByExample.EmbeddedArcs.Connected (CofiniteTopology X)) := by
+    ¬(TopologyByExample.ArcConnectedSpace (CofiniteTopology X)) := by
   have h_uncountable : Uncountable X := TopologyByExample.CofiniteTopology.uncountable_of_continuum_le h_continuum
   have h_infinite : Infinite X := inferInstance
   exact TopologyByExample.EmbeddedArcs.cofinite
@@ -1130,7 +1213,7 @@ example (X : Type u) (h_continuum : 𝔠 ≤ #X) :
   exact TopologyByExample.CofiniteTopology.not_t2Space
 -- cofinite-power-set-reals: locally-embedded-arc-connected = false, from cofinite-topology/not-locally-embedded-arc-connected, for every parameter of the hypothesis
 example (X : Type u) (h_continuum : 𝔠 ≤ #X) :
-    ¬(TopologyByExample.EmbeddedArcs.Local (CofiniteTopology X)) := by
+    ¬(TopologyByExample.LocallyArcConnectedSpace (CofiniteTopology X)) := by
   have h_uncountable : Uncountable X := TopologyByExample.CofiniteTopology.uncountable_of_continuum_le h_continuum
   have h_infinite : Infinite X := inferInstance
   exact TopologyByExample.EmbeddedArcs.cofinite_local

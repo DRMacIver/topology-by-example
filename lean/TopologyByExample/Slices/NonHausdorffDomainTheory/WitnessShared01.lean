@@ -243,6 +243,7 @@ public import TopologyByExample.Theorems.ScatteredGaps
 public import TopologyByExample.Theorems.ScottCompleteLattice
 import TopologyByExample.Theorems.Separation
 import TopologyByExample.Theorems.SeparationQuotient
+import TopologyByExample.Theorems.SeparationQuotientProduct
 import TopologyByExample.Theorems.SeparationVariants
 import TopologyByExample.Theorems.SeqCompactProduct
 import TopologyByExample.Theorems.SequentialInverseLimit
@@ -502,7 +503,7 @@ theorem factDKHCBMSL7MTC : ¬(TopologyByExample.UniqueSequentialLimitsSpace Topo
   propLogic35ABAMOZBBM3 _ _ _ factX4PYIE6EIKDR factCZTYLX46DKKA (fun h1 _ ↦ «conditional_rule.unique-sequential-limits-cardinality-less-than-c-implies-totally-path-disconnected» (X := (TopologyByExample.BranchingChains.Point)) (h1 := h1))
 theorem factHTQN743MOLP7 : ¬(TopologyByExample.KCSpace TopologyByExample.BranchingChains.Point) :=
   propLogicHSOW4744KAQM _ _ factDKHCBMSL7MTC (fun _ ↦ «conditional_rule.kc-implies-unique-sequential-limits» (X := (TopologyByExample.BranchingChains.Point)))
-theorem fact4Y42DPDSPBFS : ¬(TopologyByExample.LocallyArcConnectedSpace TopologyByExample.BranchingChains.Point) :=
+theorem fact4Y42DPDSPBFS : ¬(TopologyByExample.LocallyInjectivelyPathConnectedSpace TopologyByExample.BranchingChains.Point) :=
   propLogicCEAWPNL42FWE _ _ _ factX4PYIE6EIKDR factASWSXNY5P7TO (fun _ h2 ↦ «conditional_rule.locally-arc-connected-less-than-continuum-implies-discrete» (X := (TopologyByExample.BranchingChains.Point)) (h2 := h2))
 theorem factHSZEAVSEIDHI : LocallyConnectedSpace TopologyByExample.BranchingChains.Point :=
   propLogicOVQ5B3QYRHE2 _ _ factEBAJFY2AFPYK (fun _ ↦ «conditional_rule.locally-path-connected-implies-locally-connected» (X := (TopologyByExample.BranchingChains.Point)))
@@ -767,7 +768,7 @@ theorem conditionNAR6XNPTYI3A : Nonempty (TopologyByExample.SmythPowerdomain ℚ
 theorem factS3ILAFUPPBWX : ¬(TopologyByExample.TotallyPathDisconnectedSpace (TopologyByExample.OpenExtension (TopologyByExample.SmythPowerdomain ℚ))) :=
   have _h369 : Nonempty (TopologyByExample.SmythPowerdomain ℚ) := conditionNAR6XNPTYI3A
   propLogicR6E4PL2BOPDS _ («conditional_rule.open-extension-not-totally-path-disconnected» (X := (TopologyByExample.SmythPowerdomain ℚ)))
-theorem factTUSWXNPGBL4K : ¬(TopologyByExample.ArcConnectedSpace (TopologyByExample.ClosedExtension (TopologyByExample.OpenExtension (TopologyByExample.SmythPowerdomain ℚ)))) :=
+theorem factTUSWXNPGBL4K : ¬(TopologyByExample.InjectivelyPathConnectedSpace (TopologyByExample.ClosedExtension (TopologyByExample.OpenExtension (TopologyByExample.SmythPowerdomain ℚ)))) :=
   propLogicFMFBO3QBI4TO _ _ factS3ILAFUPPBWX («conditional_rule.closed-extension-nonconstant-path-not-arc-connected» (X := (TopologyByExample.OpenExtension (TopologyByExample.SmythPowerdomain ℚ))))
 theorem factORZCXXU4ZKL7 : ¬(TopologyByExample.CSpace (TopologyByExample.SmythPowerdomain ℚ)) :=
   propLogicHSOW4744KAQM _ _ factETIFL5QQQZV3 (fun _ ↦ «conditional_rule.c-space-implies-locally-compact» (X := (TopologyByExample.SmythPowerdomain ℚ)))
@@ -3373,7 +3374,7 @@ theorem factBSC3R53MWY6E : TopologyByExample.DSpace TopologyByExample.OmegaOne :
 theorem fact3PCI24ENLMYF : ¬(Finite TopologyByExample.OmegaOne) :=
   propLogicBTI3WTX5LYSO _ _ factFFB4FLLUSQ2K (fun _ ↦ «conditional_rule.finite-implies-compact» (X := (TopologyByExample.OmegaOne)))
 theorem factPFVCTJAWE3TN : FirstCountableTopology TopologyByExample.OmegaOne := TopologyByExample.OmegaOne.instFirstCountableTopology
-theorem factSOOYGAUEPXJW : ¬(TopologyByExample.LocallyArcConnectedSpace TopologyByExample.OmegaOne) :=
+theorem factSOOYGAUEPXJW : ¬(TopologyByExample.LocallyInjectivelyPathConnectedSpace TopologyByExample.OmegaOne) :=
   propLogic4UB2S7LKD7V7 _ _ _ factXBTHZGKA47CI factL26MC52ZZ6NR (fun _ _ ↦ «conditional_rule.locally-arc-connected-scattered-implies-discrete» (X := (TopologyByExample.OmegaOne)))
 theorem factXTAWRWP4CC6L : ¬(LocallyPathConnectedSpace TopologyByExample.OmegaOne) :=
   propLogic7P4VMALEVM6E _ _ _ factGH3LC7OEYI4T factSOOYGAUEPXJW (fun _ _ ↦ «conditional_rule.hausdorff-locally-path-connected-implies-locally-arc-connected» (X := (TopologyByExample.OmegaOne)))
@@ -3611,7 +3612,7 @@ theorem fact4CFCDJHFJDYE : TopologyByExample.KCSpace (OnePoint ℚ) :=
   propLogic5Y3DNIZ7PJOH _ _ _ _ _ _ _ _ _ _ factSBGRYH22XIHE factHV5EBVTKVIGZ («conditional_rule.one-point-compactification-domain-transfers» (X := (ℚ)))
 theorem factQTCE2NQXE2NR : Cardinal.mk ℚ < Cardinal.continuum :=
   propLogicOVQ5B3QYRHE2 _ _ factPTULVT4EMLJ2 (fun _ ↦ «conditional_rule.countable-implies-cardinality-less-than-c» (X := (ℚ)))
-theorem factRUKUKYP6XURA : ¬(TopologyByExample.LocallyArcConnectedSpace ℚ) :=
+theorem factRUKUKYP6XURA : ¬(TopologyByExample.LocallyInjectivelyPathConnectedSpace ℚ) :=
   propLogicCEAWPNL42FWE _ _ _ factQTCE2NQXE2NR fact2YZ2OCMPAORA (fun _ h2 ↦ «conditional_rule.locally-arc-connected-less-than-continuum-implies-discrete» (X := (ℚ)) (h2 := h2))
 theorem factIIU5UKPCAPFT : ¬(LocallyPathConnectedSpace ℚ) :=
   propLogic7P4VMALEVM6E _ _ _ factSBGRYH22XIHE factRUKUKYP6XURA (fun _ _ ↦ «conditional_rule.hausdorff-locally-path-connected-implies-locally-arc-connected» (X := (ℚ)))
@@ -11077,7 +11078,7 @@ theorem factTR3KCQHS6IQN : ¬(Finite TopologyByExample.TwoOmegaOneTopScottSpace)
   propLogicBTI3WTX5LYSO _ _ fact7NAB5VRQZHFV (fun _ ↦ «conditional_rule.finite-implies-countable» (X := (TopologyByExample.TwoOmegaOneTopScottSpace)))
 theorem factCD2ZTTOOLVEW : ¬(TopologyByExample.KCSpace TopologyByExample.TwoOmegaOneTopScottSpace) :=
   propLogic7P4VMALEVM6E _ _ _ fact6YMKV5NPLCLN factTR3KCQHS6IQN (fun _ _ ↦ «conditional_rule.noetherian-kc-implies-finite» (X := (TopologyByExample.TwoOmegaOneTopScottSpace)))
-theorem factJSY2FM57P6FJ : ¬(TopologyByExample.LocallyArcConnectedSpace TopologyByExample.TwoOmegaOneTopScottSpace) := TopologyByExample.twoOmegaOneTopScottSpace_not_locallyArcConnectedSpace
+theorem factJSY2FM57P6FJ : ¬(TopologyByExample.LocallyInjectivelyPathConnectedSpace TopologyByExample.TwoOmegaOneTopScottSpace) := TopologyByExample.twoOmegaOneTopScottSpace_not_locallyInjectivelyPathConnectedSpace
 theorem factVY72OEUUOQLV : LocallyPathConnectedSpace TopologyByExample.TwoOmegaOneTopScottSpace := TopologyByExample.twoOmegaOneTopScottSpace_locallyPathConnectedSpace
 theorem factFYGB7BZK7VOR : LocallyConnectedSpace TopologyByExample.TwoOmegaOneTopScottSpace :=
   propLogicOVQ5B3QYRHE2 _ _ factVY72OEUUOQLV (fun _ ↦ «conditional_rule.locally-path-connected-implies-locally-connected» (X := (TopologyByExample.TwoOmegaOneTopScottSpace)))

@@ -1005,8 +1005,8 @@ example : Nontrivial TopologyByExample.EvaluationLevels.Space :=
 -- everywhere-doubled-line
 noncomputable example : TopologicalSpace TopologyByExample.EverywhereDoubledLine := inferInstance
 -- everywhere-doubled-line: arc-connected = false
-example : ¬(TopologyByExample.ArcConnectedSpace TopologyByExample.EverywhereDoubledLine) :=
-    TopologyByExample.EverywhereDoubledLine.not_arcConnectedSpace
+example : ¬(TopologyByExample.InjectivelyPathConnectedSpace TopologyByExample.EverywhereDoubledLine) :=
+    TopologyByExample.EverywhereDoubledLine.not_injectivelyPathConnectedSpace
 -- everywhere-doubled-line: baire = true
 example : BaireSpace TopologyByExample.EverywhereDoubledLine :=
     TopologyByExample.EverywhereDoubledLine.baireSpace
@@ -1044,8 +1044,8 @@ example : TopologyByExample.HasCountableDispersionSet TopologyByExample.Everywhe
 example : TopologyByExample.HomogeneousSpace TopologyByExample.EverywhereDoubledLine :=
     TopologyByExample.EverywhereDoubledLine.homogeneous
 -- everywhere-doubled-line: locally-arc-connected = true
-example : TopologyByExample.LocallyArcConnectedSpace TopologyByExample.EverywhereDoubledLine :=
-    TopologyByExample.EverywhereDoubledLine.locallyArcConnectedSpace
+example : TopologyByExample.LocallyInjectivelyPathConnectedSpace TopologyByExample.EverywhereDoubledLine :=
+    TopologyByExample.EverywhereDoubledLine.locallyInjectivelyPathConnectedSpace
 -- everywhere-doubled-line: locally-compact = true
 example : LocallyCompactSpace TopologyByExample.EverywhereDoubledLine :=
     TopologyByExample.EverywhereDoubledLine.locallyCompactSpace
@@ -1497,8 +1497,8 @@ noncomputable example : TopologicalSpace TopologyByExample.InterlockingInterval 
 example : AlexandrovDiscrete TopologyByExample.InterlockingInterval :=
     TopologyByExample.InterlockingInterval.instAlexandrovDiscrete
 -- interlocking-interval: arc-connected = true
-example : TopologyByExample.ArcConnectedSpace TopologyByExample.InterlockingInterval :=
-    TopologyByExample.InterlockingInterval.arcConnectedSpace
+example : TopologyByExample.InjectivelyPathConnectedSpace TopologyByExample.InterlockingInterval :=
+    TopologyByExample.InterlockingInterval.injectivelyPathConnectedSpace
 -- interlocking-interval: biconnected = false
 example : ¬(TopologyByExample.BiconnectedSpace TopologyByExample.InterlockingInterval) :=
     TopologyByExample.InterlockingInterval.not_biconnected
@@ -1530,8 +1530,8 @@ example : PreirreducibleSpace TopologyByExample.InterlockingInterval :=
 example : ∀ s : Set TopologyByExample.InterlockingInterval, s.Infinite → ∃ x, AccPt x (𝓟 s) :=
     TopologyByExample.InterlockingInterval.limitPointCompact
 -- interlocking-interval: locally-arc-connected = true
-example : TopologyByExample.LocallyArcConnectedSpace TopologyByExample.InterlockingInterval :=
-    TopologyByExample.InterlockingInterval.locallyArcConnectedSpace
+example : TopologyByExample.LocallyInjectivelyPathConnectedSpace TopologyByExample.InterlockingInterval :=
+    TopologyByExample.InterlockingInterval.locallyInjectivelyPathConnectedSpace
 -- interlocking-interval: metacompact = true
 example : TopologyByExample.MetacompactSpace TopologyByExample.InterlockingInterval :=
     TopologyByExample.InterlockingInterval.metacompactSpace
@@ -1636,8 +1636,8 @@ example : ¬(TopologyByExample.AbelianHomeomorphismGroup TopologyByExample.SizeT
 example : TopologyByExample.AdmitsTopologicalGroupStructure TopologyByExample.SizeThreeGapResolutions.L1SuperContinuum :=
     TopologyByExample.SampleTrivialResolutions.l1SuperContinuum_admitsTopologicalGroupStructure
 -- l1-supercontinuum: arc-connected = true
-example : TopologyByExample.ArcConnectedSpace TopologyByExample.SizeThreeGapResolutions.L1SuperContinuum :=
-    TopologyByExample.SizeThreeGapResolutions.l1SuperContinuum_arcConnected
+example : TopologyByExample.InjectivelyPathConnectedSpace TopologyByExample.SizeThreeGapResolutions.L1SuperContinuum :=
+    TopologyByExample.SizeThreeGapResolutions.l1SuperContinuum_injectivelyPathConnected
 -- l1-supercontinuum: cardinality-at-most-2-to-c = false
 example : ¬(Cardinal.mk TopologyByExample.SizeThreeGapResolutions.L1SuperContinuum ≤ 2 ^ Cardinal.continuum) :=
     TopologyByExample.SizeThreeGapResolutions.l1SuperContinuum_not_cardinalityAtMostTwoToC
@@ -1651,8 +1651,8 @@ example : TopologicalSpace.IsCompletelyMetrizableSpace TopologyByExample.SizeThr
 example : ContractibleSpace TopologyByExample.SizeThreeGapResolutions.L1SuperContinuum :=
     TopologyByExample.SampleTrivialResolutions.l1SuperContinuum_contractible
 -- l1-supercontinuum: locally-arc-connected = true
-example : TopologyByExample.LocallyArcConnectedSpace TopologyByExample.SizeThreeGapResolutions.L1SuperContinuum :=
-    TopologyByExample.SizeThreeGapResolutions.l1SuperContinuum_locallyArcConnected
+example : TopologyByExample.LocallyInjectivelyPathConnectedSpace TopologyByExample.SizeThreeGapResolutions.L1SuperContinuum :=
+    TopologyByExample.SizeThreeGapResolutions.l1SuperContinuum_locallyInjectivelyPathConnected
 -- l1-supercontinuum: real-tvs-topology = true
 example : TopologyByExample.RealVectorTopologySpace TopologyByExample.SizeThreeGapResolutions.L1SuperContinuum :=
     TopologyByExample.vectorTopology
@@ -1982,8 +1982,8 @@ example : Nonempty TopologyByExample.MysiorPlane :=
 -- omega-one-tail-open-nat-hewitt-star
 noncomputable example : TopologicalSpace TopologyByExample.OmegaOneTailOpenNatHewittStar := inferInstance
 -- omega-one-tail-open-nat-hewitt-star: arc-connected = true
-example : TopologyByExample.ArcConnectedSpace TopologyByExample.OmegaOneTailOpenNatHewittStar :=
-    TopologyByExample.OmegaOneTailOpenNatHewittStar.arcConnectedSpace
+example : TopologyByExample.InjectivelyPathConnectedSpace TopologyByExample.OmegaOneTailOpenNatHewittStar :=
+    TopologyByExample.OmegaOneTailOpenNatHewittStar.injectivelyPathConnectedSpace
 -- omega-one-tail-open-nat-hewitt-star: biconnected = false
 example : ¬(TopologyByExample.BiconnectedSpace TopologyByExample.OmegaOneTailOpenNatHewittStar) :=
     TopologyByExample.OmegaOneTailOpenNatHewittStar.not_biconnectedSpace
@@ -2027,8 +2027,8 @@ example : ¬(TopologyByExample.HasCountableDispersionSet TopologyByExample.Omega
 example : TopologyByExample.HomeomorphismFixedPointProperty TopologyByExample.OmegaOneTailOpenNatHewittStar :=
     TopologyByExample.RightOrderOmegaOneTail.homeomorphismFixedPointProperty
 -- omega-one-tail-open-nat-hewitt-star: locally-arc-connected = false
-example : ¬(TopologyByExample.LocallyArcConnectedSpace TopologyByExample.OmegaOneTailOpenNatHewittStar) :=
-    TopologyByExample.OmegaOneTailOpenNatHewittStar.not_locallyArcConnectedSpace
+example : ¬(TopologyByExample.LocallyInjectivelyPathConnectedSpace TopologyByExample.OmegaOneTailOpenNatHewittStar) :=
+    TopologyByExample.OmegaOneTailOpenNatHewittStar.not_locallyInjectivelyPathConnectedSpace
 -- omega-one-tail-open-nat-hewitt-star: locally-compact = false
 example : ¬(LocallyCompactSpace TopologyByExample.OmegaOneTailOpenNatHewittStar) :=
     TopologyByExample.RightOrderOmegaOneTailClosures.TailOpenNatHewittStar.not_locallyCompact
@@ -2124,8 +2124,8 @@ example : Nonempty (OnePoint TopologyByExample.ArensFort) :=
 -- opc-hewitt-condensed-comb
 noncomputable example : TopologicalSpace TopologyByExample.OpcHewittCondensedComb := inferInstance
 -- opc-hewitt-condensed-comb: arc-connected = true
-example : TopologyByExample.ArcConnectedSpace TopologyByExample.OpcHewittCondensedComb :=
-    TopologyByExample.OpcHewittCondensedComb.arcConnectedSpace
+example : TopologyByExample.InjectivelyPathConnectedSpace TopologyByExample.OpcHewittCondensedComb :=
+    TopologyByExample.OpcHewittCondensedComb.injectivelyPathConnectedSpace
 -- opc-hewitt-condensed-comb: strongly-connected = true
 example : TopologyByExample.StronglyConnectedSpace TopologyByExample.OpcHewittCondensedComb :=
     TopologyByExample.OpcHewittCondensedComb.stronglyConnectedSpace
@@ -2138,8 +2138,8 @@ example : Nontrivial TopologyByExample.OpcHewittCondensedComb :=
 -- open-nat-bernstein-indiscrete
 noncomputable example : TopologicalSpace TopologyByExample.OpenNatBernsteinIndiscrete := inferInstance
 -- open-nat-bernstein-indiscrete: arc-connected = false
-example : ¬(TopologyByExample.ArcConnectedSpace TopologyByExample.OpenNatBernsteinIndiscrete) :=
-    TopologyByExample.OpenNatBernsteinIndiscrete.not_arcConnectedSpace
+example : ¬(TopologyByExample.InjectivelyPathConnectedSpace TopologyByExample.OpenNatBernsteinIndiscrete) :=
+    TopologyByExample.OpenNatBernsteinIndiscrete.not_injectivelyPathConnectedSpace
 -- open-nat-bernstein-indiscrete: biconnected = false
 example : ¬(TopologyByExample.BiconnectedSpace TopologyByExample.OpenNatBernsteinIndiscrete) :=
     TopologyByExample.OpenNatBernsteinIndiscrete.not_biconnectedSpace
@@ -2247,8 +2247,8 @@ example : Nonempty TopologyByExample.PosetTwoZeros :=
 -- punctured-open-interval-open-extension
 noncomputable example : TopologicalSpace (TopologyByExample.OpenExtension (ℝ ⊕ ℝ)) := inferInstance
 -- punctured-open-interval-open-extension: arc-connected = true
-example : TopologyByExample.ArcConnectedSpace (TopologyByExample.OpenExtension (ℝ ⊕ ℝ)) :=
-    TopologyByExample.arcConnectedSpace_openExtension_realSum
+example : TopologyByExample.InjectivelyPathConnectedSpace (TopologyByExample.OpenExtension (ℝ ⊕ ℝ)) :=
+    TopologyByExample.injectivelyPathConnectedSpace_openExtension_realSum
 -- punctured-real-power
 noncomputable example : TopologicalSpace TopologyByExample.AntipodalSequences.Punctured := inferInstance
 -- punctured-real-power: contractible = true
@@ -2372,8 +2372,8 @@ example : ¬(TopologyByExample.HasCountableDispersionSet TopologyByExample.RealP
 example : ¬(∃ o : LinearOrder TopologyByExample.RealProjectivePlane, @OrderTopology TopologyByExample.RealProjectivePlane _ o.toPreorder) :=
     TopologyByExample.CompactHausdorff.realProjectivePlane_not_linearlyOrderable
 -- real-projective-plane: locally-arc-connected = true
-example : TopologyByExample.LocallyArcConnectedSpace TopologyByExample.RealProjectivePlane :=
-    TopologyByExample.RealProjectivePlane.locallyArcConnectedSpace
+example : TopologyByExample.LocallyInjectivelyPathConnectedSpace TopologyByExample.RealProjectivePlane :=
+    TopologyByExample.RealProjectivePlane.locallyInjectivelyPathConnectedSpace
 -- real-projective-plane: locally-n-euclidean = true
 example : TopologyByExample.LocalModels.Fixed false TopologyByExample.RealProjectivePlane :=
     TopologyByExample.LocalModels.projective
