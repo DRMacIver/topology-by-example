@@ -192,6 +192,7 @@ public import TopologyByExample.Theorems.FullNormality
 public import TopologyByExample.Theorems.GDeltaProperties
 public import TopologyByExample.Theorems.GridProperties
 public import TopologyByExample.Theorems.HewittRealcompactification
+public import TopologyByExample.Theorems.HofmannLawsonCovering
 public import TopologyByExample.Theorems.HomeomorphismGroupBoost
 public import TopologyByExample.Theorems.HomeomorphismGroupExamples2
 public import TopologyByExample.Theorems.HomeomorphismGroupProperties
@@ -1372,6 +1373,9 @@ example : SecondCountableTopology TopologyByExample.HofmannLawsonSpace :=
 -- hofmann-lawson-space: semiregular = false
 example : ¬(TopologyByExample.SemiregularSpace TopologyByExample.HofmannLawsonSpace) :=
     TopologyByExample.hofmannLawsonSpace_not_semiregularSpace
+-- hofmann-lawson-space: sigma-compact = false
+example : ¬(SigmaCompactSpace TopologyByExample.HofmannLawsonSpace) :=
+    TopologyByExample.SatV1.hofmannLawson_not_sigmaCompactSpace
 -- hofmann-lawson-space: strongly-connected = false
 example : ¬(TopologyByExample.StronglyConnectedSpace TopologyByExample.HofmannLawsonSpace) :=
     TopologyByExample.hofmannLawsonSpace_not_stronglyConnectedSpace

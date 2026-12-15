@@ -12,3 +12,4 @@ notes: >-
   the question to TBE-OP-5004, equivalent to the splitting number differing from ℵ₁. The
   forcing certificates give opposite truth values for the cardinal sentence in countable
   transitive models of ZFC. Lean proves the topological equivalence in the ambient universe.
+points: 60

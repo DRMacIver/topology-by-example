@@ -10,3 +10,4 @@ notes: >-
   Use the arc lemma arcConnected_not_hasNontrivialConvergentSequence_subsingleton. Without an
   injective convergent sequence, every arc-connected open neighbourhood is a singleton. Local
   arc connectedness therefore forces discreteness.
+points: 20

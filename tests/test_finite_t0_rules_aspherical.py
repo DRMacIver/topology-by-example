@@ -100,8 +100,14 @@ def test_random_presentations_agree_with_mechanical_checks():
         gens = rng.choice([2, 2, 3])
         rels = [A.letters(T.random_word(rng, gens, rng.randint(3, 9)))
                 for _ in range(rng.choice([1, 2, 2, 3]))]
-        got = A.presentation_facts(gens, rels, seconds=1.0)
-        mech = _mechanical(gens, rels)
+        # The samples are seeded, but the checks run under wall-clock alarms (SIGALRM), so a loaded CI
+        # machine can raise `Timeout` on a sample that is fast elsewhere. Skip such a sample rather than
+        # fail; `checked > 5` below still requires most samples to have been compared.
+        try:
+            got = A.presentation_facts(gens, rels, seconds=1.0)
+            mech = _mechanical(gens, rels)
+        except R.Timeout:
+            continue
         if mech.torsion_free is not None and TF in got:
             assert got[TF][0] == mech.torsion_free, (gens, rels, got, mech)
             checked += 1

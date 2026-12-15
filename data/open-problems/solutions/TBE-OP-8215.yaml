@@ -12,3 +12,4 @@ notes: >-
   of its complement accumulates inside it. Intersecting one open set per
   witness point rules this out. Each point thus has a least open
   neighbourhood.
+points: 10

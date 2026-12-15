@@ -1031,19 +1031,8 @@ private theorem factUJNPCPBCRKO5 : ∃ o : LinearOrder ((OnePoint (ℕ)) ⊕ (�
     exact h683
 private theorem fact5YUDBDNX7RN6 : ¬(PreconnectedSpace (OnePoint (ℕ))) :=
   propLogicT6Q6UI2ZKA6R _ _ _ Shared01.factARFJEBTB6GZC Shared01.factPN2FTHQXD7NN (fun _ _ ↦ «conditional_rule.connected-totally-disconnected-implies-discrete» (X := (OnePoint (ℕ))))
-set_option maxHeartbeats 0 in
--- The generated table or proof scales with the selected finite theory and witness inventory.
-private theorem factCUSIPY3ZYUYN : ¬(TopologyByExample.PathPreconnectedSpace (OnePoint (ℕ))) := by
-  have h688 : (∃ o : LinearOrder (OnePoint (ℕ)), @OrderTopology (OnePoint (ℕ)) _ o.toPreorder) → (TopologyByExample.PathPreconnectedSpace (OnePoint (ℕ))) → (LocallyPathConnectedSpace (OnePoint (ℕ))) := by
-    clear * -
-    let X : Type _ := OnePoint (ℕ)
-    intro h1 h2
-    let : TopologyByExample.PathPreconnectedSpace (OnePoint (ℕ)) := h2
-    first
-    | exact («conditional_rule.linearly-orderable-path-connected-implies-locally-path-connected» (X := X) (h1 := h1) : LocallyPathConnectedSpace (OnePoint (ℕ)))
-    | exact («conditional_rule.linearly-orderable-path-connected-implies-locally-path-connected» (X := X) (h1 := ⟨inferInstance, h1.choose_spec⟩) : LocallyPathConnectedSpace (OnePoint (ℕ)))
-  have h687 : ¬(TopologyByExample.PathPreconnectedSpace (OnePoint (ℕ))) := propLogic35ABAMOZBBM3 (∃ o : LinearOrder (OnePoint (ℕ)), @OrderTopology (OnePoint (ℕ)) _ o.toPreorder) (LocallyPathConnectedSpace (OnePoint (ℕ))) (TopologyByExample.PathPreconnectedSpace (OnePoint (ℕ))) Shared01.factLOMBIWWD4ENB Shared01.factH3W3ASCRXCF4 h688
-  exact h687
+private theorem factCUSIPY3ZYUYN : ¬(TopologyByExample.PathPreconnectedSpace (OnePoint (ℕ))) :=
+  propLogicBTI3WTX5LYSO _ _ Shared01.fact2NOGPH557VSM (fun _ ↦ «conditional_rule.path-connected-implies-open-path-components» (X := (OnePoint (ℕ))))
 private theorem factG75YWITOGRFG : ¬(Subsingleton (OnePoint (ℕ))) :=
   propLogicBTI3WTX5LYSO _ _ Shared01.factPN2FTHQXD7NN (fun _ ↦ «conditional_rule.subsingleton-implies-discrete» (X := (OnePoint (ℕ))))
 private theorem factN2IAFPAEFA6X : ¬(TopologyByExample.BiconnectedSpace (OnePoint (ℕ))) :=

@@ -12,3 +12,4 @@ notes: >-
   topology, preserving the fixed point property. All countable sets are closed
   and discrete, so compact sets are finite. The old continuous real functions
   still separate points.
+points: 10

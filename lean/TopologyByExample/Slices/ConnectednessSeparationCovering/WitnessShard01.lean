@@ -76,6 +76,7 @@ import TopologyByExample.Theorems.CompactAbelian.ProductChars
 import TopologyByExample.Theorems.CompactHausdorffProperties
 import TopologyByExample.Theorems.CompactPathlessCone
 import TopologyByExample.Theorems.CompactnessVariants
+import TopologyByExample.Theorems.CompleteProperties
 import TopologyByExample.Theorems.CompletelyNormalCoherent
 import TopologyByExample.Theorems.ConeIntegers
 public import TopologyByExample.Theorems.Connectedness
@@ -3219,7 +3220,7 @@ private theorem factEOU5NZJMOZ36 : ¬(ParacompactSpace (spINSWYGGQI4KD)) :=
 private theorem factHU3VQFNZMDUD : ¬(TopologyByExample.BiconnectedSpace (spZKWQTG4HIWLA)) :=
   propLogicPO62FX7M2V75 _ _ _ Shared00.factPTHT4XKOZXLL Shared00.factEEGDZPO5N73Y (fun _ _ ↦ «conditional_rule.biconnected-path-connected-implies-strongly-connected» (X := (spZKWQTG4HIWLA)))
 private theorem fact5UNGZO5XWBKK : ¬(TopologyByExample.HasDispersionPoint (spZKWQTG4HIWLA)) :=
-  propLogicBTI3WTX5LYSO _ _ factHU3VQFNZMDUD (fun _ ↦ «conditional_rule.dispersion-point-implies-biconnected» (X := (spZKWQTG4HIWLA)))
+  propLogicPO62FX7M2V75 _ _ _ Shared00.factRMOLGOJSZPMB Shared00.factEEGDZPO5N73Y (fun _ _ ↦ «conditional_rule.dispersion-point-locally-connected-implies-strongly-connected» (X := (spZKWQTG4HIWLA)))
 private theorem factLLF2D44KSVBI : T0Space (spISVOKF7ECDGK) :=
   propLogicO7CHVQ2DCDCU _ _ _ _ _ Shared00.factRMZMNFQC4PUY Shared00.fact66KA75VVHT43 Shared00.factWSXGKIIIY36V Shared00.fact3HY44FXNJB6P («conditional_rule.wedge-t0» (X := (TopologyByExample.HalfDisc)) (Y := (TopologyByExample.OverlappingInterval)))
 private theorem factJVL2GNGOOP26 : ¬(T1Space (spISVOKF7ECDGK)) :=
@@ -3892,12 +3893,12 @@ private theorem factKWSUNXQNBJZM : ¬(CompactSpace (spVEG6M7AQFKKU)) :=
 private theorem factP55ZEMTLI42N : ¬(TopologyByExample.SemiregularSpace TopologyByExample.RefinedErdosInfinity) := TopologyByExample.RefinedErdosInfinity.not_semiregularSpace
 private theorem factJ5UNSXH3SS3P : ¬(RegularSpace TopologyByExample.RefinedErdosInfinity) :=
   propLogicHSOW4744KAQM _ _ factP55ZEMTLI42N (fun _ ↦ «conditional_rule.regular-implies-semiregular» (X := (TopologyByExample.RefinedErdosInfinity)))
-private theorem factYBTFYJLKHXWK : ¬(TopologyByExample.PseudonormalSpace TopologyByExample.RefinedErdosInfinity) :=
-  propLogicNDFIW4KYMVYV _ _ _ factARDBOFZJVVBZ factJ5UNSXH3SS3P (fun _ _ ↦ «conditional_rule.t1-pseudonormal-implies-regular» (X := (TopologyByExample.RefinedErdosInfinity)))
-private theorem factFWBZX2L7YI7I : ¬(NormalSpace TopologyByExample.RefinedErdosInfinity) :=
-  propLogicHSOW4744KAQM _ _ factYBTFYJLKHXWK (fun _ ↦ «conditional_rule.normal-implies-pseudonormal» (X := (TopologyByExample.RefinedErdosInfinity)))
+private theorem fact2WGF6K7HRZMY : ¬(CompletelyRegularSpace TopologyByExample.RefinedErdosInfinity) :=
+  propLogicHSOW4744KAQM _ _ factJ5UNSXH3SS3P (fun _ ↦ «conditional_rule.completely-regular-implies-regular» (X := (TopologyByExample.RefinedErdosInfinity)))
+private theorem factFYSCRVFBHPU2 : ¬(TopologyByExample.DieudonneCompleteSpace TopologyByExample.RefinedErdosInfinity) :=
+  propLogicBTI3WTX5LYSO _ _ fact2WGF6K7HRZMY (fun _ ↦ «conditional_rule.dieudonne-complete-implies-completely-regular» (X := (TopologyByExample.RefinedErdosInfinity)))
 private theorem factLFU3GSQCT2DX : ¬(ParacompactSpace TopologyByExample.RefinedErdosInfinity) :=
-  propLogic4UB2S7LKD7V7 _ _ _ factX2AW745RG2Y5 factFWBZX2L7YI7I (fun _ _ ↦ «conditional_rule.paracompact-t2-implies-normal» (X := (TopologyByExample.RefinedErdosInfinity)))
+  propLogic4UB2S7LKD7V7 _ _ _ factX2AW745RG2Y5 factFYSCRVFBHPU2 (fun _ _ ↦ «conditional_rule.paracompact-t2-implies-dieudonne-complete» (X := (TopologyByExample.RefinedErdosInfinity)))
 private theorem factZWUNFIVJF4FT : ¬(ParacompactSpace (spVEG6M7AQFKKU)) :=
   propLogicSKHQXGJ5MYBB _ _ _ _ _ Shared00.factTCWSNJLJGEI4 factNPVFBYISO3NJ factLFU3GSQCT2DX («conditional_rule.wedge-paracompact» (X := (OnePoint ℚ)) (Y := (TopologyByExample.RefinedErdosInfinity)))
 private theorem factXBHDYYSDZPH2 : T0Space (spSU76RXLJPWWI) :=
@@ -5279,19 +5280,19 @@ private theorem factHRQMF6E7RYZE : T1Space TopologyByExample.BridgeProfiles.Poin
 private theorem factETT5NWSW7CKR : T0Space TopologyByExample.BridgeProfiles.Point :=
   propLogicOVQ5B3QYRHE2 _ _ factHRQMF6E7RYZE (fun _ ↦ «conditional_rule.t1-implies-t0» (X := (TopologyByExample.BridgeProfiles.Point)))
 private theorem factF6UUZACWQ7YW : ParacompactSpace TopologyByExample.BridgeProfiles.Point := TopologyByExample.BridgeProfiles.Point.paracompactSpace
-private theorem factR5NJA2QICKIT : NormalSpace TopologyByExample.BridgeProfiles.Point :=
-  propLogicNA4FZDH3CX7X _ _ _ factF6UUZACWQ7YW fact4UFGDRYN2V7V (fun _ _ ↦ «conditional_rule.paracompact-t2-implies-normal» (X := (TopologyByExample.BridgeProfiles.Point)))
-private theorem factSKBM2OGYTEPL : PerfectlyNormalSpace TopologyByExample.BridgeProfiles.Point := TopologyByExample.BridgeProfiles.Point.perfectlyNormalSpace
-private theorem factZSVWPMC5ALSN : R0Space TopologyByExample.BridgeProfiles.Point :=
-  propLogic2ONNXVYZFURY _ _ factSKBM2OGYTEPL (fun _ ↦ «conditional_rule.perfectly-normal-implies-r0» (X := (TopologyByExample.BridgeProfiles.Point)))
+private theorem factYLSBENZYLWNL : TopologyByExample.DieudonneCompleteSpace TopologyByExample.BridgeProfiles.Point :=
+  propLogicNA4FZDH3CX7X _ _ _ factF6UUZACWQ7YW fact4UFGDRYN2V7V (fun _ _ ↦ «conditional_rule.paracompact-t2-implies-dieudonne-complete» (X := (TopologyByExample.BridgeProfiles.Point)))
 private theorem factILPQ3OT75WSE : CompletelyRegularSpace TopologyByExample.BridgeProfiles.Point :=
-  propLogicNA4FZDH3CX7X _ _ _ factR5NJA2QICKIT factZSVWPMC5ALSN (fun _ _ ↦ «conditional_rule.normal-r0-implies-completely-regular» (X := (TopologyByExample.BridgeProfiles.Point)))
+  propLogicOVQ5B3QYRHE2 _ _ factYLSBENZYLWNL (fun _ ↦ «conditional_rule.dieudonne-complete-implies-completely-regular» (X := (TopologyByExample.BridgeProfiles.Point)))
 private theorem fact4RGAKQ36UN4E : TopologyByExample.FunctionallyHausdorffSpace TopologyByExample.BridgeProfiles.Point :=
   propLogicB6XQEAJICZUX _ _ _ factILPQ3OT75WSE factETT5NWSW7CKR (fun _ _ ↦ «conditional_rule.completely-regular-t0-implies-functionally-hausdorff» (X := (TopologyByExample.BridgeProfiles.Point)))
 private theorem factNLS6A2YU2MIU : T25Space TopologyByExample.BridgeProfiles.Point :=
   propLogic2ONNXVYZFURY _ _ fact4RGAKQ36UN4E (fun _ ↦ «conditional_rule.functionally-hausdorff-implies-urysohn» (X := (TopologyByExample.BridgeProfiles.Point)))
 private theorem factJSSHP3IZZN74 : RegularSpace TopologyByExample.BridgeProfiles.Point :=
   propLogic2ONNXVYZFURY _ _ factILPQ3OT75WSE (fun _ ↦ «conditional_rule.completely-regular-implies-regular» (X := (TopologyByExample.BridgeProfiles.Point)))
+private theorem factR5NJA2QICKIT : NormalSpace TopologyByExample.BridgeProfiles.Point :=
+  propLogicNA4FZDH3CX7X _ _ _ factF6UUZACWQ7YW fact4UFGDRYN2V7V (fun _ _ ↦ «conditional_rule.paracompact-t2-implies-normal» (X := (TopologyByExample.BridgeProfiles.Point)))
+private theorem factSKBM2OGYTEPL : PerfectlyNormalSpace TopologyByExample.BridgeProfiles.Point := TopologyByExample.BridgeProfiles.Point.perfectlyNormalSpace
 private theorem factJ5C75LBGDYBZ : CompletelyNormalSpace TopologyByExample.BridgeProfiles.Point :=
   propLogicOVQ5B3QYRHE2 _ _ factSKBM2OGYTEPL (fun _ ↦ «conditional_rule.perfectly-normal-implies-completely-normal» (X := (TopologyByExample.BridgeProfiles.Point)))
 private theorem factS2MQJYXNNKZY : TopologyByExample.BiconnectedSpace TopologyByExample.BridgeProfiles.Point := TopologyByExample.BridgeProfiles.Point.biconnectedSpace

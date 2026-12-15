@@ -1991,8 +1991,10 @@ private theorem factSLUTEKULACBY : ¬(TopologyByExample.FiniteDimensionalSpace (
   propLogicYVBQRYXDBRBZ _ _ _ Shared01.fact6SSVONLYLHAJ («conditional_rule.product-finite-dimensional-reflects» (X := (ℕ → ℕ)) (Y := (TopologyByExample.CountableErdosStar.Space)))
 private theorem factMVNP3LXMYCRJ : TopologyByExample.CountableDimensionalSpace (spDGTJXK5NLB7I) :=
   propLogicZ5QG5UVBVFQI _ _ _ Shared01.factIVZVLOMIR6MT Shared01.factBKFH3FUBJNF5 (fun _ _ ↦ «conditional_rule.product-countable-dimensional-preserves» (X := (ℕ → ℕ)) (Y := (TopologyByExample.CountableErdosStar.Space)))
+private theorem factQ4W7S2NVTA36 : TopologicalSpace.MetrizableSpace (ℕ → ℕ) :=
+  propLogic4PMWLDHUWOJX _ _ Shared01.fact3PQJRGBLGRZY («conditional_rule.countable-power-metrizable» (X := (ℕ)))
 private theorem fact3FPBW7WIDVV4 : TopologicalSpace.MetrizableSpace (spDGTJXK5NLB7I) :=
-  propLogicZ5QG5UVBVFQI _ _ _ Shared01.factQ4W7S2NVTA36 Shared01.fact6ZWK5OJLEPOJ (fun _ _ ↦ «conditional_rule.product-metrizable.forward» (X := (ℕ → ℕ)) (Y := (TopologyByExample.CountableErdosStar.Space)))
+  propLogicZ5QG5UVBVFQI _ _ _ factQ4W7S2NVTA36 Shared01.fact6ZWK5OJLEPOJ (fun _ _ ↦ «conditional_rule.product-metrizable.forward» (X := (ℕ → ℕ)) (Y := (TopologyByExample.CountableErdosStar.Space)))
 private theorem factLFZWTSZJTHS2 : PerfectlyNormalSpace (spDGTJXK5NLB7I) :=
   propLogic2ONNXVYZFURY _ _ fact3FPBW7WIDVV4 (fun _ ↦ «conditional_rule.metrizable-implies-perfectly-normal» (X := (spDGTJXK5NLB7I)))
 private theorem factGSLENQDF6Q62 : CompletelyNormalSpace (spDGTJXK5NLB7I) :=

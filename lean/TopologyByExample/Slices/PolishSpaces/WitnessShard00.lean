@@ -817,7 +817,6 @@ private theorem factSVQ6UXFQDCNO : ¬(TopologyByExample.HasDispersionPoint (ℝ 
 private theorem fact4EAQ3YEHXGFI : ContractibleSpace (ℝ × ℝ) := TopologyByExample.PolishSpaces.plane_contractible
 private theorem factWLJVUGWI76YG : ¬(TopologyByExample.FixedPointProperty (ℝ × ℝ)) :=
   propLogic2A4QOZ2YRGUV _ _ Shared00.factPSYBIFCRYUXC («conditional_rule.product-not-fixed-point-property-clauses» (X := (ℝ)) (Y := (ℝ)))
-private theorem factMAYJYFKKJRNL : ¬(TopologyByExample.LocallyOrderableSpace (ℝ × ℝ)) := TopologyByExample.LocalOrder.plane
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
 private theorem fact4TFD7IWHVKN3 : ¬(∃ o : LinearOrder (ℝ × ℝ), @OrderTopology (ℝ × ℝ) _ o.toPreorder) := by
@@ -828,7 +827,7 @@ private theorem fact4TFD7IWHVKN3 : ¬(∃ o : LinearOrder (ℝ × ℝ), @OrderTo
     first
     | exact («conditional_rule.linearly-orderable-implies-locally-orderable» (X := X) (h1 := h1) : TopologyByExample.LocallyOrderableSpace (ℝ × ℝ))
     | exact («conditional_rule.linearly-orderable-implies-locally-orderable» (X := X) (h1 := ⟨inferInstance, h1.choose_spec⟩) : TopologyByExample.LocallyOrderableSpace (ℝ × ℝ))
-  have h547 : ¬(∃ o : LinearOrder (ℝ × ℝ), @OrderTopology (ℝ × ℝ) _ o.toPreorder) := propLogicHSOW4744KAQM (∃ o : LinearOrder (ℝ × ℝ), @OrderTopology (ℝ × ℝ) _ o.toPreorder) (TopologyByExample.LocallyOrderableSpace (ℝ × ℝ)) factMAYJYFKKJRNL h548
+  have h547 : ¬(∃ o : LinearOrder (ℝ × ℝ), @OrderTopology (ℝ × ℝ) _ o.toPreorder) := propLogicHSOW4744KAQM (∃ o : LinearOrder (ℝ × ℝ), @OrderTopology (ℝ × ℝ) _ o.toPreorder) (TopologyByExample.LocallyOrderableSpace (ℝ × ℝ)) Shared00.factMAYJYFKKJRNL h548
   exact h547
 private theorem factB2HEVGTL7V36 : ¬(PreconnectedSpace (sp4FXK5TN2MUHZ)) :=
   have _h550 : Nonempty TopologyByExample.CombSpace := conditionTK2L2AVUCAAR

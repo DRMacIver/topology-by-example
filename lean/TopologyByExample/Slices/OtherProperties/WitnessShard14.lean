@@ -2375,7 +2375,7 @@ private theorem factTGMJBD2PAOWR : ¬(TotallySeparatedSpace (TopologyByExample.U
 private theorem factB2UGM5CGJ5ZH : ¬(TotallySeparatedSpace (spCZROB3ICU3N5)) :=
   propLogic6LDRQV7FJAA5 _ _ _ factTGMJBD2PAOWR («conditional_rule.sum-totally-separated» (X := (TopologyByExample.UltrafilterTopology (Filter.hyperfilter ℕ))) (Y := (TopologyByExample.LeftRay)))
 private theorem factYY7CH3SAKMRL : ¬(ZeroDimensionalSpace (TopologyByExample.UltrafilterTopology (Filter.hyperfilter ℕ))) :=
-  propLogicCEAWPNL42FWE _ _ _ Shared01.factJ3IVHGS4NDIX factTGMJBD2PAOWR (fun _ _ ↦ «conditional_rule.zero-dimensional-t0-implies-totally-separated» (X := (TopologyByExample.UltrafilterTopology (Filter.hyperfilter ℕ))))
+  propLogic5KWLIOTEXS7A _ _ _ _ Shared01.fact2ITMFWQEXL3M Shared01.factOPRFTC53SAJK Shared01.factRBSZQML6OLQC (fun _ _ _ ↦ «conditional_rule.locally-connected-zero-dimensional-separable-implies-second-countable» (X := (TopologyByExample.UltrafilterTopology (Filter.hyperfilter ℕ))))
 private theorem factGW5DDHEPVSM5 : ¬(ZeroDimensionalSpace (spCZROB3ICU3N5)) :=
   propLogic6LDRQV7FJAA5 _ _ _ factYY7CH3SAKMRL («conditional_rule.sum-zero-dimensional» (X := (TopologyByExample.UltrafilterTopology (Filter.hyperfilter ℕ))) (Y := (TopologyByExample.LeftRay)))
 private theorem factF4WRRV7OCSI7 : ¬(FirstCountableTopology (spCZROB3ICU3N5)) :=

@@ -14,3 +14,4 @@ notes: >-
   coordinate with a far one fixes the bounded part of a given compact set and
   moves points near infinity only slightly; their composite moves a fixed point
   a definite distance.
+points: 20

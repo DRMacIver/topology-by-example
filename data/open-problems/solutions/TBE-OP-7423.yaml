@@ -11,3 +11,4 @@ notes: >-
   Countable dense sets are countably infinite, so a bijection between them
   extends to a permutation, hence a homeomorphism. Every subset is compact,
   but the complement of a singleton is not closed.
+points: 30

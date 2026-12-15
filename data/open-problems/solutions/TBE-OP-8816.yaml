@@ -12,3 +12,4 @@ notes: >-
   marker sets determine the original points. Each sheet embeds βℕ. The tree is
   open and dense. Vertices of depth at least n form dense open sets with empty
   intersection as n varies.
+points: 10

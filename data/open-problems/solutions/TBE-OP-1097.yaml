@@ -10,3 +10,4 @@ notes: >-
   The embedding criterion would make the first function space σ-compact. Evaluation at the constant
   sequences maps it continuously onto a countable product of real lines, which is not σ-compact.
   Claude Opus 5.5 reviewed the Lean proof.
+points: 60

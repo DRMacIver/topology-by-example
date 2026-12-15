@@ -28,6 +28,7 @@ uv run tools/gen_content_check.py [--check]            # regenerate (verify) the
 uv run tools/gen_mathlib_crosswalk_check.py [--check]  # regenerate (verify) the Lean check of the Mathlib crosswalk
 uv run python -m topology_by_example.enumerate --preset S1 -o work/enumerate/S1.txt   # exploratory
 uv run python -m topology_by_example.frontier --max-size 6 -o work/frontier/frontier-size6.txt   # minimal unresolved combinations
+uv run python -m topology_by_example.sampling sample -n 20 --seed 1   # random rows: minimal unwitnessed combinations (also query, briefs, ingest, prune, progress)
 uv run python -m topology_by_example.remaining --pibase S000063 [--book N] [--assume p,~q] [--format json]   # what remains for a space
 uv run python -m topology_by_example.remaining <space-id>      # the same for a space in content/ or staged
 uv run python -m topology_by_example.remaining --all           # progress report over every space and source space

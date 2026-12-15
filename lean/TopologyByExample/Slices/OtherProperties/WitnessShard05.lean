@@ -12230,8 +12230,10 @@ private theorem factFZQBZ7MGNHMU : SigmaCompactSpace TopologyByExample.Spaces.To
   propLogicQKUOGBVUO4YN _ _ _ _ factAMHDTHLGZ3A2 factSSLOCOY6EDM2 factLX6WTDOI4IIA (fun _ _ _ ↦ «conditional_rule.connected-locally-compact-metrizable-implies-sigma-compact» (X := (TopologyByExample.Spaces.TopologistsSineCurveChain.Space)))
 private theorem factHBO7LSEGBNVT : SigmaCompactSpace (spJTH6GPILO5BO) :=
   propLogicO7CHVQ2DCDCU _ _ _ _ _ Shared00.factT2L26K2ARC3S fact357PC27AW3FD Shared00.factU5OV2JQGANWA factFZQBZ7MGNHMU («conditional_rule.wedge-sigma-compact» (X := (TopologyByExample.OpenExtension (WithTopology Bool ⊤))) (Y := (TopologyByExample.Spaces.TopologistsSineCurveChain.Space)))
+private theorem factS726CYSS47UY : TopologyByExample.DieudonneCompleteSpace TopologyByExample.Spaces.TopologistsSineCurveChain.Space :=
+  propLogic2ONNXVYZFURY _ _ factWCCXYZV5LHVG (fun _ ↦ «conditional_rule.completely-metrizable-implies-dieudonne-complete» (X := (TopologyByExample.Spaces.TopologistsSineCurveChain.Space)))
 private theorem factEJPPR32VJ5W7 : ¬(CountablyCompactSpace TopologyByExample.Spaces.TopologistsSineCurveChain.Space) :=
-  propLogic7P4VMALEVM6E _ _ _ factOP7366AH54WM factVD4Y2RZN7LXE (fun _ _ ↦ «conditional_rule.paracompact-countably-compact-implies-compact» (X := (TopologyByExample.Spaces.TopologistsSineCurveChain.Space)))
+  propLogic4UB2S7LKD7V7 _ _ _ factS726CYSS47UY factVD4Y2RZN7LXE (fun _ _ ↦ «conditional_rule.countably-compact-dieudonne-complete-implies-compact» (X := (TopologyByExample.Spaces.TopologistsSineCurveChain.Space)))
 private theorem factUVZOZ3IPVTR2 : ¬(CountablyCompactSpace (spJTH6GPILO5BO)) :=
   propLogicNQLZIYIIQOQL _ _ _ _ _ Shared00.factT2L26K2ARC3S fact357PC27AW3FD factEJPPR32VJ5W7 («conditional_rule.wedge-countably-compact» (X := (TopologyByExample.OpenExtension (WithTopology Bool ⊤))) (Y := (TopologyByExample.Spaces.TopologistsSineCurveChain.Space)))
 private theorem fact6IBLH7ESE4IE : ¬(SeqCompactSpace TopologyByExample.Spaces.TopologistsSineCurveChain.Space) :=
@@ -12362,8 +12364,6 @@ private theorem factHLYFPIXTHD24 : T25Space (sp7D3AWNSN5T6H) :=
   propLogicNA4FZDH3CX7X _ _ _ Shared00.factK4STTPTRI64W factD6MQUA3HGK3J (fun _ _ ↦ «conditional_rule.product-urysohn.forward» (X := (TopologyByExample.ContinuumCube)) (Y := (TopologyByExample.Spaces.TopologistsSineCurveChain.Space)))
 private theorem factNGRRUS5N3SEJ : RegularSpace (sp7D3AWNSN5T6H) :=
   propLogicNA4FZDH3CX7X _ _ _ Shared00.factXBZTE6HEIZB2 factGWFNTLZMDTA5 (fun _ _ ↦ «conditional_rule.product-regular.forward» (X := (TopologyByExample.ContinuumCube)) (Y := (TopologyByExample.Spaces.TopologistsSineCurveChain.Space)))
-private theorem factS726CYSS47UY : TopologyByExample.DieudonneCompleteSpace TopologyByExample.Spaces.TopologistsSineCurveChain.Space :=
-  propLogic2ONNXVYZFURY _ _ factWCCXYZV5LHVG (fun _ ↦ «conditional_rule.completely-metrizable-implies-dieudonne-complete» (X := (TopologyByExample.Spaces.TopologistsSineCurveChain.Space)))
 private theorem factYXVB5QB7FYYD : CompletelyRegularSpace TopologyByExample.Spaces.TopologistsSineCurveChain.Space :=
   propLogicOVQ5B3QYRHE2 _ _ factS726CYSS47UY (fun _ ↦ «conditional_rule.dieudonne-complete-implies-completely-regular» (X := (TopologyByExample.Spaces.TopologistsSineCurveChain.Space)))
 private theorem factKSSSHUO6LZ37 : CompletelyRegularSpace (sp7D3AWNSN5T6H) :=

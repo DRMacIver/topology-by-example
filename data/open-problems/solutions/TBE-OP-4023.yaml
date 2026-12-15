@@ -12,3 +12,4 @@ notes: >-
   sets and adjoin the frontier of a separating neighborhood to a third.
   Splitting along this frontier lifts each disjoint open expansion and
   preserves its union. The set of nonempty families is unchanged.
+points: 60
