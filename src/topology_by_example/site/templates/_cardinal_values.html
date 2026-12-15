@@ -51,4 +51,19 @@
     {{ cf.proof(ct.namespace ~ "Unfloored.tightness_eq_one", "t") }} = 1{% if member %} for this example{% endif %}.
     {% endif %}</p>
   {% endif %}
+  {% if site.catalogue %}
+  {% for pid, message in ct.questions.get(rid, ()) %}
+    {% if pid in site.catalogue.by_id %}
+    <p class="cardinal-question">
+      {% if rid == "stone-cech-remainder" %}
+      For regular 𝔠, {{ cf.proof(ct.namespace ~ "Standard.remainder_piCharacter_of_regular", "πχ = 𝔠") }}.
+      {% elif rid == "countable-power-real-cofinite-fan" %}
+      Its tightness {{ cf.proof(ct.namespace ~ "Standard.FanProduct.tightness_power_eq",
+          "equals that of the countable power of the sequential fan with 𝔠 spokes") }}.
+      {% endif %}
+      <a href="{{ root }}{{ site.catalogue.by_id[pid].page_path }}">{{ message }}</a>
+    </p>
+    {% endif %}
+  {% endfor %}
+  {% endif %}
 </section>

@@ -49,6 +49,21 @@ and {{ cf.proof(t.namespace ~ "Standard.dominatingOne", "𝔡(ω₁)") }}</dt>
 <dd>The least size of an eventually dominating family of functions from ω to ω,
 or from ω₁ to ω₁, respectively. Every function must be bounded above by
 one family member outside a bounded initial segment.</dd>
+<dt>{{ cf.proof(t.namespace ~ "Standard.boundingStar", "𝔟*") }}</dt>
+<dd>The least λ such that every unbounded family of functions ℕ → ℕ contains
+an unbounded subfamily of size at most λ. Boundedness here means having
+one eventual upper bound. We have ℵ₁ ≤ 𝔟* ≤ 𝔡.</dd>
+<dt>{{ cf.proof(t.namespace ~ "Standard.densityZeroCof", "cof(𝒵₀)") }}</dt>
+<dd>The least size of a family of subsets of ℕ of asymptotic density zero
+such that each set of density zero is contained in a member of the family.
+A set has density zero if its proportion among the first n integers
+tends to zero. We have 𝔡 ≤ cof(𝒵₀) ≤ 𝔠.</dd>
+<dt>{{ cf.proof(t.namespace ~ "Standard.ordinalFanCof", "cof(P)") }}</dt>
+<dd>In the {{ site.link("space", "ordinal-fan", root) }} let J be the columns with
+a tip collapsed to the image of K (zero and the odd countable ordinals). On J take the functions g with values in ℕ
+such that, below every countable ordinal μ, g is at most the coherent
+function e<sub>μ</sub> of Vaughan’s space with finitely many exceptions. Order them pointwise.
+The least size of a cofinal family lies between ℵ₁ and 2^ℵ₁.</dd>
 <dt>{{ cf.proof(t.namespace ~ "Standard.dominatingReal", "cof(ℕ^𝔠, ≤)") }}</dt>
 <dd>The least size of a family of functions from ℝ to ℕ dominating all such
 functions at every coordinate. This cardinal is strictly larger than 𝔠 and at most 2^𝔠.</dd>

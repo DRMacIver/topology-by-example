@@ -307,7 +307,8 @@ def test_mine_and_admit_roundtrip(tmp_path, toy_content):
                 "difficulty": "D2",
                 "difficulty_reason": "A concrete construction is available.",
                 "literature_search": "Test search.",
-                "logical_type": "Type A (ZFC)",
+                "model_question": "consistent",
+                "logical_type": "Type C (Consistency)",
                 "domain": "general-ordered-topology",
                 "provenance": "frontier-mined",
                 "title": "Test hard frontier conjecture",
@@ -324,6 +325,11 @@ def test_mine_and_admit_roundtrip(tmp_path, toy_content):
             },
         ]
     }
+    invalid = dict(decisions["decisions"][1], model_question="both")
+    with pytest.raises(ValueError, match="model_question"):
+        admit_triaged_batch([invalid], catalogue_path=cat_path, frontier_lean_path=lean_path,
+                            lean_dir=tmp_path, dry_run=True)
+
     dry = admit_triaged_batch(
         decisions,
         catalogue_path=cat_path,
@@ -356,6 +362,7 @@ def test_mine_and_admit_roundtrip(tmp_path, toy_content):
 
     loaded = load_open_problems_catalogue(cat_path, sol_dir)
     assert loaded.by_id["TBE-OP-0011"].lean_module == ADMISSIONS_MODULE
+    assert loaded.by_id["TBE-OP-0011"].model_question == "consistent"
     assert loaded.by_id["TBE-OP-0011"].literature_search == "Test search."
     assert loaded.total == 2
     assert "TBE-OP-0011" in loaded.by_id

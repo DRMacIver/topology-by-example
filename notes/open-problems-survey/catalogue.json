@@ -3,29 +3,29 @@
   "generated": "2026-12-15",
   "project": "Topology by Example",
   "description": "Ranked catalogue of topology problems with Lean statements and provenance for literature questions and project-generated problems.",
-  "total_problems": 11142,
+  "total_problems": 11149,
   "total_modules": 61,
   "total_new_definitions": 195,
   "summary": {
     "by_tier": {
       "S": 96,
-      "A": 938,
-      "B": 5453,
+      "A": 941,
+      "B": 5457,
       "C": 4655
     },
     "by_logical_type": {
-      "Type C (Consistency)": 889,
-      "Type A (ZFC)": 10141,
+      "Type C (Consistency)": 893,
+      "Type A (ZFC)": 10144,
       "Type B (Conditional)": 112
     },
     "by_provenance": {
       "literature": 4807,
       "literature-and-frontier": 81,
       "frontier-mined": 6252,
-      "classification": 2
+      "classification": 9
     },
     "by_wave": {
-      "Core": 6968,
+      "Core": 6975,
       "Wave 4 (Recent Progress/EGT/HSTT)": 631,
       "Wave 1 (OPIT I & II)": 1158,
       "Wave 3 (Monographs)": 1018,
@@ -54,7 +54,7 @@
       },
       "cardinal-invariants-partitions": {
         "label": "Cardinal Invariants, Scattered Spaces & Partitions",
-        "count": 148
+        "count": 155
       },
       "selection-principles-reals": {
         "label": "Selection Principles & Special Sets of Reals",
@@ -377,7 +377,7 @@
       "Admissions": {
         "wave": "Core",
         "lean_module": "TopologyByExample.OpenProblems.FrontierMined.Admissions",
-        "count": 2
+        "count": 9
       }
     }
   },
@@ -318579,7 +318579,7 @@
       "lean_name": "TopologyByExample.OpenProblems.FrontierMined.FirstCountableSmallCellularityAndDegree",
       "lean_module": "TopologyByExample.OpenProblems.FrontierMined.Admissions",
       "lean_file": "lean/TopologyByExample/OpenProblems/FrontierMined/Admissions.lean",
-      "lean_line": 35,
+      "lean_line": 50,
       "wave": "Core",
       "title": "A first-countable space above the continuum with small cellularity and Lindelöf degree",
       "domain": "cardinal-invariants-partitions",
@@ -318610,7 +318610,7 @@
       "lean_name": "TopologyByExample.OpenProblems.FrontierMined.ModelWithLargeCountablePowerAtAlephOmega",
       "lean_module": "TopologyByExample.OpenProblems.FrontierMined.Admissions",
       "lean_file": "lean/TopologyByExample/OpenProblems/FrontierMined/Admissions.lean",
-      "lean_line": 42,
+      "lean_line": 57,
       "wave": "Core",
       "title": "Formalising a large countable power at ℵω from a supercompact cardinal",
       "domain": "cardinal-invariants-partitions",
@@ -318635,6 +318635,225 @@
       "difficulty": "D1",
       "difficulty_reason": "The mathematical conclusion follows from Jech, Set Theory, Theorem 36.5(i) with α = 2. The forcing proof requires substantial formalisation.",
       "literature_search": "I checked Jech, Set Theory, Theorem 36.5(i), p. 673. With α = 2 it gives GCH below ℵω and 2^ℵω = ℵ_(ω+3). Coding a subset of ℵω by its restrictions to the ℵₙ gives the required countable power."
+    },
+    {
+      "lean_name": "TopologyByExample.OpenProblems.FrontierMined.SmallRemainderPiCharacter",
+      "lean_module": "TopologyByExample.OpenProblems.FrontierMined.Admissions",
+      "lean_file": "lean/TopologyByExample/OpenProblems/FrontierMined/Admissions.lean",
+      "lean_line": 70,
+      "wave": "Core",
+      "title": "Formalising a Stone–Čech remainder of small π-character",
+      "domain": "cardinal-invariants-partitions",
+      "domain_label": "Cardinal Invariants, Scattered Spaces & Partitions",
+      "provenance": "classification",
+      "logical_type": "Type C (Consistency)",
+      "importance_score": 76,
+      "tier": "B",
+      "statement_prose": "Can one certify a model of ZFC in which πχ(ℕ*) < 𝔠?",
+      "standing_assumptions": [
+        "ℕ* is the remainder βℕ ∖ ℕ.",
+        "πχ denotes the supremum of the local π-characters."
+      ],
+      "origin_authors": [
+        "Topology by Example"
+      ],
+      "source_id": "Topology by Example",
+      "locator": "the Stone–Čech remainder of the natural numbers",
+      "axioms_or_forcing_note": "Only the model with strict inequality is requested. A singular continuum is necessary.",
+      "status_notes": "Formalisation gap. The lower bound cf(𝔠) ≤ πχ(ℕ*) gives equality with 𝔠 for regular continuum.",
+      "rank": 11146,
+      "id": "TBE-OP-11193",
+      "difficulty": "D1",
+      "difficulty_reason": "The mathematical result is attributed to Bell and Kunen. The problem is to formalise the consistency proof.",
+      "literature_search": "I checked Hart and van Mill, Open problems on βω, p. 116 following Question 63 and the bibliography on p. 120. They report a model of Bell and Kunen with 𝔠 = ℵ_{ω₁} and local π-character ℵ₁ everywhere in ℕ*.",
+      "model_question": "consistent"
+    },
+    {
+      "lean_name": "TopologyByExample.OpenProblems.FrontierMined.SmallCofiniteFanPowerTightness",
+      "lean_module": "TopologyByExample.OpenProblems.FrontierMined.Admissions",
+      "lean_file": "lean/TopologyByExample/OpenProblems/FrontierMined/Admissions.lean",
+      "lean_line": 77,
+      "wave": "Core",
+      "title": "Small tightness in the countable power of the real cofinite fan",
+      "domain": "cardinal-invariants-partitions",
+      "domain_label": "Cardinal Invariants, Scattered Spaces & Partitions",
+      "provenance": "classification",
+      "logical_type": "Type C (Consistency)",
+      "importance_score": 86,
+      "tier": "A",
+      "statement_prose": "Is there a model of ZFC in which t(R^ℕ) < 𝔠 for the real cofinite fan R?",
+      "standing_assumptions": [
+        "R is the real cofinite fan with continuum many spokes.",
+        "Powers have the product topology."
+      ],
+      "origin_authors": [
+        "Topology by Example"
+      ],
+      "source_id": "Topology by Example",
+      "locator": "the countable power of the real cofinite fan",
+      "axioms_or_forcing_note": "The verified lower bound 𝔟* forces equality when 𝔟* = 𝔠, in particular under CH. A model with strict inequality is requested.",
+      "status_notes": "The value is the supremum of the tightnesses of all finite powers of S_𝔠. TBE-OP-1284, TBE-OP-2134 and TBE-OP-11189 concern just the square at ℵ₂. Neither the arity nor the number of spokes can simply be fixed that way here.",
+      "rank": 11147,
+      "id": "TBE-OP-11194",
+      "difficulty": "D4",
+      "difficulty_reason": "A strict drop would have to persist across every finite power of the sequential fan with continuum many spokes. Known square principles can obstruct the drop already in the second power.",
+      "literature_search": "I checked Eda, Kada and Yuasa, The tightness about sequential fans and combinatorial properties, §§1–2, and Todorčević, Coherent Sequences, Theorem 13.8, Question 13.14 and Corollary 13.15. My search for results on tightness of products and finite powers of sequential fans did not locate an answer for this countable power.",
+      "model_question": "consistent"
+    },
+    {
+      "lean_name": "TopologyByExample.OpenProblems.FrontierMined.TreeLayerTwoPiWeights",
+      "lean_module": "TopologyByExample.OpenProblems.FrontierMined.Admissions",
+      "lean_file": "lean/TopologyByExample/OpenProblems/FrontierMined/Admissions.lean",
+      "lean_line": 86,
+      "wave": "Core",
+      "title": "Formalising two π-weights for the countable rigid tree layer",
+      "domain": "cardinal-invariants-partitions",
+      "domain_label": "Cardinal Invariants, Scattered Spaces & Partitions",
+      "provenance": "classification",
+      "logical_type": "Type C (Consistency)",
+      "importance_score": 76,
+      "tier": "B",
+      "statement_prose": "Can one certify a model with ℵ₁ < 𝔠 in which two admissible choices of ultrafilters for the tree layer yield π-weights ℵ₁ and 𝔠 respectively?",
+      "standing_assumptions": [
+        "Use the countable tree of finite words and a family of pairwise Rudin–Keisler incomparable ultrafilters refining the prescribed row filter, indexed by pairs of an integer and a word. Use the ultrafilters at integer zero for the tree layer."
+      ],
+      "origin_authors": [
+        "Topology by Example"
+      ],
+      "source_id": "Topology by Example",
+      "locator": "the tree layer and its attachments to the continuum power of the naturals and βℕ",
+      "axioms_or_forcing_note": "An informal route uses an iteration of Sacks forcing over CH to retain a family of small ultrafilter bases and an independent family of tests for the large value.",
+      "status_notes": "Formalisation gap. The choices must coexist in the same universe. The question does not prescribe either value for a particular choice. An open dense copy transfers the π-weight to either attachment.",
+      "rank": 11148,
+      "id": "TBE-OP-11195",
+      "difficulty": "D1",
+      "difficulty_reason": "An informal argument combines two choices of incomparable ultrafilters in a Sacks extension. The remaining work is a formal model construction and the calculation of both π-weights.",
+      "literature_search": "I checked Vaughan, Two spaces homeomorphic to Seq(p), and searched for π-weights of ultrafilter trees. I found no direct calculation of the pair of values. I checked the preservation results in Geschke and Quickert, On Sacks forcing and the Sacks property, Lemma 29, and Blass and Shelah, There may be simple Pℵ₁- and Pℵ₂-points and the Rudin–Keisler ordering may be downward directed, Theorem 4.1.",
+      "model_question": "consistent"
+    },
+    {
+      "lean_name": "TopologyByExample.OpenProblems.FrontierMined.TwoOrdinalFanCofinalities",
+      "lean_module": "TopologyByExample.OpenProblems.FrontierMined.Admissions",
+      "lean_file": "lean/TopologyByExample/OpenProblems/FrontierMined/Admissions.lean",
+      "lean_line": 95,
+      "wave": "Core",
+      "title": "Formalising two threshold cofinalities for the ordinal fan",
+      "domain": "cardinal-invariants-partitions",
+      "domain_label": "Cardinal Invariants, Scattered Spaces & Partitions",
+      "provenance": "classification",
+      "logical_type": "Type C (Consistency)",
+      "importance_score": 76,
+      "tier": "B",
+      "statement_prose": "Can one certify a model with 2^ℵ₁ = ℵ₂ and two choices of enumerations for the ordinal fan whose threshold orders have cofinalities ℵ₁ and ℵ₂ respectively?",
+      "standing_assumptions": [
+        "For each countable nonzero ordinal μ choose a surjection from ω to μ. Write eμ for the surjection. Set fμ(a) = 0 for μ ≤ a and fμ(a) = max(j, f_{eμ(j)}(a)) otherwise, where j is least with eμ(j) ≥ a. Order the thresholds g on the columns of K (zero and the odd countable ordinals) pointwise, requiring g ≤ fμ with finitely many exceptions below every μ."
+      ],
+      "origin_authors": [
+        "Topology by Example"
+      ],
+      "source_id": "Topology by Example",
+      "locator": "the character and weight of the ordinal fan",
+      "axioms_or_forcing_note": "An informal route preserves diamond on ω₁ while adding one presentation with high cofinality and uses diamond to construct the other.",
+      "status_notes": "Formalisation gap. For the ordinal fan the cofinality is both its character and its weight. Both choices must occur in one universe. No conclusion about a particular unspecified enumeration is required.",
+      "rank": 11149,
+      "id": "TBE-OP-11196",
+      "difficulty": "D1",
+      "difficulty_reason": "An informal forcing and diamond argument gives the two choices. A formal consistency certificate requires a forcing with countable approximations to the enumerations and their bounds.",
+      "literature_search": "I checked Todorčević, Coherent Sequences, §2, for the related walk recursion and searched for character calculations for Vaughan quotients and cofinalities of functions locally dominated by coherent finite-to-one sequences. I did not find a direct treatment of this variation.",
+      "model_question": "consistent"
+    },
+    {
+      "lean_name": "TopologyByExample.OpenProblems.FrontierMined.NovakTwoExtentPairs",
+      "lean_module": "TopologyByExample.OpenProblems.FrontierMined.Admissions",
+      "lean_file": "lean/TopologyByExample/OpenProblems/FrontierMined/Admissions.lean",
+      "lean_line": 104,
+      "wave": "Core",
+      "title": "Formalising two extents for the square and countable power of Novák’s space",
+      "domain": "cardinal-invariants-partitions",
+      "domain_label": "Cardinal Invariants, Scattered Spaces & Partitions",
+      "provenance": "classification",
+      "logical_type": "Type A (ZFC)",
+      "importance_score": 76,
+      "tier": "B",
+      "statement_prose": "Can one make two admissible selections in Novák’s construction, one giving extent ℵ₀ both in the square and in the countable power, and the other giving extent 𝔠 in both?",
+      "standing_assumptions": [
+        "For each countably infinite subset of βℕ select a distinct nonprincipal point of its closure outside the subset. Require that the range miss its image under the extension of the adjacent swap on ℕ. Adjoin the principal ultrafilters to the range.",
+        "Extent has minimum ℵ₀."
+      ],
+      "origin_authors": [
+        "Topology by Example"
+      ],
+      "source_id": "Topology by Example",
+      "locator": "Novák’s space and the cofinite extension",
+      "axioms_or_forcing_note": "",
+      "status_notes": "Formalisation gap. The two powers in each pair must use the same selection. The simultaneous small values can be approached by securing an accumulation point for each eligible uncountable family of tuples. For the large values one can prescribe the intersection with a closed graph.",
+      "rank": 11150,
+      "id": "TBE-OP-11197",
+      "difficulty": "D1",
+      "difficulty_reason": "An informal simultaneous selection argument is available. Its diagonal thinning and compatibility with the involution still need formalisation.",
+      "literature_search": "I checked Parsons, An example of a space which is countably compact whose square is countably paracompact but not countably compact, p. 351, and the survey of related constructions in Waiveris, Intersections of countably compact subspaces of βX. The Parsons variant has countable extent in the square. I found no joint treatment of these four values under the specified selection requirements."
+    },
+    {
+      "lean_name": "TopologyByExample.OpenProblems.FrontierMined.TightNovakCharacterBound",
+      "lean_module": "TopologyByExample.OpenProblems.FrontierMined.Admissions",
+      "lean_file": "lean/TopologyByExample/OpenProblems/FrontierMined/Admissions.lean",
+      "lean_line": 111,
+      "wave": "Core",
+      "title": "Bounding character in the countable modification of Novák’s space",
+      "domain": "cardinal-invariants-partitions",
+      "domain_label": "Cardinal Invariants, Scattered Spaces & Partitions",
+      "provenance": "classification",
+      "logical_type": "Type A (ZFC)",
+      "importance_score": 86,
+      "tier": "A",
+      "statement_prose": "Does every admissible selection in Novák’s construction give χ(T) ≤ 2^𝔠?",
+      "standing_assumptions": [
+        "For each countably infinite subset of βℕ select a distinct nonprincipal point of its closure outside the subset. Require that the range miss its image under the extension of the adjacent swap on ℕ. Adjoin the principal ultrafilters to the range.",
+        "Call the resulting subspace X. Let T have the same points as X and declare a set closed in T if it contains the closure in X of each of its countable subsets. Cardinal functions have minimum ℵ₀."
+      ],
+      "origin_authors": [
+        "Topology by Example"
+      ],
+      "source_id": "Topology by Example",
+      "locator": "the countable tightness modification of Novák’s space",
+      "axioms_or_forcing_note": "",
+      "status_notes": "For the specified example w(T) = max(2^𝔠, χ(T)), so this bound would give the exact weight. Doubling the designated point leaves both character and weight unchanged.",
+      "rank": 11151,
+      "id": "TBE-OP-11198",
+      "difficulty": "D3",
+      "difficulty_reason": "Restricting a local base to the principal points only detects the old topology. A bound on the number of new neighbourhoods needed at each point remains to be found.",
+      "literature_search": "I checked Carlson, Porter and Ridderbos, On homogeneity and the H-closed property, §4, for the countable modification, Hart’s survey of βℕ for its convergence properties, and Verner, Lonely points revisited, for distinctions between accumulation by discrete and countable sets. Searches for character and pseudocharacter of countable tightness modifications did not locate a calculation for this subspace."
+    },
+    {
+      "lean_name": "TopologyByExample.OpenProblems.FrontierMined.TightNovakCountablePseudocharacter",
+      "lean_module": "TopologyByExample.OpenProblems.FrontierMined.Admissions",
+      "lean_file": "lean/TopologyByExample/OpenProblems/FrontierMined/Admissions.lean",
+      "lean_line": 119,
+      "wave": "Core",
+      "title": "Isolating points in the countable modification of Novák’s space",
+      "domain": "cardinal-invariants-partitions",
+      "domain_label": "Cardinal Invariants, Scattered Spaces & Partitions",
+      "provenance": "classification",
+      "logical_type": "Type A (ZFC)",
+      "importance_score": 86,
+      "tier": "A",
+      "statement_prose": "For every admissible selection in Novák’s construction, is each point of T a countable intersection of open sets?",
+      "standing_assumptions": [
+        "For each countably infinite subset of βℕ select a distinct nonprincipal point of its closure outside the subset. Require that the range miss its image under the extension of the adjacent swap on ℕ. Adjoin the principal ultrafilters to the range.",
+        "Call the resulting subspace X. Let T have the same points as X and declare a set closed in T if it contains the closure in X of each of its countable subsets. Cardinal functions have minimum ℵ₀."
+      ],
+      "origin_authors": [
+        "Topology by Example"
+      ],
+      "source_id": "Topology by Example",
+      "locator": "the countable tightness modification of Novák’s space",
+      "axioms_or_forcing_note": "",
+      "status_notes": "Equivalently, for each p can one cover X ∖ {p} by countably many sets A such that no countable subset of A has p in its closure in X? Doubling the designated point preserves the pseudocharacter of the specified example.",
+      "rank": 11152,
+      "id": "TBE-OP-11199",
+      "difficulty": "D3",
+      "difficulty_reason": "The compactness argument for the original topology uses closed neighbourhoods in βℕ. It does not apply to isolating families of open sets in the finer topology.",
+      "literature_search": "I checked Carlson, Porter and Ridderbos, On homogeneity and the H-closed property, §4, for the countable modification, Hart’s survey of βℕ for its convergence properties, and Verner, Lonely points revisited, for distinctions between accumulation by discrete and countable sets. Searches for character and pseudocharacter of countable tightness modifications did not locate a calculation for this subspace."
     }
   ],
   "legacy_points": {

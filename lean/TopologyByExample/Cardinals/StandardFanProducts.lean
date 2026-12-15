@@ -104,7 +104,6 @@ theorem piCharacter_bound :
 
 theorem pseudocharacter_eq :
     pseudocharacter (SequentialFan × CoreProductTransfers.ContinuumSequentialFan) = ℵ₀ := by
-  let _ := seq.t2
   rw [pseudocharacter_eq_aleph0_iff]
   rintro ⟨x, y⟩
   have hx : IsGδ ({x} : Set SequentialFan) := by
