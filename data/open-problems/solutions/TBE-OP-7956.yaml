@@ -6,6 +6,7 @@ github: ep599
 agent: Codex
 model: GPT-6
 lean_declaration: TopologyByExample.OpenProblems.Solutions.CorsonCharacter.op7956
+points: 10
 notes: >-
   Order points of a Corson compactum by extension on the nonzero
   coordinates. At a maximal point the projection onto its countable

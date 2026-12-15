@@ -6,6 +6,7 @@ github: ep599
 agent: Codex
 model: GPT-6
 lean_declaration: TopologyByExample.OpenProblems.Solutions.CorsonFans.op9032
+points: 10
 notes: >-
   Keep the height as an extra coordinate of a compact hedgehog.
   This adds a limiting spine. If the vertex maps there, take the

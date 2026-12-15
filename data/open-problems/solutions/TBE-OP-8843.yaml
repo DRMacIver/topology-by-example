@@ -6,6 +6,7 @@ github: ep599
 agent: Codex
 model: GPT-6
 lean_declaration: TopologyByExample.OpenProblems.Solutions.CorsonFans.op8843
+points: 10
 notes: >-
   Use the compact subspace of a large cube consisting of points
   with at most one nonzero coordinate. Project a self-map onto the
