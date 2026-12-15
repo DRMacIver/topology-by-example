@@ -207,16 +207,16 @@ exhausted spaces or that the questions are open in the literature.
 
 ## Sparse study certificates
 
+For installed studies, use [the shared generator and verifier](sparse-studies.md).
+The following standalone tool builds a Lean coverage proof for experiments.
+
 `tools/study_certificate.py --spec SPEC --output FILE.lean --json-output FILE.json`
 extracts unconditional canonical implication clauses, including induced clauses
 and condition implications, enumerates their study projections with SAT, and
 emits a chunked Lean candidate-cover certificate. All lookup tables and the proof
 tree are generated together from the same payload. Balanced lookup trees and
 small `decide +kernel` checks avoid the memory cost of a monolithic kernel check.
-Branch selection gives greater weight to shorter residual clauses. Installed
-bundles check the Boolean tree in `CandidateTable`, which imports only the generic
-checker; `CandidateCoverage` connects it to the shared topology theory afterward.
-Lake can therefore begin the finite check without waiting for topology proof providers.
+Branch selection gives greater weight to shorter residual clauses.
 Each chunk is checked by `Certificate.checkMask`, with the partial assignment at
 its root written as two numeric bit masks (coordinates fixed true, fixed false);
 clause satisfaction is proved by direct terms from `Sparse.Satisfies`'s lemmas.
@@ -262,35 +262,27 @@ compares installed recipes with fully proved named spaces in the specified
 studies, preserving the requested rows and axioms. Review affected monograph
 tables and prose before retaining new recipes: a published volume may teach a
 fixed witness basis even when other spaces realise the same profiles.
-Ordinary regeneration retains the recorded selected recipes. `--refresh-imports`
-recomputes explicit import plans after changing import discovery. Both operations
-produce unchecked sources until the Lean build and standard-axiom checks pass.
-
-Large witness tables use `Slices.NatTable`: a balanced tree whose checked summary
-proves its length, endpoint bounds and strict ordering in one traversal. Small
-tables retain direct lookup functions. Every lookup and ordering certificate is
-checked by Lean's kernel.
-
-The common topology proof lives in `Generated.StudyTheory.topology_satisfies`.
-Each installed `CandidateTable` imports the shared clauses from `Generated.StudyTheory`.
-Only the ambient hypotheses need a study-specific proof in `CandidateCoverage`.
+Ordinary regeneration retains the recorded selected recipes and discovers the
+required imports automatically.
 
 The installed studies share one recipe library. `recipe_data.py` interns signed
 properties, base profiles and transfer steps across all selections. Numbering
 depends on the inventory order, so regenerate the studies together.
 `recipe_library.py` supplies proofs for each base fact and transfer rule in the
 gitignored `Generated/Recipes/` directory. `recipe_rows.py` writes each study's
-construction trees and rule indices to `AllWitnessRows.lean`. Its indexed
-`realises` theorem uses the position in encoded-word order. The manifest's
-`proof_index` still records selection order.
+construction DAG to `lean/StudyData/<id>.json` and the indexed proof to
+`AllWitnessRows.lean`. The unconditional table is sorted by encoded word.
+The manifest's `proof_index` still records selection order.
 
 `Slices/Recipe.lean` proves that each fired rule preserves soundness and checks
-the signed facts and ambient assumptions of each recipe. The SAT tree is stored in preorder
-with a two-bit tag and an eighteen-bit index per node. Lean elaborates the records
-to ordinary certificates and checks coverage using `Certificate.checkMask`.
-Both verifiers use kernel reduction. See the [replay commands](sparse-studies.md#checking-the-installed-studies).
-Conditional examples keep their own explicit axiom arguments.
+the signed facts and ambient assumptions of each recipe. Conditional examples
+have explicit axiom arguments. A balanced `Slices.NatTable` lets the kernel
+check the length, bounds and strict ordering of the unconditional words in one
+traversal. `Generated.StudyTheory.topology_satisfies` proves the exported laws
+for every space. Python checks the projected candidates exhaustively with SAT
+using those same laws. See the [replay commands](sparse-studies.md#checking-the-installed-studies).
 
+For standalone experiments,
 `tools/study_certificate_bundle.py --spec SPEC --inventory FILE --output-dir DIR`
 combines the candidate cover and witness rows with a third Lean module proving
 their row agreement, cardinality bounds and classifier correctness. Its manifest
@@ -505,6 +497,9 @@ differences, and that the generated `ContentCheck.lean` is up to date. `tests/te
 built by `tests/study_fixtures.py`) are synthetic toy data, never book or π-Base data.
 
 ## Sparse study certificates
+
+For installed studies, use [the shared generator and verifier](sparse-studies.md).
+The following standalone tool builds a Lean coverage proof for experiments.
 
 Use the [sparse-study guide](sparse-studies.md) for candidate-cover generation,
 manifest installation and verification. The verifier refuses stale canonical

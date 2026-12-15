@@ -2351,7 +2351,7 @@ noncomputable example (required_pos_bounding_2d_number_2d_aleph_2d_one : Topolog
 public theorem certa71675e1842ad81b (required_pos_bounding_2d_number_2d_aleph_2d_one : TopologyByExample.CardinalCharacteristics.boundingNumber = Cardinal.aleph 1) : FrechetUrysohnSpace TopologyByExample.OnePointTodorcevicStrongS :=
     TopologyByExample.onePoint_todorcevicStrongS_frechetUrysohn required_pos_bounding_2d_number_2d_aleph_2d_one
 -- Condition nonempty of one-point-todorcevic-strong-s
-public theorem cert6904f7a8ff6c9db2 (required_pos_bounding_2d_number_2d_aleph_2d_one : TopologyByExample.CardinalCharacteristics.boundingNumber = Cardinal.aleph 1) : Nonempty TopologyByExample.OnePointTodorcevicStrongS :=
+public theorem cert6904f7a8ff6c9db2 (_required_pos_bounding_2d_number_2d_aleph_2d_one : TopologyByExample.CardinalCharacteristics.boundingNumber = Cardinal.aleph 1) : Nonempty TopologyByExample.OnePointTodorcevicStrongS :=
     inferInstance
 -- opc-hewitt-condensed-bernstein-cone
 noncomputable example : TopologicalSpace TopologyByExample.OpcHewittCondensedBernsteinCone := inferInstance

@@ -7,6 +7,7 @@ from topology_by_example.content import (
     established_conditions,
     parse_expr,
     space_row,
+    space_requirements,
 )
 from topology_by_example.sparse_studies import (
     register_recipe,
@@ -19,35 +20,77 @@ from topology_by_example.sparse_studies import (
 class Compiler:
     """Intern operators, base profiles, and directed uses of transfer clauses."""
 
-    def __init__(self, content):
+    def __init__(self, content, axioms=(), shared=None):
+        self.axioms = axioms
+        self.shared = shared
+        self.common = {}
         self.content = replace(content, spaces=dict(content.spaces))
         self.named = set(content.spaces)
         self.bases = {}
         self.seeds = {}
-        self.operators = {}
-        self.rules = {}
-        self.atoms = {}
+        self.operators = {} if shared is None else shared.operators
+        self.rules = {None: {}} if shared is None else shared.rules
+        self.atoms = {} if shared is None else shared.atoms
         self.steps = {}
         self.known = {}
 
     def atom(self, prop, value=True):
         return self.atoms.setdefault((prop, value), len(self.atoms))
 
+    def shared_base(self, sid):
+        if self.shared is None or sid not in self.named:
+            return False
+        if sid not in self.common:
+            c = self.content
+            # A branch may reuse the whole unconditional profile only if none of
+            # its Lean facts require this branch's additional hypotheses.
+            if space_requirements(c, sid):
+                self.common[sid] = False
+                return False
+            facts = space_row(c, sid).derivations
+            self.common[sid] = all(
+                pid in facts
+                and facts[pid].value == d.value
+                and facts[pid].status == "lean"
+                for pid, d in space_row(c, sid, self.axioms).derivations.items()
+                if d.status == "lean"
+            )
+        return self.common[sid]
+
+    def register(self, sid):
+        if self.shared_base(sid):
+            self.shared.register(sid)
+            return
+        if sid in self.bases:
+            return
+        sp = self.content.spaces[sid]
+        if sp.operator:
+            self.operators.setdefault(sp.operator, len(self.operators))
+            for arg in sp.args:
+                self.register(arg)
+        if sid in self.named:
+            self.bases[sid] = len(self.bases)
+            self.seeds[sid] = []
+
     def require(self, sid, prop):
+        if self.shared_base(sid):
+            return self.shared.require(sid, prop)
         c = self.content
         sp = c.spaces[sid]
         cond = prop.startswith("?")
-        d = None if cond else space_row(c, sid).derivations[prop]
+        d = None if cond else space_row(c, sid, self.axioms).derivations[prop]
         atom = self.atom(prop, True if cond else d.value)
         known = self.known.setdefault(sid, set())
         if atom in known:
             return atom
-        if sid in self.named:
-            self.bases.setdefault(sid, len(self.bases))
-            self.seeds.setdefault(sid, []).append(atom)
+        if sid in self.named and (
+            d.asserted
+            if d
+            else (prop[1:] in sp.conditions or sp.family or not sp.operator)
+        ):
+            self.seeds[sid].append(atom)
         else:
             op = sp.operator
-            self.operators.setdefault(op, len(self.operators))
             inputs = [[], [], []]
             if cond:
                 cid = prop[1:]
@@ -63,6 +106,10 @@ class Compiler:
             else:
                 t = c.theorems[d.theorem]
                 origin = t.id
+                if t.axioms:
+                    raise ValueError(f"Rule {t.id} requires an explicit axiom context")
+                if t.kind == "implication":
+                    op = None
                 roles = {None: 2, "result": 2, "arg1": 0, "arg2": 1}
                 forward = False
                 if t.kind == "transfer" and t.forward_lean is not None:
@@ -92,7 +139,9 @@ class Compiler:
                         inputs[1].append(premise)
             rule = (origin, *map(tuple, inputs), atom)
             bank = self.rules.setdefault(op, {})
-            self.steps.setdefault(sid, []).append(bank.setdefault(rule, len(bank)))
+            self.steps.setdefault(sid, []).append(
+                2 * bank.setdefault(rule, len(bank)) + int(op is not None)
+            )
         known.add(atom)
         return atom
 
@@ -105,7 +154,8 @@ class Compiler:
             self.seeds[sid] = [self.atom(*literal) for literal in wanted]
         else:
             sid = register_recipe(self.content, parse_expr(witness["recipe"]))
-            profile = space_row(self.content, sid)
+            self.register(sid)
+            profile = space_row(self.content, sid, self.axioms)
             if profile.contradictions:
                 raise ValueError(f"contradictory profile for {sid}")
             for prop, value in wanted:
@@ -118,10 +168,16 @@ class Compiler:
         return sid, word(witness["pattern"])
 
     def term(self, sid):
+        if self.shared_base(sid):
+            return self.shared.term(sid)
         if sid in self.bases:
-            return self.bases[sid]
+            return self.bases[sid] + (len(self.shared.bases) if self.shared else 0)
         sp = self.content.spaces[sid]
-        return [self.operators[sp.operator], *map(self.term, sp.args), self.steps[sid]]
+        return [
+            self.operators[sp.operator],
+            *map(self.term, sp.args),
+            self.steps.get(sid, []),
+        ]
 
 
 def compile_catalogue(content, selections=None):
@@ -130,6 +186,8 @@ def compile_catalogue(content, selections=None):
 
     compiler = Compiler(content)
     tables = {}
+    branches = {}
+    groups = {}
     for sid, study in content.slices.items():
         if not study.sparse or not study.sparse.witnesses_path:
             continue
@@ -139,21 +197,40 @@ def compile_catalogue(content, selections=None):
                 study.sparse.witnesses_path, study.properties
             )["witnesses"]
         tables[sid] = [compiler.add(study, w) for w in witnesses]
+        groups[sid] = {}
+        for entry in study.sparse.conditional_recipes:
+            ax = entry.axioms
+            if ax not in branches:
+                branches[ax] = Compiler(content, ax, compiler)
+            branch = branches[ax]
+            key = register_recipe(branch.content, parse_expr(entry.recipe))
+            row = space_row(branch.content, key, ax)
+            pattern = "".join(
+                str(int(row.derivations[p].value)) for p in study.properties
+            )
+            groups[sid].setdefault(ax, []).append(
+                branch.add(study, {"recipe": entry.recipe, "pattern": pattern})
+            )
     # Finalise terms after visiting every root so that shared subterms have all
     # facts needed by any caller. Supply both signs even on constant columns.
     for sid in tables:
         for p in content.slices[sid].properties:
             for value in (True, False):
                 compiler.atom(p, value)
-    return (
-        [list(a) for a in compiler.atoms],
-        compiler.seeds,
-        {
-            op: [
-                (origin, list(left), list(right), list(current), out)
-                for origin, left, right, current, out in compiler.rules[op]
-            ]
-            for op in compiler.operators
-        },
-        {k: [(compiler.term(s), w) for s, w in rows] for k, rows in tables.items()},
-    )
+    atoms = [list(a) for a in compiler.atoms]
+    tables = {
+        k: (
+            [(compiler.term(s), w) for s, w in rows],
+            [
+                (
+                    list(branches).index(ax),
+                    len(branches[ax].bases),
+                    ax,
+                    [(branches[ax].term(s), w) for s, w in group],
+                )
+                for ax, group in groups[k].items()
+            ],
+        )
+        for k, rows in tables.items()
+    }
+    return atoms, compiler, branches, tables

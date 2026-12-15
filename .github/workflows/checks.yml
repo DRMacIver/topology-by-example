@@ -145,8 +145,8 @@ jobs:
           changed=$(git diff --no-renames --name-only "$base" HEAD)
           # Replay changed certificates before merging. Unrelated PRs still check the
           # SAT projection, signed recipes and Lean proofs of the input facts and rules.
-          study_inputs='^(content/certificates/|tools/(recipe_.*|study_.*|gen_study_bundles)\.py$|src/topology_by_example/(conditional_lean|sparse_studies)\.py$)'
-          if grep -Eq "$study_inputs|^lean/TopologyByExample/(StudyCertificates[./]|Slices/|Generated/(SliceCheckSparse|StudyTheory))" <<< "$changed"; then
+          study_inputs='^(lean/StudyData/|content/(certificates|slices)/|tools/(recipe_.*|study_.*|gen_study_bundles)\.py$|src/topology_by_example/(conditional_lean|sparse_studies|study_replay)\.py$)'
+          if grep -Eq "$study_inputs|^lean/TopologyByExample/(StudyCertificates[./]|Slices/|Generated/(ContentCheck|SliceCheckSparse|StudyTheory))" <<< "$changed"; then
             echo "studies=true" >> "$GITHUB_OUTPUT"
           fi
           # The finite T₀ benchmark step below reads this list.

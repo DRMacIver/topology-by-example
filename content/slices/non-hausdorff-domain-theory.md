@@ -31,10 +31,10 @@ sparse:
   certificate: certificates/non-hausdorff-domain-theory/manifest.json
   allow_unresolved: true
 lean:
-  module: TopologyByExample.Slices.NonHausdorffDomainTheory.StudyClassification
-  correctness: TopologyByExample.Slices.NonHausdorffDomainTheory.Classification.classify_correct
-  coverage: TopologyByExample.Slices.NonHausdorffDomainTheory.Classification.topology_cover
-  bounds: TopologyByExample.Slices.NonHausdorffDomainTheory.Classification.bounds
+  module: TopologyByExample.Slices.NonHausdorffDomainTheory.AllWitnessRows
+  realises: TopologyByExample.Slices.NonHausdorffDomainTheory.Witnesses.realises
+  lower_bound: TopologyByExample.Slices.NonHausdorffDomainTheory.Witnesses.lower_bound
+  theory: TopologyByExample.Generated.StudyTheory.topology_satisfies
 ---
 This work-in-progress collection investigates twenty-three properties of
 [$T_0$](../properties/t0.md) topological spaces central to non-Hausdorff topology, domain theory,

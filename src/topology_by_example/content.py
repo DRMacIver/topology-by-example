@@ -1363,13 +1363,15 @@ def load_content(root: Path | str = CONTENT_DIR, *, study_manifests: bool = True
             raise _Bad("'ambient' hypotheses are currently supported only on sparse studies")
         lean = meta.get("lean")
         if lean is not None:
-            from .sparse_studies import LEAN_KEYS as SPARSE_LEAN_KEYS
+            from .sparse_studies import LEAN_KEYS as SPARSE_LEAN_KEYS, RECIPE_KEYS
             required = SPARSE_LEAN_KEYS if sparse is not None else SLICE_LEAN_KEYS
+            if sparse and isinstance(lean, dict) and "theory" in lean:
+                required = RECIPE_KEYS
             optional = frozenset() if sparse is not None else SLICE_LEAN_OPTIONAL_KEYS
             if (not isinstance(lean, dict) or not required <= set(lean)
                     or set(lean) - required - optional
                     or not all(isinstance(v, str) and LEAN_NAME_RE.match(v) for v in lean.values())):
-                raise _Bad("sparse 'lean' must name module, correctness, coverage and bounds" if sparse is not None else
+                raise _Bad("sparse 'lean' must name the witness and theory interface or the classification interface" if sparse is not None else
                            "'lean' must be null or {module: <module>, correctness: <declaration>, "
                            "completeness: <declaration>, count?: <declaration>}, each a Lean name")
         conditional = []

@@ -2638,6 +2638,13 @@ class Site:
             m = s.sparse.manifest
             prefix, d = m['module_prefix'], m['declarations']
             base = prefix.replace('.', '/') + '/'
+            if m.get("external_sat"):
+                groups = dict.fromkeys(entry.axioms for entry in s.sparse.conditional_recipes)
+                certificates[base + 'AllWitnessRows.lean'] = {
+                    d['row'], d['realised'], d['witness_rows'], m['lean']['realises'],
+                    m['lean']['lower_bound'],
+                    *(f"{prefix}.Witnesses.Conditional{i+1}.profile" for i in range(len(groups)))}
+                continue
             table_source = ('CandidateTable.lean' if 'CandidateTable.lean' in m['source_sha256']
                             else 'CandidateCoverage.lean')
             certificates[base + table_source] = {d['candidates']}
@@ -2850,6 +2857,10 @@ class Site:
                       "count": "The number of combinations of {} that occur"}
             labels.update({"coverage": "The candidate cover of {}", "bounds": "Bounds for the number of combinations of {}"})
             roles = ("correctness", "coverage", "bounds") if s.sparse is not None else ("correctness", "completeness", "count")
+            if s.sparse and s.sparse.manifest.get("external_sat"):
+                labels.update({"theory": "Implications used to enumerate {}",
+                               "realises": "Examples for {}", "lower_bound": "Lower bound for {}"})
+                roles = ("theory", "realises", "lower_bound")
             for role in roles:
                 name = lean.get(role)
                 if role == "count" and name is None:
@@ -2865,9 +2876,13 @@ class Site:
                               prefix + '.Witnesses.realises' if s.sparse.manifest.get('recipe_table') else
                               f"{prefix}.Witnesses.realises{w['proof_index']}")
                              for w in s.sparse.manifest['witnesses']]
-                endpoints += [("slice-conditional-witness", f"{sid}/{i}",
-                               f"TopologyByExample.Generated.SliceCheck.«sparse.{sid}».conditionalWitness{i}")
-                              for i, _ in enumerate(s.sparse.conditional_recipes)]
+                groups = {}
+                for i, entry in enumerate(s.sparse.conditional_recipes):
+                    group = groups.setdefault(entry.axioms, len(groups) + 1)
+                    name = (f"{prefix}.Witnesses.Conditional{group}.profile"
+                            if s.sparse.manifest.get("external_sat") else
+                            f"TopologyByExample.Generated.SliceCheck.«sparse.{sid}».conditionalWitness{i}")
+                    endpoints.append(("slice-conditional-witness", f"{sid}/{i}", name))
                 for kind, key, name in endpoints:
                     if name not in self.lean_decl:
                         raise SiteError(f"slice {sid}: witness declaration {name!r} is not in the Lean library")
@@ -4952,9 +4967,14 @@ class Site:
     def sparse_decide_model(self, sid: str, root: str) -> dict:
         s = self.full.slices[sid]
         covered = s.lean is not None
-        text = (Markup("Impossible: every space has one of the candidate combinations in this study. ")
-                + self.see_lean("slice-coverage", sid, root, "Coverage proof") if covered else
-                Markup("Unresolved: the candidate cover is not yet verified."))
+        if not covered:
+            text = Markup("Unresolved: the candidate cover is not yet verified.")
+        elif s.sparse.manifest.get("external_sat"):
+            text = (Markup("This combination contradicts the implications used in the SAT enumeration. ")
+                    + self.see_lean("slice-theory", sid, root, "Proved implications"))
+        else:
+            text = (Markup("Impossible: every space has one of the candidate combinations in this study. ")
+                    + self.see_lean("slice-coverage", sid, root, "Coverage proof"))
         return {"mode": "sparse", "study": sid, "n": len(s.properties),
                 "answers": {v.row: self.sparse_decision(sid, v, root) for v in self.rows[sid]},
                 "outside": {"kind": "refuted" if covered else "unresolved", "html": str(text)}}

@@ -11,26 +11,31 @@ per-study generator flags) whenever missing or stale.
 Sparse studies omit `base_spaces`, `top_space`, `combine`, `chains` and dense
 `conditional` completeness claims. They do not assume closure under any operator.
 
-The candidate table is a cover, not a list of realised combinations. Its complement
-is refuted by the topological coverage theorem. Listed unconditional recipes are
-re-evaluated against canonical Lean-backed facts. Other candidates are `unresolved`
-until a linked, researched problem asks the question; a conditional recipe is only
-a conditional witness, and establishes independence only with a separately proved
-conditional refutation and cited consistency on both sides. Explicit conditional
-recipes carry their axiom list; their signed patterns are derived, not stored.
+## What each check establishes
 
-For publication, a sparse record names the generated classification module and
-correctness, coverage and bounds declarations. Generated SliceCheck assertions bind
-the actual ordered property expressions and candidate/witness tables to those
-declarations and check standard axioms. The manifest's generation/verification
-status never independently establishes a theorem. A record without its Lean proof
-interface is draft material, even if someone edits its JSON status to `checked`.
+Lean checks the catalogue implications and the constructions. The SAT solver runs
+outside Lean. Its input is the table of signed laws that Lean checks, plus one
+positive unit clause for each ambient assumption. The order of the properties
+determines their one-based variable numbers. Side conditions follow the properties.
 
-The standalone bundle verifier regenerates or compares source bytes, checks exact
-canonical-input digests and the Lean/Mathlib pin, compiles prerequisite modules then
-classification in a controlled fresh directory, and records successful output
-hashes. Stale or failed verification cannot reuse old compiled output as evidence.
-The six existing dense studies retain their current record and proof interfaces.
+Python enumerates projections by blocking just the selected property bits after
+each model. A separate check reads the Lean input in `lean/StudyData/laws.json`.
+It demands a model for each candidate in turn, excludes its projection, and finally
+requires UNSAT. A missing, duplicated or inconsistent candidate fails this check.
+The solver and the code connecting the two representations are part of the trust
+boundary for exhaustiveness. A SAT model alone never establishes that a space exists.
+
+Lean checks each example with the reusable recipe verifier, including its ambient
+hypotheses and every positive and negative coordinate. The resulting theorem gives
+an unconditional lower bound. A conditional example has an explicit list of
+assumptions. Independence also needs a separately proved conditional refutation
+and consistency evidence for both sides. Candidates without a resolution stay
+unresolved unless linked to a researched open problem.
+
+The full build imports these proofs through `Generated.SliceCheckSparse`.
+It also builds the separate compact Hausdorff corollaries. Those derive flags
+from the relevant implications on a space, independently of SAT enumeration.
+Standalone experiments use their own bundle verifier. Dense studies are unchanged.
 
 ## Integration and verification interface
 
@@ -47,10 +52,10 @@ sparse:
     - recipe: "some-space"
       axioms: [some-axiom]
 lean:
-  module: TopologyByExample.Slices.Study.StudyClassification
-  correctness: TopologyByExample.Slices.Study.Classification.classify_correct
-  coverage: TopologyByExample.Slices.Study.Classification.topology_cover
-  bounds: TopologyByExample.Slices.Study.Classification.bounds
+  module: TopologyByExample.Slices.Study.AllWitnessRows
+  realises: TopologyByExample.Slices.Study.Witnesses.realises
+  lower_bound: TopologyByExample.Slices.Study.Witnesses.lower_bound
+  theory: TopologyByExample.Generated.StudyTheory.topology_satisfies
 ```
 
 `conditional_recipes` is optional. `allow_unresolved` is also optional and defaults
@@ -62,7 +67,7 @@ outcome. It does not declare these candidates open in the literature. A study ma
 instead stay `in_progress: true` while it remains hidden draft material.
 
 The opt-in suppresses only the missing-resolution diagnostic. It does not waive
-formal candidate coverage, current mathematical-input or generated-source digests,
+the independent check of SAT coverage, current mathematical-input or generated-source digests,
 the exact proof interface, complete signed recipe profiles, explicit consistent
 axiom contexts, or the rechecking of conditional witnesses. A manifest's
 `generated-unchecked` or forged `lean-verified` string grants no proof authority.
@@ -141,76 +146,42 @@ also builds the study-specific corollaries of the solutions.
 
 ### Regenerating from a selected manifest
 
-The installed studies share `TopologyByExample.Generated.StudyTheory`, generated
-by `tools/gen_study_bundles.py`. This contains the canonical property mapping and
-the proofs of the unconditional Boolean clauses. Each candidate certificate keeps
-its own projection, finite cover and explicit ambient hypotheses. The manifest's
-`shared_theory` records the common module and its source digest; it is included in
-proof identity and checked for source freshness alongside the local source hashes.
+Run `uv run tools/gen_study_bundles.py` after selecting new recipes or changing
+mathematical inputs. Then run `uv run tools/gen_content_check.py` to refresh the
+catalogue proofs and the import list. `--check` checks reproducibility of the
+tracked inputs and manifests. `--output-root work/NAME` prepares a separate delta.
+`--manifests-only` refreshes the ignored manifests.
 
-Run `PYTHONPATH=src:tools uv run python tools/gen_study_bundles.py` to regenerate
-all installed bundles from their selected recipes and write the common theory once
-(pass `--manifests-only` to refresh only the gitignored `manifest.json` files).
-`--check` compares the expected sources and manifests; `--output-root work/NAME`
-prepares a generated delta without changing a running build's inputs. Generate
-content/slice assertions afterwards with `tools/gen_content_check.py`. Standalone
-bundles can still contain their complete theory, or opt into a generated common
-module with `--shared-theory-module`.
+The tracked `witnesses.json` records unconditional choices. Conditional choices
+live in the slice record. The compiler visits both sets before assigning final
+programs to shared nodes. The following data are regenerated together.
 
-Each study's tracked `content/certificates/<id>/witnesses.json` holds the selected
-recipes in `proof_index` order, while `content/certificates/<id>/manifest.json` is
-gitignored and rebuilt on demand by `load_content()` (extracting any `import_plan`
-from the existing Lean bundle files on disk). Do not commit `manifest.json` copies
-under `content/certificates/` or `lean/TopologyByExample/Slices/`. `sparse_studies.selected_inventory`
-validates the manifest table schema and returns the ordinary generator inventory shape:
-`{properties, rows: [{pattern, verified_witnesses: [recipe]}]}`. It restores
-`proof_index` order, which can differ from the manifest's encoded-word order;
-this preserves declaration numbering and exact proof-source bytes.
+- `lean/StudyData/laws.json` holds a catalogue theorem name, signed hypotheses
+  and a signed conclusion for each implication. Zero denotes contradiction.
+  `Generated.StudyTheory` checks the curried type of each theorem against that
+  table and proves clause satisfaction for every space.
+- `lean/StudyData/<id>.json` holds one group for unconditional examples and
+  one per ordered axiom context in order of first appearance. A group contains
+  the words, corresponding roots and a DAG in dependency order. A singleton
+  node identifies a seed. Other nodes give an operator, two child indices
+  and a list of rule numbers. Unary operators ignore the second child.
+- `AllWitnessRows.lean` binds the property order, verifies each group, and
+  proves injectivity and the lower bound for the unconditional examples.
+  Word order puts the first property in the least significant bit. The
+  unconditional table is sorted by word. Conditional tables preserve input
+  order within the context, including distinct recipes for the same word.
 
-`sparse_studies.regenerate_bundle(content, manifest, generate=generate)` passes
-that inventory, the recorded module prefix, any explicit import plan and the
-recorded `small_copies` setting (absent means false) to the
-existing `study_certificate_bundle.generate` function. The generator reconstructs
-all facts from current content. The adapter neither writes files nor compiles
-proofs. Compare the returned sources with all three canonical source files and
-compare the regenerated manifest with both saved copies. A changed input, proof
-body or invalid recipe cannot acquire verification from its old manifest.
+The compiler regenerates the ignored shared Lean bindings under
+`Generated/Recipes`. They connect the signed facts and transfer rules to the
+named content checks. Even rule numbers refer to shared implications and
+odd numbers refer to operator-specific transfers. A named composite replays
+its derived facts from its arguments and its asserted facts. The ordinal
+interval used in the planks is represented by its proved homeomorphic copy
+on the one-point compactification of the naturals.
 
-For example, a focused freshness check can use the current study record directly:
-
-```python
-from pathlib import Path
-from topology_by_example.content import load_content
-from topology_by_example.sparse_studies import regenerate_bundle
-from study_certificate_bundle import generate, check_bundle
-
-content = load_content()
-study = content.slices["study-id"]
-sources, manifest = regenerate_bundle(content, study.sparse.manifest, generate=generate)
-assert manifest == study.sparse.manifest
-destination = Path("lean").joinpath(*manifest["module_prefix"].split("."))
-check_bundle(sources, manifest, destination)
-```
-
-Run this repository-tool client with `PYTHONPATH=src:tools`. Explicit import plans
-retain their recorded import kinds and order only when the generated non-import
-body and module prefix match. They do not replace source freshness, current
-interface assertions, dependency validation or kernel checking. Manifests without
-an import plan retain the standalone generator's default output.
-
-After registration, run the normal generated content/slice check once. It binds
-exact table dimensions, every ordered property expression, every candidate,
-every witnessed bit pattern and carrier, the classifier, universal topological
-coverage, numerical bounds, and conditional witness proofs. All named proof
-endpoints are checked for standard axioms. There is no enumeration of the full
-Boolean cube in this path. Candidate projection itself has an explicit safety cap;
-a non-sparse projection fails instead of attempting all 2^28 assignments.
-
-The CLI `table` returns only candidate entries, plus `total_assignments`,
-`outside_cover` and the coverage declaration. `status` counts the symbolic
-complement among refutations only when the proof interface is present. `decide`
-queries any assignment directly. Site controls use the same candidate map and
-complement result; bounded Node verification accepts explicit query lists.
+The command-line table includes only the projected candidates and reports the
+size of their complement. The site links to the proved implications and
+indexed witness proofs. A manifest status string alone grants no verification.
 
 ### Resolution counts and assumptions
 

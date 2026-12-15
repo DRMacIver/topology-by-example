@@ -3359,28 +3359,28 @@ public theorem cert4a84d6ec944a8f94 : Nonempty TopologyByExample.GraphStick.Cyli
 -- todorcevic-strong-s-space
 noncomputable example (required_pos_bounding_2d_number_2d_aleph_2d_one : TopologyByExample.CardinalCharacteristics.boundingNumber = Cardinal.aleph 1) : TopologicalSpace TopologyByExample.TodorcevicStrongSSpace := inferInstance
 -- todorcevic-strong-s-space: cardinality-at-most-c = true
-public theorem certea89c57bf220352f (required_pos_bounding_2d_number_2d_aleph_2d_one : TopologyByExample.CardinalCharacteristics.boundingNumber = Cardinal.aleph 1) : Cardinal.mk TopologyByExample.TodorcevicStrongSSpace ≤ Cardinal.continuum :=
+public theorem certea89c57bf220352f (_required_pos_bounding_2d_number_2d_aleph_2d_one : TopologyByExample.CardinalCharacteristics.boundingNumber = Cardinal.aleph 1) : Cardinal.mk TopologyByExample.TodorcevicStrongSSpace ≤ Cardinal.continuum :=
     TopologyByExample.todorcevicStrongS_cardinalityAtMostContinuum
 -- Case 1 of todorcevic-strong-s-space/cardinality-c: ch → cardinality-c = true
-public theorem cert2a8c8dd2c3093a25 (required_pos_bounding_2d_number_2d_aleph_2d_one : TopologyByExample.CardinalCharacteristics.boundingNumber = Cardinal.aleph 1) : (Cardinal.continuum.{0} = Cardinal.aleph 1) → (Cardinal.mk TopologyByExample.TodorcevicStrongSSpace = Cardinal.continuum) :=
+public theorem cert2a8c8dd2c3093a25 (_required_pos_bounding_2d_number_2d_aleph_2d_one : TopologyByExample.CardinalCharacteristics.boundingNumber = Cardinal.aleph 1) : (Cardinal.continuum.{0} = Cardinal.aleph 1) → (Cardinal.mk TopologyByExample.TodorcevicStrongSSpace = Cardinal.continuum) :=
     TopologyByExample.OrdinalCardinalities.continuum_of_ch TopologyByExample.TodorcevicStrongSSpace.cardinality
 -- Case 2 of todorcevic-strong-s-space/cardinality-c: ~ch → cardinality-c = false
-public theorem certa8f2e961b47c28fe (required_pos_bounding_2d_number_2d_aleph_2d_one : TopologyByExample.CardinalCharacteristics.boundingNumber = Cardinal.aleph 1) : (¬(Cardinal.continuum.{0} = Cardinal.aleph 1)) → (¬(Cardinal.mk TopologyByExample.TodorcevicStrongSSpace = Cardinal.continuum)) :=
+public theorem certa8f2e961b47c28fe (_required_pos_bounding_2d_number_2d_aleph_2d_one : TopologyByExample.CardinalCharacteristics.boundingNumber = Cardinal.aleph 1) : (¬(Cardinal.continuum.{0} = Cardinal.aleph 1)) → (¬(Cardinal.mk TopologyByExample.TodorcevicStrongSSpace = Cardinal.continuum)) :=
     TopologyByExample.OrdinalCardinalities.not_continuum_of_not_ch TopologyByExample.TodorcevicStrongSSpace.cardinality
 -- Case 1 of todorcevic-strong-s-space/cardinality-less-than-c: ch → cardinality-less-than-c = false
-public theorem certcf268390e570ddcb (required_pos_bounding_2d_number_2d_aleph_2d_one : TopologyByExample.CardinalCharacteristics.boundingNumber = Cardinal.aleph 1) : (Cardinal.continuum.{0} = Cardinal.aleph 1) → (¬(Cardinal.mk TopologyByExample.TodorcevicStrongSSpace < Cardinal.continuum)) :=
+public theorem certcf268390e570ddcb (_required_pos_bounding_2d_number_2d_aleph_2d_one : TopologyByExample.CardinalCharacteristics.boundingNumber = Cardinal.aleph 1) : (Cardinal.continuum.{0} = Cardinal.aleph 1) → (¬(Cardinal.mk TopologyByExample.TodorcevicStrongSSpace < Cardinal.continuum)) :=
     TopologyByExample.OrdinalCardinalities.not_less_of_ch TopologyByExample.TodorcevicStrongSSpace.cardinality
 -- Case 2 of todorcevic-strong-s-space/cardinality-less-than-c: ~ch → cardinality-less-than-c = true
-public theorem cert7808b2f43417e486 (required_pos_bounding_2d_number_2d_aleph_2d_one : TopologyByExample.CardinalCharacteristics.boundingNumber = Cardinal.aleph 1) : (¬(Cardinal.continuum.{0} = Cardinal.aleph 1)) → (Cardinal.mk TopologyByExample.TodorcevicStrongSSpace < Cardinal.continuum) :=
+public theorem cert7808b2f43417e486 (_required_pos_bounding_2d_number_2d_aleph_2d_one : TopologyByExample.CardinalCharacteristics.boundingNumber = Cardinal.aleph 1) : (¬(Cardinal.continuum.{0} = Cardinal.aleph 1)) → (Cardinal.mk TopologyByExample.TodorcevicStrongSSpace < Cardinal.continuum) :=
     TopologyByExample.OrdinalCardinalities.less_of_not_ch TopologyByExample.TodorcevicStrongSSpace.cardinality
 -- todorcevic-strong-s-space: countable-extent = true
 public theorem cert498f676e4f21e230 (required_pos_bounding_2d_number_2d_aleph_2d_one : TopologyByExample.CardinalCharacteristics.boundingNumber = Cardinal.aleph 1) : ∀ s : Set TopologyByExample.TodorcevicStrongSSpace, ¬ s.Countable → ∃ x, AccPt x (𝓟 s) :=
     TopologyByExample.TodorcevicStrongSSpace.countableExtent required_pos_bounding_2d_number_2d_aleph_2d_one
 -- todorcevic-strong-s-space: countable = false
-public theorem cert81a6ed4350c8360c (required_pos_bounding_2d_number_2d_aleph_2d_one : TopologyByExample.CardinalCharacteristics.boundingNumber = Cardinal.aleph 1) : ¬(Countable TopologyByExample.TodorcevicStrongSSpace) :=
+public theorem cert81a6ed4350c8360c (_required_pos_bounding_2d_number_2d_aleph_2d_one : TopologyByExample.CardinalCharacteristics.boundingNumber = Cardinal.aleph 1) : ¬(Countable TopologyByExample.TodorcevicStrongSSpace) :=
     TopologyByExample.TodorcevicStrongSSpace.not_countable
 -- todorcevic-strong-s-space: first-countable = true
-public theorem certae261a6b985c514e (required_pos_bounding_2d_number_2d_aleph_2d_one : TopologyByExample.CardinalCharacteristics.boundingNumber = Cardinal.aleph 1) : FirstCountableTopology TopologyByExample.TodorcevicStrongSSpace :=
+public theorem certae261a6b985c514e (_required_pos_bounding_2d_number_2d_aleph_2d_one : TopologyByExample.CardinalCharacteristics.boundingNumber = Cardinal.aleph 1) : FirstCountableTopology TopologyByExample.TodorcevicStrongSSpace :=
     TopologyByExample.TodorcevicStrongSSpace.firstCountableTopology
 -- todorcevic-strong-s-space: fully-t4 = false
 public theorem certf7969eaa9a943e02 (required_pos_bounding_2d_number_2d_aleph_2d_one : TopologyByExample.CardinalCharacteristics.boundingNumber = Cardinal.aleph 1) : ¬(TopologyByExample.FullyT4Space TopologyByExample.TodorcevicStrongSSpace) :=
@@ -3389,7 +3389,7 @@ public theorem certf7969eaa9a943e02 (required_pos_bounding_2d_number_2d_aleph_2d
 public theorem certbc7846e1a90a2134 (required_pos_bounding_2d_number_2d_aleph_2d_one : TopologyByExample.CardinalCharacteristics.boundingNumber = Cardinal.aleph 1) : TopologyByExample.HereditarilySeparableSpace TopologyByExample.TodorcevicStrongSSpace :=
     TopologyByExample.todorcevicStrongS_hereditarilySeparable required_pos_bounding_2d_number_2d_aleph_2d_one
 -- todorcevic-strong-s-space: lindelof = false
-public theorem cert564396d50bcbff80 (required_pos_bounding_2d_number_2d_aleph_2d_one : TopologyByExample.CardinalCharacteristics.boundingNumber = Cardinal.aleph 1) : ¬(LindelofSpace TopologyByExample.TodorcevicStrongSSpace) :=
+public theorem cert564396d50bcbff80 (_required_pos_bounding_2d_number_2d_aleph_2d_one : TopologyByExample.CardinalCharacteristics.boundingNumber = Cardinal.aleph 1) : ¬(LindelofSpace TopologyByExample.TodorcevicStrongSSpace) :=
     TopologyByExample.TodorcevicStrongSSpace.not_lindelofSpace
 -- todorcevic-strong-s-space: locally-compact = true
 public theorem certda6bf8bec1df6dec (required_pos_bounding_2d_number_2d_aleph_2d_one : TopologyByExample.CardinalCharacteristics.boundingNumber = Cardinal.aleph 1) : LocallyCompactSpace TopologyByExample.TodorcevicStrongSSpace :=
@@ -3401,7 +3401,7 @@ public theorem cert7e00d45c79c2da69 (required_pos_bounding_2d_number_2d_aleph_2d
 public theorem cert988d3259e960ec55 (required_pos_bounding_2d_number_2d_aleph_2d_one : TopologyByExample.CardinalCharacteristics.boundingNumber = Cardinal.aleph 1) : ¬(TopologyByExample.PseudocompactSpace TopologyByExample.TodorcevicStrongSSpace) :=
     TopologyByExample.TodorcevicStrongSSpace.not_pseudocompactSpace required_pos_bounding_2d_number_2d_aleph_2d_one
 -- todorcevic-strong-s-space: scattered = true
-public theorem cert6af01f11af54287d (required_pos_bounding_2d_number_2d_aleph_2d_one : TopologyByExample.CardinalCharacteristics.boundingNumber = Cardinal.aleph 1) : TopologyByExample.ScatteredSpace TopologyByExample.TodorcevicStrongSSpace :=
+public theorem cert6af01f11af54287d (_required_pos_bounding_2d_number_2d_aleph_2d_one : TopologyByExample.CardinalCharacteristics.boundingNumber = Cardinal.aleph 1) : TopologyByExample.ScatteredSpace TopologyByExample.TodorcevicStrongSSpace :=
     TopologyByExample.TodorcevicStrongSSpace.scatteredSpace
 -- todorcevic-strong-s-space: separable = true
 public theorem certa64762f67a09e549 (required_pos_bounding_2d_number_2d_aleph_2d_one : TopologyByExample.CardinalCharacteristics.boundingNumber = Cardinal.aleph 1) : TopologicalSpace.SeparableSpace TopologyByExample.TodorcevicStrongSSpace :=
@@ -3449,10 +3449,10 @@ assert_standard_axioms TopologyByExample.TodorcevicStrongSSpace.separableSpace_f
 noncomputable example := @TopologyByExample.TodorcevicStrongSSpace.perfectlyNormalSpace_finite_power
 assert_standard_axioms TopologyByExample.TodorcevicStrongSSpace.perfectlyNormalSpace_finite_power
 -- Condition nonempty of todorcevic-strong-s-space
-public theorem certba55e8b938a57203 (required_pos_bounding_2d_number_2d_aleph_2d_one : TopologyByExample.CardinalCharacteristics.boundingNumber = Cardinal.aleph 1) : Nonempty TopologyByExample.TodorcevicStrongSSpace :=
+public theorem certba55e8b938a57203 (_required_pos_bounding_2d_number_2d_aleph_2d_one : TopologyByExample.CardinalCharacteristics.boundingNumber = Cardinal.aleph 1) : Nonempty TopologyByExample.TodorcevicStrongSSpace :=
     inferInstance
 -- Condition nontrivial of todorcevic-strong-s-space
-public theorem certa27995007ba1086c (required_pos_bounding_2d_number_2d_aleph_2d_one : TopologyByExample.CardinalCharacteristics.boundingNumber = Cardinal.aleph 1) : Nontrivial TopologyByExample.TodorcevicStrongSSpace :=
+public theorem certa27995007ba1086c (_required_pos_bounding_2d_number_2d_aleph_2d_one : TopologyByExample.CardinalCharacteristics.boundingNumber = Cardinal.aleph 1) : Nontrivial TopologyByExample.TodorcevicStrongSSpace :=
     inferInstance
 -- two-chains-top-scott
 noncomputable example : TopologicalSpace TopologyByExample.TwoChainsTopScottSpace := inferInstance

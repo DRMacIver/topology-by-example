@@ -174,7 +174,8 @@ private theorem realise {X : Type} [TopologicalSpace X] [CompactSpace X] [T2Spac
   let r := Witnesses.studyRow X
   have hi : Witnesses.studyRow X = r := rfl
   have laws := compatible X
-  have h := word r laws ((coord hi 2).mp hc) ((coord hi 10).mp (inferInstance : CountablyTightSpace X))
+  have h := word r laws ((coord hi 2).mp hc)
+    ((coord hi 10).mp (inferInstance : CountablyTightSpace X))
     (Bool.eq_false_iff.mpr (mt (coord hi 13).mpr hn))
     (Bool.eq_false_iff.mpr (mt (coord hi 17).mpr ht))
     (Bool.eq_false_iff.mpr (mt (coord hi 18).mpr hh))

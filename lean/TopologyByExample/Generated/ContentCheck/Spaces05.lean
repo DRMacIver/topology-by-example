@@ -1501,7 +1501,7 @@ public theorem cert12857e8a2271c05c (required_pos_ch : Cardinal.continuum.{0} = 
 public theorem cert7d63546101806d3d (required_pos_ch : Cardinal.continuum.{0} = Cardinal.aleph 1) : ¬(TopologicalSpace.IsCompletelyMetrizableSpace TopologyByExample.GenericLuzinSpace) :=
     TopologyByExample.GenericLuzinSpace.not_isCompletelyMetrizableSpace required_pos_ch
 -- generic-luzin-set: metrizable = true
-public theorem cert3fa9dffa4b2e6106 (required_pos_ch : Cardinal.continuum.{0} = Cardinal.aleph 1) : TopologicalSpace.MetrizableSpace TopologyByExample.GenericLuzinSpace :=
+public theorem cert3fa9dffa4b2e6106 (_required_pos_ch : Cardinal.continuum.{0} = Cardinal.aleph 1) : TopologicalSpace.MetrizableSpace TopologyByExample.GenericLuzinSpace :=
     TopologyByExample.GenericLuzinSpace.metrizableSpace
 -- generic-luzin-set: omega-rothberger = true
 public theorem cert93ad76bfb27aa9fd (required_pos_ch : Cardinal.continuum.{0} = Cardinal.aleph 1) : TopologyByExample.CoverGames.Wins .omega .one .sequence TopologyByExample.GenericLuzinSpace :=
@@ -1510,7 +1510,7 @@ public theorem cert93ad76bfb27aa9fd (required_pos_ch : Cardinal.continuum.{0} = 
 public theorem cert990ac5761e7c69b2 (required_pos_ch : Cardinal.continuum.{0} = Cardinal.aleph 1) : ¬ IsMeagre (Set.univ : Set TopologyByExample.GenericLuzinSpace) :=
     TopologyByExample.GenericLuzinSpace.secondCategory required_pos_ch
 -- generic-luzin-set: second-countable = true
-public theorem cert188431f0eea559d8 (required_pos_ch : Cardinal.continuum.{0} = Cardinal.aleph 1) : SecondCountableTopology TopologyByExample.GenericLuzinSpace :=
+public theorem cert188431f0eea559d8 (_required_pos_ch : Cardinal.continuum.{0} = Cardinal.aleph 1) : SecondCountableTopology TopologyByExample.GenericLuzinSpace :=
     TopologyByExample.GenericLuzinSpace.secondCountableTopology
 -- generic-luzin-set: sigma-compact = false
 public theorem cert96d49f81f838566f (required_pos_ch : Cardinal.continuum.{0} = Cardinal.aleph 1) : ¬(SigmaCompactSpace TopologyByExample.GenericLuzinSpace) :=

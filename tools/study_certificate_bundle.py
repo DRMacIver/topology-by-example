@@ -133,7 +133,7 @@ def render_classification(n, m, k, *, ambient=(), content=None):
 
 
 def generate(content, properties, inventory, *, module_prefix="TopologyByExample.Slices.SparseStudy",
-             stable_imports=False, import_plan=None, ambient=(), small_copies=True, shared_theory_module=None, recipe_table=None):
+             stable_imports=False, import_plan=None, ambient=(), small_copies=True, shared_theory_module=None):
     """Render the bundle sources and their manifest.
 
     ``small_copies`` lets each row existential fall back to a small homeomorphic copy
@@ -164,7 +164,6 @@ def generate(content, properties, inventory, *, module_prefix="TopologyByExample
     if shared_theory_module:
         candidate_tables["CandidateTable.lean"] = render_complete_parts(
             content, data, expose_interface=True, expose_clauses=True,
-            shared_theory=shared_theory_module if recipe_table is not None else None,
         )
         candidate_parts = render_topology_link_parts(content, data, shared_theory=shared_theory_module)
     else:
@@ -173,12 +172,7 @@ def generate(content, properties, inventory, *, module_prefix="TopologyByExample
             module_visibility=sharded, expose_interface=True,
         )
     # The witness renderer adds recipe nodes only after canonical theory extraction.
-    if recipe_table is not None:
-        from recipe_rows import render
-        study, atoms, table, witnesses = recipe_table
-        sharded = False
-        witness_parts_map = {"AllWitnessRows.lean": render(content, study, atoms, table, module_prefix)}
-    elif sharded:
+    if sharded:
         witness_parts_map, witnesses = render_sharded_witness_parts(
             content, inventory, shard_count=WITNESS_SHARD_COUNT, ambient=ambient, small_copies=small_copies
         )
@@ -222,8 +216,7 @@ def generate(content, properties, inventory, *, module_prefix="TopologyByExample
             body = re.sub(r"\b" + old + r"\b", new, body)
         section_header = ("public section" if filename in ("CandidateCoverage.lean", "CandidateTable.lean")
                           else "@[expose] public section")
-        if recipe_table is None or filename != "AllWitnessRows.lean":
-            body = re.sub(r"^(\s*)namespace ", rf"\1{section_header}\n\1namespace ", body, count=1, flags=re.M)
+        body = re.sub(r"^(\s*)namespace ", rf"\1{section_header}\n\1namespace ", body, count=1, flags=re.M)
         explicit_visibility = any(imp.kind.startswith("public ") for imp in section.imports)
         imports = tuple(ImportSpec(imp.kind if explicit_visibility else "public " + imp.kind,
                                    module_prefix + "." + imp.module
@@ -289,8 +282,6 @@ def generate(content, properties, inventory, *, module_prefix="TopologyByExample
             for name, source in sources.items()
         },
     }
-    if recipe_table is not None:
-        manifest["recipe_table"] = True
     if ambient:
         manifest["ambient"] = ambient
     if shared_source is not None:
@@ -317,7 +308,8 @@ def write_bundle(sources, manifest, output_dir, *, write_manifest=True):
     for stale in (
         list(output_dir.glob("WitnessShared*.lean"))
         + list(output_dir.glob("WitnessShard*.lean"))
-        + [output_dir / "WitnessCore.lean", output_dir / "CandidateTable.lean"]
+        + [output_dir / "WitnessCore.lean", output_dir / "CandidateTable.lean",
+           output_dir / "CandidateCoverage.lean", output_dir / "StudyClassification.lean"]
     ):
         if stale.is_file() and stale.name not in sources:
             stale.unlink()

@@ -344,7 +344,7 @@ def _satisfies_term(clause, proof):
     return f"{lit('cons', clause[0])} (Or.imp_right ({rest}) ({proof}))"
 
 
-def render_topology(c, d, *, expose_interface=False, shared_theory=None, shared_prefix=False):
+def render_topology(c, d, *, expose_interface=False, shared_theory=None, shared_prefix=False, interface_only=False):
     """Connect canonical implication proofs to the encoded Boolean clauses."""
     ts = [
         t
@@ -373,6 +373,8 @@ def render_topology(c, d, *, expose_interface=False, shared_theory=None, shared_
     s += f"noncomputable def topologyRow (X : Type u) [TopologicalSpace X] : Row {len(d['variables'])} := {row_body}\n"
     if expose_interface:
         s += "end\n"
+    if interface_only:
+        return s
     ambient = list(d.get("ambient", ()))
     amb_binders = "".join(f" (h_amb_{k} : {_expr(c, ap, 'X')})" for k, ap in enumerate(ambient))
     amb_args = "".join(f" h_amb_{k}" for k in range(len(ambient)))
@@ -643,6 +645,9 @@ def render_complete(content, data, *, topology=False, imports=None):
 def render_shared_theory(content, module):
     """Emit the common topology-to-Boolean facts once, without a study certificate."""
     data = canonical_theory(content)
+    from study_data import shared_theory, THEORY
+    if module == THEORY:
+        return shared_theory(content, data)[2]
     body = render_topology(content, data, expose_interface=True, shared_prefix=True)
     # Proof terms cite their providers explicitly. Pulling in every global
     # instance here makes unrelated new instances invalidate every study.

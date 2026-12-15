@@ -302,17 +302,13 @@ def test_sparse_recipe_proof_links_and_exact_certificate_downloads(built):
     manifest = sparse.manifest
     prefix, declarations = manifest['module_prefix'], manifest['declarations']
     assert manifest['recipe_table']
-    expected = {
-        prefix + ('.CandidateTable' if 'CandidateTable.lean' in manifest['source_sha256']
-                  else '.CandidateCoverage'): {declarations['candidates']},
-        prefix + '.AllWitnessRows': {
-            declarations['row'], declarations['realised'], declarations['witness_rows'],
-            prefix + '.Witnesses.realises',
-        },
-        prefix + '.StudyClassification': {
-            declarations['classify'], *(manifest['lean'][k] for k in ('correctness', 'coverage', 'bounds')),
-        },
-    }
+    groups = list(dict.fromkeys(r.axioms for r in sparse.conditional_recipes))
+    expected = {prefix + '.AllWitnessRows': {
+        declarations['row'], declarations['realised'], declarations['witness_rows'],
+        manifest['lean']['realises'], manifest['lean']['lower_bound'],
+        *(f"{prefix}.Witnesses.Conditional{i+1}.profile" for i in range(len(groups))),
+    }}
+    assert site.lean_links['slice-theory', SPARSE_STUDY][1] == manifest['lean']['theory']
     for extra in manifest['source_sha256']:
         mod_name = prefix + '.' + Path(extra).stem
         expected.setdefault(mod_name, set())
@@ -358,15 +354,13 @@ def test_sparse_recipe_proof_links_and_exact_certificate_downloads(built):
         assert anchor in sections[target]
         item = occurrence_items[witness['pattern']]
         assert f'href="{site.lean_href(*key, "../")}"' in item
-    conditional_page = (built.out / 'lean/Generated/SliceCheck.html').read_text(encoding='utf-8')
-    conditional_anchors = set(re.findall(r'<section class="lean-decl" id="([^"]+)"', conditional_page))
     conditional_items = dict(re.findall(rf'<li id="conditional-{SPARSE_STUDY}-([01]+)"(.*?)</li>', study_page, re.S))
     for i, recipe in enumerate(sparse.conditional_recipes):
         key = ('slice-conditional-witness', f'{SPARSE_STUDY}/{i}')
         target, anchor = site.lean_links[key]
-        assert target == 'lean/Generated/SliceCheck.html'
-        assert anchor == f'TopologyByExample.Generated.SliceCheck.«sparse.{SPARSE_STUDY}».conditionalWitness{i}'
-        assert anchor in conditional_anchors
+        assert target == site.lean_module[prefix + '.AllWitnessRows'].page
+        assert anchor == f"{prefix}.Witnesses.Conditional{groups.index(recipe.axioms)+1}.profile"
+        assert anchor in sections[target]
         # Check the actual recipe association, not just existence of an arbitrary proof link.
         matching = [code for code, records in site.studies[SPARSE_STUDY].sparse_conditionals.items()
                     if any(cd.proof_key == key[1] and cd.witness == parse_expr(recipe.recipe)

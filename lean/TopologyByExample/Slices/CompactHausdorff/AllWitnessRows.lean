@@ -8,6 +8,7 @@ public import TopologyByExample.Prelude
 public import TopologyByExample.Crosswalk.AssertDecl
 public import TopologyByExample.Slices.SparseBounds
 public import TopologyByExample.Slices.NatTable
+public import TopologyByExample.Slices.ReadRecipes
 public import TopologyByExample.Generated.Recipes.Library
 
 /-!
@@ -40,6 +41,7 @@ set_option maxRecDepth 20000
 @[expose] public section
 noncomputable section
 namespace TopologyByExample.Slices.CompactHausdorff.Witnesses
+-- StudyData/compact-hausdorff.json sha256 61557bf60e8cb23d462669e5e71d40c5444a1b337b11608a04b72640f7a19793
 universe u
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
@@ -55,24 +57,17 @@ set_option maxHeartbeats 0 in
 def ambient (X : Type u) [TopologicalSpace X] : Prop := (CompactSpace X) ∧ (T2Space X)
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
-/-- Recipes starting at table position 0. -/
-def block0 (i : Nat) : Term := (if i < 32 then (if i < 16 then (if i < 8 then (if i < 4 then (if i < 2 then (if i < 1 then (.node 0 (.base 88) (.base 89) [0,1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19,20,21,22,23,24,25,26,27,28,29]) else (.node 0 (.base 90) (.base 91) [0,1,30,31,32,33,34,7,8,35,10,11,12,13,14,36,16,17,18,37,38,21,22,23,39,40,41,27,28,29])) else (if i < 3 then (.node 0 (.base 92) (.base 93) [0,1,2,3,42,33,34,43,44,35,10,11,12,13,14,15,16,45,18,37,38,46,22,23,24,40,41,27,28,29]) else (.node 0 (.base 94) (.base 95) [0,1,2,3,42,33,34,47,48,35,10,11,12,49,14,15,16,45,18,37,38,46,50,23,24,25,41,27,28,51]))) else (if i < 6 then (if i < 5 then (.node 1 (.base 96) (.base 97) [0,1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19,20,21,22,23,24,25,26,27,28,29,60,110]) else (.node 0 (.base 98) (.base 97) [0,1,2,3,42,33,6,7,8,35,49,52,53,54,14,15,55,17,18,56,20,46,50,23,24,25,26,27,28,29])) else (if i < 7 then (.node 0 (.base 94) (.base 97) [0,1,2,3,42,33,34,47,48,35,49,52,53,54,14,15,55,45,18,56,38,46,50,23,24,25,41,27,28,51]) else (.node 1 (.base 99) (.base 100) [0,1,2,3,4,5,6,7,8,9,30,31,32,33,14,15,16,17,34,19,20,35,36,23,24,37,26,38,39,29])))) else (if i < 12 then (if i < 10 then (if i < 9 then (.node 1 (.base 101) (.base 102) [0,1,40,41,4,42,43,44,45,46,30,31,32,33,14,47,16,48,18,19,49,35,36,50,51,37,52,38,39,29]) else (.node 1 (.base 100) (.base 89) [0,1,2,3,53,42,6,44,45,46,10,54,55,33,14,15,16,17,34,56,20,21,22,23,24,25,26,38,39,29])) else (if i < 11 then (.node 1 (.base 88) (.base 100) [0,1,2,3,4,5,6,7,8,9,57,11,12,33,14,15,16,17,18,19,20,35,36,23,24,25,26,27,28,29]) else (.node 1 (.base 103) (.base 100) [0,1,2,3,53,42,6,7,8,9,57,11,12,33,14,15,16,17,18,19,20,35,36,23,24,25,26,27,28,29]))) else (if i < 14 then (if i < 13 then (.node 1 (.node 1 (.base 92) (.base 104) [0,1,53,42,43,58,59,46,57,11,12,33,14,16,48,18,19,49,52,27,28,60,2,3,15,21,72,23,24,37,29,229,158,161,163,119,121,122,382,414,416,232,417]) (.base 8) [0,1,40,41,53,42,6,58,59,9,57,11,12,33,14,47,16,17,34,56,20,35,36,50,51,37,26,38,39,29]) else (.node 0 (.base 92) (.base 105) [0,1,2,3,42,33,34,43,44,57,58,53,54,59,14,15,55,45,18,56,38,46,22,23,24,60,41,27,28,29])) else (if i < 15 then (.node 0 (.base 92) (.base 100) [0,1,2,3,42,33,34,47,48,57,58,53,54,59,14,15,55,45,18,56,38,46,22,23,24,60,41,27,28,29,139,67,177,178,187,221,145,147,148,154,204,388,267,345,224,180]) else (.node 1 (.base 106) (.base 107) [0,1,2,3,4,61,6,7,8,9,30,31,32,62,63,64,65,17,34,56,20,21,22,23,24,25,26,38,39,29]))))) else (if i < 24 then (if i < 20 then (if i < 18 then (if i < 17 then (.node 1 (.base 106) (.base 108) [0,1,2,3,4,42,6,7,8,9,30,31,32,62,63,64,65,17,34,56,20,21,22,23,24,25,26,38,39,29]) else (.node 1 (.base 107) (.base 6) [0,1,2,3,4,5,6,7,8,9,30,31,32,62,63,47,65,17,34,56,20,21,36,50,51,25,26,38,39,29])) else (if i < 19 then (.node 1 (.base 109) (.base 6) [0,1,2,3,4,42,6,7,8,9,30,31,32,62,63,47,65,17,34,56,20,21,36,23,51,25,26,38,39,29]) else (.node 1 (.base 110) (.base 100) [0,1,2,3,4,5,6,7,59,9,30,31,32,62,63,15,65,17,34,56,20,21,36,23,24,25,52,38,39,29]))) else (if i < 22 then (if i < 21 then (.node 1 (.base 111) (.base 112) [0,1,40,41,4,42,6,7,59,9,30,31,32,62,63,47,65,17,34,56,20,35,36,50,51,37,26,38,39,29]) else (.node 1 (.base 113) (.base 100) [0,1,2,3,4,42,6,58,59,9,30,31,32,62,63,15,65,17,34,56,20,21,22,23,24,25,52,38,39,29])) else (if i < 23 then (.node 1 (.base 88) (.base 89) [0,1,2,3,4,5,6,7,8,9,10,54,55,33,14,15,16,17,18,66,20,35,36,23,24,25,26,27,28,29]) else (.node 1 (.base 101) (.base 112) [0,1,40,41,4,42,6,7,8,9,30,31,32,33,14,47,16,17,34,66,20,35,36,50,51,37,26,38,39,29])))) else (if i < 28 then (if i < 26 then (if i < 25 then (.node 1 (.base 8) (.base 93) [0,1,2,3,53,42,43,44,45,46,10,54,55,33,14,15,16,48,18,66,49,21,22,23,24,25,52,27,28,29]) else (.node 1 (.base 88) (.base 114) [0,1,2,3,4,5,6,7,8,9,57,11,12,33,14,15,16,17,67,66,20,35,36,23,24,25,26,27,28,29])) else (if i < 27 then (.node 1 (.base 103) (.base 114) [0,1,2,3,53,42,6,7,8,9,57,11,12,33,14,15,16,17,67,66,20,35,36,23,24,25,26,27,28,29]) else (.node 1 (.base 8) (.base 115) [0,1,2,3,53,42,43,44,45,68,57,11,12,33,14,15,16,48,67,66,49,21,22,23,24,25,52,27,28,29]))) else (if i < 30 then (if i < 29 then (.node 1 (.node 1 (.base 116) (.base 6) [0,1,2,3,53,42,6,58,59,68,57,11,12,33,14,15,16,69,67,66,70,21,36,23,24,37,26,38,39,60]) (.base 6) [0,1,2,3,53,42,6,58,59,68,57,11,12,33,14,15,16,69,67,66,70,21,22,23,24,25,26,38,39,29]) else (.node 0 (.base 92) (.base 99) [0,1,2,3,32,61,34,43,44,35,10,11,12,13,14,15,16,45,18,37,38,46,62,23,24,40,41,27,28,29])) else (if i < 31 then (.node 0 (.base 90) (.base 101) [0,1,30,31,32,33,34,7,8,35,10,11,12,13,14,36,16,17,18,37,38,21,62,23,39,40,41,27,28,51]) else (.node 0 (.base 92) (.base 117) [0,1,2,3,42,33,34,43,44,35,10,11,12,13,14,15,16,45,18,37,38,46,62,23,24,40,41,27,28,29])))))) else (if i < 48 then (if i < 40 then (if i < 36 then (if i < 34 then (if i < 33 then (.node 0 (.base 92) (.base 95) [0,1,2,3,42,33,34,47,48,35,10,11,12,49,14,15,16,45,18,37,38,46,62,23,24,60,41,27,28,29]) else (.node 1 (.node 0 (.base 118) (.base 97) [0,1,49,52,53,54,14,55,18,56,46,62,27,28,63,2,3,42,33,6,7,8,35,15,17,20,23,24,25,26,29]) (.base 88) [0,1,40,41,71,61,43,44,45,46,30,11,12,62,14,47,16,48,34,56,49,21,72,50,51,37,52,38,39,29])) else (if i < 35 then (.node 0 (.base 118) (.base 97) [0,1,49,52,53,54,14,55,18,56,46,62,27,28,63,2,3,42,33,6,7,8,35,15,17,20,23,24,25,26,29]) else (.node 0 (.base 92) (.base 97) [0,1,2,3,42,33,34,47,48,35,49,52,53,54,14,15,55,45,18,56,38,46,62,23,24,60,41,27,28,29]))) else (if i < 38 then (if i < 37 then (.node 1 (.base 117) (.node 0 (.base 92) (.base 88) [0,1,32,61,64,65,59,14,54,55,37,46,62,60,63,43,44,35,53,45,66,38,2,3,34,15,23,24,41,111,29]) [0,1,2,3,71,61,6,7,8,9,30,31,32,33,14,15,16,17,34,19,20,35,72,23,24,37,26,38,39,29]) else (.node 1 (.base 101) (.base 104) [0,1,2,3,4,42,6,7,8,9,30,31,32,33,14,15,16,17,34,19,20,21,72,23,24,37,26,38,39,29])) else (if i < 39 then (.node 1 (.base 117) (.node 0 (.base 92) (.base 103) [0,1,42,33,64,65,59,14,54,55,37,46,62,60,63,43,44,35,53,45,66,38,2,3,34,15,23,24,41,111,29]) [0,1,2,3,53,42,6,7,8,9,30,31,32,33,14,15,16,17,34,19,20,35,72,23,24,37,26,38,39,29]) else (.node 1 (.base 116) (.node 0 (.base 92) (.base 88) [0,1,32,61,64,65,59,14,54,55,37,46,62,60,63,43,44,35,53,45,66,38,2,3,34,15,23,24,41,111,29]) [0,1,2,3,71,61,6,44,45,46,57,11,12,33,14,15,16,48,18,19,49,21,72,23,24,37,26,38,39,29])))) else (if i < 44 then (if i < 42 then (if i < 41 then (.node 1 (.base 116) (.node 0 (.base 92) (.base 103) [0,1,42,33,64,65,59,14,54,55,37,46,62,60,63,43,44,35,53,45,66,38,2,3,34,15,23,24,41,111,29]) [0,1,2,3,53,42,6,44,45,46,57,11,12,33,14,15,16,48,18,19,49,21,72,23,24,37,26,38,39,29]) else (.node 1 (.base 92) (.base 104) [0,1,53,42,43,58,59,46,57,11,12,33,14,16,48,18,19,49,52,27,28,60,2,3,15,21,72,23,24,37,29,229,158,161,163,119,121,122,382,414,416,232,417])) else (if i < 43 then (.node 0 (.base 92) (.node 1 (.base 118) (.base 116) [0,1,60,53,42,6,7,8,68,11,12,14,17,20,72,25,26,27,28,2,3,57,33,15,16,67,66,21,23,24,29]) [0,1,2,3,42,33,34,43,44,57,58,53,54,59,14,15,55,45,37,66,38,46,62,23,24,60,41,27,28,29]) else (.node 1 (.base 119) (.base 107) [0,1,2,3,4,61,6,44,45,9,30,31,32,62,63,64,65,17,34,56,20,21,72,23,24,25,26,38,39,29]))) else (if i < 46 then (if i < 45 then (.node 1 (.base 119) (.base 109) [0,1,2,3,4,42,6,44,45,9,30,31,32,62,63,64,65,17,34,56,20,21,72,23,24,25,26,38,39,29]) else (.node 1 (.base 119) (.base 120) [0,1,2,3,4,61,6,44,59,9,30,31,32,62,63,64,65,17,34,56,20,21,72,23,24,25,26,38,39,29])) else (if i < 47 then (.node 1 (.base 111) (.base 119) [0,1,40,41,71,42,43,7,59,46,10,54,55,13,73,64,74,48,18,19,49,35,72,50,51,37,52,27,28,29]) else (.base 119))))) else (if i < 56 then (if i < 52 then (if i < 50 then (if i < 49 then (.node 1 (.base 92) (.base 107) [0,1,2,3,71,61,43,44,45,46,10,54,55,13,73,15,74,48,18,19,49,21,72,23,24,37,52,27,28,29]) else (.node 1 (.base 92) (.base 109) [0,1,2,3,71,42,43,44,45,46,10,54,55,13,73,15,74,48,18,19,49,21,72,23,24,37,52,27,28,29])) else (if i < 51 then (.node 1 (.base 110) (.base 116) [0,1,2,3,4,5,6,7,59,9,30,31,32,62,63,15,65,17,34,56,20,21,72,23,24,25,52,38,39,29]) else (.node 1 (.base 121) (.base 111) [0,1,2,3,4,42,6,44,59,9,30,31,32,62,63,15,65,17,34,56,20,21,72,23,24,25,52,38,39,29]))) else (if i < 54 then (if i < 53 then (.node 1 (.base 92) (.base 122) [0,1,2,3,71,42,43,58,59,46,10,54,55,13,73,15,74,48,18,19,49,21,72,23,24,37,52,27,28,29]) else (.node 1 (.base 92) (.node 1 (.base 88) (.base 117) [0,1,4,5,6,7,8,9,10,54,55,33,14,16,17,18,66,20,72,25,26,27,28,60,2,3,15,75,23,24,29]) [0,1,2,3,71,61,43,44,45,46,10,54,55,33,14,15,16,48,18,66,49,21,72,23,24,37,52,27,28,29])) else (if i < 55 then (.node 1 (.base 101) (.base 118) [0,1,40,41,4,42,43,44,45,9,30,31,32,33,14,47,16,48,34,66,49,35,72,50,51,37,52,38,39,29]) else (.node 1 (.base 118) (.base 117) [0,1,2,3,53,42,6,7,8,46,10,54,55,33,14,15,16,17,18,66,20,21,72,23,24,25,26,27,28,29])))) else (if i < 60 then (if i < 58 then (if i < 57 then (.node 1 (.base 116) (.base 88) [0,1,2,3,71,61,6,44,45,46,57,11,12,33,14,15,16,48,67,66,49,21,72,23,24,37,26,38,39,29]) else (.node 1 (.base 116) (.base 103) [0,1,2,3,53,42,6,44,45,46,57,11,12,33,14,15,16,48,67,66,49,21,72,23,24,37,26,38,39,29])) else (if i < 59 then (.node 1 (.base 118) (.base 116) [0,1,60,53,42,6,7,8,68,11,12,14,17,20,72,25,26,27,28,2,3,57,33,15,16,67,66,21,23,24,29]) else (.node 0 (.base 116) (.node 2 (.base 123) (.base 0) [0,1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19,20,21,22,23,24,25,26,27,28,29,30,31,32,33,34,35,36,37,38,39,40,41,42,44,69,70,71,45,72,73,74,75,76,77,78,79,80,49,81,82,101,102,103,92,93,83,84,104,86,105,88,106,100,107,108,109,110,111,112,113,114,115,116,117,118,119,120,121,122,123,124]) [0,1,67,68,69,70,42,33,62,71,47,48,57,58,53,54,59,14,72,73,74,55,75,76,77,78,79,80,81,82,83,84,85,86,87,88,89,90]))) else (if i < 62 then (if i < 61 then (.node 0 (.base 88) (.base 117) [0,1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,91,92,17,18,19,20,62,23,24,25,26,27,28,29]) else (.node 1 (.base 97) (.base 117) [0,1,2,3,53,42,6,44,45,9,30,54,55,62,14,15,16,17,34,56,20,75,72,23,24,25,26,38,39,29])) else (if i < 63 then (.node 1 (.base 95) (.base 97) [0,1,2,3,53,42,6,58,59,9,30,31,32,62,14,15,16,17,34,19,20,75,72,23,24,25,26,38,39,29]) else (.node 1 (.base 88) (.base 97) [0,1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19,20,75,72,23,24,25,26,27,28,29])))))))
+/-- Programs in the same order as the words. -/
+def programs : Sparse.Projection.Table Term :=
+  read_recipes% "StudyData/compact-hausdorff.json" 0 179
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
-/-- Recipes starting at table position 64. -/
-def block1 (i : Nat) : Term := (if i < 96 then (if i < 80 then (if i < 72 then (if i < 68 then (if i < 66 then (if i < 65 then (.node 1 (.base 103) (.base 97) [0,1,2,3,53,42,6,7,8,9,10,11,12,13,14,15,16,17,18,19,20,75,72,23,24,25,26,27,28,29]) else (.base 97)) else (if i < 67 then (.node 1 (.base 99) (.base 104) [0,1,2,3,4,5,6,7,8,9,30,31,32,33,14,15,16,17,34,19,20,75,72,23,24,37,26,38,39,29]) else (.node 1 (.base 117) (.node 0 (.base 103) (.base 103) [93,94,95,96,97,65,59,98,99,92,100,101,102,63,114,115,118,119,120,121,106,122,123,124,66,125,126,127,128,129,130]) [0,1,2,3,53,42,6,7,8,9,30,31,32,33,14,15,16,17,34,19,20,75,72,23,24,37,26,38,39,29]))) else (if i < 70 then (if i < 69 then (.node 1 (.base 88) (.base 104) [0,1,2,3,4,5,6,7,8,9,57,11,12,33,14,15,16,17,18,19,20,75,72,23,24,25,26,27,28,29]) else (.node 1 (.base 103) (.base 104) [0,1,2,3,53,42,6,7,8,9,57,11,12,33,14,15,16,17,18,19,20,75,72,23,24,25,26,27,28,29])) else (if i < 71 then (.base 104) else (.node 1 (.base 88) (.base 117) [0,1,4,5,6,7,8,9,10,54,55,33,14,16,17,18,66,20,72,25,26,27,28,60,2,3,15,75,23,24,29])))) else (if i < 76 then (if i < 74 then (if i < 73 then (.node 1 (.base 103) (.base 117) [0,1,2,3,53,42,6,7,8,9,10,54,55,33,14,15,16,17,18,66,20,75,72,23,24,25,26,27,28,29]) else (.node 1 (.base 124) (.base 107) [0,1,2,3,4,61,6,7,8,9,30,31,32,62,63,64,65,17,34,56,20,21,22,23,76,25,26,38,39,29])) else (if i < 75 then (.node 1 (.base 124) (.base 108) [0,1,2,3,4,42,6,7,8,9,30,31,32,62,63,64,65,17,34,56,20,21,22,23,76,25,26,38,39,29]) else (.node 1 (.base 109) (.base 107) [0,1,2,3,4,61,6,7,8,9,30,31,32,62,63,64,65,17,34,56,20,21,72,23,76,25,26,38,39,29]))) else (if i < 78 then (if i < 77 then (.base 109) else (.base 107)) else (if i < 79 then (.base 120) else (.base 111))))) else (if i < 88 then (if i < 84 then (if i < 82 then (if i < 81 then (.base 122) else (.node 1 (.base 99) (.base 15) [0,1,2,3,4,5,6,7,8,9,30,31,32,33,14,15,16,17,34,66,20,35,36,23,24,77,26,38,39,29])) else (if i < 83 then (.node 1 (.base 90) (.base 91) [0,1,40,41,71,42,43,44,45,46,10,54,55,33,14,47,16,48,18,66,49,35,36,50,51,77,52,27,28,29]) else (.node 1 (.base 92) (.base 93) [0,1,2,3,53,42,43,44,45,46,10,54,55,33,14,15,16,48,18,66,49,21,36,23,24,77,52,27,28,29]))) else (if i < 86 then (if i < 85 then (.node 1 (.base 92) (.base 114) [0,1,2,3,53,42,43,44,45,68,57,11,12,33,14,15,16,48,67,66,49,21,36,23,24,77,52,27,28,29]) else (.node 1 (.base 116) (.base 15) [0,1,2,3,53,42,6,58,59,68,57,11,12,33,14,15,16,69,67,66,70,21,36,23,24,77,26,38,39,29])) else (if i < 87 then (.node 1 (.base 92) (.base 99) [0,1,2,3,71,61,43,44,45,46,10,54,55,33,14,15,16,48,18,66,49,21,72,23,24,77,52,27,28,29]) else (.base 101)))) else (if i < 92 then (if i < 90 then (if i < 89 then (.node 1 (.base 92) (.base 117) [0,1,2,3,53,42,43,44,45,46,10,54,55,33,14,15,16,48,18,66,49,21,72,23,24,77,52,27,28,29]) else (.base 90)) else (if i < 91 then (.base 116) else (.base 99))) else (if i < 94 then (if i < 93 then (.base 117) else (.node 1 (.base 110) (.base 6) [0,1,2,3,4,5,6,7,59,9,30,31,32,62,63,15,65,17,34,56,20,21,36,23,24,25,78,38,39,29])) else (if i < 95 then (.node 0 (.base 92) (.base 113) [0,1,2,3,32,33,34,47,48,35,10,11,12,49,103,15,104,45,18,56,38,46,22,23,24,60,105,27,28,29]) else (.base 110)))))) else (if i < 112 then (if i < 104 then (if i < 100 then (if i < 98 then (if i < 97 then (.base 121) else (.node 0 (.base 96) (.base 125) [0,1,2,3,4,5,6,7,8,9,64,65,106,54,59,14,15,55,17,107,66,20,46,50,23,24,25,26,27,51])) else (if i < 99 then (.node 0 (.base 125) (.base 6) [0,1,2,3,42,33,6,7,8,9,64,65,108,54,59,14,15,55,17,109,66,20,46,22,23,24,25,26,110,29]) else (.node 0 (.base 8) (.base 126) [0,1,2,3,42,33,34,43,44,57,58,53,54,59,14,15,55,45,37,66,38,46,50,23,24,25,41,27,64,51]))) else (if i < 102 then (if i < 101 then (.node 1 (.base 96) (.base 125) [0,1,2,3,4,5,6,7,8,9,57,11,12,33,14,15,16,17,67,66,20,21,22,23,24,25,26,27,79,29]) else (.node 1 (.base 94) (.base 125) [0,1,2,3,53,42,43,44,45,46,57,11,12,33,14,15,16,48,67,66,49,21,22,23,24,25,52,27,79,29])) else (if i < 103 then (.node 1 (.base 8) (.base 126) [0,1,2,3,53,42,43,44,45,68,57,11,12,33,14,15,16,48,67,66,49,21,22,23,24,25,52,27,79,29]) else (.node 0 (.base 88) (.base 125) [0,1,2,3,4,5,6,7,8,9,64,65,106,54,59,14,15,55,17,107,66,20,21,62,23,24,25,26,27,29])))) else (if i < 108 then (if i < 106 then (if i < 105 then (.node 0 (.base 92) (.base 125) [0,1,2,3,42,33,34,43,44,35,64,65,53,54,59,14,15,55,45,37,66,38,46,62,23,24,60,41,27,29]) else (.node 0 (.base 118) (.base 126) [0,1,2,3,42,33,6,7,8,57,58,53,54,59,14,15,55,17,109,66,20,46,62,23,24,25,26,27,64,29])) else (if i < 107 then (.node 1 (.base 88) (.base 125) [0,1,2,3,4,5,6,7,8,9,57,11,12,33,14,15,16,17,67,66,20,35,72,23,24,25,26,27,79,29,60,110]) else (.base 125))) else (if i < 110 then (if i < 109 then (.base 126) else (.node 0 (.base 88) (.base 6) [0,1,2,3,4,5,6,7,8,9,64,65,108,54,59,14,15,55,17,109,66,20,21,22,23,24,25,26,111,29])) else (if i < 111 then (.node 0 (.base 102) (.base 92) [0,1,2,3,42,33,6,7,8,9,64,65,108,54,59,14,15,55,17,112,113,20,46,50,23,24,25,26,111,51,139,67,177,178,187,199,173,147,148,165,155,400,267,345,224,180]) else (.node 0 (.base 98) (.base 6) [0,1,2,3,42,33,6,7,8,57,58,53,54,59,14,15,55,17,109,66,20,46,50,23,24,25,26,111,64,29]))))) else (if i < 120 then (if i < 116 then (if i < 114 then (if i < 113 then (.node 1 (.base 88) (.base 6) [0,1,2,3,4,5,6,7,8,9,57,11,12,33,14,15,16,17,67,66,20,35,36,23,24,25,26,80,79,29]) else (.node 1 (.base 8) (.base 127) [0,1,2,3,53,42,43,44,45,46,57,11,12,33,14,15,16,48,67,66,49,21,22,23,24,25,52,80,79,29])) else (if i < 115 then (.base 98) else (.node 0 (.base 92) (.base 88) [0,1,32,61,64,65,59,14,54,55,37,46,62,60,63,43,44,35,53,45,66,38,2,3,34,15,23,24,41,111,29]))) else (if i < 118 then (if i < 117 then (.node 0 (.base 92) (.base 103) [0,1,42,33,64,65,59,14,54,55,37,46,62,60,63,43,44,35,53,45,66,38,2,3,34,15,23,24,41,111,29]) else (.node 0 (.base 118) (.base 92) [0,1,2,3,42,33,6,7,8,57,58,53,54,59,14,15,55,17,109,66,20,46,62,23,24,25,26,111,64,29])) else (if i < 119 then (.node 1 (.base 92) (.base 88) [0,1,2,3,71,61,43,44,45,46,57,11,12,33,14,15,16,48,67,66,49,21,72,23,24,37,52,80,79,29]) else (.node 1 (.base 92) (.base 103) [0,1,2,3,53,42,43,44,45,46,57,11,12,33,14,15,16,48,67,66,49,21,72,23,24,37,52,80,79,29,135,149,155,156,158,161,163,119,120,121,122,123,124,125,126,207,211,212,130,160,227,237])))) else (if i < 124 then (if i < 122 then (if i < 121 then (.base 118) else (.node 0 (.base 88) (.base 88) [93,94,114,115,116,117,118,119,120,121,97,65,106,122,59,98,123,99,92,124,100,66,125,101,126,127,102,128,129,130])) else (if i < 123 then (.node 0 (.base 103) (.base 103) [93,94,95,96,97,65,59,98,99,92,100,101,102,63,114,115,118,119,120,121,106,122,123,124,66,125,126,127,128,129,130]) else (.base 88))) else (if i < 126 then (if i < 125 then (.base 103) else (.node 1 (.base 6) (.base 6) [81,82,83,84,85,86,87,88,89,90,91,92,93,94,95,96,97,98,99,100,101,102,103,104,105,106,107,108,109,29])) else (if i < 127 then (.base 128) else (.base 92)))))))
-set_option maxHeartbeats 0 in
--- The generated table or proof scales with the selected finite theory and witness inventory.
-/-- Recipes starting at table position 128. -/
-def block2 (i : Nat) : Term := (if i < 153 then (if i < 140 then (if i < 134 then (if i < 131 then (if i < 129 then (.node 2 (.base 123) (.base 0) [0,1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19,20,21,22,23,24,25,26,27,28,29,30,31,32,33,34,35,36,37,38,39,40,41,42,44,69,70,71,45,72,73,74,75,76,77,78,79,80,49,81,82,101,102,103,92,93,83,84,104,86,105,88,106,100,107,108,109,110,111,112,113,114,115,116,117,118,119,120,121,122,123,124]) else (if i < 130 then (.base 108) else (.node 3 (.base 99) (.base 0) [0,1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19,20,21,22,23,24,25,26,27,28,29,30,31]))) else (if i < 132 then (.node 3 (.base 101) (.base 0) [0,1,2,3,4,5,6,32,8,9,10,11,12,13,14,15,16,17,18,19,20,21,22,23,24,25,26,27,28,29,30,31]) else (if i < 133 then (.node 0 (.base 8) (.base 93) [0,1,2,3,42,33,34,43,44,35,10,11,12,13,14,15,16,45,18,37,38,46,50,23,24,25,41,27,28,131,179,178,187,221,173,190,175,388,267,345,224,180,139,67,177,165,155]) else (.node 0 (.base 100) (.node 3 (.base 95) (.base 0) [0,1,33,34,32,35,10,12,13,14,15,30,31]) [0,1,2,3,42,33,6,47,48,35,10,11,12,49,14,15,16,17,112,113,20,46,50,23,24,25,26,110,132,131])))) else (if i < 137 then (if i < 135 then (.node 3 (.node 1 (.base 96) (.base 97) [0,1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19,20,21,22,23,24,25,26,27,28,29,60,110]) (.base 0) [0,1,2,3,4,5,6,7,8,9,10,11,36,37,38,15,16,17,18,39,20,21,22,23,24,25,26,27,28,29,30,31]) else (if i < 136 then (.node 0 (.base 105) (.node 3 (.base 97) (.base 0) [0,1,33,34,32,10,38,36,37,15,30,31,2,3,40,23,41,8,35,42,11,16,17,18,39,20,21,22,24,25,26,27,28,29]) [0,1,2,3,42,33,6,7,8,35,49,52,53,54,14,15,55,17,112,113,20,46,50,23,24,25,26,110,132,131]) else (.node 3 (.base 97) (.base 0) [0,1,33,34,32,10,38,36,37,15,30,31,2,3,40,23,41,8,35,42,11,16,17,18,39,20,21,22,24,25,26,27,28,29]))) else (if i < 138 then (.node 4 (.base 89) (.node 3 (.base 88) (.base 0) [43,0,1,6,7,44,45,46,15,17,19,30,31,2,3,4,5,8,9,10,36,37,16,18,20,21,22,23,24,25,26,27,59]) [0,1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19,20,21,22,23,24,25,26,27,28,29,30,31]) else (if i < 139 then (.node 4 (.base 91) (.base 102) [0,1,32,3,33,34,35,36,37,38,39,11,12,13,14,15,40,17,41,42,20,43,44,45,46,25,47,27,28,29,30,31]) else (.node 4 (.base 100) (.base 89) [0,1,2,3,4,48,35,7,37,38,39,49,50,51,14,15,16,17,18,19,52,21,22,23,24,25,26,27,28,29,30,31]))))) else (if i < 146 then (if i < 143 then (if i < 141 then (.node 4 (.base 96) (.base 100) [0,1,2,3,4,34,53,7,8,9,10,54,55,56,14,15,16,17,18,42,20,21,22,23,24,25,26,27,28,57,58,31]) else (if i < 142 then (.node 4 (.base 102) (.base 100) [0,1,2,3,4,48,35,7,8,9,10,54,55,56,14,15,16,17,18,19,52,21,22,23,24,25,26,27,28,57,58,31]) else (.base 129))) else (if i < 144 then (.base 105) else (if i < 145 then (.base 100) else (.node 0 (.base 130) (.base 106) [0,1,2,3,4,5,6,7,8,9,133,11,134,135,136,137,138,17,112,113,20,46,50,23,39,25,26,110,132,131])))) else (if i < 149 then (if i < 147 then (.base 106) else (if i < 148 then (.node 3 (.base 107) (.base 0) [0,1,2,3,4,5,6,7,8,9,10,11,12,13,14,47,16,48,18,39,20,21,22,23,24,25,26,27,28,29,30,31]) else (.node 5 (.base 106) (.base 0) [0,1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19,20,21,22,23,24,25,26,27,28,29,30]))) else (if i < 151 then (if i < 150 then (.node 3 (.base 120) (.base 0) [0,1,2,3,4,5,6,7,8,42,10,11,12,13,14,47,16,48,18,39,20,21,22,23,24,25,26,27,28,29,30,31]) else (.node 3 (.base 111) (.base 0) [0,1,2,3,4,5,6,32,8,42,10,11,12,13,14,47,16,48,18,39,20,21,22,23,24,25,26,27,28,29,30,31])) else (if i < 152 then (.node 0 (.base 113) (.base 100) [0,1,2,3,4,33,6,47,48,9,133,11,134,135,136,15,138,17,112,113,20,46,50,23,24,25,41,110,132,131]) else (.node 4 (.node 3 (.base 116) (.base 0) [43,0,1,2,40,23,41,8,49,50,46,15,16,17,51,52,22,53,54,55,24,30,28,29,31,3,34,32,35,42,36,37,56,57,58,25,26,27,60,61,62,64,93,33,70,76,117,130,126]) (.node 4 (.base 96) (.base 89) [59,0,1,34,53,8,9,10,49,50,51,14,15,17,18,42,60,21,61,31]) [0,1,2,3,4,5,6,7,37,38,39,49,50,51,14,15,16,17,41,42,60,43,22,23,24,25,26,61,62,28,29,30,31])))))) else (if i < 166 then (if i < 159 then (if i < 156 then (if i < 154 then (.node 4 (.base 91) (.base 112) [0,1,2,3,33,34,35,7,8,9,10,11,12,13,14,15,40,17,18,19,60,21,44,45,46,25,47,31,63,64,28,29,30]) else (if i < 155 then (.base 89) else (.node 4 (.base 96) (.base 114) [0,1,2,3,4,34,53,7,8,9,10,54,55,56,14,15,16,17,18,65,60,21,22,23,24,25,26,66,28,57,58,31]))) else (if i < 157 then (.node 4 (.base 127) (.base 114) [0,1,2,3,4,48,35,7,8,9,10,54,55,56,14,15,16,17,18,65,60,21,22,23,24,25,26,66,28,57,58,31]) else (if i < 158 then (.node 4 (.base 112) (.base 114) [0,1,32,3,4,48,35,36,37,38,67,54,55,56,14,15,16,17,41,65,60,43,22,23,24,25,26,31,68,64,28,57,58]) else (.node 3 (.base 116) (.base 0) [43,0,1,2,40,23,41,8,49,50,46,15,16,17,51,52,22,53,54,55,24,30,28,29,31,3,34,32,35,42,36,37,56,57,58,25,26,27,60,61,62,64,93,33,70,76,117,130,126])))) else (if i < 162 then (if i < 160 then (.base 130) else (if i < 161 then (.base 124) else (.base 131))) else (if i < 164 then (if i < 163 then (.base 91) else (.base 93)) else (if i < 165 then (.base 114) else (.base 132))))) else (if i < 172 then (if i < 169 then (if i < 167 then (.base 113) else (if i < 168 then (.node 3 (.node 1 (.base 88) (.base 125) [0,1,2,3,4,5,6,7,8,9,57,11,12,33,14,15,16,17,67,66,20,35,72,23,24,25,26,27,79,29,60,110]) (.base 0) [0,1,2,3,4,5,6,7,8,9,10,44,45,36,37,46,15,16,17,18,19,20,21,22,23,24,25,26,27,28,30,31]) else (.node 3 (.base 125) (.base 0) [0,1,2,3,4,5,34,32,8,9,10,44,45,36,37,46,15,16,17,18,19,20,21,22,23,24,25,26,27,28,30,31]))) else (if i < 170 then (.node 3 (.base 126) (.base 0) [0,1,2,3,4,5,34,32,8,9,49,50,36,37,46,15,16,17,18,19,20,21,22,23,24,25,26,27,28,44,30,31]) else (if i < 171 then (.node 3 (.base 88) (.base 0) [43,0,1,6,7,44,45,46,15,17,19,30,31,2,3,4,5,8,9,10,36,37,16,18,20,21,22,23,24,25,26,27,59]) else (.base 102)))) else (if i < 175 then (if i < 173 then (.node 3 (.base 98) (.base 0) [0,1,2,3,4,5,34,32,8,9,49,50,36,37,46,15,16,17,18,19,20,21,22,23,24,25,26,27,59,44,30,31]) else (if i < 174 then (.base 96) else (.base 127))) else (if i < 177 then (if i < 176 then (.base 133) else (.base 8)) else (if i < 178 then (.base 15) else (.base 16)))))))
-set_option maxHeartbeats 0 in
--- The generated table or proof scales with the selected finite theory and witness inventory.
-/-- The construction for each row in encoded-word order. -/
-def recipe (i : Fin 179) : Term := (if i.val / 64 < 1 then block0 else (if i.val / 64 < 2 then block1 else block2)) i.val
+/-- The construction at each position in this table. -/
+def recipe (i : Fin 179) : Term := programs.get i.val
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
 /-- Map a column and truth value to a signed fact index. -/
-def sign (i : Fin 28) (v : Bool) : Nat := (if i.val < 14 then (if i.val < 7 then (if i.val < 3 then (if i.val < 1 then (if v then 125 else 55) else (if i.val < 2 then (if v then 104 else 57) else (if v then 89 else 58))) else (if i.val < 5 then (if i.val < 4 then (if v then 87 else 59) else (if v then 124 else 60)) else (if i.val < 6 then (if v then 2 else 61) else (if v then 90 else 62)))) else (if i.val < 10 then (if i.val < 8 then (if v then 88 else 63) else (if i.val < 9 then (if v then 75 else 64) else (if v then 91 else 65))) else (if i.val < 12 then (if i.val < 11 then (if v then 92 else 66) else (if v then 93 else 67)) else (if i.val < 13 then (if v then 70 else 94) else (if v then 69 else 95))))) else (if i.val < 21 then (if i.val < 17 then (if i.val < 15 then (if v then 96 else 71) else (if i.val < 16 then (if v then 99 else 72) else (if v then 98 else 73))) else (if i.val < 19 then (if i.val < 18 then (if v then 97 else 74) else (if v then 100 else 77)) else (if i.val < 20 then (if v then 119 else 78) else (if v then 101 else 79)))) else (if i.val < 24 then (if i.val < 22 then (if v then 121 else 80) else (if i.val < 23 then (if v then 120 else 81) else (if v then 105 else 82))) else (if i.val < 26 then (if i.val < 25 then (if v then 122 else 83) else (if v then 123 else 84)) else (if i.val < 27 then (if v then 102 else 85) else (if v then 17 else 86))))))
+def sign (i : Fin 28) (v : Bool) : Nat := (if i.val < 14 then (if i.val < 7 then (if i.val < 3 then (if i.val < 1 then (if v then 69 else 79) else (if i.val < 2 then (if v then 204 else 82) else (if v then 134 else 83))) else (if i.val < 5 then (if i.val < 4 then (if v then 124 else 81) else (if v then 12 else 86)) else (if i.val < 6 then (if v then 3 else 89) else (if v then 142 else 90)))) else (if i.val < 10 then (if i.val < 8 then (if v then 101 else 92) else (if i.val < 9 then (if v then 99 else 93) else (if v then 143 else 94))) else (if i.val < 12 then (if i.val < 11 then (if v then 150 else 95) else (if v then 128 else 96)) else (if i.val < 13 then (if v then 100 else 175) else (if v then 97 else 174))))) else (if i.val < 21 then (if i.val < 17 then (if i.val < 15 then (if v then 173 else 102) else (if i.val < 16 then (if v then 190 else 103) else (if v then 121 else 105))) else (if i.val < 19 then (if i.val < 18 then (if v then 163 else 107) else (if v then 159 else 108)) else (if i.val < 20 then (if v then 88 else 109) else (if v then 120 else 112)))) else (if i.val < 24 then (if i.val < 22 then (if v then 177 else 115) else (if i.val < 23 then (if v then 179 else 116) else (if v then 64 else 56))) else (if i.val < 26 then (if i.val < 25 then (if v then 183 else 87) else (if v then 77 else 117)) else (if i.val < 27 then (if v then 76 else 118) else (if v then 25 else 119))))))
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
 /-- The study assignments realised by topological spaces with carriers in `Type`. -/
@@ -80,16 +75,8 @@ def realisedRows : Set (Fin 28 → Bool) :=
   {r | ∃ X : Type, ∃ t : TopologicalSpace X, @ambient X t ∧ @studyRow X t = r}
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
-/-- Balanced lookup subtree 0 of the witness table. -/
-def witnessTableChunk0 : TopologyByExample.Slices.NatTable := (.branch 64 (.branch 32 (.branch 16 (.branch 8 (.branch 4 (.branch 2 (.branch 1 (.leaf 12288) (.leaf 12296)) (.branch 1 (.leaf 12300) (.leaf 12396))) (.branch 2 (.branch 1 (.leaf 13824) (.leaf 13836)) (.branch 1 (.leaf 13932) (.leaf 14336)))) (.branch 4 (.branch 2 (.branch 1 (.leaf 14344) (.leaf 14348)) (.branch 1 (.leaf 16128) (.leaf 16140))) (.branch 2 (.branch 1 (.leaf 16236) (.leaf 16268)) (.branch 1 (.leaf 16364) (.leaf 16384))))) (.branch 8 (.branch 4 (.branch 2 (.branch 1 (.leaf 16392) (.leaf 24576)) (.branch 1 (.leaf 24584) (.leaf 24640))) (.branch 2 (.branch 1 (.leaf 24648) (.leaf 24680)) (.branch 1 (.leaf 145408) (.leaf 145416)))) (.branch 4 (.branch 2 (.branch 1 (.leaf 145420) (.leaf 212736)) (.branch 1 (.leaf 212748) (.leaf 212876))) (.branch 2 (.branch 1 (.leaf 507884) (.leaf 1060864)) (.branch 1 (.leaf 1060872) (.leaf 1060876)))))) (.branch 16 (.branch 8 (.branch 4 (.branch 2 (.branch 1 (.leaf 1060972) (.leaf 1062400)) (.branch 1 (.leaf 1062412) (.leaf 1062508))) (.branch 2 (.branch 1 (.leaf 1062912) (.leaf 1062920)) (.branch 1 (.leaf 1062924) (.leaf 1064704)))) (.branch 4 (.branch 2 (.branch 1 (.leaf 1064716) (.leaf 1064812)) (.branch 1 (.leaf 1064844) (.leaf 1064960))) (.branch 2 (.branch 1 (.leaf 1064968) (.leaf 1065024)) (.branch 1 (.leaf 1065032) (.leaf 1065064))))) (.branch 8 (.branch 4 (.branch 2 (.branch 1 (.leaf 1073152) (.leaf 1073160)) (.branch 1 (.leaf 1073216) (.leaf 1073224))) (.branch 2 (.branch 1 (.leaf 1073256) (.leaf 1193984)) (.branch 1 (.leaf 1193992) (.leaf 1193996)))) (.branch 4 (.branch 2 (.branch 1 (.leaf 1261312) (.leaf 1261324)) (.branch 1 (.leaf 1261452) (.leaf 1556460))) (.branch 2 (.branch 1 (.leaf 1585152) (.leaf 1585164)) (.branch 1 (.leaf 1585260) (.leaf 1586688))))))) (.branch 32 (.branch 16 (.branch 8 (.branch 4 (.branch 2 (.branch 1 (.leaf 1586700) (.leaf 1586796)) (.branch 1 (.leaf 1587200) (.leaf 1587212))) (.branch 2 (.branch 1 (.leaf 1588992) (.leaf 1589004)) (.branch 1 (.leaf 1589100) (.leaf 1718272)))) (.branch 4 (.branch 2 (.branch 1 (.leaf 1718284) (.leaf 4210688)) (.branch 1 (.leaf 4210696) (.leaf 5259264))) (.branch 2 (.branch 1 (.leaf 5259272) (.leaf 7356416)) (.branch 1 (.leaf 7356480) (.leaf 7356488))))) (.branch 8 (.branch 4 (.branch 2 (.branch 1 (.leaf 7356520) (.leaf 8534016)) (.branch 1 (.leaf 8534024) (.leaf 8534028))) (.branch 2 (.branch 1 (.leaf 8601484) (.leaf 8896492)) (.branch 1 (.leaf 9582592) (.leaf 9582600)))) (.branch 4 (.branch 2 (.branch 1 (.leaf 9582604) (.leaf 9650060)) (.branch 1 (.leaf 9945068) (.leaf 10106880))) (.branch 2 (.branch 1 (.leaf 10106892) (.leaf 16801856)) (.branch 1 (.leaf 16801896) (.leaf 17850432)))))) (.branch 16 (.branch 8 (.branch 4 (.branch 2 (.branch 1 (.leaf 17850472) (.leaf 67124992)) (.branch 1 (.leaf 67125004) (.leaf 67125132))) (.branch 2 (.branch 1 (.leaf 67321600) (.leaf 67321612)) (.branch 1 (.leaf 67321740) (.leaf 68173568)))) (.branch 4 (.branch 2 (.branch 1 (.leaf 68173580) (.leaf 68173708)) (.branch 1 (.leaf 68370176) (.leaf 68370188))) (.branch 2 (.branch 1 (.leaf 68370316) (.leaf 100679424)) (.branch 1 (.leaf 100679436) (.leaf 100679564))))) (.branch 8 (.branch 4 (.branch 2 (.branch 1 (.leaf 100876032) (.leaf 100876044)) (.branch 1 (.leaf 100876172) (.leaf 101728000))) (.branch 2 (.branch 1 (.leaf 101728012) (.leaf 101728140)) (.branch 1 (.leaf 101924608) (.leaf 101924620)))) (.branch 4 (.branch 2 (.branch 1 (.leaf 101924748) (.leaf 102252288)) (.branch 1 (.leaf 102252300) (.leaf 102448896))) (.branch 2 (.branch 1 (.leaf 102448908) (.leaf 117948412)) (.branch 1 (.leaf 126337020) (.leaf 127385596))))))))
-set_option maxHeartbeats 0 in
--- The generated table or proof scales with the selected finite theory and witness inventory.
-/-- Balanced lookup subtree 1 of the witness table. -/
-def witnessTableChunk1 : TopologyByExample.Slices.NatTable := (.branch 25 (.branch 12 (.branch 6 (.branch 3 (.branch 1 (.leaf 127909886) (.branch 1 (.leaf 134193151) (.leaf 134230016))) (.branch 1 (.leaf 134230024) (.branch 1 (.leaf 134230028) (.leaf 134230124)))) (.branch 3 (.branch 1 (.leaf 134231552) (.branch 1 (.leaf 134231564) (.leaf 134231660))) (.branch 1 (.leaf 134232064) (.branch 1 (.leaf 134232072) (.leaf 134232076))))) (.branch 6 (.branch 3 (.branch 1 (.leaf 134233856) (.branch 1 (.leaf 134233868) (.leaf 134233964))) (.branch 1 (.leaf 134233996) (.branch 1 (.leaf 134234092) (.leaf 134234112)))) (.branch 3 (.branch 1 (.leaf 134234120) (.branch 1 (.leaf 134242304) (.leaf 134242312))) (.branch 2 (.branch 1 (.leaf 134242368) (.leaf 134242376)) (.branch 1 (.leaf 134242408) (.leaf 134363136)))))) (.branch 13 (.branch 6 (.branch 3 (.branch 1 (.leaf 134363144) (.branch 1 (.leaf 134363148) (.leaf 134430464))) (.branch 1 (.leaf 134430476) (.branch 1 (.leaf 134430604) (.leaf 134725612)))) (.branch 3 (.branch 1 (.leaf 138428416) (.branch 1 (.leaf 138428424) (.leaf 142751744))) (.branch 2 (.branch 1 (.leaf 142751752) (.leaf 142751756)) (.branch 1 (.leaf 142819212) (.leaf 151019584))))) (.branch 6 (.branch 3 (.branch 1 (.leaf 151019624) (.branch 1 (.leaf 201342720) (.leaf 201342732))) (.branch 1 (.leaf 201342860) (.branch 1 (.leaf 234897152) (.leaf 234897164)))) (.branch 3 (.branch 1 (.leaf 234897292) (.branch 1 (.leaf 235093760) (.leaf 235093772))) (.branch 2 (.branch 1 (.leaf 235093900) (.leaf 252166140)) (.branch 1 (.leaf 260554748) (.leaf 268410879)))))))
-set_option maxHeartbeats 0 in
--- The generated table or proof scales with the selected finite theory and witness inventory.
 /-- The increasing witness table, checked structurally in one traversal. -/
-def witnessTable : TopologyByExample.Slices.NatTable := (.branch 128 witnessTableChunk0 witnessTableChunk1)
+def witnessTable : TopologyByExample.Slices.NatTable := read_words% "StudyData/compact-hausdorff.json" 0 179
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
 /-- The strictly increasing natural-number encodings of the selected witness assignments. -/
@@ -129,7 +116,7 @@ set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
 /-- Check the ambient hypotheses and all signed columns for this row. -/
 def ok (i : Fin 179) : Bool :=
-  check library.tables [18, 54] sign (recipe i) (witnessRows i)
+  check library.tables [29, 16] sign (recipe i) (witnessRows i)
 
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
@@ -138,9 +125,9 @@ private theorem checked : ∀ i, ok i = true := by decide +kernel
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
 theorem profile (i : Fin 179) :
-    library.model.Agrees ((recipe i).space library.model) [18, 54] ∧
+    library.model.Agrees ((recipe i).space library.model) [29, 16] ∧
     Realises properties ((recipe i).space library.model) (witnessRows i) :=
-  check_sound library.valid [18, 54] sign properties binding (recipe i) (witnessRows i) (checked i)
+  check_sound library.valid [29, 16] sign properties binding (recipe i) (witnessRows i) (checked i)
 
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
@@ -154,7 +141,7 @@ set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
 theorem witnessRows_realised (i : Fin 179) : witnessRows i ∈ realisedRows :=
   ⟨(recipe i).space library.model, inferInstance,
-    ⟨(profile i).1 18 (by decide), (profile i).1 54 (by decide)⟩,
+    ⟨(profile i).1 29 (by decide), (profile i).1 16 (by decide)⟩,
     realises i⟩
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
@@ -163,4 +150,564 @@ theorem lower_bound : 179 ≤ realisedRows.ncard :=
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
 assert_standard_axioms lower_bound
+
+namespace Conditional1
+set_option maxHeartbeats 0 in
+-- The generated table or proof scales with the selected finite theory and witness inventory.
+/-- Conditional construction programs. -/
+def programs : Sparse.Projection.Table Term :=
+  read_recipes% "StudyData/compact-hausdorff.json" 1 19
+set_option maxHeartbeats 0 in
+-- The generated table or proof scales with the selected finite theory and witness inventory.
+/-- The construction at each position in this table. -/
+def recipe (i : Fin 19) : Term := programs.get i.val
+set_option maxHeartbeats 0 in
+-- The generated table or proof scales with the selected finite theory and witness inventory.
+/-- Signed rows in the order of the recipes under these assumptions. -/
+def words : NatTable := read_words% "StudyData/compact-hausdorff.json" 1 19
+set_option maxHeartbeats 0 in
+-- The generated table or proof scales with the selected finite theory and witness inventory.
+/-- Interpret each word in the same property order as the unconditional witnesses. -/
+def row (i : Fin 19) (j : Fin 28) := (words.get i.val).testBit j.val
+set_option maxHeartbeats 0 in
+-- The generated table or proof scales with the selected finite theory and witness inventory.
+private theorem checked (branchAxiom1 : TopologyByExample.SuslinLine.ExistsBinarySouslinTree) : ∀ i : Fin 19,
+    check (Branch0.models branchAxiom1).tables [29, 16] sign (recipe i) (row i) = true := by
+  simp only [Library.tables, Branch0.models, apply_ite Seed.facts, Branch0.seed0, Branch0.seed1, Branch0.seed2, Branch0.seed3, Branch0.seed4, Branch0.seed5, Seed.derive]
+  decide +kernel
+set_option maxHeartbeats 0 in
+-- The generated table or proof scales with the selected finite theory and witness inventory.
+theorem profile (branchAxiom1 : TopologyByExample.SuslinLine.ExistsBinarySouslinTree) (i : Fin 19) :
+    (Branch0.models branchAxiom1).model.Agrees ((recipe i).space (Branch0.models branchAxiom1).model) [29, 16] ∧
+    Realises properties ((recipe i).space (Branch0.models branchAxiom1).model) (row i) :=
+  check_sound (Branch0.models branchAxiom1).valid [29, 16] sign properties binding (recipe i) (row i) ((checked branchAxiom1) i)
+set_option maxHeartbeats 0 in
+-- The generated table or proof scales with the selected finite theory and witness inventory.
+assert_standard_axioms profile
+end Conditional1
+
+namespace Conditional2
+set_option maxHeartbeats 0 in
+-- The generated table or proof scales with the selected finite theory and witness inventory.
+/-- Conditional construction programs. -/
+def programs : Sparse.Projection.Table Term :=
+  read_recipes% "StudyData/compact-hausdorff.json" 2 11
+set_option maxHeartbeats 0 in
+-- The generated table or proof scales with the selected finite theory and witness inventory.
+/-- The construction at each position in this table. -/
+def recipe (i : Fin 11) : Term := programs.get i.val
+set_option maxHeartbeats 0 in
+-- The generated table or proof scales with the selected finite theory and witness inventory.
+/-- Signed rows in the order of the recipes under these assumptions. -/
+def words : NatTable := read_words% "StudyData/compact-hausdorff.json" 2 11
+set_option maxHeartbeats 0 in
+-- The generated table or proof scales with the selected finite theory and witness inventory.
+/-- Interpret each word in the same property order as the unconditional witnesses. -/
+def row (i : Fin 11) (j : Fin 28) := (words.get i.val).testBit j.val
+set_option maxHeartbeats 0 in
+-- The generated table or proof scales with the selected finite theory and witness inventory.
+private theorem checked (branchAxiom1 : TopologyByExample.CardinalCharacteristics.boundingNumber = Cardinal.aleph 1) : ∀ i : Fin 11,
+    check (Branch1.models branchAxiom1).tables [29, 16] sign (recipe i) (row i) = true := by
+  simp only [Library.tables, Branch1.models, apply_ite Seed.facts, Branch1.seed0, Branch1.seed1, Branch1.seed2, Branch1.seed3, Seed.derive]
+  decide +kernel
+set_option maxHeartbeats 0 in
+-- The generated table or proof scales with the selected finite theory and witness inventory.
+theorem profile (branchAxiom1 : TopologyByExample.CardinalCharacteristics.boundingNumber = Cardinal.aleph 1) (i : Fin 11) :
+    (Branch1.models branchAxiom1).model.Agrees ((recipe i).space (Branch1.models branchAxiom1).model) [29, 16] ∧
+    Realises properties ((recipe i).space (Branch1.models branchAxiom1).model) (row i) :=
+  check_sound (Branch1.models branchAxiom1).valid [29, 16] sign properties binding (recipe i) (row i) ((checked branchAxiom1) i)
+set_option maxHeartbeats 0 in
+-- The generated table or proof scales with the selected finite theory and witness inventory.
+assert_standard_axioms profile
+end Conditional2
+
+namespace Conditional3
+set_option maxHeartbeats 0 in
+-- The generated table or proof scales with the selected finite theory and witness inventory.
+/-- Conditional construction programs. -/
+def programs : Sparse.Projection.Table Term :=
+  read_recipes% "StudyData/compact-hausdorff.json" 3 32
+set_option maxHeartbeats 0 in
+-- The generated table or proof scales with the selected finite theory and witness inventory.
+/-- The construction at each position in this table. -/
+def recipe (i : Fin 32) : Term := programs.get i.val
+set_option maxHeartbeats 0 in
+-- The generated table or proof scales with the selected finite theory and witness inventory.
+/-- Signed rows in the order of the recipes under these assumptions. -/
+def words : NatTable := read_words% "StudyData/compact-hausdorff.json" 3 32
+set_option maxHeartbeats 0 in
+-- The generated table or proof scales with the selected finite theory and witness inventory.
+/-- Interpret each word in the same property order as the unconditional witnesses. -/
+def row (i : Fin 32) (j : Fin 28) := (words.get i.val).testBit j.val
+set_option maxHeartbeats 0 in
+-- The generated table or proof scales with the selected finite theory and witness inventory.
+private theorem checked (branchAxiom1 : Cardinal.continuum.{0} = Cardinal.aleph 1) : ∀ i : Fin 32,
+    check (Branch2.models branchAxiom1).tables [29, 16] sign (recipe i) (row i) = true := by
+  simp only [Library.tables, Branch2.models, apply_ite Seed.facts, Branch2.seed0, Branch2.seed1, Branch2.seed2, Branch2.seed3, Branch2.seed4, Branch2.seed5, Branch2.seed6, Branch2.seed7, Branch2.seed8, Branch2.seed9, Branch2.seed10, Branch2.seed11, Branch2.seed12, Branch2.seed13, Branch2.seed14, Branch2.seed15, Branch2.seed16, Branch2.seed17, Branch2.seed18, Branch2.seed19, Branch2.seed20, Branch2.seed21, Branch2.seed22, Branch2.seed23, Branch2.seed24, Branch2.seed25, Branch2.seed26, Branch2.seed27, Branch2.seed28, Branch2.seed29, Branch2.seed30, Branch2.seed31, Branch2.seed32, Branch2.seed33, Branch2.seed34, Branch2.seed35, Branch2.seed36, Branch2.seed37, Branch2.seed38, Branch2.seed39, Branch2.seed40, Branch2.seed41, Branch2.seed42, Branch2.seed43, Branch2.seed44, Seed.derive]
+  decide +kernel
+set_option maxHeartbeats 0 in
+-- The generated table or proof scales with the selected finite theory and witness inventory.
+theorem profile (branchAxiom1 : Cardinal.continuum.{0} = Cardinal.aleph 1) (i : Fin 32) :
+    (Branch2.models branchAxiom1).model.Agrees ((recipe i).space (Branch2.models branchAxiom1).model) [29, 16] ∧
+    Realises properties ((recipe i).space (Branch2.models branchAxiom1).model) (row i) :=
+  check_sound (Branch2.models branchAxiom1).valid [29, 16] sign properties binding (recipe i) (row i) ((checked branchAxiom1) i)
+set_option maxHeartbeats 0 in
+-- The generated table or proof scales with the selected finite theory and witness inventory.
+assert_standard_axioms profile
+end Conditional3
+
+namespace Conditional4
+set_option maxHeartbeats 0 in
+-- The generated table or proof scales with the selected finite theory and witness inventory.
+/-- Conditional construction programs. -/
+def programs : Sparse.Projection.Table Term :=
+  read_recipes% "StudyData/compact-hausdorff.json" 4 1
+set_option maxHeartbeats 0 in
+-- The generated table or proof scales with the selected finite theory and witness inventory.
+/-- The construction at each position in this table. -/
+def recipe (i : Fin 1) : Term := programs.get i.val
+set_option maxHeartbeats 0 in
+-- The generated table or proof scales with the selected finite theory and witness inventory.
+/-- Signed rows in the order of the recipes under these assumptions. -/
+def words : NatTable := read_words% "StudyData/compact-hausdorff.json" 4 1
+set_option maxHeartbeats 0 in
+-- The generated table or proof scales with the selected finite theory and witness inventory.
+/-- Interpret each word in the same property order as the unconditional witnesses. -/
+def row (i : Fin 1) (j : Fin 28) := (words.get i.val).testBit j.val
+set_option maxHeartbeats 0 in
+-- The generated table or proof scales with the selected finite theory and witness inventory.
+private theorem checked (branchAxiom1 : 2 ^ (Cardinal.aleph 1 : Cardinal.{0}) = Cardinal.continuum) : ∀ i : Fin 1,
+    check (Branch3.models branchAxiom1).tables [29, 16] sign (recipe i) (row i) = true := by
+  simp only [Library.tables, Branch3.models, apply_ite Seed.facts, Branch3.seed0, Seed.derive]
+  decide +kernel
+set_option maxHeartbeats 0 in
+-- The generated table or proof scales with the selected finite theory and witness inventory.
+theorem profile (branchAxiom1 : 2 ^ (Cardinal.aleph 1 : Cardinal.{0}) = Cardinal.continuum) (i : Fin 1) :
+    (Branch3.models branchAxiom1).model.Agrees ((recipe i).space (Branch3.models branchAxiom1).model) [29, 16] ∧
+    Realises properties ((recipe i).space (Branch3.models branchAxiom1).model) (row i) :=
+  check_sound (Branch3.models branchAxiom1).valid [29, 16] sign properties binding (recipe i) (row i) ((checked branchAxiom1) i)
+set_option maxHeartbeats 0 in
+-- The generated table or proof scales with the selected finite theory and witness inventory.
+assert_standard_axioms profile
+end Conditional4
+
+namespace Conditional5
+set_option maxHeartbeats 0 in
+-- The generated table or proof scales with the selected finite theory and witness inventory.
+/-- Conditional construction programs. -/
+def programs : Sparse.Projection.Table Term :=
+  read_recipes% "StudyData/compact-hausdorff.json" 5 137
+set_option maxHeartbeats 0 in
+-- The generated table or proof scales with the selected finite theory and witness inventory.
+/-- The construction at each position in this table. -/
+def recipe (i : Fin 137) : Term := programs.get i.val
+set_option maxHeartbeats 0 in
+-- The generated table or proof scales with the selected finite theory and witness inventory.
+/-- Signed rows in the order of the recipes under these assumptions. -/
+def words : NatTable := read_words% "StudyData/compact-hausdorff.json" 5 137
+set_option maxHeartbeats 0 in
+-- The generated table or proof scales with the selected finite theory and witness inventory.
+/-- Interpret each word in the same property order as the unconditional witnesses. -/
+def row (i : Fin 137) (j : Fin 28) := (words.get i.val).testBit j.val
+set_option maxHeartbeats 0 in
+-- The generated table or proof scales with the selected finite theory and witness inventory.
+private theorem checked (branchAxiom1 : TopologyByExample.OrdinalCombinatorics.Diamond) : ∀ i : Fin 137,
+    check (Branch4.models branchAxiom1).tables [29, 16] sign (recipe i) (row i) = true := by
+  simp only [Library.tables, Branch4.models, apply_ite Seed.facts, Branch4.seed0, Branch4.seed1, Branch4.seed2, Branch4.seed3, Branch4.seed4, Branch4.seed5, Branch4.seed6, Branch4.seed7, Branch4.seed8, Branch4.seed9, Branch4.seed10, Branch4.seed11, Branch4.seed12, Branch4.seed13, Branch4.seed14, Branch4.seed15, Branch4.seed16, Branch4.seed17, Branch4.seed18, Branch4.seed19, Branch4.seed20, Branch4.seed21, Branch4.seed22, Branch4.seed23, Branch4.seed24, Branch4.seed25, Branch4.seed26, Branch4.seed27, Branch4.seed28, Branch4.seed29, Branch4.seed30, Branch4.seed31, Branch4.seed32, Branch4.seed33, Branch4.seed34, Branch4.seed35, Branch4.seed36, Branch4.seed37, Branch4.seed38, Branch4.seed39, Branch4.seed40, Branch4.seed41, Branch4.seed42, Branch4.seed43, Branch4.seed44, Branch4.seed45, Branch4.seed46, Branch4.seed47, Branch4.seed48, Branch4.seed49, Branch4.seed50, Branch4.seed51, Branch4.seed52, Branch4.seed53, Branch4.seed54, Branch4.seed55, Branch4.seed56, Branch4.seed57, Branch4.seed58, Branch4.seed59, Branch4.seed60, Branch4.seed61, Branch4.seed62, Branch4.seed63, Branch4.seed64, Branch4.seed65, Branch4.seed66, Branch4.seed67, Branch4.seed68, Branch4.seed69, Branch4.seed70, Branch4.seed71, Branch4.seed72, Branch4.seed73, Branch4.seed74, Branch4.seed75, Branch4.seed76, Branch4.seed77, Branch4.seed78, Branch4.seed79, Branch4.seed80, Branch4.seed81, Branch4.seed82, Branch4.seed83, Branch4.seed84, Branch4.seed85, Branch4.seed86, Branch4.seed87, Branch4.seed88, Branch4.seed89, Branch4.seed90, Branch4.seed91, Branch4.seed92, Branch4.seed93, Branch4.seed94, Branch4.seed95, Branch4.seed96, Branch4.seed97, Seed.derive]
+  decide +kernel
+set_option maxHeartbeats 0 in
+-- The generated table or proof scales with the selected finite theory and witness inventory.
+theorem profile (branchAxiom1 : TopologyByExample.OrdinalCombinatorics.Diamond) (i : Fin 137) :
+    (Branch4.models branchAxiom1).model.Agrees ((recipe i).space (Branch4.models branchAxiom1).model) [29, 16] ∧
+    Realises properties ((recipe i).space (Branch4.models branchAxiom1).model) (row i) :=
+  check_sound (Branch4.models branchAxiom1).valid [29, 16] sign properties binding (recipe i) (row i) ((checked branchAxiom1) i)
+set_option maxHeartbeats 0 in
+-- The generated table or proof scales with the selected finite theory and witness inventory.
+assert_standard_axioms profile
+end Conditional5
+
+namespace Conditional6
+set_option maxHeartbeats 0 in
+-- The generated table or proof scales with the selected finite theory and witness inventory.
+/-- Conditional construction programs. -/
+def programs : Sparse.Projection.Table Term :=
+  read_recipes% "StudyData/compact-hausdorff.json" 6 8
+set_option maxHeartbeats 0 in
+-- The generated table or proof scales with the selected finite theory and witness inventory.
+/-- The construction at each position in this table. -/
+def recipe (i : Fin 8) : Term := programs.get i.val
+set_option maxHeartbeats 0 in
+-- The generated table or proof scales with the selected finite theory and witness inventory.
+/-- Signed rows in the order of the recipes under these assumptions. -/
+def words : NatTable := read_words% "StudyData/compact-hausdorff.json" 6 8
+set_option maxHeartbeats 0 in
+-- The generated table or proof scales with the selected finite theory and witness inventory.
+/-- Interpret each word in the same property order as the unconditional witnesses. -/
+def row (i : Fin 8) (j : Fin 28) := (words.get i.val).testBit j.val
+set_option maxHeartbeats 0 in
+-- The generated table or proof scales with the selected finite theory and witness inventory.
+private theorem checked (branchAxiom1 : TopologyByExample.SetTheory.MartinsAxiomSigmaCentredFull) (branchAxiom2 : ¬(Cardinal.continuum.{0} = Cardinal.aleph 1)) : ∀ i : Fin 8,
+    check (Branch5.models branchAxiom1 branchAxiom2).tables [29, 16] sign (recipe i) (row i) = true := by
+  simp only [Library.tables, Branch5.models, apply_ite Seed.facts, Branch5.seed0, Branch5.seed1, Branch5.seed2, Branch5.seed3, Branch5.seed4, Branch5.seed5, Branch5.seed6, Seed.derive]
+  decide +kernel
+set_option maxHeartbeats 0 in
+-- The generated table or proof scales with the selected finite theory and witness inventory.
+theorem profile (branchAxiom1 : TopologyByExample.SetTheory.MartinsAxiomSigmaCentredFull) (branchAxiom2 : ¬(Cardinal.continuum.{0} = Cardinal.aleph 1)) (i : Fin 8) :
+    (Branch5.models branchAxiom1 branchAxiom2).model.Agrees ((recipe i).space (Branch5.models branchAxiom1 branchAxiom2).model) [29, 16] ∧
+    Realises properties ((recipe i).space (Branch5.models branchAxiom1 branchAxiom2).model) (row i) :=
+  check_sound (Branch5.models branchAxiom1 branchAxiom2).valid [29, 16] sign properties binding (recipe i) (row i) ((checked branchAxiom1 branchAxiom2) i)
+set_option maxHeartbeats 0 in
+-- The generated table or proof scales with the selected finite theory and witness inventory.
+assert_standard_axioms profile
+end Conditional6
+
+namespace Conditional7
+set_option maxHeartbeats 0 in
+-- The generated table or proof scales with the selected finite theory and witness inventory.
+/-- Conditional construction programs. -/
+def programs : Sparse.Projection.Table Term :=
+  read_recipes% "StudyData/compact-hausdorff.json" 7 19
+set_option maxHeartbeats 0 in
+-- The generated table or proof scales with the selected finite theory and witness inventory.
+/-- The construction at each position in this table. -/
+def recipe (i : Fin 19) : Term := programs.get i.val
+set_option maxHeartbeats 0 in
+-- The generated table or proof scales with the selected finite theory and witness inventory.
+/-- Signed rows in the order of the recipes under these assumptions. -/
+def words : NatTable := read_words% "StudyData/compact-hausdorff.json" 7 19
+set_option maxHeartbeats 0 in
+-- The generated table or proof scales with the selected finite theory and witness inventory.
+/-- Interpret each word in the same property order as the unconditional witnesses. -/
+def row (i : Fin 19) (j : Fin 28) := (words.get i.val).testBit j.val
+set_option maxHeartbeats 0 in
+-- The generated table or proof scales with the selected finite theory and witness inventory.
+private theorem checked (branchAxiom1 : TopologyByExample.CardinalCharacteristics.splittingNumber = Cardinal.aleph 1) (branchAxiom2 : 2 ^ (Cardinal.aleph 1 : Cardinal.{0}) = Cardinal.continuum) : ∀ i : Fin 19,
+    check (Branch6.models branchAxiom1 branchAxiom2).tables [29, 16] sign (recipe i) (row i) = true := by
+  simp only [Library.tables, Branch6.models, apply_ite Seed.facts, Branch6.seed0, Branch6.seed1, Branch6.seed2, Branch6.seed3, Branch6.seed4, Branch6.seed5, Branch6.seed6, Branch6.seed7, Branch6.seed8, Seed.derive]
+  decide +kernel
+set_option maxHeartbeats 0 in
+-- The generated table or proof scales with the selected finite theory and witness inventory.
+theorem profile (branchAxiom1 : TopologyByExample.CardinalCharacteristics.splittingNumber = Cardinal.aleph 1) (branchAxiom2 : 2 ^ (Cardinal.aleph 1 : Cardinal.{0}) = Cardinal.continuum) (i : Fin 19) :
+    (Branch6.models branchAxiom1 branchAxiom2).model.Agrees ((recipe i).space (Branch6.models branchAxiom1 branchAxiom2).model) [29, 16] ∧
+    Realises properties ((recipe i).space (Branch6.models branchAxiom1 branchAxiom2).model) (row i) :=
+  check_sound (Branch6.models branchAxiom1 branchAxiom2).valid [29, 16] sign properties binding (recipe i) (row i) ((checked branchAxiom1 branchAxiom2) i)
+set_option maxHeartbeats 0 in
+-- The generated table or proof scales with the selected finite theory and witness inventory.
+assert_standard_axioms profile
+end Conditional7
+
+namespace Conditional8
+set_option maxHeartbeats 0 in
+-- The generated table or proof scales with the selected finite theory and witness inventory.
+/-- Conditional construction programs. -/
+def programs : Sparse.Projection.Table Term :=
+  read_recipes% "StudyData/compact-hausdorff.json" 8 5
+set_option maxHeartbeats 0 in
+-- The generated table or proof scales with the selected finite theory and witness inventory.
+/-- The construction at each position in this table. -/
+def recipe (i : Fin 5) : Term := programs.get i.val
+set_option maxHeartbeats 0 in
+-- The generated table or proof scales with the selected finite theory and witness inventory.
+/-- Signed rows in the order of the recipes under these assumptions. -/
+def words : NatTable := read_words% "StudyData/compact-hausdorff.json" 8 5
+set_option maxHeartbeats 0 in
+-- The generated table or proof scales with the selected finite theory and witness inventory.
+/-- Interpret each word in the same property order as the unconditional witnesses. -/
+def row (i : Fin 5) (j : Fin 28) := (words.get i.val).testBit j.val
+set_option maxHeartbeats 0 in
+-- The generated table or proof scales with the selected finite theory and witness inventory.
+private theorem checked (branchAxiom1 : TopologyByExample.CardinalCharacteristics.splittingNumber = Cardinal.aleph 1) (branchAxiom2 : ¬(Cardinal.continuum.{0} = Cardinal.aleph 1)) (branchAxiom3 : ¬(2 ^ (Cardinal.aleph 1 : Cardinal.{0}) = Cardinal.continuum)) : ∀ i : Fin 5,
+    check (Branch7.models branchAxiom1 branchAxiom2 branchAxiom3).tables [29, 16] sign (recipe i) (row i) = true := by
+  simp only [Library.tables, Branch7.models, apply_ite Seed.facts, Branch7.seed0, Branch7.seed1, Branch7.seed2, Seed.derive]
+  decide +kernel
+set_option maxHeartbeats 0 in
+-- The generated table or proof scales with the selected finite theory and witness inventory.
+theorem profile (branchAxiom1 : TopologyByExample.CardinalCharacteristics.splittingNumber = Cardinal.aleph 1) (branchAxiom2 : ¬(Cardinal.continuum.{0} = Cardinal.aleph 1)) (branchAxiom3 : ¬(2 ^ (Cardinal.aleph 1 : Cardinal.{0}) = Cardinal.continuum)) (i : Fin 5) :
+    (Branch7.models branchAxiom1 branchAxiom2 branchAxiom3).model.Agrees ((recipe i).space (Branch7.models branchAxiom1 branchAxiom2 branchAxiom3).model) [29, 16] ∧
+    Realises properties ((recipe i).space (Branch7.models branchAxiom1 branchAxiom2 branchAxiom3).model) (row i) :=
+  check_sound (Branch7.models branchAxiom1 branchAxiom2 branchAxiom3).valid [29, 16] sign properties binding (recipe i) (row i) ((checked branchAxiom1 branchAxiom2 branchAxiom3) i)
+set_option maxHeartbeats 0 in
+-- The generated table or proof scales with the selected finite theory and witness inventory.
+assert_standard_axioms profile
+end Conditional8
+
+namespace Conditional9
+set_option maxHeartbeats 0 in
+-- The generated table or proof scales with the selected finite theory and witness inventory.
+/-- Conditional construction programs. -/
+def programs : Sparse.Projection.Table Term :=
+  read_recipes% "StudyData/compact-hausdorff.json" 9 3
+set_option maxHeartbeats 0 in
+-- The generated table or proof scales with the selected finite theory and witness inventory.
+/-- The construction at each position in this table. -/
+def recipe (i : Fin 3) : Term := programs.get i.val
+set_option maxHeartbeats 0 in
+-- The generated table or proof scales with the selected finite theory and witness inventory.
+/-- Signed rows in the order of the recipes under these assumptions. -/
+def words : NatTable := read_words% "StudyData/compact-hausdorff.json" 9 3
+set_option maxHeartbeats 0 in
+-- The generated table or proof scales with the selected finite theory and witness inventory.
+/-- Interpret each word in the same property order as the unconditional witnesses. -/
+def row (i : Fin 3) (j : Fin 28) := (words.get i.val).testBit j.val
+set_option maxHeartbeats 0 in
+-- The generated table or proof scales with the selected finite theory and witness inventory.
+private theorem checked (branchAxiom1 : ¬(TopologyByExample.CardinalCharacteristics.splittingNumber = Cardinal.aleph 1)) (branchAxiom2 : 2 ^ (Cardinal.aleph 1 : Cardinal.{0}) = Cardinal.continuum) : ∀ i : Fin 3,
+    check (Branch8.models branchAxiom1 branchAxiom2).tables [29, 16] sign (recipe i) (row i) = true := by
+  simp only [Library.tables, Branch8.models, apply_ite Seed.facts, Branch8.seed0, Branch8.seed1, Seed.derive]
+  decide +kernel
+set_option maxHeartbeats 0 in
+-- The generated table or proof scales with the selected finite theory and witness inventory.
+theorem profile (branchAxiom1 : ¬(TopologyByExample.CardinalCharacteristics.splittingNumber = Cardinal.aleph 1)) (branchAxiom2 : 2 ^ (Cardinal.aleph 1 : Cardinal.{0}) = Cardinal.continuum) (i : Fin 3) :
+    (Branch8.models branchAxiom1 branchAxiom2).model.Agrees ((recipe i).space (Branch8.models branchAxiom1 branchAxiom2).model) [29, 16] ∧
+    Realises properties ((recipe i).space (Branch8.models branchAxiom1 branchAxiom2).model) (row i) :=
+  check_sound (Branch8.models branchAxiom1 branchAxiom2).valid [29, 16] sign properties binding (recipe i) (row i) ((checked branchAxiom1 branchAxiom2) i)
+set_option maxHeartbeats 0 in
+-- The generated table or proof scales with the selected finite theory and witness inventory.
+assert_standard_axioms profile
+end Conditional9
+
+namespace Conditional10
+set_option maxHeartbeats 0 in
+-- The generated table or proof scales with the selected finite theory and witness inventory.
+/-- Conditional construction programs. -/
+def programs : Sparse.Projection.Table Term :=
+  read_recipes% "StudyData/compact-hausdorff.json" 10 6
+set_option maxHeartbeats 0 in
+-- The generated table or proof scales with the selected finite theory and witness inventory.
+/-- The construction at each position in this table. -/
+def recipe (i : Fin 6) : Term := programs.get i.val
+set_option maxHeartbeats 0 in
+-- The generated table or proof scales with the selected finite theory and witness inventory.
+/-- Signed rows in the order of the recipes under these assumptions. -/
+def words : NatTable := read_words% "StudyData/compact-hausdorff.json" 10 6
+set_option maxHeartbeats 0 in
+-- The generated table or proof scales with the selected finite theory and witness inventory.
+/-- Interpret each word in the same property order as the unconditional witnesses. -/
+def row (i : Fin 6) (j : Fin 28) := (words.get i.val).testBit j.val
+set_option maxHeartbeats 0 in
+-- The generated table or proof scales with the selected finite theory and witness inventory.
+private theorem checked (branchAxiom1 : ¬(TopologyByExample.CardinalCharacteristics.splittingNumber = Cardinal.aleph 1)) (branchAxiom2 : ¬(Cardinal.continuum.{0} = Cardinal.aleph 1)) (branchAxiom3 : ¬(2 ^ (Cardinal.aleph 1 : Cardinal.{0}) = Cardinal.continuum)) : ∀ i : Fin 6,
+    check (Branch9.models branchAxiom1 branchAxiom2 branchAxiom3).tables [29, 16] sign (recipe i) (row i) = true := by
+  simp only [Library.tables, Branch9.models, apply_ite Seed.facts, Branch9.seed0, Branch9.seed1, Branch9.seed2, Seed.derive]
+  decide +kernel
+set_option maxHeartbeats 0 in
+-- The generated table or proof scales with the selected finite theory and witness inventory.
+theorem profile (branchAxiom1 : ¬(TopologyByExample.CardinalCharacteristics.splittingNumber = Cardinal.aleph 1)) (branchAxiom2 : ¬(Cardinal.continuum.{0} = Cardinal.aleph 1)) (branchAxiom3 : ¬(2 ^ (Cardinal.aleph 1 : Cardinal.{0}) = Cardinal.continuum)) (i : Fin 6) :
+    (Branch9.models branchAxiom1 branchAxiom2 branchAxiom3).model.Agrees ((recipe i).space (Branch9.models branchAxiom1 branchAxiom2 branchAxiom3).model) [29, 16] ∧
+    Realises properties ((recipe i).space (Branch9.models branchAxiom1 branchAxiom2 branchAxiom3).model) (row i) :=
+  check_sound (Branch9.models branchAxiom1 branchAxiom2 branchAxiom3).valid [29, 16] sign properties binding (recipe i) (row i) ((checked branchAxiom1 branchAxiom2 branchAxiom3) i)
+set_option maxHeartbeats 0 in
+-- The generated table or proof scales with the selected finite theory and witness inventory.
+assert_standard_axioms profile
+end Conditional10
+
+namespace Conditional11
+set_option maxHeartbeats 0 in
+-- The generated table or proof scales with the selected finite theory and witness inventory.
+/-- Conditional construction programs. -/
+def programs : Sparse.Projection.Table Term :=
+  read_recipes% "StudyData/compact-hausdorff.json" 11 3
+set_option maxHeartbeats 0 in
+-- The generated table or proof scales with the selected finite theory and witness inventory.
+/-- The construction at each position in this table. -/
+def recipe (i : Fin 3) : Term := programs.get i.val
+set_option maxHeartbeats 0 in
+-- The generated table or proof scales with the selected finite theory and witness inventory.
+/-- Signed rows in the order of the recipes under these assumptions. -/
+def words : NatTable := read_words% "StudyData/compact-hausdorff.json" 11 3
+set_option maxHeartbeats 0 in
+-- The generated table or proof scales with the selected finite theory and witness inventory.
+/-- Interpret each word in the same property order as the unconditional witnesses. -/
+def row (i : Fin 3) (j : Fin 28) := (words.get i.val).testBit j.val
+set_option maxHeartbeats 0 in
+-- The generated table or proof scales with the selected finite theory and witness inventory.
+private theorem checked (branchAxiom1 : TopologyByExample.SuslinLine.ExistsBinarySouslinTree) (branchAxiom2 : TopologyByExample.SetTheory.MartinsAxiomSigmaCentredFull) (branchAxiom3 : ¬(Cardinal.continuum.{0} = Cardinal.aleph 1)) : ∀ i : Fin 3,
+    check (Branch10.models branchAxiom1 branchAxiom2 branchAxiom3).tables [29, 16] sign (recipe i) (row i) = true := by
+  simp only [Library.tables, Branch10.models, apply_ite Seed.facts, Branch10.seed0, Branch10.seed1, Branch10.seed2, Branch10.seed3, Branch10.seed4, Seed.derive]
+  decide +kernel
+set_option maxHeartbeats 0 in
+-- The generated table or proof scales with the selected finite theory and witness inventory.
+theorem profile (branchAxiom1 : TopologyByExample.SuslinLine.ExistsBinarySouslinTree) (branchAxiom2 : TopologyByExample.SetTheory.MartinsAxiomSigmaCentredFull) (branchAxiom3 : ¬(Cardinal.continuum.{0} = Cardinal.aleph 1)) (i : Fin 3) :
+    (Branch10.models branchAxiom1 branchAxiom2 branchAxiom3).model.Agrees ((recipe i).space (Branch10.models branchAxiom1 branchAxiom2 branchAxiom3).model) [29, 16] ∧
+    Realises properties ((recipe i).space (Branch10.models branchAxiom1 branchAxiom2 branchAxiom3).model) (row i) :=
+  check_sound (Branch10.models branchAxiom1 branchAxiom2 branchAxiom3).valid [29, 16] sign properties binding (recipe i) (row i) ((checked branchAxiom1 branchAxiom2 branchAxiom3) i)
+set_option maxHeartbeats 0 in
+-- The generated table or proof scales with the selected finite theory and witness inventory.
+assert_standard_axioms profile
+end Conditional11
+
+namespace Conditional12
+set_option maxHeartbeats 0 in
+-- The generated table or proof scales with the selected finite theory and witness inventory.
+/-- Conditional construction programs. -/
+def programs : Sparse.Projection.Table Term :=
+  read_recipes% "StudyData/compact-hausdorff.json" 12 4
+set_option maxHeartbeats 0 in
+-- The generated table or proof scales with the selected finite theory and witness inventory.
+/-- The construction at each position in this table. -/
+def recipe (i : Fin 4) : Term := programs.get i.val
+set_option maxHeartbeats 0 in
+-- The generated table or proof scales with the selected finite theory and witness inventory.
+/-- Signed rows in the order of the recipes under these assumptions. -/
+def words : NatTable := read_words% "StudyData/compact-hausdorff.json" 12 4
+set_option maxHeartbeats 0 in
+-- The generated table or proof scales with the selected finite theory and witness inventory.
+/-- Interpret each word in the same property order as the unconditional witnesses. -/
+def row (i : Fin 4) (j : Fin 28) := (words.get i.val).testBit j.val
+set_option maxHeartbeats 0 in
+-- The generated table or proof scales with the selected finite theory and witness inventory.
+private theorem checked (branchAxiom1 : TopologyByExample.SuslinLine.ExistsBinarySouslinTree) (branchAxiom2 : TopologyByExample.CardinalCharacteristics.splittingNumber = Cardinal.aleph 1) (branchAxiom3 : 2 ^ (Cardinal.aleph 1 : Cardinal.{0}) = Cardinal.continuum) : ∀ i : Fin 4,
+    check (Branch11.models branchAxiom1 branchAxiom2 branchAxiom3).tables [29, 16] sign (recipe i) (row i) = true := by
+  simp only [Library.tables, Branch11.models, apply_ite Seed.facts, Branch11.seed0, Branch11.seed1, Branch11.seed2, Branch11.seed3, Seed.derive]
+  decide +kernel
+set_option maxHeartbeats 0 in
+-- The generated table or proof scales with the selected finite theory and witness inventory.
+theorem profile (branchAxiom1 : TopologyByExample.SuslinLine.ExistsBinarySouslinTree) (branchAxiom2 : TopologyByExample.CardinalCharacteristics.splittingNumber = Cardinal.aleph 1) (branchAxiom3 : 2 ^ (Cardinal.aleph 1 : Cardinal.{0}) = Cardinal.continuum) (i : Fin 4) :
+    (Branch11.models branchAxiom1 branchAxiom2 branchAxiom3).model.Agrees ((recipe i).space (Branch11.models branchAxiom1 branchAxiom2 branchAxiom3).model) [29, 16] ∧
+    Realises properties ((recipe i).space (Branch11.models branchAxiom1 branchAxiom2 branchAxiom3).model) (row i) :=
+  check_sound (Branch11.models branchAxiom1 branchAxiom2 branchAxiom3).valid [29, 16] sign properties binding (recipe i) (row i) ((checked branchAxiom1 branchAxiom2 branchAxiom3) i)
+set_option maxHeartbeats 0 in
+-- The generated table or proof scales with the selected finite theory and witness inventory.
+assert_standard_axioms profile
+end Conditional12
+
+namespace Conditional13
+set_option maxHeartbeats 0 in
+-- The generated table or proof scales with the selected finite theory and witness inventory.
+/-- Conditional construction programs. -/
+def programs : Sparse.Projection.Table Term :=
+  read_recipes% "StudyData/compact-hausdorff.json" 13 3
+set_option maxHeartbeats 0 in
+-- The generated table or proof scales with the selected finite theory and witness inventory.
+/-- The construction at each position in this table. -/
+def recipe (i : Fin 3) : Term := programs.get i.val
+set_option maxHeartbeats 0 in
+-- The generated table or proof scales with the selected finite theory and witness inventory.
+/-- Signed rows in the order of the recipes under these assumptions. -/
+def words : NatTable := read_words% "StudyData/compact-hausdorff.json" 13 3
+set_option maxHeartbeats 0 in
+-- The generated table or proof scales with the selected finite theory and witness inventory.
+/-- Interpret each word in the same property order as the unconditional witnesses. -/
+def row (i : Fin 3) (j : Fin 28) := (words.get i.val).testBit j.val
+set_option maxHeartbeats 0 in
+-- The generated table or proof scales with the selected finite theory and witness inventory.
+private theorem checked (branchAxiom1 : TopologyByExample.SuslinLine.ExistsBinarySouslinTree) (branchAxiom2 : TopologyByExample.CardinalCharacteristics.splittingNumber = Cardinal.aleph 1) (branchAxiom3 : ¬(Cardinal.continuum.{0} = Cardinal.aleph 1)) (branchAxiom4 : ¬(2 ^ (Cardinal.aleph 1 : Cardinal.{0}) = Cardinal.continuum)) : ∀ i : Fin 3,
+    check (Branch12.models branchAxiom1 branchAxiom2 branchAxiom3 branchAxiom4).tables [29, 16] sign (recipe i) (row i) = true := by
+  simp only [Library.tables, Branch12.models, apply_ite Seed.facts, Branch12.seed0, Branch12.seed1, Branch12.seed2, Seed.derive]
+  decide +kernel
+set_option maxHeartbeats 0 in
+-- The generated table or proof scales with the selected finite theory and witness inventory.
+theorem profile (branchAxiom1 : TopologyByExample.SuslinLine.ExistsBinarySouslinTree) (branchAxiom2 : TopologyByExample.CardinalCharacteristics.splittingNumber = Cardinal.aleph 1) (branchAxiom3 : ¬(Cardinal.continuum.{0} = Cardinal.aleph 1)) (branchAxiom4 : ¬(2 ^ (Cardinal.aleph 1 : Cardinal.{0}) = Cardinal.continuum)) (i : Fin 3) :
+    (Branch12.models branchAxiom1 branchAxiom2 branchAxiom3 branchAxiom4).model.Agrees ((recipe i).space (Branch12.models branchAxiom1 branchAxiom2 branchAxiom3 branchAxiom4).model) [29, 16] ∧
+    Realises properties ((recipe i).space (Branch12.models branchAxiom1 branchAxiom2 branchAxiom3 branchAxiom4).model) (row i) :=
+  check_sound (Branch12.models branchAxiom1 branchAxiom2 branchAxiom3 branchAxiom4).valid [29, 16] sign properties binding (recipe i) (row i) ((checked branchAxiom1 branchAxiom2 branchAxiom3 branchAxiom4) i)
+set_option maxHeartbeats 0 in
+-- The generated table or proof scales with the selected finite theory and witness inventory.
+assert_standard_axioms profile
+end Conditional13
+
+namespace Conditional14
+set_option maxHeartbeats 0 in
+-- The generated table or proof scales with the selected finite theory and witness inventory.
+/-- Conditional construction programs. -/
+def programs : Sparse.Projection.Table Term :=
+  read_recipes% "StudyData/compact-hausdorff.json" 14 3
+set_option maxHeartbeats 0 in
+-- The generated table or proof scales with the selected finite theory and witness inventory.
+/-- The construction at each position in this table. -/
+def recipe (i : Fin 3) : Term := programs.get i.val
+set_option maxHeartbeats 0 in
+-- The generated table or proof scales with the selected finite theory and witness inventory.
+/-- Signed rows in the order of the recipes under these assumptions. -/
+def words : NatTable := read_words% "StudyData/compact-hausdorff.json" 14 3
+set_option maxHeartbeats 0 in
+-- The generated table or proof scales with the selected finite theory and witness inventory.
+/-- Interpret each word in the same property order as the unconditional witnesses. -/
+def row (i : Fin 3) (j : Fin 28) := (words.get i.val).testBit j.val
+set_option maxHeartbeats 0 in
+-- The generated table or proof scales with the selected finite theory and witness inventory.
+private theorem checked (branchAxiom1 : TopologyByExample.SuslinLine.ExistsBinarySouslinTree) (branchAxiom2 : ¬(TopologyByExample.CardinalCharacteristics.splittingNumber = Cardinal.aleph 1)) (branchAxiom3 : ¬(Cardinal.continuum.{0} = Cardinal.aleph 1)) (branchAxiom4 : ¬(2 ^ (Cardinal.aleph 1 : Cardinal.{0}) = Cardinal.continuum)) : ∀ i : Fin 3,
+    check (Branch13.models branchAxiom1 branchAxiom2 branchAxiom3 branchAxiom4).tables [29, 16] sign (recipe i) (row i) = true := by
+  simp only [Library.tables, Branch13.models, apply_ite Seed.facts, Branch13.seed0, Branch13.seed1, Branch13.seed2, Seed.derive]
+  decide +kernel
+set_option maxHeartbeats 0 in
+-- The generated table or proof scales with the selected finite theory and witness inventory.
+theorem profile (branchAxiom1 : TopologyByExample.SuslinLine.ExistsBinarySouslinTree) (branchAxiom2 : ¬(TopologyByExample.CardinalCharacteristics.splittingNumber = Cardinal.aleph 1)) (branchAxiom3 : ¬(Cardinal.continuum.{0} = Cardinal.aleph 1)) (branchAxiom4 : ¬(2 ^ (Cardinal.aleph 1 : Cardinal.{0}) = Cardinal.continuum)) (i : Fin 3) :
+    (Branch13.models branchAxiom1 branchAxiom2 branchAxiom3 branchAxiom4).model.Agrees ((recipe i).space (Branch13.models branchAxiom1 branchAxiom2 branchAxiom3 branchAxiom4).model) [29, 16] ∧
+    Realises properties ((recipe i).space (Branch13.models branchAxiom1 branchAxiom2 branchAxiom3 branchAxiom4).model) (row i) :=
+  check_sound (Branch13.models branchAxiom1 branchAxiom2 branchAxiom3 branchAxiom4).valid [29, 16] sign properties binding (recipe i) (row i) ((checked branchAxiom1 branchAxiom2 branchAxiom3 branchAxiom4) i)
+set_option maxHeartbeats 0 in
+-- The generated table or proof scales with the selected finite theory and witness inventory.
+assert_standard_axioms profile
+end Conditional14
+
+namespace Conditional15
+set_option maxHeartbeats 0 in
+-- The generated table or proof scales with the selected finite theory and witness inventory.
+/-- Conditional construction programs. -/
+def programs : Sparse.Projection.Table Term :=
+  read_recipes% "StudyData/compact-hausdorff.json" 15 3
+set_option maxHeartbeats 0 in
+-- The generated table or proof scales with the selected finite theory and witness inventory.
+/-- The construction at each position in this table. -/
+def recipe (i : Fin 3) : Term := programs.get i.val
+set_option maxHeartbeats 0 in
+-- The generated table or proof scales with the selected finite theory and witness inventory.
+/-- Signed rows in the order of the recipes under these assumptions. -/
+def words : NatTable := read_words% "StudyData/compact-hausdorff.json" 15 3
+set_option maxHeartbeats 0 in
+-- The generated table or proof scales with the selected finite theory and witness inventory.
+/-- Interpret each word in the same property order as the unconditional witnesses. -/
+def row (i : Fin 3) (j : Fin 28) := (words.get i.val).testBit j.val
+set_option maxHeartbeats 0 in
+-- The generated table or proof scales with the selected finite theory and witness inventory.
+private theorem checked (branchAxiom1 : TopologyByExample.SetTheory.MartinsAxiomKappa (Cardinal.aleph 1)) (branchAxiom2 : TopologyByExample.OrdinalCombinatorics.ExistsNSVTower) : ∀ i : Fin 3,
+    check (Branch14.models branchAxiom1 branchAxiom2).tables [29, 16] sign (recipe i) (row i) = true := by
+  simp only [Library.tables, Branch14.models, apply_ite Seed.facts, Branch14.seed0, Seed.derive]
+  decide +kernel
+set_option maxHeartbeats 0 in
+-- The generated table or proof scales with the selected finite theory and witness inventory.
+theorem profile (branchAxiom1 : TopologyByExample.SetTheory.MartinsAxiomKappa (Cardinal.aleph 1)) (branchAxiom2 : TopologyByExample.OrdinalCombinatorics.ExistsNSVTower) (i : Fin 3) :
+    (Branch14.models branchAxiom1 branchAxiom2).model.Agrees ((recipe i).space (Branch14.models branchAxiom1 branchAxiom2).model) [29, 16] ∧
+    Realises properties ((recipe i).space (Branch14.models branchAxiom1 branchAxiom2).model) (row i) :=
+  check_sound (Branch14.models branchAxiom1 branchAxiom2).valid [29, 16] sign properties binding (recipe i) (row i) ((checked branchAxiom1 branchAxiom2) i)
+set_option maxHeartbeats 0 in
+-- The generated table or proof scales with the selected finite theory and witness inventory.
+assert_standard_axioms profile
+end Conditional15
+
+namespace Conditional16
+set_option maxHeartbeats 0 in
+-- The generated table or proof scales with the selected finite theory and witness inventory.
+/-- Conditional construction programs. -/
+def programs : Sparse.Projection.Table Term :=
+  read_recipes% "StudyData/compact-hausdorff.json" 16 2
+set_option maxHeartbeats 0 in
+-- The generated table or proof scales with the selected finite theory and witness inventory.
+/-- The construction at each position in this table. -/
+def recipe (i : Fin 2) : Term := programs.get i.val
+set_option maxHeartbeats 0 in
+-- The generated table or proof scales with the selected finite theory and witness inventory.
+/-- Signed rows in the order of the recipes under these assumptions. -/
+def words : NatTable := read_words% "StudyData/compact-hausdorff.json" 16 2
+set_option maxHeartbeats 0 in
+-- The generated table or proof scales with the selected finite theory and witness inventory.
+/-- Interpret each word in the same property order as the unconditional witnesses. -/
+def row (i : Fin 2) (j : Fin 28) := (words.get i.val).testBit j.val
+set_option maxHeartbeats 0 in
+-- The generated table or proof scales with the selected finite theory and witness inventory.
+private theorem checked (branchAxiom1 : TopologyByExample.SuslinLine.ExistsBinarySouslinTree) (branchAxiom2 : TopologyByExample.SetTheory.MartinsAxiomSigmaCentredFull) (branchAxiom3 : ¬(Cardinal.continuum.{0} = Cardinal.aleph 1)) (branchAxiom4 : TopologyByExample.OrdinalCombinatorics.ExistsSigmaCentredNSVTower) : ∀ i : Fin 2,
+    check (Branch15.models branchAxiom1 branchAxiom2 branchAxiom3 branchAxiom4).tables [29, 16] sign (recipe i) (row i) = true := by
+  simp only [Library.tables, Branch15.models, apply_ite Seed.facts, Branch15.seed0, Branch15.seed1, Branch15.seed2, Seed.derive]
+  decide +kernel
+set_option maxHeartbeats 0 in
+-- The generated table or proof scales with the selected finite theory and witness inventory.
+theorem profile (branchAxiom1 : TopologyByExample.SuslinLine.ExistsBinarySouslinTree) (branchAxiom2 : TopologyByExample.SetTheory.MartinsAxiomSigmaCentredFull) (branchAxiom3 : ¬(Cardinal.continuum.{0} = Cardinal.aleph 1)) (branchAxiom4 : TopologyByExample.OrdinalCombinatorics.ExistsSigmaCentredNSVTower) (i : Fin 2) :
+    (Branch15.models branchAxiom1 branchAxiom2 branchAxiom3 branchAxiom4).model.Agrees ((recipe i).space (Branch15.models branchAxiom1 branchAxiom2 branchAxiom3 branchAxiom4).model) [29, 16] ∧
+    Realises properties ((recipe i).space (Branch15.models branchAxiom1 branchAxiom2 branchAxiom3 branchAxiom4).model) (row i) :=
+  check_sound (Branch15.models branchAxiom1 branchAxiom2 branchAxiom3 branchAxiom4).valid [29, 16] sign properties binding (recipe i) (row i) ((checked branchAxiom1 branchAxiom2 branchAxiom3 branchAxiom4) i)
+set_option maxHeartbeats 0 in
+-- The generated table or proof scales with the selected finite theory and witness inventory.
+assert_standard_axioms profile
+end Conditional16
 end TopologyByExample.Slices.CompactHausdorff.Witnesses

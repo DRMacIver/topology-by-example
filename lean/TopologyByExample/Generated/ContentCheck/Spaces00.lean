@@ -612,10 +612,10 @@ public theorem certd700b8b23efd3cb5 (required_pos_ch : Cardinal.continuum.{0} = 
 public theorem cert2ae27aace826c854 (required_pos_ch : Cardinal.continuum.{0} = Cardinal.aleph 1) : ¬(TopologyByExample.HomogeneousSpace TopologyByExample.AsymmetricBaireMillerSet) :=
     TopologyByExample.AsymmetricBaireMillerSet.not_homogeneousSpace required_pos_ch
 -- asymmetric-baire-miller-set: metrizable = true
-public theorem cert084c5e3feee119f9 (required_pos_ch : Cardinal.continuum.{0} = Cardinal.aleph 1) : TopologicalSpace.MetrizableSpace TopologyByExample.AsymmetricBaireMillerSet :=
+public theorem cert084c5e3feee119f9 (_required_pos_ch : Cardinal.continuum.{0} = Cardinal.aleph 1) : TopologicalSpace.MetrizableSpace TopologyByExample.AsymmetricBaireMillerSet :=
     TopologyByExample.AsymmetricBaireMillerSet.metrizableSpace
 -- asymmetric-baire-miller-set: second-countable = true
-public theorem cert55cc7081a051f7d1 (required_pos_ch : Cardinal.continuum.{0} = Cardinal.aleph 1) : SecondCountableTopology TopologyByExample.AsymmetricBaireMillerSet :=
+public theorem cert55cc7081a051f7d1 (_required_pos_ch : Cardinal.continuum.{0} = Cardinal.aleph 1) : SecondCountableTopology TopologyByExample.AsymmetricBaireMillerSet :=
     TopologyByExample.AsymmetricBaireMillerSet.secondCountableTopology
 -- Condition nonempty of asymmetric-baire-miller-set
 public theorem cert190720aec797897d (required_pos_ch : Cardinal.continuum.{0} = Cardinal.aleph 1) : Nonempty TopologyByExample.AsymmetricBaireMillerSet :=
@@ -3343,7 +3343,7 @@ public theorem certf6af01a13976c465 (required_pos_ch : Cardinal.continuum.{0} = 
 public theorem certffc827724a384f01 (required_pos_ch : Cardinal.continuum.{0} = Cardinal.aleph 1) : ¬(TopologicalSpace.IsCompletelyMetrizableSpace TopologyByExample.SpecialLuzinSpace) :=
     TopologyByExample.SpecialLuzinSpace.not_isCompletelyMetrizableSpace required_pos_ch
 -- special-luzin-set: metrizable = true
-public theorem cert4888c07f850907d5 (required_pos_ch : Cardinal.continuum.{0} = Cardinal.aleph 1) : TopologicalSpace.MetrizableSpace TopologyByExample.SpecialLuzinSpace :=
+public theorem cert4888c07f850907d5 (_required_pos_ch : Cardinal.continuum.{0} = Cardinal.aleph 1) : TopologicalSpace.MetrizableSpace TopologyByExample.SpecialLuzinSpace :=
     TopologyByExample.SpecialLuzinSpace.metrizableSpace
 -- special-luzin-set: omega-menger = false
 public theorem cert8d311b612ed434e5 (required_pos_ch : Cardinal.continuum.{0} = Cardinal.aleph 1) : ¬(TopologyByExample.CoverGames.Wins .omega .fin .sequence TopologyByExample.SpecialLuzinSpace) :=
@@ -3355,13 +3355,13 @@ public theorem cert4e54f1b440468518 (required_pos_ch : Cardinal.continuum.{0} = 
 public theorem certfcf2a26f20c2f8e1 (required_pos_ch : Cardinal.continuum.{0} = Cardinal.aleph 1) : ¬ IsMeagre (Set.univ : Set TopologyByExample.SpecialLuzinSpace) :=
     TopologyByExample.SpecialLuzinSpace.secondCategory required_pos_ch
 -- special-luzin-set: second-countable = true
-public theorem certf6b72cb3da9abcfa (required_pos_ch : Cardinal.continuum.{0} = Cardinal.aleph 1) : SecondCountableTopology TopologyByExample.SpecialLuzinSpace :=
+public theorem certf6b72cb3da9abcfa (_required_pos_ch : Cardinal.continuum.{0} = Cardinal.aleph 1) : SecondCountableTopology TopologyByExample.SpecialLuzinSpace :=
     TopologyByExample.SpecialLuzinSpace.secondCountableTopology
 -- special-luzin-set: sigma-compact = false
 public theorem certeaf64169dcf1a56f (required_pos_ch : Cardinal.continuum.{0} = Cardinal.aleph 1) : ¬(SigmaCompactSpace TopologyByExample.SpecialLuzinSpace) :=
     TopologyByExample.SpecialLuzinSpace.not_sigmaCompactSpace required_pos_ch
 -- special-luzin-set: zero-dimensional = true
-public theorem cert17392e347a345202 (required_pos_ch : Cardinal.continuum.{0} = Cardinal.aleph 1) : ZeroDimensionalSpace TopologyByExample.SpecialLuzinSpace :=
+public theorem cert17392e347a345202 (_required_pos_ch : Cardinal.continuum.{0} = Cardinal.aleph 1) : ZeroDimensionalSpace TopologyByExample.SpecialLuzinSpace :=
     TopologyByExample.SpecialLuzinSpace.zeroDimensionalSpace
 -- Result special-luzin-set/construction: Luzin property
 noncomputable example := @TopologyByExample.SpecialLuzinSpace.isLuzinSet
@@ -3494,13 +3494,13 @@ noncomputable example (required_pos_ch : Cardinal.continuum.{0} = Cardinal.aleph
 public theorem cert468fa43d4d2f9cb8 (required_pos_ch : Cardinal.continuum.{0} = Cardinal.aleph 1) : HereditarilyLindelofSpace TopologyByExample.TsabanSpace :=
     TopologyByExample.TsabanSpace.hereditarilyLindelofSpace required_pos_ch
 -- tsaban-space: t2 = true
-public theorem cert2143ab9fc0f00e90 (required_pos_ch : Cardinal.continuum.{0} = Cardinal.aleph 1) : T2Space TopologyByExample.TsabanSpace :=
+public theorem cert2143ab9fc0f00e90 (_required_pos_ch : Cardinal.continuum.{0} = Cardinal.aleph 1) : T2Space TopologyByExample.TsabanSpace :=
     inferInstance
 -- tsaban-space: van-douwen-d-space = false
 public theorem cert9951d4adc4cd0de7 (required_pos_ch : Cardinal.continuum.{0} = Cardinal.aleph 1) : ¬(TopologyByExample.VanDouwenDSpace (TopologyByExample.TsabanSpace)) :=
     TopologyByExample.TsabanSpace.not_vanDouwenDSpace required_pos_ch
 -- tsaban-space: zero-dimensional = true
-public theorem cert3c317c5897e51088 (required_pos_ch : Cardinal.continuum.{0} = Cardinal.aleph 1) : ZeroDimensionalSpace TopologyByExample.TsabanSpace :=
+public theorem cert3c317c5897e51088 (_required_pos_ch : Cardinal.continuum.{0} = Cardinal.aleph 1) : ZeroDimensionalSpace TopologyByExample.TsabanSpace :=
     inferInstance
 -- Condition nonempty of tsaban-space
 public theorem cert009ac453027cea7c (required_pos_ch : Cardinal.continuum.{0} = Cardinal.aleph 1) : Nonempty TopologyByExample.TsabanSpace :=

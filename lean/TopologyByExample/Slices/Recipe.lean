@@ -138,6 +138,25 @@ structure Bank (p : Meaning) where
   /-- Its inference rules, including implications applied to its result. -/
   get : ℕ → Transfer p op
 
+/-- A directed implication valid on every space. -/
+structure Implication (p : Meaning) where
+  /-- Required facts on this space. -/
+  premises : List ℕ
+  /-- Deduced fact. -/
+  result : ℕ
+  /-- The corresponding proof. -/
+  proof : ∀ x, Needs p x (p x result) premises
+
+/-- Even indices name shared implications, odd indices name local transfers. -/
+def Bank.extend {p : Meaning} (global : ℕ → Implication p) (f : Operation)
+    (localRule : Option (ℕ → Transfer p f)) : Bank p :=
+  ⟨f, fun i ↦
+    let r := global (i / 2)
+    let step : Transfer p f := ⟨⟨[], [], r.premises, r.result⟩, fun x y ↦ r.proof (f x y)⟩
+    match localRule with
+    | none => step
+    | some entries => if i % 2 = 0 then step else entries (i / 2)⟩
+
 /-- A reusable library. The recipe data do not occur in this structure. -/
 structure Library (p : Meaning) where
   /-- Examples. -/
@@ -225,6 +244,45 @@ private theorem run_sound (v : Valid m t) (op : ℕ) {x y : TopCat.{0}} {xs ys :
       · exact v.rule op i x y (restrictFacts hx h.1.1) (restrictFacts hy h.1.2)
           (restrictFacts hz h.2)
     · exact hz
+
+namespace Seed
+variable {p : Meaning}
+
+/-- Replay the named space's own derivation from its direct facts and its arguments.
+This gives named constructions the same rule semantics as anonymous recipes. -/
+def checked (b : Bank p) (x y : Seed p) (direct steps facts : List ℕ) : Bool :=
+  let bits := steps.foldl
+    (fun z i ↦ (b.get i).rule.fire (mask x.facts) (mask y.facts) z) (mask direct)
+  facts.all bits.testBit
+
+private theorem claims {x : TopCat.{0}} {xs : List ℕ} (h : ∀ i ∈ xs, p x i) :
+    Claims p x xs := by
+  induction xs with
+  | nil => trivial
+  | cons a xs ih => exact ⟨h a List.mem_cons_self, ih fun i hi ↦ h i (List.mem_cons_of_mem _ hi)⟩
+
+theorem derived (b : Bank p) (x y : Seed p) (direct steps facts : List ℕ)
+    (raw : Claims p (b.op x.space y.space) direct)
+    (ok : checked b x y direct steps facts = true) :
+    Claims p (b.op x.space y.space) facts := by
+  let lib : Library p := ⟨fun _ ↦ x, fun _ ↦ b⟩
+  apply claims
+  have h := run_sound lib.valid 0 (x := x.space) (y := y.space)
+    (mask_sound (xs := x.facts) (Library.claims_sound x.proof))
+    (mask_sound (xs := y.facts) (Library.claims_sound y.proof)) steps
+    (mask_sound (xs := direct) (Library.claims_sound raw))
+  exact restrictFacts h ok
+
+/-- Bundle a named example and the verified consequences of its direct facts. -/
+def derive (b : Bank p) (x y : Seed p) (direct steps facts : List ℕ)
+    (raw : Claims p (b.op x.space y.space) direct)
+    (ok : checked b x y direct steps facts = true) : Seed p :=
+  ⟨b.op x.space y.space, facts, derived b x y direct steps facts raw ok⟩
+
+/-- Give a carrier to the implication rules before entering its asserted facts. -/
+def empty (p : Meaning) (x : TopCat.{0}) : Seed p := ⟨x, [], trivial⟩
+
+end Seed
 
 /-- Every inferred fact holds of the space constructed by the recipe. -/
 theorem Term.sound (v : Valid m t) (e : Term) : m.Sound (e.space m) (e.facts t) := by

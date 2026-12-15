@@ -12,30 +12,53 @@ from study_witness_certificate import (
 from study_import_plan import SourceParts, ImportSpec
 
 
-def term(t):
-    if isinstance(t, int):
-        return f"(.base {t})"
-    op, left, *right, steps = t
-    return f"(.node {op} {term(left)} {term(right[0] if right else 0)} [{','.join(map(str, steps))}])"
+def dag(rows):
+    """Share construction subtrees across all the roots of one axiom context."""
+    nodes = {}
+
+    def visit(t):
+        if isinstance(t, int):
+            node = (t,)
+        else:
+            op, left, *right, steps = t
+            x = visit(left)
+            y = visit(right[0]) if right else x
+            node = (op, x, y, *steps)
+        return nodes.setdefault(node, len(nodes))
+
+    roots = [visit(t) for t, _ in rows]
+    return [[w for _, w in rows], roots, *nodes]
 
 
-def render(c, s, atoms, rows, prefix):
+def render(c, s, atoms, table, prefix):
+    from study_data import encoded, digest
+    from topology_by_example.construction_lean import _application, _binders
+
+    rows, groups = table
     n, m = len(s.properties), len(rows)
     ordered = sorted(rows, key=lambda item: item[1])
     if not m or len({w for _, w in ordered}) != m:
         raise ValueError("recipe rows must be nonempty and distinct")
-    lines = _study_row_defs(c, s.properties, ambient=s.ambient)
-    parts = []
-    for start in range(0, m, 64):
-        key = f"block{start // 64}"
-        vals = [term(t) for t, _ in ordered[start : start + 64]]
-        lines.append(
-            f"/-- Recipes starting at table position {start}. -/\ndef {key} ({'i' if len(vals) > 1 else '_i'} : Nat) : Term := {lookup(vals, start=start)}"
+    data = encoded([dag(ordered), *(dag(values) for _, _, _, values in groups)])
+    path = f"StudyData/{s.id}.json"
+    lines = [
+        f"-- {path} sha256 {digest(data)}",
+        *_study_row_defs(c, s.properties, ambient=s.ambient),
+    ]
+
+    def recipes(group, count):
+        doc = (
+            "Conditional construction programs."
+            if group
+            else "Programs in the same order as the words."
         )
-        parts.append(key)
-    lines.append(
-        f"/-- The construction for each row in encoded-word order. -/\ndef recipe (i : Fin {m}) : Term := {lookup(parts, 'i.val / 64')} i.val"
-    )
+        return f"""/-- {doc} -/
+def programs : Sparse.Projection.Table Term :=
+  read_recipes% "{path}" {group} {count}
+/-- The construction at each position in this table. -/
+def recipe (i : Fin {count}) : Term := programs.get i.val"""
+
+    lines.append(recipes(0, m))
     signs = [
         f"(if v then {atoms.index([p, True])} else {atoms.index([p, False])})"
         for p in s.properties
@@ -85,10 +108,51 @@ theorem witnessRows_realised (i : Fin {m}) : witnessRows i ∈ realisedRows :=
     witnesses = [{"pattern": format(w, f"0{n}b")[::-1]} for _, w in ordered]
     lines.extend(
         counting_declarations(
-            witnesses, n, ambient=s.ambient, table_proof=proof.splitlines()
+            witnesses,
+            n,
+            ambient=s.ambient,
+            table_proof=proof.splitlines(),
+            table_source=f'read_words% "{path}" 0 {m}',
         )
     )
-    imports = [*_REQUIRED_IMPORTS, "TopologyByExample.Generated.Recipes.Library"]
+    for group, (idx, size, ax, values) in enumerate(groups, 1):
+        # Forget the axiom proofs before kernel evaluation. Every projection
+        # of Seed.facts reduces to closed data, even on a dependent carrier.
+        reduce = ["Library.tables", f"Branch{idx}.models"]
+        if size:
+            reduce.extend(
+                [
+                    "apply_ite Seed.facts",
+                    *(f"Branch{idx}.seed{i}" for i in range(size)),
+                    "Seed.derive",
+                ]
+            )
+        count = len(values)
+        args = _binders(c, ax)
+        lib = _application(f"Branch{idx}.models", ax)
+        checked = _application("checked", ax)
+        lines.append(f"""
+namespace Conditional{group}
+{recipes(group, count)}
+/-- Signed rows in the order of the recipes under these assumptions. -/
+def words : NatTable := read_words% "{path}" {group} {count}
+/-- Interpret each word in the same property order as the unconditional witnesses. -/
+def row (i : Fin {count}) (j : Fin {n}) := (words.get i.val).testBit j.val
+private theorem checked{args} : ∀ i : Fin {count},
+    check {lib}.tables {ambient} sign (recipe i) (row i) = true := by
+  simp only [{", ".join(reduce)}]
+  decide +kernel
+theorem profile{args} (i : Fin {count}) :
+    {lib}.model.Agrees ((recipe i).space {lib}.model) {ambient} ∧
+    Realises properties ((recipe i).space {lib}.model) (row i) :=
+  check_sound {lib}.valid {ambient} sign properties binding (recipe i) (row i) ({checked} i)
+assert_standard_axioms profile
+end Conditional{group}""")
+    imports = [
+        *_REQUIRED_IMPORTS,
+        "TopologyByExample.Slices.ReadRecipes",
+        "TopologyByExample.Generated.Recipes.Library",
+    ]
 
     body = (
         """
@@ -116,5 +180,7 @@ namespace {prefix}.Witnesses
         + f"\nend {prefix}.Witnesses\n"
     )
     return SourceParts(
-        _PREAMBLE, tuple(ImportSpec("public import", i) for i in imports), body
-    )
+        _PREAMBLE + "module\n",
+        tuple(ImportSpec("public import", i) for i in imports),
+        body,
+    ).render(), data

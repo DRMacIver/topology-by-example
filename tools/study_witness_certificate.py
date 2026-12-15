@@ -49,7 +49,7 @@ from topology_by_example.sparse_studies import (
 _term_mode = term_mode_declaration
 
 
-def counting_declarations(witnesses, n, *, ambient=(), table_proof=None):
+def counting_declarations(witnesses, n, *, ambient=(), table_proof=None, table_source=None):
     """Prove distinctness and a numerical lower bound without scanning all rows."""
     m = len(witnesses)
     if ambient:
@@ -92,7 +92,7 @@ def counting_declarations(witnesses, n, *, ambient=(), table_proof=None):
     index_name = "_i" if m == 1 else "i"
     chunk_size = 128
     word_values = [w for w, _ in words]
-    if m <= chunk_size:
+    if m <= chunk_size and table_source is None:
         lines += [
             "/-- The strictly increasing natural-number encodings of the selected witness assignments. -/",
             f"def witnessWord ({index_name} : Fin {m}) : Nat := {lookup(word_values)}",
@@ -114,7 +114,7 @@ def counting_declarations(witnesses, n, *, ambient=(), table_proof=None):
             mid = len(values) // 2
             return f"(.branch {mid} {tree(values[:mid])} {tree(values[mid:])})"
 
-        for idx, values in enumerate(word_chunks):
+        for idx, values in enumerate(word_chunks if table_source is None else ()):
             lines += [
                 f"/-- Balanced lookup subtree {idx} of the witness table. -/",
                 f"def witnessTableChunk{idx} : {table_type} := {tree(values)}",
@@ -129,7 +129,7 @@ def counting_declarations(witnesses, n, *, ambient=(), table_proof=None):
 
         lines += [
             "/-- The increasing witness table, checked structurally in one traversal. -/",
-            f"def witnessTable : {table_type} := {dispatch_word(0, len(word_chunks))}",
+            f"def witnessTable : {table_type} := {table_source or dispatch_word(0, len(word_chunks))}",
             "/-- The strictly increasing natural-number encodings of the selected witness assignments. -/",
             f"def witnessWord (i : Fin {m}) : Nat := witnessTable.get i.val",
             "/-- The selected witness assignments in increasing order of their natural-number encodings. -/",

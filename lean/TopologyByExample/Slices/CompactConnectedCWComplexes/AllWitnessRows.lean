@@ -8,6 +8,7 @@ public import TopologyByExample.Prelude
 public import TopologyByExample.Crosswalk.AssertDecl
 public import TopologyByExample.Slices.SparseBounds
 public import TopologyByExample.Slices.NatTable
+public import TopologyByExample.Slices.ReadRecipes
 public import TopologyByExample.Generated.Recipes.Library
 
 /-!
@@ -40,6 +41,7 @@ set_option maxRecDepth 20000
 @[expose] public section
 noncomputable section
 namespace TopologyByExample.Slices.CompactConnectedCWComplexes.Witnesses
+-- StudyData/compact-connected-cw-complexes.json sha256 94917593bd5e8cfd8f7cfec82874b3a85866e13cd85e90d360c6c1cd3de59ecb
 universe u
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
@@ -55,20 +57,17 @@ set_option maxHeartbeats 0 in
 def ambient (X : Type u) [TopologicalSpace X] : Prop := (TopologyByExample.CWComplexSpace X) ∧ (PreconnectedSpace X) ∧ (CompactSpace X)
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
-/-- Recipes starting at table position 0. -/
-def block0 (i : Nat) : Term := (if i < 32 then (if i < 16 then (if i < 8 then (if i < 4 then (if i < 2 then (if i < 1 then (.base 65) else (.base 64)) else (if i < 3 then (.base 59) else (.base 67))) else (if i < 6 then (if i < 5 then (.base 60) else (.base 63)) else (if i < 7 then (.base 62) else (.base 68)))) else (if i < 12 then (if i < 10 then (if i < 9 then (.base 66) else (.base 61)) else (if i < 11 then (.base 58) else (.base 56))) else (if i < 14 then (if i < 13 then (.base 84) else (.base 57)) else (if i < 15 then (.base 19) else (.base 43))))) else (if i < 24 then (if i < 20 then (if i < 18 then (if i < 17 then (.base 50) else (.base 55)) else (if i < 19 then (.base 83) else (.base 80))) else (if i < 22 then (if i < 21 then (.base 48) else (.base 54)) else (if i < 23 then (.base 53) else (.base 46)))) else (if i < 28 then (if i < 26 then (if i < 25 then (.base 52) else (.base 21)) else (if i < 27 then (.base 45) else (.base 4))) else (if i < 30 then (if i < 29 then (.base 79) else (.base 44)) else (if i < 31 then (.base 17) else (.base 18)))))) else (if i < 48 then (if i < 40 then (if i < 36 then (if i < 34 then (if i < 33 then (.base 74) else (.base 24)) else (if i < 35 then (.base 86) else (.base 27))) else (if i < 38 then (if i < 37 then (.base 75) else (.base 70)) else (if i < 39 then (.base 49) else (.base 29)))) else (if i < 44 then (if i < 42 then (if i < 41 then (.base 81) else (.base 11)) else (if i < 43 then (.base 2) else (.base 10))) else (if i < 46 then (if i < 45 then (.base 3) else (.base 6)) else (if i < 47 then (.base 13) else (.base 8))))) else (if i < 56 then (if i < 52 then (if i < 50 then (if i < 49 then (.base 41) else (.base 32)) else (if i < 51 then (.base 38) else (.base 51))) else (if i < 54 then (if i < 53 then (.base 40) else (.base 35)) else (if i < 55 then (.base 37) else (.base 42)))) else (if i < 60 then (if i < 58 then (if i < 57 then (.base 39) else (.base 36)) else (if i < 59 then (.base 34) else (.base 33))) else (if i < 62 then (if i < 61 then (.base 87) else (.base 31)) else (if i < 63 then (.base 72) else (.base 78)))))))
+/-- Programs in the same order as the words. -/
+def programs : Sparse.Projection.Table Term :=
+  read_recipes% "StudyData/compact-connected-cw-complexes.json" 0 87
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
-/-- Recipes starting at table position 64. -/
-def block1 (i : Nat) : Term := (if i < 75 then (if i < 69 then (if i < 66 then (if i < 65 then (.base 77) else (.base 20)) else (if i < 67 then (.base 25) else (if i < 68 then (.base 69) else (.base 28)))) else (if i < 72 then (if i < 70 then (.base 85) else (if i < 71 then (.base 82) else (.base 47))) else (if i < 73 then (.base 9) else (if i < 74 then (.base 76) else (.base 30))))) else (if i < 81 then (if i < 78 then (if i < 76 then (.base 22) else (if i < 77 then (.base 5) else (.base 73))) else (if i < 79 then (.base 12) else (if i < 80 then (.base 26) else (.base 71)))) else (if i < 84 then (if i < 82 then (.base 14) else (if i < 83 then (.base 1) else (.base 7))) else (if i < 85 then (.base 15) else (if i < 86 then (.base 23) else (.base 16))))))
-set_option maxHeartbeats 0 in
--- The generated table or proof scales with the selected finite theory and witness inventory.
-/-- The construction for each row in encoded-word order. -/
-def recipe (i : Fin 87) : Term := (if i.val / 64 < 1 then block0 else block1) i.val
+/-- The construction at each position in this table. -/
+def recipe (i : Fin 87) : Term := programs.get i.val
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
 /-- Map a column and truth value to a signed fact index. -/
-def sign (i : Fin 19) (v : Bool) : Nat := (if i.val < 9 then (if i.val < 4 then (if i.val < 2 then (if i.val < 1 then (if v then 49 else 19) else (if v then 48 else 20)) else (if i.val < 3 then (if v then 35 else 21) else (if v then 45 else 22))) else (if i.val < 6 then (if i.val < 5 then (if v then 23 else 36) else (if v then 24 else 37)) else (if i.val < 7 then (if v then 38 else 25) else (if i.val < 8 then (if v then 50 else 26) else (if v then 51 else 27))))) else (if i.val < 14 then (if i.val < 11 then (if i.val < 10 then (if v then 46 else 28) else (if v then 29 else 39)) else (if i.val < 12 then (if v then 40 else 30) else (if i.val < 13 then (if v then 52 else 31) else (if v then 47 else 32)))) else (if i.val < 16 then (if i.val < 15 then (if v then 5 else 41) else (if v then 42 else 14)) else (if i.val < 17 then (if v then 43 else 33) else (if i.val < 18 then (if v then 34 else 53) else (if v then 13 else 44))))))
+def sign (i : Fin 19) (v : Bool) : Nat := (if i.val < 9 then (if i.val < 4 then (if i.val < 2 then (if i.val < 1 then (if v then 65 else 30) else (if v then 63 else 32)) else (if i.val < 3 then (if v then 48 else 33) else (if v then 67 else 34))) else (if i.val < 6 then (if i.val < 5 then (if v then 35 else 50) else (if v then 36 else 51)) else (if i.val < 7 then (if v then 52 else 37) else (if i.val < 8 then (if v then 73 else 38) else (if v then 74 else 31))))) else (if i.val < 14 then (if i.val < 11 then (if i.val < 10 then (if v then 71 else 39) else (if v then 40 else 53)) else (if i.val < 12 then (if v then 54 else 41) else (if i.val < 13 then (if v then 21 else 42) else (if v then 68 else 6)))) else (if i.val < 16 then (if i.val < 15 then (if v then 8 else 57) else (if v then 58 else 22)) else (if i.val < 17 then (if v then 49 else 44) else (if i.val < 18 then (if v then 45 else 75) else (if v then 20 else 62))))))
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
 /-- The study assignments realised by topological spaces with carriers in `Type`. -/
@@ -76,19 +75,27 @@ def realisedRows : Set (Fin 19 → Bool) :=
   {r | ∃ X : Type, ∃ t : TopologicalSpace X, @ambient X t ∧ @studyRow X t = r}
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
+/-- The increasing witness table, checked structurally in one traversal. -/
+def witnessTable : TopologyByExample.Slices.NatTable := read_words% "StudyData/compact-connected-cw-complexes.json" 0 87
+set_option maxHeartbeats 0 in
+-- The generated table or proof scales with the selected finite theory and witness inventory.
 /-- The strictly increasing natural-number encodings of the selected witness assignments. -/
-def witnessWord (i : Fin 87) : Nat := (if i.val < 43 then (if i.val < 21 then (if i.val < 10 then (if i.val < 5 then (if i.val < 2 then (if i.val < 1 then 1072 else 1566) else (if i.val < 3 then 2052 else (if i.val < 4 then 2096 else 2116))) else (if i.val < 7 then (if i.val < 6 then 2124 else 3092) else (if i.val < 8 then 3120 else (if i.val < 9 then 3156 else 3188)))) else (if i.val < 15 then (if i.val < 12 then (if i.val < 11 then 3678 else 131072) else (if i.val < 13 then 131084 else (if i.val < 14 then 132112 else 132144))) else (if i.val < 18 then (if i.val < 16 then 132638 else (if i.val < 17 then 133120 else 133124)) else (if i.val < 19 then 133132 else (if i.val < 20 then 133136 else 133168))))) else (if i.val < 32 then (if i.val < 26 then (if i.val < 23 then (if i.val < 22 then 133188 else 133196) else (if i.val < 24 then 134160 else (if i.val < 25 then 134164 else 134192))) else (if i.val < 29 then (if i.val < 27 then 134228 else (if i.val < 28 then 134260 else 134686)) else (if i.val < 30 then 134750 else (if i.val < 31 then 148528 else 150644)))) else (if i.val < 37 then (if i.val < 34 then (if i.val < 33 then 163852 else 165406) else (if i.val < 35 then 165888 else (if i.val < 36 then 165892 else 165900))) else (if i.val < 40 then (if i.val < 38 then 165904 else (if i.val < 39 then 165936 else 166932)) else (if i.val < 41 then 167454 else (if i.val < 42 then 192060 else 231492)))))) else (if i.val < 65 then (if i.val < 54 then (if i.val < 48 then (if i.val < 45 then (if i.val < 44 then 231500 else 232532) else (if i.val < 46 then 232564 else (if i.val < 47 then 233054 else 248948))) else (if i.val < 51 then (if i.val < 49 then 263216 else (if i.val < 50 then 263710 else 264196)) else (if i.val < 52 then 264240 else (if i.val < 53 then 264260 else 264268)))) else (if i.val < 59 then (if i.val < 56 then (if i.val < 55 then 265236 else 265264) else (if i.val < 57 then 265300 else (if i.val < 58 then 265332 else 265822))) else (if i.val < 62 then (if i.val < 60 then 266508 else (if i.val < 61 then 267038 else 268287)) else (if i.val < 63 then 393216 else (if i.val < 64 then 393228 else 394256))))) else (if i.val < 76 then (if i.val < 70 then (if i.val < 67 then (if i.val < 66 then 394288 else 394782) else (if i.val < 68 then 395264 else (if i.val < 69 then 395268 else 395276))) else (if i.val < 73 then (if i.val < 71 then 395280 else (if i.val < 72 then 395312 else 395340)) else (if i.val < 74 then 396304 else (if i.val < 75 then 396308 else 396336)))) else (if i.val < 81 then (if i.val < 78 then (if i.val < 77 then 396404 else 396830) else (if i.val < 79 then 396894 else (if i.val < 80 then 397580 else 398110))) else (if i.val < 84 then (if i.val < 82 then 399359 else (if i.val < 83 then 410672 else 412788)) else (if i.val < 85 then 415743 else (if i.val < 86 then 430348 else 522239)))))))
+def witnessWord (i : Fin 87) : Nat := witnessTable.get i.val
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
 /-- The selected witness assignments in increasing order of their natural-number encodings. -/
 def witnessRows (i : Fin 87) (j : Fin 19) : Bool := (witnessWord i).testBit j.val
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
-theorem witnessWord_bounded : ∀ i, witnessWord i < 2 ^ 19 := by decide +kernel
+private theorem witnessTable_checked : witnessTable.summary = some ⟨87, 1072, 522239⟩ := by decide +kernel
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
 theorem witnessWord_strictMono : StrictMono witnessWord :=
-  Fin.strictMono_iff_lt_succ.mpr (by decide +kernel)
+  TopologyByExample.Slices.NatTable.strictMono_get witnessTable_checked
+set_option maxHeartbeats 0 in
+-- The generated table or proof scales with the selected finite theory and witness inventory.
+theorem witnessWord_bounded : ∀ i, witnessWord i < 2 ^ 19 := fun i ↦
+  Nat.lt_of_le_of_lt (witnessWord_strictMono.monotone (show i ≤ ⟨86, of_decide_eq_true rfl⟩ from Nat.le_of_lt_succ i.isLt)) (by decide +kernel)
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
 theorem witnessRows_injective : Function.Injective witnessRows :=
@@ -109,7 +116,7 @@ set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
 /-- Check the ambient hypotheses and all signed columns for this row. -/
 def ok (i : Fin 87) : Bool :=
-  check library.tables [16, 17, 18] sign (recipe i) (witnessRows i)
+  check library.tables [27, 25, 29] sign (recipe i) (witnessRows i)
 
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
@@ -118,9 +125,9 @@ private theorem checked : ∀ i, ok i = true := by decide +kernel
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
 theorem profile (i : Fin 87) :
-    library.model.Agrees ((recipe i).space library.model) [16, 17, 18] ∧
+    library.model.Agrees ((recipe i).space library.model) [27, 25, 29] ∧
     Realises properties ((recipe i).space library.model) (witnessRows i) :=
-  check_sound library.valid [16, 17, 18] sign properties binding (recipe i) (witnessRows i) (checked i)
+  check_sound library.valid [27, 25, 29] sign properties binding (recipe i) (witnessRows i) (checked i)
 
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
@@ -134,7 +141,7 @@ set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
 theorem witnessRows_realised (i : Fin 87) : witnessRows i ∈ realisedRows :=
   ⟨(recipe i).space library.model, inferInstance,
-    ⟨(profile i).1 16 (by decide), (profile i).1 17 (by decide), (profile i).1 18 (by decide)⟩,
+    ⟨(profile i).1 27 (by decide), (profile i).1 25 (by decide), (profile i).1 29 (by decide)⟩,
     realises i⟩
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.

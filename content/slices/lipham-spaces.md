@@ -46,10 +46,10 @@ sparse:
     axioms:
     - ch
 lean:
-  module: TopologyByExample.Slices.LiphamSpaces.StudyClassification
-  correctness: TopologyByExample.Slices.LiphamSpaces.Classification.classify_correct
-  coverage: TopologyByExample.Slices.LiphamSpaces.Classification.topology_cover
-  bounds: TopologyByExample.Slices.LiphamSpaces.Classification.bounds
+  module: TopologyByExample.Slices.LiphamSpaces.AllWitnessRows
+  realises: TopologyByExample.Slices.LiphamSpaces.Witnesses.realises
+  lower_bound: TopologyByExample.Slices.LiphamSpaces.Witnesses.lower_bound
+  theory: TopologyByExample.Generated.StudyTheory.topology_satisfies
 ---
 This work-in-progress collection investigates nineteen properties of **Lipham spaces** —
 [nondegenerate](../properties/nondegenerate.md), [T₁](../properties/t1.md),

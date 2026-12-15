@@ -20,6 +20,7 @@ from .mathlib_crosswalk import LEAN_DIR
 
 FORMAT = "topology-by-example.sparse-study.v1"
 WITNESSES_FORMAT = "topology-by-example.sparse-witnesses.v1"
+RECIPE_KEYS = frozenset({"module", "realises", "lower_bound", "theory"})
 LEAN_KEYS = frozenset({"module", "correctness", "coverage", "bounds"})
 DECLARATION_KEYS = frozenset({"row", "realised", "candidates", "witness_rows", "classify"})
 SOURCE_NAMES = ("CandidateCoverage.lean", "AllWitnessRows.lean", "StudyClassification.lean")
@@ -382,6 +383,17 @@ def build_manifest(content, properties, config: dict, *, ambient=(), lean_dir: P
         "import TopologyByExample.Generated.Recipes.Library" in (bundle_dir / "AllWitnessRows.lean").read_text()
     ):
         manifest["recipe_table"] = True
+    if manifest.get("recipe_table") and "read_recipes%" in (bundle_dir / "AllWitnessRows.lean").read_text():
+        ns = module_prefix + ".Witnesses."
+        manifest["external_sat"] = True
+        manifest["declarations"] = {key: manifest["declarations"][key]
+                                    for key in ("row", "realised", "witness_rows")}
+        manifest["lean"] = {
+            "module": module_prefix + ".AllWitnessRows",
+            "realises": ns + "realises",
+            "lower_bound": ns + "lower_bound",
+            "theory": config["shared_theory_module"] + ".topology_satisfies",
+        }
     if ambient_list:
         manifest["ambient"] = ambient_list
     shared_mod = config.get("shared_theory_module")
@@ -394,7 +406,7 @@ def build_manifest(content, properties, config: dict, *, ambient=(), lean_dir: P
             }
     if config.get("small_copies"):
         manifest["small_copies"] = True
-    if config.get("stable_imports", True) and ordered_sources:
+    if config.get("stable_imports", True) and ordered_sources and not manifest.get("external_sat"):
         plan = extract_import_plan_from_lean(bundle_dir, module_prefix, ordered_sources)
         if plan is not None:
             manifest["import_plan"] = plan
@@ -423,7 +435,7 @@ def _manifest_matches_config(manifest: dict | None, config: dict, current_digest
         return False
     if manifest.get("module_prefix") != config["module_prefix"]:
         return False
-    if not manifest.get("recipe_table"):
+    if not manifest.get("external_sat"):
         # An existing checkout can still have its old per-row manifest on disk.
         path = (lean_dir or LEAN_DIR).joinpath(*config["module_prefix"].split("."), "AllWitnessRows.lean")
         if path.is_file() and hashlib.sha256(path.read_bytes()).hexdigest() != manifest["source_sha256"].get("AllWitnessRows.lean"):
@@ -574,7 +586,12 @@ def validate_manifest(m: dict, properties, ambient=()) -> None:
                           ("unresolved_candidate_count", len(candidates) - len(witnesses))):
         if type(m.get(key)) is not int or m[key] != expected:
             raise ValueError(f"incorrect sparse {key}")
-    for key, keys in (("lean", LEAN_KEYS), ("declarations", DECLARATION_KEYS)):
+    external = m.get("external_sat", False)
+    if type(external) is not bool or (external and not m.get("recipe_table")):
+        raise ValueError("invalid external projection")
+    lean_keys = RECIPE_KEYS if external else LEAN_KEYS
+    decl_keys = {"row", "realised", "witness_rows"} if external else DECLARATION_KEYS
+    for key, keys in (("lean", lean_keys), ("declarations", decl_keys)):
         obj = m.get(key)
         if (not isinstance(obj, dict) or set(obj) != keys
                 or any(not isinstance(v, str) or not LEAN_NAME_RE.fullmatch(v) for v in obj.values())):
@@ -582,14 +599,14 @@ def validate_manifest(m: dict, properties, ambient=()) -> None:
     prefix = m.get("module_prefix")
     if not isinstance(prefix, str) or not LEAN_NAME_RE.fullmatch(prefix):
         raise ValueError("sparse certificate needs a stable module_prefix")
-    if m["lean"]["module"] != prefix + ".StudyClassification":
+    if m["lean"]["module"] != prefix + (".AllWitnessRows" if external else ".StudyClassification"):
         raise ValueError("sparse classification module differs from module_prefix")
     digest = m.get("input_sha256")
     if not isinstance(digest, str) or len(digest) != 64 or set(digest) - set("0123456789abcdef"):
         raise ValueError("sparse certificate needs a canonical input digest")
     hashes = m.get("source_sha256")
     if (not isinstance(hashes, dict)
-            or not set(SOURCE_NAMES) <= set(hashes)
+            or not (set(hashes) == {"AllWitnessRows.lean"} if external else set(SOURCE_NAMES) <= set(hashes))
             or any(not isinstance(k, str) or not is_bundle_source_name(k) for k in hashes)
             or (any(_SHARD_RE.fullmatch(k) for k in hashes) and "WitnessCore.lean" not in hashes)
             or any(not isinstance(h, str) or len(h) != 64 or set(h) - set("0123456789abcdef")
@@ -632,15 +649,71 @@ def regenerate_bundle(content, manifest: dict, *, generate):
         kwargs["shared_theory_module"] = manifest["shared_theory"]["module"]
     if manifest.get("ambient"):
         kwargs["ambient"] = manifest["ambient"]
-    if manifest.get("recipe_table"):
+    if manifest.get("external_sat"):
         from recipe_data import compile_catalogue
+        from recipe_rows import render
         atoms, _, _, tables = compile_catalogue(content)
         study = next(s for s in content.slices.values() if s.sparse and
                      s.sparse.manifest["module_prefix"] == manifest["module_prefix"])
-        witnesses = [{"pattern": row["pattern"], "recipe": row["verified_witnesses"][0]}
-                     for row in inventory["rows"]]
-        kwargs["recipe_table"] = study, atoms, tables[study.id], witnesses
+        source, data = render(content, study, atoms, tables[study.id], manifest["module_prefix"])
+        if (LEAN_DIR / "StudyData" / (study.id + ".json")).read_bytes() != data:
+            raise ValueError(f"stale recipe data for {study.id}")
+        config = load_witnesses_config(study.sparse.witnesses_path, study.properties)
+        fresh = build_manifest(content, study.properties, config, ambient=study.ambient)
+        return {"AllWitnessRows.lean": source}, fresh
     return generate(content, inventory["properties"], inventory, **kwargs)
+
+
+def check_projection(content, properties, ambient, patterns, laws):
+    """Check the exact SAT projection of the same signed laws certified by Lean.
+
+    A model of the remaining problem would give a missing projection. Checking each
+    listed projection first also rejects spurious rows. Blocking only the study bits
+    leaves the auxiliary variables existentially quantified.
+    """
+    from pysat.solvers import Solver
+
+    # Theory allocates every property in this order before any side conditions.
+    variables = {pid: i for i, pid in enumerate(content.properties, 1)}
+    columns = [variables[p] for p in properties]
+    with Solver(name="g4") as solver:
+        for _, (premises, result) in laws:
+            solver.add_clause([-v for v in premises] + ([result] if result else []))
+        for p in ambient:
+            solver.add_clause([variables[p]])
+        for bits in patterns:
+            row = [v if b == "1" else -v for v, b in zip(columns, bits, strict=True)]
+            if not solver.solve(assumptions=row):
+                raise ValueError(f"invalid or repeated SAT projection: {bits}")
+            solver.add_clause([-v for v in row])
+        if solver.solve():
+            model = set(solver.get_model())
+            bits = "".join("1" if v in model else "0" for v in columns)
+            raise ValueError(f"missing SAT projection: {bits}")
+
+
+def _check_study_data(c, s, root):
+    data = s.sparse.manifest
+    tables = {}
+    for name in (s.id, "laws"):
+        path = root / "StudyData" / (name + ".json")
+        source = ("TopologyByExample.Generated.StudyTheoryData" if name == "laws"
+                  else data["module_prefix"] + ".AllWitnessRows")
+        src = root.joinpath(*source.split(".")).with_suffix(".lean")
+        if not src.is_file() or not path.is_file():
+            raise ValueError(f"missing study data: {name}")
+        raw = path.read_bytes()
+        if hashlib.sha256(raw).hexdigest() not in src.read_text():
+            raise ValueError(f"stale study data: {name}")
+        tables[name] = json.loads(raw)
+    check_projection(c, s.properties, s.ambient, data["candidate_patterns"], tables["laws"])
+    groups = {}
+    for entry in s.sparse.conditional_recipes:
+        value, _ = recipe_pattern(c, s.properties, entry.recipe, entry.axioms, s.ambient)
+        groups.setdefault(entry.axioms, []).append(value)
+    expected = [[word(w["pattern"]) for w in data["witnesses"]], *groups.values()]
+    if [group[0] for group in tables[s.id]] != expected:
+        raise ValueError("recipe words differ from the selected witnesses")
 
 
 def proof_problems(c, s, lean_dir: Path | None = None) -> list[str]:
@@ -649,6 +722,11 @@ def proof_problems(c, s, lean_dir: Path | None = None) -> list[str]:
     problems = []
     if input_digest(c) != data["input_sha256"]:
         problems.append("sparse certificate has stale canonical mathematical inputs")
+    if data.get("external_sat"):
+        try:
+            _check_study_data(c, s, lean_dir or LEAN_DIR)
+        except (OSError, ValueError, IndexError, KeyError, TypeError) as exc:
+            problems.append(f"sparse study verification: {exc}")
     if s.lean is not None:
         from .content import lean_module_problems
         problems += lean_module_problems("sparse study", s.lean["module"], lean_dir or LEAN_DIR)
@@ -721,7 +799,7 @@ def decide_sparse(c, s, row, *, checked=False, candidates=None, witnesses=None,
     candidates = sp.candidates if candidates is None else candidates
     witnesses = sp.witnesses if witnesses is None else witnesses
     if row not in candidates:
-        return (Refuted(sp.manifest["lean"]["coverage"], certificate=s.id) if s.lean is not None else
+        return (Refuted(s.lean.get("coverage", s.lean.get("theory")), certificate=s.id) if s.lean is not None else
                 Unresolved("candidate coverage is not yet formalised"))
     witness = witnesses.get(row)
     if witness is not None:
@@ -777,7 +855,7 @@ def check_sparse(c, s, *, lean_dir: Path | None = None, prechecked_problems: lis
             problems.append(f"{pattern}: candidate is unexpectedly refuted")
     from .slices import Open, _open_problems
     problems += _open_problems(c, s, rep, {r for r, x in rep.results.items() if isinstance(x, Open)})
-    # The whole cube is covered symbolically by the Lean coverage theorem; only the
+    # SAT excludes the complement symbolically. Only the
     # sparse candidates are stored. Derived counts must include its complement.
     rep.notes.append(f"sparse: {len(candidates)} candidates; {(1 << len(s.properties)) - len(candidates)} outside the cover")
     return rep

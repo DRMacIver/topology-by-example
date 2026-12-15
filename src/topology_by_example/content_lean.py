@@ -619,10 +619,14 @@ def required_axiom_name(lit: str) -> str:
     return f"required_{sign}_{name}"
 
 
-def _required_binders(c: Content, sid: str) -> str:
-    requirements = space_requirements(c, sid)
-    return "".join(f" ({required_axiom_name(a)} : {axiom_statement(c, a)})"
-                   for a in requirements)
+def _required_binders(c: Content, sid: str, *, statement_and_proof: str | None = None) -> str:
+    # A conditional space can have facts independent of its existence assumption.
+    # Keep the uniform argument list for applications of the profile.
+    def name(a):
+        n = required_axiom_name(a)
+        return "_" + n if statement_and_proof is not None and n not in statement_and_proof else n
+
+    return "".join(f" ({name(a)} : {axiom_statement(c, a)})" for a in space_requirements(c, sid))
 
 
 def _case(c: Content, cs, prop: str, ty: str, binders: str = "") -> list[str]:
@@ -787,8 +791,16 @@ def evidence(*key) -> str:
 
 def _named(lines, *key):
     names = iter([evidence(*key), evidence(*key, "forward")])
-    return [line.replace("example", "public theorem " + next(names), 1)
-            if line.startswith("example ") else line for line in lines]
+    def name(line):
+        if not line.startswith("example "):
+            return line
+        # Catalogue binders have a fixed order, even for proofs that work
+        # without the topology or under weaker instance assumptions.
+        indices = iter(range(line.count("[")))
+        line = re.sub(r"\[([A-Z][\w.]* [XY])\]", lambda m: f"[_inst{next(indices)} : {m[1]}]", line)
+        return line.replace("example", "public theorem " + next(names), 1)
+
+    return [name(line) for line in lines]
 
 
 def theorem_evidence(t, forward=False):
@@ -983,12 +995,15 @@ def render_content_files(
                     sp_buckets[b].append(
                         f"-- Case {k} of {sid}/{pid}: {', '.join(cs.axioms)} → {pid} = {str(cs.value).lower()}"
                     )
-                    sp_buckets[b] += _named(_case(c, cs, pid, sp.lean["type"], _required_binders(c, sid)), sid, pid, k)
+                    binders = _required_binders(c, sid, statement_and_proof=sp.lean["type"] + _proof(cs.lean, cs.lean_proof))
+                    sp_buckets[b] += _named(_case(c, cs, pid, sp.lean["type"], binders), sid, pid, k)
             elif v.status == "lean":
                 ty = sp.lean["type"]
                 sp_buckets[b].append(f"-- {sid}: {pid} = {v.value}")
-                sp_buckets[b].append(f"public theorem {evidence(sid, pid)}{_required_binders(c, sid)} : {_lit(c, pid, v.value == 'true', ty)} :=")
-                sp_buckets[b].append(f"    {_proof(v.lean, v.lean_proof)}")
+                proof = _proof(v.lean, v.lean_proof)
+                binders = _required_binders(c, sid, statement_and_proof=ty + proof)
+                sp_buckets[b].append(f"public theorem {evidence(sid, pid)}{binders} : {_lit(c, pid, v.value == 'true', ty)} :=")
+                sp_buckets[b].append(f"    {proof}")
         for r in sp.results.values():
             if r.status != "lean":
                 continue
@@ -999,8 +1014,10 @@ def render_content_files(
                 continue
             sp_buckets[b].append(f"-- Condition {cid} of {sid}")
             e = _substitute_x(c.conditions[cid].lean, sp.lean["type"])
-            sp_buckets[b].append(f"public theorem {evidence(sid, '?' + cid)}{_required_binders(c, sid)} : {e} :=")
-            sp_buckets[b].append(f"    {_proof(sc.lean, sc.lean_proof)}")
+            proof = _proof(sc.lean, sc.lean_proof)
+            binders = _required_binders(c, sid, statement_and_proof=e + proof)
+            sp_buckets[b].append(f"public theorem {evidence(sid, '?' + cid)}{binders} : {e} :=")
+            sp_buckets[b].append(f"    {proof}")
 
     for b in range(SPACE_SHARD_COUNT):
         if not sp_buckets[b]:
@@ -1690,6 +1707,10 @@ def render_slice_files(c: Content, lean_dir: Path = LEAN_DIR) -> tuple[str, dict
     for s in formalised:
         if s.sparse is not None:
             from .sparse_studies import render_conditional_shards, render_sparse_check_modules
+            if s.sparse.manifest.get("external_sat"):
+                sharded_sparse.add(s.id)
+                sharded_sparse_mods.append(s.lean["module"])
+                continue
             if s.sparse.manifest['candidate_count'] >= 32:
                 sparse_mods = render_sparse_check_modules(c, s, lean_dir)
                 conditional_sources.update(sparse_mods)
@@ -1722,11 +1743,11 @@ def render_slice_files(c: Content, lean_dir: Path = LEAN_DIR) -> tuple[str, dict
                 mod = f"public import {'.'.join(f.relative_to(lean_dir).with_suffix('').parts)}"
                 if mod not in imports:
                     imports.append(mod)
+    if any(s.sparse and s.sparse.manifest.get("external_sat") for s in formalised):
+        sharded_sparse_mods.append("TopologyByExample.Generated.StudyTheory")
     if sharded_sparse_mods:
-        # Aggregate sharded sparse slice checks in a separate root module imported by
-        # `TopologyByExample.lean`, so `Generated/SliceCheck.lean` (conditional witnesses +
-        # open problems) compiles in parallel with the sparse witness shards instead of waiting
-        # on the final `SliceCheckSparse*` tail.
+        # The separate StudyCertificates build imports this root. The default
+        # library can check the content and dense studies independently.
         sparse_root_lines = [
             "/-",
             "Copyright (c) 2026 David R. MacIver. All rights reserved.",
@@ -1757,6 +1778,8 @@ def render_slice_files(c: Content, lean_dir: Path = LEAN_DIR) -> tuple[str, dict
             continue
         if s.sparse is not None:
             from .sparse_studies import render_check, render_conditional_check
+            if s.sparse.manifest.get("external_sat"):
+                continue
             if s.id in sharded_sparse:
                 if s.id in conditional_maps:
                     body_lines += render_conditional_check(c, s, conditional_maps[s.id])

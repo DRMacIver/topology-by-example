@@ -8,12 +8,10 @@ only that missing-resolution diagnostic. It never exempts source freshness,
 coverage, carrier/property bindings, complete recipe evaluation or explicit
 conditional assumptions. Do not add open-problem records for unexplored candidates.
 
-The 28-property study is the first published incomplete sparse study. Its
-manifest is the sole selected-recipe inventory: `selected_inventory` restores
-proof-index order, and `regenerate_bundle` delegates to the existing generator
-with the stored import plan. Both canonical manifest copies and every generated
-source must reproduce exactly. The generated SliceCheck binds conditional recipes
-to their current formal meanings. See [sparse studies](sparse-studies.md).
+Each installed study keeps selected unconditional recipes in `witnesses.json`
+and conditional choices in the slice record. The manifest is a derived cache.
+Lean checks the implications and indexed constructions. Python verifies the
+projection with an external SAT solver. See [sparse studies](sparse-studies.md).
 
 
 Part of the agent guide; start at [`AGENTS.md`](../../AGENTS.md). Read this, with `content/README.md` (the full schema) and `content/STYLE.md` (prose), before editing `content/`.

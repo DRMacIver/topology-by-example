@@ -2422,22 +2422,22 @@ assert_standard_axioms TopologyByExample.FiniteRealIntervalSums.interiorClosureH
 -- todorcevic-strong-s-prod-seq
 noncomputable example (required_pos_bounding_2d_number_2d_aleph_2d_one : TopologyByExample.CardinalCharacteristics.boundingNumber = Cardinal.aleph 1) : TopologicalSpace TopologyByExample.TodorcevicStrongSProdSeq.Space := inferInstance
 -- todorcevic-strong-s-prod-seq: cardinality-at-most-c = true
-public theorem cert02db4b91d639bed6 (required_pos_bounding_2d_number_2d_aleph_2d_one : TopologyByExample.CardinalCharacteristics.boundingNumber = Cardinal.aleph 1) : Cardinal.mk TopologyByExample.TodorcevicStrongSProdSeq.Space ≤ Cardinal.continuum :=
+public theorem cert02db4b91d639bed6 (_required_pos_bounding_2d_number_2d_aleph_2d_one : TopologyByExample.CardinalCharacteristics.boundingNumber = Cardinal.aleph 1) : Cardinal.mk TopologyByExample.TodorcevicStrongSProdSeq.Space ≤ Cardinal.continuum :=
     TopologyByExample.TodorcevicStrongSProdSeq.cardinalityAtMostContinuum
 -- Case 1 of todorcevic-strong-s-prod-seq/cardinality-c: ch → cardinality-c = true
-public theorem cert5eff94b52f54595e (required_pos_bounding_2d_number_2d_aleph_2d_one : TopologyByExample.CardinalCharacteristics.boundingNumber = Cardinal.aleph 1) : (Cardinal.continuum.{0} = Cardinal.aleph 1) → (Cardinal.mk TopologyByExample.TodorcevicStrongSProdSeq.Space = Cardinal.continuum) :=
+public theorem cert5eff94b52f54595e (_required_pos_bounding_2d_number_2d_aleph_2d_one : TopologyByExample.CardinalCharacteristics.boundingNumber = Cardinal.aleph 1) : (Cardinal.continuum.{0} = Cardinal.aleph 1) → (Cardinal.mk TopologyByExample.TodorcevicStrongSProdSeq.Space = Cardinal.continuum) :=
     TopologyByExample.OrdinalCardinalities.continuum_of_ch TopologyByExample.CardinalityOnlyMainClosures.todorcevicStrongSProdSeq_cardinality
 -- Case 2 of todorcevic-strong-s-prod-seq/cardinality-c: ~ch → cardinality-c = false
-public theorem cert02c82bec47ffdf60 (required_pos_bounding_2d_number_2d_aleph_2d_one : TopologyByExample.CardinalCharacteristics.boundingNumber = Cardinal.aleph 1) : (¬(Cardinal.continuum.{0} = Cardinal.aleph 1)) → (¬(Cardinal.mk TopologyByExample.TodorcevicStrongSProdSeq.Space = Cardinal.continuum)) :=
+public theorem cert02c82bec47ffdf60 (_required_pos_bounding_2d_number_2d_aleph_2d_one : TopologyByExample.CardinalCharacteristics.boundingNumber = Cardinal.aleph 1) : (¬(Cardinal.continuum.{0} = Cardinal.aleph 1)) → (¬(Cardinal.mk TopologyByExample.TodorcevicStrongSProdSeq.Space = Cardinal.continuum)) :=
     TopologyByExample.OrdinalCardinalities.not_continuum_of_not_ch TopologyByExample.CardinalityOnlyMainClosures.todorcevicStrongSProdSeq_cardinality
 -- Case 1 of todorcevic-strong-s-prod-seq/cardinality-less-than-c: ch → cardinality-less-than-c = false
-public theorem cert46c6e6536e0eb4b2 (required_pos_bounding_2d_number_2d_aleph_2d_one : TopologyByExample.CardinalCharacteristics.boundingNumber = Cardinal.aleph 1) : (Cardinal.continuum.{0} = Cardinal.aleph 1) → (¬(Cardinal.mk TopologyByExample.TodorcevicStrongSProdSeq.Space < Cardinal.continuum)) :=
+public theorem cert46c6e6536e0eb4b2 (_required_pos_bounding_2d_number_2d_aleph_2d_one : TopologyByExample.CardinalCharacteristics.boundingNumber = Cardinal.aleph 1) : (Cardinal.continuum.{0} = Cardinal.aleph 1) → (¬(Cardinal.mk TopologyByExample.TodorcevicStrongSProdSeq.Space < Cardinal.continuum)) :=
     TopologyByExample.OrdinalCardinalities.not_less_of_ch TopologyByExample.CardinalityOnlyMainClosures.todorcevicStrongSProdSeq_cardinality
 -- Case 2 of todorcevic-strong-s-prod-seq/cardinality-less-than-c: ~ch → cardinality-less-than-c = true
-public theorem cert9a22955f0428b11e (required_pos_bounding_2d_number_2d_aleph_2d_one : TopologyByExample.CardinalCharacteristics.boundingNumber = Cardinal.aleph 1) : (¬(Cardinal.continuum.{0} = Cardinal.aleph 1)) → (Cardinal.mk TopologyByExample.TodorcevicStrongSProdSeq.Space < Cardinal.continuum) :=
+public theorem cert9a22955f0428b11e (_required_pos_bounding_2d_number_2d_aleph_2d_one : TopologyByExample.CardinalCharacteristics.boundingNumber = Cardinal.aleph 1) : (¬(Cardinal.continuum.{0} = Cardinal.aleph 1)) → (Cardinal.mk TopologyByExample.TodorcevicStrongSProdSeq.Space < Cardinal.continuum) :=
     TopologyByExample.OrdinalCardinalities.less_of_not_ch TopologyByExample.CardinalityOnlyMainClosures.todorcevicStrongSProdSeq_cardinality
 -- todorcevic-strong-s-prod-seq: compact = true
-public theorem cert8e9dbe92e0eaf87d (required_pos_bounding_2d_number_2d_aleph_2d_one : TopologyByExample.CardinalCharacteristics.boundingNumber = Cardinal.aleph 1) : CompactSpace TopologyByExample.TodorcevicStrongSProdSeq.Space :=
+public theorem cert8e9dbe92e0eaf87d (_required_pos_bounding_2d_number_2d_aleph_2d_one : TopologyByExample.CardinalCharacteristics.boundingNumber = Cardinal.aleph 1) : CompactSpace TopologyByExample.TodorcevicStrongSProdSeq.Space :=
     TopologyByExample.TodorcevicStrongSProdSeq.compactSpace
 -- todorcevic-strong-s-prod-seq: completely-normal = false
 public theorem certf99142ca64d770de (required_pos_bounding_2d_number_2d_aleph_2d_one : TopologyByExample.CardinalCharacteristics.boundingNumber = Cardinal.aleph 1) : ¬(CompletelyNormalSpace TopologyByExample.TodorcevicStrongSProdSeq.Space) :=
@@ -2467,10 +2467,10 @@ public theorem cert5dbfe2d1e5f55751 (required_pos_bounding_2d_number_2d_aleph_2d
 public theorem cert87d0a2a3ab2c71c4 (required_pos_bounding_2d_number_2d_aleph_2d_one : TopologyByExample.CardinalCharacteristics.boundingNumber = Cardinal.aleph 1) : ZeroDimensionalSpace TopologyByExample.TodorcevicStrongSProdSeq.Space :=
     TopologyByExample.TodorcevicStrongSProdSeq.zeroDimensionalSpace required_pos_bounding_2d_number_2d_aleph_2d_one
 -- Condition nonempty of todorcevic-strong-s-prod-seq
-public theorem cert8e7f7e25626c4405 (required_pos_bounding_2d_number_2d_aleph_2d_one : TopologyByExample.CardinalCharacteristics.boundingNumber = Cardinal.aleph 1) : Nonempty TopologyByExample.TodorcevicStrongSProdSeq.Space :=
+public theorem cert8e7f7e25626c4405 (_required_pos_bounding_2d_number_2d_aleph_2d_one : TopologyByExample.CardinalCharacteristics.boundingNumber = Cardinal.aleph 1) : Nonempty TopologyByExample.TodorcevicStrongSProdSeq.Space :=
     TopologyByExample.TodorcevicStrongSProdSeq.nonempty
 -- Condition nontrivial of todorcevic-strong-s-prod-seq
-public theorem certecb338056e85269e (required_pos_bounding_2d_number_2d_aleph_2d_one : TopologyByExample.CardinalCharacteristics.boundingNumber = Cardinal.aleph 1) : Nontrivial TopologyByExample.TodorcevicStrongSProdSeq.Space :=
+public theorem certecb338056e85269e (_required_pos_bounding_2d_number_2d_aleph_2d_one : TopologyByExample.CardinalCharacteristics.boundingNumber = Cardinal.aleph 1) : Nontrivial TopologyByExample.TodorcevicStrongSProdSeq.Space :=
     TopologyByExample.TodorcevicStrongSProdSeq.nontrivial
 -- topologists-sine-curve-chain
 noncomputable example : TopologicalSpace TopologyByExample.Spaces.TopologistsSineCurveChain.Space := inferInstance

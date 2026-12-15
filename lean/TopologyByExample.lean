@@ -486,6 +486,7 @@ public import TopologyByExample.Slices.FiniteT0.WitnessCode
 public import TopologyByExample.Slices.FiniteT0.Witnesses
 public import TopologyByExample.Slices.Horn
 public import TopologyByExample.Slices.Open
+public import TopologyByExample.Slices.ReadRecipes
 public import TopologyByExample.Slices.Recipe
 public import TopologyByExample.Slices.S1
 public import TopologyByExample.Slices.S1.Complete

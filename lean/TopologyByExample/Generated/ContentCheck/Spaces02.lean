@@ -2918,7 +2918,7 @@ public theorem cert45fb2d0ececf43bf (required_pos_ch : Cardinal.continuum.{0} = 
 public theorem cert6141c126806c63c0 (required_pos_ch : Cardinal.continuum.{0} = Cardinal.aleph 1) : ¬(TopologicalSpace.IsCompletelyMetrizableSpace TopologyByExample.MillerBiconnectedSet) :=
     TopologyByExample.MillerBiconnectedSet.not_isCompletelyMetrizableSpace required_pos_ch
 -- miller-biconnected-set: embeddable-in-euclidean-space = true
-public theorem cert8e18061b8d664271 (required_pos_ch : Cardinal.continuum.{0} = Cardinal.aleph 1) : TopologyByExample.EuclideanEmbeddable TopologyByExample.MillerBiconnectedSet :=
+public theorem cert8e18061b8d664271 (_required_pos_ch : Cardinal.continuum.{0} = Cardinal.aleph 1) : TopologyByExample.EuclideanEmbeddable TopologyByExample.MillerBiconnectedSet :=
     TopologyByExample.EuclideanEmbeddable.planar_subspace
 -- miller-biconnected-set: has-countable-dispersion-set = true
 public theorem cert129c786d11121747 (required_pos_ch : Cardinal.continuum.{0} = Cardinal.aleph 1) : TopologyByExample.HasCountableDispersionSet TopologyByExample.MillerBiconnectedSet :=
@@ -2927,10 +2927,10 @@ public theorem cert129c786d11121747 (required_pos_ch : Cardinal.continuum.{0} = 
 public theorem cert7aa0acba6e1d8eb2 (required_pos_ch : Cardinal.continuum.{0} = Cardinal.aleph 1) : ¬(TopologyByExample.HasDispersionPoint TopologyByExample.MillerBiconnectedSet) :=
     TopologyByExample.MillerBiconnectedSet.not_hasDispersionPoint required_pos_ch
 -- miller-biconnected-set: metrizable = true
-public theorem certee93c0f86643a4e8 (required_pos_ch : Cardinal.continuum.{0} = Cardinal.aleph 1) : TopologicalSpace.MetrizableSpace TopologyByExample.MillerBiconnectedSet :=
+public theorem certee93c0f86643a4e8 (_required_pos_ch : Cardinal.continuum.{0} = Cardinal.aleph 1) : TopologicalSpace.MetrizableSpace TopologyByExample.MillerBiconnectedSet :=
     TopologyByExample.MillerBiconnectedSet.metrizableSpace
 -- miller-biconnected-set: second-countable = true
-public theorem cert8b5b819da94ac550 (required_pos_ch : Cardinal.continuum.{0} = Cardinal.aleph 1) : SecondCountableTopology TopologyByExample.MillerBiconnectedSet :=
+public theorem cert8b5b819da94ac550 (_required_pos_ch : Cardinal.continuum.{0} = Cardinal.aleph 1) : SecondCountableTopology TopologyByExample.MillerBiconnectedSet :=
     TopologyByExample.MillerBiconnectedSet.secondCountableTopology
 -- Condition nonempty of miller-biconnected-set
 public theorem cert2b51c367aed7bc93 (required_pos_ch : Cardinal.continuum.{0} = Cardinal.aleph 1) : Nonempty TopologyByExample.MillerBiconnectedSet :=

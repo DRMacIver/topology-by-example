@@ -29,10 +29,10 @@ sparse:
   certificate: certificates/compact-connected-cw-complexes/manifest.json
   allow_unresolved: true
 lean:
-  module: TopologyByExample.Slices.CompactConnectedCWComplexes.StudyClassification
-  correctness: TopologyByExample.Slices.CompactConnectedCWComplexes.Classification.classify_correct
-  coverage: TopologyByExample.Slices.CompactConnectedCWComplexes.Classification.topology_cover
-  bounds: TopologyByExample.Slices.CompactConnectedCWComplexes.Classification.bounds
+  module: TopologyByExample.Slices.CompactConnectedCWComplexes.AllWitnessRows
+  realises: TopologyByExample.Slices.CompactConnectedCWComplexes.Witnesses.realises
+  lower_bound: TopologyByExample.Slices.CompactConnectedCWComplexes.Witnesses.lower_bound
+  theory: TopologyByExample.Generated.StudyTheory.topology_satisfies
 ---
 This page classifies the combinations of nineteen algebraic, dimensional and
 symmetry properties of [compact](../properties/compact.md) [connected](../properties/connected.md)

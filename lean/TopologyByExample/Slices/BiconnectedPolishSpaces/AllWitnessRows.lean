@@ -8,6 +8,7 @@ public import TopologyByExample.Prelude
 public import TopologyByExample.Crosswalk.AssertDecl
 public import TopologyByExample.Slices.SparseBounds
 public import TopologyByExample.Slices.NatTable
+public import TopologyByExample.Slices.ReadRecipes
 public import TopologyByExample.Generated.Recipes.Library
 
 /-!
@@ -40,6 +41,7 @@ set_option maxRecDepth 20000
 @[expose] public section
 noncomputable section
 namespace TopologyByExample.Slices.BiconnectedPolishSpaces.Witnesses
+-- StudyData/biconnected-polish-spaces.json sha256 8e4b2d05026c47feb02da24b2f72df9104ee8676de15c1625d5b868f84245975
 universe u
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
@@ -55,16 +57,17 @@ set_option maxHeartbeats 0 in
 def ambient (X : Type u) [TopologicalSpace X] : Prop := (TopologyByExample.BiconnectedSpace X) ∧ (TopologicalSpace.IsCompletelyMetrizableSpace X) ∧ (TopologicalSpace.SeparableSpace X) ∧ (Nontrivial X)
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
-/-- Recipes starting at table position 0. -/
-def block0 (_i : Nat) : Term := (.base 0)
+/-- Programs in the same order as the words. -/
+def programs : Sparse.Projection.Table Term :=
+  read_recipes% "StudyData/biconnected-polish-spaces.json" 0 1
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
-/-- The construction for each row in encoded-word order. -/
-def recipe (i : Fin 1) : Term := block0 i.val
+/-- The construction at each position in this table. -/
+def recipe (i : Fin 1) : Term := programs.get i.val
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
 /-- Map a column and truth value to a signed fact index. -/
-def sign (i : Fin 12) (v : Bool) : Nat := (if i.val < 6 then (if i.val < 3 then (if i.val < 1 then (if v then 4 else 148) else (if i.val < 2 then (if v then 5 else 41) else (if v then 6 else 272))) else (if i.val < 4 then (if v then 7 else 258) else (if i.val < 5 then (if v then 8 else 273) else (if v then 221 else 9)))) else (if i.val < 9 then (if i.val < 7 then (if v then 219 else 10) else (if i.val < 8 then (if v then 216 else 11) else (if v then 217 else 12))) else (if i.val < 10 then (if v then 13 else 44) else (if i.val < 11 then (if v then 42 else 14) else (if v then 214 else 15)))))
+def sign (i : Fin 12) (v : Bool) : Nat := (if i.val < 6 then (if i.val < 3 then (if i.val < 1 then (if v then 1 else 152) else (if i.val < 2 then (if v then 8 else 57) else (if v then 9 else 360))) else (if i.val < 4 then (if v then 10 else 274) else (if i.val < 5 then (if v then 13 else 412) else (if v then 300 else 17)))) else (if i.val < 9 then (if i.val < 7 then (if v then 351 else 18) else (if i.val < 8 then (if v then 352 else 19) else (if v then 353 else 7))) else (if i.val < 10 then (if v then 20 else 62) else (if i.val < 11 then (if v then 58 else 22) else (if v then 153 else 24)))))
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
 /-- The study assignments realised by topological spaces with carriers in `Type`. -/
@@ -72,19 +75,27 @@ def realisedRows : Set (Fin 12 → Bool) :=
   {r | ∃ X : Type, ∃ t : TopologicalSpace X, @ambient X t ∧ @studyRow X t = r}
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
+/-- The increasing witness table, checked structurally in one traversal. -/
+def witnessTable : TopologyByExample.Slices.NatTable := read_words% "StudyData/biconnected-polish-spaces.json" 0 1
+set_option maxHeartbeats 0 in
+-- The generated table or proof scales with the selected finite theory and witness inventory.
 /-- The strictly increasing natural-number encodings of the selected witness assignments. -/
-def witnessWord (_i : Fin 1) : Nat := 543
+def witnessWord (i : Fin 1) : Nat := witnessTable.get i.val
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
 /-- The selected witness assignments in increasing order of their natural-number encodings. -/
 def witnessRows (i : Fin 1) (j : Fin 12) : Bool := (witnessWord i).testBit j.val
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
-theorem witnessWord_bounded : ∀ i, witnessWord i < 2 ^ 12 := by decide +kernel
+private theorem witnessTable_checked : witnessTable.summary = some ⟨1, 543, 543⟩ := by decide +kernel
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
 theorem witnessWord_strictMono : StrictMono witnessWord :=
-  Fin.strictMono_iff_lt_succ.mpr (by decide +kernel)
+  TopologyByExample.Slices.NatTable.strictMono_get witnessTable_checked
+set_option maxHeartbeats 0 in
+-- The generated table or proof scales with the selected finite theory and witness inventory.
+theorem witnessWord_bounded : ∀ i, witnessWord i < 2 ^ 12 := fun i ↦
+  Nat.lt_of_le_of_lt (witnessWord_strictMono.monotone (show i ≤ ⟨0, of_decide_eq_true rfl⟩ from Nat.le_of_lt_succ i.isLt)) (by decide +kernel)
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
 theorem witnessRows_injective : Function.Injective witnessRows :=
@@ -105,7 +116,7 @@ set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
 /-- Check the ambient hypotheses and all signed columns for this row. -/
 def ok (i : Fin 1) : Bool :=
-  check library.tables [0, 1, 2, 3] sign (recipe i) (witnessRows i)
+  check library.tables [0, 2, 3, 5] sign (recipe i) (witnessRows i)
 
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
@@ -114,9 +125,9 @@ private theorem checked : ∀ i, ok i = true := by decide +kernel
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
 theorem profile (i : Fin 1) :
-    library.model.Agrees ((recipe i).space library.model) [0, 1, 2, 3] ∧
+    library.model.Agrees ((recipe i).space library.model) [0, 2, 3, 5] ∧
     Realises properties ((recipe i).space library.model) (witnessRows i) :=
-  check_sound library.valid [0, 1, 2, 3] sign properties binding (recipe i) (witnessRows i) (checked i)
+  check_sound library.valid [0, 2, 3, 5] sign properties binding (recipe i) (witnessRows i) (checked i)
 
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
@@ -130,7 +141,7 @@ set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
 theorem witnessRows_realised (i : Fin 1) : witnessRows i ∈ realisedRows :=
   ⟨(recipe i).space library.model, inferInstance,
-    ⟨(profile i).1 0 (by decide), (profile i).1 1 (by decide), (profile i).1 2 (by decide), (profile i).1 3 (by decide)⟩,
+    ⟨(profile i).1 0 (by decide), (profile i).1 2 (by decide), (profile i).1 3 (by decide), (profile i).1 5 (by decide)⟩,
     realises i⟩
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.

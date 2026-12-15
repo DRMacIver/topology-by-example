@@ -23,10 +23,10 @@ sparse:
   certificate: certificates/biconnected-polish-spaces/manifest.json
   allow_unresolved: true
 lean:
-  module: TopologyByExample.Slices.BiconnectedPolishSpaces.StudyClassification
-  correctness: TopologyByExample.Slices.BiconnectedPolishSpaces.Classification.classify_correct
-  coverage: TopologyByExample.Slices.BiconnectedPolishSpaces.Classification.topology_cover
-  bounds: TopologyByExample.Slices.BiconnectedPolishSpaces.Classification.bounds
+  module: TopologyByExample.Slices.BiconnectedPolishSpaces.AllWitnessRows
+  realises: TopologyByExample.Slices.BiconnectedPolishSpaces.Witnesses.realises
+  lower_bound: TopologyByExample.Slices.BiconnectedPolishSpaces.Witnesses.lower_bound
+  theory: TopologyByExample.Generated.StudyTheory.topology_satisfies
 ---
 This work-in-progress collection investigates twelve structural, dimensional, and symmetry
 properties of [nondegenerate](../properties/nondegenerate.md)

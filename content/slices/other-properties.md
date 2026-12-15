@@ -186,10 +186,10 @@ sparse:
     axioms:
     - binary-souslin-tree
 lean:
-  module: TopologyByExample.Slices.OtherProperties.StudyClassification
-  correctness: TopologyByExample.Slices.OtherProperties.Classification.classify_correct
-  coverage: TopologyByExample.Slices.OtherProperties.Classification.topology_cover
-  bounds: TopologyByExample.Slices.OtherProperties.Classification.bounds
+  module: TopologyByExample.Slices.OtherProperties.AllWitnessRows
+  realises: TopologyByExample.Slices.OtherProperties.Witnesses.realises
+  lower_bound: TopologyByExample.Slices.OtherProperties.Witnesses.lower_bound
+  theory: TopologyByExample.Generated.StudyTheory.topology_satisfies
 ---
 This work-in-progress collection considers twenty-six properties together, organised into four groups:
 

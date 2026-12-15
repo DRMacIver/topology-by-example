@@ -159,20 +159,19 @@ claim.
 
 ## Publishing a checked incomplete study
 
-The seventh study uses the same sparse certificate as the update workflow. Its
-canonical manifest under `content/certificates/` is also the selected recipe
-inventory: `sparse_studies.selected_inventory` restores proof-index order;
-`regenerate_bundle(..., generate=study_certificate_bundle.generate)` reproduces
-all sources using the recorded explicit import plan. The canonical freshness
-regression compares all three sources and both manifest copies. Do not maintain
-a second selected-recipe list or read ignored workflow outputs at publication.
+Installed studies store their selections in `content/certificates/<id>/witnesses.json`
+and their conditional recipes in the slice record. Run `tools/gen_study_bundles.py`
+to regenerate all installed proofs and data from these selections. Its `--check`
+mode verifies reproducibility. The [sparse study guide](agents/sparse-studies.md)
+describes the shared library, SAT projection and full Lean build.
 
 Publication with `sparse.allow_unresolved: true` keeps unresolved candidates
-visible and retains every proof/freshness guard. The generated SliceCheck proves
-the conditional recipes under their stated assumptions. The site counts the
-union of additional conditional patterns separately from ZFC examples, provides
-individual proof links, and retains the unconditional cardinality bound.
-The sparse browser model stores candidates only, with a proved complement answer.
+visible and retains every proof and freshness check. The indexed proofs in
+`AllWitnessRows` cover conditional recipes under their stated assumptions.
+The site counts the union of additional conditional patterns separately from ZFC
+examples, provides proof links, and retains the unconditional lower bound.
+The sparse browser model stores candidates only. The complement is excluded
+by the external SAT check using the implications proved in Lean.
 
 For a new canonical proof bundle, generate once and run the coordinated clean
 library build and lint. Do not first compile the same bundle separately through
@@ -183,8 +182,6 @@ at the stable checkpoint and investigate only failures or newly changed inputs.
 When changing generators, first compile and lint a small real preflight with
 all pinned package options. Include the publication SliceCheck path and a
 conditional space whose carrier itself depends on an axiom proof, in addition
-to the cover, witness, classification and fresh-interface modules. The
-publication renderer reuses the construction exporter's requirement binding and
-shared lemmas; do not rebuild long conditional derivations in a single tactic
-context. Keep completed unaffected Lean outputs when correcting integration
+to the shared law and recipe checks. Keep the conditional derivations shared
+across the recipes in each context. Keep completed unaffected Lean outputs when correcting integration
 issues. Retain exact source hashes and rerun only affected checks.

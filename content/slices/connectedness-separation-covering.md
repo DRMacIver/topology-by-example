@@ -374,10 +374,10 @@ sparse:
     axioms:
     - binary-souslin-tree
 lean:
-  module: TopologyByExample.Slices.ConnectednessSeparationCovering.StudyClassification
-  correctness: TopologyByExample.Slices.ConnectednessSeparationCovering.Classification.classify_correct
-  coverage: TopologyByExample.Slices.ConnectednessSeparationCovering.Classification.topology_cover
-  bounds: TopologyByExample.Slices.ConnectednessSeparationCovering.Classification.bounds
+  module: TopologyByExample.Slices.ConnectednessSeparationCovering.AllWitnessRows
+  realises: TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.realises
+  lower_bound: TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.lower_bound
+  theory: TopologyByExample.Generated.StudyTheory.topology_satisfies
 ---
 This study considers thirty properties together, organised into five groups:
 

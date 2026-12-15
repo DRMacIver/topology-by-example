@@ -908,10 +908,10 @@ sparse:
     - ~ch
     - sigma-centred-nsv-tower
 lean:
-  module: TopologyByExample.Slices.CompactHausdorff.StudyClassification
-  correctness: TopologyByExample.Slices.CompactHausdorff.Classification.classify_correct
-  coverage: TopologyByExample.Slices.CompactHausdorff.Classification.topology_cover
-  bounds: TopologyByExample.Slices.CompactHausdorff.Classification.bounds
+  module: TopologyByExample.Slices.CompactHausdorff.AllWitnessRows
+  realises: TopologyByExample.Slices.CompactHausdorff.Witnesses.realises
+  lower_bound: TopologyByExample.Slices.CompactHausdorff.Witnesses.lower_bound
+  theory: TopologyByExample.Generated.StudyTheory.topology_satisfies
 ---
 This collection investigates twenty-eight properties of
 [compact](../properties/compact.md) [Hausdorff](../properties/t2.md) spaces, organised into five

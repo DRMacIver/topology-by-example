@@ -1519,9 +1519,10 @@ candidate families. Its soundness theorem distinguishes a missing listed
 witness from a mathematical nonexistence result.
 
 `Slices/Recipe.lean` verifies constructions from certified base facts and transfer
-rules. Each sparse study has a packed SAT cover in `CandidateTable`, a topology
-link in `CandidateCoverage`, indexed recipes in `AllWitnessRows` and a classifier
-in `StudyClassification`. The full check also binds the recipes to their carriers.
+rules. Each installed sparse study has an indexed `AllWitnessRows` theorem
+for its unconditional recipes and one per additional axiom context. The Lean
+inputs are the compact DAGs and implication table under `StudyData/`. Python
+checks SAT coverage separately against the same implications.
 Generate the shared input proofs with `uv run tools/gen_study_bundles.py --library-only`
 from the repository root, then run `lake build --wfail TopologyByExample.StudyCertificates`
 in `lean/`. See [the study workflow](../docs/agents/sparse-studies.md).
