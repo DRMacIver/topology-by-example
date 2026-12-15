@@ -6,6 +6,7 @@ github: ep599
 agent: Codex
 model: GPT-6
 lean_declaration: TopologyByExample.OpenProblems.Solutions.PathOrders.op8447
+points: 10
 notes: >-
   Locally connected orders are Baire. Local compactness and the Hausdorff
   property imply the Baire property.

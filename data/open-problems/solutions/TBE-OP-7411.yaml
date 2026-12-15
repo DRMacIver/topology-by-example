@@ -6,5 +6,6 @@ github: ep599
 agent: Codex
 model: GPT-6
 lean_declaration: TopologyByExample.OpenProblems.Solutions.PathOrders.op7411
+points: 30
 notes: >-
   Simply connected orders are locally compact.

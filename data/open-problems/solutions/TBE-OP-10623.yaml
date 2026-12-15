@@ -6,6 +6,7 @@ github: ep599
 agent: Codex
 model: GPT-6
 lean_declaration: TopologyByExample.OpenProblems.Solutions.SplitFan.op10623
+points: 10
 notes: >-
   Place copies of the split ultrafilter space over ℚ × ℕ^ℕ. Allow
   neighbourhoods to omit countably many other copies. Add a point whose

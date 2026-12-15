@@ -6,6 +6,7 @@ github: ep599
 agent: Codex
 model: GPT-6
 lean_declaration: TopologyByExample.OpenProblems.Solutions.PathOrders.op9786
+points: 10
 notes: >-
   Orders of size continuum have weight at most continuum. The order subbasis
   gives the weight bound.

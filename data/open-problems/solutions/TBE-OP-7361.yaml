@@ -6,6 +6,7 @@ github: ep599
 agent: Codex
 model: GPT-6
 lean_declaration: TopologyByExample.OpenProblems.Solutions.PathOrders.op7361
+points: 30
 notes: >-
   Locally connected orders are locally compact Hausdorff and hence locally
   relatively compact.

@@ -6,6 +6,7 @@ github: ep599
 agent: Codex
 model: GPT-6
 lean_declaration: TopologyByExample.OpenProblems.Solutions.PathOrders.op7955
+points: 10
 notes: >-
   The fixed point property implies preconnectedness and hence the Baire
   property in orders. Local compactness and the Hausdorff property imply the
