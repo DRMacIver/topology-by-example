@@ -243,11 +243,16 @@ def smaller_plan(p: compact.Plan) -> tuple[compact.Plan, dict[int, tuple[int, in
                                  (compact.sphere, 6, result.spheres)):
                 if (w := op(x, bool(x & 128))) is not None:
                     offer(w & ~1024, f * n, 2 * m, edges, x)
-                    offer(w, 2 * f * n - 2 * m, f * n, edges, x)
-                    if x & 64:
-                        # One lower leaf per pair, then upper leaves on nonmaxima.
-                        base = 3 * f * n // 2
-                        offer(compact.rigid(w), 2 * base - 2 * m, base, edges, x)
+                    if x & 1024:
+                        # Maxima of the second factor suffice to separate the first.
+                        leaves = (f - 2) * m
+                        offer(w, f * n + leaves, 2 * m + leaves, edges, x)
+                        if x & 64:
+                            # Break all level swaps in a single nonmaximal fibre.
+                            leaves += f // 2
+                            offer(compact.rigid(w), f * n + leaves, 2 * m + leaves, edges, x)
+                    else:
+                        offer(w, 2 * f * n - 2 * m, f * n, edges, x)
         offer(compact.circle(x, False), 12 * n, 8 * n, result.circles, x)
         offer(compact.sphere(x, False), 18 * n, 12 * n, result.spheres, x)
     return result, costs
@@ -372,11 +377,12 @@ def recipes(p: compact.Plan) -> dict[int, str]:
                 if x in entries and w not in entries:
                     args = f"{str(circle).lower()} {str(bool(w & 128)).lower()}"
                     if w & 64:
-                        op = f"SphereProduct.separatedCertified {str(circle).lower()}"
+                        op = f"SphereProduct.sparseSeparatedCertified {str(circle).lower()}"
                         entries[w] = f"{op} row{x} {compact.CHECK}"
                         continue
                     if (x & 1088 == 1088 if w & 128 else not x & 128):
-                        op = f"SphereProduct.layeredCertified {args} {str(bool(w & 1024)).lower()}"
+                        ctor = "sparseLayeredCertified" if w & x & 1024 else "layeredCertified"
+                        op = f"SphereProduct.{ctor} {args} {str(bool(w & 1024)).lower()}"
                         entries[w] = f"{op} row{x} {compact.CHECK}"
                         continue
                     entries[w] = f"SphereProduct.certified {args} row{x} {compact.CHECK}"
@@ -436,7 +442,7 @@ def generate(p: compact.Plan, count: int = 12) -> str:
     imports.insert(-1, "public import TopologyByExample.Wip.FiniteT0SplitWedges")
     imports.insert(-1, "public import TopologyByExample.Wip.FiniteT0FastFence")
     imports.insert(-1, "public import TopologyByExample.Wip.FiniteT0FastFan")
-    imports.insert(-1, "public import TopologyByExample.Wip.FiniteT0FastProductLayers")
+    imports.insert(-1, "public import TopologyByExample.Wip.FiniteT0SparseProduct")
     # Discover the long Seifert, group and bubble proof chains before queuing all
     # the independent seed modules. Keep the same set of direct imports.
     priority = ("SplitJoinedRows", "SeamRows3", "SmallGroups", "BubbleRows", "PairedOrders6")
