@@ -69,6 +69,7 @@ public import TopologyByExample.Spaces.CompactHausdorffBatch8EfimovDiversity2
 public import TopologyByExample.Spaces.CompactHausdorffBatch8QuickWins
 public import TopologyByExample.Spaces.ConcentricCircles
 public import TopologyByExample.Spaces.CountableBouquetOfCircles
+public import TopologyByExample.Spaces.CountableWedgeMooreSpacesZ2
 public import TopologyByExample.Spaces.DeletedOrdinalProperties
 public import TopologyByExample.Spaces.DeletedOrdinalSquare
 public import TopologyByExample.Spaces.DeletedRadius
@@ -1196,6 +1197,23 @@ example : ¬(Subsingleton TopologyByExample.CountableStar) :=
 -- Condition nonempty of countable-star
 example : Nonempty TopologyByExample.CountableStar :=
     TopologyByExample.CWStar.nonempty
+-- countable-wedge-moore-spaces-z2-2
+noncomputable example : TopologicalSpace TopologyByExample.CountableWedgeMooreZ2 := inferInstance
+-- countable-wedge-moore-spaces-z2-2: aspherical = false
+example : ¬(TopologyByExample.AsphericalSpace TopologyByExample.CountableWedgeMooreZ2) :=
+    TopologyByExample.CountableWedgeMooreZ2.not_asphericalSpace
+-- countable-wedge-moore-spaces-z2-2: finitely-generated-homology = false
+example : ¬(TopologyByExample.FinitelyGeneratedHomologySpace TopologyByExample.CountableWedgeMooreZ2) :=
+    TopologyByExample.CountableWedgeMooreZ2.not_finitelyGeneratedHomologySpace
+-- countable-wedge-moore-spaces-z2-2: rationally-acyclic = true
+example : TopologyByExample.RationallyAcyclicSpace TopologyByExample.CountableWedgeMooreZ2 :=
+    TopologyByExample.CountableWedgeMooreZ2.rationallyAcyclicSpace
+-- countable-wedge-moore-spaces-z2-2: simply-connected = true
+example : SimplyConnectedSpace TopologyByExample.CountableWedgeMooreZ2 :=
+    TopologyByExample.CountableWedgeMooreZ2.simplyConnectedSpace
+-- Condition nonempty of countable-wedge-moore-spaces-z2-2
+example : Nonempty TopologyByExample.CountableWedgeMooreZ2 :=
+    TopologyByExample.CountableWedgeMooreZ2.nonempty
 -- cp-omega-one-plus-one
 noncomputable example : TopologicalSpace (TopologyByExample.PointwiseFunctionSpace (OnePoint TopologyByExample.OmegaOne) ℝ) := inferInstance
 -- cp-omega-one-plus-one: lindelof = false

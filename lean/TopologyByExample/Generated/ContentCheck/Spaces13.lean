@@ -68,6 +68,7 @@ public import TopologyByExample.Spaces.CompactHausdorffBatch8EfimovDiversity2
 public import TopologyByExample.Spaces.CompactHausdorffBatch8QuickWins
 public import TopologyByExample.Spaces.CompactHausdorffBatch9MeasureFedorchuk
 public import TopologyByExample.Spaces.ConcentricCircles
+public import TopologyByExample.Spaces.CountableWedgeRealProjectivePlanes
 public import TopologyByExample.Spaces.CuratedPruningPass2Spaces
 public import TopologyByExample.Spaces.DiscreteNat
 public import TopologyByExample.Spaces.DisjointCubes
@@ -885,6 +886,38 @@ example : ¬(∀ s : Set (ℕ × Prop), s.Infinite → ∃ x, AccPt x (𝓟 s)) 
 -- Result countable-sum-sierpinski/integers: The topology on $\mathbb{N}$ of the pairs $\{2k, 2k + 1\}$
 noncomputable example := @TopologyByExample.nonempty_homeomorph_hjalmarEkdalTopology
 assert_standard_axioms TopologyByExample.nonempty_homeomorph_hjalmarEkdalTopology
+-- countable-wedge-real-projective-planes
+noncomputable example : TopologicalSpace TopologyByExample.CountableWedgeRP2 := inferInstance
+-- countable-wedge-real-projective-planes: aspherical = false
+example : ¬(TopologyByExample.AsphericalSpace TopologyByExample.CountableWedgeRP2) :=
+    TopologyByExample.CountableWedgeRP2.not_asphericalSpace
+-- countable-wedge-real-projective-planes: cardinality-c = true
+example : Cardinal.mk TopologyByExample.CountableWedgeRP2 = Cardinal.continuum :=
+    TopologyByExample.CountableWedgeRP2.cardinalityContinuum
+-- countable-wedge-real-projective-planes: finite-fundamental-group = false
+example : ¬(TopologyByExample.FiniteFundamentalGroupSpace TopologyByExample.CountableWedgeRP2) :=
+    TopologyByExample.CountableWedgeRP2.not_finiteFundamentalGroupSpace
+-- countable-wedge-real-projective-planes: finitely-generated-homology = false
+example : ¬(TopologyByExample.FinitelyGeneratedHomologySpace TopologyByExample.CountableWedgeRP2) :=
+    TopologyByExample.CountableWedgeRP2.not_finitelyGeneratedHomologySpace
+-- countable-wedge-real-projective-planes: k2-space = true
+example : CompactlyGeneratedSpace TopologyByExample.CountableWedgeRP2 :=
+    TopologyByExample.CountableWedgeRP2.compactlyGeneratedSpace
+-- countable-wedge-real-projective-planes: rationally-acyclic = true
+example : TopologyByExample.RationallyAcyclicSpace TopologyByExample.CountableWedgeRP2 :=
+    TopologyByExample.CountableWedgeRP2.rationallyAcyclicSpace
+-- countable-wedge-real-projective-planes: t2 = true
+example : T2Space TopologyByExample.CountableWedgeRP2 :=
+    TopologyByExample.CountableWedgeRP2.t2Space
+-- countable-wedge-real-projective-planes: torsion-free-homology = false
+example : ¬(TopologyByExample.TorsionFreeHomologySpace TopologyByExample.CountableWedgeRP2) :=
+    TopologyByExample.CountableWedgeRP2.not_torsionFreeHomologySpace
+-- countable-wedge-real-projective-planes: trivial-first-homology = false
+example : ¬(TopologyByExample.TrivialFirstHomologySpace TopologyByExample.CountableWedgeRP2) :=
+    TopologyByExample.CountableWedgeRP2.not_trivialFirstHomologySpace
+-- Condition nonempty of countable-wedge-real-projective-planes
+example : Nonempty TopologyByExample.CountableWedgeRP2 :=
+    TopologyByExample.CountableWedgeRP2.nonempty
 -- duplicate-cofinite-left-ray-rationals
 noncomputable example : TopologicalSpace (TopologyByExample.AlexandroffDuplicate TopologyByExample.CofiniteLeftRayRat) := inferInstance
 -- Condition nonempty of duplicate-cofinite-left-ray-rationals

@@ -533,6 +533,7 @@ public import TopologyByExample.Spaces.ArensPlane
 public import TopologyByExample.Spaces.ArensSpace
 public import TopologyByExample.Spaces.ArensSquare
 public import TopologyByExample.Spaces.ArithmeticProgression
+public import TopologyByExample.Spaces.ArrowPointRealLine
 public import TopologyByExample.Spaces.AsymmetricBaireMillerSet
 public import TopologyByExample.Spaces.AttachedDispersionFan
 public import TopologyByExample.Spaces.BabelCube
@@ -773,7 +774,9 @@ public import TopologyByExample.Spaces.CountableRank
 public import TopologyByExample.Spaces.CountableScottLattice
 public import TopologyByExample.Spaces.CountableSubsetsOmegaOne
 public import TopologyByExample.Spaces.CountableUltrafilterGroup
+public import TopologyByExample.Spaces.CountableWedgeMooreSpacesZ2
 public import TopologyByExample.Spaces.CountableWedgeOmegaOnePlusOne
+public import TopologyByExample.Spaces.CountableWedgeRealProjectivePlanes
 public import TopologyByExample.Spaces.CozeroStarTree
 public import TopologyByExample.Spaces.CrossFan
 public import TopologyByExample.Spaces.CubeCovering
@@ -969,6 +972,7 @@ public import TopologyByExample.Spaces.IndecomposableExamples
 public import TopologyByExample.Spaces.IndiscretePair
 public import TopologyByExample.Spaces.IndiscreteSums
 public import TopologyByExample.Spaces.InfiniteCage
+public import TopologyByExample.Spaces.InfiniteRealProjectiveSpace
 public import TopologyByExample.Spaces.InfiniteSimplexWeakTopology
 public import TopologyByExample.Spaces.InjectiveMAD
 public import TopologyByExample.Spaces.InjectiveMADCompact
@@ -1061,6 +1065,7 @@ public import TopologyByExample.Spaces.MarkedKernel
 public import TopologyByExample.Spaces.MarkedSupports
 public import TopologyByExample.Spaces.MarkedWordSpace
 public import TopologyByExample.Spaces.MarkerSeparation
+public import TopologyByExample.Spaces.McCordSixPointTwoSphere
 public import TopologyByExample.Spaces.MengerNonSigmaCompactRealSet
 public import TopologyByExample.Spaces.MetricFan
 public import TopologyByExample.Spaces.MichaelLine
@@ -1170,6 +1175,7 @@ public import TopologyByExample.Spaces.ParacompactCantorChains
 public import TopologyByExample.Spaces.PeriodicComponents
 public import TopologyByExample.Spaces.PeriodicSpectrum
 public import TopologyByExample.Spaces.Plane
+public import TopologyByExample.Spaces.PoincareHomologySphereMinusOpenBall
 public import TopologyByExample.Spaces.PointStar
 public import TopologyByExample.Spaces.PolishBiconnectedVL
 public import TopologyByExample.Spaces.PolynomialShears
@@ -1304,6 +1310,7 @@ public import TopologyByExample.Spaces.StoneCechRemainder
 public import TopologyByExample.Spaces.StrongParallelLine
 public import TopologyByExample.Spaces.StoneanPairs
 public import TopologyByExample.Spaces.StrongUltrafilter
+public import TopologyByExample.Spaces.SumOfEuclideanSpaces
 public import TopologyByExample.Spaces.SumOfFiniteIndiscreteSpaces
 public import TopologyByExample.Spaces.SuslinCantorCone
 public import TopologyByExample.Spaces.SuslinLine
@@ -1374,6 +1381,7 @@ public import TopologyByExample.Spaces.VaughanLocalCountability
 public import TopologyByExample.Spaces.VaughanSpace
 public import TopologyByExample.Spaces.WalledTwoEndedQuadrant
 public import TopologyByExample.Spaces.WeakHilbert
+public import TopologyByExample.Spaces.WedgeTwoAcyclicIcosahedralComplexes
 public import TopologyByExample.Spaces.WheelAdditionalProperties
 public import TopologyByExample.Spaces.WheelDetachedSpokes
 public import TopologyByExample.Spaces.WheelWithoutHub
