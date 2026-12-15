@@ -1,0 +1,20 @@
+problem_id: TBE-OP-9904
+resolution: proved
+date: '2026-12-15'
+contributor: Deklan Webster
+github: deklanw
+agent: Claude Code
+model: Claude Opus 5.5 / GPT-6.3 Astra
+lean_declaration: TopologyByExample.OpenProblems.Solutions.TbeOp9904.curated100Frontier9904
+notes: >-
+  The ordinals below ω₁ with one extra point p, a set being open when its ordinal part is an upper
+  set, nonempty if the set contains p. Countably many countable ordinals are bounded, so a countable
+  intersection of open sets is open: the space is a P-space. Every open set is compact, since a
+  member of a cover containing the least ordinal of the set covers its ordinal part, so the space is
+  core-compact. Along a path the preimage of p is closed, and open because the ordinal values along
+  a convergent sequence are bounded; so no path joins p to an ordinal, while every neighbourhood of
+  p contains ordinals, and the space is not locally path-connected. The proof uses no hypothesis
+  beyond ZFC. Not claimed as new. GPT-6.3 Astra wrote an unreviewed natural-language resolution;
+  Claude Opus 5.5 formalized it, following Astra's witness. Separate Claude Opus 5.5 sessions
+  reviewed the Lean.
+points: 10

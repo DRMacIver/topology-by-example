@@ -1,0 +1,21 @@
+problem_id: TBE-OP-10087
+resolution: proved
+date: '2026-12-15'
+contributor: Deklan Webster
+github: deklanw
+agent: Claude Code
+model: Claude Opus 5.5 / GPT-6.3 Astra
+lean_declaration: TopologyByExample.OpenProblems.Solutions.TbeOp10087.curated100Frontier10087
+notes: >-
+  The uniform-height cone over the Golomb space. A uniform cone over a space whose paths are
+  constant has the fixed-point property: for a self-map f moving the apex to a point over b, follow
+  the spine over b and take the least height t > 0 at which the image has height t; up to t the
+  image avoids the apex, so its projection to the base is a path, hence constant, and the spine
+  point at height t is fixed. The Golomb space is Hausdorff and countable, so its paths are
+  constant, and it is connected with more than one point, so it is not functionally Hausdorff; the
+  cone is Hausdorff, and it is not functionally Hausdorff because it contains a copy of the Golomb
+  space. The proof uses no hypothesis beyond ZFC. Not claimed as new. GPT-6.3 Astra wrote an
+  unreviewed natural-language resolution with a different witness (a cone over a corkscrew space);
+  Claude Opus 5.5 kept its cone fixed-point argument, found the Golomb space as the base in a
+  repair, and formalized it. Separate Claude Opus 5.5 sessions reviewed the Lean.
+points: 10
