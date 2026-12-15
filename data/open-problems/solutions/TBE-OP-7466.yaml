@@ -13,3 +13,4 @@ notes: >-
   because it is not Lindelöf. A totally separated example is the Hausdorff branch space
   (BranchSpaceSweep.op7466_hausdorff). Claude Fable 5.2 wrote the proof and Claude Opus 5.5 reviewed
   the mathematics and the Lean independently.
+points: 120

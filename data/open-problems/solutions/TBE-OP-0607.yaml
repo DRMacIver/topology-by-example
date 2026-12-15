@@ -12,3 +12,4 @@ notes: >-
   countable dense homogeneity. Every nonempty open set fails second countability, and the ordinary
   part contains a Cantor set. These two facts exclude all seven types. Claude Opus 5.5 reviewed the
   Lean proof.
+points: 180

@@ -10,3 +10,4 @@ notes: >-
   The Fréchet–Urysohn group of TBE-OP-0473 is countably tight and therefore countably o-tight. It is
   also a k-space since a convergent sequence together with its limit is compact. Its square fails
   countable o-tightness. Claude Opus 5.5 reviewed the Lean proof.
+points: 60

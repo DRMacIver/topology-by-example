@@ -9,3 +9,4 @@ lean_declaration: TopologyByExample.OpenProblems.Solutions.TbeOp0223.disproved18
 notes: >-
   Use the compact ordinal example. No countable subset of the countable ordinals accumulates at ω₁.
   Claude Opus 5.5 reviewed the Lean proof.
+points: 60

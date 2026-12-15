@@ -1827,7 +1827,7 @@
           var href = esc(root + "problems/" + x.s + ".html");
           var domHref = esc(root + "problems/domain/" + x.d + ".html");
           var au = x.au ? '<span class="op-authors"> — ' + esc(x.au) + "</span>" : "";
-          var stLabel = x.st === "solved" ? "Solved" : "Open";
+          var stLabel = x.stl || (x.st === "solved" ? "Solved" : "Open");
           return (
             "<tr>" +
             '<td class="op-cell-id"><a href="' + href + '"><code>' + esc(x.i) + "</code></a></td>" +
@@ -1837,7 +1837,7 @@
             '<td><a href="' + domHref + '">' + (x.dlh || esc(x.dl)) + "</a></td>" +
             '<td><span class="op-pill op-pill-type">' + esc(x.tyl) + "</span></td>" +
             "<td>" + esc(x.pl) + "</td>" +
-            '<td><span class="op-pill op-pill-status op-status-' + esc(x.st) + '">' + stLabel + "</span></td>" +
+            '<td><span class="op-pill op-pill-status op-status-' + esc(x.state || x.st) + '">' + esc(stLabel) + "</span></td>" +
             "</tr>"
           );
         }).join("");

@@ -12,3 +12,4 @@ notes: >-
   clopen partition separating any two given points; so the space is totally separated, hence totally
   disconnected. Claude Fable 5.2 wrote the proof and Claude Opus 5.5 reviewed the mathematics and
   the Lean independently.
+points: 10

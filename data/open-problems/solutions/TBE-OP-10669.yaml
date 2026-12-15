@@ -9,3 +9,4 @@ lean_declaration: TopologyByExample.OpenProblems.Solutions.TbeOp6717.op10669
 notes: >-
   The Tychonoff cube of weight 2^𝔠 is dyadic and has the fixed-point property. Its weight
   precludes separability.
+points: 20

@@ -12,3 +12,4 @@ notes: >-
   and is separable. Approximating a countable dense set in that closure by sequences from the
   subspace gives a countable dense set in the subspace itself. The formal argument proves the
   required subspace theorem directly. Claude Opus 5.5 reviewed the Lean proof.
+points: 60

@@ -9,3 +9,4 @@ lean_declaration: TopologyByExample.OpenProblems.Solutions.TbeOp0311.denseCounta
 notes: >-
   Use the dense Fréchet–Urysohn subspace constructed for TBE-OP-1565. The range of a convergent
   sequence gives the required countable witness to closure. Claude Opus 5.5 reviewed the Lean proof.
+points: 180

@@ -9,3 +9,4 @@ lean_declaration: TopologyByExample.OpenProblems.Solutions.CuratedRefutations.Mi
 notes: >-
   A compact space admitting a topological group structure has a Haar probability measure that is
   positive on nonempty open sets, so it satisfies the countable chain condition.
+points: 5

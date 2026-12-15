@@ -16,6 +16,10 @@ dependencies = [
     "pyyaml>=6.0",
 ]
 
+[project.optional-dependencies]
+# The random-row sampler (python -m topology_by_example.sampling); built from source off Windows.
+sampling = ["pycmsgen>=6.1.1"]
+
 [dependency-groups]
 dev = [
     "pytest>=8.0",

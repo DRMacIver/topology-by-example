@@ -10,3 +10,4 @@ notes: >-
   A countable P-space is Alexandrov-discrete: an arbitrary intersection of open sets is a
   countable intersection, hence open. Each point therefore has a smallest open neighbourhood,
   which is compact and path connected, so the space is locally compact and hence core compact.
+points: 10
