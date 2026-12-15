@@ -271,6 +271,7 @@ public import TopologyByExample.Theorems.LocalArcBasics
 public import TopologyByExample.Theorems.LocalCharacter
 public import TopologyByExample.Theorems.LocalHomotopy
 public import TopologyByExample.Theorems.LocalOrder
+public import TopologyByExample.Theorems.LocalOrderCover
 public import TopologyByExample.Theorems.LocalOrderHomology
 public import TopologyByExample.Theorems.LocalProperties
 public import TopologyByExample.Theorems.LocalSeparation
@@ -430,6 +431,7 @@ public import TopologyByExample.Theorems.TriageBatch4Theorems
 public import TopologyByExample.Theorems.TriageBatch6Theorems
 public import TopologyByExample.Theorems.TwinPoints
 public import TopologyByExample.Theorems.UltraHomotopy
+public import TopologyByExample.Theorems.UltraOrder
 public import TopologyByExample.Theorems.UltraconnectedArcProduct
 public import TopologyByExample.Theorems.UltraconnectedMetacompact
 public import TopologyByExample.Theorems.UltrametricPairs
@@ -1902,6 +1904,9 @@ example (X : Type u) [TopologicalSpace X] [DiscreteTopology X] :
 example (X : Type u) [TopologicalSpace X] [DiscreteTopology X] :
     WeaklyLocallyCompactSpace X :=
     inferInstance
+-- discrete-order-prescribed-ends: A discrete order with prescribed endpoints
+noncomputable example := @TopologyByExample.UltraOrder.prescribed
+assert_standard_axioms TopologyByExample.UltraOrder.prescribed
 -- discrete-realcompact-implies-below-measurable: Discrete realcompact spaces lie below every measurable cardinal
 example (X : Type u) [TopologicalSpace X] [DiscreteTopology X] [TopologyByExample.RealcompactSpace X] :
     TopologyByExample.BelowMeasurable X :=
@@ -2561,6 +2566,10 @@ example (X : Type u) [TopologicalSpace X] [TopologyByExample.LocallyOrderableSpa
 example (X : Type u) [TopologicalSpace X] [TopologyByExample.LocallyOrderableSpace X] :
     TopologyByExample.LocalHomotopy.SemiSimple (X) :=
     TopologyByExample.LocalHomotopy.semiSimple_of_locallyOrderable
+-- locally-orderable-implies-torsion-free-fundamental-group: Locally orderable spaces have torsion-free fundamental groups
+example (X : Type u) [TopologicalSpace X] [TopologyByExample.LocallyOrderableSpace X] :
+    TopologyByExample.TorsionFreeFundamentalGroupSpace X :=
+    TopologyByExample.LocalOrderCover.torsionFree
 -- locally-path-connected-implies-locally-connected: Locally path connected spaces are locally connected
 example (X : Type u) [TopologicalSpace X] [LocallyPathConnectedSpace X] :
     LocallyConnectedSpace X :=
@@ -3133,6 +3142,10 @@ example (X : Type u) [TopologicalSpace X] [TopologyByExample.PartitionTopologySp
 -- partition-topology-sum: A partition topology is the sum of its indiscrete blocks
 noncomputable example := @TopologyByExample.PartitionTopology.blockHomeomorph
 assert_standard_axioms TopologyByExample.PartitionTopology.blockHomeomorph
+-- path-connected-abelian-fundamental-group-torsion-free-homology-implies-torsion-free-fundamental-group: Torsion-free homology detects torsion-free abelian fundamental groups
+example (X : Type u) [TopologicalSpace X] [TopologyByExample.PathPreconnectedSpace X] [TopologyByExample.AbelianFundamentalGroupSpace X] [TopologyByExample.TorsionFreeHomologySpace X] :
+    TopologyByExample.TorsionFreeFundamentalGroupSpace X :=
+    TopologyByExample.LocalOrderCover.torsionFree_of_abelian
 -- path-connected-subspaces-of-biconnected-spaces: Path-connected subspaces of biconnected spaces
 noncomputable example := @TopologyByExample.BiconnectedSpace.contractible_subspace
 assert_standard_axioms TopologyByExample.BiconnectedSpace.contractible_subspace

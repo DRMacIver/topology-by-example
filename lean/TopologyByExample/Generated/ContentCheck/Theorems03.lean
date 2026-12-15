@@ -92,6 +92,7 @@ public import TopologyByExample.Theorems.ArcObstructions
 public import TopologyByExample.Theorems.BernsteinMeagreReservoir
 public import TopologyByExample.Theorems.BiconnectedObstructions
 public import TopologyByExample.Theorems.BinaryHomology
+public import TopologyByExample.Theorems.BlockWords
 public import TopologyByExample.Theorems.BoundedMetrics
 public import TopologyByExample.Theorems.BouquetClassical
 public import TopologyByExample.Theorems.BrownMonotoneEngulfing
@@ -266,6 +267,7 @@ public import TopologyByExample.Theorems.Katetov
 public import TopologyByExample.Theorems.LocalBaseBounds
 public import TopologyByExample.Theorems.LocalHomotopy
 public import TopologyByExample.Theorems.LocalOrder
+public import TopologyByExample.Theorems.LocalOrderCover
 public import TopologyByExample.Theorems.LocalProperties
 public import TopologyByExample.Theorems.LocallyCompactGroup
 public import TopologyByExample.Theorems.LocallyConnectedOrder
@@ -745,6 +747,15 @@ example (X : Type u) [TopologicalSpace X] [TopologyByExample.BihomogeneousSpace 
 -- binary-souslin-tree-line: A normal binary Souslin tree gives a complete Suslin line
 noncomputable example := @TopologyByExample.SuslinLine.existsSuslinLine_of_binarySouslinTree
 assert_standard_axioms TopologyByExample.SuslinLine.existsSuslinLine_of_binarySouslinTree
+-- block-words-cozero: The isolated sequence in the word space has no cozero complement
+noncomputable example := @TopologyByExample.BlockWords.Block.not_cozero
+assert_standard_axioms TopologyByExample.BlockWords.Block.not_cozero
+-- block-words-real-maps: Continuous real functions on the finite words
+noncomputable example := @TopologyByExample.BlockWords.Block.same
+assert_standard_axioms TopologyByExample.BlockWords.Block.same
+-- block-words: A regular Hausdorff space of words from a block with two ends
+noncomputable example := @TopologyByExample.BlockWords.Block.regular
+assert_standard_axioms TopologyByExample.BlockWords.Block.regular
 -- bounded-countable-sets-sequentially-compact-order: A first countable space with a linear order whose closed intervals are compact and whose countable sets are bounded is sequentially compact
 noncomputable example := @TopologyByExample.seqCompactSpace_of_countable_bddAbove_bddBelow
 assert_standard_axioms TopologyByExample.seqCompactSpace_of_countable_bddAbove_bddBelow
@@ -2795,6 +2806,9 @@ example (X : Type u) [TopologicalSpace X] [PreirreducibleSpace X] :
 -- open-subsets-peano-continua-locally-arc-connected: Open subsets of Peano continua are locally arc connected
 noncomputable example := @TopologyByExample.Peano.locallyArcConnectedSpace_open
 assert_standard_axioms TopologyByExample.Peano.locallyArcConnectedSpace_open
+-- ordered-basis-subgroup-cover: Subgroup covers in spaces with a basis of path-connected ordered sets
+noncomputable example := @TopologyByExample.LocalOrderCover.subgroup_cover
+assert_standard_axioms TopologyByExample.LocalOrderCover.subgroup_cover
 -- ordinal-space-density-at-most-c-implies-cardinality-at-most-c: A density bound on ordinal spaces
 example (X : Type u) [TopologicalSpace X] [TopologyByExample.OrdinalTopologySpace X] (h2 : TopologyByExample.Cardinals.density X ≤ Cardinal.continuum) :
     Cardinal.mk X ≤ Cardinal.continuum :=
@@ -2834,6 +2848,12 @@ example (X : Type u) [TopologicalSpace X] [ParacompactSpace X] :
 example (X : Type u) [TopologicalSpace X] [ParacompactSpace X] [TopologyByExample.ScatteredSpace X] [TopologyByExample.HasDispersionPoint X] :
     CompactSpace X :=
     TopologyByExample.compactSpace_of_paracompactSpace_of_scatteredSpace_of_hasDispersionPoint
+-- path-component-refinement-fundamental-group: Refining a path component preserves the fundamental group
+noncomputable example := @TopologyByExample.LocalOrderCover.fundamental
+assert_standard_axioms TopologyByExample.LocalOrderCover.fundamental
+-- path-component-refinement-ordered-basis: An ordered basis for the refined path components of a locally orderable space
+noncomputable example := @TopologyByExample.LocalOrderCover.orderedBasis_layer
+assert_standard_axioms TopologyByExample.LocalOrderCover.orderedBasis_layer
 -- path-connected-abelian-fundamental-group-trivial-first-homology-implies-simply-connected: Vanishing first homology detects simple connectivity for abelian fundamental groups
 example (X : Type u) [TopologicalSpace X] [TopologyByExample.PathPreconnectedSpace X] [TopologyByExample.AbelianFundamentalGroupSpace X] [TopologyByExample.TrivialFirstHomologySpace X] [Nonempty X] :
     SimplyConnectedSpace X :=

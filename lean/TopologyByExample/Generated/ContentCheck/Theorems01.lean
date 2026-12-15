@@ -116,6 +116,7 @@ public import TopologyByExample.Theorems.BinaryCW
 public import TopologyByExample.Theorems.BinaryHomology
 public import TopologyByExample.Theorems.BinaryHomotopy
 public import TopologyByExample.Theorems.BingMetrization
+public import TopologyByExample.Theorems.BlockWords
 public import TopologyByExample.Theorems.BoundingScale
 public import TopologyByExample.Theorems.BridgeTreeHomeoFixed
 public import TopologyByExample.Theorems.BrownMonotoneUnion
@@ -501,6 +502,7 @@ public import TopologyByExample.Theorems.TwinPoints
 public import TopologyByExample.Theorems.TwoOmegaSum
 public import TopologyByExample.Theorems.TwoPointClassification
 public import TopologyByExample.Theorems.UltraHomotopy
+public import TopologyByExample.Theorems.UltraOrder
 public import TopologyByExample.Theorems.UltraconnectedBiconnected
 public import TopologyByExample.Theorems.UltraconnectedDispersion
 public import TopologyByExample.Theorems.UltrametricPairs
@@ -881,6 +883,9 @@ assert_standard_axioms TopologyByExample.BlockTrees.not_sequence
 -- block-tree-translations: Homeomorphisms of a tree of hyperconnected blocks
 noncomputable example := @TopologyByExample.BlockTrees.translations
 assert_standard_axioms TopologyByExample.BlockTrees.translations
+-- block-words-network: A network of singletons for the space of words
+noncomputable example := @TopologyByExample.BlockWords.Block.sigma
+assert_standard_axioms TopologyByExample.BlockWords.Block.sigma
 -- bounding-number-bounds: Bounds for the bounding number
 noncomputable example := @TopologyByExample.TodorcevicStrongS.boundingNumber_bounds
 assert_standard_axioms TopologyByExample.TodorcevicStrongS.boundingNumber_bounds
@@ -4272,6 +4277,10 @@ example (X : Type u) [TopologicalSpace X] [TopologyByExample.UltraconnectedSpace
 example (X : Type u) [TopologicalSpace X] [TopologyByExample.UltraconnectedSpace X] :
     TopologyByExample.StronglyConnectedSpace X :=
     inferInstance
+-- ultrametrizable-implies-linearly-orderable: Every ultrametrizable space is linearly orderable
+example (X : Type u) [TopologicalSpace X] [TopologyByExample.UltrametrizableSpace X] :
+    ∃ o : LinearOrder X, @OrderTopology X _ o.toPreorder :=
+    TopologyByExample.UltraOrder.linearlyOrderable
 -- ultrametrizable-implies-metrizable: Ultrametrizable spaces are metrizable
 example (X : Type u) [TopologicalSpace X] [TopologyByExample.UltrametrizableSpace X] :
     TopologicalSpace.MetrizableSpace X :=

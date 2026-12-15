@@ -54,14 +54,14 @@
            modified-telophase, omega-one-plus-one-doubled-endpoint]
 - id: real-line-refinements
   name: Refinements of the real line
-  spaces: [sorgenfrey-line, sorgenfrey-plane, k-topology, rational-sequence-topology, michael-line,
+  spaces: [alternating-line, sorgenfrey-line, sorgenfrey-plane, k-topology, rational-sequence-topology, michael-line,
            michael-line-times-irrationals, indiscrete-rational-extension, indiscrete-irrational-extension,
            pointed-rational-extension, pointed-irrational-extension, discrete-rational-extension,
            countable-complement-extension, deleted-sequence-of-intervals, reals-cocountable-point, tangora-connected-space,
            diagonal-sequence-line]
 - id: plane-topologies
   name: Topologies on the plane
-  spaces: [niemytzki-plane, layered-moore, fibre-line, rational-extension-plane, butterfly-space, rational-tangent-disc,
+  spaces: [niemytzki-plane, layered-moore, moore-words, aleph-words, fibre-line, rational-extension-plane, butterfly-space, rational-tangent-disc,
            deleted-diameter, deleted-radius, half-disc, radial-plane]
 - id: coarse-real-topologies
   name: Coarser topologies on the real line
@@ -88,7 +88,7 @@
   spaces: [concentric-circles, alexandroff-square, alexandroff-duplicate-cantor]
 - id: fans
   name: Fans and sequential spaces
-  spaces: [metric-fan, symmetric-fan, sequential-fan, opc-sequential-fan, arens-space, opc-arens-fort, franklin-compact,
+  spaces: [alpha-matrices, metric-fan, symmetric-fan, sequential-fan, opc-sequential-fan, arens-space, opc-arens-fort, franklin-compact,
            club-fan]
 - id: hedgehogs
   name: Hedgehogs and wedges
@@ -113,7 +113,7 @@
            franklin-rajagopalan-plank, franklin-rajagopalan-power, franklin-rajagopalan-power-plus-compactification]
 - id: dispersion-and-clopens
   name: Dispersion sets and clopen structure
-  spaces: [complete-erdos-dispersion-space, complete-metric-biconnected-space,
+  spaces: [mixed-limits, complete-erdos-dispersion-space, complete-metric-biconnected-space,
            oscillatory-punctiform-graph, compact-clopen-transversal,
            clopen-dispersion-tree, dispersion-point-double,
            countable-deletion-apex]

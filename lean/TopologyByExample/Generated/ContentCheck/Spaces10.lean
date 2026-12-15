@@ -96,6 +96,8 @@ public import TopologyByExample.Spaces.LayeredMoore
 public import TopologyByExample.Spaces.MichaelLine
 public import TopologyByExample.Spaces.MillerAttachmentSpaces
 public import TopologyByExample.Spaces.MinimalHausdorffIdentification
+public import TopologyByExample.Spaces.MixedLimits
+public import TopologyByExample.Spaces.MooreWords
 public import TopologyByExample.Spaces.NestedAngles
 public import TopologyByExample.Spaces.NestedRectangles
 public import TopologyByExample.Spaces.NonUrysohn
@@ -2211,6 +2213,26 @@ example (required_pos_ch : Cardinal.continuum.{0} = Cardinal.aleph 1) : Nonempty
 -- Condition nontrivial of miller-stone-cech-naturals-attachment
 example (required_pos_ch : Cardinal.continuum.{0} = Cardinal.aleph 1) : Nontrivial (TopologyByExample.S2MillerRefinements.MillerStoneCechNaturals required_pos_ch) :=
     TopologyByExample.S2MillerRefinements.MillerStoneCechNaturals.nontrivial required_pos_ch
+-- mixed-limits
+noncomputable example : TopologicalSpace TopologyByExample.MixedLimits := inferInstance
+-- mixed-limits: h-space = false
+example : ¬(TopologyByExample.AdmitsHSpaceStructure TopologyByExample.MixedLimits) :=
+    TopologyByExample.MixedLimits.not_hspace
+-- mixed-limits: has-dispersion-point = true
+example : TopologyByExample.HasDispersionPoint TopologyByExample.MixedLimits :=
+    TopologyByExample.MixedLimits.dispersion
+-- Result mixed-limits/limit-paths: Paths ending at a limit
+noncomputable example := @TopologyByExample.MixedLimits.isolated_path
+assert_standard_axioms TopologyByExample.MixedLimits.isolated_path
+-- Result mixed-limits/forced-images: Two values that force a continuous self-map to be constant
+noncomputable example := @TopologyByExample.MixedLimits.forced
+assert_standard_axioms TopologyByExample.MixedLimits.forced
+-- Condition nonempty of mixed-limits
+example : Nonempty TopologyByExample.MixedLimits :=
+    inferInstance
+-- Condition nontrivial of mixed-limits
+example : Nontrivial TopologyByExample.MixedLimits :=
+    inferInstance
 -- nested-angles
 noncomputable example : TopologicalSpace TopologyByExample.NestedAngles := inferInstance
 -- nested-angles: completely-metrizable = true

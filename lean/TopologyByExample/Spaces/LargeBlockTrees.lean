@@ -459,7 +459,8 @@ theorem classify_block {f : P → P}
 /-! ## Coordinates on the tree -/
 
 open FreeGroup
-local instance : DecidableEq A := Classical.typeDecidableEq _
+/-- Equality used for the free group coordinates in this section. -/
+local instance coordinateDecidableEq : DecidableEq A := Classical.typeDecidableEq _
 
 local notation "G" => FreeGroup A
 

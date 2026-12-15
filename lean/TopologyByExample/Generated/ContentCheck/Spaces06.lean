@@ -23,6 +23,7 @@ public import TopologyByExample.Operators.SmythPowerdomain.Basic
 public import TopologyByExample.Operators.SmythPowerdomain.Rat
 public import TopologyByExample.Operators.Sum
 public import TopologyByExample.Operators.Wedge
+public import TopologyByExample.Spaces.AlternatingLine
 public import TopologyByExample.Spaces.AntipodalSequences
 public import TopologyByExample.Spaces.BaireSpace
 public import TopologyByExample.Spaces.BiconnectedBridgeParacompactProfiles
@@ -565,6 +566,20 @@ example : Nonempty TopologyByExample.AlexandroffDuplicateCantor.Space :=
 -- Condition nontrivial of alexandroff-duplicate-cantor
 example : Nontrivial TopologyByExample.AlexandroffDuplicateCantor.Space :=
     TopologyByExample.AlexandroffDuplicateCantor.nontrivial
+-- alternating-line
+noncomputable example : TopologicalSpace TopologyByExample.AlternatingLine.Space := inferInstance
+-- alternating-line: embeddable-in-real-line = true
+example : TopologyByExample.EmbeddableInRealLine TopologyByExample.AlternatingLine.Space :=
+    TopologyByExample.AlternatingLine.embedding
+-- alternating-line: locally-orderable = false
+example : ¬(TopologyByExample.LocallyOrderableSpace TopologyByExample.AlternatingLine.Space) :=
+    TopologyByExample.AlternatingLine.not_locallyOrderable
+-- Condition nonempty of alternating-line
+example : Nonempty TopologyByExample.AlternatingLine.Space :=
+    inferInstance
+-- Condition nontrivial of alternating-line
+example : Nontrivial TopologyByExample.AlternatingLine.Space :=
+    inferInstance
 -- branching-line
 noncomputable example : TopologicalSpace TopologyByExample.BranchingLine.Space := inferInstance
 -- branching-line: cozero-complemented = false

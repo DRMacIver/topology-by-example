@@ -21,6 +21,7 @@ public import TopologyByExample.Operators.ProductTransfers
 public import TopologyByExample.Operators.SmythPowerdomain.Basic
 public import TopologyByExample.Operators.SmythPowerdomain.Rat
 public import TopologyByExample.Operators.Sum
+public import TopologyByExample.Spaces.AlephWords
 public import TopologyByExample.Spaces.AntipodalSequences
 public import TopologyByExample.Spaces.AsymmetricBaireMillerSet
 public import TopologyByExample.Spaces.AttachedDispersionFan
@@ -589,6 +590,23 @@ assert_standard_axioms TopologyByExample.ClosedExtension.discreteTopology_of_isC
 -- Result particular-point-topologies/compact-iff-finite: Compact exactly when there are finitely many ordinary points
 noncomputable example := @TopologyByExample.ClosedExtension.compactSpace_iff_finite
 assert_standard_axioms TopologyByExample.ClosedExtension.compactSpace_iff_finite
+-- aleph-words
+noncomputable example : TopologicalSpace TopologyByExample.AlephWords.Words := inferInstance
+-- aleph-words: cozero-complemented = false
+example : ¬(TopologyByExample.CozeroComplementedSpace TopologyByExample.AlephWords.Words) :=
+    TopologyByExample.AlephWords.not_cozero
+-- aleph-words: regular-hausdorff = true
+example : RegularSpace TopologyByExample.AlephWords.Words ∧ T2Space TopologyByExample.AlephWords.Words :=
+    TopologyByExample.AlephWords.regular
+-- aleph-words: sigma-locally-finite-k-network = true
+example : TopologyByExample.SigmaLocallyFiniteKNetwork TopologyByExample.AlephWords.Words :=
+    TopologyByExample.AlephWords.k_network
+-- Condition nonempty of aleph-words
+example : Nonempty TopologyByExample.AlephWords.Words :=
+    inferInstance
+-- Condition nontrivial of aleph-words
+example : Nontrivial TopologyByExample.AlephWords.Words :=
+    inferInstance
 -- asymmetric-baire-miller-set
 noncomputable example (required_pos_ch : Cardinal.continuum.{0} = Cardinal.aleph 1) : TopologicalSpace TopologyByExample.AsymmetricBaireMillerSet := inferInstance
 -- asymmetric-baire-miller-set: baire = true

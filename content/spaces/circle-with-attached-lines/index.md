@@ -22,6 +22,6 @@ $\{z\}\times\mathbb R$ is open in that line.
 
 ## Description
 
-[Every point is a cut point](cut-point-space.md). Even after attaching
+[Every point is a cut point](../../theorems/attached-lines-cut-point-space.md). Even after attaching
 all these lines the space has the [homotopy type of the circle](../../theorems/attached-lines-homotopy-equivalence.md),
-and in particular it has [vanishing Euler characteristic](euler-characteristic-zero.md).
+and in particular it has [vanishing Euler characteristic](../../theorems/attached-lines-euler-characteristic-zero.md).

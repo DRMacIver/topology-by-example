@@ -304,9 +304,13 @@ public import TopologyByExample.Slices.SparseBounds
 public import TopologyByExample.Slices.SparseDecision
 public import TopologyByExample.Spaces.AffineHyperplanes
 public import TopologyByExample.Spaces.AgostiniMediniZdomskyyGroup
+public import TopologyByExample.Spaces.AlephWords
 public import TopologyByExample.Spaces.AlexandroffPlank
 public import TopologyByExample.Spaces.AlexandroffSquare
+public import TopologyByExample.Spaces.AlphaMatrices
+public import TopologyByExample.Spaces.AlphaSeparations
 public import TopologyByExample.Spaces.AlteredLongRay
+public import TopologyByExample.Spaces.AlternatingLine
 public import TopologyByExample.Spaces.AntipodalSequences
 public import TopologyByExample.Spaces.AppertSpace
 public import TopologyByExample.Spaces.ArcProducts
@@ -830,6 +834,7 @@ public import TopologyByExample.Spaces.MisraPart02
 public import TopologyByExample.Spaces.MisraPart03
 public import TopologyByExample.Spaces.MisraPart04
 public import TopologyByExample.Spaces.MisraPart05
+public import TopologyByExample.Spaces.MixedLimits
 public import TopologyByExample.Spaces.MixedRay
 public import TopologyByExample.Spaces.ModifiedFort
 public import TopologyByExample.Spaces.ModifiedTelophase
@@ -841,6 +846,7 @@ public import TopologyByExample.Spaces.MooreLSpace.KroneckerUniform
 public import TopologyByExample.Spaces.MooreLSpace.Oscillation
 public import TopologyByExample.Spaces.MooreLSpace.Space
 public import TopologyByExample.Spaces.MooreLSpace.Walks
+public import TopologyByExample.Spaces.MooreWords
 public import TopologyByExample.Spaces.MultiFan
 public import TopologyByExample.Spaces.Mysior
 public import TopologyByExample.Spaces.MysiorPlane
@@ -1202,6 +1208,7 @@ public import TopologyByExample.Theorems.BingExampleGShrinking
 public import TopologyByExample.Theorems.BingMetrization
 public import TopologyByExample.Theorems.BingSupport
 public import TopologyByExample.Theorems.BlockPermutations
+public import TopologyByExample.Theorems.BlockWords
 public import TopologyByExample.Theorems.BoundedClosedHausdorff
 public import TopologyByExample.Theorems.BoundedMetricExamples
 public import TopologyByExample.Theorems.BoundedMetrics
@@ -1804,6 +1811,7 @@ public import TopologyByExample.Theorems.LocalArcBasics
 public import TopologyByExample.Theorems.LocalArcCardinality
 public import TopologyByExample.Theorems.LocalCharacter
 public import TopologyByExample.Theorems.LocalInversion
+public import TopologyByExample.Theorems.LocalOrderCover
 public import TopologyByExample.Theorems.LocalOrderHomology
 public import TopologyByExample.Theorems.LocalParovicenko
 public import TopologyByExample.Theorems.LocalReturn
@@ -2361,6 +2369,7 @@ public import TopologyByExample.Theorems.TwoOmegaSum
 public import TopologyByExample.Theorems.TwoPiecePunctures
 public import TopologyByExample.Theorems.TwoPointClassification
 public import TopologyByExample.Theorems.UltraHomotopy
+public import TopologyByExample.Theorems.UltraOrder
 public import TopologyByExample.Theorems.UltraconnectedArcProduct
 public import TopologyByExample.Theorems.UltraconnectedBiconnected
 public import TopologyByExample.Theorems.UltraconnectedDispersion

@@ -40,6 +40,7 @@ public import TopologyByExample.Operators.Sum
 public import TopologyByExample.Operators.Wedge
 public import TopologyByExample.Operators.WedgeBlowUpCovering
 public import TopologyByExample.Operators.WedgeDomain
+public import TopologyByExample.Spaces.AlephWords
 public import TopologyByExample.Spaces.ArcProducts
 public import TopologyByExample.Spaces.BlockTrees
 public import TopologyByExample.Spaces.CocountableBouquet
@@ -105,6 +106,7 @@ public import TopologyByExample.Theorems.BinaryCW
 public import TopologyByExample.Theorems.BinaryHomology
 public import TopologyByExample.Theorems.BinaryHomotopy
 public import TopologyByExample.Theorems.BingMetrization
+public import TopologyByExample.Theorems.BlockWords
 public import TopologyByExample.Theorems.BoxCozero
 public import TopologyByExample.Theorems.CSpaceContraction
 public import TopologyByExample.Theorems.CWCompact1D
@@ -291,6 +293,7 @@ public import TopologyByExample.Theorems.LocalHomotopy
 public import TopologyByExample.Theorems.LocalInversion
 public import TopologyByExample.Theorems.LocalMoreObstructions
 public import TopologyByExample.Theorems.LocalOrder
+public import TopologyByExample.Theorems.LocalOrderCover
 public import TopologyByExample.Theorems.LocalProperties
 public import TopologyByExample.Theorems.LocallyCompactGroup
 public import TopologyByExample.Theorems.LocallyPseudometrizableBaire
@@ -867,6 +870,12 @@ example (X : Type u) [TopologicalSpace X] [TopologyByExample.BihomogeneousSpace 
 -- bing-collectionwise-normal-moore-metrization: Bing’s collectionwise-normal Moore-space theorem
 noncomputable example := @TopologyByExample.metrizableSpace_of_collectionwiseNormal_development
 assert_standard_axioms TopologyByExample.metrizableSpace_of_collectionwiseNormal_development
+-- block-words-k-network: A k-network for the space of words
+noncomputable example := @TopologyByExample.BlockWords.Block.k_network
+assert_standard_axioms TopologyByExample.BlockWords.Block.k_network
+-- block-words-moore: A development for the space of words
+noncomputable example := @TopologyByExample.BlockWords.Block.moore
+assert_standard_axioms TopologyByExample.BlockWords.Block.moore
 -- bounding-dominating-splitting-numbers: The bounding, dominating and splitting numbers
 noncomputable example := @TopologyByExample.CardinalCharacteristics.bounding_dominating_splitting_bounds
 assert_standard_axioms TopologyByExample.CardinalCharacteristics.bounding_dominating_splitting_bounds
@@ -3186,6 +3195,9 @@ example (X : Type u) [TopologicalSpace X] [TopologyByExample.PartitionTopologySp
 -- partition-topology-open-sets: Open sets in a partition topology are the saturated sets
 noncomputable example := @TopologyByExample.PartitionTopology.isOpen_quotient_iff
 assert_standard_axioms TopologyByExample.PartitionTopology.isOpen_quotient_iff
+-- path-component-refinement: Refining a path component by opening local path components
+noncomputable example := @TopologyByExample.LocalOrderCover.continuous_iff
+assert_standard_axioms TopologyByExample.LocalOrderCover.continuous_iff
 -- path-dispersion-not-hyperconnected-implies-ultraconnected: Path-connected spaces with dispersion points that are not hyperconnected are ultraconnected
 example (X : Type u) [TopologicalSpace X] [TopologyByExample.PathPreconnectedSpace X] [TopologyByExample.HasDispersionPoint X] (h3 : ¬(PreirreducibleSpace X)) :
     TopologyByExample.UltraconnectedSpace X :=

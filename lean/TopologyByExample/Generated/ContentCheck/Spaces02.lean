@@ -23,6 +23,8 @@ public import TopologyByExample.Operators.ProductTransfers
 public import TopologyByExample.Operators.SmythPowerdomain.Basic
 public import TopologyByExample.Operators.SmythPowerdomain.Rat
 public import TopologyByExample.Operators.Sum
+public import TopologyByExample.Spaces.AlphaMatrices
+public import TopologyByExample.Spaces.AlphaSeparations
 public import TopologyByExample.Spaces.AlteredLongRay
 public import TopologyByExample.Spaces.AntipodalSequences
 public import TopologyByExample.Spaces.BetaNWithOpenPointOverTwoUltrafilters
@@ -90,6 +92,7 @@ public import TopologyByExample.Spaces.MillerAttachmentSpaces
 public import TopologyByExample.Spaces.MillerBiconnectedSet
 public import TopologyByExample.Spaces.MillerNyikosBlowUpSpaces
 public import TopologyByExample.Spaces.MillerPowerBlowUps
+public import TopologyByExample.Spaces.MooreWords
 public import TopologyByExample.Spaces.NovakCompleteNormal
 public import TopologyByExample.Spaces.NovakPair
 public import TopologyByExample.Spaces.NovakProperties
@@ -398,6 +401,26 @@ namespace TopologyByExample.Generated.ContentCheck.Spaces02
 
 /-! ## Spaces, families, asserted values, results, and side conditions -/
 
+-- alpha-matrices: Matrix spaces for sequence amalgamation
+noncomputable example (p : TopologyByExample.Alpha.Matrix.Plan) : TopologicalSpace (TopologyByExample.Alpha.Matrix.Point p) := inferInstance
+-- Family value alpha-matrices/countable: countable = true
+example (p : TopologyByExample.Alpha.Matrix.Plan) :
+    Countable (TopologyByExample.Alpha.Matrix.Point p) :=
+    inferInstance
+-- Family value alpha-matrices/nonempty: nonempty = true
+example (p : TopologyByExample.Alpha.Matrix.Plan) :
+    Nonempty (TopologyByExample.Alpha.Matrix.Point p) :=
+    inferInstance
+-- Family value alpha-matrices/nontrivial: nontrivial = true
+example (p : TopologyByExample.Alpha.Matrix.Plan) :
+    Nontrivial (TopologyByExample.Alpha.Matrix.Point p) :=
+    inferInstance
+-- Result alpha-matrices/tests: Constructing the family of tests
+noncomputable example := @TopologyByExample.Alpha.Matrix.exists_tests
+assert_standard_axioms TopologyByExample.Alpha.Matrix.exists_tests
+-- Result alpha-matrices/separation: Separation of the two amalgamation properties
+noncomputable example := @TopologyByExample.Alpha.Matrix.separates
+assert_standard_axioms TopologyByExample.Alpha.Matrix.separates
 -- discrete-spaces: Discrete spaces
 noncomputable example (X : Type u) [TopologicalSpace X] [DiscreteTopology X] : TopologicalSpace (X) := inferInstance
 -- Implication in discrete-spaces: uncountable implies infinite
@@ -3051,6 +3074,98 @@ example : T1Space TopologyByExample.ListWedge.Plank :=
 -- Condition nonempty of list-wedge-deleted-plank-bouquet
 example : Nonempty TopologyByExample.ListWedge.Plank :=
     inferInstance
+-- matrix-alpha-1-5
+noncomputable example (required_pos_ch : Cardinal.continuum.{0} = Cardinal.aleph 1) : TopologicalSpace (TopologyByExample.Alpha.Matrix.Point TopologyByExample.Alpha.Matrix.half) := inferInstance
+-- member matrix-alpha-1-5 of alpha-matrices: hypothesis half; witness p := TopologyByExample.Alpha.Matrix.half
+example (required_pos_ch : Cardinal.continuum.{0} = Cardinal.aleph 1) : TopologyByExample.Alpha.Matrix.half = TopologyByExample.Alpha.Matrix.half :=
+    rfl
+-- matrix-alpha-1-5: countable = true, from alpha-matrices/countable, for every parameter of the hypothesis
+example (p : TopologyByExample.Alpha.Matrix.Plan) (h_half : p = TopologyByExample.Alpha.Matrix.half) :
+    Countable (TopologyByExample.Alpha.Matrix.Point p) := by
+  exact inferInstance
+-- matrix-alpha-1-5: nonempty = true, from alpha-matrices/nonempty, for every parameter of the hypothesis
+example (p : TopologyByExample.Alpha.Matrix.Plan) (h_half : p = TopologyByExample.Alpha.Matrix.half) :
+    Nonempty (TopologyByExample.Alpha.Matrix.Point p) := by
+  exact inferInstance
+-- matrix-alpha-1-5: nontrivial = true, from alpha-matrices/nontrivial, for every parameter of the hypothesis
+example (p : TopologyByExample.Alpha.Matrix.Plan) (h_half : p = TopologyByExample.Alpha.Matrix.half) :
+    Nontrivial (TopologyByExample.Alpha.Matrix.Point p) := by
+  exact inferInstance
+-- matrix-alpha-1-5: alpha-1-5 = true
+example (required_pos_ch : Cardinal.continuum.{0} = Cardinal.aleph 1) : TopologyByExample.Alpha.Space .half (TopologyByExample.Alpha.Matrix.Point TopologyByExample.Alpha.Matrix.half) :=
+    TopologyByExample.Alpha.Matrix.half_yes required_pos_ch
+-- matrix-alpha-1-5: alpha-1 = false
+example (required_pos_ch : Cardinal.continuum.{0} = Cardinal.aleph 1) : ¬(TopologyByExample.Alpha.Space .one (TopologyByExample.Alpha.Matrix.Point TopologyByExample.Alpha.Matrix.half)) :=
+    TopologyByExample.Alpha.Matrix.half_no required_pos_ch
+-- matrix-alpha-2
+noncomputable example (required_pos_ch : Cardinal.continuum.{0} = Cardinal.aleph 1) : TopologicalSpace (TopologyByExample.Alpha.Matrix.Point TopologyByExample.Alpha.Matrix.two) := inferInstance
+-- member matrix-alpha-2 of alpha-matrices: hypothesis two; witness p := TopologyByExample.Alpha.Matrix.two
+example (required_pos_ch : Cardinal.continuum.{0} = Cardinal.aleph 1) : TopologyByExample.Alpha.Matrix.two = TopologyByExample.Alpha.Matrix.two :=
+    rfl
+-- matrix-alpha-2: countable = true, from alpha-matrices/countable, for every parameter of the hypothesis
+example (p : TopologyByExample.Alpha.Matrix.Plan) (h_two : p = TopologyByExample.Alpha.Matrix.two) :
+    Countable (TopologyByExample.Alpha.Matrix.Point p) := by
+  exact inferInstance
+-- matrix-alpha-2: nonempty = true, from alpha-matrices/nonempty, for every parameter of the hypothesis
+example (p : TopologyByExample.Alpha.Matrix.Plan) (h_two : p = TopologyByExample.Alpha.Matrix.two) :
+    Nonempty (TopologyByExample.Alpha.Matrix.Point p) := by
+  exact inferInstance
+-- matrix-alpha-2: nontrivial = true, from alpha-matrices/nontrivial, for every parameter of the hypothesis
+example (p : TopologyByExample.Alpha.Matrix.Plan) (h_two : p = TopologyByExample.Alpha.Matrix.two) :
+    Nontrivial (TopologyByExample.Alpha.Matrix.Point p) := by
+  exact inferInstance
+-- matrix-alpha-2: alpha-1-5 = false
+example (required_pos_ch : Cardinal.continuum.{0} = Cardinal.aleph 1) : ¬(TopologyByExample.Alpha.Space .half (TopologyByExample.Alpha.Matrix.Point TopologyByExample.Alpha.Matrix.two)) :=
+    TopologyByExample.Alpha.Matrix.two_no required_pos_ch
+-- matrix-alpha-2: alpha-2 = true
+example (required_pos_ch : Cardinal.continuum.{0} = Cardinal.aleph 1) : TopologyByExample.Alpha.Space .two (TopologyByExample.Alpha.Matrix.Point TopologyByExample.Alpha.Matrix.two) :=
+    TopologyByExample.Alpha.Matrix.two_yes required_pos_ch
+-- matrix-alpha-3
+noncomputable example (required_pos_ch : Cardinal.continuum.{0} = Cardinal.aleph 1) : TopologicalSpace (TopologyByExample.Alpha.Matrix.Point TopologyByExample.Alpha.Matrix.three) := inferInstance
+-- member matrix-alpha-3 of alpha-matrices: hypothesis three; witness p := TopologyByExample.Alpha.Matrix.three
+example (required_pos_ch : Cardinal.continuum.{0} = Cardinal.aleph 1) : TopologyByExample.Alpha.Matrix.three = TopologyByExample.Alpha.Matrix.three :=
+    rfl
+-- matrix-alpha-3: countable = true, from alpha-matrices/countable, for every parameter of the hypothesis
+example (p : TopologyByExample.Alpha.Matrix.Plan) (h_three : p = TopologyByExample.Alpha.Matrix.three) :
+    Countable (TopologyByExample.Alpha.Matrix.Point p) := by
+  exact inferInstance
+-- matrix-alpha-3: nonempty = true, from alpha-matrices/nonempty, for every parameter of the hypothesis
+example (p : TopologyByExample.Alpha.Matrix.Plan) (h_three : p = TopologyByExample.Alpha.Matrix.three) :
+    Nonempty (TopologyByExample.Alpha.Matrix.Point p) := by
+  exact inferInstance
+-- matrix-alpha-3: nontrivial = true, from alpha-matrices/nontrivial, for every parameter of the hypothesis
+example (p : TopologyByExample.Alpha.Matrix.Plan) (h_three : p = TopologyByExample.Alpha.Matrix.three) :
+    Nontrivial (TopologyByExample.Alpha.Matrix.Point p) := by
+  exact inferInstance
+-- matrix-alpha-3: alpha-2 = false
+example (required_pos_ch : Cardinal.continuum.{0} = Cardinal.aleph 1) : ¬(TopologyByExample.Alpha.Space .two (TopologyByExample.Alpha.Matrix.Point TopologyByExample.Alpha.Matrix.three)) :=
+    TopologyByExample.Alpha.Matrix.three_no required_pos_ch
+-- matrix-alpha-3: alpha-3 = true
+example (required_pos_ch : Cardinal.continuum.{0} = Cardinal.aleph 1) : TopologyByExample.Alpha.Space .three (TopologyByExample.Alpha.Matrix.Point TopologyByExample.Alpha.Matrix.three) :=
+    TopologyByExample.Alpha.Matrix.three_yes required_pos_ch
+-- matrix-alpha-4
+noncomputable example (required_pos_ch : Cardinal.continuum.{0} = Cardinal.aleph 1) : TopologicalSpace (TopologyByExample.Alpha.Matrix.Point TopologyByExample.Alpha.Matrix.four) := inferInstance
+-- member matrix-alpha-4 of alpha-matrices: hypothesis four; witness p := TopologyByExample.Alpha.Matrix.four
+example (required_pos_ch : Cardinal.continuum.{0} = Cardinal.aleph 1) : TopologyByExample.Alpha.Matrix.four = TopologyByExample.Alpha.Matrix.four :=
+    rfl
+-- matrix-alpha-4: countable = true, from alpha-matrices/countable, for every parameter of the hypothesis
+example (p : TopologyByExample.Alpha.Matrix.Plan) (h_four : p = TopologyByExample.Alpha.Matrix.four) :
+    Countable (TopologyByExample.Alpha.Matrix.Point p) := by
+  exact inferInstance
+-- matrix-alpha-4: nonempty = true, from alpha-matrices/nonempty, for every parameter of the hypothesis
+example (p : TopologyByExample.Alpha.Matrix.Plan) (h_four : p = TopologyByExample.Alpha.Matrix.four) :
+    Nonempty (TopologyByExample.Alpha.Matrix.Point p) := by
+  exact inferInstance
+-- matrix-alpha-4: nontrivial = true, from alpha-matrices/nontrivial, for every parameter of the hypothesis
+example (p : TopologyByExample.Alpha.Matrix.Plan) (h_four : p = TopologyByExample.Alpha.Matrix.four) :
+    Nontrivial (TopologyByExample.Alpha.Matrix.Point p) := by
+  exact inferInstance
+-- matrix-alpha-4: alpha-3 = false
+example (required_pos_ch : Cardinal.continuum.{0} = Cardinal.aleph 1) : ¬(TopologyByExample.Alpha.Space .three (TopologyByExample.Alpha.Matrix.Point TopologyByExample.Alpha.Matrix.four)) :=
+    TopologyByExample.Alpha.Matrix.four_no required_pos_ch
+-- matrix-alpha-4: alpha-4 = true
+example (required_pos_ch : Cardinal.continuum.{0} = Cardinal.aleph 1) : TopologyByExample.Alpha.Space .four (TopologyByExample.Alpha.Matrix.Point TopologyByExample.Alpha.Matrix.four) :=
+    TopologyByExample.Alpha.Matrix.four_yes required_pos_ch
 -- miller-biconnected-set
 noncomputable example (required_pos_ch : Cardinal.continuum.{0} = Cardinal.aleph 1) : TopologicalSpace TopologyByExample.MillerBiconnectedSet := inferInstance
 -- miller-biconnected-set: biconnected = true
@@ -3212,6 +3327,23 @@ example (required_pos_ch : Cardinal.continuum.{0} = Cardinal.aleph 1) : Nonempty
 -- Condition nontrivial of miller-power-corkscrew-blowup
 example (required_pos_ch : Cardinal.continuum.{0} = Cardinal.aleph 1) : Nontrivial (TopologyByExample.MillerPowerCorkscrewBlowUp required_pos_ch) :=
     TopologyByExample.MillerPowerCorkscrewBlowUp.nontrivial required_pos_ch
+-- moore-words
+noncomputable example : TopologicalSpace TopologyByExample.MooreWords.Words := inferInstance
+-- moore-words: cozero-complemented = false
+example : ¬(TopologyByExample.CozeroComplementedSpace TopologyByExample.MooreWords.Words) :=
+    TopologyByExample.MooreWords.not_cozero
+-- moore-words: moore-space = true
+example : TopologyByExample.Develop.Moore TopologyByExample.MooreWords.Words :=
+    TopologyByExample.MooreWords.moore
+-- moore-words: sigma-locally-finite-network = true
+example : TopologyByExample.SigmaLocallyFiniteNetwork TopologyByExample.MooreWords.Words :=
+    TopologyByExample.MooreWords.network
+-- Condition nonempty of moore-words
+example : Nonempty TopologyByExample.MooreWords.Words :=
+    inferInstance
+-- Condition nontrivial of moore-words
+example : Nontrivial TopologyByExample.MooreWords.Words :=
+    inferInstance
 -- omega-one-arens-fort
 noncomputable example : TopologicalSpace TopologyByExample.OmegaOneArensFort := inferInstance
 -- omega-one-arens-fort: p-space = true

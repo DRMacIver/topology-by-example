@@ -2921,3 +2921,19 @@
   journal: Rocky Mountain Journal of Mathematics
   doi: 10.1216/RMJ-2018-48-2-463
   url: https://webpages.charlotte.edu/adow/InfiniteGames.pdf
+- id: pikul-locally-ordered
+  kind: reference
+  authors: [Piotr Pikul]
+  title: Locally Ordered Topological Spaces
+  year: 2020
+  journal: Reports on Mathematical Logic
+  doi: 10.4467/20842589RM.20.006.12438
+  url: https://ruj.uj.edu.pl/bitstreams/a480777e-819a-4380-b290-cafd87105311/download
+- id: tsaban-zdomskyy-2016-amalgamation
+  kind: reference
+  authors: [Boaz Tsaban, Lyubomyr Zdomskyy]
+  title: Arhangel’skiĭ sheaf amalgamations in topological groups
+  year: 2016
+  journal: Fundamenta Mathematicae
+  doi: 10.4064/fm994-1-2016
+  url: https://u.cs.biu.ac.il/~tsaban/Pdf/PublishedBackUp/ArhanGpsBU.pdf
