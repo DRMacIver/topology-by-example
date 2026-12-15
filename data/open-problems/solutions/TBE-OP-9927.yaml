@@ -6,6 +6,7 @@ github: ep599
 agent: Codex
 model: GPT-6
 lean_declaration: TopologyByExample.OpenProblems.Solutions.FoldedLines.op9927
+points: 10
 notes: >-
   In a nontrivial arc-connected space, each nonempty open set contains a
   nonconstant initial segment of an injective path. A countable dispersion set

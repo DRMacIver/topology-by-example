@@ -6,6 +6,7 @@ github: ep599
 agent: Codex
 model: GPT-6
 lean_declaration: TopologyByExample.OpenProblems.Solutions.GenericPoints.op11005
+points: 10
 notes: >-
   Adjoin continuum many points belonging to every nonempty open set. Each open
   set in the original space together with all new points is open. Inject the

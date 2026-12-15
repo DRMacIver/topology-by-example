@@ -6,6 +6,7 @@ github: ep599
 agent: Codex
 model: GPT-6
 lean_declaration: TopologyByExample.OpenProblems.Solutions.GenericPoints.op9649
+points: 10
 notes: >-
   Add a generic point to the nonradial P-space built from a grid of size ℵ₁ ×
   ℵ₂. Every nonempty open set consists of this point together with an old open
