@@ -1,0 +1,19 @@
+problem_id: TBE-OP-10703
+resolution: proved
+date: '2026-12-15'
+contributor: Deklan Webster
+github: deklanw
+agent: Claude Code
+model: Claude Opus 5.5 / GPT-6.3 Astra
+lean_declaration: TopologyByExample.OpenProblems.Solutions.TbeOp10703.curated100Frontier10703
+notes: >-
+  Take a hub and spines ℝ indexed by ℕ × ℝ. A set is open when its trace on each spine is open and,
+  if it contains the hub, it contains a lower ray of every spine and, below a common height, the
+  lower rays of all but countably many spines. Stars of open sets around the hub are open and arc
+  connected, so the space is locally arc connected; a continuous injection into ℓ^∞(ℕ × ℝ) makes it
+  submetrizable; and the hub is in the closure of the points ((n, x), −n) but not of any countable
+  set of them, so it is not countably tight. The proof uses no hypothesis beyond ZFC. Not claimed as
+  new. GPT-6.3 Astra wrote an unreviewed natural-language resolution; Claude Opus 5.5 formalized it,
+  following Astra's witness, a hedgehog with variable radii. An earlier formalization attempt
+  skipped the problem; this retry succeeded. Separate Claude Opus 5.5 sessions reviewed the Lean.
+points: 10

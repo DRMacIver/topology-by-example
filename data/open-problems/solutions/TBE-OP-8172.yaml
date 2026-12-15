@@ -1,0 +1,18 @@
+problem_id: TBE-OP-8172
+resolution: proved
+date: '2026-12-15'
+contributor: Deklan Webster
+github: deklanw
+agent: Claude Code
+model: Claude Opus 5.5 / GPT-6.3 Astra
+lean_declaration: TopologyByExample.OpenProblems.Solutions.TbeOp8172.curated100Frontier8172
+notes: >-
+  The image of the real line in ∏ₙ ℝ/ℤ under t ↦ (t / 2ⁿ)ₙ, the path component of the identity in
+  the dyadic solenoid, is a subgroup, hence homogeneous, and arc connected. Along a path near the
+  identity, each coordinate minus s / 2ⁿ, with s the principal value of the first coordinate, is
+  constant, so the points of parameter 2^k, which converge to the identity, are not joined to it by
+  a path on which the first coordinate avoids 1/2. The proof uses no hypothesis beyond ZFC. Not
+  claimed as new. GPT-6.3 Astra wrote an unreviewed natural-language resolution; Claude Opus 5.5
+  formalized it, following Astra's witness. An earlier formalization attempt skipped the problem;
+  this retry succeeded. Separate Claude Opus 5.5 sessions reviewed the Lean.
+points: 10

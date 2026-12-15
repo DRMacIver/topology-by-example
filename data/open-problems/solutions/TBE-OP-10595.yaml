@@ -1,0 +1,19 @@
+problem_id: TBE-OP-10595
+resolution: proved
+date: '2026-12-15'
+contributor: Deklan Webster
+github: deklanw
+agent: Claude Code
+model: Claude Opus 5.5 / GPT-6.3 Astra
+lean_declaration: TopologyByExample.OpenProblems.Solutions.TbeOp10595.curated100Frontier10595
+notes: >-
+  Add to the real line two points whose only neighbourhood is the whole space. The space is locally
+  arc connected (a path along the line on an open subset of the unit interval that sits at a new
+  point elsewhere is continuous); removing the rationals and the two new points leaves the
+  irrationals, so it has a countable dispersion set; and the two new points are indistinguishable,
+  so it is not T₀, hence not sober. The proof uses no hypothesis beyond ZFC. Not claimed as new.
+  GPT-6.3 Astra wrote an unreviewed natural-language resolution with a Hawaiian earring with a
+  doubled vertex; Claude Opus 5.5 repaired it with the space above and formalized it. An earlier
+  formalization attempt skipped the problem; this retry succeeded. Separate Claude Opus 5.5 sessions
+  reviewed the Lean.
+points: 10

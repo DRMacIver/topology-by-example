@@ -1,0 +1,21 @@
+problem_id: TBE-OP-10521
+resolution: proved
+date: '2026-12-15'
+contributor: Deklan Webster
+github: deklanw
+agent: Claude Code
+model: Claude Opus 5.5 / GPT-6.3 Astra
+lean_declaration: TopologyByExample.OpenProblems.Solutions.TbeOp10521.curated100Frontier10521
+notes: >-
+  Take the reals as isolated points together with countably many copies of each free ultrafilter on
+  ℝ containing a countable set, a neighbourhood of a copy of p being the point with a member of p.
+  Each ultrafilter contains a countable set, so the space is countably tight; a sequence converging
+  to a copy of p and not eventually equal to it would make p contain two disjoint sets or a single
+  point, so it is sequentially discrete; and the cover by the sets of points of index at most n has
+  no point-finite open refinement, so it is not countably metacompact. The proof uses no hypothesis
+  beyond ZFC. Not claimed as new. GPT-6.3 Astra wrote an unreviewed natural-language resolution;
+  Claude Opus 5.5 formalized it, simplifying Astra's witness: countably many copies of each
+  countably supported free ultrafilter on ℝ instead of a colouring of the ultrafilters by natural
+  numbers. An earlier formalization attempt skipped the problem; this retry succeeded. Separate
+  Claude Opus 5.5 sessions reviewed the Lean.
+points: 10

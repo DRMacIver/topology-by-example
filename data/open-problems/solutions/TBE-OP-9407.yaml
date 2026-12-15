@@ -1,0 +1,22 @@
+problem_id: TBE-OP-9407
+resolution: proved
+date: '2026-12-15'
+contributor: Deklan Webster
+github: deklanw
+agent: Claude Code
+model: Claude Opus 5.5 / GPT-6.3 Astra
+lean_declaration: TopologyByExample.OpenProblems.Solutions.TbeOp9407.curated100Frontier9407
+notes: >-
+  Remove the apex of the Knaster–Kuratowski fan, take the product with the Cantor space, and add an
+  apex ∞; neighbourhoods of a point of the product contain a product neighbourhood minus a countable
+  set, and those of ∞ contain the points near the apex of the fan minus a countable set. Countable
+  sets are closed, so there is no nontrivial convergent sequence; the distance to the apex is a
+  nonconstant continuous real function, so the space is not strongly connected; the space is
+  connected, via a slice of the fan avoiding the countably many deletions, and its complement of ∞
+  injects continuously into a totally disconnected space, so ∞ is a dispersion point. The proof uses
+  no hypothesis beyond ZFC. Not claimed as new. GPT-6.3 Astra wrote an unreviewed natural-language
+  resolution; Claude Opus 5.5 formalized it, following Astra's idea of a Knaster–Kuratowski fan
+  times the Cantor space with the apex fibre collapsed and countable deletions, realised as an apex
+  added to the punctured fan times the Cantor space. An earlier formalization attempt skipped the
+  problem; this retry succeeded. Separate Claude Opus 5.5 sessions reviewed the Lean.
+points: 10

@@ -1,0 +1,16 @@
+problem_id: TBE-OP-10275
+resolution: proved
+date: '2026-12-15'
+contributor: Deklan Webster
+github: deklanw
+agent: Claude Code
+model: Claude Opus 5.5 / GPT-6.3 Astra
+lean_declaration: TopologyByExample.OpenProblems.Solutions.TbeOp10275.curated100Frontier10275
+notes: >-
+  An eleven-point finite T₀ model of the circle has the fixed-point property and is not simply
+  connected; being finite, it is Alexandrov-discrete. The proof uses no hypothesis beyond ZFC. Not
+  claimed as new. GPT-6.3 Astra wrote an unreviewed natural-language resolution with the face poset
+  of a triangulated real projective plane; Claude Opus 5.5 repaired it with the eleven-point finite
+  model of the circle and formalized it. An earlier formalization attempt skipped the problem; this
+  retry succeeded. Separate Claude Opus 5.5 sessions reviewed the Lean.
+points: 10

@@ -1,0 +1,18 @@
+problem_id: TBE-OP-7823
+resolution: proved
+date: '2026-12-15'
+contributor: Deklan Webster
+github: deklanw
+agent: Claude Code
+model: Claude Opus 5.5 / GPT-6.3 Astra
+lean_declaration: TopologyByExample.OpenProblems.Solutions.TbeOp7823.curated100Frontier7823
+notes: >-
+  The linear order (ω₁ + 1) ×ₗ [0, ∞) with its upper topology: above each point lies an injective
+  continuous copy of the real line, so every open set is arc connected; the upper topology of a
+  linear order is radial; and the lower ray of (ω₁, 0) is sequentially closed but not closed, since
+  countably many points below (ω₁, 0) are bounded below it. The proof uses no hypothesis beyond ZFC.
+  Not claimed as new. GPT-6.3 Astra wrote an unreviewed natural-language resolution with a hedgehog
+  on ω₁ spines; Claude Opus 5.5 repaired it with the space above and formalized it. An earlier
+  formalization attempt skipped the problem; this retry succeeded. Separate Claude Opus 5.5 sessions
+  reviewed the Lean.
+points: 10
