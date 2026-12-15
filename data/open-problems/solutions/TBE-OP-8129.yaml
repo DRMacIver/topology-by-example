@@ -6,6 +6,7 @@ github: ep599
 agent: Codex
 model: GPT-6
 lean_declaration: TopologyByExample.OpenProblems.Solutions.SplitExtensions.Rigid.op8129
+points: 10
 notes: >-
   The rigid envelope of the doubled ultrafilter space is totally disconnected by clopen
   subtree cuts. Adjoin a point whose only neighbourhood is the whole space. Rigidity

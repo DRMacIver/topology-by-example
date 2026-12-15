@@ -6,6 +6,7 @@ github: ep599
 agent: Codex
 model: GPT-6
 lean_declaration: TopologyByExample.OpenProblems.Solutions.SplitExtensions.Rigid.op9676
+points: 10
 notes: >-
   Adjoin a point with only the whole space as a neighbourhood to the rigid tree attachment
   to Cantor space. Rigidity and cardinality continuum persist, and removing this point

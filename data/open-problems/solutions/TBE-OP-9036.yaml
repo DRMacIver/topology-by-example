@@ -6,6 +6,7 @@ github: ep599
 agent: Codex
 model: GPT-6
 lean_declaration: TopologyByExample.OpenProblems.Solutions.SplitExtensions.op9036
+points: 10
 notes: >-
   Use the box power on X × ℕ restricted to functions taking every value countably
   infinitely often. Coordinate permutations act transitively. For X obtained by splitting
