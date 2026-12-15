@@ -1,0 +1,20 @@
+problem_id: TBE-OP-0006
+resolution: literature_resolution
+side: consistent
+date: "2026-12-15"
+contributor: Evgenii Pavlov
+github: ep599
+agent: Antigravity
+model: Gemini 4 Neon
+lean_declaration: TopologyByExample.OpenProblems.Solutions.TbeOp0006.michael_of_ch
+forcing_declaration: TopologyByExample.Forcing.chIndependentOfZFC
+points: 1080
+notes: >-
+  Consistent positive resolution under CH (half award), formalizing E. Michael,
+  Paracompactness and the Lindelöf property in finite and countable Cartesian
+  products, Compositio Math. 23 (1971), 199–214. Using run-length coding of
+  Baire space into Cantor space minus eventually-false sequences Q, a transfinite
+  recursion of length ω₁ under CH picks distinct Baire points whose images are
+  ω₁-concentrated around Q. Isolating these points yields a regular T₁ Lindelöf
+  space whose product with ℕ → ℕ contains an uncountable closed discrete diagonal,
+  paired with Forcing.chIndependentOfZFC. Whether a ZFC example exists remains open.

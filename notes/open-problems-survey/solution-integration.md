@@ -50,5 +50,38 @@ proof of its own statement.
 - Open leads: TBE-OP-6002 (Novák space; the answer seems to depend on the choice of the remainder), 2758, 1890,
   3874, 3499, 4152, 4392 (C_p(ω₁+1) hereditary covering properties), 2265, 5984, 4669.
 
+## Pass 2 (2026-12-14, partial): merges after f9e10af9a, up to a5864ad71
+
+Parked early to save effort, so **the watermark stays at f9e10af9a**: the next pass starts there again and skips
+what is listed as done below.
+
+Done:
+- The coset-topology Boolean group of #684 (`Spaces/CosetTopologyGroup/*`, from `Solutions/TbeOp6221/*`), the
+  cone-dihedral space's homeomorphism-group properties (`Spaces/ConeDihedral/Properties`), the lexicographic-plane
+  group of TbeOp11087 (`Spaces/LexicographicPlaneGroup`), the contact-graph centre instances
+  (`Spaces/ContactLimits`).
+- The Gruenhage–Moore ω-Toronto space (`Spaces/OmegaTorontoSpace`), the homogeneous filter isomorphic to its
+  Fubini square (`Theorems/Filters/IdempotentHomogeneousFilter`), the neutral point-picking game
+  (`Theorems/GameNeutral`).
+- Upper-set topologies on well-orders (`Theorems/WellOrderUpperSets`), `Spaces/OmegaOneTopNoetherian` and
+  `Spaces/RigidWellOrderForest` (from RigidBlocks and WellOrderTails).
+- Content: 35 theorem records for library results the batches added, four space records (branch space, Hausdorff
+  branch space, fence fan, dyadic ℓ² group), and records for the cone-dihedral space, the lexicographic plane and
+  the ω-Toronto space. Three unknown cells of the dcpo/core-compact problem are now derived and were removed.
+
+Not done (the survey's parcel plan is in the scratch survey; summary here):
+- Moving statement-only definitions (`CpSpace`, `AreMEquivalent`, `IsMarkovFreeTopGroup`, `TwoWinsG1`,
+  `topPiWeight`, `IsLocalSeparatingPoint`, `IsMooreSpace`, `IsCechComplete`, approach spaces, ...) to the library.
+  A complete unbuilt attempt is parked in `work/refactor/pass2-P0-parked/` (not tracked).
+- Extraction of the C_p theory (Averages, AverageTransfer, BoundedFactor, CodedFans, TbeOp3158), free topological
+  groups (RaikovCompletionRFactorizable, Equalizer), TbeOp0460/1972/0478, ConnectedFilter and the Dow files, the
+  domain-theory spaces (Adaptive, SoberMultiplier, UltrafilterCoherence, RigidDouble, TbeOp4642, ...), the CDH and
+  Noetherian files (CdhSeparation, CdhCofinite, TbeOp11088/11100/11118/11145, the five-point space), and
+  homotopy/continua (FixedPointProducts, TbeOp11040/11017/11128, Pyrih).
+- Leads: βℕ (a non-discrete space with a countable dense set of isolated points is not CDH) for TBE-OP-10208, 10702,
+  10787, 10462, 10886, 10887; the five-point semiregular space for 10498 and 9276; McCord's six-point space for
+  10246; a Sierpiński whisker on ℝ for 10680 and 10230; content records "separable CDH ⇒ T₁" and "second-countable
+  CDH ⇒ metrizable". TBE-OP-9111 is not settled by the TbeOp11145 space (it is well-filtered).
+
 This note was written by Claude Opus 5.5 (Anthropic's AI model) working under the direction of David R. MacIver,
 who reviews it and is responsible for it.
