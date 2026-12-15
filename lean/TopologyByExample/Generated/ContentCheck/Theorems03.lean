@@ -278,6 +278,7 @@ public import TopologyByExample.Theorems.OrderedDimension
 public import TopologyByExample.Theorems.OrderedOrbitCounts
 public import TopologyByExample.Theorems.OrdinalExamples
 public import TopologyByExample.Theorems.OrdinalRayArcs
+public import TopologyByExample.Theorems.PSpaceAnticompact
 public import TopologyByExample.Theorems.PSpaces
 public import TopologyByExample.Theorems.PSpacesPermanence
 public import TopologyByExample.Theorems.PairDensity
