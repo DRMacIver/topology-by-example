@@ -35,11 +35,10 @@ This file establishes 17 equivalences between open catalogue problems:
    `A ×ₗ ℤ` yields a discrete linearly orderable space of cardinality at least `#A`, which is
    therefore not realcompact.
 
-2. **Six exact duplicate open-problem equivalences:**
+2. **Five exact duplicate open-problem equivalences:**
    * `TBE-OP-2325` ↔ `TBE-OP-1082`
    * `TBE-OP-1455` ↔ `TBE-OP-1432`
    * `TBE-OP-2735` ↔ `TBE-OP-1480`
-   * `TBE-OP-4189` ↔ `TBE-OP-1527`
    * `TBE-OP-2861` ↔ `TBE-OP-1948`
    * `TBE-OP-3123` ↔ `TBE-OP-2324`
 
