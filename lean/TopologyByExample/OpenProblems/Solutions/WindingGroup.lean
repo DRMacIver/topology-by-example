@@ -42,6 +42,8 @@ private def wind : ℝ →+ (ℕ → T) where
 
 private abbrev G := Multiplicative wind.range
 
+private instance : T2Space G := inferInstanceAs (T2Space wind.range)
+
 private def j (x : ℝ) : G := Multiplicative.ofAdd (wind.rangeRestrict x)
 
 private def coord (n : ℕ) (y : G) : T := y.toAdd.val n
@@ -225,11 +227,13 @@ public theorem op8736 : Curated100Frontier8736 :=
 
 /-- TBE-OP-8851. The winding group contains an arc joining each pair of distinct points. -/
 public theorem op8851 : Curated100Frontier8851 :=
-  ⟨G, inferInstance, grp, (@TopologyByExample.ArcConnectedSpace.of_injectivelyPathConnectedSpace _ _ (arc) _), not_local⟩
+  ⟨G, inferInstance, grp, (@TopologyByExample.ArcConnectedSpace.of_injectivelyPathConnectedSpace _ _
+      (arc) _), not_local⟩
 
 /-- TBE-OP-8900. Local path connectedness would imply local connectedness. -/
 public theorem op8900 : Curated100Frontier8900 :=
-  ⟨G, inferInstance, grp, (@TopologyByExample.ArcConnectedSpace.of_injectivelyPathConnectedSpace _ _ (arc) _), fun _ ↦ not_local inferInstance⟩
+  ⟨G, inferInstance, grp, (@TopologyByExample.ArcConnectedSpace.of_injectivelyPathConnectedSpace _ _
+      (arc) _), fun _ ↦ not_local inferInstance⟩
 
 /-- TBE-OP-9049. Translation turns a contraction into one fixing a prescribed point. -/
 public theorem op9049 : ¬ Curated100Frontier9049 := by
@@ -246,7 +250,8 @@ public theorem op9129 : Curated100Frontier9129 :=
 
 /-- TBE-OP-9264. Local arc connectedness would imply local connectedness. -/
 public theorem op9264 : Curated100Frontier9264 :=
-  ⟨G, inferInstance, grp, (@TopologyByExample.ArcConnectedSpace.of_injectivelyPathConnectedSpace _ _ (arc) _), fun _ ↦ not_local inferInstance⟩
+  ⟨G, inferInstance, grp, (@TopologyByExample.ArcConnectedSpace.of_injectivelyPathConnectedSpace _ _
+      (arc) _), fun _ ↦ not_local inferInstance⟩
 
 /-- TBE-OP-9336. The winding group is homogeneous and simply connected. -/
 public theorem op9336 : Curated100Frontier9336 :=

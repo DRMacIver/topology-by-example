@@ -29,6 +29,6 @@ connected. -/
 theorem not_curated100Frontier10917 :
     ¬ TopologyByExample.OpenProblems.FrontierMined.Curated100Frontier10917 := by
   rintro ⟨X, _, hA, hArc, hnot⟩
-  exact hnot (@TopologyByExample.LocallyArcConnectedSpace.of_locallyInjectivelyPathConnectedSpace _ _ (locallyInjectivelyPathConnectedSpace_of_alexandrovDiscrete) _)
+  exact hnot locallyInjectivelyPathConnectedSpace_of_alexandrovDiscrete
 
 end TopologyByExample.OpenProblems.Solutions.TbeOp10917

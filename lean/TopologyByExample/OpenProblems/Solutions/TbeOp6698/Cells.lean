@@ -155,7 +155,8 @@ theorem op7704 : Curated100Frontier7704 :=
 
 /-- TBE-OP-8362 follows from the rigid CW complex. -/
 theorem op8362 : Curated100Frontier8362 :=
-  ⟨cellData.X, inferInstance, (@TopologyByExample.LocallyArcConnectedSpace.of_locallyInjectivelyPathConnectedSpace _ _ (has_locallyInjectivelyPathConnected) _), has_rigid,
+  ⟨cellData.X, inferInstance, (haveI
+      := has_locallyInjectivelyPathConnected; .of_locallyInjectivelyPathConnectedSpace), has_rigid,
       no_sigmaLocallyFiniteBase⟩
 
 /-- TBE-OP-8399 follows from the rigid CW complex. -/
@@ -164,15 +165,20 @@ theorem op8399 : Curated100Frontier8399 :=
 
 /-- TBE-OP-8572 follows from the rigid CW complex. -/
 theorem op8572 : Curated100Frontier8572 :=
-  ⟨cellData.X, inferInstance, (@TopologyByExample.LocallyArcConnectedSpace.of_locallyInjectivelyPathConnectedSpace _ _ (has_locallyInjectivelyPathConnected) _), has_rigid,
+  ⟨cellData.X, inferInstance, (haveI
+      := has_locallyInjectivelyPathConnected; .of_locallyInjectivelyPathConnectedSpace), has_rigid,
       cellData.not_firstCountable⟩
 
 /-- TBE-OP-10338 follows from the rigid CW complex. -/
 theorem op10338 : Curated100Frontier10338 :=
-  ⟨cellData.X, inferInstance, (@TopologyByExample.LocallyArcConnectedSpace.of_locallyInjectivelyPathConnectedSpace _ _ (has_locallyInjectivelyPathConnected) _), has_rigid, no_weightAtMostC⟩
+  ⟨cellData.X, inferInstance, (haveI
+      := has_locallyInjectivelyPathConnected; .of_locallyInjectivelyPathConnectedSpace), has_rigid,
+      no_weightAtMostC⟩
 
 /-- TBE-OP-10690 follows from the rigid CW complex. -/
 theorem op10690 : Curated100Frontier10690 :=
-  ⟨cellData.X, inferInstance, (@TopologyByExample.LocallyArcConnectedSpace.of_locallyInjectivelyPathConnectedSpace _ _ (has_locallyInjectivelyPathConnected) _), has_rigid, not_mk_le⟩
+  ⟨cellData.X, inferInstance, (haveI
+      := has_locallyInjectivelyPathConnected; .of_locallyInjectivelyPathConnectedSpace), has_rigid,
+      not_mk_le⟩
 
 end TopologyByExample.OpenProblems.Solutions.TbeOp6698.Cells

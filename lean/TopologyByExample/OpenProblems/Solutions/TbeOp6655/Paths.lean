@@ -49,7 +49,8 @@ theorem op7324 : Curated100Frontier7324 :=
 
 /-- TBE-OP-7325. No nonconstant arc can start at an isolated point. -/
 theorem op7325 : Curated100Frontier7325 :=
-  ⟨Space, inferInstance, inferInstance, (fun hh ↦ (not_injectivelyPathConnected) (@TopologyByExample.ArcConnectedSpace.injectivelyPathConnectedSpace _ _ hh)), not_simplyConnected_real⟩
+  ⟨Space, inferInstance, inferInstance, (fun _ ↦ not_injectivelyPathConnected inferInstance),
+      not_simplyConnected_real⟩
 
 /-- TBE-OP-7326. Two countable dense sets have different specialization orders. -/
 theorem op7326 : Curated100Frontier7326 :=

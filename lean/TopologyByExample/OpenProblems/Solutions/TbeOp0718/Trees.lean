@@ -134,8 +134,7 @@ theorem exists_tree (hX : IsDendroid X) {A : Set X} (ha : A.Finite)
     intro i
     by_cases h : a = i.val
     · exact ⟨fun _ ↦ a, continuous_const, rfl, h, .inr (fun _ ↦ rfl), by simpa using ha'⟩
-    obtain ⟨p, hp⟩ := hX.2.1.exists_injective_path a i.val h
-    have he := (p.continuous.isClosedEmbedding hp).isEmbedding
+    obtain ⟨p, he⟩ := hX.2.1.exists_arc a i.val h
     exact ⟨p, p.continuous, p.source, p.target, .inl he, arc_subset (hereditary hX) hD hc he
       (p.source.symm ▸ ha') (p.target.symm ▸ hf i.property)⟩
   choose p hp hp0 hp1 he hsub using paths

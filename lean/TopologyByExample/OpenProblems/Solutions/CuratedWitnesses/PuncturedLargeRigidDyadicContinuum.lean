@@ -49,13 +49,16 @@ private theorem not_countablyParacompactSpace : ¬CountablyParacompactSpace X :=
 /-- TBE-OP-9199: a locally arc connected, locally relatively compact space that is not countably
 paracompact. -/
 theorem op9199 : Curated100Frontier9199 :=
-  ⟨X, inferInstance, (@TopologyByExample.LocallyArcConnectedSpace.of_locallyInjectivelyPathConnectedSpace _ _ (locallyInjectivelyPathConnectedSpace) _), locallyRelativelyCompact,
+  ⟨X, inferInstance, (haveI
+      := locallyInjectivelyPathConnectedSpace; .of_locallyInjectivelyPathConnectedSpace),
+      locallyRelativelyCompact,
     not_countablyParacompactSpace⟩
 
 /-- TBE-OP-9466: an arc connected, locally relatively compact space that is not countably
 paracompact. -/
 theorem op9466 : Curated100Frontier9466 :=
-  ⟨X, inferInstance, (@TopologyByExample.ArcConnectedSpace.of_injectivelyPathConnectedSpace _ _ (injectivelyPathConnectedSpace) _), locallyRelativelyCompact,
+  ⟨X, inferInstance, (haveI := injectivelyPathConnectedSpace; .of_injectivelyPathConnectedSpace),
+      locallyRelativelyCompact,
       not_countablyParacompactSpace⟩
 
 /-- TBE-OP-9725: a locally connected, locally relatively compact space that is not countably

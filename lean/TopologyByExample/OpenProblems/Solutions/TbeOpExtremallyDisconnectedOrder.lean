@@ -109,7 +109,8 @@ theorem not_curated100Frontier7000 : ¬ Curated100Frontier7000 := by
   rintro ⟨X, _, hED, ⟨o, ho⟩, hnot⟩
   have : DiscreteTopology X :=
     @discreteTopology_of_extremallyDisconnected_orderTopology X _ o ho hED
-  exact hnot (@TopologyByExample.LocallyArcConnectedSpace.of_locallyInjectivelyPathConnectedSpace _ _ (locallyInjectivelyPathConnected_of_discrete) _)
+  exact hnot (haveI := locallyInjectivelyPathConnected_of_discrete;
+      .of_locallyInjectivelyPathConnectedSpace)
 
 /-- Refutation of `TBE-OP-7669`: every extremally disconnected LOTS is discrete, hence
 paracompact. -/

@@ -202,7 +202,7 @@ path-connected, non-arc-connected space with non-abelian fundamental group. -/
 theorem curated100Frontier11128 : Curated100Frontier11128 := by
   obtain ⟨y₀⟩ : Nonempty KleinBottle := inferInstance
   refine ⟨Tail KleinBottle y₀, instTailTop, pathPreconnected_tail y₀, ?_,
-    (fun hh ↦ (not_injectivelyPathConnected_tail y₀) (@TopologyByExample.ArcConnectedSpace.injectivelyPathConnectedSpace _ _ hh))⟩
+    (fun _ ↦ not_injectivelyPathConnected_tail y₀ inferInstance)⟩
   intro hAb
   apply KleinBottle.not_abelianFundamentalGroupSpace
   refine ⟨fun x a b ↦ ?_⟩
@@ -217,7 +217,7 @@ theorem curated100Frontier11130 : Curated100Frontier11130 := by
     CWManifolds.realProjectiveThreeSpace_pathConnectedSpace
   obtain ⟨y₀⟩ : Nonempty RealProjectiveThreeSpace := inferInstance
   refine ⟨Tail RealProjectiveThreeSpace y₀, instTailTop, pathPreconnected_tail y₀,
-    (fun hh ↦ (not_injectivelyPathConnected_tail y₀) (@TopologyByExample.ArcConnectedSpace.injectivelyPathConnectedSpace _ _ hh)), ?_⟩
+    (fun _ ↦ not_injectivelyPathConnected_tail y₀ inferInstance), ?_⟩
   intro hTF
   apply CWManifolds.realProjectiveThreeSpace_not_torsionFreeFundamentalGroup
   refine ⟨fun x g n hn hgn ↦ ?_⟩

@@ -57,64 +57,75 @@ private theorem no_hereditarilyLindelof : ¬(HereditarilyLindelofSpace RootCompo
 
 /-- TBE-OP-8561 follows from the component through a vertex of the rigid CW complex. -/
 theorem op8561 : Curated100Frontier8561 :=
-  ⟨RootComponent, inferInstance, (@TopologyByExample.ArcConnectedSpace.of_injectivelyPathConnectedSpace _ _ (cellData.component_injectivelyPathConnected root) _),
+  ⟨RootComponent, inferInstance, (haveI
+      := cellData.component_injectivelyPathConnected root; .of_injectivelyPathConnectedSpace),
     (cellData.component_rigid root),
     no_secondCountable⟩
 
 /-- TBE-OP-8787 follows from the component through a vertex of the rigid CW complex. -/
 theorem op8787 : Curated100Frontier8787 :=
-  ⟨RootComponent, inferInstance, (@TopologyByExample.ArcConnectedSpace.of_injectivelyPathConnectedSpace _ _ (cellData.component_injectivelyPathConnected root) _),
+  ⟨RootComponent, inferInstance, (haveI
+      := cellData.component_injectivelyPathConnected root; .of_injectivelyPathConnectedSpace),
     (cellData.component_cw root), no_weightAtMostC⟩
 
 /-- TBE-OP-9374 follows from the component through a vertex of the rigid CW complex. -/
 theorem op9374 : Curated100Frontier9374 :=
-  ⟨RootComponent, inferInstance, (@TopologyByExample.ArcConnectedSpace.of_injectivelyPathConnectedSpace _ _ (cellData.component_injectivelyPathConnected root) _),
+  ⟨RootComponent, inferInstance, (haveI
+      := cellData.component_injectivelyPathConnected root; .of_injectivelyPathConnectedSpace),
     (cellData.component_cw root), not_mk_rootComponent_le⟩
 
 /-- TBE-OP-9641 follows from the component through a vertex of the rigid CW complex. -/
 theorem op9641 : Curated100Frontier9641 :=
-  ⟨RootComponent, inferInstance, (@TopologyByExample.ArcConnectedSpace.of_injectivelyPathConnectedSpace _ _ (cellData.component_injectivelyPathConnected root) _),
+  ⟨RootComponent, inferInstance, (haveI
+      := cellData.component_injectivelyPathConnected root; .of_injectivelyPathConnectedSpace),
     (cellData.component_rigid root),
     (cellData.component_not_firstCountable root)⟩
 
 /-- TBE-OP-9899 follows from the component through a vertex of the rigid CW complex. -/
 theorem op9899 : Curated100Frontier9899 :=
-  ⟨RootComponent, inferInstance, (@TopologyByExample.ArcConnectedSpace.of_injectivelyPathConnectedSpace _ _ (cellData.component_injectivelyPathConnected root) _),
+  ⟨RootComponent, inferInstance, (haveI
+      := cellData.component_injectivelyPathConnected root; .of_injectivelyPathConnectedSpace),
     (cellData.component_rigid root),
     no_hereditarilySeparable⟩
 
 /-- TBE-OP-10064 follows from the component through a vertex of the rigid CW complex. -/
 theorem op10064 : Curated100Frontier10064 :=
-  ⟨RootComponent, inferInstance, (@TopologyByExample.ArcConnectedSpace.of_injectivelyPathConnectedSpace _ _ (cellData.component_injectivelyPathConnected root) _),
+  ⟨RootComponent, inferInstance, (haveI
+      := cellData.component_injectivelyPathConnected root; .of_injectivelyPathConnectedSpace),
     (cellData.component_rigid root),
     no_hereditarilyLindelof⟩
 
 /-- TBE-OP-10196 follows from the component through a vertex of the rigid CW complex. -/
 theorem op10196 : Curated100Frontier10196 :=
-  ⟨RootComponent, inferInstance, (@TopologyByExample.ArcConnectedSpace.of_injectivelyPathConnectedSpace _ _ (cellData.component_injectivelyPathConnected root) _),
+  ⟨RootComponent, inferInstance, (haveI
+      := cellData.component_injectivelyPathConnected root; .of_injectivelyPathConnectedSpace),
     (cellData.component_rigid root),
     (cellData.component_not_ccc root)⟩
 
 /-- TBE-OP-10282 follows from the component through a vertex of the rigid CW complex. -/
 theorem op10282 : Curated100Frontier10282 :=
-  ⟨RootComponent, inferInstance, (@TopologyByExample.ArcConnectedSpace.of_injectivelyPathConnectedSpace _ _ (cellData.component_injectivelyPathConnected root) _),
+  ⟨RootComponent, inferInstance, (haveI
+      := cellData.component_injectivelyPathConnected root; .of_injectivelyPathConnectedSpace),
     (cellData.component_rigid root),
     (cellData.component_not_separable root)⟩
 
 /-- TBE-OP-10552 follows from the component through a vertex of the rigid CW complex. -/
 theorem op10552 : Curated100Frontier10552 :=
-  ⟨RootComponent, inferInstance, (@TopologyByExample.ArcConnectedSpace.of_injectivelyPathConnectedSpace _ _ (cellData.component_injectivelyPathConnected root) _),
+  ⟨RootComponent, inferInstance, (haveI
+      := cellData.component_injectivelyPathConnected root; .of_injectivelyPathConnectedSpace),
     (cellData.component_rigid root), not_mk_rootComponent_le⟩
 
 /-- TBE-OP-10554 follows from the component through a vertex of the rigid CW complex. -/
 theorem op10554 : Curated100Frontier10554 :=
-  ⟨RootComponent, inferInstance, (@TopologyByExample.ArcConnectedSpace.of_injectivelyPathConnectedSpace _ _ (cellData.component_injectivelyPathConnected root) _),
+  ⟨RootComponent, inferInstance, (haveI
+      := cellData.component_injectivelyPathConnected root; .of_injectivelyPathConnectedSpace),
     (cellData.component_rigid root),
     (cellData.component_not_lindelof root)⟩
 
 /-- TBE-OP-10655 follows from the component through a vertex of the rigid CW complex. -/
 theorem op10655 : Curated100Frontier10655 :=
-  ⟨RootComponent, inferInstance, (@TopologyByExample.ArcConnectedSpace.of_injectivelyPathConnectedSpace _ _ (cellData.component_injectivelyPathConnected root) _),
+  ⟨RootComponent, inferInstance, (haveI
+      := cellData.component_injectivelyPathConnected root; .of_injectivelyPathConnectedSpace),
     (cellData.component_rigid root),
     no_weightAtMostC⟩
 

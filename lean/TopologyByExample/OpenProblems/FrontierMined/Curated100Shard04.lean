@@ -3361,12 +3361,12 @@ def Curated100Frontier8719 : Prop :=
     HereditarilyLindelofSpace X ∧
     ¬(Cardinal.mk X ≤ 2 ^ Cardinal.continuum)
 
-/-- TBE-OP-8720: Space: arc connected, hereditarily Lindelöf, not weight at most $\mathfrak{c}$.
-Does there exist a topological space that is arc connected, is hereditarily Lindelöf, and does
-not have weight at most $\mathfrak{c}$? -/
+/-- TBE-OP-8720: Space: injectively path connected, hereditarily Lindelöf, not weight at most
+$\mathfrak{c}$. Does there exist a topological space that is injectively path connected, is
+hereditarily Lindelöf, and does not have weight at most $\mathfrak{c}$? -/
 def Curated100Frontier8720 : Prop :=
   ∃ (X : Type) (_ : TopologicalSpace X),
-    TopologyByExample.ArcConnectedSpace X ∧
+    TopologyByExample.InjectivelyPathConnectedSpace X ∧
     HereditarilyLindelofSpace X ∧
     ¬(TopologyByExample.WeightAtMostContinuum X)
 
@@ -4381,12 +4381,12 @@ def Curated100Frontier8838 : Prop :=
     SeqCompactSpace X ∧
     ¬(SequentialSpace X)
 
-/-- TBE-OP-8839: Space: arc connected, contains a copy of $\beta\mathbb{N}$, extremally
-disconnected. Does there exist a topological space that is arc connected, contains a copy of
-$\beta\mathbb{N}$, and is extremally disconnected? -/
+/-- TBE-OP-8839: Space: injectively path connected, contains a copy of $\beta\mathbb{N}$, extremally
+disconnected. Does there exist a topological space that is injectively path connected, contains a
+copy of $\beta\mathbb{N}$, and is extremally disconnected? -/
 def Curated100Frontier8839 : Prop :=
   ∃ (X : Type) (_ : TopologicalSpace X),
-    TopologyByExample.ArcConnectedSpace X ∧
+    TopologyByExample.InjectivelyPathConnectedSpace X ∧
     TopologyByExample.ContainsBetaNat X ∧
     ExtremallyDisconnected X
 
@@ -4740,14 +4740,14 @@ def Curated100Frontier8880 : Prop :=
     TotallyDisconnectedSpace X ∧
     ¬(TopologyByExample.KCSpace X)
 
-/-- TBE-OP-8881: Space: path connected, unique sequential limits, not arc connected. Does there
-exist a topological space that is path connected, has unique sequential limits, and is not arc
-connected? -/
+/-- TBE-OP-8881: Space: path connected, unique sequential limits, not injectively path connected.
+Does there exist a topological space that is path connected, has unique sequential limits, and is
+not arc connected? -/
 def Curated100Frontier8881 : Prop :=
   ∃ (X : Type) (_ : TopologicalSpace X),
     TopologyByExample.PathPreconnectedSpace X ∧
     TopologyByExample.UniqueSequentialLimitsSpace X ∧
-    ¬(TopologyByExample.ArcConnectedSpace X)
+    ¬(TopologyByExample.InjectivelyPathConnectedSpace X)
 
 /-- TBE-OP-8882: Space: paracompact, sequentially discrete, not Baire. Does there exist a
 topological space that is paracompact, is sequentially discrete, and is not a Baire space? -/
@@ -4801,12 +4801,12 @@ def Curated100Frontier8887 : Prop :=
     T25Space X ∧
     ¬(Cardinal.mk X ≤ 2 ^ Cardinal.continuum)
 
-/-- TBE-OP-8888: Space: locally arc connected, unique sequential limits, not coherent. Does there
-exist a topological space that is locally arc connected, has unique sequential limits, and is
-not coherent? -/
+/-- TBE-OP-8888: Space: locally injectively path connected, unique sequential limits, not coherent.
+Does there exist a topological space that is locally injectively path connected, has unique
+sequential limits, and is not coherent? -/
 def Curated100Frontier8888 : Prop :=
   ∃ (X : Type) (_ : TopologicalSpace X),
-    TopologyByExample.LocallyArcConnectedSpace X ∧
+    TopologyByExample.LocallyInjectivelyPathConnectedSpace X ∧
     TopologyByExample.UniqueSequentialLimitsSpace X ∧
     ¬(TopologyByExample.CoherentSpace X)
 
@@ -4959,5 +4959,42 @@ def Curated100Frontier8906 : Prop :=
     TopologyByExample.BiconnectedSpace X ∧
     TopologyByExample.SubmetrizableSpace X ∧
     ¬(FrechetUrysohnSpace X)
+
+/-! ### Follow-ups with arcs as embeddings -/
+
+/-- TBE-OP-11172: Space: arc connected, contains a copy of $\beta\mathbb{N}$, extremally
+disconnected (with arcs). Does there exist a topological space that is arc connected, contains a
+copy of $\beta\mathbb{N}$, and is extremally disconnected, where arcs are embeddings of [0, 1]? -/
+def Curated100Frontier11172 : Prop :=
+  ∃ (X : Type) (_ : TopologicalSpace X),
+    TopologyByExample.ArcConnectedSpace X ∧
+    TopologyByExample.ContainsBetaNat X ∧
+    ExtremallyDisconnected X
+
+/-- TBE-OP-11179: Space: arc connected, hereditarily Lindelöf, not weight at most $\mathfrak{c}$
+(with arcs). Does there exist a topological space that is arc connected, is hereditarily Lindelöf,
+and does not have weight at most $\mathfrak{c}$, where arcs are embeddings of [0, 1]? -/
+def Curated100Frontier11179 : Prop :=
+  ∃ (X : Type) (_ : TopologicalSpace X),
+    TopologyByExample.ArcConnectedSpace X ∧
+    HereditarilyLindelofSpace X ∧
+    ¬(TopologyByExample.WeightAtMostContinuum X)
+
+/-- TBE-OP-11189: Space: path connected, unique sequential limits, not arc connected (with arcs).
+Does there exist a topological space that is path connected, has unique sequential limits, and is
+not arc connected, where arcs are embeddings of [0, 1]? -/
+def Curated100Frontier11189 : Prop :=
+  ∃ (X : Type) (_ : TopologicalSpace X),
+    TopologyByExample.PathPreconnectedSpace X ∧
+    TopologyByExample.UniqueSequentialLimitsSpace X ∧
+    ¬(TopologyByExample.ArcConnectedSpace X)
+/-- TBE-OP-11194: Space: locally arc connected, unique sequential limits, not coherent (with arcs).
+Does there exist a topological space that is locally arc connected, has unique sequential limits,
+and is not coherent, where arcs are embeddings of [0, 1]? -/
+def Curated100Frontier11194 : Prop :=
+  ∃ (X : Type) (_ : TopologicalSpace X),
+    TopologyByExample.LocallyArcConnectedSpace X ∧
+    TopologyByExample.UniqueSequentialLimitsSpace X ∧
+    ¬(TopologyByExample.CoherentSpace X)
 
 end TopologyByExample.OpenProblems.FrontierMined
