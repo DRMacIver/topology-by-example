@@ -1,0 +1,376 @@
+"""Topological cardinal functions and their order calculus.
+
+Each edge is a weak or strict inequality, with a proof trail back to binary
+properties, named theorems and direct computations. Equality contributes both
+directions. Constants are only partially ordered strictly: in particular the
+continuum can equal aleph one. The node "card" is internal to the inequality
+calculus. The public cardinality is always "size".
+"""
+from __future__ import annotations
+
+from dataclasses import dataclass
+from functools import lru_cache
+from pathlib import Path
+import re
+
+from .yaml_load import safe_load_yaml
+
+
+@dataclass(frozen=True)
+class Function:
+    name: str
+    symbol: str
+    property: str
+    definition: str
+    domain: str = ""
+
+
+FUNCTIONS = {
+    "size": Function("Cardinality", "|X|", "countable", "The number of points of the space."),
+    "weight": Function("Weight", "w", "second-countable", "The least size of a basis of open sets."),
+    "density": Function("Density", "d", "separable", "The least size of a dense subset."),
+    "cellularity": Function("Cellularity", "c", "countable-chain-condition",
+                            "The supremum of the sizes of pairwise disjoint families of nonempty open sets."),
+    "lindelofDegree": Function("Lindelöf degree", "L", "lindelof",
+                              "The least bound on the size of a subcover that can be chosen from each open cover."),
+    "character": Function("Character", "χ", "first-countable",
+                          "The supremum over points of the least size of a neighbourhood basis at the point."),
+    "piWeight": Function("π-weight", "πw", "countable-pi-weight",
+                         "The least size of a family of nonempty open sets such that every nonempty open set "
+                         "contains a member of the family."),
+    "networkWeight": Function("Network weight", "nw", "countable-network",
+                              "The least size of a family of subsets such that every open set is a union of members."),
+    "piCharacter": Function("π-character", "πχ", "countable-pi-character",
+                            "At each point take the least size of a family of nonempty open sets such that "
+                            "every neighbourhood of the point contains a member. Take the supremum over points."),
+    "pseudocharacter": Function("Pseudocharacter", "ψ", "gdelta-points",
+                                "At each point take the least number of open sets whose intersection is "
+                                "the singleton consisting of that point. Take the supremum over points.", "t1"),
+    "tightness": Function("Tightness", "t", "countable-tightness",
+                          "The least κ such that whenever a point belongs to the closure of a set, "
+                          "it belongs to the closure of some subset of size at most κ."),
+    "spread": Function("Spread", "s", "countable-spread", "The supremum of the sizes of discrete subspaces."),
+    "extent": Function("Extent", "e", "countable-extent", "The supremum of the sizes of closed discrete subspaces."),
+    "hereditaryDensity": Function("Hereditary density", "hd", "hereditarily-separable",
+                                  "The supremum of the densities of all subspaces."),
+    "hereditaryLindelof": Function("Hereditary Lindelöf degree", "hL", "hereditarily-lindelof",
+                                   "The supremum of the Lindelöf degrees of all subspaces."),
+}
+NS = "TopologyByExample.Cardinals."
+SMALL = ("zero", "one", "2", "3", "4", "8", "93")
+CONSTANTS = {"zero": "0", "one": "1", **{k: k for k in SMALL[2:]}, "aleph0": "ℵ₀", "aleph1": "ℵ₁", "c": "𝔠", "power": "2^𝔠"}
+SYMBOLS = {**CONSTANTS, **{k: f.symbol for k, f in FUNCTIONS.items()}, "card": "max(ℵ₀, |X|)"}
+FLOORED = ("card", *list(FUNCTIONS)[1:])
+
+
+@dataclass(frozen=True)
+class Bridge:
+    """A binary property equivalent to a cardinal statement."""
+    left: str
+    op: str
+    right: str
+    proof: str = "Iff.rfl"
+    domain: str = ""
+
+
+BRIDGES = {
+    f.property: Bridge(k, "=", "aleph0", NS + k + (
+        "_countable_iff" if k.startswith("hereditary") else "_eq_aleph0_iff"), f.domain)
+    for k, f in FUNCTIONS.items() if k != "size"
+}
+BRIDGES.update({
+    "countable": Bridge("size", "≤", "aleph0", "Cardinal.mk_le_aleph0_iff"),
+    "finite": Bridge("size", "<", "aleph0", "Cardinal.mk_lt_aleph0_iff"),
+    "empty-space-property": Bridge("size", "=", "zero", "Cardinal.mk_eq_zero_iff"),
+    "subsingleton": Bridge("size", "≤", "one", "Cardinal.le_one_iff_subsingleton"),
+    "at-least-three-points": Bridge("3", "≤", "size"),
+    "at-least-four-points": Bridge("4", "≤", "size"),
+    "countably-infinite": Bridge("size", "=", "aleph0"),
+    "cardinality-aleph-one": Bridge("size", "=", "aleph1"),
+    "cardinality-c": Bridge("size", "=", "c"),
+    "cardinality-at-most-c": Bridge("size", "≤", "c"),
+    "cardinality-less-than-c": Bridge("size", "<", "c"),
+    "cardinality-2-to-c": Bridge("size", "=", "power"),
+    "cardinality-at-most-2-to-c": Bridge("size", "≤", "power"),
+    "cardinality-less-than-2-to-c": Bridge("size", "<", "power"),
+    "weight-at-most-c": Bridge("weight", "≤", "c", NS + "weight_le_continuum_iff"),
+})
+
+
+@dataclass(frozen=True)
+class Rule:
+    """A weak inequality, given a property and/or other weak inequalities."""
+    left: str
+    right: str
+    theorem: str
+    guard: str = ""
+    needs: tuple[tuple[str, str], ...] = ()
+
+
+ORDERS = (
+    ("cellularity", "density"), ("density", "piWeight"), ("piWeight", "weight"),
+    ("density", "networkWeight"), ("networkWeight", "weight"), ("networkWeight", "card"),
+    ("lindelofDegree", "networkWeight"), ("character", "weight"), ("piCharacter", "character"),
+    ("piCharacter", "piWeight"), ("tightness", "character"), ("pseudocharacter", "character", "t1"),
+    ("pseudocharacter", "card", "t1"), ("extent", "spread"), ("extent", "lindelofDegree"),
+    ("cellularity", "spread"), ("density", "hereditaryDensity"),
+    ("lindelofDegree", "hereditaryLindelof"), ("spread", "hereditaryDensity"),
+    ("spread", "hereditaryLindelof"), ("hereditaryDensity", "networkWeight"),
+    ("hereditaryLindelof", "networkWeight"), ("tightness", "networkWeight"),
+    ("tightness", "hereditaryDensity"),
+    ("pseudocharacter", "hereditaryLindelof", "t2"),
+)
+RULES = (
+    *(Rule(a, b, a + "_le_" + b, *guard) for a, b, *guard in ORDERS),
+    *(Rule("aleph0", k, "aleph0_le_" + k) for k in FLOORED),
+    Rule("size", "card", "mk_le_card"),
+    Rule("card", "cellularity", "card_le_cellularity_of_discrete", "discrete"),
+    Rule("card", "extent", "card_le_extent_of_discrete", "discrete"),
+    Rule("c", "extent", "continuum_le_extent_of_exists_closed_discrete", "closed-discrete-continuum"),
+    Rule("card", "c", "card_le_continuum_of_weight_le_aleph0", "t0", (("weight", "aleph0"),)),
+    Rule("weight", "c", "weight_le_continuum_of_card_le_aleph0", "", (("card", "aleph0"),)),
+    Rule("card", "c", "card_le_continuum_of_density_le_continuum_of_character_le_aleph0",
+         "t2", (("density", "c"), ("character", "aleph0"))),
+    Rule("card", "c", "card_le_continuum_of_cellularity_le_aleph0_of_character_le_aleph0",
+         "t2", (("cellularity", "aleph0"), ("character", "aleph0"))),
+    Rule("card", "c", "card_le_continuum_of_character_le_aleph0_of_lindelofDegree_le_aleph0",
+         "t2", (("character", "aleph0"), ("lindelofDegree", "aleph0"))),
+    Rule("density", "c", "density_le_continuum_of_ccc_lindelof_character_le_continuum",
+         "t2", (("cellularity", "aleph0"), ("lindelofDegree", "aleph0"), ("character", "c"))),
+    *(Rule("piWeight", k, "piWeight_le_of_density_piCharacter", "", (("density", k), ("piCharacter", k)))
+      for k in SYMBOLS if k not in (*SMALL, "piWeight")),
+    *(Rule("weight", k, "weight_le_of_card_character", "", (("card", k), ("character", k)))
+      for k in SYMBOLS if k not in (*SMALL, "weight")),
+)
+INPUTS = frozenset(BRIDGES) | {r.guard for r in RULES if r.guard}
+
+
+@dataclass(frozen=True)
+class Trail:
+    """Leaf properties (signed), named results and direct computations used."""
+    facts: tuple[str, ...] = ()
+    results: tuple[str, ...] = ()
+
+    def __add__(self, other: Trail) -> Trail:
+        return Trail(tuple(dict.fromkeys(self.facts + other.facts)),
+                     tuple(dict.fromkeys(self.results + other.results)))
+
+
+@dataclass(frozen=True)
+class Bound:
+    term: str
+    strict: bool
+    proof: Trail
+
+
+@dataclass(frozen=True)
+class Value:
+    lower: Bound | None = None
+    upper: Bound | None = None
+    domain: str = ""
+
+    @property
+    def exact(self) -> str | None:
+        if self.lower and self.upper and self.lower.term == self.upper.term:
+            return self.lower.term
+        return None
+
+    @property
+    def proof(self) -> Trail:
+        return (self.lower.proof if self.lower else Trail()) + (self.upper.proof if self.upper else Trail())
+
+    def label(self, key: str) -> str:
+        if self.domain:
+            return self.domain
+        if self.exact:
+            return SYMBOLS[self.exact]
+        lo, hi = self.lower, self.upper
+        if not lo and not hi:
+            return "Currently unknown"
+        left = SYMBOLS[lo.term] + (" < " if lo.strict else " ≤ ") if lo else ""
+        right = (" < " if hi.strict else " ≤ ") + SYMBOLS[hi.term] if hi else ""
+        return left + SYMBOLS[key] + right
+
+
+def read_computations(c) -> dict[str, tuple[tuple[str, str, str, str], ...]]:
+    """Only direct results live on disk. A member computation is about its witness."""
+    path = c.root / "cardinals.yaml"
+    if not path.exists():
+        return {}
+    records = safe_load_yaml(path.read_text(encoding="utf8"))
+    if not isinstance(records, list):
+        raise ValueError(f"{path}: expected a list")
+    by_space = {}
+    for record in records:
+        if not isinstance(record, list) or len(record) != 5 or not all(isinstance(x, str) for x in record):
+            raise ValueError(f"{path}: invalid cardinal computation {record!r}")
+        sid, a, op, b, name = record
+        if (sid not in c.spaces or not c.spaces[sid].lean or a not in SYMBOLS or b not in SYMBOLS
+                or op not in {"=", "≤", "<"} or a == b or (a in CONSTANTS and b in CONSTANTS)
+                or not re.fullmatch(r"[a-zA-Z_][.a-zA-Z0-9_']*", name)):
+            raise ValueError(f"{path}: invalid cardinal computation {record!r}")
+        row = by_space.setdefault(sid, [])
+        if any(item[:3] == (a, op, b) for item in row):
+            raise ValueError(f"{path}: duplicate cardinal computation {record!r}")
+        row.append((a, op, b, name))
+    return {sid: tuple(items) for sid, items in by_space.items()}
+
+
+class Order:
+    """Incremental transitive closure. A strict path beats any weak path."""
+    def __init__(self):
+        self.paths = {(k, k): (False, Trail()) for k in SYMBOLS}
+        self.before = {k: [k] for k in SYMBOLS}
+        self.after = {k: [k] for k in SYMBOLS}
+
+    def add(self, a: str, b: str, proof: Trail, strict: bool = False) -> None:
+        old = self.paths.get((a, b))
+        if old and old[0] >= strict:
+            return
+        if (b, a) in self.paths and (strict or self.paths[b, a][0]):
+            raise ValueError(f"inconsistent cardinal bounds: {a}, {b}, {proof}, {self.paths[b, a]}")
+        for x in tuple(self.before[a]):
+            sx, px = self.paths[x, a]
+            for y in self.after[b]:
+                sy, py = self.paths[b, y]
+                stronger = strict or sx or sy
+                old = self.paths.get((x, y))
+                if old is None:
+                    self.before[y].append(x)
+                    self.after[x].append(y)
+                elif old[0] >= stronger:
+                    continue
+                self.paths[x, y] = stronger, px + proof + py
+
+    def compare(self, a: str, b: str) -> str:
+        if (a, b) in self.paths:
+            if (b, a) in self.paths:
+                return "="
+            return "<" if self.paths[a, b][0] else "≤"
+        if (b, a) in self.paths:
+            return ">" if self.paths[b, a][0] else "≥"
+        return "?"
+
+    def value(self, key: str) -> Value:
+        # Under CH, for instance, either name may denote the same value.
+        for k in CONSTANTS:
+            if self.compare(key, k) == "=":
+                return Value(Bound(k, *self.paths[k, key]), Bound(k, *self.paths[key, k]))
+        lo = next((Bound(k, *self.paths[k, key]) for k in reversed(CONSTANTS)
+                   if (k, key) in self.paths), None)
+        hi = next((Bound(k, *self.paths[key, k]) for k in CONSTANTS if (key, k) in self.paths), None)
+        if lo and not lo.strict and lo.term == ("zero" if key == "size" else "aleph0"):
+            lo = None  # the defining floor alone tells us nothing
+        return Value(lo, hi)
+
+    def binary(self, pid: str) -> bool | None:
+        """The converse direction of a bridge, for property searches."""
+        bridge = BRIDGES[pid]
+        relation = self.compare(bridge.left, bridge.right)
+        if relation in {"<", "=", ">"}:
+            return relation == bridge.op or (bridge.op == "≤" and relation != ">")
+        if relation == "≤" and bridge.op == "≤":
+            return True
+        if relation == "≥" and bridge.op == "<":
+            return False
+        return None
+
+
+@dataclass(frozen=True)
+class Profile:
+    order: Order
+    values: dict[str, Value]
+
+
+def deduce(facts: frozenset[str], direct: tuple[tuple[str, str, str, str], ...] = ()) -> Profile:
+    """Compute in one fixed hypothesis context. A leading ~ negates a property."""
+    if any("~" + pid in facts for pid in facts):
+        raise ValueError("inconsistent cardinal premises")
+    g = Order()
+    for a, b in zip(SMALL, (*SMALL[1:], "aleph0")):
+        g.add(a, b, Trail(), True)
+    for a, b, strict in (("aleph0", "aleph1", True), ("aleph1", "c", False), ("c", "power", True)):
+        g.add(a, b, Trail(), strict)
+    g.add("zero", "size", Trail())
+    unequal = []
+    for pid, bridge in BRIDGES.items():
+        a, op, b = bridge.left, bridge.op, bridge.right
+        if bridge.domain and bridge.domain not in facts:
+            continue
+        yes = pid in facts
+        if not yes and "~" + pid not in facts:
+            continue
+        link = () if bridge.proof == "Iff.rfl" else (bridge.proof,)
+        proof = Trail(((pid if yes else "~" + pid),) + ((bridge.domain,) if bridge.domain else ()), link)
+        if yes:
+            g.add(a, b, proof, op == "<")
+            if op == "=":
+                g.add(b, a, proof)
+        elif op == "=":
+            unequal.append((a, b, proof))
+        else:
+            g.add(b, a, proof, op == "≤")
+    for a, op, b, name in direct:
+        if "pseudocharacter" in (a, b) and "t1" not in facts:
+            raise ValueError("a pseudocharacter computation requires verified T₁")
+        g.add(a, b, Trail(results=(name,)), op == "<")
+        if op == "=":
+            g.add(b, a, Trail(results=(name,)))
+    todo = []
+    for rule in RULES:
+        if rule.guard and rule.guard not in facts:
+            continue
+        if "pseudocharacter" in (rule.left, rule.right) and "t1" not in facts:
+            continue
+        proof = Trail((rule.guard,) if rule.guard else (), (NS + rule.theorem,))
+        if rule.needs:
+            todo.append((rule, proof))
+        else:
+            g.add(rule.left, rule.right, proof)
+    while True:
+        state = (len(g.paths), sum(s for s, _ in g.paths.values()))
+        for a, b, proof in unequal:
+            if (a, b) in g.paths:
+                g.add(a, b, proof + g.paths[a, b][1], True)
+            elif (b, a) in g.paths:
+                g.add(b, a, proof + g.paths[b, a][1], True)
+        if g.paths["aleph0", "card"][0]:
+            g.add("card", "size", g.paths["aleph0", "card"][1] + Trail(results=(NS + "card",)))
+        for k in SYMBOLS:
+            # card = max(ℵ₀, #X); ℵ₁ is the successor of ℵ₀.
+            if ("aleph0", k) in g.paths and ("size", k) in g.paths:
+                g.add("card", k, g.paths["aleph0", k][1] + g.paths["size", k][1] + Trail(results=(NS + "card",)))
+            if ("aleph0", k) in g.paths and g.paths["aleph0", k][0]:
+                g.add("aleph1", k, g.paths["aleph0", k][1] + Trail(results=("Cardinal.aleph_one_le_iff",)))
+            if (k, "aleph1") in g.paths and g.paths[k, "aleph1"][0]:
+                g.add(k, "aleph0", g.paths[k, "aleph1"][1] + Trail(results=("Cardinal.aleph_one_le_iff",)))
+        for a, b in zip(SMALL[:4], SMALL[1:5]):
+            if g.paths.get((a, "size"), (False,))[0]:
+                g.add(b, "size", g.paths[a, "size"][1])
+            if g.paths.get(("size", b), (False,))[0]:
+                g.add("size", a, g.paths["size", b][1])
+        for rule, proof in todo:
+            if (rule.left, rule.right) not in g.paths and all(p in g.paths for p in rule.needs):
+                for p in rule.needs:
+                    proof += g.paths[p][1]
+                g.add(rule.left, rule.right, proof)
+        if state == (len(g.paths), sum(s for s, _ in g.paths.values())):
+            break
+    values = {k: g.value(k) for k in FUNCTIONS}
+    if "t1" not in facts:
+        values["pseudocharacter"] = Value(domain="Undefined outside T₁" if "~t1" in facts else "T₁ status unknown")
+    return Profile(g, values)
+
+
+@lru_cache(maxsize=512)
+def profile(facts: frozenset[str], direct: tuple[tuple[str, str, str, str], ...] = ()) -> Profile:
+    """Spaces with identical verified premises share a deduction."""
+    return deduce(facts, direct)
+
+
+def premises(c, sid: str, axioms: tuple[str, ...] = ()) -> frozenset[str]:
+    from .content import space_row
+
+    row = space_row(c, sid, axioms)
+    return frozenset(pid if d.value else "~" + pid for pid, d in row.derivations.items()
+                     if pid in INPUTS and d.status == "lean")
