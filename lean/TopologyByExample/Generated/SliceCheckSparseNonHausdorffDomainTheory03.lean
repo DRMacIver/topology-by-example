@@ -201,7 +201,7 @@ namespace TopologyByExample.Generated.SliceCheckSparseNonHausdorffDomainTheory03
 
 /-! Sparse study non-hausdorff-domain-theory: table and witness carrier checks (shard 03). -/
 namespace «sparse.non-hausdorff-domain-theory.shard03»
-open Set Filter Topology Cardinal
+open _root_.Set Filter Topology Cardinal
 -- Exact equalities can unfold large finite tables.
 set_option maxRecDepth 20000
 

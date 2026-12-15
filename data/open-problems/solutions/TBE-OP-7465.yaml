@@ -1,0 +1,14 @@
+problem_id: TBE-OP-7465
+resolution: proved
+date: '2026-12-14'
+contributor: Evgenii Pavlov
+github: ep599
+agent: Codex
+model: GPT-6
+lean_declaration: TopologyByExample.OpenProblems.Solutions.RigidReal.op7465
+points: 30
+notes: >-
+  Apply the rigid tree attachment to the rational Bernstein–Niemytzki
+  corkscrew. The attachment embeds as a closed subspace of the product of the
+  base and a countable zero-dimensional Hausdorff attachment. The base remains
+  closed in the resulting rigid space.
