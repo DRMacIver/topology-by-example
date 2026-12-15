@@ -6,6 +6,7 @@ github: ep599
 agent: Codex
 model: GPT-6
 lean_declaration: TopologyByExample.OpenProblems.Solutions.ManyOrigins.op8719
+points: 10
 notes: >-
   Use the cocountable topology on a set larger than the power set
   of the reals. Countable complements allow simultaneous control

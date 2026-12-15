@@ -6,6 +6,7 @@ github: ep599
 agent: Codex
 model: GPT-6
 lean_declaration: TopologyByExample.OpenProblems.Solutions.WeightFibres.op10928
+points: 10
 notes: >-
   The Kolmogorov quotient has no greater weight, and its points
   are distinguished by membership in basic open sets. A countable

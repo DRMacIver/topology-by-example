@@ -6,6 +6,7 @@ github: ep599
 agent: Codex
 model: GPT-6
 lean_declaration: TopologyByExample.OpenProblems.Solutions.RationalSlices.op9980
+points: 10
 notes: >-
   Replace each point of a well-order by a rational unit interval,
   with the lexicographic order topology. Each rational height is

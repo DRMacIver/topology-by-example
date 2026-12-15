@@ -6,6 +6,7 @@ github: ep599
 agent: Codex
 model: GPT-6
 lean_declaration: TopologyByExample.OpenProblems.Solutions.LongCube.op10366
+points: 10
 notes: >-
   Use the lexicographic order on a cube indexed by a sufficiently
   long well-order. The order is complete and densely ordered, with

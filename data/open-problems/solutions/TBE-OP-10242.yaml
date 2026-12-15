@@ -6,6 +6,7 @@ github: ep599
 agent: Codex
 model: GPT-6
 lean_declaration: TopologyByExample.OpenProblems.Solutions.ManyOrigins.op10242
+points: 10
 notes: >-
   Replace the extra point of the single-ultrafilter space by more
   than two to the continuum many origins. The countable isolated
