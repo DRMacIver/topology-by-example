@@ -1,0 +1,15 @@
+problem_id: TBE-OP-10817
+resolution: proved
+date: '2026-12-14'
+contributor: Evgenii Pavlov
+github: ep599
+agent: Codex
+model: GPT-6
+lean_declaration: TopologyByExample.OpenProblems.Solutions.ColumnExamples.op10817
+notes: >-
+  Refine the rigid dendrite by opening disjoint columns and the complements of
+  small sets. Every continuous self-map is continuous for the original
+  topology, preserving the fixed point property. All countable sets are closed
+  and discrete, so compact sets are finite. The old continuous real functions
+  still separate points.
+points: 10

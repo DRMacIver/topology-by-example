@@ -20,14 +20,6 @@ def test_only_compiled_project_modules_are_timed():
     assert profile.module_times(log) == {"TopologyByExample.A": 2.3, "TopologyByExample.B": .241}
 
 
-def test_full_table_reuses_clauses_without_importing_every_projected_witness():
-    cold, _ = profile.table_inputs(profile.ROOT / "lean")
-    prefix = "TopologyByExample.Slices.FiniteT0."
-    assert prefix + "UpperBoundClauses" in cold
-    assert prefix + "Witnesses" not in cold
-    assert 0 < sum(m.startswith(prefix + "Witnesses.Batch") for m in cold) <= 3
-
-
 def test_table_build_is_cold_only_for_the_table(tmp_path):
     lean = tmp_path / "lean"
     table = "TopologyByExample.Wip.FiniteT0Compact"

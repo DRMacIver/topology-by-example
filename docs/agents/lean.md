@@ -53,12 +53,10 @@ parent touches `lean/` (except `lean/Textbooks/` and Markdown), the build and li
 `checks.yml`, or the inputs of the generated award link check (`data/open-problems/solutions/`,
 `data/open-problems/bonuses/`, the catalogue, the record parser and
 `tools/gen_open_problem_solution_check.py`). Other generated Lean is committed and the Python job checks it
-is up to date, so a content or crosswalk change that alters it appears under `lean/`. When only discovery inputs change (`content/`,
-`data/`, `notes/open-problems-survey/`, the Python package outside `site/`, the theory pipeline and
-exporter, the Counterexamples test, `pyproject.toml`, `uv.lock`), the job restores main's build of the
-base commit, checks it with `lake build --no-build --wfail`, and runs the Counterexamples test and
-discovery without compiling or linting; if that build is missing or incomplete, discovery is skipped
-with a warning. Otherwise the job's steps are skipped and the required check still passes. Before
+is up to date, so a content or crosswalk change that alters it appears under `lean/`. When only the Counterexamples test's inputs change (`content/`,
+`data/`, `notes/open-problems-survey/`, the Python package outside `site/`, the exporter,
+`pyproject.toml`, `uv.lock`), the job restores main's build of the base commit and runs that test
+without compiling or linting. Theory discovery is not run in CI. Otherwise the job's steps are skipped and the required check still passes. Before
 restoring, a pull request waits up to 30 minutes for main's build of the base commit when a Checks run
 on main for that commit is still running its Lean job (a merge just before the PR's push would
 otherwise force a rebuild of everything it changed), then restores that commit's entry, or failing

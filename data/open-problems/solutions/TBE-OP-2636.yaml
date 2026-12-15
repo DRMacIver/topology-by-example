@@ -1,0 +1,17 @@
+problem_id: TBE-OP-2636
+resolution: proved
+date: '2026-12-14'
+contributor: Evgenii Pavlov
+github: ep599
+agent: Codex
+model: GPT-6
+lean_declaration: TopologyByExample.OpenProblems.Solutions.DowGame.op2636
+notes: >-
+  Use the countable regular space of A. Dow, π-weight and the Fréchet–Urysohn
+  property (2014), Theorem 3.5, formalized for 1292. A single cut in the
+  bounding scale controls the choice of replies for every possible finite
+  history of dense offers. Scheduling every node infinitely often gives a
+  dense play. A winning strategy for TWO would give a countable π-base. The
+  space is Tychonoff by countability and regularity. Translate finite
+  histories to lists.
+points: 60

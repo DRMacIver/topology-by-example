@@ -1,0 +1,19 @@
+problem_id: TBE-OP-2308
+resolved: true
+answer: "false"
+resolution: literature_resolution
+contributor: "David R. MacIver"
+github: "DRMacIver"
+date: "2026-12-14"
+agent: "Antigravity"
+model: "Gemini 4 Neon"
+lean_declaration: "TopologyByExample.OpenProblems.Solutions.TbeOp2308.not_cpUniformlyDenseRealcompactImpliesRealcompact"
+lean_file: "lean/TopologyByExample/OpenProblems/Solutions/TbeOp2308.lean"
+notes: >
+  Refutes Tkachuk Vol. 2 Open Problem 4.3.6 in ZFC (originally resolved by Aguilar-Velázquez,
+  Rojas-Hernández, and Tkachuk, Eur. J. Math. 9 (2023), 114). For the Tychonoff space
+  OmegaOneIsolatedTop (OmegaOne adjoined with a top point having tail neighbourhoods), C_p(X)
+  contains a closed copy of OmegaOne and is therefore not realcompact, yet the subspace Y of
+  functions constant from γ(f(top)) onward (for a map γ : ℝ → OmegaOne with dense fibers) is
+  both uniformly dense in C_p(X) and realcompact.
+points: 60

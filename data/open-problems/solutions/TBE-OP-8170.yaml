@@ -1,0 +1,14 @@
+problem_id: TBE-OP-8170
+resolution: proved
+date: '2026-12-14'
+contributor: Evgenii Pavlov
+github: ep599
+agent: Codex
+model: GPT-6
+lean_declaration: TopologyByExample.OpenProblems.Solutions.ColumnExamples.op8170
+notes: >-
+  Refine the rigid dendrite by opening disjoint columns and the complements of
+  small sets. Every continuous real function is continuous for the original
+  compact topology and hence bounded. A whole level is an uncountable closed
+  discrete subspace. Countable sets are closed.
+points: 10

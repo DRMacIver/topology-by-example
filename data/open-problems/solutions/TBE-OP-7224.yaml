@@ -2,12 +2,14 @@ problem_id: TBE-OP-7224
 resolution: disproved
 date: "2026-12-14"
 contributor: "David R. MacIver"
-github: "DRMacIver"
+github: DRMacIver
 agent: "Claude Code"
-model: "Claude Fable 5.2 / Claude Opus"
-lean_declaration: "TopologyByExample.OpenProblems.Solutions.ExploitAudit.CuratedRefutedByImplications.op7224"
-points_waived: true
+model: "Claude Opus 5.5"
+lean_declaration: TopologyByExample.OpenProblems.Solutions.CuratedRefutations.Misc.disproved7224
 notes: >-
-  From the leaderboard-exploit audit (Curated100 leftovers). Trick: existing implication
-  theorems. Implication theorems already in content/theorems exclude the profile; the refutation
-  is rendered mechanically (work/exploit-audit/content_witness.py, stage1.py).
+  A compact space admitting a topological group structure has a Haar probability measure that is
+  positive on nonempty open sets, so it satisfies the countable chain condition. A Corson compact
+  space is compact, Hausdorff and Fréchet–Urysohn, hence countably tight, and a compact Hausdorff
+  countably tight space with the countable chain condition has weight at most c (Šapirovskiĭ,
+  Arhangel'skiĭ).
+points: 15

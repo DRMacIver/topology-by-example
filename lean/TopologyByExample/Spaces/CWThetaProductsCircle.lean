@@ -1,0 +1,218 @@
+/-
+Copyright (c) 2026 David R. MacIver. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: David R. MacIver
+-/
+module
+
+public import TopologyByExample.Spaces.CWThetaProducts
+public import TopologyByExample.Spaces.CWCompactLandmarks
+
+/-!
+# The product of a circle with a figure-eight with a tail
+
+The tail supplies a half-open interval chart. Its product with an open arc of
+the circle distinguishes boundary from interior points. The homotopy type is
+that of the product of the circle with the figure-eight.
+
+This file was written by Codex (OpenAI's AI model) working under the direction of
+David R. MacIver, who reviews it and is responsible for it.
+-/
+
+@[expose] public noncomputable section
+
+open Set Topology
+open scoped unitInterval
+
+namespace TopologyByExample
+
+open CWComplexes FinGraph
+
+/-- A stem directed from its free end to the common vertex of two loops. -/
+abbrev tailedBouquet : FinGraph where
+  V := Bool
+  E := Fin 3
+  src e := decide (e ≠ 0)
+  tgt _ := true
+
+/-- A figure-eight with a closed interval attached at the common vertex. -/
+abbrev TailedFigureEight := tailedBouquet.Space
+
+namespace TailedFigureEight
+
+instance : Nonempty TailedFigureEight := ⟨.vtx true⟩
+
+/-- Two vertices, two loops, and a stem give a finite CW decomposition. -/
+theorem cwComplexSpace : CWComplexSpace TailedFigureEight := tailedBouquet.cwComplexSpace
+
+/-- Each closed edge is compact. -/
+theorem compactSpace : CompactSpace TailedFigureEight := inferInstance
+
+/-- The tailed figure-eight has covering dimension at most one. -/
+theorem dimAtMostOneSpace : DimAtMostOneSpace TailedFigureEight :=
+  tailedBouquet.dimAtMostOneSpace
+
+/-- The three edges have a common endpoint. -/
+theorem preconnectedSpace : PreconnectedSpace TailedFigureEight := by
+  have h : (⋃ e, range (tailedBouquet.edge e)) = univ := by
+    apply eq_univ_of_forall
+    intro x
+    cases x with
+    | vtx v =>
+      refine mem_iUnion.mpr ⟨(0 : Fin 3), ?_⟩
+      cases v
+      · exact ⟨0, edge_zero _⟩
+      · exact ⟨1, edge_one _⟩
+    | edgePt e r =>
+      exact mem_iUnion.mpr ⟨e, ⟨r.val, r.property.1.le, r.property.2.le⟩,
+        edge_of_mem_Ioo e r.property.1 r.property.2⟩
+  constructor
+  rw [← h]
+  exact isPreconnected_iUnion ⟨.vtx true, mem_iInter.mpr fun e ↦ ⟨1, edge_one e⟩⟩
+    (fun e ↦ isPreconnected_range (continuous_edge e))
+
+private theorem homotopyType : Nonempty (ContinuousMap.HomotopyEquiv TailedFigureEight
+    FigureEight) := by
+  have : PreconnectedSpace TailedFigureEight := preconnectedSpace
+  have : Nonempty tailedBouquet.V := ⟨false⟩
+  obtain ⟨_, ⟨h⟩⟩ := FinGraph.homotopyEquiv_bouquet_card _ tailedBouquet rfl
+  have hr : Fintype.card tailedBouquet.E + 1 - Fintype.card tailedBouquet.V = 2 := by decide
+  rw [hr] at h
+  exact ⟨h.trans (bouquetCongr finTwoEquiv).toHomotopyEquiv⟩
+
+/-- Collapsing the stem leaves two free generators. -/
+theorem not_abelianFundamentalGroupSpace : ¬AbelianFundamentalGroupSpace TailedFigureEight := by
+  obtain ⟨h⟩ := homotopyType
+  exact fun ha ↦ FigureEight.not_abelianFundamentalGroupSpace
+    ((abelianFundamentalGroupSpace_iff_of_homotopyEquiv h).mp ha)
+
+/-- The common vertex of the two loops is the only branch point. -/
+theorem homeomorphismFixedPointProperty : HomeomorphismFixedPointProperty TailedFigureEight := by
+  refine ⟨fun f ↦ ⟨.vtx true, ?_⟩⟩
+  have h := HasThreeWaySplit.of_homeomorph f
+    (FinGraph.hasThreeWaySplit_vtx_of_three_le_deg (G := tailedBouquet) (v := true) (by decide))
+  generalize f (.vtx true) = z at h ⊢
+  cases z with
+  | edgePt e r => exact (FinGraph.not_hasThreeWaySplit_edgePt e r h).elim
+  | vtx v =>
+    cases v
+    · obtain ⟨U, hU, hv, hs⟩ := h
+      obtain ⟨V, hV, hv', hVU, hc⟩ := FinGraph.hasLocalConnectedPuncturedNbhd_vtx_of_deg_eq_one
+        (G := tailedBouquet) (v := false) (by decide) U hU hv
+      obtain ⟨A, B, C, hA, hB, hC, hAB, hAC, hBC, hcov, ⟨x, hx, hxA⟩, ⟨y, hy, hyB⟩, _⟩ :=
+        hs V hV hv' hVU
+      exfalso
+      rcases isConnected_subset_of_triple_open hc hA hB hC hAB hAC hBC hcov with ha | hb | hC'
+      · exact disjoint_left.mp hAB (ha hy) hyB
+      · exact disjoint_left.mp hAB hxA (hb hx)
+      · exact disjoint_left.mp hAC hxA (hC' hx)
+    · rfl
+
+private lemma stem_open :
+    IsOpenEmbedding (tailedBouquet.edge 0 ∘
+      Set.inclusion (Ico_subset_Icc_self : Ico (0 : ℝ) 1 ⊆ Icc 0 1)) := by
+  have he := isEmbedding_edge (G := tailedBouquet) (e := 0) (by decide)
+  refine ⟨he.comp (.inclusion _), ?_⟩
+  rw [FinGraph.isOpen_iff]
+  intro e
+  by_cases he0 : e = 0
+  · subst e
+    have hr : tailedBouquet.edge 0 ⁻¹' range (tailedBouquet.edge 0 ∘
+        Set.inclusion (Ico_subset_Icc_self : Ico (0 : ℝ) 1 ⊆ Icc 0 1)) =
+        (Subtype.val : I → ℝ) ⁻¹' Iio 1 := by
+      ext t
+      constructor
+      · rintro ⟨r, hr⟩
+        rw [← he.injective hr]
+        exact r.property.2
+      · intro ht
+        exact ⟨⟨t.val, t.property.1, ht⟩, rfl⟩
+    rw [hr]
+    exact isOpen_Iio.preimage continuous_subtypeVal
+  · convert isOpen_empty using 1
+    apply eq_empty_of_forall_notMem
+    rintro t ⟨r, hr⟩
+    let u : I := ⟨r.val, r.property.1, r.property.2.le⟩
+    change tailedBouquet.edge 0 u = tailedBouquet.edge e t at hr
+    have hs : tailedBouquet.src e = true := by simp [tailedBouquet, he0]
+    have ht : tailedBouquet.tgt e = true := rfl
+    have hcases : tailedBouquet.edge 0 u = .vtx false ∨
+        ∃ s, tailedBouquet.edge 0 u = .edgePt 0 s := by
+      rcases unitInterval_cases u with h | h | ⟨h0, h1⟩
+      · left
+        rw [h, edge_zero]
+        rfl
+      · exact (r.property.2.ne (congrArg Subtype.val h)).elim
+      · exact Or.inr ⟨_, edge_of_mem_Ioo _ h0 h1⟩
+    rcases unitInterval_cases t with rfl | rfl | ⟨h0, h1⟩
+    · rw [edge_zero, hs] at hr
+      rcases hcases with h | ⟨_, h⟩ <;> rw [h] at hr <;> cases hr
+    · rw [edge_one, ht] at hr
+      rcases hcases with h | ⟨_, h⟩ <;> rw [h] at hr <;> cases hr
+    · rw [edge_of_mem_Ioo e h0 h1] at hr
+      rcases hcases with h | ⟨_, h⟩
+      · rw [h] at hr
+        cases hr
+      · rw [h] at hr
+        exact he0 (Space.edgePt.inj hr).1.symm
+
+private theorem obstructions :
+    ¬DimAtMostOneSpace (Circle × TailedFigureEight) ∧
+      ¬HomogeneousSpace (Circle × TailedFigureEight) := by
+  obtain ⟨e⟩ := Circle.nonempty_onePoint_real_homeomorph
+  have hi : IsOpenEmbedding (Subtype.val : Ioo (0 : ℝ) 1 → ℝ) :=
+    isOpen_Ioo.isOpenEmbedding_subtypeVal
+  exact halfStrip_obstructions
+    ((e.isOpenEmbedding.comp (OnePoint.isOpenEmbedding_coe.comp hi)).prodMap stem_open)
+
+/-- The product contains a closed square. -/
+theorem circle_not_dimAtMostOne : ¬DimAtMostOneSpace (Circle × TailedFigureEight) :=
+  obstructions.1
+
+/-- The product has both boundary and interior points of a half-strip. -/
+theorem circle_not_homogeneous : ¬HomogeneousSpace (Circle × TailedFigureEight) :=
+  obstructions.2
+
+/-- The first homology contains the first homology of the figure-eight. -/
+theorem circle_not_trivialFirstHomology :
+    ¬TrivialFirstHomologySpace (Circle × TailedFigureEight) := by
+  intro hh
+  have : Subsingleton (SingularHomology ℤ (Circle × TailedFigureEight) 1) := hh.out
+  have h := (singularHomologyCircleProdSuccEquiv ℤ TailedFigureEight 0).symm.toEquiv.subsingleton
+  have h₁ : TrivialFirstHomologySpace TailedFigureEight :=
+    ⟨⟨fun a b ↦ congrArg Prod.fst (@Subsingleton.elim _ h (a, 0) (b, 0))⟩⟩
+  obtain ⟨e⟩ := homotopyType
+  exact FigureEight.not_trivialFirstHomologySpace
+    ((trivialFirstHomologySpace_iff_of_homotopyEquiv e).mp h₁)
+
+/-- The circle product splitting preserves torsion-free homology. -/
+theorem circle_torsionFreeHomology : TorsionFreeHomologySpace (Circle × TailedFigureEight) := by
+  obtain ⟨h⟩ := homotopyType
+  have : TorsionFreeHomologySpace FigureEight := FigureEight.torsionFreeHomologySpace
+  exact (torsionFreeHomologySpace_iff_of_homotopyEquiv
+    ((ContinuousMap.HomotopyEquiv.refl Circle).prodCongr h)).mpr
+      (circleProd_torsionFreeHomology FigureEight)
+
+/-- The Betti numbers of the circle product have alternating sum zero. -/
+theorem circle_eulerCharacteristicZero :
+    EulerCharacteristicZeroSpace (Circle × TailedFigureEight) := by
+  obtain ⟨h⟩ := homotopyType
+  apply (eulerCharacteristicZeroSpace_iff_of_homotopyEquiv
+    ((ContinuousMap.HomotopyEquiv.refl Circle).prodCongr h)).mpr
+  apply circleProd_eulerCharacteristicZero FigureEight (N := 2)
+  · exact fun _ hn ↦ Bouquet.singularHomology_ge_two_subsingleton ℚ hn
+  · intro n
+    match n with
+    | 0 => exact Module.Finite.equiv (pathConnectedSingularHomologyZeroEquiv ℚ).symm
+    | 1 =>
+      apply Module.finite_of_finrank_pos
+      rw [Bouquet.finrank_singularHomology_rat_one_figureEight]
+      decide
+    | k + 2 =>
+      have : Subsingleton (SingularHomology ℚ FigureEight (k + 2)) :=
+        Bouquet.singularHomology_ge_two_subsingleton ℚ (by omega)
+      infer_instance
+
+end TailedFigureEight
+
+end TopologyByExample

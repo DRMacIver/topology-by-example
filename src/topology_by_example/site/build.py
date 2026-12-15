@@ -10,6 +10,7 @@ template variable, and (after writing) any internal link or anchor that does not
 
 from __future__ import annotations
 
+import contextlib
 import dataclasses
 import functools
 import hashlib
@@ -74,7 +75,7 @@ from ..open_problems import (
     SIDE_LABELS,
 )
 from ..problem_links import consequences, link_proofs, negate, read_links
-from .check import check_output
+from .check import PageScan, check_output, scan_text
 from .hierarchy import consequence as hierarchy_consequence
 from .hierarchy import statement as hierarchy_statement
 from .hierarchy import property_overview, study_hierarchy
@@ -425,6 +426,10 @@ class BibBacklink:
     locator: str = ""
 
 
+#: how many derived rows of expressions (examples of studies) a site keeps at a time
+EXPRESSION_ROWS_KEPT = 256
+
+
 @dataclass
 class RowView:
     row: str
@@ -435,7 +440,6 @@ class RowView:
     expression: Expr | None = None
     requires: tuple[str, ...] = ()
     refutation_axioms: tuple[str, ...] = ()
-    used_theorems: set[str] = field(default_factory=set)
     forbidden: frozenset[int] = frozenset()  # for a refuted row: the columns the theorem forbids
     awaiting: list[tuple[str, str]] = field(default_factory=list)  # expected: (kind, id) not yet in Lean
 
@@ -479,7 +483,9 @@ class OccurringView:
     basic: bool
     kind: str  # witness / expected
     awaiting: list[tuple[str, str]] = field(default_factory=list)
-    used_theorems: set[str] = field(default_factory=set)
+    #: the theorems used at the example's operator nodes (one tuple shared by the examples that use
+    #: the same theorems)
+    used_theorems: tuple[str, ...] = ()
 
     @property
     def summands(self) -> int:
@@ -633,13 +639,12 @@ class Site:
             if self.monograph_by_slice:
                 # Archived non-monograph slices stay in content/slices/ and Lean, but only
                 # monograph-backed slices are published on the site.
-                prev_rows = self.full.__dict__.get("_rows")
+                unrestricted = self.full
                 self.full = dataclasses.replace(
                     self.full,
                     slices={sid: sl for sid, sl in self.full.slices.items() if sid in self.monograph_by_slice},
                 )
-                if prev_rows is not None:
-                    self.full.__dict__["_rows"] = prev_rows
+                self.full.share_derived_caches(unrestricted)
         self.src = sources
         self.repo_root = repo_root.resolve()
         lean_dir = config.lean_dir
@@ -659,9 +664,7 @@ class Site:
             if cat_path is None:
                 sol_path = None
             else:
-                sol_dir = self.repo_root / "data" / "open-problems" / "solutions"
-                legacy_sol = self.repo_root / "data" / "open-problems" / "solutions.yaml"
-                sol_path = sol_dir if sol_dir.is_dir() else legacy_sol
+                sol_path = self.repo_root / "data" / "open-problems" / "solutions"
         else:
             sol_path = Path(sol_cfg).resolve() if sol_cfg is not None else None
         self.catalogue: OpenProblemsCatalogue | None = (
@@ -674,7 +677,12 @@ class Site:
 
             self.mathlib_decls = mathlib_declarations(sources.refs.mathlib_crosswalk)
         self._init_rendering()
-        self.pages: dict[str, str] = {}
+        #: the pages rendered so far, by path, each with its scan for the site check. A page's HTML
+        #: is written as it is rendered (to ``_staging``) and not kept: the real site's pages are
+        #: gigabytes as Python strings.
+        self.scans: dict[str, PageScan] = {}
+        self._staging: Path | None = None
+        self._scan_resources = False
         self.exclusions = Exclusions()
         self._load_lean()
         self.answer_paths = {}
@@ -693,6 +701,9 @@ class Site:
         self._resolve_lean_links()
         if not config.full_lean_pages:
             self._compact_lean_modules()
+        # Only a module's own page shows its proofs: each is read again when that page renders.
+        for m in self.lean_modules:
+            m.release_proofs()
 
     def _init_rendering(self) -> None:
         """The body renderer and the template environment (not pickled: :meth:`__getstate__`)."""
@@ -755,7 +766,7 @@ class Site:
             and not any(sc.status != "lean" for sp in full.spaces.values() for sc in sp.conditions.values())
         )
         if pub_matches_full:
-            pub.__dict__["_rows"] = full._rows
+            pub.share_derived_caches(full)
         if self.drafts:
             self.c = full
         else:
@@ -764,7 +775,7 @@ class Site:
                                          families={fid: f for fid, f in pub.families.items()
                                                    if any(pub.spaces[s].family == fid for s in listed)})
             if not ex.spaces:
-                self.c.__dict__["_rows"] = pub._rows
+                self.c.share_derived_caches(pub)
             else:
                 self.c._rows.update(pub._rows)  # rows already derived from the Lean-verified material
         c = self.c
@@ -794,6 +805,7 @@ class Site:
         self.family_order = list(dict.fromkeys(c.spaces[s].family for s in self.space_order if c.spaces[s].family))
         self.rows: dict[str, list[RowView]] = {}
         self.studies: dict[str, StudyView] = {}
+        self._theorem_sets: dict[tuple[str, ...], tuple[str, ...]] = {}
         self._results: dict[str, dict[int, Any]] = {}
         self._sparse_status: dict[str, dict] = {}
         for sid, s in sorted(full.slices.items()):
@@ -829,6 +841,12 @@ class Site:
                         ex.rows_open.append((sid, v.row))
                     if isinstance(res, Open):
                         ex.rows_explained.append((sid, v.row, res.problem))
+            # The rows of this study's examples are not wanted again until its pages render,
+            # which derives the few it shows.
+            for content in (full, self.pub, c):
+                content._rows.trim_expressions(EXPRESSION_ROWS_KEPT)
+        for content in (full, self.pub, c):
+            content._rows.max_expressions = EXPRESSION_ROWS_KEPT
         published = [x for x in c.slices if not c.slices[x].in_progress]
         #: the studies the front page presents, in order (``study_order``); ``featured_slice`` limits it to one
         self.front_studies = self.study_order(published or list(c.slices))
@@ -1485,8 +1503,6 @@ class Site:
             rv.forbidden = frozenset(s.properties.index(p) for p, _ in t.forbidden())
         if witness is not None:
             rv.expression, rv.requires = witness.expression, witness.requires
-            if rv.verified or self.drafts:
-                rv.used_theorems = self._used_theorems(witness.expression)
         return rv
 
     def _study_view(self, s, views: list[RowView], imp: list[ImpossibleView], *,
@@ -1589,7 +1605,7 @@ class Site:
             kind, awaiting = cls.kind, cls.awaiting
         else:
             kind, awaiting = rv.kind, rv.awaiting
-        used = self._used_theorems(e) if (kind == "witness" or self.drafts) else set()
+        used = self._used_theorems(e) if (kind == "witness" or self.drafts) else ()
         return OccurringView(rv, e, basic, kind, awaiting, used)
 
     def problem_combinations(self, s, row: str) -> list[tuple[str, str, tuple[tuple[str, bool], ...]]]:
@@ -1610,10 +1626,10 @@ class Site:
                     out.append((key, pid, tuple(sorted(cl, key=lambda lit: idx[lit[0]]))))
         return out
 
-    def _used_theorems(self, e: Expr) -> set[str]:
-        """The theorems used at a witness's operator nodes."""
+    def _used_theorems(self, e: Expr) -> tuple[str, ...]:
+        """The theorems used at a witness's operator nodes, sorted."""
         if isinstance(e, SolutionExpression):
-            return set()
+            return ()
         c = self.c
         axioms = sorted({a for x in expr_leaves(e) for a in space_requirements(self.full, x)})
         used: set[str] = set()
@@ -1628,7 +1644,8 @@ class Site:
                 walk(a)
 
         walk(e)
-        return used
+        ids = tuple(sorted(used))
+        return self._theorem_sets.setdefault(ids, ids)
 
     def listed(self, kind: str, rid: str) -> bool:
         try:
@@ -2697,7 +2714,8 @@ class Site:
                             show(target[0].page, target[1].anchor)
                         break
         for name, m in compact.items():
-            compact_module(m, shown[m.page], (self.repo_root / m.path).read_bytes())
+            compact_module(m, shown[m.page], None if m.source_file is not None
+                           else (self.repo_root / m.path).read_bytes())
 
     def _lean_target(self, name: str | None, subject: tuple[str, str] | None, where: str) -> tuple[str, str] | None:
         """(module page, anchor) for a content item proved by ``name`` (a declaration, or
@@ -4985,15 +5003,29 @@ class Site:
         self._current_body = str(path.relative_to(self.full.root)) if path.is_relative_to(self.full.root) else str(path)
         return self.renderer.body(text, path, root, shift)
 
-    def render(self, path: str, template: str, **ctx: Any) -> None:
-        if path in self.pages:
-            raise SiteError(f"two pages at {path}")
+    def render_html(self, path: str, template: str, **ctx: Any) -> str:
+        """The HTML of the page at ``path``."""
         root = "../" * path.count("/")
+        module = ctx.get("module") if template == "lean_module.html" else None
         try:
-            html = self.env.get_template(template).render(root=root, page_path=path, **ctx)
+            with module.proofs() if module is not None else contextlib.nullcontext():
+                html = self.env.get_template(template).render(root=root, page_path=path, **ctx)
         except TemplateError as exc:
             raise SiteError(f"{path}: template {template}: {exc.__class__.__name__}: {exc}") from exc
-        self.pages[path] = self._mathjax(html, root, force=(path == "grid.html" and self.grid_has_math))
+        return self._mathjax(html, root, force=(path == "grid.html" and self.grid_has_math))
+
+    def write_page(self, path: str, html: str) -> PageScan:
+        """Write a rendered page into the output being built and return its scan for the site check."""
+        assert self._staging is not None, "prepare_output() comes before rendering"
+        p = self._staging / path
+        p.parent.mkdir(parents=True, exist_ok=True)
+        p.write_text(html, encoding="utf-8")
+        return scan_text(html, self._scan_resources)
+
+    def render(self, path: str, template: str, **ctx: Any) -> None:
+        if path in self.scans:
+            raise SiteError(f"two pages at {path}")
+        self.scans[path] = self.write_page(path, self.render_html(path, template, **ctx))
 
     def _mathjax(self, html: str, root: str, *, force: bool = False) -> str:
         """Load MathJax on a page that has mathematics (including in data a script inserts)."""
@@ -5083,22 +5115,36 @@ class Site:
         for path, template, args in self.page_specs():
             self.render(path, template, **args())
 
-    def write(self) -> list[Path]:
+    def prepare_output(self, scan_resources: bool = False) -> None:
+        """Check that the output directory may be replaced, and start a fresh staging directory
+        beside it for the pages (:meth:`write` moves it into place, so a build that fails leaves
+        the previous output as it was)."""
         out = self.out
         if out.exists():
             if not out.is_dir():
                 raise SiteError(f"{out} exists and is not a directory")
             if any(out.iterdir()) and not (out / MARKER).is_file():
                 raise SiteError(f"{out} is not empty and was not made by this generator (no {MARKER}); refusing to clear it")
-            shutil.rmtree(out)
-        out.mkdir(parents=True)
+        staging = out.with_name(f".{out.name}.building")
+        if staging.exists():
+            shutil.rmtree(staging)
+        staging.mkdir(parents=True)
+        self._staging = staging
+        self._scan_resources = scan_resources
+        self.scans = {}
+
+    def discard_output(self) -> None:
+        """Remove the staging directory of a build that failed."""
+        if self._staging is not None:
+            shutil.rmtree(self._staging, ignore_errors=True)
+            self._staging = None
+
+    def write(self) -> list[Path]:
+        """Add everything but the pages to the staged output, and move it into place."""
+        assert self._staging is not None, "prepare_output() comes before write()"
+        final, out = self.out, self._staging
         (out / MARKER).write_text("Generated by python -m topology_by_example.site build; cleared on rebuild.\n")
-        written = []
-        for rel, html in sorted(self.pages.items()):
-            p = out / rel
-            p.parent.mkdir(parents=True, exist_ok=True)
-            p.write_text(html, encoding="utf-8")
-            written.append(p)
+        written = [final / rel for rel in sorted(self.scans)]
         static = Path(__file__).parent / "static"
         shutil.copytree(static, out / "static")
         # the index the sidebar's "find a page" box loads when first used (a script, not JSON, so
@@ -5123,6 +5169,10 @@ class Site:
             for m in self.monographs:
                 if m.pdf_src is not None and m.pdf_href is not None:
                     shutil.copy2(m.pdf_src, out / m.pdf_href)
+        if final.exists():
+            shutil.rmtree(final)
+        out.rename(final)
+        self._staging = None
         return written
 
 
@@ -5283,14 +5333,18 @@ def build_site(out_dir: Path | str, content_dir: Path | str = CONTENT_DIR, confi
                         + "\n  ".join(site.exclusions.lines()))
     if jobs is None:
         jobs = parallel.default_jobs() if len(site.page_specs()) >= parallel.PARALLEL_MIN_PAGES else 1
-    if jobs == 1:
-        site.build_pages()
+    site.prepare_output(scan_resources)
+    try:
+        if jobs == 1:
+            site.build_pages()
+        else:
+            parallel.render_pages(site, jobs)
         pages = site.write()
-        check = check_output(site.out, {}, scan_resources)  # check_site, counting the pages
-    else:
-        scans = parallel.render_pages(site, jobs, scan_resources)
-        pages = site.write()
-        check = check_output(site.out, scans, scan_resources)
+    except BaseException:
+        site.discard_output()
+        raise
+    # every page was scanned as it was rendered: the check only resolves the links
+    check = check_output(site.out, site.scans, scan_resources)
     if check.problems:
         raise SiteError(f"{len(check.problems)} problem(s) in the built site:\n  " + "\n  ".join(check.problems[:50]))
     return BuildResult(site.out, pages, site, check.pages,

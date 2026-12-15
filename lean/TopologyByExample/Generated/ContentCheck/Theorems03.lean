@@ -34,6 +34,10 @@ public import TopologyByExample.Operators.Wedge
 public import TopologyByExample.Operators.WedgeBlowUpCovering
 public import TopologyByExample.Operators.WedgeDomain
 public import TopologyByExample.Spaces.CWManifoldLandmarks
+public import TopologyByExample.Spaces.CWThetaProductsCircle
+public import TopologyByExample.Spaces.CWWild
+public import TopologyByExample.Spaces.CWWildCylinder
+public import TopologyByExample.Spaces.CWWildOrbits
 public import TopologyByExample.Spaces.CompactHausdorffBatch10NSVGammaN
 public import TopologyByExample.Spaces.CompactHausdorffBatch4Independence
 public import TopologyByExample.Spaces.CompactHausdorffBatch6SLSpaces
@@ -71,7 +75,9 @@ public import TopologyByExample.Theorems.CWCompact1D
 public import TopologyByExample.Theorems.CWComplexExclusions
 public import TopologyByExample.Theorems.CWComplexOperators
 public import TopologyByExample.Theorems.CWComplexProperties
+public import TopologyByExample.Theorems.CWGraphRank
 public import TopologyByExample.Theorems.CWNormal
+public import TopologyByExample.Theorems.CWTorus
 public import TopologyByExample.Theorems.CantorBendixsonRank
 public import TopologyByExample.Theorems.CardinalArithmeticCases
 public import TopologyByExample.Theorems.CardinalityAlephOne
@@ -197,6 +203,7 @@ public import TopologyByExample.Theorems.Katetov
 public import TopologyByExample.Theorems.LocalHomotopy
 public import TopologyByExample.Theorems.LocalOrder
 public import TopologyByExample.Theorems.LocalProperties
+public import TopologyByExample.Theorems.LongCycles
 public import TopologyByExample.Theorems.LongOrderArcs
 public import TopologyByExample.Theorems.Metacompactness
 public import TopologyByExample.Theorems.MetricOpenExtensionMetacompact
@@ -211,6 +218,7 @@ public import TopologyByExample.Theorems.OpenExtensionArcs
 public import TopologyByExample.Theorems.OpenOrbitDomain
 public import TopologyByExample.Theorems.OpenOrbitSeparation
 public import TopologyByExample.Theorems.OpenProblemTheorems
+public import TopologyByExample.Theorems.OrderConnectedIntervals
 public import TopologyByExample.Theorems.OrderEndpoints
 public import TopologyByExample.Theorems.OrderExtra
 public import TopologyByExample.Theorems.OrderIntervals
@@ -276,6 +284,7 @@ public import TopologyByExample.Theorems.SelectionCardinalResults
 public import TopologyByExample.Theorems.SelectionPrinciples
 public import TopologyByExample.Theorems.Separation
 public import TopologyByExample.Theorems.SeparationMore
+public import TopologyByExample.Theorems.SequentiallyDiscretePSpace
 public import TopologyByExample.Theorems.SigmaLocallyFiniteBase
 public import TopologyByExample.Theorems.SineCurveArcs
 public import TopologyByExample.Theorems.SizeThreeGapResolutions
@@ -1246,6 +1255,14 @@ assert_standard_axioms TopologyByExample.CountablyParacompactSpace.exists_open_i
 -- countably-paracompact-locally-finite-cover: A space covered by countably compact sets inside a locally finite family of open sets is countably paracompact
 noncomputable example := @TopologyByExample.countablyParacompactSpace_of_locallyFinite
 assert_standard_axioms TopologyByExample.countablyParacompactSpace_of_locallyFinite
+-- cw-abelian-aspherical-implies-torsion-free-homology: Torsion-free homology of compact connected aspherical CW-complexes with abelian fundamental group
+example (X : Type u) [TopologicalSpace X] [TopologyByExample.CWComplexSpace X] [CompactSpace X] [PreconnectedSpace X] [TopologyByExample.AsphericalSpace X] [TopologyByExample.AbelianFundamentalGroupSpace X] :
+    TopologyByExample.TorsionFreeHomologySpace X :=
+    TopologyByExample.CWComplexes.cw_abelian_aspherical_torsionFreeHomology
+-- cw-compact-connected-dim1-abelian-implies-h-space: Finite connected graphs with abelian fundamental group admit H-space structures
+example (X : Type u) [TopologicalSpace X] [TopologyByExample.CWComplexSpace X] [CompactSpace X] [PreconnectedSpace X] [TopologyByExample.DimAtMostOneSpace X] [TopologyByExample.AbelianFundamentalGroupSpace X] (h6 : ¬(Subsingleton X)) :
+    TopologyByExample.AdmitsHSpaceStructure X :=
+    TopologyByExample.CWComplexes.cw_compact_connected_dimAtMostOne_abelian_hSpace h6
 -- cw-compact-connected-dim1-homogeneous-implies-not-simply-connected: Non-subsingleton homogeneous compact connected one-dimensional CW-complexes are not simply connected
 example (X : Type u) [TopologicalSpace X] [TopologyByExample.CWComplexSpace X] [PreconnectedSpace X] [CompactSpace X] [TopologyByExample.DimAtMostOneSpace X] [TopologyByExample.HomogeneousSpace X] (h6 : ¬(Subsingleton X)) :
     ¬(SimplyConnectedSpace X) :=
@@ -1773,6 +1790,10 @@ example (X : Type u) [TopologicalSpace X] [PreconnectedSpace X] [TopologicalSpac
 example (X : Type u) [TopologicalSpace X] (h1 : ∃ o : LinearOrder X, @OrderTopology X _ o.toPreorder) [TopologyByExample.CountablyTightSpace X] :
     FirstCountableTopology X :=
     TopologyByExample.CompactHausdorff.linearlyOrderable_countablyTight_firstCountable h1
+-- linearly-orderable-first-category-implies-totally-separated: Linearly orderable spaces of the first category are totally separated
+example (X : Type u) [TopologicalSpace X] (h1 : ∃ o : LinearOrder X, @OrderTopology X _ o.toPreorder) (h2 : ¬(¬ IsMeagre (Set.univ : Set X))) :
+    TotallySeparatedSpace X :=
+    by obtain ⟨o, h⟩ := h1; have : OrderTopology X := h; exact TopologyByExample.totallySeparatedSpace_of_isMeagre_univ (not_not.1 h2)
 -- linearly-orderable-implies-abelian-fundamental-group: Every linearly orderable space has abelian fundamental groups
 example (X : Type u) [TopologicalSpace X] (h1 : ∃ o : LinearOrder X, @OrderTopology X _ o.toPreorder) :
     TopologyByExample.AbelianFundamentalGroupSpace X :=
@@ -2746,6 +2767,10 @@ example (X : Type u) [TopologicalSpace X] [TopologyByExample.ScatteredSpace X] [
 example (X : Type u) [TopologicalSpace X] [TopologyByExample.ScatteredSpace X] [T1Space X] [TopologyByExample.RigidSpace X] :
     DiscreteTopology X :=
     TopologyByExample.PolishSpaces.scattered_t1_rigid_discrete
+-- second-countable-homogeneous-totally-separated-torsion-implies-countable: Second-countable homogeneous totally separated spaces with a torsion homeomorphism group are countable
+example (X : Type u) [TopologicalSpace X] [SecondCountableTopology X] [TopologyByExample.HomogeneousSpace X] [TotallySeparatedSpace X] [TopologyByExample.TorsionHomeomorphismGroup X] :
+    Countable X :=
+    TopologyByExample.HomeoGroups.LongCycles.countable_of_torsion
 -- second-countable-implies-sigma-locally-finite-base: Second countable spaces have a σ-locally finite base
 example (X : Type u) [TopologicalSpace X] [SecondCountableTopology X] :
     TopologyByExample.SigmaLocallyFiniteBase X :=
@@ -2805,6 +2830,10 @@ example (X : Type u) [TopologicalSpace X] [TopologyByExample.SequentiallyDiscret
 example (X : Type u) [TopologicalSpace X] [TopologyByExample.SequentiallyDiscreteSpace X] :
     TopologyByExample.UniqueSequentialLimitsSpace X :=
     TopologyByExample.uniqueSequentialLimitsSpace_of_sequentiallyDiscreteSpace
+-- sequentially-discrete-radial-implies-p-space: Radial sequentially discrete spaces are P-spaces
+example (X : Type u) [TopologicalSpace X] [TopologyByExample.SequentiallyDiscreteSpace X] [TopologyByExample.RadialSpace X] :
+    TopologyByExample.PSpace X :=
+    TopologyByExample.SequentiallyDiscreteSpace.pSpace_of_radialSpace
 -- sigma-compact-implies-lindelof: σ-compact spaces are Lindelöf
 example (X : Type u) [TopologicalSpace X] [SigmaCompactSpace X] :
     LindelofSpace X :=

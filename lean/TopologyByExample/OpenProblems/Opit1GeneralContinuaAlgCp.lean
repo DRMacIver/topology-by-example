@@ -96,11 +96,7 @@ abbrev HasDensePointCountablePointedOpenCover (X : Type u) [TopologicalSpace X] 
 function `κ` mapping open subsets of `F` to open subsets of `X` with `κ(∅) = ∅`, `κ(U) ∩ F = U`,
 and `κ(U ∩ V) = κ(U) ∩ κ(V)` for open `U, V`. -/
 abbrev IsKZeroSpace (X : Type u) [TopologicalSpace X] : Prop :=
-  ∀ F : Set X, IsClosed F →
-    ∃ κ : Set ↥F → Set X,
-      (∀ U : Set ↥F, IsOpen U → IsOpen (κ U) ∧ (Subtype.val : ↥F → X) ⁻¹' (κ U) = U) ∧
-      κ ∅ = ∅ ∧
-      ∀ U V : Set ↥F, IsOpen U → IsOpen V → κ (U ∩ V) = κ U ∩ κ V
+  KZeroSpace X
 
 /-- A continuous surjection `f : X → Y` is *countable-compact-covering* if every countable compact
 subset of `Y` is the image of some compact subset of `X`. -/

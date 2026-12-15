@@ -1,0 +1,14 @@
+problem_id: TBE-OP-8282
+resolution: proved
+date: '2026-12-14'
+contributor: Evgenii Pavlov
+github: ep599
+agent: Codex
+model: GPT-6
+lean_declaration: TopologyByExample.OpenProblems.Solutions.CdhCofinite.op8282
+notes: >-
+  Give the iterated power set of the reals the cofinite topology. Its size
+  exceeds two to the continuum by Cantor’s theorem. Every subspace is
+  separable. Countable dense sets are countably infinite, so a bijection
+  between them extends to a permutation, hence a homeomorphism.
+points: 10

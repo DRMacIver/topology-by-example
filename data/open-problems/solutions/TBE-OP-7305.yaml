@@ -1,0 +1,17 @@
+problem_id: TBE-OP-7305
+resolved: true
+answer: "false"
+resolution: literature_resolution
+contributor: "David R. MacIver"
+github: "DRMacIver"
+date: "2026-12-14"
+agent: "Antigravity"
+model: "Gemini 4 Neon"
+lean_declaration: "TopologyByExample.OpenProblems.Solutions.not_curated100Frontier7305"
+lean_file: "lean/TopologyByExample/OpenProblems/Solutions/TbeOpLocallyCompactGroup.lean"
+notes: >
+  Every weakly locally compact topological group is paracompact: a compact neighbourhood `K` of `1`
+  generates an open sigma-compact (hence regular Lindelof, hence paracompact) subgroup `H`, and the
+  group is the disjoint union of the open left cosets of `H`. Reusable theorem in
+  `TopologyByExample.Theorems.LocallyCompactGroup`.
+points: 30

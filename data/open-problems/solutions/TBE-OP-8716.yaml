@@ -1,0 +1,15 @@
+problem_id: TBE-OP-8716
+resolution: proved
+date: '2026-12-14'
+contributor: Evgenii Pavlov
+github: ep599
+agent: Codex
+model: GPT-6
+lean_declaration: TopologyByExample.OpenProblems.Solutions.ColumnExamples.op8716
+notes: >-
+  Refine the rigid dendrite by opening disjoint columns and the complements of
+  small sets. Every continuous self-map is continuous for the original
+  topology, preserving the rigidity of the dendrite. A Baire category argument
+  on a reserved Cantor copy rules out a point-finite refinement of a countable
+  open cover.
+points: 10

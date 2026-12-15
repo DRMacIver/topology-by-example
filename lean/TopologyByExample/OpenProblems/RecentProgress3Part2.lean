@@ -275,10 +275,7 @@ noncomputable abbrev metrizabilityNum (X : Type u) [TopologicalSpace X] : Cardin
 
 /-- A space `X` is *`σ`-metacompact* if every open cover has a `σ`-point-finite open refinement. -/
 abbrev IsSigmaMetacompact (X : Type u) [TopologicalSpace X] : Prop :=
-  ∀ 𝒰 : Set (Set X), (∀ U ∈ 𝒰, IsOpen U) → ⋃₀ 𝒰 = univ →
-    ∃ 𝒱 : ℕ → Set (Set X),
-      (∀ n, (∀ V ∈ 𝒱 n, IsOpen V ∧ ∃ U ∈ 𝒰, V ⊆ U) ∧ ∀ x : X, {V ∈ 𝒱 n | x ∈ V}.Finite) ∧
-      ⋃ n, ⋃₀ 𝒱 n = univ
+  SigmaMetacompact X
 
 /-- A space `X` is a *LOTS* if its topology is the order topology of some linear order. -/
 abbrev IsLots (X : Type u) [t : TopologicalSpace X] : Prop :=

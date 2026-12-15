@@ -94,6 +94,8 @@ _QUICK_RE = re.compile(
     re.M,
 )
 _NAMESPACE_RE = re.compile(r"^namespace\s+(\S+)")
+# A ``namespace`` keyword whose name is wrapped onto the following line(s).
+_NAMESPACE_WRAP_RE = re.compile(r"^namespace[ \t]*\n\s*(?=\S)", re.M)
 _SECTION_RE = re.compile(r"^(?:@\[[^\]]*\]\s*)*(?:(?:public|noncomputable|private)\s+)*section\b")
 _MUTUAL_RE = re.compile(r"^mutual\b")
 _END_RE = re.compile(r"^end(?:\s+(\S+))?\s*$")
@@ -201,7 +203,7 @@ def _declared_names(text: str) -> list[str]:
     """Full names declared at the top level of a Lean file, tracking namespaces and sections."""
     scopes: list[tuple[str, list[str]]] = []
     names = []
-    for line in _strip_comments(text).splitlines():
+    for line in _NAMESPACE_WRAP_RE.sub("namespace ", _strip_comments(text)).splitlines():
         line = line.rstrip()
         if m := _NAMESPACE_RE.match(line):
             scopes.append(("namespace", m.group(1).split(".")))
@@ -440,8 +442,6 @@ Copyright (c) 2026 David R. MacIver. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: David R. MacIver
 -/
-module
-
 {imports}
 
 /-!
@@ -493,7 +493,7 @@ def render_shards(
         else:
             text = HEADER.format(
                 imports="\n".join([f"import {m}" for m in sorted(imports)]
-                                  + [f"meta import {AXIOMS_MODULE}"]),
+                                  + [f"import {AXIOMS_MODULE}"]),
                 title=f"Open-problem solution records against their statements (shard {b:02d})",
                 generator=GENERATOR,
             ) + "\n" + "\n".join(body)
@@ -645,8 +645,11 @@ def main(argv: list[str] | None = None) -> int:
         return 1
     names = {n for r in records for n in (r.declaration, r.forcing) if n}
     modules = resolve_modules(names)
-    for name in sorted(names - set(modules)):
-        print(f"warning: no source declares {name}", file=sys.stderr)
+    unresolved = sorted(names - set(modules))
+    for name in unresolved:
+        print(f"error: no source declares {name}", file=sys.stderr)
+    if unresolved:
+        return 1
     out_dir: Path = args.out_dir.resolve()
     prefix = ".".join(out_dir.relative_to(LEAN_DIR).parts) if out_dir.is_relative_to(LEAN_DIR) else "LinkCheck"
     shards = render_shards(records, audit=args.audit, module_prefix=prefix, modules=modules)

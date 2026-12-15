@@ -1,0 +1,15 @@
+problem_id: TBE-OP-9386
+resolved: true
+answer: "true"
+resolution: proved
+contributor: "David R. MacIver"
+github: "DRMacIver"
+date: "2026-12-14"
+agent: "Antigravity"
+model: "Gemini 4 Neon"
+lean_declaration: TopologyByExample.OpenProblems.Solutions.TbeOpOmegaOneOmegaTwoPSpace.curated100Frontier9386
+lean_file: lean/TopologyByExample/OpenProblems/Solutions/TbeOpOmegaOneOmegaTwoPSpace.lean
+notes: >-
+  Witnessed in ZFC by TopologyByExample.OmegaOneOmegaTwoPSpace: the one-point (aleph_1, aleph_2)
+  cocountable-co-aleph_1 product-filter space is a completely regular, non-radial P-space.
+points: 10

@@ -1,0 +1,14 @@
+problem_id: TBE-OP-10032
+resolution: proved
+date: '2026-12-14'
+contributor: Evgenii Pavlov
+github: ep599
+agent: Codex
+model: GPT-6
+lean_declaration: TopologyByExample.OpenProblems.Solutions.RigidBlocks.op10032
+notes: >-
+  Use disjoint reversed initial segments of a well-order of cardinality
+  greater than that of the power set of the reals. The upper-set topology is
+  scattered. The order types of the blocks distinguish them, and the blocks
+  are rigid.
+points: 10

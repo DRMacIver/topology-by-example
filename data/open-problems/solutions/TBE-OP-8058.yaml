@@ -1,0 +1,15 @@
+problem_id: TBE-OP-8058
+resolution: proved
+date: '2026-12-14'
+contributor: Evgenii Pavlov
+github: ep599
+agent: Codex
+model: GPT-6
+lean_declaration: TopologyByExample.OpenProblems.Solutions.FixedPointProducts.op8058
+notes: >-
+  Multiply the real projective plane by a power of Sierpiński space.
+  Specialization makes the first coordinate constant along each fiber. On an
+  invariant fiber the second coordinate is monotone and has a least fixed
+  point. Comparable distinct points in the power obstruct the T₁ property. The
+  projective plane is a retract, so its higher homotopy obstructs asphericity.
+points: 10

@@ -2,31 +2,28 @@
 \label{chap:overview}
 
 This chapter summarises the current numerical state of the nineteen-property classification of
-compact connected CW-complexes, gathers the Lean~4-verified theory for properties already resolved
-by the ambient hypothesis, and displays the principal implication structure and stratum
-decompositions of the certified candidate space.
+compact connected CW-complexes, gathers the Lean~4-verified theory for properties already settled
+by the standing hypothesis, and displays the principal implications and the decomposition of the
+allowed combinations into classes.
 
 \section{Classification Summary}
 
 Every compact connected CW-complex determines a $19$-bit truth assignment across the nineteen study
 properties (seven homotopy and fundamental-group properties, six homology, Euler-characteristic,
-and fixed-point properties, and six dimension and homeomorphism-symmetry properties). Out of the
-$2^{19} = 524{,}288$ raw Boolean assignments, our Lean~4-verified exclusion theorems eliminate
-$523{,}060$ impossible combinations, leaving a certified sparse cover of \CwCandCount\ candidate
-profiles. Within that cover, \CwZfcCount\ profiles are currently realised by Lean~4-verified $\ZFC$
-witnesses and \CwUnresCount\ remain unresolved.
+and fixed-point properties, and six dimension and homeomorphism-symmetry properties). Of the
+$2^{19} = 524{,}288$ Boolean assignments, the verified exclusion theorems rule out
+\CwExcludedCount{} impossible combinations and leave \CwCandCount\ allowed ones. Of these,
+\CwZfcCount\ are realised by examples in $\ZFC$ and \CwUnresCount\ remain unresolved.
 
 \input{generated/summary_tables}
 
 \section{Properties Resolved by the Ambient Hypothesis}
 \label{sec:ambient-resolved}
 
-Whenever a monograph operates under an ambient hypothesis, several classical properties are
-completely determined---either forced universally true or collapsed to an equivalence with another
-property---and are therefore excluded from the Boolean classification slice so that the study
-focuses on genuinely independent invariants. Under our ambient hypothesis
-$\mathrm{CW} \land \mathrm{C} \land \mathrm{Cmp}$ (a compact connected CW-complex), the resolved
-properties divide cleanly into two layers: those already inherited from general compact Hausdorff
+For a compact connected CW-complex, written $\mathrm{CW} \land \mathrm{C} \land \mathrm{Cmp}$,
+several classical properties are determined---either true of every such complex or equivalent to
+another property---and are therefore left out of the classification, which concerns only independent
+invariants. These properties divide into two layers: those already inherited from general compact Hausdorff
 spaces, and those specifically forced by the finite CW-complex structure.
 
 \subsection{Inherited from Compact Hausdorff Spaces}
@@ -80,7 +77,7 @@ Every compact connected CW-complex $X$ satisfies:
 
 In addition, two symmetry properties from the broader homeomorphism-group programme do not vanish
 identically on compact connected CW-complexes, yet collapse completely to properties already inside
-our nineteen-property slice:
+the nineteen properties:
 
 \begin{theorem}[Symmetry collapses on compact connected CW-complexes]
 \label{thm:ambient-symmetry-collapses}
@@ -111,9 +108,9 @@ fail $\mathrm{Sep}$).
 \section{Implication Structure and Stratum Decompositions}
 
 Figure~\ref{fig:cw-hasse} displays the principal unconditional implications among the nineteen
-slice properties under $\mathrm{CW} \land \mathrm{C} \land \mathrm{Cmp}$. Tables
-\ref{tab:cw-homotopy-strata}--\ref{tab:cw-sym-strata} then partition the \CwCandCount\ certified
-candidates and \CwZfcCount\ verified $\ZFC$ witnesses along three complementary structural axes:
+properties for compact connected CW-complexes. Tables
+\ref{tab:cw-homotopy-strata}--\ref{tab:cw-sym-strata} then partition the \CwCandCount\ allowed
+combinations and the \CwZfcCount\ realised $\ZFC$ examples along three complementary structural axes:
 fundamental-group type, dimension and fixed-point behaviour, and homeomorphism symmetry.
 
 \input{generated/hasse_diagram}

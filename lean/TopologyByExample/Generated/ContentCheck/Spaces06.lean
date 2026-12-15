@@ -23,21 +23,38 @@ public import TopologyByExample.Operators.SmythPowerdomain.Rat
 public import TopologyByExample.Operators.Sum
 public import TopologyByExample.Spaces.BaireSpace
 public import TopologyByExample.Spaces.BiconnectedBridgeParacompactProfiles
+public import TopologyByExample.Spaces.CWKlein
+public import TopologyByExample.Spaces.CWKleinAttachments
+public import TopologyByExample.Spaces.CWKleinCells
+public import TopologyByExample.Spaces.CWKleinCover
+public import TopologyByExample.Spaces.CWKleinProducts
+public import TopologyByExample.Spaces.CWManifoldLandmarks
+public import TopologyByExample.Spaces.CWSphereManifolds
+public import TopologyByExample.Spaces.CWThetaProductsCircle
+public import TopologyByExample.Spaces.CWWild
+public import TopologyByExample.Spaces.CWWildCylinder
+public import TopologyByExample.Spaces.CWWildOrbits
+public import TopologyByExample.Spaces.CWWildProfiles
 public import TopologyByExample.Spaces.CantorSet
+public import TopologyByExample.Spaces.ClosureComplementOriginal
+public import TopologyByExample.Spaces.ClubFan
 public import TopologyByExample.Spaces.CodedCylinderSpace
 public import TopologyByExample.Spaces.CofiniteLeftRayRat
 public import TopologyByExample.Spaces.CofiniteNat
 public import TopologyByExample.Spaces.CofiniteReal
 public import TopologyByExample.Spaces.CollapsedErdosInfinity
+public import TopologyByExample.Spaces.CollapsedErdosInfinityHomeomorphisms
 public import TopologyByExample.Spaces.CompactComplement
 public import TopologyByExample.Spaces.CompactHausdorffBatch2Spaces
 public import TopologyByExample.Spaces.CompactHausdorffBatch7ChCorsonVariants
 public import TopologyByExample.Spaces.CompactHausdorffBatch8EfimovDiversity2
+public import TopologyByExample.Spaces.CompleteErdosHomeomorphisms
 public import TopologyByExample.Spaces.CompleteErdosInfinity
 public import TopologyByExample.Spaces.CompleteErdosSpace
 public import TopologyByExample.Spaces.ConcentricCircles
 public import TopologyByExample.Spaces.ConvergentRows
 public import TopologyByExample.Spaces.CorkscrewFunctions
+public import TopologyByExample.Spaces.CountableDeletionApex
 public import TopologyByExample.Spaces.CuratedPruningPass2Spaces
 public import TopologyByExample.Spaces.DeletedCorkscrewBernsteinSpace
 public import TopologyByExample.Spaces.DeletedDieudonnePlank
@@ -55,6 +72,7 @@ public import TopologyByExample.Spaces.ErdosCardinality
 public import TopologyByExample.Spaces.ErdosClopen
 public import TopologyByExample.Spaces.ErdosHomogeneity
 public import TopologyByExample.Spaces.ErdosNormExtension
+public import TopologyByExample.Spaces.ErdosNormExtensionHomeomorphisms
 public import TopologyByExample.Spaces.ErdosProfile
 public import TopologyByExample.Spaces.ErdosProperties
 public import TopologyByExample.Spaces.ErdosSigmaCompact
@@ -78,6 +96,7 @@ public import TopologyByExample.Spaces.LongRay
 public import TopologyByExample.Spaces.MADPsiSpace
 public import TopologyByExample.Spaces.MillerCorkscrewAttachments
 public import TopologyByExample.Spaces.MillerNyikosBlowUpSpaces
+public import TopologyByExample.Spaces.NonseparableRigidCW
 public import TopologyByExample.Spaces.NovakCompleteNormal
 public import TopologyByExample.Spaces.NovakPair
 public import TopologyByExample.Spaces.NovakProperties
@@ -89,21 +108,28 @@ public import TopologyByExample.Spaces.OpenNatTychonoffPlank
 public import TopologyByExample.Spaces.OpenProblemFrontierSpaces
 public import TopologyByExample.Spaces.PolishInterlace
 public import TopologyByExample.Spaces.PolishInterlaceExamples
+public import TopologyByExample.Spaces.PsiSpaceFrechetGroup
 public import TopologyByExample.Spaces.RSWPol
 public import TopologyByExample.Spaces.RationalErdosDimension
 public import TopologyByExample.Spaces.RationalSequence
 public import TopologyByExample.Spaces.RationalSequenceCompactification
 public import TopologyByExample.Spaces.RealExtensions
+public import TopologyByExample.Spaces.RealProjectivePlane
 public import TopologyByExample.Spaces.RigidAttachments
 public import TopologyByExample.Spaces.RigidContinuumCube
+public import TopologyByExample.Spaces.RigidRationalSequence
 public import TopologyByExample.Spaces.SequentialFan
+public import TopologyByExample.Spaces.Sphere
+public import TopologyByExample.Spaces.SplitIntervalPseudoArc
 public import TopologyByExample.Spaces.SuslinCantorCone
 public import TopologyByExample.Spaces.SwingleProfiles
+public import TopologyByExample.Spaces.Telophase
 public import TopologyByExample.Spaces.ThomasPlank
 public import TopologyByExample.Spaces.TightNovak
 public import TopologyByExample.Spaces.TightNovakSeparation
 public import TopologyByExample.Spaces.TodorcevicStrongSResults
 public import TopologyByExample.Spaces.UltrafilterRudinDowker
+public import TopologyByExample.Spaces.UnitInterval
 public import TopologyByExample.Spaces.VanMillPolBaire.Basic
 public import TopologyByExample.Spaces.WheelAdditionalProperties
 public import TopologyByExample.Spaces.WheelWithoutHub
@@ -133,6 +159,7 @@ public import TopologyByExample.Theorems.CofiniteHSpace
 public import TopologyByExample.Theorems.CofiniteTopology
 public import TopologyByExample.Theorems.CoherentOpenUnion
 public import TopologyByExample.Theorems.CollectionwiseNormal
+public import TopologyByExample.Theorems.CompactAbelian.ProductChars
 public import TopologyByExample.Theorems.CompactComplementLocalArcs
 public import TopologyByExample.Theorems.CompactHausdorffBatch3Harvest
 public import TopologyByExample.Theorems.CompactHausdorffExistingHarvest
@@ -142,6 +169,7 @@ public import TopologyByExample.Theorems.CompactTests
 public import TopologyByExample.Theorems.CompactnessVariants
 public import TopologyByExample.Theorems.ComplementTopologyDispersion
 public import TopologyByExample.Theorems.CompletelyNormalCoherent
+public import TopologyByExample.Theorems.ConeIntegers
 public import TopologyByExample.Theorems.Connectedness
 public import TopologyByExample.Theorems.ConnectednessExtremes
 public import TopologyByExample.Theorems.CountableDispersionSet
@@ -257,6 +285,7 @@ public import TopologyByExample.Theorems.RayExtensions
 public import TopologyByExample.Theorems.RealCardinalities
 public import TopologyByExample.Theorems.Realcompact
 public import TopologyByExample.Theorems.RearrangementNumber.Riemann
+public import TopologyByExample.Theorems.RegularOpenAlgebra
 public import TopologyByExample.Theorems.ResidualContinuumCardinalities
 public import TopologyByExample.Theorems.ScatteredGaps
 public import TopologyByExample.Theorems.SeparableCompression
@@ -591,6 +620,41 @@ example : Nonempty TopologyByExample.BridgeProfiles.BingH :=
 -- Condition nontrivial of bridge-tree-bing-h
 example : Nontrivial TopologyByExample.BridgeProfiles.BingH :=
     inferInstance
+-- club-fan
+noncomputable example : TopologicalSpace (TopologyByExample.ClubFan ℕ) := inferInstance
+-- club-fan: cardinality-aleph-one = true
+example : Cardinal.mk (TopologyByExample.ClubFan ℕ) = Cardinal.aleph 1 :=
+    TopologyByExample.ClubFan.mk_eq_aleph_one
+-- Case 1 of club-fan/cardinality-less-than-c: ch → cardinality-less-than-c = false
+example : (Cardinal.continuum.{0} = Cardinal.aleph 1) → (¬(Cardinal.mk (TopologyByExample.ClubFan ℕ) < Cardinal.continuum)) :=
+    TopologyByExample.OrdinalCardinalities.not_less_of_ch TopologyByExample.ClubFan.mk_eq_aleph_one
+-- Case 2 of club-fan/cardinality-less-than-c: ~ch → cardinality-less-than-c = true
+example : (¬(Cardinal.continuum.{0} = Cardinal.aleph 1)) → (Cardinal.mk (TopologyByExample.ClubFan ℕ) < Cardinal.continuum) :=
+    TopologyByExample.ClubFan.mk_lt_continuum
+-- club-fan: countably-metacompact = false
+example : ¬(TopologyByExample.CountablyMetacompactSpace (TopologyByExample.ClubFan ℕ)) :=
+    TopologyByExample.ClubFan.not_countablyMetacompactSpace
+-- club-fan: discrete = false
+example : ¬(DiscreteTopology (TopologyByExample.ClubFan ℕ)) :=
+    TopologyByExample.ClubFan.not_discreteTopology
+-- club-fan: locally-connected = false
+example : ¬(LocallyConnectedSpace (TopologyByExample.ClubFan ℕ)) :=
+    TopologyByExample.ClubFan.not_locallyConnectedSpace
+-- club-fan: p-space = true
+example : TopologyByExample.PSpace (TopologyByExample.ClubFan ℕ) :=
+    inferInstance
+-- club-fan: radial = false
+example : ¬(TopologyByExample.RadialSpace (TopologyByExample.ClubFan ℕ)) :=
+    TopologyByExample.ClubFan.not_radialSpace
+-- club-fan: t1 = true
+example : T1Space (TopologyByExample.ClubFan ℕ) :=
+    inferInstance
+-- Condition nonempty of club-fan
+example : Nonempty (TopologyByExample.ClubFan ℕ) :=
+    ⟨TopologyByExample.ClubFan.apex 0⟩
+-- Condition nontrivial of club-fan
+example : Nontrivial (TopologyByExample.ClubFan ℕ) :=
+    ⟨⟨TopologyByExample.ClubFan.apex 0, TopologyByExample.ClubFan.apex 1, fun h ↦ absurd (TopologyByExample.ClubFan.apex_injective h) (by decide)⟩⟩
 -- cofinite-left-ray-rationals
 noncomputable example : TopologicalSpace TopologyByExample.CofiniteLeftRayRat := inferInstance
 -- cofinite-left-ray-rationals: biconnected = false
@@ -913,6 +977,9 @@ example : BaireSpace TopologyByExample.CollapsedErdosInfinity :=
 -- collapsed-erdos-dispersion-space: cardinality-c = true
 example : Cardinal.mk TopologyByExample.CollapsedErdosInfinity = Cardinal.continuum :=
     TopologyByExample.CollapsedErdosInfinity.cardinalityContinuum
+-- collapsed-erdos-dispersion-space: compact-open-homeo-group = false
+example : ¬(TopologyByExample.CompactOpenHomeoGroup TopologyByExample.CollapsedErdosInfinity) :=
+    TopologyByExample.CollapsedErdosInfinity.not_compactOpenHomeoGroup
 -- collapsed-erdos-dispersion-space: first-countable = false
 example : ¬(FirstCountableTopology TopologyByExample.CollapsedErdosInfinity) :=
     TopologyByExample.CollapsedErdosInfinity.not_firstCountableTopology
@@ -1089,6 +1156,71 @@ example : Nonempty TopologyByExample.ConvergentRows.Point :=
     inferInstance
 -- Condition nontrivial of convergent-rows
 example : Nontrivial TopologyByExample.ConvergentRows.Point :=
+    inferInstance
+-- countable-deletion-apex
+noncomputable example : TopologicalSpace TopologyByExample.CountableDeletionApex := inferInstance
+-- countable-deletion-apex: anticompact = true
+example : TopologyByExample.AnticompactSpace TopologyByExample.CountableDeletionApex :=
+    TopologyByExample.CountableDeletionApex.anticompactSpace
+-- countable-deletion-apex: cardinality-c = true
+example : Cardinal.mk TopologyByExample.CountableDeletionApex = Cardinal.continuum :=
+    TopologyByExample.CountableDeletionApex.cardinal
+-- countable-deletion-apex: countable-sets-closed = true
+example : TopologyByExample.CountableSetsClosed TopologyByExample.CountableDeletionApex :=
+    TopologyByExample.CountableDeletionApex.countableSetsClosed
+-- countable-deletion-apex: countable-tightness = false
+example : ¬(TopologyByExample.CountablyTightSpace TopologyByExample.CountableDeletionApex) :=
+    TopologyByExample.CountableDeletionApex.not_countablyTightSpace
+-- countable-deletion-apex: countably-metacompact = false
+example : ¬(TopologyByExample.CountablyMetacompactSpace TopologyByExample.CountableDeletionApex) :=
+    TopologyByExample.CountableDeletionApex.not_countablyMetacompactSpace
+-- countable-deletion-apex: fixed-point-property = true
+example : TopologyByExample.FixedPointProperty TopologyByExample.CountableDeletionApex :=
+    TopologyByExample.CountableDeletionApex.fixedPointProperty
+-- countable-deletion-apex: has-dispersion-point = true
+example : TopologyByExample.HasDispersionPoint TopologyByExample.CountableDeletionApex :=
+    TopologyByExample.CountableDeletionApex.hasDispersionPoint
+-- countable-deletion-apex: hereditarily-lindelof = true
+example : HereditarilyLindelofSpace TopologyByExample.CountableDeletionApex :=
+    TopologyByExample.CountableDeletionApex.hereditarilyLindelofSpace
+-- countable-deletion-apex: homogeneous = false
+example : ¬(TopologyByExample.HomogeneousSpace TopologyByExample.CountableDeletionApex) :=
+    TopologyByExample.CountableDeletionApex.not_homogeneousSpace
+-- countable-deletion-apex: hyperconnected = false
+example : ¬(PreirreducibleSpace TopologyByExample.CountableDeletionApex) :=
+    TopologyByExample.CountableDeletionApex.not_preirreducibleSpace
+-- countable-deletion-apex: limit-point-compact = false
+example : ¬(∀ s : Set TopologyByExample.CountableDeletionApex, s.Infinite → ∃ x, AccPt x (𝓟 s)) :=
+    TopologyByExample.CountableDeletionApex.not_limitPointCompact
+-- countable-deletion-apex: locally-connected = false
+example : ¬(LocallyConnectedSpace TopologyByExample.CountableDeletionApex) :=
+    TopologyByExample.CountableDeletionApex.not_locallyConnectedSpace
+-- countable-deletion-apex: p-space = false
+example : ¬(TopologyByExample.PSpace TopologyByExample.CountableDeletionApex) :=
+    TopologyByExample.CountableDeletionApex.not_pSpace
+-- countable-deletion-apex: radial = false
+example : ¬(TopologyByExample.RadialSpace TopologyByExample.CountableDeletionApex) :=
+    TopologyByExample.CountableDeletionApex.not_radialSpace
+-- countable-deletion-apex: rigid = false
+example : ¬(TopologyByExample.RigidSpace TopologyByExample.CountableDeletionApex) :=
+    TopologyByExample.CountableDeletionApex.not_rigidSpace
+-- countable-deletion-apex: semiregular = false
+example : ¬(TopologyByExample.SemiregularSpace TopologyByExample.CountableDeletionApex) :=
+    TopologyByExample.CountableDeletionApex.not_semiregularSpace
+-- countable-deletion-apex: separable = false
+example : ¬(TopologicalSpace.SeparableSpace TopologyByExample.CountableDeletionApex) :=
+    TopologyByExample.CountableDeletionApex.not_separableSpace
+-- countable-deletion-apex: strongly-connected = true
+example : TopologyByExample.StronglyConnectedSpace TopologyByExample.CountableDeletionApex :=
+    TopologyByExample.CountableDeletionApex.stronglyConnectedSpace
+-- countable-deletion-apex: t2 = false
+example : ¬(T2Space TopologyByExample.CountableDeletionApex) :=
+    TopologyByExample.CountableDeletionApex.not_t2Space
+-- Condition nonempty of countable-deletion-apex
+example : Nonempty TopologyByExample.CountableDeletionApex :=
+    inferInstance
+-- Condition nontrivial of countable-deletion-apex
+example : Nontrivial TopologyByExample.CountableDeletionApex :=
     inferInstance
 -- countable-power-real-cofinite-fan
 noncomputable example : TopologicalSpace (ℕ → TopologyByExample.CorePowerTransfers.RealCofiniteFan) := inferInstance
@@ -1561,6 +1693,9 @@ noncomputable example : TopologicalSpace TopologyByExample.ErdosNormExtension :=
 -- erdos-norm-extension: cardinality-c = true
 example : Cardinal.mk TopologyByExample.ErdosNormExtension = Cardinal.continuum :=
     TopologyByExample.ErdosNormExtension.cardinalityContinuum
+-- erdos-norm-extension: compact-open-homeo-group = false
+example : ¬(TopologyByExample.CompactOpenHomeoGroup TopologyByExample.ErdosNormExtension) :=
+    TopologyByExample.ErdosNormExtension.not_compactOpenHomeoGroup
 -- erdos-norm-extension: completely-metrizable = true
 example : TopologicalSpace.IsCompletelyMetrizableSpace TopologyByExample.ErdosNormExtension :=
     inferInstance
@@ -1587,6 +1722,9 @@ example : TopologyByExample.AdmitsTopologicalGroupStructure TopologyByExample.Er
 -- erdos-space: cardinality-c = true
 example : Cardinal.mk TopologyByExample.ErdosSpace = Cardinal.continuum :=
     TopologyByExample.ErdosSpace.cardinalityContinuum
+-- erdos-space: compact-open-homeo-group = false
+example : ¬(TopologyByExample.CompactOpenHomeoGroup TopologyByExample.ErdosSpace) :=
+    TopologyByExample.ErdosSpace.not_compactOpenHomeoGroup
 -- erdos-space: embeddable-in-euclidean-space = true
 example : TopologyByExample.EuclideanEmbeddable TopologyByExample.ErdosSpace :=
     TopologyByExample.EuclideanEmbeddable.erdos
@@ -1876,6 +2014,43 @@ noncomputable example : TopologicalSpace (TopologyByExample.PolishInterlace.Spac
 -- interlaced-intervals-plus-baire: linearly-orderable = false
 example : ¬(∃ o : LinearOrder (TopologyByExample.PolishInterlace.Space ⊕ (ℕ → ℕ)), @OrderTopology (TopologyByExample.PolishInterlace.Space ⊕ (ℕ → ℕ)) _ o.toPreorder) :=
     TopologyByExample.PolishInterlace.not_orderable_baire
+-- klein-bottle-cross-sphere-cylinder
+noncomputable example : TopologicalSpace ((TopologyByExample.CWKleinBottle × TopologyByExample.EuclSphere 2) × unitInterval) := inferInstance
+-- klein-bottle-cross-sphere-cylinder: homogeneous = false
+example : ¬(TopologyByExample.HomogeneousSpace ((TopologyByExample.CWKleinBottle × TopologyByExample.EuclSphere 2) × unitInterval)) :=
+    TopologyByExample.KleinProducts.Sphere.cylinder
+-- klein-bottle-paired-cylinders
+noncomputable example : TopologicalSpace TopologyByExample.CWKleinBottle.Double := inferInstance
+-- klein-bottle-paired-cylinders: aspherical = true
+example : TopologyByExample.AsphericalSpace TopologyByExample.CWKleinBottle.Double :=
+    TopologyByExample.CWKleinBottle.Double.asph
+-- klein-bottle-paired-cylinders: compact = true
+example : CompactSpace TopologyByExample.CWKleinBottle.Double :=
+    TopologyByExample.CWKleinBottle.Double.compact
+-- klein-bottle-paired-cylinders: connected = true
+example : PreconnectedSpace TopologyByExample.CWKleinBottle.Double :=
+    TopologyByExample.CWKleinBottle.Double.connected
+-- klein-bottle-paired-cylinders: cw-complex = true
+example : TopologyByExample.CWComplexSpace TopologyByExample.CWKleinBottle.Double :=
+    TopologyByExample.CWKleinBottle.Double.cw
+-- klein-bottle-paired-cylinders: euler-characteristic-zero = true
+example : TopologyByExample.EulerCharacteristicZeroSpace TopologyByExample.CWKleinBottle.Double :=
+    TopologyByExample.CWKleinBottle.Double.eulerZero
+-- klein-bottle-paired-cylinders: finitely-many-orbits = false
+example : ¬(TopologyByExample.FinitelyManyOrbitsSpace TopologyByExample.CWKleinBottle.Double) :=
+    TopologyByExample.CWKleinBottle.Double.orbits
+-- klein-bottle-paired-cylinders: homeomorphism-fixed-point-property = false
+example : ¬(TopologyByExample.HomeomorphismFixedPointProperty TopologyByExample.CWKleinBottle.Double) :=
+    TopologyByExample.CWKleinBottle.Double.hfpp
+-- klein-bottle-paired-cylinders: torsion-free-homology = false
+example : ¬(TopologyByExample.TorsionFreeHomologySpace TopologyByExample.CWKleinBottle.Double) :=
+    TopologyByExample.CWKleinBottle.Double.homology
+-- klein-bottle-paired-cylinders: trivial-first-homology = false
+example : ¬(TopologyByExample.TrivialFirstHomologySpace TopologyByExample.CWKleinBottle.Double) :=
+    TopologyByExample.CWKleinBottle.Double.first
+-- Condition nonempty of klein-bottle-paired-cylinders
+example : Nonempty TopologyByExample.CWKleinBottle.Double :=
+    inferInstance
 -- kunen-ch-corson-cube
 noncomputable example (required_pos_ch : Cardinal.continuum.{0} = Cardinal.aleph 1) : TopologicalSpace (TopologyByExample.KunenChCorsonCube.Space required_pos_ch) := inferInstance
 -- kunen-ch-corson-cube: cardinality-c = true
@@ -1996,6 +2171,9 @@ example : WeaklyLocallyCompactSpace TopologyByExample.MADPsiSpace :=
 -- mad-psi-space: zero-dimensional = true
 example : ZeroDimensionalSpace TopologyByExample.MADPsiSpace :=
     inferInstance
+-- Result mad-psi-space/no-frechet-urysohn-group-embedding: No embedding in a Fréchet–Urysohn group
+noncomputable example := @TopologyByExample.MADPsiSpace.not_isEmbedding_frechetUrysohnGroup
+assert_standard_axioms TopologyByExample.MADPsiSpace.not_isEmbedding_frechetUrysohnGroup
 -- Condition nonempty of mad-psi-space
 example : Nonempty TopologyByExample.MADPsiSpace :=
     inferInstance
@@ -2040,6 +2218,35 @@ example (required_pos_diamond : TopologyByExample.OrdinalCombinatorics.Diamond) 
 -- Condition nontrivial of miller-nyikos-deleted-corkscrew-blowup
 example (required_pos_diamond : TopologyByExample.OrdinalCombinatorics.Diamond) : Nontrivial (TopologyByExample.MillerNyikosDeletedCorkscrewBlowUp required_pos_diamond) :=
     TopologyByExample.MillerNyikosDeletedCorkscrewBlowUp.nontrivial required_pos_diamond
+-- nonseparable-rigid-cw-complex
+noncomputable example : TopologicalSpace TopologyByExample.NonseparableRigidCW.Space := inferInstance
+-- nonseparable-rigid-cw-complex: cardinality-at-most-2-to-c = false
+example : ¬(Cardinal.mk TopologyByExample.NonseparableRigidCW.Space ≤ 2 ^ Cardinal.continuum) :=
+    TopologyByExample.NonseparableRigidCW.not_mk_le
+-- nonseparable-rigid-cw-complex: countable-chain-condition = false
+example : ¬(∀ S : Set (Set TopologyByExample.NonseparableRigidCW.Space), (∀ s ∈ S, IsOpen s ∧ s.Nonempty) → S.PairwiseDisjoint id → S.Countable) :=
+    TopologyByExample.NonseparableRigidCW.cellData.not_ccc
+-- nonseparable-rigid-cw-complex: cw-complex = true
+example : TopologyByExample.CWComplexSpace TopologyByExample.NonseparableRigidCW.Space :=
+    inferInstance
+-- nonseparable-rigid-cw-complex: first-countable = false
+example : ¬(FirstCountableTopology TopologyByExample.NonseparableRigidCW.Space) :=
+    TopologyByExample.NonseparableRigidCW.cellData.not_firstCountable
+-- nonseparable-rigid-cw-complex: lindelof = false
+example : ¬(LindelofSpace TopologyByExample.NonseparableRigidCW.Space) :=
+    TopologyByExample.NonseparableRigidCW.cellData.not_lindelof
+-- nonseparable-rigid-cw-complex: rigid = true
+example : TopologyByExample.RigidSpace TopologyByExample.NonseparableRigidCW.Space :=
+    inferInstance
+-- nonseparable-rigid-cw-complex: separable = false
+example : ¬(TopologicalSpace.SeparableSpace TopologyByExample.NonseparableRigidCW.Space) :=
+    TopologyByExample.NonseparableRigidCW.cellData.not_separable
+-- Condition nonempty of nonseparable-rigid-cw-complex
+example : Nonempty TopologyByExample.NonseparableRigidCW.Space :=
+    inferInstance
+-- Condition nontrivial of nonseparable-rigid-cw-complex
+example : Nontrivial TopologyByExample.NonseparableRigidCW.Space :=
+    inferInstance
 -- nyikos-bernstein-space
 noncomputable example (required_pos_diamond : TopologyByExample.OrdinalCombinatorics.Diamond) : TopologicalSpace (TopologyByExample.NyikosBernsteinSpace required_pos_diamond) := inferInstance
 -- nyikos-bernstein-space: cardinality-c = true
@@ -2228,6 +2435,23 @@ example : Nonempty TopologyByExample.OpenNatTychonoffPlank :=
 -- Condition nontrivial of open-nat-tychonoff-plank
 example : Nontrivial TopologyByExample.OpenNatTychonoffPlank :=
     TopologyByExample.OpenNatTychonoffPlank.nontrivial
+-- oscillating-cylinder
+noncomputable example : TopologicalSpace TopologyByExample.OscillatingCylinder := inferInstance
+-- oscillating-cylinder: compact = true
+example : CompactSpace TopologyByExample.OscillatingCylinder :=
+    TopologyByExample.OscillatingCylinder.compact
+-- oscillating-cylinder: contractible = true
+example : ContractibleSpace TopologyByExample.OscillatingCylinder :=
+    TopologyByExample.OscillatingCylinder.contractible
+-- oscillating-cylinder: cw-complex = true
+example : TopologyByExample.CWComplexSpace TopologyByExample.OscillatingCylinder :=
+    TopologyByExample.OscillatingCylinder.cw
+-- oscillating-cylinder: finitely-many-orbits = false
+example : ¬(TopologyByExample.FinitelyManyOrbitsSpace TopologyByExample.OscillatingCylinder) :=
+    TopologyByExample.OscillatingCylinder.infinite_orbits
+-- Condition nonempty of oscillating-cylinder
+example : Nonempty TopologyByExample.OscillatingCylinder :=
+    inferInstance
 -- point-plus-indiscrete-pair
 noncomputable example : TopologicalSpace (Unit ⊕ WithTopology Bool ⊤) := inferInstance
 -- point-plus-indiscrete-pair: at-least-four-points = false
@@ -2359,6 +2583,47 @@ example : Nonempty TopologyByExample.RigidHilbertCube :=
 -- Condition nontrivial of rigid-hilbert-cube
 example : Nontrivial TopologyByExample.RigidHilbertCube :=
     TopologyByExample.RigidHilbertCube.nontrivial
+-- rigid-rational-sequence-space
+noncomputable example : TopologicalSpace TopologyByExample.RigidRationalSequence.Space := inferInstance
+-- rigid-rational-sequence-space: cardinality-c = true
+example : Cardinal.mk TopologyByExample.RigidRationalSequence.Space = Cardinal.continuum :=
+    TopologyByExample.RigidRationalSequence.cardinality
+-- rigid-rational-sequence-space: countably-paracompact = false
+example : ¬(TopologyByExample.CountablyParacompactSpace TopologyByExample.RigidRationalSequence.Space) :=
+    TopologyByExample.RigidRationalSequence.not_countablyParacompact
+-- rigid-rational-sequence-space: has-nontrivial-convergent-sequence = true
+example : TopologyByExample.HasNontrivialConvergentSequence TopologyByExample.RigidRationalSequence.Space :=
+    TopologyByExample.RigidRationalSequence.hasNontrivialConvergentSequence
+-- rigid-rational-sequence-space: hereditarily-separable = false
+example : ¬(TopologyByExample.HereditarilySeparableSpace TopologyByExample.RigidRationalSequence.Space) :=
+    TopologyByExample.RigidRationalSequence.not_hereditarilySeparable
+-- rigid-rational-sequence-space: normal = false
+example : ¬(NormalSpace TopologyByExample.RigidRationalSequence.Space) :=
+    TopologyByExample.RigidRationalSequence.not_normal
+-- rigid-rational-sequence-space: pseudocompact = false
+example : ¬(TopologyByExample.PseudocompactSpace TopologyByExample.RigidRationalSequence.Space) :=
+    TopologyByExample.RigidRationalSequence.not_pseudocompact
+-- rigid-rational-sequence-space: rigid = true
+example : TopologyByExample.RigidSpace TopologyByExample.RigidRationalSequence.Space :=
+    TopologyByExample.RigidRationalSequence.rigid
+-- rigid-rational-sequence-space: second-category = false
+example : ¬(¬ IsMeagre (Set.univ : Set TopologyByExample.RigidRationalSequence.Space)) :=
+    fun h => h TopologyByExample.RigidRationalSequence.meagre
+-- rigid-rational-sequence-space: separable = true
+example : TopologicalSpace.SeparableSpace TopologyByExample.RigidRationalSequence.Space :=
+    TopologyByExample.RigidRationalSequence.separable
+-- rigid-rational-sequence-space: sequential = false
+example : ¬(SequentialSpace TopologyByExample.RigidRationalSequence.Space) :=
+    TopologyByExample.RigidRationalSequence.not_sequential
+-- rigid-rational-sequence-space: zero-dimensional = true
+example : ZeroDimensionalSpace TopologyByExample.RigidRationalSequence.Space :=
+    TopologyByExample.RigidRationalSequence.zeroDimensional
+-- Condition nonempty of rigid-rational-sequence-space
+example : Nonempty TopologyByExample.RigidRationalSequence.Space :=
+    inferInstance
+-- Condition nontrivial of rigid-rational-sequence-space
+example : Nontrivial TopologyByExample.RigidRationalSequence.Space :=
+    inferInstance
 -- rigid-supercontinuum-upper-set-sum
 noncomputable example : TopologicalSpace TopologyByExample.RigidSupercontinuumUpperSetSum := inferInstance
 -- rigid-supercontinuum-upper-set-sum: alexandrov = true
@@ -2399,6 +2664,21 @@ example : ¬(TopologyByExample.CountablyTightSpace (TopologyByExample.Sequential
 -- Condition nonempty of sequential-fan-times-continuum-fan
 example : Nonempty (TopologyByExample.SequentialFan × TopologyByExample.CoreProductTransfers.ContinuumSequentialFan) :=
     inferInstance
+-- sphere-cross-rp2-cylinder
+noncomputable example : TopologicalSpace ((TopologyByExample.EuclSphere 2 × TopologyByExample.RealProjectivePlane) × unitInterval) := inferInstance
+-- sphere-cross-rp2-cylinder: homogeneous = false
+example : ¬(TopologyByExample.HomogeneousSpace ((TopologyByExample.EuclSphere 2 × TopologyByExample.RealProjectivePlane) × unitInterval)) :=
+    TopologyByExample.SphereManifolds.RealProjectivePlane.cylinder
+-- sphere-cross-rp3-cylinder
+noncomputable example : TopologicalSpace ((TopologyByExample.EuclSphere 2 × TopologyByExample.RealProjectiveThreeSpace) × unitInterval) := inferInstance
+-- sphere-cross-rp3-cylinder: homogeneous = false
+example : ¬(TopologyByExample.HomogeneousSpace ((TopologyByExample.EuclSphere 2 × TopologyByExample.RealProjectiveThreeSpace) × unitInterval)) :=
+    TopologyByExample.SphereManifolds.RealProjectiveThreeSpace.cylinder
+-- sphere-cross-three-sphere-cylinder
+noncomputable example : TopologicalSpace ((TopologyByExample.EuclSphere 2 × TopologyByExample.ThreeSphere) × unitInterval) := inferInstance
+-- sphere-cross-three-sphere-cylinder: homogeneous = false
+example : ¬(TopologyByExample.HomogeneousSpace ((TopologyByExample.EuclSphere 2 × TopologyByExample.ThreeSphere) × unitInterval)) :=
+    TopologyByExample.SphereManifolds.ThreeSphere.cylinder
 -- swingle-arens-local
 noncomputable example : TopologicalSpace TopologyByExample.SwingleArensLocal := inferInstance
 -- swingle-arens-local: biconnected = true
@@ -2502,6 +2782,47 @@ example : T2Space TopologyByExample.TightNovak.Space :=
 -- tight-novak: totally-separated = true
 example : TotallySeparatedSpace TopologyByExample.TightNovak.Space :=
     TopologyByExample.TightNovak.totallySeparatedSpace
+-- torus-oscillating-wedge
+noncomputable example : TopologicalSpace TopologyByExample.Wild.WTorus := inferInstance
+-- torus-oscillating-wedge: aspherical = true
+example : TopologyByExample.AsphericalSpace TopologyByExample.Wild.WTorus :=
+    TopologyByExample.Wild.WTorus.asph
+-- torus-oscillating-wedge: compact = true
+example : CompactSpace TopologyByExample.Wild.WTorus :=
+    TopologyByExample.Wild.WTorus.compact
+-- torus-oscillating-wedge: connected = true
+example : PreconnectedSpace TopologyByExample.Wild.WTorus :=
+    TopologyByExample.Wild.WTorus.connected
+-- torus-oscillating-wedge: cw-complex = true
+example : TopologyByExample.CWComplexSpace TopologyByExample.Wild.WTorus :=
+    TopologyByExample.Wild.WTorus.cw
+-- torus-oscillating-wedge: euler-characteristic-zero = true
+example : TopologyByExample.EulerCharacteristicZeroSpace TopologyByExample.Wild.WTorus :=
+    TopologyByExample.Wild.WTorus.euler
+-- torus-oscillating-wedge: finite-fundamental-group = false
+example : ¬(TopologyByExample.FiniteFundamentalGroupSpace TopologyByExample.Wild.WTorus) :=
+    TopologyByExample.Wild.WTorus.finite
+-- torus-oscillating-wedge: finitely-many-orbits = false
+example : ¬(TopologyByExample.FinitelyManyOrbitsSpace TopologyByExample.Wild.WTorus) :=
+    TopologyByExample.Wild.WTorus.orbits
+-- torus-oscillating-wedge: fixed-point-property = false
+example : ¬(TopologyByExample.FixedPointProperty TopologyByExample.Wild.WTorus) :=
+    TopologyByExample.Wild.WTorus.fpp
+-- torus-oscillating-wedge: h-space = true
+example : TopologyByExample.AdmitsHSpaceStructure TopologyByExample.Wild.WTorus :=
+    TopologyByExample.Wild.WTorus.hspace
+-- torus-oscillating-wedge: homeomorphism-fixed-point-property = true
+example : TopologyByExample.HomeomorphismFixedPointProperty TopologyByExample.Wild.WTorus :=
+    TopologyByExample.Wild.WTorus.hfpp
+-- torus-oscillating-wedge: torsion-free-fundamental-group = true
+example : TopologyByExample.TorsionFreeFundamentalGroupSpace TopologyByExample.Wild.WTorus :=
+    TopologyByExample.Wild.WTorus.torsion
+-- torus-oscillating-wedge: torsion-free-homology = true
+example : TopologyByExample.TorsionFreeHomologySpace TopologyByExample.Wild.WTorus :=
+    TopologyByExample.Wild.WTorus.hom
+-- Condition nonempty of torus-oscillating-wedge
+example : Nonempty TopologyByExample.Wild.WTorus :=
+    inferInstance
 -- ultrafilter-rudin-dowker
 noncomputable example : TopologicalSpace TopologyByExample.UltrafilterRudinDowker := inferInstance
 -- ultrafilter-rudin-dowker: anticompact = true

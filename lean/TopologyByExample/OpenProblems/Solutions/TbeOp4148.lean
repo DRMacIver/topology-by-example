@@ -5,7 +5,9 @@ Authors: Lucas Wiman
 -/
 module
 
-public import TopologyByExample.OpenProblems.Solutions.CpOrdinal.Main
+public import TopologyByExample.OpenProblems.TkachukCpOpenProblems
+public import TopologyByExample.Theorems.CpOmegaOnePlusOne.SigmaMetacompact
+public import TopologyByExample.Theorems.CpOmegaOnePlusOne.NotLindelof
 
 /-!
 # TBE-OP-4148: hereditarily `σ`-metacompact `C_p(X)`, `X` compact, need not be hereditarily Lindelöf
@@ -41,6 +43,7 @@ theorem disproved : ¬ CompactCpHereditarilySigmaMetacompactImpliesHereditarilyL
   fun h ↦ by
     have := h (OnePoint OmegaOne) inferInstance inferInstance inferInstance
       CpOrdinal.isSigmaMetacompact_cpSpace_subset
-    exact CpOrdinal.not_lindelofSpace_cpSpace inferInstance
+    exact CpOrdinal.not_lindelofSpace_cpSpace
+      (inferInstance : LindelofSpace (CpSpace (OnePoint OmegaOne)))
 
 end TopologyByExample.OpenProblems.Solutions.TbeOp4148

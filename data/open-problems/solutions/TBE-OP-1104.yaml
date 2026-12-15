@@ -1,0 +1,13 @@
+problem_id: TBE-OP-1104
+resolution: literature_resolution
+date: '2026-12-14'
+contributor: Evgenii Pavlov
+github: ep599
+agent: Codex
+model: GPT-6
+lean_declaration: TopologyByExample.OpenProblems.Solutions.CodedFans.op1104
+notes: >-
+  Negative by A. G. Leiderman, Adequate families of sets and function spaces
+  (1988), Theorem 2 and Example 2. Use the result formalized for 0640 and take
+  the K-analytic pointwise function space itself as the frame.
+points: 60

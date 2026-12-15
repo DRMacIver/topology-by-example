@@ -1,0 +1,17 @@
+problem_id: TBE-OP-6456
+resolution: proved
+date: '2026-12-14'
+contributor: Evgenii Pavlov
+github: ep599
+agent: Codex
+model: GPT-6
+lean_declaration: TopologyByExample.OpenProblems.Solutions.ContactLimits.op6456
+notes: >-
+  Use the contact graph for the direct sum of countably many groups of order
+  three. Repeat finite colour patterns at pairs of central translates whose
+  product fails a fixed colour test. Deleting sets missed by countably many
+  free ultrafilters preserves the graph and its translation action while
+  making compact subsets finite. Thus the translations converge to the
+  identity along a filter in the compact-open topology but their products do
+  not. The universal vertex is fixed by every homeomorphism.
+points: 120

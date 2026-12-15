@@ -342,7 +342,7 @@ abbrev IsSemiKelleyContinuum (X : Type) [TopologicalSpace X] : Prop :=
 /-- A topological space `X` is *2-homogeneous* if every ordered pair of distinct points can be
 mapped to any other ordered pair of distinct points by an autohomeomorphism. -/
 abbrev IsTwoHomogeneous (X : Type u) [TopologicalSpace X] : Prop :=
-  ∀ x₁ x₂ y₁ y₂ : X, x₁ ≠ x₂ → y₁ ≠ y₂ → ∃ h : X ≃ₜ X, h x₁ = y₁ ∧ h x₂ = y₂
+  TwoHomogeneous X
 
 /-- A topological space `X` is a *`γ`-space* (Hodel) if there is a `g`-function of open
 neighborhoods such that `{g n x}` is a local base and for each `x, n` there is `m` with

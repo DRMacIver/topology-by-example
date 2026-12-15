@@ -1,6 +1,7 @@
 ---
 name: Multiplying by a contractible space preserves and reflects acyclicity
 kind: transfer
+lean_universe: shared
 operator: product
 clauses:
   - [~arg2.contractible, ~arg1.acyclic, result.acyclic]

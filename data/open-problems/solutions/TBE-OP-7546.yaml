@@ -1,0 +1,15 @@
+problem_id: TBE-OP-7546
+resolution: proved
+date: '2026-12-14'
+contributor: Evgenii Pavlov
+github: ep599
+agent: Codex
+model: GPT-6
+lean_declaration: TopologyByExample.OpenProblems.Solutions.CdhCofinite.op7546
+notes: >-
+  Use the cofinite topology on the reals. Every subspace is separable.
+  Countable dense sets are countably infinite, so a bijection between them
+  extends to a permutation, hence a homeomorphism. Every subset is compact,
+  but the complement of a singleton is not closed.The KC property of the
+  square would imply that of the space.
+points: 30

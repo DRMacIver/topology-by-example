@@ -38,6 +38,10 @@ public import TopologyByExample.Operators.WedgeBlowUpCovering
 public import TopologyByExample.Spaces.BiconnectedBridgeParacompactProfiles
 public import TopologyByExample.Spaces.BingPart01
 public import TopologyByExample.Spaces.CWManifoldLandmarks
+public import TopologyByExample.Spaces.CWThetaProductsCircle
+public import TopologyByExample.Spaces.CWWild
+public import TopologyByExample.Spaces.CWWildCylinder
+public import TopologyByExample.Spaces.CWWildOrbits
 public import TopologyByExample.Spaces.CompactHausdorffBatch4Independence
 public import TopologyByExample.Spaces.CompactHausdorffBatch6ZfcEdF
 public import TopologyByExample.Spaces.CompactHausdorffBatch7Track1
@@ -60,12 +64,17 @@ public import TopologyByExample.Theorems.BinaryHomology
 public import TopologyByExample.Theorems.BinaryHomotopy
 public import TopologyByExample.Theorems.BoundedClosedHausdorff
 public import TopologyByExample.Theorems.ButterflyNonextension
+public import TopologyByExample.Theorems.CWAbelian
+public import TopologyByExample.Theorems.CWAspherical
 public import TopologyByExample.Theorems.CWCompact1D
 public import TopologyByExample.Theorems.CWCompactTheorems
 public import TopologyByExample.Theorems.CWComplexExclusions
 public import TopologyByExample.Theorems.CWComplexOperators
 public import TopologyByExample.Theorems.CWComplexProperties
+public import TopologyByExample.Theorems.CWCoverEulerHSpace
+public import TopologyByExample.Theorems.CWHopf
 public import TopologyByExample.Theorems.CWNormal
+public import TopologyByExample.Theorems.CWTorus
 public import TopologyByExample.Theorems.CantorAvoidance
 public import TopologyByExample.Theorems.CantorBendixsonRank
 public import TopologyByExample.Theorems.CardinalArithmeticCases
@@ -243,6 +252,7 @@ public import TopologyByExample.Theorems.OrderRefinement
 public import TopologyByExample.Theorems.OrderTopology
 public import TopologyByExample.Theorems.OrderTopologyIllustrations
 public import TopologyByExample.Theorems.PSpaces
+public import TopologyByExample.Theorems.PSpacesCompactness
 public import TopologyByExample.Theorems.PSpacesPermanence
 public import TopologyByExample.Theorems.Paracompactness
 public import TopologyByExample.Theorems.ParovicenkoCH
@@ -301,6 +311,8 @@ public import TopologyByExample.Theorems.SeparableCompression
 public import TopologyByExample.Theorems.Separation
 public import TopologyByExample.Theorems.SeparationMore
 public import TopologyByExample.Theorems.SequentialInverseLimit
+public import TopologyByExample.Theorems.SequentiallyDiscreteAnticompact
+public import TopologyByExample.Theorems.SequentiallyDiscretePSpace
 public import TopologyByExample.Theorems.SigmaBasisProduct
 public import TopologyByExample.Theorems.SigmaDiscreteBase
 public import TopologyByExample.Theorems.SigmaLocallyFiniteBase
@@ -1171,6 +1183,10 @@ example (X : Type u) [TopologicalSpace X] [ContractibleSpace X] :
 -- coordinate-lines-closed-cover-rectangle: Rectangles in countable closed covers
 noncomputable example := @TopologyByExample.exists_rectangle_subset_closed_cover
 assert_standard_axioms TopologyByExample.exists_rectangle_subset_closed_cover
+-- core-compact-t1-p-space-implies-discrete: Core-compact T₁ P-spaces are discrete
+example (X : Type u) [TopologicalSpace X] [TopologyByExample.PSpace X] [T1Space X] [TopologyByExample.CoreCompactSpace X] :
+    DiscreteTopology X :=
+    TopologyByExample.PSpace.discreteTopology_of_coreCompactSpace
 -- corson-compact-implies-compact: Corson compact spaces are compact
 example (X : Type u) [TopologicalSpace X] [TopologyByExample.CorsonCompactSpace X] :
     CompactSpace X :=
@@ -1471,6 +1487,10 @@ example (X : Type u) [TopologicalSpace X] [TopologyByExample.CountablyParacompac
 example (X : Type u) [TopologicalSpace X] [TopologyByExample.PunctiformSpace X] [T2Space X] [SecondCountableTopology X] [TopologyByExample.CountableHomeomorphismGroup X] (h5 : ¬(TopologyByExample.HasIsolatedPoint X)) :
     TopologyByExample.NowhereLocallyCompactSpace X :=
     TopologyByExample.HomeoGroups.punctiform_countableHomeo_nowhere h5
+-- cw-abelian-aspherical-not-subsingleton-implies-h-space: H-space structure on compact connected aspherical CW-complexes with abelian fundamental group and at least two points
+example (X : Type u) [TopologicalSpace X] [TopologyByExample.CWComplexSpace X] [CompactSpace X] [PreconnectedSpace X] [TopologyByExample.AsphericalSpace X] [TopologyByExample.AbelianFundamentalGroupSpace X] (h6 : ¬(Subsingleton X)) :
+    TopologyByExample.AdmitsHSpaceStructure X :=
+    TopologyByExample.CWComplexes.cw_abelian_aspherical_hSpace h6
 -- cw-compact-connected-dim1-contractible-implies-fpp: Contractible compact connected one-dimensional CW-complexes have the fixed-point property
 example (X : Type u) [TopologicalSpace X] [TopologyByExample.CWComplexSpace X] [PreconnectedSpace X] [CompactSpace X] [TopologyByExample.DimAtMostOneSpace X] [ContractibleSpace X] :
     TopologyByExample.FixedPointProperty X :=
@@ -1483,6 +1503,10 @@ example (X : Type u) [TopologicalSpace X] [TopologyByExample.CWComplexSpace X] [
 example (X : Type u) [TopologicalSpace X] [TopologyByExample.CWComplexSpace X] [PreconnectedSpace X] [CompactSpace X] [TopologyByExample.DimAtMostOneSpace X] [TopologyByExample.HomogeneousSpace X] (h6 : ¬(Subsingleton X)) :
     TopologyByExample.AdmitsTopologicalGroupStructure X :=
     TopologyByExample.CWComplexes.cw_compact_connected_dimAtMostOne_homogeneous_not_subsingleton_admitsGroup h6
+-- cw-compact-connected-h-space-not-contractible-implies-euler-zero: Noncontractible compact connected CW H-spaces have Euler characteristic zero
+example (X : Type u) [TopologicalSpace X] [TopologyByExample.CWComplexSpace X] [CompactSpace X] [PreconnectedSpace X] [TopologyByExample.AdmitsHSpaceStructure X] (h5 : ¬(ContractibleSpace X)) :
+    TopologyByExample.EulerCharacteristicZeroSpace X :=
+    TopologyByExample.CWComplexes.cw_compact_connected_hSpace_not_contractible_eulerZero h5
 -- cw-compact-contractible-implies-h-space: Compact contractible CW-complexes admit an H-space structure
 example (X : Type u) [TopologicalSpace X] [TopologyByExample.CWComplexSpace X] [CompactSpace X] [ContractibleSpace X] :
     TopologyByExample.AdmitsHSpaceStructure X :=
@@ -1491,6 +1515,10 @@ example (X : Type u) [TopologicalSpace X] [TopologyByExample.CWComplexSpace X] [
 example (X : Type u) [TopologicalSpace X] [TopologyByExample.CWComplexSpace X] [CompactSpace X] :
     TopologyByExample.FinitelyGeneratedHomologySpace X :=
     TopologyByExample.CWComplexes.cw_compact_finitelyGeneratedHomology
+-- cw-compact-rationally-acyclic-h-space-implies-simply-connected: Rationally acyclic compact CW H-spaces are simply connected
+example (X : Type u) [TopologicalSpace X] [TopologyByExample.CWComplexSpace X] [CompactSpace X] [TopologyByExample.RationallyAcyclicSpace X] [TopologyByExample.AdmitsHSpaceStructure X] :
+    SimplyConnectedSpace X :=
+    TopologyByExample.CWComplexes.cw_rationallyAcyclic_hSpace_simplyConnected
 -- cw-complex-connected-implies-path-connected: Connected CW-complexes are path connected
 example (X : Type u) [TopologicalSpace X] [TopologyByExample.CWComplexSpace X] [PreconnectedSpace X] :
     TopologyByExample.PathPreconnectedSpace X :=
@@ -1523,6 +1551,10 @@ example (X : Type u) [TopologicalSpace X] [TopologyByExample.CWComplexSpace X] [
 example (X : Type u) [TopologicalSpace X] [TopologyByExample.CWComplexSpace X] [PreconnectedSpace X] [LocallyCompactSpace X] :
     TopologicalSpace.IsCompletelyMetrizableSpace X :=
     (TopologyByExample.CWComplexes.cw_connected_locallyCompact_polish (X := X)).1
+-- cw-simply-connected-aspherical-implies-contractible: Simply connected aspherical CW-complexes are contractible
+example (X : Type u) [TopologicalSpace X] [TopologyByExample.CWComplexSpace X] [SimplyConnectedSpace X] [TopologyByExample.AsphericalSpace X] :
+    ContractibleSpace X :=
+    TopologyByExample.CWComplexes.cw_simplyConnected_aspherical_contractible
 -- d-space-open-orbits-implies-t1: $d$-spaces with open homeomorphism orbits are T₁
 example (X : Type u) [TopologicalSpace X] [TopologyByExample.DSpace X] [TopologyByExample.OpenOrbitsSpace X] :
     T1Space X :=
@@ -2986,6 +3018,10 @@ example (X Y : Type u) [TopologicalSpace X] [TopologicalSpace Y] [Nonempty Y] :
 -- pseudo-intersection-number-continuum-compact-t2-card-at-most-c-implies-sequentially-compact: Under $\mathfrak{p} = \mathfrak{c}$, compact Hausdorff spaces of cardinality at most continuum are sequentially compact
 noncomputable example := @TopologyByExample.CompactHausdorff.pseudoIntersectionNumber_eq_continuum_compact_t2_cardAtMostContinuum_seqCompact
 assert_standard_axioms TopologyByExample.CompactHausdorff.pseudoIntersectionNumber_eq_continuum_compact_t2_cardAtMostContinuum_seqCompact
+-- rationally-acyclic-fg-homology-abelian-pi1-implies-finite-pi1: Finiteness of the abelian fundamental group of a rationally acyclic space
+example (X : Type u) [TopologicalSpace X] [TopologyByExample.RationallyAcyclicSpace X] [TopologyByExample.FinitelyGeneratedHomologySpace X] [TopologyByExample.AbelianFundamentalGroupSpace X] :
+    TopologyByExample.FiniteFundamentalGroupSpace X :=
+    TopologyByExample.CWComplexes.rationallyAcyclic_fgHomology_abelian_finiteFundamentalGroup
 -- realcompactification-evaluation-criterion: Identifying a realcompactification by real functions
 noncomputable example := @TopologyByExample.HewittRealcompactification.homeomorph
 assert_standard_axioms TopologyByExample.HewittRealcompactification.homeomorph
@@ -3118,6 +3154,18 @@ assert_standard_axioms TopologyByExample.SequentialInverseLimit.isTopologicalBas
 example (X : Type u) [TopologicalSpace X] [SequentialSpace X] [TopologyByExample.UniqueSequentialLimitsSpace X] :
     TopologyByExample.ClosedRetracts X :=
     TopologyByExample.sequential_us_closedRetracts
+-- sequentially-discrete-gdelta-space-implies-anticompact: Sequentially discrete spaces whose closed sets are G-delta are anticompact
+example (X : Type u) [TopologicalSpace X] [TopologyByExample.SequentiallyDiscreteSpace X] [TopologyByExample.GDeltaSpace X] :
+    TopologyByExample.AnticompactSpace X :=
+    TopologyByExample.SequentiallyDiscreteSpace.anticompactSpace_of_gdeltaSpace
+-- sequentially-discrete-linearly-orderable-implies-p-space: Sequentially discrete linearly orderable spaces are P-spaces
+example (X : Type u) [TopologicalSpace X] [TopologyByExample.SequentiallyDiscreteSpace X] (h2 : ∃ o : LinearOrder X, @OrderTopology X _ o.toPreorder) :
+    TopologyByExample.PSpace X :=
+    by obtain ⟨o, h⟩ := h2; have : OrderTopology X := h; exact TopologyByExample.SequentiallyDiscreteSpace.pSpace_of_orderTopology
+-- sequentially-discrete-submetrizable-implies-anticompact: Submetrizable sequentially discrete spaces are anticompact
+example (X : Type u) [TopologicalSpace X] [TopologyByExample.SequentiallyDiscreteSpace X] [TopologyByExample.SubmetrizableSpace X] :
+    TopologyByExample.AnticompactSpace X :=
+    TopologyByExample.SequentiallyDiscreteSpace.anticompactSpace_of_submetrizableSpace
 -- shrinking-implies-normal: Shrinking spaces are normal
 example (X : Type u) [TopologicalSpace X] [TopologyByExample.ShrinkingSpace X] :
     NormalSpace X :=

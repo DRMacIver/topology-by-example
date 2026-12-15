@@ -1,0 +1,14 @@
+problem_id: TBE-OP-9643
+resolution: proved
+date: '2026-12-14'
+contributor: Evgenii Pavlov
+github: ep599
+agent: Codex
+model: GPT-6
+lean_declaration: TopologyByExample.OpenProblems.Solutions.ColumnExamples.op9643
+notes: >-
+  Refine the rigid dendrite by opening disjoint columns and the complements of
+  small sets. At a point of the reserved dense set, delete one point in a
+  different column for each of at most continuum many proposed basic
+  neighbourhoods. The resulting open set contains none of them.
+points: 10

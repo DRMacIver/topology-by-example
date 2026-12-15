@@ -59,7 +59,7 @@ def build_parser() -> argparse.ArgumentParser:
         "--solutions",
         type=Path,
         default=DEFAULT_SOLUTIONS_PATH,
-        help="Path to solutions directory (data/open-problems/solutions) or legacy solutions.yaml",
+        help="Path to the solutions directory (data/open-problems/solutions)",
     )
     p.add_argument("--id", dest="problem_id", help="Inspect a specific problem ID (e.g. TBE-OP-0001)")
     p.add_argument("--difficulty", action="append", help="D1 to D5 or unknown (comma-separated or repeatable)")

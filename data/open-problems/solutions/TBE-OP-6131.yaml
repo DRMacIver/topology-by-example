@@ -1,0 +1,18 @@
+problem_id: TBE-OP-6131
+resolution: proved
+date: '2026-12-14'
+contributor: Evgenii Pavlov
+github: ep599
+agent: Codex
+model: GPT-6
+lean_declaration: TopologyByExample.OpenProblems.Solutions.TaggedProfiles.op6131
+notes: >-
+  Use a sequence of admissible heights over each point of the unit interval,
+  repeating every selected height infinitely often. Pull back neighbourhoods
+  from the Hofmann–Lawson space and delete earlier tags in the current fiber.
+  Finite deletions preserve core compactness. Repeating the smaller of two
+  witness heights gives coherence. A compact neighbourhood basis would project
+  after saturation to one on the Hofmann–Lawson space. Take the sum with the
+  almost disjoint Noetherian space to prevent first countability. Adjoin a
+  dense open point for the Baire property.
+points: 60

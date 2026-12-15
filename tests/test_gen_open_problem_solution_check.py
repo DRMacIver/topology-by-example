@@ -34,6 +34,18 @@ noncomputable def t5 : Nat := 0
     assert gen._declared_names(text) == ["A.B.t1", "A.B.t2", "A.B.C.t3", "Top.t4", "t5"]
 
 
+def test_declared_names_handle_a_namespace_wrapped_onto_the_next_line():
+    text = """
+public section
+namespace
+  Very.Long.Name
+theorem t : True := trivial
+end Very.Long.Name
+end
+"""
+    assert gen._declared_names(text) == ["Very.Long.Name.t"]
+
+
 def _record(resolution: str, forcing: str = "", **kw) -> object:
     return gen.Record("TBE-OP-0001", resolution, "Sol.thm", forcing, "Cat.P", "Cat", **kw)
 
