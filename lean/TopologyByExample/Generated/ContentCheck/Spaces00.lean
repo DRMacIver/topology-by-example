@@ -106,6 +106,7 @@ public import TopologyByExample.Spaces.LongCircle
 public import TopologyByExample.Spaces.ManyChainsTop
 public import TopologyByExample.Spaces.ManyChainsTop.Basic
 public import TopologyByExample.Spaces.MarkedBalogh
+public import TopologyByExample.Spaces.MarkedKernel
 public import TopologyByExample.Spaces.MillerDiamondCompactAttachment
 public import TopologyByExample.Spaces.MisraPart03
 public import TopologyByExample.Spaces.MisraPart04
@@ -2065,6 +2066,9 @@ example : TopologyByExample.MetaLindelofSpace TopologyByExample.MarkedBalogh.Spa
 -- marked-balogh: t1 = true
 example : T1Space TopologyByExample.MarkedBalogh.Space :=
     inferInstance
+-- marked-balogh: van-douwen-d-space = true
+example : TopologyByExample.VanDouwenDSpace (TopologyByExample.MarkedBalogh.Space) :=
+    TopologyByExample.MarkedBalogh.vanDouwen
 -- marked-balogh: zero-dimensional = true
 example : ZeroDimensionalSpace TopologyByExample.MarkedBalogh.Space :=
     inferInstance

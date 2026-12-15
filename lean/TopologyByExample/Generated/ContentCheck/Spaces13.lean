@@ -91,6 +91,7 @@ public import TopologyByExample.Spaces.LambdaRemainder
 public import TopologyByExample.Spaces.LambdaRemainderDensity
 public import TopologyByExample.Spaces.LambdaRemainderDiagonal
 public import TopologyByExample.Spaces.ListWedge
+public import TopologyByExample.Spaces.MarkedSupports
 public import TopologyByExample.Spaces.MillerAttachmentSpaces
 public import TopologyByExample.Spaces.MillerNyikosBlowUpSpaces
 public import TopologyByExample.Spaces.MysiorPlane
@@ -2197,6 +2198,20 @@ example : Nonempty TopologyByExample.AntipodalSequences.Punctured :=
 -- Condition nontrivial of punctured-real-power
 example : Nontrivial TopologyByExample.AntipodalSequences.Punctured :=
     TopologyByExample.AntipodalSequences.punctured_nontrivial
+-- punctured-sigma-product-real-lines
+noncomputable example : TopologicalSpace TopologyByExample.MarkedSupports.Space := inferInstance
+-- punctured-sigma-product-real-lines: countably-metacompact = false
+example : ¬(TopologyByExample.CountablyMetacompactSpace TopologyByExample.MarkedSupports.Space) :=
+    TopologyByExample.MarkedSupports.fails
+-- punctured-sigma-product-real-lines: embeds-in-w-group = true
+example : TopologyByExample.EmbedsInWGroup TopologyByExample.MarkedSupports.Space :=
+    TopologyByExample.MarkedSupports.embed
+-- Condition nonempty of punctured-sigma-product-real-lines
+example : Nonempty TopologyByExample.MarkedSupports.Space :=
+    inferInstance
+-- Condition nontrivial of punctured-sigma-product-real-lines
+example : Nontrivial TopologyByExample.MarkedSupports.Space :=
+    inferInstance
 -- real-indexed-sequential-fan
 noncomputable example : TopologicalSpace TopologyByExample.ContinuumSequentialFan := inferInstance
 -- real-indexed-sequential-fan: cardinality-c = true

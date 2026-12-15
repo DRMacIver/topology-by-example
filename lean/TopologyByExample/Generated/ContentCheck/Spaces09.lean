@@ -40,6 +40,7 @@ public import TopologyByExample.Spaces.CWKleinProducts
 public import TopologyByExample.Spaces.CWSphereManifolds
 public import TopologyByExample.Spaces.CWThetaProductsCircle
 public import TopologyByExample.Spaces.CWThetaProductsTubes
+public import TopologyByExample.Spaces.CWWedgeLandmarks
 public import TopologyByExample.Spaces.CWWild
 public import TopologyByExample.Spaces.CWWildCylinder
 public import TopologyByExample.Spaces.CWWildOrbits
@@ -104,6 +105,7 @@ public import TopologyByExample.Spaces.FranklinRajagopalanPowerNormal
 public import TopologyByExample.Spaces.FranklinRajagopalanSums
 public import TopologyByExample.Spaces.Gao
 public import TopologyByExample.Spaces.HomeomorphismGroupSpaces
+public import TopologyByExample.Spaces.IntervalFan
 public import TopologyByExample.Spaces.IrregularLatticeBernsteinSpace
 public import TopologyByExample.Spaces.KModifiedMiller
 public import TopologyByExample.Spaces.KnasterTychonoffPlankBouquet
@@ -112,6 +114,7 @@ public import TopologyByExample.Spaces.LiphamLocallyConnectedWitnesses
 public import TopologyByExample.Spaces.ListWedge
 public import TopologyByExample.Spaces.LongCircle
 public import TopologyByExample.Spaces.LongRay
+public import TopologyByExample.Spaces.MarkedBalogh
 public import TopologyByExample.Spaces.MillerAttachmentSpaces
 public import TopologyByExample.Spaces.MillerPowerBlowUps
 public import TopologyByExample.Spaces.MisraPart03
@@ -1781,6 +1784,14 @@ example (required_pos_ch : Cardinal.continuum.{0} = Cardinal.aleph 1) : Nonempty
 -- Condition nontrivial of luzin-comb-compact
 example (required_pos_ch : Cardinal.continuum.{0} = Cardinal.aleph 1) : Nontrivial (TopologyByExample.LuzinCombCompact.Space required_pos_ch) :=
     TopologyByExample.LuzinCombCompact.nontrivial
+-- marked-balogh-fan-plus-figure-eight
+noncomputable example : TopologicalSpace (TopologyByExample.IntervalFan (TopologyByExample.MarkedBalogh.Space) ⊕ TopologyByExample.FigureEight) := inferInstance
+-- marked-balogh-fan-plus-figure-eight: euler-characteristic-zero = true
+example : TopologyByExample.EulerCharacteristicZeroSpace (TopologyByExample.IntervalFan (TopologyByExample.MarkedBalogh.Space) ⊕ TopologyByExample.FigureEight) :=
+    TopologyByExample.IntervalFan.marked_sum
+-- Condition nonempty of marked-balogh-fan-plus-figure-eight
+example : Nonempty (TopologyByExample.IntervalFan (TopologyByExample.MarkedBalogh.Space) ⊕ TopologyByExample.FigureEight) :=
+    inferInstance
 -- measure-algebra-stone-space
 noncomputable example : TopologicalSpace TopologyByExample.MeasureAlgebraStoneSpace.Space := inferInstance
 -- measure-algebra-stone-space: compact = true

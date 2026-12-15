@@ -59,6 +59,7 @@ public import TopologyByExample.Spaces.FiniteSupportPaths
 public import TopologyByExample.Spaces.FixedPointPseudocircle
 public import TopologyByExample.Spaces.GenericLuzinSelection
 public import TopologyByExample.Spaces.HewittBands
+public import TopologyByExample.Spaces.IntervalFan
 public import TopologyByExample.Spaces.KannanBranches
 public import TopologyByExample.Spaces.LargeBlockTrees
 public import TopologyByExample.Spaces.OpenSpectrum
@@ -2395,6 +2396,12 @@ assert_standard_axioms TopologyByExample.exists_infinite_maximalAlmostDisjointFa
 example (X : Type u) [TopologicalSpace X] [TopologyByExample.TorontoSpace X] (h2 : ¬(Finite X)) (h3 : Finite (TopologicalSpace.Opens X)) :
     IndiscreteTopology X :=
     by have : Infinite X := not_finite_iff_infinite.mp h2; exact TopologyByExample.TorontoSpace.indiscrete_of_finiteOpens h3
+-- interval-fan-local-edge: Local behaviour of maps to an interval fan
+noncomputable example := @TopologyByExample.IntervalFan.local_edge
+assert_standard_axioms TopologyByExample.IntervalFan.local_edge
+-- interval-fan-nullhomotopic: Contracting maps into an interval fan
+noncomputable example := @TopologyByExample.IntervalFan.nullhomotopic
+assert_standard_axioms TopologyByExample.IntervalFan.nullhomotopic
 -- jones-lemma-completely-normal-separable: In a separable completely normal space every discrete subspace has at most continuum many subsets
 noncomputable example := @TopologyByExample.two_pow_mk_le_continuum_of_completelyNormalSpace
 assert_standard_axioms TopologyByExample.two_pow_mk_le_continuum_of_completelyNormalSpace

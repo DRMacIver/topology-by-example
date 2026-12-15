@@ -111,6 +111,7 @@ public import TopologyByExample.Spaces.RigidContinuumCube
 public import TopologyByExample.Spaces.ScatteredDoubleSolomon
 public import TopologyByExample.Spaces.SeqCompactCorkscrewHomeomorphisms
 public import TopologyByExample.Spaces.SplitIntervalPseudoArc
+public import TopologyByExample.Spaces.StationaryLimits
 public import TopologyByExample.Spaces.T1NonLocallyConnectedBiconnected
 public import TopologyByExample.Spaces.Tangora
 public import TopologyByExample.Spaces.TangoraConnected
@@ -2354,6 +2355,44 @@ example : T1Space TopologyByExample.OpenProblemFrontierSpaces.SeqCompactTychonof
 -- Condition nonempty of seq-compact-tychonoff-corkscrew
 example : Nonempty TopologyByExample.OpenProblemFrontierSpaces.SeqCompactTychonoffCorkscrew :=
     by nonempty_of_literal (TopologyByExample.OpenProblemFrontierSpaces.seqCompactTychonoffCorkscrew_not_completelyRegular)
+-- stationary-limits
+noncomputable example : TopologicalSpace TopologyByExample.StationaryLimits.Space := inferInstance
+-- stationary-limits: closed-retracts = true
+example : TopologyByExample.ClosedRetracts TopologyByExample.StationaryLimits.Space :=
+    TopologyByExample.StationaryLimits.closed_retracts
+-- stationary-limits: compact = true
+example : CompactSpace TopologyByExample.StationaryLimits.Space :=
+    TopologyByExample.StationaryLimits.compact
+-- stationary-limits: k3-space = true
+example : TopologyByExample.CompactTests.KThree TopologyByExample.StationaryLimits.Space :=
+    TopologyByExample.StationaryLimits.three
+-- stationary-limits: t1 = true
+example : T1Space TopologyByExample.StationaryLimits.Space :=
+    inferInstance
+-- stationary-limits: well-filtered = false
+example : ¬(TopologyByExample.WellFilteredSpace TopologyByExample.StationaryLimits.Space) :=
+    TopologyByExample.StationaryLimits.fails
+-- Result stationary-limits/labels: Stationary fibres on $\omega_1$
+noncomputable example := @TopologyByExample.StationaryLimits.exists_labels
+assert_standard_axioms TopologyByExample.StationaryLimits.exists_labels
+-- Result stationary-limits/ladders: Ladders with prescribed second limit
+noncomputable example := @TopologyByExample.StationaryLimits.ladder
+assert_standard_axioms TopologyByExample.StationaryLimits.ladder
+-- Result stationary-limits/closed-countable: Proper closed sets are countable
+noncomputable example := @TopologyByExample.StationaryLimits.closed_countable
+assert_standard_axioms TopologyByExample.StationaryLimits.closed_countable
+-- Result stationary-limits/compact-tails: Compact final segments
+noncomputable example := @TopologyByExample.StationaryLimits.compact_tail
+assert_standard_axioms TopologyByExample.StationaryLimits.compact_tail
+-- Result stationary-limits/retractions: Retractions are constant or the identity
+noncomputable example := @TopologyByExample.StationaryLimits.retractions
+assert_standard_axioms TopologyByExample.StationaryLimits.retractions
+-- Condition nonempty of stationary-limits
+example : Nonempty TopologyByExample.StationaryLimits.Space :=
+    inferInstance
+-- Condition nontrivial of stationary-limits
+example : Nontrivial TopologyByExample.StationaryLimits.Space :=
+    inferInstance
 -- t1-core-compact-non-locally-compact
 noncomputable example : TopologicalSpace TopologyByExample.OpenProblemLiteratureSpaces.T1CoreCompactNonLocallyCompact := inferInstance
 -- t1-core-compact-non-locally-compact: baire = false

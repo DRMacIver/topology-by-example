@@ -809,6 +809,21 @@ def _render_shard_file(
     return "\n".join(lines)
 
 
+def _operator_checks(c: Content) -> list[str]:
+    """Check that each construction has a topology, including noncomputable ones."""
+    lines = ["", "/-! ## Operators: each construction is a topological space -/", ""]
+    for oid, o in c.operators.items():
+        if o.lean is None:
+            lines.append(f"-- {oid}: no Lean construction")
+            continue
+        vars_ = list(ARG_VARS[: o.arity])
+        lines.append(f"-- {oid}")
+        lines.append(f"noncomputable example {' '.join(_space_binders(vars_))} :")
+        lines.append(f"    TopologicalSpace ({o.lean.format(**{f'arg{i}': v for i, v in enumerate(vars_, start=1)})}) :=")
+        lines.append("    inferInstance")
+    return lines
+
+
 def render_content_files(
     c: Content, mathlib_cw=None, lean_dir: Path = LEAN_DIR
 ) -> tuple[str, dict[str, str]]:
@@ -879,16 +894,7 @@ def render_content_files(
             core_lines.append(f"    ({_lit(c, pid, value, 'X')}) → ({cond.lean}) :=")
             core_lines.append(f"    {cond.implied_by_proof}")
 
-    core_lines += ["", "/-! ## Operators: each construction is a topological space -/", ""]
-    for oid, o in c.operators.items():
-        if o.lean is None:
-            core_lines.append(f"-- {oid}: no Lean construction")
-            continue
-        vars_ = list(ARG_VARS[: o.arity])
-        core_lines.append(f"-- {oid}")
-        core_lines.append(f"example {' '.join(_space_binders(vars_))} :")
-        core_lines.append(f"    TopologicalSpace ({o.lean.format(**{f'arg{i}': v for i, v in enumerate(vars_, start=1)})}) :=")
-        core_lines.append("    inferInstance")
+    core_lines += _operator_checks(c)
 
     shards: dict[str, str] = {}
     core_mod = f"{GENERATED_MODULE}.Core"
@@ -1140,16 +1146,7 @@ def render(c: Content, mathlib_cw=None, lean_dir: Path = LEAN_DIR) -> str:
             lines.append(f"    ({_lit(c, pid, value, 'X')}) → ({cond.lean}) :=")
             lines.append(f"    {cond.implied_by_proof}")
 
-    lines += ["", "/-! ## Operators: each construction is a topological space -/", ""]
-    for oid, o in c.operators.items():
-        if o.lean is None:
-            lines.append(f"-- {oid}: no Lean construction")
-            continue
-        vars_ = list(ARG_VARS[: o.arity])
-        lines.append(f"-- {oid}")
-        lines.append(f"example {' '.join(_space_binders(vars_))} :")
-        lines.append(f"    TopologicalSpace ({o.lean.format(**{f'arg{i}': v for i, v in enumerate(vars_, start=1)})}) :=")
-        lines.append("    inferInstance")
+    lines += _operator_checks(c)
 
     lines += ["", "/-! ## Spaces: each Lean type carries a topology -/", ""]
     for sid, sp in c.spaces.items():

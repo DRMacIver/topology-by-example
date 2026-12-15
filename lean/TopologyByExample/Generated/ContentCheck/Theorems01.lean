@@ -63,8 +63,10 @@ public import TopologyByExample.Spaces.FiniteSupportCocountable
 public import TopologyByExample.Spaces.FiniteSupportExtension
 public import TopologyByExample.Spaces.FiniteSupportPaths
 public import TopologyByExample.Spaces.FixedPointPseudocircle
+public import TopologyByExample.Spaces.IntervalFan
 public import TopologyByExample.Spaces.KannanRamp
 public import TopologyByExample.Spaces.LargeBlockTrees
+public import TopologyByExample.Spaces.MarkedKernel
 public import TopologyByExample.Spaces.MisraPart01
 public import TopologyByExample.Spaces.MisraPart03
 public import TopologyByExample.Spaces.MisraPart04
@@ -344,6 +346,7 @@ public import TopologyByExample.Theorems.LocalCountabilityObstructions
 public import TopologyByExample.Theorems.LocalHomotopy
 public import TopologyByExample.Theorems.LocalOrder
 public import TopologyByExample.Theorems.LocalOrderHomology
+public import TopologyByExample.Theorems.LocalOrderMonotone
 public import TopologyByExample.Theorems.LocalProperties
 public import TopologyByExample.Theorems.LocallyCompactRemainderMetacompact
 public import TopologyByExample.Theorems.LocallyConnectedOrder
@@ -2291,6 +2294,10 @@ assert_standard_axioms exists_seq_infinite_isOpen_pairwise_disjoint
 example (X : Type u) [TopologicalSpace X] (h1 : ¬(Finite X)) :
     4 ≤ Cardinal.mk X :=
     TopologyByExample.SmallCardinalities.four_of_not_finite h1
+-- interval-fan-fixed-point-property: Fixed points on interval fans over totally path disconnected spaces
+example (X : Type u) [TopologicalSpace X] :
+    ((TopologyByExample.TotallyPathDisconnectedSpace X) → (TopologyByExample.FixedPointProperty (TopologyByExample.IntervalFan X))) :=
+    fun h ↦ by let := h; exact TopologyByExample.IntervalFan.fixedPointProperty
 -- joining-arcs-in-hausdorff-spaces: Joining arcs in Hausdorff spaces
 noncomputable example := @TopologyByExample.ArcJoined.trans
 assert_standard_axioms TopologyByExample.ArcJoined.trans
@@ -2417,6 +2424,10 @@ example (X : Type u) [TopologicalSpace X] [LocallyConnectedSpace X] [TopologyByE
 example (X : Type u) [TopologicalSpace X] [LocallyConnectedSpace X] [TopologyByExample.HasCountableDispersionSet X] [T1Space X] [Nontrivial X] [TopologyByExample.BiconnectedSpace X] :
     TopologicalSpace.SeparableSpace X :=
     TopologyByExample.separableSpace_of_locallyConnected_hasCountableDispersionSet_t1_biconnected
+-- locally-connected-locally-orderable-t2-implies-monotonically-normal: Locally connected locally orderable Hausdorff spaces are monotonically normal
+example (X : Type u) [TopologicalSpace X] [T2Space X] [LocallyConnectedSpace X] [TopologyByExample.LocallyOrderableSpace X] :
+    TopologyByExample.MonotonicallyNormalSpace X :=
+    TopologyByExample.LocalOrderMonotone.monotone
 -- locally-connected-zero-dimensional-implies-locally-path-connected: Locally connected, zero-dimensional spaces are locally path connected
 example (X : Type u) [TopologicalSpace X] [LocallyConnectedSpace X] [ZeroDimensionalSpace X] :
     LocallyPathConnectedSpace X :=
@@ -3036,6 +3047,9 @@ assert_standard_axioms TopologyByExample.ArcLike.exists_approximating_plane_char
 -- plane-dense-closed-sequence-not-countably-metacompact: Dense closed sequences obstruct countable metacompactness in plane topologies
 noncomputable example := @TopologyByExample.not_countablyMetacompactSpace_of_plane_dense_closed_sets
 assert_standard_axioms TopologyByExample.not_countablyMetacompactSpace_of_plane_dense_closed_sets
+-- point-countable-assignment-implies-van-douwen-d-space: Point-countable neighbourhood assignments give D-spaces
+noncomputable example := @TopologyByExample.PointCountableAssignment.vanDouwen
+assert_standard_axioms TopologyByExample.PointCountableAssignment.vanDouwen
 -- point-star-finitely-generated-fundamental-group: Finitely generated fundamental groups on a star force trivial first homology on each branch
 example (X : Type u) [TopologicalSpace X] [Nonempty X] :
     ((TopologyByExample.PathPreconnectedSpace X) → (TopologyByExample.FinitelyGeneratedFundamentalGroupSpace (TopologyByExample.PointStar X)) → (TopologyByExample.TrivialFirstHomologySpace X)) :=

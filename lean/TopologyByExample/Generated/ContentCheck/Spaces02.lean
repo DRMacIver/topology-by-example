@@ -79,6 +79,7 @@ public import TopologyByExample.Spaces.HewittNeighbourhoods
 public import TopologyByExample.Spaces.HewittStarDoubledCircle
 public import TopologyByExample.Spaces.HewittTPDRudinBernstein
 public import TopologyByExample.Spaces.IndiscretePair
+public import TopologyByExample.Spaces.IntervalFan
 public import TopologyByExample.Spaces.JoinedLongRays
 public import TopologyByExample.Spaces.KModifiedHewittBernsteinTPD
 public import TopologyByExample.Spaces.KModifiedHewittCorkscrew
@@ -88,6 +89,7 @@ public import TopologyByExample.Spaces.KnasterOmegaOneDispersionSpaces
 public import TopologyByExample.Spaces.LiphamLocallyConnectedWitnesses
 public import TopologyByExample.Spaces.ListWedge
 public import TopologyByExample.Spaces.LongSpaceCardinalities
+public import TopologyByExample.Spaces.MarkedBalogh
 public import TopologyByExample.Spaces.MarkerSeparation
 public import TopologyByExample.Spaces.MillerAttachmentSpaces
 public import TopologyByExample.Spaces.MillerBiconnectedSet
@@ -2065,6 +2067,14 @@ example : Nonempty TopologyByExample.HewittTPDRudinBernstein.Space :=
     inferInstance
 -- Condition nontrivial of hewitt-tpd-rudin-bernstein
 example : Nontrivial TopologyByExample.HewittTPDRudinBernstein.Space :=
+    inferInstance
+-- interval-fan-marked-balogh
+noncomputable example : TopologicalSpace (TopologyByExample.IntervalFan (TopologyByExample.MarkedBalogh.Space)) := inferInstance
+-- Condition nonempty of interval-fan-marked-balogh
+example : Nonempty (TopologyByExample.IntervalFan (TopologyByExample.MarkedBalogh.Space)) :=
+    inferInstance
+-- Condition nontrivial of interval-fan-marked-balogh
+example : Nontrivial (TopologyByExample.IntervalFan (TopologyByExample.MarkedBalogh.Space)) :=
     inferInstance
 -- joined-long-rays
 noncomputable example : TopologicalSpace TopologyByExample.JoinedLongRays := inferInstance

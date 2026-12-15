@@ -61,6 +61,7 @@ public import TopologyByExample.Spaces.FiniteSupportCocountable
 public import TopologyByExample.Spaces.FiniteSupportExtension
 public import TopologyByExample.Spaces.FiniteSupportPaths
 public import TopologyByExample.Spaces.FixedPointPseudocircle
+public import TopologyByExample.Spaces.IntervalFan
 public import TopologyByExample.Spaces.OpenSpectrum
 public import TopologyByExample.Spaces.PointStar
 public import TopologyByExample.Spaces.TwoPoleExtension
@@ -3021,91 +3022,95 @@ example (X : Type u) [TopologicalSpace X] :
 /-! ## Operators: each construction is a topological space -/
 
 -- alexandroff-duplicate
-example (X : Type u) [TopologicalSpace X] :
+noncomputable example (X : Type u) [TopologicalSpace X] :
     TopologicalSpace (TopologyByExample.AlexandroffDuplicate X) :=
     inferInstance
 -- attached-lines
-example (X : Type u) [TopologicalSpace X] :
+noncomputable example (X : Type u) [TopologicalSpace X] :
     TopologicalSpace (TopologyByExample.AttachedLines X) :=
     inferInstance
 -- closed-extension
-example (X : Type u) [TopologicalSpace X] :
+noncomputable example (X : Type u) [TopologicalSpace X] :
     TopologicalSpace (TopologyByExample.ClosedExtension X) :=
     inferInstance
 -- cocountable-copies
-example (X : Type u) [TopologicalSpace X] :
+noncomputable example (X : Type u) [TopologicalSpace X] :
     TopologicalSpace (TopologyByExample.CocountableCopies X) :=
     inferInstance
 -- cofinite-point
-example (X : Type u) [TopologicalSpace X] :
+noncomputable example (X : Type u) [TopologicalSpace X] :
     TopologicalSpace (TopologyByExample.CofinitePoint X) :=
     inferInstance
 -- cofinite-refinement
-example (X : Type u) [TopologicalSpace X] :
+noncomputable example (X : Type u) [TopologicalSpace X] :
     TopologicalSpace (TopologyByExample.CofiniteRefinement X) :=
     inferInstance
 -- countable-power
-example (X : Type u) [TopologicalSpace X] :
+noncomputable example (X : Type u) [TopologicalSpace X] :
     TopologicalSpace (ℕ → X) :=
     inferInstance
 -- finite-support-extension
-example (X : Type u) [TopologicalSpace X] :
+noncomputable example (X : Type u) [TopologicalSpace X] :
     TopologicalSpace (TopologyByExample.FiniteSupportExtension X) :=
     inferInstance
 -- indiscrete-loop-blowup
-example (X : Type u) [TopologicalSpace X] :
+noncomputable example (X : Type u) [TopologicalSpace X] :
     TopologicalSpace (TopologyByExample.IndiscreteLoopBlowUp X) :=
     inferInstance
 -- indiscrete-tail-blowup
-example (X : Type u) [TopologicalSpace X] :
+noncomputable example (X : Type u) [TopologicalSpace X] :
     TopologicalSpace (TopologyByExample.IndiscreteTailBlowUp X) :=
     inferInstance
+-- interval-fan
+noncomputable example (X : Type u) [TopologicalSpace X] :
+    TopologicalSpace (TopologyByExample.IntervalFan X) :=
+    inferInstance
 -- one-point-compactification
-example (X : Type u) [TopologicalSpace X] :
+noncomputable example (X : Type u) [TopologicalSpace X] :
     TopologicalSpace (OnePoint X) :=
     inferInstance
 -- open-extension
-example (X : Type u) [TopologicalSpace X] :
+noncomputable example (X : Type u) [TopologicalSpace X] :
     TopologicalSpace (TopologyByExample.OpenExtension X) :=
     inferInstance
 -- pathless-cone
-example (X : Type u) [TopologicalSpace X] :
+noncomputable example (X : Type u) [TopologicalSpace X] :
     TopologicalSpace (TopologyByExample.PathlessCone X) :=
     inferInstance
 -- point-star
-example (X : Type u) [TopologicalSpace X] :
+noncomputable example (X : Type u) [TopologicalSpace X] :
     TopologicalSpace (TopologyByExample.PointStar X) :=
     inferInstance
 -- pointwise-function-space
-example (X Y : Type u) [TopologicalSpace X] [TopologicalSpace Y] :
+noncomputable example (X Y : Type u) [TopologicalSpace X] [TopologicalSpace Y] :
     TopologicalSpace (TopologyByExample.PointwiseFunctionSpace X Y) :=
     inferInstance
 -- prime-open-filters
-example (X : Type u) [TopologicalSpace X] :
+noncomputable example (X : Type u) [TopologicalSpace X] :
     TopologicalSpace (TopologyByExample.OpenSpectrum X) :=
     inferInstance
 -- product
-example (X Y : Type u) [TopologicalSpace X] [TopologicalSpace Y] :
+noncomputable example (X Y : Type u) [TopologicalSpace X] [TopologicalSpace Y] :
     TopologicalSpace (X × Y) :=
     inferInstance
 -- smyth-powerdomain
-example (X : Type u) [TopologicalSpace X] :
+noncomputable example (X : Type u) [TopologicalSpace X] :
     TopologicalSpace (TopologyByExample.SmythPowerdomain X) :=
     inferInstance
 -- sum
-example (X Y : Type u) [TopologicalSpace X] [TopologicalSpace Y] :
+noncomputable example (X Y : Type u) [TopologicalSpace X] [TopologicalSpace Y] :
     TopologicalSpace (X ⊕ Y) :=
     inferInstance
 -- two-pole-extension
-example (X : Type u) [TopologicalSpace X] :
+noncomputable example (X : Type u) [TopologicalSpace X] :
     TopologicalSpace (TopologyByExample.TwoPoleExtension X) :=
     inferInstance
 -- uniform-cone
-example (X : Type u) [TopologicalSpace X] :
+noncomputable example (X : Type u) [TopologicalSpace X] :
     TopologicalSpace (TopologyByExample.UniformCone X) :=
     inferInstance
 -- wedge
-example (X Y : Type u) [TopologicalSpace X] [TopologicalSpace Y] :
+noncomputable example (X Y : Type u) [TopologicalSpace X] [TopologicalSpace Y] :
     TopologicalSpace (TopologyByExample.ClosedPointWedge X Y) :=
     inferInstance
 

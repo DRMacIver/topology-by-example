@@ -65,6 +65,7 @@ public import TopologyByExample.Spaces.FixedPointPseudocircle
 public import TopologyByExample.Spaces.FourteenRealSubsets
 public import TopologyByExample.Spaces.GoodDowker
 public import TopologyByExample.Spaces.IncidenceChain
+public import TopologyByExample.Spaces.IntervalFan
 public import TopologyByExample.Spaces.LambdaCompactHulls
 public import TopologyByExample.Spaces.LambdaMetacompactness
 public import TopologyByExample.Spaces.LambdaPseudocompact
@@ -401,6 +402,7 @@ public import TopologyByExample.Theorems.ProductIndiscreteCollectionwise
 public import TopologyByExample.Theorems.ProductTransfersExtra
 public import TopologyByExample.Theorems.PropertyCombinations
 public import TopologyByExample.Theorems.ProximalCovers
+public import TopologyByExample.Theorems.ProximalDiagonal
 public import TopologyByExample.Theorems.PseudoProperties
 public import TopologyByExample.Theorems.PseudocompactCovers
 public import TopologyByExample.Theorems.PunctiformActions
@@ -2525,6 +2527,17 @@ assert_standard_axioms TopologyByExample.ScatteredSpace.of_injective
 -- intersecting-closures-no-cut-point: Intersecting closures prevent cut points in Hausdorff spaces
 noncomputable example := @TopologyByExample.CutMore.meeting
 assert_standard_axioms TopologyByExample.CutMore.meeting
+-- interval-fan-path-connected: Every interval fan is path connected
+example (X : Type u) [TopologicalSpace X] :
+    ((TopologyByExample.PathPreconnectedSpace (TopologyByExample.IntervalFan X))) :=
+    ⟨TopologyByExample.IntervalFan.pathConnected.joined⟩
+-- interval-fan-projection: Projecting maps into an interval fan onto one interval
+noncomputable example := @TopologyByExample.IntervalFan.project_cont
+assert_standard_axioms TopologyByExample.IntervalFan.project_cont
+-- interval-fan-weakly-contractible: Weak contractibility of interval fans over totally path disconnected spaces
+example (X : Type u) [TopologicalSpace X] :
+    ((TopologyByExample.TotallyPathDisconnectedSpace X) → (TopologyByExample.LocalHomotopy.WeakContractible ((TopologyByExample.IntervalFan X)))) :=
+    fun h ↦ by let := h; exact TopologyByExample.IntervalFan.weaklyContractible
 -- isolated-or-cocountable-weight: Weight bound from cocountable neighbourhoods at non-isolated points
 noncomputable example := @TopologyByExample.weightAtMostContinuum_of_isolated_or_cocountable
 assert_standard_axioms TopologyByExample.weightAtMostContinuum_of_isolated_or_cocountable
@@ -3756,6 +3769,10 @@ assert_standard_axioms TopologyByExample.LocalHomotopy.simplyConnected_pi
 example (X : Type u) [TopologicalSpace X] [TopologyByExample.ProximalSpace X] :
     CompletelyRegularSpace X :=
     TopologyByExample.ProximalSpace.completelyRegular
+-- proximal-implies-strongly-collectionwise-normal: Proximal spaces are strongly collectionwise normal
+example (X : Type u) [TopologicalSpace X] [TopologyByExample.ProximalSpace X] :
+    TopologyByExample.StronglyCollectionwiseNormalSpace X :=
+    TopologyByExample.ProximalSpace.stronglyCollectionwiseNormal
 -- proximal-implies-w-space: Proximal spaces are $W$-spaces
 example (X : Type u) [TopologicalSpace X] [TopologyByExample.ProximalSpace X] :
     TopologyByExample.WSpace X :=

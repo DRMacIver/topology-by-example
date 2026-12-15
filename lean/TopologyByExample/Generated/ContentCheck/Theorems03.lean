@@ -58,8 +58,10 @@ public import TopologyByExample.Spaces.FiniteSupportExtension
 public import TopologyByExample.Spaces.FiniteSupportPaths
 public import TopologyByExample.Spaces.FixedPointPseudocircle
 public import TopologyByExample.Spaces.GoodDowker
+public import TopologyByExample.Spaces.IntervalFan
 public import TopologyByExample.Spaces.KnasterKuratowskiFan
 public import TopologyByExample.Spaces.LargeBlockTrees
+public import TopologyByExample.Spaces.MarkedSupports
 public import TopologyByExample.Spaces.MisraPart02
 public import TopologyByExample.Spaces.MisraPart03
 public import TopologyByExample.Spaces.MisraPart04
@@ -362,6 +364,7 @@ public import TopologyByExample.Theorems.ProdLex
 public import TopologyByExample.Theorems.ProductTransfersExtra
 public import TopologyByExample.Theorems.ProductWeakSeparationTransfers
 public import TopologyByExample.Theorems.PropertyCombinations
+public import TopologyByExample.Theorems.ProximalDiagonal
 public import TopologyByExample.Theorems.PseudoProperties
 public import TopologyByExample.Theorems.PunctiformActions
 public import TopologyByExample.Theorems.QuasiSoberCompactOpenBasis
@@ -1184,6 +1187,9 @@ example (X : Type u) [TopologicalSpace X] [CompactSpace X] [ZeroDimensionalSpace
 example (X : Type u) [TopologicalSpace X] [CompactSpace X] [ZeroDimensionalSpace X] [SecondCountableTopology X] [T1Space X] (h5 : ¬(TopologyByExample.HasIsolatedPoint X)) [TopologyByExample.RigidSpace X] :
     DiscreteTopology X :=
     TopologyByExample.PolishSpaces.compact_zeroDimensional_secondCountable_t1_noIsolatedPoint_rigid_discrete h5
+-- compatible-spike-tests: Compatible finite tests at spikes
+noncomputable example := @TopologyByExample.MarkedSupports.compatible
+assert_standard_axioms TopologyByExample.MarkedSupports.compatible
 -- complete-linearly-orderable-implies-compact: Completely linearly orderable spaces are compact
 example (X : Type u) [TopologicalSpace X] (h1 : ∃ o : CompleteLinearOrder X, @OrderTopology X inferInstance o.toLinearOrder.toPartialOrder.toPreorder) :
     CompactSpace X :=
@@ -2234,6 +2240,21 @@ assert_standard_axioms TopologyByExample.DendriteTheory.ArcAttachment.dendriteSp
 -- interval-endpoints-countable: Only countably many points outside a set end an interval inside it
 noncomputable example := @TopologyByExample.countable_setOf_notMem_Ioo_subset_left
 assert_standard_axioms TopologyByExample.countable_setOf_notMem_Ioo_subset_left
+-- interval-fan-base: The base of an interval fan is closed
+noncomputable example := @TopologyByExample.IntervalFan.closedEmbedding
+assert_standard_axioms TopologyByExample.IntervalFan.closedEmbedding
+-- interval-fan-countably-metacompact-reflection: Countable metacompactness passes from an interval fan to its base
+example (X : Type u) [TopologicalSpace X] :
+    ((TopologyByExample.CountablyMetacompactSpace (TopologyByExample.IntervalFan X)) → (TopologyByExample.CountablyMetacompactSpace X)) :=
+    fun h ↦ by let := h; exact TopologyByExample.IntervalFan.base_countablyMetacompact
+-- interval-fan-normal: Interval fans preserve normality
+example (X : Type u) [TopologicalSpace X] [NormalSpace X] :
+    NormalSpace (TopologyByExample.IntervalFan X) :=
+    TopologyByExample.IntervalFan.normal
+-- interval-fan-t1: Interval fans preserve the closed-point axiom
+example (X : Type u) [TopologicalSpace X] [T1Space X] :
+    T1Space (TopologyByExample.IntervalFan X) :=
+    TopologyByExample.IntervalFan.t1
 -- isolated-point-implies-second-category: A space with an isolated point is of second category
 example (X : Type u) [TopologicalSpace X] [TopologyByExample.HasIsolatedPoint X] :
     ¬ IsMeagre (Set.univ : Set X) :=
@@ -3358,6 +3379,9 @@ example (X Y : Type u) [TopologicalSpace X] [TopologicalSpace Y] [Nonempty Y] :
 example (X Y : Type u) [TopologicalSpace X] [TopologicalSpace Y] [Nonempty Y] :
     ((DiscreteTopology Y) → (TopologyByExample.SemiregularSpace X) → (TopologyByExample.SemiregularSpace (X × Y))) ∧ ((DiscreteTopology Y) → (TopologyByExample.SemiregularSpace (X × Y)) → (TopologyByExample.SemiregularSpace X)) :=
     ⟨fun _ ↦ TopologyByExample.semiregularSpace_prod_iff_of_discreteTopology_right.2, fun _ ↦ TopologyByExample.semiregularSpace_prod_iff_of_discreteTopology_right.1⟩
+-- proximal-diagonal-cover: Locally finite covers for diagonal neighbourhoods in proximal spaces
+noncomputable example := @TopologyByExample.ProximalSpace.diagonal_cover
+assert_standard_axioms TopologyByExample.ProximalSpace.diagonal_cover
 -- proximal-t0-implies-strongly-kc: Proximal $T_0$ spaces are strongly KC
 example (X : Type u) [TopologicalSpace X] [TopologyByExample.ProximalSpace X] [T0Space X] :
     TopologyByExample.StronglyKCSpace X :=

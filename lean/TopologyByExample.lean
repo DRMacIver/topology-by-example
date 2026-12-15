@@ -747,6 +747,7 @@ public import TopologyByExample.Spaces.IntegerBroom
 public import TopologyByExample.Spaces.IntegerShiftRigidSpace
 public import TopologyByExample.Spaces.InterlaceCompact
 public import TopologyByExample.Spaces.InterlockingInterval
+public import TopologyByExample.Spaces.IntervalFan
 public import TopologyByExample.Spaces.IntervalTwoPoints
 public import TopologyByExample.Spaces.IrrationalCoordinateArcs
 public import TopologyByExample.Spaces.IrrationalCoordinateCategory
@@ -824,6 +825,8 @@ public import TopologyByExample.Spaces.MADPsiSpace
 public import TopologyByExample.Spaces.ManyChainsTop
 public import TopologyByExample.Spaces.ManyLines
 public import TopologyByExample.Spaces.MarkedBalogh
+public import TopologyByExample.Spaces.MarkedKernel
+public import TopologyByExample.Spaces.MarkedSupports
 public import TopologyByExample.Spaces.MarkedWordSpace
 public import TopologyByExample.Spaces.MarkerSeparation
 public import TopologyByExample.Spaces.MengerNonSigmaCompactRealSet
@@ -1058,6 +1061,7 @@ public import TopologyByExample.Spaces.SplitOriginHewittCorkscrew
 public import TopologyByExample.Spaces.StarHomotopy
 public import TopologyByExample.Spaces.StarMetrization
 public import TopologyByExample.Spaces.StationaryGraphQuotients
+public import TopologyByExample.Spaces.StationaryLimits
 public import TopologyByExample.Spaces.StoneCechNaturals
 public import TopologyByExample.Spaces.StoneCechRemainder
 public import TopologyByExample.Spaces.StrongParallelLine
@@ -1828,6 +1832,7 @@ public import TopologyByExample.Theorems.LocalCharacter
 public import TopologyByExample.Theorems.LocalInversion
 public import TopologyByExample.Theorems.LocalOrderCover
 public import TopologyByExample.Theorems.LocalOrderHomology
+public import TopologyByExample.Theorems.LocalOrderMonotone
 public import TopologyByExample.Theorems.LocalParovicenko
 public import TopologyByExample.Theorems.LocalReturn
 public import TopologyByExample.Theorems.LocallyCompactCompression
@@ -2142,6 +2147,7 @@ public import TopologyByExample.Theorems.ProductIndiscreteCollectionwise
 public import TopologyByExample.Theorems.ProductTransfersExtra
 public import TopologyByExample.Theorems.ProductWeakSeparationTransfers
 public import TopologyByExample.Theorems.ProximalCovers
+public import TopologyByExample.Theorems.ProximalDiagonal
 public import TopologyByExample.Theorems.PrueferPart01
 public import TopologyByExample.Theorems.PrueferPart02
 public import TopologyByExample.Theorems.PseudocompactProduct
