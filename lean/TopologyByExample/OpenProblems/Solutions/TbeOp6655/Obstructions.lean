@@ -26,15 +26,10 @@ namespace TopologyByExample.OpenProblems.Solutions.TbeOp6655.Obstructions
 
 open FrontierMined UltraconnectedSpace
 
-private theorem fixedPoint_contractible {X : Type} [TopologicalSpace X]
-    [UltraconnectedSpace X] [FixedPointProperty X] : ContractibleSpace X := by
-  obtain ⟨z, hz⟩ := exists_common_specialization (X := X)
-  exact SpecializationContractions.contractible_of_extremum z (.inl hz)
-
 /-- TBE-OP-7321 is ruled out by the fixed-point property and ultraconnectedness. -/
 theorem op7321 : ¬ Curated100Frontier7321 := by
   rintro ⟨X, _, _, _, h⟩
-  have : ContractibleSpace X := fixedPoint_contractible
+  have : ContractibleSpace X := contractibleSpace_of_fixedPointProperty
   exact h inferInstance
 
 /-- TBE-OP-7881 is ruled out by the fixed-point property and ultraconnectedness. -/
@@ -80,7 +75,7 @@ theorem op9794 : ¬ Curated100Frontier9794 := by
 /-- TBE-OP-9887 is ruled out by the fixed-point property and ultraconnectedness. -/
 theorem op9887 : ¬ Curated100Frontier9887 := by
   rintro ⟨X, _, _, _, h⟩
-  exact h fixedPoint_contractible
+  exact h contractibleSpace_of_fixedPointProperty
 
 /-- TBE-OP-9976 is ruled out by the fixed-point property and ultraconnectedness. -/
 theorem op9976 : ¬ Curated100Frontier9976 := by

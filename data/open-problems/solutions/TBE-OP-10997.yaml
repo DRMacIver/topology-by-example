@@ -1,0 +1,14 @@
+problem_id: TBE-OP-10997
+resolution: proved
+date: '2026-12-14'
+contributor: Evgenii Pavlov
+github: ep599
+agent: Codex
+model: GPT-6
+lean_declaration: TopologyByExample.OpenProblems.Solutions.SubmetricBouquets.op10997
+points: 10
+notes: >-
+  Delete √2 + ℚ from the countable complement extension of the real line to
+  get D. Ordinary open sets with countable exceptions preserve hereditary
+  Lindelöfness. The deleted set separates distinct points. Every countable
+  subset is closed in D.

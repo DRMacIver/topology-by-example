@@ -13,3 +13,4 @@ notes: >-
   TbeOp0382.dow_conditional_iff_not_ch gives the equivalence in the ambient set universe. The two
   countable transitive models in the certificate disagree on the negated CH sentence. The separate
   conjecture with a weight bound is not addressed. Claude Opus 5.5 reviewed the Lean proof.
+points: 60

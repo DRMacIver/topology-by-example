@@ -7,7 +7,7 @@ module
 
 public import Mathlib.Analysis.SpecialFunctions.Complex.Circle
 public import TopologyByExample.OpenProblems.Definitions
-public import TopologyByExample.OpenProblems.Solutions.CompactAbelian.WeightBridge
+public import TopologyByExample.Theorems.CompactAbelian.WeightBridge
 public import TopologyByExample.Spaces.OmegaOne
 
 /-!

@@ -11,3 +11,4 @@ notes: >-
   many irreducible components it meets, so there are only finitely many regular
   open sets. When these form a base, every open set is a union of them, so the
   topology is finite. Such a space is sequential, being first countable.
+points: 10

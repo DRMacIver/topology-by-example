@@ -515,4 +515,58 @@ instance fullyT4 : FullyT4Space (Space A) :=
 instance perfectlyNormal : PerfectlyNormalSpace (Space A) where
   closed_gdelta := fun {_} _ ↦ isGdelta _
 
+/-- A base must separate the nodes of the first row, which form a closed discrete set
+indexed by the alphabet, so it has at least `#A` members. -/
+theorem mk_le_of_isTopologicalBasis {B : Set (Set (Space A))}
+    (hb : TopologicalSpace.IsTopologicalBasis B) : #A ≤ #B := by
+  let f : A → Space A := fun a ↦ [(a, a, 0)]
+  let S := Set.range f
+  have hrow : ∀ x ∈ S, row x ≤ 1 := by rintro _ ⟨a, rfl⟩; exact le_rfl
+  have choose_basic (a : A) : ∃ V ∈ B, f a ∈ V ∧ V ⊆ (S \ {f a})ᶜ :=
+    hb.exists_subset_of_mem_open (by simp)
+      (isClosed_of_bounded 1 (S := S \ {f a}) fun x hx ↦ hrow x hx.1).isOpen_compl
+  choose V hv hm hsub using choose_basic
+  have hi : Function.Injective (fun a ↦ (⟨V a, hv a⟩ : B)) := by
+    intro a b e
+    have e' : V a = V b := congrArg Subtype.val e
+    have eq : f a = f b := by
+      by_contra ne
+      exact hsub b (e' ▸ hm a) ⟨Set.mem_range_self _, ne⟩
+    exact congrArg (fun x : Letter A ↦ x.1) (List.cons.inj eq).1
+  exact mk_le_of_injective hi
+
+/-- The weight is more than the continuum when the alphabet is. -/
+theorem not_weightAtMostContinuum (h : 𝔠 < #A) : ¬WeightAtMostContinuum (Space A) :=
+  fun hw ↦ by
+    obtain ⟨B, hb, hc⟩ := hw.out
+    exact ((mk_le_of_isTopologicalBasis hb).trans hc).not_gt h
+
+/-- The tree over the reals has cardinality continuum. -/
+theorem real_cardinality : #(Space ℝ) = 𝔠 :=
+  (cardinality ℝ).trans mk_real
+
+/-- The tree over `ℝ × 𝒫(ℝ)` has cardinality `2 ^ 𝔠`. -/
+theorem realPowerset_cardinality : #(Space (ℝ × Set ℝ)) = 2 ^ 𝔠 := by
+  rw [cardinality, mk_prod, mk_set, mk_real, lift_id, lift_id]
+  exact mul_eq_right (aleph0_lt_continuum.le.trans (cantor _).le)
+    (cantor _).le (aleph0_pos.trans aleph0_lt_continuum).ne'
+
+/-- The tree over `ℝ × 𝒫(ℝ)` has weight more than the continuum. -/
+theorem realPowerset_not_weightAtMostContinuum :
+    ¬WeightAtMostContinuum (Space (ℝ × Set ℝ)) := by
+  apply not_weightAtMostContinuum
+  rw [mk_prod, mk_set, mk_real, lift_id, lift_id, mul_eq_right
+    (aleph0_lt_continuum.le.trans (cantor _).le) (cantor _).le
+    (aleph0_pos.trans aleph0_lt_continuum).ne']
+  exact cantor _
+
+/-- The tree over `ℝ × 𝒫(𝒫(ℝ))` has more than `2 ^ 𝔠` nodes. -/
+theorem realDoublePowerset_not_cardinality_le :
+    ¬#(Space (ℝ × Set (Set ℝ))) ≤ 2 ^ 𝔠 := by
+  rw [cardinality]
+  have h : #(Set (Set ℝ)) ≤ #(ℝ × Set (Set ℝ)) :=
+    mk_le_of_injective (f := fun x ↦ ((0 : ℝ), x)) (fun _ _ e ↦ congrArg Prod.snd e)
+  rw [mk_set, mk_set, mk_real] at h
+  exact ((cantor _).trans_le h).not_ge
+
 end TopologyByExample.LargeRigidTree

@@ -11,3 +11,4 @@ notes: >-
   continuous shift has a fixed-point set that cannot be a countable intersection of clopens. Clopen
   neighborhoods of zero in the distance set of a compatible metric would give such an intersection
   by taking inverse images under the displacement map. Claude Opus 5.5 reviewed the Lean proof.
+points: 60

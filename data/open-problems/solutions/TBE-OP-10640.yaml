@@ -9,3 +9,4 @@ lean_declaration: TopologyByExample.OpenProblems.Solutions.HereditaryCovering.op
 notes: >-
   Every subspace is separable and paracompact. In a separable space a point-finite open
   refinement has only countably many nonempty members, giving the Lindelöf property.
+points: 10

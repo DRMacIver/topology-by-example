@@ -6,6 +6,7 @@ Authors: Deklan Webster
 module
 
 public import TopologyByExample.OpenProblems.Solutions.TbeOp6653
+public import TopologyByExample.Spaces.CountableDeletionApex
 public import TopologyByExample.OpenProblems.FrontierMined.Curated100Shard01
 public import TopologyByExample.OpenProblems.FrontierMined.Curated100Shard02
 public import TopologyByExample.OpenProblems.FrontierMined.Curated100Shard03
@@ -47,7 +48,10 @@ open Set Filter Topology TopologicalSpace
 
 namespace TopologyByExample.OpenProblems.Solutions.TbeOp6653.Apex
 
-open FrontierMined
+open FrontierMined CountableDeletionApex
+
+/-- The witness space. -/
+private abbrev X : Type := CountableDeletionApex
 
 private theorem not_subsingleton_X : ¬Subsingleton X := not_subsingleton X
 
