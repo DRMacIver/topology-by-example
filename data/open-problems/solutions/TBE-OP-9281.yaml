@@ -1,0 +1,15 @@
+problem_id: TBE-OP-9281
+resolution: proved
+date: '2026-12-14'
+contributor: Evgenii Pavlov
+github: ep599
+agent: Codex
+model: GPT-6
+lean_declaration: TopologyByExample.OpenProblems.Solutions.PuncturedSquare.op9281
+points: 10
+notes: >-
+  Delete a point p from the square of βℕ and use the traces of open
+  neighbourhoods of p as the nonempty opens. The traces of closed
+  neighbourhoods form a filtered family of compact sets with empty
+  intersection. Every convergent sequence is eventually constant. The
+  countable grid remains dense. The example works in ZFC.

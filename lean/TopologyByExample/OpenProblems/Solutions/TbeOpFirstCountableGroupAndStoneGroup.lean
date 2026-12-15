@@ -46,52 +46,7 @@ namespace TopologyByExample.OpenProblems.Solutions.TbeOpFirstCountableGroupAndSt
 private theorem fullyT4_of_pseudoMetrizable {X : Type*} [TopologicalSpace X]
     [PseudoMetrizableSpace X] : FullyT4Space X := by
   let : PseudoMetricSpace X := pseudoMetrizableSpacePseudoMetric X
-  refine ⟨fun U hU hcov ↦ ?_⟩
-  have hrad : ∀ x : X, ∃ u ∈ U, ∃ r : ℝ, 0 < r ∧ Metric.ball x (3 * r) ⊆ u := by
-    intro x
-    have hx : x ∈ ⋃₀ U := hcov ▸ mem_univ x
-    rcases mem_sUnion.mp hx with ⟨u, huU, hxu⟩
-    obtain ⟨ε, hε, hball⟩ := Metric.isOpen_iff.mp (hU u huU) x hxu
-    refine ⟨u, huU, ε / 3, by positivity, ?_⟩
-    simpa [mul_div_cancel₀ _ (by norm_num : (3 : ℝ) ≠ 0)] using hball
-  let r : X → ℝ := fun x ↦ (hrad x).choose_spec.2.choose
-  have hr_pos : ∀ x, 0 < r x := fun x ↦ (hrad x).choose_spec.2.choose_spec.1
-  have hr_sub : ∀ x, Metric.ball x (3 * r x) ⊆ (hrad x).choose :=
-    fun x ↦ (hrad x).choose_spec.2.choose_spec.2
-  have hcovB : ⋃ x : X, Metric.ball x (r x) = univ := by
-    rw [eq_univ_iff_forall]
-    intro x
-    exact mem_iUnion.mpr ⟨x, Metric.mem_ball_self (hr_pos x)⟩
-  obtain ⟨V, hVopen, hVcov, hVlf, hVsub⟩ :=
-    precise_refinement (fun x : X ↦ Metric.ball x (r x)) (fun _ ↦ Metric.isOpen_ball) hcovB
-  refine ⟨range V, ?_, ?_, ?_⟩
-  · rintro _ ⟨i, rfl⟩; exact hVopen i
-  · rw [sUnion_range]; exact hVcov
-  · intro x
-    obtain ⟨W, hW, hfin⟩ := hVlf x
-    let S : Set X := {i | x ∈ V i}
-    have hSfin : S.Finite := (Set.finite_coe_iff.mp hfin).subset
-      fun i hi ↦ ⟨x, hi, mem_of_mem_nhds hW⟩
-    have hSne : S.Nonempty := by
-      have hx : x ∈ ⋃ i, V i := hVcov ▸ mem_univ x
-      rcases mem_iUnion.mp hx with ⟨i, hi⟩
-      exact ⟨i, hi⟩
-    obtain ⟨i₀, hi₀S', hi₀max⟩ :=
-      Finset.exists_max_image hSfin.toFinset r (hSfin.toFinset_nonempty.mpr hSne)
-    have hi₀S : i₀ ∈ S := hSfin.mem_toFinset.mp hi₀S'
-    refine ⟨(hrad i₀).choose, (hrad i₀).choose_spec.1, ?_⟩
-    rintro _ ⟨j, rfl⟩ hxj y hyj
-    apply hr_sub i₀
-    rw [Metric.mem_ball]
-    have h1 : dist y j < r j := Metric.mem_ball.mp (hVsub j hyj)
-    have h2 : dist x j < r j := Metric.mem_ball.mp (hVsub j hxj)
-    have h3 : dist x i₀ < r i₀ := Metric.mem_ball.mp (hVsub i₀ hi₀S)
-    have h4 : r j ≤ r i₀ := hi₀max j (hSfin.mem_toFinset.mpr hxj)
-    calc dist y i₀ ≤ dist y j + dist j i₀ := dist_triangle y j i₀
-      _ ≤ dist y j + (dist j x + dist x i₀) := add_le_add le_rfl (dist_triangle j x i₀)
-      _ = dist y j + dist x j + dist x i₀ := by rw [dist_comm j x, add_assoc]
-      _ < r j + r j + r i₀ := add_lt_add (add_lt_add h1 h2) h3
-      _ ≤ 3 * r i₀ := by linarith
+  exact fullyT4Space_of_normalSpace_of_paracompactSpace
 
 /-- Refutation of `TBE-OP-7775`: every first-countable topological group is pseudometrizable, hence
 paracompact and countably metacompact. -/
