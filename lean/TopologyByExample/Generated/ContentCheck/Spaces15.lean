@@ -24,6 +24,7 @@ public import TopologyByExample.Cardinals.StandardStoneHyper
 public import TopologyByExample.Cardinals.StandardTail
 public import TopologyByExample.Cardinals.StandardUpper
 public import TopologyByExample.Operators.ClosedExtension
+public import TopologyByExample.Operators.CocountableRefinement
 public import TopologyByExample.Operators.CoreProductTransfers
 public import TopologyByExample.Operators.CountablePower
 public import TopologyByExample.Operators.HedgehogCone

@@ -13,6 +13,7 @@ import TopologyByExample.Slices.HomeomorphismGroups.WitnessShard02
 import TopologyByExample.Slices.HomeomorphismGroups.WitnessShard03
 import TopologyByExample.Axioms.TowerNumber
 import TopologyByExample.Operators.ClosedExtension
+import TopologyByExample.Operators.CocountableRefinement
 import TopologyByExample.Operators.CofiniteRefinement
 import TopologyByExample.Operators.CountablePower
 import TopologyByExample.Operators.HedgehogCone

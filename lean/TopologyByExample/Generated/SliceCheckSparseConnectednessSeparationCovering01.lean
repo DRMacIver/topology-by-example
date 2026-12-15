@@ -13,6 +13,7 @@ import TopologyByExample.Slices.ConnectednessSeparationCovering.WitnessShard06
 import TopologyByExample.Slices.ConnectednessSeparationCovering.WitnessShard07
 import TopologyByExample.Axioms.TowerNumber
 import TopologyByExample.Operators.ClosedExtension
+import TopologyByExample.Operators.CocountableRefinement
 import TopologyByExample.Operators.CountablePower
 import TopologyByExample.Operators.HedgehogCone
 import TopologyByExample.Operators.OnePoint
