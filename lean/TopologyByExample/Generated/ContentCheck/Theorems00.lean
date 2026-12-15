@@ -135,6 +135,7 @@ public import TopologyByExample.Theorems.Composants
 public import TopologyByExample.Theorems.ConcentratedSelection
 public import TopologyByExample.Theorems.Connectedness
 public import TopologyByExample.Theorems.ConnectednessExtremes
+public import TopologyByExample.Theorems.ContractibleOrder
 public import TopologyByExample.Theorems.CoreCompactNormal
 public import TopologyByExample.Theorems.CoreCompactPower
 public import TopologyByExample.Theorems.CoreCompactTransfers
@@ -178,6 +179,7 @@ public import TopologyByExample.Theorems.Door
 public import TopologyByExample.Theorems.Dowker
 public import TopologyByExample.Theorems.DowkerCompactProduct
 public import TopologyByExample.Theorems.DuplicateCovering
+public import TopologyByExample.Theorems.EmbeddedArcs
 public import TopologyByExample.Theorems.EngelkingIntegration
 public import TopologyByExample.Theorems.EuclideanCharts
 public import TopologyByExample.Theorems.EuclideanEmbedding
@@ -185,9 +187,11 @@ public import TopologyByExample.Theorems.ExactCardinalityTransfers
 public import TopologyByExample.Theorems.ExtensionDispersion
 public import TopologyByExample.Theorems.ExtensionHSpace
 public import TopologyByExample.Theorems.ExtensionTransfers
+public import TopologyByExample.Theorems.ExtremallyDisconnectedOrder
 public import TopologyByExample.Theorems.FactorTransfers
 public import TopologyByExample.Theorems.FiniteDimensionalSobriety
 public import TopologyByExample.Theorems.FiniteOrbitsRank
+public import TopologyByExample.Theorems.FirstCountableGroup
 public import TopologyByExample.Theorems.FirstLocalOrder
 public import TopologyByExample.Theorems.FullNormality
 public import TopologyByExample.Theorems.FullNormalityTransfers
@@ -205,7 +209,9 @@ public import TopologyByExample.Theorems.HomeomorphismGroupBoost
 public import TopologyByExample.Theorems.HomeomorphismGroupCore
 public import TopologyByExample.Theorems.HomeomorphismGroupOperators
 public import TopologyByExample.Theorems.HomeomorphismGroupProperties
+public import TopologyByExample.Theorems.HomogeneousNoetherian
 public import TopologyByExample.Theorems.HomotopyMoreCross
+public import TopologyByExample.Theorems.HyperconnectedDispersion
 public import TopologyByExample.Theorems.HyperconnectedMetacompact
 public import TopologyByExample.Theorems.IndecomposableContinua
 public import TopologyByExample.Theorems.IndecomposableInverseLimits
@@ -238,6 +244,7 @@ public import TopologyByExample.Theorems.MultipleOriginArcs
 public import TopologyByExample.Theorems.NestedSubcontinua
 public import TopologyByExample.Theorems.Networks
 public import TopologyByExample.Theorems.NoetherianAction
+public import TopologyByExample.Theorems.NoetherianDispersion
 public import TopologyByExample.Theorems.NoetherianScott
 public import TopologyByExample.Theorems.NoetherianValues
 public import TopologyByExample.Theorems.NormalCountablyMetacompact
@@ -253,6 +260,7 @@ public import TopologyByExample.Theorems.OpenExtensionArcs
 public import TopologyByExample.Theorems.OpenOrbitDomain
 public import TopologyByExample.Theorems.OpenOrbitSeparation
 public import TopologyByExample.Theorems.OpenProblemTheorems
+public import TopologyByExample.Theorems.OrderCountablyMetacompact
 public import TopologyByExample.Theorems.OrderExtra
 public import TopologyByExample.Theorems.OrderIntervals
 public import TopologyByExample.Theorems.OrderRefinement
@@ -366,6 +374,7 @@ public import TopologyByExample.Theorems.UniformCone
 public import TopologyByExample.Theorems.UniformConeCategory
 public import TopologyByExample.Theorems.UniformConeCompact
 public import TopologyByExample.Theorems.UniformConeCovering
+public import TopologyByExample.Theorems.UniformConeHereditarilyLindelofAndArcs
 public import TopologyByExample.Theorems.UniformConeTransfers
 public import TopologyByExample.Theorems.UniformSmallPaths
 public import TopologyByExample.Theorems.UniqueArcs
@@ -1220,6 +1229,10 @@ example (X : Type u) [TopologicalSpace X] [ContractibleSpace X] :
 example (X : Type u) [TopologicalSpace X] [ContractibleSpace X] :
     TopologyByExample.LocalHomotopy.WeakContractible (X) :=
     TopologyByExample.LocalHomotopy.weakContractible_of_contractible
+-- contractible-linearly-orderable-implies-second-countable: Contractible linearly orderable spaces are second countable
+example (X : Type u) [TopologicalSpace X] [ContractibleSpace X] (h2 : ∃ o : LinearOrder X, @OrderTopology X _ o.toPreorder) :
+    SecondCountableTopology X :=
+    by obtain ⟨o, h⟩ := h2; have : OrderTopology X := h; exact TopologyByExample.secondCountableTopology_of_contractibleSpace_orderTopology
 -- coordinate-lines-closed-cover-rectangle: Rectangles in countable closed covers
 noncomputable example := @TopologyByExample.exists_rectangle_subset_closed_cover
 assert_standard_axioms TopologyByExample.exists_rectangle_subset_closed_cover
@@ -1925,10 +1938,18 @@ example (X : Type u) [TopologicalSpace X] [TopologyByExample.HomogeneousSpace X]
 example (X : Type u) [TopologicalSpace X] [TopologyByExample.HomogeneousSpace X] :
     TopologyByExample.OpenOrbitsSpace X :=
     TopologyByExample.HomeoGroups.homogeneous_openOrbits
+-- homogeneous-noetherian-implies-extremally-disconnected: Homogeneous Noetherian spaces are extremally disconnected
+example (X : Type u) [TopologicalSpace X] [TopologyByExample.HomogeneousSpace X] [TopologicalSpace.NoetherianSpace X] :
+    ExtremallyDisconnected X :=
+    TopologyByExample.homogeneous_noetherian_extremallyDisconnected
 -- homogeneous-sigma-compact-t2-baire-implies-locally-compact: Homogeneous σ-compact Hausdorff Baire spaces are locally compact
 example (X : Type u) [TopologicalSpace X] [TopologyByExample.HomogeneousSpace X] [SigmaCompactSpace X] [T2Space X] [BaireSpace X] :
     LocallyCompactSpace X :=
     TopologyByExample.PolishSpaces.homogeneous_sigmaCompact_t2_baire_locallyCompact
+-- hyperconnected-has-countable-dispersion-set-implies-separable: Hyperconnected spaces with a countable dispersion set are separable
+example (X : Type u) [TopologicalSpace X] [PreirreducibleSpace X] [TopologyByExample.HasCountableDispersionSet X] :
+    TopologicalSpace.SeparableSpace X :=
+    TopologyByExample.separable_of_preirreducible_hasCountableDispersionSet ‹_›
 -- hyperconnected-implies-countable-chain-condition: Hyperconnected spaces satisfy the countable chain condition
 example (X : Type u) [TopologicalSpace X] [PreirreducibleSpace X] :
     ∀ S : Set (Set X), (∀ s ∈ S, IsOpen s ∧ s.Nonempty) → S.PairwiseDisjoint id → S.Countable :=
@@ -2103,10 +2124,18 @@ example (X : Type u) [TopologicalSpace X] [LindelofSpace X] [TopologyByExample.L
 example (X : Type u) [TopologicalSpace X] [TopologicalSpace.MetrizableSpace X] [LindelofSpace X] :
     TopologicalSpace.SeparableSpace X :=
     inferInstance
+-- linearly-orderable-extremally-disconnected-implies-discrete: Extremally disconnected linearly orderable spaces are discrete
+example (X : Type u) [TopologicalSpace X] (h1 : ∃ o : LinearOrder X, @OrderTopology X _ o.toPreorder) [ExtremallyDisconnected X] :
+    DiscreteTopology X :=
+    by obtain ⟨o, h⟩ := h1; have : OrderTopology X := h; exact TopologyByExample.discreteTopology_of_extremallyDisconnected_orderTopology
 -- linearly-orderable-implies-aspherical: Every linearly orderable space is aspherical
 example (X : Type u) [TopologicalSpace X] (h1 : ∃ o : LinearOrder X, @OrderTopology X _ o.toPreorder) :
     TopologyByExample.AsphericalSpace X :=
     TopologyByExample.linearlyOrderable_aspherical h1
+-- linearly-orderable-implies-countably-paracompact: Linearly orderable spaces are countably paracompact
+example (X : Type u) [TopologicalSpace X] (h1 : ∃ o : LinearOrder X, @OrderTopology X _ o.toPreorder) :
+    TopologyByExample.CountablyParacompactSpace X :=
+    by obtain ⟨o, h⟩ := h1; have : OrderTopology X := h; exact TopologyByExample.OrderTopology.countablyParacompactSpace
 -- linearly-orderable-implies-radial: Linearly orderable spaces are radial
 example (X : Type u) [TopologicalSpace X] (h1 : ∃ o : LinearOrder X, @OrderTopology X _ o.toPreorder) :
     TopologyByExample.RadialSpace X :=
@@ -2122,6 +2151,10 @@ example (X : Type u) [TopologicalSpace X] (h1 : ∃ o : LinearOrder X, @OrderTop
 -- local-character-bases: Local character and open neighbourhood bases
 noncomputable example := @TopologyByExample.CardinalFunctions.exists_open_localBase_cardinal_eq
 assert_standard_axioms TopologyByExample.CardinalFunctions.exists_open_localBase_cardinal_eq
+-- locally-arc-connected-linearly-orderable-implies-first-countable: Locally arc connected linearly orderable spaces are first countable
+example (X : Type u) [TopologicalSpace X] [TopologyByExample.LocallyArcConnectedSpace X] (h2 : ∃ o : LinearOrder X, @OrderTopology X _ o.toPreorder) :
+    FirstCountableTopology X :=
+    by obtain ⟨o, h⟩ := h2; have : OrderTopology X := h; exact TopologyByExample.firstCountableTopology_of_locallyArcConnected_orderTopology
 -- locally-arc-connected-scattered-implies-discrete: Locally arc-connected scattered spaces are discrete
 example (X : Type u) [TopologicalSpace X] [TopologyByExample.LocallyArcConnectedSpace X] [TopologyByExample.ScatteredSpace X] :
     DiscreteTopology X :=
@@ -2243,6 +2276,10 @@ example (X : Type u) [TopologicalSpace X] [TopologicalSpace.IsCompletelyMetrizab
 -- no-circle-unique-arcs: Uniqueness of arcs without simple closed curves
 noncomputable example := @TopologyByExample.NoSimpleClosedCurve.range_eq
 assert_standard_axioms TopologyByExample.NoSimpleClosedCurve.range_eq
+-- noetherian-biconnected-implies-finite: Biconnected Noetherian spaces are finite
+example (X : Type u) [TopologicalSpace X] [TopologicalSpace.NoetherianSpace X] [TopologyByExample.BiconnectedSpace X] :
+    Finite X :=
+    TopologyByExample.BiconnectedSpace.finite_of_noetherianSpace
 -- noetherian-connected-implies-strongly-connected: Connected Noetherian spaces are strongly connected
 example (X : Type u) [TopologicalSpace X] [TopologicalSpace.NoetherianSpace X] [PreconnectedSpace X] :
     TopologyByExample.StronglyConnectedSpace X :=
@@ -3105,6 +3142,10 @@ example (X Y : Type u) [TopologicalSpace X] [TopologicalSpace Y] [Nonempty Y] :
 -- pseudo-intersection-number-continuum-compact-t2-card-at-most-c-implies-sequentially-compact: Under $\mathfrak{p} = \mathfrak{c}$, compact Hausdorff spaces of cardinality at most continuum are sequentially compact
 noncomputable example := @TopologyByExample.CompactHausdorff.pseudoIntersectionNumber_eq_continuum_compact_t2_cardAtMostContinuum_seqCompact
 assert_standard_axioms TopologyByExample.CompactHausdorff.pseudoIntersectionNumber_eq_continuum_compact_t2_cardAtMostContinuum_seqCompact
+-- pseudometrizable-implies-sigma-locally-finite-base: Pseudometrizable spaces have a σ-locally finite base
+example (X : Type u) [TopologicalSpace X] [TopologicalSpace.PseudoMetrizableSpace X] :
+    TopologyByExample.SigmaLocallyFiniteBase X :=
+    TopologyByExample.sigmaLocallyFiniteBase_of_pseudoMetrizableSpace
 -- rationally-acyclic-fg-homology-abelian-pi1-implies-finite-pi1: Finiteness of the abelian fundamental group of a rationally acyclic space
 example (X : Type u) [TopologicalSpace X] [TopologyByExample.RationallyAcyclicSpace X] [TopologyByExample.FinitelyGeneratedHomologySpace X] [TopologyByExample.AbelianFundamentalGroupSpace X] :
     TopologyByExample.FiniteFundamentalGroupSpace X :=
@@ -3760,6 +3801,10 @@ assert_standard_axioms TopologyByExample.StoneProduct.not_normalSpace
 example (X : Type u) [TopologicalSpace X] [Nonempty X] [CompactSpace X] :
     CompactSpace (TopologyByExample.UniformCone X) :=
     TopologyByExample.UniformCone.compactSpace
+-- uniform-cone-embedded-arc-connected: Uniform-height cones and connectedness by embedded arcs
+example (X : Type u) [TopologicalSpace X] :
+    ((T1Space X) → (TopologyByExample.EmbeddedArcs.Connected (TopologyByExample.UniformCone X))) ∧ ((TopologyByExample.EmbeddedArcs.Connected (TopologyByExample.UniformCone X)) → (T1Space X)) :=
+    ⟨fun h ↦ TopologyByExample.SatW1.uniformCone_embeddedArcs_connected_iff.mpr h, fun h ↦ TopologyByExample.SatW1.uniformCone_embeddedArcs_connected_iff.mp h⟩
 -- uniform-cone-frechet-urysohn-reflection: Uniform-height cones reflect the Fréchet–Urysohn property
 example (X : Type u) [TopologicalSpace X] :
     ((FrechetUrysohnSpace (TopologyByExample.UniformCone X)) → (FrechetUrysohnSpace X)) :=

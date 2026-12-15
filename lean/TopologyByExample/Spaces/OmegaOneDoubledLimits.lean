@@ -1,0 +1,806 @@
+/-
+Copyright (c) 2026 David R. MacIver. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: David R. MacIver
+-/
+module
+
+public import Mathlib.SetTheory.Ordinal.Arithmetic
+public import Mathlib.SetTheory.Ordinal.Exponential
+public import TopologyByExample.Spaces.OmegaOne
+public import TopologyByExample.Theorems.Collectionwise
+public import TopologyByExample.Theorems.CountablyMetacompactDecreasing
+public import TopologyByExample.Theorems.GridProperties
+public import TopologyByExample.Theorems.HomeomorphismGroupProperties
+public import TopologyByExample.Theorems.LocalProperties
+
+/-!
+# `ω₁` with every countable limit ordinal `ω`-fold doubled
+
+`TopologyByExample.OmegaOneDoubledLimits` is the first uncountable ordinal `ω₁` with `ℕ`-many
+additional copies `λ⁽ᵏ⁾` (`k : ℕ`) attached at each nonzero countable limit ordinal `λ < ω₁`.
+A set `s` is open if and only if its trace on `ω₁` is open in the order topology and, for every
+doubled point `λ⁽ᵏ⁾ ∈ s`, there is `α < λ` such that `(α, λ) ⊆ s`.
+
+Each point of `ω₁` lies in the open metrizable countable neighbourhood `[0, a]`, and each doubled
+point `λ⁽ᵏ⁾` lies in the open neighbourhood `{λ⁽ᵏ⁾} ∪ [0, λ)`, which is homeomorphic to `[0, λ]`.
+Hence the space is locally countable and locally metrizable (so T₁), and it is scattered. It is
+not Hausdorff (`λ` and `λ⁽⁰⁾` have no disjoint neighbourhoods), not countably metacompact (by a
+pressing-down argument on the decreasing closed discrete sets `F_n = {λ⁽ᵏ⁾ : k ≥ n}`), and does
+not have finitely many homeomorphism orbits (the Cantor–Bendixson rank of `ω^n` in `ω₁` is `n`).
+
+## Main results
+
+* `OmegaOneDoubledLimits.locallyCountableSpace`
+* `OmegaOneDoubledLimits.locallyMetrizableSpace`
+* `OmegaOneDoubledLimits.scatteredSpace`
+* `OmegaOneDoubledLimits.not_t2Space`
+* `OmegaOneDoubledLimits.not_collectionwiseHausdorffSpace`
+* `OmegaOneDoubledLimits.not_countablyMetacompactSpace`
+* `OmegaOneDoubledLimits.not_finitelyManyOrbitsSpace`
+
+This file was written by Antigravity (Google's AI model) working under the direction of
+David R. MacIver, who reviews it and is responsible for it.
+-/
+
+@[expose] public noncomputable section
+
+open Set Filter Topology TopologicalSpace Order
+open scoped Ordinal
+
+namespace TopologyByExample
+
+/-- The first uncountable ordinal `ω₁` with every countable limit ordinal `ω`-fold doubled. -/
+inductive OmegaOneDoubledLimits : Type
+  /-- An ordinal point `a < ω₁`. -/
+  | ord : OmegaOne → OmegaOneDoubledLimits
+  /-- The `k`-th doubled copy of a nonzero countable limit ordinal `l`. -/
+  | dbl : {μ : OmegaOne // IsSuccLimit μ} → ℕ → OmegaOneDoubledLimits
+
+namespace OmegaOneDoubledLimits
+
+instance instTopologicalSpace : TopologicalSpace OmegaOneDoubledLimits where
+  IsOpen s :=
+    IsOpen {a : OmegaOne | ord a ∈ s} ∧
+    ∀ (l : {μ : OmegaOne // IsSuccLimit μ}) (k : ℕ),
+      dbl l k ∈ s → ∃ α < l.val, ∀ β, α < β → β < l.val → ord β ∈ s
+  isOpen_univ := ⟨isOpen_univ, fun l _ _ ↦ ⟨⊥, bot_lt_iff_ne_bot.2 (fun h ↦
+    l.property.not_isMin (h ▸ isMin_bot)), fun _ _ _ ↦ trivial⟩⟩
+  isOpen_inter s t hs ht := by
+    refine ⟨hs.1.inter ht.1, fun l k h ↦ ?_⟩
+    obtain ⟨α₁, hα₁, h₁⟩ := hs.2 l k h.1
+    obtain ⟨α₂, hα₂, h₂⟩ := ht.2 l k h.2
+    exact ⟨max α₁ α₂, max_lt hα₁ hα₂, fun β hβ₁ hβ₂ ↦
+      ⟨h₁ β ((le_max_left _ _).trans_lt hβ₁) hβ₂,
+       h₂ β ((le_max_right _ _).trans_lt hβ₁) hβ₂⟩⟩
+  isOpen_sUnion S hS := by
+    refine ⟨?_, fun l k h ↦ ?_⟩
+    · have : {a : OmegaOne | ord a ∈ ⋃₀ S} = ⋃ s ∈ S, {a : OmegaOne | ord a ∈ s} := by
+        ext a; simp
+      rw [this]
+      exact isOpen_biUnion fun s hs ↦ (hS s hs).1
+    · obtain ⟨s, hs, hmem⟩ := mem_sUnion.1 h
+      obtain ⟨α, hα, hsub⟩ := (hS s hs).2 l k hmem
+      exact ⟨α, hα, fun β hβ₁ hβ₂ ↦ mem_sUnion.2 ⟨s, hs, hsub β hβ₁ hβ₂⟩⟩
+
+theorem isOpen_iff {s : Set OmegaOneDoubledLimits} :
+    IsOpen s ↔ IsOpen {a : OmegaOne | ord a ∈ s} ∧
+      ∀ (l : {μ : OmegaOne // IsSuccLimit μ}) (k : ℕ),
+        dbl l k ∈ s → ∃ α < l.val, ∀ β, α < β → β < l.val → ord β ∈ s :=
+  Iff.rfl
+
+instance : Nonempty OmegaOneDoubledLimits := ⟨ord ⊥⟩
+
+instance : Nontrivial OmegaOneDoubledLimits :=
+  ⟨⟨ord ⊥, ord (Order.succ ⊥), fun h ↦ by
+    injection h with hEq
+    exact (ne_of_lt (Order.lt_succ ⊥)) hEq⟩⟩
+
+/-! ### Open embeddings of `ω₁` and of initial segments `[0, μ]` -/
+
+theorem continuous_ord : Continuous ord :=
+  continuous_def.2 fun _ hs ↦ hs.1
+
+theorem isOpen_image_ord {V : Set OmegaOne} (hV : IsOpen V) : IsOpen (ord '' V) := by
+  refine ⟨?_, fun l k h ↦ by rcases h with ⟨_, -, h⟩; simp at h⟩
+  have : {a : OmegaOne | ord a ∈ ord '' V} = V := by ext a; simp
+  rw [this]; exact hV
+
+theorem isOpenEmbedding_ord : IsOpenEmbedding ord :=
+  IsOpenEmbedding.of_continuous_injective_isOpenMap continuous_ord
+    (fun _ _ h ↦ by injection h) (fun _ hV ↦ isOpen_image_ord hV)
+
+/-- The chart identifying `[0, l]` with `{dbl l k} ∪ [0, l)`. -/
+def chart (l : {μ : OmegaOne // IsSuccLimit μ}) (k : ℕ) (x : Iic l.val) :
+    OmegaOneDoubledLimits :=
+  if x.val = l.val then dbl l k else ord x.val
+
+theorem chart_injective (l : {μ : OmegaOne // IsSuccLimit μ}) (k : ℕ) :
+    Function.Injective (chart l k) := by
+  intro ⟨a, ha⟩ ⟨b, hb⟩ h
+  simp only [chart] at h
+  by_cases ha' : a = l.val <;> by_cases hb' : b = l.val
+  · exact Subtype.ext (ha'.trans hb'.symm)
+  · simp [ha', hb'] at h
+  · simp [ha', hb'] at h
+  · simp only [ha', hb', ↓reduceIte] at h
+    injection h with hab
+    exact Subtype.ext hab
+
+theorem continuous_chart (l : {μ : OmegaOne // IsSuccLimit μ}) (k : ℕ) :
+    Continuous (chart l k) := by
+  rw [continuous_iff_continuousAt]
+  intro ⟨a, ha⟩
+  rw [ContinuousAt, tendsto_nhds]
+  intro s hs hmem
+  rw [mem_nhds_iff]
+  by_cases hal : a = l.val
+  · subst hal
+    simp only [chart, ↓reduceIte] at hmem
+    obtain ⟨α, hα, hsub⟩ := hs.2 l k hmem
+    refine ⟨Subtype.val ⁻¹' Ioi α, ?_, isOpen_Ioi.preimage continuous_subtypeVal, hα⟩
+    rintro ⟨b, hb⟩ hαb
+    simp only [mem_preimage, chart]
+    by_cases hbl : b = l.val
+    · simpa [hbl] using hmem
+    · simp only [hbl, ↓reduceIte]
+      exact hsub b (mem_Ioi.1 hαb) (lt_of_le_of_ne (mem_Iic.1 hb) hbl)
+  · simp only [chart, hal, ↓reduceIte] at hmem
+    refine ⟨Subtype.val ⁻¹' ({b : OmegaOne | ord b ∈ s} ∩ Iio l.val), ?_,
+      (hs.1.inter isOpen_Iio).preimage continuous_subtypeVal,
+      ⟨hmem, lt_of_le_of_ne (mem_Iic.1 ha) hal⟩⟩
+    rintro ⟨b, hb⟩ ⟨hbs, hbl⟩
+    have hbl' : b < l.val := mem_Iio.1 hbl
+    simp only [mem_preimage, chart, ne_of_lt hbl', ↓reduceIte]
+    exact hbs
+
+theorem isOpen_image_chart (l : {μ : OmegaOne // IsSuccLimit μ}) (k : ℕ)
+    {V : Set (Iic l.val)} (hV : IsOpen V) : IsOpen (chart l k '' V) := by
+  rw [isOpen_induced_iff] at hV
+  obtain ⟨W, hWo, rfl⟩ := hV
+  refine ⟨?_, fun l' k' hmem ↦ ?_⟩
+  · have hEq : {a : OmegaOne | ord a ∈ chart l k '' (Subtype.val ⁻¹' W)} = W ∩ Iio l.val := by
+      ext a
+      constructor
+      · rintro ⟨⟨b, hb⟩, hbW, hEq⟩
+        simp only [chart] at hEq
+        by_cases hbl : b = l.val
+        · simp [hbl] at hEq
+        · simp only [hbl, ↓reduceIte] at hEq
+          injection hEq with hba
+          subst hba
+          exact ⟨hbW, lt_of_le_of_ne (mem_Iic.1 hb) hbl⟩
+      · rintro ⟨haW, hal⟩
+        have hal' : a < l.val := mem_Iio.1 hal
+        exact ⟨⟨a, mem_Iic.2 (le_of_lt hal')⟩, haW, by simp [chart, ne_of_lt hal']⟩
+    rw [hEq]
+    exact hWo.inter isOpen_Iio
+  · rcases hmem with ⟨⟨b, hb⟩, hbW, hEq⟩
+    simp only [chart] at hEq
+    by_cases hbl : b = l.val
+    · simp only [hbl, ↓reduceIte] at hEq
+      injection hEq with hll hkk
+      subst hll; subst hkk; subst hbl
+      have hnhds : W ∈ 𝓝 l.val := hWo.mem_nhds hbW
+      have hlt_l : ∃ a, a < l.val :=
+        ⟨⊥, bot_lt_iff_ne_bot.2 fun h ↦ l.property.not_isMin (h ▸ isMin_bot)⟩
+      obtain ⟨α, γ, ⟨hαl, hlγ⟩, hIoo⟩ :=
+        (mem_nhds_iff_exists_Ioo_subset' hlt_l (exists_gt l.val)).1 hnhds
+      refine ⟨α, hαl, fun β hαβ hβl ↦ ?_⟩
+      exact ⟨⟨β, mem_Iic.2 (le_of_lt hβl)⟩, hIoo ⟨hαβ, hβl.trans hlγ⟩,
+        by simp [chart, ne_of_lt hβl]⟩
+    · simp [hbl] at hEq
+
+theorem isOpenEmbedding_chart (l : {μ : OmegaOne // IsSuccLimit μ}) (k : ℕ) :
+    IsOpenEmbedding (chart l k) :=
+  IsOpenEmbedding.of_continuous_injective_isOpenMap (continuous_chart l k)
+    (chart_injective l k) (fun _ hV ↦ isOpen_image_chart l k hV)
+
+theorem isOpen_range_chart (l : {μ : OmegaOne // IsSuccLimit μ}) (k : ℕ) :
+    IsOpen (range (chart l k)) :=
+  (isOpenEmbedding_chart l k).isOpen_range
+
+/-! ### Local countability, local metrizability, and scatteredness -/
+
+theorem metrizableSpace_Iic (a : OmegaOne) : MetrizableSpace (Iic a : Set OmegaOne) := by
+  have : Countable (Iic a : Set OmegaOne) := (OmegaOne.countable_Iic a).to_subtype
+  have : SecondCountableTopology (Iic a : Set OmegaOne) := inferInstance
+  have : T3Space (Iic a : Set OmegaOne) := inferInstance
+  infer_instance
+
+/-- The space is locally countable. -/
+theorem locallyCountableSpace : LocallyCountableSpace OmegaOneDoubledLimits := by
+  refine ⟨fun x ↦ ?_⟩
+  cases x with
+  | ord a =>
+    exact ⟨ord '' Iic a,
+      (isOpen_image_ord (OmegaOne.isOpen_Iic a)).mem_nhds ⟨a, mem_Iic.2 le_rfl, rfl⟩,
+      (OmegaOne.countable_Iic a).image ord⟩
+  | dbl l k =>
+    refine ⟨range (chart l k),
+      (isOpen_range_chart l k).mem_nhds ⟨⟨l.val, mem_Iic.2 le_rfl⟩, by simp [chart]⟩, ?_⟩
+    have : Countable (Iic l.val : Set OmegaOne) := (OmegaOne.countable_Iic l.val).to_subtype
+    exact countable_range (chart l k)
+
+/-- The space is locally metrizable. -/
+theorem locallyMetrizableSpace : LocallyMetrizableSpace OmegaOneDoubledLimits := by
+  refine ⟨fun x ↦ ?_⟩
+  cases x with
+  | ord a =>
+    let e : (Iic a : Set OmegaOne) ≃ₜ (ord '' Iic a : Set OmegaOneDoubledLimits) :=
+      isOpenEmbedding_ord.homeomorphImage (Iic a)
+    have : MetrizableSpace (Iic a : Set OmegaOne) := metrizableSpace_Iic a
+    exact ⟨ord '' Iic a,
+      (isOpen_image_ord (OmegaOne.isOpen_Iic a)).mem_nhds ⟨a, mem_Iic.2 le_rfl, rfl⟩,
+      e.symm.isEmbedding.metrizableSpace⟩
+  | dbl l k =>
+    let e : (Iic l.val : Set OmegaOne) ≃ₜ (range (chart l k) : Set OmegaOneDoubledLimits) :=
+      (isOpenEmbedding_chart l k).toHomeomorph
+    have : MetrizableSpace (Iic l.val : Set OmegaOne) := metrizableSpace_Iic l.val
+    exact ⟨range (chart l k),
+      (isOpen_range_chart l k).mem_nhds ⟨⟨l.val, mem_Iic.2 le_rfl⟩, by simp [chart]⟩,
+      e.symm.isEmbedding.metrizableSpace⟩
+
+/-- The space is scattered. -/
+theorem scatteredSpace : ScatteredSpace OmegaOneDoubledLimits := by
+  refine ⟨fun s hs ↦ ?_⟩
+  by_contra hne
+  replace hne : s.Nonempty := Set.ne_empty_iff_nonempty.1 hne
+  by_cases hord : ∃ a : OmegaOne, ord a ∈ s
+  · obtain ⟨a, ha⟩ := hord
+    let T : Set OmegaOne := {b | ord b ∈ s}
+    have hTne : T.Nonempty := ⟨a, ha⟩
+    let a₀ : OmegaOne := WellFounded.min wellFounded_lt T hTne
+    have ha₀_mem : ord a₀ ∈ s := WellFounded.min_mem wellFounded_lt T hTne
+    have hcl := hs (ord a₀) ha₀_mem
+    rw [accPt_iff_nhds] at hcl
+    obtain ⟨y, ⟨hyU, hyS⟩, hne_y⟩ := hcl (ord '' Iic a₀)
+      ((isOpen_image_ord (OmegaOne.isOpen_Iic a₀)).mem_nhds ⟨a₀, mem_Iic.2 le_rfl, rfl⟩)
+    rcases hyU with ⟨b, hb, rfl⟩
+    have hlt : b < a₀ := lt_of_le_of_ne (mem_Iic.1 hb) fun h ↦ hne_y (congrArg ord h)
+    exact WellFounded.not_lt_min wellFounded_lt T hyS hlt
+  · push Not at hord
+    obtain ⟨x, hx⟩ := hne
+    cases x with
+    | ord a => exact absurd hx (hord a)
+    | dbl l k =>
+      have hcl := hs (dbl l k) hx
+      rw [accPt_iff_nhds] at hcl
+      obtain ⟨y, ⟨hyU, hyS⟩, hne_y⟩ := hcl (range (chart l k))
+        ((isOpen_range_chart l k).mem_nhds ⟨⟨l.val, mem_Iic.2 le_rfl⟩, by simp [chart]⟩)
+      rcases hyU with ⟨⟨b, hb⟩, rfl⟩
+      simp only [chart] at hyS hne_y
+      by_cases hbl : b = l.val
+      · simp [hbl] at hne_y
+      · simp only [hbl, ↓reduceIte] at hyS
+        exact hord b hyS
+
+/-! ### Failure of Hausdorffness -/
+
+theorem omega0_lt_omega_one : (ω : Ordinal.{0}) < ω₁ := by
+  rw [← Ordinal.omega_zero]
+  exact Ordinal.omega_lt_omega.2 zero_lt_one
+
+@[simp]
+theorem toOrd_bot : OmegaOne.toOrd (⊥ : OmegaOne) = 0 :=
+  OmegaOne.toOrd_mk ⟨0, Ordinal.omega_pos 1⟩
+
+/-- The countable limit ordinal `ω` inside `OmegaOne`. -/
+def omegaPt : OmegaOne :=
+  OmegaOne.mk ⟨ω, omega0_lt_omega_one⟩
+
+theorem isSuccLimit_omegaPt : IsSuccLimit omegaPt := by
+  have h1 : IsSuccLimit (ω : Ordinal.{0}) := Ordinal.isSuccLimit_omega0
+  rw [isSuccLimit_iff, not_isMin_iff, isSuccPrelimit_iff_succ_lt]
+  refine ⟨⟨⊥, OmegaOne.toOrd_lt_toOrd.1 (by simp [omegaPt])⟩,
+    fun b hlt ↦ ?_⟩
+  have hlt' : OmegaOne.toOrd b < ω := by simpa [omegaPt] using OmegaOne.toOrd_lt_toOrd.2 hlt
+  have hsucc_lt : Order.succ (OmegaOne.toOrd b) < ω := h1.succ_lt hlt'
+  have hord_succ : OmegaOne.toOrd (Order.succ b) = Order.succ (OmegaOne.toOrd b) := by
+    have hlt_s : Order.succ (OmegaOne.toOrd b) < ω₁ := hsucc_lt.trans omega0_lt_omega_one
+    refine le_antisymm ?_ ?_
+    · have hb_lt : b < OmegaOne.mk ⟨Order.succ (OmegaOne.toOrd b), hlt_s⟩ :=
+        OmegaOne.toOrd_lt_toOrd.1 (by simp)
+      simpa using OmegaOne.toOrd_le_toOrd.2 (Order.succ_le_of_lt hb_lt)
+    · exact Order.succ_le_of_lt (OmegaOne.toOrd_lt_toOrd.2 (Order.lt_succ b))
+  exact OmegaOne.toOrd_lt_toOrd.1 (by simpa [omegaPt, hord_succ] using hsucc_lt)
+
+/-- Any two open neighbourhoods of `ord ω` and `dbl ω 0` meet. -/
+theorem not_disjoint_nhds_omegaPt {U V : Set OmegaOneDoubledLimits}
+    (hUo : IsOpen U) (hVo : IsOpen V)
+    (h1 : ord omegaPt ∈ U)
+    (h2 : dbl ⟨omegaPt, isSuccLimit_omegaPt⟩ 0 ∈ V) :
+    ¬ Disjoint U V := by
+  intro hdisj
+  let l : {μ : OmegaOne // IsSuccLimit μ} := ⟨omegaPt, isSuccLimit_omegaPt⟩
+  have hlt_l : ∃ a, a < l.val :=
+    ⟨⊥, bot_lt_iff_ne_bot.2 fun h0 ↦ l.property.not_isMin (h0 ▸ isMin_bot)⟩
+  obtain ⟨α₁, γ₁, ⟨hα₁, hlγ₁⟩, hIoo⟩ :=
+    (mem_nhds_iff_exists_Ioo_subset' hlt_l (exists_gt l.val)).1 (hUo.1.mem_nhds h1)
+  obtain ⟨α₂, hα₂, hVsub⟩ := hVo.2 l 0 h2
+  have hmax : max α₁ α₂ < l.val := max_lt hα₁ hα₂
+  have hβ₁ : max α₁ α₂ < Order.succ (max α₁ α₂) := Order.lt_succ _
+  have hβ₂ : Order.succ (max α₁ α₂) < l.val := l.property.succ_lt hmax
+  have hβU : ord (Order.succ (max α₁ α₂)) ∈ U :=
+    hIoo ⟨(le_max_left _ _).trans_lt hβ₁, hβ₂.trans hlγ₁⟩
+  have hβV : ord (Order.succ (max α₁ α₂)) ∈ V :=
+    hVsub _ ((le_max_right _ _).trans_lt hβ₁) hβ₂
+  exact disjoint_left.1 hdisj hβU hβV
+
+/-- The space is not Hausdorff: `ord ω` and `dbl ω 0` have no disjoint neighbourhoods. -/
+theorem not_t2Space : ¬ T2Space OmegaOneDoubledLimits := by
+  intro h
+  let l : {μ : OmegaOne // IsSuccLimit μ} := ⟨omegaPt, isSuccLimit_omegaPt⟩
+  obtain ⟨U, V, hUo, hVo, h1, h2, hdisj⟩ :=
+    t2_separation (show ord l.val ≠ dbl l 0 by simp)
+  exact not_disjoint_nhds_omegaPt hUo hVo h1 h2 hdisj
+
+/-- The space is not collectionwise Hausdorff: `{ord ω, dbl ω 0}` is closed and discrete, yet
+its two points have no disjoint neighbourhoods. -/
+theorem not_collectionwiseHausdorffSpace :
+    ¬ CollectionwiseHausdorffSpace OmegaOneDoubledLimits := by
+  intro h
+  let l : {μ : OmegaOne // IsSuccLimit μ} := ⟨omegaPt, isSuccLimit_omegaPt⟩
+  let D : Set OmegaOneDoubledLimits := {ord l.val, dbl l 0}
+  have hT1 : T1Space OmegaOneDoubledLimits := by
+    refine ⟨fun x ↦ ?_⟩
+    rw [← isOpen_compl_iff]
+    cases x with
+    | ord a =>
+      refine ⟨by
+        have : {b : OmegaOne | ord b ∈ ({ord a} : Set OmegaOneDoubledLimits)ᶜ} =
+            ({a} : Set OmegaOne)ᶜ := by
+          ext b; simp
+        rw [this]; exact isClosed_singleton.isOpen_compl, fun m k _ ↦ ?_⟩
+      by_cases ham : a < m.val
+      · exact ⟨a, ham, fun β hβ _ hEq ↦ by injection hEq with h; exact (ne_of_gt hβ) h⟩
+      · exact ⟨⊥, bot_lt_iff_ne_bot.2 (fun h0 ↦ m.property.not_isMin (h0 ▸ isMin_bot)),
+          fun β _ hβm hEq ↦ by injection hEq with h; exact ham (h ▸ hβm)⟩
+    | dbl m k =>
+      refine ⟨by
+        have : {a : OmegaOne | ord a ∈ ({dbl m k} : Set OmegaOneDoubledLimits)ᶜ} = univ := by
+          ext a; simp
+        rw [this]; exact isOpen_univ,
+        fun m' k' _ ↦ ⟨⊥, bot_lt_iff_ne_bot.2 (fun h0 ↦ m'.property.not_isMin (h0 ▸ isMin_bot)),
+          fun β _ _ hEq ↦ by simp at hEq⟩⟩
+  have hDclosed : IsClosed D := (Set.toFinite D).isClosed
+  have hDdisc : IsDiscrete D := by
+    rw [isDiscrete_iff_discreteTopology]
+    have : Finite D := (Set.toFinite D).to_subtype
+    infer_instance
+  obtain ⟨U, hUo, hUmem, hUpair⟩ := h.expand D hDclosed hDdisc
+  let i₁ : D := ⟨ord l.val, by simp [D]⟩
+  let i₂ : D := ⟨dbl l 0, by simp [D]⟩
+  have hne : i₁ ≠ i₂ := fun hEq ↦ by
+    have := congrArg Subtype.val hEq
+    simp [i₁, i₂] at this
+  exact not_disjoint_nhds_omegaPt (hUo i₁) (hUo i₂) (hUmem i₁) (hUmem i₂) (hUpair hne)
+
+/-! ### Failure of countable metacompactness (pressing-down argument) -/
+
+/-- Pressing-down lemma on nonzero countable limit ordinals in `OmegaOne`. -/
+theorem exists_unbounded_le_of_regressive
+    (f : {μ : OmegaOne // IsSuccLimit μ} → OmegaOne)
+    (hf : ∀ l, f l < l.val) :
+    ∃ γ : OmegaOne, ∀ β : OmegaOne, ∃ l : {μ : OmegaOne // IsSuccLimit μ},
+      β < l.val ∧ f l ≤ γ := by
+  by_contra h
+  push Not at h
+  choose b hb using h
+  let hfn : OmegaOne → OmegaOne := fun γ ↦ max γ (b γ)
+  let c : ℕ → OmegaOne := Nat.rec ⊥ (fun _ x ↦ Order.succ (hfn x))
+  have hc_lt : ∀ j, c j < c (j + 1) := fun j ↦
+    lt_of_le_of_lt (le_max_left _ _) (Order.lt_succ (hfn (c j)))
+  have hbdd : BddAbove (range c) := OmegaOne.bddAbove_of_countable (countable_range c)
+  let lam : OmegaOne := ⨆ j, c j
+  have hle_lam : ∀ j, c j ≤ lam := fun j ↦ le_ciSup hbdd j
+  have hlt_lam : ∀ j, c j < lam := fun j ↦ lt_of_lt_of_le (hc_lt j) (hle_lam (j + 1))
+  have hlam_lim : IsSuccLimit lam := by
+    rw [isSuccLimit_iff, not_isMin_iff, isSuccPrelimit_iff_succ_lt]
+    refine ⟨⟨c 0, hlt_lam 0⟩, fun α hα ↦ ?_⟩
+    have hex : ∃ j, α < c j := by
+      by_contra hle
+      push Not at hle
+      exact not_le.2 hα (ciSup_le hle)
+    obtain ⟨j, hj⟩ := hex
+    exact lt_of_le_of_lt (Order.succ_le_of_lt hj) (hlt_lam j)
+  let l : {μ : OmegaOne // IsSuccLimit μ} := ⟨lam, hlam_lim⟩
+  have hfl_lt : f l < lam := hf l
+  have hex : ∃ j, f l < c j := by
+    by_contra hle
+    push Not at hle
+    exact not_le.2 hfl_lt (ciSup_le hle)
+  obtain ⟨j, hj⟩ := hex
+  have hle_b : lam ≤ b (c j) :=
+    le_of_not_gt fun hgt ↦ not_lt_of_ge (le_of_lt hj) (hb (c j) l hgt)
+  have hle_hfn : lam ≤ hfn (c j) := hle_b.trans (le_max_right _ _)
+  have hlt_next : lam < c (j + 1) := lt_of_le_of_lt hle_hfn (Order.lt_succ (hfn (c j)))
+  exact not_lt_of_ge (hle_lam (j + 1)) hlt_next
+
+/-- The space is not countably metacompact. -/
+theorem not_countablyMetacompactSpace : ¬ CountablyMetacompactSpace OmegaOneDoubledLimits := by
+  intro h
+  let F : ℕ → Set OmegaOneDoubledLimits := fun n ↦
+    {x | ∃ l k, n ≤ k ∧ x = dbl l k}
+  have hFc : ∀ n, IsClosed (F n) := by
+    intro n
+    rw [← isOpen_compl_iff]
+    refine ⟨?_, fun l k _ ↦ ⟨⊥, bot_lt_iff_ne_bot.2 (fun h0 ↦
+      l.property.not_isMin (h0 ▸ isMin_bot)),
+      fun β _ _ hF ↦ by rcases hF with ⟨_, _, _, hEq⟩; simp at hEq⟩⟩
+    have : {a : OmegaOne | ord a ∈ (F n)ᶜ} = univ := by
+      ext a; simp [F]
+    rw [this]; exact isOpen_univ
+  have hFm : Antitone F := by
+    intro m n hmn x ⟨l, k, hnk, hEq⟩
+    exact ⟨l, k, hmn.trans hnk, hEq⟩
+  have hFempty : ⋂ n, F n = ∅ := by
+    refine eq_empty_iff_forall_notMem.2 fun x hx ↦ ?_
+    obtain ⟨l, k, -, rfl⟩ := mem_iInter.1 hx 0
+    obtain ⟨l', k', hk', hEq⟩ := mem_iInter.1 hx (k + 1)
+    injection hEq with _ hkk
+    omega
+  obtain ⟨G, hGo, hFG, hGempty⟩ :=
+    exists_open_supersets_of_countablyMetacompactSpace F hFc hFm hFempty
+  have hstep : ∀ n : ℕ, ∃ γ : OmegaOne, ∀ β : OmegaOne, γ < β → ord β ∈ G n := by
+    intro n
+    have hreg : ∀ l : {μ : OmegaOne // IsSuccLimit μ},
+        ∃ α < l.val, ∀ β, α < β → β < l.val → ord β ∈ G n := fun l ↦
+      (hGo n).2 l n (hFG n ⟨l, n, le_rfl, rfl⟩)
+    choose f hf_lt hf_mem using hreg
+    obtain ⟨γ, hγ⟩ := exists_unbounded_le_of_regressive f hf_lt
+    refine ⟨γ, fun β hγβ ↦ ?_⟩
+    obtain ⟨l, hβl, hfl⟩ := hγ β
+    exact hf_mem l β (lt_of_le_of_lt hfl hγβ) hβl
+  choose γ hγ using hstep
+  obtain ⟨γ₀, hγ₀⟩ := OmegaOne.bddAbove_of_countable (countable_range γ)
+  obtain ⟨β, hγ₀β⟩ := exists_gt γ₀
+  have hmem : ord β ∈ ⋂ n, G n :=
+    mem_iInter.2 fun n ↦ hγ n β (lt_of_le_of_lt (hγ₀ ⟨n, rfl⟩) hγ₀β)
+  rw [hGempty] at hmem
+  exact hmem
+
+/-! ### Infinitely many homeomorphism orbits (Cantor–Bendixson rank) -/
+
+/-- The `n`-th iterated derived set of a subset `s` in a topological space. -/
+def cbIter {X : Type*} [TopologicalSpace X] : ℕ → Set X → Set X
+  | 0, s => s
+  | n + 1, s => {x | AccPt x (𝓟 (cbIter n s))}
+
+theorem homeomorph_image_cbIter {X : Type*} [TopologicalSpace X] (e : X ≃ₜ X)
+    (n : ℕ) (s : Set X) : e '' cbIter n s = cbIter n (e '' s) := by
+  induction n with
+  | zero => rfl
+  | succ n ih =>
+    ext y
+    constructor
+    · rintro ⟨x, hx, rfl⟩
+      rw [cbIter, mem_ofPred_eq, accPt_iff_nhds] at hx ⊢
+      intro U hU
+      obtain ⟨z, ⟨hzU, hzs⟩, hzx⟩ := hx (e ⁻¹' U) (e.continuous.continuousAt.preimage_mem_nhds hU)
+      exact ⟨e z, ⟨hzU, ih ▸ mem_image_of_mem e hzs⟩, fun h ↦ hzx (e.injective h)⟩
+    · intro hy
+      refine ⟨e.symm y, ?_, e.apply_symm_apply y⟩
+      rw [cbIter, mem_ofPred_eq, accPt_iff_nhds] at hy ⊢
+      intro U hU
+      have hU' : e.symm ⁻¹' U ∈ 𝓝 y := e.symm.continuous.continuousAt.preimage_mem_nhds hU
+      obtain ⟨z, ⟨hzU, hzs⟩, hzy⟩ := hy (e.symm ⁻¹' U) hU'
+      rw [← ih] at hzs
+      rcases hzs with ⟨w, hw, rfl⟩
+      refine ⟨w, ⟨?_, hw⟩, fun h ↦ hzy (by rw [h, e.apply_symm_apply])⟩
+      simpa using hzU
+
+theorem homeomorph_mem_cbIter_univ {X : Type*} [TopologicalSpace X] (e : X ≃ₜ X)
+    (n : ℕ) (x : X) : x ∈ cbIter n univ ↔ e x ∈ cbIter n univ := by
+  have h := homeomorph_image_cbIter e n univ
+  rw [image_univ, e.surjective.range_eq] at h
+  constructor
+  · intro hx
+    rw [← h]
+    exact ⟨x, hx, rfl⟩
+  · intro hx
+    rw [← h] at hx
+    rcases hx with ⟨y, hy, hxy⟩
+    exact e.injective hxy ▸ hy
+
+theorem ord_mem_cbIter_iff (n : ℕ) (a : OmegaOne) :
+    ord a ∈ cbIter n (univ : Set OmegaOneDoubledLimits) ↔
+      a ∈ cbIter n (univ : Set OmegaOne) := by
+  induction n generalizing a with
+  | zero => simp [cbIter]
+  | succ n ih =>
+    simp only [cbIter, mem_ofPred_eq, accPt_iff_nhds]
+    constructor
+    · intro h U hU
+      have hU' : ord '' U ∈ 𝓝 (ord a) := isOpenEmbedding_ord.isOpenMap.image_mem_nhds hU
+      obtain ⟨y, ⟨⟨b, hbU, rfl⟩, hy⟩, hne⟩ := h (ord '' U) hU'
+      exact ⟨b, ⟨hbU, (ih b).1 hy⟩, fun hba ↦ hne (congrArg ord hba)⟩
+    · intro h U hU
+      have hU' : ord ⁻¹' U ∈ 𝓝 a := continuous_ord.continuousAt.preimage_mem_nhds hU
+      obtain ⟨b, ⟨hbU, hb⟩, hne⟩ := h (ord ⁻¹' U) hU'
+      exact ⟨ord b, ⟨hbU, (ih b).2 hb⟩, fun hba ↦ hne (by injection hba)⟩
+
+theorem omega_pow_lt_omega1 (n : ℕ) : (ω : Ordinal.{0}) ^ (n : Ordinal.{0}) < ω₁ := by
+  induction n with
+  | zero =>
+    simpa using Ordinal.one_lt_omega0.trans omega0_lt_omega_one
+  | succ n ih =>
+    rw [Nat.cast_succ, Ordinal.opow_add_one]
+    have hlt_iff : ∀ x : Ordinal.{0}, x < ω₁ ↔ x.card < Cardinal.aleph 1 := fun x ↦ by
+      rw [← Cardinal.ord_aleph, Cardinal.lt_ord]
+    rw [hlt_iff] at ih ⊢
+    rw [Ordinal.card_mul]
+    have h1 : (ω : Ordinal.{0}).card < Cardinal.aleph 1 :=
+      (hlt_iff ω).1 omega0_lt_omega_one
+    exact Cardinal.mul_lt_of_lt (Cardinal.aleph0_le_aleph 1) ih h1
+
+/-- If an ordinal `o` is not a left multiple of `ω ^ (n + 1)`, then some `c < o` separates `o` from
+all smaller left multiples of `ω ^ n`. -/
+theorem exists_gap_of_mod_ne_zero (n : ℕ) {o : Ordinal.{0}}
+    (hr_ne : o % ((ω : Ordinal.{0}) ^ ((n + 1 : ℕ) : Ordinal.{0})) ≠ 0) :
+    ∃ c : Ordinal.{0}, c < o ∧ ∀ x : Ordinal.{0}, c < x → x < o →
+      ¬ ∃ t : Ordinal.{0}, x = (ω : Ordinal.{0}) ^ (n : Ordinal.{0}) * t := by
+  set p : Ordinal.{0} := (ω : Ordinal.{0}) ^ (n : Ordinal.{0})
+  set p1 : Ordinal.{0} := (ω : Ordinal.{0}) ^ ((n + 1 : ℕ) : Ordinal.{0})
+  have hp_pos : 0 < p := Ordinal.opow_pos _ Ordinal.omega0_pos
+  have hp1_eq : p1 = p * ω := by
+    dsimp only [p1, p]
+    rw [Nat.cast_succ, Ordinal.opow_add_one]
+  have hp1_pos : 0 < p1 := Ordinal.opow_pos _ Ordinal.omega0_pos
+  let q := o / p1
+  let r := o % p1
+  have hdiv : p1 * q + r = o := Ordinal.div_add_mod o p1
+  have hr_lt : r < p1 := Ordinal.mod_lt o (ne_of_gt hp1_pos)
+  let k := r / p
+  let s := r % p
+  have hrdiv : p * k + s = r := Ordinal.div_add_mod r p
+  have hs_lt : s < p := Ordinal.mod_lt r (ne_of_gt hp_pos)
+  have hk_lt_omega : k < ω := by
+    by_contra hge
+    have h1 : p * ω ≤ p * k := mul_le_mul_right (le_of_not_gt hge) p
+    have h2 : p1 ≤ r := by
+      rw [hp1_eq, ← hrdiv]
+      exact h1.trans (le_add_right le_rfl)
+    exact not_lt_of_ge h2 hr_lt
+  obtain ⟨m, hkm⟩ := Ordinal.lt_omega0.1 hk_lt_omega
+  by_cases hs0 : s = 0
+  · have hm_pos : 0 < m := by
+      by_contra hm0
+      have hm0' : m = 0 := Nat.eq_zero_of_le_zero (le_of_not_gt hm0)
+      have : r = 0 := by rw [← hrdiv, hkm, hm0', hs0]; simp
+      exact hr_ne this
+    refine ⟨p1 * q + p * ((m - 1 : ℕ) : Ordinal.{0}), ?_, ?_⟩
+    · rw [← hdiv, ← hrdiv, hkm, hs0, add_zero]
+      exact add_lt_add_right
+        ((mul_lt_mul_iff_right₀ hp_pos).2 (Nat.cast_lt.2 (Nat.sub_lt hm_pos Nat.one_pos))) _
+    · rintro x hx1 hx2 ⟨t, rfl⟩
+      rw [← hdiv, ← hrdiv, hkm, hs0, add_zero, hp1_eq, mul_assoc, ← mul_add] at hx2
+      rw [hp1_eq, mul_assoc, ← mul_add] at hx1
+      have ht1 : ω * q + ((m - 1 : ℕ) : Ordinal.{0}) < t :=
+        (mul_lt_mul_iff_right₀ hp_pos).1 hx1
+      have ht2 : t < ω * q + (m : Ordinal.{0}) :=
+        (mul_lt_mul_iff_right₀ hp_pos).1 hx2
+      have hsucc : Order.succ (ω * q + ((m - 1 : ℕ) : Ordinal.{0})) =
+          ω * q + (m : Ordinal.{0}) := by
+        rw [Order.succ_eq_add_one, add_assoc]
+        congr 1
+        rw [← Nat.cast_add_one, Nat.sub_add_cancel hm_pos]
+      exact not_lt_of_ge (hsucc ▸ Order.succ_le_of_lt ht1) ht2
+  · refine ⟨p1 * q + p * k, ?_, ?_⟩
+    · rw [← hdiv, ← hrdiv]
+      exact add_lt_add_right
+        (lt_add_of_pos_right _ (pos_iff_ne_zero.2 hs0)) _
+    · rintro x hx1 hx2 ⟨t, rfl⟩
+      rw [hp1_eq, mul_assoc, ← mul_add] at hx1
+      have ht1 : ω * q + k < t := (mul_lt_mul_iff_right₀ hp_pos).1 hx1
+      have ht_ge : ω * q + k + 1 ≤ t := by
+        rw [← Order.succ_eq_add_one]
+        exact Order.succ_le_of_lt ht1
+      have hx_ge : p * (ω * q + k) + p ≤ p * t := by
+        have := mul_le_mul_right ht_ge p
+        rwa [mul_add, mul_one] at this
+      have ho_lt : o < p * (ω * q + k) + p := by
+        rw [← hdiv, ← hrdiv, hp1_eq, mul_assoc, ← add_assoc, ← mul_add]
+        exact add_lt_add_right hs_lt _
+      exact not_lt_of_ge (hx_ge.trans (le_of_lt hx2)) ho_lt
+
+theorem mem_cbIter_omegaOne_iff (n : ℕ) (a : OmegaOne) :
+    a ∈ cbIter n (univ : Set OmegaOne) ↔
+      (n = 0 ∨ a ≠ ⊥) ∧
+        ∃ q : Ordinal.{0}, OmegaOne.toOrd a = (ω : Ordinal.{0}) ^ (n : Ordinal.{0}) * q := by
+  induction n generalizing a with
+  | zero =>
+    simp [cbIter]
+  | succ n ih =>
+    constructor
+    · intro ha
+      have ha_ne : a ≠ ⊥ := by
+        intro hbot
+        subst hbot
+        rw [cbIter, mem_ofPred_eq, accPt_iff_nhds] at ha
+        obtain ⟨b, ⟨hb, -⟩, hne⟩ :=
+          ha (Iic ⊥) ((OmegaOne.isOpen_Iic ⊥).mem_nhds (mem_Iic.2 le_rfl))
+        exact hne (le_bot_iff.1 (mem_Iic.1 hb))
+      refine ⟨Or.inr ha_ne, ?_⟩
+      set o : Ordinal.{0} := OmegaOne.toOrd a
+      set p1 : Ordinal.{0} := (ω : Ordinal.{0}) ^ ((n + 1 : ℕ) : Ordinal.{0})
+      have hdiv : p1 * (o / p1) + o % p1 = o := Ordinal.div_add_mod o p1
+      suffices hr0 : o % p1 = 0 by
+        exact ⟨o / p1, by simpa [hr0] using hdiv.symm⟩
+      by_contra hr_ne
+      obtain ⟨c, hco, hno⟩ := exists_gap_of_mod_ne_zero n hr_ne
+      let cPt : OmegaOne := OmegaOne.mk ⟨c, hco.trans (OmegaOne.toOrd_lt_omega_one a)⟩
+      have hcPt_lt : cPt < a := OmegaOne.toOrd_lt_toOrd.1 (by simpa [cPt] using hco)
+      rw [cbIter, mem_ofPred_eq, accPt_iff_nhds] at ha
+      obtain ⟨b, ⟨hbU, hb_cb⟩, hb_ne⟩ := ha (Ioc cPt a)
+        ((isOpen_Ioi.inter (OmegaOne.isOpen_Iic a)).mem_nhds ⟨hcPt_lt, mem_Iic.2 le_rfl⟩)
+      have hb_lt : b < a := lt_of_le_of_ne hbU.2 hb_ne
+      obtain ⟨-, t, ht⟩ := (ih b).1 hb_cb
+      exact hno (OmegaOne.toOrd b) (by simpa [cPt] using OmegaOne.toOrd_lt_toOrd.2 hbU.1)
+        (OmegaOne.toOrd_lt_toOrd.2 hb_lt) ⟨t, ht⟩
+    · rintro ⟨h0ne, q, hq⟩
+      have ha_ne : a ≠ ⊥ := h0ne.resolve_left (Nat.succ_ne_zero n)
+      have ho_pos : 0 < OmegaOne.toOrd a := by
+        rw [pos_iff_ne_zero]
+        intro h0
+        apply ha_ne
+        exact OmegaOne.toOrd_injective (by rw [h0, toOrd_bot])
+      have hq_pos : 0 < q := by
+        rw [pos_iff_ne_zero]
+        intro hq0
+        rw [hq0, mul_zero] at hq
+        exact (ne_of_gt ho_pos) hq
+      rw [cbIter, mem_ofPred_eq, accPt_iff_nhds]
+      intro U hU
+      have hlt_a : ∃ x, x < a := ⟨⊥, bot_lt_iff_ne_bot.2 ha_ne⟩
+      obtain ⟨α, γ, ⟨hαa, haγ⟩, hIoo⟩ :=
+        (mem_nhds_iff_exists_Ioo_subset' hlt_a (exists_gt a)).1 hU
+      have hα_lt : OmegaOne.toOrd α < OmegaOne.toOrd a := OmegaOne.toOrd_lt_toOrd.2 hαa
+      set p : Ordinal.{0} := (ω : Ordinal.{0}) ^ (n : Ordinal.{0})
+      have hp_pos : 0 < p := Ordinal.opow_pos _ Ordinal.omega0_pos
+      have hp1_eq : (ω : Ordinal.{0}) ^ ((n + 1 : ℕ) : Ordinal.{0}) = p * ω := by
+        dsimp only [p]
+        rw [Nat.cast_succ, Ordinal.opow_add_one]
+      have hex : ∃ x : Ordinal.{0}, OmegaOne.toOrd α < x ∧ x < OmegaOne.toOrd a ∧
+          0 < x ∧ ∃ t : Ordinal.{0}, x = p * t := by
+        by_cases hlim : IsSuccLimit q
+        · have hsup : ∃ q' < q,
+              OmegaOne.toOrd α < (ω : Ordinal.{0}) ^ ((n + 1 : ℕ) : Ordinal.{0}) * q' := by
+            by_contra hle
+            push Not at hle
+            have hle' :
+                (ω : Ordinal.{0}) ^ ((n + 1 : ℕ) : Ordinal.{0}) * q ≤ OmegaOne.toOrd α := by
+              rw [← hlim.sSup_Iio, Ordinal.mul_sSup]
+              refine csSup_le ?_ ?_
+              · exact ⟨_, ⟨0, hq_pos, rfl⟩⟩
+              · rintro _ ⟨q', hq', rfl⟩
+                exact hle q' hq'
+            exact not_lt_of_ge (hq.symm ▸ hle') hα_lt
+          obtain ⟨q', hq'q, hαq'⟩ := hsup
+          let q'' := max q' 1
+          have hq''_lt : q'' < q := max_lt hq'q (by
+            have := hlim.succ_lt hq_pos
+            simpa [Order.succ_eq_add_one] using this)
+          refine ⟨(ω : Ordinal.{0}) ^ ((n + 1 : ℕ) : Ordinal.{0}) * q'', ?_, ?_, ?_, ?_⟩
+          · exact lt_of_lt_of_le hαq' (mul_le_mul_right (le_max_left _ _) _)
+          · rw [hq]
+            exact (mul_lt_mul_iff_right₀ (Ordinal.opow_pos _ Ordinal.omega0_pos)).2 hq''_lt
+          · exact mul_pos (Ordinal.opow_pos _ Ordinal.omega0_pos)
+              (lt_of_lt_of_le zero_lt_one (le_max_right _ _))
+          · exact ⟨ω * q'', by rw [hp1_eq, mul_assoc]⟩
+        · have hnotpre : ¬ IsSuccPrelimit q := fun hpre ↦
+            hlim ((isSuccLimit_iff q).2 ⟨not_isMin_iff.2 ⟨0, hq_pos⟩, hpre⟩)
+          rw [isSuccPrelimit_iff_succ_lt] at hnotpre
+          push Not at hnotpre
+          obtain ⟨q₀, hq₀_lt, hq₀_ge⟩ := hnotpre
+          have hq₀ : q = Order.succ q₀ := le_antisymm hq₀_ge (Order.succ_le_of_lt hq₀_lt)
+          have hsup : ∃ m : ℕ, OmegaOne.toOrd α <
+              (ω : Ordinal.{0}) ^ ((n + 1 : ℕ) : Ordinal.{0}) * q₀ +
+                p * ((m + 1 : ℕ) : Ordinal.{0}) := by
+            by_contra hle
+            push Not at hle
+            have hle_sum :
+                (ω : Ordinal.{0}) ^ ((n + 1 : ℕ) : Ordinal.{0}) * q ≤ OmegaOne.toOrd α := by
+              rw [hq₀, Ordinal.mul_succ, hp1_eq]
+              have hω : ω = ⨆ m : ℕ, ((m + 1 : ℕ) : Ordinal.{0}) := by
+                have hbdd : BddAbove (range fun m : ℕ ↦ ((m + 1 : ℕ) : Ordinal.{0})) :=
+                  ⟨ω, by rintro _ ⟨m, rfl⟩; exact le_of_lt (Ordinal.natCast_lt_omega0 (m + 1))⟩
+                refine le_antisymm ?_
+                  (ciSup_le fun m ↦ le_of_lt (Ordinal.natCast_lt_omega0 (m + 1)))
+                rw [Ordinal.omega0_le]
+                intro k
+                exact le_trans (Nat.cast_le.2 (Nat.le_succ k)) (le_ciSup hbdd k)
+              have hmul : p * ω = ⨆ m : ℕ, p * ((m + 1 : ℕ) : Ordinal.{0}) := by
+                rw [hω]
+                exact Ordinal.mul_iSup p _
+              have hadd : p * ω * q₀ + p * ω =
+                  ⨆ m : ℕ, (p * ω * q₀ + p * ((m + 1 : ℕ) : Ordinal.{0})) := by
+                rw [hmul, Ordinal.add_iSup]
+              rw [hadd]
+              exact ciSup_le fun m ↦ by simpa [hp1_eq, p] using hle m
+            exact not_lt_of_ge (hq.symm ▸ hle_sum) hα_lt
+          obtain ⟨m, hm⟩ := hsup
+          refine ⟨(ω : Ordinal.{0}) ^ ((n + 1 : ℕ) : Ordinal.{0}) * q₀ +
+              p * ((m + 1 : ℕ) : Ordinal.{0}), hm, ?_, ?_, ?_⟩
+          · rw [hq, hq₀, Ordinal.mul_succ, hp1_eq]
+            exact add_lt_add_right
+              ((mul_lt_mul_iff_right₀ hp_pos).2 (Ordinal.natCast_lt_omega0 (m + 1))) _
+          · have hm_pos : (0 : Ordinal.{0}) < ((m + 1 : ℕ) : Ordinal.{0}) := by
+              rw [Nat.cast_succ]
+              exact lt_of_le_of_lt zero_le (lt_add_of_pos_right _ zero_lt_one)
+            exact lt_of_le_of_lt zero_le
+              (lt_add_of_pos_right _ (mul_pos hp_pos hm_pos))
+          · exact ⟨ω * q₀ + ((m + 1 : ℕ) : Ordinal.{0}), by rw [hp1_eq, mul_assoc, mul_add]⟩
+      obtain ⟨x, hαx, hxa, hxpos, t, hxt⟩ := hex
+      let b : OmegaOne := OmegaOne.mk ⟨x, hxa.trans (OmegaOne.toOrd_lt_omega_one a)⟩
+      have hαb : α < b := OmegaOne.toOrd_lt_toOrd.1 (by simpa [b] using hαx)
+      have hba : b < a := OmegaOne.toOrd_lt_toOrd.1 (by simpa [b] using hxa)
+      have hb_ne_bot : b ≠ ⊥ := by
+        intro hbot
+        have : x = 0 := by
+          have := congrArg OmegaOne.toOrd hbot
+          simpa [b] using this
+        exact (ne_of_gt hxpos) this
+      refine ⟨b, ⟨hIoo ⟨hαb, hba.trans haγ⟩, ?_⟩, ne_of_lt hba⟩
+      exact (ih b).2 ⟨Or.inr hb_ne_bot, t, by simpa [b] using hxt⟩
+
+/-- The space does not have finitely many homeomorphism orbits: the points `ord (ω ^ n)` lie in
+pairwise distinct orbits by Cantor–Bendixson rank. -/
+theorem not_finitelyManyOrbitsSpace : ¬ FinitelyManyOrbitsSpace OmegaOneDoubledLimits := by
+  intro h
+  have : Finite (Quotient (homeoOrbitSetoid OmegaOneDoubledLimits)) := h.out
+  let seq : ℕ → Quotient (homeoOrbitSetoid OmegaOneDoubledLimits) := fun n ↦
+    Quotient.mk (homeoOrbitSetoid OmegaOneDoubledLimits)
+      (ord (OmegaOne.mk ⟨(ω : Ordinal.{0}) ^ (n : Ordinal.{0}), omega_pow_lt_omega1 n⟩))
+  have hinj : Function.Injective seq := by
+    intro m n hmn
+    obtain ⟨e, he⟩ := Quotient.exact hmn
+    have hmem : ∀ k : ℕ,
+        ord (OmegaOne.mk ⟨(ω : Ordinal.{0}) ^ (k : Ordinal.{0}), omega_pow_lt_omega1 k⟩) ∈
+          cbIter k (univ : Set OmegaOneDoubledLimits) := by
+      intro k
+      rw [ord_mem_cbIter_iff, mem_cbIter_omegaOne_iff]
+      refine ⟨Or.inr (fun hbot ↦ ?_), 1, by simp⟩
+      have h0 : (ω : Ordinal.{0}) ^ (k : Ordinal.{0}) = 0 := by
+        have := congrArg OmegaOne.toOrd hbot
+        simp at this
+      exact (ne_of_gt (Ordinal.opow_pos _ Ordinal.omega0_pos)) h0
+    have hnotmem : ∀ k j : ℕ, k < j →
+        ord (OmegaOne.mk ⟨(ω : Ordinal.{0}) ^ (k : Ordinal.{0}), omega_pow_lt_omega1 k⟩) ∉
+          cbIter j (univ : Set OmegaOneDoubledLimits) := by
+      intro k j hkj hmem'
+      rw [ord_mem_cbIter_iff, mem_cbIter_omegaOne_iff] at hmem'
+      obtain ⟨-, q, hq⟩ := hmem'
+      simp only [OmegaOne.toOrd_mk] at hq
+      have hq_pos : 0 < q := by
+        rw [pos_iff_ne_zero]
+        intro hq0
+        rw [hq0, mul_zero] at hq
+        exact (ne_of_gt (Ordinal.opow_pos _ Ordinal.omega0_pos)) hq
+      have hle : (ω : Ordinal.{0}) ^ (j : Ordinal.{0}) ≤
+          (ω : Ordinal.{0}) ^ (k : Ordinal.{0}) := by
+        rw [hq]
+        exact Ordinal.le_mul_left _ hq_pos
+      have hlt : (ω : Ordinal.{0}) ^ (k : Ordinal.{0}) <
+          (ω : Ordinal.{0}) ^ (j : Ordinal.{0}) := by
+        have hstep : ∀ d : ℕ, (ω : Ordinal.{0}) ^ (d : Ordinal.{0}) <
+            (ω : Ordinal.{0}) ^ ((d + 1 : ℕ) : Ordinal.{0}) := fun d ↦ by
+          rw [Nat.cast_succ, Ordinal.opow_add_one]
+          have := (mul_lt_mul_iff_right₀ (Ordinal.opow_pos (d : Ordinal.{0}) Ordinal.omega0_pos)).2
+            Ordinal.one_lt_omega0
+          simpa only [mul_one] using this
+        exact strictMono_nat_of_lt_succ hstep hkj
+      exact not_lt_of_ge hle hlt
+    by_contra hne
+    rcases lt_or_gt_of_ne hne with hlt | hgt
+    · have h1 := (homeomorph_mem_cbIter_univ e n _).2 (he ▸ hmem n)
+      exact hnotmem m n hlt h1
+    · have h1 := (homeomorph_mem_cbIter_univ e m _).1 (hmem m)
+      rw [he] at h1
+      exact hnotmem n m hgt h1
+  have : Finite ℕ := Finite.of_injective seq hinj
+  exact not_finite ℕ
+
+end OmegaOneDoubledLimits
+
+end TopologyByExample

@@ -73,6 +73,7 @@ public import TopologyByExample.Spaces.JiaDcpo
 public import TopologyByExample.Spaces.LeftRay
 public import TopologyByExample.Spaces.LexicographicHomogeneous
 public import TopologyByExample.Spaces.LexicographicIntegerOmegaOne
+public import TopologyByExample.Spaces.LexicographicPlaneGroup
 public import TopologyByExample.Spaces.ListWedge
 public import TopologyByExample.Spaces.LongCircle
 public import TopologyByExample.Spaces.LongRay
@@ -1546,6 +1547,23 @@ example : Nonempty TopologyByExample.LexicographicIntegerOmegaOne :=
     inferInstance
 -- Condition nontrivial of lexicographic-integer-omega-one
 example : Nontrivial TopologyByExample.LexicographicIntegerOmegaOne :=
+    inferInstance
+-- lexicographic-plane
+noncomputable example : TopologicalSpace TopologyByExample.LexicographicPlane.X := inferInstance
+-- lexicographic-plane: admits-topological-group-structure = true
+example : TopologyByExample.AdmitsTopologicalGroupStructure TopologyByExample.LexicographicPlane.X :=
+    TopologyByExample.LexicographicPlane.admitsTopologicalGroupStructure_X
+-- lexicographic-plane: has-countable-dispersion-set = false
+example : ¬(TopologyByExample.HasCountableDispersionSet TopologyByExample.LexicographicPlane.X) :=
+    TopologyByExample.LexicographicPlane.not_hasCountableDispersionSet_X
+-- lexicographic-plane: linearly-orderable = true
+example : ∃ o : LinearOrder TopologyByExample.LexicographicPlane.X, @OrderTopology TopologyByExample.LexicographicPlane.X _ o.toPreorder :=
+    TopologyByExample.LexicographicPlane.linearlyOrderable_X
+-- Condition nonempty of lexicographic-plane
+example : Nonempty TopologyByExample.LexicographicPlane.X :=
+    inferInstance
+-- Condition nontrivial of lexicographic-plane
+example : Nontrivial TopologyByExample.LexicographicPlane.X :=
     inferInstance
 -- list-wedge-solomon-bouquet
 noncomputable example : TopologicalSpace TopologyByExample.ListWedge.Solomon := inferInstance

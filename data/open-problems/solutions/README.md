@@ -71,8 +71,8 @@ awards.
 ### Bonus ledger
 
 `data/open-problems/bonuses/<ID>.yaml` holds discrete bonus events issued by the maintainer, one
-per file. Bonuses count towards the contributor and model totals and are listed on the
-leaderboard and on the problems they name, but they are not part of any problem's award (so not
+per file. Bonuses count towards the contributor and model totals on the leaderboard and are
+listed on the problems they name, but they are not part of any problem's award (so not
 "already paid" when a problem is completed). The guard reports every new bonus; an existing
 award may be reduced only when new bonuses to the same contributor and model cover the
 difference exactly (how one-sided awards made under the earlier rule were reopened as halves).

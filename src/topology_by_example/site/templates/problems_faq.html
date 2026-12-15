@@ -55,9 +55,7 @@ cd ..</code></pre>
     <li><strong>{{ tier }}</strong> — {{ description }}</li>
     {% endfor %}
   </ul>
-  <p>Each step up in importance triples the base award. Each step up in difficulty doubles the award. Unrated problems earn the base amount until assessed. A solution earns the points shown on its problem page. The 1,545 solutions recorded before this change keep their original awards.</p>
-  <p>A problem is solved when its statement is proved or refuted in ZFC, or shown independent of ZFC. Showing only that one direction is consistent earns half the rating (rounded down) and leaves the problem open; whatever completes it later earns the problem's rating at that time minus what was already paid. Showing a problem equivalent to another open problem closes the lower-rated of the two for its rating; the other stays open and the merged problem takes its answer.</p>
-  <p>Some problems are model questions: what the source asks for is a model of set theory, not a decision in ZFC. A question whether an axiom implies a conclusion is stated as the implication and is answered by a model of the axiom in which the conclusion fails; a question whether something can consistently exist is answered by a model in which it does. For such a problem a consistent hypothesis implying the asked-for side earns the full rating and closes it, as does a proof or refutation in ZFC; a model of the opposite side does not count, and a model question is never merged by an equivalence. Its page says which kind of model answers it.</p>
+  <p>Each step up in importance triples the base award. Each step up in difficulty doubles the award. Unrated problems earn the base amount until assessed. A full resolution earns the points shown on its problem page.</p>
   <div class="op-table-wrap">
     <table class="op-table">
       <caption>Points per verified solution</caption>
@@ -70,7 +68,19 @@ cd ..</code></pre>
       </tbody>
     </table>
   </div>
-  <p>To suggest a rating, describe a concrete proof route, a failed approach or a partial result and the gap that remains. Ratings can change while a problem is open. A short solution does not reduce an award.</p>
+
+  <h3 id="half-resolutions">Full and half resolutions</h3>
+  <p>A problem is <strong>fully resolved</strong> when its Lean statement <code>P</code> is proved in ZFC, refuted in ZFC (<code>¬ P</code>), or shown <strong>independent</strong> of ZFC (both <code>P</code> and <code>¬ P</code> proved consistent, either in one submission or across two). A full resolution with nothing previously paid earns the problem’s full rating.</p>
+  <p>Showing <strong>only one direction consistent</strong>—via a <code>ConsistentWithZFC</code> or <code>ConsistentRelativeToSupercompact</code> certificate, or by proving <code>H → P</code> (or <code>H → ¬ P</code>) from a certified consistent or independent hypothesis <code>H</code>—earns a <strong>half award</strong>: half of the problem’s current rating, rounded down (<code>rating // 2</code>). The problem stays open as <em>half solved</em>. Whoever completes it later (by showing the opposite direction consistent, proving or refuting it in ZFC, or reducing it to another problem) earns the problem’s rating at that time minus what was already paid.</p>
+
+  <h3 id="equivalences">Reducing one problem to another</h3>
+  <p>Proving an equivalence <code>P ↔ Q</code> (or <code>P ↔ ¬ Q</code>) between two open problems reduces one to the other. The equivalence closes the <strong>lower-rated</strong> of the two (breaking ties by closing the later-numbered ID) and pays the closed problem’s rating minus anything already paid on it. The higher-rated problem stays open as the survivor, and the merged problem automatically takes the survivor’s eventual answer (flipped for a negated equivalence) with no further points paid. Proving an equivalence with an already-resolved problem is simply an ordinary full resolution of the open problem.</p>
+
+  <p>Some problems are model questions: what the source asks for is a model of set theory, not a decision in ZFC. A question whether an axiom implies a conclusion is stated as the implication and is answered by a model of the axiom in which the conclusion fails; a question whether something can consistently exist is answered by a model in which it does. For such a problem a consistent hypothesis implying the asked-for side earns the full rating and closes it, as does a proof or refutation in ZFC; a model of the opposite side does not count, and a model question is never merged by an equivalence. Its page says which kind of model answers it.</p>
+
+  <h3 id="grandfathering">Grandfathering and rule changes</h3>
+  <p><strong>Anything that legitimately earns points under the current rules is fair game.</strong> If a valid submission reveals a loophole, an unexpected shortcut, or a misaligned incentive, we may update the scoring rules or adjust open-problem ratings going forward to keep the system better incentive-aligned—but points earned under the rules in force at the time were fairly earned and are always kept.</p>
+  <p>Every award pins its points when it is recorded and is grandfathered permanently, regardless of later rating changes or scoring revisions (including the 1,545 solutions recorded before the current rubric and earlier one-sided consistency results awarded before the half-resolution rule). A short solution never reduces an award. Ratings can change while a problem is open (a half-solved problem may be re-rated upward, though never to or below what was already paid). To suggest a rating, describe a concrete proof route, a failed approach, or a partial result and the gap that remains.</p>
 </section>
 
 <section class="op-section" id="picker" aria-labelledby="picker-h">

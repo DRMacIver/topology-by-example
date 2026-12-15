@@ -61,6 +61,7 @@ public import TopologyByExample.Spaces.TwoLimitSequence
 import TopologyByExample.Theorems.AlexandrovSpaces
 import TopologyByExample.Theorems.ArcConnectedness
 import TopologyByExample.Theorems.ArcTransfers
+import TopologyByExample.Theorems.BlockPermutations
 import TopologyByExample.Theorems.BoundedClosedHausdorff
 import TopologyByExample.Theorems.CWComplexProperties
 import TopologyByExample.Theorems.CauchySequenceCompletion
@@ -109,6 +110,7 @@ import TopologyByExample.Theorems.IntervalGaps
 import TopologyByExample.Theorems.KappaDowker.Basic
 import TopologyByExample.Theorems.KappaDowker.Cardinals
 import TopologyByExample.Theorems.KappaDowker.Normal
+import TopologyByExample.Theorems.Lawrence.PressingDown
 import TopologyByExample.Theorems.LinesWithOrigins
 import TopologyByExample.Theorems.LinkedFilterRecursion
 import TopologyByExample.Theorems.LocalProperties
@@ -612,10 +614,10 @@ private theorem factM3DGBUXPJDL6 : ¬(PrespectralSpace (sp5QBKLMJAZZTK)) :=
   propLogic6LDRQV7FJAA5 _ _ _ fact3XQQB7EIUS6H («conditional_rule.sum-compact-open-basis» (X := (TopologyByExample.ArensSpace)) (Y := ((TopologyByExample.TwoLimitSequence) × (TopologyByExample.NatUpperSpace))))
 private theorem factIGH2X6AS5JPO : ¬(TopologyByExample.CoherentSpace (sp5QBKLMJAZZTK)) :=
   propLogicEORSNBC7IGRK _ _ _ Shared01.factWPYAUVNOHJ5U («conditional_rule.sum-coherent» (X := (TopologyByExample.ArensSpace)) (Y := ((TopologyByExample.TwoLimitSequence) × (TopologyByExample.NatUpperSpace))))
-private theorem fact64W2DPZ5GUJW : TopologicalSpace.SeparableSpace TopologyByExample.ArensSpace :=
-  propLogic2ONNXVYZFURY _ _ factNI6JCRD3DA7Y (fun _ ↦ «conditional_rule.countable-implies-separable» (X := (TopologyByExample.ArensSpace)))
+private theorem factB3WTBMHYFFZ4 : ¬(TopologyByExample.SigmaLocallyFiniteBase TopologyByExample.ArensSpace) :=
+  propLogicBTI3WTX5LYSO _ _ factHAJ6EUHASKRY (fun _ ↦ «conditional_rule.sigma-locally-finite-base-implies-first-countable» (X := (TopologyByExample.ArensSpace)))
 private theorem factJJLDOKEFGEJ5 : ¬(LocallyConnectedSpace TopologyByExample.ArensSpace) :=
-  propLogicYUWVSCAYAYTS _ _ _ _ factT6CWQP6BP34X fact64W2DPZ5GUJW factIHHVM4K6OCZ6 (fun _ _ _ ↦ «conditional_rule.locally-connected-zero-dimensional-separable-implies-second-countable» (X := (TopologyByExample.ArensSpace)))
+  propLogicT6Q6UI2ZKA6R _ _ _ factT6CWQP6BP34X factB3WTBMHYFFZ4 (fun _ _ ↦ «conditional_rule.locally-connected-zero-dimensional-implies-sigma-locally-finite-base» (X := (TopologyByExample.ArensSpace)))
 private theorem factMZJX3EIHIUCH : ¬(TopologicalSpace.NoetherianSpace TopologyByExample.ArensSpace) :=
   propLogicBTI3WTX5LYSO _ _ factJJLDOKEFGEJ5 (fun _ ↦ «conditional_rule.noetherian-implies-locally-connected» (X := (TopologyByExample.ArensSpace)))
 private theorem fact7OROBS2RSPSW : ¬(TopologicalSpace.NoetherianSpace (sp5QBKLMJAZZTK)) :=

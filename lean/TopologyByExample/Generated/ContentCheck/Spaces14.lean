@@ -48,6 +48,10 @@ public import TopologyByExample.Spaces.CompactHausdorffConvergenceFSpace
 public import TopologyByExample.Spaces.CompleteMetricBiconnected
 public import TopologyByExample.Spaces.CompleteMetricBiconnectedProfile
 public import TopologyByExample.Spaces.CompleteMetricBiconnectedSeparable
+public import TopologyByExample.Spaces.ConeDihedral.CompactOpen
+public import TopologyByExample.Spaces.ConeDihedral.Group
+public import TopologyByExample.Spaces.ConeDihedral.Properties
+public import TopologyByExample.Spaces.ConeDihedral.Space
 public import TopologyByExample.Spaces.ContinuumCube
 public import TopologyByExample.Spaces.ContinuumCubeProducts
 public import TopologyByExample.Spaces.CopiesCoherence
@@ -701,6 +705,41 @@ example (required_pos_ch : Cardinal.continuum.{0} = Cardinal.aleph 1) : Nonempty
 -- Condition nontrivial of complete-metric-biconnected-space
 example (required_pos_ch : Cardinal.continuum.{0} = Cardinal.aleph 1) : Nontrivial (TopologyByExample.CompleteMetricBiconnected.Space required_pos_ch) :=
     TopologyByExample.CompleteMetricBiconnected.nontrivial required_pos_ch
+-- cone-dihedral-space
+noncomputable example : TopologicalSpace TopologyByExample.ConeDihedral.Pt := inferInstance
+-- cone-dihedral-space: abelian-homeomorphism-group = false
+example : ¬(TopologyByExample.AbelianHomeomorphismGroup TopologyByExample.ConeDihedral.Pt) :=
+    TopologyByExample.ConeDihedral.not_abelianHomeomorphismGroup
+-- cone-dihedral-space: compact-open-homeo-group = false
+example : ¬(TopologyByExample.CompactOpenHomeoGroup TopologyByExample.ConeDihedral.Pt) :=
+    TopologyByExample.ConeDihedral.not_compactOpenHomeoGroup
+-- cone-dihedral-space: compact = true
+example : CompactSpace TopologyByExample.ConeDihedral.Pt :=
+    inferInstance
+-- cone-dihedral-space: countable-dense-homogeneous = false
+example : ¬(TopologyByExample.CountableDenseHomogeneousSpace TopologyByExample.ConeDihedral.Pt) :=
+    TopologyByExample.ConeDihedral.not_countableDenseHomogeneousSpace
+-- cone-dihedral-space: countable-homeomorphism-group = true
+example : TopologyByExample.CountableHomeomorphismGroup TopologyByExample.ConeDihedral.Pt :=
+    inferInstance
+-- cone-dihedral-space: t1 = true
+example : T1Space TopologyByExample.ConeDihedral.Pt :=
+    inferInstance
+-- cone-dihedral-space: t2 = false
+example : ¬(T2Space TopologyByExample.ConeDihedral.Pt) :=
+    TopologyByExample.ConeDihedral.not_t2Space
+-- cone-dihedral-space: torsion-homeomorphism-group = false
+example : ¬(TopologyByExample.TorsionHomeomorphismGroup TopologyByExample.ConeDihedral.Pt) :=
+    TopologyByExample.ConeDihedral.not_torsionHomeomorphismGroup
+-- cone-dihedral-space: uniquely-homogeneous = true
+example : TopologyByExample.UniquelyHomogeneousSpace TopologyByExample.ConeDihedral.Pt :=
+    inferInstance
+-- Condition nonempty of cone-dihedral-space
+example : Nonempty TopologyByExample.ConeDihedral.Pt :=
+    inferInstance
+-- Condition nontrivial of cone-dihedral-space
+example : Nontrivial TopologyByExample.ConeDihedral.Pt :=
+    inferInstance
 -- corkscrew-dispersion-tree-rudin
 noncomputable example : TopologicalSpace TopologyByExample.CorkscrewDispersionTreeRudin := inferInstance
 -- corkscrew-dispersion-tree-rudin: cardinality-less-than-c = false

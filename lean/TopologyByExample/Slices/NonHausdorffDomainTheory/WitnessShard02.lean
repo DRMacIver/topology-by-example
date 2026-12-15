@@ -75,6 +75,7 @@ public import TopologyByExample.Spaces.TsabanDSpace
 import TopologyByExample.Theorems.AlexandrovSpaces
 import TopologyByExample.Theorems.ArcConnectedness
 import TopologyByExample.Theorems.ArcTransfers
+import TopologyByExample.Theorems.BlockPermutations
 import TopologyByExample.Theorems.BoundedClosedHausdorff
 import TopologyByExample.Theorems.CWComplexProperties
 import TopologyByExample.Theorems.CauchySequenceCompletion
@@ -123,6 +124,7 @@ import TopologyByExample.Theorems.KCSquare
 import TopologyByExample.Theorems.KappaDowker.Basic
 import TopologyByExample.Theorems.KappaDowker.Cardinals
 import TopologyByExample.Theorems.KappaDowker.Normal
+import TopologyByExample.Theorems.Lawrence.PressingDown
 import TopologyByExample.Theorems.LinesWithOrigins
 import TopologyByExample.Theorems.LinkedFilterRecursion
 import TopologyByExample.Theorems.LowerSetTopology
@@ -2207,7 +2209,7 @@ private theorem fact352TRP4DXIEF : ¬(LocallyCompactSpace TopologyByExample.Cohe
 private theorem fact66DHLFIWZA4G : ¬(PrespectralSpace TopologyByExample.CohenModifiedPlank) :=
   propLogicHSOW4744KAQM _ _ fact352TRP4DXIEF (fun _ ↦ «conditional_rule.compact-open-basis-implies-locally-compact» (X := (TopologyByExample.CohenModifiedPlank)))
 private theorem factA3DW62OFAQKB : TopologyByExample.CoherentSpace TopologyByExample.CohenModifiedPlank :=
-  propLogicOVQ5B3QYRHE2 _ _ factR5AWPJSYDQHE (fun _ ↦ «conditional_rule.kc-implies-coherent» (X := (TopologyByExample.CohenModifiedPlank)))
+  propLogicOVQ5B3QYRHE2 _ _ factND6M2Z3Y67FL (fun _ ↦ «conditional_rule.completely-normal-implies-coherent» (X := (TopologyByExample.CohenModifiedPlank)))
 private theorem factRMHWF24SETLP : ¬(∀ S : Set (Set TopologyByExample.CohenModifiedPlank), (∀ s ∈ S, IsOpen s ∧ s.Nonempty) → S.PairwiseDisjoint id → S.Countable) := TopologyByExample.CohenModifiedPlank.not_countableChainCondition
 private theorem factVAI5GSJ232SO : ¬(TopologicalSpace.NoetherianSpace TopologyByExample.CohenModifiedPlank) :=
   propLogicBTI3WTX5LYSO _ _ factRMHWF24SETLP (fun _ ↦ «conditional_rule.noetherian-implies-ccc» (X := (TopologyByExample.CohenModifiedPlank)))

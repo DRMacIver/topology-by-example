@@ -1,0 +1,14 @@
+problem_id: TBE-OP-0267
+awards:
+- resolution: equivalent
+  equivalent_to: TBE-OP-0064
+  negated: true
+  contributor: Evgenii Pavlov
+  github: ep599
+  agent: Antigravity
+  model: Gemini 4 Neon
+  date: '2026-12-15'
+  points: 180
+  lean_declaration: TopologyByExample.OpenProblems.Solutions.AgyProfilesEquiv7.op0267_iff_not_op0064
+  notes: >-
+    Proves ZfcCompactSequentialInfiniteSequentialOrder is equivalent to the negation of ArhangelskiiFranklinSequentialOrder via the one-point compactification of the disjoint union of compact sequential spaces of arbitrarily high finite sequential order.

@@ -59,6 +59,7 @@ public import TopologyByExample.Spaces.CompactHausdorffHighWeightSpaces
 public import TopologyByExample.Spaces.ConcentricCircles
 public import TopologyByExample.Spaces.CountableCoreExampleBranches
 public import TopologyByExample.Spaces.CountableCoreProfile
+public import TopologyByExample.Spaces.CountableDenseExtensionBingExampleH
 public import TopologyByExample.Spaces.DeletedDiameter
 public import TopologyByExample.Spaces.DeletedOrdinalProperties
 public import TopologyByExample.Spaces.DeletedOrdinalSquare
@@ -173,6 +174,7 @@ public import TopologyByExample.Theorems.CompactHausdorffBatch3Harvest
 public import TopologyByExample.Theorems.CompactHausdorffExamples
 public import TopologyByExample.Theorems.CompactHausdorffProperties
 public import TopologyByExample.Theorems.CompactPathlessCone
+public import TopologyByExample.Theorems.CompactTests
 public import TopologyByExample.Theorems.CompactnessVariants
 public import TopologyByExample.Theorems.CompleteProperties
 public import TopologyByExample.Theorems.CompletelyNormalCoherent
@@ -268,6 +270,7 @@ public import TopologyByExample.Theorems.PSpaces
 public import TopologyByExample.Theorems.PSpacesPermanence
 public import TopologyByExample.Theorems.ParaIsolated
 public import TopologyByExample.Theorems.Paracompactness
+public import TopologyByExample.Theorems.PiBases
 public import TopologyByExample.Theorems.PlankDiscreteEdges
 public import TopologyByExample.Theorems.PointGames
 public import TopologyByExample.Theorems.PolishBiconnectedDispersion
@@ -783,6 +786,35 @@ example : Nonempty TopologyByExample.CompactUltrafilterCantor :=
     inferInstance
 -- Condition nontrivial of compact-ultrafilter-cantor
 example : Nontrivial TopologyByExample.CompactUltrafilterCantor :=
+    inferInstance
+-- countable-dense-extension-bing-example-h
+noncomputable example : TopologicalSpace TopologyByExample.CountableDenseExtensionBingExampleH.Space := inferInstance
+-- countable-dense-extension-bing-example-h: countable-dense-homogeneous = false
+example : ¬(TopologyByExample.CountableDenseHomogeneousSpace TopologyByExample.CountableDenseExtensionBingExampleH.Space) :=
+    TopologyByExample.CountableDenseExtensionBingExampleH.not_countableDenseHomogeneousSpace
+-- countable-dense-extension-bing-example-h: countable-pi-weight = true
+example : TopologyByExample.CountablePiWeight TopologyByExample.CountableDenseExtensionBingExampleH.Space :=
+    TopologyByExample.CountableDenseExtensionBingExampleH.countablePiWeight
+-- countable-dense-extension-bing-example-h: countable-tightness = false
+example : ¬(TopologyByExample.CountablyTightSpace TopologyByExample.CountableDenseExtensionBingExampleH.Space) :=
+    TopologyByExample.CountableDenseExtensionBingExampleH.not_countablyTightSpace
+-- countable-dense-extension-bing-example-h: gdelta-space = true
+example : TopologyByExample.GDeltaSpace TopologyByExample.CountableDenseExtensionBingExampleH.Space :=
+    TopologyByExample.CountableDenseExtensionBingExampleH.gDeltaSpace
+-- countable-dense-extension-bing-example-h: k2-hausdorff = false
+example : ¬(TopologyByExample.CompactTests.KTwoHausdorff TopologyByExample.CountableDenseExtensionBingExampleH.Space) :=
+    TopologyByExample.CountableDenseExtensionBingExampleH.not_kTwoHausdorff
+-- countable-dense-extension-bing-example-h: kc-space = false
+example : ¬(TopologyByExample.KCSpace TopologyByExample.CountableDenseExtensionBingExampleH.Space) :=
+    TopologyByExample.CountableDenseExtensionBingExampleH.not_kcSpace
+-- countable-dense-extension-bing-example-h: t1 = true
+example : T1Space TopologyByExample.CountableDenseExtensionBingExampleH.Space :=
+    TopologyByExample.CountableDenseExtensionBingExampleH.t1Space
+-- Condition nonempty of countable-dense-extension-bing-example-h
+example : Nonempty TopologyByExample.CountableDenseExtensionBingExampleH.Space :=
+    inferInstance
+-- Condition nontrivial of countable-dense-extension-bing-example-h
+example : Nontrivial TopologyByExample.CountableDenseExtensionBingExampleH.Space :=
     inferInstance
 -- countable-power-novak-space
 noncomputable example : TopologicalSpace (ℕ → TopologyByExample.NovakSpace.Carrier) := inferInstance

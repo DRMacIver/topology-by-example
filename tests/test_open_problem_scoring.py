@@ -257,13 +257,15 @@ def test_site_shows_half_solved_merged_and_bonus_items(tmp_path):
     assert "Half solved" in half and "Negation consistent with ZFC" in half
     assert "1080 points remaining (rated 2160)" in half and "remaining <strong>1080</strong> points" in half
     assert "Consistency certificate" in half and "Bonus awards" in half
+    assert "The other half of an earlier full award." in half
     assert "Equivalent problems merged into this one" in half and "tbe-op-0002.html" in half
     merged = (out / "problems" / "tbe-op-0002.html").read_text(encoding="utf-8")
     assert "Resolved by equivalence" in merged and "the negation of" in merged
     assert "Consistent with ZFC" in merged  # the survivor's known side, flipped
     lb = (out / "problems" / "leaderboard.html").read_text(encoding="utf-8")
-    assert "Half-solved problems" in lb and "The other half of an earlier full award." in lb
-    assert "incl. 1,080 bonus" in lb
+    assert "Half-solved problems" in lb and "2,360" in lb and "2,180" in lb
+    assert "Bonus awards" not in lb and "incl. 1,080 bonus" not in lb
+    assert "The other half of an earlier full award." not in lb
     dom = (out / "problems" / "domain" / "set-theoretic-topology.html").read_text(encoding="utf-8")
     assert "Half solved" in dom
     index = json.loads((out / "static" / "problems-index.js").read_text().split("=", 1)[1].rstrip().rstrip(";"))

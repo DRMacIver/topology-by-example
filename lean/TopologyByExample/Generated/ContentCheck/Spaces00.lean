@@ -30,6 +30,7 @@ public import TopologyByExample.Spaces.BiconnectedBridgeParacompactProfiles
 public import TopologyByExample.Spaces.BiconnectedBridgeProfiles
 public import TopologyByExample.Spaces.BiconnectedGroups.Example
 public import TopologyByExample.Spaces.BiconnectedGroups.Submetrizable
+public import TopologyByExample.Spaces.BranchSpace
 public import TopologyByExample.Spaces.BucketHandle
 public import TopologyByExample.Spaces.BucketHandleArcs
 public import TopologyByExample.Spaces.CWCylinderExamples
@@ -65,6 +66,7 @@ public import TopologyByExample.Spaces.DiscreteReals
 public import TopologyByExample.Spaces.DiscreteSourceCardinalities
 public import TopologyByExample.Spaces.DispersionCardinality
 public import TopologyByExample.Spaces.DispersionTailSolomonScattered
+public import TopologyByExample.Spaces.DyadicL2Group
 public import TopologyByExample.Spaces.Ellentuck
 public import TopologyByExample.Spaces.EllentuckAlmostDisjoint
 public import TopologyByExample.Spaces.EllentuckBaire
@@ -828,6 +830,32 @@ example : T2Space TopologyByExample.BiconnectedGroups.Example :=
 -- Condition nonempty of biconnected-plane-power-group
 example : Nonempty TopologyByExample.BiconnectedGroups.Example :=
     inferInstance
+-- branch-space
+noncomputable example : TopologicalSpace TopologyByExample.BranchSpace := inferInstance
+-- branch-space: hereditarily-lindelof = false
+example : ¬(HereditarilyLindelofSpace TopologyByExample.BranchSpace) :=
+    TopologyByExample.BranchSpace.not_hereditarilyLindelofSpace
+-- branch-space: hereditarily-separable = true
+example : TopologyByExample.HereditarilySeparableSpace TopologyByExample.BranchSpace :=
+    inferInstance
+-- branch-space: lindelof = false
+example : ¬(LindelofSpace TopologyByExample.BranchSpace) :=
+    TopologyByExample.BranchSpace.not_lindelofSpace
+-- branch-space: metacompact = false
+example : ¬(TopologyByExample.MetacompactSpace TopologyByExample.BranchSpace) :=
+    TopologyByExample.BranchSpace.not_metacompactSpace
+-- branch-space: semiregular = true
+example : TopologyByExample.SemiregularSpace TopologyByExample.BranchSpace :=
+    inferInstance
+-- branch-space: separable = true
+example : TopologicalSpace.SeparableSpace TopologyByExample.BranchSpace :=
+    inferInstance
+-- branch-space: t0 = true
+example : T0Space TopologyByExample.BranchSpace :=
+    inferInstance
+-- branch-space: t1 = false
+example : ¬(T1Space TopologyByExample.BranchSpace) :=
+    TopologyByExample.BranchSpace.not_t1Space
 -- bridge-tree-deleted-plank-balogh
 noncomputable example : TopologicalSpace TopologyByExample.BridgeProfiles.DeletedPlankBalogh := inferInstance
 -- bridge-tree-deleted-plank-balogh: biconnected = true
@@ -1200,6 +1228,32 @@ example : Nonempty TopologyByExample.DispersionTailSolomonScattered :=
 -- Condition nontrivial of dispersion-tail-solomon-scattered
 example : Nontrivial TopologyByExample.DispersionTailSolomonScattered :=
     inferInstance
+-- dyadic-l2-group
+noncomputable example : TopologicalSpace TopologyByExample.DyadicL2Group := inferInstance
+-- dyadic-l2-group: admits-topological-group-structure = true
+example : TopologyByExample.AdmitsTopologicalGroupStructure TopologyByExample.DyadicL2Group :=
+    TopologyByExample.DyadicL2Group.admitsTopologicalGroupStructure
+-- dyadic-l2-group: completely-metrizable = true
+example : TopologicalSpace.IsCompletelyMetrizableSpace TopologyByExample.DyadicL2Group :=
+    inferInstance
+-- dyadic-l2-group: countable-dense-homogeneous = true
+example : TopologyByExample.CountableDenseHomogeneousSpace TopologyByExample.DyadicL2Group :=
+    TopologyByExample.DyadicL2Group.countableDenseHomogeneous
+-- dyadic-l2-group: linearly-orderable = false
+example : ¬(∃ o : LinearOrder TopologyByExample.DyadicL2Group, @OrderTopology TopologyByExample.DyadicL2Group _ o.toPreorder) :=
+    TopologyByExample.DyadicL2Group.not_linearlyOrderable
+-- dyadic-l2-group: separable = true
+example : TopologicalSpace.SeparableSpace TopologyByExample.DyadicL2Group :=
+    inferInstance
+-- dyadic-l2-group: strongly-locally-homogeneous = false
+example : ¬(TopologyByExample.StronglyLocallyHomogeneousSpace TopologyByExample.DyadicL2Group) :=
+    TopologyByExample.DyadicL2Group.not_stronglyLocallyHomogeneous
+-- dyadic-l2-group: totally-separated = true
+example : TotallySeparatedSpace TopologyByExample.DyadicL2Group :=
+    inferInstance
+-- dyadic-l2-group: zero-dimensional = false
+example : ¬(ZeroDimensionalSpace TopologyByExample.DyadicL2Group) :=
+    TopologyByExample.DyadicL2Group.not_zeroDimensional
 -- ellentuck-topology
 noncomputable example : TopologicalSpace TopologyByExample.Ellentuck := inferInstance
 -- ellentuck-topology: baire = true

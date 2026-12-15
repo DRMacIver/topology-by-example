@@ -1614,7 +1614,7 @@ private theorem fact4XJNVFHAQN6Y : ¬(TotallyDisconnectedSpace TopologyByExample
 private theorem fact2ZLLGH6SLDVQ : ¬(TotallySeparatedSpace TopologyByExample.OpenNatSierpinskiCircle) :=
   propLogicBTI3WTX5LYSO _ _ factIS3CSMACPIYF (fun _ ↦ «conditional_rule.totally-separated-implies-t2» (X := (TopologyByExample.OpenNatSierpinskiCircle)))
 private theorem fact4JPAGBRPQJVB : ¬(ZeroDimensionalSpace TopologyByExample.OpenNatSierpinskiCircle) :=
-  propLogicBTI3WTX5LYSO _ _ factAZX3LWO45PKX (fun _ ↦ «conditional_rule.zero-dimensional-implies-completely-regular» (X := (TopologyByExample.OpenNatSierpinskiCircle)))
+  propLogicHXGCY2TARWSJ _ _ _ fact4CKM7CWVQKS3 fact3N7KVKOJ36P5 (fun _ _ ↦ «conditional_rule.locally-connected-zero-dimensional-implies-extremally-disconnected» (X := (TopologyByExample.OpenNatSierpinskiCircle)))
 private theorem factW3CQ2REV75AU : ¬(TopologyByExample.ScatteredSpace TopologyByExample.OpenNatSierpinskiCircle) :=
   propLogicZZGHTQPGM6GV _ _ _ factDFUWWAOBRU4P factOTYA2Z3QUQQG (fun _ _ ↦ «conditional_rule.arc-connected-scattered-implies-subsingleton» (X := (TopologyByExample.OpenNatSierpinskiCircle)))
 private theorem factGMVRYTEQMT2Y : ¬(TopologicalSpace.MetrizableSpace TopologyByExample.OpenNatSierpinskiCircle) :=
@@ -5815,8 +5815,9 @@ private theorem factZXR3HN3BDIYU : ¬(CompletelyRegularSpace (sp3UHEEBVBMKWM)) :
   propLogicND7UIFLPMVEB _ _ _ _ _ Shared00.factPFDWXWZOSCLK Shared00.factSYV4KDZII2HR Shared00.factIBKUL4KPL6BY («conditional_rule.wedge-completely-regular» (X := (TopologyByExample.Telophase)) (Y := (TopologyByExample.OpenExtension (ℝ × WithTopology Bool ⊤))))
 private theorem factBGJHVH2NOWCV : ¬(NormalSpace (sp3UHEEBVBMKWM)) :=
   propLogic2ZOTYS5NKFXK _ _ _ _ _ Shared00.factPFDWXWZOSCLK Shared00.factSYV4KDZII2HR fact47JXARB5OMOI («conditional_rule.wedge-normal» (X := (TopologyByExample.Telophase)) (Y := (TopologyByExample.OpenExtension (ℝ × WithTopology Bool ⊤))))
+private theorem factVQ5GIDJ6W5ZE : ¬(TopologyByExample.CoherentSpace TopologyByExample.Telophase) := TopologyByExample.DomainTheorySeedValues.telophase_not_coherentSpace
 private theorem fact6JOQSF2CUDKU : ¬(CompletelyNormalSpace TopologyByExample.Telophase) :=
-  propLogicHSOW4744KAQM _ _ fact47JXARB5OMOI (fun _ ↦ «conditional_rule.completely-normal-implies-normal» (X := (TopologyByExample.Telophase)))
+  propLogicBTI3WTX5LYSO _ _ factVQ5GIDJ6W5ZE (fun _ ↦ «conditional_rule.completely-normal-implies-coherent» (X := (TopologyByExample.Telophase)))
 private theorem factBGEGPNA7Q37C : ¬(CompletelyNormalSpace (sp3UHEEBVBMKWM)) :=
   propLogic6GPTSBCZLQNZ _ _ _ _ _ Shared00.factPFDWXWZOSCLK Shared00.factSYV4KDZII2HR fact6JOQSF2CUDKU («conditional_rule.wedge-completely-normal» (X := (TopologyByExample.Telophase)) (Y := (TopologyByExample.OpenExtension (ℝ × WithTopology Bool ⊤))))
 private theorem factYQYTGCDW647L : ¬(PerfectlyNormalSpace (sp3UHEEBVBMKWM)) :=
