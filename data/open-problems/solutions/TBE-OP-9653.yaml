@@ -1,0 +1,17 @@
+problem_id: TBE-OP-9653
+resolution: proved
+date: '2026-12-15'
+contributor: Deklan Webster
+github: deklanw
+agent: Claude Code
+model: Claude Opus 5.5 / GPT-6.3 Astra
+lean_declaration: TopologyByExample.OpenProblems.Solutions.TbeOp9653.curated100Frontier9653
+notes: >-
+  ω₁ with the topology of upper sets, together with a point ∞ whose neighbourhoods contain ∞ and an
+  upper set containing a tail [α, ω₁). The tails and the tails with ∞ are compact open
+  neighbourhoods; countable intersections of open sets are open, since countably many countable
+  ordinals are bounded; and a path from ∞ is constant, so as ∞ is not isolated the space is not
+  locally path connected. The proof uses no hypothesis beyond ZFC. Not claimed as new. GPT-6.3 Astra
+  wrote an unreviewed natural-language resolution; Claude Opus 5.5 formalized it, following Astra's
+  witness. Separate Claude Opus 5.5 sessions reviewed the Lean.
+points: 10

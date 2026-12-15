@@ -1,0 +1,20 @@
+problem_id: TBE-OP-10522
+resolution: proved
+date: '2026-12-15'
+contributor: Deklan Webster
+github: deklanw
+agent: Claude Code
+model: Claude Opus 5.5 / GPT-6.3 Astra
+lean_declaration: TopologyByExample.OpenProblems.Solutions.TbeOp10522.curated100Frontier10522
+notes: >-
+  The product of the discrete space ℝ with the refined line of TBE-OP-9970 (the real line with the
+  topology in which a set W is open when every x ∈ W has a neighbourhood U \ D ⊆ W with U open in
+  the usual topology, x ∉ D and the usual closure of D countable), that is, continuum many disjoint
+  open copies of the refined line. Sequential discreteness and countable tightness pass to the
+  copies; a countable set misses a whole copy, which is connected with more than one point, so the
+  space has no countable dispersion set. The proof uses no hypothesis beyond ZFC. Not claimed as
+  new. GPT-6.3 Astra wrote an unreviewed natural-language resolution; Claude Opus 5.5 formalized it,
+  following Astra's witness (continuum many disjoint refined lines), with the refined line of
+  TBE-OP-9970, in which every set of countable closure can be deleted (Astra deleted only ranges of
+  convergent sequences). Separate Claude Opus 5.5 sessions reviewed the Lean.
+points: 10
