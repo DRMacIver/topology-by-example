@@ -244,6 +244,8 @@ public import TopologyByExample.Theorems.ParaDirected
 public import TopologyByExample.Theorems.ParaIsolated
 public import TopologyByExample.Theorems.Paracompactness
 public import TopologyByExample.Theorems.PengOffsets
+public import TopologyByExample.Theorems.PiBases
+public import TopologyByExample.Theorems.PiCharacterTransfers
 public import TopologyByExample.Theorems.PointGames
 public import TopologyByExample.Theorems.PolishBiconnectedDispersion
 public import TopologyByExample.Theorems.PolishBiconnectedVL.JumpStrip
@@ -2394,6 +2396,9 @@ example : CompactSpace TopologyByExample.StoneCechUncountable.Space :=
 -- stone-cech-uncountable: countable-chain-condition = false
 example : ¬(∀ S : Set (Set TopologyByExample.StoneCechUncountable.Space), (∀ s ∈ S, IsOpen s ∧ s.Nonempty) → S.PairwiseDisjoint id → S.Countable) :=
     TopologyByExample.StoneCechUncountable.not_countableChainCondition
+-- stone-cech-uncountable: countable-pi-character = false
+example : ¬(TopologyByExample.CountablePiCharacter TopologyByExample.StoneCechUncountable.Space) :=
+    TopologyByExample.StoneCechUncountable.not_piCharacter
 -- stone-cech-uncountable: extremally-disconnected = true
 example : ExtremallyDisconnected TopologyByExample.StoneCechUncountable.Space :=
     TopologyByExample.StoneCechUncountable.extremallyDisconnected

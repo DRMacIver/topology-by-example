@@ -158,6 +158,7 @@ public import TopologyByExample.Theorems.CountablyMetacompactProducts
 public import TopologyByExample.Theorems.CoverGames
 public import TopologyByExample.Theorems.CozeroComplements
 public import TopologyByExample.Theorems.CozeroTransfers
+public import TopologyByExample.Theorems.CozeroWedge
 public import TopologyByExample.Theorems.CuratedPruningPass1
 public import TopologyByExample.Theorems.CuratedPruningPass2
 public import TopologyByExample.Theorems.CuratedPruningPass3
@@ -273,6 +274,7 @@ public import TopologyByExample.Theorems.OrderIntervals
 public import TopologyByExample.Theorems.OrderRefinement
 public import TopologyByExample.Theorems.OrderTopology
 public import TopologyByExample.Theorems.OrderTopologyIllustrations
+public import TopologyByExample.Theorems.OrdinalExamples
 public import TopologyByExample.Theorems.PSpaces
 public import TopologyByExample.Theorems.PSpacesCompactness
 public import TopologyByExample.Theorems.PSpacesPermanence
@@ -295,6 +297,7 @@ public import TopologyByExample.Theorems.PerfectMetacompact
 public import TopologyByExample.Theorems.PerfectSecondCountableProduct
 public import TopologyByExample.Theorems.PerfectlyNormalSigmaBasis
 public import TopologyByExample.Theorems.PiBases
+public import TopologyByExample.Theorems.PiCharacterTransfers
 public import TopologyByExample.Theorems.PlaneBaire
 public import TopologyByExample.Theorems.PlaneClosedCover
 public import TopologyByExample.Theorems.PointGames
@@ -1373,6 +1376,10 @@ example (X : Type u) [TopologicalSpace X] :
 example (X : Type u) [TopologicalSpace X] :
     ((TopologyByExample.CoreCompactSpace (ℕ → X)) → (TopologyByExample.CoreCompactSpace X)) ∧ ((TopologyByExample.CoreCompactSpace (ℕ → X)) → (CompactSpace X)) ∧ ((TopologyByExample.CoreCompactSpace X) → (CompactSpace X) → (TopologyByExample.CoreCompactSpace (ℕ → X))) :=
     ⟨fun h ↦ (TopologyByExample.coreCompactSpace_pi_nat_iff.1 h).1, fun h ↦ (TopologyByExample.coreCompactSpace_pi_nat_iff.1 h).2, fun h₁ h₂ ↦ TopologyByExample.coreCompactSpace_pi_nat_iff.2 ⟨h₁, h₂⟩⟩
+-- countable-power-countable-pi-character: A countable power has countable π-character iff the space does
+example (X : Type u) [TopologicalSpace X] :
+    (TopologyByExample.CountablePiCharacter (ℕ → X)) ↔ (TopologyByExample.CountablePiCharacter X) :=
+    TopologyByExample.CountablePiCharacter.power
 -- countable-power-countable-tightness-reflects: Countable powers reflect countable tightness
 example (X : Type u) [TopologicalSpace X] :
     ((TopologyByExample.CountablyTightSpace (ℕ → X)) → (TopologyByExample.CountablyTightSpace X)) :=
@@ -2747,6 +2754,25 @@ assert_standard_axioms TopologyByExample.BookOrderTopology.convex_component_spec
 example (X : Type u) [TopologicalSpace X] [TopologyByExample.OrdinalTopologySpace X] :
     TopologyByExample.ScatteredSpace X :=
     TopologyByExample.scattered_of_ordinal
+-- ordinal-space-implies-shrinking: Ordinal spaces are shrinking
+example (X : Type u) [TopologicalSpace X] [TopologyByExample.OrdinalTopologySpace X] :
+    TopologyByExample.ShrinkingSpace X :=
+    TopologyByExample.OrdinalTopologySpace.shrinking
+-- ordinal-space-implies-strongly-collectionwise-normal: Ordinal spaces are strongly collectionwise normal
+example (X : Type u) [TopologicalSpace X] [TopologyByExample.OrdinalTopologySpace X] :
+    TopologyByExample.StronglyCollectionwiseNormalSpace X :=
+    TopologyByExample.OrdinalTopologySpace.stronglyCollectionwise
+-- ordinal-space-implies-ultranormal: Ordinal spaces are ultranormal
+example (X : Type u) [TopologicalSpace X] [TopologyByExample.OrdinalTopologySpace X] :
+    TopologyByExample.UltranormalSpace X :=
+    TopologyByExample.OrdinalTopologySpace.ultranormal
+-- ordinal-space-implies-well-based: Ordinal spaces are well-based
+example (X : Type u) [TopologicalSpace X] [TopologyByExample.OrdinalTopologySpace X] :
+    TopologyByExample.RadialMore.WellBased X :=
+    TopologyByExample.OrdinalTopologySpace.wellBased
+-- ordinal-space-tail-cover: Open covers of tails in ordinal spaces
+noncomputable example := @TopologyByExample.OrdinalTopologySpace.tail
+assert_standard_axioms TopologyByExample.OrdinalTopologySpace.tail
 -- p-space-countably-compact-finite: Countably compact T1 P-spaces are finite
 example (X : Type u) [TopologicalSpace X] [TopologyByExample.PSpace X] [T1Space X] [CountablyCompactSpace X] :
     Finite X :=
@@ -3901,6 +3927,10 @@ example (X : Type u) [TopologicalSpace X] [TopologyByExample.UltraconnectedSpace
 -- ultrafilter-space-free-involution: The Stone–Čech compactification of an infinite discrete space admits a fixed-point-free involution
 noncomputable example := @TopologyByExample.HomeoGroups.ultrafilter_exists_free_involution
 assert_standard_axioms TopologyByExample.HomeoGroups.ultrafilter_exists_free_involution
+-- ultranormal-implies-dim-at-most-one: Ultranormal spaces have covering dimension at most one
+example (X : Type u) [TopologicalSpace X] [TopologyByExample.UltranormalSpace X] :
+    TopologyByExample.DimAtMostOneSpace X :=
+    TopologyByExample.dimAtMostOne_of_ultranormal
 -- ultraparacompact-implies-strongly-paracompact: Ultraparacompact spaces are strongly paracompact
 example (X : Type u) [TopologicalSpace X] [TopologyByExample.UltraparacompactSpace X] :
     TopologyByExample.StronglyParacompactSpace X :=
@@ -3915,6 +3945,10 @@ assert_standard_axioms TopologyByExample.StoneProduct.not_normalSpace
 example (X : Type u) [TopologicalSpace X] [Nonempty X] [CompactSpace X] :
     CompactSpace (TopologyByExample.UniformCone X) :=
     TopologyByExample.UniformCone.compactSpace
+-- uniform-cone-cozero-complemented: Cozero complementation passes from a uniform-height cone to its base
+example (X : Type u) [TopologicalSpace X] :
+    ((TopologyByExample.CozeroComplementedSpace (TopologyByExample.UniformCone X)) → (TopologyByExample.CozeroComplementedSpace X)) :=
+    TopologyByExample.UniformCone.cozero_base
 -- uniform-cone-frechet-urysohn-reflection: Uniform-height cones reflect the Fréchet–Urysohn property
 example (X : Type u) [TopologicalSpace X] :
     ((FrechetUrysohnSpace (TopologyByExample.UniformCone X)) → (FrechetUrysohnSpace X)) :=
@@ -4098,6 +4132,10 @@ example (X Y : Type u) [TopologicalSpace X] [TopologicalSpace Y] :
 example (X : Type u) [TopologicalSpace X] [T0Space X] [TopologyByExample.WeightAtMostContinuum X] :
     Cardinal.mk X ≤ 2 ^ Cardinal.continuum :=
     TopologyByExample.CompactHausdorff.weightAtMostContinuum_t0_cardinalityAtMostTwoToContinuum
+-- well-based-implies-alpha-1: Well-based spaces have property $\alpha_1$
+example (X : Type u) [TopologicalSpace X] [TopologyByExample.RadialMore.WellBased X] :
+    TopologyByExample.Alpha.Space .one X :=
+    TopologyByExample.alpha_one_of_wellBased
 -- well-based-implies-radial: Well-based spaces are radial
 example (X : Type u) [TopologicalSpace X] [TopologyByExample.RadialMore.WellBased X] :
     TopologyByExample.RadialSpace X :=

@@ -245,6 +245,7 @@ public import TopologyByExample.Theorems.OrderMore
 public import TopologyByExample.Theorems.OrderMoreCozero
 public import TopologyByExample.Theorems.OrdinalCardinalities
 public import TopologyByExample.Theorems.OrdinalCardinalityRemainder
+public import TopologyByExample.Theorems.OrdinalExamples
 public import TopologyByExample.Theorems.PSpaces
 public import TopologyByExample.Theorems.PSpacesPermanence
 public import TopologyByExample.Theorems.PairVectors
@@ -1358,6 +1359,17 @@ example : ¬(TopologyByExample.SoberSpace TopologyByExample.HeDcpo) :=
 -- Condition nonempty of he-dcpo
 example : Nonempty TopologyByExample.HeDcpo :=
     inferInstance
+-- initial-ordinal-two-to-c
+noncomputable example : TopologicalSpace (TopologyByExample.InitialOrdinal (2 ^ Cardinal.continuum)) := inferInstance
+-- initial-ordinal-two-to-c: cardinality-2-to-c = true
+example : Cardinal.mk (TopologyByExample.InitialOrdinal (2 ^ Cardinal.continuum)) = 2 ^ Cardinal.continuum :=
+    TopologyByExample.InitialOrdinal.cardinality
+-- initial-ordinal-two-to-c: ordinal-space = true
+example : TopologyByExample.OrdinalTopologySpace (TopologyByExample.InitialOrdinal (2 ^ Cardinal.continuum)) :=
+    TopologyByExample.InitialOrdinal.ordinal
+-- Condition nonempty of initial-ordinal-two-to-c
+example : Nonempty (TopologyByExample.InitialOrdinal (2 ^ Cardinal.continuum)) :=
+    TopologyByExample.InitialOrdinal.power_nonempty
 -- interlocking-interval
 noncomputable example : TopologicalSpace TopologyByExample.InterlockingInterval := inferInstance
 -- interlocking-interval: alexandrov = true

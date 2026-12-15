@@ -216,8 +216,10 @@ public import TopologyByExample.Theorems.OpenExtensionNetworkTransfers
 public import TopologyByExample.Theorems.OpenNatExtension
 public import TopologyByExample.Theorems.OpenProblemSpaceProperties
 public import TopologyByExample.Theorems.OrderCountablyMetacompact
+public import TopologyByExample.Theorems.OrderExtra
 public import TopologyByExample.Theorems.OrderMore
 public import TopologyByExample.Theorems.OrdinalCardinalities
+public import TopologyByExample.Theorems.OrdinalExamples
 public import TopologyByExample.Theorems.PSpaces
 public import TopologyByExample.Theorems.PSpacesPermanence
 public import TopologyByExample.Theorems.ParaIsolated
@@ -1024,6 +1026,17 @@ example : ¬(TopologyByExample.HasIsolatedPoint (TopologyByExample.OpenExtension
 -- Condition nonempty of indiscrete-pair-open-extension
 example : Nonempty (TopologyByExample.OpenExtension (WithTopology Bool ⊤)) :=
     inferInstance
+-- initial-ordinal-successor-two-to-c
+noncomputable example : TopologicalSpace (TopologyByExample.InitialOrdinal (Order.succ (2 ^ Cardinal.continuum))) := inferInstance
+-- initial-ordinal-successor-two-to-c: cardinality-at-most-2-to-c = false
+example : ¬(Cardinal.mk (TopologyByExample.InitialOrdinal (Order.succ (2 ^ Cardinal.continuum))) ≤ 2 ^ Cardinal.continuum) :=
+    TopologyByExample.InitialOrdinal.above
+-- initial-ordinal-successor-two-to-c: ordinal-space = true
+example : TopologyByExample.OrdinalTopologySpace (TopologyByExample.InitialOrdinal (Order.succ (2 ^ Cardinal.continuum))) :=
+    TopologyByExample.InitialOrdinal.ordinal
+-- Condition nonempty of initial-ordinal-successor-two-to-c
+example : Nonempty (TopologyByExample.InitialOrdinal (Order.succ (2 ^ Cardinal.continuum))) :=
+    TopologyByExample.InitialOrdinal.successor_nonempty
 -- interlaced-intervals-plus-baire-and-point
 noncomputable example : TopologicalSpace ((TopologyByExample.PolishInterlace.Space ⊕ (ℕ → ℕ)) ⊕ Unit) := inferInstance
 -- interlaced-intervals-plus-baire-and-point: linearly-orderable = false

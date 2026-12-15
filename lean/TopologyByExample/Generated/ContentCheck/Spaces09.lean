@@ -243,10 +243,14 @@ public import TopologyByExample.Theorems.OrderCountablyMetacompact
 public import TopologyByExample.Theorems.OrderExtra
 public import TopologyByExample.Theorems.OrderedOrbitCounts
 public import TopologyByExample.Theorems.OrdinalCardinalities
+public import TopologyByExample.Theorems.OrdinalExamples
 public import TopologyByExample.Theorems.PSpaces
 public import TopologyByExample.Theorems.PSpacesPermanence
 public import TopologyByExample.Theorems.ParaDirected
 public import TopologyByExample.Theorems.Paracompactness
+public import TopologyByExample.Theorems.PiBases
+public import TopologyByExample.Theorems.PiCharacterTransfers
+public import TopologyByExample.Theorems.PointGames
 public import TopologyByExample.Theorems.PolishBiconnectedDispersion
 public import TopologyByExample.Theorems.PolishBiconnectedVL.JumpStrip
 public import TopologyByExample.Theorems.PolishBiconnectedVL.MarkedPoints
@@ -638,6 +642,9 @@ example : TopologyByExample.HomeomorphismFixedPointProperty TopologyByExample.Cl
 -- closed-ordinal-c-plus: linearly-orderable = true
 example : ∃ o : LinearOrder TopologyByExample.ClosedOrdinalCPlus.Space, @OrderTopology TopologyByExample.ClosedOrdinalCPlus.Space _ o.toPreorder :=
     TopologyByExample.ClosedOrdinalCPlus.linearlyOrderable
+-- closed-ordinal-c-plus: ordinal-space = true
+example : TopologyByExample.OrdinalTopologySpace TopologyByExample.ClosedOrdinalCPlus.Space :=
+    TopologyByExample.ClosedOrdinalCPlus.ordinal
 -- closed-ordinal-c-plus: scattered = true
 example : TopologyByExample.ScatteredSpace TopologyByExample.ClosedOrdinalCPlus.Space :=
     TopologyByExample.ClosedOrdinalCPlus.scatteredSpace
@@ -1945,6 +1952,9 @@ example : (¬(Cardinal.continuum.{0} = Cardinal.aleph 1)) → (Cardinal.mk Topol
 -- omega-one-succ-scott: completely-normal = true
 example : CompletelyNormalSpace TopologyByExample.OmegaOneSuccScottSpace :=
     TopologyByExample.omegaOneSuccScottSpace_completelyNormalSpace
+-- omega-one-succ-scott: countable-pi-character = false
+example : ¬(TopologyByExample.CountablePiCharacter TopologyByExample.OmegaOneSuccScottSpace) :=
+    TopologyByExample.OmegaOneSuccScottSpace.not_piCharacter
 -- omega-one-succ-scott: countable-tightness = false
 example : ¬(TopologyByExample.CountablyTightSpace TopologyByExample.OmegaOneSuccScottSpace) :=
     TopologyByExample.omegaOneSuccScottSpace_not_countablyTightSpace
@@ -1960,6 +1970,9 @@ example : ¬(FirstCountableTopology TopologyByExample.OmegaOneSuccScottSpace) :=
 -- omega-one-succ-scott: has-countable-dispersion-set = false
 example : ¬(TopologyByExample.HasCountableDispersionSet TopologyByExample.OmegaOneSuccScottSpace) :=
     TopologyByExample.omegaOneSuccScottSpace_not_hasCountableDispersionSet
+-- omega-one-succ-scott: hereditarily-connected = true
+example : TopologyByExample.HereditarilyConnectedSpace TopologyByExample.OmegaOneSuccScottSpace :=
+    TopologyByExample.OmegaOneSuccScottSpace.hereditarilyConnected
 -- omega-one-succ-scott: hyperconnected = true
 example : PreirreducibleSpace TopologyByExample.OmegaOneSuccScottSpace :=
     TopologyByExample.OmegaOneSuccScottSpace.preirreducibleSpace
@@ -2439,6 +2452,20 @@ example : Nonempty TopologyByExample.SigmaCompactUniformUltrafilterOmegaOne :=
 -- Condition nontrivial of sigma-compact-uniform-ultrafilter-omega1
 example : Nontrivial TopologyByExample.SigmaCompactUniformUltrafilterOmegaOne :=
     TopologyByExample.SigmaCompactUniformUltrafilterOmegaOne.nontrivial
+-- sigma-product-real-lines
+noncomputable example : TopologicalSpace (↥(TopologyByExample.PointGames.sigmaGroup ℝ)) := inferInstance
+-- sigma-product-real-lines: admits-topological-group-structure = true
+example : TopologyByExample.AdmitsTopologicalGroupStructure (↥(TopologyByExample.PointGames.sigmaGroup ℝ)) :=
+    TopologyByExample.PolishSpaces.admitsTopologicalGroupStructure_of_addGroup
+-- sigma-product-real-lines: countable-pi-character = false
+example : ¬(TopologyByExample.CountablePiCharacter (↥(TopologyByExample.PointGames.sigmaGroup ℝ))) :=
+    TopologyByExample.PointGames.sigma_not_piCharacter
+-- sigma-product-real-lines: proximal = true
+example : TopologyByExample.ProximalSpace (↥(TopologyByExample.PointGames.sigmaGroup ℝ)) :=
+    TopologyByExample.PointGames.sigma_proximal
+-- Condition nonempty of sigma-product-real-lines
+example : Nonempty (↥(TopologyByExample.PointGames.sigmaGroup ℝ)) :=
+    inferInstance
 -- smyth-powerdomain-rationals
 noncomputable example : TopologicalSpace (TopologyByExample.SmythPowerdomain ℚ) := inferInstance
 -- smyth-powerdomain-rationals: baire = false

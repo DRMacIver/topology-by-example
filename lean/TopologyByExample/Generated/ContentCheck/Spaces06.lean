@@ -21,6 +21,7 @@ public import TopologyByExample.Operators.ProductTransfers
 public import TopologyByExample.Operators.SmythPowerdomain.Basic
 public import TopologyByExample.Operators.SmythPowerdomain.Rat
 public import TopologyByExample.Operators.Sum
+public import TopologyByExample.Operators.Wedge
 public import TopologyByExample.Spaces.AntipodalSequences
 public import TopologyByExample.Spaces.BaireSpace
 public import TopologyByExample.Spaces.BiconnectedBridgeParacompactProfiles
@@ -2558,6 +2559,8 @@ assert_standard_axioms TopologyByExample.RationalExtensionPlane.preimage_interio
 -- Condition nonempty of rational-extension-plane
 example : Nonempty TopologyByExample.RationalExtensionPlane :=
     inferInstance
+-- rationals-sierpinski-wedge
+noncomputable example : TopologicalSpace (TopologyByExample.ClosedPointWedge ℚ Prop) := inferInstance
 -- rigid-hilbert-cube
 noncomputable example : TopologicalSpace TopologyByExample.RigidHilbertCube := inferInstance
 -- rigid-hilbert-cube: compact = true

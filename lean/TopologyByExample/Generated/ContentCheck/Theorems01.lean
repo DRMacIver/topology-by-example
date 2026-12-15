@@ -307,6 +307,7 @@ public import TopologyByExample.Theorems.OrderHSpace
 public import TopologyByExample.Theorems.OrderIntervals
 public import TopologyByExample.Theorems.OrderTopology
 public import TopologyByExample.Theorems.OrderedOrbitCounts
+public import TopologyByExample.Theorems.OrdinalExamples
 public import TopologyByExample.Theorems.PSpaces
 public import TopologyByExample.Theorems.PSpacesPermanence
 public import TopologyByExample.Theorems.PairDensity
@@ -327,6 +328,7 @@ public import TopologyByExample.Theorems.PerfectSecondCountableProduct
 public import TopologyByExample.Theorems.PerfectlyNormalCompact
 public import TopologyByExample.Theorems.PerfectlyNormalSigmaBasis
 public import TopologyByExample.Theorems.PiBases
+public import TopologyByExample.Theorems.PiCharacterTransfers
 public import TopologyByExample.Theorems.PlaneClosedCover
 public import TopologyByExample.Theorems.PlankNotNormal
 public import TopologyByExample.Theorems.PointGames
@@ -829,6 +831,10 @@ example (X : Type u) [TopologicalSpace X] :
 example (X : Type u) [TopologicalSpace X] :
     (TopologyByExample.CountableDimensionalSpace (TopologyByExample.ClosedExtension X)) ↔ (TopologyByExample.CountableDimensionalSpace X) :=
     TopologyByExample.ClosedExtension.countableDimensional_iff
+-- closed-extension-countable-pi-weight: A closed extension has countable π-weight
+example (X : Type u) [TopologicalSpace X] :
+    ((TopologyByExample.CountablePiWeight (TopologyByExample.ClosedExtension X))) :=
+    TopologyByExample.CountablePiWeight.closedExtension
 -- closed-extension-countably-metacompact: A closed extension is countably metacompact iff the space is countably compact
 example (X : Type u) [TopologicalSpace X] :
     ((TopologyByExample.CountablyMetacompactSpace (TopologyByExample.ClosedExtension X)) → (CountablyCompactSpace X)) ∧ ((CountablyCompactSpace X) → (TopologyByExample.CountablyMetacompactSpace (TopologyByExample.ClosedExtension X))) :=
@@ -1086,6 +1092,10 @@ example (X : Type u) [TopologicalSpace X] [CompactSpace X] [T2Space X] (h3 : ∀
 example (X : Type u) [TopologicalSpace X] [CompactSpace X] [T2Space X] [Countable X] :
     TopologyByExample.ScatteredSpace X :=
     TopologyByExample.CompactHausdorff.compact_t2_countable_scattered
+-- compact-t2-countable-tightness-implies-countable-pi-character: Countably tight compact Hausdorff spaces have countable π-character
+example (X : Type u) [TopologicalSpace X] [CompactSpace X] [T2Space X] [TopologyByExample.CountablyTightSpace X] :
+    TopologyByExample.CountablePiCharacter X :=
+    TopologyByExample.CountablePiCharacter.of_compact
 -- compact-t2-implies-normal: Compact Hausdorff spaces are normal
 example (X : Type u) [TopologicalSpace X] [CompactSpace X] [T2Space X] :
     NormalSpace X :=
@@ -2515,6 +2525,14 @@ assert_standard_axioms TopologyByExample.HomeoGroups.not_compactOpenHomeoGroup_o
 -- ordered-countable-bounded-not-weakly-lindelof: An order without a greatest element in which countable sets are bounded above
 noncomputable example := @TopologyByExample.WeaklyLindelofSpace.not_of_bounded
 assert_standard_axioms TopologyByExample.WeaklyLindelofSpace.not_of_bounded
+-- ordinal-space-first-countable-implies-locally-countable: First countable ordinal spaces are locally countable
+example (X : Type u) [TopologicalSpace X] [TopologyByExample.OrdinalTopologySpace X] [FirstCountableTopology X] :
+    TopologyByExample.LocallyCountableSpace X :=
+    TopologyByExample.OrdinalTopologySpace.locallyCountable
+-- ordinal-space-implies-countable-extent: Ordinal spaces have countable extent
+example (X : Type u) [TopologicalSpace X] [TopologyByExample.OrdinalTopologySpace X] :
+    ∀ s : Set X, ¬ s.Countable → ∃ x, AccPt x (𝓟 s) :=
+    TopologyByExample.OrdinalTopologySpace.countableExtent
 -- ordinal-space-implies-linearly-orderable: Every ordinal space is linearly orderable
 example (X : Type u) [TopologicalSpace X] [TopologyByExample.OrdinalTopologySpace X] :
     ∃ o : LinearOrder X, @OrderTopology X _ o.toPreorder :=
@@ -2701,6 +2719,18 @@ example (X Y : Type u) [TopologicalSpace X] [TopologicalSpace Y] [Nonempty X] [N
 example (X Y : Type u) [TopologicalSpace X] [TopologicalSpace Y] [TopologyByExample.CoreCompactSpace X] [TopologyByExample.CoreCompactSpace Y] :
     TopologyByExample.CoreCompactSpace (X × Y) :=
     inferInstance
+-- product-countable-pi-character-first-factor: Countable π-character passes to the first factor when the second is nonempty
+example (X Y : Type u) [TopologicalSpace X] [TopologicalSpace Y] [Nonempty Y] :
+    ((TopologyByExample.CountablePiCharacter (X × Y)) → (TopologyByExample.CountablePiCharacter X)) :=
+    TopologyByExample.CountablePiCharacter.fst
+-- product-countable-pi-character-second-factor: Countable π-character passes to the second factor when the first is nonempty
+example (X Y : Type u) [TopologicalSpace X] [TopologicalSpace Y] [Nonempty X] :
+    ((TopologyByExample.CountablePiCharacter (X × Y)) → (TopologyByExample.CountablePiCharacter Y)) :=
+    TopologyByExample.CountablePiCharacter.snd
+-- product-countable-pi-character: Countable π-character is preserved by products of two spaces
+example (X Y : Type u) [TopologicalSpace X] [TopologicalSpace Y] :
+    ((TopologyByExample.CountablePiCharacter X) → (TopologyByExample.CountablePiCharacter Y) → (TopologyByExample.CountablePiCharacter (X × Y))) :=
+    TopologyByExample.CountablePiCharacter.prod
 -- product-countable-pi-weight: Countable $\pi$-weight is preserved by binary products
 example (X Y : Type u) [TopologicalSpace X] [TopologicalSpace Y] :
     ((TopologyByExample.CountablePiWeight X) → (TopologyByExample.CountablePiWeight Y) → (TopologyByExample.CountablePiWeight (X × Y))) :=
@@ -4399,23 +4429,19 @@ example (X : Type u) [TopologicalSpace X] [Subsingleton X] :
     have v_alpha_1_5 : TopologyByExample.Alpha.Space .half Empty := (i_4 v_alpha_1)
     exact v_alpha_1_5
   have s2 : TopologyByExample.Alpha.Space .half Unit := by
-    have v_embeddable_in_real_line : TopologyByExample.EmbeddableInRealLine Unit := TopologyByExample.PolishSpaces.embeddableInRealLine_of_subsingleton
-    have i_1 : (TopologyByExample.EmbeddableInRealLine Unit) → SecondCountableTopology Unit := by
+    have v_ordinal_space : TopologyByExample.OrdinalTopologySpace Unit := TopologyByExample.point_ordinalTopology
+    have i_1 : (TopologyByExample.OrdinalTopologySpace Unit) → TopologyByExample.RadialMore.WellBased Unit := by
       intro h1
-      exact (TopologyByExample.embeddableInRealLine_secondCountable : SecondCountableTopology Unit)
-    have v_second_countable : SecondCountableTopology Unit := (i_1 v_embeddable_in_real_line)
-    have i_2 : (SecondCountableTopology Unit) → FirstCountableTopology Unit := by
+      exact (TopologyByExample.OrdinalTopologySpace.wellBased : TopologyByExample.RadialMore.WellBased Unit)
+    have v_well_based : TopologyByExample.RadialMore.WellBased Unit := (i_1 v_ordinal_space)
+    have i_2 : (TopologyByExample.RadialMore.WellBased Unit) → TopologyByExample.Alpha.Space .one Unit := by
       intro h1
-      exact (inferInstance : FirstCountableTopology Unit)
-    have v_first_countable : FirstCountableTopology Unit := (i_2 v_second_countable)
-    have i_3 : (FirstCountableTopology Unit) → TopologyByExample.Alpha.Space .one Unit := by
-      intro h1
-      exact (TopologyByExample.Alpha.firstCountable : TopologyByExample.Alpha.Space .one Unit)
-    have v_alpha_1 : TopologyByExample.Alpha.Space .one Unit := (i_3 v_first_countable)
-    have i_4 : (TopologyByExample.Alpha.Space .one Unit) → TopologyByExample.Alpha.Space .half Unit := by
+      exact (TopologyByExample.alpha_one_of_wellBased : TopologyByExample.Alpha.Space .one Unit)
+    have v_alpha_1 : TopologyByExample.Alpha.Space .one Unit := (i_2 v_well_based)
+    have i_3 : (TopologyByExample.Alpha.Space .one Unit) → TopologyByExample.Alpha.Space .half Unit := by
       intro h1
       exact (TopologyByExample.Alpha.one_half h1 : TopologyByExample.Alpha.Space .half Unit)
-    have v_alpha_1_5 : TopologyByExample.Alpha.Space .half Unit := (i_4 v_alpha_1)
+    have v_alpha_1_5 : TopologyByExample.Alpha.Space .half Unit := (i_3 v_alpha_1)
     exact v_alpha_1_5
   rcases TopologyByExample.nonempty_homeomorph_empty_or_unit_of_subsingleton (X := X) with h | h
   · exact (TopologyByExample.Alpha.space_iff h.some).2 s1
@@ -4439,19 +4465,15 @@ example (X : Type u) [TopologicalSpace X] [Subsingleton X] :
     have v_alpha_1 : TopologyByExample.Alpha.Space .one Empty := (i_3 v_first_countable)
     exact v_alpha_1
   have s2 : TopologyByExample.Alpha.Space .one Unit := by
-    have v_embeddable_in_real_line : TopologyByExample.EmbeddableInRealLine Unit := TopologyByExample.PolishSpaces.embeddableInRealLine_of_subsingleton
-    have i_1 : (TopologyByExample.EmbeddableInRealLine Unit) → SecondCountableTopology Unit := by
+    have v_ordinal_space : TopologyByExample.OrdinalTopologySpace Unit := TopologyByExample.point_ordinalTopology
+    have i_1 : (TopologyByExample.OrdinalTopologySpace Unit) → TopologyByExample.RadialMore.WellBased Unit := by
       intro h1
-      exact (TopologyByExample.embeddableInRealLine_secondCountable : SecondCountableTopology Unit)
-    have v_second_countable : SecondCountableTopology Unit := (i_1 v_embeddable_in_real_line)
-    have i_2 : (SecondCountableTopology Unit) → FirstCountableTopology Unit := by
+      exact (TopologyByExample.OrdinalTopologySpace.wellBased : TopologyByExample.RadialMore.WellBased Unit)
+    have v_well_based : TopologyByExample.RadialMore.WellBased Unit := (i_1 v_ordinal_space)
+    have i_2 : (TopologyByExample.RadialMore.WellBased Unit) → TopologyByExample.Alpha.Space .one Unit := by
       intro h1
-      exact (inferInstance : FirstCountableTopology Unit)
-    have v_first_countable : FirstCountableTopology Unit := (i_2 v_second_countable)
-    have i_3 : (FirstCountableTopology Unit) → TopologyByExample.Alpha.Space .one Unit := by
-      intro h1
-      exact (TopologyByExample.Alpha.firstCountable : TopologyByExample.Alpha.Space .one Unit)
-    have v_alpha_1 : TopologyByExample.Alpha.Space .one Unit := (i_3 v_first_countable)
+      exact (TopologyByExample.alpha_one_of_wellBased : TopologyByExample.Alpha.Space .one Unit)
+    have v_alpha_1 : TopologyByExample.Alpha.Space .one Unit := (i_2 v_well_based)
     exact v_alpha_1
   rcases TopologyByExample.nonempty_homeomorph_empty_or_unit_of_subsingleton (X := X) with h | h
   · exact (TopologyByExample.Alpha.space_iff h.some).2 s1
@@ -4483,27 +4505,23 @@ example (X : Type u) [TopologicalSpace X] [Subsingleton X] :
     have v_alpha_2 : TopologyByExample.Alpha.Space .two Empty := (i_5 v_alpha_1_5)
     exact v_alpha_2
   have s2 : TopologyByExample.Alpha.Space .two Unit := by
-    have v_embeddable_in_real_line : TopologyByExample.EmbeddableInRealLine Unit := TopologyByExample.PolishSpaces.embeddableInRealLine_of_subsingleton
-    have i_1 : (TopologyByExample.EmbeddableInRealLine Unit) → SecondCountableTopology Unit := by
+    have v_ordinal_space : TopologyByExample.OrdinalTopologySpace Unit := TopologyByExample.point_ordinalTopology
+    have i_1 : (TopologyByExample.OrdinalTopologySpace Unit) → TopologyByExample.RadialMore.WellBased Unit := by
       intro h1
-      exact (TopologyByExample.embeddableInRealLine_secondCountable : SecondCountableTopology Unit)
-    have v_second_countable : SecondCountableTopology Unit := (i_1 v_embeddable_in_real_line)
-    have i_2 : (SecondCountableTopology Unit) → FirstCountableTopology Unit := by
+      exact (TopologyByExample.OrdinalTopologySpace.wellBased : TopologyByExample.RadialMore.WellBased Unit)
+    have v_well_based : TopologyByExample.RadialMore.WellBased Unit := (i_1 v_ordinal_space)
+    have i_2 : (TopologyByExample.RadialMore.WellBased Unit) → TopologyByExample.Alpha.Space .one Unit := by
       intro h1
-      exact (inferInstance : FirstCountableTopology Unit)
-    have v_first_countable : FirstCountableTopology Unit := (i_2 v_second_countable)
-    have i_3 : (FirstCountableTopology Unit) → TopologyByExample.Alpha.Space .one Unit := by
-      intro h1
-      exact (TopologyByExample.Alpha.firstCountable : TopologyByExample.Alpha.Space .one Unit)
-    have v_alpha_1 : TopologyByExample.Alpha.Space .one Unit := (i_3 v_first_countable)
-    have i_4 : (TopologyByExample.Alpha.Space .one Unit) → TopologyByExample.Alpha.Space .half Unit := by
+      exact (TopologyByExample.alpha_one_of_wellBased : TopologyByExample.Alpha.Space .one Unit)
+    have v_alpha_1 : TopologyByExample.Alpha.Space .one Unit := (i_2 v_well_based)
+    have i_3 : (TopologyByExample.Alpha.Space .one Unit) → TopologyByExample.Alpha.Space .half Unit := by
       intro h1
       exact (TopologyByExample.Alpha.one_half h1 : TopologyByExample.Alpha.Space .half Unit)
-    have v_alpha_1_5 : TopologyByExample.Alpha.Space .half Unit := (i_4 v_alpha_1)
-    have i_5 : (TopologyByExample.Alpha.Space .half Unit) → TopologyByExample.Alpha.Space .two Unit := by
+    have v_alpha_1_5 : TopologyByExample.Alpha.Space .half Unit := (i_3 v_alpha_1)
+    have i_4 : (TopologyByExample.Alpha.Space .half Unit) → TopologyByExample.Alpha.Space .two Unit := by
       intro h1
       exact (TopologyByExample.Alpha.half_two h1 : TopologyByExample.Alpha.Space .two Unit)
-    have v_alpha_2 : TopologyByExample.Alpha.Space .two Unit := (i_5 v_alpha_1_5)
+    have v_alpha_2 : TopologyByExample.Alpha.Space .two Unit := (i_4 v_alpha_1_5)
     exact v_alpha_2
   rcases TopologyByExample.nonempty_homeomorph_empty_or_unit_of_subsingleton (X := X) with h | h
   · exact (TopologyByExample.Alpha.space_iff h.some).2 s1
@@ -4539,31 +4557,27 @@ example (X : Type u) [TopologicalSpace X] [Subsingleton X] :
     have v_alpha_3 : TopologyByExample.Alpha.Space .three Empty := (i_6 v_alpha_2)
     exact v_alpha_3
   have s2 : TopologyByExample.Alpha.Space .three Unit := by
-    have v_embeddable_in_real_line : TopologyByExample.EmbeddableInRealLine Unit := TopologyByExample.PolishSpaces.embeddableInRealLine_of_subsingleton
-    have i_1 : (TopologyByExample.EmbeddableInRealLine Unit) → SecondCountableTopology Unit := by
+    have v_ordinal_space : TopologyByExample.OrdinalTopologySpace Unit := TopologyByExample.point_ordinalTopology
+    have i_1 : (TopologyByExample.OrdinalTopologySpace Unit) → TopologyByExample.RadialMore.WellBased Unit := by
       intro h1
-      exact (TopologyByExample.embeddableInRealLine_secondCountable : SecondCountableTopology Unit)
-    have v_second_countable : SecondCountableTopology Unit := (i_1 v_embeddable_in_real_line)
-    have i_2 : (SecondCountableTopology Unit) → FirstCountableTopology Unit := by
+      exact (TopologyByExample.OrdinalTopologySpace.wellBased : TopologyByExample.RadialMore.WellBased Unit)
+    have v_well_based : TopologyByExample.RadialMore.WellBased Unit := (i_1 v_ordinal_space)
+    have i_2 : (TopologyByExample.RadialMore.WellBased Unit) → TopologyByExample.Alpha.Space .one Unit := by
       intro h1
-      exact (inferInstance : FirstCountableTopology Unit)
-    have v_first_countable : FirstCountableTopology Unit := (i_2 v_second_countable)
-    have i_3 : (FirstCountableTopology Unit) → TopologyByExample.Alpha.Space .one Unit := by
-      intro h1
-      exact (TopologyByExample.Alpha.firstCountable : TopologyByExample.Alpha.Space .one Unit)
-    have v_alpha_1 : TopologyByExample.Alpha.Space .one Unit := (i_3 v_first_countable)
-    have i_4 : (TopologyByExample.Alpha.Space .one Unit) → TopologyByExample.Alpha.Space .half Unit := by
+      exact (TopologyByExample.alpha_one_of_wellBased : TopologyByExample.Alpha.Space .one Unit)
+    have v_alpha_1 : TopologyByExample.Alpha.Space .one Unit := (i_2 v_well_based)
+    have i_3 : (TopologyByExample.Alpha.Space .one Unit) → TopologyByExample.Alpha.Space .half Unit := by
       intro h1
       exact (TopologyByExample.Alpha.one_half h1 : TopologyByExample.Alpha.Space .half Unit)
-    have v_alpha_1_5 : TopologyByExample.Alpha.Space .half Unit := (i_4 v_alpha_1)
-    have i_5 : (TopologyByExample.Alpha.Space .half Unit) → TopologyByExample.Alpha.Space .two Unit := by
+    have v_alpha_1_5 : TopologyByExample.Alpha.Space .half Unit := (i_3 v_alpha_1)
+    have i_4 : (TopologyByExample.Alpha.Space .half Unit) → TopologyByExample.Alpha.Space .two Unit := by
       intro h1
       exact (TopologyByExample.Alpha.half_two h1 : TopologyByExample.Alpha.Space .two Unit)
-    have v_alpha_2 : TopologyByExample.Alpha.Space .two Unit := (i_5 v_alpha_1_5)
-    have i_6 : (TopologyByExample.Alpha.Space .two Unit) → TopologyByExample.Alpha.Space .three Unit := by
+    have v_alpha_2 : TopologyByExample.Alpha.Space .two Unit := (i_4 v_alpha_1_5)
+    have i_5 : (TopologyByExample.Alpha.Space .two Unit) → TopologyByExample.Alpha.Space .three Unit := by
       intro h1
       exact (TopologyByExample.Alpha.two_three h1 : TopologyByExample.Alpha.Space .three Unit)
-    have v_alpha_3 : TopologyByExample.Alpha.Space .three Unit := (i_6 v_alpha_2)
+    have v_alpha_3 : TopologyByExample.Alpha.Space .three Unit := (i_5 v_alpha_2)
     exact v_alpha_3
   rcases TopologyByExample.nonempty_homeomorph_empty_or_unit_of_subsingleton (X := X) with h | h
   · exact (TopologyByExample.Alpha.space_iff h.some).2 s1
@@ -4603,35 +4617,31 @@ example (X : Type u) [TopologicalSpace X] [Subsingleton X] :
     have v_alpha_4 : TopologyByExample.Alpha.Space .four Empty := (i_7 v_alpha_3)
     exact v_alpha_4
   have s2 : TopologyByExample.Alpha.Space .four Unit := by
-    have v_embeddable_in_real_line : TopologyByExample.EmbeddableInRealLine Unit := TopologyByExample.PolishSpaces.embeddableInRealLine_of_subsingleton
-    have i_1 : (TopologyByExample.EmbeddableInRealLine Unit) → SecondCountableTopology Unit := by
+    have v_ordinal_space : TopologyByExample.OrdinalTopologySpace Unit := TopologyByExample.point_ordinalTopology
+    have i_1 : (TopologyByExample.OrdinalTopologySpace Unit) → TopologyByExample.RadialMore.WellBased Unit := by
       intro h1
-      exact (TopologyByExample.embeddableInRealLine_secondCountable : SecondCountableTopology Unit)
-    have v_second_countable : SecondCountableTopology Unit := (i_1 v_embeddable_in_real_line)
-    have i_2 : (SecondCountableTopology Unit) → FirstCountableTopology Unit := by
+      exact (TopologyByExample.OrdinalTopologySpace.wellBased : TopologyByExample.RadialMore.WellBased Unit)
+    have v_well_based : TopologyByExample.RadialMore.WellBased Unit := (i_1 v_ordinal_space)
+    have i_2 : (TopologyByExample.RadialMore.WellBased Unit) → TopologyByExample.Alpha.Space .one Unit := by
       intro h1
-      exact (inferInstance : FirstCountableTopology Unit)
-    have v_first_countable : FirstCountableTopology Unit := (i_2 v_second_countable)
-    have i_3 : (FirstCountableTopology Unit) → TopologyByExample.Alpha.Space .one Unit := by
-      intro h1
-      exact (TopologyByExample.Alpha.firstCountable : TopologyByExample.Alpha.Space .one Unit)
-    have v_alpha_1 : TopologyByExample.Alpha.Space .one Unit := (i_3 v_first_countable)
-    have i_4 : (TopologyByExample.Alpha.Space .one Unit) → TopologyByExample.Alpha.Space .half Unit := by
+      exact (TopologyByExample.alpha_one_of_wellBased : TopologyByExample.Alpha.Space .one Unit)
+    have v_alpha_1 : TopologyByExample.Alpha.Space .one Unit := (i_2 v_well_based)
+    have i_3 : (TopologyByExample.Alpha.Space .one Unit) → TopologyByExample.Alpha.Space .half Unit := by
       intro h1
       exact (TopologyByExample.Alpha.one_half h1 : TopologyByExample.Alpha.Space .half Unit)
-    have v_alpha_1_5 : TopologyByExample.Alpha.Space .half Unit := (i_4 v_alpha_1)
-    have i_5 : (TopologyByExample.Alpha.Space .half Unit) → TopologyByExample.Alpha.Space .two Unit := by
+    have v_alpha_1_5 : TopologyByExample.Alpha.Space .half Unit := (i_3 v_alpha_1)
+    have i_4 : (TopologyByExample.Alpha.Space .half Unit) → TopologyByExample.Alpha.Space .two Unit := by
       intro h1
       exact (TopologyByExample.Alpha.half_two h1 : TopologyByExample.Alpha.Space .two Unit)
-    have v_alpha_2 : TopologyByExample.Alpha.Space .two Unit := (i_5 v_alpha_1_5)
-    have i_6 : (TopologyByExample.Alpha.Space .two Unit) → TopologyByExample.Alpha.Space .three Unit := by
+    have v_alpha_2 : TopologyByExample.Alpha.Space .two Unit := (i_4 v_alpha_1_5)
+    have i_5 : (TopologyByExample.Alpha.Space .two Unit) → TopologyByExample.Alpha.Space .three Unit := by
       intro h1
       exact (TopologyByExample.Alpha.two_three h1 : TopologyByExample.Alpha.Space .three Unit)
-    have v_alpha_3 : TopologyByExample.Alpha.Space .three Unit := (i_6 v_alpha_2)
-    have i_7 : (TopologyByExample.Alpha.Space .three Unit) → TopologyByExample.Alpha.Space .four Unit := by
+    have v_alpha_3 : TopologyByExample.Alpha.Space .three Unit := (i_5 v_alpha_2)
+    have i_6 : (TopologyByExample.Alpha.Space .three Unit) → TopologyByExample.Alpha.Space .four Unit := by
       intro h1
       exact (TopologyByExample.Alpha.three_four h1 : TopologyByExample.Alpha.Space .four Unit)
-    have v_alpha_4 : TopologyByExample.Alpha.Space .four Unit := (i_7 v_alpha_3)
+    have v_alpha_4 : TopologyByExample.Alpha.Space .four Unit := (i_6 v_alpha_3)
     exact v_alpha_4
   rcases TopologyByExample.nonempty_homeomorph_empty_or_unit_of_subsingleton (X := X) with h | h
   · exact (TopologyByExample.Alpha.space_iff h.some).2 s1
@@ -5471,33 +5481,15 @@ example (X : Type u) [TopologicalSpace X] [Subsingleton X] :
     have v_closed_discrete_continuum : ¬(∃ s : Set Empty, IsClosed s ∧ IsDiscrete s ∧ Cardinal.continuum ≤ Cardinal.mk s) := fun hj ↦ (i_6 v_separable hj) v_normal
     exact v_closed_discrete_continuum
   have s2 : ¬(∃ s : Set Unit, IsClosed s ∧ IsDiscrete s ∧ Cardinal.continuum ≤ Cardinal.mk s) := by
-    have v_embeddable_in_real_line : TopologyByExample.EmbeddableInRealLine Unit := TopologyByExample.PolishSpaces.embeddableInRealLine_of_subsingleton
-    have i_1 : (TopologyByExample.EmbeddableInRealLine Unit) → SecondCountableTopology Unit := by
+    have v_ordinal_space : TopologyByExample.OrdinalTopologySpace Unit := TopologyByExample.point_ordinalTopology
+    have i_1 : (TopologyByExample.OrdinalTopologySpace Unit) → ∀ s : Set Unit, ¬ s.Countable → ∃ x, AccPt x (𝓟 s) := by
       intro h1
-      exact (TopologyByExample.embeddableInRealLine_secondCountable : SecondCountableTopology Unit)
-    have v_second_countable : SecondCountableTopology Unit := (i_1 v_embeddable_in_real_line)
-    have i_2 : (SecondCountableTopology Unit) → TopologicalSpace.SeparableSpace Unit := by
+      exact (TopologyByExample.OrdinalTopologySpace.countableExtent : ∀ s : Set Unit, ¬ s.Countable → ∃ x, AccPt x (𝓟 s))
+    have v_countable_extent : ∀ s : Set Unit, ¬ s.Countable → ∃ x, AccPt x (𝓟 s) := (i_1 v_ordinal_space)
+    have i_2 : (∃ s : Set Unit, IsClosed s ∧ IsDiscrete s ∧ Cardinal.continuum ≤ Cardinal.mk s) → ¬(∀ s : Set Unit, ¬ s.Countable → ∃ x, AccPt x (𝓟 s)) := by
       intro h1
-      exact (inferInstance : TopologicalSpace.SeparableSpace Unit)
-    have v_separable : TopologicalSpace.SeparableSpace Unit := (i_2 v_second_countable)
-    have v_fixed_point_property : TopologyByExample.FixedPointProperty Unit := TopologyByExample.PolishSpaces.fixedPointProperty_of_unique
-    have i_3 : (TopologyByExample.FixedPointProperty Unit) → (TopologyByExample.EmbeddableInRealLine Unit) → CompactSpace Unit := by
-      intro h1 h2
-      exact (TopologyByExample.PolishSpaces.fixedPointProperty_embeddableInRealLine_compact : CompactSpace Unit)
-    have v_compact : CompactSpace Unit := (i_3 v_fixed_point_property v_embeddable_in_real_line)
-    have v_cw_complex : TopologyByExample.CWComplexSpace Unit := TopologyByExample.CWManifolds.unit_cwComplexSpace
-    have i_4 : (TopologyByExample.CWComplexSpace Unit) → T2Space Unit := by
-      intro h1
-      exact (TopologyByExample.CWComplexes.cw_t2 : T2Space Unit)
-    have v_t2 : T2Space Unit := (i_4 v_cw_complex)
-    have i_5 : (CompactSpace Unit) → (T2Space Unit) → NormalSpace Unit := by
-      intro h1 h2
-      exact (inferInstance : NormalSpace Unit)
-    have v_normal : NormalSpace Unit := (i_5 v_compact v_t2)
-    have i_6 : (TopologicalSpace.SeparableSpace Unit) → (∃ s : Set Unit, IsClosed s ∧ IsDiscrete s ∧ Cardinal.continuum ≤ Cardinal.mk s) → ¬(NormalSpace Unit) := by
-      intro h1 h2
-      exact (TopologyByExample.not_normalSpace_of_exists_closed_discrete_continuum_le h2 : ¬(NormalSpace Unit))
-    have v_closed_discrete_continuum : ¬(∃ s : Set Unit, IsClosed s ∧ IsDiscrete s ∧ Cardinal.continuum ≤ Cardinal.mk s) := fun hj ↦ (i_6 v_separable hj) v_normal
+      exact (TopologyByExample.not_countableExtent_of_exists_closed_discrete_continuum_le h1 : ¬(∀ s : Set Unit, ¬ s.Countable → ∃ x, AccPt x (𝓟 s)))
+    have v_closed_discrete_continuum : ¬(∃ s : Set Unit, IsClosed s ∧ IsDiscrete s ∧ Cardinal.continuum ≤ Cardinal.mk s) := fun hj ↦ (i_2 hj) v_countable_extent
     exact v_closed_discrete_continuum
   rcases TopologyByExample.nonempty_homeomorph_empty_or_unit_of_subsingleton (X := X) with h | h
   · exact fun hx ↦ s1 ((TopologyByExample.Homeomorph.exists_closed_discrete_continuum_le_iff h.some).1 hx)
@@ -5593,27 +5585,19 @@ example (X : Type u) [TopologicalSpace X] [Subsingleton X] :
     have v_collectionwise_hausdorff : TopologyByExample.CollectionwiseHausdorffSpace Empty := (i_5 v_collectionwise_normal)
     exact v_collectionwise_hausdorff
   have s2 : TopologyByExample.CollectionwiseHausdorffSpace Unit := by
-    have v_embeddable_in_real_line : TopologyByExample.EmbeddableInRealLine Unit := TopologyByExample.PolishSpaces.embeddableInRealLine_of_subsingleton
-    have i_1 : (TopologyByExample.EmbeddableInRealLine Unit) → TopologicalSpace.MetrizableSpace Unit := by
+    have v_ordinal_space : TopologyByExample.OrdinalTopologySpace Unit := TopologyByExample.point_ordinalTopology
+    have i_1 : (TopologyByExample.OrdinalTopologySpace Unit) → TopologyByExample.StronglyCollectionwiseNormalSpace Unit := by
       intro h1
-      exact (TopologyByExample.embeddableInRealLine_metrizable : TopologicalSpace.MetrizableSpace Unit)
-    have v_metrizable : TopologicalSpace.MetrizableSpace Unit := (i_1 v_embeddable_in_real_line)
-    have i_2 : (TopologicalSpace.MetrizableSpace Unit) → TopologyByExample.MonotonicallyNormalSpace Unit := by
+      exact (TopologyByExample.OrdinalTopologySpace.stronglyCollectionwise : TopologyByExample.StronglyCollectionwiseNormalSpace Unit)
+    have v_strongly_collectionwise_normal : TopologyByExample.StronglyCollectionwiseNormalSpace Unit := (i_1 v_ordinal_space)
+    have i_2 : (TopologyByExample.StronglyCollectionwiseNormalSpace Unit) → TopologyByExample.CollectionwiseNormalSpace Unit := by
       intro h1
-      exact (TopologyByExample.monotoneNormal_of_metrizable : TopologyByExample.MonotonicallyNormalSpace Unit)
-    have v_monotonically_normal : TopologyByExample.MonotonicallyNormalSpace Unit := (i_2 v_metrizable)
-    have i_3 : (TopologyByExample.MonotonicallyNormalSpace Unit) → TopologyByExample.HereditarilyCollectionwiseNormalSpace Unit := by
-      intro h1
-      exact (TopologyByExample.hereditaryCollectionwise_of_monotoneNormal : TopologyByExample.HereditarilyCollectionwiseNormalSpace Unit)
-    have v_hereditarily_collectionwise_normal : TopologyByExample.HereditarilyCollectionwiseNormalSpace Unit := (i_3 v_monotonically_normal)
-    have i_4 : (TopologyByExample.HereditarilyCollectionwiseNormalSpace Unit) → TopologyByExample.CollectionwiseNormalSpace Unit := by
-      intro h1
-      exact (TopologyByExample.collectionwise_of_hereditary : TopologyByExample.CollectionwiseNormalSpace Unit)
-    have v_collectionwise_normal : TopologyByExample.CollectionwiseNormalSpace Unit := (i_4 v_hereditarily_collectionwise_normal)
-    have i_5 : (TopologyByExample.CollectionwiseNormalSpace Unit) → TopologyByExample.CollectionwiseHausdorffSpace Unit := by
+      exact (TopologyByExample.collectionwise_of_strongCollectionwise : TopologyByExample.CollectionwiseNormalSpace Unit)
+    have v_collectionwise_normal : TopologyByExample.CollectionwiseNormalSpace Unit := (i_2 v_strongly_collectionwise_normal)
+    have i_3 : (TopologyByExample.CollectionwiseNormalSpace Unit) → TopologyByExample.CollectionwiseHausdorffSpace Unit := by
       intro h1
       exact (TopologyByExample.collectionwiseHausdorff_of_collectionwise : TopologyByExample.CollectionwiseHausdorffSpace Unit)
-    have v_collectionwise_hausdorff : TopologyByExample.CollectionwiseHausdorffSpace Unit := (i_5 v_collectionwise_normal)
+    have v_collectionwise_hausdorff : TopologyByExample.CollectionwiseHausdorffSpace Unit := (i_3 v_collectionwise_normal)
     exact v_collectionwise_hausdorff
   rcases TopologyByExample.nonempty_homeomorph_empty_or_unit_of_subsingleton (X := X) with h | h
   · exact (TopologyByExample.Homeomorph.collectionwiseHausdorff_iff h.some).2 s1
@@ -5641,23 +5625,15 @@ example (X : Type u) [TopologicalSpace X] [Subsingleton X] :
     have v_collectionwise_normal : TopologyByExample.CollectionwiseNormalSpace Empty := (i_4 v_hereditarily_collectionwise_normal)
     exact v_collectionwise_normal
   have s2 : TopologyByExample.CollectionwiseNormalSpace Unit := by
-    have v_embeddable_in_real_line : TopologyByExample.EmbeddableInRealLine Unit := TopologyByExample.PolishSpaces.embeddableInRealLine_of_subsingleton
-    have i_1 : (TopologyByExample.EmbeddableInRealLine Unit) → TopologicalSpace.MetrizableSpace Unit := by
+    have v_ordinal_space : TopologyByExample.OrdinalTopologySpace Unit := TopologyByExample.point_ordinalTopology
+    have i_1 : (TopologyByExample.OrdinalTopologySpace Unit) → TopologyByExample.StronglyCollectionwiseNormalSpace Unit := by
       intro h1
-      exact (TopologyByExample.embeddableInRealLine_metrizable : TopologicalSpace.MetrizableSpace Unit)
-    have v_metrizable : TopologicalSpace.MetrizableSpace Unit := (i_1 v_embeddable_in_real_line)
-    have i_2 : (TopologicalSpace.MetrizableSpace Unit) → TopologyByExample.MonotonicallyNormalSpace Unit := by
+      exact (TopologyByExample.OrdinalTopologySpace.stronglyCollectionwise : TopologyByExample.StronglyCollectionwiseNormalSpace Unit)
+    have v_strongly_collectionwise_normal : TopologyByExample.StronglyCollectionwiseNormalSpace Unit := (i_1 v_ordinal_space)
+    have i_2 : (TopologyByExample.StronglyCollectionwiseNormalSpace Unit) → TopologyByExample.CollectionwiseNormalSpace Unit := by
       intro h1
-      exact (TopologyByExample.monotoneNormal_of_metrizable : TopologyByExample.MonotonicallyNormalSpace Unit)
-    have v_monotonically_normal : TopologyByExample.MonotonicallyNormalSpace Unit := (i_2 v_metrizable)
-    have i_3 : (TopologyByExample.MonotonicallyNormalSpace Unit) → TopologyByExample.HereditarilyCollectionwiseNormalSpace Unit := by
-      intro h1
-      exact (TopologyByExample.hereditaryCollectionwise_of_monotoneNormal : TopologyByExample.HereditarilyCollectionwiseNormalSpace Unit)
-    have v_hereditarily_collectionwise_normal : TopologyByExample.HereditarilyCollectionwiseNormalSpace Unit := (i_3 v_monotonically_normal)
-    have i_4 : (TopologyByExample.HereditarilyCollectionwiseNormalSpace Unit) → TopologyByExample.CollectionwiseNormalSpace Unit := by
-      intro h1
-      exact (TopologyByExample.collectionwise_of_hereditary : TopologyByExample.CollectionwiseNormalSpace Unit)
-    have v_collectionwise_normal : TopologyByExample.CollectionwiseNormalSpace Unit := (i_4 v_hereditarily_collectionwise_normal)
+      exact (TopologyByExample.collectionwise_of_strongCollectionwise : TopologyByExample.CollectionwiseNormalSpace Unit)
+    have v_collectionwise_normal : TopologyByExample.CollectionwiseNormalSpace Unit := (i_2 v_strongly_collectionwise_normal)
     exact v_collectionwise_normal
   rcases TopologyByExample.nonempty_homeomorph_empty_or_unit_of_subsingleton (X := X) with h | h
   · exact (TopologyByExample.Homeomorph.collectionwiseNormal_iff h.some).2 s1
@@ -5687,30 +5663,11 @@ example (X : Type u) [TopologicalSpace X] [Subsingleton X] :
     have v_compact_open_basis : PrespectralSpace Empty := (i_4 v_zero_dimensional v_locally_compact)
     exact v_compact_open_basis
   have s2 : PrespectralSpace Unit := by
-    have v_subsingleton : Subsingleton Unit := inferInstance
-    have i_1 : (Subsingleton Unit) → DiscreteTopology Unit := by
+    have v_ordinal_space : TopologyByExample.OrdinalTopologySpace Unit := TopologyByExample.point_ordinalTopology
+    have i_1 : (TopologyByExample.OrdinalTopologySpace Unit) → PrespectralSpace Unit := by
       intro h1
-      exact (inferInstance : DiscreteTopology Unit)
-    have v_discrete : DiscreteTopology Unit := (i_1 v_subsingleton)
-    have i_2 : (DiscreteTopology Unit) → ZeroDimensionalSpace Unit := by
-      intro h1
-      exact (inferInstance : ZeroDimensionalSpace Unit)
-    have v_zero_dimensional : ZeroDimensionalSpace Unit := (i_2 v_discrete)
-    have v_cw_complex : TopologyByExample.CWComplexSpace Unit := TopologyByExample.CWManifolds.unit_cwComplexSpace
-    have v_fixed_point_property : TopologyByExample.FixedPointProperty Unit := TopologyByExample.PolishSpaces.fixedPointProperty_of_unique
-    have v_embeddable_in_real_line : TopologyByExample.EmbeddableInRealLine Unit := TopologyByExample.PolishSpaces.embeddableInRealLine_of_subsingleton
-    have i_3 : (TopologyByExample.FixedPointProperty Unit) → (TopologyByExample.EmbeddableInRealLine Unit) → CompactSpace Unit := by
-      intro h1 h2
-      exact (TopologyByExample.PolishSpaces.fixedPointProperty_embeddableInRealLine_compact : CompactSpace Unit)
-    have v_compact : CompactSpace Unit := (i_3 v_fixed_point_property v_embeddable_in_real_line)
-    have i_4 : (TopologyByExample.CWComplexSpace Unit) → (CompactSpace Unit) → LocallyCompactSpace Unit := by
-      intro h1 h2
-      exact (TopologyByExample.CWComplexes.cw_compact_locallyCompact : LocallyCompactSpace Unit)
-    have v_locally_compact : LocallyCompactSpace Unit := (i_4 v_cw_complex v_compact)
-    have i_5 : (ZeroDimensionalSpace Unit) → (LocallyCompactSpace Unit) → PrespectralSpace Unit := by
-      intro h1 h2
-      exact (TopologyByExample.prespectralSpace_of_zeroDimensional_of_locallyCompact : PrespectralSpace Unit)
-    have v_compact_open_basis : PrespectralSpace Unit := (i_5 v_zero_dimensional v_locally_compact)
+      exact (TopologyByExample.OrdinalTopologySpace.compactOpenBasis : PrespectralSpace Unit)
+    have v_compact_open_basis : PrespectralSpace Unit := (i_1 v_ordinal_space)
     exact v_compact_open_basis
   rcases TopologyByExample.nonempty_homeomorph_empty_or_unit_of_subsingleton (X := X) with h | h
   · exact (TopologyByExample.Homeomorph.prespectralSpace_iff h.some).2 s1
@@ -6046,17 +6003,15 @@ example (X : Type u) [TopologicalSpace X] [Subsingleton X] :
     have v_core_compact : TopologyByExample.CoreCompactSpace Empty := (i_3 v_locally_compact)
     exact v_core_compact
   have s2 : TopologyByExample.CoreCompactSpace Unit := by
-    have v_cw_complex : TopologyByExample.CWComplexSpace Unit := TopologyByExample.CWManifolds.unit_cwComplexSpace
-    have v_fixed_point_property : TopologyByExample.FixedPointProperty Unit := TopologyByExample.PolishSpaces.fixedPointProperty_of_unique
-    have v_embeddable_in_real_line : TopologyByExample.EmbeddableInRealLine Unit := TopologyByExample.PolishSpaces.embeddableInRealLine_of_subsingleton
-    have i_1 : (TopologyByExample.FixedPointProperty Unit) → (TopologyByExample.EmbeddableInRealLine Unit) → CompactSpace Unit := by
-      intro h1 h2
-      exact (TopologyByExample.PolishSpaces.fixedPointProperty_embeddableInRealLine_compact : CompactSpace Unit)
-    have v_compact : CompactSpace Unit := (i_1 v_fixed_point_property v_embeddable_in_real_line)
-    have i_2 : (TopologyByExample.CWComplexSpace Unit) → (CompactSpace Unit) → LocallyCompactSpace Unit := by
-      intro h1 h2
-      exact (TopologyByExample.CWComplexes.cw_compact_locallyCompact : LocallyCompactSpace Unit)
-    have v_locally_compact : LocallyCompactSpace Unit := (i_2 v_cw_complex v_compact)
+    have v_ordinal_space : TopologyByExample.OrdinalTopologySpace Unit := TopologyByExample.point_ordinalTopology
+    have i_1 : (TopologyByExample.OrdinalTopologySpace Unit) → PrespectralSpace Unit := by
+      intro h1
+      exact (TopologyByExample.OrdinalTopologySpace.compactOpenBasis : PrespectralSpace Unit)
+    have v_compact_open_basis : PrespectralSpace Unit := (i_1 v_ordinal_space)
+    have i_2 : (PrespectralSpace Unit) → LocallyCompactSpace Unit := by
+      intro h1
+      exact (inferInstance : LocallyCompactSpace Unit)
+    have v_locally_compact : LocallyCompactSpace Unit := (i_2 v_compact_open_basis)
     have i_3 : (LocallyCompactSpace Unit) → TopologyByExample.CoreCompactSpace Unit := by
       intro h1
       exact (TopologyByExample.coreCompactSpace_of_locallyCompactSpace : TopologyByExample.CoreCompactSpace Unit)
@@ -6325,19 +6280,11 @@ example (X : Type u) [TopologicalSpace X] [Subsingleton X] :
     have v_countable_extent : ∀ s : Set Empty, ¬ s.Countable → ∃ x, AccPt x (𝓟 s) := (i_3 v_lindelof)
     exact v_countable_extent
   have s2 : ∀ s : Set Unit, ¬ s.Countable → ∃ x, AccPt x (𝓟 s) := by
-    have v_embeddable_in_real_line : TopologyByExample.EmbeddableInRealLine Unit := TopologyByExample.PolishSpaces.embeddableInRealLine_of_subsingleton
-    have i_1 : (TopologyByExample.EmbeddableInRealLine Unit) → SecondCountableTopology Unit := by
+    have v_ordinal_space : TopologyByExample.OrdinalTopologySpace Unit := TopologyByExample.point_ordinalTopology
+    have i_1 : (TopologyByExample.OrdinalTopologySpace Unit) → ∀ s : Set Unit, ¬ s.Countable → ∃ x, AccPt x (𝓟 s) := by
       intro h1
-      exact (TopologyByExample.embeddableInRealLine_secondCountable : SecondCountableTopology Unit)
-    have v_second_countable : SecondCountableTopology Unit := (i_1 v_embeddable_in_real_line)
-    have i_2 : (SecondCountableTopology Unit) → LindelofSpace Unit := by
-      intro h1
-      exact (inferInstance : LindelofSpace Unit)
-    have v_lindelof : LindelofSpace Unit := (i_2 v_second_countable)
-    have i_3 : (LindelofSpace Unit) → ∀ s : Set Unit, ¬ s.Countable → ∃ x, AccPt x (𝓟 s) := by
-      intro h1
-      exact (TopologyByExample.countableExtent_of_lindelofSpace : ∀ s : Set Unit, ¬ s.Countable → ∃ x, AccPt x (𝓟 s))
-    have v_countable_extent : ∀ s : Set Unit, ¬ s.Countable → ∃ x, AccPt x (𝓟 s) := (i_3 v_lindelof)
+      exact (TopologyByExample.OrdinalTopologySpace.countableExtent : ∀ s : Set Unit, ¬ s.Countable → ∃ x, AccPt x (𝓟 s))
+    have v_countable_extent : ∀ s : Set Unit, ¬ s.Countable → ∃ x, AccPt x (𝓟 s) := (i_1 v_ordinal_space)
     exact v_countable_extent
   rcases TopologyByExample.nonempty_homeomorph_empty_or_unit_of_subsingleton (X := X) with h | h
   · exact (TopologyByExample.Homeomorph.countableExtent_iff h.some).2 s1
@@ -6782,15 +6729,11 @@ example (X : Type u) [TopologicalSpace X] [Subsingleton X] :
     have v_cozero_complemented : TopologyByExample.CozeroComplementedSpace Empty := (i_2 v_perfectly_normal)
     exact v_cozero_complemented
   have s2 : TopologyByExample.CozeroComplementedSpace Unit := by
-    have v_cw_complex : TopologyByExample.CWComplexSpace Unit := TopologyByExample.CWManifolds.unit_cwComplexSpace
-    have i_1 : (TopologyByExample.CWComplexSpace Unit) → PerfectlyNormalSpace Unit := by
+    have v_ordinal_space : TopologyByExample.OrdinalTopologySpace Unit := TopologyByExample.point_ordinalTopology
+    have i_1 : (TopologyByExample.OrdinalTopologySpace Unit) → TopologyByExample.CozeroComplementedSpace Unit := by
       intro h1
-      exact (TopologyByExample.CWComplexes.cw_perfectlyNormal : PerfectlyNormalSpace Unit)
-    have v_perfectly_normal : PerfectlyNormalSpace Unit := (i_1 v_cw_complex)
-    have i_2 : (PerfectlyNormalSpace Unit) → TopologyByExample.CozeroComplementedSpace Unit := by
-      intro h1
-      exact (TopologyByExample.perfectlyNormal_cozeroComplemented : TopologyByExample.CozeroComplementedSpace Unit)
-    have v_cozero_complemented : TopologyByExample.CozeroComplementedSpace Unit := (i_2 v_perfectly_normal)
+      exact (TopologyByExample.OrdinalTopologySpace.cozeroComplemented : TopologyByExample.CozeroComplementedSpace Unit)
+    have v_cozero_complemented : TopologyByExample.CozeroComplementedSpace Unit := (i_1 v_ordinal_space)
     exact v_cozero_complemented
   rcases TopologyByExample.nonempty_homeomorph_empty_or_unit_of_subsingleton (X := X) with h | h
   · exact (TopologyByExample.Homeomorph.cozeroComplementedSpace_iff h.some).2 s1
@@ -9069,17 +9012,15 @@ example (X : Type u) [TopologicalSpace X] [Subsingleton X] :
     have v_locally_compact : LocallyCompactSpace Empty := (i_2 v_locally_half_line)
     exact v_locally_compact
   have s2 : LocallyCompactSpace Unit := by
-    have v_cw_complex : TopologyByExample.CWComplexSpace Unit := TopologyByExample.CWManifolds.unit_cwComplexSpace
-    have v_fixed_point_property : TopologyByExample.FixedPointProperty Unit := TopologyByExample.PolishSpaces.fixedPointProperty_of_unique
-    have v_embeddable_in_real_line : TopologyByExample.EmbeddableInRealLine Unit := TopologyByExample.PolishSpaces.embeddableInRealLine_of_subsingleton
-    have i_1 : (TopologyByExample.FixedPointProperty Unit) → (TopologyByExample.EmbeddableInRealLine Unit) → CompactSpace Unit := by
-      intro h1 h2
-      exact (TopologyByExample.PolishSpaces.fixedPointProperty_embeddableInRealLine_compact : CompactSpace Unit)
-    have v_compact : CompactSpace Unit := (i_1 v_fixed_point_property v_embeddable_in_real_line)
-    have i_2 : (TopologyByExample.CWComplexSpace Unit) → (CompactSpace Unit) → LocallyCompactSpace Unit := by
-      intro h1 h2
-      exact (TopologyByExample.CWComplexes.cw_compact_locallyCompact : LocallyCompactSpace Unit)
-    have v_locally_compact : LocallyCompactSpace Unit := (i_2 v_cw_complex v_compact)
+    have v_ordinal_space : TopologyByExample.OrdinalTopologySpace Unit := TopologyByExample.point_ordinalTopology
+    have i_1 : (TopologyByExample.OrdinalTopologySpace Unit) → PrespectralSpace Unit := by
+      intro h1
+      exact (TopologyByExample.OrdinalTopologySpace.compactOpenBasis : PrespectralSpace Unit)
+    have v_compact_open_basis : PrespectralSpace Unit := (i_1 v_ordinal_space)
+    have i_2 : (PrespectralSpace Unit) → LocallyCompactSpace Unit := by
+      intro h1
+      exact (inferInstance : LocallyCompactSpace Unit)
+    have v_locally_compact : LocallyCompactSpace Unit := (i_2 v_compact_open_basis)
     exact v_locally_compact
   rcases TopologyByExample.nonempty_homeomorph_empty_or_unit_of_subsingleton (X := X) with h | h
   · exact (TopologyByExample.Homeomorph.locallyCompactSpace_iff h.some).2 s1
@@ -10395,6 +10336,34 @@ example (X : Type u) [TopologicalSpace X] [Subsingleton X] :
   rcases TopologyByExample.nonempty_homeomorph_empty_or_unit_of_subsingleton (X := X) with h | h
   · exact (TopologyByExample.LocalHomotopy.OpenPathComponents.congr h.some).2 s1
   · exact (TopologyByExample.LocalHomotopy.OpenPathComponents.congr h.some).2 s2
+-- subsingleton-characterisation ⇒ ordinal-space
+example (X : Type u) [TopologicalSpace X] [Subsingleton X] :
+    TopologyByExample.OrdinalTopologySpace X := by
+  have s1 : TopologyByExample.OrdinalTopologySpace Empty := by
+    have v_subsingleton : Subsingleton Empty := inferInstance
+    have i_1 : (Subsingleton Empty) → Finite Empty := by
+      intro h1
+      exact (inferInstance : Finite Empty)
+    have v_finite : Finite Empty := (i_1 v_subsingleton)
+    have i_2 : (Finite Empty) → Countable Empty := by
+      intro h1
+      exact (inferInstance : Countable Empty)
+    have v_countable : Countable Empty := (i_2 v_finite)
+    have i_3 : (Subsingleton Empty) → DiscreteTopology Empty := by
+      intro h1
+      exact (inferInstance : DiscreteTopology Empty)
+    have v_discrete : DiscreteTopology Empty := (i_3 v_subsingleton)
+    have i_4 : (Countable Empty) → (DiscreteTopology Empty) → TopologyByExample.OrdinalTopologySpace Empty := by
+      intro h1 h2
+      exact (TopologyByExample.OrdinalTopologySpace.of_countable_discrete : TopologyByExample.OrdinalTopologySpace Empty)
+    have v_ordinal_space : TopologyByExample.OrdinalTopologySpace Empty := (i_4 v_countable v_discrete)
+    exact v_ordinal_space
+  have s2 : TopologyByExample.OrdinalTopologySpace Unit := by
+    have v_ordinal_space : TopologyByExample.OrdinalTopologySpace Unit := TopologyByExample.point_ordinalTopology
+    exact v_ordinal_space
+  rcases TopologyByExample.nonempty_homeomorph_empty_or_unit_of_subsingleton (X := X) with h | h
+  · exact (TopologyByExample.Homeomorph.ordinalTopology_iff h.some).2 s1
+  · exact (TopologyByExample.Homeomorph.ordinalTopology_iff h.some).2 s2
 -- subsingleton-characterisation ⇒ p-space
 example (X : Type u) [TopologicalSpace X] [Subsingleton X] :
     TopologyByExample.PSpace X := by
@@ -11616,29 +11585,11 @@ example (X : Type u) [TopologicalSpace X] [Subsingleton X] :
     have v_shrinking : TopologyByExample.ShrinkingSpace Empty := (i_4 v_normal v_paracompact)
     exact v_shrinking
   have s2 : TopologyByExample.ShrinkingSpace Unit := by
-    have v_fixed_point_property : TopologyByExample.FixedPointProperty Unit := TopologyByExample.PolishSpaces.fixedPointProperty_of_unique
-    have v_embeddable_in_real_line : TopologyByExample.EmbeddableInRealLine Unit := TopologyByExample.PolishSpaces.embeddableInRealLine_of_subsingleton
-    have i_1 : (TopologyByExample.FixedPointProperty Unit) → (TopologyByExample.EmbeddableInRealLine Unit) → CompactSpace Unit := by
-      intro h1 h2
-      exact (TopologyByExample.PolishSpaces.fixedPointProperty_embeddableInRealLine_compact : CompactSpace Unit)
-    have v_compact : CompactSpace Unit := (i_1 v_fixed_point_property v_embeddable_in_real_line)
-    have v_cw_complex : TopologyByExample.CWComplexSpace Unit := TopologyByExample.CWManifolds.unit_cwComplexSpace
-    have i_2 : (TopologyByExample.CWComplexSpace Unit) → T2Space Unit := by
+    have v_ordinal_space : TopologyByExample.OrdinalTopologySpace Unit := TopologyByExample.point_ordinalTopology
+    have i_1 : (TopologyByExample.OrdinalTopologySpace Unit) → TopologyByExample.ShrinkingSpace Unit := by
       intro h1
-      exact (TopologyByExample.CWComplexes.cw_t2 : T2Space Unit)
-    have v_t2 : T2Space Unit := (i_2 v_cw_complex)
-    have i_3 : (CompactSpace Unit) → (T2Space Unit) → NormalSpace Unit := by
-      intro h1 h2
-      exact (inferInstance : NormalSpace Unit)
-    have v_normal : NormalSpace Unit := (i_3 v_compact v_t2)
-    have i_4 : (TopologyByExample.CWComplexSpace Unit) → ParacompactSpace Unit := by
-      intro h1
-      exact (TopologyByExample.CWComplexes.cw_paracompact : ParacompactSpace Unit)
-    have v_paracompact : ParacompactSpace Unit := (i_4 v_cw_complex)
-    have i_5 : (NormalSpace Unit) → (ParacompactSpace Unit) → TopologyByExample.ShrinkingSpace Unit := by
-      intro h1 h2
-      exact (TopologyByExample.shrinking_of_normal_paracompact : TopologyByExample.ShrinkingSpace Unit)
-    have v_shrinking : TopologyByExample.ShrinkingSpace Unit := (i_5 v_normal v_paracompact)
+      exact (TopologyByExample.OrdinalTopologySpace.shrinking : TopologyByExample.ShrinkingSpace Unit)
+    have v_shrinking : TopologyByExample.ShrinkingSpace Unit := (i_1 v_ordinal_space)
     exact v_shrinking
   rcases TopologyByExample.nonempty_homeomorph_empty_or_unit_of_subsingleton (X := X) with h | h
   · exact (TopologyByExample.Homeomorph.shrinking_iff h.some).2 s1
@@ -12539,19 +12490,11 @@ example (X : Type u) [TopologicalSpace X] [Subsingleton X] :
     have v_strongly_collectionwise_normal : TopologyByExample.StronglyCollectionwiseNormalSpace Empty := (i_3 v_ultraconnected)
     exact v_strongly_collectionwise_normal
   have s2 : TopologyByExample.StronglyCollectionwiseNormalSpace Unit := by
-    have v_subsingleton : Subsingleton Unit := inferInstance
-    have i_1 : (Subsingleton Unit) → IndiscreteTopology Unit := by
+    have v_ordinal_space : TopologyByExample.OrdinalTopologySpace Unit := TopologyByExample.point_ordinalTopology
+    have i_1 : (TopologyByExample.OrdinalTopologySpace Unit) → TopologyByExample.StronglyCollectionwiseNormalSpace Unit := by
       intro h1
-      exact (inferInstance : IndiscreteTopology Unit)
-    have v_indiscrete : IndiscreteTopology Unit := (i_1 v_subsingleton)
-    have i_2 : (IndiscreteTopology Unit) → TopologyByExample.UltraconnectedSpace Unit := by
-      intro h1
-      exact (inferInstance : TopologyByExample.UltraconnectedSpace Unit)
-    have v_ultraconnected : TopologyByExample.UltraconnectedSpace Unit := (i_2 v_indiscrete)
-    have i_3 : (TopologyByExample.UltraconnectedSpace Unit) → TopologyByExample.StronglyCollectionwiseNormalSpace Unit := by
-      intro h1
-      exact (TopologyByExample.SatV3.stronglyCollectionwiseNormalSpace_of_ultraconnected : TopologyByExample.StronglyCollectionwiseNormalSpace Unit)
-    have v_strongly_collectionwise_normal : TopologyByExample.StronglyCollectionwiseNormalSpace Unit := (i_3 v_ultraconnected)
+      exact (TopologyByExample.OrdinalTopologySpace.stronglyCollectionwise : TopologyByExample.StronglyCollectionwiseNormalSpace Unit)
+    have v_strongly_collectionwise_normal : TopologyByExample.StronglyCollectionwiseNormalSpace Unit := (i_1 v_ordinal_space)
     exact v_strongly_collectionwise_normal
   rcases TopologyByExample.nonempty_homeomorph_empty_or_unit_of_subsingleton (X := X) with h | h
   · exact (TopologyByExample.Homeomorph.stronglyCollectionwise_iff h.some).2 s1
@@ -12743,43 +12686,15 @@ example (X : Type u) [TopologicalSpace X] [Subsingleton X] :
     have v_strongly_zero_dimensional : TopologyByExample.StronglyZeroDimensionalSpace Empty := (i_8 v_ultranormal)
     exact v_strongly_zero_dimensional
   have s2 : TopologyByExample.StronglyZeroDimensionalSpace Unit := by
-    have v_fixed_point_property : TopologyByExample.FixedPointProperty Unit := TopologyByExample.PolishSpaces.fixedPointProperty_of_unique
-    have v_embeddable_in_real_line : TopologyByExample.EmbeddableInRealLine Unit := TopologyByExample.PolishSpaces.embeddableInRealLine_of_subsingleton
-    have i_1 : (TopologyByExample.FixedPointProperty Unit) → (TopologyByExample.EmbeddableInRealLine Unit) → CompactSpace Unit := by
-      intro h1 h2
-      exact (TopologyByExample.PolishSpaces.fixedPointProperty_embeddableInRealLine_compact : CompactSpace Unit)
-    have v_compact : CompactSpace Unit := (i_1 v_fixed_point_property v_embeddable_in_real_line)
-    have v_cw_complex : TopologyByExample.CWComplexSpace Unit := TopologyByExample.CWManifolds.unit_cwComplexSpace
-    have i_2 : (TopologyByExample.CWComplexSpace Unit) → T2Space Unit := by
-      intro h1
-      exact (TopologyByExample.CWComplexes.cw_t2 : T2Space Unit)
-    have v_t2 : T2Space Unit := (i_2 v_cw_complex)
-    have i_3 : (CompactSpace Unit) → (T2Space Unit) → NormalSpace Unit := by
-      intro h1 h2
-      exact (inferInstance : NormalSpace Unit)
-    have v_normal : NormalSpace Unit := (i_3 v_compact v_t2)
-    have v_contractible : ContractibleSpace Unit := TopologyByExample.PolishSpaces.unit_contractible
-    have i_4 : (ContractibleSpace Unit) → TopologyByExample.PathPreconnectedSpace Unit := by
-      intro h1
-      exact (TopologyByExample.PolishSpaces.contractible_pathPreconnected : TopologyByExample.PathPreconnectedSpace Unit)
-    have v_path_connected : TopologyByExample.PathPreconnectedSpace Unit := (i_4 v_contractible)
     have v_ordinal_space : TopologyByExample.OrdinalTopologySpace Unit := TopologyByExample.point_ordinalTopology
-    have i_5 : (TopologyByExample.OrdinalTopologySpace Unit) → TopologyByExample.ScatteredSpace Unit := by
+    have i_1 : (TopologyByExample.OrdinalTopologySpace Unit) → TopologyByExample.UltranormalSpace Unit := by
       intro h1
-      exact (TopologyByExample.scattered_of_ordinal : TopologyByExample.ScatteredSpace Unit)
-    have v_scattered : TopologyByExample.ScatteredSpace Unit := (i_5 v_ordinal_space)
-    have i_6 : (TopologyByExample.PathPreconnectedSpace Unit) → (TopologyByExample.ScatteredSpace Unit) → TopologyByExample.StronglyConnectedSpace Unit := by
-      intro h1 h2
-      exact (TopologyByExample.stronglyConnectedSpace_of_pathPreconnectedSpace_scatteredSpace : TopologyByExample.StronglyConnectedSpace Unit)
-    have v_strongly_connected : TopologyByExample.StronglyConnectedSpace Unit := (i_6 v_path_connected v_scattered)
-    have i_7 : (NormalSpace Unit) → (TopologyByExample.StronglyConnectedSpace Unit) → TopologyByExample.UltranormalSpace Unit := by
-      intro h1 h2
-      exact (TopologyByExample.SatM.ultranormalSpace_of_normal_stronglyConnected : TopologyByExample.UltranormalSpace Unit)
-    have v_ultranormal : TopologyByExample.UltranormalSpace Unit := (i_7 v_normal v_strongly_connected)
-    have i_8 : (TopologyByExample.UltranormalSpace Unit) → TopologyByExample.StronglyZeroDimensionalSpace Unit := by
+      exact (TopologyByExample.OrdinalTopologySpace.ultranormal : TopologyByExample.UltranormalSpace Unit)
+    have v_ultranormal : TopologyByExample.UltranormalSpace Unit := (i_1 v_ordinal_space)
+    have i_2 : (TopologyByExample.UltranormalSpace Unit) → TopologyByExample.StronglyZeroDimensionalSpace Unit := by
       intro h1
       exact (TopologyByExample.strong_of_ultranormal : TopologyByExample.StronglyZeroDimensionalSpace Unit)
-    have v_strongly_zero_dimensional : TopologyByExample.StronglyZeroDimensionalSpace Unit := (i_8 v_ultranormal)
+    have v_strongly_zero_dimensional : TopologyByExample.StronglyZeroDimensionalSpace Unit := (i_2 v_ultranormal)
     exact v_strongly_zero_dimensional
   rcases TopologyByExample.nonempty_homeomorph_empty_or_unit_of_subsingleton (X := X) with h | h
   · exact (TopologyByExample.Homeomorph.stronglyZeroDimensional_iff h.some).2 s1
@@ -13459,39 +13374,11 @@ example (X : Type u) [TopologicalSpace X] [Subsingleton X] :
     have v_ultranormal : TopologyByExample.UltranormalSpace Empty := (i_7 v_normal v_strongly_connected)
     exact v_ultranormal
   have s2 : TopologyByExample.UltranormalSpace Unit := by
-    have v_fixed_point_property : TopologyByExample.FixedPointProperty Unit := TopologyByExample.PolishSpaces.fixedPointProperty_of_unique
-    have v_embeddable_in_real_line : TopologyByExample.EmbeddableInRealLine Unit := TopologyByExample.PolishSpaces.embeddableInRealLine_of_subsingleton
-    have i_1 : (TopologyByExample.FixedPointProperty Unit) → (TopologyByExample.EmbeddableInRealLine Unit) → CompactSpace Unit := by
-      intro h1 h2
-      exact (TopologyByExample.PolishSpaces.fixedPointProperty_embeddableInRealLine_compact : CompactSpace Unit)
-    have v_compact : CompactSpace Unit := (i_1 v_fixed_point_property v_embeddable_in_real_line)
-    have v_cw_complex : TopologyByExample.CWComplexSpace Unit := TopologyByExample.CWManifolds.unit_cwComplexSpace
-    have i_2 : (TopologyByExample.CWComplexSpace Unit) → T2Space Unit := by
-      intro h1
-      exact (TopologyByExample.CWComplexes.cw_t2 : T2Space Unit)
-    have v_t2 : T2Space Unit := (i_2 v_cw_complex)
-    have i_3 : (CompactSpace Unit) → (T2Space Unit) → NormalSpace Unit := by
-      intro h1 h2
-      exact (inferInstance : NormalSpace Unit)
-    have v_normal : NormalSpace Unit := (i_3 v_compact v_t2)
-    have v_contractible : ContractibleSpace Unit := TopologyByExample.PolishSpaces.unit_contractible
-    have i_4 : (ContractibleSpace Unit) → TopologyByExample.PathPreconnectedSpace Unit := by
-      intro h1
-      exact (TopologyByExample.PolishSpaces.contractible_pathPreconnected : TopologyByExample.PathPreconnectedSpace Unit)
-    have v_path_connected : TopologyByExample.PathPreconnectedSpace Unit := (i_4 v_contractible)
     have v_ordinal_space : TopologyByExample.OrdinalTopologySpace Unit := TopologyByExample.point_ordinalTopology
-    have i_5 : (TopologyByExample.OrdinalTopologySpace Unit) → TopologyByExample.ScatteredSpace Unit := by
+    have i_1 : (TopologyByExample.OrdinalTopologySpace Unit) → TopologyByExample.UltranormalSpace Unit := by
       intro h1
-      exact (TopologyByExample.scattered_of_ordinal : TopologyByExample.ScatteredSpace Unit)
-    have v_scattered : TopologyByExample.ScatteredSpace Unit := (i_5 v_ordinal_space)
-    have i_6 : (TopologyByExample.PathPreconnectedSpace Unit) → (TopologyByExample.ScatteredSpace Unit) → TopologyByExample.StronglyConnectedSpace Unit := by
-      intro h1 h2
-      exact (TopologyByExample.stronglyConnectedSpace_of_pathPreconnectedSpace_scatteredSpace : TopologyByExample.StronglyConnectedSpace Unit)
-    have v_strongly_connected : TopologyByExample.StronglyConnectedSpace Unit := (i_6 v_path_connected v_scattered)
-    have i_7 : (NormalSpace Unit) → (TopologyByExample.StronglyConnectedSpace Unit) → TopologyByExample.UltranormalSpace Unit := by
-      intro h1 h2
-      exact (TopologyByExample.SatM.ultranormalSpace_of_normal_stronglyConnected : TopologyByExample.UltranormalSpace Unit)
-    have v_ultranormal : TopologyByExample.UltranormalSpace Unit := (i_7 v_normal v_strongly_connected)
+      exact (TopologyByExample.OrdinalTopologySpace.ultranormal : TopologyByExample.UltranormalSpace Unit)
+    have v_ultranormal : TopologyByExample.UltranormalSpace Unit := (i_1 v_ordinal_space)
     exact v_ultranormal
   rcases TopologyByExample.nonempty_homeomorph_empty_or_unit_of_subsingleton (X := X) with h | h
   · exact (TopologyByExample.Homeomorph.ultranormal_iff h.some).2 s1
@@ -13813,33 +13700,15 @@ example (X : Type u) [TopologicalSpace X] [Subsingleton X] :
     have v_weakly_infinite_dimensional : TopologyByExample.WeaklyInfiniteDimensionalSpace Empty := (i_6 v_normal v_finite_dimensional)
     exact v_weakly_infinite_dimensional
   have s2 : TopologyByExample.WeaklyInfiniteDimensionalSpace Unit := by
-    have v_fixed_point_property : TopologyByExample.FixedPointProperty Unit := TopologyByExample.PolishSpaces.fixedPointProperty_of_unique
-    have v_embeddable_in_real_line : TopologyByExample.EmbeddableInRealLine Unit := TopologyByExample.PolishSpaces.embeddableInRealLine_of_subsingleton
-    have i_1 : (TopologyByExample.FixedPointProperty Unit) → (TopologyByExample.EmbeddableInRealLine Unit) → CompactSpace Unit := by
-      intro h1 h2
-      exact (TopologyByExample.PolishSpaces.fixedPointProperty_embeddableInRealLine_compact : CompactSpace Unit)
-    have v_compact : CompactSpace Unit := (i_1 v_fixed_point_property v_embeddable_in_real_line)
-    have v_cw_complex : TopologyByExample.CWComplexSpace Unit := TopologyByExample.CWManifolds.unit_cwComplexSpace
-    have i_2 : (TopologyByExample.CWComplexSpace Unit) → T2Space Unit := by
+    have v_ordinal_space : TopologyByExample.OrdinalTopologySpace Unit := TopologyByExample.point_ordinalTopology
+    have i_1 : (TopologyByExample.OrdinalTopologySpace Unit) → TopologyByExample.UltranormalSpace Unit := by
       intro h1
-      exact (TopologyByExample.CWComplexes.cw_t2 : T2Space Unit)
-    have v_t2 : T2Space Unit := (i_2 v_cw_complex)
-    have i_3 : (CompactSpace Unit) → (T2Space Unit) → NormalSpace Unit := by
-      intro h1 h2
-      exact (inferInstance : NormalSpace Unit)
-    have v_normal : NormalSpace Unit := (i_3 v_compact v_t2)
-    have i_4 : (TopologyByExample.EmbeddableInRealLine Unit) → TopologyByExample.DimAtMostOneSpace Unit := by
+      exact (TopologyByExample.OrdinalTopologySpace.ultranormal : TopologyByExample.UltranormalSpace Unit)
+    have v_ultranormal : TopologyByExample.UltranormalSpace Unit := (i_1 v_ordinal_space)
+    have i_2 : (TopologyByExample.UltranormalSpace Unit) → TopologyByExample.WeaklyInfiniteDimensionalSpace Unit := by
       intro h1
-      exact (TopologyByExample.PolishSpaces.embeddableInRealLine_dimAtMostOne : TopologyByExample.DimAtMostOneSpace Unit)
-    have v_dim_at_most_one : TopologyByExample.DimAtMostOneSpace Unit := (i_4 v_embeddable_in_real_line)
-    have i_5 : (TopologyByExample.DimAtMostOneSpace Unit) → TopologyByExample.FiniteDimensionalSpace Unit := by
-      intro h1
-      exact (TopologyByExample.PolishSpaces.dimAtMostOne_finiteDimensional : TopologyByExample.FiniteDimensionalSpace Unit)
-    have v_finite_dimensional : TopologyByExample.FiniteDimensionalSpace Unit := (i_5 v_dim_at_most_one)
-    have i_6 : (NormalSpace Unit) → (TopologyByExample.FiniteDimensionalSpace Unit) → TopologyByExample.WeaklyInfiniteDimensionalSpace Unit := by
-      intro h1 h2
-      exact (TopologyByExample.PolishSpaces.weaklyInfiniteDimensional_of_normal_finiteDimensional : TopologyByExample.WeaklyInfiniteDimensionalSpace Unit)
-    have v_weakly_infinite_dimensional : TopologyByExample.WeaklyInfiniteDimensionalSpace Unit := (i_6 v_normal v_finite_dimensional)
+      exact (TopologyByExample.SatV3.weaklyInfiniteDimensional_of_ultranormal : TopologyByExample.WeaklyInfiniteDimensionalSpace Unit)
+    have v_weakly_infinite_dimensional : TopologyByExample.WeaklyInfiniteDimensionalSpace Unit := (i_2 v_ultranormal)
     exact v_weakly_infinite_dimensional
   rcases TopologyByExample.nonempty_homeomorph_empty_or_unit_of_subsingleton (X := X) with h | h
   · exact (TopologyByExample.Homeomorph.weaklyInfiniteDimensionalSpace_iff h.some).2 s1
@@ -14048,19 +13917,11 @@ example (X : Type u) [TopologicalSpace X] [Subsingleton X] :
     have v_well_based : TopologyByExample.RadialMore.WellBased Empty := (i_3 v_first_countable)
     exact v_well_based
   have s2 : TopologyByExample.RadialMore.WellBased Unit := by
-    have v_embeddable_in_real_line : TopologyByExample.EmbeddableInRealLine Unit := TopologyByExample.PolishSpaces.embeddableInRealLine_of_subsingleton
-    have i_1 : (TopologyByExample.EmbeddableInRealLine Unit) → SecondCountableTopology Unit := by
+    have v_ordinal_space : TopologyByExample.OrdinalTopologySpace Unit := TopologyByExample.point_ordinalTopology
+    have i_1 : (TopologyByExample.OrdinalTopologySpace Unit) → TopologyByExample.RadialMore.WellBased Unit := by
       intro h1
-      exact (TopologyByExample.embeddableInRealLine_secondCountable : SecondCountableTopology Unit)
-    have v_second_countable : SecondCountableTopology Unit := (i_1 v_embeddable_in_real_line)
-    have i_2 : (SecondCountableTopology Unit) → FirstCountableTopology Unit := by
-      intro h1
-      exact (inferInstance : FirstCountableTopology Unit)
-    have v_first_countable : FirstCountableTopology Unit := (i_2 v_second_countable)
-    have i_3 : (FirstCountableTopology Unit) → TopologyByExample.RadialMore.WellBased Unit := by
-      intro h1
-      exact (TopologyByExample.RadialMore.first : TopologyByExample.RadialMore.WellBased Unit)
-    have v_well_based : TopologyByExample.RadialMore.WellBased Unit := (i_3 v_first_countable)
+      exact (TopologyByExample.OrdinalTopologySpace.wellBased : TopologyByExample.RadialMore.WellBased Unit)
+    have v_well_based : TopologyByExample.RadialMore.WellBased Unit := (i_1 v_ordinal_space)
     exact v_well_based
   rcases TopologyByExample.nonempty_homeomorph_empty_or_unit_of_subsingleton (X := X) with h | h
   · exact (TopologyByExample.RadialMore.well_iff h.some).2 s1

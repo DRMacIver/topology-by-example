@@ -21,6 +21,7 @@ public import TopologyByExample.Operators.ProductTransfers
 public import TopologyByExample.Operators.SmythPowerdomain.Basic
 public import TopologyByExample.Operators.SmythPowerdomain.Rat
 public import TopologyByExample.Operators.Sum
+public import TopologyByExample.Operators.Wedge
 public import TopologyByExample.Spaces.AlexandroffPlank
 public import TopologyByExample.Spaces.AntipodalSequences
 public import TopologyByExample.Spaces.ArensFort
@@ -2755,6 +2756,8 @@ example : ¬(TopologyByExample.SemiregularSpace TopologyByExample.RankExtension)
 -- rank-extension: unique-sequential-limits = true
 example : TopologyByExample.UniqueSequentialLimitsSpace TopologyByExample.RankExtension :=
     TopologyByExample.RankExtension.uniqueSequentialLimitsSpace
+-- real-line-sierpinski-wedge
+noncomputable example : TopologicalSpace (TopologyByExample.ClosedPointWedge ℝ Prop) := inferInstance
 -- reverse-nat-extension-bernstein
 noncomputable example : TopologicalSpace TopologyByExample.ReverseNatExtensionBernstein := inferInstance
 -- reverse-nat-extension-bernstein: arc-connected = false

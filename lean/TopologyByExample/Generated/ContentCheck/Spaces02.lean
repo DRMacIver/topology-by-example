@@ -69,6 +69,7 @@ public import TopologyByExample.Spaces.HewittNeighbourhoods
 public import TopologyByExample.Spaces.HewittStarDoubledCircle
 public import TopologyByExample.Spaces.HewittTPDRudinBernstein
 public import TopologyByExample.Spaces.IndiscretePair
+public import TopologyByExample.Spaces.JoinedLongRays
 public import TopologyByExample.Spaces.KModifiedHewittBernsteinTPD
 public import TopologyByExample.Spaces.KModifiedHewittCorkscrew
 public import TopologyByExample.Spaces.KTopology
@@ -260,6 +261,7 @@ public import TopologyByExample.Theorems.PSpacesPermanence
 public import TopologyByExample.Theorems.PairDensity
 public import TopologyByExample.Theorems.ParaClosures
 public import TopologyByExample.Theorems.Paracompactness
+public import TopologyByExample.Theorems.PiBases
 public import TopologyByExample.Theorems.PointGames
 public import TopologyByExample.Theorems.PolishBiconnectedDispersion
 public import TopologyByExample.Theorems.PolishBiconnectedVL.JumpStrip
@@ -1877,6 +1879,20 @@ example : Nonempty TopologyByExample.HewittTPDRudinBernstein.Space :=
     inferInstance
 -- Condition nontrivial of hewitt-tpd-rudin-bernstein
 example : Nontrivial TopologyByExample.HewittTPDRudinBernstein.Space :=
+    inferInstance
+-- joined-long-rays
+noncomputable example : TopologicalSpace TopologyByExample.JoinedLongRays := inferInstance
+-- joined-long-rays: countable-pi-character = false
+example : ¬(TopologyByExample.CountablePiCharacter TopologyByExample.JoinedLongRays) :=
+    TopologyByExample.JoinedLongRays.not_piCharacter
+-- joined-long-rays: cut-point-space = true
+example : TopologyByExample.CutPointSpace TopologyByExample.JoinedLongRays :=
+    TopologyByExample.JoinedLongRays.cutPointSpace
+-- joined-long-rays: t2 = true
+example : T2Space TopologyByExample.JoinedLongRays :=
+    TopologyByExample.JoinedLongRays.hausdorff
+-- Condition nonempty of joined-long-rays
+example : Nonempty TopologyByExample.JoinedLongRays :=
     inferInstance
 -- k-modified-hewitt-bernstein-tpd
 noncomputable example : TopologicalSpace TopologyByExample.KModifiedHewittBernsteinTPD.Space := inferInstance

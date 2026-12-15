@@ -276,6 +276,7 @@ public import TopologyByExample.Theorems.OrderSeqCompact
 public import TopologyByExample.Theorems.OrderTopology
 public import TopologyByExample.Theorems.OrderTopologyIllustrations
 public import TopologyByExample.Theorems.OrderedOrbitCounts
+public import TopologyByExample.Theorems.OrdinalExamples
 public import TopologyByExample.Theorems.OrdinalPerfectNormality
 public import TopologyByExample.Theorems.PPointHomogeneity
 public import TopologyByExample.Theorems.PSpaces
@@ -301,6 +302,7 @@ public import TopologyByExample.Theorems.PerfectCountableProducts
 public import TopologyByExample.Theorems.PerfectSecondCountableProduct
 public import TopologyByExample.Theorems.PerfectlyNormalSigmaBasis
 public import TopologyByExample.Theorems.PiBases
+public import TopologyByExample.Theorems.PiCharacterTransfers
 public import TopologyByExample.Theorems.PointGames
 public import TopologyByExample.Theorems.PointwiseHSpace
 public import TopologyByExample.Theorems.PointwiseSeparation
@@ -946,6 +948,10 @@ example (X : Type u) [TopologicalSpace X] :
 example (X : Type u) [TopologicalSpace X] :
     (TopologyByExample.CountableDimensionalSpace (TopologyByExample.CofinitePoint X)) ↔ (TopologyByExample.CountableDimensionalSpace X) :=
     TopologyByExample.CofinitePoint.countableDimensional_iff
+-- cofinite-point-countable-pi-character: The cofinite-point extension has countable π-character iff the space does
+example (X : Type u) [TopologicalSpace X] :
+    (TopologyByExample.CountablePiCharacter (TopologyByExample.CofinitePoint X)) ↔ (TopologyByExample.CountablePiCharacter X) :=
+    TopologyByExample.CountablePiCharacter.cofinitePoint
 -- cofinite-point-countable-tightness: Countable tightness of a cofinite-point extension
 example (X : Type u) [TopologicalSpace X] :
     (TopologyByExample.CountablyTightSpace (TopologyByExample.CofinitePoint X)) ↔ (TopologyByExample.CountablyTightSpace X) :=
@@ -1322,6 +1328,14 @@ example (X : Type u) [TopologicalSpace X] [TopologyByExample.CountableNetwork X]
 example (X : Type u) [TopologicalSpace X] [Countable X] [TopologyByExample.PSpace X] :
     AlexandrovDiscrete X :=
     TopologyByExample.PSpace.alexandrovDiscrete_of_countable
+-- countable-pi-character-countable-sets-closed-implies-discrete: Countable π-character and closed countable sets imply discreteness
+example (X : Type u) [TopologicalSpace X] [TopologyByExample.CountablePiCharacter X] [TopologyByExample.CountableSetsClosed X] :
+    DiscreteTopology X :=
+    TopologyByExample.CountablePiCharacter.discrete
+-- countable-pi-character-well-based-t1-implies-first-countable: Well-based T₁ spaces of countable π-character are first countable
+example (X : Type u) [TopologicalSpace X] [TopologyByExample.CountablePiCharacter X] [TopologyByExample.RadialMore.WellBased X] [T1Space X] :
+    FirstCountableTopology X :=
+    TopologyByExample.CountablePiCharacter.first_of_wellBased
 -- countable-power-abelian-fundamental-group: A countable power has abelian fundamental group iff the factor does
 example (X : Type u) [TopologicalSpace X] :
     (TopologyByExample.AbelianFundamentalGroupSpace (ℕ → X)) ↔ (TopologyByExample.AbelianFundamentalGroupSpace X) :=
@@ -2420,6 +2434,10 @@ example (X : Type u) [TopologicalSpace X] :
 example (X : Type u) [TopologicalSpace X] :
     ((CompletelyNormalSpace (OnePoint X)) → (CompletelyNormalSpace X)) :=
     fun _ ↦ TopologyByExample.completelyNormalSpace_of_onePoint
+-- one-point-compactification-countable-pi-character: Countable π-character passes from a one-point compactification to the space
+example (X : Type u) [TopologicalSpace X] :
+    ((TopologyByExample.CountablePiCharacter (OnePoint X)) → (TopologyByExample.CountablePiCharacter X)) :=
+    TopologyByExample.CountablePiCharacter.onePoint
 -- one-point-compactification-countable-pi-weight: One-point compactification preserves countable $\pi$-weight
 example (X : Type u) [TopologicalSpace X] :
     ((TopologyByExample.CountablePiWeight X) → (TopologyByExample.CountablePiWeight (OnePoint X))) :=
@@ -2608,6 +2626,14 @@ assert_standard_axioms TopologyByExample.BookOrderTopology.not_isPreconnected_pu
 -- order-refinement-character: Local character under order refinement
 noncomputable example := @TopologyByExample.OrderRefinement.localCharacter_le
 assert_standard_axioms TopologyByExample.OrderRefinement.localCharacter_le
+-- ordinal-space-implies-compact-open-basis: Ordinal spaces have a basis of compact open sets
+example (X : Type u) [TopologicalSpace X] [TopologyByExample.OrdinalTopologySpace X] :
+    PrespectralSpace X :=
+    TopologyByExample.OrdinalTopologySpace.compactOpenBasis
+-- ordinal-space-implies-cozero-complemented: Ordinal spaces are cozero complemented
+example (X : Type u) [TopologicalSpace X] [TopologyByExample.OrdinalTopologySpace X] :
+    TopologyByExample.CozeroComplementedSpace X :=
+    TopologyByExample.OrdinalTopologySpace.cozeroComplemented
 -- p-eq-c-implies-tower-number-continuum: $\mathfrak{p} = \mathfrak{c}$ implies $\mathfrak{t} = \mathfrak{c}$
 noncomputable example := @TopologyByExample.CardinalCharacteristics.towerNumber_eq_continuum_of_p_eq_c
 assert_standard_axioms TopologyByExample.CardinalCharacteristics.towerNumber_eq_continuum_of_p_eq_c
@@ -3604,6 +3630,10 @@ example (X Y : Type u) [TopologicalSpace X] [TopologicalSpace Y] :
 example (X Y : Type u) [TopologicalSpace X] [TopologicalSpace Y] :
     (∀ s : Set (X ⊕ Y), ¬ s.Countable → ∃ x, AccPt x (𝓟 s)) ↔ (∀ s : Set X, ¬ s.Countable → ∃ x, AccPt x (𝓟 s)) ∧ (∀ s : Set Y, ¬ s.Countable → ∃ x, AccPt x (𝓟 s)) :=
     TopologyByExample.countableExtent_sum_iff
+-- sum-countable-pi-character: A sum has countable π-character iff both summands do
+example (X Y : Type u) [TopologicalSpace X] [TopologicalSpace Y] :
+    (TopologyByExample.CountablePiCharacter (X ⊕ Y)) ↔ (TopologyByExample.CountablePiCharacter X) ∧ (TopologyByExample.CountablePiCharacter Y) :=
+    TopologyByExample.CountablePiCharacter.sum
 -- sum-ctd-abelian-homeo: Invariant-summand sum preserves abelian homeomorphism group (sum-ctd)
 example (X Y : Type u) [TopologicalSpace X] [TopologicalSpace Y] [Nontrivial X] [Nonempty Y] :
     ((PreconnectedSpace X) → (TotallyDisconnectedSpace Y) → (TopologyByExample.AbelianHomeomorphismGroup X) → (TopologyByExample.AbelianHomeomorphismGroup Y) → (TopologyByExample.AbelianHomeomorphismGroup (X ⊕ Y))) :=

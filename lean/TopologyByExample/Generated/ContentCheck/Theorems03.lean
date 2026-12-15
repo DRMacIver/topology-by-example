@@ -153,6 +153,7 @@ public import TopologyByExample.Theorems.CountablyMetacompactProducts
 public import TopologyByExample.Theorems.CoverGames
 public import TopologyByExample.Theorems.CozeroComplements
 public import TopologyByExample.Theorems.CozeroTransfers
+public import TopologyByExample.Theorems.CozeroWedge
 public import TopologyByExample.Theorems.CuratedPruningPass1
 public import TopologyByExample.Theorems.CuratedPruningPass3
 public import TopologyByExample.Theorems.CutPoints
@@ -252,6 +253,7 @@ public import TopologyByExample.Theorems.OrderIntervals
 public import TopologyByExample.Theorems.OrderJumps
 public import TopologyByExample.Theorems.OrderTopology
 public import TopologyByExample.Theorems.OrderedOrbitCounts
+public import TopologyByExample.Theorems.OrdinalExamples
 public import TopologyByExample.Theorems.OrdinalRayArcs
 public import TopologyByExample.Theorems.PSpaces
 public import TopologyByExample.Theorems.PSpacesPermanence
@@ -271,6 +273,7 @@ public import TopologyByExample.Theorems.PerfectSecondCountableProduct
 public import TopologyByExample.Theorems.PerfectlyNormalCompact
 public import TopologyByExample.Theorems.PerfectlyNormalSigmaBasis
 public import TopologyByExample.Theorems.PiBases
+public import TopologyByExample.Theorems.PiCharacterTransfers
 public import TopologyByExample.Theorems.PlaneRectangle
 public import TopologyByExample.Theorems.PlankDiscreteEdges
 public import TopologyByExample.Theorems.PlankNotNormal
@@ -1139,6 +1142,10 @@ assert_standard_axioms TopologyByExample.firstCountableTopology_of_countable_den
 example (X : Type u) [TopologicalSpace X] [SecondCountableTopology X] [CompletelyNormalSpace X] [TopologyByExample.CountableDimensionalSpace X] :
     TopologyByExample.WeaklyInfiniteDimensionalSpace X :=
     TopologyByExample.PolishSpaces.countableDimensional_secondCountable_completelyNormal_weaklyInfiniteDimensional
+-- countable-discrete-implies-ordinal-space: Countable discrete spaces are ordinal spaces
+example (X : Type u) [TopologicalSpace X] [Countable X] [DiscreteTopology X] :
+    TopologyByExample.OrdinalTopologySpace X :=
+    TopologyByExample.OrdinalTopologySpace.of_countable_discrete
 -- countable-extent-closed-subspace: Closed subspaces preserve countable extent
 noncomputable example := @TopologyByExample.countableExtent_of_isClosedEmbedding
 assert_standard_axioms TopologyByExample.countableExtent_of_isClosedEmbedding
@@ -2341,6 +2348,10 @@ example (X : Type u) [TopologicalSpace X] :
 example (X : Type u) [TopologicalSpace X] [TopologyByExample.CountableKNetwork X] :
     TopologyByExample.CountableKNetwork (TopologyByExample.OpenExtension X) :=
     TopologyByExample.SatX3.countableKNetwork_openExtension
+-- open-extension-countable-pi-character: The open extension has countable π-character iff the space does
+example (X : Type u) [TopologicalSpace X] :
+    (TopologyByExample.CountablePiCharacter (TopologyByExample.OpenExtension X)) ↔ (TopologyByExample.CountablePiCharacter X) :=
+    TopologyByExample.CountablePiCharacter.openExtension
 -- open-extension-countable-pi-weight: An open extension has countable π-weight iff the space does
 example (X : Type u) [TopologicalSpace X] :
     (TopologyByExample.CountablePiWeight (TopologyByExample.OpenExtension X)) ↔ (TopologyByExample.CountablePiWeight X) :=
@@ -2451,6 +2462,10 @@ example (X : Type u) [TopologicalSpace X] [PreirreducibleSpace X] :
 -- open-subsets-peano-continua-locally-arc-connected: Open subsets of Peano continua are locally arc connected
 noncomputable example := @TopologyByExample.Peano.locallyArcConnectedSpace_open
 assert_standard_axioms TopologyByExample.Peano.locallyArcConnectedSpace_open
+-- ordinal-space-density-at-most-c-implies-cardinality-at-most-c: A density bound on ordinal spaces
+example (X : Type u) [TopologicalSpace X] [TopologyByExample.OrdinalTopologySpace X] (h2 : TopologyByExample.Cardinals.density X ≤ Cardinal.continuum) :
+    Cardinal.mk X ≤ Cardinal.continuum :=
+    TopologyByExample.OrdinalTopologySpace.cardinality_of_density h2
 -- p-space-sequentially-compact-finite: Sequentially compact T1 P-spaces are finite
 noncomputable example := @TopologyByExample.PSpace.finite_of_seqCompactSpace
 assert_standard_axioms TopologyByExample.PSpace.finite_of_seqCompactSpace
@@ -3635,6 +3650,10 @@ example (X : Type u) [TopologicalSpace X] :
 example (X : Type u) [TopologicalSpace X] :
     (TopologyByExample.CorsonCompactSpace (TopologyByExample.UniformCone X)) ↔ (TopologyByExample.CorsonCompactSpace X) :=
     TopologyByExample.CompactHausdorff.uniformCone_corsonCompact_iff
+-- uniform-cone-countable-pi-character: The uniform-height cone has countable π-character iff its base does
+example (X : Type u) [TopologicalSpace X] :
+    (TopologyByExample.CountablePiCharacter (TopologyByExample.UniformCone X)) ↔ (TopologyByExample.CountablePiCharacter X) :=
+    TopologyByExample.CountablePiCharacter.uniformCone
 -- uniform-cone-countable-tightness-reflection: Countable tightness of a uniform-height cone passes to the base
 example (X : Type u) [TopologicalSpace X] :
     ((TopologyByExample.CountablyTightSpace (TopologyByExample.UniformCone X)) → (TopologyByExample.CountablyTightSpace X)) :=
@@ -3769,6 +3788,10 @@ example (X Y : Type u) [TopologicalSpace X] [TopologicalSpace Y] :
 example (X Y : Type u) [TopologicalSpace X] [TopologicalSpace Y] :
     ((TopologyByExample.HasClosedPoint X) → (TopologyByExample.HasClosedPoint Y) → (Countable X) → (Countable Y) → (Countable (TopologyByExample.ClosedPointWedge X Y))) ∧ ((TopologyByExample.HasClosedPoint X) → (TopologyByExample.HasClosedPoint Y) → (Countable (TopologyByExample.ClosedPointWedge X Y)) → (Countable X)) ∧ ((TopologyByExample.HasClosedPoint X) → (TopologyByExample.HasClosedPoint Y) → (Countable (TopologyByExample.ClosedPointWedge X Y)) → (Countable Y)) :=
     ⟨fun _ _ hx hy ↦ (TopologyByExample.Factors.ClosedCover.wedge (X := X) (Y := Y)).countable_iff.mpr ⟨hx,hy⟩, fun _ _ h ↦ ((TopologyByExample.Factors.ClosedCover.wedge (X := X) (Y := Y)).countable_iff.mp h).1, fun _ _ h ↦ ((TopologyByExample.Factors.ClosedCover.wedge (X := X) (Y := Y)).countable_iff.mp h).2⟩
+-- wedge-cozero-isolated: A cozero complemented wedge with a hyperconnected summand
+example (X Y : Type u) [TopologicalSpace X] [TopologicalSpace Y] :
+    ((TopologyByExample.HasClosedPoint X) → (TopologyByExample.HasClosedPoint Y) → (PerfectlyNormalSpace X) → (PreirreducibleSpace Y) → (Nontrivial Y) → (TopologyByExample.CozeroComplementedSpace (TopologyByExample.ClosedPointWedge X Y)) → (TopologyByExample.HasIsolatedPoint X)) :=
+    fun hX hY hN hH hD h ↦ by let := hX; let := hY; let := hN; let := hH; let := hD; exact TopologyByExample.ClosedPointWedge.isolated_of_cozero h
 -- wedge-d-space: A closed-point wedge is a $d$-space iff both summands are
 example (X Y : Type u) [TopologicalSpace X] [TopologicalSpace Y] :
     ((TopologyByExample.HasClosedPoint X) → (TopologyByExample.HasClosedPoint Y) → (TopologyByExample.DSpace X) → (TopologyByExample.DSpace Y) → (TopologyByExample.DSpace (TopologyByExample.ClosedPointWedge X Y))) ∧ ((TopologyByExample.HasClosedPoint X) → (TopologyByExample.HasClosedPoint Y) → (TopologyByExample.DSpace (TopologyByExample.ClosedPointWedge X Y)) → (TopologyByExample.DSpace X)) ∧ ((TopologyByExample.HasClosedPoint X) → (TopologyByExample.HasClosedPoint Y) → (TopologyByExample.DSpace (TopologyByExample.ClosedPointWedge X Y)) → (TopologyByExample.DSpace Y)) :=

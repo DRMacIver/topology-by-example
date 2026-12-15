@@ -601,6 +601,7 @@ public import TopologyByExample.Spaces.IrrationalSlope
 public import TopologyByExample.Spaces.IrregularLattice
 public import TopologyByExample.Spaces.IrregularLatticeBernsteinSpace
 public import TopologyByExample.Spaces.JiaDcpo
+public import TopologyByExample.Spaces.JoinedLongRays
 public import TopologyByExample.Spaces.KInterval
 public import TopologyByExample.Spaces.KModifiedHewittBernsteinTPD
 public import TopologyByExample.Spaces.KModifiedHewittCorkscrew
@@ -1326,6 +1327,7 @@ public import TopologyByExample.Theorems.CountablyMetacompactDecreasing
 public import TopologyByExample.Theorems.CountablyMetacompactProducts
 public import TopologyByExample.Theorems.CoveringDegree
 public import TopologyByExample.Theorems.CozeroTransfers
+public import TopologyByExample.Theorems.CozeroWedge
 public import TopologyByExample.Theorems.CpDefinitions
 public import TopologyByExample.Theorems.CpLinear
 public import TopologyByExample.Theorems.CpOmegaOnePlusOne.BoolValued
@@ -1768,6 +1770,7 @@ public import TopologyByExample.Theorems.OrderedPerfectNormal
 public import TopologyByExample.Theorems.OrdinalCardinalities
 public import TopologyByExample.Theorems.OrdinalCardinalityRemainder
 public import TopologyByExample.Theorems.OrdinalEndpoints
+public import TopologyByExample.Theorems.OrdinalExamples
 public import TopologyByExample.Theorems.OrdinalFamilyInterior
 public import TopologyByExample.Theorems.OrdinalOpenRefinement
 public import TopologyByExample.Theorems.OrdinalPerfectNormality
@@ -1813,6 +1816,7 @@ public import TopologyByExample.Theorems.PerfectMetacompact
 public import TopologyByExample.Theorems.PerfectSecondCountableProduct
 public import TopologyByExample.Theorems.PerfectlyNormalCompact
 public import TopologyByExample.Theorems.PerfectlyNormalSigmaBasis
+public import TopologyByExample.Theorems.PiCharacterTransfers
 public import TopologyByExample.Theorems.PlaneBaire
 public import TopologyByExample.Theorems.PlaneChainCharts
 public import TopologyByExample.Theorems.PlaneChains
