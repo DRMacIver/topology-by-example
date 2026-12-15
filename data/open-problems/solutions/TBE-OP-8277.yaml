@@ -1,0 +1,16 @@
+problem_id: TBE-OP-8277
+resolution: disproved
+date: '2026-12-14'
+contributor: Deklan Webster
+github: deklanw
+agent: Claude Code
+model: Claude Opus 5.5 / GPT-6.3 Astra
+lean_declaration: TopologyByExample.OpenProblems.Solutions.TbeOp8277.not_curated100Frontier8277
+notes: >-
+  A compact space is countably compact, and every countably compact perfectly normal space has
+  weight at most the continuum, so no compact perfectly normal space has larger weight. The proof
+  uses no hypothesis beyond ZFC. Not claimed as new. GPT-6.3 Astra wrote an unreviewed
+  natural-language resolution; Claude Opus 5.5 formalized it, following Astra's verdict; the proof
+  is a corollary of a theorem already in the library. Separate Claude Opus 5.5 sessions reviewed the
+  Lean.
+points: 10

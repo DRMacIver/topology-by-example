@@ -3374,6 +3374,19 @@ def validate_content(c: Content, refs: References | None = None) -> list[str]:
     problems = list(c.problems)
     problems += space_group_problems(c)
     problems += highlight_problems(c)
+    if (c.root / "cardinals.yaml").exists():
+        from .cardinals import INPUTS, premises, profile, read_computations
+
+        for pid in sorted(INPUTS):
+            if pid not in c.properties or not c.properties[pid].lean:
+                problems.append(f"cardinals.yaml: missing Lean property {pid}")
+        if not problems:
+            try:
+                direct = read_computations(c)
+                for sid, items in direct.items():
+                    profile(premises(c, sid), items)
+            except (ValueError, yaml.YAMLError) as exc:
+                problems.append(f"cardinals.yaml: {exc}")
     rel = lambda p: str(_rel(p, c.root))  # noqa: E731
 
     for kind, table in (("property", c.properties), ("operator", c.operators), ("axiom", c.axioms),

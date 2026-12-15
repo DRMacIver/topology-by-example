@@ -2732,6 +2732,139 @@
     V = L using Vidnyánszky's coanalytic induction theorem on the 2-adic
     odometer suspension over the Cantor set and a metric identification of a
     Polish family of Dijkstra–Lipham jump strips along a countable dense core.
+- id: watson-1985-separation-countably-paracompact
+  kind: reference
+  authors: [W. Stephen Watson]
+  title: Separation in countably paracompact spaces
+  year: 1985
+  journal: Transactions of the American Mathematical Society
+  volume: 290
+  pages: 831–842
+  notes: >-
+    All spaces regular (p. 831). Theorem 1 (V = L, p. 832): first countable
+    countably paracompact spaces are collectionwise Hausdorff, from Lemma 2
+    (pp. 834-840; ◇ for stationary systems, and GCH for singular cardinals)
+    and Lemma 3 (p. 833), the only use of countable paracompactness.
+- id: watson-1982-locally-compact-normal-l
+  kind: reference
+  authors: [W. Stephen Watson]
+  title: Locally compact normal spaces in the constructible universe
+  year: 1982
+  journal: Canadian Journal of Mathematics
+  volume: 34
+  pages: 1091–1096
+  doi: 10.4153/CJM-1982-078-8
+  notes: >-
+    All spaces Hausdorff (p. 1091). Under V = L, locally compact normal
+    spaces are collectionwise Hausdorff, and locally compact normal
+    metacompact spaces are paracompact.
+- id: szeptycki-1996-paranormal-l
+  kind: reference
+  authors: [Paul J. Szeptycki]
+  title: Paranormal spaces in the constructible universe
+  year: 1996
+  journal: Topology Proceedings
+  volume: 21
+  pages: 221–238
+  notes: >-
+    From a combinatorial principle of V = L, a first countable paranormal
+    space with a closed discrete set that is not a regular G-delta; p. 222-223
+    discuss Watson's theorem on countably paracompact spaces.
+- id: lawrence-1996-box-product-uncountably-many-real-lines
+  kind: reference
+  authors: [L. Brian Lawrence]
+  title: Failure of normality in the box product of uncountably many real lines
+  year: 1996
+  journal: Transactions of the American Mathematical Society
+  volume: 348
+  pages: 187–203
+  notes: >-
+    Main Theorem (ZFC, p. 200): the box product of ω₁ copies of ω+1 is
+    neither normal nor collectionwise Hausdorff. Corollary (p. 201): if
+    𝔠 = 2^ω₁, the same holds for its closed subspace of functions with
+    countably many coordinates different from ω.
+- id: larson-todorcevic-2002-katetov-problem
+  kind: reference
+  authors: [Paul Larson, Stevo Todorcevic]
+  title: Katětov's problem
+  year: 2002
+  journal: Transactions of the American Mathematical Society
+  volume: 354
+  pages: 1783–1791
+  doi: 10.1090/S0002-9947-01-02936-1
+  notes: >-
+    Consistently, every compact space whose square is hereditarily normal is
+    metrizable (Corollary 6.6, from SA_ω₁ followed by forcing with a coherent
+    Souslin tree).
+- id: blass-shelah-1987-simple-p-points-rk-directed
+  kind: reference
+  authors: [Andreas Blass, Saharon Shelah]
+  title: >-
+    There may be simple P_ℵ₁- and P_ℵ₂-points and the Rudin-Keisler ordering
+    may be downward directed
+  year: 1987
+  journal: Annals of Pure and Applied Logic
+  volume: 33
+  pages: 213–243
+  notes: >-
+    Consistency of (A): any two nonprincipal ultrafilters on ω have a common
+    image under a finite-to-one map; and, in another model, of (B): simple
+    P_ℵ₁- and P_ℵ₂-points both exist.
+- id: cabello-castillo-marciszewski-plebanek-salguero-2020-koszmider
+  kind: reference
+  authors:
+  - Félix Cabello Sánchez
+  - Jesús M. F. Castillo
+  - Witold Marciszewski
+  - Grzegorz Plebanek
+  - Alberto Salguero-Alarcón
+  title: Sailing over three problems of Koszmider
+  year: 2020
+  journal: Journal of Functional Analysis
+  volume: 279
+  pages: article 108571
+  doi: 10.1016/j.jfa.2020.108571
+  notes: >-
+    Theorem 1.1 (p. 3): under MA(κ), C(K_A) for almost disjoint families of
+    size κ are all isomorphic and isomorphic to their squares; in ZFC there
+    are 2^𝔠 isomorphism types for families of size 𝔠.
+- id: shelah-1977-lambda-cwh
+  kind: reference
+  authors: [Saharon Shelah]
+  title: Remarks on λ-collectionwise Hausdorff spaces
+  year: 1977
+  journal: Topology Proceedings
+  volume: 2
+  pages: 583–592
+  notes: >-
+    Theorem 1: consistently (with CH and with ¬CH) a locally compact normal
+    Moore space that is ℵ₁- but not ℵ₂-collectionwise Hausdorff; Theorem 2:
+    consequences of collapsing a large cardinal.
+- id: van-douwen-lutzer-pelant-reed-1980-unions-metrizable
+  kind: reference
+  authors: [Eric K. van Douwen, David J. Lutzer, Jan Pelant, G. M. Reed]
+  title: On unions of metrizable subspaces
+  year: 1980
+  journal: Canadian Journal of Mathematics
+  volume: 32
+  pages: 76–85
+  doi: 10.4153/CJM-1980-008-5
+  notes: >-
+    Example 2.1 (ZFC, pp. 77-78): a separable Moore space that is not a
+    union of countably many metrizable subspaces; Remark 2.2(b) leaves the
+    MA + ¬CH version (fewer than 𝔠 subspaces) open.
+- id: balogh-1989-compact-countable-tightness
+  kind: reference
+  authors: [Zoltán T. Balogh]
+  title: On compact Hausdorff spaces of countable tightness
+  year: 1989
+  journal: Proceedings of the American Mathematical Society
+  volume: 105
+  pages: 755–764
+  notes: >-
+    Under PFA, compact Hausdorff spaces of countable tightness are
+    sequential (Theorem 2.1), from a combinatorial Theorem 1.1 proved with a
+    side-condition proper poset.
 - id: mathlib
   kind: reference
   authors:

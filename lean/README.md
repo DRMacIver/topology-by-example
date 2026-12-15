@@ -596,6 +596,9 @@ and have a non-Menger square.
   countable, `SorgenfreyLine.countable_of_isCompact`); hereditarily Lindelöf and perfectly
   normal. Adapted from Mathlib's
   `Counterexamples/SorgenfreyLine.lean` (see `../LICENSING.md`).
+- `TopologyByExample/Spaces/SouslinBranchSpace.lean`: the branch space `BinarySouslinTree.Branch` of a
+  binary Souslin tree (maximal chains, with the cones `{b | t ∈ b}` as base): regular, `T₁`,
+  hereditarily Lindelöf, not separable, with a point-countable base.
 - `TopologyByExample/Spaces/SorgenfreyPlane.lean`: the Sorgenfrey plane, the product type
   `SorgenfreyLine × SorgenfreyLine`: its antidiagonals are closed, discrete and of cardinality
   continuum, so it is neither Lindelöf (`SorgenfreyLine.not_lindelofSpace_prod`) nor normal. Also
@@ -864,6 +867,15 @@ and have a non-Menger square.
   paths.
 - `TopologyByExample/Theorems/CountableChainCondition.lean`: the countable chain condition;
   separable spaces satisfy it; continuous images and open subspaces inherit it.
+- `TopologyByExample/Theorems/BanachCK/`: Miljutin's theorem that `C(K, ℝ) ≃L C(ℕ → Bool, ℝ)` for every
+  uncountable compact metrizable `K` (`Miljutin.lean`), an elementary write-up of the classical
+  argument: complemented embeddings and the Pełczyński decomposition method (`Complemented.lean`,
+  `Decomposition.lean`), the `c₀` calculus (`C0Sum.lean`, `OnePointProduct.lean`), functoriality
+  of `C(K)` (`ContinuousFunctions.lean`), a Dugundji-type extension operator
+  (`ExtensionOperator.lean`) and Miljutin's averaging operator built from redundant binary
+  expansions with digits `{0, 1, 2}` (`MilutinDigits.lean`, `MilutinStages.lean`,
+  `MilutinAveraging.lean`). `Theorems/CountableMetrizableTotallyDisconnected.lean` shows countable
+  metrizable spaces are totally disconnected.
 - `TopologyByExample/Theorems/GridProperties.lean`: the definitions of the grid's later properties
   that Mathlib lacks (functionally Hausdorff, semiregular, pseudocompact, locally relatively
   compact, countably paracompact, ultraconnected, strongly connected, totally path disconnected,
@@ -1484,6 +1496,12 @@ and proves its chart properties.
 `Theorems/Luzin{Sets,CH,Special,IntegerPower}.lean` proves the CH paired
 avoidance construction in integer sequence space; `Spaces/SpecialLuzinSpace.lean`
 uses its actual carrier and proves the conditional chart properties.
+`Spaces/SpecialWalkTree/{Walk,Classes,Ladder,Special}.lean` (Lucas Wiman's
+construction, moved from the TBE-OP-1713 solution) build a C-sequence on `ω₁`
+whose walk tree is special; `Tree.lean` makes the walk tree a special Aronszajn
+tree with the tree topology. `Theorems/FleissnerAronszajnNormal.lean` proves
+Fleissner's theorem that under `MA(ℵ₁)` special Aronszajn trees are normal,
+hence perfectly normal and countably paracompact.
 `Theorems/SeparatedRealSubsets.lean`, `ReciprocalSubsets.lean`,
 `AlternatingReciprocals.lean` and `TwoOmegaSum.lean` identify the real subspaces
 and ordinal presentation in book Example 32. `Spaces/PuncturedInterval.lean`
@@ -1671,6 +1689,25 @@ that is not totally separated and has cardinality continuum.
   `ButterflyNonextension.lean`: countable support and separation arguments,
   the omega-one butterfly construction under CH, and its extension obstruction.
 
+- `Theorems/SquareSequence/`: `Walk.lean` defines `SquareOmegaOne`, a closure-free variant of
+  `□_{ω₁}` on `ω₂` (not claimed equivalent to it), with the walk step `nxt` and the step count
+  `rho2`; `Coherence.lean` proves that `ρ₂` differs boundedly along any two ordinals (`d`, its
+  subadditivity); `Unbounded.lean` proves, using Fodor's lemma on the points of cofinality `ω₁`,
+  that `ρ₂` and `d` are unbounded on every unbounded set; `FanTightness.lean` defines the sequential
+  fan `fanTopology I` and proves that `SquareOmegaOne` implies that the square of the fan with `ℵ₂`
+  spines has tightness above `ℵ₁`.
+
+- `Forcing/Examples/SquareOmegaOne/` and `Axioms/Independence/SquareOmegaOne.lean`: the consistency of
+  `SquareOmegaOne` with ZFC. `Sentence.lean` states the closure-free principle inside a transitive
+  model and as a first-order sentence; `Poset.lean` defines the poset of initial segments of such a
+  sequence on `ω₂`; `Closure.lean`, `Bound.lean` and `Chain.lean` prove its `σ`-closure through a
+  canonical lower bound of a chain; `ChainStep.lean` and `Omega1Chain.lean` build `ω₁`-chains by
+  recursion inside the model; `Preservation.lean` shows that it adds no new functions from `ω₁` and
+  preserves `ω₁` and `ω₂`; `Density.lean` and `Generic.lean` show that the generic union is a
+  closure-free square sequence. `Axioms/Independence/SquareOmegaOne.lean` proves that the sentence
+  is faithful to `SquareOmegaOne` in the ambient universe and assembles the certificate
+  `squareOmegaOneConsistentWithZFC`.
+
 `Theorems/IndependentLinkedMatrix.lean`, `LinkedRowFilter.lean`,
 `IndependentLinkedFilters.lean`, `LinkedOKRefinement.lean`,
 `LinkedSequenceRequirements.lean`, `LinkedFilterRecursion.lean`,
@@ -1723,10 +1760,44 @@ Tychonoff corkscrew and proves its full profile.
 `Theorems/PointedClopenExtension.lean`, `PointedClopenCorrespondence.lean`,
 `PointedClopenBackAndForth.lean` and `PPointHomogeneity.lean` prove CH
 homogeneity of P-points through a pointed version of the existing clopen
-matching construction. Ordinary and pointed proofs share signature-preserving
+matching construction. `PContinuumPointHomogeneity.lean` shows that `P_κ`-points
+(`κ > ℵ₀`) are P-points and transfers the CH theorem to the `P_𝔠`-points of the
+free-ultrafilter remainder. Ordinary and pointed proofs share signature-preserving
 homeomorphism reconstruction and relation insertion. `ClosedClopenSeparation.lean`
 and `PPointClosedIntersection.lean` supply the closed-subspace separation and
 one-point-intersection lemmas for the continuing puncture construction.
+`FirstCountableLinearlyLindelofCh.lean` proves, by a closing-off argument of
+length `ω₁`, that under CH every first-countable Hausdorff linearly Lindelöf
+space is Lindelöf (the Arhangel'skii–Buzyakova cardinality bound in the form
+needed under CH). `FirstCountableNormalCwh.lean` carries out Tall's induction on the
+cardinality of closed discrete sets in first-countable normal `T₁` spaces: countable,
+regular (Fleissner's diamond for stationary systems) and countable-cofinality steps, with the
+singular step of uncountable cofinality as a hypothesis; point-separated sets are `G_δ`.
+`FirstCountableNormalCwhSingular.lean` supplies that step under GCH (Tall's thin assignments,
+with a greedy choice of distinct representatives), so under the diamond for stationary systems
+and GCH such spaces are collectionwise Hausdorff.
+`CountablyParacompactCwh.lean` runs the same diamond argument with countable paracompactness in
+place of normality (Watson 1985): a locally finite expansion of countable discrete families of
+closed sets (Watson's Lemma 3) replaces the normal separation. Under the diamond for stationary
+systems, closed discrete sets of size `ℵ₁` in first-countable Hausdorff countably paracompact spaces
+are separated, and a closed discrete set of regular size `κ` yields `κ` disjoint nonempty open sets
+(so extent is at most cellularity).
+
+`Theorems/MooreProductNotCountableUnionMetrizable.lean` proves that a countable product of developable
+spaces is developable, and (van Douwen–Lutzer–Pelant–Reed, Example 2.1) that the countable power of a
+separable first-countable space with an uncountable discrete subspace is not a countable union of
+metrizable subspaces, by a Baire category argument in the power of the discrete copy; with the
+Niemytzki plane this gives a Moore space that is not a union of fewer than `𝔠` metrizable subspaces
+under the continuum hypothesis.
+
+`Theorems/MartinAxiomCentredSubfamily.lean` shows that under `MA(ℵ₁)` every `ω₁`-indexed family in a
+ccc poset has an uncountable centred subfamily, and `SzentmiklossyFirstCountableLSpace.lean` uses it
+for Szentmiklóssy's theorem: under `MA(ℵ₁)` a regular hereditarily Lindelöf first-countable space
+(in particular one with a point-countable base) is separable.
+
+`Theorems/MrowkaBoundingNonEmbedding.lean` proves the Bardyla–Nyikos–Zdomskyy example: an almost disjoint
+family on `ℕ` (the columns and the graphs of a prefix-coded unbounded family) whose Mrówka space has
+weight at most `𝔟` and embeds in no Hausdorff first-countable countably compact space.
 
 `Theorems/CollectionwiseNormal.lean`, `DiscreteOpenRefinements.lean` and
 `Developments.lean` provide arbitrary-index expansions and discrete closed
@@ -1956,7 +2027,7 @@ axiom at `ℵ₁` (`MartinAxiomAleph1.lean`, using the reduction of Martin's axi
 equivalent to the Lean proposition, and packages the library's countable transitive models as
 `IndependentOfZFC` certificates for those propositions; `Joint.lean` gives two joint
 `ConsistentWithZFC` certificates, `BinarySouslinTree.lean` three more and
-`MartinAxiomAleph1.lean` three more. `SmallPowerAboveContinuum.lean` gives an `IndependentOfZFC`
+`MartinAxiomAleph1.lean` three more. `DiamondStatGch.lean` certifies diamond for stationary systems jointly with GCH (Model 1, `L`). `SmallPowerAboveContinuum.lean` gives an `IndependentOfZFC`
 certificate for "some cardinal `κ < 𝔠` has `𝔠 < 2 ^ κ`", which fails under the continuum
 hypothesis and holds when `ℵ₁ < 𝔠 < 2 ^ ℵ₁`. A certificate concerns the sentence only: a Lean proof of `H → P` is not a ZFC
 derivation, and no topological statement is certified independent of ZFC.
@@ -2164,3 +2235,32 @@ The [formal proof index](../notes/connectedness-separation-study/working-notes/f
 and [research account](../notes/connectedness-separation-study/working-notes/research-account.md)
 record the exact endpoints, informal arguments, corrected attempts, and
 remaining separable question.
+
+## Box products and Lawrence's theorem
+
+- `Theorems/BoxProduct/Basic.lean`: the box topology `BoxProduct.boxTopology` (the same body as the
+  copies in the problem statements), its basis and neighbourhoods, comparison with the product
+  topology (`T₁`, `T₂`), criteria for continuity and for being inducing in terms of boxes, and
+  closed embeddings of box products from coordinatewise closed embeddings and from extending a
+  family along an injection of the index set by a constant.
+- `Theorems/BoxProduct/OmegaPlusOne.lean`: `ℕ∞ ≃ₜ OnePoint ℕ`, the basic neighbourhoods `nbhd x k` in
+  a box product of copies of `ℕ∞`, and closed embeddings of such box products (and of their
+  countable-support `Σ`-subspaces) into box products of `OnePoint ℕ` along an injection of the index
+  set.
+- `Theorems/Lawrence/Regressive.lean`: pure ordinal combinatorics of gap-preserving regressive
+  functions on the limits below a limit ordinal (finiteness of the finite-fibre data, the sequence
+  `σ` and the set `τ`, the successor extension, and the structure of an "end" with an infinite fibre).
+- `Theorems/Lawrence/PressingDown.lean`: a regressive function on the limits below `ω₁` has a
+  fibre that is infinite below some limit (Fodor's lemma).
+- `Theorems/Lawrence/Coding.lean`: the coding of neighbourhoods by uncountable (resp. countably
+  infinite, under `2 ^ ℵ₁ = 𝔠`) subsets of `ω₁`, by fresh selection.
+- `Theorems/Lawrence/Code.lean`: codes `(γ, r, u)`, their order and equivalence, the point `pt` of a
+  code in the box product, chains of codes, least disagreement of incomparable codes, and the facts
+  about points of successor codes.
+- `Theorems/Lawrence/Closed.lean`: the open-closed sets `U(c)`, the sets `V(c)`, `D(c)`, `W(c)`, and the
+  closedness of the set of points of nodes, together with open neighbourhoods of node points that
+  miss the points of ends.
+- `Theorems/Lawrence/Main.lean`: Lawrence's theorem (Trans. Amer. Math. Soc. 348 (1996) 187–203):
+  `not_normalSpace_box_omegaPlusOne` (the box product of `ω₁` copies of `ω + 1` is not normal) and,
+  under `2 ^ ℵ₁ = 𝔠`, `not_normalSpace_sigma_box_omegaPlusOne` for its `Σ`-subproduct. The proof is
+  a reorganisation of Lawrence's argument.

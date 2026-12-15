@@ -1,0 +1,16 @@
+problem_id: TBE-OP-10211
+resolution: proved
+date: '2026-12-15'
+contributor: Deklan Webster
+github: deklanw
+agent: Claude Code
+model: Claude Opus 5.5 / GPT-6.3 Astra
+lean_declaration: TopologyByExample.OpenProblems.Solutions.TbeOp10211.curated100Frontier10211
+notes: >-
+  A power of the corkscrew dispersion tree, indexed by the subsets of ℕ, is strongly connected and
+  Urysohn, and contains the Cantor cube 2^𝒫(ℕ), in which βℕ embeds by sending an ultrafilter to its
+  indicator function. The proof uses no hypothesis beyond ZFC. Not claimed as new. GPT-6.3 Astra
+  wrote an unreviewed natural-language resolution collapsing a copy of βℕ in a product; Claude Opus
+  5.5 repaired it with this power of the same base space and formalized it. Separate Claude Opus 5.5
+  sessions reviewed the Lean.
+points: 10

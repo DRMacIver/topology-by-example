@@ -1,0 +1,16 @@
+problem_id: TBE-OP-7762
+resolution: proved
+date: '2026-12-15'
+contributor: Deklan Webster
+github: deklanw
+agent: Claude Code
+model: Claude Opus 5.5 / GPT-6.3 Astra
+lean_declaration: TopologyByExample.OpenProblems.Solutions.TbeOp7762.curated100Frontier7762
+notes: >-
+  The product of the discrete group of integers with the countably compact, non-realcompact
+  Σ-product over a large index set is a topological group. The copy of the integers is an infinite
+  set without accumulation points, so the group is not limit point compact, and it contains a closed
+  copy of the Σ-product, so it is not realcompact. The proof uses no hypothesis beyond ZFC. Not
+  claimed as new. GPT-6.3 Astra wrote an unreviewed natural-language resolution; Claude Opus 5.5
+  formalized it, following Astra's witness. Separate Claude Opus 5.5 sessions reviewed the Lean.
+points: 10

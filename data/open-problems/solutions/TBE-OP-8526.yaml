@@ -1,0 +1,17 @@
+problem_id: TBE-OP-8526
+resolution: proved
+date: '2026-12-14'
+contributor: Deklan Webster
+github: deklanw
+agent: Claude Code
+model: Claude Opus 5.5 / GPT-6.3 Astra
+lean_declaration: TopologyByExample.OpenProblems.Solutions.TbeOp8526.curated100Frontier8526
+notes: >-
+  The line ℝ with the topology induced by t ↦ (t, √2 t) into the torus. Translations are
+  homeomorphisms, so it is homogeneous; the topology is coarser than the usual one, so segments are
+  arcs and it is arc connected; and a connected neighbourhood of 0 inside a small one would lie in
+  (-1/4, 1/4), yet every neighbourhood of 0 contains a nonzero integer, so the space is not locally
+  connected, hence not locally arc connected. The proof uses no hypothesis beyond ZFC. Not claimed
+  as new. GPT-6.3 Astra wrote an unreviewed natural-language resolution; Claude Opus 5.5 formalized
+  it, following Astra's witness. Separate Claude Opus 5.5 sessions reviewed the Lean.
+points: 10

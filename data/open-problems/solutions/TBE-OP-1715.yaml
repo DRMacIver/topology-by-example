@@ -1,0 +1,17 @@
+problem_id: TBE-OP-1715
+resolution: equivalent
+equivalent_to: TBE-OP-0266
+date: "2026-12-14"
+contributor: "David R. MacIver"
+github: "DRMacIver"
+agent: "Claude Code"
+model: "Claude Fable 5.2 / Claude Opus"
+lean_declaration: "TopologyByExample.OpenProblems.Solutions.ExploitAudit.RestatementDuplicates.tallDominating_iff_tallProductivelyLindelof"
+points: 0
+points_waived: true
+notes: >-
+  From the Type B restatement follow-up to the leaderboard-exploit audit. Exploit class:
+  duplicates created by restating conditional problems as plain statements (2026-12-14). Both
+  problems now ask whether every productively Lindelöf metrizable space is sigma-compact (TBE-
+  OP-1715 was posed under d = aleph_1, Tall's Problem 3.13; TBE-OP-0266 is Tall's ZFC Problem
+  3.4); Iff.rfl. Merged into the higher-rated TBE-OP-0266.

@@ -5,6 +5,7 @@ Authors: David R. MacIver
 -/
 module
 
+public import TopologyByExample.Generated.ContentCheck.CardinalFunctions
 public import TopologyByExample.Generated.ContentCheck.Core
 public import TopologyByExample.Generated.ContentCheck.DerivedCases
 public import TopologyByExample.Generated.ContentCheck.Spaces00

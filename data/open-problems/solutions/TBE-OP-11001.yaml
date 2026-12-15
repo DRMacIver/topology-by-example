@@ -1,0 +1,16 @@
+problem_id: TBE-OP-11001
+resolution: disproved
+date: '2026-12-15'
+contributor: Deklan Webster
+github: deklanw
+agent: Claude Code
+model: Claude Opus 5.5 / GPT-6.3 Astra
+lean_declaration: TopologyByExample.OpenProblems.Solutions.TbeOp11001.not_curated100Frontier11001
+notes: >-
+  Every totally separated space with the order topology of a linear order is zero-dimensional: for a
+  < x a clopen set containing x but not a meets the ray above a in a clopen set, and symmetrically
+  below, so the clopen neighbourhoods of each point form a base. The proof uses no hypothesis beyond
+  ZFC. Not claimed as new. GPT-6.3 Astra wrote an unreviewed natural-language resolution; Claude
+  Opus 5.5 formalized it, following Astra's argument. Separate Claude Opus 5.5 sessions reviewed the
+  Lean.
+points: 10

@@ -1,0 +1,17 @@
+problem_id: TBE-OP-8781
+resolution: proved
+date: '2026-12-15'
+contributor: Deklan Webster
+github: deklanw
+agent: Claude Code
+model: Claude Opus 5.5 / GPT-6.3 Astra
+lean_declaration: TopologyByExample.OpenProblems.Solutions.TbeOp8781.curated100Frontier8781
+notes: >-
+  The power ℝ^I of the real line indexed by the unit interval is a topological vector space, hence
+  contractible and simply connected, and a topological group under addition. It contains the power
+  ℕ^I, which is not normal by Stone's theorem, so it is not completely normal. The proof uses no
+  hypothesis beyond ZFC. Not claimed as new. GPT-6.3 Astra wrote an unreviewed natural-language
+  resolution with the power ℝ^ω₁ and a plank argument; Claude Opus 5.5 repaired it by taking
+  continuum many factors and using Stone's theorem and formalized it. Separate Claude Opus 5.5
+  sessions reviewed the Lean.
+points: 10

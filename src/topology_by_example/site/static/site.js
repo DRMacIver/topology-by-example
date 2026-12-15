@@ -2435,7 +2435,93 @@
     show();
   }
 
+  function cardinalMatches(known, requested) {
+    return !requested || known === requested ||
+      (requested === "≤" && (known === "<" || known === "=")) ||
+      (requested === "≥" && (known === ">" || known === "="));
+  }
+
+  function initCardinals(form) {
+    var grid = document.getElementById("cardinal-grid");
+    var fields = form.elements;
+    var n = fields.left.options.length;
+    var entries = Array.from(grid.tBodies[0].rows, function (row) {
+      return { row: row, name: row.cells[0].textContent.toLowerCase(), order: row.dataset.order };
+    });
+    var lastPair = -1;
+    function update() {
+      var a = Number(fields.left.value), b = Number(fields.right.value);
+      var pair = a * n + b, count = 0;
+      var query = fields.query.value.trim().toLowerCase();
+      var op = fields.relation.value;
+      if (pair !== lastPair) {
+        Array.from(grid.rows).forEach(function (row) {
+          Array.from(row.cells).forEach(function (cell, i) {
+            cell.classList.toggle("chosen", i === a + 1 || i === b + 1);
+          });
+        });
+        lastPair = pair;
+      }
+      entries.forEach(function (entry) {
+        var show = entry.name.includes(query) && cardinalMatches(entry.order[pair], op);
+        entry.row.hidden = !show;
+        if (show) count++;
+      });
+      form.querySelector("output").textContent = count + " of " + entries.length + " spaces";
+    }
+    form.addEventListener("input", update);
+    form.addEventListener("submit", function (e) { e.preventDefault(); });
+    form.addEventListener("reset", function () { setTimeout(update, 0); });
+    update();
+  }
+
+  function profileMatches(code, status, filters, exclusions) {
+    if (filters.excluded && !(exclusions || "").split(" ").includes(filters.excluded)) return false;
+    if (filters.kind && filters.kind !== status) return false;
+    if (filters.levels && Number(filters.levels) !== Number(code[1]) - 1) return false;
+    if (!code.startsWith(filters.code)) return false;
+    var a = code[filters.left], b = code[filters.right];
+    return cardinalMatches(a < b ? "<" : a > b ? ">" : "=", filters.relation);
+  }
+
+  function initProfiles(form) {
+    var fields = form.elements;
+    var table = document.getElementById("classic-six");
+    var rows = Array.from(table.tBodies[0].rows);
+    var summary = form.querySelector("output");
+    function update() {
+      var filters = {kind: fields.kind.value, excluded: fields.excluded.value, code: fields.code.value.trim(),
+        levels: fields.levels.value, left: fields.left.value, right: fields.right.value,
+        relation: fields.relation.value};
+      var count = 0;
+      rows.forEach(function (row) {
+        var match = profileMatches(row.id.slice(5), row.dataset.kind, filters, row.dataset.excluded);
+        row.hidden = !match;
+        if (match) count++;
+      });
+      summary.textContent = count + " of " + rows.length + " profiles";
+    }
+    function reveal() {
+      if (!/^#rank-[0-7]{8}$/.test(location.hash)) return;
+      var row = document.getElementById(location.hash.slice(1));
+      if (row && row.hidden) {
+        form.reset();
+        update();
+        row.scrollIntoView();
+      }
+    }
+    form.addEventListener("input", update);
+    form.addEventListener("submit", function (e) { e.preventDefault(); });
+    form.addEventListener("reset", function () { setTimeout(update, 0); });
+    window.addEventListener("hashchange", reveal);
+    update();
+    reveal();
+  }
+
+
   function init() {
+    Array.prototype.forEach.call(document.querySelectorAll(".cardinal-controls"), initCardinals);
+    Array.prototype.forEach.call(document.querySelectorAll(".profile-controls"), initProfiles);
     var diagrams = document.querySelector(".diagram-browser");
     if (diagrams) initDiagramBrowser(diagrams);
     initContents();
@@ -2462,6 +2548,8 @@
 
   if (typeof module !== "undefined" && module.exports) {
     module.exports = {
+      cardinalMatches: cardinalMatches,
+      profileMatches: profileMatches,
       decideCombination: decideCombination,
       decisionHtml: decisionHtml,
       findExamples: findExamples,

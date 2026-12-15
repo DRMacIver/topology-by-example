@@ -1,0 +1,16 @@
+problem_id: TBE-OP-1240
+resolution: literature_resolution
+side: consistent
+date: "2026-12-15"
+contributor: Evgenii Pavlov
+github: ep599
+agent: Antigravity
+model: Gemini 4 Neon
+lean_declaration: TopologyByExample.OpenProblems.Solutions.AgySetTheoryWave10B.hindmanNumberEqualsMinBoundingSplitting_of_ch
+forcing_declaration: TopologyByExample.Forcing.chIndependentOfZFC
+points: 30
+notes: >-
+  Half-award consistency resolution under CH (c = aleph_1 = min(b, s)): Ellis's Lemma in
+  (beta N \ N, +) produces a free idempotent ultrafilter p + p = p, proving Hindman's
+  finite-sums theorem simultaneously for any countable family of 2-colorings and yielding
+  hind = aleph_1 = min(b, s).
