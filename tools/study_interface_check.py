@@ -228,6 +228,10 @@ def render(content, manifest, *, current_imports=None):
             check_solution(content, problem_id, properties, pattern, ambient)
             guard = "@ambient X t ∧ " if ambient else ""
             stmt = f"∃ X : Type, ∃ t : TopologicalSpace X, {guard}@studyRow X t = {encoded(pattern)}"
+            if manifest.get("recipe_table"):
+                lines += [f"example : {stmt} := {w}.witnessRows_realised {fin(i)}",
+                          f"example : {w}.witnessRows {fin(i)} = {encoded(pattern)} := rfl"]
+                continue
             lines += [f"-- Retained solution {problem_id}; table position {i}; pattern {pattern}",
                       f"example : {stmt} := {w}.realises{index}",
                       f"example : {stmt} := {w}.existsRow{index}",
@@ -236,6 +240,10 @@ def render(content, manifest, *, current_imports=None):
         recipe = parse_expr(entry["recipe"])
         validate_unconditional_recipe(content, recipe)
         typ = recipe_type(content, recipe)
+        if manifest.get("recipe_table"):
+            lines += [f"example : studyRow ({typ}) = {encoded(pattern)} := {w}.realises {fin(i)}",
+                      f"example : {w}.witnessRows {fin(i)} = {encoded(pattern)} := rfl"]
+            continue
         terms = [_lit(content, pid, bit == "1", typ) for pid, bit in zip(properties, pattern)]
         conjunction = " ∧ ".join(f"({term})" for term in terms)
         if ambient:

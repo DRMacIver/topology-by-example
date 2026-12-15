@@ -119,6 +119,10 @@ def test_slice_check(content, slice_id):
     rep = check_slice(content, s)
     assert rep.problems == [], "\n".join(rep.problems)
     if s.sparse is not None:
+        from topology_by_example.sparse_studies import enumerate_candidates
+        # Independently of the cached manifest, compare the complete SAT projection
+        # with the table whose signed recipes check_slice just replayed.
+        assert enumerate_candidates(content, s.properties, ambient=s.ambient) == s.sparse.manifest["candidate_patterns"]
         assert set(rep.results) == set(s.sparse.candidates)
     else:
         assert len(rep.results) == 2 ** len(s.properties)
@@ -158,7 +162,8 @@ def test_lean_root_imports_generated_check():
     root = (LEAN_DIR / "TopologyByExample.lean").read_text(encoding="utf-8")
     assert f"import {GENERATED_MODULE}" in root
     assert f"import {SLICE_GENERATED_MODULE}" in root
-    assert f"import {SLICE_GENERATED_MODULE}Sparse" in root
+    replay = (LEAN_DIR / "TopologyByExample/StudyCertificates.lean").read_text(encoding="utf-8")
+    assert f"import {SLICE_GENERATED_MODULE}Sparse" in replay
 
 
 def test_generated_slice_check_up_to_date(slice_files):

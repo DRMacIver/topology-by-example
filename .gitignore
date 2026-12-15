@@ -42,3 +42,4 @@ lean/TopologyByExample/Slices/*/manifest.json
 # locally and in CI's Lean job before `lake build` (never committed, so that concurrent solution
 # pull requests do not conflict on its hash-bucketed shards)
 lean/TopologyByExample/OpenProblems/Solutions/LinkCheck/
+lean/TopologyByExample/Generated/Recipes/

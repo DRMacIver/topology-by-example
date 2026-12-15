@@ -1,4 +1,4 @@
-"""Generate a chunked Lean certificate covering a study's canonical SAT projections.
+"""Generate a packed Lean certificate covering a study's canonical SAT projections.
 
 By default the exported theorem assumes the encoded clauses. --topology proves
 those clauses from canonical topology declarations. Neither mode certifies
@@ -46,11 +46,6 @@ Authors: David R. MacIver
 """
 _FRAMEWORK = "TopologyByExample.Slices.Sparse"
 _TOPOLOGY_IMPORTS = ("TopologyByExample.Prelude", "TopologyByExample.Crosswalk.AssertDecl")
-# Larger kernel-checked subtrees avoid thousands of tiny declarations and split
-# proofs. Keep this finite so each reduction remains independently manageable.
-COVERAGE_CHUNK_SIZE = 1024
-
-
 def _balanced(values, index, offset=0):
     if len(values) == 1:
         return values[0]
@@ -59,8 +54,8 @@ def _balanced(values, index, offset=0):
     return f"(if {index} < {mid} then {_balanced(values[:half], index, offset)} else {_balanced(values[half:], index, mid)})"
 
 
-def _clause_table(clauses, n, *, expose, ambient_count=0):
-    """Keep the shared prefix definitionally identical in both independent Lean modules."""
+def _clause_table(clauses, n, *, expose, ambient_count=0, shared_theory=None):
+    """The shared theory supplies all clauses except ambient unit assumptions."""
     k = len(clauses)
     fin = lambda x: f"⟨{x}, of_decide_eq_true rfl⟩"
     cls = [
@@ -70,7 +65,14 @@ def _clause_table(clauses, n, *, expose, ambient_count=0):
 
     base = k - ambient_count
     prefix = ""
-    if expose and 0 < base < k:
+    if shared_theory:
+        body = f"{shared_theory}.clauses"
+        if ambient_count:
+            body = (f"if h : i.val < {base} then {body} ⟨i.val, h⟩ else "
+                    + _balanced(cls[base:], "i.val", base))
+        else:
+            body += " i"
+    elif expose and 0 < base < k:
         prefix = (
             "/-- The study-independent clauses, in canonical order. -/\n@[expose]\n"
             f"noncomputable def commonClauses ({'i' if base > 1 else '_i'} : Fin {base}) : List (Literal {n}) := "
@@ -83,11 +85,30 @@ def _clause_table(clauses, n, *, expose, ambient_count=0):
     return (
         prefix + "/-- The clauses of the encoded Boolean theory, indexed in certificate order. -/\n"
         + ("@[expose]\n" if expose else "")
-        + f"noncomputable def clauses ({'i' if k > 1 else '_i'} : Fin {k}) : List (Literal {n}) := {body}\n"
+        + f"noncomputable def clauses ({'i' if k > 1 or shared_theory else '_i'} : Fin {k}) : List (Literal {n}) := {body}\n"
     )
 
 
-def _render_body(d, *, topology_body=None, expose_interface=False, expose_clauses=False):
+def pack_tree(tree):
+    """Encode the preorder stream consumed by Lean's packed_tree% elaborator."""
+    records = []
+
+    def visit(node):
+        kind, index, *children = node
+        if not 0 <= index < 2**18:
+            raise ValueError("certificate index exceeds 18 bits")
+        records.append((index << 2) | {"accept": 0, "reject": 1, "split": 2}[kind])
+        if kind != "split":
+            return 1
+        return 1 + max(visit(children[0]), visit(children[1]))
+
+    depth = visit(tree)
+    blocks = [sum(record << (20 * i) for i, record in enumerate(records[pos:pos+128]))
+              for pos in range(0, len(records), 128)]
+    return len(records), depth, blocks
+
+
+def _render_body(d, *, topology_body=None, expose_interface=False, expose_clauses=False, shared_theory=None):
     """Generate the non-import source directly, without parsing generated Lean."""
     n = len(d["variables"])
     m = len(d["patterns"])
@@ -158,56 +179,24 @@ namespace SparseStudyCertificate
     )
     if expose_interface:
         s += "end\n"
-    s += _clause_table(d["clauses"], n, expose=expose_clauses, ambient_count=len(d.get("ambient", ())))
-
-    def tree(t):
-        if t[0] == "accept":
-            return f"(.accept {fin(t[1])})"
-        if t[0] == "reject":
-            return f"(.reject {fin(t[1])})"
-        return f"(.split {fin(t[1])}\n{tree(t[2])}\n{tree(t[3])})"
-
-    def size(t):
-        return 1 if t[0] != "split" else 1 + size(t[2]) + size(t[3])
-
-    commands = []
-    serial = 0
-    chunks = 0
-
-    def emit(t, pos, neg):
-        # The partial assignment is two bit masks: coordinates fixed true, and fixed false.
-        nonlocal serial, chunks
-        serial += 1
-        j = serial
-        small = size(t) <= COVERAGE_CHUNK_SIZE
-        if not small:
-            _, v, a, b = t
-            x = emit(a, pos, neg | (1 << v))
-            y = emit(b, pos | (1 << v), neg)
-            body = f".split {fin(v)} cert{x} cert{y}"
-            proof = (f"exact Certificate.checkMask_split projection candidates clauses {pos} {neg} "
-                     f"{pos | (1 << v)} {neg | (1 << v)} {fin(v)} cert{x} cert{y} (by decide +kernel) "
-                     f"checked{x} checked{y}")
-        else:
-            body = tree(t)
-            proof = "decide +kernel"
-            chunks += 1
-        commands.append(f"/-- The coverage subtree at node {j}; `checked{j}` gives its partial assignment as masks of\n"
-                        "the coordinates fixed true and of those fixed false. -/\n"
-                        f"noncomputable def cert{j} : Certificate {n} {m} {k} := {body}\n")
-        commands.append(
-            f"private theorem checked{j} : Certificate.checkMask projection candidates clauses {pos} {neg} cert{j} = true := by\n  {proof}\n"
-        )
-
-        return j
-
-    root = emit(d["certificate"], 0, 0)
-    s += "".join(commands)
-    s += f"theorem coverage (r : Row {n}) (h : ∀ i, Satisfies (clauses i) r) :\n    ∃ j, (fun i ↦ r (projection i)) = candidates j :=\n  Certificate.coversMask projection candidates clauses cert{root} checked{root} r h\n"
+    s += _clause_table(d["clauses"], n, expose=expose_clauses,
+                       ambient_count=len(d.get("ambient", ())), shared_theory=shared_theory)
+    count, depth, blocks = pack_tree(d["certificate"])
+    stream = ",\n    ".join(f"0x{block:x}" for block in blocks)
+    s += f"""/-- The complete SAT projection certificate, in preorder. -/
+noncomputable def cert1 : Certificate {n} {m} {k} :=
+  packed_tree% {count} {depth} [
+    {stream}]
+private theorem checked : Certificate.checkMask projection candidates clauses 0 0 cert1 = true := by
+  decide +kernel
+theorem coverage (r : Row {n}) (h : ∀ i, Satisfies (clauses i) r) :
+    ∃ j, (fun i ↦ r (projection i)) = candidates j :=
+  Certificate.coversMask projection candidates clauses cert1 checked r h
+"""
     if topology_body is not None:
         s += topology_body + "assert_standard_axioms topology_coverage\n"
     s += "end SparseStudyCertificate\n"
-    return scoped_heartbeats(s, skip_private_terms=True, skip_cert_defs=True)
+    return scoped_heartbeats(s, skip_private_terms=True)
 
 
 def render(d, *, imports=None):
@@ -589,7 +578,7 @@ def render_complete_parts(content, data, *, topology=False, minimal_imports=Fals
         if topology else None
     )
     body = _render_body(data, topology_body=topo_body, expose_interface=expose_interface,
-                        expose_clauses=expose_clauses)
+                        expose_clauses=expose_clauses, shared_theory=shared_theory)
     if topology:
         hw = needed_hand_written_modules(body) if minimal_imports else hand_written_modules()
         modules = [*_TOPOLOGY_IMPORTS, *hw, _FRAMEWORK, *([shared_theory] if shared_theory else [])]
@@ -613,7 +602,7 @@ def render_complete_parts(content, data, *, topology=False, minimal_imports=Fals
                 body,
             )
     else:
-        modules = [_FRAMEWORK]
+        modules = [_FRAMEWORK, *([shared_theory] if shared_theory else [])]
     return SourceParts(
         _PREAMBLE,
         tuple(ImportSpec("import", module) for module in modules),
@@ -622,11 +611,7 @@ def render_complete_parts(content, data, *, topology=False, minimal_imports=Fals
 
 
 def render_topology_link_parts(content, data, *, shared_theory):
-    """Link an independently checked Boolean cover to the shared topology theory.
-
-    The expensive finite reduction imports no topology proof providers. Only
-    this small link waits for them, so Lake can check certificates earlier.
-    """
+    """Connect the Boolean cover to the canonical theory and ambient hypotheses."""
     body = render_topology(content, data, expose_interface=True, shared_theory=shared_theory)
     modules = [*_TOPOLOGY_IMPORTS, _FRAMEWORK, "CandidateTable", shared_theory,
                *needed_hand_written_modules(body, include_core_instances=False)]

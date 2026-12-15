@@ -173,12 +173,12 @@ example : TopologyByExample.Slices.LiphamSpaces.Witnesses.witnessRows ⟨8, of_d
 example : TopologyByExample.Slices.LiphamSpaces.Witnesses.witnessRows ⟨9, of_decide_eq_true rfl⟩ = (fun j : Fin 19 ↦ (270336 : Nat).testBit j.val) := rfl
 example : TopologyByExample.Slices.LiphamSpaces.Witnesses.witnessRows ⟨10, of_decide_eq_true rfl⟩ = (fun j : Fin 19 ↦ (270337 : Nat).testBit j.val) := rfl
 example : TopologyByExample.Slices.LiphamSpaces.Witnesses.witnessRows ⟨11, of_decide_eq_true rfl⟩ = (fun j : Fin 19 ↦ (270339 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.LiphamSpaces.Witnesses.studyRow (TopologyByExample.CompactUltrafilterTopology) = (fun j : Fin 19 ↦ (126016 : Nat).testBit j.val) := TopologyByExample.Slices.LiphamSpaces.Witnesses.realises6
-example : TopologyByExample.Slices.LiphamSpaces.Witnesses.studyRow (TopologyByExample.UltrafilterTopology (Filter.hyperfilter ℕ)) = (fun j : Fin 19 ↦ (238656 : Nat).testBit j.val) := TopologyByExample.Slices.LiphamSpaces.Witnesses.realises7
-example : TopologyByExample.Slices.LiphamSpaces.Witnesses.studyRow (TopologyByExample.UniformUltrafilterDoubledCantor) = (fun j : Fin 19 ↦ (262144 : Nat).testBit j.val) := TopologyByExample.Slices.LiphamSpaces.Witnesses.realises8
-example : TopologyByExample.Slices.LiphamSpaces.Witnesses.studyRow (TopologyByExample.T1NonLocallyConnectedBiconnected.UltrafilterDoubledRudinRationals) = (fun j : Fin 19 ↦ (270336 : Nat).testBit j.val) := TopologyByExample.Slices.LiphamSpaces.Witnesses.realises9
-example : TopologyByExample.Slices.LiphamSpaces.Witnesses.studyRow (TopologyByExample.UltrafilterCorkscrewTreeNonUrysohn) = (fun j : Fin 19 ↦ (270337 : Nat).testBit j.val) := TopologyByExample.Slices.LiphamSpaces.Witnesses.realises10
-example : TopologyByExample.Slices.LiphamSpaces.Witnesses.studyRow (TopologyByExample.BridgeProfiles.Corkscrew) = (fun j : Fin 19 ↦ (270339 : Nat).testBit j.val) := TopologyByExample.Slices.LiphamSpaces.Witnesses.realises11
+example : TopologyByExample.Slices.LiphamSpaces.Witnesses.studyRow (TopologyByExample.CompactUltrafilterTopology) = (fun j : Fin 19 ↦ (126016 : Nat).testBit j.val) := TopologyByExample.Slices.LiphamSpaces.Witnesses.realises ⟨6, of_decide_eq_true rfl⟩
+example : TopologyByExample.Slices.LiphamSpaces.Witnesses.studyRow (TopologyByExample.UltrafilterTopology (Filter.hyperfilter ℕ)) = (fun j : Fin 19 ↦ (238656 : Nat).testBit j.val) := TopologyByExample.Slices.LiphamSpaces.Witnesses.realises ⟨7, of_decide_eq_true rfl⟩
+example : TopologyByExample.Slices.LiphamSpaces.Witnesses.studyRow (TopologyByExample.UniformUltrafilterDoubledCantor) = (fun j : Fin 19 ↦ (262144 : Nat).testBit j.val) := TopologyByExample.Slices.LiphamSpaces.Witnesses.realises ⟨8, of_decide_eq_true rfl⟩
+example : TopologyByExample.Slices.LiphamSpaces.Witnesses.studyRow (TopologyByExample.T1NonLocallyConnectedBiconnected.UltrafilterDoubledRudinRationals) = (fun j : Fin 19 ↦ (270336 : Nat).testBit j.val) := TopologyByExample.Slices.LiphamSpaces.Witnesses.realises ⟨9, of_decide_eq_true rfl⟩
+example : TopologyByExample.Slices.LiphamSpaces.Witnesses.studyRow (TopologyByExample.UltrafilterCorkscrewTreeNonUrysohn) = (fun j : Fin 19 ↦ (270337 : Nat).testBit j.val) := TopologyByExample.Slices.LiphamSpaces.Witnesses.realises ⟨10, of_decide_eq_true rfl⟩
+example : TopologyByExample.Slices.LiphamSpaces.Witnesses.studyRow (TopologyByExample.BridgeProfiles.Corkscrew) = (fun j : Fin 19 ↦ (270339 : Nat).testBit j.val) := TopologyByExample.Slices.LiphamSpaces.Witnesses.realises ⟨11, of_decide_eq_true rfl⟩
 end «sparse.lipham-spaces.shard01»
 
 end TopologyByExample.Generated.SliceCheckSparseLiphamSpaces01

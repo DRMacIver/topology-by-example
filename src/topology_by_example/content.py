@@ -1186,7 +1186,7 @@ def _load_dir(root: Path, sub: str, content: Content, parse) -> None:
             content.problems.append(f"{rel}: {exc}")
 
 
-def load_content(root: Path | str = CONTENT_DIR) -> Content:
+def load_content(root: Path | str = CONTENT_DIR, *, study_manifests: bool = True) -> Content:
     """Load ``content/``. Malformed files are reported in ``Content.problems`` and skipped."""
     root = Path(root)
     c = Content(root)
@@ -1355,7 +1355,8 @@ def load_content(root: Path | str = CONTENT_DIR) -> Content:
             if dense_fields & set(meta):
                 raise _Bad("a sparse study cannot specify dense algorithm fields: " + ", ".join(sorted(dense_fields & set(meta))))
             try:
-                sparse = load_sparse(root, meta["sparse"], _str_list(meta, "properties"), ambient)
+                sparse = load_sparse(root, meta["sparse"], _str_list(meta, "properties"), ambient,
+                                     read_manifest=study_manifests)
             except ValueError as exc:
                 raise _Bad(str(exc)) from exc
         elif ambient:
@@ -1497,7 +1498,7 @@ def load_content(root: Path | str = CONTENT_DIR) -> Content:
             finite_profiles(c)
         except (ValueError, yaml.YAMLError) as exc:
             c.problems.append(f"cardinals.yaml: {exc}")
-    if any(s.sparse is not None and s.sparse.witnesses_path is not None for s in c.slices.values()):
+    if study_manifests and any(s.sparse is not None and s.sparse.witnesses_path is not None for s in c.slices.values()):
         from .sparse_studies import ensure_sparse_manifests
         ensure_sparse_manifests(c)
     return c

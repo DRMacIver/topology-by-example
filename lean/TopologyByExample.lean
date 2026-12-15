@@ -401,7 +401,6 @@ public import TopologyByExample.Forcing.Theorem
 public import TopologyByExample.Generated.CardinalRanks
 public import TopologyByExample.Generated.ContentCheck
 public import TopologyByExample.Generated.SliceCheck
-public import TopologyByExample.Generated.SliceCheckSparse
 public import TopologyByExample.Operators.ClosedExtension
 public import TopologyByExample.Operators.CofinitePoint
 public import TopologyByExample.Operators.CofiniteRefinement
@@ -487,6 +486,7 @@ public import TopologyByExample.Slices.FiniteT0.WitnessCode
 public import TopologyByExample.Slices.FiniteT0.Witnesses
 public import TopologyByExample.Slices.Horn
 public import TopologyByExample.Slices.Open
+public import TopologyByExample.Slices.Recipe
 public import TopologyByExample.Slices.S1
 public import TopologyByExample.Slices.S1.Complete
 public import TopologyByExample.Slices.S2

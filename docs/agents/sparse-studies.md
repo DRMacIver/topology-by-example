@@ -70,7 +70,9 @@ Existing researched questions must still be updated when a canonical space or
 conditional independence settles them, even if that space was omitted from the
 explicit witness inventory. Dense studies retain their existing policy.
 
-Generate the three module files and both identical manifest copies in one command:
+For installed studies use the [shared generator](#regenerating-from-a-selected-manifest).
+For a standalone experiment with no shared library, generate the three module files
+and both identical manifest copies together.
 
 ```sh
 PYTHONPATH=src python tools/study_certificate_bundle.py \
@@ -113,12 +115,29 @@ marked `proved`, then reconstructs every signed coordinate and every ambient
 hypothesis on the same carrier. It rejects an incomplete or incompatible
 profile even if all the requested facts hold on different spaces.
 
-For these entries `realisesN` proves that a space in `Type` has the requested
-row and satisfies the ambient constraints. The generated assertions check that
-existential statement and its table position. There is no global chosen
-space, concrete carrier assertion or extra grid row. The study links to the
-source solution and to the proof of the full profile. The usual generated
-checks and Lean gates apply before publication.
+For these entries the library chooses a carrier from the existential proof and
+keeps its entire profile together. The generated assertions check the existential
+statement at the corresponding table position. No new grid row is added.
+
+### Checking the installed studies
+
+```sh
+uv run python -m topology_by_example.study_replay
+uv run tools/gen_study_bundles.py --library-only
+(cd lean && lake build --wfail TopologyByExample.StudyCertificates)
+```
+
+The first command needs only the content and tracked selections. It enumerates the
+SAT projection and evaluates selected constructions under the signed rules, reporting
+unconditional, conditional-only and missing patterns separately. It does not search
+for additional witnesses. The Python suite also compares the fresh projection with
+the installed candidate table and rechecks the recipes.
+
+The last two commands run the full Lean check after the usual cache setup.
+`Generated/Recipes/` is a local build input, generated from all studies together.
+Regenerate it after changing mathematical inputs or selections. The default library
+and open-problem solutions build independently of the tables. The optional target
+also builds the study-specific corollaries of the solutions.
 
 ### Regenerating from a selected manifest
 

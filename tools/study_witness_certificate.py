@@ -49,7 +49,7 @@ from topology_by_example.sparse_studies import (
 _term_mode = term_mode_declaration
 
 
-def counting_declarations(witnesses, n, *, ambient=()):
+def counting_declarations(witnesses, n, *, ambient=(), table_proof=None):
     """Prove distinctness and a numerical lower bound without scanning all rows."""
     m = len(witnesses)
     if ambient:
@@ -142,7 +142,9 @@ def counting_declarations(witnesses, n, *, ambient=()):
             "theorem witnessRows_injective : Function.Injective witnessRows :=",
             "  TopologyByExample.Slices.Sparse.bitRows_injective witnessWord witnessWord_bounded witnessWord_strictMono.injective",
         ]
-    if m <= chunk_size:
+    if table_proof is not None:
+        lines.extend(table_proof)
+    elif m <= chunk_size:
         lines += [
             "theorem witnessRows_realised : ∀ i, witnessRows i ∈ realisedRows := fun i ↦",
             "  " + realised(0, m, None, None, 0),

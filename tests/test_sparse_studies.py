@@ -627,6 +627,22 @@ def test_on_demand_manifest_generation_from_witnesses_json(tmp_path, monkeypatch
     manifest_path = manifest_dir / 'manifest.json'
     assert not manifest_path.exists()
 
+    from topology_by_example.study_replay import replay
+    uncached = load_content(root, study_manifests=False)
+    study = uncached.slices["toy"]
+    result = replay(uncached, study)
+    assert result.unconditional == {3}
+    assert result.missing == result.candidates - {3}
+    assert not manifest_path.exists()
+    config = json.loads(study.sparse.witnesses_path.read_text())
+    original = config["witnesses"][0]["pattern"]
+    config["witnesses"][0]["pattern"] = "000"
+    sparse.write_witnesses_config(study.sparse.witnesses_path, config)
+    with pytest.raises(ValueError, match="does not match"):
+        replay(uncached, study)
+    config["witnesses"][0]["pattern"] = original
+    sparse.write_witnesses_config(study.sparse.witnesses_path, config)
+
     c = load_content(root)
     assert manifest_path.is_file()
     assert c.slices['toy'].sparse.manifest == old_manifest

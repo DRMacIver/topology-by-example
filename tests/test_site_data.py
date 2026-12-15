@@ -293,7 +293,7 @@ def test_sparse_study_resolution_counts_and_assumptions(built):
 
 @pytest.mark.integration
 def test_sparse_recipe_proof_links_and_exact_certificate_downloads(built):
-    """Each selected recipe reaches its own proof, with all certificate anchors preserved.
+    """Each selected recipe reaches the indexed proof, with all certificate anchors preserved.
 
     Read each large output and raw source once, never once per linked witness.
     """
@@ -301,30 +301,18 @@ def test_sparse_recipe_proof_links_and_exact_certificate_downloads(built):
     sparse = site.c.slices[SPARSE_STUDY].sparse
     manifest = sparse.manifest
     prefix, declarations = manifest['module_prefix'], manifest['declarations']
-    shard_files = sorted(k for k in manifest['source_sha256'] if k.startswith('WitnessShard'))
+    assert manifest['recipe_table']
     expected = {
         prefix + ('.CandidateTable' if 'CandidateTable.lean' in manifest['source_sha256']
                   else '.CandidateCoverage'): {declarations['candidates']},
         prefix + '.AllWitnessRows': {
             declarations['row'], declarations['realised'], declarations['witness_rows'],
-        } if shard_files else {
-            declarations['row'], declarations['realised'], declarations['witness_rows'],
-            *(f"{prefix}.Witnesses.realises{w['proof_index']}" for w in manifest['witnesses']),
+            prefix + '.Witnesses.realises',
         },
         prefix + '.StudyClassification': {
             declarations['classify'], *(manifest['lean'][k] for k in ('correctness', 'coverage', 'bounds')),
         },
     }
-    if shard_files:
-        from topology_by_example.sparse_studies import partition_witness_shards
-        for sf in shard_files:
-            expected[prefix + '.' + Path(sf).stem] = set()
-        pattern_to_shard = partition_witness_shards(manifest['witnesses'], len(shard_files))
-        for w in manifest['witnesses']:
-            shard_idx = pattern_to_shard[w['pattern']]
-            expected[f"{prefix}.WitnessShard{shard_idx:02d}"].add(
-                f"{prefix}.Witnesses.realises{w['proof_index']}"
-            )
     for extra in manifest['source_sha256']:
         mod_name = prefix + '.' + Path(extra).stem
         expected.setdefault(mod_name, set())
@@ -366,7 +354,7 @@ def test_sparse_recipe_proof_links_and_exact_certificate_downloads(built):
     for witness in manifest['witnesses']:
         key = ('slice-witness', f"{SPARSE_STUDY}/{witness['pattern']}")
         target, anchor = site.lean_links[key]
-        assert anchor == f"{prefix}.Witnesses.realises{witness['proof_index']}"
+        assert anchor == prefix + ".Witnesses.realises"
         assert anchor in sections[target]
         item = occurrence_items[witness['pattern']]
         assert f'href="{site.lean_href(*key, "../")}"' in item

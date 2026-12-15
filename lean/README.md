@@ -1518,13 +1518,13 @@ These bounds do not enumerate the full Boolean cube.
 candidate families. Its soundness theorem distinguishes a missing listed
 witness from a mathematical nonexistence result.
 
-`Slices/ConnectednessSeparationCovering/{CandidateCoverage,AllWitnessRows,
-StudyClassification}.lean` contains the generated exact 28-property cover,
-454 unconditional examples and sound classification with bounds [454, 1,077].
-The companion manifest reproduces the sources and selected recipes with their
-explicit import plan. The generated SliceCheck binds them to current properties
-and carriers and proves 30 additional conditional conjunctions. The study is
-published as incomplete: 593 candidates have no resolution recorded here.
+`Slices/Recipe.lean` verifies constructions from certified base facts and transfer
+rules. Each sparse study has a packed SAT cover in `CandidateTable`, a topology
+link in `CandidateCoverage`, indexed recipes in `AllWitnessRows` and a classifier
+in `StudyClassification`. The full check also binds the recipes to their carriers.
+Generate the shared input proofs with `uv run tools/gen_study_bundles.py --library-only`
+from the repository root, then run `lake build --wfail TopologyByExample.StudyCertificates`
+in `lean/`. See [the study workflow](../docs/agents/sparse-studies.md).
 
 `Theorems/PointAttachment.lean` attaches an open point specializing to a specified
 point, with a continuous retraction to the original space. It preserves

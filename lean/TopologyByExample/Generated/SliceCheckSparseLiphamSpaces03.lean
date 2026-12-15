@@ -169,12 +169,12 @@ example : TopologyByExample.Slices.LiphamSpaces.Witnesses.witnessRows ⟨20, of_
 example : TopologyByExample.Slices.LiphamSpaces.Witnesses.witnessRows ⟨21, of_decide_eq_true rfl⟩ = (fun j : Fin 19 ↦ (379904 : Nat).testBit j.val) := rfl
 example : TopologyByExample.Slices.LiphamSpaces.Witnesses.witnessRows ⟨22, of_decide_eq_true rfl⟩ = (fun j : Fin 19 ↦ (458752 : Nat).testBit j.val) := rfl
 example : TopologyByExample.Slices.LiphamSpaces.Witnesses.witnessRows ⟨23, of_decide_eq_true rfl⟩ = (fun j : Fin 19 ↦ (467008 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.LiphamSpaces.Witnesses.studyRow (TopologyByExample.NonHomogeneousUniformUltrafilterOmegaOne) = (fun j : Fin 19 ↦ (327680 : Nat).testBit j.val) := TopologyByExample.Slices.LiphamSpaces.Witnesses.realises18
-example : TopologyByExample.Slices.LiphamSpaces.Witnesses.studyRow (TopologyByExample.LindelofUniformUltrafilterOmegaOne) = (fun j : Fin 19 ↦ (328704 : Nat).testBit j.val) := TopologyByExample.Slices.LiphamSpaces.Witnesses.realises19
-example : TopologyByExample.Slices.LiphamSpaces.Witnesses.studyRow (TopologyByExample.SigmaCompactUniformUltrafilterOmegaOne) = (fun j : Fin 19 ↦ (361472 : Nat).testBit j.val) := TopologyByExample.Slices.LiphamSpaces.Witnesses.realises20
-example : TopologyByExample.Slices.LiphamSpaces.Witnesses.studyRow (TopologyByExample.CompactUniformUltrafilterOmegaOne) = (fun j : Fin 19 ↦ (379904 : Nat).testBit j.val) := TopologyByExample.Slices.LiphamSpaces.Witnesses.realises21
-example : TopologyByExample.Slices.LiphamSpaces.Witnesses.studyRow (TopologyByExample.UniformUltrafilterOmegaOne) = (fun j : Fin 19 ↦ (458752 : Nat).testBit j.val) := TopologyByExample.Slices.LiphamSpaces.Witnesses.realises22
-example : TopologyByExample.Slices.LiphamSpaces.Witnesses.studyRow (TopologyByExample.UltrafilterDiscreteExtension) = (fun j : Fin 19 ↦ (467008 : Nat).testBit j.val) := TopologyByExample.Slices.LiphamSpaces.Witnesses.realises23
+example : TopologyByExample.Slices.LiphamSpaces.Witnesses.studyRow (TopologyByExample.NonHomogeneousUniformUltrafilterOmegaOne) = (fun j : Fin 19 ↦ (327680 : Nat).testBit j.val) := TopologyByExample.Slices.LiphamSpaces.Witnesses.realises ⟨18, of_decide_eq_true rfl⟩
+example : TopologyByExample.Slices.LiphamSpaces.Witnesses.studyRow (TopologyByExample.LindelofUniformUltrafilterOmegaOne) = (fun j : Fin 19 ↦ (328704 : Nat).testBit j.val) := TopologyByExample.Slices.LiphamSpaces.Witnesses.realises ⟨19, of_decide_eq_true rfl⟩
+example : TopologyByExample.Slices.LiphamSpaces.Witnesses.studyRow (TopologyByExample.SigmaCompactUniformUltrafilterOmegaOne) = (fun j : Fin 19 ↦ (361472 : Nat).testBit j.val) := TopologyByExample.Slices.LiphamSpaces.Witnesses.realises ⟨20, of_decide_eq_true rfl⟩
+example : TopologyByExample.Slices.LiphamSpaces.Witnesses.studyRow (TopologyByExample.CompactUniformUltrafilterOmegaOne) = (fun j : Fin 19 ↦ (379904 : Nat).testBit j.val) := TopologyByExample.Slices.LiphamSpaces.Witnesses.realises ⟨21, of_decide_eq_true rfl⟩
+example : TopologyByExample.Slices.LiphamSpaces.Witnesses.studyRow (TopologyByExample.UniformUltrafilterOmegaOne) = (fun j : Fin 19 ↦ (458752 : Nat).testBit j.val) := TopologyByExample.Slices.LiphamSpaces.Witnesses.realises ⟨22, of_decide_eq_true rfl⟩
+example : TopologyByExample.Slices.LiphamSpaces.Witnesses.studyRow (TopologyByExample.UltrafilterDiscreteExtension) = (fun j : Fin 19 ↦ (467008 : Nat).testBit j.val) := TopologyByExample.Slices.LiphamSpaces.Witnesses.realises ⟨23, of_decide_eq_true rfl⟩
 end «sparse.lipham-spaces.shard03»
 
 end TopologyByExample.Generated.SliceCheckSparseLiphamSpaces03

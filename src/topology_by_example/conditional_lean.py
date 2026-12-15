@@ -128,13 +128,13 @@ class ConditionalProof:
             add(cid)
         return specialized(_family_value_proof(f, v))
 
-    def prove(self, sid, pid):
+    def prove(self, sid, pid, *, derivation=None):
         key = sid, pid
         if key in self.done:
             return self.done[key]
         c = self.c
         sp = c.spaces[sid]
-        d = space_row(c, sid, self.axioms).derivations[pid]
+        d = derivation or space_row(c, sid, self.axioms).derivations[pid]
         target = _lit(c, pid, d.value, sp.lean['type'])
         name = self.fresh()
         if d.asserted:

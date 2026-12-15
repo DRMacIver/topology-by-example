@@ -212,6 +212,8 @@ def main():
         if args.cold:
             backup = prepare_cold_build(lean)
         command = ["lake", "build", "--wfail", "--no-cache"]
+        if args.cold:
+            command += ["TopologyByExample", "TopologyByExample.StudyCertificates"]
     model = cpu_model()
     print(f"Running with {threads} Lean threads; log: {out / 'build.log'}", flush=True)
     usage_before = resource.getrusage(resource.RUSAGE_CHILDREN)

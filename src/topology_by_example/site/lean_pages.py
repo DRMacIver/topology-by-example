@@ -912,6 +912,8 @@ def load_library(lean_dir: Path, repo_root: Path, *,
         return out
     for path in sorted(root.rglob("*.lean")):
         rel = path.relative_to(lean_dir)
+        if rel.parts[1:3] == ("Generated", "Recipes"):
+            continue  # Local build inputs generated only for full certificate replay.
         if ".lake" in rel.parts or (len(rel.parts) > 2 and rel.parts[1] in HOLDING_DIRS):
             continue
         name = ".".join(rel.with_suffix("").parts)

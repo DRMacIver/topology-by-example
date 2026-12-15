@@ -69,6 +69,8 @@ def add_solution(content, study, inventory, problem_id, pattern):
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--check", action="store_true")
+    parser.add_argument("--library-only", action="store_true",
+                        help="materialise only the ignored shared recipe proof library")
     parser.add_argument("--manifests-only", action="store_true",
                         help="regenerate gitignored content/certificates/*/manifest.json files only")
     parser.add_argument("--output-root", type=Path, default=ROOT)
@@ -79,7 +81,16 @@ def main():
     parser.add_argument("--add-solution", action="append", metavar="STUDY:TBE-OP-NNNN:BITS", default=[],
                         help="select an existing existential solution for an uncovered study pattern")
     args = parser.parse_args()
-    content = load_content()
+    from recipe_data import compile_catalogue
+    from recipe_library import emit_library
+    directory = args.output_root / "lean/TopologyByExample/Generated/Recipes"
+    content = load_content(study_manifests=not args.library_only)
+    if args.library_only:
+        if args.check or args.manifests_only or args.add_solution or args.reselect_witnesses:
+            parser.error("--library-only cannot modify selections or check installed bundles")
+        atoms, seeds, banks, _ = compile_catalogue(content)
+        emit_library(directory, content, atoms, seeds, banks)
+        return
     if args.manifests_only:
         updated = ensure_sparse_manifests(content, force=True)
         for sid in updated:
@@ -104,6 +115,8 @@ def main():
     elif not shared_path.is_file() or shared_path.read_bytes() != shared.encode("utf-8"):
         shared_path.parent.mkdir(parents=True, exist_ok=True)
         shared_path.write_text(shared)
+    selections = {}
+    inventories = {}
     for study in content.slices.values():
         if study.sparse is None:
             continue
@@ -113,8 +126,23 @@ def main():
             inventory = with_named_alternatives(content, inventory, old.get("ambient", ()))
         for problem_id, bits in additions.get(study.id, []):
             add_solution(content, study, inventory, problem_id, bits)
+        inventories[study.id] = inventory
+        if study.id in args.reselect_witnesses:
+            from study_witness_certificate import _select_witnesses
+            _, _, selected = _select_witnesses(content, inventory, ambient=study.ambient)
+            selections[study.id] = [{"pattern": p, "recipe": r} for _, p, r, _, _ in selected]
+        else:
+            selections[study.id] = [{"pattern": r["pattern"], "recipe": r["verified_witnesses"][0]}
+                                    for r in inventory["rows"]]
+    atoms, seeds, banks, tables = compile_catalogue(content, selections)
+    if not args.check:
+        emit_library(directory, content, atoms, seeds, banks)
+    for sid, inventory in inventories.items():
+        study = content.slices[sid]
+        old = study.sparse.manifest
         sources, manifest = generate(
             content, list(study.properties), inventory,
+            recipe_table=(study, atoms, tables[sid], selections[sid]),
             module_prefix=old["module_prefix"],
             import_plan=None if args.refresh_imports else old.get("import_plan"),
             stable_imports="import_plan" in old,

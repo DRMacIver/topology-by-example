@@ -272,33 +272,24 @@ tables retain direct lookup functions. Every lookup and ordering certificate is
 checked by Lean's kernel.
 
 The common topology proof lives in `Generated.StudyTheory.topology_satisfies`.
-Each `CandidateTable` repeats the literal clause data so the Boolean certificate
-can build independently. Lean checks that the shared prefix agrees by definitional
-equality. Only the ambient hypotheses need a study-specific proof in `CandidateCoverage`.
+Each installed `CandidateTable` imports the shared clauses from `Generated.StudyTheory`.
+Only the ambient hypotheses need a study-specific proof in `CandidateCoverage`.
 
-Keep witness proof indices in insertion order. Fill each shard once, then prefer
-shards and groups already using the same spaces, subject to a size limit. Appending a row preserves earlier assignments.
-Shared facts use names derived from their space and property. Each half of the shards
-has its own `WitnessShared` module if needed, so a shared proof change can affect
-at most half the shards through this import. The same fact can occur in both halves.
+The installed studies share one recipe library. `recipe_data.py` interns signed
+properties, base profiles and transfer steps across all selections. Numbering
+depends on the inventory order, so regenerate the studies together.
+`recipe_library.py` supplies proofs for each base fact and transfer rule in the
+gitignored `Generated/Recipes/` directory. `recipe_rows.py` writes each study's
+construction trees and rule indices to `AllWitnessRows.lean`. Its indexed
+`realises` theorem uses the position in encoded-word order. The manifest's
+`proof_index` still records selection order.
 
-A large inventory is rendered by the bundle as `WitnessCore`, parallel `WitnessShardNN`
-modules and an `AllWitnessRows` facade. In the shards each shared fact whose tactic
-script has the engine's usual shape is rewritten as an equivalent term (other facts keep
-the tactic proof), and the per-command style linters for hand-written source are off;
-the facade proves `witnessRows_realised` by a balanced split on the index instead of
-`fin_cases`, and does not disable `Elab.async`. Together these halved the shards' CPU
-time; the statements are unchanged. The rewriting into terms is part of the proof engine
-(`term_mode_declaration` and `SharedProof(term_mode=True)` in `construction_lean.py`), and
-the conditional witness shards `Generated/SliceCheckConditional*` use it too. The list of
-style linters switched off is `GENERATED_STYLE_LINTERS` in `content_lean.py`; every large
-purely generated module switches them off (`CandidateCoverage`, `WitnessCore`, the witness
-shards, `AllWitnessRows`, `Generated/ContentCheck.lean`, `Generated/SliceCheck.lean` and the
-`Generated/SliceCheckConditional*` modules). The list includes Mathlib's whitespace linter
-(`linter.style.whitespace`), the largest single per-command cost in these modules: the owner
-approved switching it off in generated files on 2026-12-05, superseding on that point the
-batch-7 generated-style preflight policy. Linters that catch real defects (`unusedVariables`,
-`deprecated`, ...) are not on the list.
+`Slices/Recipe.lean` proves that each fired rule preserves soundness and checks
+the signed facts and ambient assumptions of each recipe. The SAT tree is stored in preorder
+with a two-bit tag and an eighteen-bit index per node. Lean elaborates the records
+to ordinary certificates and checks coverage using `Certificate.checkMask`.
+Both verifiers use kernel reduction. See the [replay commands](sparse-studies.md#checking-the-installed-studies).
+Conditional examples keep their own explicit axiom arguments.
 
 `tools/study_certificate_bundle.py --spec SPEC --inventory FILE --output-dir DIR`
 combines the candidate cover and witness rows with a third Lean module proving

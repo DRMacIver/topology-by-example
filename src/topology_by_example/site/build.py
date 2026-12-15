@@ -2642,7 +2642,10 @@ class Site:
                             else 'CandidateCoverage.lean')
             certificates[base + table_source] = {d['candidates']}
             shard_files = sorted(k for k in m['source_sha256'] if k.startswith('WitnessShard'))
-            if shard_files:
+            if m.get('recipe_table'):
+                certificates[base + 'AllWitnessRows.lean'] = {
+                    d['row'], d['realised'], d['witness_rows'], prefix + '.Witnesses.realises'}
+            elif shard_files:
                 from ..sparse_studies import partition_witness_shards
                 certificates[base + 'AllWitnessRows.lean'] = {
                     d['row'], d['realised'], d['witness_rows']}
@@ -2753,7 +2756,9 @@ class Site:
             if target is None:
                 return
             self.lean_links[key] = target
-            self.decl_uses.setdefault(target, []).append((label, href))
+            uses = self.decl_uses.setdefault(target, [])
+            if (label, href) not in uses:
+                uses.append((label, href))
 
         for tid, t in c.theorems.items():
             if t.status == "lean":
@@ -2857,6 +2862,7 @@ class Site:
             if s.sparse is not None:
                 prefix = s.sparse.manifest['module_prefix']
                 endpoints = [("slice-witness", f"{sid}/{w['pattern']}",
+                              prefix + '.Witnesses.realises' if s.sparse.manifest.get('recipe_table') else
                               f"{prefix}.Witnesses.realises{w['proof_index']}")
                              for w in s.sparse.manifest['witnesses']]
                 endpoints += [("slice-conditional-witness", f"{sid}/{i}",

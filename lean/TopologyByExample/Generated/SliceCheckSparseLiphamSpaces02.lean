@@ -169,12 +169,12 @@ example : TopologyByExample.Slices.LiphamSpaces.Witnesses.witnessRows ⟨14, of_
 example : TopologyByExample.Slices.LiphamSpaces.Witnesses.witnessRows ⟨15, of_decide_eq_true rfl⟩ = (fun j : Fin 19 ↦ (272384 : Nat).testBit j.val) := rfl
 example : TopologyByExample.Slices.LiphamSpaces.Witnesses.witnessRows ⟨16, of_decide_eq_true rfl⟩ = (fun j : Fin 19 ↦ (272399 : Nat).testBit j.val) := rfl
 example : TopologyByExample.Slices.LiphamSpaces.Witnesses.witnessRows ⟨17, of_decide_eq_true rfl⟩ = (fun j : Fin 19 ↦ (272415 : Nat).testBit j.val) := rfl
-example : TopologyByExample.Slices.LiphamSpaces.Witnesses.studyRow (TopologyByExample.BridgeProfiles.DeletedPlank) = (fun j : Fin 19 ↦ (270343 : Nat).testBit j.val) := TopologyByExample.Slices.LiphamSpaces.Witnesses.realises12
-example : TopologyByExample.Slices.LiphamSpaces.Witnesses.studyRow (TopologyByExample.BridgeProfiles.OrdinalSeed) = (fun j : Fin 19 ↦ (270351 : Nat).testBit j.val) := TopologyByExample.Slices.LiphamSpaces.Witnesses.realises13
-example : TopologyByExample.Slices.LiphamSpaces.Witnesses.studyRow (TopologyByExample.BridgeProfiles.BingH) = (fun j : Fin 19 ↦ (270367 : Nat).testBit j.val) := TopologyByExample.Slices.LiphamSpaces.Witnesses.realises14
-example : TopologyByExample.Slices.LiphamSpaces.Witnesses.studyRow (TopologyByExample.DoubledBridgePoint) = (fun j : Fin 19 ↦ (272384 : Nat).testBit j.val) := TopologyByExample.Slices.LiphamSpaces.Witnesses.realises15
-example : TopologyByExample.Slices.LiphamSpaces.Witnesses.studyRow (TopologyByExample.BridgeProfiles.Plank) = (fun j : Fin 19 ↦ (272399 : Nat).testBit j.val) := TopologyByExample.Slices.LiphamSpaces.Witnesses.realises16
-example : TopologyByExample.Slices.LiphamSpaces.Witnesses.studyRow (TopologyByExample.BridgeProfiles.Point) = (fun j : Fin 19 ↦ (272415 : Nat).testBit j.val) := TopologyByExample.Slices.LiphamSpaces.Witnesses.realises17
+example : TopologyByExample.Slices.LiphamSpaces.Witnesses.studyRow (TopologyByExample.BridgeProfiles.DeletedPlank) = (fun j : Fin 19 ↦ (270343 : Nat).testBit j.val) := TopologyByExample.Slices.LiphamSpaces.Witnesses.realises ⟨12, of_decide_eq_true rfl⟩
+example : TopologyByExample.Slices.LiphamSpaces.Witnesses.studyRow (TopologyByExample.BridgeProfiles.OrdinalSeed) = (fun j : Fin 19 ↦ (270351 : Nat).testBit j.val) := TopologyByExample.Slices.LiphamSpaces.Witnesses.realises ⟨13, of_decide_eq_true rfl⟩
+example : TopologyByExample.Slices.LiphamSpaces.Witnesses.studyRow (TopologyByExample.BridgeProfiles.BingH) = (fun j : Fin 19 ↦ (270367 : Nat).testBit j.val) := TopologyByExample.Slices.LiphamSpaces.Witnesses.realises ⟨14, of_decide_eq_true rfl⟩
+example : TopologyByExample.Slices.LiphamSpaces.Witnesses.studyRow (TopologyByExample.DoubledBridgePoint) = (fun j : Fin 19 ↦ (272384 : Nat).testBit j.val) := TopologyByExample.Slices.LiphamSpaces.Witnesses.realises ⟨15, of_decide_eq_true rfl⟩
+example : TopologyByExample.Slices.LiphamSpaces.Witnesses.studyRow (TopologyByExample.BridgeProfiles.Plank) = (fun j : Fin 19 ↦ (272399 : Nat).testBit j.val) := TopologyByExample.Slices.LiphamSpaces.Witnesses.realises ⟨16, of_decide_eq_true rfl⟩
+example : TopologyByExample.Slices.LiphamSpaces.Witnesses.studyRow (TopologyByExample.BridgeProfiles.Point) = (fun j : Fin 19 ↦ (272415 : Nat).testBit j.val) := TopologyByExample.Slices.LiphamSpaces.Witnesses.realises ⟨17, of_decide_eq_true rfl⟩
 end «sparse.lipham-spaces.shard02»
 
 end TopologyByExample.Generated.SliceCheckSparseLiphamSpaces02

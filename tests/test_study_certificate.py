@@ -33,6 +33,17 @@ def check_tree(data, node, assignments):
             check_tree(data, child, {**assignments, index: value})
 
 
+def test_packed_preorder_tags_and_indices():
+    left = ["split", 3, ["accept", 0], ["reject", 2]]
+    count, depth, (bits,) = module.pack_tree(["split", 0, left, ["accept", 91]])
+    assert (count, depth) == (5, 3)
+    assert [(bits >> (20 * i)) & 0xfffff for i in range(5)] == [
+        2, 14, 0, 9, 91 << 2,
+    ]
+    with pytest.raises(ValueError, match="index"):
+        module.pack_tree(["reject", 2**18])
+
+
 def test_random_projected_certificates():
     rng = random.Random(8417)
     for _ in range(80):

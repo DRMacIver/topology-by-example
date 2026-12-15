@@ -4,13 +4,19 @@ Part of the agent guide; start at [`AGENTS.md`](../../AGENTS.md). Read this, wit
 
 ## Build and conventions
 
+For full sparse study replay, first run `uv run tools/gen_study_bundles.py --library-only`
+at the repository root. In `lean/`, run
+`lake build --wfail TopologyByExample TopologyByExample.StudyCertificates`.
+The default build includes the generic verifiers. The explicit second target also
+checks the compact data and study corollaries. See [sparse studies](sparse-studies.md).
+
 The Lean 4 project is in `lean/` (library `TopologyByExample`; see `lean/README.md`). It pins
 Mathlib to commit `d747d5237e0ed5c590edf2e8a9bf17702373c0a4` (2026-11-29) with toolchain
 `leanprover/lean4:v4.37.0-rc1`. Build from `lean/` with `lake exe cache get`, then `lake build`.
 **Never build Mathlib from source**: always use the prebuilt cache. Lean code follows Mathlib's
 style and naming conventions, and its standard linter set is enabled. `lake build` checks three generated
 files: `Crosswalk/MathlibCheck.lean` (the Mathlib crosswalk), `Generated/ContentCheck.lean`
-(every `lean`-status item of `content/`) and `Generated/SliceCheck.lean` (each formalised slice's
+(every `lean`-status item of `content/`) and `Generated/SliceCheck.lean` (each dense slice's
 data against `content/`, the Lean algorithm against Python's `decide` on every row, and the
 correctness and completeness theorems the slice's `lean` field names). It also builds the
 open-problem award link check under `OpenProblems/Solutions/LinkCheck/`, which is not committed:

@@ -378,6 +378,10 @@ def build_manifest(content, properties, config: dict, *, ambient=(), lean_dir: P
         },
         "source_sha256": source_sha256,
     }
+    if "AllWitnessRows.lean" in source_sha256 and (
+        "import TopologyByExample.Generated.Recipes.Library" in (bundle_dir / "AllWitnessRows.lean").read_text()
+    ):
+        manifest["recipe_table"] = True
     if ambient_list:
         manifest["ambient"] = ambient_list
     shared_mod = config.get("shared_theory_module")
@@ -414,11 +418,16 @@ def _atomic_write_json(path: Path, data: dict) -> None:
         raise
 
 
-def _manifest_matches_config(manifest: dict | None, config: dict, current_digest: str) -> bool:
+def _manifest_matches_config(manifest: dict | None, config: dict, current_digest: str, lean_dir=None) -> bool:
     if manifest is None or manifest.get("input_sha256") != current_digest:
         return False
     if manifest.get("module_prefix") != config["module_prefix"]:
         return False
+    if not manifest.get("recipe_table"):
+        # An existing checkout can still have its old per-row manifest on disk.
+        path = (lean_dir or LEAN_DIR).joinpath(*config["module_prefix"].split("."), "AllWitnessRows.lean")
+        if path.is_file() and hashlib.sha256(path.read_bytes()).hexdigest() != manifest["source_sha256"].get("AllWitnessRows.lean"):
+            return False
     if bool(manifest.get("small_copies", False)) != bool(config.get("small_copies", False)):
         return False
     by_index = sorted(manifest["witnesses"], key=lambda w: w["proof_index"])
@@ -437,7 +446,7 @@ def ensure_sparse_manifests(content, *, lean_dir: Path | None = None, force: boo
         return []
     current_digest = input_digest(content)
     configs = {s.id: load_witnesses_config(s.sparse.witnesses_path, s.properties) for s in managed}
-    if not force and all(_manifest_matches_config(s.sparse.manifest, configs[s.id], current_digest) for s in managed):
+    if not force and all(_manifest_matches_config(s.sparse.manifest, configs[s.id], current_digest, lean_dir) for s in managed):
         return []
 
     lock_path = content.root / "certificates" / ".manifest.lock"
@@ -453,7 +462,7 @@ def ensure_sparse_manifests(content, *, lean_dir: Path | None = None, force: boo
                     try:
                         on_disk = json.loads(s.sparse.path.read_text(encoding="utf-8"))
                         validate_manifest(on_disk, s.properties, s.ambient)
-                        if _manifest_matches_config(on_disk, cfg, current_digest):
+                        if _manifest_matches_config(on_disk, cfg, current_digest, lean_dir):
                             s.sparse.manifest = on_disk
                             continue
                     except (OSError, ValueError):
@@ -470,7 +479,7 @@ def ensure_sparse_manifests(content, *, lean_dir: Path | None = None, force: boo
     return updated
 
 
-def load_sparse(root: Path, raw: dict, properties, ambient=()) -> SparseStudy:
+def load_sparse(root: Path, raw: dict, properties, ambient=(), *, read_manifest=True) -> SparseStudy:
     """Load one generated manifest, rejecting path escapes and malformed table schemas."""
     if (not isinstance(raw, dict)
             or set(raw) - {"certificate", "conditional_recipes", "allow_unresolved"}
@@ -488,7 +497,7 @@ def load_sparse(root: Path, raw: dict, properties, ambient=()) -> SparseStudy:
     witnesses_candidate = path.parent / "witnesses.json" if path.name == "manifest.json" else None
     witnesses_path = witnesses_candidate if witnesses_candidate and witnesses_candidate.is_file() else None
     manifest = None
-    if path.is_file():
+    if path.is_file() and (read_manifest or witnesses_path is None):
         try:
             manifest = json.loads(path.read_text(encoding="utf-8"))
             validate_manifest(manifest, properties, ambient)
@@ -623,6 +632,14 @@ def regenerate_bundle(content, manifest: dict, *, generate):
         kwargs["shared_theory_module"] = manifest["shared_theory"]["module"]
     if manifest.get("ambient"):
         kwargs["ambient"] = manifest["ambient"]
+    if manifest.get("recipe_table"):
+        from recipe_data import compile_catalogue
+        atoms, _, _, tables = compile_catalogue(content)
+        study = next(s for s in content.slices.values() if s.sparse and
+                     s.sparse.manifest["module_prefix"] == manifest["module_prefix"])
+        witnesses = [{"pattern": row["pattern"], "recipe": row["verified_witnesses"][0]}
+                     for row in inventory["rows"]]
+        kwargs["recipe_table"] = study, atoms, tables[study.id], witnesses
     return generate(content, inventory["properties"], inventory, **kwargs)
 
 
@@ -1102,12 +1119,16 @@ namespace {ns}
 _CHECK_BATCH_SIZE = 128
 
 
-def _realises_check(c, manifest, entry, encoded):
+def _realises_check(c, manifest, entry, encoded, position):
     from .content import parse_expr
     prefix = manifest['module_prefix'] + '.Witnesses'
     row = manifest['declarations']['row']
     decl = prefix + '.realises' + str(entry['proof_index'])
+    if manifest.get("recipe_table"):
+        decl = f"{prefix}.realises ⟨{position}, of_decide_eq_true rfl⟩"
     if solution_id(entry['recipe']):
+        if manifest.get("recipe_table"):
+            decl = f"{prefix}.witnessRows_realised ⟨{position}, of_decide_eq_true rfl⟩"
         guard = f'@{prefix}.ambient X t ∧ ' if manifest.get('ambient') else ''
         return f'∃ X : Type, ∃ t : TopologicalSpace X, {guard}@{row} X t = {encoded}', decl
     typ = recipe_type(c, parse_expr(entry['recipe']))
@@ -1293,7 +1314,7 @@ def render_sparse_check_modules(c, s, lean_dir: Path | None = None, *,
             extra_witness_shards[check_idx].add(f"{prefix}.WitnessShard{ws_idx:02d}")
         else:
             check_idx = min(shard_count - 1, i * shard_count // max(w, 1))
-        wit_realises_by_shard[check_idx].append(_realises_check(c, m, entry, encoded))
+        wit_realises_by_shard[check_idx].append(_realises_check(c, m, entry, encoded, i))
 
     def _slice(items, idx):
         size = (len(items) + shard_count - 1) // shard_count
@@ -1398,7 +1419,7 @@ def render_check(c, s, *, conditional_shard_map: dict[int, tuple[str, str]] | No
             wit_row_items.append(
                 (f'{d["witness_rows"]} ⟨{i}, {"of_decide_eq_true rfl" if use_term_wit else "by decide"}⟩ = {encoded}', 'rfl')
             )
-            wit_realises_items.append(_realises_check(c, m, entry, encoded))
+            wit_realises_items.append(_realises_check(c, m, entry, encoded, i))
     lines += _batched_examples(wit_row_items)
     lines += _batched_examples(wit_realises_items)
     lines += [f'example (r : Fin {n} → Bool) : {d["classify"]} r =',
