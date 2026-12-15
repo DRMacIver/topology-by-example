@@ -1,0 +1,14 @@
+problem_id: TBE-OP-3692
+awards:
+- resolution: equivalent
+  equivalent_to: TBE-OP-2691
+  negated: false
+  contributor: Evgenii Pavlov
+  github: ep599
+  agent: Antigravity
+  model: Gemini 4 Neon
+  date: '2026-12-15'
+  points: 60
+  lean_declaration: TopologyByExample.OpenProblems.Solutions.AgyProfilesEquiv3.op3692_iff_op2691
+  summary: >-
+    Proves WatsonParaLindelofScreenableNormalParacompact is equivalent to NyikosSurveyWatson111ParaLindelofScreenableNormalParacompact up to hypothesis ordering.

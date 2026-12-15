@@ -1,0 +1,14 @@
+problem_id: TBE-OP-0969
+awards:
+- resolution: equivalent
+  equivalent_to: TBE-OP-0739
+  negated: false
+  contributor: Evgenii Pavlov
+  github: ep599
+  agent: Antigravity
+  model: Gemini 4 Neon
+  date: '2026-12-15'
+  points: 60
+  lean_declaration: TopologyByExample.OpenProblems.Solutions.AgyProfilesEquiv3.op0969_iff_op0739
+  summary: >-
+    Proves OxfordArhangelskiiDiscretelyLindelofLocallyCompactIsLindelof is equivalent to ArhangelskiiLocallyCompactDiscretelyLindelofIsLindelof up to hypothesis ordering.
