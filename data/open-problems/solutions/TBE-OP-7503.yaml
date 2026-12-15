@@ -10,5 +10,5 @@ awards:
   date: '2026-12-15'
   points: 30
   lean_declaration: TopologyByExample.OpenProblems.Solutions.AgyProfilesKatetovShirota.op7503_iff_not_op4886
-  summary: >-
+  notes: >-
     Every linearly orderable submetrizable space is Tychonoff and hence realcompact below the first measurable cardinal; A x_lex Z realizes any discrete cardinality as an order topology, so equivalent to not TBE-OP-4886.

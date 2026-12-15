@@ -10,5 +10,5 @@ awards:
   date: '2026-12-15'
   points: 30
   lean_declaration: TopologyByExample.OpenProblems.Solutions.AgyProfilesKatetovShirota.op7488_iff_not_op4886
-  summary: >-
+  notes: >-
     Every completely normal submetrizable space is Tychonoff and hence realcompact below the first measurable cardinal; discrete spaces realize any cardinality, so equivalent to not TBE-OP-4886.
