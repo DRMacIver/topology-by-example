@@ -85,6 +85,7 @@ public import TopologyByExample.Spaces.HeDcpo
 public import TopologyByExample.Spaces.HeOrder
 public import TopologyByExample.Spaces.HewittCondensedComb
 public import TopologyByExample.Spaces.HomeomorphismGroupSpaces
+public import TopologyByExample.Spaces.InfiniteSimplexWeakTopology
 public import TopologyByExample.Spaces.InterlockingInterval
 public import TopologyByExample.Spaces.KnasterTychonoffCorkscrewBouquet
 public import TopologyByExample.Spaces.LambdaCompactification
@@ -173,6 +174,7 @@ public import TopologyByExample.Theorems.CorkscrewMillerMainClosures
 public import TopologyByExample.Theorems.CorkscrewTreeHomeoFixed
 public import TopologyByExample.Theorems.CountableDispersionSet
 public import TopologyByExample.Theorems.CountableEndomorphisms
+public import TopologyByExample.Theorems.CoverGames
 public import TopologyByExample.Theorems.CoverMorePara
 public import TopologyByExample.Theorems.CoverMoreReal
 public import TopologyByExample.Theorems.CozeroComplements
@@ -196,6 +198,7 @@ public import TopologyByExample.Theorems.Dowker
 public import TopologyByExample.Theorems.DowkerAlephTwo.Ordinals
 public import TopologyByExample.Theorems.DowkerAlephTwo.Topology
 public import TopologyByExample.Theorems.Effros
+public import TopologyByExample.Theorems.EmbeddedArcs
 public import TopologyByExample.Theorems.EndomorphismMore
 public import TopologyByExample.Theorems.EuclideanCharts
 public import TopologyByExample.Theorems.EuclideanEmbedding
@@ -1450,6 +1453,35 @@ example : ¬(TopologyByExample.SoberSpace TopologyByExample.HeDcpo) :=
     TopologyByExample.HeDcpo.not_soberSpace
 -- Condition nonempty of he-dcpo
 example : Nonempty TopologyByExample.HeDcpo :=
+    inferInstance
+-- infinite-simplex-weak-topology-a-infinity
+noncomputable example : TopologicalSpace TopologyByExample.InfiniteSimplexWeak := inferInstance
+-- infinite-simplex-weak-topology-a-infinity: compact = false
+example : ¬(CompactSpace TopologyByExample.InfiniteSimplexWeak) :=
+    TopologyByExample.InfiniteSimplexWeak.not_compactSpace
+-- infinite-simplex-weak-topology-a-infinity: embedded-arc-connected = true
+example : TopologyByExample.EmbeddedArcs.Connected TopologyByExample.InfiniteSimplexWeak :=
+    inferInstance
+-- infinite-simplex-weak-topology-a-infinity: extremally-disconnected = false
+example : ¬(ExtremallyDisconnected TopologyByExample.InfiniteSimplexWeak) :=
+    TopologyByExample.InfiniteSimplexWeak.not_extremallyDisconnected
+-- infinite-simplex-weak-topology-a-infinity: hemicompact = true
+example : TopologyByExample.CompactTests.Hemicompact TopologyByExample.InfiniteSimplexWeak :=
+    inferInstance
+-- infinite-simplex-weak-topology-a-infinity: locally-hausdorff = false
+example : ¬(TopologyByExample.LocallyHausdorffSpace TopologyByExample.InfiniteSimplexWeak) :=
+    TopologyByExample.InfiniteSimplexWeak.not_locallyHausdorffSpace
+-- infinite-simplex-weak-topology-a-infinity: nondegenerate = true
+example : Nontrivial TopologyByExample.InfiniteSimplexWeak :=
+    inferInstance
+-- infinite-simplex-weak-topology-a-infinity: separable = true
+example : TopologicalSpace.SeparableSpace TopologyByExample.InfiniteSimplexWeak :=
+    inferInstance
+-- infinite-simplex-weak-topology-a-infinity: strategically-rothberger = true
+example : TopologyByExample.CoverGames.Wins .point .one .history TopologyByExample.InfiniteSimplexWeak :=
+    TopologyByExample.InfiniteSimplexWeak.wins_history
+-- Condition nonempty of infinite-simplex-weak-topology-a-infinity
+example : Nonempty TopologyByExample.InfiniteSimplexWeak :=
     inferInstance
 -- interlocking-interval
 noncomputable example : TopologicalSpace TopologyByExample.InterlockingInterval := inferInstance
