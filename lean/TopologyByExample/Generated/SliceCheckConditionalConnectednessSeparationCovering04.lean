@@ -3760,20 +3760,20 @@ theorem fact35 (branchAxiom1 : TopologyByExample.OrdinalCombinatorics.Diamond) :
 theorem fact36 (branchAxiom1 : TopologyByExample.OrdinalCombinatorics.Diamond) : T2Space TopologyByExample.DoubleArrow :=
   propLogic1 _ _ (fact35 branchAxiom1) (fun _ ↦ «conditional_rule.totally-separated-implies-t2» (X := (TopologyByExample.DoubleArrow)))
 @[nolint unusedArguments]
-theorem fact37 (branchAxiom1 : TopologyByExample.OrdinalCombinatorics.Diamond) : ∃ o : CompleteLinearOrder TopologyByExample.DoubleArrow, letI := o; OrderTopology TopologyByExample.DoubleArrow := TopologyByExample.DoubleArrow.exists_completeLinearOrder_orderTopology
+theorem fact37 (branchAxiom1 : TopologyByExample.OrdinalCombinatorics.Diamond) : ∃ o : CompleteLinearOrder TopologyByExample.DoubleArrow, @OrderTopology TopologyByExample.DoubleArrow inferInstance o.toLinearOrder.toPartialOrder.toPreorder := by first | exact TopologyByExample.DoubleArrow.exists_completeLinearOrder_orderTopology | exact ⟨inferInstance, inferInstance⟩
 @[nolint unusedArguments]
 theorem fact38 (branchAxiom1 : TopologyByExample.OrdinalCombinatorics.Diamond) : CompactSpace TopologyByExample.DoubleArrow := by
   first
   | infer_instance
   |
-    have h72 : (∃ o : CompleteLinearOrder TopologyByExample.DoubleArrow, letI := o; OrderTopology TopologyByExample.DoubleArrow) → (CompactSpace TopologyByExample.DoubleArrow) := by
+    have h72 : (∃ o : CompleteLinearOrder TopologyByExample.DoubleArrow, @OrderTopology TopologyByExample.DoubleArrow inferInstance o.toLinearOrder.toPartialOrder.toPreorder) → (CompactSpace TopologyByExample.DoubleArrow) := by
       clear * -
       let X : Type _ := TopologyByExample.DoubleArrow
       intro h1
       first
       | exact («conditional_rule.complete-linearly-orderable-implies-compact» (X := X) (h1 := h1) : CompactSpace TopologyByExample.DoubleArrow)
       | exact («conditional_rule.complete-linearly-orderable-implies-compact» (X := X) (h1 := ⟨inferInstance, h1.choose_spec⟩) : CompactSpace TopologyByExample.DoubleArrow)
-    have h71 : CompactSpace TopologyByExample.DoubleArrow := propLogic1 (CompactSpace TopologyByExample.DoubleArrow) (∃ o : CompleteLinearOrder TopologyByExample.DoubleArrow, letI := o; OrderTopology TopologyByExample.DoubleArrow) (fact37 branchAxiom1) h72
+    have h71 : CompactSpace TopologyByExample.DoubleArrow := propLogic1 (CompactSpace TopologyByExample.DoubleArrow) (∃ o : CompleteLinearOrder TopologyByExample.DoubleArrow, @OrderTopology TopologyByExample.DoubleArrow inferInstance o.toLinearOrder.toPartialOrder.toPreorder) (fact37 branchAxiom1) h72
     exact h71
 @[nolint unusedArguments]
 theorem fact39 (branchAxiom1 : TopologyByExample.OrdinalCombinatorics.Diamond) : WeaklyLocallyCompactSpace TopologyByExample.DoubleArrow :=
@@ -3860,14 +3860,14 @@ theorem fact66 (branchAxiom1 : TopologyByExample.OrdinalCombinatorics.Diamond) :
   | infer_instance
   | exact ⟨inferInstance, inferInstance⟩
   |
-    have h123 : (∃ o : CompleteLinearOrder TopologyByExample.DoubleArrow, letI := o; OrderTopology TopologyByExample.DoubleArrow) → (∃ o : LinearOrder TopologyByExample.DoubleArrow, @OrderTopology TopologyByExample.DoubleArrow _ o.toPreorder) := by
+    have h123 : (∃ o : CompleteLinearOrder TopologyByExample.DoubleArrow, @OrderTopology TopologyByExample.DoubleArrow inferInstance o.toLinearOrder.toPartialOrder.toPreorder) → (∃ o : LinearOrder TopologyByExample.DoubleArrow, @OrderTopology TopologyByExample.DoubleArrow _ o.toPreorder) := by
       clear * -
       let X : Type _ := TopologyByExample.DoubleArrow
       intro h1
       first
       | exact («conditional_rule.complete-linearly-orderable-implies-linearly-orderable» (X := X) (h1 := h1) : ∃ o : LinearOrder TopologyByExample.DoubleArrow, @OrderTopology TopologyByExample.DoubleArrow _ o.toPreorder)
       | exact («conditional_rule.complete-linearly-orderable-implies-linearly-orderable» (X := X) (h1 := ⟨inferInstance, h1.choose_spec⟩) : ∃ o : LinearOrder TopologyByExample.DoubleArrow, @OrderTopology TopologyByExample.DoubleArrow _ o.toPreorder)
-    have h122 : ∃ o : LinearOrder TopologyByExample.DoubleArrow, @OrderTopology TopologyByExample.DoubleArrow _ o.toPreorder := propLogic0 (∃ o : CompleteLinearOrder TopologyByExample.DoubleArrow, letI := o; OrderTopology TopologyByExample.DoubleArrow) (∃ o : LinearOrder TopologyByExample.DoubleArrow, @OrderTopology TopologyByExample.DoubleArrow _ o.toPreorder) (fact37 branchAxiom1) h123
+    have h122 : ∃ o : LinearOrder TopologyByExample.DoubleArrow, @OrderTopology TopologyByExample.DoubleArrow _ o.toPreorder := propLogic0 (∃ o : CompleteLinearOrder TopologyByExample.DoubleArrow, @OrderTopology TopologyByExample.DoubleArrow inferInstance o.toLinearOrder.toPartialOrder.toPreorder) (∃ o : LinearOrder TopologyByExample.DoubleArrow, @OrderTopology TopologyByExample.DoubleArrow _ o.toPreorder) (fact37 branchAxiom1) h123
     exact h122
 @[nolint unusedArguments]
 theorem fact67 (branchAxiom1 : TopologyByExample.OrdinalCombinatorics.Diamond) : TopologyByExample.CountablyParacompactSpace TopologyByExample.DoubleArrow := by

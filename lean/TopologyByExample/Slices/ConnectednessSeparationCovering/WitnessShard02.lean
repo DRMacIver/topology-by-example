@@ -2013,7 +2013,7 @@ private theorem fact7OZTOKNNJAB7 : T1Space (sp4CX6FUPWEVCR) :=
   propLogicO7CHVQ2DCDCU _ _ _ _ _ factPNGX2YXEMNX2 Shared00.factEW6MAVJUN3SM factODJW6YFYQPV5 Shared00.factPADHTZG5TW3M («conditional_rule.wedge-t1» (X := (TopologyByExample.LexicographicHilbertCube)) (Y := (TopologyByExample.PseudoArcConstruction.Space)))
 private theorem fact4O3ZMS3VWWUV : T1Space (spIR7LYX2SUG32) :=
   propLogic6VE3T535C3BS _ _ _ _ _ factLBXEQFHYQGNP factEJJZB2WK5FYY Shared00.factCX727ZGQF5LQ fact7OZTOKNNJAB7 («conditional_rule.wedge-t1» (X := (TopologyByExample.Balogh.Bernstein)) (Y := (sp4CX6FUPWEVCR)))
-private theorem factYT6LUBC27YBI : ∃ o : CompleteLinearOrder TopologyByExample.LexicographicHilbertCube, letI := o; OrderTopology TopologyByExample.LexicographicHilbertCube := TopologyByExample.LexicographicHilbertCube.completeLinearOrder
+private theorem factYT6LUBC27YBI : ∃ o : CompleteLinearOrder TopologyByExample.LexicographicHilbertCube, @OrderTopology TopologyByExample.LexicographicHilbertCube inferInstance o.toLinearOrder.toPartialOrder.toPreorder := by first | exact TopologyByExample.LexicographicHilbertCube.completeLinearOrder | exact ⟨inferInstance, inferInstance⟩
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
 private theorem fact2EPBS5JDQWRY : ∃ o : LinearOrder TopologyByExample.LexicographicHilbertCube, @OrderTopology TopologyByExample.LexicographicHilbertCube _ o.toPreorder := by
@@ -2021,14 +2021,14 @@ private theorem fact2EPBS5JDQWRY : ∃ o : LinearOrder TopologyByExample.Lexicog
   | infer_instance
   | exact ⟨inferInstance, inferInstance⟩
   |
-    have h1566 : (∃ o : CompleteLinearOrder TopologyByExample.LexicographicHilbertCube, letI := o; OrderTopology TopologyByExample.LexicographicHilbertCube) → (∃ o : LinearOrder TopologyByExample.LexicographicHilbertCube, @OrderTopology TopologyByExample.LexicographicHilbertCube _ o.toPreorder) := by
+    have h1566 : (∃ o : CompleteLinearOrder TopologyByExample.LexicographicHilbertCube, @OrderTopology TopologyByExample.LexicographicHilbertCube inferInstance o.toLinearOrder.toPartialOrder.toPreorder) → (∃ o : LinearOrder TopologyByExample.LexicographicHilbertCube, @OrderTopology TopologyByExample.LexicographicHilbertCube _ o.toPreorder) := by
       clear * -
       let X : Type _ := TopologyByExample.LexicographicHilbertCube
       intro h1
       first
       | exact («conditional_rule.complete-linearly-orderable-implies-linearly-orderable» (X := X) (h1 := h1) : ∃ o : LinearOrder TopologyByExample.LexicographicHilbertCube, @OrderTopology TopologyByExample.LexicographicHilbertCube _ o.toPreorder)
       | exact («conditional_rule.complete-linearly-orderable-implies-linearly-orderable» (X := X) (h1 := ⟨inferInstance, h1.choose_spec⟩) : ∃ o : LinearOrder TopologyByExample.LexicographicHilbertCube, @OrderTopology TopologyByExample.LexicographicHilbertCube _ o.toPreorder)
-    have h1565 : ∃ o : LinearOrder TopologyByExample.LexicographicHilbertCube, @OrderTopology TopologyByExample.LexicographicHilbertCube _ o.toPreorder := propLogic2ONNXVYZFURY (∃ o : CompleteLinearOrder TopologyByExample.LexicographicHilbertCube, letI := o; OrderTopology TopologyByExample.LexicographicHilbertCube) (∃ o : LinearOrder TopologyByExample.LexicographicHilbertCube, @OrderTopology TopologyByExample.LexicographicHilbertCube _ o.toPreorder) factYT6LUBC27YBI h1566
+    have h1565 : ∃ o : LinearOrder TopologyByExample.LexicographicHilbertCube, @OrderTopology TopologyByExample.LexicographicHilbertCube _ o.toPreorder := propLogic2ONNXVYZFURY (∃ o : CompleteLinearOrder TopologyByExample.LexicographicHilbertCube, @OrderTopology TopologyByExample.LexicographicHilbertCube inferInstance o.toLinearOrder.toPartialOrder.toPreorder) (∃ o : LinearOrder TopologyByExample.LexicographicHilbertCube, @OrderTopology TopologyByExample.LexicographicHilbertCube _ o.toPreorder) factYT6LUBC27YBI h1566
     exact h1565
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
@@ -2055,14 +2055,14 @@ private theorem factXYRPNDY5WFOY : CompactSpace TopologyByExample.LexicographicH
   first
   | infer_instance
   |
-    have h1576 : (∃ o : CompleteLinearOrder TopologyByExample.LexicographicHilbertCube, letI := o; OrderTopology TopologyByExample.LexicographicHilbertCube) → (CompactSpace TopologyByExample.LexicographicHilbertCube) := by
+    have h1576 : (∃ o : CompleteLinearOrder TopologyByExample.LexicographicHilbertCube, @OrderTopology TopologyByExample.LexicographicHilbertCube inferInstance o.toLinearOrder.toPartialOrder.toPreorder) → (CompactSpace TopologyByExample.LexicographicHilbertCube) := by
       clear * -
       let X : Type _ := TopologyByExample.LexicographicHilbertCube
       intro h1
       first
       | exact («conditional_rule.complete-linearly-orderable-implies-compact» (X := X) (h1 := h1) : CompactSpace TopologyByExample.LexicographicHilbertCube)
       | exact («conditional_rule.complete-linearly-orderable-implies-compact» (X := X) (h1 := ⟨inferInstance, h1.choose_spec⟩) : CompactSpace TopologyByExample.LexicographicHilbertCube)
-    have h1575 : CompactSpace TopologyByExample.LexicographicHilbertCube := propLogicOVQ5B3QYRHE2 (CompactSpace TopologyByExample.LexicographicHilbertCube) (∃ o : CompleteLinearOrder TopologyByExample.LexicographicHilbertCube, letI := o; OrderTopology TopologyByExample.LexicographicHilbertCube) factYT6LUBC27YBI h1576
+    have h1575 : CompactSpace TopologyByExample.LexicographicHilbertCube := propLogicOVQ5B3QYRHE2 (CompactSpace TopologyByExample.LexicographicHilbertCube) (∃ o : CompleteLinearOrder TopologyByExample.LexicographicHilbertCube, @OrderTopology TopologyByExample.LexicographicHilbertCube inferInstance o.toLinearOrder.toPartialOrder.toPreorder) factYT6LUBC27YBI h1576
     exact h1575
 private theorem factCOV44B4GH7GX : TopologyByExample.CompactTests.KOmega false TopologyByExample.LexicographicHilbertCube :=
   propLogic2ONNXVYZFURY _ _ factXYRPNDY5WFOY (fun _ ↦ «conditional_rule.compact-implies-k-omega-1-space» (X := (TopologyByExample.LexicographicHilbertCube)))

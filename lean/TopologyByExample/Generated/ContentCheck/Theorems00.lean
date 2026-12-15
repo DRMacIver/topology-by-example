@@ -1247,7 +1247,7 @@ example (X : Type u) [TopologicalSpace X] [CompactSpace X] (h2 : ∃ o : LinearO
     TopologyByExample.CompactHausdorff.compact_linearlyOrderable_hereditarilyParacompact_firstCountable h2
 -- compact-linearly-orderable-implies-complete-linearly-orderable: Nonempty compact linearly orderable spaces are completely linearly orderable
 example (X : Type u) [TopologicalSpace X] [CompactSpace X] (h2 : ∃ o : LinearOrder X, @OrderTopology X _ o.toPreorder) [Nonempty X] :
-    ∃ o : CompleteLinearOrder X, letI := o; OrderTopology X :=
+    ∃ o : CompleteLinearOrder X, @OrderTopology X inferInstance o.toLinearOrder.toPartialOrder.toPreorder :=
     TopologyByExample.exists_completeLinearOrder_of_compactSpace h2
 -- compact-locally-connected-image: Hausdorff images of compact locally connected spaces are locally connected
 noncomputable example := @TopologyByExample.locallyConnectedSpace_of_compact_surjective
@@ -1326,7 +1326,7 @@ example (X : Type u) [TopologicalSpace X] [CompactSpace X] [TopologyByExample.Ul
     ContractibleSpace X :=
     TopologyByExample.SpecializationContractions.compact_ultraconnected_contractible
 -- complete-linearly-orderable-countable-sets-closed-implies-has-countable-dispersion-set: A space that is completely linearly orderable and has all countable subsets closed has a countable dispersion set
-example (X : Type u) [TopologicalSpace X] (h1 : ∃ o : CompleteLinearOrder X, letI := o; OrderTopology X) [TopologyByExample.CountableSetsClosed X] :
+example (X : Type u) [TopologicalSpace X] (h1 : ∃ o : CompleteLinearOrder X, @OrderTopology X inferInstance o.toLinearOrder.toPartialOrder.toPreorder) [TopologyByExample.CountableSetsClosed X] :
     TopologyByExample.HasCountableDispersionSet X :=
     Classical.byContradiction (fun hn ↦ @TopologyByExample.ForbiddenTriples.T771 _ _ h1 inferInstance hn)
 -- completely-metrizable-implies-baire: Completely metrizable spaces are Baire spaces

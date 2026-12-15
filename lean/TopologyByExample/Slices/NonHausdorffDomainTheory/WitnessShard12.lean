@@ -4200,21 +4200,21 @@ private theorem factWHFNROJ7EO54 : ¬(TopologyByExample.CSpace (sp4TW7Y3ZEYF23))
   propLogic6X4LPGK4BAIJ _ _ _ Shared01.factP3UBZQYUR7JF («conditional_rule.sum-c-space» (X := (TopologyByExample.ConvergentRows.Point)) (Y := (TopologyByExample.DoubleArrow)))
 private theorem factQUAL7QZVXKNB : ¬(TopologyByExample.CoreCompactSpace (sp4TW7Y3ZEYF23)) :=
   propLogic6X4LPGK4BAIJ _ _ _ Shared01.factAUOHHOJN3OXE («conditional_rule.sum-core-compact» (X := (TopologyByExample.ConvergentRows.Point)) (Y := (TopologyByExample.DoubleArrow)))
-private theorem fact74RGDEXZJQW6 : ∃ o : CompleteLinearOrder TopologyByExample.DoubleArrow, letI := o; OrderTopology TopologyByExample.DoubleArrow := TopologyByExample.DoubleArrow.exists_completeLinearOrder_orderTopology
+private theorem fact74RGDEXZJQW6 : ∃ o : CompleteLinearOrder TopologyByExample.DoubleArrow, @OrderTopology TopologyByExample.DoubleArrow inferInstance o.toLinearOrder.toPartialOrder.toPreorder := by first | exact TopologyByExample.DoubleArrow.exists_completeLinearOrder_orderTopology | exact ⟨inferInstance, inferInstance⟩
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
 private theorem factWYYTXTCRNNG4 : CompactSpace TopologyByExample.DoubleArrow := by
   first
   | infer_instance
   |
-    have h3789 : (∃ o : CompleteLinearOrder TopologyByExample.DoubleArrow, letI := o; OrderTopology TopologyByExample.DoubleArrow) → (CompactSpace TopologyByExample.DoubleArrow) := by
+    have h3789 : (∃ o : CompleteLinearOrder TopologyByExample.DoubleArrow, @OrderTopology TopologyByExample.DoubleArrow inferInstance o.toLinearOrder.toPartialOrder.toPreorder) → (CompactSpace TopologyByExample.DoubleArrow) := by
       clear * -
       let X : Type _ := TopologyByExample.DoubleArrow
       intro h1
       first
       | exact («conditional_rule.complete-linearly-orderable-implies-compact» (X := X) (h1 := h1) : CompactSpace TopologyByExample.DoubleArrow)
       | exact («conditional_rule.complete-linearly-orderable-implies-compact» (X := X) (h1 := ⟨inferInstance, h1.choose_spec⟩) : CompactSpace TopologyByExample.DoubleArrow)
-    have h3788 : CompactSpace TopologyByExample.DoubleArrow := propLogicOVQ5B3QYRHE2 (CompactSpace TopologyByExample.DoubleArrow) (∃ o : CompleteLinearOrder TopologyByExample.DoubleArrow, letI := o; OrderTopology TopologyByExample.DoubleArrow) fact74RGDEXZJQW6 h3789
+    have h3788 : CompactSpace TopologyByExample.DoubleArrow := propLogicOVQ5B3QYRHE2 (CompactSpace TopologyByExample.DoubleArrow) (∃ o : CompleteLinearOrder TopologyByExample.DoubleArrow, @OrderTopology TopologyByExample.DoubleArrow inferInstance o.toLinearOrder.toPartialOrder.toPreorder) fact74RGDEXZJQW6 h3789
     exact h3788
 private theorem fact36D5HINRO3UJ : CompactSpace (sp4TW7Y3ZEYF23) :=
   propLogicEZ2KJRZJYXM4 _ _ _ Shared01.fact275GRYDWJFEL factWYYTXTCRNNG4 («conditional_rule.sum-compact» (X := (TopologyByExample.ConvergentRows.Point)) (Y := (TopologyByExample.DoubleArrow)))
@@ -4229,14 +4229,14 @@ private theorem factU3PRJYDN7N5L : ∃ o : LinearOrder TopologyByExample.DoubleA
   | infer_instance
   | exact ⟨inferInstance, inferInstance⟩
   |
-    have h3799 : (∃ o : CompleteLinearOrder TopologyByExample.DoubleArrow, letI := o; OrderTopology TopologyByExample.DoubleArrow) → (∃ o : LinearOrder TopologyByExample.DoubleArrow, @OrderTopology TopologyByExample.DoubleArrow _ o.toPreorder) := by
+    have h3799 : (∃ o : CompleteLinearOrder TopologyByExample.DoubleArrow, @OrderTopology TopologyByExample.DoubleArrow inferInstance o.toLinearOrder.toPartialOrder.toPreorder) → (∃ o : LinearOrder TopologyByExample.DoubleArrow, @OrderTopology TopologyByExample.DoubleArrow _ o.toPreorder) := by
       clear * -
       let X : Type _ := TopologyByExample.DoubleArrow
       intro h1
       first
       | exact («conditional_rule.complete-linearly-orderable-implies-linearly-orderable» (X := X) (h1 := h1) : ∃ o : LinearOrder TopologyByExample.DoubleArrow, @OrderTopology TopologyByExample.DoubleArrow _ o.toPreorder)
       | exact («conditional_rule.complete-linearly-orderable-implies-linearly-orderable» (X := X) (h1 := ⟨inferInstance, h1.choose_spec⟩) : ∃ o : LinearOrder TopologyByExample.DoubleArrow, @OrderTopology TopologyByExample.DoubleArrow _ o.toPreorder)
-    have h3798 : ∃ o : LinearOrder TopologyByExample.DoubleArrow, @OrderTopology TopologyByExample.DoubleArrow _ o.toPreorder := propLogic2ONNXVYZFURY (∃ o : CompleteLinearOrder TopologyByExample.DoubleArrow, letI := o; OrderTopology TopologyByExample.DoubleArrow) (∃ o : LinearOrder TopologyByExample.DoubleArrow, @OrderTopology TopologyByExample.DoubleArrow _ o.toPreorder) fact74RGDEXZJQW6 h3799
+    have h3798 : ∃ o : LinearOrder TopologyByExample.DoubleArrow, @OrderTopology TopologyByExample.DoubleArrow _ o.toPreorder := propLogic2ONNXVYZFURY (∃ o : CompleteLinearOrder TopologyByExample.DoubleArrow, @OrderTopology TopologyByExample.DoubleArrow inferInstance o.toLinearOrder.toPartialOrder.toPreorder) (∃ o : LinearOrder TopologyByExample.DoubleArrow, @OrderTopology TopologyByExample.DoubleArrow _ o.toPreorder) fact74RGDEXZJQW6 h3799
     exact h3798
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.

@@ -1255,15 +1255,15 @@ example (X : Type u) [TopologicalSpace X] [CompactSpace X] [TopologyByExample.Ul
     SeqCompactSpace X :=
     TopologyByExample.seqCompactSpace_of_compactSpace_of_ultraconnectedSpace
 -- complete-linearly-orderable-countable-sets-closed-implies-compact-open-basis: A space that is completely linearly orderable and has all countable subsets closed has a basis of compact open sets
-example (X : Type u) [TopologicalSpace X] (h1 : ∃ o : CompleteLinearOrder X, letI := o; OrderTopology X) [TopologyByExample.CountableSetsClosed X] :
+example (X : Type u) [TopologicalSpace X] (h1 : ∃ o : CompleteLinearOrder X, @OrderTopology X inferInstance o.toLinearOrder.toPartialOrder.toPreorder) [TopologyByExample.CountableSetsClosed X] :
     PrespectralSpace X :=
     Classical.byContradiction (fun hn ↦ @TopologyByExample.ForbiddenTriples.T873 _ _ hn h1 inferInstance)
 -- complete-linearly-orderable-implies-h-space: Completely linearly orderable spaces admit H-space structures
-example (X : Type u) [TopologicalSpace X] (h1 : ∃ o : CompleteLinearOrder X, letI := o; OrderTopology X) :
+example (X : Type u) [TopologicalSpace X] (h1 : ∃ o : CompleteLinearOrder X, @OrderTopology X inferInstance o.toLinearOrder.toPartialOrder.toPreorder) :
     TopologyByExample.AdmitsHSpaceStructure X :=
     TopologyByExample.completeLinearlyOrderable_admitsHSpace h1
 -- complete-linearly-orderable-implies-linearly-orderable: Completely linearly orderable spaces are linearly orderable
-example (X : Type u) [TopologicalSpace X] (h1 : ∃ o : CompleteLinearOrder X, letI := o; OrderTopology X) :
+example (X : Type u) [TopologicalSpace X] (h1 : ∃ o : CompleteLinearOrder X, @OrderTopology X inferInstance o.toLinearOrder.toPartialOrder.toPreorder) :
     ∃ o : LinearOrder X, @OrderTopology X _ o.toPreorder :=
     TopologyByExample.exists_linearOrder_of_exists_completeLinearOrder h1
 -- completely-metrizable-density-at-most-c-implies-weight-at-most-c: A space that is completely metrizable and has density at most continuum has weight at most $\mathfrak{c}$

@@ -1296,15 +1296,15 @@ assert_standard_axioms TopologyByExample.ScaleSets.exists_complement_escape
 noncomputable example := @TopologyByExample.ScottCompleteLattice.compact_coherent_wellFiltered
 assert_standard_axioms TopologyByExample.ScottCompleteLattice.compact_coherent_wellFiltered
 -- complete-linearly-orderable-countable-sets-closed-implies-has-isolated-point: A space that is completely linearly orderable and has all countable subsets closed has an isolated point
-example (X : Type u) [TopologicalSpace X] (h1 : ∃ o : CompleteLinearOrder X, letI := o; OrderTopology X) [TopologyByExample.CountableSetsClosed X] :
+example (X : Type u) [TopologicalSpace X] (h1 : ∃ o : CompleteLinearOrder X, @OrderTopology X inferInstance o.toLinearOrder.toPartialOrder.toPreorder) [TopologyByExample.CountableSetsClosed X] :
     TopologyByExample.HasIsolatedPoint X :=
     Classical.byContradiction (fun hn ↦ @TopologyByExample.ForbiddenTriples.T224 _ _ h1 inferInstance hn)
 -- complete-linearly-orderable-sigma-locally-finite-network-implies-has-countable-dispersion-set: A space that is completely linearly orderable and has a σ-locally finite network has a countable dispersion set
-example (X : Type u) [TopologicalSpace X] (h1 : ∃ o : CompleteLinearOrder X, letI := o; OrderTopology X) [TopologyByExample.SigmaLocallyFiniteNetwork X] :
+example (X : Type u) [TopologicalSpace X] (h1 : ∃ o : CompleteLinearOrder X, @OrderTopology X inferInstance o.toLinearOrder.toPartialOrder.toPreorder) [TopologyByExample.SigmaLocallyFiniteNetwork X] :
     TopologyByExample.HasCountableDispersionSet X :=
     Classical.byContradiction (fun hn ↦ @TopologyByExample.ForbiddenTriples.T124 _ _ h1 hn inferInstance)
 -- complete-linearly-orderable-ultraparacompact-implies-compact-open-basis: A space that is completely linearly orderable and ultraparacompact has a basis of compact open sets
-example (X : Type u) [TopologicalSpace X] (h1 : ∃ o : CompleteLinearOrder X, letI := o; OrderTopology X) [TopologyByExample.UltraparacompactSpace X] :
+example (X : Type u) [TopologicalSpace X] (h1 : ∃ o : CompleteLinearOrder X, @OrderTopology X inferInstance o.toLinearOrder.toPartialOrder.toPreorder) [TopologyByExample.UltraparacompactSpace X] :
     PrespectralSpace X :=
     Classical.byContradiction (fun hn ↦ @TopologyByExample.ForbiddenTriples.T634 _ _ hn h1 inferInstance)
 -- completely-metrizable-density-at-most-c-implies-not-cardinality-2-to-c: A space that is completely metrizable and has density at most continuum does not have cardinality equal to $2^{\mathfrak c}$
@@ -1346,7 +1346,7 @@ example (X : Type u) [TopologicalSpace X] [CompletelyRegularSpace X] [T2Space X]
     CompletelyRegularSpace X ∧ T2Space X :=
     TopologyByExample.PropertyCombinations.Tychonoff.intro
 -- connected-complete-linearly-orderable-implies-fixed-point-property: Connected completely linearly orderable spaces have the fixed-point property
-example (X : Type u) [TopologicalSpace X] [PreconnectedSpace X] (h2 : ∃ o : CompleteLinearOrder X, letI := o; OrderTopology X) :
+example (X : Type u) [TopologicalSpace X] [PreconnectedSpace X] (h2 : ∃ o : CompleteLinearOrder X, @OrderTopology X inferInstance o.toLinearOrder.toPartialOrder.toPreorder) :
     TopologyByExample.FixedPointProperty X :=
     TopologyByExample.fixedPointProperty_of_connected_completeLinearlyOrderable h2
 -- connected-countable-implies-strongly-connected: Countable connected spaces are strongly connected

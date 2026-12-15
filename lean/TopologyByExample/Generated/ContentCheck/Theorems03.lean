@@ -1170,11 +1170,11 @@ example (X : Type u) [TopologicalSpace X] [CompactSpace X] [ZeroDimensionalSpace
     DiscreteTopology X :=
     TopologyByExample.PolishSpaces.compact_zeroDimensional_secondCountable_t1_noIsolatedPoint_rigid_discrete h5
 -- complete-linearly-orderable-countable-sets-closed-implies-lc-one: A space that is completely linearly orderable and has all countable subsets closed is $LC^1$
-example (X : Type u) [TopologicalSpace X] (h1 : ∃ o : CompleteLinearOrder X, letI := o; OrderTopology X) [TopologyByExample.CountableSetsClosed X] :
+example (X : Type u) [TopologicalSpace X] (h1 : ∃ o : CompleteLinearOrder X, @OrderTopology X inferInstance o.toLinearOrder.toPartialOrder.toPreorder) [TopologyByExample.CountableSetsClosed X] :
     TopologyByExample.LocalHomotopy.LCOne (X) :=
     Classical.byContradiction (fun hn ↦ @TopologyByExample.ForbiddenTriples.T485 _ _ h1 inferInstance hn)
 -- complete-linearly-orderable-implies-compact: Completely linearly orderable spaces are compact
-example (X : Type u) [TopologicalSpace X] (h1 : ∃ o : CompleteLinearOrder X, letI := o; OrderTopology X) :
+example (X : Type u) [TopologicalSpace X] (h1 : ∃ o : CompleteLinearOrder X, @OrderTopology X inferInstance o.toLinearOrder.toPartialOrder.toPreorder) :
     CompactSpace X :=
     TopologyByExample.compactSpace_of_exists_completeLinearOrder h1
 -- completely-metrizable-countable-implies-scattered: Countable completely metrizable spaces are scattered

@@ -341,7 +341,8 @@ theorem continuous_surjective_proj_and_fibres :
 
 /-- The double arrow is the order topology of a complete linear order. -/
 theorem exists_completeLinearOrder_orderTopology :
-    ∃ o : CompleteLinearOrder DoubleArrow, letI := o; OrderTopology DoubleArrow :=
+    ∃ o : CompleteLinearOrder DoubleArrow,
+      @OrderTopology DoubleArrow _ o.toLinearOrder.toPartialOrder.toPreorder :=
   ⟨inferInstance, instOrderTopology⟩
 
 /-- The double arrow is first countable. -/

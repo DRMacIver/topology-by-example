@@ -452,7 +452,7 @@ example (X : Type u) [TopologicalSpace X] : Prop :=
     CompactSpace X
 -- complete-linearly-orderable
 example (X : Type u) [TopologicalSpace X] : Prop :=
-    ∃ o : CompleteLinearOrder X, letI := o; OrderTopology X
+    ∃ o : CompleteLinearOrder X, @OrderTopology X inferInstance o.toLinearOrder.toPartialOrder.toPreorder
 -- completely-metrizable
 example (X : Type u) [TopologicalSpace X] : Prop :=
     TopologicalSpace.IsCompletelyMetrizableSpace X
@@ -1414,7 +1414,7 @@ example {X : Type u} {Y : Type v} [TopologicalSpace X] [TopologicalSpace Y] (e :
     TopologyByExample.Homeomorph.compactSpace_iff e
 -- complete-linearly-orderable
 example {X : Type u} {Y : Type v} [TopologicalSpace X] [TopologicalSpace Y] (e : X ≃ₜ Y) :
-    (∃ o : CompleteLinearOrder X, letI := o; OrderTopology X) ↔ (∃ o : CompleteLinearOrder Y, letI := o; OrderTopology Y) :=
+    (∃ o : CompleteLinearOrder X, @OrderTopology X inferInstance o.toLinearOrder.toPartialOrder.toPreorder) ↔ (∃ o : CompleteLinearOrder Y, @OrderTopology Y inferInstance o.toLinearOrder.toPartialOrder.toPreorder) :=
     TopologyByExample.Homeomorph.completeLinearlyOrderable_iff e
 -- completely-metrizable
 example {X : Type u} {Y : Type v} [TopologicalSpace X] [TopologicalSpace Y] (e : X ≃ₜ Y) :

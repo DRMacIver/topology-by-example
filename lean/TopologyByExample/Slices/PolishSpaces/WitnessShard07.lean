@@ -1044,22 +1044,22 @@ private theorem condition3OY22Q5P46GD : Nonempty TopologyByExample.ClosureComple
   exact h665
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
-private theorem factFJ7B2ZGLNPEM : ∃ o : CompleteLinearOrder TopologyByExample.ClosureComplementSubsets.ClosureSpace, letI := o; OrderTopology TopologyByExample.ClosureComplementSubsets.ClosureSpace := by
+private theorem factFJ7B2ZGLNPEM : ∃ o : CompleteLinearOrder TopologyByExample.ClosureComplementSubsets.ClosureSpace, @OrderTopology TopologyByExample.ClosureComplementSubsets.ClosureSpace inferInstance o.toLinearOrder.toPartialOrder.toPreorder := by
   first
   | infer_instance
   | exact ⟨inferInstance, inferInstance⟩
   |
     have h666 : Nonempty TopologyByExample.ClosureComplementSubsets.ClosureSpace := condition3OY22Q5P46GD
-    have h667 : (CompactSpace TopologyByExample.ClosureComplementSubsets.ClosureSpace) → (∃ o : LinearOrder TopologyByExample.ClosureComplementSubsets.ClosureSpace, @OrderTopology TopologyByExample.ClosureComplementSubsets.ClosureSpace _ o.toPreorder) → (∃ o : CompleteLinearOrder TopologyByExample.ClosureComplementSubsets.ClosureSpace, letI := o; OrderTopology TopologyByExample.ClosureComplementSubsets.ClosureSpace) := by
+    have h667 : (CompactSpace TopologyByExample.ClosureComplementSubsets.ClosureSpace) → (∃ o : LinearOrder TopologyByExample.ClosureComplementSubsets.ClosureSpace, @OrderTopology TopologyByExample.ClosureComplementSubsets.ClosureSpace _ o.toPreorder) → (∃ o : CompleteLinearOrder TopologyByExample.ClosureComplementSubsets.ClosureSpace, @OrderTopology TopologyByExample.ClosureComplementSubsets.ClosureSpace inferInstance o.toLinearOrder.toPartialOrder.toPreorder) := by
       clear * - h666
       let X : Type _ := TopologyByExample.ClosureComplementSubsets.ClosureSpace
       let : Nonempty TopologyByExample.ClosureComplementSubsets.ClosureSpace := h666
       intro h1 h2
       let : CompactSpace TopologyByExample.ClosureComplementSubsets.ClosureSpace := h1
       first
-      | exact («conditional_rule.compact-linearly-orderable-implies-complete-linearly-orderable» (X := X) (h2 := h2) : ∃ o : CompleteLinearOrder TopologyByExample.ClosureComplementSubsets.ClosureSpace, letI := o; OrderTopology TopologyByExample.ClosureComplementSubsets.ClosureSpace)
-      | exact («conditional_rule.compact-linearly-orderable-implies-complete-linearly-orderable» (X := X) (h2 := ⟨inferInstance, h2.choose_spec⟩) : ∃ o : CompleteLinearOrder TopologyByExample.ClosureComplementSubsets.ClosureSpace, letI := o; OrderTopology TopologyByExample.ClosureComplementSubsets.ClosureSpace)
-    have h664 : ∃ o : CompleteLinearOrder TopologyByExample.ClosureComplementSubsets.ClosureSpace, letI := o; OrderTopology TopologyByExample.ClosureComplementSubsets.ClosureSpace := propLogicB6XQEAJICZUX (CompactSpace TopologyByExample.ClosureComplementSubsets.ClosureSpace) (∃ o : CompleteLinearOrder TopologyByExample.ClosureComplementSubsets.ClosureSpace, letI := o; OrderTopology TopologyByExample.ClosureComplementSubsets.ClosureSpace) (∃ o : LinearOrder TopologyByExample.ClosureComplementSubsets.ClosureSpace, @OrderTopology TopologyByExample.ClosureComplementSubsets.ClosureSpace _ o.toPreorder) factPPBLCS2R4J6N fact7VBWFBOO7QR7 h667
+      | exact («conditional_rule.compact-linearly-orderable-implies-complete-linearly-orderable» (X := X) (h2 := h2) : ∃ o : CompleteLinearOrder TopologyByExample.ClosureComplementSubsets.ClosureSpace, @OrderTopology TopologyByExample.ClosureComplementSubsets.ClosureSpace inferInstance o.toLinearOrder.toPartialOrder.toPreorder)
+      | exact («conditional_rule.compact-linearly-orderable-implies-complete-linearly-orderable» (X := X) (h2 := ⟨inferInstance, h2.choose_spec⟩) : ∃ o : CompleteLinearOrder TopologyByExample.ClosureComplementSubsets.ClosureSpace, @OrderTopology TopologyByExample.ClosureComplementSubsets.ClosureSpace inferInstance o.toLinearOrder.toPartialOrder.toPreorder)
+    have h664 : ∃ o : CompleteLinearOrder TopologyByExample.ClosureComplementSubsets.ClosureSpace, @OrderTopology TopologyByExample.ClosureComplementSubsets.ClosureSpace inferInstance o.toLinearOrder.toPartialOrder.toPreorder := propLogicB6XQEAJICZUX (CompactSpace TopologyByExample.ClosureComplementSubsets.ClosureSpace) (∃ o : CompleteLinearOrder TopologyByExample.ClosureComplementSubsets.ClosureSpace, @OrderTopology TopologyByExample.ClosureComplementSubsets.ClosureSpace inferInstance o.toLinearOrder.toPartialOrder.toPreorder) (∃ o : LinearOrder TopologyByExample.ClosureComplementSubsets.ClosureSpace, @OrderTopology TopologyByExample.ClosureComplementSubsets.ClosureSpace _ o.toPreorder) factPPBLCS2R4J6N fact7VBWFBOO7QR7 h667
     exact h664
 private theorem factXRVHJOVIAOEL : TopologyByExample.Develop.Developable TopologyByExample.ClosureComplementSubsets.ClosureSpace :=
   propLogicOVQ5B3QYRHE2 _ _ factVMLM6VTLQMCU (fun _ ↦ «conditional_rule.metrizable-implies-developable» (X := (TopologyByExample.ClosureComplementSubsets.ClosureSpace)))
@@ -1071,7 +1071,7 @@ private theorem factNXPRMLPXQH5X : TopologyByExample.HasCountableDispersionSet T
   first
   | infer_instance
   |
-    have h672 : (∃ o : CompleteLinearOrder TopologyByExample.ClosureComplementSubsets.ClosureSpace, letI := o; OrderTopology TopologyByExample.ClosureComplementSubsets.ClosureSpace) → (TopologyByExample.SigmaLocallyFiniteNetwork TopologyByExample.ClosureComplementSubsets.ClosureSpace) → (TopologyByExample.HasCountableDispersionSet TopologyByExample.ClosureComplementSubsets.ClosureSpace) := by
+    have h672 : (∃ o : CompleteLinearOrder TopologyByExample.ClosureComplementSubsets.ClosureSpace, @OrderTopology TopologyByExample.ClosureComplementSubsets.ClosureSpace inferInstance o.toLinearOrder.toPartialOrder.toPreorder) → (TopologyByExample.SigmaLocallyFiniteNetwork TopologyByExample.ClosureComplementSubsets.ClosureSpace) → (TopologyByExample.HasCountableDispersionSet TopologyByExample.ClosureComplementSubsets.ClosureSpace) := by
       clear * -
       let X : Type _ := TopologyByExample.ClosureComplementSubsets.ClosureSpace
       intro h1 h2
@@ -1079,7 +1079,7 @@ private theorem factNXPRMLPXQH5X : TopologyByExample.HasCountableDispersionSet T
       first
       | exact («conditional_rule.complete-linearly-orderable-sigma-locally-finite-network-implies-has-countable-dispersion-set» (X := X) (h1 := h1) : TopologyByExample.HasCountableDispersionSet TopologyByExample.ClosureComplementSubsets.ClosureSpace)
       | exact («conditional_rule.complete-linearly-orderable-sigma-locally-finite-network-implies-has-countable-dispersion-set» (X := X) (h1 := ⟨inferInstance, h1.choose_spec⟩) : TopologyByExample.HasCountableDispersionSet TopologyByExample.ClosureComplementSubsets.ClosureSpace)
-    have h663 : TopologyByExample.HasCountableDispersionSet TopologyByExample.ClosureComplementSubsets.ClosureSpace := propLogicB6XQEAJICZUX (∃ o : CompleteLinearOrder TopologyByExample.ClosureComplementSubsets.ClosureSpace, letI := o; OrderTopology TopologyByExample.ClosureComplementSubsets.ClosureSpace) (TopologyByExample.HasCountableDispersionSet TopologyByExample.ClosureComplementSubsets.ClosureSpace) (TopologyByExample.SigmaLocallyFiniteNetwork TopologyByExample.ClosureComplementSubsets.ClosureSpace) factFJ7B2ZGLNPEM factDQCPSTWAPNMC h672
+    have h663 : TopologyByExample.HasCountableDispersionSet TopologyByExample.ClosureComplementSubsets.ClosureSpace := propLogicB6XQEAJICZUX (∃ o : CompleteLinearOrder TopologyByExample.ClosureComplementSubsets.ClosureSpace, @OrderTopology TopologyByExample.ClosureComplementSubsets.ClosureSpace inferInstance o.toLinearOrder.toPartialOrder.toPreorder) (TopologyByExample.HasCountableDispersionSet TopologyByExample.ClosureComplementSubsets.ClosureSpace) (TopologyByExample.SigmaLocallyFiniteNetwork TopologyByExample.ClosureComplementSubsets.ClosureSpace) factFJ7B2ZGLNPEM factDQCPSTWAPNMC h672
     exact h663
 private theorem fact2NU5H7GRB2CO : ¬(ContractibleSpace TopologyByExample.ClosureComplementSubsets.ClosureSpace) :=
   propLogicHSOW4744KAQM _ _ factKRYMPCKTYWHP (fun _ ↦ «conditional_rule.contractible-implies-path-connected» (X := (TopologyByExample.ClosureComplementSubsets.ClosureSpace)))

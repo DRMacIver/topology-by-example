@@ -4861,11 +4861,11 @@ public theorem T000444 (X : Type u) [TopologicalSpace X] :
 
 -- compact-linearly-orderable-implies-complete-linearly-orderable
 private theorem rule466 (X : Type u) [TopologicalSpace X] [CompactSpace X] (h2 : ∃ o : LinearOrder X, @OrderTopology X _ o.toPreorder) [Nonempty X] :
-    ∃ o : CompleteLinearOrder X, letI := o; OrderTopology X :=
+    ∃ o : CompleteLinearOrder X, @OrderTopology X inferInstance o.toLinearOrder.toPartialOrder.toPreorder :=
     TopologyByExample.exists_completeLinearOrder_of_compactSpace h2
 
 -- connected-complete-linearly-orderable-implies-fixed-point-property
-private theorem rule467 (X : Type u) [TopologicalSpace X] [PreconnectedSpace X] (h2 : ∃ o : CompleteLinearOrder X, letI := o; OrderTopology X) :
+private theorem rule467 (X : Type u) [TopologicalSpace X] [PreconnectedSpace X] (h2 : ∃ o : CompleteLinearOrder X, @OrderTopology X inferInstance o.toLinearOrder.toPartialOrder.toPreorder) :
     TopologyByExample.FixedPointProperty X :=
     TopologyByExample.fixedPointProperty_of_connected_completeLinearlyOrderable h2
 
@@ -4875,7 +4875,7 @@ public theorem T000445 (X : Type u) [TopologicalSpace X] :
   intro h0 h1 h2 h3
   apply Classical.byContradiction
   intro h4
-  have h5 : ∃ o : CompleteLinearOrder X, letI := o; OrderTopology X := Classical.byContradiction fun h ↦ h (@rule466 X _ h0 h2 (not_isEmpty_iff.mp h3))
+  have h5 : ∃ o : CompleteLinearOrder X, @OrderTopology X inferInstance o.toLinearOrder.toPartialOrder.toPreorder := Classical.byContradiction fun h ↦ h (@rule466 X _ h0 h2 (not_isEmpty_iff.mp h3))
   exact h4 (@rule467 X _ h1 h5)
 
 -- finite-t0-homogeneous-implies-discrete
