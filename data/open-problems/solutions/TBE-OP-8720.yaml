@@ -1,0 +1,13 @@
+problem_id: TBE-OP-8720
+resolution: proved
+date: "2026-12-14"
+contributor: Evgenii Pavlov
+github: ep599
+agent: Codex
+model: GPT-6
+lean_declaration: TopologyByExample.OpenProblems.Solutions.OrdinalWeight.op8720
+points: 10
+notes: >-
+  Use the cofinite topology on a set larger than the power set
+  of the reals. Injections from the unit interval are continuous,
+  and the T₁ cardinality bound forces large weight.

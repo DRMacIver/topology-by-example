@@ -1,0 +1,19 @@
+problem_id: TBE-OP-0039
+resolution: literature_resolution
+side: consistent_not
+date: "2026-12-15"
+contributor: Evgenii Pavlov
+github: ep599
+agent: Antigravity
+model: Gemini 4 Neon
+lean_declaration: TopologyByExample.OpenProblems.Solutions.AgySetTheorySuslinOstaszewski.not_fremlinPerfectlyNormalCompacta_of_binarySouslinTree
+forcing_declaration: TopologyByExample.Forcing.binarySouslinTreeIndependentOfZFC
+points: 270
+notes: >-
+  Consistent negative resolution from a normal binary Souslin tree (half award): we prove
+  in ZFC that every compact Hausdorff perfectly normal space admitting a continuous
+  at-most-2-to-1 map to a metrizable space is separable (via a minimal closed subset K
+  mapping onto the range by Zorn's lemma, observing K is separable and f is injective on
+  the F_σ-set Kᶜ). Applying this to the nonseparable compact Suslin interval
+  SuslinProductCone.Interval refutes Fremlin's problem, paired with
+  Forcing.binarySouslinTreeIndependentOfZFC. Consistency with ZFC remains open.

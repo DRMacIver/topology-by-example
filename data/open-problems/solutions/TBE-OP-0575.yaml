@@ -1,0 +1,18 @@
+problem_id: TBE-OP-0575
+resolution: literature_resolution
+side: consistent
+date: "2026-12-15"
+contributor: Evgenii Pavlov
+github: ep599
+agent: Antigravity
+model: Gemini 4 Neon
+lean_declaration: TopologyByExample.OpenProblems.Solutions.AgySetTheoryWave4Selection.addMengerEqualsMaxBAndGroupwiseDensity_of_ch
+forcing_declaration: TopologyByExample.Forcing.chIndependentOfZFC
+points: 90
+notes: >-
+  Consistent positive resolution under CH (half award). We prove in ZFC that
+  ℵ₁ ≤ add(S_fin(𝒪, 𝒪)) ≤ 𝔠 (countable unions of Menger sets of reals are Menger, while a
+  Baire-space copy embedded via ternary gap series fails Menger) and ℵ₁ ≤ 𝔤 ≤ 𝔠 (countable
+  intersections of groupwise dense families are nonempty, and 𝒢_A = {C | C.Infinite ∧
+  (A \ C).Infinite} gives 𝔤 ≤ 𝔠). Under CH, add(S_fin(𝒪, 𝒪)) = ℵ₁ = max 𝔟 𝔤. Paired with
+  Forcing.chIndependentOfZFC.

@@ -10089,8 +10089,9 @@ private theorem factSFVLFVLWVC5A : ¬(NormalSpace TopologyByExample.CompactDispe
   propLogicBGUP6M4WPUTN _ _ _ _ factCTVMDTTFC6XJ factYHRJBUKDY7UF fact3GV7S6Z5KTQW (fun _ _ _ ↦ «conditional_rule.compact-normal-biconnected-implies-strongly-connected» (X := (TopologyByExample.CompactDispersionCantor)))
 private theorem factXHVOJHBFRZ7L : ¬(NormalSpace (spNI3TBK7OW5XS)) :=
   propLogicEVT3ASG3S7OF _ _ _ _ _ factP7Y35AJNGAAF Shared00.fact7SFEQLWHQO7A factSFVLFVLWVC5A («conditional_rule.wedge-normal» (X := (TopologyByExample.CompactDispersionCantor)) (Y := (TopologyByExample.LongRay × TopologyByExample.ContinuumCube)))
+private theorem factVWBKMIRHPZLV : ¬(TopologyByExample.CoherentSpace TopologyByExample.CompactDispersionCantor) := TopologyByExample.MainClosures.compactDispersionCantor_not_coherentSpace
 private theorem factJ5XC4NGEOFOO : ¬(CompletelyNormalSpace TopologyByExample.CompactDispersionCantor) :=
-  propLogicHSOW4744KAQM _ _ factSFVLFVLWVC5A (fun _ ↦ «conditional_rule.completely-normal-implies-normal» (X := (TopologyByExample.CompactDispersionCantor)))
+  propLogicBTI3WTX5LYSO _ _ factVWBKMIRHPZLV (fun _ ↦ «conditional_rule.completely-normal-implies-coherent» (X := (TopologyByExample.CompactDispersionCantor)))
 private theorem factIZZAY2SQ57WT : ¬(CompletelyNormalSpace (spNI3TBK7OW5XS)) :=
   propLogicWUR73UHCHVX7 _ _ _ _ _ factP7Y35AJNGAAF Shared00.fact7SFEQLWHQO7A factJ5XC4NGEOFOO («conditional_rule.wedge-completely-normal» (X := (TopologyByExample.CompactDispersionCantor)) (Y := (TopologyByExample.LongRay × TopologyByExample.ContinuumCube)))
 private theorem factHOL37BGHM2UO : ¬(PerfectlyNormalSpace TopologyByExample.CompactDispersionCantor) :=
