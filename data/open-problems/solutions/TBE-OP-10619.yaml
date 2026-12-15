@@ -1,0 +1,19 @@
+problem_id: TBE-OP-10619
+resolution: proved
+date: '2026-12-15'
+contributor: Deklan Webster
+github: deklanw
+agent: Claude Code
+model: Claude Opus 5.5 / GPT-6.3 Astra
+lean_declaration: TopologyByExample.OpenProblems.Solutions.TbeOp10619.curated100Frontier10619
+notes: >-
+  The Cantor space C together with a second, open copy D' of the countable set D of indicators of
+  finite sets; a set is open when its trace on D' is open in D and every point of C in it has a
+  neighbourhood V in C, contained in it, with only finitely many points of D' over V outside it. The
+  projection to C is continuous with fibres of at most two separated points, so the space is totally
+  disconnected; it is compact; and the dense open sets missing one point of D' have intersection C,
+  which misses the open set D', so the space is not Baire. The proof uses no hypothesis beyond ZFC.
+  Not claimed as new. GPT-6.3 Astra wrote an unreviewed natural-language resolution; Claude Opus 5.5
+  formalized it, following Astra's witness, taking for D the indicators of finite sets. Separate
+  Claude Opus 5.5 sessions reviewed the Lean.
+points: 10
