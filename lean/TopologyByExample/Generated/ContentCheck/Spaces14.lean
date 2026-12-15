@@ -9,6 +9,14 @@ public import TopologyByExample.Prelude
 public import TopologyByExample.Axioms.Diamond
 public import TopologyByExample.Axioms.SetTheoryFoundation
 public import TopologyByExample.Axioms.TowerNumber
+public import TopologyByExample.Cardinals.Bases
+public import TopologyByExample.Cardinals.Basic
+public import TopologyByExample.Cardinals.Bridges
+public import TopologyByExample.Cardinals.CountableSpread
+public import TopologyByExample.Cardinals.StandardLong
+public import TopologyByExample.Cardinals.StandardMixedProducts
+public import TopologyByExample.Cardinals.StandardSimpleProducts
+public import TopologyByExample.Cardinals.StandardTailExamples
 public import TopologyByExample.Operators.ClosedExtension
 public import TopologyByExample.Operators.CoreOnePointTransfers
 public import TopologyByExample.Operators.CountablePower
@@ -164,6 +172,7 @@ public import TopologyByExample.Theorems.ConnectednessExtremes
 public import TopologyByExample.Theorems.CorkscrewMillerMainClosures
 public import TopologyByExample.Theorems.CorkscrewTreeHomeoFixed
 public import TopologyByExample.Theorems.CountableDispersionSet
+public import TopologyByExample.Theorems.CountableSpread
 public import TopologyByExample.Theorems.CoverGames
 public import TopologyByExample.Theorems.CoverMorePara
 public import TopologyByExample.Theorems.CozeroComplements
@@ -259,6 +268,7 @@ public import TopologyByExample.Theorems.PSpacesPermanence
 public import TopologyByExample.Theorems.ParaClosures
 public import TopologyByExample.Theorems.ParaOrigins
 public import TopologyByExample.Theorems.Paracompactness
+public import TopologyByExample.Theorems.PiBases
 public import TopologyByExample.Theorems.PointGames
 public import TopologyByExample.Theorems.PolishBiconnectedDispersion
 public import TopologyByExample.Theorems.PolishBiconnectedVL.JumpStrip
@@ -1130,6 +1140,12 @@ example : T2Space TopologyByExample.FiniteSupportOrdinalPower.Space :=
 -- finite-support-ordinal-power: zero-dimensional = true
 example : ZeroDimensionalSpace TopologyByExample.FiniteSupportOrdinalPower.Space :=
     inferInstance
+-- finite-support-ordinal-power: countable-pi-character = false
+example : ¬(TopologyByExample.CountablePiCharacter TopologyByExample.FiniteSupportOrdinalPower.Space) :=
+    mt TopologyByExample.Cardinals.piCharacter_eq_aleph0_iff.mpr (ne_of_gt (lt_of_lt_of_le (Cardinal.aleph0_lt_aleph_one) TopologyByExample.Cardinals.Standard.piCharacter_finOrdinalPower))
+-- finite-support-ordinal-power: weight-at-most-c = true
+example : TopologyByExample.WeightAtMostContinuum TopologyByExample.FiniteSupportOrdinalPower.Space :=
+    TopologyByExample.Cardinals.weight_le_continuum_iff.mp (TopologyByExample.Cardinals.Standard.weight_finOrdinalPower.trans Cardinal.aleph_one_le_continuum)
 -- Result finite-support-ordinal-power/cardinality: Cardinality
 noncomputable example := @TopologyByExample.FiniteSupportOrdinalPower.cardinality
 assert_standard_axioms TopologyByExample.FiniteSupportOrdinalPower.cardinality
@@ -1569,6 +1585,9 @@ example : ¬(TopologyByExample.WeaklyLindelofSpace TopologyByExample.LongRay) :=
 -- long-ray: weakly-locally-compact = true
 example : WeaklyLocallyCompactSpace TopologyByExample.LongRay :=
     TopologyByExample.LongRay.instWeaklyLocallyCompactSpace
+-- long-ray: weight-at-most-c = true
+example : TopologyByExample.WeightAtMostContinuum TopologyByExample.LongRay :=
+    TopologyByExample.Cardinals.weight_le_continuum_iff.mp (TopologyByExample.Cardinals.Standard.weight_longRay.trans Cardinal.aleph_one_le_continuum)
 -- Result long-ray/conditionally-complete: Bounded sets have least upper bounds
 noncomputable example := @TopologyByExample.LongRay.exists_isLUB
 assert_standard_axioms TopologyByExample.LongRay.exists_isLUB
@@ -1604,6 +1623,21 @@ example : ¬(NormalSpace (TopologyByExample.LongRay × TopologyByExample.Continu
 -- long-ray-times-continuum-cube: sequentially-compact = false
 example : ¬(SeqCompactSpace (TopologyByExample.LongRay × TopologyByExample.ContinuumCube)) :=
     TopologyByExample.ContinuumCubeProducts.not_seqCompactSpace_prod TopologyByExample.LongRay
+-- long-ray-times-continuum-cube: countable-pi-character = false
+example : ¬(TopologyByExample.CountablePiCharacter (TopologyByExample.LongRay × TopologyByExample.ContinuumCube)) :=
+    mt TopologyByExample.Cardinals.piCharacter_eq_aleph0_iff.mpr (ne_of_gt (lt_of_lt_of_le (Cardinal.aleph0_lt_continuum) TopologyByExample.Cardinals.Standard.longRayCube_piCharacter))
+-- long-ray-times-continuum-cube: gdelta-points = false
+example : ¬(∀ x : (TopologyByExample.LongRay × TopologyByExample.ContinuumCube), IsGδ ({x} : Set (TopologyByExample.LongRay × TopologyByExample.ContinuumCube))) :=
+    fun h ↦ by have := TopologyByExample.t1Space_of_gdeltaPoints h; exact (ne_of_gt (lt_of_lt_of_le (Cardinal.aleph0_lt_continuum) TopologyByExample.Cardinals.Standard.longRayCube_pseudocharacter)) (TopologyByExample.Cardinals.pseudocharacter_eq_aleph0_iff.mpr h)
+-- long-ray-times-continuum-cube: countable-spread = false
+example : ¬(TopologyByExample.CountableSpread (TopologyByExample.LongRay × TopologyByExample.ContinuumCube)) :=
+    mt TopologyByExample.Cardinals.spread_eq_aleph0_iff.mpr (ne_of_gt (lt_of_lt_of_le (Cardinal.aleph0_lt_continuum) TopologyByExample.Cardinals.Standard.longRayCube_spread))
+-- long-ray-times-continuum-cube: countable-tightness = false
+example : ¬(TopologyByExample.CountablyTightSpace (TopologyByExample.LongRay × TopologyByExample.ContinuumCube)) :=
+    mt TopologyByExample.Cardinals.tightness_eq_aleph0_iff.mpr (ne_of_gt (lt_of_lt_of_le (Cardinal.aleph0_lt_continuum) TopologyByExample.Cardinals.Standard.longRayCube_tightness))
+-- long-ray-times-continuum-cube: density-at-most-c = true
+example : TopologyByExample.Cardinals.density (TopologyByExample.LongRay × TopologyByExample.ContinuumCube) ≤ Cardinal.continuum :=
+    TopologyByExample.Cardinals.Standard.longRayCube_density.trans Cardinal.aleph_one_le_continuum
 -- Condition nonempty of long-ray-times-continuum-cube
 example : Nonempty (TopologyByExample.LongRay × TopologyByExample.ContinuumCube) :=
     inferInstance
@@ -2010,6 +2044,12 @@ example : TopologyByExample.UltraconnectedSpace TopologyByExample.OmegaOneTailSi
 -- omega-one-tail-sierpinski-circle: weakly-locally-compact = true
 example : WeaklyLocallyCompactSpace TopologyByExample.OmegaOneTailSierpinskiCircle :=
     TopologyByExample.OpenProblems.Solutions.TailSweep.weaklyLocallyCompact
+-- omega-one-tail-sierpinski-circle: weight-at-most-c = true
+example : TopologyByExample.WeightAtMostContinuum TopologyByExample.OmegaOneTailSierpinskiCircle :=
+    TopologyByExample.Cardinals.weight_le_continuum_iff.mp (TopologyByExample.Cardinals.Standard.weight_tail_sierpinskiCircle.trans Cardinal.aleph_one_le_continuum)
+-- omega-one-tail-sierpinski-circle: hereditarily-separable = true
+example : TopologyByExample.HereditarilySeparableSpace TopologyByExample.OmegaOneTailSierpinskiCircle :=
+    TopologyByExample.Cardinals.hereditaryDensity_countable_iff.mp (le_antisymm TopologyByExample.Cardinals.Standard.hereditaryDensity_tail_sierpinskiCircle (TopologyByExample.Cardinals.aleph0_le_hereditaryDensity _))
 -- Condition nonempty of omega-one-tail-sierpinski-circle
 example : Nonempty TopologyByExample.OmegaOneTailSierpinskiCircle :=
     TopologyByExample.OmegaOneTailSierpinskiCircle.nonempty

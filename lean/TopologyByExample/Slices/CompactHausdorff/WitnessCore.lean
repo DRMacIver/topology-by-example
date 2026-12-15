@@ -6,6 +6,7 @@ Authors: David R. MacIver
 module
 public import TopologyByExample.Prelude
 import TopologyByExample.Axioms.TowerNumber
+public import TopologyByExample.Cardinals.Basic
 import TopologyByExample.ForbiddenTriples.Cardinals
 import TopologyByExample.ForbiddenTriples.Games
 import TopologyByExample.ForbiddenTriples.Generated.Exclusions0
@@ -31,7 +32,6 @@ import TopologyByExample.Operators.SmythPowerdomain.Rat
 import TopologyByExample.Operators.Sum
 public import TopologyByExample.Operators.Wedge
 import TopologyByExample.Operators.WedgeBlowUpCovering
-import TopologyByExample.Spaces.BaseLevels
 import TopologyByExample.Spaces.CompactHausdorffBatch6ZfcEdF
 import TopologyByExample.Spaces.CompactHausdorffBatch7Track1
 public import TopologyByExample.Spaces.ConcentricCircles
@@ -52,12 +52,11 @@ public import TopologyByExample.Theorems.CWComplexProperties
 import TopologyByExample.Theorems.CWNormal
 public import TopologyByExample.Theorems.CantorBendixsonRank
 import TopologyByExample.Theorems.CardinalityAlephOne
-import TopologyByExample.Theorems.CardinalityBounds
+import TopologyByExample.Theorems.Category
 import TopologyByExample.Theorems.CauchySequenceCompletion
 import TopologyByExample.Theorems.ChartCardinality
 import TopologyByExample.Theorems.ClosedCoverTransfers
 import TopologyByExample.Theorems.ClosedDiscreteContinuum
-public import TopologyByExample.Theorems.ClosedRetracts
 import TopologyByExample.Theorems.ClosedSetMetricCollapse
 import TopologyByExample.Theorems.CocountableTopology
 import TopologyByExample.Theorems.CofiniteTopology
@@ -136,7 +135,6 @@ public import TopologyByExample.Theorems.GeneralTopologyDefinitions
 public import TopologyByExample.Theorems.GridProperties
 import TopologyByExample.Theorems.HalfLineCharts
 public import TopologyByExample.Theorems.HasClosedPoint
-import TopologyByExample.Theorems.HemicompactKOmega
 import TopologyByExample.Theorems.HewittRealcompactification
 import TopologyByExample.Theorems.HomeomorphismGroupCore
 public import TopologyByExample.Theorems.HomeomorphismGroupProperties
@@ -184,7 +182,6 @@ import TopologyByExample.Theorems.PathToArc
 import TopologyByExample.Theorems.PathlessDegreeZero
 import TopologyByExample.Theorems.PerfectlyNormalCompact
 public import TopologyByExample.Theorems.PiBases
-import TopologyByExample.Theorems.PiCharacterTransfers
 public import TopologyByExample.Theorems.PointGames
 import TopologyByExample.Theorems.PolishBiconnectedDispersion
 import TopologyByExample.Theorems.PolishBiconnectedVL.JumpStrip
@@ -833,6 +830,11 @@ theorem propLogic2VY7WH4Z3PC5 (P1 P2 P3 P4 : Prop) : (P1) → (P3) → (¬(P4)) 
   tauto
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
+theorem propLogicEUIY6RMWKTJ3 (P1 P2 P3 P4 : Prop) : (P1) → (P3) → (¬(P4)) → ((P2) → (P1) → (P3) → (P4)) → (¬(P2)) := by
+  classical
+  tauto
+set_option maxHeartbeats 0 in
+-- The generated table or proof scales with the selected finite theory and witness inventory.
 theorem propLogicKLL6N4T3N4IC (P1 P2 P3 P4 : Prop) : (P1) → (P4) → (P2) → ((((P1) → (P4) → (P2) → (P3)) ∧ ((P1) → (P4) → (P3) → (P2)))) → (P3) := by
   classical
   tauto
@@ -909,11 +911,6 @@ theorem propLogicQFMCZQKWRTHQ (P1 P2 P3 P4 : Prop) : (P2) → (P3) → (P4) → 
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
 theorem propLogicUUQU4HMOJRAE (P1 P2 P3 P4 : Prop) : (P2) → (P3) → (¬(P1)) → ((P4) → (P2) → (P3) → (P1)) → (¬(P4)) := by
-  classical
-  tauto
-set_option maxHeartbeats 0 in
--- The generated table or proof scales with the selected finite theory and witness inventory.
-theorem propLogicSGO4Y4KIK3P4 (P1 P2 P3 P4 : Prop) : (P2) → (P3) → (¬(P4)) → ((P2) → (P3) → (P1) → (P4)) → (¬(P1)) := by
   classical
   tauto
 set_option maxHeartbeats 0 in
@@ -1818,14 +1815,6 @@ theorem «conditional_rule.compact-t2-countable-implies-scattered» (X : Type _)
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
 @[nolint unusedArguments]
-theorem «conditional_rule.compact-t2-countable-tightness-implies-countable-pi-character» (X : Type _) [TopologicalSpace X] [CompactSpace X] [T2Space X] [TopologyByExample.CountablyTightSpace X] :
-    TopologyByExample.CountablePiCharacter X :=
-  TopologyByExample.CountablePiCharacter.of_compact
-
--- Retain uniform template binders, including unused topology instances for cardinality rules.
-set_option maxHeartbeats 0 in
--- The generated table or proof scales with the selected finite theory and witness inventory.
-@[nolint unusedArguments]
 theorem «conditional_rule.compact-t2-countably-tight-ccc-implies-weight-at-most-c» (X : Type _) [TopologicalSpace X] [CompactSpace X] [T2Space X] [TopologyByExample.CountablyTightSpace X] (h4 : ∀ S : Set (Set X), (∀ s ∈ S, IsOpen s ∧ s.Nonempty) → S.PairwiseDisjoint id → S.Countable) :
     TopologyByExample.WeightAtMostContinuum X :=
   TopologyByExample.CompactHausdorff.compact_t2_countablyTight_ccc_weightAtMostContinuum h4
@@ -1874,14 +1863,6 @@ theorem «conditional_rule.compact-t2-metrizable-zero-dimensional-implies-linear
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
 @[nolint unusedArguments]
-theorem «conditional_rule.compact-t2-radial-ccc-implies-cardinality-at-most-c» (X : Type _) [TopologicalSpace X] [CompactSpace X] [T2Space X] [TopologyByExample.RadialSpace X] (h4 : ∀ S : Set (Set X), (∀ s ∈ S, IsOpen s ∧ s.Nonempty) → S.PairwiseDisjoint id → S.Countable) :
-    Cardinal.mk X ≤ Cardinal.continuum :=
-  TopologyByExample.CompactHausdorff.compact_t2_radial_ccc_cardAtMostContinuum h4
-
--- Retain uniform template binders, including unused topology instances for cardinality rules.
-set_option maxHeartbeats 0 in
--- The generated table or proof scales with the selected finite theory and witness inventory.
-@[nolint unusedArguments]
 theorem «conditional_rule.compact-t2-scattered-first-countable-implies-countable» (X : Type _) [TopologicalSpace X] [CompactSpace X] [T2Space X] [TopologyByExample.ScatteredSpace X] [FirstCountableTopology X] :
     Countable X :=
   TopologyByExample.CompactHausdorff.compact_t2_scattered_firstCountable_countable
@@ -1917,6 +1898,14 @@ set_option maxHeartbeats 0 in
 theorem «conditional_rule.complete-linearly-orderable-implies-linearly-orderable» (X : Type _) [TopologicalSpace X] (h1 : ∃ o : CompleteLinearOrder X, @OrderTopology X inferInstance o.toLinearOrder.toPartialOrder.toPreorder) :
     ∃ o : LinearOrder X, @OrderTopology X _ o.toPreorder :=
   TopologyByExample.exists_linearOrder_of_exists_completeLinearOrder h1
+
+-- Retain uniform template binders, including unused topology instances for cardinality rules.
+set_option maxHeartbeats 0 in
+-- The generated table or proof scales with the selected finite theory and witness inventory.
+@[nolint unusedArguments]
+theorem «conditional_rule.completely-metrizable-density-at-most-c-implies-weight-at-most-c» (X : Type _) [TopologicalSpace X] [TopologicalSpace.IsCompletelyMetrizableSpace X] (h2 : TopologyByExample.Cardinals.density X ≤ Cardinal.continuum) :
+    TopologyByExample.WeightAtMostContinuum X :=
+  Classical.byContradiction (fun hn ↦ @TopologyByExample.ForbiddenTriples.T104 _ _ inferInstance h2 hn)
 
 -- Retain uniform template binders, including unused topology instances for cardinality rules.
 set_option maxHeartbeats 0 in
@@ -2053,14 +2042,6 @@ set_option maxHeartbeats 0 in
 theorem «conditional_rule.contains-beta-nat-implies-not-gdelta-points» (X : Type _) [TopologicalSpace X] [TopologyByExample.ContainsBetaNat X] :
     ¬(∀ x : X, IsGδ ({x} : Set X)) :=
   TopologyByExample.ContainsBetaNat.not_points
-
--- Retain uniform template binders, including unused topology instances for cardinality rules.
-set_option maxHeartbeats 0 in
--- The generated table or proof scales with the selected finite theory and witness inventory.
-@[nolint unusedArguments]
-theorem «conditional_rule.contains-beta-nat-implies-not-gdelta-space» (X : Type _) [TopologicalSpace X] [TopologyByExample.ContainsBetaNat X] :
-    ¬(TopologyByExample.GDeltaSpace X) :=
-  TopologyByExample.ContainsBetaNat.not_gdelta
 
 -- Retain uniform template binders, including unused topology instances for cardinality rules.
 set_option maxHeartbeats 0 in
@@ -2578,14 +2559,6 @@ theorem «conditional_rule.developable-implies-first-countable» (X : Type _) [T
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
 @[nolint unusedArguments]
-theorem «conditional_rule.developable-implies-gdelta-space» (X : Type _) [TopologicalSpace X] [TopologyByExample.Develop.Developable X] :
-    TopologyByExample.GDeltaSpace X :=
-  TopologyByExample.Develop.gDelta
-
--- Retain uniform template binders, including unused topology instances for cardinality rules.
-set_option maxHeartbeats 0 in
--- The generated table or proof scales with the selected finite theory and witness inventory.
-@[nolint unusedArguments]
 theorem «conditional_rule.discrete-compact-implies-finite» (X : Type _) [TopologicalSpace X] [DiscreteTopology X] [CompactSpace X] :
     Finite X :=
   finite_of_compact_of_discrete
@@ -2605,6 +2578,14 @@ set_option maxHeartbeats 0 in
 theorem «conditional_rule.discrete-finite-implies-has-cofinite-topology» (X : Type _) [TopologicalSpace X] [DiscreteTopology X] [Finite X] :
     TopologyByExample.HasCofiniteTopology X :=
   TopologyByExample.HasCofiniteTopology.of_finite_discrete
+
+-- Retain uniform template binders, including unused topology instances for cardinality rules.
+set_option maxHeartbeats 0 in
+-- The generated table or proof scales with the selected finite theory and witness inventory.
+@[nolint unusedArguments]
+theorem «conditional_rule.discrete-implies-completely-metrizable» (X : Type _) [TopologicalSpace X] [DiscreteTopology X] :
+    TopologicalSpace.IsCompletelyMetrizableSpace X :=
+  TopologyByExample.isCompletelyMetrizableSpace_of_discreteTopology
 
 -- Retain uniform template binders, including unused topology instances for cardinality rules.
 set_option maxHeartbeats 0 in
@@ -3213,14 +3194,6 @@ set_option maxHeartbeats 0 in
 theorem «conditional_rule.hereditarily-paracompact-t2-implies-completely-normal» (X : Type _) [TopologicalSpace X] [TopologyByExample.HereditarilyParacompactSpace X] [T2Space X] :
     CompletelyNormalSpace X :=
   TopologyByExample.CompactHausdorff.hereditarilyParacompact_t2_completelyNormal
-
--- Retain uniform template binders, including unused topology instances for cardinality rules.
-set_option maxHeartbeats 0 in
--- The generated table or proof scales with the selected finite theory and witness inventory.
-@[nolint unusedArguments]
-theorem «conditional_rule.hereditarily-separable-implies-countable-spread» (X : Type _) [TopologicalSpace X] [TopologyByExample.HereditarilySeparableSpace X] :
-    TopologyByExample.CountableSpread X :=
-  TopologyByExample.countableSpread_of_hereditarilySeparable
 
 -- Retain uniform template binders, including unused topology instances for cardinality rules.
 set_option maxHeartbeats 0 in
@@ -4827,14 +4800,6 @@ theorem «conditional_rule.separable-regular-implies-weight-at-most-c» (X : Typ
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
 @[nolint unusedArguments]
-theorem «conditional_rule.separable-t2-implies-cardinality-at-most-2-to-c» (X : Type _) [TopologicalSpace X] [TopologicalSpace.SeparableSpace X] [T2Space X] :
-    Cardinal.mk X ≤ 2 ^ Cardinal.continuum :=
-  TopologyByExample.cardinalityAtMostTwoToContinuum_of_separable_t2
-
--- Retain uniform template binders, including unused topology instances for cardinality rules.
-set_option maxHeartbeats 0 in
--- The generated table or proof scales with the selected finite theory and witness inventory.
-@[nolint unusedArguments]
 theorem «conditional_rule.sequential-countably-compact-implies-sequentially-compact» (X : Type _) [TopologicalSpace X] [SequentialSpace X] [CountablyCompactSpace X] :
     SeqCompactSpace X :=
   inferInstance
@@ -5302,14 +5267,6 @@ set_option maxHeartbeats 0 in
 theorem «conditional_rule.t2-radial-separable-implies-cardinality-at-most-c» (X : Type _) [TopologicalSpace X] [T2Space X] [TopologyByExample.RadialSpace X] [TopologicalSpace.SeparableSpace X] :
     Cardinal.mk X ≤ Cardinal.continuum :=
   TopologyByExample.CompactHausdorff.t2_radial_separable_cardAtMostContinuum
-
--- Retain uniform template binders, including unused topology instances for cardinality rules.
-set_option maxHeartbeats 0 in
--- The generated table or proof scales with the selected finite theory and witness inventory.
-@[nolint unusedArguments]
-theorem «conditional_rule.t2-sequential-implies-strongly-kc» (X : Type _) [TopologicalSpace X] [T2Space X] [SequentialSpace X] :
-    TopologyByExample.StronglyKCSpace X :=
-  TopologyByExample.SatA.t2_sequential_stronglyKC
 
 -- Retain uniform template binders, including unused topology instances for cardinality rules.
 set_option maxHeartbeats 0 in

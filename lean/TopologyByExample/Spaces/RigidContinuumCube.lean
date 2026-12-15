@@ -54,7 +54,7 @@ noncomputable def continuumCubeProdDenseSeq : ℕ → ContinuumCube × unitInter
 private theorem continuumCubeProdDenseSeq_injective : Injective continuumCubeProdDenseSeq :=
   exists_continuumCubeProdDenseSeq.choose_spec.1
 
-private theorem continuumCubeProdDenseSeq_dense : Dense (range continuumCubeProdDenseSeq) :=
+theorem continuumCubeProdDenseSeq_dense : Dense (range continuumCubeProdDenseSeq) :=
   exists_continuumCubeProdDenseSeq.choose_spec.2
 
 /-- A compact, Hausdorff, rigid, non-metrizable space obtained by rigid dendrite attachment to

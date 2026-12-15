@@ -91,7 +91,7 @@ They do not formalise the entire topological classification inside a model.
   holds in the construction of 01222102. See the related hereditary
   consistency result of [Juhász, Soukup and Szentmiklóssy](https://www.renyi.hu/~soukup/setop/clin/clin.pdf).
 * TBE-OP-11192 asks for a formalisation of the common initial model input.
-  [Jech, Theorem 36.5(i)](https://fa.ewi.tudelft.nl/~hart/onderwijs/set_theory/Jech/36-forcing_and_large_cardinals.pdf#page=5)
+  T. Jech, *Set Theory*, 3rd millennium ed., Springer 2003, Theorem 36.5(i),
   gives GCH below μ = ℵω and 2^μ = ℵ_(ω+3) from a supercompact. Code a
   subset of μ by its restrictions to the ℵₙ. Each restriction has at most
   μ possible codes, giving the required countable power. This is a known

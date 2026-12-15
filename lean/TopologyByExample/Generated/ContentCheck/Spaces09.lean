@@ -8,7 +8,20 @@ module
 public import TopologyByExample.Prelude
 public import TopologyByExample.Axioms.Diamond
 public import TopologyByExample.Axioms.TowerNumber
+public import TopologyByExample.Cardinals.Bases
+public import TopologyByExample.Cardinals.Basic
+public import TopologyByExample.Cardinals.Bridges
+public import TopologyByExample.Cardinals.CountableSpread
+public import TopologyByExample.Cardinals.Inequalities
 public import TopologyByExample.Cardinals.Sizes
+public import TopologyByExample.Cardinals.StandardCPlus
+public import TopologyByExample.Cardinals.StandardLong
+public import TopologyByExample.Cardinals.StandardQualitative
+public import TopologyByExample.Cardinals.StandardSequentialFan
+public import TopologyByExample.Cardinals.StandardStoneHorizontal
+public import TopologyByExample.Cardinals.StandardStoneUniform
+public import TopologyByExample.Cardinals.StandardTail
+public import TopologyByExample.Cardinals.StandardTailExamples
 public import TopologyByExample.Operators.ClosedExtension
 public import TopologyByExample.Operators.CofinitePoint
 public import TopologyByExample.Operators.CoreDuplicateTransfers
@@ -187,6 +200,7 @@ public import TopologyByExample.Theorems.Connectedness
 public import TopologyByExample.Theorems.ConnectednessExtremes
 public import TopologyByExample.Theorems.CorkscrewMillerMainClosures
 public import TopologyByExample.Theorems.CountableDispersionSet
+public import TopologyByExample.Theorems.CountableSpread
 public import TopologyByExample.Theorems.CoverGames
 public import TopologyByExample.Theorems.CozeroComplements
 public import TopologyByExample.Theorems.CozeroMore
@@ -213,6 +227,7 @@ public import TopologyByExample.Theorems.DowkerAlephTwo.Ordinals
 public import TopologyByExample.Theorems.DowkerAlephTwo.Topology
 public import TopologyByExample.Theorems.Effros
 public import TopologyByExample.Theorems.EuclideanEmbedding
+public import TopologyByExample.Theorems.EventualBounds
 public import TopologyByExample.Theorems.ExcludedPointTopologies
 public import TopologyByExample.Theorems.ExtremallyDisconnectedOrder
 public import TopologyByExample.Theorems.FilterAttachment
@@ -221,6 +236,7 @@ public import TopologyByExample.Theorems.FortSpaces
 public import TopologyByExample.Theorems.FortissimoSpaces
 public import TopologyByExample.Theorems.FullNormality
 public import TopologyByExample.Theorems.FullNormalityTransfers
+public import TopologyByExample.Theorems.GDeltaProperties
 public import TopologyByExample.Theorems.GridProperties
 public import TopologyByExample.Theorems.HewittRealcompactification
 public import TopologyByExample.Theorems.HomeomorphismGroupExamples
@@ -258,6 +274,7 @@ public import TopologyByExample.Theorems.Morita.Balogh.Setup
 public import TopologyByExample.Theorems.Morita.BingH
 public import TopologyByExample.Theorems.Morita.ChibaPrzymusinskiRudin.BingSpace
 public import TopologyByExample.Theorems.Morita.MichaelType
+public import TopologyByExample.Theorems.Networks
 public import TopologyByExample.Theorems.OnePointWithTop
 public import TopologyByExample.Theorems.OpenNatExtension
 public import TopologyByExample.Theorems.OrderCountablyMetacompact
@@ -645,6 +662,12 @@ example : ¬(SequentialSpace (OnePoint TopologyByExample.LongRay)) :=
 -- closed-long-ray: well-based = true
 example : TopologyByExample.RadialMore.WellBased (OnePoint TopologyByExample.LongRay) :=
     TopologyByExample.RadialMore.closedLong
+-- closed-long-ray: weight-at-most-c = true
+example : TopologyByExample.WeightAtMostContinuum (OnePoint TopologyByExample.LongRay) :=
+    TopologyByExample.Cardinals.weight_le_continuum_iff.mp (TopologyByExample.Cardinals.Standard.weight_closedLongRay.trans Cardinal.aleph_one_le_continuum)
+-- closed-long-ray: countable-pi-character = false
+example : ¬(TopologyByExample.CountablePiCharacter (OnePoint TopologyByExample.LongRay)) :=
+    mt TopologyByExample.Cardinals.piCharacter_eq_aleph0_iff.mpr (ne_of_gt (lt_of_lt_of_le (Cardinal.aleph0_lt_aleph_one) TopologyByExample.Cardinals.Standard.piCharacter_closedLongRay))
 -- Result closed-long-ray/long-ray-with-top: The space is the long ray with a greatest point added
 noncomputable example := @TopologyByExample.ClosedLongRay.exists_homeomorph_withTop
 assert_standard_axioms TopologyByExample.ClosedLongRay.exists_homeomorph_withTop
@@ -683,6 +706,21 @@ example : TopologyByExample.ScatteredSpace TopologyByExample.ClosedOrdinalCPlus.
 -- closed-ordinal-c-plus: weight-at-most-c = false
 example : ¬(TopologyByExample.WeightAtMostContinuum TopologyByExample.ClosedOrdinalCPlus.Space) :=
     TopologyByExample.ClosedOrdinalCPlus.not_weightAtMostContinuum
+-- closed-ordinal-c-plus: density-at-most-c = false
+example : ¬(TopologyByExample.Cardinals.density TopologyByExample.ClosedOrdinalCPlus.Space ≤ Cardinal.continuum) :=
+    not_le_of_gt ((Order.lt_succ _).trans_le (TopologyByExample.Cardinals.Standard.cellularity_closedOrdinalCPlus.trans (TopologyByExample.Cardinals.cellularity_le_density _)))
+-- closed-ordinal-c-plus: countable-chain-condition = false
+example : ¬(∀ S : Set (Set TopologyByExample.ClosedOrdinalCPlus.Space), (∀ s ∈ S, IsOpen s ∧ s.Nonempty) → S.PairwiseDisjoint id → S.Countable) :=
+    mt TopologyByExample.Cardinals.cellularity_eq_aleph0_iff.mpr (ne_of_gt (lt_of_lt_of_le (Cardinal.aleph0_lt_continuum.trans (Order.lt_succ _)) TopologyByExample.Cardinals.Standard.cellularity_closedOrdinalCPlus))
+-- closed-ordinal-c-plus: countable-pi-character = false
+example : ¬(TopologyByExample.CountablePiCharacter TopologyByExample.ClosedOrdinalCPlus.Space) :=
+    mt TopologyByExample.Cardinals.piCharacter_eq_aleph0_iff.mpr (ne_of_gt (lt_of_lt_of_le (Cardinal.aleph0_lt_continuum.trans (Order.lt_succ _)) TopologyByExample.Cardinals.Standard.piCharacter_closedOrdinalCPlus))
+-- closed-ordinal-c-plus: countable-tightness = false
+example : ¬(TopologyByExample.CountablyTightSpace TopologyByExample.ClosedOrdinalCPlus.Space) :=
+    mt TopologyByExample.Cardinals.tightness_eq_aleph0_iff.mpr (ne_of_gt (lt_of_lt_of_le (Cardinal.aleph0_lt_continuum.trans (Order.lt_succ _)) TopologyByExample.Cardinals.Standard.tightness_closedOrdinalCPlus))
+-- closed-ordinal-c-plus: gdelta-points = false
+example : ¬(∀ x : TopologyByExample.ClosedOrdinalCPlus.Space, IsGδ ({x} : Set TopologyByExample.ClosedOrdinalCPlus.Space)) :=
+    fun h ↦ by have := TopologyByExample.t1Space_of_gdeltaPoints h; exact (ne_of_gt (lt_of_lt_of_le (Cardinal.aleph0_lt_continuum.trans (Order.lt_succ _)) TopologyByExample.Cardinals.Standard.pseudocharacter_closedOrdinalCPlus)) (TopologyByExample.Cardinals.pseudocharacter_eq_aleph0_iff.mpr h)
 -- Condition nonempty of closed-ordinal-c-plus
 example : Nonempty TopologyByExample.ClosedOrdinalCPlus.Space :=
     TopologyByExample.ClosedOrdinalCPlus.nonempty
@@ -916,6 +954,18 @@ noncomputable example : TopologicalSpace (ℕ → TopologyByExample.SequentialFa
 -- countable-power-sequential-fan: frechet-urysohn = false
 example : ¬(FrechetUrysohnSpace (ℕ → TopologyByExample.SequentialFan)) :=
     TopologyByExample.CorePowerTransfers.not_frechetUrysohnSpace_pi_nat_sequentialFan
+-- countable-power-sequential-fan: first-countable = false
+example : ¬(FirstCountableTopology (ℕ → TopologyByExample.SequentialFan)) :=
+    mt TopologyByExample.Cardinals.character_eq_aleph0_iff.mpr (ne_of_gt (lt_of_lt_of_le (lt_of_lt_of_le Cardinal.aleph0_lt_aleph_one TopologyByExample.Cardinals.Standard.aleph_one_le_dominating) TopologyByExample.Cardinals.Standard.Fan.character_power))
+-- countable-power-sequential-fan: countable-network = true
+example : TopologyByExample.CountableNetwork (ℕ → TopologyByExample.SequentialFan) :=
+    TopologyByExample.Cardinals.networkWeight_eq_aleph0_iff.mp (le_antisymm TopologyByExample.Cardinals.Standard.Fan.networkWeight_power (TopologyByExample.Cardinals.aleph0_le_networkWeight _))
+-- countable-power-sequential-fan: countable-pi-weight = true
+example : TopologyByExample.CountablePiWeight (ℕ → TopologyByExample.SequentialFan) :=
+    TopologyByExample.Cardinals.piWeight_eq_aleph0_iff.mp (le_antisymm TopologyByExample.Cardinals.Standard.Fan.piWeight_power (TopologyByExample.Cardinals.aleph0_le_piWeight _))
+-- countable-power-sequential-fan: weight-at-most-c = true
+example : TopologyByExample.WeightAtMostContinuum (ℕ → TopologyByExample.SequentialFan) :=
+    TopologyByExample.Cardinals.weight_le_continuum_iff.mp (TopologyByExample.Cardinals.Standard.Fan.weight_power.trans (TopologyByExample.CardinalCharacteristics.dominatingNumber_le_continuum))
 -- Condition nonempty of countable-power-sequential-fan
 example : Nonempty (ℕ → TopologyByExample.SequentialFan) :=
     inferInstance
@@ -2154,6 +2204,12 @@ example : TopologyByExample.UltraconnectedSpace TopologyByExample.OmegaOneTailCi
 -- omega-one-tail-circle-plus-point: weakly-locally-compact = true
 example : WeaklyLocallyCompactSpace TopologyByExample.OmegaOneTailCirclePlusPoint :=
     TopologyByExample.OpenProblems.Solutions.TailSweep.weaklyLocallyCompact
+-- omega-one-tail-circle-plus-point: weight-at-most-c = true
+example : TopologyByExample.WeightAtMostContinuum TopologyByExample.OmegaOneTailCirclePlusPoint :=
+    TopologyByExample.Cardinals.weight_le_continuum_iff.mp (TopologyByExample.Cardinals.Standard.weight_tail_secondCountable.trans Cardinal.aleph_one_le_continuum)
+-- omega-one-tail-circle-plus-point: hereditarily-separable = true
+example : TopologyByExample.HereditarilySeparableSpace TopologyByExample.OmegaOneTailCirclePlusPoint :=
+    TopologyByExample.Cardinals.hereditaryDensity_countable_iff.mp (le_antisymm TopologyByExample.Cardinals.Standard.hereditaryDensity_tail_secondCountable (TopologyByExample.Cardinals.aleph0_le_hereditaryDensity _))
 -- Condition nonempty of omega-one-tail-circle-plus-point
 example : Nonempty TopologyByExample.OmegaOneTailCirclePlusPoint :=
     TopologyByExample.OmegaOneTailCirclePlusPoint.nonempty
@@ -2237,6 +2293,12 @@ example : TopologyByExample.UltraconnectedSpace TopologyByExample.OmegaOneTailHa
 -- omega-one-tail-half-disc: weakly-locally-compact = true
 example : WeaklyLocallyCompactSpace TopologyByExample.OmegaOneTailHalfDisc :=
     TopologyByExample.OpenProblems.Solutions.TailSweep.weaklyLocallyCompact
+-- omega-one-tail-half-disc: lindelof = false
+example : ¬(LindelofSpace TopologyByExample.OmegaOneTailHalfDisc) :=
+    mt TopologyByExample.Cardinals.lindelofDegree_eq_aleph0_iff.mpr (ne_of_gt (lt_of_lt_of_le (Cardinal.aleph0_lt_aleph_one) TopologyByExample.Cardinals.Standard.lindelofDegree_tail.ge))
+-- omega-one-tail-half-disc: countable-spread = false
+example : ¬(TopologyByExample.CountableSpread TopologyByExample.OmegaOneTailHalfDisc) :=
+    mt TopologyByExample.Cardinals.spread_eq_aleph0_iff.mpr (ne_of_gt (lt_of_lt_of_le (Cardinal.aleph0_lt_continuum) TopologyByExample.Cardinals.Standard.spread_tail_halfDisc))
 -- Condition nonempty of omega-one-tail-half-disc
 example : Nonempty TopologyByExample.OmegaOneTailHalfDisc :=
     TopologyByExample.OmegaOneTailHalfDisc.nonempty
@@ -2537,6 +2599,21 @@ example : T1Space TopologyByExample.SigmaCompactUniformUltrafilterOmegaOne :=
 -- sigma-compact-uniform-ultrafilter-omega1: t2 = false
 example : ¬(T2Space TopologyByExample.SigmaCompactUniformUltrafilterOmegaOne) :=
     TopologyByExample.SigmaCompactUniformUltrafilterOmegaOne.not_t2Space
+-- sigma-compact-uniform-ultrafilter-omega1: gdelta-points = false
+example : ¬(∀ x : TopologyByExample.SigmaCompactUniformUltrafilterOmegaOne, IsGδ ({x} : Set TopologyByExample.SigmaCompactUniformUltrafilterOmegaOne)) :=
+    fun h ↦ by have := TopologyByExample.t1Space_of_gdeltaPoints h; exact (ne_of_gt (lt_of_lt_of_le (Cardinal.aleph0_lt_aleph_one) TopologyByExample.Cardinals.Standard.sigmaUniform_pseudocharacter)) (TopologyByExample.Cardinals.pseudocharacter_eq_aleph0_iff.mpr h)
+-- sigma-compact-uniform-ultrafilter-omega1: countable-spread = false
+example : ¬(TopologyByExample.CountableSpread TopologyByExample.SigmaCompactUniformUltrafilterOmegaOne) :=
+    mt TopologyByExample.Cardinals.spread_eq_aleph0_iff.mpr (ne_of_gt (lt_of_lt_of_le (Cardinal.aleph0_lt_aleph_one) TopologyByExample.Cardinals.Standard.sigmaUniform_spread))
+-- sigma-compact-uniform-ultrafilter-omega1: countable-tightness = false
+example : ¬(TopologyByExample.CountablyTightSpace TopologyByExample.SigmaCompactUniformUltrafilterOmegaOne) :=
+    mt TopologyByExample.Cardinals.tightness_eq_aleph0_iff.mpr (ne_of_gt (lt_of_lt_of_le (Cardinal.aleph0_lt_aleph_one) TopologyByExample.Cardinals.Standard.sigmaUniform_tightness))
+-- sigma-compact-uniform-ultrafilter-omega1: cardinality-aleph-one = true
+example : Cardinal.mk TopologyByExample.SigmaCompactUniformUltrafilterOmegaOne = Cardinal.aleph 1 :=
+    TopologyByExample.Cardinals.Standard.sigmaUniform_size
+-- sigma-compact-uniform-ultrafilter-omega1: countable-pi-character = false
+example : ¬(TopologyByExample.CountablePiCharacter TopologyByExample.SigmaCompactUniformUltrafilterOmegaOne) :=
+    mt TopologyByExample.Cardinals.piCharacter_eq_aleph0_iff.mpr (ne_of_gt (lt_of_lt_of_le (lt_trans Cardinal.aleph0_lt_aleph_one (lt_of_lt_of_le (Cardinal.aleph_lt_aleph.mpr (show (1 : Ordinal) < 2 by norm_num)) TopologyByExample.Cardinals.Standard.aleph_two_le_uniformCharacter)) TopologyByExample.Cardinals.Standard.sigmaUniform_piCharacter))
 -- Condition nonempty of sigma-compact-uniform-ultrafilter-omega1
 example : Nonempty TopologyByExample.SigmaCompactUniformUltrafilterOmegaOne :=
     inferInstance

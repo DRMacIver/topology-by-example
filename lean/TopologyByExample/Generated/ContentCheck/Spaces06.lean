@@ -8,7 +8,15 @@ module
 public import TopologyByExample.Prelude
 public import TopologyByExample.Axioms.Diamond
 public import TopologyByExample.Axioms.TowerNumber
+public import TopologyByExample.Cardinals.Bases
 public import TopologyByExample.Cardinals.Basic
+public import TopologyByExample.Cardinals.CountableSpread
+public import TopologyByExample.Cardinals.StandardExamples
+public import TopologyByExample.Cardinals.StandardLong
+public import TopologyByExample.Cardinals.StandardPlank
+public import TopologyByExample.Cardinals.StandardQualitative
+public import TopologyByExample.Cardinals.StandardSequentialFan
+public import TopologyByExample.Cardinals.StandardStoneWilansky
 public import TopologyByExample.Operators.ClosedExtension
 public import TopologyByExample.Operators.CorePowerTransfers
 public import TopologyByExample.Operators.CoreProductTransfers
@@ -192,6 +200,7 @@ public import TopologyByExample.Theorems.Connectedness
 public import TopologyByExample.Theorems.ConnectednessExtremes
 public import TopologyByExample.Theorems.CountableDispersionSet
 public import TopologyByExample.Theorems.CountableEndomorphisms
+public import TopologyByExample.Theorems.CountableSpread
 public import TopologyByExample.Theorems.CoverGames
 public import TopologyByExample.Theorems.CozeroComplements
 public import TopologyByExample.Theorems.CozeroMore
@@ -229,6 +238,7 @@ public import TopologyByExample.Theorems.FixedPlanes
 public import TopologyByExample.Theorems.FortSpaces
 public import TopologyByExample.Theorems.FortissimoSpaces
 public import TopologyByExample.Theorems.FullNormality
+public import TopologyByExample.Theorems.GDeltaProperties
 public import TopologyByExample.Theorems.GridProperties
 public import TopologyByExample.Theorems.HewittRealcompactification
 public import TopologyByExample.Theorems.HewittSequential
@@ -293,6 +303,7 @@ public import TopologyByExample.Theorems.PSpaces
 public import TopologyByExample.Theorems.PSpacesPermanence
 public import TopologyByExample.Theorems.PairDensity
 public import TopologyByExample.Theorems.Paracompactness
+public import TopologyByExample.Theorems.PiBases
 public import TopologyByExample.Theorems.PlankDiscreteEdges
 public import TopologyByExample.Theorems.PolishBiconnectedDispersion
 public import TopologyByExample.Theorems.PolishBiconnectedVL.JumpStrip
@@ -1298,6 +1309,9 @@ example : TopologyByExample.WeightAtMostContinuum (CofiniteTopology ℝ) :=
 -- cofinite-reals: well-filtered = false
 example : ¬(TopologyByExample.WellFilteredSpace (CofiniteTopology ℝ)) :=
     TopologyByExample.DomainTheorySeedValues.cofiniteReal_not_wellFilteredSpace
+-- cofinite-reals: countable-pi-character = false
+example : ¬(TopologyByExample.CountablePiCharacter (CofiniteTopology ℝ)) :=
+    mt TopologyByExample.Cardinals.piCharacter_eq_aleph0_iff.mpr (ne_of_gt (lt_of_lt_of_le (Cardinal.aleph0_lt_continuum) TopologyByExample.Cardinals.Standard.cofinite_piCharacter))
 -- collapsed-erdos-dispersion-space
 noncomputable example : TopologicalSpace TopologyByExample.CollapsedErdosInfinity := inferInstance
 -- collapsed-erdos-dispersion-space: baire = true
@@ -1750,6 +1764,9 @@ example : TopologyByExample.RadialMore.WellBased TopologyByExample.DeletedDieudo
 -- deleted-dieudonne-plank: zero-dimensional = true
 example : ZeroDimensionalSpace TopologyByExample.DeletedDieudonnePlank :=
     TopologyByExample.DeletedDieudonnePlank.zeroDimensionalSpace
+-- deleted-dieudonne-plank: countable-pi-character = false
+example : ¬(TopologyByExample.CountablePiCharacter TopologyByExample.DeletedDieudonnePlank) :=
+    mt TopologyByExample.Cardinals.piCharacter_eq_aleph0_iff.mpr (ne_of_gt (lt_of_lt_of_le (Cardinal.aleph0_lt_aleph_one) TopologyByExample.Cardinals.Standard.piCharacter_deletedDieudonne))
 -- Result deleted-dieudonne-plank/cardinality: Cardinality
 noncomputable example := @TopologyByExample.OrdinalCardinalities.deletedDieudonne
 assert_standard_axioms TopologyByExample.OrdinalCardinalities.deletedDieudonne
@@ -2560,6 +2577,12 @@ example : ¬(TopologyByExample.StronglyKCSpace (OnePoint TopologyByExample.OpenL
 -- long-circle: well-based = false
 example : ¬(TopologyByExample.RadialMore.WellBased (OnePoint TopologyByExample.OpenLongRay)) :=
     TopologyByExample.RadialMore.circle
+-- long-circle: weight-at-most-c = true
+example : TopologyByExample.WeightAtMostContinuum (OnePoint TopologyByExample.OpenLongRay) :=
+    TopologyByExample.Cardinals.weight_le_continuum_iff.mp (TopologyByExample.Cardinals.Standard.weight_longCircle.trans Cardinal.aleph_one_le_continuum)
+-- long-circle: countable-pi-character = true
+example : TopologyByExample.CountablePiCharacter (OnePoint TopologyByExample.OpenLongRay) :=
+    TopologyByExample.Cardinals.piCharacter_eq_aleph0_iff.mp (TopologyByExample.Cardinals.Standard.piCharacter_longCircle)
 -- Result long-circle/closed-long-ray-quotient: The closed long ray with its end points identified
 noncomputable example := @TopologyByExample.LongCircle.exists_isQuotientMap_closedLongRay
 assert_standard_axioms TopologyByExample.LongCircle.exists_isQuotientMap_closedLongRay
@@ -2791,6 +2814,9 @@ example : TopologyByExample.KCSpace (OnePoint TopologyByExample.SequentialFan) :
 -- opc-sequential-fan: semiregular = true
 example : TopologyByExample.SemiregularSpace (OnePoint TopologyByExample.SequentialFan) :=
     TopologyByExample.OpcSequentialFan.semiregularSpace
+-- opc-sequential-fan: first-countable = false
+example : ¬(FirstCountableTopology (OnePoint TopologyByExample.SequentialFan)) :=
+    mt TopologyByExample.Cardinals.character_eq_aleph0_iff.mpr (ne_of_gt (lt_of_lt_of_le (lt_of_lt_of_le Cardinal.aleph0_lt_aleph_one TopologyByExample.Cardinals.Standard.aleph_one_le_dominating) TopologyByExample.Cardinals.Standard.Fan.character_opc.ge))
 -- Result opc-sequential-fan/metric-fan: It is also the one-point compactification of the metric fan
 noncomputable example := @TopologyByExample.OpcSequentialFan.nonempty_homeomorph_onePoint_metricFan
 assert_standard_axioms TopologyByExample.OpcSequentialFan.nonempty_homeomorph_onePoint_metricFan
@@ -2802,6 +2828,18 @@ noncomputable example : TopologicalSpace (OnePoint TopologyByExample.Spaces.Wila
 -- opc-wilansky-ultrafilter-space: unique-sequential-limits = false
 example : ¬(TopologyByExample.UniqueSequentialLimitsSpace (OnePoint TopologyByExample.Spaces.WilanskyUltrafilterSpace.Space)) :=
     TopologyByExample.Spaces.WilanskyUltrafilterSpace.not_uniqueSequentialLimits_onePoint
+-- opc-wilansky-ultrafilter-space: gdelta-points = false
+example : ¬(∀ x : (OnePoint TopologyByExample.Spaces.WilanskyUltrafilterSpace.Space), IsGδ ({x} : Set (OnePoint TopologyByExample.Spaces.WilanskyUltrafilterSpace.Space))) :=
+    fun h ↦ by have := TopologyByExample.t1Space_of_gdeltaPoints h; exact (ne_of_gt (lt_of_lt_of_le (Cardinal.aleph0_lt_continuum.trans (Cardinal.cantor _)) TopologyByExample.Cardinals.Standard.opcWilansky_pseudocharacter)) (TopologyByExample.Cardinals.pseudocharacter_eq_aleph0_iff.mpr h)
+-- opc-wilansky-ultrafilter-space: countable-spread = false
+example : ¬(TopologyByExample.CountableSpread (OnePoint TopologyByExample.Spaces.WilanskyUltrafilterSpace.Space)) :=
+    mt TopologyByExample.Cardinals.spread_eq_aleph0_iff.mpr (ne_of_gt (lt_of_lt_of_le (Cardinal.aleph0_lt_continuum.trans (Cardinal.cantor _)) TopologyByExample.Cardinals.Standard.opcWilansky_spread))
+-- opc-wilansky-ultrafilter-space: cardinality-2-to-c = true
+example : Cardinal.mk (OnePoint TopologyByExample.Spaces.WilanskyUltrafilterSpace.Space) = 2 ^ Cardinal.continuum :=
+    TopologyByExample.Cardinals.Standard.opcWilansky_size
+-- opc-wilansky-ultrafilter-space: countable-tightness = true
+example : TopologyByExample.CountablyTightSpace (OnePoint TopologyByExample.Spaces.WilanskyUltrafilterSpace.Space) :=
+    TopologyByExample.Cardinals.tightness_eq_aleph0_iff.mp (le_antisymm TopologyByExample.Cardinals.Standard.opcWilansky_tightness (TopologyByExample.Cardinals.aleph0_le_tightness _))
 -- Condition nonempty of opc-wilansky-ultrafilter-space
 example : Nonempty (OnePoint TopologyByExample.Spaces.WilanskyUltrafilterSpace.Space) :=
     inferInstance
@@ -2876,6 +2914,15 @@ example : TopologyByExample.UltraconnectedSpace TopologyByExample.OpenNatTychono
 -- open-nat-tychonoff-plank: weakly-locally-compact = true
 example : WeaklyLocallyCompactSpace TopologyByExample.OpenNatTychonoffPlank :=
     TopologyByExample.OpenNatExtension.weaklyLocallyCompact
+-- open-nat-tychonoff-plank: cardinality-aleph-one = true
+example : Cardinal.mk TopologyByExample.OpenNatTychonoffPlank = Cardinal.aleph 1 :=
+    TopologyByExample.Cardinals.Standard.mk_openNatTychonoff
+-- open-nat-tychonoff-plank: weight-at-most-c = true
+example : TopologyByExample.WeightAtMostContinuum TopologyByExample.OpenNatTychonoffPlank :=
+    TopologyByExample.Cardinals.weight_le_continuum_iff.mp (TopologyByExample.Cardinals.Standard.weight_openNatTychonoff.trans Cardinal.aleph_one_le_continuum)
+-- open-nat-tychonoff-plank: countable-pi-character = false
+example : ¬(TopologyByExample.CountablePiCharacter TopologyByExample.OpenNatTychonoffPlank) :=
+    mt TopologyByExample.Cardinals.piCharacter_eq_aleph0_iff.mpr (ne_of_gt (lt_of_lt_of_le (Cardinal.aleph0_lt_aleph_one) TopologyByExample.Cardinals.Standard.piCharacter_openNatTychonoff))
 -- Condition nonempty of open-nat-tychonoff-plank
 example : Nonempty TopologyByExample.OpenNatTychonoffPlank :=
     TopologyByExample.OpenNatTychonoffPlank.nonempty

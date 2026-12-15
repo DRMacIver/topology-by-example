@@ -11,7 +11,8 @@ class CardinalTables:
     symbols = cf.SYMBOLS
     orders = cf.ORDERS
     namespace = cf.NS
-    keys = (*cf.FUNCTIONS, "aleph0", "aleph1", "c", "power")
+    keys = (*cf.FUNCTIONS, *(k for k in cf.CONSTANTS if k not in cf.SMALL))
+    conditional = tuple(rule for rule in cf.RULES if rule.theorem.startswith("Standard."))
 
     def __init__(self, content, published):
         self.ledger = Ledger(content.root.parent)
@@ -30,6 +31,15 @@ class CardinalTables:
                                   for b in cf.BRIDGES.values()})
         self.explanations[cf.NS + "card"] = "Infinite floor"
         self.explanations["Cardinal.aleph_one_le_iff"] = "Successor of ℵ₀"
+        for k, (lo, hi, lower, upper) in cf.INTERVALS.items():
+            self.explanations[lower] = f"{cf.SYMBOLS[lo]} ≤ {cf.SYMBOLS[k]}"
+            self.explanations[upper] = f"{cf.SYMBOLS[k]} ≤ {cf.SYMBOLS[hi]}"
+        self.explanations.update({
+            "Order.succ_le_iff": "Successor bound", "Order.lt_succ_iff": "Successor bound",
+            "Cardinal.power_le_power_left": "Monotonicity of exponentiation",
+            cf.STANDARD + "continuum_lt_dominatingReal": "𝔠 < cof(ℕ^𝔠, ≤)",
+            cf.STANDARD + "dominatingReal_le_power": "cof(ℕ^𝔠, ≤) ≤ 2^𝔠",
+        })
         for rule in cf.RULES:
             if rule.needs:
                 self.explanations[cf.NS + rule.theorem] = f"Bound on {cf.SYMBOLS[rule.left]}"
@@ -56,8 +66,9 @@ class CardinalTables:
             for key, v in p.values.items():
                 if v.exact:
                     self.counts[key] += 1
-                if (v.lower and v.upper and v.lower.term == "aleph1" and v.upper.term == "c"
-                        and not (v.lower.strict or v.upper.strict)
+                if (not v.domain and v.exact not in {"aleph1", "c"}
+                        and p.order.compare("aleph1", key) in {"≤", "="}
+                        and p.order.compare(key, "c") in {"≤", "="}
                         and consistency_covered(published, (*req, "ch"))):
                     self.ch.add((sid, key))
                 proof = v.proof

@@ -64,6 +64,7 @@ import TopologyByExample.Theorems.CofiniteTopology
 import TopologyByExample.Theorems.CoherentOpenUnion
 import TopologyByExample.Theorems.CollectionwiseNormal
 import TopologyByExample.Theorems.CompactAbelian.ProductChars
+import TopologyByExample.Theorems.CompactHausdorffProperties
 import TopologyByExample.Theorems.CompactPathlessCone
 import TopologyByExample.Theorems.CompactnessVariants
 import TopologyByExample.Theorems.CompletelyNormalCoherent
@@ -531,8 +532,9 @@ private theorem factNXTQY6IXF544 : T2Space (spHV7A7TOFQEIA) :=
   propLogicWZFWVUAVDWQS _ _ _ Shared01.factXBZPXOXY5VBP factMMY3VN6GXYDO («conditional_rule.sum-t2» (X := (TopologyByExample.CantorCubeTwoToC.Space)) (Y := (Circle × unitInterval)))
 private theorem factACYY7AYTYMQP : TopologyByExample.CompactOpenHomeoGroup (spHV7A7TOFQEIA) :=
   propLogicB6XQEAJICZUX _ _ _ factQRCEIM24TYAB factNXTQY6IXF544 (fun _ _ ↦ «conditional_rule.compact-t2-implies-compact-open-homeo-group» (X := (spHV7A7TOFQEIA)))
+private theorem fact3ZDTAQPN7RKZ : TopologyByExample.ContainsBetaNat TopologyByExample.CantorCubeTwoToC.Space := TopologyByExample.CantorCubeTwoToC.containsBetaNat
 private theorem factILACWWG2SPAU : ¬(CompletelyNormalSpace TopologyByExample.CantorCubeTwoToC.Space) :=
-  propLogic27A7SAUGIGCQ _ _ Shared01.fact3ZDTAQPN7RKZ (fun _ ↦ «conditional_rule.contains-beta-nat-implies-not-completely-normal» (X := (TopologyByExample.CantorCubeTwoToC.Space)))
+  propLogic27A7SAUGIGCQ _ _ fact3ZDTAQPN7RKZ (fun _ ↦ «conditional_rule.contains-beta-nat-implies-not-completely-normal» (X := (TopologyByExample.CantorCubeTwoToC.Space)))
 private theorem factS4YV24X5KP5V : ¬(PerfectlyNormalSpace TopologyByExample.CantorCubeTwoToC.Space) :=
   propLogicBTI3WTX5LYSO _ _ factILACWWG2SPAU (fun _ ↦ «conditional_rule.perfectly-normal-implies-completely-normal» (X := (TopologyByExample.CantorCubeTwoToC.Space)))
 private theorem factWWQCEFJX4WJT : ¬(LocallyConnectedSpace TopologyByExample.CantorCubeTwoToC.Space) :=

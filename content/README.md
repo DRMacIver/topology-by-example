@@ -1167,12 +1167,16 @@ Constants in `cardinals.CONSTANTS` include `aleph0`, `aleph1`, `c` (the continuu
 and `power` (two to the continuum). Write each numeral as a quoted string.
 The relations are `=`, `≤` and `<`. A family member denotes its chosen example.
 Only use pseudocharacter with verified T₁. Give the fully qualified name of
-a theorem proving the statement at the space's Lean type. Include its module
-among the cardinal check imports in `content_lean.py` if needed.
+a theorem proving the statement at the space's Lean type. Put its module under
+`Cardinals/` to include it in import discovery. For a new symbolic constant,
+supply its expression in `cardinal_lean.py` and its proven bounds in
+`cardinals.py`. The generator checks these bounds before they are used.
 
 The generated CardinalFunctions check verifies these declarations, the binary
 property equivalences and the inequality rules in `cardinals.py`. Regenerate
-using `uv run tools/gen_content_check.py`. Do not repeat values already implied
+using `uv run tools/gen_content_check.py`. When a direct proof supplies a
+binary property, its projection joins the ordinary grid. Regenerate affected
+study bundles with `uv run tools/gen_study_bundles.py`. Do not repeat values already implied
 by the property profile and comparison rules. In particular, leave an unchecked
 value absent. A serious unsuccessful attempt belongs in the open problems
 catalogue, distinguishing a formalisation gap from a mathematical question.

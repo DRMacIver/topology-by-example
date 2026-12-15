@@ -9,7 +9,19 @@ public import TopologyByExample.Prelude
 public import TopologyByExample.Axioms.BinarySouslinTree
 public import TopologyByExample.Axioms.Diamond
 public import TopologyByExample.Axioms.TowerNumber
+public import TopologyByExample.Cardinals.Bases
+public import TopologyByExample.Cardinals.Basic
+public import TopologyByExample.Cardinals.CountableExtent
 public import TopologyByExample.Cardinals.Sizes
+public import TopologyByExample.Cardinals.StandardArens
+public import TopologyByExample.Cardinals.StandardBox
+public import TopologyByExample.Cardinals.StandardDominatingReal
+public import TopologyByExample.Cardinals.StandardExtraFort
+public import TopologyByExample.Cardinals.StandardLargeFans
+public import TopologyByExample.Cardinals.StandardQualitative
+public import TopologyByExample.Cardinals.StandardSequentialFan
+public import TopologyByExample.Cardinals.StandardStoneHyper
+public import TopologyByExample.Cardinals.StandardTail
 public import TopologyByExample.Operators.ClosedExtension
 public import TopologyByExample.Operators.CofinitePoint
 public import TopologyByExample.Operators.CoreExtensionTransfers
@@ -269,6 +281,7 @@ public import TopologyByExample.Theorems.PSpaces
 public import TopologyByExample.Theorems.PSpacesPermanence
 public import TopologyByExample.Theorems.PairVectors
 public import TopologyByExample.Theorems.Paracompactness
+public import TopologyByExample.Theorems.PiBases
 public import TopologyByExample.Theorems.PointGames
 public import TopologyByExample.Theorems.PolishBiconnectedDispersion
 public import TopologyByExample.Theorems.PolishBiconnectedVL.JumpStrip
@@ -818,6 +831,9 @@ example : ¬(WeaklyLocallyCompactSpace TopologyByExample.BoxRealPower.Space) :=
 -- countable-box-product-reals: weight-at-most-c = true
 example : TopologyByExample.WeightAtMostContinuum TopologyByExample.BoxRealPower.Space :=
     TopologyByExample.BoxRealPower.weightAtMostContinuum
+-- countable-box-product-reals: countable-pi-character = false
+example : ¬(TopologyByExample.CountablePiCharacter TopologyByExample.BoxRealPower.Space) :=
+    mt TopologyByExample.Cardinals.piCharacter_eq_aleph0_iff.mpr (ne_of_gt (lt_of_lt_of_le (lt_of_lt_of_le Cardinal.aleph0_lt_aleph_one TopologyByExample.Cardinals.Standard.aleph_one_le_dominating) TopologyByExample.Cardinals.Standard.box_piCharacter))
 -- Result countable-box-product-reals/first-coordinate-split: Splitting off the first coordinate
 noncomputable example := @TopologyByExample.BoxRealPower.headTailHomeomorph
 assert_standard_axioms TopologyByExample.BoxRealPower.headTailHomeomorph
@@ -1274,6 +1290,9 @@ example : TopologyByExample.WeightAtMostContinuum TopologyByExample.FortissimoSi
 -- fortissimo-sierpinski: well-based = true
 example : TopologyByExample.RadialMore.WellBased TopologyByExample.FortissimoSierpinski :=
     TopologyByExample.RadialMore.fortS
+-- fortissimo-sierpinski: countable-pi-character = true
+example : TopologyByExample.CountablePiCharacter TopologyByExample.FortissimoSierpinski :=
+    TopologyByExample.Cardinals.piCharacter_eq_aleph0_iff.mp (le_antisymm TopologyByExample.Cardinals.Standard.fortSierpinski_piCharacter (TopologyByExample.Cardinals.aleph0_le_piCharacter _))
 -- Result fortissimo-sierpinski/gluing: Gluing the fortissimo space and Sierpiński space
 noncomputable example := @TopologyByExample.FortissimoSierpinski.isQuotientMap_glue_and_glue_eq_glue_iff
 assert_standard_axioms TopologyByExample.FortissimoSierpinski.isQuotientMap_glue_and_glue_eq_glue_iff
@@ -2042,6 +2061,9 @@ example : TopologyByExample.UltraconnectedSpace TopologyByExample.OmegaOneTailOp
 -- omega-one-tail-open-nat-hewitt-star: weakly-locally-compact = true
 example : WeaklyLocallyCompactSpace TopologyByExample.OmegaOneTailOpenNatHewittStar :=
     TopologyByExample.OpenProblems.Solutions.TailSweep.weaklyLocallyCompact
+-- omega-one-tail-open-nat-hewitt-star: lindelof = false
+example : ¬(LindelofSpace TopologyByExample.OmegaOneTailOpenNatHewittStar) :=
+    mt TopologyByExample.Cardinals.lindelofDegree_eq_aleph0_iff.mpr (ne_of_gt (lt_of_lt_of_le (Cardinal.aleph0_lt_aleph_one) TopologyByExample.Cardinals.Standard.lindelofDegree_tail.ge))
 -- Condition nonempty of omega-one-tail-open-nat-hewitt-star
 example : Nonempty TopologyByExample.OmegaOneTailOpenNatHewittStar :=
     TopologyByExample.OmegaOneTailOpenNatHewittStar.nonempty
@@ -2086,6 +2108,9 @@ example : ¬(TopologyByExample.SemiregularSpace (OnePoint TopologyByExample.Aren
 -- opc-arens-fort: weak-hausdorff = false
 example : ¬(TopologyByExample.WeakHausdorffSpace (OnePoint TopologyByExample.ArensFort)) :=
     TopologyByExample.OpcArensFort.not_weakHausdorff
+-- opc-arens-fort: first-countable = false
+example : ¬(FirstCountableTopology (OnePoint TopologyByExample.ArensFort)) :=
+    mt TopologyByExample.Cardinals.character_eq_aleph0_iff.mpr (ne_of_gt (lt_of_lt_of_le (lt_of_lt_of_le Cardinal.aleph0_lt_aleph_one TopologyByExample.Cardinals.Standard.aleph_one_le_dominating) TopologyByExample.Cardinals.Standard.opc_arensFort_character.ge))
 -- Result opc-arens-fort/compact-sets-finite: Compact subsets of the Arens–Fort space are finite
 noncomputable example := @TopologyByExample.ArensFort.finite_of_isCompact
 assert_standard_axioms TopologyByExample.ArensFort.finite_of_isCompact
@@ -2268,6 +2293,24 @@ example : T2Space TopologyByExample.ContinuumSequentialFan :=
 -- real-indexed-sequential-fan: weight-at-most-c = false
 example : ¬(TopologyByExample.WeightAtMostContinuum TopologyByExample.ContinuumSequentialFan) :=
     TopologyByExample.ContinuumSequentialFan.not_weightAtMostContinuum
+-- real-indexed-sequential-fan: countable-chain-condition = false
+example : ¬(∀ S : Set (Set TopologyByExample.ContinuumSequentialFan), (∀ s ∈ S, IsOpen s ∧ s.Nonempty) → S.PairwiseDisjoint id → S.Countable) :=
+    mt TopologyByExample.Cardinals.cellularity_eq_aleph0_iff.mpr (ne_of_gt (lt_of_lt_of_le (Cardinal.aleph0_lt_continuum) TopologyByExample.Cardinals.Standard.LargeFans.real_cellularity))
+-- real-indexed-sequential-fan: countable-extent = false
+example : ¬(∀ s : Set TopologyByExample.ContinuumSequentialFan, ¬ s.Countable → ∃ x, AccPt x (𝓟 s)) :=
+    mt TopologyByExample.Cardinals.extent_eq_aleph0_iff.mpr (ne_of_gt (lt_of_lt_of_le (Cardinal.aleph0_lt_continuum) TopologyByExample.Cardinals.Standard.LargeFans.real_extent))
+-- real-indexed-sequential-fan: first-countable = false
+example : ¬(FirstCountableTopology TopologyByExample.ContinuumSequentialFan) :=
+    mt TopologyByExample.Cardinals.character_eq_aleph0_iff.mpr (ne_of_gt (lt_of_lt_of_le (Cardinal.aleph0_lt_continuum.trans TopologyByExample.Cardinals.Standard.continuum_lt_dominatingReal) TopologyByExample.Cardinals.Standard.LargeFans.real_character.ge))
+-- real-indexed-sequential-fan: countable-pi-character = true
+example : TopologyByExample.CountablePiCharacter TopologyByExample.ContinuumSequentialFan :=
+    TopologyByExample.Cardinals.piCharacter_eq_aleph0_iff.mp (le_antisymm TopologyByExample.Cardinals.Standard.LargeFans.real_piCharacter (TopologyByExample.Cardinals.aleph0_le_piCharacter _))
+-- real-indexed-sequential-fan: gdelta-points = true
+example : ∀ x : TopologyByExample.ContinuumSequentialFan, IsGδ ({x} : Set TopologyByExample.ContinuumSequentialFan) :=
+    TopologyByExample.Cardinals.pseudocharacter_eq_aleph0_iff.mp (TopologyByExample.Cardinals.Standard.LargeFans.real_pseudocharacter)
+-- real-indexed-sequential-fan: countable-tightness = true
+example : TopologyByExample.CountablyTightSpace TopologyByExample.ContinuumSequentialFan :=
+    TopologyByExample.Cardinals.tightness_eq_aleph0_iff.mp (le_antisymm TopologyByExample.Cardinals.Standard.LargeFans.real_tightness (TopologyByExample.Cardinals.aleph0_le_tightness _))
 -- Condition nonempty of real-indexed-sequential-fan
 example : Nonempty TopologyByExample.ContinuumSequentialFan :=
     TopologyByExample.ContinuumSequentialFan.instNonempty
@@ -2528,6 +2571,9 @@ noncomputable example : TopologicalSpace (TopologyByExample.SequentialFan × ℚ
 -- sequential-fan-times-rationals: sequential = false
 example : ¬(SequentialSpace (TopologyByExample.SequentialFan × ℚ)) :=
     TopologyByExample.CoreProductTransfers.sequentialFanTimesRationals_not_sequentialSpace
+-- sequential-fan-times-rationals: first-countable = false
+example : ¬(FirstCountableTopology (TopologyByExample.SequentialFan × ℚ)) :=
+    mt TopologyByExample.Cardinals.character_eq_aleph0_iff.mpr (ne_of_gt (lt_of_lt_of_le (lt_of_lt_of_le Cardinal.aleph0_lt_aleph_one TopologyByExample.Cardinals.Standard.aleph_one_le_dominating) TopologyByExample.Cardinals.Standard.Fan.character_rat.ge))
 -- Condition nonempty of sequential-fan-times-rationals
 example : Nonempty (TopologyByExample.SequentialFan × ℚ) :=
     inferInstance
@@ -2559,6 +2605,9 @@ noncomputable example : TopologicalSpace (TopologyByExample.SingleUltrafilter (F
 -- single-ultrafilter-square: extremally-disconnected = false
 example : ¬(ExtremallyDisconnected (TopologyByExample.SingleUltrafilter (Filter.hyperfilter ℕ) × TopologyByExample.SingleUltrafilter (Filter.hyperfilter ℕ))) :=
     TopologyByExample.CoreProductTransfers.singleUltrafilterSquare_not_extremallyDisconnected
+-- single-ultrafilter-square: first-countable = false
+example : ¬(FirstCountableTopology (TopologyByExample.SingleUltrafilter (Filter.hyperfilter ℕ) × TopologyByExample.SingleUltrafilter (Filter.hyperfilter ℕ))) :=
+    mt TopologyByExample.Cardinals.character_eq_aleph0_iff.mpr (ne_of_gt (lt_of_lt_of_le (lt_of_lt_of_le Cardinal.aleph0_lt_aleph_one TopologyByExample.Cardinals.Standard.aleph_one_le_hyperCharacter) TopologyByExample.Cardinals.Standard.singleSquare_character.ge))
 -- Condition nonempty of single-ultrafilter-square
 example : Nonempty (TopologyByExample.SingleUltrafilter (Filter.hyperfilter ℕ) × TopologyByExample.SingleUltrafilter (Filter.hyperfilter ℕ)) :=
     ⟨(none, none)⟩

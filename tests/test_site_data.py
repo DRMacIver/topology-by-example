@@ -815,3 +815,30 @@ def test_cardinal_bridges_close_in_both_directions(built):
             value = profile.order.binary(pid)
             if value is not None:
                 assert (pid if value else "~" + pid) in literals, (sid, pid, value)
+
+
+@pytest.mark.integration
+def test_cardinal_examples_and_finite_realisation(built):
+    tables = built.site.cardinals
+    assert len(tables.keys) == len(set(tables.keys))
+    for key in ("uniformWeight", "logPower", "dominatingOne", "dominatingReal", "powerOne"):
+        assert key in tables.keys
+    # New families may begin with only partial information.
+    assert sum(all(v.exact or v.domain == "Undefined outside T₁" for v in p.values.values())
+               for sid, p in tables.profiles.items() if built.site.c.spaces[sid].family) >= 51
+    for sid, key, expected in (
+        ("line-power-set-many-origins", "extent", "power"),
+        ("line-uncountably-many-origins", "lindelofDegree", "c"),
+        ("arens-fort-space", "character", "dominating"),
+        ("cocountable-reals", "networkWeight", "sepCountable"),
+        ("continuum-sequential-fan", "character", "dominatingReal"),
+        ("cantor-cube-two-to-c", "density", "logPower"),
+        ("uniform-ultrafilter-doubled-cantor", "weight", "uniformWeight"),
+    ):
+        assert tables.profiles[sid].values[key].exact == expected
+    assert ("line-power-set-many-origins", "extent") in tables.witness
+    remainder = tables.profiles["stone-cech-remainder"].values["piCharacter"]
+    assert (remainder.lower.term, remainder.upper.term) == ("cofContinuum", "c")
+    grid = (built.out / "cardinals" / "index.html").read_text()
+    assert 'id="finite-test"' in grid and "first occur at 47 points" in grid
+    assert 'id="symbols"' in grid and "sepω(𝔠)" in grid

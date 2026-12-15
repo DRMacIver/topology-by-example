@@ -10,6 +10,7 @@ public import TopologyByExample.Axioms.SetTheoryFoundation
 public import TopologyByExample.Axioms.TowerNumber
 public import TopologyByExample.Cardinals.Basic
 public import TopologyByExample.Cardinals.Inequalities
+public import TopologyByExample.Cardinals.StandardQualitative
 public import TopologyByExample.ForbiddenTriples.Cardinals
 public import TopologyByExample.ForbiddenTriples.Games
 public import TopologyByExample.ForbiddenTriples.GamesCompact
@@ -669,6 +670,10 @@ example (X : Type u) [TopologicalSpace X] [AlexandrovDiscrete X] (h2 : TopologyB
 -- algebraic-domain-characterisation: Characterisation of algebraic domains as sober $B$-spaces
 noncomputable example := @TopologyByExample.bSpace_dSpace_iff_algebraicDcpo_scott
 assert_standard_axioms TopologyByExample.bSpace_dSpace_iff_algebraicDcpo_scott
+-- almost-discrete-density-bounds-size: Density bounds the size of an almost discrete space
+example (X : Type u) [TopologicalSpace X] [TopologyByExample.AlmostDiscreteSpace X] (h2 : TopologyByExample.Cardinals.density X ≤ Cardinal.continuum) :
+    Cardinal.mk X ≤ Cardinal.continuum :=
+    TopologyByExample.Cardinals.Standard.mk_le_continuum_of_almostDiscrete h2
 -- almost-discrete-implies-abelian-fundamental-group: Almost discrete spaces have abelian fundamental groups
 example (X : Type u) [TopologicalSpace X] [TopologyByExample.AlmostDiscreteSpace X] :
     TopologyByExample.AbelianFundamentalGroupSpace X :=
@@ -1387,6 +1392,10 @@ example (X : Type u) [TopologicalSpace X] [CompactSpace X] [TopologyByExample.Em
 example (X : Type u) [TopologicalSpace X] [CompactSpace X] [FirstCountableTopology X] [T1Space X] :
     Cardinal.mk X ≤ Cardinal.continuum :=
     TopologyByExample.OpenProblemTheorems.gryzlov_compact_firstCountable_t1_card_le_continuum
+-- compact-hausdorff-countable-network-second-countable: A countable network suffices for compact Hausdorff spaces
+example (X : Type u) [TopologicalSpace X] [CompactSpace X] [T2Space X] [TopologyByExample.CountableNetwork X] :
+    SecondCountableTopology X :=
+    TopologyByExample.Cardinals.Standard.secondCountable_of_compact
 -- compact-hausdorff-implies-realcompact: Compact Hausdorff spaces are realcompact
 example (X : Type u) [TopologicalSpace X] [CompactSpace X] [T2Space X] :
     TopologyByExample.RealcompactSpace X :=

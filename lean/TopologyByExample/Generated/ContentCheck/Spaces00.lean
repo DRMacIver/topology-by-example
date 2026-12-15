@@ -9,6 +9,15 @@ public import TopologyByExample.Prelude
 public import TopologyByExample.Axioms.BinarySouslinTree
 public import TopologyByExample.Axioms.Diamond
 public import TopologyByExample.Axioms.TowerNumber
+public import TopologyByExample.Cardinals.Bases
+public import TopologyByExample.Cardinals.Basic
+public import TopologyByExample.Cardinals.CountableSpread
+public import TopologyByExample.Cardinals.StandardCubeValues
+public import TopologyByExample.Cardinals.StandardMixedProducts
+public import TopologyByExample.Cardinals.StandardQualitative
+public import TopologyByExample.Cardinals.StandardSequentialFan
+public import TopologyByExample.Cardinals.StandardSimpleProducts
+public import TopologyByExample.Cardinals.StandardStoneHyper
 public import TopologyByExample.Operators.ClosedExtension
 public import TopologyByExample.Operators.CorePowerTransfers
 public import TopologyByExample.Operators.CountablePower
@@ -215,6 +224,7 @@ public import TopologyByExample.Theorems.CountableDispersionSet
 public import TopologyByExample.Theorems.CountableEndomorphisms
 public import TopologyByExample.Theorems.CountableExtentEmbeddings
 public import TopologyByExample.Theorems.CountableMapsPairs
+public import TopologyByExample.Theorems.CountableSpread
 public import TopologyByExample.Theorems.CoverGames
 public import TopologyByExample.Theorems.CoverMore
 public import TopologyByExample.Theorems.CoverMorePara
@@ -250,6 +260,7 @@ public import TopologyByExample.Theorems.EndomorphismMore
 public import TopologyByExample.Theorems.EndomorphismSeries
 public import TopologyByExample.Theorems.EuclideanCharts
 public import TopologyByExample.Theorems.EuclideanEmbedding
+public import TopologyByExample.Theorems.EventualBounds
 public import TopologyByExample.Theorems.ExcludedPointTopologies
 public import TopologyByExample.Theorems.ExtensionDispersion
 public import TopologyByExample.Theorems.ExtremallyDisconnectedOrder
@@ -264,6 +275,7 @@ public import TopologyByExample.Theorems.FixedPointProperty
 public import TopologyByExample.Theorems.FortSpaces
 public import TopologyByExample.Theorems.FortissimoSpaces
 public import TopologyByExample.Theorems.FullNormality
+public import TopologyByExample.Theorems.GDeltaProperties
 public import TopologyByExample.Theorems.GeneralTopologyDefinitions
 public import TopologyByExample.Theorems.GenericPoints
 public import TopologyByExample.Theorems.GridProperties
@@ -786,6 +798,9 @@ example : ∃ s : Set (ℕ → WithDiscreteTopology ℝ), IsClosed s ∧ IsDiscr
 -- baire-metric-c: countable-extent = false
 example : ¬(∀ s : Set (ℕ → WithDiscreteTopology ℝ), ¬ s.Countable → ∃ x, AccPt x (𝓟 s)) :=
     TopologyByExample.BaireMetricC.not_countableExtent
+-- baire-metric-c: countable-chain-condition = false
+example : ¬(∀ S : Set (Set (ℕ → WithDiscreteTopology ℝ)), (∀ s ∈ S, IsOpen s ∧ s.Nonempty) → S.PairwiseDisjoint id → S.Countable) :=
+    mt TopologyByExample.Cardinals.cellularity_eq_aleph0_iff.mpr (ne_of_gt (lt_of_lt_of_le (Cardinal.aleph0_lt_continuum) TopologyByExample.Cardinals.Standard.baireMetric_cellularity))
 -- Result baire-metric-c/baire-metric: The Baire metric induces the topology
 noncomputable example := @TopologyByExample.BaireMetricC.exists_metricSpace_baireDist
 assert_standard_axioms TopologyByExample.BaireMetricC.exists_metricSpace_baireDist
@@ -1192,6 +1207,21 @@ noncomputable example : TopologicalSpace (ℕ → OnePoint TopologyByExample.Seq
 -- countable-power-opc-sequential-fan: kc-space = false
 example : ¬(TopologyByExample.KCSpace (ℕ → OnePoint TopologyByExample.SequentialFan)) :=
     TopologyByExample.CorePowerTransfers.not_kcSpace_pi_nat_opcSequentialFan
+-- countable-power-opc-sequential-fan: first-countable = false
+example : ¬(FirstCountableTopology (ℕ → OnePoint TopologyByExample.SequentialFan)) :=
+    mt TopologyByExample.Cardinals.character_eq_aleph0_iff.mpr (ne_of_gt (lt_of_lt_of_le (lt_of_lt_of_le Cardinal.aleph0_lt_aleph_one TopologyByExample.Cardinals.Standard.aleph_one_le_dominating) TopologyByExample.Cardinals.Standard.Fan.character_power_opc))
+-- countable-power-opc-sequential-fan: countable-network = true
+example : TopologyByExample.CountableNetwork (ℕ → OnePoint TopologyByExample.SequentialFan) :=
+    TopologyByExample.Cardinals.networkWeight_eq_aleph0_iff.mp (le_antisymm TopologyByExample.Cardinals.Standard.Fan.networkWeight_power_opc (TopologyByExample.Cardinals.aleph0_le_networkWeight _))
+-- countable-power-opc-sequential-fan: countable-pi-weight = true
+example : TopologyByExample.CountablePiWeight (ℕ → OnePoint TopologyByExample.SequentialFan) :=
+    TopologyByExample.Cardinals.piWeight_eq_aleph0_iff.mp (le_antisymm TopologyByExample.Cardinals.Standard.Fan.piWeight_power_opc (TopologyByExample.Cardinals.aleph0_le_piWeight _))
+-- countable-power-opc-sequential-fan: gdelta-points = true
+example : ∀ x : (ℕ → OnePoint TopologyByExample.SequentialFan), IsGδ ({x} : Set (ℕ → OnePoint TopologyByExample.SequentialFan)) :=
+    TopologyByExample.Cardinals.pseudocharacter_eq_aleph0_iff.mp (le_antisymm TopologyByExample.Cardinals.Standard.Fan.pseudocharacter_power_opc (TopologyByExample.Cardinals.aleph0_le_pseudocharacter _))
+-- countable-power-opc-sequential-fan: weight-at-most-c = true
+example : TopologyByExample.WeightAtMostContinuum (ℕ → OnePoint TopologyByExample.SequentialFan) :=
+    TopologyByExample.Cardinals.weight_le_continuum_iff.mp (TopologyByExample.Cardinals.Standard.Fan.weight_power_opc.trans (TopologyByExample.CardinalCharacteristics.dominatingNumber_le_continuum))
 -- Condition nonempty of countable-power-opc-sequential-fan
 example : Nonempty (ℕ → OnePoint TopologyByExample.SequentialFan) :=
     inferInstance
@@ -2352,6 +2382,21 @@ example : ¬(NormalSpace (TopologyByExample.OmegaOne × TopologyByExample.Contin
 -- omega-one-times-continuum-cube: sequentially-compact = false
 example : ¬(SeqCompactSpace (TopologyByExample.OmegaOne × TopologyByExample.ContinuumCube)) :=
     TopologyByExample.ContinuumCubeProducts.not_seqCompactSpace_prod TopologyByExample.OmegaOne
+-- omega-one-times-continuum-cube: countable-pi-character = false
+example : ¬(TopologyByExample.CountablePiCharacter (TopologyByExample.OmegaOne × TopologyByExample.ContinuumCube)) :=
+    mt TopologyByExample.Cardinals.piCharacter_eq_aleph0_iff.mpr (ne_of_gt (lt_of_lt_of_le (Cardinal.aleph0_lt_continuum) TopologyByExample.Cardinals.Standard.omegaOneCube_piCharacter))
+-- omega-one-times-continuum-cube: gdelta-points = false
+example : ¬(∀ x : (TopologyByExample.OmegaOne × TopologyByExample.ContinuumCube), IsGδ ({x} : Set (TopologyByExample.OmegaOne × TopologyByExample.ContinuumCube))) :=
+    fun h ↦ by have := TopologyByExample.t1Space_of_gdeltaPoints h; exact (ne_of_gt (lt_of_lt_of_le (Cardinal.aleph0_lt_continuum) TopologyByExample.Cardinals.Standard.omegaOneCube_pseudocharacter)) (TopologyByExample.Cardinals.pseudocharacter_eq_aleph0_iff.mpr h)
+-- omega-one-times-continuum-cube: countable-spread = false
+example : ¬(TopologyByExample.CountableSpread (TopologyByExample.OmegaOne × TopologyByExample.ContinuumCube)) :=
+    mt TopologyByExample.Cardinals.spread_eq_aleph0_iff.mpr (ne_of_gt (lt_of_lt_of_le (Cardinal.aleph0_lt_continuum) TopologyByExample.Cardinals.Standard.omegaOneCube_spread))
+-- omega-one-times-continuum-cube: countable-tightness = false
+example : ¬(TopologyByExample.CountablyTightSpace (TopologyByExample.OmegaOne × TopologyByExample.ContinuumCube)) :=
+    mt TopologyByExample.Cardinals.tightness_eq_aleph0_iff.mpr (ne_of_gt (lt_of_lt_of_le (Cardinal.aleph0_lt_continuum) TopologyByExample.Cardinals.Standard.omegaOneCube_tightness))
+-- omega-one-times-continuum-cube: density-at-most-c = true
+example : TopologyByExample.Cardinals.density (TopologyByExample.OmegaOne × TopologyByExample.ContinuumCube) ≤ Cardinal.continuum :=
+    TopologyByExample.Cardinals.Standard.omegaOneCube_density.trans Cardinal.aleph_one_le_continuum
 -- Condition nonempty of omega-one-times-continuum-cube
 example : Nonempty (TopologyByExample.OmegaOne × TopologyByExample.ContinuumCube) :=
     inferInstance
@@ -2966,6 +3011,9 @@ example : ¬(∀ s : Set (ℚ × WithDiscreteTopology ℝ), ¬ s.Countable → �
 -- rationals-times-discrete-reals: linearly-orderable = true
 example : ∃ o : LinearOrder (ℚ × WithDiscreteTopology ℝ), @OrderTopology (ℚ × WithDiscreteTopology ℝ) _ o.toPreorder :=
     TopologyByExample.BlockOrders.rationalSum
+-- rationals-times-discrete-reals: countable-chain-condition = false
+example : ¬(∀ S : Set (Set (ℚ × WithDiscreteTopology ℝ)), (∀ s ∈ S, IsOpen s ∧ s.Nonempty) → S.PairwiseDisjoint id → S.Countable) :=
+    mt TopologyByExample.Cardinals.cellularity_eq_aleph0_iff.mpr (ne_of_gt (lt_of_lt_of_le (Cardinal.aleph0_lt_continuum) TopologyByExample.Cardinals.Standard.cellularity_rationals_discReal))
 -- real-direct-sum
 noncomputable example : TopologicalSpace TopologyByExample.RealDirectSum := inferInstance
 -- real-direct-sum: admits-topological-group-structure = true
@@ -3291,6 +3339,24 @@ example : ¬(TopologyByExample.WeightAtMostContinuum TopologyByExample.OpenProbl
 -- sigma-product-cantor-cube-powerset-reals: zero-dimensional = true
 example : ZeroDimensionalSpace TopologyByExample.OpenProblemFrontierSpaces.SigmaProductCantorCubePowersetReals :=
     TopologyByExample.BasicSeparation.sigmaProduct_zeroDimensional
+-- sigma-product-cantor-cube-powerset-reals: density-at-most-c = false
+example : ¬(TopologyByExample.Cardinals.density TopologyByExample.OpenProblemFrontierSpaces.SigmaProductCantorCubePowersetReals ≤ Cardinal.continuum) :=
+    not_le_of_gt ((Cardinal.cantor _).trans_le (TopologyByExample.Cardinals.Standard.sigmaPower_density))
+-- sigma-product-cantor-cube-powerset-reals: separable = false
+example : ¬(TopologicalSpace.SeparableSpace TopologyByExample.OpenProblemFrontierSpaces.SigmaProductCantorCubePowersetReals) :=
+    mt TopologyByExample.Cardinals.density_eq_aleph0_iff.mpr (ne_of_gt (lt_of_lt_of_le (Cardinal.aleph0_lt_continuum.trans (Cardinal.cantor _)) TopologyByExample.Cardinals.Standard.sigmaPower_density))
+-- sigma-product-cantor-cube-powerset-reals: countable-pi-character = false
+example : ¬(TopologyByExample.CountablePiCharacter TopologyByExample.OpenProblemFrontierSpaces.SigmaProductCantorCubePowersetReals) :=
+    mt TopologyByExample.Cardinals.piCharacter_eq_aleph0_iff.mpr (ne_of_gt (lt_of_lt_of_le (Cardinal.aleph0_lt_continuum.trans (Cardinal.cantor _)) TopologyByExample.Cardinals.Standard.sigmaPower_piCharacter))
+-- sigma-product-cantor-cube-powerset-reals: gdelta-points = false
+example : ¬(∀ x : TopologyByExample.OpenProblemFrontierSpaces.SigmaProductCantorCubePowersetReals, IsGδ ({x} : Set TopologyByExample.OpenProblemFrontierSpaces.SigmaProductCantorCubePowersetReals)) :=
+    fun h ↦ by have := TopologyByExample.t1Space_of_gdeltaPoints h; exact (ne_of_gt (lt_of_lt_of_le (Cardinal.aleph0_lt_continuum.trans (Cardinal.cantor _)) TopologyByExample.Cardinals.Standard.sigmaPower_pseudocharacter)) (TopologyByExample.Cardinals.pseudocharacter_eq_aleph0_iff.mpr h)
+-- sigma-product-cantor-cube-powerset-reals: countable-spread = false
+example : ¬(TopologyByExample.CountableSpread TopologyByExample.OpenProblemFrontierSpaces.SigmaProductCantorCubePowersetReals) :=
+    mt TopologyByExample.Cardinals.spread_eq_aleph0_iff.mpr (ne_of_gt (lt_of_lt_of_le (Cardinal.aleph0_lt_continuum.trans (Cardinal.cantor _)) TopologyByExample.Cardinals.Standard.sigmaPower_spread))
+-- sigma-product-cantor-cube-powerset-reals: cardinality-2-to-c = true
+example : Cardinal.mk TopologyByExample.OpenProblemFrontierSpaces.SigmaProductCantorCubePowersetReals = 2 ^ Cardinal.continuum :=
+    TopologyByExample.Cardinals.Standard.sigmaPower_size
 -- Condition nonempty of sigma-product-cantor-cube-powerset-reals
 example : Nonempty TopologyByExample.OpenProblemFrontierSpaces.SigmaProductCantorCubePowersetReals :=
     ⟨⟨fun _ ↦ false, by change {i : Set ℝ | false = true}.Finite; simp⟩⟩
@@ -3314,6 +3380,9 @@ example : TotallySeparatedSpace (TopologyByExample.SingleUltrafilter (Filter.hyp
 -- single-ultrafilter: weakly-locally-compact = false
 example : ¬(WeaklyLocallyCompactSpace (TopologyByExample.SingleUltrafilter (Filter.hyperfilter ℕ))) :=
     TopologyByExample.SingleUltrafilter.not_weaklyLocallyCompactSpace_hyperfilter
+-- single-ultrafilter: first-countable = false
+example : ¬(FirstCountableTopology (TopologyByExample.SingleUltrafilter (Filter.hyperfilter ℕ))) :=
+    mt TopologyByExample.Cardinals.character_eq_aleph0_iff.mpr (ne_of_gt (lt_of_lt_of_le (lt_of_lt_of_le Cardinal.aleph0_lt_aleph_one TopologyByExample.Cardinals.Standard.aleph_one_le_hyperCharacter) TopologyByExample.Cardinals.Standard.single_character.ge))
 -- Result single-ultrafilter/subspace-of-beta-n: A subspace of $\beta\mathbb{N}$
 noncomputable example := @TopologyByExample.SingleUltrafilter.isEmbedding_toUltrafilter_hyperfilter
 assert_standard_axioms TopologyByExample.SingleUltrafilter.isEmbedding_toUltrafilter_hyperfilter
