@@ -116,6 +116,7 @@ public import TopologyByExample.Theorems.CoherentFirstLocal
 public import TopologyByExample.Theorems.CollapseQuotient
 public import TopologyByExample.Theorems.Collectionwise
 public import TopologyByExample.Theorems.CollectionwiseNormal
+public import TopologyByExample.Theorems.CollectionwisePairs
 public import TopologyByExample.Theorems.CompactBiconnectedAndIndiscreteTransfers
 public import TopologyByExample.Theorems.CompactBiconnectedObstructions
 public import TopologyByExample.Theorems.CompactHausdorffBatch13WatsonFleissner
@@ -273,6 +274,7 @@ public import TopologyByExample.Theorems.OrderCountablyMetacompact
 public import TopologyByExample.Theorems.OrderExtra
 public import TopologyByExample.Theorems.OrderIntervals
 public import TopologyByExample.Theorems.OrderMoreCozero
+public import TopologyByExample.Theorems.OrderPairs
 public import TopologyByExample.Theorems.OrderRefinement
 public import TopologyByExample.Theorems.OrderScott
 public import TopologyByExample.Theorems.OrderSeqCompact
@@ -1760,6 +1762,10 @@ assert_standard_axioms TopologyByExample.disjoint_stoneCech_hulls
 example (X : Type u) [TopologicalSpace X] [TopologyByExample.HasDispersionPoint X] [LocallyConnectedSpace X] :
     TopologyByExample.StronglyConnectedSpace X :=
     TopologyByExample.stronglyConnectedSpace_of_hasDispersionPoint_locallyConnected
+-- door-collectionwise-hausdorff-not-discrete-implies-almost-discrete: Nondiscrete collectionwise Hausdorff door spaces are almost discrete
+example (X : Type u) [TopologicalSpace X] [TopologyByExample.DoorSpace X] [TopologyByExample.CollectionwiseHausdorffSpace X] (h3 : ¬(DiscreteTopology X)) :
+    TopologyByExample.AlmostDiscreteSpace X :=
+    TopologyByExample.CollectionwiseHausdorffSpace.almostDiscrete h3
 -- dyadic-completely-normal-implies-metrizable: Completely normal dyadic compacta are metrizable
 example (X : Type u) [TopologicalSpace X] [TopologyByExample.DyadicSpace X] [CompletelyNormalSpace X] :
     TopologicalSpace.MetrizableSpace X :=
@@ -1945,6 +1951,14 @@ example (X : Type u) [TopologicalSpace X] (h1 : IsGδ (Set.diagonal X)) [Compact
 example (X : Type u) [TopologicalSpace X] [TopologyByExample.GeneralizedOrderedSpace X] :
     TopologyByExample.Alpha.Space .one X :=
     TopologyByExample.Alpha.of_go
+-- go-space-implies-countably-metacompact: Every GO-space is countably metacompact
+example (X : Type u) [TopologicalSpace X] [TopologyByExample.GeneralizedOrderedSpace X] :
+    TopologyByExample.CountablyMetacompactSpace X :=
+    TopologyByExample.countablyMetacompact_go
+-- go-space-implies-radial: Every GO-space is radial
+example (X : Type u) [TopologicalSpace X] [TopologyByExample.GeneralizedOrderedSpace X] :
+    TopologyByExample.RadialSpace X :=
+    TopologyByExample.radial_go
 -- good-ordinal-initial-stages: Countable metrizable initial stages of Good’s space
 noncomputable example := @TopologyByExample.GoodDowker.ordinal_initial_segments
 assert_standard_axioms TopologyByExample.GoodDowker.ordinal_initial_segments
@@ -2467,6 +2481,10 @@ assert_standard_axioms TopologyByExample.countable_non_countablyCompact_factors_
 example (X : Type u) [TopologicalSpace X] [NormalSpace X] [TopologyByExample.StronglyConnectedSpace X] :
     TopologyByExample.UltranormalSpace X :=
     TopologyByExample.SatM.ultranormalSpace_of_normal_stronglyConnected
+-- not-at-least-three-points-implies-collectionwise-hausdorff: Spaces with at most two points are collectionwise Hausdorff
+example (X : Type u) [TopologicalSpace X] (h1 : ¬(3 ≤ Cardinal.mk X)) :
+    TopologyByExample.CollectionwiseHausdorffSpace X :=
+    TopologyByExample.CollectionwiseHausdorffSpace.of_small h1
 -- not-separable-implies-countable-dense-homogeneous: Non-separable spaces are vacuously countable dense homogeneous
 example (X : Type u) [TopologicalSpace X] (h1 : ¬(TopologicalSpace.SeparableSpace X)) :
     TopologyByExample.CountableDenseHomogeneousSpace X :=

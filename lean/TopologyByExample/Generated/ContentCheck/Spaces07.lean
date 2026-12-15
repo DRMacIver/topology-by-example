@@ -168,6 +168,7 @@ public import TopologyByExample.Theorems.CofiniteTopology
 public import TopologyByExample.Theorems.CoherentOpenUnion
 public import TopologyByExample.Theorems.Collectionwise
 public import TopologyByExample.Theorems.CollectionwiseNormal
+public import TopologyByExample.Theorems.CollectionwisePairs
 public import TopologyByExample.Theorems.CompactAbelian.ProductChars
 public import TopologyByExample.Theorems.CompactHausdorffBatch3Harvest
 public import TopologyByExample.Theorems.CompactHausdorffExamples
@@ -181,6 +182,7 @@ public import TopologyByExample.Theorems.Connectedness
 public import TopologyByExample.Theorems.ConnectednessExtremes
 public import TopologyByExample.Theorems.CoordinateCardinalities
 public import TopologyByExample.Theorems.CountableDispersionSet
+public import TopologyByExample.Theorems.CountableEndomorphisms
 public import TopologyByExample.Theorems.CountableSpread
 public import TopologyByExample.Theorems.CoverGames
 public import TopologyByExample.Theorems.CoverMorePara
@@ -227,6 +229,7 @@ public import TopologyByExample.Theorems.HomogeneousMore
 public import TopologyByExample.Theorems.IndependentLinkedMatrix
 public import TopologyByExample.Theorems.Indiscrete
 public import TopologyByExample.Theorems.IntervalGaps
+public import TopologyByExample.Theorems.KannanFan
 public import TopologyByExample.Theorems.KappaDowker.Basic
 public import TopologyByExample.Theorems.KappaDowker.Cardinals
 public import TopologyByExample.Theorems.KappaDowker.Normal
@@ -1121,6 +1124,29 @@ example (required_pos_binary_2d_souslin_2d_tree : TopologyByExample.SuslinLine.E
 -- Condition nontrivial of irred-suslin-fedorchuk-77
 example (required_pos_binary_2d_souslin_2d_tree : TopologyByExample.SuslinLine.ExistsBinarySouslinTree) (required_pos_continuum_2d_power_2d_aleph_2d_one : 2 ^ (Cardinal.aleph 1 : Cardinal.{0}) = Cardinal.continuum) (required_pos_splitting_2d_number_2d_aleph_2d_one : TopologyByExample.CardinalCharacteristics.splittingNumber = Cardinal.aleph 1) : Nontrivial (TopologyByExample.IrredSuslinFedorchuk77.Space required_pos_binary_2d_souslin_2d_tree required_pos_splitting_2d_number_2d_aleph_2d_one required_pos_continuum_2d_power_2d_aleph_2d_one) :=
     TopologyByExample.IrredSuslinFedorchuk77.nontrivial required_pos_binary_2d_souslin_2d_tree required_pos_splitting_2d_number_2d_aleph_2d_one required_pos_continuum_2d_power_2d_aleph_2d_one
+-- kannan-fan
+noncomputable example : TopologicalSpace TopologyByExample.KannanFan.Space := inferInstance
+-- kannan-fan: alpha-4 = false
+example : ¬(TopologyByExample.Alpha.Space .four TopologyByExample.KannanFan.Space) :=
+    TopologyByExample.KannanFan.not_alphaFour
+-- kannan-fan: coherent = false
+example : ¬(TopologyByExample.CoherentSpace TopologyByExample.KannanFan.Space) :=
+    TopologyByExample.KannanFan.not_coherent
+-- kannan-fan: countable-endomorphisms = true
+example : TopologyByExample.CountableEndomorphisms TopologyByExample.KannanFan.Space :=
+    TopologyByExample.KannanFan.countableMaps
+-- kannan-fan: t1 = true
+example : T1Space TopologyByExample.KannanFan.Space :=
+    inferInstance
+-- kannan-fan: t2 = false
+example : ¬(T2Space TopologyByExample.KannanFan.Space) :=
+    TopologyByExample.KannanFan.not_t2
+-- Condition nonempty of kannan-fan
+example : Nonempty TopologyByExample.KannanFan.Space :=
+    inferInstance
+-- Condition nontrivial of kannan-fan
+example : Nontrivial TopologyByExample.KannanFan.Space :=
+    inferInstance
 -- khalimsky-omega-one-open
 noncomputable example : TopologicalSpace TopologyByExample.KhalimskyOmegaOneOpen := inferInstance
 -- khalimsky-omega-one-open: connected = true
@@ -2656,6 +2682,9 @@ example : Cardinal.mk TopologyByExample.ThomasPlank = Cardinal.continuum :=
 -- thomas-plank: closed-discrete-continuum = true
 example : ∃ s : Set TopologyByExample.ThomasPlank, IsClosed s ∧ IsDiscrete s ∧ Cardinal.continuum ≤ Cardinal.mk s :=
     TopologyByExample.ThomasPlank.exists_closed_discrete_continuum_le
+-- thomas-plank: collectionwise-hausdorff = false
+example : ¬(TopologyByExample.CollectionwiseHausdorffSpace TopologyByExample.ThomasPlank) :=
+    TopologyByExample.ThomasPlank.not_collectionwiseHausdorff
 -- thomas-plank: countable-chain-condition = false
 example : ¬(∀ S : Set (Set TopologyByExample.ThomasPlank), (∀ s ∈ S, IsOpen s ∧ s.Nonempty) → S.PairwiseDisjoint id → S.Countable) :=
     TopologyByExample.ThomasPlank.not_countableChainCondition

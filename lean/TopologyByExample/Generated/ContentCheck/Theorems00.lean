@@ -101,6 +101,7 @@ public import TopologyByExample.Theorems.CofiniteConnected
 public import TopologyByExample.Theorems.CollapseQuotient
 public import TopologyByExample.Theorems.Collectionwise
 public import TopologyByExample.Theorems.CollectionwiseNormal
+public import TopologyByExample.Theorems.CollectionwisePairs
 public import TopologyByExample.Theorems.CompactAbelian.PeterWeyl
 public import TopologyByExample.Theorems.CompactAbelianAction
 public import TopologyByExample.Theorems.CompactAbelianFinite
@@ -273,6 +274,7 @@ public import TopologyByExample.Theorems.OpenProblemTheorems
 public import TopologyByExample.Theorems.OrderCountablyMetacompact
 public import TopologyByExample.Theorems.OrderExtra
 public import TopologyByExample.Theorems.OrderIntervals
+public import TopologyByExample.Theorems.OrderPairs
 public import TopologyByExample.Theorems.OrderRefinement
 public import TopologyByExample.Theorems.OrderTopology
 public import TopologyByExample.Theorems.OrderTopologyIllustrations
@@ -770,6 +772,9 @@ assert_standard_axioms TopologyByExample.countablyMetacompactSpace_of_closed_dis
 -- closed-discrete-cover-clopen-separation: Clopen separation from countable closed discrete covers
 noncomputable example := @TopologyByExample.exists_isClopen_separator_of_closed_discrete_cover
 assert_standard_axioms TopologyByExample.exists_isClopen_separator_of_closed_discrete_cover
+-- closed-discrete-cover-sigma-locally-finite-network: A countable closed discrete cover gives a σ-locally finite network
+noncomputable example := @TopologyByExample.sigmaLocallyFiniteNetwork_of_closed_discrete
+assert_standard_axioms TopologyByExample.sigmaLocallyFiniteNetwork_of_closed_discrete
 -- closed-extension-alpha-4-reflects: Property $\alpha_4$ passes from a closed extension to the original space
 example (X : Type u) [TopologicalSpace X] :
     ((TopologyByExample.Alpha.Space .four (TopologyByExample.ClosedExtension X)) → (TopologyByExample.Alpha.Space .four X)) :=
@@ -2318,6 +2323,10 @@ example (X : Type u) [TopologicalSpace X] (h1 : TopologyByExample.LocalModels.Ch
 example (X : Type u) [TopologicalSpace X] [TopologyByExample.LocallyOrderableSpace X] :
     TopologyByExample.Alpha.Space .one X :=
     TopologyByExample.Alpha.of_local_order
+-- locally-orderable-implies-radial: Every locally orderable space is radial
+example (X : Type u) [TopologicalSpace X] [TopologyByExample.LocallyOrderableSpace X] :
+    TopologyByExample.RadialSpace X :=
+    TopologyByExample.radial_local_order
 -- locally-orderable-implies-semilocally-simply-connected: Locally orderable spaces are semilocally simply connected
 example (X : Type u) [TopologicalSpace X] [TopologyByExample.LocallyOrderableSpace X] :
     TopologyByExample.LocalHomotopy.SemiSimple (X) :=
@@ -3326,6 +3335,10 @@ assert_standard_axioms TopologyByExample.HewittRealcompactification.homeomorph
 -- reciprocal-sequence-discrete: The positive reciprocal sequence is a discrete countable space
 noncomputable example := @TopologyByExample.ReciprocalSubsets.reciprocalHomeomorph
 assert_standard_axioms TopologyByExample.ReciprocalSubsets.reciprocalHomeomorph
+-- regular-countable-extent-implies-collectionwise-hausdorff: Regular spaces of countable extent are collectionwise Hausdorff
+example (X : Type u) [TopologicalSpace X] [RegularSpace X] (h2 : ∀ s : Set X, ¬ s.Countable → ∃ x, AccPt x (𝓟 s)) :
+    TopologyByExample.CollectionwiseHausdorffSpace X :=
+    TopologyByExample.CollectionwiseHausdorffSpace.of_regular h2
 -- regular-hausdorff-developable-implies-moore-space: Regular Hausdorff developable spaces are Moore spaces
 example (X : Type u) [TopologicalSpace X] (h1 : RegularSpace X ∧ T2Space X) [TopologyByExample.Develop.Developable X] :
     TopologyByExample.Develop.Moore X :=

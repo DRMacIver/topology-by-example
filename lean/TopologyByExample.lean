@@ -1185,6 +1185,7 @@ public import TopologyByExample.Theorems.CollapseParovicenko
 public import TopologyByExample.Theorems.CollapseQuotient
 public import TopologyByExample.Theorems.CollectionwiseNormal
 public import TopologyByExample.Theorems.CombBroomArcs
+public import TopologyByExample.Theorems.CollectionwisePairs
 public import TopologyByExample.Theorems.CompactAbelian.CharDualDiscrete
 public import TopologyByExample.Theorems.CompactAbelian.Determined
 public import TopologyByExample.Theorems.CompactAbelian.DeterminedIffMetrizable
@@ -1314,6 +1315,7 @@ public import TopologyByExample.Theorems.CountableExtentEmbeddings
 public import TopologyByExample.Theorems.CountableExtentRemainders
 public import TopologyByExample.Theorems.CountableExtentSum
 public import TopologyByExample.Theorems.CountableLocalOrder
+public import TopologyByExample.Theorems.CountableMapsPairs
 public import TopologyByExample.Theorems.CountableOpenOrbits
 public import TopologyByExample.Theorems.CountableOrdinalSpaces
 public import TopologyByExample.Theorems.CountableRemainderMetacompact
@@ -1537,6 +1539,7 @@ public import TopologyByExample.Theorems.KCSquareAttachments
 public import TopologyByExample.Theorems.KCSquareBridge
 public import TopologyByExample.Theorems.KOmegaSeparation
 public import TopologyByExample.Theorems.KTwoHausdorffCompactOpenBasis
+public import TopologyByExample.Theorems.KannanFan
 public import TopologyByExample.Theorems.KappaDowker
 public import TopologyByExample.Theorems.KappaDowker.Basic
 public import TopologyByExample.Theorems.KappaDowker.Cardinals
@@ -1759,6 +1762,7 @@ public import TopologyByExample.Theorems.OrderEndpoints
 public import TopologyByExample.Theorems.OrderHSpace
 public import TopologyByExample.Theorems.OrderIntervals
 public import TopologyByExample.Theorems.OrderJumps
+public import TopologyByExample.Theorems.OrderPairs
 public import TopologyByExample.Theorems.OrderRefinement
 public import TopologyByExample.Theorems.OrderScott
 public import TopologyByExample.Theorems.OrderSeqCompact

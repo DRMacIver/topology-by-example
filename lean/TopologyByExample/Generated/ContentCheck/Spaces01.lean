@@ -139,6 +139,7 @@ public import TopologyByExample.Theorems.CofiniteTopology
 public import TopologyByExample.Theorems.CoherentOpenUnion
 public import TopologyByExample.Theorems.Collectionwise
 public import TopologyByExample.Theorems.CollectionwiseNormal
+public import TopologyByExample.Theorems.CollectionwisePairs
 public import TopologyByExample.Theorems.CompactAbelian.ProductChars
 public import TopologyByExample.Theorems.CompactHausdorffExamples
 public import TopologyByExample.Theorems.CompactHausdorffProperties
@@ -1100,6 +1101,9 @@ example : ¬(TopologyByExample.RadialSpace TopologyByExample.BingExampleG.Michae
 -- michael-bing-subspace: scattered = true
 example : TopologyByExample.ScatteredSpace TopologyByExample.BingExampleG.Michael :=
     inferInstance
+-- michael-bing-subspace: sigma-locally-finite-network = true
+example : TopologyByExample.SigmaLocallyFiniteNetwork TopologyByExample.BingExampleG.Michael :=
+    TopologyByExample.BingExampleG.michael_sigmaLocallyFiniteNetwork
 -- michael-bing-subspace: submetrizable = true
 example : TopologyByExample.SubmetrizableSpace TopologyByExample.BingExampleG.Michael :=
     TopologyByExample.BingExampleG.michael_submetrizable

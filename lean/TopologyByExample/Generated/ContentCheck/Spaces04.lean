@@ -119,6 +119,7 @@ public import TopologyByExample.Theorems.CofiniteTopology
 public import TopologyByExample.Theorems.CoherentOpenUnion
 public import TopologyByExample.Theorems.Collectionwise
 public import TopologyByExample.Theorems.CollectionwiseNormal
+public import TopologyByExample.Theorems.CollectionwisePairs
 public import TopologyByExample.Theorems.CompactAbelian.ProductChars
 public import TopologyByExample.Theorems.CompactHausdorffBatch2Harvest
 public import TopologyByExample.Theorems.CompactHausdorffProperties
@@ -127,6 +128,7 @@ public import TopologyByExample.Theorems.CompactParacompactProfiles
 public import TopologyByExample.Theorems.CompactPathlessCone
 public import TopologyByExample.Theorems.CompactnessVariants
 public import TopologyByExample.Theorems.ComplementTopologyDispersion
+public import TopologyByExample.Theorems.CompleteProperties
 public import TopologyByExample.Theorems.CompletelyNormalCoherent
 public import TopologyByExample.Theorems.ConeIntegers
 public import TopologyByExample.Theorems.Connectedness
@@ -477,6 +479,9 @@ example : ¬(TopologyByExample.SequentiallyDiscreteSpace TopologyByExample.BingE
 -- bing-example-g: shrinking = true
 example : TopologyByExample.ShrinkingSpace TopologyByExample.BingExampleG.Space :=
     TopologyByExample.BingExampleG.shrinkingSpace
+-- bing-example-g: ultranormal = true
+example : TopologyByExample.UltranormalSpace TopologyByExample.BingExampleG.Space :=
+    TopologyByExample.BingExampleG.ultranormal
 -- bing-example-g: weakly-locally-compact = false
 example : ¬(WeaklyLocallyCompactSpace TopologyByExample.BingExampleG.Space) :=
     TopologyByExample.BingExampleG.not_weaklyLocallyCompactSpace

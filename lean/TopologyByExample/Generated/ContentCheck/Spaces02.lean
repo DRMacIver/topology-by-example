@@ -26,6 +26,8 @@ public import TopologyByExample.Spaces.AlteredLongRay
 public import TopologyByExample.Spaces.AntipodalSequences
 public import TopologyByExample.Spaces.BiconnectedBridgeParacompactProfiles
 public import TopologyByExample.Spaces.BiconnectedBridgeProfiles
+public import TopologyByExample.Spaces.BingPart01
+public import TopologyByExample.Spaces.BingPart02
 public import TopologyByExample.Spaces.BranchingChains
 public import TopologyByExample.Spaces.CWCompactLandmarks
 public import TopologyByExample.Spaces.CWKleinAttachments
@@ -97,6 +99,11 @@ public import TopologyByExample.Spaces.RealLayeredSpace
 public import TopologyByExample.Spaces.RightOrderOmegaOneTailSpaces
 public import TopologyByExample.Spaces.RigidContinuumCube
 public import TopologyByExample.Spaces.RigidTreeProperties
+public import TopologyByExample.Spaces.RudinBoxHomeomorphisms
+public import TopologyByExample.Spaces.RudinPart01
+public import TopologyByExample.Spaces.RudinPart02
+public import TopologyByExample.Spaces.RudinPart03
+public import TopologyByExample.Spaces.RudinPart04
 public import TopologyByExample.Spaces.ScatteredDoubleSolomon
 public import TopologyByExample.Spaces.SequenceLinePreimageInBetaD
 public import TopologyByExample.Spaces.SineCurves
@@ -143,6 +150,7 @@ public import TopologyByExample.Theorems.CocountableTopology
 public import TopologyByExample.Theorems.CofiniteTopology
 public import TopologyByExample.Theorems.CoherentOpenUnion
 public import TopologyByExample.Theorems.CollectionwiseNormal
+public import TopologyByExample.Theorems.CollectionwisePairs
 public import TopologyByExample.Theorems.CompactAbelian.ProductChars
 public import TopologyByExample.Theorems.CompactHausdorffBatch2Harvest
 public import TopologyByExample.Theorems.CompactHausdorffProperties
@@ -3477,6 +3485,14 @@ example : ¬(TopologicalSpace.SeparableSpace TopologyByExample.Spaces.OrderedTre
 -- rigid-ordered-tree: weight-at-most-c = false
 example : ¬(TopologyByExample.WeightAtMostContinuum TopologyByExample.Spaces.OrderedTree.X) :=
     TopologyByExample.Spaces.OrderedTree.notWeight
+-- rudin-dowker-sum-bing-g
+noncomputable example : TopologicalSpace (TopologyByExample.RudinDowker.Space ⊕ TopologyByExample.BingExampleG.Space) := inferInstance
+-- Condition nonempty of rudin-dowker-sum-bing-g
+example : Nonempty (TopologyByExample.RudinDowker.Space ⊕ TopologyByExample.BingExampleG.Space) :=
+    inferInstance
+-- Condition nontrivial of rudin-dowker-sum-bing-g
+example : Nontrivial (TopologyByExample.RudinDowker.Space ⊕ TopologyByExample.BingExampleG.Space) :=
+    inferInstance
 -- sequence-line-preimage-in-beta-d
 noncomputable example : TopologicalSpace TopologyByExample.SequenceLinePreimageInBetaD := inferInstance
 -- sequence-line-preimage-in-beta-d: cardinality-less-than-c = false

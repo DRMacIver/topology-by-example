@@ -196,6 +196,7 @@ public import TopologyByExample.Theorems.CoordinateCardinalities
 public import TopologyByExample.Theorems.CountableDispersionSet
 public import TopologyByExample.Theorems.CountableEndomorphisms
 public import TopologyByExample.Theorems.CountableExtentEmbeddings
+public import TopologyByExample.Theorems.CountableMapsPairs
 public import TopologyByExample.Theorems.CoverGames
 public import TopologyByExample.Theorems.CoverMore
 public import TopologyByExample.Theorems.CoverMorePara
@@ -1755,15 +1756,39 @@ example : Nonempty TopologyByExample.InfiniteCage :=
     inferInstance
 -- kannan-rajagopalan-hart
 noncomputable example : TopologicalSpace TopologyByExample.Kannan.Space := inferInstance
+-- kannan-rajagopalan-hart: connected = true
+example : PreconnectedSpace TopologyByExample.Kannan.Space :=
+    TopologyByExample.Kannan.connected
 -- kannan-rajagopalan-hart: countable-endomorphisms = true
 example : TopologyByExample.CountableEndomorphisms TopologyByExample.Kannan.Space :=
     inferInstance
+-- kannan-rajagopalan-hart: countable-pi-character = false
+example : ¬(TopologyByExample.CountablePiCharacter TopologyByExample.Kannan.Space) :=
+    TopologyByExample.Kannan.not_countablePiCharacter
 -- kannan-rajagopalan-hart: finite = false
 example : ¬(Finite TopologyByExample.Kannan.Space) :=
     TopologyByExample.Kannan.infinite_space
+-- kannan-rajagopalan-hart: has-nontrivial-convergent-sequence = true
+example : TopologyByExample.HasNontrivialConvergentSequence TopologyByExample.Kannan.Space :=
+    TopologyByExample.Kannan.nontrivialSequence
+-- kannan-rajagopalan-hart: k-menger = false
+example : ¬(TopologyByExample.CoverGames.Wins .compact .fin .sequence TopologyByExample.Kannan.Space) :=
+    TopologyByExample.Kannan.not_kMenger
+-- kannan-rajagopalan-hart: locally-connected = false
+example : ¬(LocallyConnectedSpace TopologyByExample.Kannan.Space) :=
+    TopologyByExample.Kannan.not_locallyConnected
+-- kannan-rajagopalan-hart: rigid = true
+example : TopologyByExample.RigidSpace TopologyByExample.Kannan.Space :=
+    TopologyByExample.Kannan.rigidSpace
+-- kannan-rajagopalan-hart: sequential = false
+example : ¬(SequentialSpace TopologyByExample.Kannan.Space) :=
+    TopologyByExample.Kannan.not_sequential
 -- kannan-rajagopalan-hart: t2 = true
 example : T2Space TopologyByExample.Kannan.Space :=
     inferInstance
+-- kannan-rajagopalan-hart: toronto = false
+example : ¬(TopologyByExample.TorontoSpace TopologyByExample.Kannan.Space) :=
+    TopologyByExample.Kannan.not_toronto
 -- Condition nonempty of kannan-rajagopalan-hart
 example : Nonempty TopologyByExample.Kannan.Space :=
     inferInstance
