@@ -5076,6 +5076,7 @@ class Site:
         ]
         if self.cardinals:
             specs.append(("cardinals/index.html", "cardinals.html", dict))
+            specs.append(("cardinals/classic-six.html", "classic_six.html", dict))
             for key, function in self.cardinals.functions.items():
                 specs.append((f"cardinals/{key}.html", "cardinal.html",
                               functools.partial(dict, key=key, function=function)))

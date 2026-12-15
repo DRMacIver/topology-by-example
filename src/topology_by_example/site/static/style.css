@@ -947,10 +947,10 @@ table.op-table td { padding: 0.5rem 0.65rem; border-bottom: 1px solid var(--rule
 .hasse rect.chosen { fill: var(--accent); stroke-width: 2; }
 .hasse .dag-node rect.chosen + text { fill: var(--bg); }
 
-.cardinal-controls { margin: 1rem 0; font-family: var(--sans); }
-.cardinal-controls label { display: inline-block; margin: .3rem .5rem .3rem 0; }
-.cardinal-controls select, .cardinal-controls input { display: block; max-width: 100%; padding: .35rem; }
-.cardinal-controls output { margin-inline-start: .7rem; }
+:is(.cardinal-controls, .profile-controls) { margin: 1rem 0; font-family: var(--sans); }
+:is(.cardinal-controls, .profile-controls) label { display: inline-block; margin: .3rem .5rem .3rem 0; }
+:is(.cardinal-controls, .profile-controls) select, :is(.cardinal-controls, .profile-controls) input { display: block; max-width: 100%; padding: .35rem; }
+:is(.cardinal-controls, .profile-controls) output { margin-inline-start: .7rem; }
 #cardinal-grid td { white-space: nowrap; }
 #cardinal-grid th:first-child { position: sticky; left: 0; background: var(--surface); min-width: 10rem;
   max-width: 35vw; overflow-wrap: anywhere; }

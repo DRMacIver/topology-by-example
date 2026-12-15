@@ -761,3 +761,19 @@ def test_cardinal_functions(built):
     assert grid.count("data-order=") == len(t.profiles)
     for k in t.functions:
         assert (built.out / "cardinals" / f"{k}.html").is_file()
+
+
+@pytest.mark.integration
+def test_classic_six(built):
+    from topology_by_example.classic_six import NS, WITNESSES
+
+    grid = (built.out / "cardinals" / "index.html").read_text()
+    assert 'href="../cardinals/classic-six.html"' in grid
+    html = (built.out / "cardinals" / "classic-six.html").read_text()
+    assert re.findall(r'<tr id="rank-([0-7]{8})"', html) == [
+        r.rank for r in built.site.cardinals.ledger.rows]
+    if built.site.lean_modules:
+        for w in WITNESSES.values():
+            assert f'title="{NS}{w.theorem}"' in html
+        for theorem in ("Coverage.joint_exact", "Coverage.two_gaps_lower", "Coverage.below_iff"):
+            assert f'title="{NS}{theorem}"' in html

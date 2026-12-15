@@ -1,0 +1,101 @@
+{% extends "base.html" %}
+{% import "_macros.html" as m with context %}
+{% import "_cardinal_macros.html" as cf with context %}
+{% block title %}The Classic Six · Cardinal functions{% endblock %}
+{% block main %}
+{% set book = site.monograph_by_id.get("cardinal-invariants") %}
+{% set ledger = site.cardinals.ledger %}
+{% set ns = ledger.namespace %}
+{{ m.crumb("cardinals/index.html", "Cardinal functions") }}
+<h1>The Classic Six</h1>
+<p>Which orders can the six cardinal functions of an infinite Hausdorff space have?
+We compare them with one another, with ℵ₀ and with the continuum 𝔠. The inequalities
+in ZFC leave {{ cf.proof(ns ~ "realisedRows_ncard_le_zfc", ledger.rows|length) }} candidates.
+{% if book and book.page_href %}
+Read <a href="{{ root }}{{ book.page_href }}"><cite>{{ book.full_title }}</cite></a>
+for the constructions and the proofs of the inequalities.
+{% endif %}</p>
+<h2>How many can occur together?</h2>
+<p>The lower bounds count profiles which can all occur under the stated hypotheses.
+A different space may witness each one. The upper bounds hold for every choice of spaces.</p>
+<table class="detail">
+<thead><tr><th scope="col">Hypotheses</th><th scope="col">At least</th><th scope="col">At most</th></tr></thead>
+<tbody>
+{% for label, args, theorem, upper in [
+    ("ZFC", [], "zfc_lower", "zfc"),
+    ("CH", ["ch"], "zfc_lower", "ch"),
+    ("GCH", ["gch"], "zfc_lower", "gch"),
+    ("GCH and higher Souslin trees", ["gch", "trees"], "higher_souslin_lower", "gch"),
+    ("CH and both base systems", ["ch", "bases"], "first_countable_lower", "ch"),
+    ("GCH, the trees and both base systems", ["gch", "trees", "bases"], "joint_exact", "gch"),
+    ("CH and five cardinals between 𝔠 and 2^𝔠", ["ch", "power"], "large_power_lower", "ch"),
+    ("ℵ₆ < 𝔠", ["large"], "large_continuum_lower", "zfc"),
+    ("ℵ₆ < 𝔠 and five cardinals between 𝔠 and 2^𝔠", ["large", "power"], "two_gaps_lower", "zfc")] %}
+  <tr><th scope="row">{{ label }}</th>
+  <td>{{ cf.proof(ns ~ "Coverage." ~ theorem, ledger.together(*args)) }}</td>
+  <td>{{ cf.proof(ns ~ "realisedRows_ncard_le_" ~ upper,
+     ledger.n_gch if upper == "gch" else ledger.n_ch if upper == "ch" else ledger.rows|length) }}</td></tr>
+{% endfor %}
+</tbody></table>
+<p>The higher Souslin trees have heights ℵ₂, ℵ₃ and ℵ₄.
+The two base systems describe first-countable spaces on ℵ₂.
+There is a {{ cf.proof(ns ~ "gchAndHigherSouslinTrees123AndBucketDConsistentWithZFC",
+"single model for the joint hypotheses") }} in the last GCH case.
+The {{ cf.proof(ns ~ "Coverage.core_perm", "partition of the GCH candidates") }}
+uses no extra assumptions.</p>
+<p>When ℵ₆ &lt; 𝔠, all {{ cf.proof(ns ~ "Coverage.below_iff", ledger.below) }}
+candidates with the six functions strictly below the continuum occur.
+In total, {{ cf.proof(ns ~ "strict_independence_gapRanks", ledger.statuses.large) }}
+profiles occur under this hypothesis and are impossible under CH.</p>
+<p>Suppose there are at least five cardinals strictly between 𝔠 and 2<sup>𝔠</sup>.
+This gives {{ cf.proof(ns ~ "Coverage.largePowerRank_split", ledger.statuses.power) }}
+further profiles, all possible under CH and excluded by GCH.
+With ℵ₃ &lt; 𝔠 as well, there are
+{{ cf.proof(ns ~ "Coverage.mixedPowerRank_split", ledger.statuses.mixed) }}
+more profiles excluded by CH. The last line of the table applies, for example, in a
+{{ cf.proof("TopologyByExample.Forcing.twoGapsConsistentWithZFC", "model with 𝔠 = ℵ₇ and 2^𝔠 ≥ ℵω") }}.</p>
+<p>Across all the hypotheses, {{ ledger.n_witnesses }} profiles have witnesses.
+For the remaining {{ ledger.n_unresolved }} profiles no witness is recorded.</p>
+<h2 id="orders">Orders and witnesses</h2>
+<p>The eight digits give the ranks of {{ ledger.symbols|join(", ") }}, in that order.
+Equal digits mean equal cardinals. For example, <a href="#rank-01033023"><code>01033023</code></a>
+means ℵ₀ = c = L &lt; 𝔠 &lt; χ &lt; d = w = |X|. Here c is cellularity.
+The number of distinct levels strictly between ℵ₀ and 𝔠 is the second digit minus one.</p>
+<form class="profile-controls js-only">
+<label>Rank <input name="code" type="search" placeholder="e.g. 0103" autocomplete="off" size="10"></label>
+<label>Witness <select name="kind"><option value="">Any</option>
+{% for key, name in ledger.assumptions.items() if ledger.statuses[key] %}<option value="{{ key }}">{{ name }}</option>{% endfor %}
+<option value="unresolved">No witness recorded</option>
+</select></label>
+<label>Intermediate levels <select name="levels"><option value="">Any</option>
+{% for i in range(7) %}<option>{{ i }}</option>{% endfor %}</select></label>
+{% for field in ("left", "right") %}
+{% if field == "right" %}
+<label>Relation <select name="relation"><option value="">Any</option>
+{% for op in ["<","≤","=", "≥",">"] %}<option>{{ op }}</option>{% endfor %}</select></label>
+{% endif %}
+<label>{{ field|capitalize }} <select name="{{ field }}">
+{% for q in ledger.quantities %}<option value="{{ loop.index0 }}"{% if loop.index0 == (3 if field == "left" else 6) %} selected{% endif %}>{{ ledger.symbols[loop.index0] }} · {{ q }}</option>{% endfor %}
+</select></label>
+{% endfor %}
+<button type="reset">Reset</button>
+<output aria-live="polite"></output>
+</form>
+<div class="table-scroll" role="region" aria-labelledby="orders" tabindex="0">
+<table class="detail" id="classic-six">
+<thead><tr><th scope="col">Rank</th><th scope="col">Order</th>
+<th scope="col">Witness and hypotheses</th><th scope="col">Excluded under</th></tr></thead>
+<tbody>
+{% for r in ledger.rows %}
+<tr id="rank-{{ r.rank }}" data-kind="{{ r.status }}">
+<th scope="row"><a href="#rank-{{ r.rank }}"><code>{{ r.rank }}</code></a></th>
+<td>{{ r.order }}</td>
+<td>{% if r.witness %}{{ cf.proof(ns ~ r.witness.theorem, r.witness.construction) }}
+({{ ledger.assumptions[r.status] }}){% else %}No witness recorded{% endif %}</td>
+<td>{% if r.excluded %}{% set ex = ledger.exclusions[r.excluded] %}{{ cf.proof(ns ~ ex[1], ex[0]) }}{% else %}—{% endif %}</td>
+</tr>
+{% endfor %}
+</tbody>
+</table>
+</div>
+{% endblock %}
