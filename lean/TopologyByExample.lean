@@ -479,6 +479,7 @@ public import TopologyByExample.Slices.FiniteT0.McCordLift
 public import TopologyByExample.Slices.FiniteT0.PosetFundamentalGroupoid
 public import TopologyByExample.Slices.FiniteT0.PosetGroupPresented
 public import TopologyByExample.Slices.FiniteT0.PresentationModel
+public import TopologyByExample.Slices.FiniteT0.OpenLattice
 public import TopologyByExample.Slices.FiniteT0.Profile
 public import TopologyByExample.Slices.FiniteT0.Stong
 public import TopologyByExample.Slices.FiniteT0.UpperBound

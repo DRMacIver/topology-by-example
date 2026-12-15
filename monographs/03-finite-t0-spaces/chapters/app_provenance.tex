@@ -1,13 +1,13 @@
 % Appendix C: Provenance, Literature Map, and Formal Cross-References
 % This appendix is the dedicated home for Lean 4 module cross-references and provenance.
 
-Every theorem, obstruction clause, operator transfer law, and witness classification stated in Volume~3 is backed by machine-checked proofs in Lean~4 against the pinned Mathlib snapshot of the \emph{Topology by Example} repository, using only Lean's three standard axioms (\texttt{propext}, \texttt{Classical.choice}, \texttt{Quot.sound}) and no unproven literature hypotheses.
+The classification, including its obstruction clauses and witness certificates, is backed by machine-checked proofs in Lean~4 against the pinned Mathlib snapshot of the \emph{Topology by Example} repository, using only Lean's three standard axioms (\texttt{propext}, \texttt{Classical.choice}, \texttt{Quot.sound}) and no unproven literature hypotheses.
 
 \section{Lean 4 Formalisation Map}
 
 \begin{center}
-\small
-\begin{tabular}{ll}
+\footnotesize
+\begin{tabular}{@{}>{\raggedright\arraybackslash}p{0.39\linewidth}>{\raggedright\arraybackslash}p{0.57\linewidth}@{}}
 \toprule
 Mathematical Component & Lean 4 Module(s) \\
 \midrule
@@ -32,6 +32,58 @@ Complete 2,260-row catalogue ($\le 987$ pts) & \texttt{Wip/FiniteT0Catalogue.lea
 \bottomrule
 \end{tabular}
 \end{center}
+
+\subsection*{Additional results and scope of verification}
+
+The module \texttt{Wip/FiniteT0Monograph} brings together the catalogue
+and the following additional proofs. The supplementary modules lie
+outside the default library build. To check them together with the
+classification, run the following command in \texttt{lean}.
+\begin{center}
+\small\verb|lake build --wfail TopologyByExample.Wip.FiniteT0Monograph|
+\end{center}
+Except for the lattice result,
+the names below are module suffixes following \texttt{Wip/FiniteT0}.
+
+\begin{itemize}
+\item \texttt{Slices/FiniteT0/OpenLattice} recovers continuous maps
+from bounded homomorphisms of open lattices.
+\item \texttt{Voltage} and \texttt{VoltageConnected} prove the covering, monodromy and kernel
+statements. \texttt{VoltageProjectivePlane} checks the $13$-point
+base, its fixed-point property and the $26$-point simply connected
+cover with a free deck involution.
+\item \texttt{SmallSplittingHomology} imports the splitting and
+rectangle arguments, including the free fundamental group theorem,
+sharp minima for nonfree and finite nontrivial fundamental groups
+and torsion in $H_1$, and the lower bound in
+\cref{open:min-acyclic-nonasph}.
+\item \texttt{SurfaceSymmetry} checks the four fixed-point-free
+involutions in \cref{prop:surface-free}. The exhaustiveness of the
+list uses \cite[Theorem~6.10]{cianci-ottina}.
+\item \texttt{SparseProduct} certifies the new product recipes on
+all thirty-two properties. \texttt{SparseProductSize} gives the
+cardinalities of the spaces and their sets of maxima.
+\item \texttt{Cancellation} proves finite order cancellation and
+\texttt{Refinement} proves strict refinement.
+\texttt{RefinementArbitrary} imports the finite factorisation and
+multiplicity arguments, both cube characterisations and the
+Cantor-space decomposition.
+\item \texttt{BabelWeak}, \texttt{BabelLocal} and \texttt{BabelTail}
+give the product comparison, the neighbourhood-image results,
+the strong deformation and the order obstruction for the decorated
+products.
+\end{itemize}
+
+The classification uses none of the external minimality or infinite
+product results as assumptions. The all-degree torsion bound, enumeration
+of minimal surface models, spectral and hyperspace comparisons and
+embedded-arc discussion are literature and exposition beyond these
+formal checks. The automorphism group formula, the comparisons of the
+covers with the torus and sphere and the full description of the
+neighbourhood images are mathematical deductions in the text.
+The retract counterexample and direct-factor tests follow the appendix
+to the unpublished literature review \emph{The Babel cubes in the
+literature} (15 December 2026).
 
 \section{Literature Provenance}
 

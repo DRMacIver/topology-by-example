@@ -22,6 +22,10 @@ def test_concrete_catalogue():
     plan, costs = catalogue.smaller_plan(initial)
     assert initial.words() == plan.words()
     assert costs.keys() == initial.words()
+    # Points and maxima after marking one fibre, including composite recipes.
+    assert costs[2760910016] == (42, 18)
+    assert costs[34612416] == (415, 135)
+    assert costs[2165318848] == (108, 46)
     assert catalogue.OUTPUT.read_text() == catalogue.generate(initial)
     root = catalogue.OUTPUT.with_name("FiniteT0Compact.lean")
     assert root.read_text() == gen.classification(initial)
