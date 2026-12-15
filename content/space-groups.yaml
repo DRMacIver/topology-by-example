@@ -12,7 +12,7 @@
            indiscrete-pair-open-extension, pseudocircle]
 - id: euclidean
   name: Euclidean spaces and manifolds
-  spaces: [real-line, unit-interval, half-open-interval, plane, integer-punctured-plane, closed-half-plane, circle, sphere, torus,
+  spaces: [real-line, unit-interval, half-open-interval, plane, integer-punctured-plane, closed-half-plane, circle, sphere, torus, punctured-tori,
            real-projective-plane]
 - id: metric
   name: Other metrizable spaces
@@ -50,7 +50,7 @@
   spaces: [long-ray, open-long-ray, joined-long-rays, long-line, closed-long-ray, altered-long-ray, long-circle]
 - id: doubled-points
   name: Doubled points and non-Hausdorff manifolds
-  spaces: [lines-with-origins, circle-two-origins, everywhere-doubled-line, double-origin-plane, telophase,
+  spaces: [lines-with-origins, many-lines, circle-two-origins, everywhere-doubled-line, double-origin-plane, telophase,
            modified-telophase, omega-one-plus-one-doubled-endpoint]
 - id: real-line-refinements
   name: Refinements of the real line
@@ -103,7 +103,7 @@
            nested-angles, infinite-cage, wheel-detached-spokes, integer-broom, bernstein-connected-set]
 - id: counterexamples
   name: Other counterexamples
-  spaces: [kannan-rajagopalan-hart, kannan-fan, kannan-limits, kannan-branches, kannan-grid, hyper-kannan, few-maps-limits, branching-line, incidence-chain, two-limit-sequence, two-limit-lattice, converging-sequence-non-hausdorff, mysior-space, mysior-plane, solomon-scattered,
+  spaces: [kannan-rajagopalan-hart, kannan-fan, kannan-limits, kannan-branches, kannan-grid, hyper-kannan, few-maps-limits, homogeneous-block-tree, rigid-block-tree, branching-line, incidence-chain, two-limit-sequence, two-limit-lattice, converging-sequence-non-hausdorff, mysior-space, mysior-plane, solomon-scattered,
            vaughan-space, todorcevic-strong-s-space, todorcevic-corson-compact, ellentuck-topology, gao-space, mad-psi-space, layer-psi, stone-cech-remainder, weak-p-point-deletion, gillman-jerison-lambda, complete-erdos-space, weak-hilbert-space, erdos-space, bing-example-g, bing-example-h, michael-bing-subspace, rudin-dowker-space, rudin-dowker-sum-bing-g, carvalho-rodrigues-dowker-p-space, nyikos-diamond-dowker, good-dowker-manifold, rudin-realcompactification, fraga-rodrigues-countably-compact-group, fraga-rodrigues-wallace-semigroup,
            power-set-erdos-star, double-power-set-erdos-star, rudin-cyclic-monotonically-normal-space, tsaban-space, uniform-cone-bing-example-h, marked-word-space]
 - id: franklin-rajagopalan
@@ -153,9 +153,9 @@
            finite-support-scott, power-nat-scott, sierpinski-continuum-power, real-scott, unit-interval-scott, two-chains-top-scott,
            two-omega-one-top-scott, omega-one-top-noetherian, nat-upper-alexandrov, nat-upper-closed-extension,
            nat-two-tops-alexandrov, omega-one-two-copies-alexandrov, non-coherent-alexandrov,
-           almost-disjoint-noetherian-nat, spec-reals, figure-eight-spectrum, khalimsky-omega-one,
+           almost-disjoint-noetherian-nat, selector-topology, spec-reals, figure-eight-spectrum, khalimsky-omega-one,
            khalimsky-sequence-interval, rationals-sierpinski-wedge, real-line-sierpinski-wedge, sierpinski-circle, mixed-ray, cantor-two-origins,
-           circle-doubled-sequence, cofinite-suspension, cofinite-nat-chain, cofinite-real-chain,
+           circle-doubled-sequence, cofinite-suspension, cofinite-signs, cofinite-earring, cofinite-nat-chain, cofinite-real-chain,
            cofinite-with-discrete-tail]
 - id: polish-and-rigid
   name: Polish, infinite-dimensional, and rigid spaces

@@ -104,6 +104,7 @@ public import TopologyByExample.Spaces.PostOfficeMetric
 public import TopologyByExample.Spaces.PseudoArc
 public import TopologyByExample.Spaces.PseudoArcNotPseudoContractible
 public import TopologyByExample.Spaces.PuncturedInterval
+public import TopologyByExample.Spaces.PuncturedTori
 public import TopologyByExample.Spaces.RayExtensionBernsteinCone
 public import TopologyByExample.Spaces.RayExtensionRudinArc
 public import TopologyByExample.Spaces.RealLine
@@ -186,6 +187,7 @@ public import TopologyByExample.Theorems.DowkerAlephTwo.Topology
 public import TopologyByExample.Theorems.Effros
 public import TopologyByExample.Theorems.EmbeddedDoubleLimits
 public import TopologyByExample.Theorems.ErdosInfinityFixed
+public import TopologyByExample.Theorems.EuclideanCharts
 public import TopologyByExample.Theorems.EuclideanEmbedding
 public import TopologyByExample.Theorems.ExcludedPointTopologies
 public import TopologyByExample.Theorems.ExtremallyDisconnectedOrder
@@ -295,6 +297,7 @@ public import TopologyByExample.Theorems.StationaryGraphTopology
 public import TopologyByExample.Theorems.StationaryOrdinal
 public import TopologyByExample.Theorems.StoneCechConstruction
 public import TopologyByExample.Theorems.StoneCechHomeoFixed
+public import TopologyByExample.Theorems.StoneCechNotCDH
 public import TopologyByExample.Theorems.StoneCechZeroSetConstruction
 public import TopologyByExample.Theorems.StoneFiniteCode
 public import TopologyByExample.Theorems.Submetrizable
@@ -2078,6 +2081,32 @@ example : Nonempty TopologyByExample.PseudoArcConstruction.Space :=
 -- Condition nontrivial of pseudo-arc
 example : Nontrivial TopologyByExample.PseudoArcConstruction.Space :=
     inferInstance
+-- punctured-tori
+noncomputable example : TopologicalSpace TopologyByExample.PuncturedTori.Space := inferInstance
+-- punctured-tori: finitely-many-orbits = false
+example : ¬(TopologyByExample.FinitelyManyOrbitsSpace TopologyByExample.PuncturedTori.Space) :=
+    TopologyByExample.PuncturedTori.infinite_orbits
+-- punctured-tori: topological-manifold = true
+example : TopologyByExample.LocalModels.Manifold false TopologyByExample.PuncturedTori.Space :=
+    TopologyByExample.PuncturedTori.manifold
+-- Result punctured-tori/connected: Connectedness of a finitely punctured torus
+noncomputable example := @TopologyByExample.PuncturedTori.connected
+assert_standard_axioms TopologyByExample.PuncturedTori.connected
+-- Result punctured-tori/rectangles: Connected punctured neighbourhoods on the torus
+noncomputable example := @TopologyByExample.PuncturedTori.torus_basis
+assert_standard_axioms TopologyByExample.PuncturedTori.torus_basis
+-- Result punctured-tori/distinguish: The punctured tori are pairwise nonhomeomorphic
+noncomputable example := @TopologyByExample.PuncturedTori.distinguish
+assert_standard_axioms TopologyByExample.PuncturedTori.distinguish
+-- Result punctured-tori/preserves: Every homeomorphism preserves each summand
+noncomputable example := @TopologyByExample.PuncturedTori.preserves
+assert_standard_axioms TopologyByExample.PuncturedTori.preserves
+-- Condition nonempty of punctured-tori
+example : Nonempty TopologyByExample.PuncturedTori.Space :=
+    TopologyByExample.PuncturedTori.nontrivial.to_nonempty
+-- Condition nontrivial of punctured-tori
+example : Nontrivial TopologyByExample.PuncturedTori.Space :=
+    TopologyByExample.PuncturedTori.nontrivial
 -- ray-extension-rudin-arc
 noncomputable example : TopologicalSpace TopologyByExample.RayExtensionRudinArc := inferInstance
 -- ray-extension-rudin-arc: coherent = true
@@ -2540,7 +2569,7 @@ example : ¬(CompletelyNormalSpace (Ultrafilter ℕ)) :=
     TopologyByExample.StoneCechNaturals.not_completelyNormalSpace
 -- stone-cech-naturals: countable-dense-homogeneous = false
 example : ¬(TopologyByExample.CountableDenseHomogeneousSpace (Ultrafilter ℕ)) :=
-    TopologyByExample.StoneCechNaturals.not_cdh
+    TopologyByExample.StoneCechNotCDH.not_countableDenseHomogeneousSpace_ultrafilter
 -- stone-cech-naturals: countable-homeomorphism-group = false
 example : ¬(TopologyByExample.CountableHomeomorphismGroup (Ultrafilter ℕ)) :=
     TopologyByExample.StoneCechNaturals.uncountable_homeo

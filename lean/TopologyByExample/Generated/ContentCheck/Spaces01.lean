@@ -30,6 +30,7 @@ public import TopologyByExample.Spaces.BiconnectedBridgeParacompactProfiles
 public import TopologyByExample.Spaces.BiconnectedBridgeProfiles
 public import TopologyByExample.Spaces.BingPart01
 public import TopologyByExample.Spaces.BingPart02
+public import TopologyByExample.Spaces.BlockTrees
 public import TopologyByExample.Spaces.CWManifoldLandmarks
 public import TopologyByExample.Spaces.CWThetaProductsCircle
 public import TopologyByExample.Spaces.CWWedgeLandmarks
@@ -72,6 +73,7 @@ public import TopologyByExample.Spaces.LiphamLocallyConnectedWitnesses
 public import TopologyByExample.Spaces.LongCircle
 public import TopologyByExample.Spaces.LongLexicographicOrder
 public import TopologyByExample.Spaces.LongRationalRay
+public import TopologyByExample.Spaces.ManyLines
 public import TopologyByExample.Spaces.MarkerSeparation
 public import TopologyByExample.Spaces.MillerAttachmentSpaces
 public import TopologyByExample.Spaces.MillerCorkscrewAttachments
@@ -185,6 +187,7 @@ public import TopologyByExample.Theorems.DowkerAlephTwo.Ordinals
 public import TopologyByExample.Theorems.DowkerAlephTwo.Topology
 public import TopologyByExample.Theorems.Effros
 public import TopologyByExample.Theorems.EmbeddedDoubleLimits
+public import TopologyByExample.Theorems.EuclideanCharts
 public import TopologyByExample.Theorems.EuclideanEmbedding
 public import TopologyByExample.Theorems.ExcludedPointTopologies
 public import TopologyByExample.Theorems.ExtremallyDisconnectedOrder
@@ -1085,6 +1088,32 @@ example : Nonempty TopologyByExample.LongRationalRay :=
 -- Condition nontrivial of long-rational-ray
 example : Nontrivial TopologyByExample.LongRationalRay :=
     inferInstance
+-- many-lines
+noncomputable example : TopologicalSpace TopologyByExample.ManyLines.Space := inferInstance
+-- many-lines: cardinality-at-most-2-to-c = false
+example : ¬(Cardinal.mk TopologyByExample.ManyLines.Space ≤ 2 ^ Cardinal.continuum) :=
+    TopologyByExample.ManyLines.large
+-- many-lines: density-at-most-c = false
+example : ¬(TopologyByExample.Cardinals.density TopologyByExample.ManyLines.Space ≤ Cardinal.continuum) :=
+    TopologyByExample.ManyLines.large_density
+-- many-lines: finitely-many-orbits = false
+example : ¬(TopologyByExample.FinitelyManyOrbitsSpace TopologyByExample.ManyLines.Space) :=
+    TopologyByExample.ManyLines.infinite_orbits
+-- many-lines: locally-one-euclidean = true
+example : TopologyByExample.LocalModels.Charts TopologyByExample.ManyLines.Space ℝ :=
+    TopologyByExample.ManyLines.line
+-- Result many-lines/dense: A lower bound on the size of dense sets
+noncomputable example := @TopologyByExample.ManyLines.dense_card
+assert_standard_axioms TopologyByExample.ManyLines.dense_card
+-- Result many-lines/origins: Points inseparable from an origin
+noncomputable example := @TopologyByExample.ManyLines.contacts_origin
+assert_standard_axioms TopologyByExample.ManyLines.contacts_origin
+-- Condition nonempty of many-lines
+example : Nonempty TopologyByExample.ManyLines.Space :=
+    TopologyByExample.ManyLines.nontrivial.to_nonempty
+-- Condition nontrivial of many-lines
+example : Nontrivial TopologyByExample.ManyLines.Space :=
+    TopologyByExample.ManyLines.nontrivial
 -- michael-bing-subspace
 noncomputable example : TopologicalSpace TopologyByExample.BingExampleG.Michael := inferInstance
 -- michael-bing-subspace: anticompact = true
@@ -2182,6 +2211,29 @@ example : T1Space TopologyByExample.Spaces.RationalAffinePlaneCoLineSpace.Space 
 -- Condition nonempty of rational-affine-plane-co-line-space
 example : Nonempty TopologyByExample.Spaces.RationalAffinePlaneCoLineSpace.Space :=
     ⟨⟨(0,0)⟩⟩
+-- rigid-block-tree
+noncomputable example : TopologicalSpace (TopologyByExample.BlockTrees.Tree TopologyByExample.BlockTrees.different) := inferInstance
+-- rigid-block-tree: countably-infinite = true
+example : Cardinal.mk (TopologyByExample.BlockTrees.Tree TopologyByExample.BlockTrees.different) = Cardinal.aleph0 :=
+    TopologyByExample.BlockTrees.countable_card
+-- rigid-block-tree: cut-point-space = true
+example : TopologyByExample.CutPointSpace (TopologyByExample.BlockTrees.Tree TopologyByExample.BlockTrees.different) :=
+    TopologyByExample.BlockTrees.cut
+-- rigid-block-tree: has-nontrivial-convergent-sequence = false
+example : ¬(TopologyByExample.HasNontrivialConvergentSequence (TopologyByExample.BlockTrees.Tree TopologyByExample.BlockTrees.different)) :=
+    TopologyByExample.BlockTrees.not_sequence
+-- rigid-block-tree: rigid = true
+example : TopologyByExample.RigidSpace (TopologyByExample.BlockTrees.Tree TopologyByExample.BlockTrees.different) :=
+    TopologyByExample.BlockTrees.rigid
+-- rigid-block-tree: t1 = true
+example : T1Space (TopologyByExample.BlockTrees.Tree TopologyByExample.BlockTrees.different) :=
+    inferInstance
+-- Condition nonempty of rigid-block-tree
+example : Nonempty (TopologyByExample.BlockTrees.Tree TopologyByExample.BlockTrees.different) :=
+    inferInstance
+-- Condition nontrivial of rigid-block-tree
+example : Nontrivial (TopologyByExample.BlockTrees.Tree TopologyByExample.BlockTrees.different) :=
+    inferInstance
 -- rigid-fan-earring-extension
 noncomputable example : TopologicalSpace TopologyByExample.RigidHomotopyExtension.Space := inferInstance
 -- rigid-fan-earring-extension: alpha-4 = false

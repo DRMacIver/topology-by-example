@@ -134,6 +134,7 @@ public import TopologyByExample.Spaces.RigidTreeAttachment
 public import TopologyByExample.Spaces.RigidTreeExamples
 public import TopologyByExample.Spaces.RudinPart04
 public import TopologyByExample.Spaces.ScottArensBernsteinSpace
+public import TopologyByExample.Spaces.SelectorTopology
 public import TopologyByExample.Spaces.SimplifiedArensSquare
 public import TopologyByExample.Spaces.SorgenfreyLine
 public import TopologyByExample.Spaces.SorgenfreyPlane
@@ -2516,6 +2517,26 @@ example : Nonempty TopologyByExample.ScottArensBernsteinSpace :=
 -- Condition nontrivial of scott-arens-bernstein-space
 example : Nontrivial TopologyByExample.ScottArensBernsteinSpace :=
     TopologyByExample.ScottArensBernsteinSpace.nontrivial
+-- selector-topology
+noncomputable example : TopologicalSpace TopologyByExample.SelectorTopology.Point := inferInstance
+-- selector-topology: alpha-4 = false
+example : ¬(TopologyByExample.Alpha.Space .four TopologyByExample.SelectorTopology.Point) :=
+    TopologyByExample.SelectorTopology.not_four
+-- selector-topology: countable = true
+example : Countable TopologyByExample.SelectorTopology.Point :=
+    inferInstance
+-- selector-topology: noetherian = true
+example : TopologicalSpace.NoetherianSpace TopologyByExample.SelectorTopology.Point :=
+    TopologyByExample.SelectorTopology.noetherian
+-- Result selector-topology/maximal: Existence of a maximal family of partial selectors
+noncomputable example := @TopologyByExample.SelectorTopology.maximal
+assert_standard_axioms TopologyByExample.SelectorTopology.maximal
+-- Condition nonempty of selector-topology
+example : Nonempty TopologyByExample.SelectorTopology.Point :=
+    inferInstance
+-- Condition nontrivial of selector-topology
+example : Nontrivial TopologyByExample.SelectorTopology.Point :=
+    inferInstance
 -- simplified-arens-square
 noncomputable example : TopologicalSpace TopologyByExample.SimplifiedArensSquare := inferInstance
 -- simplified-arens-square: has-countable-dispersion-set = false

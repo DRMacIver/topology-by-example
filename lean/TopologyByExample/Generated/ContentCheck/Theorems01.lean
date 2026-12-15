@@ -36,6 +36,7 @@ public import TopologyByExample.Operators.Wedge
 public import TopologyByExample.Operators.WedgeBlowUpCovering
 public import TopologyByExample.Operators.WedgeDomain
 public import TopologyByExample.Spaces.AntipodalSequences
+public import TopologyByExample.Spaces.BlockTrees
 public import TopologyByExample.Spaces.CWCompactLandmarks
 public import TopologyByExample.Spaces.CWManifoldLandmarks
 public import TopologyByExample.Spaces.CWThetaProductsCircle
@@ -43,6 +44,7 @@ public import TopologyByExample.Spaces.CWWild
 public import TopologyByExample.Spaces.CWWildCylinder
 public import TopologyByExample.Spaces.CWWildOrbits
 public import TopologyByExample.Spaces.CocountableBouquet
+public import TopologyByExample.Spaces.CofiniteSigns
 public import TopologyByExample.Spaces.ColumnLimitProfile
 public import TopologyByExample.Spaces.CompactHausdorffBatch4Independence
 public import TopologyByExample.Spaces.CompactHausdorffBatch7ChCorsonVariants
@@ -57,6 +59,7 @@ public import TopologyByExample.Spaces.MisraPart05
 public import TopologyByExample.Spaces.OpenSpectrum
 public import TopologyByExample.Spaces.PowerCardinalities
 public import TopologyByExample.Spaces.PsiPseudocompact
+public import TopologyByExample.Spaces.PuncturedTori
 public import TopologyByExample.Spaces.RealExtensions
 public import TopologyByExample.Spaces.RudinBoxHomeomorphisms
 public import TopologyByExample.Spaces.RudinPart01
@@ -835,6 +838,12 @@ example (X Y : Type u) [TopologicalSpace X] [TopologicalSpace Y] :
 -- bing-sigma-discrete-metrization: Bing’s sigma-discrete basis criterion
 noncomputable example := @TopologyByExample.metrizableSpace_iff_sigmaDiscreteBase
 assert_standard_axioms TopologyByExample.metrizableSpace_iff_sigmaDiscreteBase
+-- block-tree-sequences: No injective sequence converges in a tree of hyperconnected blocks
+noncomputable example := @TopologyByExample.BlockTrees.not_sequence
+assert_standard_axioms TopologyByExample.BlockTrees.not_sequence
+-- block-tree-translations: Homeomorphisms of a tree of hyperconnected blocks
+noncomputable example := @TopologyByExample.BlockTrees.translations
+assert_standard_axioms TopologyByExample.BlockTrees.translations
 -- bounding-number-bounds: Bounds for the bounding number
 noncomputable example := @TopologyByExample.TodorcevicStrongS.boundingNumber_bounds
 assert_standard_axioms TopologyByExample.TodorcevicStrongS.boundingNumber_bounds
@@ -1992,6 +2001,9 @@ example (X : Type u) [TopologicalSpace X] [TopologyByExample.HomogeneousSpace X]
 example (X : Type u) [TopologicalSpace X] [TotallySeparatedSpace X] [TopologyByExample.HomogeneousSpace X] :
     TopologyByExample.StronglyTwoHomogeneousSpace X :=
     TopologyByExample.stronglyTwoHomogeneous_of_totallySeparated
+-- homology-splitting-from-simplexwise-left-inverse: Splitting homology by a left inverse continuous on singular simplices
+noncomputable example := @TopologyByExample.ComponentInclusion.split_of_simplexwise
+assert_standard_axioms TopologyByExample.ComponentInclusion.split_of_simplexwise
 -- hyperconnected-has-isolated-point-implies-has-generic-point: Hyperconnected spaces with an isolated point have a generic point
 example (X : Type u) [TopologicalSpace X] [PreirreducibleSpace X] [TopologyByExample.HasIsolatedPoint X] :
     TopologyByExample.HasGenericPoint X :=
@@ -2482,6 +2494,9 @@ assert_standard_axioms TopologyByExample.CompactHausdorff.not_two_pow_aleph_one_
 -- not-two-pow-aleph-one-eq-c-separable-scattered-completely-normal-implies-hereditarily-separable: Under $2^{\aleph_1} > \mathfrak{c}$, separable scattered completely normal spaces are hereditarily separable
 noncomputable example := @TopologyByExample.CompactHausdorff.separable_scattered_completelyNormal_hereditarilySeparable_of_not_two_pow_aleph_one_eq_c
 assert_standard_axioms TopologyByExample.CompactHausdorff.separable_scattered_completelyNormal_hereditarilySeparable_of_not_two_pow_aleph_one_eq_c
+-- number-of-punctures: Recovering the number of punctures
+noncomputable example := @TopologyByExample.PuncturedTori.card_eq
+assert_standard_axioms TopologyByExample.PuncturedTori.card_eq
 -- oca-compact-t2-separable-completely-normal-countably-tight: Under $\mathsf{OCA}$, separable completely normal compact Hausdorff spaces are countably tight
 noncomputable example := @TopologyByExample.CompactHausdorff.oca_compact_t2_separable_completelyNormal_countablyTight
 assert_standard_axioms TopologyByExample.CompactHausdorff.oca_compact_t2_separable_completelyNormal_countablyTight

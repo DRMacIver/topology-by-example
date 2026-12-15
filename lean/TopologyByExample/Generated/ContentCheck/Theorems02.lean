@@ -40,7 +40,9 @@ public import TopologyByExample.Operators.Sum
 public import TopologyByExample.Operators.Wedge
 public import TopologyByExample.Operators.WedgeBlowUpCovering
 public import TopologyByExample.Operators.WedgeDomain
+public import TopologyByExample.Spaces.BlockTrees
 public import TopologyByExample.Spaces.CocountableBouquet
+public import TopologyByExample.Spaces.CofiniteSigns
 public import TopologyByExample.Spaces.CofiniteSuspension
 public import TopologyByExample.Spaces.ColumnLimitProfile
 public import TopologyByExample.Spaces.CompactHausdorffBatch13SuslinNSV
@@ -2222,9 +2224,15 @@ example (X : Type u) [TopologicalSpace X] [TopologyByExample.HomogeneousSpace X]
 example (X : Type u) [TopologicalSpace X] [TotallySeparatedSpace X] [TopologyByExample.HomogeneousSpace X] [TopologyByExample.CountableHomeomorphismGroup X] :
     Finite X :=
     TopologyByExample.HomeoGroups.finite_of_totallySeparated_countableHomeo
+-- homology-splitting-for-path-components: A union of path components gives a direct summand in singular homology
+noncomputable example := @TopologyByExample.ComponentInclusion.split_of_components
+assert_standard_axioms TopologyByExample.ComponentInclusion.split_of_components
 -- hurewicz-finite-power-real-example: A nonsigma compact Hurewicz set in every finite power
 noncomputable example := @TopologyByExample.ScaleSets.exists_real_hurewicz_finite_powers_not_sigmaCompact
 assert_standard_axioms TopologyByExample.ScaleSets.exists_real_hurewicz_finite_powers_not_sigmaCompact
+-- hyperconnected-block-tree: Trees of hyperconnected blocks are cut-point spaces
+noncomputable example := @TopologyByExample.BlockTrees.cut
+assert_standard_axioms TopologyByExample.BlockTrees.cut
 -- hyperconnected-isolated-point-implies-baire: Hyperconnected spaces with an isolated point are Baire
 example (X : Type u) [TopologicalSpace X] [PreirreducibleSpace X] [TopologyByExample.HasIsolatedPoint X] :
     BaireSpace X :=
@@ -4263,6 +4271,9 @@ example (X : Type u) [TopologicalSpace X] (h1 : TopologyByExample.LocalModels.Ma
 example (X : Type u) [TopologicalSpace X] (h1 : TopologyByExample.LocalModels.Manifold true X) :
     TopologyByExample.LocalModels.Fixed true X :=
     TopologyByExample.LocalModels.dimension h1
+-- torsion-free-homology-for-path-components: Torsion-free homology passes to unions of path components
+noncomputable example := @TopologyByExample.ComponentInclusion.torsionFree_of_components
+assert_standard_axioms TopologyByExample.ComponentInclusion.torsionFree_of_components
 -- totally-disconnected-implies-t1: Totally disconnected spaces are T₁
 example (X : Type u) [TopologicalSpace X] [TotallyDisconnectedSpace X] :
     T1Space X :=

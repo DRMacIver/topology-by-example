@@ -34,6 +34,7 @@ public import TopologyByExample.Operators.Wedge
 public import TopologyByExample.Operators.WedgeBlowUpCovering
 public import TopologyByExample.Operators.WedgeDomain
 public import TopologyByExample.Spaces.AntipodalSequences
+public import TopologyByExample.Spaces.BlockTrees
 public import TopologyByExample.Spaces.CWManifoldLandmarks
 public import TopologyByExample.Spaces.CWThetaProductsCircle
 public import TopologyByExample.Spaces.CWWild
@@ -619,6 +620,10 @@ example (X : Type u) [TopologicalSpace X] [TopologyByExample.AnticompactSpace X]
 example (X : Type u) [TopologicalSpace X] [TopologyByExample.AnticompactSpace X] [T1Space X] :
     TopologyByExample.KCSpace X :=
     TopologyByExample.kcSpace_of_anticompactSpace_of_t1Space
+-- anticompact-t1-implies-punctiform: Anticompact T₁ spaces are punctiform
+example (X : Type u) [TopologicalSpace X] [TopologyByExample.AnticompactSpace X] [T1Space X] :
+    TopologyByExample.PunctiformSpace X :=
+    TopologyByExample.punctiform_of_anticompact_t1
 -- approximate-inverse-limit-homeomorphism: Homeomorphisms from controlled approximate inverse sequences
 noncomputable example := @TopologyByExample.InverseApproximation.ApproximateSystem.homeomorph
 assert_standard_axioms TopologyByExample.InverseApproximation.ApproximateSystem.homeomorph

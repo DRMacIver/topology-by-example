@@ -120,22 +120,6 @@ theorem infinite_orbits : ¬FinitelyManyOrbitsSpace B := by
   exact (Cardinal.cantor 𝔠).not_ge
     ((hb.trans (mul_le_mul' hc le_rfl)).trans_eq (mul_eq_self aleph0_le_continuum))
 
-/-- Adding one nonprincipal ultrafilter changes the orbit of the dense set. -/
-theorem not_cdh : ¬CountableDenseHomogeneousSpace B := by
-  let D := range (pure : ℕ → B)
-  let x := branchUltrafilter (fun _ ↦ true)
-  have hx : x ∉ D := by
-    rintro ⟨n, hn⟩
-    apply notMem_branchUltrafilter_of_finite (fun _ ↦ true) (finite_singleton n)
-    rw [show branchUltrafilter _ = _ from hn.symm]
-    exact Ultrafilter.mem_pure.mpr rfl
-  have hd : Dense D := denseRange_pure
-  have hc : D.Countable := countable_range _
-  intro h
-  obtain ⟨e, he⟩ := h.out D (insert x D) hc hd (hc.insert x) (hd.mono (subset_insert _ _))
-  obtain ⟨_, ⟨n, rfl⟩, hn⟩ := show x ∈ e '' D by rw [he]; exact mem_insert _ _
-  exact hx (hn ▸ preserves e n)
-
 /-- A dense sequence in an interval extends to a continuous surjection. -/
 theorem not_rothberger : ¬CoverGames.Wins .point .one .sequence B := by
   let J := Icc (0 : ℝ) 5

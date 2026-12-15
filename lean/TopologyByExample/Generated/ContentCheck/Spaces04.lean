@@ -26,6 +26,7 @@ public import TopologyByExample.Spaces.BaireSpace
 public import TopologyByExample.Spaces.BiconnectedBridgeParacompactProfiles
 public import TopologyByExample.Spaces.BingPart01
 public import TopologyByExample.Spaces.BingPart02
+public import TopologyByExample.Spaces.BlockTrees
 public import TopologyByExample.Spaces.BrianStack
 public import TopologyByExample.Spaces.ButterflySpace
 public import TopologyByExample.Spaces.CWGraphManifoldSticks
@@ -40,6 +41,7 @@ public import TopologyByExample.Spaces.ClosedRealRayProperties
 public import TopologyByExample.Spaces.ClosedRealRaySums
 public import TopologyByExample.Spaces.CoCompact
 public import TopologyByExample.Spaces.CofiniteLeftRayRat
+public import TopologyByExample.Spaces.CofiniteSigns
 public import TopologyByExample.Spaces.CombCylinderFixedPoint
 public import TopologyByExample.Spaces.CompactHausdorffBatch12ConnectedT5
 public import TopologyByExample.Spaces.CompactHausdorffBatch6SLSpaces
@@ -142,6 +144,7 @@ public import TopologyByExample.Theorems.CountableDispersionSet
 public import TopologyByExample.Theorems.CountableEndomorphisms
 public import TopologyByExample.Theorems.CozeroComplements
 public import TopologyByExample.Theorems.CozeroMore
+public import TopologyByExample.Theorems.CutPoints
 public import TopologyByExample.Theorems.DenseFilterExpansion
 public import TopologyByExample.Theorems.Develop
 public import TopologyByExample.Theorems.DiamondScatteredQuotient
@@ -819,6 +822,32 @@ example : Nonempty (TopologyByExample.CofinitePoint TopologyByExample.CofiniteLe
 -- Condition nontrivial of cofinite-point-cofinite-left-ray-rationals
 example : Nontrivial (TopologyByExample.CofinitePoint TopologyByExample.CofiniteLeftRayRat) :=
     inferInstance
+-- cofinite-signs
+noncomputable example : TopologicalSpace TopologyByExample.CofiniteSigns.Space := inferInstance
+-- cofinite-signs: countable = true
+example : Countable TopologyByExample.CofiniteSigns.Space :=
+    inferInstance
+-- cofinite-signs: finite = false
+example : ¬(Finite TopologyByExample.CofiniteSigns.Space) :=
+    TopologyByExample.CofiniteSigns.notFinite
+-- cofinite-signs: hyperconnected = true
+example : PreirreducibleSpace TopologyByExample.CofiniteSigns.Space :=
+    TopologyByExample.CofiniteSigns.hyperconnected
+-- cofinite-signs: noetherian = true
+example : TopologicalSpace.NoetherianSpace TopologyByExample.CofiniteSigns.Space :=
+    TopologyByExample.CofiniteSigns.noetherian
+-- cofinite-signs: torsion-free-homology = false
+example : ¬(TopologyByExample.TorsionFreeHomologySpace TopologyByExample.CofiniteSigns.Space) :=
+    TopologyByExample.CofiniteSigns.not_torsionFreeHomology
+-- Result cofinite-signs/inclusion: The antipodal quotient embeds as a union of path components
+noncomputable example := @TopologyByExample.CofiniteSigns.inclusion
+assert_standard_axioms TopologyByExample.CofiniteSigns.inclusion
+-- Condition nonempty of cofinite-signs
+example : Nonempty TopologyByExample.CofiniteSigns.Space :=
+    inferInstance
+-- Condition nontrivial of cofinite-signs
+example : Nontrivial TopologyByExample.CofiniteSigns.Space :=
+    inferInstance
 -- cone-kunen-line
 noncomputable example (required_pos_ch : Cardinal.continuum.{0} = Cardinal.aleph 1) : TopologicalSpace (TopologyByExample.ConeKunenLine.Space required_pos_ch) := inferInstance
 -- cone-kunen-line: arc-connected = true
@@ -1028,6 +1057,29 @@ example : TopologicalSpace.SeparableSpace TopologyByExample.HausdorffBranchSpace
     inferInstance
 -- hausdorff-branch-space: totally-separated = true
 example : TotallySeparatedSpace TopologyByExample.HausdorffBranchSpace :=
+    inferInstance
+-- homogeneous-block-tree
+noncomputable example : TopologicalSpace (TopologyByExample.BlockTrees.Tree TopologyByExample.BlockTrees.same) := inferInstance
+-- homogeneous-block-tree: countably-infinite = true
+example : Cardinal.mk (TopologyByExample.BlockTrees.Tree TopologyByExample.BlockTrees.same) = Cardinal.aleph0 :=
+    TopologyByExample.BlockTrees.countable_card
+-- homogeneous-block-tree: cut-point-space = true
+example : TopologyByExample.CutPointSpace (TopologyByExample.BlockTrees.Tree TopologyByExample.BlockTrees.same) :=
+    TopologyByExample.BlockTrees.cut
+-- homogeneous-block-tree: has-nontrivial-convergent-sequence = false
+example : ¬(TopologyByExample.HasNontrivialConvergentSequence (TopologyByExample.BlockTrees.Tree TopologyByExample.BlockTrees.same)) :=
+    TopologyByExample.BlockTrees.not_sequence
+-- homogeneous-block-tree: t1 = true
+example : T1Space (TopologyByExample.BlockTrees.Tree TopologyByExample.BlockTrees.same) :=
+    inferInstance
+-- homogeneous-block-tree: uniquely-homogeneous = true
+example : TopologyByExample.UniquelyHomogeneousSpace (TopologyByExample.BlockTrees.Tree TopologyByExample.BlockTrees.same) :=
+    TopologyByExample.BlockTrees.unique
+-- Condition nonempty of homogeneous-block-tree
+example : Nonempty (TopologyByExample.BlockTrees.Tree TopologyByExample.BlockTrees.same) :=
+    inferInstance
+-- Condition nontrivial of homogeneous-block-tree
+example : Nontrivial (TopologyByExample.BlockTrees.Tree TopologyByExample.BlockTrees.same) :=
     inferInstance
 -- indiscrete-pair-open-extension
 noncomputable example : TopologicalSpace (TopologyByExample.OpenExtension (WithTopology Bool ⊤)) := inferInstance

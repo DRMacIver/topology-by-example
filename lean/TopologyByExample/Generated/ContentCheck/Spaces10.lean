@@ -48,6 +48,7 @@ public import TopologyByExample.Spaces.ClosedRealRaySums
 public import TopologyByExample.Spaces.ClosureComplementOriginal
 public import TopologyByExample.Spaces.CoarseSeparation
 public import TopologyByExample.Spaces.CofiniteChains
+public import TopologyByExample.Spaces.CofiniteEarring
 public import TopologyByExample.Spaces.CofinitePointExamples
 public import TopologyByExample.Spaces.CompactHausdorffBatch12ConnectedT5
 public import TopologyByExample.Spaces.CompactHausdorffBatch2Spaces
@@ -737,6 +738,32 @@ assert_standard_axioms TopologyByExample.BookEmbeddings.no_ambient_homeomorph
 -- Result closed-interval-two-points/two-arrangements: Two real arrangements of an interval and two isolated points
 noncomputable example := @TopologyByExample.IntervalTwoPoints.arrangementsHomeomorph
 assert_standard_axioms TopologyByExample.IntervalTwoPoints.arrangementsHomeomorph
+-- cofinite-earring
+noncomputable example : TopologicalSpace TopologyByExample.CofiniteEarring.Space := inferInstance
+-- cofinite-earring: countably-infinite = true
+example : Cardinal.mk TopologyByExample.CofiniteEarring.Space = Cardinal.aleph0 :=
+    TopologyByExample.CofiniteEarring.countablyInfinite
+-- cofinite-earring: hyperconnected = true
+example : PreirreducibleSpace TopologyByExample.CofiniteEarring.Space :=
+    TopologyByExample.CofiniteEarring.hyperconnected
+-- cofinite-earring: noetherian = true
+example : TopologicalSpace.NoetherianSpace TopologyByExample.CofiniteEarring.Space :=
+    TopologyByExample.CofiniteEarring.noetherian
+-- cofinite-earring: path-connected = true
+example : TopologyByExample.PathPreconnectedSpace TopologyByExample.CofiniteEarring.Space :=
+    TopologyByExample.CofiniteEarring.pathConnected
+-- cofinite-earring: semilocally-simply-connected = false
+example : ¬(TopologyByExample.LocalHomotopy.SemiSimple (TopologyByExample.CofiniteEarring.Space)) :=
+    TopologyByExample.CofiniteEarring.not_semiSimple
+-- Result cofinite-earring/maps: Continuous maps from locally path connected spaces
+noncomputable example := @TopologyByExample.CofiniteEarring.lift
+assert_standard_axioms TopologyByExample.CofiniteEarring.lift
+-- Condition nonempty of cofinite-earring
+example : Nonempty TopologyByExample.CofiniteEarring.Space :=
+    inferInstance
+-- Condition nontrivial of cofinite-earring
+example : Nontrivial TopologyByExample.CofiniteEarring.Space :=
+    inferInstance
 -- cofinite-nat-chain
 noncomputable example : TopologicalSpace TopologyByExample.CofiniteNatChain := inferInstance
 -- cofinite-nat-chain: coherent = true
