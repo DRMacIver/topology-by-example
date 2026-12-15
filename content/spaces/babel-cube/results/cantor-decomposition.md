@@ -7,7 +7,7 @@ order: 6
 ## Statement
 
 $\mathcal{B}$ is homeomorphic to $2^{\mathbb{N}} \times \mathcal{C}$, where $2^{\mathbb{N}}$ is the
-Cantor set and $\mathcal{C}$ is the [connected Babel cube](../connected-babel-cube/index.md).
+Cantor set and $\mathcal{C}$ is the [connected Babel cube](../../connected-babel-cube/index.md).
 
 ## Proof
 
@@ -16,15 +16,15 @@ where $\pi_0(F)$ is the finite discrete space of components of $F$. The componen
 $F_1, \dots, F_k$ of the finite space $F$ are finitely many closed sets, so each is also open, and
 $F$ is their disjoint sum. Each $F_j$ is a nonempty connected finite space, so
 $\mathcal{C} \times F_j \cong \mathcal{C}$ by
-[the absorption result for the connected cube](../connected-babel-cube/results/product-with-finite-spaces.md).
+[the absorption result for the connected cube](../../connected-babel-cube/results/product-with-finite-spaces.md).
 Hence $\mathcal{C} \times F$ is the disjoint sum of $k$ copies of $\mathcal{C}$, which is
 $\mathcal{C} \times \pi_0(F)$.
 
 *Step 2.* The product $\mathcal{C}^{\mathcal{F}}$ of countably infinitely many copies of
 $\mathcal{C}$ is homeomorphic to $\mathcal{C}$, as is
-[$\mathcal{C}^{\mathbb{N}}$](../connected-babel-cube/results/power.md), and $\mathcal{C}$ is the
+[$\mathcal{C}^{\mathbb{N}}$](../../connected-babel-cube/results/power.md), and $\mathcal{C}$ is the
 product of countably many nonempty finite spaces, so
-[$\mathcal{B} \times \mathcal{C} \cong \mathcal{B}$](results/product-with-finite-spaces.md).
+[$\mathcal{B} \times \mathcal{C} \cong \mathcal{B}$](product-with-finite-spaces.md).
 Therefore
 $$\mathcal{B} \cong \mathcal{B} \times \mathcal{C}^{\mathcal{F}}
 \cong \prod_{X \in \mathcal{F}} (X \times \mathcal{C})

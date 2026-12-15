@@ -11,7 +11,7 @@ $\mathcal{C} \times \prod_{k \in K} Y_k$ is homeomorphic to $\mathcal{C}$.
 
 ## Proof
 
-The proof for the [Babel cube](../babel-cube/results/product-with-finite-spaces.md) applies with
+The proof for the [Babel cube](../../babel-cube/results/product-with-finite-spaces.md) applies with
 $\mathcal{K}$ in place of $\mathcal{F}$. The only additional point is that the spaces used there
 stay connected: the indiscrete space $I_n$ is connected, and so is the product $X \times I_n$ of
 connected spaces. So every countable product of nonempty connected finite spaces in which each

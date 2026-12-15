@@ -11,7 +11,9 @@ to $\mathcal{B}$.
 
 ## Proof
 
-See [the normal form](results/product-with-finite-spaces.md): $\mathcal{B}^{\mathbb{N}}$ is the
+We use the space $\mathcal{N}$ and Step 1 of the proof of
+[absorbing countable products of finite spaces](product-with-finite-spaces.md).
+$\mathcal{B}^{\mathbb{N}}$ is the
 product of the countable family of finite spaces in which each $X \in \mathcal{F}$ occurs once for
-each $n \in \mathbb{N}$, so every homeomorphism class occurs infinitely often, and such a product
-is homeomorphic to $\mathcal{B}$. $\blacksquare$
+each $n \in \mathbb{N}$, so every homeomorphism class occurs infinitely often, so by Step 1 it is
+homeomorphic to $\mathcal{N}$, which by Step 2 is homeomorphic to $\mathcal{B}$. $\blacksquare$

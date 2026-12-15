@@ -28,8 +28,9 @@ primes $p_{(X, m)}$, one for each $(X, m) \in \mathcal{F} \times \mathbb{N}$, wi
 greater than $|X|$ and than the cardinality of every member of $E$. Let $\varphi(X, m)$ be the
 member of $\mathcal{F}$ homeomorphic to $X \times I_{p_{(X,m)}}$. Its cardinality
 $|X| \, p_{(X,m)}$ exceeds the cardinality of every member of $E$, so $\varphi(X, m) \notin E$;
-and $\varphi$ is injective, since if $|X| \, p = |X'| \, p'$ for distinct primes $p, p'$ of this
-kind then $p$ divides $|X'|$, which is less than $p$. Splitting
+and $\varphi$ is injective: if $|X| \, p = |X'| \, p'$ for distinct primes $p = p_{(X,m)}$ and
+$p' = p_{(X',m')}$, then $p$ divides $|X'|$, so $p \leq |X'| < p'$, and symmetrically
+$p' \leq |X| < p$, which is impossible. Splitting
 the factors outside $E$ into those in the image of $\varphi$ and the rest $R$,
 $$\prod_{X \notin E} X \;\cong\; \prod_{(X,m)} \bigl(X \times I_{p_{(X,m)}}\bigr) \times
 \prod_{X \in R} X \;\cong\; \mathcal{N} \times \prod_{(X,m)} I_{p_{(X,m)}} \times

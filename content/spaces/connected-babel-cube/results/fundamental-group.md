@@ -6,8 +6,8 @@ order: 7
 ---
 ## Statement
 
-For every point $x \in \mathcal{C}$, the projections induce an isomorphism
-$$\pi_1(\mathcal{C}, x) \cong \prod_{X \in \mathcal{K}} \pi_1(X, x_X).$$
+For every point $x \in \mathcal{C}$ the fundamental group $\pi_1(\mathcal{C}, x)$ is isomorphic to
+$\prod_{X \in \mathcal{K}} \pi_1(X, x_X)$.
 
 ## Proof
 

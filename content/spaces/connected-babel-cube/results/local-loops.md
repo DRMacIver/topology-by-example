@@ -24,6 +24,6 @@ the constant loop to $\gamma$.
 points whose $X$-coordinate lies in $N_X$. Then $g$ is the class of a loop in $U$, so its
 $X$-coordinate is the class of a loop in $N_X$, which is trivial by the first step. So every
 coordinate of $g$ is trivial under the isomorphism of the
-[fundamental group with the product](results/fundamental-group.md), and $g = 1$. $\blacksquare$
+[fundamental group with the product](fundamental-group.md), and $g = 1$. $\blacksquare$
 
 The same holds for any product of finite spaces.

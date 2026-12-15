@@ -11,7 +11,9 @@ to $\mathcal{C}$.
 
 ## Proof
 
-As for the [Babel cube](../babel-cube/results/power.md): $\mathcal{C}^{\mathbb{N}}$ is a countable
+As for the [Babel cube](../../babel-cube/results/power.md): $\mathcal{C}^{\mathbb{N}}$ is a countable
 product of nonempty connected finite spaces in which every class in $\mathcal{K}$ occurs
-infinitely often, and [such a product is homeomorphic to $\mathcal{C}$](results/product-with-finite-spaces.md).
+infinitely often, and by the proof of
+[absorbing countable products of connected finite spaces](product-with-finite-spaces.md) such a
+product is homeomorphic to $\mathcal{C}$.
 $\blacksquare$

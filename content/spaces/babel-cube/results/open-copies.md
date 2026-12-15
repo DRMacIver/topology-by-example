@@ -16,5 +16,5 @@ $V_E = \{y : y_X \in N_X \text{ for all } X \in E\}$, for finite $E \subseteq \m
 base of open neighbourhoods of $x$, so some $V_E$ lies in $U$. As a subspace, $V_E$ is
 homeomorphic to $\prod_{X \in E} N_X \times \prod_{X \notin E} X$. The second factor is
 homeomorphic to $\mathcal{B}$, by Step 2 of the proof of
-[the normal form](results/product-with-finite-spaces.md), and the first is a nonempty finite space,
-which $\mathcal{B}$ absorbs. $\blacksquare$
+[absorbing countable products of finite spaces](product-with-finite-spaces.md), and the first
+is a nonempty finite space, which $\mathcal{B}$ absorbs by the same result. $\blacksquare$

@@ -24,7 +24,7 @@ $q : X \to I_2^{\mathbb{N}}$. Every map into an indiscrete space is continuous a
 indiscrete topology, so $(g, q) : X \to S^K \times I_2^{\mathbb{N}}$ is injective and induces the
 topology of $X$: it is an embedding.
 
-*Into $\mathcal{C}$.* By [the absorption of countable products](results/product-with-finite-spaces.md)
+*Into $\mathcal{C}$.* By [the absorption of countable products](product-with-finite-spaces.md)
 applied twice, $\mathcal{C} \times S^K \times I_2^{\mathbb{N}}$ is homeomorphic to $\mathcal{C}$.
 Fixing a point $c \in \mathcal{C}$, the map $y \mapsto (c, y)$ embeds
 $S^K \times I_2^{\mathbb{N}}$ in $\mathcal{C} \times S^K \times I_2^{\mathbb{N}}$, and composing

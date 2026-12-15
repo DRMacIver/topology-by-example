@@ -29,15 +29,16 @@ countable.
 The name refers to Borges's story *The Library of Babel*, a library containing every possible book
 of a fixed format: the Babel cube contains every nonempty finite space as a factor.
 
-The Babel cube is [compact](compact.md) and
-[second countable](second-countable.md), being a countable product of finite spaces. Every nonempty
-finite space is [a retract of it](results/finite-retracts.md), and this governs most of its other
-properties. The indiscrete two-point space shows that it is [not T₀](t0.md), the discrete two-point
-space that it is [not connected](connected.md), and the [pseudocircle](../pseudocircle/index.md)
-that it is [not normal](normal.md), [not semiregular](semiregular.md) and
-[not extremally disconnected](extremally-disconnected.md). Infinitely many of its factors are
-disconnected, so it is [not locally connected](locally-connected.md). It is
-[coherent](coherent.md) and [of second category](second-category.md), and it has
+The Babel cube is [compact](compact.md) and [second countable](second-countable.md), being a
+countable product of finite spaces. Every nonempty finite space is
+[a retract of it](results/finite-retracts.md). Through these retracts, the indiscrete two-point
+space shows that it is [not T₀](t0.md), the discrete two-point space that it is
+[not connected](connected.md), and the [pseudocircle](../pseudocircle/index.md) that it is
+[not normal](normal.md). The pseudocircle factor also shows that it is
+[not semiregular](semiregular.md) and [not extremally disconnected](extremally-disconnected.md).
+Infinitely many of its factors are disconnected, so it is
+[not locally connected](locally-connected.md). It is [coherent](coherent.md) and
+[of second category](second-category.md), and it has
 [no countable dispersion set](has-countable-dispersion-set.md).
 
 The Babel cube is strongly self-similar. It is
