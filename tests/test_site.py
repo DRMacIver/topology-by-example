@@ -2338,3 +2338,15 @@ assert.deepEqual(findExamples({props:[0,1,2], spaces:partial, theorems}, pins).p
 assert.deepEqual(findExamples({props:[0,1,2], spaces:[], theorems}, pins).proof.map(s => s.rule.u), ['a','b']);
 assert.deepEqual(findExamples({props:[0,1,2], spaces:[], theorems:theorems.slice(0,3)}, pins).proof, []);
 """, str(built.out / "static/site.js")], check=True)
+
+
+def test_scan_text_ignores_template_syntax_in_code():
+    """Lean source such as ``{{r}}`` (a set of sets) in <pre>/<code> is not a template leak."""
+    from topology_by_example.site.check import scan_text
+
+    page = (
+        '<a href="#main">skip</a><nav id="site-nav" aria-label="Site"></nav><main id="main">'
+        "<pre>def s : Set (Set ℝ) := {{r}}</pre><p>the set <code>{{r}}</code></p>{}</main>"
+    )
+    assert "unrendered template syntax in the text" not in scan_text(page.format("")).problems
+    assert "unrendered template syntax in the text" in scan_text(page.format("<p>{{ name }}</p>")).problems

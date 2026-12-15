@@ -68,6 +68,8 @@ public import TopologyByExample.Spaces.DomainTheorySpaces
 public import TopologyByExample.Spaces.DoubledBaireMillerSet
 public import TopologyByExample.Spaces.ExtensionCardinality
 public import TopologyByExample.Spaces.FanCardinality
+public import TopologyByExample.Spaces.FenceFan
+public import TopologyByExample.Spaces.FenceFanProperties
 public import TopologyByExample.Spaces.FilippovDisk
 public import TopologyByExample.Spaces.FinitePresentation22851dff
 public import TopologyByExample.Spaces.FiniteSupportCocountable
@@ -1091,6 +1093,56 @@ example (required_pos_diamond : TopologyByExample.OrdinalCombinatorics.Diamond) 
 -- Condition nontrivial of fedorchuk-parovicenko-zd
 example (required_pos_diamond : TopologyByExample.OrdinalCombinatorics.Diamond) : Nontrivial (TopologyByExample.FedorchukParovicenkoZd.Space required_pos_diamond) :=
     TopologyByExample.FedorchukParovicenkoZd.nontrivial
+-- fence-fan
+noncomputable example : TopologicalSpace TopologyByExample.Spaces.FenceFan.Space := inferInstance
+-- fence-fan: compact = false
+example : ¬(CompactSpace TopologyByExample.Spaces.FenceFan.Space) :=
+    TopologyByExample.Spaces.FenceFan.not_compactSpace
+-- fence-fan: countable-chain-condition = false
+example : ¬(∀ S : Set (Set TopologyByExample.Spaces.FenceFan.Space), (∀ s ∈ S, IsOpen s ∧ s.Nonempty) → S.PairwiseDisjoint id → S.Countable) :=
+    TopologyByExample.Spaces.FenceFan.not_countableChainCondition
+-- fence-fan: countably-compact = false
+example : ¬(CountablyCompactSpace TopologyByExample.Spaces.FenceFan.Space) :=
+    TopologyByExample.Spaces.FenceFan.not_countablyCompactSpace
+-- fence-fan: hereditarily-paracompact = true
+example : TopologyByExample.HereditarilyParacompactSpace TopologyByExample.Spaces.FenceFan.Space :=
+    inferInstance
+-- fence-fan: limit-point-compact = false
+example : ¬(∀ s : Set TopologyByExample.Spaces.FenceFan.Space, s.Infinite → ∃ x, AccPt x (𝓟 s)) :=
+    TopologyByExample.Spaces.FenceFan.not_limitPointCompact
+-- fence-fan: lindelof = false
+example : ¬(LindelofSpace TopologyByExample.Spaces.FenceFan.Space) :=
+    TopologyByExample.Spaces.FenceFan.not_lindelofSpace
+-- fence-fan: locally-relatively-compact = false
+example : ¬(TopologyByExample.LocallyRelativelyCompactSpace TopologyByExample.Spaces.FenceFan.Space) :=
+    TopologyByExample.Spaces.FenceFan.not_locallyRelativelyCompactSpace
+-- fence-fan: paracompact = true
+example : ParacompactSpace TopologyByExample.Spaces.FenceFan.Space :=
+    TopologyByExample.Spaces.FenceFan.paracompactSpace
+-- fence-fan: pseudocompact = true
+example : TopologyByExample.PseudocompactSpace TopologyByExample.Spaces.FenceFan.Space :=
+    TopologyByExample.Spaces.FenceFan.pseudocompactSpace
+-- fence-fan: second-countable = false
+example : ¬(SecondCountableTopology TopologyByExample.Spaces.FenceFan.Space) :=
+    TopologyByExample.Spaces.FenceFan.not_secondCountableTopology
+-- fence-fan: sequentially-compact = false
+example : ¬(SeqCompactSpace TopologyByExample.Spaces.FenceFan.Space) :=
+    TopologyByExample.Spaces.FenceFan.not_seqCompactSpace
+-- fence-fan: sigma-compact = false
+example : ¬(SigmaCompactSpace TopologyByExample.Spaces.FenceFan.Space) :=
+    TopologyByExample.Spaces.FenceFan.not_sigmaCompactSpace
+-- fence-fan: sigma-locally-finite-base = true
+example : TopologyByExample.SigmaLocallyFiniteBase TopologyByExample.Spaces.FenceFan.Space :=
+    inferInstance
+-- fence-fan: strongly-connected = true
+example : TopologyByExample.StronglyConnectedSpace TopologyByExample.Spaces.FenceFan.Space :=
+    inferInstance
+-- fence-fan: weakly-locally-compact = false
+example : ¬(WeaklyLocallyCompactSpace TopologyByExample.Spaces.FenceFan.Space) :=
+    TopologyByExample.Spaces.FenceFan.not_weaklyLocallyCompactSpace
+-- fence-fan: weight-at-most-c = false
+example : ¬(TopologyByExample.WeightAtMostContinuum TopologyByExample.Spaces.FenceFan.Space) :=
+    TopologyByExample.Spaces.FenceFan.not_weightAtMostContinuum
 -- filippov-disk
 noncomputable example (required_pos_ch : Cardinal.continuum.{0} = Cardinal.aleph 1) : TopologicalSpace (TopologyByExample.FilippovDisk required_pos_ch) := inferInstance
 -- filippov-disk: compact = true
