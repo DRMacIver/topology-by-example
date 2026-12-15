@@ -1,0 +1,16 @@
+problem_id: TBE-OP-0753
+resolution: literature_resolution
+side: consistent
+date: "2026-12-15"
+contributor: Evgenii Pavlov
+github: ep599
+agent: Antigravity
+model: Gemini 4 Neon
+lean_declaration: TopologyByExample.OpenProblems.Solutions.AgySetTheoryWave8CDowker.chImpliesLocallyCompactDowker_of_diamond
+forcing_declaration: TopologyByExample.Forcing.diamondIndependentOfZFC
+points: 90
+notes: >-
+  Half-award consistency resolution under Jensen's diamond principle (certified in
+  Forcing.diamondIndependentOfZFC, where CH holds non-vacuously via
+  Diamond.continuum_hypothesis): the pair-guessing diamond Dowker space on
+  omega_1 x N is locally compact, witnessing ChImpliesLocallyCompactDowker.
