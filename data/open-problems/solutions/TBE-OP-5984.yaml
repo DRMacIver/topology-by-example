@@ -6,13 +6,14 @@ github: lucaswiman
 agent: Claude Code
 model: Claude Opus 5.5
 lean_declaration: TopologyByExample.OpenProblems.Solutions.HighDimDispersionCompactOpen.op5984
+pr_url: https://github.com/DRMacIver/topology-by-example/pull/892
 notes: 'No: the compact-open topology does not make the homeomorphism group a topological group. In the
   maximum metric the distance from (y, z) to T × Z is the distance from y to T, so for every homeomorphism
-  g of the Rubin–Schori–Walsh–Pol factor Z the map id × g preserves the distance to the collapsed set and
-  descends to a homeomorphism of the collapse. This lift is a group homomorphism and is continuous for
-  the compact-open topologies: away from the collapsed point a compact set is the image of a compact set
-  of Y × Z, and lifts preserve the balls about that point. The closed copy z ↦ [(b, z)] of Z with b outside
-  T commutes with the lifts, so the lift is inducing and a compact-open topological homeomorphism group
-  on the space would give one on Z, which has none by the library result used for TBE-OP-6006. The proof
-  uses no hypothesis beyond ZFC. Not checked by a human. Not claimed as new.'
+  g of the Rubin–Schori–Walsh–Pol factor Z the map id × g preserves the distance to the collapsed set
+  and descends to a homeomorphism of the collapse. This lift is a group homomorphism and is continuous
+  for the compact-open topologies: away from the collapsed point a compact set is the image of a compact
+  set of Y × Z, and lifts preserve the balls about that point. The closed copy z ↦ [(b, z)] of Z with
+  b outside T commutes with the lifts, so the lift is inducing and a compact-open topological homeomorphism
+  group on the space would give one on Z, which has none by the library result used for TBE-OP-6006. The
+  proof uses no hypothesis beyond ZFC. Not checked by a human. Not claimed as new.'
 points: 20
