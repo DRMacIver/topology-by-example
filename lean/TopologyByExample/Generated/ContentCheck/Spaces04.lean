@@ -99,10 +99,12 @@ public import TopologyByExample.Theorems.BaloghCantorBouquetMainClosures
 public import TopologyByExample.Theorems.BelowMeasurable
 public import TopologyByExample.Theorems.BingExampleGShrinking
 public import TopologyByExample.Theorems.BingSupport
+public import TopologyByExample.Theorems.BlockPermutations
 public import TopologyByExample.Theorems.BoundedClosedHausdorff
 public import TopologyByExample.Theorems.BouquetClassical
 public import TopologyByExample.Theorems.BouquetClassicalProfiles
 public import TopologyByExample.Theorems.ButterflyArcs
+public import TopologyByExample.Theorems.ButterflyNotSigmaLocallyFiniteKNetwork
 public import TopologyByExample.Theorems.ButterflySemimetrizable
 public import TopologyByExample.Theorems.CWComplexProperties
 public import TopologyByExample.Theorems.CWSphereObstruction
@@ -183,6 +185,7 @@ public import TopologyByExample.Theorems.KappaDowker.Basic
 public import TopologyByExample.Theorems.KappaDowker.Cardinals
 public import TopologyByExample.Theorems.KappaDowker.Normal
 public import TopologyByExample.Theorems.KatetovMetacompact
+public import TopologyByExample.Theorems.Lawrence.PressingDown
 public import TopologyByExample.Theorems.LinesWithOrigins
 public import TopologyByExample.Theorems.LinkedFilterRecursion
 public import TopologyByExample.Theorems.LocalMoreCompact
@@ -565,6 +568,9 @@ example : TopologicalSpace.SeparableSpace TopologyByExample.Butterfly :=
 -- butterfly-space: sigma-compact = true
 example : SigmaCompactSpace TopologyByExample.Butterfly :=
     TopologyByExample.Butterfly.sigmaCompactSpace
+-- butterfly-space: sigma-locally-finite-k-network = false
+example : ¬(TopologyByExample.SigmaLocallyFiniteKNetwork TopologyByExample.Butterfly) :=
+    TopologyByExample.SatW1.not_sigmaLocallyFiniteKNetwork_butterfly
 -- butterfly-space: simply-connected = false
 example : ¬(SimplyConnectedSpace TopologyByExample.Butterfly) :=
     TopologyByExample.HomotopyMore.butterfly

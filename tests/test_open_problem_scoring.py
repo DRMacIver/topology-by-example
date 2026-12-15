@@ -171,6 +171,41 @@ def test_equivalence_merges_the_lower_problem_into_the_survivor(tmp_path):
         fx.load()
 
 
+def test_a_model_question_is_closed_in_full_by_its_named_side(tmp_path):
+    q = {**_problem("TBE-OP-0002"), "model_question": "consistent_not"}
+    fx = Fixture(tmp_path, [_problem("TBE-OP-0001"), q])
+    fx.awards("TBE-OP-0002", {"side": "consistent_not", "points": 60, "model": "M1"})
+    cat = fx.load()
+    p = cat.by_id["TBE-OP-0002"]
+    assert (p.state, p.is_model_question, p.paid, p.points, p.half_awards) == ("solved", True, 60, 60, ())
+    assert p.solution.side == "consistent_not"
+    [row] = cat.contributor_leaderboard()
+    assert (row.solved, row.half, row.points) == (1, 0, 60)
+    # A ZFC resolution closes it as usual.
+    fx.awards("TBE-OP-0002", {"resolution": "proved", "points": 60})
+    assert fx.load().by_id["TBE-OP-0002"].state == "solved"
+    # The opposite side does not count, and no equivalence may merge into or out of it.
+    bad = [
+        ("TBE-OP-0002", {"side": "consistent", "points": 30}, "answered only by `consistent_not`"),
+        ("TBE-OP-0002", {"resolution": "equivalent", "equivalent_to": "TBE-OP-0001", "points": 60},
+         "cannot be merged"),
+        ("TBE-OP-0001", {"resolution": "equivalent", "equivalent_to": "TBE-OP-0002", "points": 60},
+         "names the model question"),
+    ]
+    for pid, award, message in bad:
+        for f in fx.sol.glob("*.yaml"):
+            f.unlink()
+        fx.awards(pid, award)
+        with pytest.raises(ValueError, match=message):
+            fx.load()
+    for f in fx.sol.glob("*.yaml"):
+        f.unlink()
+    q["model_question"] = "sideways"
+    fx.save()
+    with pytest.raises(ValueError, match="model_question must be"):
+        fx.load()
+
+
 def test_bonuses_count_towards_totals_but_not_towards_what_was_paid(tmp_path):
     fx = Fixture(tmp_path, [_problem("TBE-OP-0001")])
     fx.awards("TBE-OP-0001", {"side": "consistent", "points": 30, "contributor": "Ada Lovelace", "github": "ada",
@@ -222,13 +257,15 @@ def test_site_shows_half_solved_merged_and_bonus_items(tmp_path):
     assert "Half solved" in half and "Negation consistent with ZFC" in half
     assert "1080 points remaining (rated 2160)" in half and "remaining <strong>1080</strong> points" in half
     assert "Consistency certificate" in half and "Bonus awards" in half
+    assert "The other half of an earlier full award." in half
     assert "Equivalent problems merged into this one" in half and "tbe-op-0002.html" in half
     merged = (out / "problems" / "tbe-op-0002.html").read_text(encoding="utf-8")
     assert "Resolved by equivalence" in merged and "the negation of" in merged
     assert "Consistent with ZFC" in merged  # the survivor's known side, flipped
     lb = (out / "problems" / "leaderboard.html").read_text(encoding="utf-8")
-    assert "Half-solved problems" in lb and "The other half of an earlier full award." in lb
-    assert "incl. 1,080 bonus" in lb
+    assert "Half-solved problems" in lb and "2,360" in lb and "2,180" in lb
+    assert "Bonus awards" not in lb and "incl. 1,080 bonus" not in lb
+    assert "The other half of an earlier full award." not in lb
     dom = (out / "problems" / "domain" / "set-theoretic-topology.html").read_text(encoding="utf-8")
     assert "Half solved" in dom
     index = json.loads((out / "static" / "problems-index.js").read_text().split("=", 1)[1].rstrip().rstrip(";"))
@@ -236,3 +273,32 @@ def test_site_shows_half_solved_merged_and_bonus_items(tmp_path):
     assert (by_id["TBE-OP-0001"]["st"], by_id["TBE-OP-0001"]["state"], by_id["TBE-OP-0001"]["points"]) == (
         "open", "half", 1080)
     assert (by_id["TBE-OP-0002"]["st"], by_id["TBE-OP-0002"]["stl"]) == ("solved", "Merged")
+
+
+def test_site_says_what_answers_a_model_question(tmp_path):
+    import shutil
+
+    from test_open_problems_site import _make_fixture_catalogue
+    from test_site import FIXTURE, leanify
+    from topology_by_example.site import SiteConfig, build_site
+
+    content_dir = leanify(shutil.copytree(FIXTURE, tmp_path / "content"))
+    cat_path, sol_path = _make_fixture_catalogue(tmp_path)
+    data = json.loads(cat_path.read_text(encoding="utf-8"))
+    for p in data["problems"]:
+        if p["id"] in ("TBE-OP-0001", "TBE-OP-0002"):
+            p["model_question"] = "consistent_not"
+    cat_path.write_text(json.dumps(data), encoding="utf-8")
+    (sol_path / "TBE-OP-0002.yaml").write_text(yaml.safe_dump({
+        "problem_id": "TBE-OP-0002", "resolution": "literature_resolution", "side": "consistent_not",
+        "date": "2026-12-14", "contributor": "Bob", "lean_declaration": "Sol.countermodel",
+        "forcing_declaration": "Sol.cert", "points": 60}))
+    out = tmp_path / "site"
+    build_site(out, content_dir, config=SiteConfig(lean_dir=None, open_problems_catalogue=cat_path,
+                                                   open_problems_solutions=sol_path), with_sources=False)
+    open_page = (out / "problems" / "tbe-op-0001.html").read_text(encoding="utf-8")
+    assert "What answers it:" in open_page and "a model of ZFC in which the statement fails" in open_page
+    solved = (out / "problems" / "tbe-op-0002.html").read_text(encoding="utf-8")
+    assert "Verified resolution: A model in which the statement fails" in solved
+    assert "Half solved" not in solved and "Independent of ZFC" not in solved
+    assert "model questions" in (out / "problems" / "faq.html").read_text(encoding="utf-8")

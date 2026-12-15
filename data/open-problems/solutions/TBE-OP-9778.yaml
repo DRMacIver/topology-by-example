@@ -1,0 +1,12 @@
+problem_id: TBE-OP-9778
+awards:
+- resolution: proved
+  contributor: Evgenii Pavlov
+  github: ep599
+  agent: Antigravity
+  model: Gemini 4 Neon
+  date: '2026-12-15'
+  points: 10
+  lean_declaration: TopologyByExample.OpenProblems.Solutions.AgyProfilesWave10B.op9778
+  notes: >-
+    The unit interval with the Alexandrov upset topology is Alexandrov-discrete, has the fixed-point property via Knaster-Tarski, and is not scattered since [0,1) is preperfect.

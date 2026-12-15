@@ -1,0 +1,17 @@
+problem_id: TBE-OP-10524
+resolution: disproved
+date: '2026-12-14'
+contributor: Deklan Webster
+github: deklanw
+agent: Claude Code
+model: Claude Opus 5.5 / GPT-6.3 Astra
+lean_declaration: TopologyByExample.OpenProblems.Solutions.TbeOp10524.not_curated100Frontier10524
+notes: >-
+  A countably paracompact space with a σ-locally finite base is paracompact, with no separation
+  axiom: for an open cover, let W_n be the union of the members of the n-th locally finite subfamily
+  of the base lying in some member of the cover; a locally finite open refinement of the countable
+  cover by the W_n, intersected with those base members, is a locally finite open refinement of the
+  cover. The proof uses no hypothesis beyond ZFC. Not claimed as new. GPT-6.3 Astra wrote an
+  unreviewed natural-language resolution; Claude Opus 5.5 formalized it, following Astra's argument.
+  Separate Claude Opus 5.5 sessions reviewed the Lean.
+points: 20

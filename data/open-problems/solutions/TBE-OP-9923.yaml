@@ -1,0 +1,21 @@
+problem_id: TBE-OP-9923
+resolution: proved
+date: '2026-12-14'
+contributor: Deklan Webster
+github: deklanw
+agent: Claude Code
+model: Claude Opus 5.5 / GPT-6.3 Astra
+lean_declaration: TopologyByExample.OpenProblems.Solutions.TbeOp9923.curated100Frontier9923
+notes: >-
+  Call a set of ordinals small if it is a finite union of sets of order type at most ω. Every set
+  that is not small contains a countable set that is not small, and every infinite set contains an
+  infinite set of order type ω. Topologise ω₁ by the sets Iic a \ B with B small. The space has no
+  nontrivial convergent sequence, since a convergent sequence that is not eventually constant would
+  have an infinite set of values of order type ω omitted by a neighbourhood of its limit; it is
+  hereditarily separable, since a nonempty subspace has a countable initial segment that is not
+  small; and the cover by the countable sets Iic a has no countable subcover, so it is not Lindelöf.
+  The proof uses no hypothesis beyond ZFC. Not claimed as new. GPT-6.3 Astra wrote an unreviewed
+  natural-language resolution; Claude Opus 5.5 formalized it, following Astra's idea with the ideal
+  of small sets changed to finite unions of sets of order type at most ω. Separate Claude Opus 5.5
+  sessions reviewed the Lean.
+points: 10

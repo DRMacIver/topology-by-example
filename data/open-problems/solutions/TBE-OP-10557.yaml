@@ -1,0 +1,17 @@
+problem_id: TBE-OP-10557
+resolution: proved
+date: '2026-12-14'
+contributor: Deklan Webster
+github: deklanw
+agent: Claude Code
+model: Claude Opus 5.5 / GPT-6.1 Terra
+lean_declaration: TopologyByExample.OpenProblems.Solutions.TbeOp10557.curated100Frontier10557
+notes: >-
+  Take the ultrafilter double space over βℕ × 2^ℕ, a T1 totally disconnected space without isolated
+  points. It is T1 and biconnected, and its open copy of the base contains a copy of βℕ. Its copy of
+  the natural numbers is irreducible, since any two open sets meeting it trace members of one free
+  ultrafilter; the closure of that copy is an irreducible closed set with more than one point, which
+  has no generic point in a T1 space, so the space is not sober. The proof uses no hypothesis beyond
+  ZFC. Not claimed as new. GPT-6.1 Terra wrote the natural-language resolution; Claude Opus 5.5
+  reviewed it, wrote the Lean proof, and separate Claude Opus 5.5 sessions reviewed the Lean.
+points: 10

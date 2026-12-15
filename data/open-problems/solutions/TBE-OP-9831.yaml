@@ -1,0 +1,16 @@
+problem_id: TBE-OP-9831
+resolution: disproved
+date: '2026-12-14'
+contributor: Deklan Webster
+github: deklanw
+agent: Claude Code
+model: Claude Opus 5.5 / GPT-6.1 Terra
+lean_declaration: TopologyByExample.OpenProblems.Solutions.TbeOp9831.not_curated100Frontier9831
+notes: >-
+  A radial anticompact space is a P-space. If a point lies in a countable intersection of open sets
+  and in the closure of its complement, a well-ordered set in the complement converges to it; the
+  open sets contain final segments, whose starting points must be cofinal, and a sequence of them
+  converging to the point gives an infinite compact set. The proof uses no hypothesis beyond ZFC.
+  Not claimed as new. GPT-6.1 Terra wrote the natural-language resolution; Claude Opus 5.5 reviewed
+  it, wrote the Lean proof, and separate Claude Opus 5.5 sessions reviewed the Lean.
+points: 10

@@ -75,6 +75,7 @@ public import TopologyByExample.Spaces.HighDimDispersionPartition
 public import TopologyByExample.Spaces.HighDimDispersionPolishSpace
 public import TopologyByExample.Spaces.IncidenceBases
 public import TopologyByExample.Spaces.IndiscretePair
+public import TopologyByExample.Spaces.KhalimskyFan
 public import TopologyByExample.Spaces.MichaelLine
 public import TopologyByExample.Spaces.MichaelLineTimesIrrationals
 public import TopologyByExample.Spaces.MillerNyikosBlowUpSpaces
@@ -131,6 +132,7 @@ public import TopologyByExample.Theorems.ArcConnectedness
 public import TopologyByExample.Theorems.ArcTransfers
 public import TopologyByExample.Theorems.BetaNatLEquivalence
 public import TopologyByExample.Theorems.BiconnectedBridgeMainClosures
+public import TopologyByExample.Theorems.BlockPermutations
 public import TopologyByExample.Theorems.BoundedClosedHausdorff
 public import TopologyByExample.Theorems.BridgeClassical
 public import TopologyByExample.Theorems.BridgeClassicalProfiles
@@ -201,6 +203,7 @@ public import TopologyByExample.Theorems.IsolatedMore
 public import TopologyByExample.Theorems.KappaDowker.Basic
 public import TopologyByExample.Theorems.KappaDowker.Cardinals
 public import TopologyByExample.Theorems.KappaDowker.Normal
+public import TopologyByExample.Theorems.Lawrence.PressingDown
 public import TopologyByExample.Theorems.LinesWithOrigins
 public import TopologyByExample.Theorems.LinkedFilterRecursion
 public import TopologyByExample.Theorems.LocalCountabilityObstructions
@@ -1158,6 +1161,26 @@ example (required_pos_diamond : TopologyByExample.OrdinalCombinatorics.Diamond) 
 -- Condition nontrivial of ivanov-conn-square
 example (required_pos_diamond : TopologyByExample.OrdinalCombinatorics.Diamond) : Nontrivial (TopologyByExample.IvanovConnSquare.Space required_pos_diamond) :=
     TopologyByExample.IvanovConnSquare.nontrivial
+-- khalimsky-fan
+noncomputable example : TopologicalSpace TopologyByExample.KhalimskyFan := inferInstance
+-- khalimsky-fan: countable = true
+example : Countable TopologyByExample.KhalimskyFan :=
+    TopologyByExample.KhalimskyFan.instCountable
+-- khalimsky-fan: first-countable = false
+example : ¬(FirstCountableTopology TopologyByExample.KhalimskyFan) :=
+    TopologyByExample.KhalimskyFan.not_firstCountableTopology
+-- khalimsky-fan: locally-path-connected = true
+example : LocallyPathConnectedSpace TopologyByExample.KhalimskyFan :=
+    TopologyByExample.KhalimskyFan.instLocallyPathConnectedSpace
+-- khalimsky-fan: scattered = true
+example : TopologyByExample.ScatteredSpace TopologyByExample.KhalimskyFan :=
+    TopologyByExample.KhalimskyFan.instScatteredSpace
+-- Condition nonempty of khalimsky-fan
+example : Nonempty TopologyByExample.KhalimskyFan :=
+    inferInstance
+-- Condition nontrivial of khalimsky-fan
+example : Nontrivial TopologyByExample.KhalimskyFan :=
+    inferInstance
 -- klein-bottle
 noncomputable example : TopologicalSpace TopologyByExample.CWKleinBottle := inferInstance
 -- klein-bottle: aspherical = true

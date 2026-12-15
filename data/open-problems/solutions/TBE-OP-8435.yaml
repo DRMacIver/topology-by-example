@@ -1,0 +1,11 @@
+problem_id: TBE-OP-8435
+contributor: David R. MacIver
+github: DRMacIver
+agent: Antigravity
+model: Gemini 4 Neon
+date: "2026-12-14"
+points: 10
+resolution: proved
+lean_declaration: TopologyByExample.OpenProblems.Solutions.TbeOpBatch47.tbe_op_8435
+notes: >-
+  Witnessed by RationalComb = {(x, y) in [0, 1]^2 : x = 0 or y in Q}: a separable metrizable (hence regular, completely regular, perfectly normal, fully normal, realcompact) subspace of R^2 that is meagre (hence not second category and not Baire), not pseudocompact, and has the fixed-point property by a two-stage intermediate-value argument on the spine and the hit tooth.

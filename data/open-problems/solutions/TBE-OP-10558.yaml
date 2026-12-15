@@ -1,0 +1,17 @@
+problem_id: TBE-OP-10558
+resolution: proved
+date: '2026-12-14'
+contributor: Deklan Webster
+github: deklanw
+agent: Claude Code
+model: Claude Opus 5.5 / GPT-6.3 Astra
+lean_declaration: TopologyByExample.OpenProblems.Solutions.TbeOp10558.curated100Frontier10558
+notes: >-
+  Take the reals as a discrete set D and add points p and q: an open set containing p contains D,
+  and one containing q contains all but countably many points of D. Countable intersections of open
+  sets are open; a connected set with two points contains p, so the space is biconnected; and a path
+  from q meets only countably many points of D, so it is constant and q is not joined to p. The
+  proof uses no hypothesis beyond ZFC. Not claimed as new. GPT-6.3 Astra wrote an unreviewed
+  natural-language resolution; Claude Opus 5.5 formalized it, following Astra's witness with the
+  reals as the uncountable discrete set. Separate Claude Opus 5.5 sessions reviewed the Lean.
+points: 10

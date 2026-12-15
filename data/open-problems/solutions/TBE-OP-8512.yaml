@@ -1,0 +1,17 @@
+problem_id: TBE-OP-8512
+resolution: proved
+date: '2026-12-14'
+contributor: Deklan Webster
+github: deklanw
+agent: Claude Code
+model: Claude Opus 5.5 / GPT-6.3 Astra
+lean_declaration: TopologyByExample.OpenProblems.Solutions.TbeOp8512.curated100Frontier8512
+notes: >-
+  The sum of the library's rigid space containing βℕ and ℕ with the upper sets as open sets. The
+  points of the second summand are characterised topologically, so a homeomorphism preserves both
+  rigid summands and is the identity; and the directed set ℕ has no upper bound in the
+  specialisation order, so the sum is not a d-space. The proof uses no hypothesis beyond ZFC. Not
+  claimed as new. GPT-6.3 Astra wrote an unreviewed natural-language resolution; Claude Opus 5.5
+  formalized it, following Astra's witness with a repaired argument for rigidity. Separate Claude
+  Opus 5.5 sessions reviewed the Lean.
+points: 10

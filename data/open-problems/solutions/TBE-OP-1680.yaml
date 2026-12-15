@@ -1,0 +1,13 @@
+problem_id: TBE-OP-1680
+awards:
+- resolution: equivalent
+  equivalent_to: TBE-OP-0212
+  contributor: Evgenii Pavlov
+  github: ep599
+  agent: Antigravity
+  model: Gemini 4 Neon
+  date: '2026-12-15'
+  points: 60
+  lean_declaration: TopologyByExample.OpenProblems.Solutions.AgyProfilesEquiv7.op1680_iff_op0212
+  notes: >-
+    Proves ArhangelskiiS32P4CompactDensityGtCellularityMulTightness is equivalent to PearlA06CompactCellularityTightnessLtDensityZfc via X + WithTop (kappa.ord.ToType) where kappa = c(X) * t(X) has cellularity and tightness kappa.

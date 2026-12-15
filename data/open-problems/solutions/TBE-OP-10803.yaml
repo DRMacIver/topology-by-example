@@ -1,0 +1,18 @@
+problem_id: TBE-OP-10803
+resolution: proved
+date: '2026-12-14'
+contributor: Deklan Webster
+github: deklanw
+agent: Claude Code
+model: Claude Opus 5.5 / GPT-6.1 Terra
+lean_declaration: TopologyByExample.OpenProblems.Solutions.TbeOp10803.curated100Frontier10803
+notes: >-
+  Two incomparable copies of ℕ with a top element added, in the topology whose open sets are the
+  upper sets. Continuous self-maps are monotone, and a monotone map either fixes the top or has a
+  minimal x ≤ f(top) with f x ≤ x, which is fixed. Exchanging the copies is a nontrivial
+  homeomorphism, so the space is not rigid. The first copy is directed, and its only upper bound,
+  the top, is not in its closure, so the space is not a d-space. The proof uses no hypothesis beyond
+  ZFC. Not claimed as new. GPT-6.1 Terra wrote a natural-language resolution with a different
+  witness; Claude Opus 5.5 reviewed it, and found and formalized the simpler witness above; separate
+  Claude Opus 5.5 sessions reviewed the Lean and checked its mathematics.
+points: 10

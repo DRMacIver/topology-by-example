@@ -1,0 +1,13 @@
+problem_id: TBE-OP-0177
+awards:
+- resolution: equivalent
+  equivalent_to: TBE-OP-0069
+  contributor: Evgenii Pavlov
+  github: ep599
+  agent: Antigravity
+  model: Gemini 4 Neon
+  date: '2026-12-15'
+  points: 180
+  lean_declaration: TopologyByExample.OpenProblems.Solutions.AgyProfilesEquiv7.op0177_iff_op0069
+  notes: >-
+    Proves ContinuumAlephTwoNormalMooreMetrizable is equivalent to TallNmscContinuumAlephTwo by matching the identical NormalSpace and IsMooreSpace hypotheses.

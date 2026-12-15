@@ -112,7 +112,8 @@ private lemma cof_ord_toType_eq_wf {κ : Cardinal.{u}} (hreg : κ.IsRegular) :
     Order.cof κ.ord.ToType = κ := by
   rw [Ordinal.cof_toType, hreg.cof_ord]
 
-private lemma noMaxOrder_ord_toType_wf {κ : Cardinal.{u}} (hκinf : ℵ₀ ≤ κ) :
+/-- For infinite `κ`, the well-order `κ.ord.ToType` has no maximum. -/
+lemma noMaxOrder_ord_toType_wf {κ : Cardinal.{u}} (hκinf : ℵ₀ ≤ κ) :
     NoMaxOrder κ.ord.ToType := by
   have hlim : Order.IsSuccLimit κ.ord := Cardinal.isSuccLimit_ord hκinf
   refine ⟨fun a ↦ ?_⟩
@@ -170,7 +171,8 @@ private lemma isClub_limitStages_ord_wf {κ : Cardinal.{u}} (hκinf : ℵ₀ < �
       exact hbl.2 (hbn.trans (hmono (Nat.lt_succ_self n)))
         (lt_of_lt_of_le (hmono (Nat.lt_succ_self (n + 1))) (hlub.1 ⟨n + 2, rfl⟩))
 
-private lemma mk_Iio_ord_lt_wf {κ : Cardinal.{u}} (α : κ.ord.ToType) :
+/-- Initial segments `Iio α` of `κ.ord.ToType` have fewer than `κ` elements. -/
+lemma mk_Iio_ord_lt_wf {κ : Cardinal.{u}} (α : κ.ord.ToType) :
     #(Iio α : Set κ.ord.ToType) < κ := by
   have h1 : #(Iio α : Set κ.ord.ToType) = (Ordinal.ToType.mk.symm α : Ordinal.{u}).card := by
     let e : (Iio α : Set κ.ord.ToType) ≃ (Ordinal.ToType.mk.symm α : Ordinal.{u}).ToType :=
@@ -188,7 +190,8 @@ private lemma mk_Iio_ord_lt_wf {κ : Cardinal.{u}} (α : κ.ord.ToType) :
   rw [h1]
   exact Cardinal.lt_ord.1 (Ordinal.ToType.mk.symm α).property
 
-private lemma mk_Iic_ord_lt_wf {κ : Cardinal.{u}} (hκinf : ℵ₀ ≤ κ) (α : κ.ord.ToType) :
+/-- For infinite `κ`, initial segments `Iic α` of `κ.ord.ToType` have fewer than `κ` elements. -/
+lemma mk_Iic_ord_lt_wf {κ : Cardinal.{u}} (hκinf : ℵ₀ ≤ κ) (α : κ.ord.ToType) :
     #(Iic α : Set κ.ord.ToType) < κ := by
   have hEq : (Iic α : Set κ.ord.ToType) = insert α (Iio α) := by ext β; simp [le_iff_eq_or_lt]
   rw [hEq]
@@ -214,7 +217,7 @@ private lemma locallyFinite_finite_inter_compact_wf {X : Type u} [TopologicalSpa
 
 /-- In a normal space, any countable discrete family of closed sets admits pairwise disjoint open
 neighborhoods (ZFC). -/
-private theorem normal_cwnClosed_countable {X : Type u} [TopologicalSpace X] [NormalSpace X]
+theorem normal_cwnClosed_countable {X : Type u} [TopologicalSpace X] [NormalSpace X]
     {α : Type u} (hα : #α ≤ (ℵ₀ : Cardinal.{u})) {K : α → Set X}
     (hKc : ∀ a, IsClosed (K a))
     (hKdisc : ∀ x : X, ∃ W : Set X, IsOpen W ∧ x ∈ W ∧
@@ -452,7 +455,7 @@ private lemma cwnCompact_regular_character_reduction
 /-- Helper (Fleissner's `◇_stat(κ)` contradiction): if the obstruction system `S` is stationary
 for every neighborhood choice `p`, `DiamondForStationarySystemsAt κ` yields a contradiction with
 normality. -/
-private lemma cwnCompact_regular_stationary_contradiction
+lemma cwnCompact_regular_stationary_contradiction
     {κ : Cardinal.{u}} (hκinf : (ℵ₀ : Cardinal.{u}) < κ) (hreg : κ.IsRegular)
     (hdiam : DiamondForStationarySystemsAt κ)
     {X : Type u} [TopologicalSpace X] [NormalSpace X] [T2Space X]
@@ -636,18 +639,13 @@ private lemma cwnCompact_regular_stationary_contradiction
 
 /-- Helper (nonstationary case): if `S p` is nonstationary, separate `C` in `< κ`-blocks along a
 club `E` disjoint from `S p`. -/
-private lemma cwnCompact_regular_nonstationary_sep
+lemma cwnCompact_regular_nonstationary_sep
     {κ : Cardinal.{u}} (hκinf : (ℵ₀ : Cardinal.{u}) < κ)
     {X : Type u} [TopologicalSpace X]
-    (h_lt : ∀ (μ : Type u), #μ < κ →
-      ∀ (K : μ → Set X), (∀ a, IsCompact (K a)) →
-        (∀ x : X, ∃ W : Set X, IsOpen W ∧ x ∈ W ∧ {a : μ | (K a ∩ W).Nonempty}.Subsingleton) →
-        ∃ O : μ → Set X, (∀ a, IsOpen (O a)) ∧ (∀ a, K a ⊆ O a) ∧
-          Pairwise fun a b ↦ Disjoint (O a) (O b))
     {C : κ.ord.ToType → Set X} {N : κ.ord.ToType → κ.ord.ToType → Set X}
-    (hCc : ∀ β, IsCompact (C β))
-    (hCdisc : ∀ x : X, ∃ W : Set X, IsOpen W ∧ x ∈ W ∧
-      {β : κ.ord.ToType | (C β ∩ W).Nonempty}.Subsingleton)
+    (h_lt : ∀ s : Set κ.ord.ToType, #s < κ →
+      ∃ P : s → Set X, (∀ β, IsOpen (P β)) ∧ (∀ β, C β.val ⊆ P β) ∧
+        Pairwise fun β₁ β₂ ↦ Disjoint (P β₁) (P β₂))
     (hNo : ∀ β ξ, IsOpen (N β ξ)) (hCN : ∀ β ξ, C β ⊆ N β ξ)
     {p : κ.ord.ToType → κ.ord.ToType}
     (hpnot : ¬IsStationary {α : κ.ord.ToType |
@@ -673,9 +671,7 @@ private lemma cwnCompact_regular_nonstationary_sep
   have hPex : ∀ δ : I, ∃ P : Block δ → Set X,
       (∀ β, IsOpen (P β)) ∧ (∀ β, C β.val ⊆ P β) ∧
       Pairwise fun β₁ β₂ ↦ Disjoint (P β₁) (P β₂) := fun δ ↦
-    h_lt (Block δ) (hBlock_card δ) (fun β ↦ C β.val) (fun β ↦ hCc β.val) fun x ↦ by
-      obtain ⟨W, hWo, hxW, hsub⟩ := hCdisc x
-      exact ⟨W, hWo, hxW, fun b₁ hb₁ b₂ hb₂ ↦ Subtype.ext (hsub hb₁ hb₂)⟩
+    h_lt (Block δ) (hBlock_card δ)
   choose P hPo hCP hPdisj using hPex
   let M (β : I) : Set X :=
     if h : (E ∩ Iic β).Nonempty then
@@ -801,10 +797,132 @@ theorem normal_locallyCompact_t2_countablyTight_cwnCompact_regular_step
   · push Not at hSstat
     obtain ⟨p, hpnot⟩ := hSstat
     obtain ⟨O, hOo, hCO, hOdisj⟩ :=
-      cwnCompact_regular_nonstationary_sep hκinf h_lt hCc hCdisc hNo hCN hpnot
+      cwnCompact_regular_nonstationary_sep hκinf
+        (fun s hs ↦ h_lt s hs (fun β ↦ C β.val) (fun β ↦ hCc β.val) fun x ↦ by
+          obtain ⟨W, hWo, hxW, hsub⟩ := hCdisc x
+          exact ⟨W, hWo, hxW, fun b₁ hb₁ b₂ hb₂ ↦ Subtype.ext (hsub hb₁ hb₂)⟩)
+        hNo hCN hpnot
     exact ⟨fun a ↦ O (injα a), fun a ↦ hOo (injα a),
       fun a ↦ (hK'eq a) ▸ (hKC (injα a)).trans (hCO (injα a)),
       fun a b hab ↦ hOdisj (injα.injective.ne hab)⟩
+
+/-- **Fleissner's theorem at `ℵ₁`**: under `♢` for stationary systems at `ℵ₁`, in a normal,
+Hausdorff, first-countable space every closed discrete set of size at most `ℵ₁` is separated by
+pairwise disjoint open sets. The points of the set, as singletons, form a discrete family of compact
+sets; a countable neighbourhood base at each point, listed along `ω₁`, plays the part of the
+neighbourhood indexing, and countable such families are separated by normality. -/
+theorem diamondStat_aleph_one_normal_firstCountable_separated
+    (hdiam : DiamondForStationarySystemsAt (ℵ₁ : Cardinal.{u}))
+    {X : Type u} [TopologicalSpace X] [NormalSpace X] [T2Space X] [FirstCountableTopology X]
+    {D : Set X} (hDc : IsClosed D) (hDd : IsDiscrete D) (hD : #D ≤ ℵ₁) :
+    ∃ U : D → Set X, (∀ x : D, IsOpen (U x) ∧ (x : X) ∈ U x) ∧
+      Pairwise fun x y ↦ Disjoint (U x) (U y) := by
+  classical
+  have hκinf : (ℵ₀ : Cardinal.{u}) < ℵ₁ := Cardinal.aleph0_lt_aleph_one
+  let I := (ℵ₁ : Cardinal.{u}).ord.ToType
+  have hIcard : #I = ℵ₁ := by rw [Cardinal.mk_toType, Cardinal.card_ord]
+  obtain ⟨inj⟩ := (Cardinal.le_def _ _).1 (hIcard ▸ hD : #D ≤ #I)
+  -- A surjection from `ω₁` onto `ℕ`, to list countable bases along `ω₁`.
+  have : Infinite I := Cardinal.infinite_iff.2 (hIcard ▸ hκinf.le)
+  let eN : ℕ ↪ I := Infinite.natEmbedding I
+  have : Nonempty I := ⟨eN 0⟩
+  let g : I → ℕ := Function.invFun eN
+  have hg : Function.Surjective g := Function.invFun_surjective eN.injective
+  choose B hB using fun y : X ↦ (𝓝 y).exists_antitone_basis
+  let pt (β : I) (h : ∃ d : D, inj d = β) : X := (h.choose : X)
+  let C (β : I) : Set X := if h : ∃ d : D, inj d = β then {pt β h} else ∅
+  let N (β : I) (ξ : I) : Set X :=
+    if h : ∃ d : D, inj d = β then interior (B (pt β h) (g ξ)) else ∅
+  have hC_inj (d : D) : C (inj d) = {(d : X)} := by
+    have h : ∃ d' : D, inj d' = inj d := ⟨d, rfl⟩
+    simp only [C, h, ↓reduceDIte, pt]
+    rw [inj.injective h.choose_spec]
+  have hCc (β : I) : IsCompact (C β) := by
+    dsimp only [C]; split_ifs
+    · exact isCompact_singleton
+    · exact isCompact_empty
+  have hCdisj : Pairwise fun β₁ β₂ ↦ Disjoint (C β₁) (C β₂) := by
+    intro β₁ β₂ hne
+    dsimp only [C]
+    split_ifs with h₁ h₂
+    · refine disjoint_singleton.2 fun heq ↦ hne ?_
+      rw [← h₁.choose_spec, ← h₂.choose_spec, Subtype.ext heq]
+    all_goals simp
+  have hCdisc : ∀ x : X, ∃ W : Set X, IsOpen W ∧ x ∈ W ∧
+      {β : I | (C β ∩ W).Nonempty}.Subsingleton := by
+    intro x
+    have hsub : ∀ W : Set X, W ∩ D ⊆ {x} → {β : I | (C β ∩ W).Nonempty}.Subsingleton := by
+      intro W hW β₁ h₁ β₂ h₂
+      have key : ∀ β, (C β ∩ W).Nonempty → ∃ d : D, inj d = β ∧ (d : X) = x := by
+        intro β hβ
+        by_cases h : ∃ d : D, inj d = β
+        · obtain ⟨y, hyC, hyW⟩ := hβ
+          simp only [C, h, ↓reduceDIte, mem_singleton_iff] at hyC
+          refine ⟨h.choose, h.choose_spec, ?_⟩
+          exact hyC.symm.trans (hW ⟨hyW, hyC ▸ h.choose.property⟩)
+        · obtain ⟨y, hyC, -⟩ := hβ
+          have hCe : C β = ∅ := dite_eq_right h
+          rw [hCe] at hyC
+          exact hyC.elim
+      obtain ⟨d₁, rfl, hd₁⟩ := key β₁ h₁
+      obtain ⟨d₂, rfl, hd₂⟩ := key β₂ h₂
+      rw [Subtype.ext (hd₁.trans hd₂.symm)]
+    by_cases hx : x ∈ D
+    · obtain ⟨u, hu, hux⟩ := isDiscrete_iff_forall_mem_exists_isOpen.1 hDd x hx
+      have hxu : x ∈ u ∩ D := hux.symm ▸ mem_singleton x
+      exact ⟨u, hu, hxu.1, hsub u hux.subset⟩
+    · exact ⟨Dᶜ, hDc.isOpen_compl, hx, hsub _ fun y ⟨hy, hy'⟩ ↦ (hy hy').elim⟩
+  have hNo (β ξ : I) : IsOpen (N β ξ) := by
+    dsimp only [N]; split_ifs
+    · exact isOpen_interior
+    · exact isOpen_empty
+  have hCN (β ξ : I) : C β ⊆ N β ξ := by
+    dsimp only [C, N]; split_ifs with h
+    · exact singleton_subset_iff.2 (mem_interior_iff_mem_nhds.2 ((hB _).mem _))
+    · exact empty_subset _
+  have hNbase : ∀ (β : I) (O : Set X), IsOpen O → C β ⊆ O → ∃ ξ, N β ξ ⊆ O := by
+    intro β O hO hCO
+    by_cases h : ∃ d : D, inj d = β
+    · have hCe : C β = {pt β h} := dite_eq_left h
+      have hy : pt β h ∈ O := hCO (hCe ▸ mem_singleton _)
+      obtain ⟨n, hn⟩ := (hB (pt β h)).mem_iff.1 (hO.mem_nhds hy)
+      obtain ⟨ξ, rfl⟩ := hg n
+      have hNe : N β ξ = interior (B (pt β h) (g ξ)) := dite_eq_left h
+      exact ⟨ξ, hNe ▸ interior_subset.trans hn⟩
+    · have hNe : N β (Classical.arbitrary I) = ∅ := dite_eq_right h
+      exact ⟨Classical.arbitrary I, hNe ▸ empty_subset O⟩
+  have h_lt : ∀ (μ : Type u), #μ < ℵ₁ →
+      ∀ (K : μ → Set X), (∀ a, IsCompact (K a)) →
+        (∀ x : X, ∃ W : Set X, IsOpen W ∧ x ∈ W ∧ {a : μ | (K a ∩ W).Nonempty}.Subsingleton) →
+        ∃ O : μ → Set X, (∀ a, IsOpen (O a)) ∧ (∀ a, K a ⊆ O a) ∧
+          Pairwise fun a b ↦ Disjoint (O a) (O b) := fun μ hμ K hKc hKd ↦
+    normal_cwnClosed_countable (Cardinal.lt_aleph_one_iff.1 hμ) (fun a ↦ (hKc a).isClosed) hKd
+  by_cases hSstat : ∀ p : I → I, IsStationary
+      {α : I | (closure (⋃ β : Iio α, N β.val (p β.val)) ∩ ⋃ γ : Ici α, C γ.val).Nonempty}
+  · exact (cwnCompact_regular_stationary_contradiction hκinf Cardinal.isRegular_aleph_one hdiam
+      hCc hCdisj hCdisc hNbase hSstat).elim
+  · push Not at hSstat
+    obtain ⟨p, hpnot⟩ := hSstat
+    obtain ⟨O, hOo, hCO, hOdisj⟩ :=
+      cwnCompact_regular_nonstationary_sep hκinf
+        (fun s hs ↦ h_lt s hs (fun β ↦ C β.val) (fun β ↦ hCc β.val) fun x ↦ by
+          obtain ⟨W, hWo, hxW, hsub⟩ := hCdisc x
+          exact ⟨W, hWo, hxW, fun b₁ hb₁ b₂ hb₂ ↦ Subtype.ext (hsub hb₁ hb₂)⟩)
+        hNo hCN hpnot
+    refine ⟨fun d ↦ O (inj d), fun d ↦ ⟨hOo _, ?_⟩, fun a b hab ↦ hOdisj (inj.injective.ne hab)⟩
+    exact hCO (inj d) (by rw [hC_inj]; rfl)
+
+/-- **Fleissner's theorem at `ℵ₁`** from `♢` for stationary systems at every regular uncountable
+cardinal: in a normal, `T₁`, first-countable space every closed discrete set of size at most `ℵ₁`
+is separated by pairwise disjoint open sets. -/
+theorem diamondStat_normal_t1_firstCountable_aleph_one_separated
+    (hdiam : DiamondForStationarySystemsUniv.{u})
+    {X : Type u} [TopologicalSpace X] [NormalSpace X] [T1Space X] [FirstCountableTopology X]
+    {D : Set X} (hDc : IsClosed D) (hDd : IsDiscrete D) (hD : #D ≤ ℵ₁) :
+    ∃ U : D → Set X, (∀ x : D, IsOpen (U x) ∧ (x : X) ∈ U x) ∧
+      Pairwise fun x y ↦ Disjoint (U x) (U y) :=
+  diamondStat_aleph_one_normal_firstCountable_separated
+    (hdiam ℵ₁ Cardinal.aleph0_lt_aleph_one Cardinal.isRegular_aleph_one) hDc hDd hD
 
 /-! ## Part 3: Mutual cardinal induction (regular + singular) -/
 
