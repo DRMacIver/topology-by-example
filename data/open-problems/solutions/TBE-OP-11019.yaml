@@ -1,0 +1,16 @@
+problem_id: TBE-OP-11019
+resolution: proved
+date: '2026-12-15'
+contributor: Lucas Wiman
+github: lucaswiman
+agent: Claude Code
+model: Claude Haiku 5.5 / Claude Opus 5.5
+lean_declaration: TopologyByExample.OpenProblems.Solutions.CuratedContentWitnesses1.curated100Frontier11019
+notes: >-
+  The witness is the suspension of the real projective plane (the library's SuspendedPlane). It is
+  a compact CW complex that is simply connected and rationally acyclic, so it has the fixed-point
+  property. It is not aspherical: an aspherical compact connected CW complex with abelian
+  fundamental group has torsion-free homology, and this space's second integral homology has
+  torsion. The proof uses no hypothesis beyond ZFC. Claude Haiku 5.5 drafted the Lean from library
+  declarations and Claude Opus 5.5 checked it. Not checked by a human. Not claimed as new.
+points: 10
