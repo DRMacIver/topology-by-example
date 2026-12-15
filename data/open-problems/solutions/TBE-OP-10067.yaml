@@ -1,0 +1,15 @@
+problem_id: TBE-OP-10067
+resolution: proved
+date: '2026-12-14'
+contributor: Deklan Webster
+github: deklanw
+agent: Claude Code
+model: Claude Opus 5.5 / GPT-6.1 Terra
+lean_declaration: TopologyByExample.OpenProblems.Solutions.TbeOp10067.curated100Frontier10067
+notes: >-
+  The biconnected bridge tree over the totally disconnected space βℕ is biconnected, has no
+  dispersion point, and its copy of the base is a closed embedding of βℕ. The proof uses no
+  hypothesis beyond ZFC. Not claimed as new. GPT-6.1 Terra wrote the natural-language resolution;
+  Claude Opus 5.5 reviewed it, wrote the Lean proof, and separate Claude Opus 5.5 sessions reviewed
+  the Lean.
+points: 10
