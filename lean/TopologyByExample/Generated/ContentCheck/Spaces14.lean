@@ -13,8 +13,10 @@ public import TopologyByExample.Cardinals.Bases
 public import TopologyByExample.Cardinals.Basic
 public import TopologyByExample.Cardinals.Bridges
 public import TopologyByExample.Cardinals.CountableSpread
+public import TopologyByExample.Cardinals.StandardCountBranch
 public import TopologyByExample.Cardinals.StandardLong
 public import TopologyByExample.Cardinals.StandardMixedProducts
+public import TopologyByExample.Cardinals.StandardNovakDouble
 public import TopologyByExample.Cardinals.StandardSimpleProducts
 public import TopologyByExample.Cardinals.StandardTailExamples
 public import TopologyByExample.Operators.ClosedExtension
@@ -824,6 +826,12 @@ example : ¬(TopologyByExample.UniqueSequentialLimitsSpace TopologyByExample.Cou
 -- countable-branch-space: weakly-locally-compact = false
 example : ¬(WeaklyLocallyCompactSpace TopologyByExample.CountableCoreExample.Point) :=
     TopologyByExample.CountableCoreExample.not_weaklyLocallyCompactSpace
+-- countable-branch-space: second-countable = false
+example : ¬(SecondCountableTopology TopologyByExample.CountableCoreExample.Point) :=
+    mt TopologyByExample.Cardinals.weight_eq_aleph0_iff.mpr (ne_of_gt (lt_of_lt_of_le (Cardinal.aleph0_lt_continuum) TopologyByExample.Cardinals.Standard.branch_weight))
+-- countable-branch-space: countable-pi-weight = true
+example : TopologyByExample.CountablePiWeight TopologyByExample.CountableCoreExample.Point :=
+    TopologyByExample.Cardinals.piWeight_eq_aleph0_iff.mp (TopologyByExample.Cardinals.Standard.branch_piWeight)
 -- Condition nonempty of countable-branch-space
 example : Nonempty TopologyByExample.CountableCoreExample.Point :=
     inferInstance
@@ -888,6 +896,24 @@ example : ¬(T2Space TopologyByExample.DoubleNovak.Space) :=
 -- double-novak: totally-disconnected = true
 example : TotallyDisconnectedSpace TopologyByExample.DoubleNovak.Space :=
     TopologyByExample.MediumCluster8MainClosures.DoubleNovak.totallyDisconnectedSpace
+-- double-novak: cardinality-2-to-c = true
+example : Cardinal.mk TopologyByExample.DoubleNovak.Space = 2 ^ Cardinal.continuum :=
+    TopologyByExample.Cardinals.Standard.doubleNovak_size
+-- double-novak: weight-at-most-c = true
+example : TopologyByExample.WeightAtMostContinuum TopologyByExample.DoubleNovak.Space :=
+    TopologyByExample.Cardinals.weight_le_continuum_iff.mp (TopologyByExample.Cardinals.Standard.doubleNovak_weight)
+-- double-novak: countable-spread = false
+example : ¬(TopologyByExample.CountableSpread TopologyByExample.DoubleNovak.Space) :=
+    mt TopologyByExample.Cardinals.spread_eq_aleph0_iff.mpr (ne_of_gt (lt_of_lt_of_le (Cardinal.aleph0_lt_continuum) TopologyByExample.Cardinals.Standard.doubleNovak_spread))
+-- double-novak: gdelta-points = false
+example : ¬(∀ x : TopologyByExample.DoubleNovak.Space, IsGδ ({x} : Set TopologyByExample.DoubleNovak.Space)) :=
+    fun h ↦ by have := TopologyByExample.t1Space_of_gdeltaPoints h; exact (ne_of_gt (lt_of_lt_of_le (Cardinal.aleph0_lt_continuum) TopologyByExample.Cardinals.Standard.doubleNovak_pseudocharacter)) (TopologyByExample.Cardinals.pseudocharacter_eq_aleph0_iff.mpr h)
+-- double-novak: lindelof = false
+example : ¬(LindelofSpace TopologyByExample.DoubleNovak.Space) :=
+    mt TopologyByExample.Cardinals.lindelofDegree_eq_aleph0_iff.mpr (ne_of_gt (lt_of_lt_of_le (Cardinal.aleph0_lt_continuum) TopologyByExample.Cardinals.Standard.doubleNovak_lindelofDegree))
+-- double-novak: countable-pi-weight = true
+example : TopologyByExample.CountablePiWeight TopologyByExample.DoubleNovak.Space :=
+    TopologyByExample.Cardinals.piWeight_eq_aleph0_iff.mp (le_antisymm TopologyByExample.Cardinals.Standard.doubleNovak_piWeight (TopologyByExample.Cardinals.aleph0_le_piWeight _))
 -- double-origin-plane
 noncomputable example : TopologicalSpace TopologyByExample.DoubleOriginPlane := inferInstance
 -- double-origin-plane: baire = true

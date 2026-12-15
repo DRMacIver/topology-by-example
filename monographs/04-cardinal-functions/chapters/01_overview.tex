@@ -1,0 +1,137 @@
+\chapter{Six quantities on one space}
+\label{ch:overview}
+
+\section{The question}
+
+Let $X$ be an infinite Hausdorff space. We shall compare
+\[
+  \underbrace{c(X),\ d(X),\ w(X),\ L(X),\ \chi(X),\ |X|}_{\text{the Classic Six}}
+\]
+with each other and with $\aleph_0$ and the continuum
+$\cont=2^{\aleph_0}$. The first three measure disjoint open families,
+dense sets and bases. The next two measure the cost of passing to
+subcovers and the size of local bases. We impose a minimum of
+$\aleph_0$ on all six. Each possible arrangement is a weak order,
+so we keep ties.
+
+For example, the real line gives
+\[
+        \aleph_0=c=d=w=L=\chi < |X|=\cont.
+\]
+Give the same set the discrete topology. Now
+\[
+        \aleph_0=\chi < c=d=w=L=|X|=\cont.
+\]
+For a third possibility, take the lower limit topology, whose basic
+open sets are the intervals $[a,b)$. The rationals are dense, and the
+intervals $[x,x+1/n)$ for positive integers $n$ form a local base at $x$.
+Any base has at least one member with least element $x$ for each $x$.
+The space is Lindel\"of. Indeed, choose $[x,b_x)$ refining the given
+cover at each $x$. The ordinary open intervals $(x,b_x)$ cover their
+union with a countable subfamily. The points outside this union have
+pairwise disjoint intervals $(x,b_x)$, so there are only countably
+many of them. Thus
+\[
+        \aleph_0=c=d=L=\chi < w=|X|=\cont.
+\]
+Here $X$ has a countable local base at every point, yet no countable
+base for the whole space.
+
+\section{An address for every order}
+
+Write the quantities in the fixed order
+\[
+                    \aleph_0,\ \cont,\ c,\ d,\ w,\ L,\ \chi,\ |X|.
+\]
+Replace the least value by 0, the next by 1, and so on, using every
+integer up to the last one. The three orders above become
+\texttt{01000001}, \texttt{01111101} and \texttt{01001001}.
+A reader looking up an order can go directly to \cref{app:witnesses}.
+Each entry links to the same order in the electronic table.
+
+Only forty of the sixty-four directed comparisons are left once we
+impose reflexivity, the countable minimum, $\aleph_0<\cont$ and the
+elementary inequalities among the six functions. Some remaining tests
+are particularly useful. For example, $w\le d$ tests equality because
+$d\le w$ always, and $\chi\le\aleph_0$ tests first countability.
+The comparison outcomes recover the order, as proved in
+\cref{ch:classification}. This makes an example and a theorem about
+forbidden comparisons directly comparable.
+
+\section{How many orders?}
+
+We count different orders realised somewhere among infinite Hausdorff
+spaces. A separate space may realise each order. When we say that
+several orders occur together we use a single set of assumptions for
+all of them. In particular, examples using incompatible values of the
+continuum cannot simply be added together.
+
+\begin{center}
+\begin{tabular}{@{}lrr@{}}
+\toprule
+Assumptions & At least & At most\\
+\midrule
+$\ZFC$ & 303 & 2854\\
+$\CH$ & 303 & 699\\
+$\GCH$ & 304 & 304\\
+Singular cardinals hypothesis & 303 & 2822\\
+$\aleph_6<\cont$ & 1315 & 2854\\
+$\aleph_6<\cont$, $\cont^{+5}<2^\cont$ & 1841 & 2854\\
+$\aleph_6<\cont$, $\cont^{+5}<2^{\aleph_1}$ & 2759 & 2854\\
+\bottomrule
+\end{tabular}
+\end{center}
+Here $\lambda^{+j}$ denotes the $j$th successor cardinal of $\lambda$.
+The last two lines leave room for five levels above $\cont$ before
+the indicated power. These are sufficient gaps for the constructions.
+
+There is a particularly sharp description when several hypotheses
+hold together. Put $\mu=\aleph_\omega$. Let $H$ assert
+\[
+           \cont=\aleph_7,\qquad \mu^{++}\le 2^{\aleph_1}<2^\cont
+\]
+and the existence of a family of $\mu$ binary branches of length
+$\omega_1$ with at most $\aleph_1$ distinct prefixes at each level and
+satisfying the simultaneous splitting condition in
+\cref{def:branch-family}. For $j=1,2$ let $Q_j$ say that
+$\lambda^{\aleph_0}\le\lambda^{+j}$ whenever $\lambda>\cont$.
+
+\begin{theorem}\label{thm:simultaneous}
+Under $H$ the following counts are exact.
+\begin{center}
+\begin{tabular}{@{}lr@{}}
+\toprule
+Additional assumptions & Number of orders\\
+\midrule
+$Q_1$ & 2822\\
+$Q_2$ and $\mu^+<\mu^{\aleph_0}$ & 2850\\
+$\mu^{++}<\mu^{\aleph_0}$ & 2854\\
+\bottomrule
+\end{tabular}
+\end{center}
+\end{theorem}
+
+The distinction comes from first-countable spaces. In a Hausdorff
+space the limits of sequences from a fixed dense set are unique when
+they exist. With first countability every point occurs this way, so
+$|X|\le d^{\aleph_0}$. In the first line there is no room for a cardinal
+strictly between $d$ and $|X|$ when $d>\cont$. The next line permits
+one such level. The last permits two, which is all that any of the
+surviving orders requires. The proof of \cref{thm:simultaneous} in
+\cref{ch:classification} accounts for every order and the hypotheses
+needed to realise it.
+
+\section{A single order left in the GCH list}
+
+One order explains the difference between the first two lower bounds
+in the table and the exact GCH result. The code
+\href{https://topologybyexample.com/cardinals/classic-six.html\#rank-01122102}{\texttt{01122102}}
+asks for
+\[
+             \aleph_0=\chi < c=L=\cont < d=w=|X|.
+\]
+If both $c$ and $L$ are allowed to reach $|X|$, a discrete space of
+size $\cont^+$ suffices. Keeping either one small calls for more care.
+Keeping both small is the role of the layered construction in
+\cref{ch:layers}. We obtain this order under $\GCH$ and also under $H$.
+The question of a construction in $\ZFC$ remains open here.

@@ -1,0 +1,103 @@
+\section{Reproducing the 277 orders from finite sums}
+\label{sec:unconditional-sums}
+
+Here are five lists of spaces that together give 277 orders in
+$\ZFC$. The lists are separate. For instance, the third uses
+$2^{\beth_\omega}$ and the fifth uses $\beth_\omega^+$. We can
+compare all the cardinals within each list without deciding
+whether those two are equal.
+
+For each list take all nonempty finite sums, including individual
+spaces. Use the recurrence of \cref{sec:gaps-sums}, starting afresh
+with the empty set of vectors for each list. By \cref{thm:tropical-sum}
+adjoining a space adds its vector and all coordinatewise maxima
+of that vector with the ones already obtained. Only at the end
+prepend $o=\aleph_0$ and $\cont$ and replace the eight entries by
+ranks. The first two columns of figures count distinct vectors
+of summands and sums respectively. The last two count orders
+before and after removing any found on an earlier list.
+To recover an example, keep one expression for each vector the
+first time it occurs.
+
+\begin{center}
+\begin{tabular}{@{}lrrrr@{}}
+\toprule
+List & Given & Sums & Orders & Added\\
+\midrule
+Finite beths             & 53 & 547 & 235 & 235\\
+Five spaces on a tree    &  7 &  20 &  20 &  15\\
+Two singular cardinals   & 10 &  50 &  34 &  14\\
+Successors of $\cont$   &  8 &  27 &  21 &  10\\
+A successor of a singular cardinal & 3 & 5 & 5 & 3\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\paragraph{Finite beths.}
+Put $a=\beth_i$, $b=2^a$ and $q=2^b$. We use only levels
+$\beth_0,\ldots,\beth_6$. Take the following spaces.
+\begin{itemize}
+\item For $0\le i\le 3$ take $D(a),F(a)$ and $\SigZero(a)$
+from \cref{ch:tropical-spaces},
+together with all the spaces in the first two tables of
+\cref{sec:gaps-sums}. The last line of the second table is
+independent of $i$.
+\item For $i=4$ take $\SigZero(a)$ and just three entries
+from those tables, namely $Y=\SigZero(a)\times\Cant^b$,
+$A(\SigZero(a))$ and the punctures with parameters $(a,b,q)$.
+\item For $0\le i\le 2$ take $\PR(\Cant^a)\oplus F(a)$.
+Its vector is $(a,b,b,b,a,b)$. Indeed the Pixley--Roy space
+has $d=w=L=b$ and $c,\chi\le a$ by \cref{ch:tropical-spaces},
+and $F(a)$ attains both bounds.
+\item Take $H_{\cont}$, the lower limit line and the tangent
+discs at $\cont$ axis points from \cref{sec:gaps-small}.
+\end{itemize}
+The first item gives four groups of eleven vectors and one fixed
+vector. Since $D(o),F(o),\SigZero(o)$ contribute just one vector,
+the total is $4\cdot 11+1-2+4+3+3=53$.
+
+\paragraph{Five spaces on a tree.}
+Put $\lambda=\beth_\omega$. Use all five spaces from the first
+table of \cref{ch:classical} with $\kappa=\lambda$, together with
+$F(\cont)$ and $F(\beth_2)$. By \cref{lem:countable-jump}
+we have $\lambda^o>\lambda$. Adding either compactification to
+any of the five spaces changes only the character, from $o$ to
+$\cont$ or $\beth_2$. This gives three choices for each space,
+accounting for the fifteen additional orders.
+
+\paragraph{Two singular cardinals.}
+Take $\lambda$ as above and $\tau=\beth_{\omega\cdot 2}$.
+For each $u\in\{\lambda,\tau\}$ use the prefix tests of
+\cref{sec:large-discrete} followed by the apex of \cref{thm:tail-apex}.
+Both cardinals are strong limits of countable cofinality, and the
+discrete subspace supplied by the tests has size $2^u$. We get
+\[
+                       (o,u,2^{2^u},o,2^{2^u},2^u).
+\]
+Use also $D(\cont),D(\beth_2),F(\cont),F(\beth_2),F(\lambda)$,
+the tangent discs at $\cont$ axis points, and the two spaces
+$\mathcal K(\cont,\beth_2)$ and $\mathcal K(\lambda,2^\lambda)$
+of \cref{prop:dense-refinement}.
+
+For instance combine the apex for $\tau$ with $F(\lambda)$ and
+$\mathcal K(\cont,\beth_2)$. The compactification raises the
+cellularity and the refinement raises the Lindel\"of degree. The result
+\[
+                  (\lambda,\tau,2^{2^\tau},\beth_2,2^{2^\tau},2^\tau)
+\]
+gives \texttt{01346265}. The levels $2^\lambda$ and $2^{2^\lambda}$
+are available on this list but do not occur in this sum.
+
+\paragraph{Successors of the continuum.}
+Take $D(\cont),D(\cont^+)$ and, for each
+$u\in\{\cont,\cont^+,\cont^{++}\}$, both $T(u)$ and
+$\mathcal K(u,u^+)$ from \cref{prop:final-segment,prop:dense-refinement}.
+The second construction applies since $u^+\le 2^u$.
+
+\paragraph{A successor of a singular cardinal.}
+Take the final segments on the branch space at the end of
+\cref{sec:large-discrete}, with $\kappa=\lambda$. They give
+$(\lambda,\lambda^+,\lambda^+,\lambda,o,\lambda^+)$.
+Include $F(\cont)$ and $F(\beth_2)$ as on the second list.
+Again we have three choices for character, this time with
+$c=L<d=w=|X|$.
