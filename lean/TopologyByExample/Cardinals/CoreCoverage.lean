@@ -5,6 +5,7 @@ Authors: David R. MacIver
 -/
 module
 
+public import TopologyByExample.Cardinals.IndependentSums
 public import TopologyByExample.Cardinals.RankedCubeWitness
 public import TopologyByExample.Cardinals.BranchSums
 public import TopologyByExample.Cardinals.LargeContinuumBernstein
@@ -56,19 +57,23 @@ theorem firstCountable_realised : Realised firstCountable := by
   decide
 
 /-- Witnesses beyond the original 277 unconditional sums. -/
-def newRanks := BranchCube.apexRank :: branchFortRank :: firstCountable :: RankedCube.ranks
+def newRanks := BranchCube.apexRank :: branchFortRank :: firstCountable ::
+  (RankedCube.ranks ++ IndependentCube.ranks)
 
 /-- Profiles with unconditional witnesses. -/
 def zfc : List Rank8 := zfcWitnessRanks ++ newRanks
 
+/-- The one remaining first-countable witness from the original seven recipes. -/
+def high : Rank8 := ⟨0, 1, 2, 2, 2, 1, 0, 2⟩
+
 /-- Witnesses from GCH. -/
-def gch := zfc ++ gchExtraRanksLit
+def gch := zfc ++ [high]
 
 /-- The whole list, including the two groups which need extra hypotheses. -/
 def core := gch ++ (bucketBRanksLit ++ bucketDRanksLit)
 
 private def extras := newRanks ++
-  (gchExtraRanksLit ++ (bucketBRanksLit ++ bucketDRanksLit))
+  ([high] ++ (bucketBRanksLit ++ bucketDRanksLit))
 
 private theorem checks :
     (extras.map Rank8.key).Nodup ∧
@@ -100,7 +105,7 @@ private theorem valid {r : Rank8} (hr : r ∈ core) :
     simp only [Bool.and_eq_true] at ha
     exact ⟨mem_zfcCandidates_of_valid r ha.1.1 ha.1.2, ha.2⟩
 
-theorem zfc_length : zfc.length = 291 := by
+theorem zfc_length : zfc.length = 297 := by
   rw [zfc, List.length_append, zfcWitnessRanks_length]
   rfl
 
@@ -140,12 +145,13 @@ theorem zfc_realised {r : Rank8} (hr : r ∈ zfc) : Realised r := by
   · exact branchFortRank_realised
   rcases List.mem_cons.mp hr with rfl | hr
   · exact firstCountable_realised
-  exact RankedCube.ranks_realised hr
+  exact (List.mem_append.mp hr).elim RankedCube.ranks_realised IndependentCube.ranks_realised
 
 theorem gch_realised (h : GCH.{0}) {r : Rank8} (hr : r ∈ gch) : Realised r := by
   rcases List.mem_append.mp hr with hr | hr
   · exact zfc_realised hr
-  exact gchExtraRanks_realised h (gchExtraRanks_eq_lit.symm ▸ hr)
+  obtain rfl := List.mem_singleton.mp hr
+  exact gchExtraRanks_realised h (by rw [gchExtraRanks_eq_lit]; decide)
 
 theorem core_realised (h : GCH.{0}) (ht : ExistsHigherSouslinTrees123)
     (h₁ : ExistsBucketD1Witness) (h₂ : ExistsBucketD2Witness)
@@ -165,7 +171,7 @@ theorem realised_iff (h : GCH.{0}) (ht : ExistsHigherSouslinTrees123)
     exact denseRank8_mem_gchCandidates X h
   · exact fun hr ↦ core_realised h ht h₁ h₂ (core_perm.mem_iff.mpr hr)
 
-theorem zfc_lower : 291 ≤ realisedRows.ncard := by
+theorem zfc_lower : 297 ≤ realisedRows.ncard := by
   rw [← zfc_length]
   exact length_le_realisedRows_ncard zfc zfc_nodup (fun _ hr ↦ zfc_realised hr)
 

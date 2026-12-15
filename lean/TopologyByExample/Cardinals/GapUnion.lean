@@ -5,6 +5,7 @@ Authors: David R. MacIver
 -/
 module
 
+public import TopologyByExample.Cardinals.IndependentSums
 public import TopologyByExample.Cardinals.ClassicSixWitnesses
 public import TopologyByExample.Cardinals.GapSums
 public import TopologyByExample.Cardinals.RankedCubeWitness
@@ -16,7 +17,7 @@ public import TopologyByExample.Cardinals.LargeContinuumWitness
 # Classic Six profiles separated by hypotheses on the continuum
 
 The same two hypotheses separate realisation from non-realisation for
-all five families of profiles. Merging the increasing lists of keys lets
+all seven families of profiles. Merging the increasing lists of keys lets
 a single strict-order check certify that no profile is repeated.
 
 This file was written by Codex (OpenAI's AI model) working under the direction of
@@ -64,38 +65,40 @@ private theorem mergeLists_perm (n : Nat) (xss : List (List Nat)) :
 
 /-- Profiles with at least one level strictly between ℵ₀ and the continuum. -/
 def gapRanks : List Rank8 :=
-  [condWitnessRanks, gapSums, RankedCube.gaps, branchGaps, successorGaps, topGaps].flatten
+  [condWitnessRanks, gapSums, RankedCube.gaps, branchGaps,
+    successorGaps, topGaps, IndependentCube.gaps].flatten
 
 private theorem mem_gapRanks {r : Rank8} :
     r ∈ gapRanks ↔ r ∈ condWitnessRanks ∨ r ∈ gapSums ∨ r ∈ RankedCube.gaps ∨
-      r ∈ branchGaps ∨ r ∈ successorGaps ∨ r ∈ topGaps := by
+      r ∈ branchGaps ∨ r ∈ successorGaps ∨ r ∈ topGaps ∨ r ∈ IndependentCube.gaps := by
   simp only [gapRanks, List.flatten_cons, List.flatten_nil, List.append_nil, List.mem_append]
 
-/-- Number of profiles from the six lists. -/
-theorem gapRanks_length : gapRanks.length = 1010 := by
+/-- Number of profiles from the seven lists. -/
+theorem gapRanks_length : gapRanks.length = 1012 := by
+  have he : IndependentCube.gaps.length = 2 := by decide
   have hc : RankedCube.gaps.length = 9 := by decide
   simp only [gapRanks, List.flatten_cons, List.flatten_nil, List.append_nil, List.length_append,
     condWitnessRanks_length, gapSums_length, hc, branchGaps_length, successorGaps_length,
-    topGaps_length]
+    topGaps_length, he]
 
 /-- Every profile occurs just once in the combined list. -/
 theorem gapRanks_nodup : gapRanks.Nodup := by
   apply List.Nodup.of_map Rank8.key
   rw [gapRanks, List.map_flatten]
-  apply (mergeLists_perm 1010 _).nodup
+  apply (mergeLists_perm 1012 _).nodup
   apply nodup_of_isStrictlySorted
   decide +kernel
 
 /-- The 677 gap witnesses and the 277 additional sums give 954 distinct profiles. -/
 theorem condWitnessRanks_append_gapSums_nodup : (condWitnessRanks ++ gapSums).Nodup := by
   apply List.Nodup.of_append_left
-    (l₂ := [RankedCube.gaps, branchGaps, successorGaps, topGaps].flatten)
+    (l₂ := [RankedCube.gaps, branchGaps, successorGaps, topGaps, IndependentCube.gaps].flatten)
   rw [List.append_assoc]
   exact gapRanks_nodup
 
 /-- Every member has a rank strictly between the first rank and that of the continuum. -/
 theorem gapRanks_not_ch {r : Rank8} (hr : r ∈ gapRanks) : r.isChRule = false := by
-  rcases mem_gapRanks.mp hr with hr | hr | hr | hr | hr | hr
+  rcases mem_gapRanks.mp hr with hr | hr | hr | hr | hr | hr | hr
   · simpa using List.all_eq_true.mp condWitnessRanks_summary.2.2 r hr
   · exact gapSums_not_ch hr
   · have h : RankedCube.gaps.all (fun r ↦ !r.isChRule) = true := by decide +kernel
@@ -103,19 +106,22 @@ theorem gapRanks_not_ch {r : Rank8} (hr : r ∈ gapRanks) : r.isChRule = false :
   · exact branchGaps_not_ch hr
   · exact successorGaps_not_ch hr
   · exact topGaps_not_ch hr
+  · have h : IndependentCube.gaps.all (fun r ↦ !r.isChRule) = true := by decide +kernel
+    simpa using List.all_eq_true.mp h r hr
 
 /-- All the profiles occur among infinite Hausdorff spaces when the continuum is large. -/
 theorem gapRanks_realised (h : aleph.{0} Ordinal.omega0 ≤ (𝔠 : Cardinal.{0}))
     {r : Rank8} (hr : r ∈ gapRanks) :
     ∃ (X : Type) (_ : TopologicalSpace X), Infinite X ∧ T2Space X ∧
       denseRank8 (classicEightVec X) = r := by
-  rcases mem_gapRanks.mp hr with hr | hr | hr | hr | hr | hr
+  rcases mem_gapRanks.mp hr with hr | hr | hr | hr | hr | hr | hr
   · exact condWitnessRanks_realised h hr
   · exact gapSums_realised h hr
   · exact RankedCube.gaps_realised h hr
   · exact branchGaps_realised h hr
   · exact successorGaps_realised h hr
   · exact topGaps_realised h hr
+  · exact IndependentCube.gaps_realised h hr
 
 /-- The two consistent hypotheses give opposite answers for every profile in the list. -/
 theorem strict_independence_gapRanks {r : Rank8} (hr : r ∈ gapRanks) :

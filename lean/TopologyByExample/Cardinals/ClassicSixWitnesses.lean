@@ -13,7 +13,8 @@ public import TopologyByExample.Crosswalk.AssertDecl
 /-!
 # Kernel-checked ZFC, CH, GCH, and conditional witnesses for the Classic Six classification
 
-This module builds tropical (max-additive) disjoint-sum witness evaluators over our parameterized
+For subsequent improvements and the simultaneous classification, see `CoreCoverage`
+and `RankSums`. This module builds disjoint-sum witness evaluators over our parameterized
 infinite Hausdorff families (`SpacesCore`, `SpacesAdvanced`, `SpacesFrontier`, `SpacesGchCore`,
 `SpacesGchSuccessors`, and `SpacesGchFrontier`), verifying:
 
@@ -41,7 +42,7 @@ infinite Hausdorff families (`SpacesCore`, `SpacesAdvanced`, `SpacesFrontier`, `
   (`condWitnessRanks_realised`), comprising `672` Beth-chain gap recipes and `5` singular-`ω` gap
   recipes, boosting total realised profiles to at least `954`
   (`realisedRows_ncard_ge_of_alephOmega_le_continuum`).
-* **677 machine-checked strict ZFC-independence pairs** (`strict_independence_677_profiles`):
+* **677 pairs of implications under opposing hypotheses** (`strict_independence_677_profiles`):
   every one of the `677` gap profiles is realised by an explicit infinite Hausdorff space under
   `ℵ_ω ≤ 𝔠` (which holds in the Cohen model `L[Add(ω, ℵ_ω)]`) and refuted for all infinite
   Hausdorff spaces under `CH` (`𝔠 = ℵ₁`).
@@ -1856,8 +1857,8 @@ namespace GchAtom
 /-- Concrete carrier `Type` of each GCH atomic space. -/
 noncomputable def space (hGCH : GCH.{0}) : GchAtom → Type
   | bernSig k =>
-      IndepTailApex (BernsteinSigCant (aleph0_le_bethChain k) hGCH)
-        (BernsteinSigCant.discreteWitness (hκ := aleph0_le_bethChain k) (hGCH := hGCH)) ⊕
+      IndepTailApex (BernsteinSigCant (aleph0_le_bethChain k))
+        (BernsteinSigCant.discreteWitness (hκ := aleph0_le_bethChain k)) ⊕
         KatetovDenseSub (bethChain k) ((2 : Cardinal.{0}) ^ bethChain k)
   | fcMaxL => FirstCountableCMaxL hGCH
   | fort k => FortCard (bethChain k)
@@ -1888,7 +1889,7 @@ theorem sound (hGCH : GCH.{0}) (a : GchAtom) :
     classicSixVec (a.space hGCH) = fun i ↦ bethChain (a.vec i) := by
   cases a with
   | bernSig k =>
-    have h := classicSixVec_bernsteinSigCant_apex_sum_katetov (aleph0_le_bethChain k) hGCH
+    have h := classicSixVec_bernsteinSigCant_apex_sum_katetov (aleph0_le_bethChain k)
     ext i; have hi := congrFun h i
     fin_cases i <;> simpa [space, vec, bethChain_zero, bethChain_succ] using hi
   | fcMaxL =>
@@ -1978,7 +1979,7 @@ theorem denseRank8_evalGchSpace (hGCH : GCH.{0}) (p : GchAtom × List GchAtom) :
   rw [h8, denseRank8_comp_strictMono bethChain_strictMono]
   rfl
 
-/-- The `7` additional GCH-only witness recipes. -/
+/-- The `7` additional GCH witness recipes. -/
 def gchExtraRecipes : List (GchAtom × List GchAtom) := [
   (.bernSig 1, []),
   (.bernSig 2, []),
@@ -1992,7 +1993,7 @@ def gchExtraRecipes : List (GchAtom × List GchAtom) := [
 /-- The `7` additional GCH-core profiles realised under `GCH`. -/
 def gchExtraRanks : List Rank8 := gchExtraRecipes.map gchRecipeRank
 
-/-- Literal list of the `7` GCH-only `Rank8` profiles (for fast kernel disjointness checks). -/
+/-- Literal list of the `7` GCH `Rank8` profiles (for fast kernel disjointness checks). -/
 def gchExtraRanksLit : List Rank8 := [
   ⟨0, 1, 0, 1, 4, 2, 4, 3⟩,
   ⟨0, 1, 0, 2, 5, 3, 5, 4⟩,

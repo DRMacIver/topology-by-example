@@ -53,11 +53,15 @@ public import TopologyByExample.Cardinals.FiniteLindelof
 public import TopologyByExample.Cardinals.GapSums
 public import TopologyByExample.Cardinals.GapUnion
 public import TopologyByExample.Cardinals.GchConsistency
+public import TopologyByExample.Cardinals.IndependentSums
 public import TopologyByExample.Cardinals.Inequalities
 public import TopologyByExample.Cardinals.JointConsistency
 public import TopologyByExample.Cardinals.JointGapIndependence
 public import TopologyByExample.Cardinals.LargeContinuumBernstein
 public import TopologyByExample.Cardinals.LargeContinuumWitness
+public import TopologyByExample.Cardinals.LargePowerClosure
+public import TopologyByExample.Cardinals.LargePowerIndependent
+public import TopologyByExample.Cardinals.LargePowerSplit
 public import TopologyByExample.Cardinals.Operators
 public import TopologyByExample.Cardinals.RankSums
 public import TopologyByExample.Cardinals.RankedCube

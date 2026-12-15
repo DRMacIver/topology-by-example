@@ -431,8 +431,16 @@ run_cmd do
   "01011001"] do
     throwError "Stale rank list. Run tools/RankExport.lean to regenerate."
 run_cmd do
-  unless profileDigits gchExtraRanksLit == String.join [
-  "01014243010253540111424301125354012221020122535401236465"] do
+  unless profileDigits IndependentCube.ranks == String.join [
+  "010142430102535401114243011253540122535401236465"] do
+    throwError "Stale rank list. Run tools/RankExport.lean to regenerate."
+run_cmd do
+  unless profileDigits [Coverage.high] == String.join [
+  "01222102"] do
+    throwError "Stale rank list. Run tools/RankExport.lean to regenerate."
+run_cmd do
+  unless profileDigits IndependentCube.gaps == String.join [
+  "0212535402136465"] do
     throwError "Stale rank list. Run tools/RankExport.lean to regenerate."
 run_cmd do
   unless profileDigits bucketBRanksLit == String.join [
