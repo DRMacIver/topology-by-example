@@ -12,3 +12,4 @@ notes: >-
   marker sets determine the original points. Each sheet embeds βℕ. Countable
   sets of vertices are closed, so sequences converging to base points
   eventually stay in the sequentially discrete base.
+points: 10

@@ -6,7 +6,7 @@ Authors: Deklan Webster
 module
 
 public import TopologyByExample.Theorems.MetricRealcompactness
-public import TopologyByExample.OpenProblems.Solutions.TbeOp6720
+public import TopologyByExample.Spaces.DiscreteErdosStars
 public import TopologyByExample.OpenProblems.FrontierMined.Curated100Shard04
 public import TopologyByExample.OpenProblems.FrontierMined.Curated100Shard05
 public import TopologyByExample.OpenProblems.FrontierMined.Curated100Shard06
@@ -20,9 +20,10 @@ import TopologyByExample.Theorems.TriageBatch2Theorems
 /-!
 # Realcompact spaces of large cardinality
 
-The double power set of the reals and the Erdős star with this label set have the
-same cardinality. Iterating the power set preserves the condition that all countably
-complete ultrafilters are principal, so both metric spaces are realcompact.
+The discrete double power set of the reals and the Erdős star with this label set
+(`DoublePowerSetErdosStar`) have the same cardinality. Iterating the power set preserves
+the condition that all countably complete ultrafilters are principal, so both metric
+spaces are realcompact.
 
 This file was written by Codex (OpenAI's AI model) working under the direction of
 Deklan Webster.
@@ -34,7 +35,7 @@ open Cardinal TopologicalSpace
 
 namespace TopologyByExample.OpenProblems.Solutions.LargeRealcompact
 
-open FrontierMined TbeOp6720
+open FrontierMined
 
 private abbrev Labels := WithDiscreteTopology (Set (Set ℝ))
 
@@ -93,33 +94,23 @@ theorem op10688 : Curated100Frontier10688 :=
 theorem op10691 : Curated100Frontier10691 :=
   ⟨Labels, inferInstance, inferInstance, labels_realcompact, large⟩
 
-attribute [local instance high] labelMetric
-
-private theorem star_realcompact : RealcompactSpace LargeStar := by
-  let : CompleteSpace Labels := complete_completelyMetrizableMetric _
-  have hsize : #LargeStar = #Labels := cardinal_star Labels (by
-    rw [size]
-    exact ((cantor _).trans (cantor _)).le)
-  exact realcompactSpace_of_metrizable_of_belowMeasurable
-    (BelowMeasurable.double_power (hsize.trans size))
-
-private theorem star_biconnected : BiconnectedSpace LargeStar := by
-  have := LargeStar.hasDispersionPoint
+private theorem star_biconnected : BiconnectedSpace DoublePowerSetErdosStar := by
+  have := DoublePowerSetErdosStar.hasDispersionPoint
   exact inferInstance
 
 /-- The Erdős star over the label space answers TBE-OP-9079. -/
 theorem op9079 : Curated100Frontier9079 :=
-  ⟨LargeStar, inferInstance, LargeStar.fixedPointProperty, star_realcompact,
-    LargeStar.not_cardinal_le⟩
+  ⟨DoublePowerSetErdosStar, inferInstance, DoublePowerSetErdosStar.fixedPointProperty,
+    DoublePowerSetErdosStar.realcompactSpace, DoublePowerSetErdosStar.not_cardinal_le⟩
 
 /-- The Erdős star over the label space answers TBE-OP-9809. -/
 theorem op9809 : Curated100Frontier9809 :=
-  ⟨LargeStar, inferInstance, LargeStar.hasDispersionPoint, star_realcompact,
-    LargeStar.not_cardinal_le⟩
+  ⟨DoublePowerSetErdosStar, inferInstance, DoublePowerSetErdosStar.hasDispersionPoint,
+    DoublePowerSetErdosStar.realcompactSpace, DoublePowerSetErdosStar.not_cardinal_le⟩
 
 /-- The Erdős star over the label space answers TBE-OP-10294. -/
 theorem op10294 : Curated100Frontier10294 :=
-  ⟨LargeStar, inferInstance, star_biconnected, star_realcompact,
-    LargeStar.not_cardinal_le⟩
+  ⟨DoublePowerSetErdosStar, inferInstance, star_biconnected,
+    DoublePowerSetErdosStar.realcompactSpace, DoublePowerSetErdosStar.not_cardinal_le⟩
 
 end TopologyByExample.OpenProblems.Solutions.LargeRealcompact

@@ -12,3 +12,4 @@ notes: >-
   larger of ℵ₀ and the size of the other domain. Baire category on bounded functions forces one
   stratum to use every coordinate. See Krupski, On the t-equivalence relation, arXiv:1207.6699, §2,
   for the decomposition method. Claude Opus 5.5 reviewed the Lean proof.
+points: 180

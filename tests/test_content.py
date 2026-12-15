@@ -5,6 +5,7 @@ theorems (iff-all) for all three; base spaces top (111), s011, s110, s001; and p
 """
 
 import dataclasses
+import pickle
 import re
 import shutil
 from pathlib import Path
@@ -148,7 +149,8 @@ def test_scratch_copy_keeps_every_field_and_drops_only_the_memos(toy):
                 assert copied is not original, f.name
     # A new memo or stateful attribute must be added here deliberately, after deciding what
     # scratch_copy should do with it: these are left empty on the copy and recomputed.
-    assert {f.name for f in fields if not f.init} == {"_induced", "_combine_cache", "_char_by_space"}
+    assert {f.name for f in fields if not f.init} == {
+        "_induced", "_combine_cache", "_combine_pool", "_char_by_space"}
     memos = set(vars(toy)) - {f.name for f in fields}
     assert "_rows" in memos and memos <= {"_rows", "_derived_case_cache", "_axiom_cache"}
     assert scratch._induced is None
@@ -431,7 +433,7 @@ def test_general_theorem(copy):
     c = load_content(copy)
     assert validate_content(c) == []
     t = c.theorems["big-theorem"]
-    assert t.properties() == {"alpha"} and not c.implications() == []
+    assert t.properties() == {"alpha"} and t.id not in {i.id for i in c.implications()}
     assert "assert_standard_axioms Foo.bar" in render(c)
     write(copy / "theorems" / "bad.md", "---\nname: Bad\nkind: general\nhypotheses: [alpha]\nstatus: proved\n---\nx\n")
     assert any("not a field of a general theorem" in p for p in load_content(copy).problems)
@@ -1518,3 +1520,40 @@ def test_axiom_uses_includes_inherited_requirements(copy):
     c = load_content(copy)
     c.spaces['s001'].requires = ('ch',)
     assert axiom_uses(c, 'ch')['spaces'] == ['pair', 's001']
+
+
+def test_row_cache_trims_rows_of_expressions_only():
+    from topology_by_example.content import RowCache
+
+    rows = RowCache()
+    rows[("a", (), True)] = "space row"
+    for i in range(10):
+        rows[(f"sum(a, x{i})", (), "expression")] = i
+    rows.trim_expressions(3)
+    assert sorted(rows.values(), key=str) == [7, 8, 9, "space row"]
+    rows.max_expressions = 2
+    for i in range(10, 20):
+        rows[(f"sum(a, x{i})", (), "expression")] = i
+    assert ("a", (), True) in rows and 2 <= len(rows) - 1 <= 4 and 19 in rows.values()
+    copy = pickle.loads(pickle.dumps(rows))
+    assert copy == rows and copy.max_expressions == 2
+    copy.trim_expressions()
+    assert copy == {("a", (), True): "space row"}
+
+
+def test_evaluate_is_unchanged_when_its_row_was_trimmed(toy):
+    e = parse_expr("sum(s011, s110)")
+    first = evaluate(toy, e)
+    toy._rows.trim_expressions()
+    again = evaluate(toy, e)
+    assert again is not first and again == first
+
+
+def test_views_that_share_derived_caches_share_grounded_clauses(toy):
+    view = dataclasses.replace(toy, slices={})
+    view.share_derived_caches(toy)
+    row = space_row(toy, "s011")
+    assert space_row(view, "s011") is row
+    assert view._combine_cache is toy._combine_cache and toy._combine_cache
+    entries = list(toy._combine_cache.values())
+    assert all(cl in toy._combine_pool for entry in entries for cl in entry[0])

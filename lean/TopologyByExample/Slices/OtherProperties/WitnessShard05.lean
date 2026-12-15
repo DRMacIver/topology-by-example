@@ -31,6 +31,10 @@ public import TopologyByExample.Spaces.BernsteinTPDCorkscrew
 public import TopologyByExample.Spaces.BiconnectedBridgeParacompactProfiles
 public import TopologyByExample.Spaces.BiconnectedBridgeProfiles
 public import TopologyByExample.Spaces.Brooms
+public import TopologyByExample.Spaces.CWThetaProductsCircle
+public import TopologyByExample.Spaces.CWWild
+public import TopologyByExample.Spaces.CWWildCylinder
+public import TopologyByExample.Spaces.CWWildOrbits
 public import TopologyByExample.Spaces.CocountableReals
 public import TopologyByExample.Spaces.CofiniteNat
 public import TopologyByExample.Spaces.CofiniteRightRayOmegaOnePlusOne
@@ -98,6 +102,7 @@ public import TopologyByExample.Spaces.SorgenfreyLine
 public import TopologyByExample.Spaces.SorgenfreyPlane
 public import TopologyByExample.Spaces.ThomasPlank
 public import TopologyByExample.Spaces.TopologistsSineCurveChain
+public import TopologyByExample.Spaces.TsabanDSpace
 public import TopologyByExample.Spaces.VanDouwenCompact
 public import TopologyByExample.Spaces.VanDouwenFrechet
 public import TopologyByExample.Spaces.VanDouwenProperties
@@ -115,10 +120,13 @@ public import TopologyByExample.Theorems.CocountableTopology
 import TopologyByExample.Theorems.CofiniteTopology
 import TopologyByExample.Theorems.CoherentOpenUnion
 import TopologyByExample.Theorems.CollectionwiseNormal
+import TopologyByExample.Theorems.CompactAbelian.ProductChars
 import TopologyByExample.Theorems.CompactHausdorffProperties
 import TopologyByExample.Theorems.CompactPathlessCone
 import TopologyByExample.Theorems.CompactnessVariants
 import TopologyByExample.Theorems.CompleteProperties
+import TopologyByExample.Theorems.CompletelyNormalCoherent
+import TopologyByExample.Theorems.ConeIntegers
 public import TopologyByExample.Theorems.Connectedness
 import TopologyByExample.Theorems.ConnectednessExtremes
 import TopologyByExample.Theorems.CountableDispersionSet
@@ -138,6 +146,7 @@ import TopologyByExample.Theorems.DowkerAlephTwo.Ordinals
 import TopologyByExample.Theorems.DowkerAlephTwo.Topology
 import TopologyByExample.Theorems.Effros
 import TopologyByExample.Theorems.ExcludedPointTopologies
+import TopologyByExample.Theorems.ExtremallyDisconnectedOrder
 import TopologyByExample.Theorems.FilterAttachment
 import TopologyByExample.Theorems.FortSpaces
 import TopologyByExample.Theorems.FortissimoSpaces
@@ -167,10 +176,14 @@ import TopologyByExample.Theorems.Morita.ChibaPrzymusinskiRudin.BingSpace
 import TopologyByExample.Theorems.Morita.MichaelType
 import TopologyByExample.Theorems.OnePointWithTop
 import TopologyByExample.Theorems.OpenNatExtension
+import TopologyByExample.Theorems.OrderCountablyMetacompact
 import TopologyByExample.Theorems.PSpaces
 import TopologyByExample.Theorems.PSpacesPermanence
 import TopologyByExample.Theorems.Paracompactness
 import TopologyByExample.Theorems.PolishBiconnectedDispersion
+import TopologyByExample.Theorems.PolishBiconnectedVL.JumpStrip
+import TopologyByExample.Theorems.PolishBiconnectedVL.MarkedPoints
+import TopologyByExample.Theorems.PolishBiconnectedVL.Suspension
 import TopologyByExample.Theorems.PolishSpacesBrouwerDim
 import TopologyByExample.Theorems.PolishSpacesProperties
 import TopologyByExample.Theorems.PortAdjunction
@@ -179,6 +192,7 @@ import TopologyByExample.Theorems.PrueferPart01
 import TopologyByExample.Theorems.RayExtensions
 import TopologyByExample.Theorems.Realcompact
 import TopologyByExample.Theorems.RearrangementNumber.Riemann
+import TopologyByExample.Theorems.RegularOpenAlgebra
 import TopologyByExample.Theorems.Separation
 import TopologyByExample.Theorems.SeparationQuotient
 import TopologyByExample.Theorems.SeparationVariants
@@ -188,6 +202,7 @@ import TopologyByExample.Theorems.SigmaDiscreteBase
 import TopologyByExample.Theorems.SigmaLocallyFiniteBase
 import TopologyByExample.Theorems.SingularHomologyMayerVietoris
 import TopologyByExample.Theorems.SlitCompletion
+import TopologyByExample.Theorems.SmallCardinalityLargeWeight
 import TopologyByExample.Theorems.SmallClasses
 import TopologyByExample.Theorems.StationaryGraphTail
 import TopologyByExample.Theorems.StationaryGraphTopology
@@ -12202,8 +12217,10 @@ private theorem factFZQBZ7MGNHMU : SigmaCompactSpace TopologyByExample.Spaces.To
   propLogicQKUOGBVUO4YN _ _ _ _ factAMHDTHLGZ3A2 factSSLOCOY6EDM2 factLX6WTDOI4IIA (fun _ _ _ ↦ «conditional_rule.connected-locally-compact-metrizable-implies-sigma-compact» (X := (TopologyByExample.Spaces.TopologistsSineCurveChain.Space)))
 private theorem factHBO7LSEGBNVT : SigmaCompactSpace (spJTH6GPILO5BO) :=
   propLogicO7CHVQ2DCDCU _ _ _ _ _ Shared00.factT2L26K2ARC3S fact357PC27AW3FD Shared00.factU5OV2JQGANWA factFZQBZ7MGNHMU («conditional_rule.wedge-sigma-compact» (X := (TopologyByExample.OpenExtension (WithTopology Bool ⊤))) (Y := (TopologyByExample.Spaces.TopologistsSineCurveChain.Space)))
+private theorem factS726CYSS47UY : TopologyByExample.DieudonneCompleteSpace TopologyByExample.Spaces.TopologistsSineCurveChain.Space :=
+  propLogic2ONNXVYZFURY _ _ factWCCXYZV5LHVG (fun _ ↦ «conditional_rule.completely-metrizable-implies-dieudonne-complete» (X := (TopologyByExample.Spaces.TopologistsSineCurveChain.Space)))
 private theorem factEJPPR32VJ5W7 : ¬(CountablyCompactSpace TopologyByExample.Spaces.TopologistsSineCurveChain.Space) :=
-  propLogic7P4VMALEVM6E _ _ _ factOP7366AH54WM factVD4Y2RZN7LXE (fun _ _ ↦ «conditional_rule.paracompact-countably-compact-implies-compact» (X := (TopologyByExample.Spaces.TopologistsSineCurveChain.Space)))
+  propLogic4UB2S7LKD7V7 _ _ _ factS726CYSS47UY factVD4Y2RZN7LXE (fun _ _ ↦ «conditional_rule.countably-compact-dieudonne-complete-implies-compact» (X := (TopologyByExample.Spaces.TopologistsSineCurveChain.Space)))
 private theorem factUVZOZ3IPVTR2 : ¬(CountablyCompactSpace (spJTH6GPILO5BO)) :=
   propLogicNQLZIYIIQOQL _ _ _ _ _ Shared00.factT2L26K2ARC3S fact357PC27AW3FD factEJPPR32VJ5W7 («conditional_rule.wedge-countably-compact» (X := (TopologyByExample.OpenExtension (WithTopology Bool ⊤))) (Y := (TopologyByExample.Spaces.TopologistsSineCurveChain.Space)))
 private theorem fact6IBLH7ESE4IE : ¬(SeqCompactSpace TopologyByExample.Spaces.TopologistsSineCurveChain.Space) :=
@@ -12334,8 +12351,6 @@ private theorem factHLYFPIXTHD24 : T25Space (sp7D3AWNSN5T6H) :=
   propLogicNA4FZDH3CX7X _ _ _ Shared00.factK4STTPTRI64W factD6MQUA3HGK3J (fun _ _ ↦ «conditional_rule.product-urysohn.forward» (X := (TopologyByExample.ContinuumCube)) (Y := (TopologyByExample.Spaces.TopologistsSineCurveChain.Space)))
 private theorem factNGRRUS5N3SEJ : RegularSpace (sp7D3AWNSN5T6H) :=
   propLogicNA4FZDH3CX7X _ _ _ Shared00.factXBZTE6HEIZB2 factGWFNTLZMDTA5 (fun _ _ ↦ «conditional_rule.product-regular.forward» (X := (TopologyByExample.ContinuumCube)) (Y := (TopologyByExample.Spaces.TopologistsSineCurveChain.Space)))
-private theorem factS726CYSS47UY : TopologyByExample.DieudonneCompleteSpace TopologyByExample.Spaces.TopologistsSineCurveChain.Space :=
-  propLogic2ONNXVYZFURY _ _ factWCCXYZV5LHVG (fun _ ↦ «conditional_rule.completely-metrizable-implies-dieudonne-complete» (X := (TopologyByExample.Spaces.TopologistsSineCurveChain.Space)))
 private theorem factYXVB5QB7FYYD : CompletelyRegularSpace TopologyByExample.Spaces.TopologistsSineCurveChain.Space :=
   propLogicOVQ5B3QYRHE2 _ _ factS726CYSS47UY (fun _ ↦ «conditional_rule.dieudonne-complete-implies-completely-regular» (X := (TopologyByExample.Spaces.TopologistsSineCurveChain.Space)))
 private theorem factKSSSHUO6LZ37 : CompletelyRegularSpace (sp7D3AWNSN5T6H) :=

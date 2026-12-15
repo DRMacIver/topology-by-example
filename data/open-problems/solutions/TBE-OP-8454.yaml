@@ -13,3 +13,4 @@ notes: >-
   anticompact. A sequentially discrete space is T₁, and an anticompact T₁ space is KC because its
   compact sets are finite. Claude Fable 5.2 wrote the proof and Claude Opus 5.5 reviewed the
   mathematics and the Lean independently.
+points: 20

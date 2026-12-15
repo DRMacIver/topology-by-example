@@ -1,0 +1,18 @@
+problem_id: TBE-OP-2647
+resolution: independent
+date: '2026-12-09'
+contributor: lucaswiman
+github: lucaswiman
+agent: Claude Code
+model: Claude Fable 5.2 / Claude Opus
+lean_declaration: TopologyByExample.OpenProblems.Solutions.TbeOp2647.independentOfZFC
+forcing_declaration: TopologyByExample.Forcing.chIndependentOfZFC
+pr_url: https://github.com/DRMacIver/topology-by-example/pull/74
+notes: >-
+  Rudin's question, as recorded in Problems from Topology Proceedings, is equivalent to
+  CH: under CH every compactum contains a copy of the remainder of the natural numbers or a point of
+  countable pi-character (Sapirovskii's mapping theorem), and under not-CH the cube [0,1]^{omega_1} is a
+  counterexample. The independence certificate transfers that of CH through the equivalence. PR #74
+  recorded no solution file; the owner credited it on 2026-12-14 (the TBE-OP-0138 record is built on
+  this proof).
+points: 60

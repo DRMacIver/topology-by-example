@@ -1,0 +1,13 @@
+problem_id: TBE-OP-10868
+resolution: disproved
+date: '2026-12-14'
+contributor: Evgenii Pavlov
+github: ep599
+agent: Codex
+model: GPT-6
+lean_declaration: TopologyByExample.OpenProblems.Solutions.Clouds.op10868
+points: 10
+notes: >-
+  Two open sets agreeing on a dense subset have the same closure. Taking
+  interiors gives equality for regular open sets. Traces on a countable dense
+  set therefore bound the size of the regular open basis by the continuum.

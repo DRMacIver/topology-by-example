@@ -10,3 +10,4 @@ notes: >-
   No. Compact subsets have bounded coordinate projections. A finite change
   beyond any prescribed prefix escapes that bound while staying in the same
   orbit. The clopen swap obstruction then rules out continuous inversion.
+points: 10

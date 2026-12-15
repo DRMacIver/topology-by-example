@@ -6,7 +6,7 @@ Authors: Lucas Wiman
 module
 
 public import TopologyByExample.Theorems.CompactAbelian.PeterWeyl
-public import TopologyByExample.OpenProblems.Solutions.CompactAbelian.SeparableQuotient
+public import TopologyByExample.Theorems.CompactAbelian.SeparableQuotient
 public import Mathlib.Algebra.Module.CharacterModule
 public import Mathlib.Topology.MetricSpace.Pseudo.Constructions
 

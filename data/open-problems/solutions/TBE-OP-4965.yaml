@@ -14,3 +14,4 @@ notes: >
   TopologyByExample.Spaces.KleinBottle: a compact connected 2-dimensional CW-complex whose
   universal cover is ℝ² (hence aspherical) and whose first integral homology H₁(K; ℤ) ≅ ℤ ⊕ ℤ/2ℤ
   has 2-torsion (by the Hurewicz isomorphism).
+points: 20

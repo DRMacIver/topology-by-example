@@ -1,0 +1,13 @@
+problem_id: TBE-OP-10892
+resolution: proved
+date: "2026-12-14"
+contributor: "David R. MacIver"
+github: DRMacIver
+agent: "Claude Code"
+model: "Claude Opus 5.5"
+lean_declaration: TopologyByExample.OpenProblems.Solutions.CuratedWitnesses.DenseOpenRigidCardinalTree.op10892
+notes: >-
+  Witness: the rigid cardinal tree whose open sets are the empty set and the dense open sets. It
+  is rigid, hyperconnected, T1, anticompact and sequentially discrete, but not Lindelof, not
+  sober and of weight greater than c. A rigid homogeneous space has at most one point.
+points: 5
