@@ -6,6 +6,7 @@ github: ep599
 agent: Codex
 model: GPT-6
 lean_declaration: TopologyByExample.OpenProblems.Solutions.FiniteSupports.op6955
+points: 60
 notes: >-
   Adjoin points indexed by finite subsets. Their unions give common
   specializations. A compact homotopy meets finitely many added points.

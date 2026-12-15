@@ -6,6 +6,7 @@ github: ep599
 agent: Codex
 model: GPT-6
 lean_declaration: TopologyByExample.OpenProblems.Solutions.OrderedBlocks.op8243
+points: 10
 notes: >-
   Take integer blocks indexed by ordinals below ω₂, deleting the negative
   integers exactly at indices of uncountable cofinality. Countable

@@ -6,6 +6,7 @@ github: ep599
 agent: Codex
 model: GPT-6
 lean_declaration: TopologyByExample.OpenProblems.Solutions.JoinCover.op10153
+points: 20
 notes: >-
   Take the face poset of the join of three copies of the symmetric group on
   three letters and quotient by simultaneous left translation. Monodromy

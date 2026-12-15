@@ -6,6 +6,7 @@ github: ep599
 agent: Codex
 model: GPT-6
 lean_declaration: TopologyByExample.OpenProblems.Solutions.SphereSigns.op10818
+points: 10
 notes: >-
   Use the finite poset of signed supports of points on the two-sphere. Tietze
   extension of the signed coordinate parts followed by normalization lifts

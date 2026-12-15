@@ -6,6 +6,7 @@ github: ep599
 agent: Codex
 model: GPT-6
 lean_declaration: TopologyByExample.OpenProblems.Solutions.FiniteSupports.op10146
+points: 20
 notes: >-
   Adjoin an uncountable set and require each nonempty open set to contain all
   but countably many added points. Compact homotopies use finitely many added

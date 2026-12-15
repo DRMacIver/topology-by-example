@@ -6,6 +6,7 @@ github: ep599
 agent: Codex
 model: GPT-6
 lean_declaration: TopologyByExample.OpenProblems.Solutions.Clouds.op10346
+points: 10
 notes: >-
   Give each point of the cocountable real line its own uncountable set of
   isolated neighbours. Neighbourhoods contain all but countably many of these
