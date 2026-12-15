@@ -1,0 +1,277 @@
+\chapter*{Epilogue. From finite spaces to the Babel cubes}
+\phantomsection
+\addcontentsline{toc}{chapter}{Epilogue. From finite spaces to the Babel cubes}
+\markboth{The Babel cubes}{The Babel cubes}
+\label{ch:babel}
+
+A finite space can occur inside a larger one in three ways of increasing
+strength. It can embed as a subspace, be a retract, or split off as a
+direct factor. To see how much each condition tells us, take one
+representative of every nonempty finite $T_0$ space and form
+\[
+ \mathcal B=\prod_P P,\qquad
+ \mathcal C=\prod_{P\ \mathrm{connected}}P .
+\]
+We use the names and questions of the Babel cube project
+\cite{babel-note}. All products carry the ordinary product topology.
+The specialisation order is coordinatewise, since basic opens test only
+finitely many coordinates. The topology is strictly coarser than the
+upper-set topology: for instance, the singleton of a maximal tuple is
+upper but no cylinder fixing only finitely many coordinates isolates it.
+
+\section*{Normal forms}
+
+There are countably many types. In either product we can equally well
+take countably many copies of each. Indeed, for each nonsingleton $P$
+reserve infinitely many distinct coordinates of types $P^k$, $k\ge1$.
+To avoid collisions enumerate the requests $(P,j)$, $j\in\mathbb N$,
+and meet each with a fresh power, possible by cardinality. Expand
+reserved coordinates into copies of $P$, retain all other coordinates
+and reindex. All rearrangements are homeomorphisms since their coordinate
+maps in both directions are continuous. In particular $\mathcal C$
+absorbs any countable product of nonempty connected finite $T_0$ spaces.
+
+For a nonempty finite $T_0$ space $H$ write $\pi_0(H)$ for its finite discrete
+component set. Distribute the product over the clopen components to get
+\[
+ \mathcal C\times H\cong\bigsqcup_{K\in\pi_0(H)}(\mathcal C\times K)
+      \cong\mathcal C\times\pi_0(H).
+\]
+In $\mathcal B$ reserve the connected coordinates and distribute
+$\mathcal C\cong\mathcal C^{\mathbb N}$ across the remaining coordinates.
+The product of the finite discrete component sets is compact metrizable,
+zero-dimensional and has no isolated points, since infinitely many
+sets have size at least two. By the characterisation of Cantor space,
+\[
+                    \mathcal B\cong 2^{\mathbb N}\times\mathcal C.
+\]
+Every connected finite space is path connected by zigzags, so
+$\mathcal C$ is path connected and the displayed fibres are exactly
+the components of $\mathcal B$.
+
+If finite preorders are allowed, taking Kolmogorov quotients
+coordinatewise recovers the corresponding cube by the same absorption
+argument. Every open is pulled back from this quotient, as one sees on
+basic cylinders. Each fibre has cardinality $\mathfrak c$, since the
+indiscrete factors alone give that many choices. Choosing bijections on
+the fibres identifies the product with the cube times an indiscrete
+space of size $\mathfrak c$.
+
+\section*{What embeddings detect}
+
+Both cubes contain $\mathbb S^{\mathbb N}$ as a direct factor. A
+countable base gives an embedding of any second-countable $T_0$ space
+into this power by membership tests, just as in \cref{prop:open-lattice}
+(see also \cite[Theorem~2.3.26]{engelking1989}). These are exactly the
+subspaces of either cube up to homeomorphism. In particular each embeds
+in the other. Yet $\mathbb S^{\mathbb N}$ has a least point, whereas
+neither cube does, by projection onto the three-point order with two
+minima below a maximum. In the preorder version the extra indiscrete
+coordinate separates points set-theoretically, so one obtains all
+second-countable spaces of size at most $\mathfrak c$.
+
+For finite inputs an even smaller universal host is Mond\'ejar's
+hyperspace \cite[Propositions~3, 12 and 13]{mondejar}. Take the nonempty
+finite subsets of $\mathbb N$, ordered by reverse inclusion with the
+upper-set topology. After numbering a finite poset, send $x$ to
+$\up{x}$. This is an order embedding and hence a topological embedding.
+But $S\mapsto S\cup\{0\}$ lies below both the identity and the constant
+$\{0\}$, giving a contraction. Thus $C_4$ cannot be a retract of this
+hyperspace, although it splits off both cubes.
+
+The order even detects which pairs in $\mathcal C$ can be joined by an
+embedded copy of $[0,1]$ \cite{babel-note}. The endpoints must be
+incomparable since the interval is $T_1$. For the converse reserve at
+most two coordinates witnessing incomparability. On these take paths
+constant at the initial point for the first third and at the final
+point for the last third. There are then open tests containing each
+end third and missing the opposite third.
+
+For each rational interval $(r,s)$ strictly inside $(0,1)$ use a fresh
+coordinate consisting of a bottom and three incomparable tips. Choose
+a tip different from both prescribed endpoints. Visit it precisely on
+$(r,s)$, stay at the endpoint values on $[0,\varepsilon)$
+and $(1-\varepsilon,1]$ for $0<\varepsilon<\min(r,1-s)$,
+and use the bottom elsewhere. This is continuous since the tip fibres
+are open. For $\delta$ tending to zero with $0<\delta<1/3$ use fresh
+dual fans with three minima and a top. Use a minimum distinct from both endpoint values on
+$[\delta,1-\delta]$, the prescribed endpoints on $[0,\delta/2]$
+and $[1-\delta/2,1]$, and the top elsewhere. This is continuous
+since the three minimum fibres are closed.
+The complement of this minimum tests the union of the two end intervals.
+Intersect with the two reserved tests to separate the ends. Fill unused
+coordinates with arbitrary connecting paths. The inverse images now
+contain a basis of the usual interval topology. This both separates
+distinct parameters and induces exactly the interval topology, giving
+an embedding.
+
+\section*{Finite information in the topology}
+
+Both cubes are inverse limits of their finite subproducts, with
+surjective projections. The compact opens are exactly finite unions of
+basic open cylinders: cylinders are compact by the product theorem,
+and a cover of a compact open by such cylinders has a finite subcover.
+Hence the lattice of compact opens is the increasing union of the
+finite-stage lattices via inverse image. Equivalently it is the
+coproduct of the factor lattices among bounded distributive lattices.
+By \cref{prop:open-lattice} and finite duality each stage gives the
+coproduct for its coordinates among finite lattices. In an arbitrary
+target the images of finitely many finite lattices generate a finite
+bounded sublattice, by disjunctive normal form. Thus the same universal
+property holds for arbitrary targets, and the unique maps on finite
+stages agree on overlaps. For $\mathcal C$
+the factors are precisely the nontrivial finite bounded distributive
+lattices with no complemented elements other than the bounds.
+
+These limits are spectral \cite[Lemmas~5.23.12--5.23.14]{stacks-spectral}.
+They are therefore sober and locally compact. With the countable
+cylinder bases this gives quasi-Polishness and then the Baire property by \cite[Theorem~44 and Corollary~52]{debrecht}.
+Adjoining complements of compact opens gives the patch topology,
+the product of the discrete factor topologies. Indeed each finite
+coordinate singleton is a Boolean combination of opens. Both patches
+are Cantor spaces. The order retained alongside this topology matters.
+For instance the presentation of the inverse limit by G{\l}\k{a}b and Pawlikowski
+\cite{glab} uses finite disjoint unions of two-point chains.
+Its limit has no chain of three distinct points, since a sufficiently
+late stage would separate all three. The Babel orders contain arbitrarily long chains.
+
+\section*{The homotopy visible in every neighbourhood}
+
+For either indexing family the product of McCord maps (\cref{thm:mccord}) gives a weak
+homotopy equivalence
+\[
+             \prod_P|\Ord(P)|\ \longrightarrow\ \prod_P P.
+\]
+Indeed paths, based maps of cubes and homotopies relative to their
+boundaries assemble coordinatewise. Thus path components and all
+positive homotopy groups commute with these products. The comparison
+is useful even in the absence of a CW structure on the product.
+Every nonempty finite simplicial complex occurs up to homeomorphism
+among the source factors for $\mathcal B$, by taking its nonempty
+face poset and barycentrically subdividing. For $\mathcal C$ use
+connected complexes. In particular the models of
+\cref{prop:minimal-spheres} and their iterated suspensions give
+$\pi_n(S^k)$ as a direct factor of $\pi_n(\mathcal C)$ for all
+$n,k\ge1$.
+
+By the tree presentation every connected finite factor has finitely
+presented fundamental group. Conversely \cref{thm:pres-complex}
+realises every such group. With one $G$ per isomorphism type we get
+\[
+                \pi_1(\mathcal C)\cong
+                \prod_{G\ \mathrm{finitely\ presented}}G^{\mathbb N}.
+\]
+The exponents record countably many copies, by the normal form.
+Abstract isomorphism types suffice, with no decision procedure for
+recognising them.
+
+Fix a point $x$ in either cube, using the repeated connected factors
+in its normal form. A neighbourhood contains a cylinder restricting
+only a finite set $J$. Keeping those coordinates fixed at $x$ embeds
+the remaining product into the neighbourhood, with projection as a
+left inverse even on the whole space. In every degree $n\ge1$ the
+image of the neighbourhood group therefore contains a direct factor
+isomorphic to the whole group, since deleting finitely many coordinates
+leaves all connected multiplicities infinite. In particular there is
+no semilocally simply connected point. Yet the intersection of all
+these images is trivial: restrict any one finite coordinate to the
+principal open of its basepoint, a contractible cone. A class in the
+intersection has trivial projection to every coordinate.
+
+\section*{A retract test and its failure}
+
+The coordinate projections have sections. Could one recognise either
+cube among products of finite spaces by just asking for all these
+retracts? The following example also tests the stronger requirement
+that the retracts occur in every nonempty open set.
+
+Use the repeated family for the desired cube. In each $P$ choose a
+maximal point $m_P$ and adjoin a chain $m_P<a_P<b_P$ with precisely
+the comparisons forced by transitivity. Write $P^+$ for the result
+and $W=\prod P^+$. Connected factors stay connected. There is a strong
+deformation retraction onto $\prod P$: send both new points to $m_P$
+in each coordinate. The resulting endomorphism $r$ satisfies
+$r\le\mathrm{id}$. Use the identity for $t<1$ and $r$ at $t=1$.
+For any open $U$ the inverse image is
+\[
+             (U\times[0,1))\ \cup\ (r^{-1}U\times[0,1]),
+\]
+which proves continuity even for the ordinary infinite product.
+In any nonempty open choose a cylinder it contains. Each required
+$P$ occurs in an unrestricted coordinate. Fix all other coordinates
+at a point of the cylinder and include $P$ there. Projection followed
+by collapse is a retraction on the entire open.
+
+Nevertheless $W$ is homeomorphic to neither cube. At its maximal tuple
+$b=(b_P)$ every lower cover is the middle point of a three-element
+interval ending at $b$: it replaces one $b_P$ by $a_P$, and replacing
+it further by $m_P$ gives the bottom. In a product a cover changes
+exactly one coordinate, by insertion of an intermediate tuple.
+At any maximal tuple of a Babel cube lower the coordinate
+$\mathbb S$ from $1$ to $0$. This lower cover cannot be the middle
+of such an interval. Any further step must change a different
+coordinate, giving a fourth point by performing the two changes in
+the other order. A homeomorphism would preserve this order invariant.
+
+\section*{Direct factors determine the cube}
+
+For a nonempty space $F$ call $F$ a direct factor of $X$ if
+$X\cong F\times Y$ for some space $Y$. The distinction from a retract
+is that the splitting describes the whole space.
+
+\medskip\noindent\textbf{Direct-factor characterisation.}
+Let $X=\prod_{n\in\mathbb N}F_n$ with all $F_n$ nonempty finite
+$T_0$ spaces.
+\begin{enumerate}
+\item If all $F_n$ are connected, then $X\cong\mathcal C$ exactly
+when every nonempty connected finite $T_0$ space splits off $X$.
+\item Without the connectedness assumption, $X\cong\mathcal B$ exactly
+when every nonempty finite $T_0$ space splits off $X$.
+\end{enumerate}
+
+\begin{proof}
+Necessity follows by projection onto the named coordinate and its
+complement. For (1) decompose each $F_n$ into finite directly
+indecomposables $A_i$ by \cref{cor:product-aut}, discarding singletons.
+Fix one connected directly indecomposable type $D$ and $r\ge1$.
+The hypothesis gives a homeomorphism $X\cong D^r\times Y$, hence an
+isomorphism of specialisation orders. The factor $Y$ is $T_0$ since
+it embeds in $X$.
+
+Restrict to one component for \emph{finite zigzags of comparisons}
+and its image. No assertion about topological components is needed here.
+This component splits as $A_i\times R_i$ for each $i$, with $R_i$ a
+zigzag component of the remaining product: project any zigzag and,
+conversely, move independently in $A_i$. Likewise the image splits off
+each designated copy of $D$. Take a cover in that copy alone. Its
+preimage changes just one $A_i$. In the strict refinement (\cref{thm:strict-refinement}) of
+$A_i\times R_i\cong D\times S$ the factor common to $A_i$ and $D$
+is therefore nontrivial. Indecomposability makes it all of both.
+Changing $A_i$ alone on this component now changes no other target
+coordinate. Thus the $r$ copies require $r$ distinct indices $i$.
+It follows that every such $D$ occurs infinitely often, exactly the
+multiplicities for $\mathcal C$. Reindexing gives the homeomorphism.
+This proof only needs the tests $D^r$.
+
+For (2) return to topological components. Each is a product of choices
+of components of the $F_n$, by projection and connectedness of products.
+Each splits off every connected finite factor by restricting a splitting
+of $X$ to that component. Thus every component passes (1). There must
+also be infinitely many disconnected $F_n$, since arbitrarily large
+finite discrete spaces split off $X$.
+
+Fix $D$ as above. For infinitely many $n$, \emph{every} component
+of $F_n$ must have $D$ as a direct factor. Otherwise choose a component
+lacking $D$ wherever possible. The resulting component of $X$ would
+have only finitely many copies of $D$ in its finite factorisations,
+contrary to the preceding proof. At each eligible index distribute
+$D$ out of the clopen sum. Assign a fresh eligible index to each pair
+$(D,j)$, $j\in\mathbb N$, leaving a product
+$X\cong\mathcal C\times\prod_n H_n$. Removing a connected factor
+preserves the component count. The normal form calculation therefore
+gives $X\cong\mathcal C\times 2^{\mathbb N}\cong\mathcal B$.
+\end{proof}
+
+The last step uses a simultaneous choice of factors in the original
+finite spaces. Knowing just the homeomorphism types of the individual
+components would leave open how they fit together.

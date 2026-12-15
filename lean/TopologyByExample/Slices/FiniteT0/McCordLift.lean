@@ -550,6 +550,12 @@ def homotopyGroupEquiv (n : ℕ) (w : Realization α) :
       obtain ⟨p, hp⟩ := mapGenLoop_surjective n w q
       exact ⟨Quotient.mk' p, congrArg Quotient.mk' hp⟩⟩
 
+/-- On representatives the induced bijection is postcomposition with the comparison. -/
+theorem homotopyGroupEquiv_mk {n : ℕ} {w : Realization α}
+    (p : GenLoop (Fin n) (Realization α) w) :
+    homotopyGroupEquiv n w (Quotient.mk' p) =
+      Quotient.mk' (⟨comparison.comp p.val, fun t ht ↦ congrArg comparison (p.property t ht)⟩ :
+        GenLoop (Fin n) (WithUpperSet α) (comparison w)) := by rfl
 
 private theorem mapGenLoop_transAt {n : ℕ} {w : Realization α} (i : Fin n)
     (p q : GenLoop (Fin n) (Realization α) w) :

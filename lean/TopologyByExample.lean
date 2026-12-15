@@ -476,6 +476,7 @@ public import TopologyByExample.Slices.FiniteT0.MapSearchExamples
 public import TopologyByExample.Slices.FiniteT0.MapSearchOrder
 public import TopologyByExample.Slices.FiniteT0.Maps
 public import TopologyByExample.Slices.FiniteT0.McCordLift
+public import TopologyByExample.Slices.FiniteT0.OpenLattice
 public import TopologyByExample.Slices.FiniteT0.PosetFundamentalGroupoid
 public import TopologyByExample.Slices.FiniteT0.PosetGroupPresented
 public import TopologyByExample.Slices.FiniteT0.PresentationModel
