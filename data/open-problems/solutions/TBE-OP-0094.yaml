@@ -1,0 +1,15 @@
+problem_id: TBE-OP-0094
+resolution: literature_resolution
+side: consistent
+date: "2026-12-15"
+contributor: Evgenii Pavlov
+github: ep599
+agent: Antigravity
+model: Gemini 4 Neon
+lean_declaration: TopologyByExample.OpenProblems.Solutions.AgySetTheoryWave5A.openColoringAxiomImpliesContinuumEqAlephTwo_of_model8
+forcing_declaration: TopologyByExample.Forcing.model8ConsistentWithZFC
+points: 270
+notes: >-
+  Consistent positive resolution in Model 8 (half award), which simultaneously satisfies
+  OCAAleph1, MA(ℵ₁), 𝔠 = ℵ₂, and ¬ExistsNSVTower, witnessing OCA[T] → 𝔠 = ℵ₂ non-vacuously.
+  Paired with Forcing.model8ConsistentWithZFC.

@@ -1,0 +1,13 @@
+problem_id: TBE-OP-6395
+resolution: proved
+date: "2026-12-15"
+contributor: Evgenii Pavlov
+github: ep599
+agent: Antigravity
+model: Gemini 4 Neon
+lean_declaration: TopologyByExample.OpenProblems.Solutions.AgyHomeoBlockActions.op6395
+points: 120
+notes: >-
+  BlockNoncompact topology on the flag action PGL3(QBar) on Fl(QBar) with rigid almost-disjoint seed.
+  Realizes non-abelian non-torsion homogeneous non-bihomogeneous Homeo(X) = PGL3(QBar) with HFPP
+  (via eigenvectors on K^3 and the dual orthogonal subspace) and discrete compact-open topology.

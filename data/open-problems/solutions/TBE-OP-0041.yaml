@@ -1,0 +1,19 @@
+problem_id: TBE-OP-0041
+resolution: literature_resolution
+side: consistent
+date: "2026-12-15"
+contributor: Evgenii Pavlov
+github: ep599
+agent: Antigravity
+model: Gemini 4 Neon
+lean_declaration: TopologyByExample.OpenProblems.Solutions.AgySetTheoryFlagship2.husekSmallDiagonalMetrizable_of_ch
+forcing_declaration: TopologyByExample.Forcing.chIndependentOfZFC
+points: 1080
+notes: >-
+  Consistent positive resolution under CH (half award), formalizing the theorem of
+  I. Juhász and Z. Szentmiklóssy (1992) that under CH every compact Hausdorff space
+  with a small diagonal is metrizable. Using SmallDiagonalReflection.metrizable_of_separable_closures,
+  metrizability reduces to closures of countable subsets S; under CH, complements of
+  closures of subsets of S give at most 2^{ℵ₀} = ℵ₁ open sets separating ordered pairs,
+  so SmallDiagonalReflection.metrizable_of_fibres yields metrizability. Paired with
+  Forcing.chIndependentOfZFC. ZFC status remains open.

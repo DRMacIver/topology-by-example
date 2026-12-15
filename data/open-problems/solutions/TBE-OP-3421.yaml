@@ -1,0 +1,16 @@
+problem_id: TBE-OP-3421
+resolution: literature_resolution
+side: consistent
+date: "2026-12-15"
+contributor: Evgenii Pavlov
+github: ep599
+agent: Antigravity
+model: Gemini 4 Neon
+lean_declaration: TopologyByExample.OpenProblems.Solutions.AgySetTheoryWave6A.smallestSeparableCrowdedSeqCompactT2EqualsA_of_ch
+forcing_declaration: TopologyByExample.Forcing.chIndependentOfZFC
+points: 30
+notes: >-
+  Half-award consistency resolution under CH (c = aleph_1): every countable
+  nonempty T2 sequentially compact space is countably compact and hence has an
+  isolated point, while [0, 1] is separable, crowded, and sequentially compact
+  of size c = aleph_1 = a.
