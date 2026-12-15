@@ -1,0 +1,13 @@
+problem_id: TBE-OP-6433
+resolution: proved
+date: "2026-12-15"
+contributor: Evgenii Pavlov
+github: ep599
+agent: Antigravity
+model: Gemini 4 Neon
+lean_declaration: TopologyByExample.OpenProblems.Solutions.AgyHomeoBlockActions.op6433
+points: 120
+notes: >-
+  BlockNoncompact topology on the torsion product action PGL2(F2Bar)^2 on P1(F2Bar)^2 with rigid
+  almost-disjoint seed. Realizes non-abelian torsion bihomogeneous non-strongly-2-homogeneous
+  Homeo(X) = PGL2(F2Bar)^2 with HFPP and discrete compact-open topology.
