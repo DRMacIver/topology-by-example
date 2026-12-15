@@ -17,3 +17,4 @@ notes: >
   constructing, for any two branch points a, b in retainedPorts, a self-homeomorphism sending a to b
   via a back-and-forth recursion on finite arc hulls (TopologyByExample.Theorems.UniversalDendriteNonRigid).
   Also integrated into content/spaces/wazewski-universal-dendrite/rigid.md.
+points: 20

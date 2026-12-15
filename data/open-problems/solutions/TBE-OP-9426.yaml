@@ -12,3 +12,4 @@ notes: >-
   Noetherian. The smallest neighbourhood of each point is regular open, so the space is
   semiregular. The points a and b are closed, but every open set containing either of them
   contains c2, so they have no disjoint neighbourhoods and the space is not normal.
+points: 10

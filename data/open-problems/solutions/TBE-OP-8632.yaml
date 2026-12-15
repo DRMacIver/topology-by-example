@@ -1,0 +1,14 @@
+problem_id: TBE-OP-8632
+resolution: proved
+date: '2026-12-14'
+contributor: Evgenii Pavlov
+github: ep599
+agent: Codex
+model: GPT-6
+lean_declaration: TopologyByExample.OpenProblems.Solutions.EvenTails.op8632
+notes: >-
+  On ℕ with an extra point ∞, take the singletons, the tails with ∞ adjoined
+  and the even numbers with ∞ adjoined. Give this countable family the upper-
+  set topology for reverse inclusion. The singletons detect inclusion, so
+  principal opens are regular open. The first proper tail and the even set
+  generate compact saturated opens with infinite discrete intersection.

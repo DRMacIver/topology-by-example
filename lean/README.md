@@ -549,6 +549,11 @@ it depends only on `propext`, `Classical.choice` and `Quot.sound`.
   (the one-point compactification of `L × [0, 1)`): compact, first countable, Hausdorff, path
   connected, locally connected, not locally path connected, not separable, not completely
   normal.
+- `TopologyByExample/Spaces/ConeDihedral/`: the cone-dihedral space `ℤ × D∞`, whose closed subbase
+  is built from cone-compact sets of integers and a gadget in the infinite dihedral group:
+  `Group.lean` (the group and the gadget), `Space.lean` (compact, T₁, not Hausdorff, not
+  discrete), `Rigid.lean` (every autohomeomorphism is a left translation) and `CompactOpen.lean`
+  (inversion in the homeomorphism group is discontinuous in the compact-open topology).
 - `TopologyByExample/Spaces/LeftRay.lean`: the left ray topology on `ω₁`
   (`TopologyByExample.LeftRay`): T₀, not T₁, completely normal, first countable, separable,
   sequentially compact, weakly locally compact, not Lindelöf, path and locally path connected.
@@ -796,6 +801,9 @@ it depends only on `propext`, `Classical.choice` and `Quot.sound`.
   σ-compactness and weak local compactness of binary products of nonempty spaces, and
   compactness of `ℕ → X`; a union of two sequentially compact sets is sequentially compact; a
   countable compact space is sequentially compact.
+- `TopologyByExample/Theorems/ConeIntegers.lean`: the cone topology on `ℤ` (basic open sets
+  `j + 2 ^ m ℕ`): Hausdorff, with jointly continuous addition; its compact sets are bounded below
+  and closed under finite unions, intersections and translation.
 - `TopologyByExample/Theorems/Connectedness.lean`: path connectedness without nonemptiness
   (`PathPreconnectedSpace`) and the implications between the connectedness properties that
   Mathlib lacks: totally disconnected ⇒ T₁; preconnected (or locally connected) and totally

@@ -14,3 +14,4 @@ notes: >
   failure of scatteredness gives a nonempty perfect closed subset, which splits recursively into
   a vanishing-diameter disjoint Cantor scheme embedding `N -> Bool`. Reusable theorem in
   `TopologyByExample.Theorems.CompletelyMetrizableScatteredCard`.
+points: 20

@@ -11,3 +11,4 @@ notes: >-
   value `t`, and the preimages of `[0,t)` and `(t,1]` are a clopen partition, so every countable
   functionally Hausdorff space is totally separated. Claude Fable 5.2 wrote the proof and Claude
   Opus 5.5 reviewed the mathematics and the Lean independently.
+points: 20

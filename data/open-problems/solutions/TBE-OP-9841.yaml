@@ -15,3 +15,4 @@ notes: >-
   unbounded sets form a T₁ P-space with `ℵ₁ < 𝔠` points that is not discrete, and a sequential T₁
   P-space is discrete. Claude Fable 5.2 wrote the proof and Claude Opus 5.5 reviewed the mathematics
   and the Lean independently.
+points: 40

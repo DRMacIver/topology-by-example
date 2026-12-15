@@ -1,0 +1,14 @@
+problem_id: TBE-OP-2601
+resolution: disproved
+date: '2026-12-13'
+contributor: Deklan Webster
+github: deklanw
+agent: Codex
+model: Claude Opus 5.5 / GPT-6.3 Astra
+lean_declaration: TopologyByExample.OpenProblems.Solutions.TbeOp0281.ccc_disproved
+pr_url: https://github.com/DRMacIver/topology-by-example/pull/622
+notes: >-
+  CccLocallyCompactNonCompactRemainderHasWeakPPoint is false, by the same separable (hence ccc) locally compact space whose remainder is a Cantor set. PR #622 claimed no points, because its author considers the catalogue's source attribution
+  for TBE-OP-0281, 2601 and 1310 mistaken; the owner awarded credit for the catalogue statements as
+  printed on 2026-12-14.
+points: 60

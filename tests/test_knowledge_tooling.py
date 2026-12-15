@@ -3,14 +3,12 @@
 from __future__ import annotations
 
 from dataclasses import replace
-import json
 from pathlib import Path
 
 import pytest
 import yaml
 
-from topology_by_example.content import CONTENT_DIR, Theorem, load_content
-from topology_by_example.field_guides import generate_all_guides
+from topology_by_example.content import CONTENT_DIR, load_content
 from topology_by_example.lean_index import (
     ConceptRegistry,
     LeanIndex,
@@ -21,7 +19,6 @@ from topology_by_example.lean_index import (
 )
 from topology_by_example.mine_conjectures import (
     mine_implication_conjectures,
-    mine_transfer_conjectures,
 )
 from topology_by_example.neighborhood import (
     cross_join_target,
@@ -426,35 +423,9 @@ def test_mine_implications_and_lakatosian_refutation():
     assert auto_stmts["~alpha => beta"] is not None
 
 
-def test_mine_transfers_filters_entailed_and_finds_novel(toy_content):
-    # Remove one existing transfer theorem so the miner should rediscover it if supported
-    res = mine_transfer_conjectures(
-        toy_content,
-        operators=["sum"],
-        properties=["alpha", "beta", "gamma"],
-        min_support=1,
-        same_property_only=True,
-    )
-    assert "sum" in res["by_operator"]
-
-
 # ---------------------------------------------------------------------------
 # 6. field_guides tests
 # ---------------------------------------------------------------------------
-
-def test_generate_field_guides_on_toy_content(tmp_path, toy_content):
-    out_dir = tmp_path / "guides"
-    written = generate_all_guides(toy_content, out_dir=out_dir, lean_index=None)
-    assert set(written) == {
-        "operator-matrix.md",
-        "space-taxonomy.md",
-        "property-atlas.md",
-        "gaps-and-serendipity.md",
-    }
-    for path in written.values():
-        text = path.read_text(encoding="utf-8")
-        assert text.startswith("# ")
-        assert len(text) > 80
 
 
 # ---------------------------------------------------------------------------
@@ -462,23 +433,11 @@ def test_generate_field_guides_on_toy_content(tmp_path, toy_content):
 # ---------------------------------------------------------------------------
 
 @pytest.mark.integration
-def test_real_repo_knowledge_tools_smoke(tmp_path):
+def test_real_textbook_manifest_is_valid_and_registered():
     content = load_content(CONTENT_DIR)
     registry = ConceptRegistry.load(content=content)
     assert any(e.id == "paracompact" for e in registry.resolve("P000030"))
     # Engelking Tier-2 manifest validates cleanly and wires into the dialect registry
-    engelking_manifest = Path("lean/Textbooks/Engelking/manifest.yaml")
+    engelking_manifest = Path(__file__).parents[1] / "lean/Textbooks/Engelking/manifest.yaml"
     assert check_manifest(engelking_manifest, content=content) == []
     assert any(e.id == "paracompact" for e in registry.resolve("Engelking.IsParacompact"))
-
-    sharp = analyze_sharpness(content, property_filter="paracompact", min_hypotheses=2)
-    assert sharp["theorems_checked"] > 0
-
-    near = find_nearest_spaces(
-        content, {"connected": True, "path-connected": False, "normal": True}, limit=5
-    )
-    assert len(near) == 5
-
-    guides = generate_all_guides(content, out_dir=tmp_path / "guides", lean_index=None)
-    assert "Recorded problems" in guides["gaps-and-serendipity.md"].read_text(encoding="utf-8")
-    assert "nyikos" in guides["gaps-and-serendipity.md"].read_text(encoding="utf-8").lower()

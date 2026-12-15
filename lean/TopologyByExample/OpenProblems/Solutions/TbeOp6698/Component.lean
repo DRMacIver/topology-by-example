@@ -22,20 +22,13 @@ This file was written by Codex (OpenAI's AI model) working under the direction o
 Deklan Webster.
 -/
 
-public noncomputable section
+public section
 
 open Set Filter Topology TopologicalSpace
 
 namespace TopologyByExample.OpenProblems.Solutions.TbeOp6698.Component
 
-open FrontierMined RigidCW
-
-private abbrev root : cellData.X := ⟨0, cellData.a₀⟩
-
-private abbrev RootComponent := cellData.Component root
-
-private theorem large : ¬ Cardinal.mk RootComponent ≤ 2 ^ Cardinal.continuum :=
-  (lt_of_lt_of_le (RigidCellLabels.large_label _) (cellData.component_mk_le root)).not_ge
+open FrontierMined RigidCW NonseparableRigidCW
 
 private theorem no_secondCountable : ¬(SecondCountableTopology RootComponent) := by
   intro h
@@ -49,7 +42,7 @@ private theorem has_t0 : T0Space RootComponent := by
 private theorem no_weightAtMostC : ¬(WeightAtMostContinuum RootComponent) := by
   intro h
   have := has_t0
-  apply large
+  apply not_mk_rootComponent_le
   exact CompactHausdorff.weightAtMostContinuum_t0_cardinalityAtMostTwoToContinuum
 
 private theorem no_hereditarilySeparable : ¬(HereditarilySeparableSpace RootComponent) := by
@@ -76,7 +69,7 @@ theorem op8787 : Curated100Frontier8787 :=
 /-- TBE-OP-9374 follows from the component through a vertex of the rigid CW complex. -/
 theorem op9374 : Curated100Frontier9374 :=
   ⟨RootComponent, inferInstance, (cellData.component_arcConnected root),
-    (cellData.component_cw root), large⟩
+    (cellData.component_cw root), not_mk_rootComponent_le⟩
 
 /-- TBE-OP-9641 follows from the component through a vertex of the rigid CW complex. -/
 theorem op9641 : Curated100Frontier9641 :=
@@ -111,7 +104,7 @@ theorem op10282 : Curated100Frontier10282 :=
 /-- TBE-OP-10552 follows from the component through a vertex of the rigid CW complex. -/
 theorem op10552 : Curated100Frontier10552 :=
   ⟨RootComponent, inferInstance, (cellData.component_arcConnected root),
-    (cellData.component_rigid root), large⟩
+    (cellData.component_rigid root), not_mk_rootComponent_le⟩
 
 /-- TBE-OP-10554 follows from the component through a vertex of the rigid CW complex. -/
 theorem op10554 : Curated100Frontier10554 :=

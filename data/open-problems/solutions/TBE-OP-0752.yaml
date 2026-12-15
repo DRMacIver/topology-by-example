@@ -15,3 +15,4 @@ notes: >-
   points. Two coordinate maps give an explicit embedding of the space of convergent sequences,
   isomorphic to c₀, whose image contains the entire remainder range. Claude Opus 5.5 reviewed the
   Lean proof.
+points: 180

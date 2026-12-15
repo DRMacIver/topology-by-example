@@ -59,12 +59,8 @@ private theorem no_ccc :
 private theorem no_radial : ¬RadialSpace X := not_radial Index
 private theorem tree_meagre : IsMeagre (Set.univ : Set X) := meagre Index
 
-private theorem no_small_cardinality : ¬Cardinal.mk X ≤ 2 ^ Cardinal.continuum := by
-  rw [cardinality]
-  have h : Cardinal.mk (Set (Set ℝ)) ≤ Cardinal.mk Index :=
-    Cardinal.mk_le_of_injective (f := fun x ↦ ((0 : ℝ), x)) (fun _ _ e ↦ congrArg Prod.snd e)
-  rw [Cardinal.mk_set, Cardinal.mk_set, Cardinal.mk_real] at h
-  exact ((Cardinal.cantor _).trans_le h).not_ge
+private theorem no_small_cardinality : ¬Cardinal.mk X ≤ 2 ^ Cardinal.continuum :=
+  realDoublePowerset_not_cardinality_le
 
 private theorem not_second_category : ¬¬IsMeagre (Set.univ : Set X) :=
   not_not.mpr tree_meagre

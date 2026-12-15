@@ -12,3 +12,4 @@ notes: >-
   topology, preserving the fixed point property. At a point of the reserved
   dense set every regular open neighbourhood contains an old neighbourhood,
   but the complement of the other points of this dense set does not.
+points: 10

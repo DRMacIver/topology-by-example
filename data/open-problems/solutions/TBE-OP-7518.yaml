@@ -13,3 +13,4 @@ notes: >-
   Refuted in ZFC via TopologyByExample.locallyCompactSpace_of_preconnectedSpace_orderTopology
   and locallyCompactSpace_of_locallyConnectedSpace_orderTopology: every linearly ordered
   topological space that is arc-connected (hence preconnected) is locally compact Hausdorff, hence Baire.
+points: 30

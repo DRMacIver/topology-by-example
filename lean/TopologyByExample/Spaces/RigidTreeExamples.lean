@@ -33,7 +33,9 @@ namespace TopologyByExample.RigidTreeAttachment
 
 open Space
 
-attribute [local instance] NaturalsContinuumPower.separableSpace StoneCechNaturals.separableSpace
+-- Both base spaces are separable; as global instances they let the attached spaces below
+-- carry their topologies outside this file.
+attribute [instance] NaturalsContinuumPower.separableSpace StoneCechNaturals.separableSpace
 
 /-- The tree attached to the power of the natural numbers indexed by the unit interval. -/
 abbrev Power := Space NaturalsContinuumPower
