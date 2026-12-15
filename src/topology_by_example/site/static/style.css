@@ -958,3 +958,6 @@ table.op-table td { padding: 0.5rem 0.65rem; border-bottom: 1px solid var(--rule
 .cardinal-grid tr[hidden] { display: none; }
 .cardinal-grid .chosen { background-color: var(--surface); font-weight: bold; }
 .cardinal-values td:nth-child(2) { min-width: 7rem; }
+
+#finite-test input { width: 6.5rem; }
+#finite-test output { display: block; margin: .6rem 0; }

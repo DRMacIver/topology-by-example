@@ -114,3 +114,114 @@ def test_continuum_hypotheses_and_provenance():
     assert deduce(frozenset({"cardinality-aleph-one"})).order.binary("cardinality-less-than-c") is None
     with pytest.raises(ValueError, match="inconsistent"):
         deduce(frozenset({"@ch", "~@ch"}))
+
+
+def test_partial_order_on_symbolic_parameters():
+    p = deduce(frozenset(), (("density", "=", "dominating", "X.d"),))
+    assert p.values["density"].exact == "dominating"
+    assert p.order.compare("dominating", "sepCountable") == "?"
+    assert p.order.compare("dominating", "c") == "≤"
+    assert p.order.compare("dominatingReal", "c") == ">"
+    assert p.order.compare("dominatingReal", "power") == "≤"
+    assert p.order.compare("uniformWeight", "powerOne") == "≤"
+    assert p.order.compare("uniformCharacter", "uniformWeight") == "≤"
+    assert p.order.compare("power", "doublePowerOne") == "≤"
+    assert p.order.compare("powerOne", "power") == "≤"
+    assert p.order.compare("aleph2", "c") == "?"
+    assert p.order.compare("aleph2", "succC") == "≤"
+    assert p.order.compare("succC", "powerOne") == "?"
+    assert p.order.compare("powerOne", "doublePowerOne") == "<"
+    assert p.order.compare("c", "doublePower") == "<"
+    assert p.order.binary("density-at-most-c") is True
+    assert p.order.binary("separable") is False
+
+
+def test_powers_and_successors_under_ch():
+    p = deduce(frozenset({"@ch"}), (("density", "=", "dominating", "X.d"),))
+    assert p.values["density"].exact == "aleph1"
+    assert p.values["density"].proof.axioms == ("ch",)
+    for a, b in [("cofContinuum", "aleph1"), ("aleph2", "succC"),
+                 ("powerOne", "power"), ("doublePowerOne", "doublePower")]:
+        assert p.order.compare(a, b) == "="
+        assert "ch" in (p.order.paths[a, b][1] + p.order.paths[b, a][1]).axioms
+    q = deduce(frozenset({"~@ch"}))
+    assert q.order.compare("aleph2", "c") == "≤"
+    assert q.order.compare("aleph2", "succC") == "<"
+    assert q.order.compare("powerOne", "power") == "≤"
+
+
+def test_conditional_rules_require_all_hypotheses():
+    for missing in ("compact", "t2"):
+        p = deduce(frozenset({"compact", "t2", "t1"} - {missing}))
+        assert p.order.compare("weight", "networkWeight") != "="
+        assert p.order.compare("character", "pseudocharacter") != "="
+    p = deduce(frozenset({"compact", "t2", "t1"}))
+    assert p.order.compare("weight", "networkWeight") == "="
+    assert p.order.compare("character", "pseudocharacter") == "="
+    assert set(p.order.paths["weight", "networkWeight"][1].facts) == {"compact", "t2"}
+    p = deduce(frozenset({"scattered", "countable-tightness"}))
+    assert p.order.binary("countable-pi-character")
+    assert p.order.compare("spread", "hereditaryDensity") == "="
+
+
+def test_finite_page_startup():
+    """A finite calculator shares the profile controls' styling but has no order table."""
+    from pathlib import Path
+    import subprocess
+
+    from topology_by_example.site.jscheck import node
+
+    if not node():
+        pytest.skip("Node.js unavailable")
+    source = Path(__file__).resolve().parents[1] / "src/topology_by_example/site/static/site.js"
+    subprocess.run([node(), "-e", """
+        const assert = require('node:assert/strict');
+        const values = {n:47, r:47, a:6, b:42, q:45, e:42};
+        const output = {}, handlers = {};
+        const form = {
+          id: 'finite-test',
+          elements: {namedItem: k => ({valueAsNumber: values[k]})},
+          querySelector: () => output,
+          addEventListener: (name, fn) => { handlers[name] = fn; }
+        };
+        global.window = {addEventListener() {}};
+        global.location = {hash: ''};
+        global.document = {
+          querySelectorAll: s => ['#finite-test', '.profile-controls'].includes(s) ? [form] : [],
+          querySelector: () => null, getElementById: () => null, addEventListener() {}
+        };
+        require(process.argv[1]);
+        assert.ok(output.textContent && !output.textContent.startsWith('Impossible.'));
+        values.n = values.r = 46;
+        handlers.input();
+        assert.match(output.textContent, /^Impossible/);
+    """, str(source)], check=True)
+
+
+def test_finite_calculator():
+    from pathlib import Path
+    import subprocess
+
+    from topology_by_example.site.jscheck import node
+
+    if not node():
+        pytest.skip("Node.js unavailable")
+    source = Path(__file__).resolve().parents[1] / "src/topology_by_example/site/static/site.js"
+    subprocess.run([node(), "-e", """
+        const f = require(process.argv[1]).finiteRealisation;
+        const assert = require('node:assert/strict');
+        for (let n = 0; n < 8; ++n) for (let r = 0; r < 8; ++r)
+          for (let a = 0; a < 6; ++a) for (let b = 0; b < 6; ++b)
+          for (let q = 0; q < 6; ++q) for (let e = 0; e < 6; ++e) {
+            const possible = n === 0 ? r+a+b+q+e === 0 :
+              a>0 && b>0 && a<=q && b<=q && q+(a<q?1:0)+(b<q?1:0)<=r &&
+              e<=b && r+(b-e)<=n && (n<=r || b<r || e<b);
+            assert.equal(f(n,r,a,b,q,e).possible, possible);
+          }
+        assert.equal(f(47,47,6,42,45,42).possible, true);
+        assert.equal(f(46,46,6,42,45,42).possible, false);
+        assert.equal(f(49,47,6,42,45,40).possible, true);
+        assert.equal(f(48,47,6,42,45,40).possible, false);
+        assert.equal(f(6,5,5,5,5,5).possible, false);
+        assert.equal(f(NaN,0,0,0,0,0).possible, undefined);
+    """, str(source)], check=True)

@@ -98,7 +98,7 @@ theorem raise_degree {X : Type} [TopologicalSpace X] [Infinite X] [T2Space X]
   obtain ⟨U, hu⟩ := le_mk_iff_exists_set.mp (hls.trans_eq (hs.symm.trans (card_eq_mk X)))
   let E := D ∪ U
   have he : #E = L := by
-    refine le_antisymm ((mk_union_le _ _).trans ?_) 
+    refine le_antisymm ((mk_union_le _ _).trans ?_)
       (hu.ge.trans (mk_le_mk_of_subset subset_union_right))
     exact (add_le_add ((hm.trans_eq hd).trans hl.le) hu.le).trans_eq (Cardinal.add_eq_self hl₀)
   have : Infinite E := aleph0_le_mk_iff.mp (hl₀.trans_eq he.symm)

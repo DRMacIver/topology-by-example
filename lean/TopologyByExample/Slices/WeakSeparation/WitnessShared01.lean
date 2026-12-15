@@ -7,8 +7,11 @@ module
 public import TopologyByExample.Prelude
 public import TopologyByExample.Slices.WeakSeparation.WitnessCore
 import TopologyByExample.Axioms.TowerNumber
+public import TopologyByExample.Cardinals.Basic
+public import TopologyByExample.Cardinals.StandardStoneValues
 public import TopologyByExample.Operators.ClosedExtension
 import TopologyByExample.Operators.CountablePower
+import TopologyByExample.Operators.HedgehogCone
 import TopologyByExample.Operators.OnePoint
 public import TopologyByExample.Operators.OpenExtension
 import TopologyByExample.Operators.PointwiseFunctionSpace
@@ -65,6 +68,7 @@ public import TopologyByExample.Spaces.TsabanDSpace
 import TopologyByExample.Theorems.AlexandrovSpaces
 public import TopologyByExample.Theorems.ArcConnectedness
 import TopologyByExample.Theorems.ArcTransfers
+import TopologyByExample.Theorems.BlockPermutations
 import TopologyByExample.Theorems.BoundedClosedHausdorff
 public import TopologyByExample.Theorems.CWComplexProperties
 public import TopologyByExample.Theorems.CantorBendixsonRank
@@ -119,6 +123,7 @@ public import TopologyByExample.Theorems.KCSquare
 import TopologyByExample.Theorems.KappaDowker.Basic
 import TopologyByExample.Theorems.KappaDowker.Cardinals
 import TopologyByExample.Theorems.KappaDowker.Normal
+import TopologyByExample.Theorems.Lawrence.PressingDown
 import TopologyByExample.Theorems.LinesWithOrigins
 import TopologyByExample.Theorems.LinkedFilterRecursion
 public import TopologyByExample.Theorems.LocalHomotopy
@@ -1347,28 +1352,16 @@ theorem fact57GCC743HJQ2 : TopologyByExample.KCSpace (Ultrafilter ℕ) :=
   propLogicOVQ5B3QYRHE2 _ _ factTDGYNQBOV3Q7 (fun _ ↦ «conditional_rule.t2-implies-kc» (X := (Ultrafilter ℕ)))
 theorem fact625UULXUUVFE : TopologyByExample.CoherentSpace (Ultrafilter ℕ) :=
   propLogicOVQ5B3QYRHE2 _ _ fact57GCC743HJQ2 (fun _ ↦ «conditional_rule.kc-implies-coherent» (X := (Ultrafilter ℕ)))
+theorem factWGMODQAWHN36 : ¬(TopologyByExample.CountablyTightSpace (Ultrafilter ℕ)) := mt TopologyByExample.Cardinals.tightness_eq_aleph0_iff.mpr (ne_of_gt (lt_of_lt_of_le (Cardinal.aleph0_lt_continuum) TopologyByExample.Cardinals.Standard.beta_nat_tightness))
 theorem fact5VIN3CRV23SN : ExtremallyDisconnected (Ultrafilter ℕ) := TopologyByExample.StoneCechNaturals.extremallyDisconnected
-theorem factHLGQK4BN62LA : TopologyByExample.FSpace (Ultrafilter ℕ) :=
-  propLogic2ONNXVYZFURY _ _ fact5VIN3CRV23SN (fun _ ↦ «conditional_rule.extremally-disconnected-implies-f-space» (X := (Ultrafilter ℕ)))
-theorem factW26YMEOFYJSX : ¬(Finite (Ultrafilter ℕ)) :=
-  propLogicBTI3WTX5LYSO _ _ factYJGVYMYS7DYE (fun _ ↦ «conditional_rule.finite-implies-countable» (X := (Ultrafilter ℕ)))
-theorem factITREWGOGLFLI : TopologyByExample.ContainsBetaNat (Ultrafilter ℕ) :=
-  propLogicGNMDZKDMK7SW _ _ _ _ _ factHLGQK4BN62LA factXWL4VDCORLLL factTDGYNQBOV3Q7 factW26YMEOFYJSX (fun _ _ _ h4 ↦ «conditional_rule.f-space-compact-t2-infinite-implies-contains-beta-nat» (X := (Ultrafilter ℕ)) (h4 := h4))
-theorem factWGMODQAWHN36 : ¬(TopologyByExample.CountablyTightSpace (Ultrafilter ℕ)) :=
-  propLogic5WFBFOOQH3TN _ _ factITREWGOGLFLI (fun _ ↦ «conditional_rule.contains-beta-nat-implies-not-countable-tightness» (X := (Ultrafilter ℕ)))
-theorem factEAO6A2T7Y3OF : CountablyCompactSpace (Ultrafilter ℕ) :=
-  propLogic2ONNXVYZFURY _ _ factXWL4VDCORLLL (fun _ ↦ «conditional_rule.compact-implies-countably-compact» (X := (Ultrafilter ℕ)))
-theorem factVAETURBQYAYU : ¬(TopologyByExample.ScatteredSpace (Ultrafilter ℕ)) := TopologyByExample.StoneCechNaturals.not_scatteredSpace
-theorem factIFNFRNNUX6ZM : ¬(DiscreteTopology (Ultrafilter ℕ)) :=
-  propLogicHSOW4744KAQM _ _ factVAETURBQYAYU (fun _ ↦ «conditional_rule.discrete-implies-scattered» (X := (Ultrafilter ℕ)))
 theorem factX2WFOQR5ELSD : T1Space (Ultrafilter ℕ) :=
   propLogicOVQ5B3QYRHE2 _ _ factTDGYNQBOV3Q7 (fun _ ↦ «conditional_rule.t2-implies-t1» (X := (Ultrafilter ℕ)))
 theorem factHIL5WOU5KOZK : ¬(FirstCountableTopology (Ultrafilter ℕ)) :=
   propLogicDDLLHAHM7F4X _ _ _ _ factXWL4VDCORLLL factX2WFOQR5ELSD fact2YXUBE4R6AJA (fun _ _ _ ↦ «conditional_rule.compact-first-countable-t1-implies-cardinality-at-most-c» (X := (Ultrafilter ℕ)))
-theorem fact5TZXO4HW4DPB : TopologyByExample.SequentiallyDiscreteSpace (Ultrafilter ℕ) :=
-  propLogicB6XQEAJICZUX _ _ _ fact5VIN3CRV23SN factTDGYNQBOV3Q7 (fun _ _ ↦ «conditional_rule.extremally-disconnected-t2-implies-sequentially-discrete» (X := (Ultrafilter ℕ)))
+theorem factWFVOYKMJBGJ4 : ¬(SequentialSpace (Ultrafilter ℕ)) :=
+  propLogicBTI3WTX5LYSO _ _ factWGMODQAWHN36 (fun _ ↦ «conditional_rule.sequential-implies-countable-tightness» (X := (Ultrafilter ℕ)))
 theorem fact3M5UMUXYE27A : ¬(FrechetUrysohnSpace (Ultrafilter ℕ)) :=
-  propLogic7P4VMALEVM6E _ _ _ fact5TZXO4HW4DPB factIFNFRNNUX6ZM (fun _ _ ↦ «conditional_rule.sequentially-discrete-frechet-urysohn-implies-discrete» (X := (Ultrafilter ℕ)))
+  propLogicHSOW4744KAQM _ _ factWFVOYKMJBGJ4 (fun _ ↦ «conditional_rule.frechet-urysohn-implies-sequential» (X := (Ultrafilter ℕ)))
 theorem fact2BH6GXJHCAF3 : TopologyByExample.KCSquare (Ultrafilter ℕ) :=
   propLogicOVQ5B3QYRHE2 _ _ factTDGYNQBOV3Q7 (fun _ ↦ «conditional_rule.t2-implies-kc-square» (X := (Ultrafilter ℕ)))
 theorem factMVVSNA5V63LV : WeaklyLocallyCompactSpace (Ultrafilter ℕ) :=
@@ -1377,9 +1370,8 @@ theorem factMSKRPQGXN6LC : RegularSpace (Ultrafilter ℕ) :=
   propLogicNA4FZDH3CX7X _ _ _ factTDGYNQBOV3Q7 factMVVSNA5V63LV (fun _ _ ↦ «conditional_rule.t2-weakly-locally-compact-implies-regular» (X := (Ultrafilter ℕ)))
 theorem factK2OB2TUCKQN7 : LocallyCompactSpace (Ultrafilter ℕ) :=
   propLogicNA4FZDH3CX7X _ _ _ factMSKRPQGXN6LC factMVVSNA5V63LV (fun _ _ ↦ «conditional_rule.regular-weakly-locally-compact-implies-locally-compact» (X := (Ultrafilter ℕ)))
-theorem factDTEWA4Z4YROV : ¬(SeqCompactSpace (Ultrafilter ℕ)) := TopologyByExample.StoneCechNaturals.not_seqCompactSpace
-theorem factWFVOYKMJBGJ4 : ¬(SequentialSpace (Ultrafilter ℕ)) :=
-  propLogicYBXLQPAK6EFF _ _ _ factEAO6A2T7Y3OF factDTEWA4Z4YROV (fun _ _ ↦ «conditional_rule.sequential-countably-compact-implies-sequentially-compact» (X := (Ultrafilter ℕ)))
+theorem fact5TZXO4HW4DPB : TopologyByExample.SequentiallyDiscreteSpace (Ultrafilter ℕ) :=
+  propLogicB6XQEAJICZUX _ _ _ fact5VIN3CRV23SN factTDGYNQBOV3Q7 (fun _ _ ↦ «conditional_rule.extremally-disconnected-t2-implies-sequentially-discrete» (X := (Ultrafilter ℕ)))
 theorem factPZ7GMFCQFJTM : TopologyByExample.UniqueSequentialLimitsSpace (Ultrafilter ℕ) :=
   propLogic2ONNXVYZFURY _ _ fact57GCC743HJQ2 (fun _ ↦ «conditional_rule.kc-implies-unique-sequential-limits» (X := (Ultrafilter ℕ)))
 theorem factRHHB35TI3ICM : TopologyByExample.CoherentSpace ((TopologyByExample.LongRay) ⊕ (CofiniteTopology ℕ)) :=

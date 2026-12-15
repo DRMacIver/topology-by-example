@@ -10,6 +10,7 @@ public import TopologyByExample.Axioms.SetTheoryFoundation
 public import TopologyByExample.Axioms.TowerNumber
 public import TopologyByExample.Cardinals.Basic
 public import TopologyByExample.Cardinals.Qualitative
+public import TopologyByExample.Cardinals.StandardQualitative
 public import TopologyByExample.ForbiddenTriples.Cardinals
 public import TopologyByExample.ForbiddenTriples.Games
 public import TopologyByExample.ForbiddenTriples.GamesCompact
@@ -3851,6 +3852,10 @@ example (X : Type u) [TopologicalSpace X] (h1 : TopologyByExample.CoverGames.Win
 example (X : Type u) [TopologicalSpace X] (h1 : TopologyByExample.CoverGames.Wins .point .one .sequence X) (h2 : TopologyByExample.LocalModels.Manifold false X) :
     TopologyByExample.EmbeddableInRealLine X :=
     Classical.byContradiction (fun hn ↦ @TopologyByExample.ForbiddenTriples.T347 _ _ hn h1 h2)
+-- scattered-countable-spread-hereditarily-separable: Countable spread gives hereditary separability in scattered spaces
+example (X : Type u) [TopologicalSpace X] [TopologyByExample.ScatteredSpace X] [TopologyByExample.CountableSpread X] :
+    TopologyByExample.HereditarilySeparableSpace X :=
+    TopologyByExample.Cardinals.Standard.hereditarilySeparable_of_scattered
 -- scattered-implies-t-d: Scattered spaces are $T_D$
 example (X : Type u) [TopologicalSpace X] [TopologyByExample.ScatteredSpace X] :
     TopologyByExample.TDSpace X :=
