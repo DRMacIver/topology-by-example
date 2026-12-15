@@ -10,6 +10,6 @@ awards:
   date: '2026-12-15'
   points: 180
   lean_declaration: TopologyByExample.OpenProblems.Solutions.AgyProfilesEquiv3.op0148_iff_op0048
-  summary: >-
+  notes: >-
     Proves ArhangelskiiP26ChImpliesCompactCountablyTightNotSequential is definitionally equivalent
     to PearlClassic6ChImpliesCompactCtNonSequential.

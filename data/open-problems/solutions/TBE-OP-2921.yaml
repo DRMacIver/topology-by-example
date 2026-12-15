@@ -10,5 +10,5 @@ awards:
   date: '2026-12-15'
   points: 60
   lean_declaration: TopologyByExample.OpenProblems.Solutions.AgyProfilesEquiv3.op2921_iff_op0337
-  summary: >-
+  notes: >-
     Proves Lewis112RogersWeakChainabilityIsWhitneyProperty is equivalent to KatoWeakChainabilityIsWhitneyProperty up to quantifier ordering.

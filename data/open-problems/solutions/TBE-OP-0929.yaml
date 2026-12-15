@@ -10,5 +10,5 @@ awards:
   date: '2026-12-15'
   points: 180
   lean_declaration: TopologyByExample.OpenProblems.Solutions.AgyProfilesEquiv3.op0929_iff_op0720
-  summary: >-
+  notes: >-
     Proves RogersTypeTwoCurveInverseLimitMengerCoverings is definitionally equivalent to Lewis88RogersTypeTwoCurveInverseLimitMengerCoveringMaps.

@@ -10,5 +10,5 @@ awards:
   date: '2026-12-15'
   points: 60
   lean_declaration: TopologyByExample.OpenProblems.Solutions.AgyProfilesEquiv3.op1999_iff_op0315
-  summary: >-
+  notes: >-
     Proves TkachenkoContinuousHomImageRFactorizableIsRFactorizable is definitionally equivalent to HomomorphicImageRFactorizableGroupRFactorizable.

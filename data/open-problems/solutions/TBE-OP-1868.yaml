@@ -10,5 +10,5 @@ awards:
   date: '2026-12-15'
   points: 60
   lean_declaration: TopologyByExample.OpenProblems.Solutions.AgyProfilesEquiv3.op1868_iff_op1449
-  summary: >-
+  notes: >-
     Proves CountableTightnessEmbedsInCountablyTightTvs is definitionally equivalent to CountablyTightEmbedsInCountablyTightTvs.

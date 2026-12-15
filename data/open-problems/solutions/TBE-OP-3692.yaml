@@ -10,5 +10,5 @@ awards:
   date: '2026-12-15'
   points: 60
   lean_declaration: TopologyByExample.OpenProblems.Solutions.AgyProfilesEquiv3.op3692_iff_op2691
-  summary: >-
+  notes: >-
     Proves WatsonParaLindelofScreenableNormalParacompact is equivalent to NyikosSurveyWatson111ParaLindelofScreenableNormalParacompact up to hypothesis ordering.

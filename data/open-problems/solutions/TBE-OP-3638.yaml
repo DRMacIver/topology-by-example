@@ -10,5 +10,5 @@ awards:
   date: '2026-12-15'
   points: 60
   lean_declaration: TopologyByExample.OpenProblems.Solutions.AgyProfilesEquiv3.op3638_iff_op2495
-  summary: >-
+  notes: >-
     Proves Lewis100BellamyArcwiseConnectedHomogeneousSmallCircles is equivalent to LumArcwiseConnectedHomogeneousSmallSimpleClosedCurves up to hypothesis ordering.

@@ -10,5 +10,5 @@ awards:
   date: '2026-12-15'
   points: 180
   lean_declaration: TopologyByExample.OpenProblems.Solutions.AgyProfilesEquiv3.op0712_iff_not_op0707
-  summary: >-
+  notes: >-
     Proves PasynkovHomogeneousCompactIndEqLargeInd is equivalent to the negation of PolHomogeneousCompactIndEqLargeInd, using Ind(X) <= n -> ind(X) <= n for T1 spaces.

@@ -10,5 +10,5 @@ awards:
   date: '2026-12-15'
   points: 60
   lean_declaration: TopologyByExample.OpenProblems.Solutions.AgyProfilesEquiv3.op2488_iff_op2080
-  summary: >-
+  notes: >-
     Proves CharatonikPrajsArForHereditarilyUnicoherentIsTreeLike is definitionally equivalent to PrajsArForHereditarilyUnicoherentIsTreeLike.

@@ -10,5 +10,5 @@ awards:
   date: '2026-12-15'
   points: 60
   lean_declaration: TopologyByExample.OpenProblems.Solutions.AgyProfilesEquiv3.op2928_iff_op0916
-  summary: >-
+  notes: >-
     Proves Lewis13OpenImageOfCircleLikeIsChainableOrCircleLike is equivalent to FugateOpenImageCircleLikeIsCircleOrArcLike via commutativity of disjunction.

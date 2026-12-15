@@ -10,5 +10,5 @@ awards:
   date: '2026-12-15'
   points: 60
   lean_declaration: TopologyByExample.OpenProblems.Solutions.AgyProfilesEquiv3.op1017_iff_op0400
-  summary: >-
+  notes: >-
     Proves PearlH36ZeroDimCompactProductFactorHomogeneous is equivalent to KunenEveryZdCompactumFactorOfHomogeneous via product commutativity and PUnit for the empty space.

@@ -10,7 +10,7 @@ awards:
   date: '2026-12-15'
   points: 180
   lean_declaration: TopologyByExample.OpenProblems.Solutions.AgyProfilesEquiv3.op0294_iff_not_op0195
-  summary: >-
+  notes: >-
     Proves ArhangelskiiBetaNatImageOfHomogeneous is equivalent to the negation of
     PearlC03CompactMappingOntoBetaNatNonHomogeneous via the canonical homeomorphism between
     StoneCech ℕ and Ultrafilter ℕ.
