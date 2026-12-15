@@ -1,0 +1,20 @@
+problem_id: TBE-OP-8963
+resolution: proved
+date: '2026-12-14'
+contributor: Deklan Webster
+github: deklanw
+agent: Claude Code
+model: Claude Opus 5.5 / GPT-6.3 Astra
+lean_declaration: TopologyByExample.OpenProblems.Solutions.TbeOp8963.curated100Frontier8963
+notes: >-
+  Join two points x and y by open arcs indexed by a set ι, and fix a filter F on ι. A set is open
+  when its traces on the arcs are open and, if it contains x, it contains an initial segment of
+  every arc and the first half of every arc indexed by some member of F, and symmetrically for y.
+  The space is locally arc connected. Take F the co-countable filter on ℝ. Every compact set meets
+  only finitely many arcs and so lies in a closed Hausdorff subspace, and likewise in the square, so
+  the space has KC square; and x and y cannot be separated, since their neighbourhoods share the
+  midpoint of an arc, so the space is not Hausdorff. The proof uses no hypothesis beyond ZFC. Not
+  claimed as new. GPT-6.3 Astra wrote an unreviewed natural-language resolution; Claude Opus 5.5
+  formalized it, following Astra's idea of two points joined by many arcs, simplified to a theta
+  space. Separate Claude Opus 5.5 sessions reviewed the Lean.
+points: 10

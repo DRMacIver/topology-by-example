@@ -1,0 +1,18 @@
+problem_id: TBE-OP-11078
+resolution: disproved
+date: '2026-12-14'
+contributor: Deklan Webster
+github: deklanw
+agent: Claude Code
+model: Claude Opus 5.5 / GPT-6.3 Astra
+lean_declaration: TopologyByExample.OpenProblems.Solutions.TbeOp11078.not_curated100Frontier11078
+notes: >-
+  A sequentially compact extremally disconnected space is locally connected: it has no strictly
+  decreasing sequence of clopen sets, so every point lies in a smallest clopen set M, in which any
+  two nonempty open sets meet; hence U ∩ M is a connected open neighbourhood of x inside any open U
+  ∋ x. The proof uses no hypothesis beyond ZFC. Not claimed as new. GPT-6.3 Astra wrote an
+  unreviewed natural-language resolution; Claude Opus 5.5 formalized it, repairing Astra's route:
+  the minimal clopen set comes from the absence of strictly decreasing sequences of clopen sets
+  rather than from a finite algebra of clopen sets. Separate Claude Opus 5.5 sessions reviewed the
+  Lean.
+points: 10

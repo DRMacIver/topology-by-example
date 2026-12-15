@@ -1,0 +1,16 @@
+problem_id: TBE-OP-10863
+resolution: proved
+date: '2026-12-14'
+contributor: Deklan Webster
+github: deklanw
+agent: Claude Code
+model: Claude Opus 5.5 / GPT-6.3 Astra
+lean_declaration: TopologyByExample.OpenProblems.Solutions.TbeOp10863.curated100Frontier10863
+notes: >-
+  The eventually-zero real sequences, as a subspace of the product ℝ^ℕ, are metrizable, and convex,
+  hence contractible and simply connected. The space is the union of the closed sets of sequences
+  vanishing from index n on, each with empty interior, so it is meagre. The proof uses no hypothesis
+  beyond ZFC. Not claimed as new. GPT-6.3 Astra wrote an unreviewed natural-language resolution;
+  Claude Opus 5.5 formalized it, following Astra's witness with the product topology in place of the
+  ℓ² norm. Separate Claude Opus 5.5 sessions reviewed the Lean.
+points: 10
