@@ -1,0 +1,20 @@
+problem_id: TBE-OP-6000
+resolution: disproved
+date: '2026-12-15'
+contributor: Lucas Wiman
+github: lucaswiman
+agent: Claude Code
+model: Claude Opus 5.5
+lean_declaration: TopologyByExample.OpenProblems.Solutions.NestedAnglesCompactOpen.op6000
+pr_url: https://github.com/DRMacIver/topology-by-example/pull/842
+notes: 'No: composition fails at the identity. Near the apex a = (0, 1) the m-th segment is the set
+  of points (x, 1 - x/(m+2)); left of x = 1/2 the segments are separated from one another and the
+  half-lines and the axis lie at least 1/4 below them, so reparametrising one segment in the coordinate
+  t = 1/x, supported in a compact interval of (2, infinity), is a homeomorphism. With L the apex together
+  with the points of abscissa 1/(k+5) on the k-th segment and U the ball of radius 1/4 about the apex,
+  given a compact K the points (x, y) of K with x in [rho/4, 1/2] have (1 - y)/x bounded below, because
+  the ray y = 1, x > 0 misses the space; on a segment of smaller slope one push moves the point of L
+  to abscissa rho/2 inside the given neighbourhood and a second push, on a part of the segment missing
+  K, moves it to abscissa 2/7, out of U. The proof uses no hypothesis beyond ZFC. Not checked by a
+  human. Not claimed as new.'
+points: 10
