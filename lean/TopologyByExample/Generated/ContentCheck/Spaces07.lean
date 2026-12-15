@@ -212,6 +212,7 @@ public import TopologyByExample.Theorems.DowkerAlephTwo.Ordinals
 public import TopologyByExample.Theorems.DowkerAlephTwo.Topology
 public import TopologyByExample.Theorems.Effros
 public import TopologyByExample.Theorems.EuclideanCharts
+public import TopologyByExample.Theorems.EuclideanEmbedding
 public import TopologyByExample.Theorems.EventualBounds
 public import TopologyByExample.Theorems.ExcludedPointTopologies
 public import TopologyByExample.Theorems.ExtremallyDisconnectedOrder
@@ -292,6 +293,7 @@ public import TopologyByExample.Theorems.PositiveExtentExamples
 public import TopologyByExample.Theorems.PowerGroups
 public import TopologyByExample.Theorems.ProdLex
 public import TopologyByExample.Theorems.PrueferPart01
+public import TopologyByExample.Theorems.PuncturedPlane
 public import TopologyByExample.Theorems.RadialMore
 public import TopologyByExample.Theorems.RayExtensions
 public import TopologyByExample.Theorems.RealLineIllustrations
@@ -1093,6 +1095,50 @@ example : Nonempty TopologyByExample.HyperbolicRegion :=
     inferInstance
 -- Condition nontrivial of hyperbolic-region
 example : Nontrivial TopologyByExample.HyperbolicRegion :=
+    inferInstance
+-- integer-punctured-plane
+noncomputable example : TopologicalSpace TopologyByExample.IntegerPuncturedPlane.Space := inferInstance
+-- integer-punctured-plane: abelian-fundamental-group = false
+example : ¬(TopologyByExample.AbelianFundamentalGroupSpace TopologyByExample.IntegerPuncturedPlane.Space) :=
+    TopologyByExample.IntegerPuncturedPlane.not_abelian
+-- integer-punctured-plane: countable-dimensional = true
+example : TopologyByExample.CountableDimensionalSpace TopologyByExample.IntegerPuncturedPlane.Space :=
+    TopologyByExample.IntegerPuncturedPlane.countableDimensional
+-- integer-punctured-plane: embeddable-in-euclidean-space = true
+example : TopologyByExample.EuclideanEmbeddable TopologyByExample.IntegerPuncturedPlane.Space :=
+    TopologyByExample.IntegerPuncturedPlane.embeds
+-- integer-punctured-plane: finitely-generated-fundamental-group = false
+example : ¬(TopologyByExample.FinitelyGeneratedFundamentalGroupSpace TopologyByExample.IntegerPuncturedPlane.Space) :=
+    TopologyByExample.IntegerPuncturedPlane.not_fg
+-- integer-punctured-plane: finitely-generated-homology = false
+example : ¬(TopologyByExample.FinitelyGeneratedHomologySpace TopologyByExample.IntegerPuncturedPlane.Space) :=
+    TopologyByExample.IntegerPuncturedPlane.not_fgHomology
+-- integer-punctured-plane: has-cut-point = false
+example : ¬(TopologyByExample.HasCutPoint TopologyByExample.IntegerPuncturedPlane.Space) :=
+    TopologyByExample.IntegerPuncturedPlane.no_cut
+-- integer-punctured-plane: path-connected = true
+example : TopologyByExample.PathPreconnectedSpace TopologyByExample.IntegerPuncturedPlane.Space :=
+    TopologyByExample.IntegerPuncturedPlane.pathConnected
+-- integer-punctured-plane: strongly-locally-homogeneous = true
+example : TopologyByExample.StronglyLocallyHomogeneousSpace TopologyByExample.IntegerPuncturedPlane.Space :=
+    TopologyByExample.IntegerPuncturedPlane.stronglyLocal
+-- integer-punctured-plane: topological-manifold = true
+example : TopologyByExample.LocalModels.Manifold false TopologyByExample.IntegerPuncturedPlane.Space :=
+    TopologyByExample.IntegerPuncturedPlane.manifold
+-- Result integer-punctured-plane/open: The integer-punctured plane is open
+noncomputable example := @TopologyByExample.IntegerPuncturedPlane.isOpen_region
+assert_standard_axioms TopologyByExample.IntegerPuncturedPlane.isOpen_region
+-- Result integer-punctured-plane/fundamental-group-quotients: Every countable group occurs as a quotient
+noncomputable example := @TopologyByExample.IntegerPuncturedPlane.quotient_group
+assert_standard_axioms TopologyByExample.IntegerPuncturedPlane.quotient_group
+-- Result integer-punctured-plane/free-quotient: A free quotient of infinite rank
+noncomputable example := @TopologyByExample.IntegerPuncturedPlane.free_quotient
+assert_standard_axioms TopologyByExample.IntegerPuncturedPlane.free_quotient
+-- Condition nonempty of integer-punctured-plane
+example : Nonempty TopologyByExample.IntegerPuncturedPlane.Space :=
+    inferInstance
+-- Condition nontrivial of integer-punctured-plane
+example : Nontrivial TopologyByExample.IntegerPuncturedPlane.Space :=
     inferInstance
 -- integer-shift-rigid-space
 noncomputable example : TopologicalSpace TopologyByExample.Spaces.IntegerShiftRigidSpace.Point := inferInstance

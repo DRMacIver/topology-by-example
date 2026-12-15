@@ -1839,6 +1839,9 @@ example (X : Type u) [h_uncountable : Uncountable X] :
 example (X : Type u) [h_uncountable : Uncountable X] :
     ZeroDimensionalSpace (TopologyByExample.Fortissimo X) := by
   exact TopologyByExample.Fortissimo.zeroDimensionalSpace
+-- fortissimo-two-to-c: cardinality-2-to-c = true
+example : Cardinal.mk (TopologyByExample.Fortissimo (Set ℝ)) = 2 ^ Cardinal.continuum :=
+    TopologyByExample.FortissimoTwoToC.cardinal
 -- fortissimo-two-to-c: cardinality-at-most-2-to-c = true
 example : Cardinal.mk (TopologyByExample.Fortissimo (Set ℝ)) ≤ 2 ^ Cardinal.continuum :=
     TopologyByExample.FortissimoTwoToC.atMost

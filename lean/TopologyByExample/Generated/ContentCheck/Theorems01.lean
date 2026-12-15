@@ -60,6 +60,7 @@ public import TopologyByExample.Spaces.RudinBoxHomeomorphisms
 public import TopologyByExample.Spaces.RudinPart01
 public import TopologyByExample.Spaces.RudinPart02
 public import TopologyByExample.Spaces.RudinPart03
+public import TopologyByExample.Spaces.Sierpinski
 public import TopologyByExample.Spaces.StarMetrization
 public import TopologyByExample.Spaces.TodorcevicStrongS
 public import TopologyByExample.Theorems.AbelianSummands
@@ -69,6 +70,8 @@ public import TopologyByExample.Theorems.AlmostDisjointnessPrinciples
 public import TopologyByExample.Theorems.AlphaPairs
 public import TopologyByExample.Theorems.AlphaProperties
 public import TopologyByExample.Theorems.AntiSequential
+public import TopologyByExample.Theorems.AnticompactCoherent
+public import TopologyByExample.Theorems.ArcConnectedExamples
 public import TopologyByExample.Theorems.ArcConnectedObstructions
 public import TopologyByExample.Theorems.ArcConnectedness
 public import TopologyByExample.Theorems.ArcExampleCoverage
@@ -76,6 +79,7 @@ public import TopologyByExample.Theorems.ArcIndiscreteProduct
 public import TopologyByExample.Theorems.ArcJoining
 public import TopologyByExample.Theorems.ArcLikeCharacterization
 public import TopologyByExample.Theorems.ArcLikePlaneCharts
+public import TopologyByExample.Theorems.ArcScattered
 public import TopologyByExample.Theorems.BanachCategory
 public import TopologyByExample.Theorems.BelowMeasurable
 public import TopologyByExample.Theorems.BernsteinMeagreReservoir
@@ -126,6 +130,7 @@ public import TopologyByExample.Theorems.ClosedExtensionSelectionGames
 public import TopologyByExample.Theorems.ClosedRetracts
 public import TopologyByExample.Theorems.ClosureCardinality
 public import TopologyByExample.Theorems.CofiniteConnected
+public import TopologyByExample.Theorems.CofinitePairs
 public import TopologyByExample.Theorems.CoherentBaire
 public import TopologyByExample.Theorems.CollapseParovicenko
 public import TopologyByExample.Theorems.Collectionwise
@@ -151,6 +156,7 @@ public import TopologyByExample.Theorems.CompactHausdorffParacompactOrderTheorem
 public import TopologyByExample.Theorems.CompactHausdorffProperties
 public import TopologyByExample.Theorems.CompactHausdorffRadialCorsonTheorems
 public import TopologyByExample.Theorems.CompactHausdorffTransfers
+public import TopologyByExample.Theorems.CompactInterior
 public import TopologyByExample.Theorems.CompactOpenHomeoProducts
 public import TopologyByExample.Theorems.CompactOpenTranslates
 public import TopologyByExample.Theorems.CompactOrbitCounts
@@ -175,6 +181,7 @@ public import TopologyByExample.Theorems.ContractibleOrder
 public import TopologyByExample.Theorems.CountableChainCondition
 public import TopologyByExample.Theorems.CountableClopenCovers
 public import TopologyByExample.Theorems.CountableCompactBasis
+public import TopologyByExample.Theorems.CountableDimension
 public import TopologyByExample.Theorems.CountableDimensionExtensions
 public import TopologyByExample.Theorems.CountableDimensionObstructions
 public import TopologyByExample.Theorems.CountableDispersionSet
@@ -189,7 +196,9 @@ public import TopologyByExample.Theorems.CountablyMetacompactDecreasing
 public import TopologyByExample.Theorems.CoverGames
 public import TopologyByExample.Theorems.CozeroComplements
 public import TopologyByExample.Theorems.CozeroTransfers
+public import TopologyByExample.Theorems.CuratedHundredResolutions
 public import TopologyByExample.Theorems.CuratedPruningPass1
+public import TopologyByExample.Theorems.CuratedPruningPass2
 public import TopologyByExample.Theorems.CuratedPruningPass3
 public import TopologyByExample.Theorems.CutMore
 public import TopologyByExample.Theorems.CutPointExamples
@@ -206,8 +215,10 @@ public import TopologyByExample.Theorems.DiamondEnumerations
 public import TopologyByExample.Theorems.DiamondLadders
 public import TopologyByExample.Theorems.DieudonneRealcompact
 public import TopologyByExample.Theorems.Disconnectedness
+public import TopologyByExample.Theorems.DiscreteKernels
 public import TopologyByExample.Theorems.DiscreteNaturalsPower
 public import TopologyByExample.Theorems.DiscreteOpenRefinements
+public import TopologyByExample.Theorems.DispersionExamples
 public import TopologyByExample.Theorems.DispersionHomotopy
 public import TopologyByExample.Theorems.DispersionLocallyConnectedObstructions
 public import TopologyByExample.Theorems.DispersionPoint
@@ -221,6 +232,7 @@ public import TopologyByExample.Theorems.DominatingScale
 public import TopologyByExample.Theorems.Door
 public import TopologyByExample.Theorems.DoubleUltrafilterWeakHausdorff
 public import TopologyByExample.Theorems.Dowker
+public import TopologyByExample.Theorems.DowkerTransfers
 public import TopologyByExample.Theorems.DuplicateCovering
 public import TopologyByExample.Theorems.EmbeddedArcs
 public import TopologyByExample.Theorems.EngelkingIntegration
@@ -230,20 +242,23 @@ public import TopologyByExample.Theorems.ExactCardinalityTransfers
 public import TopologyByExample.Theorems.ExtensionTransfers
 public import TopologyByExample.Theorems.ExtremallyDisconnectedDense
 public import TopologyByExample.Theorems.FactorTransfers
+public import TopologyByExample.Theorems.FewMapsConsequences
 public import TopologyByExample.Theorems.FewerThanContinuum
 public import TopologyByExample.Theorems.FiniteDimensionalSobriety
 public import TopologyByExample.Theorems.FinitePowerSelection
 public import TopologyByExample.Theorems.FixedPointProduct
 public import TopologyByExample.Theorems.FixedPointProperty
 public import TopologyByExample.Theorems.FrechetProductMetric
+public import TopologyByExample.Theorems.FullNormalCountableParacompact
 public import TopologyByExample.Theorems.FullNormalSeparable
 public import TopologyByExample.Theorems.FullNormality
 public import TopologyByExample.Theorems.FullNormalityTransfers
 public import TopologyByExample.Theorems.GDeltaProperties
 public import TopologyByExample.Theorems.GammaSelections
+public import TopologyByExample.Theorems.GeneralTopologyDefinitions
+public import TopologyByExample.Theorems.GenericPairs
 public import TopologyByExample.Theorems.GenericPoints
 public import TopologyByExample.Theorems.GoSpaceAndStronglyParacompact
-public import TopologyByExample.Theorems.GoSpaceMonotonicallyNormal
 public import TopologyByExample.Theorems.GridProperties
 public import TopologyByExample.Theorems.HSpaceProducts
 public import TopologyByExample.Theorems.HalfLineCharts
@@ -256,11 +271,14 @@ public import TopologyByExample.Theorems.HewittSequential
 public import TopologyByExample.Theorems.HomeomorphInvariance
 public import TopologyByExample.Theorems.HomeomorphismGroupBoost
 public import TopologyByExample.Theorems.HomeomorphismGroupCore
+public import TopologyByExample.Theorems.HomeomorphismGroupExamples
 public import TopologyByExample.Theorems.HomeomorphismGroupOperators
 public import TopologyByExample.Theorems.HomeomorphismGroupProperties
+public import TopologyByExample.Theorems.HomologyPairs
 public import TopologyByExample.Theorems.HurewiczSquare.Main
 public import TopologyByExample.Theorems.HyperconnectedSobriety
 public import TopologyByExample.Theorems.IndecomposableInverseLimits
+public import TopologyByExample.Theorems.Indiscrete
 public import TopologyByExample.Theorems.IndiscreteFactorArcs
 public import TopologyByExample.Theorems.InfiniteComponentBoundaryOrder
 public import TopologyByExample.Theorems.InseparableActions
@@ -281,6 +299,7 @@ public import TopologyByExample.Theorems.LocalProperties
 public import TopologyByExample.Theorems.LocallyCompactRemainderMetacompact
 public import TopologyByExample.Theorems.LocallyConnectedOrder
 public import TopologyByExample.Theorems.LocallyPseudometrizableBaire
+public import TopologyByExample.Theorems.LocallyRelativelyCompactStronglyParacompact
 public import TopologyByExample.Theorems.LowerSetTopology
 public import TopologyByExample.Theorems.MeasurableExamples
 public import TopologyByExample.Theorems.Metacompactness
@@ -289,9 +308,12 @@ public import TopologyByExample.Theorems.MonotoneMapsAndLimits
 public import TopologyByExample.Theorems.MoreCompressions
 public import TopologyByExample.Theorems.NaturalsPowerMetacompact
 public import TopologyByExample.Theorems.NetworkExtensions
+public import TopologyByExample.Theorems.NetworkPairs
 public import TopologyByExample.Theorems.Networks
 public import TopologyByExample.Theorems.NoetherianCountability
 public import TopologyByExample.Theorems.NoetherianDispersion
+public import TopologyByExample.Theorems.NoetherianGames
+public import TopologyByExample.Theorems.NoetherianGroups
 public import TopologyByExample.Theorems.NoetherianSemiregular
 public import TopologyByExample.Theorems.NoetherianValues
 public import TopologyByExample.Theorems.NoetherianWellFiltered
@@ -309,6 +331,7 @@ public import TopologyByExample.Theorems.OrderConnectedIntervals
 public import TopologyByExample.Theorems.OrderExtra
 public import TopologyByExample.Theorems.OrderHSpace
 public import TopologyByExample.Theorems.OrderIntervals
+public import TopologyByExample.Theorems.OrderMore
 public import TopologyByExample.Theorems.OrderPairs
 public import TopologyByExample.Theorems.OrderTopology
 public import TopologyByExample.Theorems.OrderedOrbitCounts
@@ -358,6 +381,7 @@ public import TopologyByExample.Theorems.PseudoProperties
 public import TopologyByExample.Theorems.PseudocompactCovers
 public import TopologyByExample.Theorems.PseudocompactProduct
 public import TopologyByExample.Theorems.PunctiformActions
+public import TopologyByExample.Theorems.PuncturedPlane
 public import TopologyByExample.Theorems.RadialMore
 public import TopologyByExample.Theorems.RealEmbeddings
 public import TopologyByExample.Theorems.Realcompact
@@ -372,6 +396,7 @@ public import TopologyByExample.Theorems.ScatteredMetricGDelta
 public import TopologyByExample.Theorems.ScatteredObstructions
 public import TopologyByExample.Theorems.ScatteredStudyObstructions
 public import TopologyByExample.Theorems.ScottCompleteLattice
+public import TopologyByExample.Theorems.ScottKOneSpace
 public import TopologyByExample.Theorems.ScottProductCore
 public import TopologyByExample.Theorems.SelectiveDiagonal
 public import TopologyByExample.Theorems.SelectivePoints
@@ -380,6 +405,7 @@ public import TopologyByExample.Theorems.SeparableCompression
 public import TopologyByExample.Theorems.SeparatedActions
 public import TopologyByExample.Theorems.Separation
 public import TopologyByExample.Theorems.SeparationMore
+public import TopologyByExample.Theorems.SeparationPairs
 public import TopologyByExample.Theorems.SeparationQuotient
 public import TopologyByExample.Theorems.SeparationVariants
 public import TopologyByExample.Theorems.SequentialInverseLimit
@@ -394,6 +420,7 @@ public import TopologyByExample.Theorems.SmallCardinalities
 public import TopologyByExample.Theorems.SmallClasses
 public import TopologyByExample.Theorems.SmallFiberEmbeddings
 public import TopologyByExample.Theorems.SpecialPoints
+public import TopologyByExample.Theorems.SpecializationContractions
 public import TopologyByExample.Theorems.StoneCechClosedCopies
 public import TopologyByExample.Theorems.StoneCechZeroSetPresentation
 public import TopologyByExample.Theorems.StronglyConnectedCovering
@@ -417,8 +444,10 @@ public import TopologyByExample.Theorems.TriageBatch6Theorems
 public import TopologyByExample.Theorems.TriageBatch9Theorems
 public import TopologyByExample.Theorems.TwinPoints
 public import TopologyByExample.Theorems.TwoOmegaSum
+public import TopologyByExample.Theorems.TwoPointClassification
 public import TopologyByExample.Theorems.UltraconnectedBiconnected
 public import TopologyByExample.Theorems.UltraconnectedDispersion
+public import TopologyByExample.Theorems.UltrametricPairs
 public import TopologyByExample.Theorems.UltranormalAndRealcompact
 public import TopologyByExample.Theorems.UniformCone
 public import TopologyByExample.Theorems.UniformConeCompact
@@ -658,6 +687,10 @@ example (X : Type u) [TopologicalSpace X] [TopologyByExample.ArtinianSpace X] :
 example (X : Type u) [TopologicalSpace X] [TopologyByExample.ArtinianSpace X] :
     ∀ s : Set X, s.Infinite → ∃ x, AccPt x (𝓟 s) :=
     TopologyByExample.ArtinianSpace.limitPointCompact
+-- artinian-implies-quasi-sober: Artinian spaces are quasi-sober
+example (X : Type u) [TopologicalSpace X] [TopologyByExample.ArtinianSpace X] :
+    QuasiSober X :=
+    TopologyByExample.ArtinianSpace.quasiSober
 -- artinian-t1-implies-finite: Every Artinian T₁ space is finite
 example (X : Type u) [TopologicalSpace X] [TopologyByExample.ArtinianSpace X] [T1Space X] :
     Finite X :=
@@ -965,9 +998,19 @@ assert_standard_axioms Topology.IsClosedEmbedding.countablyMetacompactSpace
 -- closed-subspace-countably-paracompact: Closed subspaces of countably paracompact spaces are countably paracompact
 noncomputable example := @Topology.IsClosedEmbedding.countablyParacompactSpace
 assert_standard_axioms Topology.IsClosedEmbedding.countablyParacompactSpace
+-- closed-subspace-pseudoradial: Closed subspaces of pseudoradial spaces are pseudoradial
+noncomputable example := @TopologyByExample.RadialMore.Pseudo.of_closedEmbedding
+assert_standard_axioms TopologyByExample.RadialMore.Pseudo.of_closedEmbedding
 -- closure-cardinality-character: Closure cardinality from local character
 noncomputable example := @TopologyByExample.CardinalFunctions.cardinal_closure_le_power
 assert_standard_axioms TopologyByExample.CardinalFunctions.cardinal_closure_le_power
+-- cofinite-implies-strongly-2-homogeneous: Cofinite spaces are strongly 2-homogeneous
+example (X : Type u) [TopologicalSpace X] [TopologyByExample.HasCofiniteTopology X] :
+    TopologyByExample.StronglyTwoHomogeneousSpace X :=
+    TopologyByExample.HasCofiniteTopology.stronglyTwo
+-- cofinite-path-extension: Maps into a cofinite space with a nonconstant path extend from closed subsets of metric spaces
+noncomputable example := @TopologyByExample.HasCofiniteTopology.extend
+assert_standard_axioms TopologyByExample.HasCofiniteTopology.extend
 -- cofinite-point-coherent: Coherence of a cofinite-point extension implies coherence of the space
 example (X : Type u) [TopologicalSpace X] :
     ((TopologyByExample.CoherentSpace (TopologyByExample.CofinitePoint X)) → (TopologyByExample.CoherentSpace X)) :=
@@ -1012,6 +1055,9 @@ example (X : Type u) [TopologicalSpace X] :
 example (X : Type u) [TopologicalSpace X] :
     (T0Space (TopologyByExample.CofinitePoint X)) ↔ (T0Space X) :=
     TopologyByExample.CofinitePoint.t0Space_iff
+-- cofinite-positive-homotopy-groups: Positive homotopy groups of cofinite spaces vanish
+noncomputable example := @TopologyByExample.HasCofiniteTopology.subsingleton_homotopyGroup
+assert_standard_axioms TopologyByExample.HasCofiniteTopology.subsingleton_homotopyGroup
 -- cofinite-refinement-bihomogeneous: Cofinite refinement preserves bihomogeneity
 example (X : Type u) [TopologicalSpace X] [TopologyByExample.BihomogeneousSpace X] :
     TopologyByExample.BihomogeneousSpace (TopologyByExample.CofiniteRefinement X) :=
@@ -1291,6 +1337,10 @@ example (X : Type u) [TopologicalSpace X] [TopologyByExample.CountableEndomorphi
 example (X : Type u) [TopologicalSpace X] [TopologyByExample.CountableEndomorphisms X] :
     Countable X :=
     TopologyByExample.countable_of_countableEndomorphisms
+-- countable-endomorphisms-implies-pseudocompact: A space with countably many continuous self-maps is pseudocompact
+example (X : Type u) [TopologicalSpace X] [TopologyByExample.CountableEndomorphisms X] :
+    TopologyByExample.PseudocompactSpace X :=
+    TopologyByExample.CountableEndomorphisms.pseudocompact
 -- countable-homeo-finitely-many-orbits-implies-countable: Spaces with countable homeomorphism group and finitely many orbits are countable
 example (X : Type u) [TopologicalSpace X] [TopologyByExample.CountableHomeomorphismGroup X] [TopologyByExample.FinitelyManyOrbitsSpace X] :
     Countable X :=
@@ -1604,6 +1654,14 @@ assert_standard_axioms TopologyByExample.hasDispersionPoint_iff_finite_card_le_t
 -- dominating-scales: Dominating scales
 noncomputable example := @TopologyByExample.CardinalCharacteristics.exists_dominating_scale
 assert_standard_axioms TopologyByExample.CardinalCharacteristics.exists_dominating_scale
+-- door-implies-torsion-free-homology: Door spaces have torsion-free homology
+example (X : Type u) [TopologicalSpace X] [TopologyByExample.DoorSpace X] :
+    TopologyByExample.TorsionFreeHomologySpace X :=
+    TopologyByExample.DoorSpace.torsionFreeHomology
+-- door-implies-van-douwen-d-space: Door spaces are D-spaces
+example (X : Type u) [TopologicalSpace X] [TopologyByExample.DoorSpace X] :
+    TopologyByExample.VanDouwenDSpace (X) :=
+    TopologyByExample.VanDouwenDSpace.of_door
 -- door-t2-not-discrete-implies-almost-discrete: Every nondiscrete Hausdorff door space is almost discrete
 example (X : Type u) [TopologicalSpace X] [TopologyByExample.DoorSpace X] [T2Space X] (h3 : ¬(DiscreteTopology X)) :
     TopologyByExample.AlmostDiscreteSpace X :=
@@ -1756,6 +1814,9 @@ example (X : Type u) [TopologicalSpace X] [FrechetUrysohnSpace X] :
 -- frechet-weighted-product-metric: The Fréchet weighted metric induces the countable product topology
 noncomputable example := @TopologyByExample.FrechetProductMetric.metric_spec
 assert_standard_axioms TopologyByExample.FrechetProductMetric.metric_spec
+-- free-quotient-infinite-first-homology: A countably generated free quotient of infinite rank obstructs finitely generated homology
+noncomputable example := @TopologyByExample.not_fgHomology_of_freeQuotient
+assert_standard_axioms TopologyByExample.not_fgHomology_of_freeQuotient
 -- functionally-hausdorff-cardinality-less-than-c-implies-totally-separated: Functionally Hausdorff spaces of cardinality less than the continuum are totally separated
 example (X : Type u) [TopologicalSpace X] [TopologyByExample.FunctionallyHausdorffSpace X] (h2 : Cardinal.mk X < Cardinal.continuum) :
     TotallySeparatedSpace X :=
@@ -1780,6 +1841,10 @@ example (X : Type u) [TopologicalSpace X] [TopologyByExample.GeneralizedOrderedS
 example (X : Type u) [TopologicalSpace X] [TopologyByExample.GeneralizedOrderedSpace X] :
     TopologyByExample.TorsionFreeFundamentalGroupSpace X :=
     TopologyByExample.LocalHomotopy.torsionFree_of_go
+-- has-cofinite-topology-implies-finite-fundamental-group: Spaces with the cofinite topology have finite fundamental groups
+example (X : Type u) [TopologicalSpace X] [TopologyByExample.HasCofiniteTopology X] :
+    TopologyByExample.FiniteFundamentalGroupSpace X :=
+    TopologyByExample.HasCofiniteTopology.finiteFundamentalGroup
 -- has-cofinite-topology-implies-noetherian: Every space with the cofinite topology is Noetherian
 example (X : Type u) [TopologicalSpace X] [TopologyByExample.HasCofiniteTopology X] :
     TopologicalSpace.NoetherianSpace X :=
@@ -1788,6 +1853,10 @@ example (X : Type u) [TopologicalSpace X] [TopologyByExample.HasCofiniteTopology
 example (X : Type u) [TopologicalSpace X] [TopologyByExample.HasCofiniteTopology X] :
     TopologyByExample.CoverGames.Wins .point .one .history X :=
     TopologyByExample.HasCofiniteTopology.strategicallyRothberger
+-- has-cofinite-topology-implies-torsion-free-fundamental-group: Spaces with the cofinite topology have torsion-free fundamental groups
+example (X : Type u) [TopologicalSpace X] [TopologyByExample.HasCofiniteTopology X] :
+    TopologyByExample.TorsionFreeFundamentalGroupSpace X :=
+    TopologyByExample.HasCofiniteTopology.torsionFreeFundamentalGroup
 -- has-dispersion-point-implies-has-countable-dispersion-set: Spaces with a dispersion point have a countable dispersion set
 example (X : Type u) [TopologicalSpace X] [TopologyByExample.HasDispersionPoint X] :
     TopologyByExample.HasCountableDispersionSet X :=
@@ -2582,9 +2651,15 @@ assert_standard_axioms TopologyByExample.HomeoGroups.localize_clopen
 example (X : Type u) [TopologicalSpace X] [TopologyByExample.OpenOrbitsSpace X] [TopologyByExample.TorsionHomeomorphismGroup X] :
     R0Space X :=
     TopologyByExample.r0Space_of_openOrbits_torsion
+-- open-subspace-strongly-locally-homogeneous: Strong local homogeneity passes to open subspaces
+noncomputable example := @TopologyByExample.HomeoGroups.slh_open
+assert_standard_axioms TopologyByExample.HomeoGroups.slh_open
 -- orbit-obstruction-compact-open-homeo-group: An orbit escaping compact sets obstructs continuity of composition
 noncomputable example := @TopologyByExample.HomeoGroups.not_compactOpenHomeoGroup_of_escaping_orbit
 assert_standard_axioms TopologyByExample.HomeoGroups.not_compactOpenHomeoGroup_of_escaping_orbit
+-- order-one-on-well-ordered-family: Open refinements of order one on a well-ordered family
+noncomputable example := @TopologyByExample.NetworkPairs.separate_layer
+assert_standard_axioms TopologyByExample.NetworkPairs.separate_layer
 -- ordered-countable-bounded-not-weakly-lindelof: An order without a greatest element in which countable sets are bounded above
 noncomputable example := @TopologyByExample.WeaklyLindelofSpace.not_of_bounded
 assert_standard_axioms TopologyByExample.WeaklyLindelofSpace.not_of_bounded
@@ -2638,6 +2713,10 @@ assert_standard_axioms TopologyByExample.compactSpace_of_dense_compact
 example (X : Type u) [TopologicalSpace X] [ParacompactSpace X] [T2Space X] :
     TopologyByExample.DieudonneCompleteSpace X :=
     TopologyByExample.SatC.dieudonneComplete_of_paracompact_t2
+-- partition-topology-implies-strongly-locally-homogeneous: Partition spaces are strongly locally homogeneous
+example (X : Type u) [TopologicalSpace X] [TopologyByExample.PartitionTopologySpace X] :
+    TopologyByExample.StronglyLocallyHomogeneousSpace X :=
+    TopologyByExample.PartitionTopologySpace.stronglyLocal
 -- patch-topology-stably-compact: Patch topology of a stably compact space is compact Hausdorff
 noncomputable example := @TopologyByExample.patchTopology_compact_t2
 assert_standard_axioms TopologyByExample.patchTopology_compact_t2
@@ -3731,6 +3810,10 @@ example (X Y : Type u) [TopologicalSpace X] [TopologicalSpace Y] :
 example (X Y : Type u) [TopologicalSpace X] [TopologicalSpace Y] :
     ((TopologyByExample.PSpace (X ⊕ Y)) → (TopologyByExample.PSpace X)) ∧ ((TopologyByExample.PSpace (X ⊕ Y)) → (TopologyByExample.PSpace Y)) :=
     ⟨fun h ↦ TopologyByExample.sum_pSpace_reflects_left (X := X) (Y := Y) h, fun h ↦ TopologyByExample.sum_pSpace_reflects_right (X := X) (Y := Y) h⟩
+-- sum-pseudoradial: A sum is pseudoradial iff both summands are
+example (X Y : Type u) [TopologicalSpace X] [TopologicalSpace Y] :
+    (TopologyByExample.RadialMore.Pseudo (X ⊕ Y)) ↔ (TopologyByExample.RadialMore.Pseudo X) ∧ (TopologyByExample.RadialMore.Pseudo Y) :=
+    TopologyByExample.pseudoradial_sum_iff
 -- sum-radial: A disjoint sum is radial iff both summands are
 example (X Y : Type u) [TopologicalSpace X] [TopologicalSpace Y] :
     (TopologyByExample.RadialSpace (X ⊕ Y)) ↔ (TopologyByExample.RadialSpace X) ∧ (TopologyByExample.RadialSpace Y) :=
@@ -3759,6 +3842,10 @@ example (X Y : Type u) [TopologicalSpace X] [TopologicalSpace Y] :
 example (X Y : Type u) [TopologicalSpace X] [TopologicalSpace Y] :
     ((TopologyByExample.UltraconnectedSpace (X ⊕ Y)) → (TopologyByExample.UltraconnectedSpace X)) ∧ ((TopologyByExample.UltraconnectedSpace (X ⊕ Y)) → (TopologyByExample.UltraconnectedSpace Y)) :=
     ⟨fun _ ↦ TopologyByExample.ultraconnectedSpace_of_sum_left (Y := Y), fun _ ↦ TopologyByExample.ultraconnectedSpace_of_sum_right (X := X)⟩
+-- sum-van-douwen-d-space: A sum is a D-space iff both summands are
+example (X Y : Type u) [TopologicalSpace X] [TopologicalSpace Y] :
+    (TopologyByExample.VanDouwenDSpace ((X ⊕ Y))) ↔ (TopologyByExample.VanDouwenDSpace (X)) ∧ (TopologyByExample.VanDouwenDSpace (Y)) :=
+    TopologyByExample.vanDouwen_sum_iff
 -- symmetrizable-implies-t1: Symmetrizable spaces are $T_1$
 example (X : Type u) [TopologicalSpace X] [TopologyByExample.Develop.Symmetrizable X] :
     T1Space X :=
@@ -3872,6 +3959,11 @@ assert_standard_axioms TopologyByExample.exists_isTower_toType
 -- twin-points: Points with the same punctured neighbourhoods
 noncomputable example := @TopologyByExample.closure_mem_nhds_of_nhdsNE_eq
 assert_standard_axioms TopologyByExample.closure_mem_nhds_of_nhdsNE_eq
+-- two-point-characterisation: The three spaces on two points
+example (X : Type u) [TopologicalSpace X] [Nontrivial X] (h2 : ¬(3 ≤ Cardinal.mk X)) :
+    Nonempty (X ≃ₜ Bool) ∨ Nonempty (X ≃ₜ TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete) ∨ Nonempty (X ≃ₜ Prop) :=
+    TopologyByExample.SmallCardinalities.classify_pair (X := X) h2
+assert_standard_axioms TopologyByExample.SmallCardinalities.classify_pair
 -- tychonoff-implies-completely-regular: Every space that is Tychonoff is completely regular
 example (X : Type u) [TopologicalSpace X] (h1 : CompletelyRegularSpace X ∧ T2Space X) :
     CompletelyRegularSpace X :=
@@ -3904,6 +3996,10 @@ example (X : Type u) [TopologicalSpace X] [TopologyByExample.UltraconnectedSpace
 example (X : Type u) [TopologicalSpace X] [TopologyByExample.UltrametrizableSpace X] :
     TopologicalSpace.MetrizableSpace X :=
     TopologyByExample.metrizable_of_ultrametrizable
+-- ultrametrizable-implies-ultraparacompact: Ultrametrizable spaces are ultraparacompact
+example (X : Type u) [TopologicalSpace X] [TopologyByExample.UltrametrizableSpace X] :
+    TopologyByExample.UltraparacompactSpace X :=
+    TopologyByExample.UltrametrizableSpace.ultraparacompact
 -- ultranormal-implies-strongly-zero-dimensional: Ultranormal spaces are strongly zero-dimensional
 example (X : Type u) [TopologicalSpace X] [TopologyByExample.UltranormalSpace X] :
     TopologyByExample.StronglyZeroDimensionalSpace X :=
@@ -3998,6 +4094,10 @@ example (X : Type u) [TopologicalSpace X] [TopologyByExample.WeakHausdorffSpace 
 example (X : Type u) [TopologicalSpace X] (h1 : TopologyByExample.LocalHomotopy.WeakContractible (X)) :
     TopologyByExample.PathPreconnectedSpace X :=
     Classical.byContradiction (@TopologyByExample.ForbiddenTriples.a12_1 _ _ h1)
+-- weakly-contractible-implies-simply-connected: Weakly contractible spaces are simply connected
+example (X : Type u) [TopologicalSpace X] (h1 : TopologyByExample.LocalHomotopy.WeakContractible (X)) :
+    SimplyConnectedSpace X :=
+    TopologyByExample.LocalHomotopy.simplyConnected_of_weak h1
 -- weakly-lindelof-locally-finite-countable: Locally finite families of nonempty open sets in weakly Lindelöf spaces are countable
 noncomputable example := @TopologyByExample.WeaklyLindelofSpace.countable_nonempty
 assert_standard_axioms TopologyByExample.WeaklyLindelofSpace.countable_nonempty
@@ -4152,6 +4252,10 @@ example (X : Type u) [TopologicalSpace X] [ZeroDimensionalSpace X] :
 example (X : Type u) [TopologicalSpace X] [ZeroDimensionalSpace X] :
     CompletelyRegularSpace X :=
     inferInstance
+-- zero-dimensional-implies-trivial-first-homology: Zero-dimensional spaces have trivial first homology
+example (X : Type u) [TopologicalSpace X] [ZeroDimensionalSpace X] :
+    TopologyByExample.TrivialFirstHomologySpace X :=
+    TopologyByExample.LocalHomotopy.trivialFirst_of_zeroDimensional
 -- zero-dimensional-polish-countable-homeo-implies-finite: Zero-dimensional Polish spaces with a countable homeomorphism group are finite
 example (X : Type u) [TopologicalSpace X] [TopologicalSpace.IsCompletelyMetrizableSpace X] [SecondCountableTopology X] [ZeroDimensionalSpace X] [TopologyByExample.CountableHomeomorphismGroup X] :
     Finite X :=
@@ -10132,18 +10236,14 @@ example (X : Type u) [TopologicalSpace X] [Subsingleton X] :
       intro h1
       exact (inferInstance : Countable Empty)
     have v_countable : Countable Empty := (i_2 v_finite)
-    have i_3 : (Countable Empty) → TopologyByExample.CoverGames.Wins .omega .one .sequence Empty := by
+    have i_3 : (Countable Empty) → TopologyByExample.CountableNetwork Empty := by
       intro h1
-      exact (Classical.byContradiction (@TopologyByExample.ForbiddenTriples.k3_1 _ _ inferInstance) : TopologyByExample.CoverGames.Wins .omega .one .sequence Empty)
-    have v_omega_rothberger : TopologyByExample.CoverGames.Wins .omega .one .sequence Empty := (i_3 v_countable)
-    have i_4 : (TopologyByExample.CoverGames.Wins .omega .one .sequence Empty) → TopologyByExample.CoverGames.Wins .omega .fin .sequence Empty := by
+      exact (TopologyByExample.CountableNetwork.of_countable : TopologyByExample.CountableNetwork Empty)
+    have v_countable_network : TopologyByExample.CountableNetwork Empty := (i_3 v_countable)
+    have i_4 : (TopologyByExample.CountableNetwork Empty) → TopologyByExample.CoverGames.CountableSubcover .omega Empty := by
       intro h1
-      exact (TopologyByExample.CoverGames.Wins.finite h1 : TopologyByExample.CoverGames.Wins .omega .fin .sequence Empty)
-    have v_omega_menger : TopologyByExample.CoverGames.Wins .omega .fin .sequence Empty := (i_4 v_omega_rothberger)
-    have i_5 : (TopologyByExample.CoverGames.Wins .omega .fin .sequence Empty) → TopologyByExample.CoverGames.CountableSubcover .omega Empty := by
-      intro h1
-      exact (TopologyByExample.CoverGames.Wins.countable h1 : TopologyByExample.CoverGames.CountableSubcover .omega Empty)
-    have v_omega_lindelof : TopologyByExample.CoverGames.CountableSubcover .omega Empty := (i_5 v_omega_menger)
+      exact (TopologyByExample.NetworkPairs.omegaLindelof : TopologyByExample.CoverGames.CountableSubcover .omega Empty)
+    have v_omega_lindelof : TopologyByExample.CoverGames.CountableSubcover .omega Empty := (i_4 v_countable_network)
     exact v_omega_lindelof
   have s2 : TopologyByExample.CoverGames.CountableSubcover .omega Unit := by
     have v_embeddable_in_real_line : TopologyByExample.EmbeddableInRealLine Unit := TopologyByExample.PolishSpaces.embeddableInRealLine_of_subsingleton
@@ -10160,18 +10260,14 @@ example (X : Type u) [TopologicalSpace X] [Subsingleton X] :
       intro h1 h2
       exact (TopologyByExample.PolishSpaces.scattered_secondCountable_countable : Countable Unit)
     have v_countable : Countable Unit := (i_3 v_second_countable v_scattered)
-    have i_4 : (Countable Unit) → TopologyByExample.CoverGames.Wins .omega .one .sequence Unit := by
+    have i_4 : (Countable Unit) → TopologyByExample.CountableNetwork Unit := by
       intro h1
-      exact (Classical.byContradiction (@TopologyByExample.ForbiddenTriples.k3_1 _ _ inferInstance) : TopologyByExample.CoverGames.Wins .omega .one .sequence Unit)
-    have v_omega_rothberger : TopologyByExample.CoverGames.Wins .omega .one .sequence Unit := (i_4 v_countable)
-    have i_5 : (TopologyByExample.CoverGames.Wins .omega .one .sequence Unit) → TopologyByExample.CoverGames.Wins .omega .fin .sequence Unit := by
+      exact (TopologyByExample.CountableNetwork.of_countable : TopologyByExample.CountableNetwork Unit)
+    have v_countable_network : TopologyByExample.CountableNetwork Unit := (i_4 v_countable)
+    have i_5 : (TopologyByExample.CountableNetwork Unit) → TopologyByExample.CoverGames.CountableSubcover .omega Unit := by
       intro h1
-      exact (TopologyByExample.CoverGames.Wins.finite h1 : TopologyByExample.CoverGames.Wins .omega .fin .sequence Unit)
-    have v_omega_menger : TopologyByExample.CoverGames.Wins .omega .fin .sequence Unit := (i_5 v_omega_rothberger)
-    have i_6 : (TopologyByExample.CoverGames.Wins .omega .fin .sequence Unit) → TopologyByExample.CoverGames.CountableSubcover .omega Unit := by
-      intro h1
-      exact (TopologyByExample.CoverGames.Wins.countable h1 : TopologyByExample.CoverGames.CountableSubcover .omega Unit)
-    have v_omega_lindelof : TopologyByExample.CoverGames.CountableSubcover .omega Unit := (i_6 v_omega_menger)
+      exact (TopologyByExample.NetworkPairs.omegaLindelof : TopologyByExample.CoverGames.CountableSubcover .omega Unit)
+    have v_omega_lindelof : TopologyByExample.CoverGames.CountableSubcover .omega Unit := (i_5 v_countable_network)
     exact v_omega_lindelof
   rcases TopologyByExample.nonempty_homeomorph_empty_or_unit_of_subsingleton (X := X) with h | h
   · exact (TopologyByExample.CoverGames.countableSubcover_iff h.some).2 s1
@@ -11782,47 +11878,34 @@ example (X : Type u) [TopologicalSpace X] [Subsingleton X] :
 example (X : Type u) [TopologicalSpace X] [Subsingleton X] :
     TopologyByExample.SigmaLocallyFiniteNetwork X := by
   have s1 : TopologyByExample.SigmaLocallyFiniteNetwork Empty := by
-    have v_subsingleton : Subsingleton Empty := inferInstance
-    have i_1 : (Subsingleton Empty) → Finite Empty := by
+    have v_embeddable_in_real_line : TopologyByExample.EmbeddableInRealLine Empty := TopologyByExample.PolishSpaces.embeddableInRealLine_of_isEmpty
+    have i_1 : (TopologyByExample.EmbeddableInRealLine Empty) → TopologicalSpace.MetrizableSpace Empty := by
       intro h1
-      exact (inferInstance : Finite Empty)
-    have v_finite : Finite Empty := (i_1 v_subsingleton)
-    have i_2 : (Finite Empty) → Countable Empty := by
+      exact (TopologyByExample.embeddableInRealLine_metrizable : TopologicalSpace.MetrizableSpace Empty)
+    have v_metrizable : TopologicalSpace.MetrizableSpace Empty := (i_1 v_embeddable_in_real_line)
+    have i_2 : (TopologicalSpace.MetrizableSpace Empty) → TopologyByExample.Develop.Developable Empty := by
       intro h1
-      exact (inferInstance : Countable Empty)
-    have v_countable : Countable Empty := (i_2 v_finite)
-    have i_3 : (Countable Empty) → TopologyByExample.CountableNetwork Empty := by
+      exact (TopologyByExample.Develop.metric : TopologyByExample.Develop.Developable Empty)
+    have v_developable : TopologyByExample.Develop.Developable Empty := (i_2 v_metrizable)
+    have i_3 : (TopologyByExample.Develop.Developable Empty) → TopologyByExample.SigmaLocallyFiniteNetwork Empty := by
       intro h1
-      exact (TopologyByExample.CountableNetwork.of_countable : TopologyByExample.CountableNetwork Empty)
-    have v_countable_network : TopologyByExample.CountableNetwork Empty := (i_3 v_countable)
-    have i_4 : (TopologyByExample.CountableNetwork Empty) → TopologyByExample.SigmaLocallyFiniteNetwork Empty := by
-      intro h1
-      exact (TopologyByExample.SigmaLocallyFiniteNetwork.of_countable : TopologyByExample.SigmaLocallyFiniteNetwork Empty)
-    have v_sigma_locally_finite_network : TopologyByExample.SigmaLocallyFiniteNetwork Empty := (i_4 v_countable_network)
+      exact (TopologyByExample.NetworkPairs.network_developable : TopologyByExample.SigmaLocallyFiniteNetwork Empty)
+    have v_sigma_locally_finite_network : TopologyByExample.SigmaLocallyFiniteNetwork Empty := (i_3 v_developable)
     exact v_sigma_locally_finite_network
   have s2 : TopologyByExample.SigmaLocallyFiniteNetwork Unit := by
     have v_embeddable_in_real_line : TopologyByExample.EmbeddableInRealLine Unit := TopologyByExample.PolishSpaces.embeddableInRealLine_of_subsingleton
-    have i_1 : (TopologyByExample.EmbeddableInRealLine Unit) → SecondCountableTopology Unit := by
+    have i_1 : (TopologyByExample.EmbeddableInRealLine Unit) → TopologicalSpace.MetrizableSpace Unit := by
       intro h1
-      exact (TopologyByExample.embeddableInRealLine_secondCountable : SecondCountableTopology Unit)
-    have v_second_countable : SecondCountableTopology Unit := (i_1 v_embeddable_in_real_line)
-    have v_ordinal_space : TopologyByExample.OrdinalTopologySpace Unit := TopologyByExample.point_ordinalTopology
-    have i_2 : (TopologyByExample.OrdinalTopologySpace Unit) → TopologyByExample.ScatteredSpace Unit := by
+      exact (TopologyByExample.embeddableInRealLine_metrizable : TopologicalSpace.MetrizableSpace Unit)
+    have v_metrizable : TopologicalSpace.MetrizableSpace Unit := (i_1 v_embeddable_in_real_line)
+    have i_2 : (TopologicalSpace.MetrizableSpace Unit) → TopologyByExample.Develop.Developable Unit := by
       intro h1
-      exact (TopologyByExample.scattered_of_ordinal : TopologyByExample.ScatteredSpace Unit)
-    have v_scattered : TopologyByExample.ScatteredSpace Unit := (i_2 v_ordinal_space)
-    have i_3 : (SecondCountableTopology Unit) → (TopologyByExample.ScatteredSpace Unit) → Countable Unit := by
-      intro h1 h2
-      exact (TopologyByExample.PolishSpaces.scattered_secondCountable_countable : Countable Unit)
-    have v_countable : Countable Unit := (i_3 v_second_countable v_scattered)
-    have i_4 : (Countable Unit) → TopologyByExample.CountableNetwork Unit := by
+      exact (TopologyByExample.Develop.metric : TopologyByExample.Develop.Developable Unit)
+    have v_developable : TopologyByExample.Develop.Developable Unit := (i_2 v_metrizable)
+    have i_3 : (TopologyByExample.Develop.Developable Unit) → TopologyByExample.SigmaLocallyFiniteNetwork Unit := by
       intro h1
-      exact (TopologyByExample.CountableNetwork.of_countable : TopologyByExample.CountableNetwork Unit)
-    have v_countable_network : TopologyByExample.CountableNetwork Unit := (i_4 v_countable)
-    have i_5 : (TopologyByExample.CountableNetwork Unit) → TopologyByExample.SigmaLocallyFiniteNetwork Unit := by
-      intro h1
-      exact (TopologyByExample.SigmaLocallyFiniteNetwork.of_countable : TopologyByExample.SigmaLocallyFiniteNetwork Unit)
-    have v_sigma_locally_finite_network : TopologyByExample.SigmaLocallyFiniteNetwork Unit := (i_5 v_countable_network)
+      exact (TopologyByExample.NetworkPairs.network_developable : TopologyByExample.SigmaLocallyFiniteNetwork Unit)
+    have v_sigma_locally_finite_network : TopologyByExample.SigmaLocallyFiniteNetwork Unit := (i_3 v_developable)
     exact v_sigma_locally_finite_network
   rcases TopologyByExample.nonempty_homeomorph_empty_or_unit_of_subsingleton (X := X) with h | h
   · exact (TopologyByExample.SigmaLocallyFiniteNetwork.invariant h.some).2 s1
@@ -11890,27 +11973,18 @@ example (X : Type u) [TopologicalSpace X] [Subsingleton X] :
       intro h1 h2
       exact (TopologyByExample.PropertyCombinations.RegularHausdorff.intro : RegularSpace Empty ∧ T2Space Empty)
     have v_regular_hausdorff : RegularSpace Empty ∧ T2Space Empty := (i_4 v_regular v_t2)
-    have v_subsingleton : Subsingleton Empty := inferInstance
-    have i_5 : (Subsingleton Empty) → Finite Empty := by
+    have i_5 : (TopologicalSpace.MetrizableSpace Empty) → TopologyByExample.Develop.Developable Empty := by
       intro h1
-      exact (inferInstance : Finite Empty)
-    have v_finite : Finite Empty := (i_5 v_subsingleton)
-    have i_6 : (Finite Empty) → Countable Empty := by
+      exact (TopologyByExample.Develop.metric : TopologyByExample.Develop.Developable Empty)
+    have v_developable : TopologyByExample.Develop.Developable Empty := (i_5 v_metrizable)
+    have i_6 : (TopologyByExample.Develop.Developable Empty) → TopologyByExample.SigmaLocallyFiniteNetwork Empty := by
       intro h1
-      exact (inferInstance : Countable Empty)
-    have v_countable : Countable Empty := (i_6 v_finite)
-    have i_7 : (Countable Empty) → TopologyByExample.CountableNetwork Empty := by
-      intro h1
-      exact (TopologyByExample.CountableNetwork.of_countable : TopologyByExample.CountableNetwork Empty)
-    have v_countable_network : TopologyByExample.CountableNetwork Empty := (i_7 v_countable)
-    have i_8 : (TopologyByExample.CountableNetwork Empty) → TopologyByExample.SigmaLocallyFiniteNetwork Empty := by
-      intro h1
-      exact (TopologyByExample.SigmaLocallyFiniteNetwork.of_countable : TopologyByExample.SigmaLocallyFiniteNetwork Empty)
-    have v_sigma_locally_finite_network : TopologyByExample.SigmaLocallyFiniteNetwork Empty := (i_8 v_countable_network)
-    have i_9 : (RegularSpace Empty ∧ T2Space Empty) → (TopologyByExample.SigmaLocallyFiniteNetwork Empty) → (RegularSpace Empty ∧ T2Space Empty) ∧ TopologyByExample.SigmaLocallyFiniteNetwork Empty := by
+      exact (TopologyByExample.NetworkPairs.network_developable : TopologyByExample.SigmaLocallyFiniteNetwork Empty)
+    have v_sigma_locally_finite_network : TopologyByExample.SigmaLocallyFiniteNetwork Empty := (i_6 v_developable)
+    have i_7 : (RegularSpace Empty ∧ T2Space Empty) → (TopologyByExample.SigmaLocallyFiniteNetwork Empty) → (RegularSpace Empty ∧ T2Space Empty) ∧ TopologyByExample.SigmaLocallyFiniteNetwork Empty := by
       intro h1 h2
       exact (TopologyByExample.Networks.Sigma.intro h1 : (RegularSpace Empty ∧ T2Space Empty) ∧ TopologyByExample.SigmaLocallyFiniteNetwork Empty)
-    have v_sigma_space : (RegularSpace Empty ∧ T2Space Empty) ∧ TopologyByExample.SigmaLocallyFiniteNetwork Empty := (i_9 v_regular_hausdorff v_sigma_locally_finite_network)
+    have v_sigma_space : (RegularSpace Empty ∧ T2Space Empty) ∧ TopologyByExample.SigmaLocallyFiniteNetwork Empty := (i_7 v_regular_hausdorff v_sigma_locally_finite_network)
     exact v_sigma_space
   have s2 : (RegularSpace Unit ∧ T2Space Unit) ∧ TopologyByExample.SigmaLocallyFiniteNetwork Unit := by
     have v_admits_topological_group_structure : TopologyByExample.AdmitsTopologicalGroupStructure Unit := TopologyByExample.PolishSpaces.admitsTopologicalGroupStructure_of_unique
@@ -11932,31 +12006,22 @@ example (X : Type u) [TopologicalSpace X] [Subsingleton X] :
       exact (TopologyByExample.PropertyCombinations.RegularHausdorff.intro : RegularSpace Unit ∧ T2Space Unit)
     have v_regular_hausdorff : RegularSpace Unit ∧ T2Space Unit := (i_4 v_regular v_t2)
     have v_embeddable_in_real_line : TopologyByExample.EmbeddableInRealLine Unit := TopologyByExample.PolishSpaces.embeddableInRealLine_of_subsingleton
-    have i_5 : (TopologyByExample.EmbeddableInRealLine Unit) → SecondCountableTopology Unit := by
+    have i_5 : (TopologyByExample.EmbeddableInRealLine Unit) → TopologicalSpace.MetrizableSpace Unit := by
       intro h1
-      exact (TopologyByExample.embeddableInRealLine_secondCountable : SecondCountableTopology Unit)
-    have v_second_countable : SecondCountableTopology Unit := (i_5 v_embeddable_in_real_line)
-    have v_ordinal_space : TopologyByExample.OrdinalTopologySpace Unit := TopologyByExample.point_ordinalTopology
-    have i_6 : (TopologyByExample.OrdinalTopologySpace Unit) → TopologyByExample.ScatteredSpace Unit := by
+      exact (TopologyByExample.embeddableInRealLine_metrizable : TopologicalSpace.MetrizableSpace Unit)
+    have v_metrizable : TopologicalSpace.MetrizableSpace Unit := (i_5 v_embeddable_in_real_line)
+    have i_6 : (TopologicalSpace.MetrizableSpace Unit) → TopologyByExample.Develop.Developable Unit := by
       intro h1
-      exact (TopologyByExample.scattered_of_ordinal : TopologyByExample.ScatteredSpace Unit)
-    have v_scattered : TopologyByExample.ScatteredSpace Unit := (i_6 v_ordinal_space)
-    have i_7 : (SecondCountableTopology Unit) → (TopologyByExample.ScatteredSpace Unit) → Countable Unit := by
-      intro h1 h2
-      exact (TopologyByExample.PolishSpaces.scattered_secondCountable_countable : Countable Unit)
-    have v_countable : Countable Unit := (i_7 v_second_countable v_scattered)
-    have i_8 : (Countable Unit) → TopologyByExample.CountableNetwork Unit := by
+      exact (TopologyByExample.Develop.metric : TopologyByExample.Develop.Developable Unit)
+    have v_developable : TopologyByExample.Develop.Developable Unit := (i_6 v_metrizable)
+    have i_7 : (TopologyByExample.Develop.Developable Unit) → TopologyByExample.SigmaLocallyFiniteNetwork Unit := by
       intro h1
-      exact (TopologyByExample.CountableNetwork.of_countable : TopologyByExample.CountableNetwork Unit)
-    have v_countable_network : TopologyByExample.CountableNetwork Unit := (i_8 v_countable)
-    have i_9 : (TopologyByExample.CountableNetwork Unit) → TopologyByExample.SigmaLocallyFiniteNetwork Unit := by
-      intro h1
-      exact (TopologyByExample.SigmaLocallyFiniteNetwork.of_countable : TopologyByExample.SigmaLocallyFiniteNetwork Unit)
-    have v_sigma_locally_finite_network : TopologyByExample.SigmaLocallyFiniteNetwork Unit := (i_9 v_countable_network)
-    have i_10 : (RegularSpace Unit ∧ T2Space Unit) → (TopologyByExample.SigmaLocallyFiniteNetwork Unit) → (RegularSpace Unit ∧ T2Space Unit) ∧ TopologyByExample.SigmaLocallyFiniteNetwork Unit := by
+      exact (TopologyByExample.NetworkPairs.network_developable : TopologyByExample.SigmaLocallyFiniteNetwork Unit)
+    have v_sigma_locally_finite_network : TopologyByExample.SigmaLocallyFiniteNetwork Unit := (i_7 v_developable)
+    have i_8 : (RegularSpace Unit ∧ T2Space Unit) → (TopologyByExample.SigmaLocallyFiniteNetwork Unit) → (RegularSpace Unit ∧ T2Space Unit) ∧ TopologyByExample.SigmaLocallyFiniteNetwork Unit := by
       intro h1 h2
       exact (TopologyByExample.Networks.Sigma.intro h1 : (RegularSpace Unit ∧ T2Space Unit) ∧ TopologyByExample.SigmaLocallyFiniteNetwork Unit)
-    have v_sigma_space : (RegularSpace Unit ∧ T2Space Unit) ∧ TopologyByExample.SigmaLocallyFiniteNetwork Unit := (i_10 v_regular_hausdorff v_sigma_locally_finite_network)
+    have v_sigma_space : (RegularSpace Unit ∧ T2Space Unit) ∧ TopologyByExample.SigmaLocallyFiniteNetwork Unit := (i_8 v_regular_hausdorff v_sigma_locally_finite_network)
     exact v_sigma_space
   rcases TopologyByExample.nonempty_homeomorph_empty_or_unit_of_subsingleton (X := X) with h | h
   · exact (TopologyByExample.Networks.Sigma.invariant h.some).2 s1
@@ -12749,60 +12814,48 @@ example (X : Type u) [TopologicalSpace X] [Subsingleton X] :
 example (X : Type u) [TopologicalSpace X] [Subsingleton X] :
     TopologyByExample.SubparacompactSpace X := by
   have s1 : TopologyByExample.SubparacompactSpace Empty := by
-    have v_embeddable_in_real_line : TopologyByExample.EmbeddableInRealLine Empty := TopologyByExample.PolishSpaces.embeddableInRealLine_of_isEmpty
-    have i_1 : (TopologyByExample.EmbeddableInRealLine Empty) → TopologicalSpace.MetrizableSpace Empty := by
-      intro h1
-      exact (TopologyByExample.embeddableInRealLine_metrizable : TopologicalSpace.MetrizableSpace Empty)
-    have v_metrizable : TopologicalSpace.MetrizableSpace Empty := (i_1 v_embeddable_in_real_line)
-    have i_2 : (TopologicalSpace.MetrizableSpace Empty) → TopologyByExample.Develop.Developable Empty := by
-      intro h1
-      exact (TopologyByExample.Develop.metric : TopologyByExample.Develop.Developable Empty)
-    have v_developable : TopologyByExample.Develop.Developable Empty := (i_2 v_metrizable)
     have v_cw_complex : TopologyByExample.CWComplexSpace Empty := TopologyByExample.empty_cwComplexSpace
-    have i_3 : (TopologyByExample.CWComplexSpace Empty) → T2Space Empty := by
+    have i_1 : (TopologyByExample.CWComplexSpace Empty) → ParacompactSpace Empty := by
+      intro h1
+      exact (TopologyByExample.CWComplexes.cw_paracompact : ParacompactSpace Empty)
+    have v_paracompact : ParacompactSpace Empty := (i_1 v_cw_complex)
+    have i_2 : (TopologyByExample.CWComplexSpace Empty) → T2Space Empty := by
       intro h1
       exact (TopologyByExample.CWComplexes.cw_t2 : T2Space Empty)
-    have v_t2 : T2Space Empty := (i_3 v_cw_complex)
-    have i_4 : (T2Space Empty) → T1Space Empty := by
-      intro h1
-      exact (inferInstance : T1Space Empty)
-    have v_t1 : T1Space Empty := (i_4 v_t2)
-    have i_5 : (TopologyByExample.Develop.Developable Empty) → (T1Space Empty) → TopologyByExample.Develop.Semi Empty := by
+    have v_t2 : T2Space Empty := (i_2 v_cw_complex)
+    have i_3 : (ParacompactSpace Empty) → (T2Space Empty) → NormalSpace Empty := by
       intro h1 h2
-      exact (TopologyByExample.Develop.semi : TopologyByExample.Develop.Semi Empty)
-    have v_semimetrizable : TopologyByExample.Develop.Semi Empty := (i_5 v_developable v_t1)
-    have i_6 : (TopologyByExample.Develop.Semi Empty) → TopologyByExample.SubparacompactSpace Empty := by
-      intro h1
-      exact (TopologyByExample.SatV2.subparacompact_of_semi : TopologyByExample.SubparacompactSpace Empty)
-    have v_subparacompact : TopologyByExample.SubparacompactSpace Empty := (i_6 v_semimetrizable)
+      exact (TopologyByExample.normalSpace_of_paracompactSpace_of_t2Space : NormalSpace Empty)
+    have v_normal : NormalSpace Empty := (i_3 v_paracompact v_t2)
+    have i_4 : (NormalSpace Empty) → (ParacompactSpace Empty) → TopologyByExample.SubparacompactSpace Empty := by
+      intro h1 h2
+      exact (TopologyByExample.NetworkPairs.subpara_normal : TopologyByExample.SubparacompactSpace Empty)
+    have v_subparacompact : TopologyByExample.SubparacompactSpace Empty := (i_4 v_normal v_paracompact)
     exact v_subparacompact
   have s2 : TopologyByExample.SubparacompactSpace Unit := by
+    have v_fixed_point_property : TopologyByExample.FixedPointProperty Unit := TopologyByExample.PolishSpaces.fixedPointProperty_of_unique
     have v_embeddable_in_real_line : TopologyByExample.EmbeddableInRealLine Unit := TopologyByExample.PolishSpaces.embeddableInRealLine_of_subsingleton
-    have i_1 : (TopologyByExample.EmbeddableInRealLine Unit) → TopologicalSpace.MetrizableSpace Unit := by
-      intro h1
-      exact (TopologyByExample.embeddableInRealLine_metrizable : TopologicalSpace.MetrizableSpace Unit)
-    have v_metrizable : TopologicalSpace.MetrizableSpace Unit := (i_1 v_embeddable_in_real_line)
-    have i_2 : (TopologicalSpace.MetrizableSpace Unit) → TopologyByExample.Develop.Developable Unit := by
-      intro h1
-      exact (TopologyByExample.Develop.metric : TopologyByExample.Develop.Developable Unit)
-    have v_developable : TopologyByExample.Develop.Developable Unit := (i_2 v_metrizable)
+    have i_1 : (TopologyByExample.FixedPointProperty Unit) → (TopologyByExample.EmbeddableInRealLine Unit) → CompactSpace Unit := by
+      intro h1 h2
+      exact (TopologyByExample.PolishSpaces.fixedPointProperty_embeddableInRealLine_compact : CompactSpace Unit)
+    have v_compact : CompactSpace Unit := (i_1 v_fixed_point_property v_embeddable_in_real_line)
     have v_cw_complex : TopologyByExample.CWComplexSpace Unit := TopologyByExample.CWManifolds.unit_cwComplexSpace
-    have i_3 : (TopologyByExample.CWComplexSpace Unit) → T2Space Unit := by
+    have i_2 : (TopologyByExample.CWComplexSpace Unit) → T2Space Unit := by
       intro h1
       exact (TopologyByExample.CWComplexes.cw_t2 : T2Space Unit)
-    have v_t2 : T2Space Unit := (i_3 v_cw_complex)
-    have i_4 : (T2Space Unit) → T1Space Unit := by
-      intro h1
-      exact (inferInstance : T1Space Unit)
-    have v_t1 : T1Space Unit := (i_4 v_t2)
-    have i_5 : (TopologyByExample.Develop.Developable Unit) → (T1Space Unit) → TopologyByExample.Develop.Semi Unit := by
+    have v_t2 : T2Space Unit := (i_2 v_cw_complex)
+    have i_3 : (CompactSpace Unit) → (T2Space Unit) → NormalSpace Unit := by
       intro h1 h2
-      exact (TopologyByExample.Develop.semi : TopologyByExample.Develop.Semi Unit)
-    have v_semimetrizable : TopologyByExample.Develop.Semi Unit := (i_5 v_developable v_t1)
-    have i_6 : (TopologyByExample.Develop.Semi Unit) → TopologyByExample.SubparacompactSpace Unit := by
+      exact (inferInstance : NormalSpace Unit)
+    have v_normal : NormalSpace Unit := (i_3 v_compact v_t2)
+    have i_4 : (TopologyByExample.CWComplexSpace Unit) → ParacompactSpace Unit := by
       intro h1
-      exact (TopologyByExample.SatV2.subparacompact_of_semi : TopologyByExample.SubparacompactSpace Unit)
-    have v_subparacompact : TopologyByExample.SubparacompactSpace Unit := (i_6 v_semimetrizable)
+      exact (TopologyByExample.CWComplexes.cw_paracompact : ParacompactSpace Unit)
+    have v_paracompact : ParacompactSpace Unit := (i_4 v_cw_complex)
+    have i_5 : (NormalSpace Unit) → (ParacompactSpace Unit) → TopologyByExample.SubparacompactSpace Unit := by
+      intro h1 h2
+      exact (TopologyByExample.NetworkPairs.subpara_normal : TopologyByExample.SubparacompactSpace Unit)
+    have v_subparacompact : TopologyByExample.SubparacompactSpace Unit := (i_5 v_normal v_paracompact)
     exact v_subparacompact
   rcases TopologyByExample.nonempty_homeomorph_empty_or_unit_of_subsingleton (X := X) with h | h
   · exact (TopologyByExample.Homeomorph.subpara_iff h.some).2 s1
@@ -14033,5 +14086,8826 @@ example (X : Type u) [TopologicalSpace X] [Subsingleton X] :
   rcases TopologyByExample.nonempty_homeomorph_empty_or_unit_of_subsingleton (X := X) with h | h
   · exact (TopologyByExample.Homeomorph.zeroSetFSpace_iff h.some).2 s1
   · exact (TopologyByExample.Homeomorph.zeroSetFSpace_iff h.some).2 s2
+-- two-point-characterisation ⇒ 2-markov-menger
+example (X : Type u) [TopologicalSpace X] [Nontrivial X] (h2 : ¬(3 ≤ Cardinal.mk X)) :
+    TopologyByExample.CoverGames.Wins .point .fin .two X := by
+  have s1 : TopologyByExample.CoverGames.Wins .point .fin .two Bool := by
+    have v_finite : Finite Bool := by
+      have h1 : Finite Bool := inferInstance
+      let : Finite Bool := h1
+      exact (by
+        let X := Bool
+        let h_finite := h1
+        exact (inferInstance))
+    have i_1 : (Finite Bool) → Countable Bool := by
+      intro h1
+      exact (inferInstance : Countable Bool)
+    have v_countable : Countable Bool := (i_1 v_finite)
+    have i_2 : (Countable Bool) → TopologyByExample.CoverGames.Wins .point .one .current Bool := by
+      intro h1
+      exact (TopologyByExample.CoverGames.markov_of_countable : TopologyByExample.CoverGames.Wins .point .one .current Bool)
+    have v_markov_rothberger : TopologyByExample.CoverGames.Wins .point .one .current Bool := (i_2 v_countable)
+    have i_3 : (TopologyByExample.CoverGames.Wins .point .one .current Bool) → TopologyByExample.CoverGames.Wins .point .fin .current Bool := by
+      intro h1
+      exact (TopologyByExample.CoverGames.Wins.finite h1 : TopologyByExample.CoverGames.Wins .point .fin .current Bool)
+    have v_markov_menger : TopologyByExample.CoverGames.Wins .point .fin .current Bool := (i_3 v_markov_rothberger)
+    have i_4 : (TopologyByExample.CoverGames.Wins .point .fin .current Bool) → TopologyByExample.CoverGames.Wins .point .fin .two Bool := by
+      intro h1
+      exact (TopologyByExample.CoverGames.Wins.two h1 : TopologyByExample.CoverGames.Wins .point .fin .two Bool)
+    have v_2_markov_menger : TopologyByExample.CoverGames.Wins .point .fin .two Bool := (i_4 v_markov_menger)
+    exact v_2_markov_menger
+  have s2 : TopologyByExample.CoverGames.Wins .point .fin .two TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete := by
+    have v_finite : Finite TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete := inferInstance
+    have i_1 : (Finite TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete) → Countable TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete := by
+      intro h1
+      exact (inferInstance : Countable TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete)
+    have v_countable : Countable TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete := (i_1 v_finite)
+    have i_2 : (Countable TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete) → TopologyByExample.CoverGames.Wins .point .one .current TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete := by
+      intro h1
+      exact (TopologyByExample.CoverGames.markov_of_countable : TopologyByExample.CoverGames.Wins .point .one .current TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete)
+    have v_markov_rothberger : TopologyByExample.CoverGames.Wins .point .one .current TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete := (i_2 v_countable)
+    have i_3 : (TopologyByExample.CoverGames.Wins .point .one .current TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete) → TopologyByExample.CoverGames.Wins .point .fin .current TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete := by
+      intro h1
+      exact (TopologyByExample.CoverGames.Wins.finite h1 : TopologyByExample.CoverGames.Wins .point .fin .current TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete)
+    have v_markov_menger : TopologyByExample.CoverGames.Wins .point .fin .current TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete := (i_3 v_markov_rothberger)
+    have i_4 : (TopologyByExample.CoverGames.Wins .point .fin .current TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete) → TopologyByExample.CoverGames.Wins .point .fin .two TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete := by
+      intro h1
+      exact (TopologyByExample.CoverGames.Wins.two h1 : TopologyByExample.CoverGames.Wins .point .fin .two TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete)
+    have v_2_markov_menger : TopologyByExample.CoverGames.Wins .point .fin .two TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete := (i_4 v_markov_menger)
+    exact v_2_markov_menger
+  have s3 : TopologyByExample.CoverGames.Wins .point .fin .two Prop := by
+    have v_finite : Finite Prop := inferInstance
+    have i_1 : (Finite Prop) → Countable Prop := by
+      intro h1
+      exact (inferInstance : Countable Prop)
+    have v_countable : Countable Prop := (i_1 v_finite)
+    have i_2 : (Countable Prop) → TopologyByExample.CoverGames.Wins .point .one .current Prop := by
+      intro h1
+      exact (TopologyByExample.CoverGames.markov_of_countable : TopologyByExample.CoverGames.Wins .point .one .current Prop)
+    have v_markov_rothberger : TopologyByExample.CoverGames.Wins .point .one .current Prop := (i_2 v_countable)
+    have i_3 : (TopologyByExample.CoverGames.Wins .point .one .current Prop) → TopologyByExample.CoverGames.Wins .point .fin .current Prop := by
+      intro h1
+      exact (TopologyByExample.CoverGames.Wins.finite h1 : TopologyByExample.CoverGames.Wins .point .fin .current Prop)
+    have v_markov_menger : TopologyByExample.CoverGames.Wins .point .fin .current Prop := (i_3 v_markov_rothberger)
+    have i_4 : (TopologyByExample.CoverGames.Wins .point .fin .current Prop) → TopologyByExample.CoverGames.Wins .point .fin .two Prop := by
+      intro h1
+      exact (TopologyByExample.CoverGames.Wins.two h1 : TopologyByExample.CoverGames.Wins .point .fin .two Prop)
+    have v_2_markov_menger : TopologyByExample.CoverGames.Wins .point .fin .two Prop := (i_4 v_markov_menger)
+    exact v_2_markov_menger
+  rcases TopologyByExample.SmallCardinalities.classify_pair (X := X) h2 with h | h | h
+  · exact (TopologyByExample.CoverGames.wins_iff h.some).2 s1
+  · exact (TopologyByExample.CoverGames.wins_iff h.some).2 s2
+  · exact (TopologyByExample.CoverGames.wins_iff h.some).2 s3
+-- two-point-characterisation ⇒ abelian-fundamental-group
+example (X : Type u) [TopologicalSpace X] [Nontrivial X] (h2 : ¬(3 ≤ Cardinal.mk X)) :
+    TopologyByExample.AbelianFundamentalGroupSpace X := by
+  have s1 : TopologyByExample.AbelianFundamentalGroupSpace Bool := by
+    have v_admits_topological_group_structure : TopologyByExample.AdmitsTopologicalGroupStructure Bool := TopologyByExample.PolishSpaces.bool_admitsTopologicalGroupStructure
+    have i_1 : (TopologyByExample.AdmitsTopologicalGroupStructure Bool) → TopologyByExample.AbelianFundamentalGroupSpace Bool := by
+      intro h1
+      exact (TopologyByExample.admitsTopologicalGroupStructure_abelianFundamentalGroup : TopologyByExample.AbelianFundamentalGroupSpace Bool)
+    have v_abelian_fundamental_group : TopologyByExample.AbelianFundamentalGroupSpace Bool := (i_1 v_admits_topological_group_structure)
+    exact v_abelian_fundamental_group
+  have s2 : TopologyByExample.AbelianFundamentalGroupSpace TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete := by
+    have v_indiscrete : IndiscreteTopology TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete := inferInstance
+    have i_1 : (IndiscreteTopology TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete) → ZeroDimensionalSpace TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete := by
+      intro h1
+      exact (inferInstance : ZeroDimensionalSpace TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete)
+    have v_zero_dimensional : ZeroDimensionalSpace TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete := (i_1 v_indiscrete)
+    have i_2 : (ZeroDimensionalSpace TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete) → TopologyByExample.AbelianFundamentalGroupSpace TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete := by
+      intro h1
+      exact (TopologyByExample.LocalHomotopy.abelian_of_zeroDimensional : TopologyByExample.AbelianFundamentalGroupSpace TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete)
+    have v_abelian_fundamental_group : TopologyByExample.AbelianFundamentalGroupSpace TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete := (i_2 v_zero_dimensional)
+    exact v_abelian_fundamental_group
+  have s3 : TopologyByExample.AbelianFundamentalGroupSpace Prop := by
+    have v_almost_discrete : TopologyByExample.AlmostDiscreteSpace Prop := TopologyByExample.sierpinski_almost
+    have i_1 : (TopologyByExample.AlmostDiscreteSpace Prop) → TopologyByExample.AbelianFundamentalGroupSpace Prop := by
+      intro h1
+      exact (TopologyByExample.AlmostDiscreteSpace.abelian : TopologyByExample.AbelianFundamentalGroupSpace Prop)
+    have v_abelian_fundamental_group : TopologyByExample.AbelianFundamentalGroupSpace Prop := (i_1 v_almost_discrete)
+    exact v_abelian_fundamental_group
+  rcases TopologyByExample.SmallCardinalities.classify_pair (X := X) h2 with h | h | h
+  · exact (TopologyByExample.Homeomorph.abelianFundamentalGroupSpace_iff h.some).2 s1
+  · exact (TopologyByExample.Homeomorph.abelianFundamentalGroupSpace_iff h.some).2 s2
+  · exact (TopologyByExample.Homeomorph.abelianFundamentalGroupSpace_iff h.some).2 s3
+-- two-point-characterisation ⇒ abelian-homeomorphism-group
+example (X : Type u) [TopologicalSpace X] [Nontrivial X] (h2 : ¬(3 ≤ Cardinal.mk X)) :
+    TopologyByExample.AbelianHomeomorphismGroup X := by
+  have s1 : TopologyByExample.AbelianHomeomorphismGroup Bool := by
+    have v_abelian_homeomorphism_group : TopologyByExample.AbelianHomeomorphismGroup Bool := TopologyByExample.HomeoGroups.bool_abelian
+    exact v_abelian_homeomorphism_group
+  have s2 : TopologyByExample.AbelianHomeomorphismGroup TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete := by
+    have v_abelian_homeomorphism_group : TopologyByExample.AbelianHomeomorphismGroup TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete := TopologyByExample.SampleTrivialResolutions.twoPointIndiscrete_abelianHomeo
+    exact v_abelian_homeomorphism_group
+  have s3 : TopologyByExample.AbelianHomeomorphismGroup Prop := by
+    have v_rigid : TopologyByExample.RigidSpace Prop := TopologyByExample.HomeoGroups.sierpinski_rigid
+    have i_1 : (TopologyByExample.RigidSpace Prop) → TopologyByExample.AbelianHomeomorphismGroup Prop := by
+      intro h1
+      exact (TopologyByExample.HomeoGroups.rigid_abelianHomeomorphismGroup : TopologyByExample.AbelianHomeomorphismGroup Prop)
+    have v_abelian_homeomorphism_group : TopologyByExample.AbelianHomeomorphismGroup Prop := (i_1 v_rigid)
+    exact v_abelian_homeomorphism_group
+  rcases TopologyByExample.SmallCardinalities.classify_pair (X := X) h2 with h | h | h
+  · exact (TopologyByExample.Homeomorph.abelianHomeomorphismGroup_iff h.some).2 s1
+  · exact (TopologyByExample.Homeomorph.abelianHomeomorphismGroup_iff h.some).2 s2
+  · exact (TopologyByExample.Homeomorph.abelianHomeomorphismGroup_iff h.some).2 s3
+-- two-point-characterisation ⇒ alexandrov
+example (X : Type u) [TopologicalSpace X] [Nontrivial X] (h2 : ¬(3 ≤ Cardinal.mk X)) :
+    AlexandrovDiscrete X := by
+  have s1 : AlexandrovDiscrete Bool := by
+    have v_finite : Finite Bool := by
+      have h1 : Finite Bool := inferInstance
+      let : Finite Bool := h1
+      exact (by
+        let X := Bool
+        let h_finite := h1
+        exact (inferInstance))
+    have i_1 : (Finite Bool) → AlexandrovDiscrete Bool := by
+      intro h1
+      exact (Finite.toAlexandrovDiscrete : AlexandrovDiscrete Bool)
+    have v_alexandrov : AlexandrovDiscrete Bool := (i_1 v_finite)
+    exact v_alexandrov
+  have s2 : AlexandrovDiscrete TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete := by
+    have v_finite : Finite TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete := inferInstance
+    have i_1 : (Finite TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete) → AlexandrovDiscrete TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete := by
+      intro h1
+      exact (Finite.toAlexandrovDiscrete : AlexandrovDiscrete TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete)
+    have v_alexandrov : AlexandrovDiscrete TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete := (i_1 v_finite)
+    exact v_alexandrov
+  have s3 : AlexandrovDiscrete Prop := by
+    have v_finite : Finite Prop := inferInstance
+    have i_1 : (Finite Prop) → AlexandrovDiscrete Prop := by
+      intro h1
+      exact (Finite.toAlexandrovDiscrete : AlexandrovDiscrete Prop)
+    have v_alexandrov : AlexandrovDiscrete Prop := (i_1 v_finite)
+    exact v_alexandrov
+  rcases TopologyByExample.SmallCardinalities.classify_pair (X := X) h2 with h | h | h
+  · exact (TopologyByExample.Homeomorph.alexandrovDiscrete_iff h.some).2 s1
+  · exact (TopologyByExample.Homeomorph.alexandrovDiscrete_iff h.some).2 s2
+  · exact (TopologyByExample.Homeomorph.alexandrovDiscrete_iff h.some).2 s3
+-- two-point-characterisation ⇒ alpha-1-5
+example (X : Type u) [TopologicalSpace X] [Nontrivial X] (h2 : ¬(3 ≤ Cardinal.mk X)) :
+    TopologyByExample.Alpha.Space .half X := by
+  have s1 : TopologyByExample.Alpha.Space .half Bool := by
+    have v_embeddable_in_real_line : TopologyByExample.EmbeddableInRealLine Bool := TopologyByExample.PolishSpaces.bool_embeddableInRealLine
+    have i_1 : (TopologyByExample.EmbeddableInRealLine Bool) → TopologyByExample.GeneralizedOrderedSpace Bool := by
+      intro h1
+      exact (TopologyByExample.go_of_real_embedding : TopologyByExample.GeneralizedOrderedSpace Bool)
+    have v_go_space : TopologyByExample.GeneralizedOrderedSpace Bool := (i_1 v_embeddable_in_real_line)
+    have i_2 : (TopologyByExample.GeneralizedOrderedSpace Bool) → TopologyByExample.Alpha.Space .one Bool := by
+      intro h1
+      exact (TopologyByExample.Alpha.of_go : TopologyByExample.Alpha.Space .one Bool)
+    have v_alpha_1 : TopologyByExample.Alpha.Space .one Bool := (i_2 v_go_space)
+    have i_3 : (TopologyByExample.Alpha.Space .one Bool) → TopologyByExample.Alpha.Space .half Bool := by
+      intro h1
+      exact (TopologyByExample.Alpha.one_half h1 : TopologyByExample.Alpha.Space .half Bool)
+    have v_alpha_1_5 : TopologyByExample.Alpha.Space .half Bool := (i_3 v_alpha_1)
+    exact v_alpha_1_5
+  have s2 : TopologyByExample.Alpha.Space .half TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete := by
+    have v_finite : Finite TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete := inferInstance
+    have i_1 : (Finite TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete) → ¬(TopologyByExample.HasNontrivialConvergentSequence TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete) := by
+      intro h1
+      exact (TopologyByExample.CompactHausdorff.finite_not_hasNontrivialConvergentSequence : ¬(TopologyByExample.HasNontrivialConvergentSequence TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete))
+    have v_has_nontrivial_convergent_sequence : ¬(TopologyByExample.HasNontrivialConvergentSequence TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete) := (i_1 v_finite)
+    have i_2 : (¬(TopologyByExample.HasNontrivialConvergentSequence TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete)) → TopologyByExample.Alpha.Space .one TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete := by
+      intro h1
+      exact (TopologyByExample.Alpha.of_no_sequence h1 : TopologyByExample.Alpha.Space .one TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete)
+    have v_alpha_1 : TopologyByExample.Alpha.Space .one TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete := (i_2 v_has_nontrivial_convergent_sequence)
+    have i_3 : (TopologyByExample.Alpha.Space .one TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete) → TopologyByExample.Alpha.Space .half TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete := by
+      intro h1
+      exact (TopologyByExample.Alpha.one_half h1 : TopologyByExample.Alpha.Space .half TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete)
+    have v_alpha_1_5 : TopologyByExample.Alpha.Space .half TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete := (i_3 v_alpha_1)
+    exact v_alpha_1_5
+  have s3 : TopologyByExample.Alpha.Space .half Prop := by
+    have v_finite : Finite Prop := inferInstance
+    have i_1 : (Finite Prop) → ¬(TopologyByExample.HasNontrivialConvergentSequence Prop) := by
+      intro h1
+      exact (TopologyByExample.CompactHausdorff.finite_not_hasNontrivialConvergentSequence : ¬(TopologyByExample.HasNontrivialConvergentSequence Prop))
+    have v_has_nontrivial_convergent_sequence : ¬(TopologyByExample.HasNontrivialConvergentSequence Prop) := (i_1 v_finite)
+    have i_2 : (¬(TopologyByExample.HasNontrivialConvergentSequence Prop)) → TopologyByExample.Alpha.Space .one Prop := by
+      intro h1
+      exact (TopologyByExample.Alpha.of_no_sequence h1 : TopologyByExample.Alpha.Space .one Prop)
+    have v_alpha_1 : TopologyByExample.Alpha.Space .one Prop := (i_2 v_has_nontrivial_convergent_sequence)
+    have i_3 : (TopologyByExample.Alpha.Space .one Prop) → TopologyByExample.Alpha.Space .half Prop := by
+      intro h1
+      exact (TopologyByExample.Alpha.one_half h1 : TopologyByExample.Alpha.Space .half Prop)
+    have v_alpha_1_5 : TopologyByExample.Alpha.Space .half Prop := (i_3 v_alpha_1)
+    exact v_alpha_1_5
+  rcases TopologyByExample.SmallCardinalities.classify_pair (X := X) h2 with h | h | h
+  · exact (TopologyByExample.Alpha.space_iff h.some).2 s1
+  · exact (TopologyByExample.Alpha.space_iff h.some).2 s2
+  · exact (TopologyByExample.Alpha.space_iff h.some).2 s3
+-- two-point-characterisation ⇒ alpha-1
+example (X : Type u) [TopologicalSpace X] [Nontrivial X] (h2 : ¬(3 ≤ Cardinal.mk X)) :
+    TopologyByExample.Alpha.Space .one X := by
+  have s1 : TopologyByExample.Alpha.Space .one Bool := by
+    have v_embeddable_in_real_line : TopologyByExample.EmbeddableInRealLine Bool := TopologyByExample.PolishSpaces.bool_embeddableInRealLine
+    have i_1 : (TopologyByExample.EmbeddableInRealLine Bool) → TopologyByExample.GeneralizedOrderedSpace Bool := by
+      intro h1
+      exact (TopologyByExample.go_of_real_embedding : TopologyByExample.GeneralizedOrderedSpace Bool)
+    have v_go_space : TopologyByExample.GeneralizedOrderedSpace Bool := (i_1 v_embeddable_in_real_line)
+    have i_2 : (TopologyByExample.GeneralizedOrderedSpace Bool) → TopologyByExample.Alpha.Space .one Bool := by
+      intro h1
+      exact (TopologyByExample.Alpha.of_go : TopologyByExample.Alpha.Space .one Bool)
+    have v_alpha_1 : TopologyByExample.Alpha.Space .one Bool := (i_2 v_go_space)
+    exact v_alpha_1
+  have s2 : TopologyByExample.Alpha.Space .one TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete := by
+    have v_finite : Finite TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete := inferInstance
+    have i_1 : (Finite TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete) → ¬(TopologyByExample.HasNontrivialConvergentSequence TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete) := by
+      intro h1
+      exact (TopologyByExample.CompactHausdorff.finite_not_hasNontrivialConvergentSequence : ¬(TopologyByExample.HasNontrivialConvergentSequence TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete))
+    have v_has_nontrivial_convergent_sequence : ¬(TopologyByExample.HasNontrivialConvergentSequence TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete) := (i_1 v_finite)
+    have i_2 : (¬(TopologyByExample.HasNontrivialConvergentSequence TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete)) → TopologyByExample.Alpha.Space .one TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete := by
+      intro h1
+      exact (TopologyByExample.Alpha.of_no_sequence h1 : TopologyByExample.Alpha.Space .one TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete)
+    have v_alpha_1 : TopologyByExample.Alpha.Space .one TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete := (i_2 v_has_nontrivial_convergent_sequence)
+    exact v_alpha_1
+  have s3 : TopologyByExample.Alpha.Space .one Prop := by
+    have v_finite : Finite Prop := inferInstance
+    have i_1 : (Finite Prop) → ¬(TopologyByExample.HasNontrivialConvergentSequence Prop) := by
+      intro h1
+      exact (TopologyByExample.CompactHausdorff.finite_not_hasNontrivialConvergentSequence : ¬(TopologyByExample.HasNontrivialConvergentSequence Prop))
+    have v_has_nontrivial_convergent_sequence : ¬(TopologyByExample.HasNontrivialConvergentSequence Prop) := (i_1 v_finite)
+    have i_2 : (¬(TopologyByExample.HasNontrivialConvergentSequence Prop)) → TopologyByExample.Alpha.Space .one Prop := by
+      intro h1
+      exact (TopologyByExample.Alpha.of_no_sequence h1 : TopologyByExample.Alpha.Space .one Prop)
+    have v_alpha_1 : TopologyByExample.Alpha.Space .one Prop := (i_2 v_has_nontrivial_convergent_sequence)
+    exact v_alpha_1
+  rcases TopologyByExample.SmallCardinalities.classify_pair (X := X) h2 with h | h | h
+  · exact (TopologyByExample.Alpha.space_iff h.some).2 s1
+  · exact (TopologyByExample.Alpha.space_iff h.some).2 s2
+  · exact (TopologyByExample.Alpha.space_iff h.some).2 s3
+-- two-point-characterisation ⇒ alpha-2
+example (X : Type u) [TopologicalSpace X] [Nontrivial X] (h2 : ¬(3 ≤ Cardinal.mk X)) :
+    TopologyByExample.Alpha.Space .two X := by
+  have s1 : TopologyByExample.Alpha.Space .two Bool := by
+    have v_embeddable_in_real_line : TopologyByExample.EmbeddableInRealLine Bool := TopologyByExample.PolishSpaces.bool_embeddableInRealLine
+    have i_1 : (TopologyByExample.EmbeddableInRealLine Bool) → TopologyByExample.GeneralizedOrderedSpace Bool := by
+      intro h1
+      exact (TopologyByExample.go_of_real_embedding : TopologyByExample.GeneralizedOrderedSpace Bool)
+    have v_go_space : TopologyByExample.GeneralizedOrderedSpace Bool := (i_1 v_embeddable_in_real_line)
+    have i_2 : (TopologyByExample.GeneralizedOrderedSpace Bool) → TopologyByExample.Alpha.Space .one Bool := by
+      intro h1
+      exact (TopologyByExample.Alpha.of_go : TopologyByExample.Alpha.Space .one Bool)
+    have v_alpha_1 : TopologyByExample.Alpha.Space .one Bool := (i_2 v_go_space)
+    have i_3 : (TopologyByExample.Alpha.Space .one Bool) → TopologyByExample.Alpha.Space .half Bool := by
+      intro h1
+      exact (TopologyByExample.Alpha.one_half h1 : TopologyByExample.Alpha.Space .half Bool)
+    have v_alpha_1_5 : TopologyByExample.Alpha.Space .half Bool := (i_3 v_alpha_1)
+    have i_4 : (TopologyByExample.Alpha.Space .half Bool) → TopologyByExample.Alpha.Space .two Bool := by
+      intro h1
+      exact (TopologyByExample.Alpha.half_two h1 : TopologyByExample.Alpha.Space .two Bool)
+    have v_alpha_2 : TopologyByExample.Alpha.Space .two Bool := (i_4 v_alpha_1_5)
+    exact v_alpha_2
+  have s2 : TopologyByExample.Alpha.Space .two TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete := by
+    have v_finite : Finite TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete := inferInstance
+    have i_1 : (Finite TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete) → ¬(TopologyByExample.HasNontrivialConvergentSequence TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete) := by
+      intro h1
+      exact (TopologyByExample.CompactHausdorff.finite_not_hasNontrivialConvergentSequence : ¬(TopologyByExample.HasNontrivialConvergentSequence TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete))
+    have v_has_nontrivial_convergent_sequence : ¬(TopologyByExample.HasNontrivialConvergentSequence TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete) := (i_1 v_finite)
+    have i_2 : (¬(TopologyByExample.HasNontrivialConvergentSequence TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete)) → TopologyByExample.Alpha.Space .one TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete := by
+      intro h1
+      exact (TopologyByExample.Alpha.of_no_sequence h1 : TopologyByExample.Alpha.Space .one TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete)
+    have v_alpha_1 : TopologyByExample.Alpha.Space .one TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete := (i_2 v_has_nontrivial_convergent_sequence)
+    have i_3 : (TopologyByExample.Alpha.Space .one TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete) → TopologyByExample.Alpha.Space .half TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete := by
+      intro h1
+      exact (TopologyByExample.Alpha.one_half h1 : TopologyByExample.Alpha.Space .half TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete)
+    have v_alpha_1_5 : TopologyByExample.Alpha.Space .half TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete := (i_3 v_alpha_1)
+    have i_4 : (TopologyByExample.Alpha.Space .half TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete) → TopologyByExample.Alpha.Space .two TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete := by
+      intro h1
+      exact (TopologyByExample.Alpha.half_two h1 : TopologyByExample.Alpha.Space .two TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete)
+    have v_alpha_2 : TopologyByExample.Alpha.Space .two TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete := (i_4 v_alpha_1_5)
+    exact v_alpha_2
+  have s3 : TopologyByExample.Alpha.Space .two Prop := by
+    have v_finite : Finite Prop := inferInstance
+    have i_1 : (Finite Prop) → ¬(TopologyByExample.HasNontrivialConvergentSequence Prop) := by
+      intro h1
+      exact (TopologyByExample.CompactHausdorff.finite_not_hasNontrivialConvergentSequence : ¬(TopologyByExample.HasNontrivialConvergentSequence Prop))
+    have v_has_nontrivial_convergent_sequence : ¬(TopologyByExample.HasNontrivialConvergentSequence Prop) := (i_1 v_finite)
+    have i_2 : (¬(TopologyByExample.HasNontrivialConvergentSequence Prop)) → TopologyByExample.Alpha.Space .one Prop := by
+      intro h1
+      exact (TopologyByExample.Alpha.of_no_sequence h1 : TopologyByExample.Alpha.Space .one Prop)
+    have v_alpha_1 : TopologyByExample.Alpha.Space .one Prop := (i_2 v_has_nontrivial_convergent_sequence)
+    have i_3 : (TopologyByExample.Alpha.Space .one Prop) → TopologyByExample.Alpha.Space .half Prop := by
+      intro h1
+      exact (TopologyByExample.Alpha.one_half h1 : TopologyByExample.Alpha.Space .half Prop)
+    have v_alpha_1_5 : TopologyByExample.Alpha.Space .half Prop := (i_3 v_alpha_1)
+    have i_4 : (TopologyByExample.Alpha.Space .half Prop) → TopologyByExample.Alpha.Space .two Prop := by
+      intro h1
+      exact (TopologyByExample.Alpha.half_two h1 : TopologyByExample.Alpha.Space .two Prop)
+    have v_alpha_2 : TopologyByExample.Alpha.Space .two Prop := (i_4 v_alpha_1_5)
+    exact v_alpha_2
+  rcases TopologyByExample.SmallCardinalities.classify_pair (X := X) h2 with h | h | h
+  · exact (TopologyByExample.Alpha.space_iff h.some).2 s1
+  · exact (TopologyByExample.Alpha.space_iff h.some).2 s2
+  · exact (TopologyByExample.Alpha.space_iff h.some).2 s3
+-- two-point-characterisation ⇒ alpha-3
+example (X : Type u) [TopologicalSpace X] [Nontrivial X] (h2 : ¬(3 ≤ Cardinal.mk X)) :
+    TopologyByExample.Alpha.Space .three X := by
+  have s1 : TopologyByExample.Alpha.Space .three Bool := by
+    have v_embeddable_in_real_line : TopologyByExample.EmbeddableInRealLine Bool := TopologyByExample.PolishSpaces.bool_embeddableInRealLine
+    have i_1 : (TopologyByExample.EmbeddableInRealLine Bool) → TopologyByExample.GeneralizedOrderedSpace Bool := by
+      intro h1
+      exact (TopologyByExample.go_of_real_embedding : TopologyByExample.GeneralizedOrderedSpace Bool)
+    have v_go_space : TopologyByExample.GeneralizedOrderedSpace Bool := (i_1 v_embeddable_in_real_line)
+    have i_2 : (TopologyByExample.GeneralizedOrderedSpace Bool) → TopologyByExample.Alpha.Space .one Bool := by
+      intro h1
+      exact (TopologyByExample.Alpha.of_go : TopologyByExample.Alpha.Space .one Bool)
+    have v_alpha_1 : TopologyByExample.Alpha.Space .one Bool := (i_2 v_go_space)
+    have i_3 : (TopologyByExample.Alpha.Space .one Bool) → TopologyByExample.Alpha.Space .half Bool := by
+      intro h1
+      exact (TopologyByExample.Alpha.one_half h1 : TopologyByExample.Alpha.Space .half Bool)
+    have v_alpha_1_5 : TopologyByExample.Alpha.Space .half Bool := (i_3 v_alpha_1)
+    have i_4 : (TopologyByExample.Alpha.Space .half Bool) → TopologyByExample.Alpha.Space .two Bool := by
+      intro h1
+      exact (TopologyByExample.Alpha.half_two h1 : TopologyByExample.Alpha.Space .two Bool)
+    have v_alpha_2 : TopologyByExample.Alpha.Space .two Bool := (i_4 v_alpha_1_5)
+    have i_5 : (TopologyByExample.Alpha.Space .two Bool) → TopologyByExample.Alpha.Space .three Bool := by
+      intro h1
+      exact (TopologyByExample.Alpha.two_three h1 : TopologyByExample.Alpha.Space .three Bool)
+    have v_alpha_3 : TopologyByExample.Alpha.Space .three Bool := (i_5 v_alpha_2)
+    exact v_alpha_3
+  have s2 : TopologyByExample.Alpha.Space .three TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete := by
+    have v_finite : Finite TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete := inferInstance
+    have i_1 : (Finite TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete) → ¬(TopologyByExample.HasNontrivialConvergentSequence TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete) := by
+      intro h1
+      exact (TopologyByExample.CompactHausdorff.finite_not_hasNontrivialConvergentSequence : ¬(TopologyByExample.HasNontrivialConvergentSequence TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete))
+    have v_has_nontrivial_convergent_sequence : ¬(TopologyByExample.HasNontrivialConvergentSequence TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete) := (i_1 v_finite)
+    have i_2 : (¬(TopologyByExample.HasNontrivialConvergentSequence TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete)) → TopologyByExample.Alpha.Space .one TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete := by
+      intro h1
+      exact (TopologyByExample.Alpha.of_no_sequence h1 : TopologyByExample.Alpha.Space .one TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete)
+    have v_alpha_1 : TopologyByExample.Alpha.Space .one TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete := (i_2 v_has_nontrivial_convergent_sequence)
+    have i_3 : (TopologyByExample.Alpha.Space .one TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete) → TopologyByExample.Alpha.Space .half TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete := by
+      intro h1
+      exact (TopologyByExample.Alpha.one_half h1 : TopologyByExample.Alpha.Space .half TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete)
+    have v_alpha_1_5 : TopologyByExample.Alpha.Space .half TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete := (i_3 v_alpha_1)
+    have i_4 : (TopologyByExample.Alpha.Space .half TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete) → TopologyByExample.Alpha.Space .two TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete := by
+      intro h1
+      exact (TopologyByExample.Alpha.half_two h1 : TopologyByExample.Alpha.Space .two TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete)
+    have v_alpha_2 : TopologyByExample.Alpha.Space .two TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete := (i_4 v_alpha_1_5)
+    have i_5 : (TopologyByExample.Alpha.Space .two TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete) → TopologyByExample.Alpha.Space .three TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete := by
+      intro h1
+      exact (TopologyByExample.Alpha.two_three h1 : TopologyByExample.Alpha.Space .three TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete)
+    have v_alpha_3 : TopologyByExample.Alpha.Space .three TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete := (i_5 v_alpha_2)
+    exact v_alpha_3
+  have s3 : TopologyByExample.Alpha.Space .three Prop := by
+    have v_finite : Finite Prop := inferInstance
+    have i_1 : (Finite Prop) → ¬(TopologyByExample.HasNontrivialConvergentSequence Prop) := by
+      intro h1
+      exact (TopologyByExample.CompactHausdorff.finite_not_hasNontrivialConvergentSequence : ¬(TopologyByExample.HasNontrivialConvergentSequence Prop))
+    have v_has_nontrivial_convergent_sequence : ¬(TopologyByExample.HasNontrivialConvergentSequence Prop) := (i_1 v_finite)
+    have i_2 : (¬(TopologyByExample.HasNontrivialConvergentSequence Prop)) → TopologyByExample.Alpha.Space .one Prop := by
+      intro h1
+      exact (TopologyByExample.Alpha.of_no_sequence h1 : TopologyByExample.Alpha.Space .one Prop)
+    have v_alpha_1 : TopologyByExample.Alpha.Space .one Prop := (i_2 v_has_nontrivial_convergent_sequence)
+    have i_3 : (TopologyByExample.Alpha.Space .one Prop) → TopologyByExample.Alpha.Space .half Prop := by
+      intro h1
+      exact (TopologyByExample.Alpha.one_half h1 : TopologyByExample.Alpha.Space .half Prop)
+    have v_alpha_1_5 : TopologyByExample.Alpha.Space .half Prop := (i_3 v_alpha_1)
+    have i_4 : (TopologyByExample.Alpha.Space .half Prop) → TopologyByExample.Alpha.Space .two Prop := by
+      intro h1
+      exact (TopologyByExample.Alpha.half_two h1 : TopologyByExample.Alpha.Space .two Prop)
+    have v_alpha_2 : TopologyByExample.Alpha.Space .two Prop := (i_4 v_alpha_1_5)
+    have i_5 : (TopologyByExample.Alpha.Space .two Prop) → TopologyByExample.Alpha.Space .three Prop := by
+      intro h1
+      exact (TopologyByExample.Alpha.two_three h1 : TopologyByExample.Alpha.Space .three Prop)
+    have v_alpha_3 : TopologyByExample.Alpha.Space .three Prop := (i_5 v_alpha_2)
+    exact v_alpha_3
+  rcases TopologyByExample.SmallCardinalities.classify_pair (X := X) h2 with h | h | h
+  · exact (TopologyByExample.Alpha.space_iff h.some).2 s1
+  · exact (TopologyByExample.Alpha.space_iff h.some).2 s2
+  · exact (TopologyByExample.Alpha.space_iff h.some).2 s3
+-- two-point-characterisation ⇒ alpha-4
+example (X : Type u) [TopologicalSpace X] [Nontrivial X] (h2 : ¬(3 ≤ Cardinal.mk X)) :
+    TopologyByExample.Alpha.Space .four X := by
+  have s1 : TopologyByExample.Alpha.Space .four Bool := by
+    have v_embeddable_in_real_line : TopologyByExample.EmbeddableInRealLine Bool := TopologyByExample.PolishSpaces.bool_embeddableInRealLine
+    have i_1 : (TopologyByExample.EmbeddableInRealLine Bool) → TopologyByExample.GeneralizedOrderedSpace Bool := by
+      intro h1
+      exact (TopologyByExample.go_of_real_embedding : TopologyByExample.GeneralizedOrderedSpace Bool)
+    have v_go_space : TopologyByExample.GeneralizedOrderedSpace Bool := (i_1 v_embeddable_in_real_line)
+    have i_2 : (TopologyByExample.GeneralizedOrderedSpace Bool) → TopologyByExample.Alpha.Space .one Bool := by
+      intro h1
+      exact (TopologyByExample.Alpha.of_go : TopologyByExample.Alpha.Space .one Bool)
+    have v_alpha_1 : TopologyByExample.Alpha.Space .one Bool := (i_2 v_go_space)
+    have i_3 : (TopologyByExample.Alpha.Space .one Bool) → TopologyByExample.Alpha.Space .half Bool := by
+      intro h1
+      exact (TopologyByExample.Alpha.one_half h1 : TopologyByExample.Alpha.Space .half Bool)
+    have v_alpha_1_5 : TopologyByExample.Alpha.Space .half Bool := (i_3 v_alpha_1)
+    have i_4 : (TopologyByExample.Alpha.Space .half Bool) → TopologyByExample.Alpha.Space .two Bool := by
+      intro h1
+      exact (TopologyByExample.Alpha.half_two h1 : TopologyByExample.Alpha.Space .two Bool)
+    have v_alpha_2 : TopologyByExample.Alpha.Space .two Bool := (i_4 v_alpha_1_5)
+    have i_5 : (TopologyByExample.Alpha.Space .two Bool) → TopologyByExample.Alpha.Space .three Bool := by
+      intro h1
+      exact (TopologyByExample.Alpha.two_three h1 : TopologyByExample.Alpha.Space .three Bool)
+    have v_alpha_3 : TopologyByExample.Alpha.Space .three Bool := (i_5 v_alpha_2)
+    have i_6 : (TopologyByExample.Alpha.Space .three Bool) → TopologyByExample.Alpha.Space .four Bool := by
+      intro h1
+      exact (TopologyByExample.Alpha.three_four h1 : TopologyByExample.Alpha.Space .four Bool)
+    have v_alpha_4 : TopologyByExample.Alpha.Space .four Bool := (i_6 v_alpha_3)
+    exact v_alpha_4
+  have s2 : TopologyByExample.Alpha.Space .four TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete := by
+    have v_finite : Finite TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete := inferInstance
+    have i_1 : (Finite TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete) → ¬(TopologyByExample.HasNontrivialConvergentSequence TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete) := by
+      intro h1
+      exact (TopologyByExample.CompactHausdorff.finite_not_hasNontrivialConvergentSequence : ¬(TopologyByExample.HasNontrivialConvergentSequence TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete))
+    have v_has_nontrivial_convergent_sequence : ¬(TopologyByExample.HasNontrivialConvergentSequence TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete) := (i_1 v_finite)
+    have i_2 : (¬(TopologyByExample.HasNontrivialConvergentSequence TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete)) → TopologyByExample.Alpha.Space .one TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete := by
+      intro h1
+      exact (TopologyByExample.Alpha.of_no_sequence h1 : TopologyByExample.Alpha.Space .one TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete)
+    have v_alpha_1 : TopologyByExample.Alpha.Space .one TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete := (i_2 v_has_nontrivial_convergent_sequence)
+    have i_3 : (TopologyByExample.Alpha.Space .one TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete) → TopologyByExample.Alpha.Space .half TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete := by
+      intro h1
+      exact (TopologyByExample.Alpha.one_half h1 : TopologyByExample.Alpha.Space .half TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete)
+    have v_alpha_1_5 : TopologyByExample.Alpha.Space .half TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete := (i_3 v_alpha_1)
+    have i_4 : (TopologyByExample.Alpha.Space .half TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete) → TopologyByExample.Alpha.Space .two TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete := by
+      intro h1
+      exact (TopologyByExample.Alpha.half_two h1 : TopologyByExample.Alpha.Space .two TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete)
+    have v_alpha_2 : TopologyByExample.Alpha.Space .two TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete := (i_4 v_alpha_1_5)
+    have i_5 : (TopologyByExample.Alpha.Space .two TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete) → TopologyByExample.Alpha.Space .three TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete := by
+      intro h1
+      exact (TopologyByExample.Alpha.two_three h1 : TopologyByExample.Alpha.Space .three TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete)
+    have v_alpha_3 : TopologyByExample.Alpha.Space .three TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete := (i_5 v_alpha_2)
+    have i_6 : (TopologyByExample.Alpha.Space .three TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete) → TopologyByExample.Alpha.Space .four TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete := by
+      intro h1
+      exact (TopologyByExample.Alpha.three_four h1 : TopologyByExample.Alpha.Space .four TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete)
+    have v_alpha_4 : TopologyByExample.Alpha.Space .four TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete := (i_6 v_alpha_3)
+    exact v_alpha_4
+  have s3 : TopologyByExample.Alpha.Space .four Prop := by
+    have v_finite : Finite Prop := inferInstance
+    have i_1 : (Finite Prop) → ¬(TopologyByExample.HasNontrivialConvergentSequence Prop) := by
+      intro h1
+      exact (TopologyByExample.CompactHausdorff.finite_not_hasNontrivialConvergentSequence : ¬(TopologyByExample.HasNontrivialConvergentSequence Prop))
+    have v_has_nontrivial_convergent_sequence : ¬(TopologyByExample.HasNontrivialConvergentSequence Prop) := (i_1 v_finite)
+    have i_2 : (¬(TopologyByExample.HasNontrivialConvergentSequence Prop)) → TopologyByExample.Alpha.Space .one Prop := by
+      intro h1
+      exact (TopologyByExample.Alpha.of_no_sequence h1 : TopologyByExample.Alpha.Space .one Prop)
+    have v_alpha_1 : TopologyByExample.Alpha.Space .one Prop := (i_2 v_has_nontrivial_convergent_sequence)
+    have i_3 : (TopologyByExample.Alpha.Space .one Prop) → TopologyByExample.Alpha.Space .half Prop := by
+      intro h1
+      exact (TopologyByExample.Alpha.one_half h1 : TopologyByExample.Alpha.Space .half Prop)
+    have v_alpha_1_5 : TopologyByExample.Alpha.Space .half Prop := (i_3 v_alpha_1)
+    have i_4 : (TopologyByExample.Alpha.Space .half Prop) → TopologyByExample.Alpha.Space .two Prop := by
+      intro h1
+      exact (TopologyByExample.Alpha.half_two h1 : TopologyByExample.Alpha.Space .two Prop)
+    have v_alpha_2 : TopologyByExample.Alpha.Space .two Prop := (i_4 v_alpha_1_5)
+    have i_5 : (TopologyByExample.Alpha.Space .two Prop) → TopologyByExample.Alpha.Space .three Prop := by
+      intro h1
+      exact (TopologyByExample.Alpha.two_three h1 : TopologyByExample.Alpha.Space .three Prop)
+    have v_alpha_3 : TopologyByExample.Alpha.Space .three Prop := (i_5 v_alpha_2)
+    have i_6 : (TopologyByExample.Alpha.Space .three Prop) → TopologyByExample.Alpha.Space .four Prop := by
+      intro h1
+      exact (TopologyByExample.Alpha.three_four h1 : TopologyByExample.Alpha.Space .four Prop)
+    have v_alpha_4 : TopologyByExample.Alpha.Space .four Prop := (i_6 v_alpha_3)
+    exact v_alpha_4
+  rcases TopologyByExample.SmallCardinalities.classify_pair (X := X) h2 with h | h | h
+  · exact (TopologyByExample.Alpha.space_iff h.some).2 s1
+  · exact (TopologyByExample.Alpha.space_iff h.some).2 s2
+  · exact (TopologyByExample.Alpha.space_iff h.some).2 s3
+-- two-point-characterisation ⇒ anticompact
+example (X : Type u) [TopologicalSpace X] [Nontrivial X] (h2 : ¬(3 ≤ Cardinal.mk X)) :
+    TopologyByExample.AnticompactSpace X := by
+  have s1 : TopologyByExample.AnticompactSpace Bool := by
+    have v_finite : Finite Bool := by
+      have h1 : Finite Bool := inferInstance
+      let : Finite Bool := h1
+      exact (by
+        let X := Bool
+        let h_finite := h1
+        exact (inferInstance))
+    have i_1 : (Finite Bool) → TopologyByExample.AnticompactSpace Bool := by
+      intro h1
+      exact (TopologyByExample.AnticompactSpace.of_finite : TopologyByExample.AnticompactSpace Bool)
+    have v_anticompact : TopologyByExample.AnticompactSpace Bool := (i_1 v_finite)
+    exact v_anticompact
+  have s2 : TopologyByExample.AnticompactSpace TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete := by
+    have v_finite : Finite TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete := inferInstance
+    have i_1 : (Finite TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete) → TopologyByExample.AnticompactSpace TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete := by
+      intro h1
+      exact (TopologyByExample.AnticompactSpace.of_finite : TopologyByExample.AnticompactSpace TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete)
+    have v_anticompact : TopologyByExample.AnticompactSpace TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete := (i_1 v_finite)
+    exact v_anticompact
+  have s3 : TopologyByExample.AnticompactSpace Prop := by
+    have v_finite : Finite Prop := inferInstance
+    have i_1 : (Finite Prop) → TopologyByExample.AnticompactSpace Prop := by
+      intro h1
+      exact (TopologyByExample.AnticompactSpace.of_finite : TopologyByExample.AnticompactSpace Prop)
+    have v_anticompact : TopologyByExample.AnticompactSpace Prop := (i_1 v_finite)
+    exact v_anticompact
+  rcases TopologyByExample.SmallCardinalities.classify_pair (X := X) h2 with h | h | h
+  · exact (TopologyByExample.Homeomorph.anticompactSpace_iff h.some).2 s1
+  · exact (TopologyByExample.Homeomorph.anticompactSpace_iff h.some).2 s2
+  · exact (TopologyByExample.Homeomorph.anticompactSpace_iff h.some).2 s3
+-- two-point-characterisation ⇒ ~arc-connected
+example (X : Type u) [TopologicalSpace X] [Nontrivial X] (h2 : ¬(3 ≤ Cardinal.mk X)) :
+    ¬(TopologyByExample.ArcConnectedSpace X) := by
+  have s1 : ¬(TopologyByExample.ArcConnectedSpace Bool) := by
+    have v_discrete : DiscreteTopology Bool := by
+      exact (by
+        let X := Bool
+        exact (inferInstance))
+    have i_1 : (DiscreteTopology Bool) → TopologyByExample.ScatteredSpace Bool := by
+      intro h1
+      exact (inferInstance : TopologyByExample.ScatteredSpace Bool)
+    have v_scattered : TopologyByExample.ScatteredSpace Bool := (i_1 v_discrete)
+    have v_subsingleton : ¬(Subsingleton Bool) := by
+      have h1 : Nontrivial Bool := inferInstance
+      let : Nontrivial Bool := h1
+      exact (by
+        let X := Bool
+        let h_nontrivial := h1
+        exact (not_subsingleton X))
+    have i_2 : (TopologyByExample.ArcConnectedSpace Bool) → (TopologyByExample.ScatteredSpace Bool) → Subsingleton Bool := by
+      intro h1 h2
+      exact (TopologyByExample.subsingleton_of_arcConnectedSpace_of_scatteredSpace : Subsingleton Bool)
+    have v_arc_connected : ¬(TopologyByExample.ArcConnectedSpace Bool) := fun hj ↦ v_subsingleton (i_2 hj v_scattered)
+    exact v_arc_connected
+  have s2 : ¬(TopologyByExample.ArcConnectedSpace TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete) := by
+    have v_finite : Finite TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete := inferInstance
+    have i_1 : (Finite TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete) → Countable TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete := by
+      intro h1
+      exact (inferInstance : Countable TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete)
+    have v_countable : Countable TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete := (i_1 v_finite)
+    have v_nondegenerate : Nontrivial TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete := ⟨(WithTopology.equiv Bool ⊤).symm false, (WithTopology.equiv Bool ⊤).symm true, fun h ↦ Bool.false_ne_true ((WithTopology.equiv Bool ⊤).symm.injective h)⟩
+    have i_2 : (Nontrivial TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete) → ¬(Subsingleton TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete) := by
+      intro h1
+      exact (not_subsingleton_iff_nontrivial.2 inferInstance : ¬(Subsingleton TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete))
+    have v_subsingleton : ¬(Subsingleton TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete) := (i_2 v_nondegenerate)
+    have i_3 : (Countable TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete) → (TopologyByExample.ArcConnectedSpace TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete) → Subsingleton TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete := by
+      intro h1 h2
+      exact (TopologyByExample.subsingleton_of_countable_of_arcConnectedSpace : Subsingleton TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete)
+    have v_arc_connected : ¬(TopologyByExample.ArcConnectedSpace TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete) := fun hj ↦ v_subsingleton (i_3 v_countable hj)
+    exact v_arc_connected
+  have s3 : ¬(TopologyByExample.ArcConnectedSpace Prop) := by
+    have v_finite : Finite Prop := inferInstance
+    have i_1 : (Finite Prop) → TopologyByExample.AnticompactSpace Prop := by
+      intro h1
+      exact (TopologyByExample.AnticompactSpace.of_finite : TopologyByExample.AnticompactSpace Prop)
+    have v_anticompact : TopologyByExample.AnticompactSpace Prop := (i_1 v_finite)
+    have v_almost_discrete : TopologyByExample.AlmostDiscreteSpace Prop := TopologyByExample.sierpinski_almost
+    have i_2 : (TopologyByExample.AlmostDiscreteSpace Prop) → ¬(DiscreteTopology Prop) := by
+      intro h1
+      exact (TopologyByExample.AlmostDiscreteSpace.not_discreteTopology : ¬(DiscreteTopology Prop))
+    have v_discrete : ¬(DiscreteTopology Prop) := (i_2 v_almost_discrete)
+    have i_3 : (TopologyByExample.AnticompactSpace Prop) → (TopologyByExample.ArcConnectedSpace Prop) → DiscreteTopology Prop := by
+      intro h1 h2
+      exact (TopologyByExample.SizeThreeGapResolutions.discreteTopology_of_anticompact_arcConnected : DiscreteTopology Prop)
+    have v_arc_connected : ¬(TopologyByExample.ArcConnectedSpace Prop) := fun hj ↦ v_discrete (i_3 v_anticompact hj)
+    exact v_arc_connected
+  rcases TopologyByExample.SmallCardinalities.classify_pair (X := X) h2 with h | h | h
+  · exact fun hx ↦ s1 ((TopologyByExample.Homeomorph.arcConnectedSpace_iff h.some).1 hx)
+  · exact fun hx ↦ s2 ((TopologyByExample.Homeomorph.arcConnectedSpace_iff h.some).1 hx)
+  · exact fun hx ↦ s3 ((TopologyByExample.Homeomorph.arcConnectedSpace_iff h.some).1 hx)
+-- two-point-characterisation ⇒ artinian
+example (X : Type u) [TopologicalSpace X] [Nontrivial X] (h2 : ¬(3 ≤ Cardinal.mk X)) :
+    TopologyByExample.ArtinianSpace X := by
+  have s1 : TopologyByExample.ArtinianSpace Bool := by
+    have v_finite : Finite Bool := by
+      have h1 : Finite Bool := inferInstance
+      let : Finite Bool := h1
+      exact (by
+        let X := Bool
+        let h_finite := h1
+        exact (inferInstance))
+    have i_1 : (Finite Bool) → Finite (TopologicalSpace.Opens Bool) := by
+      intro h1
+      exact (TopologyByExample.FiniteOpens.of_finite : Finite (TopologicalSpace.Opens Bool))
+    have v_finitely_many_open_sets : Finite (TopologicalSpace.Opens Bool) := (i_1 v_finite)
+    have i_2 : (Finite (TopologicalSpace.Opens Bool)) → TopologyByExample.ArtinianSpace Bool := by
+      intro h1
+      exact (TopologyByExample.FiniteOpens.artinian h1 : TopologyByExample.ArtinianSpace Bool)
+    have v_artinian : TopologyByExample.ArtinianSpace Bool := (i_2 v_finitely_many_open_sets)
+    exact v_artinian
+  have s2 : TopologyByExample.ArtinianSpace TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete := by
+    have v_finite : Finite TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete := inferInstance
+    have i_1 : (Finite TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete) → Finite (TopologicalSpace.Opens TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete) := by
+      intro h1
+      exact (TopologyByExample.FiniteOpens.of_finite : Finite (TopologicalSpace.Opens TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete))
+    have v_finitely_many_open_sets : Finite (TopologicalSpace.Opens TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete) := (i_1 v_finite)
+    have i_2 : (Finite (TopologicalSpace.Opens TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete)) → TopologyByExample.ArtinianSpace TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete := by
+      intro h1
+      exact (TopologyByExample.FiniteOpens.artinian h1 : TopologyByExample.ArtinianSpace TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete)
+    have v_artinian : TopologyByExample.ArtinianSpace TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete := (i_2 v_finitely_many_open_sets)
+    exact v_artinian
+  have s3 : TopologyByExample.ArtinianSpace Prop := by
+    have v_finite : Finite Prop := inferInstance
+    have i_1 : (Finite Prop) → Finite (TopologicalSpace.Opens Prop) := by
+      intro h1
+      exact (TopologyByExample.FiniteOpens.of_finite : Finite (TopologicalSpace.Opens Prop))
+    have v_finitely_many_open_sets : Finite (TopologicalSpace.Opens Prop) := (i_1 v_finite)
+    have i_2 : (Finite (TopologicalSpace.Opens Prop)) → TopologyByExample.ArtinianSpace Prop := by
+      intro h1
+      exact (TopologyByExample.FiniteOpens.artinian h1 : TopologyByExample.ArtinianSpace Prop)
+    have v_artinian : TopologyByExample.ArtinianSpace Prop := (i_2 v_finitely_many_open_sets)
+    exact v_artinian
+  rcases TopologyByExample.SmallCardinalities.classify_pair (X := X) h2 with h | h | h
+  · exact (TopologyByExample.ArtinianSpace.invariant h.some).2 s1
+  · exact (TopologyByExample.ArtinianSpace.invariant h.some).2 s2
+  · exact (TopologyByExample.ArtinianSpace.invariant h.some).2 s3
+-- two-point-characterisation ⇒ aspherical
+example (X : Type u) [TopologicalSpace X] [Nontrivial X] (h2 : ¬(3 ≤ Cardinal.mk X)) :
+    TopologyByExample.AsphericalSpace X := by
+  have s1 : TopologyByExample.AsphericalSpace Bool := by
+    have v_discrete : DiscreteTopology Bool := by
+      exact (by
+        let X := Bool
+        exact (inferInstance))
+    have i_1 : (DiscreteTopology Bool) → ZeroDimensionalSpace Bool := by
+      intro h1
+      exact (inferInstance : ZeroDimensionalSpace Bool)
+    have v_zero_dimensional : ZeroDimensionalSpace Bool := (i_1 v_discrete)
+    have i_2 : (ZeroDimensionalSpace Bool) → TopologyByExample.AsphericalSpace Bool := by
+      intro h1
+      exact (TopologyByExample.LocalHomotopy.aspherical_of_zeroDimensional : TopologyByExample.AsphericalSpace Bool)
+    have v_aspherical : TopologyByExample.AsphericalSpace Bool := (i_2 v_zero_dimensional)
+    exact v_aspherical
+  have s2 : TopologyByExample.AsphericalSpace TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete := by
+    have v_indiscrete : IndiscreteTopology TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete := inferInstance
+    have i_1 : (IndiscreteTopology TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete) → ZeroDimensionalSpace TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete := by
+      intro h1
+      exact (inferInstance : ZeroDimensionalSpace TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete)
+    have v_zero_dimensional : ZeroDimensionalSpace TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete := (i_1 v_indiscrete)
+    have i_2 : (ZeroDimensionalSpace TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete) → TopologyByExample.AsphericalSpace TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete := by
+      intro h1
+      exact (TopologyByExample.LocalHomotopy.aspherical_of_zeroDimensional : TopologyByExample.AsphericalSpace TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete)
+    have v_aspherical : TopologyByExample.AsphericalSpace TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete := (i_2 v_zero_dimensional)
+    exact v_aspherical
+  have s3 : TopologyByExample.AsphericalSpace Prop := by
+    have v_almost_discrete : TopologyByExample.AlmostDiscreteSpace Prop := TopologyByExample.sierpinski_almost
+    have i_1 : (TopologyByExample.AlmostDiscreteSpace Prop) → TopologyByExample.AsphericalSpace Prop := by
+      intro h1
+      exact (TopologyByExample.AlmostDiscreteSpace.aspherical : TopologyByExample.AsphericalSpace Prop)
+    have v_aspherical : TopologyByExample.AsphericalSpace Prop := (i_1 v_almost_discrete)
+    exact v_aspherical
+  rcases TopologyByExample.SmallCardinalities.classify_pair (X := X) h2 with h | h | h
+  · exact (TopologyByExample.Homeomorph.asphericalSpace_iff h.some).2 s1
+  · exact (TopologyByExample.Homeomorph.asphericalSpace_iff h.some).2 s2
+  · exact (TopologyByExample.Homeomorph.asphericalSpace_iff h.some).2 s3
+-- two-point-characterisation ⇒ ~at-least-four-points
+example (X : Type u) [TopologicalSpace X] [Nontrivial X] (h2 : ¬(3 ≤ Cardinal.mk X)) :
+    ¬(4 ≤ Cardinal.mk X) := by
+  have s1 : ¬(4 ≤ Cardinal.mk Bool) := by
+    have v_at_least_three_points : ¬(3 ≤ Cardinal.mk Bool) := TopologyByExample.SmallCardinalities.not_three Cardinal.mk_bool
+    have i_1 : (4 ≤ Cardinal.mk Bool) → 3 ≤ Cardinal.mk Bool := by
+      intro h1
+      exact (TopologyByExample.SmallCardinalities.three_of_four h1 : 3 ≤ Cardinal.mk Bool)
+    have v_at_least_four_points : ¬(4 ≤ Cardinal.mk Bool) := fun hj ↦ v_at_least_three_points (i_1 hj)
+    exact v_at_least_four_points
+  have s2 : ¬(4 ≤ Cardinal.mk TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete) := by
+    have v_at_least_three_points : ¬(3 ≤ Cardinal.mk TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete) := TopologyByExample.SmallCardinalities.not_three TopologyByExample.SmallCardinalities.pair
+    have i_1 : (4 ≤ Cardinal.mk TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete) → 3 ≤ Cardinal.mk TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete := by
+      intro h1
+      exact (TopologyByExample.SmallCardinalities.three_of_four h1 : 3 ≤ Cardinal.mk TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete)
+    have v_at_least_four_points : ¬(4 ≤ Cardinal.mk TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete) := fun hj ↦ v_at_least_three_points (i_1 hj)
+    exact v_at_least_four_points
+  have s3 : ¬(4 ≤ Cardinal.mk Prop) := by
+    have v_at_least_three_points : ¬(3 ≤ Cardinal.mk Prop) := TopologyByExample.SmallCardinalities.not_three Cardinal.mk_Prop
+    have i_1 : (4 ≤ Cardinal.mk Prop) → 3 ≤ Cardinal.mk Prop := by
+      intro h1
+      exact (TopologyByExample.SmallCardinalities.three_of_four h1 : 3 ≤ Cardinal.mk Prop)
+    have v_at_least_four_points : ¬(4 ≤ Cardinal.mk Prop) := fun hj ↦ v_at_least_three_points (i_1 hj)
+    exact v_at_least_four_points
+  rcases TopologyByExample.SmallCardinalities.classify_pair (X := X) h2 with h | h | h
+  · exact fun hx ↦ s1 ((TopologyByExample.SmallCardinalities.four_iff h.some).1 hx)
+  · exact fun hx ↦ s2 ((TopologyByExample.SmallCardinalities.four_iff h.some).1 hx)
+  · exact fun hx ↦ s3 ((TopologyByExample.SmallCardinalities.four_iff h.some).1 hx)
+-- two-point-characterisation ⇒ b-space
+example (X : Type u) [TopologicalSpace X] [Nontrivial X] (h2 : ¬(3 ≤ Cardinal.mk X)) :
+    TopologyByExample.BSpace X := by
+  have s1 : TopologyByExample.BSpace Bool := by
+    have v_finite : Finite Bool := by
+      have h1 : Finite Bool := inferInstance
+      let : Finite Bool := h1
+      exact (by
+        let X := Bool
+        let h_finite := h1
+        exact (inferInstance))
+    have i_1 : (Finite Bool) → AlexandrovDiscrete Bool := by
+      intro h1
+      exact (Finite.toAlexandrovDiscrete : AlexandrovDiscrete Bool)
+    have v_alexandrov : AlexandrovDiscrete Bool := (i_1 v_finite)
+    have i_2 : (AlexandrovDiscrete Bool) → TopologyByExample.BSpace Bool := by
+      intro h1
+      exact (TopologyByExample.bSpace_of_alexandrovDiscrete : TopologyByExample.BSpace Bool)
+    have v_b_space : TopologyByExample.BSpace Bool := (i_2 v_alexandrov)
+    exact v_b_space
+  have s2 : TopologyByExample.BSpace TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete := by
+    have v_finite : Finite TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete := inferInstance
+    have i_1 : (Finite TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete) → AlexandrovDiscrete TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete := by
+      intro h1
+      exact (Finite.toAlexandrovDiscrete : AlexandrovDiscrete TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete)
+    have v_alexandrov : AlexandrovDiscrete TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete := (i_1 v_finite)
+    have i_2 : (AlexandrovDiscrete TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete) → TopologyByExample.BSpace TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete := by
+      intro h1
+      exact (TopologyByExample.bSpace_of_alexandrovDiscrete : TopologyByExample.BSpace TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete)
+    have v_b_space : TopologyByExample.BSpace TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete := (i_2 v_alexandrov)
+    exact v_b_space
+  have s3 : TopologyByExample.BSpace Prop := by
+    have v_finite : Finite Prop := inferInstance
+    have i_1 : (Finite Prop) → AlexandrovDiscrete Prop := by
+      intro h1
+      exact (Finite.toAlexandrovDiscrete : AlexandrovDiscrete Prop)
+    have v_alexandrov : AlexandrovDiscrete Prop := (i_1 v_finite)
+    have i_2 : (AlexandrovDiscrete Prop) → TopologyByExample.BSpace Prop := by
+      intro h1
+      exact (TopologyByExample.bSpace_of_alexandrovDiscrete : TopologyByExample.BSpace Prop)
+    have v_b_space : TopologyByExample.BSpace Prop := (i_2 v_alexandrov)
+    exact v_b_space
+  rcases TopologyByExample.SmallCardinalities.classify_pair (X := X) h2 with h | h | h
+  · exact (TopologyByExample.Homeomorph.bSpace_iff h.some).2 s1
+  · exact (TopologyByExample.Homeomorph.bSpace_iff h.some).2 s2
+  · exact (TopologyByExample.Homeomorph.bSpace_iff h.some).2 s3
+-- two-point-characterisation ⇒ baire
+example (X : Type u) [TopologicalSpace X] [Nontrivial X] (h2 : ¬(3 ≤ Cardinal.mk X)) :
+    BaireSpace X := by
+  have s1 : BaireSpace Bool := by
+    have v_finite : Finite Bool := by
+      have h1 : Finite Bool := inferInstance
+      let : Finite Bool := h1
+      exact (by
+        let X := Bool
+        let h_finite := h1
+        exact (inferInstance))
+    have i_1 : (Finite Bool) → BaireSpace Bool := by
+      intro h1
+      exact (TopologyByExample.SizeTwoGapResolutions.baireSpace_of_finite : BaireSpace Bool)
+    have v_baire : BaireSpace Bool := (i_1 v_finite)
+    exact v_baire
+  have s2 : BaireSpace TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete := by
+    have v_finite : Finite TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete := inferInstance
+    have i_1 : (Finite TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete) → BaireSpace TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete := by
+      intro h1
+      exact (TopologyByExample.SizeTwoGapResolutions.baireSpace_of_finite : BaireSpace TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete)
+    have v_baire : BaireSpace TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete := (i_1 v_finite)
+    exact v_baire
+  have s3 : BaireSpace Prop := by
+    have v_finite : Finite Prop := inferInstance
+    have i_1 : (Finite Prop) → BaireSpace Prop := by
+      intro h1
+      exact (TopologyByExample.SizeTwoGapResolutions.baireSpace_of_finite : BaireSpace Prop)
+    have v_baire : BaireSpace Prop := (i_1 v_finite)
+    exact v_baire
+  rcases TopologyByExample.SmallCardinalities.classify_pair (X := X) h2 with h | h | h
+  · exact (TopologyByExample.Homeomorph.baireSpace_iff h.some).2 s1
+  · exact (TopologyByExample.Homeomorph.baireSpace_iff h.some).2 s2
+  · exact (TopologyByExample.Homeomorph.baireSpace_iff h.some).2 s3
+-- two-point-characterisation ⇒ basically-disconnected
+example (X : Type u) [TopologicalSpace X] [Nontrivial X] (h2 : ¬(3 ≤ Cardinal.mk X)) :
+    TopologyByExample.BasicallyDisconnectedSpace X := by
+  have s1 : TopologyByExample.BasicallyDisconnectedSpace Bool := by
+    have v_discrete : DiscreteTopology Bool := by
+      exact (by
+        let X := Bool
+        exact (inferInstance))
+    have i_1 : (DiscreteTopology Bool) → ExtremallyDisconnected Bool := by
+      intro h1
+      exact (inferInstance : ExtremallyDisconnected Bool)
+    have v_extremally_disconnected : ExtremallyDisconnected Bool := (i_1 v_discrete)
+    have i_2 : (ExtremallyDisconnected Bool) → TopologyByExample.BasicallyDisconnectedSpace Bool := by
+      intro h1
+      exact (TopologyByExample.extremallyDisconnected_basicallyDisconnected : TopologyByExample.BasicallyDisconnectedSpace Bool)
+    have v_basically_disconnected : TopologyByExample.BasicallyDisconnectedSpace Bool := (i_2 v_extremally_disconnected)
+    exact v_basically_disconnected
+  have s2 : TopologyByExample.BasicallyDisconnectedSpace TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete := by
+    have v_finite : Finite TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete := inferInstance
+    have i_1 : (Finite TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete) → TopologicalSpace.NoetherianSpace TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete := by
+      intro h1
+      exact (inferInstance : TopologicalSpace.NoetherianSpace TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete)
+    have v_noetherian : TopologicalSpace.NoetherianSpace TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete := (i_1 v_finite)
+    have i_2 : (TopologicalSpace.NoetherianSpace TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete) → TopologyByExample.BasicallyDisconnectedSpace TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete := by
+      intro h1
+      exact (TopologyByExample.basicallyDisconnected_noetherian : TopologyByExample.BasicallyDisconnectedSpace TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete)
+    have v_basically_disconnected : TopologyByExample.BasicallyDisconnectedSpace TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete := (i_2 v_noetherian)
+    exact v_basically_disconnected
+  have s3 : TopologyByExample.BasicallyDisconnectedSpace Prop := by
+    have v_hyperconnected : PreirreducibleSpace Prop := TopologyByExample.Sierpinski.preirreducibleSpace
+    have i_1 : (PreirreducibleSpace Prop) → TopologyByExample.StronglyConnectedSpace Prop := by
+      intro h1
+      exact (inferInstance : TopologyByExample.StronglyConnectedSpace Prop)
+    have v_strongly_connected : TopologyByExample.StronglyConnectedSpace Prop := (i_1 v_hyperconnected)
+    have i_2 : (TopologyByExample.StronglyConnectedSpace Prop) → TopologyByExample.BasicallyDisconnectedSpace Prop := by
+      intro h1
+      exact (TopologyByExample.stronglyConnected_basicallyDisconnected : TopologyByExample.BasicallyDisconnectedSpace Prop)
+    have v_basically_disconnected : TopologyByExample.BasicallyDisconnectedSpace Prop := (i_2 v_strongly_connected)
+    exact v_basically_disconnected
+  rcases TopologyByExample.SmallCardinalities.classify_pair (X := X) h2 with h | h | h
+  · exact (TopologyByExample.Homeomorph.basicallyDisconnectedSpace_iff h.some).2 s1
+  · exact (TopologyByExample.Homeomorph.basicallyDisconnectedSpace_iff h.some).2 s2
+  · exact (TopologyByExample.Homeomorph.basicallyDisconnectedSpace_iff h.some).2 s3
+-- two-point-characterisation ⇒ below-measurable
+example (X : Type u) [TopologicalSpace X] [Nontrivial X] (h2 : ¬(3 ≤ Cardinal.mk X)) :
+    TopologyByExample.BelowMeasurable X := by
+  have s1 : TopologyByExample.BelowMeasurable Bool := by
+    have v_finite : Finite Bool := by
+      have h1 : Finite Bool := inferInstance
+      let : Finite Bool := h1
+      exact (by
+        let X := Bool
+        let h_finite := h1
+        exact (inferInstance))
+    have i_1 : (Finite Bool) → Countable Bool := by
+      intro h1
+      exact (inferInstance : Countable Bool)
+    have v_countable : Countable Bool := (i_1 v_finite)
+    have i_2 : (Countable Bool) → Cardinal.mk Bool < Cardinal.continuum := by
+      intro h1
+      exact (TopologyByExample.countable_cardinalityLessThanContinuum : Cardinal.mk Bool < Cardinal.continuum)
+    have v_cardinality_less_than_c : Cardinal.mk Bool < Cardinal.continuum := (i_2 v_countable)
+    have i_3 : (Cardinal.mk Bool < Cardinal.continuum) → Cardinal.mk Bool ≤ 2 ^ Cardinal.continuum := by
+      intro h1
+      exact (TopologyByExample.cardinalityLessThanContinuum_atMost h1 : Cardinal.mk Bool ≤ 2 ^ Cardinal.continuum)
+    have v_cardinality_at_most_2_to_c : Cardinal.mk Bool ≤ 2 ^ Cardinal.continuum := (i_3 v_cardinality_less_than_c)
+    have i_4 : (Cardinal.mk Bool ≤ 2 ^ Cardinal.continuum) → TopologyByExample.BelowMeasurable Bool := by
+      intro h1
+      exact (TopologyByExample.BelowMeasurable.two_continuum h1 : TopologyByExample.BelowMeasurable Bool)
+    have v_below_measurable : TopologyByExample.BelowMeasurable Bool := (i_4 v_cardinality_at_most_2_to_c)
+    exact v_below_measurable
+  have s2 : TopologyByExample.BelowMeasurable TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete := by
+    have v_finite : Finite TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete := inferInstance
+    have i_1 : (Finite TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete) → Countable TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete := by
+      intro h1
+      exact (inferInstance : Countable TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete)
+    have v_countable : Countable TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete := (i_1 v_finite)
+    have i_2 : (Countable TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete) → Cardinal.mk TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete < Cardinal.continuum := by
+      intro h1
+      exact (TopologyByExample.countable_cardinalityLessThanContinuum : Cardinal.mk TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete < Cardinal.continuum)
+    have v_cardinality_less_than_c : Cardinal.mk TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete < Cardinal.continuum := (i_2 v_countable)
+    have i_3 : (Cardinal.mk TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete < Cardinal.continuum) → Cardinal.mk TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete ≤ 2 ^ Cardinal.continuum := by
+      intro h1
+      exact (TopologyByExample.cardinalityLessThanContinuum_atMost h1 : Cardinal.mk TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete ≤ 2 ^ Cardinal.continuum)
+    have v_cardinality_at_most_2_to_c : Cardinal.mk TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete ≤ 2 ^ Cardinal.continuum := (i_3 v_cardinality_less_than_c)
+    have i_4 : (Cardinal.mk TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete ≤ 2 ^ Cardinal.continuum) → TopologyByExample.BelowMeasurable TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete := by
+      intro h1
+      exact (TopologyByExample.BelowMeasurable.two_continuum h1 : TopologyByExample.BelowMeasurable TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete)
+    have v_below_measurable : TopologyByExample.BelowMeasurable TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete := (i_4 v_cardinality_at_most_2_to_c)
+    exact v_below_measurable
+  have s3 : TopologyByExample.BelowMeasurable Prop := by
+    have v_finite : Finite Prop := inferInstance
+    have i_1 : (Finite Prop) → SecondCountableTopology Prop := by
+      intro h1
+      exact (inferInstance : SecondCountableTopology Prop)
+    have v_second_countable : SecondCountableTopology Prop := (i_1 v_finite)
+    have v_t0 : T0Space Prop := inferInstance
+    have i_2 : (SecondCountableTopology Prop) → (T0Space Prop) → Cardinal.mk Prop ≤ 2 ^ Cardinal.continuum := by
+      intro h1 h2
+      exact (TopologyByExample.cardinalityAtMostTwoToContinuum_of_secondCountable_t0 : Cardinal.mk Prop ≤ 2 ^ Cardinal.continuum)
+    have v_cardinality_at_most_2_to_c : Cardinal.mk Prop ≤ 2 ^ Cardinal.continuum := (i_2 v_second_countable v_t0)
+    have i_3 : (Cardinal.mk Prop ≤ 2 ^ Cardinal.continuum) → TopologyByExample.BelowMeasurable Prop := by
+      intro h1
+      exact (TopologyByExample.BelowMeasurable.two_continuum h1 : TopologyByExample.BelowMeasurable Prop)
+    have v_below_measurable : TopologyByExample.BelowMeasurable Prop := (i_3 v_cardinality_at_most_2_to_c)
+    exact v_below_measurable
+  rcases TopologyByExample.SmallCardinalities.classify_pair (X := X) h2 with h | h | h
+  · exact (TopologyByExample.BelowMeasurable.congr h.some).2 s1
+  · exact (TopologyByExample.BelowMeasurable.congr h.some).2 s2
+  · exact (TopologyByExample.BelowMeasurable.congr h.some).2 s3
+-- two-point-characterisation ⇒ c-space
+example (X : Type u) [TopologicalSpace X] [Nontrivial X] (h2 : ¬(3 ≤ Cardinal.mk X)) :
+    TopologyByExample.CSpace X := by
+  have s1 : TopologyByExample.CSpace Bool := by
+    have v_finite : Finite Bool := by
+      have h1 : Finite Bool := inferInstance
+      let : Finite Bool := h1
+      exact (by
+        let X := Bool
+        let h_finite := h1
+        exact (inferInstance))
+    have i_1 : (Finite Bool) → AlexandrovDiscrete Bool := by
+      intro h1
+      exact (Finite.toAlexandrovDiscrete : AlexandrovDiscrete Bool)
+    have v_alexandrov : AlexandrovDiscrete Bool := (i_1 v_finite)
+    have i_2 : (AlexandrovDiscrete Bool) → TopologyByExample.BSpace Bool := by
+      intro h1
+      exact (TopologyByExample.bSpace_of_alexandrovDiscrete : TopologyByExample.BSpace Bool)
+    have v_b_space : TopologyByExample.BSpace Bool := (i_2 v_alexandrov)
+    have i_3 : (TopologyByExample.BSpace Bool) → TopologyByExample.CSpace Bool := by
+      intro h1
+      exact (TopologyByExample.cSpace_of_bSpace : TopologyByExample.CSpace Bool)
+    have v_c_space : TopologyByExample.CSpace Bool := (i_3 v_b_space)
+    exact v_c_space
+  have s2 : TopologyByExample.CSpace TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete := by
+    have v_finite : Finite TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete := inferInstance
+    have i_1 : (Finite TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete) → AlexandrovDiscrete TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete := by
+      intro h1
+      exact (Finite.toAlexandrovDiscrete : AlexandrovDiscrete TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete)
+    have v_alexandrov : AlexandrovDiscrete TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete := (i_1 v_finite)
+    have i_2 : (AlexandrovDiscrete TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete) → TopologyByExample.BSpace TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete := by
+      intro h1
+      exact (TopologyByExample.bSpace_of_alexandrovDiscrete : TopologyByExample.BSpace TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete)
+    have v_b_space : TopologyByExample.BSpace TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete := (i_2 v_alexandrov)
+    have i_3 : (TopologyByExample.BSpace TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete) → TopologyByExample.CSpace TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete := by
+      intro h1
+      exact (TopologyByExample.cSpace_of_bSpace : TopologyByExample.CSpace TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete)
+    have v_c_space : TopologyByExample.CSpace TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete := (i_3 v_b_space)
+    exact v_c_space
+  have s3 : TopologyByExample.CSpace Prop := by
+    have v_finite : Finite Prop := inferInstance
+    have i_1 : (Finite Prop) → AlexandrovDiscrete Prop := by
+      intro h1
+      exact (Finite.toAlexandrovDiscrete : AlexandrovDiscrete Prop)
+    have v_alexandrov : AlexandrovDiscrete Prop := (i_1 v_finite)
+    have i_2 : (AlexandrovDiscrete Prop) → TopologyByExample.BSpace Prop := by
+      intro h1
+      exact (TopologyByExample.bSpace_of_alexandrovDiscrete : TopologyByExample.BSpace Prop)
+    have v_b_space : TopologyByExample.BSpace Prop := (i_2 v_alexandrov)
+    have i_3 : (TopologyByExample.BSpace Prop) → TopologyByExample.CSpace Prop := by
+      intro h1
+      exact (TopologyByExample.cSpace_of_bSpace : TopologyByExample.CSpace Prop)
+    have v_c_space : TopologyByExample.CSpace Prop := (i_3 v_b_space)
+    exact v_c_space
+  rcases TopologyByExample.SmallCardinalities.classify_pair (X := X) h2 with h | h | h
+  · exact (TopologyByExample.Homeomorph.cSpace_iff h.some).2 s1
+  · exact (TopologyByExample.Homeomorph.cSpace_iff h.some).2 s2
+  · exact (TopologyByExample.Homeomorph.cSpace_iff h.some).2 s3
+-- two-point-characterisation ⇒ ~cardinality-2-to-c
+example (X : Type u) [TopologicalSpace X] [Nontrivial X] (h2 : ¬(3 ≤ Cardinal.mk X)) :
+    ¬(Cardinal.mk X = 2 ^ Cardinal.continuum) := by
+  have s1 : ¬(Cardinal.mk Bool = 2 ^ Cardinal.continuum) := by
+    have v_finite : Finite Bool := by
+      have h1 : Finite Bool := inferInstance
+      let : Finite Bool := h1
+      exact (by
+        let X := Bool
+        let h_finite := h1
+        exact (inferInstance))
+    have i_1 : (Finite Bool) → Countable Bool := by
+      intro h1
+      exact (inferInstance : Countable Bool)
+    have v_countable : Countable Bool := (i_1 v_finite)
+    have i_2 : (Countable Bool) → Cardinal.mk Bool < Cardinal.continuum := by
+      intro h1
+      exact (TopologyByExample.countable_cardinalityLessThanContinuum : Cardinal.mk Bool < Cardinal.continuum)
+    have v_cardinality_less_than_c : Cardinal.mk Bool < Cardinal.continuum := (i_2 v_countable)
+    have i_3 : (Cardinal.mk Bool < Cardinal.continuum) → Cardinal.mk Bool ≤ Cardinal.continuum := by
+      intro h1
+      exact (TopologyByExample.CompactHausdorff.cardinalityLessThanContinuum_le h1 : Cardinal.mk Bool ≤ Cardinal.continuum)
+    have v_cardinality_at_most_c : Cardinal.mk Bool ≤ Cardinal.continuum := (i_3 v_cardinality_less_than_c)
+    have i_4 : (Cardinal.mk Bool ≤ Cardinal.continuum) → Cardinal.mk Bool < 2 ^ Cardinal.continuum := by
+      intro h1
+      exact (TopologyByExample.ltPowerContinuum_of_le_continuum h1 : Cardinal.mk Bool < 2 ^ Cardinal.continuum)
+    have v_cardinality_less_than_2_to_c : Cardinal.mk Bool < 2 ^ Cardinal.continuum := (i_4 v_cardinality_at_most_c)
+    have i_5 : (Cardinal.mk Bool = 2 ^ Cardinal.continuum) → ¬(Cardinal.mk Bool < 2 ^ Cardinal.continuum) := by
+      intro h1
+      exact (fun h ↦ @TopologyByExample.ForbiddenTriples.c1_3 _ h1 h : ¬(Cardinal.mk Bool < 2 ^ Cardinal.continuum))
+    have v_cardinality_2_to_c : ¬(Cardinal.mk Bool = 2 ^ Cardinal.continuum) := fun hj ↦ (i_5 hj) v_cardinality_less_than_2_to_c
+    exact v_cardinality_2_to_c
+  have s2 : ¬(Cardinal.mk TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete = 2 ^ Cardinal.continuum) := by
+    have v_finite : Finite TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete := inferInstance
+    have i_1 : (Finite TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete) → Countable TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete := by
+      intro h1
+      exact (inferInstance : Countable TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete)
+    have v_countable : Countable TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete := (i_1 v_finite)
+    have i_2 : (Countable TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete) → Cardinal.mk TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete < Cardinal.continuum := by
+      intro h1
+      exact (TopologyByExample.countable_cardinalityLessThanContinuum : Cardinal.mk TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete < Cardinal.continuum)
+    have v_cardinality_less_than_c : Cardinal.mk TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete < Cardinal.continuum := (i_2 v_countable)
+    have i_3 : (Cardinal.mk TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete < Cardinal.continuum) → Cardinal.mk TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete ≤ Cardinal.continuum := by
+      intro h1
+      exact (TopologyByExample.CompactHausdorff.cardinalityLessThanContinuum_le h1 : Cardinal.mk TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete ≤ Cardinal.continuum)
+    have v_cardinality_at_most_c : Cardinal.mk TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete ≤ Cardinal.continuum := (i_3 v_cardinality_less_than_c)
+    have i_4 : (Cardinal.mk TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete ≤ Cardinal.continuum) → Cardinal.mk TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete < 2 ^ Cardinal.continuum := by
+      intro h1
+      exact (TopologyByExample.ltPowerContinuum_of_le_continuum h1 : Cardinal.mk TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete < 2 ^ Cardinal.continuum)
+    have v_cardinality_less_than_2_to_c : Cardinal.mk TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete < 2 ^ Cardinal.continuum := (i_4 v_cardinality_at_most_c)
+    have i_5 : (Cardinal.mk TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete = 2 ^ Cardinal.continuum) → ¬(Cardinal.mk TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete < 2 ^ Cardinal.continuum) := by
+      intro h1
+      exact (fun h ↦ @TopologyByExample.ForbiddenTriples.c1_3 _ h1 h : ¬(Cardinal.mk TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete < 2 ^ Cardinal.continuum))
+    have v_cardinality_2_to_c : ¬(Cardinal.mk TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete = 2 ^ Cardinal.continuum) := fun hj ↦ (i_5 hj) v_cardinality_less_than_2_to_c
+    exact v_cardinality_2_to_c
+  have s3 : ¬(Cardinal.mk Prop = 2 ^ Cardinal.continuum) := by
+    have v_finite : Finite Prop := inferInstance
+    have i_1 : (Finite Prop) → SecondCountableTopology Prop := by
+      intro h1
+      exact (inferInstance : SecondCountableTopology Prop)
+    have v_second_countable : SecondCountableTopology Prop := (i_1 v_finite)
+    have v_t0 : T0Space Prop := inferInstance
+    have i_2 : (SecondCountableTopology Prop) → (T0Space Prop) → Cardinal.mk Prop ≤ Cardinal.continuum := by
+      intro h1 h2
+      exact (TopologyByExample.CompactHausdorff.secondCountable_t0_cardinalityAtMostContinuum : Cardinal.mk Prop ≤ Cardinal.continuum)
+    have v_cardinality_at_most_c : Cardinal.mk Prop ≤ Cardinal.continuum := (i_2 v_second_countable v_t0)
+    have i_3 : (Cardinal.mk Prop ≤ Cardinal.continuum) → Cardinal.mk Prop < 2 ^ Cardinal.continuum := by
+      intro h1
+      exact (TopologyByExample.ltPowerContinuum_of_le_continuum h1 : Cardinal.mk Prop < 2 ^ Cardinal.continuum)
+    have v_cardinality_less_than_2_to_c : Cardinal.mk Prop < 2 ^ Cardinal.continuum := (i_3 v_cardinality_at_most_c)
+    have i_4 : (Cardinal.mk Prop = 2 ^ Cardinal.continuum) → ¬(Cardinal.mk Prop < 2 ^ Cardinal.continuum) := by
+      intro h1
+      exact (fun h ↦ @TopologyByExample.ForbiddenTriples.c1_3 _ h1 h : ¬(Cardinal.mk Prop < 2 ^ Cardinal.continuum))
+    have v_cardinality_2_to_c : ¬(Cardinal.mk Prop = 2 ^ Cardinal.continuum) := fun hj ↦ (i_4 hj) v_cardinality_less_than_2_to_c
+    exact v_cardinality_2_to_c
+  rcases TopologyByExample.SmallCardinalities.classify_pair (X := X) h2 with h | h | h
+  · exact fun hx ↦ s1 ((TopologyByExample.Homeomorph.powerContinuum_iff h.some).1 hx)
+  · exact fun hx ↦ s2 ((TopologyByExample.Homeomorph.powerContinuum_iff h.some).1 hx)
+  · exact fun hx ↦ s3 ((TopologyByExample.Homeomorph.powerContinuum_iff h.some).1 hx)
+-- two-point-characterisation ⇒ ~cardinality-aleph-one
+example (X : Type u) [TopologicalSpace X] [Nontrivial X] (h2 : ¬(3 ≤ Cardinal.mk X)) :
+    ¬(Cardinal.mk X = Cardinal.aleph 1) := by
+  have s1 : ¬(Cardinal.mk Bool = Cardinal.aleph 1) := by
+    have v_finite : Finite Bool := by
+      have h1 : Finite Bool := inferInstance
+      let : Finite Bool := h1
+      exact (by
+        let X := Bool
+        let h_finite := h1
+        exact (inferInstance))
+    have i_1 : (Finite Bool) → Countable Bool := by
+      intro h1
+      exact (inferInstance : Countable Bool)
+    have v_countable : Countable Bool := (i_1 v_finite)
+    have i_2 : (Cardinal.mk Bool = Cardinal.aleph 1) → ¬(Countable Bool) := by
+      intro h1
+      exact (TopologyByExample.CardinalityAlephOne.not_countable h1 : ¬(Countable Bool))
+    have v_cardinality_aleph_one : ¬(Cardinal.mk Bool = Cardinal.aleph 1) := fun hj ↦ (i_2 hj) v_countable
+    exact v_cardinality_aleph_one
+  have s2 : ¬(Cardinal.mk TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete = Cardinal.aleph 1) := by
+    have v_finite : Finite TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete := inferInstance
+    have i_1 : (Finite TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete) → Countable TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete := by
+      intro h1
+      exact (inferInstance : Countable TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete)
+    have v_countable : Countable TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete := (i_1 v_finite)
+    have i_2 : (Cardinal.mk TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete = Cardinal.aleph 1) → ¬(Countable TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete) := by
+      intro h1
+      exact (TopologyByExample.CardinalityAlephOne.not_countable h1 : ¬(Countable TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete))
+    have v_cardinality_aleph_one : ¬(Cardinal.mk TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete = Cardinal.aleph 1) := fun hj ↦ (i_2 hj) v_countable
+    exact v_cardinality_aleph_one
+  have s3 : ¬(Cardinal.mk Prop = Cardinal.aleph 1) := by
+    have v_finite : Finite Prop := inferInstance
+    have i_1 : (Finite Prop) → Countable Prop := by
+      intro h1
+      exact (inferInstance : Countable Prop)
+    have v_countable : Countable Prop := (i_1 v_finite)
+    have i_2 : (Cardinal.mk Prop = Cardinal.aleph 1) → ¬(Countable Prop) := by
+      intro h1
+      exact (TopologyByExample.CardinalityAlephOne.not_countable h1 : ¬(Countable Prop))
+    have v_cardinality_aleph_one : ¬(Cardinal.mk Prop = Cardinal.aleph 1) := fun hj ↦ (i_2 hj) v_countable
+    exact v_cardinality_aleph_one
+  rcases TopologyByExample.SmallCardinalities.classify_pair (X := X) h2 with h | h | h
+  · exact fun hx ↦ s1 ((TopologyByExample.CardinalityAlephOne.invariant h.some).1 hx)
+  · exact fun hx ↦ s2 ((TopologyByExample.CardinalityAlephOne.invariant h.some).1 hx)
+  · exact fun hx ↦ s3 ((TopologyByExample.CardinalityAlephOne.invariant h.some).1 hx)
+-- two-point-characterisation ⇒ cardinality-at-most-2-to-c
+example (X : Type u) [TopologicalSpace X] [Nontrivial X] (h2 : ¬(3 ≤ Cardinal.mk X)) :
+    Cardinal.mk X ≤ 2 ^ Cardinal.continuum := by
+  have s1 : Cardinal.mk Bool ≤ 2 ^ Cardinal.continuum := by
+    have v_finite : Finite Bool := by
+      have h1 : Finite Bool := inferInstance
+      let : Finite Bool := h1
+      exact (by
+        let X := Bool
+        let h_finite := h1
+        exact (inferInstance))
+    have i_1 : (Finite Bool) → Countable Bool := by
+      intro h1
+      exact (inferInstance : Countable Bool)
+    have v_countable : Countable Bool := (i_1 v_finite)
+    have i_2 : (Countable Bool) → Cardinal.mk Bool < Cardinal.continuum := by
+      intro h1
+      exact (TopologyByExample.countable_cardinalityLessThanContinuum : Cardinal.mk Bool < Cardinal.continuum)
+    have v_cardinality_less_than_c : Cardinal.mk Bool < Cardinal.continuum := (i_2 v_countable)
+    have i_3 : (Cardinal.mk Bool < Cardinal.continuum) → Cardinal.mk Bool ≤ 2 ^ Cardinal.continuum := by
+      intro h1
+      exact (TopologyByExample.cardinalityLessThanContinuum_atMost h1 : Cardinal.mk Bool ≤ 2 ^ Cardinal.continuum)
+    have v_cardinality_at_most_2_to_c : Cardinal.mk Bool ≤ 2 ^ Cardinal.continuum := (i_3 v_cardinality_less_than_c)
+    exact v_cardinality_at_most_2_to_c
+  have s2 : Cardinal.mk TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete ≤ 2 ^ Cardinal.continuum := by
+    have v_finite : Finite TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete := inferInstance
+    have i_1 : (Finite TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete) → Countable TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete := by
+      intro h1
+      exact (inferInstance : Countable TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete)
+    have v_countable : Countable TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete := (i_1 v_finite)
+    have i_2 : (Countable TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete) → Cardinal.mk TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete < Cardinal.continuum := by
+      intro h1
+      exact (TopologyByExample.countable_cardinalityLessThanContinuum : Cardinal.mk TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete < Cardinal.continuum)
+    have v_cardinality_less_than_c : Cardinal.mk TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete < Cardinal.continuum := (i_2 v_countable)
+    have i_3 : (Cardinal.mk TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete < Cardinal.continuum) → Cardinal.mk TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete ≤ 2 ^ Cardinal.continuum := by
+      intro h1
+      exact (TopologyByExample.cardinalityLessThanContinuum_atMost h1 : Cardinal.mk TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete ≤ 2 ^ Cardinal.continuum)
+    have v_cardinality_at_most_2_to_c : Cardinal.mk TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete ≤ 2 ^ Cardinal.continuum := (i_3 v_cardinality_less_than_c)
+    exact v_cardinality_at_most_2_to_c
+  have s3 : Cardinal.mk Prop ≤ 2 ^ Cardinal.continuum := by
+    have v_finite : Finite Prop := inferInstance
+    have i_1 : (Finite Prop) → SecondCountableTopology Prop := by
+      intro h1
+      exact (inferInstance : SecondCountableTopology Prop)
+    have v_second_countable : SecondCountableTopology Prop := (i_1 v_finite)
+    have v_t0 : T0Space Prop := inferInstance
+    have i_2 : (SecondCountableTopology Prop) → (T0Space Prop) → Cardinal.mk Prop ≤ 2 ^ Cardinal.continuum := by
+      intro h1 h2
+      exact (TopologyByExample.cardinalityAtMostTwoToContinuum_of_secondCountable_t0 : Cardinal.mk Prop ≤ 2 ^ Cardinal.continuum)
+    have v_cardinality_at_most_2_to_c : Cardinal.mk Prop ≤ 2 ^ Cardinal.continuum := (i_2 v_second_countable v_t0)
+    exact v_cardinality_at_most_2_to_c
+  rcases TopologyByExample.SmallCardinalities.classify_pair (X := X) h2 with h | h | h
+  · exact (TopologyByExample.cardinalityAtMostTwoToContinuum_iff h.some).2 s1
+  · exact (TopologyByExample.cardinalityAtMostTwoToContinuum_iff h.some).2 s2
+  · exact (TopologyByExample.cardinalityAtMostTwoToContinuum_iff h.some).2 s3
+-- two-point-characterisation ⇒ cardinality-at-most-c
+example (X : Type u) [TopologicalSpace X] [Nontrivial X] (h2 : ¬(3 ≤ Cardinal.mk X)) :
+    Cardinal.mk X ≤ Cardinal.continuum := by
+  have s1 : Cardinal.mk Bool ≤ Cardinal.continuum := by
+    have v_finite : Finite Bool := by
+      have h1 : Finite Bool := inferInstance
+      let : Finite Bool := h1
+      exact (by
+        let X := Bool
+        let h_finite := h1
+        exact (inferInstance))
+    have i_1 : (Finite Bool) → Countable Bool := by
+      intro h1
+      exact (inferInstance : Countable Bool)
+    have v_countable : Countable Bool := (i_1 v_finite)
+    have i_2 : (Countable Bool) → Cardinal.mk Bool < Cardinal.continuum := by
+      intro h1
+      exact (TopologyByExample.countable_cardinalityLessThanContinuum : Cardinal.mk Bool < Cardinal.continuum)
+    have v_cardinality_less_than_c : Cardinal.mk Bool < Cardinal.continuum := (i_2 v_countable)
+    have i_3 : (Cardinal.mk Bool < Cardinal.continuum) → Cardinal.mk Bool ≤ Cardinal.continuum := by
+      intro h1
+      exact (TopologyByExample.CompactHausdorff.cardinalityLessThanContinuum_le h1 : Cardinal.mk Bool ≤ Cardinal.continuum)
+    have v_cardinality_at_most_c : Cardinal.mk Bool ≤ Cardinal.continuum := (i_3 v_cardinality_less_than_c)
+    exact v_cardinality_at_most_c
+  have s2 : Cardinal.mk TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete ≤ Cardinal.continuum := by
+    have v_finite : Finite TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete := inferInstance
+    have i_1 : (Finite TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete) → Countable TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete := by
+      intro h1
+      exact (inferInstance : Countable TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete)
+    have v_countable : Countable TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete := (i_1 v_finite)
+    have i_2 : (Countable TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete) → Cardinal.mk TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete < Cardinal.continuum := by
+      intro h1
+      exact (TopologyByExample.countable_cardinalityLessThanContinuum : Cardinal.mk TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete < Cardinal.continuum)
+    have v_cardinality_less_than_c : Cardinal.mk TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete < Cardinal.continuum := (i_2 v_countable)
+    have i_3 : (Cardinal.mk TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete < Cardinal.continuum) → Cardinal.mk TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete ≤ Cardinal.continuum := by
+      intro h1
+      exact (TopologyByExample.CompactHausdorff.cardinalityLessThanContinuum_le h1 : Cardinal.mk TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete ≤ Cardinal.continuum)
+    have v_cardinality_at_most_c : Cardinal.mk TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete ≤ Cardinal.continuum := (i_3 v_cardinality_less_than_c)
+    exact v_cardinality_at_most_c
+  have s3 : Cardinal.mk Prop ≤ Cardinal.continuum := by
+    have v_finite : Finite Prop := inferInstance
+    have i_1 : (Finite Prop) → SecondCountableTopology Prop := by
+      intro h1
+      exact (inferInstance : SecondCountableTopology Prop)
+    have v_second_countable : SecondCountableTopology Prop := (i_1 v_finite)
+    have v_t0 : T0Space Prop := inferInstance
+    have i_2 : (SecondCountableTopology Prop) → (T0Space Prop) → Cardinal.mk Prop ≤ Cardinal.continuum := by
+      intro h1 h2
+      exact (TopologyByExample.CompactHausdorff.secondCountable_t0_cardinalityAtMostContinuum : Cardinal.mk Prop ≤ Cardinal.continuum)
+    have v_cardinality_at_most_c : Cardinal.mk Prop ≤ Cardinal.continuum := (i_2 v_second_countable v_t0)
+    exact v_cardinality_at_most_c
+  rcases TopologyByExample.SmallCardinalities.classify_pair (X := X) h2 with h | h | h
+  · exact (TopologyByExample.cardinalityAtMostContinuum_iff h.some).2 s1
+  · exact (TopologyByExample.cardinalityAtMostContinuum_iff h.some).2 s2
+  · exact (TopologyByExample.cardinalityAtMostContinuum_iff h.some).2 s3
+-- two-point-characterisation ⇒ ~cardinality-c
+example (X : Type u) [TopologicalSpace X] [Nontrivial X] (h2 : ¬(3 ≤ Cardinal.mk X)) :
+    ¬(Cardinal.mk X = Cardinal.continuum) := by
+  have s1 : ¬(Cardinal.mk Bool = Cardinal.continuum) := by
+    have v_finite : Finite Bool := by
+      have h1 : Finite Bool := inferInstance
+      let : Finite Bool := h1
+      exact (by
+        let X := Bool
+        let h_finite := h1
+        exact (inferInstance))
+    have i_1 : (Finite Bool) → Countable Bool := by
+      intro h1
+      exact (inferInstance : Countable Bool)
+    have v_countable : Countable Bool := (i_1 v_finite)
+    have i_2 : (Countable Bool) → Cardinal.mk Bool < Cardinal.continuum := by
+      intro h1
+      exact (TopologyByExample.countable_cardinalityLessThanContinuum : Cardinal.mk Bool < Cardinal.continuum)
+    have v_cardinality_less_than_c : Cardinal.mk Bool < Cardinal.continuum := (i_2 v_countable)
+    have i_3 : (Cardinal.mk Bool = Cardinal.continuum) → ¬(Cardinal.mk Bool < Cardinal.continuum) := by
+      intro h1
+      exact (TopologyByExample.cardinalityContinuum_not_less h1 : ¬(Cardinal.mk Bool < Cardinal.continuum))
+    have v_cardinality_c : ¬(Cardinal.mk Bool = Cardinal.continuum) := fun hj ↦ (i_3 hj) v_cardinality_less_than_c
+    exact v_cardinality_c
+  have s2 : ¬(Cardinal.mk TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete = Cardinal.continuum) := by
+    have v_finite : Finite TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete := inferInstance
+    have i_1 : (Finite TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete) → Countable TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete := by
+      intro h1
+      exact (inferInstance : Countable TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete)
+    have v_countable : Countable TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete := (i_1 v_finite)
+    have i_2 : (Countable TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete) → Cardinal.mk TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete < Cardinal.continuum := by
+      intro h1
+      exact (TopologyByExample.countable_cardinalityLessThanContinuum : Cardinal.mk TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete < Cardinal.continuum)
+    have v_cardinality_less_than_c : Cardinal.mk TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete < Cardinal.continuum := (i_2 v_countable)
+    have i_3 : (Cardinal.mk TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete = Cardinal.continuum) → ¬(Cardinal.mk TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete < Cardinal.continuum) := by
+      intro h1
+      exact (TopologyByExample.cardinalityContinuum_not_less h1 : ¬(Cardinal.mk TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete < Cardinal.continuum))
+    have v_cardinality_c : ¬(Cardinal.mk TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete = Cardinal.continuum) := fun hj ↦ (i_3 hj) v_cardinality_less_than_c
+    exact v_cardinality_c
+  have s3 : ¬(Cardinal.mk Prop = Cardinal.continuum) := by
+    have v_finite : Finite Prop := inferInstance
+    have i_1 : (Finite Prop) → Countable Prop := by
+      intro h1
+      exact (inferInstance : Countable Prop)
+    have v_countable : Countable Prop := (i_1 v_finite)
+    have i_2 : (Countable Prop) → Cardinal.mk Prop < Cardinal.continuum := by
+      intro h1
+      exact (TopologyByExample.countable_cardinalityLessThanContinuum : Cardinal.mk Prop < Cardinal.continuum)
+    have v_cardinality_less_than_c : Cardinal.mk Prop < Cardinal.continuum := (i_2 v_countable)
+    have i_3 : (Cardinal.mk Prop = Cardinal.continuum) → ¬(Cardinal.mk Prop < Cardinal.continuum) := by
+      intro h1
+      exact (TopologyByExample.cardinalityContinuum_not_less h1 : ¬(Cardinal.mk Prop < Cardinal.continuum))
+    have v_cardinality_c : ¬(Cardinal.mk Prop = Cardinal.continuum) := fun hj ↦ (i_3 hj) v_cardinality_less_than_c
+    exact v_cardinality_c
+  rcases TopologyByExample.SmallCardinalities.classify_pair (X := X) h2 with h | h | h
+  · exact fun hx ↦ s1 ((TopologyByExample.cardinalityContinuum_iff h.some).1 hx)
+  · exact fun hx ↦ s2 ((TopologyByExample.cardinalityContinuum_iff h.some).1 hx)
+  · exact fun hx ↦ s3 ((TopologyByExample.cardinalityContinuum_iff h.some).1 hx)
+-- two-point-characterisation ⇒ cardinality-less-than-2-to-c
+example (X : Type u) [TopologicalSpace X] [Nontrivial X] (h2 : ¬(3 ≤ Cardinal.mk X)) :
+    Cardinal.mk X < 2 ^ Cardinal.continuum := by
+  have s1 : Cardinal.mk Bool < 2 ^ Cardinal.continuum := by
+    have v_finite : Finite Bool := by
+      have h1 : Finite Bool := inferInstance
+      let : Finite Bool := h1
+      exact (by
+        let X := Bool
+        let h_finite := h1
+        exact (inferInstance))
+    have i_1 : (Finite Bool) → Countable Bool := by
+      intro h1
+      exact (inferInstance : Countable Bool)
+    have v_countable : Countable Bool := (i_1 v_finite)
+    have i_2 : (Countable Bool) → Cardinal.mk Bool < Cardinal.continuum := by
+      intro h1
+      exact (TopologyByExample.countable_cardinalityLessThanContinuum : Cardinal.mk Bool < Cardinal.continuum)
+    have v_cardinality_less_than_c : Cardinal.mk Bool < Cardinal.continuum := (i_2 v_countable)
+    have i_3 : (Cardinal.mk Bool < Cardinal.continuum) → Cardinal.mk Bool ≤ Cardinal.continuum := by
+      intro h1
+      exact (TopologyByExample.CompactHausdorff.cardinalityLessThanContinuum_le h1 : Cardinal.mk Bool ≤ Cardinal.continuum)
+    have v_cardinality_at_most_c : Cardinal.mk Bool ≤ Cardinal.continuum := (i_3 v_cardinality_less_than_c)
+    have i_4 : (Cardinal.mk Bool ≤ Cardinal.continuum) → Cardinal.mk Bool < 2 ^ Cardinal.continuum := by
+      intro h1
+      exact (TopologyByExample.ltPowerContinuum_of_le_continuum h1 : Cardinal.mk Bool < 2 ^ Cardinal.continuum)
+    have v_cardinality_less_than_2_to_c : Cardinal.mk Bool < 2 ^ Cardinal.continuum := (i_4 v_cardinality_at_most_c)
+    exact v_cardinality_less_than_2_to_c
+  have s2 : Cardinal.mk TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete < 2 ^ Cardinal.continuum := by
+    have v_finite : Finite TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete := inferInstance
+    have i_1 : (Finite TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete) → Countable TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete := by
+      intro h1
+      exact (inferInstance : Countable TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete)
+    have v_countable : Countable TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete := (i_1 v_finite)
+    have i_2 : (Countable TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete) → Cardinal.mk TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete < Cardinal.continuum := by
+      intro h1
+      exact (TopologyByExample.countable_cardinalityLessThanContinuum : Cardinal.mk TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete < Cardinal.continuum)
+    have v_cardinality_less_than_c : Cardinal.mk TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete < Cardinal.continuum := (i_2 v_countable)
+    have i_3 : (Cardinal.mk TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete < Cardinal.continuum) → Cardinal.mk TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete ≤ Cardinal.continuum := by
+      intro h1
+      exact (TopologyByExample.CompactHausdorff.cardinalityLessThanContinuum_le h1 : Cardinal.mk TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete ≤ Cardinal.continuum)
+    have v_cardinality_at_most_c : Cardinal.mk TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete ≤ Cardinal.continuum := (i_3 v_cardinality_less_than_c)
+    have i_4 : (Cardinal.mk TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete ≤ Cardinal.continuum) → Cardinal.mk TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete < 2 ^ Cardinal.continuum := by
+      intro h1
+      exact (TopologyByExample.ltPowerContinuum_of_le_continuum h1 : Cardinal.mk TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete < 2 ^ Cardinal.continuum)
+    have v_cardinality_less_than_2_to_c : Cardinal.mk TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete < 2 ^ Cardinal.continuum := (i_4 v_cardinality_at_most_c)
+    exact v_cardinality_less_than_2_to_c
+  have s3 : Cardinal.mk Prop < 2 ^ Cardinal.continuum := by
+    have v_finite : Finite Prop := inferInstance
+    have i_1 : (Finite Prop) → SecondCountableTopology Prop := by
+      intro h1
+      exact (inferInstance : SecondCountableTopology Prop)
+    have v_second_countable : SecondCountableTopology Prop := (i_1 v_finite)
+    have v_t0 : T0Space Prop := inferInstance
+    have i_2 : (SecondCountableTopology Prop) → (T0Space Prop) → Cardinal.mk Prop ≤ Cardinal.continuum := by
+      intro h1 h2
+      exact (TopologyByExample.CompactHausdorff.secondCountable_t0_cardinalityAtMostContinuum : Cardinal.mk Prop ≤ Cardinal.continuum)
+    have v_cardinality_at_most_c : Cardinal.mk Prop ≤ Cardinal.continuum := (i_2 v_second_countable v_t0)
+    have i_3 : (Cardinal.mk Prop ≤ Cardinal.continuum) → Cardinal.mk Prop < 2 ^ Cardinal.continuum := by
+      intro h1
+      exact (TopologyByExample.ltPowerContinuum_of_le_continuum h1 : Cardinal.mk Prop < 2 ^ Cardinal.continuum)
+    have v_cardinality_less_than_2_to_c : Cardinal.mk Prop < 2 ^ Cardinal.continuum := (i_3 v_cardinality_at_most_c)
+    exact v_cardinality_less_than_2_to_c
+  rcases TopologyByExample.SmallCardinalities.classify_pair (X := X) h2 with h | h | h
+  · exact (TopologyByExample.Homeomorph.ltPowerContinuum_iff h.some).2 s1
+  · exact (TopologyByExample.Homeomorph.ltPowerContinuum_iff h.some).2 s2
+  · exact (TopologyByExample.Homeomorph.ltPowerContinuum_iff h.some).2 s3
+-- two-point-characterisation ⇒ cardinality-less-than-c
+example (X : Type u) [TopologicalSpace X] [Nontrivial X] (h2 : ¬(3 ≤ Cardinal.mk X)) :
+    Cardinal.mk X < Cardinal.continuum := by
+  have s1 : Cardinal.mk Bool < Cardinal.continuum := by
+    have v_finite : Finite Bool := by
+      have h1 : Finite Bool := inferInstance
+      let : Finite Bool := h1
+      exact (by
+        let X := Bool
+        let h_finite := h1
+        exact (inferInstance))
+    have i_1 : (Finite Bool) → Countable Bool := by
+      intro h1
+      exact (inferInstance : Countable Bool)
+    have v_countable : Countable Bool := (i_1 v_finite)
+    have i_2 : (Countable Bool) → Cardinal.mk Bool < Cardinal.continuum := by
+      intro h1
+      exact (TopologyByExample.countable_cardinalityLessThanContinuum : Cardinal.mk Bool < Cardinal.continuum)
+    have v_cardinality_less_than_c : Cardinal.mk Bool < Cardinal.continuum := (i_2 v_countable)
+    exact v_cardinality_less_than_c
+  have s2 : Cardinal.mk TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete < Cardinal.continuum := by
+    have v_finite : Finite TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete := inferInstance
+    have i_1 : (Finite TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete) → Countable TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete := by
+      intro h1
+      exact (inferInstance : Countable TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete)
+    have v_countable : Countable TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete := (i_1 v_finite)
+    have i_2 : (Countable TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete) → Cardinal.mk TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete < Cardinal.continuum := by
+      intro h1
+      exact (TopologyByExample.countable_cardinalityLessThanContinuum : Cardinal.mk TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete < Cardinal.continuum)
+    have v_cardinality_less_than_c : Cardinal.mk TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete < Cardinal.continuum := (i_2 v_countable)
+    exact v_cardinality_less_than_c
+  have s3 : Cardinal.mk Prop < Cardinal.continuum := by
+    have v_finite : Finite Prop := inferInstance
+    have i_1 : (Finite Prop) → Countable Prop := by
+      intro h1
+      exact (inferInstance : Countable Prop)
+    have v_countable : Countable Prop := (i_1 v_finite)
+    have i_2 : (Countable Prop) → Cardinal.mk Prop < Cardinal.continuum := by
+      intro h1
+      exact (TopologyByExample.countable_cardinalityLessThanContinuum : Cardinal.mk Prop < Cardinal.continuum)
+    have v_cardinality_less_than_c : Cardinal.mk Prop < Cardinal.continuum := (i_2 v_countable)
+    exact v_cardinality_less_than_c
+  rcases TopologyByExample.SmallCardinalities.classify_pair (X := X) h2 with h | h | h
+  · exact (TopologyByExample.cardinalityLessThanContinuum_iff h.some).2 s1
+  · exact (TopologyByExample.cardinalityLessThanContinuum_iff h.some).2 s2
+  · exact (TopologyByExample.cardinalityLessThanContinuum_iff h.some).2 s3
+-- two-point-characterisation ⇒ ~closed-discrete-continuum
+example (X : Type u) [TopologicalSpace X] [Nontrivial X] (h2 : ¬(3 ≤ Cardinal.mk X)) :
+    ¬(∃ s : Set X, IsClosed s ∧ IsDiscrete s ∧ Cardinal.continuum ≤ Cardinal.mk s) := by
+  have s1 : ¬(∃ s : Set Bool, IsClosed s ∧ IsDiscrete s ∧ Cardinal.continuum ≤ Cardinal.mk s) := by
+    have v_finite : Finite Bool := by
+      have h1 : Finite Bool := inferInstance
+      let : Finite Bool := h1
+      exact (by
+        let X := Bool
+        let h_finite := h1
+        exact (inferInstance))
+    have i_1 : (Finite Bool) → Countable Bool := by
+      intro h1
+      exact (inferInstance : Countable Bool)
+    have v_countable : Countable Bool := (i_1 v_finite)
+    have i_2 : (Countable Bool) → Cardinal.mk Bool < Cardinal.continuum := by
+      intro h1
+      exact (TopologyByExample.countable_cardinalityLessThanContinuum : Cardinal.mk Bool < Cardinal.continuum)
+    have v_cardinality_less_than_c : Cardinal.mk Bool < Cardinal.continuum := (i_2 v_countable)
+    have i_3 : (Cardinal.mk Bool < Cardinal.continuum) → ¬(∃ s : Set Bool, IsClosed s ∧ IsDiscrete s ∧ Cardinal.continuum ≤ Cardinal.mk s) := by
+      intro h1
+      exact (TopologyByExample.SizeTwoGapResolutions.not_closedDiscreteContinuum_of_cardinalityLessThanContinuum h1 : ¬(∃ s : Set Bool, IsClosed s ∧ IsDiscrete s ∧ Cardinal.continuum ≤ Cardinal.mk s))
+    have v_closed_discrete_continuum : ¬(∃ s : Set Bool, IsClosed s ∧ IsDiscrete s ∧ Cardinal.continuum ≤ Cardinal.mk s) := (i_3 v_cardinality_less_than_c)
+    exact v_closed_discrete_continuum
+  have s2 : ¬(∃ s : Set TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete, IsClosed s ∧ IsDiscrete s ∧ Cardinal.continuum ≤ Cardinal.mk s) := by
+    have v_finite : Finite TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete := inferInstance
+    have i_1 : (Finite TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete) → Countable TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete := by
+      intro h1
+      exact (inferInstance : Countable TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete)
+    have v_countable : Countable TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete := (i_1 v_finite)
+    have i_2 : (Countable TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete) → Cardinal.mk TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete < Cardinal.continuum := by
+      intro h1
+      exact (TopologyByExample.countable_cardinalityLessThanContinuum : Cardinal.mk TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete < Cardinal.continuum)
+    have v_cardinality_less_than_c : Cardinal.mk TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete < Cardinal.continuum := (i_2 v_countable)
+    have i_3 : (Cardinal.mk TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete < Cardinal.continuum) → ¬(∃ s : Set TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete, IsClosed s ∧ IsDiscrete s ∧ Cardinal.continuum ≤ Cardinal.mk s) := by
+      intro h1
+      exact (TopologyByExample.SizeTwoGapResolutions.not_closedDiscreteContinuum_of_cardinalityLessThanContinuum h1 : ¬(∃ s : Set TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete, IsClosed s ∧ IsDiscrete s ∧ Cardinal.continuum ≤ Cardinal.mk s))
+    have v_closed_discrete_continuum : ¬(∃ s : Set TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete, IsClosed s ∧ IsDiscrete s ∧ Cardinal.continuum ≤ Cardinal.mk s) := (i_3 v_cardinality_less_than_c)
+    exact v_closed_discrete_continuum
+  have s3 : ¬(∃ s : Set Prop, IsClosed s ∧ IsDiscrete s ∧ Cardinal.continuum ≤ Cardinal.mk s) := by
+    have v_finite : Finite Prop := inferInstance
+    have i_1 : (Finite Prop) → Countable Prop := by
+      intro h1
+      exact (inferInstance : Countable Prop)
+    have v_countable : Countable Prop := (i_1 v_finite)
+    have i_2 : (Countable Prop) → Cardinal.mk Prop < Cardinal.continuum := by
+      intro h1
+      exact (TopologyByExample.countable_cardinalityLessThanContinuum : Cardinal.mk Prop < Cardinal.continuum)
+    have v_cardinality_less_than_c : Cardinal.mk Prop < Cardinal.continuum := (i_2 v_countable)
+    have i_3 : (Cardinal.mk Prop < Cardinal.continuum) → ¬(∃ s : Set Prop, IsClosed s ∧ IsDiscrete s ∧ Cardinal.continuum ≤ Cardinal.mk s) := by
+      intro h1
+      exact (TopologyByExample.SizeTwoGapResolutions.not_closedDiscreteContinuum_of_cardinalityLessThanContinuum h1 : ¬(∃ s : Set Prop, IsClosed s ∧ IsDiscrete s ∧ Cardinal.continuum ≤ Cardinal.mk s))
+    have v_closed_discrete_continuum : ¬(∃ s : Set Prop, IsClosed s ∧ IsDiscrete s ∧ Cardinal.continuum ≤ Cardinal.mk s) := (i_3 v_cardinality_less_than_c)
+    exact v_closed_discrete_continuum
+  rcases TopologyByExample.SmallCardinalities.classify_pair (X := X) h2 with h | h | h
+  · exact fun hx ↦ s1 ((TopologyByExample.Homeomorph.exists_closed_discrete_continuum_le_iff h.some).1 hx)
+  · exact fun hx ↦ s2 ((TopologyByExample.Homeomorph.exists_closed_discrete_continuum_le_iff h.some).1 hx)
+  · exact fun hx ↦ s3 ((TopologyByExample.Homeomorph.exists_closed_discrete_continuum_le_iff h.some).1 hx)
+-- two-point-characterisation ⇒ coherent
+example (X : Type u) [TopologicalSpace X] [Nontrivial X] (h2 : ¬(3 ≤ Cardinal.mk X)) :
+    TopologyByExample.CoherentSpace X := by
+  have s1 : TopologyByExample.CoherentSpace Bool := by
+    have v_finite : Finite Bool := by
+      have h1 : Finite Bool := inferInstance
+      let : Finite Bool := h1
+      exact (by
+        let X := Bool
+        let h_finite := h1
+        exact (inferInstance))
+    have i_1 : (Finite Bool) → TopologyByExample.AnticompactSpace Bool := by
+      intro h1
+      exact (TopologyByExample.AnticompactSpace.of_finite : TopologyByExample.AnticompactSpace Bool)
+    have v_anticompact : TopologyByExample.AnticompactSpace Bool := (i_1 v_finite)
+    have i_2 : (TopologyByExample.AnticompactSpace Bool) → TopologyByExample.CoherentSpace Bool := by
+      intro h1
+      exact (TopologyByExample.coherentSpace_of_anticompactSpace : TopologyByExample.CoherentSpace Bool)
+    have v_coherent : TopologyByExample.CoherentSpace Bool := (i_2 v_anticompact)
+    exact v_coherent
+  have s2 : TopologyByExample.CoherentSpace TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete := by
+    have v_finite : Finite TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete := inferInstance
+    have i_1 : (Finite TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete) → TopologyByExample.AnticompactSpace TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete := by
+      intro h1
+      exact (TopologyByExample.AnticompactSpace.of_finite : TopologyByExample.AnticompactSpace TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete)
+    have v_anticompact : TopologyByExample.AnticompactSpace TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete := (i_1 v_finite)
+    have i_2 : (TopologyByExample.AnticompactSpace TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete) → TopologyByExample.CoherentSpace TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete := by
+      intro h1
+      exact (TopologyByExample.coherentSpace_of_anticompactSpace : TopologyByExample.CoherentSpace TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete)
+    have v_coherent : TopologyByExample.CoherentSpace TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete := (i_2 v_anticompact)
+    exact v_coherent
+  have s3 : TopologyByExample.CoherentSpace Prop := by
+    have v_completely_normal : CompletelyNormalSpace Prop := inferInstance
+    have i_1 : (CompletelyNormalSpace Prop) → TopologyByExample.CoherentSpace Prop := by
+      intro h1
+      exact (TopologyByExample.CompletelyNormalSpace.coherentSpace : TopologyByExample.CoherentSpace Prop)
+    have v_coherent : TopologyByExample.CoherentSpace Prop := (i_1 v_completely_normal)
+    exact v_coherent
+  rcases TopologyByExample.SmallCardinalities.classify_pair (X := X) h2 with h | h | h
+  · exact (TopologyByExample.Homeomorph.coherentSpace_iff h.some).2 s1
+  · exact (TopologyByExample.Homeomorph.coherentSpace_iff h.some).2 s2
+  · exact (TopologyByExample.Homeomorph.coherentSpace_iff h.some).2 s3
+-- two-point-characterisation ⇒ collectionwise-hausdorff
+example (X : Type u) [TopologicalSpace X] [Nontrivial X] (h2 : ¬(3 ≤ Cardinal.mk X)) :
+    TopologyByExample.CollectionwiseHausdorffSpace X := by
+  have s1 : TopologyByExample.CollectionwiseHausdorffSpace Bool := by
+    have v_at_least_three_points : ¬(3 ≤ Cardinal.mk Bool) := TopologyByExample.SmallCardinalities.not_three Cardinal.mk_bool
+    have i_1 : (¬(3 ≤ Cardinal.mk Bool)) → TopologyByExample.CollectionwiseHausdorffSpace Bool := by
+      intro h1
+      exact (TopologyByExample.CollectionwiseHausdorffSpace.of_small h1 : TopologyByExample.CollectionwiseHausdorffSpace Bool)
+    have v_collectionwise_hausdorff : TopologyByExample.CollectionwiseHausdorffSpace Bool := (i_1 v_at_least_three_points)
+    exact v_collectionwise_hausdorff
+  have s2 : TopologyByExample.CollectionwiseHausdorffSpace TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete := by
+    have v_at_least_three_points : ¬(3 ≤ Cardinal.mk TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete) := TopologyByExample.SmallCardinalities.not_three TopologyByExample.SmallCardinalities.pair
+    have i_1 : (¬(3 ≤ Cardinal.mk TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete)) → TopologyByExample.CollectionwiseHausdorffSpace TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete := by
+      intro h1
+      exact (TopologyByExample.CollectionwiseHausdorffSpace.of_small h1 : TopologyByExample.CollectionwiseHausdorffSpace TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete)
+    have v_collectionwise_hausdorff : TopologyByExample.CollectionwiseHausdorffSpace TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete := (i_1 v_at_least_three_points)
+    exact v_collectionwise_hausdorff
+  have s3 : TopologyByExample.CollectionwiseHausdorffSpace Prop := by
+    have v_at_least_three_points : ¬(3 ≤ Cardinal.mk Prop) := TopologyByExample.SmallCardinalities.not_three Cardinal.mk_Prop
+    have i_1 : (¬(3 ≤ Cardinal.mk Prop)) → TopologyByExample.CollectionwiseHausdorffSpace Prop := by
+      intro h1
+      exact (TopologyByExample.CollectionwiseHausdorffSpace.of_small h1 : TopologyByExample.CollectionwiseHausdorffSpace Prop)
+    have v_collectionwise_hausdorff : TopologyByExample.CollectionwiseHausdorffSpace Prop := (i_1 v_at_least_three_points)
+    exact v_collectionwise_hausdorff
+  rcases TopologyByExample.SmallCardinalities.classify_pair (X := X) h2 with h | h | h
+  · exact (TopologyByExample.Homeomorph.collectionwiseHausdorff_iff h.some).2 s1
+  · exact (TopologyByExample.Homeomorph.collectionwiseHausdorff_iff h.some).2 s2
+  · exact (TopologyByExample.Homeomorph.collectionwiseHausdorff_iff h.some).2 s3
+-- two-point-characterisation ⇒ collectionwise-normal
+example (X : Type u) [TopologicalSpace X] [Nontrivial X] (h2 : ¬(3 ≤ Cardinal.mk X)) :
+    TopologyByExample.CollectionwiseNormalSpace X := by
+  have s1 : TopologyByExample.CollectionwiseNormalSpace Bool := by
+    have v_discrete : DiscreteTopology Bool := by
+      exact (by
+        let X := Bool
+        exact (inferInstance))
+    have i_1 : (DiscreteTopology Bool) → TopologyByExample.FullyT4Space Bool := by
+      intro h1
+      exact (inferInstance : TopologyByExample.FullyT4Space Bool)
+    have v_fully_t4 : TopologyByExample.FullyT4Space Bool := (i_1 v_discrete)
+    have i_2 : (TopologyByExample.FullyT4Space Bool) → TopologyByExample.StronglyCollectionwiseNormalSpace Bool := by
+      intro h1
+      exact (TopologyByExample.strongCollectionwise_of_fullyT4 : TopologyByExample.StronglyCollectionwiseNormalSpace Bool)
+    have v_strongly_collectionwise_normal : TopologyByExample.StronglyCollectionwiseNormalSpace Bool := (i_2 v_fully_t4)
+    have i_3 : (TopologyByExample.StronglyCollectionwiseNormalSpace Bool) → TopologyByExample.CollectionwiseNormalSpace Bool := by
+      intro h1
+      exact (TopologyByExample.collectionwise_of_strongCollectionwise : TopologyByExample.CollectionwiseNormalSpace Bool)
+    have v_collectionwise_normal : TopologyByExample.CollectionwiseNormalSpace Bool := (i_3 v_strongly_collectionwise_normal)
+    exact v_collectionwise_normal
+  have s2 : TopologyByExample.CollectionwiseNormalSpace TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete := by
+    have v_indiscrete : IndiscreteTopology TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete := inferInstance
+    have i_1 : (IndiscreteTopology TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete) → TopologyByExample.UltraconnectedSpace TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete := by
+      intro h1
+      exact (inferInstance : TopologyByExample.UltraconnectedSpace TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete)
+    have v_ultraconnected : TopologyByExample.UltraconnectedSpace TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete := (i_1 v_indiscrete)
+    have i_2 : (TopologyByExample.UltraconnectedSpace TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete) → TopologyByExample.StronglyCollectionwiseNormalSpace TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete := by
+      intro h1
+      exact (TopologyByExample.SatV3.stronglyCollectionwiseNormalSpace_of_ultraconnected : TopologyByExample.StronglyCollectionwiseNormalSpace TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete)
+    have v_strongly_collectionwise_normal : TopologyByExample.StronglyCollectionwiseNormalSpace TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete := (i_2 v_ultraconnected)
+    have i_3 : (TopologyByExample.StronglyCollectionwiseNormalSpace TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete) → TopologyByExample.CollectionwiseNormalSpace TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete := by
+      intro h1
+      exact (TopologyByExample.collectionwise_of_strongCollectionwise : TopologyByExample.CollectionwiseNormalSpace TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete)
+    have v_collectionwise_normal : TopologyByExample.CollectionwiseNormalSpace TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete := (i_3 v_strongly_collectionwise_normal)
+    exact v_collectionwise_normal
+  have s3 : TopologyByExample.CollectionwiseNormalSpace Prop := by
+    have v_hyperconnected : PreirreducibleSpace Prop := TopologyByExample.Sierpinski.preirreducibleSpace
+    have v_completely_normal : CompletelyNormalSpace Prop := inferInstance
+    have i_1 : (PreirreducibleSpace Prop) → (CompletelyNormalSpace Prop) → TopologyByExample.HereditarilyConnectedSpace Prop := by
+      intro h1 h2
+      exact (TopologyByExample.hereditarilyConnectedSpace_of_preirreducibleSpace_of_completelyNormalSpace : TopologyByExample.HereditarilyConnectedSpace Prop)
+    have v_hereditarily_connected : TopologyByExample.HereditarilyConnectedSpace Prop := (i_1 v_hyperconnected v_completely_normal)
+    have i_2 : (TopologyByExample.HereditarilyConnectedSpace Prop) → TopologyByExample.HereditarilyCollectionwiseNormalSpace Prop := by
+      intro h1
+      exact (TopologyByExample.SatV3.hereditarilyCollectionwiseNormalSpace_of_hereditarilyConnected : TopologyByExample.HereditarilyCollectionwiseNormalSpace Prop)
+    have v_hereditarily_collectionwise_normal : TopologyByExample.HereditarilyCollectionwiseNormalSpace Prop := (i_2 v_hereditarily_connected)
+    have i_3 : (TopologyByExample.HereditarilyCollectionwiseNormalSpace Prop) → TopologyByExample.CollectionwiseNormalSpace Prop := by
+      intro h1
+      exact (TopologyByExample.collectionwise_of_hereditary : TopologyByExample.CollectionwiseNormalSpace Prop)
+    have v_collectionwise_normal : TopologyByExample.CollectionwiseNormalSpace Prop := (i_3 v_hereditarily_collectionwise_normal)
+    exact v_collectionwise_normal
+  rcases TopologyByExample.SmallCardinalities.classify_pair (X := X) h2 with h | h | h
+  · exact (TopologyByExample.Homeomorph.collectionwiseNormal_iff h.some).2 s1
+  · exact (TopologyByExample.Homeomorph.collectionwiseNormal_iff h.some).2 s2
+  · exact (TopologyByExample.Homeomorph.collectionwiseNormal_iff h.some).2 s3
+-- two-point-characterisation ⇒ compact-open-basis
+example (X : Type u) [TopologicalSpace X] [Nontrivial X] (h2 : ¬(3 ≤ Cardinal.mk X)) :
+    PrespectralSpace X := by
+  have s1 : PrespectralSpace Bool := by
+    have v_finite : Finite Bool := by
+      have h1 : Finite Bool := inferInstance
+      let : Finite Bool := h1
+      exact (by
+        let X := Bool
+        let h_finite := h1
+        exact (inferInstance))
+    have i_1 : (Finite Bool) → TopologicalSpace.NoetherianSpace Bool := by
+      intro h1
+      exact (inferInstance : TopologicalSpace.NoetherianSpace Bool)
+    have v_noetherian : TopologicalSpace.NoetherianSpace Bool := (i_1 v_finite)
+    have i_2 : (TopologicalSpace.NoetherianSpace Bool) → PrespectralSpace Bool := by
+      intro h1
+      exact (inferInstance : PrespectralSpace Bool)
+    have v_compact_open_basis : PrespectralSpace Bool := (i_2 v_noetherian)
+    exact v_compact_open_basis
+  have s2 : PrespectralSpace TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete := by
+    have v_finite : Finite TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete := inferInstance
+    have i_1 : (Finite TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete) → TopologicalSpace.NoetherianSpace TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete := by
+      intro h1
+      exact (inferInstance : TopologicalSpace.NoetherianSpace TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete)
+    have v_noetherian : TopologicalSpace.NoetherianSpace TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete := (i_1 v_finite)
+    have i_2 : (TopologicalSpace.NoetherianSpace TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete) → PrespectralSpace TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete := by
+      intro h1
+      exact (inferInstance : PrespectralSpace TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete)
+    have v_compact_open_basis : PrespectralSpace TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete := (i_2 v_noetherian)
+    exact v_compact_open_basis
+  have s3 : PrespectralSpace Prop := by
+    have v_finite : Finite Prop := inferInstance
+    have i_1 : (Finite Prop) → TopologicalSpace.NoetherianSpace Prop := by
+      intro h1
+      exact (inferInstance : TopologicalSpace.NoetherianSpace Prop)
+    have v_noetherian : TopologicalSpace.NoetherianSpace Prop := (i_1 v_finite)
+    have i_2 : (TopologicalSpace.NoetherianSpace Prop) → PrespectralSpace Prop := by
+      intro h1
+      exact (inferInstance : PrespectralSpace Prop)
+    have v_compact_open_basis : PrespectralSpace Prop := (i_2 v_noetherian)
+    exact v_compact_open_basis
+  rcases TopologyByExample.SmallCardinalities.classify_pair (X := X) h2 with h | h | h
+  · exact (TopologyByExample.Homeomorph.prespectralSpace_iff h.some).2 s1
+  · exact (TopologyByExample.Homeomorph.prespectralSpace_iff h.some).2 s2
+  · exact (TopologyByExample.Homeomorph.prespectralSpace_iff h.some).2 s3
+-- two-point-characterisation ⇒ compact-open-homeo-group
+example (X : Type u) [TopologicalSpace X] [Nontrivial X] (h2 : ¬(3 ≤ Cardinal.mk X)) :
+    TopologyByExample.CompactOpenHomeoGroup X := by
+  have s1 : TopologyByExample.CompactOpenHomeoGroup Bool := by
+    have v_discrete : DiscreteTopology Bool := by
+      exact (by
+        let X := Bool
+        exact (inferInstance))
+    have i_1 : (DiscreteTopology Bool) → TopologyByExample.CompactOpenHomeoGroup Bool := by
+      intro h1
+      exact (TopologyByExample.HomeoGroups.discrete_compactOpenHomeoGroup : TopologyByExample.CompactOpenHomeoGroup Bool)
+    have v_compact_open_homeo_group : TopologyByExample.CompactOpenHomeoGroup Bool := (i_1 v_discrete)
+    exact v_compact_open_homeo_group
+  have s2 : TopologyByExample.CompactOpenHomeoGroup TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete := by
+    have v_finite : Finite TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete := inferInstance
+    have i_1 : (Finite TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete) → TopologyByExample.CompactOpenHomeoGroup TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete := by
+      intro h1
+      exact (TopologyByExample.finite_compactOpenHomeoGroup : TopologyByExample.CompactOpenHomeoGroup TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete)
+    have v_compact_open_homeo_group : TopologyByExample.CompactOpenHomeoGroup TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete := (i_1 v_finite)
+    exact v_compact_open_homeo_group
+  have s3 : TopologyByExample.CompactOpenHomeoGroup Prop := by
+    have v_finite : Finite Prop := inferInstance
+    have i_1 : (Finite Prop) → TopologyByExample.CompactOpenHomeoGroup Prop := by
+      intro h1
+      exact (TopologyByExample.finite_compactOpenHomeoGroup : TopologyByExample.CompactOpenHomeoGroup Prop)
+    have v_compact_open_homeo_group : TopologyByExample.CompactOpenHomeoGroup Prop := (i_1 v_finite)
+    exact v_compact_open_homeo_group
+  rcases TopologyByExample.SmallCardinalities.classify_pair (X := X) h2 with h | h | h
+  · exact (TopologyByExample.Homeomorph.compactOpenHomeoGroup_iff h.some).2 s1
+  · exact (TopologyByExample.Homeomorph.compactOpenHomeoGroup_iff h.some).2 s2
+  · exact (TopologyByExample.Homeomorph.compactOpenHomeoGroup_iff h.some).2 s3
+-- two-point-characterisation ⇒ compact
+example (X : Type u) [TopologicalSpace X] [Nontrivial X] (h2 : ¬(3 ≤ Cardinal.mk X)) :
+    CompactSpace X := by
+  have s1 : CompactSpace Bool := by
+    have v_finite : Finite Bool := by
+      have h1 : Finite Bool := inferInstance
+      let : Finite Bool := h1
+      exact (by
+        let X := Bool
+        let h_finite := h1
+        exact (inferInstance))
+    have i_1 : (Finite Bool) → CompactSpace Bool := by
+      intro h1
+      exact (Finite.compactSpace : CompactSpace Bool)
+    have v_compact : CompactSpace Bool := (i_1 v_finite)
+    exact v_compact
+  have s2 : CompactSpace TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete := by
+    have v_finite : Finite TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete := inferInstance
+    have i_1 : (Finite TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete) → CompactSpace TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete := by
+      intro h1
+      exact (Finite.compactSpace : CompactSpace TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete)
+    have v_compact : CompactSpace TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete := (i_1 v_finite)
+    exact v_compact
+  have s3 : CompactSpace Prop := by
+    have v_finite : Finite Prop := inferInstance
+    have i_1 : (Finite Prop) → CompactSpace Prop := by
+      intro h1
+      exact (Finite.compactSpace : CompactSpace Prop)
+    have v_compact : CompactSpace Prop := (i_1 v_finite)
+    exact v_compact
+  rcases TopologyByExample.SmallCardinalities.classify_pair (X := X) h2 with h | h | h
+  · exact (TopologyByExample.Homeomorph.compactSpace_iff h.some).2 s1
+  · exact (TopologyByExample.Homeomorph.compactSpace_iff h.some).2 s2
+  · exact (TopologyByExample.Homeomorph.compactSpace_iff h.some).2 s3
+-- two-point-characterisation ⇒ completely-normal
+example (X : Type u) [TopologicalSpace X] [Nontrivial X] (h2 : ¬(3 ≤ Cardinal.mk X)) :
+    CompletelyNormalSpace X := by
+  have s1 : CompletelyNormalSpace Bool := by
+    have v_discrete : DiscreteTopology Bool := by
+      exact (by
+        let X := Bool
+        exact (inferInstance))
+    have i_1 : (DiscreteTopology Bool) → ∃ o : LinearOrder Bool, @OrderTopology Bool _ o.toPreorder := by
+      intro h1
+      exact (TopologyByExample.discrete_linearlyOrderable : ∃ o : LinearOrder Bool, @OrderTopology Bool _ o.toPreorder)
+    have v_linearly_orderable : ∃ o : LinearOrder Bool, @OrderTopology Bool _ o.toPreorder := (i_1 v_discrete)
+    have i_2 : (∃ o : LinearOrder Bool, @OrderTopology Bool _ o.toPreorder) → CompletelyNormalSpace Bool := by
+      intro h1
+      exact (by obtain ⟨o, h⟩ := h1; exact @OrderTopology.completelyNormalSpace Bool o _ h : CompletelyNormalSpace Bool)
+    have v_completely_normal : CompletelyNormalSpace Bool := (i_2 v_linearly_orderable)
+    exact v_completely_normal
+  have s2 : CompletelyNormalSpace TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete := by
+    have v_indiscrete : IndiscreteTopology TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete := inferInstance
+    have i_1 : (IndiscreteTopology TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete) → PerfectlyNormalSpace TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete := by
+      intro h1
+      exact (TopologyByExample.IndiscreteTopology.perfectlyNormalSpace : PerfectlyNormalSpace TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete)
+    have v_perfectly_normal : PerfectlyNormalSpace TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete := (i_1 v_indiscrete)
+    have i_2 : (PerfectlyNormalSpace TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete) → CompletelyNormalSpace TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete := by
+      intro h1
+      exact (inferInstance : CompletelyNormalSpace TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete)
+    have v_completely_normal : CompletelyNormalSpace TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete := (i_2 v_perfectly_normal)
+    exact v_completely_normal
+  have s3 : CompletelyNormalSpace Prop := by
+    have v_completely_normal : CompletelyNormalSpace Prop := inferInstance
+    exact v_completely_normal
+  rcases TopologyByExample.SmallCardinalities.classify_pair (X := X) h2 with h | h | h
+  · exact (TopologyByExample.Homeomorph.completelyNormalSpace_iff h.some).2 s1
+  · exact (TopologyByExample.Homeomorph.completelyNormalSpace_iff h.some).2 s2
+  · exact (TopologyByExample.Homeomorph.completelyNormalSpace_iff h.some).2 s3
+-- two-point-characterisation ⇒ connected-quasicomponents
+example (X : Type u) [TopologicalSpace X] [Nontrivial X] (h2 : ¬(3 ≤ Cardinal.mk X)) :
+    TopologyByExample.ConnectedQuasicomponents X := by
+  have s1 : TopologyByExample.ConnectedQuasicomponents Bool := by
+    have v_discrete : DiscreteTopology Bool := by
+      exact (by
+        let X := Bool
+        exact (inferInstance))
+    have i_1 : (DiscreteTopology Bool) → ZeroDimensionalSpace Bool := by
+      intro h1
+      exact (inferInstance : ZeroDimensionalSpace Bool)
+    have v_zero_dimensional : ZeroDimensionalSpace Bool := (i_1 v_discrete)
+    have i_2 : (ZeroDimensionalSpace Bool) → TopologyByExample.ConnectedQuasicomponents Bool := by
+      intro h1
+      exact (TopologyByExample.ConnectedQuasicomponents.of_zeroDimensional : TopologyByExample.ConnectedQuasicomponents Bool)
+    have v_connected_quasicomponents : TopologyByExample.ConnectedQuasicomponents Bool := (i_2 v_zero_dimensional)
+    exact v_connected_quasicomponents
+  have s2 : TopologyByExample.ConnectedQuasicomponents TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete := by
+    have v_indiscrete : IndiscreteTopology TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete := inferInstance
+    have i_1 : (IndiscreteTopology TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete) → ZeroDimensionalSpace TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete := by
+      intro h1
+      exact (inferInstance : ZeroDimensionalSpace TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete)
+    have v_zero_dimensional : ZeroDimensionalSpace TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete := (i_1 v_indiscrete)
+    have i_2 : (ZeroDimensionalSpace TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete) → TopologyByExample.ConnectedQuasicomponents TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete := by
+      intro h1
+      exact (TopologyByExample.ConnectedQuasicomponents.of_zeroDimensional : TopologyByExample.ConnectedQuasicomponents TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete)
+    have v_connected_quasicomponents : TopologyByExample.ConnectedQuasicomponents TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete := (i_2 v_zero_dimensional)
+    exact v_connected_quasicomponents
+  have s3 : TopologyByExample.ConnectedQuasicomponents Prop := by
+    have v_almost_discrete : TopologyByExample.AlmostDiscreteSpace Prop := TopologyByExample.sierpinski_almost
+    have i_1 : (TopologyByExample.AlmostDiscreteSpace Prop) → TopologyByExample.ConnectedQuasicomponents Prop := by
+      intro h1
+      exact (TopologyByExample.AlmostDiscreteSpace.connectedQuasicomponents : TopologyByExample.ConnectedQuasicomponents Prop)
+    have v_connected_quasicomponents : TopologyByExample.ConnectedQuasicomponents Prop := (i_1 v_almost_discrete)
+    exact v_connected_quasicomponents
+  rcases TopologyByExample.SmallCardinalities.classify_pair (X := X) h2 with h | h | h
+  · exact (TopologyByExample.ConnectedQuasicomponents.invariant h.some).2 s1
+  · exact (TopologyByExample.ConnectedQuasicomponents.invariant h.some).2 s2
+  · exact (TopologyByExample.ConnectedQuasicomponents.invariant h.some).2 s3
+-- two-point-characterisation ⇒ ~contains-beta-nat
+example (X : Type u) [TopologicalSpace X] [Nontrivial X] (h2 : ¬(3 ≤ Cardinal.mk X)) :
+    ¬(TopologyByExample.ContainsBetaNat X) := by
+  have s1 : ¬(TopologyByExample.ContainsBetaNat Bool) := by
+    have v_discrete : DiscreteTopology Bool := by
+      exact (by
+        let X := Bool
+        exact (inferInstance))
+    have i_1 : (DiscreteTopology Bool) → TopologyByExample.ScatteredSpace Bool := by
+      intro h1
+      exact (inferInstance : TopologyByExample.ScatteredSpace Bool)
+    have v_scattered : TopologyByExample.ScatteredSpace Bool := (i_1 v_discrete)
+    have i_2 : (TopologyByExample.ContainsBetaNat Bool) → ¬(TopologyByExample.ScatteredSpace Bool) := by
+      intro h1
+      exact (TopologyByExample.SizeTwoGapResolutions.not_scatteredSpace_of_containsBetaNat : ¬(TopologyByExample.ScatteredSpace Bool))
+    have v_contains_beta_nat : ¬(TopologyByExample.ContainsBetaNat Bool) := fun hj ↦ (i_2 hj) v_scattered
+    exact v_contains_beta_nat
+  have s2 : ¬(TopologyByExample.ContainsBetaNat TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete) := by
+    have v_finite : Finite TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete := inferInstance
+    have i_1 : (Finite TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete) → TopologyByExample.AnticompactSpace TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete := by
+      intro h1
+      exact (TopologyByExample.AnticompactSpace.of_finite : TopologyByExample.AnticompactSpace TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete)
+    have v_anticompact : TopologyByExample.AnticompactSpace TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete := (i_1 v_finite)
+    have i_2 : (TopologyByExample.ContainsBetaNat TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete) → ¬(TopologyByExample.AnticompactSpace TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete) := by
+      intro h1
+      exact (TopologyByExample.SizeTwoGapResolutions.not_anticompactSpace_of_containsBetaNat : ¬(TopologyByExample.AnticompactSpace TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete))
+    have v_contains_beta_nat : ¬(TopologyByExample.ContainsBetaNat TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete) := fun hj ↦ (i_2 hj) v_anticompact
+    exact v_contains_beta_nat
+  have s3 : ¬(TopologyByExample.ContainsBetaNat Prop) := by
+    have v_completely_normal : CompletelyNormalSpace Prop := inferInstance
+    have i_1 : (TopologyByExample.ContainsBetaNat Prop) → ¬(CompletelyNormalSpace Prop) := by
+      intro h1
+      exact (TopologyByExample.CompactHausdorff.containsBetaNat_not_completelyNormal : ¬(CompletelyNormalSpace Prop))
+    have v_contains_beta_nat : ¬(TopologyByExample.ContainsBetaNat Prop) := fun hj ↦ (i_1 hj) v_completely_normal
+    exact v_contains_beta_nat
+  rcases TopologyByExample.SmallCardinalities.classify_pair (X := X) h2 with h | h | h
+  · exact fun hx ↦ s1 ((TopologyByExample.Homeomorph.containsBetaNat_iff h.some).1 hx)
+  · exact fun hx ↦ s2 ((TopologyByExample.Homeomorph.containsBetaNat_iff h.some).1 hx)
+  · exact fun hx ↦ s3 ((TopologyByExample.Homeomorph.containsBetaNat_iff h.some).1 hx)
+-- two-point-characterisation ⇒ ~continuum-space
+example (X : Type u) [TopologicalSpace X] [Nontrivial X] (h2 : ¬(3 ≤ Cardinal.mk X)) :
+    ¬(CompactSpace X ∧ T2Space X ∧ PreconnectedSpace X) := by
+  have s1 : ¬(CompactSpace Bool ∧ T2Space Bool ∧ PreconnectedSpace Bool) := by
+    have v_discrete : DiscreteTopology Bool := by
+      exact (by
+        let X := Bool
+        exact (inferInstance))
+    have v_subsingleton : ¬(Subsingleton Bool) := by
+      have h1 : Nontrivial Bool := inferInstance
+      let : Nontrivial Bool := h1
+      exact (by
+        let X := Bool
+        let h_nontrivial := h1
+        exact (not_subsingleton X))
+    have i_1 : (DiscreteTopology Bool) → (PreconnectedSpace Bool) → Subsingleton Bool := by
+      intro h1 h2
+      exact (TopologyByExample.subsingleton_of_discreteTopology_of_preconnectedSpace : Subsingleton Bool)
+    have v_connected : ¬(PreconnectedSpace Bool) := fun hj ↦ v_subsingleton (i_1 v_discrete hj)
+    have i_2 : (CompactSpace Bool ∧ T2Space Bool ∧ PreconnectedSpace Bool) → PreconnectedSpace Bool := by
+      intro h1
+      exact (TopologyByExample.PropertyCombinations.ContinuumSpace.toConnected h1 : PreconnectedSpace Bool)
+    have v_continuum_space : ¬(CompactSpace Bool ∧ T2Space Bool ∧ PreconnectedSpace Bool) := fun hj ↦ v_connected (i_2 hj)
+    exact v_continuum_space
+  have s2 : ¬(CompactSpace TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete ∧ T2Space TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete ∧ PreconnectedSpace TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete) := by
+    have v_indiscrete : IndiscreteTopology TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete := inferInstance
+    have i_1 : (IndiscreteTopology TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete) → PreirreducibleSpace TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete := by
+      intro h1
+      exact (TopologyByExample.preirreducibleSpace_of_indiscreteTopology : PreirreducibleSpace TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete)
+    have v_hyperconnected : PreirreducibleSpace TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete := (i_1 v_indiscrete)
+    have v_nondegenerate : Nontrivial TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete := ⟨(WithTopology.equiv Bool ⊤).symm false, (WithTopology.equiv Bool ⊤).symm true, fun h ↦ Bool.false_ne_true ((WithTopology.equiv Bool ⊤).symm.injective h)⟩
+    have i_2 : (Nontrivial TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete) → ¬(Subsingleton TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete) := by
+      intro h1
+      exact (not_subsingleton_iff_nontrivial.2 inferInstance : ¬(Subsingleton TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete))
+    have v_subsingleton : ¬(Subsingleton TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete) := (i_2 v_nondegenerate)
+    have i_3 : (PreirreducibleSpace TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete) → (T2Space TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete) → Subsingleton TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete := by
+      intro h1 h2
+      exact (TopologyByExample.subsingleton_of_preirreducibleSpace_of_t2Space : Subsingleton TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete)
+    have v_t2 : ¬(T2Space TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete) := fun hj ↦ v_subsingleton (i_3 v_hyperconnected hj)
+    have i_4 : (CompactSpace TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete ∧ T2Space TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete ∧ PreconnectedSpace TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete) → T2Space TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete := by
+      intro h1
+      exact (TopologyByExample.PropertyCombinations.ContinuumSpace.toT2 h1 : T2Space TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete)
+    have v_continuum_space : ¬(CompactSpace TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete ∧ T2Space TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete ∧ PreconnectedSpace TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete) := fun hj ↦ v_t2 (i_4 hj)
+    exact v_continuum_space
+  have s3 : ¬(CompactSpace Prop ∧ T2Space Prop ∧ PreconnectedSpace Prop) := by
+    have v_t1 : ¬(T1Space Prop) := TopologyByExample.Sierpinski.not_t1Space
+    have i_1 : (T2Space Prop) → T1Space Prop := by
+      intro h1
+      exact (inferInstance : T1Space Prop)
+    have v_t2 : ¬(T2Space Prop) := fun hj ↦ v_t1 (i_1 hj)
+    have i_2 : (CompactSpace Prop ∧ T2Space Prop ∧ PreconnectedSpace Prop) → T2Space Prop := by
+      intro h1
+      exact (TopologyByExample.PropertyCombinations.ContinuumSpace.toT2 h1 : T2Space Prop)
+    have v_continuum_space : ¬(CompactSpace Prop ∧ T2Space Prop ∧ PreconnectedSpace Prop) := fun hj ↦ v_t2 (i_2 hj)
+    exact v_continuum_space
+  rcases TopologyByExample.SmallCardinalities.classify_pair (X := X) h2 with h | h | h
+  · exact fun hx ↦ s1 ((TopologyByExample.PropertyCombinations.ContinuumSpace.invariant h.some).1 hx)
+  · exact fun hx ↦ s2 ((TopologyByExample.PropertyCombinations.ContinuumSpace.invariant h.some).1 hx)
+  · exact fun hx ↦ s3 ((TopologyByExample.PropertyCombinations.ContinuumSpace.invariant h.some).1 hx)
+-- two-point-characterisation ⇒ core-compact
+example (X : Type u) [TopologicalSpace X] [Nontrivial X] (h2 : ¬(3 ≤ Cardinal.mk X)) :
+    TopologyByExample.CoreCompactSpace X := by
+  have s1 : TopologyByExample.CoreCompactSpace Bool := by
+    have v_finite : Finite Bool := by
+      have h1 : Finite Bool := inferInstance
+      let : Finite Bool := h1
+      exact (by
+        let X := Bool
+        let h_finite := h1
+        exact (inferInstance))
+    have i_1 : (Finite Bool) → AlexandrovDiscrete Bool := by
+      intro h1
+      exact (Finite.toAlexandrovDiscrete : AlexandrovDiscrete Bool)
+    have v_alexandrov : AlexandrovDiscrete Bool := (i_1 v_finite)
+    have i_2 : (AlexandrovDiscrete Bool) → LocallyCompactSpace Bool := by
+      intro h1
+      exact (inferInstance : LocallyCompactSpace Bool)
+    have v_locally_compact : LocallyCompactSpace Bool := (i_2 v_alexandrov)
+    have i_3 : (LocallyCompactSpace Bool) → TopologyByExample.CoreCompactSpace Bool := by
+      intro h1
+      exact (TopologyByExample.coreCompactSpace_of_locallyCompactSpace : TopologyByExample.CoreCompactSpace Bool)
+    have v_core_compact : TopologyByExample.CoreCompactSpace Bool := (i_3 v_locally_compact)
+    exact v_core_compact
+  have s2 : TopologyByExample.CoreCompactSpace TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete := by
+    have v_finite : Finite TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete := inferInstance
+    have i_1 : (Finite TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete) → AlexandrovDiscrete TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete := by
+      intro h1
+      exact (Finite.toAlexandrovDiscrete : AlexandrovDiscrete TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete)
+    have v_alexandrov : AlexandrovDiscrete TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete := (i_1 v_finite)
+    have i_2 : (AlexandrovDiscrete TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete) → LocallyCompactSpace TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete := by
+      intro h1
+      exact (inferInstance : LocallyCompactSpace TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete)
+    have v_locally_compact : LocallyCompactSpace TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete := (i_2 v_alexandrov)
+    have i_3 : (LocallyCompactSpace TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete) → TopologyByExample.CoreCompactSpace TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete := by
+      intro h1
+      exact (TopologyByExample.coreCompactSpace_of_locallyCompactSpace : TopologyByExample.CoreCompactSpace TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete)
+    have v_core_compact : TopologyByExample.CoreCompactSpace TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete := (i_3 v_locally_compact)
+    exact v_core_compact
+  have s3 : TopologyByExample.CoreCompactSpace Prop := by
+    have v_finite : Finite Prop := inferInstance
+    have i_1 : (Finite Prop) → AlexandrovDiscrete Prop := by
+      intro h1
+      exact (Finite.toAlexandrovDiscrete : AlexandrovDiscrete Prop)
+    have v_alexandrov : AlexandrovDiscrete Prop := (i_1 v_finite)
+    have i_2 : (AlexandrovDiscrete Prop) → LocallyCompactSpace Prop := by
+      intro h1
+      exact (inferInstance : LocallyCompactSpace Prop)
+    have v_locally_compact : LocallyCompactSpace Prop := (i_2 v_alexandrov)
+    have i_3 : (LocallyCompactSpace Prop) → TopologyByExample.CoreCompactSpace Prop := by
+      intro h1
+      exact (TopologyByExample.coreCompactSpace_of_locallyCompactSpace : TopologyByExample.CoreCompactSpace Prop)
+    have v_core_compact : TopologyByExample.CoreCompactSpace Prop := (i_3 v_locally_compact)
+    exact v_core_compact
+  rcases TopologyByExample.SmallCardinalities.classify_pair (X := X) h2 with h | h | h
+  · exact (TopologyByExample.Homeomorph.coreCompactSpace_iff h.some).2 s1
+  · exact (TopologyByExample.Homeomorph.coreCompactSpace_iff h.some).2 s2
+  · exact (TopologyByExample.Homeomorph.coreCompactSpace_iff h.some).2 s3
+-- two-point-characterisation ⇒ countable-chain-condition
+example (X : Type u) [TopologicalSpace X] [Nontrivial X] (h2 : ¬(3 ≤ Cardinal.mk X)) :
+    ∀ S : Set (Set X), (∀ s ∈ S, IsOpen s ∧ s.Nonempty) → S.PairwiseDisjoint id → S.Countable := by
+  have s1 : ∀ S : Set (Set Bool), (∀ s ∈ S, IsOpen s ∧ s.Nonempty) → S.PairwiseDisjoint id → S.Countable := by
+    have v_finite : Finite Bool := by
+      have h1 : Finite Bool := inferInstance
+      let : Finite Bool := h1
+      exact (by
+        let X := Bool
+        let h_finite := h1
+        exact (inferInstance))
+    have i_1 : (Finite Bool) → TopologicalSpace.NoetherianSpace Bool := by
+      intro h1
+      exact (inferInstance : TopologicalSpace.NoetherianSpace Bool)
+    have v_noetherian : TopologicalSpace.NoetherianSpace Bool := (i_1 v_finite)
+    have i_2 : (TopologicalSpace.NoetherianSpace Bool) → ∀ S : Set (Set Bool), (∀ s ∈ S, IsOpen s ∧ s.Nonempty) → S.PairwiseDisjoint id → S.Countable := by
+      intro h1
+      exact (TopologyByExample.SizeTwoGapResolutions.countableChainCondition_of_noetherian : ∀ S : Set (Set Bool), (∀ s ∈ S, IsOpen s ∧ s.Nonempty) → S.PairwiseDisjoint id → S.Countable)
+    have v_countable_chain_condition : ∀ S : Set (Set Bool), (∀ s ∈ S, IsOpen s ∧ s.Nonempty) → S.PairwiseDisjoint id → S.Countable := (i_2 v_noetherian)
+    exact v_countable_chain_condition
+  have s2 : ∀ S : Set (Set TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete), (∀ s ∈ S, IsOpen s ∧ s.Nonempty) → S.PairwiseDisjoint id → S.Countable := by
+    have v_indiscrete : IndiscreteTopology TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete := inferInstance
+    have i_1 : (IndiscreteTopology TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete) → PreirreducibleSpace TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete := by
+      intro h1
+      exact (TopologyByExample.preirreducibleSpace_of_indiscreteTopology : PreirreducibleSpace TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete)
+    have v_hyperconnected : PreirreducibleSpace TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete := (i_1 v_indiscrete)
+    have i_2 : (PreirreducibleSpace TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete) → ∀ S : Set (Set TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete), (∀ s ∈ S, IsOpen s ∧ s.Nonempty) → S.PairwiseDisjoint id → S.Countable := by
+      intro h1
+      exact (TopologyByExample.countableChainCondition_of_preirreducibleSpace : ∀ S : Set (Set TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete), (∀ s ∈ S, IsOpen s ∧ s.Nonempty) → S.PairwiseDisjoint id → S.Countable)
+    have v_countable_chain_condition : ∀ S : Set (Set TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete), (∀ s ∈ S, IsOpen s ∧ s.Nonempty) → S.PairwiseDisjoint id → S.Countable := (i_2 v_hyperconnected)
+    exact v_countable_chain_condition
+  have s3 : ∀ S : Set (Set Prop), (∀ s ∈ S, IsOpen s ∧ s.Nonempty) → S.PairwiseDisjoint id → S.Countable := by
+    have v_hyperconnected : PreirreducibleSpace Prop := TopologyByExample.Sierpinski.preirreducibleSpace
+    have i_1 : (PreirreducibleSpace Prop) → ∀ S : Set (Set Prop), (∀ s ∈ S, IsOpen s ∧ s.Nonempty) → S.PairwiseDisjoint id → S.Countable := by
+      intro h1
+      exact (TopologyByExample.countableChainCondition_of_preirreducibleSpace : ∀ S : Set (Set Prop), (∀ s ∈ S, IsOpen s ∧ s.Nonempty) → S.PairwiseDisjoint id → S.Countable)
+    have v_countable_chain_condition : ∀ S : Set (Set Prop), (∀ s ∈ S, IsOpen s ∧ s.Nonempty) → S.PairwiseDisjoint id → S.Countable := (i_1 v_hyperconnected)
+    exact v_countable_chain_condition
+  rcases TopologyByExample.SmallCardinalities.classify_pair (X := X) h2 with h | h | h
+  · exact (TopologyByExample.Homeomorph.countableChainCondition_iff h.some).2 s1
+  · exact (TopologyByExample.Homeomorph.countableChainCondition_iff h.some).2 s2
+  · exact (TopologyByExample.Homeomorph.countableChainCondition_iff h.some).2 s3
+-- two-point-characterisation ⇒ countable-dimensional
+example (X : Type u) [TopologicalSpace X] [Nontrivial X] (h2 : ¬(3 ≤ Cardinal.mk X)) :
+    TopologyByExample.CountableDimensionalSpace X := by
+  have s1 : TopologyByExample.CountableDimensionalSpace Bool := by
+    have v_embeddable_in_real_line : TopologyByExample.EmbeddableInRealLine Bool := TopologyByExample.PolishSpaces.bool_embeddableInRealLine
+    have i_1 : (TopologyByExample.EmbeddableInRealLine Bool) → TopologyByExample.CountableDimensionalSpace Bool := by
+      intro h1
+      exact (TopologyByExample.PolishSpaces.embeddableInRealLine_countableDimensional : TopologyByExample.CountableDimensionalSpace Bool)
+    have v_countable_dimensional : TopologyByExample.CountableDimensionalSpace Bool := (i_1 v_embeddable_in_real_line)
+    exact v_countable_dimensional
+  have s2 : TopologyByExample.CountableDimensionalSpace TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete := by
+    have v_indiscrete : IndiscreteTopology TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete := inferInstance
+    have i_1 : (IndiscreteTopology TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete) → ZeroDimensionalSpace TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete := by
+      intro h1
+      exact (inferInstance : ZeroDimensionalSpace TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete)
+    have v_zero_dimensional : ZeroDimensionalSpace TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete := (i_1 v_indiscrete)
+    have i_2 : (ZeroDimensionalSpace TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete) → TopologyByExample.CountableDimensionalSpace TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete := by
+      intro h1
+      exact (TopologyByExample.PolishSpaces.zeroDimensional_countableDimensional : TopologyByExample.CountableDimensionalSpace TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete)
+    have v_countable_dimensional : TopologyByExample.CountableDimensionalSpace TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete := (i_2 v_zero_dimensional)
+    exact v_countable_dimensional
+  have s3 : TopologyByExample.CountableDimensionalSpace Prop := by
+    have v_finite : Finite Prop := inferInstance
+    have i_1 : (Finite Prop) → Countable Prop := by
+      intro h1
+      exact (inferInstance : Countable Prop)
+    have v_countable : Countable Prop := (i_1 v_finite)
+    have i_2 : (Countable Prop) → TopologyByExample.CountableDimensionalSpace Prop := by
+      intro h1
+      exact (TopologyByExample.countableDimensionalSpace_of_countable : TopologyByExample.CountableDimensionalSpace Prop)
+    have v_countable_dimensional : TopologyByExample.CountableDimensionalSpace Prop := (i_2 v_countable)
+    exact v_countable_dimensional
+  rcases TopologyByExample.SmallCardinalities.classify_pair (X := X) h2 with h | h | h
+  · exact (TopologyByExample.Homeomorph.countableDimensionalSpace_iff h.some).2 s1
+  · exact (TopologyByExample.Homeomorph.countableDimensionalSpace_iff h.some).2 s2
+  · exact (TopologyByExample.Homeomorph.countableDimensionalSpace_iff h.some).2 s3
+-- two-point-characterisation ⇒ countable-endomorphisms
+example (X : Type u) [TopologicalSpace X] [Nontrivial X] (h2 : ¬(3 ≤ Cardinal.mk X)) :
+    TopologyByExample.CountableEndomorphisms X := by
+  have s1 : TopologyByExample.CountableEndomorphisms Bool := by
+    have v_finite : Finite Bool := by
+      have h1 : Finite Bool := inferInstance
+      let : Finite Bool := h1
+      exact (by
+        let X := Bool
+        let h_finite := h1
+        exact (inferInstance))
+    have i_1 : (Finite Bool) → TopologyByExample.CountableEndomorphisms Bool := by
+      intro h1
+      exact (TopologyByExample.countableEndomorphisms_of_finite : TopologyByExample.CountableEndomorphisms Bool)
+    have v_countable_endomorphisms : TopologyByExample.CountableEndomorphisms Bool := (i_1 v_finite)
+    exact v_countable_endomorphisms
+  have s2 : TopologyByExample.CountableEndomorphisms TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete := by
+    have v_finite : Finite TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete := inferInstance
+    have i_1 : (Finite TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete) → TopologyByExample.CountableEndomorphisms TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete := by
+      intro h1
+      exact (TopologyByExample.countableEndomorphisms_of_finite : TopologyByExample.CountableEndomorphisms TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete)
+    have v_countable_endomorphisms : TopologyByExample.CountableEndomorphisms TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete := (i_1 v_finite)
+    exact v_countable_endomorphisms
+  have s3 : TopologyByExample.CountableEndomorphisms Prop := by
+    have v_finite : Finite Prop := inferInstance
+    have i_1 : (Finite Prop) → TopologyByExample.CountableEndomorphisms Prop := by
+      intro h1
+      exact (TopologyByExample.countableEndomorphisms_of_finite : TopologyByExample.CountableEndomorphisms Prop)
+    have v_countable_endomorphisms : TopologyByExample.CountableEndomorphisms Prop := (i_1 v_finite)
+    exact v_countable_endomorphisms
+  rcases TopologyByExample.SmallCardinalities.classify_pair (X := X) h2 with h | h | h
+  · exact (TopologyByExample.Homeomorph.countableEndomorphisms_iff h.some).2 s1
+  · exact (TopologyByExample.Homeomorph.countableEndomorphisms_iff h.some).2 s2
+  · exact (TopologyByExample.Homeomorph.countableEndomorphisms_iff h.some).2 s3
+-- two-point-characterisation ⇒ countable-extent
+example (X : Type u) [TopologicalSpace X] [Nontrivial X] (h2 : ¬(3 ≤ Cardinal.mk X)) :
+    ∀ s : Set X, ¬ s.Countable → ∃ x, AccPt x (𝓟 s) := by
+  have s1 : ∀ s : Set Bool, ¬ s.Countable → ∃ x, AccPt x (𝓟 s) := by
+    have v_embeddable_in_real_line : TopologyByExample.EmbeddableInRealLine Bool := TopologyByExample.PolishSpaces.bool_embeddableInRealLine
+    have i_1 : (TopologyByExample.EmbeddableInRealLine Bool) → SecondCountableTopology Bool := by
+      intro h1
+      exact (TopologyByExample.embeddableInRealLine_secondCountable : SecondCountableTopology Bool)
+    have v_second_countable : SecondCountableTopology Bool := (i_1 v_embeddable_in_real_line)
+    have i_2 : (SecondCountableTopology Bool) → LindelofSpace Bool := by
+      intro h1
+      exact (inferInstance : LindelofSpace Bool)
+    have v_lindelof : LindelofSpace Bool := (i_2 v_second_countable)
+    have i_3 : (LindelofSpace Bool) → ∀ s : Set Bool, ¬ s.Countable → ∃ x, AccPt x (𝓟 s) := by
+      intro h1
+      exact (TopologyByExample.countableExtent_of_lindelofSpace : ∀ s : Set Bool, ¬ s.Countable → ∃ x, AccPt x (𝓟 s))
+    have v_countable_extent : ∀ s : Set Bool, ¬ s.Countable → ∃ x, AccPt x (𝓟 s) := (i_3 v_lindelof)
+    exact v_countable_extent
+  have s2 : ∀ s : Set TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete, ¬ s.Countable → ∃ x, AccPt x (𝓟 s) := by
+    have v_finite : Finite TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete := inferInstance
+    have i_1 : (Finite TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete) → SecondCountableTopology TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete := by
+      intro h1
+      exact (inferInstance : SecondCountableTopology TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete)
+    have v_second_countable : SecondCountableTopology TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete := (i_1 v_finite)
+    have i_2 : (SecondCountableTopology TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete) → LindelofSpace TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete := by
+      intro h1
+      exact (inferInstance : LindelofSpace TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete)
+    have v_lindelof : LindelofSpace TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete := (i_2 v_second_countable)
+    have i_3 : (LindelofSpace TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete) → ∀ s : Set TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete, ¬ s.Countable → ∃ x, AccPt x (𝓟 s) := by
+      intro h1
+      exact (TopologyByExample.countableExtent_of_lindelofSpace : ∀ s : Set TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete, ¬ s.Countable → ∃ x, AccPt x (𝓟 s))
+    have v_countable_extent : ∀ s : Set TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete, ¬ s.Countable → ∃ x, AccPt x (𝓟 s) := (i_3 v_lindelof)
+    exact v_countable_extent
+  have s3 : ∀ s : Set Prop, ¬ s.Countable → ∃ x, AccPt x (𝓟 s) := by
+    have v_at_least_three_points : ¬(3 ≤ Cardinal.mk Prop) := TopologyByExample.SmallCardinalities.not_three Cardinal.mk_Prop
+    have i_1 : (¬(3 ≤ Cardinal.mk Prop)) → TopologyByExample.CollectionwiseHausdorffSpace Prop := by
+      intro h1
+      exact (TopologyByExample.CollectionwiseHausdorffSpace.of_small h1 : TopologyByExample.CollectionwiseHausdorffSpace Prop)
+    have v_collectionwise_hausdorff : TopologyByExample.CollectionwiseHausdorffSpace Prop := (i_1 v_at_least_three_points)
+    have v_hyperconnected : PreirreducibleSpace Prop := TopologyByExample.Sierpinski.preirreducibleSpace
+    have i_2 : (PreirreducibleSpace Prop) → ∀ S : Set (Set Prop), (∀ s ∈ S, IsOpen s ∧ s.Nonempty) → S.PairwiseDisjoint id → S.Countable := by
+      intro h1
+      exact (TopologyByExample.countableChainCondition_of_preirreducibleSpace : ∀ S : Set (Set Prop), (∀ s ∈ S, IsOpen s ∧ s.Nonempty) → S.PairwiseDisjoint id → S.Countable)
+    have v_countable_chain_condition : ∀ S : Set (Set Prop), (∀ s ∈ S, IsOpen s ∧ s.Nonempty) → S.PairwiseDisjoint id → S.Countable := (i_2 v_hyperconnected)
+    have i_3 : (TopologyByExample.CollectionwiseHausdorffSpace Prop) → (∀ S : Set (Set Prop), (∀ s ∈ S, IsOpen s ∧ s.Nonempty) → S.PairwiseDisjoint id → S.Countable) → ∀ s : Set Prop, ¬ s.Countable → ∃ x, AccPt x (𝓟 s) := by
+      intro h1 h2
+      exact (TopologyByExample.countableExtent_of_collectionwiseHausdorff h2 : ∀ s : Set Prop, ¬ s.Countable → ∃ x, AccPt x (𝓟 s))
+    have v_countable_extent : ∀ s : Set Prop, ¬ s.Countable → ∃ x, AccPt x (𝓟 s) := (i_3 v_collectionwise_hausdorff v_countable_chain_condition)
+    exact v_countable_extent
+  rcases TopologyByExample.SmallCardinalities.classify_pair (X := X) h2 with h | h | h
+  · exact (TopologyByExample.Homeomorph.countableExtent_iff h.some).2 s1
+  · exact (TopologyByExample.Homeomorph.countableExtent_iff h.some).2 s2
+  · exact (TopologyByExample.Homeomorph.countableExtent_iff h.some).2 s3
+-- two-point-characterisation ⇒ countable-homeomorphism-group
+example (X : Type u) [TopologicalSpace X] [Nontrivial X] (h2 : ¬(3 ≤ Cardinal.mk X)) :
+    TopologyByExample.CountableHomeomorphismGroup X := by
+  have s1 : TopologyByExample.CountableHomeomorphismGroup Bool := by
+    have v_finite : Finite Bool := by
+      have h1 : Finite Bool := inferInstance
+      let : Finite Bool := h1
+      exact (by
+        let X := Bool
+        let h_finite := h1
+        exact (inferInstance))
+    have i_1 : (Finite Bool) → TopologyByExample.CountableEndomorphisms Bool := by
+      intro h1
+      exact (TopologyByExample.countableEndomorphisms_of_finite : TopologyByExample.CountableEndomorphisms Bool)
+    have v_countable_endomorphisms : TopologyByExample.CountableEndomorphisms Bool := (i_1 v_finite)
+    have i_2 : (TopologyByExample.CountableEndomorphisms Bool) → TopologyByExample.CountableHomeomorphismGroup Bool := by
+      intro h1
+      exact (TopologyByExample.countableHomeos_of_countableEndomorphisms : TopologyByExample.CountableHomeomorphismGroup Bool)
+    have v_countable_homeomorphism_group : TopologyByExample.CountableHomeomorphismGroup Bool := (i_2 v_countable_endomorphisms)
+    exact v_countable_homeomorphism_group
+  have s2 : TopologyByExample.CountableHomeomorphismGroup TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete := by
+    have v_finite : Finite TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete := inferInstance
+    have i_1 : (Finite TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete) → TopologyByExample.CountableEndomorphisms TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete := by
+      intro h1
+      exact (TopologyByExample.countableEndomorphisms_of_finite : TopologyByExample.CountableEndomorphisms TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete)
+    have v_countable_endomorphisms : TopologyByExample.CountableEndomorphisms TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete := (i_1 v_finite)
+    have i_2 : (TopologyByExample.CountableEndomorphisms TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete) → TopologyByExample.CountableHomeomorphismGroup TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete := by
+      intro h1
+      exact (TopologyByExample.countableHomeos_of_countableEndomorphisms : TopologyByExample.CountableHomeomorphismGroup TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete)
+    have v_countable_homeomorphism_group : TopologyByExample.CountableHomeomorphismGroup TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete := (i_2 v_countable_endomorphisms)
+    exact v_countable_homeomorphism_group
+  have s3 : TopologyByExample.CountableHomeomorphismGroup Prop := by
+    have v_finite : Finite Prop := inferInstance
+    have i_1 : (Finite Prop) → TopologyByExample.CountableEndomorphisms Prop := by
+      intro h1
+      exact (TopologyByExample.countableEndomorphisms_of_finite : TopologyByExample.CountableEndomorphisms Prop)
+    have v_countable_endomorphisms : TopologyByExample.CountableEndomorphisms Prop := (i_1 v_finite)
+    have i_2 : (TopologyByExample.CountableEndomorphisms Prop) → TopologyByExample.CountableHomeomorphismGroup Prop := by
+      intro h1
+      exact (TopologyByExample.countableHomeos_of_countableEndomorphisms : TopologyByExample.CountableHomeomorphismGroup Prop)
+    have v_countable_homeomorphism_group : TopologyByExample.CountableHomeomorphismGroup Prop := (i_2 v_countable_endomorphisms)
+    exact v_countable_homeomorphism_group
+  rcases TopologyByExample.SmallCardinalities.classify_pair (X := X) h2 with h | h | h
+  · exact (TopologyByExample.Homeomorph.countableHomeomorphismGroup_iff h.some).2 s1
+  · exact (TopologyByExample.Homeomorph.countableHomeomorphismGroup_iff h.some).2 s2
+  · exact (TopologyByExample.Homeomorph.countableHomeomorphismGroup_iff h.some).2 s3
+-- two-point-characterisation ⇒ countable-k-network
+example (X : Type u) [TopologicalSpace X] [Nontrivial X] (h2 : ¬(3 ≤ Cardinal.mk X)) :
+    TopologyByExample.CountableKNetwork X := by
+  have s1 : TopologyByExample.CountableKNetwork Bool := by
+    have v_embeddable_in_real_line : TopologyByExample.EmbeddableInRealLine Bool := TopologyByExample.PolishSpaces.bool_embeddableInRealLine
+    have i_1 : (TopologyByExample.EmbeddableInRealLine Bool) → SecondCountableTopology Bool := by
+      intro h1
+      exact (TopologyByExample.embeddableInRealLine_secondCountable : SecondCountableTopology Bool)
+    have v_second_countable : SecondCountableTopology Bool := (i_1 v_embeddable_in_real_line)
+    have i_2 : (SecondCountableTopology Bool) → TopologyByExample.CountableKNetwork Bool := by
+      intro h1
+      exact (TopologyByExample.CountableKNetwork.of_secondCountable : TopologyByExample.CountableKNetwork Bool)
+    have v_countable_k_network : TopologyByExample.CountableKNetwork Bool := (i_2 v_second_countable)
+    exact v_countable_k_network
+  have s2 : TopologyByExample.CountableKNetwork TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete := by
+    have v_finite : Finite TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete := inferInstance
+    have i_1 : (Finite TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete) → SecondCountableTopology TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete := by
+      intro h1
+      exact (inferInstance : SecondCountableTopology TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete)
+    have v_second_countable : SecondCountableTopology TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete := (i_1 v_finite)
+    have i_2 : (SecondCountableTopology TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete) → TopologyByExample.CountableKNetwork TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete := by
+      intro h1
+      exact (TopologyByExample.CountableKNetwork.of_secondCountable : TopologyByExample.CountableKNetwork TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete)
+    have v_countable_k_network : TopologyByExample.CountableKNetwork TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete := (i_2 v_second_countable)
+    exact v_countable_k_network
+  have s3 : TopologyByExample.CountableKNetwork Prop := by
+    have v_finite : Finite Prop := inferInstance
+    have i_1 : (Finite Prop) → SecondCountableTopology Prop := by
+      intro h1
+      exact (inferInstance : SecondCountableTopology Prop)
+    have v_second_countable : SecondCountableTopology Prop := (i_1 v_finite)
+    have i_2 : (SecondCountableTopology Prop) → TopologyByExample.CountableKNetwork Prop := by
+      intro h1
+      exact (TopologyByExample.CountableKNetwork.of_secondCountable : TopologyByExample.CountableKNetwork Prop)
+    have v_countable_k_network : TopologyByExample.CountableKNetwork Prop := (i_2 v_second_countable)
+    exact v_countable_k_network
+  rcases TopologyByExample.SmallCardinalities.classify_pair (X := X) h2 with h | h | h
+  · exact (TopologyByExample.CountableKNetwork.invariant h.some).2 s1
+  · exact (TopologyByExample.CountableKNetwork.invariant h.some).2 s2
+  · exact (TopologyByExample.CountableKNetwork.invariant h.some).2 s3
+-- two-point-characterisation ⇒ countable-network
+example (X : Type u) [TopologicalSpace X] [Nontrivial X] (h2 : ¬(3 ≤ Cardinal.mk X)) :
+    TopologyByExample.CountableNetwork X := by
+  have s1 : TopologyByExample.CountableNetwork Bool := by
+    have v_finite : Finite Bool := by
+      have h1 : Finite Bool := inferInstance
+      let : Finite Bool := h1
+      exact (by
+        let X := Bool
+        let h_finite := h1
+        exact (inferInstance))
+    have i_1 : (Finite Bool) → Countable Bool := by
+      intro h1
+      exact (inferInstance : Countable Bool)
+    have v_countable : Countable Bool := (i_1 v_finite)
+    have i_2 : (Countable Bool) → TopologyByExample.CountableNetwork Bool := by
+      intro h1
+      exact (TopologyByExample.CountableNetwork.of_countable : TopologyByExample.CountableNetwork Bool)
+    have v_countable_network : TopologyByExample.CountableNetwork Bool := (i_2 v_countable)
+    exact v_countable_network
+  have s2 : TopologyByExample.CountableNetwork TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete := by
+    have v_finite : Finite TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete := inferInstance
+    have i_1 : (Finite TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete) → Countable TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete := by
+      intro h1
+      exact (inferInstance : Countable TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete)
+    have v_countable : Countable TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete := (i_1 v_finite)
+    have i_2 : (Countable TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete) → TopologyByExample.CountableNetwork TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete := by
+      intro h1
+      exact (TopologyByExample.CountableNetwork.of_countable : TopologyByExample.CountableNetwork TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete)
+    have v_countable_network : TopologyByExample.CountableNetwork TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete := (i_2 v_countable)
+    exact v_countable_network
+  have s3 : TopologyByExample.CountableNetwork Prop := by
+    have v_finite : Finite Prop := inferInstance
+    have i_1 : (Finite Prop) → Countable Prop := by
+      intro h1
+      exact (inferInstance : Countable Prop)
+    have v_countable : Countable Prop := (i_1 v_finite)
+    have i_2 : (Countable Prop) → TopologyByExample.CountableNetwork Prop := by
+      intro h1
+      exact (TopologyByExample.CountableNetwork.of_countable : TopologyByExample.CountableNetwork Prop)
+    have v_countable_network : TopologyByExample.CountableNetwork Prop := (i_2 v_countable)
+    exact v_countable_network
+  rcases TopologyByExample.SmallCardinalities.classify_pair (X := X) h2 with h | h | h
+  · exact (TopologyByExample.CountableNetwork.invariant h.some).2 s1
+  · exact (TopologyByExample.CountableNetwork.invariant h.some).2 s2
+  · exact (TopologyByExample.CountableNetwork.invariant h.some).2 s3
+-- two-point-characterisation ⇒ countable-pi-character
+example (X : Type u) [TopologicalSpace X] [Nontrivial X] (h2 : ¬(3 ≤ Cardinal.mk X)) :
+    TopologyByExample.CountablePiCharacter X := by
+  have s1 : TopologyByExample.CountablePiCharacter Bool := by
+    have v_embeddable_in_real_line : TopologyByExample.EmbeddableInRealLine Bool := TopologyByExample.PolishSpaces.bool_embeddableInRealLine
+    have i_1 : (TopologyByExample.EmbeddableInRealLine Bool) → SecondCountableTopology Bool := by
+      intro h1
+      exact (TopologyByExample.embeddableInRealLine_secondCountable : SecondCountableTopology Bool)
+    have v_second_countable : SecondCountableTopology Bool := (i_1 v_embeddable_in_real_line)
+    have i_2 : (SecondCountableTopology Bool) → FirstCountableTopology Bool := by
+      intro h1
+      exact (inferInstance : FirstCountableTopology Bool)
+    have v_first_countable : FirstCountableTopology Bool := (i_2 v_second_countable)
+    have i_3 : (FirstCountableTopology Bool) → TopologyByExample.CountablePiCharacter Bool := by
+      intro h1
+      exact (TopologyByExample.CountablePiCharacter.of_first : TopologyByExample.CountablePiCharacter Bool)
+    have v_countable_pi_character : TopologyByExample.CountablePiCharacter Bool := (i_3 v_first_countable)
+    exact v_countable_pi_character
+  have s2 : TopologyByExample.CountablePiCharacter TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete := by
+    have v_finite : Finite TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete := inferInstance
+    have i_1 : (Finite TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete) → SecondCountableTopology TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete := by
+      intro h1
+      exact (inferInstance : SecondCountableTopology TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete)
+    have v_second_countable : SecondCountableTopology TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete := (i_1 v_finite)
+    have i_2 : (SecondCountableTopology TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete) → FirstCountableTopology TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete := by
+      intro h1
+      exact (inferInstance : FirstCountableTopology TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete)
+    have v_first_countable : FirstCountableTopology TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete := (i_2 v_second_countable)
+    have i_3 : (FirstCountableTopology TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete) → TopologyByExample.CountablePiCharacter TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete := by
+      intro h1
+      exact (TopologyByExample.CountablePiCharacter.of_first : TopologyByExample.CountablePiCharacter TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete)
+    have v_countable_pi_character : TopologyByExample.CountablePiCharacter TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete := (i_3 v_first_countable)
+    exact v_countable_pi_character
+  have s3 : TopologyByExample.CountablePiCharacter Prop := by
+    have v_finite : Finite Prop := inferInstance
+    have i_1 : (Finite Prop) → SecondCountableTopology Prop := by
+      intro h1
+      exact (inferInstance : SecondCountableTopology Prop)
+    have v_second_countable : SecondCountableTopology Prop := (i_1 v_finite)
+    have i_2 : (SecondCountableTopology Prop) → FirstCountableTopology Prop := by
+      intro h1
+      exact (inferInstance : FirstCountableTopology Prop)
+    have v_first_countable : FirstCountableTopology Prop := (i_2 v_second_countable)
+    have i_3 : (FirstCountableTopology Prop) → TopologyByExample.CountablePiCharacter Prop := by
+      intro h1
+      exact (TopologyByExample.CountablePiCharacter.of_first : TopologyByExample.CountablePiCharacter Prop)
+    have v_countable_pi_character : TopologyByExample.CountablePiCharacter Prop := (i_3 v_first_countable)
+    exact v_countable_pi_character
+  rcases TopologyByExample.SmallCardinalities.classify_pair (X := X) h2 with h | h | h
+  · exact (TopologyByExample.CountablePiCharacter.congr h.some).2 s1
+  · exact (TopologyByExample.CountablePiCharacter.congr h.some).2 s2
+  · exact (TopologyByExample.CountablePiCharacter.congr h.some).2 s3
+-- two-point-characterisation ⇒ countable-pi-weight
+example (X : Type u) [TopologicalSpace X] [Nontrivial X] (h2 : ¬(3 ≤ Cardinal.mk X)) :
+    TopologyByExample.CountablePiWeight X := by
+  have s1 : TopologyByExample.CountablePiWeight Bool := by
+    have v_embeddable_in_real_line : TopologyByExample.EmbeddableInRealLine Bool := TopologyByExample.PolishSpaces.bool_embeddableInRealLine
+    have i_1 : (TopologyByExample.EmbeddableInRealLine Bool) → SecondCountableTopology Bool := by
+      intro h1
+      exact (TopologyByExample.embeddableInRealLine_secondCountable : SecondCountableTopology Bool)
+    have v_second_countable : SecondCountableTopology Bool := (i_1 v_embeddable_in_real_line)
+    have i_2 : (SecondCountableTopology Bool) → TopologyByExample.CountablePiWeight Bool := by
+      intro h1
+      exact (TopologyByExample.CountablePiWeight.of_second : TopologyByExample.CountablePiWeight Bool)
+    have v_countable_pi_weight : TopologyByExample.CountablePiWeight Bool := (i_2 v_second_countable)
+    exact v_countable_pi_weight
+  have s2 : TopologyByExample.CountablePiWeight TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete := by
+    have v_finite : Finite TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete := inferInstance
+    have i_1 : (Finite TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete) → SecondCountableTopology TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete := by
+      intro h1
+      exact (inferInstance : SecondCountableTopology TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete)
+    have v_second_countable : SecondCountableTopology TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete := (i_1 v_finite)
+    have i_2 : (SecondCountableTopology TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete) → TopologyByExample.CountablePiWeight TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete := by
+      intro h1
+      exact (TopologyByExample.CountablePiWeight.of_second : TopologyByExample.CountablePiWeight TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete)
+    have v_countable_pi_weight : TopologyByExample.CountablePiWeight TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete := (i_2 v_second_countable)
+    exact v_countable_pi_weight
+  have s3 : TopologyByExample.CountablePiWeight Prop := by
+    have v_finite : Finite Prop := inferInstance
+    have i_1 : (Finite Prop) → SecondCountableTopology Prop := by
+      intro h1
+      exact (inferInstance : SecondCountableTopology Prop)
+    have v_second_countable : SecondCountableTopology Prop := (i_1 v_finite)
+    have i_2 : (SecondCountableTopology Prop) → TopologyByExample.CountablePiWeight Prop := by
+      intro h1
+      exact (TopologyByExample.CountablePiWeight.of_second : TopologyByExample.CountablePiWeight Prop)
+    have v_countable_pi_weight : TopologyByExample.CountablePiWeight Prop := (i_2 v_second_countable)
+    exact v_countable_pi_weight
+  rcases TopologyByExample.SmallCardinalities.classify_pair (X := X) h2 with h | h | h
+  · exact (TopologyByExample.CountablePiWeight.congr h.some).2 s1
+  · exact (TopologyByExample.CountablePiWeight.congr h.some).2 s2
+  · exact (TopologyByExample.CountablePiWeight.congr h.some).2 s3
+-- two-point-characterisation ⇒ countable-spread
+example (X : Type u) [TopologicalSpace X] [Nontrivial X] (h2 : ¬(3 ≤ Cardinal.mk X)) :
+    TopologyByExample.CountableSpread X := by
+  have s1 : TopologyByExample.CountableSpread Bool := by
+    have v_embeddable_in_real_line : TopologyByExample.EmbeddableInRealLine Bool := TopologyByExample.PolishSpaces.bool_embeddableInRealLine
+    have i_1 : (TopologyByExample.EmbeddableInRealLine Bool) → SecondCountableTopology Bool := by
+      intro h1
+      exact (TopologyByExample.embeddableInRealLine_secondCountable : SecondCountableTopology Bool)
+    have v_second_countable : SecondCountableTopology Bool := (i_1 v_embeddable_in_real_line)
+    have i_2 : (SecondCountableTopology Bool) → HereditarilyLindelofSpace Bool := by
+      intro h1
+      exact (inferInstance : HereditarilyLindelofSpace Bool)
+    have v_hereditarily_lindelof : HereditarilyLindelofSpace Bool := (i_2 v_second_countable)
+    have i_3 : (HereditarilyLindelofSpace Bool) → TopologyByExample.CountableSpread Bool := by
+      intro h1
+      exact (TopologyByExample.countableSpread_of_hereditarilyLindelof : TopologyByExample.CountableSpread Bool)
+    have v_countable_spread : TopologyByExample.CountableSpread Bool := (i_3 v_hereditarily_lindelof)
+    exact v_countable_spread
+  have s2 : TopologyByExample.CountableSpread TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete := by
+    have v_finite : Finite TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete := inferInstance
+    have i_1 : (Finite TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete) → SecondCountableTopology TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete := by
+      intro h1
+      exact (inferInstance : SecondCountableTopology TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete)
+    have v_second_countable : SecondCountableTopology TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete := (i_1 v_finite)
+    have i_2 : (SecondCountableTopology TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete) → HereditarilyLindelofSpace TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete := by
+      intro h1
+      exact (inferInstance : HereditarilyLindelofSpace TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete)
+    have v_hereditarily_lindelof : HereditarilyLindelofSpace TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete := (i_2 v_second_countable)
+    have i_3 : (HereditarilyLindelofSpace TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete) → TopologyByExample.CountableSpread TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete := by
+      intro h1
+      exact (TopologyByExample.countableSpread_of_hereditarilyLindelof : TopologyByExample.CountableSpread TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete)
+    have v_countable_spread : TopologyByExample.CountableSpread TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete := (i_3 v_hereditarily_lindelof)
+    exact v_countable_spread
+  have s3 : TopologyByExample.CountableSpread Prop := by
+    have v_hyperconnected : PreirreducibleSpace Prop := TopologyByExample.Sierpinski.preirreducibleSpace
+    have v_completely_normal : CompletelyNormalSpace Prop := inferInstance
+    have i_1 : (PreirreducibleSpace Prop) → (CompletelyNormalSpace Prop) → TopologyByExample.HereditarilyConnectedSpace Prop := by
+      intro h1 h2
+      exact (TopologyByExample.hereditarilyConnectedSpace_of_preirreducibleSpace_of_completelyNormalSpace : TopologyByExample.HereditarilyConnectedSpace Prop)
+    have v_hereditarily_connected : TopologyByExample.HereditarilyConnectedSpace Prop := (i_1 v_hyperconnected v_completely_normal)
+    have i_2 : (TopologyByExample.HereditarilyConnectedSpace Prop) → TopologyByExample.CountableSpread Prop := by
+      intro h1
+      exact (TopologyByExample.countableSpread_of_hereditarilyConnected : TopologyByExample.CountableSpread Prop)
+    have v_countable_spread : TopologyByExample.CountableSpread Prop := (i_2 v_hereditarily_connected)
+    exact v_countable_spread
+  rcases TopologyByExample.SmallCardinalities.classify_pair (X := X) h2 with h | h | h
+  · exact (TopologyByExample.Homeomorph.countableSpread_iff h.some).2 s1
+  · exact (TopologyByExample.Homeomorph.countableSpread_iff h.some).2 s2
+  · exact (TopologyByExample.Homeomorph.countableSpread_iff h.some).2 s3
+-- two-point-characterisation ⇒ countable-tightness
+example (X : Type u) [TopologicalSpace X] [Nontrivial X] (h2 : ¬(3 ≤ Cardinal.mk X)) :
+    TopologyByExample.CountablyTightSpace X := by
+  have s1 : TopologyByExample.CountablyTightSpace Bool := by
+    have v_discrete : DiscreteTopology Bool := by
+      exact (by
+        let X := Bool
+        exact (inferInstance))
+    have i_1 : (DiscreteTopology Bool) → TopologyByExample.CWComplexSpace Bool := by
+      intro h1
+      exact (TopologyByExample.CWComplexes.discrete_cwComplexSpace : TopologyByExample.CWComplexSpace Bool)
+    have v_cw_complex : TopologyByExample.CWComplexSpace Bool := (i_1 v_discrete)
+    have i_2 : (TopologyByExample.CWComplexSpace Bool) → SequentialSpace Bool := by
+      intro h1
+      exact (TopologyByExample.CWComplexes.cw_sequential : SequentialSpace Bool)
+    have v_sequential : SequentialSpace Bool := (i_2 v_cw_complex)
+    have i_3 : (SequentialSpace Bool) → TopologyByExample.CountablyTightSpace Bool := by
+      intro h1
+      exact (TopologyByExample.CompactHausdorff.sequential_countablyTight : TopologyByExample.CountablyTightSpace Bool)
+    have v_countable_tightness : TopologyByExample.CountablyTightSpace Bool := (i_3 v_sequential)
+    exact v_countable_tightness
+  have s2 : TopologyByExample.CountablyTightSpace TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete := by
+    have v_finite : Finite TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete := inferInstance
+    have i_1 : (Finite TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete) → Countable TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete := by
+      intro h1
+      exact (inferInstance : Countable TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete)
+    have v_countable : Countable TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete := (i_1 v_finite)
+    have i_2 : (Finite TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete) → TopologyByExample.ScottTopologySpace TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete := by
+      intro h1
+      exact (TopologyByExample.finite_scottTopologySpace : TopologyByExample.ScottTopologySpace TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete)
+    have v_scott : TopologyByExample.ScottTopologySpace TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete := (i_2 v_finite)
+    have i_3 : (Countable TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete) → (TopologyByExample.ScottTopologySpace TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete) → SequentialSpace TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete := by
+      intro h1 h2
+      exact (TopologyByExample.ScottCompleteLattice.sequential_of_countable_scott : SequentialSpace TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete)
+    have v_sequential : SequentialSpace TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete := (i_3 v_countable v_scott)
+    have i_4 : (SequentialSpace TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete) → TopologyByExample.CountablyTightSpace TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete := by
+      intro h1
+      exact (TopologyByExample.CompactHausdorff.sequential_countablyTight : TopologyByExample.CountablyTightSpace TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete)
+    have v_countable_tightness : TopologyByExample.CountablyTightSpace TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete := (i_4 v_sequential)
+    exact v_countable_tightness
+  have s3 : TopologyByExample.CountablyTightSpace Prop := by
+    have v_finite : Finite Prop := inferInstance
+    have i_1 : (Finite Prop) → Countable Prop := by
+      intro h1
+      exact (inferInstance : Countable Prop)
+    have v_countable : Countable Prop := (i_1 v_finite)
+    have i_2 : (Finite Prop) → TopologyByExample.ScottTopologySpace Prop := by
+      intro h1
+      exact (TopologyByExample.finite_scottTopologySpace : TopologyByExample.ScottTopologySpace Prop)
+    have v_scott : TopologyByExample.ScottTopologySpace Prop := (i_2 v_finite)
+    have i_3 : (Countable Prop) → (TopologyByExample.ScottTopologySpace Prop) → SequentialSpace Prop := by
+      intro h1 h2
+      exact (TopologyByExample.ScottCompleteLattice.sequential_of_countable_scott : SequentialSpace Prop)
+    have v_sequential : SequentialSpace Prop := (i_3 v_countable v_scott)
+    have i_4 : (SequentialSpace Prop) → TopologyByExample.CountablyTightSpace Prop := by
+      intro h1
+      exact (TopologyByExample.CompactHausdorff.sequential_countablyTight : TopologyByExample.CountablyTightSpace Prop)
+    have v_countable_tightness : TopologyByExample.CountablyTightSpace Prop := (i_4 v_sequential)
+    exact v_countable_tightness
+  rcases TopologyByExample.SmallCardinalities.classify_pair (X := X) h2 with h | h | h
+  · exact (TopologyByExample.Homeomorph.countablyTightSpace_iff h.some).2 s1
+  · exact (TopologyByExample.Homeomorph.countablyTightSpace_iff h.some).2 s2
+  · exact (TopologyByExample.Homeomorph.countablyTightSpace_iff h.some).2 s3
+-- two-point-characterisation ⇒ countable
+example (X : Type u) [TopologicalSpace X] [Nontrivial X] (h2 : ¬(3 ≤ Cardinal.mk X)) :
+    Countable X := by
+  have s1 : Countable Bool := by
+    have v_finite : Finite Bool := by
+      have h1 : Finite Bool := inferInstance
+      let : Finite Bool := h1
+      exact (by
+        let X := Bool
+        let h_finite := h1
+        exact (inferInstance))
+    have i_1 : (Finite Bool) → Countable Bool := by
+      intro h1
+      exact (inferInstance : Countable Bool)
+    have v_countable : Countable Bool := (i_1 v_finite)
+    exact v_countable
+  have s2 : Countable TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete := by
+    have v_finite : Finite TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete := inferInstance
+    have i_1 : (Finite TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete) → Countable TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete := by
+      intro h1
+      exact (inferInstance : Countable TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete)
+    have v_countable : Countable TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete := (i_1 v_finite)
+    exact v_countable
+  have s3 : Countable Prop := by
+    have v_finite : Finite Prop := inferInstance
+    have i_1 : (Finite Prop) → Countable Prop := by
+      intro h1
+      exact (inferInstance : Countable Prop)
+    have v_countable : Countable Prop := (i_1 v_finite)
+    exact v_countable
+  rcases TopologyByExample.SmallCardinalities.classify_pair (X := X) h2 with h | h | h
+  · exact (TopologyByExample.Homeomorph.countable_iff h.some).2 s1
+  · exact (TopologyByExample.Homeomorph.countable_iff h.some).2 s2
+  · exact (TopologyByExample.Homeomorph.countable_iff h.some).2 s3
+-- two-point-characterisation ⇒ countably-compact
+example (X : Type u) [TopologicalSpace X] [Nontrivial X] (h2 : ¬(3 ≤ Cardinal.mk X)) :
+    CountablyCompactSpace X := by
+  have s1 : CountablyCompactSpace Bool := by
+    have v_finite : Finite Bool := by
+      have h1 : Finite Bool := inferInstance
+      let : Finite Bool := h1
+      exact (by
+        let X := Bool
+        let h_finite := h1
+        exact (inferInstance))
+    have i_1 : (Finite Bool) → CompactSpace Bool := by
+      intro h1
+      exact (Finite.compactSpace : CompactSpace Bool)
+    have v_compact : CompactSpace Bool := (i_1 v_finite)
+    have i_2 : (CompactSpace Bool) → CountablyCompactSpace Bool := by
+      intro h1
+      exact (inferInstance : CountablyCompactSpace Bool)
+    have v_countably_compact : CountablyCompactSpace Bool := (i_2 v_compact)
+    exact v_countably_compact
+  have s2 : CountablyCompactSpace TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete := by
+    have v_finite : Finite TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete := inferInstance
+    have i_1 : (Finite TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete) → CompactSpace TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete := by
+      intro h1
+      exact (Finite.compactSpace : CompactSpace TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete)
+    have v_compact : CompactSpace TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete := (i_1 v_finite)
+    have i_2 : (CompactSpace TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete) → CountablyCompactSpace TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete := by
+      intro h1
+      exact (inferInstance : CountablyCompactSpace TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete)
+    have v_countably_compact : CountablyCompactSpace TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete := (i_2 v_compact)
+    exact v_countably_compact
+  have s3 : CountablyCompactSpace Prop := by
+    have v_finite : Finite Prop := inferInstance
+    have i_1 : (Finite Prop) → CompactSpace Prop := by
+      intro h1
+      exact (Finite.compactSpace : CompactSpace Prop)
+    have v_compact : CompactSpace Prop := (i_1 v_finite)
+    have i_2 : (CompactSpace Prop) → CountablyCompactSpace Prop := by
+      intro h1
+      exact (inferInstance : CountablyCompactSpace Prop)
+    have v_countably_compact : CountablyCompactSpace Prop := (i_2 v_compact)
+    exact v_countably_compact
+  rcases TopologyByExample.SmallCardinalities.classify_pair (X := X) h2 with h | h | h
+  · exact (TopologyByExample.Homeomorph.countablyCompactSpace_iff h.some).2 s1
+  · exact (TopologyByExample.Homeomorph.countablyCompactSpace_iff h.some).2 s2
+  · exact (TopologyByExample.Homeomorph.countablyCompactSpace_iff h.some).2 s3
+-- two-point-characterisation ⇒ ~countably-infinite
+example (X : Type u) [TopologicalSpace X] [Nontrivial X] (h2 : ¬(3 ≤ Cardinal.mk X)) :
+    ¬(Cardinal.mk X = Cardinal.aleph0) := by
+  have s1 : ¬(Cardinal.mk Bool = Cardinal.aleph0) := by
+    have v_finite : Finite Bool := by
+      have h1 : Finite Bool := inferInstance
+      let : Finite Bool := h1
+      exact (by
+        let X := Bool
+        let h_finite := h1
+        exact (inferInstance))
+    have i_1 : (Cardinal.mk Bool = Cardinal.aleph0) → ¬(Finite Bool) := by
+      intro h1
+      exact (TopologyByExample.not_finite_of_cardinalityAleph0 h1 : ¬(Finite Bool))
+    have v_countably_infinite : ¬(Cardinal.mk Bool = Cardinal.aleph0) := fun hj ↦ (i_1 hj) v_finite
+    exact v_countably_infinite
+  have s2 : ¬(Cardinal.mk TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete = Cardinal.aleph0) := by
+    have v_finite : Finite TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete := inferInstance
+    have i_1 : (Cardinal.mk TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete = Cardinal.aleph0) → ¬(Finite TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete) := by
+      intro h1
+      exact (TopologyByExample.not_finite_of_cardinalityAleph0 h1 : ¬(Finite TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete))
+    have v_countably_infinite : ¬(Cardinal.mk TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete = Cardinal.aleph0) := fun hj ↦ (i_1 hj) v_finite
+    exact v_countably_infinite
+  have s3 : ¬(Cardinal.mk Prop = Cardinal.aleph0) := by
+    have v_finite : Finite Prop := inferInstance
+    have i_1 : (Cardinal.mk Prop = Cardinal.aleph0) → ¬(Finite Prop) := by
+      intro h1
+      exact (TopologyByExample.not_finite_of_cardinalityAleph0 h1 : ¬(Finite Prop))
+    have v_countably_infinite : ¬(Cardinal.mk Prop = Cardinal.aleph0) := fun hj ↦ (i_1 hj) v_finite
+    exact v_countably_infinite
+  rcases TopologyByExample.SmallCardinalities.classify_pair (X := X) h2 with h | h | h
+  · exact fun hx ↦ s1 ((TopologyByExample.Homeomorph.cardinalityAleph0_iff h.some).1 hx)
+  · exact fun hx ↦ s2 ((TopologyByExample.Homeomorph.cardinalityAleph0_iff h.some).1 hx)
+  · exact fun hx ↦ s3 ((TopologyByExample.Homeomorph.cardinalityAleph0_iff h.some).1 hx)
+-- two-point-characterisation ⇒ countably-metacompact
+example (X : Type u) [TopologicalSpace X] [Nontrivial X] (h2 : ¬(3 ≤ Cardinal.mk X)) :
+    TopologyByExample.CountablyMetacompactSpace X := by
+  have s1 : TopologyByExample.CountablyMetacompactSpace Bool := by
+    have v_embeddable_in_real_line : TopologyByExample.EmbeddableInRealLine Bool := TopologyByExample.PolishSpaces.bool_embeddableInRealLine
+    have i_1 : (TopologyByExample.EmbeddableInRealLine Bool) → TopologyByExample.GeneralizedOrderedSpace Bool := by
+      intro h1
+      exact (TopologyByExample.go_of_real_embedding : TopologyByExample.GeneralizedOrderedSpace Bool)
+    have v_go_space : TopologyByExample.GeneralizedOrderedSpace Bool := (i_1 v_embeddable_in_real_line)
+    have i_2 : (TopologyByExample.GeneralizedOrderedSpace Bool) → TopologyByExample.CountablyMetacompactSpace Bool := by
+      intro h1
+      exact (TopologyByExample.countablyMetacompact_go : TopologyByExample.CountablyMetacompactSpace Bool)
+    have v_countably_metacompact : TopologyByExample.CountablyMetacompactSpace Bool := (i_2 v_go_space)
+    exact v_countably_metacompact
+  have s2 : TopologyByExample.CountablyMetacompactSpace TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete := by
+    have v_indiscrete : IndiscreteTopology TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete := inferInstance
+    have i_1 : (IndiscreteTopology TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete) → PerfectlyNormalSpace TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete := by
+      intro h1
+      exact (TopologyByExample.IndiscreteTopology.perfectlyNormalSpace : PerfectlyNormalSpace TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete)
+    have v_perfectly_normal : PerfectlyNormalSpace TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete := (i_1 v_indiscrete)
+    have i_2 : (PerfectlyNormalSpace TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete) → TopologyByExample.CountablyParacompactSpace TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete := by
+      intro h1
+      exact (TopologyByExample.countablyParacompactSpace_of_perfectlyNormalSpace : TopologyByExample.CountablyParacompactSpace TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete)
+    have v_countably_paracompact : TopologyByExample.CountablyParacompactSpace TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete := (i_2 v_perfectly_normal)
+    have i_3 : (TopologyByExample.CountablyParacompactSpace TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete) → TopologyByExample.CountablyMetacompactSpace TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete := by
+      intro h1
+      exact (inferInstance : TopologyByExample.CountablyMetacompactSpace TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete)
+    have v_countably_metacompact : TopologyByExample.CountablyMetacompactSpace TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete := (i_3 v_countably_paracompact)
+    exact v_countably_metacompact
+  have s3 : TopologyByExample.CountablyMetacompactSpace Prop := by
+    have v_t0 : T0Space Prop := inferInstance
+    have v_completely_normal : CompletelyNormalSpace Prop := inferInstance
+    have i_1 : (CompletelyNormalSpace Prop) → NormalSpace Prop := by
+      intro h1
+      exact (inferInstance : NormalSpace Prop)
+    have v_normal : NormalSpace Prop := (i_1 v_completely_normal)
+    have v_has_dispersion_point : TopologyByExample.HasDispersionPoint Prop := TopologyByExample.DispersionExamples.sierpinski_dispersion
+    have v_locally_path_connected : LocallyPathConnectedSpace Prop := TopologyByExample.Sierpinski.locallyPathConnectedSpace
+    have i_2 : (LocallyPathConnectedSpace Prop) → LocallyConnectedSpace Prop := by
+      intro h1
+      exact (inferInstance : LocallyConnectedSpace Prop)
+    have v_locally_connected : LocallyConnectedSpace Prop := (i_2 v_locally_path_connected)
+    have i_3 : (T0Space Prop) → (NormalSpace Prop) → (TopologyByExample.HasDispersionPoint Prop) → (LocallyConnectedSpace Prop) → TopologyByExample.CountablyMetacompactSpace Prop := by
+      intro h1 h2 h3 h4
+      exact (TopologyByExample.countablyMetacompactSpace_of_t0_normal_hasDispersionPoint_locallyConnected : TopologyByExample.CountablyMetacompactSpace Prop)
+    have v_countably_metacompact : TopologyByExample.CountablyMetacompactSpace Prop := (i_3 v_t0 v_normal v_has_dispersion_point v_locally_connected)
+    exact v_countably_metacompact
+  rcases TopologyByExample.SmallCardinalities.classify_pair (X := X) h2 with h | h | h
+  · exact (TopologyByExample.Homeomorph.countablyMetacompactSpace_iff h.some).2 s1
+  · exact (TopologyByExample.Homeomorph.countablyMetacompactSpace_iff h.some).2 s2
+  · exact (TopologyByExample.Homeomorph.countablyMetacompactSpace_iff h.some).2 s3
+-- two-point-characterisation ⇒ countably-paracompact
+example (X : Type u) [TopologicalSpace X] [Nontrivial X] (h2 : ¬(3 ≤ Cardinal.mk X)) :
+    TopologyByExample.CountablyParacompactSpace X := by
+  have s1 : TopologyByExample.CountablyParacompactSpace Bool := by
+    have v_discrete : DiscreteTopology Bool := by
+      exact (by
+        let X := Bool
+        exact (inferInstance))
+    have i_1 : (DiscreteTopology Bool) → TopologyByExample.FullyT4Space Bool := by
+      intro h1
+      exact (inferInstance : TopologyByExample.FullyT4Space Bool)
+    have v_fully_t4 : TopologyByExample.FullyT4Space Bool := (i_1 v_discrete)
+    have i_2 : (TopologyByExample.FullyT4Space Bool) → TopologyByExample.CountablyParacompactSpace Bool := by
+      intro h1
+      exact (TopologyByExample.FullyT4Space.countablyParacompactSpace : TopologyByExample.CountablyParacompactSpace Bool)
+    have v_countably_paracompact : TopologyByExample.CountablyParacompactSpace Bool := (i_2 v_fully_t4)
+    exact v_countably_paracompact
+  have s2 : TopologyByExample.CountablyParacompactSpace TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete := by
+    have v_indiscrete : IndiscreteTopology TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete := inferInstance
+    have i_1 : (IndiscreteTopology TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete) → PerfectlyNormalSpace TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete := by
+      intro h1
+      exact (TopologyByExample.IndiscreteTopology.perfectlyNormalSpace : PerfectlyNormalSpace TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete)
+    have v_perfectly_normal : PerfectlyNormalSpace TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete := (i_1 v_indiscrete)
+    have i_2 : (PerfectlyNormalSpace TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete) → TopologyByExample.CountablyParacompactSpace TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete := by
+      intro h1
+      exact (TopologyByExample.countablyParacompactSpace_of_perfectlyNormalSpace : TopologyByExample.CountablyParacompactSpace TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete)
+    have v_countably_paracompact : TopologyByExample.CountablyParacompactSpace TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete := (i_2 v_perfectly_normal)
+    exact v_countably_paracompact
+  have s3 : TopologyByExample.CountablyParacompactSpace Prop := by
+    have v_finite : Finite Prop := inferInstance
+    have i_1 : (Finite Prop) → CompactSpace Prop := by
+      intro h1
+      exact (Finite.compactSpace : CompactSpace Prop)
+    have v_compact : CompactSpace Prop := (i_1 v_finite)
+    have i_2 : (CompactSpace Prop) → CountablyCompactSpace Prop := by
+      intro h1
+      exact (inferInstance : CountablyCompactSpace Prop)
+    have v_countably_compact : CountablyCompactSpace Prop := (i_2 v_compact)
+    have i_3 : (CountablyCompactSpace Prop) → TopologyByExample.CountablyParacompactSpace Prop := by
+      intro h1
+      exact (inferInstance : TopologyByExample.CountablyParacompactSpace Prop)
+    have v_countably_paracompact : TopologyByExample.CountablyParacompactSpace Prop := (i_3 v_countably_compact)
+    exact v_countably_paracompact
+  rcases TopologyByExample.SmallCardinalities.classify_pair (X := X) h2 with h | h | h
+  · exact (TopologyByExample.Homeomorph.countablyParacompactSpace_iff h.some).2 s1
+  · exact (TopologyByExample.Homeomorph.countablyParacompactSpace_iff h.some).2 s2
+  · exact (TopologyByExample.Homeomorph.countablyParacompactSpace_iff h.some).2 s3
+-- two-point-characterisation ⇒ cozero-complemented
+example (X : Type u) [TopologicalSpace X] [Nontrivial X] (h2 : ¬(3 ≤ Cardinal.mk X)) :
+    TopologyByExample.CozeroComplementedSpace X := by
+  have s1 : TopologyByExample.CozeroComplementedSpace Bool := by
+    have v_discrete : DiscreteTopology Bool := by
+      exact (by
+        let X := Bool
+        exact (inferInstance))
+    have i_1 : (DiscreteTopology Bool) → TopologicalSpace.MetrizableSpace Bool := by
+      intro h1
+      exact (inferInstance : TopologicalSpace.MetrizableSpace Bool)
+    have v_metrizable : TopologicalSpace.MetrizableSpace Bool := (i_1 v_discrete)
+    have i_2 : (TopologicalSpace.MetrizableSpace Bool) → PerfectlyNormalSpace Bool := by
+      intro h1
+      exact (inferInstance : PerfectlyNormalSpace Bool)
+    have v_perfectly_normal : PerfectlyNormalSpace Bool := (i_2 v_metrizable)
+    have i_3 : (PerfectlyNormalSpace Bool) → TopologyByExample.CozeroComplementedSpace Bool := by
+      intro h1
+      exact (TopologyByExample.perfectlyNormal_cozeroComplemented : TopologyByExample.CozeroComplementedSpace Bool)
+    have v_cozero_complemented : TopologyByExample.CozeroComplementedSpace Bool := (i_3 v_perfectly_normal)
+    exact v_cozero_complemented
+  have s2 : TopologyByExample.CozeroComplementedSpace TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete := by
+    have v_indiscrete : IndiscreteTopology TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete := inferInstance
+    have i_1 : (IndiscreteTopology TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete) → PerfectlyNormalSpace TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete := by
+      intro h1
+      exact (TopologyByExample.IndiscreteTopology.perfectlyNormalSpace : PerfectlyNormalSpace TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete)
+    have v_perfectly_normal : PerfectlyNormalSpace TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete := (i_1 v_indiscrete)
+    have i_2 : (PerfectlyNormalSpace TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete) → TopologyByExample.CozeroComplementedSpace TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete := by
+      intro h1
+      exact (TopologyByExample.perfectlyNormal_cozeroComplemented : TopologyByExample.CozeroComplementedSpace TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete)
+    have v_cozero_complemented : TopologyByExample.CozeroComplementedSpace TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete := (i_2 v_perfectly_normal)
+    exact v_cozero_complemented
+  have s3 : TopologyByExample.CozeroComplementedSpace Prop := by
+    have v_hyperconnected : PreirreducibleSpace Prop := TopologyByExample.Sierpinski.preirreducibleSpace
+    have i_1 : (PreirreducibleSpace Prop) → TopologyByExample.StronglyConnectedSpace Prop := by
+      intro h1
+      exact (inferInstance : TopologyByExample.StronglyConnectedSpace Prop)
+    have v_strongly_connected : TopologyByExample.StronglyConnectedSpace Prop := (i_1 v_hyperconnected)
+    have i_2 : (TopologyByExample.StronglyConnectedSpace Prop) → TopologyByExample.BasicallyDisconnectedSpace Prop := by
+      intro h1
+      exact (TopologyByExample.stronglyConnected_basicallyDisconnected : TopologyByExample.BasicallyDisconnectedSpace Prop)
+    have v_basically_disconnected : TopologyByExample.BasicallyDisconnectedSpace Prop := (i_2 v_strongly_connected)
+    have i_3 : (TopologyByExample.BasicallyDisconnectedSpace Prop) → TopologyByExample.CozeroComplementedSpace Prop := by
+      intro h1
+      exact (TopologyByExample.basicallyDisconnected_cozeroComplemented : TopologyByExample.CozeroComplementedSpace Prop)
+    have v_cozero_complemented : TopologyByExample.CozeroComplementedSpace Prop := (i_3 v_basically_disconnected)
+    exact v_cozero_complemented
+  rcases TopologyByExample.SmallCardinalities.classify_pair (X := X) h2 with h | h | h
+  · exact (TopologyByExample.Homeomorph.cozeroComplementedSpace_iff h.some).2 s1
+  · exact (TopologyByExample.Homeomorph.cozeroComplementedSpace_iff h.some).2 s2
+  · exact (TopologyByExample.Homeomorph.cozeroComplementedSpace_iff h.some).2 s3
+-- two-point-characterisation ⇒ ~cut-point-space
+example (X : Type u) [TopologicalSpace X] [Nontrivial X] (h2 : ¬(3 ≤ Cardinal.mk X)) :
+    ¬(TopologyByExample.CutPointSpace X) := by
+  have s1 : ¬(TopologyByExample.CutPointSpace Bool) := by
+    have v_finite : Finite Bool := by
+      have h1 : Finite Bool := inferInstance
+      let : Finite Bool := h1
+      exact (by
+        let X := Bool
+        let h_finite := h1
+        exact (inferInstance))
+    have i_1 : (Finite Bool) → CompactSpace Bool := by
+      intro h1
+      exact (Finite.compactSpace : CompactSpace Bool)
+    have v_compact : CompactSpace Bool := (i_1 v_finite)
+    have i_2 : (TopologyByExample.CutPointSpace Bool) → ¬(CompactSpace Bool) := by
+      intro h1
+      exact (TopologyByExample.CutPointSpace.not_compact : ¬(CompactSpace Bool))
+    have v_cut_point_space : ¬(TopologyByExample.CutPointSpace Bool) := fun hj ↦ (i_2 hj) v_compact
+    exact v_cut_point_space
+  have s2 : ¬(TopologyByExample.CutPointSpace TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete) := by
+    have v_finite : Finite TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete := inferInstance
+    have i_1 : (Finite TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete) → CompactSpace TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete := by
+      intro h1
+      exact (Finite.compactSpace : CompactSpace TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete)
+    have v_compact : CompactSpace TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete := (i_1 v_finite)
+    have i_2 : (TopologyByExample.CutPointSpace TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete) → ¬(CompactSpace TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete) := by
+      intro h1
+      exact (TopologyByExample.CutPointSpace.not_compact : ¬(CompactSpace TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete))
+    have v_cut_point_space : ¬(TopologyByExample.CutPointSpace TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete) := fun hj ↦ (i_2 hj) v_compact
+    exact v_cut_point_space
+  have s3 : ¬(TopologyByExample.CutPointSpace Prop) := by
+    have v_hyperconnected : PreirreducibleSpace Prop := TopologyByExample.Sierpinski.preirreducibleSpace
+    have i_1 : (TopologyByExample.CutPointSpace Prop) → ¬(PreirreducibleSpace Prop) := by
+      intro h1
+      exact (TopologyByExample.CutPointSpace.not_preirreducible : ¬(PreirreducibleSpace Prop))
+    have v_cut_point_space : ¬(TopologyByExample.CutPointSpace Prop) := fun hj ↦ (i_1 hj) v_hyperconnected
+    exact v_cut_point_space
+  rcases TopologyByExample.SmallCardinalities.classify_pair (X := X) h2 with h | h | h
+  · exact fun hx ↦ s1 ((TopologyByExample.Homeomorph.cutPointSpace_iff h.some).1 hx)
+  · exact fun hx ↦ s2 ((TopologyByExample.Homeomorph.cutPointSpace_iff h.some).1 hx)
+  · exact fun hx ↦ s3 ((TopologyByExample.Homeomorph.cutPointSpace_iff h.some).1 hx)
+-- two-point-characterisation ⇒ density-at-most-c
+example (X : Type u) [TopologicalSpace X] [Nontrivial X] (h2 : ¬(3 ≤ Cardinal.mk X)) :
+    TopologyByExample.Cardinals.density X ≤ Cardinal.continuum := by
+  have s1 : TopologyByExample.Cardinals.density Bool ≤ Cardinal.continuum := by
+    have v_embeddable_in_real_line : TopologyByExample.EmbeddableInRealLine Bool := TopologyByExample.PolishSpaces.bool_embeddableInRealLine
+    have i_1 : (TopologyByExample.EmbeddableInRealLine Bool) → SecondCountableTopology Bool := by
+      intro h1
+      exact (TopologyByExample.embeddableInRealLine_secondCountable : SecondCountableTopology Bool)
+    have v_second_countable : SecondCountableTopology Bool := (i_1 v_embeddable_in_real_line)
+    have i_2 : (SecondCountableTopology Bool) → TopologicalSpace.SeparableSpace Bool := by
+      intro h1
+      exact (inferInstance : TopologicalSpace.SeparableSpace Bool)
+    have v_separable : TopologicalSpace.SeparableSpace Bool := (i_2 v_second_countable)
+    have i_3 : (TopologicalSpace.SeparableSpace Bool) → TopologyByExample.Cardinals.density Bool ≤ Cardinal.continuum := by
+      intro h1
+      exact (TopologyByExample.SmallDensity.of_separable : TopologyByExample.Cardinals.density Bool ≤ Cardinal.continuum)
+    have v_density_at_most_c : TopologyByExample.Cardinals.density Bool ≤ Cardinal.continuum := (i_3 v_separable)
+    exact v_density_at_most_c
+  have s2 : TopologyByExample.Cardinals.density TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete ≤ Cardinal.continuum := by
+    have v_finite : Finite TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete := inferInstance
+    have i_1 : (Finite TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete) → SecondCountableTopology TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete := by
+      intro h1
+      exact (inferInstance : SecondCountableTopology TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete)
+    have v_second_countable : SecondCountableTopology TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete := (i_1 v_finite)
+    have i_2 : (SecondCountableTopology TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete) → TopologicalSpace.SeparableSpace TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete := by
+      intro h1
+      exact (inferInstance : TopologicalSpace.SeparableSpace TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete)
+    have v_separable : TopologicalSpace.SeparableSpace TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete := (i_2 v_second_countable)
+    have i_3 : (TopologicalSpace.SeparableSpace TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete) → TopologyByExample.Cardinals.density TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete ≤ Cardinal.continuum := by
+      intro h1
+      exact (TopologyByExample.SmallDensity.of_separable : TopologyByExample.Cardinals.density TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete ≤ Cardinal.continuum)
+    have v_density_at_most_c : TopologyByExample.Cardinals.density TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete ≤ Cardinal.continuum := (i_3 v_separable)
+    exact v_density_at_most_c
+  have s3 : TopologyByExample.Cardinals.density Prop ≤ Cardinal.continuum := by
+    have v_finite : Finite Prop := inferInstance
+    have i_1 : (Finite Prop) → SecondCountableTopology Prop := by
+      intro h1
+      exact (inferInstance : SecondCountableTopology Prop)
+    have v_second_countable : SecondCountableTopology Prop := (i_1 v_finite)
+    have i_2 : (SecondCountableTopology Prop) → TopologicalSpace.SeparableSpace Prop := by
+      intro h1
+      exact (inferInstance : TopologicalSpace.SeparableSpace Prop)
+    have v_separable : TopologicalSpace.SeparableSpace Prop := (i_2 v_second_countable)
+    have i_3 : (TopologicalSpace.SeparableSpace Prop) → TopologyByExample.Cardinals.density Prop ≤ Cardinal.continuum := by
+      intro h1
+      exact (TopologyByExample.SmallDensity.of_separable : TopologyByExample.Cardinals.density Prop ≤ Cardinal.continuum)
+    have v_density_at_most_c : TopologyByExample.Cardinals.density Prop ≤ Cardinal.continuum := (i_3 v_separable)
+    exact v_density_at_most_c
+  rcases TopologyByExample.SmallCardinalities.classify_pair (X := X) h2 with h | h | h
+  · exact (TopologyByExample.SmallDensity.congr h.some).2 s1
+  · exact (TopologyByExample.SmallDensity.congr h.some).2 s2
+  · exact (TopologyByExample.SmallDensity.congr h.some).2 s3
+-- two-point-characterisation ⇒ dim-at-most-one
+example (X : Type u) [TopologicalSpace X] [Nontrivial X] (h2 : ¬(3 ≤ Cardinal.mk X)) :
+    TopologyByExample.DimAtMostOneSpace X := by
+  have s1 : TopologyByExample.DimAtMostOneSpace Bool := by
+    have v_embeddable_in_real_line : TopologyByExample.EmbeddableInRealLine Bool := TopologyByExample.PolishSpaces.bool_embeddableInRealLine
+    have i_1 : (TopologyByExample.EmbeddableInRealLine Bool) → TopologyByExample.DimAtMostOneSpace Bool := by
+      intro h1
+      exact (TopologyByExample.PolishSpaces.embeddableInRealLine_dimAtMostOne : TopologyByExample.DimAtMostOneSpace Bool)
+    have v_dim_at_most_one : TopologyByExample.DimAtMostOneSpace Bool := (i_1 v_embeddable_in_real_line)
+    exact v_dim_at_most_one
+  have s2 : TopologyByExample.DimAtMostOneSpace TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete := by
+    have v_indiscrete : IndiscreteTopology TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete := inferInstance
+    have i_1 : (IndiscreteTopology TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete) → TopologyByExample.UltraconnectedSpace TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete := by
+      intro h1
+      exact (inferInstance : TopologyByExample.UltraconnectedSpace TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete)
+    have v_ultraconnected : TopologyByExample.UltraconnectedSpace TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete := (i_1 v_indiscrete)
+    have i_2 : (TopologyByExample.UltraconnectedSpace TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete) → TopologyByExample.DimAtMostOneSpace TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete := by
+      intro h1
+      exact (TopologyByExample.PolishSpaces.dimAtMostOne_of_ultraconnected : TopologyByExample.DimAtMostOneSpace TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete)
+    have v_dim_at_most_one : TopologyByExample.DimAtMostOneSpace TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete := (i_2 v_ultraconnected)
+    exact v_dim_at_most_one
+  have s3 : TopologyByExample.DimAtMostOneSpace Prop := by
+    have v_completely_normal : CompletelyNormalSpace Prop := inferInstance
+    have i_1 : (CompletelyNormalSpace Prop) → NormalSpace Prop := by
+      intro h1
+      exact (inferInstance : NormalSpace Prop)
+    have v_normal : NormalSpace Prop := (i_1 v_completely_normal)
+    have v_hyperconnected : PreirreducibleSpace Prop := TopologyByExample.Sierpinski.preirreducibleSpace
+    have i_2 : (PreirreducibleSpace Prop) → TopologyByExample.StronglyConnectedSpace Prop := by
+      intro h1
+      exact (inferInstance : TopologyByExample.StronglyConnectedSpace Prop)
+    have v_strongly_connected : TopologyByExample.StronglyConnectedSpace Prop := (i_2 v_hyperconnected)
+    have i_3 : (NormalSpace Prop) → (TopologyByExample.StronglyConnectedSpace Prop) → TopologyByExample.UltraconnectedSpace Prop := by
+      intro h1 h2
+      exact (TopologyByExample.ultraconnectedSpace_of_normalSpace_of_stronglyConnectedSpace : TopologyByExample.UltraconnectedSpace Prop)
+    have v_ultraconnected : TopologyByExample.UltraconnectedSpace Prop := (i_3 v_normal v_strongly_connected)
+    have i_4 : (TopologyByExample.UltraconnectedSpace Prop) → TopologyByExample.DimAtMostOneSpace Prop := by
+      intro h1
+      exact (TopologyByExample.PolishSpaces.dimAtMostOne_of_ultraconnected : TopologyByExample.DimAtMostOneSpace Prop)
+    have v_dim_at_most_one : TopologyByExample.DimAtMostOneSpace Prop := (i_4 v_ultraconnected)
+    exact v_dim_at_most_one
+  rcases TopologyByExample.SmallCardinalities.classify_pair (X := X) h2 with h | h | h
+  · exact (TopologyByExample.Homeomorph.dimAtMostOneSpace_iff h.some).2 s1
+  · exact (TopologyByExample.Homeomorph.dimAtMostOneSpace_iff h.some).2 s2
+  · exact (TopologyByExample.Homeomorph.dimAtMostOneSpace_iff h.some).2 s3
+-- two-point-characterisation ⇒ ~dowker
+example (X : Type u) [TopologicalSpace X] [Nontrivial X] (h2 : ¬(3 ≤ Cardinal.mk X)) :
+    ¬(TopologyByExample.DowkerSpace (X)) := by
+  have s1 : ¬(TopologyByExample.DowkerSpace (Bool)) := by
+    have v_discrete : DiscreteTopology Bool := by
+      exact (by
+        let X := Bool
+        exact (inferInstance))
+    have i_1 : (DiscreteTopology Bool) → TopologyByExample.FullyT4Space Bool := by
+      intro h1
+      exact (inferInstance : TopologyByExample.FullyT4Space Bool)
+    have v_fully_t4 : TopologyByExample.FullyT4Space Bool := (i_1 v_discrete)
+    have i_2 : (TopologyByExample.FullyT4Space Bool) → TopologyByExample.CountablyParacompactSpace Bool := by
+      intro h1
+      exact (TopologyByExample.FullyT4Space.countablyParacompactSpace : TopologyByExample.CountablyParacompactSpace Bool)
+    have v_countably_paracompact : TopologyByExample.CountablyParacompactSpace Bool := (i_2 v_fully_t4)
+    have i_3 : (TopologyByExample.DowkerSpace (Bool)) → ¬(TopologyByExample.CountablyParacompactSpace Bool) := by
+      intro h1
+      exact (TopologyByExample.DowkerSpace.not_countablyParacompact h1 : ¬(TopologyByExample.CountablyParacompactSpace Bool))
+    have v_dowker : ¬(TopologyByExample.DowkerSpace (Bool)) := fun hj ↦ (i_3 hj) v_countably_paracompact
+    exact v_dowker
+  have s2 : ¬(TopologyByExample.DowkerSpace (TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete)) := by
+    have v_indiscrete : IndiscreteTopology TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete := inferInstance
+    have i_1 : (IndiscreteTopology TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete) → PerfectlyNormalSpace TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete := by
+      intro h1
+      exact (TopologyByExample.IndiscreteTopology.perfectlyNormalSpace : PerfectlyNormalSpace TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete)
+    have v_perfectly_normal : PerfectlyNormalSpace TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete := (i_1 v_indiscrete)
+    have i_2 : (PerfectlyNormalSpace TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete) → TopologyByExample.CountablyParacompactSpace TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete := by
+      intro h1
+      exact (TopologyByExample.countablyParacompactSpace_of_perfectlyNormalSpace : TopologyByExample.CountablyParacompactSpace TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete)
+    have v_countably_paracompact : TopologyByExample.CountablyParacompactSpace TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete := (i_2 v_perfectly_normal)
+    have i_3 : (TopologyByExample.DowkerSpace (TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete)) → ¬(TopologyByExample.CountablyParacompactSpace TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete) := by
+      intro h1
+      exact (TopologyByExample.DowkerSpace.not_countablyParacompact h1 : ¬(TopologyByExample.CountablyParacompactSpace TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete))
+    have v_dowker : ¬(TopologyByExample.DowkerSpace (TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete)) := fun hj ↦ (i_3 hj) v_countably_paracompact
+    exact v_dowker
+  have s3 : ¬(TopologyByExample.DowkerSpace (Prop)) := by
+    have v_t1 : ¬(T1Space Prop) := TopologyByExample.Sierpinski.not_t1Space
+    have i_1 : (T2Space Prop) → T1Space Prop := by
+      intro h1
+      exact (inferInstance : T1Space Prop)
+    have v_t2 : ¬(T2Space Prop) := fun hj ↦ v_t1 (i_1 hj)
+    have i_2 : (NormalSpace Prop ∧ T2Space Prop) → T2Space Prop := by
+      intro h1
+      exact (TopologyByExample.PropertyCombinations.NormalHausdorff.toT2 h1 : T2Space Prop)
+    have v_normal_hausdorff : ¬(NormalSpace Prop ∧ T2Space Prop) := fun hj ↦ v_t2 (i_2 hj)
+    have i_3 : (TopologyByExample.DowkerSpace (Prop)) → NormalSpace Prop ∧ T2Space Prop := by
+      intro h1
+      exact (TopologyByExample.DowkerSpace.normal h1 : NormalSpace Prop ∧ T2Space Prop)
+    have v_dowker : ¬(TopologyByExample.DowkerSpace (Prop)) := fun hj ↦ v_normal_hausdorff (i_3 hj)
+    exact v_dowker
+  rcases TopologyByExample.SmallCardinalities.classify_pair (X := X) h2 with h | h | h
+  · exact fun hx ↦ s1 ((TopologyByExample.DowkerSpace.invariant h.some).1 hx)
+  · exact fun hx ↦ s2 ((TopologyByExample.DowkerSpace.invariant h.some).1 hx)
+  · exact fun hx ↦ s3 ((TopologyByExample.DowkerSpace.invariant h.some).1 hx)
+-- two-point-characterisation ⇒ ~embedded-arc-connected
+example (X : Type u) [TopologicalSpace X] [Nontrivial X] (h2 : ¬(3 ≤ Cardinal.mk X)) :
+    ¬(TopologyByExample.EmbeddedArcs.Connected X) := by
+  have s1 : ¬(TopologyByExample.EmbeddedArcs.Connected Bool) := by
+    have v_discrete : DiscreteTopology Bool := by
+      exact (by
+        let X := Bool
+        exact (inferInstance))
+    have i_1 : (DiscreteTopology Bool) → TopologyByExample.ScatteredSpace Bool := by
+      intro h1
+      exact (inferInstance : TopologyByExample.ScatteredSpace Bool)
+    have v_scattered : TopologyByExample.ScatteredSpace Bool := (i_1 v_discrete)
+    have v_subsingleton : ¬(Subsingleton Bool) := by
+      have h1 : Nontrivial Bool := inferInstance
+      let : Nontrivial Bool := h1
+      exact (by
+        let X := Bool
+        let h_nontrivial := h1
+        exact (not_subsingleton X))
+    have i_2 : (TopologyByExample.ArcConnectedSpace Bool) → (TopologyByExample.ScatteredSpace Bool) → Subsingleton Bool := by
+      intro h1 h2
+      exact (TopologyByExample.subsingleton_of_arcConnectedSpace_of_scatteredSpace : Subsingleton Bool)
+    have v_arc_connected : ¬(TopologyByExample.ArcConnectedSpace Bool) := fun hj ↦ v_subsingleton (i_2 hj v_scattered)
+    have i_3 : (TopologyByExample.EmbeddedArcs.Connected Bool) → TopologyByExample.ArcConnectedSpace Bool := by
+      intro h1
+      exact (TopologyByExample.EmbeddedArcs.arc : TopologyByExample.ArcConnectedSpace Bool)
+    have v_embedded_arc_connected : ¬(TopologyByExample.EmbeddedArcs.Connected Bool) := fun hj ↦ v_arc_connected (i_3 hj)
+    exact v_embedded_arc_connected
+  have s2 : ¬(TopologyByExample.EmbeddedArcs.Connected TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete) := by
+    have v_finite : Finite TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete := inferInstance
+    have i_1 : (Finite TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete) → Countable TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete := by
+      intro h1
+      exact (inferInstance : Countable TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete)
+    have v_countable : Countable TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete := (i_1 v_finite)
+    have v_nondegenerate : Nontrivial TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete := ⟨(WithTopology.equiv Bool ⊤).symm false, (WithTopology.equiv Bool ⊤).symm true, fun h ↦ Bool.false_ne_true ((WithTopology.equiv Bool ⊤).symm.injective h)⟩
+    have i_2 : (Nontrivial TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete) → ¬(Subsingleton TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete) := by
+      intro h1
+      exact (not_subsingleton_iff_nontrivial.2 inferInstance : ¬(Subsingleton TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete))
+    have v_subsingleton : ¬(Subsingleton TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete) := (i_2 v_nondegenerate)
+    have i_3 : (Countable TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete) → (TopologyByExample.ArcConnectedSpace TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete) → Subsingleton TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete := by
+      intro h1 h2
+      exact (TopologyByExample.subsingleton_of_countable_of_arcConnectedSpace : Subsingleton TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete)
+    have v_arc_connected : ¬(TopologyByExample.ArcConnectedSpace TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete) := fun hj ↦ v_subsingleton (i_3 v_countable hj)
+    have i_4 : (TopologyByExample.EmbeddedArcs.Connected TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete) → TopologyByExample.ArcConnectedSpace TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete := by
+      intro h1
+      exact (TopologyByExample.EmbeddedArcs.arc : TopologyByExample.ArcConnectedSpace TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete)
+    have v_embedded_arc_connected : ¬(TopologyByExample.EmbeddedArcs.Connected TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete) := fun hj ↦ v_arc_connected (i_4 hj)
+    exact v_embedded_arc_connected
+  have s3 : ¬(TopologyByExample.EmbeddedArcs.Connected Prop) := by
+    have v_t1 : ¬(T1Space Prop) := TopologyByExample.Sierpinski.not_t1Space
+    have i_1 : (TopologyByExample.EmbeddedArcs.Connected Prop) → T1Space Prop := by
+      intro h1
+      exact (TopologyByExample.EmbeddedArcs.t1 : T1Space Prop)
+    have v_embedded_arc_connected : ¬(TopologyByExample.EmbeddedArcs.Connected Prop) := fun hj ↦ v_t1 (i_1 hj)
+    exact v_embedded_arc_connected
+  rcases TopologyByExample.SmallCardinalities.classify_pair (X := X) h2 with h | h | h
+  · exact fun hx ↦ s1 ((TopologyByExample.EmbeddedArcs.connected_iff h.some).1 hx)
+  · exact fun hx ↦ s2 ((TopologyByExample.EmbeddedArcs.connected_iff h.some).1 hx)
+  · exact fun hx ↦ s3 ((TopologyByExample.EmbeddedArcs.connected_iff h.some).1 hx)
+-- two-point-characterisation ⇒ ~empty-space-property
+example (X : Type u) [TopologicalSpace X] [Nontrivial X] (h2 : ¬(3 ≤ Cardinal.mk X)) :
+    ¬(IsEmpty X) := by
+  have s1 : ¬(IsEmpty Bool) := by
+    have v_subsingleton : ¬(Subsingleton Bool) := by
+      have h1 : Nontrivial Bool := inferInstance
+      let : Nontrivial Bool := h1
+      exact (by
+        let X := Bool
+        let h_nontrivial := h1
+        exact (not_subsingleton X))
+    have i_1 : (IsEmpty Bool) → Subsingleton Bool := by
+      intro h1
+      exact (inferInstance : Subsingleton Bool)
+    have v_empty_space_property : ¬(IsEmpty Bool) := fun hj ↦ v_subsingleton (i_1 hj)
+    exact v_empty_space_property
+  have s2 : ¬(IsEmpty TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete) := by
+    have v_nondegenerate : Nontrivial TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete := ⟨(WithTopology.equiv Bool ⊤).symm false, (WithTopology.equiv Bool ⊤).symm true, fun h ↦ Bool.false_ne_true ((WithTopology.equiv Bool ⊤).symm.injective h)⟩
+    have i_1 : (Nontrivial TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete) → ¬(Subsingleton TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete) := by
+      intro h1
+      exact (not_subsingleton_iff_nontrivial.2 inferInstance : ¬(Subsingleton TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete))
+    have v_subsingleton : ¬(Subsingleton TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete) := (i_1 v_nondegenerate)
+    have i_2 : (IsEmpty TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete) → Subsingleton TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete := by
+      intro h1
+      exact (inferInstance : Subsingleton TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete)
+    have v_empty_space_property : ¬(IsEmpty TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete) := fun hj ↦ v_subsingleton (i_2 hj)
+    exact v_empty_space_property
+  have s3 : ¬(IsEmpty Prop) := by
+    have v_almost_discrete : TopologyByExample.AlmostDiscreteSpace Prop := TopologyByExample.sierpinski_almost
+    have i_1 : (TopologyByExample.AlmostDiscreteSpace Prop) → ¬(DiscreteTopology Prop) := by
+      intro h1
+      exact (TopologyByExample.AlmostDiscreteSpace.not_discreteTopology : ¬(DiscreteTopology Prop))
+    have v_discrete : ¬(DiscreteTopology Prop) := (i_1 v_almost_discrete)
+    have i_2 : (Subsingleton Prop) → DiscreteTopology Prop := by
+      intro h1
+      exact (inferInstance : DiscreteTopology Prop)
+    have v_subsingleton : ¬(Subsingleton Prop) := fun hj ↦ v_discrete (i_2 hj)
+    have i_3 : (IsEmpty Prop) → Subsingleton Prop := by
+      intro h1
+      exact (inferInstance : Subsingleton Prop)
+    have v_empty_space_property : ¬(IsEmpty Prop) := fun hj ↦ v_subsingleton (i_3 hj)
+    exact v_empty_space_property
+  rcases TopologyByExample.SmallCardinalities.classify_pair (X := X) h2 with h | h | h
+  · exact fun hx ↦ s1 ((TopologyByExample.Homeomorph.isEmpty_iff h.some).1 hx)
+  · exact fun hx ↦ s2 ((TopologyByExample.Homeomorph.isEmpty_iff h.some).1 hx)
+  · exact fun hx ↦ s3 ((TopologyByExample.Homeomorph.isEmpty_iff h.some).1 hx)
+-- two-point-characterisation ⇒ ~euler-characteristic-zero
+example (X : Type u) [TopologicalSpace X] [Nontrivial X] (h2 : ¬(3 ≤ Cardinal.mk X)) :
+    ¬(TopologyByExample.EulerCharacteristicZeroSpace X) := by
+  have s1 : ¬(TopologyByExample.EulerCharacteristicZeroSpace Bool) := by
+    have v_discrete : DiscreteTopology Bool := by
+      exact (by
+        let X := Bool
+        exact (inferInstance))
+    have i_1 : (DiscreteTopology Bool) → ZeroDimensionalSpace Bool := by
+      intro h1
+      exact (inferInstance : ZeroDimensionalSpace Bool)
+    have v_zero_dimensional : ZeroDimensionalSpace Bool := (i_1 v_discrete)
+    have c_nonempty : Nonempty Bool := by
+      have h1 : Nontrivial Bool := inferInstance
+      let : Nontrivial Bool := h1
+      exact (by
+        let X := Bool
+        let h_nontrivial := h1
+        exact (inferInstance))
+    have i_2 : (ZeroDimensionalSpace Bool) → (Nonempty Bool) → ¬(TopologyByExample.EulerCharacteristicZeroSpace Bool) := by
+      intro h1 c1
+      exact (TopologyByExample.LocalHomotopy.noEulerZero_of_zeroDimensional : ¬(TopologyByExample.EulerCharacteristicZeroSpace Bool))
+    have v_euler_characteristic_zero : ¬(TopologyByExample.EulerCharacteristicZeroSpace Bool) := (i_2 v_zero_dimensional c_nonempty)
+    exact v_euler_characteristic_zero
+  have s2 : ¬(TopologyByExample.EulerCharacteristicZeroSpace TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete) := by
+    have v_indiscrete : IndiscreteTopology TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete := inferInstance
+    have i_1 : (IndiscreteTopology TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete) → ZeroDimensionalSpace TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete := by
+      intro h1
+      exact (inferInstance : ZeroDimensionalSpace TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete)
+    have v_zero_dimensional : ZeroDimensionalSpace TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete := (i_1 v_indiscrete)
+    have c_nonempty : Nonempty TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete := ⟨(WithTopology.equiv Bool ⊤).symm false⟩
+    have i_2 : (ZeroDimensionalSpace TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete) → (Nonempty TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete) → ¬(TopologyByExample.EulerCharacteristicZeroSpace TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete) := by
+      intro h1 c1
+      exact (TopologyByExample.LocalHomotopy.noEulerZero_of_zeroDimensional : ¬(TopologyByExample.EulerCharacteristicZeroSpace TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete))
+    have v_euler_characteristic_zero : ¬(TopologyByExample.EulerCharacteristicZeroSpace TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete) := (i_2 v_zero_dimensional c_nonempty)
+    exact v_euler_characteristic_zero
+  have s3 : ¬(TopologyByExample.EulerCharacteristicZeroSpace Prop) := by
+    have v_almost_discrete : TopologyByExample.AlmostDiscreteSpace Prop := TopologyByExample.sierpinski_almost
+    have i_1 : (TopologyByExample.AlmostDiscreteSpace Prop) → ¬(TopologyByExample.EulerCharacteristicZeroSpace Prop) := by
+      intro h1
+      exact (TopologyByExample.AlmostDiscreteSpace.not_eulerZero : ¬(TopologyByExample.EulerCharacteristicZeroSpace Prop))
+    have v_euler_characteristic_zero : ¬(TopologyByExample.EulerCharacteristicZeroSpace Prop) := (i_1 v_almost_discrete)
+    exact v_euler_characteristic_zero
+  rcases TopologyByExample.SmallCardinalities.classify_pair (X := X) h2 with h | h | h
+  · exact fun hx ↦ s1 ((TopologyByExample.Homeomorph.eulerCharacteristicZeroSpace_iff h.some).1 hx)
+  · exact fun hx ↦ s2 ((TopologyByExample.Homeomorph.eulerCharacteristicZeroSpace_iff h.some).1 hx)
+  · exact fun hx ↦ s3 ((TopologyByExample.Homeomorph.eulerCharacteristicZeroSpace_iff h.some).1 hx)
+-- two-point-characterisation ⇒ extremally-disconnected
+example (X : Type u) [TopologicalSpace X] [Nontrivial X] (h2 : ¬(3 ≤ Cardinal.mk X)) :
+    ExtremallyDisconnected X := by
+  have s1 : ExtremallyDisconnected Bool := by
+    have v_discrete : DiscreteTopology Bool := by
+      exact (by
+        let X := Bool
+        exact (inferInstance))
+    have i_1 : (DiscreteTopology Bool) → ExtremallyDisconnected Bool := by
+      intro h1
+      exact (inferInstance : ExtremallyDisconnected Bool)
+    have v_extremally_disconnected : ExtremallyDisconnected Bool := (i_1 v_discrete)
+    exact v_extremally_disconnected
+  have s2 : ExtremallyDisconnected TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete := by
+    have v_indiscrete : IndiscreteTopology TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete := inferInstance
+    have i_1 : (IndiscreteTopology TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete) → PreirreducibleSpace TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete := by
+      intro h1
+      exact (TopologyByExample.preirreducibleSpace_of_indiscreteTopology : PreirreducibleSpace TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete)
+    have v_hyperconnected : PreirreducibleSpace TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete := (i_1 v_indiscrete)
+    have i_2 : (PreirreducibleSpace TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete) → ExtremallyDisconnected TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete := by
+      intro h1
+      exact (TopologyByExample.extremallyDisconnected_of_preirreducibleSpace : ExtremallyDisconnected TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete)
+    have v_extremally_disconnected : ExtremallyDisconnected TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete := (i_2 v_hyperconnected)
+    exact v_extremally_disconnected
+  have s3 : ExtremallyDisconnected Prop := by
+    have v_hyperconnected : PreirreducibleSpace Prop := TopologyByExample.Sierpinski.preirreducibleSpace
+    have i_1 : (PreirreducibleSpace Prop) → ExtremallyDisconnected Prop := by
+      intro h1
+      exact (TopologyByExample.extremallyDisconnected_of_preirreducibleSpace : ExtremallyDisconnected Prop)
+    have v_extremally_disconnected : ExtremallyDisconnected Prop := (i_1 v_hyperconnected)
+    exact v_extremally_disconnected
+  rcases TopologyByExample.SmallCardinalities.classify_pair (X := X) h2 with h | h | h
+  · exact (TopologyByExample.Homeomorph.extremallyDisconnected_iff h.some).2 s1
+  · exact (TopologyByExample.Homeomorph.extremallyDisconnected_iff h.some).2 s2
+  · exact (TopologyByExample.Homeomorph.extremallyDisconnected_iff h.some).2 s3
+-- two-point-characterisation ⇒ f-space
+example (X : Type u) [TopologicalSpace X] [Nontrivial X] (h2 : ¬(3 ≤ Cardinal.mk X)) :
+    TopologyByExample.FSpace X := by
+  have s1 : TopologyByExample.FSpace Bool := by
+    have v_finite : Finite Bool := by
+      have h1 : Finite Bool := inferInstance
+      let : Finite Bool := h1
+      exact (by
+        let X := Bool
+        let h_finite := h1
+        exact (inferInstance))
+    have i_1 : (Finite Bool) → TopologyByExample.FSpace Bool := by
+      intro h1
+      exact (TopologyByExample.finite_fSpace : TopologyByExample.FSpace Bool)
+    have v_f_space : TopologyByExample.FSpace Bool := (i_1 v_finite)
+    exact v_f_space
+  have s2 : TopologyByExample.FSpace TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete := by
+    have v_finite : Finite TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete := inferInstance
+    have i_1 : (Finite TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete) → TopologyByExample.FSpace TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete := by
+      intro h1
+      exact (TopologyByExample.finite_fSpace : TopologyByExample.FSpace TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete)
+    have v_f_space : TopologyByExample.FSpace TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete := (i_1 v_finite)
+    exact v_f_space
+  have s3 : TopologyByExample.FSpace Prop := by
+    have v_finite : Finite Prop := inferInstance
+    have i_1 : (Finite Prop) → TopologyByExample.FSpace Prop := by
+      intro h1
+      exact (TopologyByExample.finite_fSpace : TopologyByExample.FSpace Prop)
+    have v_f_space : TopologyByExample.FSpace Prop := (i_1 v_finite)
+    exact v_f_space
+  rcases TopologyByExample.SmallCardinalities.classify_pair (X := X) h2 with h | h | h
+  · exact (TopologyByExample.Homeomorph.fSpace_iff h.some).2 s1
+  · exact (TopologyByExample.Homeomorph.fSpace_iff h.some).2 s2
+  · exact (TopologyByExample.Homeomorph.fSpace_iff h.some).2 s3
+-- two-point-characterisation ⇒ finite-dimensional
+example (X : Type u) [TopologicalSpace X] [Nontrivial X] (h2 : ¬(3 ≤ Cardinal.mk X)) :
+    TopologyByExample.FiniteDimensionalSpace X := by
+  have s1 : TopologyByExample.FiniteDimensionalSpace Bool := by
+    have v_embeddable_in_real_line : TopologyByExample.EmbeddableInRealLine Bool := TopologyByExample.PolishSpaces.bool_embeddableInRealLine
+    have i_1 : (TopologyByExample.EmbeddableInRealLine Bool) → TopologyByExample.DimAtMostOneSpace Bool := by
+      intro h1
+      exact (TopologyByExample.PolishSpaces.embeddableInRealLine_dimAtMostOne : TopologyByExample.DimAtMostOneSpace Bool)
+    have v_dim_at_most_one : TopologyByExample.DimAtMostOneSpace Bool := (i_1 v_embeddable_in_real_line)
+    have i_2 : (TopologyByExample.DimAtMostOneSpace Bool) → TopologyByExample.FiniteDimensionalSpace Bool := by
+      intro h1
+      exact (TopologyByExample.PolishSpaces.dimAtMostOne_finiteDimensional : TopologyByExample.FiniteDimensionalSpace Bool)
+    have v_finite_dimensional : TopologyByExample.FiniteDimensionalSpace Bool := (i_2 v_dim_at_most_one)
+    exact v_finite_dimensional
+  have s2 : TopologyByExample.FiniteDimensionalSpace TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete := by
+    have v_indiscrete : IndiscreteTopology TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete := inferInstance
+    have i_1 : (IndiscreteTopology TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete) → TopologyByExample.UltraconnectedSpace TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete := by
+      intro h1
+      exact (inferInstance : TopologyByExample.UltraconnectedSpace TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete)
+    have v_ultraconnected : TopologyByExample.UltraconnectedSpace TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete := (i_1 v_indiscrete)
+    have i_2 : (TopologyByExample.UltraconnectedSpace TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete) → TopologyByExample.DimAtMostOneSpace TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete := by
+      intro h1
+      exact (TopologyByExample.PolishSpaces.dimAtMostOne_of_ultraconnected : TopologyByExample.DimAtMostOneSpace TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete)
+    have v_dim_at_most_one : TopologyByExample.DimAtMostOneSpace TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete := (i_2 v_ultraconnected)
+    have i_3 : (TopologyByExample.DimAtMostOneSpace TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete) → TopologyByExample.FiniteDimensionalSpace TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete := by
+      intro h1
+      exact (TopologyByExample.PolishSpaces.dimAtMostOne_finiteDimensional : TopologyByExample.FiniteDimensionalSpace TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete)
+    have v_finite_dimensional : TopologyByExample.FiniteDimensionalSpace TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete := (i_3 v_dim_at_most_one)
+    exact v_finite_dimensional
+  have s3 : TopologyByExample.FiniteDimensionalSpace Prop := by
+    have v_completely_normal : CompletelyNormalSpace Prop := inferInstance
+    have i_1 : (CompletelyNormalSpace Prop) → NormalSpace Prop := by
+      intro h1
+      exact (inferInstance : NormalSpace Prop)
+    have v_normal : NormalSpace Prop := (i_1 v_completely_normal)
+    have v_hyperconnected : PreirreducibleSpace Prop := TopologyByExample.Sierpinski.preirreducibleSpace
+    have i_2 : (PreirreducibleSpace Prop) → TopologyByExample.StronglyConnectedSpace Prop := by
+      intro h1
+      exact (inferInstance : TopologyByExample.StronglyConnectedSpace Prop)
+    have v_strongly_connected : TopologyByExample.StronglyConnectedSpace Prop := (i_2 v_hyperconnected)
+    have i_3 : (NormalSpace Prop) → (TopologyByExample.StronglyConnectedSpace Prop) → TopologyByExample.UltraconnectedSpace Prop := by
+      intro h1 h2
+      exact (TopologyByExample.ultraconnectedSpace_of_normalSpace_of_stronglyConnectedSpace : TopologyByExample.UltraconnectedSpace Prop)
+    have v_ultraconnected : TopologyByExample.UltraconnectedSpace Prop := (i_3 v_normal v_strongly_connected)
+    have i_4 : (TopologyByExample.UltraconnectedSpace Prop) → TopologyByExample.DimAtMostOneSpace Prop := by
+      intro h1
+      exact (TopologyByExample.PolishSpaces.dimAtMostOne_of_ultraconnected : TopologyByExample.DimAtMostOneSpace Prop)
+    have v_dim_at_most_one : TopologyByExample.DimAtMostOneSpace Prop := (i_4 v_ultraconnected)
+    have i_5 : (TopologyByExample.DimAtMostOneSpace Prop) → TopologyByExample.FiniteDimensionalSpace Prop := by
+      intro h1
+      exact (TopologyByExample.PolishSpaces.dimAtMostOne_finiteDimensional : TopologyByExample.FiniteDimensionalSpace Prop)
+    have v_finite_dimensional : TopologyByExample.FiniteDimensionalSpace Prop := (i_5 v_dim_at_most_one)
+    exact v_finite_dimensional
+  rcases TopologyByExample.SmallCardinalities.classify_pair (X := X) h2 with h | h | h
+  · exact (TopologyByExample.Homeomorph.finiteDimensionalSpace_iff h.some).2 s1
+  · exact (TopologyByExample.Homeomorph.finiteDimensionalSpace_iff h.some).2 s2
+  · exact (TopologyByExample.Homeomorph.finiteDimensionalSpace_iff h.some).2 s3
+-- two-point-characterisation ⇒ finite-fundamental-group
+example (X : Type u) [TopologicalSpace X] [Nontrivial X] (h2 : ¬(3 ≤ Cardinal.mk X)) :
+    TopologyByExample.FiniteFundamentalGroupSpace X := by
+  have s1 : TopologyByExample.FiniteFundamentalGroupSpace Bool := by
+    have v_discrete : DiscreteTopology Bool := by
+      exact (by
+        let X := Bool
+        exact (inferInstance))
+    have i_1 : (DiscreteTopology Bool) → ZeroDimensionalSpace Bool := by
+      intro h1
+      exact (inferInstance : ZeroDimensionalSpace Bool)
+    have v_zero_dimensional : ZeroDimensionalSpace Bool := (i_1 v_discrete)
+    have i_2 : (ZeroDimensionalSpace Bool) → TopologyByExample.FiniteFundamentalGroupSpace Bool := by
+      intro h1
+      exact (TopologyByExample.LocalHomotopy.finite_of_zeroDimensional : TopologyByExample.FiniteFundamentalGroupSpace Bool)
+    have v_finite_fundamental_group : TopologyByExample.FiniteFundamentalGroupSpace Bool := (i_2 v_zero_dimensional)
+    exact v_finite_fundamental_group
+  have s2 : TopologyByExample.FiniteFundamentalGroupSpace TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete := by
+    have v_indiscrete : IndiscreteTopology TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete := inferInstance
+    have i_1 : (IndiscreteTopology TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete) → ZeroDimensionalSpace TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete := by
+      intro h1
+      exact (inferInstance : ZeroDimensionalSpace TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete)
+    have v_zero_dimensional : ZeroDimensionalSpace TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete := (i_1 v_indiscrete)
+    have i_2 : (ZeroDimensionalSpace TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete) → TopologyByExample.FiniteFundamentalGroupSpace TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete := by
+      intro h1
+      exact (TopologyByExample.LocalHomotopy.finite_of_zeroDimensional : TopologyByExample.FiniteFundamentalGroupSpace TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete)
+    have v_finite_fundamental_group : TopologyByExample.FiniteFundamentalGroupSpace TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete := (i_2 v_zero_dimensional)
+    exact v_finite_fundamental_group
+  have s3 : TopologyByExample.FiniteFundamentalGroupSpace Prop := by
+    have v_almost_discrete : TopologyByExample.AlmostDiscreteSpace Prop := TopologyByExample.sierpinski_almost
+    have i_1 : (TopologyByExample.AlmostDiscreteSpace Prop) → TopologyByExample.FiniteFundamentalGroupSpace Prop := by
+      intro h1
+      exact (TopologyByExample.AlmostDiscreteSpace.finitePiOne : TopologyByExample.FiniteFundamentalGroupSpace Prop)
+    have v_finite_fundamental_group : TopologyByExample.FiniteFundamentalGroupSpace Prop := (i_1 v_almost_discrete)
+    exact v_finite_fundamental_group
+  rcases TopologyByExample.SmallCardinalities.classify_pair (X := X) h2 with h | h | h
+  · exact (TopologyByExample.Homeomorph.finiteFundamentalGroupSpace_iff h.some).2 s1
+  · exact (TopologyByExample.Homeomorph.finiteFundamentalGroupSpace_iff h.some).2 s2
+  · exact (TopologyByExample.Homeomorph.finiteFundamentalGroupSpace_iff h.some).2 s3
+-- two-point-characterisation ⇒ finite-homeomorphism-group
+example (X : Type u) [TopologicalSpace X] [Nontrivial X] (h2 : ¬(3 ≤ Cardinal.mk X)) :
+    TopologyByExample.FiniteHomeomorphismGroup X := by
+  have s1 : TopologyByExample.FiniteHomeomorphismGroup Bool := by
+    have v_finite : Finite Bool := by
+      have h1 : Finite Bool := inferInstance
+      let : Finite Bool := h1
+      exact (by
+        let X := Bool
+        let h_finite := h1
+        exact (inferInstance))
+    have i_1 : (Finite Bool) → TopologyByExample.FiniteHomeomorphismGroup Bool := by
+      intro h1
+      exact (TopologyByExample.HomeoGroups.finite_finiteHomeomorphismGroup : TopologyByExample.FiniteHomeomorphismGroup Bool)
+    have v_finite_homeomorphism_group : TopologyByExample.FiniteHomeomorphismGroup Bool := (i_1 v_finite)
+    exact v_finite_homeomorphism_group
+  have s2 : TopologyByExample.FiniteHomeomorphismGroup TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete := by
+    have v_finite : Finite TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete := inferInstance
+    have i_1 : (Finite TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete) → TopologyByExample.FiniteHomeomorphismGroup TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete := by
+      intro h1
+      exact (TopologyByExample.HomeoGroups.finite_finiteHomeomorphismGroup : TopologyByExample.FiniteHomeomorphismGroup TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete)
+    have v_finite_homeomorphism_group : TopologyByExample.FiniteHomeomorphismGroup TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete := (i_1 v_finite)
+    exact v_finite_homeomorphism_group
+  have s3 : TopologyByExample.FiniteHomeomorphismGroup Prop := by
+    have v_finite : Finite Prop := inferInstance
+    have i_1 : (Finite Prop) → TopologyByExample.FiniteHomeomorphismGroup Prop := by
+      intro h1
+      exact (TopologyByExample.HomeoGroups.finite_finiteHomeomorphismGroup : TopologyByExample.FiniteHomeomorphismGroup Prop)
+    have v_finite_homeomorphism_group : TopologyByExample.FiniteHomeomorphismGroup Prop := (i_1 v_finite)
+    exact v_finite_homeomorphism_group
+  rcases TopologyByExample.SmallCardinalities.classify_pair (X := X) h2 with h | h | h
+  · exact (TopologyByExample.Homeomorph.finiteHomeomorphismGroup_iff h.some).2 s1
+  · exact (TopologyByExample.Homeomorph.finiteHomeomorphismGroup_iff h.some).2 s2
+  · exact (TopologyByExample.Homeomorph.finiteHomeomorphismGroup_iff h.some).2 s3
+-- two-point-characterisation ⇒ finite
+example (X : Type u) [TopologicalSpace X] [Nontrivial X] (h2 : ¬(3 ≤ Cardinal.mk X)) :
+    Finite X := by
+  have s1 : Finite Bool := by
+    have v_finite : Finite Bool := by
+      have h1 : Finite Bool := inferInstance
+      let : Finite Bool := h1
+      exact (by
+        let X := Bool
+        let h_finite := h1
+        exact (inferInstance))
+    exact v_finite
+  have s2 : Finite TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete := by
+    have v_finite : Finite TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete := inferInstance
+    exact v_finite
+  have s3 : Finite Prop := by
+    have v_finite : Finite Prop := inferInstance
+    exact v_finite
+  rcases TopologyByExample.SmallCardinalities.classify_pair (X := X) h2 with h | h | h
+  · exact (TopologyByExample.Homeomorph.finite_iff h.some).2 s1
+  · exact (TopologyByExample.Homeomorph.finite_iff h.some).2 s2
+  · exact (TopologyByExample.Homeomorph.finite_iff h.some).2 s3
+-- two-point-characterisation ⇒ finitely-generated-fundamental-group
+example (X : Type u) [TopologicalSpace X] [Nontrivial X] (h2 : ¬(3 ≤ Cardinal.mk X)) :
+    TopologyByExample.FinitelyGeneratedFundamentalGroupSpace X := by
+  have s1 : TopologyByExample.FinitelyGeneratedFundamentalGroupSpace Bool := by
+    have v_discrete : DiscreteTopology Bool := by
+      exact (by
+        let X := Bool
+        exact (inferInstance))
+    have i_1 : (DiscreteTopology Bool) → TopologyByExample.CWComplexSpace Bool := by
+      intro h1
+      exact (TopologyByExample.CWComplexes.discrete_cwComplexSpace : TopologyByExample.CWComplexSpace Bool)
+    have v_cw_complex : TopologyByExample.CWComplexSpace Bool := (i_1 v_discrete)
+    have v_finite : Finite Bool := by
+      have h1 : Finite Bool := inferInstance
+      let : Finite Bool := h1
+      exact (by
+        let X := Bool
+        let h_finite := h1
+        exact (inferInstance))
+    have i_2 : (Finite Bool) → CompactSpace Bool := by
+      intro h1
+      exact (Finite.compactSpace : CompactSpace Bool)
+    have v_compact : CompactSpace Bool := (i_2 v_finite)
+    have i_3 : (TopologyByExample.CWComplexSpace Bool) → (CompactSpace Bool) → TopologyByExample.FinitelyGeneratedFundamentalGroupSpace Bool := by
+      intro h1 h2
+      exact (TopologyByExample.CWComplexes.cw_compact_finitelyGeneratedFundamentalGroup : TopologyByExample.FinitelyGeneratedFundamentalGroupSpace Bool)
+    have v_finitely_generated_fundamental_group : TopologyByExample.FinitelyGeneratedFundamentalGroupSpace Bool := (i_3 v_cw_complex v_compact)
+    exact v_finitely_generated_fundamental_group
+  have s2 : TopologyByExample.FinitelyGeneratedFundamentalGroupSpace TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete := by
+    have v_indiscrete : IndiscreteTopology TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete := inferInstance
+    have i_1 : (IndiscreteTopology TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete) → ZeroDimensionalSpace TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete := by
+      intro h1
+      exact (inferInstance : ZeroDimensionalSpace TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete)
+    have v_zero_dimensional : ZeroDimensionalSpace TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete := (i_1 v_indiscrete)
+    have i_2 : (ZeroDimensionalSpace TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete) → TopologyByExample.FiniteFundamentalGroupSpace TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete := by
+      intro h1
+      exact (TopologyByExample.LocalHomotopy.finite_of_zeroDimensional : TopologyByExample.FiniteFundamentalGroupSpace TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete)
+    have v_finite_fundamental_group : TopologyByExample.FiniteFundamentalGroupSpace TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete := (i_2 v_zero_dimensional)
+    have i_3 : (TopologyByExample.FiniteFundamentalGroupSpace TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete) → TopologyByExample.FinitelyGeneratedFundamentalGroupSpace TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete := by
+      intro h1
+      exact (TopologyByExample.CWComplexes.finiteFundamentalGroup_finitelyGeneratedFundamentalGroup : TopologyByExample.FinitelyGeneratedFundamentalGroupSpace TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete)
+    have v_finitely_generated_fundamental_group : TopologyByExample.FinitelyGeneratedFundamentalGroupSpace TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete := (i_3 v_finite_fundamental_group)
+    exact v_finitely_generated_fundamental_group
+  have s3 : TopologyByExample.FinitelyGeneratedFundamentalGroupSpace Prop := by
+    have v_almost_discrete : TopologyByExample.AlmostDiscreteSpace Prop := TopologyByExample.sierpinski_almost
+    have i_1 : (TopologyByExample.AlmostDiscreteSpace Prop) → TopologyByExample.FiniteFundamentalGroupSpace Prop := by
+      intro h1
+      exact (TopologyByExample.AlmostDiscreteSpace.finitePiOne : TopologyByExample.FiniteFundamentalGroupSpace Prop)
+    have v_finite_fundamental_group : TopologyByExample.FiniteFundamentalGroupSpace Prop := (i_1 v_almost_discrete)
+    have i_2 : (TopologyByExample.FiniteFundamentalGroupSpace Prop) → TopologyByExample.FinitelyGeneratedFundamentalGroupSpace Prop := by
+      intro h1
+      exact (TopologyByExample.CWComplexes.finiteFundamentalGroup_finitelyGeneratedFundamentalGroup : TopologyByExample.FinitelyGeneratedFundamentalGroupSpace Prop)
+    have v_finitely_generated_fundamental_group : TopologyByExample.FinitelyGeneratedFundamentalGroupSpace Prop := (i_2 v_finite_fundamental_group)
+    exact v_finitely_generated_fundamental_group
+  rcases TopologyByExample.SmallCardinalities.classify_pair (X := X) h2 with h | h | h
+  · exact (TopologyByExample.Homeomorph.finitelyGeneratedFundamentalGroupSpace_iff h.some).2 s1
+  · exact (TopologyByExample.Homeomorph.finitelyGeneratedFundamentalGroupSpace_iff h.some).2 s2
+  · exact (TopologyByExample.Homeomorph.finitelyGeneratedFundamentalGroupSpace_iff h.some).2 s3
+-- two-point-characterisation ⇒ finitely-generated-homology
+example (X : Type u) [TopologicalSpace X] [Nontrivial X] (h2 : ¬(3 ≤ Cardinal.mk X)) :
+    TopologyByExample.FinitelyGeneratedHomologySpace X := by
+  have s1 : TopologyByExample.FinitelyGeneratedHomologySpace Bool := by
+    have v_discrete : DiscreteTopology Bool := by
+      exact (by
+        let X := Bool
+        exact (inferInstance))
+    have i_1 : (DiscreteTopology Bool) → TopologyByExample.CWComplexSpace Bool := by
+      intro h1
+      exact (TopologyByExample.CWComplexes.discrete_cwComplexSpace : TopologyByExample.CWComplexSpace Bool)
+    have v_cw_complex : TopologyByExample.CWComplexSpace Bool := (i_1 v_discrete)
+    have v_finite : Finite Bool := by
+      have h1 : Finite Bool := inferInstance
+      let : Finite Bool := h1
+      exact (by
+        let X := Bool
+        let h_finite := h1
+        exact (inferInstance))
+    have i_2 : (Finite Bool) → CompactSpace Bool := by
+      intro h1
+      exact (Finite.compactSpace : CompactSpace Bool)
+    have v_compact : CompactSpace Bool := (i_2 v_finite)
+    have i_3 : (TopologyByExample.CWComplexSpace Bool) → (CompactSpace Bool) → TopologyByExample.FinitelyGeneratedHomologySpace Bool := by
+      intro h1 h2
+      exact (TopologyByExample.CWComplexes.cw_compact_finitelyGeneratedHomology : TopologyByExample.FinitelyGeneratedHomologySpace Bool)
+    have v_finitely_generated_homology : TopologyByExample.FinitelyGeneratedHomologySpace Bool := (i_3 v_cw_complex v_compact)
+    exact v_finitely_generated_homology
+  have s2 : TopologyByExample.FinitelyGeneratedHomologySpace TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete := by
+    have v_finite : Finite TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete := inferInstance
+    have i_1 : (Finite TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete) → CompactSpace TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete := by
+      intro h1
+      exact (Finite.compactSpace : CompactSpace TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete)
+    have v_compact : CompactSpace TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete := (i_1 v_finite)
+    have v_indiscrete : IndiscreteTopology TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete := inferInstance
+    have i_2 : (IndiscreteTopology TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete) → TopologyByExample.UltraconnectedSpace TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete := by
+      intro h1
+      exact (inferInstance : TopologyByExample.UltraconnectedSpace TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete)
+    have v_ultraconnected : TopologyByExample.UltraconnectedSpace TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete := (i_2 v_indiscrete)
+    have c_nonempty : Nonempty TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete := ⟨(WithTopology.equiv Bool ⊤).symm false⟩
+    have i_3 : (CompactSpace TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete) → (TopologyByExample.UltraconnectedSpace TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete) → (Nonempty TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete) → ContractibleSpace TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete := by
+      intro h1 h2 c1
+      exact (TopologyByExample.SpecializationContractions.compact_ultraconnected_contractible : ContractibleSpace TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete)
+    have v_contractible : ContractibleSpace TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete := (i_3 v_compact v_ultraconnected c_nonempty)
+    have i_4 : (ContractibleSpace TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete) → TopologyByExample.AcyclicSpace TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete := by
+      intro h1
+      exact (TopologyByExample.CWComplexes.contractible_acyclic : TopologyByExample.AcyclicSpace TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete)
+    have v_acyclic : TopologyByExample.AcyclicSpace TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete := (i_4 v_contractible)
+    have i_5 : (TopologyByExample.AcyclicSpace TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete) → TopologyByExample.FinitelyGeneratedHomologySpace TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete := by
+      intro h1
+      exact (TopologyByExample.CWComplexes.acyclic_finitelyGeneratedHomology : TopologyByExample.FinitelyGeneratedHomologySpace TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete)
+    have v_finitely_generated_homology : TopologyByExample.FinitelyGeneratedHomologySpace TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete := (i_5 v_acyclic)
+    exact v_finitely_generated_homology
+  have s3 : TopologyByExample.FinitelyGeneratedHomologySpace Prop := by
+    have v_path_connected : TopologyByExample.PathPreconnectedSpace Prop := TopologyByExample.Sierpinski.pathPreconnectedSpace
+    have v_has_dispersion_point : TopologyByExample.HasDispersionPoint Prop := TopologyByExample.DispersionExamples.sierpinski_dispersion
+    have i_1 : (TopologyByExample.HasDispersionPoint Prop) → TopologyByExample.BiconnectedSpace Prop := by
+      intro h1
+      exact (inferInstance : TopologyByExample.BiconnectedSpace Prop)
+    have v_biconnected : TopologyByExample.BiconnectedSpace Prop := (i_1 v_has_dispersion_point)
+    have c_nonempty : Nonempty Prop := inferInstance
+    have i_2 : (TopologyByExample.PathPreconnectedSpace Prop) → (TopologyByExample.BiconnectedSpace Prop) → (Nonempty Prop) → ContractibleSpace Prop := by
+      intro h1 h2 c1
+      exact (TopologyByExample.BiconnectedSpace.contractible : ContractibleSpace Prop)
+    have v_contractible : ContractibleSpace Prop := (i_2 v_path_connected v_biconnected c_nonempty)
+    have i_3 : (ContractibleSpace Prop) → TopologyByExample.AcyclicSpace Prop := by
+      intro h1
+      exact (TopologyByExample.CWComplexes.contractible_acyclic : TopologyByExample.AcyclicSpace Prop)
+    have v_acyclic : TopologyByExample.AcyclicSpace Prop := (i_3 v_contractible)
+    have i_4 : (TopologyByExample.AcyclicSpace Prop) → TopologyByExample.FinitelyGeneratedHomologySpace Prop := by
+      intro h1
+      exact (TopologyByExample.CWComplexes.acyclic_finitelyGeneratedHomology : TopologyByExample.FinitelyGeneratedHomologySpace Prop)
+    have v_finitely_generated_homology : TopologyByExample.FinitelyGeneratedHomologySpace Prop := (i_4 v_acyclic)
+    exact v_finitely_generated_homology
+  rcases TopologyByExample.SmallCardinalities.classify_pair (X := X) h2 with h | h | h
+  · exact (TopologyByExample.Homeomorph.finitelyGeneratedHomologySpace_iff h.some).2 s1
+  · exact (TopologyByExample.Homeomorph.finitelyGeneratedHomologySpace_iff h.some).2 s2
+  · exact (TopologyByExample.Homeomorph.finitelyGeneratedHomologySpace_iff h.some).2 s3
+-- two-point-characterisation ⇒ finitely-many-open-sets
+example (X : Type u) [TopologicalSpace X] [Nontrivial X] (h2 : ¬(3 ≤ Cardinal.mk X)) :
+    Finite (TopologicalSpace.Opens X) := by
+  have s1 : Finite (TopologicalSpace.Opens Bool) := by
+    have v_finite : Finite Bool := by
+      have h1 : Finite Bool := inferInstance
+      let : Finite Bool := h1
+      exact (by
+        let X := Bool
+        let h_finite := h1
+        exact (inferInstance))
+    have i_1 : (Finite Bool) → Finite (TopologicalSpace.Opens Bool) := by
+      intro h1
+      exact (TopologyByExample.FiniteOpens.of_finite : Finite (TopologicalSpace.Opens Bool))
+    have v_finitely_many_open_sets : Finite (TopologicalSpace.Opens Bool) := (i_1 v_finite)
+    exact v_finitely_many_open_sets
+  have s2 : Finite (TopologicalSpace.Opens TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete) := by
+    have v_finite : Finite TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete := inferInstance
+    have i_1 : (Finite TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete) → Finite (TopologicalSpace.Opens TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete) := by
+      intro h1
+      exact (TopologyByExample.FiniteOpens.of_finite : Finite (TopologicalSpace.Opens TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete))
+    have v_finitely_many_open_sets : Finite (TopologicalSpace.Opens TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete) := (i_1 v_finite)
+    exact v_finitely_many_open_sets
+  have s3 : Finite (TopologicalSpace.Opens Prop) := by
+    have v_finite : Finite Prop := inferInstance
+    have i_1 : (Finite Prop) → Finite (TopologicalSpace.Opens Prop) := by
+      intro h1
+      exact (TopologyByExample.FiniteOpens.of_finite : Finite (TopologicalSpace.Opens Prop))
+    have v_finitely_many_open_sets : Finite (TopologicalSpace.Opens Prop) := (i_1 v_finite)
+    exact v_finitely_many_open_sets
+  rcases TopologyByExample.SmallCardinalities.classify_pair (X := X) h2 with h | h | h
+  · exact (TopologyByExample.FiniteOpens.invariant h.some).2 s1
+  · exact (TopologyByExample.FiniteOpens.invariant h.some).2 s2
+  · exact (TopologyByExample.FiniteOpens.invariant h.some).2 s3
+-- two-point-characterisation ⇒ finitely-many-orbits
+example (X : Type u) [TopologicalSpace X] [Nontrivial X] (h2 : ¬(3 ≤ Cardinal.mk X)) :
+    TopologyByExample.FinitelyManyOrbitsSpace X := by
+  have s1 : TopologyByExample.FinitelyManyOrbitsSpace Bool := by
+    have v_finite : Finite Bool := by
+      have h1 : Finite Bool := inferInstance
+      let : Finite Bool := h1
+      exact (by
+        let X := Bool
+        let h_finite := h1
+        exact (inferInstance))
+    have i_1 : (Finite Bool) → TopologyByExample.FinitelyManyOrbitsSpace Bool := by
+      intro h1
+      exact (TopologyByExample.HomeoGroups.finite_finitelyManyOrbits : TopologyByExample.FinitelyManyOrbitsSpace Bool)
+    have v_finitely_many_orbits : TopologyByExample.FinitelyManyOrbitsSpace Bool := (i_1 v_finite)
+    exact v_finitely_many_orbits
+  have s2 : TopologyByExample.FinitelyManyOrbitsSpace TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete := by
+    have v_finite : Finite TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete := inferInstance
+    have i_1 : (Finite TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete) → TopologyByExample.FinitelyManyOrbitsSpace TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete := by
+      intro h1
+      exact (TopologyByExample.HomeoGroups.finite_finitelyManyOrbits : TopologyByExample.FinitelyManyOrbitsSpace TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete)
+    have v_finitely_many_orbits : TopologyByExample.FinitelyManyOrbitsSpace TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete := (i_1 v_finite)
+    exact v_finitely_many_orbits
+  have s3 : TopologyByExample.FinitelyManyOrbitsSpace Prop := by
+    have v_almost_discrete : TopologyByExample.AlmostDiscreteSpace Prop := TopologyByExample.sierpinski_almost
+    have i_1 : (TopologyByExample.AlmostDiscreteSpace Prop) → TopologyByExample.FinitelyManyOrbitsSpace Prop := by
+      intro h1
+      exact (TopologyByExample.HomeoGroups.finite_orbits_of_almostDiscrete : TopologyByExample.FinitelyManyOrbitsSpace Prop)
+    have v_finitely_many_orbits : TopologyByExample.FinitelyManyOrbitsSpace Prop := (i_1 v_almost_discrete)
+    exact v_finitely_many_orbits
+  rcases TopologyByExample.SmallCardinalities.classify_pair (X := X) h2 with h | h | h
+  · exact (TopologyByExample.Homeomorph.finitelyManyOrbitsSpace_iff h.some).2 s1
+  · exact (TopologyByExample.Homeomorph.finitelyManyOrbitsSpace_iff h.some).2 s2
+  · exact (TopologyByExample.Homeomorph.finitelyManyOrbitsSpace_iff h.some).2 s3
+-- two-point-characterisation ⇒ first-countable
+example (X : Type u) [TopologicalSpace X] [Nontrivial X] (h2 : ¬(3 ≤ Cardinal.mk X)) :
+    FirstCountableTopology X := by
+  have s1 : FirstCountableTopology Bool := by
+    have v_embeddable_in_real_line : TopologyByExample.EmbeddableInRealLine Bool := TopologyByExample.PolishSpaces.bool_embeddableInRealLine
+    have i_1 : (TopologyByExample.EmbeddableInRealLine Bool) → SecondCountableTopology Bool := by
+      intro h1
+      exact (TopologyByExample.embeddableInRealLine_secondCountable : SecondCountableTopology Bool)
+    have v_second_countable : SecondCountableTopology Bool := (i_1 v_embeddable_in_real_line)
+    have i_2 : (SecondCountableTopology Bool) → FirstCountableTopology Bool := by
+      intro h1
+      exact (inferInstance : FirstCountableTopology Bool)
+    have v_first_countable : FirstCountableTopology Bool := (i_2 v_second_countable)
+    exact v_first_countable
+  have s2 : FirstCountableTopology TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete := by
+    have v_finite : Finite TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete := inferInstance
+    have i_1 : (Finite TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete) → SecondCountableTopology TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete := by
+      intro h1
+      exact (inferInstance : SecondCountableTopology TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete)
+    have v_second_countable : SecondCountableTopology TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete := (i_1 v_finite)
+    have i_2 : (SecondCountableTopology TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete) → FirstCountableTopology TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete := by
+      intro h1
+      exact (inferInstance : FirstCountableTopology TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete)
+    have v_first_countable : FirstCountableTopology TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete := (i_2 v_second_countable)
+    exact v_first_countable
+  have s3 : FirstCountableTopology Prop := by
+    have v_finite : Finite Prop := inferInstance
+    have i_1 : (Finite Prop) → SecondCountableTopology Prop := by
+      intro h1
+      exact (inferInstance : SecondCountableTopology Prop)
+    have v_second_countable : SecondCountableTopology Prop := (i_1 v_finite)
+    have i_2 : (SecondCountableTopology Prop) → FirstCountableTopology Prop := by
+      intro h1
+      exact (inferInstance : FirstCountableTopology Prop)
+    have v_first_countable : FirstCountableTopology Prop := (i_2 v_second_countable)
+    exact v_first_countable
+  rcases TopologyByExample.SmallCardinalities.classify_pair (X := X) h2 with h | h | h
+  · exact (TopologyByExample.Homeomorph.firstCountableTopology_iff h.some).2 s1
+  · exact (TopologyByExample.Homeomorph.firstCountableTopology_iff h.some).2 s2
+  · exact (TopologyByExample.Homeomorph.firstCountableTopology_iff h.some).2 s3
+-- two-point-characterisation ⇒ frechet-urysohn
+example (X : Type u) [TopologicalSpace X] [Nontrivial X] (h2 : ¬(3 ≤ Cardinal.mk X)) :
+    FrechetUrysohnSpace X := by
+  have s1 : FrechetUrysohnSpace Bool := by
+    have v_embeddable_in_real_line : TopologyByExample.EmbeddableInRealLine Bool := TopologyByExample.PolishSpaces.bool_embeddableInRealLine
+    have i_1 : (TopologyByExample.EmbeddableInRealLine Bool) → SecondCountableTopology Bool := by
+      intro h1
+      exact (TopologyByExample.embeddableInRealLine_secondCountable : SecondCountableTopology Bool)
+    have v_second_countable : SecondCountableTopology Bool := (i_1 v_embeddable_in_real_line)
+    have i_2 : (SecondCountableTopology Bool) → FirstCountableTopology Bool := by
+      intro h1
+      exact (inferInstance : FirstCountableTopology Bool)
+    have v_first_countable : FirstCountableTopology Bool := (i_2 v_second_countable)
+    have i_3 : (FirstCountableTopology Bool) → FrechetUrysohnSpace Bool := by
+      intro h1
+      exact (inferInstance : FrechetUrysohnSpace Bool)
+    have v_frechet_urysohn : FrechetUrysohnSpace Bool := (i_3 v_first_countable)
+    exact v_frechet_urysohn
+  have s2 : FrechetUrysohnSpace TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete := by
+    have v_finite : Finite TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete := inferInstance
+    have i_1 : (Finite TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete) → SecondCountableTopology TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete := by
+      intro h1
+      exact (inferInstance : SecondCountableTopology TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete)
+    have v_second_countable : SecondCountableTopology TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete := (i_1 v_finite)
+    have i_2 : (SecondCountableTopology TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete) → FirstCountableTopology TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete := by
+      intro h1
+      exact (inferInstance : FirstCountableTopology TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete)
+    have v_first_countable : FirstCountableTopology TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete := (i_2 v_second_countable)
+    have i_3 : (FirstCountableTopology TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete) → FrechetUrysohnSpace TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete := by
+      intro h1
+      exact (inferInstance : FrechetUrysohnSpace TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete)
+    have v_frechet_urysohn : FrechetUrysohnSpace TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete := (i_3 v_first_countable)
+    exact v_frechet_urysohn
+  have s3 : FrechetUrysohnSpace Prop := by
+    have v_finite : Finite Prop := inferInstance
+    have i_1 : (Finite Prop) → SecondCountableTopology Prop := by
+      intro h1
+      exact (inferInstance : SecondCountableTopology Prop)
+    have v_second_countable : SecondCountableTopology Prop := (i_1 v_finite)
+    have i_2 : (SecondCountableTopology Prop) → FirstCountableTopology Prop := by
+      intro h1
+      exact (inferInstance : FirstCountableTopology Prop)
+    have v_first_countable : FirstCountableTopology Prop := (i_2 v_second_countable)
+    have i_3 : (FirstCountableTopology Prop) → FrechetUrysohnSpace Prop := by
+      intro h1
+      exact (inferInstance : FrechetUrysohnSpace Prop)
+    have v_frechet_urysohn : FrechetUrysohnSpace Prop := (i_3 v_first_countable)
+    exact v_frechet_urysohn
+  rcases TopologyByExample.SmallCardinalities.classify_pair (X := X) h2 with h | h | h
+  · exact (TopologyByExample.Homeomorph.frechetUrysohnSpace_iff h.some).2 s1
+  · exact (TopologyByExample.Homeomorph.frechetUrysohnSpace_iff h.some).2 s2
+  · exact (TopologyByExample.Homeomorph.frechetUrysohnSpace_iff h.some).2 s3
+-- two-point-characterisation ⇒ fully-t4
+example (X : Type u) [TopologicalSpace X] [Nontrivial X] (h2 : ¬(3 ≤ Cardinal.mk X)) :
+    TopologyByExample.FullyT4Space X := by
+  have s1 : TopologyByExample.FullyT4Space Bool := by
+    have v_discrete : DiscreteTopology Bool := by
+      exact (by
+        let X := Bool
+        exact (inferInstance))
+    have i_1 : (DiscreteTopology Bool) → TopologyByExample.FullyT4Space Bool := by
+      intro h1
+      exact (inferInstance : TopologyByExample.FullyT4Space Bool)
+    have v_fully_t4 : TopologyByExample.FullyT4Space Bool := (i_1 v_discrete)
+    exact v_fully_t4
+  have s2 : TopologyByExample.FullyT4Space TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete := by
+    have v_indiscrete : IndiscreteTopology TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete := inferInstance
+    have i_1 : (IndiscreteTopology TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete) → TopologyByExample.UltraconnectedSpace TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete := by
+      intro h1
+      exact (inferInstance : TopologyByExample.UltraconnectedSpace TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete)
+    have v_ultraconnected : TopologyByExample.UltraconnectedSpace TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete := (i_1 v_indiscrete)
+    have i_2 : (TopologyByExample.UltraconnectedSpace TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete) → NormalSpace TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete := by
+      intro h1
+      exact (inferInstance : NormalSpace TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete)
+    have v_normal : NormalSpace TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete := (i_2 v_ultraconnected)
+    have v_finite : Finite TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete := inferInstance
+    have i_3 : (Finite TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete) → CompactSpace TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete := by
+      intro h1
+      exact (Finite.compactSpace : CompactSpace TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete)
+    have v_compact : CompactSpace TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete := (i_3 v_finite)
+    have i_4 : (CompactSpace TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete) → ParacompactSpace TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete := by
+      intro h1
+      exact (TopologyByExample.paracompactSpace_of_compactSpace : ParacompactSpace TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete)
+    have v_paracompact : ParacompactSpace TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete := (i_4 v_compact)
+    have i_5 : (NormalSpace TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete) → (ParacompactSpace TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete) → TopologyByExample.FullyT4Space TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete := by
+      intro h1 h2
+      exact (TopologyByExample.fullyT4Space_of_normalSpace_of_paracompactSpace : TopologyByExample.FullyT4Space TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete)
+    have v_fully_t4 : TopologyByExample.FullyT4Space TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete := (i_5 v_normal v_paracompact)
+    exact v_fully_t4
+  have s3 : TopologyByExample.FullyT4Space Prop := by
+    have v_completely_normal : CompletelyNormalSpace Prop := inferInstance
+    have i_1 : (CompletelyNormalSpace Prop) → NormalSpace Prop := by
+      intro h1
+      exact (inferInstance : NormalSpace Prop)
+    have v_normal : NormalSpace Prop := (i_1 v_completely_normal)
+    have v_finite : Finite Prop := inferInstance
+    have i_2 : (Finite Prop) → CompactSpace Prop := by
+      intro h1
+      exact (Finite.compactSpace : CompactSpace Prop)
+    have v_compact : CompactSpace Prop := (i_2 v_finite)
+    have i_3 : (CompactSpace Prop) → ParacompactSpace Prop := by
+      intro h1
+      exact (TopologyByExample.paracompactSpace_of_compactSpace : ParacompactSpace Prop)
+    have v_paracompact : ParacompactSpace Prop := (i_3 v_compact)
+    have i_4 : (NormalSpace Prop) → (ParacompactSpace Prop) → TopologyByExample.FullyT4Space Prop := by
+      intro h1 h2
+      exact (TopologyByExample.fullyT4Space_of_normalSpace_of_paracompactSpace : TopologyByExample.FullyT4Space Prop)
+    have v_fully_t4 : TopologyByExample.FullyT4Space Prop := (i_4 v_normal v_paracompact)
+    exact v_fully_t4
+  rcases TopologyByExample.SmallCardinalities.classify_pair (X := X) h2 with h | h | h
+  · exact (TopologyByExample.Homeomorph.fullyT4Space_iff h.some).2 s1
+  · exact (TopologyByExample.Homeomorph.fullyT4Space_iff h.some).2 s2
+  · exact (TopologyByExample.Homeomorph.fullyT4Space_iff h.some).2 s3
+-- two-point-characterisation ⇒ h-space
+example (X : Type u) [TopologicalSpace X] [Nontrivial X] (h2 : ¬(3 ≤ Cardinal.mk X)) :
+    TopologyByExample.AdmitsHSpaceStructure X := by
+  have s1 : TopologyByExample.AdmitsHSpaceStructure Bool := by
+    have v_admits_topological_group_structure : TopologyByExample.AdmitsTopologicalGroupStructure Bool := TopologyByExample.PolishSpaces.bool_admitsTopologicalGroupStructure
+    have i_1 : (TopologyByExample.AdmitsTopologicalGroupStructure Bool) → TopologyByExample.AdmitsHSpaceStructure Bool := by
+      intro h1
+      exact (TopologyByExample.CWComplexes.admitsTopologicalGroupStructure_admitsHSpaceStructure : TopologyByExample.AdmitsHSpaceStructure Bool)
+    have v_h_space : TopologyByExample.AdmitsHSpaceStructure Bool := (i_1 v_admits_topological_group_structure)
+    exact v_h_space
+  have s2 : TopologyByExample.AdmitsHSpaceStructure TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete := by
+    have v_indiscrete : IndiscreteTopology TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete := inferInstance
+    have c_nonempty : Nonempty TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete := ⟨(WithTopology.equiv Bool ⊤).symm false⟩
+    have i_1 : (IndiscreteTopology TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete) → (Nonempty TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete) → TopologyByExample.AdmitsTopologicalGroupStructure TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete := by
+      intro h1 c1
+      exact (TopologyByExample.indiscrete_nonempty_admitsTopologicalGroupStructure : TopologyByExample.AdmitsTopologicalGroupStructure TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete)
+    have v_admits_topological_group_structure : TopologyByExample.AdmitsTopologicalGroupStructure TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete := (i_1 v_indiscrete c_nonempty)
+    have i_2 : (TopologyByExample.AdmitsTopologicalGroupStructure TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete) → TopologyByExample.AdmitsHSpaceStructure TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete := by
+      intro h1
+      exact (TopologyByExample.CWComplexes.admitsTopologicalGroupStructure_admitsHSpaceStructure : TopologyByExample.AdmitsHSpaceStructure TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete)
+    have v_h_space : TopologyByExample.AdmitsHSpaceStructure TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete := (i_2 v_admits_topological_group_structure)
+    exact v_h_space
+  have s3 : TopologyByExample.AdmitsHSpaceStructure Prop := by
+    have v_almost_discrete : TopologyByExample.AlmostDiscreteSpace Prop := TopologyByExample.sierpinski_almost
+    have i_1 : (TopologyByExample.AlmostDiscreteSpace Prop) → TopologyByExample.AdmitsHSpaceStructure Prop := by
+      intro h1
+      exact (TopologyByExample.AlmostDiscreteSpace.hSpace : TopologyByExample.AdmitsHSpaceStructure Prop)
+    have v_h_space : TopologyByExample.AdmitsHSpaceStructure Prop := (i_1 v_almost_discrete)
+    exact v_h_space
+  rcases TopologyByExample.SmallCardinalities.classify_pair (X := X) h2 with h | h | h
+  · exact (TopologyByExample.Homeomorph.admitsHSpaceStructure_iff h.some).2 s1
+  · exact (TopologyByExample.Homeomorph.admitsHSpaceStructure_iff h.some).2 s2
+  · exact (TopologyByExample.Homeomorph.admitsHSpaceStructure_iff h.some).2 s3
+-- two-point-characterisation ⇒ has-countable-dispersion-set
+example (X : Type u) [TopologicalSpace X] [Nontrivial X] (h2 : ¬(3 ≤ Cardinal.mk X)) :
+    TopologyByExample.HasCountableDispersionSet X := by
+  have s1 : TopologyByExample.HasCountableDispersionSet Bool := by
+    have v_embeddable_in_real_line : TopologyByExample.EmbeddableInRealLine Bool := TopologyByExample.PolishSpaces.bool_embeddableInRealLine
+    have i_1 : (TopologyByExample.EmbeddableInRealLine Bool) → TopologyByExample.HasCountableDispersionSet Bool := by
+      intro h1
+      exact (TopologyByExample.PolishSpaces.embeddableInRealLine_hasCountableDispersionSet : TopologyByExample.HasCountableDispersionSet Bool)
+    have v_has_countable_dispersion_set : TopologyByExample.HasCountableDispersionSet Bool := (i_1 v_embeddable_in_real_line)
+    exact v_has_countable_dispersion_set
+  have s2 : TopologyByExample.HasCountableDispersionSet TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete := by
+    have v_finite : Finite TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete := inferInstance
+    have i_1 : (Finite TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete) → Countable TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete := by
+      intro h1
+      exact (inferInstance : Countable TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete)
+    have v_countable : Countable TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete := (i_1 v_finite)
+    have i_2 : (Countable TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete) → TopologyByExample.HasCountableDispersionSet TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete := by
+      intro h1
+      exact (inferInstance : TopologyByExample.HasCountableDispersionSet TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete)
+    have v_has_countable_dispersion_set : TopologyByExample.HasCountableDispersionSet TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete := (i_2 v_countable)
+    exact v_has_countable_dispersion_set
+  have s3 : TopologyByExample.HasCountableDispersionSet Prop := by
+    have v_has_dispersion_point : TopologyByExample.HasDispersionPoint Prop := TopologyByExample.DispersionExamples.sierpinski_dispersion
+    have i_1 : (TopologyByExample.HasDispersionPoint Prop) → TopologyByExample.HasCountableDispersionSet Prop := by
+      intro h1
+      exact (inferInstance : TopologyByExample.HasCountableDispersionSet Prop)
+    have v_has_countable_dispersion_set : TopologyByExample.HasCountableDispersionSet Prop := (i_1 v_has_dispersion_point)
+    exact v_has_countable_dispersion_set
+  rcases TopologyByExample.SmallCardinalities.classify_pair (X := X) h2 with h | h | h
+  · exact (TopologyByExample.Homeomorph.hasCountableDispersionSet_iff h.some).2 s1
+  · exact (TopologyByExample.Homeomorph.hasCountableDispersionSet_iff h.some).2 s2
+  · exact (TopologyByExample.Homeomorph.hasCountableDispersionSet_iff h.some).2 s3
+-- two-point-characterisation ⇒ ~has-cut-point
+example (X : Type u) [TopologicalSpace X] [Nontrivial X] (h2 : ¬(3 ≤ Cardinal.mk X)) :
+    ¬(TopologyByExample.HasCutPoint X) := by
+  have s1 : ¬(TopologyByExample.HasCutPoint Bool) := by
+    have v_at_least_three_points : ¬(3 ≤ Cardinal.mk Bool) := TopologyByExample.SmallCardinalities.not_three Cardinal.mk_bool
+    have i_1 : (TopologyByExample.HasCutPoint Bool) → 3 ≤ Cardinal.mk Bool := by
+      intro h1
+      exact (TopologyByExample.SmallCardinalities.three_of_hasCutPoint : 3 ≤ Cardinal.mk Bool)
+    have v_has_cut_point : ¬(TopologyByExample.HasCutPoint Bool) := fun hj ↦ v_at_least_three_points (i_1 hj)
+    exact v_has_cut_point
+  have s2 : ¬(TopologyByExample.HasCutPoint TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete) := by
+    have v_at_least_three_points : ¬(3 ≤ Cardinal.mk TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete) := TopologyByExample.SmallCardinalities.not_three TopologyByExample.SmallCardinalities.pair
+    have i_1 : (TopologyByExample.HasCutPoint TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete) → 3 ≤ Cardinal.mk TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete := by
+      intro h1
+      exact (TopologyByExample.SmallCardinalities.three_of_hasCutPoint : 3 ≤ Cardinal.mk TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete)
+    have v_has_cut_point : ¬(TopologyByExample.HasCutPoint TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete) := fun hj ↦ v_at_least_three_points (i_1 hj)
+    exact v_has_cut_point
+  have s3 : ¬(TopologyByExample.HasCutPoint Prop) := by
+    have v_at_least_three_points : ¬(3 ≤ Cardinal.mk Prop) := TopologyByExample.SmallCardinalities.not_three Cardinal.mk_Prop
+    have i_1 : (TopologyByExample.HasCutPoint Prop) → 3 ≤ Cardinal.mk Prop := by
+      intro h1
+      exact (TopologyByExample.SmallCardinalities.three_of_hasCutPoint : 3 ≤ Cardinal.mk Prop)
+    have v_has_cut_point : ¬(TopologyByExample.HasCutPoint Prop) := fun hj ↦ v_at_least_three_points (i_1 hj)
+    exact v_has_cut_point
+  rcases TopologyByExample.SmallCardinalities.classify_pair (X := X) h2 with h | h | h
+  · exact fun hx ↦ s1 ((TopologyByExample.Homeomorph.hasCutPoint_iff h.some).1 hx)
+  · exact fun hx ↦ s2 ((TopologyByExample.Homeomorph.hasCutPoint_iff h.some).1 hx)
+  · exact fun hx ↦ s3 ((TopologyByExample.Homeomorph.hasCutPoint_iff h.some).1 hx)
+-- two-point-characterisation ⇒ ~has-nontrivial-convergent-sequence
+example (X : Type u) [TopologicalSpace X] [Nontrivial X] (h2 : ¬(3 ≤ Cardinal.mk X)) :
+    ¬(TopologyByExample.HasNontrivialConvergentSequence X) := by
+  have s1 : ¬(TopologyByExample.HasNontrivialConvergentSequence Bool) := by
+    have v_finite : Finite Bool := by
+      have h1 : Finite Bool := inferInstance
+      let : Finite Bool := h1
+      exact (by
+        let X := Bool
+        let h_finite := h1
+        exact (inferInstance))
+    have i_1 : (Finite Bool) → ¬(TopologyByExample.HasNontrivialConvergentSequence Bool) := by
+      intro h1
+      exact (TopologyByExample.CompactHausdorff.finite_not_hasNontrivialConvergentSequence : ¬(TopologyByExample.HasNontrivialConvergentSequence Bool))
+    have v_has_nontrivial_convergent_sequence : ¬(TopologyByExample.HasNontrivialConvergentSequence Bool) := (i_1 v_finite)
+    exact v_has_nontrivial_convergent_sequence
+  have s2 : ¬(TopologyByExample.HasNontrivialConvergentSequence TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete) := by
+    have v_finite : Finite TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete := inferInstance
+    have i_1 : (Finite TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete) → ¬(TopologyByExample.HasNontrivialConvergentSequence TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete) := by
+      intro h1
+      exact (TopologyByExample.CompactHausdorff.finite_not_hasNontrivialConvergentSequence : ¬(TopologyByExample.HasNontrivialConvergentSequence TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete))
+    have v_has_nontrivial_convergent_sequence : ¬(TopologyByExample.HasNontrivialConvergentSequence TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete) := (i_1 v_finite)
+    exact v_has_nontrivial_convergent_sequence
+  have s3 : ¬(TopologyByExample.HasNontrivialConvergentSequence Prop) := by
+    have v_finite : Finite Prop := inferInstance
+    have i_1 : (Finite Prop) → ¬(TopologyByExample.HasNontrivialConvergentSequence Prop) := by
+      intro h1
+      exact (TopologyByExample.CompactHausdorff.finite_not_hasNontrivialConvergentSequence : ¬(TopologyByExample.HasNontrivialConvergentSequence Prop))
+    have v_has_nontrivial_convergent_sequence : ¬(TopologyByExample.HasNontrivialConvergentSequence Prop) := (i_1 v_finite)
+    exact v_has_nontrivial_convergent_sequence
+  rcases TopologyByExample.SmallCardinalities.classify_pair (X := X) h2 with h | h | h
+  · exact fun hx ↦ s1 ((TopologyByExample.Homeomorph.hasNontrivialConvergentSequence_iff h.some).1 hx)
+  · exact fun hx ↦ s2 ((TopologyByExample.Homeomorph.hasNontrivialConvergentSequence_iff h.some).1 hx)
+  · exact fun hx ↦ s3 ((TopologyByExample.Homeomorph.hasNontrivialConvergentSequence_iff h.some).1 hx)
+-- two-point-characterisation ⇒ hemicompact
+example (X : Type u) [TopologicalSpace X] [Nontrivial X] (h2 : ¬(3 ≤ Cardinal.mk X)) :
+    TopologyByExample.CompactTests.Hemicompact X := by
+  have s1 : TopologyByExample.CompactTests.Hemicompact Bool := by
+    have v_discrete : DiscreteTopology Bool := by
+      exact (by
+        let X := Bool
+        exact (inferInstance))
+    have i_1 : (DiscreteTopology Bool) → WeaklyLocallyCompactSpace Bool := by
+      intro h1
+      exact (inferInstance : WeaklyLocallyCompactSpace Bool)
+    have v_weakly_locally_compact : WeaklyLocallyCompactSpace Bool := (i_1 v_discrete)
+    have v_finite : Finite Bool := by
+      have h1 : Finite Bool := inferInstance
+      let : Finite Bool := h1
+      exact (by
+        let X := Bool
+        let h_finite := h1
+        exact (inferInstance))
+    have i_2 : (Finite Bool) → CompactSpace Bool := by
+      intro h1
+      exact (Finite.compactSpace : CompactSpace Bool)
+    have v_compact : CompactSpace Bool := (i_2 v_finite)
+    have i_3 : (CompactSpace Bool) → SigmaCompactSpace Bool := by
+      intro h1
+      exact (inferInstance : SigmaCompactSpace Bool)
+    have v_sigma_compact : SigmaCompactSpace Bool := (i_3 v_compact)
+    have i_4 : (WeaklyLocallyCompactSpace Bool) → (SigmaCompactSpace Bool) → TopologyByExample.CompactTests.Hemicompact Bool := by
+      intro h1 h2
+      exact (TopologyByExample.CompactTests.weak_sigma_hemi : TopologyByExample.CompactTests.Hemicompact Bool)
+    have v_hemicompact : TopologyByExample.CompactTests.Hemicompact Bool := (i_4 v_weakly_locally_compact v_sigma_compact)
+    exact v_hemicompact
+  have s2 : TopologyByExample.CompactTests.Hemicompact TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete := by
+    have v_finite : Finite TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete := inferInstance
+    have i_1 : (Finite TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete) → CompactSpace TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete := by
+      intro h1
+      exact (Finite.compactSpace : CompactSpace TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete)
+    have v_compact : CompactSpace TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete := (i_1 v_finite)
+    have i_2 : (CompactSpace TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete) → WeaklyLocallyCompactSpace TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete := by
+      intro h1
+      exact (inferInstance : WeaklyLocallyCompactSpace TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete)
+    have v_weakly_locally_compact : WeaklyLocallyCompactSpace TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete := (i_2 v_compact)
+    have i_3 : (CompactSpace TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete) → SigmaCompactSpace TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete := by
+      intro h1
+      exact (inferInstance : SigmaCompactSpace TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete)
+    have v_sigma_compact : SigmaCompactSpace TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete := (i_3 v_compact)
+    have i_4 : (WeaklyLocallyCompactSpace TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete) → (SigmaCompactSpace TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete) → TopologyByExample.CompactTests.Hemicompact TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete := by
+      intro h1 h2
+      exact (TopologyByExample.CompactTests.weak_sigma_hemi : TopologyByExample.CompactTests.Hemicompact TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete)
+    have v_hemicompact : TopologyByExample.CompactTests.Hemicompact TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete := (i_4 v_weakly_locally_compact v_sigma_compact)
+    exact v_hemicompact
+  have s3 : TopologyByExample.CompactTests.Hemicompact Prop := by
+    have v_finite : Finite Prop := inferInstance
+    have i_1 : (Finite Prop) → CompactSpace Prop := by
+      intro h1
+      exact (Finite.compactSpace : CompactSpace Prop)
+    have v_compact : CompactSpace Prop := (i_1 v_finite)
+    have i_2 : (CompactSpace Prop) → WeaklyLocallyCompactSpace Prop := by
+      intro h1
+      exact (inferInstance : WeaklyLocallyCompactSpace Prop)
+    have v_weakly_locally_compact : WeaklyLocallyCompactSpace Prop := (i_2 v_compact)
+    have i_3 : (CompactSpace Prop) → SigmaCompactSpace Prop := by
+      intro h1
+      exact (inferInstance : SigmaCompactSpace Prop)
+    have v_sigma_compact : SigmaCompactSpace Prop := (i_3 v_compact)
+    have i_4 : (WeaklyLocallyCompactSpace Prop) → (SigmaCompactSpace Prop) → TopologyByExample.CompactTests.Hemicompact Prop := by
+      intro h1 h2
+      exact (TopologyByExample.CompactTests.weak_sigma_hemi : TopologyByExample.CompactTests.Hemicompact Prop)
+    have v_hemicompact : TopologyByExample.CompactTests.Hemicompact Prop := (i_4 v_weakly_locally_compact v_sigma_compact)
+    exact v_hemicompact
+  rcases TopologyByExample.SmallCardinalities.classify_pair (X := X) h2 with h | h | h
+  · exact (TopologyByExample.CompactTests.hemi_iff h.some).2 s1
+  · exact (TopologyByExample.CompactTests.hemi_iff h.some).2 s2
+  · exact (TopologyByExample.CompactTests.hemi_iff h.some).2 s3
+-- two-point-characterisation ⇒ hereditarily-collectionwise-normal
+example (X : Type u) [TopologicalSpace X] [Nontrivial X] (h2 : ¬(3 ≤ Cardinal.mk X)) :
+    TopologyByExample.HereditarilyCollectionwiseNormalSpace X := by
+  have s1 : TopologyByExample.HereditarilyCollectionwiseNormalSpace Bool := by
+    have v_discrete : DiscreteTopology Bool := by
+      exact (by
+        let X := Bool
+        exact (inferInstance))
+    have i_1 : (DiscreteTopology Bool) → TopologicalSpace.MetrizableSpace Bool := by
+      intro h1
+      exact (inferInstance : TopologicalSpace.MetrizableSpace Bool)
+    have v_metrizable : TopologicalSpace.MetrizableSpace Bool := (i_1 v_discrete)
+    have i_2 : (TopologicalSpace.MetrizableSpace Bool) → TopologyByExample.MonotonicallyNormalSpace Bool := by
+      intro h1
+      exact (TopologyByExample.monotoneNormal_of_metrizable : TopologyByExample.MonotonicallyNormalSpace Bool)
+    have v_monotonically_normal : TopologyByExample.MonotonicallyNormalSpace Bool := (i_2 v_metrizable)
+    have i_3 : (TopologyByExample.MonotonicallyNormalSpace Bool) → TopologyByExample.HereditarilyCollectionwiseNormalSpace Bool := by
+      intro h1
+      exact (TopologyByExample.hereditaryCollectionwise_of_monotoneNormal : TopologyByExample.HereditarilyCollectionwiseNormalSpace Bool)
+    have v_hereditarily_collectionwise_normal : TopologyByExample.HereditarilyCollectionwiseNormalSpace Bool := (i_3 v_monotonically_normal)
+    exact v_hereditarily_collectionwise_normal
+  have s2 : TopologyByExample.HereditarilyCollectionwiseNormalSpace TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete := by
+    have v_indiscrete : IndiscreteTopology TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete := inferInstance
+    have i_1 : (IndiscreteTopology TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete) → PerfectlyNormalSpace TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete := by
+      intro h1
+      exact (TopologyByExample.IndiscreteTopology.perfectlyNormalSpace : PerfectlyNormalSpace TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete)
+    have v_perfectly_normal : PerfectlyNormalSpace TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete := (i_1 v_indiscrete)
+    have i_2 : (PerfectlyNormalSpace TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete) → CompletelyNormalSpace TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete := by
+      intro h1
+      exact (inferInstance : CompletelyNormalSpace TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete)
+    have v_completely_normal : CompletelyNormalSpace TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete := (i_2 v_perfectly_normal)
+    have v_finite : Finite TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete := inferInstance
+    have i_3 : (Finite TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete) → TopologyByExample.HereditarilyParacompactSpace TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete := by
+      intro h1
+      exact (TopologyByExample.finite_hereditarilyParacompactSpace : TopologyByExample.HereditarilyParacompactSpace TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete)
+    have v_hereditarily_paracompact : TopologyByExample.HereditarilyParacompactSpace TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete := (i_3 v_finite)
+    have i_4 : (CompletelyNormalSpace TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete) → (TopologyByExample.HereditarilyParacompactSpace TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete) → TopologyByExample.HereditarilyCollectionwiseNormalSpace TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete := by
+      intro h1 h2
+      exact (TopologyByExample.hereditaryCollectionwise_of_completelyNormal_hereditaryParacompact : TopologyByExample.HereditarilyCollectionwiseNormalSpace TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete)
+    have v_hereditarily_collectionwise_normal : TopologyByExample.HereditarilyCollectionwiseNormalSpace TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete := (i_4 v_completely_normal v_hereditarily_paracompact)
+    exact v_hereditarily_collectionwise_normal
+  have s3 : TopologyByExample.HereditarilyCollectionwiseNormalSpace Prop := by
+    have v_hyperconnected : PreirreducibleSpace Prop := TopologyByExample.Sierpinski.preirreducibleSpace
+    have v_completely_normal : CompletelyNormalSpace Prop := inferInstance
+    have i_1 : (PreirreducibleSpace Prop) → (CompletelyNormalSpace Prop) → TopologyByExample.HereditarilyConnectedSpace Prop := by
+      intro h1 h2
+      exact (TopologyByExample.hereditarilyConnectedSpace_of_preirreducibleSpace_of_completelyNormalSpace : TopologyByExample.HereditarilyConnectedSpace Prop)
+    have v_hereditarily_connected : TopologyByExample.HereditarilyConnectedSpace Prop := (i_1 v_hyperconnected v_completely_normal)
+    have i_2 : (TopologyByExample.HereditarilyConnectedSpace Prop) → TopologyByExample.HereditarilyCollectionwiseNormalSpace Prop := by
+      intro h1
+      exact (TopologyByExample.SatV3.hereditarilyCollectionwiseNormalSpace_of_hereditarilyConnected : TopologyByExample.HereditarilyCollectionwiseNormalSpace Prop)
+    have v_hereditarily_collectionwise_normal : TopologyByExample.HereditarilyCollectionwiseNormalSpace Prop := (i_2 v_hereditarily_connected)
+    exact v_hereditarily_collectionwise_normal
+  rcases TopologyByExample.SmallCardinalities.classify_pair (X := X) h2 with h | h | h
+  · exact (TopologyByExample.Homeomorph.hereditaryCollectionwise_iff h.some).2 s1
+  · exact (TopologyByExample.Homeomorph.hereditaryCollectionwise_iff h.some).2 s2
+  · exact (TopologyByExample.Homeomorph.hereditaryCollectionwise_iff h.some).2 s3
+-- two-point-characterisation ⇒ hereditarily-lindelof
+example (X : Type u) [TopologicalSpace X] [Nontrivial X] (h2 : ¬(3 ≤ Cardinal.mk X)) :
+    HereditarilyLindelofSpace X := by
+  have s1 : HereditarilyLindelofSpace Bool := by
+    have v_embeddable_in_real_line : TopologyByExample.EmbeddableInRealLine Bool := TopologyByExample.PolishSpaces.bool_embeddableInRealLine
+    have i_1 : (TopologyByExample.EmbeddableInRealLine Bool) → SecondCountableTopology Bool := by
+      intro h1
+      exact (TopologyByExample.embeddableInRealLine_secondCountable : SecondCountableTopology Bool)
+    have v_second_countable : SecondCountableTopology Bool := (i_1 v_embeddable_in_real_line)
+    have i_2 : (SecondCountableTopology Bool) → HereditarilyLindelofSpace Bool := by
+      intro h1
+      exact (inferInstance : HereditarilyLindelofSpace Bool)
+    have v_hereditarily_lindelof : HereditarilyLindelofSpace Bool := (i_2 v_second_countable)
+    exact v_hereditarily_lindelof
+  have s2 : HereditarilyLindelofSpace TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete := by
+    have v_finite : Finite TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete := inferInstance
+    have i_1 : (Finite TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete) → SecondCountableTopology TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete := by
+      intro h1
+      exact (inferInstance : SecondCountableTopology TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete)
+    have v_second_countable : SecondCountableTopology TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete := (i_1 v_finite)
+    have i_2 : (SecondCountableTopology TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete) → HereditarilyLindelofSpace TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete := by
+      intro h1
+      exact (inferInstance : HereditarilyLindelofSpace TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete)
+    have v_hereditarily_lindelof : HereditarilyLindelofSpace TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete := (i_2 v_second_countable)
+    exact v_hereditarily_lindelof
+  have s3 : HereditarilyLindelofSpace Prop := by
+    have v_finite : Finite Prop := inferInstance
+    have i_1 : (Finite Prop) → SecondCountableTopology Prop := by
+      intro h1
+      exact (inferInstance : SecondCountableTopology Prop)
+    have v_second_countable : SecondCountableTopology Prop := (i_1 v_finite)
+    have i_2 : (SecondCountableTopology Prop) → HereditarilyLindelofSpace Prop := by
+      intro h1
+      exact (inferInstance : HereditarilyLindelofSpace Prop)
+    have v_hereditarily_lindelof : HereditarilyLindelofSpace Prop := (i_2 v_second_countable)
+    exact v_hereditarily_lindelof
+  rcases TopologyByExample.SmallCardinalities.classify_pair (X := X) h2 with h | h | h
+  · exact (TopologyByExample.Homeomorph.hereditarilyLindelofSpace_iff h.some).2 s1
+  · exact (TopologyByExample.Homeomorph.hereditarilyLindelofSpace_iff h.some).2 s2
+  · exact (TopologyByExample.Homeomorph.hereditarilyLindelofSpace_iff h.some).2 s3
+-- two-point-characterisation ⇒ hereditarily-paracompact
+example (X : Type u) [TopologicalSpace X] [Nontrivial X] (h2 : ¬(3 ≤ Cardinal.mk X)) :
+    TopologyByExample.HereditarilyParacompactSpace X := by
+  have s1 : TopologyByExample.HereditarilyParacompactSpace Bool := by
+    have v_finite : Finite Bool := by
+      have h1 : Finite Bool := inferInstance
+      let : Finite Bool := h1
+      exact (by
+        let X := Bool
+        let h_finite := h1
+        exact (inferInstance))
+    have i_1 : (Finite Bool) → TopologyByExample.HereditarilyParacompactSpace Bool := by
+      intro h1
+      exact (TopologyByExample.finite_hereditarilyParacompactSpace : TopologyByExample.HereditarilyParacompactSpace Bool)
+    have v_hereditarily_paracompact : TopologyByExample.HereditarilyParacompactSpace Bool := (i_1 v_finite)
+    exact v_hereditarily_paracompact
+  have s2 : TopologyByExample.HereditarilyParacompactSpace TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete := by
+    have v_finite : Finite TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete := inferInstance
+    have i_1 : (Finite TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete) → TopologyByExample.HereditarilyParacompactSpace TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete := by
+      intro h1
+      exact (TopologyByExample.finite_hereditarilyParacompactSpace : TopologyByExample.HereditarilyParacompactSpace TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete)
+    have v_hereditarily_paracompact : TopologyByExample.HereditarilyParacompactSpace TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete := (i_1 v_finite)
+    exact v_hereditarily_paracompact
+  have s3 : TopologyByExample.HereditarilyParacompactSpace Prop := by
+    have v_almost_discrete : TopologyByExample.AlmostDiscreteSpace Prop := TopologyByExample.sierpinski_almost
+    have i_1 : (TopologyByExample.AlmostDiscreteSpace Prop) → TopologyByExample.HereditarilyParacompactSpace Prop := by
+      intro h1
+      exact (TopologyByExample.SizeTwoGapResolutions.hereditarilyParacompactSpace_of_almostDiscrete : TopologyByExample.HereditarilyParacompactSpace Prop)
+    have v_hereditarily_paracompact : TopologyByExample.HereditarilyParacompactSpace Prop := (i_1 v_almost_discrete)
+    exact v_hereditarily_paracompact
+  rcases TopologyByExample.SmallCardinalities.classify_pair (X := X) h2 with h | h | h
+  · exact (TopologyByExample.Homeomorph.hereditarilyParacompactSpace_iff h.some).2 s1
+  · exact (TopologyByExample.Homeomorph.hereditarilyParacompactSpace_iff h.some).2 s2
+  · exact (TopologyByExample.Homeomorph.hereditarilyParacompactSpace_iff h.some).2 s3
+-- two-point-characterisation ⇒ hereditarily-separable
+example (X : Type u) [TopologicalSpace X] [Nontrivial X] (h2 : ¬(3 ≤ Cardinal.mk X)) :
+    TopologyByExample.HereditarilySeparableSpace X := by
+  have s1 : TopologyByExample.HereditarilySeparableSpace Bool := by
+    have v_embeddable_in_real_line : TopologyByExample.EmbeddableInRealLine Bool := TopologyByExample.PolishSpaces.bool_embeddableInRealLine
+    have i_1 : (TopologyByExample.EmbeddableInRealLine Bool) → SecondCountableTopology Bool := by
+      intro h1
+      exact (TopologyByExample.embeddableInRealLine_secondCountable : SecondCountableTopology Bool)
+    have v_second_countable : SecondCountableTopology Bool := (i_1 v_embeddable_in_real_line)
+    have i_2 : (SecondCountableTopology Bool) → TopologyByExample.HereditarilySeparableSpace Bool := by
+      intro h1
+      exact (TopologyByExample.CompactHausdorff.secondCountable_hereditarilySeparable : TopologyByExample.HereditarilySeparableSpace Bool)
+    have v_hereditarily_separable : TopologyByExample.HereditarilySeparableSpace Bool := (i_2 v_second_countable)
+    exact v_hereditarily_separable
+  have s2 : TopologyByExample.HereditarilySeparableSpace TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete := by
+    have v_finite : Finite TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete := inferInstance
+    have i_1 : (Finite TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete) → SecondCountableTopology TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete := by
+      intro h1
+      exact (inferInstance : SecondCountableTopology TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete)
+    have v_second_countable : SecondCountableTopology TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete := (i_1 v_finite)
+    have i_2 : (SecondCountableTopology TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete) → TopologyByExample.HereditarilySeparableSpace TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete := by
+      intro h1
+      exact (TopologyByExample.CompactHausdorff.secondCountable_hereditarilySeparable : TopologyByExample.HereditarilySeparableSpace TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete)
+    have v_hereditarily_separable : TopologyByExample.HereditarilySeparableSpace TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete := (i_2 v_second_countable)
+    exact v_hereditarily_separable
+  have s3 : TopologyByExample.HereditarilySeparableSpace Prop := by
+    have v_finite : Finite Prop := inferInstance
+    have i_1 : (Finite Prop) → SecondCountableTopology Prop := by
+      intro h1
+      exact (inferInstance : SecondCountableTopology Prop)
+    have v_second_countable : SecondCountableTopology Prop := (i_1 v_finite)
+    have i_2 : (SecondCountableTopology Prop) → TopologyByExample.HereditarilySeparableSpace Prop := by
+      intro h1
+      exact (TopologyByExample.CompactHausdorff.secondCountable_hereditarilySeparable : TopologyByExample.HereditarilySeparableSpace Prop)
+    have v_hereditarily_separable : TopologyByExample.HereditarilySeparableSpace Prop := (i_2 v_second_countable)
+    exact v_hereditarily_separable
+  rcases TopologyByExample.SmallCardinalities.classify_pair (X := X) h2 with h | h | h
+  · exact (TopologyByExample.Homeomorph.hereditarilySeparableSpace_iff h.some).2 s1
+  · exact (TopologyByExample.Homeomorph.hereditarilySeparableSpace_iff h.some).2 s2
+  · exact (TopologyByExample.Homeomorph.hereditarilySeparableSpace_iff h.some).2 s3
+-- two-point-characterisation ⇒ k-lindelof
+example (X : Type u) [TopologicalSpace X] [Nontrivial X] (h2 : ¬(3 ≤ Cardinal.mk X)) :
+    TopologyByExample.CoverGames.CountableSubcover .compact X := by
+  have s1 : TopologyByExample.CoverGames.CountableSubcover .compact Bool := by
+    have v_embeddable_in_real_line : TopologyByExample.EmbeddableInRealLine Bool := TopologyByExample.PolishSpaces.bool_embeddableInRealLine
+    have i_1 : (TopologyByExample.EmbeddableInRealLine Bool) → SecondCountableTopology Bool := by
+      intro h1
+      exact (TopologyByExample.embeddableInRealLine_secondCountable : SecondCountableTopology Bool)
+    have v_second_countable : SecondCountableTopology Bool := (i_1 v_embeddable_in_real_line)
+    have i_2 : (SecondCountableTopology Bool) → TopologyByExample.CoverGames.CountableSubcover .compact Bool := by
+      intro h1
+      exact (Classical.byContradiction (@TopologyByExample.ForbiddenTriples.k4_1 _ _ inferInstance) : TopologyByExample.CoverGames.CountableSubcover .compact Bool)
+    have v_k_lindelof : TopologyByExample.CoverGames.CountableSubcover .compact Bool := (i_2 v_second_countable)
+    exact v_k_lindelof
+  have s2 : TopologyByExample.CoverGames.CountableSubcover .compact TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete := by
+    have v_finite : Finite TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete := inferInstance
+    have i_1 : (Finite TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete) → SecondCountableTopology TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete := by
+      intro h1
+      exact (inferInstance : SecondCountableTopology TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete)
+    have v_second_countable : SecondCountableTopology TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete := (i_1 v_finite)
+    have i_2 : (SecondCountableTopology TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete) → TopologyByExample.CoverGames.CountableSubcover .compact TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete := by
+      intro h1
+      exact (Classical.byContradiction (@TopologyByExample.ForbiddenTriples.k4_1 _ _ inferInstance) : TopologyByExample.CoverGames.CountableSubcover .compact TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete)
+    have v_k_lindelof : TopologyByExample.CoverGames.CountableSubcover .compact TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete := (i_2 v_second_countable)
+    exact v_k_lindelof
+  have s3 : TopologyByExample.CoverGames.CountableSubcover .compact Prop := by
+    have v_finite : Finite Prop := inferInstance
+    have i_1 : (Finite Prop) → SecondCountableTopology Prop := by
+      intro h1
+      exact (inferInstance : SecondCountableTopology Prop)
+    have v_second_countable : SecondCountableTopology Prop := (i_1 v_finite)
+    have i_2 : (SecondCountableTopology Prop) → TopologyByExample.CoverGames.CountableSubcover .compact Prop := by
+      intro h1
+      exact (Classical.byContradiction (@TopologyByExample.ForbiddenTriples.k4_1 _ _ inferInstance) : TopologyByExample.CoverGames.CountableSubcover .compact Prop)
+    have v_k_lindelof : TopologyByExample.CoverGames.CountableSubcover .compact Prop := (i_2 v_second_countable)
+    exact v_k_lindelof
+  rcases TopologyByExample.SmallCardinalities.classify_pair (X := X) h2 with h | h | h
+  · exact (TopologyByExample.CoverGames.countableSubcover_iff h.some).2 s1
+  · exact (TopologyByExample.CoverGames.countableSubcover_iff h.some).2 s2
+  · exact (TopologyByExample.CoverGames.countableSubcover_iff h.some).2 s3
+-- two-point-characterisation ⇒ k-menger
+example (X : Type u) [TopologicalSpace X] [Nontrivial X] (h2 : ¬(3 ≤ Cardinal.mk X)) :
+    TopologyByExample.CoverGames.Wins .compact .fin .sequence X := by
+  have s1 : TopologyByExample.CoverGames.Wins .compact .fin .sequence Bool := by
+    have v_finite : Finite Bool := by
+      have h1 : Finite Bool := inferInstance
+      let : Finite Bool := h1
+      exact (by
+        let X := Bool
+        let h_finite := h1
+        exact (inferInstance))
+    have i_1 : (Finite Bool) → TopologyByExample.AnticompactSpace Bool := by
+      intro h1
+      exact (TopologyByExample.AnticompactSpace.of_finite : TopologyByExample.AnticompactSpace Bool)
+    have v_anticompact : TopologyByExample.AnticompactSpace Bool := (i_1 v_finite)
+    have i_2 : (Finite Bool) → Countable Bool := by
+      intro h1
+      exact (inferInstance : Countable Bool)
+    have v_countable : Countable Bool := (i_2 v_finite)
+    have i_3 : (Countable Bool) → TopologyByExample.CoverGames.Wins .omega .one .sequence Bool := by
+      intro h1
+      exact (Classical.byContradiction (@TopologyByExample.ForbiddenTriples.k3_1 _ _ inferInstance) : TopologyByExample.CoverGames.Wins .omega .one .sequence Bool)
+    have v_omega_rothberger : TopologyByExample.CoverGames.Wins .omega .one .sequence Bool := (i_3 v_countable)
+    have i_4 : (TopologyByExample.AnticompactSpace Bool) → (TopologyByExample.CoverGames.Wins .omega .one .sequence Bool) → TopologyByExample.CoverGames.Wins .compact .one .sequence Bool := by
+      intro h1 h2
+      exact (Classical.byContradiction (@TopologyByExample.ForbiddenTriples.k13_2 _ _ inferInstance h2) : TopologyByExample.CoverGames.Wins .compact .one .sequence Bool)
+    have v_k_rothberger : TopologyByExample.CoverGames.Wins .compact .one .sequence Bool := (i_4 v_anticompact v_omega_rothberger)
+    have i_5 : (TopologyByExample.CoverGames.Wins .compact .one .sequence Bool) → TopologyByExample.CoverGames.Wins .compact .fin .sequence Bool := by
+      intro h1
+      exact (TopologyByExample.CoverGames.Wins.finite h1 : TopologyByExample.CoverGames.Wins .compact .fin .sequence Bool)
+    have v_k_menger : TopologyByExample.CoverGames.Wins .compact .fin .sequence Bool := (i_5 v_k_rothberger)
+    exact v_k_menger
+  have s2 : TopologyByExample.CoverGames.Wins .compact .fin .sequence TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete := by
+    have v_finite : Finite TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete := inferInstance
+    have i_1 : (Finite TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete) → TopologyByExample.AnticompactSpace TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete := by
+      intro h1
+      exact (TopologyByExample.AnticompactSpace.of_finite : TopologyByExample.AnticompactSpace TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete)
+    have v_anticompact : TopologyByExample.AnticompactSpace TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete := (i_1 v_finite)
+    have i_2 : (Finite TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete) → Countable TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete := by
+      intro h1
+      exact (inferInstance : Countable TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete)
+    have v_countable : Countable TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete := (i_2 v_finite)
+    have i_3 : (Countable TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete) → TopologyByExample.CoverGames.Wins .omega .one .sequence TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete := by
+      intro h1
+      exact (Classical.byContradiction (@TopologyByExample.ForbiddenTriples.k3_1 _ _ inferInstance) : TopologyByExample.CoverGames.Wins .omega .one .sequence TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete)
+    have v_omega_rothberger : TopologyByExample.CoverGames.Wins .omega .one .sequence TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete := (i_3 v_countable)
+    have i_4 : (TopologyByExample.AnticompactSpace TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete) → (TopologyByExample.CoverGames.Wins .omega .one .sequence TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete) → TopologyByExample.CoverGames.Wins .compact .one .sequence TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete := by
+      intro h1 h2
+      exact (Classical.byContradiction (@TopologyByExample.ForbiddenTriples.k13_2 _ _ inferInstance h2) : TopologyByExample.CoverGames.Wins .compact .one .sequence TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete)
+    have v_k_rothberger : TopologyByExample.CoverGames.Wins .compact .one .sequence TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete := (i_4 v_anticompact v_omega_rothberger)
+    have i_5 : (TopologyByExample.CoverGames.Wins .compact .one .sequence TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete) → TopologyByExample.CoverGames.Wins .compact .fin .sequence TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete := by
+      intro h1
+      exact (TopologyByExample.CoverGames.Wins.finite h1 : TopologyByExample.CoverGames.Wins .compact .fin .sequence TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete)
+    have v_k_menger : TopologyByExample.CoverGames.Wins .compact .fin .sequence TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete := (i_5 v_k_rothberger)
+    exact v_k_menger
+  have s3 : TopologyByExample.CoverGames.Wins .compact .fin .sequence Prop := by
+    have v_finite : Finite Prop := inferInstance
+    have i_1 : (Finite Prop) → TopologyByExample.AnticompactSpace Prop := by
+      intro h1
+      exact (TopologyByExample.AnticompactSpace.of_finite : TopologyByExample.AnticompactSpace Prop)
+    have v_anticompact : TopologyByExample.AnticompactSpace Prop := (i_1 v_finite)
+    have i_2 : (Finite Prop) → Countable Prop := by
+      intro h1
+      exact (inferInstance : Countable Prop)
+    have v_countable : Countable Prop := (i_2 v_finite)
+    have i_3 : (Countable Prop) → TopologyByExample.CoverGames.Wins .omega .one .sequence Prop := by
+      intro h1
+      exact (Classical.byContradiction (@TopologyByExample.ForbiddenTriples.k3_1 _ _ inferInstance) : TopologyByExample.CoverGames.Wins .omega .one .sequence Prop)
+    have v_omega_rothberger : TopologyByExample.CoverGames.Wins .omega .one .sequence Prop := (i_3 v_countable)
+    have i_4 : (TopologyByExample.AnticompactSpace Prop) → (TopologyByExample.CoverGames.Wins .omega .one .sequence Prop) → TopologyByExample.CoverGames.Wins .compact .one .sequence Prop := by
+      intro h1 h2
+      exact (Classical.byContradiction (@TopologyByExample.ForbiddenTriples.k13_2 _ _ inferInstance h2) : TopologyByExample.CoverGames.Wins .compact .one .sequence Prop)
+    have v_k_rothberger : TopologyByExample.CoverGames.Wins .compact .one .sequence Prop := (i_4 v_anticompact v_omega_rothberger)
+    have i_5 : (TopologyByExample.CoverGames.Wins .compact .one .sequence Prop) → TopologyByExample.CoverGames.Wins .compact .fin .sequence Prop := by
+      intro h1
+      exact (TopologyByExample.CoverGames.Wins.finite h1 : TopologyByExample.CoverGames.Wins .compact .fin .sequence Prop)
+    have v_k_menger : TopologyByExample.CoverGames.Wins .compact .fin .sequence Prop := (i_5 v_k_rothberger)
+    exact v_k_menger
+  rcases TopologyByExample.SmallCardinalities.classify_pair (X := X) h2 with h | h | h
+  · exact (TopologyByExample.CoverGames.wins_iff h.some).2 s1
+  · exact (TopologyByExample.CoverGames.wins_iff h.some).2 s2
+  · exact (TopologyByExample.CoverGames.wins_iff h.some).2 s3
+-- two-point-characterisation ⇒ k-omega-1-space
+example (X : Type u) [TopologicalSpace X] [Nontrivial X] (h2 : ¬(3 ≤ Cardinal.mk X)) :
+    TopologyByExample.CompactTests.KOmega false X := by
+  have s1 : TopologyByExample.CompactTests.KOmega false Bool := by
+    have v_finite : Finite Bool := by
+      have h1 : Finite Bool := inferInstance
+      let : Finite Bool := h1
+      exact (by
+        let X := Bool
+        let h_finite := h1
+        exact (inferInstance))
+    have i_1 : (Finite Bool) → CompactSpace Bool := by
+      intro h1
+      exact (Finite.compactSpace : CompactSpace Bool)
+    have v_compact : CompactSpace Bool := (i_1 v_finite)
+    have i_2 : (CompactSpace Bool) → TopologyByExample.CompactTests.KOmega false Bool := by
+      intro h1
+      exact (TopologyByExample.CompactTests.compact_omega : TopologyByExample.CompactTests.KOmega false Bool)
+    have v_k_omega_1_space : TopologyByExample.CompactTests.KOmega false Bool := (i_2 v_compact)
+    exact v_k_omega_1_space
+  have s2 : TopologyByExample.CompactTests.KOmega false TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete := by
+    have v_finite : Finite TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete := inferInstance
+    have i_1 : (Finite TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete) → CompactSpace TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete := by
+      intro h1
+      exact (Finite.compactSpace : CompactSpace TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete)
+    have v_compact : CompactSpace TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete := (i_1 v_finite)
+    have i_2 : (CompactSpace TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete) → TopologyByExample.CompactTests.KOmega false TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete := by
+      intro h1
+      exact (TopologyByExample.CompactTests.compact_omega : TopologyByExample.CompactTests.KOmega false TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete)
+    have v_k_omega_1_space : TopologyByExample.CompactTests.KOmega false TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete := (i_2 v_compact)
+    exact v_k_omega_1_space
+  have s3 : TopologyByExample.CompactTests.KOmega false Prop := by
+    have v_finite : Finite Prop := inferInstance
+    have i_1 : (Finite Prop) → CompactSpace Prop := by
+      intro h1
+      exact (Finite.compactSpace : CompactSpace Prop)
+    have v_compact : CompactSpace Prop := (i_1 v_finite)
+    have i_2 : (CompactSpace Prop) → TopologyByExample.CompactTests.KOmega false Prop := by
+      intro h1
+      exact (TopologyByExample.CompactTests.compact_omega : TopologyByExample.CompactTests.KOmega false Prop)
+    have v_k_omega_1_space : TopologyByExample.CompactTests.KOmega false Prop := (i_2 v_compact)
+    exact v_k_omega_1_space
+  rcases TopologyByExample.SmallCardinalities.classify_pair (X := X) h2 with h | h | h
+  · exact (TopologyByExample.CompactTests.omega_iff h.some).2 s1
+  · exact (TopologyByExample.CompactTests.omega_iff h.some).2 s2
+  · exact (TopologyByExample.CompactTests.omega_iff h.some).2 s3
+-- two-point-characterisation ⇒ k-rothberger
+example (X : Type u) [TopologicalSpace X] [Nontrivial X] (h2 : ¬(3 ≤ Cardinal.mk X)) :
+    TopologyByExample.CoverGames.Wins .compact .one .sequence X := by
+  have s1 : TopologyByExample.CoverGames.Wins .compact .one .sequence Bool := by
+    have v_finite : Finite Bool := by
+      have h1 : Finite Bool := inferInstance
+      let : Finite Bool := h1
+      exact (by
+        let X := Bool
+        let h_finite := h1
+        exact (inferInstance))
+    have i_1 : (Finite Bool) → TopologyByExample.AnticompactSpace Bool := by
+      intro h1
+      exact (TopologyByExample.AnticompactSpace.of_finite : TopologyByExample.AnticompactSpace Bool)
+    have v_anticompact : TopologyByExample.AnticompactSpace Bool := (i_1 v_finite)
+    have i_2 : (Finite Bool) → Countable Bool := by
+      intro h1
+      exact (inferInstance : Countable Bool)
+    have v_countable : Countable Bool := (i_2 v_finite)
+    have i_3 : (Countable Bool) → TopologyByExample.CoverGames.Wins .omega .one .sequence Bool := by
+      intro h1
+      exact (Classical.byContradiction (@TopologyByExample.ForbiddenTriples.k3_1 _ _ inferInstance) : TopologyByExample.CoverGames.Wins .omega .one .sequence Bool)
+    have v_omega_rothberger : TopologyByExample.CoverGames.Wins .omega .one .sequence Bool := (i_3 v_countable)
+    have i_4 : (TopologyByExample.AnticompactSpace Bool) → (TopologyByExample.CoverGames.Wins .omega .one .sequence Bool) → TopologyByExample.CoverGames.Wins .compact .one .sequence Bool := by
+      intro h1 h2
+      exact (Classical.byContradiction (@TopologyByExample.ForbiddenTriples.k13_2 _ _ inferInstance h2) : TopologyByExample.CoverGames.Wins .compact .one .sequence Bool)
+    have v_k_rothberger : TopologyByExample.CoverGames.Wins .compact .one .sequence Bool := (i_4 v_anticompact v_omega_rothberger)
+    exact v_k_rothberger
+  have s2 : TopologyByExample.CoverGames.Wins .compact .one .sequence TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete := by
+    have v_finite : Finite TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete := inferInstance
+    have i_1 : (Finite TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete) → TopologyByExample.AnticompactSpace TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete := by
+      intro h1
+      exact (TopologyByExample.AnticompactSpace.of_finite : TopologyByExample.AnticompactSpace TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete)
+    have v_anticompact : TopologyByExample.AnticompactSpace TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete := (i_1 v_finite)
+    have i_2 : (Finite TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete) → Countable TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete := by
+      intro h1
+      exact (inferInstance : Countable TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete)
+    have v_countable : Countable TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete := (i_2 v_finite)
+    have i_3 : (Countable TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete) → TopologyByExample.CoverGames.Wins .omega .one .sequence TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete := by
+      intro h1
+      exact (Classical.byContradiction (@TopologyByExample.ForbiddenTriples.k3_1 _ _ inferInstance) : TopologyByExample.CoverGames.Wins .omega .one .sequence TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete)
+    have v_omega_rothberger : TopologyByExample.CoverGames.Wins .omega .one .sequence TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete := (i_3 v_countable)
+    have i_4 : (TopologyByExample.AnticompactSpace TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete) → (TopologyByExample.CoverGames.Wins .omega .one .sequence TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete) → TopologyByExample.CoverGames.Wins .compact .one .sequence TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete := by
+      intro h1 h2
+      exact (Classical.byContradiction (@TopologyByExample.ForbiddenTriples.k13_2 _ _ inferInstance h2) : TopologyByExample.CoverGames.Wins .compact .one .sequence TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete)
+    have v_k_rothberger : TopologyByExample.CoverGames.Wins .compact .one .sequence TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete := (i_4 v_anticompact v_omega_rothberger)
+    exact v_k_rothberger
+  have s3 : TopologyByExample.CoverGames.Wins .compact .one .sequence Prop := by
+    have v_finite : Finite Prop := inferInstance
+    have i_1 : (Finite Prop) → TopologyByExample.AnticompactSpace Prop := by
+      intro h1
+      exact (TopologyByExample.AnticompactSpace.of_finite : TopologyByExample.AnticompactSpace Prop)
+    have v_anticompact : TopologyByExample.AnticompactSpace Prop := (i_1 v_finite)
+    have i_2 : (Finite Prop) → Countable Prop := by
+      intro h1
+      exact (inferInstance : Countable Prop)
+    have v_countable : Countable Prop := (i_2 v_finite)
+    have i_3 : (Countable Prop) → TopologyByExample.CoverGames.Wins .omega .one .sequence Prop := by
+      intro h1
+      exact (Classical.byContradiction (@TopologyByExample.ForbiddenTriples.k3_1 _ _ inferInstance) : TopologyByExample.CoverGames.Wins .omega .one .sequence Prop)
+    have v_omega_rothberger : TopologyByExample.CoverGames.Wins .omega .one .sequence Prop := (i_3 v_countable)
+    have i_4 : (TopologyByExample.AnticompactSpace Prop) → (TopologyByExample.CoverGames.Wins .omega .one .sequence Prop) → TopologyByExample.CoverGames.Wins .compact .one .sequence Prop := by
+      intro h1 h2
+      exact (Classical.byContradiction (@TopologyByExample.ForbiddenTriples.k13_2 _ _ inferInstance h2) : TopologyByExample.CoverGames.Wins .compact .one .sequence Prop)
+    have v_k_rothberger : TopologyByExample.CoverGames.Wins .compact .one .sequence Prop := (i_4 v_anticompact v_omega_rothberger)
+    exact v_k_rothberger
+  rcases TopologyByExample.SmallCardinalities.classify_pair (X := X) h2 with h | h | h
+  · exact (TopologyByExample.CoverGames.wins_iff h.some).2 s1
+  · exact (TopologyByExample.CoverGames.wins_iff h.some).2 s2
+  · exact (TopologyByExample.CoverGames.wins_iff h.some).2 s3
+-- two-point-characterisation ⇒ k1-space
+example (X : Type u) [TopologicalSpace X] [Nontrivial X] (h2 : ¬(3 ≤ Cardinal.mk X)) :
+    CompactlyCoherentSpace X := by
+  have s1 : CompactlyCoherentSpace Bool := by
+    have v_finite : Finite Bool := by
+      have h1 : Finite Bool := inferInstance
+      let : Finite Bool := h1
+      exact (by
+        let X := Bool
+        let h_finite := h1
+        exact (inferInstance))
+    have i_1 : (Finite Bool) → TopologyByExample.ScottTopologySpace Bool := by
+      intro h1
+      exact (TopologyByExample.finite_scottTopologySpace : TopologyByExample.ScottTopologySpace Bool)
+    have v_scott : TopologyByExample.ScottTopologySpace Bool := (i_1 v_finite)
+    have i_2 : (TopologyByExample.ScottTopologySpace Bool) → CompactlyCoherentSpace Bool := by
+      intro h1
+      exact (TopologyByExample.SatM.compactlyCoherentSpace_of_scott : CompactlyCoherentSpace Bool)
+    have v_k1_space : CompactlyCoherentSpace Bool := (i_2 v_scott)
+    exact v_k1_space
+  have s2 : CompactlyCoherentSpace TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete := by
+    have v_finite : Finite TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete := inferInstance
+    have i_1 : (Finite TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete) → TopologyByExample.ScottTopologySpace TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete := by
+      intro h1
+      exact (TopologyByExample.finite_scottTopologySpace : TopologyByExample.ScottTopologySpace TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete)
+    have v_scott : TopologyByExample.ScottTopologySpace TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete := (i_1 v_finite)
+    have i_2 : (TopologyByExample.ScottTopologySpace TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete) → CompactlyCoherentSpace TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete := by
+      intro h1
+      exact (TopologyByExample.SatM.compactlyCoherentSpace_of_scott : CompactlyCoherentSpace TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete)
+    have v_k1_space : CompactlyCoherentSpace TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete := (i_2 v_scott)
+    exact v_k1_space
+  have s3 : CompactlyCoherentSpace Prop := by
+    have v_finite : Finite Prop := inferInstance
+    have i_1 : (Finite Prop) → TopologyByExample.ScottTopologySpace Prop := by
+      intro h1
+      exact (TopologyByExample.finite_scottTopologySpace : TopologyByExample.ScottTopologySpace Prop)
+    have v_scott : TopologyByExample.ScottTopologySpace Prop := (i_1 v_finite)
+    have i_2 : (TopologyByExample.ScottTopologySpace Prop) → CompactlyCoherentSpace Prop := by
+      intro h1
+      exact (TopologyByExample.SatM.compactlyCoherentSpace_of_scott : CompactlyCoherentSpace Prop)
+    have v_k1_space : CompactlyCoherentSpace Prop := (i_2 v_scott)
+    exact v_k1_space
+  rcases TopologyByExample.SmallCardinalities.classify_pair (X := X) h2 with h | h | h
+  · exact (TopologyByExample.CompactTests.coherent_iff h.some).2 s1
+  · exact (TopologyByExample.CompactTests.coherent_iff h.some).2 s2
+  · exact (TopologyByExample.CompactTests.coherent_iff h.some).2 s3
+-- two-point-characterisation ⇒ k2-space
+example (X : Type u) [TopologicalSpace X] [Nontrivial X] (h2 : ¬(3 ≤ Cardinal.mk X)) :
+    CompactlyGeneratedSpace X := by
+  have s1 : CompactlyGeneratedSpace Bool := by
+    have v_discrete : DiscreteTopology Bool := by
+      exact (by
+        let X := Bool
+        exact (inferInstance))
+    have i_1 : (DiscreteTopology Bool) → TopologyByExample.CWComplexSpace Bool := by
+      intro h1
+      exact (TopologyByExample.CWComplexes.discrete_cwComplexSpace : TopologyByExample.CWComplexSpace Bool)
+    have v_cw_complex : TopologyByExample.CWComplexSpace Bool := (i_1 v_discrete)
+    have i_2 : (TopologyByExample.CWComplexSpace Bool) → SequentialSpace Bool := by
+      intro h1
+      exact (TopologyByExample.CWComplexes.cw_sequential : SequentialSpace Bool)
+    have v_sequential : SequentialSpace Bool := (i_2 v_cw_complex)
+    have i_3 : (SequentialSpace Bool) → CompactlyGeneratedSpace Bool := by
+      intro h1
+      exact (TopologyByExample.compactlyGenerated_of_sequential : CompactlyGeneratedSpace Bool)
+    have v_k2_space : CompactlyGeneratedSpace Bool := (i_3 v_sequential)
+    exact v_k2_space
+  have s2 : CompactlyGeneratedSpace TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete := by
+    have v_finite : Finite TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete := inferInstance
+    have i_1 : (Finite TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete) → Countable TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete := by
+      intro h1
+      exact (inferInstance : Countable TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete)
+    have v_countable : Countable TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete := (i_1 v_finite)
+    have i_2 : (Finite TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete) → TopologyByExample.ScottTopologySpace TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete := by
+      intro h1
+      exact (TopologyByExample.finite_scottTopologySpace : TopologyByExample.ScottTopologySpace TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete)
+    have v_scott : TopologyByExample.ScottTopologySpace TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete := (i_2 v_finite)
+    have i_3 : (Countable TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete) → (TopologyByExample.ScottTopologySpace TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete) → SequentialSpace TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete := by
+      intro h1 h2
+      exact (TopologyByExample.ScottCompleteLattice.sequential_of_countable_scott : SequentialSpace TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete)
+    have v_sequential : SequentialSpace TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete := (i_3 v_countable v_scott)
+    have i_4 : (SequentialSpace TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete) → CompactlyGeneratedSpace TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete := by
+      intro h1
+      exact (TopologyByExample.compactlyGenerated_of_sequential : CompactlyGeneratedSpace TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete)
+    have v_k2_space : CompactlyGeneratedSpace TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete := (i_4 v_sequential)
+    exact v_k2_space
+  have s3 : CompactlyGeneratedSpace Prop := by
+    have v_finite : Finite Prop := inferInstance
+    have i_1 : (Finite Prop) → Countable Prop := by
+      intro h1
+      exact (inferInstance : Countable Prop)
+    have v_countable : Countable Prop := (i_1 v_finite)
+    have i_2 : (Finite Prop) → TopologyByExample.ScottTopologySpace Prop := by
+      intro h1
+      exact (TopologyByExample.finite_scottTopologySpace : TopologyByExample.ScottTopologySpace Prop)
+    have v_scott : TopologyByExample.ScottTopologySpace Prop := (i_2 v_finite)
+    have i_3 : (Countable Prop) → (TopologyByExample.ScottTopologySpace Prop) → SequentialSpace Prop := by
+      intro h1 h2
+      exact (TopologyByExample.ScottCompleteLattice.sequential_of_countable_scott : SequentialSpace Prop)
+    have v_sequential : SequentialSpace Prop := (i_3 v_countable v_scott)
+    have i_4 : (SequentialSpace Prop) → CompactlyGeneratedSpace Prop := by
+      intro h1
+      exact (TopologyByExample.compactlyGenerated_of_sequential : CompactlyGeneratedSpace Prop)
+    have v_k2_space : CompactlyGeneratedSpace Prop := (i_4 v_sequential)
+    exact v_k2_space
+  rcases TopologyByExample.SmallCardinalities.classify_pair (X := X) h2 with h | h | h
+  · exact (TopologyByExample.Homeomorph.compactlyGenerated_iff h.some).2 s1
+  · exact (TopologyByExample.Homeomorph.compactlyGenerated_iff h.some).2 s2
+  · exact (TopologyByExample.Homeomorph.compactlyGenerated_iff h.some).2 s3
+-- two-point-characterisation ⇒ lc-one
+example (X : Type u) [TopologicalSpace X] [Nontrivial X] (h2 : ¬(3 ≤ Cardinal.mk X)) :
+    TopologyByExample.LocalHomotopy.LCOne (X) := by
+  have s1 : TopologyByExample.LocalHomotopy.LCOne (Bool) := by
+    have v_finite : Finite Bool := by
+      have h1 : Finite Bool := inferInstance
+      let : Finite Bool := h1
+      exact (by
+        let X := Bool
+        let h_finite := h1
+        exact (inferInstance))
+    have i_1 : (Finite Bool) → AlexandrovDiscrete Bool := by
+      intro h1
+      exact (Finite.toAlexandrovDiscrete : AlexandrovDiscrete Bool)
+    have v_alexandrov : AlexandrovDiscrete Bool := (i_1 v_finite)
+    have i_2 : (AlexandrovDiscrete Bool) → TopologyByExample.BSpace Bool := by
+      intro h1
+      exact (TopologyByExample.bSpace_of_alexandrovDiscrete : TopologyByExample.BSpace Bool)
+    have v_b_space : TopologyByExample.BSpace Bool := (i_2 v_alexandrov)
+    have i_3 : (TopologyByExample.BSpace Bool) → TopologyByExample.LocalHomotopy.LocalContractible (Bool) := by
+      intro h1
+      exact (TopologyByExample.LocalHomotopy.local_of_bSpace : TopologyByExample.LocalHomotopy.LocalContractible (Bool))
+    have v_locally_contractible : TopologyByExample.LocalHomotopy.LocalContractible (Bool) := (i_3 v_b_space)
+    have i_4 : (TopologyByExample.LocalHomotopy.LocalContractible (Bool)) → TopologyByExample.LocalHomotopy.LocalSimple (Bool) := by
+      intro h1
+      exact (TopologyByExample.LocalHomotopy.simple_of_local h1 : TopologyByExample.LocalHomotopy.LocalSimple (Bool))
+    have v_locally_simply_connected : TopologyByExample.LocalHomotopy.LocalSimple (Bool) := (i_4 v_locally_contractible)
+    have i_5 : (TopologyByExample.LocalHomotopy.LocalSimple (Bool)) → TopologyByExample.LocalHomotopy.LCOne (Bool) := by
+      intro h1
+      exact (TopologyByExample.LocalHomotopy.one_of_simple h1 : TopologyByExample.LocalHomotopy.LCOne (Bool))
+    have v_lc_one : TopologyByExample.LocalHomotopy.LCOne (Bool) := (i_5 v_locally_simply_connected)
+    exact v_lc_one
+  have s2 : TopologyByExample.LocalHomotopy.LCOne (TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete) := by
+    have v_finite : Finite TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete := inferInstance
+    have i_1 : (Finite TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete) → AlexandrovDiscrete TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete := by
+      intro h1
+      exact (Finite.toAlexandrovDiscrete : AlexandrovDiscrete TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete)
+    have v_alexandrov : AlexandrovDiscrete TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete := (i_1 v_finite)
+    have i_2 : (AlexandrovDiscrete TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete) → TopologyByExample.BSpace TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete := by
+      intro h1
+      exact (TopologyByExample.bSpace_of_alexandrovDiscrete : TopologyByExample.BSpace TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete)
+    have v_b_space : TopologyByExample.BSpace TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete := (i_2 v_alexandrov)
+    have i_3 : (TopologyByExample.BSpace TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete) → TopologyByExample.LocalHomotopy.LocalContractible (TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete) := by
+      intro h1
+      exact (TopologyByExample.LocalHomotopy.local_of_bSpace : TopologyByExample.LocalHomotopy.LocalContractible (TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete))
+    have v_locally_contractible : TopologyByExample.LocalHomotopy.LocalContractible (TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete) := (i_3 v_b_space)
+    have i_4 : (TopologyByExample.LocalHomotopy.LocalContractible (TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete)) → TopologyByExample.LocalHomotopy.LocalSimple (TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete) := by
+      intro h1
+      exact (TopologyByExample.LocalHomotopy.simple_of_local h1 : TopologyByExample.LocalHomotopy.LocalSimple (TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete))
+    have v_locally_simply_connected : TopologyByExample.LocalHomotopy.LocalSimple (TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete) := (i_4 v_locally_contractible)
+    have i_5 : (TopologyByExample.LocalHomotopy.LocalSimple (TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete)) → TopologyByExample.LocalHomotopy.LCOne (TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete) := by
+      intro h1
+      exact (TopologyByExample.LocalHomotopy.one_of_simple h1 : TopologyByExample.LocalHomotopy.LCOne (TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete))
+    have v_lc_one : TopologyByExample.LocalHomotopy.LCOne (TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete) := (i_5 v_locally_simply_connected)
+    exact v_lc_one
+  have s3 : TopologyByExample.LocalHomotopy.LCOne (Prop) := by
+    have v_finite : Finite Prop := inferInstance
+    have i_1 : (Finite Prop) → AlexandrovDiscrete Prop := by
+      intro h1
+      exact (Finite.toAlexandrovDiscrete : AlexandrovDiscrete Prop)
+    have v_alexandrov : AlexandrovDiscrete Prop := (i_1 v_finite)
+    have i_2 : (AlexandrovDiscrete Prop) → TopologyByExample.BSpace Prop := by
+      intro h1
+      exact (TopologyByExample.bSpace_of_alexandrovDiscrete : TopologyByExample.BSpace Prop)
+    have v_b_space : TopologyByExample.BSpace Prop := (i_2 v_alexandrov)
+    have i_3 : (TopologyByExample.BSpace Prop) → TopologyByExample.LocalHomotopy.LocalContractible (Prop) := by
+      intro h1
+      exact (TopologyByExample.LocalHomotopy.local_of_bSpace : TopologyByExample.LocalHomotopy.LocalContractible (Prop))
+    have v_locally_contractible : TopologyByExample.LocalHomotopy.LocalContractible (Prop) := (i_3 v_b_space)
+    have i_4 : (TopologyByExample.LocalHomotopy.LocalContractible (Prop)) → TopologyByExample.LocalHomotopy.LocalSimple (Prop) := by
+      intro h1
+      exact (TopologyByExample.LocalHomotopy.simple_of_local h1 : TopologyByExample.LocalHomotopy.LocalSimple (Prop))
+    have v_locally_simply_connected : TopologyByExample.LocalHomotopy.LocalSimple (Prop) := (i_4 v_locally_contractible)
+    have i_5 : (TopologyByExample.LocalHomotopy.LocalSimple (Prop)) → TopologyByExample.LocalHomotopy.LCOne (Prop) := by
+      intro h1
+      exact (TopologyByExample.LocalHomotopy.one_of_simple h1 : TopologyByExample.LocalHomotopy.LCOne (Prop))
+    have v_lc_one : TopologyByExample.LocalHomotopy.LCOne (Prop) := (i_5 v_locally_simply_connected)
+    exact v_lc_one
+  rcases TopologyByExample.SmallCardinalities.classify_pair (X := X) h2 with h | h | h
+  · exact (TopologyByExample.LocalHomotopy.LCOne.congr h.some).2 s1
+  · exact (TopologyByExample.LocalHomotopy.LCOne.congr h.some).2 s2
+  · exact (TopologyByExample.LocalHomotopy.LCOne.congr h.some).2 s3
+-- two-point-characterisation ⇒ lc
+example (X : Type u) [TopologicalSpace X] [Nontrivial X] (h2 : ¬(3 ≤ Cardinal.mk X)) :
+    LocallyContractibleSpace (X) := by
+  have s1 : LocallyContractibleSpace (Bool) := by
+    have v_finite : Finite Bool := by
+      have h1 : Finite Bool := inferInstance
+      let : Finite Bool := h1
+      exact (by
+        let X := Bool
+        let h_finite := h1
+        exact (inferInstance))
+    have i_1 : (Finite Bool) → AlexandrovDiscrete Bool := by
+      intro h1
+      exact (Finite.toAlexandrovDiscrete : AlexandrovDiscrete Bool)
+    have v_alexandrov : AlexandrovDiscrete Bool := (i_1 v_finite)
+    have i_2 : (AlexandrovDiscrete Bool) → TopologyByExample.BSpace Bool := by
+      intro h1
+      exact (TopologyByExample.bSpace_of_alexandrovDiscrete : TopologyByExample.BSpace Bool)
+    have v_b_space : TopologyByExample.BSpace Bool := (i_2 v_alexandrov)
+    have i_3 : (TopologyByExample.BSpace Bool) → TopologyByExample.CSpace Bool := by
+      intro h1
+      exact (TopologyByExample.cSpace_of_bSpace : TopologyByExample.CSpace Bool)
+    have v_c_space : TopologyByExample.CSpace Bool := (i_3 v_b_space)
+    have i_4 : (TopologyByExample.CSpace Bool) → LocallyContractibleSpace (Bool) := by
+      intro h1
+      exact (TopologyByExample.LocalHomotopy.lc_of_cSpace : LocallyContractibleSpace (Bool))
+    have v_lc : LocallyContractibleSpace (Bool) := (i_4 v_c_space)
+    exact v_lc
+  have s2 : LocallyContractibleSpace (TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete) := by
+    have v_finite : Finite TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete := inferInstance
+    have i_1 : (Finite TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete) → AlexandrovDiscrete TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete := by
+      intro h1
+      exact (Finite.toAlexandrovDiscrete : AlexandrovDiscrete TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete)
+    have v_alexandrov : AlexandrovDiscrete TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete := (i_1 v_finite)
+    have i_2 : (AlexandrovDiscrete TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete) → TopologyByExample.BSpace TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete := by
+      intro h1
+      exact (TopologyByExample.bSpace_of_alexandrovDiscrete : TopologyByExample.BSpace TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete)
+    have v_b_space : TopologyByExample.BSpace TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete := (i_2 v_alexandrov)
+    have i_3 : (TopologyByExample.BSpace TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete) → TopologyByExample.CSpace TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete := by
+      intro h1
+      exact (TopologyByExample.cSpace_of_bSpace : TopologyByExample.CSpace TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete)
+    have v_c_space : TopologyByExample.CSpace TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete := (i_3 v_b_space)
+    have i_4 : (TopologyByExample.CSpace TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete) → LocallyContractibleSpace (TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete) := by
+      intro h1
+      exact (TopologyByExample.LocalHomotopy.lc_of_cSpace : LocallyContractibleSpace (TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete))
+    have v_lc : LocallyContractibleSpace (TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete) := (i_4 v_c_space)
+    exact v_lc
+  have s3 : LocallyContractibleSpace (Prop) := by
+    have v_finite : Finite Prop := inferInstance
+    have i_1 : (Finite Prop) → AlexandrovDiscrete Prop := by
+      intro h1
+      exact (Finite.toAlexandrovDiscrete : AlexandrovDiscrete Prop)
+    have v_alexandrov : AlexandrovDiscrete Prop := (i_1 v_finite)
+    have i_2 : (AlexandrovDiscrete Prop) → TopologyByExample.BSpace Prop := by
+      intro h1
+      exact (TopologyByExample.bSpace_of_alexandrovDiscrete : TopologyByExample.BSpace Prop)
+    have v_b_space : TopologyByExample.BSpace Prop := (i_2 v_alexandrov)
+    have i_3 : (TopologyByExample.BSpace Prop) → TopologyByExample.CSpace Prop := by
+      intro h1
+      exact (TopologyByExample.cSpace_of_bSpace : TopologyByExample.CSpace Prop)
+    have v_c_space : TopologyByExample.CSpace Prop := (i_3 v_b_space)
+    have i_4 : (TopologyByExample.CSpace Prop) → LocallyContractibleSpace (Prop) := by
+      intro h1
+      exact (TopologyByExample.LocalHomotopy.lc_of_cSpace : LocallyContractibleSpace (Prop))
+    have v_lc : LocallyContractibleSpace (Prop) := (i_4 v_c_space)
+    exact v_lc
+  rcases TopologyByExample.SmallCardinalities.classify_pair (X := X) h2 with h | h | h
+  · exact (TopologyByExample.LocalHomotopy.lc_iff h.some).2 s1
+  · exact (TopologyByExample.LocalHomotopy.lc_iff h.some).2 s2
+  · exact (TopologyByExample.LocalHomotopy.lc_iff h.some).2 s3
+-- two-point-characterisation ⇒ limit-point-compact
+example (X : Type u) [TopologicalSpace X] [Nontrivial X] (h2 : ¬(3 ≤ Cardinal.mk X)) :
+    ∀ s : Set X, s.Infinite → ∃ x, AccPt x (𝓟 s) := by
+  have s1 : ∀ s : Set Bool, s.Infinite → ∃ x, AccPt x (𝓟 s) := by
+    have v_finite : Finite Bool := by
+      have h1 : Finite Bool := inferInstance
+      let : Finite Bool := h1
+      exact (by
+        let X := Bool
+        let h_finite := h1
+        exact (inferInstance))
+    have i_1 : (Finite Bool) → CompactSpace Bool := by
+      intro h1
+      exact (Finite.compactSpace : CompactSpace Bool)
+    have v_compact : CompactSpace Bool := (i_1 v_finite)
+    have i_2 : (CompactSpace Bool) → CountablyCompactSpace Bool := by
+      intro h1
+      exact (inferInstance : CountablyCompactSpace Bool)
+    have v_countably_compact : CountablyCompactSpace Bool := (i_2 v_compact)
+    have i_3 : (CountablyCompactSpace Bool) → ∀ s : Set Bool, s.Infinite → ∃ x, AccPt x (𝓟 s) := by
+      intro h1
+      exact (TopologyByExample.limitPointCompact_of_countablyCompactSpace : ∀ s : Set Bool, s.Infinite → ∃ x, AccPt x (𝓟 s))
+    have v_limit_point_compact : ∀ s : Set Bool, s.Infinite → ∃ x, AccPt x (𝓟 s) := (i_3 v_countably_compact)
+    exact v_limit_point_compact
+  have s2 : ∀ s : Set TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete, s.Infinite → ∃ x, AccPt x (𝓟 s) := by
+    have v_indiscrete : IndiscreteTopology TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete := inferInstance
+    have i_1 : (IndiscreteTopology TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete) → TopologyByExample.UltraconnectedSpace TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete := by
+      intro h1
+      exact (inferInstance : TopologyByExample.UltraconnectedSpace TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete)
+    have v_ultraconnected : TopologyByExample.UltraconnectedSpace TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete := (i_1 v_indiscrete)
+    have i_2 : (TopologyByExample.UltraconnectedSpace TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete) → ∀ s : Set TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete, s.Infinite → ∃ x, AccPt x (𝓟 s) := by
+      intro h1
+      exact (TopologyByExample.limitPointCompact_of_ultraconnectedSpace : ∀ s : Set TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete, s.Infinite → ∃ x, AccPt x (𝓟 s))
+    have v_limit_point_compact : ∀ s : Set TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete, s.Infinite → ∃ x, AccPt x (𝓟 s) := (i_2 v_ultraconnected)
+    exact v_limit_point_compact
+  have s3 : ∀ s : Set Prop, s.Infinite → ∃ x, AccPt x (𝓟 s) := by
+    have v_finite : Finite Prop := inferInstance
+    have i_1 : (Finite Prop) → CompactSpace Prop := by
+      intro h1
+      exact (Finite.compactSpace : CompactSpace Prop)
+    have v_compact : CompactSpace Prop := (i_1 v_finite)
+    have i_2 : (CompactSpace Prop) → CountablyCompactSpace Prop := by
+      intro h1
+      exact (inferInstance : CountablyCompactSpace Prop)
+    have v_countably_compact : CountablyCompactSpace Prop := (i_2 v_compact)
+    have i_3 : (CountablyCompactSpace Prop) → ∀ s : Set Prop, s.Infinite → ∃ x, AccPt x (𝓟 s) := by
+      intro h1
+      exact (TopologyByExample.limitPointCompact_of_countablyCompactSpace : ∀ s : Set Prop, s.Infinite → ∃ x, AccPt x (𝓟 s))
+    have v_limit_point_compact : ∀ s : Set Prop, s.Infinite → ∃ x, AccPt x (𝓟 s) := (i_3 v_countably_compact)
+    exact v_limit_point_compact
+  rcases TopologyByExample.SmallCardinalities.classify_pair (X := X) h2 with h | h | h
+  · exact (TopologyByExample.Homeomorph.limitPointCompact_iff h.some).2 s1
+  · exact (TopologyByExample.Homeomorph.limitPointCompact_iff h.some).2 s2
+  · exact (TopologyByExample.Homeomorph.limitPointCompact_iff h.some).2 s3
+-- two-point-characterisation ⇒ lindelof
+example (X : Type u) [TopologicalSpace X] [Nontrivial X] (h2 : ¬(3 ≤ Cardinal.mk X)) :
+    LindelofSpace X := by
+  have s1 : LindelofSpace Bool := by
+    have v_embeddable_in_real_line : TopologyByExample.EmbeddableInRealLine Bool := TopologyByExample.PolishSpaces.bool_embeddableInRealLine
+    have i_1 : (TopologyByExample.EmbeddableInRealLine Bool) → SecondCountableTopology Bool := by
+      intro h1
+      exact (TopologyByExample.embeddableInRealLine_secondCountable : SecondCountableTopology Bool)
+    have v_second_countable : SecondCountableTopology Bool := (i_1 v_embeddable_in_real_line)
+    have i_2 : (SecondCountableTopology Bool) → LindelofSpace Bool := by
+      intro h1
+      exact (inferInstance : LindelofSpace Bool)
+    have v_lindelof : LindelofSpace Bool := (i_2 v_second_countable)
+    exact v_lindelof
+  have s2 : LindelofSpace TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete := by
+    have v_finite : Finite TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete := inferInstance
+    have i_1 : (Finite TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete) → SecondCountableTopology TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete := by
+      intro h1
+      exact (inferInstance : SecondCountableTopology TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete)
+    have v_second_countable : SecondCountableTopology TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete := (i_1 v_finite)
+    have i_2 : (SecondCountableTopology TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete) → LindelofSpace TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete := by
+      intro h1
+      exact (inferInstance : LindelofSpace TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete)
+    have v_lindelof : LindelofSpace TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete := (i_2 v_second_countable)
+    exact v_lindelof
+  have s3 : LindelofSpace Prop := by
+    have v_finite : Finite Prop := inferInstance
+    have i_1 : (Finite Prop) → SecondCountableTopology Prop := by
+      intro h1
+      exact (inferInstance : SecondCountableTopology Prop)
+    have v_second_countable : SecondCountableTopology Prop := (i_1 v_finite)
+    have i_2 : (SecondCountableTopology Prop) → LindelofSpace Prop := by
+      intro h1
+      exact (inferInstance : LindelofSpace Prop)
+    have v_lindelof : LindelofSpace Prop := (i_2 v_second_countable)
+    exact v_lindelof
+  rcases TopologyByExample.SmallCardinalities.classify_pair (X := X) h2 with h | h | h
+  · exact (TopologyByExample.Homeomorph.lindelofSpace_iff h.some).2 s1
+  · exact (TopologyByExample.Homeomorph.lindelofSpace_iff h.some).2 s2
+  · exact (TopologyByExample.Homeomorph.lindelofSpace_iff h.some).2 s3
+-- two-point-characterisation ⇒ locally-compact
+example (X : Type u) [TopologicalSpace X] [Nontrivial X] (h2 : ¬(3 ≤ Cardinal.mk X)) :
+    LocallyCompactSpace X := by
+  have s1 : LocallyCompactSpace Bool := by
+    have v_finite : Finite Bool := by
+      have h1 : Finite Bool := inferInstance
+      let : Finite Bool := h1
+      exact (by
+        let X := Bool
+        let h_finite := h1
+        exact (inferInstance))
+    have i_1 : (Finite Bool) → AlexandrovDiscrete Bool := by
+      intro h1
+      exact (Finite.toAlexandrovDiscrete : AlexandrovDiscrete Bool)
+    have v_alexandrov : AlexandrovDiscrete Bool := (i_1 v_finite)
+    have i_2 : (AlexandrovDiscrete Bool) → LocallyCompactSpace Bool := by
+      intro h1
+      exact (inferInstance : LocallyCompactSpace Bool)
+    have v_locally_compact : LocallyCompactSpace Bool := (i_2 v_alexandrov)
+    exact v_locally_compact
+  have s2 : LocallyCompactSpace TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete := by
+    have v_finite : Finite TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete := inferInstance
+    have i_1 : (Finite TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete) → AlexandrovDiscrete TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete := by
+      intro h1
+      exact (Finite.toAlexandrovDiscrete : AlexandrovDiscrete TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete)
+    have v_alexandrov : AlexandrovDiscrete TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete := (i_1 v_finite)
+    have i_2 : (AlexandrovDiscrete TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete) → LocallyCompactSpace TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete := by
+      intro h1
+      exact (inferInstance : LocallyCompactSpace TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete)
+    have v_locally_compact : LocallyCompactSpace TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete := (i_2 v_alexandrov)
+    exact v_locally_compact
+  have s3 : LocallyCompactSpace Prop := by
+    have v_finite : Finite Prop := inferInstance
+    have i_1 : (Finite Prop) → AlexandrovDiscrete Prop := by
+      intro h1
+      exact (Finite.toAlexandrovDiscrete : AlexandrovDiscrete Prop)
+    have v_alexandrov : AlexandrovDiscrete Prop := (i_1 v_finite)
+    have i_2 : (AlexandrovDiscrete Prop) → LocallyCompactSpace Prop := by
+      intro h1
+      exact (inferInstance : LocallyCompactSpace Prop)
+    have v_locally_compact : LocallyCompactSpace Prop := (i_2 v_alexandrov)
+    exact v_locally_compact
+  rcases TopologyByExample.SmallCardinalities.classify_pair (X := X) h2 with h | h | h
+  · exact (TopologyByExample.Homeomorph.locallyCompactSpace_iff h.some).2 s1
+  · exact (TopologyByExample.Homeomorph.locallyCompactSpace_iff h.some).2 s2
+  · exact (TopologyByExample.Homeomorph.locallyCompactSpace_iff h.some).2 s3
+-- two-point-characterisation ⇒ locally-connected
+example (X : Type u) [TopologicalSpace X] [Nontrivial X] (h2 : ¬(3 ≤ Cardinal.mk X)) :
+    LocallyConnectedSpace X := by
+  have s1 : LocallyConnectedSpace Bool := by
+    have v_discrete : DiscreteTopology Bool := by
+      exact (by
+        let X := Bool
+        exact (inferInstance))
+    have i_1 : (DiscreteTopology Bool) → LocallyConnectedSpace Bool := by
+      intro h1
+      exact (inferInstance : LocallyConnectedSpace Bool)
+    have v_locally_connected : LocallyConnectedSpace Bool := (i_1 v_discrete)
+    exact v_locally_connected
+  have s2 : LocallyConnectedSpace TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete := by
+    have v_indiscrete : IndiscreteTopology TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete := inferInstance
+    have i_1 : (IndiscreteTopology TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete) → LocallyPathConnectedSpace TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete := by
+      intro h1
+      exact (inferInstance : LocallyPathConnectedSpace TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete)
+    have v_locally_path_connected : LocallyPathConnectedSpace TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete := (i_1 v_indiscrete)
+    have i_2 : (LocallyPathConnectedSpace TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete) → LocallyConnectedSpace TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete := by
+      intro h1
+      exact (inferInstance : LocallyConnectedSpace TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete)
+    have v_locally_connected : LocallyConnectedSpace TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete := (i_2 v_locally_path_connected)
+    exact v_locally_connected
+  have s3 : LocallyConnectedSpace Prop := by
+    have v_locally_path_connected : LocallyPathConnectedSpace Prop := TopologyByExample.Sierpinski.locallyPathConnectedSpace
+    have i_1 : (LocallyPathConnectedSpace Prop) → LocallyConnectedSpace Prop := by
+      intro h1
+      exact (inferInstance : LocallyConnectedSpace Prop)
+    have v_locally_connected : LocallyConnectedSpace Prop := (i_1 v_locally_path_connected)
+    exact v_locally_connected
+  rcases TopologyByExample.SmallCardinalities.classify_pair (X := X) h2 with h | h | h
+  · exact (TopologyByExample.Homeomorph.locallyConnectedSpace_iff h.some).2 s1
+  · exact (TopologyByExample.Homeomorph.locallyConnectedSpace_iff h.some).2 s2
+  · exact (TopologyByExample.Homeomorph.locallyConnectedSpace_iff h.some).2 s3
+-- two-point-characterisation ⇒ locally-contractible
+example (X : Type u) [TopologicalSpace X] [Nontrivial X] (h2 : ¬(3 ≤ Cardinal.mk X)) :
+    TopologyByExample.LocalHomotopy.LocalContractible (X) := by
+  have s1 : TopologyByExample.LocalHomotopy.LocalContractible (Bool) := by
+    have v_finite : Finite Bool := by
+      have h1 : Finite Bool := inferInstance
+      let : Finite Bool := h1
+      exact (by
+        let X := Bool
+        let h_finite := h1
+        exact (inferInstance))
+    have i_1 : (Finite Bool) → AlexandrovDiscrete Bool := by
+      intro h1
+      exact (Finite.toAlexandrovDiscrete : AlexandrovDiscrete Bool)
+    have v_alexandrov : AlexandrovDiscrete Bool := (i_1 v_finite)
+    have i_2 : (AlexandrovDiscrete Bool) → TopologyByExample.BSpace Bool := by
+      intro h1
+      exact (TopologyByExample.bSpace_of_alexandrovDiscrete : TopologyByExample.BSpace Bool)
+    have v_b_space : TopologyByExample.BSpace Bool := (i_2 v_alexandrov)
+    have i_3 : (TopologyByExample.BSpace Bool) → TopologyByExample.LocalHomotopy.LocalContractible (Bool) := by
+      intro h1
+      exact (TopologyByExample.LocalHomotopy.local_of_bSpace : TopologyByExample.LocalHomotopy.LocalContractible (Bool))
+    have v_locally_contractible : TopologyByExample.LocalHomotopy.LocalContractible (Bool) := (i_3 v_b_space)
+    exact v_locally_contractible
+  have s2 : TopologyByExample.LocalHomotopy.LocalContractible (TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete) := by
+    have v_finite : Finite TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete := inferInstance
+    have i_1 : (Finite TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete) → AlexandrovDiscrete TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete := by
+      intro h1
+      exact (Finite.toAlexandrovDiscrete : AlexandrovDiscrete TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete)
+    have v_alexandrov : AlexandrovDiscrete TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete := (i_1 v_finite)
+    have i_2 : (AlexandrovDiscrete TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete) → TopologyByExample.BSpace TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete := by
+      intro h1
+      exact (TopologyByExample.bSpace_of_alexandrovDiscrete : TopologyByExample.BSpace TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete)
+    have v_b_space : TopologyByExample.BSpace TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete := (i_2 v_alexandrov)
+    have i_3 : (TopologyByExample.BSpace TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete) → TopologyByExample.LocalHomotopy.LocalContractible (TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete) := by
+      intro h1
+      exact (TopologyByExample.LocalHomotopy.local_of_bSpace : TopologyByExample.LocalHomotopy.LocalContractible (TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete))
+    have v_locally_contractible : TopologyByExample.LocalHomotopy.LocalContractible (TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete) := (i_3 v_b_space)
+    exact v_locally_contractible
+  have s3 : TopologyByExample.LocalHomotopy.LocalContractible (Prop) := by
+    have v_finite : Finite Prop := inferInstance
+    have i_1 : (Finite Prop) → AlexandrovDiscrete Prop := by
+      intro h1
+      exact (Finite.toAlexandrovDiscrete : AlexandrovDiscrete Prop)
+    have v_alexandrov : AlexandrovDiscrete Prop := (i_1 v_finite)
+    have i_2 : (AlexandrovDiscrete Prop) → TopologyByExample.BSpace Prop := by
+      intro h1
+      exact (TopologyByExample.bSpace_of_alexandrovDiscrete : TopologyByExample.BSpace Prop)
+    have v_b_space : TopologyByExample.BSpace Prop := (i_2 v_alexandrov)
+    have i_3 : (TopologyByExample.BSpace Prop) → TopologyByExample.LocalHomotopy.LocalContractible (Prop) := by
+      intro h1
+      exact (TopologyByExample.LocalHomotopy.local_of_bSpace : TopologyByExample.LocalHomotopy.LocalContractible (Prop))
+    have v_locally_contractible : TopologyByExample.LocalHomotopy.LocalContractible (Prop) := (i_3 v_b_space)
+    exact v_locally_contractible
+  rcases TopologyByExample.SmallCardinalities.classify_pair (X := X) h2 with h | h | h
+  · exact (TopologyByExample.LocalHomotopy.LocalContractible.congr h.some).2 s1
+  · exact (TopologyByExample.LocalHomotopy.LocalContractible.congr h.some).2 s2
+  · exact (TopologyByExample.LocalHomotopy.LocalContractible.congr h.some).2 s3
+-- two-point-characterisation ⇒ locally-countable
+example (X : Type u) [TopologicalSpace X] [Nontrivial X] (h2 : ¬(3 ≤ Cardinal.mk X)) :
+    TopologyByExample.LocallyCountableSpace X := by
+  have s1 : TopologyByExample.LocallyCountableSpace Bool := by
+    have v_finite : Finite Bool := by
+      have h1 : Finite Bool := inferInstance
+      let : Finite Bool := h1
+      exact (by
+        let X := Bool
+        let h_finite := h1
+        exact (inferInstance))
+    have i_1 : (Finite Bool) → Countable Bool := by
+      intro h1
+      exact (inferInstance : Countable Bool)
+    have v_countable : Countable Bool := (i_1 v_finite)
+    have i_2 : (Countable Bool) → TopologyByExample.LocallyCountableSpace Bool := by
+      intro h1
+      exact (TopologyByExample.LocallyCountableSpace.of_countable : TopologyByExample.LocallyCountableSpace Bool)
+    have v_locally_countable : TopologyByExample.LocallyCountableSpace Bool := (i_2 v_countable)
+    exact v_locally_countable
+  have s2 : TopologyByExample.LocallyCountableSpace TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete := by
+    have v_finite : Finite TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete := inferInstance
+    have i_1 : (Finite TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete) → Countable TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete := by
+      intro h1
+      exact (inferInstance : Countable TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete)
+    have v_countable : Countable TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete := (i_1 v_finite)
+    have i_2 : (Countable TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete) → TopologyByExample.LocallyCountableSpace TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete := by
+      intro h1
+      exact (TopologyByExample.LocallyCountableSpace.of_countable : TopologyByExample.LocallyCountableSpace TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete)
+    have v_locally_countable : TopologyByExample.LocallyCountableSpace TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete := (i_2 v_countable)
+    exact v_locally_countable
+  have s3 : TopologyByExample.LocallyCountableSpace Prop := by
+    have v_finite : Finite Prop := inferInstance
+    have i_1 : (Finite Prop) → Countable Prop := by
+      intro h1
+      exact (inferInstance : Countable Prop)
+    have v_countable : Countable Prop := (i_1 v_finite)
+    have i_2 : (Countable Prop) → TopologyByExample.LocallyCountableSpace Prop := by
+      intro h1
+      exact (TopologyByExample.LocallyCountableSpace.of_countable : TopologyByExample.LocallyCountableSpace Prop)
+    have v_locally_countable : TopologyByExample.LocallyCountableSpace Prop := (i_2 v_countable)
+    exact v_locally_countable
+  rcases TopologyByExample.SmallCardinalities.classify_pair (X := X) h2 with h | h | h
+  · exact (TopologyByExample.Homeomorph.locallyCountableSpace_iff h.some).2 s1
+  · exact (TopologyByExample.Homeomorph.locallyCountableSpace_iff h.some).2 s2
+  · exact (TopologyByExample.Homeomorph.locallyCountableSpace_iff h.some).2 s3
+-- two-point-characterisation ⇒ locally-finite
+example (X : Type u) [TopologicalSpace X] [Nontrivial X] (h2 : ¬(3 ≤ Cardinal.mk X)) :
+    TopologyByExample.LocallyFiniteSpace X := by
+  have s1 : TopologyByExample.LocallyFiniteSpace Bool := by
+    have v_discrete : DiscreteTopology Bool := by
+      exact (by
+        let X := Bool
+        exact (inferInstance))
+    have i_1 : (DiscreteTopology Bool) → TopologyByExample.LocallyFiniteSpace Bool := by
+      intro h1
+      exact (TopologyByExample.LocallyFiniteSpace.of_discrete : TopologyByExample.LocallyFiniteSpace Bool)
+    have v_locally_finite : TopologyByExample.LocallyFiniteSpace Bool := (i_1 v_discrete)
+    exact v_locally_finite
+  have s2 : TopologyByExample.LocallyFiniteSpace TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete := by
+    have v_finite : Finite TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete := inferInstance
+    have i_1 : (Finite TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete) → TopologyByExample.LocallyFiniteSpace TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete := by
+      intro h1
+      exact (TopologyByExample.LocallyFiniteSpace.of_finite : TopologyByExample.LocallyFiniteSpace TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete)
+    have v_locally_finite : TopologyByExample.LocallyFiniteSpace TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete := (i_1 v_finite)
+    exact v_locally_finite
+  have s3 : TopologyByExample.LocallyFiniteSpace Prop := by
+    have v_finite : Finite Prop := inferInstance
+    have i_1 : (Finite Prop) → TopologyByExample.LocallyFiniteSpace Prop := by
+      intro h1
+      exact (TopologyByExample.LocallyFiniteSpace.of_finite : TopologyByExample.LocallyFiniteSpace Prop)
+    have v_locally_finite : TopologyByExample.LocallyFiniteSpace Prop := (i_1 v_finite)
+    exact v_locally_finite
+  rcases TopologyByExample.SmallCardinalities.classify_pair (X := X) h2 with h | h | h
+  · exact (TopologyByExample.Homeomorph.locallyFiniteSpace_iff h.some).2 s1
+  · exact (TopologyByExample.Homeomorph.locallyFiniteSpace_iff h.some).2 s2
+  · exact (TopologyByExample.Homeomorph.locallyFiniteSpace_iff h.some).2 s3
+-- two-point-characterisation ⇒ ~locally-half-line
+example (X : Type u) [TopologicalSpace X] [Nontrivial X] (h2 : ¬(3 ≤ Cardinal.mk X)) :
+    ¬(TopologyByExample.LocalModels.Charts X (Set.Ici (0 : ℝ))) := by
+  have s1 : ¬(TopologyByExample.LocalModels.Charts Bool (Set.Ici (0 : ℝ))) := by
+    have v_discrete : DiscreteTopology Bool := by
+      exact (by
+        let X := Bool
+        exact (inferInstance))
+    have i_1 : (DiscreteTopology Bool) → TopologyByExample.ScatteredSpace Bool := by
+      intro h1
+      exact (inferInstance : TopologyByExample.ScatteredSpace Bool)
+    have v_scattered : TopologyByExample.ScatteredSpace Bool := (i_1 v_discrete)
+    have v_admits_topological_group_structure : TopologyByExample.AdmitsTopologicalGroupStructure Bool := TopologyByExample.PolishSpaces.bool_admitsTopologicalGroupStructure
+    have i_2 : (TopologyByExample.ScatteredSpace Bool) → (¬(TopologyByExample.HasIsolatedPoint Bool)) → ¬(TopologyByExample.AdmitsTopologicalGroupStructure Bool) := by
+      intro h1 h2
+      exact (TopologyByExample.PolishSpaces.scattered_no_isolated_not_admitsTopologicalGroupStructure h2 : ¬(TopologyByExample.AdmitsTopologicalGroupStructure Bool))
+    have v_has_isolated_point : TopologyByExample.HasIsolatedPoint Bool := Classical.byContradiction fun hj ↦ (i_2 v_scattered hj) v_admits_topological_group_structure
+    have i_3 : (TopologyByExample.LocalModels.Charts Bool (Set.Ici (0 : ℝ))) → ¬(TopologyByExample.HasIsolatedPoint Bool) := by
+      intro h1
+      exact (TopologyByExample.LocalModels.half_no_isolated h1 : ¬(TopologyByExample.HasIsolatedPoint Bool))
+    have v_locally_half_line : ¬(TopologyByExample.LocalModels.Charts Bool (Set.Ici (0 : ℝ))) := fun hj ↦ (i_3 hj) v_has_isolated_point
+    exact v_locally_half_line
+  have s2 : ¬(TopologyByExample.LocalModels.Charts TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete (Set.Ici (0 : ℝ))) := by
+    have v_indiscrete : IndiscreteTopology TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete := inferInstance
+    have v_nondegenerate : Nontrivial TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete := ⟨(WithTopology.equiv Bool ⊤).symm false, (WithTopology.equiv Bool ⊤).symm true, fun h ↦ Bool.false_ne_true ((WithTopology.equiv Bool ⊤).symm.injective h)⟩
+    have i_1 : (Nontrivial TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete) → ¬(Subsingleton TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete) := by
+      intro h1
+      exact (not_subsingleton_iff_nontrivial.2 inferInstance : ¬(Subsingleton TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete))
+    have v_subsingleton : ¬(Subsingleton TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete) := (i_1 v_nondegenerate)
+    have i_2 : (IndiscreteTopology TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete) → (T0Space TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete) → Subsingleton TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete := by
+      intro h1 h2
+      exact (subsingleton_iff_indiscreteTopology.2 inferInstance : Subsingleton TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete)
+    have v_t0 : ¬(T0Space TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete) := fun hj ↦ v_subsingleton (i_2 v_indiscrete hj)
+    have i_3 : (T1Space TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete) → T0Space TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete := by
+      intro h1
+      exact (inferInstance : T0Space TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete)
+    have v_t1 : ¬(T1Space TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete) := fun hj ↦ v_t0 (i_3 hj)
+    have i_4 : (TopologyByExample.LocallyHausdorffSpace TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete) → T1Space TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete := by
+      intro h1
+      exact (TopologyByExample.LocallyHausdorffSpace.t1 : T1Space TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete)
+    have v_locally_hausdorff : ¬(TopologyByExample.LocallyHausdorffSpace TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete) := fun hj ↦ v_t1 (i_4 hj)
+    have i_5 : (TopologyByExample.LocallyOrderableSpace TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete) → TopologyByExample.LocallyHausdorffSpace TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete := by
+      intro h1
+      exact (TopologyByExample.LocallyOrderableSpace.locally_hausdorff : TopologyByExample.LocallyHausdorffSpace TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete)
+    have v_locally_orderable : ¬(TopologyByExample.LocallyOrderableSpace TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete) := fun hj ↦ v_locally_hausdorff (i_5 hj)
+    have i_6 : (TopologyByExample.LocalModels.Charts TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete (Set.Ici (0 : ℝ))) → TopologyByExample.LocallyOrderableSpace TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete := by
+      intro h1
+      exact (TopologyByExample.LocalModels.half_order h1 : TopologyByExample.LocallyOrderableSpace TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete)
+    have v_locally_half_line : ¬(TopologyByExample.LocalModels.Charts TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete (Set.Ici (0 : ℝ))) := fun hj ↦ v_locally_orderable (i_6 hj)
+    exact v_locally_half_line
+  have s3 : ¬(TopologyByExample.LocalModels.Charts Prop (Set.Ici (0 : ℝ))) := by
+    have v_t1 : ¬(T1Space Prop) := TopologyByExample.Sierpinski.not_t1Space
+    have i_1 : (TopologyByExample.LocallyHausdorffSpace Prop) → T1Space Prop := by
+      intro h1
+      exact (TopologyByExample.LocallyHausdorffSpace.t1 : T1Space Prop)
+    have v_locally_hausdorff : ¬(TopologyByExample.LocallyHausdorffSpace Prop) := fun hj ↦ v_t1 (i_1 hj)
+    have i_2 : (TopologyByExample.LocallyOrderableSpace Prop) → TopologyByExample.LocallyHausdorffSpace Prop := by
+      intro h1
+      exact (TopologyByExample.LocallyOrderableSpace.locally_hausdorff : TopologyByExample.LocallyHausdorffSpace Prop)
+    have v_locally_orderable : ¬(TopologyByExample.LocallyOrderableSpace Prop) := fun hj ↦ v_locally_hausdorff (i_2 hj)
+    have i_3 : (TopologyByExample.LocalModels.Charts Prop (Set.Ici (0 : ℝ))) → TopologyByExample.LocallyOrderableSpace Prop := by
+      intro h1
+      exact (TopologyByExample.LocalModels.half_order h1 : TopologyByExample.LocallyOrderableSpace Prop)
+    have v_locally_half_line : ¬(TopologyByExample.LocalModels.Charts Prop (Set.Ici (0 : ℝ))) := fun hj ↦ v_locally_orderable (i_3 hj)
+    exact v_locally_half_line
+  rcases TopologyByExample.SmallCardinalities.classify_pair (X := X) h2 with h | h | h
+  · exact fun hx ↦ s1 ((TopologyByExample.LocalModels.charts_iff h.some).1 hx)
+  · exact fun hx ↦ s2 ((TopologyByExample.LocalModels.charts_iff h.some).1 hx)
+  · exact fun hx ↦ s3 ((TopologyByExample.LocalModels.charts_iff h.some).1 hx)
+-- two-point-characterisation ⇒ ~locally-one-euclidean
+example (X : Type u) [TopologicalSpace X] [Nontrivial X] (h2 : ¬(3 ≤ Cardinal.mk X)) :
+    ¬(TopologyByExample.LocalModels.Charts X ℝ) := by
+  have s1 : ¬(TopologyByExample.LocalModels.Charts Bool ℝ) := by
+    have v_discrete : DiscreteTopology Bool := by
+      exact (by
+        let X := Bool
+        exact (inferInstance))
+    have i_1 : (DiscreteTopology Bool) → TopologyByExample.ScatteredSpace Bool := by
+      intro h1
+      exact (inferInstance : TopologyByExample.ScatteredSpace Bool)
+    have v_scattered : TopologyByExample.ScatteredSpace Bool := (i_1 v_discrete)
+    have v_admits_topological_group_structure : TopologyByExample.AdmitsTopologicalGroupStructure Bool := TopologyByExample.PolishSpaces.bool_admitsTopologicalGroupStructure
+    have i_2 : (TopologyByExample.ScatteredSpace Bool) → (¬(TopologyByExample.HasIsolatedPoint Bool)) → ¬(TopologyByExample.AdmitsTopologicalGroupStructure Bool) := by
+      intro h1 h2
+      exact (TopologyByExample.PolishSpaces.scattered_no_isolated_not_admitsTopologicalGroupStructure h2 : ¬(TopologyByExample.AdmitsTopologicalGroupStructure Bool))
+    have v_has_isolated_point : TopologyByExample.HasIsolatedPoint Bool := Classical.byContradiction fun hj ↦ (i_2 v_scattered hj) v_admits_topological_group_structure
+    have i_3 : (TopologyByExample.LocalModels.Charts Bool ℝ) → ¬(TopologyByExample.HasIsolatedPoint Bool) := by
+      intro h1
+      exact (TopologyByExample.SatV3.not_hasIsolatedPoint_of_charts h1 : ¬(TopologyByExample.HasIsolatedPoint Bool))
+    have v_locally_one_euclidean : ¬(TopologyByExample.LocalModels.Charts Bool ℝ) := fun hj ↦ (i_3 hj) v_has_isolated_point
+    exact v_locally_one_euclidean
+  have s2 : ¬(TopologyByExample.LocalModels.Charts TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete ℝ) := by
+    have v_indiscrete : IndiscreteTopology TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete := inferInstance
+    have v_nondegenerate : Nontrivial TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete := ⟨(WithTopology.equiv Bool ⊤).symm false, (WithTopology.equiv Bool ⊤).symm true, fun h ↦ Bool.false_ne_true ((WithTopology.equiv Bool ⊤).symm.injective h)⟩
+    have i_1 : (Nontrivial TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete) → ¬(Subsingleton TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete) := by
+      intro h1
+      exact (not_subsingleton_iff_nontrivial.2 inferInstance : ¬(Subsingleton TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete))
+    have v_subsingleton : ¬(Subsingleton TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete) := (i_1 v_nondegenerate)
+    have i_2 : (IndiscreteTopology TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete) → (T0Space TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete) → Subsingleton TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete := by
+      intro h1 h2
+      exact (subsingleton_iff_indiscreteTopology.2 inferInstance : Subsingleton TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete)
+    have v_t0 : ¬(T0Space TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete) := fun hj ↦ v_subsingleton (i_2 v_indiscrete hj)
+    have i_3 : (T1Space TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete) → T0Space TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete := by
+      intro h1
+      exact (inferInstance : T0Space TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete)
+    have v_t1 : ¬(T1Space TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete) := fun hj ↦ v_t0 (i_3 hj)
+    have i_4 : (TopologyByExample.LocallyHausdorffSpace TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete) → T1Space TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete := by
+      intro h1
+      exact (TopologyByExample.LocallyHausdorffSpace.t1 : T1Space TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete)
+    have v_locally_hausdorff : ¬(TopologyByExample.LocallyHausdorffSpace TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete) := fun hj ↦ v_t1 (i_4 hj)
+    have i_5 : (TopologyByExample.LocallyOrderableSpace TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete) → TopologyByExample.LocallyHausdorffSpace TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete := by
+      intro h1
+      exact (TopologyByExample.LocallyOrderableSpace.locally_hausdorff : TopologyByExample.LocallyHausdorffSpace TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete)
+    have v_locally_orderable : ¬(TopologyByExample.LocallyOrderableSpace TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete) := fun hj ↦ v_locally_hausdorff (i_5 hj)
+    have i_6 : (TopologyByExample.LocalModels.Charts TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete (Set.Ici (0 : ℝ))) → TopologyByExample.LocallyOrderableSpace TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete := by
+      intro h1
+      exact (TopologyByExample.LocalModels.half_order h1 : TopologyByExample.LocallyOrderableSpace TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete)
+    have v_locally_half_line : ¬(TopologyByExample.LocalModels.Charts TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete (Set.Ici (0 : ℝ))) := fun hj ↦ v_locally_orderable (i_6 hj)
+    have i_7 : (TopologyByExample.LocalModels.Charts TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete ℝ) → TopologyByExample.LocalModels.Charts TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete (Set.Ici (0 : ℝ)) := by
+      intro h1
+      exact (TopologyByExample.halfLineCharts_of_line h1 : TopologyByExample.LocalModels.Charts TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete (Set.Ici (0 : ℝ)))
+    have v_locally_one_euclidean : ¬(TopologyByExample.LocalModels.Charts TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete ℝ) := fun hj ↦ v_locally_half_line (i_7 hj)
+    exact v_locally_one_euclidean
+  have s3 : ¬(TopologyByExample.LocalModels.Charts Prop ℝ) := by
+    have v_almost_discrete : TopologyByExample.AlmostDiscreteSpace Prop := TopologyByExample.sierpinski_almost
+    have i_1 : (TopologyByExample.AlmostDiscreteSpace Prop) → TopologyByExample.ScatteredSpace Prop := by
+      intro h1
+      exact (TopologyByExample.SampleTrivialResolutions.scattered_of_almostDiscrete : TopologyByExample.ScatteredSpace Prop)
+    have v_scattered : TopologyByExample.ScatteredSpace Prop := (i_1 v_almost_discrete)
+    have v_has_dispersion_point : TopologyByExample.HasDispersionPoint Prop := TopologyByExample.DispersionExamples.sierpinski_dispersion
+    have i_2 : (TopologyByExample.ScatteredSpace Prop) → (¬(TopologyByExample.HasIsolatedPoint Prop)) → ¬(TopologyByExample.HasDispersionPoint Prop) := by
+      intro h1 h2
+      exact (TopologyByExample.PolishSpaces.scattered_no_isolated_not_hasDispersionPoint h2 : ¬(TopologyByExample.HasDispersionPoint Prop))
+    have v_has_isolated_point : TopologyByExample.HasIsolatedPoint Prop := Classical.byContradiction fun hj ↦ (i_2 v_scattered hj) v_has_dispersion_point
+    have i_3 : (TopologyByExample.LocalModels.Charts Prop ℝ) → ¬(TopologyByExample.HasIsolatedPoint Prop) := by
+      intro h1
+      exact (TopologyByExample.SatV3.not_hasIsolatedPoint_of_charts h1 : ¬(TopologyByExample.HasIsolatedPoint Prop))
+    have v_locally_one_euclidean : ¬(TopologyByExample.LocalModels.Charts Prop ℝ) := fun hj ↦ (i_3 hj) v_has_isolated_point
+    exact v_locally_one_euclidean
+  rcases TopologyByExample.SmallCardinalities.classify_pair (X := X) h2 with h | h | h
+  · exact fun hx ↦ s1 ((TopologyByExample.LocalModels.charts_iff h.some).1 hx)
+  · exact fun hx ↦ s2 ((TopologyByExample.LocalModels.charts_iff h.some).1 hx)
+  · exact fun hx ↦ s3 ((TopologyByExample.LocalModels.charts_iff h.some).1 hx)
+-- two-point-characterisation ⇒ locally-path-connected
+example (X : Type u) [TopologicalSpace X] [Nontrivial X] (h2 : ¬(3 ≤ Cardinal.mk X)) :
+    LocallyPathConnectedSpace X := by
+  have s1 : LocallyPathConnectedSpace Bool := by
+    have v_discrete : DiscreteTopology Bool := by
+      exact (by
+        let X := Bool
+        exact (inferInstance))
+    have i_1 : (DiscreteTopology Bool) → TopologyByExample.LocallyArcConnectedSpace Bool := by
+      intro h1
+      exact (inferInstance : TopologyByExample.LocallyArcConnectedSpace Bool)
+    have v_locally_arc_connected : TopologyByExample.LocallyArcConnectedSpace Bool := (i_1 v_discrete)
+    have i_2 : (TopologyByExample.LocallyArcConnectedSpace Bool) → LocallyPathConnectedSpace Bool := by
+      intro h1
+      exact (inferInstance : LocallyPathConnectedSpace Bool)
+    have v_locally_path_connected : LocallyPathConnectedSpace Bool := (i_2 v_locally_arc_connected)
+    exact v_locally_path_connected
+  have s2 : LocallyPathConnectedSpace TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete := by
+    have v_indiscrete : IndiscreteTopology TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete := inferInstance
+    have i_1 : (IndiscreteTopology TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete) → LocallyPathConnectedSpace TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete := by
+      intro h1
+      exact (inferInstance : LocallyPathConnectedSpace TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete)
+    have v_locally_path_connected : LocallyPathConnectedSpace TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete := (i_1 v_indiscrete)
+    exact v_locally_path_connected
+  have s3 : LocallyPathConnectedSpace Prop := by
+    have v_locally_path_connected : LocallyPathConnectedSpace Prop := TopologyByExample.Sierpinski.locallyPathConnectedSpace
+    exact v_locally_path_connected
+  rcases TopologyByExample.SmallCardinalities.classify_pair (X := X) h2 with h | h | h
+  · exact (TopologyByExample.Homeomorph.locallyPathConnectedSpace_iff h.some).2 s1
+  · exact (TopologyByExample.Homeomorph.locallyPathConnectedSpace_iff h.some).2 s2
+  · exact (TopologyByExample.Homeomorph.locallyPathConnectedSpace_iff h.some).2 s3
+-- two-point-characterisation ⇒ locally-relatively-compact
+example (X : Type u) [TopologicalSpace X] [Nontrivial X] (h2 : ¬(3 ≤ Cardinal.mk X)) :
+    TopologyByExample.LocallyRelativelyCompactSpace X := by
+  have s1 : TopologyByExample.LocallyRelativelyCompactSpace Bool := by
+    have v_finite : Finite Bool := by
+      have h1 : Finite Bool := inferInstance
+      let : Finite Bool := h1
+      exact (by
+        let X := Bool
+        let h_finite := h1
+        exact (inferInstance))
+    have i_1 : (Finite Bool) → CompactSpace Bool := by
+      intro h1
+      exact (Finite.compactSpace : CompactSpace Bool)
+    have v_compact : CompactSpace Bool := (i_1 v_finite)
+    have i_2 : (CompactSpace Bool) → TopologyByExample.LocallyRelativelyCompactSpace Bool := by
+      intro h1
+      exact (inferInstance : TopologyByExample.LocallyRelativelyCompactSpace Bool)
+    have v_locally_relatively_compact : TopologyByExample.LocallyRelativelyCompactSpace Bool := (i_2 v_compact)
+    exact v_locally_relatively_compact
+  have s2 : TopologyByExample.LocallyRelativelyCompactSpace TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete := by
+    have v_finite : Finite TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete := inferInstance
+    have i_1 : (Finite TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete) → CompactSpace TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete := by
+      intro h1
+      exact (Finite.compactSpace : CompactSpace TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete)
+    have v_compact : CompactSpace TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete := (i_1 v_finite)
+    have i_2 : (CompactSpace TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete) → TopologyByExample.LocallyRelativelyCompactSpace TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete := by
+      intro h1
+      exact (inferInstance : TopologyByExample.LocallyRelativelyCompactSpace TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete)
+    have v_locally_relatively_compact : TopologyByExample.LocallyRelativelyCompactSpace TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete := (i_2 v_compact)
+    exact v_locally_relatively_compact
+  have s3 : TopologyByExample.LocallyRelativelyCompactSpace Prop := by
+    have v_finite : Finite Prop := inferInstance
+    have i_1 : (Finite Prop) → CompactSpace Prop := by
+      intro h1
+      exact (Finite.compactSpace : CompactSpace Prop)
+    have v_compact : CompactSpace Prop := (i_1 v_finite)
+    have i_2 : (CompactSpace Prop) → TopologyByExample.LocallyRelativelyCompactSpace Prop := by
+      intro h1
+      exact (inferInstance : TopologyByExample.LocallyRelativelyCompactSpace Prop)
+    have v_locally_relatively_compact : TopologyByExample.LocallyRelativelyCompactSpace Prop := (i_2 v_compact)
+    exact v_locally_relatively_compact
+  rcases TopologyByExample.SmallCardinalities.classify_pair (X := X) h2 with h | h | h
+  · exact (TopologyByExample.Homeomorph.locallyRelativelyCompactSpace_iff h.some).2 s1
+  · exact (TopologyByExample.Homeomorph.locallyRelativelyCompactSpace_iff h.some).2 s2
+  · exact (TopologyByExample.Homeomorph.locallyRelativelyCompactSpace_iff h.some).2 s3
+-- two-point-characterisation ⇒ locally-simply-connected
+example (X : Type u) [TopologicalSpace X] [Nontrivial X] (h2 : ¬(3 ≤ Cardinal.mk X)) :
+    TopologyByExample.LocalHomotopy.LocalSimple (X) := by
+  have s1 : TopologyByExample.LocalHomotopy.LocalSimple (Bool) := by
+    have v_finite : Finite Bool := by
+      have h1 : Finite Bool := inferInstance
+      let : Finite Bool := h1
+      exact (by
+        let X := Bool
+        let h_finite := h1
+        exact (inferInstance))
+    have i_1 : (Finite Bool) → AlexandrovDiscrete Bool := by
+      intro h1
+      exact (Finite.toAlexandrovDiscrete : AlexandrovDiscrete Bool)
+    have v_alexandrov : AlexandrovDiscrete Bool := (i_1 v_finite)
+    have i_2 : (AlexandrovDiscrete Bool) → TopologyByExample.BSpace Bool := by
+      intro h1
+      exact (TopologyByExample.bSpace_of_alexandrovDiscrete : TopologyByExample.BSpace Bool)
+    have v_b_space : TopologyByExample.BSpace Bool := (i_2 v_alexandrov)
+    have i_3 : (TopologyByExample.BSpace Bool) → TopologyByExample.LocalHomotopy.LocalContractible (Bool) := by
+      intro h1
+      exact (TopologyByExample.LocalHomotopy.local_of_bSpace : TopologyByExample.LocalHomotopy.LocalContractible (Bool))
+    have v_locally_contractible : TopologyByExample.LocalHomotopy.LocalContractible (Bool) := (i_3 v_b_space)
+    have i_4 : (TopologyByExample.LocalHomotopy.LocalContractible (Bool)) → TopologyByExample.LocalHomotopy.LocalSimple (Bool) := by
+      intro h1
+      exact (TopologyByExample.LocalHomotopy.simple_of_local h1 : TopologyByExample.LocalHomotopy.LocalSimple (Bool))
+    have v_locally_simply_connected : TopologyByExample.LocalHomotopy.LocalSimple (Bool) := (i_4 v_locally_contractible)
+    exact v_locally_simply_connected
+  have s2 : TopologyByExample.LocalHomotopy.LocalSimple (TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete) := by
+    have v_finite : Finite TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete := inferInstance
+    have i_1 : (Finite TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete) → AlexandrovDiscrete TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete := by
+      intro h1
+      exact (Finite.toAlexandrovDiscrete : AlexandrovDiscrete TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete)
+    have v_alexandrov : AlexandrovDiscrete TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete := (i_1 v_finite)
+    have i_2 : (AlexandrovDiscrete TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete) → TopologyByExample.BSpace TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete := by
+      intro h1
+      exact (TopologyByExample.bSpace_of_alexandrovDiscrete : TopologyByExample.BSpace TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete)
+    have v_b_space : TopologyByExample.BSpace TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete := (i_2 v_alexandrov)
+    have i_3 : (TopologyByExample.BSpace TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete) → TopologyByExample.LocalHomotopy.LocalContractible (TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete) := by
+      intro h1
+      exact (TopologyByExample.LocalHomotopy.local_of_bSpace : TopologyByExample.LocalHomotopy.LocalContractible (TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete))
+    have v_locally_contractible : TopologyByExample.LocalHomotopy.LocalContractible (TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete) := (i_3 v_b_space)
+    have i_4 : (TopologyByExample.LocalHomotopy.LocalContractible (TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete)) → TopologyByExample.LocalHomotopy.LocalSimple (TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete) := by
+      intro h1
+      exact (TopologyByExample.LocalHomotopy.simple_of_local h1 : TopologyByExample.LocalHomotopy.LocalSimple (TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete))
+    have v_locally_simply_connected : TopologyByExample.LocalHomotopy.LocalSimple (TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete) := (i_4 v_locally_contractible)
+    exact v_locally_simply_connected
+  have s3 : TopologyByExample.LocalHomotopy.LocalSimple (Prop) := by
+    have v_finite : Finite Prop := inferInstance
+    have i_1 : (Finite Prop) → AlexandrovDiscrete Prop := by
+      intro h1
+      exact (Finite.toAlexandrovDiscrete : AlexandrovDiscrete Prop)
+    have v_alexandrov : AlexandrovDiscrete Prop := (i_1 v_finite)
+    have i_2 : (AlexandrovDiscrete Prop) → TopologyByExample.BSpace Prop := by
+      intro h1
+      exact (TopologyByExample.bSpace_of_alexandrovDiscrete : TopologyByExample.BSpace Prop)
+    have v_b_space : TopologyByExample.BSpace Prop := (i_2 v_alexandrov)
+    have i_3 : (TopologyByExample.BSpace Prop) → TopologyByExample.LocalHomotopy.LocalContractible (Prop) := by
+      intro h1
+      exact (TopologyByExample.LocalHomotopy.local_of_bSpace : TopologyByExample.LocalHomotopy.LocalContractible (Prop))
+    have v_locally_contractible : TopologyByExample.LocalHomotopy.LocalContractible (Prop) := (i_3 v_b_space)
+    have i_4 : (TopologyByExample.LocalHomotopy.LocalContractible (Prop)) → TopologyByExample.LocalHomotopy.LocalSimple (Prop) := by
+      intro h1
+      exact (TopologyByExample.LocalHomotopy.simple_of_local h1 : TopologyByExample.LocalHomotopy.LocalSimple (Prop))
+    have v_locally_simply_connected : TopologyByExample.LocalHomotopy.LocalSimple (Prop) := (i_4 v_locally_contractible)
+    exact v_locally_simply_connected
+  rcases TopologyByExample.SmallCardinalities.classify_pair (X := X) h2 with h | h | h
+  · exact (TopologyByExample.LocalHomotopy.LocalSimple.congr h.some).2 s1
+  · exact (TopologyByExample.LocalHomotopy.LocalSimple.congr h.some).2 s2
+  · exact (TopologyByExample.LocalHomotopy.LocalSimple.congr h.some).2 s3
+-- two-point-characterisation ⇒ markov-k-menger
+example (X : Type u) [TopologicalSpace X] [Nontrivial X] (h2 : ¬(3 ≤ Cardinal.mk X)) :
+    TopologyByExample.CoverGames.Wins .compact .fin .current X := by
+  have s1 : TopologyByExample.CoverGames.Wins .compact .fin .current Bool := by
+    have v_discrete : DiscreteTopology Bool := by
+      exact (by
+        let X := Bool
+        exact (inferInstance))
+    have i_1 : (DiscreteTopology Bool) → WeaklyLocallyCompactSpace Bool := by
+      intro h1
+      exact (inferInstance : WeaklyLocallyCompactSpace Bool)
+    have v_weakly_locally_compact : WeaklyLocallyCompactSpace Bool := (i_1 v_discrete)
+    have v_finite : Finite Bool := by
+      have h1 : Finite Bool := inferInstance
+      let : Finite Bool := h1
+      exact (by
+        let X := Bool
+        let h_finite := h1
+        exact (inferInstance))
+    have i_2 : (Finite Bool) → CompactSpace Bool := by
+      intro h1
+      exact (Finite.compactSpace : CompactSpace Bool)
+    have v_compact : CompactSpace Bool := (i_2 v_finite)
+    have i_3 : (CompactSpace Bool) → SigmaCompactSpace Bool := by
+      intro h1
+      exact (inferInstance : SigmaCompactSpace Bool)
+    have v_sigma_compact : SigmaCompactSpace Bool := (i_3 v_compact)
+    have i_4 : (WeaklyLocallyCompactSpace Bool) → (SigmaCompactSpace Bool) → TopologyByExample.CompactTests.Hemicompact Bool := by
+      intro h1 h2
+      exact (TopologyByExample.CompactTests.weak_sigma_hemi : TopologyByExample.CompactTests.Hemicompact Bool)
+    have v_hemicompact : TopologyByExample.CompactTests.Hemicompact Bool := (i_4 v_weakly_locally_compact v_sigma_compact)
+    have i_5 : (TopologyByExample.CompactTests.Hemicompact Bool) → TopologyByExample.CoverGames.Wins .compact .one .current Bool := by
+      intro h1
+      exact (Classical.byContradiction (@TopologyByExample.ForbiddenTriples.k1_1 _ _ inferInstance) : TopologyByExample.CoverGames.Wins .compact .one .current Bool)
+    have v_markov_k_rothberger : TopologyByExample.CoverGames.Wins .compact .one .current Bool := (i_5 v_hemicompact)
+    have i_6 : (TopologyByExample.CoverGames.Wins .compact .one .current Bool) → TopologyByExample.CoverGames.Wins .compact .fin .current Bool := by
+      intro h1
+      exact (TopologyByExample.CoverGames.Wins.finite h1 : TopologyByExample.CoverGames.Wins .compact .fin .current Bool)
+    have v_markov_k_menger : TopologyByExample.CoverGames.Wins .compact .fin .current Bool := (i_6 v_markov_k_rothberger)
+    exact v_markov_k_menger
+  have s2 : TopologyByExample.CoverGames.Wins .compact .fin .current TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete := by
+    have v_finite : Finite TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete := inferInstance
+    have i_1 : (Finite TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete) → CompactSpace TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete := by
+      intro h1
+      exact (Finite.compactSpace : CompactSpace TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete)
+    have v_compact : CompactSpace TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete := (i_1 v_finite)
+    have i_2 : (CompactSpace TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete) → WeaklyLocallyCompactSpace TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete := by
+      intro h1
+      exact (inferInstance : WeaklyLocallyCompactSpace TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete)
+    have v_weakly_locally_compact : WeaklyLocallyCompactSpace TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete := (i_2 v_compact)
+    have i_3 : (CompactSpace TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete) → SigmaCompactSpace TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete := by
+      intro h1
+      exact (inferInstance : SigmaCompactSpace TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete)
+    have v_sigma_compact : SigmaCompactSpace TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete := (i_3 v_compact)
+    have i_4 : (WeaklyLocallyCompactSpace TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete) → (SigmaCompactSpace TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete) → TopologyByExample.CompactTests.Hemicompact TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete := by
+      intro h1 h2
+      exact (TopologyByExample.CompactTests.weak_sigma_hemi : TopologyByExample.CompactTests.Hemicompact TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete)
+    have v_hemicompact : TopologyByExample.CompactTests.Hemicompact TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete := (i_4 v_weakly_locally_compact v_sigma_compact)
+    have i_5 : (TopologyByExample.CompactTests.Hemicompact TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete) → TopologyByExample.CoverGames.Wins .compact .one .current TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete := by
+      intro h1
+      exact (Classical.byContradiction (@TopologyByExample.ForbiddenTriples.k1_1 _ _ inferInstance) : TopologyByExample.CoverGames.Wins .compact .one .current TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete)
+    have v_markov_k_rothberger : TopologyByExample.CoverGames.Wins .compact .one .current TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete := (i_5 v_hemicompact)
+    have i_6 : (TopologyByExample.CoverGames.Wins .compact .one .current TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete) → TopologyByExample.CoverGames.Wins .compact .fin .current TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete := by
+      intro h1
+      exact (TopologyByExample.CoverGames.Wins.finite h1 : TopologyByExample.CoverGames.Wins .compact .fin .current TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete)
+    have v_markov_k_menger : TopologyByExample.CoverGames.Wins .compact .fin .current TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete := (i_6 v_markov_k_rothberger)
+    exact v_markov_k_menger
+  have s3 : TopologyByExample.CoverGames.Wins .compact .fin .current Prop := by
+    have v_finite : Finite Prop := inferInstance
+    have i_1 : (Finite Prop) → CompactSpace Prop := by
+      intro h1
+      exact (Finite.compactSpace : CompactSpace Prop)
+    have v_compact : CompactSpace Prop := (i_1 v_finite)
+    have i_2 : (CompactSpace Prop) → WeaklyLocallyCompactSpace Prop := by
+      intro h1
+      exact (inferInstance : WeaklyLocallyCompactSpace Prop)
+    have v_weakly_locally_compact : WeaklyLocallyCompactSpace Prop := (i_2 v_compact)
+    have i_3 : (CompactSpace Prop) → SigmaCompactSpace Prop := by
+      intro h1
+      exact (inferInstance : SigmaCompactSpace Prop)
+    have v_sigma_compact : SigmaCompactSpace Prop := (i_3 v_compact)
+    have i_4 : (WeaklyLocallyCompactSpace Prop) → (SigmaCompactSpace Prop) → TopologyByExample.CompactTests.Hemicompact Prop := by
+      intro h1 h2
+      exact (TopologyByExample.CompactTests.weak_sigma_hemi : TopologyByExample.CompactTests.Hemicompact Prop)
+    have v_hemicompact : TopologyByExample.CompactTests.Hemicompact Prop := (i_4 v_weakly_locally_compact v_sigma_compact)
+    have i_5 : (TopologyByExample.CompactTests.Hemicompact Prop) → TopologyByExample.CoverGames.Wins .compact .one .current Prop := by
+      intro h1
+      exact (Classical.byContradiction (@TopologyByExample.ForbiddenTriples.k1_1 _ _ inferInstance) : TopologyByExample.CoverGames.Wins .compact .one .current Prop)
+    have v_markov_k_rothberger : TopologyByExample.CoverGames.Wins .compact .one .current Prop := (i_5 v_hemicompact)
+    have i_6 : (TopologyByExample.CoverGames.Wins .compact .one .current Prop) → TopologyByExample.CoverGames.Wins .compact .fin .current Prop := by
+      intro h1
+      exact (TopologyByExample.CoverGames.Wins.finite h1 : TopologyByExample.CoverGames.Wins .compact .fin .current Prop)
+    have v_markov_k_menger : TopologyByExample.CoverGames.Wins .compact .fin .current Prop := (i_6 v_markov_k_rothberger)
+    exact v_markov_k_menger
+  rcases TopologyByExample.SmallCardinalities.classify_pair (X := X) h2 with h | h | h
+  · exact (TopologyByExample.CoverGames.wins_iff h.some).2 s1
+  · exact (TopologyByExample.CoverGames.wins_iff h.some).2 s2
+  · exact (TopologyByExample.CoverGames.wins_iff h.some).2 s3
+-- two-point-characterisation ⇒ markov-k-rothberger
+example (X : Type u) [TopologicalSpace X] [Nontrivial X] (h2 : ¬(3 ≤ Cardinal.mk X)) :
+    TopologyByExample.CoverGames.Wins .compact .one .current X := by
+  have s1 : TopologyByExample.CoverGames.Wins .compact .one .current Bool := by
+    have v_discrete : DiscreteTopology Bool := by
+      exact (by
+        let X := Bool
+        exact (inferInstance))
+    have i_1 : (DiscreteTopology Bool) → WeaklyLocallyCompactSpace Bool := by
+      intro h1
+      exact (inferInstance : WeaklyLocallyCompactSpace Bool)
+    have v_weakly_locally_compact : WeaklyLocallyCompactSpace Bool := (i_1 v_discrete)
+    have v_finite : Finite Bool := by
+      have h1 : Finite Bool := inferInstance
+      let : Finite Bool := h1
+      exact (by
+        let X := Bool
+        let h_finite := h1
+        exact (inferInstance))
+    have i_2 : (Finite Bool) → CompactSpace Bool := by
+      intro h1
+      exact (Finite.compactSpace : CompactSpace Bool)
+    have v_compact : CompactSpace Bool := (i_2 v_finite)
+    have i_3 : (CompactSpace Bool) → SigmaCompactSpace Bool := by
+      intro h1
+      exact (inferInstance : SigmaCompactSpace Bool)
+    have v_sigma_compact : SigmaCompactSpace Bool := (i_3 v_compact)
+    have i_4 : (WeaklyLocallyCompactSpace Bool) → (SigmaCompactSpace Bool) → TopologyByExample.CompactTests.Hemicompact Bool := by
+      intro h1 h2
+      exact (TopologyByExample.CompactTests.weak_sigma_hemi : TopologyByExample.CompactTests.Hemicompact Bool)
+    have v_hemicompact : TopologyByExample.CompactTests.Hemicompact Bool := (i_4 v_weakly_locally_compact v_sigma_compact)
+    have i_5 : (TopologyByExample.CompactTests.Hemicompact Bool) → TopologyByExample.CoverGames.Wins .compact .one .current Bool := by
+      intro h1
+      exact (Classical.byContradiction (@TopologyByExample.ForbiddenTriples.k1_1 _ _ inferInstance) : TopologyByExample.CoverGames.Wins .compact .one .current Bool)
+    have v_markov_k_rothberger : TopologyByExample.CoverGames.Wins .compact .one .current Bool := (i_5 v_hemicompact)
+    exact v_markov_k_rothberger
+  have s2 : TopologyByExample.CoverGames.Wins .compact .one .current TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete := by
+    have v_finite : Finite TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete := inferInstance
+    have i_1 : (Finite TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete) → CompactSpace TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete := by
+      intro h1
+      exact (Finite.compactSpace : CompactSpace TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete)
+    have v_compact : CompactSpace TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete := (i_1 v_finite)
+    have i_2 : (CompactSpace TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete) → WeaklyLocallyCompactSpace TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete := by
+      intro h1
+      exact (inferInstance : WeaklyLocallyCompactSpace TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete)
+    have v_weakly_locally_compact : WeaklyLocallyCompactSpace TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete := (i_2 v_compact)
+    have i_3 : (CompactSpace TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete) → SigmaCompactSpace TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete := by
+      intro h1
+      exact (inferInstance : SigmaCompactSpace TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete)
+    have v_sigma_compact : SigmaCompactSpace TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete := (i_3 v_compact)
+    have i_4 : (WeaklyLocallyCompactSpace TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete) → (SigmaCompactSpace TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete) → TopologyByExample.CompactTests.Hemicompact TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete := by
+      intro h1 h2
+      exact (TopologyByExample.CompactTests.weak_sigma_hemi : TopologyByExample.CompactTests.Hemicompact TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete)
+    have v_hemicompact : TopologyByExample.CompactTests.Hemicompact TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete := (i_4 v_weakly_locally_compact v_sigma_compact)
+    have i_5 : (TopologyByExample.CompactTests.Hemicompact TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete) → TopologyByExample.CoverGames.Wins .compact .one .current TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete := by
+      intro h1
+      exact (Classical.byContradiction (@TopologyByExample.ForbiddenTriples.k1_1 _ _ inferInstance) : TopologyByExample.CoverGames.Wins .compact .one .current TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete)
+    have v_markov_k_rothberger : TopologyByExample.CoverGames.Wins .compact .one .current TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete := (i_5 v_hemicompact)
+    exact v_markov_k_rothberger
+  have s3 : TopologyByExample.CoverGames.Wins .compact .one .current Prop := by
+    have v_finite : Finite Prop := inferInstance
+    have i_1 : (Finite Prop) → CompactSpace Prop := by
+      intro h1
+      exact (Finite.compactSpace : CompactSpace Prop)
+    have v_compact : CompactSpace Prop := (i_1 v_finite)
+    have i_2 : (CompactSpace Prop) → WeaklyLocallyCompactSpace Prop := by
+      intro h1
+      exact (inferInstance : WeaklyLocallyCompactSpace Prop)
+    have v_weakly_locally_compact : WeaklyLocallyCompactSpace Prop := (i_2 v_compact)
+    have i_3 : (CompactSpace Prop) → SigmaCompactSpace Prop := by
+      intro h1
+      exact (inferInstance : SigmaCompactSpace Prop)
+    have v_sigma_compact : SigmaCompactSpace Prop := (i_3 v_compact)
+    have i_4 : (WeaklyLocallyCompactSpace Prop) → (SigmaCompactSpace Prop) → TopologyByExample.CompactTests.Hemicompact Prop := by
+      intro h1 h2
+      exact (TopologyByExample.CompactTests.weak_sigma_hemi : TopologyByExample.CompactTests.Hemicompact Prop)
+    have v_hemicompact : TopologyByExample.CompactTests.Hemicompact Prop := (i_4 v_weakly_locally_compact v_sigma_compact)
+    have i_5 : (TopologyByExample.CompactTests.Hemicompact Prop) → TopologyByExample.CoverGames.Wins .compact .one .current Prop := by
+      intro h1
+      exact (Classical.byContradiction (@TopologyByExample.ForbiddenTriples.k1_1 _ _ inferInstance) : TopologyByExample.CoverGames.Wins .compact .one .current Prop)
+    have v_markov_k_rothberger : TopologyByExample.CoverGames.Wins .compact .one .current Prop := (i_5 v_hemicompact)
+    exact v_markov_k_rothberger
+  rcases TopologyByExample.SmallCardinalities.classify_pair (X := X) h2 with h | h | h
+  · exact (TopologyByExample.CoverGames.wins_iff h.some).2 s1
+  · exact (TopologyByExample.CoverGames.wins_iff h.some).2 s2
+  · exact (TopologyByExample.CoverGames.wins_iff h.some).2 s3
+-- two-point-characterisation ⇒ markov-menger
+example (X : Type u) [TopologicalSpace X] [Nontrivial X] (h2 : ¬(3 ≤ Cardinal.mk X)) :
+    TopologyByExample.CoverGames.Wins .point .fin .current X := by
+  have s1 : TopologyByExample.CoverGames.Wins .point .fin .current Bool := by
+    have v_finite : Finite Bool := by
+      have h1 : Finite Bool := inferInstance
+      let : Finite Bool := h1
+      exact (by
+        let X := Bool
+        let h_finite := h1
+        exact (inferInstance))
+    have i_1 : (Finite Bool) → Countable Bool := by
+      intro h1
+      exact (inferInstance : Countable Bool)
+    have v_countable : Countable Bool := (i_1 v_finite)
+    have i_2 : (Countable Bool) → TopologyByExample.CoverGames.Wins .point .one .current Bool := by
+      intro h1
+      exact (TopologyByExample.CoverGames.markov_of_countable : TopologyByExample.CoverGames.Wins .point .one .current Bool)
+    have v_markov_rothberger : TopologyByExample.CoverGames.Wins .point .one .current Bool := (i_2 v_countable)
+    have i_3 : (TopologyByExample.CoverGames.Wins .point .one .current Bool) → TopologyByExample.CoverGames.Wins .point .fin .current Bool := by
+      intro h1
+      exact (TopologyByExample.CoverGames.Wins.finite h1 : TopologyByExample.CoverGames.Wins .point .fin .current Bool)
+    have v_markov_menger : TopologyByExample.CoverGames.Wins .point .fin .current Bool := (i_3 v_markov_rothberger)
+    exact v_markov_menger
+  have s2 : TopologyByExample.CoverGames.Wins .point .fin .current TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete := by
+    have v_finite : Finite TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete := inferInstance
+    have i_1 : (Finite TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete) → Countable TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete := by
+      intro h1
+      exact (inferInstance : Countable TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete)
+    have v_countable : Countable TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete := (i_1 v_finite)
+    have i_2 : (Countable TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete) → TopologyByExample.CoverGames.Wins .point .one .current TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete := by
+      intro h1
+      exact (TopologyByExample.CoverGames.markov_of_countable : TopologyByExample.CoverGames.Wins .point .one .current TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete)
+    have v_markov_rothberger : TopologyByExample.CoverGames.Wins .point .one .current TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete := (i_2 v_countable)
+    have i_3 : (TopologyByExample.CoverGames.Wins .point .one .current TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete) → TopologyByExample.CoverGames.Wins .point .fin .current TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete := by
+      intro h1
+      exact (TopologyByExample.CoverGames.Wins.finite h1 : TopologyByExample.CoverGames.Wins .point .fin .current TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete)
+    have v_markov_menger : TopologyByExample.CoverGames.Wins .point .fin .current TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete := (i_3 v_markov_rothberger)
+    exact v_markov_menger
+  have s3 : TopologyByExample.CoverGames.Wins .point .fin .current Prop := by
+    have v_finite : Finite Prop := inferInstance
+    have i_1 : (Finite Prop) → Countable Prop := by
+      intro h1
+      exact (inferInstance : Countable Prop)
+    have v_countable : Countable Prop := (i_1 v_finite)
+    have i_2 : (Countable Prop) → TopologyByExample.CoverGames.Wins .point .one .current Prop := by
+      intro h1
+      exact (TopologyByExample.CoverGames.markov_of_countable : TopologyByExample.CoverGames.Wins .point .one .current Prop)
+    have v_markov_rothberger : TopologyByExample.CoverGames.Wins .point .one .current Prop := (i_2 v_countable)
+    have i_3 : (TopologyByExample.CoverGames.Wins .point .one .current Prop) → TopologyByExample.CoverGames.Wins .point .fin .current Prop := by
+      intro h1
+      exact (TopologyByExample.CoverGames.Wins.finite h1 : TopologyByExample.CoverGames.Wins .point .fin .current Prop)
+    have v_markov_menger : TopologyByExample.CoverGames.Wins .point .fin .current Prop := (i_3 v_markov_rothberger)
+    exact v_markov_menger
+  rcases TopologyByExample.SmallCardinalities.classify_pair (X := X) h2 with h | h | h
+  · exact (TopologyByExample.CoverGames.wins_iff h.some).2 s1
+  · exact (TopologyByExample.CoverGames.wins_iff h.some).2 s2
+  · exact (TopologyByExample.CoverGames.wins_iff h.some).2 s3
+-- two-point-characterisation ⇒ markov-rothberger
+example (X : Type u) [TopologicalSpace X] [Nontrivial X] (h2 : ¬(3 ≤ Cardinal.mk X)) :
+    TopologyByExample.CoverGames.Wins .point .one .current X := by
+  have s1 : TopologyByExample.CoverGames.Wins .point .one .current Bool := by
+    have v_finite : Finite Bool := by
+      have h1 : Finite Bool := inferInstance
+      let : Finite Bool := h1
+      exact (by
+        let X := Bool
+        let h_finite := h1
+        exact (inferInstance))
+    have i_1 : (Finite Bool) → Countable Bool := by
+      intro h1
+      exact (inferInstance : Countable Bool)
+    have v_countable : Countable Bool := (i_1 v_finite)
+    have i_2 : (Countable Bool) → TopologyByExample.CoverGames.Wins .point .one .current Bool := by
+      intro h1
+      exact (TopologyByExample.CoverGames.markov_of_countable : TopologyByExample.CoverGames.Wins .point .one .current Bool)
+    have v_markov_rothberger : TopologyByExample.CoverGames.Wins .point .one .current Bool := (i_2 v_countable)
+    exact v_markov_rothberger
+  have s2 : TopologyByExample.CoverGames.Wins .point .one .current TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete := by
+    have v_finite : Finite TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete := inferInstance
+    have i_1 : (Finite TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete) → Countable TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete := by
+      intro h1
+      exact (inferInstance : Countable TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete)
+    have v_countable : Countable TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete := (i_1 v_finite)
+    have i_2 : (Countable TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete) → TopologyByExample.CoverGames.Wins .point .one .current TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete := by
+      intro h1
+      exact (TopologyByExample.CoverGames.markov_of_countable : TopologyByExample.CoverGames.Wins .point .one .current TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete)
+    have v_markov_rothberger : TopologyByExample.CoverGames.Wins .point .one .current TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete := (i_2 v_countable)
+    exact v_markov_rothberger
+  have s3 : TopologyByExample.CoverGames.Wins .point .one .current Prop := by
+    have v_finite : Finite Prop := inferInstance
+    have i_1 : (Finite Prop) → Countable Prop := by
+      intro h1
+      exact (inferInstance : Countable Prop)
+    have v_countable : Countable Prop := (i_1 v_finite)
+    have i_2 : (Countable Prop) → TopologyByExample.CoverGames.Wins .point .one .current Prop := by
+      intro h1
+      exact (TopologyByExample.CoverGames.markov_of_countable : TopologyByExample.CoverGames.Wins .point .one .current Prop)
+    have v_markov_rothberger : TopologyByExample.CoverGames.Wins .point .one .current Prop := (i_2 v_countable)
+    exact v_markov_rothberger
+  rcases TopologyByExample.SmallCardinalities.classify_pair (X := X) h2 with h | h | h
+  · exact (TopologyByExample.CoverGames.wins_iff h.some).2 s1
+  · exact (TopologyByExample.CoverGames.wins_iff h.some).2 s2
+  · exact (TopologyByExample.CoverGames.wins_iff h.some).2 s3
+-- two-point-characterisation ⇒ menger
+example (X : Type u) [TopologicalSpace X] [Nontrivial X] (h2 : ¬(3 ≤ Cardinal.mk X)) :
+    TopologyByExample.CoverGames.Wins .point .fin .sequence X := by
+  have s1 : TopologyByExample.CoverGames.Wins .point .fin .sequence Bool := by
+    have v_discrete : DiscreteTopology Bool := by
+      exact (by
+        let X := Bool
+        exact (inferInstance))
+    have v_finite : Finite Bool := by
+      have h1 : Finite Bool := inferInstance
+      let : Finite Bool := h1
+      exact (by
+        let X := Bool
+        let h_finite := h1
+        exact (inferInstance))
+    have i_1 : (DiscreteTopology Bool) → (Finite Bool) → TopologyByExample.HasCofiniteTopology Bool := by
+      intro h1 h2
+      exact (TopologyByExample.HasCofiniteTopology.of_finite_discrete : TopologyByExample.HasCofiniteTopology Bool)
+    have v_has_cofinite_topology : TopologyByExample.HasCofiniteTopology Bool := (i_1 v_discrete v_finite)
+    have i_2 : (TopologyByExample.HasCofiniteTopology Bool) → TopologyByExample.CoverGames.Wins .point .one .history Bool := by
+      intro h1
+      exact (TopologyByExample.HasCofiniteTopology.strategicallyRothberger : TopologyByExample.CoverGames.Wins .point .one .history Bool)
+    have v_strategically_rothberger : TopologyByExample.CoverGames.Wins .point .one .history Bool := (i_2 v_has_cofinite_topology)
+    have i_3 : (TopologyByExample.CoverGames.Wins .point .one .history Bool) → TopologyByExample.CoverGames.Wins .point .one .sequence Bool := by
+      intro h1
+      exact (TopologyByExample.CoverGames.Wins.selection h1 : TopologyByExample.CoverGames.Wins .point .one .sequence Bool)
+    have v_rothberger : TopologyByExample.CoverGames.Wins .point .one .sequence Bool := (i_3 v_strategically_rothberger)
+    have i_4 : (TopologyByExample.CoverGames.Wins .point .one .sequence Bool) → TopologyByExample.CoverGames.Wins .point .fin .sequence Bool := by
+      intro h1
+      exact (TopologyByExample.CoverGames.Wins.finite h1 : TopologyByExample.CoverGames.Wins .point .fin .sequence Bool)
+    have v_menger : TopologyByExample.CoverGames.Wins .point .fin .sequence Bool := (i_4 v_rothberger)
+    exact v_menger
+  have s2 : TopologyByExample.CoverGames.Wins .point .fin .sequence TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete := by
+    have v_finite : Finite TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete := inferInstance
+    have i_1 : (Finite TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete) → TopologicalSpace.NoetherianSpace TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete := by
+      intro h1
+      exact (inferInstance : TopologicalSpace.NoetherianSpace TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete)
+    have v_noetherian : TopologicalSpace.NoetherianSpace TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete := (i_1 v_finite)
+    have i_2 : (TopologicalSpace.NoetherianSpace TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete) → TopologyByExample.CoverGames.Wins .point .one .history TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete := by
+      intro h1
+      exact (TopologyByExample.CoverGames.noetherian_strategic : TopologyByExample.CoverGames.Wins .point .one .history TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete)
+    have v_strategically_rothberger : TopologyByExample.CoverGames.Wins .point .one .history TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete := (i_2 v_noetherian)
+    have i_3 : (TopologyByExample.CoverGames.Wins .point .one .history TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete) → TopologyByExample.CoverGames.Wins .point .one .sequence TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete := by
+      intro h1
+      exact (TopologyByExample.CoverGames.Wins.selection h1 : TopologyByExample.CoverGames.Wins .point .one .sequence TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete)
+    have v_rothberger : TopologyByExample.CoverGames.Wins .point .one .sequence TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete := (i_3 v_strategically_rothberger)
+    have i_4 : (TopologyByExample.CoverGames.Wins .point .one .sequence TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete) → TopologyByExample.CoverGames.Wins .point .fin .sequence TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete := by
+      intro h1
+      exact (TopologyByExample.CoverGames.Wins.finite h1 : TopologyByExample.CoverGames.Wins .point .fin .sequence TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete)
+    have v_menger : TopologyByExample.CoverGames.Wins .point .fin .sequence TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete := (i_4 v_rothberger)
+    exact v_menger
+  have s3 : TopologyByExample.CoverGames.Wins .point .fin .sequence Prop := by
+    have v_finite : Finite Prop := inferInstance
+    have i_1 : (Finite Prop) → TopologicalSpace.NoetherianSpace Prop := by
+      intro h1
+      exact (inferInstance : TopologicalSpace.NoetherianSpace Prop)
+    have v_noetherian : TopologicalSpace.NoetherianSpace Prop := (i_1 v_finite)
+    have i_2 : (TopologicalSpace.NoetherianSpace Prop) → TopologyByExample.CoverGames.Wins .point .one .history Prop := by
+      intro h1
+      exact (TopologyByExample.CoverGames.noetherian_strategic : TopologyByExample.CoverGames.Wins .point .one .history Prop)
+    have v_strategically_rothberger : TopologyByExample.CoverGames.Wins .point .one .history Prop := (i_2 v_noetherian)
+    have i_3 : (TopologyByExample.CoverGames.Wins .point .one .history Prop) → TopologyByExample.CoverGames.Wins .point .one .sequence Prop := by
+      intro h1
+      exact (TopologyByExample.CoverGames.Wins.selection h1 : TopologyByExample.CoverGames.Wins .point .one .sequence Prop)
+    have v_rothberger : TopologyByExample.CoverGames.Wins .point .one .sequence Prop := (i_3 v_strategically_rothberger)
+    have i_4 : (TopologyByExample.CoverGames.Wins .point .one .sequence Prop) → TopologyByExample.CoverGames.Wins .point .fin .sequence Prop := by
+      intro h1
+      exact (TopologyByExample.CoverGames.Wins.finite h1 : TopologyByExample.CoverGames.Wins .point .fin .sequence Prop)
+    have v_menger : TopologyByExample.CoverGames.Wins .point .fin .sequence Prop := (i_4 v_rothberger)
+    exact v_menger
+  rcases TopologyByExample.SmallCardinalities.classify_pair (X := X) h2 with h | h | h
+  · exact (TopologyByExample.CoverGames.wins_iff h.some).2 s1
+  · exact (TopologyByExample.CoverGames.wins_iff h.some).2 s2
+  · exact (TopologyByExample.CoverGames.wins_iff h.some).2 s3
+-- two-point-characterisation ⇒ meta-lindelof
+example (X : Type u) [TopologicalSpace X] [Nontrivial X] (h2 : ¬(3 ≤ Cardinal.mk X)) :
+    TopologyByExample.MetaLindelofSpace X := by
+  have s1 : TopologyByExample.MetaLindelofSpace Bool := by
+    have v_finite : Finite Bool := by
+      have h1 : Finite Bool := inferInstance
+      let : Finite Bool := h1
+      exact (by
+        let X := Bool
+        let h_finite := h1
+        exact (inferInstance))
+    have i_1 : (Finite Bool) → TopologyByExample.CountableEndomorphisms Bool := by
+      intro h1
+      exact (TopologyByExample.countableEndomorphisms_of_finite : TopologyByExample.CountableEndomorphisms Bool)
+    have v_countable_endomorphisms : TopologyByExample.CountableEndomorphisms Bool := (i_1 v_finite)
+    have i_2 : (TopologyByExample.CountableEndomorphisms Bool) → TopologyByExample.MetacompactSpace Bool := by
+      intro h1
+      exact (TopologyByExample.CountableEndomorphisms.metacompact : TopologyByExample.MetacompactSpace Bool)
+    have v_metacompact : TopologyByExample.MetacompactSpace Bool := (i_2 v_countable_endomorphisms)
+    have i_3 : (TopologyByExample.MetacompactSpace Bool) → TopologyByExample.MetaLindelofSpace Bool := by
+      intro h1
+      exact (TopologyByExample.meta_of_metacompact : TopologyByExample.MetaLindelofSpace Bool)
+    have v_meta_lindelof : TopologyByExample.MetaLindelofSpace Bool := (i_3 v_metacompact)
+    exact v_meta_lindelof
+  have s2 : TopologyByExample.MetaLindelofSpace TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete := by
+    have v_finite : Finite TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete := inferInstance
+    have i_1 : (Finite TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete) → TopologyByExample.CountableEndomorphisms TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete := by
+      intro h1
+      exact (TopologyByExample.countableEndomorphisms_of_finite : TopologyByExample.CountableEndomorphisms TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete)
+    have v_countable_endomorphisms : TopologyByExample.CountableEndomorphisms TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete := (i_1 v_finite)
+    have i_2 : (TopologyByExample.CountableEndomorphisms TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete) → TopologyByExample.MetacompactSpace TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete := by
+      intro h1
+      exact (TopologyByExample.CountableEndomorphisms.metacompact : TopologyByExample.MetacompactSpace TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete)
+    have v_metacompact : TopologyByExample.MetacompactSpace TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete := (i_2 v_countable_endomorphisms)
+    have i_3 : (TopologyByExample.MetacompactSpace TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete) → TopologyByExample.MetaLindelofSpace TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete := by
+      intro h1
+      exact (TopologyByExample.meta_of_metacompact : TopologyByExample.MetaLindelofSpace TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete)
+    have v_meta_lindelof : TopologyByExample.MetaLindelofSpace TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete := (i_3 v_metacompact)
+    exact v_meta_lindelof
+  have s3 : TopologyByExample.MetaLindelofSpace Prop := by
+    have v_finite : Finite Prop := inferInstance
+    have i_1 : (Finite Prop) → TopologyByExample.CountableEndomorphisms Prop := by
+      intro h1
+      exact (TopologyByExample.countableEndomorphisms_of_finite : TopologyByExample.CountableEndomorphisms Prop)
+    have v_countable_endomorphisms : TopologyByExample.CountableEndomorphisms Prop := (i_1 v_finite)
+    have i_2 : (TopologyByExample.CountableEndomorphisms Prop) → TopologyByExample.MetacompactSpace Prop := by
+      intro h1
+      exact (TopologyByExample.CountableEndomorphisms.metacompact : TopologyByExample.MetacompactSpace Prop)
+    have v_metacompact : TopologyByExample.MetacompactSpace Prop := (i_2 v_countable_endomorphisms)
+    have i_3 : (TopologyByExample.MetacompactSpace Prop) → TopologyByExample.MetaLindelofSpace Prop := by
+      intro h1
+      exact (TopologyByExample.meta_of_metacompact : TopologyByExample.MetaLindelofSpace Prop)
+    have v_meta_lindelof : TopologyByExample.MetaLindelofSpace Prop := (i_3 v_metacompact)
+    exact v_meta_lindelof
+  rcases TopologyByExample.SmallCardinalities.classify_pair (X := X) h2 with h | h | h
+  · exact (TopologyByExample.Homeomorph.metaL_iff h.some).2 s1
+  · exact (TopologyByExample.Homeomorph.metaL_iff h.some).2 s2
+  · exact (TopologyByExample.Homeomorph.metaL_iff h.some).2 s3
+-- two-point-characterisation ⇒ metacompact
+example (X : Type u) [TopologicalSpace X] [Nontrivial X] (h2 : ¬(3 ≤ Cardinal.mk X)) :
+    TopologyByExample.MetacompactSpace X := by
+  have s1 : TopologyByExample.MetacompactSpace Bool := by
+    have v_finite : Finite Bool := by
+      have h1 : Finite Bool := inferInstance
+      let : Finite Bool := h1
+      exact (by
+        let X := Bool
+        let h_finite := h1
+        exact (inferInstance))
+    have i_1 : (Finite Bool) → TopologyByExample.CountableEndomorphisms Bool := by
+      intro h1
+      exact (TopologyByExample.countableEndomorphisms_of_finite : TopologyByExample.CountableEndomorphisms Bool)
+    have v_countable_endomorphisms : TopologyByExample.CountableEndomorphisms Bool := (i_1 v_finite)
+    have i_2 : (TopologyByExample.CountableEndomorphisms Bool) → TopologyByExample.MetacompactSpace Bool := by
+      intro h1
+      exact (TopologyByExample.CountableEndomorphisms.metacompact : TopologyByExample.MetacompactSpace Bool)
+    have v_metacompact : TopologyByExample.MetacompactSpace Bool := (i_2 v_countable_endomorphisms)
+    exact v_metacompact
+  have s2 : TopologyByExample.MetacompactSpace TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete := by
+    have v_finite : Finite TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete := inferInstance
+    have i_1 : (Finite TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete) → TopologyByExample.CountableEndomorphisms TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete := by
+      intro h1
+      exact (TopologyByExample.countableEndomorphisms_of_finite : TopologyByExample.CountableEndomorphisms TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete)
+    have v_countable_endomorphisms : TopologyByExample.CountableEndomorphisms TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete := (i_1 v_finite)
+    have i_2 : (TopologyByExample.CountableEndomorphisms TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete) → TopologyByExample.MetacompactSpace TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete := by
+      intro h1
+      exact (TopologyByExample.CountableEndomorphisms.metacompact : TopologyByExample.MetacompactSpace TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete)
+    have v_metacompact : TopologyByExample.MetacompactSpace TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete := (i_2 v_countable_endomorphisms)
+    exact v_metacompact
+  have s3 : TopologyByExample.MetacompactSpace Prop := by
+    have v_finite : Finite Prop := inferInstance
+    have i_1 : (Finite Prop) → TopologyByExample.CountableEndomorphisms Prop := by
+      intro h1
+      exact (TopologyByExample.countableEndomorphisms_of_finite : TopologyByExample.CountableEndomorphisms Prop)
+    have v_countable_endomorphisms : TopologyByExample.CountableEndomorphisms Prop := (i_1 v_finite)
+    have i_2 : (TopologyByExample.CountableEndomorphisms Prop) → TopologyByExample.MetacompactSpace Prop := by
+      intro h1
+      exact (TopologyByExample.CountableEndomorphisms.metacompact : TopologyByExample.MetacompactSpace Prop)
+    have v_metacompact : TopologyByExample.MetacompactSpace Prop := (i_2 v_countable_endomorphisms)
+    exact v_metacompact
+  rcases TopologyByExample.SmallCardinalities.classify_pair (X := X) h2 with h | h | h
+  · exact (TopologyByExample.Homeomorph.metacompactSpace_iff h.some).2 s1
+  · exact (TopologyByExample.Homeomorph.metacompactSpace_iff h.some).2 s2
+  · exact (TopologyByExample.Homeomorph.metacompactSpace_iff h.some).2 s3
+-- two-point-characterisation ⇒ noetherian
+example (X : Type u) [TopologicalSpace X] [Nontrivial X] (h2 : ¬(3 ≤ Cardinal.mk X)) :
+    TopologicalSpace.NoetherianSpace X := by
+  have s1 : TopologicalSpace.NoetherianSpace Bool := by
+    have v_finite : Finite Bool := by
+      have h1 : Finite Bool := inferInstance
+      let : Finite Bool := h1
+      exact (by
+        let X := Bool
+        let h_finite := h1
+        exact (inferInstance))
+    have i_1 : (Finite Bool) → TopologicalSpace.NoetherianSpace Bool := by
+      intro h1
+      exact (inferInstance : TopologicalSpace.NoetherianSpace Bool)
+    have v_noetherian : TopologicalSpace.NoetherianSpace Bool := (i_1 v_finite)
+    exact v_noetherian
+  have s2 : TopologicalSpace.NoetherianSpace TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete := by
+    have v_finite : Finite TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete := inferInstance
+    have i_1 : (Finite TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete) → TopologicalSpace.NoetherianSpace TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete := by
+      intro h1
+      exact (inferInstance : TopologicalSpace.NoetherianSpace TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete)
+    have v_noetherian : TopologicalSpace.NoetherianSpace TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete := (i_1 v_finite)
+    exact v_noetherian
+  have s3 : TopologicalSpace.NoetherianSpace Prop := by
+    have v_finite : Finite Prop := inferInstance
+    have i_1 : (Finite Prop) → TopologicalSpace.NoetherianSpace Prop := by
+      intro h1
+      exact (inferInstance : TopologicalSpace.NoetherianSpace Prop)
+    have v_noetherian : TopologicalSpace.NoetherianSpace Prop := (i_1 v_finite)
+    exact v_noetherian
+  rcases TopologyByExample.SmallCardinalities.classify_pair (X := X) h2 with h | h | h
+  · exact (TopologyByExample.Homeomorph.noetherianSpace_iff h.some).2 s1
+  · exact (TopologyByExample.Homeomorph.noetherianSpace_iff h.some).2 s2
+  · exact (TopologyByExample.Homeomorph.noetherianSpace_iff h.some).2 s3
+-- two-point-characterisation ⇒ normal
+example (X : Type u) [TopologicalSpace X] [Nontrivial X] (h2 : ¬(3 ≤ Cardinal.mk X)) :
+    NormalSpace X := by
+  have s1 : NormalSpace Bool := by
+    have v_discrete : DiscreteTopology Bool := by
+      exact (by
+        let X := Bool
+        exact (inferInstance))
+    have i_1 : (DiscreteTopology Bool) → TopologyByExample.FullyT4Space Bool := by
+      intro h1
+      exact (inferInstance : TopologyByExample.FullyT4Space Bool)
+    have v_fully_t4 : TopologyByExample.FullyT4Space Bool := (i_1 v_discrete)
+    have i_2 : (TopologyByExample.FullyT4Space Bool) → NormalSpace Bool := by
+      intro h1
+      exact (inferInstance : NormalSpace Bool)
+    have v_normal : NormalSpace Bool := (i_2 v_fully_t4)
+    exact v_normal
+  have s2 : NormalSpace TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete := by
+    have v_indiscrete : IndiscreteTopology TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete := inferInstance
+    have i_1 : (IndiscreteTopology TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete) → TopologyByExample.UltraconnectedSpace TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete := by
+      intro h1
+      exact (inferInstance : TopologyByExample.UltraconnectedSpace TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete)
+    have v_ultraconnected : TopologyByExample.UltraconnectedSpace TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete := (i_1 v_indiscrete)
+    have i_2 : (TopologyByExample.UltraconnectedSpace TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete) → NormalSpace TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete := by
+      intro h1
+      exact (inferInstance : NormalSpace TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete)
+    have v_normal : NormalSpace TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete := (i_2 v_ultraconnected)
+    exact v_normal
+  have s3 : NormalSpace Prop := by
+    have v_completely_normal : CompletelyNormalSpace Prop := inferInstance
+    have i_1 : (CompletelyNormalSpace Prop) → NormalSpace Prop := by
+      intro h1
+      exact (inferInstance : NormalSpace Prop)
+    have v_normal : NormalSpace Prop := (i_1 v_completely_normal)
+    exact v_normal
+  rcases TopologyByExample.SmallCardinalities.classify_pair (X := X) h2 with h | h | h
+  · exact (TopologyByExample.Homeomorph.normalSpace_iff h.some).2 s1
+  · exact (TopologyByExample.Homeomorph.normalSpace_iff h.some).2 s2
+  · exact (TopologyByExample.Homeomorph.normalSpace_iff h.some).2 s3
+-- two-point-characterisation ⇒ ~nowhere-locally-compact
+example (X : Type u) [TopologicalSpace X] [Nontrivial X] (h2 : ¬(3 ≤ Cardinal.mk X)) :
+    ¬(TopologyByExample.NowhereLocallyCompactSpace X) := by
+  have s1 : ¬(TopologyByExample.NowhereLocallyCompactSpace Bool) := by
+    have v_discrete : DiscreteTopology Bool := by
+      exact (by
+        let X := Bool
+        exact (inferInstance))
+    have i_1 : (DiscreteTopology Bool) → WeaklyLocallyCompactSpace Bool := by
+      intro h1
+      exact (inferInstance : WeaklyLocallyCompactSpace Bool)
+    have v_weakly_locally_compact : WeaklyLocallyCompactSpace Bool := (i_1 v_discrete)
+    have c_nonempty : Nonempty Bool := by
+      have h1 : Nontrivial Bool := inferInstance
+      let : Nontrivial Bool := h1
+      exact (by
+        let X := Bool
+        let h_nontrivial := h1
+        exact (inferInstance))
+    have i_2 : (WeaklyLocallyCompactSpace Bool) → (Nonempty Bool) → ¬(TopologyByExample.NowhereLocallyCompactSpace Bool) := by
+      intro h1 c1
+      exact (TopologyByExample.not_nowhere_of_weaklyLocallyCompact : ¬(TopologyByExample.NowhereLocallyCompactSpace Bool))
+    have v_nowhere_locally_compact : ¬(TopologyByExample.NowhereLocallyCompactSpace Bool) := (i_2 v_weakly_locally_compact c_nonempty)
+    exact v_nowhere_locally_compact
+  have s2 : ¬(TopologyByExample.NowhereLocallyCompactSpace TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete) := by
+    have v_finite : Finite TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete := inferInstance
+    have i_1 : (Finite TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete) → CompactSpace TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete := by
+      intro h1
+      exact (Finite.compactSpace : CompactSpace TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete)
+    have v_compact : CompactSpace TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete := (i_1 v_finite)
+    have i_2 : (CompactSpace TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete) → WeaklyLocallyCompactSpace TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete := by
+      intro h1
+      exact (inferInstance : WeaklyLocallyCompactSpace TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete)
+    have v_weakly_locally_compact : WeaklyLocallyCompactSpace TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete := (i_2 v_compact)
+    have c_nonempty : Nonempty TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete := ⟨(WithTopology.equiv Bool ⊤).symm false⟩
+    have i_3 : (WeaklyLocallyCompactSpace TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete) → (Nonempty TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete) → ¬(TopologyByExample.NowhereLocallyCompactSpace TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete) := by
+      intro h1 c1
+      exact (TopologyByExample.not_nowhere_of_weaklyLocallyCompact : ¬(TopologyByExample.NowhereLocallyCompactSpace TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete))
+    have v_nowhere_locally_compact : ¬(TopologyByExample.NowhereLocallyCompactSpace TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete) := (i_3 v_weakly_locally_compact c_nonempty)
+    exact v_nowhere_locally_compact
+  have s3 : ¬(TopologyByExample.NowhereLocallyCompactSpace Prop) := by
+    have v_finite : Finite Prop := inferInstance
+    have i_1 : (Finite Prop) → CompactSpace Prop := by
+      intro h1
+      exact (Finite.compactSpace : CompactSpace Prop)
+    have v_compact : CompactSpace Prop := (i_1 v_finite)
+    have i_2 : (CompactSpace Prop) → WeaklyLocallyCompactSpace Prop := by
+      intro h1
+      exact (inferInstance : WeaklyLocallyCompactSpace Prop)
+    have v_weakly_locally_compact : WeaklyLocallyCompactSpace Prop := (i_2 v_compact)
+    have c_nonempty : Nonempty Prop := inferInstance
+    have i_3 : (WeaklyLocallyCompactSpace Prop) → (Nonempty Prop) → ¬(TopologyByExample.NowhereLocallyCompactSpace Prop) := by
+      intro h1 c1
+      exact (TopologyByExample.not_nowhere_of_weaklyLocallyCompact : ¬(TopologyByExample.NowhereLocallyCompactSpace Prop))
+    have v_nowhere_locally_compact : ¬(TopologyByExample.NowhereLocallyCompactSpace Prop) := (i_3 v_weakly_locally_compact c_nonempty)
+    exact v_nowhere_locally_compact
+  rcases TopologyByExample.SmallCardinalities.classify_pair (X := X) h2 with h | h | h
+  · exact fun hx ↦ s1 ((TopologyByExample.Homeomorph.nowhereLocallyCompactSpace_iff h.some).1 hx)
+  · exact fun hx ↦ s2 ((TopologyByExample.Homeomorph.nowhereLocallyCompactSpace_iff h.some).1 hx)
+  · exact fun hx ↦ s3 ((TopologyByExample.Homeomorph.nowhereLocallyCompactSpace_iff h.some).1 hx)
+-- two-point-characterisation ⇒ omega-bounded
+example (X : Type u) [TopologicalSpace X] [Nontrivial X] (h2 : ¬(3 ≤ Cardinal.mk X)) :
+    ∀ s : Set X, s.Countable → IsCompact (closure s) := by
+  have s1 : ∀ s : Set Bool, s.Countable → IsCompact (closure s) := by
+    have v_finite : Finite Bool := by
+      have h1 : Finite Bool := inferInstance
+      let : Finite Bool := h1
+      exact (by
+        let X := Bool
+        let h_finite := h1
+        exact (inferInstance))
+    have i_1 : (Finite Bool) → CompactSpace Bool := by
+      intro h1
+      exact (Finite.compactSpace : CompactSpace Bool)
+    have v_compact : CompactSpace Bool := (i_1 v_finite)
+    have i_2 : (CompactSpace Bool) → ∀ s : Set Bool, s.Countable → IsCompact (closure s) := by
+      intro h1
+      exact (fun _ _ ↦ isClosed_closure.isCompact : ∀ s : Set Bool, s.Countable → IsCompact (closure s))
+    have v_omega_bounded : ∀ s : Set Bool, s.Countable → IsCompact (closure s) := (i_2 v_compact)
+    exact v_omega_bounded
+  have s2 : ∀ s : Set TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete, s.Countable → IsCompact (closure s) := by
+    have v_finite : Finite TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete := inferInstance
+    have i_1 : (Finite TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete) → CompactSpace TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete := by
+      intro h1
+      exact (Finite.compactSpace : CompactSpace TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete)
+    have v_compact : CompactSpace TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete := (i_1 v_finite)
+    have i_2 : (CompactSpace TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete) → ∀ s : Set TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete, s.Countable → IsCompact (closure s) := by
+      intro h1
+      exact (fun _ _ ↦ isClosed_closure.isCompact : ∀ s : Set TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete, s.Countable → IsCompact (closure s))
+    have v_omega_bounded : ∀ s : Set TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete, s.Countable → IsCompact (closure s) := (i_2 v_compact)
+    exact v_omega_bounded
+  have s3 : ∀ s : Set Prop, s.Countable → IsCompact (closure s) := by
+    have v_finite : Finite Prop := inferInstance
+    have i_1 : (Finite Prop) → CompactSpace Prop := by
+      intro h1
+      exact (Finite.compactSpace : CompactSpace Prop)
+    have v_compact : CompactSpace Prop := (i_1 v_finite)
+    have i_2 : (CompactSpace Prop) → ∀ s : Set Prop, s.Countable → IsCompact (closure s) := by
+      intro h1
+      exact (fun _ _ ↦ isClosed_closure.isCompact : ∀ s : Set Prop, s.Countable → IsCompact (closure s))
+    have v_omega_bounded : ∀ s : Set Prop, s.Countable → IsCompact (closure s) := (i_2 v_compact)
+    exact v_omega_bounded
+  rcases TopologyByExample.SmallCardinalities.classify_pair (X := X) h2 with h | h | h
+  · exact (TopologyByExample.Homeomorph.omegaBounded_iff h.some).2 s1
+  · exact (TopologyByExample.Homeomorph.omegaBounded_iff h.some).2 s2
+  · exact (TopologyByExample.Homeomorph.omegaBounded_iff h.some).2 s3
+-- two-point-characterisation ⇒ omega-lindelof
+example (X : Type u) [TopologicalSpace X] [Nontrivial X] (h2 : ¬(3 ≤ Cardinal.mk X)) :
+    TopologyByExample.CoverGames.CountableSubcover .omega X := by
+  have s1 : TopologyByExample.CoverGames.CountableSubcover .omega Bool := by
+    have v_finite : Finite Bool := by
+      have h1 : Finite Bool := inferInstance
+      let : Finite Bool := h1
+      exact (by
+        let X := Bool
+        let h_finite := h1
+        exact (inferInstance))
+    have i_1 : (Finite Bool) → Countable Bool := by
+      intro h1
+      exact (inferInstance : Countable Bool)
+    have v_countable : Countable Bool := (i_1 v_finite)
+    have i_2 : (Countable Bool) → TopologyByExample.CountableNetwork Bool := by
+      intro h1
+      exact (TopologyByExample.CountableNetwork.of_countable : TopologyByExample.CountableNetwork Bool)
+    have v_countable_network : TopologyByExample.CountableNetwork Bool := (i_2 v_countable)
+    have i_3 : (TopologyByExample.CountableNetwork Bool) → TopologyByExample.CoverGames.CountableSubcover .omega Bool := by
+      intro h1
+      exact (TopologyByExample.NetworkPairs.omegaLindelof : TopologyByExample.CoverGames.CountableSubcover .omega Bool)
+    have v_omega_lindelof : TopologyByExample.CoverGames.CountableSubcover .omega Bool := (i_3 v_countable_network)
+    exact v_omega_lindelof
+  have s2 : TopologyByExample.CoverGames.CountableSubcover .omega TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete := by
+    have v_finite : Finite TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete := inferInstance
+    have i_1 : (Finite TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete) → Countable TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete := by
+      intro h1
+      exact (inferInstance : Countable TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete)
+    have v_countable : Countable TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete := (i_1 v_finite)
+    have i_2 : (Countable TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete) → TopologyByExample.CountableNetwork TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete := by
+      intro h1
+      exact (TopologyByExample.CountableNetwork.of_countable : TopologyByExample.CountableNetwork TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete)
+    have v_countable_network : TopologyByExample.CountableNetwork TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete := (i_2 v_countable)
+    have i_3 : (TopologyByExample.CountableNetwork TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete) → TopologyByExample.CoverGames.CountableSubcover .omega TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete := by
+      intro h1
+      exact (TopologyByExample.NetworkPairs.omegaLindelof : TopologyByExample.CoverGames.CountableSubcover .omega TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete)
+    have v_omega_lindelof : TopologyByExample.CoverGames.CountableSubcover .omega TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete := (i_3 v_countable_network)
+    exact v_omega_lindelof
+  have s3 : TopologyByExample.CoverGames.CountableSubcover .omega Prop := by
+    have v_finite : Finite Prop := inferInstance
+    have i_1 : (Finite Prop) → Countable Prop := by
+      intro h1
+      exact (inferInstance : Countable Prop)
+    have v_countable : Countable Prop := (i_1 v_finite)
+    have i_2 : (Countable Prop) → TopologyByExample.CountableNetwork Prop := by
+      intro h1
+      exact (TopologyByExample.CountableNetwork.of_countable : TopologyByExample.CountableNetwork Prop)
+    have v_countable_network : TopologyByExample.CountableNetwork Prop := (i_2 v_countable)
+    have i_3 : (TopologyByExample.CountableNetwork Prop) → TopologyByExample.CoverGames.CountableSubcover .omega Prop := by
+      intro h1
+      exact (TopologyByExample.NetworkPairs.omegaLindelof : TopologyByExample.CoverGames.CountableSubcover .omega Prop)
+    have v_omega_lindelof : TopologyByExample.CoverGames.CountableSubcover .omega Prop := (i_3 v_countable_network)
+    exact v_omega_lindelof
+  rcases TopologyByExample.SmallCardinalities.classify_pair (X := X) h2 with h | h | h
+  · exact (TopologyByExample.CoverGames.countableSubcover_iff h.some).2 s1
+  · exact (TopologyByExample.CoverGames.countableSubcover_iff h.some).2 s2
+  · exact (TopologyByExample.CoverGames.countableSubcover_iff h.some).2 s3
+-- two-point-characterisation ⇒ omega-menger
+example (X : Type u) [TopologicalSpace X] [Nontrivial X] (h2 : ¬(3 ≤ Cardinal.mk X)) :
+    TopologyByExample.CoverGames.Wins .omega .fin .sequence X := by
+  have s1 : TopologyByExample.CoverGames.Wins .omega .fin .sequence Bool := by
+    have v_finite : Finite Bool := by
+      have h1 : Finite Bool := inferInstance
+      let : Finite Bool := h1
+      exact (by
+        let X := Bool
+        let h_finite := h1
+        exact (inferInstance))
+    have i_1 : (Finite Bool) → Countable Bool := by
+      intro h1
+      exact (inferInstance : Countable Bool)
+    have v_countable : Countable Bool := (i_1 v_finite)
+    have i_2 : (Countable Bool) → TopologyByExample.CoverGames.Wins .omega .one .sequence Bool := by
+      intro h1
+      exact (Classical.byContradiction (@TopologyByExample.ForbiddenTriples.k3_1 _ _ inferInstance) : TopologyByExample.CoverGames.Wins .omega .one .sequence Bool)
+    have v_omega_rothberger : TopologyByExample.CoverGames.Wins .omega .one .sequence Bool := (i_2 v_countable)
+    have i_3 : (TopologyByExample.CoverGames.Wins .omega .one .sequence Bool) → TopologyByExample.CoverGames.Wins .omega .fin .sequence Bool := by
+      intro h1
+      exact (TopologyByExample.CoverGames.Wins.finite h1 : TopologyByExample.CoverGames.Wins .omega .fin .sequence Bool)
+    have v_omega_menger : TopologyByExample.CoverGames.Wins .omega .fin .sequence Bool := (i_3 v_omega_rothberger)
+    exact v_omega_menger
+  have s2 : TopologyByExample.CoverGames.Wins .omega .fin .sequence TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete := by
+    have v_finite : Finite TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete := inferInstance
+    have i_1 : (Finite TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete) → Countable TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete := by
+      intro h1
+      exact (inferInstance : Countable TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete)
+    have v_countable : Countable TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete := (i_1 v_finite)
+    have i_2 : (Countable TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete) → TopologyByExample.CoverGames.Wins .omega .one .sequence TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete := by
+      intro h1
+      exact (Classical.byContradiction (@TopologyByExample.ForbiddenTriples.k3_1 _ _ inferInstance) : TopologyByExample.CoverGames.Wins .omega .one .sequence TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete)
+    have v_omega_rothberger : TopologyByExample.CoverGames.Wins .omega .one .sequence TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete := (i_2 v_countable)
+    have i_3 : (TopologyByExample.CoverGames.Wins .omega .one .sequence TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete) → TopologyByExample.CoverGames.Wins .omega .fin .sequence TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete := by
+      intro h1
+      exact (TopologyByExample.CoverGames.Wins.finite h1 : TopologyByExample.CoverGames.Wins .omega .fin .sequence TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete)
+    have v_omega_menger : TopologyByExample.CoverGames.Wins .omega .fin .sequence TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete := (i_3 v_omega_rothberger)
+    exact v_omega_menger
+  have s3 : TopologyByExample.CoverGames.Wins .omega .fin .sequence Prop := by
+    have v_finite : Finite Prop := inferInstance
+    have i_1 : (Finite Prop) → Countable Prop := by
+      intro h1
+      exact (inferInstance : Countable Prop)
+    have v_countable : Countable Prop := (i_1 v_finite)
+    have i_2 : (Countable Prop) → TopologyByExample.CoverGames.Wins .omega .one .sequence Prop := by
+      intro h1
+      exact (Classical.byContradiction (@TopologyByExample.ForbiddenTriples.k3_1 _ _ inferInstance) : TopologyByExample.CoverGames.Wins .omega .one .sequence Prop)
+    have v_omega_rothberger : TopologyByExample.CoverGames.Wins .omega .one .sequence Prop := (i_2 v_countable)
+    have i_3 : (TopologyByExample.CoverGames.Wins .omega .one .sequence Prop) → TopologyByExample.CoverGames.Wins .omega .fin .sequence Prop := by
+      intro h1
+      exact (TopologyByExample.CoverGames.Wins.finite h1 : TopologyByExample.CoverGames.Wins .omega .fin .sequence Prop)
+    have v_omega_menger : TopologyByExample.CoverGames.Wins .omega .fin .sequence Prop := (i_3 v_omega_rothberger)
+    exact v_omega_menger
+  rcases TopologyByExample.SmallCardinalities.classify_pair (X := X) h2 with h | h | h
+  · exact (TopologyByExample.CoverGames.wins_iff h.some).2 s1
+  · exact (TopologyByExample.CoverGames.wins_iff h.some).2 s2
+  · exact (TopologyByExample.CoverGames.wins_iff h.some).2 s3
+-- two-point-characterisation ⇒ omega-rothberger
+example (X : Type u) [TopologicalSpace X] [Nontrivial X] (h2 : ¬(3 ≤ Cardinal.mk X)) :
+    TopologyByExample.CoverGames.Wins .omega .one .sequence X := by
+  have s1 : TopologyByExample.CoverGames.Wins .omega .one .sequence Bool := by
+    have v_finite : Finite Bool := by
+      have h1 : Finite Bool := inferInstance
+      let : Finite Bool := h1
+      exact (by
+        let X := Bool
+        let h_finite := h1
+        exact (inferInstance))
+    have i_1 : (Finite Bool) → Countable Bool := by
+      intro h1
+      exact (inferInstance : Countable Bool)
+    have v_countable : Countable Bool := (i_1 v_finite)
+    have i_2 : (Countable Bool) → TopologyByExample.CoverGames.Wins .omega .one .sequence Bool := by
+      intro h1
+      exact (Classical.byContradiction (@TopologyByExample.ForbiddenTriples.k3_1 _ _ inferInstance) : TopologyByExample.CoverGames.Wins .omega .one .sequence Bool)
+    have v_omega_rothberger : TopologyByExample.CoverGames.Wins .omega .one .sequence Bool := (i_2 v_countable)
+    exact v_omega_rothberger
+  have s2 : TopologyByExample.CoverGames.Wins .omega .one .sequence TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete := by
+    have v_finite : Finite TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete := inferInstance
+    have i_1 : (Finite TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete) → Countable TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete := by
+      intro h1
+      exact (inferInstance : Countable TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete)
+    have v_countable : Countable TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete := (i_1 v_finite)
+    have i_2 : (Countable TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete) → TopologyByExample.CoverGames.Wins .omega .one .sequence TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete := by
+      intro h1
+      exact (Classical.byContradiction (@TopologyByExample.ForbiddenTriples.k3_1 _ _ inferInstance) : TopologyByExample.CoverGames.Wins .omega .one .sequence TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete)
+    have v_omega_rothberger : TopologyByExample.CoverGames.Wins .omega .one .sequence TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete := (i_2 v_countable)
+    exact v_omega_rothberger
+  have s3 : TopologyByExample.CoverGames.Wins .omega .one .sequence Prop := by
+    have v_finite : Finite Prop := inferInstance
+    have i_1 : (Finite Prop) → Countable Prop := by
+      intro h1
+      exact (inferInstance : Countable Prop)
+    have v_countable : Countable Prop := (i_1 v_finite)
+    have i_2 : (Countable Prop) → TopologyByExample.CoverGames.Wins .omega .one .sequence Prop := by
+      intro h1
+      exact (Classical.byContradiction (@TopologyByExample.ForbiddenTriples.k3_1 _ _ inferInstance) : TopologyByExample.CoverGames.Wins .omega .one .sequence Prop)
+    have v_omega_rothberger : TopologyByExample.CoverGames.Wins .omega .one .sequence Prop := (i_2 v_countable)
+    exact v_omega_rothberger
+  rcases TopologyByExample.SmallCardinalities.classify_pair (X := X) h2 with h | h | h
+  · exact (TopologyByExample.CoverGames.wins_iff h.some).2 s1
+  · exact (TopologyByExample.CoverGames.wins_iff h.some).2 s2
+  · exact (TopologyByExample.CoverGames.wins_iff h.some).2 s3
+-- two-point-characterisation ⇒ open-components
+example (X : Type u) [TopologicalSpace X] [Nontrivial X] (h2 : ¬(3 ≤ Cardinal.mk X)) :
+    TopologyByExample.LocalHomotopy.OpenComponents (X) := by
+  have s1 : TopologyByExample.LocalHomotopy.OpenComponents (Bool) := by
+    have v_discrete : DiscreteTopology Bool := by
+      exact (by
+        let X := Bool
+        exact (inferInstance))
+    have i_1 : (DiscreteTopology Bool) → LocallyConnectedSpace Bool := by
+      intro h1
+      exact (inferInstance : LocallyConnectedSpace Bool)
+    have v_locally_connected : LocallyConnectedSpace Bool := (i_1 v_discrete)
+    have i_2 : (LocallyConnectedSpace Bool) → TopologyByExample.LocalHomotopy.OpenComponents (Bool) := by
+      intro h1
+      exact (TopologyByExample.LocalHomotopy.components_of_local : TopologyByExample.LocalHomotopy.OpenComponents (Bool))
+    have v_open_components : TopologyByExample.LocalHomotopy.OpenComponents (Bool) := (i_2 v_locally_connected)
+    exact v_open_components
+  have s2 : TopologyByExample.LocalHomotopy.OpenComponents (TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete) := by
+    have v_indiscrete : IndiscreteTopology TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete := inferInstance
+    have i_1 : (IndiscreteTopology TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete) → PreconnectedSpace TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete := by
+      intro h1
+      exact (TopologyByExample.IndiscreteTopology.preconnectedSpace : PreconnectedSpace TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete)
+    have v_connected : PreconnectedSpace TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete := (i_1 v_indiscrete)
+    have i_2 : (PreconnectedSpace TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete) → TopologyByExample.LocalHomotopy.OpenComponents (TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete) := by
+      intro h1
+      exact (TopologyByExample.LocalHomotopy.components_of_connected : TopologyByExample.LocalHomotopy.OpenComponents (TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete))
+    have v_open_components : TopologyByExample.LocalHomotopy.OpenComponents (TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete) := (i_2 v_connected)
+    exact v_open_components
+  have s3 : TopologyByExample.LocalHomotopy.OpenComponents (Prop) := by
+    have v_path_connected : TopologyByExample.PathPreconnectedSpace Prop := TopologyByExample.Sierpinski.pathPreconnectedSpace
+    have i_1 : (TopologyByExample.PathPreconnectedSpace Prop) → PreconnectedSpace Prop := by
+      intro h1
+      exact (inferInstance : PreconnectedSpace Prop)
+    have v_connected : PreconnectedSpace Prop := (i_1 v_path_connected)
+    have i_2 : (PreconnectedSpace Prop) → TopologyByExample.LocalHomotopy.OpenComponents (Prop) := by
+      intro h1
+      exact (TopologyByExample.LocalHomotopy.components_of_connected : TopologyByExample.LocalHomotopy.OpenComponents (Prop))
+    have v_open_components : TopologyByExample.LocalHomotopy.OpenComponents (Prop) := (i_2 v_connected)
+    exact v_open_components
+  rcases TopologyByExample.SmallCardinalities.classify_pair (X := X) h2 with h | h | h
+  · exact (TopologyByExample.LocalHomotopy.OpenComponents.congr h.some).2 s1
+  · exact (TopologyByExample.LocalHomotopy.OpenComponents.congr h.some).2 s2
+  · exact (TopologyByExample.LocalHomotopy.OpenComponents.congr h.some).2 s3
+-- two-point-characterisation ⇒ open-path-components
+example (X : Type u) [TopologicalSpace X] [Nontrivial X] (h2 : ¬(3 ≤ Cardinal.mk X)) :
+    TopologyByExample.LocalHomotopy.OpenPathComponents (X) := by
+  have s1 : TopologyByExample.LocalHomotopy.OpenPathComponents (Bool) := by
+    have v_discrete : DiscreteTopology Bool := by
+      exact (by
+        let X := Bool
+        exact (inferInstance))
+    have i_1 : (DiscreteTopology Bool) → TopologyByExample.LocallyArcConnectedSpace Bool := by
+      intro h1
+      exact (inferInstance : TopologyByExample.LocallyArcConnectedSpace Bool)
+    have v_locally_arc_connected : TopologyByExample.LocallyArcConnectedSpace Bool := (i_1 v_discrete)
+    have i_2 : (TopologyByExample.LocallyArcConnectedSpace Bool) → LocallyPathConnectedSpace Bool := by
+      intro h1
+      exact (inferInstance : LocallyPathConnectedSpace Bool)
+    have v_locally_path_connected : LocallyPathConnectedSpace Bool := (i_2 v_locally_arc_connected)
+    have i_3 : (LocallyPathConnectedSpace Bool) → TopologyByExample.LocalHomotopy.OpenPathComponents (Bool) := by
+      intro h1
+      exact (TopologyByExample.LocalHomotopy.paths_of_local : TopologyByExample.LocalHomotopy.OpenPathComponents (Bool))
+    have v_open_path_components : TopologyByExample.LocalHomotopy.OpenPathComponents (Bool) := (i_3 v_locally_path_connected)
+    exact v_open_path_components
+  have s2 : TopologyByExample.LocalHomotopy.OpenPathComponents (TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete) := by
+    have v_indiscrete : IndiscreteTopology TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete := inferInstance
+    have i_1 : (IndiscreteTopology TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete) → TopologyByExample.PathPreconnectedSpace TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete := by
+      intro h1
+      exact (inferInstance : TopologyByExample.PathPreconnectedSpace TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete)
+    have v_path_connected : TopologyByExample.PathPreconnectedSpace TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete := (i_1 v_indiscrete)
+    have i_2 : (TopologyByExample.PathPreconnectedSpace TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete) → TopologyByExample.LocalHomotopy.OpenPathComponents (TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete) := by
+      intro h1
+      exact (TopologyByExample.LocalHomotopy.paths_of_connected : TopologyByExample.LocalHomotopy.OpenPathComponents (TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete))
+    have v_open_path_components : TopologyByExample.LocalHomotopy.OpenPathComponents (TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete) := (i_2 v_path_connected)
+    exact v_open_path_components
+  have s3 : TopologyByExample.LocalHomotopy.OpenPathComponents (Prop) := by
+    have v_path_connected : TopologyByExample.PathPreconnectedSpace Prop := TopologyByExample.Sierpinski.pathPreconnectedSpace
+    have i_1 : (TopologyByExample.PathPreconnectedSpace Prop) → TopologyByExample.LocalHomotopy.OpenPathComponents (Prop) := by
+      intro h1
+      exact (TopologyByExample.LocalHomotopy.paths_of_connected : TopologyByExample.LocalHomotopy.OpenPathComponents (Prop))
+    have v_open_path_components : TopologyByExample.LocalHomotopy.OpenPathComponents (Prop) := (i_1 v_path_connected)
+    exact v_open_path_components
+  rcases TopologyByExample.SmallCardinalities.classify_pair (X := X) h2 with h | h | h
+  · exact (TopologyByExample.LocalHomotopy.OpenPathComponents.congr h.some).2 s1
+  · exact (TopologyByExample.LocalHomotopy.OpenPathComponents.congr h.some).2 s2
+  · exact (TopologyByExample.LocalHomotopy.OpenPathComponents.congr h.some).2 s3
+-- two-point-characterisation ⇒ p-space
+example (X : Type u) [TopologicalSpace X] [Nontrivial X] (h2 : ¬(3 ≤ Cardinal.mk X)) :
+    TopologyByExample.PSpace X := by
+  have s1 : TopologyByExample.PSpace Bool := by
+    have v_discrete : DiscreteTopology Bool := by
+      exact (by
+        let X := Bool
+        exact (inferInstance))
+    have i_1 : (DiscreteTopology Bool) → TopologyByExample.PSpace Bool := by
+      intro h1
+      exact (TopologyByExample.DiscreteTopology.pSpace : TopologyByExample.PSpace Bool)
+    have v_p_space : TopologyByExample.PSpace Bool := (i_1 v_discrete)
+    exact v_p_space
+  have s2 : TopologyByExample.PSpace TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete := by
+    have v_finite : Finite TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete := inferInstance
+    have i_1 : (Finite TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete) → AlexandrovDiscrete TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete := by
+      intro h1
+      exact (Finite.toAlexandrovDiscrete : AlexandrovDiscrete TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete)
+    have v_alexandrov : AlexandrovDiscrete TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete := (i_1 v_finite)
+    have i_2 : (AlexandrovDiscrete TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete) → TopologyByExample.PSpace TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete := by
+      intro h1
+      exact (TopologyByExample.alexandrov_pSpace : TopologyByExample.PSpace TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete)
+    have v_p_space : TopologyByExample.PSpace TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete := (i_2 v_alexandrov)
+    exact v_p_space
+  have s3 : TopologyByExample.PSpace Prop := by
+    have v_finite : Finite Prop := inferInstance
+    have i_1 : (Finite Prop) → AlexandrovDiscrete Prop := by
+      intro h1
+      exact (Finite.toAlexandrovDiscrete : AlexandrovDiscrete Prop)
+    have v_alexandrov : AlexandrovDiscrete Prop := (i_1 v_finite)
+    have i_2 : (AlexandrovDiscrete Prop) → TopologyByExample.PSpace Prop := by
+      intro h1
+      exact (TopologyByExample.alexandrov_pSpace : TopologyByExample.PSpace Prop)
+    have v_p_space : TopologyByExample.PSpace Prop := (i_2 v_alexandrov)
+    exact v_p_space
+  rcases TopologyByExample.SmallCardinalities.classify_pair (X := X) h2 with h | h | h
+  · exact (TopologyByExample.Homeomorph.pSpace_iff h.some).2 s1
+  · exact (TopologyByExample.Homeomorph.pSpace_iff h.some).2 s2
+  · exact (TopologyByExample.Homeomorph.pSpace_iff h.some).2 s3
+-- two-point-characterisation ⇒ para-lindelof
+example (X : Type u) [TopologicalSpace X] [Nontrivial X] (h2 : ¬(3 ≤ Cardinal.mk X)) :
+    TopologyByExample.ParaLindelofSpace X := by
+  have s1 : TopologyByExample.ParaLindelofSpace Bool := by
+    have v_embeddable_in_real_line : TopologyByExample.EmbeddableInRealLine Bool := TopologyByExample.PolishSpaces.bool_embeddableInRealLine
+    have i_1 : (TopologyByExample.EmbeddableInRealLine Bool) → SecondCountableTopology Bool := by
+      intro h1
+      exact (TopologyByExample.embeddableInRealLine_secondCountable : SecondCountableTopology Bool)
+    have v_second_countable : SecondCountableTopology Bool := (i_1 v_embeddable_in_real_line)
+    have i_2 : (SecondCountableTopology Bool) → LindelofSpace Bool := by
+      intro h1
+      exact (inferInstance : LindelofSpace Bool)
+    have v_lindelof : LindelofSpace Bool := (i_2 v_second_countable)
+    have i_3 : (LindelofSpace Bool) → TopologyByExample.ParaLindelofSpace Bool := by
+      intro h1
+      exact (TopologyByExample.para_of_lindelof : TopologyByExample.ParaLindelofSpace Bool)
+    have v_para_lindelof : TopologyByExample.ParaLindelofSpace Bool := (i_3 v_lindelof)
+    exact v_para_lindelof
+  have s2 : TopologyByExample.ParaLindelofSpace TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete := by
+    have v_finite : Finite TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete := inferInstance
+    have i_1 : (Finite TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete) → SecondCountableTopology TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete := by
+      intro h1
+      exact (inferInstance : SecondCountableTopology TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete)
+    have v_second_countable : SecondCountableTopology TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete := (i_1 v_finite)
+    have i_2 : (SecondCountableTopology TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete) → LindelofSpace TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete := by
+      intro h1
+      exact (inferInstance : LindelofSpace TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete)
+    have v_lindelof : LindelofSpace TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete := (i_2 v_second_countable)
+    have i_3 : (LindelofSpace TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete) → TopologyByExample.ParaLindelofSpace TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete := by
+      intro h1
+      exact (TopologyByExample.para_of_lindelof : TopologyByExample.ParaLindelofSpace TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete)
+    have v_para_lindelof : TopologyByExample.ParaLindelofSpace TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete := (i_3 v_lindelof)
+    exact v_para_lindelof
+  have s3 : TopologyByExample.ParaLindelofSpace Prop := by
+    have v_finite : Finite Prop := inferInstance
+    have i_1 : (Finite Prop) → SecondCountableTopology Prop := by
+      intro h1
+      exact (inferInstance : SecondCountableTopology Prop)
+    have v_second_countable : SecondCountableTopology Prop := (i_1 v_finite)
+    have i_2 : (SecondCountableTopology Prop) → LindelofSpace Prop := by
+      intro h1
+      exact (inferInstance : LindelofSpace Prop)
+    have v_lindelof : LindelofSpace Prop := (i_2 v_second_countable)
+    have i_3 : (LindelofSpace Prop) → TopologyByExample.ParaLindelofSpace Prop := by
+      intro h1
+      exact (TopologyByExample.para_of_lindelof : TopologyByExample.ParaLindelofSpace Prop)
+    have v_para_lindelof : TopologyByExample.ParaLindelofSpace Prop := (i_3 v_lindelof)
+    exact v_para_lindelof
+  rcases TopologyByExample.SmallCardinalities.classify_pair (X := X) h2 with h | h | h
+  · exact (TopologyByExample.Homeomorph.para_iff h.some).2 s1
+  · exact (TopologyByExample.Homeomorph.para_iff h.some).2 s2
+  · exact (TopologyByExample.Homeomorph.para_iff h.some).2 s3
+-- two-point-characterisation ⇒ paracompact
+example (X : Type u) [TopologicalSpace X] [Nontrivial X] (h2 : ¬(3 ≤ Cardinal.mk X)) :
+    ParacompactSpace X := by
+  have s1 : ParacompactSpace Bool := by
+    have v_discrete : DiscreteTopology Bool := by
+      exact (by
+        let X := Bool
+        exact (inferInstance))
+    have i_1 : (DiscreteTopology Bool) → TopologicalSpace.MetrizableSpace Bool := by
+      intro h1
+      exact (inferInstance : TopologicalSpace.MetrizableSpace Bool)
+    have v_metrizable : TopologicalSpace.MetrizableSpace Bool := (i_1 v_discrete)
+    have i_2 : (TopologicalSpace.MetrizableSpace Bool) → ParacompactSpace Bool := by
+      intro h1
+      exact (TopologyByExample.paracompactSpace_of_pseudoMetrizableSpace : ParacompactSpace Bool)
+    have v_paracompact : ParacompactSpace Bool := (i_2 v_metrizable)
+    exact v_paracompact
+  have s2 : ParacompactSpace TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete := by
+    have v_finite : Finite TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete := inferInstance
+    have i_1 : (Finite TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete) → CompactSpace TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete := by
+      intro h1
+      exact (Finite.compactSpace : CompactSpace TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete)
+    have v_compact : CompactSpace TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete := (i_1 v_finite)
+    have i_2 : (CompactSpace TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete) → ParacompactSpace TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete := by
+      intro h1
+      exact (TopologyByExample.paracompactSpace_of_compactSpace : ParacompactSpace TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete)
+    have v_paracompact : ParacompactSpace TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete := (i_2 v_compact)
+    exact v_paracompact
+  have s3 : ParacompactSpace Prop := by
+    have v_finite : Finite Prop := inferInstance
+    have i_1 : (Finite Prop) → CompactSpace Prop := by
+      intro h1
+      exact (Finite.compactSpace : CompactSpace Prop)
+    have v_compact : CompactSpace Prop := (i_1 v_finite)
+    have i_2 : (CompactSpace Prop) → ParacompactSpace Prop := by
+      intro h1
+      exact (TopologyByExample.paracompactSpace_of_compactSpace : ParacompactSpace Prop)
+    have v_paracompact : ParacompactSpace Prop := (i_2 v_compact)
+    exact v_paracompact
+  rcases TopologyByExample.SmallCardinalities.classify_pair (X := X) h2 with h | h | h
+  · exact (TopologyByExample.Homeomorph.paracompactSpace_iff h.some).2 s1
+  · exact (TopologyByExample.Homeomorph.paracompactSpace_iff h.some).2 s2
+  · exact (TopologyByExample.Homeomorph.paracompactSpace_iff h.some).2 s3
+-- two-point-characterisation ⇒ pseudocompact
+example (X : Type u) [TopologicalSpace X] [Nontrivial X] (h2 : ¬(3 ≤ Cardinal.mk X)) :
+    TopologyByExample.PseudocompactSpace X := by
+  have s1 : TopologyByExample.PseudocompactSpace Bool := by
+    have v_finite : Finite Bool := by
+      have h1 : Finite Bool := inferInstance
+      let : Finite Bool := h1
+      exact (by
+        let X := Bool
+        let h_finite := h1
+        exact (inferInstance))
+    have i_1 : (Finite Bool) → TopologyByExample.CountableEndomorphisms Bool := by
+      intro h1
+      exact (TopologyByExample.countableEndomorphisms_of_finite : TopologyByExample.CountableEndomorphisms Bool)
+    have v_countable_endomorphisms : TopologyByExample.CountableEndomorphisms Bool := (i_1 v_finite)
+    have i_2 : (TopologyByExample.CountableEndomorphisms Bool) → TopologyByExample.PseudocompactSpace Bool := by
+      intro h1
+      exact (TopologyByExample.CountableEndomorphisms.pseudocompact : TopologyByExample.PseudocompactSpace Bool)
+    have v_pseudocompact : TopologyByExample.PseudocompactSpace Bool := (i_2 v_countable_endomorphisms)
+    exact v_pseudocompact
+  have s2 : TopologyByExample.PseudocompactSpace TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete := by
+    have v_finite : Finite TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete := inferInstance
+    have i_1 : (Finite TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete) → TopologyByExample.CountableEndomorphisms TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete := by
+      intro h1
+      exact (TopologyByExample.countableEndomorphisms_of_finite : TopologyByExample.CountableEndomorphisms TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete)
+    have v_countable_endomorphisms : TopologyByExample.CountableEndomorphisms TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete := (i_1 v_finite)
+    have i_2 : (TopologyByExample.CountableEndomorphisms TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete) → TopologyByExample.PseudocompactSpace TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete := by
+      intro h1
+      exact (TopologyByExample.CountableEndomorphisms.pseudocompact : TopologyByExample.PseudocompactSpace TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete)
+    have v_pseudocompact : TopologyByExample.PseudocompactSpace TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete := (i_2 v_countable_endomorphisms)
+    exact v_pseudocompact
+  have s3 : TopologyByExample.PseudocompactSpace Prop := by
+    have v_hyperconnected : PreirreducibleSpace Prop := TopologyByExample.Sierpinski.preirreducibleSpace
+    have i_1 : (PreirreducibleSpace Prop) → TopologyByExample.StronglyConnectedSpace Prop := by
+      intro h1
+      exact (inferInstance : TopologyByExample.StronglyConnectedSpace Prop)
+    have v_strongly_connected : TopologyByExample.StronglyConnectedSpace Prop := (i_1 v_hyperconnected)
+    have i_2 : (TopologyByExample.StronglyConnectedSpace Prop) → TopologyByExample.PseudocompactSpace Prop := by
+      intro h1
+      exact (inferInstance : TopologyByExample.PseudocompactSpace Prop)
+    have v_pseudocompact : TopologyByExample.PseudocompactSpace Prop := (i_2 v_strongly_connected)
+    exact v_pseudocompact
+  rcases TopologyByExample.SmallCardinalities.classify_pair (X := X) h2 with h | h | h
+  · exact (TopologyByExample.Homeomorph.pseudocompactSpace_iff h.some).2 s1
+  · exact (TopologyByExample.Homeomorph.pseudocompactSpace_iff h.some).2 s2
+  · exact (TopologyByExample.Homeomorph.pseudocompactSpace_iff h.some).2 s3
+-- two-point-characterisation ⇒ pseudonormal
+example (X : Type u) [TopologicalSpace X] [Nontrivial X] (h2 : ¬(3 ≤ Cardinal.mk X)) :
+    TopologyByExample.PseudonormalSpace X := by
+  have s1 : TopologyByExample.PseudonormalSpace Bool := by
+    have v_discrete : DiscreteTopology Bool := by
+      exact (by
+        let X := Bool
+        exact (inferInstance))
+    have i_1 : (DiscreteTopology Bool) → TopologyByExample.FullyT4Space Bool := by
+      intro h1
+      exact (inferInstance : TopologyByExample.FullyT4Space Bool)
+    have v_fully_t4 : TopologyByExample.FullyT4Space Bool := (i_1 v_discrete)
+    have i_2 : (TopologyByExample.FullyT4Space Bool) → NormalSpace Bool := by
+      intro h1
+      exact (inferInstance : NormalSpace Bool)
+    have v_normal : NormalSpace Bool := (i_2 v_fully_t4)
+    have i_3 : (NormalSpace Bool) → TopologyByExample.PseudonormalSpace Bool := by
+      intro h1
+      exact (TopologyByExample.PseudonormalSpace.of_normal : TopologyByExample.PseudonormalSpace Bool)
+    have v_pseudonormal : TopologyByExample.PseudonormalSpace Bool := (i_3 v_normal)
+    exact v_pseudonormal
+  have s2 : TopologyByExample.PseudonormalSpace TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete := by
+    have v_indiscrete : IndiscreteTopology TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete := inferInstance
+    have i_1 : (IndiscreteTopology TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete) → TopologyByExample.UltraconnectedSpace TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete := by
+      intro h1
+      exact (inferInstance : TopologyByExample.UltraconnectedSpace TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete)
+    have v_ultraconnected : TopologyByExample.UltraconnectedSpace TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete := (i_1 v_indiscrete)
+    have i_2 : (TopologyByExample.UltraconnectedSpace TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete) → NormalSpace TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete := by
+      intro h1
+      exact (inferInstance : NormalSpace TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete)
+    have v_normal : NormalSpace TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete := (i_2 v_ultraconnected)
+    have i_3 : (NormalSpace TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete) → TopologyByExample.PseudonormalSpace TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete := by
+      intro h1
+      exact (TopologyByExample.PseudonormalSpace.of_normal : TopologyByExample.PseudonormalSpace TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete)
+    have v_pseudonormal : TopologyByExample.PseudonormalSpace TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete := (i_3 v_normal)
+    exact v_pseudonormal
+  have s3 : TopologyByExample.PseudonormalSpace Prop := by
+    have v_completely_normal : CompletelyNormalSpace Prop := inferInstance
+    have i_1 : (CompletelyNormalSpace Prop) → NormalSpace Prop := by
+      intro h1
+      exact (inferInstance : NormalSpace Prop)
+    have v_normal : NormalSpace Prop := (i_1 v_completely_normal)
+    have i_2 : (NormalSpace Prop) → TopologyByExample.PseudonormalSpace Prop := by
+      intro h1
+      exact (TopologyByExample.PseudonormalSpace.of_normal : TopologyByExample.PseudonormalSpace Prop)
+    have v_pseudonormal : TopologyByExample.PseudonormalSpace Prop := (i_2 v_normal)
+    exact v_pseudonormal
+  rcases TopologyByExample.SmallCardinalities.classify_pair (X := X) h2 with h | h | h
+  · exact (TopologyByExample.PseudonormalSpace.invariant h.some).2 s1
+  · exact (TopologyByExample.PseudonormalSpace.invariant h.some).2 s2
+  · exact (TopologyByExample.PseudonormalSpace.invariant h.some).2 s3
+-- two-point-characterisation ⇒ pseudoradial
+example (X : Type u) [TopologicalSpace X] [Nontrivial X] (h2 : ¬(3 ≤ Cardinal.mk X)) :
+    TopologyByExample.RadialMore.Pseudo X := by
+  have s1 : TopologyByExample.RadialMore.Pseudo Bool := by
+    have v_discrete : DiscreteTopology Bool := by
+      exact (by
+        let X := Bool
+        exact (inferInstance))
+    have i_1 : (DiscreteTopology Bool) → TopologyByExample.CWComplexSpace Bool := by
+      intro h1
+      exact (TopologyByExample.CWComplexes.discrete_cwComplexSpace : TopologyByExample.CWComplexSpace Bool)
+    have v_cw_complex : TopologyByExample.CWComplexSpace Bool := (i_1 v_discrete)
+    have i_2 : (TopologyByExample.CWComplexSpace Bool) → SequentialSpace Bool := by
+      intro h1
+      exact (TopologyByExample.CWComplexes.cw_sequential : SequentialSpace Bool)
+    have v_sequential : SequentialSpace Bool := (i_2 v_cw_complex)
+    have i_3 : (SequentialSpace Bool) → TopologyByExample.RadialMore.Pseudo Bool := by
+      intro h1
+      exact (TopologyByExample.RadialMore.pseudo_seq : TopologyByExample.RadialMore.Pseudo Bool)
+    have v_pseudoradial : TopologyByExample.RadialMore.Pseudo Bool := (i_3 v_sequential)
+    exact v_pseudoradial
+  have s2 : TopologyByExample.RadialMore.Pseudo TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete := by
+    have v_finite : Finite TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete := inferInstance
+    have i_1 : (Finite TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete) → Countable TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete := by
+      intro h1
+      exact (inferInstance : Countable TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete)
+    have v_countable : Countable TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete := (i_1 v_finite)
+    have i_2 : (Finite TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete) → TopologyByExample.ScottTopologySpace TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete := by
+      intro h1
+      exact (TopologyByExample.finite_scottTopologySpace : TopologyByExample.ScottTopologySpace TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete)
+    have v_scott : TopologyByExample.ScottTopologySpace TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete := (i_2 v_finite)
+    have i_3 : (Countable TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete) → (TopologyByExample.ScottTopologySpace TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete) → SequentialSpace TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete := by
+      intro h1 h2
+      exact (TopologyByExample.ScottCompleteLattice.sequential_of_countable_scott : SequentialSpace TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete)
+    have v_sequential : SequentialSpace TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete := (i_3 v_countable v_scott)
+    have i_4 : (SequentialSpace TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete) → TopologyByExample.RadialMore.Pseudo TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete := by
+      intro h1
+      exact (TopologyByExample.RadialMore.pseudo_seq : TopologyByExample.RadialMore.Pseudo TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete)
+    have v_pseudoradial : TopologyByExample.RadialMore.Pseudo TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete := (i_4 v_sequential)
+    exact v_pseudoradial
+  have s3 : TopologyByExample.RadialMore.Pseudo Prop := by
+    have v_finite : Finite Prop := inferInstance
+    have i_1 : (Finite Prop) → Countable Prop := by
+      intro h1
+      exact (inferInstance : Countable Prop)
+    have v_countable : Countable Prop := (i_1 v_finite)
+    have i_2 : (Finite Prop) → TopologyByExample.ScottTopologySpace Prop := by
+      intro h1
+      exact (TopologyByExample.finite_scottTopologySpace : TopologyByExample.ScottTopologySpace Prop)
+    have v_scott : TopologyByExample.ScottTopologySpace Prop := (i_2 v_finite)
+    have i_3 : (Countable Prop) → (TopologyByExample.ScottTopologySpace Prop) → SequentialSpace Prop := by
+      intro h1 h2
+      exact (TopologyByExample.ScottCompleteLattice.sequential_of_countable_scott : SequentialSpace Prop)
+    have v_sequential : SequentialSpace Prop := (i_3 v_countable v_scott)
+    have i_4 : (SequentialSpace Prop) → TopologyByExample.RadialMore.Pseudo Prop := by
+      intro h1
+      exact (TopologyByExample.RadialMore.pseudo_seq : TopologyByExample.RadialMore.Pseudo Prop)
+    have v_pseudoradial : TopologyByExample.RadialMore.Pseudo Prop := (i_4 v_sequential)
+    exact v_pseudoradial
+  rcases TopologyByExample.SmallCardinalities.classify_pair (X := X) h2 with h | h | h
+  · exact (TopologyByExample.RadialMore.pseudo_iff h.some).2 s1
+  · exact (TopologyByExample.RadialMore.pseudo_iff h.some).2 s2
+  · exact (TopologyByExample.RadialMore.pseudo_iff h.some).2 s3
+-- two-point-characterisation ⇒ quasi-sober
+example (X : Type u) [TopologicalSpace X] [Nontrivial X] (h2 : ¬(3 ≤ Cardinal.mk X)) :
+    QuasiSober X := by
+  have s1 : QuasiSober Bool := by
+    have v_discrete : DiscreteTopology Bool := by
+      exact (by
+        let X := Bool
+        exact (inferInstance))
+    have i_1 : (DiscreteTopology Bool) → TopologyByExample.LocallyFiniteSpace Bool := by
+      intro h1
+      exact (TopologyByExample.LocallyFiniteSpace.of_discrete : TopologyByExample.LocallyFiniteSpace Bool)
+    have v_locally_finite : TopologyByExample.LocallyFiniteSpace Bool := (i_1 v_discrete)
+    have i_2 : (TopologyByExample.LocallyFiniteSpace Bool) → QuasiSober Bool := by
+      intro h1
+      exact (TopologyByExample.LocallyFiniteSpace.quasiSober : QuasiSober Bool)
+    have v_quasi_sober : QuasiSober Bool := (i_2 v_locally_finite)
+    exact v_quasi_sober
+  have s2 : QuasiSober TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete := by
+    have v_finite : Finite TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete := inferInstance
+    have i_1 : (Finite TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete) → TopologyByExample.LocallyFiniteSpace TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete := by
+      intro h1
+      exact (TopologyByExample.LocallyFiniteSpace.of_finite : TopologyByExample.LocallyFiniteSpace TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete)
+    have v_locally_finite : TopologyByExample.LocallyFiniteSpace TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete := (i_1 v_finite)
+    have i_2 : (TopologyByExample.LocallyFiniteSpace TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete) → QuasiSober TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete := by
+      intro h1
+      exact (TopologyByExample.LocallyFiniteSpace.quasiSober : QuasiSober TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete)
+    have v_quasi_sober : QuasiSober TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete := (i_2 v_locally_finite)
+    exact v_quasi_sober
+  have s3 : QuasiSober Prop := by
+    have v_finite : Finite Prop := inferInstance
+    have i_1 : (Finite Prop) → TopologyByExample.LocallyFiniteSpace Prop := by
+      intro h1
+      exact (TopologyByExample.LocallyFiniteSpace.of_finite : TopologyByExample.LocallyFiniteSpace Prop)
+    have v_locally_finite : TopologyByExample.LocallyFiniteSpace Prop := (i_1 v_finite)
+    have i_2 : (TopologyByExample.LocallyFiniteSpace Prop) → QuasiSober Prop := by
+      intro h1
+      exact (TopologyByExample.LocallyFiniteSpace.quasiSober : QuasiSober Prop)
+    have v_quasi_sober : QuasiSober Prop := (i_2 v_locally_finite)
+    exact v_quasi_sober
+  rcases TopologyByExample.SmallCardinalities.classify_pair (X := X) h2 with h | h | h
+  · exact (TopologyByExample.Homeomorph.quasiSober_iff h.some).2 s1
+  · exact (TopologyByExample.Homeomorph.quasiSober_iff h.some).2 s2
+  · exact (TopologyByExample.Homeomorph.quasiSober_iff h.some).2 s3
+-- two-point-characterisation ⇒ radial
+example (X : Type u) [TopologicalSpace X] [Nontrivial X] (h2 : ¬(3 ≤ Cardinal.mk X)) :
+    TopologyByExample.RadialSpace X := by
+  have s1 : TopologyByExample.RadialSpace Bool := by
+    have v_embeddable_in_real_line : TopologyByExample.EmbeddableInRealLine Bool := TopologyByExample.PolishSpaces.bool_embeddableInRealLine
+    have i_1 : (TopologyByExample.EmbeddableInRealLine Bool) → TopologyByExample.GeneralizedOrderedSpace Bool := by
+      intro h1
+      exact (TopologyByExample.go_of_real_embedding : TopologyByExample.GeneralizedOrderedSpace Bool)
+    have v_go_space : TopologyByExample.GeneralizedOrderedSpace Bool := (i_1 v_embeddable_in_real_line)
+    have i_2 : (TopologyByExample.GeneralizedOrderedSpace Bool) → TopologyByExample.RadialSpace Bool := by
+      intro h1
+      exact (TopologyByExample.radial_go : TopologyByExample.RadialSpace Bool)
+    have v_radial : TopologyByExample.RadialSpace Bool := (i_2 v_go_space)
+    exact v_radial
+  have s2 : TopologyByExample.RadialSpace TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete := by
+    have v_finite : Finite TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete := inferInstance
+    have i_1 : (Finite TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete) → SecondCountableTopology TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete := by
+      intro h1
+      exact (inferInstance : SecondCountableTopology TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete)
+    have v_second_countable : SecondCountableTopology TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete := (i_1 v_finite)
+    have i_2 : (SecondCountableTopology TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete) → FirstCountableTopology TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete := by
+      intro h1
+      exact (inferInstance : FirstCountableTopology TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete)
+    have v_first_countable : FirstCountableTopology TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete := (i_2 v_second_countable)
+    have i_3 : (FirstCountableTopology TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete) → FrechetUrysohnSpace TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete := by
+      intro h1
+      exact (inferInstance : FrechetUrysohnSpace TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete)
+    have v_frechet_urysohn : FrechetUrysohnSpace TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete := (i_3 v_first_countable)
+    have i_4 : (FrechetUrysohnSpace TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete) → TopologyByExample.RadialSpace TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete := by
+      intro h1
+      exact (TopologyByExample.CompactHausdorff.frechetUrysohn_radial : TopologyByExample.RadialSpace TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete)
+    have v_radial : TopologyByExample.RadialSpace TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete := (i_4 v_frechet_urysohn)
+    exact v_radial
+  have s3 : TopologyByExample.RadialSpace Prop := by
+    have v_finite : Finite Prop := inferInstance
+    have i_1 : (Finite Prop) → SecondCountableTopology Prop := by
+      intro h1
+      exact (inferInstance : SecondCountableTopology Prop)
+    have v_second_countable : SecondCountableTopology Prop := (i_1 v_finite)
+    have i_2 : (SecondCountableTopology Prop) → FirstCountableTopology Prop := by
+      intro h1
+      exact (inferInstance : FirstCountableTopology Prop)
+    have v_first_countable : FirstCountableTopology Prop := (i_2 v_second_countable)
+    have i_3 : (FirstCountableTopology Prop) → FrechetUrysohnSpace Prop := by
+      intro h1
+      exact (inferInstance : FrechetUrysohnSpace Prop)
+    have v_frechet_urysohn : FrechetUrysohnSpace Prop := (i_3 v_first_countable)
+    have i_4 : (FrechetUrysohnSpace Prop) → TopologyByExample.RadialSpace Prop := by
+      intro h1
+      exact (TopologyByExample.CompactHausdorff.frechetUrysohn_radial : TopologyByExample.RadialSpace Prop)
+    have v_radial : TopologyByExample.RadialSpace Prop := (i_4 v_frechet_urysohn)
+    exact v_radial
+  rcases TopologyByExample.SmallCardinalities.classify_pair (X := X) h2 with h | h | h
+  · exact (TopologyByExample.Homeomorph.radialSpace_iff h.some).2 s1
+  · exact (TopologyByExample.Homeomorph.radialSpace_iff h.some).2 s2
+  · exact (TopologyByExample.Homeomorph.radialSpace_iff h.some).2 s3
+-- two-point-characterisation ⇒ ~real-tvs-topology
+example (X : Type u) [TopologicalSpace X] [Nontrivial X] (h2 : ¬(3 ≤ Cardinal.mk X)) :
+    ¬(TopologyByExample.RealVectorTopologySpace X) := by
+  have s1 : ¬(TopologyByExample.RealVectorTopologySpace Bool) := by
+    have v_discrete : DiscreteTopology Bool := by
+      exact (by
+        let X := Bool
+        exact (inferInstance))
+    have i_1 : (DiscreteTopology Bool) → TopologyByExample.ScatteredSpace Bool := by
+      intro h1
+      exact (inferInstance : TopologyByExample.ScatteredSpace Bool)
+    have v_scattered : TopologyByExample.ScatteredSpace Bool := (i_1 v_discrete)
+    have v_subsingleton : ¬(Subsingleton Bool) := by
+      have h1 : Nontrivial Bool := inferInstance
+      let : Nontrivial Bool := h1
+      exact (by
+        let X := Bool
+        let h_nontrivial := h1
+        exact (not_subsingleton X))
+    have i_2 : (TopologyByExample.ArcConnectedSpace Bool) → (TopologyByExample.ScatteredSpace Bool) → Subsingleton Bool := by
+      intro h1 h2
+      exact (TopologyByExample.subsingleton_of_arcConnectedSpace_of_scatteredSpace : Subsingleton Bool)
+    have v_arc_connected : ¬(TopologyByExample.ArcConnectedSpace Bool) := fun hj ↦ v_subsingleton (i_2 hj v_scattered)
+    have i_3 : (TopologyByExample.RealVectorTopologySpace Bool) → TopologyByExample.ArcConnectedSpace Bool := by
+      intro h1
+      exact (TopologyByExample.arcConnected_of_vector : TopologyByExample.ArcConnectedSpace Bool)
+    have v_real_tvs_topology : ¬(TopologyByExample.RealVectorTopologySpace Bool) := fun hj ↦ v_arc_connected (i_3 hj)
+    exact v_real_tvs_topology
+  have s2 : ¬(TopologyByExample.RealVectorTopologySpace TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete) := by
+    have v_finite : Finite TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete := inferInstance
+    have i_1 : (Finite TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete) → Countable TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete := by
+      intro h1
+      exact (inferInstance : Countable TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete)
+    have v_countable : Countable TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete := (i_1 v_finite)
+    have v_nondegenerate : Nontrivial TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete := ⟨(WithTopology.equiv Bool ⊤).symm false, (WithTopology.equiv Bool ⊤).symm true, fun h ↦ Bool.false_ne_true ((WithTopology.equiv Bool ⊤).symm.injective h)⟩
+    have i_2 : (Nontrivial TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete) → ¬(Subsingleton TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete) := by
+      intro h1
+      exact (not_subsingleton_iff_nontrivial.2 inferInstance : ¬(Subsingleton TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete))
+    have v_subsingleton : ¬(Subsingleton TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete) := (i_2 v_nondegenerate)
+    have i_3 : (Countable TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete) → (TopologyByExample.ArcConnectedSpace TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete) → Subsingleton TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete := by
+      intro h1 h2
+      exact (TopologyByExample.subsingleton_of_countable_of_arcConnectedSpace : Subsingleton TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete)
+    have v_arc_connected : ¬(TopologyByExample.ArcConnectedSpace TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete) := fun hj ↦ v_subsingleton (i_3 v_countable hj)
+    have i_4 : (TopologyByExample.RealVectorTopologySpace TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete) → TopologyByExample.ArcConnectedSpace TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete := by
+      intro h1
+      exact (TopologyByExample.arcConnected_of_vector : TopologyByExample.ArcConnectedSpace TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete)
+    have v_real_tvs_topology : ¬(TopologyByExample.RealVectorTopologySpace TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete) := fun hj ↦ v_arc_connected (i_4 hj)
+    exact v_real_tvs_topology
+  have s3 : ¬(TopologyByExample.RealVectorTopologySpace Prop) := by
+    have v_finite : Finite Prop := inferInstance
+    have i_1 : (Finite Prop) → TopologyByExample.AnticompactSpace Prop := by
+      intro h1
+      exact (TopologyByExample.AnticompactSpace.of_finite : TopologyByExample.AnticompactSpace Prop)
+    have v_anticompact : TopologyByExample.AnticompactSpace Prop := (i_1 v_finite)
+    have v_almost_discrete : TopologyByExample.AlmostDiscreteSpace Prop := TopologyByExample.sierpinski_almost
+    have i_2 : (TopologyByExample.AlmostDiscreteSpace Prop) → ¬(DiscreteTopology Prop) := by
+      intro h1
+      exact (TopologyByExample.AlmostDiscreteSpace.not_discreteTopology : ¬(DiscreteTopology Prop))
+    have v_discrete : ¬(DiscreteTopology Prop) := (i_2 v_almost_discrete)
+    have i_3 : (TopologyByExample.AnticompactSpace Prop) → (TopologyByExample.ArcConnectedSpace Prop) → DiscreteTopology Prop := by
+      intro h1 h2
+      exact (TopologyByExample.SizeThreeGapResolutions.discreteTopology_of_anticompact_arcConnected : DiscreteTopology Prop)
+    have v_arc_connected : ¬(TopologyByExample.ArcConnectedSpace Prop) := fun hj ↦ v_discrete (i_3 v_anticompact hj)
+    have i_4 : (TopologyByExample.RealVectorTopologySpace Prop) → TopologyByExample.ArcConnectedSpace Prop := by
+      intro h1
+      exact (TopologyByExample.arcConnected_of_vector : TopologyByExample.ArcConnectedSpace Prop)
+    have v_real_tvs_topology : ¬(TopologyByExample.RealVectorTopologySpace Prop) := fun hj ↦ v_arc_connected (i_4 hj)
+    exact v_real_tvs_topology
+  rcases TopologyByExample.SmallCardinalities.classify_pair (X := X) h2 with h | h | h
+  · exact fun hx ↦ s1 ((TopologyByExample.Homeomorph.vectorTopology_iff h.some).1 hx)
+  · exact fun hx ↦ s2 ((TopologyByExample.Homeomorph.vectorTopology_iff h.some).1 hx)
+  · exact fun hx ↦ s3 ((TopologyByExample.Homeomorph.vectorTopology_iff h.some).1 hx)
+-- two-point-characterisation ⇒ rothberger
+example (X : Type u) [TopologicalSpace X] [Nontrivial X] (h2 : ¬(3 ≤ Cardinal.mk X)) :
+    TopologyByExample.CoverGames.Wins .point .one .sequence X := by
+  have s1 : TopologyByExample.CoverGames.Wins .point .one .sequence Bool := by
+    have v_discrete : DiscreteTopology Bool := by
+      exact (by
+        let X := Bool
+        exact (inferInstance))
+    have v_finite : Finite Bool := by
+      have h1 : Finite Bool := inferInstance
+      let : Finite Bool := h1
+      exact (by
+        let X := Bool
+        let h_finite := h1
+        exact (inferInstance))
+    have i_1 : (DiscreteTopology Bool) → (Finite Bool) → TopologyByExample.HasCofiniteTopology Bool := by
+      intro h1 h2
+      exact (TopologyByExample.HasCofiniteTopology.of_finite_discrete : TopologyByExample.HasCofiniteTopology Bool)
+    have v_has_cofinite_topology : TopologyByExample.HasCofiniteTopology Bool := (i_1 v_discrete v_finite)
+    have i_2 : (TopologyByExample.HasCofiniteTopology Bool) → TopologyByExample.CoverGames.Wins .point .one .history Bool := by
+      intro h1
+      exact (TopologyByExample.HasCofiniteTopology.strategicallyRothberger : TopologyByExample.CoverGames.Wins .point .one .history Bool)
+    have v_strategically_rothberger : TopologyByExample.CoverGames.Wins .point .one .history Bool := (i_2 v_has_cofinite_topology)
+    have i_3 : (TopologyByExample.CoverGames.Wins .point .one .history Bool) → TopologyByExample.CoverGames.Wins .point .one .sequence Bool := by
+      intro h1
+      exact (TopologyByExample.CoverGames.Wins.selection h1 : TopologyByExample.CoverGames.Wins .point .one .sequence Bool)
+    have v_rothberger : TopologyByExample.CoverGames.Wins .point .one .sequence Bool := (i_3 v_strategically_rothberger)
+    exact v_rothberger
+  have s2 : TopologyByExample.CoverGames.Wins .point .one .sequence TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete := by
+    have v_finite : Finite TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete := inferInstance
+    have i_1 : (Finite TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete) → TopologicalSpace.NoetherianSpace TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete := by
+      intro h1
+      exact (inferInstance : TopologicalSpace.NoetherianSpace TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete)
+    have v_noetherian : TopologicalSpace.NoetherianSpace TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete := (i_1 v_finite)
+    have i_2 : (TopologicalSpace.NoetherianSpace TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete) → TopologyByExample.CoverGames.Wins .point .one .history TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete := by
+      intro h1
+      exact (TopologyByExample.CoverGames.noetherian_strategic : TopologyByExample.CoverGames.Wins .point .one .history TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete)
+    have v_strategically_rothberger : TopologyByExample.CoverGames.Wins .point .one .history TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete := (i_2 v_noetherian)
+    have i_3 : (TopologyByExample.CoverGames.Wins .point .one .history TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete) → TopologyByExample.CoverGames.Wins .point .one .sequence TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete := by
+      intro h1
+      exact (TopologyByExample.CoverGames.Wins.selection h1 : TopologyByExample.CoverGames.Wins .point .one .sequence TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete)
+    have v_rothberger : TopologyByExample.CoverGames.Wins .point .one .sequence TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete := (i_3 v_strategically_rothberger)
+    exact v_rothberger
+  have s3 : TopologyByExample.CoverGames.Wins .point .one .sequence Prop := by
+    have v_finite : Finite Prop := inferInstance
+    have i_1 : (Finite Prop) → TopologicalSpace.NoetherianSpace Prop := by
+      intro h1
+      exact (inferInstance : TopologicalSpace.NoetherianSpace Prop)
+    have v_noetherian : TopologicalSpace.NoetherianSpace Prop := (i_1 v_finite)
+    have i_2 : (TopologicalSpace.NoetherianSpace Prop) → TopologyByExample.CoverGames.Wins .point .one .history Prop := by
+      intro h1
+      exact (TopologyByExample.CoverGames.noetherian_strategic : TopologyByExample.CoverGames.Wins .point .one .history Prop)
+    have v_strategically_rothberger : TopologyByExample.CoverGames.Wins .point .one .history Prop := (i_2 v_noetherian)
+    have i_3 : (TopologyByExample.CoverGames.Wins .point .one .history Prop) → TopologyByExample.CoverGames.Wins .point .one .sequence Prop := by
+      intro h1
+      exact (TopologyByExample.CoverGames.Wins.selection h1 : TopologyByExample.CoverGames.Wins .point .one .sequence Prop)
+    have v_rothberger : TopologyByExample.CoverGames.Wins .point .one .sequence Prop := (i_3 v_strategically_rothberger)
+    exact v_rothberger
+  rcases TopologyByExample.SmallCardinalities.classify_pair (X := X) h2 with h | h | h
+  · exact (TopologyByExample.CoverGames.wins_iff h.some).2 s1
+  · exact (TopologyByExample.CoverGames.wins_iff h.some).2 s2
+  · exact (TopologyByExample.CoverGames.wins_iff h.some).2 s3
+-- two-point-characterisation ⇒ scott
+example (X : Type u) [TopologicalSpace X] [Nontrivial X] (h2 : ¬(3 ≤ Cardinal.mk X)) :
+    TopologyByExample.ScottTopologySpace X := by
+  have s1 : TopologyByExample.ScottTopologySpace Bool := by
+    have v_finite : Finite Bool := by
+      have h1 : Finite Bool := inferInstance
+      let : Finite Bool := h1
+      exact (by
+        let X := Bool
+        let h_finite := h1
+        exact (inferInstance))
+    have i_1 : (Finite Bool) → TopologyByExample.ScottTopologySpace Bool := by
+      intro h1
+      exact (TopologyByExample.finite_scottTopologySpace : TopologyByExample.ScottTopologySpace Bool)
+    have v_scott : TopologyByExample.ScottTopologySpace Bool := (i_1 v_finite)
+    exact v_scott
+  have s2 : TopologyByExample.ScottTopologySpace TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete := by
+    have v_finite : Finite TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete := inferInstance
+    have i_1 : (Finite TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete) → TopologyByExample.ScottTopologySpace TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete := by
+      intro h1
+      exact (TopologyByExample.finite_scottTopologySpace : TopologyByExample.ScottTopologySpace TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete)
+    have v_scott : TopologyByExample.ScottTopologySpace TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete := (i_1 v_finite)
+    exact v_scott
+  have s3 : TopologyByExample.ScottTopologySpace Prop := by
+    have v_finite : Finite Prop := inferInstance
+    have i_1 : (Finite Prop) → TopologyByExample.ScottTopologySpace Prop := by
+      intro h1
+      exact (TopologyByExample.finite_scottTopologySpace : TopologyByExample.ScottTopologySpace Prop)
+    have v_scott : TopologyByExample.ScottTopologySpace Prop := (i_1 v_finite)
+    exact v_scott
+  rcases TopologyByExample.SmallCardinalities.classify_pair (X := X) h2 with h | h | h
+  · exact (TopologyByExample.Homeomorph.scottTopologySpace_iff h.some).2 s1
+  · exact (TopologyByExample.Homeomorph.scottTopologySpace_iff h.some).2 s2
+  · exact (TopologyByExample.Homeomorph.scottTopologySpace_iff h.some).2 s3
+-- two-point-characterisation ⇒ second-category
+example (X : Type u) [TopologicalSpace X] [Nontrivial X] (h2 : ¬(3 ≤ Cardinal.mk X)) :
+    ¬ IsMeagre (Set.univ : Set X) := by
+  have s1 : ¬ IsMeagre (Set.univ : Set Bool) := by
+    have v_finite : Finite Bool := by
+      have h1 : Finite Bool := inferInstance
+      let : Finite Bool := h1
+      exact (by
+        let X := Bool
+        let h_finite := h1
+        exact (inferInstance))
+    have i_1 : (Finite Bool) → BaireSpace Bool := by
+      intro h1
+      exact (TopologyByExample.SizeTwoGapResolutions.baireSpace_of_finite : BaireSpace Bool)
+    have v_baire : BaireSpace Bool := (i_1 v_finite)
+    have c_nonempty : Nonempty Bool := by
+      have h1 : Nontrivial Bool := inferInstance
+      let : Nontrivial Bool := h1
+      exact (by
+        let X := Bool
+        let h_nontrivial := h1
+        exact (inferInstance))
+    have i_2 : (BaireSpace Bool) → (Nonempty Bool) → ¬ IsMeagre (Set.univ : Set Bool) := by
+      intro h1 c1
+      exact (TopologyByExample.not_isMeagre_univ_of_baireSpace : ¬ IsMeagre (Set.univ : Set Bool))
+    have v_second_category : ¬ IsMeagre (Set.univ : Set Bool) := (i_2 v_baire c_nonempty)
+    exact v_second_category
+  have s2 : ¬ IsMeagre (Set.univ : Set TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete) := by
+    have v_finite : Finite TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete := inferInstance
+    have i_1 : (Finite TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete) → BaireSpace TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete := by
+      intro h1
+      exact (TopologyByExample.SizeTwoGapResolutions.baireSpace_of_finite : BaireSpace TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete)
+    have v_baire : BaireSpace TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete := (i_1 v_finite)
+    have c_nonempty : Nonempty TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete := ⟨(WithTopology.equiv Bool ⊤).symm false⟩
+    have i_2 : (BaireSpace TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete) → (Nonempty TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete) → ¬ IsMeagre (Set.univ : Set TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete) := by
+      intro h1 c1
+      exact (TopologyByExample.not_isMeagre_univ_of_baireSpace : ¬ IsMeagre (Set.univ : Set TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete))
+    have v_second_category : ¬ IsMeagre (Set.univ : Set TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete) := (i_2 v_baire c_nonempty)
+    exact v_second_category
+  have s3 : ¬ IsMeagre (Set.univ : Set Prop) := by
+    have v_finite : Finite Prop := inferInstance
+    have i_1 : (Finite Prop) → BaireSpace Prop := by
+      intro h1
+      exact (TopologyByExample.SizeTwoGapResolutions.baireSpace_of_finite : BaireSpace Prop)
+    have v_baire : BaireSpace Prop := (i_1 v_finite)
+    have c_nonempty : Nonempty Prop := inferInstance
+    have i_2 : (BaireSpace Prop) → (Nonempty Prop) → ¬ IsMeagre (Set.univ : Set Prop) := by
+      intro h1 c1
+      exact (TopologyByExample.not_isMeagre_univ_of_baireSpace : ¬ IsMeagre (Set.univ : Set Prop))
+    have v_second_category : ¬ IsMeagre (Set.univ : Set Prop) := (i_2 v_baire c_nonempty)
+    exact v_second_category
+  rcases TopologyByExample.SmallCardinalities.classify_pair (X := X) h2 with h | h | h
+  · exact (TopologyByExample.Homeomorph.secondCategory_iff h.some).2 s1
+  · exact (TopologyByExample.Homeomorph.secondCategory_iff h.some).2 s2
+  · exact (TopologyByExample.Homeomorph.secondCategory_iff h.some).2 s3
+-- two-point-characterisation ⇒ second-countable
+example (X : Type u) [TopologicalSpace X] [Nontrivial X] (h2 : ¬(3 ≤ Cardinal.mk X)) :
+    SecondCountableTopology X := by
+  have s1 : SecondCountableTopology Bool := by
+    have v_embeddable_in_real_line : TopologyByExample.EmbeddableInRealLine Bool := TopologyByExample.PolishSpaces.bool_embeddableInRealLine
+    have i_1 : (TopologyByExample.EmbeddableInRealLine Bool) → SecondCountableTopology Bool := by
+      intro h1
+      exact (TopologyByExample.embeddableInRealLine_secondCountable : SecondCountableTopology Bool)
+    have v_second_countable : SecondCountableTopology Bool := (i_1 v_embeddable_in_real_line)
+    exact v_second_countable
+  have s2 : SecondCountableTopology TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete := by
+    have v_finite : Finite TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete := inferInstance
+    have i_1 : (Finite TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete) → SecondCountableTopology TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete := by
+      intro h1
+      exact (inferInstance : SecondCountableTopology TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete)
+    have v_second_countable : SecondCountableTopology TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete := (i_1 v_finite)
+    exact v_second_countable
+  have s3 : SecondCountableTopology Prop := by
+    have v_finite : Finite Prop := inferInstance
+    have i_1 : (Finite Prop) → SecondCountableTopology Prop := by
+      intro h1
+      exact (inferInstance : SecondCountableTopology Prop)
+    have v_second_countable : SecondCountableTopology Prop := (i_1 v_finite)
+    exact v_second_countable
+  rcases TopologyByExample.SmallCardinalities.classify_pair (X := X) h2 with h | h | h
+  · exact (TopologyByExample.Homeomorph.secondCountableTopology_iff h.some).2 s1
+  · exact (TopologyByExample.Homeomorph.secondCountableTopology_iff h.some).2 s2
+  · exact (TopologyByExample.Homeomorph.secondCountableTopology_iff h.some).2 s3
+-- two-point-characterisation ⇒ semilocally-contractible
+example (X : Type u) [TopologicalSpace X] [Nontrivial X] (h2 : ¬(3 ≤ Cardinal.mk X)) :
+    TopologyByExample.LocalHomotopy.SemiContractible (X) := by
+  have s1 : TopologyByExample.LocalHomotopy.SemiContractible (Bool) := by
+    have v_finite : Finite Bool := by
+      have h1 : Finite Bool := inferInstance
+      let : Finite Bool := h1
+      exact (by
+        let X := Bool
+        let h_finite := h1
+        exact (inferInstance))
+    have i_1 : (Finite Bool) → AlexandrovDiscrete Bool := by
+      intro h1
+      exact (Finite.toAlexandrovDiscrete : AlexandrovDiscrete Bool)
+    have v_alexandrov : AlexandrovDiscrete Bool := (i_1 v_finite)
+    have i_2 : (AlexandrovDiscrete Bool) → TopologyByExample.BSpace Bool := by
+      intro h1
+      exact (TopologyByExample.bSpace_of_alexandrovDiscrete : TopologyByExample.BSpace Bool)
+    have v_b_space : TopologyByExample.BSpace Bool := (i_2 v_alexandrov)
+    have i_3 : (TopologyByExample.BSpace Bool) → TopologyByExample.CSpace Bool := by
+      intro h1
+      exact (TopologyByExample.cSpace_of_bSpace : TopologyByExample.CSpace Bool)
+    have v_c_space : TopologyByExample.CSpace Bool := (i_3 v_b_space)
+    have i_4 : (TopologyByExample.CSpace Bool) → LocallyContractibleSpace (Bool) := by
+      intro h1
+      exact (TopologyByExample.LocalHomotopy.lc_of_cSpace : LocallyContractibleSpace (Bool))
+    have v_lc : LocallyContractibleSpace (Bool) := (i_4 v_c_space)
+    have i_5 : (LocallyContractibleSpace (Bool)) → TopologyByExample.LocalHomotopy.SemiContractible (Bool) := by
+      intro h1
+      exact (TopologyByExample.LocalHomotopy.semi_of_lc h1 : TopologyByExample.LocalHomotopy.SemiContractible (Bool))
+    have v_semilocally_contractible : TopologyByExample.LocalHomotopy.SemiContractible (Bool) := (i_5 v_lc)
+    exact v_semilocally_contractible
+  have s2 : TopologyByExample.LocalHomotopy.SemiContractible (TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete) := by
+    have v_finite : Finite TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete := inferInstance
+    have i_1 : (Finite TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete) → CompactSpace TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete := by
+      intro h1
+      exact (Finite.compactSpace : CompactSpace TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete)
+    have v_compact : CompactSpace TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete := (i_1 v_finite)
+    have v_indiscrete : IndiscreteTopology TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete := inferInstance
+    have i_2 : (IndiscreteTopology TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete) → TopologyByExample.UltraconnectedSpace TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete := by
+      intro h1
+      exact (inferInstance : TopologyByExample.UltraconnectedSpace TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete)
+    have v_ultraconnected : TopologyByExample.UltraconnectedSpace TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete := (i_2 v_indiscrete)
+    have c_nonempty : Nonempty TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete := ⟨(WithTopology.equiv Bool ⊤).symm false⟩
+    have i_3 : (CompactSpace TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete) → (TopologyByExample.UltraconnectedSpace TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete) → (Nonempty TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete) → ContractibleSpace TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete := by
+      intro h1 h2 c1
+      exact (TopologyByExample.SpecializationContractions.compact_ultraconnected_contractible : ContractibleSpace TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete)
+    have v_contractible : ContractibleSpace TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete := (i_3 v_compact v_ultraconnected c_nonempty)
+    have i_4 : (ContractibleSpace TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete) → TopologyByExample.LocalHomotopy.WeakLocalContractible (TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete) := by
+      intro h1
+      exact (TopologyByExample.LocalHomotopy.weak_of_contractible : TopologyByExample.LocalHomotopy.WeakLocalContractible (TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete))
+    have v_weakly_locally_contractible : TopologyByExample.LocalHomotopy.WeakLocalContractible (TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete) := (i_4 v_contractible)
+    have i_5 : (TopologyByExample.LocalHomotopy.WeakLocalContractible (TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete)) → TopologyByExample.LocalHomotopy.SemiContractible (TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete) := by
+      intro h1
+      exact (TopologyByExample.LocalHomotopy.semi_of_weak h1 : TopologyByExample.LocalHomotopy.SemiContractible (TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete))
+    have v_semilocally_contractible : TopologyByExample.LocalHomotopy.SemiContractible (TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete) := (i_5 v_weakly_locally_contractible)
+    exact v_semilocally_contractible
+  have s3 : TopologyByExample.LocalHomotopy.SemiContractible (Prop) := by
+    have v_path_connected : TopologyByExample.PathPreconnectedSpace Prop := TopologyByExample.Sierpinski.pathPreconnectedSpace
+    have v_has_dispersion_point : TopologyByExample.HasDispersionPoint Prop := TopologyByExample.DispersionExamples.sierpinski_dispersion
+    have i_1 : (TopologyByExample.HasDispersionPoint Prop) → TopologyByExample.BiconnectedSpace Prop := by
+      intro h1
+      exact (inferInstance : TopologyByExample.BiconnectedSpace Prop)
+    have v_biconnected : TopologyByExample.BiconnectedSpace Prop := (i_1 v_has_dispersion_point)
+    have c_nonempty : Nonempty Prop := inferInstance
+    have i_2 : (TopologyByExample.PathPreconnectedSpace Prop) → (TopologyByExample.BiconnectedSpace Prop) → (Nonempty Prop) → ContractibleSpace Prop := by
+      intro h1 h2 c1
+      exact (TopologyByExample.BiconnectedSpace.contractible : ContractibleSpace Prop)
+    have v_contractible : ContractibleSpace Prop := (i_2 v_path_connected v_biconnected c_nonempty)
+    have i_3 : (ContractibleSpace Prop) → TopologyByExample.LocalHomotopy.WeakLocalContractible (Prop) := by
+      intro h1
+      exact (TopologyByExample.LocalHomotopy.weak_of_contractible : TopologyByExample.LocalHomotopy.WeakLocalContractible (Prop))
+    have v_weakly_locally_contractible : TopologyByExample.LocalHomotopy.WeakLocalContractible (Prop) := (i_3 v_contractible)
+    have i_4 : (TopologyByExample.LocalHomotopy.WeakLocalContractible (Prop)) → TopologyByExample.LocalHomotopy.SemiContractible (Prop) := by
+      intro h1
+      exact (TopologyByExample.LocalHomotopy.semi_of_weak h1 : TopologyByExample.LocalHomotopy.SemiContractible (Prop))
+    have v_semilocally_contractible : TopologyByExample.LocalHomotopy.SemiContractible (Prop) := (i_4 v_weakly_locally_contractible)
+    exact v_semilocally_contractible
+  rcases TopologyByExample.SmallCardinalities.classify_pair (X := X) h2 with h | h | h
+  · exact (TopologyByExample.LocalHomotopy.SemiContractible.congr h.some).2 s1
+  · exact (TopologyByExample.LocalHomotopy.SemiContractible.congr h.some).2 s2
+  · exact (TopologyByExample.LocalHomotopy.SemiContractible.congr h.some).2 s3
+-- two-point-characterisation ⇒ semilocally-simply-connected
+example (X : Type u) [TopologicalSpace X] [Nontrivial X] (h2 : ¬(3 ≤ Cardinal.mk X)) :
+    TopologyByExample.LocalHomotopy.SemiSimple (X) := by
+  have s1 : TopologyByExample.LocalHomotopy.SemiSimple (Bool) := by
+    have v_discrete : DiscreteTopology Bool := by
+      exact (by
+        let X := Bool
+        exact (inferInstance))
+    have i_1 : (DiscreteTopology Bool) → ∃ o : LinearOrder Bool, @OrderTopology Bool _ o.toPreorder := by
+      intro h1
+      exact (TopologyByExample.discrete_linearlyOrderable : ∃ o : LinearOrder Bool, @OrderTopology Bool _ o.toPreorder)
+    have v_linearly_orderable : ∃ o : LinearOrder Bool, @OrderTopology Bool _ o.toPreorder := (i_1 v_discrete)
+    have i_2 : (∃ o : LinearOrder Bool, @OrderTopology Bool _ o.toPreorder) → TopologyByExample.LocallyOrderableSpace Bool := by
+      intro h1
+      exact (TopologyByExample.LocallyOrderableSpace.of_orderable h1 : TopologyByExample.LocallyOrderableSpace Bool)
+    have v_locally_orderable : TopologyByExample.LocallyOrderableSpace Bool := (i_2 v_linearly_orderable)
+    have i_3 : (TopologyByExample.LocallyOrderableSpace Bool) → TopologyByExample.LocalHomotopy.SemiSimple (Bool) := by
+      intro h1
+      exact (TopologyByExample.LocalHomotopy.semiSimple_of_locallyOrderable : TopologyByExample.LocalHomotopy.SemiSimple (Bool))
+    have v_semilocally_simply_connected : TopologyByExample.LocalHomotopy.SemiSimple (Bool) := (i_3 v_locally_orderable)
+    exact v_semilocally_simply_connected
+  have s2 : TopologyByExample.LocalHomotopy.SemiSimple (TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete) := by
+    have v_indiscrete : IndiscreteTopology TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete := inferInstance
+    have i_1 : (IndiscreteTopology TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete) → ZeroDimensionalSpace TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete := by
+      intro h1
+      exact (inferInstance : ZeroDimensionalSpace TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete)
+    have v_zero_dimensional : ZeroDimensionalSpace TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete := (i_1 v_indiscrete)
+    have i_2 : (ZeroDimensionalSpace TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete) → TopologyByExample.FiniteFundamentalGroupSpace TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete := by
+      intro h1
+      exact (TopologyByExample.LocalHomotopy.finite_of_zeroDimensional : TopologyByExample.FiniteFundamentalGroupSpace TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete)
+    have v_finite_fundamental_group : TopologyByExample.FiniteFundamentalGroupSpace TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete := (i_2 v_zero_dimensional)
+    have i_3 : (ZeroDimensionalSpace TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete) → TopologyByExample.TorsionFreeFundamentalGroupSpace TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete := by
+      intro h1
+      exact (TopologyByExample.LocalHomotopy.torsionFree_of_zeroDimensional : TopologyByExample.TorsionFreeFundamentalGroupSpace TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete)
+    have v_torsion_free_fundamental_group : TopologyByExample.TorsionFreeFundamentalGroupSpace TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete := (i_3 v_zero_dimensional)
+    have i_4 : (TopologyByExample.FiniteFundamentalGroupSpace TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete) → (TopologyByExample.TorsionFreeFundamentalGroupSpace TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete) → TopologyByExample.LocalHomotopy.SemiSimple (TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete) := by
+      intro h1 h2
+      exact (TopologyByExample.LocalHomotopy.semiSimple_of_finite_torsionFree : TopologyByExample.LocalHomotopy.SemiSimple (TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete))
+    have v_semilocally_simply_connected : TopologyByExample.LocalHomotopy.SemiSimple (TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete) := (i_4 v_finite_fundamental_group v_torsion_free_fundamental_group)
+    exact v_semilocally_simply_connected
+  have s3 : TopologyByExample.LocalHomotopy.SemiSimple (Prop) := by
+    have v_almost_discrete : TopologyByExample.AlmostDiscreteSpace Prop := TopologyByExample.sierpinski_almost
+    have i_1 : (TopologyByExample.AlmostDiscreteSpace Prop) → TopologyByExample.LocalHomotopy.SemiSimple (Prop) := by
+      intro h1
+      exact (TopologyByExample.LocalHomotopy.semiSimple_of_almost : TopologyByExample.LocalHomotopy.SemiSimple (Prop))
+    have v_semilocally_simply_connected : TopologyByExample.LocalHomotopy.SemiSimple (Prop) := (i_1 v_almost_discrete)
+    exact v_semilocally_simply_connected
+  rcases TopologyByExample.SmallCardinalities.classify_pair (X := X) h2 with h | h | h
+  · exact (TopologyByExample.LocalHomotopy.SemiSimple.congr h.some).2 s1
+  · exact (TopologyByExample.LocalHomotopy.SemiSimple.congr h.some).2 s2
+  · exact (TopologyByExample.LocalHomotopy.SemiSimple.congr h.some).2 s3
+-- two-point-characterisation ⇒ separable
+example (X : Type u) [TopologicalSpace X] [Nontrivial X] (h2 : ¬(3 ≤ Cardinal.mk X)) :
+    TopologicalSpace.SeparableSpace X := by
+  have s1 : TopologicalSpace.SeparableSpace Bool := by
+    have v_embeddable_in_real_line : TopologyByExample.EmbeddableInRealLine Bool := TopologyByExample.PolishSpaces.bool_embeddableInRealLine
+    have i_1 : (TopologyByExample.EmbeddableInRealLine Bool) → SecondCountableTopology Bool := by
+      intro h1
+      exact (TopologyByExample.embeddableInRealLine_secondCountable : SecondCountableTopology Bool)
+    have v_second_countable : SecondCountableTopology Bool := (i_1 v_embeddable_in_real_line)
+    have i_2 : (SecondCountableTopology Bool) → TopologicalSpace.SeparableSpace Bool := by
+      intro h1
+      exact (inferInstance : TopologicalSpace.SeparableSpace Bool)
+    have v_separable : TopologicalSpace.SeparableSpace Bool := (i_2 v_second_countable)
+    exact v_separable
+  have s2 : TopologicalSpace.SeparableSpace TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete := by
+    have v_finite : Finite TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete := inferInstance
+    have i_1 : (Finite TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete) → SecondCountableTopology TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete := by
+      intro h1
+      exact (inferInstance : SecondCountableTopology TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete)
+    have v_second_countable : SecondCountableTopology TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete := (i_1 v_finite)
+    have i_2 : (SecondCountableTopology TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete) → TopologicalSpace.SeparableSpace TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete := by
+      intro h1
+      exact (inferInstance : TopologicalSpace.SeparableSpace TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete)
+    have v_separable : TopologicalSpace.SeparableSpace TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete := (i_2 v_second_countable)
+    exact v_separable
+  have s3 : TopologicalSpace.SeparableSpace Prop := by
+    have v_finite : Finite Prop := inferInstance
+    have i_1 : (Finite Prop) → SecondCountableTopology Prop := by
+      intro h1
+      exact (inferInstance : SecondCountableTopology Prop)
+    have v_second_countable : SecondCountableTopology Prop := (i_1 v_finite)
+    have i_2 : (SecondCountableTopology Prop) → TopologicalSpace.SeparableSpace Prop := by
+      intro h1
+      exact (inferInstance : TopologicalSpace.SeparableSpace Prop)
+    have v_separable : TopologicalSpace.SeparableSpace Prop := (i_2 v_second_countable)
+    exact v_separable
+  rcases TopologyByExample.SmallCardinalities.classify_pair (X := X) h2 with h | h | h
+  · exact (TopologyByExample.Homeomorph.separableSpace_iff h.some).2 s1
+  · exact (TopologyByExample.Homeomorph.separableSpace_iff h.some).2 s2
+  · exact (TopologyByExample.Homeomorph.separableSpace_iff h.some).2 s3
+-- two-point-characterisation ⇒ sequential
+example (X : Type u) [TopologicalSpace X] [Nontrivial X] (h2 : ¬(3 ≤ Cardinal.mk X)) :
+    SequentialSpace X := by
+  have s1 : SequentialSpace Bool := by
+    have v_discrete : DiscreteTopology Bool := by
+      exact (by
+        let X := Bool
+        exact (inferInstance))
+    have i_1 : (DiscreteTopology Bool) → TopologyByExample.CWComplexSpace Bool := by
+      intro h1
+      exact (TopologyByExample.CWComplexes.discrete_cwComplexSpace : TopologyByExample.CWComplexSpace Bool)
+    have v_cw_complex : TopologyByExample.CWComplexSpace Bool := (i_1 v_discrete)
+    have i_2 : (TopologyByExample.CWComplexSpace Bool) → SequentialSpace Bool := by
+      intro h1
+      exact (TopologyByExample.CWComplexes.cw_sequential : SequentialSpace Bool)
+    have v_sequential : SequentialSpace Bool := (i_2 v_cw_complex)
+    exact v_sequential
+  have s2 : SequentialSpace TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete := by
+    have v_finite : Finite TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete := inferInstance
+    have i_1 : (Finite TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete) → Countable TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete := by
+      intro h1
+      exact (inferInstance : Countable TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete)
+    have v_countable : Countable TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete := (i_1 v_finite)
+    have i_2 : (Finite TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete) → TopologyByExample.ScottTopologySpace TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete := by
+      intro h1
+      exact (TopologyByExample.finite_scottTopologySpace : TopologyByExample.ScottTopologySpace TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete)
+    have v_scott : TopologyByExample.ScottTopologySpace TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete := (i_2 v_finite)
+    have i_3 : (Countable TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete) → (TopologyByExample.ScottTopologySpace TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete) → SequentialSpace TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete := by
+      intro h1 h2
+      exact (TopologyByExample.ScottCompleteLattice.sequential_of_countable_scott : SequentialSpace TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete)
+    have v_sequential : SequentialSpace TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete := (i_3 v_countable v_scott)
+    exact v_sequential
+  have s3 : SequentialSpace Prop := by
+    have v_finite : Finite Prop := inferInstance
+    have i_1 : (Finite Prop) → Countable Prop := by
+      intro h1
+      exact (inferInstance : Countable Prop)
+    have v_countable : Countable Prop := (i_1 v_finite)
+    have i_2 : (Finite Prop) → TopologyByExample.ScottTopologySpace Prop := by
+      intro h1
+      exact (TopologyByExample.finite_scottTopologySpace : TopologyByExample.ScottTopologySpace Prop)
+    have v_scott : TopologyByExample.ScottTopologySpace Prop := (i_2 v_finite)
+    have i_3 : (Countable Prop) → (TopologyByExample.ScottTopologySpace Prop) → SequentialSpace Prop := by
+      intro h1 h2
+      exact (TopologyByExample.ScottCompleteLattice.sequential_of_countable_scott : SequentialSpace Prop)
+    have v_sequential : SequentialSpace Prop := (i_3 v_countable v_scott)
+    exact v_sequential
+  rcases TopologyByExample.SmallCardinalities.classify_pair (X := X) h2 with h | h | h
+  · exact (TopologyByExample.Homeomorph.sequentialSpace_iff h.some).2 s1
+  · exact (TopologyByExample.Homeomorph.sequentialSpace_iff h.some).2 s2
+  · exact (TopologyByExample.Homeomorph.sequentialSpace_iff h.some).2 s3
+-- two-point-characterisation ⇒ sequentially-compact
+example (X : Type u) [TopologicalSpace X] [Nontrivial X] (h2 : ¬(3 ≤ Cardinal.mk X)) :
+    SeqCompactSpace X := by
+  have s1 : SeqCompactSpace Bool := by
+    have v_finite : Finite Bool := by
+      have h1 : Finite Bool := inferInstance
+      let : Finite Bool := h1
+      exact (by
+        let X := Bool
+        let h_finite := h1
+        exact (inferInstance))
+    have i_1 : (Finite Bool) → CompactSpace Bool := by
+      intro h1
+      exact (Finite.compactSpace : CompactSpace Bool)
+    have v_compact : CompactSpace Bool := (i_1 v_finite)
+    have v_discrete : DiscreteTopology Bool := by
+      exact (by
+        let X := Bool
+        exact (inferInstance))
+    have i_2 : (DiscreteTopology Bool) → TopologyByExample.ScatteredSpace Bool := by
+      intro h1
+      exact (inferInstance : TopologyByExample.ScatteredSpace Bool)
+    have v_scattered : TopologyByExample.ScatteredSpace Bool := (i_2 v_discrete)
+    have i_3 : (CompactSpace Bool) → (TopologyByExample.ScatteredSpace Bool) → SeqCompactSpace Bool := by
+      intro h1 h2
+      exact (TopologyByExample.OpenProblemTheorems.seqCompactSpace_of_compact_scattered : SeqCompactSpace Bool)
+    have v_sequentially_compact : SeqCompactSpace Bool := (i_3 v_compact v_scattered)
+    exact v_sequentially_compact
+  have s2 : SeqCompactSpace TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete := by
+    have v_indiscrete : IndiscreteTopology TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete := inferInstance
+    have i_1 : (IndiscreteTopology TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete) → SeqCompactSpace TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete := by
+      intro h1
+      exact (inferInstance : SeqCompactSpace TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete)
+    have v_sequentially_compact : SeqCompactSpace TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete := (i_1 v_indiscrete)
+    exact v_sequentially_compact
+  have s3 : SeqCompactSpace Prop := by
+    have v_finite : Finite Prop := inferInstance
+    have i_1 : (Finite Prop) → CompactSpace Prop := by
+      intro h1
+      exact (Finite.compactSpace : CompactSpace Prop)
+    have v_compact : CompactSpace Prop := (i_1 v_finite)
+    have v_almost_discrete : TopologyByExample.AlmostDiscreteSpace Prop := TopologyByExample.sierpinski_almost
+    have i_2 : (TopologyByExample.AlmostDiscreteSpace Prop) → TopologyByExample.ScatteredSpace Prop := by
+      intro h1
+      exact (TopologyByExample.SampleTrivialResolutions.scattered_of_almostDiscrete : TopologyByExample.ScatteredSpace Prop)
+    have v_scattered : TopologyByExample.ScatteredSpace Prop := (i_2 v_almost_discrete)
+    have i_3 : (CompactSpace Prop) → (TopologyByExample.ScatteredSpace Prop) → SeqCompactSpace Prop := by
+      intro h1 h2
+      exact (TopologyByExample.OpenProblemTheorems.seqCompactSpace_of_compact_scattered : SeqCompactSpace Prop)
+    have v_sequentially_compact : SeqCompactSpace Prop := (i_3 v_compact v_scattered)
+    exact v_sequentially_compact
+  rcases TopologyByExample.SmallCardinalities.classify_pair (X := X) h2 with h | h | h
+  · exact (TopologyByExample.Homeomorph.seqCompactSpace_iff h.some).2 s1
+  · exact (TopologyByExample.Homeomorph.seqCompactSpace_iff h.some).2 s2
+  · exact (TopologyByExample.Homeomorph.seqCompactSpace_iff h.some).2 s3
+-- two-point-characterisation ⇒ shrinking
+example (X : Type u) [TopologicalSpace X] [Nontrivial X] (h2 : ¬(3 ≤ Cardinal.mk X)) :
+    TopologyByExample.ShrinkingSpace X := by
+  have s1 : TopologyByExample.ShrinkingSpace Bool := by
+    have v_discrete : DiscreteTopology Bool := by
+      exact (by
+        let X := Bool
+        exact (inferInstance))
+    have i_1 : (DiscreteTopology Bool) → TopologyByExample.FullyT4Space Bool := by
+      intro h1
+      exact (inferInstance : TopologyByExample.FullyT4Space Bool)
+    have v_fully_t4 : TopologyByExample.FullyT4Space Bool := (i_1 v_discrete)
+    have i_2 : (TopologyByExample.FullyT4Space Bool) → NormalSpace Bool := by
+      intro h1
+      exact (inferInstance : NormalSpace Bool)
+    have v_normal : NormalSpace Bool := (i_2 v_fully_t4)
+    have i_3 : (DiscreteTopology Bool) → TopologicalSpace.MetrizableSpace Bool := by
+      intro h1
+      exact (inferInstance : TopologicalSpace.MetrizableSpace Bool)
+    have v_metrizable : TopologicalSpace.MetrizableSpace Bool := (i_3 v_discrete)
+    have i_4 : (TopologicalSpace.MetrizableSpace Bool) → ParacompactSpace Bool := by
+      intro h1
+      exact (TopologyByExample.paracompactSpace_of_pseudoMetrizableSpace : ParacompactSpace Bool)
+    have v_paracompact : ParacompactSpace Bool := (i_4 v_metrizable)
+    have i_5 : (NormalSpace Bool) → (ParacompactSpace Bool) → TopologyByExample.ShrinkingSpace Bool := by
+      intro h1 h2
+      exact (TopologyByExample.shrinking_of_normal_paracompact : TopologyByExample.ShrinkingSpace Bool)
+    have v_shrinking : TopologyByExample.ShrinkingSpace Bool := (i_5 v_normal v_paracompact)
+    exact v_shrinking
+  have s2 : TopologyByExample.ShrinkingSpace TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete := by
+    have v_indiscrete : IndiscreteTopology TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete := inferInstance
+    have i_1 : (IndiscreteTopology TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete) → TopologyByExample.UltraconnectedSpace TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete := by
+      intro h1
+      exact (inferInstance : TopologyByExample.UltraconnectedSpace TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete)
+    have v_ultraconnected : TopologyByExample.UltraconnectedSpace TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete := (i_1 v_indiscrete)
+    have i_2 : (TopologyByExample.UltraconnectedSpace TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete) → NormalSpace TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete := by
+      intro h1
+      exact (inferInstance : NormalSpace TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete)
+    have v_normal : NormalSpace TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete := (i_2 v_ultraconnected)
+    have v_finite : Finite TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete := inferInstance
+    have i_3 : (Finite TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete) → CompactSpace TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete := by
+      intro h1
+      exact (Finite.compactSpace : CompactSpace TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete)
+    have v_compact : CompactSpace TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete := (i_3 v_finite)
+    have i_4 : (CompactSpace TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete) → ParacompactSpace TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete := by
+      intro h1
+      exact (TopologyByExample.paracompactSpace_of_compactSpace : ParacompactSpace TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete)
+    have v_paracompact : ParacompactSpace TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete := (i_4 v_compact)
+    have i_5 : (NormalSpace TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete) → (ParacompactSpace TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete) → TopologyByExample.ShrinkingSpace TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete := by
+      intro h1 h2
+      exact (TopologyByExample.shrinking_of_normal_paracompact : TopologyByExample.ShrinkingSpace TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete)
+    have v_shrinking : TopologyByExample.ShrinkingSpace TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete := (i_5 v_normal v_paracompact)
+    exact v_shrinking
+  have s3 : TopologyByExample.ShrinkingSpace Prop := by
+    have v_completely_normal : CompletelyNormalSpace Prop := inferInstance
+    have i_1 : (CompletelyNormalSpace Prop) → NormalSpace Prop := by
+      intro h1
+      exact (inferInstance : NormalSpace Prop)
+    have v_normal : NormalSpace Prop := (i_1 v_completely_normal)
+    have v_finite : Finite Prop := inferInstance
+    have i_2 : (Finite Prop) → CompactSpace Prop := by
+      intro h1
+      exact (Finite.compactSpace : CompactSpace Prop)
+    have v_compact : CompactSpace Prop := (i_2 v_finite)
+    have i_3 : (CompactSpace Prop) → ParacompactSpace Prop := by
+      intro h1
+      exact (TopologyByExample.paracompactSpace_of_compactSpace : ParacompactSpace Prop)
+    have v_paracompact : ParacompactSpace Prop := (i_3 v_compact)
+    have i_4 : (NormalSpace Prop) → (ParacompactSpace Prop) → TopologyByExample.ShrinkingSpace Prop := by
+      intro h1 h2
+      exact (TopologyByExample.shrinking_of_normal_paracompact : TopologyByExample.ShrinkingSpace Prop)
+    have v_shrinking : TopologyByExample.ShrinkingSpace Prop := (i_4 v_normal v_paracompact)
+    exact v_shrinking
+  rcases TopologyByExample.SmallCardinalities.classify_pair (X := X) h2 with h | h | h
+  · exact (TopologyByExample.Homeomorph.shrinking_iff h.some).2 s1
+  · exact (TopologyByExample.Homeomorph.shrinking_iff h.some).2 s2
+  · exact (TopologyByExample.Homeomorph.shrinking_iff h.some).2 s3
+-- two-point-characterisation ⇒ sigma-compact
+example (X : Type u) [TopologicalSpace X] [Nontrivial X] (h2 : ¬(3 ≤ Cardinal.mk X)) :
+    SigmaCompactSpace X := by
+  have s1 : SigmaCompactSpace Bool := by
+    have v_finite : Finite Bool := by
+      have h1 : Finite Bool := inferInstance
+      let : Finite Bool := h1
+      exact (by
+        let X := Bool
+        let h_finite := h1
+        exact (inferInstance))
+    have i_1 : (Finite Bool) → CompactSpace Bool := by
+      intro h1
+      exact (Finite.compactSpace : CompactSpace Bool)
+    have v_compact : CompactSpace Bool := (i_1 v_finite)
+    have i_2 : (CompactSpace Bool) → SigmaCompactSpace Bool := by
+      intro h1
+      exact (inferInstance : SigmaCompactSpace Bool)
+    have v_sigma_compact : SigmaCompactSpace Bool := (i_2 v_compact)
+    exact v_sigma_compact
+  have s2 : SigmaCompactSpace TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete := by
+    have v_finite : Finite TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete := inferInstance
+    have i_1 : (Finite TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete) → CompactSpace TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete := by
+      intro h1
+      exact (Finite.compactSpace : CompactSpace TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete)
+    have v_compact : CompactSpace TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete := (i_1 v_finite)
+    have i_2 : (CompactSpace TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete) → SigmaCompactSpace TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete := by
+      intro h1
+      exact (inferInstance : SigmaCompactSpace TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete)
+    have v_sigma_compact : SigmaCompactSpace TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete := (i_2 v_compact)
+    exact v_sigma_compact
+  have s3 : SigmaCompactSpace Prop := by
+    have v_finite : Finite Prop := inferInstance
+    have i_1 : (Finite Prop) → CompactSpace Prop := by
+      intro h1
+      exact (Finite.compactSpace : CompactSpace Prop)
+    have v_compact : CompactSpace Prop := (i_1 v_finite)
+    have i_2 : (CompactSpace Prop) → SigmaCompactSpace Prop := by
+      intro h1
+      exact (inferInstance : SigmaCompactSpace Prop)
+    have v_sigma_compact : SigmaCompactSpace Prop := (i_2 v_compact)
+    exact v_sigma_compact
+  rcases TopologyByExample.SmallCardinalities.classify_pair (X := X) h2 with h | h | h
+  · exact (TopologyByExample.Homeomorph.sigmaCompactSpace_iff h.some).2 s1
+  · exact (TopologyByExample.Homeomorph.sigmaCompactSpace_iff h.some).2 s2
+  · exact (TopologyByExample.Homeomorph.sigmaCompactSpace_iff h.some).2 s3
+-- two-point-characterisation ⇒ sigma-locally-compact
+example (X : Type u) [TopologicalSpace X] [Nontrivial X] (h2 : ¬(3 ≤ Cardinal.mk X)) :
+    SigmaCompactSpace X ∧ WeaklyLocallyCompactSpace X := by
+  have s1 : SigmaCompactSpace Bool ∧ WeaklyLocallyCompactSpace Bool := by
+    have v_finite : Finite Bool := by
+      have h1 : Finite Bool := inferInstance
+      let : Finite Bool := h1
+      exact (by
+        let X := Bool
+        let h_finite := h1
+        exact (inferInstance))
+    have i_1 : (Finite Bool) → CompactSpace Bool := by
+      intro h1
+      exact (Finite.compactSpace : CompactSpace Bool)
+    have v_compact : CompactSpace Bool := (i_1 v_finite)
+    have i_2 : (CompactSpace Bool) → SigmaCompactSpace Bool := by
+      intro h1
+      exact (inferInstance : SigmaCompactSpace Bool)
+    have v_sigma_compact : SigmaCompactSpace Bool := (i_2 v_compact)
+    have v_discrete : DiscreteTopology Bool := by
+      exact (by
+        let X := Bool
+        exact (inferInstance))
+    have i_3 : (DiscreteTopology Bool) → WeaklyLocallyCompactSpace Bool := by
+      intro h1
+      exact (inferInstance : WeaklyLocallyCompactSpace Bool)
+    have v_weakly_locally_compact : WeaklyLocallyCompactSpace Bool := (i_3 v_discrete)
+    have i_4 : (SigmaCompactSpace Bool) → (WeaklyLocallyCompactSpace Bool) → SigmaCompactSpace Bool ∧ WeaklyLocallyCompactSpace Bool := by
+      intro h1 h2
+      exact (TopologyByExample.sigmaLocallyCompact_of_sigmaCompactSpace_of_weaklyLocallyCompactSpace : SigmaCompactSpace Bool ∧ WeaklyLocallyCompactSpace Bool)
+    have v_sigma_locally_compact : SigmaCompactSpace Bool ∧ WeaklyLocallyCompactSpace Bool := (i_4 v_sigma_compact v_weakly_locally_compact)
+    exact v_sigma_locally_compact
+  have s2 : SigmaCompactSpace TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete ∧ WeaklyLocallyCompactSpace TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete := by
+    have v_finite : Finite TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete := inferInstance
+    have i_1 : (Finite TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete) → CompactSpace TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete := by
+      intro h1
+      exact (Finite.compactSpace : CompactSpace TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete)
+    have v_compact : CompactSpace TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete := (i_1 v_finite)
+    have i_2 : (CompactSpace TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete) → SigmaCompactSpace TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete := by
+      intro h1
+      exact (inferInstance : SigmaCompactSpace TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete)
+    have v_sigma_compact : SigmaCompactSpace TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete := (i_2 v_compact)
+    have i_3 : (CompactSpace TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete) → WeaklyLocallyCompactSpace TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete := by
+      intro h1
+      exact (inferInstance : WeaklyLocallyCompactSpace TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete)
+    have v_weakly_locally_compact : WeaklyLocallyCompactSpace TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete := (i_3 v_compact)
+    have i_4 : (SigmaCompactSpace TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete) → (WeaklyLocallyCompactSpace TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete) → SigmaCompactSpace TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete ∧ WeaklyLocallyCompactSpace TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete := by
+      intro h1 h2
+      exact (TopologyByExample.sigmaLocallyCompact_of_sigmaCompactSpace_of_weaklyLocallyCompactSpace : SigmaCompactSpace TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete ∧ WeaklyLocallyCompactSpace TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete)
+    have v_sigma_locally_compact : SigmaCompactSpace TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete ∧ WeaklyLocallyCompactSpace TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete := (i_4 v_sigma_compact v_weakly_locally_compact)
+    exact v_sigma_locally_compact
+  have s3 : SigmaCompactSpace Prop ∧ WeaklyLocallyCompactSpace Prop := by
+    have v_finite : Finite Prop := inferInstance
+    have i_1 : (Finite Prop) → CompactSpace Prop := by
+      intro h1
+      exact (Finite.compactSpace : CompactSpace Prop)
+    have v_compact : CompactSpace Prop := (i_1 v_finite)
+    have i_2 : (CompactSpace Prop) → SigmaCompactSpace Prop := by
+      intro h1
+      exact (inferInstance : SigmaCompactSpace Prop)
+    have v_sigma_compact : SigmaCompactSpace Prop := (i_2 v_compact)
+    have i_3 : (CompactSpace Prop) → WeaklyLocallyCompactSpace Prop := by
+      intro h1
+      exact (inferInstance : WeaklyLocallyCompactSpace Prop)
+    have v_weakly_locally_compact : WeaklyLocallyCompactSpace Prop := (i_3 v_compact)
+    have i_4 : (SigmaCompactSpace Prop) → (WeaklyLocallyCompactSpace Prop) → SigmaCompactSpace Prop ∧ WeaklyLocallyCompactSpace Prop := by
+      intro h1 h2
+      exact (TopologyByExample.sigmaLocallyCompact_of_sigmaCompactSpace_of_weaklyLocallyCompactSpace : SigmaCompactSpace Prop ∧ WeaklyLocallyCompactSpace Prop)
+    have v_sigma_locally_compact : SigmaCompactSpace Prop ∧ WeaklyLocallyCompactSpace Prop := (i_4 v_sigma_compact v_weakly_locally_compact)
+    exact v_sigma_locally_compact
+  rcases TopologyByExample.SmallCardinalities.classify_pair (X := X) h2 with h | h | h
+  · exact (TopologyByExample.Homeomorph.sigmaLocallyCompact_iff h.some).2 s1
+  · exact (TopologyByExample.Homeomorph.sigmaLocallyCompact_iff h.some).2 s2
+  · exact (TopologyByExample.Homeomorph.sigmaLocallyCompact_iff h.some).2 s3
+-- two-point-characterisation ⇒ sigma-locally-finite-base
+example (X : Type u) [TopologicalSpace X] [Nontrivial X] (h2 : ¬(3 ≤ Cardinal.mk X)) :
+    TopologyByExample.SigmaLocallyFiniteBase X := by
+  have s1 : TopologyByExample.SigmaLocallyFiniteBase Bool := by
+    have v_discrete : DiscreteTopology Bool := by
+      exact (by
+        let X := Bool
+        exact (inferInstance))
+    have i_1 : (DiscreteTopology Bool) → TopologyByExample.SigmaLocallyFiniteBase Bool := by
+      intro h1
+      exact (inferInstance : TopologyByExample.SigmaLocallyFiniteBase Bool)
+    have v_sigma_locally_finite_base : TopologyByExample.SigmaLocallyFiniteBase Bool := (i_1 v_discrete)
+    exact v_sigma_locally_finite_base
+  have s2 : TopologyByExample.SigmaLocallyFiniteBase TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete := by
+    have v_finite : Finite TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete := inferInstance
+    have i_1 : (Finite TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete) → SecondCountableTopology TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete := by
+      intro h1
+      exact (inferInstance : SecondCountableTopology TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete)
+    have v_second_countable : SecondCountableTopology TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete := (i_1 v_finite)
+    have i_2 : (SecondCountableTopology TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete) → TopologyByExample.SigmaLocallyFiniteBase TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete := by
+      intro h1
+      exact (inferInstance : TopologyByExample.SigmaLocallyFiniteBase TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete)
+    have v_sigma_locally_finite_base : TopologyByExample.SigmaLocallyFiniteBase TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete := (i_2 v_second_countable)
+    exact v_sigma_locally_finite_base
+  have s3 : TopologyByExample.SigmaLocallyFiniteBase Prop := by
+    have v_finite : Finite Prop := inferInstance
+    have i_1 : (Finite Prop) → SecondCountableTopology Prop := by
+      intro h1
+      exact (inferInstance : SecondCountableTopology Prop)
+    have v_second_countable : SecondCountableTopology Prop := (i_1 v_finite)
+    have i_2 : (SecondCountableTopology Prop) → TopologyByExample.SigmaLocallyFiniteBase Prop := by
+      intro h1
+      exact (inferInstance : TopologyByExample.SigmaLocallyFiniteBase Prop)
+    have v_sigma_locally_finite_base : TopologyByExample.SigmaLocallyFiniteBase Prop := (i_2 v_second_countable)
+    exact v_sigma_locally_finite_base
+  rcases TopologyByExample.SmallCardinalities.classify_pair (X := X) h2 with h | h | h
+  · exact (TopologyByExample.Homeomorph.sigmaLocallyFiniteBase_iff h.some).2 s1
+  · exact (TopologyByExample.Homeomorph.sigmaLocallyFiniteBase_iff h.some).2 s2
+  · exact (TopologyByExample.Homeomorph.sigmaLocallyFiniteBase_iff h.some).2 s3
+-- two-point-characterisation ⇒ sigma-locally-finite-k-network
+example (X : Type u) [TopologicalSpace X] [Nontrivial X] (h2 : ¬(3 ≤ Cardinal.mk X)) :
+    TopologyByExample.SigmaLocallyFiniteKNetwork X := by
+  have s1 : TopologyByExample.SigmaLocallyFiniteKNetwork Bool := by
+    have v_discrete : DiscreteTopology Bool := by
+      exact (by
+        let X := Bool
+        exact (inferInstance))
+    have i_1 : (DiscreteTopology Bool) → TopologyByExample.SigmaLocallyFiniteBase Bool := by
+      intro h1
+      exact (inferInstance : TopologyByExample.SigmaLocallyFiniteBase Bool)
+    have v_sigma_locally_finite_base : TopologyByExample.SigmaLocallyFiniteBase Bool := (i_1 v_discrete)
+    have i_2 : (TopologyByExample.SigmaLocallyFiniteBase Bool) → TopologyByExample.SigmaLocallyFiniteKNetwork Bool := by
+      intro h1
+      exact (TopologyByExample.SigmaLocallyFiniteKNetwork.of_basis : TopologyByExample.SigmaLocallyFiniteKNetwork Bool)
+    have v_sigma_locally_finite_k_network : TopologyByExample.SigmaLocallyFiniteKNetwork Bool := (i_2 v_sigma_locally_finite_base)
+    exact v_sigma_locally_finite_k_network
+  have s2 : TopologyByExample.SigmaLocallyFiniteKNetwork TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete := by
+    have v_finite : Finite TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete := inferInstance
+    have i_1 : (Finite TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete) → SecondCountableTopology TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete := by
+      intro h1
+      exact (inferInstance : SecondCountableTopology TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete)
+    have v_second_countable : SecondCountableTopology TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete := (i_1 v_finite)
+    have i_2 : (SecondCountableTopology TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete) → TopologyByExample.SigmaLocallyFiniteBase TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete := by
+      intro h1
+      exact (inferInstance : TopologyByExample.SigmaLocallyFiniteBase TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete)
+    have v_sigma_locally_finite_base : TopologyByExample.SigmaLocallyFiniteBase TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete := (i_2 v_second_countable)
+    have i_3 : (TopologyByExample.SigmaLocallyFiniteBase TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete) → TopologyByExample.SigmaLocallyFiniteKNetwork TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete := by
+      intro h1
+      exact (TopologyByExample.SigmaLocallyFiniteKNetwork.of_basis : TopologyByExample.SigmaLocallyFiniteKNetwork TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete)
+    have v_sigma_locally_finite_k_network : TopologyByExample.SigmaLocallyFiniteKNetwork TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete := (i_3 v_sigma_locally_finite_base)
+    exact v_sigma_locally_finite_k_network
+  have s3 : TopologyByExample.SigmaLocallyFiniteKNetwork Prop := by
+    have v_finite : Finite Prop := inferInstance
+    have i_1 : (Finite Prop) → SecondCountableTopology Prop := by
+      intro h1
+      exact (inferInstance : SecondCountableTopology Prop)
+    have v_second_countable : SecondCountableTopology Prop := (i_1 v_finite)
+    have i_2 : (SecondCountableTopology Prop) → TopologyByExample.SigmaLocallyFiniteBase Prop := by
+      intro h1
+      exact (inferInstance : TopologyByExample.SigmaLocallyFiniteBase Prop)
+    have v_sigma_locally_finite_base : TopologyByExample.SigmaLocallyFiniteBase Prop := (i_2 v_second_countable)
+    have i_3 : (TopologyByExample.SigmaLocallyFiniteBase Prop) → TopologyByExample.SigmaLocallyFiniteKNetwork Prop := by
+      intro h1
+      exact (TopologyByExample.SigmaLocallyFiniteKNetwork.of_basis : TopologyByExample.SigmaLocallyFiniteKNetwork Prop)
+    have v_sigma_locally_finite_k_network : TopologyByExample.SigmaLocallyFiniteKNetwork Prop := (i_3 v_sigma_locally_finite_base)
+    exact v_sigma_locally_finite_k_network
+  rcases TopologyByExample.SmallCardinalities.classify_pair (X := X) h2 with h | h | h
+  · exact (TopologyByExample.SigmaLocallyFiniteKNetwork.invariant h.some).2 s1
+  · exact (TopologyByExample.SigmaLocallyFiniteKNetwork.invariant h.some).2 s2
+  · exact (TopologyByExample.SigmaLocallyFiniteKNetwork.invariant h.some).2 s3
+-- two-point-characterisation ⇒ sigma-locally-finite-network
+example (X : Type u) [TopologicalSpace X] [Nontrivial X] (h2 : ¬(3 ≤ Cardinal.mk X)) :
+    TopologyByExample.SigmaLocallyFiniteNetwork X := by
+  have s1 : TopologyByExample.SigmaLocallyFiniteNetwork Bool := by
+    have v_finite : Finite Bool := by
+      have h1 : Finite Bool := inferInstance
+      let : Finite Bool := h1
+      exact (by
+        let X := Bool
+        let h_finite := h1
+        exact (inferInstance))
+    have i_1 : (Finite Bool) → Countable Bool := by
+      intro h1
+      exact (inferInstance : Countable Bool)
+    have v_countable : Countable Bool := (i_1 v_finite)
+    have i_2 : (Countable Bool) → TopologyByExample.CountableNetwork Bool := by
+      intro h1
+      exact (TopologyByExample.CountableNetwork.of_countable : TopologyByExample.CountableNetwork Bool)
+    have v_countable_network : TopologyByExample.CountableNetwork Bool := (i_2 v_countable)
+    have i_3 : (TopologyByExample.CountableNetwork Bool) → TopologyByExample.SigmaLocallyFiniteNetwork Bool := by
+      intro h1
+      exact (TopologyByExample.SigmaLocallyFiniteNetwork.of_countable : TopologyByExample.SigmaLocallyFiniteNetwork Bool)
+    have v_sigma_locally_finite_network : TopologyByExample.SigmaLocallyFiniteNetwork Bool := (i_3 v_countable_network)
+    exact v_sigma_locally_finite_network
+  have s2 : TopologyByExample.SigmaLocallyFiniteNetwork TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete := by
+    have v_finite : Finite TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete := inferInstance
+    have i_1 : (Finite TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete) → Countable TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete := by
+      intro h1
+      exact (inferInstance : Countable TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete)
+    have v_countable : Countable TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete := (i_1 v_finite)
+    have i_2 : (Countable TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete) → TopologyByExample.CountableNetwork TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete := by
+      intro h1
+      exact (TopologyByExample.CountableNetwork.of_countable : TopologyByExample.CountableNetwork TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete)
+    have v_countable_network : TopologyByExample.CountableNetwork TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete := (i_2 v_countable)
+    have i_3 : (TopologyByExample.CountableNetwork TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete) → TopologyByExample.SigmaLocallyFiniteNetwork TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete := by
+      intro h1
+      exact (TopologyByExample.SigmaLocallyFiniteNetwork.of_countable : TopologyByExample.SigmaLocallyFiniteNetwork TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete)
+    have v_sigma_locally_finite_network : TopologyByExample.SigmaLocallyFiniteNetwork TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete := (i_3 v_countable_network)
+    exact v_sigma_locally_finite_network
+  have s3 : TopologyByExample.SigmaLocallyFiniteNetwork Prop := by
+    have v_finite : Finite Prop := inferInstance
+    have i_1 : (Finite Prop) → Countable Prop := by
+      intro h1
+      exact (inferInstance : Countable Prop)
+    have v_countable : Countable Prop := (i_1 v_finite)
+    have i_2 : (Countable Prop) → TopologyByExample.CountableNetwork Prop := by
+      intro h1
+      exact (TopologyByExample.CountableNetwork.of_countable : TopologyByExample.CountableNetwork Prop)
+    have v_countable_network : TopologyByExample.CountableNetwork Prop := (i_2 v_countable)
+    have i_3 : (TopologyByExample.CountableNetwork Prop) → TopologyByExample.SigmaLocallyFiniteNetwork Prop := by
+      intro h1
+      exact (TopologyByExample.SigmaLocallyFiniteNetwork.of_countable : TopologyByExample.SigmaLocallyFiniteNetwork Prop)
+    have v_sigma_locally_finite_network : TopologyByExample.SigmaLocallyFiniteNetwork Prop := (i_3 v_countable_network)
+    exact v_sigma_locally_finite_network
+  rcases TopologyByExample.SmallCardinalities.classify_pair (X := X) h2 with h | h | h
+  · exact (TopologyByExample.SigmaLocallyFiniteNetwork.invariant h.some).2 s1
+  · exact (TopologyByExample.SigmaLocallyFiniteNetwork.invariant h.some).2 s2
+  · exact (TopologyByExample.SigmaLocallyFiniteNetwork.invariant h.some).2 s3
+-- two-point-characterisation ⇒ sigma-relatively-compact
+example (X : Type u) [TopologicalSpace X] [Nontrivial X] (h2 : ¬(3 ≤ Cardinal.mk X)) :
+    TopologyByExample.CoverGames.SigmaRelative X := by
+  have s1 : TopologyByExample.CoverGames.SigmaRelative Bool := by
+    have v_finite : Finite Bool := by
+      have h1 : Finite Bool := inferInstance
+      let : Finite Bool := h1
+      exact (by
+        let X := Bool
+        let h_finite := h1
+        exact (inferInstance))
+    have i_1 : (Finite Bool) → CompactSpace Bool := by
+      intro h1
+      exact (Finite.compactSpace : CompactSpace Bool)
+    have v_compact : CompactSpace Bool := (i_1 v_finite)
+    have i_2 : (CompactSpace Bool) → SigmaCompactSpace Bool := by
+      intro h1
+      exact (inferInstance : SigmaCompactSpace Bool)
+    have v_sigma_compact : SigmaCompactSpace Bool := (i_2 v_compact)
+    have i_3 : (SigmaCompactSpace Bool) → TopologyByExample.CoverGames.SigmaRelative Bool := by
+      intro h1
+      exact (TopologyByExample.CoverGames.sigmaRelative_of_sigmaCompact : TopologyByExample.CoverGames.SigmaRelative Bool)
+    have v_sigma_relatively_compact : TopologyByExample.CoverGames.SigmaRelative Bool := (i_3 v_sigma_compact)
+    exact v_sigma_relatively_compact
+  have s2 : TopologyByExample.CoverGames.SigmaRelative TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete := by
+    have v_finite : Finite TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete := inferInstance
+    have i_1 : (Finite TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete) → CompactSpace TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete := by
+      intro h1
+      exact (Finite.compactSpace : CompactSpace TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete)
+    have v_compact : CompactSpace TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete := (i_1 v_finite)
+    have i_2 : (CompactSpace TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete) → SigmaCompactSpace TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete := by
+      intro h1
+      exact (inferInstance : SigmaCompactSpace TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete)
+    have v_sigma_compact : SigmaCompactSpace TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete := (i_2 v_compact)
+    have i_3 : (SigmaCompactSpace TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete) → TopologyByExample.CoverGames.SigmaRelative TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete := by
+      intro h1
+      exact (TopologyByExample.CoverGames.sigmaRelative_of_sigmaCompact : TopologyByExample.CoverGames.SigmaRelative TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete)
+    have v_sigma_relatively_compact : TopologyByExample.CoverGames.SigmaRelative TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete := (i_3 v_sigma_compact)
+    exact v_sigma_relatively_compact
+  have s3 : TopologyByExample.CoverGames.SigmaRelative Prop := by
+    have v_finite : Finite Prop := inferInstance
+    have i_1 : (Finite Prop) → CompactSpace Prop := by
+      intro h1
+      exact (Finite.compactSpace : CompactSpace Prop)
+    have v_compact : CompactSpace Prop := (i_1 v_finite)
+    have i_2 : (CompactSpace Prop) → SigmaCompactSpace Prop := by
+      intro h1
+      exact (inferInstance : SigmaCompactSpace Prop)
+    have v_sigma_compact : SigmaCompactSpace Prop := (i_2 v_compact)
+    have i_3 : (SigmaCompactSpace Prop) → TopologyByExample.CoverGames.SigmaRelative Prop := by
+      intro h1
+      exact (TopologyByExample.CoverGames.sigmaRelative_of_sigmaCompact : TopologyByExample.CoverGames.SigmaRelative Prop)
+    have v_sigma_relatively_compact : TopologyByExample.CoverGames.SigmaRelative Prop := (i_3 v_sigma_compact)
+    exact v_sigma_relatively_compact
+  rcases TopologyByExample.SmallCardinalities.classify_pair (X := X) h2 with h | h | h
+  · exact (TopologyByExample.CoverGames.sigmaRelative_iff h.some).2 s1
+  · exact (TopologyByExample.CoverGames.sigmaRelative_iff h.some).2 s2
+  · exact (TopologyByExample.CoverGames.sigmaRelative_iff h.some).2 s3
+-- two-point-characterisation ⇒ strategically-k-menger
+example (X : Type u) [TopologicalSpace X] [Nontrivial X] (h2 : ¬(3 ≤ Cardinal.mk X)) :
+    TopologyByExample.CoverGames.Wins .compact .fin .history X := by
+  have s1 : TopologyByExample.CoverGames.Wins .compact .fin .history Bool := by
+    have v_discrete : DiscreteTopology Bool := by
+      exact (by
+        let X := Bool
+        exact (inferInstance))
+    have i_1 : (DiscreteTopology Bool) → WeaklyLocallyCompactSpace Bool := by
+      intro h1
+      exact (inferInstance : WeaklyLocallyCompactSpace Bool)
+    have v_weakly_locally_compact : WeaklyLocallyCompactSpace Bool := (i_1 v_discrete)
+    have v_finite : Finite Bool := by
+      have h1 : Finite Bool := inferInstance
+      let : Finite Bool := h1
+      exact (by
+        let X := Bool
+        let h_finite := h1
+        exact (inferInstance))
+    have i_2 : (Finite Bool) → CompactSpace Bool := by
+      intro h1
+      exact (Finite.compactSpace : CompactSpace Bool)
+    have v_compact : CompactSpace Bool := (i_2 v_finite)
+    have i_3 : (CompactSpace Bool) → SigmaCompactSpace Bool := by
+      intro h1
+      exact (inferInstance : SigmaCompactSpace Bool)
+    have v_sigma_compact : SigmaCompactSpace Bool := (i_3 v_compact)
+    have i_4 : (WeaklyLocallyCompactSpace Bool) → (SigmaCompactSpace Bool) → TopologyByExample.CompactTests.Hemicompact Bool := by
+      intro h1 h2
+      exact (TopologyByExample.CompactTests.weak_sigma_hemi : TopologyByExample.CompactTests.Hemicompact Bool)
+    have v_hemicompact : TopologyByExample.CompactTests.Hemicompact Bool := (i_4 v_weakly_locally_compact v_sigma_compact)
+    have i_5 : (TopologyByExample.CompactTests.Hemicompact Bool) → TopologyByExample.CoverGames.Wins .compact .one .current Bool := by
+      intro h1
+      exact (Classical.byContradiction (@TopologyByExample.ForbiddenTriples.k1_1 _ _ inferInstance) : TopologyByExample.CoverGames.Wins .compact .one .current Bool)
+    have v_markov_k_rothberger : TopologyByExample.CoverGames.Wins .compact .one .current Bool := (i_5 v_hemicompact)
+    have i_6 : (TopologyByExample.CoverGames.Wins .compact .one .current Bool) → TopologyByExample.CoverGames.Wins .compact .fin .current Bool := by
+      intro h1
+      exact (TopologyByExample.CoverGames.Wins.finite h1 : TopologyByExample.CoverGames.Wins .compact .fin .current Bool)
+    have v_markov_k_menger : TopologyByExample.CoverGames.Wins .compact .fin .current Bool := (i_6 v_markov_k_rothberger)
+    have i_7 : (TopologyByExample.CoverGames.Wins .compact .fin .current Bool) → TopologyByExample.CoverGames.Wins .compact .fin .history Bool := by
+      intro h1
+      exact (TopologyByExample.CoverGames.Wins.strategic h1 : TopologyByExample.CoverGames.Wins .compact .fin .history Bool)
+    have v_strategically_k_menger : TopologyByExample.CoverGames.Wins .compact .fin .history Bool := (i_7 v_markov_k_menger)
+    exact v_strategically_k_menger
+  have s2 : TopologyByExample.CoverGames.Wins .compact .fin .history TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete := by
+    have v_finite : Finite TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete := inferInstance
+    have i_1 : (Finite TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete) → CompactSpace TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete := by
+      intro h1
+      exact (Finite.compactSpace : CompactSpace TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete)
+    have v_compact : CompactSpace TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete := (i_1 v_finite)
+    have i_2 : (CompactSpace TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete) → WeaklyLocallyCompactSpace TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete := by
+      intro h1
+      exact (inferInstance : WeaklyLocallyCompactSpace TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete)
+    have v_weakly_locally_compact : WeaklyLocallyCompactSpace TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete := (i_2 v_compact)
+    have i_3 : (CompactSpace TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete) → SigmaCompactSpace TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete := by
+      intro h1
+      exact (inferInstance : SigmaCompactSpace TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete)
+    have v_sigma_compact : SigmaCompactSpace TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete := (i_3 v_compact)
+    have i_4 : (WeaklyLocallyCompactSpace TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete) → (SigmaCompactSpace TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete) → TopologyByExample.CompactTests.Hemicompact TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete := by
+      intro h1 h2
+      exact (TopologyByExample.CompactTests.weak_sigma_hemi : TopologyByExample.CompactTests.Hemicompact TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete)
+    have v_hemicompact : TopologyByExample.CompactTests.Hemicompact TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete := (i_4 v_weakly_locally_compact v_sigma_compact)
+    have i_5 : (TopologyByExample.CompactTests.Hemicompact TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete) → TopologyByExample.CoverGames.Wins .compact .one .current TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete := by
+      intro h1
+      exact (Classical.byContradiction (@TopologyByExample.ForbiddenTriples.k1_1 _ _ inferInstance) : TopologyByExample.CoverGames.Wins .compact .one .current TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete)
+    have v_markov_k_rothberger : TopologyByExample.CoverGames.Wins .compact .one .current TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete := (i_5 v_hemicompact)
+    have i_6 : (TopologyByExample.CoverGames.Wins .compact .one .current TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete) → TopologyByExample.CoverGames.Wins .compact .fin .current TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete := by
+      intro h1
+      exact (TopologyByExample.CoverGames.Wins.finite h1 : TopologyByExample.CoverGames.Wins .compact .fin .current TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete)
+    have v_markov_k_menger : TopologyByExample.CoverGames.Wins .compact .fin .current TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete := (i_6 v_markov_k_rothberger)
+    have i_7 : (TopologyByExample.CoverGames.Wins .compact .fin .current TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete) → TopologyByExample.CoverGames.Wins .compact .fin .history TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete := by
+      intro h1
+      exact (TopologyByExample.CoverGames.Wins.strategic h1 : TopologyByExample.CoverGames.Wins .compact .fin .history TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete)
+    have v_strategically_k_menger : TopologyByExample.CoverGames.Wins .compact .fin .history TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete := (i_7 v_markov_k_menger)
+    exact v_strategically_k_menger
+  have s3 : TopologyByExample.CoverGames.Wins .compact .fin .history Prop := by
+    have v_finite : Finite Prop := inferInstance
+    have i_1 : (Finite Prop) → CompactSpace Prop := by
+      intro h1
+      exact (Finite.compactSpace : CompactSpace Prop)
+    have v_compact : CompactSpace Prop := (i_1 v_finite)
+    have i_2 : (CompactSpace Prop) → WeaklyLocallyCompactSpace Prop := by
+      intro h1
+      exact (inferInstance : WeaklyLocallyCompactSpace Prop)
+    have v_weakly_locally_compact : WeaklyLocallyCompactSpace Prop := (i_2 v_compact)
+    have i_3 : (CompactSpace Prop) → SigmaCompactSpace Prop := by
+      intro h1
+      exact (inferInstance : SigmaCompactSpace Prop)
+    have v_sigma_compact : SigmaCompactSpace Prop := (i_3 v_compact)
+    have i_4 : (WeaklyLocallyCompactSpace Prop) → (SigmaCompactSpace Prop) → TopologyByExample.CompactTests.Hemicompact Prop := by
+      intro h1 h2
+      exact (TopologyByExample.CompactTests.weak_sigma_hemi : TopologyByExample.CompactTests.Hemicompact Prop)
+    have v_hemicompact : TopologyByExample.CompactTests.Hemicompact Prop := (i_4 v_weakly_locally_compact v_sigma_compact)
+    have i_5 : (TopologyByExample.CompactTests.Hemicompact Prop) → TopologyByExample.CoverGames.Wins .compact .one .current Prop := by
+      intro h1
+      exact (Classical.byContradiction (@TopologyByExample.ForbiddenTriples.k1_1 _ _ inferInstance) : TopologyByExample.CoverGames.Wins .compact .one .current Prop)
+    have v_markov_k_rothberger : TopologyByExample.CoverGames.Wins .compact .one .current Prop := (i_5 v_hemicompact)
+    have i_6 : (TopologyByExample.CoverGames.Wins .compact .one .current Prop) → TopologyByExample.CoverGames.Wins .compact .fin .current Prop := by
+      intro h1
+      exact (TopologyByExample.CoverGames.Wins.finite h1 : TopologyByExample.CoverGames.Wins .compact .fin .current Prop)
+    have v_markov_k_menger : TopologyByExample.CoverGames.Wins .compact .fin .current Prop := (i_6 v_markov_k_rothberger)
+    have i_7 : (TopologyByExample.CoverGames.Wins .compact .fin .current Prop) → TopologyByExample.CoverGames.Wins .compact .fin .history Prop := by
+      intro h1
+      exact (TopologyByExample.CoverGames.Wins.strategic h1 : TopologyByExample.CoverGames.Wins .compact .fin .history Prop)
+    have v_strategically_k_menger : TopologyByExample.CoverGames.Wins .compact .fin .history Prop := (i_7 v_markov_k_menger)
+    exact v_strategically_k_menger
+  rcases TopologyByExample.SmallCardinalities.classify_pair (X := X) h2 with h | h | h
+  · exact (TopologyByExample.CoverGames.wins_iff h.some).2 s1
+  · exact (TopologyByExample.CoverGames.wins_iff h.some).2 s2
+  · exact (TopologyByExample.CoverGames.wins_iff h.some).2 s3
+-- two-point-characterisation ⇒ strategically-k-rothberger
+example (X : Type u) [TopologicalSpace X] [Nontrivial X] (h2 : ¬(3 ≤ Cardinal.mk X)) :
+    TopologyByExample.CoverGames.Wins .compact .one .history X := by
+  have s1 : TopologyByExample.CoverGames.Wins .compact .one .history Bool := by
+    have v_discrete : DiscreteTopology Bool := by
+      exact (by
+        let X := Bool
+        exact (inferInstance))
+    have i_1 : (DiscreteTopology Bool) → WeaklyLocallyCompactSpace Bool := by
+      intro h1
+      exact (inferInstance : WeaklyLocallyCompactSpace Bool)
+    have v_weakly_locally_compact : WeaklyLocallyCompactSpace Bool := (i_1 v_discrete)
+    have v_finite : Finite Bool := by
+      have h1 : Finite Bool := inferInstance
+      let : Finite Bool := h1
+      exact (by
+        let X := Bool
+        let h_finite := h1
+        exact (inferInstance))
+    have i_2 : (Finite Bool) → CompactSpace Bool := by
+      intro h1
+      exact (Finite.compactSpace : CompactSpace Bool)
+    have v_compact : CompactSpace Bool := (i_2 v_finite)
+    have i_3 : (CompactSpace Bool) → SigmaCompactSpace Bool := by
+      intro h1
+      exact (inferInstance : SigmaCompactSpace Bool)
+    have v_sigma_compact : SigmaCompactSpace Bool := (i_3 v_compact)
+    have i_4 : (WeaklyLocallyCompactSpace Bool) → (SigmaCompactSpace Bool) → TopologyByExample.CompactTests.Hemicompact Bool := by
+      intro h1 h2
+      exact (TopologyByExample.CompactTests.weak_sigma_hemi : TopologyByExample.CompactTests.Hemicompact Bool)
+    have v_hemicompact : TopologyByExample.CompactTests.Hemicompact Bool := (i_4 v_weakly_locally_compact v_sigma_compact)
+    have i_5 : (TopologyByExample.CompactTests.Hemicompact Bool) → TopologyByExample.CoverGames.Wins .compact .one .current Bool := by
+      intro h1
+      exact (Classical.byContradiction (@TopologyByExample.ForbiddenTriples.k1_1 _ _ inferInstance) : TopologyByExample.CoverGames.Wins .compact .one .current Bool)
+    have v_markov_k_rothberger : TopologyByExample.CoverGames.Wins .compact .one .current Bool := (i_5 v_hemicompact)
+    have i_6 : (TopologyByExample.CoverGames.Wins .compact .one .current Bool) → TopologyByExample.CoverGames.Wins .compact .one .history Bool := by
+      intro h1
+      exact (TopologyByExample.CoverGames.Wins.strategic h1 : TopologyByExample.CoverGames.Wins .compact .one .history Bool)
+    have v_strategically_k_rothberger : TopologyByExample.CoverGames.Wins .compact .one .history Bool := (i_6 v_markov_k_rothberger)
+    exact v_strategically_k_rothberger
+  have s2 : TopologyByExample.CoverGames.Wins .compact .one .history TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete := by
+    have v_finite : Finite TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete := inferInstance
+    have i_1 : (Finite TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete) → CompactSpace TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete := by
+      intro h1
+      exact (Finite.compactSpace : CompactSpace TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete)
+    have v_compact : CompactSpace TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete := (i_1 v_finite)
+    have i_2 : (CompactSpace TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete) → WeaklyLocallyCompactSpace TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete := by
+      intro h1
+      exact (inferInstance : WeaklyLocallyCompactSpace TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete)
+    have v_weakly_locally_compact : WeaklyLocallyCompactSpace TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete := (i_2 v_compact)
+    have i_3 : (CompactSpace TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete) → SigmaCompactSpace TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete := by
+      intro h1
+      exact (inferInstance : SigmaCompactSpace TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete)
+    have v_sigma_compact : SigmaCompactSpace TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete := (i_3 v_compact)
+    have i_4 : (WeaklyLocallyCompactSpace TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete) → (SigmaCompactSpace TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete) → TopologyByExample.CompactTests.Hemicompact TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete := by
+      intro h1 h2
+      exact (TopologyByExample.CompactTests.weak_sigma_hemi : TopologyByExample.CompactTests.Hemicompact TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete)
+    have v_hemicompact : TopologyByExample.CompactTests.Hemicompact TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete := (i_4 v_weakly_locally_compact v_sigma_compact)
+    have i_5 : (TopologyByExample.CompactTests.Hemicompact TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete) → TopologyByExample.CoverGames.Wins .compact .one .current TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete := by
+      intro h1
+      exact (Classical.byContradiction (@TopologyByExample.ForbiddenTriples.k1_1 _ _ inferInstance) : TopologyByExample.CoverGames.Wins .compact .one .current TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete)
+    have v_markov_k_rothberger : TopologyByExample.CoverGames.Wins .compact .one .current TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete := (i_5 v_hemicompact)
+    have i_6 : (TopologyByExample.CoverGames.Wins .compact .one .current TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete) → TopologyByExample.CoverGames.Wins .compact .one .history TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete := by
+      intro h1
+      exact (TopologyByExample.CoverGames.Wins.strategic h1 : TopologyByExample.CoverGames.Wins .compact .one .history TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete)
+    have v_strategically_k_rothberger : TopologyByExample.CoverGames.Wins .compact .one .history TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete := (i_6 v_markov_k_rothberger)
+    exact v_strategically_k_rothberger
+  have s3 : TopologyByExample.CoverGames.Wins .compact .one .history Prop := by
+    have v_finite : Finite Prop := inferInstance
+    have i_1 : (Finite Prop) → CompactSpace Prop := by
+      intro h1
+      exact (Finite.compactSpace : CompactSpace Prop)
+    have v_compact : CompactSpace Prop := (i_1 v_finite)
+    have i_2 : (CompactSpace Prop) → WeaklyLocallyCompactSpace Prop := by
+      intro h1
+      exact (inferInstance : WeaklyLocallyCompactSpace Prop)
+    have v_weakly_locally_compact : WeaklyLocallyCompactSpace Prop := (i_2 v_compact)
+    have i_3 : (CompactSpace Prop) → SigmaCompactSpace Prop := by
+      intro h1
+      exact (inferInstance : SigmaCompactSpace Prop)
+    have v_sigma_compact : SigmaCompactSpace Prop := (i_3 v_compact)
+    have i_4 : (WeaklyLocallyCompactSpace Prop) → (SigmaCompactSpace Prop) → TopologyByExample.CompactTests.Hemicompact Prop := by
+      intro h1 h2
+      exact (TopologyByExample.CompactTests.weak_sigma_hemi : TopologyByExample.CompactTests.Hemicompact Prop)
+    have v_hemicompact : TopologyByExample.CompactTests.Hemicompact Prop := (i_4 v_weakly_locally_compact v_sigma_compact)
+    have i_5 : (TopologyByExample.CompactTests.Hemicompact Prop) → TopologyByExample.CoverGames.Wins .compact .one .current Prop := by
+      intro h1
+      exact (Classical.byContradiction (@TopologyByExample.ForbiddenTriples.k1_1 _ _ inferInstance) : TopologyByExample.CoverGames.Wins .compact .one .current Prop)
+    have v_markov_k_rothberger : TopologyByExample.CoverGames.Wins .compact .one .current Prop := (i_5 v_hemicompact)
+    have i_6 : (TopologyByExample.CoverGames.Wins .compact .one .current Prop) → TopologyByExample.CoverGames.Wins .compact .one .history Prop := by
+      intro h1
+      exact (TopologyByExample.CoverGames.Wins.strategic h1 : TopologyByExample.CoverGames.Wins .compact .one .history Prop)
+    have v_strategically_k_rothberger : TopologyByExample.CoverGames.Wins .compact .one .history Prop := (i_6 v_markov_k_rothberger)
+    exact v_strategically_k_rothberger
+  rcases TopologyByExample.SmallCardinalities.classify_pair (X := X) h2 with h | h | h
+  · exact (TopologyByExample.CoverGames.wins_iff h.some).2 s1
+  · exact (TopologyByExample.CoverGames.wins_iff h.some).2 s2
+  · exact (TopologyByExample.CoverGames.wins_iff h.some).2 s3
+-- two-point-characterisation ⇒ strategically-menger
+example (X : Type u) [TopologicalSpace X] [Nontrivial X] (h2 : ¬(3 ≤ Cardinal.mk X)) :
+    TopologyByExample.CoverGames.Wins .point .fin .history X := by
+  have s1 : TopologyByExample.CoverGames.Wins .point .fin .history Bool := by
+    have v_discrete : DiscreteTopology Bool := by
+      exact (by
+        let X := Bool
+        exact (inferInstance))
+    have v_finite : Finite Bool := by
+      have h1 : Finite Bool := inferInstance
+      let : Finite Bool := h1
+      exact (by
+        let X := Bool
+        let h_finite := h1
+        exact (inferInstance))
+    have i_1 : (DiscreteTopology Bool) → (Finite Bool) → TopologyByExample.HasCofiniteTopology Bool := by
+      intro h1 h2
+      exact (TopologyByExample.HasCofiniteTopology.of_finite_discrete : TopologyByExample.HasCofiniteTopology Bool)
+    have v_has_cofinite_topology : TopologyByExample.HasCofiniteTopology Bool := (i_1 v_discrete v_finite)
+    have i_2 : (TopologyByExample.HasCofiniteTopology Bool) → TopologyByExample.CoverGames.Wins .point .one .history Bool := by
+      intro h1
+      exact (TopologyByExample.HasCofiniteTopology.strategicallyRothberger : TopologyByExample.CoverGames.Wins .point .one .history Bool)
+    have v_strategically_rothberger : TopologyByExample.CoverGames.Wins .point .one .history Bool := (i_2 v_has_cofinite_topology)
+    have i_3 : (TopologyByExample.CoverGames.Wins .point .one .history Bool) → TopologyByExample.CoverGames.Wins .point .fin .history Bool := by
+      intro h1
+      exact (TopologyByExample.CoverGames.Wins.finite h1 : TopologyByExample.CoverGames.Wins .point .fin .history Bool)
+    have v_strategically_menger : TopologyByExample.CoverGames.Wins .point .fin .history Bool := (i_3 v_strategically_rothberger)
+    exact v_strategically_menger
+  have s2 : TopologyByExample.CoverGames.Wins .point .fin .history TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete := by
+    have v_finite : Finite TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete := inferInstance
+    have i_1 : (Finite TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete) → TopologicalSpace.NoetherianSpace TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete := by
+      intro h1
+      exact (inferInstance : TopologicalSpace.NoetherianSpace TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete)
+    have v_noetherian : TopologicalSpace.NoetherianSpace TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete := (i_1 v_finite)
+    have i_2 : (TopologicalSpace.NoetherianSpace TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete) → TopologyByExample.CoverGames.Wins .point .one .history TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete := by
+      intro h1
+      exact (TopologyByExample.CoverGames.noetherian_strategic : TopologyByExample.CoverGames.Wins .point .one .history TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete)
+    have v_strategically_rothberger : TopologyByExample.CoverGames.Wins .point .one .history TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete := (i_2 v_noetherian)
+    have i_3 : (TopologyByExample.CoverGames.Wins .point .one .history TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete) → TopologyByExample.CoverGames.Wins .point .fin .history TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete := by
+      intro h1
+      exact (TopologyByExample.CoverGames.Wins.finite h1 : TopologyByExample.CoverGames.Wins .point .fin .history TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete)
+    have v_strategically_menger : TopologyByExample.CoverGames.Wins .point .fin .history TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete := (i_3 v_strategically_rothberger)
+    exact v_strategically_menger
+  have s3 : TopologyByExample.CoverGames.Wins .point .fin .history Prop := by
+    have v_finite : Finite Prop := inferInstance
+    have i_1 : (Finite Prop) → TopologicalSpace.NoetherianSpace Prop := by
+      intro h1
+      exact (inferInstance : TopologicalSpace.NoetherianSpace Prop)
+    have v_noetherian : TopologicalSpace.NoetherianSpace Prop := (i_1 v_finite)
+    have i_2 : (TopologicalSpace.NoetherianSpace Prop) → TopologyByExample.CoverGames.Wins .point .one .history Prop := by
+      intro h1
+      exact (TopologyByExample.CoverGames.noetherian_strategic : TopologyByExample.CoverGames.Wins .point .one .history Prop)
+    have v_strategically_rothberger : TopologyByExample.CoverGames.Wins .point .one .history Prop := (i_2 v_noetherian)
+    have i_3 : (TopologyByExample.CoverGames.Wins .point .one .history Prop) → TopologyByExample.CoverGames.Wins .point .fin .history Prop := by
+      intro h1
+      exact (TopologyByExample.CoverGames.Wins.finite h1 : TopologyByExample.CoverGames.Wins .point .fin .history Prop)
+    have v_strategically_menger : TopologyByExample.CoverGames.Wins .point .fin .history Prop := (i_3 v_strategically_rothberger)
+    exact v_strategically_menger
+  rcases TopologyByExample.SmallCardinalities.classify_pair (X := X) h2 with h | h | h
+  · exact (TopologyByExample.CoverGames.wins_iff h.some).2 s1
+  · exact (TopologyByExample.CoverGames.wins_iff h.some).2 s2
+  · exact (TopologyByExample.CoverGames.wins_iff h.some).2 s3
+-- two-point-characterisation ⇒ strategically-rothberger
+example (X : Type u) [TopologicalSpace X] [Nontrivial X] (h2 : ¬(3 ≤ Cardinal.mk X)) :
+    TopologyByExample.CoverGames.Wins .point .one .history X := by
+  have s1 : TopologyByExample.CoverGames.Wins .point .one .history Bool := by
+    have v_discrete : DiscreteTopology Bool := by
+      exact (by
+        let X := Bool
+        exact (inferInstance))
+    have v_finite : Finite Bool := by
+      have h1 : Finite Bool := inferInstance
+      let : Finite Bool := h1
+      exact (by
+        let X := Bool
+        let h_finite := h1
+        exact (inferInstance))
+    have i_1 : (DiscreteTopology Bool) → (Finite Bool) → TopologyByExample.HasCofiniteTopology Bool := by
+      intro h1 h2
+      exact (TopologyByExample.HasCofiniteTopology.of_finite_discrete : TopologyByExample.HasCofiniteTopology Bool)
+    have v_has_cofinite_topology : TopologyByExample.HasCofiniteTopology Bool := (i_1 v_discrete v_finite)
+    have i_2 : (TopologyByExample.HasCofiniteTopology Bool) → TopologyByExample.CoverGames.Wins .point .one .history Bool := by
+      intro h1
+      exact (TopologyByExample.HasCofiniteTopology.strategicallyRothberger : TopologyByExample.CoverGames.Wins .point .one .history Bool)
+    have v_strategically_rothberger : TopologyByExample.CoverGames.Wins .point .one .history Bool := (i_2 v_has_cofinite_topology)
+    exact v_strategically_rothberger
+  have s2 : TopologyByExample.CoverGames.Wins .point .one .history TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete := by
+    have v_finite : Finite TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete := inferInstance
+    have i_1 : (Finite TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete) → TopologicalSpace.NoetherianSpace TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete := by
+      intro h1
+      exact (inferInstance : TopologicalSpace.NoetherianSpace TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete)
+    have v_noetherian : TopologicalSpace.NoetherianSpace TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete := (i_1 v_finite)
+    have i_2 : (TopologicalSpace.NoetherianSpace TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete) → TopologyByExample.CoverGames.Wins .point .one .history TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete := by
+      intro h1
+      exact (TopologyByExample.CoverGames.noetherian_strategic : TopologyByExample.CoverGames.Wins .point .one .history TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete)
+    have v_strategically_rothberger : TopologyByExample.CoverGames.Wins .point .one .history TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete := (i_2 v_noetherian)
+    exact v_strategically_rothberger
+  have s3 : TopologyByExample.CoverGames.Wins .point .one .history Prop := by
+    have v_finite : Finite Prop := inferInstance
+    have i_1 : (Finite Prop) → TopologicalSpace.NoetherianSpace Prop := by
+      intro h1
+      exact (inferInstance : TopologicalSpace.NoetherianSpace Prop)
+    have v_noetherian : TopologicalSpace.NoetherianSpace Prop := (i_1 v_finite)
+    have i_2 : (TopologicalSpace.NoetherianSpace Prop) → TopologyByExample.CoverGames.Wins .point .one .history Prop := by
+      intro h1
+      exact (TopologyByExample.CoverGames.noetherian_strategic : TopologyByExample.CoverGames.Wins .point .one .history Prop)
+    have v_strategically_rothberger : TopologyByExample.CoverGames.Wins .point .one .history Prop := (i_2 v_noetherian)
+    exact v_strategically_rothberger
+  rcases TopologyByExample.SmallCardinalities.classify_pair (X := X) h2 with h | h | h
+  · exact (TopologyByExample.CoverGames.wins_iff h.some).2 s1
+  · exact (TopologyByExample.CoverGames.wins_iff h.some).2 s2
+  · exact (TopologyByExample.CoverGames.wins_iff h.some).2 s3
+-- two-point-characterisation ⇒ strongly-choquet
+example (X : Type u) [TopologicalSpace X] [Nontrivial X] (h2 : ¬(3 ≤ Cardinal.mk X)) :
+    TopologyByExample.StronglyChoquetSpace X := by
+  have s1 : TopologyByExample.StronglyChoquetSpace Bool := by
+    have v_discrete : DiscreteTopology Bool := by
+      exact (by
+        let X := Bool
+        exact (inferInstance))
+    have i_1 : (DiscreteTopology Bool) → TopologyByExample.LocallyFiniteSpace Bool := by
+      intro h1
+      exact (TopologyByExample.LocallyFiniteSpace.of_discrete : TopologyByExample.LocallyFiniteSpace Bool)
+    have v_locally_finite : TopologyByExample.LocallyFiniteSpace Bool := (i_1 v_discrete)
+    have i_2 : (TopologyByExample.LocallyFiniteSpace Bool) → TopologyByExample.StronglyChoquetSpace Bool := by
+      intro h1
+      exact (TopologyByExample.StronglyChoquetSpace.locally_finite : TopologyByExample.StronglyChoquetSpace Bool)
+    have v_strongly_choquet : TopologyByExample.StronglyChoquetSpace Bool := (i_2 v_locally_finite)
+    exact v_strongly_choquet
+  have s2 : TopologyByExample.StronglyChoquetSpace TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete := by
+    have v_finite : Finite TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete := inferInstance
+    have i_1 : (Finite TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete) → TopologyByExample.LocallyFiniteSpace TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete := by
+      intro h1
+      exact (TopologyByExample.LocallyFiniteSpace.of_finite : TopologyByExample.LocallyFiniteSpace TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete)
+    have v_locally_finite : TopologyByExample.LocallyFiniteSpace TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete := (i_1 v_finite)
+    have i_2 : (TopologyByExample.LocallyFiniteSpace TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete) → TopologyByExample.StronglyChoquetSpace TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete := by
+      intro h1
+      exact (TopologyByExample.StronglyChoquetSpace.locally_finite : TopologyByExample.StronglyChoquetSpace TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete)
+    have v_strongly_choquet : TopologyByExample.StronglyChoquetSpace TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete := (i_2 v_locally_finite)
+    exact v_strongly_choquet
+  have s3 : TopologyByExample.StronglyChoquetSpace Prop := by
+    have v_almost_discrete : TopologyByExample.AlmostDiscreteSpace Prop := TopologyByExample.sierpinski_almost
+    have i_1 : (TopologyByExample.AlmostDiscreteSpace Prop) → TopologyByExample.StronglyChoquetSpace Prop := by
+      intro h1
+      exact (TopologyByExample.StronglyChoquetSpace.almost_discrete : TopologyByExample.StronglyChoquetSpace Prop)
+    have v_strongly_choquet : TopologyByExample.StronglyChoquetSpace Prop := (i_1 v_almost_discrete)
+    exact v_strongly_choquet
+  rcases TopologyByExample.SmallCardinalities.classify_pair (X := X) h2 with h | h | h
+  · exact (TopologyByExample.StronglyChoquetSpace.invariant h.some).2 s1
+  · exact (TopologyByExample.StronglyChoquetSpace.invariant h.some).2 s2
+  · exact (TopologyByExample.StronglyChoquetSpace.invariant h.some).2 s3
+-- two-point-characterisation ⇒ strongly-collectionwise-normal
+example (X : Type u) [TopologicalSpace X] [Nontrivial X] (h2 : ¬(3 ≤ Cardinal.mk X)) :
+    TopologyByExample.StronglyCollectionwiseNormalSpace X := by
+  have s1 : TopologyByExample.StronglyCollectionwiseNormalSpace Bool := by
+    have v_discrete : DiscreteTopology Bool := by
+      exact (by
+        let X := Bool
+        exact (inferInstance))
+    have i_1 : (DiscreteTopology Bool) → TopologyByExample.FullyT4Space Bool := by
+      intro h1
+      exact (inferInstance : TopologyByExample.FullyT4Space Bool)
+    have v_fully_t4 : TopologyByExample.FullyT4Space Bool := (i_1 v_discrete)
+    have i_2 : (TopologyByExample.FullyT4Space Bool) → TopologyByExample.StronglyCollectionwiseNormalSpace Bool := by
+      intro h1
+      exact (TopologyByExample.strongCollectionwise_of_fullyT4 : TopologyByExample.StronglyCollectionwiseNormalSpace Bool)
+    have v_strongly_collectionwise_normal : TopologyByExample.StronglyCollectionwiseNormalSpace Bool := (i_2 v_fully_t4)
+    exact v_strongly_collectionwise_normal
+  have s2 : TopologyByExample.StronglyCollectionwiseNormalSpace TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete := by
+    have v_indiscrete : IndiscreteTopology TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete := inferInstance
+    have i_1 : (IndiscreteTopology TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete) → TopologyByExample.UltraconnectedSpace TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete := by
+      intro h1
+      exact (inferInstance : TopologyByExample.UltraconnectedSpace TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete)
+    have v_ultraconnected : TopologyByExample.UltraconnectedSpace TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete := (i_1 v_indiscrete)
+    have i_2 : (TopologyByExample.UltraconnectedSpace TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete) → TopologyByExample.StronglyCollectionwiseNormalSpace TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete := by
+      intro h1
+      exact (TopologyByExample.SatV3.stronglyCollectionwiseNormalSpace_of_ultraconnected : TopologyByExample.StronglyCollectionwiseNormalSpace TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete)
+    have v_strongly_collectionwise_normal : TopologyByExample.StronglyCollectionwiseNormalSpace TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete := (i_2 v_ultraconnected)
+    exact v_strongly_collectionwise_normal
+  have s3 : TopologyByExample.StronglyCollectionwiseNormalSpace Prop := by
+    have v_completely_normal : CompletelyNormalSpace Prop := inferInstance
+    have i_1 : (CompletelyNormalSpace Prop) → NormalSpace Prop := by
+      intro h1
+      exact (inferInstance : NormalSpace Prop)
+    have v_normal : NormalSpace Prop := (i_1 v_completely_normal)
+    have v_hyperconnected : PreirreducibleSpace Prop := TopologyByExample.Sierpinski.preirreducibleSpace
+    have i_2 : (PreirreducibleSpace Prop) → TopologyByExample.StronglyConnectedSpace Prop := by
+      intro h1
+      exact (inferInstance : TopologyByExample.StronglyConnectedSpace Prop)
+    have v_strongly_connected : TopologyByExample.StronglyConnectedSpace Prop := (i_2 v_hyperconnected)
+    have i_3 : (NormalSpace Prop) → (TopologyByExample.StronglyConnectedSpace Prop) → TopologyByExample.UltraconnectedSpace Prop := by
+      intro h1 h2
+      exact (TopologyByExample.ultraconnectedSpace_of_normalSpace_of_stronglyConnectedSpace : TopologyByExample.UltraconnectedSpace Prop)
+    have v_ultraconnected : TopologyByExample.UltraconnectedSpace Prop := (i_3 v_normal v_strongly_connected)
+    have i_4 : (TopologyByExample.UltraconnectedSpace Prop) → TopologyByExample.StronglyCollectionwiseNormalSpace Prop := by
+      intro h1
+      exact (TopologyByExample.SatV3.stronglyCollectionwiseNormalSpace_of_ultraconnected : TopologyByExample.StronglyCollectionwiseNormalSpace Prop)
+    have v_strongly_collectionwise_normal : TopologyByExample.StronglyCollectionwiseNormalSpace Prop := (i_4 v_ultraconnected)
+    exact v_strongly_collectionwise_normal
+  rcases TopologyByExample.SmallCardinalities.classify_pair (X := X) h2 with h | h | h
+  · exact (TopologyByExample.Homeomorph.stronglyCollectionwise_iff h.some).2 s1
+  · exact (TopologyByExample.Homeomorph.stronglyCollectionwise_iff h.some).2 s2
+  · exact (TopologyByExample.Homeomorph.stronglyCollectionwise_iff h.some).2 s3
+-- two-point-characterisation ⇒ strongly-paracompact
+example (X : Type u) [TopologicalSpace X] [Nontrivial X] (h2 : ¬(3 ≤ Cardinal.mk X)) :
+    TopologyByExample.StronglyParacompactSpace X := by
+  have s1 : TopologyByExample.StronglyParacompactSpace Bool := by
+    have v_admits_topological_group_structure : TopologyByExample.AdmitsTopologicalGroupStructure Bool := TopologyByExample.PolishSpaces.bool_admitsTopologicalGroupStructure
+    have i_1 : (TopologyByExample.AdmitsTopologicalGroupStructure Bool) → CompletelyRegularSpace Bool := by
+      intro h1
+      exact (TopologyByExample.completelyRegularSpace_of_admitsGroup : CompletelyRegularSpace Bool)
+    have v_completely_regular : CompletelyRegularSpace Bool := (i_1 v_admits_topological_group_structure)
+    have i_2 : (CompletelyRegularSpace Bool) → RegularSpace Bool := by
+      intro h1
+      exact (inferInstance : RegularSpace Bool)
+    have v_regular : RegularSpace Bool := (i_2 v_completely_regular)
+    have v_embeddable_in_real_line : TopologyByExample.EmbeddableInRealLine Bool := TopologyByExample.PolishSpaces.bool_embeddableInRealLine
+    have i_3 : (TopologyByExample.EmbeddableInRealLine Bool) → SecondCountableTopology Bool := by
+      intro h1
+      exact (TopologyByExample.embeddableInRealLine_secondCountable : SecondCountableTopology Bool)
+    have v_second_countable : SecondCountableTopology Bool := (i_3 v_embeddable_in_real_line)
+    have i_4 : (SecondCountableTopology Bool) → LindelofSpace Bool := by
+      intro h1
+      exact (inferInstance : LindelofSpace Bool)
+    have v_lindelof : LindelofSpace Bool := (i_4 v_second_countable)
+    have i_5 : (RegularSpace Bool) → (LindelofSpace Bool) → TopologyByExample.StronglyParacompactSpace Bool := by
+      intro h1 h2
+      exact (TopologyByExample.SatV1.stronglyParacompactSpace_of_regular_lindelof : TopologyByExample.StronglyParacompactSpace Bool)
+    have v_strongly_paracompact : TopologyByExample.StronglyParacompactSpace Bool := (i_5 v_regular v_lindelof)
+    exact v_strongly_paracompact
+  have s2 : TopologyByExample.StronglyParacompactSpace TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete := by
+    have v_finite : Finite TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete := inferInstance
+    have i_1 : (Finite TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete) → SecondCountableTopology TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete := by
+      intro h1
+      exact (inferInstance : SecondCountableTopology TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete)
+    have v_second_countable : SecondCountableTopology TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete := (i_1 v_finite)
+    have i_2 : (SecondCountableTopology TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete) → LindelofSpace TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete := by
+      intro h1
+      exact (inferInstance : LindelofSpace TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete)
+    have v_lindelof : LindelofSpace TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete := (i_2 v_second_countable)
+    have i_3 : (Finite TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete) → CompactSpace TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete := by
+      intro h1
+      exact (Finite.compactSpace : CompactSpace TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete)
+    have v_compact : CompactSpace TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete := (i_3 v_finite)
+    have i_4 : (CompactSpace TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete) → TopologyByExample.LocallyRelativelyCompactSpace TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete := by
+      intro h1
+      exact (inferInstance : TopologyByExample.LocallyRelativelyCompactSpace TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete)
+    have v_locally_relatively_compact : TopologyByExample.LocallyRelativelyCompactSpace TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete := (i_4 v_compact)
+    have i_5 : (LindelofSpace TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete) → (TopologyByExample.LocallyRelativelyCompactSpace TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete) → TopologyByExample.StronglyParacompactSpace TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete := by
+      intro h1 h2
+      exact (TopologyByExample.SatJ.stronglyParacompact_of_lindelof_lrc : TopologyByExample.StronglyParacompactSpace TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete)
+    have v_strongly_paracompact : TopologyByExample.StronglyParacompactSpace TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete := (i_5 v_lindelof v_locally_relatively_compact)
+    exact v_strongly_paracompact
+  have s3 : TopologyByExample.StronglyParacompactSpace Prop := by
+    have v_ultraparacompact : TopologyByExample.UltraparacompactSpace Prop := TopologyByExample.sierpinski_ultra
+    have i_1 : (TopologyByExample.UltraparacompactSpace Prop) → TopologyByExample.StronglyParacompactSpace Prop := by
+      intro h1
+      exact (TopologyByExample.strong_of_ultra : TopologyByExample.StronglyParacompactSpace Prop)
+    have v_strongly_paracompact : TopologyByExample.StronglyParacompactSpace Prop := (i_1 v_ultraparacompact)
+    exact v_strongly_paracompact
+  rcases TopologyByExample.SmallCardinalities.classify_pair (X := X) h2 with h | h | h
+  · exact (TopologyByExample.Homeomorph.strong_iff h.some).2 s1
+  · exact (TopologyByExample.Homeomorph.strong_iff h.some).2 s2
+  · exact (TopologyByExample.Homeomorph.strong_iff h.some).2 s3
+-- two-point-characterisation ⇒ strongly-zero-dimensional
+example (X : Type u) [TopologicalSpace X] [Nontrivial X] (h2 : ¬(3 ≤ Cardinal.mk X)) :
+    TopologyByExample.StronglyZeroDimensionalSpace X := by
+  have s1 : TopologyByExample.StronglyZeroDimensionalSpace Bool := by
+    have v_discrete : DiscreteTopology Bool := by
+      exact (by
+        let X := Bool
+        exact (inferInstance))
+    have i_1 : (DiscreteTopology Bool) → ExtremallyDisconnected Bool := by
+      intro h1
+      exact (inferInstance : ExtremallyDisconnected Bool)
+    have v_extremally_disconnected : ExtremallyDisconnected Bool := (i_1 v_discrete)
+    have i_2 : (ExtremallyDisconnected Bool) → TopologyByExample.BasicallyDisconnectedSpace Bool := by
+      intro h1
+      exact (TopologyByExample.extremallyDisconnected_basicallyDisconnected : TopologyByExample.BasicallyDisconnectedSpace Bool)
+    have v_basically_disconnected : TopologyByExample.BasicallyDisconnectedSpace Bool := (i_2 v_extremally_disconnected)
+    have i_3 : (TopologyByExample.BasicallyDisconnectedSpace Bool) → TopologyByExample.StronglyZeroDimensionalSpace Bool := by
+      intro h1
+      exact (TopologyByExample.stronglyZeroDimensional_of_basicallyDisconnected : TopologyByExample.StronglyZeroDimensionalSpace Bool)
+    have v_strongly_zero_dimensional : TopologyByExample.StronglyZeroDimensionalSpace Bool := (i_3 v_basically_disconnected)
+    exact v_strongly_zero_dimensional
+  have s2 : TopologyByExample.StronglyZeroDimensionalSpace TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete := by
+    have v_finite : Finite TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete := inferInstance
+    have i_1 : (Finite TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete) → TopologicalSpace.NoetherianSpace TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete := by
+      intro h1
+      exact (inferInstance : TopologicalSpace.NoetherianSpace TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete)
+    have v_noetherian : TopologicalSpace.NoetherianSpace TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete := (i_1 v_finite)
+    have i_2 : (TopologicalSpace.NoetherianSpace TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete) → TopologyByExample.BasicallyDisconnectedSpace TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete := by
+      intro h1
+      exact (TopologyByExample.basicallyDisconnected_noetherian : TopologyByExample.BasicallyDisconnectedSpace TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete)
+    have v_basically_disconnected : TopologyByExample.BasicallyDisconnectedSpace TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete := (i_2 v_noetherian)
+    have i_3 : (TopologyByExample.BasicallyDisconnectedSpace TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete) → TopologyByExample.StronglyZeroDimensionalSpace TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete := by
+      intro h1
+      exact (TopologyByExample.stronglyZeroDimensional_of_basicallyDisconnected : TopologyByExample.StronglyZeroDimensionalSpace TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete)
+    have v_strongly_zero_dimensional : TopologyByExample.StronglyZeroDimensionalSpace TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete := (i_3 v_basically_disconnected)
+    exact v_strongly_zero_dimensional
+  have s3 : TopologyByExample.StronglyZeroDimensionalSpace Prop := by
+    have v_hyperconnected : PreirreducibleSpace Prop := TopologyByExample.Sierpinski.preirreducibleSpace
+    have i_1 : (PreirreducibleSpace Prop) → TopologyByExample.StronglyConnectedSpace Prop := by
+      intro h1
+      exact (inferInstance : TopologyByExample.StronglyConnectedSpace Prop)
+    have v_strongly_connected : TopologyByExample.StronglyConnectedSpace Prop := (i_1 v_hyperconnected)
+    have i_2 : (TopologyByExample.StronglyConnectedSpace Prop) → TopologyByExample.BasicallyDisconnectedSpace Prop := by
+      intro h1
+      exact (TopologyByExample.stronglyConnected_basicallyDisconnected : TopologyByExample.BasicallyDisconnectedSpace Prop)
+    have v_basically_disconnected : TopologyByExample.BasicallyDisconnectedSpace Prop := (i_2 v_strongly_connected)
+    have i_3 : (TopologyByExample.BasicallyDisconnectedSpace Prop) → TopologyByExample.StronglyZeroDimensionalSpace Prop := by
+      intro h1
+      exact (TopologyByExample.stronglyZeroDimensional_of_basicallyDisconnected : TopologyByExample.StronglyZeroDimensionalSpace Prop)
+    have v_strongly_zero_dimensional : TopologyByExample.StronglyZeroDimensionalSpace Prop := (i_3 v_basically_disconnected)
+    exact v_strongly_zero_dimensional
+  rcases TopologyByExample.SmallCardinalities.classify_pair (X := X) h2 with h | h | h
+  · exact (TopologyByExample.Homeomorph.stronglyZeroDimensional_iff h.some).2 s1
+  · exact (TopologyByExample.Homeomorph.stronglyZeroDimensional_iff h.some).2 s2
+  · exact (TopologyByExample.Homeomorph.stronglyZeroDimensional_iff h.some).2 s3
+-- two-point-characterisation ⇒ submetacompact
+example (X : Type u) [TopologicalSpace X] [Nontrivial X] (h2 : ¬(3 ≤ Cardinal.mk X)) :
+    TopologyByExample.SubmetacompactSpace X := by
+  have s1 : TopologyByExample.SubmetacompactSpace Bool := by
+    have v_finite : Finite Bool := by
+      have h1 : Finite Bool := inferInstance
+      let : Finite Bool := h1
+      exact (by
+        let X := Bool
+        let h_finite := h1
+        exact (inferInstance))
+    have i_1 : (Finite Bool) → TopologyByExample.CountableEndomorphisms Bool := by
+      intro h1
+      exact (TopologyByExample.countableEndomorphisms_of_finite : TopologyByExample.CountableEndomorphisms Bool)
+    have v_countable_endomorphisms : TopologyByExample.CountableEndomorphisms Bool := (i_1 v_finite)
+    have i_2 : (TopologyByExample.CountableEndomorphisms Bool) → TopologyByExample.MetacompactSpace Bool := by
+      intro h1
+      exact (TopologyByExample.CountableEndomorphisms.metacompact : TopologyByExample.MetacompactSpace Bool)
+    have v_metacompact : TopologyByExample.MetacompactSpace Bool := (i_2 v_countable_endomorphisms)
+    have i_3 : (TopologyByExample.MetacompactSpace Bool) → TopologyByExample.SubmetacompactSpace Bool := by
+      intro h1
+      exact (TopologyByExample.submeta_of_metacompact : TopologyByExample.SubmetacompactSpace Bool)
+    have v_submetacompact : TopologyByExample.SubmetacompactSpace Bool := (i_3 v_metacompact)
+    exact v_submetacompact
+  have s2 : TopologyByExample.SubmetacompactSpace TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete := by
+    have v_finite : Finite TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete := inferInstance
+    have i_1 : (Finite TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete) → TopologyByExample.CountableEndomorphisms TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete := by
+      intro h1
+      exact (TopologyByExample.countableEndomorphisms_of_finite : TopologyByExample.CountableEndomorphisms TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete)
+    have v_countable_endomorphisms : TopologyByExample.CountableEndomorphisms TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete := (i_1 v_finite)
+    have i_2 : (TopologyByExample.CountableEndomorphisms TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete) → TopologyByExample.MetacompactSpace TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete := by
+      intro h1
+      exact (TopologyByExample.CountableEndomorphisms.metacompact : TopologyByExample.MetacompactSpace TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete)
+    have v_metacompact : TopologyByExample.MetacompactSpace TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete := (i_2 v_countable_endomorphisms)
+    have i_3 : (TopologyByExample.MetacompactSpace TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete) → TopologyByExample.SubmetacompactSpace TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete := by
+      intro h1
+      exact (TopologyByExample.submeta_of_metacompact : TopologyByExample.SubmetacompactSpace TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete)
+    have v_submetacompact : TopologyByExample.SubmetacompactSpace TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete := (i_3 v_metacompact)
+    exact v_submetacompact
+  have s3 : TopologyByExample.SubmetacompactSpace Prop := by
+    have v_ultraparacompact : TopologyByExample.UltraparacompactSpace Prop := TopologyByExample.sierpinski_ultra
+    have i_1 : (TopologyByExample.UltraparacompactSpace Prop) → TopologyByExample.SubparacompactSpace Prop := by
+      intro h1
+      exact (TopologyByExample.subpara_of_ultra : TopologyByExample.SubparacompactSpace Prop)
+    have v_subparacompact : TopologyByExample.SubparacompactSpace Prop := (i_1 v_ultraparacompact)
+    have i_2 : (TopologyByExample.SubparacompactSpace Prop) → TopologyByExample.SubmetacompactSpace Prop := by
+      intro h1
+      exact (TopologyByExample.submeta_of_subpara : TopologyByExample.SubmetacompactSpace Prop)
+    have v_submetacompact : TopologyByExample.SubmetacompactSpace Prop := (i_2 v_subparacompact)
+    exact v_submetacompact
+  rcases TopologyByExample.SmallCardinalities.classify_pair (X := X) h2 with h | h | h
+  · exact (TopologyByExample.Homeomorph.submeta_iff h.some).2 s1
+  · exact (TopologyByExample.Homeomorph.submeta_iff h.some).2 s2
+  · exact (TopologyByExample.Homeomorph.submeta_iff h.some).2 s3
+-- two-point-characterisation ⇒ subparacompact
+example (X : Type u) [TopologicalSpace X] [Nontrivial X] (h2 : ¬(3 ≤ Cardinal.mk X)) :
+    TopologyByExample.SubparacompactSpace X := by
+  have s1 : TopologyByExample.SubparacompactSpace Bool := by
+    have v_discrete : DiscreteTopology Bool := by
+      exact (by
+        let X := Bool
+        exact (inferInstance))
+    have i_1 : (DiscreteTopology Bool) → TopologyByExample.FullyT4Space Bool := by
+      intro h1
+      exact (inferInstance : TopologyByExample.FullyT4Space Bool)
+    have v_fully_t4 : TopologyByExample.FullyT4Space Bool := (i_1 v_discrete)
+    have i_2 : (TopologyByExample.FullyT4Space Bool) → NormalSpace Bool := by
+      intro h1
+      exact (inferInstance : NormalSpace Bool)
+    have v_normal : NormalSpace Bool := (i_2 v_fully_t4)
+    have i_3 : (DiscreteTopology Bool) → TopologicalSpace.MetrizableSpace Bool := by
+      intro h1
+      exact (inferInstance : TopologicalSpace.MetrizableSpace Bool)
+    have v_metrizable : TopologicalSpace.MetrizableSpace Bool := (i_3 v_discrete)
+    have i_4 : (TopologicalSpace.MetrizableSpace Bool) → ParacompactSpace Bool := by
+      intro h1
+      exact (TopologyByExample.paracompactSpace_of_pseudoMetrizableSpace : ParacompactSpace Bool)
+    have v_paracompact : ParacompactSpace Bool := (i_4 v_metrizable)
+    have i_5 : (NormalSpace Bool) → (ParacompactSpace Bool) → TopologyByExample.SubparacompactSpace Bool := by
+      intro h1 h2
+      exact (TopologyByExample.NetworkPairs.subpara_normal : TopologyByExample.SubparacompactSpace Bool)
+    have v_subparacompact : TopologyByExample.SubparacompactSpace Bool := (i_5 v_normal v_paracompact)
+    exact v_subparacompact
+  have s2 : TopologyByExample.SubparacompactSpace TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete := by
+    have v_indiscrete : IndiscreteTopology TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete := inferInstance
+    have i_1 : (IndiscreteTopology TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete) → TopologyByExample.UltraconnectedSpace TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete := by
+      intro h1
+      exact (inferInstance : TopologyByExample.UltraconnectedSpace TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete)
+    have v_ultraconnected : TopologyByExample.UltraconnectedSpace TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete := (i_1 v_indiscrete)
+    have i_2 : (TopologyByExample.UltraconnectedSpace TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete) → NormalSpace TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete := by
+      intro h1
+      exact (inferInstance : NormalSpace TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete)
+    have v_normal : NormalSpace TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete := (i_2 v_ultraconnected)
+    have v_finite : Finite TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete := inferInstance
+    have i_3 : (Finite TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete) → CompactSpace TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete := by
+      intro h1
+      exact (Finite.compactSpace : CompactSpace TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete)
+    have v_compact : CompactSpace TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete := (i_3 v_finite)
+    have i_4 : (CompactSpace TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete) → ParacompactSpace TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete := by
+      intro h1
+      exact (TopologyByExample.paracompactSpace_of_compactSpace : ParacompactSpace TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete)
+    have v_paracompact : ParacompactSpace TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete := (i_4 v_compact)
+    have i_5 : (NormalSpace TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete) → (ParacompactSpace TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete) → TopologyByExample.SubparacompactSpace TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete := by
+      intro h1 h2
+      exact (TopologyByExample.NetworkPairs.subpara_normal : TopologyByExample.SubparacompactSpace TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete)
+    have v_subparacompact : TopologyByExample.SubparacompactSpace TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete := (i_5 v_normal v_paracompact)
+    exact v_subparacompact
+  have s3 : TopologyByExample.SubparacompactSpace Prop := by
+    have v_ultraparacompact : TopologyByExample.UltraparacompactSpace Prop := TopologyByExample.sierpinski_ultra
+    have i_1 : (TopologyByExample.UltraparacompactSpace Prop) → TopologyByExample.SubparacompactSpace Prop := by
+      intro h1
+      exact (TopologyByExample.subpara_of_ultra : TopologyByExample.SubparacompactSpace Prop)
+    have v_subparacompact : TopologyByExample.SubparacompactSpace Prop := (i_1 v_ultraparacompact)
+    exact v_subparacompact
+  rcases TopologyByExample.SmallCardinalities.classify_pair (X := X) h2 with h | h | h
+  · exact (TopologyByExample.Homeomorph.subpara_iff h.some).2 s1
+  · exact (TopologyByExample.Homeomorph.subpara_iff h.some).2 s2
+  · exact (TopologyByExample.Homeomorph.subpara_iff h.some).2 s3
+-- two-point-characterisation ⇒ ~subsingleton
+example (X : Type u) [TopologicalSpace X] [Nontrivial X] (h2 : ¬(3 ≤ Cardinal.mk X)) :
+    ¬(Subsingleton X) := by
+  have s1 : ¬(Subsingleton Bool) := by
+    have v_subsingleton : ¬(Subsingleton Bool) := by
+      have h1 : Nontrivial Bool := inferInstance
+      let : Nontrivial Bool := h1
+      exact (by
+        let X := Bool
+        let h_nontrivial := h1
+        exact (not_subsingleton X))
+    exact v_subsingleton
+  have s2 : ¬(Subsingleton TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete) := by
+    have v_nondegenerate : Nontrivial TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete := ⟨(WithTopology.equiv Bool ⊤).symm false, (WithTopology.equiv Bool ⊤).symm true, fun h ↦ Bool.false_ne_true ((WithTopology.equiv Bool ⊤).symm.injective h)⟩
+    have i_1 : (Nontrivial TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete) → ¬(Subsingleton TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete) := by
+      intro h1
+      exact (not_subsingleton_iff_nontrivial.2 inferInstance : ¬(Subsingleton TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete))
+    have v_subsingleton : ¬(Subsingleton TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete) := (i_1 v_nondegenerate)
+    exact v_subsingleton
+  have s3 : ¬(Subsingleton Prop) := by
+    have v_almost_discrete : TopologyByExample.AlmostDiscreteSpace Prop := TopologyByExample.sierpinski_almost
+    have i_1 : (TopologyByExample.AlmostDiscreteSpace Prop) → ¬(DiscreteTopology Prop) := by
+      intro h1
+      exact (TopologyByExample.AlmostDiscreteSpace.not_discreteTopology : ¬(DiscreteTopology Prop))
+    have v_discrete : ¬(DiscreteTopology Prop) := (i_1 v_almost_discrete)
+    have i_2 : (Subsingleton Prop) → DiscreteTopology Prop := by
+      intro h1
+      exact (inferInstance : DiscreteTopology Prop)
+    have v_subsingleton : ¬(Subsingleton Prop) := fun hj ↦ v_discrete (i_2 hj)
+    exact v_subsingleton
+  rcases TopologyByExample.SmallCardinalities.classify_pair (X := X) h2 with h | h | h
+  · exact fun hx ↦ s1 ((TopologyByExample.Homeomorph.subsingleton_iff h.some).1 hx)
+  · exact fun hx ↦ s2 ((TopologyByExample.Homeomorph.subsingleton_iff h.some).1 hx)
+  · exact fun hx ↦ s3 ((TopologyByExample.Homeomorph.subsingleton_iff h.some).1 hx)
+-- two-point-characterisation ⇒ toronto
+example (X : Type u) [TopologicalSpace X] [Nontrivial X] (h2 : ¬(3 ≤ Cardinal.mk X)) :
+    TopologyByExample.TorontoSpace X := by
+  have s1 : TopologyByExample.TorontoSpace Bool := by
+    have v_discrete : DiscreteTopology Bool := by
+      exact (by
+        let X := Bool
+        exact (inferInstance))
+    have i_1 : (DiscreteTopology Bool) → TopologyByExample.TorontoSpace Bool := by
+      intro h1
+      exact (TopologyByExample.TorontoSpace.of_discrete : TopologyByExample.TorontoSpace Bool)
+    have v_toronto : TopologyByExample.TorontoSpace Bool := (i_1 v_discrete)
+    exact v_toronto
+  have s2 : TopologyByExample.TorontoSpace TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete := by
+    have v_finite : Finite TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete := inferInstance
+    have i_1 : (Finite TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete) → TopologyByExample.TorontoSpace TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete := by
+      intro h1
+      exact (TopologyByExample.TorontoSpace.of_finite : TopologyByExample.TorontoSpace TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete)
+    have v_toronto : TopologyByExample.TorontoSpace TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete := (i_1 v_finite)
+    exact v_toronto
+  have s3 : TopologyByExample.TorontoSpace Prop := by
+    have v_finite : Finite Prop := inferInstance
+    have i_1 : (Finite Prop) → TopologyByExample.TorontoSpace Prop := by
+      intro h1
+      exact (TopologyByExample.TorontoSpace.of_finite : TopologyByExample.TorontoSpace Prop)
+    have v_toronto : TopologyByExample.TorontoSpace Prop := (i_1 v_finite)
+    exact v_toronto
+  rcases TopologyByExample.SmallCardinalities.classify_pair (X := X) h2 with h | h | h
+  · exact (TopologyByExample.TorontoSpace.invariant h.some).2 s1
+  · exact (TopologyByExample.TorontoSpace.invariant h.some).2 s2
+  · exact (TopologyByExample.TorontoSpace.invariant h.some).2 s3
+-- two-point-characterisation ⇒ torsion-free-fundamental-group
+example (X : Type u) [TopologicalSpace X] [Nontrivial X] (h2 : ¬(3 ≤ Cardinal.mk X)) :
+    TopologyByExample.TorsionFreeFundamentalGroupSpace X := by
+  have s1 : TopologyByExample.TorsionFreeFundamentalGroupSpace Bool := by
+    have v_discrete : DiscreteTopology Bool := by
+      exact (by
+        let X := Bool
+        exact (inferInstance))
+    have i_1 : (DiscreteTopology Bool) → ZeroDimensionalSpace Bool := by
+      intro h1
+      exact (inferInstance : ZeroDimensionalSpace Bool)
+    have v_zero_dimensional : ZeroDimensionalSpace Bool := (i_1 v_discrete)
+    have i_2 : (ZeroDimensionalSpace Bool) → TopologyByExample.TorsionFreeFundamentalGroupSpace Bool := by
+      intro h1
+      exact (TopologyByExample.LocalHomotopy.torsionFree_of_zeroDimensional : TopologyByExample.TorsionFreeFundamentalGroupSpace Bool)
+    have v_torsion_free_fundamental_group : TopologyByExample.TorsionFreeFundamentalGroupSpace Bool := (i_2 v_zero_dimensional)
+    exact v_torsion_free_fundamental_group
+  have s2 : TopologyByExample.TorsionFreeFundamentalGroupSpace TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete := by
+    have v_indiscrete : IndiscreteTopology TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete := inferInstance
+    have i_1 : (IndiscreteTopology TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete) → ZeroDimensionalSpace TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete := by
+      intro h1
+      exact (inferInstance : ZeroDimensionalSpace TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete)
+    have v_zero_dimensional : ZeroDimensionalSpace TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete := (i_1 v_indiscrete)
+    have i_2 : (ZeroDimensionalSpace TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete) → TopologyByExample.TorsionFreeFundamentalGroupSpace TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete := by
+      intro h1
+      exact (TopologyByExample.LocalHomotopy.torsionFree_of_zeroDimensional : TopologyByExample.TorsionFreeFundamentalGroupSpace TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete)
+    have v_torsion_free_fundamental_group : TopologyByExample.TorsionFreeFundamentalGroupSpace TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete := (i_2 v_zero_dimensional)
+    exact v_torsion_free_fundamental_group
+  have s3 : TopologyByExample.TorsionFreeFundamentalGroupSpace Prop := by
+    have v_almost_discrete : TopologyByExample.AlmostDiscreteSpace Prop := TopologyByExample.sierpinski_almost
+    have i_1 : (TopologyByExample.AlmostDiscreteSpace Prop) → TopologyByExample.TorsionFreeFundamentalGroupSpace Prop := by
+      intro h1
+      exact (TopologyByExample.AlmostDiscreteSpace.torsionFreePiOne : TopologyByExample.TorsionFreeFundamentalGroupSpace Prop)
+    have v_torsion_free_fundamental_group : TopologyByExample.TorsionFreeFundamentalGroupSpace Prop := (i_1 v_almost_discrete)
+    exact v_torsion_free_fundamental_group
+  rcases TopologyByExample.SmallCardinalities.classify_pair (X := X) h2 with h | h | h
+  · exact (TopologyByExample.Homeomorph.torsionFreeFundamentalGroupSpace_iff h.some).2 s1
+  · exact (TopologyByExample.Homeomorph.torsionFreeFundamentalGroupSpace_iff h.some).2 s2
+  · exact (TopologyByExample.Homeomorph.torsionFreeFundamentalGroupSpace_iff h.some).2 s3
+-- two-point-characterisation ⇒ torsion-free-homology
+example (X : Type u) [TopologicalSpace X] [Nontrivial X] (h2 : ¬(3 ≤ Cardinal.mk X)) :
+    TopologyByExample.TorsionFreeHomologySpace X := by
+  have s1 : TopologyByExample.TorsionFreeHomologySpace Bool := by
+    have v_discrete : DiscreteTopology Bool := by
+      exact (by
+        let X := Bool
+        exact (inferInstance))
+    have i_1 : (DiscreteTopology Bool) → ZeroDimensionalSpace Bool := by
+      intro h1
+      exact (inferInstance : ZeroDimensionalSpace Bool)
+    have v_zero_dimensional : ZeroDimensionalSpace Bool := (i_1 v_discrete)
+    have i_2 : (ZeroDimensionalSpace Bool) → TopologyByExample.TorsionFreeHomologySpace Bool := by
+      intro h1
+      exact (TopologyByExample.LocalHomotopy.torsionFreeHomology_of_zeroDimensional : TopologyByExample.TorsionFreeHomologySpace Bool)
+    have v_torsion_free_homology : TopologyByExample.TorsionFreeHomologySpace Bool := (i_2 v_zero_dimensional)
+    exact v_torsion_free_homology
+  have s2 : TopologyByExample.TorsionFreeHomologySpace TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete := by
+    have v_indiscrete : IndiscreteTopology TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete := inferInstance
+    have i_1 : (IndiscreteTopology TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete) → ZeroDimensionalSpace TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete := by
+      intro h1
+      exact (inferInstance : ZeroDimensionalSpace TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete)
+    have v_zero_dimensional : ZeroDimensionalSpace TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete := (i_1 v_indiscrete)
+    have i_2 : (ZeroDimensionalSpace TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete) → TopologyByExample.TorsionFreeHomologySpace TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete := by
+      intro h1
+      exact (TopologyByExample.LocalHomotopy.torsionFreeHomology_of_zeroDimensional : TopologyByExample.TorsionFreeHomologySpace TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete)
+    have v_torsion_free_homology : TopologyByExample.TorsionFreeHomologySpace TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete := (i_2 v_zero_dimensional)
+    exact v_torsion_free_homology
+  have s3 : TopologyByExample.TorsionFreeHomologySpace Prop := by
+    have v_almost_discrete : TopologyByExample.AlmostDiscreteSpace Prop := TopologyByExample.sierpinski_almost
+    have i_1 : (TopologyByExample.AlmostDiscreteSpace Prop) → TopologyByExample.TorsionFreeHomologySpace Prop := by
+      intro h1
+      exact (TopologyByExample.AlmostDiscreteSpace.torsionFree : TopologyByExample.TorsionFreeHomologySpace Prop)
+    have v_torsion_free_homology : TopologyByExample.TorsionFreeHomologySpace Prop := (i_1 v_almost_discrete)
+    exact v_torsion_free_homology
+  rcases TopologyByExample.SmallCardinalities.classify_pair (X := X) h2 with h | h | h
+  · exact (TopologyByExample.Homeomorph.torsionFreeHomologySpace_iff h.some).2 s1
+  · exact (TopologyByExample.Homeomorph.torsionFreeHomologySpace_iff h.some).2 s2
+  · exact (TopologyByExample.Homeomorph.torsionFreeHomologySpace_iff h.some).2 s3
+-- two-point-characterisation ⇒ torsion-homeomorphism-group
+example (X : Type u) [TopologicalSpace X] [Nontrivial X] (h2 : ¬(3 ≤ Cardinal.mk X)) :
+    TopologyByExample.TorsionHomeomorphismGroup X := by
+  have s1 : TopologyByExample.TorsionHomeomorphismGroup Bool := by
+    have v_finite : Finite Bool := by
+      have h1 : Finite Bool := inferInstance
+      let : Finite Bool := h1
+      exact (by
+        let X := Bool
+        let h_finite := h1
+        exact (inferInstance))
+    have i_1 : (Finite Bool) → TopologyByExample.FiniteHomeomorphismGroup Bool := by
+      intro h1
+      exact (TopologyByExample.HomeoGroups.finite_finiteHomeomorphismGroup : TopologyByExample.FiniteHomeomorphismGroup Bool)
+    have v_finite_homeomorphism_group : TopologyByExample.FiniteHomeomorphismGroup Bool := (i_1 v_finite)
+    have i_2 : (TopologyByExample.FiniteHomeomorphismGroup Bool) → TopologyByExample.TorsionHomeomorphismGroup Bool := by
+      intro h1
+      exact (TopologyByExample.HomeoGroups.finiteHomeomorphismGroup_torsionHomeomorphismGroup : TopologyByExample.TorsionHomeomorphismGroup Bool)
+    have v_torsion_homeomorphism_group : TopologyByExample.TorsionHomeomorphismGroup Bool := (i_2 v_finite_homeomorphism_group)
+    exact v_torsion_homeomorphism_group
+  have s2 : TopologyByExample.TorsionHomeomorphismGroup TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete := by
+    have v_finite : Finite TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete := inferInstance
+    have i_1 : (Finite TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete) → TopologyByExample.FiniteHomeomorphismGroup TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete := by
+      intro h1
+      exact (TopologyByExample.HomeoGroups.finite_finiteHomeomorphismGroup : TopologyByExample.FiniteHomeomorphismGroup TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete)
+    have v_finite_homeomorphism_group : TopologyByExample.FiniteHomeomorphismGroup TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete := (i_1 v_finite)
+    have i_2 : (TopologyByExample.FiniteHomeomorphismGroup TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete) → TopologyByExample.TorsionHomeomorphismGroup TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete := by
+      intro h1
+      exact (TopologyByExample.HomeoGroups.finiteHomeomorphismGroup_torsionHomeomorphismGroup : TopologyByExample.TorsionHomeomorphismGroup TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete)
+    have v_torsion_homeomorphism_group : TopologyByExample.TorsionHomeomorphismGroup TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete := (i_2 v_finite_homeomorphism_group)
+    exact v_torsion_homeomorphism_group
+  have s3 : TopologyByExample.TorsionHomeomorphismGroup Prop := by
+    have v_finite : Finite Prop := inferInstance
+    have i_1 : (Finite Prop) → TopologyByExample.FiniteHomeomorphismGroup Prop := by
+      intro h1
+      exact (TopologyByExample.HomeoGroups.finite_finiteHomeomorphismGroup : TopologyByExample.FiniteHomeomorphismGroup Prop)
+    have v_finite_homeomorphism_group : TopologyByExample.FiniteHomeomorphismGroup Prop := (i_1 v_finite)
+    have i_2 : (TopologyByExample.FiniteHomeomorphismGroup Prop) → TopologyByExample.TorsionHomeomorphismGroup Prop := by
+      intro h1
+      exact (TopologyByExample.HomeoGroups.finiteHomeomorphismGroup_torsionHomeomorphismGroup : TopologyByExample.TorsionHomeomorphismGroup Prop)
+    have v_torsion_homeomorphism_group : TopologyByExample.TorsionHomeomorphismGroup Prop := (i_2 v_finite_homeomorphism_group)
+    exact v_torsion_homeomorphism_group
+  rcases TopologyByExample.SmallCardinalities.classify_pair (X := X) h2 with h | h | h
+  · exact (TopologyByExample.Homeomorph.torsionHomeomorphismGroup_iff h.some).2 s1
+  · exact (TopologyByExample.Homeomorph.torsionHomeomorphismGroup_iff h.some).2 s2
+  · exact (TopologyByExample.Homeomorph.torsionHomeomorphismGroup_iff h.some).2 s3
+-- two-point-characterisation ⇒ trivial-first-homology
+example (X : Type u) [TopologicalSpace X] [Nontrivial X] (h2 : ¬(3 ≤ Cardinal.mk X)) :
+    TopologyByExample.TrivialFirstHomologySpace X := by
+  have s1 : TopologyByExample.TrivialFirstHomologySpace Bool := by
+    have v_discrete : DiscreteTopology Bool := by
+      exact (by
+        let X := Bool
+        exact (inferInstance))
+    have i_1 : (DiscreteTopology Bool) → ZeroDimensionalSpace Bool := by
+      intro h1
+      exact (inferInstance : ZeroDimensionalSpace Bool)
+    have v_zero_dimensional : ZeroDimensionalSpace Bool := (i_1 v_discrete)
+    have i_2 : (ZeroDimensionalSpace Bool) → TopologyByExample.TrivialFirstHomologySpace Bool := by
+      intro h1
+      exact (TopologyByExample.LocalHomotopy.trivialFirst_of_zeroDimensional : TopologyByExample.TrivialFirstHomologySpace Bool)
+    have v_trivial_first_homology : TopologyByExample.TrivialFirstHomologySpace Bool := (i_2 v_zero_dimensional)
+    exact v_trivial_first_homology
+  have s2 : TopologyByExample.TrivialFirstHomologySpace TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete := by
+    have v_indiscrete : IndiscreteTopology TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete := inferInstance
+    have i_1 : (IndiscreteTopology TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete) → ZeroDimensionalSpace TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete := by
+      intro h1
+      exact (inferInstance : ZeroDimensionalSpace TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete)
+    have v_zero_dimensional : ZeroDimensionalSpace TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete := (i_1 v_indiscrete)
+    have i_2 : (ZeroDimensionalSpace TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete) → TopologyByExample.TrivialFirstHomologySpace TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete := by
+      intro h1
+      exact (TopologyByExample.LocalHomotopy.trivialFirst_of_zeroDimensional : TopologyByExample.TrivialFirstHomologySpace TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete)
+    have v_trivial_first_homology : TopologyByExample.TrivialFirstHomologySpace TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete := (i_2 v_zero_dimensional)
+    exact v_trivial_first_homology
+  have s3 : TopologyByExample.TrivialFirstHomologySpace Prop := by
+    have v_almost_discrete : TopologyByExample.AlmostDiscreteSpace Prop := TopologyByExample.sierpinski_almost
+    have i_1 : (TopologyByExample.AlmostDiscreteSpace Prop) → TopologyByExample.TrivialFirstHomologySpace Prop := by
+      intro h1
+      exact (TopologyByExample.AlmostDiscreteSpace.trivialFirst : TopologyByExample.TrivialFirstHomologySpace Prop)
+    have v_trivial_first_homology : TopologyByExample.TrivialFirstHomologySpace Prop := (i_1 v_almost_discrete)
+    exact v_trivial_first_homology
+  rcases TopologyByExample.SmallCardinalities.classify_pair (X := X) h2 with h | h | h
+  · exact (TopologyByExample.Homeomorph.trivialFirstHomologySpace_iff h.some).2 s1
+  · exact (TopologyByExample.Homeomorph.trivialFirstHomologySpace_iff h.some).2 s2
+  · exact (TopologyByExample.Homeomorph.trivialFirstHomologySpace_iff h.some).2 s3
+-- two-point-characterisation ⇒ ultranormal
+example (X : Type u) [TopologicalSpace X] [Nontrivial X] (h2 : ¬(3 ≤ Cardinal.mk X)) :
+    TopologyByExample.UltranormalSpace X := by
+  have s1 : TopologyByExample.UltranormalSpace Bool := by
+    have v_discrete : DiscreteTopology Bool := by
+      exact (by
+        let X := Bool
+        exact (inferInstance))
+    have i_1 : (DiscreteTopology Bool) → TopologyByExample.UltrametrizableSpace Bool := by
+      intro h1
+      exact (TopologyByExample.ultrametrizable_of_discrete : TopologyByExample.UltrametrizableSpace Bool)
+    have v_ultrametrizable : TopologyByExample.UltrametrizableSpace Bool := (i_1 v_discrete)
+    have i_2 : (TopologyByExample.UltrametrizableSpace Bool) → TopologyByExample.UltranormalSpace Bool := by
+      intro h1
+      exact (TopologyByExample.ultranormal_of_ultrametrizable : TopologyByExample.UltranormalSpace Bool)
+    have v_ultranormal : TopologyByExample.UltranormalSpace Bool := (i_2 v_ultrametrizable)
+    exact v_ultranormal
+  have s2 : TopologyByExample.UltranormalSpace TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete := by
+    have v_indiscrete : IndiscreteTopology TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete := inferInstance
+    have i_1 : (IndiscreteTopology TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete) → TopologyByExample.UltraconnectedSpace TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete := by
+      intro h1
+      exact (inferInstance : TopologyByExample.UltraconnectedSpace TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete)
+    have v_ultraconnected : TopologyByExample.UltraconnectedSpace TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete := (i_1 v_indiscrete)
+    have i_2 : (TopologyByExample.UltraconnectedSpace TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete) → NormalSpace TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete := by
+      intro h1
+      exact (inferInstance : NormalSpace TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete)
+    have v_normal : NormalSpace TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete := (i_2 v_ultraconnected)
+    have i_3 : (IndiscreteTopology TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete) → PreirreducibleSpace TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete := by
+      intro h1
+      exact (TopologyByExample.preirreducibleSpace_of_indiscreteTopology : PreirreducibleSpace TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete)
+    have v_hyperconnected : PreirreducibleSpace TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete := (i_3 v_indiscrete)
+    have i_4 : (PreirreducibleSpace TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete) → TopologyByExample.StronglyConnectedSpace TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete := by
+      intro h1
+      exact (inferInstance : TopologyByExample.StronglyConnectedSpace TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete)
+    have v_strongly_connected : TopologyByExample.StronglyConnectedSpace TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete := (i_4 v_hyperconnected)
+    have i_5 : (NormalSpace TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete) → (TopologyByExample.StronglyConnectedSpace TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete) → TopologyByExample.UltranormalSpace TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete := by
+      intro h1 h2
+      exact (TopologyByExample.SatM.ultranormalSpace_of_normal_stronglyConnected : TopologyByExample.UltranormalSpace TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete)
+    have v_ultranormal : TopologyByExample.UltranormalSpace TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete := (i_5 v_normal v_strongly_connected)
+    exact v_ultranormal
+  have s3 : TopologyByExample.UltranormalSpace Prop := by
+    have v_completely_normal : CompletelyNormalSpace Prop := inferInstance
+    have i_1 : (CompletelyNormalSpace Prop) → NormalSpace Prop := by
+      intro h1
+      exact (inferInstance : NormalSpace Prop)
+    have v_normal : NormalSpace Prop := (i_1 v_completely_normal)
+    have v_hyperconnected : PreirreducibleSpace Prop := TopologyByExample.Sierpinski.preirreducibleSpace
+    have i_2 : (PreirreducibleSpace Prop) → TopologyByExample.StronglyConnectedSpace Prop := by
+      intro h1
+      exact (inferInstance : TopologyByExample.StronglyConnectedSpace Prop)
+    have v_strongly_connected : TopologyByExample.StronglyConnectedSpace Prop := (i_2 v_hyperconnected)
+    have i_3 : (NormalSpace Prop) → (TopologyByExample.StronglyConnectedSpace Prop) → TopologyByExample.UltranormalSpace Prop := by
+      intro h1 h2
+      exact (TopologyByExample.SatM.ultranormalSpace_of_normal_stronglyConnected : TopologyByExample.UltranormalSpace Prop)
+    have v_ultranormal : TopologyByExample.UltranormalSpace Prop := (i_3 v_normal v_strongly_connected)
+    exact v_ultranormal
+  rcases TopologyByExample.SmallCardinalities.classify_pair (X := X) h2 with h | h | h
+  · exact (TopologyByExample.Homeomorph.ultranormal_iff h.some).2 s1
+  · exact (TopologyByExample.Homeomorph.ultranormal_iff h.some).2 s2
+  · exact (TopologyByExample.Homeomorph.ultranormal_iff h.some).2 s3
+-- two-point-characterisation ⇒ ultraparacompact
+example (X : Type u) [TopologicalSpace X] [Nontrivial X] (h2 : ¬(3 ≤ Cardinal.mk X)) :
+    TopologyByExample.UltraparacompactSpace X := by
+  have s1 : TopologyByExample.UltraparacompactSpace Bool := by
+    have v_discrete : DiscreteTopology Bool := by
+      exact (by
+        let X := Bool
+        exact (inferInstance))
+    have i_1 : (DiscreteTopology Bool) → TopologyByExample.UltrametrizableSpace Bool := by
+      intro h1
+      exact (TopologyByExample.ultrametrizable_of_discrete : TopologyByExample.UltrametrizableSpace Bool)
+    have v_ultrametrizable : TopologyByExample.UltrametrizableSpace Bool := (i_1 v_discrete)
+    have i_2 : (TopologyByExample.UltrametrizableSpace Bool) → TopologyByExample.UltraparacompactSpace Bool := by
+      intro h1
+      exact (TopologyByExample.UltrametrizableSpace.ultraparacompact : TopologyByExample.UltraparacompactSpace Bool)
+    have v_ultraparacompact : TopologyByExample.UltraparacompactSpace Bool := (i_2 v_ultrametrizable)
+    exact v_ultraparacompact
+  have s2 : TopologyByExample.UltraparacompactSpace TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete := by
+    have v_indiscrete : IndiscreteTopology TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete := inferInstance
+    have i_1 : (IndiscreteTopology TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete) → ZeroDimensionalSpace TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete := by
+      intro h1
+      exact (inferInstance : ZeroDimensionalSpace TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete)
+    have v_zero_dimensional : ZeroDimensionalSpace TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete := (i_1 v_indiscrete)
+    have v_finite : Finite TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete := inferInstance
+    have i_2 : (Finite TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete) → SecondCountableTopology TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete := by
+      intro h1
+      exact (inferInstance : SecondCountableTopology TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete)
+    have v_second_countable : SecondCountableTopology TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete := (i_2 v_finite)
+    have i_3 : (SecondCountableTopology TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete) → LindelofSpace TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete := by
+      intro h1
+      exact (inferInstance : LindelofSpace TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete)
+    have v_lindelof : LindelofSpace TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete := (i_3 v_second_countable)
+    have i_4 : (ZeroDimensionalSpace TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete) → (LindelofSpace TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete) → TopologyByExample.UltraparacompactSpace TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete := by
+      intro h1 h2
+      exact (TopologyByExample.ultra_of_zero_lindelof : TopologyByExample.UltraparacompactSpace TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete)
+    have v_ultraparacompact : TopologyByExample.UltraparacompactSpace TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete := (i_4 v_zero_dimensional v_lindelof)
+    exact v_ultraparacompact
+  have s3 : TopologyByExample.UltraparacompactSpace Prop := by
+    have v_ultraparacompact : TopologyByExample.UltraparacompactSpace Prop := TopologyByExample.sierpinski_ultra
+    exact v_ultraparacompact
+  rcases TopologyByExample.SmallCardinalities.classify_pair (X := X) h2 with h | h | h
+  · exact (TopologyByExample.Homeomorph.ultra_iff h.some).2 s1
+  · exact (TopologyByExample.Homeomorph.ultra_iff h.some).2 s2
+  · exact (TopologyByExample.Homeomorph.ultra_iff h.some).2 s3
+-- two-point-characterisation ⇒ w-space
+example (X : Type u) [TopologicalSpace X] [Nontrivial X] (h2 : ¬(3 ≤ Cardinal.mk X)) :
+    TopologyByExample.WSpace X := by
+  have s1 : TopologyByExample.WSpace Bool := by
+    have v_discrete : DiscreteTopology Bool := by
+      exact (by
+        let X := Bool
+        exact (inferInstance))
+    have v_finite : Finite Bool := by
+      have h1 : Finite Bool := inferInstance
+      let : Finite Bool := h1
+      exact (by
+        let X := Bool
+        let h_finite := h1
+        exact (inferInstance))
+    have i_1 : (DiscreteTopology Bool) → (Finite Bool) → TopologyByExample.HasCofiniteTopology Bool := by
+      intro h1 h2
+      exact (TopologyByExample.HasCofiniteTopology.of_finite_discrete : TopologyByExample.HasCofiniteTopology Bool)
+    have v_has_cofinite_topology : TopologyByExample.HasCofiniteTopology Bool := (i_1 v_discrete v_finite)
+    have i_2 : (TopologyByExample.HasCofiniteTopology Bool) → TopologyByExample.WSpace Bool := by
+      intro h1
+      exact (TopologyByExample.WSpace.cofinite : TopologyByExample.WSpace Bool)
+    have v_w_space : TopologyByExample.WSpace Bool := (i_2 v_has_cofinite_topology)
+    exact v_w_space
+  have s2 : TopologyByExample.WSpace TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete := by
+    have v_finite : Finite TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete := inferInstance
+    have i_1 : (Finite TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete) → SecondCountableTopology TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete := by
+      intro h1
+      exact (inferInstance : SecondCountableTopology TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete)
+    have v_second_countable : SecondCountableTopology TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete := (i_1 v_finite)
+    have i_2 : (SecondCountableTopology TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete) → FirstCountableTopology TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete := by
+      intro h1
+      exact (inferInstance : FirstCountableTopology TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete)
+    have v_first_countable : FirstCountableTopology TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete := (i_2 v_second_countable)
+    have i_3 : (FirstCountableTopology TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete) → TopologyByExample.WSpace TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete := by
+      intro h1
+      exact (TopologyByExample.WSpace.of_first : TopologyByExample.WSpace TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete)
+    have v_w_space : TopologyByExample.WSpace TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete := (i_3 v_first_countable)
+    exact v_w_space
+  have s3 : TopologyByExample.WSpace Prop := by
+    have v_finite : Finite Prop := inferInstance
+    have i_1 : (Finite Prop) → SecondCountableTopology Prop := by
+      intro h1
+      exact (inferInstance : SecondCountableTopology Prop)
+    have v_second_countable : SecondCountableTopology Prop := (i_1 v_finite)
+    have i_2 : (SecondCountableTopology Prop) → FirstCountableTopology Prop := by
+      intro h1
+      exact (inferInstance : FirstCountableTopology Prop)
+    have v_first_countable : FirstCountableTopology Prop := (i_2 v_second_countable)
+    have i_3 : (FirstCountableTopology Prop) → TopologyByExample.WSpace Prop := by
+      intro h1
+      exact (TopologyByExample.WSpace.of_first : TopologyByExample.WSpace Prop)
+    have v_w_space : TopologyByExample.WSpace Prop := (i_3 v_first_countable)
+    exact v_w_space
+  rcases TopologyByExample.SmallCardinalities.classify_pair (X := X) h2 with h | h | h
+  · exact (TopologyByExample.WSpace.invariant h.some).2 s1
+  · exact (TopologyByExample.WSpace.invariant h.some).2 s2
+  · exact (TopologyByExample.WSpace.invariant h.some).2 s3
+-- two-point-characterisation ⇒ weakly-first-countable
+example (X : Type u) [TopologicalSpace X] [Nontrivial X] (h2 : ¬(3 ≤ Cardinal.mk X)) :
+    TopologyByExample.RadialMore.Weak X := by
+  have s1 : TopologyByExample.RadialMore.Weak Bool := by
+    have v_embeddable_in_real_line : TopologyByExample.EmbeddableInRealLine Bool := TopologyByExample.PolishSpaces.bool_embeddableInRealLine
+    have i_1 : (TopologyByExample.EmbeddableInRealLine Bool) → SecondCountableTopology Bool := by
+      intro h1
+      exact (TopologyByExample.embeddableInRealLine_secondCountable : SecondCountableTopology Bool)
+    have v_second_countable : SecondCountableTopology Bool := (i_1 v_embeddable_in_real_line)
+    have i_2 : (SecondCountableTopology Bool) → FirstCountableTopology Bool := by
+      intro h1
+      exact (inferInstance : FirstCountableTopology Bool)
+    have v_first_countable : FirstCountableTopology Bool := (i_2 v_second_countable)
+    have i_3 : (FirstCountableTopology Bool) → TopologyByExample.RadialMore.Weak Bool := by
+      intro h1
+      exact (TopologyByExample.RadialMore.weak_first : TopologyByExample.RadialMore.Weak Bool)
+    have v_weakly_first_countable : TopologyByExample.RadialMore.Weak Bool := (i_3 v_first_countable)
+    exact v_weakly_first_countable
+  have s2 : TopologyByExample.RadialMore.Weak TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete := by
+    have v_finite : Finite TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete := inferInstance
+    have i_1 : (Finite TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete) → SecondCountableTopology TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete := by
+      intro h1
+      exact (inferInstance : SecondCountableTopology TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete)
+    have v_second_countable : SecondCountableTopology TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete := (i_1 v_finite)
+    have i_2 : (SecondCountableTopology TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete) → FirstCountableTopology TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete := by
+      intro h1
+      exact (inferInstance : FirstCountableTopology TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete)
+    have v_first_countable : FirstCountableTopology TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete := (i_2 v_second_countable)
+    have i_3 : (FirstCountableTopology TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete) → TopologyByExample.RadialMore.Weak TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete := by
+      intro h1
+      exact (TopologyByExample.RadialMore.weak_first : TopologyByExample.RadialMore.Weak TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete)
+    have v_weakly_first_countable : TopologyByExample.RadialMore.Weak TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete := (i_3 v_first_countable)
+    exact v_weakly_first_countable
+  have s3 : TopologyByExample.RadialMore.Weak Prop := by
+    have v_finite : Finite Prop := inferInstance
+    have i_1 : (Finite Prop) → SecondCountableTopology Prop := by
+      intro h1
+      exact (inferInstance : SecondCountableTopology Prop)
+    have v_second_countable : SecondCountableTopology Prop := (i_1 v_finite)
+    have i_2 : (SecondCountableTopology Prop) → FirstCountableTopology Prop := by
+      intro h1
+      exact (inferInstance : FirstCountableTopology Prop)
+    have v_first_countable : FirstCountableTopology Prop := (i_2 v_second_countable)
+    have i_3 : (FirstCountableTopology Prop) → TopologyByExample.RadialMore.Weak Prop := by
+      intro h1
+      exact (TopologyByExample.RadialMore.weak_first : TopologyByExample.RadialMore.Weak Prop)
+    have v_weakly_first_countable : TopologyByExample.RadialMore.Weak Prop := (i_3 v_first_countable)
+    exact v_weakly_first_countable
+  rcases TopologyByExample.SmallCardinalities.classify_pair (X := X) h2 with h | h | h
+  · exact (TopologyByExample.RadialMore.weak_iff h.some).2 s1
+  · exact (TopologyByExample.RadialMore.weak_iff h.some).2 s2
+  · exact (TopologyByExample.RadialMore.weak_iff h.some).2 s3
+-- two-point-characterisation ⇒ weakly-infinite-dimensional
+example (X : Type u) [TopologicalSpace X] [Nontrivial X] (h2 : ¬(3 ≤ Cardinal.mk X)) :
+    TopologyByExample.WeaklyInfiniteDimensionalSpace X := by
+  have s1 : TopologyByExample.WeaklyInfiniteDimensionalSpace Bool := by
+    have v_discrete : DiscreteTopology Bool := by
+      exact (by
+        let X := Bool
+        exact (inferInstance))
+    have i_1 : (DiscreteTopology Bool) → TopologyByExample.UltrametrizableSpace Bool := by
+      intro h1
+      exact (TopologyByExample.ultrametrizable_of_discrete : TopologyByExample.UltrametrizableSpace Bool)
+    have v_ultrametrizable : TopologyByExample.UltrametrizableSpace Bool := (i_1 v_discrete)
+    have i_2 : (TopologyByExample.UltrametrizableSpace Bool) → TopologyByExample.UltranormalSpace Bool := by
+      intro h1
+      exact (TopologyByExample.ultranormal_of_ultrametrizable : TopologyByExample.UltranormalSpace Bool)
+    have v_ultranormal : TopologyByExample.UltranormalSpace Bool := (i_2 v_ultrametrizable)
+    have i_3 : (TopologyByExample.UltranormalSpace Bool) → TopologyByExample.WeaklyInfiniteDimensionalSpace Bool := by
+      intro h1
+      exact (TopologyByExample.SatV3.weaklyInfiniteDimensional_of_ultranormal : TopologyByExample.WeaklyInfiniteDimensionalSpace Bool)
+    have v_weakly_infinite_dimensional : TopologyByExample.WeaklyInfiniteDimensionalSpace Bool := (i_3 v_ultranormal)
+    exact v_weakly_infinite_dimensional
+  have s2 : TopologyByExample.WeaklyInfiniteDimensionalSpace TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete := by
+    have v_finite : Finite TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete := inferInstance
+    have i_1 : (Finite TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete) → SecondCountableTopology TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete := by
+      intro h1
+      exact (inferInstance : SecondCountableTopology TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete)
+    have v_second_countable : SecondCountableTopology TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete := (i_1 v_finite)
+    have v_indiscrete : IndiscreteTopology TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete := inferInstance
+    have i_2 : (IndiscreteTopology TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete) → PerfectlyNormalSpace TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete := by
+      intro h1
+      exact (TopologyByExample.IndiscreteTopology.perfectlyNormalSpace : PerfectlyNormalSpace TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete)
+    have v_perfectly_normal : PerfectlyNormalSpace TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete := (i_2 v_indiscrete)
+    have i_3 : (PerfectlyNormalSpace TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete) → CompletelyNormalSpace TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete := by
+      intro h1
+      exact (inferInstance : CompletelyNormalSpace TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete)
+    have v_completely_normal : CompletelyNormalSpace TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete := (i_3 v_perfectly_normal)
+    have i_4 : (IndiscreteTopology TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete) → ZeroDimensionalSpace TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete := by
+      intro h1
+      exact (inferInstance : ZeroDimensionalSpace TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete)
+    have v_zero_dimensional : ZeroDimensionalSpace TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete := (i_4 v_indiscrete)
+    have i_5 : (ZeroDimensionalSpace TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete) → TopologyByExample.CountableDimensionalSpace TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete := by
+      intro h1
+      exact (TopologyByExample.PolishSpaces.zeroDimensional_countableDimensional : TopologyByExample.CountableDimensionalSpace TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete)
+    have v_countable_dimensional : TopologyByExample.CountableDimensionalSpace TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete := (i_5 v_zero_dimensional)
+    have i_6 : (SecondCountableTopology TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete) → (CompletelyNormalSpace TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete) → (TopologyByExample.CountableDimensionalSpace TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete) → TopologyByExample.WeaklyInfiniteDimensionalSpace TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete := by
+      intro h1 h2 h3
+      exact (TopologyByExample.PolishSpaces.countableDimensional_secondCountable_completelyNormal_weaklyInfiniteDimensional : TopologyByExample.WeaklyInfiniteDimensionalSpace TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete)
+    have v_weakly_infinite_dimensional : TopologyByExample.WeaklyInfiniteDimensionalSpace TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete := (i_6 v_second_countable v_completely_normal v_countable_dimensional)
+    exact v_weakly_infinite_dimensional
+  have s3 : TopologyByExample.WeaklyInfiniteDimensionalSpace Prop := by
+    have v_completely_normal : CompletelyNormalSpace Prop := inferInstance
+    have i_1 : (CompletelyNormalSpace Prop) → NormalSpace Prop := by
+      intro h1
+      exact (inferInstance : NormalSpace Prop)
+    have v_normal : NormalSpace Prop := (i_1 v_completely_normal)
+    have v_hyperconnected : PreirreducibleSpace Prop := TopologyByExample.Sierpinski.preirreducibleSpace
+    have i_2 : (PreirreducibleSpace Prop) → TopologyByExample.StronglyConnectedSpace Prop := by
+      intro h1
+      exact (inferInstance : TopologyByExample.StronglyConnectedSpace Prop)
+    have v_strongly_connected : TopologyByExample.StronglyConnectedSpace Prop := (i_2 v_hyperconnected)
+    have i_3 : (NormalSpace Prop) → (TopologyByExample.StronglyConnectedSpace Prop) → TopologyByExample.UltranormalSpace Prop := by
+      intro h1 h2
+      exact (TopologyByExample.SatM.ultranormalSpace_of_normal_stronglyConnected : TopologyByExample.UltranormalSpace Prop)
+    have v_ultranormal : TopologyByExample.UltranormalSpace Prop := (i_3 v_normal v_strongly_connected)
+    have i_4 : (TopologyByExample.UltranormalSpace Prop) → TopologyByExample.WeaklyInfiniteDimensionalSpace Prop := by
+      intro h1
+      exact (TopologyByExample.SatV3.weaklyInfiniteDimensional_of_ultranormal : TopologyByExample.WeaklyInfiniteDimensionalSpace Prop)
+    have v_weakly_infinite_dimensional : TopologyByExample.WeaklyInfiniteDimensionalSpace Prop := (i_4 v_ultranormal)
+    exact v_weakly_infinite_dimensional
+  rcases TopologyByExample.SmallCardinalities.classify_pair (X := X) h2 with h | h | h
+  · exact (TopologyByExample.Homeomorph.weaklyInfiniteDimensionalSpace_iff h.some).2 s1
+  · exact (TopologyByExample.Homeomorph.weaklyInfiniteDimensionalSpace_iff h.some).2 s2
+  · exact (TopologyByExample.Homeomorph.weaklyInfiniteDimensionalSpace_iff h.some).2 s3
+-- two-point-characterisation ⇒ weakly-lindelof
+example (X : Type u) [TopologicalSpace X] [Nontrivial X] (h2 : ¬(3 ≤ Cardinal.mk X)) :
+    TopologyByExample.WeaklyLindelofSpace X := by
+  have s1 : TopologyByExample.WeaklyLindelofSpace Bool := by
+    have v_embeddable_in_real_line : TopologyByExample.EmbeddableInRealLine Bool := TopologyByExample.PolishSpaces.bool_embeddableInRealLine
+    have i_1 : (TopologyByExample.EmbeddableInRealLine Bool) → SecondCountableTopology Bool := by
+      intro h1
+      exact (TopologyByExample.embeddableInRealLine_secondCountable : SecondCountableTopology Bool)
+    have v_second_countable : SecondCountableTopology Bool := (i_1 v_embeddable_in_real_line)
+    have i_2 : (SecondCountableTopology Bool) → LindelofSpace Bool := by
+      intro h1
+      exact (inferInstance : LindelofSpace Bool)
+    have v_lindelof : LindelofSpace Bool := (i_2 v_second_countable)
+    have i_3 : (LindelofSpace Bool) → TopologyByExample.WeaklyLindelofSpace Bool := by
+      intro h1
+      exact (TopologyByExample.WeaklyLindelofSpace.of_lindelof : TopologyByExample.WeaklyLindelofSpace Bool)
+    have v_weakly_lindelof : TopologyByExample.WeaklyLindelofSpace Bool := (i_3 v_lindelof)
+    exact v_weakly_lindelof
+  have s2 : TopologyByExample.WeaklyLindelofSpace TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete := by
+    have v_finite : Finite TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete := inferInstance
+    have i_1 : (Finite TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete) → SecondCountableTopology TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete := by
+      intro h1
+      exact (inferInstance : SecondCountableTopology TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete)
+    have v_second_countable : SecondCountableTopology TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete := (i_1 v_finite)
+    have i_2 : (SecondCountableTopology TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete) → LindelofSpace TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete := by
+      intro h1
+      exact (inferInstance : LindelofSpace TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete)
+    have v_lindelof : LindelofSpace TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete := (i_2 v_second_countable)
+    have i_3 : (LindelofSpace TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete) → TopologyByExample.WeaklyLindelofSpace TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete := by
+      intro h1
+      exact (TopologyByExample.WeaklyLindelofSpace.of_lindelof : TopologyByExample.WeaklyLindelofSpace TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete)
+    have v_weakly_lindelof : TopologyByExample.WeaklyLindelofSpace TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete := (i_3 v_lindelof)
+    exact v_weakly_lindelof
+  have s3 : TopologyByExample.WeaklyLindelofSpace Prop := by
+    have v_hyperconnected : PreirreducibleSpace Prop := TopologyByExample.Sierpinski.preirreducibleSpace
+    have i_1 : (PreirreducibleSpace Prop) → ∀ S : Set (Set Prop), (∀ s ∈ S, IsOpen s ∧ s.Nonempty) → S.PairwiseDisjoint id → S.Countable := by
+      intro h1
+      exact (TopologyByExample.countableChainCondition_of_preirreducibleSpace : ∀ S : Set (Set Prop), (∀ s ∈ S, IsOpen s ∧ s.Nonempty) → S.PairwiseDisjoint id → S.Countable)
+    have v_countable_chain_condition : ∀ S : Set (Set Prop), (∀ s ∈ S, IsOpen s ∧ s.Nonempty) → S.PairwiseDisjoint id → S.Countable := (i_1 v_hyperconnected)
+    have i_2 : (∀ S : Set (Set Prop), (∀ s ∈ S, IsOpen s ∧ s.Nonempty) → S.PairwiseDisjoint id → S.Countable) → TopologyByExample.WeaklyLindelofSpace Prop := by
+      intro h1
+      exact (TopologyByExample.WeaklyLindelofSpace.of_ccc h1 : TopologyByExample.WeaklyLindelofSpace Prop)
+    have v_weakly_lindelof : TopologyByExample.WeaklyLindelofSpace Prop := (i_2 v_countable_chain_condition)
+    exact v_weakly_lindelof
+  rcases TopologyByExample.SmallCardinalities.classify_pair (X := X) h2 with h | h | h
+  · exact (TopologyByExample.WeaklyLindelofSpace.invariant h.some).2 s1
+  · exact (TopologyByExample.WeaklyLindelofSpace.invariant h.some).2 s2
+  · exact (TopologyByExample.WeaklyLindelofSpace.invariant h.some).2 s3
+-- two-point-characterisation ⇒ weakly-locally-compact
+example (X : Type u) [TopologicalSpace X] [Nontrivial X] (h2 : ¬(3 ≤ Cardinal.mk X)) :
+    WeaklyLocallyCompactSpace X := by
+  have s1 : WeaklyLocallyCompactSpace Bool := by
+    have v_discrete : DiscreteTopology Bool := by
+      exact (by
+        let X := Bool
+        exact (inferInstance))
+    have i_1 : (DiscreteTopology Bool) → WeaklyLocallyCompactSpace Bool := by
+      intro h1
+      exact (inferInstance : WeaklyLocallyCompactSpace Bool)
+    have v_weakly_locally_compact : WeaklyLocallyCompactSpace Bool := (i_1 v_discrete)
+    exact v_weakly_locally_compact
+  have s2 : WeaklyLocallyCompactSpace TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete := by
+    have v_finite : Finite TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete := inferInstance
+    have i_1 : (Finite TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete) → CompactSpace TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete := by
+      intro h1
+      exact (Finite.compactSpace : CompactSpace TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete)
+    have v_compact : CompactSpace TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete := (i_1 v_finite)
+    have i_2 : (CompactSpace TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete) → WeaklyLocallyCompactSpace TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete := by
+      intro h1
+      exact (inferInstance : WeaklyLocallyCompactSpace TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete)
+    have v_weakly_locally_compact : WeaklyLocallyCompactSpace TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete := (i_2 v_compact)
+    exact v_weakly_locally_compact
+  have s3 : WeaklyLocallyCompactSpace Prop := by
+    have v_finite : Finite Prop := inferInstance
+    have i_1 : (Finite Prop) → CompactSpace Prop := by
+      intro h1
+      exact (Finite.compactSpace : CompactSpace Prop)
+    have v_compact : CompactSpace Prop := (i_1 v_finite)
+    have i_2 : (CompactSpace Prop) → WeaklyLocallyCompactSpace Prop := by
+      intro h1
+      exact (inferInstance : WeaklyLocallyCompactSpace Prop)
+    have v_weakly_locally_compact : WeaklyLocallyCompactSpace Prop := (i_2 v_compact)
+    exact v_weakly_locally_compact
+  rcases TopologyByExample.SmallCardinalities.classify_pair (X := X) h2 with h | h | h
+  · exact (TopologyByExample.Homeomorph.weaklyLocallyCompactSpace_iff h.some).2 s1
+  · exact (TopologyByExample.Homeomorph.weaklyLocallyCompactSpace_iff h.some).2 s2
+  · exact (TopologyByExample.Homeomorph.weaklyLocallyCompactSpace_iff h.some).2 s3
+-- two-point-characterisation ⇒ weakly-locally-contractible
+example (X : Type u) [TopologicalSpace X] [Nontrivial X] (h2 : ¬(3 ≤ Cardinal.mk X)) :
+    TopologyByExample.LocalHomotopy.WeakLocalContractible (X) := by
+  have s1 : TopologyByExample.LocalHomotopy.WeakLocalContractible (Bool) := by
+    have v_finite : Finite Bool := by
+      have h1 : Finite Bool := inferInstance
+      let : Finite Bool := h1
+      exact (by
+        let X := Bool
+        let h_finite := h1
+        exact (inferInstance))
+    have i_1 : (Finite Bool) → AlexandrovDiscrete Bool := by
+      intro h1
+      exact (Finite.toAlexandrovDiscrete : AlexandrovDiscrete Bool)
+    have v_alexandrov : AlexandrovDiscrete Bool := (i_1 v_finite)
+    have i_2 : (AlexandrovDiscrete Bool) → TopologyByExample.BSpace Bool := by
+      intro h1
+      exact (TopologyByExample.bSpace_of_alexandrovDiscrete : TopologyByExample.BSpace Bool)
+    have v_b_space : TopologyByExample.BSpace Bool := (i_2 v_alexandrov)
+    have i_3 : (TopologyByExample.BSpace Bool) → TopologyByExample.CSpace Bool := by
+      intro h1
+      exact (TopologyByExample.cSpace_of_bSpace : TopologyByExample.CSpace Bool)
+    have v_c_space : TopologyByExample.CSpace Bool := (i_3 v_b_space)
+    have i_4 : (TopologyByExample.CSpace Bool) → TopologyByExample.LocalHomotopy.WeakLocalContractible (Bool) := by
+      intro h1
+      exact (TopologyByExample.LocalHomotopy.weak_of_cSpace : TopologyByExample.LocalHomotopy.WeakLocalContractible (Bool))
+    have v_weakly_locally_contractible : TopologyByExample.LocalHomotopy.WeakLocalContractible (Bool) := (i_4 v_c_space)
+    exact v_weakly_locally_contractible
+  have s2 : TopologyByExample.LocalHomotopy.WeakLocalContractible (TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete) := by
+    have v_finite : Finite TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete := inferInstance
+    have i_1 : (Finite TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete) → CompactSpace TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete := by
+      intro h1
+      exact (Finite.compactSpace : CompactSpace TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete)
+    have v_compact : CompactSpace TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete := (i_1 v_finite)
+    have v_indiscrete : IndiscreteTopology TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete := inferInstance
+    have i_2 : (IndiscreteTopology TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete) → TopologyByExample.UltraconnectedSpace TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete := by
+      intro h1
+      exact (inferInstance : TopologyByExample.UltraconnectedSpace TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete)
+    have v_ultraconnected : TopologyByExample.UltraconnectedSpace TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete := (i_2 v_indiscrete)
+    have c_nonempty : Nonempty TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete := ⟨(WithTopology.equiv Bool ⊤).symm false⟩
+    have i_3 : (CompactSpace TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete) → (TopologyByExample.UltraconnectedSpace TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete) → (Nonempty TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete) → ContractibleSpace TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete := by
+      intro h1 h2 c1
+      exact (TopologyByExample.SpecializationContractions.compact_ultraconnected_contractible : ContractibleSpace TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete)
+    have v_contractible : ContractibleSpace TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete := (i_3 v_compact v_ultraconnected c_nonempty)
+    have i_4 : (ContractibleSpace TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete) → TopologyByExample.LocalHomotopy.WeakLocalContractible (TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete) := by
+      intro h1
+      exact (TopologyByExample.LocalHomotopy.weak_of_contractible : TopologyByExample.LocalHomotopy.WeakLocalContractible (TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete))
+    have v_weakly_locally_contractible : TopologyByExample.LocalHomotopy.WeakLocalContractible (TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete) := (i_4 v_contractible)
+    exact v_weakly_locally_contractible
+  have s3 : TopologyByExample.LocalHomotopy.WeakLocalContractible (Prop) := by
+    have v_path_connected : TopologyByExample.PathPreconnectedSpace Prop := TopologyByExample.Sierpinski.pathPreconnectedSpace
+    have v_has_dispersion_point : TopologyByExample.HasDispersionPoint Prop := TopologyByExample.DispersionExamples.sierpinski_dispersion
+    have i_1 : (TopologyByExample.HasDispersionPoint Prop) → TopologyByExample.BiconnectedSpace Prop := by
+      intro h1
+      exact (inferInstance : TopologyByExample.BiconnectedSpace Prop)
+    have v_biconnected : TopologyByExample.BiconnectedSpace Prop := (i_1 v_has_dispersion_point)
+    have c_nonempty : Nonempty Prop := inferInstance
+    have i_2 : (TopologyByExample.PathPreconnectedSpace Prop) → (TopologyByExample.BiconnectedSpace Prop) → (Nonempty Prop) → ContractibleSpace Prop := by
+      intro h1 h2 c1
+      exact (TopologyByExample.BiconnectedSpace.contractible : ContractibleSpace Prop)
+    have v_contractible : ContractibleSpace Prop := (i_2 v_path_connected v_biconnected c_nonempty)
+    have i_3 : (ContractibleSpace Prop) → TopologyByExample.LocalHomotopy.WeakLocalContractible (Prop) := by
+      intro h1
+      exact (TopologyByExample.LocalHomotopy.weak_of_contractible : TopologyByExample.LocalHomotopy.WeakLocalContractible (Prop))
+    have v_weakly_locally_contractible : TopologyByExample.LocalHomotopy.WeakLocalContractible (Prop) := (i_3 v_contractible)
+    exact v_weakly_locally_contractible
+  rcases TopologyByExample.SmallCardinalities.classify_pair (X := X) h2 with h | h | h
+  · exact (TopologyByExample.LocalHomotopy.WeakLocalContractible.congr h.some).2 s1
+  · exact (TopologyByExample.LocalHomotopy.WeakLocalContractible.congr h.some).2 s2
+  · exact (TopologyByExample.LocalHomotopy.WeakLocalContractible.congr h.some).2 s3
+-- two-point-characterisation ⇒ weakly-locally-simply-connected
+example (X : Type u) [TopologicalSpace X] [Nontrivial X] (h2 : ¬(3 ≤ Cardinal.mk X)) :
+    TopologyByExample.LocalHomotopy.WeakLocalSimple (X) := by
+  have s1 : TopologyByExample.LocalHomotopy.WeakLocalSimple (Bool) := by
+    have v_finite : Finite Bool := by
+      have h1 : Finite Bool := inferInstance
+      let : Finite Bool := h1
+      exact (by
+        let X := Bool
+        let h_finite := h1
+        exact (inferInstance))
+    have i_1 : (Finite Bool) → AlexandrovDiscrete Bool := by
+      intro h1
+      exact (Finite.toAlexandrovDiscrete : AlexandrovDiscrete Bool)
+    have v_alexandrov : AlexandrovDiscrete Bool := (i_1 v_finite)
+    have i_2 : (AlexandrovDiscrete Bool) → TopologyByExample.BSpace Bool := by
+      intro h1
+      exact (TopologyByExample.bSpace_of_alexandrovDiscrete : TopologyByExample.BSpace Bool)
+    have v_b_space : TopologyByExample.BSpace Bool := (i_2 v_alexandrov)
+    have i_3 : (TopologyByExample.BSpace Bool) → TopologyByExample.LocalHomotopy.LocalContractible (Bool) := by
+      intro h1
+      exact (TopologyByExample.LocalHomotopy.local_of_bSpace : TopologyByExample.LocalHomotopy.LocalContractible (Bool))
+    have v_locally_contractible : TopologyByExample.LocalHomotopy.LocalContractible (Bool) := (i_3 v_b_space)
+    have i_4 : (TopologyByExample.LocalHomotopy.LocalContractible (Bool)) → TopologyByExample.LocalHomotopy.LocalSimple (Bool) := by
+      intro h1
+      exact (TopologyByExample.LocalHomotopy.simple_of_local h1 : TopologyByExample.LocalHomotopy.LocalSimple (Bool))
+    have v_locally_simply_connected : TopologyByExample.LocalHomotopy.LocalSimple (Bool) := (i_4 v_locally_contractible)
+    have i_5 : (TopologyByExample.LocalHomotopy.LocalSimple (Bool)) → TopologyByExample.LocalHomotopy.WeakLocalSimple (Bool) := by
+      intro h1
+      exact (TopologyByExample.LocalHomotopy.weak_of_localSimple h1 : TopologyByExample.LocalHomotopy.WeakLocalSimple (Bool))
+    have v_weakly_locally_simply_connected : TopologyByExample.LocalHomotopy.WeakLocalSimple (Bool) := (i_5 v_locally_simply_connected)
+    exact v_weakly_locally_simply_connected
+  have s2 : TopologyByExample.LocalHomotopy.WeakLocalSimple (TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete) := by
+    have v_finite : Finite TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete := inferInstance
+    have i_1 : (Finite TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete) → CompactSpace TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete := by
+      intro h1
+      exact (Finite.compactSpace : CompactSpace TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete)
+    have v_compact : CompactSpace TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete := (i_1 v_finite)
+    have v_indiscrete : IndiscreteTopology TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete := inferInstance
+    have i_2 : (IndiscreteTopology TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete) → TopologyByExample.UltraconnectedSpace TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete := by
+      intro h1
+      exact (inferInstance : TopologyByExample.UltraconnectedSpace TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete)
+    have v_ultraconnected : TopologyByExample.UltraconnectedSpace TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete := (i_2 v_indiscrete)
+    have c_nonempty : Nonempty TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete := ⟨(WithTopology.equiv Bool ⊤).symm false⟩
+    have i_3 : (CompactSpace TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete) → (TopologyByExample.UltraconnectedSpace TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete) → (Nonempty TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete) → ContractibleSpace TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete := by
+      intro h1 h2 c1
+      exact (TopologyByExample.SpecializationContractions.compact_ultraconnected_contractible : ContractibleSpace TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete)
+    have v_contractible : ContractibleSpace TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete := (i_3 v_compact v_ultraconnected c_nonempty)
+    have i_4 : (ContractibleSpace TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete) → SimplyConnectedSpace TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete := by
+      intro h1
+      exact (TopologyByExample.CWComplexes.contractible_simplyConnected : SimplyConnectedSpace TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete)
+    have v_simply_connected : SimplyConnectedSpace TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete := (i_4 v_contractible)
+    have i_5 : (SimplyConnectedSpace TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete) → TopologyByExample.LocalHomotopy.WeakLocalSimple (TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete) := by
+      intro h1
+      exact (TopologyByExample.LocalHomotopy.weak_of_simple : TopologyByExample.LocalHomotopy.WeakLocalSimple (TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete))
+    have v_weakly_locally_simply_connected : TopologyByExample.LocalHomotopy.WeakLocalSimple (TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete) := (i_5 v_simply_connected)
+    exact v_weakly_locally_simply_connected
+  have s3 : TopologyByExample.LocalHomotopy.WeakLocalSimple (Prop) := by
+    have v_path_connected : TopologyByExample.PathPreconnectedSpace Prop := TopologyByExample.Sierpinski.pathPreconnectedSpace
+    have v_almost_discrete : TopologyByExample.AlmostDiscreteSpace Prop := TopologyByExample.sierpinski_almost
+    have i_1 : (TopologyByExample.AlmostDiscreteSpace Prop) → TopologyByExample.FiniteFundamentalGroupSpace Prop := by
+      intro h1
+      exact (TopologyByExample.AlmostDiscreteSpace.finitePiOne : TopologyByExample.FiniteFundamentalGroupSpace Prop)
+    have v_finite_fundamental_group : TopologyByExample.FiniteFundamentalGroupSpace Prop := (i_1 v_almost_discrete)
+    have i_2 : (TopologyByExample.AlmostDiscreteSpace Prop) → TopologyByExample.TorsionFreeFundamentalGroupSpace Prop := by
+      intro h1
+      exact (TopologyByExample.AlmostDiscreteSpace.torsionFreePiOne : TopologyByExample.TorsionFreeFundamentalGroupSpace Prop)
+    have v_torsion_free_fundamental_group : TopologyByExample.TorsionFreeFundamentalGroupSpace Prop := (i_2 v_almost_discrete)
+    have c_nonempty : Nonempty Prop := inferInstance
+    have i_3 : (TopologyByExample.PathPreconnectedSpace Prop) → (TopologyByExample.FiniteFundamentalGroupSpace Prop) → (TopologyByExample.TorsionFreeFundamentalGroupSpace Prop) → (Nonempty Prop) → SimplyConnectedSpace Prop := by
+      intro h1 h2 h3 c1
+      exact (TopologyByExample.CWComplexes.pathPreconnected_nonempty_finite_torsionFree_simplyConnected : SimplyConnectedSpace Prop)
+    have v_simply_connected : SimplyConnectedSpace Prop := (i_3 v_path_connected v_finite_fundamental_group v_torsion_free_fundamental_group c_nonempty)
+    have i_4 : (SimplyConnectedSpace Prop) → TopologyByExample.LocalHomotopy.WeakLocalSimple (Prop) := by
+      intro h1
+      exact (TopologyByExample.LocalHomotopy.weak_of_simple : TopologyByExample.LocalHomotopy.WeakLocalSimple (Prop))
+    have v_weakly_locally_simply_connected : TopologyByExample.LocalHomotopy.WeakLocalSimple (Prop) := (i_4 v_simply_connected)
+    exact v_weakly_locally_simply_connected
+  rcases TopologyByExample.SmallCardinalities.classify_pair (X := X) h2 with h | h | h
+  · exact (TopologyByExample.LocalHomotopy.WeakLocalSimple.congr h.some).2 s1
+  · exact (TopologyByExample.LocalHomotopy.WeakLocalSimple.congr h.some).2 s2
+  · exact (TopologyByExample.LocalHomotopy.WeakLocalSimple.congr h.some).2 s3
+-- two-point-characterisation ⇒ weight-at-most-c
+example (X : Type u) [TopologicalSpace X] [Nontrivial X] (h2 : ¬(3 ≤ Cardinal.mk X)) :
+    TopologyByExample.WeightAtMostContinuum X := by
+  have s1 : TopologyByExample.WeightAtMostContinuum Bool := by
+    have v_embeddable_in_real_line : TopologyByExample.EmbeddableInRealLine Bool := TopologyByExample.PolishSpaces.bool_embeddableInRealLine
+    have i_1 : (TopologyByExample.EmbeddableInRealLine Bool) → SecondCountableTopology Bool := by
+      intro h1
+      exact (TopologyByExample.embeddableInRealLine_secondCountable : SecondCountableTopology Bool)
+    have v_second_countable : SecondCountableTopology Bool := (i_1 v_embeddable_in_real_line)
+    have i_2 : (SecondCountableTopology Bool) → TopologyByExample.WeightAtMostContinuum Bool := by
+      intro h1
+      exact (TopologyByExample.CompactHausdorff.secondCountable_weightAtMostContinuum : TopologyByExample.WeightAtMostContinuum Bool)
+    have v_weight_at_most_c : TopologyByExample.WeightAtMostContinuum Bool := (i_2 v_second_countable)
+    exact v_weight_at_most_c
+  have s2 : TopologyByExample.WeightAtMostContinuum TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete := by
+    have v_finite : Finite TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete := inferInstance
+    have i_1 : (Finite TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete) → SecondCountableTopology TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete := by
+      intro h1
+      exact (inferInstance : SecondCountableTopology TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete)
+    have v_second_countable : SecondCountableTopology TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete := (i_1 v_finite)
+    have i_2 : (SecondCountableTopology TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete) → TopologyByExample.WeightAtMostContinuum TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete := by
+      intro h1
+      exact (TopologyByExample.CompactHausdorff.secondCountable_weightAtMostContinuum : TopologyByExample.WeightAtMostContinuum TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete)
+    have v_weight_at_most_c : TopologyByExample.WeightAtMostContinuum TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete := (i_2 v_second_countable)
+    exact v_weight_at_most_c
+  have s3 : TopologyByExample.WeightAtMostContinuum Prop := by
+    have v_finite : Finite Prop := inferInstance
+    have i_1 : (Finite Prop) → SecondCountableTopology Prop := by
+      intro h1
+      exact (inferInstance : SecondCountableTopology Prop)
+    have v_second_countable : SecondCountableTopology Prop := (i_1 v_finite)
+    have i_2 : (SecondCountableTopology Prop) → TopologyByExample.WeightAtMostContinuum Prop := by
+      intro h1
+      exact (TopologyByExample.CompactHausdorff.secondCountable_weightAtMostContinuum : TopologyByExample.WeightAtMostContinuum Prop)
+    have v_weight_at_most_c : TopologyByExample.WeightAtMostContinuum Prop := (i_2 v_second_countable)
+    exact v_weight_at_most_c
+  rcases TopologyByExample.SmallCardinalities.classify_pair (X := X) h2 with h | h | h
+  · exact (TopologyByExample.Homeomorph.weightAtMostContinuum_iff h.some).2 s1
+  · exact (TopologyByExample.Homeomorph.weightAtMostContinuum_iff h.some).2 s2
+  · exact (TopologyByExample.Homeomorph.weightAtMostContinuum_iff h.some).2 s3
+-- two-point-characterisation ⇒ well-based
+example (X : Type u) [TopologicalSpace X] [Nontrivial X] (h2 : ¬(3 ≤ Cardinal.mk X)) :
+    TopologyByExample.RadialMore.WellBased X := by
+  have s1 : TopologyByExample.RadialMore.WellBased Bool := by
+    have v_embeddable_in_real_line : TopologyByExample.EmbeddableInRealLine Bool := TopologyByExample.PolishSpaces.bool_embeddableInRealLine
+    have i_1 : (TopologyByExample.EmbeddableInRealLine Bool) → SecondCountableTopology Bool := by
+      intro h1
+      exact (TopologyByExample.embeddableInRealLine_secondCountable : SecondCountableTopology Bool)
+    have v_second_countable : SecondCountableTopology Bool := (i_1 v_embeddable_in_real_line)
+    have i_2 : (SecondCountableTopology Bool) → FirstCountableTopology Bool := by
+      intro h1
+      exact (inferInstance : FirstCountableTopology Bool)
+    have v_first_countable : FirstCountableTopology Bool := (i_2 v_second_countable)
+    have i_3 : (FirstCountableTopology Bool) → TopologyByExample.RadialMore.WellBased Bool := by
+      intro h1
+      exact (TopologyByExample.RadialMore.first : TopologyByExample.RadialMore.WellBased Bool)
+    have v_well_based : TopologyByExample.RadialMore.WellBased Bool := (i_3 v_first_countable)
+    exact v_well_based
+  have s2 : TopologyByExample.RadialMore.WellBased TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete := by
+    have v_finite : Finite TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete := inferInstance
+    have i_1 : (Finite TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete) → SecondCountableTopology TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete := by
+      intro h1
+      exact (inferInstance : SecondCountableTopology TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete)
+    have v_second_countable : SecondCountableTopology TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete := (i_1 v_finite)
+    have i_2 : (SecondCountableTopology TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete) → FirstCountableTopology TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete := by
+      intro h1
+      exact (inferInstance : FirstCountableTopology TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete)
+    have v_first_countable : FirstCountableTopology TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete := (i_2 v_second_countable)
+    have i_3 : (FirstCountableTopology TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete) → TopologyByExample.RadialMore.WellBased TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete := by
+      intro h1
+      exact (TopologyByExample.RadialMore.first : TopologyByExample.RadialMore.WellBased TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete)
+    have v_well_based : TopologyByExample.RadialMore.WellBased TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete := (i_3 v_first_countable)
+    exact v_well_based
+  have s3 : TopologyByExample.RadialMore.WellBased Prop := by
+    have v_finite : Finite Prop := inferInstance
+    have i_1 : (Finite Prop) → SecondCountableTopology Prop := by
+      intro h1
+      exact (inferInstance : SecondCountableTopology Prop)
+    have v_second_countable : SecondCountableTopology Prop := (i_1 v_finite)
+    have i_2 : (SecondCountableTopology Prop) → FirstCountableTopology Prop := by
+      intro h1
+      exact (inferInstance : FirstCountableTopology Prop)
+    have v_first_countable : FirstCountableTopology Prop := (i_2 v_second_countable)
+    have i_3 : (FirstCountableTopology Prop) → TopologyByExample.RadialMore.WellBased Prop := by
+      intro h1
+      exact (TopologyByExample.RadialMore.first : TopologyByExample.RadialMore.WellBased Prop)
+    have v_well_based : TopologyByExample.RadialMore.WellBased Prop := (i_3 v_first_countable)
+    exact v_well_based
+  rcases TopologyByExample.SmallCardinalities.classify_pair (X := X) h2 with h | h | h
+  · exact (TopologyByExample.RadialMore.well_iff h.some).2 s1
+  · exact (TopologyByExample.RadialMore.well_iff h.some).2 s2
+  · exact (TopologyByExample.RadialMore.well_iff h.some).2 s3
+-- two-point-characterisation ⇒ well-filtered
+example (X : Type u) [TopologicalSpace X] [Nontrivial X] (h2 : ¬(3 ≤ Cardinal.mk X)) :
+    TopologyByExample.WellFilteredSpace X := by
+  have s1 : TopologyByExample.WellFilteredSpace Bool := by
+    have v_finite : Finite Bool := by
+      have h1 : Finite Bool := inferInstance
+      let : Finite Bool := h1
+      exact (by
+        let X := Bool
+        let h_finite := h1
+        exact (inferInstance))
+    have i_1 : (Finite Bool) → TopologyByExample.WellFilteredSpace Bool := by
+      intro h1
+      exact (TopologyByExample.finite_wellFilteredSpace : TopologyByExample.WellFilteredSpace Bool)
+    have v_well_filtered : TopologyByExample.WellFilteredSpace Bool := (i_1 v_finite)
+    exact v_well_filtered
+  have s2 : TopologyByExample.WellFilteredSpace TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete := by
+    have v_finite : Finite TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete := inferInstance
+    have i_1 : (Finite TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete) → TopologyByExample.WellFilteredSpace TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete := by
+      intro h1
+      exact (TopologyByExample.finite_wellFilteredSpace : TopologyByExample.WellFilteredSpace TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete)
+    have v_well_filtered : TopologyByExample.WellFilteredSpace TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete := (i_1 v_finite)
+    exact v_well_filtered
+  have s3 : TopologyByExample.WellFilteredSpace Prop := by
+    have v_has_dispersion_point : TopologyByExample.HasDispersionPoint Prop := TopologyByExample.DispersionExamples.sierpinski_dispersion
+    have i_1 : (TopologyByExample.HasDispersionPoint Prop) → TopologyByExample.WellFilteredSpace Prop := by
+      intro h1
+      exact (TopologyByExample.hasDispersionPoint_wellFilteredSpace : TopologyByExample.WellFilteredSpace Prop)
+    have v_well_filtered : TopologyByExample.WellFilteredSpace Prop := (i_1 v_has_dispersion_point)
+    exact v_well_filtered
+  rcases TopologyByExample.SmallCardinalities.classify_pair (X := X) h2 with h | h | h
+  · exact (TopologyByExample.Homeomorph.wellFilteredSpace_iff h.some).2 s1
+  · exact (TopologyByExample.Homeomorph.wellFilteredSpace_iff h.some).2 s2
+  · exact (TopologyByExample.Homeomorph.wellFilteredSpace_iff h.some).2 s3
+-- two-point-characterisation ⇒ zero-set-f-space
+example (X : Type u) [TopologicalSpace X] [Nontrivial X] (h2 : ¬(3 ≤ Cardinal.mk X)) :
+    TopologyByExample.ZeroSetFSpace X := by
+  have s1 : TopologyByExample.ZeroSetFSpace Bool := by
+    have v_discrete : DiscreteTopology Bool := by
+      exact (by
+        let X := Bool
+        exact (inferInstance))
+    have i_1 : (DiscreteTopology Bool) → ExtremallyDisconnected Bool := by
+      intro h1
+      exact (inferInstance : ExtremallyDisconnected Bool)
+    have v_extremally_disconnected : ExtremallyDisconnected Bool := (i_1 v_discrete)
+    have i_2 : (ExtremallyDisconnected Bool) → TopologyByExample.BasicallyDisconnectedSpace Bool := by
+      intro h1
+      exact (TopologyByExample.extremallyDisconnected_basicallyDisconnected : TopologyByExample.BasicallyDisconnectedSpace Bool)
+    have v_basically_disconnected : TopologyByExample.BasicallyDisconnectedSpace Bool := (i_2 v_extremally_disconnected)
+    have i_3 : (TopologyByExample.BasicallyDisconnectedSpace Bool) → TopologyByExample.ZeroSetFSpace Bool := by
+      intro h1
+      exact (TopologyByExample.basicallyDisconnected_zeroSetF : TopologyByExample.ZeroSetFSpace Bool)
+    have v_zero_set_f_space : TopologyByExample.ZeroSetFSpace Bool := (i_3 v_basically_disconnected)
+    exact v_zero_set_f_space
+  have s2 : TopologyByExample.ZeroSetFSpace TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete := by
+    have v_finite : Finite TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete := inferInstance
+    have i_1 : (Finite TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete) → TopologicalSpace.NoetherianSpace TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete := by
+      intro h1
+      exact (inferInstance : TopologicalSpace.NoetherianSpace TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete)
+    have v_noetherian : TopologicalSpace.NoetherianSpace TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete := (i_1 v_finite)
+    have i_2 : (TopologicalSpace.NoetherianSpace TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete) → TopologyByExample.BasicallyDisconnectedSpace TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete := by
+      intro h1
+      exact (TopologyByExample.basicallyDisconnected_noetherian : TopologyByExample.BasicallyDisconnectedSpace TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete)
+    have v_basically_disconnected : TopologyByExample.BasicallyDisconnectedSpace TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete := (i_2 v_noetherian)
+    have i_3 : (TopologyByExample.BasicallyDisconnectedSpace TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete) → TopologyByExample.ZeroSetFSpace TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete := by
+      intro h1
+      exact (TopologyByExample.basicallyDisconnected_zeroSetF : TopologyByExample.ZeroSetFSpace TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete)
+    have v_zero_set_f_space : TopologyByExample.ZeroSetFSpace TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete := (i_3 v_basically_disconnected)
+    exact v_zero_set_f_space
+  have s3 : TopologyByExample.ZeroSetFSpace Prop := by
+    have v_completely_normal : CompletelyNormalSpace Prop := inferInstance
+    have i_1 : (CompletelyNormalSpace Prop) → NormalSpace Prop := by
+      intro h1
+      exact (inferInstance : NormalSpace Prop)
+    have v_normal : NormalSpace Prop := (i_1 v_completely_normal)
+    have v_finite : Finite Prop := inferInstance
+    have i_2 : (Finite Prop) → TopologyByExample.FSpace Prop := by
+      intro h1
+      exact (TopologyByExample.finite_fSpace : TopologyByExample.FSpace Prop)
+    have v_f_space : TopologyByExample.FSpace Prop := (i_2 v_finite)
+    have i_3 : (NormalSpace Prop) → (TopologyByExample.FSpace Prop) → TopologyByExample.ZeroSetFSpace Prop := by
+      intro h1 h2
+      exact (TopologyByExample.normal_fSpace_zeroSetF : TopologyByExample.ZeroSetFSpace Prop)
+    have v_zero_set_f_space : TopologyByExample.ZeroSetFSpace Prop := (i_3 v_normal v_f_space)
+    exact v_zero_set_f_space
+  rcases TopologyByExample.SmallCardinalities.classify_pair (X := X) h2 with h | h | h
+  · exact (TopologyByExample.Homeomorph.zeroSetFSpace_iff h.some).2 s1
+  · exact (TopologyByExample.Homeomorph.zeroSetFSpace_iff h.some).2 s2
+  · exact (TopologyByExample.Homeomorph.zeroSetFSpace_iff h.some).2 s3
 
 end TopologyByExample.Generated.ContentCheck.Theorems01

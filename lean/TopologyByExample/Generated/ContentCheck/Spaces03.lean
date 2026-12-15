@@ -160,6 +160,7 @@ public import TopologyByExample.Theorems.CauchySequenceCompletion
 public import TopologyByExample.Theorems.ClosedRetracts
 public import TopologyByExample.Theorems.ClosedSetMetricCollapse
 public import TopologyByExample.Theorems.CocountableTopology
+public import TopologyByExample.Theorems.CofinitePairs
 public import TopologyByExample.Theorems.CofiniteTopology
 public import TopologyByExample.Theorems.CoherentOpenUnion
 public import TopologyByExample.Theorems.CollectionwiseNormal
@@ -1321,6 +1322,36 @@ example : Countable (WithTopology Bool ⊤) :=
 -- indiscrete-pair: has-dispersion-point = true
 example : TopologyByExample.HasDispersionPoint (WithTopology Bool ⊤) :=
     TopologyByExample.DispersionExamples.indiscrete_pair_dispersion
+-- indiscrete-power-set-reals
+noncomputable example : TopologicalSpace (WithTopology (Set ℝ) ⊤) := inferInstance
+-- member indiscrete-power-set-reals of indiscrete-spaces: hypothesis nontrivial; witness X := WithTopology (Set ℝ) ⊤
+noncomputable example : TopologicalSpace (WithTopology (Set ℝ) ⊤) := inferInstance
+noncomputable example : IndiscreteTopology (WithTopology (Set ℝ) ⊤) := inferInstance
+example : Nontrivial (WithTopology (Set ℝ) ⊤) :=
+    TopologyByExample.HasCofiniteTopology.indiscrete_nontrivial
+-- indiscrete-power-set-reals: compact = true, from indiscrete-spaces/compact, for every parameter of the hypothesis
+example (X : Type u) [TopologicalSpace X] [IndiscreteTopology X] [h_nontrivial : Nontrivial X] :
+    CompactSpace X := by
+  exact inferInstance
+-- indiscrete-power-set-reals: indiscrete = true, from indiscrete-spaces/indiscrete, for every parameter of the hypothesis
+example (X : Type u) [TopologicalSpace X] [IndiscreteTopology X] [h_nontrivial : Nontrivial X] :
+    IndiscreteTopology X := by
+  exact inferInstance
+-- indiscrete-power-set-reals: nonempty = true, from indiscrete-spaces/nonempty, for every parameter of the hypothesis
+example (X : Type u) [TopologicalSpace X] [IndiscreteTopology X] [h_nontrivial : Nontrivial X] :
+    Nonempty X := by
+  exact inferInstance
+-- indiscrete-power-set-reals: subsingleton = false, from indiscrete-spaces/nontrivial, for every parameter of the hypothesis
+example (X : Type u) [TopologicalSpace X] [IndiscreteTopology X] [h_nontrivial : Nontrivial X] :
+    ¬(Subsingleton X) := by
+  exact not_subsingleton X
+-- indiscrete-power-set-reals: second-countable = true, from indiscrete-spaces/second-countable, for every parameter of the hypothesis
+example (X : Type u) [TopologicalSpace X] [IndiscreteTopology X] [h_nontrivial : Nontrivial X] :
+    SecondCountableTopology X := by
+  exact inferInstance
+-- indiscrete-power-set-reals: cardinality-2-to-c = true
+example : Cardinal.mk (WithTopology (Set ℝ) ⊤) = 2 ^ Cardinal.continuum :=
+    TopologyByExample.HasCofiniteTopology.indiscrete_card
 -- indiscrete-reals
 noncomputable example : TopologicalSpace (WithTopology (ℝ) ⊤) := inferInstance
 -- member indiscrete-reals of indiscrete-spaces: hypothesis nontrivial; witness X := WithTopology (ℝ) ⊤

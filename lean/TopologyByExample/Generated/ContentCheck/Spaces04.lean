@@ -183,6 +183,7 @@ public import TopologyByExample.Theorems.IndependentLinkedMatrix
 public import TopologyByExample.Theorems.Indiscrete
 public import TopologyByExample.Theorems.IntervalGaps
 public import TopologyByExample.Theorems.IsolatedMore
+public import TopologyByExample.Theorems.KannanLimits
 public import TopologyByExample.Theorems.KappaDowker.Basic
 public import TopologyByExample.Theorems.KappaDowker.Cardinals
 public import TopologyByExample.Theorems.KappaDowker.Normal
@@ -1074,6 +1075,23 @@ example : TotallySeparatedSpace TopologyByExample.IrregularLattice :=
 -- Condition nonempty of irregular-lattice
 example : Nonempty TopologyByExample.IrregularLattice :=
     ⟨TopologyByExample.IrregularLattice.corner⟩
+-- kannan-limits
+noncomputable example : TopologicalSpace TopologyByExample.KannanLimits.Space := inferInstance
+-- kannan-limits: countable-endomorphisms = true
+example : TopologyByExample.CountableEndomorphisms TopologyByExample.KannanLimits.Space :=
+    TopologyByExample.KannanLimits.countableMaps
+-- kannan-limits: finite-dimensional = false
+example : ¬(TopologyByExample.FiniteDimensionalSpace TopologyByExample.KannanLimits.Space) :=
+    TopologyByExample.KannanLimits.not_finiteDimensional
+-- kannan-limits: t1 = true
+example : T1Space TopologyByExample.KannanLimits.Space :=
+    inferInstance
+-- Condition nonempty of kannan-limits
+example : Nonempty TopologyByExample.KannanLimits.Space :=
+    inferInstance
+-- Condition nontrivial of kannan-limits
+example : Nontrivial TopologyByExample.KannanLimits.Space :=
+    inferInstance
 -- katetov-subspace
 noncomputable example : TopologicalSpace (TopologyByExample.KatetovSubspace (Filter.hyperfilter ℕ)) := inferInstance
 -- katetov-subspace: anticompact = true

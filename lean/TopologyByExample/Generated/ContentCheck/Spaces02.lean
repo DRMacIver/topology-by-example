@@ -213,6 +213,7 @@ public import TopologyByExample.Theorems.HomeomorphismGroupBoost
 public import TopologyByExample.Theorems.HomeomorphismGroupExamples
 public import TopologyByExample.Theorems.HomeomorphismGroupExamples2
 public import TopologyByExample.Theorems.HomeomorphismGroupProperties
+public import TopologyByExample.Theorems.HomologyPairs
 public import TopologyByExample.Theorems.HomotopyMoreCross
 public import TopologyByExample.Theorems.IndependentLinkedMatrix
 public import TopologyByExample.Theorems.Indiscrete
@@ -502,6 +503,10 @@ example (I : Type u) [h_finite : Finite I] :
 example (I : Type u) [h_nonempty : Nonempty I] :
     Nonempty (TopologyByExample.LineWithOrigins I) :=
     inferInstance
+-- Family value lines-with-origins/not-abelian-fundamental-group: abelian-fundamental-group = false when infinite
+example (I : Type u) [h_infinite : Infinite I] :
+    ¬(TopologyByExample.AbelianFundamentalGroupSpace (TopologyByExample.LineWithOrigins I)) :=
+    TopologyByExample.LineWithOrigins.not_abelian
 -- Family value lines-with-origins/not-arc-connected: arc-connected = false when nontrivial
 example (I : Type u) [h_nontrivial : Nontrivial I] :
     ¬(TopologyByExample.ArcConnectedSpace (TopologyByExample.LineWithOrigins I)) :=
@@ -526,6 +531,14 @@ example (I : Type u) [h_nontrivial : Nontrivial I] :
 example (I : Type u) [h_infinite : Infinite I] :
     ¬(TopologyByExample.FiniteDimensionalSpace (TopologyByExample.LineWithOrigins I)) :=
     TopologyByExample.LineWithOrigins.not_finiteDimensional
+-- Family value lines-with-origins/not-finitely-generated-fundamental-group: finitely-generated-fundamental-group = false when infinite
+example (I : Type u) [h_infinite : Infinite I] :
+    ¬(TopologyByExample.FinitelyGeneratedFundamentalGroupSpace (TopologyByExample.LineWithOrigins I)) :=
+    TopologyByExample.LineWithOrigins.not_fg
+-- Family value lines-with-origins/not-finitely-generated-homology: finitely-generated-homology = false when infinite
+example (I : Type u) [h_infinite : Infinite I] :
+    ¬(TopologyByExample.FinitelyGeneratedHomologySpace (TopologyByExample.LineWithOrigins I)) :=
+    TopologyByExample.LineWithOrigins.not_fgHomology
 -- Family value lines-with-origins/not-locally-relatively-compact: locally-relatively-compact = false when infinite
 example (I : Type u) [h_infinite : Infinite I] :
     ¬(TopologyByExample.LocallyRelativelyCompactSpace (TopologyByExample.LineWithOrigins I)) :=
@@ -591,6 +604,12 @@ assert_standard_axioms TopologyByExample.LineWithOrigins.isClosed_range_origin_a
 -- Result lines-with-origins/removing-all-but-one-origin: Removing all origins but one leaves the real line
 noncomputable example := @TopologyByExample.LineWithOrigins.isOpen_and_nonempty_homeomorph_real
 assert_standard_axioms TopologyByExample.LineWithOrigins.isOpen_and_nonempty_homeomorph_real
+-- Result lines-with-origins/fundamental-group-quotients: Labelling the origins gives fundamental group quotients
+noncomputable example := @TopologyByExample.LineWithOrigins.quotient_group
+assert_standard_axioms TopologyByExample.LineWithOrigins.quotient_group
+-- Result lines-with-origins/infinite-free-quotient: Infinitely many origins give a free quotient of infinite rank
+noncomputable example := @TopologyByExample.LineWithOrigins.free_quotient
+assert_standard_axioms TopologyByExample.LineWithOrigins.free_quotient
 -- altered-long-ray
 noncomputable example : TopologicalSpace TopologyByExample.AlteredLongRay := inferInstance
 -- altered-long-ray: baire = true
@@ -2341,6 +2360,10 @@ example (I : Type u) [h_countable : Countable I] [h_infinite : Infinite I] :
   have h_nontrivial : Nontrivial I := inferInstance
   have h_nonempty : Nonempty I := inferInstance
   exact inferInstance
+-- line-countably-many-origins: abelian-fundamental-group = false, from lines-with-origins/not-abelian-fundamental-group, for every parameter of the hypothesis
+example (I : Type u) [h_countable : Countable I] [h_infinite : Infinite I] :
+    ¬(TopologyByExample.AbelianFundamentalGroupSpace (TopologyByExample.LineWithOrigins I)) := by
+  exact TopologyByExample.LineWithOrigins.not_abelian
 -- line-countably-many-origins: arc-connected = false, from lines-with-origins/not-arc-connected, for every parameter of the hypothesis
 example (I : Type u) [h_countable : Countable I] [h_infinite : Infinite I] :
     ¬(TopologyByExample.ArcConnectedSpace (TopologyByExample.LineWithOrigins I)) := by
@@ -2364,6 +2387,14 @@ example (I : Type u) [h_countable : Countable I] [h_infinite : Infinite I] :
 example (I : Type u) [h_countable : Countable I] [h_infinite : Infinite I] :
     ¬(TopologyByExample.FiniteDimensionalSpace (TopologyByExample.LineWithOrigins I)) := by
   exact TopologyByExample.LineWithOrigins.not_finiteDimensional
+-- line-countably-many-origins: finitely-generated-fundamental-group = false, from lines-with-origins/not-finitely-generated-fundamental-group, for every parameter of the hypothesis
+example (I : Type u) [h_countable : Countable I] [h_infinite : Infinite I] :
+    ¬(TopologyByExample.FinitelyGeneratedFundamentalGroupSpace (TopologyByExample.LineWithOrigins I)) := by
+  exact TopologyByExample.LineWithOrigins.not_fg
+-- line-countably-many-origins: finitely-generated-homology = false, from lines-with-origins/not-finitely-generated-homology, for every parameter of the hypothesis
+example (I : Type u) [h_countable : Countable I] [h_infinite : Infinite I] :
+    ¬(TopologyByExample.FinitelyGeneratedHomologySpace (TopologyByExample.LineWithOrigins I)) := by
+  exact TopologyByExample.LineWithOrigins.not_fgHomology
 -- line-countably-many-origins: locally-relatively-compact = false, from lines-with-origins/not-locally-relatively-compact, for every parameter of the hypothesis
 example (I : Type u) [h_countable : Countable I] [h_infinite : Infinite I] :
     ¬(TopologyByExample.LocallyRelativelyCompactSpace (TopologyByExample.LineWithOrigins I)) := by
@@ -2474,6 +2505,11 @@ example (I : Type u) [h_uncountable : Uncountable I] :
   have h_nontrivial : Nontrivial I := inferInstance
   have h_nonempty : Nonempty I := inferInstance
   exact inferInstance
+-- line-power-set-many-origins: abelian-fundamental-group = false, from lines-with-origins/not-abelian-fundamental-group, for every parameter of the hypothesis
+example (I : Type u) [h_uncountable : Uncountable I] :
+    ¬(TopologyByExample.AbelianFundamentalGroupSpace (TopologyByExample.LineWithOrigins I)) := by
+  have h_infinite : Infinite I := inferInstance
+  exact TopologyByExample.LineWithOrigins.not_abelian
 -- line-power-set-many-origins: arc-connected = false, from lines-with-origins/not-arc-connected, for every parameter of the hypothesis
 example (I : Type u) [h_uncountable : Uncountable I] :
     ¬(TopologyByExample.ArcConnectedSpace (TopologyByExample.LineWithOrigins I)) := by
@@ -2506,6 +2542,16 @@ example (I : Type u) [h_uncountable : Uncountable I] :
     ¬(TopologyByExample.FiniteDimensionalSpace (TopologyByExample.LineWithOrigins I)) := by
   have h_infinite : Infinite I := inferInstance
   exact TopologyByExample.LineWithOrigins.not_finiteDimensional
+-- line-power-set-many-origins: finitely-generated-fundamental-group = false, from lines-with-origins/not-finitely-generated-fundamental-group, for every parameter of the hypothesis
+example (I : Type u) [h_uncountable : Uncountable I] :
+    ¬(TopologyByExample.FinitelyGeneratedFundamentalGroupSpace (TopologyByExample.LineWithOrigins I)) := by
+  have h_infinite : Infinite I := inferInstance
+  exact TopologyByExample.LineWithOrigins.not_fg
+-- line-power-set-many-origins: finitely-generated-homology = false, from lines-with-origins/not-finitely-generated-homology, for every parameter of the hypothesis
+example (I : Type u) [h_uncountable : Uncountable I] :
+    ¬(TopologyByExample.FinitelyGeneratedHomologySpace (TopologyByExample.LineWithOrigins I)) := by
+  have h_infinite : Infinite I := inferInstance
+  exact TopologyByExample.LineWithOrigins.not_fgHomology
 -- line-power-set-many-origins: locally-relatively-compact = false, from lines-with-origins/not-locally-relatively-compact, for every parameter of the hypothesis
 example (I : Type u) [h_uncountable : Uncountable I] :
     ¬(TopologyByExample.LocallyRelativelyCompactSpace (TopologyByExample.LineWithOrigins I)) := by
@@ -2780,6 +2826,11 @@ example (I : Type u) [h_uncountable : Uncountable I] :
   have h_nontrivial : Nontrivial I := inferInstance
   have h_nonempty : Nonempty I := inferInstance
   exact inferInstance
+-- line-uncountably-many-origins: abelian-fundamental-group = false, from lines-with-origins/not-abelian-fundamental-group, for every parameter of the hypothesis
+example (I : Type u) [h_uncountable : Uncountable I] :
+    ¬(TopologyByExample.AbelianFundamentalGroupSpace (TopologyByExample.LineWithOrigins I)) := by
+  have h_infinite : Infinite I := inferInstance
+  exact TopologyByExample.LineWithOrigins.not_abelian
 -- line-uncountably-many-origins: arc-connected = false, from lines-with-origins/not-arc-connected, for every parameter of the hypothesis
 example (I : Type u) [h_uncountable : Uncountable I] :
     ¬(TopologyByExample.ArcConnectedSpace (TopologyByExample.LineWithOrigins I)) := by
@@ -2812,6 +2863,16 @@ example (I : Type u) [h_uncountable : Uncountable I] :
     ¬(TopologyByExample.FiniteDimensionalSpace (TopologyByExample.LineWithOrigins I)) := by
   have h_infinite : Infinite I := inferInstance
   exact TopologyByExample.LineWithOrigins.not_finiteDimensional
+-- line-uncountably-many-origins: finitely-generated-fundamental-group = false, from lines-with-origins/not-finitely-generated-fundamental-group, for every parameter of the hypothesis
+example (I : Type u) [h_uncountable : Uncountable I] :
+    ¬(TopologyByExample.FinitelyGeneratedFundamentalGroupSpace (TopologyByExample.LineWithOrigins I)) := by
+  have h_infinite : Infinite I := inferInstance
+  exact TopologyByExample.LineWithOrigins.not_fg
+-- line-uncountably-many-origins: finitely-generated-homology = false, from lines-with-origins/not-finitely-generated-homology, for every parameter of the hypothesis
+example (I : Type u) [h_uncountable : Uncountable I] :
+    ¬(TopologyByExample.FinitelyGeneratedHomologySpace (TopologyByExample.LineWithOrigins I)) := by
+  have h_infinite : Infinite I := inferInstance
+  exact TopologyByExample.LineWithOrigins.not_fgHomology
 -- line-uncountably-many-origins: locally-relatively-compact = false, from lines-with-origins/not-locally-relatively-compact, for every parameter of the hypothesis
 example (I : Type u) [h_uncountable : Uncountable I] :
     ¬(TopologyByExample.LocallyRelativelyCompactSpace (TopologyByExample.LineWithOrigins I)) := by

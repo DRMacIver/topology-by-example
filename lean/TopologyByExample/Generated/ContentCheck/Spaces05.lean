@@ -166,6 +166,7 @@ public import TopologyByExample.Theorems.DiamondScatteredQuotient
 public import TopologyByExample.Theorems.Disconnectedness
 public import TopologyByExample.Theorems.DiscreteCompactExtension
 public import TopologyByExample.Theorems.DiscreteCompactExtensionTopology
+public import TopologyByExample.Theorems.DiscreteKernels
 public import TopologyByExample.Theorems.DispersionPoint
 public import TopologyByExample.Theorems.DispersionSetOnlyMainClosures
 public import TopologyByExample.Theorems.DomainTheoryOperatorTransfers
@@ -574,6 +575,9 @@ noncomputable example : TopologicalSpace TopologyByExample.Spaces.CarvalhoRodrig
 -- carvalho-rodrigues-dowker-p-space: cardinality-at-most-2-to-c = true
 example : Cardinal.mk TopologyByExample.Spaces.CarvalhoRodriguesDowker.CarvalhoRodriguesDowkerPSpace ≤ 2 ^ Cardinal.continuum :=
     TopologyByExample.Spaces.CarvalhoRodriguesDowker.card_le_two_pow_continuum
+-- carvalho-rodrigues-dowker-p-space: countable-extent = true
+example : ∀ s : Set TopologyByExample.Spaces.CarvalhoRodriguesDowker.CarvalhoRodriguesDowkerPSpace, ¬ s.Countable → ∃ x, AccPt x (𝓟 s) :=
+    TopologyByExample.DowkerAlephTwo.countableExtent_core
 -- carvalho-rodrigues-dowker-p-space: countably-metacompact = false
 example : ¬(TopologyByExample.CountablyMetacompactSpace TopologyByExample.Spaces.CarvalhoRodriguesDowker.CarvalhoRodriguesDowkerPSpace) :=
     TopologyByExample.Spaces.CarvalhoRodriguesDowker.not_countablyMetacompactSpace
@@ -592,6 +596,9 @@ example : ZeroDimensionalSpace TopologyByExample.Spaces.CarvalhoRodriguesDowker.
 -- Result carvalho-rodrigues-dowker-p-space/cardinality: Cardinality $\aleph_2$
 noncomputable example := @TopologyByExample.Spaces.CarvalhoRodriguesDowker.card_eq_aleph_two
 assert_standard_axioms TopologyByExample.Spaces.CarvalhoRodriguesDowker.card_eq_aleph_two
+-- Result carvalho-rodrigues-dowker-p-space/countable-extent-walk-space: Countable extent of the ambient walk space
+noncomputable example := @TopologyByExample.DowkerAlephTwo.countableExtent_walkSpace
+assert_standard_axioms TopologyByExample.DowkerAlephTwo.countableExtent_walkSpace
 -- Condition nonempty of carvalho-rodrigues-dowker-p-space
 example : Nonempty TopologyByExample.Spaces.CarvalhoRodriguesDowker.CarvalhoRodriguesDowkerPSpace :=
     inferInstance

@@ -284,6 +284,7 @@ public import TopologyByExample.Theorems.SigmaDiscreteBase
 public import TopologyByExample.Theorems.SigmaLocallyFiniteBase
 public import TopologyByExample.Theorems.SingularHomologyMayerVietoris
 public import TopologyByExample.Theorems.SlitCompletion
+public import TopologyByExample.Theorems.SmallCardinalities
 public import TopologyByExample.Theorems.SmallCardinalityLargeWeight
 public import TopologyByExample.Theorems.SmallClasses
 public import TopologyByExample.Theorems.SpecializationPairs
@@ -2547,12 +2548,18 @@ noncomputable example : TopologicalSpace TopologyByExample.SampleTrivialResoluti
 -- two-point-indiscrete: abelian-homeomorphism-group = true
 example : TopologyByExample.AbelianHomeomorphismGroup TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete :=
     TopologyByExample.SampleTrivialResolutions.twoPointIndiscrete_abelianHomeo
+-- two-point-indiscrete: at-least-three-points = false
+example : ¬(3 ≤ Cardinal.mk TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete) :=
+    TopologyByExample.SmallCardinalities.not_three TopologyByExample.SmallCardinalities.pair
 -- two-point-indiscrete: finite = true
 example : Finite TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete :=
     inferInstance
 -- two-point-indiscrete: indiscrete = true
 example : IndiscreteTopology TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete :=
     inferInstance
+-- two-point-indiscrete: nondegenerate = true
+example : Nontrivial TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete :=
+    ⟨(WithTopology.equiv Bool ⊤).symm false, (WithTopology.equiv Bool ⊤).symm true, fun h ↦ Bool.false_ne_true ((WithTopology.equiv Bool ⊤).symm.injective h)⟩
 -- two-point-indiscrete: uniquely-homogeneous = true
 example : TopologyByExample.UniquelyHomogeneousSpace TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete :=
     TopologyByExample.SampleTrivialResolutions.twoPointIndiscrete_uniquelyHomogeneous

@@ -31,6 +31,7 @@ public import TopologyByExample.Spaces.BiconnectedBridgeParacompactProfiles
 public import TopologyByExample.Spaces.BiconnectedBridgeProfiles
 public import TopologyByExample.Spaces.BiconnectedGroups.Example
 public import TopologyByExample.Spaces.BiconnectedGroups.Submetrizable
+public import TopologyByExample.Spaces.BranchFan
 public import TopologyByExample.Spaces.BranchSpace
 public import TopologyByExample.Spaces.BucketHandle
 public import TopologyByExample.Spaces.BucketHandleArcs
@@ -828,6 +829,26 @@ example : T2Space TopologyByExample.BiconnectedGroups.Example :=
     inferInstance
 -- Condition nonempty of biconnected-plane-power-group
 example : Nonempty TopologyByExample.BiconnectedGroups.Example :=
+    inferInstance
+-- branch-fan
+noncomputable example : TopologicalSpace TopologyByExample.BranchFan.Space := inferInstance
+-- branch-fan: almost-discrete = true
+example : TopologyByExample.AlmostDiscreteSpace TopologyByExample.BranchFan.Space :=
+    inferInstance
+-- branch-fan: countable = true
+example : Countable TopologyByExample.BranchFan.Space :=
+    inferInstance
+-- branch-fan: k-lindelof = false
+example : ¬(TopologyByExample.CoverGames.CountableSubcover .compact TopologyByExample.BranchFan.Space) :=
+    TopologyByExample.BranchFan.not_kLindelof
+-- branch-fan: t1 = true
+example : T1Space TopologyByExample.BranchFan.Space :=
+    inferInstance
+-- Condition nonempty of branch-fan
+example : Nonempty TopologyByExample.BranchFan.Space :=
+    inferInstance
+-- Condition nontrivial of branch-fan
+example : Nontrivial TopologyByExample.BranchFan.Space :=
     inferInstance
 -- branch-space
 noncomputable example : TopologicalSpace TopologyByExample.BranchSpace := inferInstance
