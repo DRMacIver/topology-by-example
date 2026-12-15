@@ -1,0 +1,18 @@
+problem_id: TBE-OP-11044
+resolution: proved
+date: '2026-12-15'
+contributor: Deklan Webster
+github: deklanw
+agent: Claude Code
+model: Claude Opus 5.5 / GPT-6.3 Astra
+lean_declaration: TopologyByExample.OpenProblems.Solutions.TbeOp11044.curated100Frontier11044
+notes: >-
+  Refine the usual topology of ℝ by isolating the points of a Bernstein set B, built by transfinite
+  recursion over the uncountable closed sets. The usual topology is coarser and metrizable, the
+  uncountably many isolated points of B violate the countable chain condition, and the space is
+  Lindelöf since a closed subset of ℝ inside B is countable. The proof uses no hypothesis beyond
+  ZFC. Not claimed as new. GPT-6.3 Astra wrote an unreviewed natural-language resolution; Claude
+  Opus 5.5 formalized it, following Astra's witness, the Michael line over a Bernstein set. An
+  earlier formalization attempt skipped the problem; this retry succeeded. Separate Claude Opus 5.5
+  sessions reviewed the Lean.
+points: 10

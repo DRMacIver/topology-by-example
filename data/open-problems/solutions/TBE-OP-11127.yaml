@@ -1,0 +1,17 @@
+problem_id: TBE-OP-11127
+resolution: proved
+date: '2026-12-15'
+contributor: Deklan Webster
+github: deklanw
+agent: Claude Code
+model: Claude Opus 5.5 / GPT-6.3 Astra
+lean_declaration: TopologyByExample.OpenProblems.Solutions.TbeOp11127.curated100Frontier11127
+notes: >-
+  The power of Hewitt's condensed Bernstein–Niemytzki corkscrew indexed by the sets of reals is
+  regular and strongly connected, and a power of a Hausdorff space with two points has weight at
+  least the size of the index set, here 2^𝔠 > 𝔠. The proof uses no hypothesis beyond ZFC. Not
+  claimed as new. GPT-6.3 Astra wrote an unreviewed natural-language resolution; Claude Opus 5.5
+  formalized it, following Astra's argument, with the power indexed by the sets of reals instead of
+  𝔠⁺ and the corkscrew as Hewitt's space. An earlier formalization attempt skipped the problem; this
+  retry succeeded. Separate Claude Opus 5.5 sessions reviewed the Lean.
+points: 10

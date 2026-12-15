@@ -1,0 +1,17 @@
+problem_id: TBE-OP-8565
+resolution: proved
+date: '2026-12-15'
+contributor: Deklan Webster
+github: deklanw
+agent: Claude Code
+model: Claude Opus 5.5 / GPT-6.3 Astra
+lean_declaration: TopologyByExample.OpenProblems.Solutions.TbeOp8565.curated100Frontier8565
+notes: >-
+  The eventually constant functions ω₁ → ℕ∞, with the pointwise topology refined by the open sets of
+  functions whose eventual value is a natural number at least n, form a sequentially compact
+  Hausdorff space that is not a Baire space; its square is Hausdorff, so it has a KC square. The
+  proof uses no hypothesis beyond ZFC. Not claimed as new. GPT-6.3 Astra wrote an unreviewed
+  natural-language resolution; Claude Opus 5.5 formalized it, following Astra's witness. An earlier
+  formalization attempt skipped the problem; this retry succeeded. Separate Claude Opus 5.5 sessions
+  reviewed the Lean.
+points: 10

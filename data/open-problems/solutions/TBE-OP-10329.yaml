@@ -1,0 +1,18 @@
+problem_id: TBE-OP-10329
+resolution: proved
+date: '2026-12-15'
+contributor: Deklan Webster
+github: deklanw
+agent: Claude Code
+model: Claude Opus 5.5 / GPT-6.3 Astra
+lean_declaration: TopologyByExample.OpenProblems.Solutions.TbeOp10329.curated100Frontier10329
+notes: >-
+  The product of the natural numbers with the cofinite topology and the Noetherian coset space over
+  ω₁ is homogeneous and Noetherian. A point (0, e₀) lies in the closure of a product set, but a
+  well-ordered subset converging to it would have a countable cofinal subset, whose second
+  coordinates lie in a closed block missing e₀; so the space is not radial. The proof uses no
+  hypothesis beyond ZFC. Not claimed as new. GPT-6.3 Astra wrote an unreviewed natural-language
+  resolution with a product of two Boolean direct sums; Claude Opus 5.5 repaired it with the product
+  above and formalized it. An earlier formalization attempt skipped the problem; this retry
+  succeeded. Separate Claude Opus 5.5 sessions reviewed the Lean.
+points: 10
