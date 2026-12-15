@@ -18,6 +18,7 @@ public import TopologyByExample.Operators.CorePowerTransfers
 public import TopologyByExample.Operators.CoreProductTransfers
 public import TopologyByExample.Operators.CountablePower
 public import TopologyByExample.Operators.GapTransfers
+public import TopologyByExample.Operators.HedgehogCone
 public import TopologyByExample.Operators.OnePoint
 public import TopologyByExample.Operators.OpenExtension
 public import TopologyByExample.Operators.PointwiseFunctionSpace
@@ -258,6 +259,7 @@ public import TopologyByExample.Spaces.MysiorPlane
 public import TopologyByExample.Spaces.NestedAngles
 public import TopologyByExample.Spaces.NestedIntervalContinuum
 public import TopologyByExample.Spaces.NestedRectangles
+public import TopologyByExample.Spaces.NiemytzkiOver
 public import TopologyByExample.Spaces.NiemytzkiPlane
 public import TopologyByExample.Spaces.NonHausdorffBiconnectedAndDispersion
 public import TopologyByExample.Spaces.NovakCompleteNormal
@@ -383,6 +385,7 @@ public import TopologyByExample.Theorems.ArcConnectedness
 public import TopologyByExample.Theorems.ArcTransfers
 public import TopologyByExample.Theorems.BaloghCantorBouquetMainClosures
 public import TopologyByExample.Theorems.BiconnectedT0
+public import TopologyByExample.Theorems.BlockPermutations
 public import TopologyByExample.Theorems.BoundedClosedHausdorff
 public import TopologyByExample.Theorems.BouquetClassical
 public import TopologyByExample.Theorems.BouquetClassicalProfiles
@@ -492,6 +495,7 @@ public import TopologyByExample.Theorems.IsolatedMore
 public import TopologyByExample.Theorems.KappaDowker.Basic
 public import TopologyByExample.Theorems.KappaDowker.Cardinals
 public import TopologyByExample.Theorems.KappaDowker.Normal
+public import TopologyByExample.Theorems.Lawrence.PressingDown
 public import TopologyByExample.Theorems.LindelofCharacterBound
 public import TopologyByExample.Theorems.LinesWithOrigins
 public import TopologyByExample.Theorems.LinkedFilterRecursion

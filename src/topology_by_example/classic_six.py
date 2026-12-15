@@ -109,9 +109,9 @@ class Row:
     @property
     def problem(self) -> str | None:
         if self.excluded_sch:
-            return "TBE-OP-11161"
+            return "TBE-OP-11192"
         if self.status == "gch":
-            return "TBE-OP-11160"
+            return "TBE-OP-11191"
         return None
 
 

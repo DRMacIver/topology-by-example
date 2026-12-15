@@ -1,0 +1,17 @@
+problem_id: TBE-OP-10978
+resolution: disproved
+date: '2026-12-14'
+contributor: Deklan Webster
+github: deklanw
+agent: Claude Code
+model: Claude Opus 5.5 / GPT-6.3 Astra
+lean_declaration: TopologyByExample.OpenProblems.Solutions.TbeOp10978.not_curated100Frontier10978
+notes: >-
+  A countably compact P-space is sequentially compact: given a cluster point y of a sequence, the
+  countably many chosen open neighbourhoods of y that omit terms of the sequence intersect in an
+  open neighbourhood of y, which contains infinitely many terms; those terms lie in every
+  neighbourhood of y and form a subsequence converging to y. The proof uses no hypothesis beyond
+  ZFC. Not claimed as new. GPT-6.3 Astra wrote an unreviewed natural-language resolution; Claude
+  Opus 5.5 formalized it, following Astra's argument. Separate Claude Opus 5.5 sessions reviewed the
+  Lean.
+points: 10

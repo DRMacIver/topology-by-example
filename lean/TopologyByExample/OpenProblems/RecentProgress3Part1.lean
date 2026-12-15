@@ -463,12 +463,21 @@ abbrev IsFiniteTopologicalGraph (K : Type) [TopologicalSpace K] : Prop :=
 
 /-- Under Martin's Axiom, is every homogeneous compact Hausdorff space of countable tightness
 Fréchet–Urysohn? [hart-van-mill-simon-2014-recent-progress-iii, Ch. 1 (Arhangel'skii–van Mill),
-after Theorem 3.9, p. 15; Type B (Conditional)]. -/
+after Theorem 3.9, p. 15; Type C (Consistency)]. The source asks this under MA; the statement here
+drops that hypothesis, so a proof from it shows the statement consistent. -/
 def MaHomogeneousCompactCountablyTightIsFrechet : Prop :=
+  ∀ (X : Type) [TopologicalSpace X],
+    CompactSpace X → T2Space X → IsHomogeneousSpace X → CountablyTightSpace X →
+    FrechetUrysohnSpace X
+
+/-- Under Martin's Axiom, is every homogeneous compact Hausdorff space of countable tightness
+Fréchet–Urysohn? [hart-van-mill-simon-2014-recent-progress-iii, Ch. 1 (Arhangel'skii–van Mill),
+after Theorem 3.9, p. 15; Type B (Conditional)]. This is the question as the source poses it, under
+MA; TBE-OP-2205 states the conclusion alone. It is a model question: a model of MA in which the
+conclusion fails answers it. -/
+def MaHomogeneousCompactCountablyTightIsFrechetConditional : Prop :=
   MartinsAxiom →
-    ∀ (X : Type) [TopologicalSpace X],
-      CompactSpace X → T2Space X → IsHomogeneousSpace X → CountablyTightSpace X →
-      FrechetUrysohnSpace X
+    MaHomogeneousCompactCountablyTightIsFrechet
 
 /-- Is every homogeneous compact Hausdorff sequential space Fréchet–Urysohn in ZFC?
 [hart-van-mill-simon-2014-recent-progress-iii, Ch. 1 (Arhangel'skii–van Mill), after Theorem 3.9,
@@ -686,12 +695,12 @@ def ZfcCompactCdhNonMetrizable : Prop :=
 
 /-- Problem 15.7: under CH, if `X` is a compact Hausdorff space whose square `X × X` is CDH, must
 `X` have countable weight? [hart-van-mill-simon-2014-recent-progress-iii, Ch. 1
-(Arhangel'skii–van Mill), Problem 15.7, p. 60; Type B (Conditional)]. -/
+(Arhangel'skii–van Mill), Problem 15.7, p. 60; Type C (Consistency)]. The source asks this under CH;
+the statement here drops that hypothesis, so a proof from it shows the statement consistent. -/
 def ChCompactSquareCdhSecondCountable : Prop :=
-  Cardinal.continuum.{0} = ℵ₁ →
-    ∀ (X : Type) [TopologicalSpace X],
-      CompactSpace X → T2Space X → IsCountablyDenseHomogeneous (X × X) →
-      SecondCountableTopology X
+  ∀ (X : Type) [TopologicalSpace X],
+    CompactSpace X → T2Space X → IsCountablyDenseHomogeneous (X × X) →
+    SecondCountableTopology X
 
 /-- Section 16 (Polish spaces): does there exist a Polish space `X` whose countable dense subsets
 form `α` orbits under `Homeo(X)` with `ℵ₁ ≤ α < 𝔠`?
@@ -1524,11 +1533,20 @@ def ZfcCompactSequentialOrderGtFour : Prop :=
 /-- Section 5 (sequential order `> 4` under `𝔟 = 𝔠`): assuming `𝔟 = 𝔠`, does there exist a
 compact Hausdorff sequential space of sequential order strictly greater than 4?
 [hart-van-mill-simon-2014-recent-progress-iii, Ch. 7 (Dow), Sec. 5, p. 348;
-Type B (Conditional)]. -/
+Type C (Consistency)]. The source asks this under 𝔟 = 𝔠; the statement here drops that hypothesis,
+so a proof from it shows the statement consistent. -/
 def BeqCCompactSequentialOrderGtFour : Prop :=
+  ∃ (X : Type) (_ : TopologicalSpace X),
+    CompactSpace X ∧ T2Space X ∧ SequentialSpace X ∧ ¬ HasFiniteSequentialOrderLe X 4
+
+/-- Section 5 (sequential order `> 4` under `𝔟 = 𝔠`): assuming `𝔟 = 𝔠`, does there exist a compact
+Hausdorff sequential space of sequential order strictly greater than 4?
+[hart-van-mill-simon-2014-recent-progress-iii, Ch. 7 (Dow), Sec. 5, p. 348; Type B (Conditional)].
+This is the question as the source poses it, under 𝔟 = 𝔠; TBE-OP-2588 states the conclusion alone.
+It is a model question: a model of 𝔟 = 𝔠 in which the conclusion fails answers it. -/
+def BeqCCompactSequentialOrderGtFourConditional : Prop :=
   TopologyByExample.OpenProblems.boundingNumber = Cardinal.continuum.{0} →
-    ∃ (X : Type) (_ : TopologicalSpace X),
-      CompactSpace X ∧ T2Space X ∧ SequentialSpace X ∧ ¬ HasFiniteSequentialOrderLe X 4
+    BeqCCompactSequentialOrderGtFour
 
 /-- Section 6 (consistent productivity of `M`-separability): is every product of two countable
 regular `M`-separable (selectively separable) spaces `M`-separable? (Refuted by CH and

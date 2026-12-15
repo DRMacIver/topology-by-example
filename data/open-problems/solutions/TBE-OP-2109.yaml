@@ -1,0 +1,24 @@
+problem_id: TBE-OP-2109
+resolution: literature_resolution
+side: consistent
+date: "2026-12-14"
+contributor: "David R. MacIver"
+github: "DRMacIver"
+agent: "Claude Code"
+model: "Claude Fable 5.2 / Claude Opus"
+lean_declaration: "TopologyByExample.OpenProblems.Solutions.TallFirstCountableNormalCwh.op2109"
+forcing_declaration: "TopologyByExample.Forcing.diamondStatGchConsistentWithZFC"
+points: 0
+points_waived: true
+notes: >-
+  From the Type B literature closure. Tall (Handbook of Set-Theoretic Topology, Ch. 15, Thm 2.6
+  with Lemmas 2.7-2.12): V = L makes every normal space of character at most c collectionwise
+  Hausdorff, by induction on the size of closed discrete sets: diamond for stationary systems at
+  regular cardinals (Fleissner), a ZFC step at countable cofinality, and a GCH step at singular
+  cardinals of uncountable cofinality. A separated closed discrete set in a first-countable T1
+  space is a G_delta, so the statement holds under diamond for stationary systems and GCH (both
+  true in L). Formalised for first-countable spaces; the singular step was reconstructed from
+  Tall's outline, with positions recorded as levels in cf(kappa) in place of his reorderings.
+  Main-library theorem: TopologyByExample.FirstCountableCwh.isPointSeparated_of_diamondStat_of_gch
+  (TopologyByExample/Theorems/FirstCountableNormalCwh.lean and FirstCountableNormalCwhSingular.lean).
+  The consistency of the negation is not addressed here, so this is a half award.

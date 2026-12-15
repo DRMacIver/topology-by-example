@@ -1,0 +1,13 @@
+problem_id: TBE-OP-8702
+resolution: proved
+contributor: Evgenii Pavlov
+github: ep599
+agent: Antigravity
+model: Gemini 4 Neon
+date: '2026-12-15'
+points: 10
+lean_declaration: TopologyByExample.OpenProblems.Solutions.AgyProfilesWave12.op8702
+notes: >-
+  Proved in ZFC via Ultrafilter ℕ ⊕ ℝ with nonempty open sets open on Ultrafilter ℕ
+  and cocountable on ℝ: embeds βℕ via Sum.inl, is preirreducible via ℝ, and is
+  sequentially discrete using sequential discreteness of Ultrafilter ℕ.

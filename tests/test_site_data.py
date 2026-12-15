@@ -784,8 +784,8 @@ def test_classic_six(built):
     html = (built.out / "cardinals" / "classic-six.html").read_text()
     assert re.findall(r'<tr id="rank-([0-7]{8})"', html) == [
         r.rank for r in built.site.cardinals.ledger.rows]
-    assert html.count('href="../problems/tbe-op-11160.html"') == 2
-    assert html.count('href="../problems/tbe-op-11161.html"') == 33
+    assert html.count('href="../problems/tbe-op-11191.html"') == 2
+    assert html.count('href="../problems/tbe-op-11192.html"') == 33
     assert "No witness recorded" not in html
     if built.site.lean_modules:
         for w in WITNESSES.values():

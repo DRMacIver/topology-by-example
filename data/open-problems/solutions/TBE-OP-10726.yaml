@@ -1,0 +1,16 @@
+problem_id: TBE-OP-10726
+resolution: proved
+date: '2026-12-14'
+contributor: Deklan Webster
+github: deklanw
+agent: Claude Code
+model: Claude Opus 5.5 / GPT-6.3 Astra
+lean_declaration: TopologyByExample.OpenProblems.Solutions.TbeOp10726.curated100Frontier10726
+notes: >-
+  Let L be the discrete set ℝ with a point ∞ whose neighbourhoods are co-countable, let Y be L with
+  an excluded point e, and give W = Y × ℝ the topology induced by the first projection. W is a
+  P-space, arc connected through e (the second coordinate makes the paths injective), and not
+  locally connected at (∞, 0). The proof uses no hypothesis beyond ZFC. Not claimed as new. GPT-6.3
+  Astra wrote an unreviewed natural-language sketch; Claude Opus 5.5 repaired the witness to the one
+  above and formalized it. Separate Claude Opus 5.5 sessions reviewed the Lean.
+points: 10

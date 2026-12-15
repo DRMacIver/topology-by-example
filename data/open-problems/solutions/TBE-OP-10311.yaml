@@ -1,0 +1,18 @@
+problem_id: TBE-OP-10311
+resolution: disproved
+date: '2026-12-15'
+contributor: Deklan Webster
+github: deklanw
+agent: Claude Code
+model: Claude Opus 5.5 / GPT-6.3 Astra
+lean_declaration: TopologyByExample.OpenProblems.Solutions.TbeOp10311.not_curated100Frontier10311
+notes: >-
+  Every core-compact P-space is locally connected. In an open set U call two points equivalent when
+  no relatively clopen subset of U separates them. If x ∈ W ≪ U, only finitely many classes meet W,
+  since countable intersections of relatively clopen sets are relatively clopen in a P-space and
+  infinitely many classes would give an open cover of U with no finite subcover of W; hence the
+  classes are open, and they are connected. The proof uses no hypothesis beyond ZFC. Not claimed as
+  new. GPT-6.3 Astra wrote an unreviewed natural-language resolution; Claude Opus 5.5 formalized it,
+  following Astra's argument in a restructured form. Separate Claude Opus 5.5 sessions reviewed the
+  Lean.
+points: 10

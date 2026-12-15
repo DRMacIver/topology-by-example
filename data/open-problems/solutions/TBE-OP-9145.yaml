@@ -1,0 +1,17 @@
+problem_id: TBE-OP-9145
+resolution: proved
+date: '2026-12-15'
+contributor: Deklan Webster
+github: deklanw
+agent: Claude Code
+model: Claude Opus 5.5 / GPT-6.3 Astra
+lean_declaration: TopologyByExample.OpenProblems.Solutions.TbeOp9145.curated100Frontier9145
+notes: >-
+  Let S be the disjoint union of a point ⋆, ℕ and ℝ, and G the subgroup of finitely supported
+  elements of (ℤ/2)^S with an even number of nonzero coordinates. It is a topological group of
+  countable tightness, as a subspace of a Σ-product of copies of ℤ/2; the closed sets {e⋆ + eᵢ : i ∈
+  ℕ} and {e⋆ + eⱼ : j ∈ ℝ} cannot be separated, so G is not normal. The proof uses no hypothesis
+  beyond ZFC. Not claimed as new. GPT-6.3 Astra wrote an unreviewed natural-language resolution;
+  Claude Opus 5.5 formalized it, following Astra's witness. Separate Claude Opus 5.5 sessions
+  reviewed the Lean.
+points: 10

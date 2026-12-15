@@ -82,7 +82,7 @@ They do not formalise the entire topological classification inside a model.
 
 ## Questions
 
-* [TBE-OP-11160](../../open-problems-survey/catalogue.json) records the
+* [TBE-OP-11191](../../open-problems-survey/catalogue.json) records the
   ZFC question for 01122102. The branch family of all branches fails the
   split condition since one colour occurs on κ levels, which already
   support a large family of branches. The walk colouring for 01122202
@@ -90,7 +90,7 @@ They do not formalise the entire topological classification inside a model.
   the separation of special points. The ordinary Lindelöf bound alone
   holds in the construction of 01222102. See the related hereditary
   consistency result of [Juhász, Soukup and Szentmiklóssy](https://www.renyi.hu/~soukup/setop/clin/clin.pdf).
-* TBE-OP-11161 asks for a formalisation of the common initial model input.
+* TBE-OP-11192 asks for a formalisation of the common initial model input.
   [Jech, Theorem 36.5(i)](https://fa.ewi.tudelft.nl/~hart/onderwijs/set_theory/Jech/36-forcing_and_large_cardinals.pdf#page=5)
   gives GCH below μ = ℵω and 2^μ = ℵ_(ω+3) from a supercompact. Code a
   subset of μ by its restrictions to the ℵₙ. Each restriction has at most

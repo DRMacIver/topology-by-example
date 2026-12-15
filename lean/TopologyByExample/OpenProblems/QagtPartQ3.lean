@@ -1111,27 +1111,45 @@ def ChatyrkoImproveCompactProductDindBound : Prop :=
 /-! ### 5. Conjugacy Classes in `Aut(ℕ*)` (Hart–van Mill, QAGT 40(1)) -/
 
 /-- Conjugacy of `π_{2ℕ}^*` and `π_{3ℕ}^*` in `Aut(ℕ*)` under CH [qagt-v40n1-p11-hart,
-Question 2, p. 5; Type B (Conditional)]. Assuming CH, if `π₁, π₂ ∈ S_ℕ` have exact cycle-length
+Question 2, p. 5; Type C (Consistency)]. Assuming CH, if `π₁, π₂ ∈ S_ℕ` have exact cycle-length
 sets `{2n | n ≥ 1}` and `{3n | n ≥ 1}`, are their induced autohomeomorphisms of `ℕ*` conjugate in
-`Aut(ℕ*)`? -/
+`Aut(ℕ*)`? The source asks this under CH; the statement here drops that hypothesis, so a proof from
+it shows the statement consistent. -/
 def HartVanMillEvenAndTripleCyclePermsConjugateCh : Prop :=
+  ∀ (π₁ π₂ : Equiv.Perm ℕ) (h₁ h₂ : BetaNatRemainder ≃ₜ BetaNatRemainder),
+    HasExactCycleSpectrum π₁ {k : ℕ | ∃ n : ℕ, 0 < n ∧ k = 2 * n} →
+    HasExactCycleSpectrum π₂ {k : ℕ | ∃ n : ℕ, 0 < n ∧ k = 3 * n} →
+    IsInducedByPerm π₁ h₁ → IsInducedByPerm π₂ h₂ →
+    ∃ g : BetaNatRemainder ≃ₜ BetaNatRemainder, g.symm.trans (h₁.trans g) = h₂
+
+/-- Conjugacy of `π_{2ℕ}^*` and `π_{3ℕ}^*` in `Aut(ℕ*)` under CH [qagt-v40n1-p11-hart, Question 2,
+p. 5; Type B (Conditional)]. Assuming CH, if `π₁, π₂ ∈ S_ℕ` have exact cycle-length sets `{2n | n ≥
+1}` and `{3n | n ≥ 1}`, are their induced autohomeomorphisms of `ℕ*` conjugate in `Aut(ℕ*)`? This is
+the question as the source poses it, under CH; TBE-OP-1745 states the conclusion alone. It is a
+model question: a model of CH in which the conclusion fails answers it. -/
+def HartVanMillEvenAndTripleCyclePermsConjugateChConditional : Prop :=
   Cardinal.continuum.{0} = ℵ₁ →
-    ∀ (π₁ π₂ : Equiv.Perm ℕ) (h₁ h₂ : BetaNatRemainder ≃ₜ BetaNatRemainder),
-      HasExactCycleSpectrum π₁ {k : ℕ | ∃ n : ℕ, 0 < n ∧ k = 2 * n} →
-      HasExactCycleSpectrum π₂ {k : ℕ | ∃ n : ℕ, 0 < n ∧ k = 3 * n} →
-      IsInducedByPerm π₁ h₁ → IsInducedByPerm π₂ h₂ →
-      ∃ g : BetaNatRemainder ≃ₜ BetaNatRemainder, g.symm.trans (h₁.trans g) = h₂
+    HartVanMillEvenAndTripleCyclePermsConjugateCh
 
 /-- Conjugacy of finite-order autohomeomorphisms of `ℕ*` with the same fixed-point set under CH
-[qagt-v40n1-p11-hart, Question 4, p. 6; Type B (Conditional)]. Assuming CH, if `h, g ∈ Aut(ℕ*)`
+[qagt-v40n1-p11-hart, Question 4, p. 6; Type C (Consistency)]. Assuming CH, if `h, g ∈ Aut(ℕ*)`
 have the same finite order `n ≥ 1` and the same fixed-point set, must `h` and `g` be conjugate in
-`Aut(ℕ*)`? -/
+`Aut(ℕ*)`? The source asks this under CH; the statement here drops that hypothesis, so a proof from
+it shows the statement consistent. -/
 def HartVanMillSameFixedSetFiniteOrderConjugateCh : Prop :=
+  ∀ (n : ℕ) (h g : BetaNatRemainder ≃ₜ BetaNatRemainder),
+    HasExactOrderHomeo n h → HasExactOrderHomeo n g →
+    {p : BetaNatRemainder | h p = p} = {p : BetaNatRemainder | g p = p} →
+    ∃ k : BetaNatRemainder ≃ₜ BetaNatRemainder, k.symm.trans (h.trans k) = g
+
+/-- Conjugacy of finite-order autohomeomorphisms of `ℕ*` with the same fixed-point set under CH
+[qagt-v40n1-p11-hart, Question 4, p. 6; Type B (Conditional)]. Assuming CH, if `h, g ∈ Aut(ℕ*)` have
+the same finite order `n ≥ 1` and the same fixed-point set, must `h` and `g` be conjugate in
+`Aut(ℕ*)`? This is the question as the source poses it, under CH; TBE-OP-0989 states the conclusion
+alone. It is a model question: a model of CH in which the conclusion fails answers it. -/
+def HartVanMillSameFixedSetFiniteOrderConjugateChConditional : Prop :=
   Cardinal.continuum.{0} = ℵ₁ →
-    ∀ (n : ℕ) (h g : BetaNatRemainder ≃ₜ BetaNatRemainder),
-      HasExactOrderHomeo n h → HasExactOrderHomeo n g →
-      {p : BetaNatRemainder | h p = p} = {p : BetaNatRemainder | g p = p} →
-      ∃ k : BetaNatRemainder ≃ₜ BetaNatRemainder, k.symm.trans (h.trans k) = g
+    HartVanMillSameFixedSetFiniteOrderConjugateCh
 
 /-! ### 6. Groupwise Embedded Subspaces of Tychonoff Cubes (Arhangel'skii–van Mill, QAGT 40(2)) -/
 
@@ -1761,16 +1779,17 @@ def TkachukBothLindelofSigmaBasePsiSeparable : Prop :=
     IsPsiSeparable X
 
 /-- `ψ`-separability of `C_p(X)` under GCH [qagt-v41n2-p75-tkachuk, Problem 15, p. 8;
-Type B (Conditional)]. Under GCH, is `C_p(X)` `ψ`-separable for every Tychonoff space `X`? -/
+Type C (Consistency)]. Under GCH, is `C_p(X)` `ψ`-separable for every Tychonoff space `X`? The
+source asks this under GCH; the statement here drops that hypothesis, so a proof from it shows the
+statement consistent. -/
 def TkachukGchCpPsiSeparableGeneral : Prop :=
-  (∀ κ : Cardinal.{0}, ℵ₀ ≤ κ → (2 : Cardinal.{0}) ^ κ = Order.succ κ) →
   ∀ (X : Type) [TopologicalSpace X], T35Space X → IsPsiSeparable (CpSpace X)
 
 /-- `ψ`-separability of `C_p(K)` for compact `K` under GCH [qagt-v41n2-p75-tkachuk, Problem 16,
-p. 8; Type B (Conditional)]. Under GCH, is `C_p(K)` `ψ`-separable for every compact Hausdorff
-space `K`? -/
+p. 8; Type C (Consistency)]. Under GCH, is `C_p(K)` `ψ`-separable for every compact Hausdorff
+space `K`? The source asks this under GCH; the statement here drops that hypothesis, so a proof from
+it shows the statement consistent. -/
 def TkachukGchCpCompactPsiSeparable : Prop :=
-  (∀ κ : Cardinal.{0}, ℵ₀ ≤ κ → (2 : Cardinal.{0}) ^ κ = Order.succ κ) →
   ∀ (K : Type) [TopologicalSpace K], CompactSpace K → T2Space K → IsPsiSeparable (CpSpace K)
 
 /-- `ψ`-separability of the 2022-fold iterated function space `C_{p,2022}(X)`
@@ -2625,11 +2644,11 @@ def DikranjanHePengZfcPseudocompactAbelianFiniteCritPower : Prop :=
       critPowerMinimality G = ((n + 1 : ℕ) : Cardinal.{0})
 
 /-- Realizing `κ(G) = n + 1` by strongly pseudocompact abelian groups under `2^{ℵ₁} = 𝔠`
-[qagt-v42n2-p75-dikranjan, Question 5.7(B), p. 22; Type B (Conditional)]. Assuming `2^{ℵ₁} = 𝔠`,
+[qagt-v42n2-p75-dikranjan, Question 5.7(B), p. 22; Type C (Consistency)]. Assuming `2^{ℵ₁} = 𝔠`,
 for every `n ≥ 1`, does there exist a strongly pseudocompact abelian group `G` such that
-`G^n` is totally minimal while `G^{n+1}` is not minimal? -/
+`G^n` is totally minimal while `G^{n+1}` is not minimal? The source asks this under 2^ℵ₁ = 𝔠; the
+statement here drops that hypothesis, so a proof from it shows the statement consistent. -/
 def DikranjanHePengStronglyPseudocompactFiniteCritPowerUnderTwoPowAleph1EqC : Prop :=
-  (2 : Cardinal.{0}) ^ (ℵ₁ : Cardinal.{0}) = Cardinal.continuum.{0} →
   ∀ n : ℕ, 0 < n →
     ∃ (G : Type) (_ : CommGroup G) (_ : TopologicalSpace G),
       IsStronglyPseudocompactGroup G ∧

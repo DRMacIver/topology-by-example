@@ -28,9 +28,9 @@ def test_partitions_and_orders():
     assert Counter(r.excluded for r in ledger.rows if r.excluded_sch) == {"gch": 20, "ch": 12}
     assert ledger.statuses["single"] == 28 and ledger.statuses["double"] == 4
     assert Counter(r.problem for r in ledger.rows if r.problem) == {
-        "TBE-OP-11160": 1, "TBE-OP-11161": 32,
+        "TBE-OP-11191": 1, "TBE-OP-11192": 32,
     }
-    assert rows["01122102"].problem == "TBE-OP-11160"
+    assert rows["01122102"].problem == "TBE-OP-11191"
     assert ledger.n_sch == 2822
     assert sum(r.excluded_sch for r in ledger.rows) == 32
     assert all(r.status in {"single", "double"} for r in ledger.rows if r.excluded_sch)

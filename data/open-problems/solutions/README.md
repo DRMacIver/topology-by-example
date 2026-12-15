@@ -26,6 +26,17 @@ Every problem is a plain statement `P` (its catalogue Lean `Prop`); the catalogu
   negated equivalence); it pays nothing further. Chains of merges must end at one survivor;
   cycles are rejected, and an equivalence with an already-resolved problem is just an ordinary
   solution.
+* A **model question** carries `"model_question": "consistent_not"` (or `"consistent"`) in its
+  catalogue entry: what its source asks for is one model, not a decision in ZFC. "Does axiom `A`
+  imply `Q`?" is stated as `A → Q` with `consistent_not` (the answer is a certified `H` with
+  `H → ¬ (A → Q)`, i.e. `H` implies `A ∧ ¬ Q`; any certified `H` that provably implies `A` will
+  do); "is it consistent that `X` exists?" is stated as `∃ X` with `consistent`. An award on the
+  named side (the same evidence as a half award on that side) **closes it in full** and pays the
+  whole rating; a ZFC proof or refutation closes it as usual. It has no half state: an award on
+  the opposite side is rejected (by the loader, the points guard and the link-check generator),
+  and so is any equivalence into or out of a model question (merging would mix its one-sided
+  answer with an ordinary problem's two halves). Such questions are usually follow-ups
+  (`follow_up_to`) of a plain statement `Q` that is scored in the ordinary way.
 
 ## Points
 
@@ -41,7 +52,8 @@ changes afterwards, whatever happens to the rating:
   refutation, or an equivalence) pins the problem's rating at that time minus the total already
   paid on it;
 * an equivalence pins the merged problem's rating minus anything already paid on it (normally
-  nothing).
+  nothing);
+* an award on a model question's named side pins the full rating.
 
 The rating is the catalogue's as it stands before the change that makes the award. A
 half-solved problem may be re-rated upward, but loading the catalogue fails if its rating falls
@@ -52,7 +64,7 @@ points through the catalogue's `legacy_points` and need no `points` key.
 
 On pull requests CI runs `tools/check_solution_points.py --base <base>`, which fails if an
 existing award or bonus changes value or a new award's pin differs from what the rules above
-give with the base catalogue's ratings and the base's rating formula (so re-rating a problem, or
+give with the base catalogue's ratings, `model_question` fields and the base's rating formula (so re-rating a problem, or
 changing the weights, in the change that pays it gains nothing). Both leaderboards use the same
 awards.
 

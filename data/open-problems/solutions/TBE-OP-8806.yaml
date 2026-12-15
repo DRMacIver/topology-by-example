@@ -1,0 +1,15 @@
+problem_id: TBE-OP-8806
+resolution: disproved
+date: '2026-12-15'
+contributor: Deklan Webster
+github: deklanw
+agent: Claude Code
+model: Claude Opus 5.5 / GPT-6.3 Astra
+lean_declaration: TopologyByExample.OpenProblems.Solutions.TbeOp8806.not_curated100Frontier8806
+notes: >-
+  Every hereditarily paracompact KC-space is sober: an irreducible paracompact space is compact, so
+  for an irreducible closed set S and p ∈ S the set S \ {p}, if nonempty, is irreducible, compact
+  and hence closed, and dense in S; so S = {p}. The proof uses no hypothesis beyond ZFC. Not claimed
+  as new. GPT-6.3 Astra wrote an unreviewed natural-language resolution; Claude Opus 5.5 formalized
+  it, following Astra's argument. Separate Claude Opus 5.5 sessions reviewed the Lean.
+points: 10
