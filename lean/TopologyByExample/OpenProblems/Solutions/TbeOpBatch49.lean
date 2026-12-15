@@ -50,7 +50,8 @@ recorded from other proofs, and the theorems here are alternative proofs of them
    - `TBE-OP-10381` (FPP, semiregular, not countably metacompact)
    - `TBE-OP-10705` (FPP, not countably metacompact, not pseudocompact)
 
-3. **2 problems (`TBE-OP-10803` and `TBE-OP-11058`) via `TwoTopChain`** (`ℕ ⊕ {a, b, ⊤}` with Alexandrov upper-set topology):
+3. **2 problems (`TBE-OP-10803` and `TBE-OP-11058`) via `TwoTopChain`**
+   (`ℕ ⊕ {a, b, ⊤}` with Alexandrov upper-set topology):
    - `TBE-OP-10803` (FPP, not d-space, not rigid)
    - `TBE-OP-11058` (FPP, has a countable dispersion set, not d-space)
 
