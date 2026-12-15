@@ -1,0 +1,18 @@
+problem_id: TBE-OP-7642
+resolution: disproved
+date: '2026-12-15'
+contributor: Deklan Webster
+github: deklanw
+agent: Claude Code
+model: Claude Opus 5.5 / GPT-6.3 Astra
+lean_declaration: TopologyByExample.OpenProblems.Solutions.TbeOp7642.not_curated100Frontier7642
+notes: >-
+  Every countable dense homogeneous, hereditarily separable space is a d-space. Comparing countable
+  dense sets that meet an indistinguishability class once or twice shows the space is T₀;
+  homogeneity applied to a countable dense set extended by a descending chain shows that strict
+  specialisation is well-founded; and comparing countable dense sets that avoid or meet the class of
+  minimal non-maximal points shows that specialisation is trivial, so every directed set is a
+  singleton. The proof uses no hypothesis beyond ZFC. Not claimed as new. GPT-6.3 Astra wrote an
+  unreviewed natural-language resolution; Claude Opus 5.5 formalized it, following Astra's argument
+  with its outline completed. Separate Claude Opus 5.5 sessions reviewed the Lean.
+points: 30
