@@ -96,6 +96,7 @@ public import TopologyByExample.Spaces.FiniteRSW
 public import TopologyByExample.Spaces.FiniteRSWProfile
 public import TopologyByExample.Spaces.FiniteRealIntervalSums
 public import TopologyByExample.Spaces.FiniteSupportSequences
+public import TopologyByExample.Spaces.FivePresentation
 public import TopologyByExample.Spaces.FranklinRajagopalan
 public import TopologyByExample.Spaces.FranklinRajagopalanPlank
 public import TopologyByExample.Spaces.FranklinRajagopalanPowerNormal
@@ -123,6 +124,8 @@ public import TopologyByExample.Spaces.OpenNatIndiscreteLoopCircle
 public import TopologyByExample.Spaces.PowerCardinalities
 public import TopologyByExample.Spaces.Presentation.Cells
 public import TopologyByExample.Spaces.Presentation.ConeHomology
+public import TopologyByExample.Spaces.Presentation.Relations
+public import TopologyByExample.Spaces.Presentation.Results
 public import TopologyByExample.Spaces.PuncturedInterval
 public import TopologyByExample.Spaces.RayExtensionBernsteinCone
 public import TopologyByExample.Spaces.RealExtensions
@@ -1174,6 +1177,38 @@ example : Nonempty TopologyByExample.FirstCountableCorsonNonEberlein.Space :=
 -- Condition nontrivial of first-countable-corson-non-eberlein
 example : Nontrivial TopologyByExample.FirstCountableCorsonNonEberlein.Space :=
     TopologyByExample.FirstCountableCorsonNonEberlein.nontrivial
+-- five-sheet-presentation
+noncomputable example : TopologicalSpace TopologyByExample.Presentation.Five.Space := inferInstance
+-- five-sheet-presentation: abelian-fundamental-group = false
+example : ¬(TopologyByExample.AbelianFundamentalGroupSpace TopologyByExample.Presentation.Five.Space) :=
+    TopologyByExample.Presentation.Five.not_abelian
+-- five-sheet-presentation: acyclic = true
+example : TopologyByExample.AcyclicSpace TopologyByExample.Presentation.Five.Space :=
+    TopologyByExample.Presentation.Five.acyclic
+-- five-sheet-presentation: aspherical = false
+example : ¬(TopologyByExample.AsphericalSpace TopologyByExample.Presentation.Five.Space) :=
+    TopologyByExample.Presentation.Five.not_aspherical
+-- five-sheet-presentation: compact = true
+example : CompactSpace TopologyByExample.Presentation.Five.Space :=
+    TopologyByExample.Presentation.Five.compact
+-- five-sheet-presentation: cw-complex = true
+example : TopologyByExample.CWComplexSpace TopologyByExample.Presentation.Five.Space :=
+    TopologyByExample.Presentation.Five.cw
+-- five-sheet-presentation: torsion-free-fundamental-group = false
+example : ¬(TopologyByExample.TorsionFreeFundamentalGroupSpace TopologyByExample.Presentation.Five.Space) :=
+    TopologyByExample.FivePresentation.not_torsionFree
+-- Result five-sheet-presentation/relations: Relations from the two attached faces
+noncomputable example := @TopologyByExample.FivePresentation.relations
+assert_standard_axioms TopologyByExample.FivePresentation.relations
+-- Result five-sheet-presentation/generators: The two petal classes are distinct
+noncomputable example := @TopologyByExample.FivePresentation.generators_ne
+assert_standard_axioms TopologyByExample.FivePresentation.generators_ne
+-- Condition nonempty of five-sheet-presentation
+example : Nonempty TopologyByExample.Presentation.Five.Space :=
+    TopologyByExample.FivePresentation.nonempty
+-- Condition nontrivial of five-sheet-presentation
+example : Nontrivial TopologyByExample.Presentation.Five.Space :=
+    TopologyByExample.FivePresentation.nontrivial
 -- four-real-lines
 noncomputable example : TopologicalSpace ((ℝ ⊕ ℝ) ⊕ (ℝ ⊕ ℝ)) := inferInstance
 -- Result four-real-lines/complement-closed-interior-closure: Complementing the closed interior of the closure gives four real lines

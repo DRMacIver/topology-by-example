@@ -23,9 +23,11 @@ public import TopologyByExample.Operators.SmythPowerdomain.Basic
 public import TopologyByExample.Operators.SmythPowerdomain.Rat
 public import TopologyByExample.Operators.Sum
 public import TopologyByExample.Spaces.AntipodalSequences
+public import TopologyByExample.Spaces.ArcProducts
 public import TopologyByExample.Spaces.ArensPlane
 public import TopologyByExample.Spaces.ArensSquare
 public import TopologyByExample.Spaces.BaireSpace
+public import TopologyByExample.Spaces.BaseLevels
 public import TopologyByExample.Spaces.BernsteinConnectedSet
 public import TopologyByExample.Spaces.BernsteinTPDCorkscrew
 public import TopologyByExample.Spaces.BiconnectedBridgeParacompactProfiles
@@ -48,6 +50,7 @@ public import TopologyByExample.Spaces.CircleTwoOrigins
 public import TopologyByExample.Spaces.ClosureComplementOriginal
 public import TopologyByExample.Spaces.CodedCylinderSpace
 public import TopologyByExample.Spaces.CofiniteNat
+public import TopologyByExample.Spaces.CofiniteReal
 public import TopologyByExample.Spaces.CollapsedBernstein
 public import TopologyByExample.Spaces.CollapsedErdosInfinity
 public import TopologyByExample.Spaces.CompactHausdorffBatch4ZfcSpaces
@@ -103,6 +106,7 @@ public import TopologyByExample.Spaces.OpenProblemLiteratureSpaces
 public import TopologyByExample.Spaces.ParacompactCantorChains
 public import TopologyByExample.Spaces.PeriodicComponents
 public import TopologyByExample.Spaces.PeriodicSpectrum
+public import TopologyByExample.Spaces.Plane
 public import TopologyByExample.Spaces.PointStar
 public import TopologyByExample.Spaces.PolishBiconnectedVL
 public import TopologyByExample.Spaces.PolishLineGap
@@ -197,6 +201,7 @@ public import TopologyByExample.Theorems.Dowker
 public import TopologyByExample.Theorems.DowkerAlephTwo.Ordinals
 public import TopologyByExample.Theorems.DowkerAlephTwo.Topology
 public import TopologyByExample.Theorems.Effros
+public import TopologyByExample.Theorems.EmbeddedArcs
 public import TopologyByExample.Theorems.EmbeddedDoubleLimits
 public import TopologyByExample.Theorems.ErdosInfinityFixed
 public import TopologyByExample.Theorems.EuclideanCharts
@@ -285,6 +290,7 @@ public import TopologyByExample.Theorems.RealCardinalities
 public import TopologyByExample.Theorems.RealLineBiconnectedObstruction
 public import TopologyByExample.Theorems.Realcompact
 public import TopologyByExample.Theorems.RearrangementNumber.Riemann
+public import TopologyByExample.Theorems.Refinements
 public import TopologyByExample.Theorems.RegularOpenAlgebra
 public import TopologyByExample.Theorems.RightOrderOmegaOneTailBounded
 public import TopologyByExample.Theorems.RightOrderOmegaOneTailClosures
@@ -703,6 +709,20 @@ example : Nonempty (TopologyByExample.CofinitePoint TopologyByExample.CodedCylin
     inferInstance
 -- Condition nontrivial of cofinite-point-coded-cylinder-space
 example : Nontrivial (TopologyByExample.CofinitePoint TopologyByExample.CodedCylinderSpace.Point) :=
+    inferInstance
+-- cofinite-reals-times-plane
+noncomputable example : TopologicalSpace (CofiniteTopology ℝ × ℝ × ℝ) := inferInstance
+-- cofinite-reals-times-plane: embedded-arc-connected = true
+example : TopologyByExample.EmbeddedArcs.Connected (CofiniteTopology ℝ × ℝ × ℝ) :=
+    TopologyByExample.EmbeddedArcs.cofinite_plane
+-- cofinite-reals-times-plane: locally-embedded-arc-connected = true
+example : TopologyByExample.EmbeddedArcs.Local (CofiniteTopology ℝ × ℝ × ℝ) :=
+    TopologyByExample.EmbeddedArcs.cofinite_local_plane
+-- Condition nonempty of cofinite-reals-times-plane
+example : Nonempty (CofiniteTopology ℝ × ℝ × ℝ) :=
+    inferInstance
+-- Condition nontrivial of cofinite-reals-times-plane
+example : Nontrivial (CofiniteTopology ℝ × ℝ × ℝ) :=
     inferInstance
 -- complete-erdos-dispersion-space
 noncomputable example : TopologicalSpace TopologyByExample.CompleteErdosInfinity := inferInstance
@@ -2577,6 +2597,20 @@ example : Nonempty TopologyByExample.SierpinskiCircle :=
 -- Condition nontrivial of sierpinski-circle
 example : Nontrivial TopologyByExample.SierpinskiCircle :=
     TopologyByExample.SierpinskiCircle.nontrivial
+-- sierpinski-levels
+noncomputable example : TopologicalSpace TopologyByExample.SierpinskiLevels.Space := inferInstance
+-- sierpinski-levels: para-lindelof = false
+example : ¬(TopologyByExample.ParaLindelofSpace TopologyByExample.SierpinskiLevels.Space) :=
+    TopologyByExample.SierpinskiLevels.not_paraLindelof
+-- sierpinski-levels: sigma-locally-finite-base = true
+example : TopologyByExample.SigmaLocallyFiniteBase TopologyByExample.SierpinskiLevels.Space :=
+    inferInstance
+-- Condition nonempty of sierpinski-levels
+example : Nonempty TopologyByExample.SierpinskiLevels.Space :=
+    inferInstance
+-- Condition nontrivial of sierpinski-levels
+example : Nontrivial TopologyByExample.SierpinskiLevels.Space :=
+    inferInstance
 -- stone-cech-naturals
 noncomputable example : TopologicalSpace (Ultrafilter ℕ) := inferInstance
 -- stone-cech-naturals: cardinality-2-to-c = true

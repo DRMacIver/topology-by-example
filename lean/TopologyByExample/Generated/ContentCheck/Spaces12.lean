@@ -45,6 +45,7 @@ public import TopologyByExample.Spaces.ChenTopology
 public import TopologyByExample.Spaces.Circle
 public import TopologyByExample.Spaces.CircleTwoOrigins
 public import TopologyByExample.Spaces.ClosureComplementOriginal
+public import TopologyByExample.Spaces.CocountableCopies
 public import TopologyByExample.Spaces.CocountableReals
 public import TopologyByExample.Spaces.CodedCylinderSpace
 public import TopologyByExample.Spaces.CompactHausdorffBatch4ZfcSpaces
@@ -67,6 +68,7 @@ public import TopologyByExample.Spaces.FiniteSupportCocountable
 public import TopologyByExample.Spaces.FiniteSupportExtension
 public import TopologyByExample.Spaces.FiniteSupportFilters
 public import TopologyByExample.Spaces.FiniteSupportPaths
+public import TopologyByExample.Spaces.FivePresentation
 public import TopologyByExample.Spaces.FranklinRajagopalan
 public import TopologyByExample.Spaces.FranklinRajagopalanPowerNormal
 public import TopologyByExample.Spaces.FranklinRajagopalanSums
@@ -96,6 +98,7 @@ public import TopologyByExample.Spaces.OrbitPairs
 public import TopologyByExample.Spaces.ParacompactCantorChains
 public import TopologyByExample.Spaces.Presentation.Cells
 public import TopologyByExample.Spaces.Presentation.ConeHomology
+public import TopologyByExample.Spaces.Presentation.Relations
 public import TopologyByExample.Spaces.RadialCubes
 public import TopologyByExample.Spaces.RationalIntervalsUpperSetSpace
 public import TopologyByExample.Spaces.ReverseNatExtensionOmegaOne
@@ -815,6 +818,11 @@ example : TopologyByExample.FixedPointProperty (unitInterval × unitInterval) :=
 -- closed-square: homogeneous = false
 example : ¬(TopologyByExample.HomogeneousSpace (unitInterval × unitInterval)) :=
     TopologyByExample.unitInterval_sq_not_homogeneous
+-- cocountable-copies-five-sheet-presentation
+noncomputable example : TopologicalSpace (TopologyByExample.CocountableCopies (TopologyByExample.Presentation.Five.Space)) := inferInstance
+-- Condition nonempty of cocountable-copies-five-sheet-presentation
+example : Nonempty (TopologyByExample.CocountableCopies (TopologyByExample.Presentation.Five.Space)) :=
+    TopologyByExample.FivePresentation.copies_nonempty
 -- coded-cylinder-space
 noncomputable example : TopologicalSpace TopologyByExample.CodedCylinderSpace.Point := inferInstance
 -- coded-cylinder-space: biconnected = false

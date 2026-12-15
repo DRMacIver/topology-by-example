@@ -69,6 +69,8 @@ public import TopologyByExample.Spaces.DiscreteSourceCardinalities
 public import TopologyByExample.Spaces.DomainFullT4
 public import TopologyByExample.Spaces.EulerComponents
 public import TopologyByExample.Spaces.FanCardinality
+public import TopologyByExample.Spaces.FibreLine
+public import TopologyByExample.Spaces.FivePresentation
 public import TopologyByExample.Spaces.ForkTips
 public import TopologyByExample.Spaces.FranklinRajagopalanPoint
 public import TopologyByExample.Spaces.FranklinRajagopalanPowerNormal
@@ -104,6 +106,7 @@ public import TopologyByExample.Spaces.PengWu
 public import TopologyByExample.Spaces.PointStar
 public import TopologyByExample.Spaces.Presentation.Cells
 public import TopologyByExample.Spaces.Presentation.ConeHomology
+public import TopologyByExample.Spaces.Presentation.Relations
 public import TopologyByExample.Spaces.Pseudocircle
 public import TopologyByExample.Spaces.RationalTangentDisc
 public import TopologyByExample.Spaces.RayExtensionBernsteinCone
@@ -1427,6 +1430,29 @@ example (required_pos_diamond : TopologyByExample.OrdinalCombinatorics.Diamond) 
 -- Condition nontrivial of fedorchuk-cone-partial-duplicate
 example (required_pos_diamond : TopologyByExample.OrdinalCombinatorics.Diamond) : Nontrivial (TopologyByExample.FedorchukConePartialDuplicate.Space required_pos_diamond) :=
     TopologyByExample.FedorchukConePartialDuplicate.nontrivial
+-- fibre-line
+noncomputable example : TopologicalSpace TopologyByExample.FibreLine.Space := inferInstance
+-- fibre-line: gdelta-diagonal = false
+example : ¬(IsGδ (Set.diagonal TopologyByExample.FibreLine.Space)) :=
+    TopologyByExample.FibreLine.not_gdelta
+-- fibre-line: semimetrizable = true
+example : TopologyByExample.Develop.Semi TopologyByExample.FibreLine.Space :=
+    inferInstance
+-- fibre-line: sigma-locally-finite-network = false
+example : ¬(TopologyByExample.SigmaLocallyFiniteNetwork TopologyByExample.FibreLine.Space) :=
+    TopologyByExample.FibreLine.not_network
+-- Result fibre-line/fibre-squares: Squares of fibres in neighbourhoods of the diagonal
+noncomputable example := @TopologyByExample.FibreLine.almost_all_squares
+assert_standard_axioms TopologyByExample.FibreLine.almost_all_squares
+-- Result fibre-line/fibre-intersections: Intersections of a locally finite family with fibres
+noncomputable example := @TopologyByExample.FibreLine.almost_all_finite
+assert_standard_axioms TopologyByExample.FibreLine.almost_all_finite
+-- Condition nonempty of fibre-line
+example : Nonempty TopologyByExample.FibreLine.Space :=
+    inferInstance
+-- Condition nontrivial of fibre-line
+example : Nontrivial TopologyByExample.FibreLine.Space :=
+    inferInstance
 -- fork-with-nondiscrete-tips
 noncomputable example : TopologicalSpace TopologyByExample.ForkTips := inferInstance
 -- fork-with-nondiscrete-tips: anticompact = true
@@ -2443,6 +2469,11 @@ noncomputable example : TopologicalSpace (TopologyByExample.EuclSphere 2 × Topo
 -- sphere-cross-rp3: euler-characteristic-zero = true
 example : TopologyByExample.EulerCharacteristicZeroSpace (TopologyByExample.EuclSphere 2 × TopologyByExample.RealProjectiveThreeSpace) :=
     TopologyByExample.SphereManifolds.RealProjectiveThreeSpace.eulerProduct
+-- star-five-sheet-presentation
+noncomputable example : TopologicalSpace (TopologyByExample.PointStar (TopologyByExample.Presentation.Five.Space)) := inferInstance
+-- Condition nonempty of star-five-sheet-presentation
+example : Nonempty (TopologyByExample.PointStar (TopologyByExample.Presentation.Five.Space)) :=
+    inferInstance
 -- stationary-staircase
 noncomputable example : TopologicalSpace TopologyByExample.StationaryStaircase := inferInstance
 -- stationary-staircase: cardinality-aleph-one = true

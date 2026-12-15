@@ -36,6 +36,7 @@ public import TopologyByExample.Operators.Wedge
 public import TopologyByExample.Operators.WedgeBlowUpCovering
 public import TopologyByExample.Operators.WedgeDomain
 public import TopologyByExample.Spaces.AntipodalSequences
+public import TopologyByExample.Spaces.BaseLevels
 public import TopologyByExample.Spaces.BlockTrees
 public import TopologyByExample.Spaces.BranchVectors
 public import TopologyByExample.Spaces.CWCompactLandmarks
@@ -341,6 +342,7 @@ public import TopologyByExample.Theorems.LocallyCompactRemainderMetacompact
 public import TopologyByExample.Theorems.LocallyConnectedOrder
 public import TopologyByExample.Theorems.LocallyPseudometrizableBaire
 public import TopologyByExample.Theorems.LocallyRelativelyCompactStronglyParacompact
+public import TopologyByExample.Theorems.LongLineMultiplication
 public import TopologyByExample.Theorems.LowerSetTopology
 public import TopologyByExample.Theorems.MeasurableExamples
 public import TopologyByExample.Theorems.Metacompactness
@@ -3756,6 +3758,10 @@ example (X : Type u) [TopologicalSpace X] (h1 : SigmaCompactSpace X ∧ WeaklyLo
 example (X : Type u) [TopologicalSpace X] [TopologyByExample.SigmaLocallyFiniteBase X] :
     FirstCountableTopology X :=
     inferInstance
+-- sigma-locally-finite-base-implies-meta-lindelof: A $\sigma$-locally finite base implies the meta-Lindelöf property
+example (X : Type u) [TopologicalSpace X] [TopologyByExample.SigmaLocallyFiniteBase X] :
+    TopologyByExample.MetaLindelofSpace X :=
+    TopologyByExample.SigmaLocallyFiniteBase.metaLindelof
 -- sigma-locally-finite-k-network-lindelof-implies-countable-k-network: A σ-locally finite $k$-network in a Lindelöf space is countable
 example (X : Type u) [TopologicalSpace X] [TopologyByExample.SigmaLocallyFiniteKNetwork X] [LindelofSpace X] :
     TopologyByExample.CountableKNetwork X :=
@@ -4222,6 +4228,9 @@ assert_standard_axioms TopologyByExample.closure_mem_nhds_of_nhdsNE_eq
 -- two-colours-linear-order: Two-colouring a linear order
 noncomputable example := @TopologyByExample.GeneralizedOrderedSpace.two_colours
 assert_standard_axioms TopologyByExample.GeneralizedOrderedSpace.two_colours
+-- two-long-ends-obstruct-h-space: Two long ends obstruct an H-space structure
+noncomputable example := @TopologyByExample.LongLineMultiplication.obstruction
+assert_standard_axioms TopologyByExample.LongLineMultiplication.obstruction
 -- two-point-characterisation: The three spaces on two points
 example (X : Type u) [TopologicalSpace X] [Nontrivial X] (h2 : ¬(3 ≤ Cardinal.mk X)) :
     Nonempty (X ≃ₜ Bool) ∨ Nonempty (X ≃ₜ TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete) ∨ Nonempty (X ≃ₜ Prop) :=
@@ -10094,34 +10103,34 @@ example (X : Type u) [TopologicalSpace X] [Subsingleton X] :
 example (X : Type u) [TopologicalSpace X] [Subsingleton X] :
     TopologyByExample.MetaLindelofSpace X := by
   have s1 : TopologyByExample.MetaLindelofSpace Empty := by
-    have v_cw_complex : TopologyByExample.CWComplexSpace Empty := TopologyByExample.empty_cwComplexSpace
-    have i_1 : (TopologyByExample.CWComplexSpace Empty) → ParacompactSpace Empty := by
+    have v_embeddable_in_real_line : TopologyByExample.EmbeddableInRealLine Empty := TopologyByExample.PolishSpaces.embeddableInRealLine_of_isEmpty
+    have i_1 : (TopologyByExample.EmbeddableInRealLine Empty) → SecondCountableTopology Empty := by
       intro h1
-      exact (TopologyByExample.CWComplexes.cw_paracompact : ParacompactSpace Empty)
-    have v_paracompact : ParacompactSpace Empty := (i_1 v_cw_complex)
-    have i_2 : (ParacompactSpace Empty) → TopologyByExample.MetacompactSpace Empty := by
+      exact (TopologyByExample.embeddableInRealLine_secondCountable : SecondCountableTopology Empty)
+    have v_second_countable : SecondCountableTopology Empty := (i_1 v_embeddable_in_real_line)
+    have i_2 : (SecondCountableTopology Empty) → TopologyByExample.SigmaLocallyFiniteBase Empty := by
       intro h1
-      exact (inferInstance : TopologyByExample.MetacompactSpace Empty)
-    have v_metacompact : TopologyByExample.MetacompactSpace Empty := (i_2 v_paracompact)
-    have i_3 : (TopologyByExample.MetacompactSpace Empty) → TopologyByExample.MetaLindelofSpace Empty := by
+      exact (inferInstance : TopologyByExample.SigmaLocallyFiniteBase Empty)
+    have v_sigma_locally_finite_base : TopologyByExample.SigmaLocallyFiniteBase Empty := (i_2 v_second_countable)
+    have i_3 : (TopologyByExample.SigmaLocallyFiniteBase Empty) → TopologyByExample.MetaLindelofSpace Empty := by
       intro h1
-      exact (TopologyByExample.meta_of_metacompact : TopologyByExample.MetaLindelofSpace Empty)
-    have v_meta_lindelof : TopologyByExample.MetaLindelofSpace Empty := (i_3 v_metacompact)
+      exact (TopologyByExample.SigmaLocallyFiniteBase.metaLindelof : TopologyByExample.MetaLindelofSpace Empty)
+    have v_meta_lindelof : TopologyByExample.MetaLindelofSpace Empty := (i_3 v_sigma_locally_finite_base)
     exact v_meta_lindelof
   have s2 : TopologyByExample.MetaLindelofSpace Unit := by
-    have v_cw_complex : TopologyByExample.CWComplexSpace Unit := TopologyByExample.CWManifolds.unit_cwComplexSpace
-    have i_1 : (TopologyByExample.CWComplexSpace Unit) → ParacompactSpace Unit := by
+    have v_embeddable_in_real_line : TopologyByExample.EmbeddableInRealLine Unit := TopologyByExample.PolishSpaces.embeddableInRealLine_of_subsingleton
+    have i_1 : (TopologyByExample.EmbeddableInRealLine Unit) → SecondCountableTopology Unit := by
       intro h1
-      exact (TopologyByExample.CWComplexes.cw_paracompact : ParacompactSpace Unit)
-    have v_paracompact : ParacompactSpace Unit := (i_1 v_cw_complex)
-    have i_2 : (ParacompactSpace Unit) → TopologyByExample.MetacompactSpace Unit := by
+      exact (TopologyByExample.embeddableInRealLine_secondCountable : SecondCountableTopology Unit)
+    have v_second_countable : SecondCountableTopology Unit := (i_1 v_embeddable_in_real_line)
+    have i_2 : (SecondCountableTopology Unit) → TopologyByExample.SigmaLocallyFiniteBase Unit := by
       intro h1
-      exact (inferInstance : TopologyByExample.MetacompactSpace Unit)
-    have v_metacompact : TopologyByExample.MetacompactSpace Unit := (i_2 v_paracompact)
-    have i_3 : (TopologyByExample.MetacompactSpace Unit) → TopologyByExample.MetaLindelofSpace Unit := by
+      exact (inferInstance : TopologyByExample.SigmaLocallyFiniteBase Unit)
+    have v_sigma_locally_finite_base : TopologyByExample.SigmaLocallyFiniteBase Unit := (i_2 v_second_countable)
+    have i_3 : (TopologyByExample.SigmaLocallyFiniteBase Unit) → TopologyByExample.MetaLindelofSpace Unit := by
       intro h1
-      exact (TopologyByExample.meta_of_metacompact : TopologyByExample.MetaLindelofSpace Unit)
-    have v_meta_lindelof : TopologyByExample.MetaLindelofSpace Unit := (i_3 v_metacompact)
+      exact (TopologyByExample.SigmaLocallyFiniteBase.metaLindelof : TopologyByExample.MetaLindelofSpace Unit)
+    have v_meta_lindelof : TopologyByExample.MetaLindelofSpace Unit := (i_3 v_sigma_locally_finite_base)
     exact v_meta_lindelof
   rcases TopologyByExample.nonempty_homeomorph_empty_or_unit_of_subsingleton (X := X) with h | h
   · exact (TopologyByExample.Homeomorph.metaL_iff h.some).2 s1
@@ -19431,55 +19440,48 @@ example (X : Type u) [TopologicalSpace X] [Nontrivial X] (h2 : ¬(3 ≤ Cardinal
 example (X : Type u) [TopologicalSpace X] [Nontrivial X] (h2 : ¬(3 ≤ Cardinal.mk X)) :
     TopologyByExample.MetaLindelofSpace X := by
   have s1 : TopologyByExample.MetaLindelofSpace Bool := by
-    have v_finite : Finite Bool := by
-      have h1 : Finite Bool := inferInstance
-      let : Finite Bool := h1
+    have v_discrete : DiscreteTopology Bool := by
       exact (by
         let X := Bool
-        let h_finite := h1
         exact (inferInstance))
-    have i_1 : (Finite Bool) → TopologyByExample.CountableEndomorphisms Bool := by
+    have i_1 : (DiscreteTopology Bool) → TopologyByExample.SigmaLocallyFiniteBase Bool := by
       intro h1
-      exact (TopologyByExample.countableEndomorphisms_of_finite : TopologyByExample.CountableEndomorphisms Bool)
-    have v_countable_endomorphisms : TopologyByExample.CountableEndomorphisms Bool := (i_1 v_finite)
-    have i_2 : (TopologyByExample.CountableEndomorphisms Bool) → TopologyByExample.MetacompactSpace Bool := by
+      exact (inferInstance : TopologyByExample.SigmaLocallyFiniteBase Bool)
+    have v_sigma_locally_finite_base : TopologyByExample.SigmaLocallyFiniteBase Bool := (i_1 v_discrete)
+    have i_2 : (TopologyByExample.SigmaLocallyFiniteBase Bool) → TopologyByExample.MetaLindelofSpace Bool := by
       intro h1
-      exact (TopologyByExample.CountableEndomorphisms.metacompact : TopologyByExample.MetacompactSpace Bool)
-    have v_metacompact : TopologyByExample.MetacompactSpace Bool := (i_2 v_countable_endomorphisms)
-    have i_3 : (TopologyByExample.MetacompactSpace Bool) → TopologyByExample.MetaLindelofSpace Bool := by
-      intro h1
-      exact (TopologyByExample.meta_of_metacompact : TopologyByExample.MetaLindelofSpace Bool)
-    have v_meta_lindelof : TopologyByExample.MetaLindelofSpace Bool := (i_3 v_metacompact)
+      exact (TopologyByExample.SigmaLocallyFiniteBase.metaLindelof : TopologyByExample.MetaLindelofSpace Bool)
+    have v_meta_lindelof : TopologyByExample.MetaLindelofSpace Bool := (i_2 v_sigma_locally_finite_base)
     exact v_meta_lindelof
   have s2 : TopologyByExample.MetaLindelofSpace TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete := by
     have v_finite : Finite TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete := inferInstance
-    have i_1 : (Finite TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete) → TopologyByExample.CountableEndomorphisms TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete := by
+    have i_1 : (Finite TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete) → SecondCountableTopology TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete := by
       intro h1
-      exact (TopologyByExample.countableEndomorphisms_of_finite : TopologyByExample.CountableEndomorphisms TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete)
-    have v_countable_endomorphisms : TopologyByExample.CountableEndomorphisms TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete := (i_1 v_finite)
-    have i_2 : (TopologyByExample.CountableEndomorphisms TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete) → TopologyByExample.MetacompactSpace TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete := by
+      exact (inferInstance : SecondCountableTopology TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete)
+    have v_second_countable : SecondCountableTopology TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete := (i_1 v_finite)
+    have i_2 : (SecondCountableTopology TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete) → TopologyByExample.SigmaLocallyFiniteBase TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete := by
       intro h1
-      exact (TopologyByExample.CountableEndomorphisms.metacompact : TopologyByExample.MetacompactSpace TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete)
-    have v_metacompact : TopologyByExample.MetacompactSpace TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete := (i_2 v_countable_endomorphisms)
-    have i_3 : (TopologyByExample.MetacompactSpace TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete) → TopologyByExample.MetaLindelofSpace TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete := by
+      exact (inferInstance : TopologyByExample.SigmaLocallyFiniteBase TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete)
+    have v_sigma_locally_finite_base : TopologyByExample.SigmaLocallyFiniteBase TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete := (i_2 v_second_countable)
+    have i_3 : (TopologyByExample.SigmaLocallyFiniteBase TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete) → TopologyByExample.MetaLindelofSpace TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete := by
       intro h1
-      exact (TopologyByExample.meta_of_metacompact : TopologyByExample.MetaLindelofSpace TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete)
-    have v_meta_lindelof : TopologyByExample.MetaLindelofSpace TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete := (i_3 v_metacompact)
+      exact (TopologyByExample.SigmaLocallyFiniteBase.metaLindelof : TopologyByExample.MetaLindelofSpace TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete)
+    have v_meta_lindelof : TopologyByExample.MetaLindelofSpace TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete := (i_3 v_sigma_locally_finite_base)
     exact v_meta_lindelof
   have s3 : TopologyByExample.MetaLindelofSpace Prop := by
     have v_finite : Finite Prop := inferInstance
-    have i_1 : (Finite Prop) → TopologyByExample.CountableEndomorphisms Prop := by
+    have i_1 : (Finite Prop) → SecondCountableTopology Prop := by
       intro h1
-      exact (TopologyByExample.countableEndomorphisms_of_finite : TopologyByExample.CountableEndomorphisms Prop)
-    have v_countable_endomorphisms : TopologyByExample.CountableEndomorphisms Prop := (i_1 v_finite)
-    have i_2 : (TopologyByExample.CountableEndomorphisms Prop) → TopologyByExample.MetacompactSpace Prop := by
+      exact (inferInstance : SecondCountableTopology Prop)
+    have v_second_countable : SecondCountableTopology Prop := (i_1 v_finite)
+    have i_2 : (SecondCountableTopology Prop) → TopologyByExample.SigmaLocallyFiniteBase Prop := by
       intro h1
-      exact (TopologyByExample.CountableEndomorphisms.metacompact : TopologyByExample.MetacompactSpace Prop)
-    have v_metacompact : TopologyByExample.MetacompactSpace Prop := (i_2 v_countable_endomorphisms)
-    have i_3 : (TopologyByExample.MetacompactSpace Prop) → TopologyByExample.MetaLindelofSpace Prop := by
+      exact (inferInstance : TopologyByExample.SigmaLocallyFiniteBase Prop)
+    have v_sigma_locally_finite_base : TopologyByExample.SigmaLocallyFiniteBase Prop := (i_2 v_second_countable)
+    have i_3 : (TopologyByExample.SigmaLocallyFiniteBase Prop) → TopologyByExample.MetaLindelofSpace Prop := by
       intro h1
-      exact (TopologyByExample.meta_of_metacompact : TopologyByExample.MetaLindelofSpace Prop)
-    have v_meta_lindelof : TopologyByExample.MetaLindelofSpace Prop := (i_3 v_metacompact)
+      exact (TopologyByExample.SigmaLocallyFiniteBase.metaLindelof : TopologyByExample.MetaLindelofSpace Prop)
+    have v_meta_lindelof : TopologyByExample.MetaLindelofSpace Prop := (i_3 v_sigma_locally_finite_base)
     exact v_meta_lindelof
   rcases TopologyByExample.SmallCardinalities.classify_pair (X := X) h2 with h | h | h
   · exact (TopologyByExample.Homeomorph.metaL_iff h.some).2 s1

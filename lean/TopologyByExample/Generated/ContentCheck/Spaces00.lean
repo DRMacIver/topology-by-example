@@ -138,6 +138,7 @@ public import TopologyByExample.Spaces.RealcompactBetaBouquet
 public import TopologyByExample.Spaces.RigidAttachments
 public import TopologyByExample.Spaces.RigidContinuumCube
 public import TopologyByExample.Spaces.RigidDendrite
+public import TopologyByExample.Spaces.RigidDowker
 public import TopologyByExample.Spaces.RigidTreeExtensions
 public import TopologyByExample.Spaces.RigidTreeLayer
 public import TopologyByExample.Spaces.RudinPart04
@@ -2968,6 +2969,20 @@ example : Nonempty TopologyByExample.RigidDendrite :=
 -- Condition nontrivial of rigid-dendrite
 example : Nontrivial TopologyByExample.RigidDendrite :=
     TopologyByExample.RigidDendrite.nontrivial
+-- rigid-dowker
+noncomputable example : TopologicalSpace TopologyByExample.RigidDowker.Space := inferInstance
+-- rigid-dowker: countably-metacompact = false
+example : ¬(TopologyByExample.CountablyMetacompactSpace TopologyByExample.RigidDowker.Space) :=
+    TopologyByExample.RigidDowker.not_countablyMetacompactSpace
+-- rigid-dowker: normal = true
+example : NormalSpace TopologyByExample.RigidDowker.Space :=
+    inferInstance
+-- rigid-dowker: rigid = true
+example : TopologyByExample.RigidSpace TopologyByExample.RigidDowker.Space :=
+    inferInstance
+-- rigid-dowker: t1 = true
+example : T1Space TopologyByExample.RigidDowker.Space :=
+    inferInstance
 -- rigid-non-countably-tight
 noncomputable example : TopologicalSpace TopologyByExample.RigidNonCountablyTight := inferInstance
 -- rigid-non-countably-tight: alexandrov = false

@@ -218,6 +218,7 @@ public import TopologyByExample.Theorems.LocalMoreCompact
 public import TopologyByExample.Theorems.LocalMoreMetric
 public import TopologyByExample.Theorems.LocalOrder
 public import TopologyByExample.Theorems.LocalProperties
+public import TopologyByExample.Theorems.LongLineMultiplication
 public import TopologyByExample.Theorems.LongOrderArcs
 public import TopologyByExample.Theorems.LowerSetTopology
 public import TopologyByExample.Theorems.ManifoldArcs
@@ -1498,6 +1499,9 @@ example : TopologyByExample.EmbedsInWGroup TopologyByExample.LongLine :=
 -- long-line: first-countable = true
 example : FirstCountableTopology TopologyByExample.LongLine :=
     TopologyByExample.LongLine.instFirstCountableTopology
+-- long-line: h-space = false
+example : ¬(TopologyByExample.AdmitsHSpaceStructure TopologyByExample.LongLine) :=
+    TopologyByExample.LongLineMultiplication.not_hspace
 -- long-line: has-countable-dispersion-set = false
 example : ¬(TopologyByExample.HasCountableDispersionSet TopologyByExample.LongLine) :=
     TopologyByExample.Theorems.DispersionSetOnlyMainClosures.longLine_not_hasCountableDispersionSet
@@ -1525,6 +1529,9 @@ example : TopologyByExample.ProximalSpace TopologyByExample.LongLine :=
 -- long-line: sequentially-compact = true
 example : SeqCompactSpace TopologyByExample.LongLine :=
     TopologyByExample.LongLine.instSeqCompactSpace
+-- long-line: weakly-contractible = true
+example : TopologyByExample.LocalHomotopy.WeakContractible (TopologyByExample.LongLine) :=
+    TopologyByExample.LongLineMultiplication.weak
 -- long-line: weakly-lindelof = false
 example : ¬(TopologyByExample.WeaklyLindelofSpace TopologyByExample.LongLine) :=
     TopologyByExample.WeaklyLindelofSpace.not_of_bounded (fun hs ↦ (TopologyByExample.LongLine.bddAbove_bddBelow_of_countable hs).1)

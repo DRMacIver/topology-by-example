@@ -92,6 +92,7 @@ public import TopologyByExample.Spaces.Helly
 public import TopologyByExample.Spaces.HewittTelophase
 public import TopologyByExample.Spaces.HyperKannan
 public import TopologyByExample.Spaces.IntervalTwoPoints
+public import TopologyByExample.Spaces.LayeredMoore
 public import TopologyByExample.Spaces.MichaelLine
 public import TopologyByExample.Spaces.MillerAttachmentSpaces
 public import TopologyByExample.Spaces.MinimalHausdorffIdentification
@@ -185,6 +186,7 @@ public import TopologyByExample.Theorems.CozeroMore
 public import TopologyByExample.Theorems.CutMore
 public import TopologyByExample.Theorems.CutPoints
 public import TopologyByExample.Theorems.DenseFilterExpansion
+public import TopologyByExample.Theorems.Develop
 public import TopologyByExample.Theorems.DiamondScatteredQuotient
 public import TopologyByExample.Theorems.Disconnectedness
 public import TopologyByExample.Theorems.DiscreteCompactExtension
@@ -1998,6 +2000,29 @@ noncomputable example : TopologicalSpace (TopologyByExample.OpenExtension (WithT
 -- indiscrete-three-open-extension: biconnected = false
 example : ¬(TopologyByExample.BiconnectedSpace (TopologyByExample.OpenExtension (WithTopology (Fin 3) ⊤))) :=
     TopologyByExample.not_biconnectedSpace_openExtension_indiscreteThree
+-- layered-moore
+noncomputable example : TopologicalSpace TopologyByExample.LayeredMoore.Space := inferInstance
+-- layered-moore: functionally-hausdorff = false
+example : ¬(TopologyByExample.FunctionallyHausdorffSpace TopologyByExample.LayeredMoore.Space) :=
+    TopologyByExample.LayeredMoore.not_functionallyHausdorff
+-- layered-moore: locally-metrizable = false
+example : ¬(TopologyByExample.LocallyMetrizableSpace TopologyByExample.LayeredMoore.Space) :=
+    TopologyByExample.LayeredMoore.not_locallyMetrizable
+-- layered-moore: moore-space = true
+example : TopologyByExample.Develop.Moore TopologyByExample.LayeredMoore.Space :=
+    inferInstance
+-- Result layered-moore/countable-labels: Separation across consecutive levels
+noncomputable example := @TopologyByExample.LayeredMoore.countable_labels
+assert_standard_axioms TopologyByExample.LayeredMoore.countable_labels
+-- Result layered-moore/equal-ends: The ends have the same continuous real images
+noncomputable example := @TopologyByExample.LayeredMoore.equal_poles
+assert_standard_axioms TopologyByExample.LayeredMoore.equal_poles
+-- Condition nonempty of layered-moore
+example : Nonempty TopologyByExample.LayeredMoore.Space :=
+    inferInstance
+-- Condition nontrivial of layered-moore
+example : Nontrivial TopologyByExample.LayeredMoore.Space :=
+    inferInstance
 -- measure-algebra-two-to-c
 noncomputable example : TopologicalSpace TopologyByExample.MeasureAlgebraTwoToC.Space := inferInstance
 -- measure-algebra-two-to-c: cardinality-at-most-2-to-c = false

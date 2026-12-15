@@ -114,6 +114,7 @@ public import TopologyByExample.Spaces.OpenNatTychonoffPlank
 public import TopologyByExample.Spaces.OpenProblemFrontierSpaces
 public import TopologyByExample.Spaces.PolishInterlace
 public import TopologyByExample.Spaces.PolishInterlaceExamples
+public import TopologyByExample.Spaces.PolynomialShears
 public import TopologyByExample.Spaces.Presentation.Cells
 public import TopologyByExample.Spaces.Presentation.ConeHomology
 public import TopologyByExample.Spaces.PsiSpaceFrechetGroup
@@ -2929,6 +2930,32 @@ example : Nonempty TopologyByExample.PolCompactum :=
 -- Condition nontrivial of pol-compactum
 example : Nontrivial TopologyByExample.PolCompactum :=
     not_subsingleton_iff_nontrivial.mp fun _ ↦ TopologyByExample.polCompactum_not_connected inferInstance
+-- polynomial-shears
+noncomputable example : TopologicalSpace TopologyByExample.PolynomialShears.Space := inferInstance
+-- polynomial-shears: coherent = false
+example : ¬(TopologyByExample.CoherentSpace TopologyByExample.PolynomialShears.Space) :=
+    TopologyByExample.PolynomialShears.not_coherent
+-- polynomial-shears: strongly-locally-homogeneous = true
+example : TopologyByExample.StronglyLocallyHomogeneousSpace TopologyByExample.PolynomialShears.Space :=
+    TopologyByExample.PolynomialShears.slh
+-- polynomial-shears: t1 = true
+example : T1Space TopologyByExample.PolynomialShears.Space :=
+    inferInstance
+-- Result polynomial-shears/shears: Moving points by polynomial shears
+noncomputable example := @TopologyByExample.PolynomialShears.move
+assert_standard_axioms TopologyByExample.PolynomialShears.move
+-- Result polynomial-shears/convergence: A sequence with a line of limits
+noncomputable example := @TopologyByExample.PolynomialShears.tendsto_seq
+assert_standard_axioms TopologyByExample.PolynomialShears.tendsto_seq
+-- Result polynomial-shears/discrete-range: The odd-coordinate perturbations form a discrete set
+noncomputable example := @TopologyByExample.PolynomialShears.discrete
+assert_standard_axioms TopologyByExample.PolynomialShears.discrete
+-- Condition nonempty of polynomial-shears
+example : Nonempty TopologyByExample.PolynomialShears.Space :=
+    inferInstance
+-- Condition nontrivial of polynomial-shears
+example : Nontrivial TopologyByExample.PolynomialShears.Space :=
+    inferInstance
 -- rational-extension-plane
 noncomputable example : TopologicalSpace TopologyByExample.RationalExtensionPlane := inferInstance
 -- rational-extension-plane: cardinality-c = true

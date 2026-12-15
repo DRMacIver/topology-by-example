@@ -24,6 +24,7 @@ public import TopologyByExample.Operators.ProductTransfers
 public import TopologyByExample.Operators.SmythPowerdomain.Basic
 public import TopologyByExample.Operators.SmythPowerdomain.Rat
 public import TopologyByExample.Operators.Sum
+public import TopologyByExample.Spaces.AffineHyperplanes
 public import TopologyByExample.Spaces.AntipodalSequences
 public import TopologyByExample.Spaces.ArensHomeoFixed
 public import TopologyByExample.Spaces.BaireSpace
@@ -408,6 +409,29 @@ namespace TopologyByExample.Generated.ContentCheck.Spaces07
 
 /-! ## Spaces, families, asserted values, results, and side conditions -/
 
+-- affine-hyperplanes
+noncomputable example : TopologicalSpace TopologyByExample.AffineHyperplanes.Space := inferInstance
+-- affine-hyperplanes: coherent = false
+example : ¬(TopologyByExample.CoherentSpace TopologyByExample.AffineHyperplanes.Space) :=
+    TopologyByExample.AffineHyperplanes.not_coherent
+-- affine-hyperplanes: strongly-2-homogeneous = true
+example : TopologyByExample.StronglyTwoHomogeneousSpace TopologyByExample.AffineHyperplanes.Space :=
+    TopologyByExample.AffineHyperplanes.two
+-- affine-hyperplanes: t1 = true
+example : T1Space TopologyByExample.AffineHyperplanes.Space :=
+    inferInstance
+-- Result affine-hyperplanes/convergence: A sequence converging to every point of a line
+noncomputable example := @TopologyByExample.AffineHyperplanes.tendsto_seq
+assert_standard_axioms TopologyByExample.AffineHyperplanes.tendsto_seq
+-- Result affine-hyperplanes/discrete-range: Discreteness of the perturbed sequence
+noncomputable example := @TopologyByExample.AffineHyperplanes.discrete
+assert_standard_axioms TopologyByExample.AffineHyperplanes.discrete
+-- Condition nonempty of affine-hyperplanes
+example : Nonempty TopologyByExample.AffineHyperplanes.Space :=
+    inferInstance
+-- Condition nontrivial of affine-hyperplanes
+example : Nontrivial TopologyByExample.AffineHyperplanes.Space :=
+    inferInstance
 -- baire-space
 noncomputable example : TopologicalSpace (ℕ → ℕ) := inferInstance
 -- baire-space: admits-topological-group-structure = true

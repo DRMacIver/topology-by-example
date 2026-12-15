@@ -46,6 +46,7 @@ public import TopologyByExample.Spaces.CWWildOrbits
 public import TopologyByExample.Spaces.CWWildProfiles
 public import TopologyByExample.Spaces.ClosedHalfPlane
 public import TopologyByExample.Spaces.CofiniteLeftRayRat
+public import TopologyByExample.Spaces.CofiniteWhiskers
 public import TopologyByExample.Spaces.CollapsedBernstein
 public import TopologyByExample.Spaces.CompactHausdorffBatch4ZfcSpaces
 public import TopologyByExample.Spaces.CompactHausdorffBatch6SLSpaces
@@ -631,6 +632,20 @@ noncomputable example := @TopologyByExample.ClosedTopologistsSineCurve.joined_if
 assert_standard_axioms TopologyByExample.ClosedTopologistsSineCurve.joined_iff
 -- Condition nonempty of closed-topologists-sine-curve
 example : Nonempty TopologyByExample.ClosedTopologistsSineCurve :=
+    inferInstance
+-- cofinite-whiskers
+noncomputable example : TopologicalSpace TopologyByExample.CofiniteWhiskers := inferInstance
+-- cofinite-whiskers: semi-hausdorff = true
+example : TopologyByExample.SemiHausdorffSpace TopologyByExample.CofiniteWhiskers :=
+    inferInstance
+-- cofinite-whiskers: well-filtered = false
+example : ¬(TopologyByExample.WellFilteredSpace TopologyByExample.CofiniteWhiskers) :=
+    TopologyByExample.CofiniteWhiskers.not_wellFilteredSpace
+-- Condition nonempty of cofinite-whiskers
+example : Nonempty TopologyByExample.CofiniteWhiskers :=
+    inferInstance
+-- Condition nontrivial of cofinite-whiskers
+example : Nontrivial TopologyByExample.CofiniteWhiskers :=
     inferInstance
 -- compact-cubes
 noncomputable example : TopologicalSpace TopologyByExample.CompactCubes := inferInstance

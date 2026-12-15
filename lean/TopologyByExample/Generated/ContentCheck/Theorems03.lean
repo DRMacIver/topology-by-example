@@ -34,6 +34,7 @@ public import TopologyByExample.Operators.Wedge
 public import TopologyByExample.Operators.WedgeBlowUpCovering
 public import TopologyByExample.Operators.WedgeDomain
 public import TopologyByExample.Spaces.AntipodalSequences
+public import TopologyByExample.Spaces.BaseLevels
 public import TopologyByExample.Spaces.BlockTrees
 public import TopologyByExample.Spaces.CWManifoldLandmarks
 public import TopologyByExample.Spaces.CWThetaProductsCircle
@@ -271,6 +272,7 @@ public import TopologyByExample.Theorems.LocallyConnectedOrder
 public import TopologyByExample.Theorems.LocallyOneEuclideanConnected
 public import TopologyByExample.Theorems.LocallyPseudometrizableBaire
 public import TopologyByExample.Theorems.LongCycles
+public import TopologyByExample.Theorems.LongLineMultiplication
 public import TopologyByExample.Theorems.LongOrderArcs
 public import TopologyByExample.Theorems.LongPowerHomotopy
 public import TopologyByExample.Theorems.MeasurableExamples
@@ -1693,6 +1695,10 @@ assert_standard_axioms TopologyByExample.BernsteinMeagreReservoir.meagre_univ_of
 example (X : Type u) [TopologicalSpace X] [TopologyByExample.Develop.Developable X] :
     FirstCountableTopology X :=
     TopologyByExample.Develop.first
+-- developable-implies-gdelta-space: Every developable space is a $G_\delta$ space
+example (X : Type u) [TopologicalSpace X] [TopologyByExample.Develop.Developable X] :
+    TopologyByExample.GDeltaSpace X :=
+    TopologyByExample.Develop.gDelta
 -- diagonal-pseudo-intersection: A countable directed almost decreasing family of infinite subsets of ℕ has an infinite pseudo-intersection
 noncomputable example := @TopologyByExample.exists_infinite_forall_almostSubset
 assert_standard_axioms TopologyByExample.exists_infinite_forall_almostSubset
@@ -4089,6 +4095,9 @@ example (X : Type u) [TopologicalSpace X] [TopologyByExample.UltraparacompactSpa
 example (X : Type u) [TopologicalSpace X] [TopologyByExample.UltraparacompactSpace X] :
     TopologyByExample.TorsionFreeFundamentalGroupSpace X :=
     TopologyByExample.UltraparacompactSpace.torsionFreePiOne
+-- unbounded-on-long-final-segments: Self-maps homotopic to the identity on long final segments
+noncomputable example := @TopologyByExample.LongLineMultiplication.unbounded
+assert_standard_axioms TopologyByExample.LongLineMultiplication.unbounded
 -- uniform-cone-arc-connected: Uniform-height cones over Hausdorff spaces are arc connected
 example (X : Type u) [TopologicalSpace X] :
     ((T2Space X) → (TopologyByExample.ArcConnectedSpace (TopologyByExample.UniformCone X))) :=
