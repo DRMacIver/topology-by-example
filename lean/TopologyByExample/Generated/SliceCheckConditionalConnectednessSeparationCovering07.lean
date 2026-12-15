@@ -565,7 +565,7 @@ theorem fact32 (branchAxiom1 : Cardinal.continuum.{0} = Cardinal.aleph 1) : ¬(�
     first
     | exact («conditional_rule.connected-linearly-orderable-has-cut-point» (X := X) (h2 := h2) (h3 := h3) : TopologyByExample.HasCutPoint TopologyByExample.MillerBiconnectedSet)
     | exact («conditional_rule.connected-linearly-orderable-has-cut-point» (X := X) (h2 := h2) (h3 := ⟨inferInstance, h3.choose_spec⟩) : TopologyByExample.HasCutPoint TopologyByExample.MillerBiconnectedSet)
-  have h54 : ¬(∃ o : LinearOrder TopologyByExample.MillerBiconnectedSet, @OrderTopology TopologyByExample.MillerBiconnectedSet _ o.toPreorder) := propLogic159 (PreconnectedSpace TopologyByExample.MillerBiconnectedSet) (TopologyByExample.HasCutPoint TopologyByExample.MillerBiconnectedSet) (∃ o : LinearOrder TopologyByExample.MillerBiconnectedSet, @OrderTopology TopologyByExample.MillerBiconnectedSet _ o.toPreorder) (Subsingleton TopologyByExample.MillerBiconnectedSet) (fact15 branchAxiom1) (fact18 branchAxiom1) (fact31 branchAxiom1) h57
+  have h54 : ¬(∃ o : LinearOrder TopologyByExample.MillerBiconnectedSet, @OrderTopology TopologyByExample.MillerBiconnectedSet _ o.toPreorder) := propLogic161 (PreconnectedSpace TopologyByExample.MillerBiconnectedSet) (TopologyByExample.HasCutPoint TopologyByExample.MillerBiconnectedSet) (∃ o : LinearOrder TopologyByExample.MillerBiconnectedSet, @OrderTopology TopologyByExample.MillerBiconnectedSet _ o.toPreorder) (Subsingleton TopologyByExample.MillerBiconnectedSet) (fact15 branchAxiom1) (fact18 branchAxiom1) (fact31 branchAxiom1) h57
   exact h54
 @[nolint unusedArguments]
 theorem fact33 (branchAxiom1 : Cardinal.continuum.{0} = Cardinal.aleph 1) : ¬(ZeroDimensionalSpace TopologyByExample.MillerBiconnectedSet) :=
@@ -1157,7 +1157,7 @@ theorem fact33 (branchAxiom1 : TopologyByExample.OrdinalCombinatorics.Diamond) :
 theorem fact34 (branchAxiom1 : TopologyByExample.OrdinalCombinatorics.Diamond) : ¬(SpectralSpace (Topology.WithUpper (Icc (0 : ℝ) 1))) := TopologyByExample.RightOrderTopologies.not_spectral
 @[nolint unusedArguments]
 theorem fact35 (branchAxiom1 : TopologyByExample.OrdinalCombinatorics.Diamond) : ¬(PrespectralSpace (Topology.WithUpper (Icc (0 : ℝ) 1))) :=
-  propLogic160 _ _ _ _ _ (fact5 branchAxiom1) (fact32 branchAxiom1) (fact33 branchAxiom1) (fact34 branchAxiom1) (fun _ _ _ _ ↦ «conditional_rule.compact-sober-coherent-compact-open-basis-implies-spectral» (X := (Topology.WithUpper (Icc (0 : ℝ) 1))))
+  propLogic162 _ _ _ _ _ (fact5 branchAxiom1) (fact32 branchAxiom1) (fact33 branchAxiom1) (fact34 branchAxiom1) (fun _ _ _ _ ↦ «conditional_rule.compact-sober-coherent-compact-open-basis-implies-spectral» (X := (Topology.WithUpper (Icc (0 : ℝ) 1))))
 @[nolint unusedArguments]
 theorem fact36 (branchAxiom1 : TopologyByExample.OrdinalCombinatorics.Diamond) : ¬(ZeroDimensionalSpace (Topology.WithUpper (Icc (0 : ℝ) 1))) :=
   propLogic54 _ _ _ (fact31 branchAxiom1) (fact35 branchAxiom1) (fun _ _ ↦ «conditional_rule.zero-dimensional-locally-compact-implies-compact-open-basis» (X := (Topology.WithUpper (Icc (0 : ℝ) 1))))
@@ -1200,7 +1200,7 @@ theorem fact48 (branchAxiom1 : TopologyByExample.OrdinalCombinatorics.Diamond) :
   propLogic81 _ _ _ _ _ (fact3 branchAxiom1) (fact4 branchAxiom1) (fact40 branchAxiom1) (fact47 branchAxiom1) («conditional_rule.wedge-completely-normal» (X := (TopologyByExample.NyikosArcSpace branchAxiom1)) (Y := (TopologyByExample.IndiscreteLoopBlowUp (Topology.WithUpper (Icc (0 : ℝ) 1)))))
 @[nolint unusedArguments]
 theorem fact49 (branchAxiom1 : TopologyByExample.OrdinalCombinatorics.Diamond) : ¬(T1Space (Topology.WithUpper (Icc (0 : ℝ) 1))) :=
-  propLogic161 _ _ _ _ (fact16 branchAxiom1) (fact32 branchAxiom1) (fact18 branchAxiom1) (fun _ _ _ ↦ «conditional_rule.hyperconnected-t1-sober-implies-subsingleton» (X := (Topology.WithUpper (Icc (0 : ℝ) 1))))
+  propLogic163 _ _ _ _ (fact16 branchAxiom1) (fact32 branchAxiom1) (fact18 branchAxiom1) (fun _ _ _ ↦ «conditional_rule.hyperconnected-t1-sober-implies-subsingleton» (X := (Topology.WithUpper (Icc (0 : ℝ) 1))))
 @[nolint unusedArguments]
 theorem fact50 (branchAxiom1 : TopologyByExample.OrdinalCombinatorics.Diamond) : ¬(R0Space (Topology.WithUpper (Icc (0 : ℝ) 1))) :=
   propLogic8 _ _ _ (fact6 branchAxiom1) (fact49 branchAxiom1) (fun _ _ ↦ «conditional_rule.r0-t0-implies-t1» (X := (Topology.WithUpper (Icc (0 : ℝ) 1))))

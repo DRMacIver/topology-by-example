@@ -215,6 +215,7 @@ public import TopologyByExample.Theorems.GenericPoints
 public import TopologyByExample.Theorems.GoSpaceMonotonicallyNormal
 public import TopologyByExample.Theorems.GridProperties
 public import TopologyByExample.Theorems.HahnMazurkiewicz
+public import TopologyByExample.Theorems.HalfLineCharts
 public import TopologyByExample.Theorems.HarvestedImplications
 public import TopologyByExample.Theorems.HasClosedPoint
 public import TopologyByExample.Theorems.HereditarilyDecomposable
@@ -240,6 +241,7 @@ public import TopologyByExample.Theorems.LocalProperties
 public import TopologyByExample.Theorems.LocallyCompactGroup
 public import TopologyByExample.Theorems.LocallyPseudometrizableBaire
 public import TopologyByExample.Theorems.LowerSetTopology
+public import TopologyByExample.Theorems.MeasurableExamples
 public import TopologyByExample.Theorems.MengerNotHurewicz
 public import TopologyByExample.Theorems.Metacompactness
 public import TopologyByExample.Theorems.MetricSigmaBasis
@@ -277,6 +279,7 @@ public import TopologyByExample.Theorems.PPointHomogeneity
 public import TopologyByExample.Theorems.PSpaces
 public import TopologyByExample.Theorems.PSpacesCompactness
 public import TopologyByExample.Theorems.PSpacesPermanence
+public import TopologyByExample.Theorems.PairLoops
 public import TopologyByExample.Theorems.ParaClosures
 public import TopologyByExample.Theorems.ParaDirected
 public import TopologyByExample.Theorems.ParaIsolated
@@ -401,6 +404,9 @@ public import TopologyByExample.Theorems.WeightBounds
 public import TopologyByExample.Theorems.WeightExamples
 public import TopologyByExample.Theorems.WellFilteredKC
 public import TopologyByExample.Theorems.WellOrder
+public import TopologyByExample.ForbiddenTriples.Cardinals
+public import TopologyByExample.ForbiddenTriples.Games
+public import TopologyByExample.ForbiddenTriples.LocalPaths
 public meta import TopologyByExample.Crosswalk.AssertDecl
 
 /-!
@@ -707,6 +713,14 @@ example (X : Type u) [TopologicalSpace X] [TopologyByExample.CSpace X] :
 example (X : Type u) [TopologicalSpace X] [TopologyByExample.CSpace X] :
     TopologyByExample.LocalHomotopy.OpenPathComponents (X) :=
     TopologyByExample.SatM.openPathComponents_of_cSpace
+-- cardinality-2-to-c-implies-cardinality-at-most-2-to-c: If $|X|=2^{\mathfrak c}$, then $|X|\leq 2^{\mathfrak c}$
+example (X : Type u) [TopologicalSpace X] (h1 : Cardinal.mk X = 2 ^ Cardinal.continuum) :
+    Cardinal.mk X ≤ 2 ^ Cardinal.continuum :=
+    Classical.byContradiction (@TopologyByExample.ForbiddenTriples.c1_2 _ h1)
+-- cardinality-2-to-c-implies-not-cardinality-less-than-2-to-c: If $|X|=2^{\mathfrak c}$, then $|X|\not<2^{\mathfrak c}$
+example (X : Type u) [TopologicalSpace X] (h1 : Cardinal.mk X = 2 ^ Cardinal.continuum) :
+    ¬(Cardinal.mk X < 2 ^ Cardinal.continuum) :=
+    fun h ↦ @TopologyByExample.ForbiddenTriples.c1_3 _ h1 h
 -- cardinality-aleph-one-implies-uncountable: A space of cardinality $\aleph_1$ is uncountable
 example (X : Type u) [TopologicalSpace X] (h1 : Cardinal.mk X = Cardinal.aleph 1) :
     ¬(Countable X) :=
@@ -723,6 +737,10 @@ example (X : Type u) [TopologicalSpace X] (h1 : Cardinal.mk X ≤ Cardinal.conti
 example (X : Type u) [TopologicalSpace X] (h1 : Cardinal.mk X = Cardinal.continuum) :
     ¬(Cardinal.mk X < Cardinal.continuum) :=
     TopologyByExample.cardinalityContinuum_not_less h1
+-- cardinality-less-than-2-to-c-implies-cardinality-at-most-2-to-c: If $|X|<2^{\mathfrak c}$, then $|X|\leq 2^{\mathfrak c}$
+example (X : Type u) [TopologicalSpace X] (h1 : Cardinal.mk X < 2 ^ Cardinal.continuum) :
+    Cardinal.mk X ≤ 2 ^ Cardinal.continuum :=
+    Classical.byContradiction (@TopologyByExample.ForbiddenTriples.c1_4 _ h1)
 -- cardinality-less-than-c-implies-not-closed-discrete-continuum: Spaces of cardinality less than $\mathfrak{c}$ have no closed discrete subset of cardinality $\mathfrak{c}$
 example (X : Type u) [TopologicalSpace X] (h1 : Cardinal.mk X < Cardinal.continuum) :
     ¬(∃ s : Set X, IsClosed s ∧ IsDiscrete s ∧ Cardinal.continuum ≤ Cardinal.mk s) :=
@@ -1261,6 +1279,10 @@ example (X : Type u) [TopologicalSpace X] [Countable X] :
 example (X : Type u) [TopologicalSpace X] [Countable X] :
     TopologyByExample.HereditarilySeparableSpace X :=
     TopologyByExample.CompactHausdorff.countable_hereditarilySeparable
+-- countable-implies-omega-rothberger: Countable spaces are $\omega$-Rothberger
+example (X : Type u) [TopologicalSpace X] [Countable X] :
+    TopologyByExample.CoverGames.Wins .omega .one .sequence X :=
+    Classical.byContradiction (@TopologyByExample.ForbiddenTriples.k3_1 _ _ inferInstance)
 -- countable-implies-weight-at-most-c: Countable spaces have weight at most $\mathfrak{c}$
 example (X : Type u) [TopologicalSpace X] [Countable X] :
     TopologyByExample.WeightAtMostContinuum X :=
@@ -1273,6 +1295,10 @@ example (X : Type u) [TopologicalSpace X] [TopologyByExample.CountableKNetwork X
 example (X : Type u) [TopologicalSpace X] [Countable X] [LocallyCompactSpace X] [T2Space X] :
     ZeroDimensionalSpace X :=
     TopologyByExample.zeroDimensionalSpace_of_countable_of_locallyCompact_of_t2
+-- countable-network-t0-implies-cardinality-at-most-c: A $T_0$ space with a countable network has cardinality at most $\mathfrak c$
+example (X : Type u) [TopologicalSpace X] [TopologyByExample.CountableNetwork X] [T0Space X] :
+    Cardinal.mk X ≤ Cardinal.continuum :=
+    Classical.byContradiction (@TopologyByExample.ForbiddenTriples.c10_1 _ _ inferInstance inferInstance)
 -- countable-p-space-implies-alexandrov: Countable P-spaces are Alexandrov-discrete
 example (X : Type u) [TopologicalSpace X] [Countable X] [TopologyByExample.PSpace X] :
     AlexandrovDiscrete X :=
@@ -1415,6 +1441,10 @@ example (X : Type u) [TopologicalSpace X] [TopologyByExample.RealcompactSpace X]
 example (X : Type u) [TopologicalSpace X] :
     (RegularSpace (ℕ → X)) ↔ (RegularSpace X) :=
     TopologyByExample.regularSpace_pi_nat_iff
+-- countable-power-semilocally-simply-connected: Semilocally simply connected countable powers
+example (X : Type u) [TopologicalSpace X] :
+    ((TopologyByExample.LocalHomotopy.SemiSimple ((ℕ → X))) → (TopologyByExample.FiniteFundamentalGroupSpace X)) ∧ ((TopologyByExample.LocalHomotopy.SemiSimple ((ℕ → X))) → (TopologyByExample.TorsionFreeFundamentalGroupSpace X)) ∧ ((TopologyByExample.FiniteFundamentalGroupSpace X) → (TopologyByExample.TorsionFreeFundamentalGroupSpace X) → (TopologyByExample.LocalHomotopy.SemiSimple ((ℕ → X)))) :=
+    ⟨fun h ↦ (TopologyByExample.LocalHomotopy.semiSimple_piNat_iff.mp h).1, fun h ↦ (TopologyByExample.LocalHomotopy.semiSimple_piNat_iff.mp h).2, fun h g ↦ TopologyByExample.LocalHomotopy.semiSimple_piNat_iff.mpr ⟨h, g⟩⟩
 -- countable-power-semiregular-reflection: Semiregularity reflected by countable powers
 example (X : Type u) [TopologicalSpace X] :
     ((TopologyByExample.SemiregularSpace (ℕ → X)) → (TopologyByExample.SemiregularSpace X)) :=
@@ -1672,6 +1702,9 @@ example (X : Type u) [TopologicalSpace X] [TopologyByExample.EmbeddableInRealLin
 example (X : Type u) [TopologicalSpace X] [TopologyByExample.EmbeddedArcs.Connected X] :
     T1Space X :=
     TopologyByExample.EmbeddedArcs.t1
+-- existence-indiscrete-above-measurable: Indiscrete spaces of cardinality at least some measurable cardinal
+noncomputable example := @TopologyByExample.BelowMeasurable.exists_indiscrete_iff
+assert_standard_axioms TopologyByExample.BelowMeasurable.exists_indiscrete_iff
 -- extremally-disconnected-connected-implies-hyperconnected: Connected extremally disconnected spaces are hyperconnected
 example (X : Type u) [TopologicalSpace X] [ExtremallyDisconnected X] [PreconnectedSpace X] :
     PreirreducibleSpace X :=
@@ -2205,6 +2238,9 @@ example (X : Type u) [TopologicalSpace X] [TopologyByExample.LocallyMetrizableSp
 example (X : Type u) [TopologicalSpace X] (h1 : TopologyByExample.LocalModels.Charts X ℝ) :
     TopologyByExample.LocalModels.Fixed false X :=
     TopologyByExample.LocalModels.real_fixed h1
+-- locally-path-connected-charts: Charts in a locally path connected space give local path connectedness
+noncomputable example := @TopologyByExample.LocalModels.Charts.locally_path_connected
+assert_standard_axioms TopologyByExample.LocalModels.Charts.locally_path_connected
 -- locally-path-connected-implies-open-path-components: Locally path connected spaces have open path components
 example (X : Type u) [TopologicalSpace X] [LocallyPathConnectedSpace X] :
     TopologyByExample.LocalHomotopy.OpenPathComponents (X) :=
@@ -2227,6 +2263,10 @@ assert_standard_axioms Topology.IsLowerSet.normalSpace
 example (X : Type u) [TopologicalSpace X] (h1 : TopologyByExample.CoverGames.Wins .compact .fin .current X) :
     TopologyByExample.CoverGames.Wins .compact .fin .history X :=
     TopologyByExample.CoverGames.Wins.strategic h1
+-- markov-k-rothberger-implies-hemicompact: Markov $k$-Rothberger spaces are hemicompact
+example (X : Type u) [TopologicalSpace X] (h1 : TopologyByExample.CoverGames.Wins .compact .one .current X) :
+    TopologyByExample.CompactTests.Hemicompact X :=
+    Classical.byContradiction (@TopologyByExample.ForbiddenTriples.k1_2 _ _ h1)
 -- markov-menger-implies-2-markov-menger: Markov Menger spaces are 2-Markov Menger
 example (X : Type u) [TopologicalSpace X] (h1 : TopologyByExample.CoverGames.Wins .point .fin .current X) :
     TopologyByExample.CoverGames.Wins .point .fin .two X :=
@@ -3228,6 +3268,10 @@ assert_standard_axioms TopologyByExample.SelectionPrinciples.continuous_image_ch
 example (X : Type u) [TopologicalSpace X] [TopologyByExample.SemiHausdorffSpace X] (h2 : ¬(Subsingleton X)) :
     ¬(PreirreducibleSpace X) :=
     TopologyByExample.SemiHausdorffSpace.not_hyperconnected h2
+-- semilocally-contractible-implies-open-path-components: Semilocally contractible spaces have open path components
+example (X : Type u) [TopologicalSpace X] (h1 : TopologyByExample.LocalHomotopy.SemiContractible (X)) :
+    TopologyByExample.LocalHomotopy.OpenPathComponents (X) :=
+    Classical.byContradiction (@TopologyByExample.ForbiddenTriples.a2_4 _ _ h1)
 -- semimetrizable-implies-first-countable: Semimetrizable spaces are first countable
 example (X : Type u) [TopologicalSpace X] [TopologyByExample.Develop.Semi X] :
     FirstCountableTopology X :=
@@ -3682,6 +3726,10 @@ example (X Y : Type u) [TopologicalSpace X] [TopologicalSpace Y] :
 example (X Y : Type u) [TopologicalSpace X] [TopologicalSpace Y] :
     (SecondCountableTopology (X ⊕ Y)) ↔ (SecondCountableTopology X) ∧ (SecondCountableTopology Y) :=
     TopologyByExample.secondCountableTopology_sum_iff
+-- sum-semilocally-simply-connected: A disjoint sum is semilocally simply connected iff both summands are
+example (X Y : Type u) [TopologicalSpace X] [TopologicalSpace Y] :
+    (TopologyByExample.LocalHomotopy.SemiSimple ((X ⊕ Y))) ↔ (TopologyByExample.LocalHomotopy.SemiSimple (X)) ∧ (TopologyByExample.LocalHomotopy.SemiSimple (Y)) :=
+    TopologyByExample.LocalHomotopy.sum_semiSimple_iff
 -- sum-sigma-compact: A disjoint sum is σ-compact iff both summands are
 example (X Y : Type u) [TopologicalSpace X] [TopologicalSpace Y] :
     (SigmaCompactSpace (X ⊕ Y)) ↔ (SigmaCompactSpace X) ∧ (SigmaCompactSpace Y) :=
@@ -4159,6 +4207,10 @@ assert_standard_axioms TopologyByExample.scatteredSpace_of_isOpen_Iic
 -- well-order-conditionally-complete: Every bounded subset of a well-ordered set has a least upper bound
 noncomputable example := @TopologyByExample.exists_isLUB_and_exists_isGLB_of_wellFoundedLT
 assert_standard_axioms TopologyByExample.exists_isLUB_and_exists_isGLB_of_wellFoundedLT
+-- zero-dimensional-implies-torsion-free-fundamental-group: Zero-dimensional spaces have torsion-free fundamental groups
+example (X : Type u) [TopologicalSpace X] [ZeroDimensionalSpace X] :
+    TopologyByExample.TorsionFreeFundamentalGroupSpace X :=
+    TopologyByExample.LocalHomotopy.torsionFree_of_zeroDimensional
 -- zero-dimensional-lindelof-implies-ultraparacompact: Zero-dimensional Lindelöf spaces are ultraparacompact
 example (X : Type u) [TopologicalSpace X] [ZeroDimensionalSpace X] [LindelofSpace X] :
     TopologyByExample.UltraparacompactSpace X :=

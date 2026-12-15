@@ -266,6 +266,7 @@ public import TopologyByExample.Theorems.PSpaces
 public import TopologyByExample.Theorems.PSpacesPermanence
 public import TopologyByExample.Theorems.ParaIsolated
 public import TopologyByExample.Theorems.Paracompactness
+public import TopologyByExample.Theorems.PiBases
 public import TopologyByExample.Theorems.PlankDiscreteEdges
 public import TopologyByExample.Theorems.PointGames
 public import TopologyByExample.Theorems.PolishBiconnectedDispersion
@@ -335,6 +336,7 @@ public import TopologyByExample.Theorems.WeightBounds
 public import TopologyByExample.Theorems.WithTopology
 public import TopologyByExample.Theorems.ZeroSetCompactness
 public import TopologyByExample.Theorems.ZeroSets
+public import TopologyByExample.ForbiddenTriples.Cardinals
 public meta import TopologyByExample.Crosswalk.AssertDecl
 
 /-!
@@ -440,6 +442,9 @@ example : (Cardinal.continuum.{0} = Cardinal.aleph 1) → (TopologyByExample.Con
 -- Case 2 of cantor-cube-omega-one/contains-beta-nat: ~ch → contains-beta-nat = false
 example : (¬(Cardinal.continuum.{0} = Cardinal.aleph 1)) → (¬(TopologyByExample.ContainsBetaNat TopologyByExample.CantorCubeOmegaOne.Space)) :=
     TopologyByExample.CantorCubeOmegaOne.not_containsBetaNat_of_ne_ch
+-- cantor-cube-omega-one: countable-pi-character = false
+example : ¬(TopologyByExample.CountablePiCharacter TopologyByExample.CantorCubeOmegaOne.Space) :=
+    TopologyByExample.ForbiddenTriples.cube_pi
 -- cantor-cube-omega-one: dyadic = true
 example : TopologyByExample.DyadicSpace TopologyByExample.CantorCubeOmegaOne.Space :=
     TopologyByExample.CantorCubeOmegaOne.dyadicSpace
