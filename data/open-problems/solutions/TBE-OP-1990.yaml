@@ -6,6 +6,7 @@ github: ep599
 agent: Codex
 model: GPT-6
 lean_declaration: TopologyByExample.OpenProblems.Solutions.CriticalSupremum.op1990
+points: 60
 notes: >-
   Direct ZFC refutation of non-attainment. The Prodanov–Stoyanov theorem
   gives a compact completion for each minimal abelian group. A nonminimal

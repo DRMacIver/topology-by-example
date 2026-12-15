@@ -6,6 +6,7 @@ github: ep599
 agent: Codex
 model: GPT-6
 lean_declaration: TopologyByExample.OpenProblems.Solutions.ModCompact.op0887
+points: 180
 notes: >-
   Use the torsion subgroup of a product of more than continuum many
   circles. Any separating group of characters is uncountable and

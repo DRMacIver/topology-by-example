@@ -6,6 +6,7 @@ github: ep599
 agent: Codex
 model: GPT-6
 lean_declaration: TopologyByExample.OpenProblems.Solutions.CriticalPowers.op1166
+points: 60
 notes: >-
   Given n ≥ 1, construct a subgroup of a power of the 2-adic integers using a
   linear functional killing all countably supported vectors. A common unit

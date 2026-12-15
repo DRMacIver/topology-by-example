@@ -6,6 +6,7 @@ github: ep599
 agent: Codex
 model: GPT-6
 lean_declaration: TopologyByExample.OpenProblems.Solutions.CriticalPowers.op1993
+points: 60
 notes: >-
   The examples for 1166 contain dense countably compact subgroups of countably
   supported points. They are strongly pseudocompact and give all the required

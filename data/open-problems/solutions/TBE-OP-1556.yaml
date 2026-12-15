@@ -6,6 +6,7 @@ github: ep599
 agent: Codex
 model: GPT-6
 lean_declaration: TopologyByExample.OpenProblems.Solutions.CriticalContinuum.op1556
+points: 60
 notes: >-
   The supremum is attained. Swap continuum many disjoint pairs of variables
   in a rational function subfield of the 2-adic field. Any smaller family

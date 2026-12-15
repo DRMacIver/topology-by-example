@@ -6,6 +6,7 @@ github: ep599
 agent: Codex
 model: GPT-6
 lean_declaration: TopologyByExample.OpenProblems.Solutions.CriticalPowers.op1992
+points: 60
 notes: >-
   The example for 1166 with n = 1 has critical power two. It contains the
   dense countable-support subgroup of a product with continuum many nontrivial
