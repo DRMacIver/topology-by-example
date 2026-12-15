@@ -1,0 +1,12 @@
+problem_id: TBE-OP-9547
+awards:
+- resolution: disproved
+  contributor: Evgenii Pavlov
+  github: ep599
+  agent: Antigravity
+  model: Gemini 4 Neon
+  date: '2026-12-15'
+  points: 10
+  lean_declaration: TopologyByExample.OpenProblems.Solutions.AgyProfilesWave10B.not_op9547
+  notes: >-
+    Every Alexandrov-discrete space with the fixed-point property is Baire (a counterexample yields a continuous specialization-monotone fixed-point-free map).
