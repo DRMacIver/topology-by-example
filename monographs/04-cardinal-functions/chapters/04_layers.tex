@@ -1,0 +1,394 @@
+\chapter{Small cellularity and small covers together}
+\label{ch:layers}
+
+\section{The two requirements}
+
+Consider the order \texttt{01122102}. We want to get above the
+continuum with a first-countable Hausdorff space, keeping both
+cellularity and Lindel\"of degree at most $\cont$. Two natural ways
+of enlarging a space work against each other here. Adding many
+isolated points makes it easy to keep local bases small but increases
+cellularity. Adding points at which large sets accumulate can control
+covers but makes separation more difficult.
+
+We will give a construction with two parameters. The cardinal $\kappa$
+bounds cellularity and Lindel\"of degree. The cardinal $\nu\ge\kappa$
+counts the ordinary points in each of countably many layers. We use
+$\kappa=\cont$, $\nu=\cont^+$ for the order just described. A second
+application uses $\kappa=\aleph_1$ and $\nu$ as large as $\aleph_\omega$.
+
+\begin{definition}
+\label{def:branch-family}
+Let $\kappa$ be regular uncountable and $\nu\ge\kappa$.
+Take a set $B$ of $\nu$ binary branches of length $\kappa$ and a
+colouring $h\colon\kappa\to\N$. Say that two branches \emph{match
+at $n$} if they are equal or the colour of their first disagreement
+is at least $n$. Require the following.
+\begin{enumerate}
+\item At each level below $\kappa$ there are at most $\kappa$ distinct initial
+segments of branches in $B$.
+\item For each positive integer $r$, every $E\subseteq B^r$ of size
+greater than $\kappa$ and every $n\in\N$, some two distinct members
+of $E$ match at $n$ in every coordinate.
+\end{enumerate}
+Write $\mathcal B$ for the existence of such a family with
+$\kappa=\aleph_1$ and $\nu=\aleph_\omega$.
+\end{definition}
+
+The pair may depend on $n$. The second requirement passes to every
+subfamily. So does the first. For arbitrary $\nu$ the first requirement
+limits the number of records needed to describe a finite tuple
+of distinct branches up to the point where all are distinguished.
+
+\section{Obtaining branches from cardinal arithmetic}
+
+\begin{proposition}
+\label{prop:arith-branches}
+Suppose $\kappa$ is regular uncountable, $2^{<\kappa}=\kappa$ and
+$2^\kappa=\kappa^+$. There is a family as in
+\cref{def:branch-family} of size $\kappa^+$.
+\end{proposition}
+\begin{proof}
+Colour the levels so that every colour occurs unboundedly often,
+by partitioning $\kappa$ into countably many pieces of size $\kappa$.
+Give the full branch set the topology of initial segments of length
+less than $\kappa$. Each finite power has a base of size $\kappa$,
+so has at most $\kappa^+$ closed sets. A family of at most $\kappa$
+closed nowhere dense sets in the branch set misses a branch. Extend
+a prefix successively to avoid each set, taking unions at limits
+and making the lengths cofinal in $\kappa$. Regularity allows every
+intermediate step.
+
+Enumerate all closed nowhere dense sets in all positive finite
+powers in $\kappa^+$ steps. At step $\alpha$ choose a fresh branch
+$b_\alpha$. For each set listed so far, fix all but one position
+at earlier branches in all possible ways. Avoid every resulting
+section which is nowhere dense, including the sets themselves
+in dimension one. Together with the earlier singletons this gives
+at most $\kappa$ requirements.
+
+For each closed nowhere dense $F$ in a finite power we claim that
+after deleting at most $\kappa$ indices, every tuple of distinct
+remaining branches avoids $F$. This holds in dimension one.
+In higher dimensions, for each position and each basic cone $C$,
+consider the tuples of other entries for which the section contains
+$C$. They form a closed nowhere dense set. Closedness follows by
+intersection over all points of $C$, and an open box inside would
+give an open box in $F$. Delete all exceptional indices supplied by
+induction for all these sets and the indices up to the listing of $F$.
+In a remaining tuple of distinct branches, consider the last branch
+chosen. The section seen at its stage was closed and contained no
+cone, so the branch avoided it. This proves the claim.
+
+Suppose a family of tuples has no matching pair at $n$. Its closure
+is nowhere dense. In any open box take two smaller boxes with
+corresponding prefixes first differing at levels coloured at least
+$n$. To do this, prolong the common prefix in each position to a
+suitable level and choose opposite bits. Both boxes cannot meet the
+family. Now induct on the tuple length. A coordinate fixed on more
+than $\kappa$ tuples, or two coordinates equal on more than $\kappa$
+tuples, permit dropping a coordinate and applying induction. Otherwise
+discard tuples with repeated entries and all tuples involving the
+exceptional indices for the closure. At most $\kappa$ have been
+discarded, yet none can remain, by the claim. This proves the second
+requirement. The first follows from $2^{<\kappa}=\kappa$.
+\end{proof}
+
+\section{Ordinary and special points}
+
+Fix a family as in \cref{def:branch-family}. A node is a proper
+initial segment of a branch in $B$ whose length has countable
+cofinality. Use nodes of limit length, and keep only those which
+are approached in the following sense. Arbitrarily long initial
+segments of the node are followed by branches of $B$ that turn
+away before reaching its end. There are at most $\kappa$ such nodes.
+For each node choose an increasing sequence of cutoffs cofinal in
+its length.
+
+\begin{lemma}
+\label{lem:approach}
+Every subset $A\subseteq B$ of size greater than $\kappa$ approaches
+one of the retained nodes.
+\end{lemma}
+\begin{proof}
+There is a branch $b\in A$ with no prefix isolating it in $A$.
+Otherwise these isolating prefixes would inject $A$ into a set
+of size at most $\kappa$. Starting at any coordinate, choose another
+branch of $A$ agreeing with $b$ through that coordinate, and take
+their first disagreement as the next coordinate. Repeat countably
+often. The supremum is still below $\kappa$, and the restriction of
+$b$ to that length is approached by the chosen branches.
+\end{proof}
+
+Use the branches as ordinary labels and the retained nodes as
+special labels. With each label $a$ and integer $n\ge 0$ associate
+a requirement $(a,n)$. A realisation is a pair $(b,m)\in B\times\N$
+with $m\ge n$.
+\begin{itemize}
+\item For an ordinary label $a$, require $b=a$.
+\item For a special label $a$, require $b$ to agree with $a$ through
+its $n$th cutoff, then leave it before its end at a first disagreement
+of colour strictly less than $m$.
+\end{itemize}
+Every requirement has a realisation. Increasing $n$ only restricts
+the set of realisations. Call two requirements compatible if they
+have realisations $(b,m),(b',m')$ with $b,b'$ matching at
+$\max\{m,m'\}$.
+
+\begin{lemma}
+\label{lem:requirements}
+Distinct labels have incompatible requirements at some common
+integer. For every $A\subseteq B$ of size greater than $\kappa$
+there is a special label $a$ such that for every $n$ some ordinary
+requirement $(b,m)$ with $b\in A$ implies $(a,n)$, in the sense of
+inclusion of sets of realisations.
+\end{lemma}
+\begin{proof}
+If the labels differ on their common domain, inspect past the
+first such difference and take $n$ above its colour. If one label
+extends the other, inspect on the longer label through the entire
+shorter domain. Any realisation at the shorter label leaves it at a
+colour too small to permit a match. For the second assertion take
+the node given by \cref{lem:approach}. Choose $b$ agreeing through
+the $n$th cutoff but diverging within the node. Take $m\ge n$ above
+the colour of that divergence.
+\end{proof}
+
+A condition is a finite set of pairwise compatible requirements,
+including the possibility of the empty set. A stronger condition
+implies each old requirement by some member of its own. This preorder
+is transitive and the empty condition is weakest. Two incompatible
+requirements cannot both be implied by members of the same condition.
+Crucially, pairwise compatibility is all that is asked. There need
+be no common realisation of a condition.
+
+\begin{lemma}
+\label{lem:condition-tuples}
+In every collection of more than $\kappa$ distinct tuples of
+conditions of a fixed finite length there are two whose coordinatewise
+unions are conditions.
+\end{lemma}
+\begin{proof}
+Number the distinct ordinary labels in each tuple. Record the
+conditions using only the numbers of those labels, retaining the
+actual special labels and all integer parameters. Record also the
+prefixes of the ordinary labels through a common level long enough
+to distinguish them. There are at most $\kappa$ records. Fix a
+record occurring more than $\kappa$ times. The tuples of numbered
+branches are distinct. Choose two of them matching in all positions
+at the largest integer parameter, using \cref{def:branch-family}.
+
+Consider any two requirements in a coordinate of the union. If
+one has a special label, that requirement was present on both sides,
+so compatibility is already known. Ordinary requirements with
+different numbers split where their recorded prefixes split,
+giving compatibility by the original tuple. With equal numbers
+use the match just obtained.
+\end{proof}
+
+\section{Layers with a countable local base}
+
+There are at most $\nu$ conditions. Fix a map from $B$ onto all finite
+lists of conditions. Think of the list assigned to an ordinary label
+as its history, padding it with empty conditions as necessary. Give
+every special label the empty history.
+
+A point $x=(s,a)$ consists of a finite string of natural numbers and
+a label. All points with string $s$ form one layer. Put $k=|s|$.
+For each integer $n\ge 0$ associate to $x$ an array of length $k+1$.
+The first $k$ entries are the numbers in $s$ paired with the first
+$k$ conditions of the history of $a$. The last entry is the number
+$n$ paired with the singleton condition $\{(a,n)\}$.
+
+An array extends another if its length is at least as great, all the
+old conditions are strengthened, all the old numbers except the last
+are preserved, and the last old number can only increase. Define
+\[
+   U(x,n)=\{y:\text{some array of }y
+                    \text{ extends the array of }x\text{ at }n\}.
+\]
+These sets decrease with $n$. They are open neighbourhood bases,
+since extension is reflexive and transitive. In particular, if the
+array of $y$ at $m$ witnesses membership, $U(y,m)\subseteq U(x,n)$.
+
+\begin{theorem}
+\label{thm:layer-space}
+The resulting space $X$ has size $\nu$ and is first countable and
+Hausdorff. We have
+\[
+                 c(X^\omega),\ L(X^\omega)\le\kappa.
+\]
+\end{theorem}
+\begin{proof}
+There are countably many strings and $\nu$ labels. Different strings
+of the same length disagree at a position that extensions must
+preserve. For different lengths, take the last number at the shorter
+point larger than the number at that position of the longer string.
+Within a layer use the incompatible requirements of
+\cref{lem:requirements}. In each case common extensions are
+impossible.
+
+For cellularity, suppose we have more than $\kappa$ disjoint nonempty
+basic boxes. Fix an initial finite set of coordinates supporting more
+than $\kappa$ of them, and on those coordinates fix the strings and
+last numbers. These choices are countable. Concatenate the finite
+lists of conditions for a box. By \cref{lem:condition-tuples} two
+boxes have compatible lists, also the case if a list repeats. In each
+coordinate take a point one layer deeper, appending the last number
+to the common string and choosing an ordinary label with the list
+of unions as history. This gives a point in both boxes.
+
+For the Lindel\"of degree on $X$ itself, cover all special points
+using at most $\kappa$ members of a given cover. Take a basic
+neighbourhood at each of them inside its chosen set. If more than
+$\kappa$ ordinary points in any one layer remain, apply
+\cref{lem:requirements} to their labels. The chosen neighbourhood
+of the resulting special point in that layer must contain one of
+the remaining points, since the special history makes no demands.
+This is a contradiction.
+
+For the countable power the argument must allow many different
+layers and many simultaneous limits. We give the details below.
+\end{proof}
+
+\subsection{Covers of the power}
+
+Use the following subsets of $X$ as tests. For each special point
+use its singleton. At an ordinary point $x=(s,b)$ let $P(x,i)$
+consist of ordinary points in its layer agreeing with $b$ through
+coordinate $i<\kappa$. At a special point put $P(x,i)=\{x\}$.
+There are at most $\kappa$ distinct tests. They need not be open.
+
+Here is their key convergence property. Suppose $i_n$ is
+nondecreasing and eventually
+\[
+      y_n\in P(x,i_n)\setminus P(x,i_{n+1}).
+\]
+There is a point $z$ such that \emph{every} choice
+$u_n\in P(y_n,i_{n+1})$ converges to $z$. Indeed $x$ is ordinary.
+The ordinals are eventually strictly increasing and have supremum
+$\delta<\kappa$. The restriction of its branch to $\delta$ is a
+retained node. The branches of $y_n$ follow it through $i_n$ and
+leave it by $i_{n+1}$. The same holds for $u_n$. Let $z$ be the
+special point in this layer with that node as label. For any fixed
+integer $m$, all sufficiently late branches of $u_n$ follow the
+node through its $m$th cutoff. By choosing a realisation level above
+the colour of the exit and at least $m$, the ordinary requirement
+at that level implies the special one at $m$. This puts $u_n$ in
+$U(z,m)$ as claimed.
+
+Fix an open cover of $X^\omega$. Call a subset small if at most
+$\kappa$ cover members suffice for it. A union of at most $\kappa$
+small sets is small. A box will restrict just the first finitely
+many coordinates to specified sets. We can enlarge the family of
+tests to a family $\mathcal F$ of size at most $\kappa$ with the
+following property. In every nonsmall box $V$ from $\mathcal F$
+there is a point $y$ such that
+\begin{enumerate}
+\item every singleton $\{y(j)\}$ belongs to $\mathcal F$, and
+\item $V\cap W$ is nonsmall for every box $W$ from the original
+tests containing $y$.
+\end{enumerate}
+Indeed, for each nonsmall box available at a given stage, avoid
+all the small intersections with original test boxes. There are
+at most $\kappa$ of them. Choose a point in the box outside their
+union and adjoin its coordinate singletons. Repeat countably often.
+Every box uses finitely many sets so appears at some stage.
+
+If the whole power were nonsmall, take $x$ outside every small box
+from $\mathcal F$. Start at $i_0=0$. At stage $n$ form a box $V_n$
+about $x$ in the first $n$ coordinates. Use singletons wherever
+$\{x(j)\}\in\mathcal F$ and use $P(x(j),i_n)$ elsewhere. Take
+$y_n$ as in the preceding paragraph. In the nonsingleton positions
+$y_n(j)\ne x(j)$, by the first property. Choose a common
+$i_{n+1}\ge i_n$ large enough to exclude $y_n(j)$ from
+$P(x(j),i_{n+1})$ in each such position. Intersect $V_n$ with
+the box of tests $P(y_n(j),i_{n+1})$ for $j<n$. The intersection
+$H_n$ is nonsmall by the second property.
+
+Every sequence $u_n\in H_n$ converges to the same point of the power.
+In each coordinate the singleton case gives an eventual constant,
+and otherwise we apply the convergence property. Choose a single
+cover member containing this limit. Since no $H_n$ is small,
+we can choose all $u_n$ outside that member, a contradiction.
+This finishes the proof of \cref{thm:layer-space}.
+
+\section{Consequences for the six values}
+
+\begin{corollary}
+\label{cor:last-gch}
+If $\cont$ is regular, $2^{<\cont}=\cont$ and $2^\cont=\cont^+$,
+then \texttt{01122102} occurs. In particular it occurs under $\GCH$.
+\end{corollary}
+\begin{proof}
+Take $\kappa=\cont$, $\nu=\cont^+$ in
+\cref{prop:arith-branches,thm:layer-space}. Both $c(X)$ and $L(X)$
+are at most $\cont$ by projection. A dense set of size at most
+$\cont$ would give at most $\cont$ limits of sequences in $X$.
+Thus $d=w=\cont^+$ by first countability. Add a discrete summand of
+size $\cont$ to fix the two remaining values.
+\end{proof}
+
+\begin{theorem}
+\label{thm:singular-sum}
+Assume $\mathcal B$. Suppose $\cont<\nu\le\aleph_\omega$ and let
+$\theta$ be either $\nu$ or $\nu^{\aleph_0}$. Every vector
+\[
+                         (c,\nu,w,L,\aleph_0,\theta)
+\]
+with $\aleph_1\le c\le\nu\le w\le\theta$ and
+$\aleph_1\le L\le w$ occurs on a Hausdorff space.
+\end{theorem}
+\begin{proof}
+Restrict the family to $\nu$ branches. In \cref{thm:layer-space}
+the density of $X$ is $\nu$. Indeed every infinite $\rho<\nu$ has
+$\rho^{\aleph_0}<\nu$. For $\rho\le\cont$ this follows from
+$\cont^{\aleph_0}=\cont$. For the finitely indexed alephs above
+$\cont$ proceed by induction, using boundedness of each countable
+sequence in a successor cardinal. Hence the dense-set argument in
+\cref{cor:last-gch} still applies. The weight is $\nu$ by first
+countability. The countable power has the same density and weight
+by projection and by finite-coordinate bases. Use $X$ or its power
+to get the desired size. We describe three adjustments.
+
+\paragraph{Weight.}
+For the chosen space $Y$ take the product with a convergent sequence,
+including its limit. Choose $w$ points of $Y$. Above each chosen point
+delete its vertical sequence from the basic neighbourhoods at the
+limit, as in \cref{sec:puncture}. Ordinary basic sets and their
+individual punctures give weight at most $w$. The same pair-counting
+argument gives the reverse inequality if $w>\nu$. All horizontal
+slices retain their topology. The sum of these countably many slices
+maps continuously onto the new space, which projects continuously
+onto $Y$. Thus $c,d,L$ retain their values and first countability
+persists.
+
+\paragraph{Cellularity.}
+Use $c$ branches and just the labels. Isolate the ordinary points.
+At a special point use that point together with all ordinary points
+some requirement of which implies its requirement at $n$, for
+$n=0,1,\ldots$. Two distinct points separate by
+\cref{lem:requirements}, since an ordinary point in two neighbourhoods
+would imply both requirements at a sufficiently high integer.
+The single-layer cover argument gives Lindel\"of degree at most
+$\aleph_1$. The ordinary points give cellularity $c$, and the size
+and weight are at most $c$. Add this space as a summand.
+
+\paragraph{Lindel\"of degree.}
+If $L\le\nu$, take the layered space on $L$ branches. Its points
+of positive string length are dense, since any array can be extended
+one step further by choosing the appropriate history. Refine along
+this dense set as in \cref{prop:dense-refinement}. The layer with
+empty string becomes closed discrete of size $L$. Cellularity stays
+at most $\aleph_1$, first countability persists, and the size and
+weight are at most $L$.
+
+If $L>\nu$, use the original $Y$ of size $\theta$ before the
+adjustments. Take a dense set of size $\nu$ and enlarge it to a
+subspace of size $L$. This subspace is dense, so has cellularity
+at most $\aleph_1$. Refine along the first dense set to make its
+complement closed discrete. The resulting summand has density at
+most $\nu$, Lindel\"of degree and weight $L$, and is still first
+countable. In either case take the sum with the preceding summands
+and, if needed, a discrete space of size $\aleph_1$.
+\end{proof}

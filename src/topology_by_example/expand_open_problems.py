@@ -57,6 +57,7 @@ from .open_problems import (
     DEFAULT_CATALOGUE_PATH,
     DEFAULT_SOLUTIONS_PATH,
     FRONTIER_NAMESPACE,
+    HALF_SIDES,
     PROVENANCE_LABELS,
     DIFFICULTY_DESCRIPTIONS,
     TIER_DESCRIPTIONS,
@@ -1545,7 +1546,9 @@ def format_triage_prompt(batch: Mapping[str, Any]) -> str:
         "`candidate_id`, `decision`, `tier`, `logical_type`, `domain`,",
         "`provenance`, `title`, `statement_prose`, `standing_assumptions`, `origin_authors`,",
         "`source_id`, `locator`, `axioms_or_forcing_note`, `status_notes`, `lean_name`, `lean_prop`,",
-        "and optional `difficulty`, `difficulty_reason` and `extra_imports`.",
+        "and optional `difficulty`, `difficulty_reason`, `literature_search` and `extra_imports`.",
+        "For a question asking only for a model, include `model_question` with value",
+        "`consistent` or `consistent_not` and state the underlying proposition in `lean_prop`.",
         "",
         "## Candidates",
         "",
@@ -1644,6 +1647,8 @@ def _validate_admit_item(
     lt = str(item.get("logical_type") or "")
     if lt not in TYPE_SLUGS:
         errors.append(f"{cid}: invalid logical_type {lt!r}")
+    if "model_question" in item and item["model_question"] not in HALF_SIDES:
+        errors.append(f"{cid}: model_question must be consistent or consistent_not")
     dom = str(item.get("domain") or "")
     if dom not in DOMAIN_LABELS:
         errors.append(f"{cid}: invalid domain {dom!r}")
@@ -1827,7 +1832,7 @@ def admit_triaged_batch(
             "rank": next_rank,
             "id": prob_id,
         }
-        for field in ("difficulty", "difficulty_reason", "literature_search"):
+        for field in ("difficulty", "difficulty_reason", "literature_search", "model_question"):
             if field in item:
                 entry[field] = item[field]
         follow_up_to = str(item.get("follow_up_to") or "").strip()

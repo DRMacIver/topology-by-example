@@ -1,0 +1,10 @@
+problem_id: TBE-OP-8172
+resolution: proved
+date: '2026-12-14'
+points: 10
+contributor: David R. MacIver
+github: DRMacIver
+agent: Antigravity
+model: Gemini 4 Neon
+lean_declaration: TopologyByExample.OpenProblems.Solutions.tbe_op_8172
+notes: "Witnessed by the irrational winding line on the 2-torus (TopologyByExample.IrrationalWindingLine): an arc-connected topological additive group (hence homogeneous) that is not locally connected (hence not locally path-connected)."

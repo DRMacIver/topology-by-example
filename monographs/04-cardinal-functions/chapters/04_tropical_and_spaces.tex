@@ -1,0 +1,290 @@
+\chapter{Building a prescribed order}
+\label{ch:tropical-spaces}
+
+\section{Disjoint sums}
+\label{sec:tropical-calculus}
+
+Write
+\[
+       v(X)=\bigl(c(X),d(X),w(X),L(X),\chi(X),|X|\bigr)
+\]
+for an infinite space $X$. The coordinates in this vector are
+cardinals. Only after assembling a space do we replace its cardinals
+by ranks. For example, two ordinals that both stand for the first
+level above $\cont$ in separate orders may represent different
+cardinals in the same construction.
+
+\begin{theorem}
+\label{thm:tropical-sum}
+For infinite spaces $X,Y$ the topological sum has vector
+\[
+                  v(X\oplus Y)=\max\{v(X),v(Y)\}
+\]
+coordinate by coordinate. The sum of Hausdorff spaces is Hausdorff.
+\end{theorem}
+\begin{proof}
+The two summands are open and closed. We may take the union of two
+bases, two dense sets or two subcovers. For the reverse inequalities
+restrict a base or dense set to a summand, or extend a cover by the
+other summand. A disjoint open family splits into two families by
+assigning each member to one summand it meets and taking the trace
+there. Conversely, every disjoint open family in a summand works in
+the sum. Local bases can be taken inside the summands. The remaining
+claims follow from infinite cardinal addition and separation by the
+summands themselves.
+\end{proof}
+
+\begin{corollary}
+\label{cor:tropical-criterion}
+Fix a collection of infinite Hausdorff spaces and a target vector $T$.
+A finite nonempty sum has vector $T$ if and only if for every
+coordinate $i$ one can choose a space $X_i$ in the collection with
+$v(X_i)\le T$ coordinatewise and $v(X_i)_i=T_i$.
+\end{corollary}
+\begin{proof}
+Choose a summand attaining each of the six maxima. Conversely take the
+sum of the chosen spaces. Thus at most six summands suffice.
+\end{proof}
+
+Throughout this chapter $o=\aleph_0$ and $\kappa$ is infinite. For
+example, write $D(\kappa)$ for the discrete space of size $\kappa$
+and $F(\kappa)$ for its one-point compactification. The added point
+has a base of cofinite neighbourhoods. Their finite complements must
+together cover the discrete part. Hence
+\[
+ v(D(\kappa))=(\kappa,\kappa,\kappa,\kappa,o,\kappa),\qquad
+ v(F(\kappa))=(\kappa,\kappa,\kappa,o,\kappa,\kappa).
+\]
+Their sum has all six entries equal to $\kappa$. This works equally
+well when $\kappa$ is singular.
+
+\section{Products and restrictions}
+
+\begin{proposition}
+\label{prop:operators}
+On a product of two nonempty spaces each of $w,d,\chi$ is the maximum
+of its two values. A nonempty compact factor leaves $L$ unchanged.
+On a dense subspace cellularity is unchanged, and in a regular space
+local character at points of the subspace is unchanged.
+\end{proposition}
+
+\begin{proof}
+Products of basic open sets give bases, globally and locally, and a
+product of dense sets is dense. Restrict bases to slices and project
+a dense set for the reverse bounds. If $K$ is compact, cover each
+$\{x\}\times K$ by finitely many members of the given open cover
+of $X\times K$. Their union covers a tube $U_x\times K$, by choosing
+finitely many open rectangles and intersecting their first factors.
+At most $L(X)$ such tubes suffice. The projection to $X$ gives the
+opposite inequality.
+
+If $D$ is dense, disjointness of two open sets is equivalent to
+disjointness of their traces on $D$. For local character at $x\in D$,
+extend each member of an open local base on $D$ to an open set of
+$X$ with that trace. Given an open neighbourhood $U$ of $x$ choose
+an open $V$ with $x\in V\subseteq\cl V\subseteq U$. An extension
+whose trace lies inside $V$ lies in $\cl V$ by density. Thus these
+extensions form a local base.
+\end{proof}
+
+More generally $c,d,L$ cannot increase under continuous surjections.
+Pull back disjoint open families or open covers, and take images of
+dense sets. For a nonempty discrete factor $D$, the product $D\times Y$
+is a sum of $|D|$ copies of $Y$. If $Y$ is nonempty, each of $c,d,L$
+is therefore the maximum of $|D|$ and its value on $Y$.
+
+\section{Independent sets and cubes}
+\label{sec:combinatorial-engines}
+
+\begin{theorem}[Independent families
+\cite{fichtenholz-kantorovich-1934,hausdorff-1936}]
+\label{thm:indep-family}
+On a set of size $\kappa$ there are $2^\kappa$ subsets such that
+every finite prescription of membership and nonmembership in
+distinct members is realised by $\kappa$ points.
+\end{theorem}
+\begin{proof}
+Use triples $(s,H,\xi)$ with $s$ a finite subset of $\kappa$,
+$H\subseteq\mathcal P(s)$ and $\xi<\kappa$. For each $A\subseteq\kappa$
+use the set of triples with $A\cap s\in H$. Given finitely many
+distinct $A$'s, a finite $s$ distinguishes them in pairs. Choose $H$
+to realise the requested pattern and vary $\xi$.
+\end{proof}
+
+\begin{theorem}[Finite $\Delta$-systems \cite{shanin-1946,kunen-1980-independence-proofs}]
+\label{thm:delta-system}
+Every uncountable family of finite sets has an uncountable subfamily
+whose pairwise intersections are all the same set.
+\end{theorem}
+\begin{proof}
+Pass to a fixed finite size and induct on that size. If some point
+occurs uncountably often, remove it from the sets containing it, apply
+induction and restore it. Otherwise every point occurs only countably
+often, and at each stage below $\omega_1$ we may choose a set disjoint
+from all those chosen earlier.
+\end{proof}
+
+Let $\Cant=\{0,1\}$ have the discrete topology. Basic cylinders in
+$\Cant^\kappa$ prescribe finitely many bits. Weight and character are
+$\kappa$, since any local base must mention every coordinate after
+refining each member to a cylinder at the point. The cube is compact.
+An uncountable family of cylinders contains two compatible ones.
+Apply \cref{thm:delta-system} to the supports and thin to constant
+values on the common root. Repetitions of a support are harmless,
+since it has only finitely many assignments.
+
+For an infinite $\nu$ with $\kappa\le2^\nu$, take an independent family
+of size $\kappa$ on $\nu$. Recording the membership pattern of each
+point gives a dense subset of the cube of size at most $\nu$
+\cite{pondiczery-1944,hewitt-1946,marczewski-1947}. Conversely, distinct
+coordinates have distinct restrictions to any dense set, since the
+two bits can be prescribed differently. Thus
+\[
+ v(\Cant^\kappa)=(o,\log\kappa,\kappa,o,\kappa,2^\kappa),
+ \qquad
+ \log\kappa=\min\{\nu\ge o:\kappa\le 2^\nu\}.
+\]
+In particular, knowing that $\kappa=2^\lambda$ does not license
+cancelling the exponential and writing $\log\kappa=\lambda$.
+
+\section{Changing the dense set}
+\label{sec:thirteen-families}
+
+Let $\SigZero(\kappa)$ be the subspace of points in the cube with
+finite support. It is dense. The points with at most $n$ nonzero bits
+form a closed subspace of the cube and hence are compact. So this
+space is Lindel\"of. A dense subset must collectively use every
+coordinate. Consequently
+\[
+           v(\SigZero(\kappa))=(o,\kappa,\kappa,o,\kappa,\kappa).
+\]
+When $\kappa\le\cont$ we can instead take a countable dense subspace of the cube.
+Its vector is $(o,o,\kappa,o,\kappa,o)$, by
+\cref{prop:operators}. For $\kappa\le\lambda\le2^\kappa$ we can
+also form $\SigZero(\kappa)\times\Cant^\lambda$. Its density is
+$\kappa$ and its character is $\lambda$. It is $\sigma$-compact and
+is dense in a cube. This gives
+\[
+                (o,\kappa,\lambda,o,\lambda,2^\lambda).
+\]
+
+A different product, $F(\kappa)\times\Cant^{2^\kappa}$, has vector
+\[
+       (\kappa,\kappa,2^\kappa,o,2^\kappa,2^{2^\kappa}).
+\]
+The first projection forces cellularity at least $\kappa$, and the
+density bound for the cube gives the reverse inequality. The same
+vector occurs on the Stone--\v{C}ech compactification of a discrete
+space in the familiar examples of the next chapter.
+
+\section{Two ways to increase density}
+
+Let $X$ be infinite Hausdorff, of size $\kappa$. The Alexandroff
+duplicate $\AD(X)$ has two copies of $X$, the upper one isolated.
+At a lower point $x$ take both copies of a neighbourhood of $x$
+and delete the upper copy of $x$. This gives
+\[
+ v(\AD(X))=(\kappa,\kappa,\max\{\kappa,w(X)\},L(X),\chi(X),\kappa).
+\]
+Indeed the lower copy is closed. Cover it by at most $L(X)$ basic
+neighbourhoods refining a given cover. Upstairs at worst one point
+per chosen neighbourhood is left to cover. The local bases downstairs
+have the same sizes as before, and taking their union and adjoining
+the isolated singletons gives the weight bound. The upper copy
+forces the cellularity and hence also the density.
+
+In the Pixley--Roy construction $\PR(X)$ the points are finite sets.
+For an open $V$ containing the finite set $F$ take
+\[
+         [F,V]=\{G:F\subseteq G\subseteq V,\ G\text{ finite}\}
+\]
+as a basic neighbourhood of $F$ \cite{pixley-roy-1969,daniels-1982}.
+It takes only $\Tone$ to make this space Hausdorff. A point of one
+finite set missing from the other can be excluded from the latter's
+neighbourhood. The singleton sets form a closed discrete subspace.
+If the empty set is included it is isolated. Thus
+\[
+         d=w=L=|\PR(X)|=\kappa
+         \quad\text{when } w(X)\le\kappa .
+\]
+Here a dense family must cover $X$, and the weight estimate follows
+by using finite unions of basic open sets for $V$. Also
+\[
+        c(\PR(X))\le w(X),\qquad \chi(\PR(X))\le\chi(X).
+\]
+For the first bound shrink each $V$ to a finite union as above.
+Two intervals with the same shrunk upper endpoint contain the union
+of their lower endpoints in common. For the second use a local
+base at each of the finitely many points. Thus on a subspace of
+the real line we can raise the density all the way to the size
+of the space while keeping cellularity and character countable.
+
+\section{Modifying the line}
+
+Take any infinite $\kappa\le\cont$. A set of $\kappa$ reals in the
+usual topology has vector $(o,o,o,o,o,\kappa)$. In the lower limit
+topology it has vector $(o,o,\kappa,o,o,\kappa)$
+\cite{sorgenfrey-1947,heath-michael-1971}. Indeed the argument of
+\cref{ch:overview} for Lindel\"ofness works on every subspace.
+To see separability take a countable dense set for the ordinary
+topology on the subspace. Add all points isolated on the right.
+There are only countably many, by disjointness of their right-hand
+gaps. The result meets every nonempty relatively open interval
+of the form $[a,b)$. Distinct left endpoints in the subspace
+must still admit distinct basic neighbourhoods.
+
+Keep instead the rational points strictly above the horizontal axis
+in the plane, and $\kappa$ points on the axis. Around an axis
+point take that point and an open disc tangent to the axis there,
+intersected with our set. Use ordinary neighbourhoods elsewhere
+\cite{steen-seebach-2e}. The result has vector
+$(o,o,\kappa,\kappa,o,\kappa)$. The axis is closed discrete,
+the points above it are dense, and discs of radii $1/n$ give the
+required countable local bases.
+
+\section{A single point of large character}
+\label{sec:filters}
+
+On a discrete set of size $\kappa$ take $\lambda$ independent sets
+as in \cref{thm:indep-family}, where $o\le\lambda\le 2^\kappa$.
+Adjoin a point with basic neighbourhoods obtained by taking a finite
+intersection of these sets, deleting finitely many points, and
+adjoining the new point. Finite deletions ensure Hausdorff separation.
+Refine any local base to sets of this form. Every independent set
+must figure in some finite intersection used, since an intersection
+omitting it contains $\kappa$ points outside it. In particular for
+$\lambda=2^\kappa$ we obtain
+\[
+         (\kappa,\kappa,2^\kappa,\kappa,2^\kappa,\kappa).
+\]
+The complement of a single generator is a closed discrete set of
+size $\kappa$.
+
+We can also keep density countable while raising character above
+the continuum. Use the whole tangent-disc plane and impose the same
+condition on the axis trace of neighbourhoods of one new point,
+with $\kappa=\cont$ and $\lambda=2^\cont$. The trace on the plane
+must be open. Any prescribed filter member is possible on the axis,
+by including the entire upper half-plane. Hence the local base
+argument still applies. For separation from an upper point one
+may confine all tangent discs to a narrow strip. To separate from
+an axis point $x$, omit $x$ and choose the disc at each $y\ne x$
+small enough to miss the unit tangent disc at $x$. This works
+because a tangent disc of radius $r$ at $y$ misses that open
+disc if $4r\le (x-y)^2$. The rational upper points are still dense.
+The result is Hausdorff and
+\[
+                    (o,o,2^\cont,\cont,2^\cont,\cont)
+\]
+is its vector. The regular-space bound $w\le 2^d$ fails.
+
+A related construction retains all principal ultrafilters on
+$\kappa$ as isolated points and gives a free ultrafilter $p$ the
+neighbourhoods $\{p\}\cup A$ with $A\in p$, identifying principal
+ultrafilters with their points. Distinct ultrafilters have disjoint
+members. The free ultrafilters form a closed discrete set of size
+$2^{2^\kappa}$, since every pattern on the independent family
+extends, together with the cofinite sets, to a free ultrafilter.
+Thus $c=d=\kappa$, $L=w=|X|=2^{2^\kappa}$ and $\chi\le2^\kappa$.
+Taking a sum with the first example in this section fixes the
+character at $2^\kappa$ and leaves all five other values unchanged.

@@ -1,0 +1,377 @@
+\chapter{What six numbers can miss}
+\label{ch:fifteen-examples}
+
+A local base at $x$ has to contain $x$ in every one of its members.
+A local $\pi$-base can use a nearby isolated point instead. How much
+can that freedom save? We shall find two compact Hausdorff spaces
+which agree on thirteen of our measurements. In one of them the
+freedom saves nothing. In the other it takes us from $2^\kappa$ down
+to $\kappa$.
+
+\section{Counting coordinates}
+\label{sec:example-cube}
+
+Continue to write $o=\aleph_0$. Let $C=\Cant^I$ where $|I|=\lambda$
+is infinite. In \cref{sec:combinatorial-engines} we saw that
+\[
+             v(C)=(o,\log\lambda,\lambda,o,\lambda,2^\lambda).
+\]
+We can recover all nine remaining values from three ways of making
+a coordinate indispensable.
+
+\begin{enumerate}
+\item Fix $x\in C$. Inside each member of a local $\pi$-base at $x$
+choose a nonempty basic cylinder. For every $i\in I$, the open set
+$\{y\in C\mid y(i)=x(i)\}$ contains one of these cylinders. The
+cylinder must specify $i$, even if it misses $x$. The finite sets
+of specified coordinates therefore cover $I$, so we need at least
+$\lambda$ cylinders.
+\item The vectors with just one nonzero coordinate form a discrete
+subspace of size $\lambda$. Requiring a $1$ at that coordinate
+isolates the vector in the subspace.
+\item The constant vector $\mathbf{1}$ lies in the closure of the
+set of finite-support vectors. A cylinder at $\mathbf{1}$ asks for
+only finitely many ones. If $\mathbf{1}$ still lies in the closure
+of a smaller family of these vectors, their supports must cover $I$.
+Thus the smaller family still has size at least $\lambda$.
+\end{enumerate}
+
+We have proved lower bounds on $\pichi$, $s$ and $t$. The bounds
+on spread give the same lower bound on $\hd$, $\hL$ and $\nw$ by
+\cref{thm:hasse-web}. To isolate $x$ by an intersection of open sets,
+shrink each to a cylinder containing $x$. Again every coordinate must
+be specified, for we could otherwise flip a bit and stay in the
+intersection. Consequently
+\[
+    \pichi=\piw=s=t=\hd=\hL=\nw=\psi=\lambda,\qquad e=o.
+\]
+For the last equality use compactness. In particular $\Cant^\cont$
+is separable and has a discrete subspace of size $\cont$. None of
+its uncountable discrete subspaces can be closed.
+
+\section{Two compact spaces with the same vector}
+\label{sec:example-beta}
+
+Take an infinite discrete space $D$ of size $\kappa$ and put
+$\lambda=2^\kappa$. Compare
+\[
+          P=F(\kappa)\times\Cant^\lambda,\qquad B=\beta D,
+\]
+where $\beta D$ is the Stone--\v{C}ech compactification. The preceding
+chapter calculated $v(P)$. To see where the two spaces differ, it
+helps to put the full calculation side by side.
+
+\begin{table}[ht]
+\centering
+\caption{The cube, its product with $F(\kappa)$ and $\beta D$,
+where $\lambda=2^\kappa$}
+\label{tab:cube-product-beta}
+\begin{tabular}{@{}lccc@{}}
+\toprule
+Measurement & $\Cant^\lambda$ & $P$ & $B$ \\
+\midrule
+$|X|$ & $2^\lambda$ & $2^\lambda$ & $2^\lambda$ \\
+$c$ & $o$ & $\kappa$ & $\kappa$ \\
+$d$ & $\log\lambda$ & $\kappa$ & $\kappa$ \\
+$L,e$ & $o$ & $o$ & $o$ \\
+$w,\nw,\chi,\psi$ & $\lambda$ & $\lambda$ & $\lambda$ \\
+$s,t,\hd,\hL$ & $\lambda$ & $\lambda$ & $\lambda$ \\
+$\piw,\pichi$ & $\lambda$ & $\lambda$ & $\kappa$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{Passing to an image}
+
+We will use two facts about a continuous surjection $f\colon X\to Y$.
+First, $s(Y)\le s(X)$. Choose one preimage of each point in a discrete
+subspace of $Y$. Pulling back the open sets that isolate those points
+shows that the chosen preimages form a discrete subspace.
+
+Second, if $f$ is closed then $t(Y)\le t(X)$. For $y\in\cl A$ the set
+$f[\cl{f^{-1}[A]}]$ is closed and contains $A$, so there is some
+$x\in\cl{f^{-1}[A]}$ over $y$. Choose $H\subseteq f^{-1}[A]$ with
+$|H|\le t(X)$ and $x\in\cl H$. Then $f[H]\subseteq A$ and continuity
+gives $y\in\cl{f[H]}$. In particular both inequalities apply to
+continuous surjections from compact spaces to Hausdorff spaces.
+
+Suppose now that $X$ is compact Hausdorff, $w(X)\le\lambda$ and $X$
+maps continuously onto $\Cant^\lambda$. We have just proved
+$s(X),t(X)\ge\lambda$. As for the cube, spread accounts for all three
+of $\hd,\hL,\nw$. Tightness gives $\chi\ge\lambda$. Here we can also
+recover $\psi$ from $\chi$.
+
+\begin{lemma}
+\label{lem:compact-psi-example}
+On a compact Hausdorff space $\psi=\chi$.
+\end{lemma}
+\begin{proof}
+Suppose $\bigcap_{i\in I} U_i=\{x\}$ with the $U_i$ open.
+By regularity choose open $V_i$ with
+$x\in V_i\subseteq\cl{V_i}\subseteq U_i$. For any open
+neighbourhood $W$ of $x$, the complements of the $\cl{V_i}$ cover
+the compact set $X\setminus W$. A finite subcover gives a finite
+intersection of $V_i$'s contained in $W$. These finite intersections,
+including the whole space for the empty intersection, form a local
+base of size at most $\max\{o,|I|\}$. The opposite inequality holds
+in every $\Tone$ space.
+\end{proof}
+
+The projection of $P$ onto the cube has one more useful property.
+It is open. Projecting a local $\pi$-base thus gives a local
+$\pi$-base at the image point, as we see by pulling back each
+neighbourhood to be tested. This proves $\pichi(P)\ge\lambda$,
+completing the middle column of \cref{tab:cube-product-beta}.
+
+\subsection{A base of clopen sets}
+
+Use the ultrafilter description of $B$. For $A\subseteq D$ put
+\[
+                  [A]=\{p\in B\mid A\in p\}.
+\]
+These sets form a clopen base. Intersections of two such sets and
+complements correspond to the same operations on their indices.
+Distinct ultrafilters are separated by complementary basic sets.
+If a cover by basic sets had no finite subcover, the complements of
+their indices would have the finite intersection property. Extending
+them to an ultrafilter would give an uncovered point. Thus $B$ is
+compact Hausdorff and $w(B)\le 2^\kappa=\lambda$.
+
+We can see a map onto the cube directly in this base. Take an
+independent family $(A_i)_{i<\lambda}$ on $D$ as in
+\cref{thm:indep-family}, and give $p$ a $1$ at $i$ precisely when
+$A_i\in p$. The map is continuous since the sets $[A_i]$ are clopen.
+Any assignment of bits prescribes a family of sets $A_i$ or
+$D\setminus A_i$ with the finite intersection property. An ultrafilter
+extending the family realises the assignment. This proves surjectivity
+and gives $|B|\ge 2^\lambda$. An ultrafilter is itself a subset of
+$\pow{D}$, so equality holds. The image argument and
+\cref{lem:compact-psi-example} now give the two rows of common values
+$\lambda$ in the table.
+
+Identify each $d\in D$ with the principal ultrafilter at $d$, an
+isolated point of $B$. Every nonempty $[A]$ contains such a point. Thus the
+$\kappa$ disjoint principal singletons form a $\pi$-base and
+$c=d=\piw=\kappa$. To see how many of these points one local
+$\pi$-base must reach, take an ultrafilter $p$ containing every set
+whose complement has size less than $\kappa$. Such a $p$ exists since
+a finite union of sets of size less than $\kappa$ has size less than
+$\kappa$, even for singular $\kappa$. Choose a principal point from
+each member of a local $\pi$-base at $p$. If the set $S$ of points
+chosen has size less than $\kappa$, then $[D\setminus S]$ is a
+neighbourhood of $p$ containing no member of that family.
+Hence $\pichi(B)=\kappa$.
+
+For $\kappa=o$ the two spaces are separable, have weight $\cont$
+and have $2^\cont$ points each. The space $\beta\N$ has a countable
+$\pi$-base. In $P$, even a local $\pi$-base at a single point has
+size at least $\cont$.
+
+\section{Removing the principal points}
+\label{sec:example-remainder}
+
+What becomes of the countable $\pi$-base of $\beta\N$ when we remove
+every point it used? The remainder $\N^*=\beta\N\setminus\N$ is closed,
+hence compact. Write $A^*=[A]\cap\N^*$ for $A\subseteq\N$. These
+clopen sets still form a base. Now $A^*$ is nonempty precisely when
+$A$ is infinite. In that case $A$ and all cofinite sets together
+extend to a free ultrafilter.
+
+Identify $\N$ with the set of finite binary strings. The initial
+segments of any one infinite string form an infinite subset. Two
+different strings have only finitely many initial segments in common.
+The corresponding sets in $\N^*$ are therefore pairwise disjoint and
+nonempty. This proves
+\[
+            \cont\le c\le d\le\piw\le w\le\cont .
+\]
+
+There is even a copy of $\beta\N$ in $\N^*$. Partition $\N$ into
+infinite sets $D_n$ and choose a free ultrafilter $p_n$ containing
+$D_n$ for each $n$. For $q\in\beta\N$ put
+\[
+        A\in j(q)\quad\Longleftrightarrow\quad
+        \{n\in\N\mid A\in p_n\}\in q .
+\]
+The operation on the right takes intersections to intersections and
+complements to complements, so $j(q)$ is an ultrafilter. It contains
+no finite set. The displayed formula gives continuity on basic sets.
+Testing it on $\bigcup_{n\in S}D_n$ recovers whether $S\in q$, proving
+injectivity. Compactness and Hausdorff separation give the embedding.
+
+Thus $|\N^*|=2^\cont$ and $t(\N^*)\ge\cont$, since tightness cannot
+increase on passing to a subspace. Indeed, closure in the subspace
+is the trace of closure in the whole space. Using
+\cref{thm:hasse-web,lem:compact-psi-example} we obtain
+\[
+     s=\hd=\hL=\nw=t=\chi=\psi=\cont,\qquad L=e=o .
+\]
+Only the local $\pi$-bases remain. The disjoint family alone tells us
+little about them. In a discrete space of size $\cont$ we would also
+have $c=\cont$, yet a single set would suffice at each point.
+To force many requirements on a \emph{single} point we use a whole
+array of disjoint families.
+
+\begin{theorem}[Bell--Kunen lower bound
+{\cite[p.~116]{hart-vanmill-1990-beta}}]
+\label{thm:remainder-pi-character}
+\[
+              \cf(\cont)\le\pichi(\N^*)\le\cont .
+\]
+In particular $\pichi(\N^*)=\cont$ whenever $\cont$ is regular.
+\end{theorem}
+\begin{proof}
+Index both rows and columns by infinite binary strings. We want
+clopen sets $U_{xy}$, disjoint within each row, such that every
+choice of one set per row has nonempty intersection.
+
+For this construction identify $\N$ with the set of pairs $(n,h)$
+where $n\in\N$ and $h$ maps the binary strings of length $n$ to
+themselves. Put
+\[
+     A_{xy}=\{(n,h)\mid h(x|_n)=y|_n\},
+     \qquad U_{xy}=A_{xy}^* .
+\]
+Here $x|_n$ is the initial string of length $n$. For
+fixed $x$ and distinct $y,z$, the two outputs differ for all
+sufficiently large $n$. Since each length gives only finitely many
+maps, $A_{xy}\cap A_{xz}$ is finite. This proves disjointness in the
+remainder. In finitely many distinct rows the input strings become
+pairwise distinct at all sufficiently large lengths. At each such
+length we can prescribe all the desired outputs simultaneously.
+The intersection of the corresponding subsets of $\N$ is therefore
+infinite. Compactness of $\N^*$ gives the required common point
+for a choice in all rows.
+
+Number the rows by the ordinals $\alpha<\cont$, taking $\cont$ as
+its initial ordinal. Also enumerate a base of nonempty sets as
+$(B_\xi)_{\xi<\cont}$. In row $\alpha$ choose a set $U_\alpha$
+containing none of the $B_\xi$ with $\xi<\alpha$. Each $B_\xi$ rules
+out at most one column, so this is possible. Take a point $p$ in
+all the chosen sets. Inside each member of a local $\pi$-base at $p$
+choose one $B_\xi$. For every $\alpha$, some member is contained
+in $U_\alpha$, so its chosen index satisfies $\xi\ge\alpha$.
+The chosen indices are unbounded in $\cont$. The least size of such
+an unbounded set is $\cf(\cont)$, proving the lower bound. The upper
+bound follows from $\pichi\le\piw$.
+\end{proof}
+
+The distinction between a base and a local $\pi$-base matters in the
+last step. We forced the indices to be unbounded. If $\cont$ is
+singular this argument alone leaves a gap between the two bounds.
+
+\section{One exceptional point on a countable set}
+\label{sec:example-countable}
+
+In the last two examples the underlying set is countably infinite
+and all but one point are isolated. The exceptional point $p$ is a
+limit of the isolated set, in the sense that it lies in its closure.
+We use the Arens--Fort and Appert spaces~\cite{steen-seebach-2e}.
+
+Here is the part of the computation they share. In any such $\Tone$
+space, all the singletons form a countable network and the isolated
+singletons form a countable $\pi$-base. By
+\cref{thm:hasse-web,thm:join-law} we have
+\[
+\begin{gathered}
+   |X|=c=d=L=\piw=\nw=\pichi=\psi=t=s=e=\hd=\hL=o,\\
+                          w=\chi .
+\end{gathered}
+\]
+The only remaining task is to find the size of a local base at $p$.
+
+\subsection{How far down a column?}
+
+In the Arens--Fort space take $\N\times\N$ and $p=(0,0)$. An open
+set containing $p$ must include a tail of each column
+$\{m\}\times\N$ with finitely many exceptional columns. Equivalently
+we have a local base
+\[
+   T(i,f)=\{p\}\cup\{(m,n)\mid m\ge i,\ n\ge f(m)\},
+      \qquad i\ge 1,\quad f\in\N^{\N} .
+\]
+Increasing $i$ lets us discard an arbitrary finite list of columns.
+
+Write $g\le^* f$ if $g(m)\le f(m)$ for all sufficiently large $m$.
+The \emph{dominating number} $\mathfrak d$ is the least size of a
+family $\mathcal F\subseteq\N^{\N}$ such that every $g\in\N^{\N}$ has
+$g\le^* f$ for some $f\in\mathcal F$. It satisfies
+$\aleph_1\le\mathfrak d\le\cont$. Indeed, a countable list
+$f_0,f_1,\ldots$ misses $g(m)=1+\max_{j\le m} f_j(m)$, and the whole
+of $\N^{\N}$ has cardinality $\cont$.
+
+For a dominating family $\mathcal F$, the sets $T(i,f)$ with
+$f\in\mathcal F$ still give a local base. Given $T(j,g)$ choose
+$f$ eventually dominating $g$, then take $i\ge j$ past every
+exception. Conversely, shrink each member of any local base to
+one of the sets $T(i,f)$. For every $g$ some such set lies in
+$T(1,g)$. Looking at $(m,f(m))$ for $m\ge i$ gives $g\le^* f$.
+It follows that
+\[
+           w(\text{Arens--Fort})=\chi(\text{Arens--Fort})=\mathfrak d .
+\]
+
+\subsection{How fast does the density tend to zero?}
+
+For $A\subseteq\N$ and $M\ge 1$ put
+\[
+   \rho_M(A)=\frac{|A\cap[0,M)|}{M},\qquad
+   \mathcal Z_0=\{A\subseteq\N\mid \lim_{M\to\infty}\rho_M(A)=0\}.
+\]
+The family $\mathcal Z_0$ contains the finite sets and is closed
+under subsets and finite unions. In Appert space the exceptional
+point is $0$, and its open neighbourhoods are the sets containing
+$0$ whose complements belong to $\mathcal Z_0$.
+
+Order $\mathcal Z_0$ by inclusion. Write $\operatorname{cof}(\mathcal Z_0)$
+for the least size of a family $\mathcal A\subseteq\mathcal Z_0$
+such that every member of $\mathcal Z_0$ is contained in one of
+$\mathcal A$. Such a cofinal family gives a local base by taking
+complements and restoring $0$. Conversely, complement each member
+of an open local base and adjoin $0$ to the result. These sets belong
+to $\mathcal Z_0$ and are cofinal there, since we can test the base
+on $\{0\}\cup(\N\setminus A)$ for every $A\in\mathcal Z_0$.
+
+\begin{proposition}
+\label{prop:appert-cofinality}
+\[
+   \mathfrak d\le w(\text{Appert})=\chi(\text{Appert})
+     =\operatorname{cof}(\mathcal Z_0)\le\cont .
+\]
+\end{proposition}
+\begin{proof}
+The upper bound follows from $\mathcal Z_0\subseteq\pow{\N}$.
+To complete the calculation we show that the rates of convergence
+obtained from any cofinal family dominate all functions in $\N^{\N}$.
+
+For $A\in\mathcal Z_0$ choose $f_A(n)\ge 1$ so that
+\[
+    M\ge f_A(n)\quad\Longrightarrow\quad
+           \rho_M(A)<\frac{1}{(n+1)^2+1}.
+\]
+Given $g\in\N^{\N}$, we want to delay convergence past $g(n)$ at
+each of these thresholds. Let $m(n)=1+\max_{j\le n}g(j)$ and set
+\[
+    a_n=(n+1)^2m(n),\qquad
+    H=\bigcup_{n\in\N}\bigl([a_n,a_n+m(n))\cap\N\bigr).
+\]
+At the end of block $n$, the block alone accounts for a fraction
+$1/((n+1)^2+1)$ of all numbers counted. Hence every $A\in\mathcal Z_0$
+containing $H$ satisfies $f_A(n)>a_n+m(n)>g(n)$.
+
+It remains to check that $H$ has density zero. For $M\ge a_0$ take
+$n$ largest with $a_n\le M$. The first $n+1$ blocks contribute at
+most $(n+1)m(n)$ points altogether, since $m$ is nondecreasing.
+Consequently
+\[
+           \rho_M(H)\le \frac{(n+1)m(n)}{a_n}=\frac1{n+1}.
+\]
+As $M$ tends to infinity so does $n$. Thus $H\in\mathcal Z_0$ and a
+member of the given cofinal family contains it. This proves the
+desired domination.
+\end{proof}
+
+The two local computations use different orders. Discarding finitely
+many columns in Arens--Fort leads directly to eventual domination.
+In Appert space we must cover every set of density zero by inclusion.
+The blocks show how the first requirement can be read from the second.

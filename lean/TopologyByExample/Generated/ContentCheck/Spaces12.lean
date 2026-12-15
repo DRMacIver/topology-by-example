@@ -16,6 +16,7 @@ public import TopologyByExample.Cardinals.CountableExtent
 public import TopologyByExample.Cardinals.CountableSpread
 public import TopologyByExample.Cardinals.StandardLongLex
 public import TopologyByExample.Cardinals.StandardMoreOrdinals
+public import TopologyByExample.Cardinals.StandardOrdinalFan
 public import TopologyByExample.Cardinals.StandardSimpleProducts
 public import TopologyByExample.Cardinals.StandardStoneCofinality
 public import TopologyByExample.Cardinals.StandardStoneHorizontal
@@ -25,6 +26,7 @@ public import TopologyByExample.Cardinals.StandardStoneValues
 public import TopologyByExample.Cardinals.StandardTail
 public import TopologyByExample.ForbiddenTriples.GamesExamples
 public import TopologyByExample.Operators.ClosedExtension
+public import TopologyByExample.Operators.CocountableRefinement
 public import TopologyByExample.Operators.CoreDuplicateTransfers
 public import TopologyByExample.Operators.CoreProductTransfers
 public import TopologyByExample.Operators.CountablePower
@@ -2928,6 +2930,9 @@ example : WeaklyLocallyCompactSpace TopologyByExample.VaughanSpace :=
 -- vaughan-space: zero-dimensional = true
 example : ZeroDimensionalSpace TopologyByExample.VaughanSpace :=
     TopologyByExample.VaughanSpace.instZeroDimensionalSpace
+-- vaughan-space: cardinality-aleph-one = true
+example : Cardinal.mk TopologyByExample.VaughanSpace = Cardinal.aleph 1 :=
+    TopologyByExample.Cardinals.Standard.mk_vaughan
 -- Result vaughan-space/colour-locally-constant: The colouring at $l$ is locally constant
 noncomputable example := @TopologyByExample.VaughanSpace.exists_colour_eq
 assert_standard_axioms TopologyByExample.VaughanSpace.exists_colour_eq

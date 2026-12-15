@@ -15,6 +15,7 @@ public import TopologyByExample.Cardinals.Basic
 public import TopologyByExample.Cardinals.Bridges
 public import TopologyByExample.Cardinals.CountableExtent
 public import TopologyByExample.Cardinals.Inequalities
+public import TopologyByExample.Cardinals.StandardCountArens
 public import TopologyByExample.Cardinals.StandardDominatingReal
 public import TopologyByExample.Cardinals.StandardLargeFans
 public import TopologyByExample.Cardinals.StandardLong
@@ -31,6 +32,7 @@ public import TopologyByExample.Cardinals.StandardStoneWilansky
 public import TopologyByExample.Cardinals.StandardTail
 public import TopologyByExample.Cardinals.StandardTreeProducts
 public import TopologyByExample.Operators.ClosedExtension
+public import TopologyByExample.Operators.CocountableRefinement
 public import TopologyByExample.Operators.CoreProductTransfers
 public import TopologyByExample.Operators.CountablePower
 public import TopologyByExample.Operators.HedgehogCone
@@ -406,6 +408,9 @@ example : TopologyByExample.Develop.Symmetrizable TopologyByExample.ArensSpace :
 -- arens-space: zero-dimensional = true
 example : ZeroDimensionalSpace TopologyByExample.ArensSpace :=
     TopologyByExample.ArensSpace.instZeroDimensionalSpace
+-- arens-space: first-countable = false
+example : ¬(FirstCountableTopology TopologyByExample.ArensSpace) :=
+    mt TopologyByExample.Cardinals.character_eq_aleph0_iff.mpr (ne_of_gt (lt_of_lt_of_le (lt_of_lt_of_le Cardinal.aleph0_lt_aleph_one TopologyByExample.Cardinals.Standard.aleph_one_le_dominating) TopologyByExample.Cardinals.Standard.arens_character.ge))
 -- Condition nonempty of arens-space
 example : Nonempty TopologyByExample.ArensSpace :=
     inferInstance

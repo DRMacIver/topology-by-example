@@ -13,6 +13,7 @@ series build tooling (`build.py`) for the *Topology by Example* monographs.
     *Topology by Example 2: Compact Hausdorff Spaces*.
   - **Volume 3:** `03-finite-t0-spaces/` —
     *Topology by Example 3: Finite T0 Spaces*.
+  - **Volume 4** is [*Cardinal Functions of Topological Spaces*](04-cardinal-functions/).
 - `monographs/companions/<slug>/` — standalone companion monographs
   (`status: companion`, no `volume` field) providing shared mathematical
   foundations for the series.

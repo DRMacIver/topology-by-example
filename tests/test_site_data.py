@@ -824,6 +824,12 @@ def test_cardinal_examples_and_finite_realisation(built):
     assert sum(all(v.exact or v.domain == "Undefined outside T₁" for v in p.values.values())
                for sid, p in tables.profiles.items() if built.site.c.spaces[sid].family) >= 51
     for sid, key, expected in (
+        ("appert-space", "character", "densityZeroCof"),
+        ("ordinal-fan", "weight", "ordinalFanCof"),
+        ("novak-space", "tightness", "c"),
+        ("novak-space-square", "weight", "c"),
+        ("tight-novak", "spread", "power"),
+        ("double-tight-novak", "lindelofDegree", "power"),
         ("line-power-set-many-origins", "extent", "power"),
         ("line-uncountably-many-origins", "lindelofDegree", "c"),
         ("arens-fort-space", "character", "dominating"),
@@ -839,3 +845,32 @@ def test_cardinal_examples_and_finite_realisation(built):
     grid = (built.out / "cardinals" / "index.html").read_text()
     assert 'id="finite-test"' in grid and "first occur at 47 points" in grid
     assert 'id="symbols"' in grid and "sepω(𝔠)" in grid
+
+
+@pytest.mark.integration
+def test_cardinal_questions_and_bounds(built):
+    tables = built.site.cardinals
+    fan = tables.profiles["countable-power-real-cofinite-fan"].values["tightness"]
+    assert (fan.lower.term, fan.upper.term) == ("boundingStar", "c")
+    assert fan.exact is None
+    for sid in ("tight-novak", "double-tight-novak"):
+        w = tables.profiles[sid].values["weight"]
+        assert (w.lower.term, w.upper.term) == ("power", "doublePower")
+        assert tables.profiles[sid].order.binary("weight-at-most-c") is False
+    for sid, questions in tables.questions.items():
+        html = space_html(built, sid)
+        for pid, _ in questions:
+            assert f'problems/{pid.lower()}.html"' in html, (sid, pid)
+    assert len({pid for qs in tables.questions.values() for pid, _ in qs}) >= 7
+
+
+@pytest.mark.integration
+def test_cardinal_monograph(built):
+    book = built.site.monograph_by_id["04-cardinal-functions"]
+    assert (book.volume, book.status) == (4, "series")
+    assert ("chapter", "Inequalities in ZFC") in built.site.monograph_outline(book)
+    for path in ("cardinals/index.html", "cardinals/classic-six.html", "monographs/cardinal-invariants.html"):
+        assert f'href="../{book.page_href}"' in (built.out / path).read_text(encoding="utf-8")
+    html = (built.out / book.page_href).read_text(encoding="utf-8")
+    assert 'href="../cardinals/classic-six.html"' in html
+    assert 'href="../cardinals/index.html"' in html

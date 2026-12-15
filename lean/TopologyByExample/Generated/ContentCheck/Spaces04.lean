@@ -17,6 +17,7 @@ public import TopologyByExample.Cardinals.StandardStoneCofinite
 public import TopologyByExample.Cardinals.StandardStoneHyper
 public import TopologyByExample.Cardinals.StandardTail
 public import TopologyByExample.Operators.ClosedExtension
+public import TopologyByExample.Operators.CocountableRefinement
 public import TopologyByExample.Operators.CofinitePoint
 public import TopologyByExample.Operators.CountablePower
 public import TopologyByExample.Operators.HedgehogCone
@@ -98,6 +99,7 @@ public import TopologyByExample.Spaces.RigidDendrite
 public import TopologyByExample.Spaces.RudinTree
 public import TopologyByExample.Spaces.Sphere
 public import TopologyByExample.Spaces.StationaryGraphQuotients
+public import TopologyByExample.Spaces.StoneCechNaturalsCofiniteArcs
 public import TopologyByExample.Spaces.SwingleProfiles
 public import TopologyByExample.Spaces.TwoLimitLattice
 public import TopologyByExample.Spaces.UltrafilterCofinite
@@ -2049,6 +2051,38 @@ example : Nonempty TopologyByExample.StationaryGraph.SpaceNotTS :=
     inferInstance
 -- Condition nontrivial of stationary-graph-double-quotient
 example : Nontrivial TopologyByExample.StationaryGraph.SpaceNotTS :=
+    inferInstance
+-- stone-cech-naturals-cofinite-arcs-x4
+noncomputable example : TopologicalSpace TopologyByExample.BetaNCofiniteArcs := inferInstance
+-- stone-cech-naturals-cofinite-arcs-x4: arc-connected = true
+example : TopologyByExample.ArcConnectedSpace TopologyByExample.BetaNCofiniteArcs :=
+    TopologyByExample.BetaNCofiniteArcs.arcConnectedSpace
+-- stone-cech-naturals-cofinite-arcs-x4: compact-open-basis = true
+example : PrespectralSpace TopologyByExample.BetaNCofiniteArcs :=
+    TopologyByExample.BetaNCofiniteArcs.prespectralSpace
+-- stone-cech-naturals-cofinite-arcs-x4: compact = true
+example : CompactSpace TopologyByExample.BetaNCofiniteArcs :=
+    TopologyByExample.BetaNCofiniteArcs.compactSpace
+-- stone-cech-naturals-cofinite-arcs-x4: contains-beta-nat = true
+example : TopologyByExample.ContainsBetaNat TopologyByExample.BetaNCofiniteArcs :=
+    TopologyByExample.BetaNCofiniteArcs.containsBetaNat
+-- stone-cech-naturals-cofinite-arcs-x4: f-space = true
+example : TopologyByExample.FSpace TopologyByExample.BetaNCofiniteArcs :=
+    TopologyByExample.BetaNCofiniteArcs.fSpace
+-- stone-cech-naturals-cofinite-arcs-x4: locally-arc-connected = true
+example : TopologyByExample.LocallyArcConnectedSpace TopologyByExample.BetaNCofiniteArcs :=
+    TopologyByExample.BetaNCofiniteArcs.locallyArcConnectedSpace
+-- stone-cech-naturals-cofinite-arcs-x4: t0 = true
+example : T0Space TopologyByExample.BetaNCofiniteArcs :=
+    TopologyByExample.BetaNCofiniteArcs.t0Space
+-- stone-cech-naturals-cofinite-arcs-x4: t1 = false
+example : ¬(T1Space TopologyByExample.BetaNCofiniteArcs) :=
+    TopologyByExample.BetaNCofiniteArcs.not_t1Space
+-- Condition nonempty of stone-cech-naturals-cofinite-arcs-x4
+example : Nonempty TopologyByExample.BetaNCofiniteArcs :=
+    inferInstance
+-- Condition nontrivial of stone-cech-naturals-cofinite-arcs-x4
+example : Nontrivial TopologyByExample.BetaNCofiniteArcs :=
     inferInstance
 -- swingle-power-global
 noncomputable example : TopologicalSpace TopologyByExample.SwinglePowerGlobal := inferInstance

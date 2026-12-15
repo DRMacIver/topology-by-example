@@ -71,7 +71,8 @@ theorem dominatingReal_le_of_finset {A : Type} [Infinite A] {F : Set (ℝ → Fi
 
 open NaturalsContinuumPower
 
-private theorem finite_codes {A : Type} (e : A ↪ unitInterval) (g : unitInterval → ℕ) :
+/-- A pointwise bound allows only finitely many members of the distance code. -/
+theorem finite_distance_codes {A : Type} (e : A ↪ unitInterval) (g : unitInterval → ℕ) :
     {a | ∀ i, distanceCode (e a) i ≤ g i}.Finite := by
   have hc : IsCompact {x : unitInterval → ℕ | ∀ i, x i ≤ g i} :=
     isCompact_pi_infinite (s := fun i ↦ Iic (g i)) fun i ↦ (finite_Iic _).isCompact
@@ -86,7 +87,7 @@ theorem exists_cofinal_finset {A : Type} (ha : #A ≤ 𝔠) :
   obtain ⟨i⟩ : Nonempty ((ℝ × unitInterval) ≃ ℝ) := Cardinal.eq.mp (by
     rw [mk_prod, lift_id, lift_id, mk_real, mk_unitInterval, mul_eq_self aleph0_le_continuum])
   obtain ⟨F, hf, he⟩ := exists_dominatingReal
-  let g (f : F) (t : ℝ) := (finite_codes e (fun u ↦ f.val (i (t, u)))).toFinset
+  let g (f : F) (t : ℝ) := (finite_distance_codes e (fun u ↦ f.val (i (t, u)))).toFinset
   refine ⟨range g, ?_, mk_range_le.trans_eq he⟩
   intro k
   obtain ⟨f, hF, hle⟩ := hf (fun r ↦ (k (i.symm r).1).sup

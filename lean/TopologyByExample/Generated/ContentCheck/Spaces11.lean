@@ -13,16 +13,20 @@ public import TopologyByExample.Cardinals.Basic
 public import TopologyByExample.Cardinals.CountableSpread
 public import TopologyByExample.Cardinals.Sizes
 public import TopologyByExample.Cardinals.StandardArens
+public import TopologyByExample.Cardinals.StandardCountNoetherian
 public import TopologyByExample.Cardinals.StandardExamples
+public import TopologyByExample.Cardinals.StandardForkPower
 public import TopologyByExample.Cardinals.StandardFortissimoExamples
 public import TopologyByExample.Cardinals.StandardOrdinalExtra
 public import TopologyByExample.Cardinals.StandardOrdinals
 public import TopologyByExample.Cardinals.StandardQualitative
+public import TopologyByExample.Cardinals.StandardSecondCountable
 public import TopologyByExample.Cardinals.StandardStoneCofinite
 public import TopologyByExample.Cardinals.StandardStoneHyper
 public import TopologyByExample.Cardinals.StandardStoneSplit
 public import TopologyByExample.ForbiddenTriples.GamesExamples
 public import TopologyByExample.Operators.ClosedExtension
+public import TopologyByExample.Operators.CocountableRefinement
 public import TopologyByExample.Operators.CofinitePoint
 public import TopologyByExample.Operators.CoreDuplicateTransfers
 public import TopologyByExample.Operators.CountablePower
@@ -1589,6 +1593,18 @@ example : TopologyByExample.PSpace TopologyByExample.ForkPower :=
 -- fork-power: second-category = false
 example : ¬(¬ IsMeagre (Set.univ : Set TopologyByExample.ForkPower)) :=
     fun h => h TopologyByExample.ForkPower.meagre
+-- fork-power: countable-pi-character = false
+example : ¬(TopologyByExample.CountablePiCharacter TopologyByExample.ForkPower) :=
+    mt TopologyByExample.Cardinals.piCharacter_eq_aleph0_iff.mpr (ne_of_gt (lt_of_lt_of_le (Cardinal.aleph0_lt_aleph_one) TopologyByExample.Cardinals.Standard.Fork.piCharacter_lower))
+-- fork-power: weight-at-most-c = true
+example : TopologyByExample.WeightAtMostContinuum TopologyByExample.ForkPower :=
+    TopologyByExample.Cardinals.weight_le_continuum_iff.mp (TopologyByExample.Cardinals.Standard.Fork.weight_bound.trans Cardinal.aleph_one_le_continuum)
+-- fork-power: lindelof = true
+example : LindelofSpace TopologyByExample.ForkPower :=
+    TopologyByExample.Cardinals.lindelofDegree_eq_aleph0_iff.mp (le_antisymm TopologyByExample.Cardinals.Standard.Fork.lindelof (TopologyByExample.Cardinals.aleph0_le_lindelofDegree _))
+-- fork-power: cardinality-aleph-one = true
+example : Cardinal.mk TopologyByExample.ForkPower = Cardinal.aleph 1 :=
+    TopologyByExample.Cardinals.Standard.Fork.size_eq
 -- Condition nonempty of fork-power
 example : Nonempty TopologyByExample.ForkPower :=
     inferInstance
@@ -2492,6 +2508,9 @@ example : ¬(TopologyByExample.Develop.Symmetrizable TopologyByExample.LineWithD
 -- line-with-doubled-rationals: t2 = false
 example : ¬(T2Space TopologyByExample.LineWithDoubledRationals) :=
     TopologyByExample.LineWithDoubledRationals.not_t2Space
+-- line-with-doubled-rationals: cardinality-c = true
+example : Cardinal.mk TopologyByExample.LineWithDoubledRationals = Cardinal.continuum :=
+    TopologyByExample.Cardinals.Standard.mk_doubledRationals
 -- Condition nonempty of line-with-doubled-rationals
 example : Nonempty TopologyByExample.LineWithDoubledRationals :=
     inferInstance
@@ -2609,6 +2628,9 @@ example : T1Space TopologyByExample.NoetherianMAD.Space :=
 -- noetherian-mad: unique-sequential-limits = false
 example : ¬(TopologyByExample.UniqueSequentialLimitsSpace TopologyByExample.NoetherianMAD.Space) :=
     TopologyByExample.MediumCluster10.noetherianMAD_not_uniqueSequentialLimitsSpace
+-- noetherian-mad: countable-pi-weight = false
+example : ¬(TopologyByExample.CountablePiWeight TopologyByExample.NoetherianMAD.Space) :=
+    mt TopologyByExample.Cardinals.piWeight_eq_aleph0_iff.mpr (ne_of_gt (lt_of_lt_of_le (Cardinal.aleph0_lt_continuum) TopologyByExample.Cardinals.Standard.noetherianMAD_piWeight))
 -- omega-one-doubled-limits
 noncomputable example : TopologicalSpace TopologyByExample.OmegaOneDoubledLimits := inferInstance
 -- omega-one-doubled-limits: collectionwise-hausdorff = false

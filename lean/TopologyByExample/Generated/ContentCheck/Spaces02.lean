@@ -19,6 +19,7 @@ public import TopologyByExample.Cardinals.Inequalities
 public import TopologyByExample.Cardinals.StandardDominatingOne
 public import TopologyByExample.Cardinals.StandardLong
 public import TopologyByExample.Cardinals.StandardMoreOrdinals
+public import TopologyByExample.Cardinals.StandardNovakTail
 public import TopologyByExample.Cardinals.StandardOmegaArens
 public import TopologyByExample.Cardinals.StandardOmegaArensValues
 public import TopologyByExample.Cardinals.StandardOnePoint
@@ -29,6 +30,7 @@ public import TopologyByExample.Cardinals.StandardStoneValues
 public import TopologyByExample.Cardinals.StandardTail
 public import TopologyByExample.Cardinals.StandardTailExamples
 public import TopologyByExample.Operators.ClosedExtension
+public import TopologyByExample.Operators.CocountableRefinement
 public import TopologyByExample.Operators.CoreOnePointTransfers
 public import TopologyByExample.Operators.CorePowerTransfers
 public import TopologyByExample.Operators.CountablePower
@@ -137,6 +139,7 @@ public import TopologyByExample.Spaces.TychonoffCorkscrew
 public import TopologyByExample.Spaces.UniformCorkscrewCone
 public import TopologyByExample.Spaces.UnitInterval
 public import TopologyByExample.Spaces.UniversalDendrite
+public import TopologyByExample.Spaces.WalledTwoEndedQuadrant
 public import TopologyByExample.Spaces.WheelAdditionalProperties
 public import TopologyByExample.Theorems.AlexandrovSpaces
 public import TopologyByExample.Theorems.AlphaProperties
@@ -3377,6 +3380,18 @@ example : WeaklyLocallyCompactSpace TopologyByExample.OmegaOneTailNovakIndiscret
 -- omega-one-tail-novak-indiscrete: lindelof = false
 example : ¬(LindelofSpace TopologyByExample.OmegaOneTailNovakIndiscrete) :=
     mt TopologyByExample.Cardinals.lindelofDegree_eq_aleph0_iff.mpr (ne_of_gt (lt_of_lt_of_le (Cardinal.aleph0_lt_aleph_one) TopologyByExample.Cardinals.Standard.lindelofDegree_tail.ge))
+-- omega-one-tail-novak-indiscrete: cardinality-2-to-c = true
+example : Cardinal.mk TopologyByExample.OmegaOneTailNovakIndiscrete = 2 ^ Cardinal.continuum :=
+    TopologyByExample.Cardinals.Standard.tailNovakIndiscrete_size
+-- omega-one-tail-novak-indiscrete: weight-at-most-c = true
+example : TopologyByExample.WeightAtMostContinuum TopologyByExample.OmegaOneTailNovakIndiscrete :=
+    TopologyByExample.Cardinals.weight_le_continuum_iff.mp (TopologyByExample.Cardinals.Standard.tailNovakIndiscrete_weight)
+-- omega-one-tail-novak-indiscrete: countable-spread = false
+example : ¬(TopologyByExample.CountableSpread TopologyByExample.OmegaOneTailNovakIndiscrete) :=
+    mt TopologyByExample.Cardinals.spread_eq_aleph0_iff.mpr (ne_of_gt (lt_of_lt_of_le (Cardinal.aleph0_lt_continuum) TopologyByExample.Cardinals.Standard.tailNovakIndiscrete_spread))
+-- omega-one-tail-novak-indiscrete: countable-pi-character = true
+example : TopologyByExample.CountablePiCharacter TopologyByExample.OmegaOneTailNovakIndiscrete :=
+    TopologyByExample.Cardinals.piCharacter_eq_aleph0_iff.mp (le_antisymm TopologyByExample.Cardinals.Standard.tailNovakIndiscrete_piCharacter (TopologyByExample.Cardinals.aleph0_le_piCharacter _))
 -- Condition nonempty of omega-one-tail-novak-indiscrete
 example : Nonempty TopologyByExample.OmegaOneTailNovakIndiscrete :=
     TopologyByExample.OmegaOneTailNovakIndiscrete.nonempty
@@ -4377,6 +4392,23 @@ example : Nonempty TopologyByExample.UltrafilterHalfCompactExtension :=
 -- Condition nontrivial of ultrafilter-half-compact-extension
 example : Nontrivial TopologyByExample.UltrafilterHalfCompactExtension :=
     TopologyByExample.UltrafilterHalfCompactExtension.nontrivial
+-- walled-two-ended-quadrant
+noncomputable example : TopologicalSpace TopologyByExample.WalledQuadrant := inferInstance
+-- walled-two-ended-quadrant: closed-retracts = true
+example : TopologyByExample.ClosedRetracts TopologyByExample.WalledQuadrant :=
+    TopologyByExample.WalledQuadrant.closedRetracts
+-- walled-two-ended-quadrant: path-connected = false
+example : ¬(TopologyByExample.PathPreconnectedSpace TopologyByExample.WalledQuadrant) :=
+    TopologyByExample.WalledQuadrant.not_pathPreconnectedSpace
+-- walled-two-ended-quadrant: semiregular = true
+example : TopologyByExample.SemiregularSpace TopologyByExample.WalledQuadrant :=
+    TopologyByExample.WalledQuadrant.semiregularSpace
+-- walled-two-ended-quadrant: unique-sequential-limits = false
+example : ¬(TopologyByExample.UniqueSequentialLimitsSpace TopologyByExample.WalledQuadrant) :=
+    TopologyByExample.WalledQuadrant.not_uniqueSequentialLimitsSpace
+-- Condition nonempty of walled-two-ended-quadrant
+example : Nonempty TopologyByExample.WalledQuadrant :=
+    inferInstance
 -- wazewski-universal-dendrite
 noncomputable example : TopologicalSpace TopologyByExample.UniversalDendriteConstruction.Space := inferInstance
 -- wazewski-universal-dendrite: arc-connected = true

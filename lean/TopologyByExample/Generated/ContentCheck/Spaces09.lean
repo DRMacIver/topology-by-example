@@ -15,14 +15,18 @@ public import TopologyByExample.Cardinals.CountableSpread
 public import TopologyByExample.Cardinals.Inequalities
 public import TopologyByExample.Cardinals.Sizes
 public import TopologyByExample.Cardinals.StandardCPlus
+public import TopologyByExample.Cardinals.StandardCountDuplicate
+public import TopologyByExample.Cardinals.StandardCountNoetherian
 public import TopologyByExample.Cardinals.StandardLong
 public import TopologyByExample.Cardinals.StandardQualitative
+public import TopologyByExample.Cardinals.StandardSecondCountable
 public import TopologyByExample.Cardinals.StandardSequentialFan
 public import TopologyByExample.Cardinals.StandardStoneHorizontal
 public import TopologyByExample.Cardinals.StandardStoneUniform
 public import TopologyByExample.Cardinals.StandardTail
 public import TopologyByExample.Cardinals.StandardTailExamples
 public import TopologyByExample.Operators.ClosedExtension
+public import TopologyByExample.Operators.CocountableRefinement
 public import TopologyByExample.Operators.CofinitePoint
 public import TopologyByExample.Operators.CoreDuplicateTransfers
 public import TopologyByExample.Operators.CorePowerTransfers
@@ -127,6 +131,7 @@ public import TopologyByExample.Spaces.MisraPart04
 public import TopologyByExample.Spaces.MisraPart05
 public import TopologyByExample.Spaces.OmegaOne
 public import TopologyByExample.Spaces.OmegaOnePower
+public import TopologyByExample.Spaces.OnePointCompactificationL2CocountableHedgehog
 public import TopologyByExample.Spaces.OpenNatBernsteinIndiscrete
 public import TopologyByExample.Spaces.OpenNatIndiscreteLoopCircle
 public import TopologyByExample.Spaces.PowerCardinalities
@@ -143,6 +148,7 @@ public import TopologyByExample.Spaces.RigidDendrite
 public import TopologyByExample.Spaces.SequentialFan
 public import TopologyByExample.Spaces.Sphere
 public import TopologyByExample.Spaces.SplitIntervalPseudoArc
+public import TopologyByExample.Spaces.SumOfFiniteIndiscreteSpaces
 public import TopologyByExample.Spaces.T1NonLocallyConnectedBiconnected
 public import TopologyByExample.Spaces.Telophase
 public import TopologyByExample.Spaces.TsabanDSpace
@@ -176,6 +182,7 @@ public import TopologyByExample.Theorems.CompactAbelian.ProductChars
 public import TopologyByExample.Theorems.CompactHausdorffProperties
 public import TopologyByExample.Theorems.CompactParacompactProfiles
 public import TopologyByExample.Theorems.CompactPathlessCone
+public import TopologyByExample.Theorems.CompactTests
 public import TopologyByExample.Theorems.CompactnessVariants
 public import TopologyByExample.Theorems.CompletelyNormalCoherent
 public import TopologyByExample.Theorems.ConeIntegers
@@ -424,6 +431,9 @@ example : T1Space TopologyByExample.AlmostDisjointNoetherianNat :=
 -- almost-disjoint-noetherian-nat: well-filtered = false
 example : ¬(TopologyByExample.WellFilteredSpace TopologyByExample.AlmostDisjointNoetherianNat) :=
     TopologyByExample.AlmostDisjointNoetherianNat.not_wellFilteredSpace
+-- almost-disjoint-noetherian-nat: countable-pi-weight = false
+example : ¬(TopologyByExample.CountablePiWeight TopologyByExample.AlmostDisjointNoetherianNat) :=
+    mt TopologyByExample.Cardinals.piWeight_eq_aleph0_iff.mpr (ne_of_gt (lt_of_lt_of_le (Cardinal.aleph0_lt_continuum) TopologyByExample.Cardinals.Standard.almostDisjoint_piWeight))
 -- Condition nonempty of almost-disjoint-noetherian-nat
 example : Nonempty TopologyByExample.AlmostDisjointNoetherianNat :=
     inferInstance
@@ -745,6 +755,12 @@ example : Nonempty TopologyByExample.CocountableFibre.RealSpace :=
     inferInstance
 -- cofinite-point-countable-branch-space
 noncomputable example : TopologicalSpace (TopologyByExample.CofinitePoint TopologyByExample.CountableCoreExample.Point) := inferInstance
+-- cofinite-point-countable-branch-space: second-countable = false
+example : ¬(SecondCountableTopology (TopologyByExample.CofinitePoint TopologyByExample.CountableCoreExample.Point)) :=
+    mt TopologyByExample.Cardinals.weight_eq_aleph0_iff.mpr (ne_of_gt (lt_of_lt_of_le (Cardinal.aleph0_lt_continuum) TopologyByExample.Cardinals.Standard.cofiniteBranch_weight))
+-- cofinite-point-countable-branch-space: countable-pi-weight = true
+example : TopologyByExample.CountablePiWeight (TopologyByExample.CofinitePoint TopologyByExample.CountableCoreExample.Point) :=
+    TopologyByExample.Cardinals.piWeight_eq_aleph0_iff.mp (TopologyByExample.Cardinals.Standard.cofiniteBranch_piWeight)
 -- Condition nonempty of cofinite-point-countable-branch-space
 example : Nonempty (TopologyByExample.CofinitePoint TopologyByExample.CountableCoreExample.Point) :=
     inferInstance
@@ -2220,6 +2236,32 @@ example : Nonempty TopologyByExample.OmegaOneTailHalfDisc :=
 -- Condition nontrivial of omega-one-tail-half-disc
 example : Nontrivial TopologyByExample.OmegaOneTailHalfDisc :=
     TopologyByExample.OmegaOneTailHalfDisc.nontrivial
+-- one-point-compactification-l2-cocountable-hedgehog
+noncomputable example : TopologicalSpace TopologyByExample.SatW2CocountableHedgehog.Space := inferInstance
+-- one-point-compactification-l2-cocountable-hedgehog: arc-connected = true
+example : TopologyByExample.ArcConnectedSpace TopologyByExample.SatW2CocountableHedgehog.Space :=
+    inferInstance
+-- one-point-compactification-l2-cocountable-hedgehog: compact = true
+example : CompactSpace TopologyByExample.SatW2CocountableHedgehog.Space :=
+    inferInstance
+-- one-point-compactification-l2-cocountable-hedgehog: k2-hausdorff = true
+example : TopologyByExample.CompactTests.KTwoHausdorff TopologyByExample.SatW2CocountableHedgehog.Space :=
+    inferInstance
+-- one-point-compactification-l2-cocountable-hedgehog: kc-space = false
+example : ¬(TopologyByExample.KCSpace TopologyByExample.SatW2CocountableHedgehog.Space) :=
+    TopologyByExample.SatW2CocountableHedgehog.not_kcSpace
+-- one-point-compactification-l2-cocountable-hedgehog: locally-arc-connected = true
+example : TopologyByExample.LocallyArcConnectedSpace TopologyByExample.SatW2CocountableHedgehog.Space :=
+    inferInstance
+-- one-point-compactification-l2-cocountable-hedgehog: t2 = false
+example : ¬(T2Space TopologyByExample.SatW2CocountableHedgehog.Space) :=
+    TopologyByExample.SatW2CocountableHedgehog.not_t2Space
+-- Condition nonempty of one-point-compactification-l2-cocountable-hedgehog
+example : Nonempty TopologyByExample.SatW2CocountableHedgehog.Space :=
+    inferInstance
+-- Condition nontrivial of one-point-compactification-l2-cocountable-hedgehog
+example : Nontrivial TopologyByExample.SatW2CocountableHedgehog.Space :=
+    inferInstance
 -- one-point-open-extension
 noncomputable example : TopologicalSpace (TopologyByExample.OpenExtension Unit) := inferInstance
 -- one-point-open-extension: subsingleton = false
@@ -2541,6 +2583,9 @@ example : ¬(TopologyByExample.CoreCompactSpace (TopologyByExample.SmythPowerdom
 -- smyth-powerdomain-rationals: countable = false
 example : ¬(Countable (TopologyByExample.SmythPowerdomain ℚ)) :=
     TopologyByExample.SmythPowerdomain.not_countable
+-- smyth-powerdomain-rationals: cardinality-c = true
+example : Cardinal.mk (TopologyByExample.SmythPowerdomain ℚ) = Cardinal.continuum :=
+    TopologyByExample.Cardinals.Standard.mk_smythRat
 -- Condition nonempty of smyth-powerdomain-rationals
 example : Nonempty (TopologyByExample.SmythPowerdomain ℚ) :=
     inferInstance
@@ -2554,6 +2599,23 @@ noncomputable example : TopologicalSpace (TopologyByExample.EuclSphere 2 × unit
 -- sphere-cylinder: homogeneous = false
 example : ¬(TopologyByExample.HomogeneousSpace (TopologyByExample.EuclSphere 2 × unitInterval)) :=
     TopologyByExample.Cylinders.sphere
+-- sum-of-indiscrete-spaces-of-all-finite-sizes
+noncomputable example : TopologicalSpace TopologyByExample.SatW2SumFiniteIndiscrete.Space := inferInstance
+-- sum-of-indiscrete-spaces-of-all-finite-sizes: finitely-many-orbits = false
+example : ¬(TopologyByExample.FinitelyManyOrbitsSpace TopologyByExample.SatW2SumFiniteIndiscrete.Space) :=
+    TopologyByExample.SatW2SumFiniteIndiscrete.not_finitelyManyOrbitsSpace
+-- sum-of-indiscrete-spaces-of-all-finite-sizes: open-orbits = true
+example : TopologyByExample.OpenOrbitsSpace TopologyByExample.SatW2SumFiniteIndiscrete.Space :=
+    inferInstance
+-- sum-of-indiscrete-spaces-of-all-finite-sizes: t1 = false
+example : ¬(T1Space TopologyByExample.SatW2SumFiniteIndiscrete.Space) :=
+    TopologyByExample.SatW2SumFiniteIndiscrete.not_t1Space
+-- Condition nonempty of sum-of-indiscrete-spaces-of-all-finite-sizes
+example : Nonempty TopologyByExample.SatW2SumFiniteIndiscrete.Space :=
+    inferInstance
+-- Condition nontrivial of sum-of-indiscrete-spaces-of-all-finite-sizes
+example : Nontrivial TopologyByExample.SatW2SumFiniteIndiscrete.Space :=
+    inferInstance
 -- three-closed-intervals
 noncomputable example : TopologicalSpace ((unitInterval ⊕ unitInterval) ⊕ unitInterval) := inferInstance
 -- three-closed-intervals: countable-dense-homogeneous = false

@@ -9,6 +9,7 @@ meta import TopologyByExample.Crosswalk.AssertDecl
 import TopologyByExample.Slices.BiconnectedPolishSpaces.StudyClassification
 import TopologyByExample.Axioms.TowerNumber
 import TopologyByExample.Operators.ClosedExtension
+import TopologyByExample.Operators.CocountableRefinement
 import TopologyByExample.Operators.CountablePower
 import TopologyByExample.Operators.HedgehogCone
 import TopologyByExample.Operators.OnePoint

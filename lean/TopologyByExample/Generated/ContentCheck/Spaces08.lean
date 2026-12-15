@@ -19,10 +19,13 @@ public import TopologyByExample.Cardinals.StandardExamples
 public import TopologyByExample.Cardinals.StandardLargeFans
 public import TopologyByExample.Cardinals.StandardLines
 public import TopologyByExample.Cardinals.StandardNatPower
+public import TopologyByExample.Cardinals.StandardNovakTail
+public import TopologyByExample.Cardinals.StandardScaleSizes
 public import TopologyByExample.Cardinals.StandardStoneValues
 public import TopologyByExample.Cardinals.StandardTail
 public import TopologyByExample.Cardinals.StandardTailExamples
 public import TopologyByExample.Operators.ClosedExtension
+public import TopologyByExample.Operators.CocountableRefinement
 public import TopologyByExample.Operators.CofinitePoint
 public import TopologyByExample.Operators.CoreOnePointTransfers
 public import TopologyByExample.Operators.CorePowerTransfers
@@ -91,6 +94,7 @@ public import TopologyByExample.Spaces.HighDimDispersionPolishSpace
 public import TopologyByExample.Spaces.IncidenceBases
 public import TopologyByExample.Spaces.IndiscretePair
 public import TopologyByExample.Spaces.KhalimskyFan
+public import TopologyByExample.Spaces.KhalimskyHedgehogOmegaOne
 public import TopologyByExample.Spaces.MichaelLine
 public import TopologyByExample.Spaces.MichaelLineTimesIrrationals
 public import TopologyByExample.Spaces.MillerNyikosBlowUpSpaces
@@ -961,6 +965,9 @@ example : TopologicalSpace.SeparableSpace TopologyByExample.OpenProblemLiteratur
 -- fitzpatrick-zhou-cdh-non-polish-metric: zero-dimensional = true
 example : ZeroDimensionalSpace TopologyByExample.OpenProblemLiteratureSpaces.FitzpatrickZhouCdhNonPolishMetric :=
     TopologyByExample.cdhMetric_zeroDimensional
+-- fitzpatrick-zhou-cdh-non-polish-metric: cardinality-aleph-one = true
+example : Cardinal.mk TopologyByExample.OpenProblemLiteratureSpaces.FitzpatrickZhouCdhNonPolishMetric = Cardinal.aleph 1 :=
+    TopologyByExample.Cardinals.Standard.fitzpatrickZhou_size
 -- Condition nonempty of fitzpatrick-zhou-cdh-non-polish-metric
 example : Nonempty TopologyByExample.OpenProblemLiteratureSpaces.FitzpatrickZhouCdhNonPolishMetric :=
     by nonempty_of_literal (TopologyByExample.OpenProblemLiteratureSpaces.fitzpatrickZhou_not_completelyMetrizable)
@@ -1212,6 +1219,32 @@ example : Nonempty TopologyByExample.KhalimskyFan :=
     inferInstance
 -- Condition nontrivial of khalimsky-fan
 example : Nontrivial TopologyByExample.KhalimskyFan :=
+    inferInstance
+-- khalimsky-hedgehog-omega-one
+noncomputable example : TopologicalSpace TopologyByExample.KhalimskyHedgehogOmegaOne := inferInstance
+-- khalimsky-hedgehog-omega-one: countable-chain-condition = false
+example : ¬(∀ S : Set (Set TopologyByExample.KhalimskyHedgehogOmegaOne), (∀ s ∈ S, IsOpen s ∧ s.Nonempty) → S.PairwiseDisjoint id → S.Countable) :=
+    TopologyByExample.KhalimskyHedgehogOmegaOne.not_countableChainCondition
+-- khalimsky-hedgehog-omega-one: hereditarily-paracompact = true
+example : TopologyByExample.HereditarilyParacompactSpace TopologyByExample.KhalimskyHedgehogOmegaOne :=
+    TopologyByExample.KhalimskyHedgehogOmegaOne.instHereditarilyParacompactSpace
+-- khalimsky-hedgehog-omega-one: lindelof = false
+example : ¬(LindelofSpace TopologyByExample.KhalimskyHedgehogOmegaOne) :=
+    TopologyByExample.KhalimskyHedgehogOmegaOne.not_lindelofSpace
+-- khalimsky-hedgehog-omega-one: strongly-connected = true
+example : TopologyByExample.StronglyConnectedSpace TopologyByExample.KhalimskyHedgehogOmegaOne :=
+    TopologyByExample.KhalimskyHedgehogOmegaOne.instStronglyConnectedSpace
+-- khalimsky-hedgehog-omega-one: t0 = true
+example : T0Space TopologyByExample.KhalimskyHedgehogOmegaOne :=
+    TopologyByExample.KhalimskyHedgehogOmegaOne.instT0Space
+-- khalimsky-hedgehog-omega-one: t1 = false
+example : ¬(T1Space TopologyByExample.KhalimskyHedgehogOmegaOne) :=
+    TopologyByExample.KhalimskyHedgehogOmegaOne.not_t1Space
+-- Condition nonempty of khalimsky-hedgehog-omega-one
+example : Nonempty TopologyByExample.KhalimskyHedgehogOmegaOne :=
+    inferInstance
+-- Condition nontrivial of khalimsky-hedgehog-omega-one
+example : Nontrivial TopologyByExample.KhalimskyHedgehogOmegaOne :=
     inferInstance
 -- klein-bottle
 noncomputable example : TopologicalSpace TopologyByExample.CWKleinBottle := inferInstance
@@ -1876,6 +1909,18 @@ example : WeaklyLocallyCompactSpace TopologyByExample.OmegaOneTailNovak :=
 -- omega-one-tail-novak: lindelof = false
 example : ¬(LindelofSpace TopologyByExample.OmegaOneTailNovak) :=
     mt TopologyByExample.Cardinals.lindelofDegree_eq_aleph0_iff.mpr (ne_of_gt (lt_of_lt_of_le (Cardinal.aleph0_lt_aleph_one) TopologyByExample.Cardinals.Standard.lindelofDegree_tail.ge))
+-- omega-one-tail-novak: cardinality-2-to-c = true
+example : Cardinal.mk TopologyByExample.OmegaOneTailNovak = 2 ^ Cardinal.continuum :=
+    TopologyByExample.Cardinals.Standard.tailNovak_size
+-- omega-one-tail-novak: weight-at-most-c = true
+example : TopologyByExample.WeightAtMostContinuum TopologyByExample.OmegaOneTailNovak :=
+    TopologyByExample.Cardinals.weight_le_continuum_iff.mp (TopologyByExample.Cardinals.Standard.tailNovak_weight)
+-- omega-one-tail-novak: countable-spread = false
+example : ¬(TopologyByExample.CountableSpread TopologyByExample.OmegaOneTailNovak) :=
+    mt TopologyByExample.Cardinals.spread_eq_aleph0_iff.mpr (ne_of_gt (lt_of_lt_of_le (Cardinal.aleph0_lt_continuum) TopologyByExample.Cardinals.Standard.tailNovak_spread))
+-- omega-one-tail-novak: countable-pi-character = true
+example : TopologyByExample.CountablePiCharacter TopologyByExample.OmegaOneTailNovak :=
+    TopologyByExample.Cardinals.piCharacter_eq_aleph0_iff.mp (le_antisymm TopologyByExample.Cardinals.Standard.tailNovak_piCharacter (TopologyByExample.Cardinals.aleph0_le_piCharacter _))
 -- Condition nonempty of omega-one-tail-novak
 example : Nonempty TopologyByExample.OmegaOneTailNovak :=
     TopologyByExample.OmegaOneTailNovak.nonempty

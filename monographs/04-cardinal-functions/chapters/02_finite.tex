@@ -1,0 +1,193 @@
+\chapter{The finite spectrum}
+\label{ch:finite}
+
+\section{A space with 93 points}
+
+One space in the catalogue has 93 points, a dense set of six points,
+an open cover requiring 42 members and a discrete subspace of size
+45. Each of these last three numbers is optimal. This raises a smaller
+question. How many points do we need to reproduce those three numbers?
+We will see that 46 cannot suffice, and that 47 will do.
+
+For this chapter all measurements are unfloored. We keep the subscript
+zero to emphasise the convention. Let $X$ be a finite space. The
+intersection $U_x$ of the open neighbourhoods of $x$ is itself open.
+Set $x\le y$ if $y\in U_x$. This is a preorder, and the open sets
+are exactly its upper sets. In particular, any two points with the
+same $U_x$ belong to precisely the same open sets. Identifying such
+points gives a poset $P$. Each element $p\in P$ carries a positive
+multiplicity $m(p)$, the size of its class in $X$. The space is
+$\Tzero$ exactly when all the multiplicities are one.
+
+We need the following six integers.
+\begin{center}
+\begin{tabular}{@{}cl@{}}
+\toprule
+$n$ & number of points of $X$, or $\sum_{p\in P}m(p)$ \\
+$r$ & number of elements of $P$ \\
+$a$ & number of maximal elements of $P$ \\
+$b$ & number of minimal elements of $P$ \\
+$q$ & width of $P$, the largest size of an antichain \\
+$e$ & number of minimal elements of multiplicity one \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\begin{theorem}[The six counts]
+\label{thm:six-counts}
+On a nonempty finite space the fifteen values are given by
+\[
+\begin{aligned}
+ |X| &= n,                     & w_0=\nw_0 &=r,\\
+ c_0=d_0=\piw_0 &= a,           & L_0 &=b,\\
+ s_0=\hd_0=\hL_0 &=q,           & e_0 &=e,\\
+ \chi_0=\pichi_0=t_0&=1. &&
+\end{aligned}
+\]
+On its domain $\Tone$, $\psi_0$ is zero for a single point and one
+for two or more points. On the empty space all fifteen values are zero.
+\end{theorem}
+
+\begin{proof}
+The $r$ distinct least neighbourhoods form a base. A network needs
+at least as many members. To see this, take one representative $x$ of
+each class and choose a network member $N_x$ with
+$x\in N_x\subseteq U_x$. If $N_x=N_y$, then $x\le y$ and $y\le x$,
+so the two representatives coincide. Thus there are at least $r$
+members in every network.
+
+Each maximal class is a minimal nonempty open set. These $a$ open
+sets are pairwise disjoint and every nonempty open set contains
+one of them. They form a $\pi$-base, and choosing one point in each
+gives a dense set. Conversely a dense set must meet them all, a
+$\pi$-base must contain them all, and no pairwise disjoint family of
+nonempty open sets can have more members.
+
+The principal upper sets of minimal elements form an irredundant
+cover. In any open cover, choosing one member covering each minimal
+class suffices. This gives $L_0=b$.
+
+A subspace is discrete exactly when it takes at most one point in
+each class and the occupied classes form an antichain. The largest
+one therefore has size $q$. The quotient poset of any subspace is
+the induced order on the occupied classes, since its least
+neighbourhoods are restrictions of those in $X$. Its maximal and
+minimal elements form antichains, so both hereditary values are at
+most $q$. The discrete subspace of size $q$ gives equality. Every
+point of a closed discrete subspace is closed in $X$. Conversely
+all closed points together form a closed discrete subspace, since
+every finite union of closed points is closed. The closed points are
+precisely those counted by $e$.
+
+At a point the least neighbourhood suffices both as a base and as
+a local $\pi$-base. If $x\in\overline A$ then $U_x$ meets $A$,
+and a single point of the intersection witnesses the closure.
+The empty set cannot witness the closure of a singleton at its point.
+Finite $\Tone$ spaces are discrete. An empty intersection gives the
+whole space, explaining the exceptional value for a singleton.
+The empty space requires no witnesses at all.
+\end{proof}
+
+\section{Which six counts occur?}
+
+Write $[E]$ for one if $E$ holds and zero otherwise. The two
+correction terms in the next theorem account for the two ends of
+a single chain.
+
+\begin{theorem}[Finite realisation]
+\label{thm:finite-realisation}
+Let $n>0$. The nonnegative integers $n,r,a,b,q,e$ occur as the six
+counts of a finite space if and only if
+\begin{align}
+ 1\le a\le q,\qquad &1\le b\le q, \label{eq:ab}\\
+ q+[a<q]+[b<q] &\le r, \label{eq:surplus}\\
+ e\le b,\qquad r+(b-e)&\le n, \label{eq:copies}\\
+ r<n &\implies e<r. \label{eq:extra}
+\end{align}
+In the $\Tzero$ case take $r=n$ and $e=b$. Only
+\cref{eq:ab,eq:surplus} then remain.
+\end{theorem}
+
+\begin{proof}
+Every nonempty finite poset has both maximal and minimal elements.
+Each set is an antichain, giving \cref{eq:ab}. Fix a largest antichain
+$A$. If $a<q$, some $x\in A$ has a point strictly above it, necessarily
+outside $A$. Similarly, if $b<q$, some $y\in A$ has a point strictly
+below it. If a single point $z$ did both jobs we would have
+$x<z<y$, impossible even when $x=y$. This proves \cref{eq:surplus}.
+
+Each of the $b-e$ minimal classes of multiplicity greater than one
+requires at least one additional point. If any point is repeated,
+at least one class fails to contribute to $e$. These observations
+give \cref{eq:copies,eq:extra}.
+
+For sufficiency construct $P$ first. Start with $q-1$ mutually
+incomparable points and a separate chain of $r-q+1$ points.
+Call its bottom $u$ and its top $v$. Designate $a-1$ of the
+incomparable points to remain maximal and put each of the others
+strictly below $v$. Designate $b-1$ to remain minimal and put
+each of the others strictly above $u$. The two designated sets
+may overlap. If either kind of extra comparison occurs then $u$
+and $v$ are distinct. The only possible new comparison forced by
+transitivity is $u<v$, already present.
+
+There are exactly $a$ maxima and $b$ minima. The chain and the
+$q-1$ singletons give the upper bound $q$ on width. Discard $u$
+from the chain if $b<q$ and $v$ if $a<q$. By \cref{eq:surplus}
+at least one element of the chain remains. It is incomparable with
+all $q-1$ outside points and completes an antichain of size $q$.
+
+Give each class one point and repeat $b-e$ distinct minimal
+classes once. If more points are needed, put all of them in any
+class outside the $e$ protected minimal classes. Such a class exists
+by \cref{eq:extra}. Pull back the upper sets of $P$ to get the
+required topology.
+\end{proof}
+
+\clearpage
+\section{The first occurrence}
+
+Return to $a=6$, $b=42$ and $q=45$. Both correction terms are one,
+so $r\ge47$. For $r=47$ use a chain of three points
+$u<z<v$ and 44 other points. Leave five of the 44 maximal, putting
+the remaining 39 below $v$. Leave 41 minimal, putting the remaining
+three above $u$. The 44 together with $z$ witness the width.
+Thus the required triple first occurs at 47 points, and lengthening
+the chain realises it at every larger size.
+
+\begin{center}
+\begin{tikzpicture}[x=1cm,y=1cm,
+ every node/.style={font=\small},
+ point/.style={circle,fill=linknavy,inner sep=2.4pt},
+ group/.style={rounded corners=3pt,draw=accentteal,fill=boxbg,
+               align=center,minimum height=8mm,inner xsep=7pt}]
+\node[point,label=left:$u$] (u) at (0,0) {};
+\node[point,label=left:$z$] (z) at (0,1.25) {};
+\node[point,label=left:$v$] (v) at (0,2.5) {};
+\node[group] (left) at (-3,2.5) {3 maximal points};
+\node[group] (right) at (3,0) {39 minimal points};
+\node[group] at (5.7,1.95) {2 isolated\\points};
+\draw[linknavy,thick] (u)--(z)--(v) (u)--(left) (v)--(right);
+\end{tikzpicture}
+
+\small The order increases upwards. A line to a box compares the
+single point with every point in that box. Points within a box
+are incomparable.
+\end{center}
+
+In this choice, the three maximal points above $u$ and the 39
+minimal points below $v$ are disjoint groups. Two points are both
+maximal and minimal. This gives
+\[
+ \underbrace{1+3+2}_{\text{maximal}}=6,\qquad
+ \underbrace{1+39+2}_{\text{minimal}}=42,\qquad
+ \underbrace{1+3+39+2}_{\text{antichain through }z}=45.
+\]
+
+Keeping 47 classes, we can ask for extent 40. This costs exactly two
+more points. Duplicate two minimal classes. Both cease to contribute
+a closed point, although the least number of members needed in the
+worst open cover stays 42. At the opposite extreme, if all $r$
+classes are minimal and $e=r$, no point can be added while keeping
+$r,a,b,q,e$ fixed. This is precisely the case excluded by
+\cref{eq:extra}.
