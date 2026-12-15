@@ -14,3 +14,4 @@ notes: >
   resulting space is path-connected, not arc-connected (`{inr 0, inr 1}` is a 2-point open
   neighborhood of `inr 1`), and retracts onto the Klein bottle, so its fundamental group contains
   the non-abelian fundamental group of the Klein bottle.
+points: 10

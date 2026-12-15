@@ -7,11 +7,7 @@ module
 
 public import TopologyByExample.OpenProblems.FrontierMined.Curated100Shard02
 public import TopologyByExample.OpenProblems.FrontierMined.Curated100Shard08
-import TopologyByExample.Spaces.BingPart01
-import TopologyByExample.Theorems.BingSupport
-import TopologyByExample.Theorems.CompactHausdorffDyadicTheorems
-import TopologyByExample.Theorems.CompactParacompactTransfers
-import TopologyByExample.Theorems.PolishSpacesOperators
+import TopologyByExample.Spaces.BingExampleHCone
 
 /-!
 # The cone over Bing's Example H: contractible, perfectly normal, not metacompact
@@ -33,29 +29,7 @@ public section
 
 namespace TopologyByExample.OpenProblems.Solutions.BingCone
 
-open FrontierMined
-
-/-- The uniform cone over Bing's Example H. -/
-private abbrev Space : Type := UniformCone BingExampleH.Space
-
-private theorem contractibleSpace : ContractibleSpace Space :=
-  PolishSpaces.uniformCone_contractible
-
-private theorem perfectlyNormalSpace : PerfectlyNormalSpace Space :=
-  UniformCone.perfectlyNormalSpace_iff.2 inferInstance
-
-private theorem simplyConnectedSpace : SimplyConnectedSpace Space :=
-  have := contractibleSpace
-  inferInstance
-
-/-- The cone over Bing's Example H is not metacompact: Example H is a closed subspace. -/
-private theorem not_metacompactSpace : ¬MetacompactSpace Space := fun _ ↦
-  BingExampleH.not_metacompactSpace UniformCone.isClosedEmbedding_base.metacompactSpace
-
-/-- The cone over Bing's Example H is not countably tight: Example H is a subspace. -/
-private theorem not_countablyTightSpace : ¬CountablyTightSpace Space := fun h ↦
-  BingSupport.h_not_tight (CompactHausdorff.countablyTight_of_isEmbedding (hct := h)
-    UniformCone.isClosedEmbedding_base.isEmbedding)
+open FrontierMined BingExampleHCone
 
 /-- TBE-OP-7342. The cone over Bing's Example H is contractible and perfectly normal but not
 metacompact. -/

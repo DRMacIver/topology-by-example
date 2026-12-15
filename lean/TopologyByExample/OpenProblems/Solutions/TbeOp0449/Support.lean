@@ -21,7 +21,7 @@ open Set Function
 
 namespace TopologyByExample.OpenProblems.Solutions.TbeOp0449
 
-open TbeOp3216 BoundedContinuousFunction
+open TbeOp3216 BoundedContinuousFunction TopologyByExample.CpLinear
 
 variable {X Y : Type} [TopologicalSpace X] [TopologicalSpace Y] [T35Space X]
 
@@ -65,7 +65,7 @@ theorem has_rows (T : CpSpace X → CpSpace Y) (ht : Continuous T) (hl : IsLinea
     let c := ((T f).val y - (T g).val y)⁻¹
     have hb := hs (linSmul c f) (linSmul c g)
       (fun j hj => by simpa [linSmul, hfg j hj] using hδ) y (by simp)
-    rw [hl.2, hl.2, ← mul_sub, inv_mul_cancel₀ (sub_ne_zero.mpr h), abs_one] at hb
+    rw [hl.2 c f, hl.2 c g, ← mul_sub, inv_mul_cancel₀ (sub_ne_zero.mpr h), abs_one] at hb
     exact lt_irrefl _ hb
   let L : C(X, ℝ) →ₗ[ℝ] ℝ :=
     { toFun := fun f => (T ⟨f, f.continuous⟩).val y

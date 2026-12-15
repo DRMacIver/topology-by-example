@@ -1,0 +1,18 @@
+problem_id: TBE-OP-0159
+resolution: disproved
+date: '2026-12-14'
+contributor: Evgenii Pavlov
+github: ep599
+agent: Codex
+model: GPT-6
+lean_declaration: TopologyByExample.OpenProblems.Solutions.Averages.not_lInvariant
+notes: >-
+  Add a copy of βℕ at each level of a countably compact space. The new
+  space has a sequence without a cluster point. Extend functions by
+  averaging over n+1 old points at level n. Functions vanishing on the
+  old space correspond to functions on the added copies vanishing at
+  infinity. A one-point compactification and an isolated point then
+  give a linear homeomorphism of the function spaces.
+  The extension and the inverse are continuous for pointwise convergence.
+  Inspired by Huang’s bounded-length argument (arXiv:2610.12131v1).
+points: 180

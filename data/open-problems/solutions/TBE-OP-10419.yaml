@@ -1,14 +1,16 @@
 problem_id: TBE-OP-10419
-resolved: true
-answer: "true"
 resolution: proved
-contributor: "David R. MacIver"
-github: "DRMacIver"
 date: "2026-12-14"
-agent: "Antigravity"
-model: "Gemini 4 Neon"
-lean_declaration: TopologyByExample.OpenProblems.Solutions.TbeOpOmegaOneOmegaTwoPGroup.curated100Frontier10419
-lean_file: lean/TopologyByExample/OpenProblems/Solutions/TbeOpOmegaOneOmegaTwoPGroup.lean
+contributor: "David R. MacIver"
+github: DRMacIver
+agent: "Claude Code"
+model: "Claude Opus 5.5"
+lean_declaration: TopologyByExample.OpenProblems.Solutions.CuratedWitnesses.FragaRodriguesGroup.op10419
 notes: >-
-  Witnessed in ZFC by TopologyByExample.OmegaOneOmegaTwoPGroup: the (aleph_1, aleph_2)
-  cocountable-co-aleph_1 Boolean topological P-group is a non-radial topological group with no nontrivial convergent sequences.
+  Witness: the Fraga-Rodrigues Hausdorff countably compact group topology on the free Abelian
+  group of rank c, with no nontrivial convergent sequence and a countable set with noncompact
+  closure. It is sequentially discrete; if it were radial it would be a countably compact T1
+  P-space, hence finite and compact, so it is not radial. An alternative ZFC witness, the non-radial topological P-group OmegaOneOmegaTwoPGroup
+  (TopologyByExample.OpenProblems.Solutions.TbeOpOmegaOneOmegaTwoPGroup.curated100Frontier10419),
+  was given independently in a later pull request.
+points: 10

@@ -14,3 +14,4 @@ notes: >-
   point inside it. Each stage is bounded, continuous on closed cells and injective on
   the skeleton; the stages stabilise on each closed cell, and the limit is continuous
   because a CW-complex has the weak topology.
+points: 60

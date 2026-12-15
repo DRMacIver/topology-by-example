@@ -9,3 +9,4 @@ lean_declaration: TopologyByExample.OpenProblems.Solutions.PerfectNormalCcc.op69
 notes: >-
   The union of a disjoint family of open sets is a countable union of closed sets. Each
   closed piece is countably compact and meets only finitely many members of the family.
+points: 60

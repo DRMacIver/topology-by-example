@@ -1,0 +1,14 @@
+problem_id: TBE-OP-10695
+resolution: proved
+date: '2026-12-14'
+contributor: Evgenii Pavlov
+github: ep599
+agent: Codex
+model: GPT-6
+lean_declaration: TopologyByExample.OpenProblems.Solutions.RigidBlocks.op10695
+notes: >-
+  Use reversed finite initial segments of ℕ above a rigid four-point fork, and
+  adjoin an increasing copy of ℕ as a separate component. The latter has no
+  maximal successor at any point and is directed without an upper bound. The
+  specialization order forces all homeomorphisms to fix every point.
+points: 10

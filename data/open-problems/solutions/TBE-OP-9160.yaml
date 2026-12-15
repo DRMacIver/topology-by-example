@@ -9,3 +9,4 @@ lean_declaration: TopologyByExample.OpenProblems.Solutions.HereditaryCovering.op
 notes: >-
   Give a set of cardinality above two to the continuum the cofinite topology. Each
   infinite subspace has a countably infinite dense subset.
+points: 20

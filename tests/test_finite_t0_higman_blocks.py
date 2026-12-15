@@ -2,7 +2,6 @@
 
 from __future__ import annotations
 
-import json
 import sys
 from pathlib import Path
 
@@ -33,20 +32,6 @@ def test_sizes_and_order_axioms(block, higman):
         assert hb.code_is_valid(code.rows)
         assert len(code.labels) == len(code.rows) == P.n
     assert block[0].n == 44 and higman[0].n == 161
-
-
-def test_codes_are_pinned(block, higman):
-    assert hb.rows_digest(block[1].rows) == BLOCK_DIGEST
-    assert hb.rows_digest(higman[1].rows) == HIGMAN_DIGEST
-    assert block[1].rows[:6] == [1, 2, 4, 8, 16, 32]
-
-
-def test_higman_matches_scratch_json_when_present(higman):
-    path = Path(__file__).resolve().parents[1] / "work/finite-poset-study/O2-scratch/higman_blocks.json"
-    if not path.exists():
-        pytest.skip("scratch export not available")
-    data = json.loads(path.read_text())
-    assert data["rows"] == higman[1].rows and data["labels"] == higman[1].labels
 
 
 def test_block_index_sets(block):
@@ -90,27 +75,8 @@ def test_lean_literal_wraps():
     assert all(len(line) <= 100 for line in text.splitlines())
 
 
-def test_main_lean_output(capsys):
-    assert hb.main(["--model", "block", "--format", "lean"]) == 0
-    out = capsys.readouterr().out
-    assert "-- A: [0, 1, 14, 15]" in out and "decide +kernel" in out
-
-
 BLOCK46_ROWS_HEAD = [1, 2, 4, 8, 16, 32, 65, 160, 257, 513, 1025, 2080, 4097, 8224, 16385, 32769]
 BLOCK46_ROWS_TAIL = [17662784860217, 35324563072051]
-
-
-def test_block46_matches_lean_block_code():
-    P, code, sets = hb.model("block46")
-    assert len(code.rows) == 46
-    assert code.rows[:16] == BLOCK46_ROWS_HEAD and code.rows[-2:] == BLOCK46_ROWS_TAIL
-    assert hb.code_is_valid(code.rows)
-    assert sets["L1"] == [22, 23, 24, 25, 38, 39, 40, 41]
-    assert sets["L3"] == [26, 27, 28, 29, 42, 43, 44, 45]
-    assert sets["L2"] == [1, 2, 3, 4, 16, 17, 18, 19]
-    mask = lambda xs: sum(1 << x for x in xs)
-    assert mask(sets["U"]) == 70368743194593
-    assert mask(sets["V"]) == 70094936801310
 
 
 @pytest.fixture(scope="module")

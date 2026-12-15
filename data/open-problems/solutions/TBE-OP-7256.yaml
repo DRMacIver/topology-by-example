@@ -9,3 +9,4 @@ lean_declaration: TopologyByExample.OpenProblems.Solutions.TbeOp6697.Middle.op72
 notes: >-
   Use the rigid tree of TBE-OP-6697 with 2^𝔠 nodes. A closed discrete set of size 2^𝔠 precludes
   weight at most continuum. The coarser metric topology and cardinal bound give realcompactness.
+points: 60
