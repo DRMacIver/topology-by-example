@@ -199,6 +199,10 @@ _INST_LINE_RE = re.compile(
 _IMPORT_LINE_RE = re.compile(
     r"^(?:public )?(?:meta )?import(?: all)? (TopologyByExample\.[A-Za-z0-9_.]+)"
 )
+_SECTION_LINE_RE = re.compile(
+    r"^(?:@\[.*?\]\s*)*(?:(?:public|private|noncomputable|meta)\s+)*"
+    r"section(?:\s+([A-Za-z0-9_.]+))?\s*$"
+)
 _TBE_REF_RE = re.compile(r"TopologyByExample(?:\.[A-Za-z0-9_']+)+")
 _DOTTED_REF_RE = re.compile(r"\b[A-Za-z_][A-Za-z0-9_']*(?:\.[A-Za-z_][A-Za-z0-9_']+)+")
 
@@ -235,7 +239,7 @@ def _hand_written_index(lean_dir: Path = LEAN_DIR):
                 for seg in m.group(1).split("."):
                     stack.append(("ns", seg))
                 continue
-            m = re.match(r"^section(?:\s+([A-Za-z0-9_.]+))?\s*$", s)
+            m = _SECTION_LINE_RE.match(s)
             if m:
                 stack.append(("sec", m.group(1)))
                 continue
