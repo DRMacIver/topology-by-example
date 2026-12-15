@@ -134,7 +134,7 @@ def test_differences_pinned(content, refs, cells):
 
 
 def test_generated_lean_up_to_date(content, refs):
-    expected, content_shards = render_content_files(content, refs.mathlib_crosswalk)
+    expected, content_shards = render_content_files(content, refs.mathlib_crosswalk, pibase=refs.pibase)
     assert GENERATED.is_file(), f"{GENERATED} is missing; run `uv run {GENERATOR}`"
     assert GENERATED.read_text(encoding="utf-8") == expected, (
         f"{GENERATED} is out of date; run `uv run {GENERATOR}` and then `lake build` in lean/"
@@ -193,3 +193,27 @@ def test_references_render(content):
     for refs in rendered.values():
         for r in refs:
             assert r.title, f"{r.source} has no bibliography entry"
+
+
+def test_pibase_theory(content, refs):
+    from topology_by_example.pibase_theory import deduce, replays
+
+    rules = replays(content, refs.pibase)
+    by_id = {r.uid: r for r in rules}
+    assert by_id.keys() == refs.pibase.theorems.keys()
+    assert sum(bool(r.support) for r in rules) >= 732
+    assert by_id["T000134"].conclusion == ("second-category", True)
+    assert by_id["T000315"].conclusion == ("second-category", False)
+    assert by_id["T000630"].hypotheses == (("t1", True), ("empty-space-property", False))
+    facts, conflicts = deduce(rules, {"locally-countable": True})
+    assert not conflicts
+    assert facts["countable-tightness"].value
+    assert facts["countable-tightness"].theorem == "T000186"
+    facts, conflicts = deduce([by_id["T000630"]], {"t1": True})
+    assert not conflicts and "has-closed-point" not in facts
+    facts, conflicts = deduce([by_id["T000630"]], {"t1": True, "has-closed-point": False})
+    assert not conflicts and facts["empty-space-property"].value
+    for rule in rules:
+        if not rule.support:
+            with pytest.raises(ValueError, match="no proof"):
+                rule.clause("X")

@@ -545,3 +545,34 @@ Read [the knowledge-tooling guide](../knowledge-tooling.md) and [the textbook-im
 - `tools/gen_field_guides.py` (`topology_by_example.field_guides`): generates compact,
   token-efficient orientation cheat-sheets (`operator-matrix.md`, `space-taxonomy.md`,
   `property-atlas.md`, `gaps-and-serendipity.md`) in `work/field-guides/`.
+
+## Replaying π-Base theorems
+
+`uv run python -m topology_by_example.pibase_theory` lists every theorem of
+the pinned snapshot in the canonical property vocabulary. Each entry includes
+its signed hypotheses and conclusion and the canonical theorem IDs supporting
+its Lean proof. Use `--missing` for queries without a proof. An empty support
+list means that the search did not find a proof from the available rules.
+It says nothing about the truth of the implication.
+
+`uv run python -m topology_by_example.pibase_theory --deduce locally-countable p-space`
+runs the canonical unit propagation engine restricted to the replayed implications.
+Prefix a property with `~` to negate it, quoting the argument in the shell.
+Assumptions are hypothetical. Each derived fact cites a π-Base theorem ID.
+The ordinary space profiles continue to cite the underlying canonical results.
+
+The generator translates property cross-ids with their signs, including the
+reversal between meagreness and second category. It allows an explicit
+nonemptiness hypothesis by translating it to the negation of emptiness.
+It excludes other side conditions and additional axioms. A SAT solver selects
+canonical implications. The proof generator specializes each one to the
+same space, derives literals by contradiction and splits into cases when
+propagation stalls. Lean checks each step. The source statements are never
+used as proof premises.
+
+After adding a canonical implication, regenerate with
+`uv run tools/gen_content_check.py` and build the library. For example,
+`TopologyByExample.Generated.ContentCheck.PiBase.T000186` proves the
+implication from local countability to countable tightness. The source
+statements are adapted from [π-Base/data](../../data/sources/pi-base/NOTICE.md)
+under CC BY 4.0.

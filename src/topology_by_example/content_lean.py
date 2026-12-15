@@ -781,7 +781,7 @@ def _render_shard_file(
 
 
 def render_content_files(
-    c: Content, mathlib_cw=None, lean_dir: Path = LEAN_DIR
+    c: Content, mathlib_cw=None, lean_dir: Path = LEAN_DIR, *, pibase=None
 ) -> tuple[str, dict[str, str]]:
     """Render the Lean check of ``content/`` across stably partitioned parallel shards.
 
@@ -1029,6 +1029,15 @@ def render_content_files(
                            ("Bases", "Bridges", "CountableExtent", "CountableSpread", "Density",
                             "FiniteProfileElementary", "FiniteProfileIndiscrete", "FiniteProfileOrders",
                             "FiniteProfilePresentation", "Qualitative", "Sizes")],
+        )
+
+    if pibase is not None:
+        from .pibase_theory import render_replays
+
+        mod = f"{GENERATED_MODULE}.PiBase"
+        shards[mod] = _render_shard_file(
+            mod, "pi-Base implications in the canonical vocabulary",
+            render_replays(c, pibase), lean_dir=lean_dir,
         )
 
     root_imports = "\n".join(f"public import {m}" for m in sorted(shards))
@@ -1803,7 +1812,7 @@ def main(argv: list[str] | None = None) -> int:
         print("\n".join(problems))
         print(f"{len(problems)} problem(s); not generating.")
         return 1
-    root_text, content_shards = render_content_files(c, refs.mathlib_crosswalk)
+    root_text, content_shards = render_content_files(c, refs.mathlib_crosswalk, pibase=refs.pibase)
     outputs = [(args.output, root_text)]
     expected_content_shard_paths: set[Path] = set()
     content_shard_dir = args.output.with_suffix("")

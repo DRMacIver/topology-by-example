@@ -2172,6 +2172,17 @@ public import TopologyByExample.Theorems.PerfectMetacompact
 public import TopologyByExample.Theorems.PerfectSecondCountableProduct
 public import TopologyByExample.Theorems.PerfectlyNormalCompact
 public import TopologyByExample.Theorems.PerfectlyNormalSigmaBasis
+public import TopologyByExample.Theorems.PiCharacter
+public import TopologyByExample.Theorems.PiCollection
+public import TopologyByExample.Theorems.PiCollectionMore
+public import TopologyByExample.Theorems.PiCompact
+public import TopologyByExample.Theorems.PiCountable
+public import TopologyByExample.Theorems.PiCut
+public import TopologyByExample.Theorems.PiDevelopments
+public import TopologyByExample.Theorems.PiFocal
+public import TopologyByExample.Theorems.PiGeneric
+public import TopologyByExample.Theorems.PiPartition
+public import TopologyByExample.Theorems.PiSeparation
 public import TopologyByExample.Theorems.PlaneBaire
 public import TopologyByExample.Theorems.PlaneChainCharts
 public import TopologyByExample.Theorems.PlaneChains

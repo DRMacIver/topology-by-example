@@ -305,6 +305,12 @@ public import TopologyByExample.Theorems.PerfectMetacompact
 public import TopologyByExample.Theorems.PerfectSecondCountableProduct
 public import TopologyByExample.Theorems.PerfectlyNormalSigmaBasis
 public import TopologyByExample.Theorems.PiBases
+public import TopologyByExample.Theorems.PiCollection
+public import TopologyByExample.Theorems.PiCollectionMore
+public import TopologyByExample.Theorems.PiCut
+public import TopologyByExample.Theorems.PiDevelopments
+public import TopologyByExample.Theorems.PiFocal
+public import TopologyByExample.Theorems.PiSeparation
 public import TopologyByExample.Theorems.PlaneBaire
 public import TopologyByExample.Theorems.PlaneClosedCover
 public import TopologyByExample.Theorems.PointGames
@@ -1179,6 +1185,10 @@ example (X : Type u) [TopologicalSpace X] :
 -- collapse-not-first-countable: Collapsing a set containing an infinite closed discrete set of non-interior points destroys first countability
 noncomputable example := @TopologyByExample.Collapse.not_firstCountableTopology
 assert_standard_axioms TopologyByExample.Collapse.not_firstCountableTopology
+-- collectionwise-hausdorff-locally-relatively-compact-alexandrov-t0-implies-normal: Normality of locally relatively compact collectionwise Hausdorff Alexandrov $T_0$ spaces
+example (X : Type u) [TopologicalSpace X] [TopologyByExample.CollectionwiseHausdorffSpace X] [TopologyByExample.LocallyRelativelyCompactSpace X] [AlexandrovDiscrete X] [T0Space X] :
+    NormalSpace X :=
+    TopologyByExample.normal_of_collectionwise_alexandrov
 -- collectionwise-normal-development-sigma-discrete-base: Sigma-discrete bases from collectionwise-normal developments
 noncomputable example := @TopologyByExample.sigmaDiscreteBase_of_development
 assert_standard_axioms TopologyByExample.sigmaDiscreteBase_of_development
@@ -1515,6 +1525,10 @@ assert_standard_axioms TopologyByExample.DendriteTheory.exists_interval_homeomor
 example (X : Type u) [TopologicalSpace X] (h1 : ∀ s : Set X, ¬ s.Countable → ∃ x, AccPt x (𝓟 s)) [TopologicalSpace.MetrizableSpace X] :
     ¬(Cardinal.mk X = 2 ^ Cardinal.continuum) :=
     (fun hn ↦ @TopologyByExample.ForbiddenTriples.T520 _ _ hn h1 inferInstance)
+-- countable-extent-normal-hausdorff-implies-collectionwise-normal: Normal Hausdorff spaces of countable extent are collectionwise normal
+example (X : Type u) [TopologicalSpace X] (h1 : ∀ s : Set X, ¬ s.Countable → ∃ x, AccPt x (𝓟 s)) (h2 : NormalSpace X ∧ T2Space X) :
+    TopologyByExample.CollectionwiseNormalSpace X :=
+    TopologyByExample.collectionwiseNormal_of_countableExtent h1 h2
 -- countable-extent-van-douwen-d-space-implies-lindelof: A space that has countable extent and is a D-space in the sense of van Douwen is Lindelöf
 example (X : Type u) [TopologicalSpace X] (h1 : ∀ s : Set X, ¬ s.Countable → ∃ x, AccPt x (𝓟 s)) (h2 : TopologyByExample.VanDouwenDSpace (X)) :
     LindelofSpace X :=
@@ -1858,6 +1872,10 @@ example (X : Type u) [TopologicalSpace X] [TopologyByExample.PunctiformSpace X] 
 example (X : Type u) [TopologicalSpace X] [TopologyByExample.CutPointSpace X] (h2 : TopologyByExample.FullyT4Space X ∧ T1Space X) :
     ¬(TopologyByExample.BasicallyDisconnectedSpace X) :=
     (fun hn ↦ @TopologyByExample.ForbiddenTriples.T089 _ _ hn inferInstance h2)
+-- cut-point-space-implies-has-closed-point: Cut-point spaces have a closed point
+example (X : Type u) [TopologicalSpace X] [TopologyByExample.CutPointSpace X] :
+    TopologyByExample.HasClosedPoint X :=
+    TopologyByExample.CutPointSpace.hasClosedPoint
 -- cut-point-space-implies-t0: Cut-point spaces are T₀
 example (X : Type u) [TopologicalSpace X] [TopologyByExample.CutPointSpace X] :
     T0Space X :=
@@ -1971,6 +1989,14 @@ assert_standard_axioms IsGδ.baireSpace_of_dense
 -- dense-open-refinement-baire: Declaring a dense Baire subspace open preserves the Baire property
 noncomputable example := @TopologyByExample.baireSpace_dense_refinement
 assert_standard_axioms TopologyByExample.baireSpace_dense_refinement
+-- developable-implies-subparacompact: Every developable space is subparacompact
+example (X : Type u) [TopologicalSpace X] [TopologyByExample.Develop.Developable X] :
+    TopologyByExample.SubparacompactSpace X :=
+    TopologyByExample.Develop.subparacompact
+-- developable-t0-implies-gdelta-diagonal: Every developable $T_0$ space has a $G_\delta$-diagonal
+example (X : Type u) [TopologicalSpace X] [TopologyByExample.Develop.Developable X] [T0Space X] :
+    IsGδ (Set.diagonal X) :=
+    TopologyByExample.Develop.diagonal
 -- developable-t1-implies-semimetrizable: Developable $T_1$ spaces are semimetrizable
 example (X : Type u) [TopologicalSpace X] [TopologyByExample.Develop.Developable X] [T1Space X] :
     TopologyByExample.Develop.Semi X :=
@@ -2278,6 +2304,10 @@ example (X : Type u) [TopologicalSpace X] [TopologyByExample.HasCofiniteTopology
 example (X : Type u) [TopologicalSpace X] [TopologyByExample.HasCutPoint X] [TopologicalSpace.PseudoMetrizableSpace X] :
     ¬(TopologyByExample.FSpace X) :=
     (fun hn ↦ @TopologyByExample.ForbiddenTriples.T223 _ _ hn inferInstance inferInstance)
+-- has-dispersion-point-at-least-three-points-implies-has-cut-point: Dispersion points in spaces of at least three points are cut points
+example (X : Type u) [TopologicalSpace X] [TopologyByExample.HasDispersionPoint X] (h2 : 3 ≤ Cardinal.mk X) :
+    TopologyByExample.HasCutPoint X :=
+    TopologyByExample.HasDispersionPoint.hasCutPoint h2
 -- has-dispersion-point-implies-well-filtered: Every space with a dispersion point is well-filtered
 example (X : Type u) [TopologicalSpace X] [TopologyByExample.HasDispersionPoint X] :
     TopologyByExample.WellFilteredSpace X :=
@@ -2294,6 +2324,10 @@ example (X : Type u) [TopologicalSpace X] [TopologyByExample.HasDispersionPoint 
 example (X : Type u) [TopologicalSpace X] [TopologyByExample.HasDispersionPoint X] [TopologyByExample.StronglyTwoHomogeneousSpace X] :
     TopologyByExample.LocalHomotopy.LCOne (X) :=
     Classical.byContradiction (fun hn ↦ @TopologyByExample.ForbiddenTriples.T744 _ _ inferInstance hn inferInstance)
+-- has-focal-point-implies-markov-rothberger: Spaces with a focal point are Markov Rothberger
+example (X : Type u) [TopologicalSpace X] [TopologyByExample.HasFocalPoint X] :
+    TopologyByExample.CoverGames.Wins .point .one .current X :=
+    TopologyByExample.HasFocalPoint.markovRothberger
 -- has-focal-point-implies-ultraconnected: Every space with a focal point is ultraconnected
 example (X : Type u) [TopologicalSpace X] [TopologyByExample.HasFocalPoint X] :
     TopologyByExample.UltraconnectedSpace X :=
@@ -3908,10 +3942,18 @@ example (X : Type u) [TopologicalSpace X] [TopologyByExample.RadialMore.Pseudo X
 example (X : Type u) [TopologicalSpace X] [TopologyByExample.PunctiformSpace X] (h2 : TopologyByExample.LocalHomotopy.SemiContractible (X)) :
     TopologyByExample.CountablyParacompactSpace X :=
     Classical.byContradiction (fun hn ↦ @TopologyByExample.ForbiddenTriples.T259 _ _ hn inferInstance h2)
+-- r0-has-isolated-point-connected-implies-subsingleton: A connected $R_0$ space with an isolated point is a singleton
+example (X : Type u) [TopologicalSpace X] [R0Space X] [TopologyByExample.HasIsolatedPoint X] [PreconnectedSpace X] :
+    Subsingleton X :=
+    TopologyByExample.subsingleton_of_r0_isolated_preconnected
 -- r0-van-douwen-d-space-implies-t1: A space that is R₀ and a D-space in the sense of van Douwen is T₁
 example (X : Type u) [TopologicalSpace X] [R0Space X] (h2 : TopologyByExample.VanDouwenDSpace (X)) :
     T1Space X :=
     Classical.byContradiction (fun hn ↦ @TopologyByExample.ForbiddenTriples.k12_1 _ _ inferInstance h2 hn)
+-- r1-hyperconnected-implies-indiscrete: Hyperconnected $R_1$ spaces are indiscrete
+example (X : Type u) [TopologicalSpace X] [R1Space X] [PreirreducibleSpace X] :
+    IndiscreteTopology X :=
+    TopologyByExample.indiscrete_of_r1_preirreducible
 -- r1-ultraparacompact-implies-completely-regular: A space that is R₁ and ultraparacompact is completely regular
 example (X : Type u) [TopologicalSpace X] [R1Space X] [TopologyByExample.UltraparacompactSpace X] :
     CompletelyRegularSpace X :=
@@ -4120,6 +4162,10 @@ example (X : Type u) [TopologicalSpace X] [TopologyByExample.SequentiallyDiscret
 example (X : Type u) [TopologicalSpace X] [TopologyByExample.SequentiallyDiscreteSpace X] (h2 : TopologyByExample.LocalHomotopy.WeakLocalSimple (X)) :
     ParacompactSpace X :=
     Classical.byContradiction (fun hn ↦ @TopologyByExample.ForbiddenTriples.T466 _ _ hn inferInstance h2)
+-- shrinking-hyperconnected-implies-ultraparacompact: Hyperconnected shrinking spaces are ultraparacompact
+example (X : Type u) [TopologicalSpace X] [TopologyByExample.ShrinkingSpace X] [PreirreducibleSpace X] :
+    TopologyByExample.UltraparacompactSpace X :=
+    TopologyByExample.HasFocalPoint.ultra_of_shrinking_hyperconnected
 -- shrinking-implies-normal: Shrinking spaces are normal
 example (X : Type u) [TopologicalSpace X] [TopologyByExample.ShrinkingSpace X] :
     NormalSpace X :=
