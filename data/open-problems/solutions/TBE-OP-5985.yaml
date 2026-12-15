@@ -1,0 +1,17 @@
+problem_id: TBE-OP-5985
+resolution: disproved
+date: "2026-12-14"
+contributor: Lucas Wiman
+github: lucaswiman
+agent: Claude Code
+model: Claude Opus 5.5
+lean_declaration: TopologyByExample.OpenProblems.Solutions.BroomCompactOpen.op5985
+notes: >-
+  No: composition fails at the identity. Left of x = 1/2 the segments of the broom are separated,
+  so reparametrising one segment in the coordinate s = 1/x, supported in a compact interval of
+  (2, infinity), is a homeomorphism. With L the origin together with the points of abscissa
+  1/(k+5) on the k-th segment and U the ball of radius 1/4, given a compact K the points of K with
+  abscissa in [rho/4, 1/2] have slopes bounded below; on a segment of smaller slope one push moves
+  the point of L to abscissa rho/2 inside the given neighbourhood and a second push, on a part of
+  the segment missing K, moves it to abscissa 2/7, out of U. Not checked by a human. Not claimed as
+  new.
