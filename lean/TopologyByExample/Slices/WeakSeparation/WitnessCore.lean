@@ -19,6 +19,7 @@ import TopologyByExample.Operators.CorePowerTransfers
 import TopologyByExample.Operators.CoreProductTransfers
 import TopologyByExample.Operators.CountablePower
 import TopologyByExample.Operators.GapTransfers
+import TopologyByExample.Operators.HedgehogCone
 import TopologyByExample.Operators.OnePoint
 public import TopologyByExample.Operators.OpenExtension
 import TopologyByExample.Operators.PointwiseFunctionSpace
@@ -37,6 +38,7 @@ public import TopologyByExample.Theorems.ArcConnectedness
 import TopologyByExample.Theorems.ArcTransfers
 import TopologyByExample.Theorems.BiconnectedT0
 import TopologyByExample.Theorems.BinaryCW
+import TopologyByExample.Theorems.BlockPermutations
 import TopologyByExample.Theorems.BoundedClosedHausdorff
 import TopologyByExample.Theorems.BouquetClassical
 import TopologyByExample.Theorems.CWComplexExclusions
@@ -123,6 +125,7 @@ public import TopologyByExample.Theorems.KCSquare
 import TopologyByExample.Theorems.KappaDowker.Basic
 import TopologyByExample.Theorems.KappaDowker.Cardinals
 import TopologyByExample.Theorems.KappaDowker.Normal
+import TopologyByExample.Theorems.Lawrence.PressingDown
 import TopologyByExample.Theorems.LinesWithOrigins
 import TopologyByExample.Theorems.LinkedFilterRecursion
 public import TopologyByExample.Theorems.LocalHomotopy
@@ -144,6 +147,7 @@ import TopologyByExample.Theorems.OpenProblemTheorems
 import TopologyByExample.Theorems.OrderCountablyMetacompact
 import TopologyByExample.Theorems.OrderSeqCompact
 import TopologyByExample.Theorems.OrderTopology
+import TopologyByExample.Theorems.PSpaceAnticompact
 public import TopologyByExample.Theorems.PSpaces
 import TopologyByExample.Theorems.PSpacesPermanence
 import TopologyByExample.Theorems.Paracompactness
@@ -1692,7 +1696,7 @@ set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
 @[nolint unusedArguments]
 theorem «conditional_rule.discrete-implies-locally-arc-connected» (X : Type _) [TopologicalSpace X] [DiscreteTopology X] :
-    TopologyByExample.LocallyArcConnectedSpace X :=
+    TopologyByExample.LocallyInjectivelyPathConnectedSpace X :=
   inferInstance
 
 -- Retain uniform template binders, including unused topology instances for cardinality rules.

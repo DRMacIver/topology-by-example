@@ -3661,7 +3661,7 @@ private theorem factSTM5TPIT2WOD : TopologyByExample.SoberSpace (sp2SMYRDSTGGI2)
   propLogicEZ2KJRZJYXM4 _ _ _ factB6T6DJ5BNQ7R Shared01.factMJPY54CSSNC7 («conditional_rule.sum-sober» (X := (TopologyByExample.DiscreteSourceCardinalities.OrdinalSpace)) (Y := (TopologyByExample.SmythPowerdomain ℚ)))
 private theorem factCXXLUOZRLN2C : ¬(AlexandrovDiscrete (sp2SMYRDSTGGI2)) :=
   propLogicFV2LFWBCLOWO _ _ _ Shared01.factNHX2GFBLT76M («conditional_rule.sum-alexandrov» (X := (TopologyByExample.DiscreteSourceCardinalities.OrdinalSpace)) (Y := (TopologyByExample.SmythPowerdomain ℚ)))
-private theorem factUCBVQCSKGZO2 : TopologyByExample.LocallyArcConnectedSpace TopologyByExample.DiscreteSourceCardinalities.OrdinalSpace :=
+private theorem factUCBVQCSKGZO2 : TopologyByExample.LocallyInjectivelyPathConnectedSpace TopologyByExample.DiscreteSourceCardinalities.OrdinalSpace :=
   propLogic2ONNXVYZFURY _ _ fact2THHJDDUCC6Q (fun _ ↦ «conditional_rule.discrete-implies-locally-arc-connected» (X := (TopologyByExample.DiscreteSourceCardinalities.OrdinalSpace)))
 private theorem fact6PCY3KSKJ4KI : LocallyPathConnectedSpace TopologyByExample.DiscreteSourceCardinalities.OrdinalSpace :=
   propLogic2ONNXVYZFURY _ _ factUCBVQCSKGZO2 (fun _ ↦ «conditional_rule.locally-arc-connected-implies-locally-path-connected» (X := (TopologyByExample.DiscreteSourceCardinalities.OrdinalSpace)))

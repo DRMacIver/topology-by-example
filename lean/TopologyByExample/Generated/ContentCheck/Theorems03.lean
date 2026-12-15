@@ -610,7 +610,7 @@ example (X : Type u) [TopologicalSpace X] [TopologyByExample.InjectivelyPathConn
     TopologyByExample.ArcConnectedSpace X :=
     TopologyByExample.EmbeddedArcs.of_arc
 -- arc-connected-zero-dimensional-implies-locally-simply-connected: A space that is arc connected and zero-dimensional is locally simply connected
-example (X : Type u) [TopologicalSpace X] [TopologyByExample.ArcConnectedSpace X] [ZeroDimensionalSpace X] :
+example (X : Type u) [TopologicalSpace X] [TopologyByExample.InjectivelyPathConnectedSpace X] [ZeroDimensionalSpace X] :
     TopologyByExample.LocalHomotopy.LocalSimple (X) :=
     Classical.byContradiction (fun hn ↦ @TopologyByExample.ForbiddenTriples.T656 _ _ inferInstance hn inferInstance)
 -- arc-like-fiber-diameter: Equivalent small-fibre conditions for arc-likeness
@@ -1183,7 +1183,7 @@ example (X : Type u) [TopologicalSpace X] [CompletelyNormalSpace X] [ExtremallyD
     Classical.byContradiction (fun hn ↦ @TopologyByExample.ForbiddenTriples.T255 _ _ inferInstance inferInstance hn)
 -- completely-normal-hausdorff-weakly-contractible-implies-arc-connected: A space that is completely normal Hausdorff and weakly contractible is arc connected
 example (X : Type u) [TopologicalSpace X] (h1 : CompletelyNormalSpace X ∧ T2Space X) (h2 : TopologyByExample.LocalHomotopy.WeakContractible (X)) :
-    TopologyByExample.ArcConnectedSpace X :=
+    TopologyByExample.InjectivelyPathConnectedSpace X :=
     Classical.byContradiction (fun hn ↦ @TopologyByExample.ForbiddenTriples.T162 _ _ hn h1 h2)
 -- completely-normal-strongly-connected-implies-ultranormal: A space that is completely normal and strongly connected is ultranormal
 example (X : Type u) [TopologicalSpace X] [CompletelyNormalSpace X] [TopologyByExample.StronglyConnectedSpace X] :
@@ -1575,7 +1575,7 @@ example (X : Type u) [TopologicalSpace X] [TopologyByExample.CountableSetsClosed
     Classical.byContradiction (fun hn ↦ @TopologyByExample.ForbiddenTriples.T301 _ _ inferInstance inferInstance hn)
 -- countable-sets-closed-locally-path-connected-implies-locally-embedded-arc-connected: A space that has all countable subsets closed and is locally path connected is locally connected by embedded arcs
 example (X : Type u) [TopologicalSpace X] [TopologyByExample.CountableSetsClosed X] [LocallyPathConnectedSpace X] :
-    TopologyByExample.EmbeddedArcs.Local X :=
+    TopologyByExample.LocallyArcConnectedSpace X :=
     Classical.byContradiction (fun hn ↦ @TopologyByExample.ForbiddenTriples.T583 _ _ inferInstance hn inferInstance)
 -- countable-sets-closed-proximal-implies-well-based: A space that has all countable subsets closed and is proximal is well-based
 example (X : Type u) [TopologicalSpace X] [TopologyByExample.CountableSetsClosed X] [TopologyByExample.ProximalSpace X] :
@@ -1868,7 +1868,7 @@ example (X : Type u) [TopologicalSpace X] [TopologyByExample.DyadicSpace X] :
     TopologyByExample.CompactHausdorff.dyadic_ccc
 -- dyadic-lc-implies-locally-arc-connected: A space that is dyadic and $LC$ is locally arc connected
 example (X : Type u) [TopologicalSpace X] [TopologyByExample.DyadicSpace X] (h2 : LocallyContractibleSpace (X)) :
-    TopologyByExample.LocallyArcConnectedSpace X :=
+    TopologyByExample.LocallyInjectivelyPathConnectedSpace X :=
     Classical.byContradiction (fun hn ↦ @TopologyByExample.ForbiddenTriples.T637 _ _ inferInstance h2 hn)
 -- dyadic-ultraparacompact-implies-totally-separated: A space that is dyadic and ultraparacompact is totally separated
 example (X : Type u) [TopologicalSpace X] [TopologyByExample.DyadicSpace X] [TopologyByExample.UltraparacompactSpace X] :
@@ -1876,7 +1876,7 @@ example (X : Type u) [TopologicalSpace X] [TopologyByExample.DyadicSpace X] [Top
     Classical.byContradiction (fun hn ↦ @TopologyByExample.ForbiddenTriples.T322 _ _ inferInstance hn inferInstance)
 -- eberlein-compact-weakly-contractible-implies-arc-connected: A space that is Eberlein compact and weakly contractible is arc connected
 example (X : Type u) [TopologicalSpace X] [TopologyByExample.EberleinCompactSpace X] (h2 : TopologyByExample.LocalHomotopy.WeakContractible (X)) :
-    TopologyByExample.ArcConnectedSpace X :=
+    TopologyByExample.InjectivelyPathConnectedSpace X :=
     Classical.byContradiction (fun hn ↦ @TopologyByExample.ForbiddenTriples.T155 _ _ hn inferInstance h2)
 -- embeddable-in-euclidean-space-implies-metrizable: Spaces embeddable in Euclidean space are metrizable
 example (X : Type u) [TopologicalSpace X] [TopologyByExample.EuclideanEmbeddable X] :
@@ -1907,7 +1907,7 @@ example (X : Type u) [TopologicalSpace X] [TopologyByExample.EmbeddableInRealLin
     ZeroDimensionalSpace X :=
     TopologyByExample.PolishSpaces.embeddableInRealLine_totallyPathDisconnected_zeroDimensional
 -- embedded-arc-connected-has-isolated-point-implies-omega-menger: A space that is connected by embedded arcs and has an isolated point is ω-Menger
-example (X : Type u) [TopologicalSpace X] [TopologyByExample.EmbeddedArcs.Connected X] [TopologyByExample.HasIsolatedPoint X] :
+example (X : Type u) [TopologicalSpace X] [TopologyByExample.ArcConnectedSpace X] [TopologyByExample.HasIsolatedPoint X] :
     TopologyByExample.CoverGames.Wins .omega .fin .sequence X :=
     Classical.byContradiction (fun hn ↦ @TopologyByExample.ForbiddenTriples.T093 _ _ inferInstance inferInstance hn)
 -- embedded-arc-connected-implies-arc-connected: Spaces connected by embedded arcs are arc connected
@@ -1915,11 +1915,11 @@ example (X : Type u) [TopologicalSpace X] [TopologyByExample.ArcConnectedSpace X
     TopologyByExample.InjectivelyPathConnectedSpace X :=
     TopologyByExample.EmbeddedArcs.arc
 -- embedded-arc-connected-ultraparacompact-implies-cozero-complemented: A space that is connected by embedded arcs and ultraparacompact is cozero complemented
-example (X : Type u) [TopologicalSpace X] [TopologyByExample.EmbeddedArcs.Connected X] [TopologyByExample.UltraparacompactSpace X] :
+example (X : Type u) [TopologicalSpace X] [TopologyByExample.ArcConnectedSpace X] [TopologyByExample.UltraparacompactSpace X] :
     TopologyByExample.CozeroComplementedSpace X :=
     Classical.byContradiction (fun hn ↦ @TopologyByExample.ForbiddenTriples.T516 _ _ hn inferInstance inferInstance)
 -- embedded-arc-connected-ultraparacompact-implies-k1-space: A space that is connected by embedded arcs and ultraparacompact is a $k_1$-space
-example (X : Type u) [TopologicalSpace X] [TopologyByExample.EmbeddedArcs.Connected X] [TopologyByExample.UltraparacompactSpace X] :
+example (X : Type u) [TopologicalSpace X] [TopologyByExample.ArcConnectedSpace X] [TopologyByExample.UltraparacompactSpace X] :
     CompactlyCoherentSpace X :=
     Classical.byContradiction (fun hn ↦ @TopologyByExample.ForbiddenTriples.T533 _ _ inferInstance hn inferInstance)
 -- embeds-in-w-group-symmetrizable-implies-well-based: A space that embeds in a topological $W$-group and is symmetrizable is well-based
@@ -2141,7 +2141,7 @@ example (X : Type u) [TopologicalSpace X] [TopologyByExample.HasDispersionPoint 
     Classical.byContradiction (fun hn ↦ @TopologyByExample.ForbiddenTriples.T173 _ _ hn inferInstance h2)
 -- has-dispersion-point-k-omega-3-space-implies-embedded-arc-connected: A space that has a dispersion point and is a $k_{\omega,3}$-space is connected by embedded arcs
 example (X : Type u) [TopologicalSpace X] [TopologyByExample.HasDispersionPoint X] (h2 : TopologyByExample.CompactTests.KOmega true X) :
-    TopologyByExample.EmbeddedArcs.Connected X :=
+    TopologyByExample.ArcConnectedSpace X :=
     Classical.byContradiction (fun hn ↦ @TopologyByExample.ForbiddenTriples.T821 _ _ hn inferInstance h2)
 -- has-dispersion-point-k-omega-3-space-implies-fixed-point-property: A space that has a dispersion point and is a $k_{\omega,3}$-space has the fixed-point property
 example (X : Type u) [TopologicalSpace X] [TopologyByExample.HasDispersionPoint X] (h2 : TopologyByExample.CompactTests.KOmega true X) :
@@ -2248,7 +2248,7 @@ example (X : Type u) [TopologicalSpace X] [TopologyByExample.HereditarilyRealcom
     TopologyByExample.SatC.stronglyKC_of_hereditarilyRealcompact
 -- hereditarily-realcompact-weakly-contractible-implies-arc-connected: A space that is hereditarily realcompact and weakly contractible is arc connected
 example (X : Type u) [TopologicalSpace X] [TopologyByExample.HereditarilyRealcompactSpace X] (h2 : TopologyByExample.LocalHomotopy.WeakContractible (X)) :
-    TopologyByExample.ArcConnectedSpace X :=
+    TopologyByExample.InjectivelyPathConnectedSpace X :=
     Classical.byContradiction (fun hn ↦ @TopologyByExample.ForbiddenTriples.T127 _ _ hn inferInstance h2)
 -- hereditarily-separable-implies-countable-extent: Every hereditarily separable space has countable extent
 example (X : Type u) [TopologicalSpace X] [TopologyByExample.HereditarilySeparableSpace X] :
@@ -2571,7 +2571,7 @@ example (X : Type u) [TopologicalSpace X] [TopologyByExample.LocallyArcConnected
     TopologyByExample.LocallyInjectivelyPathConnectedSpace X :=
     TopologyByExample.EmbeddedArcs.local_arc
 -- locally-embedded-arc-connected-ultraparacompact-implies-hereditarily-paracompact: A space that is locally connected by embedded arcs and ultraparacompact is hereditarily paracompact
-example (X : Type u) [TopologicalSpace X] [TopologyByExample.EmbeddedArcs.Local X] [TopologyByExample.UltraparacompactSpace X] :
+example (X : Type u) [TopologicalSpace X] [TopologyByExample.LocallyArcConnectedSpace X] [TopologyByExample.UltraparacompactSpace X] :
     TopologyByExample.HereditarilyParacompactSpace X :=
     Classical.byContradiction (fun hn ↦ @TopologyByExample.ForbiddenTriples.T269 _ _ hn inferInstance inferInstance)
 -- locally-euclidean-half-space-implies-locally-contractible: A space that is locally a Euclidean half-space is locally contractible

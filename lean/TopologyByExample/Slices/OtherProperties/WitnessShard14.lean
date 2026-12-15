@@ -10,6 +10,7 @@ import TopologyByExample.Slices.OtherProperties.WitnessShared01
 import TopologyByExample.Axioms.TowerNumber
 public import TopologyByExample.Operators.ClosedExtension
 import TopologyByExample.Operators.CountablePower
+import TopologyByExample.Operators.HedgehogCone
 import TopologyByExample.Operators.OnePoint
 public import TopologyByExample.Operators.OpenExtension
 public import TopologyByExample.Operators.PointBlowUp
@@ -78,6 +79,7 @@ public import TopologyByExample.Spaces.MisraPart03
 public import TopologyByExample.Spaces.MisraPart04
 public import TopologyByExample.Spaces.MisraPart05
 public import TopologyByExample.Spaces.ModifiedTelophase
+public import TopologyByExample.Spaces.NiemytzkiOver
 public import TopologyByExample.Spaces.NiemytzkiPlane
 public import TopologyByExample.Spaces.NovakCompleteNormal
 public import TopologyByExample.Spaces.NovakNotNormal
@@ -107,6 +109,7 @@ public import TopologyByExample.Spaces.TsabanDSpace
 import TopologyByExample.Theorems.AlexandrovSpaces
 import TopologyByExample.Theorems.ArcConnectedness
 import TopologyByExample.Theorems.ArcTransfers
+import TopologyByExample.Theorems.BlockPermutations
 import TopologyByExample.Theorems.BoundedClosedHausdorff
 import TopologyByExample.Theorems.CWComplexProperties
 import TopologyByExample.Theorems.CauchySequenceCompletion
@@ -156,6 +159,7 @@ import TopologyByExample.Theorems.IntervalGaps
 import TopologyByExample.Theorems.KappaDowker.Basic
 import TopologyByExample.Theorems.KappaDowker.Cardinals
 import TopologyByExample.Theorems.KappaDowker.Normal
+import TopologyByExample.Theorems.Lawrence.PressingDown
 import TopologyByExample.Theorems.LinesWithOrigins
 import TopologyByExample.Theorems.LinkedFilterRecursion
 import TopologyByExample.Theorems.LocalHomotopy
@@ -2414,7 +2418,7 @@ private theorem factSC4BOGV7H6ZI : ¬(T1Space (spGQ3W6TECSYPG)) :=
   propLogicBTI3WTX5LYSO _ _ factNNF4T365BGRY (fun _ ↦ «conditional_rule.t1-implies-t0» (X := (spGQ3W6TECSYPG)))
 private theorem factPNGJWAPWS7SC : LocallyPathConnectedSpace (spGQ3W6TECSYPG) :=
   propLogic4OFN7ABRPNTA _ _ _ Shared01.factWCLW334RI4F5 Shared01.factBIS6YPX2VV6W («conditional_rule.indiscrete-loop-blowup-locally-path-connected» (X := (TopologyByExample.RealsContinuumPower)))
-private theorem fact5Z4MWVH2PB44 : ¬(TopologyByExample.LocallyArcConnectedSpace (spGQ3W6TECSYPG)) :=
+private theorem fact5Z4MWVH2PB44 : ¬(TopologyByExample.LocallyInjectivelyPathConnectedSpace (spGQ3W6TECSYPG)) :=
   propLogicH7TRD26YR7U4 _ _ Shared01.factWCLW334RI4F5 («conditional_rule.indiscrete-loop-blowup-not-locally-arc-connected» (X := (TopologyByExample.RealsContinuumPower)))
 private theorem factRFEWCTKV2TK2 : ¬(T2Space (spGQ3W6TECSYPG)) :=
   propLogic4Y7JZ2XRXGXJ _ _ _ factPNGJWAPWS7SC fact5Z4MWVH2PB44 (fun _ _ ↦ «conditional_rule.hausdorff-locally-path-connected-implies-locally-arc-connected» (X := (spGQ3W6TECSYPG)))
@@ -2612,7 +2616,7 @@ private theorem fact7GJWY7KDPT7N : ¬(T1Space (spYD6LP6ENM3TR)) :=
   propLogicBTI3WTX5LYSO _ _ factYGFQ4AL5MWHR (fun _ ↦ «conditional_rule.t1-implies-t0» (X := (spYD6LP6ENM3TR)))
 private theorem fact2OXIF4L5WILF : LocallyPathConnectedSpace (spYD6LP6ENM3TR) :=
   propLogic4OFN7ABRPNTA _ _ _ factJZNFFCBTVAG7 Shared01.factWEEP3QAYIMAW («conditional_rule.indiscrete-loop-blowup-locally-path-connected» (X := (TopologyByExample.Niemytzki)))
-private theorem factYBYO4TQ73DXE : ¬(TopologyByExample.LocallyArcConnectedSpace (spYD6LP6ENM3TR)) :=
+private theorem factYBYO4TQ73DXE : ¬(TopologyByExample.LocallyInjectivelyPathConnectedSpace (spYD6LP6ENM3TR)) :=
   propLogicH7TRD26YR7U4 _ _ factJZNFFCBTVAG7 («conditional_rule.indiscrete-loop-blowup-not-locally-arc-connected» (X := (TopologyByExample.Niemytzki)))
 private theorem factYWINRP6RIN5S : ¬(T2Space (spYD6LP6ENM3TR)) :=
   propLogic4Y7JZ2XRXGXJ _ _ _ fact2OXIF4L5WILF factYBYO4TQ73DXE (fun _ _ ↦ «conditional_rule.hausdorff-locally-path-connected-implies-locally-arc-connected» (X := (spYD6LP6ENM3TR)))
@@ -2963,12 +2967,12 @@ private theorem factC5V7GQCXFAGW : TopologyByExample.PathPreconnectedSpace (Topo
   propLogicWMX6BNZH3T7U _ _ _ _ _ Shared01.factQOWFFPRJLLMP Shared01.factO6O3IZY6DCKV Shared01.factBCIWIBANWISA factKFDMPZBF5NJP («conditional_rule.wedge-path-connected» (X := (Topology.WithUpperSet TopologyByExample.OmegaOne)) (Y := (TopologyByExample.ClosedExtension (TopologyByExample.CocountableTopology ℝ))))
 private theorem factVVU4KGYMATLO : TopologyByExample.PathPreconnectedSpace (spZ6YCKF3AJBGC) :=
   propLogicX7EGJFB2ERZ6 _ _ _ fact5JLTKSCH6JFE factC5V7GQCXFAGW («conditional_rule.indiscrete-loop-blowup-path-connected» (X := (TopologyByExample.ClosedPointWedge (Topology.WithUpperSet TopologyByExample.OmegaOne) (TopologyByExample.ClosedExtension (TopologyByExample.CocountableTopology ℝ)))))
-private theorem factJG6AFY7ZM45C : ¬(TopologyByExample.ArcConnectedSpace (TopologyByExample.ClosedExtension (TopologyByExample.CocountableTopology ℝ))) :=
+private theorem factJG6AFY7ZM45C : ¬(TopologyByExample.InjectivelyPathConnectedSpace (TopologyByExample.ClosedExtension (TopologyByExample.CocountableTopology ℝ))) :=
   have _h2416 : Nonempty (TopologyByExample.CocountableTopology ℝ) := condition34TI6M2XTMHS
   propLogicR6E4PL2BOPDS _ («conditional_rule.closed-extension-not-arc-connected» (X := (TopologyByExample.CocountableTopology ℝ)))
-private theorem fact4LGIO5LF6EKV : ¬(TopologyByExample.ArcConnectedSpace (TopologyByExample.ClosedPointWedge (Topology.WithUpperSet TopologyByExample.OmegaOne) (TopologyByExample.ClosedExtension (TopologyByExample.CocountableTopology ℝ)))) :=
+private theorem fact4LGIO5LF6EKV : ¬(TopologyByExample.InjectivelyPathConnectedSpace (TopologyByExample.ClosedPointWedge (Topology.WithUpperSet TopologyByExample.OmegaOne) (TopologyByExample.ClosedExtension (TopologyByExample.CocountableTopology ℝ)))) :=
   propLogicK6LX43LYJ4IG _ _ _ _ _ Shared01.factQOWFFPRJLLMP Shared01.factO6O3IZY6DCKV factJG6AFY7ZM45C («conditional_rule.wedge-arc-connected» (X := (Topology.WithUpperSet TopologyByExample.OmegaOne)) (Y := (TopologyByExample.ClosedExtension (TopologyByExample.CocountableTopology ℝ))))
-private theorem factHTNXAEMRNIFM : ¬(TopologyByExample.ArcConnectedSpace (spZ6YCKF3AJBGC)) :=
+private theorem factHTNXAEMRNIFM : ¬(TopologyByExample.InjectivelyPathConnectedSpace (spZ6YCKF3AJBGC)) :=
   propLogicYLCJD2M3SVOD _ _ _ fact5JLTKSCH6JFE fact4LGIO5LF6EKV («conditional_rule.indiscrete-loop-blowup-arc-connected» (X := (TopologyByExample.ClosedPointWedge (Topology.WithUpperSet TopologyByExample.OmegaOne) (TopologyByExample.ClosedExtension (TopologyByExample.CocountableTopology ℝ)))))
 private theorem factZCV3JPYESPE2 : ¬(T2Space (spZ6YCKF3AJBGC)) :=
   propLogic4Y7JZ2XRXGXJ _ _ _ factVVU4KGYMATLO factHTNXAEMRNIFM (fun _ _ ↦ «conditional_rule.hausdorff-path-connected-implies-arc-connected» (X := (spZ6YCKF3AJBGC)))
@@ -3489,12 +3493,12 @@ private theorem factDKZ47J46GUA6 : ¬(T1Space (spAGEAMOX6AVPN)) :=
   propLogicBTI3WTX5LYSO _ _ factZ7JJA4CBHT7K (fun _ ↦ «conditional_rule.t1-implies-t0» (X := (spAGEAMOX6AVPN)))
 private theorem factBQ7VRR3JIL74 : TopologyByExample.PathPreconnectedSpace (spAGEAMOX6AVPN) :=
   propLogicX7EGJFB2ERZ6 _ _ _ factTMUYEMES2IAU Shared01.factYFK6SJWHWDDI («conditional_rule.indiscrete-loop-blowup-path-connected» (X := (TopologyByExample.ClosedPointWedge (TopologyByExample.IrrationalCoordinatePlane) (TopologyByExample.OpenExtension (TopologyByExample.UltrafilterTopology (Filter.hyperfilter ℕ))))))
-private theorem factMLZRBRHHSNPL : ¬(TopologyByExample.ArcConnectedSpace (TopologyByExample.OpenExtension (TopologyByExample.UltrafilterTopology (Filter.hyperfilter ℕ)))) :=
+private theorem factMLZRBRHHSNPL : ¬(TopologyByExample.InjectivelyPathConnectedSpace (TopologyByExample.OpenExtension (TopologyByExample.UltrafilterTopology (Filter.hyperfilter ℕ)))) :=
   have _h2925 : Nonempty (TopologyByExample.UltrafilterTopology (Filter.hyperfilter ℕ)) := conditionC7MFWB5R5L4I
   propLogicQA3ETDHLA3MO _ _ Shared01.factX7TPY52D5FOF («conditional_rule.open-extension-not-arc-connected-of-totally-path-disconnected» (X := (TopologyByExample.UltrafilterTopology (Filter.hyperfilter ℕ))))
-private theorem factDV3AI5FA5UQB : ¬(TopologyByExample.ArcConnectedSpace (TopologyByExample.ClosedPointWedge (TopologyByExample.IrrationalCoordinatePlane) (TopologyByExample.OpenExtension (TopologyByExample.UltrafilterTopology (Filter.hyperfilter ℕ))))) :=
+private theorem factDV3AI5FA5UQB : ¬(TopologyByExample.InjectivelyPathConnectedSpace (TopologyByExample.ClosedPointWedge (TopologyByExample.IrrationalCoordinatePlane) (TopologyByExample.OpenExtension (TopologyByExample.UltrafilterTopology (Filter.hyperfilter ℕ))))) :=
   propLogicNQLZIYIIQOQL _ _ _ _ _ Shared01.fact6VELJAIA7FLY Shared01.factBO2V7R7NLKDY factMLZRBRHHSNPL («conditional_rule.wedge-arc-connected» (X := (TopologyByExample.IrrationalCoordinatePlane)) (Y := (TopologyByExample.OpenExtension (TopologyByExample.UltrafilterTopology (Filter.hyperfilter ℕ)))))
-private theorem factGCCNAH4DEVKJ : ¬(TopologyByExample.ArcConnectedSpace (spAGEAMOX6AVPN)) :=
+private theorem factGCCNAH4DEVKJ : ¬(TopologyByExample.InjectivelyPathConnectedSpace (spAGEAMOX6AVPN)) :=
   propLogicYLCJD2M3SVOD _ _ _ factTMUYEMES2IAU factDV3AI5FA5UQB («conditional_rule.indiscrete-loop-blowup-arc-connected» (X := (TopologyByExample.ClosedPointWedge (TopologyByExample.IrrationalCoordinatePlane) (TopologyByExample.OpenExtension (TopologyByExample.UltrafilterTopology (Filter.hyperfilter ℕ))))))
 private theorem factABJZ7SC6XZUQ : ¬(T2Space (spAGEAMOX6AVPN)) :=
   propLogic4Y7JZ2XRXGXJ _ _ _ factBQ7VRR3JIL74 factGCCNAH4DEVKJ (fun _ _ ↦ «conditional_rule.hausdorff-path-connected-implies-arc-connected» (X := (spAGEAMOX6AVPN)))
@@ -3552,7 +3556,7 @@ private theorem factLY2F3TLBYB26 : ¬(T1Space (spM42DUOSD2AM7)) :=
   propLogicBTI3WTX5LYSO _ _ factOTGEXA4XNMKV (fun _ ↦ «conditional_rule.t1-implies-t0» (X := (spM42DUOSD2AM7)))
 private theorem factHQ4O2TLUQIPA : LocallyPathConnectedSpace (spM42DUOSD2AM7) :=
   propLogicX7EGJFB2ERZ6 _ _ _ factHNYX2R7YHFVJ Shared01.fact6CD4OM55C4K5 («conditional_rule.indiscrete-loop-blowup-locally-path-connected» (X := ((TopologyByExample.ContinuumCube) ⊕ (TopologyByExample.IrrationalCoordinatePlane))))
-private theorem factB4K2P3ICWU5E : ¬(TopologyByExample.LocallyArcConnectedSpace (spM42DUOSD2AM7)) :=
+private theorem factB4K2P3ICWU5E : ¬(TopologyByExample.LocallyInjectivelyPathConnectedSpace (spM42DUOSD2AM7)) :=
   propLogicH7TRD26YR7U4 _ _ factHNYX2R7YHFVJ («conditional_rule.indiscrete-loop-blowup-not-locally-arc-connected» (X := ((TopologyByExample.ContinuumCube) ⊕ (TopologyByExample.IrrationalCoordinatePlane))))
 private theorem factYLIGMCYPP7Y3 : ¬(T2Space (spM42DUOSD2AM7)) :=
   propLogic4Y7JZ2XRXGXJ _ _ _ factHQ4O2TLUQIPA factB4K2P3ICWU5E (fun _ _ ↦ «conditional_rule.hausdorff-locally-path-connected-implies-locally-arc-connected» (X := (spM42DUOSD2AM7)))
@@ -3610,7 +3614,7 @@ private theorem factHJACNGYEQWZR : ¬(T1Space (spQKLI6IOO7FLL)) :=
   propLogicBTI3WTX5LYSO _ _ factYYSQPTBV235D (fun _ ↦ «conditional_rule.t1-implies-t0» (X := (spQKLI6IOO7FLL)))
 private theorem fact6SMUW5DWOCUT : LocallyPathConnectedSpace (spQKLI6IOO7FLL) :=
   propLogicX7EGJFB2ERZ6 _ _ _ factFSPCKDMQDIMU Shared01.factTWUVDBSZ6YSO («conditional_rule.indiscrete-loop-blowup-locally-path-connected» (X := ((TopologyByExample.ContinuumCube) × (TopologyByExample.IrrationalCoordinatePlane))))
-private theorem factW73ZI2PA4HJS : ¬(TopologyByExample.LocallyArcConnectedSpace (spQKLI6IOO7FLL)) :=
+private theorem factW73ZI2PA4HJS : ¬(TopologyByExample.LocallyInjectivelyPathConnectedSpace (spQKLI6IOO7FLL)) :=
   propLogicH7TRD26YR7U4 _ _ factFSPCKDMQDIMU («conditional_rule.indiscrete-loop-blowup-not-locally-arc-connected» (X := ((TopologyByExample.ContinuumCube) × (TopologyByExample.IrrationalCoordinatePlane))))
 private theorem fact2CXSUEJNVY37 : ¬(T2Space (spQKLI6IOO7FLL)) :=
   propLogic4Y7JZ2XRXGXJ _ _ _ fact6SMUW5DWOCUT factW73ZI2PA4HJS (fun _ _ ↦ «conditional_rule.hausdorff-locally-path-connected-implies-locally-arc-connected» (X := (spQKLI6IOO7FLL)))
@@ -3691,7 +3695,7 @@ private theorem factYKJ6PPNPKXGR : LocallyPathConnectedSpace (spVH4JKQ5BUUAD) :=
   propLogicEZ2KJRZJYXM4 _ _ _ Shared01.factP735CX2FQYDD Shared01.factPXQGS5XOLADR («conditional_rule.sum-locally-path-connected» (X := (TopologyByExample.Helly.Space)) (Y := (TopologyByExample.IrrationalCoordinatePlane)))
 private theorem factW4IJFHNSRTML : LocallyPathConnectedSpace (spZMCPEUO4LMPS) :=
   propLogicX7EGJFB2ERZ6 _ _ _ factZNANZAVLRGDC factYKJ6PPNPKXGR («conditional_rule.indiscrete-loop-blowup-locally-path-connected» (X := (spVH4JKQ5BUUAD)))
-private theorem fact7FH4FPTXCSS7 : ¬(TopologyByExample.LocallyArcConnectedSpace (spZMCPEUO4LMPS)) :=
+private theorem fact7FH4FPTXCSS7 : ¬(TopologyByExample.LocallyInjectivelyPathConnectedSpace (spZMCPEUO4LMPS)) :=
   propLogicH7TRD26YR7U4 _ _ factZNANZAVLRGDC («conditional_rule.indiscrete-loop-blowup-not-locally-arc-connected» (X := (spVH4JKQ5BUUAD)))
 private theorem factUFT6LUQAYMWT : ¬(T2Space (spZMCPEUO4LMPS)) :=
   propLogic4Y7JZ2XRXGXJ _ _ _ factW4IJFHNSRTML fact7FH4FPTXCSS7 (fun _ _ ↦ «conditional_rule.hausdorff-locally-path-connected-implies-locally-arc-connected» (X := (spZMCPEUO4LMPS)))
@@ -3817,12 +3821,12 @@ private theorem condition2MHIT5FDXR5X : Nonempty (TopologyByExample.OpenExtensio
     let X := WithDiscreteTopology ℝ
     exact (inferInstance))
   exact h3238
-private theorem factPSRZX5MJH7LC : ¬(TopologyByExample.ArcConnectedSpace (TopologyByExample.ClosedExtension (TopologyByExample.OpenExtension (WithDiscreteTopology ℝ)))) :=
+private theorem factPSRZX5MJH7LC : ¬(TopologyByExample.InjectivelyPathConnectedSpace (TopologyByExample.ClosedExtension (TopologyByExample.OpenExtension (WithDiscreteTopology ℝ)))) :=
   have _h3239 : Nonempty (TopologyByExample.OpenExtension (WithDiscreteTopology ℝ)) := condition2MHIT5FDXR5X
   propLogicR6E4PL2BOPDS _ («conditional_rule.closed-extension-not-arc-connected» (X := (TopologyByExample.OpenExtension (WithDiscreteTopology ℝ))))
-private theorem factSFDZ4UNDBQ6J : ¬(TopologyByExample.ArcConnectedSpace (spSIP7EGIHVBWD)) :=
+private theorem factSFDZ4UNDBQ6J : ¬(TopologyByExample.InjectivelyPathConnectedSpace (spSIP7EGIHVBWD)) :=
   propLogic6FZYLLB2UDBC _ _ _ _ _ Shared01.fact6VELJAIA7FLY Shared01.factCVMFDSFMJF3I factPSRZX5MJH7LC («conditional_rule.wedge-arc-connected» (X := (TopologyByExample.IrrationalCoordinatePlane)) (Y := (TopologyByExample.ClosedExtension (TopologyByExample.OpenExtension (WithDiscreteTopology ℝ)))))
-private theorem factU6WCFHRTCUBI : ¬(TopologyByExample.ArcConnectedSpace (sp3L6SOCHINNGK)) :=
+private theorem factU6WCFHRTCUBI : ¬(TopologyByExample.InjectivelyPathConnectedSpace (sp3L6SOCHINNGK)) :=
   propLogicYLCJD2M3SVOD _ _ _ factLW2TDKQ7RKQW factSFDZ4UNDBQ6J («conditional_rule.indiscrete-loop-blowup-arc-connected» (X := (spSIP7EGIHVBWD)))
 private theorem fact52EH563M7VGY : ¬(T2Space (sp3L6SOCHINNGK)) :=
   propLogic4Y7JZ2XRXGXJ _ _ _ factO6C2Y3SP5BH3 factU6WCFHRTCUBI (fun _ _ ↦ «conditional_rule.hausdorff-path-connected-implies-arc-connected» (X := (sp3L6SOCHINNGK)))
@@ -3932,7 +3936,7 @@ private theorem factH6XM5TTTNL4G : LocallyPathConnectedSpace (sp3ECT7H6ATG67) :=
   propLogicNA4FZDH3CX7X _ _ _ Shared01.factP735CX2FQYDD Shared01.factPXQGS5XOLADR (fun _ _ ↦ «conditional_rule.product-locally-path-connected.forward» (X := (TopologyByExample.Helly.Space)) (Y := (TopologyByExample.IrrationalCoordinatePlane)))
 private theorem factMPPH6NQM2F6V : LocallyPathConnectedSpace (spQWVLQ6M2SSSR) :=
   propLogicX7EGJFB2ERZ6 _ _ _ fact5F6YRO2K74XS factH6XM5TTTNL4G («conditional_rule.indiscrete-loop-blowup-locally-path-connected» (X := (sp3ECT7H6ATG67)))
-private theorem factR3THV2U4CQN5 : ¬(TopologyByExample.LocallyArcConnectedSpace (spQWVLQ6M2SSSR)) :=
+private theorem factR3THV2U4CQN5 : ¬(TopologyByExample.LocallyInjectivelyPathConnectedSpace (spQWVLQ6M2SSSR)) :=
   propLogicH7TRD26YR7U4 _ _ fact5F6YRO2K74XS («conditional_rule.indiscrete-loop-blowup-not-locally-arc-connected» (X := (sp3ECT7H6ATG67)))
 private theorem factMADHZ2FBZOVO : ¬(T2Space (spQWVLQ6M2SSSR)) :=
   propLogic4Y7JZ2XRXGXJ _ _ _ factMPPH6NQM2F6V factR3THV2U4CQN5 (fun _ _ ↦ «conditional_rule.hausdorff-locally-path-connected-implies-locally-arc-connected» (X := (spQWVLQ6M2SSSR)))
@@ -4696,7 +4700,7 @@ private theorem factJ5DUHSGYTT2R : LocallyPathConnectedSpace (spIY53JV2M6OW5) :=
   propLogicNA4FZDH3CX7X _ _ _ Shared01.factGEV36QSYUNC6 Shared01.factFAETN5HTEQGG (fun _ _ ↦ «conditional_rule.product-locally-path-connected.forward» (X := (Topology.WithUpperSet TopologyByExample.OmegaOne)) (Y := (TopologyByExample.DoubleOriginPlane)))
 private theorem factZIPGISMU3TDP : LocallyPathConnectedSpace (spN2MPY6AAP626) :=
   propLogicX7EGJFB2ERZ6 _ _ _ factUKAASP6GIF2V factJ5DUHSGYTT2R («conditional_rule.indiscrete-loop-blowup-locally-path-connected» (X := (spIY53JV2M6OW5)))
-private theorem factKXM5UX3L3I3C : ¬(TopologyByExample.LocallyArcConnectedSpace (spN2MPY6AAP626)) :=
+private theorem factKXM5UX3L3I3C : ¬(TopologyByExample.LocallyInjectivelyPathConnectedSpace (spN2MPY6AAP626)) :=
   propLogicH7TRD26YR7U4 _ _ factUKAASP6GIF2V («conditional_rule.indiscrete-loop-blowup-not-locally-arc-connected» (X := (spIY53JV2M6OW5)))
 private theorem factUG2YGLCOLWVY : ¬(T2Space (spN2MPY6AAP626)) :=
   propLogic4Y7JZ2XRXGXJ _ _ _ factZIPGISMU3TDP factKXM5UX3L3I3C (fun _ _ ↦ «conditional_rule.hausdorff-locally-path-connected-implies-locally-arc-connected» (X := (spN2MPY6AAP626)))
@@ -5368,7 +5372,7 @@ private theorem factCI3PDJBA2GBC : ¬(T1Space (spRRJZPCD42DUE)) :=
   propLogicBTI3WTX5LYSO _ _ factSL2CUUKXU5UX (fun _ ↦ «conditional_rule.t1-implies-t0» (X := (spRRJZPCD42DUE)))
 private theorem factC3BVRHCZ3UNW : LocallyPathConnectedSpace (spRRJZPCD42DUE) :=
   propLogicX7EGJFB2ERZ6 _ _ _ factHVQ63PIP6CVH Shared01.factFAETN5HTEQGG («conditional_rule.indiscrete-loop-blowup-locally-path-connected» (X := (TopologyByExample.DoubleOriginPlane)))
-private theorem factLFLAVOIWAECL : ¬(TopologyByExample.LocallyArcConnectedSpace (spRRJZPCD42DUE)) :=
+private theorem factLFLAVOIWAECL : ¬(TopologyByExample.LocallyInjectivelyPathConnectedSpace (spRRJZPCD42DUE)) :=
   propLogicH7TRD26YR7U4 _ _ factHVQ63PIP6CVH («conditional_rule.indiscrete-loop-blowup-not-locally-arc-connected» (X := (TopologyByExample.DoubleOriginPlane)))
 private theorem factBH3HIEURCKYS : ¬(T2Space (spRRJZPCD42DUE)) :=
   propLogic4Y7JZ2XRXGXJ _ _ _ factC3BVRHCZ3UNW factLFLAVOIWAECL (fun _ _ ↦ «conditional_rule.hausdorff-locally-path-connected-implies-locally-arc-connected» (X := (spRRJZPCD42DUE)))
@@ -6832,7 +6836,7 @@ private theorem factZVS6GGEUANHO : PreirreducibleSpace (spUN6ALX7Q6UM7) :=
   propLogic4PMWLDHUWOJX _ _ factF4FZ4RXRIWWJ («conditional_rule.countable-power-hyperconnected» (X := ((TopologyByExample.LeftRay) × (TopologyByExample.PosetTwoZeros))))
 private theorem fact3EFGL4LGHVQV : BaireSpace (spUN6ALX7Q6UM7) :=
   propLogicZ5QG5UVBVFQI _ _ _ fact3M7YIGE2E46C factZVS6GGEUANHO (fun _ _ ↦ «conditional_rule.sober-hyperconnected-implies-baire» (X := (spUN6ALX7Q6UM7)))
-private theorem factHAFVTOVKZ2EG : ¬(TopologyByExample.LocallyArcConnectedSpace TopologyByExample.LeftRay) := TopologyByExample.OrdinalRayArcs.left.2
+private theorem factHAFVTOVKZ2EG : ¬(TopologyByExample.LocallyInjectivelyPathConnectedSpace TopologyByExample.LeftRay) := TopologyByExample.OrdinalRayArcs.left.2
 private theorem fact22JCWCTXNUTV : ¬(DiscreteTopology TopologyByExample.LeftRay) :=
   propLogicHSOW4744KAQM _ _ factHAFVTOVKZ2EG (fun _ ↦ «conditional_rule.discrete-implies-locally-arc-connected» (X := (TopologyByExample.LeftRay)))
 private theorem factF5ZYG2QD5PDG : ¬(DiscreteTopology ((TopologyByExample.LeftRay) × (TopologyByExample.PosetTwoZeros))) :=
@@ -9518,7 +9522,7 @@ private theorem factAM7OEV3BP5Q5 : ¬(T1Space (spVBSHSL3L5W4N)) :=
   propLogicBTI3WTX5LYSO _ _ factGUJLJUX56UGF (fun _ ↦ «conditional_rule.t1-implies-t0» (X := (spVBSHSL3L5W4N)))
 private theorem factCUE57H5VYKCM : LocallyPathConnectedSpace (spVBSHSL3L5W4N) :=
   propLogic4OFN7ABRPNTA _ _ _ Shared01.factGVLYW6TCTDSW Shared01.fact2XHWSS6LAT5I («conditional_rule.indiscrete-loop-blowup-locally-path-connected» (X := (ℕ)))
-private theorem factXKGSUO627OJV : ¬(TopologyByExample.LocallyArcConnectedSpace (spVBSHSL3L5W4N)) :=
+private theorem factXKGSUO627OJV : ¬(TopologyByExample.LocallyInjectivelyPathConnectedSpace (spVBSHSL3L5W4N)) :=
   propLogicH7TRD26YR7U4 _ _ Shared01.factGVLYW6TCTDSW («conditional_rule.indiscrete-loop-blowup-not-locally-arc-connected» (X := (ℕ)))
 private theorem fact5O3O2C5LNIEK : ¬(T2Space (spVBSHSL3L5W4N)) :=
   propLogic4Y7JZ2XRXGXJ _ _ _ factCUE57H5VYKCM factXKGSUO627OJV (fun _ _ ↦ «conditional_rule.hausdorff-locally-path-connected-implies-locally-arc-connected» (X := (spVBSHSL3L5W4N)))
