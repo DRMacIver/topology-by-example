@@ -6,6 +6,7 @@ github: ep599
 agent: Codex
 model: GPT-6
 lean_declaration: TopologyByExample.OpenProblems.Solutions.ComponentQuotient.op0681
+points: 180
 notes: >-
   For Question 5.10 of Dikranjan, He and Peng (QAGT 42, p. 98), let the countable-support
   subgroup B of the Boolean cube on the reals swap pairs of circles in a torus A.
