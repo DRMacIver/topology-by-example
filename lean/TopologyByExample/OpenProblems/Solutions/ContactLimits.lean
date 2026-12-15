@@ -9,7 +9,6 @@ public import TopologyByExample.OpenProblems.HomeomorphismProfiles
 import TopologyByExample.Spaces.ContactExtras
 import TopologyByExample.Spaces.ContactLimits
 import TopologyByExample.Theorems.HomeomorphismGroupExamples
-import Mathlib.GroupTheory.Subgroup.Center
 
 /-!
 # Translation actions with discontinuous compact-open composition
@@ -28,36 +27,6 @@ namespace TopologyByExample.OpenProblems.Solutions.ContactLimits
 open Spaces.ContactGraph HomeoGroups HomeomorphismProfiles
 open Spaces.Incidence (Model cyclic cyclic_comm cyclic_order ternary ternary_comm ternary_torsion
   mixed mixed_noncomm mixed_order periodic periodic_noncomm periodic_order)
-
-private theorem abelian_center (M : Model) (comm : ∀ x y : M.G, x * y = y * x) :
-    Infinite (Subgroup.center M.G) :=
-  Infinite.of_injective
-    (fun y : M.G ↦ (⟨y, Subgroup.mem_center_iff.mpr fun x ↦ comm x y⟩ : Subgroup.center M.G))
-    (fun _ _ h ↦ congrArg Subtype.val h)
-
-private theorem product_center (H K : Type) [Group H] [CommGroup K] [Infinite K] :
-    Infinite (Subgroup.center (H × K)) := by
-  have central (x : K) : ((1 : H), x) ∈ Subgroup.center (H × K) := by
-    apply Subgroup.mem_center_iff.mpr
-    rintro ⟨a, b⟩
-    exact Prod.ext ((mul_one a).trans (one_mul a).symm) (mul_comm b x)
-  exact Infinite.of_injective
-    (fun x : K ↦ (⟨(1, x), central x⟩ : Subgroup.center (H × K)))
-    (fun _ _ h ↦ congrArg Prod.snd (congrArg Subtype.val h))
-
-local instance : Infinite (Subgroup.center cyclic.G) :=
-  abelian_center cyclic cyclic_comm
-
-local instance : Infinite (Subgroup.center ternary.G) :=
-  abelian_center ternary ternary_comm
-
-local instance : Infinite (Subgroup.center mixed.G) := by
-  have : Infinite (Multiplicative ℤ) := cyclic.infinite
-  exact product_center Spaces.Incidence.D (Multiplicative ℤ)
-
-local instance : Infinite (Subgroup.center periodic.G) := by
-  have : Infinite (Spaces.Incidence.V 2) := Spaces.Incidence.boolean.infinite
-  exact product_center Spaces.Incidence.D (Spaces.Incidence.V 2)
 
 /-- TBE-OP-6369. Use the product of S₃ with ℤ without an apex. -/
 public theorem op6369 : HomeomorphismProfile00100000001000001101000 := by

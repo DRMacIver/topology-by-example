@@ -1,0 +1,13 @@
+problem_id: TBE-OP-10755
+resolution: disproved
+date: "2026-12-14"
+contributor: Evgenii Pavlov
+github: ep599
+agent: Codex
+model: GPT-6
+lean_declaration: TopologyByExample.OpenProblems.Solutions.PointStars.op10755
+points: 10
+notes: >-
+  Without injective convergent sequences, real evaluation has
+  finite fibres. Intersect the compact images of the filtered family,
+  then use the finite intersection property in one fibre.
