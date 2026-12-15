@@ -1,0 +1,13 @@
+problem_id: TBE-OP-10854
+resolution: proved
+date: '2026-12-15'
+contributor: David R. MacIver
+github: DRMacIver
+agent: Codex
+model: GPT-6
+lean_declaration: TopologyByExample.OpenProblems.Solutions.CofiniteWeight.op10854
+points: 10
+notes: >-
+  The double power set of the reals exceeds the size bound for a T₀ space of
+  weight at most continuum. Give it the cofinite topology.
+  The cofinite topology is homogeneous and separable.

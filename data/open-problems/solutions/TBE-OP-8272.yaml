@@ -1,0 +1,12 @@
+problem_id: TBE-OP-8272
+resolution: disproved
+date: '2026-12-15'
+contributor: David R. MacIver
+github: DRMacIver
+agent: Codex
+model: GPT-6
+lean_declaration: TopologyByExample.OpenProblems.Solutions.BiconnectedGenericPoint.op8272
+points: 20
+notes: >-
+  With a dispersion point the space is indiscrete. Without one it has a generic point.
+  A biconnected space failing T₀ is extremally disconnected.

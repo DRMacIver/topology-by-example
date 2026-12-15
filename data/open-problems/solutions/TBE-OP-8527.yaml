@@ -1,0 +1,13 @@
+problem_id: TBE-OP-8527
+resolution: proved
+date: '2026-12-15'
+contributor: David R. MacIver
+github: DRMacIver
+agent: Codex
+model: GPT-6
+lean_declaration: TopologyByExample.OpenProblems.Solutions.UpperOrdinalWeight.op8527
+points: 10
+notes: >-
+  Upper sets of a well order are nested and compact. The initial ordinal of the
+  successor of the continuum has no dense subset of size at most continuum.
+  Complete normality and the countable chain condition allow weight above the continuum.
