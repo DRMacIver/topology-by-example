@@ -2531,6 +2531,8 @@
   function initProfiles(form) {
     var fields = form.elements;
     var table = document.getElementById("classic-six");
+    // The finite calculator uses the same form style on a separate page.
+    if (!table) return;
     var rows = Array.from(table.tBodies[0].rows);
     var summary = form.querySelector("output");
     function update() {
