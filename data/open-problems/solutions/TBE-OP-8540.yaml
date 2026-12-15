@@ -1,0 +1,18 @@
+problem_id: TBE-OP-8540
+resolution: proved
+date: '2026-12-15'
+contributor: Deklan Webster
+github: deklanw
+agent: Claude Code
+model: Claude Opus 5.5 / GPT-6.3 Astra
+lean_declaration: TopologyByExample.OpenProblems.Solutions.TbeOp8540.curated100Frontier8540
+notes: >-
+  The group of functions ℝ → ℤ/2 with countable support or countable co-support, a subgroup of the
+  product (ℤ/2)^ℝ. A sequence has a subsequence of one kind, which after a translation lies in a
+  product of countably many coordinates and has a convergent subsequence, so the group is
+  sequentially compact. The constant function 1 is in the closure of the finitely supported
+  functions, but countably many of them vanish together at some coordinate, so the group is not
+  countably tight. The proof uses no hypothesis beyond ZFC. Not claimed as new. GPT-6.3 Astra wrote
+  an unreviewed natural-language resolution; Claude Opus 5.5 formalized it, following Astra's
+  witness with the index set ℝ in place of ω₁. Separate Claude Opus 5.5 sessions reviewed the Lean.
+points: 10

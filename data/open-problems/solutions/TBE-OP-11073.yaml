@@ -1,0 +1,18 @@
+problem_id: TBE-OP-11073
+resolution: proved
+date: '2026-12-15'
+contributor: Deklan Webster
+github: deklanw
+agent: Claude Code
+model: Claude Opus 5.5 / GPT-6.3 Astra
+lean_declaration: TopologyByExample.OpenProblems.Solutions.TbeOp11073.curated100Frontier11073
+notes: >-
+  A hub and, for each real i, a spine {i} × ℝ approaching the hub as the height tends to −∞; a set
+  is open when its traces on the spines are open and, if it contains the hub, it contains a lower
+  ray of every spine and all of every spine but countably many. The space has cardinality 𝔠; it is
+  locally arc connected, through stars around the hub; and the hub is in the closure of the points
+  (i, 0) but not of any countable set of them, so the space is not countably tight. The proof uses
+  no hypothesis beyond ZFC. Not claimed as new. GPT-6.3 Astra wrote an unreviewed natural-language
+  resolution; Claude Opus 5.5 formalized it, following Astra's witness, with spines parametrised by
+  ℝ. Separate Claude Opus 5.5 sessions reviewed the Lean.
+points: 10

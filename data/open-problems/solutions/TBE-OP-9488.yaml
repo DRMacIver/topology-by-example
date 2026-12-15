@@ -1,0 +1,20 @@
+problem_id: TBE-OP-9488
+resolution: disproved
+date: '2026-12-15'
+contributor: Deklan Webster
+github: deklanw
+agent: Claude Code
+model: Claude Opus 5.5 / GPT-6.3 Astra
+lean_declaration: TopologyByExample.OpenProblems.Solutions.TbeOp9488.not_curated100Frontier9488
+notes: >-
+  Every P-space with the countable chain condition is locally connected. For x in an open set U,
+  call C admissible if x ∈ C ⊆ U and both C and U \ C are open. A maximal pairwise disjoint family
+  of nonempty open sets, each disjoint from some admissible set, is countable by the chain
+  condition, so in a P-space the intersection of U with the chosen admissible sets is admissible,
+  and maximality makes it the smallest admissible set. A separation of it would give a smaller
+  admissible set, so it is a connected open neighbourhood of x inside U. The proof uses no
+  hypothesis beyond ZFC. Not claimed as new. GPT-6.3 Astra wrote an unreviewed natural-language
+  resolution with the same verdict; Claude Opus 5.5 repaired its argument, replacing Astra's
+  transfinite splitting by a maximal disjoint family obtained from Zorn's lemma, and formalized it.
+  Separate Claude Opus 5.5 sessions reviewed the Lean.
+points: 10

@@ -1,0 +1,19 @@
+problem_id: TBE-OP-9474
+resolution: proved
+date: '2026-12-15'
+contributor: Deklan Webster
+github: deklanw
+agent: Claude Code
+model: Claude Opus 5.5 / GPT-6.3 Astra
+lean_declaration: TopologyByExample.OpenProblems.Solutions.TbeOp9474.curated100Frontier9474
+notes: >-
+  The one-point compactification of ℕ → ℝ with the product topology. The base is first countable and
+  Hausdorff, so the compactification is KC; the base is not locally compact, so the compactification
+  is a compact space that is not Hausdorff, and its diagonal is a compact set that is not closed in
+  the square, which is therefore not KC; and neighbourhoods of points of the base contain convex
+  boxes, while from any point of an open set containing ∞ a ray in one coordinate leads to ∞, so the
+  space is locally path connected. The proof uses no hypothesis beyond ZFC. Not claimed as new.
+  GPT-6.3 Astra wrote an unreviewed natural-language resolution; Claude Opus 5.5 replaced its
+  witness (the one-point compactification of Hilbert space) by the one-point compactification of ℕ →
+  ℝ, the same idea, and formalized it. Separate Claude Opus 5.5 sessions reviewed the Lean.
+points: 20

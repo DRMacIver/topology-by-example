@@ -1,0 +1,19 @@
+problem_id: TBE-OP-10556
+resolution: proved
+date: '2026-12-15'
+contributor: Deklan Webster
+github: deklanw
+agent: Claude Code
+model: Claude Opus 5.5 / GPT-6.3 Astra
+lean_declaration: TopologyByExample.OpenProblems.Solutions.TbeOp10556.curated100Frontier10556
+notes: >-
+  For an ultrafilter u on a set X, the members of u with the empty set form a topology, which is
+  biconnected: two nonempty open sets meet, and a set outside u is a discrete subspace, so in a
+  partition into two connected sets one part is a single point. On the set X = Finset ℝ × Finset
+  (Finset ℝ), of cardinality 𝔠, the sets {(F, H) | S ∩ F ∈ H}, S ⊆ ℝ, form an independent family, so
+  distinct sets φ of sets of reals give distinct ultrafilters, 2^(2^𝔠) of them. A topology
+  determines its ultrafilter, and there are only 2^𝔠 families of at most 𝔠 subsets of X, so one of
+  these topologies has weight above 𝔠. The proof uses no hypothesis beyond ZFC. Not claimed as new.
+  GPT-6.3 Astra wrote an unreviewed natural-language resolution; Claude Opus 5.5 formalized it,
+  following Astra's witness. Separate Claude Opus 5.5 sessions reviewed the Lean.
+points: 10

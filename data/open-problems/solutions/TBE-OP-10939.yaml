@@ -1,0 +1,19 @@
+problem_id: TBE-OP-10939
+resolution: proved
+date: '2026-12-15'
+contributor: Deklan Webster
+github: deklanw
+agent: Claude Code
+model: Claude Opus 5.5 / GPT-6.3 Astra
+lean_declaration: TopologyByExample.OpenProblems.Solutions.TbeOp10939.curated100Frontier10939
+notes: >-
+  Adjoin to the product of the cofinite topologies on ℕ and on ℝ a point whose only neighbourhood is
+  the whole space. The product is Noetherian, and so is the new space; injective maps from the unit
+  interval into the cofinite topology on ℝ are continuous, which gives arcs within the fibres and
+  through the new point, so the space is arc connected; and every path in the countable T₁ space
+  CofiniteTopology ℕ is constant by Sierpiński's theorem, while every neighbourhood meets several
+  fibres, so the space is not locally path connected. The proof uses no hypothesis beyond ZFC. Not
+  claimed as new. GPT-6.3 Astra wrote an unreviewed natural-language resolution; Claude Opus 5.5
+  formalized it, following Astra's idea, with the open extension of a product of cofinite spaces as
+  the witness. Separate Claude Opus 5.5 sessions reviewed the Lean.
+points: 10

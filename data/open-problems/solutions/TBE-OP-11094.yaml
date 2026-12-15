@@ -1,0 +1,18 @@
+problem_id: TBE-OP-11094
+resolution: proved
+date: '2026-12-15'
+contributor: Deklan Webster
+github: deklanw
+agent: Claude Code
+model: Claude Opus 5.5 / GPT-6.3 Astra
+lean_declaration: TopologyByExample.OpenProblems.Solutions.TbeOp11094.curated100Frontier11094
+notes: >-
+  The closed lower half-plane together with the rays of rational slope through the origin in the
+  upper half-plane. It is star-convex about the origin, hence arc connected; its open lower
+  half-plane is an open Polish subspace, so it is not meagre; and the open set of its points with
+  positive second coordinate is covered by countably many nowhere dense closed pieces of the rays,
+  so it is not a Baire space. The proof uses no hypothesis beyond ZFC. Not claimed as new. GPT-6.3
+  Astra wrote an unreviewed natural-language resolution; Claude Opus 5.5 replaced its witness (a
+  closed disk with countably many radial extensions) by the variant above and formalized it.
+  Separate Claude Opus 5.5 sessions reviewed the Lean.
+points: 10

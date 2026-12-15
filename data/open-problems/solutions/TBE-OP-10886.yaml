@@ -1,0 +1,17 @@
+problem_id: TBE-OP-10886
+resolution: proved
+date: '2026-12-15'
+contributor: Deklan Webster
+github: deklanw
+agent: Claude Code
+model: Claude Opus 5.5 / GPT-6.3 Astra
+lean_declaration: TopologyByExample.OpenProblems.Solutions.TbeOp10886.curated100Frontier10886
+notes: >-
+  βℕ, the space of ultrafilters on ℕ. It is compact, hence locally relatively compact, and
+  extremally disconnected and Hausdorff, hence sequentially discrete. It is not countable dense
+  homogeneous: the principal ultrafilters form a countable dense set of isolated points, and adding
+  one free ultrafilter gives a countable dense set with a non-isolated point, so no
+  autohomeomorphism carries the first set onto the second. The proof uses no hypothesis beyond ZFC.
+  Not claimed as new. GPT-6.3 Astra wrote an unreviewed natural-language resolution; Claude Opus 5.5
+  formalized it, following Astra's witness. Separate Claude Opus 5.5 sessions reviewed the Lean.
+points: 10

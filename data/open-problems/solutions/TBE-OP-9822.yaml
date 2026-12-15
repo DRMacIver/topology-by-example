@@ -1,0 +1,19 @@
+problem_id: TBE-OP-9822
+resolution: proved
+date: '2026-12-15'
+contributor: Deklan Webster
+github: deklanw
+agent: Claude Code
+model: Claude Opus 5.5 / GPT-6.3 Astra
+lean_declaration: TopologyByExample.OpenProblems.Solutions.TbeOp9822.curated100Frontier9822
+notes: >-
+  With I = ℕ × ℝ, the subgroup H of (ℤ/2)^I of the vectors differing in countably many coordinates
+  from the indicator of finitely many rows. A continuous unbounded function on H would be large near
+  a sequence of points, whose restrictions to a countable set of coordinates have a convergent
+  subsequence, and its limit extended by zero is a point of H near which the function is unbounded;
+  so H is pseudocompact. The indicators of the rows 0, …, n converge in (ℤ/2)^I to the constant
+  vector 1, outside H, so H is not countably compact. The proof uses no hypothesis beyond ZFC. Not
+  claimed as new. GPT-6.3 Astra wrote an unreviewed natural-language resolution; Claude Opus 5.5
+  formalized it, following Astra's witness, with the index set ℕ × ℝ in place of ω × ω₁. Separate
+  Claude Opus 5.5 sessions reviewed the Lean.
+points: 10
