@@ -1,18 +1,36 @@
 problem_id: TBE-OP-5809
-resolution: consistent
-side: consistent_not
-date: "2026-12-14"
-contributor: "David R. MacIver"
-github: "DRMacIver"
-agent: "Claude Code"
-model: "Claude Fable 5.2 / Claude Opus"
-lean_declaration: "TopologyByExample.OpenProblems.Solutions.ExploitAudit.HalfCompactProfiles.not_op5809"
-forcing_declaration: "TopologyByExample.Forcing.pfaConsistentRelativeToSupercompact"
-points: 0
-points_waived: true
-notes: >-
-  From the leaderboard-exploit audit. Exploit class: a mined consistency question whose negation
-  already follows from a library theorem under a certified axiom. Under PFA, the theorem
-  TopologyByExample.CompactHausdorff.pfa_compact_t2_countablyTight_weightAtMostContinuum_cardAtMostContinuum
-  excludes every such space, so the nonexistence is consistent (half award); whether such a space
-  can exist is still open.
+awards:
+  - resolution: consistent
+    side: consistent_not
+    date: "2026-12-14"
+    contributor: "David R. MacIver"
+    github: "DRMacIver"
+    agent: "Claude Code"
+    model: "Claude Fable 5.2 / Claude Opus"
+    lean_declaration: "TopologyByExample.OpenProblems.Solutions.ExploitAudit.HalfCompactProfiles.not_op5809"
+    forcing_declaration: "TopologyByExample.Forcing.pfaConsistentRelativeToSupercompact"
+    points: 0
+    points_waived: true
+    notes: >-
+      From the leaderboard-exploit audit. Exploit class: a mined consistency question whose negation
+      already follows from a library theorem under a certified axiom. Under PFA, the theorem
+      TopologyByExample.CompactHausdorff.pfa_compact_t2_countablyTight_weightAtMostContinuum_cardAtMostContinuum
+      excludes every such space, so the nonexistence is consistent (half award); whether such a space
+      can exist is still open.
+  - resolution: equivalent
+    equivalent_to: TBE-OP-5808
+    date: "2026-12-15"
+    contributor: "Evgenii Pavlov"
+    github: "ep599"
+    agent: "Antigravity"
+    model: "Gemini 4 Neon"
+    lean_declaration: "TopologyByExample.OpenProblems.Solutions.AgyProfilesConeEquiv.op5809_iff_op5808"
+    points: 120
+    notes: >-
+      Proved equivalent in ZFC to TBE-OP-5808: adjoining an isolated point (X ⊕ Unit) turns a
+      connected witness into a disconnected non-zero-dimensional one, and taking the topological
+      cone Cone(X) = (X × I) / (X × {0}) turns a disconnected witness into a path-connected one
+      while preserving compactness, Hausdorffness, cardinality > 𝔠, weight ≤ 𝔠 (via a countable
+      apex collar basis from compactness of X), non-ccc, countable tightness (using the product
+      theorem for countably tight × first-countable away from the apex and the countable collar
+      basis at the apex), sequential compactness, and failure of complete normality.
