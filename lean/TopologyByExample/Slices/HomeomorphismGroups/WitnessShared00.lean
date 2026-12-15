@@ -7,10 +7,13 @@ module
 public import TopologyByExample.Prelude
 public import TopologyByExample.Slices.HomeomorphismGroups.WitnessCore
 import TopologyByExample.Axioms.TowerNumber
+public import TopologyByExample.Cardinals.Bases
+public import TopologyByExample.Cardinals.StandardCubeValues
 public import TopologyByExample.ForbiddenTriples.GamesExamples
 import TopologyByExample.Operators.ClosedExtension
 public import TopologyByExample.Operators.CofiniteRefinement
 import TopologyByExample.Operators.CountablePower
+import TopologyByExample.Operators.HedgehogCone
 import TopologyByExample.Operators.OnePoint
 public import TopologyByExample.Operators.OpenExtension
 import TopologyByExample.Operators.PointwiseFunctionSpace
@@ -69,6 +72,7 @@ public import TopologyByExample.Theorems.ArcConnectedExamples
 public import TopologyByExample.Theorems.ArcConnectedness
 public import TopologyByExample.Theorems.ArcPathTools
 import TopologyByExample.Theorems.ArcTransfers
+import TopologyByExample.Theorems.BlockPermutations
 import TopologyByExample.Theorems.BoundedClosedHausdorff
 public import TopologyByExample.Theorems.CWComplexProperties
 public import TopologyByExample.Theorems.CardinalitySpaceCoverage
@@ -128,6 +132,7 @@ import TopologyByExample.Theorems.IntervalGaps
 import TopologyByExample.Theorems.KappaDowker.Basic
 import TopologyByExample.Theorems.KappaDowker.Cardinals
 import TopologyByExample.Theorems.KappaDowker.Normal
+import TopologyByExample.Theorems.Lawrence.PressingDown
 import TopologyByExample.Theorems.LinesWithOrigins
 import TopologyByExample.Theorems.LinkedFilterRecursion
 public import TopologyByExample.Theorems.LocalHomotopy
@@ -150,6 +155,7 @@ public import TopologyByExample.Theorems.OrderMoreUpper
 public import TopologyByExample.Theorems.PSpaces
 import TopologyByExample.Theorems.PSpacesPermanence
 import TopologyByExample.Theorems.Paracompactness
+public import TopologyByExample.Theorems.PiBases
 import TopologyByExample.Theorems.PolishBiconnectedDispersion
 import TopologyByExample.Theorems.PolishBiconnectedVL.JumpStrip
 import TopologyByExample.Theorems.PolishBiconnectedVL.MarkedPoints
@@ -522,6 +528,7 @@ theorem factHX5RS2HYGNMW : ¬(Countable TopologyByExample.CantorCubeContinuum.Sp
   propLogicZZGHTQPGM6GV _ _ _ factUPZMMXAU2WGX factWGYQ4P3JYF3R (fun _ _ ↦ «conditional_rule.compact-countable-implies-sequentially-compact» (X := (TopologyByExample.CantorCubeContinuum.Space)))
 theorem factCEFDYPNAXD5I : ¬(TopologyByExample.CountableHomeomorphismGroup TopologyByExample.CantorCubeContinuum.Space) :=
   propLogic7P4VMALEVM6E _ _ _ factUEQCI5DFHP3N factHX5RS2HYGNMW (fun _ _ ↦ «conditional_rule.homogeneous-countable-homeo-implies-countable» (X := (TopologyByExample.CantorCubeContinuum.Space)))
+theorem factFO5HTSZA5AV4 : ¬(TopologyByExample.CountablePiCharacter TopologyByExample.CantorCubeContinuum.Space) := mt TopologyByExample.Cardinals.piCharacter_eq_aleph0_iff.mpr (ne_of_gt (lt_of_lt_of_le (Cardinal.aleph0_lt_continuum) TopologyByExample.Cardinals.Standard.cantorCubeReal_piCharacter))
 theorem fact36UVPIUMQJ66 : ¬(TopologyByExample.ScatteredSpace TopologyByExample.CantorCubeContinuum.Space) :=
   propLogic5WFBFOOQH3TN _ _ factWWFF5YLF4SGA (fun _ ↦ «conditional_rule.contains-beta-nat-implies-not-scattered» (X := (TopologyByExample.CantorCubeContinuum.Space)))
 theorem factX7PIX676BYQG : ¬(DiscreteTopology TopologyByExample.CantorCubeContinuum.Space) :=
@@ -530,12 +537,12 @@ theorem factMHW7LCPZ676V : ¬(TopologyByExample.FiniteHomeomorphismGroup Topolog
   propLogic7P4VMALEVM6E _ _ _ factUEQCI5DFHP3N factBQPRXUJEFK7W (fun _ _ ↦ «conditional_rule.homogeneous-finite-homeo-implies-finite» (X := (TopologyByExample.CantorCubeContinuum.Space)))
 theorem fact34K6R5JDGI2U : TopologyByExample.FinitelyManyOrbitsSpace TopologyByExample.CantorCubeContinuum.Space :=
   propLogicOVQ5B3QYRHE2 _ _ factUEQCI5DFHP3N (fun _ ↦ «conditional_rule.homogeneous-implies-finitely-many-orbits» (X := (TopologyByExample.CantorCubeContinuum.Space)))
-theorem factLXPVDBVFXLCP : ¬(TopologyByExample.HereditarilyParacompactSpace TopologyByExample.CantorCubeContinuum.Space) :=
-  propLogic5WFBFOOQH3TN _ _ factWWFF5YLF4SGA (fun _ ↦ «conditional_rule.contains-beta-nat-implies-not-hereditarily-paracompact» (X := (TopologyByExample.CantorCubeContinuum.Space)))
+theorem factZZKHGWQOTNQN : ¬(FirstCountableTopology TopologyByExample.CantorCubeContinuum.Space) :=
+  propLogicBTI3WTX5LYSO _ _ factFO5HTSZA5AV4 (fun _ ↦ «conditional_rule.first-countable-implies-countable-pi-character» (X := (TopologyByExample.CantorCubeContinuum.Space)))
 theorem factYU3AAZ2E7IHE : ¬(TopologyByExample.HomeomorphismFixedPointProperty TopologyByExample.CantorCubeContinuum.Space) :=
   propLogicIKPKEEQQCJIO _ _ _ _ factUPZMMXAU2WGX factUEQCI5DFHP3N factRQ3UCZOO5P76 (fun _ _ _ ↦ «conditional_rule.compact-homogeneous-hfpp-implies-connected» (X := (TopologyByExample.CantorCubeContinuum.Space)))
 theorem fact75JGGIZD5RSJ : ¬(TopologicalSpace.MetrizableSpace TopologyByExample.CantorCubeContinuum.Space) :=
-  propLogicBTI3WTX5LYSO _ _ factLXPVDBVFXLCP (fun _ ↦ «conditional_rule.metrizable-implies-hereditarily-paracompact» (X := (TopologyByExample.CantorCubeContinuum.Space)))
+  propLogicBTI3WTX5LYSO _ _ factZZKHGWQOTNQN (fun _ ↦ «conditional_rule.metrizable-implies-first-countable» (X := (TopologyByExample.CantorCubeContinuum.Space)))
 theorem fact7G4LY6F377PI : TopologyByExample.OpenOrbitsSpace TopologyByExample.CantorCubeContinuum.Space :=
   propLogic2ONNXVYZFURY _ _ factUEQCI5DFHP3N (fun _ ↦ «conditional_rule.homogeneous-implies-open-orbits» (X := (TopologyByExample.CantorCubeContinuum.Space)))
 theorem factQFCKUNO6ZKJP : ¬(Subsingleton TopologyByExample.CantorCubeContinuum.Space) :=

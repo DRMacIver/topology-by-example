@@ -8,6 +8,7 @@ public import TopologyByExample.Prelude
 public import TopologyByExample.Slices.HomeomorphismGroups.WitnessCore
 import TopologyByExample.Slices.HomeomorphismGroups.WitnessShared01
 import TopologyByExample.Axioms.TowerNumber
+import TopologyByExample.Cardinals.StandardExtraFort
 import TopologyByExample.Operators.ClosedExtension
 import TopologyByExample.Operators.CountablePower
 import TopologyByExample.Operators.HedgehogCone
@@ -844,12 +845,9 @@ private theorem factYQOL6BWZH5DF : ¬(TopologicalSpace.MetrizableSpace (spUAWNMO
   propLogic6X4LPGK4BAIJ _ _ _ Shared01.factMSTLCRRLGM5K («conditional_rule.sum-metrizable» (X := (TopologyByExample.FourPointCrown)) (Y := (ℕ)))
 private theorem factD6JWOLGH5IHU : ¬(Finite (spUAWNMOPLS654)) :=
   propLogicFV2LFWBCLOWO _ _ _ Shared01.fact4Z7JRZS7IMMT («conditional_rule.sum-finite» (X := (TopologyByExample.FourPointCrown)) (Y := (ℕ)))
-private theorem factCE5UAIGJQ7HE : ¬(SecondCountableTopology TopologyByExample.FortTwoToC.Space) :=
-  propLogicHSOW4744KAQM _ _ Shared01.fact6DWMH6SKLV7F (fun _ ↦ «conditional_rule.second-countable-implies-weight-at-most-c» (X := (TopologyByExample.FortTwoToC.Space)))
-private theorem factFQKAQDVCYZC7 : ¬(Finite TopologyByExample.FortTwoToC.Space) :=
-  propLogicHSOW4744KAQM _ _ factCE5UAIGJQ7HE (fun _ ↦ «conditional_rule.finite-implies-second-countable» (X := (TopologyByExample.FortTwoToC.Space)))
+private theorem factKDFL6T4CERYX : Cardinal.mk TopologyByExample.FortTwoToC.Space = 2 ^ Cardinal.continuum := TopologyByExample.Cardinals.Standard.fortPower_size
 private theorem factD3EJH3UCDTMI : ¬(TopologyByExample.RigidSpace TopologyByExample.FortTwoToC.Space) :=
-  propLogicHXGCY2TARWSJ _ _ _ Shared01.factSZH3P2X2HONA factFQKAQDVCYZC7 (fun _ _ ↦ «conditional_rule.finitely-many-orbits-rigid-implies-finite» (X := (TopologyByExample.FortTwoToC.Space)))
+  propLogicKPHPOYNN3IM2 _ _ _ Shared01.factSZH3P2X2HONA factKDFL6T4CERYX (fun _ _ ↦ «conditional_rule.finitely-many-orbits-rigid-implies-not-cardinality-2-to-c» (X := (TopologyByExample.FortTwoToC.Space)))
 private theorem factADSQ3CFP56ZK : ¬(TopologyByExample.RigidSpace (sp3CQ4LFQEV3FM)) :=
   propLogicYVBQRYXDBRBZ _ _ _ factD3EJH3UCDTMI («conditional_rule.sum-not-rigid-clauses» (X := (TopologyByExample.FourPointCrown)) (Y := (TopologyByExample.FortTwoToC.Space)))
 private theorem factH3MYETP5T4XP : ¬(TopologyByExample.CountableHomeomorphismGroup TopologyByExample.FortTwoToC.Space) :=
@@ -860,6 +858,10 @@ private theorem factMMB764AMWWOA : ¬(TopologyByExample.FiniteHomeomorphismGroup
   propLogicYVBQRYXDBRBZ _ _ _ factKM2SIBZ3R2ZI («conditional_rule.sum-finite-homeo-reflects» (X := (TopologyByExample.FourPointCrown)) (Y := (TopologyByExample.FortTwoToC.Space)))
 private theorem factBZGN2V7K7E35 : ¬(TopologyByExample.CountableHomeomorphismGroup (sp3CQ4LFQEV3FM)) :=
   propLogicYVBQRYXDBRBZ _ _ _ factH3MYETP5T4XP («conditional_rule.sum-countable-homeo-reflects» (X := (TopologyByExample.FourPointCrown)) (Y := (TopologyByExample.FortTwoToC.Space)))
+private theorem factCE5UAIGJQ7HE : ¬(SecondCountableTopology TopologyByExample.FortTwoToC.Space) :=
+  propLogicHSOW4744KAQM _ _ Shared01.fact6DWMH6SKLV7F (fun _ ↦ «conditional_rule.second-countable-implies-weight-at-most-c» (X := (TopologyByExample.FortTwoToC.Space)))
+private theorem factFQKAQDVCYZC7 : ¬(Finite TopologyByExample.FortTwoToC.Space) :=
+  propLogicHSOW4744KAQM _ _ factCE5UAIGJQ7HE (fun _ ↦ «conditional_rule.finite-implies-second-countable» (X := (TopologyByExample.FortTwoToC.Space)))
 private theorem factX2S4PLFPWB6H : ¬(TopologyByExample.AbelianHomeomorphismGroup TopologyByExample.FortTwoToC.Space) :=
   propLogicDYFBLI66A5FD _ _ _ _ Shared01.factJNCWB67SN4MT Shared01.factFQRKGSYNHZJO factFQKAQDVCYZC7 (fun _ _ _ ↦ «conditional_rule.scattered-t1-abelian-homeo-implies-finite» (X := (TopologyByExample.FortTwoToC.Space)))
 private theorem fact2R5GVFQHYY3H : ¬(TopologyByExample.AbelianHomeomorphismGroup (sp3CQ4LFQEV3FM)) :=

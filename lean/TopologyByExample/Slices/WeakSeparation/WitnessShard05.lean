@@ -9,8 +9,11 @@ import Mathlib.Topology.Homeomorph.TransferInstance
 public import TopologyByExample.Slices.WeakSeparation.WitnessCore
 import TopologyByExample.Slices.WeakSeparation.WitnessShared00
 import TopologyByExample.Axioms.TowerNumber
+import TopologyByExample.Cardinals.Basic
+import TopologyByExample.Cardinals.StandardStoneValues
 import TopologyByExample.Operators.ClosedExtension
 import TopologyByExample.Operators.CountablePower
+import TopologyByExample.Operators.HedgehogCone
 import TopologyByExample.Operators.OnePoint
 import TopologyByExample.Operators.OpenExtension
 import TopologyByExample.Operators.PointwiseFunctionSpace
@@ -42,6 +45,7 @@ public import TopologyByExample.Spaces.WeakPPointDeletion
 import TopologyByExample.Theorems.AlexandrovSpaces
 import TopologyByExample.Theorems.ArcConnectedness
 import TopologyByExample.Theorems.ArcTransfers
+import TopologyByExample.Theorems.BlockPermutations
 import TopologyByExample.Theorems.BoundedClosedHausdorff
 import TopologyByExample.Theorems.CWComplexProperties
 import TopologyByExample.Theorems.CauchySequenceCompletion
@@ -90,6 +94,7 @@ public import TopologyByExample.Theorems.KCSquare
 import TopologyByExample.Theorems.KappaDowker.Basic
 import TopologyByExample.Theorems.KappaDowker.Cardinals
 import TopologyByExample.Theorems.KappaDowker.Normal
+import TopologyByExample.Theorems.Lawrence.PressingDown
 public import TopologyByExample.Theorems.LinesWithOrigins
 import TopologyByExample.Theorems.LinkedFilterRecursion
 import TopologyByExample.Theorems.LocalHomotopy
@@ -665,16 +670,13 @@ private theorem factNOGBQ2JB542R : LocallyCompactSpace (spML73WGA74ITA) :=
   propLogicWZFWVUAVDWQS _ _ _ factK2OB2TUCKQN7 Shared00.factZWUUHRV2KPNY («conditional_rule.sum-locally-compact» (X := (Ultrafilter ℕ)) (Y := (TopologyByExample.WeakPPointDeletion)))
 private theorem factP33Z5M4HPLDY : TopologyByExample.CoherentSpace (spML73WGA74ITA) :=
   propLogicWZFWVUAVDWQS _ _ _ fact625UULXUUVFE factUKHYRJPQC4FN («conditional_rule.sum-coherent» (X := (Ultrafilter ℕ)) (Y := (TopologyByExample.WeakPPointDeletion)))
-private theorem factDTEWA4Z4YROV : ¬(SeqCompactSpace (Ultrafilter ℕ)) := TopologyByExample.StoneCechNaturals.not_seqCompactSpace
+private theorem factWGMODQAWHN36 : ¬(TopologyByExample.CountablyTightSpace (Ultrafilter ℕ)) := mt TopologyByExample.Cardinals.tightness_eq_aleph0_iff.mpr (ne_of_gt (lt_of_lt_of_le (Cardinal.aleph0_lt_continuum) TopologyByExample.Cardinals.Standard.beta_nat_tightness))
 private theorem factWFVOYKMJBGJ4 : ¬(SequentialSpace (Ultrafilter ℕ)) :=
-  propLogicYBXLQPAK6EFF _ _ _ factEAO6A2T7Y3OF factDTEWA4Z4YROV (fun _ _ ↦ «conditional_rule.sequential-countably-compact-implies-sequentially-compact» (X := (Ultrafilter ℕ)))
+  propLogicBTI3WTX5LYSO _ _ factWGMODQAWHN36 (fun _ ↦ «conditional_rule.sequential-implies-countable-tightness» (X := (Ultrafilter ℕ)))
 private theorem factQCV3UFZ6UKEW : ¬(SequentialSpace (spML73WGA74ITA)) :=
   propLogic6LDRQV7FJAA5 _ _ _ factWFVOYKMJBGJ4 («conditional_rule.sum-sequential» (X := (Ultrafilter ℕ)) (Y := (TopologyByExample.WeakPPointDeletion)))
-private theorem factVAETURBQYAYU : ¬(TopologyByExample.ScatteredSpace (Ultrafilter ℕ)) := TopologyByExample.StoneCechNaturals.not_scatteredSpace
-private theorem factIFNFRNNUX6ZM : ¬(DiscreteTopology (Ultrafilter ℕ)) :=
-  propLogicHSOW4744KAQM _ _ factVAETURBQYAYU (fun _ ↦ «conditional_rule.discrete-implies-scattered» (X := (Ultrafilter ℕ)))
 private theorem fact3M5UMUXYE27A : ¬(FrechetUrysohnSpace (Ultrafilter ℕ)) :=
-  propLogic7P4VMALEVM6E _ _ _ fact5TZXO4HW4DPB factIFNFRNNUX6ZM (fun _ _ ↦ «conditional_rule.sequentially-discrete-frechet-urysohn-implies-discrete» (X := (Ultrafilter ℕ)))
+  propLogicHSOW4744KAQM _ _ factWFVOYKMJBGJ4 (fun _ ↦ «conditional_rule.frechet-urysohn-implies-sequential» (X := (Ultrafilter ℕ)))
 private theorem factHJRCBSCTUB43 : ¬(FrechetUrysohnSpace (spML73WGA74ITA)) :=
   propLogic6LDRQV7FJAA5 _ _ _ fact3M5UMUXYE27A («conditional_rule.sum-frechet-urysohn» (X := (Ultrafilter ℕ)) (Y := (TopologyByExample.WeakPPointDeletion)))
 private theorem fact5UZ57QWPZUBX : ¬(Cardinal.mk (Ultrafilter ℕ) = Cardinal.continuum) := TopologyByExample.UltrafilterCardinalities.stoneCech_not_continuum
@@ -686,14 +688,6 @@ private theorem fact5VSX3YJZLHPC : ¬(FirstCountableTopology (spML73WGA74ITA)) :
   propLogic6LDRQV7FJAA5 _ _ _ factHIL5WOU5KOZK («conditional_rule.sum-first-countable» (X := (Ultrafilter ℕ)) (Y := (TopologyByExample.WeakPPointDeletion)))
 private theorem fact5XUOFNJ2MAHA : TopologyByExample.SequentiallyDiscreteSpace (spML73WGA74ITA) :=
   propLogicWZFWVUAVDWQS _ _ _ fact5TZXO4HW4DPB Shared00.factOMPQCHB3MMDF («conditional_rule.sum-sequentially-discrete» (X := (Ultrafilter ℕ)) (Y := (TopologyByExample.WeakPPointDeletion)))
-private theorem factHLGQK4BN62LA : TopologyByExample.FSpace (Ultrafilter ℕ) :=
-  propLogic2ONNXVYZFURY _ _ fact5VIN3CRV23SN (fun _ ↦ «conditional_rule.extremally-disconnected-implies-f-space» (X := (Ultrafilter ℕ)))
-private theorem factW26YMEOFYJSX : ¬(Finite (Ultrafilter ℕ)) :=
-  propLogicBTI3WTX5LYSO _ _ factYJGVYMYS7DYE (fun _ ↦ «conditional_rule.finite-implies-countable» (X := (Ultrafilter ℕ)))
-private theorem factITREWGOGLFLI : TopologyByExample.ContainsBetaNat (Ultrafilter ℕ) :=
-  propLogicGNMDZKDMK7SW _ _ _ _ _ factHLGQK4BN62LA factXWL4VDCORLLL factTDGYNQBOV3Q7 factW26YMEOFYJSX (fun _ _ _ h4 ↦ «conditional_rule.f-space-compact-t2-infinite-implies-contains-beta-nat» (X := (Ultrafilter ℕ)) (h4 := h4))
-private theorem factWGMODQAWHN36 : ¬(TopologyByExample.CountablyTightSpace (Ultrafilter ℕ)) :=
-  propLogic5WFBFOOQH3TN _ _ factITREWGOGLFLI (fun _ ↦ «conditional_rule.contains-beta-nat-implies-not-countable-tightness» (X := (Ultrafilter ℕ)))
 private theorem fact3V7M4GXSSZO5 : ¬(TopologyByExample.CountablyTightSpace (spML73WGA74ITA)) :=
   propLogic6LDRQV7FJAA5 _ _ _ factWGMODQAWHN36 («conditional_rule.sum-countable-tightness» (X := (Ultrafilter ℕ)) (Y := (TopologyByExample.WeakPPointDeletion)))
 -- 000000000100000: sum(real-scott, novak-space)

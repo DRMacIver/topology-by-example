@@ -8,7 +8,19 @@ module
 public import TopologyByExample.Prelude
 public import TopologyByExample.Axioms.Diamond
 public import TopologyByExample.Axioms.TowerNumber
+public import TopologyByExample.Cardinals.Bases
+public import TopologyByExample.Cardinals.Basic
+public import TopologyByExample.Cardinals.CountableSpread
 public import TopologyByExample.Cardinals.Sizes
+public import TopologyByExample.Cardinals.StandardArens
+public import TopologyByExample.Cardinals.StandardExamples
+public import TopologyByExample.Cardinals.StandardFortissimoExamples
+public import TopologyByExample.Cardinals.StandardOrdinalExtra
+public import TopologyByExample.Cardinals.StandardOrdinals
+public import TopologyByExample.Cardinals.StandardQualitative
+public import TopologyByExample.Cardinals.StandardStoneCofinite
+public import TopologyByExample.Cardinals.StandardStoneHyper
+public import TopologyByExample.Cardinals.StandardStoneSplit
 public import TopologyByExample.ForbiddenTriples.GamesExamples
 public import TopologyByExample.Operators.ClosedExtension
 public import TopologyByExample.Operators.CofinitePoint
@@ -165,6 +177,7 @@ public import TopologyByExample.Theorems.ConnectednessExtremes
 public import TopologyByExample.Theorems.CoordinateCardinalities
 public import TopologyByExample.Theorems.CountableDispersionSet
 public import TopologyByExample.Theorems.CountableEndomorphisms
+public import TopologyByExample.Theorems.CountableSpread
 public import TopologyByExample.Theorems.CoverGames
 public import TopologyByExample.Theorems.CoverMorePara
 public import TopologyByExample.Theorems.CozeroComplements
@@ -215,6 +228,7 @@ public import TopologyByExample.Theorems.FixedPlanes
 public import TopologyByExample.Theorems.FortSpaces
 public import TopologyByExample.Theorems.FortissimoSpaces
 public import TopologyByExample.Theorems.FullNormality
+public import TopologyByExample.Theorems.GDeltaProperties
 public import TopologyByExample.Theorems.GenericPoints
 public import TopologyByExample.Theorems.GoSpaceAndStronglyParacompact
 public import TopologyByExample.Theorems.GridProperties
@@ -289,6 +303,7 @@ public import TopologyByExample.Theorems.PSpaces
 public import TopologyByExample.Theorems.PSpacesPermanence
 public import TopologyByExample.Theorems.ParaDirected
 public import TopologyByExample.Theorems.Paracompactness
+public import TopologyByExample.Theorems.PiBases
 public import TopologyByExample.Theorems.PointGames
 public import TopologyByExample.Theorems.PolishBiconnectedDispersion
 public import TopologyByExample.Theorems.PolishBiconnectedVL.JumpStrip
@@ -774,6 +789,15 @@ example : TopologyByExample.SemiregularSpace TopologyByExample.AlexandroffPlank 
 -- alexandroff-plank: totally-path-disconnected = false
 example : ¬(TopologyByExample.TotallyPathDisconnectedSpace TopologyByExample.AlexandroffPlank) :=
     TopologyByExample.AlexandroffPlank.not_totallyPathDisconnectedSpace
+-- alexandroff-plank: weight-at-most-c = true
+example : TopologyByExample.WeightAtMostContinuum TopologyByExample.AlexandroffPlank :=
+    TopologyByExample.Cardinals.weight_le_continuum_iff.mp (TopologyByExample.Cardinals.Standard.weight_alexandroffPlank.trans Cardinal.aleph_one_le_continuum)
+-- alexandroff-plank: countable-pi-character = false
+example : ¬(TopologyByExample.CountablePiCharacter TopologyByExample.AlexandroffPlank) :=
+    mt TopologyByExample.Cardinals.piCharacter_eq_aleph0_iff.mpr (ne_of_gt (lt_of_lt_of_le (Cardinal.aleph0_lt_aleph_one) TopologyByExample.Cardinals.Standard.piCharacter_alexandroffPlank))
+-- alexandroff-plank: gdelta-points = false
+example : ¬(∀ x : TopologyByExample.AlexandroffPlank, IsGδ ({x} : Set TopologyByExample.AlexandroffPlank)) :=
+    fun h ↦ by have := TopologyByExample.t1Space_of_gdeltaPoints h; exact (ne_of_gt (lt_of_lt_of_le (Cardinal.aleph0_lt_aleph_one) TopologyByExample.Cardinals.Standard.pseudocharacter_alexandroffPlank)) (TopologyByExample.Cardinals.pseudocharacter_eq_aleph0_iff.mpr h)
 -- Result alexandroff-plank/not-separated: The corner cannot be separated from the bottom edge
 noncomputable example := @TopologyByExample.AlexandroffPlank.not_separated
 assert_standard_axioms TopologyByExample.AlexandroffPlank.not_separated
@@ -809,6 +833,9 @@ example : ¬(SequentialSpace TopologyByExample.ArensFort) :=
 -- arens-fort-space: t2 = true
 example : T2Space TopologyByExample.ArensFort :=
     TopologyByExample.ArensFort.instT2Space
+-- arens-fort-space: first-countable = false
+example : ¬(FirstCountableTopology TopologyByExample.ArensFort) :=
+    mt TopologyByExample.Cardinals.character_eq_aleph0_iff.mpr (ne_of_gt (lt_of_lt_of_le (lt_of_lt_of_le Cardinal.aleph0_lt_aleph_one TopologyByExample.Cardinals.Standard.aleph_one_le_dominating) TopologyByExample.Cardinals.Standard.arensFort_character.ge))
 -- Result arens-fort-space/sets-containing-p-closed: Every set containing $p$ is closed
 noncomputable example := @TopologyByExample.ArensFort.isClosed_of_basePoint_mem
 assert_standard_axioms TopologyByExample.ArensFort.isClosed_of_basePoint_mem
@@ -1008,6 +1035,12 @@ example : TopologyByExample.CoherentSpace (TopologyByExample.CofinitePoint Topol
 -- cofinite-point-ultrafilter-cofinite: well-filtered = false
 example : ¬(TopologyByExample.WellFilteredSpace (TopologyByExample.CofinitePoint TopologyByExample.UltrafilterCofinite)) :=
     TopologyByExample.UltrafilterCofinite.extension_not_wellFilteredSpace
+-- cofinite-point-ultrafilter-cofinite: first-countable = false
+example : ¬(FirstCountableTopology (TopologyByExample.CofinitePoint TopologyByExample.UltrafilterCofinite)) :=
+    mt TopologyByExample.Cardinals.character_eq_aleph0_iff.mpr (ne_of_gt (lt_of_lt_of_le (lt_of_lt_of_le Cardinal.aleph0_lt_aleph_one TopologyByExample.Cardinals.Standard.aleph_one_le_hyperCharacter) TopologyByExample.Cardinals.Standard.extraUltraCofinite_character.ge))
+-- cofinite-point-ultrafilter-cofinite: countable-pi-weight = true
+example : TopologyByExample.CountablePiWeight (TopologyByExample.CofinitePoint TopologyByExample.UltrafilterCofinite) :=
+    TopologyByExample.Cardinals.piWeight_eq_aleph0_iff.mp (le_antisymm TopologyByExample.Cardinals.Standard.extraUltraCofinite_piWeight (TopologyByExample.Cardinals.aleph0_le_piWeight _))
 -- Condition nonempty of cofinite-point-ultrafilter-cofinite
 example : Nonempty (TopologyByExample.CofinitePoint TopologyByExample.UltrafilterCofinite) :=
     inferInstance
@@ -1369,6 +1402,24 @@ example : TotallyDisconnectedSpace TopologyByExample.DoubleUltrafilter.Space :=
 -- double-ultrafilter: weak-hausdorff = false
 example : ¬(TopologyByExample.WeakHausdorffSpace TopologyByExample.DoubleUltrafilter.Space) :=
     TopologyByExample.SatV1.doubleUltrafilter_not_weakHausdorffSpace
+-- double-ultrafilter: gdelta-points = false
+example : ¬(∀ x : TopologyByExample.DoubleUltrafilter.Space, IsGδ ({x} : Set TopologyByExample.DoubleUltrafilter.Space)) :=
+    fun h ↦ by have := TopologyByExample.t1Space_of_gdeltaPoints h; exact (ne_of_gt (lt_of_lt_of_le (Cardinal.aleph0_lt_continuum) TopologyByExample.Cardinals.Standard.doubleUltra_pseudocharacter)) (TopologyByExample.Cardinals.pseudocharacter_eq_aleph0_iff.mpr h)
+-- double-ultrafilter: countable-spread = false
+example : ¬(TopologyByExample.CountableSpread TopologyByExample.DoubleUltrafilter.Space) :=
+    mt TopologyByExample.Cardinals.spread_eq_aleph0_iff.mpr (ne_of_gt (lt_of_lt_of_le (Cardinal.aleph0_lt_continuum) TopologyByExample.Cardinals.Standard.doubleUltra_spread))
+-- double-ultrafilter: countable-tightness = false
+example : ¬(TopologyByExample.CountablyTightSpace TopologyByExample.DoubleUltrafilter.Space) :=
+    mt TopologyByExample.Cardinals.tightness_eq_aleph0_iff.mpr (ne_of_gt (lt_of_lt_of_le (Cardinal.aleph0_lt_continuum) TopologyByExample.Cardinals.Standard.doubleUltra_tightness))
+-- double-ultrafilter: countable-pi-weight = true
+example : TopologyByExample.CountablePiWeight TopologyByExample.DoubleUltrafilter.Space :=
+    TopologyByExample.Cardinals.piWeight_eq_aleph0_iff.mp (le_antisymm TopologyByExample.Cardinals.Standard.doubleUltra_piWeight (TopologyByExample.Cardinals.aleph0_le_piWeight _))
+-- double-ultrafilter: cardinality-2-to-c = true
+example : Cardinal.mk TopologyByExample.DoubleUltrafilter.Space = 2 ^ Cardinal.continuum :=
+    TopologyByExample.Cardinals.Standard.doubleUltra_size
+-- double-ultrafilter: weight-at-most-c = true
+example : TopologyByExample.WeightAtMostContinuum TopologyByExample.DoubleUltrafilter.Space :=
+    TopologyByExample.Cardinals.weight_le_continuum_iff.mp (TopologyByExample.Cardinals.Standard.doubleUltra_weight)
 -- duncan-space
 noncomputable example : TopologicalSpace TopologyByExample.DuncanSpace := inferInstance
 -- duncan-space: cardinality-c = true
@@ -1611,6 +1662,9 @@ example : TopologyByExample.EberleinCompactSpace (OnePoint (WithDiscreteTopology
 -- fort-uncountable: hereditarily-paracompact = true
 example : TopologyByExample.HereditarilyParacompactSpace (OnePoint (WithDiscreteTopology ℝ)) :=
     TopologyByExample.CompactHausdorff.fort_hereditarilyParacompact
+-- fort-uncountable: countable-pi-character = true
+example : TopologyByExample.CountablePiCharacter (OnePoint (WithDiscreteTopology ℝ)) :=
+    TopologyByExample.Cardinals.piCharacter_eq_aleph0_iff.mp (TopologyByExample.Cardinals.Standard.fort_piCharacter)
 -- fortissimo-aleph-one
 noncomputable example : TopologicalSpace (TopologyByExample.Fortissimo TopologyByExample.FortissimoCardinalities.AlephOne) := inferInstance
 -- member fortissimo-aleph-one of fortissimo-spaces: hypothesis uncountable; witness X := TopologyByExample.FortissimoCardinalities.AlephOne
@@ -1700,6 +1754,9 @@ example : TopologyByExample.WeightAtMostContinuum (TopologyByExample.Fortissimo 
 -- fortissimo-aleph-one: well-based = true
 example : TopologyByExample.RadialMore.WellBased (TopologyByExample.Fortissimo TopologyByExample.FortissimoCardinalities.AlephOne) :=
     TopologyByExample.RadialMore.fort
+-- fortissimo-aleph-one: countable-pi-character = false
+example : ¬(TopologyByExample.CountablePiCharacter (TopologyByExample.Fortissimo TopologyByExample.FortissimoCardinalities.AlephOne)) :=
+    mt TopologyByExample.Cardinals.piCharacter_eq_aleph0_iff.mpr (ne_of_gt (lt_of_lt_of_le (Cardinal.aleph0_lt_aleph_one) TopologyByExample.Cardinals.Standard.fortissimo_one_piCharacter.ge))
 -- Result fortissimo-aleph-one/cardinality: Cardinality
 noncomputable example := @TopologyByExample.FortissimoCardinalities.alephOne_cardinal
 assert_standard_axioms TopologyByExample.FortissimoCardinalities.alephOne_cardinal
@@ -1783,6 +1840,9 @@ example : ¬(TopologyByExample.LocallyOrderableSpace (TopologyByExample.Fortissi
 -- fortissimo-aleph-two: well-based = false
 example : ¬(TopologyByExample.RadialMore.WellBased (TopologyByExample.Fortissimo TopologyByExample.FortissimoCardinalities.AlephTwo)) :=
     TopologyByExample.RadialMore.fortTwo
+-- fortissimo-aleph-two: countable-pi-character = false
+example : ¬(TopologyByExample.CountablePiCharacter (TopologyByExample.Fortissimo TopologyByExample.FortissimoCardinalities.AlephTwo)) :=
+    mt TopologyByExample.Cardinals.piCharacter_eq_aleph0_iff.mpr (ne_of_gt (lt_of_lt_of_le (Cardinal.aleph0_lt_aleph_one) TopologyByExample.Cardinals.Standard.fortissimo_two_piCharacter.ge))
 -- Result fortissimo-aleph-two/cardinality: Cardinality
 noncomputable example := @TopologyByExample.FortissimoCardinalities.alephTwo_cardinal
 assert_standard_axioms TopologyByExample.FortissimoCardinalities.alephTwo_cardinal
@@ -1854,6 +1914,12 @@ example : ¬(Cardinal.mk (TopologyByExample.Fortissimo (Set ℝ)) = Cardinal.con
 -- fortissimo-two-to-c: cardinality-less-than-c = false
 example : ¬(Cardinal.mk (TopologyByExample.Fortissimo (Set ℝ)) < Cardinal.continuum) :=
     TopologyByExample.FortissimoTwoToC.not_less
+-- fortissimo-two-to-c: countable-pi-character = false
+example : ¬(TopologyByExample.CountablePiCharacter (TopologyByExample.Fortissimo (Set ℝ))) :=
+    mt TopologyByExample.Cardinals.piCharacter_eq_aleph0_iff.mpr (ne_of_gt (lt_of_lt_of_le (Cardinal.aleph0_lt_aleph_one) TopologyByExample.Cardinals.Standard.fortissimo_power_piCharacter.ge))
+-- fortissimo-two-to-c: cardinality-2-to-c = true
+example : Cardinal.mk (TopologyByExample.Fortissimo (Set ℝ)) = 2 ^ Cardinal.continuum :=
+    TopologyByExample.FortissimoTwoToC.cardinal
 -- Result fortissimo-two-to-c/cardinality: Cardinality
 noncomputable example := @TopologyByExample.FortissimoTwoToC.cardinal
 assert_standard_axioms TopologyByExample.FortissimoTwoToC.cardinal
@@ -1916,6 +1982,9 @@ example : Cardinal.mk (TopologyByExample.Fortissimo ℝ) = Cardinal.continuum :=
 -- fortissimo-uncountable: weight-at-most-c = true
 example : TopologyByExample.WeightAtMostContinuum (TopologyByExample.Fortissimo ℝ) :=
     TopologyByExample.Fortissimo.weightAtMostContinuum (by change Cardinal.mk (Option ℝ) ≤ Cardinal.continuum; rw [Cardinal.mk_option, Cardinal.mk_real, Cardinal.add_eq_left Cardinal.aleph0_le_continuum (Cardinal.one_le_aleph0.trans Cardinal.aleph0_le_continuum)])
+-- fortissimo-uncountable: countable-pi-character = false
+example : ¬(TopologyByExample.CountablePiCharacter (TopologyByExample.Fortissimo ℝ)) :=
+    mt TopologyByExample.Cardinals.piCharacter_eq_aleph0_iff.mpr (ne_of_gt (lt_of_lt_of_le (Cardinal.aleph0_lt_aleph_one) TopologyByExample.Cardinals.Standard.fortissimo_real_piCharacter.ge))
 -- golomb-space
 noncomputable example : TopologicalSpace TopologyByExample.GolombSpace := inferInstance
 -- golomb-space: biconnected = false
@@ -2634,6 +2703,9 @@ example : ¬(T1Space TopologyByExample.OmegaOneTwoCopiesAlexSpace) :=
 -- omega-one-two-copies-alexandrov: ultraconnected = false
 example : ¬(TopologyByExample.UltraconnectedSpace TopologyByExample.OmegaOneTwoCopiesAlexSpace) :=
     TopologyByExample.OmegaOneTwoCopiesAlexSpace.not_ultraconnectedSpace
+-- omega-one-two-copies-alexandrov: cardinality-aleph-one = true
+example : Cardinal.mk TopologyByExample.OmegaOneTwoCopiesAlexSpace = Cardinal.aleph 1 :=
+    TopologyByExample.Cardinals.Standard.mk_twoCopiesAlex
 -- Condition nonempty of omega-one-two-copies-alexandrov
 example : Nonempty TopologyByExample.OmegaOneTwoCopiesAlexSpace :=
     inferInstance

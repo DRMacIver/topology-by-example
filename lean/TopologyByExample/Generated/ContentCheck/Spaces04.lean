@@ -8,6 +8,14 @@ module
 public import TopologyByExample.Prelude
 public import TopologyByExample.Axioms.Diamond
 public import TopologyByExample.Axioms.TowerNumber
+public import TopologyByExample.Cardinals.Bases
+public import TopologyByExample.Cardinals.Basic
+public import TopologyByExample.Cardinals.StandardExtraFort
+public import TopologyByExample.Cardinals.StandardKhalimsky
+public import TopologyByExample.Cardinals.StandardLong
+public import TopologyByExample.Cardinals.StandardStoneCofinite
+public import TopologyByExample.Cardinals.StandardStoneHyper
+public import TopologyByExample.Cardinals.StandardTail
 public import TopologyByExample.Operators.ClosedExtension
 public import TopologyByExample.Operators.CofinitePoint
 public import TopologyByExample.Operators.CountablePower
@@ -896,6 +904,9 @@ example : TopologyByExample.ScatteredSpace TopologyByExample.FortTwoToC.Space :=
 -- fort-two-to-c: weight-at-most-c = false
 example : ¬(TopologyByExample.WeightAtMostContinuum TopologyByExample.FortTwoToC.Space) :=
     TopologyByExample.FortTwoToC.not_weightAtMostContinuum
+-- fort-two-to-c: cardinality-2-to-c = true
+example : Cardinal.mk TopologyByExample.FortTwoToC.Space = 2 ^ Cardinal.continuum :=
+    TopologyByExample.Cardinals.Standard.fortPower_size
 -- Condition nonempty of fort-two-to-c
 example : Nonempty TopologyByExample.FortTwoToC.Space :=
     TopologyByExample.FortTwoToC.nonempty
@@ -946,6 +957,9 @@ example : T1Space (TopologyByExample.UltrafilterTopology (Filter.hyperfilter ℕ
 -- free-ultrafilter-topology: weakly-locally-compact = false
 example : ¬(WeaklyLocallyCompactSpace (TopologyByExample.UltrafilterTopology (Filter.hyperfilter ℕ))) :=
     TopologyByExample.UltrafilterTopology.not_weaklyLocallyCompactSpace_hyperfilter
+-- free-ultrafilter-topology: countable-pi-character = false
+example : ¬(TopologyByExample.CountablePiCharacter (TopologyByExample.UltrafilterTopology (Filter.hyperfilter ℕ))) :=
+    mt TopologyByExample.Cardinals.piCharacter_eq_aleph0_iff.mpr (ne_of_gt (lt_of_lt_of_le (lt_of_lt_of_le Cardinal.aleph0_lt_aleph_one TopologyByExample.Cardinals.Standard.aleph_one_le_hyperCharacter) TopologyByExample.Cardinals.Standard.free_piCharacter))
 -- Condition nonempty of free-ultrafilter-topology
 example : Nonempty (TopologyByExample.UltrafilterTopology (Filter.hyperfilter ℕ)) :=
     by nonempty_of_literal (TopologyByExample.UltrafilterTopology.not_weaklyLocallyCompactSpace_hyperfilter)
@@ -1141,6 +1155,15 @@ example : TopologyByExample.TDSpace TopologyByExample.KhalimskyOmegaOne :=
 -- khalimsky-omega-one: totally-path-disconnected = false
 example : ¬(TopologyByExample.TotallyPathDisconnectedSpace TopologyByExample.KhalimskyOmegaOne) :=
     TopologyByExample.KhalimskyOmegaOne.not_totallyPathDisconnectedSpace
+-- khalimsky-omega-one: cardinality-aleph-one = true
+example : Cardinal.mk TopologyByExample.KhalimskyOmegaOne = Cardinal.aleph 1 :=
+    TopologyByExample.Cardinals.Standard.mk_khalimsky
+-- khalimsky-omega-one: weight-at-most-c = true
+example : TopologyByExample.WeightAtMostContinuum TopologyByExample.KhalimskyOmegaOne :=
+    TopologyByExample.Cardinals.weight_le_continuum_iff.mp (TopologyByExample.Cardinals.Standard.weight_khalimsky.trans Cardinal.aleph_one_le_continuum)
+-- khalimsky-omega-one: countable-pi-character = false
+example : ¬(TopologyByExample.CountablePiCharacter TopologyByExample.KhalimskyOmegaOne) :=
+    mt TopologyByExample.Cardinals.piCharacter_eq_aleph0_iff.mpr (ne_of_gt (lt_of_lt_of_le (Cardinal.aleph0_lt_aleph_one) TopologyByExample.Cardinals.Standard.piCharacter_khalimsky))
 -- Condition nonempty of khalimsky-omega-one
 example : Nonempty TopologyByExample.KhalimskyOmegaOne :=
     inferInstance
@@ -1347,6 +1370,9 @@ example : ¬(TopologyByExample.WeaklyLindelofSpace TopologyByExample.LongLine) :
 -- long-line: weakly-locally-compact = true
 example : WeaklyLocallyCompactSpace TopologyByExample.LongLine :=
     TopologyByExample.LongLine.instWeaklyLocallyCompactSpace
+-- long-line: weight-at-most-c = true
+example : TopologyByExample.WeightAtMostContinuum TopologyByExample.LongLine :=
+    TopologyByExample.Cardinals.weight_le_continuum_iff.mp (TopologyByExample.Cardinals.Standard.weight_longLine.trans Cardinal.aleph_one_le_continuum)
 -- Result long-line/conditionally-complete: Bounded sets have least upper bounds
 noncomputable example := @TopologyByExample.LongLine.exists_isLUB
 assert_standard_axioms TopologyByExample.LongLine.exists_isLUB
@@ -1646,6 +1672,18 @@ example : TopologyByExample.UltraconnectedSpace TopologyByExample.OmegaOneTailKh
 -- omega-one-tail-khalimsky-omega-one: weakly-locally-compact = true
 example : WeaklyLocallyCompactSpace TopologyByExample.OmegaOneTailKhalimskyOmegaOne :=
     TopologyByExample.OpenProblems.Solutions.TailSweep.weaklyLocallyCompact
+-- omega-one-tail-khalimsky-omega-one: cardinality-aleph-one = true
+example : Cardinal.mk TopologyByExample.OmegaOneTailKhalimskyOmegaOne = Cardinal.aleph 1 :=
+    TopologyByExample.Cardinals.Standard.mk_tail_khalimsky
+-- omega-one-tail-khalimsky-omega-one: weight-at-most-c = true
+example : TopologyByExample.WeightAtMostContinuum TopologyByExample.OmegaOneTailKhalimskyOmegaOne :=
+    TopologyByExample.Cardinals.weight_le_continuum_iff.mp (TopologyByExample.Cardinals.Standard.weight_tail_khalimsky.trans Cardinal.aleph_one_le_continuum)
+-- omega-one-tail-khalimsky-omega-one: countable-pi-character = false
+example : ¬(TopologyByExample.CountablePiCharacter TopologyByExample.OmegaOneTailKhalimskyOmegaOne) :=
+    mt TopologyByExample.Cardinals.piCharacter_eq_aleph0_iff.mpr (ne_of_gt (lt_of_lt_of_le (Cardinal.aleph0_lt_aleph_one) TopologyByExample.Cardinals.Standard.piCharacter_tail_khalimsky))
+-- omega-one-tail-khalimsky-omega-one: lindelof = false
+example : ¬(LindelofSpace TopologyByExample.OmegaOneTailKhalimskyOmegaOne) :=
+    mt TopologyByExample.Cardinals.lindelofDegree_eq_aleph0_iff.mpr (ne_of_gt (lt_of_lt_of_le (Cardinal.aleph0_lt_aleph_one) TopologyByExample.Cardinals.Standard.lindelofDegree_tail.ge))
 -- Condition nonempty of omega-one-tail-khalimsky-omega-one
 example : Nonempty TopologyByExample.OmegaOneTailKhalimskyOmegaOne :=
     TopologyByExample.OmegaOneTailKhalimskyOmegaOne.nonempty
@@ -2192,6 +2230,12 @@ example : ¬(WeaklyLocallyCompactSpace TopologyByExample.UltrafilterCofinite) :=
 -- ultrafilter-cofinite: well-filtered = false
 example : ¬(TopologyByExample.WellFilteredSpace TopologyByExample.UltrafilterCofinite) :=
     TopologyByExample.UltrafilterCofinite.not_wellFilteredSpace
+-- ultrafilter-cofinite: first-countable = false
+example : ¬(FirstCountableTopology TopologyByExample.UltrafilterCofinite) :=
+    mt TopologyByExample.Cardinals.character_eq_aleph0_iff.mpr (ne_of_gt (lt_of_lt_of_le (lt_of_lt_of_le Cardinal.aleph0_lt_aleph_one TopologyByExample.Cardinals.Standard.aleph_one_le_hyperCharacter) TopologyByExample.Cardinals.Standard.ultraCofinite_character.ge))
+-- ultrafilter-cofinite: countable-pi-weight = true
+example : TopologyByExample.CountablePiWeight TopologyByExample.UltrafilterCofinite :=
+    TopologyByExample.Cardinals.piWeight_eq_aleph0_iff.mp (le_antisymm TopologyByExample.Cardinals.Standard.ultraCofinite_piWeight (TopologyByExample.Cardinals.aleph0_le_piWeight _))
 -- Condition nonempty of ultrafilter-cofinite
 example : Nonempty TopologyByExample.UltrafilterCofinite :=
     inferInstance

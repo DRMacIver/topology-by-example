@@ -2,9 +2,26 @@
 from . import cardinals as cf
 
 
+EXPRESSIONS = {
+    "aleph2": "Cardinal.aleph 2",
+    "doublePower": "2 ^ ((2 : Cardinal) ^ 𝔠)",
+    "doublePowerOne": "2 ^ ((2 : Cardinal) ^ ℵ₁)",
+    "succC": "Order.succ 𝔠",
+    "cofContinuum": "(𝔠 : Cardinal.{0}).ord.cof",
+    "logPower": cf.STANDARD + "logPower",
+    "sepCountable": cf.STANDARD + "countableSeparation ℝ",
+    "dominating": cf.CHARACTERISTICS + "dominatingNumber",
+    "dominatingReal": cf.STANDARD + "dominatingReal",
+    "uniformWeight": "max 𝔠 " + cf.STANDARD + "uniformCharacter",
+    "dominatingOne": cf.STANDARD + "dominatingOne",
+    "hyperCharacter": cf.STANDARD + "hyperCharacter",
+    "uniformCharacter": cf.STANDARD + "uniformCharacter",
+}
+
+
 def term(key: str, space: str = "X") -> str:
     if key in cf.CONSTANTS:
-        return f"({cf.CONSTANTS[key]} : Cardinal)"
+        return f"({EXPRESSIONS.get(key, cf.CONSTANTS[key])} : Cardinal)"
     if key == "size":
         return f"Cardinal.mk {space}"
     return f"{cf.NS}{key} {space}"
@@ -21,13 +38,17 @@ def checks(c) -> list[str]:
                       f"example{domain} : {term(bridge.left)} {bridge.op} {term(bridge.right)} ↔",
                       f"    ({_expr(c, pid, 'X')}) := {bridge.proof}", ""])
     for rule in cf.RULES:
+        # Constants attached to a fixed real set or filter live in Type 0.
+        fixed = bool({rule.left, rule.right}.intersection(cf.FIXED))
         guard = ""
         args = []
         if rule.guard == "closed-discrete-continuum":
             guard = f" (h : {_expr(c, rule.guard, 'X')})"
             args.append("h")
-        elif rule.guard:
-            guard = f" [{_expr(c, rule.guard, 'X')}]"
+        else:
+            guard = "".join(f" [{_expr(c, g, 'X')}]" for g in rule.guards)
+        if fixed:
+            guard = " {X : Type} [TopologicalSpace X]" + guard
         for i, (a, b) in enumerate(rule.needs):
             guard += f" (h{i} : {term(a)} ≤ {term(b)})"
             args.append(f"h{i}")
@@ -48,6 +69,30 @@ def checks(c) -> list[str]:
               "example : (𝔠 : Cardinal.{u}) < 2 ^ 𝔠 := Cardinal.cantor _", "end", ""]
     lines += ["example {κ : Cardinal.{u}} (hl : ℵ₁ ≤ κ) (hu : κ ≤ 𝔠) (ch : (𝔠 : Cardinal.{u}) = ℵ₁) : κ = ℵ₁ :=",
               "  le_antisymm (hu.trans ch.le) hl", ""]
+    lines += ["example {κ μ : Cardinal.{u}} (h : κ ≤ μ) : (2 : Cardinal) ^ κ ≤ (2 : Cardinal) ^ μ :=",
+              "  Cardinal.power_le_power_left two_ne_zero h",
+              "example {κ μ : Cardinal.{u}} : Order.succ κ ≤ μ ↔ κ < μ := Order.succ_le_iff",
+              "example {κ μ : Cardinal.{u}} : μ < Order.succ κ ↔ μ ≤ κ := Order.lt_succ_iff", ""]
+    for a, b in cf.SUCCESSORS:
+        proof = {"aleph0": "Cardinal.succ_aleph0",
+                 "aleph1": "by rw [← one_add_one_eq_two, ← Cardinal.succ_aleph]",
+                 "c": "rfl"}[a]
+        lines += [f"example : Order.succ {term(a)} = {term(b)} := {proof}"]
+    for a, b in cf.POWERS:
+        proof = "Cardinal.two_power_aleph0" if a == "aleph0" else "rfl"
+        lines += [f"example : 2 ^ {term(a)} = {term(b)} := {proof}",
+                  f"example : {term(a)} < 2 ^ {term(a)} := Cardinal.cantor _"]
+    for k, (lo, hi, lower, upper) in cf.INTERVALS.items():
+        arg = " _" if k == "cofContinuum" else ""
+        lines += [f"example : {term(lo)} ≤ {term(k)} := {lower}",
+                  f"example : {term(k)} ≤ {term(hi)} := {upper}{arg}",
+                  f"assert_standard_axioms {lower}", f"assert_standard_axioms {upper}", ""]
+    lines += [f"example : {term('c')} < {term('dominatingReal')} := {cf.STANDARD}continuum_lt_dominatingReal",
+              f"example : {term('dominatingReal')} ≤ {term('power')} := {cf.STANDARD}dominatingReal_le_power",
+              f"example : {term('c')} ≤ {term('uniformWeight')} := le_max_left _ _",
+              f"example : {term('uniformCharacter')} ≤ {term('uniformWeight')} := le_max_right _ _",
+              f"example {{κ : Cardinal}} (h : 𝔠 ≤ κ) (h' : {term('uniformCharacter')} ≤ κ) :",
+              f"    {term('uniformWeight')} ≤ κ := max_le h h'", ""]
     for sid, items in cf.read_computations(c).items():
         space = _wrap(c.spaces[sid].lean["type"])
         lines += [f"-- {sid}"]

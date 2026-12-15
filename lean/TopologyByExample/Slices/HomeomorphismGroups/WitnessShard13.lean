@@ -8,8 +8,11 @@ public import TopologyByExample.Prelude
 public import TopologyByExample.Slices.HomeomorphismGroups.WitnessCore
 import TopologyByExample.Slices.HomeomorphismGroups.WitnessShared01
 import TopologyByExample.Axioms.TowerNumber
+import TopologyByExample.Cardinals.Bases
+import TopologyByExample.Cardinals.StandardFortissimoExamples
 public import TopologyByExample.Operators.ClosedExtension
 import TopologyByExample.Operators.CountablePower
+import TopologyByExample.Operators.HedgehogCone
 import TopologyByExample.Operators.OnePoint
 public import TopologyByExample.Operators.OpenExtension
 import TopologyByExample.Operators.PointwiseFunctionSpace
@@ -26,6 +29,7 @@ public import TopologyByExample.Spaces.SharpLayeredSpace
 import TopologyByExample.Theorems.AlexandrovSpaces
 import TopologyByExample.Theorems.ArcConnectedness
 import TopologyByExample.Theorems.ArcTransfers
+import TopologyByExample.Theorems.BlockPermutations
 import TopologyByExample.Theorems.BoundedClosedHausdorff
 import TopologyByExample.Theorems.CWComplexProperties
 import TopologyByExample.Theorems.CauchySequenceCompletion
@@ -44,7 +48,6 @@ import TopologyByExample.Theorems.ConeIntegers
 import TopologyByExample.Theorems.Connectedness
 import TopologyByExample.Theorems.ConnectednessExtremes
 import TopologyByExample.Theorems.CountableDispersionSet
-import TopologyByExample.Theorems.CoverGames
 import TopologyByExample.Theorems.DenseFilterExpansion
 import TopologyByExample.Theorems.DiamondScatteredQuotient
 import TopologyByExample.Theorems.Disconnectedness
@@ -73,11 +76,11 @@ import TopologyByExample.Theorems.IntervalGaps
 import TopologyByExample.Theorems.KappaDowker.Basic
 import TopologyByExample.Theorems.KappaDowker.Cardinals
 import TopologyByExample.Theorems.KappaDowker.Normal
+import TopologyByExample.Theorems.Lawrence.PressingDown
 import TopologyByExample.Theorems.LinesWithOrigins
 import TopologyByExample.Theorems.LinkedFilterRecursion
 import TopologyByExample.Theorems.LowerSetTopology
 import TopologyByExample.Theorems.Metacompactness
-import TopologyByExample.Theorems.MiscMore
 import TopologyByExample.Theorems.MiscMoreOrder
 import TopologyByExample.Theorems.Morita.Balogh.Basic
 import TopologyByExample.Theorems.Morita.Balogh.Omega1Top
@@ -92,6 +95,7 @@ import TopologyByExample.Theorems.OrderCountablyMetacompact
 import TopologyByExample.Theorems.PSpaces
 import TopologyByExample.Theorems.PSpacesPermanence
 import TopologyByExample.Theorems.Paracompactness
+import TopologyByExample.Theorems.PiBases
 import TopologyByExample.Theorems.PolishBiconnectedDispersion
 import TopologyByExample.Theorems.PolishBiconnectedVL.JumpStrip
 import TopologyByExample.Theorems.PolishBiconnectedVL.MarkedPoints
@@ -1011,11 +1015,11 @@ private theorem factBETUIDY7RZDG : ¬(CompactSpace (spH7USJ5BJSMSL)) :=
   propLogicHSOW4744KAQM _ _ factK65HUV3NBLAG (fun _ ↦ «conditional_rule.compact-implies-sigma-compact» (X := (spH7USJ5BJSMSL)))
 private theorem factJYS6JL5TMJDG : ¬(CompactSpace (spBKKC4SR6BF7I)) :=
   propLogicEORSNBC7IGRK _ _ _ factBETUIDY7RZDG («conditional_rule.sum-compact» (X := (TopologyByExample.FourPointCrown)) (Y := (spH7USJ5BJSMSL)))
-private theorem factRLSCFIDIFI2K : TopologyByExample.CoverGames.Wins .point .fin .two (spH7USJ5BJSMSL) := TopologyByExample.Fortissimo.twoMarkov
-private theorem factZDMT3BRJXQJN : TopologyByExample.CoverGames.Wins .point .fin .history (spH7USJ5BJSMSL) :=
-  propLogic2ONNXVYZFURY _ _ factRLSCFIDIFI2K (fun h1 ↦ «conditional_rule.2-markov-menger-implies-strategically-menger» (X := (spH7USJ5BJSMSL)) (h1 := h1))
+private theorem factRHBPKCPSKWDG : ¬(TopologyByExample.CountablePiCharacter (spH7USJ5BJSMSL)) := mt TopologyByExample.Cardinals.piCharacter_eq_aleph0_iff.mpr (ne_of_gt (lt_of_lt_of_le (Cardinal.aleph0_lt_aleph_one) TopologyByExample.Cardinals.Standard.fortissimo_one_piCharacter.ge))
+private theorem factMWKB5HE4HYTA : ¬(FirstCountableTopology (spH7USJ5BJSMSL)) :=
+  propLogicBTI3WTX5LYSO _ _ factRHBPKCPSKWDG (fun _ ↦ «conditional_rule.first-countable-implies-countable-pi-character» (X := (spH7USJ5BJSMSL)))
 private theorem factUY7AOQYYPCBX : ¬(TopologicalSpace.MetrizableSpace (spH7USJ5BJSMSL)) :=
-  propLogicT6Q6UI2ZKA6R _ _ _ factZDMT3BRJXQJN factK65HUV3NBLAG (fun _ h2 ↦ «conditional_rule.metrizable-strategically-menger-implies-sigma-compact» (X := (spH7USJ5BJSMSL)) (h2 := h2))
+  propLogicBTI3WTX5LYSO _ _ factMWKB5HE4HYTA (fun _ ↦ «conditional_rule.metrizable-implies-first-countable» (X := (spH7USJ5BJSMSL)))
 private theorem factBTL5X5UZO5GB : ¬(TopologicalSpace.MetrizableSpace (spBKKC4SR6BF7I)) :=
   propLogicEORSNBC7IGRK _ _ _ factUY7AOQYYPCBX («conditional_rule.sum-metrizable» (X := (TopologyByExample.FourPointCrown)) (Y := (spH7USJ5BJSMSL)))
 private theorem fact5GT7UGPYPZN4 : ¬(Finite (spBKKC4SR6BF7I)) :=
