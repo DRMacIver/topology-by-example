@@ -101,8 +101,8 @@ theorem topGaps_not_ch {r : Rank8} (hr : r ∈ topGaps) : r.isChRule = false := 
   simpa using List.all_eq_true.mp he r hr
 
 /-- A single first-countable ccc Lindelöf witness of density and size
-continuum suffices for all the listed profiles under ℵ_ω ≤ 𝔠. -/
-theorem topGaps_realised_of_vec (h : aleph.{0} Ordinal.omega0 ≤ (𝔠 : Cardinal.{0}))
+continuum suffices for all the listed profiles under ℵ₆ < 𝔠. -/
+theorem topGaps_realised_of_vec (h : aleph.{0} 6 < (𝔠 : Cardinal.{0}))
     (hw : ∃ (X : Type) (_ : TopologicalSpace X), Infinite X ∧ T2Space X ∧
       classicSixVec X = ![ℵ₀, 𝔠, 𝔠, ℵ₀, ℵ₀, 𝔠]) {r : Rank8} (hr : r ∈ topGaps) :
     ∃ (X : Type) (_ : TopologicalSpace X), Infinite X ∧ T2Space X ∧
@@ -129,7 +129,7 @@ theorem topGaps_realised_of_vec (h : aleph.{0} Ordinal.omega0 ≤ (𝔠 : Cardin
   rfl
 
 /-- All 25 profiles occur whenever the continuum is sufficiently large. -/
-theorem topGaps_realised (h : aleph.{0} Ordinal.omega0 ≤ (𝔠 : Cardinal.{0}))
+theorem topGaps_realised (h : aleph.{0} 6 < (𝔠 : Cardinal.{0}))
     {r : Rank8} (hr : r ∈ topGaps) :
     ∃ (X : Type) (_ : TopologicalSpace X), Infinite X ∧ T2Space X ∧
       denseRank8 (classicEightVec X) = r :=

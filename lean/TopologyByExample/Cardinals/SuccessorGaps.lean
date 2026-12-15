@@ -32,7 +32,7 @@ private noncomputable def insertAlephOne (f : ℕ → Cardinal.{0}) : ℕ → Ca
   | 1 => aleph 1
   | n + 2 => f (n + 1)
 
-private theorem insertAlephOne_strictMono (h : aleph.{0} Ordinal.omega0 ≤ (𝔠 : Cardinal.{0}))
+private theorem insertAlephOne_strictMono (h : aleph.{0} 6 < (𝔠 : Cardinal.{0}))
     {f : ℕ → Cardinal.{0}} (hf : StrictMono f) (h₁ : f 1 = 𝔠) :
     StrictMono (insertAlephOne f) := by
   apply strictMono_nat_of_lt_succ
@@ -49,7 +49,7 @@ private def rank (a : CondAtom) (v : Fin 6 → ℕ) : Rank8 :=
   let m := fun i ↦ max (a.vec i) (shift (v i))
   denseRankNat8 ![0, 2, m 0, m 1, m 2, m 3, m 4, m 5]
 
-private theorem sum_rank (h : aleph.{0} Ordinal.omega0 ≤ (𝔠 : Cardinal.{0}))
+private theorem sum_rank (h : aleph.{0} 6 < (𝔠 : Cardinal.{0}))
     {f : ℕ → Cardinal.{0}} (hf : StrictMono f) (h₀ : f 0 = ℵ₀) (h₁ : f 1 = 𝔠)
     (a : CondAtom) (ha : ∀ i, a.vec i ≤ 1)
     {X : Type} [TopologicalSpace X] [Infinite X] [T2Space X] {v : Fin 6 → ℕ}
@@ -86,7 +86,7 @@ private theorem sum_rank (h : aleph.{0} Ordinal.omega0 ≤ (𝔠 : Cardinal.{0})
   rw [h8, denseRank8_comp_strictMono hg]
   rfl
 
-private theorem succ_realised (h : aleph.{0} Ordinal.omega0 ≤ (𝔠 : Cardinal.{0}))
+private theorem succ_realised (h : aleph.{0} 6 < (𝔠 : Cardinal.{0}))
     (a : SuccAtom) (l : List SuccAtom) :
     ∃ (Y : Type) (_ : TopologicalSpace Y), Infinite Y ∧ T2Space Y ∧
       denseRank8 (classicEightVec Y) = rank (.disc 1) (succRecipeVec a l) := by
@@ -94,7 +94,7 @@ private theorem succ_realised (h : aleph.{0} Ordinal.omega0 ≤ (𝔠 : Cardinal
   have : T2Space (evalSuccSpace a l) := instT2EvalSucc a l
   exact sum_rank h succChain_strictMono rfl rfl (.disc 1) (by decide) (evalSuccSpace_sound a l)
 
-private theorem ranked_realised (h : aleph.{0} Ordinal.omega0 ≤ (𝔠 : Cardinal.{0})) :
+private theorem ranked_realised (h : aleph.{0} 6 < (𝔠 : Cardinal.{0})) :
     ∃ (Y : Type) (_ : TopologicalSpace Y), Infinite Y ∧ T2Space Y ∧
       denseRank8 (classicEightVec Y) = ⟨0, 2, 3, 4, 4, 1, 3, 4⟩ := by
   obtain ⟨X, t, hX, ht, hv⟩ := RankedCube.exists_sum aleph0_le_bethOmega
@@ -110,7 +110,7 @@ private theorem ranked_realised (h : aleph.{0} Ordinal.omega0 ≤ (𝔠 : Cardin
   exact sum_rank h singSuccChain_strictMono rfl rfl (.disc 1) (by decide)
     (v := ![3, 4, 4, 0, 3, 4]) hv'
 
-private theorem baire_realised (h : aleph.{0} Ordinal.omega0 ≤ (𝔠 : Cardinal.{0})) :
+private theorem baire_realised (h : aleph.{0} 6 < (𝔠 : Cardinal.{0})) :
     ∃ (Y : Type) (_ : TopologicalSpace Y), Infinite Y ∧ T2Space Y ∧
       denseRank8 (classicEightVec Y) = ⟨0, 2, 3, 4, 4, 3, 1, 4⟩ := by
   have : Infinite SingSuccAtom.fsb.space := SingSuccAtom.fsb.instInf
@@ -146,7 +146,7 @@ theorem successorGaps_not_ch {r : Rank8} (hr : r ∈ successorGaps) : r.isChRule
   simpa using List.all_eq_true.mp h r hr
 
 /-- All six profiles occur under the large-continuum hypothesis. -/
-theorem successorGaps_realised (h : aleph.{0} Ordinal.omega0 ≤ (𝔠 : Cardinal.{0}))
+theorem successorGaps_realised (h : aleph.{0} 6 < (𝔠 : Cardinal.{0}))
     {r : Rank8} (hr : r ∈ successorGaps) :
     ∃ (X : Type) (_ : TopologicalSpace X), Infinite X ∧ T2Space X ∧
       denseRank8 (classicEightVec X) = r := by

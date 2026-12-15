@@ -85,7 +85,7 @@ theorem ranks_realised {r : Rank8} (hr : r ∈ ranks) :
 /-- Two conditional profiles using a Fort space of size ℵ₁ strictly below the continuum. -/
 def gaps : List Rank8 := [(7, 1), (8, 1)].map (rank 7)
 
-theorem gaps_realised (h : aleph Ordinal.omega0 ≤ (𝔠 : Cardinal.{0}))
+theorem gaps_realised (h : aleph 6 < (𝔠 : Cardinal.{0}))
     {r : Rank8} (hr : r ∈ gaps) :
     ∃ (X : Type) (_ : TopologicalSpace X), Infinite X ∧ T2Space X ∧
       denseRank8 (classicEightVec X) = r := by

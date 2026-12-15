@@ -16,7 +16,7 @@ topology. No cofinal density condition on the injection is needed.
 
 Of the 277 sums, 182 use this construction and 95 start with a space on
 the beth chain. The common chain for comparison is strictly increasing
-whenever the continuum is at least ℵ_ω. In each profile some cardinal lies
+whenever the continuum exceeds ℵ₆. In each profile some cardinal lies
 strictly between ℵ₀ and the continuum, so CH rules it out.
 
 This file was written by Codex (OpenAI's AI model) working under the direction of
@@ -107,7 +107,7 @@ private theorem succ_condChain (k : Fin 6) :
     norm_num
 
 /-- Each first summand has the prescribed six cardinal functions. -/
-theorem First.realised (h : aleph.{0} Ordinal.omega0 ≤ (𝔠 : Cardinal.{0})) (a : First) :
+theorem First.realised (h : aleph.{0} 6 < (𝔠 : Cardinal.{0})) (a : First) :
     ∃ (X : Type) (_ : TopologicalSpace X), Infinite X ∧ T2Space X ∧
       classicSixVec X = fun j ↦ condChain (a.vec j) := by
   cases a with
@@ -136,7 +136,7 @@ def rank (p : Recipe) : Rank8 :=
   denseRankNat8 ![0, 7, vec p 0, vec p 1, vec p 2, vec p 3, vec p 4, vec p 5]
 
 /-- The rank calculation is sound for disjoint sums. -/
-theorem rank_realised (h : aleph.{0} Ordinal.omega0 ≤ (𝔠 : Cardinal.{0})) (p : Recipe) :
+theorem rank_realised (h : aleph.{0} 6 < (𝔠 : Cardinal.{0})) (p : Recipe) :
     ∃ (X : Type) (_ : TopologicalSpace X), Infinite X ∧ T2Space X ∧
       denseRank8 (classicEightVec X) = rank p := by
   obtain ⟨X, t, hX, ht, hv⟩ := First.realised h p.1
@@ -452,7 +452,7 @@ def recipes : List Recipe := shortRecipes ++ longRecipes
 
 end GapSum
 
-/-- Additional profiles realised by sums under ℵ_ω ≤ 𝔠. -/
+/-- Additional profiles realised by sums under ℵ₆ < 𝔠. -/
 def gapSums : List Rank8 := GapSum.recipes.map GapSum.rank
 
 /-- The 277 profiles have strictly increasing keys and all violate the CH rule. -/
@@ -472,8 +472,8 @@ theorem gapSums_nodup : gapSums.Nodup :=
 theorem gapSums_not_ch {r : Rank8} (hr : r ∈ gapSums) : r.isChRule = false := by
   simpa using List.all_eq_true.mp gapSums_summary.2.2 r hr
 
-/-- Every listed sum is realised under ℵ_ω ≤ 𝔠. -/
-theorem gapSums_realised (h : aleph.{0} Ordinal.omega0 ≤ (𝔠 : Cardinal.{0}))
+/-- Every listed sum is realised under ℵ₆ < 𝔠. -/
+theorem gapSums_realised (h : aleph.{0} 6 < (𝔠 : Cardinal.{0}))
     {r : Rank8} (hr : r ∈ gapSums) :
     ∃ (X : Type) (_ : TopologicalSpace X), Infinite X ∧ T2Space X ∧
       denseRank8 (classicEightVec X) = r := by
@@ -482,7 +482,7 @@ theorem gapSums_realised (h : aleph.{0} Ordinal.omega0 ≤ (𝔠 : Cardinal.{0})
 
 /-- The two consistent hypotheses give opposite answers for every listed profile. -/
 theorem strict_independence_gapSums {r : Rank8} (hr : r ∈ gapSums) :
-    (aleph.{0} Ordinal.omega0 ≤ (𝔠 : Cardinal.{0}) →
+    (aleph.{0} 6 < (𝔠 : Cardinal.{0}) →
       ∃ (X : Type) (_ : TopologicalSpace X), Infinite X ∧ T2Space X ∧
         denseRank8 (classicEightVec X) = r) ∧
     ((𝔠 : Cardinal.{0}) = aleph 1 →

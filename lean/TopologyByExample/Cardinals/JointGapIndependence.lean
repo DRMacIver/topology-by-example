@@ -39,7 +39,8 @@ def gapRank_split {r : Rank8} (hr : r ∈ gapRanks) :
   neg := (𝔠 : Cardinal.{0}) = aleph 1
   posConsistent := continuumGeAlephOmegaIndependentOfZFC.toConsistentWithZFC
   negConsistent := chIndependentOfZFC.toConsistentWithZFC
-  of_pos h := gapRanks_realised h hr
+  of_pos h := gapRanks_realised (lt_of_lt_of_le
+    (aleph_lt_aleph.mpr (by exact_mod_cast Ordinal.natCast_lt_omega0 6)) h) hr
   not_of_neg h := by
     rintro ⟨X, t, hi, ht, hrank⟩
     exact (strict_independence_gapRanks hr).2 h X hrank

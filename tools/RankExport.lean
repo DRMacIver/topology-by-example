@@ -3,12 +3,12 @@ Copyright (c) 2026 David R. MacIver. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: David R. MacIver
 -/
-import TopologyByExample.Cardinals.RankSums
+import TopologyByExample.Cardinals.PowerCoverage
 
 /-!
 # Export the Classic Six candidate and witness lists
 
-After building `TopologyByExample.Cardinals.RankSums`, run from the Lean package:
+After building `TopologyByExample.Cardinals.PowerCoverage`, run from the Lean package:
 
     lake env lean --run ../tools/RankExport.lean > TopologyByExample/Generated/CardinalRanks.lean
 
@@ -39,7 +39,9 @@ private def lists : List (String × List Rank8) := [
   ("RankedCube.gaps", RankedCube.gaps),
   ("branchGaps", branchGaps),
   ("successorGaps", successorGaps),
-  ("topGaps", topGaps)]
+  ("topGaps", topGaps),
+  ("largePowerRanks", largePowerRanks),
+  ("mixedPowerRanks", mixedPowerRanks)]
 
 private def header := "/-
 Copyright (c) 2026 David R. MacIver. All rights reserved.
@@ -48,8 +50,8 @@ Authors: David R. MacIver
 -/
 module
 
-meta import TopologyByExample.Cardinals.RankSums
-public import TopologyByExample.Cardinals.RankSums
+meta import TopologyByExample.Cardinals.PowerCoverage
+public import TopologyByExample.Cardinals.PowerCoverage
 
 /-!
 # Classic Six profiles for the site and monograph

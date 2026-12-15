@@ -126,7 +126,7 @@ def gaps : List Rank8 :=
     [(1, 2), (2, 1)].map (sumRank 3)
 
 /-- The nine profiles with a gap occur when the continuum is large. -/
-theorem gaps_realised (h : aleph Ordinal.omega0 ≤ (𝔠 : Cardinal.{0}))
+theorem gaps_realised (h : aleph 6 < (𝔠 : Cardinal.{0}))
     {r : Rank8} (hr : r ∈ gaps) :
     ∃ (X : Type) (_ : TopologicalSpace X), Infinite X ∧ T2Space X ∧
       denseRank8 (classicEightVec X) = r := by

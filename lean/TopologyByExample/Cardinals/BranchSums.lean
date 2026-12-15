@@ -151,7 +151,7 @@ theorem branchGaps_not_ch {r : Rank8} (hr : r ∈ branchGaps) : r.isChRule = fal
   simpa using List.all_eq_true.mp h r hr
 
 /-- Each of the sixteen profiles occurs when the continuum is sufficiently large. -/
-theorem branchGaps_realised (h : aleph.{0} Ordinal.omega0 ≤ (𝔠 : Cardinal.{0}))
+theorem branchGaps_realised (h : aleph.{0} 6 < (𝔠 : Cardinal.{0}))
     {r : Rank8} (hr : r ∈ branchGaps) :
     ∃ (X : Type) (_ : TopologicalSpace X), Infinite X ∧ T2Space X ∧
       denseRank8 (classicEightVec X) = r := by
@@ -162,7 +162,7 @@ theorem branchGaps_realised (h : aleph.{0} Ordinal.omega0 ≤ (𝔠 : Cardinal.{
 
 /-- The two consistent hypotheses give opposite answers for each listed profile. -/
 theorem strict_independence_branchGaps {r : Rank8} (hr : r ∈ branchGaps) :
-    (aleph.{0} Ordinal.omega0 ≤ (𝔠 : Cardinal.{0}) →
+    (aleph.{0} 6 < (𝔠 : Cardinal.{0}) →
       ∃ (X : Type) (_ : TopologicalSpace X), Infinite X ∧ T2Space X ∧
         denseRank8 (classicEightVec X) = r) ∧
     ((𝔠 : Cardinal.{0}) = aleph 1 →

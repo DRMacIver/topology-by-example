@@ -5,6 +5,7 @@ Authors: David R. MacIver
 -/
 module
 
+public import TopologyByExample.Cardinals.LargePowerTree
 public import TopologyByExample.Cardinals.IndependentSums
 public import TopologyByExample.Cardinals.RankedCubeWitness
 public import TopologyByExample.Cardinals.BranchSums
@@ -14,9 +15,9 @@ public import TopologyByExample.Cardinals.LargeContinuumBernstein
 # Accounting for all Classic Six profiles allowed by GCH
 
 The partition is a finite theorem in ZFC. Realising a part may require
-extra hypotheses. In particular, the last two parts admit separate
-consistency proofs. The theorem realising every part simultaneously takes
-both hypotheses explicitly.
+extra hypotheses. The theorem realising every part simultaneously takes
+both hypotheses explicitly. Their joint consistency is verified in
+`JointConsistency`.
 
 This file was written by Codex (OpenAI's AI model) working under the direction of
 David R. MacIver, who reviews it and is responsible for it.
@@ -56,24 +57,21 @@ theorem firstCountable_realised : Realised firstCountable := by
   rw [he, denseRank8_comp_strictMono bethChain_strictMono]
   decide
 
+/-- The order with more than continuum many isolated points and L = 𝔠. -/
+def high : Rank8 := ⟨0, 1, 2, 2, 2, 1, 0, 2⟩
+
 /-- Witnesses beyond the original 277 unconditional sums. -/
-def newRanks := BranchCube.apexRank :: branchFortRank :: firstCountable ::
+def newRanks := BranchCube.apexRank :: branchFortRank :: firstCountable :: high ::
   (RankedCube.ranks ++ IndependentCube.ranks)
 
 /-- Profiles with unconditional witnesses. -/
 def zfc : List Rank8 := zfcWitnessRanks ++ newRanks
 
-/-- The one remaining first-countable witness from the original seven recipes. -/
-def high : Rank8 := ⟨0, 1, 2, 2, 2, 1, 0, 2⟩
-
-/-- Witnesses from GCH. -/
-def gch := zfc ++ [high]
-
 /-- The whole list, including the two groups which need extra hypotheses. -/
-def core := gch ++ (bucketBRanksLit ++ bucketDRanksLit)
+def core := zfc ++ (bucketBRanksLit ++ bucketDRanksLit)
 
 private def extras := newRanks ++
-  ([high] ++ (bucketBRanksLit ++ bucketDRanksLit))
+  (bucketBRanksLit ++ bucketDRanksLit)
 
 private theorem checks :
     (extras.map Rank8.key).Nodup ∧
@@ -82,7 +80,7 @@ private theorem checks :
   decide +kernel
 
 private theorem split_core : core = zfcWitnessRanks ++ extras := by
-  simp only [core, gch, zfc, extras, List.append_assoc]
+  simp only [core, zfc, extras, List.append_assoc]
 
 theorem core_nodup : core.Nodup := by
   rw [split_core]
@@ -105,19 +103,15 @@ private theorem valid {r : Rank8} (hr : r ∈ core) :
     simp only [Bool.and_eq_true] at ha
     exact ⟨mem_zfcCandidates_of_valid r ha.1.1 ha.1.2, ha.2⟩
 
-theorem zfc_length : zfc.length = 297 := by
+theorem zfc_length : zfc.length = 298 := by
   rw [zfc, List.length_append, zfcWitnessRanks_length]
   rfl
 
-theorem gch_length : gch.length = 298 := by
-  rw [gch, List.length_append, zfc_length]
-  rfl
-
 theorem core_length : core.length = 304 := by
-  rw [core, List.length_append, gch_length]
+  rw [core, List.length_append, zfc_length]
   rfl
 
-/-- In ZFC the four parts partition the candidate list exactly, independently of
+/-- In ZFC the three parts partition the candidate list exactly, independently of
 the set-theoretic hypotheses that produce their witnesses. -/
 theorem core_perm : core.Perm gchCandidates := by
   have hsub : core ⊆ gchCandidates := by
@@ -126,13 +120,13 @@ theorem core_perm : core.Perm gchCandidates := by
   exact (List.subperm_of_subset core_nodup hsub).perm_of_length_le
     (by rw [core_length, gchCandidates_length])
 
-theorem gch_nodup : gch.Nodup := (List.nodup_append.mp core_nodup).1
+theorem zfc_nodup : zfc.Nodup := (List.nodup_append.mp core_nodup).1
 
-theorem zfc_nodup : zfc.Nodup := (List.nodup_append.mp gch_nodup).1
+theorem zfc_isGchRule {r : Rank8} (hr : r ∈ zfc) : r.isGchRule = true :=
+  (valid (List.mem_append_left _ hr)).2
 
 theorem zfc_isChRule {r : Rank8} (hr : r ∈ zfc) : r.isChRule = true := by
-  have h : r ∈ core := List.mem_append_left _ (List.mem_append_left _ hr)
-  have hvalid := (valid h).2
+  have hvalid := zfc_isGchRule hr
   simp only [Bool.and_eq_true, Rank8.isGchRule, Rank8.isChRule] at hvalid ⊢
   exact hvalid.1.1.1.1.1.1
 
@@ -145,19 +139,15 @@ theorem zfc_realised {r : Rank8} (hr : r ∈ zfc) : Realised r := by
   · exact branchFortRank_realised
   rcases List.mem_cons.mp hr with rfl | hr
   · exact firstCountable_realised
+  rcases List.mem_cons.mp hr with rfl | hr
+  · exact NodeTree.rank_realised
   exact (List.mem_append.mp hr).elim RankedCube.ranks_realised IndependentCube.ranks_realised
-
-theorem gch_realised (h : GCH.{0}) {r : Rank8} (hr : r ∈ gch) : Realised r := by
-  rcases List.mem_append.mp hr with hr | hr
-  · exact zfc_realised hr
-  obtain rfl := List.mem_singleton.mp hr
-  exact gchExtraRanks_realised h (by rw [gchExtraRanks_eq_lit]; decide)
 
 theorem core_realised (h : GCH.{0}) (ht : ExistsHigherSouslinTrees123)
     (h₁ : ExistsBucketD1Witness) (h₂ : ExistsBucketD2Witness)
     {r : Rank8} (hr : r ∈ core) : Realised r := by
   rcases List.mem_append.mp hr with hr | hr
-  · exact gch_realised h hr
+  · exact zfc_realised hr
   rcases List.mem_append.mp hr with hr | hr
   · exact bucketBRanks_realised h ht hr
   exact bucketDRanks_realised (ch_of_gch h) h₁ h₂ hr
@@ -171,30 +161,26 @@ theorem realised_iff (h : GCH.{0}) (ht : ExistsHigherSouslinTrees123)
     exact denseRank8_mem_gchCandidates X h
   · exact fun hr ↦ core_realised h ht h₁ h₂ (core_perm.mem_iff.mpr hr)
 
-theorem zfc_lower : 297 ≤ realisedRows.ncard := by
+theorem zfc_lower : 298 ≤ realisedRows.ncard := by
   rw [← zfc_length]
   exact length_le_realisedRows_ncard zfc zfc_nodup (fun _ hr ↦ zfc_realised hr)
 
-theorem gch_lower (h : GCH.{0}) : 298 ≤ realisedRows.ncard := by
-  rw [← gch_length]
-  exact length_le_realisedRows_ncard gch gch_nodup (fun _ hr ↦ gch_realised h hr)
-
-private theorem extra_lower (h : GCH.{0}) (l : List Rank8)
+private theorem extra_lower (l : List Rank8)
     (hl : l.Sublist (bucketBRanksLit ++ bucketDRanksLit)) (he : ∀ r ∈ l, Realised r) :
     298 + l.length ≤ realisedRows.ncard := by
-  rw [← gch_length, ← List.length_append]
-  apply length_le_realisedRows_ncard _ (core_nodup.sublist (hl.append_left gch))
+  rw [← zfc_length, ← List.length_append]
+  apply length_le_realisedRows_ncard _ (core_nodup.sublist (hl.append_left zfc))
   intro r hr
-  exact (List.mem_append.mp hr).elim (gch_realised h) (he r)
+  exact (List.mem_append.mp hr).elim zfc_realised (he r)
 
 theorem higher_souslin_lower (h : GCH.{0}) (ht : ExistsHigherSouslinTrees123) :
     302 ≤ realisedRows.ncard :=
-  extra_lower h bucketBRanksLit (List.sublist_append_left _ _) (fun _ ↦ bucketBRanks_realised h ht)
+  extra_lower bucketBRanksLit (List.sublist_append_left _ _) (fun _ ↦ bucketBRanks_realised h ht)
 
-theorem first_countable_lower (h : GCH.{0}) (h₁ : ExistsBucketD1Witness)
+theorem first_countable_lower (h : (𝔠 : Cardinal.{0}) = aleph 1) (h₁ : ExistsBucketD1Witness)
     (h₂ : ExistsBucketD2Witness) : 300 ≤ realisedRows.ncard :=
-  extra_lower h bucketDRanksLit (List.sublist_append_right _ _)
-    (fun _ ↦ bucketDRanks_realised (ch_of_gch h) h₁ h₂)
+  extra_lower bucketDRanksLit (List.sublist_append_right _ _)
+    (fun _ ↦ bucketDRanks_realised h h₁ h₂)
 
 /-- All 304 profiles simultaneously under the combined hypotheses. -/
 theorem core_exact (h : GCH.{0}) (ht : ExistsHigherSouslinTrees123)
@@ -208,7 +194,6 @@ assert_standard_axioms core_perm
 assert_standard_axioms realised_iff
 assert_standard_axioms zfc_lower
 assert_standard_axioms firstCountable_realised
-assert_standard_axioms gch_lower
 assert_standard_axioms higher_souslin_lower
 assert_standard_axioms first_countable_lower
 assert_standard_axioms core_exact

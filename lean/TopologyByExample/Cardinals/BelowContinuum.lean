@@ -45,7 +45,7 @@ theorem recipe_check :
 
 /-- Every weak order on the six functions with the countable benchmark
 from the list is realised strictly below a sufficiently large continuum. -/
-theorem below_realised (h : aleph Ordinal.omega0 ≤ (𝔠 : Cardinal.{0}))
+theorem below_realised (h : aleph 6 < (𝔠 : Cardinal.{0}))
     {s : Rank6} (hs : s ∈ dense6List) : Realised (below s) := by
   have he := of_decide_eq_true (List.all_eq_true.mp recipe_check s hs)
   rw [← he]
@@ -53,7 +53,7 @@ theorem below_realised (h : aleph Ordinal.omega0 ≤ (𝔠 : Cardinal.{0}))
 
 /-- The Hasse constraints and the weight bound are necessary and sufficient
 for a densely numbered order strictly below the continuum. -/
-theorem below_iff (h : aleph Ordinal.omega0 ≤ (𝔠 : Cardinal.{0}))
+theorem below_iff (h : aleph 6 < (𝔠 : Cardinal.{0}))
     (s : Rank6) (hs : s.isDense = true) :
     Realised (below s) ↔
       s.c ≤ s.d ∧ s.d ≤ s.w ∧ s.L ≤ s.w ∧ s.chi ≤ s.w ∧ s.d ≤ s.card ∧

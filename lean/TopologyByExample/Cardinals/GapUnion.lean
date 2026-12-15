@@ -6,6 +6,7 @@ Authors: David R. MacIver
 module
 
 public import TopologyByExample.Cardinals.IndependentSums
+public import TopologyByExample.Cardinals.LargePowerMixedRecipes
 public import TopologyByExample.Cardinals.ClassicSixWitnesses
 public import TopologyByExample.Cardinals.GapSums
 public import TopologyByExample.Cardinals.RankedCubeWitness
@@ -81,13 +82,17 @@ theorem gapRanks_length : gapRanks.length = 1012 := by
     condWitnessRanks_length, gapSums_length, hc, branchGaps_length, successorGaps_length,
     topGaps_length, he]
 
-/-- Every profile occurs just once in the combined list. -/
-theorem gapRanks_nodup : gapRanks.Nodup := by
+/-- The additional profiles with two gaps are distinct from all the earlier ones. -/
+theorem mixed_append_gapRanks_nodup : (mixedPowerRanks ++ gapRanks).Nodup := by
   apply List.Nodup.of_map Rank8.key
-  rw [gapRanks, List.map_flatten]
-  apply (mergeLists_perm 1012 _).nodup
+  rw [gapRanks, ← List.flatten_cons, List.map_flatten]
+  apply (mergeLists_perm 1219 _).nodup
   apply nodup_of_isStrictlySorted
   decide +kernel
+
+/-- Every profile occurs just once in the combined list. -/
+theorem gapRanks_nodup : gapRanks.Nodup :=
+  (List.nodup_append.mp mixed_append_gapRanks_nodup).2.1
 
 /-- The 677 gap witnesses and the 277 additional sums give 954 distinct profiles. -/
 theorem condWitnessRanks_append_gapSums_nodup : (condWitnessRanks ++ gapSums).Nodup := by
@@ -110,7 +115,7 @@ theorem gapRanks_not_ch {r : Rank8} (hr : r ∈ gapRanks) : r.isChRule = false :
     simpa using List.all_eq_true.mp h r hr
 
 /-- All the profiles occur among infinite Hausdorff spaces when the continuum is large. -/
-theorem gapRanks_realised (h : aleph.{0} Ordinal.omega0 ≤ (𝔠 : Cardinal.{0}))
+theorem gapRanks_realised (h : aleph.{0} 6 < (𝔠 : Cardinal.{0}))
     {r : Rank8} (hr : r ∈ gapRanks) :
     ∃ (X : Type) (_ : TopologicalSpace X), Infinite X ∧ T2Space X ∧
       denseRank8 (classicEightVec X) = r := by
@@ -125,7 +130,7 @@ theorem gapRanks_realised (h : aleph.{0} Ordinal.omega0 ≤ (𝔠 : Cardinal.{0}
 
 /-- The two consistent hypotheses give opposite answers for every profile in the list. -/
 theorem strict_independence_gapRanks {r : Rank8} (hr : r ∈ gapRanks) :
-    (aleph.{0} Ordinal.omega0 ≤ (𝔠 : Cardinal.{0}) →
+    (aleph.{0} 6 < (𝔠 : Cardinal.{0}) →
       ∃ (X : Type) (_ : TopologicalSpace X), Infinite X ∧ T2Space X ∧
         denseRank8 (classicEightVec X) = r) ∧
     ((𝔠 : Cardinal.{0}) = aleph 1 →

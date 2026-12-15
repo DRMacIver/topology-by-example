@@ -25,15 +25,15 @@ open Cardinal
 
 namespace TopologyByExample.Cardinals.Coverage
 
-/-- At least 1309 profiles occur together when the continuum is at least ℵ_ω. -/
-theorem large_continuum_lower (h : aleph Ordinal.omega0 ≤ (𝔠 : Cardinal.{0})) :
-    1309 ≤ realisedRows.ncard := by
+/-- At least 1310 profiles occur together when the continuum exceeds ℵ₆. -/
+theorem large_continuum_lower (h : aleph 6 < (𝔠 : Cardinal.{0})) :
+    1310 ≤ realisedRows.ncard := by
   have hd : (zfc ++ gapRanks).Nodup := by
     refine List.nodup_append.mpr ⟨zfc_nodup, gapRanks_nodup, ?_⟩
     intro x hx y hy e
     subst y
     exact Bool.noConfusion ((zfc_isChRule hx).symm.trans (gapRanks_not_ch hy))
-  have hl : (zfc ++ gapRanks).length = 1309 := by
+  have hl : (zfc ++ gapRanks).length = 1310 := by
     rw [List.length_append, zfc_length, gapRanks_length]
   rw [← hl]
   refine length_le_realisedRows_ncard _ hd fun r hr ↦ ?_
