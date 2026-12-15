@@ -17,8 +17,9 @@ public import TopologyByExample.Cardinals.LargeContinuumBernstein
 
 All but one of the profiles allowed by GCH have witnesses in ZFC. One
 first-countable space with the remaining profile suffices for equality
-under GCH. The additional hypothesis used to produce this space has a joint
-consistency proof with GCH in `JointConsistency`.
+under GCH. That profile is realised under GCH by
+`TopologyByExample.Cardinals.Coverage.smallDegree_of_gch`, so no further
+hypothesis beyond GCH is needed.
 
 This file was written by Codex (OpenAI's AI model) working under the direction of
 David R. MacIver, who reviews it and is responsible for it.
