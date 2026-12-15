@@ -1,0 +1,18 @@
+{% macro proof(name, label) -%}
+  {% set href = site.lean_resolver(root)(name, "", ()) if site.lean_modules else none %}
+  {% if href %}<a href="{{ href }}" title="{{ name }}">{{ label }}</a>{% else %}{{ label }}{% endif %}
+{%- endmacro %}
+
+{% macro function_link(k, short=false) -%}
+  {% set t = site.cardinals %}
+  {% if k in t.functions %}<a href="{{ root }}cardinals/{{ k }}.html" title="{{ t.functions[k].name }}">{{ t.symbols[k] if short else t.functions[k].name }}</a>{% else %}{{ t.symbols[k] }}{% endif %}
+{%- endmacro %}
+
+{% macro result(sid, k, value) -%}
+  {{ value.label(k) }}{% if (sid, k) in site.cardinals.witness %} <small>(example only)</small>{% endif %}
+{%- endmacro %}
+
+{% macro space_name(sid) -%}
+  {{ site.link("space", sid, root, "cardinals") }}
+  {% for a in site.space_requirements(sid) %} <small>assuming {{ site.axiom_literal_html(a, root) }}</small>{% endfor %}
+{%- endmacro %}

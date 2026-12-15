@@ -1,0 +1,18 @@
+problem_id: TBE-OP-10714
+resolution: proved
+date: '2026-12-15'
+contributor: Deklan Webster
+github: deklanw
+agent: Claude Code
+model: Claude Opus 5.5 / GPT-6.3 Astra
+lean_declaration: TopologyByExample.OpenProblems.Solutions.TbeOp10714.curated100Frontier10714
+notes: >-
+  The group of finitely supported functions ω₁ → ℤ, with subbasic closed sets the cosets of the
+  subgroups of functions supported below β, for β < ω₁. Two such cosets are disjoint or nested, so
+  every subset is compact and the space is Noetherian; translations are homeomorphisms, so it is
+  homogeneous; and a countable set lies in a proper closed coset, so it is not separable, hence not
+  hereditarily separable. The proof uses no hypothesis beyond ZFC. Not claimed as new. GPT-6.3 Astra
+  wrote an unreviewed natural-language resolution on the same group with a different family of
+  closed sets; Claude Opus 5.5 repaired it by taking these cosets as subbasic closed sets and
+  formalized it. Separate Claude Opus 5.5 sessions reviewed the Lean.
+points: 10
