@@ -10,8 +10,8 @@ import pytest
 
 from topology_by_example.content import load_content
 from topology_by_example.pair_coverage import (
-    Answer, Theory, _consistency, _extra_facts, link_open_questions, assignments, canonical_rules,
-    constructions, record, write_csv,
+    Answer, Theory, _consistency, _extra_facts, _measurable_examples, assignments, canonical_rules,
+    constructions, link_open_questions, record, write_csv,
 )
 
 VARS = {'a': 1, 'b': 2, 'c': 3}
@@ -152,3 +152,19 @@ def test_one_sided_result_requires_exact_evidence():
     r.axioms = ()
     with pytest.raises(ValueError, match='signed conclusion'):
         list(_extra_facts(space))
+
+
+def test_measurable_examples_require_the_verified_declaration():
+    key = 'existence-door-not-countable-dimensional'
+    theorem = SimpleNamespace(status='lean', axioms=(),
+                              lean='TopologyByExample.DoorSpace.exists_not_countableDimensional_iff')
+    content = SimpleNamespace(theorems={key: theorem})
+    assert _measurable_examples(content)[key] == {('door', True), ('countable-dimensional', False)}
+    theorem.status = 'draft'
+    assert key not in _measurable_examples(content)
+    theorem.status = 'lean'
+    theorem.axioms = ('ch',)
+    assert key not in _measurable_examples(content)
+    theorem.axioms = ()
+    theorem.lean = 'DifferentTheorem'
+    assert key not in _measurable_examples(content)

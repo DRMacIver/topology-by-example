@@ -430,6 +430,25 @@ def _consistency(answers, theory, profiles, possible, excluded):
                 break
 
 
+def _measurable_examples(content):
+    """Witnesses given a measurable cardinal, with their exact existence results."""
+    examples = {f'{kind} space on a measurable cardinal': {(kind, True), ('below-measurable', False)}
+                for kind in ('discrete', 'indiscrete')}
+    # The door space uses the reverse direction of an equivalence.
+    for key, declaration, positive, negative in (
+        ('existence-door-not-countable-dimensional',
+         'TopologyByExample.DoorSpace.exists_not_countableDimensional_iff',
+         'door', 'countable-dimensional'),
+        ('existence-eberlein-not-hereditarily-realcompact',
+         'TopologyByExample.BelowMeasurable.exists_eberlein_not_hereditary',
+         'eberlein-compact', 'hereditarily-realcompact'),
+    ):
+        theorem = content.theorems.get(key)
+        if theorem and theorem.status == 'lean' and not theorem.axioms and theorem.lean == declaration:
+            examples[key] = {(positive, True), (negative, False)}
+    return examples
+
+
 def coverage(content, *, extra=(), progress=lambda _: None):
     from . import REPO_ROOT
     from .content import axiom_closure, consistency_covered
@@ -454,20 +473,7 @@ def coverage(content, *, extra=(), progress=lambda _: None):
         small = variables['below-measurable']
         # The two directions of BelowMeasurable.iff_no_measurable_subset. The
         # existence of a measurable cardinal has no relative consistency claim.
-        large = {f'{kind} space on a measurable cardinal': {(kind, True), ('below-measurable', False)}
-                 for kind in ('discrete', 'indiscrete')}
-        door = 'existence-door-not-countable-dimensional'
-        if door in content.theorems:
-            # The reverse direction gives an example. Its size follows from
-            # door-below-measurable-implies-countable-dimensional.
-            large[door] = {('door', True), ('countable-dimensional', False)}
-        fort = 'existence-eberlein-not-hereditarily-realcompact'
-        if fort in content.theorems:
-            theorem = content.theorems[fort]
-            if (theorem.status == 'lean' and theorem.lean ==
-                    'TopologyByExample.BelowMeasurable.exists_eberlein_not_hereditary'):
-                large[fort] = {('eberlein-compact', True), ('hereditarily-realcompact', False)}
-        record(remaining, theory, large, 'measurable cardinal', check_exclusions=False)
+        record(remaining, theory, _measurable_examples(content), 'measurable cardinal', check_exclusions=False)
         closed = {k: theory.consequences(row, k) for k, row in profiles.items()}
         with closing(Theory(variables, [*rules, ('BelowMeasurable.iff_no_measurable_subset', [small])])) as sub:
             record(remaining, sub, closed, '~measurable cardinal')
