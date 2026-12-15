@@ -127,15 +127,17 @@ From the repository root, with dependencies and the pinned Lean cache available,
 run
 
 ```sh
-uv run notes/forbidden-triples/audit.py --explain T016
 uv run notes/forbidden-triples/generate.py --check
-cd lean
-lake build --wfail TopologyByExample.ForbiddenTriples.Generated.Sharpness
+(cd lean && lake build --wfail TopologyByExample.ForbiddenTriples.Generated.Sharpness)
+uv run notes/forbidden-triples/audit.py --lean --explain T016
 ```
 
 [The audit](audit.py) rechecks the selection by SAT, checks the pair facts
 and spanning tree, and recomputes connectivity after deleting conditional
-rows. Omit `--explain` for summary statistics. The audit reads the live
+rows. With `--lean` it also checks the exported statements directly
+against the Lean expressions in the property records. This gives 1,778
+type checks independent of the proof generator. Omit `--lean` to run
+without a Lean build and `--explain` for summary statistics. The audit reads the live
 content and catalogue, so future additions may make the comparison stricter.
 Use this revision to reproduce the counts.
 

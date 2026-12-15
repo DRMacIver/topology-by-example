@@ -6,6 +6,7 @@ from contextlib import closing
 import csv
 from itertools import combinations
 from pathlib import Path
+import subprocess
 
 from pysat.solvers import Solver
 
@@ -145,9 +146,53 @@ def check_subgraph(title, triples):
           sum(d >= 3 for d in degree.values()), "occur at least three times")
 
 
+def check_signatures(content, rows):
+    """Check the public interface against the property records without the proof renderer."""
+    def literal(token):
+        term = content.properties[token.removeprefix("~")].lean
+        return f"(¬ ({term}))" if token.startswith("~") else f"({term})"
+
+    prelude = """import TopologyByExample.ForbiddenTriples.Generated.Sharpness
+open Set Filter Topology Cardinal
+namespace TopologyByExample.ForbiddenTriples
+universe u
+set_option linter.style.longLine false
+set_option linter.unusedVariables false
+"""
+    ch = "(Cardinal.continuum.{0} = Cardinal.aleph 1)"
+    checks = []
+    for row in rows:
+        key = row["id"]
+        conditional = row["exclusion"] == "~ch"
+        terms = {k: literal(row[k]) for k in "abc"}
+
+        def example(fields):
+            body = " ∧ ".join(terms[k] for k in fields)
+            return f"(∃ (X : Type) (_ : TopologicalSpace X), {body})"
+
+        hypotheses = ([f"¬ {ch}"] if conditional else []) + list(terms.values())
+        checks.append(f"example (X : Type u) [t : TopologicalSpace X] : "
+                      f"{' → '.join(hypotheses)} → False := @{key} X t")
+        faces = []
+        for fields in ("ab", "ac", "bc"):
+            witness = example(fields)
+            faces.append(f"({ch} → {witness})" if row[fields].endswith("@ch") else witness)
+        checks.append(f"example : {' ∧ '.join(faces)} := {key}_pairs")
+        if conditional:
+            checks.append(f"example : {ch} → {example('abc')} := {key}_example")
+            checks.append(f"example : Forcing.SplitByConsistentHypotheses {example('abc')} "
+                          f":= {key}Split")
+    source = prelude + "\n".join(checks) + "\nend TopologyByExample.ForbiddenTriples\n"
+    subprocess.run(["lake", "env", "lean", "--stdin"], check=True, input=source, text=True,
+                   cwd=HERE.parents[1] / "lean")
+    print(len(checks), "Lean types checked against property definitions")
+
+
 def main():
     parser = ArgumentParser(description=__doc__)
     parser.add_argument("--explain", metavar="ID", help="show one exclusion and its pair evidence")
+    parser.add_argument("--lean", action="store_true",
+                        help="check the exported theorem types after building the proof modules")
     args = parser.parse_args()
     content = load_content()
     with closing(Refutations(content, ())) as ref:
@@ -255,6 +300,8 @@ def main():
     check_subgraph("ZFC on both sides", pure)
     print(len({s.removeprefix("+").split("@")[0] for s in witness.values()}),
           "distinct spaces used for pairs")
+    if args.lean:
+        check_signatures(content, rows)
 
 
 if __name__ == "__main__":
