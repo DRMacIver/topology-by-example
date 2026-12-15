@@ -52,6 +52,7 @@ public import TopologyByExample.Spaces.CompactHausdorffBatch8EfimovDiversity2
 public import TopologyByExample.Spaces.CompactHausdorffBatch8QuickWins
 public import TopologyByExample.Spaces.CompactHausdorffBatch9MeasureFedorchuk
 public import TopologyByExample.Spaces.ConcentricCircles
+public import TopologyByExample.Spaces.CountableRank
 public import TopologyByExample.Spaces.CuratedPruningPass2Spaces
 public import TopologyByExample.Spaces.DiscreteNat
 public import TopologyByExample.Spaces.DisjointCubes
@@ -132,6 +133,7 @@ public import TopologyByExample.Theorems.BridgeClassicalProfiles
 public import TopologyByExample.Theorems.BridgeTreeHomeoFixed
 public import TopologyByExample.Theorems.CWComplexProperties
 public import TopologyByExample.Theorems.CWRP2Antipodal
+public import TopologyByExample.Theorems.CantorBendixsonRank
 public import TopologyByExample.Theorems.CardinalitySpaceCoverage
 public import TopologyByExample.Theorems.CauchySequenceCompletion
 public import TopologyByExample.Theorems.ClosedRetracts
@@ -796,6 +798,23 @@ assert_standard_axioms TopologyByExample.BoxRealPower.positive_not_countable_clo
 -- Condition nonempty of countable-box-product-reals
 example : Nonempty TopologyByExample.BoxRealPower.Space :=
     inferInstance
+-- countable-infinite-rank-ordinal
+noncomputable example : TopologicalSpace TopologyByExample.CountableRank.Space := inferInstance
+-- countable-infinite-rank-ordinal: countably-infinite = true
+example : Cardinal.mk TopologyByExample.CountableRank.Space = Cardinal.aleph0 :=
+    TopologyByExample.CountableRank.size
+-- countable-infinite-rank-ordinal: finite-cantor-bendixson-rank = false
+example : ¬(TopologyByExample.FiniteCantorBendixsonRankSpace TopologyByExample.CountableRank.Space) :=
+    TopologyByExample.CountableRank.infinite_rank
+-- countable-infinite-rank-ordinal: ordinal-space = true
+example : TopologyByExample.OrdinalTopologySpace TopologyByExample.CountableRank.Space :=
+    TopologyByExample.CountableRank.ordinal
+-- Condition nonempty of countable-infinite-rank-ordinal
+example : Nonempty TopologyByExample.CountableRank.Space :=
+    inferInstance
+-- Condition nontrivial of countable-infinite-rank-ordinal
+example : Nontrivial TopologyByExample.CountableRank.Space :=
+    by have := TopologyByExample.CountableRank.infinite; infer_instance
 -- countable-sum-sierpinski
 noncomputable example : TopologicalSpace (ℕ × Prop) := inferInstance
 -- countable-sum-sierpinski: door = false

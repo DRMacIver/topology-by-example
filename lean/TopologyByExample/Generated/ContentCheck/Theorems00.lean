@@ -64,6 +64,7 @@ public import TopologyByExample.Theorems.ArcConnectedness
 public import TopologyByExample.Theorems.ArcLikeApproximation
 public import TopologyByExample.Theorems.ArcLikeCharacterization
 public import TopologyByExample.Theorems.ArcScattered
+public import TopologyByExample.Theorems.ArtinianLoops
 public import TopologyByExample.Theorems.BelowMeasurable
 public import TopologyByExample.Theorems.BetaPairs
 public import TopologyByExample.Theorems.BiconnectedObstructions
@@ -380,6 +381,7 @@ public import TopologyByExample.Theorems.SizeTwoGapResolutions
 public import TopologyByExample.Theorems.SmallCardinalities
 public import TopologyByExample.Theorems.SmallCardinalityPathDisconnected
 public import TopologyByExample.Theorems.SmallClasses
+public import TopologyByExample.Theorems.SmallHomotopy
 public import TopologyByExample.Theorems.SorgenfreyPerfectProducts
 public import TopologyByExample.Theorems.SorgenfreyResidual
 public import TopologyByExample.Theorems.SpecializationContractions
@@ -676,6 +678,13 @@ example (X : Type u) [TopologicalSpace X] [TopologyByExample.ArtinianSpace X] :
 example (X : Type u) [TopologicalSpace X] [TopologyByExample.ArtinianSpace X] :
     TopologyByExample.FiniteDimensionalSpace X :=
     TopologyByExample.ArtinianSpace.finiteDimensional
+-- artinian-implies-finitely-generated-fundamental-group: Artinian spaces have finitely generated fundamental groups
+example (X : Type u) [TopologicalSpace X] [TopologyByExample.ArtinianSpace X] :
+    TopologyByExample.FinitelyGeneratedFundamentalGroupSpace X :=
+    TopologyByExample.ArtinianSpace.fgFundamentalGroup
+-- artinian-subsets-have-finite-cofinal-sets: Subsets of Artinian spaces have finite cofinal sets
+noncomputable example := @TopologyByExample.ArtinianSpace.finite_cofinal
+assert_standard_axioms TopologyByExample.ArtinianSpace.finite_cofinal
 -- attached-lines-contains-beta-nat: Attaching lines preserves copies of βℕ
 example (X : Type u) [TopologicalSpace X] [TopologyByExample.ContainsBetaNat X] :
     TopologyByExample.ContainsBetaNat (TopologyByExample.AttachedLines X) :=
@@ -2620,6 +2629,10 @@ example (X : Type u) [TopologicalSpace X] [NormalSpace X] [ParacompactSpace X] [
 example (X : Type u) [TopologicalSpace X] [NormalSpace X] [TopologyByExample.StronglyConnectedSpace X] :
     TopologyByExample.UltraconnectedSpace X :=
     TopologyByExample.ultraconnectedSpace_of_normalSpace_of_stronglyConnectedSpace
+-- not-at-least-four-points-implies-aspherical: Spaces with at most three points are aspherical
+example (X : Type u) [TopologicalSpace X] (h1 : ¬(4 ≤ Cardinal.mk X)) :
+    TopologyByExample.AsphericalSpace X :=
+    TopologyByExample.SmallHomotopy.aspherical h1
 -- not-has-dispersion-point-implies-dispersion-free: Spaces without a dispersion point are dispersion-free
 example (X : Type u) [TopologicalSpace X] (h1 : ¬(TopologyByExample.HasDispersionPoint X)) :
     ¬ TopologyByExample.HasDispersionPoint X :=

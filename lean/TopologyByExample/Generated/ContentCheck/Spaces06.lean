@@ -97,6 +97,7 @@ public import TopologyByExample.Spaces.IndiscretePair
 public import TopologyByExample.Spaces.IndiscreteSums
 public import TopologyByExample.Spaces.LongCircle
 public import TopologyByExample.Spaces.LongRay
+public import TopologyByExample.Spaces.LowerOrdinal
 public import TopologyByExample.Spaces.MADPsiSpace
 public import TopologyByExample.Spaces.MillerCorkscrewAttachments
 public import TopologyByExample.Spaces.MillerNyikosBlowUpSpaces
@@ -2528,6 +2529,17 @@ example : Nonempty (OnePoint TopologyByExample.OpenLongRay) :=
 -- Condition nontrivial of long-circle
 example : Nontrivial (OnePoint TopologyByExample.OpenLongRay) :=
     inferInstance
+-- lower-set-supercontinuum-ordinal
+noncomputable example : TopologicalSpace TopologyByExample.LowerOrdinal.Space := inferInstance
+-- lower-set-supercontinuum-ordinal: artinian = true
+example : TopologyByExample.ArtinianSpace TopologyByExample.LowerOrdinal.Space :=
+    TopologyByExample.LowerOrdinal.artinian
+-- lower-set-supercontinuum-ordinal: weight-at-most-c = false
+example : ¬(TopologyByExample.WeightAtMostContinuum TopologyByExample.LowerOrdinal.Space) :=
+    TopologyByExample.LowerOrdinal.weight
+-- Condition nonempty of lower-set-supercontinuum-ordinal
+example : Nonempty TopologyByExample.LowerOrdinal.Space :=
+    TopologyByExample.LowerOrdinal.nonempty
 -- mad-psi-space
 noncomputable example : TopologicalSpace TopologyByExample.MADPsiSpace := inferInstance
 -- mad-psi-space: cardinality-c = true

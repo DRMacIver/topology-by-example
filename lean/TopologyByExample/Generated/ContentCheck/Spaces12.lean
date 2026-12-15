@@ -77,6 +77,7 @@ public import TopologyByExample.Spaces.IrrationalCoordinateCategory
 public import TopologyByExample.Spaces.IrrationalCoordinatePlane
 public import TopologyByExample.Spaces.IrrationalCoordinateProperties
 public import TopologyByExample.Spaces.KannanBranches
+public import TopologyByExample.Spaces.LargeBlockTrees
 public import TopologyByExample.Spaces.LeftRay
 public import TopologyByExample.Spaces.LevelledHullCodedCylinder
 public import TopologyByExample.Spaces.LexicographicSquare
@@ -89,6 +90,7 @@ public import TopologyByExample.Spaces.NovakProperties
 public import TopologyByExample.Spaces.OpenNatBernsteinIndiscrete
 public import TopologyByExample.Spaces.OpenNatIndiscreteLoopCircle
 public import TopologyByExample.Spaces.OpenNatIndiscreteLoopCube
+public import TopologyByExample.Spaces.OrbitPairs
 public import TopologyByExample.Spaces.ParacompactCantorChains
 public import TopologyByExample.Spaces.RationalIntervalsUpperSetSpace
 public import TopologyByExample.Spaces.ReverseNatExtensionOmegaOne
@@ -162,6 +164,7 @@ public import TopologyByExample.Theorems.CoverGames
 public import TopologyByExample.Theorems.CoverMore
 public import TopologyByExample.Theorems.CozeroComplements
 public import TopologyByExample.Theorems.CozeroMore
+public import TopologyByExample.Theorems.CutPoints
 public import TopologyByExample.Theorems.DenseFilterExpansion
 public import TopologyByExample.Theorems.DiamondScatteredQuotient
 public import TopologyByExample.Theorems.DimensionOrigins
@@ -247,6 +250,7 @@ public import TopologyByExample.Theorems.PolishSpacesProperties
 public import TopologyByExample.Theorems.PortAdjunction
 public import TopologyByExample.Theorems.ProdLex
 public import TopologyByExample.Theorems.PrueferPart01
+public import TopologyByExample.Theorems.PseudoProperties
 public import TopologyByExample.Theorems.RadialMore
 public import TopologyByExample.Theorems.RayExtensions
 public import TopologyByExample.Theorems.RealLineIllustrations
@@ -1438,6 +1442,23 @@ example : ¬(TopologyByExample.TrivialFirstHomologySpace TopologyByExample.Figur
 -- Condition nonempty of figure-eight
 example : Nonempty TopologyByExample.FigureEight :=
     inferInstance
+-- finite-block-partition
+noncomputable example : TopologicalSpace (TopologyByExample.OrbitArray.Point false) := inferInstance
+-- finite-block-partition: countable = true
+example : Countable (TopologyByExample.OrbitArray.Point false) :=
+    inferInstance
+-- finite-block-partition: finitely-many-orbits = false
+example : ¬(TopologyByExample.FinitelyManyOrbitsSpace (TopologyByExample.OrbitArray.Point false)) :=
+    TopologyByExample.OrbitArray.infinite_orbits
+-- finite-block-partition: partition-topology = true
+example : TopologyByExample.PartitionTopologySpace (TopologyByExample.OrbitArray.Point false) :=
+    TopologyByExample.OrbitArray.partition
+-- Condition nonempty of finite-block-partition
+example : Nonempty (TopologyByExample.OrbitArray.Point false) :=
+    inferInstance
+-- Condition nontrivial of finite-block-partition
+example : Nontrivial (TopologyByExample.OrbitArray.Point false) :=
+    inferInstance
 -- finite-support-extension-crowded-ultrafilter
 noncomputable example : TopologicalSpace TopologyByExample.FiniteSupportExtension.CrowdedFilter := inferInstance
 -- finite-support-extension-crowded-ultrafilter: anticompact = true
@@ -1775,6 +1796,26 @@ example : ¬(TopologyByExample.TrivialFirstHomologySpace TopologyByExample.Klein
     TopologyByExample.KleinProducts.Sphere.stickFirst
 -- Condition nonempty of klein-bottle-cross-sphere-stick
 example : Nonempty TopologyByExample.KleinProducts.Sphere.Stick :=
+    inferInstance
+-- large-block-tree-double-power
+noncomputable example : TopologicalSpace (TopologyByExample.LargeBlockTrees.Tree TopologyByExample.LargeBlockTrees.DoublePower) := inferInstance
+-- large-block-tree-double-power: cardinality-at-most-2-to-c = false
+example : ¬(Cardinal.mk (TopologyByExample.LargeBlockTrees.Tree TopologyByExample.LargeBlockTrees.DoublePower) ≤ 2 ^ Cardinal.continuum) :=
+    TopologyByExample.LargeBlockTrees.double_power_size
+-- large-block-tree-double-power: countable-sets-closed = true
+example : TopologyByExample.CountableSetsClosed (TopologyByExample.LargeBlockTrees.Tree TopologyByExample.LargeBlockTrees.DoublePower) :=
+    TopologyByExample.LargeBlockTrees.countable_closed
+-- large-block-tree-double-power: cut-point-space = true
+example : TopologyByExample.CutPointSpace (TopologyByExample.LargeBlockTrees.Tree TopologyByExample.LargeBlockTrees.DoublePower) :=
+    TopologyByExample.LargeBlockTrees.cut
+-- large-block-tree-double-power: uniquely-homogeneous = true
+example : TopologyByExample.UniquelyHomogeneousSpace (TopologyByExample.LargeBlockTrees.Tree TopologyByExample.LargeBlockTrees.DoublePower) :=
+    TopologyByExample.LargeBlockTrees.unique
+-- Condition nonempty of large-block-tree-double-power
+example : Nonempty (TopologyByExample.LargeBlockTrees.Tree TopologyByExample.LargeBlockTrees.DoublePower) :=
+    inferInstance
+-- Condition nontrivial of large-block-tree-double-power
+example : Nontrivial (TopologyByExample.LargeBlockTrees.Tree TopologyByExample.LargeBlockTrees.DoublePower) :=
     inferInstance
 -- levelled-finite-set-hull-coded-cylinder
 noncomputable example : TopologicalSpace TopologyByExample.SatSQ.LevelledHullCodedCylinder := inferInstance

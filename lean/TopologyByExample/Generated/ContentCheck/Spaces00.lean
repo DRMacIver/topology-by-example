@@ -119,6 +119,7 @@ public import TopologyByExample.Spaces.OpcSequentialFan
 public import TopologyByExample.Spaces.OpenNatIndiscreteLoopCircle
 public import TopologyByExample.Spaces.OpenNatIndiscreteLoopCube
 public import TopologyByExample.Spaces.OpenProblemFrontierSpaces
+public import TopologyByExample.Spaces.OrbitPairs
 public import TopologyByExample.Spaces.OrdinalFan
 public import TopologyByExample.Spaces.OverlappingInterval
 public import TopologyByExample.Spaces.PowerCardinalities
@@ -243,6 +244,7 @@ public import TopologyByExample.Theorems.ExtremallyDisconnectedOrder
 public import TopologyByExample.Theorems.FamilyMainClosures
 public import TopologyByExample.Theorems.FilterAttachment
 public import TopologyByExample.Theorems.FinalTopologyArcs
+public import TopologyByExample.Theorems.FiniteNeighbourhoods
 public import TopologyByExample.Theorems.FixedFree
 public import TopologyByExample.Theorems.FixedMore
 public import TopologyByExample.Theorems.FixedPlanes
@@ -539,6 +541,10 @@ example (X : Type u) [TopologicalSpace X] [DiscreteTopology X] :
 example (X : Type u) [TopologicalSpace X] [DiscreteTopology X] [h_infinite : Infinite X] :
     ¬(Finite (TopologyByExample.ClosedExtension X)) :=
     Infinite.not_finite
+-- Family value particular-point-topologies/locally-finite: locally-finite = true
+example (X : Type u) [TopologicalSpace X] [DiscreteTopology X] :
+    TopologyByExample.LocallyFiniteSpace (TopologyByExample.ClosedExtension X) :=
+    TopologyByExample.ClosedExtension.locallyFinite_of_discrete
 -- Family value particular-point-topologies/nonempty: nonempty = true
 example (X : Type u) [TopologicalSpace X] [DiscreteTopology X] :
     Nonempty (TopologyByExample.ClosedExtension X) :=
@@ -2464,6 +2470,10 @@ example (X : Type u) [TopologicalSpace X] [DiscreteTopology X] [h_countable : Co
 example (X : Type u) [TopologicalSpace X] [DiscreteTopology X] [h_countable : Countable X] [h_infinite : Infinite X] :
     ¬(Finite (TopologyByExample.ClosedExtension X)) := by
   exact Infinite.not_finite
+-- particular-point-countable: locally-finite = true, from particular-point-topologies/locally-finite, for every parameter of the hypothesis
+example (X : Type u) [TopologicalSpace X] [DiscreteTopology X] [h_countable : Countable X] [h_infinite : Infinite X] :
+    TopologyByExample.LocallyFiniteSpace (TopologyByExample.ClosedExtension X) := by
+  exact TopologyByExample.ClosedExtension.locallyFinite_of_discrete
 -- particular-point-countable: nonempty = true, from particular-point-topologies/nonempty, for every parameter of the hypothesis
 example (X : Type u) [TopologicalSpace X] [DiscreteTopology X] [h_countable : Countable X] [h_infinite : Infinite X] :
     Nonempty (TopologyByExample.ClosedExtension X) := by
@@ -2534,6 +2544,10 @@ example (X : Type u) [TopologicalSpace X] [DiscreteTopology X] [h_finite : Finit
 example (X : Type u) [TopologicalSpace X] [DiscreteTopology X] [h_finite : Finite X] [h_nontrivial : Nontrivial X] :
     PreirreducibleSpace (TopologyByExample.ClosedExtension X) := by
   exact inferInstance
+-- particular-point-finite: locally-finite = true, from particular-point-topologies/locally-finite, for every parameter of the hypothesis
+example (X : Type u) [TopologicalSpace X] [DiscreteTopology X] [h_finite : Finite X] [h_nontrivial : Nontrivial X] :
+    TopologyByExample.LocallyFiniteSpace (TopologyByExample.ClosedExtension X) := by
+  exact TopologyByExample.ClosedExtension.locallyFinite_of_discrete
 -- particular-point-finite: nonempty = true, from particular-point-topologies/nonempty, for every parameter of the hypothesis
 example (X : Type u) [TopologicalSpace X] [DiscreteTopology X] [h_finite : Finite X] [h_nontrivial : Nontrivial X] :
     Nonempty (TopologyByExample.ClosedExtension X) := by
@@ -2589,6 +2603,10 @@ example (X : Type u) [TopologicalSpace X] [DiscreteTopology X] [h_uncountable : 
     ¬(Finite (TopologyByExample.ClosedExtension X)) := by
   have h_infinite : Infinite X := inferInstance
   exact Infinite.not_finite
+-- particular-point-uncountable: locally-finite = true, from particular-point-topologies/locally-finite, for every parameter of the hypothesis
+example (X : Type u) [TopologicalSpace X] [DiscreteTopology X] [h_uncountable : Uncountable X] :
+    TopologyByExample.LocallyFiniteSpace (TopologyByExample.ClosedExtension X) := by
+  exact TopologyByExample.ClosedExtension.locallyFinite_of_discrete
 -- particular-point-uncountable: nonempty = true, from particular-point-topologies/nonempty, for every parameter of the hypothesis
 example (X : Type u) [TopologicalSpace X] [DiscreteTopology X] [h_uncountable : Uncountable X] :
     Nonempty (TopologyByExample.ClosedExtension X) := by
@@ -3309,6 +3327,23 @@ example (required_pos_ch : Cardinal.continuum.{0} = Cardinal.aleph 1) : Nonempty
 -- Condition nontrivial of special-luzin-set
 example (required_pos_ch : Cardinal.continuum.{0} = Cardinal.aleph 1) : Nontrivial TopologyByExample.SpecialLuzinSpace :=
     TopologyByExample.SpecialLuzinSpace.nontrivial required_pos_ch
+-- sum-finite-stars
+noncomputable example : TopologicalSpace (TopologyByExample.OrbitArray.Point true) := inferInstance
+-- sum-finite-stars: countable = true
+example : Countable (TopologyByExample.OrbitArray.Point true) :=
+    inferInstance
+-- sum-finite-stars: finite-cantor-bendixson-rank = true
+example : TopologyByExample.FiniteCantorBendixsonRankSpace (TopologyByExample.OrbitArray.Point true) :=
+    TopologyByExample.OrbitArray.rank
+-- sum-finite-stars: finitely-many-orbits = false
+example : ¬(TopologyByExample.FinitelyManyOrbitsSpace (TopologyByExample.OrbitArray.Point true)) :=
+    TopologyByExample.OrbitArray.infinite_orbits
+-- Condition nonempty of sum-finite-stars
+example : Nonempty (TopologyByExample.OrbitArray.Point true) :=
+    inferInstance
+-- Condition nontrivial of sum-finite-stars
+example : Nontrivial (TopologyByExample.OrbitArray.Point true) :=
+    inferInstance
 -- t2-cyclic-torsion-non-compact-open-space
 noncomputable example : TopologicalSpace TopologyByExample.Spaces.T2CyclicTorsionNonCompactOpenSpace.Point := inferInstance
 -- t2-cyclic-torsion-non-compact-open-space: abelian-homeomorphism-group = true

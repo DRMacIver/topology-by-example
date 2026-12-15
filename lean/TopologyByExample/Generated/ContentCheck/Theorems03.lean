@@ -50,11 +50,13 @@ public import TopologyByExample.Spaces.ErdosProfile
 public import TopologyByExample.Spaces.FewMapsLimits
 public import TopologyByExample.Spaces.GoodDowker
 public import TopologyByExample.Spaces.KnasterKuratowskiFan
+public import TopologyByExample.Spaces.LargeBlockTrees
 public import TopologyByExample.Spaces.MisraPart02
 public import TopologyByExample.Spaces.MisraPart03
 public import TopologyByExample.Spaces.MisraPart04
 public import TopologyByExample.Spaces.MisraPart05
 public import TopologyByExample.Spaces.OpenSpectrum
+public import TopologyByExample.Spaces.OrbitPairs
 public import TopologyByExample.Spaces.PuncturedFanUltrafilterAttachment
 public import TopologyByExample.Spaces.RationalsPower
 public import TopologyByExample.Spaces.RealExtensions
@@ -107,6 +109,7 @@ public import TopologyByExample.Theorems.ClosedRetracts
 public import TopologyByExample.Theorems.ClosuresMeet
 public import TopologyByExample.Theorems.CofiniteConnected
 public import TopologyByExample.Theorems.CofinitePairs
+public import TopologyByExample.Theorems.CofiniteSymmetry
 public import TopologyByExample.Theorems.Collectionwise
 public import TopologyByExample.Theorems.CollectionwiseNormal
 public import TopologyByExample.Theorems.CollectionwisePairs
@@ -211,6 +214,7 @@ public import TopologyByExample.Theorems.FiniteArcCovers
 public import TopologyByExample.Theorems.FiniteCovers
 public import TopologyByExample.Theorems.FiniteDimensionalSobriety
 public import TopologyByExample.Theorems.FiniteHomotopyExamples
+public import TopologyByExample.Theorems.FiniteNeighbourhoods
 public import TopologyByExample.Theorems.FiniteOrbitsRank
 public import TopologyByExample.Theorems.FiniteSupportKernel
 public import TopologyByExample.Theorems.FixedMore
@@ -360,6 +364,7 @@ public import TopologyByExample.Theorems.SizeTwoGapResolutions
 public import TopologyByExample.Theorems.SmallCardinalities
 public import TopologyByExample.Theorems.SmallCardinalityPathDisconnected
 public import TopologyByExample.Theorems.SmallClasses
+public import TopologyByExample.Theorems.SmallHomotopy
 public import TopologyByExample.Theorems.SpecializingArcEndpoints
 public import TopologyByExample.Theorems.StoneCechClosedCopies
 public import TopologyByExample.Theorems.StoneMetricProducts
@@ -634,6 +639,10 @@ example (X : Type u) [TopologicalSpace X] [TopologyByExample.ArcConnectedSpace X
 -- arc-like-fiber-diameter: Equivalent small-fibre conditions for arc-likeness
 noncomputable example := @TopologyByExample.ArcLike.hasIntervalMaps_iff_fiber_diameter
 assert_standard_axioms TopologyByExample.ArcLike.hasIntervalMaps_iff_fiber_diameter
+-- artinian-implies-compact-open-homeo-group: Artinian spaces have compact-open topological homeomorphism groups
+example (X : Type u) [TopologicalSpace X] [TopologyByExample.ArtinianSpace X] :
+    TopologyByExample.CompactOpenHomeoGroup X :=
+    TopologyByExample.ArtinianSpace.compactOpen
 -- aspherical-finite-torsion-free-pi1-implies-trivial-first-homology: First homology of aspherical spaces with finite torsion-free fundamental groups
 example (X : Type u) [TopologicalSpace X] [TopologyByExample.AsphericalSpace X] [TopologyByExample.FiniteFundamentalGroupSpace X] [TopologyByExample.TorsionFreeFundamentalGroupSpace X] :
     TopologyByExample.TrivialFirstHomologySpace X :=
@@ -925,10 +934,18 @@ assert_standard_axioms TopologyByExample.CompactTests.coherent_closed
 -- closures-of-open-sets-meet: If the closures of any two nonempty open sets meet, the space is connected and is Urysohn only if it has at most one point
 noncomputable example := @TopologyByExample.preconnectedSpace_and_not_t25_of_closure_inter_closure
 assert_standard_axioms TopologyByExample.preconnectedSpace_and_not_t25_of_closure_inter_closure
+-- cofinite-closed-retracts-implies-finite: An infinite cofinite space has a nonclosed retract
+example (X : Type u) [TopologicalSpace X] [TopologyByExample.HasCofiniteTopology X] [TopologyByExample.ClosedRetracts X] :
+    Finite X :=
+    TopologyByExample.HasCofiniteTopology.finite_of_closedRetracts
 -- cofinite-implies-strongly-locally-homogeneous: Cofinite spaces are strongly locally homogeneous
 example (X : Type u) [TopologicalSpace X] [TopologyByExample.HasCofiniteTopology X] :
     TopologyByExample.StronglyLocallyHomogeneousSpace X :=
     TopologyByExample.HasCofiniteTopology.stronglyLocal
+-- cofinite-implies-symmetrizable: Every cofinite space is symmetrizable
+example (X : Type u) [TopologicalSpace X] [TopologyByExample.HasCofiniteTopology X] :
+    TopologyByExample.Develop.Symmetrizable X :=
+    TopologyByExample.HasCofiniteTopology.symmetrizable
 -- cofinite-nonconstant-path-implies-weakly-contractible: A cofinite space with a nonconstant path is weakly contractible
 example (X : Type u) [TopologicalSpace X] [TopologyByExample.HasCofiniteTopology X] (h2 : ¬(TopologyByExample.TotallyPathDisconnectedSpace X)) :
     TopologyByExample.LocalHomotopy.WeakContractible (X) :=
@@ -1700,6 +1717,9 @@ example (X : Type u) [TopologicalSpace X] [TopologyByExample.DoorSpace X] :
 example (X : Type u) [TopologicalSpace X] [TopologyByExample.DoorSpace X] :
     TopologyByExample.FiniteFundamentalGroupSpace X :=
     TopologyByExample.DoorSpace.finiteFundamentalGroup
+-- door-transpositions: Transposing points in a door space
+noncomputable example := @TopologyByExample.DoorSpace.swap
+assert_standard_axioms TopologyByExample.DoorSpace.swap
 -- dyadic-implies-ccc: Dyadic spaces satisfy the countable chain condition
 example (X : Type u) [TopologicalSpace X] [TopologyByExample.DyadicSpace X] :
     ∀ S : Set (Set X), (∀ s ∈ S, IsOpen s ∧ s.Nonempty) → S.PairwiseDisjoint id → S.Countable :=
@@ -2149,6 +2169,9 @@ example (X : Type u) [TopologicalSpace X] [CompactlyGeneratedSpace X] [TopologyB
 -- l2-coordinate-norm-convergence: Coordinate and norm convergence in real ℓ²
 noncomputable example := @TopologyByExample.CompleteErdos.tendsto_of_coordinates_and_norm
 assert_standard_axioms TopologyByExample.CompleteErdos.tendsto_of_coordinates_and_norm
+-- large-block-trees: Uniquely homogeneous cut-point spaces of each uncountable size
+noncomputable example := @TopologyByExample.LargeBlockTrees.tree_results
+assert_standard_axioms TopologyByExample.LargeBlockTrees.tree_results
 -- lc-noncompact-zero-dim-2nd-t1-no-iso-implies-not-rigid: Locally compact non-compact crowded zero-dimensional second-countable T1 spaces are not rigid
 example (X : Type u) [TopologicalSpace X] [LocallyCompactSpace X] (h2 : ¬(CompactSpace X)) [ZeroDimensionalSpace X] [SecondCountableTopology X] [T1Space X] (h6 : ¬(TopologyByExample.HasIsolatedPoint X)) :
     ¬(TopologyByExample.RigidSpace X) :=
@@ -2424,6 +2447,14 @@ example (X : Type u) [TopologicalSpace X] [NormalSpace X] [TopologyByExample.Str
 -- normality-countable-clopen-envelopes: Normality from countable clopen envelopes
 noncomputable example := @TopologyByExample.normalSpace_of_countable_clopen_envelopes
 assert_standard_axioms TopologyByExample.normalSpace_of_countable_clopen_envelopes
+-- not-at-least-four-points-implies-dim-at-most-one: Spaces with at most three points have covering dimension at most one
+example (X : Type u) [TopologicalSpace X] (h1 : ¬(4 ≤ Cardinal.mk X)) :
+    TopologyByExample.DimAtMostOneSpace X :=
+    TopologyByExample.SmallHomotopy.dimension h1
+-- not-at-least-four-points-implies-torsion-free-fundamental-group: Spaces with at most three points have torsion-free fundamental groups
+example (X : Type u) [TopologicalSpace X] (h1 : ¬(4 ≤ Cardinal.mk X)) :
+    TopologyByExample.TorsionFreeFundamentalGroupSpace X :=
+    TopologyByExample.SmallHomotopy.torsionFree h1
 -- not-has-closed-point-implies-collectionwise-hausdorff: Spaces without closed points are collectionwise Hausdorff
 example (X : Type u) [TopologicalSpace X] (h1 : ¬(TopologyByExample.HasClosedPoint X)) :
     TopologyByExample.CollectionwiseHausdorffSpace X :=
@@ -3503,6 +3534,9 @@ assert_standard_axioms TopologyByExample.FewMapsLimits.simultaneous
 example (X : Type u) [TopologicalSpace X] (h1 : ¬(3 ≤ Cardinal.mk X)) (h2 : ¬(DiscreteTopology X)) :
     TopologyByExample.HasFocalPoint X :=
     TopologyByExample.NetworkPairs.focal_small h1 h2
+-- small-spaces-positive-homotopy: Positive homotopy groups of spaces with at most three points
+noncomputable example := @TopologyByExample.SmallHomotopy.trivial
+assert_standard_axioms TopologyByExample.SmallHomotopy.trivial
 -- sober-implies-t0: Sober spaces are T₀
 example (X : Type u) [TopologicalSpace X] [TopologyByExample.SoberSpace X] :
     T0Space X :=

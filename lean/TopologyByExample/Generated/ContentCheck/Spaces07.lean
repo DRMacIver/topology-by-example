@@ -82,6 +82,7 @@ public import TopologyByExample.Spaces.IndiscretePair
 public import TopologyByExample.Spaces.IntegerShiftRigidSpace
 public import TopologyByExample.Spaces.KhalimskyOmegaOneOpen
 public import TopologyByExample.Spaces.KnasterNonUrysohnBouquet
+public import TopologyByExample.Spaces.LargeBlockTrees
 public import TopologyByExample.Spaces.LeftRay
 public import TopologyByExample.Spaces.LongCircle
 public import TopologyByExample.Spaces.MarkedWordSpace
@@ -1352,6 +1353,35 @@ example : Nonempty TopologyByExample.KnasterNonUrysohnBouquet :=
 -- Condition nontrivial of knaster-non-urysohn-bouquet
 example : Nontrivial TopologyByExample.KnasterNonUrysohnBouquet :=
     TopologyByExample.KnasterNonUrysohnBouquet.nontrivial
+-- large-block-tree-power
+noncomputable example : TopologicalSpace (TopologyByExample.LargeBlockTrees.Tree TopologyByExample.LargeBlockTrees.Power) := inferInstance
+-- large-block-tree-power: cardinality-2-to-c = true
+example : Cardinal.mk (TopologyByExample.LargeBlockTrees.Tree TopologyByExample.LargeBlockTrees.Power) = 2 ^ Cardinal.continuum :=
+    TopologyByExample.LargeBlockTrees.power_size
+-- large-block-tree-power: closed-discrete-continuum = true
+example : ∃ s : Set (TopologyByExample.LargeBlockTrees.Tree TopologyByExample.LargeBlockTrees.Power), IsClosed s ∧ IsDiscrete s ∧ Cardinal.continuum ≤ Cardinal.mk s :=
+    TopologyByExample.LargeBlockTrees.power_discrete
+-- large-block-tree-power: countable-sets-closed = true
+example : TopologyByExample.CountableSetsClosed (TopologyByExample.LargeBlockTrees.Tree TopologyByExample.LargeBlockTrees.Power) :=
+    TopologyByExample.LargeBlockTrees.countable_closed
+-- large-block-tree-power: cut-point-space = true
+example : TopologyByExample.CutPointSpace (TopologyByExample.LargeBlockTrees.Tree TopologyByExample.LargeBlockTrees.Power) :=
+    TopologyByExample.LargeBlockTrees.cut
+-- large-block-tree-power: density-at-most-c = false
+example : ¬(TopologyByExample.Cardinals.density (TopologyByExample.LargeBlockTrees.Tree TopologyByExample.LargeBlockTrees.Power) ≤ Cardinal.continuum) :=
+    TopologyByExample.LargeBlockTrees.power_density
+-- large-block-tree-power: uniquely-homogeneous = true
+example : TopologyByExample.UniquelyHomogeneousSpace (TopologyByExample.LargeBlockTrees.Tree TopologyByExample.LargeBlockTrees.Power) :=
+    TopologyByExample.LargeBlockTrees.unique
+-- large-block-tree-power: weakly-lindelof = false
+example : ¬(TopologyByExample.WeaklyLindelofSpace (TopologyByExample.LargeBlockTrees.Tree TopologyByExample.LargeBlockTrees.Power)) :=
+    TopologyByExample.LargeBlockTrees.not_weak
+-- Condition nonempty of large-block-tree-power
+example : Nonempty (TopologyByExample.LargeBlockTrees.Tree TopologyByExample.LargeBlockTrees.Power) :=
+    inferInstance
+-- Condition nontrivial of large-block-tree-power
+example : Nontrivial (TopologyByExample.LargeBlockTrees.Tree TopologyByExample.LargeBlockTrees.Power) :=
+    inferInstance
 -- marked-word-space
 noncomputable example : TopologicalSpace TopologyByExample.MarkedWordSpace := inferInstance
 -- marked-word-space: countably-metacompact = false

@@ -19,6 +19,7 @@ public import TopologyByExample.Operators.ProductTransfers
 public import TopologyByExample.Operators.SmythPowerdomain.Basic
 public import TopologyByExample.Operators.SmythPowerdomain.Rat
 public import TopologyByExample.Operators.Sum
+public import TopologyByExample.Operators.Wedge
 public import TopologyByExample.Spaces.AntipodalSequences
 public import TopologyByExample.Spaces.ArclessDecomposableContinuum
 public import TopologyByExample.Spaces.ArclessDecomposableProperties
@@ -64,6 +65,7 @@ public import TopologyByExample.Spaces.KannanGrid
 public import TopologyByExample.Spaces.KatetovSubspace
 public import TopologyByExample.Spaces.KhalimskyOmegaOne
 public import TopologyByExample.Spaces.KnasterNyikosBouquet
+public import TopologyByExample.Spaces.LargeBlockTrees
 public import TopologyByExample.Spaces.LargeRigidTree
 public import TopologyByExample.Spaces.LongLine
 public import TopologyByExample.Spaces.LongOrderBounds
@@ -1525,6 +1527,8 @@ example : Nonempty TopologyByExample.LongLine :=
 -- Condition nontrivial of long-line
 example : Nontrivial TopologyByExample.LongLine :=
     inferInstance
+-- marked-block-tree
+noncomputable example : TopologicalSpace (TopologyByExample.ClosedPointWedge (TopologyByExample.LargeBlockTrees.Tree TopologyByExample.LargeBlockTrees.Power) Prop) := inferInstance
 -- miller-two-limit-mad-psi
 noncomputable example (required_pos_ch : Cardinal.continuum.{0} = Cardinal.aleph 1) : TopologicalSpace (TopologyByExample.MillerTwoLimitMadPsi required_pos_ch) := inferInstance
 -- miller-two-limit-mad-psi: biconnected = true
