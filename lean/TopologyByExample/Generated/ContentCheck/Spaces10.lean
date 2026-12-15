@@ -10,6 +10,8 @@ public import TopologyByExample.Axioms.BinarySouslinTree
 public import TopologyByExample.Axioms.Diamond
 public import TopologyByExample.Axioms.SetTheoryFoundation
 public import TopologyByExample.Axioms.TowerNumber
+public import TopologyByExample.Cardinals.Sizes
+public import TopologyByExample.ForbiddenTriples.LocalCharts
 public import TopologyByExample.Operators.ClosedExtension
 public import TopologyByExample.Operators.CofinitePoint
 public import TopologyByExample.Operators.CofiniteRefinement
@@ -1839,6 +1841,9 @@ noncomputable example : TopologicalSpace (TopologyByExample.OpenExtension (WithT
 -- indiscrete-three-open-extension: biconnected = false
 example : ¬(TopologyByExample.BiconnectedSpace (TopologyByExample.OpenExtension (WithTopology (Fin 3) ⊤))) :=
     TopologyByExample.not_biconnectedSpace_openExtension_indiscreteThree
+-- indiscrete-three-open-extension: at-least-four-points = true
+example : 4 ≤ Cardinal.mk (TopologyByExample.OpenExtension (WithTopology (Fin 3) ⊤)) :=
+    by rw [TopologyByExample.Cardinals.Sizes.indiscreteThreeOpenExtension]
 -- measure-algebra-two-to-c
 noncomputable example : TopologicalSpace TopologyByExample.MeasureAlgebraTwoToC.Space := inferInstance
 -- measure-algebra-two-to-c: cardinality-at-most-2-to-c = false
@@ -2341,6 +2346,9 @@ example : TopologyByExample.RigidSpace Unit :=
 -- one-point-space: subsingleton = true
 example : Subsingleton Unit :=
     inferInstance
+-- one-point-space: topological-manifold-with-boundary = true
+example : TopologyByExample.LocalModels.Manifold true Unit :=
+    TopologyByExample.ForbiddenTriples.point_manifold
 -- Condition nonempty of one-point-space
 example : Nonempty Unit :=
     inferInstance

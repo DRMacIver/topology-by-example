@@ -79,10 +79,10 @@ import TopologyByExample.Theorems.FilterAttachment
 import TopologyByExample.Theorems.FortSpaces
 import TopologyByExample.Theorems.FortissimoSpaces
 import TopologyByExample.Theorems.FullNormality
-import TopologyByExample.Theorems.FullNormalityTransfers
 public import TopologyByExample.Theorems.GridProperties
 import TopologyByExample.Theorems.HewittRealcompactification
 import TopologyByExample.Theorems.HomeomorphInvariance
+import TopologyByExample.Theorems.HomotopyMore
 import TopologyByExample.Theorems.IndependentLinkedMatrix
 import TopologyByExample.Theorems.Indiscrete
 import TopologyByExample.Theorems.IntervalGaps
@@ -92,6 +92,7 @@ import TopologyByExample.Theorems.KappaDowker.Cardinals
 import TopologyByExample.Theorems.KappaDowker.Normal
 public import TopologyByExample.Theorems.LinesWithOrigins
 import TopologyByExample.Theorems.LinkedFilterRecursion
+import TopologyByExample.Theorems.LocalHomotopy
 import TopologyByExample.Theorems.LowerSetTopology
 import TopologyByExample.Theorems.Metacompactness
 import TopologyByExample.Theorems.Morita.Balogh.Basic
@@ -106,6 +107,7 @@ import TopologyByExample.Theorems.OrderCountablyMetacompact
 import TopologyByExample.Theorems.PSpaces
 import TopologyByExample.Theorems.PSpacesPermanence
 import TopologyByExample.Theorems.Paracompactness
+import TopologyByExample.Theorems.PointGames
 import TopologyByExample.Theorems.PolishBiconnectedDispersion
 import TopologyByExample.Theorems.PolishBiconnectedVL.JumpStrip
 import TopologyByExample.Theorems.PolishBiconnectedVL.MarkedPoints
@@ -237,15 +239,18 @@ private theorem factP7QKRHG7CF44 : ¬(FrechetUrysohnSpace (spF2AKMQHJS5NC)) :=
   propLogicEORSNBC7IGRK _ _ _ Shared00.factDBAOQKYJF2O5 («conditional_rule.sum-frechet-urysohn» (X := (TopologyByExample.RealScottSpace)) (Y := (TopologyByExample.NovakSpace.Carrier)))
 private theorem factDU2MUVSDRRDL : ¬(FirstCountableTopology (spF2AKMQHJS5NC)) :=
   propLogicEORSNBC7IGRK _ _ _ Shared00.factQ2VH4N27JPK3 («conditional_rule.sum-first-countable» (X := (TopologyByExample.RealScottSpace)) (Y := (TopologyByExample.NovakSpace.Carrier)))
-private theorem fact5Q2IXPULCNBG : ¬(TopologyByExample.TotallyPathDisconnectedSpace TopologyByExample.RealScottSpace) :=
-  propLogicBTI3WTX5LYSO _ _ factOZUTFAARMLH2 (fun _ ↦ «conditional_rule.totally-path-disconnected-implies-t1» (X := (TopologyByExample.RealScottSpace)))
+private theorem factANA7XX4EQCCC : TopologyByExample.CSpace TopologyByExample.RealScottSpace := inferInstance
+private theorem fact73L2UQ6SMMM2 : TopologyByExample.LocalHomotopy.OpenPathComponents (TopologyByExample.RealScottSpace) :=
+  propLogic2ONNXVYZFURY _ _ factANA7XX4EQCCC (fun _ ↦ «conditional_rule.c-space-implies-open-path-components» (X := (TopologyByExample.RealScottSpace)))
+private theorem factY4MTVZYVEHBI : ¬(BaireSpace TopologyByExample.RealScottSpace) := TopologyByExample.RealScottSpace.not_baireSpace
+private theorem fact7JNJWHKVORAY : ¬(TopologyByExample.StronglyChoquetSpace TopologyByExample.RealScottSpace) :=
+  propLogicBTI3WTX5LYSO _ _ factY4MTVZYVEHBI (fun _ ↦ «conditional_rule.strongly-choquet-implies-baire» (X := (TopologyByExample.RealScottSpace)))
 private theorem factOPKHIBIXO2PG : ¬(TopologyByExample.SequentiallyDiscreteSpace TopologyByExample.RealScottSpace) :=
-  propLogicHSOW4744KAQM _ _ fact5Q2IXPULCNBG (fun _ ↦ «conditional_rule.sequentially-discrete-implies-totally-path-disconnected» (X := (TopologyByExample.RealScottSpace)))
+  propLogicZZGHTQPGM6GV _ _ _ fact73L2UQ6SMMM2 fact7JNJWHKVORAY (fun h1 _ ↦ «conditional_rule.open-path-components-sequentially-discrete-implies-strongly-choquet» (X := (TopologyByExample.RealScottSpace)) (h1 := h1))
 private theorem factKXYO2D2L745T : ¬(TopologyByExample.SequentiallyDiscreteSpace (spF2AKMQHJS5NC)) :=
   propLogic6LDRQV7FJAA5 _ _ _ factOPKHIBIXO2PG («conditional_rule.sum-sequentially-discrete» (X := (TopologyByExample.RealScottSpace)) (Y := (TopologyByExample.NovakSpace.Carrier)))
 private theorem factMGXOADKJDGUO : ¬(TopologyByExample.CountablyTightSpace (spF2AKMQHJS5NC)) :=
   propLogicEORSNBC7IGRK _ _ _ Shared00.factER6MPWL3VQ5M («conditional_rule.sum-countable-tightness» (X := (TopologyByExample.RealScottSpace)) (Y := (TopologyByExample.NovakSpace.Carrier)))
-private theorem factANA7XX4EQCCC : TopologyByExample.CSpace TopologyByExample.RealScottSpace := inferInstance
 private theorem fact52HZQU5EYRVH : LocallyCompactSpace TopologyByExample.RealScottSpace :=
   propLogic2ONNXVYZFURY _ _ factANA7XX4EQCCC (fun _ ↦ «conditional_rule.c-space-implies-locally-compact» (X := (TopologyByExample.RealScottSpace)))
 private theorem factDJGU3J7EZBV3 : FirstCountableTopology TopologyByExample.RealScottSpace :=
@@ -309,20 +314,16 @@ private theorem factBGDLK2JDXIUS : ¬(FrechetUrysohnSpace (spTIQC7HGU6UMV)) :=
   propLogic6LDRQV7FJAA5 _ _ _ Shared00.factDBAOQKYJF2O5 («conditional_rule.sum-frechet-urysohn» (X := (TopologyByExample.NovakSpace.Carrier)) (Y := (TopologyByExample.DivisorTopology)))
 private theorem factGSMJDYE4MIYJ : ¬(FirstCountableTopology (spTIQC7HGU6UMV)) :=
   propLogic6LDRQV7FJAA5 _ _ _ Shared00.factQ2VH4N27JPK3 («conditional_rule.sum-first-countable» (X := (TopologyByExample.NovakSpace.Carrier)) (Y := (TopologyByExample.DivisorTopology)))
-private theorem fact5ZISKBLDA6QL : AlexandrovDiscrete TopologyByExample.DivisorTopology := inferInstance
-private theorem fact33NGTWUWWRGE : LocallyPathConnectedSpace TopologyByExample.DivisorTopology :=
-  propLogic2ONNXVYZFURY _ _ fact5ZISKBLDA6QL (fun _ ↦ «conditional_rule.alexandrov-implies-locally-path-connected» (X := (TopologyByExample.DivisorTopology)))
-private theorem factTDZVLYI5GXN7 : ¬(TopologyByExample.FullyT4Space TopologyByExample.DivisorTopology) := TopologyByExample.DivisorTopology.not_fullyT4Space
-private theorem factKGUE6I7C2DRJ : ¬(DiscreteTopology TopologyByExample.DivisorTopology) :=
-  propLogicHSOW4744KAQM _ _ factTDZVLYI5GXN7 (fun _ ↦ «conditional_rule.discrete-implies-fully-t4» (X := (TopologyByExample.DivisorTopology)))
-private theorem factJYZ3K6GIPBZ4 : ¬(TopologyByExample.TotallyPathDisconnectedSpace TopologyByExample.DivisorTopology) :=
-  propLogic4Y7JZ2XRXGXJ _ _ _ fact33NGTWUWWRGE factKGUE6I7C2DRJ (fun _ _ ↦ «conditional_rule.totally-path-disconnected-locally-path-connected-implies-discrete» (X := (TopologyByExample.DivisorTopology)))
+private theorem factLPY6SNBLMBZS : ContractibleSpace TopologyByExample.DivisorTopology := TopologyByExample.HomotopyMore.divisor
+private theorem factGLAWB5QMON5C : TopologyByExample.LocalHomotopy.WeakContractible (TopologyByExample.DivisorTopology) :=
+  propLogic2ONNXVYZFURY _ _ factLPY6SNBLMBZS (fun _ ↦ «conditional_rule.contractible-implies-weakly-contractible» (X := (TopologyByExample.DivisorTopology)))
 private theorem fact3OIAV56YRQR4 : ¬(TopologyByExample.SequentiallyDiscreteSpace TopologyByExample.DivisorTopology) :=
-  propLogicHSOW4744KAQM _ _ factJYZ3K6GIPBZ4 (fun _ ↦ «conditional_rule.sequentially-discrete-implies-totally-path-disconnected» (X := (TopologyByExample.DivisorTopology)))
+  propLogic4UB2S7LKD7V7 _ _ _ factGLAWB5QMON5C factBXARYRD4DACX (fun _ h2 ↦ «conditional_rule.sequentially-discrete-weakly-contractible-implies-countably-metacompact» (X := (TopologyByExample.DivisorTopology)) (h2 := h2))
 private theorem fact5LBDJPYJUIR7 : ¬(TopologyByExample.SequentiallyDiscreteSpace (spTIQC7HGU6UMV)) :=
   propLogicEORSNBC7IGRK _ _ _ fact3OIAV56YRQR4 («conditional_rule.sum-sequentially-discrete» (X := (TopologyByExample.NovakSpace.Carrier)) (Y := (TopologyByExample.DivisorTopology)))
 private theorem fact6JO5A2MF64QM : ¬(TopologyByExample.CountablyTightSpace (spTIQC7HGU6UMV)) :=
   propLogic6LDRQV7FJAA5 _ _ _ Shared00.factER6MPWL3VQ5M («conditional_rule.sum-countable-tightness» (X := (TopologyByExample.NovakSpace.Carrier)) (Y := (TopologyByExample.DivisorTopology)))
+private theorem fact5ZISKBLDA6QL : AlexandrovDiscrete TopologyByExample.DivisorTopology := inferInstance
 private theorem factH63NZ3PBXCQV : LocallyCompactSpace TopologyByExample.DivisorTopology :=
   propLogic2ONNXVYZFURY _ _ fact5ZISKBLDA6QL (fun _ ↦ «conditional_rule.alexandrov-implies-locally-compact» (X := (TopologyByExample.DivisorTopology)))
 private theorem factIFLXWVCEJ5XV : FirstCountableTopology TopologyByExample.DivisorTopology :=
@@ -398,7 +399,7 @@ private theorem factVUTYBJBPS52V : LocallyCompactSpace TopologyByExample.OpenLon
   first
   | infer_instance
   |
-    have h196 : (PreconnectedSpace TopologyByExample.OpenLongRay) → (∃ o : LinearOrder TopologyByExample.OpenLongRay, @OrderTopology TopologyByExample.OpenLongRay _ o.toPreorder) → (LocallyCompactSpace TopologyByExample.OpenLongRay) := by
+    have h194 : (PreconnectedSpace TopologyByExample.OpenLongRay) → (∃ o : LinearOrder TopologyByExample.OpenLongRay, @OrderTopology TopologyByExample.OpenLongRay _ o.toPreorder) → (LocallyCompactSpace TopologyByExample.OpenLongRay) := by
       clear * -
       let X : Type _ := TopologyByExample.OpenLongRay
       intro h1 h2
@@ -406,8 +407,8 @@ private theorem factVUTYBJBPS52V : LocallyCompactSpace TopologyByExample.OpenLon
       first
       | exact («conditional_rule.connected-linearly-orderable-implies-locally-compact» (X := X) (h2 := h2) : LocallyCompactSpace TopologyByExample.OpenLongRay)
       | exact («conditional_rule.connected-linearly-orderable-implies-locally-compact» (X := X) (h2 := ⟨inferInstance, h2.choose_spec⟩) : LocallyCompactSpace TopologyByExample.OpenLongRay)
-    have h193 : LocallyCompactSpace TopologyByExample.OpenLongRay := propLogicVXPYTCAQVOBL (PreconnectedSpace TopologyByExample.OpenLongRay) (∃ o : LinearOrder TopologyByExample.OpenLongRay, @OrderTopology TopologyByExample.OpenLongRay _ o.toPreorder) (LocallyCompactSpace TopologyByExample.OpenLongRay) factXDMCQXA3HQ2V Shared00.factDIAN5KLJY6EM h196
-    exact h193
+    have h191 : LocallyCompactSpace TopologyByExample.OpenLongRay := propLogicVXPYTCAQVOBL (PreconnectedSpace TopologyByExample.OpenLongRay) (∃ o : LinearOrder TopologyByExample.OpenLongRay, @OrderTopology TopologyByExample.OpenLongRay _ o.toPreorder) (LocallyCompactSpace TopologyByExample.OpenLongRay) factXDMCQXA3HQ2V Shared00.factDIAN5KLJY6EM h194
+    exact h191
 private theorem factK4F2RDOU36IF : TopologyByExample.CoreCompactSpace TopologyByExample.OpenLongRay :=
   propLogicOVQ5B3QYRHE2 _ _ factVUTYBJBPS52V (fun _ ↦ «conditional_rule.locally-compact-implies-core-compact» (X := (TopologyByExample.OpenLongRay)))
 private theorem factL2UOZD3NXTJB : TopologyByExample.CoreCompactSpace (OnePoint TopologyByExample.OpenLongRay) :=

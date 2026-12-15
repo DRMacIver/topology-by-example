@@ -95,6 +95,7 @@ import TopologyByExample.Theorems.Connectedness
 import TopologyByExample.Theorems.ConnectednessExtremes
 import TopologyByExample.Theorems.CountableDispersionSet
 import TopologyByExample.Theorems.CountableEndomorphisms
+import TopologyByExample.Theorems.CoverGames
 import TopologyByExample.Theorems.DenseFilterExpansion
 import TopologyByExample.Theorems.DiamondScatteredQuotient
 import TopologyByExample.Theorems.Disconnectedness
@@ -4753,12 +4754,14 @@ private theorem factL7FRVQ4DKRDM : ¬(LocallyCompactSpace (sp4AQ64UKLYGE6)) :=
   propLogic6X4LPGK4BAIJ _ _ _ factNGFOZCZE56P3 («conditional_rule.sum-locally-compact» (X := (TopologyByExample.CofinitePoint (ℚ))) (Y := (TopologyByExample.DoubleArrow)))
 private theorem fact4NS2UYU36F6R : ¬(PrespectralSpace (sp4AQ64UKLYGE6)) :=
   propLogic6X4LPGK4BAIJ _ _ _ factAWVGDE67BNV3 («conditional_rule.sum-compact-open-basis» (X := (TopologyByExample.CofinitePoint (ℚ))) (Y := (TopologyByExample.DoubleArrow)))
-private theorem factJSR36EZ2ZN2O : FrechetUrysohnSpace ℚ :=
-  propLogic2ONNXVYZFURY _ _ Shared00.factHV5EBVTKVIGZ (fun _ ↦ «conditional_rule.first-countable-implies-frechet-urysohn» (X := (ℚ)))
-private theorem factJ5Z4NJCIWV2K : ¬(TopologyByExample.SequentiallyDiscreteSpace ℚ) :=
-  propLogic4Y7JZ2XRXGXJ _ _ _ factJSR36EZ2ZN2O fact2YZ2OCMPAORA (fun _ _ ↦ «conditional_rule.sequentially-discrete-frechet-urysohn-implies-discrete» (X := (ℚ)))
+private theorem fact3WH3PC27NUMC : TopologyByExample.CoverGames.Wins .omega .one .sequence ℚ :=
+  propLogic2ONNXVYZFURY _ _ Shared00.factPTULVT4EMLJ2 (fun _ ↦ «conditional_rule.countable-implies-omega-rothberger» (X := (ℚ)))
+private theorem factFY2CCAXOA3G6 : TopologyByExample.CoverGames.Wins .omega .fin .sequence ℚ :=
+  propLogicOVQ5B3QYRHE2 _ _ fact3WH3PC27NUMC (fun h1 ↦ «conditional_rule.omega-rothberger-implies-omega-menger» (X := (ℚ)) (h1 := h1))
+private theorem factI3AORFO4I5VD : ¬(TopologyByExample.CoverGames.Wins .compact .fin .sequence ℚ) :=
+  propLogic2VY7WH4Z3PC5 _ _ _ _ Shared00.factHV5EBVTKVIGZ Shared00.factT6D7IK4PPD22 Shared00.factRVAMTTVJRMPG (fun _ _ h3 ↦ «conditional_rule.first-countable-regular-k-menger-implies-weakly-locally-compact» (X := (ℚ)) (h3 := h3))
 private theorem factE3OQKXVHASUG : ¬(TopologyByExample.AnticompactSpace ℚ) :=
-  propLogicT6Q6UI2ZKA6R _ _ _ Shared00.fact4SCEPGJRVRKA factJ5Z4NJCIWV2K (fun _ _ ↦ «conditional_rule.anticompact-t1-implies-sequentially-discrete» (X := (ℚ)))
+  propLogicT6Q6UI2ZKA6R _ _ _ factFY2CCAXOA3G6 factI3AORFO4I5VD (fun _ h2 ↦ «conditional_rule.anticompact-omega-menger-implies-k-menger» (X := (ℚ)) (h2 := h2))
 private theorem factINOXSKPY5LWB : ¬(TopologyByExample.CoherentSpace (TopologyByExample.CofinitePoint (ℚ))) :=
   propLogicT7T5LXDE5WUS _ _ _ factRFIC565XV2UI factE3OQKXVHASUG («conditional_rule.cofinite-point-coherent-kc-implies-anticompact» (X := (ℚ)))
 private theorem fact5OMEYREKMEZG : ¬(TopologyByExample.CoherentSpace (sp4AQ64UKLYGE6)) :=

@@ -38,6 +38,7 @@ public import TopologyByExample.Axioms.Diamond
 public import TopologyByExample.Axioms.ProperForcingAxiom
 public import TopologyByExample.Axioms.SetTheoryFoundation
 public import TopologyByExample.Axioms.TowerNumber
+public import TopologyByExample.Cardinals.Basic
 public import TopologyByExample.Operators.ClosedExtension
 public import TopologyByExample.Operators.CofinitePoint
 public import TopologyByExample.Operators.CofiniteRefinement
@@ -1188,7 +1189,7 @@ example (X : Type u) [TopologicalSpace X] : Prop :=
     T25Space X
 -- van-douwen-d-space
 example (X : Type u) [TopologicalSpace X] : Prop :=
-    TopologyByExample.VanDouwenDSpace X
+    TopologyByExample.VanDouwenDSpace (X)
 -- w-space
 example (X : Type u) [TopologicalSpace X] : Prop :=
     TopologyByExample.WSpace X

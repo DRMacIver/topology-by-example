@@ -21,6 +21,10 @@ import TopologyByExample.Operators.Sum
 public import TopologyByExample.Spaces.BaireSpace
 public import TopologyByExample.Spaces.Brooms
 import TopologyByExample.Spaces.CWManifoldLandmarks
+public import TopologyByExample.Spaces.CWThetaProductsCircle
+public import TopologyByExample.Spaces.CWWild
+public import TopologyByExample.Spaces.CWWildCylinder
+public import TopologyByExample.Spaces.CWWildOrbits
 public import TopologyByExample.Spaces.DiscreteSourceCardinalities
 public import TopologyByExample.Spaces.DuncanSpace
 import TopologyByExample.Spaces.PeriodicComponents
@@ -44,9 +48,12 @@ import TopologyByExample.Theorems.CofiniteTopology
 import TopologyByExample.Theorems.CoherentOpenUnion
 import TopologyByExample.Theorems.CollectionwiseNormal
 import TopologyByExample.Theorems.CombBroomArcs
+import TopologyByExample.Theorems.CompactAbelian.ProductChars
 import TopologyByExample.Theorems.CompactHausdorffBatch2Harvest
 import TopologyByExample.Theorems.CompactPathlessCone
 import TopologyByExample.Theorems.CompactnessVariants
+import TopologyByExample.Theorems.CompletelyNormalCoherent
+import TopologyByExample.Theorems.ConeIntegers
 import TopologyByExample.Theorems.Connectedness
 import TopologyByExample.Theorems.ConnectednessExtremes
 import TopologyByExample.Theorems.CountableDispersionSet
@@ -65,6 +72,7 @@ import TopologyByExample.Theorems.DowkerAlephTwo.Ordinals
 import TopologyByExample.Theorems.DowkerAlephTwo.Topology
 import TopologyByExample.Theorems.Effros
 import TopologyByExample.Theorems.ExcludedPointTopologies
+import TopologyByExample.Theorems.ExtremallyDisconnectedOrder
 import TopologyByExample.Theorems.FilterAttachment
 import TopologyByExample.Theorems.FortSpaces
 import TopologyByExample.Theorems.FortissimoSpaces
@@ -95,10 +103,14 @@ import TopologyByExample.Theorems.Morita.MichaelType
 import TopologyByExample.Theorems.MultipleLimits
 import TopologyByExample.Theorems.OnePointWithTop
 import TopologyByExample.Theorems.OpenNatExtension
+import TopologyByExample.Theorems.OrderCountablyMetacompact
 import TopologyByExample.Theorems.PSpaces
 import TopologyByExample.Theorems.PSpacesPermanence
 import TopologyByExample.Theorems.Paracompactness
 import TopologyByExample.Theorems.PolishBiconnectedDispersion
+import TopologyByExample.Theorems.PolishBiconnectedVL.JumpStrip
+import TopologyByExample.Theorems.PolishBiconnectedVL.MarkedPoints
+import TopologyByExample.Theorems.PolishBiconnectedVL.Suspension
 import TopologyByExample.Theorems.PolishSpacesBrouwerDim
 import TopologyByExample.Theorems.PolishSpacesClassic2
 public import TopologyByExample.Theorems.PolishSpacesProperties
@@ -109,6 +121,7 @@ import TopologyByExample.Theorems.PrueferPart01
 import TopologyByExample.Theorems.RayExtensions
 import TopologyByExample.Theorems.Realcompact
 import TopologyByExample.Theorems.RearrangementNumber.Riemann
+import TopologyByExample.Theorems.RegularOpenAlgebra
 public import TopologyByExample.Theorems.RightOrderTopologies
 import TopologyByExample.Theorems.Separation
 import TopologyByExample.Theorems.SeparationQuotient
@@ -119,6 +132,7 @@ import TopologyByExample.Theorems.SigmaDiscreteBase
 import TopologyByExample.Theorems.SigmaLocallyFiniteBase
 import TopologyByExample.Theorems.SingularHomologyMayerVietoris
 import TopologyByExample.Theorems.SlitCompletion
+import TopologyByExample.Theorems.SmallCardinalityLargeWeight
 import TopologyByExample.Theorems.SmallClasses
 import TopologyByExample.Theorems.StationaryGraphTail
 import TopologyByExample.Theorems.StationaryGraphTopology
@@ -232,11 +246,9 @@ private theorem fact6CFZNOCNBKAN : TopologyByExample.TorsionHomeomorphismGroup P
 private theorem factDS7XIITAPZS7 : TopologyByExample.CompactOpenHomeoGroup Prop :=
   propLogicOVQ5B3QYRHE2 _ _ Shared00.factSTSGGNFX7QDY (fun _ ↦ «conditional_rule.finite-implies-compact-open-homeo-group» (X := (Prop)))
 private theorem factZSA3HE55PLSN : ¬(TopologyByExample.HomogeneousSpace Prop) :=
-  propLogic4UB2S7LKD7V7 _ _ _ Shared00.factVPTWNRAD73TK Shared00.factPMOIWSQCAUFM (fun _ _ ↦ «conditional_rule.homogeneous-scattered-implies-discrete» (X := (Prop)))
+  propLogicT6Q6UI2ZKA6R _ _ _ Shared00.factPHXEGSEB5GX3 Shared00.factFZUQTQTVCIBE (fun _ h2 ↦ «conditional_rule.homogeneous-van-douwen-d-space-implies-t1» (X := (Prop)) (h2 := h2))
 private theorem factDXYC245C5EPT : ¬(TopologyByExample.BihomogeneousSpace Prop) :=
   propLogicNXLAYIACK4BU _ _ _ Shared00.factZ2JRGUGOX6HL Shared00.factFZUQTQTVCIBE (fun _ _ ↦ «conditional_rule.t0-bihomogeneous-implies-t1» (X := (Prop)))
-private theorem factLATXZXZSEMB5 : ¬(TopologyByExample.StronglyTwoHomogeneousSpace Prop) :=
-  propLogicBTI3WTX5LYSO _ _ factDXYC245C5EPT (fun _ ↦ «conditional_rule.strongly-2-homogeneous-implies-bihomogeneous» (X := (Prop)))
 private theorem factIEWRV2NKMAQF : ¬(TopologyByExample.UniquelyHomogeneousSpace Prop) :=
   propLogicBTI3WTX5LYSO _ _ factZSA3HE55PLSN (fun _ ↦ «conditional_rule.uniquely-homogeneous-implies-homogeneous» (X := (Prop)))
 private theorem factVVWO2PLXBAO2 : ¬(TopologyByExample.OpenOrbitsSpace Prop) :=
@@ -252,40 +264,40 @@ private theorem factTFSZV4WHF4RG : ¬(TopologyByExample.AdmitsTopologicalGroupSt
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
 private theorem conditionRVDD6VCF7EWP : Nontrivial Prop := by
-  have h62 : Nontrivial Prop := inferInstance
-  exact h62
+  have h60 : Nontrivial Prop := inferInstance
+  exact h60
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
 private theorem condition5OMHYXXV3FMG : Nonempty Unit := by
-  have h64 : Nonempty Unit := inferInstance
-  exact h64
+  have h62 : Nonempty Unit := inferInstance
+  exact h62
 private theorem factWL6ILMNH75ZH : TopologyByExample.RigidSpace ((Prop) ⊕ (Unit)) :=
-  have _h63 : Nontrivial Prop := conditionRVDD6VCF7EWP
-  have _h65 : Nonempty Unit := condition5OMHYXXV3FMG
+  have _h61 : Nontrivial Prop := conditionRVDD6VCF7EWP
+  have _h63 : Nonempty Unit := condition5OMHYXXV3FMG
   propLogicUKSGNBKOZKUA _ _ _ _ _ _ _ _ _ _ _ Shared00.factV2SEGZ6QNXF5 Shared00.fact6RO6MRN2JPXT factB75GWCR52KUL Shared00.factXADWT2GUID4E («conditional_rule.sum-connected-td-symmetry» (X := (Prop)) (Y := (Unit)))
 private theorem factTHUOEJF5ICX4 : TopologyByExample.FiniteHomeomorphismGroup ((Prop) ⊕ (Unit)) :=
-  have _h68 : Nontrivial Prop := conditionRVDD6VCF7EWP
-  have _h69 : Nonempty Unit := condition5OMHYXXV3FMG
+  have _h66 : Nontrivial Prop := conditionRVDD6VCF7EWP
+  have _h67 : Nonempty Unit := condition5OMHYXXV3FMG
   propLogicM3MIXGG7JEVT _ _ _ _ _ Shared00.factV2SEGZ6QNXF5 Shared00.fact6RO6MRN2JPXT factUWZPICPEFPGP Shared00.factMRLWKAAAPLYF («conditional_rule.sum-ctd-finite-homeo» (X := (Prop)) (Y := (Unit)))
 private theorem factLAAXTFFH6AUY : TopologyByExample.CountableHomeomorphismGroup ((Prop) ⊕ (Unit)) :=
-  have _h72 : Nontrivial Prop := conditionRVDD6VCF7EWP
-  have _h73 : Nonempty Unit := condition5OMHYXXV3FMG
+  have _h70 : Nontrivial Prop := conditionRVDD6VCF7EWP
+  have _h71 : Nonempty Unit := condition5OMHYXXV3FMG
   propLogicM3MIXGG7JEVT _ _ _ _ _ Shared00.factV2SEGZ6QNXF5 Shared00.fact6RO6MRN2JPXT fact6GDMMFDNESR7 Shared00.factKLZ5NKU754W7 («conditional_rule.sum-ctd-countable-homeo» (X := (Prop)) (Y := (Unit)))
 private theorem fact3FIXDSHI7HW4 : TopologyByExample.AbelianHomeomorphismGroup ((Prop) ⊕ (Unit)) :=
-  have _h76 : Nontrivial Prop := conditionRVDD6VCF7EWP
-  have _h77 : Nonempty Unit := condition5OMHYXXV3FMG
+  have _h74 : Nontrivial Prop := conditionRVDD6VCF7EWP
+  have _h75 : Nonempty Unit := condition5OMHYXXV3FMG
   propLogicKVLQAL5UGSQ3 _ _ _ _ _ Shared00.factV2SEGZ6QNXF5 Shared00.fact6RO6MRN2JPXT factYN2GNAL532RP Shared00.fact3I7WSCRIXY7S («conditional_rule.sum-ctd-abelian-homeo» (X := (Prop)) (Y := (Unit)))
 private theorem factV5YXYAS3SXQS : TopologyByExample.TorsionHomeomorphismGroup ((Prop) ⊕ (Unit)) :=
-  have _h80 : Nontrivial Prop := conditionRVDD6VCF7EWP
-  have _h81 : Nonempty Unit := condition5OMHYXXV3FMG
+  have _h78 : Nontrivial Prop := conditionRVDD6VCF7EWP
+  have _h79 : Nonempty Unit := condition5OMHYXXV3FMG
   propLogicM3MIXGG7JEVT _ _ _ _ _ Shared00.factV2SEGZ6QNXF5 Shared00.fact6RO6MRN2JPXT fact6CFZNOCNBKAN Shared00.factYWKN43VUY37S («conditional_rule.sum-ctd-torsion-homeo» (X := (Prop)) (Y := (Unit)))
 private theorem factL5HLGQ4SPW5K : TopologyByExample.CompactOpenHomeoGroup ((Prop) ⊕ (Unit)) :=
-  have _h84 : Nontrivial Prop := conditionRVDD6VCF7EWP
-  have _h85 : Nonempty Unit := condition5OMHYXXV3FMG
+  have _h82 : Nontrivial Prop := conditionRVDD6VCF7EWP
+  have _h83 : Nonempty Unit := condition5OMHYXXV3FMG
   propLogicKVLQAL5UGSQ3 _ _ _ _ _ Shared00.factV2SEGZ6QNXF5 Shared00.fact6RO6MRN2JPXT factDS7XIITAPZS7 Shared00.fact6KX7BNVQRFFG («conditional_rule.sum-ctd-compact-open» (X := (Prop)) (Y := (Unit)))
 private theorem factR7FF3RAZGC2V : ¬(TopologyByExample.HomogeneousSpace ((Prop) ⊕ (Unit))) :=
-  have _h88 : Nontrivial Prop := conditionRVDD6VCF7EWP
-  have _h89 : Nonempty Unit := condition5OMHYXXV3FMG
+  have _h86 : Nontrivial Prop := conditionRVDD6VCF7EWP
+  have _h87 : Nonempty Unit := condition5OMHYXXV3FMG
   propLogic44ASQB3A7L6N _ _ _ _ _ _ _ _ _ _ _ Shared00.factV2SEGZ6QNXF5 Shared00.fact6RO6MRN2JPXT («conditional_rule.sum-connected-td-symmetry» (X := (Prop)) (Y := (Unit)))
 private theorem factO2ZSVXGVTM6T : T0Space ((Prop) ⊕ (Unit)) :=
   propLogicEZ2KJRZJYXM4 _ _ _ Shared00.factZ2JRGUGOX6HL Shared00.fact4D5NKS2MQEVE («conditional_rule.sum-t0» (X := (Prop)) (Y := (Unit)))
@@ -293,21 +305,19 @@ private theorem factYU7Y3UYFHJVM : ¬(T1Space ((Prop) ⊕ (Unit))) :=
   propLogic6X4LPGK4BAIJ _ _ _ Shared00.factFZUQTQTVCIBE («conditional_rule.sum-t1» (X := (Prop)) (Y := (Unit)))
 private theorem factMYLBH54IVLG4 : ¬(TopologyByExample.BihomogeneousSpace ((Prop) ⊕ (Unit))) :=
   propLogicNXLAYIACK4BU _ _ _ factO2ZSVXGVTM6T factYU7Y3UYFHJVM (fun _ _ ↦ «conditional_rule.t0-bihomogeneous-implies-t1» (X := ((Prop) ⊕ (Unit))))
+private theorem fact4RNPXGYBEPCM : ¬(TopologyByExample.SemiregularSpace ((Prop) ⊕ (Unit))) :=
+  propLogic6X4LPGK4BAIJ _ _ _ Shared00.fact3USSQS7RYY4G («conditional_rule.sum-semiregular» (X := (Prop)) (Y := (Unit)))
+private theorem factCBISLUTY25CQ : ¬(TopologyByExample.StronglyTwoHomogeneousSpace ((Prop) ⊕ (Unit))) :=
+  propLogicMOXRQAPASZVF _ _ _ factYU7Y3UYFHJVM fact4RNPXGYBEPCM (fun _ h2 ↦ «conditional_rule.strongly-2-homogeneous-not-t1-implies-semiregular» (X := ((Prop) ⊕ (Unit))) (h2 := h2))
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
 private theorem conditionFDZYILKKAJAM : Nonempty Prop := by
-  have h99 : Nonempty Prop := inferInstance
-  exact h99
+  have h101 : Nonempty Prop := inferInstance
+  exact h101
 private theorem factDDSFLISPJDUW : ¬(PreconnectedSpace ((Prop) ⊕ (Unit))) :=
-  have _h100 : Nonempty Prop := conditionFDZYILKKAJAM
-  have _h101 : Nonempty Unit := condition5OMHYXXV3FMG
+  have _h102 : Nonempty Prop := conditionFDZYILKKAJAM
+  have _h103 : Nonempty Unit := condition5OMHYXXV3FMG
   propLogicR6E4PL2BOPDS _ («conditional_rule.sum-not-connected» (X := (Prop)) (Y := (Unit)))
-private theorem factMXTRGRNNP2QK : ¬(TotallySeparatedSpace Prop) :=
-  propLogicBTI3WTX5LYSO _ _ Shared00.factHTMDBATKG7RS (fun _ ↦ «conditional_rule.totally-separated-implies-t2» (X := (Prop)))
-private theorem factYVLTWCTV26YA : ¬(TotallySeparatedSpace ((Prop) ⊕ (Unit))) :=
-  propLogic6X4LPGK4BAIJ _ _ _ factMXTRGRNNP2QK («conditional_rule.sum-totally-separated» (X := (Prop)) (Y := (Unit)))
-private theorem factCBISLUTY25CQ : ¬(TopologyByExample.StronglyTwoHomogeneousSpace ((Prop) ⊕ (Unit))) :=
-  propLogicYFONIEFLNX4A _ _ _ factDDSFLISPJDUW factYVLTWCTV26YA (fun _ h2 ↦ «conditional_rule.strongly-2-homogeneous-not-connected-implies-totally-separated» (X := ((Prop) ⊕ (Unit))) (h2 := h2))
 private theorem factXBFUEITE4YWY : ¬(DiscreteTopology ((Prop) ⊕ (Unit))) :=
   propLogic6X4LPGK4BAIJ _ _ _ Shared00.factPMOIWSQCAUFM («conditional_rule.sum-discrete» (X := (Prop)) (Y := (Unit)))
 private theorem factLKDF33NNZK57 : ¬(TopologyByExample.UniquelyHomogeneousSpace ((Prop) ⊕ (Unit))) :=
@@ -317,8 +327,8 @@ private theorem fact55Y2A6VEDRV3 : TopologyByExample.FinitelyManyOrbitsSpace ((P
 private theorem factGU2NWZCBLMWM : ¬(TopologyByExample.OpenOrbitsSpace ((Prop) ⊕ (Unit))) :=
   propLogic6X4LPGK4BAIJ _ _ _ factVVWO2PLXBAO2 («conditional_rule.sum-open-orbits» (X := (Prop)) (Y := (Unit)))
 private theorem factPKY74VEURWQC : TopologyByExample.HomeomorphismFixedPointProperty ((Prop) ⊕ (Unit)) :=
-  have _h117 : Nontrivial Prop := conditionRVDD6VCF7EWP
-  have _h118 : Nonempty Unit := condition5OMHYXXV3FMG
+  have _h113 : Nontrivial Prop := conditionRVDD6VCF7EWP
+  have _h114 : Nonempty Unit := condition5OMHYXXV3FMG
   propLogicV6SBFFCWOE6F _ _ _ _ Shared00.factV2SEGZ6QNXF5 Shared00.fact6RO6MRN2JPXT factP43O4JUL4STO («conditional_rule.sum-ctd-hfpp-left» (X := (Prop)) (Y := (Unit)))
 private theorem factKRBSUENNMRJI : ¬(TopologyByExample.StronglyLocallyHomogeneousSpace ((Prop) ⊕ (Unit))) :=
   propLogic6X4LPGK4BAIJ _ _ _ factLIQCUXW3QU2U («conditional_rule.sum-strongly-locally-homogeneous» (X := (Prop)) (Y := (Unit)))
@@ -344,150 +354,150 @@ private theorem factZF4HQYDM3AHR : ¬(TopologyByExample.TorsionHomeomorphismGrou
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
 private theorem factCRX7EVV2D3JS : ¬(TopologyByExample.FiniteHomeomorphismGroup TopologyByExample.Spaces.SparseGapGrid.X) := by
-  have h142 : (TopologyByExample.FiniteHomeomorphismGroup TopologyByExample.Spaces.SparseGapGrid.X) → (TopologyByExample.TorsionHomeomorphismGroup TopologyByExample.Spaces.SparseGapGrid.X) := by
+  have h138 : (TopologyByExample.FiniteHomeomorphismGroup TopologyByExample.Spaces.SparseGapGrid.X) → (TopologyByExample.TorsionHomeomorphismGroup TopologyByExample.Spaces.SparseGapGrid.X) := by
     clear * -
     let X : Type _ := TopologyByExample.Spaces.SparseGapGrid.X
     intro h1
     let : TopologyByExample.FiniteHomeomorphismGroup TopologyByExample.Spaces.SparseGapGrid.X := h1
     exact («conditional_rule.finite-homeo-implies-torsion-homeo» (X := X) : TopologyByExample.TorsionHomeomorphismGroup TopologyByExample.Spaces.SparseGapGrid.X)
-  have h141 : ¬(TopologyByExample.FiniteHomeomorphismGroup TopologyByExample.Spaces.SparseGapGrid.X) := propLogicHSOW4744KAQM (TopologyByExample.FiniteHomeomorphismGroup TopologyByExample.Spaces.SparseGapGrid.X) (TopologyByExample.TorsionHomeomorphismGroup TopologyByExample.Spaces.SparseGapGrid.X) factZF4HQYDM3AHR h142
-  exact h141
+  have h137 : ¬(TopologyByExample.FiniteHomeomorphismGroup TopologyByExample.Spaces.SparseGapGrid.X) := propLogicHSOW4744KAQM (TopologyByExample.FiniteHomeomorphismGroup TopologyByExample.Spaces.SparseGapGrid.X) (TopologyByExample.TorsionHomeomorphismGroup TopologyByExample.Spaces.SparseGapGrid.X) factZF4HQYDM3AHR h138
+  exact h137
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
 private theorem factVTJPJFIFR7XR : ¬(TopologyByExample.RigidSpace TopologyByExample.Spaces.SparseGapGrid.X) := by
-  have h143 : (TopologyByExample.RigidSpace TopologyByExample.Spaces.SparseGapGrid.X) → (TopologyByExample.FiniteHomeomorphismGroup TopologyByExample.Spaces.SparseGapGrid.X) := by
+  have h139 : (TopologyByExample.RigidSpace TopologyByExample.Spaces.SparseGapGrid.X) → (TopologyByExample.FiniteHomeomorphismGroup TopologyByExample.Spaces.SparseGapGrid.X) := by
     clear * -
     let X : Type _ := TopologyByExample.Spaces.SparseGapGrid.X
     intro h1
     let : TopologyByExample.RigidSpace TopologyByExample.Spaces.SparseGapGrid.X := h1
     exact («conditional_rule.rigid-implies-finite-homeomorphism-group» (X := X) : TopologyByExample.FiniteHomeomorphismGroup TopologyByExample.Spaces.SparseGapGrid.X)
-  have h140 : ¬(TopologyByExample.RigidSpace TopologyByExample.Spaces.SparseGapGrid.X) := propLogicBTI3WTX5LYSO (TopologyByExample.FiniteHomeomorphismGroup TopologyByExample.Spaces.SparseGapGrid.X) (TopologyByExample.RigidSpace TopologyByExample.Spaces.SparseGapGrid.X) factCRX7EVV2D3JS h143
-  exact h140
+  have h136 : ¬(TopologyByExample.RigidSpace TopologyByExample.Spaces.SparseGapGrid.X) := propLogicBTI3WTX5LYSO (TopologyByExample.FiniteHomeomorphismGroup TopologyByExample.Spaces.SparseGapGrid.X) (TopologyByExample.RigidSpace TopologyByExample.Spaces.SparseGapGrid.X) factCRX7EVV2D3JS h139
+  exact h136
 private theorem factRWNC6LTTTFAC : Countable TopologyByExample.Spaces.SparseGapGrid.X := inferInstance
 private theorem factY4H5PQAI47RW : TopologyByExample.HomogeneousSpace TopologyByExample.Spaces.SparseGapGrid.X := TopologyByExample.Spaces.SparseGapGrid.homogeneous
 private theorem factS4HGE7SRDOT5 : TopologyByExample.AbelianHomeomorphismGroup TopologyByExample.Spaces.SparseGapGrid.X := TopologyByExample.Spaces.SparseGapGrid.abelian
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
 private theorem factS2CZVGUKVLKS : TopologyByExample.UniquelyHomogeneousSpace TopologyByExample.Spaces.SparseGapGrid.X := by
-  have h146 : (TopologyByExample.HomogeneousSpace TopologyByExample.Spaces.SparseGapGrid.X) → (TopologyByExample.AbelianHomeomorphismGroup TopologyByExample.Spaces.SparseGapGrid.X) → (TopologyByExample.UniquelyHomogeneousSpace TopologyByExample.Spaces.SparseGapGrid.X) := by
+  have h142 : (TopologyByExample.HomogeneousSpace TopologyByExample.Spaces.SparseGapGrid.X) → (TopologyByExample.AbelianHomeomorphismGroup TopologyByExample.Spaces.SparseGapGrid.X) → (TopologyByExample.UniquelyHomogeneousSpace TopologyByExample.Spaces.SparseGapGrid.X) := by
     clear * -
     let X : Type _ := TopologyByExample.Spaces.SparseGapGrid.X
     intro h1 h2
     let : TopologyByExample.HomogeneousSpace TopologyByExample.Spaces.SparseGapGrid.X := h1
     let : TopologyByExample.AbelianHomeomorphismGroup TopologyByExample.Spaces.SparseGapGrid.X := h2
     exact («conditional_rule.homogeneous-abelian-homeo-implies-uniquely-homogeneous» (X := X) : TopologyByExample.UniquelyHomogeneousSpace TopologyByExample.Spaces.SparseGapGrid.X)
-  have h145 : TopologyByExample.UniquelyHomogeneousSpace TopologyByExample.Spaces.SparseGapGrid.X := propLogicIRMZMUXRMMDI (TopologyByExample.AbelianHomeomorphismGroup TopologyByExample.Spaces.SparseGapGrid.X) (TopologyByExample.HomogeneousSpace TopologyByExample.Spaces.SparseGapGrid.X) (TopologyByExample.UniquelyHomogeneousSpace TopologyByExample.Spaces.SparseGapGrid.X) factY4H5PQAI47RW factS4HGE7SRDOT5 h146
-  exact h145
+  have h141 : TopologyByExample.UniquelyHomogeneousSpace TopologyByExample.Spaces.SparseGapGrid.X := propLogicIRMZMUXRMMDI (TopologyByExample.AbelianHomeomorphismGroup TopologyByExample.Spaces.SparseGapGrid.X) (TopologyByExample.HomogeneousSpace TopologyByExample.Spaces.SparseGapGrid.X) (TopologyByExample.UniquelyHomogeneousSpace TopologyByExample.Spaces.SparseGapGrid.X) factY4H5PQAI47RW factS4HGE7SRDOT5 h142
+  exact h141
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
 private theorem factGBX5TINY3HH4 : TopologyByExample.CountableHomeomorphismGroup TopologyByExample.Spaces.SparseGapGrid.X := by
-  have h147 : (Countable TopologyByExample.Spaces.SparseGapGrid.X) → (TopologyByExample.UniquelyHomogeneousSpace TopologyByExample.Spaces.SparseGapGrid.X) → (TopologyByExample.CountableHomeomorphismGroup TopologyByExample.Spaces.SparseGapGrid.X) := by
+  have h143 : (Countable TopologyByExample.Spaces.SparseGapGrid.X) → (TopologyByExample.UniquelyHomogeneousSpace TopologyByExample.Spaces.SparseGapGrid.X) → (TopologyByExample.CountableHomeomorphismGroup TopologyByExample.Spaces.SparseGapGrid.X) := by
     clear * -
     let X : Type _ := TopologyByExample.Spaces.SparseGapGrid.X
     intro h1 h2
     let : Countable TopologyByExample.Spaces.SparseGapGrid.X := h1
     let : TopologyByExample.UniquelyHomogeneousSpace TopologyByExample.Spaces.SparseGapGrid.X := h2
     exact («conditional_rule.countable-uniquely-homogeneous-implies-countable-homeo» (X := X) : TopologyByExample.CountableHomeomorphismGroup TopologyByExample.Spaces.SparseGapGrid.X)
-  have h144 : TopologyByExample.CountableHomeomorphismGroup TopologyByExample.Spaces.SparseGapGrid.X := propLogicB6XQEAJICZUX (Countable TopologyByExample.Spaces.SparseGapGrid.X) (TopologyByExample.CountableHomeomorphismGroup TopologyByExample.Spaces.SparseGapGrid.X) (TopologyByExample.UniquelyHomogeneousSpace TopologyByExample.Spaces.SparseGapGrid.X) factRWNC6LTTTFAC factS2CZVGUKVLKS h147
-  exact h144
+  have h140 : TopologyByExample.CountableHomeomorphismGroup TopologyByExample.Spaces.SparseGapGrid.X := propLogicB6XQEAJICZUX (Countable TopologyByExample.Spaces.SparseGapGrid.X) (TopologyByExample.CountableHomeomorphismGroup TopologyByExample.Spaces.SparseGapGrid.X) (TopologyByExample.UniquelyHomogeneousSpace TopologyByExample.Spaces.SparseGapGrid.X) factRWNC6LTTTFAC factS2CZVGUKVLKS h143
+  exact h140
 private theorem factHPEHFPDHRRYQ : TopologyByExample.CompactOpenHomeoGroup TopologyByExample.Spaces.SparseGapGrid.X := TopologyByExample.Spaces.SparseGapGrid.compactOpen
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
 private theorem fact2NG6QBIZTIH3 : ¬(TopologyByExample.BihomogeneousSpace TopologyByExample.Spaces.SparseGapGrid.X) := by
-  have h149 : (TopologyByExample.BihomogeneousSpace TopologyByExample.Spaces.SparseGapGrid.X) → (TopologyByExample.AbelianHomeomorphismGroup TopologyByExample.Spaces.SparseGapGrid.X) → (TopologyByExample.TorsionHomeomorphismGroup TopologyByExample.Spaces.SparseGapGrid.X) := by
+  have h145 : (TopologyByExample.BihomogeneousSpace TopologyByExample.Spaces.SparseGapGrid.X) → (TopologyByExample.AbelianHomeomorphismGroup TopologyByExample.Spaces.SparseGapGrid.X) → (TopologyByExample.TorsionHomeomorphismGroup TopologyByExample.Spaces.SparseGapGrid.X) := by
     clear * -
     let X : Type _ := TopologyByExample.Spaces.SparseGapGrid.X
     intro h1 h2
     let : TopologyByExample.BihomogeneousSpace TopologyByExample.Spaces.SparseGapGrid.X := h1
     let : TopologyByExample.AbelianHomeomorphismGroup TopologyByExample.Spaces.SparseGapGrid.X := h2
     exact («conditional_rule.bihomogeneous-abelian-homeo-implies-torsion-homeo» (X := X) : TopologyByExample.TorsionHomeomorphismGroup TopologyByExample.Spaces.SparseGapGrid.X)
-  have h148 : ¬(TopologyByExample.BihomogeneousSpace TopologyByExample.Spaces.SparseGapGrid.X) := propLogicYBXLQPAK6EFF (TopologyByExample.AbelianHomeomorphismGroup TopologyByExample.Spaces.SparseGapGrid.X) (TopologyByExample.BihomogeneousSpace TopologyByExample.Spaces.SparseGapGrid.X) (TopologyByExample.TorsionHomeomorphismGroup TopologyByExample.Spaces.SparseGapGrid.X) factS4HGE7SRDOT5 factZF4HQYDM3AHR h149
-  exact h148
+  have h144 : ¬(TopologyByExample.BihomogeneousSpace TopologyByExample.Spaces.SparseGapGrid.X) := propLogicYBXLQPAK6EFF (TopologyByExample.AbelianHomeomorphismGroup TopologyByExample.Spaces.SparseGapGrid.X) (TopologyByExample.BihomogeneousSpace TopologyByExample.Spaces.SparseGapGrid.X) (TopologyByExample.TorsionHomeomorphismGroup TopologyByExample.Spaces.SparseGapGrid.X) factS4HGE7SRDOT5 factZF4HQYDM3AHR h145
+  exact h144
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
 private theorem factDXXK7OIW52EN : ¬(TopologyByExample.StronglyTwoHomogeneousSpace TopologyByExample.Spaces.SparseGapGrid.X) := by
-  have h151 : (TopologyByExample.StronglyTwoHomogeneousSpace TopologyByExample.Spaces.SparseGapGrid.X) → (TopologyByExample.BihomogeneousSpace TopologyByExample.Spaces.SparseGapGrid.X) := by
+  have h147 : (TopologyByExample.StronglyTwoHomogeneousSpace TopologyByExample.Spaces.SparseGapGrid.X) → (TopologyByExample.BihomogeneousSpace TopologyByExample.Spaces.SparseGapGrid.X) := by
     clear * -
     let X : Type _ := TopologyByExample.Spaces.SparseGapGrid.X
     intro h1
     let : TopologyByExample.StronglyTwoHomogeneousSpace TopologyByExample.Spaces.SparseGapGrid.X := h1
     exact («conditional_rule.strongly-2-homogeneous-implies-bihomogeneous» (X := X) : TopologyByExample.BihomogeneousSpace TopologyByExample.Spaces.SparseGapGrid.X)
-  have h150 : ¬(TopologyByExample.StronglyTwoHomogeneousSpace TopologyByExample.Spaces.SparseGapGrid.X) := propLogicBTI3WTX5LYSO (TopologyByExample.BihomogeneousSpace TopologyByExample.Spaces.SparseGapGrid.X) (TopologyByExample.StronglyTwoHomogeneousSpace TopologyByExample.Spaces.SparseGapGrid.X) fact2NG6QBIZTIH3 h151
-  exact h150
+  have h146 : ¬(TopologyByExample.StronglyTwoHomogeneousSpace TopologyByExample.Spaces.SparseGapGrid.X) := propLogicBTI3WTX5LYSO (TopologyByExample.BihomogeneousSpace TopologyByExample.Spaces.SparseGapGrid.X) (TopologyByExample.StronglyTwoHomogeneousSpace TopologyByExample.Spaces.SparseGapGrid.X) fact2NG6QBIZTIH3 h147
+  exact h146
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
 private theorem factBC2ONTTSKIWL : TopologyByExample.FinitelyManyOrbitsSpace TopologyByExample.Spaces.SparseGapGrid.X := by
-  have h153 : (TopologyByExample.HomogeneousSpace TopologyByExample.Spaces.SparseGapGrid.X) → (TopologyByExample.FinitelyManyOrbitsSpace TopologyByExample.Spaces.SparseGapGrid.X) := by
+  have h149 : (TopologyByExample.HomogeneousSpace TopologyByExample.Spaces.SparseGapGrid.X) → (TopologyByExample.FinitelyManyOrbitsSpace TopologyByExample.Spaces.SparseGapGrid.X) := by
     clear * -
     let X : Type _ := TopologyByExample.Spaces.SparseGapGrid.X
     intro h1
     let : TopologyByExample.HomogeneousSpace TopologyByExample.Spaces.SparseGapGrid.X := h1
     exact («conditional_rule.homogeneous-implies-finitely-many-orbits» (X := X) : TopologyByExample.FinitelyManyOrbitsSpace TopologyByExample.Spaces.SparseGapGrid.X)
-  have h152 : TopologyByExample.FinitelyManyOrbitsSpace TopologyByExample.Spaces.SparseGapGrid.X := propLogicOVQ5B3QYRHE2 (TopologyByExample.FinitelyManyOrbitsSpace TopologyByExample.Spaces.SparseGapGrid.X) (TopologyByExample.HomogeneousSpace TopologyByExample.Spaces.SparseGapGrid.X) factY4H5PQAI47RW h153
-  exact h152
+  have h148 : TopologyByExample.FinitelyManyOrbitsSpace TopologyByExample.Spaces.SparseGapGrid.X := propLogicOVQ5B3QYRHE2 (TopologyByExample.FinitelyManyOrbitsSpace TopologyByExample.Spaces.SparseGapGrid.X) (TopologyByExample.HomogeneousSpace TopologyByExample.Spaces.SparseGapGrid.X) factY4H5PQAI47RW h149
+  exact h148
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
 private theorem factQIN4TDD2BTTI : TopologyByExample.OpenOrbitsSpace TopologyByExample.Spaces.SparseGapGrid.X := by
-  have h155 : (TopologyByExample.HomogeneousSpace TopologyByExample.Spaces.SparseGapGrid.X) → (TopologyByExample.OpenOrbitsSpace TopologyByExample.Spaces.SparseGapGrid.X) := by
+  have h151 : (TopologyByExample.HomogeneousSpace TopologyByExample.Spaces.SparseGapGrid.X) → (TopologyByExample.OpenOrbitsSpace TopologyByExample.Spaces.SparseGapGrid.X) := by
     clear * -
     let X : Type _ := TopologyByExample.Spaces.SparseGapGrid.X
     intro h1
     let : TopologyByExample.HomogeneousSpace TopologyByExample.Spaces.SparseGapGrid.X := h1
     exact («conditional_rule.homogeneous-implies-open-orbits» (X := X) : TopologyByExample.OpenOrbitsSpace TopologyByExample.Spaces.SparseGapGrid.X)
-  have h154 : TopologyByExample.OpenOrbitsSpace TopologyByExample.Spaces.SparseGapGrid.X := propLogic2ONNXVYZFURY (TopologyByExample.HomogeneousSpace TopologyByExample.Spaces.SparseGapGrid.X) (TopologyByExample.OpenOrbitsSpace TopologyByExample.Spaces.SparseGapGrid.X) factY4H5PQAI47RW h155
-  exact h154
+  have h150 : TopologyByExample.OpenOrbitsSpace TopologyByExample.Spaces.SparseGapGrid.X := propLogic2ONNXVYZFURY (TopologyByExample.HomogeneousSpace TopologyByExample.Spaces.SparseGapGrid.X) (TopologyByExample.OpenOrbitsSpace TopologyByExample.Spaces.SparseGapGrid.X) factY4H5PQAI47RW h151
+  exact h150
 private theorem fact6H724I4OAWRR : ¬(TopologyByExample.BiconnectedSpace TopologyByExample.Spaces.SparseGapGrid.X) := TopologyByExample.Theorems.MediumCluster9MainClosures.sparseGapGrid_not_biconnectedSpace
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
 private theorem fact4YCVE4PI67EH : ¬(Subsingleton TopologyByExample.Spaces.SparseGapGrid.X) := by
-  have h158 : (Subsingleton TopologyByExample.Spaces.SparseGapGrid.X) → (TopologyByExample.BiconnectedSpace TopologyByExample.Spaces.SparseGapGrid.X) := by
+  have h154 : (Subsingleton TopologyByExample.Spaces.SparseGapGrid.X) → (TopologyByExample.BiconnectedSpace TopologyByExample.Spaces.SparseGapGrid.X) := by
     clear * -
     let X : Type _ := TopologyByExample.Spaces.SparseGapGrid.X
     intro h1
     let : Subsingleton TopologyByExample.Spaces.SparseGapGrid.X := h1
     exact («conditional_rule.subsingleton-implies-biconnected» (X := X) : TopologyByExample.BiconnectedSpace TopologyByExample.Spaces.SparseGapGrid.X)
-  have h157 : ¬(Subsingleton TopologyByExample.Spaces.SparseGapGrid.X) := propLogicBTI3WTX5LYSO (TopologyByExample.BiconnectedSpace TopologyByExample.Spaces.SparseGapGrid.X) (Subsingleton TopologyByExample.Spaces.SparseGapGrid.X) fact6H724I4OAWRR h158
-  exact h157
+  have h153 : ¬(Subsingleton TopologyByExample.Spaces.SparseGapGrid.X) := propLogicBTI3WTX5LYSO (TopologyByExample.BiconnectedSpace TopologyByExample.Spaces.SparseGapGrid.X) (Subsingleton TopologyByExample.Spaces.SparseGapGrid.X) fact6H724I4OAWRR h154
+  exact h153
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
 private theorem factX32FVP6SIS7R : ¬(TopologyByExample.HomeomorphismFixedPointProperty TopologyByExample.Spaces.SparseGapGrid.X) := by
-  have h159 : (TopologyByExample.UniquelyHomogeneousSpace TopologyByExample.Spaces.SparseGapGrid.X) → (TopologyByExample.HomeomorphismFixedPointProperty TopologyByExample.Spaces.SparseGapGrid.X) → (Subsingleton TopologyByExample.Spaces.SparseGapGrid.X) := by
+  have h155 : (TopologyByExample.UniquelyHomogeneousSpace TopologyByExample.Spaces.SparseGapGrid.X) → (TopologyByExample.HomeomorphismFixedPointProperty TopologyByExample.Spaces.SparseGapGrid.X) → (Subsingleton TopologyByExample.Spaces.SparseGapGrid.X) := by
     clear * -
     let X : Type _ := TopologyByExample.Spaces.SparseGapGrid.X
     intro h1 h2
     let : TopologyByExample.UniquelyHomogeneousSpace TopologyByExample.Spaces.SparseGapGrid.X := h1
     let : TopologyByExample.HomeomorphismFixedPointProperty TopologyByExample.Spaces.SparseGapGrid.X := h2
     exact («conditional_rule.uniquely-homogeneous-hfpp-implies-subsingleton» (X := X) : Subsingleton TopologyByExample.Spaces.SparseGapGrid.X)
-  have h156 : ¬(TopologyByExample.HomeomorphismFixedPointProperty TopologyByExample.Spaces.SparseGapGrid.X) := propLogicNDFIW4KYMVYV (TopologyByExample.HomeomorphismFixedPointProperty TopologyByExample.Spaces.SparseGapGrid.X) (Subsingleton TopologyByExample.Spaces.SparseGapGrid.X) (TopologyByExample.UniquelyHomogeneousSpace TopologyByExample.Spaces.SparseGapGrid.X) factS2CZVGUKVLKS fact4YCVE4PI67EH h159
-  exact h156
+  have h152 : ¬(TopologyByExample.HomeomorphismFixedPointProperty TopologyByExample.Spaces.SparseGapGrid.X) := propLogicNDFIW4KYMVYV (TopologyByExample.HomeomorphismFixedPointProperty TopologyByExample.Spaces.SparseGapGrid.X) (Subsingleton TopologyByExample.Spaces.SparseGapGrid.X) (TopologyByExample.UniquelyHomogeneousSpace TopologyByExample.Spaces.SparseGapGrid.X) factS2CZVGUKVLKS fact4YCVE4PI67EH h155
+  exact h152
 private theorem fact6W6V4YWJF2TI : T1Space TopologyByExample.Spaces.SparseGapGrid.X := inferInstance
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
 private theorem fact7AVJSRJM2FFP : T0Space TopologyByExample.Spaces.SparseGapGrid.X := by
-  have h162 : (T1Space TopologyByExample.Spaces.SparseGapGrid.X) → (T0Space TopologyByExample.Spaces.SparseGapGrid.X) := by
+  have h158 : (T1Space TopologyByExample.Spaces.SparseGapGrid.X) → (T0Space TopologyByExample.Spaces.SparseGapGrid.X) := by
     clear * -
     let X : Type _ := TopologyByExample.Spaces.SparseGapGrid.X
     intro h1
     let : T1Space TopologyByExample.Spaces.SparseGapGrid.X := h1
     exact («conditional_rule.t1-implies-t0» (X := X) : T0Space TopologyByExample.Spaces.SparseGapGrid.X)
-  have h161 : T0Space TopologyByExample.Spaces.SparseGapGrid.X := propLogicOVQ5B3QYRHE2 (T0Space TopologyByExample.Spaces.SparseGapGrid.X) (T1Space TopologyByExample.Spaces.SparseGapGrid.X) fact6W6V4YWJF2TI h162
-  exact h161
+  have h157 : T0Space TopologyByExample.Spaces.SparseGapGrid.X := propLogicOVQ5B3QYRHE2 (T0Space TopologyByExample.Spaces.SparseGapGrid.X) (T1Space TopologyByExample.Spaces.SparseGapGrid.X) fact6W6V4YWJF2TI h158
+  exact h157
 private theorem factAKCC3LFVZ4CF : ¬(WeaklyLocallyCompactSpace TopologyByExample.Spaces.SparseGapGrid.X) := TopologyByExample.Theorems.MediumCluster9MainClosures.sparseGapGrid_not_weaklyLocallyCompactSpace
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
 private theorem factGJQ3DFSHUJGT : ¬(DiscreteTopology TopologyByExample.Spaces.SparseGapGrid.X) := by
-  have h164 : (DiscreteTopology TopologyByExample.Spaces.SparseGapGrid.X) → (WeaklyLocallyCompactSpace TopologyByExample.Spaces.SparseGapGrid.X) := by
+  have h160 : (DiscreteTopology TopologyByExample.Spaces.SparseGapGrid.X) → (WeaklyLocallyCompactSpace TopologyByExample.Spaces.SparseGapGrid.X) := by
     clear * -
     let X : Type _ := TopologyByExample.Spaces.SparseGapGrid.X
     intro h1
     let : DiscreteTopology TopologyByExample.Spaces.SparseGapGrid.X := h1
     exact («conditional_rule.discrete-implies-weakly-locally-compact» (X := X) : WeaklyLocallyCompactSpace TopologyByExample.Spaces.SparseGapGrid.X)
-  have h163 : ¬(DiscreteTopology TopologyByExample.Spaces.SparseGapGrid.X) := propLogicHSOW4744KAQM (DiscreteTopology TopologyByExample.Spaces.SparseGapGrid.X) (WeaklyLocallyCompactSpace TopologyByExample.Spaces.SparseGapGrid.X) factAKCC3LFVZ4CF h164
-  exact h163
+  have h159 : ¬(DiscreteTopology TopologyByExample.Spaces.SparseGapGrid.X) := propLogicHSOW4744KAQM (DiscreteTopology TopologyByExample.Spaces.SparseGapGrid.X) (WeaklyLocallyCompactSpace TopologyByExample.Spaces.SparseGapGrid.X) factAKCC3LFVZ4CF h160
+  exact h159
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
 private theorem factU5UH43HD5RR5 : ¬(TopologyByExample.StronglyLocallyHomogeneousSpace TopologyByExample.Spaces.SparseGapGrid.X) := by
-  have h165 : (TopologyByExample.StronglyLocallyHomogeneousSpace TopologyByExample.Spaces.SparseGapGrid.X) → (TopologyByExample.AbelianHomeomorphismGroup TopologyByExample.Spaces.SparseGapGrid.X) → (T0Space TopologyByExample.Spaces.SparseGapGrid.X) → (DiscreteTopology TopologyByExample.Spaces.SparseGapGrid.X) := by
+  have h161 : (TopologyByExample.StronglyLocallyHomogeneousSpace TopologyByExample.Spaces.SparseGapGrid.X) → (TopologyByExample.AbelianHomeomorphismGroup TopologyByExample.Spaces.SparseGapGrid.X) → (T0Space TopologyByExample.Spaces.SparseGapGrid.X) → (DiscreteTopology TopologyByExample.Spaces.SparseGapGrid.X) := by
     clear * -
     let X : Type _ := TopologyByExample.Spaces.SparseGapGrid.X
     intro h1 h2 h3
@@ -495,100 +505,100 @@ private theorem factU5UH43HD5RR5 : ¬(TopologyByExample.StronglyLocallyHomogeneo
     let : TopologyByExample.AbelianHomeomorphismGroup TopologyByExample.Spaces.SparseGapGrid.X := h2
     let : T0Space TopologyByExample.Spaces.SparseGapGrid.X := h3
     exact («conditional_rule.slh-abelian-t0-implies-discrete» (X := X) : DiscreteTopology TopologyByExample.Spaces.SparseGapGrid.X)
-  have h160 : ¬(TopologyByExample.StronglyLocallyHomogeneousSpace TopologyByExample.Spaces.SparseGapGrid.X) := propLogicIJ26MKNSFQHJ (TopologyByExample.AbelianHomeomorphismGroup TopologyByExample.Spaces.SparseGapGrid.X) (DiscreteTopology TopologyByExample.Spaces.SparseGapGrid.X) (TopologyByExample.StronglyLocallyHomogeneousSpace TopologyByExample.Spaces.SparseGapGrid.X) (T0Space TopologyByExample.Spaces.SparseGapGrid.X) factS4HGE7SRDOT5 fact7AVJSRJM2FFP factGJQ3DFSHUJGT h165
-  exact h160
+  have h156 : ¬(TopologyByExample.StronglyLocallyHomogeneousSpace TopologyByExample.Spaces.SparseGapGrid.X) := propLogicIJ26MKNSFQHJ (TopologyByExample.AbelianHomeomorphismGroup TopologyByExample.Spaces.SparseGapGrid.X) (DiscreteTopology TopologyByExample.Spaces.SparseGapGrid.X) (TopologyByExample.StronglyLocallyHomogeneousSpace TopologyByExample.Spaces.SparseGapGrid.X) (T0Space TopologyByExample.Spaces.SparseGapGrid.X) factS4HGE7SRDOT5 fact7AVJSRJM2FFP factGJQ3DFSHUJGT h161
+  exact h156
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
 private theorem factAPQTJLLJNVXK : ¬(TopologyByExample.CountableDenseHomogeneousSpace TopologyByExample.Spaces.SparseGapGrid.X) := by
-  have h167 : (Countable TopologyByExample.Spaces.SparseGapGrid.X) → (¬(DiscreteTopology TopologyByExample.Spaces.SparseGapGrid.X)) → (¬(TopologyByExample.CountableDenseHomogeneousSpace TopologyByExample.Spaces.SparseGapGrid.X)) := by
+  have h163 : (Countable TopologyByExample.Spaces.SparseGapGrid.X) → (¬(DiscreteTopology TopologyByExample.Spaces.SparseGapGrid.X)) → (¬(TopologyByExample.CountableDenseHomogeneousSpace TopologyByExample.Spaces.SparseGapGrid.X)) := by
     clear * -
     let X : Type _ := TopologyByExample.Spaces.SparseGapGrid.X
     intro h1 h2
     let : Countable TopologyByExample.Spaces.SparseGapGrid.X := h1
     exact («conditional_rule.countable-not-discrete-not-cdh» (X := X) (h2 := h2) : ¬(TopologyByExample.CountableDenseHomogeneousSpace TopologyByExample.Spaces.SparseGapGrid.X))
-  have h166 : ¬(TopologyByExample.CountableDenseHomogeneousSpace TopologyByExample.Spaces.SparseGapGrid.X) := propLogicIILMPSK7RW6E (Countable TopologyByExample.Spaces.SparseGapGrid.X) (TopologyByExample.CountableDenseHomogeneousSpace TopologyByExample.Spaces.SparseGapGrid.X) (DiscreteTopology TopologyByExample.Spaces.SparseGapGrid.X) factRWNC6LTTTFAC factGJQ3DFSHUJGT h167
-  exact h166
+  have h162 : ¬(TopologyByExample.CountableDenseHomogeneousSpace TopologyByExample.Spaces.SparseGapGrid.X) := propLogicIILMPSK7RW6E (Countable TopologyByExample.Spaces.SparseGapGrid.X) (TopologyByExample.CountableDenseHomogeneousSpace TopologyByExample.Spaces.SparseGapGrid.X) (DiscreteTopology TopologyByExample.Spaces.SparseGapGrid.X) factRWNC6LTTTFAC factGJQ3DFSHUJGT h163
+  exact h162
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
 private theorem factITC253AMBV7K : ¬(TopologyByExample.AdmitsTopologicalGroupStructure TopologyByExample.Spaces.SparseGapGrid.X) := by
-  have h169 : (TopologyByExample.AdmitsTopologicalGroupStructure TopologyByExample.Spaces.SparseGapGrid.X) → (TopologyByExample.BihomogeneousSpace TopologyByExample.Spaces.SparseGapGrid.X) := by
+  have h165 : (TopologyByExample.AdmitsTopologicalGroupStructure TopologyByExample.Spaces.SparseGapGrid.X) → (TopologyByExample.BihomogeneousSpace TopologyByExample.Spaces.SparseGapGrid.X) := by
     clear * -
     let X : Type _ := TopologyByExample.Spaces.SparseGapGrid.X
     intro h1
     let : TopologyByExample.AdmitsTopologicalGroupStructure TopologyByExample.Spaces.SparseGapGrid.X := h1
     exact («conditional_rule.admits-topological-group-structure-implies-bihomogeneous» (X := X) : TopologyByExample.BihomogeneousSpace TopologyByExample.Spaces.SparseGapGrid.X)
-  have h168 : ¬(TopologyByExample.AdmitsTopologicalGroupStructure TopologyByExample.Spaces.SparseGapGrid.X) := propLogicHSOW4744KAQM (TopologyByExample.AdmitsTopologicalGroupStructure TopologyByExample.Spaces.SparseGapGrid.X) (TopologyByExample.BihomogeneousSpace TopologyByExample.Spaces.SparseGapGrid.X) fact2NG6QBIZTIH3 h169
-  exact h168
+  have h164 : ¬(TopologyByExample.AdmitsTopologicalGroupStructure TopologyByExample.Spaces.SparseGapGrid.X) := propLogicHSOW4744KAQM (TopologyByExample.AdmitsTopologicalGroupStructure TopologyByExample.Spaces.SparseGapGrid.X) (TopologyByExample.BihomogeneousSpace TopologyByExample.Spaces.SparseGapGrid.X) fact2NG6QBIZTIH3 h165
+  exact h164
 private theorem fact2WNSJUGPBAEG : ¬(TopologyByExample.UniqueSequentialLimitsSpace TopologyByExample.Spaces.SparseGapGrid.X) := TopologyByExample.MultipleLimits.grid
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
 private theorem factWVFKALT366BT : ¬(TopologyByExample.KCSpace TopologyByExample.Spaces.SparseGapGrid.X) := by
-  have h172 : (TopologyByExample.KCSpace TopologyByExample.Spaces.SparseGapGrid.X) → (TopologyByExample.UniqueSequentialLimitsSpace TopologyByExample.Spaces.SparseGapGrid.X) := by
+  have h168 : (TopologyByExample.KCSpace TopologyByExample.Spaces.SparseGapGrid.X) → (TopologyByExample.UniqueSequentialLimitsSpace TopologyByExample.Spaces.SparseGapGrid.X) := by
     clear * -
     let X : Type _ := TopologyByExample.Spaces.SparseGapGrid.X
     intro h1
     let : TopologyByExample.KCSpace TopologyByExample.Spaces.SparseGapGrid.X := h1
     exact («conditional_rule.kc-implies-unique-sequential-limits» (X := X) : TopologyByExample.UniqueSequentialLimitsSpace TopologyByExample.Spaces.SparseGapGrid.X)
-  have h171 : ¬(TopologyByExample.KCSpace TopologyByExample.Spaces.SparseGapGrid.X) := propLogicHSOW4744KAQM (TopologyByExample.KCSpace TopologyByExample.Spaces.SparseGapGrid.X) (TopologyByExample.UniqueSequentialLimitsSpace TopologyByExample.Spaces.SparseGapGrid.X) fact2WNSJUGPBAEG h172
-  exact h171
+  have h167 : ¬(TopologyByExample.KCSpace TopologyByExample.Spaces.SparseGapGrid.X) := propLogicHSOW4744KAQM (TopologyByExample.KCSpace TopologyByExample.Spaces.SparseGapGrid.X) (TopologyByExample.UniqueSequentialLimitsSpace TopologyByExample.Spaces.SparseGapGrid.X) fact2WNSJUGPBAEG h168
+  exact h167
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
 private theorem factUNFZCKP4QZAX : ¬(T2Space TopologyByExample.Spaces.SparseGapGrid.X) := by
-  have h173 : (T2Space TopologyByExample.Spaces.SparseGapGrid.X) → (TopologyByExample.KCSpace TopologyByExample.Spaces.SparseGapGrid.X) := by
+  have h169 : (T2Space TopologyByExample.Spaces.SparseGapGrid.X) → (TopologyByExample.KCSpace TopologyByExample.Spaces.SparseGapGrid.X) := by
     clear * -
     let X : Type _ := TopologyByExample.Spaces.SparseGapGrid.X
     intro h1
     let : T2Space TopologyByExample.Spaces.SparseGapGrid.X := h1
     exact («conditional_rule.t2-implies-kc» (X := X) : TopologyByExample.KCSpace TopologyByExample.Spaces.SparseGapGrid.X)
-  have h170 : ¬(T2Space TopologyByExample.Spaces.SparseGapGrid.X) := propLogicBTI3WTX5LYSO (TopologyByExample.KCSpace TopologyByExample.Spaces.SparseGapGrid.X) (T2Space TopologyByExample.Spaces.SparseGapGrid.X) factWVFKALT366BT h173
-  exact h170
+  have h166 : ¬(T2Space TopologyByExample.Spaces.SparseGapGrid.X) := propLogicBTI3WTX5LYSO (TopologyByExample.KCSpace TopologyByExample.Spaces.SparseGapGrid.X) (T2Space TopologyByExample.Spaces.SparseGapGrid.X) factWVFKALT366BT h169
+  exact h166
 private theorem factAC6GSTZ7GAZ2 : ¬(CompactSpace TopologyByExample.Spaces.SparseGapGrid.X) := TopologyByExample.Spaces.SparseGapGrid.not_compact
 private theorem factIVRRBQ4A4XD3 : PreirreducibleSpace TopologyByExample.Spaces.SparseGapGrid.X := TopologyByExample.Spaces.SparseGapGrid.hyperconnected
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
 private theorem factZBG5MYK6HXB2 : TopologyByExample.StronglyConnectedSpace TopologyByExample.Spaces.SparseGapGrid.X := by
-  have h176 : (PreirreducibleSpace TopologyByExample.Spaces.SparseGapGrid.X) → (TopologyByExample.StronglyConnectedSpace TopologyByExample.Spaces.SparseGapGrid.X) := by
+  have h172 : (PreirreducibleSpace TopologyByExample.Spaces.SparseGapGrid.X) → (TopologyByExample.StronglyConnectedSpace TopologyByExample.Spaces.SparseGapGrid.X) := by
     clear * -
     let X : Type _ := TopologyByExample.Spaces.SparseGapGrid.X
     intro h1
     let : PreirreducibleSpace TopologyByExample.Spaces.SparseGapGrid.X := h1
     exact («conditional_rule.hyperconnected-implies-strongly-connected» (X := X) : TopologyByExample.StronglyConnectedSpace TopologyByExample.Spaces.SparseGapGrid.X)
-  have h175 : TopologyByExample.StronglyConnectedSpace TopologyByExample.Spaces.SparseGapGrid.X := propLogic2ONNXVYZFURY (PreirreducibleSpace TopologyByExample.Spaces.SparseGapGrid.X) (TopologyByExample.StronglyConnectedSpace TopologyByExample.Spaces.SparseGapGrid.X) factIVRRBQ4A4XD3 h176
-  exact h175
+  have h171 : TopologyByExample.StronglyConnectedSpace TopologyByExample.Spaces.SparseGapGrid.X := propLogic2ONNXVYZFURY (PreirreducibleSpace TopologyByExample.Spaces.SparseGapGrid.X) (TopologyByExample.StronglyConnectedSpace TopologyByExample.Spaces.SparseGapGrid.X) factIVRRBQ4A4XD3 h172
+  exact h171
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
 private theorem factT2WXONV2PDCS : PreconnectedSpace TopologyByExample.Spaces.SparseGapGrid.X := by
-  have h177 : (TopologyByExample.StronglyConnectedSpace TopologyByExample.Spaces.SparseGapGrid.X) → (PreconnectedSpace TopologyByExample.Spaces.SparseGapGrid.X) := by
+  have h173 : (TopologyByExample.StronglyConnectedSpace TopologyByExample.Spaces.SparseGapGrid.X) → (PreconnectedSpace TopologyByExample.Spaces.SparseGapGrid.X) := by
     clear * -
     let X : Type _ := TopologyByExample.Spaces.SparseGapGrid.X
     intro h1
     let : TopologyByExample.StronglyConnectedSpace TopologyByExample.Spaces.SparseGapGrid.X := h1
     exact («conditional_rule.strongly-connected-implies-connected» (X := X) : PreconnectedSpace TopologyByExample.Spaces.SparseGapGrid.X)
-  have h174 : PreconnectedSpace TopologyByExample.Spaces.SparseGapGrid.X := propLogicOVQ5B3QYRHE2 (PreconnectedSpace TopologyByExample.Spaces.SparseGapGrid.X) (TopologyByExample.StronglyConnectedSpace TopologyByExample.Spaces.SparseGapGrid.X) factZBG5MYK6HXB2 h177
-  exact h174
+  have h170 : PreconnectedSpace TopologyByExample.Spaces.SparseGapGrid.X := propLogicOVQ5B3QYRHE2 (PreconnectedSpace TopologyByExample.Spaces.SparseGapGrid.X) (TopologyByExample.StronglyConnectedSpace TopologyByExample.Spaces.SparseGapGrid.X) factZBG5MYK6HXB2 h173
+  exact h170
 private theorem factU7E5TW3NRCNG : ¬(FirstCountableTopology TopologyByExample.Spaces.SparseGapGrid.X) := TopologyByExample.Theorems.MediumCluster9MainClosures.sparseGapGrid_not_firstCountableTopology
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
 private theorem fact6RDU7STVERZE : ¬(TopologicalSpace.MetrizableSpace TopologyByExample.Spaces.SparseGapGrid.X) := by
-  have h179 : (TopologicalSpace.MetrizableSpace TopologyByExample.Spaces.SparseGapGrid.X) → (FirstCountableTopology TopologyByExample.Spaces.SparseGapGrid.X) := by
+  have h175 : (TopologicalSpace.MetrizableSpace TopologyByExample.Spaces.SparseGapGrid.X) → (FirstCountableTopology TopologyByExample.Spaces.SparseGapGrid.X) := by
     clear * -
     let X : Type _ := TopologyByExample.Spaces.SparseGapGrid.X
     intro h1
     let : TopologicalSpace.MetrizableSpace TopologyByExample.Spaces.SparseGapGrid.X := h1
     exact («conditional_rule.metrizable-implies-first-countable» (X := X) : FirstCountableTopology TopologyByExample.Spaces.SparseGapGrid.X)
-  have h178 : ¬(TopologicalSpace.MetrizableSpace TopologyByExample.Spaces.SparseGapGrid.X) := propLogicBTI3WTX5LYSO (FirstCountableTopology TopologyByExample.Spaces.SparseGapGrid.X) (TopologicalSpace.MetrizableSpace TopologyByExample.Spaces.SparseGapGrid.X) factU7E5TW3NRCNG h179
-  exact h178
+  have h174 : ¬(TopologicalSpace.MetrizableSpace TopologyByExample.Spaces.SparseGapGrid.X) := propLogicBTI3WTX5LYSO (FirstCountableTopology TopologyByExample.Spaces.SparseGapGrid.X) (TopologicalSpace.MetrizableSpace TopologyByExample.Spaces.SparseGapGrid.X) factU7E5TW3NRCNG h175
+  exact h174
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
 private theorem factB4Z7SVS4KJ5X : ¬(Finite TopologyByExample.Spaces.SparseGapGrid.X) := by
-  have h181 : (Finite TopologyByExample.Spaces.SparseGapGrid.X) → (CompactSpace TopologyByExample.Spaces.SparseGapGrid.X) := by
+  have h177 : (Finite TopologyByExample.Spaces.SparseGapGrid.X) → (CompactSpace TopologyByExample.Spaces.SparseGapGrid.X) := by
     clear * -
     let X : Type _ := TopologyByExample.Spaces.SparseGapGrid.X
     intro h1
     let : Finite TopologyByExample.Spaces.SparseGapGrid.X := h1
     exact («conditional_rule.finite-implies-compact» (X := X) : CompactSpace TopologyByExample.Spaces.SparseGapGrid.X)
-  have h180 : ¬(Finite TopologyByExample.Spaces.SparseGapGrid.X) := propLogicBTI3WTX5LYSO (CompactSpace TopologyByExample.Spaces.SparseGapGrid.X) (Finite TopologyByExample.Spaces.SparseGapGrid.X) factAC6GSTZ7GAZ2 h181
-  exact h180
+  have h176 : ¬(Finite TopologyByExample.Spaces.SparseGapGrid.X) := propLogicBTI3WTX5LYSO (CompactSpace TopologyByExample.Spaces.SparseGapGrid.X) (Finite TopologyByExample.Spaces.SparseGapGrid.X) factAC6GSTZ7GAZ2 h177
+  exact h176
 private theorem factK23MWPZYSQWS : ¬(TopologyByExample.RigidSpace (spXLC64TCDFIUF)) :=
   propLogicJTINVRQPEKBV _ _ _ Shared00.fact7AMDM4YOZFDW («conditional_rule.sum-not-rigid-clauses» (X := (TopologyByExample.OpenRigidDendrite)) (Y := (ℕ → ℕ)))
 private theorem fact6KCJZBWPUTV4 : ¬(TopologyByExample.FiniteHomeomorphismGroup (spXLC64TCDFIUF)) :=
@@ -604,27 +614,27 @@ private theorem factSGTFOMZB22NG : ¬(TopologyByExample.CompactOpenHomeoGroup (s
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
 private theorem conditionLXWCIGMQ2LM5 : Nontrivial TopologyByExample.OpenRigidDendrite := by
-  have h195 : Nontrivial TopologyByExample.OpenRigidDendrite := TopologyByExample.OpenRigidDendrite.nontrivial
-  exact h195
+  have h191 : Nontrivial TopologyByExample.OpenRigidDendrite := TopologyByExample.OpenRigidDendrite.nontrivial
+  exact h191
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
 private theorem condition2V3MAKSIJR6X : Nonempty (ℕ → ℕ) := by
-  have h197 : Nonempty (ℕ → ℕ) := inferInstance
-  exact h197
+  have h193 : Nonempty (ℕ → ℕ) := inferInstance
+  exact h193
 private theorem factW2IUK2WZHTPX : ¬(TopologyByExample.HomogeneousSpace (spXLC64TCDFIUF)) :=
-  have _h196 : Nontrivial TopologyByExample.OpenRigidDendrite := conditionLXWCIGMQ2LM5
-  have _h198 : Nonempty (ℕ → ℕ) := condition2V3MAKSIJR6X
+  have _h192 : Nontrivial TopologyByExample.OpenRigidDendrite := conditionLXWCIGMQ2LM5
+  have _h194 : Nonempty (ℕ → ℕ) := condition2V3MAKSIJR6X
   propLogic44ASQB3A7L6N _ _ _ _ _ _ _ _ _ _ _ Shared00.factOWQD2UW4V7ER Shared00.factV7XBV4C2KWCK («conditional_rule.sum-connected-td-symmetry» (X := (TopologyByExample.OpenRigidDendrite)) (Y := (ℕ → ℕ)))
 private theorem factXYFGAF764JIS : ¬(TopologyByExample.BihomogeneousSpace (spXLC64TCDFIUF)) :=
   propLogicHSOW4744KAQM _ _ factW2IUK2WZHTPX (fun _ ↦ «conditional_rule.bihomogeneous-implies-homogeneous» (X := (spXLC64TCDFIUF)))
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
 private theorem conditionNTKKHZOR5DM6 : Nonempty TopologyByExample.OpenRigidDendrite := by
-  have h204 : Nonempty TopologyByExample.OpenRigidDendrite := (let _ := TopologyByExample.OpenRigidDendrite.nontrivial; inferInstance)
-  exact h204
+  have h200 : Nonempty TopologyByExample.OpenRigidDendrite := (let _ := TopologyByExample.OpenRigidDendrite.nontrivial; inferInstance)
+  exact h200
 private theorem factWLGSJ4RDOEVA : ¬(PreconnectedSpace (spXLC64TCDFIUF)) :=
-  have _h205 : Nonempty TopologyByExample.OpenRigidDendrite := conditionNTKKHZOR5DM6
-  have _h206 : Nonempty (ℕ → ℕ) := condition2V3MAKSIJR6X
+  have _h201 : Nonempty TopologyByExample.OpenRigidDendrite := conditionNTKKHZOR5DM6
+  have _h202 : Nonempty (ℕ → ℕ) := condition2V3MAKSIJR6X
   propLogicR6E4PL2BOPDS _ («conditional_rule.sum-not-connected» (X := (TopologyByExample.OpenRigidDendrite)) (Y := (ℕ → ℕ)))
 private theorem factQKJO2Q5IKN6T : ¬(TotallySeparatedSpace (spXLC64TCDFIUF)) :=
   propLogic6X4LPGK4BAIJ _ _ _ Shared00.factY42TUINYXXL3 («conditional_rule.sum-totally-separated» (X := (TopologyByExample.OpenRigidDendrite)) (Y := (ℕ → ℕ)))
@@ -635,20 +645,20 @@ private theorem factRE47TQIBRDA6 : ¬(DiscreteTopology (spXLC64TCDFIUF)) :=
 private theorem factQW3FVJP4MENH : ¬(TopologyByExample.UniquelyHomogeneousSpace (spXLC64TCDFIUF)) :=
   propLogicLWJE4IVQAAPA _ _ _ factWLGSJ4RDOEVA factRE47TQIBRDA6 (fun _ h2 ↦ «conditional_rule.uniquely-homogeneous-not-connected-implies-discrete» (X := (spXLC64TCDFIUF)) (h2 := h2))
 private theorem factGPXR6DWS2ZOY : ¬(TopologyByExample.FinitelyManyOrbitsSpace (spXLC64TCDFIUF)) :=
-  have _h216 : Nontrivial TopologyByExample.OpenRigidDendrite := conditionLXWCIGMQ2LM5
-  have _h217 : Nonempty (ℕ → ℕ) := condition2V3MAKSIJR6X
+  have _h212 : Nontrivial TopologyByExample.OpenRigidDendrite := conditionLXWCIGMQ2LM5
+  have _h213 : Nonempty (ℕ → ℕ) := condition2V3MAKSIJR6X
   propLogicNBBD4STOB2LB _ _ _ _ Shared00.factOWQD2UW4V7ER Shared00.factV7XBV4C2KWCK Shared00.fact3N6SY4P5KWF6 («conditional_rule.sum-ctd-finitely-many-orbits-left» (X := (TopologyByExample.OpenRigidDendrite)) (Y := (ℕ → ℕ)))
 private theorem factEKXBC2ZBS72U : ¬(TopologyByExample.OpenOrbitsSpace (spXLC64TCDFIUF)) :=
   propLogic6X4LPGK4BAIJ _ _ _ Shared00.factVJ6VAE4Z6IGO («conditional_rule.sum-open-orbits» (X := (TopologyByExample.OpenRigidDendrite)) (Y := (ℕ → ℕ)))
 private theorem factRGLZL2UVGZL3 : TopologyByExample.HomeomorphismFixedPointProperty (spXLC64TCDFIUF) :=
-  have _h222 : Nontrivial TopologyByExample.OpenRigidDendrite := conditionLXWCIGMQ2LM5
-  have _h223 : Nonempty (ℕ → ℕ) := condition2V3MAKSIJR6X
+  have _h218 : Nontrivial TopologyByExample.OpenRigidDendrite := conditionLXWCIGMQ2LM5
+  have _h219 : Nonempty (ℕ → ℕ) := condition2V3MAKSIJR6X
   propLogicV6SBFFCWOE6F _ _ _ _ Shared00.factOWQD2UW4V7ER Shared00.factV7XBV4C2KWCK Shared00.factTF26X47AWI3S («conditional_rule.sum-ctd-hfpp-left» (X := (TopologyByExample.OpenRigidDendrite)) (Y := (ℕ → ℕ)))
 private theorem fact3MIPXOQCVMD5 : ¬(TopologyByExample.StronglyLocallyHomogeneousSpace (spXLC64TCDFIUF)) :=
   propLogic6X4LPGK4BAIJ _ _ _ Shared00.factHO7QWCBHZ2VK («conditional_rule.sum-strongly-locally-homogeneous» (X := (TopologyByExample.OpenRigidDendrite)) (Y := (ℕ → ℕ)))
 private theorem factF65G7EUEXBE4 : ¬(TopologyByExample.CountableDenseHomogeneousSpace (spXLC64TCDFIUF)) :=
-  have _h228 : Nontrivial TopologyByExample.OpenRigidDendrite := conditionLXWCIGMQ2LM5
-  have _h229 : Nonempty (ℕ → ℕ) := condition2V3MAKSIJR6X
+  have _h224 : Nontrivial TopologyByExample.OpenRigidDendrite := conditionLXWCIGMQ2LM5
+  have _h225 : Nonempty (ℕ → ℕ) := condition2V3MAKSIJR6X
   propLogicSFHNWZVB2X4U _ _ _ _ _ _ _ _ _ _ _ Shared00.fact3NJMOD33LRSJ Shared00.factS3AVZIU5ZFIB Shared00.factOWQD2UW4V7ER Shared00.factV7XBV4C2KWCK Shared00.factIOEO3TVNVT5J («conditional_rule.sum-connected-td-symmetry» (X := (TopologyByExample.OpenRigidDendrite)) (Y := (ℕ → ℕ)))
 private theorem factAH3B6RS4VCFX : ¬(TopologyByExample.AdmitsTopologicalGroupStructure (spXLC64TCDFIUF)) :=
   propLogicHSOW4744KAQM _ _ factXYFGAF764JIS (fun _ ↦ «conditional_rule.admits-topological-group-structure-implies-bihomogeneous» (X := (spXLC64TCDFIUF)))
@@ -684,50 +694,50 @@ private theorem factP76PA4VCLKLV : LocallyConnectedSpace (ℕ × Prop) :=
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
 private theorem conditionA2PR2OKYK3HD : Nonempty ℕ := by
-  have h265 : Infinite ℕ := inferInstance
-  let : Infinite ℕ := h265
-  have h264 : Nonempty ℕ := (by
+  have h261 : Infinite ℕ := inferInstance
+  let : Infinite ℕ := h261
+  have h260 : Nonempty ℕ := (by
     let X := ℕ
-    let h_infinite := h265
+    let h_infinite := h261
     exact (inferInstance))
-  exact h264
+  exact h260
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
 private theorem conditionYOK65BJ6ZP6B : Nonempty (ℕ × Prop) := by
-  have h266 : Nonempty ℕ := conditionA2PR2OKYK3HD
-  let : Nonempty ℕ := h266
-  have h267 : Nonempty Prop := conditionFDZYILKKAJAM
-  let : Nonempty Prop := h267
-  have h263 : Nonempty (ℕ × Prop) := inferInstance
-  exact h263
+  have h262 : Nonempty ℕ := conditionA2PR2OKYK3HD
+  let : Nonempty ℕ := h262
+  have h263 : Nonempty Prop := conditionFDZYILKKAJAM
+  let : Nonempty Prop := h263
+  have h259 : Nonempty (ℕ × Prop) := inferInstance
+  exact h259
 private theorem factJKZ6BQMB77GJ : ¬(TopologyByExample.HomogeneousSpace ((ℕ → ℕ) ⊕ (ℕ × Prop))) :=
-  have _h262 : Nonempty (ℕ → ℕ) := condition2V3MAKSIJR6X
-  have _h268 : Nonempty (ℕ × Prop) := conditionYOK65BJ6ZP6B
+  have _h258 : Nonempty (ℕ → ℕ) := condition2V3MAKSIJR6X
+  have _h264 : Nonempty (ℕ × Prop) := conditionYOK65BJ6ZP6B
   propLogicQWYIEXF7PNPU _ _ _ Shared00.factVKESGRVJNIVL factP76PA4VCLKLV («conditional_rule.sum-locally-connected-mismatch-not-homogeneous» (X := (ℕ → ℕ)) (Y := (ℕ × Prop)))
 private theorem factGV7DYZSVMWUS : T0Space (ℕ × Prop) :=
   propLogicIRMZMUXRMMDI _ _ _ Shared00.fact653MRF5ZY6ZJ Shared00.factZ2JRGUGOX6HL (fun _ _ ↦ «conditional_rule.product-t0.forward» (X := (ℕ)) (Y := (Prop)))
 private theorem fact5GJUJ6IUGQFS : T0Space ((ℕ → ℕ) ⊕ (ℕ × Prop)) :=
   propLogicWZFWVUAVDWQS _ _ _ Shared00.factFEKHBV24A2NF factGV7DYZSVMWUS («conditional_rule.sum-t0» (X := (ℕ → ℕ)) (Y := (ℕ × Prop)))
 private theorem factAZA4FM3F3ZZJ : ¬(T1Space (ℕ × Prop)) :=
-  have _h277 : Nonempty ℕ := conditionA2PR2OKYK3HD
-  have _h278 : Nonempty Prop := conditionFDZYILKKAJAM
+  have _h273 : Nonempty ℕ := conditionA2PR2OKYK3HD
+  have _h274 : Nonempty Prop := conditionFDZYILKKAJAM
   propLogic7WTFSRG6QWBW _ _ _ Shared00.factFZUQTQTVCIBE («conditional_rule.product-t1» (X := (ℕ)) (Y := (Prop)))
 private theorem factZZ2MFHSSIQDO : ¬(T1Space ((ℕ → ℕ) ⊕ (ℕ × Prop))) :=
   propLogicEORSNBC7IGRK _ _ _ factAZA4FM3F3ZZJ («conditional_rule.sum-t1» (X := (ℕ → ℕ)) (Y := (ℕ × Prop)))
 private theorem factYWXFEIOLUAKH : ¬(TopologyByExample.BihomogeneousSpace ((ℕ → ℕ) ⊕ (ℕ × Prop))) :=
   propLogicNXLAYIACK4BU _ _ _ fact5GJUJ6IUGQFS factZZ2MFHSSIQDO (fun _ _ ↦ «conditional_rule.t0-bihomogeneous-implies-t1» (X := ((ℕ → ℕ) ⊕ (ℕ × Prop))))
-private theorem factEZRFMBKFAWO3 : ¬(PreconnectedSpace ((ℕ → ℕ) ⊕ (ℕ × Prop))) :=
-  have _h284 : Nonempty (ℕ → ℕ) := condition2V3MAKSIJR6X
-  have _h285 : Nonempty (ℕ × Prop) := conditionYOK65BJ6ZP6B
-  propLogicR6E4PL2BOPDS _ («conditional_rule.sum-not-connected» (X := (ℕ → ℕ)) (Y := (ℕ × Prop)))
-private theorem factHQB3HNLNCYA7 : ¬(TotallySeparatedSpace (ℕ × Prop)) :=
-  have _h289 : Nonempty ℕ := conditionA2PR2OKYK3HD
-  have _h290 : Nonempty Prop := conditionFDZYILKKAJAM
-  propLogic7WTFSRG6QWBW _ _ _ factMXTRGRNNP2QK («conditional_rule.product-totally-separated» (X := (ℕ)) (Y := (Prop)))
-private theorem fact4Q353W6I4CXC : ¬(TotallySeparatedSpace ((ℕ → ℕ) ⊕ (ℕ × Prop))) :=
-  propLogicEORSNBC7IGRK _ _ _ factHQB3HNLNCYA7 («conditional_rule.sum-totally-separated» (X := (ℕ → ℕ)) (Y := (ℕ × Prop)))
+private theorem fact67FNXDQW66IG : ¬(TopologyByExample.SemiregularSpace (ℕ × Prop)) :=
+  have _h281 : Nonempty ℕ := conditionA2PR2OKYK3HD
+  have _h282 : Nonempty Prop := conditionFDZYILKKAJAM
+  propLogic7WTFSRG6QWBW _ _ _ Shared00.fact3USSQS7RYY4G («conditional_rule.product-semiregular» (X := (ℕ)) (Y := (Prop)))
+private theorem factQUPEQIS5CGPP : ¬(TopologyByExample.SemiregularSpace ((ℕ → ℕ) ⊕ (ℕ × Prop))) :=
+  propLogicEORSNBC7IGRK _ _ _ fact67FNXDQW66IG («conditional_rule.sum-semiregular» (X := (ℕ → ℕ)) (Y := (ℕ × Prop)))
 private theorem factMQ354LIZTPVQ : ¬(TopologyByExample.StronglyTwoHomogeneousSpace ((ℕ → ℕ) ⊕ (ℕ × Prop))) :=
-  propLogicYFONIEFLNX4A _ _ _ factEZRFMBKFAWO3 fact4Q353W6I4CXC (fun _ h2 ↦ «conditional_rule.strongly-2-homogeneous-not-connected-implies-totally-separated» (X := ((ℕ → ℕ) ⊕ (ℕ × Prop))) (h2 := h2))
+  propLogicMOXRQAPASZVF _ _ _ factZZ2MFHSSIQDO factQUPEQIS5CGPP (fun _ h2 ↦ «conditional_rule.strongly-2-homogeneous-not-t1-implies-semiregular» (X := ((ℕ → ℕ) ⊕ (ℕ × Prop))) (h2 := h2))
+private theorem factEZRFMBKFAWO3 : ¬(PreconnectedSpace ((ℕ → ℕ) ⊕ (ℕ × Prop))) :=
+  have _h288 : Nonempty (ℕ → ℕ) := condition2V3MAKSIJR6X
+  have _h289 : Nonempty (ℕ × Prop) := conditionYOK65BJ6ZP6B
+  propLogicR6E4PL2BOPDS _ («conditional_rule.sum-not-connected» (X := (ℕ → ℕ)) (Y := (ℕ × Prop)))
 private theorem factFH3FDDKGEIOW : ¬(DiscreteTopology ((ℕ → ℕ) ⊕ (ℕ × Prop))) :=
   propLogic6LDRQV7FJAA5 _ _ _ Shared00.factGSPCVKOYXBRA («conditional_rule.sum-discrete» (X := (ℕ → ℕ)) (Y := (ℕ × Prop)))
 private theorem factTG36T6FDTJQR : ¬(TopologyByExample.UniquelyHomogeneousSpace ((ℕ → ℕ) ⊕ (ℕ × Prop))) :=
@@ -739,15 +749,15 @@ private theorem factHNXJXCVHQHA3 : TopologyByExample.FinitelyManyOrbitsSpace ((�
 private theorem factHFELN5ZO7URX : TopologyByExample.ScatteredSpace (ℕ × Prop) :=
   propLogicIRMZMUXRMMDI _ _ _ Shared00.factJY2G4VY62ZXB Shared00.factVPTWNRAD73TK (fun _ _ ↦ «conditional_rule.product-scattered.forward» (X := (ℕ)) (Y := (Prop)))
 private theorem factDLMGPYWBBWYY : ¬(DiscreteTopology (ℕ × Prop)) :=
-  have _h307 : Nonempty ℕ := conditionA2PR2OKYK3HD
+  have _h303 : Nonempty ℕ := conditionA2PR2OKYK3HD
   propLogicAHLBXSEGHYIE _ _ Shared00.factPMOIWSQCAUFM («conditional_rule.product-discrete-second-factor» (X := (ℕ)) (Y := (Prop)))
 private theorem factKO66YENN6I6P : ¬(TopologyByExample.OpenOrbitsSpace (ℕ × Prop)) :=
   propLogic7P4VMALEVM6E _ _ _ factHFELN5ZO7URX factDLMGPYWBBWYY (fun _ _ ↦ «conditional_rule.scattered-open-orbits-implies-discrete» (X := (ℕ × Prop)))
 private theorem factB3YNXD7IGLOY : ¬(TopologyByExample.OpenOrbitsSpace ((ℕ → ℕ) ⊕ (ℕ × Prop))) :=
   propLogicEORSNBC7IGRK _ _ _ factKO66YENN6I6P («conditional_rule.sum-open-orbits» (X := (ℕ → ℕ)) (Y := (ℕ × Prop)))
 private theorem factSCHQEDMBPEEW : ¬(TopologyByExample.HomeomorphismFixedPointProperty (ℕ × Prop)) :=
-  have _h313 : Nonempty ℕ := conditionA2PR2OKYK3HD
-  have _h314 : Nonempty Prop := conditionFDZYILKKAJAM
+  have _h309 : Nonempty ℕ := conditionA2PR2OKYK3HD
+  have _h310 : Nonempty Prop := conditionFDZYILKKAJAM
   propLogicCWHGSQWQXRQ7 _ _ _ Shared00.factGFKFR5NLJZ3A («conditional_rule.product-hfpp-reflects» (X := (ℕ)) (Y := (Prop)))
 private theorem factD3EQX4W6A4JJ : ¬(TopologyByExample.HomeomorphismFixedPointProperty ((ℕ → ℕ) ⊕ (ℕ × Prop))) :=
   propLogic7W43GSPUHTQD _ _ _ Shared00.factU3N3TVTXNVRE factSCHQEDMBPEEW («conditional_rule.sum-hfpp-reflects» (X := (ℕ → ℕ)) (Y := (ℕ × Prop)))
@@ -760,24 +770,24 @@ private theorem factNM7EOCYQAIWR : SecondCountableTopology (ℕ × Prop) :=
 private theorem fact4UJD2ZR6Y5TY : ¬(TopologyByExample.CountableDenseHomogeneousSpace ((ℕ → ℕ) ⊕ (ℕ × Prop))) :=
   propLogic7N7EBELGY4PW _ _ _ _ _ _ _ Shared00.factKH3PD26I725J factNM7EOCYQAIWR factHFELN5ZO7URX factDLMGPYWBBWYY («conditional_rule.sum-not-cdh-scattered-not-discrete» (X := (ℕ → ℕ)) (Y := (ℕ × Prop)))
 private theorem factIRHHHP3IDUFH : ¬(CompletelyRegularSpace (ℕ × Prop)) :=
-  have _h328 : Nonempty ℕ := conditionA2PR2OKYK3HD
-  have _h329 : Nonempty Prop := conditionFDZYILKKAJAM
+  have _h324 : Nonempty ℕ := conditionA2PR2OKYK3HD
+  have _h325 : Nonempty Prop := conditionFDZYILKKAJAM
   propLogic7WTFSRG6QWBW _ _ _ Shared00.factKEIV222I7HGC («conditional_rule.product-completely-regular» (X := (ℕ)) (Y := (Prop)))
 private theorem factZXQFGISDECX3 : ¬(CompletelyRegularSpace ((ℕ → ℕ) ⊕ (ℕ × Prop))) :=
   propLogicEORSNBC7IGRK _ _ _ factIRHHHP3IDUFH («conditional_rule.sum-completely-regular» (X := (ℕ → ℕ)) (Y := (ℕ × Prop)))
 private theorem fact5GMTYALKW4FE : ¬(TopologyByExample.AdmitsTopologicalGroupStructure ((ℕ → ℕ) ⊕ (ℕ × Prop))) :=
   propLogicHSOW4744KAQM _ _ factZXQFGISDECX3 (fun _ ↦ «conditional_rule.admits-group-implies-completely-regular» (X := ((ℕ → ℕ) ⊕ (ℕ × Prop))))
 private theorem factP4Y64PTXXENG : ¬(T2Space (ℕ × Prop)) :=
-  have _h335 : Nonempty ℕ := conditionA2PR2OKYK3HD
-  have _h336 : Nonempty Prop := conditionFDZYILKKAJAM
+  have _h331 : Nonempty ℕ := conditionA2PR2OKYK3HD
+  have _h332 : Nonempty Prop := conditionFDZYILKKAJAM
   propLogic7WTFSRG6QWBW _ _ _ Shared00.factHTMDBATKG7RS («conditional_rule.product-t2» (X := (ℕ)) (Y := (Prop)))
 private theorem factBWG5YQ5C3L5A : ¬(T2Space ((ℕ → ℕ) ⊕ (ℕ × Prop))) :=
   propLogicEORSNBC7IGRK _ _ _ factP4Y64PTXXENG («conditional_rule.sum-t2» (X := (ℕ → ℕ)) (Y := (ℕ × Prop)))
 private theorem fact2IAJTX7WW2D4 : ¬(CompactSpace ((ℕ → ℕ) ⊕ (ℕ × Prop))) :=
   propLogic6LDRQV7FJAA5 _ _ _ Shared00.factBA33FGCTH5EN («conditional_rule.sum-compact» (X := (ℕ → ℕ)) (Y := (ℕ × Prop)))
 private theorem factEHJ6OPQOEDHC : ¬(TopologicalSpace.MetrizableSpace (ℕ × Prop)) :=
-  have _h343 : Nonempty ℕ := conditionA2PR2OKYK3HD
-  have _h344 : Nonempty Prop := conditionFDZYILKKAJAM
+  have _h339 : Nonempty ℕ := conditionA2PR2OKYK3HD
+  have _h340 : Nonempty Prop := conditionFDZYILKKAJAM
   propLogic7WTFSRG6QWBW _ _ _ Shared00.fact6YMMFVBHY2VP («conditional_rule.product-metrizable» (X := (ℕ)) (Y := (Prop)))
 private theorem factIOPRKRCHXMX4 : ¬(TopologicalSpace.MetrizableSpace ((ℕ → ℕ) ⊕ (ℕ × Prop))) :=
   propLogicEORSNBC7IGRK _ _ _ factEHJ6OPQOEDHC («conditional_rule.sum-metrizable» (X := (ℕ → ℕ)) (Y := (ℕ × Prop)))
@@ -798,22 +808,22 @@ private theorem fact4OOCEFQ6I6OA : ¬(TopologyByExample.CompactOpenHomeoGroup (s
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
 private theorem conditionJ6VQUHOIVMWA : Nonempty (Topology.WithUpper ℝ) := by
-  have h364 : Nontrivial ℝ := inferInstance
-  let : Nontrivial ℝ := h364
-  have h365 : Nonempty ℝ := (by
+  have h360 : Nontrivial ℝ := inferInstance
+  let : Nontrivial ℝ := h360
+  have h361 : Nonempty ℝ := (by
     let X := ℝ
-    let h_nontrivial := h364
+    let h_nontrivial := h360
     exact (inferInstance))
-  let : Nonempty ℝ := h365
-  have h363 : Nonempty (Topology.WithUpper ℝ) := (by
+  let : Nonempty ℝ := h361
+  have h359 : Nonempty (Topology.WithUpper ℝ) := (by
     let X := ℝ
-    let h_nontrivial := h364
-    let h_nonempty := h365
+    let h_nontrivial := h360
+    let h_nonempty := h361
     exact (inferInstance))
-  exact h363
+  exact h359
 private theorem factERP6PZS5VVAS : ¬(TopologyByExample.HomogeneousSpace (spZWCRHOSBOPD5)) :=
-  have _h362 : Nonempty Unit := condition5OMHYXXV3FMG
-  have _h366 : Nonempty (Topology.WithUpper ℝ) := conditionJ6VQUHOIVMWA
+  have _h358 : Nonempty Unit := condition5OMHYXXV3FMG
+  have _h362 : Nonempty (Topology.WithUpper ℝ) := conditionJ6VQUHOIVMWA
   propLogic7BHHHPH6HATM _ _ _ _ _ Shared00.fact6RO6MRN2JPXT Shared00.factWVVGFL5PXPVO («conditional_rule.sum-mismatch-not-homogeneous» (X := (Unit)) (Y := (Topology.WithUpper ℝ)))
 private theorem fact6QYKXJSGZWOM : T0Space (spZWCRHOSBOPD5) :=
   propLogicWZFWVUAVDWQS _ _ _ Shared00.fact4D5NKS2MQEVE Shared00.factSLEYVMJ2QO3M («conditional_rule.sum-t0» (X := (Unit)) (Y := (Topology.WithUpper ℝ)))
@@ -821,14 +831,14 @@ private theorem factURY67MPL43YL : ¬(T1Space (spZWCRHOSBOPD5)) :=
   propLogicEORSNBC7IGRK _ _ _ Shared00.factCLEP74RWPPUK («conditional_rule.sum-t1» (X := (Unit)) (Y := (Topology.WithUpper ℝ)))
 private theorem fact3CTWKHAI4KSY : ¬(TopologyByExample.BihomogeneousSpace (spZWCRHOSBOPD5)) :=
   propLogicNXLAYIACK4BU _ _ _ fact6QYKXJSGZWOM factURY67MPL43YL (fun _ _ ↦ «conditional_rule.t0-bihomogeneous-implies-t1» (X := (spZWCRHOSBOPD5)))
+private theorem factYBIBB7V46WB6 : ¬(TopologyByExample.SemiregularSpace (spZWCRHOSBOPD5)) :=
+  propLogicEORSNBC7IGRK _ _ _ Shared00.factLHO6BLOULP4D («conditional_rule.sum-semiregular» (X := (Unit)) (Y := (Topology.WithUpper ℝ)))
+private theorem fact4TEOLEGQCTGL : ¬(TopologyByExample.StronglyTwoHomogeneousSpace (spZWCRHOSBOPD5)) :=
+  propLogicMOXRQAPASZVF _ _ _ factURY67MPL43YL factYBIBB7V46WB6 (fun _ h2 ↦ «conditional_rule.strongly-2-homogeneous-not-t1-implies-semiregular» (X := (spZWCRHOSBOPD5)) (h2 := h2))
 private theorem factCE3G3OXZPHT5 : ¬(PreconnectedSpace (spZWCRHOSBOPD5)) :=
   have _h376 : Nonempty Unit := condition5OMHYXXV3FMG
   have _h377 : Nonempty (Topology.WithUpper ℝ) := conditionJ6VQUHOIVMWA
   propLogicR6E4PL2BOPDS _ («conditional_rule.sum-not-connected» (X := (Unit)) (Y := (Topology.WithUpper ℝ)))
-private theorem factUVG7IG76ZKVJ : ¬(TotallySeparatedSpace (spZWCRHOSBOPD5)) :=
-  propLogicEORSNBC7IGRK _ _ _ Shared00.factM2R5ZYTE6PKQ («conditional_rule.sum-totally-separated» (X := (Unit)) (Y := (Topology.WithUpper ℝ)))
-private theorem fact4TEOLEGQCTGL : ¬(TopologyByExample.StronglyTwoHomogeneousSpace (spZWCRHOSBOPD5)) :=
-  propLogicYFONIEFLNX4A _ _ _ factCE3G3OXZPHT5 factUVG7IG76ZKVJ (fun _ h2 ↦ «conditional_rule.strongly-2-homogeneous-not-connected-implies-totally-separated» (X := (spZWCRHOSBOPD5)) (h2 := h2))
 private theorem factCFT6574M63PI : ¬(DiscreteTopology (spZWCRHOSBOPD5)) :=
   propLogicEORSNBC7IGRK _ _ _ Shared00.factAN5B66UYSJOE («conditional_rule.sum-discrete» (X := (Unit)) (Y := (Topology.WithUpper ℝ)))
 private theorem fact26A7IKFCGSOI : ¬(TopologyByExample.UniquelyHomogeneousSpace (spZWCRHOSBOPD5)) :=
@@ -838,8 +848,8 @@ private theorem factGYZLYGOBZYAV : TopologyByExample.FinitelyManyOrbitsSpace (sp
 private theorem fact2O5IHEN7ABWH : TopologyByExample.OpenOrbitsSpace (spZWCRHOSBOPD5) :=
   propLogicWZFWVUAVDWQS _ _ _ Shared00.factIQA5ETZ4WE6D Shared00.factU6CM7IEVFVL6 («conditional_rule.sum-open-orbits» (X := (Unit)) (Y := (Topology.WithUpper ℝ)))
 private theorem factVTNCZ7UHYUU4 : TopologyByExample.HomeomorphismFixedPointProperty (spZWCRHOSBOPD5) :=
-  have _h391 : Nonempty Unit := condition5OMHYXXV3FMG
-  have _h392 : Nonempty (Topology.WithUpper ℝ) := conditionJ6VQUHOIVMWA
+  have _h387 : Nonempty Unit := condition5OMHYXXV3FMG
+  have _h388 : Nonempty (Topology.WithUpper ℝ) := conditionJ6VQUHOIVMWA
   propLogicGY2CZYN4FBJT _ _ _ _ Shared00.fact56263QZYBQ4A Shared00.factVI2MFZXAHSYN Shared00.factMTAAV7QTESTO («conditional_rule.sum-dn-hfpp-left» (X := (Unit)) (Y := (Topology.WithUpper ℝ)))
 private theorem factFYAB74WK3A5V : TopologyByExample.StronglyLocallyHomogeneousSpace (spZWCRHOSBOPD5) :=
   propLogicWZFWVUAVDWQS _ _ _ Shared00.factJ6SKHGAGWVHS Shared00.factWPCRQSQVQBHS («conditional_rule.sum-strongly-locally-homogeneous» (X := (Unit)) (Y := (Topology.WithUpper ℝ)))
@@ -872,32 +882,32 @@ private theorem fact5LNSLYEFDSAE : ¬(TopologyByExample.TorsionHomeomorphismGrou
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
 private theorem conditionBLYAKANVLBQS : Nonempty TopologyByExample.DiscreteSourceCardinalities.OrdinalSpace := by
-  have h424 : Uncountable TopologyByExample.DiscreteSourceCardinalities.OrdinalSpace := TopologyByExample.DiscreteSourceCardinalities.ordinalSpace_uncountable
-  let : Uncountable TopologyByExample.DiscreteSourceCardinalities.OrdinalSpace := h424
-  have h425 : Infinite TopologyByExample.DiscreteSourceCardinalities.OrdinalSpace := (by
+  have h420 : Uncountable TopologyByExample.DiscreteSourceCardinalities.OrdinalSpace := TopologyByExample.DiscreteSourceCardinalities.ordinalSpace_uncountable
+  let : Uncountable TopologyByExample.DiscreteSourceCardinalities.OrdinalSpace := h420
+  have h421 : Infinite TopologyByExample.DiscreteSourceCardinalities.OrdinalSpace := (by
     let X := TopologyByExample.DiscreteSourceCardinalities.OrdinalSpace
-    let h_uncountable := h424
+    let h_uncountable := h420
     exact (inferInstance))
-  let : Infinite TopologyByExample.DiscreteSourceCardinalities.OrdinalSpace := h425
-  have h423 : Nonempty TopologyByExample.DiscreteSourceCardinalities.OrdinalSpace := (by
+  let : Infinite TopologyByExample.DiscreteSourceCardinalities.OrdinalSpace := h421
+  have h419 : Nonempty TopologyByExample.DiscreteSourceCardinalities.OrdinalSpace := (by
     let X := TopologyByExample.DiscreteSourceCardinalities.OrdinalSpace
-    let h_uncountable := h424
-    let h_infinite := h425
+    let h_uncountable := h420
+    let h_infinite := h421
     exact (inferInstance))
-  exact h423
+  exact h419
 private theorem fact7DCAEBHZK6C2 : TopologyByExample.CompactOpenHomeoGroup (spB6IIKHFTIHGG) :=
-  have _h426 : Nonempty TopologyByExample.DiscreteSourceCardinalities.OrdinalSpace := conditionBLYAKANVLBQS
-  have _h427 : Nonempty TopologyByExample.OpenRigidDendrite := conditionNTKKHZOR5DM6
+  have _h422 : Nonempty TopologyByExample.DiscreteSourceCardinalities.OrdinalSpace := conditionBLYAKANVLBQS
+  have _h423 : Nonempty TopologyByExample.OpenRigidDendrite := conditionNTKKHZOR5DM6
   propLogicJGQTOUFGTFC2 _ _ _ _ _ Shared00.fact2THHJDDUCC6Q Shared00.factSJLJEIMQ2AVQ Shared00.fact4SQWIXIYUABC Shared00.fact6ZK5UQVYNU3M («conditional_rule.sum-dn-compact-open» (X := (TopologyByExample.DiscreteSourceCardinalities.OrdinalSpace)) (Y := (TopologyByExample.OpenRigidDendrite)))
 private theorem factXV7UOYGLU7AB : ¬(TopologyByExample.HomogeneousSpace (spB6IIKHFTIHGG)) :=
-  have _h430 : Nonempty TopologyByExample.DiscreteSourceCardinalities.OrdinalSpace := conditionBLYAKANVLBQS
-  have _h431 : Nontrivial TopologyByExample.OpenRigidDendrite := conditionLXWCIGMQ2LM5
+  have _h426 : Nonempty TopologyByExample.DiscreteSourceCardinalities.OrdinalSpace := conditionBLYAKANVLBQS
+  have _h427 : Nontrivial TopologyByExample.OpenRigidDendrite := conditionLXWCIGMQ2LM5
   propLogic2SRODWGQ4IPO _ _ _ _ _ _ _ _ _ _ _ Shared00.factXC5ZBSVKEHAS Shared00.factOWQD2UW4V7ER («conditional_rule.sum-td-connected-symmetry» (X := (TopologyByExample.DiscreteSourceCardinalities.OrdinalSpace)) (Y := (TopologyByExample.OpenRigidDendrite)))
 private theorem factGGWXI42EA4CG : ¬(TopologyByExample.BihomogeneousSpace (spB6IIKHFTIHGG)) :=
   propLogicHSOW4744KAQM _ _ factXV7UOYGLU7AB (fun _ ↦ «conditional_rule.bihomogeneous-implies-homogeneous» (X := (spB6IIKHFTIHGG)))
 private theorem factS76YQTM3LPBP : ¬(PreconnectedSpace (spB6IIKHFTIHGG)) :=
-  have _h437 : Nonempty TopologyByExample.DiscreteSourceCardinalities.OrdinalSpace := conditionBLYAKANVLBQS
-  have _h438 : Nonempty TopologyByExample.OpenRigidDendrite := conditionNTKKHZOR5DM6
+  have _h433 : Nonempty TopologyByExample.DiscreteSourceCardinalities.OrdinalSpace := conditionBLYAKANVLBQS
+  have _h434 : Nonempty TopologyByExample.OpenRigidDendrite := conditionNTKKHZOR5DM6
   propLogicR6E4PL2BOPDS _ («conditional_rule.sum-not-connected» (X := (TopologyByExample.DiscreteSourceCardinalities.OrdinalSpace)) (Y := (TopologyByExample.OpenRigidDendrite)))
 private theorem factXQK7LO26JZG5 : ¬(TotallySeparatedSpace (spB6IIKHFTIHGG)) :=
   propLogicFV2LFWBCLOWO _ _ _ Shared00.factY42TUINYXXL3 («conditional_rule.sum-totally-separated» (X := (TopologyByExample.DiscreteSourceCardinalities.OrdinalSpace)) (Y := (TopologyByExample.OpenRigidDendrite)))
@@ -908,14 +918,14 @@ private theorem factUHI4H6A5LWKK : ¬(DiscreteTopology (spB6IIKHFTIHGG)) :=
 private theorem factRJAMQYJ4VNQA : ¬(TopologyByExample.UniquelyHomogeneousSpace (spB6IIKHFTIHGG)) :=
   propLogicLWJE4IVQAAPA _ _ _ factS76YQTM3LPBP factUHI4H6A5LWKK (fun _ h2 ↦ «conditional_rule.uniquely-homogeneous-not-connected-implies-discrete» (X := (spB6IIKHFTIHGG)) (h2 := h2))
 private theorem factPRS2V2G46CYL : ¬(TopologyByExample.FinitelyManyOrbitsSpace (spB6IIKHFTIHGG)) :=
-  have _h448 : Nonempty TopologyByExample.DiscreteSourceCardinalities.OrdinalSpace := conditionBLYAKANVLBQS
-  have _h449 : Nonempty TopologyByExample.OpenRigidDendrite := conditionNTKKHZOR5DM6
+  have _h444 : Nonempty TopologyByExample.DiscreteSourceCardinalities.OrdinalSpace := conditionBLYAKANVLBQS
+  have _h445 : Nonempty TopologyByExample.OpenRigidDendrite := conditionNTKKHZOR5DM6
   propLogic2I2UEC7WLPYO _ _ _ _ Shared00.fact2THHJDDUCC6Q Shared00.fact6ZK5UQVYNU3M Shared00.fact3N6SY4P5KWF6 («conditional_rule.sum-dn-finitely-many-orbits-right» (X := (TopologyByExample.DiscreteSourceCardinalities.OrdinalSpace)) (Y := (TopologyByExample.OpenRigidDendrite)))
 private theorem factHI2CXP3YQ2SA : ¬(TopologyByExample.OpenOrbitsSpace (spB6IIKHFTIHGG)) :=
   propLogicFV2LFWBCLOWO _ _ _ Shared00.factVJ6VAE4Z6IGO («conditional_rule.sum-open-orbits» (X := (TopologyByExample.DiscreteSourceCardinalities.OrdinalSpace)) (Y := (TopologyByExample.OpenRigidDendrite)))
 private theorem fact3NZWDQKKLCVV : TopologyByExample.HomeomorphismFixedPointProperty (spB6IIKHFTIHGG) :=
-  have _h454 : Nonempty TopologyByExample.DiscreteSourceCardinalities.OrdinalSpace := conditionBLYAKANVLBQS
-  have _h455 : Nonempty TopologyByExample.OpenRigidDendrite := conditionNTKKHZOR5DM6
+  have _h450 : Nonempty TopologyByExample.DiscreteSourceCardinalities.OrdinalSpace := conditionBLYAKANVLBQS
+  have _h451 : Nonempty TopologyByExample.OpenRigidDendrite := conditionNTKKHZOR5DM6
   propLogicGY2CZYN4FBJT _ _ _ _ Shared00.fact2THHJDDUCC6Q Shared00.factTF26X47AWI3S Shared00.fact6ZK5UQVYNU3M («conditional_rule.sum-dn-hfpp-right» (X := (TopologyByExample.DiscreteSourceCardinalities.OrdinalSpace)) (Y := (TopologyByExample.OpenRigidDendrite)))
 private theorem factKP7JKIIQKEST : ¬(TopologyByExample.StronglyLocallyHomogeneousSpace (spB6IIKHFTIHGG)) :=
   propLogicFV2LFWBCLOWO _ _ _ Shared00.factHO7QWCBHZ2VK («conditional_rule.sum-strongly-locally-homogeneous» (X := (TopologyByExample.DiscreteSourceCardinalities.OrdinalSpace)) (Y := (TopologyByExample.OpenRigidDendrite)))
@@ -979,21 +989,21 @@ private theorem factLQPFYJF63EQU : ¬(TopologyByExample.HasIsolatedPoint Topolog
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
 private theorem conditionYKFHGELXRAAE : Nonempty TopologyByExample.ClosedInfiniteBroom := by
-  have h510 : Nonempty TopologyByExample.ClosedInfiniteBroom := inferInstance
-  exact h510
+  have h506 : Nonempty TopologyByExample.ClosedInfiniteBroom := inferInstance
+  exact h506
 private theorem factFPBNH3T4XUYI : TopologyByExample.CompactOpenHomeoGroup (spZAMSXR6D36IE) :=
-  have _h511 : Nonempty TopologyByExample.ClosedInfiniteBroom := conditionYKFHGELXRAAE
-  have _h512 : Nonempty TopologyByExample.DiscreteSourceCardinalities.OrdinalSpace := conditionBLYAKANVLBQS
+  have _h507 : Nonempty TopologyByExample.ClosedInfiniteBroom := conditionYKFHGELXRAAE
+  have _h508 : Nonempty TopologyByExample.DiscreteSourceCardinalities.OrdinalSpace := conditionBLYAKANVLBQS
   propLogicJGQTOUFGTFC2 _ _ _ _ _ Shared00.fact2THHJDDUCC6Q factCYEXF5MV7KUQ Shared00.factSJLJEIMQ2AVQ factLQPFYJF63EQU («conditional_rule.sum-nd-compact-open» (X := (TopologyByExample.ClosedInfiniteBroom)) (Y := (TopologyByExample.DiscreteSourceCardinalities.OrdinalSpace)))
 private theorem factZJJJ3KRH4SXU : ¬(TopologyByExample.HomogeneousSpace (spZAMSXR6D36IE)) :=
-  have _h515 : Nonempty TopologyByExample.ClosedInfiniteBroom := conditionYKFHGELXRAAE
-  have _h516 : Nonempty TopologyByExample.DiscreteSourceCardinalities.OrdinalSpace := conditionBLYAKANVLBQS
+  have _h511 : Nonempty TopologyByExample.ClosedInfiniteBroom := conditionYKFHGELXRAAE
+  have _h512 : Nonempty TopologyByExample.DiscreteSourceCardinalities.OrdinalSpace := conditionBLYAKANVLBQS
   propLogicTFPEMK7M3Q2Y _ _ _ factMMYQGR4I3M47 Shared00.factDZ3YHNADYTTM («conditional_rule.sum-locally-connected-mismatch-not-homogeneous» (X := (TopologyByExample.ClosedInfiniteBroom)) (Y := (TopologyByExample.DiscreteSourceCardinalities.OrdinalSpace)))
 private theorem factDRDVW6ZJ3TSU : ¬(TopologyByExample.BihomogeneousSpace (spZAMSXR6D36IE)) :=
   propLogicHSOW4744KAQM _ _ factZJJJ3KRH4SXU (fun _ ↦ «conditional_rule.bihomogeneous-implies-homogeneous» (X := (spZAMSXR6D36IE)))
 private theorem factVJE73QOH4ZGR : ¬(PreconnectedSpace (spZAMSXR6D36IE)) :=
-  have _h522 : Nonempty TopologyByExample.ClosedInfiniteBroom := conditionYKFHGELXRAAE
-  have _h523 : Nonempty TopologyByExample.DiscreteSourceCardinalities.OrdinalSpace := conditionBLYAKANVLBQS
+  have _h518 : Nonempty TopologyByExample.ClosedInfiniteBroom := conditionYKFHGELXRAAE
+  have _h519 : Nonempty TopologyByExample.DiscreteSourceCardinalities.OrdinalSpace := conditionBLYAKANVLBQS
   propLogicR6E4PL2BOPDS _ («conditional_rule.sum-not-connected» (X := (TopologyByExample.ClosedInfiniteBroom)) (Y := (TopologyByExample.DiscreteSourceCardinalities.OrdinalSpace)))
 private theorem factZVDO34I4QVV5 : ¬(DiscreteTopology TopologyByExample.ClosedInfiniteBroom) :=
   propLogicHSOW4744KAQM _ _ factMMYQGR4I3M47 (fun _ ↦ «conditional_rule.discrete-implies-locally-connected» (X := (TopologyByExample.ClosedInfiniteBroom)))
@@ -1019,8 +1029,8 @@ private theorem factBNU5ULUUWMJO : ¬(TopologyByExample.OpenOrbitsSpace (spZAMSX
 private theorem factAMTH5WCRZWDU : TopologyByExample.HomeomorphismFixedPointProperty TopologyByExample.ClosedInfiniteBroom :=
   propLogic2ONNXVYZFURY _ _ factBQNDML3J4S5F (fun _ ↦ «conditional_rule.fixed-point-property-implies-hfpp» (X := (TopologyByExample.ClosedInfiniteBroom)))
 private theorem factV3BBUMZCEAXO : TopologyByExample.HomeomorphismFixedPointProperty (spZAMSXR6D36IE) :=
-  have _h547 : Nonempty TopologyByExample.ClosedInfiniteBroom := conditionYKFHGELXRAAE
-  have _h548 : Nonempty TopologyByExample.DiscreteSourceCardinalities.OrdinalSpace := conditionBLYAKANVLBQS
+  have _h543 : Nonempty TopologyByExample.ClosedInfiniteBroom := conditionYKFHGELXRAAE
+  have _h544 : Nonempty TopologyByExample.DiscreteSourceCardinalities.OrdinalSpace := conditionBLYAKANVLBQS
   propLogicGY2CZYN4FBJT _ _ _ _ Shared00.fact2THHJDDUCC6Q factAMTH5WCRZWDU factLQPFYJF63EQU («conditional_rule.sum-nd-hfpp-left» (X := (TopologyByExample.ClosedInfiniteBroom)) (Y := (TopologyByExample.DiscreteSourceCardinalities.OrdinalSpace)))
 private theorem factW4QBS45YARJ5 : ¬(TopologyByExample.StronglyLocallyHomogeneousSpace TopologyByExample.ClosedInfiniteBroom) :=
   propLogicBTI3WTX5LYSO _ _ fact5LBEJVD66ZA2 (fun _ ↦ «conditional_rule.slh-implies-open-orbits» (X := (TopologyByExample.ClosedInfiniteBroom)))
@@ -1049,99 +1059,99 @@ private theorem fact4ENGM2MOJJ3Q : T0Space (spZAMSXR6D36IE) :=
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
 private theorem fact7RPWOGLGSJFR : ¬(TopologyByExample.RigidSpace (spO5DVJDIID3GF)) := by
-  have h575 : ((TopologyByExample.RigidSpace (spO5DVJDIID3GF)) ↔ (TopologyByExample.RigidSpace TopologyByExample.Spaces.SparseGapGrid.X)) := by
+  have h571 : ((TopologyByExample.RigidSpace (spO5DVJDIID3GF)) ↔ (TopologyByExample.RigidSpace TopologyByExample.Spaces.SparseGapGrid.X)) := by
     clear * -
     let X : Type _ := TopologyByExample.Spaces.SparseGapGrid.X
     exact («conditional_rule.closed-extension-rigid» (X := X) : (TopologyByExample.RigidSpace (spO5DVJDIID3GF)) ↔ (TopologyByExample.RigidSpace TopologyByExample.Spaces.SparseGapGrid.X))
-  have h574 : ¬(TopologyByExample.RigidSpace (spO5DVJDIID3GF)) := propLogic65OWCPMFE6TS (TopologyByExample.RigidSpace (spO5DVJDIID3GF)) (TopologyByExample.RigidSpace TopologyByExample.Spaces.SparseGapGrid.X) factVTJPJFIFR7XR h575
-  exact h574
+  have h570 : ¬(TopologyByExample.RigidSpace (spO5DVJDIID3GF)) := propLogic65OWCPMFE6TS (TopologyByExample.RigidSpace (spO5DVJDIID3GF)) (TopologyByExample.RigidSpace TopologyByExample.Spaces.SparseGapGrid.X) factVTJPJFIFR7XR h571
+  exact h570
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
 private theorem factTMNAXKVFNSCK : ¬(TopologyByExample.FiniteHomeomorphismGroup (spO5DVJDIID3GF)) := by
-  have h577 : ((TopologyByExample.FiniteHomeomorphismGroup (spO5DVJDIID3GF)) ↔ (TopologyByExample.FiniteHomeomorphismGroup TopologyByExample.Spaces.SparseGapGrid.X)) := by
+  have h573 : ((TopologyByExample.FiniteHomeomorphismGroup (spO5DVJDIID3GF)) ↔ (TopologyByExample.FiniteHomeomorphismGroup TopologyByExample.Spaces.SparseGapGrid.X)) := by
     clear * -
     let X : Type _ := TopologyByExample.Spaces.SparseGapGrid.X
     exact («conditional_rule.closed-extension-finite-homeo» (X := X) : (TopologyByExample.FiniteHomeomorphismGroup (spO5DVJDIID3GF)) ↔ (TopologyByExample.FiniteHomeomorphismGroup TopologyByExample.Spaces.SparseGapGrid.X))
-  have h576 : ¬(TopologyByExample.FiniteHomeomorphismGroup (spO5DVJDIID3GF)) := propLogic65OWCPMFE6TS (TopologyByExample.FiniteHomeomorphismGroup (spO5DVJDIID3GF)) (TopologyByExample.FiniteHomeomorphismGroup TopologyByExample.Spaces.SparseGapGrid.X) factCRX7EVV2D3JS h577
-  exact h576
+  have h572 : ¬(TopologyByExample.FiniteHomeomorphismGroup (spO5DVJDIID3GF)) := propLogic65OWCPMFE6TS (TopologyByExample.FiniteHomeomorphismGroup (spO5DVJDIID3GF)) (TopologyByExample.FiniteHomeomorphismGroup TopologyByExample.Spaces.SparseGapGrid.X) factCRX7EVV2D3JS h573
+  exact h572
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
 private theorem factX742EQZBKL5K : TopologyByExample.CountableHomeomorphismGroup (spO5DVJDIID3GF) := by
-  have h579 : ((TopologyByExample.CountableHomeomorphismGroup (spO5DVJDIID3GF)) ↔ (TopologyByExample.CountableHomeomorphismGroup TopologyByExample.Spaces.SparseGapGrid.X)) := by
+  have h575 : ((TopologyByExample.CountableHomeomorphismGroup (spO5DVJDIID3GF)) ↔ (TopologyByExample.CountableHomeomorphismGroup TopologyByExample.Spaces.SparseGapGrid.X)) := by
     clear * -
     let X : Type _ := TopologyByExample.Spaces.SparseGapGrid.X
     exact («conditional_rule.closed-extension-countable-homeo» (X := X) : (TopologyByExample.CountableHomeomorphismGroup (spO5DVJDIID3GF)) ↔ (TopologyByExample.CountableHomeomorphismGroup TopologyByExample.Spaces.SparseGapGrid.X))
-  have h578 : TopologyByExample.CountableHomeomorphismGroup (spO5DVJDIID3GF) := propLogicKYWSBY647C7G (TopologyByExample.CountableHomeomorphismGroup (spO5DVJDIID3GF)) (TopologyByExample.CountableHomeomorphismGroup TopologyByExample.Spaces.SparseGapGrid.X) factGBX5TINY3HH4 h579
-  exact h578
+  have h574 : TopologyByExample.CountableHomeomorphismGroup (spO5DVJDIID3GF) := propLogicKYWSBY647C7G (TopologyByExample.CountableHomeomorphismGroup (spO5DVJDIID3GF)) (TopologyByExample.CountableHomeomorphismGroup TopologyByExample.Spaces.SparseGapGrid.X) factGBX5TINY3HH4 h575
+  exact h574
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
 private theorem fact3SITBPRDVRCL : TopologyByExample.AbelianHomeomorphismGroup (spO5DVJDIID3GF) := by
-  have h581 : ((TopologyByExample.AbelianHomeomorphismGroup (spO5DVJDIID3GF)) ↔ (TopologyByExample.AbelianHomeomorphismGroup TopologyByExample.Spaces.SparseGapGrid.X)) := by
+  have h577 : ((TopologyByExample.AbelianHomeomorphismGroup (spO5DVJDIID3GF)) ↔ (TopologyByExample.AbelianHomeomorphismGroup TopologyByExample.Spaces.SparseGapGrid.X)) := by
     clear * -
     let X : Type _ := TopologyByExample.Spaces.SparseGapGrid.X
     exact («conditional_rule.closed-extension-abelian-homeo» (X := X) : (TopologyByExample.AbelianHomeomorphismGroup (spO5DVJDIID3GF)) ↔ (TopologyByExample.AbelianHomeomorphismGroup TopologyByExample.Spaces.SparseGapGrid.X))
-  have h580 : TopologyByExample.AbelianHomeomorphismGroup (spO5DVJDIID3GF) := propLogicKYWSBY647C7G (TopologyByExample.AbelianHomeomorphismGroup (spO5DVJDIID3GF)) (TopologyByExample.AbelianHomeomorphismGroup TopologyByExample.Spaces.SparseGapGrid.X) factS4HGE7SRDOT5 h581
-  exact h580
+  have h576 : TopologyByExample.AbelianHomeomorphismGroup (spO5DVJDIID3GF) := propLogicKYWSBY647C7G (TopologyByExample.AbelianHomeomorphismGroup (spO5DVJDIID3GF)) (TopologyByExample.AbelianHomeomorphismGroup TopologyByExample.Spaces.SparseGapGrid.X) factS4HGE7SRDOT5 h577
+  exact h576
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
 private theorem factD7S3RGKY24K6 : ¬(TopologyByExample.TorsionHomeomorphismGroup (spO5DVJDIID3GF)) := by
-  have h583 : ((TopologyByExample.TorsionHomeomorphismGroup (spO5DVJDIID3GF)) ↔ (TopologyByExample.TorsionHomeomorphismGroup TopologyByExample.Spaces.SparseGapGrid.X)) := by
+  have h579 : ((TopologyByExample.TorsionHomeomorphismGroup (spO5DVJDIID3GF)) ↔ (TopologyByExample.TorsionHomeomorphismGroup TopologyByExample.Spaces.SparseGapGrid.X)) := by
     clear * -
     let X : Type _ := TopologyByExample.Spaces.SparseGapGrid.X
     exact («conditional_rule.closed-extension-torsion-homeo» (X := X) : (TopologyByExample.TorsionHomeomorphismGroup (spO5DVJDIID3GF)) ↔ (TopologyByExample.TorsionHomeomorphismGroup TopologyByExample.Spaces.SparseGapGrid.X))
-  have h582 : ¬(TopologyByExample.TorsionHomeomorphismGroup (spO5DVJDIID3GF)) := propLogic65OWCPMFE6TS (TopologyByExample.TorsionHomeomorphismGroup (spO5DVJDIID3GF)) (TopologyByExample.TorsionHomeomorphismGroup TopologyByExample.Spaces.SparseGapGrid.X) factZF4HQYDM3AHR h583
-  exact h582
+  have h578 : ¬(TopologyByExample.TorsionHomeomorphismGroup (spO5DVJDIID3GF)) := propLogic65OWCPMFE6TS (TopologyByExample.TorsionHomeomorphismGroup (spO5DVJDIID3GF)) (TopologyByExample.TorsionHomeomorphismGroup TopologyByExample.Spaces.SparseGapGrid.X) factZF4HQYDM3AHR h579
+  exact h578
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
 private theorem factETHIOQPLDFC4 : TopologyByExample.CompactOpenHomeoGroup (spO5DVJDIID3GF) := by
-  have h585 : ((TopologyByExample.CompactOpenHomeoGroup (spO5DVJDIID3GF)) ↔ (TopologyByExample.CompactOpenHomeoGroup TopologyByExample.Spaces.SparseGapGrid.X)) := by
+  have h581 : ((TopologyByExample.CompactOpenHomeoGroup (spO5DVJDIID3GF)) ↔ (TopologyByExample.CompactOpenHomeoGroup TopologyByExample.Spaces.SparseGapGrid.X)) := by
     clear * -
     let X : Type _ := TopologyByExample.Spaces.SparseGapGrid.X
     exact («conditional_rule.closed-extension-compact-open-homeo-group» (X := X) : (TopologyByExample.CompactOpenHomeoGroup (spO5DVJDIID3GF)) ↔ (TopologyByExample.CompactOpenHomeoGroup TopologyByExample.Spaces.SparseGapGrid.X))
-  have h584 : TopologyByExample.CompactOpenHomeoGroup (spO5DVJDIID3GF) := propLogicKYWSBY647C7G (TopologyByExample.CompactOpenHomeoGroup (spO5DVJDIID3GF)) (TopologyByExample.CompactOpenHomeoGroup TopologyByExample.Spaces.SparseGapGrid.X) factHPEHFPDHRRYQ h585
-  exact h584
+  have h580 : TopologyByExample.CompactOpenHomeoGroup (spO5DVJDIID3GF) := propLogicKYWSBY647C7G (TopologyByExample.CompactOpenHomeoGroup (spO5DVJDIID3GF)) (TopologyByExample.CompactOpenHomeoGroup TopologyByExample.Spaces.SparseGapGrid.X) factHPEHFPDHRRYQ h581
+  exact h580
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
 private theorem factDWJIEJSC3F4D : Countable (spO5DVJDIID3GF) := by
-  have h589 : ((Countable (spO5DVJDIID3GF)) ↔ (Countable TopologyByExample.Spaces.SparseGapGrid.X)) := by
+  have h585 : ((Countable (spO5DVJDIID3GF)) ↔ (Countable TopologyByExample.Spaces.SparseGapGrid.X)) := by
     clear * -
     let X : Type _ := TopologyByExample.Spaces.SparseGapGrid.X
     exact («conditional_rule.closed-extension-countable» (X := X) : (Countable (spO5DVJDIID3GF)) ↔ (Countable TopologyByExample.Spaces.SparseGapGrid.X))
-  have h588 : Countable (spO5DVJDIID3GF) := propLogicKYWSBY647C7G (Countable (spO5DVJDIID3GF)) (Countable TopologyByExample.Spaces.SparseGapGrid.X) factRWNC6LTTTFAC h589
-  exact h588
+  have h584 : Countable (spO5DVJDIID3GF) := propLogicKYWSBY647C7G (Countable (spO5DVJDIID3GF)) (Countable TopologyByExample.Spaces.SparseGapGrid.X) factRWNC6LTTTFAC h585
+  exact h584
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
 private theorem factSMUN6PE52YXA : BaireSpace (spO5DVJDIID3GF) := by
-  have h591 : (((BaireSpace (spO5DVJDIID3GF)))) := by
+  have h587 : (((BaireSpace (spO5DVJDIID3GF)))) := by
     clear * -
     let X : Type _ := TopologyByExample.Spaces.SparseGapGrid.X
     exact («conditional_rule.closed-extension-baire» (X := X) : ((BaireSpace (spO5DVJDIID3GF))))
-  have h590 : BaireSpace (spO5DVJDIID3GF) := propLogicQ2XXCAEDUIB6 (BaireSpace (spO5DVJDIID3GF)) h591
-  exact h590
+  have h586 : BaireSpace (spO5DVJDIID3GF) := propLogicQ2XXCAEDUIB6 (BaireSpace (spO5DVJDIID3GF)) h587
+  exact h586
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
 private theorem factLJEO5EGIFMWW : ¬(AlexandrovDiscrete TopologyByExample.Spaces.SparseGapGrid.X) := by
-  have h594 : (AlexandrovDiscrete TopologyByExample.Spaces.SparseGapGrid.X) → (FirstCountableTopology TopologyByExample.Spaces.SparseGapGrid.X) := by
+  have h590 : (AlexandrovDiscrete TopologyByExample.Spaces.SparseGapGrid.X) → (FirstCountableTopology TopologyByExample.Spaces.SparseGapGrid.X) := by
     clear * -
     let X : Type _ := TopologyByExample.Spaces.SparseGapGrid.X
     intro h1
     let : AlexandrovDiscrete TopologyByExample.Spaces.SparseGapGrid.X := h1
     exact («conditional_rule.alexandrov-implies-first-countable» (X := X) : FirstCountableTopology TopologyByExample.Spaces.SparseGapGrid.X)
-  have h593 : ¬(AlexandrovDiscrete TopologyByExample.Spaces.SparseGapGrid.X) := propLogicHSOW4744KAQM (AlexandrovDiscrete TopologyByExample.Spaces.SparseGapGrid.X) (FirstCountableTopology TopologyByExample.Spaces.SparseGapGrid.X) factU7E5TW3NRCNG h594
-  exact h593
+  have h589 : ¬(AlexandrovDiscrete TopologyByExample.Spaces.SparseGapGrid.X) := propLogicHSOW4744KAQM (AlexandrovDiscrete TopologyByExample.Spaces.SparseGapGrid.X) (FirstCountableTopology TopologyByExample.Spaces.SparseGapGrid.X) factU7E5TW3NRCNG h590
+  exact h589
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
 private theorem fact6WB7M5VN2H5M : ¬(AlexandrovDiscrete (spO5DVJDIID3GF)) := by
-  have h595 : (((AlexandrovDiscrete (spO5DVJDIID3GF)) → (AlexandrovDiscrete TopologyByExample.Spaces.SparseGapGrid.X))) := by
+  have h591 : (((AlexandrovDiscrete (spO5DVJDIID3GF)) → (AlexandrovDiscrete TopologyByExample.Spaces.SparseGapGrid.X))) := by
     clear * -
     let X : Type _ := TopologyByExample.Spaces.SparseGapGrid.X
     exact («conditional_rule.closed-extension-alexandrov-reflection» (X := X) : ((AlexandrovDiscrete (spO5DVJDIID3GF)) → (AlexandrovDiscrete TopologyByExample.Spaces.SparseGapGrid.X)))
-  have h592 : ¬(AlexandrovDiscrete (spO5DVJDIID3GF)) := propLogicFMFBO3QBI4TO (AlexandrovDiscrete (spO5DVJDIID3GF)) (AlexandrovDiscrete TopologyByExample.Spaces.SparseGapGrid.X) factLJEO5EGIFMWW h595
-  exact h592
+  have h588 : ¬(AlexandrovDiscrete (spO5DVJDIID3GF)) := propLogicFMFBO3QBI4TO (AlexandrovDiscrete (spO5DVJDIID3GF)) (AlexandrovDiscrete TopologyByExample.Spaces.SparseGapGrid.X) factLJEO5EGIFMWW h591
+  exact h588
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
 private theorem factIPRNM3V627FI : ¬(TopologyByExample.OpenOrbitsSpace (spO5DVJDIID3GF)) := by
-  have h596 : (Countable (spO5DVJDIID3GF)) → (BaireSpace (spO5DVJDIID3GF)) → (TopologyByExample.OpenOrbitsSpace (spO5DVJDIID3GF)) → (AlexandrovDiscrete (spO5DVJDIID3GF)) := by
+  have h592 : (Countable (spO5DVJDIID3GF)) → (BaireSpace (spO5DVJDIID3GF)) → (TopologyByExample.OpenOrbitsSpace (spO5DVJDIID3GF)) → (AlexandrovDiscrete (spO5DVJDIID3GF)) := by
     clear * -
     let X : Type _ := spO5DVJDIID3GF
     intro h1 h2 h3
@@ -1149,260 +1159,260 @@ private theorem factIPRNM3V627FI : ¬(TopologyByExample.OpenOrbitsSpace (spO5DVJ
     let : BaireSpace (spO5DVJDIID3GF) := h2
     let : TopologyByExample.OpenOrbitsSpace (spO5DVJDIID3GF) := h3
     exact («conditional_rule.countable-baire-open-orbits-implies-alexandrov» (X := X) : AlexandrovDiscrete (spO5DVJDIID3GF))
-  have h587 : ¬(TopologyByExample.OpenOrbitsSpace (spO5DVJDIID3GF)) := propLogicIJYWD4CHIYP5 (AlexandrovDiscrete (spO5DVJDIID3GF)) (BaireSpace (spO5DVJDIID3GF)) (Countable (spO5DVJDIID3GF)) (TopologyByExample.OpenOrbitsSpace (spO5DVJDIID3GF)) factDWJIEJSC3F4D factSMUN6PE52YXA fact6WB7M5VN2H5M h596
-  exact h587
+  have h583 : ¬(TopologyByExample.OpenOrbitsSpace (spO5DVJDIID3GF)) := propLogicIJYWD4CHIYP5 (AlexandrovDiscrete (spO5DVJDIID3GF)) (BaireSpace (spO5DVJDIID3GF)) (Countable (spO5DVJDIID3GF)) (TopologyByExample.OpenOrbitsSpace (spO5DVJDIID3GF)) factDWJIEJSC3F4D factSMUN6PE52YXA fact6WB7M5VN2H5M h592
+  exact h583
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
 private theorem factAOGINEYJAKZW : ¬(TopologyByExample.HomogeneousSpace (spO5DVJDIID3GF)) := by
-  have h597 : (TopologyByExample.HomogeneousSpace (spO5DVJDIID3GF)) → (TopologyByExample.OpenOrbitsSpace (spO5DVJDIID3GF)) := by
+  have h593 : (TopologyByExample.HomogeneousSpace (spO5DVJDIID3GF)) → (TopologyByExample.OpenOrbitsSpace (spO5DVJDIID3GF)) := by
     clear * -
     let X : Type _ := spO5DVJDIID3GF
     intro h1
     let : TopologyByExample.HomogeneousSpace (spO5DVJDIID3GF) := h1
     exact («conditional_rule.homogeneous-implies-open-orbits» (X := X) : TopologyByExample.OpenOrbitsSpace (spO5DVJDIID3GF))
-  have h586 : ¬(TopologyByExample.HomogeneousSpace (spO5DVJDIID3GF)) := propLogicHSOW4744KAQM (TopologyByExample.HomogeneousSpace (spO5DVJDIID3GF)) (TopologyByExample.OpenOrbitsSpace (spO5DVJDIID3GF)) factIPRNM3V627FI h597
-  exact h586
+  have h582 : ¬(TopologyByExample.HomogeneousSpace (spO5DVJDIID3GF)) := propLogicHSOW4744KAQM (TopologyByExample.HomogeneousSpace (spO5DVJDIID3GF)) (TopologyByExample.OpenOrbitsSpace (spO5DVJDIID3GF)) factIPRNM3V627FI h593
+  exact h582
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
 private theorem factYGDPSVQ6L5FT : ¬(TopologyByExample.BihomogeneousSpace (spO5DVJDIID3GF)) := by
-  have h599 : (TopologyByExample.BihomogeneousSpace (spO5DVJDIID3GF)) → (TopologyByExample.AbelianHomeomorphismGroup (spO5DVJDIID3GF)) → (TopologyByExample.TorsionHomeomorphismGroup (spO5DVJDIID3GF)) := by
+  have h595 : (TopologyByExample.BihomogeneousSpace (spO5DVJDIID3GF)) → (TopologyByExample.AbelianHomeomorphismGroup (spO5DVJDIID3GF)) → (TopologyByExample.TorsionHomeomorphismGroup (spO5DVJDIID3GF)) := by
     clear * -
     let X : Type _ := spO5DVJDIID3GF
     intro h1 h2
     let : TopologyByExample.BihomogeneousSpace (spO5DVJDIID3GF) := h1
     let : TopologyByExample.AbelianHomeomorphismGroup (spO5DVJDIID3GF) := h2
     exact («conditional_rule.bihomogeneous-abelian-homeo-implies-torsion-homeo» (X := X) : TopologyByExample.TorsionHomeomorphismGroup (spO5DVJDIID3GF))
-  have h598 : ¬(TopologyByExample.BihomogeneousSpace (spO5DVJDIID3GF)) := propLogicYBXLQPAK6EFF (TopologyByExample.AbelianHomeomorphismGroup (spO5DVJDIID3GF)) (TopologyByExample.BihomogeneousSpace (spO5DVJDIID3GF)) (TopologyByExample.TorsionHomeomorphismGroup (spO5DVJDIID3GF)) fact3SITBPRDVRCL factD7S3RGKY24K6 h599
-  exact h598
+  have h594 : ¬(TopologyByExample.BihomogeneousSpace (spO5DVJDIID3GF)) := propLogicYBXLQPAK6EFF (TopologyByExample.AbelianHomeomorphismGroup (spO5DVJDIID3GF)) (TopologyByExample.BihomogeneousSpace (spO5DVJDIID3GF)) (TopologyByExample.TorsionHomeomorphismGroup (spO5DVJDIID3GF)) fact3SITBPRDVRCL factD7S3RGKY24K6 h595
+  exact h594
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
 private theorem factIVRT74GV4TLA : ¬(TopologyByExample.StronglyTwoHomogeneousSpace (spO5DVJDIID3GF)) := by
-  have h601 : (TopologyByExample.StronglyTwoHomogeneousSpace (spO5DVJDIID3GF)) → (TopologyByExample.BihomogeneousSpace (spO5DVJDIID3GF)) := by
+  have h597 : (TopologyByExample.StronglyTwoHomogeneousSpace (spO5DVJDIID3GF)) → (TopologyByExample.BihomogeneousSpace (spO5DVJDIID3GF)) := by
     clear * -
     let X : Type _ := spO5DVJDIID3GF
     intro h1
     let : TopologyByExample.StronglyTwoHomogeneousSpace (spO5DVJDIID3GF) := h1
     exact («conditional_rule.strongly-2-homogeneous-implies-bihomogeneous» (X := X) : TopologyByExample.BihomogeneousSpace (spO5DVJDIID3GF))
-  have h600 : ¬(TopologyByExample.StronglyTwoHomogeneousSpace (spO5DVJDIID3GF)) := propLogicBTI3WTX5LYSO (TopologyByExample.BihomogeneousSpace (spO5DVJDIID3GF)) (TopologyByExample.StronglyTwoHomogeneousSpace (spO5DVJDIID3GF)) factYGDPSVQ6L5FT h601
-  exact h600
+  have h596 : ¬(TopologyByExample.StronglyTwoHomogeneousSpace (spO5DVJDIID3GF)) := propLogicBTI3WTX5LYSO (TopologyByExample.BihomogeneousSpace (spO5DVJDIID3GF)) (TopologyByExample.StronglyTwoHomogeneousSpace (spO5DVJDIID3GF)) factYGDPSVQ6L5FT h597
+  exact h596
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
 private theorem factTQMLHVYU7FM5 : TopologyByExample.HomeomorphismFixedPointProperty (spO5DVJDIID3GF) := by
-  have h604 : (((TopologyByExample.HomeomorphismFixedPointProperty (spO5DVJDIID3GF)))) := by
+  have h600 : (((TopologyByExample.HomeomorphismFixedPointProperty (spO5DVJDIID3GF)))) := by
     clear * -
     let X : Type _ := TopologyByExample.Spaces.SparseGapGrid.X
     exact («conditional_rule.closed-extension-hfpp» (X := X) : ((TopologyByExample.HomeomorphismFixedPointProperty (spO5DVJDIID3GF))))
-  have h603 : TopologyByExample.HomeomorphismFixedPointProperty (spO5DVJDIID3GF) := propLogicQ2XXCAEDUIB6 (TopologyByExample.HomeomorphismFixedPointProperty (spO5DVJDIID3GF)) h604
-  exact h603
+  have h599 : TopologyByExample.HomeomorphismFixedPointProperty (spO5DVJDIID3GF) := propLogicQ2XXCAEDUIB6 (TopologyByExample.HomeomorphismFixedPointProperty (spO5DVJDIID3GF)) h600
+  exact h599
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
 private theorem factRQYUM2BRO5A2 : ¬(Finite (spO5DVJDIID3GF)) := by
-  have h606 : ((Finite (spO5DVJDIID3GF)) ↔ (Finite TopologyByExample.Spaces.SparseGapGrid.X)) := by
+  have h602 : ((Finite (spO5DVJDIID3GF)) ↔ (Finite TopologyByExample.Spaces.SparseGapGrid.X)) := by
     clear * -
     let X : Type _ := TopologyByExample.Spaces.SparseGapGrid.X
     exact («conditional_rule.closed-extension-finite» (X := X) : (Finite (spO5DVJDIID3GF)) ↔ (Finite TopologyByExample.Spaces.SparseGapGrid.X))
-  have h605 : ¬(Finite (spO5DVJDIID3GF)) := propLogic65OWCPMFE6TS (Finite (spO5DVJDIID3GF)) (Finite TopologyByExample.Spaces.SparseGapGrid.X) factB4Z7SVS4KJ5X h606
-  exact h605
+  have h601 : ¬(Finite (spO5DVJDIID3GF)) := propLogic65OWCPMFE6TS (Finite (spO5DVJDIID3GF)) (Finite TopologyByExample.Spaces.SparseGapGrid.X) factB4Z7SVS4KJ5X h602
+  exact h601
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
 private theorem fact56ULRFIR6O25 : ¬(TopologyByExample.UniquelyHomogeneousSpace (spO5DVJDIID3GF)) := by
-  have h607 : (TopologyByExample.UniquelyHomogeneousSpace (spO5DVJDIID3GF)) → (TopologyByExample.HomeomorphismFixedPointProperty (spO5DVJDIID3GF)) → (Finite (spO5DVJDIID3GF)) := by
+  have h603 : (TopologyByExample.UniquelyHomogeneousSpace (spO5DVJDIID3GF)) → (TopologyByExample.HomeomorphismFixedPointProperty (spO5DVJDIID3GF)) → (Finite (spO5DVJDIID3GF)) := by
     clear * -
     let X : Type _ := spO5DVJDIID3GF
     intro h1 h2
     let : TopologyByExample.UniquelyHomogeneousSpace (spO5DVJDIID3GF) := h1
     let : TopologyByExample.HomeomorphismFixedPointProperty (spO5DVJDIID3GF) := h2
     exact («conditional_rule.uniquely-homogeneous-homeomorphism-fpp-implies-finite» (X := X) : Finite (spO5DVJDIID3GF))
-  have h602 : ¬(TopologyByExample.UniquelyHomogeneousSpace (spO5DVJDIID3GF)) := propLogic4Y7JZ2XRXGXJ (Finite (spO5DVJDIID3GF)) (TopologyByExample.HomeomorphismFixedPointProperty (spO5DVJDIID3GF)) (TopologyByExample.UniquelyHomogeneousSpace (spO5DVJDIID3GF)) factTQMLHVYU7FM5 factRQYUM2BRO5A2 h607
-  exact h602
+  have h598 : ¬(TopologyByExample.UniquelyHomogeneousSpace (spO5DVJDIID3GF)) := propLogic4Y7JZ2XRXGXJ (Finite (spO5DVJDIID3GF)) (TopologyByExample.HomeomorphismFixedPointProperty (spO5DVJDIID3GF)) (TopologyByExample.UniquelyHomogeneousSpace (spO5DVJDIID3GF)) factTQMLHVYU7FM5 factRQYUM2BRO5A2 h603
+  exact h598
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
 private theorem factKHYMA7ZURE37 : TopologyByExample.FinitelyManyOrbitsSpace (spO5DVJDIID3GF) := by
-  have h609 : ((TopologyByExample.FinitelyManyOrbitsSpace (spO5DVJDIID3GF)) ↔ (TopologyByExample.FinitelyManyOrbitsSpace TopologyByExample.Spaces.SparseGapGrid.X)) := by
+  have h605 : ((TopologyByExample.FinitelyManyOrbitsSpace (spO5DVJDIID3GF)) ↔ (TopologyByExample.FinitelyManyOrbitsSpace TopologyByExample.Spaces.SparseGapGrid.X)) := by
     clear * -
     let X : Type _ := TopologyByExample.Spaces.SparseGapGrid.X
     exact («conditional_rule.closed-extension-finitely-many-orbits» (X := X) : (TopologyByExample.FinitelyManyOrbitsSpace (spO5DVJDIID3GF)) ↔ (TopologyByExample.FinitelyManyOrbitsSpace TopologyByExample.Spaces.SparseGapGrid.X))
-  have h608 : TopologyByExample.FinitelyManyOrbitsSpace (spO5DVJDIID3GF) := propLogicKYWSBY647C7G (TopologyByExample.FinitelyManyOrbitsSpace (spO5DVJDIID3GF)) (TopologyByExample.FinitelyManyOrbitsSpace TopologyByExample.Spaces.SparseGapGrid.X) factBC2ONTTSKIWL h609
-  exact h608
+  have h604 : TopologyByExample.FinitelyManyOrbitsSpace (spO5DVJDIID3GF) := propLogicKYWSBY647C7G (TopologyByExample.FinitelyManyOrbitsSpace (spO5DVJDIID3GF)) (TopologyByExample.FinitelyManyOrbitsSpace TopologyByExample.Spaces.SparseGapGrid.X) factBC2ONTTSKIWL h605
+  exact h604
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
 private theorem factAJ6YWQPCTD44 : ¬(TopologyByExample.StronglyLocallyHomogeneousSpace (spO5DVJDIID3GF)) := by
-  have h611 : (TopologyByExample.StronglyLocallyHomogeneousSpace (spO5DVJDIID3GF)) → (TopologyByExample.OpenOrbitsSpace (spO5DVJDIID3GF)) := by
+  have h607 : (TopologyByExample.StronglyLocallyHomogeneousSpace (spO5DVJDIID3GF)) → (TopologyByExample.OpenOrbitsSpace (spO5DVJDIID3GF)) := by
     clear * -
     let X : Type _ := spO5DVJDIID3GF
     intro h1
     let : TopologyByExample.StronglyLocallyHomogeneousSpace (spO5DVJDIID3GF) := h1
     exact («conditional_rule.slh-implies-open-orbits» (X := X) : TopologyByExample.OpenOrbitsSpace (spO5DVJDIID3GF))
-  have h610 : ¬(TopologyByExample.StronglyLocallyHomogeneousSpace (spO5DVJDIID3GF)) := propLogicBTI3WTX5LYSO (TopologyByExample.OpenOrbitsSpace (spO5DVJDIID3GF)) (TopologyByExample.StronglyLocallyHomogeneousSpace (spO5DVJDIID3GF)) factIPRNM3V627FI h611
-  exact h610
+  have h606 : ¬(TopologyByExample.StronglyLocallyHomogeneousSpace (spO5DVJDIID3GF)) := propLogicBTI3WTX5LYSO (TopologyByExample.OpenOrbitsSpace (spO5DVJDIID3GF)) (TopologyByExample.StronglyLocallyHomogeneousSpace (spO5DVJDIID3GF)) factIPRNM3V627FI h607
+  exact h606
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
 private theorem factLZDQDQ52UYWA : ¬(WeaklyLocallyCompactSpace (spO5DVJDIID3GF)) := by
-  have h615 : ((WeaklyLocallyCompactSpace (spO5DVJDIID3GF)) ↔ (WeaklyLocallyCompactSpace TopologyByExample.Spaces.SparseGapGrid.X)) := by
+  have h611 : ((WeaklyLocallyCompactSpace (spO5DVJDIID3GF)) ↔ (WeaklyLocallyCompactSpace TopologyByExample.Spaces.SparseGapGrid.X)) := by
     clear * -
     let X : Type _ := TopologyByExample.Spaces.SparseGapGrid.X
     exact («conditional_rule.closed-extension-weakly-locally-compact» (X := X) : (WeaklyLocallyCompactSpace (spO5DVJDIID3GF)) ↔ (WeaklyLocallyCompactSpace TopologyByExample.Spaces.SparseGapGrid.X))
-  have h614 : ¬(WeaklyLocallyCompactSpace (spO5DVJDIID3GF)) := propLogic65OWCPMFE6TS (WeaklyLocallyCompactSpace (spO5DVJDIID3GF)) (WeaklyLocallyCompactSpace TopologyByExample.Spaces.SparseGapGrid.X) factAKCC3LFVZ4CF h615
-  exact h614
+  have h610 : ¬(WeaklyLocallyCompactSpace (spO5DVJDIID3GF)) := propLogic65OWCPMFE6TS (WeaklyLocallyCompactSpace (spO5DVJDIID3GF)) (WeaklyLocallyCompactSpace TopologyByExample.Spaces.SparseGapGrid.X) factAKCC3LFVZ4CF h611
+  exact h610
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
 private theorem factE5R44IT5YCFH : ¬(DiscreteTopology (spO5DVJDIID3GF)) := by
-  have h616 : (DiscreteTopology (spO5DVJDIID3GF)) → (WeaklyLocallyCompactSpace (spO5DVJDIID3GF)) := by
+  have h612 : (DiscreteTopology (spO5DVJDIID3GF)) → (WeaklyLocallyCompactSpace (spO5DVJDIID3GF)) := by
     clear * -
     let X : Type _ := spO5DVJDIID3GF
     intro h1
     let : DiscreteTopology (spO5DVJDIID3GF) := h1
     exact («conditional_rule.discrete-implies-weakly-locally-compact» (X := X) : WeaklyLocallyCompactSpace (spO5DVJDIID3GF))
-  have h613 : ¬(DiscreteTopology (spO5DVJDIID3GF)) := propLogicHSOW4744KAQM (DiscreteTopology (spO5DVJDIID3GF)) (WeaklyLocallyCompactSpace (spO5DVJDIID3GF)) factLZDQDQ52UYWA h616
-  exact h613
+  have h609 : ¬(DiscreteTopology (spO5DVJDIID3GF)) := propLogicHSOW4744KAQM (DiscreteTopology (spO5DVJDIID3GF)) (WeaklyLocallyCompactSpace (spO5DVJDIID3GF)) factLZDQDQ52UYWA h612
+  exact h609
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
 private theorem factUQIH5ZMAK32Y : ¬(TopologyByExample.CountableDenseHomogeneousSpace (spO5DVJDIID3GF)) := by
-  have h617 : (Countable (spO5DVJDIID3GF)) → (¬(DiscreteTopology (spO5DVJDIID3GF))) → (¬(TopologyByExample.CountableDenseHomogeneousSpace (spO5DVJDIID3GF))) := by
+  have h613 : (Countable (spO5DVJDIID3GF)) → (¬(DiscreteTopology (spO5DVJDIID3GF))) → (¬(TopologyByExample.CountableDenseHomogeneousSpace (spO5DVJDIID3GF))) := by
     clear * -
     let X : Type _ := spO5DVJDIID3GF
     intro h1 h2
     let : Countable (spO5DVJDIID3GF) := h1
     exact («conditional_rule.countable-not-discrete-not-cdh» (X := X) (h2 := h2) : ¬(TopologyByExample.CountableDenseHomogeneousSpace (spO5DVJDIID3GF)))
-  have h612 : ¬(TopologyByExample.CountableDenseHomogeneousSpace (spO5DVJDIID3GF)) := propLogicIILMPSK7RW6E (Countable (spO5DVJDIID3GF)) (TopologyByExample.CountableDenseHomogeneousSpace (spO5DVJDIID3GF)) (DiscreteTopology (spO5DVJDIID3GF)) factDWJIEJSC3F4D factE5R44IT5YCFH h617
-  exact h612
+  have h608 : ¬(TopologyByExample.CountableDenseHomogeneousSpace (spO5DVJDIID3GF)) := propLogicIILMPSK7RW6E (Countable (spO5DVJDIID3GF)) (TopologyByExample.CountableDenseHomogeneousSpace (spO5DVJDIID3GF)) (DiscreteTopology (spO5DVJDIID3GF)) factDWJIEJSC3F4D factE5R44IT5YCFH h613
+  exact h608
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
 private theorem factZUQXMYWTPTV4 : T0Space (spO5DVJDIID3GF) := by
-  have h620 : ((T0Space (spO5DVJDIID3GF)) ↔ (T0Space TopologyByExample.Spaces.SparseGapGrid.X)) := by
+  have h616 : ((T0Space (spO5DVJDIID3GF)) ↔ (T0Space TopologyByExample.Spaces.SparseGapGrid.X)) := by
     clear * -
     let X : Type _ := TopologyByExample.Spaces.SparseGapGrid.X
     exact («conditional_rule.closed-extension-t0» (X := X) : (T0Space (spO5DVJDIID3GF)) ↔ (T0Space TopologyByExample.Spaces.SparseGapGrid.X))
-  have h619 : T0Space (spO5DVJDIID3GF) := propLogicKYWSBY647C7G (T0Space (spO5DVJDIID3GF)) (T0Space TopologyByExample.Spaces.SparseGapGrid.X) fact7AVJSRJM2FFP h620
-  exact h619
+  have h615 : T0Space (spO5DVJDIID3GF) := propLogicKYWSBY647C7G (T0Space (spO5DVJDIID3GF)) (T0Space TopologyByExample.Spaces.SparseGapGrid.X) fact7AVJSRJM2FFP h616
+  exact h615
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
 private theorem fact3F2RHA5UOASX : SigmaCompactSpace TopologyByExample.Spaces.SparseGapGrid.X := by
-  have h624 : (Countable TopologyByExample.Spaces.SparseGapGrid.X) → (SigmaCompactSpace TopologyByExample.Spaces.SparseGapGrid.X) := by
+  have h620 : (Countable TopologyByExample.Spaces.SparseGapGrid.X) → (SigmaCompactSpace TopologyByExample.Spaces.SparseGapGrid.X) := by
     clear * -
     let X : Type _ := TopologyByExample.Spaces.SparseGapGrid.X
     intro h1
     let : Countable TopologyByExample.Spaces.SparseGapGrid.X := h1
     exact («conditional_rule.countable-implies-sigma-compact» (X := X) : SigmaCompactSpace TopologyByExample.Spaces.SparseGapGrid.X)
-  have h623 : SigmaCompactSpace TopologyByExample.Spaces.SparseGapGrid.X := propLogic2ONNXVYZFURY (Countable TopologyByExample.Spaces.SparseGapGrid.X) (SigmaCompactSpace TopologyByExample.Spaces.SparseGapGrid.X) factRWNC6LTTTFAC h624
-  exact h623
+  have h619 : SigmaCompactSpace TopologyByExample.Spaces.SparseGapGrid.X := propLogic2ONNXVYZFURY (Countable TopologyByExample.Spaces.SparseGapGrid.X) (SigmaCompactSpace TopologyByExample.Spaces.SparseGapGrid.X) factRWNC6LTTTFAC h620
+  exact h619
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
 private theorem factCRNIAVYKTSRE : SigmaCompactSpace (spO5DVJDIID3GF) := by
-  have h625 : ((SigmaCompactSpace (spO5DVJDIID3GF)) ↔ (SigmaCompactSpace TopologyByExample.Spaces.SparseGapGrid.X)) := by
+  have h621 : ((SigmaCompactSpace (spO5DVJDIID3GF)) ↔ (SigmaCompactSpace TopologyByExample.Spaces.SparseGapGrid.X)) := by
     clear * -
     let X : Type _ := TopologyByExample.Spaces.SparseGapGrid.X
     exact («conditional_rule.closed-extension-sigma-compact» (X := X) : (SigmaCompactSpace (spO5DVJDIID3GF)) ↔ (SigmaCompactSpace TopologyByExample.Spaces.SparseGapGrid.X))
-  have h622 : SigmaCompactSpace (spO5DVJDIID3GF) := propLogicKYWSBY647C7G (SigmaCompactSpace (spO5DVJDIID3GF)) (SigmaCompactSpace TopologyByExample.Spaces.SparseGapGrid.X) fact3F2RHA5UOASX h625
-  exact h622
+  have h618 : SigmaCompactSpace (spO5DVJDIID3GF) := propLogicKYWSBY647C7G (SigmaCompactSpace (spO5DVJDIID3GF)) (SigmaCompactSpace TopologyByExample.Spaces.SparseGapGrid.X) fact3F2RHA5UOASX h621
+  exact h618
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
 private theorem factEKTOMJR53SRU : ¬(TopologyByExample.MetacompactSpace (spO5DVJDIID3GF)) := by
-  have h627 : (((TopologyByExample.MetacompactSpace (spO5DVJDIID3GF)) → (CompactSpace TopologyByExample.Spaces.SparseGapGrid.X)) ∧ ((CompactSpace TopologyByExample.Spaces.SparseGapGrid.X) → (TopologyByExample.MetacompactSpace (spO5DVJDIID3GF)))) := by
+  have h623 : (((TopologyByExample.MetacompactSpace (spO5DVJDIID3GF)) → (CompactSpace TopologyByExample.Spaces.SparseGapGrid.X)) ∧ ((CompactSpace TopologyByExample.Spaces.SparseGapGrid.X) → (TopologyByExample.MetacompactSpace (spO5DVJDIID3GF)))) := by
     clear * -
     let X : Type _ := TopologyByExample.Spaces.SparseGapGrid.X
     exact («conditional_rule.closed-extension-metacompact» (X := X) : ((TopologyByExample.MetacompactSpace (spO5DVJDIID3GF)) → (CompactSpace TopologyByExample.Spaces.SparseGapGrid.X)) ∧ ((CompactSpace TopologyByExample.Spaces.SparseGapGrid.X) → (TopologyByExample.MetacompactSpace (spO5DVJDIID3GF))))
-  have h626 : ¬(TopologyByExample.MetacompactSpace (spO5DVJDIID3GF)) := propLogic5ZRIUPBRTMDM (CompactSpace TopologyByExample.Spaces.SparseGapGrid.X) (TopologyByExample.MetacompactSpace (spO5DVJDIID3GF)) factAC6GSTZ7GAZ2 h627
-  exact h626
+  have h622 : ¬(TopologyByExample.MetacompactSpace (spO5DVJDIID3GF)) := propLogic5ZRIUPBRTMDM (CompactSpace TopologyByExample.Spaces.SparseGapGrid.X) (TopologyByExample.MetacompactSpace (spO5DVJDIID3GF)) factAC6GSTZ7GAZ2 h623
+  exact h622
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
 private theorem fact55EZFBCONI6G : ¬(T2Space (spO5DVJDIID3GF)) := by
-  have h628 : (SigmaCompactSpace (spO5DVJDIID3GF)) → (T2Space (spO5DVJDIID3GF)) → (TopologyByExample.MetacompactSpace (spO5DVJDIID3GF)) := by
+  have h624 : (SigmaCompactSpace (spO5DVJDIID3GF)) → (T2Space (spO5DVJDIID3GF)) → (TopologyByExample.MetacompactSpace (spO5DVJDIID3GF)) := by
     clear * -
     let X : Type _ := spO5DVJDIID3GF
     intro h1 h2
     let : SigmaCompactSpace (spO5DVJDIID3GF) := h1
     let : T2Space (spO5DVJDIID3GF) := h2
     exact («conditional_rule.sigma-compact-t2-implies-metacompact» (X := X) : TopologyByExample.MetacompactSpace (spO5DVJDIID3GF))
-  have h621 : ¬(T2Space (spO5DVJDIID3GF)) := propLogicHXGCY2TARWSJ (TopologyByExample.MetacompactSpace (spO5DVJDIID3GF)) (SigmaCompactSpace (spO5DVJDIID3GF)) (T2Space (spO5DVJDIID3GF)) factCRNIAVYKTSRE factEKTOMJR53SRU h628
-  exact h621
+  have h617 : ¬(T2Space (spO5DVJDIID3GF)) := propLogicHXGCY2TARWSJ (TopologyByExample.MetacompactSpace (spO5DVJDIID3GF)) (SigmaCompactSpace (spO5DVJDIID3GF)) (T2Space (spO5DVJDIID3GF)) factCRNIAVYKTSRE factEKTOMJR53SRU h624
+  exact h617
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
 private theorem factTH5RELLL5P2G : ¬(TopologyByExample.AdmitsTopologicalGroupStructure (spO5DVJDIID3GF)) := by
-  have h629 : (T0Space (spO5DVJDIID3GF)) → (TopologyByExample.AdmitsTopologicalGroupStructure (spO5DVJDIID3GF)) → (T2Space (spO5DVJDIID3GF)) := by
+  have h625 : (T0Space (spO5DVJDIID3GF)) → (TopologyByExample.AdmitsTopologicalGroupStructure (spO5DVJDIID3GF)) → (T2Space (spO5DVJDIID3GF)) := by
     clear * -
     let X : Type _ := spO5DVJDIID3GF
     intro h1 h2
     let : T0Space (spO5DVJDIID3GF) := h1
     let : TopologyByExample.AdmitsTopologicalGroupStructure (spO5DVJDIID3GF) := h2
     exact («conditional_rule.t0-admits-group-implies-t2» (X := X) : T2Space (spO5DVJDIID3GF))
-  have h618 : ¬(TopologyByExample.AdmitsTopologicalGroupStructure (spO5DVJDIID3GF)) := propLogicNXLAYIACK4BU (TopologyByExample.AdmitsTopologicalGroupStructure (spO5DVJDIID3GF)) (T0Space (spO5DVJDIID3GF)) (T2Space (spO5DVJDIID3GF)) factZUQXMYWTPTV4 fact55EZFBCONI6G h629
-  exact h618
+  have h614 : ¬(TopologyByExample.AdmitsTopologicalGroupStructure (spO5DVJDIID3GF)) := propLogicNXLAYIACK4BU (TopologyByExample.AdmitsTopologicalGroupStructure (spO5DVJDIID3GF)) (T0Space (spO5DVJDIID3GF)) (T2Space (spO5DVJDIID3GF)) factZUQXMYWTPTV4 fact55EZFBCONI6G h625
+  exact h614
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
 private theorem factU6OF7FUYQQQE : ¬(T1Space (spO5DVJDIID3GF)) := by
-  have h631 : (Countable (spO5DVJDIID3GF)) → (T1Space (spO5DVJDIID3GF)) → (TopologyByExample.MetacompactSpace (spO5DVJDIID3GF)) := by
+  have h627 : (Countable (spO5DVJDIID3GF)) → (T1Space (spO5DVJDIID3GF)) → (TopologyByExample.MetacompactSpace (spO5DVJDIID3GF)) := by
     clear * -
     let X : Type _ := spO5DVJDIID3GF
     intro h1 h2
     let : Countable (spO5DVJDIID3GF) := h1
     let : T1Space (spO5DVJDIID3GF) := h2
     exact («conditional_rule.countable-t1-implies-metacompact» (X := X) : TopologyByExample.MetacompactSpace (spO5DVJDIID3GF))
-  have h630 : ¬(T1Space (spO5DVJDIID3GF)) := propLogic35ABAMOZBBM3 (Countable (spO5DVJDIID3GF)) (TopologyByExample.MetacompactSpace (spO5DVJDIID3GF)) (T1Space (spO5DVJDIID3GF)) factDWJIEJSC3F4D factEKTOMJR53SRU h631
-  exact h630
+  have h626 : ¬(T1Space (spO5DVJDIID3GF)) := propLogic35ABAMOZBBM3 (Countable (spO5DVJDIID3GF)) (TopologyByExample.MetacompactSpace (spO5DVJDIID3GF)) (T1Space (spO5DVJDIID3GF)) factDWJIEJSC3F4D factEKTOMJR53SRU h627
+  exact h626
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
 private theorem factUQYS333GWYIL : ¬(CompactSpace (spO5DVJDIID3GF)) := by
-  have h633 : ((CompactSpace (spO5DVJDIID3GF)) ↔ (CompactSpace TopologyByExample.Spaces.SparseGapGrid.X)) := by
+  have h629 : ((CompactSpace (spO5DVJDIID3GF)) ↔ (CompactSpace TopologyByExample.Spaces.SparseGapGrid.X)) := by
     clear * -
     let X : Type _ := TopologyByExample.Spaces.SparseGapGrid.X
     exact («conditional_rule.closed-extension-compact» (X := X) : (CompactSpace (spO5DVJDIID3GF)) ↔ (CompactSpace TopologyByExample.Spaces.SparseGapGrid.X))
-  have h632 : ¬(CompactSpace (spO5DVJDIID3GF)) := propLogic65OWCPMFE6TS (CompactSpace (spO5DVJDIID3GF)) (CompactSpace TopologyByExample.Spaces.SparseGapGrid.X) factAC6GSTZ7GAZ2 h633
-  exact h632
+  have h628 : ¬(CompactSpace (spO5DVJDIID3GF)) := propLogic65OWCPMFE6TS (CompactSpace (spO5DVJDIID3GF)) (CompactSpace TopologyByExample.Spaces.SparseGapGrid.X) factAC6GSTZ7GAZ2 h629
+  exact h628
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
 private theorem factARUW5AKB5WXU : TopologyByExample.PathPreconnectedSpace (spO5DVJDIID3GF) := by
-  have h636 : (((TopologyByExample.PathPreconnectedSpace (spO5DVJDIID3GF)))) := by
+  have h632 : (((TopologyByExample.PathPreconnectedSpace (spO5DVJDIID3GF)))) := by
     clear * -
     let X : Type _ := TopologyByExample.Spaces.SparseGapGrid.X
     exact («conditional_rule.closed-extension-path-connected» (X := X) : ((TopologyByExample.PathPreconnectedSpace (spO5DVJDIID3GF))))
-  have h635 : TopologyByExample.PathPreconnectedSpace (spO5DVJDIID3GF) := propLogicQ2XXCAEDUIB6 (TopologyByExample.PathPreconnectedSpace (spO5DVJDIID3GF)) h636
-  exact h635
+  have h631 : TopologyByExample.PathPreconnectedSpace (spO5DVJDIID3GF) := propLogicQ2XXCAEDUIB6 (TopologyByExample.PathPreconnectedSpace (spO5DVJDIID3GF)) h632
+  exact h631
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
 private theorem factRV6XDKY3K2HQ : PreconnectedSpace (spO5DVJDIID3GF) := by
-  have h637 : (TopologyByExample.PathPreconnectedSpace (spO5DVJDIID3GF)) → (PreconnectedSpace (spO5DVJDIID3GF)) := by
+  have h633 : (TopologyByExample.PathPreconnectedSpace (spO5DVJDIID3GF)) → (PreconnectedSpace (spO5DVJDIID3GF)) := by
     clear * -
     let X : Type _ := spO5DVJDIID3GF
     intro h1
     let : TopologyByExample.PathPreconnectedSpace (spO5DVJDIID3GF) := h1
     exact («conditional_rule.path-connected-implies-connected» (X := X) : PreconnectedSpace (spO5DVJDIID3GF))
-  have h634 : PreconnectedSpace (spO5DVJDIID3GF) := propLogicOVQ5B3QYRHE2 (PreconnectedSpace (spO5DVJDIID3GF)) (TopologyByExample.PathPreconnectedSpace (spO5DVJDIID3GF)) factARUW5AKB5WXU h637
-  exact h634
+  have h630 : PreconnectedSpace (spO5DVJDIID3GF) := propLogicOVQ5B3QYRHE2 (PreconnectedSpace (spO5DVJDIID3GF)) (TopologyByExample.PathPreconnectedSpace (spO5DVJDIID3GF)) factARUW5AKB5WXU h633
+  exact h630
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
 private theorem factG5VKRBOHT6WU : ¬(FirstCountableTopology (spO5DVJDIID3GF)) := by
-  have h640 : ((FirstCountableTopology (spO5DVJDIID3GF)) ↔ (FirstCountableTopology TopologyByExample.Spaces.SparseGapGrid.X)) := by
+  have h636 : ((FirstCountableTopology (spO5DVJDIID3GF)) ↔ (FirstCountableTopology TopologyByExample.Spaces.SparseGapGrid.X)) := by
     clear * -
     let X : Type _ := TopologyByExample.Spaces.SparseGapGrid.X
     exact («conditional_rule.closed-extension-first-countable» (X := X) : (FirstCountableTopology (spO5DVJDIID3GF)) ↔ (FirstCountableTopology TopologyByExample.Spaces.SparseGapGrid.X))
-  have h639 : ¬(FirstCountableTopology (spO5DVJDIID3GF)) := propLogic65OWCPMFE6TS (FirstCountableTopology (spO5DVJDIID3GF)) (FirstCountableTopology TopologyByExample.Spaces.SparseGapGrid.X) factU7E5TW3NRCNG h640
-  exact h639
+  have h635 : ¬(FirstCountableTopology (spO5DVJDIID3GF)) := propLogic65OWCPMFE6TS (FirstCountableTopology (spO5DVJDIID3GF)) (FirstCountableTopology TopologyByExample.Spaces.SparseGapGrid.X) factU7E5TW3NRCNG h636
+  exact h635
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
 private theorem fact7MDQDG4WEI5V : ¬(TopologicalSpace.MetrizableSpace (spO5DVJDIID3GF)) := by
-  have h641 : (TopologicalSpace.MetrizableSpace (spO5DVJDIID3GF)) → (FirstCountableTopology (spO5DVJDIID3GF)) := by
+  have h637 : (TopologicalSpace.MetrizableSpace (spO5DVJDIID3GF)) → (FirstCountableTopology (spO5DVJDIID3GF)) := by
     clear * -
     let X : Type _ := spO5DVJDIID3GF
     intro h1
     let : TopologicalSpace.MetrizableSpace (spO5DVJDIID3GF) := h1
     exact («conditional_rule.metrizable-implies-first-countable» (X := X) : FirstCountableTopology (spO5DVJDIID3GF))
-  have h638 : ¬(TopologicalSpace.MetrizableSpace (spO5DVJDIID3GF)) := propLogicBTI3WTX5LYSO (FirstCountableTopology (spO5DVJDIID3GF)) (TopologicalSpace.MetrizableSpace (spO5DVJDIID3GF)) factG5VKRBOHT6WU h641
-  exact h638
+  have h634 : ¬(TopologicalSpace.MetrizableSpace (spO5DVJDIID3GF)) := propLogicBTI3WTX5LYSO (FirstCountableTopology (spO5DVJDIID3GF)) (TopologicalSpace.MetrizableSpace (spO5DVJDIID3GF)) factG5VKRBOHT6WU h637
+  exact h634
 private theorem factU6UBTOSNFIYX : ¬(TopologyByExample.HomogeneousSpace TopologyByExample.Spaces.Incidence.Periodic.spectrum.total) :=
   propLogicBTI3WTX5LYSO _ _ Shared00.factANZ7ISNLWEWF (fun _ ↦ «conditional_rule.homogeneous-implies-finitely-many-orbits» (X := (TopologyByExample.Spaces.Incidence.Periodic.spectrum.total)))
 private theorem factLLFN7LGYRH56 : ¬(TopologyByExample.BihomogeneousSpace TopologyByExample.Spaces.Incidence.Periodic.spectrum.total) :=
   propLogicHSOW4744KAQM _ _ factU6UBTOSNFIYX (fun _ ↦ «conditional_rule.bihomogeneous-implies-homogeneous» (X := (TopologyByExample.Spaces.Incidence.Periodic.spectrum.total)))
-private theorem fact36ARO75S72D6 : ¬(PreconnectedSpace TopologyByExample.Spaces.Incidence.Periodic.spectrum.total) :=
-  propLogicNDFIW4KYMVYV _ _ _ Shared00.fact3XJRNCB7X3CL factU6UBTOSNFIYX (fun _ _ ↦ «conditional_rule.open-orbits-connected-implies-homogeneous» (X := (TopologyByExample.Spaces.Incidence.Periodic.spectrum.total)))
 private theorem factBAPPCNSS43N3 : ¬(TopologyByExample.StronglyTwoHomogeneousSpace TopologyByExample.Spaces.Incidence.Periodic.spectrum.total) :=
-  propLogicYFONIEFLNX4A _ _ _ fact36ARO75S72D6 Shared00.factSGSWLF2DLM72 (fun _ h2 ↦ «conditional_rule.strongly-2-homogeneous-not-connected-implies-totally-separated» (X := (TopologyByExample.Spaces.Incidence.Periodic.spectrum.total)) (h2 := h2))
+  propLogicMOXRQAPASZVF _ _ _ Shared00.factBMILTHRFSD2M Shared00.fact6XFLKKYGHJT7 (fun _ h2 ↦ «conditional_rule.strongly-2-homogeneous-not-t2-implies-hyperconnected» (X := (TopologyByExample.Spaces.Incidence.Periodic.spectrum.total)) (h2 := h2))
 private theorem fact32QAMRORDQDH : ¬(TopologyByExample.UniquelyHomogeneousSpace TopologyByExample.Spaces.Incidence.Periodic.spectrum.total) :=
   propLogicBTI3WTX5LYSO _ _ factU6UBTOSNFIYX (fun _ ↦ «conditional_rule.uniquely-homogeneous-implies-homogeneous» (X := (TopologyByExample.Spaces.Incidence.Periodic.spectrum.total)))
 private theorem fact6F5BS7O3OUYJ : TopologyByExample.CountableDenseHomogeneousSpace TopologyByExample.Spaces.Incidence.Periodic.spectrum.total :=
   propLogicCMPIRBUYC3IY _ _ Shared00.fact3QYG2VNCWAFR (fun h1 ↦ «conditional_rule.not-separable-implies-countable-dense-homogeneous» (X := (TopologyByExample.Spaces.Incidence.Periodic.spectrum.total)) (h1 := h1))
 private theorem factO2LVGSSUZ4HC : ¬(TopologyByExample.AdmitsTopologicalGroupStructure TopologyByExample.Spaces.Incidence.Periodic.spectrum.total) :=
   propLogicNXLAYIACK4BU _ _ _ Shared00.fact4HZT25GQMDCV Shared00.factBMILTHRFSD2M (fun _ _ ↦ «conditional_rule.t0-admits-group-implies-t2» (X := (TopologyByExample.Spaces.Incidence.Periodic.spectrum.total)))
+private theorem fact36ARO75S72D6 : ¬(PreconnectedSpace TopologyByExample.Spaces.Incidence.Periodic.spectrum.total) :=
+  propLogicNDFIW4KYMVYV _ _ _ Shared00.fact3XJRNCB7X3CL factU6UBTOSNFIYX (fun _ _ ↦ «conditional_rule.open-orbits-connected-implies-homogeneous» (X := (TopologyByExample.Spaces.Incidence.Periodic.spectrum.total)))
 private theorem factRJM2VBQBSRDW : ¬(TopologyByExample.RigidSpace (spEKWQIDHMKEQA)) :=
   propLogicNACS6WE5I6RT _ _ _ Shared00.factUNL7SH7CXXZM («conditional_rule.sum-not-rigid-clauses» (X := (TopologyByExample.Spaces.Incidence.Periodic.spectrum.total)) (Y := (Unit)))
 private theorem factO45K3CT4ZFS5 : ¬(TopologyByExample.FiniteHomeomorphismGroup (spEKWQIDHMKEQA)) :=
@@ -1412,34 +1422,38 @@ private theorem factXPKSC43LQ3VB : ¬(TopologyByExample.CountableHomeomorphismGr
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
 private theorem condition67NT4QFLXTCF : Nonempty TopologyByExample.Spaces.Incidence.Periodic.spectrum.total := by
-  have h663 : Nonempty TopologyByExample.Spaces.Incidence.Periodic.spectrum.total := TopologyByExample.Spaces.Incidence.Periodic.System.inhabitedSum TopologyByExample.Spaces.Incidence.Periodic.spectrum
-  exact h663
+  have h659 : Nonempty TopologyByExample.Spaces.Incidence.Periodic.spectrum.total := TopologyByExample.Spaces.Incidence.Periodic.System.inhabitedSum TopologyByExample.Spaces.Incidence.Periodic.spectrum
+  exact h659
 private theorem factR76TZ66TPFCC : TopologyByExample.AbelianHomeomorphismGroup (spEKWQIDHMKEQA) :=
-  have _h664 : Nonempty TopologyByExample.Spaces.Incidence.Periodic.spectrum.total := condition67NT4QFLXTCF
-  have _h665 : Nonempty Unit := condition5OMHYXXV3FMG
+  have _h660 : Nonempty TopologyByExample.Spaces.Incidence.Periodic.spectrum.total := condition67NT4QFLXTCF
+  have _h661 : Nonempty Unit := condition5OMHYXXV3FMG
   propLogicJGQTOUFGTFC2 _ _ _ _ _ Shared00.fact56263QZYBQ4A Shared00.factBSS7UQKQBHIL Shared00.fact3I7WSCRIXY7S Shared00.factFVYPX46OYSI4 («conditional_rule.sum-nd-abelian-homeo» (X := (TopologyByExample.Spaces.Incidence.Periodic.spectrum.total)) (Y := (Unit)))
 private theorem factNI5ASTOWO4IV : TopologyByExample.TorsionHomeomorphismGroup (spEKWQIDHMKEQA) :=
-  have _h668 : Nonempty TopologyByExample.Spaces.Incidence.Periodic.spectrum.total := condition67NT4QFLXTCF
-  have _h669 : Nonempty Unit := condition5OMHYXXV3FMG
+  have _h664 : Nonempty TopologyByExample.Spaces.Incidence.Periodic.spectrum.total := condition67NT4QFLXTCF
+  have _h665 : Nonempty Unit := condition5OMHYXXV3FMG
   propLogicGBWBT2LMWUJE _ _ _ _ _ Shared00.fact56263QZYBQ4A Shared00.factMGJ33CSVCMOX Shared00.factYWKN43VUY37S Shared00.factFVYPX46OYSI4 («conditional_rule.sum-nd-torsion-homeo» (X := (TopologyByExample.Spaces.Incidence.Periodic.spectrum.total)) (Y := (Unit)))
 private theorem fact2P5KCKC6M75P : TopologyByExample.CompactOpenHomeoGroup (spEKWQIDHMKEQA) :=
-  have _h672 : Nonempty TopologyByExample.Spaces.Incidence.Periodic.spectrum.total := condition67NT4QFLXTCF
-  have _h673 : Nonempty Unit := condition5OMHYXXV3FMG
+  have _h668 : Nonempty TopologyByExample.Spaces.Incidence.Periodic.spectrum.total := condition67NT4QFLXTCF
+  have _h669 : Nonempty Unit := condition5OMHYXXV3FMG
   propLogicJGQTOUFGTFC2 _ _ _ _ _ Shared00.fact56263QZYBQ4A Shared00.factH3YDGOKDUN5R Shared00.fact6KX7BNVQRFFG Shared00.factFVYPX46OYSI4 («conditional_rule.sum-nd-compact-open» (X := (TopologyByExample.Spaces.Incidence.Periodic.spectrum.total)) (Y := (Unit)))
 private theorem factQETQOF6EBSU7 : ¬(TopologyByExample.HomogeneousSpace (spEKWQIDHMKEQA)) :=
-  have _h676 : Nonempty TopologyByExample.Spaces.Incidence.Periodic.spectrum.total := condition67NT4QFLXTCF
-  have _h677 : Nonempty Unit := condition5OMHYXXV3FMG
+  have _h672 : Nonempty TopologyByExample.Spaces.Incidence.Periodic.spectrum.total := condition67NT4QFLXTCF
+  have _h673 : Nonempty Unit := condition5OMHYXXV3FMG
   propLogicYKPW44Q5KJOU _ _ _ _ _ Shared00.factA4UHBKNU3NSK Shared00.fact6RO6MRN2JPXT («conditional_rule.sum-mismatch-not-homogeneous» (X := (TopologyByExample.Spaces.Incidence.Periodic.spectrum.total)) (Y := (Unit)))
 private theorem factO6RC535Y56W6 : ¬(TopologyByExample.BihomogeneousSpace (spEKWQIDHMKEQA)) :=
   propLogicHSOW4744KAQM _ _ factQETQOF6EBSU7 (fun _ ↦ «conditional_rule.bihomogeneous-implies-homogeneous» (X := (spEKWQIDHMKEQA)))
-private theorem factIFHQOTMU4RLB : ¬(PreconnectedSpace (spEKWQIDHMKEQA)) :=
-  have _h683 : Nonempty TopologyByExample.Spaces.Incidence.Periodic.spectrum.total := condition67NT4QFLXTCF
-  have _h684 : Nonempty Unit := condition5OMHYXXV3FMG
-  propLogicR6E4PL2BOPDS _ («conditional_rule.sum-not-connected» (X := (TopologyByExample.Spaces.Incidence.Periodic.spectrum.total)) (Y := (Unit)))
-private theorem fact355OIZA2UV6Q : ¬(TotallySeparatedSpace (spEKWQIDHMKEQA)) :=
-  propLogic6X4LPGK4BAIJ _ _ _ Shared00.factSGSWLF2DLM72 («conditional_rule.sum-totally-separated» (X := (TopologyByExample.Spaces.Incidence.Periodic.spectrum.total)) (Y := (Unit)))
+private theorem factYUPGL34UI7BS : ¬(T2Space (spEKWQIDHMKEQA)) :=
+  propLogic6X4LPGK4BAIJ _ _ _ Shared00.factBMILTHRFSD2M («conditional_rule.sum-t2» (X := (TopologyByExample.Spaces.Incidence.Periodic.spectrum.total)) (Y := (Unit)))
+private theorem factVXK7DCUIDEPD : ¬(PreirreducibleSpace (spEKWQIDHMKEQA)) :=
+  have _h681 : Nonempty TopologyByExample.Spaces.Incidence.Periodic.spectrum.total := condition67NT4QFLXTCF
+  have _h682 : Nonempty Unit := condition5OMHYXXV3FMG
+  propLogicR6E4PL2BOPDS _ («conditional_rule.sum-not-hyperconnected» (X := (TopologyByExample.Spaces.Incidence.Periodic.spectrum.total)) (Y := (Unit)))
 private theorem factNKTXYIMV7VIA : ¬(TopologyByExample.StronglyTwoHomogeneousSpace (spEKWQIDHMKEQA)) :=
-  propLogicYFONIEFLNX4A _ _ _ factIFHQOTMU4RLB fact355OIZA2UV6Q (fun _ h2 ↦ «conditional_rule.strongly-2-homogeneous-not-connected-implies-totally-separated» (X := (spEKWQIDHMKEQA)) (h2 := h2))
+  propLogicMOXRQAPASZVF _ _ _ factYUPGL34UI7BS factVXK7DCUIDEPD (fun _ h2 ↦ «conditional_rule.strongly-2-homogeneous-not-t2-implies-hyperconnected» (X := (spEKWQIDHMKEQA)) (h2 := h2))
+private theorem factIFHQOTMU4RLB : ¬(PreconnectedSpace (spEKWQIDHMKEQA)) :=
+  have _h687 : Nonempty TopologyByExample.Spaces.Incidence.Periodic.spectrum.total := condition67NT4QFLXTCF
+  have _h688 : Nonempty Unit := condition5OMHYXXV3FMG
+  propLogicR6E4PL2BOPDS _ («conditional_rule.sum-not-connected» (X := (TopologyByExample.Spaces.Incidence.Periodic.spectrum.total)) (Y := (Unit)))
 private theorem factXODDTESNQ7MS : ¬(DiscreteTopology (spEKWQIDHMKEQA)) :=
   propLogic6X4LPGK4BAIJ _ _ _ Shared00.fact53S7DRD7JJKK («conditional_rule.sum-discrete» (X := (TopologyByExample.Spaces.Incidence.Periodic.spectrum.total)) (Y := (Unit)))
 private theorem factLTDSMY257F2W : ¬(TopologyByExample.UniquelyHomogeneousSpace (spEKWQIDHMKEQA)) :=
@@ -1464,8 +1478,6 @@ private theorem factENIL3PVXL5BY : ¬(TopologyByExample.AdmitsTopologicalGroupSt
   propLogicHSOW4744KAQM _ _ factZIFYXPIANMEO (fun _ ↦ «conditional_rule.admits-group-implies-completely-regular» (X := (spEKWQIDHMKEQA)))
 private theorem factBMJQZC6LOR7J : T1Space (spEKWQIDHMKEQA) :=
   propLogicEZ2KJRZJYXM4 _ _ _ Shared00.fact3AL74IFUBIJZ Shared00.factGXCD5IOTW6PQ («conditional_rule.sum-t1» (X := (TopologyByExample.Spaces.Incidence.Periodic.spectrum.total)) (Y := (Unit)))
-private theorem factYUPGL34UI7BS : ¬(T2Space (spEKWQIDHMKEQA)) :=
-  propLogic6X4LPGK4BAIJ _ _ _ Shared00.factBMILTHRFSD2M («conditional_rule.sum-t2» (X := (TopologyByExample.Spaces.Incidence.Periodic.spectrum.total)) (Y := (Unit)))
 private theorem factBWPRTSKJIMO5 : ¬(CompactSpace (spEKWQIDHMKEQA)) :=
   propLogic6X4LPGK4BAIJ _ _ _ Shared00.factAF37O2K4XGOZ («conditional_rule.sum-compact» (X := (TopologyByExample.Spaces.Incidence.Periodic.spectrum.total)) (Y := (Unit)))
 private theorem factNMJZKWLGC4JN : ¬(TopologicalSpace.MetrizableSpace (spEKWQIDHMKEQA)) :=
@@ -1501,11 +1513,11 @@ theorem existsRow25 : ∃ X : Type, ∃ t : TopologicalSpace X, @Core.ambient X 
 -- 11111100001010000011001: sierpinski-space
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
-theorem witness54 : (TopologyByExample.RigidSpace Prop) ∧ (TopologyByExample.FiniteHomeomorphismGroup Prop) ∧ (TopologyByExample.CountableHomeomorphismGroup Prop) ∧ (TopologyByExample.AbelianHomeomorphismGroup Prop) ∧ (TopologyByExample.TorsionHomeomorphismGroup Prop) ∧ (TopologyByExample.CompactOpenHomeoGroup Prop) ∧ (¬(TopologyByExample.HomogeneousSpace Prop)) ∧ (¬(TopologyByExample.BihomogeneousSpace Prop)) ∧ (¬(TopologyByExample.StronglyTwoHomogeneousSpace Prop)) ∧ (¬(TopologyByExample.UniquelyHomogeneousSpace Prop)) ∧ (TopologyByExample.FinitelyManyOrbitsSpace Prop) ∧ (¬(TopologyByExample.OpenOrbitsSpace Prop)) ∧ (TopologyByExample.HomeomorphismFixedPointProperty Prop) ∧ (¬(TopologyByExample.StronglyLocallyHomogeneousSpace Prop)) ∧ (¬(TopologyByExample.CountableDenseHomogeneousSpace Prop)) ∧ (¬(TopologyByExample.AdmitsTopologicalGroupStructure Prop)) ∧ (¬(T1Space Prop)) ∧ (¬(T2Space Prop)) ∧ (CompactSpace Prop) ∧ (PreconnectedSpace Prop) ∧ (¬(TopologicalSpace.MetrizableSpace Prop)) ∧ (¬(DiscreteTopology Prop)) ∧ (Finite Prop) := ⟨factB75GWCR52KUL, factUWZPICPEFPGP, fact6GDMMFDNESR7, factYN2GNAL532RP, fact6CFZNOCNBKAN, factDS7XIITAPZS7, factZSA3HE55PLSN, factDXYC245C5EPT, factLATXZXZSEMB5, factIEWRV2NKMAQF, Shared00.factFQAMJXDNJTQR, factVVWO2PLXBAO2, factP43O4JUL4STO, factLIQCUXW3QU2U, factTEXDZLMHU5XQ, factTFSZV4WHF4RG, Shared00.factFZUQTQTVCIBE, Shared00.factHTMDBATKG7RS, Shared00.factUZIQASVHBG4V, Shared00.factV2SEGZ6QNXF5, Shared00.fact6YMMFVBHY2VP, Shared00.factPMOIWSQCAUFM, Shared00.factSTSGGNFX7QDY⟩
+theorem witness54 : (TopologyByExample.RigidSpace Prop) ∧ (TopologyByExample.FiniteHomeomorphismGroup Prop) ∧ (TopologyByExample.CountableHomeomorphismGroup Prop) ∧ (TopologyByExample.AbelianHomeomorphismGroup Prop) ∧ (TopologyByExample.TorsionHomeomorphismGroup Prop) ∧ (TopologyByExample.CompactOpenHomeoGroup Prop) ∧ (¬(TopologyByExample.HomogeneousSpace Prop)) ∧ (¬(TopologyByExample.BihomogeneousSpace Prop)) ∧ (¬(TopologyByExample.StronglyTwoHomogeneousSpace Prop)) ∧ (¬(TopologyByExample.UniquelyHomogeneousSpace Prop)) ∧ (TopologyByExample.FinitelyManyOrbitsSpace Prop) ∧ (¬(TopologyByExample.OpenOrbitsSpace Prop)) ∧ (TopologyByExample.HomeomorphismFixedPointProperty Prop) ∧ (¬(TopologyByExample.StronglyLocallyHomogeneousSpace Prop)) ∧ (¬(TopologyByExample.CountableDenseHomogeneousSpace Prop)) ∧ (¬(TopologyByExample.AdmitsTopologicalGroupStructure Prop)) ∧ (¬(T1Space Prop)) ∧ (¬(T2Space Prop)) ∧ (CompactSpace Prop) ∧ (PreconnectedSpace Prop) ∧ (¬(TopologicalSpace.MetrizableSpace Prop)) ∧ (¬(DiscreteTopology Prop)) ∧ (Finite Prop) := ⟨factB75GWCR52KUL, factUWZPICPEFPGP, fact6GDMMFDNESR7, factYN2GNAL532RP, fact6CFZNOCNBKAN, factDS7XIITAPZS7, factZSA3HE55PLSN, factDXYC245C5EPT, Shared00.factLATXZXZSEMB5, factIEWRV2NKMAQF, Shared00.factFQAMJXDNJTQR, factVVWO2PLXBAO2, factP43O4JUL4STO, factLIQCUXW3QU2U, factTEXDZLMHU5XQ, factTFSZV4WHF4RG, Shared00.factFZUQTQTVCIBE, Shared00.factHTMDBATKG7RS, Shared00.factUZIQASVHBG4V, Shared00.factV2SEGZ6QNXF5, Shared00.fact6YMMFVBHY2VP, Shared00.factPMOIWSQCAUFM, Shared00.factSTSGGNFX7QDY⟩
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
 theorem realises54 : Core.studyRow (Prop) = (fun i ↦ (4985919 : Nat).testBit i.val) :=
-  Core.mk_realises 4985919 (dec_true factB75GWCR52KUL) (dec_true factUWZPICPEFPGP) (dec_true fact6GDMMFDNESR7) (dec_true factYN2GNAL532RP) (dec_true fact6CFZNOCNBKAN) (dec_true factDS7XIITAPZS7) (dec_false factZSA3HE55PLSN) (dec_false factDXYC245C5EPT) (dec_false factLATXZXZSEMB5) (dec_false factIEWRV2NKMAQF) (dec_true Shared00.factFQAMJXDNJTQR) (dec_false factVVWO2PLXBAO2) (dec_true factP43O4JUL4STO) (dec_false factLIQCUXW3QU2U) (dec_false factTEXDZLMHU5XQ) (dec_false factTFSZV4WHF4RG) (dec_false Shared00.factFZUQTQTVCIBE) (dec_false Shared00.factHTMDBATKG7RS) (dec_true Shared00.factUZIQASVHBG4V) (dec_true Shared00.factV2SEGZ6QNXF5) (dec_false Shared00.fact6YMMFVBHY2VP) (dec_false Shared00.factPMOIWSQCAUFM) (dec_true Shared00.factSTSGGNFX7QDY)
+  Core.mk_realises 4985919 (dec_true factB75GWCR52KUL) (dec_true factUWZPICPEFPGP) (dec_true fact6GDMMFDNESR7) (dec_true factYN2GNAL532RP) (dec_true fact6CFZNOCNBKAN) (dec_true factDS7XIITAPZS7) (dec_false factZSA3HE55PLSN) (dec_false factDXYC245C5EPT) (dec_false Shared00.factLATXZXZSEMB5) (dec_false factIEWRV2NKMAQF) (dec_true Shared00.factFQAMJXDNJTQR) (dec_false factVVWO2PLXBAO2) (dec_true factP43O4JUL4STO) (dec_false factLIQCUXW3QU2U) (dec_false factTEXDZLMHU5XQ) (dec_false factTFSZV4WHF4RG) (dec_false Shared00.factFZUQTQTVCIBE) (dec_false Shared00.factHTMDBATKG7RS) (dec_true Shared00.factUZIQASVHBG4V) (dec_true Shared00.factV2SEGZ6QNXF5) (dec_false Shared00.fact6YMMFVBHY2VP) (dec_false Shared00.factPMOIWSQCAUFM) (dec_true Shared00.factSTSGGNFX7QDY)
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
 theorem existsRow54 : ∃ X : Type, ∃ t : TopologicalSpace X, @Core.ambient X t ∧ @Core.studyRow X t = (fun i ↦ (4985919 : Nat).testBit i.val) :=

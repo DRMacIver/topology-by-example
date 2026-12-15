@@ -8,6 +8,8 @@ module
 public import TopologyByExample.Prelude
 public import TopologyByExample.Axioms.Diamond
 public import TopologyByExample.Axioms.TowerNumber
+public import TopologyByExample.Cardinals.Sizes
+public import TopologyByExample.ForbiddenTriples.GamesExamples
 public import TopologyByExample.Operators.ClosedExtension
 public import TopologyByExample.Operators.CofinitePoint
 public import TopologyByExample.Operators.CoreDuplicateTransfers
@@ -1689,6 +1691,9 @@ example : (¬(Cardinal.continuum.{0} = Cardinal.aleph 1)) → (Cardinal.mk (Topo
 -- fortissimo-aleph-one: linearly-orderable = true
 example : ∃ o : LinearOrder (TopologyByExample.Fortissimo TopologyByExample.FortissimoCardinalities.AlephOne), @OrderTopology (TopologyByExample.Fortissimo TopologyByExample.FortissimoCardinalities.AlephOne) _ o.toPreorder :=
     TopologyByExample.BlockOrders.fortissimo
+-- fortissimo-aleph-one: strategically-k-rothberger = true
+example : TopologyByExample.CoverGames.Wins .compact .one .history (TopologyByExample.Fortissimo TopologyByExample.FortissimoCardinalities.AlephOne) :=
+    TopologyByExample.ForbiddenTriples.fortissimo_strategic_k
 -- fortissimo-aleph-one: weight-at-most-c = true
 example : TopologyByExample.WeightAtMostContinuum (TopologyByExample.Fortissimo TopologyByExample.FortissimoCardinalities.AlephOne) :=
     TopologyByExample.Fortissimo.weightAtMostContinuum (TopologyByExample.FortissimoCardinalities.alephOne_cardinal.trans_le Cardinal.aleph_one_le_continuum)
@@ -3935,6 +3940,9 @@ example : Countable (WithTopology Bool ⊤ ⊕ WithTopology Bool ⊤) :=
 -- two-indiscrete-pairs: homogeneous = true
 example : TopologyByExample.HomogeneousSpace (WithTopology Bool ⊤ ⊕ WithTopology Bool ⊤) :=
     @TopologyByExample.PolishSpaces.sum_homogeneous_of_homogeneous_self _ _ (@TopologyByExample.PolishSpaces.bihomogeneous_homogeneous _ _ (@TopologyByExample.HomeoGroups.stronglyTwoHomogeneous_bihomogeneous _ _ TopologyByExample.indiscrete_stronglyTwoHomogeneous))
+-- two-indiscrete-pairs: at-least-four-points = true
+example : 4 ≤ Cardinal.mk (WithTopology Bool ⊤ ⊕ WithTopology Bool ⊤) :=
+    by rw [TopologyByExample.Cardinals.Sizes.twoIndiscretePairs]
 -- Result two-indiscrete-pairs/kolmogorov-quotient: The Kolmogorov quotient is discrete
 noncomputable example := @TopologyByExample.IndiscreteSums.discreteTopology_separationQuotient_pairSum
 assert_standard_axioms TopologyByExample.IndiscreteSums.discreteTopology_separationQuotient_pairSum

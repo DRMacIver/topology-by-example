@@ -9,6 +9,9 @@ public import TopologyByExample.Prelude
 public import TopologyByExample.Axioms.BinarySouslinTree
 public import TopologyByExample.Axioms.Diamond
 public import TopologyByExample.Axioms.TowerNumber
+public import TopologyByExample.Cardinals.Sizes
+public import TopologyByExample.ForbiddenTriples.Cardinals
+public import TopologyByExample.ForbiddenTriples.LocalCharts
 public import TopologyByExample.Operators.ClosedExtension
 public import TopologyByExample.Operators.CofinitePoint
 public import TopologyByExample.Operators.CoreOnePointTransfers
@@ -446,6 +449,9 @@ example : (Cardinal.continuum.{0} = Cardinal.aleph 1) → (TopologyByExample.Con
 -- Case 2 of cantor-cube-omega-one/contains-beta-nat: ~ch → contains-beta-nat = false
 example : (¬(Cardinal.continuum.{0} = Cardinal.aleph 1)) → (¬(TopologyByExample.ContainsBetaNat TopologyByExample.CantorCubeOmegaOne.Space)) :=
     TopologyByExample.CantorCubeOmegaOne.not_containsBetaNat_of_ne_ch
+-- cantor-cube-omega-one: countable-pi-character = false
+example : ¬(TopologyByExample.CountablePiCharacter TopologyByExample.CantorCubeOmegaOne.Space) :=
+    TopologyByExample.ForbiddenTriples.cube_pi
 -- cantor-cube-omega-one: dyadic = true
 example : TopologyByExample.DyadicSpace TopologyByExample.CantorCubeOmegaOne.Space :=
     TopologyByExample.CantorCubeOmegaOne.dyadicSpace
@@ -1887,6 +1893,12 @@ noncomputable example : TopologicalSpace (OnePoint Prop) := inferInstance
 -- opc-sierpinski-space: connected = false
 example : ¬(PreconnectedSpace (OnePoint Prop)) :=
     TopologyByExample.CoreOnePointTransfers.not_preconnectedSpace_onePoint_sierpinski
+-- opc-sierpinski-space: at-least-three-points = true
+example : 3 ≤ Cardinal.mk (OnePoint Prop) :=
+    by rw [TopologyByExample.Cardinals.Sizes.onePointSierpinski]
+-- opc-sierpinski-space: at-least-four-points = false
+example : ¬(4 ≤ Cardinal.mk (OnePoint Prop)) :=
+    by rw [TopologyByExample.Cardinals.Sizes.onePointSierpinski]; norm_num
 -- Condition nonempty of opc-sierpinski-space
 example : Nonempty (OnePoint Prop) :=
     inferInstance
@@ -2187,6 +2199,9 @@ example : TopologyByExample.StronglyTwoHomogeneousSpace ℝ :=
 -- real-line: strongly-locally-homogeneous = true
 example : TopologyByExample.StronglyLocallyHomogeneousSpace ℝ :=
     TopologyByExample.HomeoGroups.real_slh
+-- real-line: topological-manifold-with-boundary = true
+example : TopologyByExample.LocalModels.Manifold true ℝ :=
+    TopologyByExample.ForbiddenTriples.real_manifold
 -- real-line: torsion-homeomorphism-group = false
 example : ¬(TopologyByExample.TorsionHomeomorphismGroup ℝ) :=
     TopologyByExample.HomeoGroups.real_not_torsion

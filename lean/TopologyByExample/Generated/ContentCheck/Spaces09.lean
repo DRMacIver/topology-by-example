@@ -8,6 +8,7 @@ module
 public import TopologyByExample.Prelude
 public import TopologyByExample.Axioms.Diamond
 public import TopologyByExample.Axioms.TowerNumber
+public import TopologyByExample.Cardinals.Sizes
 public import TopologyByExample.Operators.ClosedExtension
 public import TopologyByExample.Operators.CofinitePoint
 public import TopologyByExample.Operators.CoreDuplicateTransfers
@@ -281,6 +282,7 @@ public import TopologyByExample.Theorems.SigmaDiscreteBase
 public import TopologyByExample.Theorems.SigmaLocallyFiniteBase
 public import TopologyByExample.Theorems.SingularHomologyMayerVietoris
 public import TopologyByExample.Theorems.SlitCompletion
+public import TopologyByExample.Theorems.SmallCardinalities
 public import TopologyByExample.Theorems.SmallCardinalityLargeWeight
 public import TopologyByExample.Theorems.SmallClasses
 public import TopologyByExample.Theorems.SpecializationPairs
@@ -2157,6 +2159,12 @@ example : Nontrivial TopologyByExample.OmegaOneTailHalfDisc :=
     TopologyByExample.OmegaOneTailHalfDisc.nontrivial
 -- one-point-open-extension
 noncomputable example : TopologicalSpace (TopologyByExample.OpenExtension Unit) := inferInstance
+-- one-point-open-extension: subsingleton = false
+example : ¬(Subsingleton (TopologyByExample.OpenExtension Unit)) :=
+    mt Cardinal.le_one_iff_subsingleton.mpr (by rw [TopologyByExample.Cardinals.Sizes.onePointOpenExtension]; norm_num)
+-- one-point-open-extension: at-least-three-points = false
+example : ¬(3 ≤ Cardinal.mk (TopologyByExample.OpenExtension Unit)) :=
+    by rw [TopologyByExample.Cardinals.Sizes.onePointOpenExtension]; norm_num
 -- opc-cofinite-with-discrete-tail
 noncomputable example : TopologicalSpace (OnePoint TopologyByExample.CofiniteWithDiscreteTail) := inferInstance
 -- Condition nonempty of opc-cofinite-with-discrete-tail
@@ -2522,6 +2530,12 @@ example : IndiscreteTopology TopologyByExample.SampleTrivialResolutions.TwoPoint
 -- two-point-indiscrete: uniquely-homogeneous = true
 example : TopologyByExample.UniquelyHomogeneousSpace TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete :=
     TopologyByExample.SampleTrivialResolutions.twoPointIndiscrete_uniquelyHomogeneous
+-- two-point-indiscrete: subsingleton = false
+example : ¬(Subsingleton TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete) :=
+    mt Cardinal.le_one_iff_subsingleton.mpr (by rw [TopologyByExample.SmallCardinalities.pair]; norm_num)
+-- two-point-indiscrete: at-least-three-points = false
+example : ¬(3 ≤ Cardinal.mk TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete) :=
+    by rw [TopologyByExample.SmallCardinalities.pair]; norm_num
 -- Condition nonempty of two-point-indiscrete
 example : Nonempty TopologyByExample.SampleTrivialResolutions.TwoPointIndiscrete :=
     ⟨(WithTopology.equiv Bool ⊤).symm false⟩

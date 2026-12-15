@@ -39,6 +39,7 @@ public import TopologyByExample.Spaces.OddEven
 public import TopologyByExample.Spaces.OmegaOne
 public import TopologyByExample.Spaces.OmegaOnePower
 public import TopologyByExample.Spaces.Telophase
+public import TopologyByExample.Spaces.TsabanDSpace
 import TopologyByExample.Theorems.AlexandrovSpaces
 import TopologyByExample.Theorems.ArcConnectedness
 import TopologyByExample.Theorems.ArcTransfers
@@ -50,12 +51,16 @@ import TopologyByExample.Theorems.CocountableTopology
 import TopologyByExample.Theorems.CofiniteTopology
 import TopologyByExample.Theorems.CoherentOpenUnion
 import TopologyByExample.Theorems.CollectionwiseNormal
+import TopologyByExample.Theorems.CompactAbelian.ProductChars
 public import TopologyByExample.Theorems.CompactHausdorffProperties
 import TopologyByExample.Theorems.CompactPathlessCone
 import TopologyByExample.Theorems.CompactnessVariants
+import TopologyByExample.Theorems.CompletelyNormalCoherent
+import TopologyByExample.Theorems.ConeIntegers
 import TopologyByExample.Theorems.Connectedness
 import TopologyByExample.Theorems.ConnectednessExtremes
 import TopologyByExample.Theorems.CountableDispersionSet
+import TopologyByExample.Theorems.CoverGames
 import TopologyByExample.Theorems.DenseFilterExpansion
 import TopologyByExample.Theorems.DiamondScatteredQuotient
 import TopologyByExample.Theorems.Disconnectedness
@@ -70,6 +75,7 @@ import TopologyByExample.Theorems.DowkerAlephTwo.Ordinals
 import TopologyByExample.Theorems.DowkerAlephTwo.Topology
 import TopologyByExample.Theorems.Effros
 import TopologyByExample.Theorems.ExcludedPointTopologies
+import TopologyByExample.Theorems.ExtremallyDisconnectedOrder
 import TopologyByExample.Theorems.FilterAttachment
 import TopologyByExample.Theorems.FortSpaces
 import TopologyByExample.Theorems.FortissimoSpaces
@@ -96,10 +102,14 @@ import TopologyByExample.Theorems.Morita.ChibaPrzymusinskiRudin.BingSpace
 import TopologyByExample.Theorems.Morita.MichaelType
 import TopologyByExample.Theorems.OnePointWithTop
 import TopologyByExample.Theorems.OpenNatExtension
+import TopologyByExample.Theorems.OrderCountablyMetacompact
 import TopologyByExample.Theorems.PSpaces
 import TopologyByExample.Theorems.PSpacesPermanence
 import TopologyByExample.Theorems.Paracompactness
 import TopologyByExample.Theorems.PolishBiconnectedDispersion
+import TopologyByExample.Theorems.PolishBiconnectedVL.JumpStrip
+import TopologyByExample.Theorems.PolishBiconnectedVL.MarkedPoints
+import TopologyByExample.Theorems.PolishBiconnectedVL.Suspension
 import TopologyByExample.Theorems.PolishSpacesBrouwerDim
 import TopologyByExample.Theorems.PortAdjunction
 import TopologyByExample.Theorems.ProdLex
@@ -107,6 +117,7 @@ import TopologyByExample.Theorems.PrueferPart01
 import TopologyByExample.Theorems.RayExtensions
 import TopologyByExample.Theorems.Realcompact
 import TopologyByExample.Theorems.RearrangementNumber.Riemann
+import TopologyByExample.Theorems.RegularOpenAlgebra
 import TopologyByExample.Theorems.Separation
 import TopologyByExample.Theorems.SeparationQuotient
 import TopologyByExample.Theorems.SeparationVariants
@@ -116,6 +127,7 @@ import TopologyByExample.Theorems.SigmaDiscreteBase
 import TopologyByExample.Theorems.SigmaLocallyFiniteBase
 import TopologyByExample.Theorems.SingularHomologyMayerVietoris
 import TopologyByExample.Theorems.SlitCompletion
+import TopologyByExample.Theorems.SmallCardinalityLargeWeight
 public import TopologyByExample.Theorems.SmallClasses
 import TopologyByExample.Theorems.StationaryGraphTail
 import TopologyByExample.Theorems.StationaryGraphTopology
@@ -505,12 +517,18 @@ private theorem factUAJWVUDUZ6QF : LindelofSpace ℚ :=
   propLogic2ONNXVYZFURY _ _ Shared01.factPTULVT4EMLJ2 (fun _ ↦ «conditional_rule.countable-implies-lindelof» (X := (ℚ)))
 private theorem factH75TR5EQ2MNL : ¬(CountablyCompactSpace ℚ) :=
   propLogic7P4VMALEVM6E _ _ _ factUAJWVUDUZ6QF factTHHTKWQCMWS4 (fun _ _ ↦ «conditional_rule.lindelof-countably-compact-implies-compact» (X := (ℚ)))
+private theorem fact3WH3PC27NUMC : TopologyByExample.CoverGames.Wins .omega .one .sequence ℚ :=
+  propLogic2ONNXVYZFURY _ _ Shared01.factPTULVT4EMLJ2 (fun _ ↦ «conditional_rule.countable-implies-omega-rothberger» (X := (ℚ)))
+private theorem factFY2CCAXOA3G6 : TopologyByExample.CoverGames.Wins .omega .fin .sequence ℚ :=
+  propLogicOVQ5B3QYRHE2 _ _ fact3WH3PC27NUMC (fun h1 ↦ «conditional_rule.omega-rothberger-implies-omega-menger» (X := (ℚ)) (h1 := h1))
+private theorem factI3AORFO4I5VD : ¬(TopologyByExample.CoverGames.Wins .compact .fin .sequence ℚ) :=
+  propLogic2VY7WH4Z3PC5 _ _ _ _ Shared01.factHV5EBVTKVIGZ Shared01.factT6D7IK4PPD22 Shared01.factRVAMTTVJRMPG (fun _ _ h3 ↦ «conditional_rule.first-countable-regular-k-menger-implies-weakly-locally-compact» (X := (ℚ)) (h3 := h3))
+private theorem factE3OQKXVHASUG : ¬(TopologyByExample.AnticompactSpace ℚ) :=
+  propLogicT6Q6UI2ZKA6R _ _ _ factFY2CCAXOA3G6 factI3AORFO4I5VD (fun _ h2 ↦ «conditional_rule.anticompact-omega-menger-implies-k-menger» (X := (ℚ)) (h2 := h2))
 private theorem fact2YZ2OCMPAORA : ¬(DiscreteTopology ℚ) :=
   propLogicHSOW4744KAQM _ _ Shared01.factRVAMTTVJRMPG (fun _ ↦ «conditional_rule.discrete-implies-weakly-locally-compact» (X := (ℚ)))
 private theorem factJ5Z4NJCIWV2K : ¬(TopologyByExample.SequentiallyDiscreteSpace ℚ) :=
   propLogic4Y7JZ2XRXGXJ _ _ _ Shared01.factJSR36EZ2ZN2O fact2YZ2OCMPAORA (fun _ _ ↦ «conditional_rule.sequentially-discrete-frechet-urysohn-implies-discrete» (X := (ℚ)))
-private theorem factE3OQKXVHASUG : ¬(TopologyByExample.AnticompactSpace ℚ) :=
-  propLogicT6Q6UI2ZKA6R _ _ _ fact4SCEPGJRVRKA factJ5Z4NJCIWV2K (fun _ _ ↦ «conditional_rule.anticompact-t1-implies-sequentially-discrete» (X := (ℚ)))
 private theorem factRJVFYDOOHVOU : TopologyByExample.UniqueSequentialLimitsSpace (spIH7W7TIFP5KN) :=
   propLogicWZFWVUAVDWQS _ _ _ Shared01.factSPENSDOJV2B5 Shared01.fact2IYCFLSKQY3X («conditional_rule.sum-unique-sequential-limits» (X := (TopologyByExample.LongRay)) (Y := (TopologyByExample.FranklinCompact.Space)))
 private theorem factTBDVWQOTJVX2 : TopologyByExample.KCSpace (spIH7W7TIFP5KN) :=

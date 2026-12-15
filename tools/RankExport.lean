@@ -3,13 +3,13 @@ Copyright (c) 2026 David R. MacIver. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: David R. MacIver
 -/
-import TopologyByExample.Cardinals.LargePowerSingularSCH
-import TopologyByExample.Cardinals.PlateauCoverage
+import TopologyByExample.Cardinals.LargePowerSingularObstructions
+import TopologyByExample.Cardinals.SpectrumLists
 
 /-!
 # Export the Classic Six candidate and witness lists
 
-After building `TopologyByExample.Cardinals.PlateauCoverage`, run from the Lean package:
+After building the two imported modules, run from the Lean package:
 
     lake env lean --run ../tools/RankExport.lean > TopologyByExample/Generated/CardinalRanks.lean
 
@@ -48,7 +48,12 @@ private def lists : List (String × List Rank8) := [
   ("successorGaps", successorGaps),
   ("topGaps", topGaps),
   ("largePowerRanks", largePowerRanks),
-  ("mixedPowerRanks", mixedPowerRanks)]
+  ("mixedPowerRanks", mixedPowerRanks),
+  ("peakApexRanks", peakApexRanks),
+  ("peakConeRanks", peakConeRanks),
+  ("Coverage.singularGaps", Coverage.singularGaps),
+  ("Coverage.singleSuccObstructions", Coverage.singleSuccObstructions),
+  ("Coverage.doubleSuccObstructions", Coverage.doubleSuccObstructions)]
 
 private def header := "/-
 Copyright (c) 2026 David R. MacIver. All rights reserved.
@@ -57,10 +62,10 @@ Authors: David R. MacIver
 -/
 module
 
-meta import TopologyByExample.Cardinals.LargePowerSingularSCH
-meta import TopologyByExample.Cardinals.PlateauCoverage
-public import TopologyByExample.Cardinals.LargePowerSingularSCH
-public import TopologyByExample.Cardinals.PlateauCoverage
+meta import TopologyByExample.Cardinals.LargePowerSingularObstructions
+meta import TopologyByExample.Cardinals.SpectrumLists
+public import TopologyByExample.Cardinals.LargePowerSingularObstructions
+public import TopologyByExample.Cardinals.SpectrumLists
 
 /-!
 # Classic Six profiles for the site and monograph

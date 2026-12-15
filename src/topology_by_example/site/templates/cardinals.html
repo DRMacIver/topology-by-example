@@ -27,6 +27,24 @@ and filter the {{ t.ledger.rows|length }} candidates by order or hypothesis.</p>
 Two further bounds use a maximum.
 {{ cf.proof(t.namespace ~ "piWeight_eq_max_density_piCharacter", "πw = max(d, πχ)") }} and
 {{ cf.proof(t.namespace ~ "weight_le_max_card_character", "w ≤ max(ℵ₀, |X|, χ)") }}.</p>
+{% macro controls(grid, keys) %}
+<form class="cardinal-controls js-only" aria-controls="{{ grid }}">
+<label>Space <input type="search" name="query" autocomplete="off"></label>
+{% for field in ("left", "right") %}
+{% if field == "right" %}
+<label>Relation <select name="relation">
+<option value="">Any</option>
+{% for op in ["<","≤","=", "≥",">"] %}<option>{{ op }}</option>{% endfor %}
+</select></label>
+{% endif %}
+<label>{{ field|capitalize }} <select name="{{ field }}">
+{% for k in keys %}<option value="{{ loop.index0 }}"{% if (field == "left" and k == "density") or (field == "right" and k == "weight") %} selected{% endif %}>{{ t.symbols[k] }}{% if k in t.functions %} · {{ t.functions[k].name }}{% endif %}</option>{% endfor %}
+</select></label>
+{% endfor %}
+<button type="reset">Reset</button>
+<output aria-live="polite"></output>
+</form>
+{% endmacro %}
 <section id="finite">
 <h2>Finite spaces without the minimum</h2>
 <p>In a finite space each point has a least open neighbourhood. Every basis contains all
@@ -59,30 +77,34 @@ The {{ cf.proof(t.namespace ~ "Unfloored.extent_eq_mk_closed", "extent") }} coun
 On a finite T₁ space ψ is
 {{ cf.proof(t.namespace ~ "Unfloored.pseudocharacter_eq_one", "1 for two or more points") }}
 and {{ cf.proof(t.namespace ~ "Unfloored.pseudocharacter_eq_zero", "0 otherwise") }}.</p>
+{% if t.unfloored %}
+<h3 id="finite-comparison">Compare finite spaces</h3>
+<p>Each value counts the actual number required, even when it is zero.
+For a family the calculation refers to the finite example shown.
+A dash means that ψ is undefined outside T₁.</p>
+{{ controls("finite-grid", t.functions) }}
+<div class="table-scroll" role="region" aria-labelledby="finite-comparison" tabindex="0">
+<table id="finite-grid" class="detail cardinal-grid">
+<caption>Cardinal functions without the minimum of ℵ₀</caption>
+<thead><tr><th scope="col">Space</th>{% for k in t.functions %}<th scope="col">{{ cf.function_link(k, true) }}</th>{% endfor %}</tr></thead>
+<tbody>
+{% for sid in site.space_order if sid in t.unfloored %}
+{% set raw = t.unfloored[sid] %}
+<tr data-order="{{ raw.comparisons() }}"><th scope="row">{{ cf.space_name(sid) }}</th>
+{% for k in t.functions %}<td>{% if raw.values[k] is none %}<span title="Requires T₁">—</span>{% else %}<a href="{{ root }}{{ site.href('space', sid, 'cardinal-' ~ k) }}">{{ raw.values[k] }}</a>{% endif %}</td>{% endfor %}</tr>
+{% endfor %}
+</tbody></table>
+</div>
+{% endif %}
 </section>
 <section id="compare">
 <h2>Compare spaces</h2>
 <p>Choose a relation to find spaces where it holds. A bound may settle a comparison even
 when neither value is known exactly. Follow a value to its proof on the space page.
 For families, comparisons apply to the example shown.</p>
-<form class="cardinal-controls js-only">
-<label>Space <input type="search" name="query" autocomplete="off"></label>
-{% for field in ("left", "right") %}
-{% if field == "right" %}
-<label>Relation <select name="relation">
-<option value="">Any</option>
-{% for op in ["<","≤","=", "≥",">"] %}<option>{{ op }}</option>{% endfor %}
-</select></label>
-{% endif %}
-<label>{{ field|capitalize }} <select name="{{ field }}">
-{% for k in t.keys %}<option value="{{ loop.index0 }}"{% if (field == "left" and k == "density") or (field == "right" and k == "weight") %} selected{% endif %}>{{ t.symbols[k] }}{% if k in t.functions %} · {{ t.functions[k].name }}{% endif %}</option>{% endfor %}
-</select></label>
-{% endfor %}
-<button type="reset">Reset</button>
-<output aria-live="polite"></output>
-</form>
+{{ controls("cardinal-grid", t.keys) }}
 <div class="table-scroll" role="region" aria-labelledby="cardinal-caption" tabindex="0">
-<table id="cardinal-grid" class="detail">
+<table id="cardinal-grid" class="detail cardinal-grid">
 <caption id="cardinal-caption">Values and bounds for the spaces in the catalogue</caption>
 <thead><tr><th scope="col">Space</th>{% for k in t.functions %}<th scope="col">{{ cf.function_link(k, true) }}</th>{% endfor %}</tr></thead>
 <tbody>

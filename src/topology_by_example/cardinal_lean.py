@@ -41,6 +41,10 @@ def checks(c) -> list[str]:
               "example {κ : Cardinal.{u}} : ℵ₁ ≤ κ ↔ ℵ₀ < κ := Cardinal.aleph_one_le_iff",
               "example {κ : Cardinal.{u}} {n : ℕ} : κ < n + 1 ↔ κ ≤ n := Cardinal.lt_natCast_add_one_iff",
               "example : (ℵ₁ : Cardinal.{u}) ≤ 𝔠 := Cardinal.aleph_one_le_continuum",
+              "example (ch : (𝔠 : Cardinal.{0}) = ℵ₁) : (𝔠 : Cardinal.{u}) ≤ ℵ₁ :=",
+              "  (TopologyByExample.Cardinals.continuum_eq_aleph_one_of_ch ch).le",
+              "example (h : ¬ (𝔠 : Cardinal.{0}) = ℵ₁) : (ℵ₁ : Cardinal.{u}) < 𝔠 :=",
+              "  TopologyByExample.Cardinals.aleph_one_lt_continuum_of_not_ch h",
               "example : (𝔠 : Cardinal.{u}) < 2 ^ 𝔠 := Cardinal.cantor _", "end", ""]
     lines += ["example {κ : Cardinal.{u}} (hl : ℵ₁ ≤ κ) (hu : κ ≤ 𝔠) (ch : (𝔠 : Cardinal.{u}) = ℵ₁) : κ = ℵ₁ :=",
               "  le_antisymm (hu.trans ch.le) hl", ""]
@@ -50,4 +54,18 @@ def checks(c) -> list[str]:
         for a, op, b, proof in items:
             lines += [f"example{_required_binders(c, sid)} : {term(a, space)} {op} {term(b, space)} :=",
                       f"  {proof}", f"assert_standard_axioms {proof}", ""]
+    raw = cf.NS + "Unfloored."
+    for sid, entry in cf.finite_profiles(c).items():
+        space = _wrap(c.spaces[sid].lean["type"])
+        params = " ".join(map(str, entry.parameters))
+        lines += [f"-- {sid}, without the infinite floor", f"assert_standard_axioms {entry.theorem}",
+                  f"example : {raw}Profile {space} {params} := {entry.theorem}"]
+        for key in cf.FUNCTIONS:
+            n = entry.values[key]
+            if n is None:
+                continue
+            expr = term("size", space) if key == "size" else f"{raw}{key} {space}"
+            arg = " (by infer_instance)" if key == "pseudocharacter" else ""
+            lines += [f"example : {expr} = ({n} : Cardinal) := {entry.theorem}.{key}{arg}"]
+        lines.append("")
     return lines

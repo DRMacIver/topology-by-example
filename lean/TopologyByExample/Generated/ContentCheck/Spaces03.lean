@@ -9,6 +9,8 @@ public import TopologyByExample.Prelude
 public import TopologyByExample.Axioms.Diamond
 public import TopologyByExample.Axioms.SetTheoryFoundation
 public import TopologyByExample.Axioms.TowerNumber
+public import TopologyByExample.Cardinals.Sizes
+public import TopologyByExample.ForbiddenTriples.LocalTransitive
 public import TopologyByExample.Operators.ClosedExtension
 public import TopologyByExample.Operators.CofiniteRefinement
 public import TopologyByExample.Operators.CoreDuplicateTransfers
@@ -1195,6 +1197,9 @@ example : TopologyByExample.PathPreconnectedSpace TopologyByExample.FinitePoset.
 -- finite-presentation-22851dff: t0 = true
 example : T0Space TopologyByExample.FinitePoset.Pi1Cert.Examples.sample22851dffSpaceCode.Space :=
     inferInstance
+-- finite-presentation-22851dff: at-least-four-points = true
+example : 4 ≤ Cardinal.mk TopologyByExample.FinitePoset.Pi1Cert.Examples.sample22851dffSpaceCode.Space :=
+    by rw [TopologyByExample.Cardinals.Sizes.finitePresentation]; norm_num
 -- finite-support-extension-single-ultrafilter
 noncomputable example : TopologicalSpace TopologyByExample.FiniteSupportExtension.SingleFilter := inferInstance
 -- finite-support-extension-single-ultrafilter: anticompact = true
@@ -1321,6 +1326,9 @@ example : Countable (WithTopology Bool ⊤) :=
 -- indiscrete-pair: has-dispersion-point = true
 example : TopologyByExample.HasDispersionPoint (WithTopology Bool ⊤) :=
     TopologyByExample.DispersionExamples.indiscrete_pair_dispersion
+-- indiscrete-pair: uniquely-homogeneous = true
+example : TopologyByExample.UniquelyHomogeneousSpace (WithTopology Bool ⊤) :=
+    TopologyByExample.ForbiddenTriples.indiscrete_pair_uniquelyHomogeneous
 -- indiscrete-reals
 noncomputable example : TopologicalSpace (WithTopology (ℝ) ⊤) := inferInstance
 -- member indiscrete-reals of indiscrete-spaces: hypothesis nontrivial; witness X := WithTopology (ℝ) ⊤
