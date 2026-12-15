@@ -318665,7 +318665,7 @@
       "id": "TBE-OP-11193",
       "difficulty": "D1",
       "difficulty_reason": "The mathematical result is attributed to Bell and Kunen. The problem is to formalise the consistency proof.",
-      "literature_search": "I checked Hart and van Mill, Open problems on βω, p. 116 following Question 63 and the bibliography on p. 120. They report a model of Bell and Kunen with 𝔠 = ℵ_{ω₁} and local π-character ℵ₁ everywhere in ℕ*.",
+      "literature_search": "Hart and van Mill, Open problems on βω, p. 116 following Question 63, report a model of Bell and Kunen with 𝔠 = ℵ_{ω₁} and local π-character ℵ₁ everywhere in ℕ*. Their bibliography on p. 120 gives the reference.",
       "model_question": "consistent"
     },
     {
@@ -318697,7 +318697,7 @@
       "id": "TBE-OP-11194",
       "difficulty": "D4",
       "difficulty_reason": "A strict drop would have to persist across every finite power of the sequential fan with continuum many spokes. Known square principles can obstruct the drop already in the second power.",
-      "literature_search": "I checked Eda, Kada and Yuasa, The tightness about sequential fans and combinatorial properties, §§1–2, and Todorčević, Coherent Sequences, Theorem 13.8, Question 13.14 and Corollary 13.15. My search for results on tightness of products and finite powers of sequential fans did not locate an answer for this countable power.",
+      "literature_search": "The search covered Eda, Kada and Yuasa, The tightness about sequential fans and combinatorial properties, §§1–2, and Todorčević, Coherent Sequences, Theorem 13.8, Question 13.14 and Corollary 13.15. A search for results on tightness of products and finite powers of sequential fans did not locate an answer for this countable power.",
       "model_question": "consistent"
     },
     {
@@ -318728,7 +318728,7 @@
       "id": "TBE-OP-11195",
       "difficulty": "D1",
       "difficulty_reason": "An informal argument combines two choices of incomparable ultrafilters in a Sacks extension. The remaining work is a formal model construction and the calculation of both π-weights.",
-      "literature_search": "I checked Vaughan, Two spaces homeomorphic to Seq(p), and searched for π-weights of ultrafilter trees. I found no direct calculation of the pair of values. I checked the preservation results in Geschke and Quickert, On Sacks forcing and the Sacks property, Lemma 29, and Blass and Shelah, There may be simple Pℵ₁- and Pℵ₂-points and the Rudin–Keisler ordering may be downward directed, Theorem 4.1.",
+      "literature_search": "A check of Vaughan, Two spaces homeomorphic to Seq(p), and a search for π-weights of ultrafilter trees found no direct calculation of the pair of values. The search also covered the preservation results in Geschke and Quickert, On Sacks forcing and the Sacks property, Lemma 29, and Blass and Shelah, There may be simple Pℵ₁- and Pℵ₂-points and the Rudin–Keisler ordering may be downward directed, Theorem 4.1.",
       "model_question": "consistent"
     },
     {
@@ -318759,7 +318759,7 @@
       "id": "TBE-OP-11196",
       "difficulty": "D1",
       "difficulty_reason": "An informal forcing and diamond argument gives the two choices. A formal consistency certificate requires a forcing with countable approximations to the enumerations and their bounds.",
-      "literature_search": "I checked Todorčević, Coherent Sequences, §2, for the related walk recursion and searched for character calculations for Vaughan quotients and cofinalities of functions locally dominated by coherent finite-to-one sequences. I did not find a direct treatment of this variation.",
+      "literature_search": "The search covered the related walk recursion in Todorčević, Coherent Sequences, §2. Searches for character calculations for Vaughan quotients and for cofinalities of functions locally dominated by coherent finite-to-one sequences found no direct treatment of this variation.",
       "model_question": "consistent"
     },
     {
@@ -318791,7 +318791,7 @@
       "id": "TBE-OP-11197",
       "difficulty": "D1",
       "difficulty_reason": "An informal simultaneous selection argument is available. Its diagonal thinning and compatibility with the involution still need formalisation.",
-      "literature_search": "I checked Parsons, An example of a space which is countably compact whose square is countably paracompact but not countably compact, p. 351, and the survey of related constructions in Waiveris, Intersections of countably compact subspaces of βX. The Parsons variant has countable extent in the square. I found no joint treatment of these four values under the specified selection requirements."
+      "literature_search": "The search covered Parsons, An example of a space which is countably compact whose square is countably paracompact but not countably compact, p. 351, and the survey of related constructions in Waiveris, Intersections of countably compact subspaces of βX. The Parsons variant has countable extent in the square. The search found no joint treatment of these four values under the specified selection requirements."
     },
     {
       "lean_name": "TopologyByExample.OpenProblems.FrontierMined.TightNovakCharacterBound",
@@ -318822,7 +318822,7 @@
       "id": "TBE-OP-11198",
       "difficulty": "D3",
       "difficulty_reason": "Restricting a local base to the principal points only detects the old topology. A bound on the number of new neighbourhoods needed at each point remains to be found.",
-      "literature_search": "I checked Carlson, Porter and Ridderbos, On homogeneity and the H-closed property, §4, for the countable modification, Hart’s survey of βℕ for its convergence properties, and Verner, Lonely points revisited, for distinctions between accumulation by discrete and countable sets. Searches for character and pseudocharacter of countable tightness modifications did not locate a calculation for this subspace."
+      "literature_search": "The search covered Carlson, Porter and Ridderbos, On homogeneity and the H-closed property, §4, for the countable modification, Hart’s survey of βℕ for its convergence properties, and Verner, Lonely points revisited, for distinctions between accumulation by discrete and countable sets. Searches for character and pseudocharacter of countable tightness modifications did not locate a calculation for this subspace."
     },
     {
       "lean_name": "TopologyByExample.OpenProblems.FrontierMined.TightNovakCountablePseudocharacter",
@@ -318853,7 +318853,7 @@
       "id": "TBE-OP-11199",
       "difficulty": "D3",
       "difficulty_reason": "The compactness argument for the original topology uses closed neighbourhoods in βℕ. It does not apply to isolating families of open sets in the finer topology.",
-      "literature_search": "I checked Carlson, Porter and Ridderbos, On homogeneity and the H-closed property, §4, for the countable modification, Hart’s survey of βℕ for its convergence properties, and Verner, Lonely points revisited, for distinctions between accumulation by discrete and countable sets. Searches for character and pseudocharacter of countable tightness modifications did not locate a calculation for this subspace."
+      "literature_search": "The search covered Carlson, Porter and Ridderbos, On homogeneity and the H-closed property, §4, for the countable modification, Hart’s survey of βℕ for its convergence properties, and Verner, Lonely points revisited, for distinctions between accumulation by discrete and countable sets. Searches for character and pseudocharacter of countable tightness modifications did not locate a calculation for this subspace."
     }
   ],
   "legacy_points": {
