@@ -305,6 +305,21 @@ and have a non-Menger square.
   gives decidable order tests for fixed points and symmetry.
   `Theorems/FiniteKrullDimension.lean` relates Krull dimension to the specialization
   order and characterizes dimensions at most zero and at most one by singleton tests.
+  `Theorems/FiniteProducts.lean`: every product of finite spaces is Baire and coherent.
+- Homotopy groups in general and of finite spaces:
+  - `Theorems/HomotopyGroupProduct.lean`: maps induced on `HomotopyGroup`, `π_n` of a product
+    is the product, local images in products of Alexandrov-discrete spaces.
+  - `Theorems/HomotopyGroupBasePoint.lean`: change of base point along a path.
+  - `Theorems/HomotopyGroupInseparable.lean`: maps that are the identity up to inseparability,
+    products with indiscrete spaces and the Kolmogorov quotient induce isomorphisms.
+  - `Theorems/FundamentalGroupTransfer.lean`: homeomorphisms and binary products on `π₁`;
+    regrouping countable products of groups.
+  - `Slices/FiniteT0/PosetFundamentalGroupoid.lean`: the fundamental groupoid of a preorder with
+    the upper set topology is its free groupoid; `PosetGroupPresented.lean`: its vertex groups
+    are finitely presented for finite preorders; `PresentationModel.lean`: every finitely
+    presented group is such a vertex group; `FundamentalGroup.lean`: so the fundamental groups
+    of finite spaces are exactly the finitely presented groups; `HomotopyGroups.lean`: the
+    homotopy groups of finite spaces are those of finite order complexes.
 - `TopologyByExample/Slices/FiniteT0/` also holds the finite T₀ witness and bound programme
   over the 23 projected coordinates (those not about the fundamental group or homology):
   - `Constructions*.lean`: the non-Hausdorff suspension, disjoint unions and
@@ -649,6 +664,19 @@ and have a non-Menger square.
 - `TopologyByExample/Spaces/OmegaOnePower.lean`: its countable power `ℕ → OmegaOne`: ω-bounded,
   countably and sequentially compact, first countable, Hausdorff, not compact, not weakly
   locally compact, not Lindelöf, not separable; normal but not completely normal.
+- `TopologyByExample/Spaces/BabelCube.lean`: the Babel cube, the product of one copy of every
+  nonempty finite space, and the connected Babel cube, the product of the connected ones.
+  Companion files: `BabelCubeSelfSimilar.lean` (normal forms; `B ≃ₜ B^ℕ`, absorption of countable
+  products of finite spaces, open and compact open copies), `BabelCubeCantor.lean`
+  (`B ≃ₜ (ℕ → Bool) × C`, components), `BabelCubePeano.lean` (a continuous surjection from the
+  interval onto `C`), `BabelCubeUniversal.lean` (every second-countable space of size at most
+  `𝔠` embeds in `C`), `BabelCubeHomotopy.lean` (the fundamental group of a product; images of
+  local fundamental groups), `BabelCubeHomotopyGroups.lean` (`π_n` of `C` as the product of
+  those of its factors; the factor groups: every finitely presented group as `π₁`, every
+  connected finite order complex for `π_{n+1}`, each infinitely often) and
+  `BabelCubeProperties.lean` (coherent, Baire, not semiregular, not
+  extremally disconnected, no countable dispersion set; `C` arc connected and locally arc
+  connected).
 - `TopologyByExample/Spaces/BaireSpace.lean`: the Baire space `ℕ → ℕ`: second countable and
   metrizable (instances), not σ-compact, not weakly locally compact.
 - `TopologyByExample/Spaces/BellLadderBoundedSpace.lean`: the bounded part of Bell's ladder space
