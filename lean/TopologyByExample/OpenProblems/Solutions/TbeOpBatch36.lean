@@ -400,13 +400,13 @@ private lemma exists_inj_loop_in_box {a b c d : ℝ} (hab : a < b) (hcd : c < d)
          · exact hx1_ne (sub_eq_zero.mp h).symm)
   exact Subtype.ext hst
 
-private lemma arcConnected_box_prod {A : Set (I × I)} {B : Set ParticularPointNat}
+private lemma injectivelyPathConnected_box_prod {A : Set (I × I)} {B : Set ParticularPointNat}
     {a b c d : ℝ} (hab : a < b) (hcd : c < d)
     (ha0 : 0 ≤ a) (hb1 : b ≤ 1) (hc0 : 0 ≤ c) (hd1 : d ≤ 1)
     (hAbox : ∀ x : I × I, a ≤ x.1.val → x.1.val ≤ b → c ≤ x.2.val → x.2.val ≤ d → x ∈ A)
     (hAsub : ∀ x ∈ A, a ≤ x.1.val ∧ x.1.val ≤ b ∧ c ≤ x.2.val ∧ x.2.val ≤ d)
     (hnB : ppnNone ∈ B) :
-    ArcConnectedSpace ((A ×ˢ B : Set SqPPN)) := by
+    InjectivelyPathConnectedSpace ((A ×ˢ B : Set SqPPN)) := by
   refine ⟨fun ⟨⟨p₁, y₁⟩, hp₁A, hy₁B⟩ ⟨⟨p₂, y₂⟩, hp₂A, hy₂B⟩ hne ↦ ?_⟩
   have hbridge_cont := continuous_ppnBridge y₁ y₂
   have hbridge_mem : ∀ t : I,
@@ -510,18 +510,18 @@ private lemma arcConnected_box_prod {A : Set (I × I)} {B : Set ParticularPointN
       target' := Subtype.ext (Prod.ext seg.target (by simp))
     }, fun s t heq ↦ hseg_inj (congrArg (fun z : (A ×ˢ B : Set SqPPN) ↦ z.val.1) heq)⟩
 
-private lemma sqppn_arcConnected : ArcConnectedSpace SqPPN := by
-  have h : ArcConnectedSpace
+private lemma sqppn_injectivelyPathConnected : InjectivelyPathConnectedSpace SqPPN := by
+  have h : InjectivelyPathConnectedSpace
       (((univ : Set (I × I)) ×ˢ (univ : Set ParticularPointNat) : Set SqPPN)) :=
-    arcConnected_box_prod (a := 0) (b := 1) (c := 0) (d := 1) zero_lt_one zero_lt_one
+    injectivelyPathConnected_box_prod (a := 0) (b := 1) (c := 0) (d := 1) zero_lt_one zero_lt_one
       le_rfl le_rfl le_rfl le_rfl (fun _ _ _ _ _ ↦ mem_univ _)
       (fun x _ ↦ ⟨x.1.property.1, x.1.property.2, x.2.property.1, x.2.property.2⟩) (mem_univ _)
   have heq : ((univ : Set (I × I)) ×ˢ (univ : Set ParticularPointNat) : Set SqPPN) = univ :=
     univ_prod_univ
-  exact arcConnectedSpace_of_homeomorph
+  exact injectivelyPathConnectedSpace_of_homeomorph
     ((Homeomorph.setCongr heq).trans (Homeomorph.Set.univ SqPPN)) h
 
-private lemma sqppn_locallyArcConnected : LocallyArcConnectedSpace SqPPN := by
+private lemma sqppn_locallyInjectivelyPathConnected : LocallyInjectivelyPathConnectedSpace SqPPN := by
   refine ⟨fun ⟨p, y⟩ U hUo hmem ↦ ?_⟩
   rw [isOpen_prod_iff] at hUo
   obtain ⟨A, B, hAo, hBo, hpA, hyB, hAB⟩ := hUo p y hmem
@@ -547,8 +547,8 @@ private lemma sqppn_locallyArcConnected : LocallyArcConnectedSpace SqPPN := by
   have hS₂sub : S₂ ⊆ A₂ := fun x hx ↦ hball₂ (by
     rw [Metric.mem_ball, Subtype.dist_eq, Real.dist_eq, abs_lt]
     constructor <;> linarith [hx.1, hx.2])
-  --Wait: `S₁ ×ˢ S₂` is open and convex, and we can use `arcConnected_box_prod` on ANY open box?
-  -- No, `arcConnected_box_prod` needs a CLOSED box `[a', b'] × [c', d'] ⊆ S₁ ×ˢ S₂` for each pair!
+  --Wait: `S₁ ×ˢ S₂` is open and convex, and we can use `injectivelyPathConnected_box_prod` on ANY open box?
+  -- No, `injectivelyPathConnected_box_prod` needs a CLOSED box `[a', b'] × [c', d'] ⊆ S₁ ×ˢ S₂` for each pair!
   -- Even simpler: for any two points `q₁, q₂ ∈ S₁ ×ˢ S₂`, if `q₁ ≠ q₂` use straight segment;
   -- if `q₁ = q₂`, pick a tiny closed box `[a', b'] × [c', d'] ⊆ S₁ ×ˢ S₂` containing `q₁`!
   refine ⟨(S₁ ×ˢ S₂) ×ˢ B, (hS₁o.prod hS₂o).prod hBo, ⟨⟨hpS₁, hpS₂⟩, hyB⟩,
@@ -705,18 +705,18 @@ theorem tbeOp10593 : TopologyByExample.OpenProblems.FrontierMined.Curated100Fron
 
 /-- Solution to TBE-OP-10935. -/
 theorem tbeOp10935 : TopologyByExample.OpenProblems.FrontierMined.Curated100Frontier10935 :=
-  ⟨SqPPN, inferInstance, sqppn_arcConnected, sqppn_fpp, sqppn_not_countablyMetacompact⟩
+  ⟨SqPPN, inferInstance, sqppn_injectivelyPathConnected, sqppn_fpp, sqppn_not_countablyMetacompact⟩
 
 /-- Solution to TBE-OP-10936. -/
 theorem tbeOp10936 : TopologyByExample.OpenProblems.FrontierMined.Curated100Frontier10936 :=
-  ⟨SqPPN, inferInstance, sqppn_arcConnected, sqppn_fpp, sqppn_not_countablyParacompact⟩
+  ⟨SqPPN, inferInstance, sqppn_injectivelyPathConnected, sqppn_fpp, sqppn_not_countablyParacompact⟩
 
 /-- Solution to TBE-OP-11052. -/
 theorem tbeOp11052 : TopologyByExample.OpenProblems.FrontierMined.Curated100Frontier11052 :=
-  ⟨SqPPN, inferInstance, sqppn_fpp, sqppn_locallyArcConnected, sqppn_not_countablyMetacompact⟩
+  ⟨SqPPN, inferInstance, sqppn_fpp, sqppn_locallyInjectivelyPathConnected, sqppn_not_countablyMetacompact⟩
 
 /-- Solution to TBE-OP-11056. -/
 theorem tbeOp11056 : TopologyByExample.OpenProblems.FrontierMined.Curated100Frontier11056 :=
-  ⟨SqPPN, inferInstance, sqppn_fpp, sqppn_locallyArcConnected, sqppn_not_countablyParacompact⟩
+  ⟨SqPPN, inferInstance, sqppn_fpp, sqppn_locallyInjectivelyPathConnected, sqppn_not_countablyParacompact⟩
 
 end TopologyByExample.OpenProblems.Solutions.Batch36

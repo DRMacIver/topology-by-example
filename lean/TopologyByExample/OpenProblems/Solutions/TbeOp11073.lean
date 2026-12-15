@@ -28,6 +28,6 @@ namespace TopologyByExample.OpenProblems.Solutions.TbeOp11073
 countably tight. -/
 theorem curated100Frontier11073 :
     TopologyByExample.OpenProblems.FrontierMined.Curated100Frontier11073 :=
-  ⟨Space, inferInstance, mk_space, locallyArcConnectedSpace, not_countablyTightSpace⟩
+  ⟨Space, inferInstance, mk_space, locallyInjectivelyPathConnectedSpace, not_countablyTightSpace⟩
 
 end TopologyByExample.OpenProblems.Solutions.TbeOp11073

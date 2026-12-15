@@ -159,8 +159,8 @@ theorem rayFun_mem {U : Set (OnePoint E)} (hU : ∞ ∈ U) {y : E} {J : Set ℕ}
 /-! ### The space -/
 
 /-- Every neighbourhood of `∞` that is open is arc connected. -/
-theorem arcConnectedSpace_of_infty {U : Set (OnePoint E)} (hUo : IsOpen U) (hU : ∞ ∈ U) :
-    TopologyByExample.ArcConnectedSpace U := by
+theorem injectivelyPathConnectedSpace_of_infty {U : Set (OnePoint E)} (hUo : IsOpen U) (hU : ∞ ∈ U) :
+    TopologyByExample.InjectivelyPathConnectedSpace U := by
   have hK : IsClosed (((↑) : E → OnePoint E) ⁻¹' U)ᶜ := ((isOpen_iff_of_mem hU).1 hUo).1
   have havoid : ∀ y : E, (y : OnePoint E) ∈ U → ∃ J : Set ℕ, J.Finite ∧
       ∀ z : E, (∀ i ∈ J, z i = y i) → z ∉ (((↑) : E → OnePoint E) ⁻¹' U)ᶜ :=
@@ -227,8 +227,8 @@ theorem arcConnectedSpace_of_infty {U : Set (OnePoint E)} (hUo : IsOpen U) (hU :
           exact (hj this).elim
 
 /-- Products of finitely many coordinate balls are arc connected. -/
-theorem arcConnectedSpace_pi {J : Set ℕ} {x : E} {ε : ℕ → ℝ} :
-    TopologyByExample.ArcConnectedSpace
+theorem injectivelyPathConnectedSpace_pi {J : Set ℕ} {x : E} {ε : ℕ → ℝ} :
+    TopologyByExample.InjectivelyPathConnectedSpace
       (((↑) : E → OnePoint E) '' J.pi fun i ↦ Metric.ball (x i) (ε i)) := by
   refine ⟨fun p q hpq ↦ ?_⟩
   obtain ⟨_, a, ha, rfl⟩ := p
@@ -247,10 +247,10 @@ theorem arcConnectedSpace_pi {J : Set ℕ} {x : E} {ε : ℕ → ℝ} :
     exact Subtype.ext (smul_left_injective ℝ hab h)
 
 /-- The one-point compactification of `E` is locally arc connected. -/
-theorem locallyArcConnectedSpace : TopologyByExample.LocallyArcConnectedSpace (OnePoint E) := by
+theorem locallyInjectivelyPathConnectedSpace : TopologyByExample.LocallyInjectivelyPathConnectedSpace (OnePoint E) := by
   refine ⟨fun x U hU hx ↦ ?_⟩
   induction x using OnePoint.rec with
-  | infty => exact ⟨U, hU, hx, subset_rfl, arcConnectedSpace_of_infty hU hx⟩
+  | infty => exact ⟨U, hU, hx, subset_rfl, injectivelyPathConnectedSpace_of_infty hU hx⟩
   | coe x =>
     have h : ((↑) : E → OnePoint E) ⁻¹' U ∈ 𝓝 x := (hU.preimage continuous_coe).mem_nhds hx
     rw [nhds_pi, Filter.mem_pi] at h
@@ -258,7 +258,7 @@ theorem locallyArcConnectedSpace : TopologyByExample.LocallyArcConnectedSpace (O
     have hε : ∀ i, ∃ ε > 0, Metric.ball (x i) ε ⊆ t i := fun i ↦ Metric.mem_nhds_iff.1 (ht i)
     choose ε hεpos hεt using hε
     refine ⟨_, isOpen_image_coe.2 (isOpen_set_pi hJ fun i _ ↦ Metric.isOpen_ball),
-      ⟨x, fun i _ ↦ Metric.mem_ball_self (hεpos i), rfl⟩, ?_, arcConnectedSpace_pi⟩
+      ⟨x, fun i _ ↦ Metric.mem_ball_self (hεpos i), rfl⟩, ?_, injectivelyPathConnectedSpace_pi⟩
     rintro _ ⟨z, hz, rfl⟩
     exact hsub fun i hi ↦ hεt i (hz i hi)
 
@@ -282,6 +282,6 @@ theorem not_t2Space : ¬ T2Space (OnePoint E) := by
 theorem curated100Frontier8692 :
     TopologyByExample.OpenProblems.FrontierMined.Curated100Frontier8692 :=
   ⟨OnePoint E, inferInstance, TopologyByExample.OnePoint.kcSpace_of_t2_of_firstCountable,
-    locallyArcConnectedSpace, not_t2Space⟩
+    locallyInjectivelyPathConnectedSpace, not_t2Space⟩
 
 end TopologyByExample.OpenProblems.Solutions.TbeOp8692

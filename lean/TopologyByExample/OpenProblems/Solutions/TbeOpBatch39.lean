@@ -205,7 +205,7 @@ private lemma puncturedCone_simplyConnected : SimplyConnectedSpace PuncturedCone
   have : ContractibleSpace PuncturedConeOmegaOne := puncturedCone_contractible
   exact inferInstance
 
-private lemma puncturedCone_arcConnected : ArcConnectedSpace PuncturedConeOmegaOne := by
+private lemma puncturedCone_injectivelyPathConnected : InjectivelyPathConnectedSpace PuncturedConeOmegaOne := by
   refine ⟨fun a b hab ↦ ?_⟩
   rcases a with ⟨a, ha⟩
   rcases b with ⟨b, hb⟩
@@ -732,7 +732,7 @@ private lemma puncturedLongRay_not_countablyParacompact :
 
 /-- Solution to TBE-OP-9466. -/
 theorem tbeOp9466 : TopologyByExample.OpenProblems.FrontierMined.Curated100Frontier9466 :=
-  ⟨PuncturedConeOmegaOne, inferInstance, puncturedCone_arcConnected,
+  ⟨PuncturedConeOmegaOne, inferInstance, puncturedCone_injectivelyPathConnected,
     puncturedCone_locallyRelativelyCompact, puncturedCone_not_countablyParacompact⟩
 
 /-- Solution to TBE-OP-9725. -/

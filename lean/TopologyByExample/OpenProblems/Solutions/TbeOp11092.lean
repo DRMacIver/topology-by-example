@@ -29,7 +29,7 @@ open TopologyByExample.OpenProblems.FrontierMined
 /-- TBE-OP-11092: the rational comb is arc connected, has a countable dispersion set and is not
 Baire. -/
 theorem curated100Frontier11092 : Curated100Frontier11092 :=
-  ⟨RationalComb, inferInstance, RationalComb.arcConnectedSpace,
+  ⟨RationalComb, inferInstance, RationalComb.injectivelyPathConnectedSpace,
     RationalComb.hasCountableDispersionSet, RationalComb.not_baireSpace⟩
 
 end TopologyByExample.OpenProblems.Solutions.TbeOp11092

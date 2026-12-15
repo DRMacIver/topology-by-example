@@ -107,9 +107,9 @@ def restrictPath {X : Type*} [TopologicalSpace X] {V : Set X} {x y : X} (p : Pat
   target' := Subtype.ext p.target
 
 /-- A set in which any two distinct points are joined by an injective path is arc connected. -/
-theorem arcConnectedSpace_of {X : Type*} [TopologicalSpace X] {V : Set X}
+theorem injectivelyPathConnectedSpace_of {X : Type*} [TopologicalSpace X] {V : Set X}
     (h : ∀ x ∈ V, ∀ y ∈ V, x ≠ y → ∃ p : Path x y, Injective p ∧ ∀ u, p u ∈ V) :
-    TopologyByExample.ArcConnectedSpace V := by
+    TopologyByExample.InjectivelyPathConnectedSpace V := by
   refine ⟨fun x y hxy ↦ ?_⟩
   obtain ⟨p, hp, hpV⟩ := h x.val x.property y.val y.property fun h' ↦ hxy (Subtype.ext h')
   exact ⟨restrictPath p hpV, fun u v huv ↦ hp (congrArg Subtype.val huv)⟩
@@ -298,9 +298,9 @@ theorem legPath_mem_star {U : Set Space} {i s : ℝ} (hs : arm i s ∈ star U) (
     exact arm_mem_star.2 fun t' ht' ↦ arm_mem_star.1 hs t' (ht'.trans hts)
 
 /-- Stars are arc connected. -/
-theorem arcConnectedSpace_star {U : Set Space} :
-    TopologyByExample.ArcConnectedSpace (star U) := by
-  refine arcConnectedSpace_of fun x hx y hy hxy ↦ ?_
+theorem injectivelyPathConnectedSpace_star {U : Set Space} :
+    TopologyByExample.InjectivelyPathConnectedSpace (star U) := by
+  refine injectivelyPathConnectedSpace_of fun x hx y hy hxy ↦ ?_
   rcases eq_hub_or_arm x with rfl | ⟨i, a, rfl⟩ <;>
     rcases eq_hub_or_arm y with rfl | ⟨j, b, rfl⟩
   · exact absurd rfl hxy
@@ -349,16 +349,16 @@ theorem isOpen_arm_image_Ioo (i c d : ℝ) : IsOpen (arm i '' Ioo c d) := by
     exact absurd ht (arm_ne_hub i t)
 
 /-- The hedgehog is locally arc connected. -/
-theorem locallyArcConnectedSpace : TopologyByExample.LocallyArcConnectedSpace Space := by
+theorem locallyInjectivelyPathConnectedSpace : TopologyByExample.LocallyInjectivelyPathConnectedSpace Space := by
   refine ⟨fun x U hU hx ↦ ?_⟩
   rcases eq_hub_or_arm x with rfl | ⟨i, t, rfl⟩
-  · exact ⟨star U, isOpen_star hU hx, hub_mem_star U, star_subset hx, arcConnectedSpace_star⟩
+  · exact ⟨star U, isOpen_star hU hx, hub_mem_star U, star_subset hx, injectivelyPathConnectedSpace_star⟩
   · obtain ⟨ε, hε, hball⟩ := Metric.isOpen_iff.1 (hU.1 i) t hx
     refine ⟨arm i '' Ioo (t - ε) (t + ε), isOpen_arm_image_Ioo i _ _,
       ⟨t, ⟨by linarith, by linarith⟩, rfl⟩, ?_, ?_⟩
     · rintro _ ⟨r, hr, rfl⟩
       exact hball (by rw [Real.ball_eq_Ioo]; exact hr)
-    · refine arcConnectedSpace_of fun x hx y hy hxy ↦ ?_
+    · refine injectivelyPathConnectedSpace_of fun x hx y hy hxy ↦ ?_
       obtain ⟨a, ha, rfl⟩ := hx
       obtain ⟨b, hb, rfl⟩ := hy
       have hab : a ≠ b := fun h ↦ hxy (by rw [h])

@@ -41,9 +41,9 @@ variable {A : Type} [TopologicalSpace A]
 def toOrig : X A → A := fun x ↦ x
 
 /-- Arc connectedness passes to the coarser dense-open topology. -/
-theorem arcConnectedSpace [ArcConnectedSpace A] : ArcConnectedSpace (X A) := by
+theorem injectivelyPathConnectedSpace [InjectivelyPathConnectedSpace A] : InjectivelyPathConnectedSpace (X A) := by
   refine ⟨fun x y hxy => ?_⟩
-  obtain ⟨p, hp⟩ := ArcConnectedSpace.exists_injective_path (toOrig x) (toOrig y) hxy
+  obtain ⟨p, hp⟩ := InjectivelyPathConnectedSpace.exists_injective_path (toOrig x) (toOrig y) hxy
   exact ⟨p.map continuous_f, fun s t hst => hp hst⟩
 
 variable [BaireSpace A] [T1Space A]

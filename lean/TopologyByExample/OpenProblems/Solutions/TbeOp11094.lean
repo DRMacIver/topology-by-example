@@ -40,7 +40,7 @@ theorem starConvex_S : StarConvex ℝ 0 S := by
   · exact Or.inr ⟨q, by simp [hq]; ring⟩
 
 /-- `S` is arc connected. -/
-theorem arcConnectedSpace : ArcConnectedSpace S := arcConnectedSpace_of_starConvex starConvex_S
+theorem injectivelyPathConnectedSpace : InjectivelyPathConnectedSpace S := injectivelyPathConnectedSpace_of_starConvex starConvex_S
 
 /-- The pieces of the rays above height `1/(n+1)`. -/
 def piece (q : ℚ) (n : ℕ) : Set S := {x | x.val.1 = q * x.val.2 ∧ 1 / ((n : ℝ) + 1) ≤ x.val.2}
@@ -133,6 +133,6 @@ theorem not_isMeagre_univ : ¬ IsMeagre (univ : Set S) := by
 /-- `TBE-OP-11094` has a positive answer. -/
 theorem curated100Frontier11094 :
     TopologyByExample.OpenProblems.FrontierMined.Curated100Frontier11094 :=
-  ⟨S, inferInstance, arcConnectedSpace, not_isMeagre_univ, not_baireSpace⟩
+  ⟨S, inferInstance, injectivelyPathConnectedSpace, not_isMeagre_univ, not_baireSpace⟩
 
 end TopologyByExample.OpenProblems.Solutions.TbeOp11094

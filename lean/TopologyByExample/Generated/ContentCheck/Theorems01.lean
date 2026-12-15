@@ -2264,8 +2264,8 @@ example (X : Type u) [TopologicalSpace X] :
     ⟨TopologyByExample.PolishSpaces.onePoint_not_nowhereLocallyCompact, fun h ↦ by let := h; exact TopologyByExample.PolishSpaces.onePoint_hasCountableDispersionSet, fun h ↦ by let := h; exact TopologyByExample.PolishSpaces.onePoint_countableDimensional, fun h1 h2 ↦ by let := h1; let := h2; exact TopologyByExample.PolishSpaces.onePoint_embeddableInRealLine_of_discrete_countable⟩
 -- one-point-compactification-real-tvs-locally-embedded-arc-connected: One-point compactification of a non-locally-compact Hausdorff real TVS is locally connected by embedded arcs
 example (X : Type u) [TopologicalSpace X] :
-    ((TopologyByExample.RealVectorTopologySpace X) → (T2Space X) → (LocallyCompactSpace X) ∨ (TopologyByExample.EmbeddedArcs.Local (OnePoint X))) :=
-    fun h1 h2 ↦ by let := h1; let := h2; exact or_iff_not_imp_left.mpr TopologyByExample.SatW1.locallyEmbeddedArcConnected_onePoint_of_realVectorTopologySpace
+    ((TopologyByExample.RealVectorTopologySpace X) → (T2Space X) → (LocallyCompactSpace X) ∨ (TopologyByExample.LocallyArcConnectedSpace (OnePoint X))) :=
+    fun h1 h2 ↦ by let := h1; let := h2; exact or_iff_not_imp_left.mpr TopologyByExample.SatW1.locallyArcConnected_onePoint_of_realVectorTopologySpace
 -- one-point-compactification-reflects-coherent: A coherent one-point compactification has a coherent base space
 example (X : Type u) [TopologicalSpace X] :
     ((TopologyByExample.CoherentSpace (OnePoint X)) → (TopologyByExample.CoherentSpace X)) :=
