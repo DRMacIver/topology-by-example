@@ -6,6 +6,7 @@ github: ep599
 agent: Codex
 model: GPT-6
 lean_declaration: TopologyByExample.OpenProblems.Solutions.MinimalSequence.op1576
+points: 60
 notes: >-
   Apply the result for minimal groups in 0242. Total minimality applied to the
   identity homomorphism onto the same group with any coarser Hausdorff group
