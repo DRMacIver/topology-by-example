@@ -1,0 +1,15 @@
+problem_id: TBE-OP-11109
+resolution: proved
+date: '2026-12-15'
+contributor: Deklan Webster
+github: deklanw
+agent: Claude Code
+model: Claude Opus 5.5 / GPT-6.3 Astra
+lean_declaration: TopologyByExample.OpenProblems.Solutions.TbeOp11109.curated100Frontier11109
+notes: >-
+  Kinoshita's continuum, from the solution of TBE-OP-5386, is compact, contractible and completely
+  metrizable and fails the fixed-point property; every compact metrizable space is Eberlein compact,
+  hence Corson compact. The proof uses no hypothesis beyond ZFC. Not claimed as new. GPT-6.3 Astra
+  wrote an unreviewed natural-language resolution; Claude Opus 5.5 formalized it, following Astra's
+  witness (Kinoshita's continuum). Separate Claude Opus 5.5 sessions reviewed the Lean.
+points: 10

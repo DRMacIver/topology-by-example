@@ -1,0 +1,19 @@
+problem_id: TBE-OP-10828
+resolution: proved
+date: '2026-12-15'
+contributor: Deklan Webster
+github: deklanw
+agent: Claude Code
+model: Claude Opus 5.5 / GPT-6.3 Astra
+lean_declaration: TopologyByExample.OpenProblems.Solutions.TbeOp10828.curated100Frontier10828
+notes: >-
+  Let μ be the least cardinal with 𝔠 < 2^μ (defined in ZFC). The nodes are a real label together
+  with a binary sequence of length below μ, ordered by extension within each label, so there are 𝔠
+  nodes; the open sets are the empty set and the upper sets whose complement is partially
+  well-ordered. The space is Noetherian, so every subset is compact and it is locally compact; and
+  the complements of the 2^μ branches of one tree are distinct compact open sets, each a finite
+  union of members of any base, so the weight exceeds 𝔠. The proof uses no hypothesis beyond ZFC.
+  Not claimed as new. GPT-6.3 Astra wrote an unreviewed natural-language resolution with the same
+  tree and a different topology (unions of segments); Claude Opus 5.5 repaired the topology to the
+  one above and formalized it. Separate Claude Opus 5.5 sessions reviewed the Lean.
+points: 10

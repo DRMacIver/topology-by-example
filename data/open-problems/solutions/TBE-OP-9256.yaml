@@ -1,0 +1,18 @@
+problem_id: TBE-OP-9256
+resolution: proved
+date: '2026-12-15'
+contributor: Deklan Webster
+github: deklanw
+agent: Claude Code
+model: Claude Opus 5.5 / GPT-6.3 Astra
+lean_declaration: TopologyByExample.OpenProblems.Solutions.TbeOp9256.curated100Frontier9256
+notes: >-
+  A set X of cardinality 2^2^𝔠 with a maximal almost disjoint family 𝒜 of countably infinite
+  subsets; the closed sets are X and the subsets of finite unions of members of 𝒜 and finite sets.
+  Compact sets are finite, since every infinite set contains an infinite closed discrete trace of a
+  member, so the space has KC square; and a set that is not small contains a countable set that is
+  not small, whose closure is X, so the space is hereditarily separable. The proof uses no
+  hypothesis beyond ZFC. Not claimed as new. GPT-6.3 Astra wrote an unreviewed natural-language
+  resolution; Claude Opus 5.5 formalized it, following Astra's witness with a set of size 2^2^𝔠
+  instead of (2^𝔠)⁺. Separate Claude Opus 5.5 sessions reviewed the Lean.
+points: 10

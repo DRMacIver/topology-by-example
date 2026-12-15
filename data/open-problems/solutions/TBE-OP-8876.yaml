@@ -1,0 +1,19 @@
+problem_id: TBE-OP-8876
+resolution: proved
+date: '2026-12-15'
+contributor: Deklan Webster
+github: deklanw
+agent: Claude Code
+model: Claude Opus 5.5 / GPT-6.3 Astra
+lean_declaration: TopologyByExample.OpenProblems.Solutions.TbeOp8876.curated100Frontier8876
+notes: >-
+  The plane ℝ × ℝ, whose closed sets are the plane and the small sets, those with only finitely many
+  infinite vertical sections. The dense sets are the sets that are not small, so ℕ × ℕ is dense and
+  the space is separable. The complements of the tails {0} × {k, k + 1, …} form a countable open
+  cover with no point-finite open refinement, since countably many nonempty open sets share a point,
+  so the space is not countably metacompact. Permutations of the plane carrying small sets to small
+  sets in both directions are homeomorphisms, and with them every countable dense set is carried
+  onto ℕ × ℕ, so the space is countable dense homogeneous. The proof uses no hypothesis beyond ZFC.
+  Not claimed as new. GPT-6.3 Astra wrote an unreviewed natural-language resolution; Claude Opus 5.5
+  formalized it, following Astra's witness. Separate Claude Opus 5.5 sessions reviewed the Lean.
+points: 10

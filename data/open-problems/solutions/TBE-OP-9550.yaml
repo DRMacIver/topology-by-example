@@ -1,0 +1,19 @@
+problem_id: TBE-OP-9550
+resolution: proved
+date: '2026-12-15'
+contributor: Deklan Webster
+github: deklanw
+agent: Claude Code
+model: Claude Opus 5.5 / GPT-6.3 Astra
+lean_declaration: TopologyByExample.OpenProblems.Solutions.TbeOp9550.curated100Frontier9550
+notes: >-
+  ω₁, embedded in ℝ, with the topology in which a set U is open when every α ∈ U has a neighbourhood
+  consisting of the β ≤ α in a usual interval around α minus a set of countable closure not
+  containing α. It is anticompact and hereditarily separable as for the refined real line of
+  TBE-OP-9916, since every initial segment is countable, and the open initial segments form a cover
+  with no countable subcover, so it is not Lindelöf, hence not hereditarily Lindelöf. The proof uses
+  no hypothesis beyond ZFC. Not claimed as new. GPT-6.3 Astra wrote an unreviewed natural-language
+  resolution refining by deleting ranges of convergent sequences; Claude Opus 5.5 simplified the
+  topology to the one above, in which every set of countable closure can be deleted, and formalized
+  it. Separate Claude Opus 5.5 sessions reviewed the Lean.
+points: 10

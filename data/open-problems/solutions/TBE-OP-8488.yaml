@@ -1,0 +1,19 @@
+problem_id: TBE-OP-8488
+resolution: proved
+date: '2026-12-15'
+contributor: Deklan Webster
+github: deklanw
+agent: Claude Code
+model: Claude Opus 5.5 / GPT-6.3 Astra
+lean_declaration: TopologyByExample.OpenProblems.Solutions.TbeOp8488.curated100Frontier8488
+notes: >-
+  With F the Knaster–Kuratowski fan, p its apex and d(z) the distance to p, the subspace of F × ℝ of
+  the points (z, d(z) q) with q rational: copies of the fan for the rational slopes glued at their
+  apex. It is metrizable, hence completely regular; each copy is connected and contains the apex, so
+  the space is connected, and removing the apex leaves a totally disconnected set, so the apex is a
+  dispersion point; and each copy is closed and nowhere dense, so the space is meagre in itself. The
+  proof uses no hypothesis beyond ZFC. Not claimed as new. GPT-6.3 Astra wrote an unreviewed
+  natural-language resolution; Claude Opus 5.5 formalized it, following Astra's witness (rationally
+  many copies of the Knaster–Kuratowski fan sharing the apex), realised as the subspace above of the
+  fan times ℝ. Separate Claude Opus 5.5 sessions reviewed the Lean.
+points: 10

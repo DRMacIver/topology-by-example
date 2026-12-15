@@ -1,0 +1,16 @@
+problem_id: TBE-OP-9363
+resolution: proved
+date: '2026-12-15'
+contributor: Deklan Webster
+github: deklanw
+agent: Claude Code
+model: Claude Opus 5.5 / GPT-6.3 Astra
+lean_declaration: TopologyByExample.OpenProblems.Solutions.TbeOp9363.curated100Frontier9363
+notes: >-
+  The product of continuum many real lines is a topological group and a real topological vector
+  space, hence contractible. Countably many neighbourhoods of zero restrict only countably many
+  coordinates, so the closed set {0} is not a Gδ set and the space is not perfectly normal. The
+  proof uses no hypothesis beyond ZFC. Not claimed as new. GPT-6.3 Astra wrote an unreviewed
+  natural-language resolution; Claude Opus 5.5 formalized it, following Astra's witness. Separate
+  Claude Opus 5.5 sessions reviewed the Lean.
+points: 10
