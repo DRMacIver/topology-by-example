@@ -1,0 +1,19 @@
+problem_id: TBE-OP-10792
+resolution: proved
+date: '2026-12-15'
+contributor: Deklan Webster
+github: deklanw
+agent: Claude Code
+model: Claude Opus 5.5 / GPT-6.3 Astra
+lean_declaration: TopologyByExample.OpenProblems.Solutions.TbeOp10792.curated100Frontier10792
+notes: >-
+  The convex set X of pairs (g, h) in (List Bool → ℝ) × ((ℕ → Bool) → ℝ), with the product topology,
+  such that g converges to h(s) along the prefixes of every branch s of the binary tree. It is
+  locally connected; its first projection is a continuous injection into a metrizable space, so it
+  is submetrizable; and 0 lies in the closure of the set of pairs with h = 1 at all but finitely
+  many branches but not in the closure of any countable subset of it, so X does not have countable
+  tightness. The proof uses no hypothesis beyond ZFC. Not claimed as new. GPT-6.3 Astra wrote an
+  unreviewed natural-language resolution with the cube [0,1]^ω₁, which is compact and not
+  metrizable, hence not submetrizable; Claude Opus 5.5 repaired it with the witness above and
+  formalized it. Separate Claude Opus 5.5 sessions reviewed the Lean.
+points: 10

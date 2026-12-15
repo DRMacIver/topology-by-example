@@ -1,0 +1,17 @@
+problem_id: TBE-OP-10663
+resolution: disproved
+date: '2026-12-15'
+contributor: Deklan Webster
+github: deklanw
+agent: Claude Code
+model: Claude Opus 5.5 / GPT-6.3 Astra
+lean_declaration: TopologyByExample.OpenProblems.Solutions.TbeOp10663.not_curated100Frontier10663
+notes: >-
+  Every compact hereditarily Lindelöf space is sequentially compact, with no separation axiom: by
+  Zorn's lemma on almost-decreasing chains of infinite sets of indices along which the cluster sets
+  strictly decrease, hereditary Lindelöfness gives a set A of indices whose cluster set does not
+  shrink on infinite subsets, and the sequence converges along A to any of its cluster points. The
+  proof uses no hypothesis beyond ZFC. Not claimed as new. GPT-6.3 Astra wrote an unreviewed
+  natural-language resolution; Claude Opus 5.5 formalized it, following Astra's argument with Zorn's
+  lemma in place of a recursion on ω₁. Separate Claude Opus 5.5 sessions reviewed the Lean.
+points: 10
