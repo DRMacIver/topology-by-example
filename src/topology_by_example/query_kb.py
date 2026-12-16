@@ -28,17 +28,32 @@ from .content import (
     substitute,
 )
 from .content_lean import (
-    CLASS_EXPR_RE,
     FAMILY_CLASS_RE,
     LEAN_DIR,
     _DOTTED_REF_RE,
     _TBE_REF_RE,
-    _cond_name,
-    _family_value_proof,
     _hand_written_index,
-    _proof,
 )
+from .mathlib_crosswalk import CLASS_EXPR_RE
 from .query_relations import CONCRETE_RELATIONS, RELATIONAL_TRANSFERS
+
+
+def _proof(lean: str, lean_proof: str | None) -> str:
+    if lean_proof is not None:
+        return lean_proof
+    return "inferInstance" if lean == "instance" else lean
+
+
+def _cond_name(cid: str) -> str:
+    return "h_" + cid.replace("-", "_")
+
+
+def _family_value_proof(f, v) -> str:
+    proof = _proof(v.lean, v.lean_proof)
+    if v.lean_proof is None and v.lean != "instance":
+        explicit = [_cond_name(x) for x in v.when if not FAMILY_CLASS_RE.match(f.conditions[x].lean)]
+        proof = " ".join([proof] + explicit)
+    return proof
 
 KB_VERSION = 1
 

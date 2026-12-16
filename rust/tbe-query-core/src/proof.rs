@@ -1125,7 +1125,7 @@ pub fn proof_from_contradiction(
             match reason {
                 CardReason::BuiltinOrder { desc, lean } => {
                     if lean.contains("CardinalCharacteristics") || lean.contains("towerNumber") {
-                        imports.insert("TopologyByExample.Axioms.SetTheoryFoundation".to_string());
+                        imports.insert("TopologyByExample.Axioms.ConsolidatedPart02".to_string());
                     }
                     let lean_lines = if !lean.contains(" _")
                         && !lean.starts_with("by ")
@@ -1365,7 +1365,7 @@ fn collect_card_imports(expr: &CardExpr, kb: &KbIndex, imports: &mut BTreeSet<St
                 id.as_str(),
                 "bounding" | "dominating" | "splitting" | "tower" | "pseudoIntersection"
             ) {
-                imports.insert("TopologyByExample.Axioms.SetTheoryFoundation".to_string());
+                imports.insert("TopologyByExample.Axioms.ConsolidatedPart02".to_string());
             }
         }
         CardExpr::Nat { .. } | CardExpr::Var { .. } => {}

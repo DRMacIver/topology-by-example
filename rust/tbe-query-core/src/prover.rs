@@ -1677,7 +1677,7 @@ impl<'a> ProverState<'a> {
                         render_space_english(source, self.kb)
                     ),
                     lean_term: "TopologyByExample.AlexandroffDuplicate.exists_isClosedEmbedding".to_string(),
-                    imports: vec!["TopologyByExample.Operators.AlexandroffDuplicate".to_string()],
+                    imports: vec!["TopologyByExample.Spaces.General.Bundle01".to_string()],
                     cited_theorems: Vec::new(),
                     cited_spaces: Vec::new(),
                 });
@@ -1694,7 +1694,7 @@ impl<'a> ProverState<'a> {
                     } else {
                         "⟨TopologyByExample.UniformCone.base, TopologyByExample.UniformCone.isEmbedding_base⟩".to_string()
                     },
-                    imports: vec!["TopologyByExample.Theorems.UniformCone".to_string()],
+                    imports: vec!["TopologyByExample.Theorems.MetricAndDimension.Bundle01".to_string()],
                     cited_theorems: Vec::new(),
                     cited_spaces: Vec::new(),
                 });
@@ -1711,7 +1711,7 @@ impl<'a> ProverState<'a> {
                     } else {
                         "⟨TopologyByExample.ClosedExtension.some, TopologyByExample.ClosedExtension.isEmbedding_some⟩".to_string()
                     },
-                    imports: vec!["TopologyByExample.Operators.ClosedExtension".to_string()],
+                    imports: vec!["TopologyByExample.Operators.ConsolidatedPart01".to_string()],
                     cited_theorems: Vec::new(),
                     cited_spaces: Vec::new(),
                 });
@@ -1728,7 +1728,7 @@ impl<'a> ProverState<'a> {
                     } else {
                         "⟨TopologyByExample.OpenExtension.some, TopologyByExample.OpenExtension.isEmbedding_some⟩".to_string()
                     },
-                    imports: vec!["TopologyByExample.Operators.OpenExtension".to_string()],
+                    imports: vec!["TopologyByExample.Operators.ConsolidatedPart02".to_string()],
                     cited_theorems: Vec::new(),
                     cited_spaces: Vec::new(),
                 });
@@ -1741,7 +1741,7 @@ impl<'a> ProverState<'a> {
                         render_space_english(source, self.kb)
                     ),
                     lean_term: "⟨fun x _ => x, TopologyByExample.countablePower_diagonal_isEmbedding⟩".to_string(),
-                    imports: vec!["TopologyByExample.Theorems.CountablePower".to_string()],
+                    imports: vec!["TopologyByExample.Operators.ConsolidatedPart01".to_string()],
                     cited_theorems: vec!["countable-power-diagonal-embedding".to_string()],
                     cited_spaces: Vec::new(),
                 });
@@ -1905,7 +1905,7 @@ impl<'a> ProverState<'a> {
                         render_space_english(target, self.kb)
                     ),
                     lean_term: "⟨TopologyByExample.AlexandroffDuplicate.proj, TopologyByExample.AlexandroffDuplicate.continuous_proj, TopologyByExample.AlexandroffDuplicate.surjective_proj⟩".to_string(),
-                    imports: vec!["TopologyByExample.Operators.AlexandroffDuplicate".to_string()],
+                    imports: vec!["TopologyByExample.Spaces.General.Bundle01".to_string()],
                     cited_theorems: Vec::new(),
                     cited_spaces: Vec::new(),
                 });
