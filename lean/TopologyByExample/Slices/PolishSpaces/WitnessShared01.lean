@@ -691,7 +691,6 @@ theorem factG3RFBMITES34 : ¬(TopologyByExample.HasIsolatedPoint Circle) :=
   propLogic27A7SAUGIGCQ _ _ factEXYMZTG23734 (fun h1 ↦ «conditional_rule.locally-one-euclidean-implies-not-has-isolated-point» (X := (Circle)) (h1 := h1))
 theorem fact3YBNUIIUYUH2 : TopologyByExample.HomogeneousSpace Circle :=
   propLogic2ONNXVYZFURY _ _ factO3ML7JGPAGWD (fun _ ↦ «conditional_rule.bihomogeneous-implies-homogeneous» (X := (Circle)))
-theorem factKVUTGW7ZLQ3D : TopologyByExample.LocallyArcConnectedSpace Circle := TopologyByExample.locallyArcConnectedSpace_circle
 theorem factK6TBV6VPJPSI : LocallyCompactSpace Circle :=
   propLogicIRMZMUXRMMDI _ _ _ factBWDBZK2R3JOV factZDGZINGKFVX6 (fun _ _ ↦ «conditional_rule.cw-complex-compact-implies-locally-compact» (X := (Circle)))
 theorem factBAXPULWZJPXK : LocallyConnectedSpace Circle :=
@@ -704,8 +703,10 @@ theorem factK6VRVHNZ5WVX : ¬(TopologyByExample.NowhereLocallyCompactSpace Circl
 theorem factYXUGHMYWRI77 : ¬(TopologyByExample.PunctiformSpace Circle) := TopologyByExample.PolishSpaces.circle_not_punctiform
 theorem fact5L5GDQRN34BW : ¬(TopologyByExample.RigidSpace Circle) :=
   propLogicBTI3WTX5LYSO _ _ factGLFI637JXYDA (fun _ ↦ «conditional_rule.rigid-implies-finite-homeomorphism-group» (X := (Circle)))
+theorem factQXCBVKXH47MD : ¬(ZeroDimensionalSpace Circle) :=
+  propLogicTEYAXXKZ7HJ4 _ _ _ _ factZDGZINGKFVX6 factIY3QLZ5QH3WA factHX7DJF3KQS3K (fun _ _ _ ↦ «conditional_rule.compact-t2-metrizable-zero-dimensional-implies-linearly-orderable» (X := (Circle)))
 theorem factS7TSYJ6LNJIU : ¬(TopologyByExample.ScatteredSpace Circle) :=
-  propLogicHXGCY2TARWSJ _ _ _ factKVUTGW7ZLQ3D factUJDPTQDS4S74 (fun _ _ ↦ «conditional_rule.locally-arc-connected-scattered-implies-discrete» (X := (Circle)))
+  propLogicYBXLQPAK6EFF _ _ _ factIY3QLZ5QH3WA factQXCBVKXH47MD (fun _ _ ↦ «conditional_rule.scattered-metrizable-implies-zero-dimensional» (X := (Circle)))
 theorem factTEVRI4M5X6D6 : SigmaCompactSpace Circle :=
   propLogic2ONNXVYZFURY _ _ factZDGZINGKFVX6 (fun _ ↦ «conditional_rule.compact-implies-sigma-compact» (X := (Circle)))
 theorem factOVXCWNN4WN4W : T1Space Circle :=
@@ -715,17 +716,15 @@ theorem factSBM5QDAJRNIY : ¬(TotallyDisconnectedSpace Circle) :=
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
 theorem conditionTDZT5IY3ECRS : Nonempty Circle := by
-  have h377 : Nonempty Circle := TopologyByExample.Circle.nonempty
-  exact h377
+  have h379 : Nonempty Circle := TopologyByExample.Circle.nonempty
+  exact h379
 theorem factE5O74DQ6ZXEW : ¬(TopologyByExample.TotallyPathDisconnectedSpace Circle) :=
-  have _h378 : Nonempty Circle := conditionTDZT5IY3ECRS
+  have _h380 : Nonempty Circle := conditionTDZT5IY3ECRS
   propLogicMWKKQGY7A2YT _ _ factZBOTCV46LJ37 (fun _ ↦ «conditional_rule.nonempty-totally-path-disconnected-implies-not-euler-characteristic-zero» (X := (Circle)))
 theorem fact53BZCRRL74LC : ¬(TotallySeparatedSpace Circle) :=
   propLogicBTI3WTX5LYSO _ _ factSBM5QDAJRNIY (fun _ ↦ «conditional_rule.totally-separated-implies-totally-disconnected» (X := (Circle)))
 theorem factWDQNWTA3PCSZ : TopologyByExample.WeaklyInfiniteDimensionalSpace Circle :=
   propLogicIRMZMUXRMMDI _ _ _ factQ6GHHWLBBBGU fact7LX3FDBDA6J2 (fun _ _ ↦ «conditional_rule.normal-finite-dimensional-implies-weakly-infinite-dimensional» (X := (Circle)))
-theorem factQXCBVKXH47MD : ¬(ZeroDimensionalSpace Circle) :=
-  propLogicKOVK2WMUSBS6 _ _ _ _ _ factZDGZINGKFVX6 factWAWTMTDH57HF factIY3QLZ5QH3WA factHX7DJF3KQS3K (fun _ _ _ _ ↦ «conditional_rule.compact-t2-metrizable-zero-dimensional-implies-linearly-orderable» (X := (Circle)))
 theorem factUDBW52A4RULK : ¬(CompactSpace (Set.Ico (0 : ℝ) 1)) := TopologyByExample.HalfOpenInterval.not_compactSpace
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.

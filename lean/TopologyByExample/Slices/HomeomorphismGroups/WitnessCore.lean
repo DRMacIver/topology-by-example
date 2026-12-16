@@ -72,6 +72,7 @@ import TopologyByExample.Theorems.CompactAbelianFinite
 import TopologyByExample.Theorems.CompactBiconnectedObstructions
 import TopologyByExample.Theorems.CompactGroupCcc
 import TopologyByExample.Theorems.CompactHausdorffBatch3Transfers
+import TopologyByExample.Theorems.CompactHausdorffBatch4ZfcTheorems
 import TopologyByExample.Theorems.CompactHausdorffClasses
 import TopologyByExample.Theorems.CompactHausdorffClassicalTheorems
 import TopologyByExample.Theorems.CompactHausdorffCore
@@ -887,11 +888,6 @@ theorem propLogicWXQKIVGF57I7 (P1 P2 P3 : Prop) : (¬(P3)) → (P1) → ((P2) �
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
 theorem propLogicQWYIEXF7PNPU (P1 P2 P3 : Prop) : (¬(P3)) → (P2) → ((((P3) → (P1) → (P2)) ∧ ((P2) → (P1) → (P3)))) → (¬(P1)) := by
-  classical
-  tauto
-set_option maxHeartbeats 0 in
--- The generated table or proof scales with the selected finite theory and witness inventory.
-theorem propLogicGTTHNNUEFQ6E (P1 P2 P3 : Prop) : (¬(P3)) → (P2) → ((P1) → (¬(P3)) → (¬(P2))) → (¬(P1)) := by
   classical
   tauto
 set_option maxHeartbeats 0 in
@@ -2499,6 +2495,14 @@ set_option maxHeartbeats 0 in
 theorem «conditional_rule.compact-t2-implies-compact-open-homeo-group» (X : Type _) [TopologicalSpace X] [CompactSpace X] [T2Space X] :
     TopologyByExample.CompactOpenHomeoGroup X :=
   TopologyByExample.HomeoGroups.compact_t2_compactOpenHomeoGroup
+
+-- Retain uniform template binders, including unused topology instances for cardinality rules.
+set_option maxHeartbeats 0 in
+-- The generated table or proof scales with the selected finite theory and witness inventory.
+@[nolint unusedArguments]
+theorem «conditional_rule.compact-t2-metrizable-zero-dimensional-implies-linearly-orderable» (X : Type _) [TopologicalSpace X] [CompactSpace X] [TopologicalSpace.MetrizableSpace X] [ZeroDimensionalSpace X] :
+    ∃ o : LinearOrder X, @OrderTopology X _ o.toPreorder :=
+  TopologyByExample.CompactHausdorff.compact_t2_metrizable_zeroDimensional_linearlyOrderable
 
 -- Retain uniform template binders, including unused topology instances for cardinality rules.
 set_option maxHeartbeats 0 in

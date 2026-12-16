@@ -149,7 +149,7 @@ private theorem bump [CompletelyRegularSpace X] {A B : Set X} (ha : A.Countable)
   obtain ⟨_, ⟨y, rfl⟩, hy⟩ := (Set.ext_iff.mp hk x).mp hn
   exact disjoint_left.mp (hd y) hy h
 
-private theorem avoid [CompactSpace X] [T2Space X] {p q : StoneCechRemainder}
+private theorem avoid {p q : StoneCechRemainder}
     (hq : IsWeakPPoint q) {f g : Ultrafilter ℕ → X} (hf : IsEmbedding f) (hg : IsEmbedding g)
     (he : f p.val = g q.val) (h : g q.val ∉ closure (points f ∩ points g)) :
     f p.val ∈ closure (points f \ range g) := by

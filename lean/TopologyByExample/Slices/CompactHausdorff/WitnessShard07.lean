@@ -563,7 +563,7 @@ private theorem factMKPW5XQMTYOX : ZeroDimensionalSpace (OnePoint (ℕ)) :=
 private theorem factUHHD64SALN2R : ZeroDimensionalSpace (spLZ3EXCPP3YSG) :=
   propLogicZ5QG5UVBVFQI _ _ _ Shared00.fact7VR2GSCPEPBW factMKPW5XQMTYOX (fun _ _ ↦ «conditional_rule.product-zero-dimensional.forward» (X := (TopologyByExample.DoubleArrow)) (Y := (OnePoint (ℕ))))
 private theorem factDDOEUKBJ7RVR : ¬(TopologicalSpace.MetrizableSpace (spLZ3EXCPP3YSG)) :=
-  propLogicY2QE5RUJSBAF _ _ _ _ _ factAQ7VRR5H6UAQ factUSKYHPAAZ2YF factUHHD64SALN2R factCMEBLU7KVZJM (fun _ _ _ _ ↦ «conditional_rule.compact-t2-metrizable-zero-dimensional-implies-linearly-orderable» (X := (spLZ3EXCPP3YSG)))
+  propLogicIKPKEEQQCJIO _ _ _ _ factAQ7VRR5H6UAQ factUHHD64SALN2R factCMEBLU7KVZJM (fun _ _ _ ↦ «conditional_rule.compact-t2-metrizable-zero-dimensional-implies-linearly-orderable» (X := (spLZ3EXCPP3YSG)))
 private theorem factDA5EWWZ2Q4L7 : TopologicalSpace.SeparableSpace ℕ :=
   propLogic2ONNXVYZFURY _ _ factHOXYCXMPGV2K (fun _ ↦ «conditional_rule.countable-implies-separable» (X := (ℕ)))
 private theorem fact233J6M3KDARZ : TopologicalSpace.SeparableSpace (OnePoint (ℕ)) :=

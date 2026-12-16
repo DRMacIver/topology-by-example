@@ -107,7 +107,6 @@ import TopologyByExample.Theorems.LinkedFilterRecursion
 import TopologyByExample.Theorems.LocalHomotopy
 import TopologyByExample.Theorems.LocalOrder
 import TopologyByExample.Theorems.LowerSetTopology
-import TopologyByExample.Theorems.ManifoldArcs
 import TopologyByExample.Theorems.Metacompactness
 import TopologyByExample.Theorems.Morita.Balogh.Basic
 import TopologyByExample.Theorems.Morita.Balogh.Omega1Top
@@ -346,11 +345,9 @@ private theorem factSSW7ERWTSJN2 : ¬(TotallySeparatedSpace (spUK5C3552GAWH)) :=
   propLogicFV2LFWBCLOWO _ _ _ factDTLY32HKDJDC («conditional_rule.sum-totally-separated» (X := (TopologyByExample.DiscreteRationalExtension)) (Y := (TopologyByExample.RealProjectivePlane)))
 private theorem factWCEZ64E6GAFB : CompactSpace TopologyByExample.RealProjectivePlane := TopologyByExample.RealProjectivePlane.compactSpace
 private theorem fact76G2R5JBCNO3 : TopologicalSpace.MetrizableSpace TopologyByExample.RealProjectivePlane := TopologyByExample.RealProjectivePlane.metrizableSpace
-private theorem fact7H52UQXH75RB : T2Space TopologyByExample.RealProjectivePlane :=
-  propLogic2ONNXVYZFURY _ _ fact76G2R5JBCNO3 (fun _ ↦ «conditional_rule.metrizable-implies-t2» (X := (TopologyByExample.RealProjectivePlane)))
 private theorem factZTF53MYVPP3I : ¬(∃ o : LinearOrder TopologyByExample.RealProjectivePlane, @OrderTopology TopologyByExample.RealProjectivePlane _ o.toPreorder) := TopologyByExample.CompactHausdorff.realProjectivePlane_not_linearlyOrderable
 private theorem factL4BEW6UNW4JV : ¬(ZeroDimensionalSpace TopologyByExample.RealProjectivePlane) :=
-  propLogicKOVK2WMUSBS6 _ _ _ _ _ factWCEZ64E6GAFB fact7H52UQXH75RB fact76G2R5JBCNO3 factZTF53MYVPP3I (fun _ _ _ _ ↦ «conditional_rule.compact-t2-metrizable-zero-dimensional-implies-linearly-orderable» (X := (TopologyByExample.RealProjectivePlane)))
+  propLogicTEYAXXKZ7HJ4 _ _ _ _ factWCEZ64E6GAFB fact76G2R5JBCNO3 factZTF53MYVPP3I (fun _ _ _ ↦ «conditional_rule.compact-t2-metrizable-zero-dimensional-implies-linearly-orderable» (X := (TopologyByExample.RealProjectivePlane)))
 private theorem factTPFJZAT5OLUA : ¬(ZeroDimensionalSpace (spUK5C3552GAWH)) :=
   propLogicFV2LFWBCLOWO _ _ _ factL4BEW6UNW4JV («conditional_rule.sum-zero-dimensional» (X := (TopologyByExample.DiscreteRationalExtension)) (Y := (TopologyByExample.RealProjectivePlane)))
 private theorem factWK5ZLMDFEDYO : SecondCountableTopology TopologyByExample.DiscreteRationalExtension := TopologyByExample.DiscreteRationalExtension.secondCountableTopology
@@ -399,11 +396,11 @@ private theorem factT6AZR2K6TSDG : PreconnectedSpace TopologyByExample.RealProje
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
 private theorem conditionXARRASWL76A2 : Nontrivial TopologyByExample.RealProjectivePlane := by
-  have h144 : Nontrivial TopologyByExample.RealProjectivePlane := TopologyByExample.RealProjectivePlane.nontrivial
-  exact h144
+  have h142 : Nontrivial TopologyByExample.RealProjectivePlane := TopologyByExample.RealProjectivePlane.nontrivial
+  exact h142
 private theorem factNE2ZDUQ65MUV : ¬(TopologyByExample.HomogeneousSpace (spUK5C3552GAWH)) :=
-  have _h143 : Nonempty TopologyByExample.DiscreteRationalExtension := conditionADMZ2D6TFRD7
-  have _h145 : Nontrivial TopologyByExample.RealProjectivePlane := conditionXARRASWL76A2
+  have _h141 : Nonempty TopologyByExample.DiscreteRationalExtension := conditionADMZ2D6TFRD7
+  have _h143 : Nontrivial TopologyByExample.RealProjectivePlane := conditionXARRASWL76A2
   propLogic2SRODWGQ4IPO _ _ _ _ _ _ _ _ _ _ _ factRZX3WWNR35MC factT6AZR2K6TSDG («conditional_rule.sum-td-connected-symmetry» (X := (TopologyByExample.DiscreteRationalExtension)) (Y := (TopologyByExample.RealProjectivePlane)))
 private theorem factSJHVQIFZ2XLH : ¬(TopologyByExample.BihomogeneousSpace (spUK5C3552GAWH)) :=
   propLogicHSOW4744KAQM _ _ factNE2ZDUQ65MUV (fun _ ↦ «conditional_rule.bihomogeneous-implies-homogeneous» (X := (spUK5C3552GAWH)))
@@ -414,8 +411,8 @@ private theorem factI3P4TJEE6JYA : TopologicalSpace.SeparableSpace TopologyByExa
   propLogicIRMZMUXRMMDI _ _ _ factB2Y7EOFMGUHM factWCEZ64E6GAFB (fun _ _ ↦ «conditional_rule.cw-complex-compact-implies-separable» (X := (TopologyByExample.RealProjectivePlane)))
 private theorem factJK6SN7ZTLYUM : ¬(TopologyByExample.CountableDenseHomogeneousSpace TopologyByExample.DiscreteRationalExtension) := TopologyByExample.PolishSpaces.discreteRationalExtension_not_countableDenseHomogeneous
 private theorem factWTIHO3MR4XU5 : ¬(TopologyByExample.CountableDenseHomogeneousSpace (spUK5C3552GAWH)) :=
-  have _h154 : Nonempty TopologyByExample.DiscreteRationalExtension := conditionADMZ2D6TFRD7
-  have _h155 : Nontrivial TopologyByExample.RealProjectivePlane := conditionXARRASWL76A2
+  have _h152 : Nonempty TopologyByExample.DiscreteRationalExtension := conditionADMZ2D6TFRD7
+  have _h153 : Nontrivial TopologyByExample.RealProjectivePlane := conditionXARRASWL76A2
   propLogicSDI2L3E2SAZN _ _ _ _ _ _ _ _ _ _ _ factD5TACKORBAZ5 factI3P4TJEE6JYA factRZX3WWNR35MC factT6AZR2K6TSDG factJK6SN7ZTLYUM («conditional_rule.sum-td-connected-symmetry» (X := (TopologyByExample.DiscreteRationalExtension)) (Y := (TopologyByExample.RealProjectivePlane)))
 private theorem fact3JEYA25SEC6U : ¬(TopologyByExample.AdmitsTopologicalGroupStructure (spUK5C3552GAWH)) :=
   propLogicHSOW4744KAQM _ _ factSJHVQIFZ2XLH (fun _ ↦ «conditional_rule.admits-topological-group-structure-implies-bihomogeneous» (X := (spUK5C3552GAWH)))
@@ -427,15 +424,15 @@ private theorem factNHMKGQC5SRHP : ¬(TopologyByExample.AsphericalSpace (spUK5C3
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
 private theorem factJM6KWIAE7PLC : ¬(∃ o : LinearOrder (spUK5C3552GAWH), @OrderTopology (spUK5C3552GAWH) _ o.toPreorder) := by
-  have h164 : (∃ o : LinearOrder (spUK5C3552GAWH), @OrderTopology (spUK5C3552GAWH) _ o.toPreorder) → (TopologyByExample.AsphericalSpace (spUK5C3552GAWH)) := by
+  have h162 : (∃ o : LinearOrder (spUK5C3552GAWH), @OrderTopology (spUK5C3552GAWH) _ o.toPreorder) → (TopologyByExample.AsphericalSpace (spUK5C3552GAWH)) := by
     clear * -
     let X : Type _ := spUK5C3552GAWH
     intro h1
     first
     | exact («conditional_rule.linearly-orderable-implies-aspherical» (X := X) (h1 := h1) : TopologyByExample.AsphericalSpace (spUK5C3552GAWH))
     | exact («conditional_rule.linearly-orderable-implies-aspherical» (X := X) (h1 := ⟨inferInstance, h1.choose_spec⟩) : TopologyByExample.AsphericalSpace (spUK5C3552GAWH))
-  have h161 : ¬(∃ o : LinearOrder (spUK5C3552GAWH), @OrderTopology (spUK5C3552GAWH) _ o.toPreorder) := propLogicBTI3WTX5LYSO (TopologyByExample.AsphericalSpace (spUK5C3552GAWH)) (∃ o : LinearOrder (spUK5C3552GAWH), @OrderTopology (spUK5C3552GAWH) _ o.toPreorder) factNHMKGQC5SRHP h164
-  exact h161
+  have h159 : ¬(∃ o : LinearOrder (spUK5C3552GAWH), @OrderTopology (spUK5C3552GAWH) _ o.toPreorder) := propLogicBTI3WTX5LYSO (TopologyByExample.AsphericalSpace (spUK5C3552GAWH)) (∃ o : LinearOrder (spUK5C3552GAWH), @OrderTopology (spUK5C3552GAWH) _ o.toPreorder) factNHMKGQC5SRHP h162
+  exact h159
 private theorem factYFUM4J7Z2WNW : ¬(TopologyByExample.EmbeddableInRealLine TopologyByExample.RealProjectivePlane) :=
   propLogicHSOW4744KAQM _ _ factCQBT5SNH5PDG (fun _ ↦ «conditional_rule.embeddable-in-real-line-implies-has-countable-dispersion-set» (X := (TopologyByExample.RealProjectivePlane)))
 private theorem factSCM5R3S5MTTP : ¬(TopologyByExample.EmbeddableInRealLine (spUK5C3552GAWH)) :=
@@ -464,6 +461,8 @@ private theorem factQ3VZHWVBPFS3 : TopologyByExample.UltranormalSpace TopologyBy
   propLogicOVQ5B3QYRHE2 _ _ factUCWHET3YCV5S (fun _ ↦ «conditional_rule.ultraparacompact-implies-ultranormal» (X := (TopologyByExample.DiscreteRationalExtension)))
 private theorem factGCFINVDKDLGH : TopologyByExample.WeaklyInfiniteDimensionalSpace TopologyByExample.DiscreteRationalExtension :=
   propLogic2ONNXVYZFURY _ _ factQ3VZHWVBPFS3 (fun _ ↦ «conditional_rule.ultranormal-implies-weakly-infinite-dimensional» (X := (TopologyByExample.DiscreteRationalExtension)))
+private theorem fact7H52UQXH75RB : T2Space TopologyByExample.RealProjectivePlane :=
+  propLogic2ONNXVYZFURY _ _ fact76G2R5JBCNO3 (fun _ ↦ «conditional_rule.metrizable-implies-t2» (X := (TopologyByExample.RealProjectivePlane)))
 private theorem fact4DVYIXTG6DGA : NormalSpace TopologyByExample.RealProjectivePlane :=
   propLogicB6XQEAJICZUX _ _ _ factWCEZ64E6GAFB fact7H52UQXH75RB (fun _ _ ↦ «conditional_rule.compact-t2-implies-normal» (X := (TopologyByExample.RealProjectivePlane)))
 private theorem fact2CTESUIWBSER : TopologyByExample.WeaklyInfiniteDimensionalSpace TopologyByExample.RealProjectivePlane :=
@@ -519,13 +518,12 @@ private theorem factU6CVGIPF6UHR : ¬(TotallySeparatedSpace (spJ2VM5DTUEXT6)) :=
   propLogicFV2LFWBCLOWO _ _ _ factDTLY32HKDJDC («conditional_rule.sum-totally-separated» (X := ((OnePoint (ℕ)) ⊕ (ℕ))) (Y := (TopologyByExample.RealProjectivePlane)))
 private theorem factJGNF4D7JLATJ : ¬(ZeroDimensionalSpace (spJ2VM5DTUEXT6)) :=
   propLogicFV2LFWBCLOWO _ _ _ factL4BEW6UNW4JV («conditional_rule.sum-zero-dimensional» (X := ((OnePoint (ℕ)) ⊕ (ℕ))) (Y := (TopologyByExample.RealProjectivePlane)))
-private theorem factQHULSXVB2DFQ : TopologyByExample.LocallyArcConnectedSpace TopologyByExample.RealProjectivePlane := TopologyByExample.RealProjectivePlane.locallyArcConnectedSpace
-private theorem factCC32IUHJH2U6 : ¬(DiscreteTopology TopologyByExample.RealProjectivePlane) :=
-  propLogicHSOW4744KAQM _ _ factZTF53MYVPP3I (fun _ ↦ «conditional_rule.discrete-implies-linearly-orderable» (X := (TopologyByExample.RealProjectivePlane)))
 private theorem factUYKQF3H3HR2W : ¬(TopologyByExample.ScatteredSpace TopologyByExample.RealProjectivePlane) :=
-  propLogicHXGCY2TARWSJ _ _ _ factQHULSXVB2DFQ factCC32IUHJH2U6 (fun _ _ ↦ «conditional_rule.locally-arc-connected-scattered-implies-discrete» (X := (TopologyByExample.RealProjectivePlane)))
+  propLogicYBXLQPAK6EFF _ _ _ fact76G2R5JBCNO3 factL4BEW6UNW4JV (fun _ _ ↦ «conditional_rule.scattered-metrizable-implies-zero-dimensional» (X := (TopologyByExample.RealProjectivePlane)))
 private theorem fact4QZ5MWLEGXLI : ¬(TopologyByExample.ScatteredSpace (spJ2VM5DTUEXT6)) :=
   propLogicFV2LFWBCLOWO _ _ _ factUYKQF3H3HR2W («conditional_rule.sum-scattered» (X := ((OnePoint (ℕ)) ⊕ (ℕ))) (Y := (TopologyByExample.RealProjectivePlane)))
+private theorem factCC32IUHJH2U6 : ¬(DiscreteTopology TopologyByExample.RealProjectivePlane) :=
+  propLogicHSOW4744KAQM _ _ factZTF53MYVPP3I (fun _ ↦ «conditional_rule.discrete-implies-linearly-orderable» (X := (TopologyByExample.RealProjectivePlane)))
 private theorem fact3RXT6DRUD37W : ¬(DiscreteTopology (spJ2VM5DTUEXT6)) :=
   propLogicFV2LFWBCLOWO _ _ _ factCC32IUHJH2U6 («conditional_rule.sum-discrete» (X := ((OnePoint (ℕ)) ⊕ (ℕ))) (Y := (TopologyByExample.RealProjectivePlane)))
 private theorem factPRXABASIQPFX : ¬(TopologyByExample.PunctiformSpace (spJ2VM5DTUEXT6)) :=
