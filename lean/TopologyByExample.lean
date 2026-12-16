@@ -523,6 +523,7 @@ public import TopologyByExample.Spaces.AlternatingLine
 public import TopologyByExample.Spaces.AntipodalSequences
 public import TopologyByExample.Spaces.AppertSpace
 public import TopologyByExample.Spaces.ArcProducts
+public import TopologyByExample.Spaces.ArclessComb
 public import TopologyByExample.Spaces.ArclessDecomposableContinuum
 public import TopologyByExample.Spaces.ArclessDecomposableProperties
 public import TopologyByExample.Spaces.ArensFort

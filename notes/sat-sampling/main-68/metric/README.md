@@ -14,7 +14,7 @@ topologist's sine curve with the tree or the real line. These choices use
 the factors to control σ-compactness and local compactness independently
 of the desired failure of connectedness, local connectedness or path connectedness.
 
-For 237 and 238 investigate subspaces of the square of a pseudo-arc, retaining
+For 237 and 238 take subspaces of the square of a pseudo-arc, retaining
 enough horizontal copies to avoid every countable set. For 240 and 242 use
 a comb made from copies of a connected compact metric space with a countable
 dispersion set and no nonconstant paths. The other parcels include a search
@@ -25,6 +25,12 @@ For category in a wedge, the images of meagre summands are meagre by embedding.
 Conversely a summand minus the gluing point embeds openly, so if the wedge
 is meagre this punctured summand is meagre. Adding a closed nonisolated point
 preserves meagreness. This lets us control category even for incomplete spaces.
+
+Run `uv run python notes/sat-sampling/main-68/metric/replay.py` to check the
+ledger. A witness is a named example or a recipe evaluated by the checked
+transfer rules. An exclusion cites the theorem that prompted a SAT refutation
+using the full unconditional theory. Blank entries remain unresolved. The
+first replay checked 175 examples and 21 impossibilities.
 
 This note was written by Codex (OpenAI's AI model) working under the direction
 of David R. MacIver, who reviews it and is responsible for it.
