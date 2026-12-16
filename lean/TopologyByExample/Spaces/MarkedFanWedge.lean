@@ -75,7 +75,8 @@ private theorem fold_arm (i : ℕ) (y : X) : fold (arm i y : Space c x z) = y :=
   · simp [h, fold]
   exact congrArg fold (arm_pt (c := c) i ⟨y, h⟩)
 
-private theorem all_arms (p : Space c x z) : ∃ i y, arm i y = p := by
+/-- Every point belongs to some arm. -/
+theorem all_arms (p : Space c x z) : ∃ i y, arm i y = p := by
   cases p with
   | tip => exact ⟨0, x, arm_tip _⟩
   | pt i y => exact ⟨i, y.val, arm_pt _ _⟩
@@ -100,7 +101,8 @@ private theorem op {S : Set (Space c x z)} :
     IsOpen S ↔ (∀ i, IsOpen (arm i ⁻¹' S)) ∧ (tip ∈ S → ∀ᶠ i in law c, arm i z ∈ S) :=
   Iff.rfl
 
-private theorem cont (i : ℕ) : Continuous (arm i : X → Space c x z) :=
+/-- The inclusion of each arm is continuous. -/
+theorem cont (i : ℕ) : Continuous (arm i : X → Space c x z) :=
   continuous_def.mpr fun _ h ↦ (op.mp h).1 i
 
 private theorem avoid_tip {S : Set (Space c x z)} (ha : tip ∉ S)
@@ -519,7 +521,8 @@ theorem not_frechet [T3Space X] (hz : z ≠ x) (hn : ¬ IsOpen ({z} : Set X)) :
   exact hn' (range_subset_iff.mpr hu
     (hclosed.mem_of_tendsto ht (Eventually.of_forall mem_range_self)))
 
-private theorem embedding (i : ℕ) : IsEmbedding (arm i : X → Space c x z) := by
+/-- Each arm carries its original topology. -/
+theorem embedding (i : ℕ) : IsEmbedding (arm i : X → Space c x z) := by
   obtain ⟨f,hf,ha,_⟩ := retraction (c := c) (x := x) (z := z) i
   exact .of_leftInverse ha hf (cont i)
 
