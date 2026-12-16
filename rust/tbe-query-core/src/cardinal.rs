@@ -1189,3 +1189,144 @@ impl CardinalGraph {
         out
     }
 }
+
+fn flip_cmp(op: CmpOp) -> CmpOp {
+    match op {
+        CmpOp::Eq => CmpOp::Eq,
+        CmpOp::Ne => CmpOp::Ne,
+        CmpOp::Lt => CmpOp::Gt,
+        CmpOp::Le => CmpOp::Ge,
+        CmpOp::Gt => CmpOp::Lt,
+        CmpOp::Ge => CmpOp::Le,
+    }
+}
+
+fn card_expr_symbol_for_var(var: &str, expr: &CardExpr) -> Option<String> {
+    match expr {
+        CardExpr::Func { func, space } => {
+            if matches!(space.as_ref(), crate::ast::SpaceExpr::Var { name } if name == var) {
+                Some(func.clone())
+            } else {
+                None
+            }
+        }
+        CardExpr::Const { id } => Some(match id.as_str() {
+            "0" | "zero" => "zero".to_string(),
+            "1" | "one" => "one".to_string(),
+            other => other.to_string(),
+        }),
+        CardExpr::Nat { value } => Some(match *value {
+            0 => "zero".to_string(),
+            1 => "one".to_string(),
+            n => n.to_string(),
+        }),
+        CardExpr::Pow { base, exp } => {
+            let b = card_expr_symbol_for_var(var, base)?;
+            let e = card_expr_symbol_for_var(var, exp)?;
+            if b == "2" {
+                match e.as_str() {
+                    "aleph0" => Some("c".to_string()),
+                    "aleph1" => Some("powerOne".to_string()),
+                    "c" => Some("power".to_string()),
+                    "power" => Some("doublePower".to_string()),
+                    _ => None,
+                }
+            } else {
+                None
+            }
+        }
+        _ => None,
+    }
+}
+
+/// If `left op right` on variable `var` is ZFC-equivalent to a single binary property literal
+/// via an unconditional `CardinalBridgeDef` in `kb` (e.g. `size(x) >= aleph_0 <-> ~finite(x)`,
+/// `w(x) <= aleph_0 <-> second-countable(x)`, `|x| > aleph_0 <-> ~countable(x)`), return
+/// `Some((prop_idx, positive))`.
+pub fn card_cmp_to_exact_prop_lit(
+    var: &str,
+    left: &CardExpr,
+    op: CmpOp,
+    right: &CardExpr,
+    kb: &KbIndex,
+) -> Option<(usize, bool)> {
+    let l = card_expr_symbol_for_var(var, left)?;
+    let r = card_expr_symbol_for_var(var, right)?;
+
+    let check_dir = |lhs: &str, cmp: CmpOp, rhs: &str| -> Option<(usize, bool)> {
+        for b in &kb.kb.cardinal_bridges {
+            if b.domain.as_deref().is_some_and(|d| !d.is_empty()) {
+                continue;
+            }
+            let Some(&pi) = kb.prop_idx.get(&b.property) else {
+                continue;
+            };
+            // Standard cardinal invariants floored at `aleph0` (`weight = aleph0`, `density = aleph0`, ...):
+            // since `f(X) >= aleph0` holds unconditionally, `f = aleph0`, `f <= aleph0`, `f < aleph1`
+            // are all ZFC-equivalent to the property, and `f != aleph0`, `f > aleph0`, `f >= aleph1`
+            // are all ZFC-equivalent to its negation.
+            if b.op == "=" && b.right == "aleph0" && b.left != "size" && b.left != "card" {
+                if lhs == b.left {
+                    if (rhs == "aleph0" && matches!(cmp, CmpOp::Eq | CmpOp::Le))
+                        || (rhs == "aleph1" && cmp == CmpOp::Lt)
+                    {
+                        return Some((pi, true));
+                    }
+                    if (rhs == "aleph0" && matches!(cmp, CmpOp::Ne | CmpOp::Gt))
+                        || (rhs == "aleph1" && cmp == CmpOp::Ge)
+                    {
+                        return Some((pi, false));
+                    }
+                }
+            }
+            // Special discrete cardinal thresholds on `size`:
+            if b.left == "size" && lhs == "size" {
+                if b.op == "=" && b.right == "zero" {
+                    if (rhs == "zero" && matches!(cmp, CmpOp::Eq | CmpOp::Le))
+                        || (rhs == "one" && cmp == CmpOp::Lt)
+                    {
+                        return Some((pi, true));
+                    }
+                    if (rhs == "zero" && matches!(cmp, CmpOp::Ne | CmpOp::Gt))
+                        || (rhs == "one" && cmp == CmpOp::Ge)
+                    {
+                        return Some((pi, false));
+                    }
+                }
+                if b.op == "<=" && b.right == "one" {
+                    if (rhs == "one" && cmp == CmpOp::Le) || (rhs == "2" && cmp == CmpOp::Lt) {
+                        return Some((pi, true));
+                    }
+                    if (rhs == "one" && cmp == CmpOp::Gt) || (rhs == "2" && cmp == CmpOp::Ge) {
+                        return Some((pi, false));
+                    }
+                }
+                if b.op == "<=" && b.right == "aleph0" {
+                    if (rhs == "aleph0" && cmp == CmpOp::Le) || (rhs == "aleph1" && cmp == CmpOp::Lt)
+                    {
+                        return Some((pi, true));
+                    }
+                    if (rhs == "aleph0" && cmp == CmpOp::Gt) || (rhs == "aleph1" && cmp == CmpOp::Ge)
+                    {
+                        return Some((pi, false));
+                    }
+                }
+            }
+            // Exact general bridge match (positive or exact negation):
+            if lhs == b.left && rhs == b.right {
+                match (b.op.as_str(), cmp) {
+                    ("=", CmpOp::Eq) | ("<=" | "≤", CmpOp::Le) | ("<", CmpOp::Lt) => {
+                        return Some((pi, true));
+                    }
+                    ("=", CmpOp::Ne) | ("<=" | "≤", CmpOp::Gt) | ("<", CmpOp::Ge) => {
+                        return Some((pi, false));
+                    }
+                    _ => {}
+                }
+            }
+        }
+        None
+    };
+
+    check_dir(&l, op, &r).or_else(|| check_dir(&r, flip_cmp(op), &l))
+}

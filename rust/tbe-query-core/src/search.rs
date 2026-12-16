@@ -21,6 +21,10 @@ pub struct SearchBudget {
     pub max_prover_nodes: usize,
     /// Wall-clock timeout in milliseconds (`0` disables the timeout). Defaults to `1000` (1s).
     pub timeout_ms: u64,
+    /// Optional cap on collecting multiple matching witnesses (`None` = single primary proof).
+    pub max_witnesses: Option<usize>,
+    /// Whether to collect non-contradicted partial ("possible") matches with their unknown constraints.
+    pub include_partial: bool,
 }
 
 impl Default for SearchBudget {
@@ -31,6 +35,8 @@ impl Default for SearchBudget {
             max_candidates_per_var: 120,
             max_prover_nodes: 2000,
             timeout_ms: 1000,
+            max_witnesses: None,
+            include_partial: false,
         }
     }
 }
@@ -331,15 +337,38 @@ fn collect_var_bit_requirements(
                 }
             }
         }
-        Formula::Not(inner) => {
-            if let Formula::Atom(Atom::Prop { prop, space }) = inner.as_ref() {
+        Formula::Atom(Atom::CardCmp { left, op, right }) => {
+            if let Some((pi, v)) =
+                crate::cardinal::card_cmp_to_exact_prop_lit(var, left, *op, right, kb)
+            {
+                if v {
+                    pos[pi / 64] |= 1u64 << (pi % 64);
+                } else {
+                    neg[pi / 64] |= 1u64 << (pi % 64);
+                }
+            }
+        }
+        Formula::Not(inner) => match inner.as_ref() {
+            Formula::Atom(Atom::Prop { prop, space }) => {
                 if matches!(space, SpaceExpr::Var { name } if name == var) {
                     if let Some(&pi) = kb.prop_idx.get(prop) {
                         neg[pi / 64] |= 1u64 << (pi % 64);
                     }
                 }
             }
-        }
+            Formula::Atom(Atom::CardCmp { left, op, right }) => {
+                if let Some((pi, v)) =
+                    crate::cardinal::card_cmp_to_exact_prop_lit(var, left, *op, right, kb)
+                {
+                    if !v {
+                        pos[pi / 64] |= 1u64 << (pi % 64);
+                    } else {
+                        neg[pi / 64] |= 1u64 << (pi % 64);
+                    }
+                }
+            }
+            _ => {}
+        },
         Formula::Atom(Atom::Embeds {
             source,
             target,

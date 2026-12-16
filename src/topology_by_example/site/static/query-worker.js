@@ -42,7 +42,23 @@ function buildMeta(kb) {
       href: "properties/" + p.id + ".html",
     };
   }
-  return { spaces, theorems, axioms, properties };
+  const syntheticOps = new Set(["compact-open-function-space", "vietoris-hyperspace", "subcontinua-hyperspace"]);
+  const operators = Object.create(null);
+  for (const o of kb.operators || []) {
+    if (o.stub || syntheticOps.has(o.id)) continue;
+    operators[o.id] = {
+      name: o.name || o.id,
+      href: "constructions/" + o.id + ".html",
+    };
+  }
+  const families = Object.create(null);
+  for (const f of kb.families || []) {
+    families[f.id] = {
+      name: f.name || f.id,
+      href: "families/" + f.id + ".html",
+    };
+  }
+  return { spaces, theorems, axioms, properties, operators, families };
 }
 
 async function ensureInit(wasmUrl, kbUrl) {
@@ -84,7 +100,9 @@ self.onmessage = async function (ev) {
         msg.maxDepth ?? 2,
         msg.maxNodes ?? 256,
         msg.sweepAxioms !== false,
-        msg.timeoutMs ?? 1000
+        msg.timeoutMs ?? 1000,
+        msg.maxWitnesses ?? undefined,
+        msg.includePartial ?? false
       );
       const elapsedMs = performance.now() - t0;
       self.postMessage({

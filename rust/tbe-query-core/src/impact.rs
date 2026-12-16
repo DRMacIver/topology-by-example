@@ -115,18 +115,26 @@ fn extract_conjunction_lits(var: &str, f: &Formula, kb: &KbIndex) -> Option<Vec<
                 return None;
             }
         }
-        Formula::Not(inner) => {
-            if let Formula::Atom(Atom::Prop { prop, space }) = inner.as_ref() {
+        Formula::Atom(Atom::CardCmp { left, op, right }) => {
+            let lit = crate::cardinal::card_cmp_to_exact_prop_lit(var, left, *op, right, kb)?;
+            out.push(lit);
+        }
+        Formula::Not(inner) => match inner.as_ref() {
+            Formula::Atom(Atom::Prop { prop, space }) => {
                 if matches!(space, SpaceExpr::Var { name } if name == var) {
                     let &pi = kb.prop_idx.get(prop)?;
                     out.push((pi, false));
                 } else {
                     return None;
                 }
-            } else {
-                return None;
             }
-        }
+            Formula::Atom(Atom::CardCmp { left, op, right }) => {
+                let (pi, v) =
+                    crate::cardinal::card_cmp_to_exact_prop_lit(var, left, *op, right, kb)?;
+                out.push((pi, !v));
+            }
+            _ => return None,
+        },
         _ => return None,
     }
     Some(out)

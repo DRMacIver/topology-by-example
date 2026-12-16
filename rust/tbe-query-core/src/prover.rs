@@ -24,6 +24,18 @@ use serde::{Deserialize, Serialize};
 use std::collections::HashSet;
 
 #[derive(Debug, Clone, Serialize, Deserialize)]
+pub struct WitnessMatch {
+    /// Variable assignments, e.g. `[("x", "fedorchuk-compactum")]`.
+    pub assignments: Vec<(String, String)>,
+    /// Extra axioms required beyond the query's base axioms (empty for ZFC / base matches).
+    #[serde(default, skip_serializing_if = "Vec::is_empty")]
+    pub axioms: Vec<String>,
+    /// Unresolved requirements (empty for verified matches; non-empty for partial/possible matches).
+    #[serde(default, skip_serializing_if = "Vec::is_empty")]
+    pub unknown: Vec<String>,
+}
+
+#[derive(Debug, Clone, Serialize, Deserialize)]
 pub struct ConditionalAnswer {
     pub axioms: Vec<String>,
     pub large_cardinal: bool,
@@ -38,17 +50,33 @@ pub enum QueryResult {
         canonical_query: String,
         axioms: Vec<String>,
         proof: RenderedProof,
+        #[serde(default, skip_serializing_if = "Vec::is_empty")]
+        matches: Vec<WitnessMatch>,
+        #[serde(default, skip_serializing_if = "Vec::is_empty")]
+        conditional_matches: Vec<WitnessMatch>,
+        #[serde(default, skip_serializing_if = "Vec::is_empty")]
+        partial_matches: Vec<WitnessMatch>,
     },
     No {
         canonical_query: String,
         axioms: Vec<String>,
         proof: RenderedProof,
+        #[serde(default, skip_serializing_if = "Vec::is_empty")]
+        matches: Vec<WitnessMatch>,
+        #[serde(default, skip_serializing_if = "Vec::is_empty")]
+        conditional_matches: Vec<WitnessMatch>,
+        #[serde(default, skip_serializing_if = "Vec::is_empty")]
+        partial_matches: Vec<WitnessMatch>,
     },
     Independent {
         canonical_query: String,
         base_axioms: Vec<String>,
         yes_branch: ConditionalAnswer,
         no_branch: ConditionalAnswer,
+        #[serde(default, skip_serializing_if = "Vec::is_empty")]
+        yes_matches: Vec<WitnessMatch>,
+        #[serde(default, skip_serializing_if = "Vec::is_empty")]
+        no_matches: Vec<WitnessMatch>,
     },
     Unknown {
         canonical_query: String,
@@ -56,6 +84,10 @@ pub enum QueryResult {
         conditional: Vec<ConditionalAnswer>,
         impact: OpenProblemImpact,
         note: String,
+        #[serde(default, skip_serializing_if = "Vec::is_empty")]
+        conditional_matches: Vec<WitnessMatch>,
+        #[serde(default, skip_serializing_if = "Vec::is_empty")]
+        partial_matches: Vec<WitnessMatch>,
     },
 }
 
@@ -2831,17 +2863,54 @@ pub fn evaluate_query(
             &query.card_assumptions,
             kb,
         );
+        let collected = if budget.max_witnesses.is_some() || budget.include_partial {
+            if is_yes {
+                collect_matches_for_formula(
+                    &query.formula.to_nnf(),
+                    &proof.witness_assignments,
+                    kb,
+                    &base_lits,
+                    &base_closed,
+                    &query.card_assumptions,
+                    sweep_axioms,
+                    budget,
+                    deadline,
+                )
+            } else if !proof.witness_assignments.is_empty() {
+                collect_matches_for_formula(
+                    &query.formula.negate_nnf(),
+                    &proof.witness_assignments,
+                    kb,
+                    &base_lits,
+                    &base_closed,
+                    &query.card_assumptions,
+                    sweep_axioms,
+                    budget,
+                    deadline,
+                )
+            } else {
+                CollectedMatches::default()
+            }
+        } else {
+            CollectedMatches::default()
+        };
         return Ok(if is_yes {
             QueryResult::Yes {
                 canonical_query,
                 axioms: base_display,
                 proof,
+                matches: collected.matches,
+                conditional_matches: collected.conditional_matches,
+                partial_matches: collected.partial_matches,
             }
         } else {
             QueryResult::No {
                 canonical_query,
                 axioms: base_display,
                 proof,
+                matches: collected.matches,
+                conditional_matches: collected.conditional_matches,
+                partial_matches: collected.partial_matches,
             }
         });
     }
@@ -2866,6 +2935,8 @@ pub fn evaluate_query(
             max_candidates_per_var: budget.max_candidates_per_var.min(6),
             max_prover_nodes: budget.max_prover_nodes.min(80),
             timeout_ms: budget.timeout_ms,
+            max_witnesses: None,
+            include_partial: false,
         };
         let pos_nnf = query.formula.to_nnf();
         let neg_nnf = query.formula.negate_nnf();
@@ -3037,11 +3108,56 @@ pub fn evaluate_query(
     }
 
     if let (Some(yb), Some(nb)) = (yes_branch, no_branch) {
+        let (yes_matches, no_matches) = if budget.max_witnesses.is_some() {
+            let ym = if !yb.proof.witness_assignments.is_empty() {
+                collect_matches_for_formula(
+                    &query.formula.to_nnf(),
+                    &yb.proof.witness_assignments,
+                    kb,
+                    &base_lits,
+                    &base_closed,
+                    &query.card_assumptions,
+                    true,
+                    SearchBudget {
+                        include_partial: false,
+                        ..budget
+                    },
+                    deadline,
+                )
+                .conditional_matches
+            } else {
+                Vec::new()
+            };
+            let nm = if !nb.proof.witness_assignments.is_empty() {
+                collect_matches_for_formula(
+                    &query.formula.negate_nnf(),
+                    &nb.proof.witness_assignments,
+                    kb,
+                    &base_lits,
+                    &base_closed,
+                    &query.card_assumptions,
+                    true,
+                    SearchBudget {
+                        include_partial: false,
+                        ..budget
+                    },
+                    deadline,
+                )
+                .conditional_matches
+            } else {
+                Vec::new()
+            };
+            (ym, nm)
+        } else {
+            (Vec::new(), Vec::new())
+        };
         return Ok(QueryResult::Independent {
             canonical_query,
             base_axioms: base_display,
             yes_branch: yb,
             no_branch: nb,
+            yes_matches,
+            no_matches,
         });
     }
 
@@ -3051,6 +3167,27 @@ pub fn evaluate_query(
             .then_with(|| a.axioms.len().cmp(&b.axioms.len()))
             .then_with(|| a.answer.cmp(&b.answer))
     });
+
+    let collected = if budget.max_witnesses.is_some() || budget.include_partial {
+        let primary_w = conditional
+            .iter()
+            .find(|c| c.answer == "yes")
+            .map(|c| c.proof.witness_assignments.as_slice())
+            .unwrap_or(&[]);
+        collect_matches_for_formula(
+            &query.formula.to_nnf(),
+            primary_w,
+            kb,
+            &base_lits,
+            &base_closed,
+            &query.card_assumptions,
+            sweep_axioms,
+            budget,
+            deadline,
+        )
+    } else {
+        CollectedMatches::default()
+    };
 
     let impact = analyze_impact(&query.formula, kb, &base_closed);
     let base_desc = if base_display.is_empty() {
@@ -3085,5 +3222,522 @@ pub fn evaluate_query(
         conditional,
         impact,
         note,
+        conditional_matches: collected.conditional_matches,
+        partial_matches: collected.partial_matches,
     })
+}
+
+#[derive(Default)]
+struct CollectedMatches {
+    matches: Vec<WitnessMatch>,
+    conditional_matches: Vec<WitnessMatch>,
+    partial_matches: Vec<WitnessMatch>,
+}
+
+fn flatten_and_conjuncts<'a>(f: &'a Formula, out: &mut Vec<&'a Formula>) {
+    match f {
+        Formula::And(items) => {
+            for item in items {
+                flatten_and_conjuncts(item, out);
+            }
+        }
+        Formula::True => {}
+        other => out.push(other),
+    }
+}
+
+fn exact_prop_lit_for_var(var: &str, f: &Formula, kb: &KbIndex) -> Option<(usize, bool)> {
+    match f {
+        Formula::Atom(Atom::Prop { prop, space }) => {
+            if matches!(space, SpaceExpr::Var { name } if name == var) {
+                kb.prop_idx.get(prop).map(|&pi| (pi, true))
+            } else {
+                None
+            }
+        }
+        Formula::Atom(Atom::CardCmp { left, op, right }) => {
+            crate::cardinal::card_cmp_to_exact_prop_lit(var, left, *op, right, kb)
+        }
+        Formula::Not(inner) => match inner.as_ref() {
+            Formula::Atom(Atom::Prop { prop, space }) => {
+                if matches!(space, SpaceExpr::Var { name } if name == var) {
+                    kb.prop_idx.get(prop).map(|&pi| (pi, false))
+                } else {
+                    None
+                }
+            }
+            Formula::Atom(Atom::CardCmp { left, op, right }) => {
+                crate::cardinal::card_cmp_to_exact_prop_lit(var, left, *op, right, kb)
+                    .map(|(pi, v)| (pi, !v))
+            }
+            _ => None,
+        },
+        _ => None,
+    }
+}
+
+/// Collect multiple verified matches, conditional matches, and partial/possible matches for an
+/// existential formula `exists(x, ...)` (or multi-variable `exists(x, y, ...)`).
+#[allow(clippy::too_many_arguments)]
+fn collect_matches_for_formula(
+    formula_nnf: &Formula,
+    primary_witness: &[(String, String)],
+    kb: &KbIndex,
+    base_lits: &[String],
+    base_closed: &HashSet<String>,
+    card_assumptions: &[(CardExpr, CmpOp, CardExpr)],
+    sweep_axioms: bool,
+    budget: SearchBudget,
+    deadline: Deadline,
+) -> CollectedMatches {
+    let max_w = budget.max_witnesses.unwrap_or(200).clamp(1, 500);
+    let Formula::Quant {
+        quant: Quantifier::Exists,
+        var,
+        sort: Sort::Space,
+        body,
+    } = formula_nnf
+    else {
+        return CollectedMatches::default();
+    };
+
+    // Multi-variable existential `exists(x, exists(y, ...))`: collect distinct verified tuples.
+    if matches!(
+        body.as_ref(),
+        Formula::Quant {
+            quant: Quantifier::Exists,
+            sort: Sort::Space,
+            ..
+        }
+    ) {
+        return collect_multi_var_matches(
+            formula_nnf,
+            primary_witness,
+            kb,
+            base_closed,
+            card_assumptions,
+            budget,
+            deadline,
+            max_w.min(25),
+        );
+    }
+
+    // Single-variable `exists(x : space, body)`: fast scan over the full space catalogue.
+    let mut conjuncts = Vec::new();
+    flatten_and_conjuncts(body, &mut conjuncts);
+    if conjuncts.is_empty() {
+        return CollectedMatches::default();
+    }
+
+    let mut direct_lits: Vec<(usize, bool, String)> = Vec::new();
+    let mut extra_conjuncts: Vec<(&Formula, String)> = Vec::new();
+    for &c in &conjuncts {
+        if let Some((pi, want)) = exact_prop_lit_for_var(var, c, kb) {
+            direct_lits.push((pi, want, kb.kb.properties[pi].id.clone()));
+        } else {
+            extra_conjuncts.push((c, c.to_string()));
+        }
+    }
+
+    let base_env_screen = DpllEnv::new(kb, base_closed.clone());
+    let (screen_pos, screen_neg, _, _, _) = extract_var_hints(&base_env_screen, var, body, kb);
+
+    let mut space_order: Vec<usize> = (0..kb.kb.spaces.len()).collect();
+    space_order.sort_by_key(|&si| {
+        let sp = &kb.kb.spaces[si];
+        (sp.simplicity_rank, sp.id.len(), &sp.id)
+    });
+
+    // Soft deadline for extra-conjunct prover checks so collection never triggers a timeout error.
+    let soft_deadline = deadline.sub_deadline_fraction(0.65);
+    let check_budget = SearchBudget {
+        max_construction_depth: 0,
+        max_construction_nodes: 0,
+        max_candidates_per_var: 16,
+        max_prover_nodes: 80,
+        timeout_ms: budget.timeout_ms,
+        max_witnesses: None,
+        include_partial: false,
+    };
+
+    let mut out = CollectedMatches::default();
+    let mut seen_zfc: HashSet<String> = HashSet::new();
+    let mut seen_cond: HashSet<String> = HashSet::new();
+    let mut partial_ranked: Vec<(usize, u32, usize, WitnessMatch)> = Vec::new();
+    let mut cond_ranked: Vec<(usize, u32, usize, WitnessMatch)> = Vec::new();
+
+    // If the primary witness is a constructed (non-named) space, keep it first in ZFC matches.
+    if primary_witness.len() == 1 && !kb.space_idx.contains_key(&primary_witness[0].1) {
+        seen_zfc.insert(primary_witness[0].1.clone());
+        out.matches.push(WitnessMatch {
+            assignments: primary_witness.to_vec(),
+            axioms: Vec::new(),
+            unknown: Vec::new(),
+        });
+    }
+
+    let mut extra_evals = 0usize;
+
+    for si in space_order {
+        if !extra_conjuncts.is_empty() && (soft_deadline.is_expired() || extra_evals >= 120) {
+            break;
+        }
+        let sp = &kb.kb.spaces[si];
+        let mut extra_axioms: Vec<String> = sp
+            .requires
+            .iter()
+            .filter(|r| !base_closed.contains(*r))
+            .cloned()
+            .collect();
+
+        if !extra_axioms.is_empty() && !sweep_axioms {
+            continue;
+        }
+
+        let sp_axioms_owned: Option<HashSet<String>> = if extra_axioms.is_empty() {
+            None
+        } else {
+            let mut combined = base_lits.to_vec();
+            for r in &sp.requires {
+                if !combined.contains(r) {
+                    combined.push(r.clone());
+                }
+            }
+            let Ok(closed) = close_axioms(kb, &combined) else {
+                continue;
+            };
+            if !card_assumptions.is_empty()
+                && !axioms_imply_card_assumptions(&closed, card_assumptions, kb)
+            {
+                let mut test_env = DpllEnv::new(kb, closed.clone());
+                if test_env.assert_card_assumptions(card_assumptions, kb).is_err() {
+                    continue;
+                }
+            }
+            Some(closed)
+        };
+        let sp_axioms: &HashSet<String> = sp_axioms_owned.as_ref().unwrap_or(base_closed);
+
+        // Borrow precomputed bitsets when possible (fast path: zero allocation!).
+        let owned_bits;
+        let (pos_bits, neg_bits): (&[u64], &[u64]) =
+            if sp_axioms.is_empty() && sp.requires.is_empty() {
+                (&kb.space_pos_bits[si], &kb.space_neg_bits[si])
+            } else if extra_axioms.len() == sp.requires.len() && base_closed.is_empty() {
+                // Space's own `pos_props`/`neg_props` are already computed under `sp.requires`!
+                (&kb.space_pos_bits[si], &kb.space_neg_bits[si])
+            } else {
+                owned_bits = crate::research::space_bits_under_axioms(kb, si, sp_axioms);
+                (&owned_bits.0, &owned_bits.1)
+            };
+
+        // Fast bitset contradiction check against all required/implied properties.
+        let mut contradicted = false;
+        for w in 0..kb.prop_words {
+            if (pos_bits[w] & screen_neg[w]) != 0 || (neg_bits[w] & screen_pos[w]) != 0 {
+                contradicted = true;
+                break;
+            }
+        }
+        if contradicted {
+            continue;
+        }
+
+        // Check direct / cardinal-bridged property literals.
+        let mut unknown_labels: Vec<String> = Vec::new();
+        let mut unknown_prop_lits: Vec<(usize, bool, String)> = Vec::new();
+        for &(pi, want, ref label) in &direct_lits {
+            let satisfied = if want {
+                (pos_bits[pi / 64] & (1u64 << (pi % 64))) != 0
+            } else {
+                (neg_bits[pi / 64] & (1u64 << (pi % 64))) != 0
+            };
+            if !satisfied {
+                if !unknown_labels.contains(label) {
+                    unknown_labels.push(label.clone());
+                }
+                unknown_prop_lits.push((pi, want, label.clone()));
+            }
+        }
+
+        // Check space-level independent cases if all remaining unknowns are covered by them.
+        if !unknown_prop_lits.is_empty()
+            && sweep_axioms
+            && !sp.independent_cases.is_empty()
+            && extra_conjuncts.is_empty()
+        {
+            let mut needed_case_axioms: Vec<String> = Vec::new();
+            let mut all_covered = true;
+            for &(pi, want, _) in &unknown_prop_lits {
+                let pname = &kb.kb.properties[pi].id;
+                if let Some(ic) = sp
+                    .independent_cases
+                    .iter()
+                    .find(|ic| ic.property == *pname && ic.value == want)
+                {
+                    for ax in &ic.axioms {
+                        if !sp_axioms.contains(ax) && !needed_case_axioms.contains(ax) {
+                            needed_case_axioms.push(ax.clone());
+                        }
+                    }
+                } else {
+                    all_covered = false;
+                    break;
+                }
+            }
+            if all_covered && !needed_case_axioms.is_empty() {
+                let mut combined = base_lits.to_vec();
+                for r in &sp.requires {
+                    if !combined.contains(r) {
+                        combined.push(r.clone());
+                    }
+                }
+                for ax in &needed_case_axioms {
+                    if !combined.contains(ax) {
+                        combined.push(ax.clone());
+                    }
+                }
+                if close_axioms(kb, &combined).is_ok() {
+                    let mut full_extra = extra_axioms.clone();
+                    for ax in needed_case_axioms {
+                        if !full_extra.contains(&ax) {
+                            full_extra.push(ax);
+                        }
+                    }
+                    if seen_cond.insert(sp.id.clone()) {
+                        cond_ranked.push((
+                            full_extra.len(),
+                            sp.simplicity_rank,
+                            si,
+                            WitnessMatch {
+                                assignments: vec![(var.clone(), sp.id.clone())],
+                                axioms: full_extra,
+                                unknown: Vec::new(),
+                            },
+                        ));
+                    }
+                    // Also allow the base ZFC space to appear as a partial match if `extra_axioms` is empty.
+                }
+            }
+        }
+
+        // Evaluate any non-property / non-bridged conjuncts (e.g. `|x| > aleph_1`, `x embeds in ...`).
+        if !extra_conjuncts.is_empty() {
+            // Skip expensive general prover checks on spaces already missing many properties or once capped.
+            if !extra_axioms.is_empty() && !unknown_labels.is_empty() {
+                continue;
+            }
+            if unknown_labels.is_empty()
+                && extra_axioms.is_empty()
+                && out.matches.len() >= max_w
+                && !budget.include_partial
+            {
+                continue;
+            }
+            extra_evals += 1;
+            let mut sp_env = DpllEnv::new(kb, sp_axioms.clone());
+            if sp_env.assert_card_assumptions(card_assumptions, kb).is_err() {
+                continue;
+            }
+            let sp_expr = SpaceExpr::Named { id: sp.id.clone() };
+            let mut p = ProverState::new(kb, check_budget, soft_deadline);
+            let mut timed_out = false;
+            for (conj, label) in &extra_conjuncts {
+                let sub = subst_space_formula(conj, var, &sp_expr);
+                match p.prove(&sp_env, &sub, &[], &[]) {
+                    Ok(Some(_)) => {}
+                    Ok(None) => {
+                        let neg_sub = sub.negate_nnf();
+                        match p.prove(&sp_env, &neg_sub, &[], &[]) {
+                            Ok(Some(_)) => {
+                                contradicted = true;
+                                break;
+                            }
+                            Ok(None) => {
+                                if !unknown_labels.contains(label) {
+                                    unknown_labels.push(label.clone());
+                                }
+                            }
+                            Err(_) => {
+                                timed_out = true;
+                                break;
+                            }
+                        }
+                    }
+                    Err(_) => {
+                        timed_out = true;
+                        break;
+                    }
+                }
+            }
+            if timed_out || contradicted {
+                continue;
+            }
+        }
+
+        if unknown_labels.is_empty() {
+            if extra_axioms.is_empty() {
+                if out.matches.len() < max_w && seen_zfc.insert(sp.id.clone()) {
+                    out.matches.push(WitnessMatch {
+                        assignments: vec![(var.clone(), sp.id.clone())],
+                        axioms: Vec::new(),
+                        unknown: Vec::new(),
+                    });
+                }
+            } else if seen_cond.insert(sp.id.clone()) {
+                extra_axioms.sort();
+                cond_ranked.push((
+                    extra_axioms.len(),
+                    sp.simplicity_rank,
+                    si,
+                    WitnessMatch {
+                        assignments: vec![(var.clone(), sp.id.clone())],
+                        axioms: extra_axioms,
+                        unknown: Vec::new(),
+                    },
+                ));
+            }
+        } else if budget.include_partial && extra_axioms.is_empty() {
+            partial_ranked.push((
+                unknown_labels.len(),
+                sp.simplicity_rank,
+                si,
+                WitnessMatch {
+                    assignments: vec![(var.clone(), sp.id.clone())],
+                    axioms: Vec::new(),
+                    unknown: unknown_labels,
+                },
+            ));
+        }
+    }
+
+    cond_ranked.sort_by_key(|(ax_len, rank, si, _)| (*ax_len, *rank, *si));
+    out.conditional_matches = cond_ranked
+        .into_iter()
+        .take(max_w)
+        .map(|(_, _, _, m)| m)
+        .collect();
+
+    partial_ranked.sort_by_key(|(u_len, rank, si, _)| (*u_len, *rank, *si));
+    out.partial_matches = partial_ranked
+        .into_iter()
+        .take(max_w)
+        .map(|(_, _, _, m)| m)
+        .collect();
+
+    out
+}
+
+/// Collect multiple distinct verified witness tuples for `exists(x, exists(y, ...))`.
+#[allow(clippy::too_many_arguments)]
+fn collect_multi_var_matches(
+    formula_nnf: &Formula,
+    primary_witness: &[(String, String)],
+    kb: &KbIndex,
+    base_closed: &HashSet<String>,
+    card_assumptions: &[(CardExpr, CmpOp, CardExpr)],
+    budget: SearchBudget,
+    deadline: Deadline,
+    limit: usize,
+) -> CollectedMatches {
+    let mut out = CollectedMatches::default();
+    let mut seen: HashSet<Vec<(String, String)>> = HashSet::new();
+    if !primary_witness.is_empty() {
+        seen.insert(primary_witness.to_vec());
+        out.matches.push(WitnessMatch {
+            assignments: primary_witness.to_vec(),
+            axioms: Vec::new(),
+            unknown: Vec::new(),
+        });
+    }
+    if limit <= 1 {
+        return out;
+    }
+
+    // Collect top-level existential space variables (currently 2-var fast enumeration).
+    let Formula::Quant {
+        quant: Quantifier::Exists,
+        var: v1,
+        sort: Sort::Space,
+        body: b1,
+    } = formula_nnf
+    else {
+        return out;
+    };
+    let Formula::Quant {
+        quant: Quantifier::Exists,
+        var: v2,
+        sort: Sort::Space,
+        body: inner,
+    } = b1.as_ref()
+    else {
+        return out;
+    };
+    if matches!(inner.as_ref(), Formula::Quant { .. }) {
+        return out;
+    }
+
+    let soft_deadline = deadline.sub_deadline_fraction(0.45);
+    let mut base_env = DpllEnv::new(kb, base_closed.clone());
+    if base_env.assert_card_assumptions(card_assumptions, kb).is_err() {
+        return out;
+    }
+    let sub_budget = SearchBudget {
+        max_construction_depth: 0,
+        max_construction_nodes: 0,
+        max_candidates_per_var: 16,
+        max_prover_nodes: 80,
+        timeout_ms: budget.timeout_ms,
+        max_witnesses: None,
+        include_partial: false,
+    };
+    let Ok(cands1) =
+        generate_space_candidates(&base_env, v1, b1, &[], &[], kb, sub_budget, soft_deadline)
+    else {
+        return out;
+    };
+    let mut prover = ProverState::new(kb, sub_budget, soft_deadline);
+    for c1 in cands1.into_iter().take(12) {
+        if out.matches.len() >= limit || soft_deadline.is_expired() {
+            break;
+        }
+        let s1 = c1.to_string();
+        let sub1 = subst_space_formula(inner, v1, &c1);
+        let Ok(cands2) = generate_space_candidates(
+            &base_env,
+            v2,
+            &sub1,
+            &[],
+            &[],
+            kb,
+            sub_budget,
+            soft_deadline,
+        ) else {
+            break;
+        };
+        for c2 in cands2.into_iter().take(12) {
+            if out.matches.len() >= limit || soft_deadline.is_expired() {
+                break;
+            }
+            let s2 = c2.to_string();
+            let tup = vec![(v1.clone(), s1.clone()), (v2.clone(), s2)];
+            if seen.contains(&tup) {
+                continue;
+            }
+            let sub2 = subst_space_formula(&sub1, v2, &c2);
+            match prover.prove(&base_env, &sub2, &[], &[]) {
+                Ok(Some(_)) => {
+                    seen.insert(tup.clone());
+                    out.matches.push(WitnessMatch {
+                        assignments: tup,
+                        axioms: Vec::new(),
+                        unknown: Vec::new(),
+                    });
+                }
+                Ok(None) => {}
+                Err(_) => return out,
+            }
+        }
+    }
+    out
 }

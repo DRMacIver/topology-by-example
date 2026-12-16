@@ -16,7 +16,7 @@ pub mod search;
 pub use ast::Query;
 pub use kb::{KbIndex, KnowledgeBase, KB_VERSION};
 pub use parser::{parse_query, ParseError};
-pub use prover::{evaluate_query, QueryResult};
+pub use prover::{evaluate_query, QueryResult, WitnessMatch};
 pub use research::{
     EvaluatedProfile, HypotheticalTransferSpec, PartialMatch, PartialMatchesReport,
     ProfileEnumerationReport, Recipe, SufficientConditionSet, SufficientConditionsReport,
