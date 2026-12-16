@@ -594,6 +594,7 @@ public import TopologyByExample.Theorems.PathlessDegreeZero
 public import TopologyByExample.Theorems.PiBases
 public import TopologyByExample.Theorems.PiBounds
 public import TopologyByExample.Theorems.PiChains
+public import TopologyByExample.Theorems.PiEmbed4
 public import TopologyByExample.Theorems.PiLarge
 public import TopologyByExample.Theorems.PiWellBased
 public import TopologyByExample.Theorems.PointGames
@@ -1013,11 +1014,6 @@ private abbrev «conditional_rule.countable-implies-lindelof» :=
 
 -- Retain uniform template binders, including unused topology instances for cardinality rules.
 @[nolint unusedArguments]
-private abbrev «conditional_rule.countable-implies-locally-countable» :=
-  fun (X : Type _) [TopologicalSpace X] [Countable X] ↦ (TopologyByExample.LocallyCountableSpace.of_countable : TopologyByExample.LocallyCountableSpace X)
-
--- Retain uniform template binders, including unused topology instances for cardinality rules.
-@[nolint unusedArguments]
 private abbrev «conditional_rule.countable-implies-markov-rothberger» :=
   fun (X : Type _) [TopologicalSpace X] [Countable X] ↦ (TopologyByExample.CoverGames.markov_of_countable : TopologyByExample.CoverGames.Wins .point .one .current X)
 
@@ -1238,6 +1234,11 @@ private abbrev «conditional_rule.dispersion-point-not-t0-implies-indiscrete» :
 
 -- Retain uniform template binders, including unused topology instances for cardinality rules.
 @[nolint unusedArguments]
+private abbrev «conditional_rule.embeddable-in-euclidean-space-implies-metrizable» :=
+  fun (X : Type _) [TopologicalSpace X] [TopologyByExample.EuclideanEmbeddable X] ↦ (TopologyByExample.EuclideanEmbeddable.metrizable : TopologicalSpace.MetrizableSpace X)
+
+-- Retain uniform template binders, including unused topology instances for cardinality rules.
+@[nolint unusedArguments]
 private abbrev «conditional_rule.embeddable-in-euclidean-space-implies-second-countable» :=
   fun (X : Type _) [TopologicalSpace X] [TopologyByExample.EuclideanEmbeddable X] ↦ (TopologyByExample.EuclideanEmbeddable.second_countable : SecondCountableTopology X)
 
@@ -1450,6 +1451,11 @@ private abbrev «conditional_rule.locally-metrizable-implies-first-countable» :
 @[nolint unusedArguments]
 private abbrev «conditional_rule.locally-n-euclidean-implies-locally-euclidean» :=
   fun (X : Type _) [TopologicalSpace X] (h1 : TopologyByExample.LocalModels.Fixed false X) ↦ (TopologyByExample.LocalModels.Fixed.variable h1 : TopologyByExample.LocalModels.Variable false X)
+
+-- Retain uniform template binders, including unused topology instances for cardinality rules.
+@[nolint unusedArguments]
+private abbrev «conditional_rule.locally-n-euclidean-t2-second-countable-implies-topological-manifold» :=
+  fun (X : Type _) [TopologicalSpace X] (h1 : TopologyByExample.LocalModels.Fixed false X) [T2Space X] [SecondCountableTopology X] ↦ (TopologyByExample.LocalModels.manifold h1 : TopologyByExample.LocalModels.Manifold false X)
 
 -- Retain uniform template binders, including unused topology instances for cardinality rules.
 @[nolint unusedArguments]
@@ -1918,6 +1924,11 @@ private abbrev «conditional_rule.t2-weakly-locally-compact-implies-regular» :=
 
 -- Retain uniform template binders, including unused topology instances for cardinality rules.
 @[nolint unusedArguments]
+private abbrev «conditional_rule.topological-manifold-implies-embeddable-in-euclidean-space» :=
+  fun (X : Type _) [TopologicalSpace X] (h1 : TopologyByExample.LocalModels.Manifold false X) ↦ (TopologyByExample.LocalModels.Manifold.euclideanEmbeddable h1 : TopologyByExample.EuclideanEmbeddable X)
+
+-- Retain uniform template binders, including unused topology instances for cardinality rules.
+@[nolint unusedArguments]
 private abbrev «conditional_rule.totally-disconnected-connected-quasicomponents-implies-totally-separated» :=
   fun (X : Type _) [TopologicalSpace X] [TotallyDisconnectedSpace X] [TopologyByExample.ConnectedQuasicomponents X] ↦ (TopologyByExample.ConnectedQuasicomponents.totallySeparated : TotallySeparatedSpace X)
 
@@ -2284,13 +2295,16 @@ private theorem propLogic74 (P1 P2 P3 P4 P5 P6 P7 : Prop) : (P6) → (P3) → (P
 private theorem propLogic75 (P1 P2 P3 : Prop) : (P3) → (¬(P1)) → ((P2) → (P3) → (P1)) → (¬(P2)) := by
   classical
   tauto
-private theorem propLogic76 (P1 : Prop) : ((((P1) → False))) → (¬(P1)) := by
+private theorem propLogic76 (P1 P2 P3 P4 : Prop) : (P1) → (P3) → (¬(P4)) → ((P1) → (P3) → (P2) → (P4)) → (¬(P2)) := by
   classical
   tauto
-private theorem propLogic77 (P1 P2 P3 P4 P5 : Prop) : (P3) → (P2) → (P4) → (¬(P5)) → ((P3) → (P2) → (P4) → (P1) → (P5)) → (¬(P1)) := by
+private theorem propLogic77 (P1 : Prop) : ((((P1) → False))) → (¬(P1)) := by
   classical
   tauto
-private theorem propLogic78 (P1 P2 : Prop) : (¬(P1)) → ((¬(P2)) → (P1)) → (P2) := by
+private theorem propLogic78 (P1 P2 P3 P4 P5 : Prop) : (P3) → (P2) → (P4) → (¬(P5)) → ((P3) → (P2) → (P4) → (P1) → (P5)) → (¬(P1)) := by
+  classical
+  tauto
+private theorem propLogic79 (P1 P2 : Prop) : (¬(P1)) → ((¬(P2)) → (P1)) → (P2) := by
   classical
   tauto
 
@@ -32384,42 +32398,56 @@ example (branchAxiom1 : Cardinal.continuum.{0} = Cardinal.aleph 1) : Cardinal.mk
     let : FirstCountableTopology TopologyByExample.RudinManifold.Space := h3
     exact («conditional_rule.first-countable-ccc-hausdorff-cardinality» (X := X) (h2 := h2) : Cardinal.mk TopologyByExample.RudinManifold.Space ≤ Cardinal.continuum)
   have h3 : Cardinal.mk TopologyByExample.RudinManifold.Space ≤ Cardinal.continuum := propLogic14 (Cardinal.mk TopologyByExample.RudinManifold.Space ≤ Cardinal.continuum) (∀ S : Set (Set TopologyByExample.RudinManifold.Space), (∀ s ∈ S, IsOpen s ∧ s.Nonempty) → S.PairwiseDisjoint id → S.Countable) (FirstCountableTopology TopologyByExample.RudinManifold.Space) (T2Space TopologyByExample.RudinManifold.Space) h4 h7 h10 h17
-  have h21 : ¬(TopologyByExample.LocallyOrderableSpace TopologyByExample.RudinManifold.Space) := TopologyByExample.RudinManifold.not_locally_orderable
-  have h22 : (TopologyByExample.LocallyCountableSpace TopologyByExample.RudinManifold.Space) → (TopologyByExample.LocallyMetrizableSpace TopologyByExample.RudinManifold.Space) → (TopologyByExample.LocallyOrderableSpace TopologyByExample.RudinManifold.Space) := by
-    clear * -
-    let X : Type _ := TopologyByExample.RudinManifold.Space
-    intro h1 h2
-    let : TopologyByExample.LocallyCountableSpace TopologyByExample.RudinManifold.Space := h1
-    let : TopologyByExample.LocallyMetrizableSpace TopologyByExample.RudinManifold.Space := h2
-    exact («conditional_rule.locally-countable-locally-metrizable-implies-locally-orderable» (X := X) : TopologyByExample.LocallyOrderableSpace TopologyByExample.RudinManifold.Space)
-  have h20 : ¬(TopologyByExample.LocallyCountableSpace TopologyByExample.RudinManifold.Space) := propLogic16 (TopologyByExample.LocallyCountableSpace TopologyByExample.RudinManifold.Space) (TopologyByExample.LocallyMetrizableSpace TopologyByExample.RudinManifold.Space) (TopologyByExample.LocallyOrderableSpace TopologyByExample.RudinManifold.Space) h11 h21 h22
-  have h23 : (Countable TopologyByExample.RudinManifold.Space) → (TopologyByExample.LocallyCountableSpace TopologyByExample.RudinManifold.Space) := by
+  have h23 : ¬(TopologicalSpace.MetrizableSpace TopologyByExample.RudinManifold.Space) := TopologyByExample.RudinManifold.not_metrizable
+  have h24 : (TopologyByExample.EuclideanEmbeddable TopologyByExample.RudinManifold.Space) → (TopologicalSpace.MetrizableSpace TopologyByExample.RudinManifold.Space) := by
     clear * -
     let X : Type _ := TopologyByExample.RudinManifold.Space
     intro h1
+    let : TopologyByExample.EuclideanEmbeddable TopologyByExample.RudinManifold.Space := h1
+    exact («conditional_rule.embeddable-in-euclidean-space-implies-metrizable» (X := X) : TopologicalSpace.MetrizableSpace TopologyByExample.RudinManifold.Space)
+  have h22 : ¬(TopologyByExample.EuclideanEmbeddable TopologyByExample.RudinManifold.Space) := propLogic4 (TopologyByExample.EuclideanEmbeddable TopologyByExample.RudinManifold.Space) (TopologicalSpace.MetrizableSpace TopologyByExample.RudinManifold.Space) h23 h24
+  have h25 : (TopologyByExample.LocalModels.Manifold false TopologyByExample.RudinManifold.Space) → (TopologyByExample.EuclideanEmbeddable TopologyByExample.RudinManifold.Space) := by
+    clear * -
+    let X : Type _ := TopologyByExample.RudinManifold.Space
+    intro h1
+    exact («conditional_rule.topological-manifold-implies-embeddable-in-euclidean-space» (X := X) (h1 := h1) : TopologyByExample.EuclideanEmbeddable TopologyByExample.RudinManifold.Space)
+  have h21 : ¬(TopologyByExample.LocalModels.Manifold false TopologyByExample.RudinManifold.Space) := propLogic7 (TopologyByExample.EuclideanEmbeddable TopologyByExample.RudinManifold.Space) (TopologyByExample.LocalModels.Manifold false TopologyByExample.RudinManifold.Space) h22 h25
+  have h26 : (TopologyByExample.LocalModels.Fixed false TopologyByExample.RudinManifold.Space) → (T2Space TopologyByExample.RudinManifold.Space) → (SecondCountableTopology TopologyByExample.RudinManifold.Space) → (TopologyByExample.LocalModels.Manifold false TopologyByExample.RudinManifold.Space) := by
+    clear * -
+    let X : Type _ := TopologyByExample.RudinManifold.Space
+    intro h1 h2 h3
+    let : T2Space TopologyByExample.RudinManifold.Space := h2
+    let : SecondCountableTopology TopologyByExample.RudinManifold.Space := h3
+    exact («conditional_rule.locally-n-euclidean-t2-second-countable-implies-topological-manifold» (X := X) (h1 := h1) : TopologyByExample.LocalModels.Manifold false TopologyByExample.RudinManifold.Space)
+  have h20 : ¬(SecondCountableTopology TopologyByExample.RudinManifold.Space) := propLogic76 (TopologyByExample.LocalModels.Fixed false TopologyByExample.RudinManifold.Space) (SecondCountableTopology TopologyByExample.RudinManifold.Space) (T2Space TopologyByExample.RudinManifold.Space) (TopologyByExample.LocalModels.Manifold false TopologyByExample.RudinManifold.Space) h13 h4 h21 h26
+  have h27 : (Countable TopologyByExample.RudinManifold.Space) → (FirstCountableTopology TopologyByExample.RudinManifold.Space) → (SecondCountableTopology TopologyByExample.RudinManifold.Space) := by
+    clear * -
+    let X : Type _ := TopologyByExample.RudinManifold.Space
+    intro h1 h2
     let : Countable TopologyByExample.RudinManifold.Space := h1
-    exact («conditional_rule.countable-implies-locally-countable» (X := X) : TopologyByExample.LocallyCountableSpace TopologyByExample.RudinManifold.Space)
-  have h19 : ¬(Countable TopologyByExample.RudinManifold.Space) := propLogic4 (Countable TopologyByExample.RudinManifold.Space) (TopologyByExample.LocallyCountableSpace TopologyByExample.RudinManifold.Space) h20 h23
-  have h24 : (Cardinal.mk TopologyByExample.RudinManifold.Space < Cardinal.continuum) → (Countable TopologyByExample.RudinManifold.Space) := by
+    let : FirstCountableTopology TopologyByExample.RudinManifold.Space := h2
+    exact («conditional_rule.countable-first-countable-implies-second-countable» (X := X) : SecondCountableTopology TopologyByExample.RudinManifold.Space)
+  have h19 : ¬(Countable TopologyByExample.RudinManifold.Space) := propLogic16 (Countable TopologyByExample.RudinManifold.Space) (FirstCountableTopology TopologyByExample.RudinManifold.Space) (SecondCountableTopology TopologyByExample.RudinManifold.Space) h10 h20 h27
+  have h28 : (Cardinal.mk TopologyByExample.RudinManifold.Space < Cardinal.continuum) → (Countable TopologyByExample.RudinManifold.Space) := by
     clear * - branchAxiom1
     let a1 : Cardinal.continuum.{0} = Cardinal.aleph 1 := branchAxiom1
     let X : Type _ := TopologyByExample.RudinManifold.Space
     intro h1
     exact («conditional_rule.ch-cardinality-less-than-c-implies-countable» (a1 := a1) (X := X) (h1 := h1) : Countable TopologyByExample.RudinManifold.Space)
-  have h18 : ¬(Cardinal.mk TopologyByExample.RudinManifold.Space < Cardinal.continuum) := propLogic4 (Cardinal.mk TopologyByExample.RudinManifold.Space < Cardinal.continuum) (Countable TopologyByExample.RudinManifold.Space) h19 h24
-  have h25 : (Cardinal.mk TopologyByExample.RudinManifold.Space ≤ Cardinal.continuum) → (¬(Cardinal.mk TopologyByExample.RudinManifold.Space < Cardinal.continuum)) → (Cardinal.mk TopologyByExample.RudinManifold.Space = Cardinal.continuum) := by
+  have h18 : ¬(Cardinal.mk TopologyByExample.RudinManifold.Space < Cardinal.continuum) := propLogic4 (Cardinal.mk TopologyByExample.RudinManifold.Space < Cardinal.continuum) (Countable TopologyByExample.RudinManifold.Space) h19 h28
+  have h29 : (Cardinal.mk TopologyByExample.RudinManifold.Space ≤ Cardinal.continuum) → (¬(Cardinal.mk TopologyByExample.RudinManifold.Space < Cardinal.continuum)) → (Cardinal.mk TopologyByExample.RudinManifold.Space = Cardinal.continuum) := by
     clear * -
     let X : Type _ := TopologyByExample.RudinManifold.Space
     intro h1 h2
     exact («conditional_rule.cardinality-at-most-c-not-less-implies-cardinality-c» (X := X) (h1 := h1) (h2 := h2) : Cardinal.mk TopologyByExample.RudinManifold.Space = Cardinal.continuum)
-  have h2 : Cardinal.mk TopologyByExample.RudinManifold.Space = Cardinal.continuum := propLogic15 (Cardinal.mk TopologyByExample.RudinManifold.Space ≤ Cardinal.continuum) (Cardinal.mk TopologyByExample.RudinManifold.Space = Cardinal.continuum) (Cardinal.mk TopologyByExample.RudinManifold.Space < Cardinal.continuum) h3 h18 h25
-  have h26 : (Cardinal.mk TopologyByExample.RudinManifold.Space = Cardinal.continuum) → (Cardinal.mk TopologyByExample.RudinManifold.Space = Cardinal.aleph 1) := by
+  have h2 : Cardinal.mk TopologyByExample.RudinManifold.Space = Cardinal.continuum := propLogic15 (Cardinal.mk TopologyByExample.RudinManifold.Space ≤ Cardinal.continuum) (Cardinal.mk TopologyByExample.RudinManifold.Space = Cardinal.continuum) (Cardinal.mk TopologyByExample.RudinManifold.Space < Cardinal.continuum) h3 h18 h29
+  have h30 : (Cardinal.mk TopologyByExample.RudinManifold.Space = Cardinal.continuum) → (Cardinal.mk TopologyByExample.RudinManifold.Space = Cardinal.aleph 1) := by
     clear * - branchAxiom1
     let a1 : Cardinal.continuum.{0} = Cardinal.aleph 1 := branchAxiom1
     let X : Type _ := TopologyByExample.RudinManifold.Space
     intro h1
     exact («conditional_rule.ch-cardinality-c-implies-cardinality-aleph-one» (a1 := a1) (X := X) (h1 := h1) : Cardinal.mk TopologyByExample.RudinManifold.Space = Cardinal.aleph 1)
-  have h1 : Cardinal.mk TopologyByExample.RudinManifold.Space = Cardinal.aleph 1 := propLogic1 (Cardinal.mk TopologyByExample.RudinManifold.Space = Cardinal.aleph 1) (Cardinal.mk TopologyByExample.RudinManifold.Space = Cardinal.continuum) h2 h26
+  have h1 : Cardinal.mk TopologyByExample.RudinManifold.Space = Cardinal.aleph 1 := propLogic1 (Cardinal.mk TopologyByExample.RudinManifold.Space = Cardinal.aleph 1) (Cardinal.mk TopologyByExample.RudinManifold.Space = Cardinal.continuum) h2 h30
   exact h1
 
 set_option maxHeartbeats 800000 in
@@ -41317,7 +41345,7 @@ example (branchAxiom1 : ¬(Cardinal.continuum.{0} = Cardinal.aleph 1)) : ¬(Card
     let X : Type _ := TopologyByExample.CocountableTopology ℝ
     let : Nonempty (TopologyByExample.CocountableTopology ℝ) := h8
     exact («conditional_rule.uniform-cone-not-strongly-connected» (X := X) : ((TopologyByExample.StronglyConnectedSpace (TopologyByExample.UniformCone (TopologyByExample.CocountableTopology ℝ))) → False))
-  have h7 : ¬(TopologyByExample.StronglyConnectedSpace (TopologyByExample.UniformCone (TopologyByExample.CocountableTopology ℝ))) := propLogic76 (TopologyByExample.StronglyConnectedSpace (TopologyByExample.UniformCone (TopologyByExample.CocountableTopology ℝ))) h10
+  have h7 : ¬(TopologyByExample.StronglyConnectedSpace (TopologyByExample.UniformCone (TopologyByExample.CocountableTopology ℝ))) := propLogic77 (TopologyByExample.StronglyConnectedSpace (TopologyByExample.UniformCone (TopologyByExample.CocountableTopology ℝ))) h10
   have h11 : (PreconnectedSpace (TopologyByExample.UniformCone (TopologyByExample.CocountableTopology ℝ))) → (Cardinal.mk (TopologyByExample.UniformCone (TopologyByExample.CocountableTopology ℝ)) < Cardinal.continuum) → (TopologyByExample.StronglyConnectedSpace (TopologyByExample.UniformCone (TopologyByExample.CocountableTopology ℝ))) := by
     clear * -
     let X : Type _ := TopologyByExample.UniformCone (TopologyByExample.CocountableTopology ℝ)
@@ -41649,7 +41677,7 @@ example (branchAxiom1 : ¬(Cardinal.continuum.{0} = Cardinal.aleph 1)) : ¬(Card
     let : CompactSpace TopologyByExample.UnitIntervalScottSpace := h2
     let : TopologyByExample.SoberSpace TopologyByExample.UnitIntervalScottSpace := h3
     exact («conditional_rule.hereditarily-connected-compact-sober-cardinality-less-than-c-implies-spectral» (X := X) (h4 := h4) : SpectralSpace TopologyByExample.UnitIntervalScottSpace)
-  have h2 : ¬(Cardinal.mk TopologyByExample.UnitIntervalScottSpace < Cardinal.continuum) := propLogic77 (Cardinal.mk TopologyByExample.UnitIntervalScottSpace < Cardinal.continuum) (CompactSpace TopologyByExample.UnitIntervalScottSpace) (TopologyByExample.HereditarilyConnectedSpace TopologyByExample.UnitIntervalScottSpace) (TopologyByExample.SoberSpace TopologyByExample.UnitIntervalScottSpace) (SpectralSpace TopologyByExample.UnitIntervalScottSpace) h3 h7 h8 h12 h15
+  have h2 : ¬(Cardinal.mk TopologyByExample.UnitIntervalScottSpace < Cardinal.continuum) := propLogic78 (Cardinal.mk TopologyByExample.UnitIntervalScottSpace < Cardinal.continuum) (CompactSpace TopologyByExample.UnitIntervalScottSpace) (TopologyByExample.HereditarilyConnectedSpace TopologyByExample.UnitIntervalScottSpace) (TopologyByExample.SoberSpace TopologyByExample.UnitIntervalScottSpace) (SpectralSpace TopologyByExample.UnitIntervalScottSpace) h3 h7 h8 h12 h15
   have h16 : (Cardinal.mk TopologyByExample.UnitIntervalScottSpace = Cardinal.aleph 1) → (Cardinal.mk TopologyByExample.UnitIntervalScottSpace < Cardinal.continuum) := by
     clear * - branchAxiom1
     let a1 : ¬(Cardinal.continuum.{0} = Cardinal.aleph 1) := branchAxiom1
@@ -42061,7 +42089,7 @@ example (branchAxiom1 : Cardinal.continuum.{0} = Cardinal.aleph 1) : Cardinal.mk
     let X : Type _ := TopologyByExample.UniversalDendriteConstruction.Space
     intro h1
     exact («conditional_rule.not-separable-implies-countable-dense-homogeneous» (X := X) (h1 := h1) : TopologyByExample.CountableDenseHomogeneousSpace TopologyByExample.UniversalDendriteConstruction.Space)
-  have h5 : TopologicalSpace.SeparableSpace TopologyByExample.UniversalDendriteConstruction.Space := propLogic78 (TopologyByExample.CountableDenseHomogeneousSpace TopologyByExample.UniversalDendriteConstruction.Space) (TopologicalSpace.SeparableSpace TopologyByExample.UniversalDendriteConstruction.Space) h6 h7
+  have h5 : TopologicalSpace.SeparableSpace TopologyByExample.UniversalDendriteConstruction.Space := propLogic79 (TopologyByExample.CountableDenseHomogeneousSpace TopologyByExample.UniversalDendriteConstruction.Space) (TopologicalSpace.SeparableSpace TopologyByExample.UniversalDendriteConstruction.Space) h6 h7
   have h8 : (TopologicalSpace.MetrizableSpace TopologyByExample.UniversalDendriteConstruction.Space) → (TopologicalSpace.SeparableSpace TopologyByExample.UniversalDendriteConstruction.Space) → (SecondCountableTopology TopologyByExample.UniversalDendriteConstruction.Space) := by
     clear * -
     let X : Type _ := TopologyByExample.UniversalDendriteConstruction.Space

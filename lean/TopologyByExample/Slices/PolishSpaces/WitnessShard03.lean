@@ -737,7 +737,7 @@ private theorem factFMLT2NYGNHFV : ¬(TopologyByExample.AdmitsTopologicalGroupSt
 private theorem factZNEGXTAIVX4R : ¬(TopologyByExample.RigidSpace (spAOLWMPJBPUFM)) :=
   propLogicYVBQRYXDBRBZ _ _ _ Shared00.factFGUKISERWQOX («conditional_rule.sum-not-rigid-clauses» (X := (ℝ × ℝ)) (Y := (TopologyByExample.InfiniteBroom)))
 private theorem factI4AUSMQCJB2Q : ¬(TopologyByExample.LocallyOrderableSpace (spAOLWMPJBPUFM)) :=
-  propLogicAQEP42RROULG _ _ _ Shared00.factMAYJYFKKJRNL («conditional_rule.sum-locally-orderable-reflects» (X := (ℝ × ℝ)) (Y := (TopologyByExample.InfiniteBroom)))
+  propLogicYVBQRYXDBRBZ _ _ _ Shared00.factOKMWE72DRXDZ («conditional_rule.sum-locally-orderable-reflects» (X := (ℝ × ℝ)) (Y := (TopologyByExample.InfiniteBroom)))
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
 private theorem factG7TQ3CJ2KXT3 : ¬(∃ o : LinearOrder (spAOLWMPJBPUFM), @OrderTopology (spAOLWMPJBPUFM) _ o.toPreorder) := by

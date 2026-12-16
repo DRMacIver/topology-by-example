@@ -1150,15 +1150,15 @@ theorem factP23G7NMDQMBW : PreconnectedSpace TopologyByExample.Butterfly :=
   propLogicOVQ5B3QYRHE2 _ _ factDGXXVQAFOUWL (fun _ ↦ «conditional_rule.path-connected-implies-connected» (X := (TopologyByExample.Butterfly)))
 theorem factBTPJVBCCFRG3 : ¬(CountablyCompactSpace TopologyByExample.Butterfly) :=
   propLogic7P4VMALEVM6E _ _ _ factXKJVKFZPFPTW fact5ZM6W6WWITJ7 (fun _ _ ↦ «conditional_rule.lindelof-countably-compact-implies-compact» (X := (TopologyByExample.Butterfly)))
+theorem factSHS557P4RYJI : TopologyByExample.MonotonicallyNormalSpace TopologyByExample.Butterfly := TopologyByExample.SatV2.monotonicallyNormal_butterfly
 theorem factDDDWRI2MAQ7F : TopologyByExample.CountablyParacompactSpace TopologyByExample.Butterfly :=
-  propLogicOVQ5B3QYRHE2 _ _ factPUCIBE7LVRUF (fun _ ↦ «conditional_rule.perfectly-normal-implies-countably-paracompact» (X := (TopologyByExample.Butterfly)))
+  propLogicOVQ5B3QYRHE2 _ _ factSHS557P4RYJI (fun _ ↦ «conditional_rule.monotonically-normal-implies-countably-paracompact» (X := (TopologyByExample.Butterfly)))
 theorem factXPPZ42CRFHZC : ¬(DiscreteTopology TopologyByExample.Butterfly) :=
   propLogicHSOW4744KAQM _ _ factFUHVQ2RUMVNP (fun _ ↦ «conditional_rule.discrete-implies-weakly-locally-compact» (X := (TopologyByExample.Butterfly)))
 theorem factCKWBEARZ25T3 : FirstCountableTopology TopologyByExample.Butterfly := TopologyByExample.Butterfly.firstCountableTopology
 theorem factAEIPU23366BK : TopologyByExample.SubmetrizableSpace TopologyByExample.Butterfly := TopologyByExample.Butterfly.submetrizableSpace
 theorem factCKPMBN6MENFD : TopologyByExample.FunctionallyHausdorffSpace TopologyByExample.Butterfly :=
   propLogicOVQ5B3QYRHE2 _ _ factAEIPU23366BK (fun _ ↦ «conditional_rule.submetrizable-implies-functionally-hausdorff» (X := (TopologyByExample.Butterfly)))
-theorem factSHS557P4RYJI : TopologyByExample.MonotonicallyNormalSpace TopologyByExample.Butterfly := TopologyByExample.SatV2.monotonicallyNormal_butterfly
 theorem factXTOIAKHZ2NY7 : T1Space TopologyByExample.Butterfly :=
   propLogic2ONNXVYZFURY _ _ factSHS557P4RYJI (fun _ ↦ «conditional_rule.monotonically-normal-implies-t1» (X := (TopologyByExample.Butterfly)))
 set_option maxHeartbeats 0 in
@@ -10426,11 +10426,9 @@ theorem factICNEAETSW7NX : ¬(BaireSpace TopologyByExample.PointedRationalExtens
   have _h7907 : Nonempty TopologyByExample.PointedRationalExtension := conditionZ3J5Y6G2QSIP
   propLogicHSOW4744KAQM _ _ fact37RXUZSB77R4 (fun _ ↦ «conditional_rule.baire-nonempty-implies-second-category» (X := (TopologyByExample.PointedRationalExtension)))
 theorem fact32KDZSO6VRU3 : ∃ s : Set TopologyByExample.PointedRationalExtension, IsClosed s ∧ IsDiscrete s ∧ Cardinal.continuum ≤ Cardinal.mk s := TopologyByExample.PointedRationalExtension.exists_closed_discrete_continuum_le
-theorem fact4UUDXIEVSSHM : ¬(TopologyByExample.PseudocompactSpace TopologyByExample.PointedRationalExtension) := TopologyByExample.PointedRationalExtension.not_pseudocompactSpace
-theorem factLPZDXZZ7WAYB : ¬(CountablyCompactSpace TopologyByExample.PointedRationalExtension) :=
-  propLogicHSOW4744KAQM _ _ fact4UUDXIEVSSHM (fun _ ↦ «conditional_rule.countably-compact-implies-pseudocompact» (X := (TopologyByExample.PointedRationalExtension)))
+theorem factPWPWHPE5Y7YZ : TopologyByExample.CutPointSpace TopologyByExample.PointedRationalExtension := TopologyByExample.PointedExtension.cutPointSpace
 theorem factJXVBWOETYQM4 : ¬(CompactSpace TopologyByExample.PointedRationalExtension) :=
-  propLogicHSOW4744KAQM _ _ factLPZDXZZ7WAYB (fun _ ↦ «conditional_rule.compact-implies-countably-compact» (X := (TopologyByExample.PointedRationalExtension)))
+  propLogic27A7SAUGIGCQ _ _ factPWPWHPE5Y7YZ (fun _ ↦ «conditional_rule.cut-point-space-implies-not-compact» (X := (TopologyByExample.PointedRationalExtension)))
 theorem factOSN7YGKUDQP5 : ¬(TopologyByExample.SemiregularSpace TopologyByExample.PointedRationalExtension) := TopologyByExample.PointedRationalExtension.not_semiregularSpace
 theorem factTFRQQTTFOOSY : ¬(RegularSpace TopologyByExample.PointedRationalExtension) :=
   propLogicHSOW4744KAQM _ _ factOSN7YGKUDQP5 (fun _ ↦ «conditional_rule.regular-implies-semiregular» (X := (TopologyByExample.PointedRationalExtension)))
@@ -10439,7 +10437,9 @@ theorem factHDM2ACKA5A7F : ¬(CompletelyRegularSpace TopologyByExample.PointedRa
 theorem factCWSN6GZACIXW : PreconnectedSpace TopologyByExample.PointedRationalExtension := TopologyByExample.PointedRationalExtension.preconnectedSpace
 theorem factE2OSAU3IPCDP : ¬(∀ s : Set TopologyByExample.PointedRationalExtension, ¬ s.Countable → ∃ x, AccPt x (𝓟 s)) :=
   propLogic5WFBFOOQH3TN _ _ fact32KDZSO6VRU3 (fun h1 ↦ «conditional_rule.closed-discrete-continuum-implies-not-countable-extent» (X := (TopologyByExample.PointedRationalExtension)) (h1 := h1))
-theorem factPWPWHPE5Y7YZ : TopologyByExample.CutPointSpace TopologyByExample.PointedRationalExtension := TopologyByExample.PointedExtension.cutPointSpace
+theorem fact4UUDXIEVSSHM : ¬(TopologyByExample.PseudocompactSpace TopologyByExample.PointedRationalExtension) := TopologyByExample.PointedRationalExtension.not_pseudocompactSpace
+theorem factLPZDXZZ7WAYB : ¬(CountablyCompactSpace TopologyByExample.PointedRationalExtension) :=
+  propLogicHSOW4744KAQM _ _ fact4UUDXIEVSSHM (fun _ ↦ «conditional_rule.countably-compact-implies-pseudocompact» (X := (TopologyByExample.PointedRationalExtension)))
 theorem factQIPT4ZQPCPVK : FirstCountableTopology TopologyByExample.PointedRationalExtension := TopologyByExample.PointedRationalExtension.firstCountableTopology
 theorem factZXFJUAKCXJN3 : TopologyByExample.SubmetrizableSpace TopologyByExample.PointedRationalExtension := TopologyByExample.PointedRationalExtension.submetrizableSpace
 theorem factPKWL2N4NC4O7 : TopologyByExample.FunctionallyHausdorffSpace TopologyByExample.PointedRationalExtension :=
@@ -12307,7 +12307,7 @@ theorem fact63MKYY6F4SRR : ¬(WeaklyLocallyCompactSpace ((TopologyByExample.Cone
   propLogicFV2LFWBCLOWO _ _ _ factUFQLOPNHA7T2 («conditional_rule.product-weakly-locally-compact» (X := (TopologyByExample.ConeLexicographicSquare)) (Y := (TopologyByExample.IrrationalCoordinatePlane)))
 theorem factNGMRDDTWYJQ3 : TopologyByExample.CutPointSpace TopologyByExample.RadialInterval := TopologyByExample.CutMore.interval
 theorem fact3Q5JQZGJRC43 : ¬(CompactSpace TopologyByExample.RadialInterval) :=
-  propLogicZGL55DEJL2HQ _ _ _ factOLTV5NBQOJTA factNGMRDDTWYJQ3 (fun _ _ ↦ «conditional_rule.compact-t1-implies-not-cut-point-space» (X := (TopologyByExample.RadialInterval)))
+  propLogic27A7SAUGIGCQ _ _ factNGMRDDTWYJQ3 (fun _ ↦ «conditional_rule.cut-point-space-implies-not-compact» (X := (TopologyByExample.RadialInterval)))
 theorem factU3ACQOT27TR5 : ¬(CompactSpace ((TopologyByExample.ConeLexicographicSquare) × (TopologyByExample.RadialInterval))) :=
   have _h9731 : Nonempty TopologyByExample.ConeLexicographicSquare := conditionNZYWXCMMEWBN
   have _h9732 : Nonempty TopologyByExample.RadialInterval := conditionEZ7THJG4IPTU

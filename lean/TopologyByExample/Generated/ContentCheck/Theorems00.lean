@@ -310,22 +310,28 @@ public import TopologyByExample.Theorems.PiBounds
 public import TopologyByExample.Theorems.PiCech
 public import TopologyByExample.Theorems.PiChains
 public import TopologyByExample.Theorems.PiCharts
+public import TopologyByExample.Theorems.PiCharts4
 public import TopologyByExample.Theorems.PiChoquet
 public import TopologyByExample.Theorems.PiCofinite
 public import TopologyByExample.Theorems.PiCollection
 public import TopologyByExample.Theorems.PiCollectionMore
+public import TopologyByExample.Theorems.PiCorson
 public import TopologyByExample.Theorems.PiCut
 public import TopologyByExample.Theorems.PiDevelopments
 public import TopologyByExample.Theorems.PiDoors
+public import TopologyByExample.Theorems.PiEmbed4
 public import TopologyByExample.Theorems.PiFocal
 public import TopologyByExample.Theorems.PiKSpaces
 public import TopologyByExample.Theorems.PiLarge
 public import TopologyByExample.Theorems.PiLimits
 public import TopologyByExample.Theorems.PiLocal
 public import TopologyByExample.Theorems.PiLocalOrder
+public import TopologyByExample.Theorems.PiOrder4
 public import TopologyByExample.Theorems.PiOrdered
 public import TopologyByExample.Theorems.PiOrdinals
 public import TopologyByExample.Theorems.PiPaths
+public import TopologyByExample.Theorems.PiProx
+public import TopologyByExample.Theorems.PiReal4
 public import TopologyByExample.Theorems.PiRefinements
 public import TopologyByExample.Theorems.PiSelection
 public import TopologyByExample.Theorems.PiSeparation
@@ -334,6 +340,7 @@ public import TopologyByExample.Theorems.PiSmallNetworks
 public import TopologyByExample.Theorems.PiToronto
 public import TopologyByExample.Theorems.PiVectors
 public import TopologyByExample.Theorems.PiWellBased
+public import TopologyByExample.Theorems.PiWhitehead
 public import TopologyByExample.Theorems.PlaneBaire
 public import TopologyByExample.Theorems.PlaneClosedCover
 public import TopologyByExample.Theorems.PointGames
@@ -2003,6 +2010,10 @@ example (X : Type u) [TopologicalSpace X] [TopologyByExample.CWComplexSpace X] [
 example (X : Type u) [TopologicalSpace X] [TopologyByExample.CWComplexSpace X] [TopologyByExample.UltraparacompactSpace X] :
     TopologyByExample.StronglyLocallyHomogeneousSpace X :=
     Classical.byContradiction (fun hn ↦ @TopologyByExample.ForbiddenTriples.T598 _ _ inferInstance hn inferInstance)
+-- cw-complex-weakly-contractible-implies-contractible: Weakly contractible CW complexes are contractible
+example (X : Type u) [TopologicalSpace X] [TopologyByExample.CWComplexSpace X] (h2 : TopologyByExample.LocalHomotopy.WeakContractible (X)) :
+    ContractibleSpace X :=
+    TopologyByExample.WeakCW.contractible h2
 -- cw-connected-abelian-pi1-torsion-free-homology-not-subsingleton-implies-torsion-free-pi1: Connected CW-complexes with abelian fundamental group and torsion-free homology have torsion-free fundamental group
 example (X : Type u) [TopologicalSpace X] [TopologyByExample.CWComplexSpace X] [PreconnectedSpace X] [TopologyByExample.AbelianFundamentalGroupSpace X] [TopologyByExample.TorsionFreeHomologySpace X] (h5 : ¬(Subsingleton X)) :
     TopologyByExample.TorsionFreeFundamentalGroupSpace X :=
@@ -2787,6 +2798,10 @@ example (X : Type u) [TopologicalSpace X] [TopologicalSpace.MetrizableSpace X] [
 example (X : Type u) [TopologicalSpace X] (h1 : ∃ o : LinearOrder X, @OrderTopology X _ o.toPreorder) [ExtremallyDisconnected X] :
     DiscreteTopology X :=
     by obtain ⟨o, h⟩ := h1; have : OrderTopology X := h; exact TopologyByExample.discreteTopology_of_extremallyDisconnected_orderTopology
+-- linearly-orderable-gdelta-diagonal-implies-metrizable: Ordered spaces with a $G_\delta$ diagonal are metrizable
+example (X : Type u) [TopologicalSpace X] (h1 : ∃ o : LinearOrder X, @OrderTopology X _ o.toPreorder) (h2 : IsGδ (Set.diagonal X)) :
+    TopologicalSpace.MetrizableSpace X :=
+    TopologyByExample.LocallyOrderableSpace.metricDiagonal h1 h2
 -- linearly-orderable-implies-aspherical: Every linearly orderable space is aspherical
 example (X : Type u) [TopologicalSpace X] (h1 : ∃ o : LinearOrder X, @OrderTopology X _ o.toPreorder) :
     TopologyByExample.AsphericalSpace X :=
@@ -2857,6 +2872,10 @@ example (X : Type u) [TopologicalSpace X] [TopologyByExample.EmbeddedArcs.Local 
 example (X : Type u) [TopologicalSpace X] [TopologyByExample.EmbeddedArcs.Local X] [TopologyByExample.UltraparacompactSpace X] :
     TopologyByExample.RadialMore.Weak X :=
     Classical.byContradiction (fun hn ↦ @TopologyByExample.ForbiddenTriples.T573 _ _ inferInstance inferInstance hn)
+-- locally-euclidean-half-space-connected-implies-locally-n-euclidean-half-space: Connected spaces with half-space charts have a common dimension
+example (X : Type u) [TopologicalSpace X] (h1 : TopologyByExample.LocalModels.Variable true X) [PreconnectedSpace X] :
+    TopologyByExample.LocalModels.Fixed true X :=
+    TopologyByExample.LocalModels.fixedConnectedBoundary h1
 -- locally-euclidean-half-space-homogeneous-implies-locally-n-euclidean: A homogeneous space needs only one chart dimension
 example (X : Type u) [TopologicalSpace X] (h1 : TopologyByExample.LocalModels.Variable true X) [TopologyByExample.HomogeneousSpace X] :
     TopologyByExample.LocalModels.Fixed false X :=
@@ -3005,6 +3024,10 @@ example (X : Type u) [TopologicalSpace X] [TopologyByExample.LocallyOrderableSpa
 example (X : Type u) [TopologicalSpace X] [TopologyByExample.LocallyOrderableSpace X] [LocallyPathConnectedSpace X] :
     TopologyByExample.LocalHomotopy.LocalContractible (X) :=
     Classical.byContradiction (fun hn ↦ @TopologyByExample.ForbiddenTriples.a5_1 _ _ inferInstance inferInstance hn)
+-- locally-orderable-t2-paracompact-implies-completely-normal-hausdorff: Paracompact Hausdorff locally orderable spaces are completely normal
+example (X : Type u) [TopologicalSpace X] [TopologyByExample.LocallyOrderableSpace X] [T2Space X] [ParacompactSpace X] :
+    CompletelyNormalSpace X ∧ T2Space X :=
+    TopologyByExample.LocallyOrderableSpace.completelyNormal
 -- locally-path-connected-implies-locally-connected: Locally path connected spaces are locally connected
 example (X : Type u) [TopologicalSpace X] [LocallyPathConnectedSpace X] :
     LocallyConnectedSpace X :=
@@ -3066,6 +3089,10 @@ example (X : Type u) [TopologicalSpace X] [TopologicalSpace.MetrizableSpace X] :
 example (X : Type u) [TopologicalSpace X] [TopologicalSpace.MetrizableSpace X] :
     ParacompactSpace X :=
     TopologyByExample.paracompactSpace_of_pseudoMetrizableSpace
+-- metrizable-realcompact-implies-below-measurable: Realcompact metrizable spaces have nonmeasurable cardinality
+example (X : Type u) [TopologicalSpace X] [TopologicalSpace.MetrizableSpace X] [TopologyByExample.RealcompactSpace X] :
+    TopologyByExample.BelowMeasurable X :=
+    TopologyByExample.PiReal4.metric_small
 -- monotonically-normal-implies-hereditarily-collectionwise-normal: Monotonically normal spaces are hereditarily collectionwise normal
 example (X : Type u) [TopologicalSpace X] [TopologyByExample.MonotonicallyNormalSpace X] :
     TopologyByExample.HereditarilyCollectionwiseNormalSpace X :=
@@ -4094,6 +4121,10 @@ example (X Y : Type u) [TopologicalSpace X] [TopologicalSpace Y] [Nonempty Y] :
 example (X Y : Type u) [TopologicalSpace X] [TopologicalSpace Y] [Nonempty Y] :
     ((DiscreteTopology Y) → (NormalSpace X) → (NormalSpace (X × Y))) ∧ ((DiscreteTopology Y) → (NormalSpace (X × Y)) → (NormalSpace X)) :=
     ⟨fun _ ↦ TopologyByExample.normalSpace_prod_iff_of_discreteTopology_right.2, fun _ ↦ TopologyByExample.normalSpace_prod_iff_of_discreteTopology_right.1⟩
+-- proximal-implies-countably-paracompact: Countable paracompactness from the proximal game
+example (X : Type u) [TopologicalSpace X] [TopologyByExample.ProximalSpace X] :
+    TopologyByExample.CountablyParacompactSpace X :=
+    TopologyByExample.ProximalSpace.countablyParacompact
 -- pseudo-intersection-number-continuum-compact-t2-card-at-most-c-implies-sequentially-compact: Under $\mathfrak{p} = \mathfrak{c}$, compact Hausdorff spaces of cardinality at most continuum are sequentially compact
 noncomputable example := @TopologyByExample.CompactHausdorff.pseudoIntersectionNumber_eq_continuum_compact_t2_cardAtMostContinuum_seqCompact
 assert_standard_axioms TopologyByExample.CompactHausdorff.pseudoIntersectionNumber_eq_continuum_compact_t2_cardAtMostContinuum_seqCompact
@@ -4507,6 +4538,10 @@ example (X : Type u) [TopologicalSpace X] [TopologyByExample.SubmetrizableSpace 
 example (X : Type u) [TopologicalSpace X] [TopologyByExample.SubmetrizableSpace X] [TopologicalSpace.SeparableSpace X] :
     TopologyByExample.SeparableCompression X :=
     TopologyByExample.SeparableCompression.of_separable
+-- submetrizable-tychonoff-space-implies-dieudonne-complete: A coarser metric topology gives Dieudonné completeness
+example (X : Type u) [TopologicalSpace X] [TopologyByExample.SubmetrizableSpace X] (h2 : CompletelyRegularSpace X ∧ T2Space X) :
+    TopologyByExample.DieudonneCompleteSpace X :=
+    TopologyByExample.PiReal4.submetric_dieudonne h2
 -- subparacompact-implies-submetacompact: Subparacompact spaces are submetacompact
 example (X : Type u) [TopologicalSpace X] [TopologyByExample.SubparacompactSpace X] :
     TopologyByExample.SubmetacompactSpace X :=
@@ -4781,6 +4816,10 @@ example (X Y : Type u) [TopologicalSpace X] [TopologicalSpace Y] :
 example (X : Type u) [TopologicalSpace X] [TopologyByExample.TDSpace X] :
     T0Space X :=
     TopologyByExample.t0Space_of_tdSpace
+-- t0-below-measurable-dieudonne-complete-implies-realcompact: Dieudonné completeness below measurable cardinals
+example (X : Type u) [TopologicalSpace X] [T0Space X] [TopologyByExample.BelowMeasurable X] [TopologyByExample.DieudonneCompleteSpace X] :
+    TopologyByExample.RealcompactSpace X :=
+    TopologyByExample.PiReal4.real_of_complete
 -- t0-countable-dimensional-hereditarily-connected-implies-countable: Countable-dimensional hereditarily connected T₀ spaces are countable
 example (X : Type u) [TopologicalSpace X] [T0Space X] [TopologyByExample.CountableDimensionalSpace X] [TopologyByExample.HereditarilyConnectedSpace X] :
     Countable X :=
@@ -4813,6 +4852,14 @@ example (X : Type u) [TopologicalSpace X] [T1Space X] [TopologyByExample.RadialM
 example (X : Type u) [TopologicalSpace X] [T1Space X] [TopologyByExample.WellFilteredSpace X] [TopologyByExample.CoherentSpace X] [LocallyCompactSpace X] :
     T2Space X :=
     TopologyByExample.t2Space_of_t1_of_wellFiltered_of_coherent_of_locallyCompact
+-- t2-compact-embeds-in-w-group-implies-corson-compact: Compact Hausdorff subspaces of topological W-groups
+example (X : Type u) [TopologicalSpace X] [T2Space X] [CompactSpace X] [TopologyByExample.EmbedsInWGroup X] :
+    TopologyByExample.CorsonCompactSpace X :=
+    TopologyByExample.CorsonGames.group
+-- t2-compact-proximal-implies-corson-compact: Compact Hausdorff proximal spaces are Corson compact
+example (X : Type u) [TopologicalSpace X] [T2Space X] [CompactSpace X] [TopologyByExample.ProximalSpace X] :
+    TopologyByExample.CorsonCompactSpace X :=
+    TopologyByExample.CorsonGames.proximal
 -- t2-first-countable-density-at-most-c-implies-cardinality-at-most-c: A space that is Hausdorff and is first countable and has density at most continuum has cardinality at most $\mathfrak{c}$
 example (X : Type u) [TopologicalSpace X] [T2Space X] [FirstCountableTopology X] (h3 : TopologyByExample.Cardinals.density X ≤ Cardinal.continuum) :
     Cardinal.mk X ≤ Cardinal.continuum :=
@@ -4841,6 +4888,10 @@ example (X : Type u) [TopologicalSpace X] [T2Space X] (h2 : TopologyByExample.Co
 example (X : Type u) [TopologicalSpace X] [T2Space X] [WeaklyLocallyCompactSpace X] :
     RegularSpace X :=
     inferInstance
+-- topological-manifold-implies-embeddable-in-euclidean-space: Euclidean embeddings of topological manifolds
+example (X : Type u) [TopologicalSpace X] (h1 : TopologyByExample.LocalModels.Manifold false X) :
+    TopologyByExample.EuclideanEmbeddable X :=
+    TopologyByExample.LocalModels.Manifold.euclideanEmbeddable h1
 -- topological-manifold-implies-second-countable: Topological manifolds are second countable
 example (X : Type u) [TopologicalSpace X] (h1 : TopologyByExample.LocalModels.Manifold false X) :
     SecondCountableTopology X :=

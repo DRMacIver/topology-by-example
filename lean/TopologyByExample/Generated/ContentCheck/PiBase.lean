@@ -47,6 +47,7 @@ public import TopologyByExample.Theorems.AbelianOpenOrbits
 public import TopologyByExample.Theorems.AlexandrovSpaces
 public import TopologyByExample.Theorems.AlphaProperties
 public import TopologyByExample.Theorems.AntiSequential
+public import TopologyByExample.Theorems.AnticompactCoherent
 public import TopologyByExample.Theorems.ArcConnectedness
 public import TopologyByExample.Theorems.ArcJoining
 public import TopologyByExample.Theorems.ArcTransfers
@@ -75,9 +76,12 @@ public import TopologyByExample.Theorems.CoherentOpenUnion
 public import TopologyByExample.Theorems.Collectionwise
 public import TopologyByExample.Theorems.CollectionwiseNormal
 public import TopologyByExample.Theorems.CompactAbelian.ProductChars
+public import TopologyByExample.Theorems.CompactHausdorffBatch4ZfcTheorems
 public import TopologyByExample.Theorems.CompactHausdorffClasses
 public import TopologyByExample.Theorems.CompactHausdorffCore
 public import TopologyByExample.Theorems.CompactHausdorffProperties
+public import TopologyByExample.Theorems.CompactHausdorffRadialCorsonTheorems
+public import TopologyByExample.Theorems.CompactHausdorffTransfers
 public import TopologyByExample.Theorems.CompactInterior
 public import TopologyByExample.Theorems.CompactPathlessCone
 public import TopologyByExample.Theorems.CompactTests
@@ -187,6 +191,7 @@ public import TopologyByExample.Theorems.OrderCountablyMetacompact
 public import TopologyByExample.Theorems.OrderExtra
 public import TopologyByExample.Theorems.OrderTopology
 public import TopologyByExample.Theorems.OrderedOrbitCounts
+public import TopologyByExample.Theorems.PSpaceAnticompact
 public import TopologyByExample.Theorems.PSpaces
 public import TopologyByExample.Theorems.PSpacesPermanence
 public import TopologyByExample.Theorems.Paracompactness
@@ -196,49 +201,73 @@ public import TopologyByExample.Theorems.PathToArc
 public import TopologyByExample.Theorems.PiAlexandrov
 public import TopologyByExample.Theorems.PiBases
 public import TopologyByExample.Theorems.PiBounds
+public import TopologyByExample.Theorems.PiCWLocal
 public import TopologyByExample.Theorems.PiCech
 public import TopologyByExample.Theorems.PiChains
 public import TopologyByExample.Theorems.PiCharacter
 public import TopologyByExample.Theorems.PiCharts
+public import TopologyByExample.Theorems.PiCharts4
 public import TopologyByExample.Theorems.PiChoquet
+public import TopologyByExample.Theorems.PiChoquetMetric
+public import TopologyByExample.Theorems.PiClass4
 public import TopologyByExample.Theorems.PiClopens
 public import TopologyByExample.Theorems.PiClosedPoints
 public import TopologyByExample.Theorems.PiCofinite
 public import TopologyByExample.Theorems.PiCollection
 public import TopologyByExample.Theorems.PiCollectionMore
 public import TopologyByExample.Theorems.PiCompact
+public import TopologyByExample.Theorems.PiCompact4
+public import TopologyByExample.Theorems.PiCompactCuts
+public import TopologyByExample.Theorems.PiCompactF
 public import TopologyByExample.Theorems.PiCompactHL
+public import TopologyByExample.Theorems.PiCorson
+public import TopologyByExample.Theorems.PiCount4
 public import TopologyByExample.Theorems.PiCountable
 public import TopologyByExample.Theorems.PiCut
 public import TopologyByExample.Theorems.PiDevelopments
+public import TopologyByExample.Theorems.PiDiagonal
 public import TopologyByExample.Theorems.PiDoors
+public import TopologyByExample.Theorems.PiEmbed4
 public import TopologyByExample.Theorems.PiFocal
+public import TopologyByExample.Theorems.PiFundamental
 public import TopologyByExample.Theorems.PiGeneric
+public import TopologyByExample.Theorems.PiGroupDiagonal
 public import TopologyByExample.Theorems.PiGroups
 public import TopologyByExample.Theorems.PiHomotopy
 public import TopologyByExample.Theorems.PiKSpaces
 public import TopologyByExample.Theorems.PiLarge
 public import TopologyByExample.Theorems.PiLimits
 public import TopologyByExample.Theorems.PiLocal
+public import TopologyByExample.Theorems.PiLocalCharts
 public import TopologyByExample.Theorems.PiLocalOrder
 public import TopologyByExample.Theorems.PiMenger
+public import TopologyByExample.Theorems.PiMonotone
 public import TopologyByExample.Theorems.PiMoreOrdered
+public import TopologyByExample.Theorems.PiNagami
+public import TopologyByExample.Theorems.PiNetworkMetric
 public import TopologyByExample.Theorems.PiOmega
+public import TopologyByExample.Theorems.PiOrder4
+public import TopologyByExample.Theorems.PiOrderTree
 public import TopologyByExample.Theorems.PiOrdered
 public import TopologyByExample.Theorems.PiOrdinalCozero
 public import TopologyByExample.Theorems.PiOrdinals
 public import TopologyByExample.Theorems.PiPartition
 public import TopologyByExample.Theorems.PiPaths
+public import TopologyByExample.Theorems.PiProx
+public import TopologyByExample.Theorems.PiReal4
 public import TopologyByExample.Theorems.PiRefinements
 public import TopologyByExample.Theorems.PiSelection
 public import TopologyByExample.Theorems.PiSeparation
+public import TopologyByExample.Theorems.PiShrinking
 public import TopologyByExample.Theorems.PiSmallConnected
 public import TopologyByExample.Theorems.PiSmallNetworks
+public import TopologyByExample.Theorems.PiSmirnov
 public import TopologyByExample.Theorems.PiStar
 public import TopologyByExample.Theorems.PiToronto
 public import TopologyByExample.Theorems.PiUltra
 public import TopologyByExample.Theorems.PiVectors
 public import TopologyByExample.Theorems.PiWellBased
+public import TopologyByExample.Theorems.PiWhitehead
 public import TopologyByExample.Theorems.PointGames
 public import TopologyByExample.Theorems.PolishBiconnectedDispersion
 public import TopologyByExample.Theorems.PolishBiconnectedVL.JumpStrip
@@ -301,10 +330,12 @@ public import TopologyByExample.Theorems.TriageBatch6Theorems
 public import TopologyByExample.Theorems.TripleCW
 public import TopologyByExample.Theorems.TripleCuts
 public import TopologyByExample.Theorems.TwinPoints
+public import TopologyByExample.Theorems.UltraconnectedDispersion
 public import TopologyByExample.Theorems.UltraconnectedMetacompact
 public import TopologyByExample.Theorems.UltranormalAndRealcompact
 public import TopologyByExample.Theorems.UniformCone
 public import TopologyByExample.Theorems.UniqueSequentialLimits
+public import TopologyByExample.Theorems.WGroupEmbeddings
 public import TopologyByExample.Theorems.WeakConvergence
 public import TopologyByExample.Theorems.WeaklyLindelof
 public import TopologyByExample.Theorems.WithTopology
@@ -2036,53 +2067,71 @@ private theorem rule184 (X : Type u) [TopologicalSpace X] [CompactSpace X] [T2Sp
 public theorem T000126 (X : Type u) [TopologicalSpace X] :
     (CompactSpace X) → (T2Space X) → (ExtremallyDisconnected X) → (CompactSpace X ∧ T2Space X ∧ ExtremallyDisconnected X) := @rule184 X _
 
+-- homogeneous-lindelof-locally-hausdorff-baire-implies-t2
+private theorem rule185 (X : Type u) [TopologicalSpace X] [TopologyByExample.HomogeneousSpace X] [LindelofSpace X] [TopologyByExample.LocallyHausdorffSpace X] [BaireSpace X] :
+    T2Space X :=
+    TopologyByExample.LocalCharts.hausdorff
+
+/-- pi-Base T000127. -/
+public theorem T000127 (X : Type u) [TopologicalSpace X] :
+    (TopologyByExample.HomogeneousSpace X) → (LindelofSpace X) → (TopologyByExample.LocallyHausdorffSpace X) → (BaireSpace X) → (T2Space X) := @rule185 X _
+
 -- lindelof-implies-weakly-lindelof
-private theorem rule185 (X : Type u) [TopologicalSpace X] [LindelofSpace X] :
+private theorem rule186 (X : Type u) [TopologicalSpace X] [LindelofSpace X] :
     TopologyByExample.WeaklyLindelofSpace X :=
     TopologyByExample.WeaklyLindelofSpace.of_lindelof
 
 /-- pi-Base T000128. -/
 public theorem T000128 (X : Type u) [TopologicalSpace X] :
-    (LindelofSpace X) → (TopologyByExample.WeaklyLindelofSpace X) := @rule185 X _
+    (LindelofSpace X) → (TopologyByExample.WeaklyLindelofSpace X) := @rule186 X _
 
 -- countable-chain-condition-implies-weakly-lindelof
-private theorem rule186 (X : Type u) [TopologicalSpace X] (h1 : ∀ S : Set (Set X), (∀ s ∈ S, IsOpen s ∧ s.Nonempty) → S.PairwiseDisjoint id → S.Countable) :
+private theorem rule187 (X : Type u) [TopologicalSpace X] (h1 : ∀ S : Set (Set X), (∀ s ∈ S, IsOpen s ∧ s.Nonempty) → S.PairwiseDisjoint id → S.Countable) :
     TopologyByExample.WeaklyLindelofSpace X :=
     TopologyByExample.WeaklyLindelofSpace.of_ccc h1
 
 /-- pi-Base T000129. -/
 public theorem T000129 (X : Type u) [TopologicalSpace X] :
-    (∀ S : Set (Set X), (∀ s ∈ S, IsOpen s ∧ s.Nonempty) → S.PairwiseDisjoint id → S.Countable) → (TopologyByExample.WeaklyLindelofSpace X) := @rule186 X _
+    (∀ S : Set (Set X), (∀ s ∈ S, IsOpen s ∧ s.Nonempty) → S.PairwiseDisjoint id → S.Countable) → (TopologyByExample.WeaklyLindelofSpace X) := @rule187 X _
 
 -- sigma-locally-finite-base-implies-first-countable
-private theorem rule187 (X : Type u) [TopologicalSpace X] [TopologyByExample.SigmaLocallyFiniteBase X] :
+private theorem rule188 (X : Type u) [TopologicalSpace X] [TopologyByExample.SigmaLocallyFiniteBase X] :
     FirstCountableTopology X :=
     inferInstance
 
 /-- pi-Base T000130. -/
 public theorem T000130 (X : Type u) [TopologicalSpace X] :
-    (TopologyByExample.SigmaLocallyFiniteBase X) → (FirstCountableTopology X) := @rule187 X _
+    (TopologyByExample.SigmaLocallyFiniteBase X) → (FirstCountableTopology X) := @rule188 X _
 
 -- go-space-connected-implies-linearly-orderable
-private theorem rule188 (X : Type u) [TopologicalSpace X] [TopologyByExample.GeneralizedOrderedSpace X] [PreconnectedSpace X] :
+private theorem rule189 (X : Type u) [TopologicalSpace X] [TopologyByExample.GeneralizedOrderedSpace X] [PreconnectedSpace X] :
     ∃ o : LinearOrder X, @OrderTopology X _ o.toPreorder :=
     TopologyByExample.GeneralizedOrderedSpace.orderable_of_connected
 
 /-- pi-Base T000131. -/
 public theorem T000131 (X : Type u) [TopologicalSpace X] :
-    (TopologyByExample.GeneralizedOrderedSpace X) → (PreconnectedSpace X) → (∃ o : LinearOrder X, @OrderTopology X _ o.toPreorder) := @rule188 X _
+    (TopologyByExample.GeneralizedOrderedSpace X) → (PreconnectedSpace X) → (∃ o : LinearOrder X, @OrderTopology X _ o.toPreorder) := @rule189 X _
+
+-- metrizable-strongly-choquet-implies-completely-metrizable
+private theorem rule190 (X : Type u) [TopologicalSpace X] [TopologicalSpace.MetrizableSpace X] [TopologyByExample.StronglyChoquetSpace X] :
+    TopologicalSpace.IsCompletelyMetrizableSpace X :=
+    TopologyByExample.StronglyChoquetSpace.completeMetric
+
+/-- pi-Base T000132. -/
+public theorem T000132 (X : Type u) [TopologicalSpace X] :
+    (TopologicalSpace.MetrizableSpace X) → (TopologyByExample.StronglyChoquetSpace X) → (TopologicalSpace.IsCompletelyMetrizableSpace X) := @rule190 X _
 
 -- completely-metrizable-implies-cech-complete
-private theorem rule189 (X : Type u) [TopologicalSpace X] [TopologicalSpace.IsCompletelyMetrizableSpace X] :
+private theorem rule191 (X : Type u) [TopologicalSpace X] [TopologicalSpace.IsCompletelyMetrizableSpace X] :
     TopologyByExample.CechCompleteSpace X :=
     TopologyByExample.CechCompleteSpace.of_completelyMetrizable
 
 /-- pi-Base T000133. -/
 public theorem T000133 (X : Type u) [TopologicalSpace X] :
-    (TopologicalSpace.IsCompletelyMetrizableSpace X) → (TopologyByExample.CechCompleteSpace X) := @rule189 X _
+    (TopologicalSpace.IsCompletelyMetrizableSpace X) → (TopologyByExample.CechCompleteSpace X) := @rule191 X _
 
 -- baire-nonempty-implies-second-category
-private theorem rule190 (X : Type u) [TopologicalSpace X] [BaireSpace X] [Nonempty X] :
+private theorem rule192 (X : Type u) [TopologicalSpace X] [BaireSpace X] [Nonempty X] :
     ¬ IsMeagre (Set.univ : Set X) :=
     TopologyByExample.not_isMeagre_univ_of_baireSpace
 
@@ -2092,19 +2141,19 @@ public theorem T000134 (X : Type u) [TopologicalSpace X] :
   intro h0 h1
   apply Classical.byContradiction
   intro h2
-  exact h2 (@rule190 X _ h0 (not_isEmpty_iff.mp h1))
+  exact h2 (@rule192 X _ h0 (not_isEmpty_iff.mp h1))
 
 -- strongly-choquet-implies-baire
-private theorem rule191 (X : Type u) [TopologicalSpace X] [TopologyByExample.StronglyChoquetSpace X] :
+private theorem rule193 (X : Type u) [TopologicalSpace X] [TopologyByExample.StronglyChoquetSpace X] :
     BaireSpace X :=
     TopologyByExample.StronglyChoquetSpace.baire
 
 /-- pi-Base T000135. -/
 public theorem T000135 (X : Type u) [TopologicalSpace X] :
-    (TopologyByExample.StronglyChoquetSpace X) → (BaireSpace X) := @rule191 X _
+    (TopologyByExample.StronglyChoquetSpace X) → (BaireSpace X) := @rule193 X _
 
 -- regular-weakly-locally-compact-implies-baire
-private theorem rule192 (X : Type u) [TopologicalSpace X] [RegularSpace X] [WeaklyLocallyCompactSpace X] :
+private theorem rule194 (X : Type u) [TopologicalSpace X] [RegularSpace X] [WeaklyLocallyCompactSpace X] :
     BaireSpace X :=
     TopologyByExample.baireSpace_of_regularSpace_of_weaklyLocallyCompactSpace
 
@@ -2114,51 +2163,51 @@ public theorem T000136 (X : Type u) [TopologicalSpace X] :
   intro h0 h1
   apply Classical.byContradiction
   intro h2
-  exact h2 (@rule192 X _ h1 h0)
+  exact h2 (@rule194 X _ h1 h0)
 
 -- sigma-locally-finite-base-implies-sigma-locally-finite-k-network
-private theorem rule193 (X : Type u) [TopologicalSpace X] [TopologyByExample.SigmaLocallyFiniteBase X] :
+private theorem rule195 (X : Type u) [TopologicalSpace X] [TopologyByExample.SigmaLocallyFiniteBase X] :
     TopologyByExample.SigmaLocallyFiniteKNetwork X :=
     TopologyByExample.SigmaLocallyFiniteKNetwork.of_basis
 
 /-- pi-Base T000137. -/
 public theorem T000137 (X : Type u) [TopologicalSpace X] :
-    (TopologyByExample.SigmaLocallyFiniteBase X) → (TopologyByExample.SigmaLocallyFiniteKNetwork X) := @rule193 X _
+    (TopologyByExample.SigmaLocallyFiniteBase X) → (TopologyByExample.SigmaLocallyFiniteKNetwork X) := @rule195 X _
 
 -- cardinality-c-implies-not-cardinality-less-than-c
-private theorem rule194 (X : Type u) (h1 : Cardinal.mk X = Cardinal.continuum) :
+private theorem rule196 (X : Type u) (h1 : Cardinal.mk X = Cardinal.continuum) :
     ¬(Cardinal.mk X < Cardinal.continuum) :=
     TopologyByExample.cardinalityContinuum_not_less h1
 
 /-- pi-Base T000138. -/
 public theorem T000138 (X : Type u) :
-    (Cardinal.mk X = Cardinal.continuum) → (¬(Cardinal.mk X < Cardinal.continuum)) := @rule194 X
+    (Cardinal.mk X = Cardinal.continuum) → (¬(Cardinal.mk X < Cardinal.continuum)) := @rule196 X
 
 -- cardinality-c-implies-cardinality-at-most-c
-private theorem rule195 (X : Type u) (h1 : Cardinal.mk X = Cardinal.continuum) :
+private theorem rule197 (X : Type u) (h1 : Cardinal.mk X = Cardinal.continuum) :
     Cardinal.mk X ≤ Cardinal.continuum :=
     TopologyByExample.CompactHausdorff.cardinalityContinuum_le h1
 
 /-- pi-Base T000139. -/
 public theorem T000139 (X : Type u) :
-    (Cardinal.mk X = Cardinal.continuum) → (Cardinal.mk X ≤ Cardinal.continuum) := @rule195 X
+    (Cardinal.mk X = Cardinal.continuum) → (Cardinal.mk X ≤ Cardinal.continuum) := @rule197 X
 
 -- menger-implies-lindelof
-private theorem rule196 (X : Type u) [TopologicalSpace X] (h1 : TopologyByExample.CoverGames.Wins .point .fin .sequence X) :
+private theorem rule198 (X : Type u) [TopologicalSpace X] (h1 : TopologyByExample.CoverGames.Wins .point .fin .sequence X) :
     LindelofSpace X :=
     TopologyByExample.CoverGames.menger_lindelof h1
 
 /-- pi-Base T000140. -/
 public theorem T000140 (X : Type u) [TopologicalSpace X] :
-    (TopologyByExample.CoverGames.Wins .point .fin .sequence X) → (LindelofSpace X) := @rule196 X _
+    (TopologyByExample.CoverGames.Wins .point .fin .sequence X) → (LindelofSpace X) := @rule198 X _
 
 -- sigma-compact-implies-sigma-relatively-compact
-private theorem rule197 (X : Type u) [TopologicalSpace X] [SigmaCompactSpace X] :
+private theorem rule199 (X : Type u) [TopologicalSpace X] [SigmaCompactSpace X] :
     TopologyByExample.CoverGames.SigmaRelative X :=
     TopologyByExample.CoverGames.sigmaRelative_of_sigmaCompact
 
 -- sigma-relatively-compact-implies-markov-menger
-private theorem rule198 (X : Type u) [TopologicalSpace X] [TopologyByExample.CoverGames.SigmaRelative X] :
+private theorem rule200 (X : Type u) [TopologicalSpace X] [TopologyByExample.CoverGames.SigmaRelative X] :
     TopologyByExample.CoverGames.Wins .point .fin .current X :=
     TopologyByExample.CoverGames.markov_of_sigmaRelative
 
@@ -2168,11 +2217,11 @@ public theorem T000141 (X : Type u) [TopologicalSpace X] :
   intro h0
   apply Classical.byContradiction
   intro h1
-  have h2 : TopologyByExample.CoverGames.SigmaRelative X := Classical.byContradiction fun h ↦ h (@rule197 X _ h0)
-  exact h1 (@rule198 X _ h2)
+  have h2 : TopologyByExample.CoverGames.SigmaRelative X := Classical.byContradiction fun h ↦ h (@rule199 X _ h0)
+  exact h1 (@rule200 X _ h2)
 
 -- completely-regular-countable-chain-condition-implies-cozero-complemented
-private theorem rule199 (X : Type u) [TopologicalSpace X] [CompletelyRegularSpace X] (h2 : ∀ S : Set (Set X), (∀ s ∈ S, IsOpen s ∧ s.Nonempty) → S.PairwiseDisjoint id → S.Countable) :
+private theorem rule201 (X : Type u) [TopologicalSpace X] [CompletelyRegularSpace X] (h2 : ∀ S : Set (Set X), (∀ s ∈ S, IsOpen s ∧ s.Nonempty) → S.PairwiseDisjoint id → S.Countable) :
     TopologyByExample.CozeroComplementedSpace X :=
     TopologyByExample.completelyRegular_ccc_cozeroComplemented h2
 
@@ -2182,38 +2231,38 @@ public theorem T000142 (X : Type u) [TopologicalSpace X] :
   intro h0 h1
   apply Classical.byContradiction
   intro h2
-  exact h2 (@rule199 X _ h1 h0)
+  exact h2 (@rule201 X _ h1 h0)
 
 -- door-implies-t0
-private theorem rule200 (X : Type u) [TopologicalSpace X] [TopologyByExample.DoorSpace X] :
+private theorem rule202 (X : Type u) [TopologicalSpace X] [TopologyByExample.DoorSpace X] :
     T0Space X :=
     TopologyByExample.DoorSpace.t0
 
 /-- pi-Base T000143. -/
 public theorem T000143 (X : Type u) [TopologicalSpace X] :
-    (TopologyByExample.DoorSpace X) → (T0Space X) := @rule200 X _
+    (TopologyByExample.DoorSpace X) → (T0Space X) := @rule202 X _
 
 -- discrete-implies-door
-private theorem rule201 (X : Type u) [TopologicalSpace X] [DiscreteTopology X] :
+private theorem rule203 (X : Type u) [TopologicalSpace X] [DiscreteTopology X] :
     TopologyByExample.DoorSpace X :=
     TopologyByExample.DoorSpace.of_discrete
 
 /-- pi-Base T000144. -/
 public theorem T000144 (X : Type u) [TopologicalSpace X] :
-    (DiscreteTopology X) → (TopologyByExample.DoorSpace X) := @rule201 X _
+    (DiscreteTopology X) → (TopologyByExample.DoorSpace X) := @rule203 X _
 
 -- almost-discrete-implies-scattered
-private theorem rule202 (X : Type u) [TopologicalSpace X] [TopologyByExample.AlmostDiscreteSpace X] :
+private theorem rule204 (X : Type u) [TopologicalSpace X] [TopologyByExample.AlmostDiscreteSpace X] :
     TopologyByExample.ScatteredSpace X :=
     TopologyByExample.SampleTrivialResolutions.scattered_of_almostDiscrete
 
 -- discrete-implies-scattered
-private theorem rule203 (X : Type u) [TopologicalSpace X] [DiscreteTopology X] :
+private theorem rule205 (X : Type u) [TopologicalSpace X] [DiscreteTopology X] :
     TopologyByExample.ScatteredSpace X :=
     inferInstance
 
 -- door-t2-not-discrete-implies-almost-discrete
-private theorem rule204 (X : Type u) [TopologicalSpace X] [TopologyByExample.DoorSpace X] [T2Space X] (h3 : ¬(DiscreteTopology X)) :
+private theorem rule206 (X : Type u) [TopologicalSpace X] [TopologyByExample.DoorSpace X] [T2Space X] (h3 : ¬(DiscreteTopology X)) :
     TopologyByExample.AlmostDiscreteSpace X :=
     TopologyByExample.DoorSpace.almostDiscrete h3
 
@@ -2223,22 +2272,22 @@ public theorem T000145 (X : Type u) [TopologicalSpace X] :
   intro h0 h1
   apply Classical.byContradiction
   intro h2
-  have h3 : ¬(TopologyByExample.AlmostDiscreteSpace X) := fun h ↦ h2 (@rule202 X _ h)
-  have h4 : ¬(DiscreteTopology X) := fun h ↦ h2 (@rule203 X _ h)
-  exact h3 (@rule204 X _ h0 h1 h4)
+  have h3 : ¬(TopologyByExample.AlmostDiscreteSpace X) := fun h ↦ h2 (@rule204 X _ h)
+  have h4 : ¬(DiscreteTopology X) := fun h ↦ h2 (@rule205 X _ h)
+  exact h3 (@rule206 X _ h0 h1 h4)
 
 /-- pi-Base T000146. -/
 public theorem T000146 (X : Type u) [TopologicalSpace X] :
     (RegularSpace X ∧ T2Space X) → (RegularSpace X) := @rule44 X _
 
 -- sigma-space-implies-sigma-locally-finite-network
-private theorem rule205 (X : Type u) [TopologicalSpace X] (h1 : (RegularSpace X ∧ T2Space X) ∧ TopologyByExample.SigmaLocallyFiniteNetwork X) :
+private theorem rule207 (X : Type u) [TopologicalSpace X] (h1 : (RegularSpace X ∧ T2Space X) ∧ TopologyByExample.SigmaLocallyFiniteNetwork X) :
     TopologyByExample.SigmaLocallyFiniteNetwork X :=
     TopologyByExample.Networks.Sigma.network h1
 
 /-- pi-Base T000147. -/
 public theorem T000147 (X : Type u) [TopologicalSpace X] :
-    ((RegularSpace X ∧ T2Space X) ∧ TopologyByExample.SigmaLocallyFiniteNetwork X) → (TopologyByExample.SigmaLocallyFiniteNetwork X) := @rule205 X _
+    ((RegularSpace X ∧ T2Space X) ∧ TopologyByExample.SigmaLocallyFiniteNetwork X) → (TopologyByExample.SigmaLocallyFiniteNetwork X) := @rule207 X _
 
 /-- pi-Base T000148. -/
 public theorem T000148 (X : Type u) [TopologicalSpace X] :
@@ -2255,7 +2304,7 @@ public theorem T000149 (X : Type u) [TopologicalSpace X] :
     (CompletelyRegularSpace X ∧ T2Space X) → (CompletelyRegularSpace X) := @rule176 X _
 
 -- regular-hausdorff-sigma-locally-finite-network-implies-sigma-space
-private theorem rule206 (X : Type u) [TopologicalSpace X] (h1 : RegularSpace X ∧ T2Space X) [TopologyByExample.SigmaLocallyFiniteNetwork X] :
+private theorem rule208 (X : Type u) [TopologicalSpace X] (h1 : RegularSpace X ∧ T2Space X) [TopologyByExample.SigmaLocallyFiniteNetwork X] :
     (RegularSpace X ∧ T2Space X) ∧ TopologyByExample.SigmaLocallyFiniteNetwork X :=
     TopologyByExample.Networks.Sigma.intro h1
 
@@ -2265,7 +2314,7 @@ public theorem T000150 (X : Type u) [TopologicalSpace X] :
   intro h0 h1
   apply Classical.byContradiction
   intro h2
-  exact h2 (@rule206 X _ h1 h0)
+  exact h2 (@rule208 X _ h1 h0)
 
 /-- pi-Base T000151. -/
 public theorem T000151 (X : Type u) [TopologicalSpace X] :
@@ -2279,16 +2328,16 @@ public theorem T000151 (X : Type u) [TopologicalSpace X] :
   exact h5 (@rule156 X _ h3)
 
 -- perfectly-normal-t1-implies-t1
-private theorem rule207 (X : Type u) [TopologicalSpace X] (h1 : PerfectlyNormalSpace X ∧ T1Space X) :
+private theorem rule209 (X : Type u) [TopologicalSpace X] (h1 : PerfectlyNormalSpace X ∧ T1Space X) :
     T1Space X :=
     TopologyByExample.PropertyCombinations.PerfectlyNormalT1.toT1 h1
 
 /-- pi-Base T000152. -/
 public theorem T000152 (X : Type u) [TopologicalSpace X] :
-    (PerfectlyNormalSpace X ∧ T1Space X) → (T1Space X) := @rule207 X _
+    (PerfectlyNormalSpace X ∧ T1Space X) → (T1Space X) := @rule209 X _
 
 -- conditions-imply-perfectly-normal-t1
-private theorem rule208 (X : Type u) [TopologicalSpace X] [PerfectlyNormalSpace X] [T1Space X] :
+private theorem rule210 (X : Type u) [TopologicalSpace X] [PerfectlyNormalSpace X] [T1Space X] :
     PerfectlyNormalSpace X ∧ T1Space X :=
     TopologyByExample.PropertyCombinations.PerfectlyNormalT1.intro
 
@@ -2298,20 +2347,20 @@ public theorem T000153 (X : Type u) [TopologicalSpace X] :
   intro h0 h1
   apply Classical.byContradiction
   intro h2
-  exact h2 (@rule208 X _ h1 h0)
+  exact h2 (@rule210 X _ h1 h0)
 
 -- perfectly-normal-implies-completely-normal
-private theorem rule209 (X : Type u) [TopologicalSpace X] [PerfectlyNormalSpace X] :
+private theorem rule211 (X : Type u) [TopologicalSpace X] [PerfectlyNormalSpace X] :
     CompletelyNormalSpace X :=
     inferInstance
 
 -- perfectly-normal-implies-r0
-private theorem rule210 (X : Type u) [TopologicalSpace X] [PerfectlyNormalSpace X] :
+private theorem rule212 (X : Type u) [TopologicalSpace X] [PerfectlyNormalSpace X] :
     R0Space X :=
     TopologyByExample.r0Space_of_perfectlyNormalSpace
 
 -- perfectly-normal-t1-implies-perfectly-normal
-private theorem rule211 (X : Type u) [TopologicalSpace X] (h1 : PerfectlyNormalSpace X ∧ T1Space X) :
+private theorem rule213 (X : Type u) [TopologicalSpace X] (h1 : PerfectlyNormalSpace X ∧ T1Space X) :
     PerfectlyNormalSpace X :=
     TopologyByExample.PropertyCombinations.PerfectlyNormalT1.toPerfectlyNormal h1
 
@@ -2321,180 +2370,180 @@ public theorem T000154 (X : Type u) [TopologicalSpace X] :
   intro h0
   apply Classical.byContradiction
   intro h1
-  have h2 : PerfectlyNormalSpace X := Classical.byContradiction fun h ↦ h (@rule211 X _ h0)
-  have h3 : CompletelyNormalSpace X := Classical.byContradiction fun h ↦ h (@rule209 X _ h2)
+  have h2 : PerfectlyNormalSpace X := Classical.byContradiction fun h ↦ h (@rule213 X _ h0)
+  have h3 : CompletelyNormalSpace X := Classical.byContradiction fun h ↦ h (@rule211 X _ h2)
   have h4 : NormalSpace X := Classical.byContradiction fun h ↦ h (@rule51 X _ h3)
   have h5 : ¬(T2Space X) := fun h ↦ h1 (@rule159 X _ h3 h)
-  have h6 : R0Space X := Classical.byContradiction fun h ↦ h (@rule210 X _ h2)
+  have h6 : R0Space X := Classical.byContradiction fun h ↦ h (@rule212 X _ h2)
   have h7 : CompletelyRegularSpace X := Classical.byContradiction fun h ↦ h (@rule52 X _ h4 h6)
   have h8 : RegularSpace X := Classical.byContradiction fun h ↦ h (@rule50 X _ h7)
-  have h9 : T1Space X := Classical.byContradiction fun h ↦ h (@rule207 X _ h0)
+  have h9 : T1Space X := Classical.byContradiction fun h ↦ h (@rule209 X _ h0)
   have h10 : R1Space X := Classical.byContradiction fun h ↦ h (@rule156 X _ h8)
   have h11 : ¬(T0Space X) := fun h ↦ h5 (@rule155 X _ h10 h)
   have h12 : ¬(TopologyByExample.DSpace X) := fun h ↦ h11 (@rule43 X _ h)
   exact h12 (@rule47 X _ h9)
 
 -- regular-implies-semiregular
-private theorem rule212 (X : Type u) [TopologicalSpace X] [RegularSpace X] :
+private theorem rule214 (X : Type u) [TopologicalSpace X] [RegularSpace X] :
     TopologyByExample.SemiregularSpace X :=
     inferInstance
 
 /-- pi-Base T000155. -/
 public theorem T000155 (X : Type u) [TopologicalSpace X] :
-    (RegularSpace X) → (TopologyByExample.SemiregularSpace X) := @rule212 X _
+    (RegularSpace X) → (TopologyByExample.SemiregularSpace X) := @rule214 X _
 
 /-- pi-Base T000156. -/
 public theorem T000156 (X : Type u) [TopologicalSpace X] :
-    (PerfectlyNormalSpace X) → (CompletelyNormalSpace X) := @rule209 X _
+    (PerfectlyNormalSpace X) → (CompletelyNormalSpace X) := @rule211 X _
 
 -- dowker-implies-normal-hausdorff
-private theorem rule213 (X : Type u) [TopologicalSpace X] (h1 : TopologyByExample.DowkerSpace (X)) :
+private theorem rule215 (X : Type u) [TopologicalSpace X] (h1 : TopologyByExample.DowkerSpace (X)) :
     NormalSpace X ∧ T2Space X :=
     TopologyByExample.DowkerSpace.normal h1
 
 /-- pi-Base T000157. -/
 public theorem T000157 (X : Type u) [TopologicalSpace X] :
-    (TopologyByExample.DowkerSpace (X)) → (NormalSpace X ∧ T2Space X) := @rule213 X _
+    (TopologyByExample.DowkerSpace (X)) → (NormalSpace X ∧ T2Space X) := @rule215 X _
 
 -- dowker-implies-not-countably-paracompact
-private theorem rule214 (X : Type u) [TopologicalSpace X] (h1 : TopologyByExample.DowkerSpace (X)) :
+private theorem rule216 (X : Type u) [TopologicalSpace X] (h1 : TopologyByExample.DowkerSpace (X)) :
     ¬(TopologyByExample.CountablyParacompactSpace X) :=
     TopologyByExample.DowkerSpace.not_countablyParacompact h1
 
 /-- pi-Base T000158. -/
 public theorem T000158 (X : Type u) [TopologicalSpace X] :
-    (TopologyByExample.DowkerSpace (X)) → (¬(TopologyByExample.CountablyParacompactSpace X)) := @rule214 X _
+    (TopologyByExample.DowkerSpace (X)) → (¬(TopologyByExample.CountablyParacompactSpace X)) := @rule216 X _
 
 -- normal-hausdorff-not-countably-paracompact-implies-dowker
-private theorem rule215 (X : Type u) [TopologicalSpace X] (h1 : NormalSpace X ∧ T2Space X) (h2 : ¬(TopologyByExample.CountablyParacompactSpace X)) :
+private theorem rule217 (X : Type u) [TopologicalSpace X] (h1 : NormalSpace X ∧ T2Space X) (h2 : ¬(TopologyByExample.CountablyParacompactSpace X)) :
     TopologyByExample.DowkerSpace (X) :=
     TopologyByExample.DowkerSpace.of_normal h1 h2
 
 /-- pi-Base T000159. -/
 public theorem T000159 (X : Type u) [TopologicalSpace X] :
-    (NormalSpace X ∧ T2Space X) → (¬(TopologyByExample.CountablyParacompactSpace X)) → (TopologyByExample.DowkerSpace (X)) := @rule215 X _
+    (NormalSpace X ∧ T2Space X) → (¬(TopologyByExample.CountablyParacompactSpace X)) → (TopologyByExample.DowkerSpace (X)) := @rule217 X _
 
 -- rothberger-implies-menger
-private theorem rule216 (X : Type u) [TopologicalSpace X] (h1 : TopologyByExample.CoverGames.Wins .point .one .sequence X) :
+private theorem rule218 (X : Type u) [TopologicalSpace X] (h1 : TopologyByExample.CoverGames.Wins .point .one .sequence X) :
     TopologyByExample.CoverGames.Wins .point .fin .sequence X :=
     TopologyByExample.CoverGames.Wins.finite h1
 
 /-- pi-Base T000160. -/
 public theorem T000160 (X : Type u) [TopologicalSpace X] :
-    (TopologyByExample.CoverGames.Wins .point .one .sequence X) → (TopologyByExample.CoverGames.Wins .point .fin .sequence X) := @rule216 X _
+    (TopologyByExample.CoverGames.Wins .point .one .sequence X) → (TopologyByExample.CoverGames.Wins .point .fin .sequence X) := @rule218 X _
 
 -- strategically-menger-implies-menger
-private theorem rule217 (X : Type u) [TopologicalSpace X] (h1 : TopologyByExample.CoverGames.Wins .point .fin .history X) :
+private theorem rule219 (X : Type u) [TopologicalSpace X] (h1 : TopologyByExample.CoverGames.Wins .point .fin .history X) :
     TopologyByExample.CoverGames.Wins .point .fin .sequence X :=
     TopologyByExample.CoverGames.Wins.selection h1
 
 /-- pi-Base T000161. -/
 public theorem T000161 (X : Type u) [TopologicalSpace X] :
-    (TopologyByExample.CoverGames.Wins .point .fin .history X) → (TopologyByExample.CoverGames.Wins .point .fin .sequence X) := @rule217 X _
+    (TopologyByExample.CoverGames.Wins .point .fin .history X) → (TopologyByExample.CoverGames.Wins .point .fin .sequence X) := @rule219 X _
 
 -- markov-menger-implies-2-markov-menger
-private theorem rule218 (X : Type u) [TopologicalSpace X] (h1 : TopologyByExample.CoverGames.Wins .point .fin .current X) :
+private theorem rule220 (X : Type u) [TopologicalSpace X] (h1 : TopologyByExample.CoverGames.Wins .point .fin .current X) :
     TopologyByExample.CoverGames.Wins .point .fin .two X :=
     TopologyByExample.CoverGames.Wins.two h1
 
 /-- pi-Base T000162. -/
 public theorem T000162 (X : Type u) [TopologicalSpace X] :
-    (TopologyByExample.CoverGames.Wins .point .fin .current X) → (TopologyByExample.CoverGames.Wins .point .fin .two X) := @rule218 X _
+    (TopologyByExample.CoverGames.Wins .point .fin .current X) → (TopologyByExample.CoverGames.Wins .point .fin .two X) := @rule220 X _
 
 /-- pi-Base T000163. -/
 public theorem T000163 (X : Type u) [TopologicalSpace X] :
-    (SigmaCompactSpace X) → (TopologyByExample.CoverGames.SigmaRelative X) := @rule197 X _
+    (SigmaCompactSpace X) → (TopologyByExample.CoverGames.SigmaRelative X) := @rule199 X _
 
 -- regular-sigma-relatively-compact-implies-sigma-compact
-private theorem rule219 (X : Type u) [TopologicalSpace X] [RegularSpace X] [TopologyByExample.CoverGames.SigmaRelative X] :
+private theorem rule221 (X : Type u) [TopologicalSpace X] [RegularSpace X] [TopologyByExample.CoverGames.SigmaRelative X] :
     SigmaCompactSpace X :=
     TopologyByExample.SatE.regular_sigmaRelative_sigmaCompact
 
 /-- pi-Base T000164. -/
 public theorem T000164 (X : Type u) [TopologicalSpace X] :
-    (RegularSpace X) → (TopologyByExample.CoverGames.SigmaRelative X) → (SigmaCompactSpace X) := @rule219 X _
+    (RegularSpace X) → (TopologyByExample.CoverGames.SigmaRelative X) → (SigmaCompactSpace X) := @rule221 X _
 
 -- markov-menger-implies-sigma-relatively-compact
-private theorem rule220 (X : Type u) [TopologicalSpace X] (h1 : TopologyByExample.CoverGames.Wins .point .fin .current X) :
+private theorem rule222 (X : Type u) [TopologicalSpace X] (h1 : TopologyByExample.CoverGames.Wins .point .fin .current X) :
     TopologyByExample.CoverGames.SigmaRelative X :=
     TopologyByExample.CoverGames.sigmaRelative_of_markov h1
 
 /-- pi-Base T000165. -/
 public theorem T000165 (X : Type u) [TopologicalSpace X] :
-    (TopologyByExample.CoverGames.Wins .point .fin .current X) → (TopologyByExample.CoverGames.SigmaRelative X) := @rule220 X _
+    (TopologyByExample.CoverGames.Wins .point .fin .current X) → (TopologyByExample.CoverGames.SigmaRelative X) := @rule222 X _
 
 /-- pi-Base T000166. -/
 public theorem T000166 (X : Type u) [TopologicalSpace X] :
-    (TopologyByExample.CoverGames.SigmaRelative X) → (TopologyByExample.CoverGames.Wins .point .fin .current X) := @rule198 X _
+    (TopologyByExample.CoverGames.SigmaRelative X) → (TopologyByExample.CoverGames.Wins .point .fin .current X) := @rule200 X _
 
 -- second-countable-strategically-menger-implies-markov-menger
-private theorem rule221 (X : Type u) [TopologicalSpace X] [SecondCountableTopology X] (h2 : TopologyByExample.CoverGames.Wins .point .fin .history X) :
+private theorem rule223 (X : Type u) [TopologicalSpace X] [SecondCountableTopology X] (h2 : TopologyByExample.CoverGames.Wins .point .fin .history X) :
     TopologyByExample.CoverGames.Wins .point .fin .current X :=
     TopologyByExample.CoverGames.markov_of_second_strategic h2
 
 /-- pi-Base T000167. -/
 public theorem T000167 (X : Type u) [TopologicalSpace X] :
-    (SecondCountableTopology X) → (TopologyByExample.CoverGames.Wins .point .fin .history X) → (TopologyByExample.CoverGames.Wins .point .fin .current X) := @rule221 X _
+    (SecondCountableTopology X) → (TopologyByExample.CoverGames.Wins .point .fin .history X) → (TopologyByExample.CoverGames.Wins .point .fin .current X) := @rule223 X _
 
 -- 2-markov-menger-implies-strategically-menger
-private theorem rule222 (X : Type u) [TopologicalSpace X] (h1 : TopologyByExample.CoverGames.Wins .point .fin .two X) :
+private theorem rule224 (X : Type u) [TopologicalSpace X] (h1 : TopologyByExample.CoverGames.Wins .point .fin .two X) :
     TopologyByExample.CoverGames.Wins .point .fin .history X :=
     TopologyByExample.CoverGames.Wins.history h1
 
 /-- pi-Base T000168. -/
 public theorem T000168 (X : Type u) [TopologicalSpace X] :
-    (TopologyByExample.CoverGames.Wins .point .fin .two X) → (TopologyByExample.CoverGames.Wins .point .fin .history X) := @rule222 X _
+    (TopologyByExample.CoverGames.Wins .point .fin .two X) → (TopologyByExample.CoverGames.Wins .point .fin .history X) := @rule224 X _
 
 -- scattered-implies-t0
-private theorem rule223 (X : Type u) [TopologicalSpace X] [TopologyByExample.ScatteredSpace X] :
+private theorem rule225 (X : Type u) [TopologicalSpace X] [TopologyByExample.ScatteredSpace X] :
     T0Space X :=
     inferInstance
 
 /-- pi-Base T000169. -/
 public theorem T000169 (X : Type u) [TopologicalSpace X] :
-    (TopologyByExample.ScatteredSpace X) → (T0Space X) := @rule223 X _
+    (TopologyByExample.ScatteredSpace X) → (T0Space X) := @rule225 X _
 
 -- r1-paracompact-implies-fully-t4
-private theorem rule224 (X : Type u) [TopologicalSpace X] [R1Space X] [ParacompactSpace X] :
+private theorem rule226 (X : Type u) [TopologicalSpace X] [R1Space X] [ParacompactSpace X] :
     TopologyByExample.FullyT4Space X :=
     TopologyByExample.fullyT4_of_r1_paracompact
 
 /-- pi-Base T000170. -/
 public theorem T000170 (X : Type u) [TopologicalSpace X] :
-    (R1Space X) → (ParacompactSpace X) → (TopologyByExample.FullyT4Space X) := @rule224 X _
+    (R1Space X) → (ParacompactSpace X) → (TopologyByExample.FullyT4Space X) := @rule226 X _
 
 -- baire-hyperconnected-gdelta-points-implies-subsingleton
-private theorem rule225 (X : Type u) [TopologicalSpace X] [BaireSpace X] [PreirreducibleSpace X] (h3 : ∀ x : X, IsGδ ({x} : Set X)) :
+private theorem rule227 (X : Type u) [TopologicalSpace X] [BaireSpace X] [PreirreducibleSpace X] (h3 : ∀ x : X, IsGδ ({x} : Set X)) :
     Subsingleton X :=
     TopologyByExample.subsingleton_of_baire_of_preirreducible_of_gdeltaPoints h3
 
 -- first-countable-t1-implies-gdelta-points
-private theorem rule226 (X : Type u) [TopologicalSpace X] [FirstCountableTopology X] [T1Space X] :
+private theorem rule228 (X : Type u) [TopologicalSpace X] [FirstCountableTopology X] [T1Space X] :
     ∀ x : X, IsGδ ({x} : Set X) :=
     TopologyByExample.gdeltaPoints_of_firstCountable
 
 -- locally-compact-implies-weakly-locally-compact
-private theorem rule227 (X : Type u) [TopologicalSpace X] [LocallyCompactSpace X] :
+private theorem rule229 (X : Type u) [TopologicalSpace X] [LocallyCompactSpace X] :
     WeaklyLocallyCompactSpace X :=
     TopologyByExample.weaklyLocallyCompactSpace_of_locallyCompactSpace
 
 -- locally-euclidean-half-space-implies-locally-compact
-private theorem rule228 (X : Type u) [TopologicalSpace X] (h1 : TopologyByExample.LocalModels.Variable true X) :
+private theorem rule230 (X : Type u) [TopologicalSpace X] (h1 : TopologyByExample.LocalModels.Variable true X) :
     LocallyCompactSpace X :=
     TopologyByExample.LocalModels.Variable.locally_compact h1
 
 -- locally-metrizable-implies-first-countable
-private theorem rule229 (X : Type u) [TopologicalSpace X] [TopologyByExample.LocallyMetrizableSpace X] :
+private theorem rule231 (X : Type u) [TopologicalSpace X] [TopologyByExample.LocallyMetrizableSpace X] :
     FirstCountableTopology X :=
     TopologyByExample.LocallyMetrizableSpace.first_countable
 
 -- locally-metrizable-implies-locally-pseudometrizable
-private theorem rule230 (X : Type u) [TopologicalSpace X] [TopologyByExample.LocallyMetrizableSpace X] :
+private theorem rule232 (X : Type u) [TopologicalSpace X] [TopologyByExample.LocallyMetrizableSpace X] :
     TopologyByExample.LocallyPseudoMetrizableSpace X :=
     TopologyByExample.LocallyPseudoMetrizableSpace.of_locallyMetrizable
 
 -- locally-pseudometrizable-weakly-locally-compact-implies-baire
-private theorem rule231 (X : Type u) [TopologicalSpace X] [TopologyByExample.LocallyPseudoMetrizableSpace X] [WeaklyLocallyCompactSpace X] :
+private theorem rule233 (X : Type u) [TopologicalSpace X] [TopologyByExample.LocallyPseudoMetrizableSpace X] [WeaklyLocallyCompactSpace X] :
     BaireSpace X :=
     TopologyByExample.SatK.baireSpace_of_locallyPseudoMetrizable
 
@@ -2502,19 +2551,19 @@ private theorem rule231 (X : Type u) [TopologicalSpace X] [TopologyByExample.Loc
 public theorem T000171 (X : Type u) [TopologicalSpace X] :
     (TopologyByExample.LocalModels.Variable true X) → (¬(Subsingleton X)) → (¬(PreirreducibleSpace X)) := by
   intro h0 h1 h2
-  have h3 : LocallyCompactSpace X := Classical.byContradiction fun h ↦ h (@rule228 X _ h0)
-  have h4 : WeaklyLocallyCompactSpace X := Classical.byContradiction fun h ↦ h (@rule227 X _ h3)
+  have h3 : LocallyCompactSpace X := Classical.byContradiction fun h ↦ h (@rule230 X _ h0)
+  have h4 : WeaklyLocallyCompactSpace X := Classical.byContradiction fun h ↦ h (@rule229 X _ h3)
   have h5 : TopologyByExample.LocallyMetrizableSpace X := Classical.byContradiction fun h ↦ h (@rule67 X _ h0)
-  have h6 : FirstCountableTopology X := Classical.byContradiction fun h ↦ h (@rule229 X _ h5)
+  have h6 : FirstCountableTopology X := Classical.byContradiction fun h ↦ h (@rule231 X _ h5)
   have h7 : TopologyByExample.LocallyHausdorffSpace X := Classical.byContradiction fun h ↦ h (@rule71 X _ h5)
   have h8 : T1Space X := Classical.byContradiction fun h ↦ h (@rule70 X _ h7)
-  have h9 : ∀ x : X, IsGδ ({x} : Set X) := Classical.byContradiction fun h ↦ h (@rule226 X _ h6 h8)
-  have h10 : ¬(BaireSpace X) := fun h ↦ h1 (@rule225 X _ h h2 h9)
-  have h11 : TopologyByExample.LocallyPseudoMetrizableSpace X := Classical.byContradiction fun h ↦ h (@rule230 X _ h5)
-  exact h10 (@rule231 X _ h11 h4)
+  have h9 : ∀ x : X, IsGδ ({x} : Set X) := Classical.byContradiction fun h ↦ h (@rule228 X _ h6 h8)
+  have h10 : ¬(BaireSpace X) := fun h ↦ h1 (@rule227 X _ h h2 h9)
+  have h11 : TopologyByExample.LocallyPseudoMetrizableSpace X := Classical.byContradiction fun h ↦ h (@rule232 X _ h5)
+  exact h10 (@rule233 X _ h11 h4)
 
 -- locally-compact-locally-hausdorff-implies-strongly-choquet
-private theorem rule232 (X : Type u) [TopologicalSpace X] [LocallyCompactSpace X] [TopologyByExample.LocallyHausdorffSpace X] :
+private theorem rule234 (X : Type u) [TopologicalSpace X] [LocallyCompactSpace X] [TopologyByExample.LocallyHausdorffSpace X] :
     TopologyByExample.StronglyChoquetSpace X :=
     TopologyByExample.StronglyChoquetSpace.local_hausdorff
 
@@ -2524,18 +2573,18 @@ public theorem T000172 (X : Type u) [TopologicalSpace X] :
   intro h0
   apply Classical.byContradiction
   intro h1
-  have h2 : LocallyCompactSpace X := Classical.byContradiction fun h ↦ h (@rule228 X _ h0)
-  have h3 : ¬(TopologyByExample.LocallyHausdorffSpace X) := fun h ↦ h1 (@rule232 X _ h2 h)
+  have h2 : LocallyCompactSpace X := Classical.byContradiction fun h ↦ h (@rule230 X _ h0)
+  have h3 : ¬(TopologyByExample.LocallyHausdorffSpace X) := fun h ↦ h1 (@rule234 X _ h2 h)
   have h4 : TopologyByExample.LocallyMetrizableSpace X := Classical.byContradiction fun h ↦ h (@rule67 X _ h0)
   exact h3 (@rule71 X _ h4)
 
 -- locally-hausdorff-implies-quasi-sober
-private theorem rule233 (X : Type u) [TopologicalSpace X] [TopologyByExample.LocallyHausdorffSpace X] :
+private theorem rule235 (X : Type u) [TopologicalSpace X] [TopologyByExample.LocallyHausdorffSpace X] :
     QuasiSober X :=
     TopologyByExample.LocallyHausdorffSpace.quasiSober
 
 -- quasi-sober-t0-implies-sober
-private theorem rule234 (X : Type u) [TopologicalSpace X] [QuasiSober X] [T0Space X] :
+private theorem rule236 (X : Type u) [TopologicalSpace X] [QuasiSober X] [T0Space X] :
     TopologyByExample.SoberSpace X :=
     TopologyByExample.sober_of_quasiSober
 
@@ -2545,126 +2594,135 @@ public theorem T000173 (X : Type u) [TopologicalSpace X] :
   intro h0
   apply Classical.byContradiction
   intro h1
-  have h2 : QuasiSober X := Classical.byContradiction fun h ↦ h (@rule233 X _ h0)
+  have h2 : QuasiSober X := Classical.byContradiction fun h ↦ h (@rule235 X _ h0)
   have h3 : T1Space X := Classical.byContradiction fun h ↦ h (@rule70 X _ h0)
-  have h4 : ¬(T0Space X) := fun h ↦ h1 (@rule234 X _ h2 h)
+  have h4 : ¬(T0Space X) := fun h ↦ h1 (@rule236 X _ h2 h)
   have h5 : ¬(TopologyByExample.DSpace X) := fun h ↦ h4 (@rule43 X _ h)
   exact h5 (@rule47 X _ h3)
 
 -- sober-implies-t0
-private theorem rule235 (X : Type u) [TopologicalSpace X] [TopologyByExample.SoberSpace X] :
+private theorem rule237 (X : Type u) [TopologicalSpace X] [TopologyByExample.SoberSpace X] :
     T0Space X :=
     inferInstance
 
 /-- pi-Base T000174. -/
 public theorem T000174 (X : Type u) [TopologicalSpace X] :
-    (TopologyByExample.SoberSpace X) → (T0Space X) := @rule235 X _
+    (TopologyByExample.SoberSpace X) → (T0Space X) := @rule237 X _
 
 -- locally-euclidean-half-space-lindelof-implies-second-countable
-private theorem rule236 (X : Type u) [TopologicalSpace X] (h1 : TopologyByExample.LocalModels.Variable true X) [LindelofSpace X] :
+private theorem rule238 (X : Type u) [TopologicalSpace X] (h1 : TopologyByExample.LocalModels.Variable true X) [LindelofSpace X] :
     SecondCountableTopology X :=
     TopologyByExample.LocalModels.Variable.second_countable h1
 
 /-- pi-Base T000175. -/
 public theorem T000175 (X : Type u) [TopologicalSpace X] :
-    (TopologyByExample.LocalModels.Variable true X) → (LindelofSpace X) → (SecondCountableTopology X) := @rule236 X _
+    (TopologyByExample.LocalModels.Variable true X) → (LindelofSpace X) → (SecondCountableTopology X) := @rule238 X _
 
 -- spectral-implies-sober
-private theorem rule237 (X : Type u) [TopologicalSpace X] [SpectralSpace X] :
+private theorem rule239 (X : Type u) [TopologicalSpace X] [SpectralSpace X] :
     TopologyByExample.SoberSpace X :=
     TopologyByExample.Spectral.sober
 
 /-- pi-Base T000176. -/
 public theorem T000176 (X : Type u) [TopologicalSpace X] :
-    (SpectralSpace X) → (TopologyByExample.SoberSpace X) := @rule237 X _
+    (SpectralSpace X) → (TopologyByExample.SoberSpace X) := @rule239 X _
 
 -- pseudometrizable-implies-proximal
-private theorem rule238 (X : Type u) [TopologicalSpace X] [TopologicalSpace.PseudoMetrizableSpace X] :
+private theorem rule240 (X : Type u) [TopologicalSpace X] [TopologicalSpace.PseudoMetrizableSpace X] :
     TopologyByExample.ProximalSpace X :=
     TopologyByExample.ProximalSpace.of_pseudometrizable
 
 /-- pi-Base T000177. -/
 public theorem T000177 (X : Type u) [TopologicalSpace X] :
-    (TopologicalSpace.PseudoMetrizableSpace X) → (TopologyByExample.ProximalSpace X) := @rule238 X _
+    (TopologicalSpace.PseudoMetrizableSpace X) → (TopologyByExample.ProximalSpace X) := @rule240 X _
 
 -- corson-compact-implies-proximal
-private theorem rule239 (X : Type u) [TopologicalSpace X] [TopologyByExample.CorsonCompactSpace X] :
+private theorem rule241 (X : Type u) [TopologicalSpace X] [TopologyByExample.CorsonCompactSpace X] :
     TopologyByExample.ProximalSpace X :=
     TopologyByExample.PointGames.corson_proximal
 
 /-- pi-Base T000178. -/
 public theorem T000178 (X : Type u) [TopologicalSpace X] :
-    (TopologyByExample.CorsonCompactSpace X) → (TopologyByExample.ProximalSpace X) := @rule239 X _
+    (TopologyByExample.CorsonCompactSpace X) → (TopologyByExample.ProximalSpace X) := @rule241 X _
+
+-- t2-compact-proximal-implies-corson-compact
+private theorem rule242 (X : Type u) [TopologicalSpace X] [T2Space X] [CompactSpace X] [TopologyByExample.ProximalSpace X] :
+    TopologyByExample.CorsonCompactSpace X :=
+    TopologyByExample.CorsonGames.proximal
+
+/-- pi-Base T000179. -/
+public theorem T000179 (X : Type u) [TopologicalSpace X] :
+    (T2Space X) → (CompactSpace X) → (TopologyByExample.ProximalSpace X) → (TopologyByExample.CorsonCompactSpace X) := @rule242 X _
 
 -- perfectly-normal-implies-cozero-complemented
-private theorem rule240 (X : Type u) [TopologicalSpace X] [PerfectlyNormalSpace X] :
+private theorem rule243 (X : Type u) [TopologicalSpace X] [PerfectlyNormalSpace X] :
     TopologyByExample.CozeroComplementedSpace X :=
     TopologyByExample.perfectlyNormal_cozeroComplemented
 
 /-- pi-Base T000180. -/
 public theorem T000180 (X : Type u) [TopologicalSpace X] :
-    (PerfectlyNormalSpace X) → (TopologyByExample.CozeroComplementedSpace X) := @rule240 X _
+    (PerfectlyNormalSpace X) → (TopologyByExample.CozeroComplementedSpace X) := @rule243 X _
 
 -- metrizable-implies-locally-metrizable
-private theorem rule241 (X : Type u) [TopologicalSpace X] [TopologicalSpace.MetrizableSpace X] :
+private theorem rule244 (X : Type u) [TopologicalSpace X] [TopologicalSpace.MetrizableSpace X] :
     TopologyByExample.LocallyMetrizableSpace X :=
     TopologyByExample.LocallyMetrizableSpace.of_metrizable
 
 /-- pi-Base T000181. -/
 public theorem T000181 (X : Type u) [TopologicalSpace X] :
-    (TopologicalSpace.MetrizableSpace X) → (TopologyByExample.LocallyMetrizableSpace X) := @rule241 X _
+    (TopologicalSpace.MetrizableSpace X) → (TopologyByExample.LocallyMetrizableSpace X) := @rule244 X _
 
 -- aleph-space-implies-sigma-locally-finite-k-network
-private theorem rule242 (X : Type u) [TopologicalSpace X] (h1 : (RegularSpace X ∧ T2Space X) ∧ TopologyByExample.SigmaLocallyFiniteKNetwork X) :
+private theorem rule245 (X : Type u) [TopologicalSpace X] (h1 : (RegularSpace X ∧ T2Space X) ∧ TopologyByExample.SigmaLocallyFiniteKNetwork X) :
     TopologyByExample.SigmaLocallyFiniteKNetwork X :=
     TopologyByExample.Networks.Aleph.network h1
 
 /-- pi-Base T000182. -/
 public theorem T000182 (X : Type u) [TopologicalSpace X] :
-    ((RegularSpace X ∧ T2Space X) ∧ TopologyByExample.SigmaLocallyFiniteKNetwork X) → (TopologyByExample.SigmaLocallyFiniteKNetwork X) := @rule242 X _
+    ((RegularSpace X ∧ T2Space X) ∧ TopologyByExample.SigmaLocallyFiniteKNetwork X) → (TopologyByExample.SigmaLocallyFiniteKNetwork X) := @rule245 X _
 
 -- first-countable-implies-frechet-urysohn
-private theorem rule243 (X : Type u) [TopologicalSpace X] [FirstCountableTopology X] :
+private theorem rule246 (X : Type u) [TopologicalSpace X] [FirstCountableTopology X] :
     FrechetUrysohnSpace X :=
     inferInstance
 
 /-- pi-Base T000183. -/
 public theorem T000183 (X : Type u) [TopologicalSpace X] :
-    (FirstCountableTopology X) → (FrechetUrysohnSpace X) := @rule243 X _
+    (FirstCountableTopology X) → (FrechetUrysohnSpace X) := @rule246 X _
 
 -- frechet-urysohn-implies-sequential
-private theorem rule244 (X : Type u) [TopologicalSpace X] [FrechetUrysohnSpace X] :
+private theorem rule247 (X : Type u) [TopologicalSpace X] [FrechetUrysohnSpace X] :
     SequentialSpace X :=
     inferInstance
 
 /-- pi-Base T000184. -/
 public theorem T000184 (X : Type u) [TopologicalSpace X] :
-    (FrechetUrysohnSpace X) → (SequentialSpace X) := @rule244 X _
+    (FrechetUrysohnSpace X) → (SequentialSpace X) := @rule247 X _
 
 -- sequential-implies-countable-tightness
-private theorem rule245 (X : Type u) [TopologicalSpace X] [SequentialSpace X] :
+private theorem rule248 (X : Type u) [TopologicalSpace X] [SequentialSpace X] :
     TopologyByExample.CountablyTightSpace X :=
     TopologyByExample.CompactHausdorff.sequential_countablyTight
 
 /-- pi-Base T000185. -/
 public theorem T000185 (X : Type u) [TopologicalSpace X] :
-    (SequentialSpace X) → (TopologyByExample.CountablyTightSpace X) := @rule245 X _
+    (SequentialSpace X) → (TopologyByExample.CountablyTightSpace X) := @rule248 X _
 
 -- locally-countable-implies-countable-tightness
-private theorem rule246 (X : Type u) [TopologicalSpace X] [TopologyByExample.LocallyCountableSpace X] :
+private theorem rule249 (X : Type u) [TopologicalSpace X] [TopologyByExample.LocallyCountableSpace X] :
     TopologyByExample.CountablyTightSpace X :=
     TopologyByExample.LocallyCountableSpace.countablyTightSpace
 
 /-- pi-Base T000186. -/
 public theorem T000186 (X : Type u) [TopologicalSpace X] :
-    (TopologyByExample.LocallyCountableSpace X) → (TopologyByExample.CountablyTightSpace X) := @rule246 X _
+    (TopologyByExample.LocallyCountableSpace X) → (TopologyByExample.CountablyTightSpace X) := @rule249 X _
 
 /-- pi-Base T000187. -/
 public theorem T000187 (X : Type u) :
     (Finite X) → (Countable X) := @rule63 X
 
 -- sequentially-discrete-sequentially-compact-implies-finite
-private theorem rule247 (X : Type u) [TopologicalSpace X] [TopologyByExample.SequentiallyDiscreteSpace X] [SeqCompactSpace X] :
+private theorem rule250 (X : Type u) [TopologicalSpace X] [TopologyByExample.SequentiallyDiscreteSpace X] [SeqCompactSpace X] :
     Finite X :=
     TopologyByExample.SequentiallyDiscreteSpace.finite
 
@@ -2674,77 +2732,77 @@ public theorem T000188 (X : Type u) [TopologicalSpace X] :
   intro h0 h1
   apply Classical.byContradiction
   intro h2
-  exact h2 (@rule247 X _ h1 h0)
+  exact h2 (@rule250 X _ h1 h0)
 
 -- finite-implies-finitely-many-open-sets
-private theorem rule248 (X : Type u) [TopologicalSpace X] [Finite X] :
+private theorem rule251 (X : Type u) [TopologicalSpace X] [Finite X] :
     Finite (TopologicalSpace.Opens X) :=
     TopologyByExample.FiniteOpens.of_finite
 
 /-- pi-Base T000189. -/
 public theorem T000189 (X : Type u) [TopologicalSpace X] :
-    (Finite X) → (Finite (TopologicalSpace.Opens X)) := @rule248 X _
+    (Finite X) → (Finite (TopologicalSpace.Opens X)) := @rule251 X _
 
 -- cardinality-aleph-one-implies-cardinality-at-most-c
-private theorem rule249 (X : Type u) (h1 : Cardinal.mk X = Cardinal.aleph 1) :
+private theorem rule252 (X : Type u) (h1 : Cardinal.mk X = Cardinal.aleph 1) :
     Cardinal.mk X ≤ Cardinal.continuum :=
     TopologyByExample.CardinalityAlephOne.atMostContinuum h1
 
 /-- pi-Base T000190. -/
 public theorem T000190 (X : Type u) :
-    (Cardinal.mk X = Cardinal.aleph 1) → (Cardinal.mk X ≤ Cardinal.continuum) := @rule249 X
+    (Cardinal.mk X = Cardinal.aleph 1) → (Cardinal.mk X ≤ Cardinal.continuum) := @rule252 X
 
 -- cardinality-aleph-one-implies-uncountable
-private theorem rule250 (X : Type u) (h1 : Cardinal.mk X = Cardinal.aleph 1) :
+private theorem rule253 (X : Type u) (h1 : Cardinal.mk X = Cardinal.aleph 1) :
     ¬(Countable X) :=
     TopologyByExample.CardinalityAlephOne.not_countable h1
 
 /-- pi-Base T000191. -/
 public theorem T000191 (X : Type u) :
-    (Cardinal.mk X = Cardinal.aleph 1) → (¬(Countable X)) := @rule250 X
+    (Cardinal.mk X = Cardinal.aleph 1) → (¬(Countable X)) := @rule253 X
 
 -- k2-space-k2-hausdorff-implies-cgwh
-private theorem rule251 (X : Type u) [TopologicalSpace X] [CompactlyGeneratedSpace X] [TopologyByExample.CompactTests.KTwoHausdorff X] :
+private theorem rule254 (X : Type u) [TopologicalSpace X] [CompactlyGeneratedSpace X] [TopologyByExample.CompactTests.KTwoHausdorff X] :
     CompactlyGeneratedSpace X ∧ TopologyByExample.WeakHausdorffSpace X :=
     TopologyByExample.CompactTests.two_k2h_cgwh
 
 /-- pi-Base T000192. -/
 public theorem T000192 (X : Type u) [TopologicalSpace X] :
-    (CompactlyGeneratedSpace X) → (TopologyByExample.CompactTests.KTwoHausdorff X) → (CompactlyGeneratedSpace X ∧ TopologyByExample.WeakHausdorffSpace X) := @rule251 X _
+    (CompactlyGeneratedSpace X) → (TopologyByExample.CompactTests.KTwoHausdorff X) → (CompactlyGeneratedSpace X ∧ TopologyByExample.WeakHausdorffSpace X) := @rule254 X _
 
 -- t2-implies-locally-hausdorff
-private theorem rule252 (X : Type u) [TopologicalSpace X] [T2Space X] :
+private theorem rule255 (X : Type u) [TopologicalSpace X] [T2Space X] :
     TopologyByExample.LocallyHausdorffSpace X :=
     TopologyByExample.LocallyHausdorffSpace.of_t2
 
 /-- pi-Base T000193. -/
 public theorem T000193 (X : Type u) [TopologicalSpace X] :
-    (T2Space X) → (TopologyByExample.LocallyHausdorffSpace X) := @rule252 X _
+    (T2Space X) → (TopologyByExample.LocallyHausdorffSpace X) := @rule255 X _
 
 -- cgwh-implies-kc-space
-private theorem rule253 (X : Type u) [TopologicalSpace X] (h1 : CompactlyGeneratedSpace X ∧ TopologyByExample.WeakHausdorffSpace X) :
+private theorem rule256 (X : Type u) [TopologicalSpace X] (h1 : CompactlyGeneratedSpace X ∧ TopologyByExample.WeakHausdorffSpace X) :
     TopologyByExample.KCSpace X :=
     TopologyByExample.CompactTests.cgwh_kc h1
 
 /-- pi-Base T000194. -/
 public theorem T000194 (X : Type u) [TopologicalSpace X] :
-    (CompactlyGeneratedSpace X ∧ TopologyByExample.WeakHausdorffSpace X) → (TopologyByExample.KCSpace X) := @rule253 X _
+    (CompactlyGeneratedSpace X ∧ TopologyByExample.WeakHausdorffSpace X) → (TopologyByExample.KCSpace X) := @rule256 X _
 
 /-- pi-Base T000195. -/
 public theorem T000195 (X : Type u) [TopologicalSpace X] :
     (TopologyByExample.LocallyHausdorffSpace X) → (T1Space X) := @rule70 X _
 
 -- weakly-locally-compact-t2-implies-cech-complete
-private theorem rule254 (X : Type u) [TopologicalSpace X] [WeaklyLocallyCompactSpace X] [T2Space X] :
+private theorem rule257 (X : Type u) [TopologicalSpace X] [WeaklyLocallyCompactSpace X] [T2Space X] :
     TopologyByExample.CechCompleteSpace X :=
     TopologyByExample.CechCompleteSpace.of_weaklyLocallyCompact
 
 /-- pi-Base T000196. -/
 public theorem T000196 (X : Type u) [TopologicalSpace X] :
-    (WeaklyLocallyCompactSpace X) → (T2Space X) → (TopologyByExample.CechCompleteSpace X) := @rule254 X _
+    (WeaklyLocallyCompactSpace X) → (T2Space X) → (TopologyByExample.CechCompleteSpace X) := @rule257 X _
 
 -- regular-hausdorff-sigma-locally-finite-k-network-implies-aleph-space
-private theorem rule255 (X : Type u) [TopologicalSpace X] (h1 : RegularSpace X ∧ T2Space X) [TopologyByExample.SigmaLocallyFiniteKNetwork X] :
+private theorem rule258 (X : Type u) [TopologicalSpace X] (h1 : RegularSpace X ∧ T2Space X) [TopologyByExample.SigmaLocallyFiniteKNetwork X] :
     (RegularSpace X ∧ T2Space X) ∧ TopologyByExample.SigmaLocallyFiniteKNetwork X :=
     TopologyByExample.Networks.Aleph.intro h1
 
@@ -2754,90 +2812,99 @@ public theorem T000197 (X : Type u) [TopologicalSpace X] :
   intro h0 h1
   apply Classical.byContradiction
   intro h2
-  exact h2 (@rule255 X _ h1 h0)
+  exact h2 (@rule258 X _ h1 h0)
 
 -- finitely-many-open-sets-implies-noetherian
-private theorem rule256 (X : Type u) [TopologicalSpace X] (h1 : Finite (TopologicalSpace.Opens X)) :
+private theorem rule259 (X : Type u) [TopologicalSpace X] (h1 : Finite (TopologicalSpace.Opens X)) :
     TopologicalSpace.NoetherianSpace X :=
     TopologyByExample.FiniteOpens.noetherian h1
 
 /-- pi-Base T000198. -/
 public theorem T000198 (X : Type u) [TopologicalSpace X] :
-    (Finite (TopologicalSpace.Opens X)) → (TopologicalSpace.NoetherianSpace X) := @rule256 X _
+    (Finite (TopologicalSpace.Opens X)) → (TopologicalSpace.NoetherianSpace X) := @rule259 X _
 
 -- polish-implies-separable
-private theorem rule257 (X : Type u) [TopologicalSpace X] (h1 : TopologicalSpace.SeparableSpace X ∧ TopologicalSpace.IsCompletelyMetrizableSpace X) :
+private theorem rule260 (X : Type u) [TopologicalSpace X] (h1 : TopologicalSpace.SeparableSpace X ∧ TopologicalSpace.IsCompletelyMetrizableSpace X) :
     TopologicalSpace.SeparableSpace X :=
     TopologyByExample.PropertyCombinations.Polish.toSeparable h1
 
 /-- pi-Base T000199. -/
 public theorem T000199 (X : Type u) [TopologicalSpace X] :
-    (TopologicalSpace.SeparableSpace X ∧ TopologicalSpace.IsCompletelyMetrizableSpace X) → (TopologicalSpace.SeparableSpace X) := @rule257 X _
+    (TopologicalSpace.SeparableSpace X ∧ TopologicalSpace.IsCompletelyMetrizableSpace X) → (TopologicalSpace.SeparableSpace X) := @rule260 X _
 
 -- polish-implies-completely-metrizable
-private theorem rule258 (X : Type u) [TopologicalSpace X] (h1 : TopologicalSpace.SeparableSpace X ∧ TopologicalSpace.IsCompletelyMetrizableSpace X) :
+private theorem rule261 (X : Type u) [TopologicalSpace X] (h1 : TopologicalSpace.SeparableSpace X ∧ TopologicalSpace.IsCompletelyMetrizableSpace X) :
     TopologicalSpace.IsCompletelyMetrizableSpace X :=
     TopologyByExample.PropertyCombinations.Polish.toCompletelyMetrizable h1
 
 /-- pi-Base T000200. -/
 public theorem T000200 (X : Type u) [TopologicalSpace X] :
-    (TopologicalSpace.SeparableSpace X ∧ TopologicalSpace.IsCompletelyMetrizableSpace X) → (TopologicalSpace.IsCompletelyMetrizableSpace X) := @rule258 X _
+    (TopologicalSpace.SeparableSpace X ∧ TopologicalSpace.IsCompletelyMetrizableSpace X) → (TopologicalSpace.IsCompletelyMetrizableSpace X) := @rule261 X _
 
 -- conditions-imply-polish
-private theorem rule259 (X : Type u) [TopologicalSpace X] [TopologicalSpace.SeparableSpace X] [TopologicalSpace.IsCompletelyMetrizableSpace X] :
+private theorem rule262 (X : Type u) [TopologicalSpace X] [TopologicalSpace.SeparableSpace X] [TopologicalSpace.IsCompletelyMetrizableSpace X] :
     TopologicalSpace.SeparableSpace X ∧ TopologicalSpace.IsCompletelyMetrizableSpace X :=
     TopologyByExample.PropertyCombinations.Polish.intro
 
 /-- pi-Base T000201. -/
 public theorem T000201 (X : Type u) [TopologicalSpace X] :
-    (TopologicalSpace.SeparableSpace X) → (TopologicalSpace.IsCompletelyMetrizableSpace X) → (TopologicalSpace.SeparableSpace X ∧ TopologicalSpace.IsCompletelyMetrizableSpace X) := @rule259 X _
+    (TopologicalSpace.SeparableSpace X) → (TopologicalSpace.IsCompletelyMetrizableSpace X) → (TopologicalSpace.SeparableSpace X ∧ TopologicalSpace.IsCompletelyMetrizableSpace X) := @rule262 X _
+
+-- locally-pseudometrizable-r1-paracompact-implies-pseudometrizable
+private theorem rule263 (X : Type u) [TopologicalSpace X] [TopologyByExample.LocallyPseudoMetrizableSpace X] [R1Space X] [ParacompactSpace X] :
+    TopologicalSpace.PseudoMetrizableSpace X :=
+    TopologyByExample.Smirnov.pseudo
+
+/-- pi-Base T000202. -/
+public theorem T000202 (X : Type u) [TopologicalSpace X] :
+    (TopologyByExample.LocallyPseudoMetrizableSpace X) → (R1Space X) → (ParacompactSpace X) → (TopologicalSpace.PseudoMetrizableSpace X) := @rule263 X _
 
 -- go-space-locally-connected-implies-weakly-locally-compact
-private theorem rule260 (X : Type u) [TopologicalSpace X] [TopologyByExample.GeneralizedOrderedSpace X] [LocallyConnectedSpace X] :
+private theorem rule264 (X : Type u) [TopologicalSpace X] [TopologyByExample.GeneralizedOrderedSpace X] [LocallyConnectedSpace X] :
     WeaklyLocallyCompactSpace X :=
     TopologyByExample.LocallyOrderableSpace.weak
 
 /-- pi-Base T000203. -/
 public theorem T000203 (X : Type u) [TopologicalSpace X] :
-    (TopologyByExample.GeneralizedOrderedSpace X) → (LocallyConnectedSpace X) → (WeaklyLocallyCompactSpace X) := @rule260 X _
+    (TopologyByExample.GeneralizedOrderedSpace X) → (LocallyConnectedSpace X) → (WeaklyLocallyCompactSpace X) := @rule264 X _
 
 -- cech-complete-perfectly-normal-implies-first-countable
-private theorem rule261 (X : Type u) [TopologicalSpace X] [TopologyByExample.CechCompleteSpace X] [PerfectlyNormalSpace X] :
+private theorem rule265 (X : Type u) [TopologicalSpace X] [TopologyByExample.CechCompleteSpace X] [PerfectlyNormalSpace X] :
     FirstCountableTopology X :=
     TopologyByExample.firstCountable_of_cech_perfectlyNormal
 
 -- compact-t2-scattered-first-countable-implies-countable
-private theorem rule262 (X : Type u) [TopologicalSpace X] [CompactSpace X] [T2Space X] [TopologyByExample.ScatteredSpace X] [FirstCountableTopology X] :
+private theorem rule266 (X : Type u) [TopologicalSpace X] [CompactSpace X] [T2Space X] [TopologyByExample.ScatteredSpace X] [FirstCountableTopology X] :
     Countable X :=
     TopologyByExample.CompactHausdorff.compact_t2_scattered_firstCountable_countable
 
 -- countable-implies-omega-rothberger
-private theorem rule263 (X : Type u) [TopologicalSpace X] [Countable X] :
+private theorem rule267 (X : Type u) [TopologicalSpace X] [Countable X] :
     TopologyByExample.CoverGames.Wins .omega .one .sequence X :=
     Classical.byContradiction (fun hn ↦ @TopologyByExample.ForbiddenTriples.k3_1 _ _ inferInstance hn)
 
 -- cw-complex-implies-perfectly-normal
-private theorem rule264 (X : Type u) [TopologicalSpace X] [TopologyByExample.CWComplexSpace X] :
+private theorem rule268 (X : Type u) [TopologicalSpace X] [TopologyByExample.CWComplexSpace X] :
     PerfectlyNormalSpace X :=
     TopologyByExample.CWComplexes.cw_perfectlyNormal
 
 -- cw-complex-implies-t2
-private theorem rule265 (X : Type u) [TopologicalSpace X] [TopologyByExample.CWComplexSpace X] :
+private theorem rule269 (X : Type u) [TopologicalSpace X] [TopologyByExample.CWComplexSpace X] :
     T2Space X :=
     TopologyByExample.CWComplexes.cw_t2
 
 -- cw-complex-omega-rothberger-implies-homogeneous
-private theorem rule266 (X : Type u) [TopologicalSpace X] [TopologyByExample.CWComplexSpace X] (h2 : TopologyByExample.CoverGames.Wins .omega .one .sequence X) :
+private theorem rule270 (X : Type u) [TopologicalSpace X] [TopologyByExample.CWComplexSpace X] (h2 : TopologyByExample.CoverGames.Wins .omega .one .sequence X) :
     TopologyByExample.HomogeneousSpace X :=
     Classical.byContradiction (fun hn ↦ @TopologyByExample.ForbiddenTriples.T441 _ _ inferInstance hn h2)
 
 -- discrete-implies-cw-complex
-private theorem rule267 (X : Type u) [TopologicalSpace X] [DiscreteTopology X] :
+private theorem rule271 (X : Type u) [TopologicalSpace X] [DiscreteTopology X] :
     TopologyByExample.CWComplexSpace X :=
     TopologyByExample.CWComplexes.discrete_cwComplexSpace
 
 -- finite-implies-compact
-private theorem rule268 (X : Type u) [TopologicalSpace X] [Finite X] :
+private theorem rule272 (X : Type u) [TopologicalSpace X] [Finite X] :
     CompactSpace X :=
     Finite.compactSpace
 
@@ -2850,61 +2917,61 @@ public theorem T000204 (X : Type u) [TopologicalSpace X] :
   have h2 : ¬(TopologyByExample.BihomogeneousSpace X) := fun h ↦ h1 (@rule75 X _ h)
   have h3 : ¬(TopologyByExample.AdmitsTopologicalGroupStructure X) := fun h ↦ h2 (@rule74 X _ h)
   have h4 : TopologicalSpace.IsCompletelyMetrizableSpace X := Classical.byContradiction fun h ↦ h (@rule139 X _ h0)
-  have h5 : TopologyByExample.CechCompleteSpace X := Classical.byContradiction fun h ↦ h (@rule189 X _ h4)
-  have h6 : TopologyByExample.CWComplexSpace X := Classical.byContradiction fun h ↦ h (@rule267 X _ h0)
-  have h7 : PerfectlyNormalSpace X := Classical.byContradiction fun h ↦ h (@rule264 X _ h6)
-  have h8 : FirstCountableTopology X := Classical.byContradiction fun h ↦ h (@rule261 X _ h5 h7)
-  have h9 : T2Space X := Classical.byContradiction fun h ↦ h (@rule265 X _ h6)
-  have h10 : ¬(TopologyByExample.CoverGames.Wins .omega .one .sequence X) := fun h ↦ h1 (@rule266 X _ h6 h)
-  have h11 : ¬(Countable X) := fun h ↦ h10 (@rule263 X _ h)
-  have h12 : TopologyByExample.ScatteredSpace X := Classical.byContradiction fun h ↦ h (@rule203 X _ h0)
-  have h13 : ¬(CompactSpace X) := fun h ↦ h11 (@rule262 X _ h h9 h12 h8)
+  have h5 : TopologyByExample.CechCompleteSpace X := Classical.byContradiction fun h ↦ h (@rule191 X _ h4)
+  have h6 : TopologyByExample.CWComplexSpace X := Classical.byContradiction fun h ↦ h (@rule271 X _ h0)
+  have h7 : PerfectlyNormalSpace X := Classical.byContradiction fun h ↦ h (@rule268 X _ h6)
+  have h8 : FirstCountableTopology X := Classical.byContradiction fun h ↦ h (@rule265 X _ h5 h7)
+  have h9 : T2Space X := Classical.byContradiction fun h ↦ h (@rule269 X _ h6)
+  have h10 : ¬(TopologyByExample.CoverGames.Wins .omega .one .sequence X) := fun h ↦ h1 (@rule270 X _ h6 h)
+  have h11 : ¬(Countable X) := fun h ↦ h10 (@rule267 X _ h)
+  have h12 : TopologyByExample.ScatteredSpace X := Classical.byContradiction fun h ↦ h (@rule205 X _ h0)
+  have h13 : ¬(CompactSpace X) := fun h ↦ h11 (@rule266 X _ h h9 h12 h8)
   have h14 : IsEmpty X := Classical.byContradiction fun h ↦ h3 (@rule79 X _ h0 (not_isEmpty_iff.mp h))
   have h15 : Subsingleton X := Classical.byContradiction fun h ↦ h (@rule60 X h14)
   have h16 : ¬(3 ≤ Cardinal.mk X) := fun h ↦ @rule58 X h h15
   have h17 : ¬(4 ≤ Cardinal.mk X) := fun h ↦ h16 (@rule57 X h)
-  have h18 : ¬(Finite X) := fun h ↦ h13 (@rule268 X _ h)
+  have h18 : ¬(Finite X) := fun h ↦ h13 (@rule272 X _ h)
   exact h17 (@rule65 X h18)
 
 -- radial-implies-pseudoradial
-private theorem rule269 (X : Type u) [TopologicalSpace X] [TopologyByExample.RadialSpace X] :
+private theorem rule273 (X : Type u) [TopologicalSpace X] [TopologyByExample.RadialSpace X] :
     TopologyByExample.RadialMore.Pseudo X :=
     TopologyByExample.RadialMore.pseudo_radial
 
 /-- pi-Base T000205. -/
 public theorem T000205 (X : Type u) [TopologicalSpace X] :
-    (TopologyByExample.RadialSpace X) → (TopologyByExample.RadialMore.Pseudo X) := @rule269 X _
+    (TopologyByExample.RadialSpace X) → (TopologyByExample.RadialMore.Pseudo X) := @rule273 X _
 
 -- frechet-urysohn-implies-radial
-private theorem rule270 (X : Type u) [TopologicalSpace X] [FrechetUrysohnSpace X] :
+private theorem rule274 (X : Type u) [TopologicalSpace X] [FrechetUrysohnSpace X] :
     TopologyByExample.RadialSpace X :=
     TopologyByExample.CompactHausdorff.frechetUrysohn_radial
 
 /-- pi-Base T000206. -/
 public theorem T000206 (X : Type u) [TopologicalSpace X] :
-    (FrechetUrysohnSpace X) → (TopologyByExample.RadialSpace X) := @rule270 X _
+    (FrechetUrysohnSpace X) → (TopologyByExample.RadialSpace X) := @rule274 X _
 
 -- sequential-implies-pseudoradial
-private theorem rule271 (X : Type u) [TopologicalSpace X] [SequentialSpace X] :
+private theorem rule275 (X : Type u) [TopologicalSpace X] [SequentialSpace X] :
     TopologyByExample.RadialMore.Pseudo X :=
     TopologyByExample.RadialMore.pseudo_seq
 
 /-- pi-Base T000207. -/
 public theorem T000207 (X : Type u) [TopologicalSpace X] :
-    (SequentialSpace X) → (TopologyByExample.RadialMore.Pseudo X) := @rule271 X _
+    (SequentialSpace X) → (TopologyByExample.RadialMore.Pseudo X) := @rule275 X _
 
 -- discrete-indiscrete-implies-subsingleton
-private theorem rule272 (X : Type u) [TopologicalSpace X] [DiscreteTopology X] [IndiscreteTopology X] :
+private theorem rule276 (X : Type u) [TopologicalSpace X] [DiscreteTopology X] [IndiscreteTopology X] :
     Subsingleton X :=
     subsingleton_iff_discrete_and_indiscrete.2 ⟨inferInstance, inferInstance⟩
 
 -- homogeneous-has-isolated-point-implies-discrete
-private theorem rule273 (X : Type u) [TopologicalSpace X] [TopologyByExample.HomogeneousSpace X] [TopologyByExample.HasIsolatedPoint X] :
+private theorem rule277 (X : Type u) [TopologicalSpace X] [TopologyByExample.HomogeneousSpace X] [TopologyByExample.HasIsolatedPoint X] :
     DiscreteTopology X :=
     TopologyByExample.PolishSpaces.homogeneous_hasIsolatedPoint_discrete
 
 -- indiscrete-nonempty-implies-admits-topological-group-structure
-private theorem rule274 (X : Type u) [TopologicalSpace X] [IndiscreteTopology X] [Nonempty X] :
+private theorem rule278 (X : Type u) [TopologicalSpace X] [IndiscreteTopology X] [Nonempty X] :
     TopologyByExample.AdmitsTopologicalGroupStructure X :=
     TopologyByExample.indiscrete_nonempty_admitsTopologicalGroupStructure
 
@@ -2912,12 +2979,12 @@ private theorem rule274 (X : Type u) [TopologicalSpace X] [IndiscreteTopology X]
 public theorem T000208 (X : Type u) [TopologicalSpace X] :
     (IndiscreteTopology X) → (¬(Subsingleton X)) → (¬(TopologyByExample.HasIsolatedPoint X)) := by
   intro h0 h1 h2
-  have h3 : ¬(DiscreteTopology X) := fun h ↦ h1 (@rule272 X _ h h0)
+  have h3 : ¬(DiscreteTopology X) := fun h ↦ h1 (@rule276 X _ h h0)
   have h4 : ¬(IsEmpty X) := fun h ↦ h1 (@rule60 X h)
-  have h5 : ¬(TopologyByExample.HomogeneousSpace X) := fun h ↦ h3 (@rule273 X _ h h2)
+  have h5 : ¬(TopologyByExample.HomogeneousSpace X) := fun h ↦ h3 (@rule277 X _ h h2)
   have h6 : ¬(TopologyByExample.BihomogeneousSpace X) := fun h ↦ h5 (@rule75 X _ h)
   have h7 : ¬(TopologyByExample.AdmitsTopologicalGroupStructure X) := fun h ↦ h6 (@rule74 X _ h)
-  exact h7 (@rule274 X _ h0 (not_isEmpty_iff.mp h4))
+  exact h7 (@rule278 X _ h0 (not_isEmpty_iff.mp h4))
 
 /-- pi-Base T000209. -/
 public theorem T000209 (X : Type u) [TopologicalSpace X] :
@@ -2925,19 +2992,19 @@ public theorem T000209 (X : Type u) [TopologicalSpace X] :
   intro h0 h1
   apply Classical.byContradiction
   intro h2
-  exact h2 (@rule273 X _ h1 h0)
+  exact h2 (@rule277 X _ h1 h0)
 
 -- locally-countable-pseudoradial-implies-sequential
-private theorem rule275 (X : Type u) [TopologicalSpace X] [TopologyByExample.LocallyCountableSpace X] [TopologyByExample.RadialMore.Pseudo X] :
+private theorem rule279 (X : Type u) [TopologicalSpace X] [TopologyByExample.LocallyCountableSpace X] [TopologyByExample.RadialMore.Pseudo X] :
     SequentialSpace X :=
     TopologyByExample.SequenceLimits.sequential
 
 /-- pi-Base T000210. -/
 public theorem T000210 (X : Type u) [TopologicalSpace X] :
-    (TopologyByExample.LocallyCountableSpace X) → (TopologyByExample.RadialMore.Pseudo X) → (SequentialSpace X) := @rule275 X _
+    (TopologyByExample.LocallyCountableSpace X) → (TopologyByExample.RadialMore.Pseudo X) → (SequentialSpace X) := @rule279 X _
 
 -- radial-countable-tightness-implies-frechet-urysohn
-private theorem rule276 (X : Type u) [TopologicalSpace X] [TopologyByExample.RadialSpace X] [TopologyByExample.CountablyTightSpace X] :
+private theorem rule280 (X : Type u) [TopologicalSpace X] [TopologyByExample.RadialSpace X] [TopologyByExample.CountablyTightSpace X] :
     FrechetUrysohnSpace X :=
     TopologyByExample.CompactHausdorff.radial_countablyTight_frechetUrysohn
 
@@ -2947,55 +3014,55 @@ public theorem T000211 (X : Type u) [TopologicalSpace X] :
   intro h0 h1
   apply Classical.byContradiction
   intro h2
-  exact h2 (@rule276 X _ h1 h0)
+  exact h2 (@rule280 X _ h1 h0)
 
 -- countable-first-countable-implies-second-countable
-private theorem rule277 (X : Type u) [TopologicalSpace X] [Countable X] [FirstCountableTopology X] :
+private theorem rule281 (X : Type u) [TopologicalSpace X] [Countable X] [FirstCountableTopology X] :
     SecondCountableTopology X :=
     inferInstance
 
 /-- pi-Base T000212. -/
 public theorem T000212 (X : Type u) [TopologicalSpace X] :
-    (Countable X) → (FirstCountableTopology X) → (SecondCountableTopology X) := @rule277 X _
+    (Countable X) → (FirstCountableTopology X) → (SecondCountableTopology X) := @rule281 X _
 
 -- collectionwise-normal-implies-normal
-private theorem rule278 (X : Type u) [TopologicalSpace X] [TopologyByExample.CollectionwiseNormalSpace X] :
+private theorem rule282 (X : Type u) [TopologicalSpace X] [TopologyByExample.CollectionwiseNormalSpace X] :
     NormalSpace X :=
     inferInstance
 
 /-- pi-Base T000213. -/
 public theorem T000213 (X : Type u) [TopologicalSpace X] :
-    (TopologyByExample.CollectionwiseNormalSpace X) → (NormalSpace X) := @rule278 X _
+    (TopologyByExample.CollectionwiseNormalSpace X) → (NormalSpace X) := @rule282 X _
 
 -- fully-t4-implies-strongly-collectionwise-normal
-private theorem rule279 (X : Type u) [TopologicalSpace X] [TopologyByExample.FullyT4Space X] :
+private theorem rule283 (X : Type u) [TopologicalSpace X] [TopologyByExample.FullyT4Space X] :
     TopologyByExample.StronglyCollectionwiseNormalSpace X :=
     TopologyByExample.strongCollectionwise_of_fullyT4
 
 /-- pi-Base T000214. -/
 public theorem T000214 (X : Type u) [TopologicalSpace X] :
-    (TopologyByExample.FullyT4Space X) → (TopologyByExample.StronglyCollectionwiseNormalSpace X) := @rule279 X _
+    (TopologyByExample.FullyT4Space X) → (TopologyByExample.StronglyCollectionwiseNormalSpace X) := @rule283 X _
 
 -- corson-compact-implies-frechet-urysohn
-private theorem rule280 (X : Type u) [TopologicalSpace X] [TopologyByExample.CorsonCompactSpace X] :
+private theorem rule284 (X : Type u) [TopologicalSpace X] [TopologyByExample.CorsonCompactSpace X] :
     FrechetUrysohnSpace X :=
     TopologyByExample.CompactHausdorff.corsonCompact_frechetUrysohn
 
 /-- pi-Base T000215. -/
 public theorem T000215 (X : Type u) [TopologicalSpace X] :
-    (TopologyByExample.CorsonCompactSpace X) → (FrechetUrysohnSpace X) := @rule280 X _
+    (TopologyByExample.CorsonCompactSpace X) → (FrechetUrysohnSpace X) := @rule284 X _
 
 -- go-space-implies-radial
-private theorem rule281 (X : Type u) [TopologicalSpace X] [TopologyByExample.GeneralizedOrderedSpace X] :
+private theorem rule285 (X : Type u) [TopologicalSpace X] [TopologyByExample.GeneralizedOrderedSpace X] :
     TopologyByExample.RadialSpace X :=
     TopologyByExample.GeneralizedOrderedSpace.radial
 
 /-- pi-Base T000216. -/
 public theorem T000216 (X : Type u) [TopologicalSpace X] :
-    (TopologyByExample.GeneralizedOrderedSpace X) → (TopologyByExample.RadialSpace X) := @rule281 X _
+    (TopologyByExample.GeneralizedOrderedSpace X) → (TopologyByExample.RadialSpace X) := @rule285 X _
 
 -- well-based-countable-tightness-implies-first-countable
-private theorem rule282 (X : Type u) [TopologicalSpace X] [TopologyByExample.RadialMore.WellBased X] [TopologyByExample.CountablyTightSpace X] :
+private theorem rule286 (X : Type u) [TopologicalSpace X] [TopologyByExample.RadialMore.WellBased X] [TopologyByExample.CountablyTightSpace X] :
     FirstCountableTopology X :=
     TopologyByExample.RadialMore.tight
 
@@ -3005,19 +3072,19 @@ public theorem T000217 (X : Type u) [TopologicalSpace X] :
   intro h0 h1
   apply Classical.byContradiction
   intro h2
-  exact h2 (@rule282 X _ h1 h0)
+  exact h2 (@rule286 X _ h1 h0)
 
 -- discrete-implies-locally-finite
-private theorem rule283 (X : Type u) [TopologicalSpace X] [DiscreteTopology X] :
+private theorem rule287 (X : Type u) [TopologicalSpace X] [DiscreteTopology X] :
     TopologyByExample.LocallyFiniteSpace X :=
     TopologyByExample.LocallyFiniteSpace.of_discrete
 
 /-- pi-Base T000218. -/
 public theorem T000218 (X : Type u) [TopologicalSpace X] :
-    (DiscreteTopology X) → (TopologyByExample.LocallyFiniteSpace X) := @rule283 X _
+    (DiscreteTopology X) → (TopologyByExample.LocallyFiniteSpace X) := @rule287 X _
 
 -- compact-metrizable-implies-eberlein-compact
-private theorem rule284 (X : Type u) [TopologicalSpace X] [CompactSpace X] [TopologicalSpace.MetrizableSpace X] :
+private theorem rule288 (X : Type u) [TopologicalSpace X] [CompactSpace X] [TopologicalSpace.MetrizableSpace X] :
     TopologyByExample.EberleinCompactSpace X :=
     TopologyByExample.CompactHausdorff.compact_metrizable_eberleinCompact
 
@@ -3027,24 +3094,24 @@ public theorem T000219 (X : Type u) [TopologicalSpace X] :
   intro h0 h1
   apply Classical.byContradiction
   intro h2
-  exact h2 (@rule284 X _ h1 h0)
+  exact h2 (@rule288 X _ h1 h0)
 
 -- eberlein-compact-implies-corson-compact
-private theorem rule285 (X : Type u) [TopologicalSpace X] [TopologyByExample.EberleinCompactSpace X] :
+private theorem rule289 (X : Type u) [TopologicalSpace X] [TopologyByExample.EberleinCompactSpace X] :
     TopologyByExample.CorsonCompactSpace X :=
     TopologyByExample.CompactHausdorff.eberleinCompact_corsonCompact
 
 /-- pi-Base T000220. -/
 public theorem T000220 (X : Type u) [TopologicalSpace X] :
-    (TopologyByExample.EberleinCompactSpace X) → (TopologyByExample.CorsonCompactSpace X) := @rule285 X _
+    (TopologyByExample.EberleinCompactSpace X) → (TopologyByExample.CorsonCompactSpace X) := @rule289 X _
 
 -- countable-sets-closed-implies-sequentially-discrete
-private theorem rule286 (X : Type u) [TopologicalSpace X] [TopologyByExample.CountableSetsClosed X] :
+private theorem rule290 (X : Type u) [TopologicalSpace X] [TopologyByExample.CountableSetsClosed X] :
     TopologyByExample.SequentiallyDiscreteSpace X :=
     Classical.byContradiction (fun hn ↦ @TopologyByExample.ForbiddenTriples.r6_1 _ _ inferInstance hn)
 
 -- sequentially-discrete-implies-totally-path-disconnected
-private theorem rule287 (X : Type u) [TopologicalSpace X] [TopologyByExample.SequentiallyDiscreteSpace X] :
+private theorem rule291 (X : Type u) [TopologicalSpace X] [TopologyByExample.SequentiallyDiscreteSpace X] :
     TopologyByExample.TotallyPathDisconnectedSpace X :=
     TopologyByExample.SequentiallyDiscreteSpace.totallyPathDisconnectedSpace
 
@@ -3054,21 +3121,21 @@ public theorem T000221 (X : Type u) [TopologicalSpace X] :
   intro h0
   apply Classical.byContradiction
   intro h1
-  have h2 : TopologyByExample.SequentiallyDiscreteSpace X := Classical.byContradiction fun h ↦ h (@rule286 X _ h0)
-  have h3 : TopologyByExample.TotallyPathDisconnectedSpace X := Classical.byContradiction fun h ↦ h (@rule287 X _ h2)
+  have h2 : TopologyByExample.SequentiallyDiscreteSpace X := Classical.byContradiction fun h ↦ h (@rule290 X _ h0)
+  have h3 : TopologyByExample.TotallyPathDisconnectedSpace X := Classical.byContradiction fun h ↦ h (@rule291 X _ h2)
   exact h1 (@rule96 X _ h3)
 
 -- countable-sets-closed-implies-anticompact
-private theorem rule288 (X : Type u) [TopologicalSpace X] [TopologyByExample.CountableSetsClosed X] :
+private theorem rule292 (X : Type u) [TopologicalSpace X] [TopologyByExample.CountableSetsClosed X] :
     TopologyByExample.AnticompactSpace X :=
     TopologyByExample.CountableSetsClosed.anticompact
 
 /-- pi-Base T000222. -/
 public theorem T000222 (X : Type u) [TopologicalSpace X] :
-    (TopologyByExample.CountableSetsClosed X) → (TopologyByExample.AnticompactSpace X) := @rule288 X _
+    (TopologyByExample.CountableSetsClosed X) → (TopologyByExample.AnticompactSpace X) := @rule292 X _
 
 -- sequential-countably-compact-implies-sequentially-compact
-private theorem rule289 (X : Type u) [TopologicalSpace X] [SequentialSpace X] [CountablyCompactSpace X] :
+private theorem rule293 (X : Type u) [TopologicalSpace X] [SequentialSpace X] [CountablyCompactSpace X] :
     SeqCompactSpace X :=
     inferInstance
 
@@ -3078,10 +3145,10 @@ public theorem T000223 (X : Type u) [TopologicalSpace X] :
   intro h0 h1
   apply Classical.byContradiction
   intro h2
-  exact h2 (@rule289 X _ h1 h0)
+  exact h2 (@rule293 X _ h1 h0)
 
 -- regular-weakly-locally-compact-implies-locally-relatively-compact
-private theorem rule290 (X : Type u) [TopologicalSpace X] [RegularSpace X] [WeaklyLocallyCompactSpace X] :
+private theorem rule294 (X : Type u) [TopologicalSpace X] [RegularSpace X] [WeaklyLocallyCompactSpace X] :
     TopologyByExample.LocallyRelativelyCompactSpace X :=
     TopologyByExample.LocallyRelativelyCompactSpace.of_weaklyLocallyCompactSpace_of_regularSpace
 
@@ -3091,73 +3158,73 @@ public theorem T000224 (X : Type u) [TopologicalSpace X] :
   intro h0 h1
   apply Classical.byContradiction
   intro h2
-  exact h2 (@rule290 X _ h1 h0)
+  exact h2 (@rule294 X _ h1 h0)
 
 -- first-countable-p-space-implies-alexandrov
-private theorem rule291 (X : Type u) [TopologicalSpace X] [FirstCountableTopology X] [TopologyByExample.PSpace X] :
+private theorem rule295 (X : Type u) [TopologicalSpace X] [FirstCountableTopology X] [TopologyByExample.PSpace X] :
     AlexandrovDiscrete X :=
     TopologyByExample.firstCountable_pSpace_alexandrovDiscrete
 
 /-- pi-Base T000225. -/
 public theorem T000225 (X : Type u) [TopologicalSpace X] :
-    (FirstCountableTopology X) → (TopologyByExample.PSpace X) → (AlexandrovDiscrete X) := @rule291 X _
+    (FirstCountableTopology X) → (TopologyByExample.PSpace X) → (AlexandrovDiscrete X) := @rule295 X _
 
 -- unique-sequential-limits-implies-t1
-private theorem rule292 (X : Type u) [TopologicalSpace X] [TopologyByExample.UniqueSequentialLimitsSpace X] :
+private theorem rule296 (X : Type u) [TopologicalSpace X] [TopologyByExample.UniqueSequentialLimitsSpace X] :
     T1Space X :=
     TopologyByExample.t1Space_of_uniqueSequentialLimitsSpace
 
 /-- pi-Base T000226. -/
 public theorem T000226 (X : Type u) [TopologicalSpace X] :
-    (TopologyByExample.UniqueSequentialLimitsSpace X) → (T1Space X) := @rule292 X _
+    (TopologyByExample.UniqueSequentialLimitsSpace X) → (T1Space X) := @rule296 X _
 
 -- kc-space-implies-weak-hausdorff
-private theorem rule293 (X : Type u) [TopologicalSpace X] [TopologyByExample.KCSpace X] :
+private theorem rule297 (X : Type u) [TopologicalSpace X] [TopologyByExample.KCSpace X] :
     TopologyByExample.WeakHausdorffSpace X :=
     TopologyByExample.weakHausdorff_of_kc
 
 /-- pi-Base T000227. -/
 public theorem T000227 (X : Type u) [TopologicalSpace X] :
-    (TopologyByExample.KCSpace X) → (TopologyByExample.WeakHausdorffSpace X) := @rule293 X _
+    (TopologyByExample.KCSpace X) → (TopologyByExample.WeakHausdorffSpace X) := @rule297 X _
 
 -- t2-implies-k1-hausdorff
-private theorem rule294 (X : Type u) [TopologicalSpace X] [T2Space X] :
+private theorem rule298 (X : Type u) [TopologicalSpace X] [T2Space X] :
     TopologyByExample.CompactTests.KOneHausdorff X :=
     TopologyByExample.CompactTests.t2_k1h
 
 /-- pi-Base T000228. -/
 public theorem T000228 (X : Type u) [TopologicalSpace X] :
-    (T2Space X) → (TopologyByExample.CompactTests.KOneHausdorff X) := @rule294 X _
+    (T2Space X) → (TopologyByExample.CompactTests.KOneHausdorff X) := @rule298 X _
 
 -- weak-hausdorff-implies-k2-hausdorff
-private theorem rule295 (X : Type u) [TopologicalSpace X] [TopologyByExample.WeakHausdorffSpace X] :
+private theorem rule299 (X : Type u) [TopologicalSpace X] [TopologyByExample.WeakHausdorffSpace X] :
     TopologyByExample.CompactTests.KTwoHausdorff X :=
     Classical.byContradiction (fun hn ↦ @TopologyByExample.ForbiddenTriples.f15_1 _ _ inferInstance hn)
 
 /-- pi-Base T000229. -/
 public theorem T000229 (X : Type u) [TopologicalSpace X] :
-    (TopologyByExample.WeakHausdorffSpace X) → (TopologyByExample.CompactTests.KTwoHausdorff X) := @rule295 X _
+    (TopologyByExample.WeakHausdorffSpace X) → (TopologyByExample.CompactTests.KTwoHausdorff X) := @rule299 X _
 
 -- first-countable-unique-sequential-limits-implies-t2
-private theorem rule296 (X : Type u) [TopologicalSpace X] [FirstCountableTopology X] [TopologyByExample.UniqueSequentialLimitsSpace X] :
+private theorem rule300 (X : Type u) [TopologicalSpace X] [FirstCountableTopology X] [TopologyByExample.UniqueSequentialLimitsSpace X] :
     T2Space X :=
     TopologyByExample.t2Space_of_firstCountableTopology_of_uniqueSequentialLimitsSpace
 
 /-- pi-Base T000230. -/
 public theorem T000230 (X : Type u) [TopologicalSpace X] :
-    (FirstCountableTopology X) → (TopologyByExample.UniqueSequentialLimitsSpace X) → (T2Space X) := @rule296 X _
+    (FirstCountableTopology X) → (TopologyByExample.UniqueSequentialLimitsSpace X) → (T2Space X) := @rule300 X _
 
 -- embeddable-in-real-line-implies-embeddable-in-euclidean-space
-private theorem rule297 (X : Type u) [TopologicalSpace X] [TopologyByExample.EmbeddableInRealLine X] :
+private theorem rule301 (X : Type u) [TopologicalSpace X] [TopologyByExample.EmbeddableInRealLine X] :
     TopologyByExample.EuclideanEmbeddable X :=
     TopologyByExample.EuclideanEmbeddable.of_real_line
 
 /-- pi-Base T000231. -/
 public theorem T000231 (X : Type u) [TopologicalSpace X] :
-    (TopologyByExample.EmbeddableInRealLine X) → (TopologyByExample.EuclideanEmbeddable X) := @rule297 X _
+    (TopologyByExample.EmbeddableInRealLine X) → (TopologyByExample.EuclideanEmbeddable X) := @rule301 X _
 
 -- embeddable-in-real-line-tpd-implies-zero-dim
-private theorem rule298 (X : Type u) [TopologicalSpace X] [TopologyByExample.EmbeddableInRealLine X] [TopologyByExample.TotallyPathDisconnectedSpace X] :
+private theorem rule302 (X : Type u) [TopologicalSpace X] [TopologyByExample.EmbeddableInRealLine X] [TopologyByExample.TotallyPathDisconnectedSpace X] :
     ZeroDimensionalSpace X :=
     TopologyByExample.PolishSpaces.embeddableInRealLine_totallyPathDisconnected_zeroDimensional
 
@@ -3167,55 +3234,55 @@ public theorem T000232 (X : Type u) [TopologicalSpace X] :
   intro h0 h1
   apply Classical.byContradiction
   intro h2
-  exact h2 (@rule298 X _ h1 h0)
+  exact h2 (@rule302 X _ h1 h0)
 
 -- biconnected-t2-implies-totally-path-disconnected
-private theorem rule299 (X : Type u) [TopologicalSpace X] [TopologyByExample.BiconnectedSpace X] [T2Space X] :
+private theorem rule303 (X : Type u) [TopologicalSpace X] [TopologyByExample.BiconnectedSpace X] [T2Space X] :
     TopologyByExample.TotallyPathDisconnectedSpace X :=
     TopologyByExample.BiconnectedSpace.totallyPathDisconnectedSpace
 
 -- completely-metrizable-locally-connected-implies-locally-path-connected
-private theorem rule300 (X : Type u) [TopologicalSpace X] [TopologicalSpace.IsCompletelyMetrizableSpace X] [LocallyConnectedSpace X] :
+private theorem rule304 (X : Type u) [TopologicalSpace X] [TopologicalSpace.IsCompletelyMetrizableSpace X] [LocallyConnectedSpace X] :
     LocallyPathConnectedSpace X :=
     TopologyByExample.locallyPathConnectedSpace_of_completelyMetrizable_locallyConnected
 
 -- connected-embeddable-in-real-line-implies-linearly-orderable
-private theorem rule301 (X : Type u) [TopologicalSpace X] [PreconnectedSpace X] [TopologyByExample.EmbeddableInRealLine X] :
+private theorem rule305 (X : Type u) [TopologicalSpace X] [PreconnectedSpace X] [TopologyByExample.EmbeddableInRealLine X] :
     ∃ o : LinearOrder X, @OrderTopology X _ o.toPreorder :=
     TopologyByExample.PolishSpaces.connected_embeddableInRealLine_linearlyOrderable
 
 -- connected-embeddable-in-real-line-implies-locally-connected
-private theorem rule302 (X : Type u) [TopologicalSpace X] [PreconnectedSpace X] [TopologyByExample.EmbeddableInRealLine X] :
+private theorem rule306 (X : Type u) [TopologicalSpace X] [PreconnectedSpace X] [TopologyByExample.EmbeddableInRealLine X] :
     LocallyConnectedSpace X :=
     TopologyByExample.PolishSpaces.connected_embeddableInRealLine_locallyConnected
 
 -- connected-nonempty-embeddable-in-real-line-implies-contractible
-private theorem rule303 (X : Type u) [TopologicalSpace X] [PreconnectedSpace X] [TopologyByExample.EmbeddableInRealLine X] [Nonempty X] :
+private theorem rule307 (X : Type u) [TopologicalSpace X] [PreconnectedSpace X] [TopologyByExample.EmbeddableInRealLine X] [Nonempty X] :
     ContractibleSpace X :=
     TopologyByExample.PolishSpaces.connected_nonempty_embeddableInRealLine_contractible
 
 -- connected-not-at-least-four-points-implies-biconnected
-private theorem rule304 (X : Type u) [TopologicalSpace X] [PreconnectedSpace X] (h2 : ¬(4 ≤ Cardinal.mk X)) :
+private theorem rule308 (X : Type u) [TopologicalSpace X] [PreconnectedSpace X] (h2 : ¬(4 ≤ Cardinal.mk X)) :
     TopologyByExample.BiconnectedSpace X :=
     TopologyByExample.SmallCardinalities.biconnected h2
 
 -- connected-totally-disconnected-implies-discrete
-private theorem rule305 (X : Type u) [TopologicalSpace X] [PreconnectedSpace X] [TotallyDisconnectedSpace X] :
+private theorem rule309 (X : Type u) [TopologicalSpace X] [PreconnectedSpace X] [TotallyDisconnectedSpace X] :
     DiscreteTopology X :=
     TopologyByExample.discreteTopology_of_preconnectedSpace
 
 -- contractible-linearly-orderable-implies-completely-metrizable
-private theorem rule306 (X : Type u) [TopologicalSpace X] [ContractibleSpace X] (h2 : ∃ o : LinearOrder X, @OrderTopology X _ o.toPreorder) :
+private theorem rule310 (X : Type u) [TopologicalSpace X] [ContractibleSpace X] (h2 : ∃ o : LinearOrder X, @OrderTopology X _ o.toPreorder) :
     TopologicalSpace.IsCompletelyMetrizableSpace X :=
     by obtain ⟨o, h⟩ := h2; have : OrderTopology X := h; exact TopologyByExample.isCompletelyMetrizableSpace_of_contractibleSpace_orderTopology
 
 -- embeddable-in-real-line-tpd-implies-td
-private theorem rule307 (X : Type u) [TopologicalSpace X] [TopologyByExample.EmbeddableInRealLine X] [TopologyByExample.TotallyPathDisconnectedSpace X] :
+private theorem rule311 (X : Type u) [TopologicalSpace X] [TopologyByExample.EmbeddableInRealLine X] [TopologyByExample.TotallyPathDisconnectedSpace X] :
     TotallyDisconnectedSpace X :=
     TopologyByExample.PolishSpaces.embeddableInRealLine_totallyPathDisconnected_totallyDisconnected
 
 -- go-space-implies-t2
-private theorem rule308 (X : Type u) [TopologicalSpace X] [TopologyByExample.GeneralizedOrderedSpace X] :
+private theorem rule312 (X : Type u) [TopologicalSpace X] [TopologyByExample.GeneralizedOrderedSpace X] :
     T2Space X :=
     TopologyByExample.t2_of_go
 
@@ -3225,86 +3292,141 @@ public theorem T000233 (X : Type u) [TopologicalSpace X] :
   intro h0 h1
   apply Classical.byContradiction
   intro h2
-  have h3 : ∃ o : LinearOrder X, @OrderTopology X _ o.toPreorder := Classical.byContradiction fun h ↦ h (@rule301 X _ h0 h1)
-  have h4 : LocallyConnectedSpace X := Classical.byContradiction fun h ↦ h (@rule302 X _ h0 h1)
-  have h5 : ¬(TopologicalSpace.IsCompletelyMetrizableSpace X) := fun h ↦ h2 (@rule300 X _ h h4)
-  have h6 : ¬(ContractibleSpace X) := fun h ↦ h5 (@rule306 X _ h h3)
-  have h7 : IsEmpty X := Classical.byContradiction fun h ↦ h6 (@rule303 X _ h0 h1 (not_isEmpty_iff.mp h))
+  have h3 : ∃ o : LinearOrder X, @OrderTopology X _ o.toPreorder := Classical.byContradiction fun h ↦ h (@rule305 X _ h0 h1)
+  have h4 : LocallyConnectedSpace X := Classical.byContradiction fun h ↦ h (@rule306 X _ h0 h1)
+  have h5 : ¬(TopologicalSpace.IsCompletelyMetrizableSpace X) := fun h ↦ h2 (@rule304 X _ h h4)
+  have h6 : ¬(ContractibleSpace X) := fun h ↦ h5 (@rule310 X _ h h3)
+  have h7 : IsEmpty X := Classical.byContradiction fun h ↦ h6 (@rule307 X _ h0 h1 (not_isEmpty_iff.mp h))
   have h8 : ¬(DiscreteTopology X) := fun h ↦ h5 (@rule139 X _ h)
-  have h9 : ¬(TotallyDisconnectedSpace X) := fun h ↦ h8 (@rule305 X _ h0 h)
+  have h9 : ¬(TotallyDisconnectedSpace X) := fun h ↦ h8 (@rule309 X _ h0 h)
   have h10 : TopologyByExample.GeneralizedOrderedSpace X := Classical.byContradiction fun h ↦ h (@rule180 X _ h1)
-  have h11 : ¬(TopologyByExample.TotallyPathDisconnectedSpace X) := fun h ↦ h9 (@rule307 X _ h1 h)
+  have h11 : ¬(TopologyByExample.TotallyPathDisconnectedSpace X) := fun h ↦ h9 (@rule311 X _ h1 h)
   have h12 : Subsingleton X := Classical.byContradiction fun h ↦ h (@rule60 X h7)
   have h13 : ¬(3 ≤ Cardinal.mk X) := fun h ↦ @rule58 X h h12
   have h14 : ¬(4 ≤ Cardinal.mk X) := fun h ↦ h13 (@rule57 X h)
-  have h15 : TopologyByExample.BiconnectedSpace X := Classical.byContradiction fun h ↦ h (@rule304 X _ h0 h14)
-  have h16 : ¬(T2Space X) := fun h ↦ h11 (@rule299 X _ h15 h)
-  exact h16 (@rule308 X _ h10)
+  have h15 : TopologyByExample.BiconnectedSpace X := Classical.byContradiction fun h ↦ h (@rule308 X _ h0 h14)
+  have h16 : ¬(T2Space X) := fun h ↦ h11 (@rule303 X _ h15 h)
+  exact h16 (@rule312 X _ h10)
 
 -- strongly-kc-implies-kc-space
-private theorem rule309 (X : Type u) [TopologicalSpace X] [TopologyByExample.StronglyKCSpace X] :
+private theorem rule313 (X : Type u) [TopologicalSpace X] [TopologyByExample.StronglyKCSpace X] :
     TopologyByExample.KCSpace X :=
     TopologyByExample.kc_of_stronglyKC
 
 /-- pi-Base T000234. -/
 public theorem T000234 (X : Type u) [TopologicalSpace X] :
-    (TopologyByExample.StronglyKCSpace X) → (TopologyByExample.KCSpace X) := @rule309 X _
+    (TopologyByExample.StronglyKCSpace X) → (TopologyByExample.KCSpace X) := @rule313 X _
 
 -- sequential-unique-sequential-limits-implies-strongly-kc
-private theorem rule310 (X : Type u) [TopologicalSpace X] [SequentialSpace X] [TopologyByExample.UniqueSequentialLimitsSpace X] :
+private theorem rule314 (X : Type u) [TopologicalSpace X] [SequentialSpace X] [TopologyByExample.UniqueSequentialLimitsSpace X] :
     TopologyByExample.StronglyKCSpace X :=
     TopologyByExample.SequenceLimits.stronglyKC
 
 /-- pi-Base T000235. -/
 public theorem T000235 (X : Type u) [TopologicalSpace X] :
-    (SequentialSpace X) → (TopologyByExample.UniqueSequentialLimitsSpace X) → (TopologyByExample.StronglyKCSpace X) := @rule310 X _
+    (SequentialSpace X) → (TopologyByExample.UniqueSequentialLimitsSpace X) → (TopologyByExample.StronglyKCSpace X) := @rule314 X _
 
 -- go-space-countable-tightness-implies-first-countable
-private theorem rule311 (X : Type u) [TopologicalSpace X] [TopologyByExample.GeneralizedOrderedSpace X] [TopologyByExample.CountablyTightSpace X] :
+private theorem rule315 (X : Type u) [TopologicalSpace X] [TopologyByExample.GeneralizedOrderedSpace X] [TopologyByExample.CountablyTightSpace X] :
     FirstCountableTopology X :=
     TopologyByExample.GeneralizedOrderedSpace.first_of_tight
 
 /-- pi-Base T000236. -/
 public theorem T000236 (X : Type u) [TopologicalSpace X] :
-    (TopologyByExample.GeneralizedOrderedSpace X) → (TopologyByExample.CountablyTightSpace X) → (FirstCountableTopology X) := @rule311 X _
+    (TopologyByExample.GeneralizedOrderedSpace X) → (TopologyByExample.CountablyTightSpace X) → (FirstCountableTopology X) := @rule315 X _
 
 -- hemicompact-implies-sigma-compact
-private theorem rule312 (X : Type u) [TopologicalSpace X] [TopologyByExample.CompactTests.Hemicompact X] :
+private theorem rule316 (X : Type u) [TopologicalSpace X] [TopologyByExample.CompactTests.Hemicompact X] :
     SigmaCompactSpace X :=
     TopologyByExample.CompactTests.hemi_sigma
 
 /-- pi-Base T000237. -/
 public theorem T000237 (X : Type u) [TopologicalSpace X] :
-    (TopologyByExample.CompactTests.Hemicompact X) → (SigmaCompactSpace X) := @rule312 X _
+    (TopologyByExample.CompactTests.Hemicompact X) → (SigmaCompactSpace X) := @rule316 X _
 
 -- countable-implies-locally-countable
-private theorem rule313 (X : Type u) [TopologicalSpace X] [Countable X] :
+private theorem rule317 (X : Type u) [TopologicalSpace X] [Countable X] :
     TopologyByExample.LocallyCountableSpace X :=
     TopologyByExample.LocallyCountableSpace.of_countable
 
 /-- pi-Base T000238. -/
 public theorem T000238 (X : Type u) [TopologicalSpace X] :
-    (Countable X) → (TopologyByExample.LocallyCountableSpace X) := @rule313 X _
+    (Countable X) → (TopologyByExample.LocallyCountableSpace X) := @rule317 X _
+
+-- compact-implies-k-omega-1-space
+private theorem rule318 (X : Type u) [TopologicalSpace X] [CompactSpace X] :
+    TopologyByExample.CompactTests.KOmega false X :=
+    TopologyByExample.CompactTests.compact_omega
 
 -- compact-metrizable-implies-dyadic
-private theorem rule314 (X : Type u) [TopologicalSpace X] [CompactSpace X] [TopologicalSpace.MetrizableSpace X] :
+private theorem rule319 (X : Type u) [TopologicalSpace X] [CompactSpace X] [TopologicalSpace.MetrizableSpace X] :
     TopologyByExample.DyadicSpace X :=
     TopologyByExample.CompactHausdorff.compact_metrizable_dyadic
 
+-- compact-t2-cardinality-at-most-c-implies-weight-at-most-c
+private theorem rule320 (X : Type u) [TopologicalSpace X] [CompactSpace X] [T2Space X] (h3 : Cardinal.mk X ≤ Cardinal.continuum) :
+    TopologyByExample.WeightAtMostContinuum X :=
+    TopologyByExample.CompactHausdorff.compact_t2_cardinalityAtMostContinuum_weight h3
+
+-- compact-t2-frechet-urysohn-ccc-implies-cardinality-at-most-c
+private theorem rule321 (X : Type u) [TopologicalSpace X] [CompactSpace X] [T2Space X] [FrechetUrysohnSpace X] (h4 : ∀ S : Set (Set X), (∀ s ∈ S, IsOpen s ∧ s.Nonempty) → S.PairwiseDisjoint id → S.Countable) :
+    Cardinal.mk X ≤ Cardinal.continuum :=
+    TopologyByExample.CompactHausdorff.compact_t2_frechetUrysohn_ccc_cardAtMostContinuum h4
+
 -- connected-locally-arc-connected-hausdorff-implies-arc-connected
-private theorem rule315 (X : Type u) [TopologicalSpace X] [PreconnectedSpace X] [TopologyByExample.LocallyArcConnectedSpace X] [T2Space X] :
+private theorem rule322 (X : Type u) [TopologicalSpace X] [PreconnectedSpace X] [TopologyByExample.LocallyArcConnectedSpace X] [T2Space X] :
     TopologyByExample.ArcConnectedSpace X :=
     TopologyByExample.arcConnectedSpace_of_preconnected_locallyArcConnected
 
+-- corson-compact-implies-embeds-in-w-group
+private theorem rule323 (X : Type u) [TopologicalSpace X] [TopologyByExample.CorsonCompactSpace X] :
+    TopologyByExample.EmbedsInWGroup X :=
+    TopologyByExample.PointGames.corson_group
+
+-- dyadic-implies-ccc
+private theorem rule324 (X : Type u) [TopologicalSpace X] [TopologyByExample.DyadicSpace X] :
+    ∀ S : Set (Set X), (∀ s ∈ S, IsOpen s ∧ s.Nonempty) → S.PairwiseDisjoint id → S.Countable :=
+    TopologyByExample.CompactHausdorff.dyadic_ccc
+
 -- dyadic-implies-t2
-private theorem rule316 (X : Type u) [TopologicalSpace X] [TopologyByExample.DyadicSpace X] :
+private theorem rule325 (X : Type u) [TopologicalSpace X] [TopologyByExample.DyadicSpace X] :
     T2Space X :=
     TopologyByExample.CompactHausdorff.dyadic_t2
 
+-- dyadic-weight-at-most-c-implies-separable
+private theorem rule326 (X : Type u) [TopologicalSpace X] [TopologyByExample.DyadicSpace X] [TopologyByExample.WeightAtMostContinuum X] :
+    TopologicalSpace.SeparableSpace X :=
+    TopologyByExample.CompactHausdorff.dyadic_weightAtMostContinuum_separable
+
+-- embeds-in-w-group-separable-implies-pseudometrizable
+private theorem rule327 (X : Type u) [TopologicalSpace X] [TopologyByExample.EmbedsInWGroup X] [TopologicalSpace.SeparableSpace X] :
+    TopologicalSpace.PseudoMetrizableSpace X :=
+    TopologyByExample.SatD.embedsInWGroup_separable_pseudoMetrizable
+
 -- hausdorff-locally-path-connected-implies-locally-arc-connected
-private theorem rule317 (X : Type u) [TopologicalSpace X] [T2Space X] [LocallyPathConnectedSpace X] :
+private theorem rule328 (X : Type u) [TopologicalSpace X] [T2Space X] [LocallyPathConnectedSpace X] :
     TopologyByExample.LocallyArcConnectedSpace X :=
     TopologyByExample.locallyArcConnectedSpace_of_t2_locallyPathConnected
+
+-- hemicompact-implies-markov-k-rothberger
+private theorem rule329 (X : Type u) [TopologicalSpace X] [TopologyByExample.CompactTests.Hemicompact X] :
+    TopologyByExample.CoverGames.Wins .compact .one .current X :=
+    Classical.byContradiction (fun hn ↦ @TopologyByExample.ForbiddenTriples.k1_1 _ _ inferInstance hn)
+
+-- k-omega-1-space-implies-hemicompact
+private theorem rule330 (X : Type u) [TopologicalSpace X] (h1 : TopologyByExample.CompactTests.KOmega false X) :
+    TopologyByExample.CompactTests.Hemicompact X :=
+    TopologyByExample.CompactTests.omega_hemi_of_arbitrary h1
+
+-- markov-k-menger-pseudometrizable-implies-locally-compact
+private theorem rule331 (X : Type u) [TopologicalSpace X] (h1 : TopologyByExample.CoverGames.Wins .compact .fin .current X) [TopologicalSpace.PseudoMetrizableSpace X] :
+    LocallyCompactSpace X :=
+    Classical.byContradiction (fun hn ↦ @TopologyByExample.ForbiddenTriples.T287 _ _ hn h1 inferInstance)
+
+-- markov-k-rothberger-implies-markov-k-menger
+private theorem rule332 (X : Type u) [TopologicalSpace X] (h1 : TopologyByExample.CoverGames.Wins .compact .one .current X) :
+    TopologyByExample.CoverGames.Wins .compact .fin .current X :=
+    TopologyByExample.CoverGames.Wins.finite h1
 
 /-- pi-Base T000239. -/
 public theorem T000239 (X : Type u) [TopologicalSpace X] :
@@ -3312,25 +3434,41 @@ public theorem T000239 (X : Type u) [TopologicalSpace X] :
   intro h0 h1 h2 h3
   apply Classical.byContradiction
   intro h4
-  have h5 : WeaklyLocallyCompactSpace X := Classical.byContradiction fun h ↦ h (@rule10 X _ h0)
-  have h6 : TopologyByExample.DyadicSpace X := Classical.byContradiction fun h ↦ h (@rule314 X _ h0 h3)
-  have h7 : T2Space X := Classical.byContradiction fun h ↦ h (@rule316 X _ h6)
-  have h8 : ¬(TopologyByExample.LocallyArcConnectedSpace X) := fun h ↦ h4 (@rule315 X _ h1 h h7)
-  have h9 : ¬(LocallyPathConnectedSpace X) := fun h ↦ h8 (@rule317 X _ h7 h)
-  have h10 : ¬(TopologicalSpace.IsCompletelyMetrizableSpace X) := fun h ↦ h9 (@rule300 X _ h h2)
-  exact h10 (@rule116 X _ h3 h5)
+  have h5 : TopologyByExample.CompactTests.KOmega false X := Classical.byContradiction fun h ↦ h (@rule318 X _ h0)
+  have h6 : TopologyByExample.DyadicSpace X := Classical.byContradiction fun h ↦ h (@rule319 X _ h0 h3)
+  have h7 : TopologyByExample.EberleinCompactSpace X := Classical.byContradiction fun h ↦ h (@rule288 X _ h0 h3)
+  have h8 : ∀ S : Set (Set X), (∀ s ∈ S, IsOpen s ∧ s.Nonempty) → S.PairwiseDisjoint id → S.Countable := Classical.byContradiction fun h ↦ h (@rule324 X _ h6)
+  have h9 : T2Space X := Classical.byContradiction fun h ↦ h (@rule325 X _ h6)
+  have h10 : ¬(TopologyByExample.LocallyArcConnectedSpace X) := fun h ↦ h4 (@rule322 X _ h1 h h9)
+  have h11 : TopologyByExample.CorsonCompactSpace X := Classical.byContradiction fun h ↦ h (@rule289 X _ h7)
+  have h12 : TopologyByExample.EmbedsInWGroup X := Classical.byContradiction fun h ↦ h (@rule323 X _ h11)
+  have h13 : FrechetUrysohnSpace X := Classical.byContradiction fun h ↦ h (@rule284 X _ h11)
+  have h14 : Cardinal.mk X ≤ Cardinal.continuum := Classical.byContradiction fun h ↦ h (@rule321 X _ h0 h9 h13 h8)
+  have h15 : TopologyByExample.WeightAtMostContinuum X := Classical.byContradiction fun h ↦ h (@rule320 X _ h0 h9 h14)
+  have h16 : TopologicalSpace.SeparableSpace X := Classical.byContradiction fun h ↦ h (@rule326 X _ h6 h15)
+  have h17 : TopologicalSpace.PseudoMetrizableSpace X := Classical.byContradiction fun h ↦ h (@rule327 X _ h12 h16)
+  have h18 : ¬(LocallyPathConnectedSpace X) := fun h ↦ h10 (@rule328 X _ h9 h)
+  have h19 : ¬(TopologicalSpace.IsCompletelyMetrizableSpace X) := fun h ↦ h18 (@rule304 X _ h h2)
+  have h20 : TopologyByExample.CompactTests.Hemicompact X := Classical.byContradiction fun h ↦ h (@rule330 X _ h5)
+  have h21 : TopologyByExample.CoverGames.Wins .compact .one .current X := Classical.byContradiction fun h ↦ h (@rule329 X _ h20)
+  have h22 : TopologyByExample.CoverGames.Wins .compact .fin .current X := Classical.byContradiction fun h ↦ h (@rule332 X _ h21)
+  have h23 : LocallyCompactSpace X := Classical.byContradiction fun h ↦ h (@rule331 X _ h22 h17)
+  have h24 : TopologyByExample.LocallyMetrizableSpace X := Classical.byContradiction fun h ↦ h (@rule244 X _ h3)
+  have h25 : TopologyByExample.LocallyHausdorffSpace X := Classical.byContradiction fun h ↦ h (@rule71 X _ h24)
+  have h26 : TopologyByExample.StronglyChoquetSpace X := Classical.byContradiction fun h ↦ h (@rule234 X _ h23 h25)
+  exact h19 (@rule190 X _ h3 h26)
 
 -- path-connected-weak-hausdorff-implies-embedded-arc-connected
-private theorem rule318 (X : Type u) [TopologicalSpace X] [TopologyByExample.PathPreconnectedSpace X] [TopologyByExample.WeakHausdorffSpace X] :
+private theorem rule333 (X : Type u) [TopologicalSpace X] [TopologyByExample.PathPreconnectedSpace X] [TopologyByExample.WeakHausdorffSpace X] :
     TopologyByExample.EmbeddedArcs.Connected X :=
     TopologyByExample.embedded_of_weak
 
 /-- pi-Base T000240. -/
 public theorem T000240 (X : Type u) [TopologicalSpace X] :
-    (TopologyByExample.PathPreconnectedSpace X) → (TopologyByExample.WeakHausdorffSpace X) → (TopologyByExample.EmbeddedArcs.Connected X) := @rule318 X _
+    (TopologyByExample.PathPreconnectedSpace X) → (TopologyByExample.WeakHausdorffSpace X) → (TopologyByExample.EmbeddedArcs.Connected X) := @rule333 X _
 
 -- aleph-zero-space-implies-regular-hausdorff
-private theorem rule319 (X : Type u) [TopologicalSpace X] (h1 : (RegularSpace X ∧ T2Space X) ∧ TopologyByExample.CountableKNetwork X) :
+private theorem rule334 (X : Type u) [TopologicalSpace X] (h1 : (RegularSpace X ∧ T2Space X) ∧ TopologyByExample.CountableKNetwork X) :
     RegularSpace X ∧ T2Space X :=
     TopologyByExample.Networks.AlephZero.regularHausdorff h1
 
@@ -3341,12 +3479,12 @@ public theorem T000241 (X : Type u) [TopologicalSpace X] :
   apply Classical.byContradiction
   intro h1
   have h2 : TopologyByExample.CountableKNetwork X := Classical.byContradiction fun h ↦ h (@rule178 X _ h0)
-  have h3 : RegularSpace X ∧ T2Space X := Classical.byContradiction fun h ↦ h (@rule319 X _ h0)
+  have h3 : RegularSpace X ∧ T2Space X := Classical.byContradiction fun h ↦ h (@rule334 X _ h0)
   have h4 : TopologyByExample.CountableNetwork X := Classical.byContradiction fun h ↦ h (@rule13 X _ h2)
   exact h1 (@rule113 X _ h3 h4)
 
 -- cosmic-implies-regular-hausdorff
-private theorem rule320 (X : Type u) [TopologicalSpace X] (h1 : (RegularSpace X ∧ T2Space X) ∧ TopologyByExample.CountableNetwork X) :
+private theorem rule335 (X : Type u) [TopologicalSpace X] (h1 : (RegularSpace X ∧ T2Space X) ∧ TopologyByExample.CountableNetwork X) :
     RegularSpace X ∧ T2Space X :=
     TopologyByExample.Networks.Cosmic.regularHausdorff h1
 
@@ -3357,12 +3495,12 @@ public theorem T000242 (X : Type u) [TopologicalSpace X] :
   apply Classical.byContradiction
   intro h1
   have h2 : TopologyByExample.CountableNetwork X := Classical.byContradiction fun h ↦ h (@rule102 X _ h0)
-  have h3 : RegularSpace X ∧ T2Space X := Classical.byContradiction fun h ↦ h (@rule320 X _ h0)
+  have h3 : RegularSpace X ∧ T2Space X := Classical.byContradiction fun h ↦ h (@rule335 X _ h0)
   have h4 : TopologyByExample.SigmaLocallyFiniteNetwork X := Classical.byContradiction fun h ↦ h (@rule38 X _ h2)
-  exact h1 (@rule206 X _ h3 h4)
+  exact h1 (@rule208 X _ h3 h4)
 
 -- countable-k-network-implies-sigma-locally-finite-k-network
-private theorem rule321 (X : Type u) [TopologicalSpace X] [TopologyByExample.CountableKNetwork X] :
+private theorem rule336 (X : Type u) [TopologicalSpace X] [TopologyByExample.CountableKNetwork X] :
     TopologyByExample.SigmaLocallyFiniteKNetwork X :=
     TopologyByExample.SigmaLocallyFiniteKNetwork.of_countable
 
@@ -3373,12 +3511,12 @@ public theorem T000243 (X : Type u) [TopologicalSpace X] :
   apply Classical.byContradiction
   intro h1
   have h2 : TopologyByExample.CountableKNetwork X := Classical.byContradiction fun h ↦ h (@rule178 X _ h0)
-  have h3 : RegularSpace X ∧ T2Space X := Classical.byContradiction fun h ↦ h (@rule319 X _ h0)
-  have h4 : TopologyByExample.SigmaLocallyFiniteKNetwork X := Classical.byContradiction fun h ↦ h (@rule321 X _ h2)
-  exact h1 (@rule255 X _ h3 h4)
+  have h3 : RegularSpace X ∧ T2Space X := Classical.byContradiction fun h ↦ h (@rule334 X _ h0)
+  have h4 : TopologyByExample.SigmaLocallyFiniteKNetwork X := Classical.byContradiction fun h ↦ h (@rule336 X _ h2)
+  exact h1 (@rule258 X _ h3 h4)
 
 -- aleph-space-implies-regular-hausdorff
-private theorem rule322 (X : Type u) [TopologicalSpace X] (h1 : (RegularSpace X ∧ T2Space X) ∧ TopologyByExample.SigmaLocallyFiniteKNetwork X) :
+private theorem rule337 (X : Type u) [TopologicalSpace X] (h1 : (RegularSpace X ∧ T2Space X) ∧ TopologyByExample.SigmaLocallyFiniteKNetwork X) :
     RegularSpace X ∧ T2Space X :=
     TopologyByExample.Networks.Aleph.regularHausdorff h1
 
@@ -3388,17 +3526,17 @@ public theorem T000244 (X : Type u) [TopologicalSpace X] :
   intro h0
   apply Classical.byContradiction
   intro h1
-  have h2 : RegularSpace X ∧ T2Space X := Classical.byContradiction fun h ↦ h (@rule322 X _ h0)
-  have h3 : TopologyByExample.SigmaLocallyFiniteKNetwork X := Classical.byContradiction fun h ↦ h (@rule242 X _ h0)
-  have h4 : ¬(TopologyByExample.SigmaLocallyFiniteNetwork X) := fun h ↦ h1 (@rule206 X _ h2 h)
+  have h2 : RegularSpace X ∧ T2Space X := Classical.byContradiction fun h ↦ h (@rule337 X _ h0)
+  have h3 : TopologyByExample.SigmaLocallyFiniteKNetwork X := Classical.byContradiction fun h ↦ h (@rule245 X _ h0)
+  have h4 : ¬(TopologyByExample.SigmaLocallyFiniteNetwork X) := fun h ↦ h1 (@rule208 X _ h2 h)
   exact h4 (@rule49 X _ h3)
 
 /-- pi-Base T000245. -/
 public theorem T000245 (X : Type u) [TopologicalSpace X] :
-    (LocallyCompactSpace X) → (WeaklyLocallyCompactSpace X) := @rule227 X _
+    (LocallyCompactSpace X) → (WeaklyLocallyCompactSpace X) := @rule229 X _
 
 -- regular-weakly-locally-compact-implies-locally-compact
-private theorem rule323 (X : Type u) [TopologicalSpace X] [RegularSpace X] [WeaklyLocallyCompactSpace X] :
+private theorem rule338 (X : Type u) [TopologicalSpace X] [RegularSpace X] [WeaklyLocallyCompactSpace X] :
     LocallyCompactSpace X :=
     TopologyByExample.locallyCompactSpace_of_regularSpace_of_weaklyLocallyCompactSpace
 
@@ -3408,32 +3546,32 @@ public theorem T000246 (X : Type u) [TopologicalSpace X] :
   intro h0 h1
   apply Classical.byContradiction
   intro h2
-  exact h2 (@rule323 X _ h1 h0)
+  exact h2 (@rule338 X _ h1 h0)
 
 /-- pi-Base T000247. -/
 public theorem T000247 (X : Type u) [TopologicalSpace X] :
-    (DiscreteTopology X) → (IndiscreteTopology X) → (Subsingleton X) := @rule272 X _
+    (DiscreteTopology X) → (IndiscreteTopology X) → (Subsingleton X) := @rule276 X _
 
 -- subsingleton-implies-discrete
-private theorem rule324 (X : Type u) [TopologicalSpace X] [Subsingleton X] :
+private theorem rule339 (X : Type u) [TopologicalSpace X] [Subsingleton X] :
     DiscreteTopology X :=
     inferInstance
 
 /-- pi-Base T000248. -/
 public theorem T000248 (X : Type u) [TopologicalSpace X] :
-    (Subsingleton X) → (DiscreteTopology X) := @rule324 X _
+    (Subsingleton X) → (DiscreteTopology X) := @rule339 X _
 
 -- subsingleton-implies-indiscrete
-private theorem rule325 (X : Type u) [TopologicalSpace X] [Subsingleton X] :
+private theorem rule340 (X : Type u) [TopologicalSpace X] [Subsingleton X] :
     IndiscreteTopology X :=
     inferInstance
 
 /-- pi-Base T000249. -/
 public theorem T000249 (X : Type u) [TopologicalSpace X] :
-    (Subsingleton X) → (IndiscreteTopology X) := @rule325 X _
+    (Subsingleton X) → (IndiscreteTopology X) := @rule340 X _
 
 -- subsingleton-implies-finite
-private theorem rule326 (X : Type u) [Subsingleton X] :
+private theorem rule341 (X : Type u) [Subsingleton X] :
     Finite X :=
     inferInstance
 
@@ -3441,23 +3579,23 @@ private theorem rule326 (X : Type u) [Subsingleton X] :
 public theorem T000250 (X : Type u) :
     (¬(Finite X)) → (¬(Subsingleton X)) := by
   intro h0 h1
-  exact h0 (@rule326 X h1)
+  exact h0 (@rule341 X h1)
 
 -- indiscrete-implies-finitely-many-open-sets
-private theorem rule327 (X : Type u) [TopologicalSpace X] [IndiscreteTopology X] :
+private theorem rule342 (X : Type u) [TopologicalSpace X] [IndiscreteTopology X] :
     Finite (TopologicalSpace.Opens X) :=
     TopologyByExample.FiniteOpens.of_indiscrete
 
 /-- pi-Base T000251. -/
 public theorem T000251 (X : Type u) [TopologicalSpace X] :
-    (IndiscreteTopology X) → (Finite (TopologicalSpace.Opens X)) := @rule327 X _
+    (IndiscreteTopology X) → (Finite (TopologicalSpace.Opens X)) := @rule342 X _
 
 /-- pi-Base T000252. -/
 public theorem T000252 (X : Type u) [TopologicalSpace X] :
     (TopologyByExample.PartitionTopologySpace X) → (TopologicalSpace.PseudoMetrizableSpace X) := @rule90 X _
 
 -- indiscrete-t0-implies-subsingleton
-private theorem rule328 (X : Type u) [TopologicalSpace X] [IndiscreteTopology X] [T0Space X] :
+private theorem rule343 (X : Type u) [TopologicalSpace X] [IndiscreteTopology X] [T0Space X] :
     Subsingleton X :=
     subsingleton_iff_indiscreteTopology.2 inferInstance
 
@@ -3465,19 +3603,19 @@ private theorem rule328 (X : Type u) [TopologicalSpace X] [IndiscreteTopology X]
 public theorem T000253 (X : Type u) [TopologicalSpace X] :
     (¬(Subsingleton X)) → (T0Space X) → (¬(IndiscreteTopology X)) := by
   intro h0 h1 h2
-  exact h0 (@rule328 X _ h2 h1)
+  exact h0 (@rule343 X _ h2 h1)
 
 -- hereditarily-lindelof-implies-lindelof
-private theorem rule329 (X : Type u) [TopologicalSpace X] [HereditarilyLindelofSpace X] :
+private theorem rule344 (X : Type u) [TopologicalSpace X] [HereditarilyLindelofSpace X] :
     LindelofSpace X :=
     inferInstance
 
 /-- pi-Base T000254. -/
 public theorem T000254 (X : Type u) [TopologicalSpace X] :
-    (HereditarilyLindelofSpace X) → (LindelofSpace X) := @rule329 X _
+    (HereditarilyLindelofSpace X) → (LindelofSpace X) := @rule344 X _
 
 -- gdelta-space-lindelof-implies-hereditarily-lindelof
-private theorem rule330 (X : Type u) [TopologicalSpace X] [TopologyByExample.GDeltaSpace X] [LindelofSpace X] :
+private theorem rule345 (X : Type u) [TopologicalSpace X] [TopologyByExample.GDeltaSpace X] [LindelofSpace X] :
     HereditarilyLindelofSpace X :=
     TopologyByExample.GDeltaSpace.hereditarilyLindelof
 
@@ -3487,122 +3625,122 @@ public theorem T000255 (X : Type u) [TopologicalSpace X] :
   intro h0 h1
   apply Classical.byContradiction
   intro h2
-  exact h2 (@rule330 X _ h1 h0)
+  exact h2 (@rule345 X _ h1 h0)
 
 -- perfectly-normal-implies-gdelta-space
-private theorem rule331 (X : Type u) [TopologicalSpace X] [PerfectlyNormalSpace X] :
+private theorem rule346 (X : Type u) [TopologicalSpace X] [PerfectlyNormalSpace X] :
     TopologyByExample.GDeltaSpace X :=
     TopologyByExample.GDeltaSpace.of_perfectlyNormal
 
 /-- pi-Base T000256. -/
 public theorem T000256 (X : Type u) [TopologicalSpace X] :
-    (PerfectlyNormalSpace X) → (TopologyByExample.GDeltaSpace X) := @rule331 X _
+    (PerfectlyNormalSpace X) → (TopologyByExample.GDeltaSpace X) := @rule346 X _
 
 -- normal-gdelta-space-implies-perfectly-normal
-private theorem rule332 (X : Type u) [TopologicalSpace X] [NormalSpace X] [TopologyByExample.GDeltaSpace X] :
+private theorem rule347 (X : Type u) [TopologicalSpace X] [NormalSpace X] [TopologyByExample.GDeltaSpace X] :
     PerfectlyNormalSpace X :=
     TopologyByExample.GDeltaSpace.perfectlyNormal
 
 /-- pi-Base T000257. -/
 public theorem T000257 (X : Type u) [TopologicalSpace X] :
-    (NormalSpace X) → (TopologyByExample.GDeltaSpace X) → (PerfectlyNormalSpace X) := @rule332 X _
+    (NormalSpace X) → (TopologyByExample.GDeltaSpace X) → (PerfectlyNormalSpace X) := @rule347 X _
 
 -- regular-hereditarily-lindelof-implies-perfectly-normal
-private theorem rule333 (X : Type u) [TopologicalSpace X] [RegularSpace X] [HereditarilyLindelofSpace X] :
+private theorem rule348 (X : Type u) [TopologicalSpace X] [RegularSpace X] [HereditarilyLindelofSpace X] :
     PerfectlyNormalSpace X :=
     TopologyByExample.perfectlyNormalSpace_of_regularSpace_of_hereditarilyLindelofSpace
 
 /-- pi-Base T000258. -/
 public theorem T000258 (X : Type u) [TopologicalSpace X] :
-    (RegularSpace X) → (HereditarilyLindelofSpace X) → (PerfectlyNormalSpace X) := @rule333 X _
+    (RegularSpace X) → (HereditarilyLindelofSpace X) → (PerfectlyNormalSpace X) := @rule348 X _
 
 /-- pi-Base T000259. -/
 public theorem T000259 (X : Type u) [TopologicalSpace X] :
     (Countable X) → (TopologyByExample.CountableNetwork X) := @rule26 X _
 
 -- countable-network-implies-hereditarily-lindelof
-private theorem rule334 (X : Type u) [TopologicalSpace X] [TopologyByExample.CountableNetwork X] :
+private theorem rule349 (X : Type u) [TopologicalSpace X] [TopologyByExample.CountableNetwork X] :
     HereditarilyLindelofSpace X :=
     TopologyByExample.CountableNetwork.hereditarilyLindelof
 
 /-- pi-Base T000260. -/
 public theorem T000260 (X : Type u) [TopologicalSpace X] :
-    (TopologyByExample.CountableNetwork X) → (HereditarilyLindelofSpace X) := @rule334 X _
+    (TopologyByExample.CountableNetwork X) → (HereditarilyLindelofSpace X) := @rule349 X _
 
 -- countable-r0-implies-gdelta-space
-private theorem rule335 (X : Type u) [TopologicalSpace X] [Countable X] [R0Space X] :
+private theorem rule350 (X : Type u) [TopologicalSpace X] [Countable X] [R0Space X] :
     TopologyByExample.GDeltaSpace X :=
     TopologyByExample.GDeltaSpace.of_countable
 
 /-- pi-Base T000261. -/
 public theorem T000261 (X : Type u) [TopologicalSpace X] :
-    (Countable X) → (R0Space X) → (TopologyByExample.GDeltaSpace X) := @rule335 X _
+    (Countable X) → (R0Space X) → (TopologyByExample.GDeltaSpace X) := @rule350 X _
 
 -- r1-hyperconnected-implies-indiscrete
-private theorem rule336 (X : Type u) [TopologicalSpace X] [R1Space X] [PreirreducibleSpace X] :
+private theorem rule351 (X : Type u) [TopologicalSpace X] [R1Space X] [PreirreducibleSpace X] :
     IndiscreteTopology X :=
     TopologyByExample.indiscrete_of_r1_preirreducible
 
 /-- pi-Base T000262. -/
 public theorem T000262 (X : Type u) [TopologicalSpace X] :
-    (R1Space X) → (PreirreducibleSpace X) → (IndiscreteTopology X) := @rule336 X _
+    (R1Space X) → (PreirreducibleSpace X) → (IndiscreteTopology X) := @rule351 X _
 
 -- hereditarily-lindelof-scattered-implies-countable
-private theorem rule337 (X : Type u) [TopologicalSpace X] [HereditarilyLindelofSpace X] [TopologyByExample.ScatteredSpace X] :
+private theorem rule352 (X : Type u) [TopologicalSpace X] [HereditarilyLindelofSpace X] [TopologyByExample.ScatteredSpace X] :
     Countable X :=
     TopologyByExample.ScatteredSpace.countable
 
 /-- pi-Base T000263. -/
 public theorem T000263 (X : Type u) [TopologicalSpace X] :
-    (HereditarilyLindelofSpace X) → (TopologyByExample.ScatteredSpace X) → (Countable X) := @rule337 X _
+    (HereditarilyLindelofSpace X) → (TopologyByExample.ScatteredSpace X) → (Countable X) := @rule352 X _
 
 -- metrizable-implies-pseudometrizable
-private theorem rule338 (X : Type u) [TopologicalSpace X] [TopologicalSpace.MetrizableSpace X] :
+private theorem rule353 (X : Type u) [TopologicalSpace X] [TopologicalSpace.MetrizableSpace X] :
     TopologicalSpace.PseudoMetrizableSpace X :=
     inferInstance
 
 /-- pi-Base T000264. -/
 public theorem T000264 (X : Type u) [TopologicalSpace X] :
-    (TopologicalSpace.MetrizableSpace X) → (TopologicalSpace.PseudoMetrizableSpace X) := @rule338 X _
+    (TopologicalSpace.MetrizableSpace X) → (TopologicalSpace.PseudoMetrizableSpace X) := @rule353 X _
 
 -- pseudometrizable-t0-implies-metrizable
-private theorem rule339 (X : Type u) [TopologicalSpace X] [TopologicalSpace.PseudoMetrizableSpace X] [T0Space X] :
+private theorem rule354 (X : Type u) [TopologicalSpace X] [TopologicalSpace.PseudoMetrizableSpace X] [T0Space X] :
     TopologicalSpace.MetrizableSpace X :=
     inferInstance
 
 /-- pi-Base T000265. -/
 public theorem T000265 (X : Type u) [TopologicalSpace X] :
-    (TopologicalSpace.PseudoMetrizableSpace X) → (T0Space X) → (TopologicalSpace.MetrizableSpace X) := @rule339 X _
+    (TopologicalSpace.PseudoMetrizableSpace X) → (T0Space X) → (TopologicalSpace.MetrizableSpace X) := @rule354 X _
 
 -- finite-implies-locally-finite
-private theorem rule340 (X : Type u) [TopologicalSpace X] [Finite X] :
+private theorem rule355 (X : Type u) [TopologicalSpace X] [Finite X] :
     TopologyByExample.LocallyFiniteSpace X :=
     TopologyByExample.LocallyFiniteSpace.of_finite
 
 /-- pi-Base T000266. -/
 public theorem T000266 (X : Type u) [TopologicalSpace X] :
-    (Finite X) → (TopologyByExample.LocallyFiniteSpace X) := @rule340 X _
+    (Finite X) → (TopologyByExample.LocallyFiniteSpace X) := @rule355 X _
 
 -- alexandrov-t1-implies-discrete
-private theorem rule341 (X : Type u) [TopologicalSpace X] [AlexandrovDiscrete X] [T1Space X] :
+private theorem rule356 (X : Type u) [TopologicalSpace X] [AlexandrovDiscrete X] [T1Space X] :
     DiscreteTopology X :=
     inferInstance
 
 /-- pi-Base T000267. -/
 public theorem T000267 (X : Type u) [TopologicalSpace X] :
-    (AlexandrovDiscrete X) → (T1Space X) → (DiscreteTopology X) := @rule341 X _
+    (AlexandrovDiscrete X) → (T1Space X) → (DiscreteTopology X) := @rule356 X _
 
 -- pseudometrizable-implies-perfectly-normal
-private theorem rule342 (X : Type u) [TopologicalSpace X] [TopologicalSpace.PseudoMetrizableSpace X] :
+private theorem rule357 (X : Type u) [TopologicalSpace X] [TopologicalSpace.PseudoMetrizableSpace X] :
     PerfectlyNormalSpace X :=
     Classical.byContradiction (fun hn ↦ @TopologyByExample.ForbiddenTriples.f11_1 _ _ inferInstance hn)
 
 /-- pi-Base T000268. -/
 public theorem T000268 (X : Type u) [TopologicalSpace X] :
-    (TopologicalSpace.PseudoMetrizableSpace X) → (PerfectlyNormalSpace X) := @rule342 X _
+    (TopologicalSpace.PseudoMetrizableSpace X) → (PerfectlyNormalSpace X) := @rule357 X _
 
 -- t2-totally-disconnected-weakly-locally-compact-implies-zero-dimensional
-private theorem rule343 (X : Type u) [TopologicalSpace X] [T2Space X] [TotallyDisconnectedSpace X] [WeaklyLocallyCompactSpace X] :
+private theorem rule358 (X : Type u) [TopologicalSpace X] [T2Space X] [TotallyDisconnectedSpace X] [WeaklyLocallyCompactSpace X] :
     ZeroDimensionalSpace X :=
     inferInstance
 
@@ -3612,47 +3750,47 @@ public theorem T000269 (X : Type u) [TopologicalSpace X] :
   intro h0 h1 h2
   apply Classical.byContradiction
   intro h3
-  exact h3 (@rule343 X _ h1 h2 h0)
+  exact h3 (@rule358 X _ h1 h2 h0)
 
 -- second-countable-implies-first-countable
-private theorem rule344 (X : Type u) [TopologicalSpace X] [SecondCountableTopology X] :
+private theorem rule359 (X : Type u) [TopologicalSpace X] [SecondCountableTopology X] :
     FirstCountableTopology X :=
     inferInstance
 
 /-- pi-Base T000270. -/
 public theorem T000270 (X : Type u) [TopologicalSpace X] :
-    (SecondCountableTopology X) → (FirstCountableTopology X) := @rule344 X _
+    (SecondCountableTopology X) → (FirstCountableTopology X) := @rule359 X _
 
 -- second-countable-implies-countable-k-network
-private theorem rule345 (X : Type u) [TopologicalSpace X] [SecondCountableTopology X] :
+private theorem rule360 (X : Type u) [TopologicalSpace X] [SecondCountableTopology X] :
     TopologyByExample.CountableKNetwork X :=
     TopologyByExample.CountableKNetwork.of_secondCountable
 
 /-- pi-Base T000271. -/
 public theorem T000271 (X : Type u) [TopologicalSpace X] :
-    (SecondCountableTopology X) → (TopologyByExample.CountableKNetwork X) := @rule345 X _
+    (SecondCountableTopology X) → (TopologyByExample.CountableKNetwork X) := @rule360 X _
 
 -- second-countable-implies-k-lindelof
-private theorem rule346 (X : Type u) [TopologicalSpace X] [SecondCountableTopology X] :
+private theorem rule361 (X : Type u) [TopologicalSpace X] [SecondCountableTopology X] :
     TopologyByExample.CoverGames.CountableSubcover .compact X :=
     Classical.byContradiction (fun hn ↦ @TopologyByExample.ForbiddenTriples.k4_1 _ _ inferInstance hn)
 
 /-- pi-Base T000272. -/
 public theorem T000272 (X : Type u) [TopologicalSpace X] :
-    (SecondCountableTopology X) → (TopologyByExample.CoverGames.CountableSubcover .compact X) := @rule346 X _
+    (SecondCountableTopology X) → (TopologyByExample.CoverGames.CountableSubcover .compact X) := @rule361 X _
 
 -- go-space-implies-monotonically-normal
-private theorem rule347 (X : Type u) [TopologicalSpace X] [TopologyByExample.GeneralizedOrderedSpace X] :
+private theorem rule362 (X : Type u) [TopologicalSpace X] [TopologyByExample.GeneralizedOrderedSpace X] :
     TopologyByExample.MonotonicallyNormalSpace X :=
     TopologyByExample.SatV2.monotonicallyNormal_of_generalizedOrdered
 
 -- hereditarily-collectionwise-normal-implies-completely-normal
-private theorem rule348 (X : Type u) [TopologicalSpace X] [TopologyByExample.HereditarilyCollectionwiseNormalSpace X] :
+private theorem rule363 (X : Type u) [TopologicalSpace X] [TopologyByExample.HereditarilyCollectionwiseNormalSpace X] :
     CompletelyNormalSpace X :=
     TopologyByExample.completelyNormal_of_hereditaryCollectionwise
 
 -- monotonically-normal-implies-hereditarily-collectionwise-normal
-private theorem rule349 (X : Type u) [TopologicalSpace X] [TopologyByExample.MonotonicallyNormalSpace X] :
+private theorem rule364 (X : Type u) [TopologicalSpace X] [TopologyByExample.MonotonicallyNormalSpace X] :
     TopologyByExample.HereditarilyCollectionwiseNormalSpace X :=
     TopologyByExample.hereditaryCollectionwise_of_monotoneNormal
 
@@ -3662,18 +3800,18 @@ public theorem T000273 (X : Type u) [TopologicalSpace X] :
   intro h0
   apply Classical.byContradiction
   intro h1
-  have h2 : TopologyByExample.MonotonicallyNormalSpace X := Classical.byContradiction fun h ↦ h (@rule347 X _ h0)
-  have h3 : T2Space X := Classical.byContradiction fun h ↦ h (@rule308 X _ h0)
+  have h2 : TopologyByExample.MonotonicallyNormalSpace X := Classical.byContradiction fun h ↦ h (@rule362 X _ h0)
+  have h3 : T2Space X := Classical.byContradiction fun h ↦ h (@rule312 X _ h0)
   have h4 : ¬(CompletelyNormalSpace X) := fun h ↦ h1 (@rule159 X _ h h3)
-  have h5 : ¬(TopologyByExample.HereditarilyCollectionwiseNormalSpace X) := fun h ↦ h4 (@rule348 X _ h)
-  exact h5 (@rule349 X _ h2)
+  have h5 : ¬(TopologyByExample.HereditarilyCollectionwiseNormalSpace X) := fun h ↦ h4 (@rule363 X _ h)
+  exact h5 (@rule364 X _ h2)
 
 /-- pi-Base T000274. -/
 public theorem T000274 (X : Type u) [TopologicalSpace X] :
     (DiscreteTopology X) → (∃ o : LinearOrder X, @OrderTopology X _ o.toPreorder) := @rule77 X _
 
 -- linearly-orderable-connected-separable-implies-second-countable
-private theorem rule350 (X : Type u) [TopologicalSpace X] [PreconnectedSpace X] [TopologicalSpace.SeparableSpace X] (h3 : ∃ o : LinearOrder X, @OrderTopology X _ o.toPreorder) :
+private theorem rule365 (X : Type u) [TopologicalSpace X] [PreconnectedSpace X] [TopologicalSpace.SeparableSpace X] (h3 : ∃ o : LinearOrder X, @OrderTopology X _ o.toPreorder) :
     SecondCountableTopology X :=
     TopologyByExample.secondCountableTopology_of_linearlyOrderable_of_preconnected_of_separable h3
 
@@ -3683,37 +3821,37 @@ public theorem T000275 (X : Type u) [TopologicalSpace X] :
   intro h0 h1 h2
   apply Classical.byContradiction
   intro h3
-  exact h3 (@rule350 X _ h1 h2 h0)
+  exact h3 (@rule365 X _ h1 h2 h0)
 
 -- hereditarily-lindelof-implies-countable-spread
-private theorem rule351 (X : Type u) [TopologicalSpace X] [HereditarilyLindelofSpace X] :
+private theorem rule366 (X : Type u) [TopologicalSpace X] [HereditarilyLindelofSpace X] :
     TopologyByExample.CountableSpread X :=
     TopologyByExample.countableSpread_of_hereditarilyLindelof
 
 /-- pi-Base T000276. -/
 public theorem T000276 (X : Type u) [TopologicalSpace X] :
-    (HereditarilyLindelofSpace X) → (TopologyByExample.CountableSpread X) := @rule351 X _
+    (HereditarilyLindelofSpace X) → (TopologyByExample.CountableSpread X) := @rule366 X _
 
 -- go-space-countable-chain-condition-implies-hereditarily-lindelof
-private theorem rule352 (X : Type u) [TopologicalSpace X] [TopologyByExample.GeneralizedOrderedSpace X] (h2 : ∀ S : Set (Set X), (∀ s ∈ S, IsOpen s ∧ s.Nonempty) → S.PairwiseDisjoint id → S.Countable) :
+private theorem rule367 (X : Type u) [TopologicalSpace X] [TopologyByExample.GeneralizedOrderedSpace X] (h2 : ∀ S : Set (Set X), (∀ s ∈ S, IsOpen s ∧ s.Nonempty) → S.PairwiseDisjoint id → S.Countable) :
     HereditarilyLindelofSpace X :=
     TopologyByExample.GeneralizedOrderedSpace.hereditarilyLindelof h2
 
 /-- pi-Base T000277. -/
 public theorem T000277 (X : Type u) [TopologicalSpace X] :
-    (TopologyByExample.GeneralizedOrderedSpace X) → (∀ S : Set (Set X), (∀ s ∈ S, IsOpen s ∧ s.Nonempty) → S.PairwiseDisjoint id → S.Countable) → (HereditarilyLindelofSpace X) := @rule352 X _
+    (TopologyByExample.GeneralizedOrderedSpace X) → (∀ S : Set (Set X), (∀ s ∈ S, IsOpen s ∧ s.Nonempty) → S.PairwiseDisjoint id → S.Countable) → (HereditarilyLindelofSpace X) := @rule367 X _
 
 -- go-space-countable-chain-condition-implies-first-countable
-private theorem rule353 (X : Type u) [TopologicalSpace X] [TopologyByExample.GeneralizedOrderedSpace X] (h2 : ∀ S : Set (Set X), (∀ s ∈ S, IsOpen s ∧ s.Nonempty) → S.PairwiseDisjoint id → S.Countable) :
+private theorem rule368 (X : Type u) [TopologicalSpace X] [TopologyByExample.GeneralizedOrderedSpace X] (h2 : ∀ S : Set (Set X), (∀ s ∈ S, IsOpen s ∧ s.Nonempty) → S.PairwiseDisjoint id → S.Countable) :
     FirstCountableTopology X :=
     TopologyByExample.GeneralizedOrderedSpace.first_of_ccc h2
 
 /-- pi-Base T000278. -/
 public theorem T000278 (X : Type u) [TopologicalSpace X] :
-    (TopologyByExample.GeneralizedOrderedSpace X) → (∀ S : Set (Set X), (∀ s ∈ S, IsOpen s ∧ s.Nonempty) → S.PairwiseDisjoint id → S.Countable) → (FirstCountableTopology X) := @rule353 X _
+    (TopologyByExample.GeneralizedOrderedSpace X) → (∀ S : Set (Set X), (∀ s ∈ S, IsOpen s ∧ s.Nonempty) → S.PairwiseDisjoint id → S.Countable) → (FirstCountableTopology X) := @rule368 X _
 
 -- first-countable-hemicompact-implies-weakly-locally-compact
-private theorem rule354 (X : Type u) [TopologicalSpace X] [FirstCountableTopology X] [TopologyByExample.CompactTests.Hemicompact X] :
+private theorem rule369 (X : Type u) [TopologicalSpace X] [FirstCountableTopology X] [TopologyByExample.CompactTests.Hemicompact X] :
     WeaklyLocallyCompactSpace X :=
     TopologyByExample.CompactTests.first_hemi
 
@@ -3723,25 +3861,25 @@ public theorem T000279 (X : Type u) [TopologicalSpace X] :
   intro h0 h1
   apply Classical.byContradiction
   intro h2
-  exact h2 (@rule354 X _ h1 h0)
+  exact h2 (@rule369 X _ h1 h0)
 
 -- locally-countable-t1-implies-totally-path-disconnected
-private theorem rule355 (X : Type u) [TopologicalSpace X] [TopologyByExample.LocallyCountableSpace X] [T1Space X] :
+private theorem rule370 (X : Type u) [TopologicalSpace X] [TopologyByExample.LocallyCountableSpace X] [T1Space X] :
     TopologyByExample.TotallyPathDisconnectedSpace X :=
     TopologyByExample.no_paths_locally_countable
 
 /-- pi-Base T000280. -/
 public theorem T000280 (X : Type u) [TopologicalSpace X] :
-    (TopologyByExample.LocallyCountableSpace X) → (T1Space X) → (TopologyByExample.TotallyPathDisconnectedSpace X) := @rule355 X _
+    (TopologyByExample.LocallyCountableSpace X) → (T1Space X) → (TopologyByExample.TotallyPathDisconnectedSpace X) := @rule370 X _
 
 -- t2-implies-r1
-private theorem rule356 (X : Type u) [TopologicalSpace X] [T2Space X] :
+private theorem rule371 (X : Type u) [TopologicalSpace X] [T2Space X] :
     R1Space X :=
     inferInstance
 
 /-- pi-Base T000281. -/
 public theorem T000281 (X : Type u) [TopologicalSpace X] :
-    (T2Space X) → (R1Space X) := @rule356 X _
+    (T2Space X) → (R1Space X) := @rule371 X _
 
 /-- pi-Base T000282. -/
 public theorem T000282 (X : Type u) [TopologicalSpace X] :
@@ -3752,98 +3890,98 @@ public theorem T000283 (X : Type u) [TopologicalSpace X] :
     (R1Space X) → (T0Space X) → (T2Space X) := @rule155 X _
 
 -- alexandrov-implies-locally-compact
-private theorem rule357 (X : Type u) [TopologicalSpace X] [AlexandrovDiscrete X] :
+private theorem rule372 (X : Type u) [TopologicalSpace X] [AlexandrovDiscrete X] :
     LocallyCompactSpace X :=
     inferInstance
 
 /-- pi-Base T000284. -/
 public theorem T000284 (X : Type u) [TopologicalSpace X] :
-    (AlexandrovDiscrete X) → (LocallyCompactSpace X) := @rule357 X _
+    (AlexandrovDiscrete X) → (LocallyCompactSpace X) := @rule372 X _
 
 -- alexandrov-implies-first-countable
-private theorem rule358 (X : Type u) [TopologicalSpace X] [AlexandrovDiscrete X] :
+private theorem rule373 (X : Type u) [TopologicalSpace X] [AlexandrovDiscrete X] :
     FirstCountableTopology X :=
     inferInstance
 
 /-- pi-Base T000285. -/
 public theorem T000285 (X : Type u) [TopologicalSpace X] :
-    (AlexandrovDiscrete X) → (FirstCountableTopology X) := @rule358 X _
+    (AlexandrovDiscrete X) → (FirstCountableTopology X) := @rule373 X _
 
 -- r1-implies-r0
-private theorem rule359 (X : Type u) [TopologicalSpace X] [R1Space X] :
+private theorem rule374 (X : Type u) [TopologicalSpace X] [R1Space X] :
     R0Space X :=
     inferInstance
 
 /-- pi-Base T000286. -/
 public theorem T000286 (X : Type u) [TopologicalSpace X] :
-    (R1Space X) → (R0Space X) := @rule359 X _
+    (R1Space X) → (R0Space X) := @rule374 X _
 
 /-- pi-Base T000287. -/
 public theorem T000287 (X : Type u) [TopologicalSpace X] :
     (T1Space X) → (R0Space X) := @rule157 X _
 
 -- r0-t0-implies-t1
-private theorem rule360 (X : Type u) [TopologicalSpace X] [R0Space X] [T0Space X] :
+private theorem rule375 (X : Type u) [TopologicalSpace X] [R0Space X] [T0Space X] :
     T1Space X :=
     inferInstance
 
 /-- pi-Base T000288. -/
 public theorem T000288 (X : Type u) [TopologicalSpace X] :
-    (R0Space X) → (T0Space X) → (T1Space X) := @rule360 X _
+    (R0Space X) → (T0Space X) → (T1Space X) := @rule375 X _
 
 -- gdelta-space-implies-r0
-private theorem rule361 (X : Type u) [TopologicalSpace X] [TopologyByExample.GDeltaSpace X] :
+private theorem rule376 (X : Type u) [TopologicalSpace X] [TopologyByExample.GDeltaSpace X] :
     R0Space X :=
     TopologyByExample.GDeltaSpace.r0
 
 /-- pi-Base T000289. -/
 public theorem T000289 (X : Type u) [TopologicalSpace X] :
-    (TopologyByExample.GDeltaSpace X) → (R0Space X) := @rule361 X _
+    (TopologyByExample.GDeltaSpace X) → (R0Space X) := @rule376 X _
 
 -- topological-manifold-with-boundary-implies-locally-n-euclidean-half-space
-private theorem rule362 (X : Type u) [TopologicalSpace X] (h1 : TopologyByExample.LocalModels.Manifold true X) :
+private theorem rule377 (X : Type u) [TopologicalSpace X] (h1 : TopologyByExample.LocalModels.Manifold true X) :
     TopologyByExample.LocalModels.Fixed true X :=
     TopologyByExample.LocalModels.dimension h1
 
 /-- pi-Base T000290. -/
 public theorem T000290 (X : Type u) [TopologicalSpace X] :
-    (TopologyByExample.LocalModels.Manifold true X) → (TopologyByExample.LocalModels.Fixed true X) := @rule362 X _
+    (TopologyByExample.LocalModels.Manifold true X) → (TopologyByExample.LocalModels.Fixed true X) := @rule377 X _
 
 -- anticompact-countable-implies-hemicompact
-private theorem rule363 (X : Type u) [TopologicalSpace X] [TopologyByExample.AnticompactSpace X] [Countable X] :
+private theorem rule378 (X : Type u) [TopologicalSpace X] [TopologyByExample.AnticompactSpace X] [Countable X] :
     TopologyByExample.CompactTests.Hemicompact X :=
     TopologyByExample.AnticompactSpace.hemicompact
 
 /-- pi-Base T000291. -/
 public theorem T000291 (X : Type u) [TopologicalSpace X] :
-    (TopologyByExample.AnticompactSpace X) → (Countable X) → (TopologyByExample.CompactTests.Hemicompact X) := @rule363 X _
+    (TopologyByExample.AnticompactSpace X) → (Countable X) → (TopologyByExample.CompactTests.Hemicompact X) := @rule378 X _
 
 -- anticompact-k1-space-implies-locally-finite
-private theorem rule364 (X : Type u) [TopologicalSpace X] [TopologyByExample.AnticompactSpace X] [CompactlyCoherentSpace X] :
+private theorem rule379 (X : Type u) [TopologicalSpace X] [TopologyByExample.AnticompactSpace X] [CompactlyCoherentSpace X] :
     TopologyByExample.LocallyFiniteSpace X :=
     TopologyByExample.AnticompactSpace.locallyFinite
 
 /-- pi-Base T000292. -/
 public theorem T000292 (X : Type u) [TopologicalSpace X] :
-    (TopologyByExample.AnticompactSpace X) → (CompactlyCoherentSpace X) → (TopologyByExample.LocallyFiniteSpace X) := @rule364 X _
+    (TopologyByExample.AnticompactSpace X) → (CompactlyCoherentSpace X) → (TopologyByExample.LocallyFiniteSpace X) := @rule379 X _
 
 -- locally-finite-implies-anticompact
-private theorem rule365 (X : Type u) [TopologicalSpace X] [TopologyByExample.LocallyFiniteSpace X] :
+private theorem rule380 (X : Type u) [TopologicalSpace X] [TopologyByExample.LocallyFiniteSpace X] :
     TopologyByExample.AnticompactSpace X :=
     TopologyByExample.LocallyFiniteSpace.anticompact
 
 /-- pi-Base T000293. -/
 public theorem T000293 (X : Type u) [TopologicalSpace X] :
-    (TopologyByExample.LocallyFiniteSpace X) → (TopologyByExample.AnticompactSpace X) := @rule365 X _
+    (TopologyByExample.LocallyFiniteSpace X) → (TopologyByExample.AnticompactSpace X) := @rule380 X _
 
 -- go-space-separable-implies-hereditarily-separable
-private theorem rule366 (X : Type u) [TopologicalSpace X] [TopologyByExample.GeneralizedOrderedSpace X] [TopologicalSpace.SeparableSpace X] :
+private theorem rule381 (X : Type u) [TopologicalSpace X] [TopologyByExample.GeneralizedOrderedSpace X] [TopologicalSpace.SeparableSpace X] :
     TopologyByExample.HereditarilySeparableSpace X :=
     TopologyByExample.GeneralizedOrderedSpace.hereditarilySeparable
 
 /-- pi-Base T000294. -/
 public theorem T000294 (X : Type u) [TopologicalSpace X] :
-    (TopologyByExample.GeneralizedOrderedSpace X) → (TopologicalSpace.SeparableSpace X) → (TopologyByExample.HereditarilySeparableSpace X) := @rule366 X _
+    (TopologyByExample.GeneralizedOrderedSpace X) → (TopologicalSpace.SeparableSpace X) → (TopologyByExample.HereditarilySeparableSpace X) := @rule381 X _
 
 /-- pi-Base T000295. -/
 public theorem T000295 (X : Type u) :
@@ -3852,17 +3990,17 @@ public theorem T000295 (X : Type u) :
   exact h0 (@rule60 X h1)
 
 -- hyperconnected-completely-normal-implies-hereditarily-connected
-private theorem rule367 (X : Type u) [TopologicalSpace X] [PreirreducibleSpace X] [CompletelyNormalSpace X] :
+private theorem rule382 (X : Type u) [TopologicalSpace X] [PreirreducibleSpace X] [CompletelyNormalSpace X] :
     TopologyByExample.HereditarilyConnectedSpace X :=
     TopologyByExample.hereditarilyConnectedSpace_of_preirreducibleSpace_of_completelyNormalSpace
 
 -- indiscrete-implies-hyperconnected
-private theorem rule368 (X : Type u) [TopologicalSpace X] [IndiscreteTopology X] :
+private theorem rule383 (X : Type u) [TopologicalSpace X] [IndiscreteTopology X] :
     PreirreducibleSpace X :=
     TopologyByExample.preirreducibleSpace_of_indiscreteTopology
 
 -- indiscrete-perfectly-normal
-private theorem rule369 (X : Type u) [TopologicalSpace X] [IndiscreteTopology X] :
+private theorem rule384 (X : Type u) [TopologicalSpace X] [IndiscreteTopology X] :
     PerfectlyNormalSpace X :=
     TopologyByExample.IndiscreteTopology.perfectlyNormalSpace
 
@@ -3872,65 +4010,83 @@ public theorem T000296 (X : Type u) [TopologicalSpace X] :
   intro h0
   apply Classical.byContradiction
   intro h1
-  have h2 : PreirreducibleSpace X := Classical.byContradiction fun h ↦ h (@rule368 X _ h0)
-  have h3 : ¬(CompletelyNormalSpace X) := fun h ↦ h1 (@rule367 X _ h2 h)
-  have h4 : PerfectlyNormalSpace X := Classical.byContradiction fun h ↦ h (@rule369 X _ h0)
-  exact h3 (@rule209 X _ h4)
+  have h2 : PreirreducibleSpace X := Classical.byContradiction fun h ↦ h (@rule383 X _ h0)
+  have h3 : ¬(CompletelyNormalSpace X) := fun h ↦ h1 (@rule382 X _ h2 h)
+  have h4 : PerfectlyNormalSpace X := Classical.byContradiction fun h ↦ h (@rule384 X _ h0)
+  exact h3 (@rule211 X _ h4)
 
 -- countable-endomorphisms-implies-countable
-private theorem rule370 (X : Type u) [TopologicalSpace X] [TopologyByExample.CountableEndomorphisms X] :
+private theorem rule385 (X : Type u) [TopologicalSpace X] [TopologyByExample.CountableEndomorphisms X] :
     Countable X :=
     TopologyByExample.countable_of_countableEndomorphisms
 
 /-- pi-Base T000297. -/
 public theorem T000297 (X : Type u) [TopologicalSpace X] :
-    (TopologyByExample.CountableEndomorphisms X) → (Countable X) := @rule370 X _
+    (TopologyByExample.CountableEndomorphisms X) → (Countable X) := @rule385 X _
+
+-- countable-endomorphisms-regular-implies-finite
+private theorem rule386 (X : Type u) [TopologicalSpace X] [TopologyByExample.CountableEndomorphisms X] [RegularSpace X] :
+    Finite X :=
+    TopologyByExample.CountableEndomorphisms.regular
+
+/-- pi-Base T000298. -/
+public theorem T000298 (X : Type u) [TopologicalSpace X] :
+    (TopologyByExample.CountableEndomorphisms X) → (RegularSpace X) → (Finite X) := @rule386 X _
 
 -- finite-implies-countable-endomorphisms
-private theorem rule371 (X : Type u) [TopologicalSpace X] [Finite X] :
+private theorem rule387 (X : Type u) [TopologicalSpace X] [Finite X] :
     TopologyByExample.CountableEndomorphisms X :=
     TopologyByExample.countableEndomorphisms_of_finite
 
 /-- pi-Base T000299. -/
 public theorem T000299 (X : Type u) [TopologicalSpace X] :
-    (Finite X) → (TopologyByExample.CountableEndomorphisms X) := @rule371 X _
+    (Finite X) → (TopologyByExample.CountableEndomorphisms X) := @rule387 X _
 
 -- cardinality-less-than-c-implies-strongly-zero-dimensional
-private theorem rule372 (X : Type u) [TopologicalSpace X] (h1 : Cardinal.mk X < Cardinal.continuum) :
+private theorem rule388 (X : Type u) [TopologicalSpace X] (h1 : Cardinal.mk X < Cardinal.continuum) :
     TopologyByExample.StronglyZeroDimensionalSpace X :=
     TopologyByExample.strong_zero_of_small h1
 
 /-- pi-Base T000300. -/
 public theorem T000300 (X : Type u) [TopologicalSpace X] :
-    (Cardinal.mk X < Cardinal.continuum) → (TopologyByExample.StronglyZeroDimensionalSpace X) := @rule372 X _
+    (Cardinal.mk X < Cardinal.continuum) → (TopologyByExample.StronglyZeroDimensionalSpace X) := @rule388 X _
+
+-- countable-endomorphisms-alexandrov-implies-finite
+private theorem rule389 (X : Type u) [TopologicalSpace X] [TopologyByExample.CountableEndomorphisms X] [AlexandrovDiscrete X] :
+    Finite X :=
+    TopologyByExample.CountableEndomorphisms.alexandrov
+
+/-- pi-Base T000301. -/
+public theorem T000301 (X : Type u) [TopologicalSpace X] :
+    (TopologyByExample.CountableEndomorphisms X) → (AlexandrovDiscrete X) → (Finite X) := @rule389 X _
 
 -- collectionwise-normal-developable-implies-sigma-locally-finite-base
-private theorem rule373 (X : Type u) [TopologicalSpace X] [TopologyByExample.CollectionwiseNormalSpace X] [TopologyByExample.Develop.Developable X] :
+private theorem rule390 (X : Type u) [TopologicalSpace X] [TopologyByExample.CollectionwiseNormalSpace X] [TopologyByExample.Develop.Developable X] :
     TopologyByExample.SigmaLocallyFiniteBase X :=
     TopologyByExample.SatK.sigmaLocallyFiniteBase_of_developable
 
 -- countable-implies-hereditarily-lindelof
-private theorem rule374 (X : Type u) [TopologicalSpace X] [Countable X] :
+private theorem rule391 (X : Type u) [TopologicalSpace X] [Countable X] :
     HereditarilyLindelofSpace X :=
     TopologyByExample.hereditarilyLindelofSpace_of_countable
 
 -- countable-spread-normal-implies-collectionwise-normal
-private theorem rule375 (X : Type u) [TopologicalSpace X] [TopologyByExample.CountableSpread X] [NormalSpace X] :
+private theorem rule392 (X : Type u) [TopologicalSpace X] [TopologyByExample.CountableSpread X] [NormalSpace X] :
     TopologyByExample.CollectionwiseNormalSpace X :=
     TopologyByExample.collectionwiseNormal_of_countableSpread
 
 -- countably-compact-perfectly-normal-implies-first-countable
-private theorem rule376 (X : Type u) [TopologicalSpace X] [CountablyCompactSpace X] [PerfectlyNormalSpace X] :
+private theorem rule393 (X : Type u) [TopologicalSpace X] [CountablyCompactSpace X] [PerfectlyNormalSpace X] :
     FirstCountableTopology X :=
     TopologyByExample.firstCountableTopology_of_countablyCompactSpace_of_perfectlyNormalSpace
 
 -- fully-t4-implies-normal
-private theorem rule377 (X : Type u) [TopologicalSpace X] [TopologyByExample.FullyT4Space X] :
+private theorem rule394 (X : Type u) [TopologicalSpace X] [TopologyByExample.FullyT4Space X] :
     NormalSpace X :=
     inferInstance
 
 -- second-countable-countable-r0-implies-developable
-private theorem rule378 (X : Type u) [TopologicalSpace X] [SecondCountableTopology X] [Countable X] [R0Space X] :
+private theorem rule395 (X : Type u) [TopologicalSpace X] [SecondCountableTopology X] [Countable X] [R0Space X] :
     TopologyByExample.Develop.Developable X :=
     TopologyByExample.developable_of_countable
 
@@ -3942,51 +4098,51 @@ public theorem T000302 (X : Type u) [TopologicalSpace X] :
   intro h3
   have h4 : CountablyCompactSpace X := Classical.byContradiction fun h ↦ h (@rule0 X _ h1)
   have h5 : ParacompactSpace X := Classical.byContradiction fun h ↦ h (@rule15 X _ h1)
-  have h6 : HereditarilyLindelofSpace X := Classical.byContradiction fun h ↦ h (@rule374 X _ h0)
-  have h7 : TopologyByExample.CountableSpread X := Classical.byContradiction fun h ↦ h (@rule351 X _ h6)
-  have h8 : R0Space X := Classical.byContradiction fun h ↦ h (@rule359 X _ h2)
-  have h9 : TopologyByExample.GDeltaSpace X := Classical.byContradiction fun h ↦ h (@rule335 X _ h0 h8)
-  have h10 : TopologyByExample.FullyT4Space X := Classical.byContradiction fun h ↦ h (@rule224 X _ h2 h5)
-  have h11 : NormalSpace X := Classical.byContradiction fun h ↦ h (@rule377 X _ h10)
-  have h12 : TopologyByExample.CollectionwiseNormalSpace X := Classical.byContradiction fun h ↦ h (@rule375 X _ h7 h11)
-  have h13 : PerfectlyNormalSpace X := Classical.byContradiction fun h ↦ h (@rule332 X _ h11 h9)
-  have h14 : FirstCountableTopology X := Classical.byContradiction fun h ↦ h (@rule376 X _ h4 h13)
-  have h15 : SecondCountableTopology X := Classical.byContradiction fun h ↦ h (@rule277 X _ h0 h14)
+  have h6 : HereditarilyLindelofSpace X := Classical.byContradiction fun h ↦ h (@rule391 X _ h0)
+  have h7 : TopologyByExample.CountableSpread X := Classical.byContradiction fun h ↦ h (@rule366 X _ h6)
+  have h8 : R0Space X := Classical.byContradiction fun h ↦ h (@rule374 X _ h2)
+  have h9 : TopologyByExample.GDeltaSpace X := Classical.byContradiction fun h ↦ h (@rule350 X _ h0 h8)
+  have h10 : TopologyByExample.FullyT4Space X := Classical.byContradiction fun h ↦ h (@rule226 X _ h2 h5)
+  have h11 : NormalSpace X := Classical.byContradiction fun h ↦ h (@rule394 X _ h10)
+  have h12 : TopologyByExample.CollectionwiseNormalSpace X := Classical.byContradiction fun h ↦ h (@rule392 X _ h7 h11)
+  have h13 : PerfectlyNormalSpace X := Classical.byContradiction fun h ↦ h (@rule347 X _ h11 h9)
+  have h14 : FirstCountableTopology X := Classical.byContradiction fun h ↦ h (@rule393 X _ h4 h13)
+  have h15 : SecondCountableTopology X := Classical.byContradiction fun h ↦ h (@rule281 X _ h0 h14)
   have h16 : CompletelyRegularSpace X := Classical.byContradiction fun h ↦ h (@rule52 X _ h11 h8)
   have h17 : RegularSpace X := Classical.byContradiction fun h ↦ h (@rule50 X _ h16)
   have h18 : ¬(TopologyByExample.SigmaLocallyFiniteBase X) := fun h ↦ h3 (@rule27 X _ h17 h)
-  have h19 : ¬(TopologyByExample.Develop.Developable X) := fun h ↦ h18 (@rule373 X _ h12 h)
-  exact h19 (@rule378 X _ h15 h0 h8)
+  have h19 : ¬(TopologyByExample.Develop.Developable X) := fun h ↦ h18 (@rule390 X _ h12 h)
+  exact h19 (@rule395 X _ h15 h0 h8)
 
 -- anticompact-compact-implies-finite
-private theorem rule379 (X : Type u) [TopologicalSpace X] [TopologyByExample.AnticompactSpace X] [CompactSpace X] :
+private theorem rule396 (X : Type u) [TopologicalSpace X] [TopologyByExample.AnticompactSpace X] [CompactSpace X] :
     Finite X :=
     TopologyByExample.AnticompactSpace.finite
 
 /-- pi-Base T000303. -/
 public theorem T000303 (X : Type u) [TopologicalSpace X] :
-    (TopologyByExample.AnticompactSpace X) → (CompactSpace X) → (Finite X) := @rule379 X _
+    (TopologyByExample.AnticompactSpace X) → (CompactSpace X) → (Finite X) := @rule396 X _
 
 -- anticompact-sigma-compact-implies-countable
-private theorem rule380 (X : Type u) [TopologicalSpace X] [TopologyByExample.AnticompactSpace X] [SigmaCompactSpace X] :
+private theorem rule397 (X : Type u) [TopologicalSpace X] [TopologyByExample.AnticompactSpace X] [SigmaCompactSpace X] :
     Countable X :=
     TopologyByExample.AnticompactSpace.countable
 
 /-- pi-Base T000304. -/
 public theorem T000304 (X : Type u) [TopologicalSpace X] :
-    (TopologyByExample.AnticompactSpace X) → (SigmaCompactSpace X) → (Countable X) := @rule380 X _
+    (TopologyByExample.AnticompactSpace X) → (SigmaCompactSpace X) → (Countable X) := @rule397 X _
 
 /-- pi-Base T000305. -/
 public theorem T000305 (X : Type u) [TopologicalSpace X] :
-    (TopologyByExample.SequentiallyDiscreteSpace X) → (TopologyByExample.TotallyPathDisconnectedSpace X) := @rule287 X _
+    (TopologyByExample.SequentiallyDiscreteSpace X) → (TopologyByExample.TotallyPathDisconnectedSpace X) := @rule291 X _
 
 -- nonempty-subsingleton-implies-has-isolated-point
-private theorem rule381 (X : Type u) [TopologicalSpace X] [Subsingleton X] [Nonempty X] :
+private theorem rule398 (X : Type u) [TopologicalSpace X] [Subsingleton X] [Nonempty X] :
     TopologyByExample.HasIsolatedPoint X :=
     TopologyByExample.PolishSpaces.nonempty_subsingleton_hasIsolatedPoint
 
 -- scattered-no-isolated-point-implies-subsingleton
-private theorem rule382 (X : Type u) [TopologicalSpace X] [TopologyByExample.ScatteredSpace X] (h2 : ¬(TopologyByExample.HasIsolatedPoint X)) :
+private theorem rule399 (X : Type u) [TopologicalSpace X] [TopologyByExample.ScatteredSpace X] (h2 : ¬(TopologyByExample.HasIsolatedPoint X)) :
     Subsingleton X :=
     TopologyByExample.subsingleton_of_scatteredSpace_of_not_hasIsolatedPoint h2
 
@@ -3996,20 +4152,20 @@ public theorem T000306 (X : Type u) [TopologicalSpace X] :
   intro h0 h1
   apply Classical.byContradiction
   intro h2
-  have h3 : ¬(Subsingleton X) := fun h ↦ h2 (@rule381 X _ h (not_isEmpty_iff.mp h1))
-  exact h3 (@rule382 X _ h0 h2)
+  have h3 : ¬(Subsingleton X) := fun h ↦ h2 (@rule398 X _ h (not_isEmpty_iff.mp h1))
+  exact h3 (@rule399 X _ h0 h2)
 
 -- locally-finite-t0-implies-scattered
-private theorem rule383 (X : Type u) [TopologicalSpace X] [TopologyByExample.LocallyFiniteSpace X] [T0Space X] :
+private theorem rule400 (X : Type u) [TopologicalSpace X] [TopologyByExample.LocallyFiniteSpace X] [T0Space X] :
     TopologyByExample.ScatteredSpace X :=
     TopologyByExample.LocallyFiniteSpace.scattered
 
 /-- pi-Base T000307. -/
 public theorem T000307 (X : Type u) [TopologicalSpace X] :
-    (TopologyByExample.LocallyFiniteSpace X) → (T0Space X) → (TopologyByExample.ScatteredSpace X) := @rule383 X _
+    (TopologyByExample.LocallyFiniteSpace X) → (T0Space X) → (TopologyByExample.ScatteredSpace X) := @rule400 X _
 
 -- r0-has-isolated-point-connected-implies-subsingleton
-private theorem rule384 (X : Type u) [TopologicalSpace X] [R0Space X] [TopologyByExample.HasIsolatedPoint X] [PreconnectedSpace X] :
+private theorem rule401 (X : Type u) [TopologicalSpace X] [R0Space X] [TopologyByExample.HasIsolatedPoint X] [PreconnectedSpace X] :
     Subsingleton X :=
     TopologyByExample.subsingleton_of_r0_isolated_preconnected
 
@@ -4017,16 +4173,16 @@ private theorem rule384 (X : Type u) [TopologicalSpace X] [R0Space X] [TopologyB
 public theorem T000308 (X : Type u) [TopologicalSpace X] :
     (R0Space X) → (TopologyByExample.HasIsolatedPoint X) → (¬(Subsingleton X)) → (¬(PreconnectedSpace X)) := by
   intro h0 h1 h2 h3
-  exact h2 (@rule384 X _ h0 h1 h3)
+  exact h2 (@rule401 X _ h0 h1 h3)
 
 -- first-countable-implies-weakly-first-countable
-private theorem rule385 (X : Type u) [TopologicalSpace X] [FirstCountableTopology X] :
+private theorem rule402 (X : Type u) [TopologicalSpace X] [FirstCountableTopology X] :
     TopologyByExample.RadialMore.Weak X :=
     TopologyByExample.RadialMore.weak_first
 
 /-- pi-Base T000309. -/
 public theorem T000309 (X : Type u) [TopologicalSpace X] :
-    (FirstCountableTopology X) → (TopologyByExample.RadialMore.Weak X) := @rule385 X _
+    (FirstCountableTopology X) → (TopologyByExample.RadialMore.Weak X) := @rule402 X _
 
 /-- pi-Base T000310. -/
 public theorem T000310 (X : Type u) [TopologicalSpace X] :
@@ -4037,31 +4193,31 @@ public theorem T000311 (X : Type u) [TopologicalSpace X] :
     (TopologyByExample.ClosedRetracts X) → (T1Space X) := @rule42 X _
 
 -- k1-space-kc-space-implies-closed-retracts
-private theorem rule386 (X : Type u) [TopologicalSpace X] [CompactlyCoherentSpace X] [TopologyByExample.KCSpace X] :
+private theorem rule403 (X : Type u) [TopologicalSpace X] [CompactlyCoherentSpace X] [TopologyByExample.KCSpace X] :
     TopologyByExample.ClosedRetracts X :=
     TopologyByExample.CompactTests.one_kc_closedRetracts
 
 /-- pi-Base T000312. -/
 public theorem T000312 (X : Type u) [TopologicalSpace X] :
-    (CompactlyCoherentSpace X) → (TopologyByExample.KCSpace X) → (TopologyByExample.ClosedRetracts X) := @rule386 X _
+    (CompactlyCoherentSpace X) → (TopologyByExample.KCSpace X) → (TopologyByExample.ClosedRetracts X) := @rule403 X _
 
 -- hyperconnected-implies-countable-chain-condition
-private theorem rule387 (X : Type u) [TopologicalSpace X] [PreirreducibleSpace X] :
+private theorem rule404 (X : Type u) [TopologicalSpace X] [PreirreducibleSpace X] :
     ∀ S : Set (Set X), (∀ s ∈ S, IsOpen s ∧ s.Nonempty) → S.PairwiseDisjoint id → S.Countable :=
     TopologyByExample.countableChainCondition_of_preirreducibleSpace
 
 /-- pi-Base T000313. -/
 public theorem T000313 (X : Type u) [TopologicalSpace X] :
-    (PreirreducibleSpace X) → (∀ S : Set (Set X), (∀ s ∈ S, IsOpen s ∧ s.Nonempty) → S.PairwiseDisjoint id → S.Countable) := @rule387 X _
+    (PreirreducibleSpace X) → (∀ S : Set (Set X), (∀ s ∈ S, IsOpen s ∧ s.Nonempty) → S.PairwiseDisjoint id → S.Countable) := @rule404 X _
 
 -- isolated-point-implies-second-category
-private theorem rule388 (X : Type u) [TopologicalSpace X] [TopologyByExample.HasIsolatedPoint X] :
+private theorem rule405 (X : Type u) [TopologicalSpace X] [TopologyByExample.HasIsolatedPoint X] :
     ¬ IsMeagre (Set.univ : Set X) :=
     TopologyByExample.not_isMeagre_univ_of_hasIsolatedPoint
 
 /-- pi-Base T000314. -/
 public theorem T000314 (X : Type u) [TopologicalSpace X] :
-    (TopologyByExample.HasIsolatedPoint X) → (¬ IsMeagre (Set.univ : Set X)) := @rule388 X _
+    (TopologyByExample.HasIsolatedPoint X) → (¬ IsMeagre (Set.univ : Set X)) := @rule405 X _
 
 /-- pi-Base T000315. -/
 public theorem T000315 (X : Type u) [TopologicalSpace X] :
@@ -4083,30 +4239,30 @@ public theorem T000315 (X : Type u) [TopologicalSpace X] :
   exact h14 (@rule72 X _ h9)
 
 -- locally-n-euclidean-half-space-t2-second-countable-implies-topological-manifold-with-boundary
-private theorem rule389 (X : Type u) [TopologicalSpace X] (h1 : TopologyByExample.LocalModels.Fixed true X) [T2Space X] [SecondCountableTopology X] :
+private theorem rule406 (X : Type u) [TopologicalSpace X] (h1 : TopologyByExample.LocalModels.Fixed true X) [T2Space X] [SecondCountableTopology X] :
     TopologyByExample.LocalModels.Manifold true X :=
     TopologyByExample.LocalModels.manifold h1
 
 /-- pi-Base T000316. -/
 public theorem T000316 (X : Type u) [TopologicalSpace X] :
-    (TopologyByExample.LocalModels.Fixed true X) → (T2Space X) → (SecondCountableTopology X) → (TopologyByExample.LocalModels.Manifold true X) := @rule389 X _
+    (TopologyByExample.LocalModels.Fixed true X) → (T2Space X) → (SecondCountableTopology X) → (TopologyByExample.LocalModels.Manifold true X) := @rule406 X _
 
 -- scattered-implies-strongly-choquet
-private theorem rule390 (X : Type u) [TopologicalSpace X] [TopologyByExample.ScatteredSpace X] :
+private theorem rule407 (X : Type u) [TopologicalSpace X] [TopologyByExample.ScatteredSpace X] :
     TopologyByExample.StronglyChoquetSpace X :=
     TopologyByExample.StronglyChoquetSpace.scattered
 
 /-- pi-Base T000317. -/
 public theorem T000317 (X : Type u) [TopologicalSpace X] :
-    (TopologyByExample.ScatteredSpace X) → (TopologyByExample.StronglyChoquetSpace X) := @rule390 X _
+    (TopologyByExample.ScatteredSpace X) → (TopologyByExample.StronglyChoquetSpace X) := @rule407 X _
 
 -- anticompact-sequentially-discrete-implies-k1-hausdorff
-private theorem rule391 (X : Type u) [TopologicalSpace X] [TopologyByExample.AnticompactSpace X] [TopologyByExample.SequentiallyDiscreteSpace X] :
+private theorem rule408 (X : Type u) [TopologicalSpace X] [TopologyByExample.AnticompactSpace X] [TopologyByExample.SequentiallyDiscreteSpace X] :
     TopologyByExample.CompactTests.KOneHausdorff X :=
     Classical.byContradiction (fun hn ↦ @TopologyByExample.ForbiddenTriples.T838 _ _ inferInstance hn inferInstance)
 
 -- anticompact-t1-implies-sequentially-discrete
-private theorem rule392 (X : Type u) [TopologicalSpace X] [TopologyByExample.AnticompactSpace X] [T1Space X] :
+private theorem rule409 (X : Type u) [TopologicalSpace X] [TopologyByExample.AnticompactSpace X] [T1Space X] :
     TopologyByExample.SequentiallyDiscreteSpace X :=
     TopologyByExample.AnticompactSpace.sequentiallyDiscreteSpace
 
@@ -4116,8 +4272,8 @@ public theorem T000318 (X : Type u) [TopologicalSpace X] :
   intro h0 h1
   apply Classical.byContradiction
   intro h2
-  have h3 : ¬(TopologyByExample.SequentiallyDiscreteSpace X) := fun h ↦ h2 (@rule391 X _ h0 h)
-  exact h3 (@rule392 X _ h0 h1)
+  have h3 : ¬(TopologyByExample.SequentiallyDiscreteSpace X) := fun h ↦ h2 (@rule408 X _ h0 h)
+  exact h3 (@rule409 X _ h0 h1)
 
 /-- pi-Base T000319. -/
 public theorem T000319 (X : Type u) [TopologicalSpace X] :
@@ -4126,7 +4282,7 @@ public theorem T000319 (X : Type u) [TopologicalSpace X] :
   exact h1 (@rule59 X _ h0 h2 h3)
 
 -- path-connected-implies-sigma-connected
-private theorem rule393 (X : Type u) [TopologicalSpace X] [TopologyByExample.PathPreconnectedSpace X] :
+private theorem rule410 (X : Type u) [TopologicalSpace X] [TopologyByExample.PathPreconnectedSpace X] :
     TopologyByExample.RadialMore.SigmaConnected X :=
     TopologyByExample.RadialMore.path
 
@@ -4136,17 +4292,12 @@ public theorem T000320 (X : Type u) [TopologicalSpace X] :
   intro h0
   apply Classical.byContradiction
   intro h1
-  have h2 : ¬(TopologyByExample.PathPreconnectedSpace X) := fun h ↦ h1 (@rule393 X _ h)
+  have h2 : ¬(TopologyByExample.PathPreconnectedSpace X) := fun h ↦ h1 (@rule410 X _ h)
   exact h2 (@rule53 X _ h0)
-
--- k-omega-1-space-implies-hemicompact
-private theorem rule394 (X : Type u) [TopologicalSpace X] (h1 : TopologyByExample.CompactTests.KOmega false X) :
-    TopologyByExample.CompactTests.Hemicompact X :=
-    TopologyByExample.CompactTests.omega_hemi_of_arbitrary h1
 
 /-- pi-Base T000321. -/
 public theorem T000321 (X : Type u) [TopologicalSpace X] :
-    (TopologyByExample.CompactTests.KOmega false X) → (TopologyByExample.CompactTests.Hemicompact X) := @rule394 X _
+    (TopologyByExample.CompactTests.KOmega false X) → (TopologyByExample.CompactTests.Hemicompact X) := @rule330 X _
 
 /-- pi-Base T000322. -/
 public theorem T000322 (X : Type u) [TopologicalSpace X] :
@@ -4154,48 +4305,48 @@ public theorem T000322 (X : Type u) [TopologicalSpace X] :
   intro h0 h1 h2
   apply Classical.byContradiction
   intro h3
-  have h4 : ¬(TopologyByExample.CompactTests.Hemicompact X) := fun h ↦ h3 (@rule354 X _ h2 h)
-  exact h4 (@rule394 X _ h0)
+  have h4 : ¬(TopologyByExample.CompactTests.Hemicompact X) := fun h ↦ h3 (@rule369 X _ h2 h)
+  exact h4 (@rule330 X _ h0)
 
 -- k-omega-1-space-implies-k1-space
-private theorem rule395 (X : Type u) [TopologicalSpace X] (h1 : TopologyByExample.CompactTests.KOmega false X) :
+private theorem rule411 (X : Type u) [TopologicalSpace X] (h1 : TopologyByExample.CompactTests.KOmega false X) :
     CompactlyCoherentSpace X :=
     TopologyByExample.CompactTests.omega_one h1
 
 /-- pi-Base T000323. -/
 public theorem T000323 (X : Type u) [TopologicalSpace X] :
-    (TopologyByExample.CompactTests.KOmega false X) → (CompactlyCoherentSpace X) := @rule395 X _
+    (TopologyByExample.CompactTests.KOmega false X) → (CompactlyCoherentSpace X) := @rule411 X _
 
 -- k3-space-implies-k2-space
-private theorem rule396 (X : Type u) [TopologicalSpace X] [TopologyByExample.CompactTests.KThree X] :
+private theorem rule412 (X : Type u) [TopologicalSpace X] [TopologyByExample.CompactTests.KThree X] :
     CompactlyGeneratedSpace X :=
     TopologyByExample.CompactTests.three_two
 
 /-- pi-Base T000324. -/
 public theorem T000324 (X : Type u) [TopologicalSpace X] :
-    (TopologyByExample.CompactTests.KThree X) → (CompactlyGeneratedSpace X) := @rule396 X _
+    (TopologyByExample.CompactTests.KThree X) → (CompactlyGeneratedSpace X) := @rule412 X _
 
 -- k2-space-implies-k1-space
-private theorem rule397 (X : Type u) [TopologicalSpace X] [CompactlyGeneratedSpace X] :
+private theorem rule413 (X : Type u) [TopologicalSpace X] [CompactlyGeneratedSpace X] :
     CompactlyCoherentSpace X :=
     TopologyByExample.CompactTests.two_one
 
 /-- pi-Base T000325. -/
 public theorem T000325 (X : Type u) [TopologicalSpace X] :
-    (CompactlyGeneratedSpace X) → (CompactlyCoherentSpace X) := @rule397 X _
+    (CompactlyGeneratedSpace X) → (CompactlyCoherentSpace X) := @rule413 X _
 
 -- pseudometrizable-implies-locally-pseudometrizable
-private theorem rule398 (X : Type u) [TopologicalSpace X] [TopologicalSpace.PseudoMetrizableSpace X] :
+private theorem rule414 (X : Type u) [TopologicalSpace X] [TopologicalSpace.PseudoMetrizableSpace X] :
     TopologyByExample.LocallyPseudoMetrizableSpace X :=
     TopologyByExample.LocallyPseudoMetrizableSpace.of_pseudoMetrizable
 
 /-- pi-Base T000326. -/
 public theorem T000326 (X : Type u) [TopologicalSpace X] :
-    (TopologicalSpace.PseudoMetrizableSpace X) → (TopologyByExample.LocallyPseudoMetrizableSpace X) := @rule398 X _
+    (TopologicalSpace.PseudoMetrizableSpace X) → (TopologyByExample.LocallyPseudoMetrizableSpace X) := @rule414 X _
 
 /-- pi-Base T000327. -/
 public theorem T000327 (X : Type u) [TopologicalSpace X] :
-    (TopologyByExample.LocallyMetrizableSpace X) → (TopologyByExample.LocallyPseudoMetrizableSpace X) := @rule230 X _
+    (TopologyByExample.LocallyMetrizableSpace X) → (TopologyByExample.LocallyPseudoMetrizableSpace X) := @rule232 X _
 
 /-- pi-Base T000328. -/
 public theorem T000328 (X : Type u) [TopologicalSpace X] :
@@ -4206,44 +4357,44 @@ public theorem T000329 (X : Type u) [TopologicalSpace X] :
     (TopologyByExample.LocalModels.Variable true X) → (TopologyByExample.LocallyMetrizableSpace X) := @rule67 X _
 
 -- locally-pseudometrizable-implies-r0
-private theorem rule399 (X : Type u) [TopologicalSpace X] [TopologyByExample.LocallyPseudoMetrizableSpace X] :
+private theorem rule415 (X : Type u) [TopologicalSpace X] [TopologyByExample.LocallyPseudoMetrizableSpace X] :
     R0Space X :=
     TopologyByExample.LocallyPseudoMetrizableSpace.r0
 
 /-- pi-Base T000330. -/
 public theorem T000330 (X : Type u) [TopologicalSpace X] :
-    (TopologyByExample.LocallyPseudoMetrizableSpace X) → (R0Space X) := @rule399 X _
+    (TopologyByExample.LocallyPseudoMetrizableSpace X) → (R0Space X) := @rule415 X _
 
 -- locally-pseudometrizable-t0-implies-locally-metrizable
-private theorem rule400 (X : Type u) [TopologicalSpace X] [TopologyByExample.LocallyPseudoMetrizableSpace X] [T0Space X] :
+private theorem rule416 (X : Type u) [TopologicalSpace X] [TopologyByExample.LocallyPseudoMetrizableSpace X] [T0Space X] :
     TopologyByExample.LocallyMetrizableSpace X :=
     TopologyByExample.LocallyPseudoMetrizableSpace.locallyMetrizable
 
 /-- pi-Base T000331. -/
 public theorem T000331 (X : Type u) [TopologicalSpace X] :
-    (TopologyByExample.LocallyPseudoMetrizableSpace X) → (T0Space X) → (TopologyByExample.LocallyMetrizableSpace X) := @rule400 X _
+    (TopologyByExample.LocallyPseudoMetrizableSpace X) → (T0Space X) → (TopologyByExample.LocallyMetrizableSpace X) := @rule416 X _
 
 /-- pi-Base T000332. -/
 public theorem T000332 (X : Type u) [TopologicalSpace X] :
-    (TopologyByExample.LocalModels.Variable true X) → (LocallyCompactSpace X) := @rule228 X _
+    (TopologyByExample.LocalModels.Variable true X) → (LocallyCompactSpace X) := @rule230 X _
 
 -- topological-manifold-with-boundary-implies-t2
-private theorem rule401 (X : Type u) [TopologicalSpace X] (h1 : TopologyByExample.LocalModels.Manifold true X) :
+private theorem rule417 (X : Type u) [TopologicalSpace X] (h1 : TopologyByExample.LocalModels.Manifold true X) :
     T2Space X :=
     TopologyByExample.LocalModels.hausdorff h1
 
 /-- pi-Base T000333. -/
 public theorem T000333 (X : Type u) [TopologicalSpace X] :
-    (TopologyByExample.LocalModels.Manifold true X) → (T2Space X) := @rule401 X _
+    (TopologyByExample.LocalModels.Manifold true X) → (T2Space X) := @rule417 X _
 
 -- countable-network-t0-implies-cardinality-at-most-c
-private theorem rule402 (X : Type u) [TopologicalSpace X] [TopologyByExample.CountableNetwork X] [T0Space X] :
+private theorem rule418 (X : Type u) [TopologicalSpace X] [TopologyByExample.CountableNetwork X] [T0Space X] :
     Cardinal.mk X ≤ Cardinal.continuum :=
     Classical.byContradiction (fun hn ↦ @TopologyByExample.ForbiddenTriples.c10_1 _ _ inferInstance inferInstance hn)
 
 /-- pi-Base T000334. -/
 public theorem T000334 (X : Type u) [TopologicalSpace X] :
-    (TopologyByExample.CountableNetwork X) → (T0Space X) → (Cardinal.mk X ≤ Cardinal.continuum) := @rule402 X _
+    (TopologyByExample.CountableNetwork X) → (T0Space X) → (Cardinal.mk X ≤ Cardinal.continuum) := @rule418 X _
 
 /-- pi-Base T000335. -/
 public theorem T000335 (X : Type u) [TopologicalSpace X] :
@@ -4254,65 +4405,65 @@ public theorem T000336 (X : Type u) [TopologicalSpace X] :
     (CompletelyNormalSpace X ∧ T2Space X) → (CompletelyNormalSpace X) := @rule170 X _
 
 -- fully-normal-implies-fully-t4
-private theorem rule403 (X : Type u) [TopologicalSpace X] (h1 : TopologyByExample.FullyT4Space X ∧ T1Space X) :
+private theorem rule419 (X : Type u) [TopologicalSpace X] (h1 : TopologyByExample.FullyT4Space X ∧ T1Space X) :
     TopologyByExample.FullyT4Space X :=
     TopologyByExample.fullyT4Space_of_fullyNormalSpace h1
 
 /-- pi-Base T000337. -/
 public theorem T000337 (X : Type u) [TopologicalSpace X] :
-    (TopologyByExample.FullyT4Space X ∧ T1Space X) → (TopologyByExample.FullyT4Space X) := @rule403 X _
+    (TopologyByExample.FullyT4Space X ∧ T1Space X) → (TopologyByExample.FullyT4Space X) := @rule419 X _
 
 /-- pi-Base T000338. -/
 public theorem T000338 (X : Type u) [TopologicalSpace X] :
-    (PerfectlyNormalSpace X ∧ T1Space X) → (PerfectlyNormalSpace X) := @rule211 X _
+    (PerfectlyNormalSpace X ∧ T1Space X) → (PerfectlyNormalSpace X) := @rule213 X _
 
 -- spectral-implies-compact
-private theorem rule404 (X : Type u) [TopologicalSpace X] [SpectralSpace X] :
+private theorem rule420 (X : Type u) [TopologicalSpace X] [SpectralSpace X] :
     CompactSpace X :=
     TopologyByExample.Spectral.compact
 
 /-- pi-Base T000339. -/
 public theorem T000339 (X : Type u) [TopologicalSpace X] :
-    (SpectralSpace X) → (CompactSpace X) := @rule404 X _
+    (SpectralSpace X) → (CompactSpace X) := @rule420 X _
 
 -- topological-manifold-with-boundary-implies-second-countable
-private theorem rule405 (X : Type u) [TopologicalSpace X] (h1 : TopologyByExample.LocalModels.Manifold true X) :
+private theorem rule421 (X : Type u) [TopologicalSpace X] (h1 : TopologyByExample.LocalModels.Manifold true X) :
     SecondCountableTopology X :=
     TopologyByExample.LocalModels.countable_base h1
 
 /-- pi-Base T000340. -/
 public theorem T000340 (X : Type u) [TopologicalSpace X] :
-    (TopologyByExample.LocalModels.Manifold true X) → (SecondCountableTopology X) := @rule405 X _
+    (TopologyByExample.LocalModels.Manifold true X) → (SecondCountableTopology X) := @rule421 X _
 
 -- countable-implies-markov-rothberger
-private theorem rule406 (X : Type u) [TopologicalSpace X] [Countable X] :
+private theorem rule422 (X : Type u) [TopologicalSpace X] [Countable X] :
     TopologyByExample.CoverGames.Wins .point .one .current X :=
     TopologyByExample.CoverGames.markov_of_countable
 
 /-- pi-Base T000341. -/
 public theorem T000341 (X : Type u) [TopologicalSpace X] :
-    (Countable X) → (TopologyByExample.CoverGames.Wins .point .one .current X) := @rule406 X _
+    (Countable X) → (TopologyByExample.CoverGames.Wins .point .one .current X) := @rule422 X _
 
 -- ultraparacompact-implies-strongly-paracompact
-private theorem rule407 (X : Type u) [TopologicalSpace X] [TopologyByExample.UltraparacompactSpace X] :
+private theorem rule423 (X : Type u) [TopologicalSpace X] [TopologyByExample.UltraparacompactSpace X] :
     TopologyByExample.StronglyParacompactSpace X :=
     TopologyByExample.strong_of_ultra
 
 /-- pi-Base T000342. -/
 public theorem T000342 (X : Type u) [TopologicalSpace X] :
-    (TopologyByExample.UltraparacompactSpace X) → (TopologyByExample.StronglyParacompactSpace X) := @rule407 X _
+    (TopologyByExample.UltraparacompactSpace X) → (TopologyByExample.StronglyParacompactSpace X) := @rule423 X _
 
 -- strongly-paracompact-implies-paracompact
-private theorem rule408 (X : Type u) [TopologicalSpace X] [TopologyByExample.StronglyParacompactSpace X] :
+private theorem rule424 (X : Type u) [TopologicalSpace X] [TopologyByExample.StronglyParacompactSpace X] :
     ParacompactSpace X :=
     TopologyByExample.paracompact_of_strong
 
 /-- pi-Base T000343. -/
 public theorem T000343 (X : Type u) [TopologicalSpace X] :
-    (TopologyByExample.StronglyParacompactSpace X) → (ParacompactSpace X) := @rule408 X _
+    (TopologyByExample.StronglyParacompactSpace X) → (ParacompactSpace X) := @rule424 X _
 
 -- zero-dimensional-lindelof-implies-ultraparacompact
-private theorem rule409 (X : Type u) [TopologicalSpace X] [ZeroDimensionalSpace X] [LindelofSpace X] :
+private theorem rule425 (X : Type u) [TopologicalSpace X] [ZeroDimensionalSpace X] [LindelofSpace X] :
     TopologyByExample.UltraparacompactSpace X :=
     TopologyByExample.ultra_of_zero_lindelof
 
@@ -4322,29 +4473,29 @@ public theorem T000344 (X : Type u) [TopologicalSpace X] :
   intro h0 h1
   apply Classical.byContradiction
   intro h2
-  exact h2 (@rule409 X _ h1 h0)
+  exact h2 (@rule425 X _ h1 h0)
 
 -- admits-group-implies-completely-regular
-private theorem rule410 (X : Type u) [TopologicalSpace X] [TopologyByExample.AdmitsTopologicalGroupStructure X] :
+private theorem rule426 (X : Type u) [TopologicalSpace X] [TopologyByExample.AdmitsTopologicalGroupStructure X] :
     CompletelyRegularSpace X :=
     TopologyByExample.completelyRegularSpace_of_admitsGroup
 
 /-- pi-Base T000345. -/
 public theorem T000345 (X : Type u) [TopologicalSpace X] :
-    (TopologyByExample.AdmitsTopologicalGroupStructure X) → (CompletelyRegularSpace X) := @rule410 X _
+    (TopologyByExample.AdmitsTopologicalGroupStructure X) → (CompletelyRegularSpace X) := @rule426 X _
 
 -- compact-t2-countable-implies-scattered
-private theorem rule411 (X : Type u) [TopologicalSpace X] [CompactSpace X] [T2Space X] [Countable X] :
+private theorem rule427 (X : Type u) [TopologicalSpace X] [CompactSpace X] [T2Space X] [Countable X] :
     TopologyByExample.ScatteredSpace X :=
     TopologyByExample.CompactHausdorff.compact_t2_countable_scattered
 
 -- locally-n-euclidean-half-space-markov-rothberger-implies-t2
-private theorem rule412 (X : Type u) [TopologicalSpace X] (h1 : TopologyByExample.LocalModels.Fixed true X) (h2 : TopologyByExample.CoverGames.Wins .point .one .current X) :
+private theorem rule428 (X : Type u) [TopologicalSpace X] (h1 : TopologyByExample.LocalModels.Fixed true X) (h2 : TopologyByExample.CoverGames.Wins .point .one .current X) :
     T2Space X :=
     Classical.byContradiction (fun hn ↦ @TopologyByExample.ForbiddenTriples.T693 _ _ h1 h2 hn)
 
 -- scattered-no-isolated-implies-not-group
-private theorem rule413 (X : Type u) [TopologicalSpace X] [TopologyByExample.ScatteredSpace X] (h2 : ¬(TopologyByExample.HasIsolatedPoint X)) :
+private theorem rule429 (X : Type u) [TopologicalSpace X] [TopologyByExample.ScatteredSpace X] (h2 : ¬(TopologyByExample.HasIsolatedPoint X)) :
     ¬(TopologyByExample.AdmitsTopologicalGroupStructure X) :=
     TopologyByExample.PolishSpaces.scattered_no_isolated_not_admitsTopologicalGroupStructure h2
 
@@ -4357,15 +4508,15 @@ public theorem T000346 (X : Type u) [TopologicalSpace X] :
   have h4 : ¬(4 ≤ Cardinal.mk X) := fun h ↦ h3 (@rule57 X h)
   have h5 : TopologyByExample.LocalModels.Charts X ℝ := Classical.byContradiction fun h ↦ h (@rule61 X _ h1)
   have h6 : Finite X := Classical.byContradiction fun h ↦ h4 (@rule65 X h)
-  have h7 : CompactSpace X := Classical.byContradiction fun h ↦ h (@rule268 X _ h6)
+  have h7 : CompactSpace X := Classical.byContradiction fun h ↦ h (@rule272 X _ h6)
   have h8 : Countable X := Classical.byContradiction fun h ↦ h (@rule63 X h6)
-  have h9 : TopologyByExample.CoverGames.Wins .point .one .current X := Classical.byContradiction fun h ↦ h (@rule406 X _ h8)
+  have h9 : TopologyByExample.CoverGames.Wins .point .one .current X := Classical.byContradiction fun h ↦ h (@rule422 X _ h8)
   have h10 : TopologyByExample.LocalModels.Charts X (Set.Ici (0 : ℝ)) := Classical.byContradiction fun h ↦ h (@rule73 X _ h5)
   have h11 : TopologyByExample.LocalModels.Fixed true X := Classical.byContradiction fun h ↦ h (@rule68 X _ h10)
   have h12 : ¬(TopologyByExample.HasIsolatedPoint X) := fun h ↦ @rule69 X _ h10 h
-  have h13 : T2Space X := Classical.byContradiction fun h ↦ h (@rule412 X _ h11 h9)
-  have h14 : TopologyByExample.ScatteredSpace X := Classical.byContradiction fun h ↦ h (@rule411 X _ h7 h13 h8)
-  exact @rule413 X _ h14 h12 h0
+  have h13 : T2Space X := Classical.byContradiction fun h ↦ h (@rule428 X _ h11 h9)
+  have h14 : TopologyByExample.ScatteredSpace X := Classical.byContradiction fun h ↦ h (@rule427 X _ h7 h13 h8)
+  exact @rule429 X _ h14 h12 h0
 
 /-- pi-Base T000347. -/
 public theorem T000347 (X : Type u) [TopologicalSpace X] :
@@ -4377,66 +4528,61 @@ public theorem T000347 (X : Type u) [TopologicalSpace X] :
   exact h1 (@rule75 X _ h2)
 
 -- first-countable-admits-group-structure-implies-pseudometrizable
-private theorem rule414 (X : Type u) [TopologicalSpace X] [TopologyByExample.AdmitsTopologicalGroupStructure X] [FirstCountableTopology X] :
+private theorem rule430 (X : Type u) [TopologicalSpace X] [TopologyByExample.AdmitsTopologicalGroupStructure X] [FirstCountableTopology X] :
     TopologicalSpace.PseudoMetrizableSpace X :=
     by obtain ⟨g, hg⟩ := (inferInstance : TopologyByExample.AdmitsTopologicalGroupStructure X).out; exact TopologyByExample.pseudoMetrizableSpace_of_isTopologicalGroup_firstCountable (G := X)
 
 /-- pi-Base T000348. -/
 public theorem T000348 (X : Type u) [TopologicalSpace X] :
-    (TopologyByExample.AdmitsTopologicalGroupStructure X) → (FirstCountableTopology X) → (TopologicalSpace.PseudoMetrizableSpace X) := @rule414 X _
+    (TopologyByExample.AdmitsTopologicalGroupStructure X) → (FirstCountableTopology X) → (TopologicalSpace.PseudoMetrizableSpace X) := @rule430 X _
 
 -- anticompact-locally-hausdorff-implies-k1-hausdorff
-private theorem rule415 (X : Type u) [TopologicalSpace X] [TopologyByExample.AnticompactSpace X] [TopologyByExample.LocallyHausdorffSpace X] :
+private theorem rule431 (X : Type u) [TopologicalSpace X] [TopologyByExample.AnticompactSpace X] [TopologyByExample.LocallyHausdorffSpace X] :
     TopologyByExample.CompactTests.KOneHausdorff X :=
     Classical.byContradiction (fun hn ↦ @TopologyByExample.ForbiddenTriples.T425 _ _ inferInstance hn inferInstance)
 
--- compact-implies-k-omega-1-space
-private theorem rule416 (X : Type u) [TopologicalSpace X] [CompactSpace X] :
-    TopologyByExample.CompactTests.KOmega false X :=
-    TopologyByExample.CompactTests.compact_omega
-
 -- connected-second-countable-baire-countable-dense-homogeneous-implies-homogeneous
-private theorem rule417 (X : Type u) [TopologicalSpace X] [PreconnectedSpace X] [SecondCountableTopology X] [BaireSpace X] [TopologyByExample.CountableDenseHomogeneousSpace X] :
+private theorem rule432 (X : Type u) [TopologicalSpace X] [PreconnectedSpace X] [SecondCountableTopology X] [BaireSpace X] [TopologyByExample.CountableDenseHomogeneousSpace X] :
     TopologyByExample.HomogeneousSpace X :=
     TopologyByExample.PolishSpaces.connected_secondCountable_baire_countableDenseHomogeneous_homogeneous
 
 -- discrete-implies-countable-dense-homogeneous
-private theorem rule418 (X : Type u) [TopologicalSpace X] [DiscreteTopology X] :
+private theorem rule433 (X : Type u) [TopologicalSpace X] [DiscreteTopology X] :
     TopologyByExample.CountableDenseHomogeneousSpace X :=
     TopologyByExample.PolishSpaces.countableDenseHomogeneous_of_discrete
 
 -- finite-implies-anticompact
-private theorem rule419 (X : Type u) [TopologicalSpace X] [Finite X] :
+private theorem rule434 (X : Type u) [TopologicalSpace X] [Finite X] :
     TopologyByExample.AnticompactSpace X :=
     TopologyByExample.AnticompactSpace.of_finite
 
 -- finitely-many-open-sets-implies-alexandrov
-private theorem rule420 (X : Type u) [TopologicalSpace X] (h1 : Finite (TopologicalSpace.Opens X)) :
+private theorem rule435 (X : Type u) [TopologicalSpace X] (h1 : Finite (TopologicalSpace.Opens X)) :
     AlexandrovDiscrete X :=
     TopologyByExample.FiniteOpens.alexandrovDiscrete h1
 
 -- finitely-many-open-sets-implies-baire
-private theorem rule421 (X : Type u) [TopologicalSpace X] (h1 : Finite (TopologicalSpace.Opens X)) :
+private theorem rule436 (X : Type u) [TopologicalSpace X] (h1 : Finite (TopologicalSpace.Opens X)) :
     BaireSpace X :=
     TopologyByExample.FiniteOpens.baireSpace h1
 
 -- finitely-many-open-sets-implies-second-countable
-private theorem rule422 (X : Type u) [TopologicalSpace X] (h1 : Finite (TopologicalSpace.Opens X)) :
+private theorem rule437 (X : Type u) [TopologicalSpace X] (h1 : Finite (TopologicalSpace.Opens X)) :
     SecondCountableTopology X :=
     TopologyByExample.FiniteOpens.secondCountable h1
 
 -- indiscrete-connected
-private theorem rule423 (X : Type u) [TopologicalSpace X] [IndiscreteTopology X] :
+private theorem rule438 (X : Type u) [TopologicalSpace X] [IndiscreteTopology X] :
     PreconnectedSpace X :=
     TopologyByExample.IndiscreteTopology.preconnectedSpace
 
 -- indiscrete-implies-compact
-private theorem rule424 (X : Type u) [TopologicalSpace X] [IndiscreteTopology X] :
+private theorem rule439 (X : Type u) [TopologicalSpace X] [IndiscreteTopology X] :
     CompactSpace X :=
     inferInstance
 
 -- k-omega-1-space-k1-hausdorff-implies-closed-retracts
-private theorem rule425 (X : Type u) [TopologicalSpace X] (h1 : TopologyByExample.CompactTests.KOmega false X) [TopologyByExample.CompactTests.KOneHausdorff X] :
+private theorem rule440 (X : Type u) [TopologicalSpace X] (h1 : TopologyByExample.CompactTests.KOmega false X) [TopologyByExample.CompactTests.KOneHausdorff X] :
     TopologyByExample.ClosedRetracts X :=
     Classical.byContradiction (fun hn ↦ @TopologyByExample.ForbiddenTriples.T699 _ _ hn h1 inferInstance)
 
@@ -4448,26 +4594,26 @@ public theorem T000349 (X : Type u) [TopologicalSpace X] :
   intro h1
   have h2 : ¬(TopologyByExample.BihomogeneousSpace X) := fun h ↦ h1 (@rule75 X _ h)
   have h3 : ¬(TopologyByExample.AdmitsTopologicalGroupStructure X) := fun h ↦ h2 (@rule74 X _ h)
-  have h4 : PreconnectedSpace X := Classical.byContradiction fun h ↦ h (@rule423 X _ h0)
-  have h5 : CompactSpace X := Classical.byContradiction fun h ↦ h (@rule424 X _ h0)
-  have h6 : TopologyByExample.CompactTests.KOmega false X := Classical.byContradiction fun h ↦ h (@rule416 X _ h5)
-  have h7 : Finite (TopologicalSpace.Opens X) := Classical.byContradiction fun h ↦ h (@rule327 X _ h0)
-  have h8 : AlexandrovDiscrete X := Classical.byContradiction fun h ↦ h (@rule420 X _ h7)
-  have h9 : BaireSpace X := Classical.byContradiction fun h ↦ h (@rule421 X _ h7)
-  have h10 : SecondCountableTopology X := Classical.byContradiction fun h ↦ h (@rule422 X _ h7)
-  have h11 : ¬(TopologyByExample.CountableDenseHomogeneousSpace X) := fun h ↦ h1 (@rule417 X _ h4 h10 h9 h)
-  have h12 : ¬(DiscreteTopology X) := fun h ↦ h11 (@rule418 X _ h)
-  have h13 : ¬(T1Space X) := fun h ↦ h12 (@rule341 X _ h8 h)
+  have h4 : PreconnectedSpace X := Classical.byContradiction fun h ↦ h (@rule438 X _ h0)
+  have h5 : CompactSpace X := Classical.byContradiction fun h ↦ h (@rule439 X _ h0)
+  have h6 : TopologyByExample.CompactTests.KOmega false X := Classical.byContradiction fun h ↦ h (@rule318 X _ h5)
+  have h7 : Finite (TopologicalSpace.Opens X) := Classical.byContradiction fun h ↦ h (@rule342 X _ h0)
+  have h8 : AlexandrovDiscrete X := Classical.byContradiction fun h ↦ h (@rule435 X _ h7)
+  have h9 : BaireSpace X := Classical.byContradiction fun h ↦ h (@rule436 X _ h7)
+  have h10 : SecondCountableTopology X := Classical.byContradiction fun h ↦ h (@rule437 X _ h7)
+  have h11 : ¬(TopologyByExample.CountableDenseHomogeneousSpace X) := fun h ↦ h1 (@rule432 X _ h4 h10 h9 h)
+  have h12 : ¬(DiscreteTopology X) := fun h ↦ h11 (@rule433 X _ h)
+  have h13 : ¬(T1Space X) := fun h ↦ h12 (@rule356 X _ h8 h)
   have h14 : ¬(TopologyByExample.ClosedRetracts X) := fun h ↦ h13 (@rule42 X _ h)
-  have h15 : IsEmpty X := Classical.byContradiction fun h ↦ h3 (@rule274 X _ h0 (not_isEmpty_iff.mp h))
+  have h15 : IsEmpty X := Classical.byContradiction fun h ↦ h3 (@rule278 X _ h0 (not_isEmpty_iff.mp h))
   have h16 : Subsingleton X := Classical.byContradiction fun h ↦ h (@rule60 X h15)
   have h17 : ¬(3 ≤ Cardinal.mk X) := fun h ↦ @rule58 X h h16
   have h18 : ¬(4 ≤ Cardinal.mk X) := fun h ↦ h17 (@rule57 X h)
   have h19 : TopologyByExample.LocalModels.Charts X ℝ := Classical.byContradiction fun h ↦ h (@rule61 X _ h15)
   have h20 : Finite X := Classical.byContradiction fun h ↦ h18 (@rule65 X h)
-  have h21 : TopologyByExample.AnticompactSpace X := Classical.byContradiction fun h ↦ h (@rule419 X _ h20)
-  have h22 : ¬(TopologyByExample.CompactTests.KOneHausdorff X) := fun h ↦ h14 (@rule425 X _ h6 h)
-  have h23 : ¬(TopologyByExample.LocallyHausdorffSpace X) := fun h ↦ h22 (@rule415 X _ h21 h)
+  have h21 : TopologyByExample.AnticompactSpace X := Classical.byContradiction fun h ↦ h (@rule434 X _ h20)
+  have h22 : ¬(TopologyByExample.CompactTests.KOneHausdorff X) := fun h ↦ h14 (@rule440 X _ h6 h)
+  have h23 : ¬(TopologyByExample.LocallyHausdorffSpace X) := fun h ↦ h22 (@rule431 X _ h21 h)
   have h24 : ¬(TopologyByExample.LocallyMetrizableSpace X) := fun h ↦ h23 (@rule71 X _ h)
   have h25 : ¬(TopologyByExample.LocalModels.Variable true X) := fun h ↦ h24 (@rule67 X _ h)
   have h26 : ¬(TopologyByExample.LocalModels.Fixed true X) := fun h ↦ h25 (@rule72 X _ h)
@@ -4475,16 +4621,16 @@ public theorem T000349 (X : Type u) [TopologicalSpace X] :
   exact h27 (@rule73 X _ h19)
 
 -- alexandrov-implies-p-space
-private theorem rule426 (X : Type u) [TopologicalSpace X] [AlexandrovDiscrete X] :
+private theorem rule441 (X : Type u) [TopologicalSpace X] [AlexandrovDiscrete X] :
     TopologyByExample.PSpace X :=
     TopologyByExample.alexandrov_pSpace
 
 /-- pi-Base T000350. -/
 public theorem T000350 (X : Type u) [TopologicalSpace X] :
-    (AlexandrovDiscrete X) → (TopologyByExample.PSpace X) := @rule426 X _
+    (AlexandrovDiscrete X) → (TopologyByExample.PSpace X) := @rule441 X _
 
 -- p-space-regular-zero-dimensional
-private theorem rule427 (X : Type u) [TopologicalSpace X] [TopologyByExample.PSpace X] [RegularSpace X] :
+private theorem rule442 (X : Type u) [TopologicalSpace X] [TopologyByExample.PSpace X] [RegularSpace X] :
     ZeroDimensionalSpace X :=
     TopologyByExample.PSpace.zeroDimensionalSpace
 
@@ -4494,266 +4640,256 @@ public theorem T000351 (X : Type u) [TopologicalSpace X] :
   intro h0 h1
   apply Classical.byContradiction
   intro h2
-  exact h2 (@rule427 X _ h1 h0)
+  exact h2 (@rule442 X _ h1 h0)
 
 /-- pi-Base T000352. -/
 public theorem T000352 (X : Type u) [TopologicalSpace X] :
-    (TopologyByExample.CountableKNetwork X) → (TopologyByExample.SigmaLocallyFiniteKNetwork X) := @rule321 X _
+    (TopologyByExample.CountableKNetwork X) → (TopologyByExample.SigmaLocallyFiniteKNetwork X) := @rule336 X _
 
 -- strategically-menger-implies-omega-menger
-private theorem rule428 (X : Type u) [TopologicalSpace X] (h1 : TopologyByExample.CoverGames.Wins .point .fin .history X) :
+private theorem rule443 (X : Type u) [TopologicalSpace X] (h1 : TopologyByExample.CoverGames.Wins .point .fin .history X) :
     TopologyByExample.CoverGames.Wins .omega .fin .sequence X :=
     TopologyByExample.CoverGames.omegaMenger_of_strategic h1
 
 /-- pi-Base T000353. -/
 public theorem T000353 (X : Type u) [TopologicalSpace X] :
-    (TopologyByExample.CoverGames.Wins .point .fin .history X) → (TopologyByExample.CoverGames.Wins .omega .fin .sequence X) := @rule428 X _
+    (TopologyByExample.CoverGames.Wins .point .fin .history X) → (TopologyByExample.CoverGames.Wins .omega .fin .sequence X) := @rule443 X _
 
 -- markov-rothberger-implies-strategically-rothberger
-private theorem rule429 (X : Type u) [TopologicalSpace X] (h1 : TopologyByExample.CoverGames.Wins .point .one .current X) :
+private theorem rule444 (X : Type u) [TopologicalSpace X] (h1 : TopologyByExample.CoverGames.Wins .point .one .current X) :
     TopologyByExample.CoverGames.Wins .point .one .history X :=
     TopologyByExample.CoverGames.Wins.strategic h1
 
 /-- pi-Base T000354. -/
 public theorem T000354 (X : Type u) [TopologicalSpace X] :
-    (TopologyByExample.CoverGames.Wins .point .one .current X) → (TopologyByExample.CoverGames.Wins .point .one .history X) := @rule429 X _
+    (TopologyByExample.CoverGames.Wins .point .one .current X) → (TopologyByExample.CoverGames.Wins .point .one .history X) := @rule444 X _
 
 -- strategically-rothberger-implies-omega-rothberger
-private theorem rule430 (X : Type u) [TopologicalSpace X] (h1 : TopologyByExample.CoverGames.Wins .point .one .history X) :
+private theorem rule445 (X : Type u) [TopologicalSpace X] (h1 : TopologyByExample.CoverGames.Wins .point .one .history X) :
     TopologyByExample.CoverGames.Wins .omega .one .sequence X :=
     TopologyByExample.CoverGames.omegaRothberger_of_strategic h1
 
 /-- pi-Base T000355. -/
 public theorem T000355 (X : Type u) [TopologicalSpace X] :
-    (TopologyByExample.CoverGames.Wins .point .one .history X) → (TopologyByExample.CoverGames.Wins .omega .one .sequence X) := @rule430 X _
+    (TopologyByExample.CoverGames.Wins .point .one .history X) → (TopologyByExample.CoverGames.Wins .omega .one .sequence X) := @rule445 X _
 
 -- omega-menger-implies-omega-lindelof
-private theorem rule431 (X : Type u) [TopologicalSpace X] (h1 : TopologyByExample.CoverGames.Wins .omega .fin .sequence X) :
+private theorem rule446 (X : Type u) [TopologicalSpace X] (h1 : TopologyByExample.CoverGames.Wins .omega .fin .sequence X) :
     TopologyByExample.CoverGames.CountableSubcover .omega X :=
     TopologyByExample.CoverGames.Wins.countable h1
 
 /-- pi-Base T000356. -/
 public theorem T000356 (X : Type u) [TopologicalSpace X] :
-    (TopologyByExample.CoverGames.Wins .omega .fin .sequence X) → (TopologyByExample.CoverGames.CountableSubcover .omega X) := @rule431 X _
+    (TopologyByExample.CoverGames.Wins .omega .fin .sequence X) → (TopologyByExample.CoverGames.CountableSubcover .omega X) := @rule446 X _
 
 -- markov-rothberger-implies-markov-menger
-private theorem rule432 (X : Type u) [TopologicalSpace X] (h1 : TopologyByExample.CoverGames.Wins .point .one .current X) :
+private theorem rule447 (X : Type u) [TopologicalSpace X] (h1 : TopologyByExample.CoverGames.Wins .point .one .current X) :
     TopologyByExample.CoverGames.Wins .point .fin .current X :=
     TopologyByExample.CoverGames.Wins.finite h1
 
 /-- pi-Base T000357. -/
 public theorem T000357 (X : Type u) [TopologicalSpace X] :
-    (TopologyByExample.CoverGames.Wins .point .one .current X) → (TopologyByExample.CoverGames.Wins .point .fin .current X) := @rule432 X _
+    (TopologyByExample.CoverGames.Wins .point .one .current X) → (TopologyByExample.CoverGames.Wins .point .fin .current X) := @rule447 X _
 
 -- strategically-rothberger-implies-strategically-menger
-private theorem rule433 (X : Type u) [TopologicalSpace X] (h1 : TopologyByExample.CoverGames.Wins .point .one .history X) :
+private theorem rule448 (X : Type u) [TopologicalSpace X] (h1 : TopologyByExample.CoverGames.Wins .point .one .history X) :
     TopologyByExample.CoverGames.Wins .point .fin .history X :=
     TopologyByExample.CoverGames.Wins.finite h1
 
 /-- pi-Base T000358. -/
 public theorem T000358 (X : Type u) [TopologicalSpace X] :
-    (TopologyByExample.CoverGames.Wins .point .one .history X) → (TopologyByExample.CoverGames.Wins .point .fin .history X) := @rule433 X _
+    (TopologyByExample.CoverGames.Wins .point .one .history X) → (TopologyByExample.CoverGames.Wins .point .fin .history X) := @rule448 X _
 
 -- omega-rothberger-implies-omega-menger
-private theorem rule434 (X : Type u) [TopologicalSpace X] (h1 : TopologyByExample.CoverGames.Wins .omega .one .sequence X) :
+private theorem rule449 (X : Type u) [TopologicalSpace X] (h1 : TopologyByExample.CoverGames.Wins .omega .one .sequence X) :
     TopologyByExample.CoverGames.Wins .omega .fin .sequence X :=
     TopologyByExample.CoverGames.Wins.finite h1
 
 /-- pi-Base T000359. -/
 public theorem T000359 (X : Type u) [TopologicalSpace X] :
-    (TopologyByExample.CoverGames.Wins .omega .one .sequence X) → (TopologyByExample.CoverGames.Wins .omega .fin .sequence X) := @rule434 X _
+    (TopologyByExample.CoverGames.Wins .omega .one .sequence X) → (TopologyByExample.CoverGames.Wins .omega .fin .sequence X) := @rule449 X _
 
 -- omega-lindelof-implies-lindelof
-private theorem rule435 (X : Type u) [TopologicalSpace X] (h1 : TopologyByExample.CoverGames.CountableSubcover .omega X) :
+private theorem rule450 (X : Type u) [TopologicalSpace X] (h1 : TopologyByExample.CoverGames.CountableSubcover .omega X) :
     LindelofSpace X :=
     Classical.byContradiction (fun hn ↦ @TopologyByExample.ForbiddenTriples.k2_2 _ _ h1 hn)
 
 /-- pi-Base T000360. -/
 public theorem T000360 (X : Type u) [TopologicalSpace X] :
-    (TopologyByExample.CoverGames.CountableSubcover .omega X) → (LindelofSpace X) := @rule435 X _
+    (TopologyByExample.CoverGames.CountableSubcover .omega X) → (LindelofSpace X) := @rule450 X _
 
 -- omega-rothberger-implies-rothberger
-private theorem rule436 (X : Type u) [TopologicalSpace X] (h1 : TopologyByExample.CoverGames.Wins .omega .one .sequence X) :
+private theorem rule451 (X : Type u) [TopologicalSpace X] (h1 : TopologyByExample.CoverGames.Wins .omega .one .sequence X) :
     TopologyByExample.CoverGames.Wins .point .one .sequence X :=
     Classical.byContradiction (fun hn ↦ @TopologyByExample.ForbiddenTriples.k13_4 _ _ h1 hn)
 
 /-- pi-Base T000361. -/
 public theorem T000361 (X : Type u) [TopologicalSpace X] :
-    (TopologyByExample.CoverGames.Wins .omega .one .sequence X) → (TopologyByExample.CoverGames.Wins .point .one .sequence X) := @rule436 X _
+    (TopologyByExample.CoverGames.Wins .omega .one .sequence X) → (TopologyByExample.CoverGames.Wins .point .one .sequence X) := @rule451 X _
 
 -- omega-menger-implies-menger
-private theorem rule437 (X : Type u) [TopologicalSpace X] (h1 : TopologyByExample.CoverGames.Wins .omega .fin .sequence X) :
+private theorem rule452 (X : Type u) [TopologicalSpace X] (h1 : TopologyByExample.CoverGames.Wins .omega .fin .sequence X) :
     TopologyByExample.CoverGames.Wins .point .fin .sequence X :=
     TopologyByExample.CoverGames.menger_of_omega h1
 
 /-- pi-Base T000362. -/
 public theorem T000362 (X : Type u) [TopologicalSpace X] :
-    (TopologyByExample.CoverGames.Wins .omega .fin .sequence X) → (TopologyByExample.CoverGames.Wins .point .fin .sequence X) := @rule437 X _
+    (TopologyByExample.CoverGames.Wins .omega .fin .sequence X) → (TopologyByExample.CoverGames.Wins .point .fin .sequence X) := @rule452 X _
 
 -- t1-markov-rothberger-implies-countable
-private theorem rule438 (X : Type u) [TopologicalSpace X] [T1Space X] (h2 : TopologyByExample.CoverGames.Wins .point .one .current X) :
+private theorem rule453 (X : Type u) [TopologicalSpace X] [T1Space X] (h2 : TopologyByExample.CoverGames.Wins .point .one .current X) :
     Countable X :=
     Classical.byContradiction (fun hn ↦ @TopologyByExample.ForbiddenTriples.k10_1 _ _ inferInstance h2 hn)
 
 /-- pi-Base T000363. -/
 public theorem T000363 (X : Type u) [TopologicalSpace X] :
-    (T1Space X) → (TopologyByExample.CoverGames.Wins .point .one .current X) → (Countable X) := @rule438 X _
+    (T1Space X) → (TopologyByExample.CoverGames.Wins .point .one .current X) → (Countable X) := @rule453 X _
 
 -- k-lindelof-implies-omega-lindelof
-private theorem rule439 (X : Type u) [TopologicalSpace X] (h1 : TopologyByExample.CoverGames.CountableSubcover .compact X) :
+private theorem rule454 (X : Type u) [TopologicalSpace X] (h1 : TopologyByExample.CoverGames.CountableSubcover .compact X) :
     TopologyByExample.CoverGames.CountableSubcover .omega X :=
     TopologyByExample.CoverGames.omegaLindelof_of_k h1
 
 /-- pi-Base T000364. -/
 public theorem T000364 (X : Type u) [TopologicalSpace X] :
-    (TopologyByExample.CoverGames.CountableSubcover .compact X) → (TopologyByExample.CoverGames.CountableSubcover .omega X) := @rule439 X _
+    (TopologyByExample.CoverGames.CountableSubcover .compact X) → (TopologyByExample.CoverGames.CountableSubcover .omega X) := @rule454 X _
 
 -- markov-k-rothberger-implies-strategically-k-rothberger
-private theorem rule440 (X : Type u) [TopologicalSpace X] (h1 : TopologyByExample.CoverGames.Wins .compact .one .current X) :
+private theorem rule455 (X : Type u) [TopologicalSpace X] (h1 : TopologyByExample.CoverGames.Wins .compact .one .current X) :
     TopologyByExample.CoverGames.Wins .compact .one .history X :=
     TopologyByExample.CoverGames.Wins.strategic h1
 
 /-- pi-Base T000365. -/
 public theorem T000365 (X : Type u) [TopologicalSpace X] :
-    (TopologyByExample.CoverGames.Wins .compact .one .current X) → (TopologyByExample.CoverGames.Wins .compact .one .history X) := @rule440 X _
+    (TopologyByExample.CoverGames.Wins .compact .one .current X) → (TopologyByExample.CoverGames.Wins .compact .one .history X) := @rule455 X _
 
 -- strategically-k-rothberger-implies-k-rothberger
-private theorem rule441 (X : Type u) [TopologicalSpace X] (h1 : TopologyByExample.CoverGames.Wins .compact .one .history X) :
+private theorem rule456 (X : Type u) [TopologicalSpace X] (h1 : TopologyByExample.CoverGames.Wins .compact .one .history X) :
     TopologyByExample.CoverGames.Wins .compact .one .sequence X :=
     TopologyByExample.CoverGames.Wins.selection h1
 
 /-- pi-Base T000366. -/
 public theorem T000366 (X : Type u) [TopologicalSpace X] :
-    (TopologyByExample.CoverGames.Wins .compact .one .history X) → (TopologyByExample.CoverGames.Wins .compact .one .sequence X) := @rule441 X _
+    (TopologyByExample.CoverGames.Wins .compact .one .history X) → (TopologyByExample.CoverGames.Wins .compact .one .sequence X) := @rule456 X _
 
 -- markov-k-menger-implies-strategically-k-menger
-private theorem rule442 (X : Type u) [TopologicalSpace X] (h1 : TopologyByExample.CoverGames.Wins .compact .fin .current X) :
+private theorem rule457 (X : Type u) [TopologicalSpace X] (h1 : TopologyByExample.CoverGames.Wins .compact .fin .current X) :
     TopologyByExample.CoverGames.Wins .compact .fin .history X :=
     TopologyByExample.CoverGames.Wins.strategic h1
 
 /-- pi-Base T000367. -/
 public theorem T000367 (X : Type u) [TopologicalSpace X] :
-    (TopologyByExample.CoverGames.Wins .compact .fin .current X) → (TopologyByExample.CoverGames.Wins .compact .fin .history X) := @rule442 X _
+    (TopologyByExample.CoverGames.Wins .compact .fin .current X) → (TopologyByExample.CoverGames.Wins .compact .fin .history X) := @rule457 X _
 
 -- strategically-k-menger-implies-k-menger
-private theorem rule443 (X : Type u) [TopologicalSpace X] (h1 : TopologyByExample.CoverGames.Wins .compact .fin .history X) :
+private theorem rule458 (X : Type u) [TopologicalSpace X] (h1 : TopologyByExample.CoverGames.Wins .compact .fin .history X) :
     TopologyByExample.CoverGames.Wins .compact .fin .sequence X :=
     TopologyByExample.CoverGames.Wins.selection h1
 
 /-- pi-Base T000368. -/
 public theorem T000368 (X : Type u) [TopologicalSpace X] :
-    (TopologyByExample.CoverGames.Wins .compact .fin .history X) → (TopologyByExample.CoverGames.Wins .compact .fin .sequence X) := @rule443 X _
+    (TopologyByExample.CoverGames.Wins .compact .fin .history X) → (TopologyByExample.CoverGames.Wins .compact .fin .sequence X) := @rule458 X _
 
 -- k-menger-implies-k-lindelof
-private theorem rule444 (X : Type u) [TopologicalSpace X] (h1 : TopologyByExample.CoverGames.Wins .compact .fin .sequence X) :
+private theorem rule459 (X : Type u) [TopologicalSpace X] (h1 : TopologyByExample.CoverGames.Wins .compact .fin .sequence X) :
     TopologyByExample.CoverGames.CountableSubcover .compact X :=
     TopologyByExample.CoverGames.Wins.countable h1
 
 /-- pi-Base T000369. -/
 public theorem T000369 (X : Type u) [TopologicalSpace X] :
-    (TopologyByExample.CoverGames.Wins .compact .fin .sequence X) → (TopologyByExample.CoverGames.CountableSubcover .compact X) := @rule444 X _
+    (TopologyByExample.CoverGames.Wins .compact .fin .sequence X) → (TopologyByExample.CoverGames.CountableSubcover .compact X) := @rule459 X _
 
 -- k-rothberger-implies-k-menger
-private theorem rule445 (X : Type u) [TopologicalSpace X] (h1 : TopologyByExample.CoverGames.Wins .compact .one .sequence X) :
+private theorem rule460 (X : Type u) [TopologicalSpace X] (h1 : TopologyByExample.CoverGames.Wins .compact .one .sequence X) :
     TopologyByExample.CoverGames.Wins .compact .fin .sequence X :=
     TopologyByExample.CoverGames.Wins.finite h1
 
 /-- pi-Base T000370. -/
 public theorem T000370 (X : Type u) [TopologicalSpace X] :
-    (TopologyByExample.CoverGames.Wins .compact .one .sequence X) → (TopologyByExample.CoverGames.Wins .compact .fin .sequence X) := @rule445 X _
+    (TopologyByExample.CoverGames.Wins .compact .one .sequence X) → (TopologyByExample.CoverGames.Wins .compact .fin .sequence X) := @rule460 X _
 
 -- strategically-k-rothberger-implies-strategically-k-menger
-private theorem rule446 (X : Type u) [TopologicalSpace X] (h1 : TopologyByExample.CoverGames.Wins .compact .one .history X) :
+private theorem rule461 (X : Type u) [TopologicalSpace X] (h1 : TopologyByExample.CoverGames.Wins .compact .one .history X) :
     TopologyByExample.CoverGames.Wins .compact .fin .history X :=
     TopologyByExample.CoverGames.Wins.finite h1
 
 /-- pi-Base T000371. -/
 public theorem T000371 (X : Type u) [TopologicalSpace X] :
-    (TopologyByExample.CoverGames.Wins .compact .one .history X) → (TopologyByExample.CoverGames.Wins .compact .fin .history X) := @rule446 X _
-
--- markov-k-rothberger-implies-markov-k-menger
-private theorem rule447 (X : Type u) [TopologicalSpace X] (h1 : TopologyByExample.CoverGames.Wins .compact .one .current X) :
-    TopologyByExample.CoverGames.Wins .compact .fin .current X :=
-    TopologyByExample.CoverGames.Wins.finite h1
+    (TopologyByExample.CoverGames.Wins .compact .one .history X) → (TopologyByExample.CoverGames.Wins .compact .fin .history X) := @rule461 X _
 
 /-- pi-Base T000372. -/
 public theorem T000372 (X : Type u) [TopologicalSpace X] :
-    (TopologyByExample.CoverGames.Wins .compact .one .current X) → (TopologyByExample.CoverGames.Wins .compact .fin .current X) := @rule447 X _
-
--- hemicompact-implies-markov-k-rothberger
-private theorem rule448 (X : Type u) [TopologicalSpace X] [TopologyByExample.CompactTests.Hemicompact X] :
-    TopologyByExample.CoverGames.Wins .compact .one .current X :=
-    Classical.byContradiction (fun hn ↦ @TopologyByExample.ForbiddenTriples.k1_1 _ _ inferInstance hn)
+    (TopologyByExample.CoverGames.Wins .compact .one .current X) → (TopologyByExample.CoverGames.Wins .compact .fin .current X) := @rule332 X _
 
 /-- pi-Base T000373. -/
 public theorem T000373 (X : Type u) [TopologicalSpace X] :
-    (TopologyByExample.CompactTests.Hemicompact X) → (TopologyByExample.CoverGames.Wins .compact .one .current X) := @rule448 X _
+    (TopologyByExample.CompactTests.Hemicompact X) → (TopologyByExample.CoverGames.Wins .compact .one .current X) := @rule329 X _
 
 -- t1-first-countable-k-menger-implies-hemicompact
-private theorem rule449 (X : Type u) [TopologicalSpace X] [T1Space X] [FirstCountableTopology X] (h3 : TopologyByExample.CoverGames.Wins .compact .fin .sequence X) :
+private theorem rule462 (X : Type u) [TopologicalSpace X] [T1Space X] [FirstCountableTopology X] (h3 : TopologyByExample.CoverGames.Wins .compact .fin .sequence X) :
     TopologyByExample.CompactTests.Hemicompact X :=
     TopologyByExample.CoverGames.hemi_of_first_kMenger h3
 
 /-- pi-Base T000374. -/
 public theorem T000374 (X : Type u) [TopologicalSpace X] :
-    (T1Space X) → (FirstCountableTopology X) → (TopologyByExample.CoverGames.Wins .compact .fin .sequence X) → (TopologyByExample.CompactTests.Hemicompact X) := @rule449 X _
+    (T1Space X) → (FirstCountableTopology X) → (TopologyByExample.CoverGames.Wins .compact .fin .sequence X) → (TopologyByExample.CompactTests.Hemicompact X) := @rule462 X _
 
 -- k-menger-implies-omega-menger
-private theorem rule450 (X : Type u) [TopologicalSpace X] (h1 : TopologyByExample.CoverGames.Wins .compact .fin .sequence X) :
+private theorem rule463 (X : Type u) [TopologicalSpace X] (h1 : TopologyByExample.CoverGames.Wins .compact .fin .sequence X) :
     TopologyByExample.CoverGames.Wins .omega .fin .sequence X :=
     Classical.byContradiction (fun hn ↦ @TopologyByExample.ForbiddenTriples.k14_1 _ _ h1 hn)
 
 /-- pi-Base T000375. -/
 public theorem T000375 (X : Type u) [TopologicalSpace X] :
-    (TopologyByExample.CoverGames.Wins .compact .fin .sequence X) → (TopologyByExample.CoverGames.Wins .omega .fin .sequence X) := @rule450 X _
+    (TopologyByExample.CoverGames.Wins .compact .fin .sequence X) → (TopologyByExample.CoverGames.Wins .omega .fin .sequence X) := @rule463 X _
 
 -- sigma-locally-finite-network-lindelof-implies-countable-network
-private theorem rule451 (X : Type u) [TopologicalSpace X] [TopologyByExample.SigmaLocallyFiniteNetwork X] [LindelofSpace X] :
+private theorem rule464 (X : Type u) [TopologicalSpace X] [TopologyByExample.SigmaLocallyFiniteNetwork X] [LindelofSpace X] :
     TopologyByExample.CountableNetwork X :=
     TopologyByExample.SigmaLocallyFiniteNetwork.countable_of_lindelof
 
 /-- pi-Base T000376. -/
 public theorem T000376 (X : Type u) [TopologicalSpace X] :
-    (TopologyByExample.SigmaLocallyFiniteNetwork X) → (LindelofSpace X) → (TopologyByExample.CountableNetwork X) := @rule451 X _
+    (TopologyByExample.SigmaLocallyFiniteNetwork X) → (LindelofSpace X) → (TopologyByExample.CountableNetwork X) := @rule464 X _
 
 -- anticompact-omega-lindelof-implies-k-lindelof
-private theorem rule452 (X : Type u) [TopologicalSpace X] [TopologyByExample.AnticompactSpace X] (h2 : TopologyByExample.CoverGames.CountableSubcover .omega X) :
+private theorem rule465 (X : Type u) [TopologicalSpace X] [TopologyByExample.AnticompactSpace X] (h2 : TopologyByExample.CoverGames.CountableSubcover .omega X) :
     TopologyByExample.CoverGames.CountableSubcover .compact X :=
     TopologyByExample.CoverGames.kLindelof_of_anticompact h2
 
 /-- pi-Base T000377. -/
 public theorem T000377 (X : Type u) [TopologicalSpace X] :
-    (TopologyByExample.AnticompactSpace X) → (TopologyByExample.CoverGames.CountableSubcover .omega X) → (TopologyByExample.CoverGames.CountableSubcover .compact X) := @rule452 X _
+    (TopologyByExample.AnticompactSpace X) → (TopologyByExample.CoverGames.CountableSubcover .omega X) → (TopologyByExample.CoverGames.CountableSubcover .compact X) := @rule465 X _
 
 -- anticompact-omega-menger-implies-k-menger
-private theorem rule453 (X : Type u) [TopologicalSpace X] [TopologyByExample.AnticompactSpace X] (h2 : TopologyByExample.CoverGames.Wins .omega .fin .sequence X) :
+private theorem rule466 (X : Type u) [TopologicalSpace X] [TopologyByExample.AnticompactSpace X] (h2 : TopologyByExample.CoverGames.Wins .omega .fin .sequence X) :
     TopologyByExample.CoverGames.Wins .compact .fin .sequence X :=
     Classical.byContradiction (fun hn ↦ @TopologyByExample.ForbiddenTriples.k13_1 _ _ inferInstance h2 hn)
 
 /-- pi-Base T000378. -/
 public theorem T000378 (X : Type u) [TopologicalSpace X] :
-    (TopologyByExample.AnticompactSpace X) → (TopologyByExample.CoverGames.Wins .omega .fin .sequence X) → (TopologyByExample.CoverGames.Wins .compact .fin .sequence X) := @rule453 X _
+    (TopologyByExample.AnticompactSpace X) → (TopologyByExample.CoverGames.Wins .omega .fin .sequence X) → (TopologyByExample.CoverGames.Wins .compact .fin .sequence X) := @rule466 X _
 
 -- anticompact-strategically-rothberger-implies-strategically-k-rothberger
-private theorem rule454 (X : Type u) [TopologicalSpace X] [TopologyByExample.AnticompactSpace X] (h2 : TopologyByExample.CoverGames.Wins .point .one .history X) :
+private theorem rule467 (X : Type u) [TopologicalSpace X] [TopologyByExample.AnticompactSpace X] (h2 : TopologyByExample.CoverGames.Wins .point .one .history X) :
     TopologyByExample.CoverGames.Wins .compact .one .history X :=
     TopologyByExample.CoverGames.strategicK_of_anticompact h2
 
 /-- pi-Base T000379. -/
 public theorem T000379 (X : Type u) [TopologicalSpace X] :
-    (TopologyByExample.AnticompactSpace X) → (TopologyByExample.CoverGames.Wins .point .one .history X) → (TopologyByExample.CoverGames.Wins .compact .one .history X) := @rule454 X _
+    (TopologyByExample.AnticompactSpace X) → (TopologyByExample.CoverGames.Wins .point .one .history X) → (TopologyByExample.CoverGames.Wins .compact .one .history X) := @rule467 X _
 
 -- anticompact-omega-rothberger-implies-k-rothberger
-private theorem rule455 (X : Type u) [TopologicalSpace X] [TopologyByExample.AnticompactSpace X] (h2 : TopologyByExample.CoverGames.Wins .omega .one .sequence X) :
+private theorem rule468 (X : Type u) [TopologicalSpace X] [TopologyByExample.AnticompactSpace X] (h2 : TopologyByExample.CoverGames.Wins .omega .one .sequence X) :
     TopologyByExample.CoverGames.Wins .compact .one .sequence X :=
     Classical.byContradiction (fun hn ↦ @TopologyByExample.ForbiddenTriples.k13_2 _ _ inferInstance h2 hn)
 
 /-- pi-Base T000380. -/
 public theorem T000380 (X : Type u) [TopologicalSpace X] :
-    (TopologyByExample.AnticompactSpace X) → (TopologyByExample.CoverGames.Wins .omega .one .sequence X) → (TopologyByExample.CoverGames.Wins .compact .one .sequence X) := @rule455 X _
+    (TopologyByExample.AnticompactSpace X) → (TopologyByExample.CoverGames.Wins .omega .one .sequence X) → (TopologyByExample.CoverGames.Wins .compact .one .sequence X) := @rule468 X _
 
 -- markov-k-rothberger-implies-hemicompact
-private theorem rule456 (X : Type u) [TopologicalSpace X] (h1 : TopologyByExample.CoverGames.Wins .compact .one .current X) :
+private theorem rule469 (X : Type u) [TopologicalSpace X] (h1 : TopologyByExample.CoverGames.Wins .compact .one .current X) :
     TopologyByExample.CompactTests.Hemicompact X :=
     Classical.byContradiction (fun hn ↦ @TopologyByExample.ForbiddenTriples.k1_2 _ _ h1 hn)
 
@@ -4763,29 +4899,38 @@ public theorem T000381 (X : Type u) [TopologicalSpace X] :
   intro h0 h1
   apply Classical.byContradiction
   intro h2
-  exact h2 (@rule456 X _ h1)
+  exact h2 (@rule469 X _ h1)
+
+-- normal-hausdorff-submetacompact-below-measurable-implies-realcompact
+private theorem rule470 (X : Type u) [TopologicalSpace X] (h1 : NormalSpace X ∧ T2Space X) [TopologyByExample.SubmetacompactSpace X] [TopologyByExample.BelowMeasurable X] :
+    TopologyByExample.RealcompactSpace X :=
+    TopologyByExample.PiReal4.real_of_submeta h1
+
+/-- pi-Base T000382. -/
+public theorem T000382 (X : Type u) [TopologicalSpace X] :
+    (NormalSpace X ∧ T2Space X) → (TopologyByExample.SubmetacompactSpace X) → (TopologyByExample.BelowMeasurable X) → (TopologyByExample.RealcompactSpace X) := @rule470 X _
 
 -- cardinality-at-most-2-to-c-implies-below-measurable
-private theorem rule457 (X : Type u) (h1 : Cardinal.mk X ≤ 2 ^ Cardinal.continuum) :
+private theorem rule471 (X : Type u) (h1 : Cardinal.mk X ≤ 2 ^ Cardinal.continuum) :
     TopologyByExample.BelowMeasurable X :=
     TopologyByExample.BelowMeasurable.two_continuum h1
 
 /-- pi-Base T000383. -/
 public theorem T000383 (X : Type u) :
-    (Cardinal.mk X ≤ 2 ^ Cardinal.continuum) → (TopologyByExample.BelowMeasurable X) := @rule457 X
+    (Cardinal.mk X ≤ 2 ^ Cardinal.continuum) → (TopologyByExample.BelowMeasurable X) := @rule471 X
 
 -- completely-regular-t0-lindelof-implies-realcompact
-private theorem rule458 (X : Type u) [TopologicalSpace X] [CompletelyRegularSpace X] [T0Space X] [LindelofSpace X] :
+private theorem rule472 (X : Type u) [TopologicalSpace X] [CompletelyRegularSpace X] [T0Space X] [LindelofSpace X] :
     TopologyByExample.RealcompactSpace X :=
     TopologyByExample.realcompactSpace_of_lindelofSpace
 
 -- regular-implies-r0
-private theorem rule459 (X : Type u) [TopologicalSpace X] [RegularSpace X] :
+private theorem rule473 (X : Type u) [TopologicalSpace X] [RegularSpace X] :
     R0Space X :=
     TopologyByExample.r0Space_of_regularSpace
 
 -- regular-lindelof-implies-normal
-private theorem rule460 (X : Type u) [TopologicalSpace X] [RegularSpace X] [LindelofSpace X] :
+private theorem rule474 (X : Type u) [TopologicalSpace X] [RegularSpace X] [LindelofSpace X] :
     NormalSpace X :=
     inferInstance
 
@@ -4797,22 +4942,22 @@ public theorem T000384 (X : Type u) [TopologicalSpace X] :
   intro h2
   have h3 : RegularSpace X := Classical.byContradiction fun h ↦ h (@rule44 X _ h0)
   have h4 : T2Space X := Classical.byContradiction fun h ↦ h (@rule45 X _ h0)
-  have h5 : R0Space X := Classical.byContradiction fun h ↦ h (@rule459 X _ h3)
-  have h6 : NormalSpace X := Classical.byContradiction fun h ↦ h (@rule460 X _ h3 h1)
+  have h5 : R0Space X := Classical.byContradiction fun h ↦ h (@rule473 X _ h3)
+  have h6 : NormalSpace X := Classical.byContradiction fun h ↦ h (@rule474 X _ h3 h1)
   have h7 : CompletelyRegularSpace X := Classical.byContradiction fun h ↦ h (@rule52 X _ h6 h5)
-  have h8 : ¬(T0Space X) := fun h ↦ h2 (@rule458 X _ h7 h h1)
+  have h8 : ¬(T0Space X) := fun h ↦ h2 (@rule472 X _ h7 h h1)
   have h9 : ¬(TopologyByExample.DSpace X) := fun h ↦ h8 (@rule43 X _ h)
   have h10 : ¬(T1Space X) := fun h ↦ h9 (@rule47 X _ h)
   have h11 : ¬(TopologyByExample.ClosedRetracts X) := fun h ↦ h10 (@rule42 X _ h)
   exact h11 (@rule48 X _ h4)
 
 -- realcompact-implies-completely-regular
-private theorem rule461 (X : Type u) [TopologicalSpace X] [TopologyByExample.RealcompactSpace X] :
+private theorem rule475 (X : Type u) [TopologicalSpace X] [TopologyByExample.RealcompactSpace X] :
     CompletelyRegularSpace X :=
     inferInstance
 
 -- realcompact-implies-hausdorff
-private theorem rule462 (X : Type u) [TopologicalSpace X] [TopologyByExample.RealcompactSpace X] :
+private theorem rule476 (X : Type u) [TopologicalSpace X] [TopologyByExample.RealcompactSpace X] :
     T2Space X :=
     inferInstance
 
@@ -4822,12 +4967,12 @@ public theorem T000385 (X : Type u) [TopologicalSpace X] :
   intro h0
   apply Classical.byContradiction
   intro h1
-  have h2 : CompletelyRegularSpace X := Classical.byContradiction fun h ↦ h (@rule461 X _ h0)
+  have h2 : CompletelyRegularSpace X := Classical.byContradiction fun h ↦ h (@rule475 X _ h0)
   have h3 : ¬(T2Space X) := fun h ↦ h1 (@rule171 X _ h2 h)
-  exact h3 (@rule462 X _ h0)
+  exact h3 (@rule476 X _ h0)
 
 -- dieudonne-complete-pseudocompact-implies-compact
-private theorem rule463 (X : Type u) [TopologicalSpace X] [TopologyByExample.DieudonneCompleteSpace X] [TopologyByExample.PseudocompactSpace X] :
+private theorem rule477 (X : Type u) [TopologicalSpace X] [TopologyByExample.DieudonneCompleteSpace X] [TopologyByExample.PseudocompactSpace X] :
     CompactSpace X :=
     Classical.byContradiction (fun hn ↦ @TopologyByExample.ForbiddenTriples.f9_1 _ _ inferInstance inferInstance hn)
 
@@ -4837,28 +4982,28 @@ public theorem T000386 (X : Type u) [TopologicalSpace X] :
   intro h0 h1
   apply Classical.byContradiction
   intro h2
-  exact h2 (@rule463 X _ h1 h0)
+  exact h2 (@rule477 X _ h1 h0)
 
 -- sigma-locally-finite-k-network-lindelof-implies-countable-k-network
-private theorem rule464 (X : Type u) [TopologicalSpace X] [TopologyByExample.SigmaLocallyFiniteKNetwork X] [LindelofSpace X] :
+private theorem rule478 (X : Type u) [TopologicalSpace X] [TopologyByExample.SigmaLocallyFiniteKNetwork X] [LindelofSpace X] :
     TopologyByExample.CountableKNetwork X :=
     TopologyByExample.SigmaLocallyFiniteKNetwork.countable_of_lindelof
 
 /-- pi-Base T000387. -/
 public theorem T000387 (X : Type u) [TopologicalSpace X] :
-    (TopologyByExample.SigmaLocallyFiniteKNetwork X) → (LindelofSpace X) → (TopologyByExample.CountableKNetwork X) := @rule464 X _
+    (TopologyByExample.SigmaLocallyFiniteKNetwork X) → (LindelofSpace X) → (TopologyByExample.CountableKNetwork X) := @rule478 X _
 
 -- gdelta-space-implies-countably-metacompact
-private theorem rule465 (X : Type u) [TopologicalSpace X] [TopologyByExample.GDeltaSpace X] :
+private theorem rule479 (X : Type u) [TopologicalSpace X] [TopologyByExample.GDeltaSpace X] :
     TopologyByExample.CountablyMetacompactSpace X :=
     TopologyByExample.GDeltaSpace.countablyMetacompact
 
 /-- pi-Base T000388. -/
 public theorem T000388 (X : Type u) [TopologicalSpace X] :
-    (TopologyByExample.GDeltaSpace X) → (TopologyByExample.CountablyMetacompactSpace X) := @rule465 X _
+    (TopologyByExample.GDeltaSpace X) → (TopologyByExample.CountablyMetacompactSpace X) := @rule479 X _
 
 -- normal-countably-metacompact-implies-countably-paracompact
-private theorem rule466 (X : Type u) [TopologicalSpace X] [NormalSpace X] [TopologyByExample.CountablyMetacompactSpace X] :
+private theorem rule480 (X : Type u) [TopologicalSpace X] [NormalSpace X] [TopologyByExample.CountablyMetacompactSpace X] :
     TopologyByExample.CountablyParacompactSpace X :=
     TopologyByExample.countablyParacompactSpace_of_normal_countablyMetacompact
 
@@ -4868,46 +5013,55 @@ public theorem T000389 (X : Type u) [TopologicalSpace X] :
   intro h0 h1
   apply Classical.byContradiction
   intro h2
-  exact h2 (@rule466 X _ h1 h0)
+  exact h2 (@rule480 X _ h1 h0)
 
 -- at-most-c-implies-less-than-2-to-c
-private theorem rule467 (X : Type u) (h1 : Cardinal.mk X ≤ Cardinal.continuum) :
+private theorem rule481 (X : Type u) (h1 : Cardinal.mk X ≤ Cardinal.continuum) :
     Cardinal.mk X < 2 ^ Cardinal.continuum :=
     TopologyByExample.ltPowerContinuum_of_le_continuum h1
 
 /-- pi-Base T000390. -/
 public theorem T000390 (X : Type u) :
-    (Cardinal.mk X ≤ Cardinal.continuum) → (Cardinal.mk X < 2 ^ Cardinal.continuum) := @rule467 X
+    (Cardinal.mk X ≤ Cardinal.continuum) → (Cardinal.mk X < 2 ^ Cardinal.continuum) := @rule481 X
 
 -- cardinality-at-most-c-not-less-implies-cardinality-c
-private theorem rule468 (X : Type u) (h1 : Cardinal.mk X ≤ Cardinal.continuum) (h2 : ¬(Cardinal.mk X < Cardinal.continuum)) :
+private theorem rule482 (X : Type u) (h1 : Cardinal.mk X ≤ Cardinal.continuum) (h2 : ¬(Cardinal.mk X < Cardinal.continuum)) :
     Cardinal.mk X = Cardinal.continuum :=
     TopologyByExample.CompactHausdorff.cardinalityContinuum_of_le_of_not_lt h1 h2
 
 /-- pi-Base T000391. -/
 public theorem T000391 (X : Type u) :
-    (Cardinal.mk X ≤ Cardinal.continuum) → (¬(Cardinal.mk X < Cardinal.continuum)) → (Cardinal.mk X = Cardinal.continuum) := @rule468 X
+    (Cardinal.mk X ≤ Cardinal.continuum) → (¬(Cardinal.mk X < Cardinal.continuum)) → (Cardinal.mk X = Cardinal.continuum) := @rule482 X
 
 -- regular-markov-k-menger-implies-hemicompact
-private theorem rule469 (X : Type u) [TopologicalSpace X] [RegularSpace X] (h2 : TopologyByExample.CoverGames.Wins .compact .fin .current X) :
+private theorem rule483 (X : Type u) [TopologicalSpace X] [RegularSpace X] (h2 : TopologyByExample.CoverGames.Wins .compact .fin .current X) :
     TopologyByExample.CompactTests.Hemicompact X :=
     TopologyByExample.CoverGames.hemi_of_regular_markovK h2
 
 /-- pi-Base T000392. -/
 public theorem T000392 (X : Type u) [TopologicalSpace X] :
-    (RegularSpace X) → (TopologyByExample.CoverGames.Wins .compact .fin .current X) → (TopologyByExample.CompactTests.Hemicompact X) := @rule469 X _
+    (RegularSpace X) → (TopologyByExample.CoverGames.Wins .compact .fin .current X) → (TopologyByExample.CompactTests.Hemicompact X) := @rule483 X _
 
 -- extremally-disconnected-semiregular-implies-zero-dimensional
-private theorem rule470 (X : Type u) [TopologicalSpace X] [ExtremallyDisconnected X] [TopologyByExample.SemiregularSpace X] :
+private theorem rule484 (X : Type u) [TopologicalSpace X] [ExtremallyDisconnected X] [TopologyByExample.SemiregularSpace X] :
     ZeroDimensionalSpace X :=
     TopologyByExample.zeroDimensionalSpace_of_extremallyDisconnected_of_semiregularSpace
 
 /-- pi-Base T000393. -/
 public theorem T000393 (X : Type u) [TopologicalSpace X] :
-    (ExtremallyDisconnected X) → (TopologyByExample.SemiregularSpace X) → (ZeroDimensionalSpace X) := @rule470 X _
+    (ExtremallyDisconnected X) → (TopologyByExample.SemiregularSpace X) → (ZeroDimensionalSpace X) := @rule484 X _
+
+-- metrizable-realcompact-implies-below-measurable
+private theorem rule485 (X : Type u) [TopologicalSpace X] [TopologicalSpace.MetrizableSpace X] [TopologyByExample.RealcompactSpace X] :
+    TopologyByExample.BelowMeasurable X :=
+    TopologyByExample.PiReal4.metric_small
+
+/-- pi-Base T000394. -/
+public theorem T000394 (X : Type u) [TopologicalSpace X] :
+    (TopologicalSpace.MetrizableSpace X) → (TopologyByExample.RealcompactSpace X) → (TopologyByExample.BelowMeasurable X) := @rule485 X _
 
 -- p-space-lindelof-normal
-private theorem rule471 (X : Type u) [TopologicalSpace X] [TopologyByExample.PSpace X] [T2Space X] [LindelofSpace X] :
+private theorem rule486 (X : Type u) [TopologicalSpace X] [TopologyByExample.PSpace X] [T2Space X] [LindelofSpace X] :
     NormalSpace X :=
     TopologyByExample.PSpace.normalSpace_of_lindelofSpace
 
@@ -4917,91 +5071,91 @@ public theorem T000395 (X : Type u) [TopologicalSpace X] :
   intro h0 h1 h2
   apply Classical.byContradiction
   intro h3
-  exact h3 (@rule471 X _ h0 h2 h1)
+  exact h3 (@rule486 X _ h0 h2 h1)
 
 -- p-space-functionally-hausdorff-totally-separated
-private theorem rule472 (X : Type u) [TopologicalSpace X] [TopologyByExample.PSpace X] [TopologyByExample.FunctionallyHausdorffSpace X] :
+private theorem rule487 (X : Type u) [TopologicalSpace X] [TopologyByExample.PSpace X] [TopologyByExample.FunctionallyHausdorffSpace X] :
     TotallySeparatedSpace X :=
     TopologyByExample.PSpace.totallySeparatedSpace
 
 /-- pi-Base T000396. -/
 public theorem T000396 (X : Type u) [TopologicalSpace X] :
-    (TopologyByExample.PSpace X) → (TopologyByExample.FunctionallyHausdorffSpace X) → (TotallySeparatedSpace X) := @rule472 X _
+    (TopologyByExample.PSpace X) → (TopologyByExample.FunctionallyHausdorffSpace X) → (TotallySeparatedSpace X) := @rule487 X _
 
 -- countable-sets-closed-countably-compact-implies-finite
-private theorem rule473 (X : Type u) [TopologicalSpace X] [TopologyByExample.CountableSetsClosed X] [CountablyCompactSpace X] :
+private theorem rule488 (X : Type u) [TopologicalSpace X] [TopologyByExample.CountableSetsClosed X] [CountablyCompactSpace X] :
     Finite X :=
     TopologyByExample.CountableSetsClosed.finite_space
 
 /-- pi-Base T000397. -/
 public theorem T000397 (X : Type u) [TopologicalSpace X] :
-    (TopologyByExample.CountableSetsClosed X) → (CountablyCompactSpace X) → (Finite X) := @rule473 X _
+    (TopologyByExample.CountableSetsClosed X) → (CountablyCompactSpace X) → (Finite X) := @rule488 X _
 
 -- p-space-regular-hausdorff-pseudocompact-implies-finite
-private theorem rule474 (X : Type u) [TopologicalSpace X] [TopologyByExample.PSpace X] (h2 : RegularSpace X ∧ T2Space X) [TopologyByExample.PseudocompactSpace X] :
+private theorem rule489 (X : Type u) [TopologicalSpace X] [TopologyByExample.PSpace X] (h2 : RegularSpace X ∧ T2Space X) [TopologyByExample.PseudocompactSpace X] :
     Finite X :=
     TopologyByExample.finite_of_pseudo_p h2
 
 /-- pi-Base T000398. -/
 public theorem T000398 (X : Type u) [TopologicalSpace X] :
-    (TopologyByExample.PSpace X) → (RegularSpace X ∧ T2Space X) → (TopologyByExample.PseudocompactSpace X) → (Finite X) := @rule474 X _
+    (TopologyByExample.PSpace X) → (RegularSpace X ∧ T2Space X) → (TopologyByExample.PseudocompactSpace X) → (Finite X) := @rule489 X _
 
 -- ordinal-space-implies-cozero-complemented
-private theorem rule475 (X : Type u) [TopologicalSpace X] [TopologyByExample.OrdinalTopologySpace X] :
+private theorem rule490 (X : Type u) [TopologicalSpace X] [TopologyByExample.OrdinalTopologySpace X] :
     TopologyByExample.CozeroComplementedSpace X :=
     TopologyByExample.OrdinalTopologySpace.cozeroComplemented
 
 /-- pi-Base T000399. -/
 public theorem T000399 (X : Type u) [TopologicalSpace X] :
-    (TopologyByExample.OrdinalTopologySpace X) → (TopologyByExample.CozeroComplementedSpace X) := @rule475 X _
+    (TopologyByExample.OrdinalTopologySpace X) → (TopologyByExample.CozeroComplementedSpace X) := @rule490 X _
 
 -- connected-strongly-zero-dimensional-implies-strongly-connected
-private theorem rule476 (X : Type u) [TopologicalSpace X] [PreconnectedSpace X] [TopologyByExample.StronglyZeroDimensionalSpace X] :
+private theorem rule491 (X : Type u) [TopologicalSpace X] [PreconnectedSpace X] [TopologyByExample.StronglyZeroDimensionalSpace X] :
     TopologyByExample.StronglyConnectedSpace X :=
     TopologyByExample.stronglyConnected_of_strong_zero
 
 /-- pi-Base T000400. -/
 public theorem T000400 (X : Type u) [TopologicalSpace X] :
-    (PreconnectedSpace X) → (TopologyByExample.StronglyZeroDimensionalSpace X) → (TopologyByExample.StronglyConnectedSpace X) := @rule476 X _
+    (PreconnectedSpace X) → (TopologyByExample.StronglyZeroDimensionalSpace X) → (TopologyByExample.StronglyConnectedSpace X) := @rule491 X _
 
 -- normal-implies-pseudonormal
-private theorem rule477 (X : Type u) [TopologicalSpace X] [NormalSpace X] :
+private theorem rule492 (X : Type u) [TopologicalSpace X] [NormalSpace X] :
     TopologyByExample.PseudonormalSpace X :=
     TopologyByExample.PseudonormalSpace.of_normal
 
 /-- pi-Base T000401. -/
 public theorem T000401 (X : Type u) [TopologicalSpace X] :
-    (NormalSpace X) → (TopologyByExample.PseudonormalSpace X) := @rule477 X _
+    (NormalSpace X) → (TopologyByExample.PseudonormalSpace X) := @rule492 X _
 
 -- t1-pseudonormal-implies-regular
-private theorem rule478 (X : Type u) [TopologicalSpace X] [T1Space X] [TopologyByExample.PseudonormalSpace X] :
+private theorem rule493 (X : Type u) [TopologicalSpace X] [T1Space X] [TopologyByExample.PseudonormalSpace X] :
     RegularSpace X :=
     TopologyByExample.PseudonormalSpace.regular
 
 /-- pi-Base T000402. -/
 public theorem T000402 (X : Type u) [TopologicalSpace X] :
-    (T1Space X) → (TopologyByExample.PseudonormalSpace X) → (RegularSpace X) := @rule478 X _
+    (T1Space X) → (TopologyByExample.PseudonormalSpace X) → (RegularSpace X) := @rule493 X _
 
 -- regular-p-space-implies-pseudonormal
-private theorem rule479 (X : Type u) [TopologicalSpace X] [RegularSpace X] [TopologyByExample.PSpace X] :
+private theorem rule494 (X : Type u) [TopologicalSpace X] [RegularSpace X] [TopologyByExample.PSpace X] :
     TopologyByExample.PseudonormalSpace X :=
     TopologyByExample.PseudonormalSpace.of_regular_pSpace
 
 /-- pi-Base T000403. -/
 public theorem T000403 (X : Type u) [TopologicalSpace X] :
-    (RegularSpace X) → (TopologyByExample.PSpace X) → (TopologyByExample.PseudonormalSpace X) := @rule479 X _
+    (RegularSpace X) → (TopologyByExample.PSpace X) → (TopologyByExample.PseudonormalSpace X) := @rule494 X _
 
 -- sequential-unique-sequential-limits-density-at-most-c-implies-cardinality-at-most-c
-private theorem rule480 (X : Type u) [TopologicalSpace X] [SequentialSpace X] [TopologyByExample.UniqueSequentialLimitsSpace X] (h3 : TopologyByExample.Cardinals.density X ≤ Cardinal.continuum) :
+private theorem rule495 (X : Type u) [TopologicalSpace X] [SequentialSpace X] [TopologyByExample.UniqueSequentialLimitsSpace X] (h3 : TopologyByExample.Cardinals.density X ≤ Cardinal.continuum) :
     Cardinal.mk X ≤ Cardinal.continuum :=
     TopologyByExample.PiBounds.sequential h3
 
 /-- pi-Base T000404. -/
 public theorem T000404 (X : Type u) [TopologicalSpace X] :
-    (SequentialSpace X) → (TopologyByExample.UniqueSequentialLimitsSpace X) → (TopologyByExample.Cardinals.density X ≤ Cardinal.continuum) → (Cardinal.mk X ≤ Cardinal.continuum) := @rule480 X _
+    (SequentialSpace X) → (TopologyByExample.UniqueSequentialLimitsSpace X) → (TopologyByExample.Cardinals.density X ≤ Cardinal.continuum) → (Cardinal.mk X ≤ Cardinal.continuum) := @rule495 X _
 
 -- first-countable-lindelof-cardinality
-private theorem rule481 (X : Type u) [TopologicalSpace X] [T2Space X] [FirstCountableTopology X] [LindelofSpace X] :
+private theorem rule496 (X : Type u) [TopologicalSpace X] [T2Space X] [FirstCountableTopology X] [LindelofSpace X] :
     Cardinal.mk X ≤ Cardinal.continuum :=
     TopologyByExample.CardinalFunctions.cardinal_le_continuum_of_firstCountable_lindelof
 
@@ -5011,37 +5165,37 @@ public theorem T000405 (X : Type u) [TopologicalSpace X] :
   intro h0 h1 h2
   apply Classical.byContradiction
   intro h3
-  exact h3 (@rule481 X _ h0 h2 h1)
+  exact h3 (@rule496 X _ h0 h2 h1)
 
 -- pseudonormal-countable-implies-normal
-private theorem rule482 (X : Type u) [TopologicalSpace X] [TopologyByExample.PseudonormalSpace X] [Countable X] :
+private theorem rule497 (X : Type u) [TopologicalSpace X] [TopologyByExample.PseudonormalSpace X] [Countable X] :
     NormalSpace X :=
     TopologyByExample.PseudonormalSpace.normal
 
 /-- pi-Base T000406. -/
 public theorem T000406 (X : Type u) [TopologicalSpace X] :
-    (TopologyByExample.PseudonormalSpace X) → (Countable X) → (NormalSpace X) := @rule482 X _
+    (TopologyByExample.PseudonormalSpace X) → (Countable X) → (NormalSpace X) := @rule497 X _
 
 -- metrizable-implies-submetrizable
-private theorem rule483 (X : Type u) [TopologicalSpace X] [TopologicalSpace.MetrizableSpace X] :
+private theorem rule498 (X : Type u) [TopologicalSpace X] [TopologicalSpace.MetrizableSpace X] :
     TopologyByExample.SubmetrizableSpace X :=
     TopologyByExample.SubmetrizableSpace.of_metrizableSpace
 
 /-- pi-Base T000407. -/
 public theorem T000407 (X : Type u) [TopologicalSpace X] :
-    (TopologicalSpace.MetrizableSpace X) → (TopologyByExample.SubmetrizableSpace X) := @rule483 X _
+    (TopologicalSpace.MetrizableSpace X) → (TopologyByExample.SubmetrizableSpace X) := @rule498 X _
 
 -- submetrizable-implies-functionally-hausdorff
-private theorem rule484 (X : Type u) [TopologicalSpace X] [TopologyByExample.SubmetrizableSpace X] :
+private theorem rule499 (X : Type u) [TopologicalSpace X] [TopologyByExample.SubmetrizableSpace X] :
     TopologyByExample.FunctionallyHausdorffSpace X :=
     TopologyByExample.SubmetrizableSpace.functionallyHausdorffSpace
 
 /-- pi-Base T000408. -/
 public theorem T000408 (X : Type u) [TopologicalSpace X] :
-    (TopologyByExample.SubmetrizableSpace X) → (TopologyByExample.FunctionallyHausdorffSpace X) := @rule484 X _
+    (TopologyByExample.SubmetrizableSpace X) → (TopologyByExample.FunctionallyHausdorffSpace X) := @rule499 X _
 
 -- submetrizable-separable-implies-separable-compression
-private theorem rule485 (X : Type u) [TopologicalSpace X] [TopologyByExample.SubmetrizableSpace X] [TopologicalSpace.SeparableSpace X] :
+private theorem rule500 (X : Type u) [TopologicalSpace X] [TopologyByExample.SubmetrizableSpace X] [TopologicalSpace.SeparableSpace X] :
     TopologyByExample.SeparableCompression X :=
     TopologyByExample.SeparableCompression.of_separable
 
@@ -5051,50 +5205,50 @@ public theorem T000409 (X : Type u) [TopologicalSpace X] :
   intro h0 h1
   apply Classical.byContradiction
   intro h2
-  exact h2 (@rule485 X _ h1 h0)
+  exact h2 (@rule500 X _ h1 h0)
 
 -- separable-compression-implies-submetrizable
-private theorem rule486 (X : Type u) [TopologicalSpace X] [TopologyByExample.SeparableCompression X] :
+private theorem rule501 (X : Type u) [TopologicalSpace X] [TopologyByExample.SeparableCompression X] :
     TopologyByExample.SubmetrizableSpace X :=
     TopologyByExample.SeparableCompression.submetrizable
 
 /-- pi-Base T000410. -/
 public theorem T000410 (X : Type u) [TopologicalSpace X] :
-    (TopologyByExample.SeparableCompression X) → (TopologyByExample.SubmetrizableSpace X) := @rule486 X _
+    (TopologyByExample.SeparableCompression X) → (TopologyByExample.SubmetrizableSpace X) := @rule501 X _
 
 -- discrete-cardinality-at-most-c-implies-separable-compression
-private theorem rule487 (X : Type u) [TopologicalSpace X] [DiscreteTopology X] (h2 : Cardinal.mk X ≤ Cardinal.continuum) :
+private theorem rule502 (X : Type u) [TopologicalSpace X] [DiscreteTopology X] (h2 : Cardinal.mk X ≤ Cardinal.continuum) :
     TopologyByExample.SeparableCompression X :=
     TopologyByExample.SeparableCompression.discrete h2
 
 /-- pi-Base T000411. -/
 public theorem T000411 (X : Type u) [TopologicalSpace X] :
-    (DiscreteTopology X) → (Cardinal.mk X ≤ Cardinal.continuum) → (TopologyByExample.SeparableCompression X) := @rule487 X _
+    (DiscreteTopology X) → (Cardinal.mk X ≤ Cardinal.continuum) → (TopologyByExample.SeparableCompression X) := @rule502 X _
 
 -- separable-compression-implies-cardinality-at-most-c
-private theorem rule488 (X : Type u) [TopologicalSpace X] [TopologyByExample.SeparableCompression X] :
+private theorem rule503 (X : Type u) [TopologicalSpace X] [TopologyByExample.SeparableCompression X] :
     Cardinal.mk X ≤ Cardinal.continuum :=
     TopologyByExample.SeparableCompression.cardinality
 
 /-- pi-Base T000412. -/
 public theorem T000412 (X : Type u) [TopologicalSpace X] :
-    (TopologyByExample.SeparableCompression X) → (Cardinal.mk X ≤ Cardinal.continuum) := @rule488 X _
+    (TopologyByExample.SeparableCompression X) → (Cardinal.mk X ≤ Cardinal.continuum) := @rule503 X _
 
 /-- pi-Base T000413. -/
 public theorem T000413 (X : Type u) [TopologicalSpace X] :
-    (TopologyByExample.AnticompactSpace X) → (T1Space X) → (TopologyByExample.SequentiallyDiscreteSpace X) := @rule392 X _
+    (TopologyByExample.AnticompactSpace X) → (T1Space X) → (TopologyByExample.SequentiallyDiscreteSpace X) := @rule409 X _
 
 -- sequentially-discrete-implies-unique-sequential-limits
-private theorem rule489 (X : Type u) [TopologicalSpace X] [TopologyByExample.SequentiallyDiscreteSpace X] :
+private theorem rule504 (X : Type u) [TopologicalSpace X] [TopologyByExample.SequentiallyDiscreteSpace X] :
     TopologyByExample.UniqueSequentialLimitsSpace X :=
     TopologyByExample.uniqueSequentialLimitsSpace_of_sequentiallyDiscreteSpace
 
 /-- pi-Base T000414. -/
 public theorem T000414 (X : Type u) [TopologicalSpace X] :
-    (TopologyByExample.SequentiallyDiscreteSpace X) → (TopologyByExample.UniqueSequentialLimitsSpace X) := @rule489 X _
+    (TopologyByExample.SequentiallyDiscreteSpace X) → (TopologyByExample.UniqueSequentialLimitsSpace X) := @rule504 X _
 
 -- t1-p-space-implies-countable-sets-closed
-private theorem rule490 (X : Type u) [TopologicalSpace X] [T1Space X] [TopologyByExample.PSpace X] :
+private theorem rule505 (X : Type u) [TopologicalSpace X] [T1Space X] [TopologyByExample.PSpace X] :
     TopologyByExample.CountableSetsClosed X :=
     TopologyByExample.countableSetsClosed_of_t1_pSpace
 
@@ -5104,28 +5258,28 @@ public theorem T000415 (X : Type u) [TopologicalSpace X] :
   intro h0 h1
   apply Classical.byContradiction
   intro h2
-  exact h2 (@rule490 X _ h1 h0)
+  exact h2 (@rule505 X _ h1 h0)
 
 -- sequential-sequentially-discrete-implies-discrete
-private theorem rule491 (X : Type u) [TopologicalSpace X] [SequentialSpace X] [TopologyByExample.SequentiallyDiscreteSpace X] :
+private theorem rule506 (X : Type u) [TopologicalSpace X] [SequentialSpace X] [TopologyByExample.SequentiallyDiscreteSpace X] :
     DiscreteTopology X :=
     TopologyByExample.discreteTopology_of_sequentialSpace_of_sequentiallyDiscreteSpace
 
 /-- pi-Base T000416. -/
 public theorem T000416 (X : Type u) [TopologicalSpace X] :
-    (SequentialSpace X) → (TopologyByExample.SequentiallyDiscreteSpace X) → (DiscreteTopology X) := @rule491 X _
+    (SequentialSpace X) → (TopologyByExample.SequentiallyDiscreteSpace X) → (DiscreteTopology X) := @rule506 X _
 
 -- separable-countable-sets-closed-implies-countable
-private theorem rule492 (X : Type u) [TopologicalSpace X] [TopologicalSpace.SeparableSpace X] [TopologyByExample.CountableSetsClosed X] :
+private theorem rule507 (X : Type u) [TopologicalSpace X] [TopologicalSpace.SeparableSpace X] [TopologyByExample.CountableSetsClosed X] :
     Countable X :=
     TopologyByExample.CountableSetsClosed.countable
 
 /-- pi-Base T000417. -/
 public theorem T000417 (X : Type u) [TopologicalSpace X] :
-    (TopologicalSpace.SeparableSpace X) → (TopologyByExample.CountableSetsClosed X) → (Countable X) := @rule492 X _
+    (TopologicalSpace.SeparableSpace X) → (TopologyByExample.CountableSetsClosed X) → (Countable X) := @rule507 X _
 
 -- t1-countable-sets-closed-countable-tightness-implies-discrete
-private theorem rule493 (X : Type u) [TopologicalSpace X] [T1Space X] [TopologyByExample.CountableSetsClosed X] [TopologyByExample.CountablyTightSpace X] :
+private theorem rule508 (X : Type u) [TopologicalSpace X] [T1Space X] [TopologyByExample.CountableSetsClosed X] [TopologyByExample.CountablyTightSpace X] :
     DiscreteTopology X :=
     Classical.byContradiction (fun hn ↦ @TopologyByExample.ForbiddenTriples.f14_1 _ _ inferInstance inferInstance inferInstance hn)
 
@@ -5135,85 +5289,85 @@ public theorem T000418 (X : Type u) [TopologicalSpace X] :
   intro h0 h1
   apply Classical.byContradiction
   intro h2
-  have h3 : TopologyByExample.SequentiallyDiscreteSpace X := Classical.byContradiction fun h ↦ h (@rule286 X _ h1)
-  have h4 : TopologyByExample.TotallyPathDisconnectedSpace X := Classical.byContradiction fun h ↦ h (@rule287 X _ h3)
-  have h5 : ¬(T1Space X) := fun h ↦ h2 (@rule493 X _ h h1 h0)
+  have h3 : TopologyByExample.SequentiallyDiscreteSpace X := Classical.byContradiction fun h ↦ h (@rule290 X _ h1)
+  have h4 : TopologyByExample.TotallyPathDisconnectedSpace X := Classical.byContradiction fun h ↦ h (@rule291 X _ h3)
+  have h5 : ¬(T1Space X) := fun h ↦ h2 (@rule508 X _ h h1 h0)
   exact h5 (@rule96 X _ h4)
 
 -- semi-hausdorff-implies-t1
-private theorem rule494 (X : Type u) [TopologicalSpace X] [TopologyByExample.SemiHausdorffSpace X] :
+private theorem rule509 (X : Type u) [TopologicalSpace X] [TopologyByExample.SemiHausdorffSpace X] :
     T1Space X :=
     TopologyByExample.SemiHausdorffSpace.t1
 
 /-- pi-Base T000419. -/
 public theorem T000419 (X : Type u) [TopologicalSpace X] :
-    (TopologyByExample.SemiHausdorffSpace X) → (T1Space X) := @rule494 X _
+    (TopologyByExample.SemiHausdorffSpace X) → (T1Space X) := @rule509 X _
 
 -- t2-implies-semi-hausdorff
-private theorem rule495 (X : Type u) [TopologicalSpace X] [T2Space X] :
+private theorem rule510 (X : Type u) [TopologicalSpace X] [T2Space X] :
     TopologyByExample.SemiHausdorffSpace X :=
     TopologyByExample.SemiHausdorffSpace.of_t2
 
 /-- pi-Base T000420. -/
 public theorem T000420 (X : Type u) [TopologicalSpace X] :
-    (T2Space X) → (TopologyByExample.SemiHausdorffSpace X) := @rule495 X _
+    (T2Space X) → (TopologyByExample.SemiHausdorffSpace X) := @rule510 X _
 
 -- t1-semiregular-implies-semi-hausdorff
-private theorem rule496 (X : Type u) [TopologicalSpace X] [T1Space X] [TopologyByExample.SemiregularSpace X] :
+private theorem rule511 (X : Type u) [TopologicalSpace X] [T1Space X] [TopologyByExample.SemiregularSpace X] :
     TopologyByExample.SemiHausdorffSpace X :=
     TopologyByExample.SemiHausdorffSpace.of_semiregular
 
 /-- pi-Base T000421. -/
 public theorem T000421 (X : Type u) [TopologicalSpace X] :
-    (T1Space X) → (TopologyByExample.SemiregularSpace X) → (TopologyByExample.SemiHausdorffSpace X) := @rule496 X _
+    (T1Space X) → (TopologyByExample.SemiregularSpace X) → (TopologyByExample.SemiHausdorffSpace X) := @rule511 X _
 
 -- semi-hausdorff-not-subsingleton-implies-not-hyperconnected
-private theorem rule497 (X : Type u) [TopologicalSpace X] [TopologyByExample.SemiHausdorffSpace X] (h2 : ¬(Subsingleton X)) :
+private theorem rule512 (X : Type u) [TopologicalSpace X] [TopologyByExample.SemiHausdorffSpace X] (h2 : ¬(Subsingleton X)) :
     ¬(PreirreducibleSpace X) :=
     TopologyByExample.SemiHausdorffSpace.not_hyperconnected h2
 
 /-- pi-Base T000422. -/
 public theorem T000422 (X : Type u) [TopologicalSpace X] :
-    (TopologyByExample.SemiHausdorffSpace X) → (¬(Subsingleton X)) → (¬(PreirreducibleSpace X)) := @rule497 X _
+    (TopologyByExample.SemiHausdorffSpace X) → (¬(Subsingleton X)) → (¬(PreirreducibleSpace X)) := @rule512 X _
 
 -- weakly-locally-compact-k1-hausdorff-implies-t2
-private theorem rule498 (X : Type u) [TopologicalSpace X] [WeaklyLocallyCompactSpace X] [TopologyByExample.CompactTests.KOneHausdorff X] :
+private theorem rule513 (X : Type u) [TopologicalSpace X] [WeaklyLocallyCompactSpace X] [TopologyByExample.CompactTests.KOneHausdorff X] :
     T2Space X :=
     TopologyByExample.CompactTests.weak_k1h_t2
 
 /-- pi-Base T000423. -/
 public theorem T000423 (X : Type u) [TopologicalSpace X] :
-    (WeaklyLocallyCompactSpace X) → (TopologyByExample.CompactTests.KOneHausdorff X) → (T2Space X) := @rule498 X _
+    (WeaklyLocallyCompactSpace X) → (TopologyByExample.CompactTests.KOneHausdorff X) → (T2Space X) := @rule513 X _
 
 -- k1-hausdorff-implies-kc-space
-private theorem rule499 (X : Type u) [TopologicalSpace X] [TopologyByExample.CompactTests.KOneHausdorff X] :
+private theorem rule514 (X : Type u) [TopologicalSpace X] [TopologyByExample.CompactTests.KOneHausdorff X] :
     TopologyByExample.KCSpace X :=
     TopologyByExample.CompactTests.k1h_kc
 
 /-- pi-Base T000424. -/
 public theorem T000424 (X : Type u) [TopologicalSpace X] :
-    (TopologyByExample.CompactTests.KOneHausdorff X) → (TopologyByExample.KCSpace X) := @rule499 X _
+    (TopologyByExample.CompactTests.KOneHausdorff X) → (TopologyByExample.KCSpace X) := @rule514 X _
 
 -- k2-hausdorff-implies-unique-sequential-limits
-private theorem rule500 (X : Type u) [TopologicalSpace X] [TopologyByExample.CompactTests.KTwoHausdorff X] :
+private theorem rule515 (X : Type u) [TopologicalSpace X] [TopologyByExample.CompactTests.KTwoHausdorff X] :
     TopologyByExample.UniqueSequentialLimitsSpace X :=
     TopologyByExample.CompactTests.k2h_us
 
 /-- pi-Base T000425. -/
 public theorem T000425 (X : Type u) [TopologicalSpace X] :
-    (TopologyByExample.CompactTests.KTwoHausdorff X) → (TopologyByExample.UniqueSequentialLimitsSpace X) := @rule500 X _
+    (TopologyByExample.CompactTests.KTwoHausdorff X) → (TopologyByExample.UniqueSequentialLimitsSpace X) := @rule515 X _
 
 -- t1-dispersion-point-implies-totally-path-disconnected
-private theorem rule501 (X : Type u) [TopologicalSpace X] [T1Space X] [TopologyByExample.HasDispersionPoint X] :
+private theorem rule516 (X : Type u) [TopologicalSpace X] [T1Space X] [TopologyByExample.HasDispersionPoint X] :
     TopologyByExample.TotallyPathDisconnectedSpace X :=
     TopologyByExample.totallyPathDisconnectedSpace_of_t1Space_of_hasDispersionPoint
 
 /-- pi-Base T000426. -/
 public theorem T000426 (X : Type u) [TopologicalSpace X] :
-    (T1Space X) → (TopologyByExample.HasDispersionPoint X) → (TopologyByExample.TotallyPathDisconnectedSpace X) := @rule501 X _
+    (T1Space X) → (TopologyByExample.HasDispersionPoint X) → (TopologyByExample.TotallyPathDisconnectedSpace X) := @rule516 X _
 
 -- lindelof-locally-relatively-compact-implies-strongly-paracompact
-private theorem rule502 (X : Type u) [TopologicalSpace X] [LindelofSpace X] [TopologyByExample.LocallyRelativelyCompactSpace X] :
+private theorem rule517 (X : Type u) [TopologicalSpace X] [LindelofSpace X] [TopologyByExample.LocallyRelativelyCompactSpace X] :
     TopologyByExample.StronglyParacompactSpace X :=
     TopologyByExample.SatJ.stronglyParacompact_of_lindelof_lrc
 
@@ -5226,8 +5380,8 @@ public theorem T000427 (X : Type u) [TopologicalSpace X] :
   have h3 : SigmaCompactSpace X := Classical.byContradiction fun h ↦ h (@rule4 X _ h0)
   have h4 : LindelofSpace X := Classical.byContradiction fun h ↦ h (@rule33 X _ h3)
   have h5 : WeaklyLocallyCompactSpace X := Classical.byContradiction fun h ↦ h (@rule5 X _ h0)
-  have h6 : ¬(TopologyByExample.StronglyParacompactSpace X) := fun h ↦ h2 (@rule408 X _ h)
-  have h7 : ¬(TopologyByExample.LocallyRelativelyCompactSpace X) := fun h ↦ h6 (@rule502 X _ h4 h)
+  have h6 : ¬(TopologyByExample.StronglyParacompactSpace X) := fun h ↦ h2 (@rule424 X _ h)
+  have h7 : ¬(TopologyByExample.LocallyRelativelyCompactSpace X) := fun h ↦ h6 (@rule517 X _ h4 h)
   exact h7 (@rule133 X _ h5 h1)
 
 /-- pi-Base T000428. -/
@@ -5235,13 +5389,13 @@ public theorem T000428 (X : Type u) :
     (3 ≤ Cardinal.mk X) → (¬(Subsingleton X)) := @rule58 X
 
 -- connected-not-at-least-three-points-not-empty-space-property-implies-has-dispersion-point
-private theorem rule503 (X : Type u) [TopologicalSpace X] [PreconnectedSpace X] (h2 : ¬(3 ≤ Cardinal.mk X)) (h3 : ¬(IsEmpty X)) :
+private theorem rule518 (X : Type u) [TopologicalSpace X] [PreconnectedSpace X] (h2 : ¬(3 ≤ Cardinal.mk X)) (h3 : ¬(IsEmpty X)) :
     TopologyByExample.HasDispersionPoint X :=
     TopologyByExample.SmallCardinalities.dispersion h2 h3
 
 /-- pi-Base T000429. -/
 public theorem T000429 (X : Type u) [TopologicalSpace X] :
-    (PreconnectedSpace X) → (¬(3 ≤ Cardinal.mk X)) → (¬(IsEmpty X)) → (TopologyByExample.HasDispersionPoint X) := @rule503 X _
+    (PreconnectedSpace X) → (¬(3 ≤ Cardinal.mk X)) → (¬(IsEmpty X)) → (TopologyByExample.HasDispersionPoint X) := @rule518 X _
 
 /-- pi-Base T000430. -/
 public theorem T000430 (X : Type u) :
@@ -5252,20 +5406,20 @@ public theorem T000431 (X : Type u) :
     (¬(Finite X)) → (4 ≤ Cardinal.mk X) := @rule65 X
 
 -- biconnected-alexandrov-at-least-four-points-implies-has-dispersion-point
-private theorem rule504 (X : Type u) [TopologicalSpace X] [TopologyByExample.BiconnectedSpace X] [AlexandrovDiscrete X] (h3 : 4 ≤ Cardinal.mk X) :
+private theorem rule519 (X : Type u) [TopologicalSpace X] [TopologyByExample.BiconnectedSpace X] [AlexandrovDiscrete X] (h3 : 4 ≤ Cardinal.mk X) :
     TopologyByExample.HasDispersionPoint X :=
     TopologyByExample.SmallCardinalities.alexandrov_dispersion h3
 
 /-- pi-Base T000432. -/
 public theorem T000432 (X : Type u) [TopologicalSpace X] :
-    (TopologyByExample.BiconnectedSpace X) → (AlexandrovDiscrete X) → (4 ≤ Cardinal.mk X) → (TopologyByExample.HasDispersionPoint X) := @rule504 X _
+    (TopologyByExample.BiconnectedSpace X) → (AlexandrovDiscrete X) → (4 ≤ Cardinal.mk X) → (TopologyByExample.HasDispersionPoint X) := @rule519 X _
 
 /-- pi-Base T000433. -/
 public theorem T000433 (X : Type u) [TopologicalSpace X] :
-    (PreconnectedSpace X) → (¬(4 ≤ Cardinal.mk X)) → (TopologyByExample.BiconnectedSpace X) := @rule304 X _
+    (PreconnectedSpace X) → (¬(4 ≤ Cardinal.mk X)) → (TopologyByExample.BiconnectedSpace X) := @rule308 X _
 
 -- k1-space-hemicompact-implies-k-omega-1-space
-private theorem rule505 (X : Type u) [TopologicalSpace X] [CompactlyCoherentSpace X] [TopologyByExample.CompactTests.Hemicompact X] :
+private theorem rule520 (X : Type u) [TopologicalSpace X] [CompactlyCoherentSpace X] [TopologyByExample.CompactTests.Hemicompact X] :
     TopologyByExample.CompactTests.KOmega false X :=
     TopologyByExample.CompactTests.one_hemi_omega
 
@@ -5275,91 +5429,91 @@ public theorem T000434 (X : Type u) [TopologicalSpace X] :
   intro h0 h1
   apply Classical.byContradiction
   intro h2
-  exact h2 (@rule505 X _ h1 h0)
+  exact h2 (@rule520 X _ h1 h0)
 
 -- locally-hausdorff-locally-compact-implies-k3-space
-private theorem rule506 (X : Type u) [TopologicalSpace X] [TopologyByExample.LocallyHausdorffSpace X] [LocallyCompactSpace X] :
+private theorem rule521 (X : Type u) [TopologicalSpace X] [TopologyByExample.LocallyHausdorffSpace X] [LocallyCompactSpace X] :
     TopologyByExample.CompactTests.KThree X :=
     TopologyByExample.CompactTests.locallyHausdorff_three
 
 /-- pi-Base T000435. -/
 public theorem T000435 (X : Type u) [TopologicalSpace X] :
-    (TopologyByExample.LocallyHausdorffSpace X) → (LocallyCompactSpace X) → (TopologyByExample.CompactTests.KThree X) := @rule506 X _
+    (TopologyByExample.LocallyHausdorffSpace X) → (LocallyCompactSpace X) → (TopologyByExample.CompactTests.KThree X) := @rule521 X _
 
 -- locally-hausdorff-k2-space-implies-k3-space
-private theorem rule507 (X : Type u) [TopologicalSpace X] [TopologyByExample.LocallyHausdorffSpace X] [CompactlyGeneratedSpace X] :
+private theorem rule522 (X : Type u) [TopologicalSpace X] [TopologyByExample.LocallyHausdorffSpace X] [CompactlyGeneratedSpace X] :
     TopologyByExample.CompactTests.KThree X :=
     TopologyByExample.CompactTests.locallyHausdorff_two_three
 
 /-- pi-Base T000436. -/
 public theorem T000436 (X : Type u) [TopologicalSpace X] :
-    (TopologyByExample.LocallyHausdorffSpace X) → (CompactlyGeneratedSpace X) → (TopologyByExample.CompactTests.KThree X) := @rule507 X _
+    (TopologyByExample.LocallyHausdorffSpace X) → (CompactlyGeneratedSpace X) → (TopologyByExample.CompactTests.KThree X) := @rule522 X _
 
 -- discrete-implies-locally-n-euclidean
-private theorem rule508 (X : Type u) [TopologicalSpace X] [DiscreteTopology X] :
+private theorem rule523 (X : Type u) [TopologicalSpace X] [DiscreteTopology X] :
     TopologyByExample.LocalModels.Fixed false X :=
     TopologyByExample.LocalModels.fixed_zero
 
 /-- pi-Base T000437. -/
 public theorem T000437 (X : Type u) [TopologicalSpace X] :
-    (DiscreteTopology X) → (TopologyByExample.LocalModels.Fixed false X) := @rule508 X _
+    (DiscreteTopology X) → (TopologyByExample.LocalModels.Fixed false X) := @rule523 X _
 
 -- locally-n-euclidean-half-space-has-isolated-point-implies-discrete
-private theorem rule509 (X : Type u) [TopologicalSpace X] (h1 : TopologyByExample.LocalModels.Fixed true X) [TopologyByExample.HasIsolatedPoint X] :
+private theorem rule524 (X : Type u) [TopologicalSpace X] (h1 : TopologyByExample.LocalModels.Fixed true X) [TopologyByExample.HasIsolatedPoint X] :
     DiscreteTopology X :=
     TopologyByExample.LocalModels.Fixed.discrete_of_isolated h1
 
 /-- pi-Base T000438. -/
 public theorem T000438 (X : Type u) [TopologicalSpace X] :
-    (TopologyByExample.LocalModels.Fixed true X) → (TopologyByExample.HasIsolatedPoint X) → (DiscreteTopology X) := @rule509 X _
+    (TopologyByExample.LocalModels.Fixed true X) → (TopologyByExample.HasIsolatedPoint X) → (DiscreteTopology X) := @rule524 X _
 
 -- compact-countable-implies-sequentially-compact
-private theorem rule510 (X : Type u) [TopologicalSpace X] [CompactSpace X] [Countable X] :
+private theorem rule525 (X : Type u) [TopologicalSpace X] [CompactSpace X] [Countable X] :
     SeqCompactSpace X :=
     TopologyByExample.seqCompactSpace_of_compactSpace_of_countable
 
 /-- pi-Base T000439. -/
 public theorem T000439 (X : Type u) [TopologicalSpace X] :
-    (CompactSpace X) → (Countable X) → (SeqCompactSpace X) := @rule510 X _
+    (CompactSpace X) → (Countable X) → (SeqCompactSpace X) := @rule525 X _
 
 -- hereditarily-separable-implies-separable
-private theorem rule511 (X : Type u) [TopologicalSpace X] [TopologyByExample.HereditarilySeparableSpace X] :
+private theorem rule526 (X : Type u) [TopologicalSpace X] [TopologyByExample.HereditarilySeparableSpace X] :
     TopologicalSpace.SeparableSpace X :=
     TopologyByExample.CompactHausdorff.hereditarilySeparable_separable
 
 /-- pi-Base T000440. -/
 public theorem T000440 (X : Type u) [TopologicalSpace X] :
-    (TopologyByExample.HereditarilySeparableSpace X) → (TopologicalSpace.SeparableSpace X) := @rule511 X _
+    (TopologyByExample.HereditarilySeparableSpace X) → (TopologicalSpace.SeparableSpace X) := @rule526 X _
 
 -- hereditarily-separable-implies-countable-tightness
-private theorem rule512 (X : Type u) [TopologicalSpace X] [TopologyByExample.HereditarilySeparableSpace X] :
+private theorem rule527 (X : Type u) [TopologicalSpace X] [TopologyByExample.HereditarilySeparableSpace X] :
     TopologyByExample.CountablyTightSpace X :=
     TopologyByExample.CompactHausdorff.hereditarilySeparable_countablyTight
 
 /-- pi-Base T000441. -/
 public theorem T000441 (X : Type u) [TopologicalSpace X] :
-    (TopologyByExample.HereditarilySeparableSpace X) → (TopologyByExample.CountablyTightSpace X) := @rule512 X _
+    (TopologyByExample.HereditarilySeparableSpace X) → (TopologyByExample.CountablyTightSpace X) := @rule527 X _
 
 -- sigma-compact-kc-implies-metacompact
-private theorem rule513 (X : Type u) [TopologicalSpace X] [SigmaCompactSpace X] [TopologyByExample.KCSpace X] :
+private theorem rule528 (X : Type u) [TopologicalSpace X] [SigmaCompactSpace X] [TopologyByExample.KCSpace X] :
     TopologyByExample.MetacompactSpace X :=
     TopologyByExample.SizeThreeGapResolutions.metacompactSpace_of_sigmaCompact_kc
 
 /-- pi-Base T000442. -/
 public theorem T000442 (X : Type u) [TopologicalSpace X] :
-    (SigmaCompactSpace X) → (TopologyByExample.KCSpace X) → (TopologyByExample.MetacompactSpace X) := @rule513 X _
+    (SigmaCompactSpace X) → (TopologyByExample.KCSpace X) → (TopologyByExample.MetacompactSpace X) := @rule528 X _
 
 -- fixed-point-property-implies-connected
-private theorem rule514 (X : Type u) [TopologicalSpace X] [TopologyByExample.FixedPointProperty X] :
+private theorem rule529 (X : Type u) [TopologicalSpace X] [TopologyByExample.FixedPointProperty X] :
     PreconnectedSpace X :=
     TopologyByExample.PolishSpaces.fixedPointProperty_preconnected
 
 /-- pi-Base T000443. -/
 public theorem T000443 (X : Type u) [TopologicalSpace X] :
-    (TopologyByExample.FixedPointProperty X) → (PreconnectedSpace X) := @rule514 X _
+    (TopologyByExample.FixedPointProperty X) → (PreconnectedSpace X) := @rule529 X _
 
 -- admits-topological-group-structure-fixed-point-property-implies-subsingleton
-private theorem rule515 (X : Type u) [TopologicalSpace X] [TopologyByExample.AdmitsTopologicalGroupStructure X] [TopologyByExample.FixedPointProperty X] :
+private theorem rule530 (X : Type u) [TopologicalSpace X] [TopologyByExample.AdmitsTopologicalGroupStructure X] [TopologyByExample.FixedPointProperty X] :
     Subsingleton X :=
     TopologyByExample.PolishSpaces.admitsTopologicalGroupStructure_fixedPointProperty_subsingleton
 
@@ -5367,15 +5521,15 @@ private theorem rule515 (X : Type u) [TopologicalSpace X] [TopologyByExample.Adm
 public theorem T000444 (X : Type u) [TopologicalSpace X] :
     (TopologyByExample.AdmitsTopologicalGroupStructure X) → (¬(Subsingleton X)) → (¬(TopologyByExample.FixedPointProperty X)) := by
   intro h0 h1 h2
-  exact h1 (@rule515 X _ h0 h2)
+  exact h1 (@rule530 X _ h0 h2)
 
 -- compact-linearly-orderable-implies-complete-linearly-orderable
-private theorem rule516 (X : Type u) [TopologicalSpace X] [CompactSpace X] (h2 : ∃ o : LinearOrder X, @OrderTopology X _ o.toPreorder) [Nonempty X] :
+private theorem rule531 (X : Type u) [TopologicalSpace X] [CompactSpace X] (h2 : ∃ o : LinearOrder X, @OrderTopology X _ o.toPreorder) [Nonempty X] :
     ∃ o : CompleteLinearOrder X, @OrderTopology X inferInstance o.toLinearOrder.toPartialOrder.toPreorder :=
     TopologyByExample.exists_completeLinearOrder_of_compactSpace h2
 
 -- connected-complete-linearly-orderable-implies-fixed-point-property
-private theorem rule517 (X : Type u) [TopologicalSpace X] [PreconnectedSpace X] (h2 : ∃ o : CompleteLinearOrder X, @OrderTopology X inferInstance o.toLinearOrder.toPartialOrder.toPreorder) :
+private theorem rule532 (X : Type u) [TopologicalSpace X] [PreconnectedSpace X] (h2 : ∃ o : CompleteLinearOrder X, @OrderTopology X inferInstance o.toLinearOrder.toPartialOrder.toPreorder) :
     TopologyByExample.FixedPointProperty X :=
     TopologyByExample.fixedPointProperty_of_connected_completeLinearlyOrderable h2
 
@@ -5385,48 +5539,108 @@ public theorem T000445 (X : Type u) [TopologicalSpace X] :
   intro h0 h1 h2 h3
   apply Classical.byContradiction
   intro h4
-  have h5 : ∃ o : CompleteLinearOrder X, @OrderTopology X inferInstance o.toLinearOrder.toPartialOrder.toPreorder := Classical.byContradiction fun h ↦ h (@rule516 X _ h0 h2 (not_isEmpty_iff.mp h3))
-  exact h4 (@rule517 X _ h1 h5)
+  have h5 : ∃ o : CompleteLinearOrder X, @OrderTopology X inferInstance o.toLinearOrder.toPartialOrder.toPreorder := Classical.byContradiction fun h ↦ h (@rule531 X _ h0 h2 (not_isEmpty_iff.mp h3))
+  exact h4 (@rule532 X _ h1 h5)
 
 -- abelian-homeo-open-orbits-hfpp-implies-has-isolated-point
-private theorem rule518 (X : Type u) [TopologicalSpace X] [TopologyByExample.AbelianHomeomorphismGroup X] [TopologyByExample.OpenOrbitsSpace X] [TopologyByExample.HomeomorphismFixedPointProperty X] :
+private theorem rule533 (X : Type u) [TopologicalSpace X] [TopologyByExample.AbelianHomeomorphismGroup X] [TopologyByExample.OpenOrbitsSpace X] [TopologyByExample.HomeomorphismFixedPointProperty X] :
     TopologyByExample.HasIsolatedPoint X :=
     TopologyByExample.HomeoGroups.hasIsolatedPoint_of_abelian_openOrbits_hfpp
 
+-- alexandrov-implies-b-space
+private theorem rule534 (X : Type u) [TopologicalSpace X] [AlexandrovDiscrete X] :
+    TopologyByExample.BSpace X :=
+    TopologyByExample.bSpace_of_alexandrovDiscrete
+
+-- anticompact-implies-coherent
+private theorem rule535 (X : Type u) [TopologicalSpace X] [TopologyByExample.AnticompactSpace X] :
+    TopologyByExample.CoherentSpace X :=
+    TopologyByExample.coherentSpace_of_anticompactSpace
+
 -- anticompact-locally-arc-connected-implies-discrete
-private theorem rule519 (X : Type u) [TopologicalSpace X] [TopologyByExample.AnticompactSpace X] [TopologyByExample.LocallyArcConnectedSpace X] :
+private theorem rule536 (X : Type u) [TopologicalSpace X] [TopologyByExample.AnticompactSpace X] [TopologyByExample.LocallyArcConnectedSpace X] :
     DiscreteTopology X :=
     TopologyByExample.SizeThreeGapResolutions.discreteTopology_of_anticompact_locallyArcConnected
 
+-- b-space-implies-c-space
+private theorem rule537 (X : Type u) [TopologicalSpace X] [TopologyByExample.BSpace X] :
+    TopologyByExample.CSpace X :=
+    TopologyByExample.cSpace_of_bSpace
+
+-- b-space-implies-compact-open-basis
+private theorem rule538 (X : Type u) [TopologicalSpace X] [TopologyByExample.BSpace X] :
+    PrespectralSpace X :=
+    TopologyByExample.prespectralSpace_of_bSpace
+
 -- biconnected-k-omega-3-space-implies-abelian-homeomorphism-group
-private theorem rule520 (X : Type u) [TopologicalSpace X] [TopologyByExample.BiconnectedSpace X] (h2 : TopologyByExample.CompactTests.KOmega true X) :
+private theorem rule539 (X : Type u) [TopologicalSpace X] [TopologyByExample.BiconnectedSpace X] (h2 : TopologyByExample.CompactTests.KOmega true X) :
     TopologyByExample.AbelianHomeomorphismGroup X :=
     Classical.byContradiction (fun hn ↦ @TopologyByExample.ForbiddenTriples.T201 _ _ hn inferInstance h2)
 
--- finite-implies-baire
-private theorem rule521 (X : Type u) [TopologicalSpace X] [Finite X] :
-    BaireSpace X :=
-    TopologyByExample.SizeTwoGapResolutions.baireSpace_of_finite
+-- c-space-implies-locally-connected
+private theorem rule540 (X : Type u) [TopologicalSpace X] [TopologyByExample.CSpace X] :
+    LocallyConnectedSpace X :=
+    TopologyByExample.SatF.locallyConnectedSpace_of_cSpace
 
--- finite-implies-second-countable
-private theorem rule522 (X : Type u) [TopologicalSpace X] [Finite X] :
-    SecondCountableTopology X :=
+-- compact-sober-coherent-compact-open-basis-implies-spectral
+private theorem rule541 (X : Type u) [TopologicalSpace X] [CompactSpace X] [TopologyByExample.SoberSpace X] [TopologyByExample.CoherentSpace X] [PrespectralSpace X] :
+    SpectralSpace X :=
+    TopologyByExample.Spectral.of_coherent
+
+-- compact-t2-metrizable-zero-dimensional-implies-linearly-orderable
+private theorem rule542 (X : Type u) [TopologicalSpace X] [CompactSpace X] [T2Space X] [TopologicalSpace.MetrizableSpace X] [ZeroDimensionalSpace X] :
+    ∃ o : LinearOrder X, @OrderTopology X _ o.toPreorder :=
+    TopologyByExample.CompactHausdorff.compact_t2_metrizable_zeroDimensional_linearlyOrderable
+
+-- connected-linearly-orderable-separable-implies-embeddable-in-real-line
+private theorem rule543 (X : Type u) [TopologicalSpace X] [PreconnectedSpace X] (h2 : ∃ o : LinearOrder X, @OrderTopology X _ o.toPreorder) [TopologicalSpace.SeparableSpace X] :
+    TopologyByExample.EmbeddableInRealLine X :=
+    TopologyByExample.PolishSpaces.connected_linearlyOrderable_separable_embeddableInRealLine h2
+
+-- countable-implies-separable
+private theorem rule544 (X : Type u) [TopologicalSpace X] [Countable X] :
+    TopologicalSpace.SeparableSpace X :=
     inferInstance
 
+-- countable-locally-compact-t2-implies-zero-dimensional
+private theorem rule545 (X : Type u) [TopologicalSpace X] [Countable X] [LocallyCompactSpace X] [T2Space X] :
+    ZeroDimensionalSpace X :=
+    TopologyByExample.zeroDimensionalSpace_of_countable_of_locallyCompact_of_t2
+
+-- finite-t0-implies-sober
+private theorem rule546 (X : Type u) [TopologicalSpace X] [Finite X] [T0Space X] :
+    TopologyByExample.SoberSpace X :=
+    TopologyByExample.soberSpace_of_finite_of_t0Space
+
 -- fixed-point-property-implies-hfpp
-private theorem rule523 (X : Type u) [TopologicalSpace X] [TopologyByExample.FixedPointProperty X] :
+private theorem rule547 (X : Type u) [TopologicalSpace X] [TopologyByExample.FixedPointProperty X] :
     TopologyByExample.HomeomorphismFixedPointProperty X :=
     TopologyByExample.HomeoGroups.fixedPointProperty_hfpp
 
+-- fixed-point-property-implies-t0
+private theorem rule548 (X : Type u) [TopologicalSpace X] [TopologyByExample.FixedPointProperty X] :
+    T0Space X :=
+    TopologyByExample.fixedPointProperty_t0Space
+
 -- homogeneous-implies-open-orbits
-private theorem rule524 (X : Type u) [TopologicalSpace X] [TopologyByExample.HomogeneousSpace X] :
+private theorem rule549 (X : Type u) [TopologicalSpace X] [TopologyByExample.HomogeneousSpace X] :
     TopologyByExample.OpenOrbitsSpace X :=
     TopologyByExample.HomeoGroups.homogeneous_openOrbits
 
 -- k-omega-1-space-k1-hausdorff-implies-k-omega-3-space
-private theorem rule525 (X : Type u) [TopologicalSpace X] (h1 : TopologyByExample.CompactTests.KOmega false X) [TopologyByExample.CompactTests.KOneHausdorff X] :
+private theorem rule550 (X : Type u) [TopologicalSpace X] (h1 : TopologyByExample.CompactTests.KOmega false X) [TopologyByExample.CompactTests.KOneHausdorff X] :
     TopologyByExample.CompactTests.KOmega true X :=
     TopologyByExample.CompactTests.omega_strong h1
+
+-- locally-connected-embeddable-in-real-line-cdh-no-iso-implies-homogeneous
+private theorem rule551 (X : Type u) [TopologicalSpace X] [LocallyConnectedSpace X] [TopologyByExample.EmbeddableInRealLine X] [TopologyByExample.CountableDenseHomogeneousSpace X] (h4 : ¬(TopologyByExample.HasIsolatedPoint X)) :
+    TopologyByExample.HomogeneousSpace X :=
+    TopologyByExample.PolishSpaces.locallyConnected_embeddableInRealLine_cdh_noIsolatedPoint_homogeneous h4
+
+-- locally-n-euclidean-half-space-spectral-implies-metrizable
+private theorem rule552 (X : Type u) [TopologicalSpace X] (h1 : TopologyByExample.LocalModels.Fixed true X) [SpectralSpace X] :
+    TopologicalSpace.MetrizableSpace X :=
+    Classical.byContradiction (fun hn ↦ @TopologyByExample.ForbiddenTriples.T687 _ _ h1 hn inferInstance)
 
 /-- pi-Base T000446. -/
 public theorem T000446 (X : Type u) [TopologicalSpace X] :
@@ -5436,71 +5650,78 @@ public theorem T000446 (X : Type u) [TopologicalSpace X] :
   have h3 : ¬(3 ≤ Cardinal.mk X) := fun h ↦ @rule58 X h h2
   have h4 : ¬(4 ≤ Cardinal.mk X) := fun h ↦ h3 (@rule57 X h)
   have h5 : TopologyByExample.LocalModels.Charts X ℝ := Classical.byContradiction fun h ↦ h (@rule61 X _ h1)
-  have h6 : PreconnectedSpace X := Classical.byContradiction fun h ↦ h (@rule514 X _ h0)
-  have h7 : TopologyByExample.BiconnectedSpace X := Classical.byContradiction fun h ↦ h (@rule304 X _ h6 h4)
-  have h8 : TopologyByExample.HomeomorphismFixedPointProperty X := Classical.byContradiction fun h ↦ h (@rule523 X _ h0)
-  have h9 : Finite X := Classical.byContradiction fun h ↦ h4 (@rule65 X h)
-  have h10 : AlexandrovDiscrete X := Classical.byContradiction fun h ↦ h (@rule62 X _ h9)
-  have h11 : LocallyPathConnectedSpace X := Classical.byContradiction fun h ↦ h (@rule84 X _ h10)
-  have h12 : TopologyByExample.AnticompactSpace X := Classical.byContradiction fun h ↦ h (@rule419 X _ h9)
-  have h13 : BaireSpace X := Classical.byContradiction fun h ↦ h (@rule521 X _ h9)
-  have h14 : CompactSpace X := Classical.byContradiction fun h ↦ h (@rule268 X _ h9)
-  have h15 : TopologyByExample.CompactTests.KOmega false X := Classical.byContradiction fun h ↦ h (@rule416 X _ h14)
-  have h16 : Countable X := Classical.byContradiction fun h ↦ h (@rule63 X h9)
-  have h17 : TopologyByExample.CoverGames.Wins .point .one .current X := Classical.byContradiction fun h ↦ h (@rule406 X _ h16)
-  have h18 : SecondCountableTopology X := Classical.byContradiction fun h ↦ h (@rule522 X _ h9)
-  have h19 : TopologyByExample.LocalModels.Charts X (Set.Ici (0 : ℝ)) := Classical.byContradiction fun h ↦ h (@rule73 X _ h5)
-  have h20 : TopologyByExample.LocalModels.Fixed true X := Classical.byContradiction fun h ↦ h (@rule68 X _ h19)
-  have h21 : ¬(TopologyByExample.HasIsolatedPoint X) := fun h ↦ @rule69 X _ h19 h
-  have h22 : TopologyByExample.LocalModels.Variable true X := Classical.byContradiction fun h ↦ h (@rule72 X _ h20)
-  have h23 : TopologyByExample.LocallyMetrizableSpace X := Classical.byContradiction fun h ↦ h (@rule67 X _ h22)
-  have h24 : TopologyByExample.LocallyHausdorffSpace X := Classical.byContradiction fun h ↦ h (@rule71 X _ h23)
-  have h25 : TopologyByExample.CompactTests.KOneHausdorff X := Classical.byContradiction fun h ↦ h (@rule415 X _ h12 h24)
-  have h26 : TopologyByExample.CompactTests.KOmega true X := Classical.byContradiction fun h ↦ h (@rule525 X _ h15 h25)
-  have h27 : TopologyByExample.AbelianHomeomorphismGroup X := Classical.byContradiction fun h ↦ h (@rule520 X _ h7 h26)
-  have h28 : ¬(TopologyByExample.OpenOrbitsSpace X) := fun h ↦ h21 (@rule518 X _ h27 h h8)
-  have h29 : ¬(TopologyByExample.HomogeneousSpace X) := fun h ↦ h28 (@rule524 X _ h)
-  have h30 : ¬(TopologyByExample.CountableDenseHomogeneousSpace X) := fun h ↦ h29 (@rule417 X _ h6 h18 h13 h)
-  have h31 : ¬(DiscreteTopology X) := fun h ↦ h30 (@rule418 X _ h)
-  have h32 : ¬(TopologyByExample.LocallyArcConnectedSpace X) := fun h ↦ h31 (@rule519 X _ h12 h)
-  have h33 : ¬(T2Space X) := fun h ↦ h32 (@rule317 X _ h h11)
-  exact h33 (@rule412 X _ h20 h17)
-
--- fixed-point-property-implies-t0
-private theorem rule526 (X : Type u) [TopologicalSpace X] [TopologyByExample.FixedPointProperty X] :
-    T0Space X :=
-    TopologyByExample.fixedPointProperty_t0Space
+  have h6 : PreconnectedSpace X := Classical.byContradiction fun h ↦ h (@rule529 X _ h0)
+  have h7 : TopologyByExample.BiconnectedSpace X := Classical.byContradiction fun h ↦ h (@rule308 X _ h6 h4)
+  have h8 : TopologyByExample.HomeomorphismFixedPointProperty X := Classical.byContradiction fun h ↦ h (@rule547 X _ h0)
+  have h9 : T0Space X := Classical.byContradiction fun h ↦ h (@rule548 X _ h0)
+  have h10 : Finite X := Classical.byContradiction fun h ↦ h4 (@rule65 X h)
+  have h11 : AlexandrovDiscrete X := Classical.byContradiction fun h ↦ h (@rule62 X _ h10)
+  have h12 : TopologyByExample.BSpace X := Classical.byContradiction fun h ↦ h (@rule534 X _ h11)
+  have h13 : LocallyCompactSpace X := Classical.byContradiction fun h ↦ h (@rule372 X _ h11)
+  have h14 : LocallyPathConnectedSpace X := Classical.byContradiction fun h ↦ h (@rule84 X _ h11)
+  have h15 : TopologyByExample.CSpace X := Classical.byContradiction fun h ↦ h (@rule537 X _ h12)
+  have h16 : PrespectralSpace X := Classical.byContradiction fun h ↦ h (@rule538 X _ h12)
+  have h17 : LocallyConnectedSpace X := Classical.byContradiction fun h ↦ h (@rule540 X _ h15)
+  have h18 : TopologyByExample.AnticompactSpace X := Classical.byContradiction fun h ↦ h (@rule434 X _ h10)
+  have h19 : TopologyByExample.CoherentSpace X := Classical.byContradiction fun h ↦ h (@rule535 X _ h18)
+  have h20 : CompactSpace X := Classical.byContradiction fun h ↦ h (@rule272 X _ h10)
+  have h21 : TopologyByExample.CompactTests.KOmega false X := Classical.byContradiction fun h ↦ h (@rule318 X _ h20)
+  have h22 : Countable X := Classical.byContradiction fun h ↦ h (@rule63 X h10)
+  have h23 : TopologyByExample.CoverGames.Wins .point .one .current X := Classical.byContradiction fun h ↦ h (@rule422 X _ h22)
+  have h24 : TopologicalSpace.SeparableSpace X := Classical.byContradiction fun h ↦ h (@rule544 X _ h22)
+  have h25 : TopologyByExample.SoberSpace X := Classical.byContradiction fun h ↦ h (@rule546 X _ h10 h9)
+  have h26 : SpectralSpace X := Classical.byContradiction fun h ↦ h (@rule541 X _ h20 h25 h19 h16)
+  have h27 : TopologyByExample.LocalModels.Charts X (Set.Ici (0 : ℝ)) := Classical.byContradiction fun h ↦ h (@rule73 X _ h5)
+  have h28 : TopologyByExample.LocalModels.Fixed true X := Classical.byContradiction fun h ↦ h (@rule68 X _ h27)
+  have h29 : ¬(TopologyByExample.HasIsolatedPoint X) := fun h ↦ @rule69 X _ h27 h
+  have h30 : TopologyByExample.LocalModels.Variable true X := Classical.byContradiction fun h ↦ h (@rule72 X _ h28)
+  have h31 : TopologyByExample.LocallyMetrizableSpace X := Classical.byContradiction fun h ↦ h (@rule67 X _ h30)
+  have h32 : TopologyByExample.LocallyHausdorffSpace X := Classical.byContradiction fun h ↦ h (@rule71 X _ h31)
+  have h33 : TopologyByExample.CompactTests.KOneHausdorff X := Classical.byContradiction fun h ↦ h (@rule431 X _ h18 h32)
+  have h34 : TopologyByExample.CompactTests.KOmega true X := Classical.byContradiction fun h ↦ h (@rule550 X _ h21 h33)
+  have h35 : TopologyByExample.AbelianHomeomorphismGroup X := Classical.byContradiction fun h ↦ h (@rule539 X _ h7 h34)
+  have h36 : ¬(TopologyByExample.OpenOrbitsSpace X) := fun h ↦ h29 (@rule533 X _ h35 h h8)
+  have h37 : ¬(TopologyByExample.HomogeneousSpace X) := fun h ↦ h36 (@rule549 X _ h)
+  have h38 : T2Space X := Classical.byContradiction fun h ↦ h (@rule428 X _ h28 h23)
+  have h39 : ZeroDimensionalSpace X := Classical.byContradiction fun h ↦ h (@rule545 X _ h22 h13 h38)
+  have h40 : TopologyByExample.LocallyArcConnectedSpace X := Classical.byContradiction fun h ↦ h (@rule328 X _ h38 h14)
+  have h41 : DiscreteTopology X := Classical.byContradiction fun h ↦ h (@rule536 X _ h18 h40)
+  have h42 : TopologyByExample.CountableDenseHomogeneousSpace X := Classical.byContradiction fun h ↦ h (@rule433 X _ h41)
+  have h43 : ¬(TopologyByExample.EmbeddableInRealLine X) := fun h ↦ h37 (@rule551 X _ h17 h h42 h29)
+  have h44 : ¬(∃ o : LinearOrder X, @OrderTopology X _ o.toPreorder) := fun h ↦ h43 (@rule543 X _ h6 h h24)
+  have h45 : ¬(TopologicalSpace.MetrizableSpace X) := fun h ↦ h44 (@rule542 X _ h20 h38 h h39)
+  exact h45 (@rule552 X _ h28 h26)
 
 /-- pi-Base T000447. -/
 public theorem T000447 (X : Type u) [TopologicalSpace X] :
-    (TopologyByExample.FixedPointProperty X) → (T0Space X) := @rule526 X _
+    (TopologyByExample.FixedPointProperty X) → (T0Space X) := @rule548 X _
 
 -- indiscrete-implies-partition-topology
-private theorem rule527 (X : Type u) [TopologicalSpace X] [IndiscreteTopology X] :
+private theorem rule553 (X : Type u) [TopologicalSpace X] [IndiscreteTopology X] :
     TopologyByExample.PartitionTopologySpace X :=
     TopologyByExample.PartitionTopologySpace.of_indiscrete
 
 /-- pi-Base T000448. -/
 public theorem T000448 (X : Type u) [TopologicalSpace X] :
-    (IndiscreteTopology X) → (TopologyByExample.PartitionTopologySpace X) := @rule527 X _
+    (IndiscreteTopology X) → (TopologyByExample.PartitionTopologySpace X) := @rule553 X _
 
 -- biconnected-not-t0-implies-completely-normal
-private theorem rule528 (X : Type u) [TopologicalSpace X] [TopologyByExample.BiconnectedSpace X] (h2 : ¬(T0Space X)) :
+private theorem rule554 (X : Type u) [TopologicalSpace X] [TopologyByExample.BiconnectedSpace X] (h2 : ¬(T0Space X)) :
     CompletelyNormalSpace X :=
     TopologyByExample.completelyNormalSpace_of_biconnected_not_t0 h2
 
 -- dispersion-point-not-t0-implies-indiscrete
-private theorem rule529 (X : Type u) [TopologicalSpace X] [TopologyByExample.HasDispersionPoint X] (h2 : ¬(T0Space X)) :
+private theorem rule555 (X : Type u) [TopologicalSpace X] [TopologyByExample.HasDispersionPoint X] (h2 : ¬(T0Space X)) :
     IndiscreteTopology X :=
     TopologyByExample.indiscreteTopology_of_hasDispersionPoint_not_t0 h2
 
 -- has-dispersion-point-at-least-three-points-implies-has-cut-point
-private theorem rule530 (X : Type u) [TopologicalSpace X] [TopologyByExample.HasDispersionPoint X] (h2 : 3 ≤ Cardinal.mk X) :
+private theorem rule556 (X : Type u) [TopologicalSpace X] [TopologyByExample.HasDispersionPoint X] (h2 : 3 ≤ Cardinal.mk X) :
     TopologyByExample.HasCutPoint X :=
     TopologyByExample.HasDispersionPoint.hasCutPoint h2
 
 -- hereditarily-connected-implies-no-cut-point
-private theorem rule531 (X : Type u) [TopologicalSpace X] [TopologyByExample.HereditarilyConnectedSpace X] :
+private theorem rule557 (X : Type u) [TopologicalSpace X] [TopologyByExample.HereditarilyConnectedSpace X] :
     ¬(TopologyByExample.HasCutPoint X) :=
     TopologyByExample.HereditarilyConnectedSpace.not_hasCutPoint
 
@@ -5511,113 +5732,131 @@ public theorem T000449 (X : Type u) [TopologicalSpace X] :
   apply Classical.byContradiction
   intro h2
   have h3 : TopologyByExample.BiconnectedSpace X := Classical.byContradiction fun h ↦ h (@rule148 X _ h0)
-  have h4 : CompletelyNormalSpace X := Classical.byContradiction fun h ↦ h (@rule528 X _ h3 h2)
-  have h5 : IndiscreteTopology X := Classical.byContradiction fun h ↦ h (@rule529 X _ h0 h2)
-  have h6 : TopologyByExample.HasCutPoint X := Classical.byContradiction fun h ↦ h (@rule530 X _ h0 h1)
-  have h7 : ¬(TopologyByExample.HereditarilyConnectedSpace X) := fun h ↦ @rule531 X _ h h6
-  have h8 : ¬(PreirreducibleSpace X) := fun h ↦ h7 (@rule367 X _ h h4)
-  exact h8 (@rule368 X _ h5)
+  have h4 : CompletelyNormalSpace X := Classical.byContradiction fun h ↦ h (@rule554 X _ h3 h2)
+  have h5 : IndiscreteTopology X := Classical.byContradiction fun h ↦ h (@rule555 X _ h0 h2)
+  have h6 : TopologyByExample.HasCutPoint X := Classical.byContradiction fun h ↦ h (@rule556 X _ h0 h1)
+  have h7 : ¬(TopologyByExample.HereditarilyConnectedSpace X) := fun h ↦ @rule557 X _ h h6
+  have h8 : ¬(PreirreducibleSpace X) := fun h ↦ h7 (@rule382 X _ h h4)
+  exact h8 (@rule383 X _ h5)
 
 /-- pi-Base T000450. -/
 public theorem T000450 (X : Type u) [TopologicalSpace X] :
-    (Finite (TopologicalSpace.Opens X)) → (SecondCountableTopology X) := @rule422 X _
+    (Finite (TopologicalSpace.Opens X)) → (SecondCountableTopology X) := @rule437 X _
 
 -- indiscrete-not-cardinality-less-than-c-implies-locally-arc-connected
-private theorem rule532 (X : Type u) [TopologicalSpace X] [IndiscreteTopology X] (h2 : ¬(Cardinal.mk X < Cardinal.continuum)) :
+private theorem rule558 (X : Type u) [TopologicalSpace X] [IndiscreteTopology X] (h2 : ¬(Cardinal.mk X < Cardinal.continuum)) :
     TopologyByExample.LocallyArcConnectedSpace X :=
     TopologyByExample.locallyArcConnectedSpace_of_large_indiscrete h2
 
 /-- pi-Base T000451. -/
 public theorem T000451 (X : Type u) [TopologicalSpace X] :
-    (IndiscreteTopology X) → (¬(Cardinal.mk X < Cardinal.continuum)) → (TopologyByExample.LocallyArcConnectedSpace X) := @rule532 X _
+    (IndiscreteTopology X) → (¬(Cardinal.mk X < Cardinal.continuum)) → (TopologyByExample.LocallyArcConnectedSpace X) := @rule558 X _
 
 -- has-cut-point-implies-connected
-private theorem rule533 (X : Type u) [TopologicalSpace X] [TopologyByExample.HasCutPoint X] :
+private theorem rule559 (X : Type u) [TopologicalSpace X] [TopologyByExample.HasCutPoint X] :
     PreconnectedSpace X :=
     inferInstance
 
 /-- pi-Base T000452. -/
 public theorem T000452 (X : Type u) [TopologicalSpace X] :
-    (TopologyByExample.HasCutPoint X) → (PreconnectedSpace X) := @rule533 X _
+    (TopologyByExample.HasCutPoint X) → (PreconnectedSpace X) := @rule559 X _
 
 /-- pi-Base T000453. -/
 public theorem T000453 (X : Type u) [TopologicalSpace X] :
     (NormalSpace X) → (ParacompactSpace X) → (TopologyByExample.FullyT4Space X) := @rule105 X _
 
 -- countably-infinite-implies-countable
-private theorem rule534 (X : Type u) (h1 : Cardinal.mk X = Cardinal.aleph0) :
+private theorem rule560 (X : Type u) (h1 : Cardinal.mk X = Cardinal.aleph0) :
     Countable X :=
     TopologyByExample.countable_of_cardinalityAleph0 h1
 
 /-- pi-Base T000454. -/
 public theorem T000454 (X : Type u) :
-    (Cardinal.mk X = Cardinal.aleph0) → (Countable X) := @rule534 X
+    (Cardinal.mk X = Cardinal.aleph0) → (Countable X) := @rule560 X
 
 -- countably-infinite-implies-infinite
-private theorem rule535 (X : Type u) (h1 : Cardinal.mk X = Cardinal.aleph0) :
+private theorem rule561 (X : Type u) (h1 : Cardinal.mk X = Cardinal.aleph0) :
     ¬(Finite X) :=
     TopologyByExample.not_finite_of_cardinalityAleph0 h1
 
 /-- pi-Base T000455. -/
 public theorem T000455 (X : Type u) :
-    (Cardinal.mk X = Cardinal.aleph0) → (¬(Finite X)) := @rule535 X
+    (Cardinal.mk X = Cardinal.aleph0) → (¬(Finite X)) := @rule561 X
 
 -- countable-infinite-implies-countably-infinite
-private theorem rule536 (X : Type u) [Countable X] (h2 : ¬(Finite X)) :
+private theorem rule562 (X : Type u) [Countable X] (h2 : ¬(Finite X)) :
     Cardinal.mk X = Cardinal.aleph0 :=
     TopologyByExample.cardinalityAleph0_of_countable_not_finite h2
 
 /-- pi-Base T000456. -/
 public theorem T000456 (X : Type u) :
-    (Countable X) → (¬(Finite X)) → (Cardinal.mk X = Cardinal.aleph0) := @rule536 X
+    (Countable X) → (¬(Finite X)) → (Cardinal.mk X = Cardinal.aleph0) := @rule562 X
 
 -- corson-compact-implies-compact
-private theorem rule537 (X : Type u) [TopologicalSpace X] [TopologyByExample.CorsonCompactSpace X] :
+private theorem rule563 (X : Type u) [TopologicalSpace X] [TopologyByExample.CorsonCompactSpace X] :
     CompactSpace X :=
     TopologyByExample.CompactHausdorff.corsonCompact_compact
 
 /-- pi-Base T000457. -/
 public theorem T000457 (X : Type u) [TopologicalSpace X] :
-    (TopologyByExample.CorsonCompactSpace X) → (CompactSpace X) := @rule537 X _
+    (TopologyByExample.CorsonCompactSpace X) → (CompactSpace X) := @rule563 X _
 
 -- corson-compact-implies-t2
-private theorem rule538 (X : Type u) [TopologicalSpace X] [TopologyByExample.CorsonCompactSpace X] :
+private theorem rule564 (X : Type u) [TopologicalSpace X] [TopologyByExample.CorsonCompactSpace X] :
     T2Space X :=
     TopologyByExample.CompactHausdorff.corsonCompact_t2
 
 /-- pi-Base T000458. -/
 public theorem T000458 (X : Type u) [TopologicalSpace X] :
-    (TopologyByExample.CorsonCompactSpace X) → (T2Space X) := @rule538 X _
+    (TopologyByExample.CorsonCompactSpace X) → (T2Space X) := @rule564 X _
 
 -- embeddable-in-euclidean-space-implies-second-countable
-private theorem rule539 (X : Type u) [TopologicalSpace X] [TopologyByExample.EuclideanEmbeddable X] :
+private theorem rule565 (X : Type u) [TopologicalSpace X] [TopologyByExample.EuclideanEmbeddable X] :
     SecondCountableTopology X :=
     TopologyByExample.EuclideanEmbeddable.second_countable
 
 /-- pi-Base T000459. -/
 public theorem T000459 (X : Type u) [TopologicalSpace X] :
-    (TopologyByExample.EuclideanEmbeddable X) → (SecondCountableTopology X) := @rule539 X _
+    (TopologyByExample.EuclideanEmbeddable X) → (SecondCountableTopology X) := @rule565 X _
 
 -- embeddable-in-euclidean-space-implies-metrizable
-private theorem rule540 (X : Type u) [TopologicalSpace X] [TopologyByExample.EuclideanEmbeddable X] :
+private theorem rule566 (X : Type u) [TopologicalSpace X] [TopologyByExample.EuclideanEmbeddable X] :
     TopologicalSpace.MetrizableSpace X :=
     TopologyByExample.EuclideanEmbeddable.metrizable
 
 /-- pi-Base T000460. -/
 public theorem T000460 (X : Type u) [TopologicalSpace X] :
-    (TopologyByExample.EuclideanEmbeddable X) → (TopologicalSpace.MetrizableSpace X) := @rule540 X _
+    (TopologyByExample.EuclideanEmbeddable X) → (TopologicalSpace.MetrizableSpace X) := @rule566 X _
+
+-- topological-manifold-implies-embeddable-in-euclidean-space
+private theorem rule567 (X : Type u) [TopologicalSpace X] (h1 : TopologyByExample.LocalModels.Manifold false X) :
+    TopologyByExample.EuclideanEmbeddable X :=
+    TopologyByExample.LocalModels.Manifold.euclideanEmbeddable h1
+
+/-- pi-Base T000461. -/
+public theorem T000461 (X : Type u) [TopologicalSpace X] :
+    (TopologyByExample.LocalModels.Manifold false X) → (TopologyByExample.EuclideanEmbeddable X) := @rule567 X _
+
+-- ultraparacompact-metrizable-implies-linearly-orderable
+private theorem rule568 (X : Type u) [TopologicalSpace X] [TopologyByExample.UltraparacompactSpace X] [TopologicalSpace.MetrizableSpace X] :
+    ∃ o : LinearOrder X, @OrderTopology X _ o.toPreorder :=
+    TopologyByExample.OrderedPartition.orderable
+
+/-- pi-Base T000462. -/
+public theorem T000462 (X : Type u) [TopologicalSpace X] :
+    (TopologyByExample.UltraparacompactSpace X) → (TopologicalSpace.MetrizableSpace X) → (∃ o : LinearOrder X, @OrderTopology X _ o.toPreorder) := @rule568 X _
 
 -- go-space-second-countable-implies-embeddable-in-real-line
-private theorem rule541 (X : Type u) [TopologicalSpace X] [TopologyByExample.GeneralizedOrderedSpace X] [SecondCountableTopology X] :
+private theorem rule569 (X : Type u) [TopologicalSpace X] [TopologyByExample.GeneralizedOrderedSpace X] [SecondCountableTopology X] :
     TopologyByExample.EmbeddableInRealLine X :=
     TopologyByExample.GeneralizedOrderedSpace.embedsReal
 
 /-- pi-Base T000463. -/
 public theorem T000463 (X : Type u) [TopologicalSpace X] :
-    (TopologyByExample.GeneralizedOrderedSpace X) → (SecondCountableTopology X) → (TopologyByExample.EmbeddableInRealLine X) := @rule541 X _
+    (TopologyByExample.GeneralizedOrderedSpace X) → (SecondCountableTopology X) → (TopologyByExample.EmbeddableInRealLine X) := @rule569 X _
 
 -- completely-regular-strongly-zero-dimensional-implies-zero-dimensional
-private theorem rule542 (X : Type u) [TopologicalSpace X] [CompletelyRegularSpace X] [TopologyByExample.StronglyZeroDimensionalSpace X] :
+private theorem rule570 (X : Type u) [TopologicalSpace X] [CompletelyRegularSpace X] [TopologyByExample.StronglyZeroDimensionalSpace X] :
     ZeroDimensionalSpace X :=
     TopologyByExample.zeroDimensional_of_completelyRegular_strong
 
@@ -5627,32 +5866,32 @@ public theorem T000464 (X : Type u) [TopologicalSpace X] :
   intro h0 h1
   apply Classical.byContradiction
   intro h2
-  exact h2 (@rule542 X _ h1 h0)
+  exact h2 (@rule570 X _ h1 h0)
 
 -- go-space-totally-disconnected-implies-ultranormal
-private theorem rule543 (X : Type u) [TopologicalSpace X] [TopologyByExample.GeneralizedOrderedSpace X] [TotallyDisconnectedSpace X] :
+private theorem rule571 (X : Type u) [TopologicalSpace X] [TopologyByExample.GeneralizedOrderedSpace X] [TotallyDisconnectedSpace X] :
     TopologyByExample.UltranormalSpace X :=
     TopologyByExample.GeneralizedOrderedSpace.ultranormal
 
 /-- pi-Base T000465. -/
 public theorem T000465 (X : Type u) [TopologicalSpace X] :
-    (TopologyByExample.GeneralizedOrderedSpace X) → (TotallyDisconnectedSpace X) → (TopologyByExample.UltranormalSpace X) := @rule543 X _
+    (TopologyByExample.GeneralizedOrderedSpace X) → (TotallyDisconnectedSpace X) → (TopologyByExample.UltranormalSpace X) := @rule571 X _
 
 -- alexandrov-r0-implies-partition-topology
-private theorem rule544 (X : Type u) [TopologicalSpace X] [AlexandrovDiscrete X] [R0Space X] :
+private theorem rule572 (X : Type u) [TopologicalSpace X] [AlexandrovDiscrete X] [R0Space X] :
     TopologyByExample.PartitionTopologySpace X :=
     TopologyByExample.PartitionTopologySpace.of_alexandrov_r0
 
 /-- pi-Base T000466. -/
 public theorem T000466 (X : Type u) [TopologicalSpace X] :
-    (AlexandrovDiscrete X) → (R0Space X) → (TopologyByExample.PartitionTopologySpace X) := @rule544 X _
+    (AlexandrovDiscrete X) → (R0Space X) → (TopologyByExample.PartitionTopologySpace X) := @rule572 X _
 
 /-- pi-Base T000467. -/
 public theorem T000467 (X : Type u) [TopologicalSpace X] :
     (TopologyByExample.PartitionTopologySpace X) → (AlexandrovDiscrete X) := @rule89 X _
 
 -- connected-zero-dimensional-implies-indiscrete
-private theorem rule545 (X : Type u) [TopologicalSpace X] [PreconnectedSpace X] [ZeroDimensionalSpace X] :
+private theorem rule573 (X : Type u) [TopologicalSpace X] [PreconnectedSpace X] [ZeroDimensionalSpace X] :
     IndiscreteTopology X :=
     TopologyByExample.indiscreteTopology_of_preconnectedSpace
 
@@ -5662,7 +5901,7 @@ public theorem T000468 (X : Type u) [TopologicalSpace X] :
   intro h0 h1
   apply Classical.byContradiction
   intro h2
-  have h3 : ¬(ZeroDimensionalSpace X) := fun h ↦ h2 (@rule545 X _ h1 h)
+  have h3 : ¬(ZeroDimensionalSpace X) := fun h ↦ h2 (@rule573 X _ h1 h)
   have h4 : AlexandrovDiscrete X := Classical.byContradiction fun h ↦ h (@rule89 X _ h0)
   have h5 : ¬(R0Space X) := fun h ↦ h3 (@rule85 X _ h4 h)
   have h6 : ¬(TopologyByExample.Develop.Developable X) := fun h ↦ h5 (@rule86 X _ h)
@@ -5670,31 +5909,31 @@ public theorem T000468 (X : Type u) [TopologicalSpace X] :
   exact h6 (@rule91 X _ h7)
 
 -- partition-topology-implies-ultraparacompact
-private theorem rule546 (X : Type u) [TopologicalSpace X] [TopologyByExample.PartitionTopologySpace X] :
+private theorem rule574 (X : Type u) [TopologicalSpace X] [TopologyByExample.PartitionTopologySpace X] :
     TopologyByExample.UltraparacompactSpace X :=
     TopologyByExample.PartitionTopologySpace.ultraparacompact
 
 /-- pi-Base T000469. -/
 public theorem T000469 (X : Type u) [TopologicalSpace X] :
-    (TopologyByExample.PartitionTopologySpace X) → (TopologyByExample.UltraparacompactSpace X) := @rule546 X _
+    (TopologyByExample.PartitionTopologySpace X) → (TopologyByExample.UltraparacompactSpace X) := @rule574 X _
 
 -- partition-topology-homogeneous-not-empty-space-property-implies-admits-topological-group-structure
-private theorem rule547 (X : Type u) [TopologicalSpace X] [TopologyByExample.PartitionTopologySpace X] [TopologyByExample.HomogeneousSpace X] (h3 : ¬(IsEmpty X)) :
+private theorem rule575 (X : Type u) [TopologicalSpace X] [TopologyByExample.PartitionTopologySpace X] [TopologyByExample.HomogeneousSpace X] (h3 : ¬(IsEmpty X)) :
     TopologyByExample.AdmitsTopologicalGroupStructure X :=
     TopologyByExample.group_of_partition h3
 
 /-- pi-Base T000470. -/
 public theorem T000470 (X : Type u) [TopologicalSpace X] :
-    (TopologyByExample.PartitionTopologySpace X) → (TopologyByExample.HomogeneousSpace X) → (¬(IsEmpty X)) → (TopologyByExample.AdmitsTopologicalGroupStructure X) := @rule547 X _
+    (TopologyByExample.PartitionTopologySpace X) → (TopologyByExample.HomogeneousSpace X) → (¬(IsEmpty X)) → (TopologyByExample.AdmitsTopologicalGroupStructure X) := @rule575 X _
 
 -- admits-topological-group-structure-w-space-implies-embeds-in-w-group
-private theorem rule548 (X : Type u) [TopologicalSpace X] [TopologyByExample.AdmitsTopologicalGroupStructure X] [TopologyByExample.WSpace X] :
+private theorem rule576 (X : Type u) [TopologicalSpace X] [TopologyByExample.AdmitsTopologicalGroupStructure X] [TopologyByExample.WSpace X] :
     TopologyByExample.EmbedsInWGroup X :=
     TopologyByExample.EmbedsInWGroup.self
 
 /-- pi-Base T000471. -/
 public theorem T000471 (X : Type u) [TopologicalSpace X] :
-    (TopologyByExample.AdmitsTopologicalGroupStructure X) → (TopologyByExample.WSpace X) → (TopologyByExample.EmbedsInWGroup X) := @rule548 X _
+    (TopologyByExample.AdmitsTopologicalGroupStructure X) → (TopologyByExample.WSpace X) → (TopologyByExample.EmbedsInWGroup X) := @rule576 X _
 
 /-- pi-Base T000472. -/
 public theorem T000472 (X : Type u) [TopologicalSpace X] :
@@ -5702,60 +5941,64 @@ public theorem T000472 (X : Type u) [TopologicalSpace X] :
   intro h0 h1
   apply Classical.byContradiction
   intro h2
-  have h3 : TopologicalSpace.PseudoMetrizableSpace X := Classical.byContradiction fun h ↦ h (@rule338 X _ h1)
+  have h3 : TopologicalSpace.PseudoMetrizableSpace X := Classical.byContradiction fun h ↦ h (@rule353 X _ h1)
   exact h2 (@rule107 X _ h3)
 
 -- first-countable-implies-w-space
-private theorem rule549 (X : Type u) [TopologicalSpace X] [FirstCountableTopology X] :
+private theorem rule577 (X : Type u) [TopologicalSpace X] [FirstCountableTopology X] :
     TopologyByExample.WSpace X :=
     TopologyByExample.WSpace.of_first
 
 /-- pi-Base T000473. -/
 public theorem T000473 (X : Type u) [TopologicalSpace X] :
-    (FirstCountableTopology X) → (TopologyByExample.WSpace X) := @rule549 X _
+    (FirstCountableTopology X) → (TopologyByExample.WSpace X) := @rule577 X _
 
 -- w-space-implies-frechet-urysohn
-private theorem rule550 (X : Type u) [TopologicalSpace X] [TopologyByExample.WSpace X] :
+private theorem rule578 (X : Type u) [TopologicalSpace X] [TopologyByExample.WSpace X] :
     FrechetUrysohnSpace X :=
     TopologyByExample.WSpace.frechet
 
 /-- pi-Base T000474. -/
 public theorem T000474 (X : Type u) [TopologicalSpace X] :
-    (TopologyByExample.WSpace X) → (FrechetUrysohnSpace X) := @rule550 X _
+    (TopologyByExample.WSpace X) → (FrechetUrysohnSpace X) := @rule578 X _
 
 -- proximal-implies-w-space
-private theorem rule551 (X : Type u) [TopologicalSpace X] [TopologyByExample.ProximalSpace X] :
+private theorem rule579 (X : Type u) [TopologicalSpace X] [TopologyByExample.ProximalSpace X] :
     TopologyByExample.WSpace X :=
     TopologyByExample.ProximalSpace.wSpace
 
 /-- pi-Base T000475. -/
 public theorem T000475 (X : Type u) [TopologicalSpace X] :
-    (TopologyByExample.ProximalSpace X) → (TopologyByExample.WSpace X) := @rule551 X _
+    (TopologyByExample.ProximalSpace X) → (TopologyByExample.WSpace X) := @rule579 X _
 
--- corson-compact-implies-embeds-in-w-group
-private theorem rule552 (X : Type u) [TopologicalSpace X] [TopologyByExample.CorsonCompactSpace X] :
-    TopologyByExample.EmbedsInWGroup X :=
-    TopologyByExample.PointGames.corson_group
+-- t2-compact-embeds-in-w-group-implies-corson-compact
+private theorem rule580 (X : Type u) [TopologicalSpace X] [T2Space X] [CompactSpace X] [TopologyByExample.EmbedsInWGroup X] :
+    TopologyByExample.CorsonCompactSpace X :=
+    TopologyByExample.CorsonGames.group
+
+/-- pi-Base T000476. -/
+public theorem T000476 (X : Type u) [TopologicalSpace X] :
+    (T2Space X) → (CompactSpace X) → (TopologyByExample.EmbedsInWGroup X) → (TopologyByExample.CorsonCompactSpace X) := @rule580 X _
 
 /-- pi-Base T000477. -/
 public theorem T000477 (X : Type u) [TopologicalSpace X] :
-    (TopologyByExample.CorsonCompactSpace X) → (TopologyByExample.EmbedsInWGroup X) := @rule552 X _
+    (TopologyByExample.CorsonCompactSpace X) → (TopologyByExample.EmbedsInWGroup X) := @rule323 X _
 
 /-- pi-Base T000478. -/
 public theorem T000478 (X : Type u) [TopologicalSpace X] :
     (TopologyByExample.EmbedsInWGroup X) → (CompletelyRegularSpace X) := @rule103 X _
 
 -- embeds-in-w-group-implies-w-space
-private theorem rule553 (X : Type u) [TopologicalSpace X] [TopologyByExample.EmbedsInWGroup X] :
+private theorem rule581 (X : Type u) [TopologicalSpace X] [TopologyByExample.EmbedsInWGroup X] :
     TopologyByExample.WSpace X :=
     TopologyByExample.EmbedsInWGroup.wSpace
 
 /-- pi-Base T000479. -/
 public theorem T000479 (X : Type u) [TopologicalSpace X] :
-    (TopologyByExample.EmbedsInWGroup X) → (TopologyByExample.WSpace X) := @rule553 X _
+    (TopologyByExample.EmbedsInWGroup X) → (TopologyByExample.WSpace X) := @rule581 X _
 
 -- conditions-imply-continuum-space
-private theorem rule554 (X : Type u) [TopologicalSpace X] [CompactSpace X] [T2Space X] [PreconnectedSpace X] :
+private theorem rule582 (X : Type u) [TopologicalSpace X] [CompactSpace X] [T2Space X] [PreconnectedSpace X] :
     CompactSpace X ∧ T2Space X ∧ PreconnectedSpace X :=
     TopologyByExample.PropertyCombinations.ContinuumSpace.intro
 
@@ -5765,46 +6008,46 @@ public theorem T000480 (X : Type u) [TopologicalSpace X] :
   intro h0 h1 h2
   apply Classical.byContradiction
   intro h3
-  exact h3 (@rule554 X _ h0 h2 h1)
+  exact h3 (@rule582 X _ h0 h2 h1)
 
 -- continuum-space-implies-t2
-private theorem rule555 (X : Type u) [TopologicalSpace X] (h1 : CompactSpace X ∧ T2Space X ∧ PreconnectedSpace X) :
+private theorem rule583 (X : Type u) [TopologicalSpace X] (h1 : CompactSpace X ∧ T2Space X ∧ PreconnectedSpace X) :
     T2Space X :=
     TopologyByExample.PropertyCombinations.ContinuumSpace.toT2 h1
 
 /-- pi-Base T000481. -/
 public theorem T000481 (X : Type u) [TopologicalSpace X] :
-    (CompactSpace X ∧ T2Space X ∧ PreconnectedSpace X) → (T2Space X) := @rule555 X _
+    (CompactSpace X ∧ T2Space X ∧ PreconnectedSpace X) → (T2Space X) := @rule583 X _
 
 -- continuum-space-implies-compact
-private theorem rule556 (X : Type u) [TopologicalSpace X] (h1 : CompactSpace X ∧ T2Space X ∧ PreconnectedSpace X) :
+private theorem rule584 (X : Type u) [TopologicalSpace X] (h1 : CompactSpace X ∧ T2Space X ∧ PreconnectedSpace X) :
     CompactSpace X :=
     TopologyByExample.PropertyCombinations.ContinuumSpace.toCompact h1
 
 /-- pi-Base T000482. -/
 public theorem T000482 (X : Type u) [TopologicalSpace X] :
-    (CompactSpace X ∧ T2Space X ∧ PreconnectedSpace X) → (CompactSpace X) := @rule556 X _
+    (CompactSpace X ∧ T2Space X ∧ PreconnectedSpace X) → (CompactSpace X) := @rule584 X _
 
 -- continuum-space-implies-connected
-private theorem rule557 (X : Type u) [TopologicalSpace X] (h1 : CompactSpace X ∧ T2Space X ∧ PreconnectedSpace X) :
+private theorem rule585 (X : Type u) [TopologicalSpace X] (h1 : CompactSpace X ∧ T2Space X ∧ PreconnectedSpace X) :
     PreconnectedSpace X :=
     TopologyByExample.PropertyCombinations.ContinuumSpace.toConnected h1
 
 /-- pi-Base T000483. -/
 public theorem T000483 (X : Type u) [TopologicalSpace X] :
-    (CompactSpace X ∧ T2Space X ∧ PreconnectedSpace X) → (PreconnectedSpace X) := @rule557 X _
+    (CompactSpace X ∧ T2Space X ∧ PreconnectedSpace X) → (PreconnectedSpace X) := @rule585 X _
 
 -- sigma-connected-implies-connected
-private theorem rule558 (X : Type u) [TopologicalSpace X] [TopologyByExample.RadialMore.SigmaConnected X] :
+private theorem rule586 (X : Type u) [TopologicalSpace X] [TopologyByExample.RadialMore.SigmaConnected X] :
     PreconnectedSpace X :=
     TopologyByExample.RadialMore.connected
 
 /-- pi-Base T000484. -/
 public theorem T000484 (X : Type u) [TopologicalSpace X] :
-    (TopologyByExample.RadialMore.SigmaConnected X) → (PreconnectedSpace X) := @rule558 X _
+    (TopologyByExample.RadialMore.SigmaConnected X) → (PreconnectedSpace X) := @rule586 X _
 
 -- compact-connected-t2-implies-sigma-connected
-private theorem rule559 (X : Type u) [TopologicalSpace X] [CompactSpace X] [PreconnectedSpace X] [T2Space X] :
+private theorem rule587 (X : Type u) [TopologicalSpace X] [CompactSpace X] [PreconnectedSpace X] [T2Space X] :
     TopologyByExample.RadialMore.SigmaConnected X :=
     TopologyByExample.RadialMore.compact
 
@@ -5814,94 +6057,103 @@ public theorem T000485 (X : Type u) [TopologicalSpace X] :
   intro h0
   apply Classical.byContradiction
   intro h1
-  have h2 : CompactSpace X := Classical.byContradiction fun h ↦ h (@rule556 X _ h0)
-  have h3 : PreconnectedSpace X := Classical.byContradiction fun h ↦ h (@rule557 X _ h0)
-  have h4 : ¬(T2Space X) := fun h ↦ h1 (@rule559 X _ h2 h3 h)
-  exact h4 (@rule555 X _ h0)
+  have h2 : CompactSpace X := Classical.byContradiction fun h ↦ h (@rule584 X _ h0)
+  have h3 : PreconnectedSpace X := Classical.byContradiction fun h ↦ h (@rule585 X _ h0)
+  have h4 : ¬(T2Space X) := fun h ↦ h1 (@rule587 X _ h2 h3 h)
+  exact h4 (@rule583 X _ h0)
+
+-- weakly-locally-compact-connected-locally-connected-t2-implies-sigma-connected
+private theorem rule588 (X : Type u) [TopologicalSpace X] [WeaklyLocallyCompactSpace X] [PreconnectedSpace X] [LocallyConnectedSpace X] [T2Space X] :
+    TopologyByExample.RadialMore.SigmaConnected X :=
+    TopologyByExample.LocalCharts.sigma
+
+/-- pi-Base T000486. -/
+public theorem T000486 (X : Type u) [TopologicalSpace X] :
+    (WeaklyLocallyCompactSpace X) → (PreconnectedSpace X) → (LocallyConnectedSpace X) → (T2Space X) → (TopologyByExample.RadialMore.SigmaConnected X) := @rule588 X _
 
 -- countable-r0-not-indiscrete-implies-not-sigma-connected
-private theorem rule560 (X : Type u) [TopologicalSpace X] [Countable X] [R0Space X] (h3 : ¬(IndiscreteTopology X)) :
+private theorem rule589 (X : Type u) [TopologicalSpace X] [Countable X] [R0Space X] (h3 : ¬(IndiscreteTopology X)) :
     ¬(TopologyByExample.RadialMore.SigmaConnected X) :=
     TopologyByExample.not_sigma_of_countable h3
 
 /-- pi-Base T000487. -/
 public theorem T000487 (X : Type u) [TopologicalSpace X] :
-    (Countable X) → (R0Space X) → (¬(IndiscreteTopology X)) → (¬(TopologyByExample.RadialMore.SigmaConnected X)) := @rule560 X _
+    (Countable X) → (R0Space X) → (¬(IndiscreteTopology X)) → (¬(TopologyByExample.RadialMore.SigmaConnected X)) := @rule589 X _
 
 -- go-space-countably-compact-implies-sequentially-compact
-private theorem rule561 (X : Type u) [TopologicalSpace X] [TopologyByExample.GeneralizedOrderedSpace X] [CountablyCompactSpace X] :
+private theorem rule590 (X : Type u) [TopologicalSpace X] [TopologyByExample.GeneralizedOrderedSpace X] [CountablyCompactSpace X] :
     SeqCompactSpace X :=
     TopologyByExample.GeneralizedOrderedSpace.sequentiallyCompact
 
 /-- pi-Base T000488. -/
 public theorem T000488 (X : Type u) [TopologicalSpace X] :
-    (TopologyByExample.GeneralizedOrderedSpace X) → (CountablyCompactSpace X) → (SeqCompactSpace X) := @rule561 X _
+    (TopologyByExample.GeneralizedOrderedSpace X) → (CountablyCompactSpace X) → (SeqCompactSpace X) := @rule590 X _
 
 -- ordinal-space-implies-linearly-orderable
-private theorem rule562 (X : Type u) [TopologicalSpace X] [TopologyByExample.OrdinalTopologySpace X] :
+private theorem rule591 (X : Type u) [TopologicalSpace X] [TopologyByExample.OrdinalTopologySpace X] :
     ∃ o : LinearOrder X, @OrderTopology X _ o.toPreorder :=
     TopologyByExample.orderable_of_ordinal
 
 /-- pi-Base T000489. -/
 public theorem T000489 (X : Type u) [TopologicalSpace X] :
-    (TopologyByExample.OrdinalTopologySpace X) → (∃ o : LinearOrder X, @OrderTopology X _ o.toPreorder) := @rule562 X _
+    (TopologyByExample.OrdinalTopologySpace X) → (∃ o : LinearOrder X, @OrderTopology X _ o.toPreorder) := @rule591 X _
 
 -- ordinal-space-implies-weakly-locally-compact
-private theorem rule563 (X : Type u) [TopologicalSpace X] [TopologyByExample.OrdinalTopologySpace X] :
+private theorem rule592 (X : Type u) [TopologicalSpace X] [TopologyByExample.OrdinalTopologySpace X] :
     WeaklyLocallyCompactSpace X :=
     TopologyByExample.OrdinalTopologySpace.weak
 
 /-- pi-Base T000490. -/
 public theorem T000490 (X : Type u) [TopologicalSpace X] :
-    (TopologyByExample.OrdinalTopologySpace X) → (WeaklyLocallyCompactSpace X) := @rule563 X _
+    (TopologyByExample.OrdinalTopologySpace X) → (WeaklyLocallyCompactSpace X) := @rule592 X _
 
 -- ordinal-space-implies-scattered
-private theorem rule564 (X : Type u) [TopologicalSpace X] [TopologyByExample.OrdinalTopologySpace X] :
+private theorem rule593 (X : Type u) [TopologicalSpace X] [TopologyByExample.OrdinalTopologySpace X] :
     TopologyByExample.ScatteredSpace X :=
     TopologyByExample.scattered_of_ordinal
 
 /-- pi-Base T000491. -/
 public theorem T000491 (X : Type u) [TopologicalSpace X] :
-    (TopologyByExample.OrdinalTopologySpace X) → (TopologyByExample.ScatteredSpace X) := @rule564 X _
+    (TopologyByExample.OrdinalTopologySpace X) → (TopologyByExample.ScatteredSpace X) := @rule593 X _
 
 -- ordinal-space-implies-well-based
-private theorem rule565 (X : Type u) [TopologicalSpace X] [TopologyByExample.OrdinalTopologySpace X] :
+private theorem rule594 (X : Type u) [TopologicalSpace X] [TopologyByExample.OrdinalTopologySpace X] :
     TopologyByExample.RadialMore.WellBased X :=
     TopologyByExample.OrdinalTopologySpace.wellBased
 
 /-- pi-Base T000492. -/
 public theorem T000492 (X : Type u) [TopologicalSpace X] :
-    (TopologyByExample.OrdinalTopologySpace X) → (TopologyByExample.RadialMore.WellBased X) := @rule565 X _
+    (TopologyByExample.OrdinalTopologySpace X) → (TopologyByExample.RadialMore.WellBased X) := @rule594 X _
 
 -- countable-discrete-implies-ordinal-space
-private theorem rule566 (X : Type u) [TopologicalSpace X] [Countable X] [DiscreteTopology X] :
+private theorem rule595 (X : Type u) [TopologicalSpace X] [Countable X] [DiscreteTopology X] :
     TopologyByExample.OrdinalTopologySpace X :=
     TopologyByExample.OrdinalTopologySpace.of_discrete
 
 /-- pi-Base T000493. -/
 public theorem T000493 (X : Type u) [TopologicalSpace X] :
-    (Countable X) → (DiscreteTopology X) → (TopologyByExample.OrdinalTopologySpace X) := @rule566 X _
+    (Countable X) → (DiscreteTopology X) → (TopologyByExample.OrdinalTopologySpace X) := @rule595 X _
 
 -- ordinal-space-sequentially-discrete-implies-discrete
-private theorem rule567 (X : Type u) [TopologicalSpace X] [TopologyByExample.OrdinalTopologySpace X] [TopologyByExample.SequentiallyDiscreteSpace X] :
+private theorem rule596 (X : Type u) [TopologicalSpace X] [TopologyByExample.OrdinalTopologySpace X] [TopologyByExample.SequentiallyDiscreteSpace X] :
     DiscreteTopology X :=
     TopologyByExample.OrdinalTopologySpace.discrete
 
 /-- pi-Base T000494. -/
 public theorem T000494 (X : Type u) [TopologicalSpace X] :
-    (TopologyByExample.OrdinalTopologySpace X) → (TopologyByExample.SequentiallyDiscreteSpace X) → (DiscreteTopology X) := @rule567 X _
+    (TopologyByExample.OrdinalTopologySpace X) → (TopologyByExample.SequentiallyDiscreteSpace X) → (DiscreteTopology X) := @rule596 X _
 
 -- ordinal-space-gdelta-space-implies-countable
-private theorem rule568 (X : Type u) [TopologicalSpace X] [TopologyByExample.OrdinalTopologySpace X] [TopologyByExample.GDeltaSpace X] :
+private theorem rule597 (X : Type u) [TopologicalSpace X] [TopologyByExample.OrdinalTopologySpace X] [TopologyByExample.GDeltaSpace X] :
     Countable X :=
     TopologyByExample.OrdinalTopologySpace.countable_gdelta
 
 /-- pi-Base T000495. -/
 public theorem T000495 (X : Type u) [TopologicalSpace X] :
-    (TopologyByExample.OrdinalTopologySpace X) → (TopologyByExample.GDeltaSpace X) → (Countable X) := @rule568 X _
+    (TopologyByExample.OrdinalTopologySpace X) → (TopologyByExample.GDeltaSpace X) → (Countable X) := @rule597 X _
 
 -- regular-sigma-locally-finite-network-implies-gdelta-space
-private theorem rule569 (X : Type u) [TopologicalSpace X] [RegularSpace X] [TopologyByExample.SigmaLocallyFiniteNetwork X] :
+private theorem rule598 (X : Type u) [TopologicalSpace X] [RegularSpace X] [TopologyByExample.SigmaLocallyFiniteNetwork X] :
     TopologyByExample.GDeltaSpace X :=
     TopologyByExample.GDeltaSpace.of_network
 
@@ -5911,30 +6163,30 @@ public theorem T000496 (X : Type u) [TopologicalSpace X] :
   intro h0 h1
   apply Classical.byContradiction
   intro h2
-  exact h2 (@rule569 X _ h1 h0)
+  exact h2 (@rule598 X _ h1 h0)
 
 -- kc-implies-coherent
-private theorem rule570 (X : Type u) [TopologicalSpace X] [TopologyByExample.KCSpace X] :
+private theorem rule599 (X : Type u) [TopologicalSpace X] [TopologyByExample.KCSpace X] :
     TopologyByExample.CoherentSpace X :=
     TopologyByExample.coherentSpace_of_kcSpace
 
 -- kc-implies-unique-sequential-limits
-private theorem rule571 (X : Type u) [TopologicalSpace X] [TopologyByExample.KCSpace X] :
+private theorem rule600 (X : Type u) [TopologicalSpace X] [TopologyByExample.KCSpace X] :
     TopologyByExample.UniqueSequentialLimitsSpace X :=
     TopologyByExample.uniqueSequentialLimitsSpace_of_kcSpace
 
 -- kc-implies-well-filtered
-private theorem rule572 (X : Type u) [TopologicalSpace X] [TopologyByExample.KCSpace X] :
+private theorem rule601 (X : Type u) [TopologicalSpace X] [TopologyByExample.KCSpace X] :
     TopologyByExample.WellFilteredSpace X :=
     TopologyByExample.wellFilteredSpace_of_kcSpace
 
 -- regular-weakly-locally-compact-implies-completely-regular
-private theorem rule573 (X : Type u) [TopologicalSpace X] [RegularSpace X] [WeaklyLocallyCompactSpace X] :
+private theorem rule602 (X : Type u) [TopologicalSpace X] [RegularSpace X] [WeaklyLocallyCompactSpace X] :
     CompletelyRegularSpace X :=
     TopologyByExample.completelyRegularSpace_of_regularSpace_of_weaklyLocallyCompactSpace
 
 -- t1-well-filtered-coherent-locally-compact-implies-t2
-private theorem rule574 (X : Type u) [TopologicalSpace X] [T1Space X] [TopologyByExample.WellFilteredSpace X] [TopologyByExample.CoherentSpace X] [LocallyCompactSpace X] :
+private theorem rule603 (X : Type u) [TopologicalSpace X] [T1Space X] [TopologyByExample.WellFilteredSpace X] [TopologyByExample.CoherentSpace X] [LocallyCompactSpace X] :
     T2Space X :=
     TopologyByExample.t2Space_of_t1_of_wellFiltered_of_coherent_of_locallyCompact
 
@@ -5944,33 +6196,33 @@ public theorem T000497 (X : Type u) [TopologicalSpace X] :
   intro h0 h1
   apply Classical.byContradiction
   intro h2
-  have h3 : TopologyByExample.CoherentSpace X := Classical.byContradiction fun h ↦ h (@rule570 X _ h1)
-  have h4 : TopologyByExample.UniqueSequentialLimitsSpace X := Classical.byContradiction fun h ↦ h (@rule571 X _ h1)
-  have h5 : TopologyByExample.WellFilteredSpace X := Classical.byContradiction fun h ↦ h (@rule572 X _ h1)
-  have h6 : WeaklyLocallyCompactSpace X := Classical.byContradiction fun h ↦ h (@rule227 X _ h0)
-  have h7 : T1Space X := Classical.byContradiction fun h ↦ h (@rule292 X _ h4)
-  have h8 : T2Space X := Classical.byContradiction fun h ↦ h (@rule574 X _ h7 h5 h3 h0)
+  have h3 : TopologyByExample.CoherentSpace X := Classical.byContradiction fun h ↦ h (@rule599 X _ h1)
+  have h4 : TopologyByExample.UniqueSequentialLimitsSpace X := Classical.byContradiction fun h ↦ h (@rule600 X _ h1)
+  have h5 : TopologyByExample.WellFilteredSpace X := Classical.byContradiction fun h ↦ h (@rule601 X _ h1)
+  have h6 : WeaklyLocallyCompactSpace X := Classical.byContradiction fun h ↦ h (@rule229 X _ h0)
+  have h7 : T1Space X := Classical.byContradiction fun h ↦ h (@rule296 X _ h4)
+  have h8 : T2Space X := Classical.byContradiction fun h ↦ h (@rule603 X _ h7 h5 h3 h0)
   have h9 : ¬(CompletelyRegularSpace X) := fun h ↦ h2 (@rule171 X _ h h8)
-  have h10 : ¬(RegularSpace X) := fun h ↦ h9 (@rule573 X _ h h6)
+  have h10 : ¬(RegularSpace X) := fun h ↦ h9 (@rule602 X _ h h6)
   exact h10 (@rule34 X _ h8 h6)
 
 -- hyperconnected-locally-relatively-compact-implies-compact
-private theorem rule575 (X : Type u) [TopologicalSpace X] [PreirreducibleSpace X] [TopologyByExample.LocallyRelativelyCompactSpace X] :
+private theorem rule604 (X : Type u) [TopologicalSpace X] [PreirreducibleSpace X] [TopologyByExample.LocallyRelativelyCompactSpace X] :
     CompactSpace X :=
     TopologyByExample.compactSpace_of_preirreducibleSpace_of_locallyRelativelyCompactSpace
 
 /-- pi-Base T000498. -/
 public theorem T000498 (X : Type u) [TopologicalSpace X] :
-    (PreirreducibleSpace X) → (TopologyByExample.LocallyRelativelyCompactSpace X) → (CompactSpace X) := @rule575 X _
+    (PreirreducibleSpace X) → (TopologyByExample.LocallyRelativelyCompactSpace X) → (CompactSpace X) := @rule604 X _
 
 -- locally-countable-lindelof-implies-countable
-private theorem rule576 (X : Type u) [TopologicalSpace X] [TopologyByExample.LocallyCountableSpace X] [LindelofSpace X] :
+private theorem rule605 (X : Type u) [TopologicalSpace X] [TopologyByExample.LocallyCountableSpace X] [LindelofSpace X] :
     Countable X :=
     TopologyByExample.LocallyCountableSpace.countable
 
 /-- pi-Base T000499. -/
 public theorem T000499 (X : Type u) [TopologicalSpace X] :
-    (TopologyByExample.LocallyCountableSpace X) → (LindelofSpace X) → (Countable X) := @rule576 X _
+    (TopologyByExample.LocallyCountableSpace X) → (LindelofSpace X) → (Countable X) := @rule605 X _
 
 /-- pi-Base T000500. -/
 public theorem T000500 (X : Type u) [TopologicalSpace X] :
@@ -5978,126 +6230,126 @@ public theorem T000500 (X : Type u) [TopologicalSpace X] :
 
 /-- pi-Base T000501. -/
 public theorem T000501 (X : Type u) [TopologicalSpace X] :
-    (FirstCountableTopology X) → (T1Space X) → (∀ x : X, IsGδ ({x} : Set X)) := @rule226 X _
+    (FirstCountableTopology X) → (T1Space X) → (∀ x : X, IsGδ ({x} : Set X)) := @rule228 X _
 
 -- gdelta-space-t1-implies-gdelta-points
-private theorem rule577 (X : Type u) [TopologicalSpace X] [TopologyByExample.GDeltaSpace X] [T1Space X] :
+private theorem rule606 (X : Type u) [TopologicalSpace X] [TopologyByExample.GDeltaSpace X] [T1Space X] :
     ∀ x : X, IsGδ ({x} : Set X) :=
     TopologyByExample.GDeltaSpace.points
 
 /-- pi-Base T000502. -/
 public theorem T000502 (X : Type u) [TopologicalSpace X] :
-    (TopologyByExample.GDeltaSpace X) → (T1Space X) → (∀ x : X, IsGδ ({x} : Set X)) := @rule577 X _
+    (TopologyByExample.GDeltaSpace X) → (T1Space X) → (∀ x : X, IsGδ ({x} : Set X)) := @rule606 X _
 
 -- weakly-locally-compact-t2-gdelta-points-implies-first-countable
-private theorem rule578 (X : Type u) [TopologicalSpace X] [WeaklyLocallyCompactSpace X] [T2Space X] (h3 : ∀ x : X, IsGδ ({x} : Set X)) :
+private theorem rule607 (X : Type u) [TopologicalSpace X] [WeaklyLocallyCompactSpace X] [T2Space X] (h3 : ∀ x : X, IsGδ ({x} : Set X)) :
     FirstCountableTopology X :=
     TopologyByExample.firstCountable_of_weaklyLocallyCompact_of_gdeltaPoints h3
 
 /-- pi-Base T000503. -/
 public theorem T000503 (X : Type u) [TopologicalSpace X] :
-    (WeaklyLocallyCompactSpace X) → (T2Space X) → (∀ x : X, IsGδ ({x} : Set X)) → (FirstCountableTopology X) := @rule578 X _
+    (WeaklyLocallyCompactSpace X) → (T2Space X) → (∀ x : X, IsGδ ({x} : Set X)) → (FirstCountableTopology X) := @rule607 X _
 
 -- k-omega-3-space-implies-k-omega-1-space
-private theorem rule579 (X : Type u) [TopologicalSpace X] (h1 : TopologyByExample.CompactTests.KOmega true X) :
+private theorem rule608 (X : Type u) [TopologicalSpace X] (h1 : TopologyByExample.CompactTests.KOmega true X) :
     TopologyByExample.CompactTests.KOmega false X :=
     TopologyByExample.CompactTests.omega_weaken h1
 
 /-- pi-Base T000504. -/
 public theorem T000504 (X : Type u) [TopologicalSpace X] :
-    (TopologyByExample.CompactTests.KOmega true X) → (TopologyByExample.CompactTests.KOmega false X) := @rule579 X _
+    (TopologyByExample.CompactTests.KOmega true X) → (TopologyByExample.CompactTests.KOmega false X) := @rule608 X _
 
 /-- pi-Base T000505. -/
 public theorem T000505 (X : Type u) [TopologicalSpace X] :
-    (TopologyByExample.CompactTests.KOmega false X) → (TopologyByExample.CompactTests.KOneHausdorff X) → (TopologyByExample.CompactTests.KOmega true X) := @rule525 X _
+    (TopologyByExample.CompactTests.KOmega false X) → (TopologyByExample.CompactTests.KOneHausdorff X) → (TopologyByExample.CompactTests.KOmega true X) := @rule550 X _
 
 -- k-omega-3-space-implies-k3-space
-private theorem rule580 (X : Type u) [TopologicalSpace X] (h1 : TopologyByExample.CompactTests.KOmega true X) :
+private theorem rule609 (X : Type u) [TopologicalSpace X] (h1 : TopologyByExample.CompactTests.KOmega true X) :
     TopologyByExample.CompactTests.KThree X :=
     TopologyByExample.CompactTests.omega_three h1
 
 /-- pi-Base T000506. -/
 public theorem T000506 (X : Type u) [TopologicalSpace X] :
-    (TopologyByExample.CompactTests.KOmega true X) → (TopologyByExample.CompactTests.KThree X) := @rule580 X _
+    (TopologyByExample.CompactTests.KOmega true X) → (TopologyByExample.CompactTests.KThree X) := @rule609 X _
 
 -- k-omega-3-space-implies-normal-hausdorff
-private theorem rule581 (X : Type u) [TopologicalSpace X] (h1 : TopologyByExample.CompactTests.KOmega true X) :
+private theorem rule610 (X : Type u) [TopologicalSpace X] (h1 : TopologyByExample.CompactTests.KOmega true X) :
     NormalSpace X ∧ T2Space X :=
     Classical.byContradiction (fun hn ↦ @TopologyByExample.ForbiddenTriples.f20_1 _ _ h1 hn)
 
 /-- pi-Base T000507. -/
 public theorem T000507 (X : Type u) [TopologicalSpace X] :
-    (TopologyByExample.CompactTests.KOmega true X) → (NormalSpace X ∧ T2Space X) := @rule581 X _
+    (TopologyByExample.CompactTests.KOmega true X) → (NormalSpace X ∧ T2Space X) := @rule610 X _
 
 -- regular-lindelof-scattered-gdelta-points-implies-countable
-private theorem rule582 (X : Type u) [TopologicalSpace X] [RegularSpace X] [LindelofSpace X] [TopologyByExample.ScatteredSpace X] (h4 : ∀ x : X, IsGδ ({x} : Set X)) :
+private theorem rule611 (X : Type u) [TopologicalSpace X] [RegularSpace X] [LindelofSpace X] [TopologyByExample.ScatteredSpace X] (h4 : ∀ x : X, IsGδ ({x} : Set X)) :
     Countable X :=
     TopologyByExample.countable_of_scattered_gdelta h4
 
 /-- pi-Base T000508. -/
 public theorem T000508 (X : Type u) [TopologicalSpace X] :
-    (RegularSpace X) → (LindelofSpace X) → (TopologyByExample.ScatteredSpace X) → (∀ x : X, IsGδ ({x} : Set X)) → (Countable X) := @rule582 X _
+    (RegularSpace X) → (LindelofSpace X) → (TopologyByExample.ScatteredSpace X) → (∀ x : X, IsGδ ({x} : Set X)) → (Countable X) := @rule611 X _
 
 -- functionally-hausdorff-countable-network-implies-submetrizable
-private theorem rule583 (X : Type u) [TopologicalSpace X] [TopologyByExample.FunctionallyHausdorffSpace X] [TopologyByExample.CountableNetwork X] :
+private theorem rule612 (X : Type u) [TopologicalSpace X] [TopologyByExample.FunctionallyHausdorffSpace X] [TopologyByExample.CountableNetwork X] :
     TopologyByExample.SubmetrizableSpace X :=
     TopologyByExample.submetrizable_of_network
 
 /-- pi-Base T000509. -/
 public theorem T000509 (X : Type u) [TopologicalSpace X] :
-    (TopologyByExample.FunctionallyHausdorffSpace X) → (TopologyByExample.CountableNetwork X) → (TopologyByExample.SubmetrizableSpace X) := @rule583 X _
+    (TopologyByExample.FunctionallyHausdorffSpace X) → (TopologyByExample.CountableNetwork X) → (TopologyByExample.SubmetrizableSpace X) := @rule612 X _
 
 -- p-space-gdelta-points-implies-discrete
-private theorem rule584 (X : Type u) [TopologicalSpace X] [TopologyByExample.PSpace X] (h2 : ∀ x : X, IsGδ ({x} : Set X)) :
+private theorem rule613 (X : Type u) [TopologicalSpace X] [TopologyByExample.PSpace X] (h2 : ∀ x : X, IsGδ ({x} : Set X)) :
     DiscreteTopology X :=
     TopologyByExample.discreteTopology_of_pSpace_of_gdeltaPoints h2
 
 /-- pi-Base T000510. -/
 public theorem T000510 (X : Type u) [TopologicalSpace X] :
-    (TopologyByExample.PSpace X) → (∀ x : X, IsGδ ({x} : Set X)) → (DiscreteTopology X) := @rule584 X _
+    (TopologyByExample.PSpace X) → (∀ x : X, IsGδ ({x} : Set X)) → (DiscreteTopology X) := @rule613 X _
 
 -- sober-implies-quasi-sober
-private theorem rule585 (X : Type u) [TopologicalSpace X] [TopologyByExample.SoberSpace X] :
+private theorem rule614 (X : Type u) [TopologicalSpace X] [TopologyByExample.SoberSpace X] :
     QuasiSober X :=
     inferInstance
 
 /-- pi-Base T000511. -/
 public theorem T000511 (X : Type u) [TopologicalSpace X] :
-    (TopologyByExample.SoberSpace X) → (QuasiSober X) := @rule585 X _
+    (TopologyByExample.SoberSpace X) → (QuasiSober X) := @rule614 X _
 
 /-- pi-Base T000512. -/
 public theorem T000512 (X : Type u) [TopologicalSpace X] :
-    (QuasiSober X) → (T0Space X) → (TopologyByExample.SoberSpace X) := @rule234 X _
+    (QuasiSober X) → (T0Space X) → (TopologyByExample.SoberSpace X) := @rule236 X _
 
 -- locally-finite-implies-quasi-sober
-private theorem rule586 (X : Type u) [TopologicalSpace X] [TopologyByExample.LocallyFiniteSpace X] :
+private theorem rule615 (X : Type u) [TopologicalSpace X] [TopologyByExample.LocallyFiniteSpace X] :
     QuasiSober X :=
     TopologyByExample.LocallyFiniteSpace.quasiSober
 
 /-- pi-Base T000513. -/
 public theorem T000513 (X : Type u) [TopologicalSpace X] :
-    (TopologyByExample.LocallyFiniteSpace X) → (QuasiSober X) := @rule586 X _
+    (TopologyByExample.LocallyFiniteSpace X) → (QuasiSober X) := @rule615 X _
 
 -- quasi-sober-hyperconnected-r0-implies-indiscrete
-private theorem rule587 (X : Type u) [TopologicalSpace X] [QuasiSober X] [PreirreducibleSpace X] [R0Space X] :
+private theorem rule616 (X : Type u) [TopologicalSpace X] [QuasiSober X] [PreirreducibleSpace X] [R0Space X] :
     IndiscreteTopology X :=
     TopologyByExample.indiscrete_of_quasiSober_preirreducible_r0
 
 /-- pi-Base T000514. -/
 public theorem T000514 (X : Type u) [TopologicalSpace X] :
-    (QuasiSober X) → (PreirreducibleSpace X) → (R0Space X) → (IndiscreteTopology X) := @rule587 X _
+    (QuasiSober X) → (PreirreducibleSpace X) → (R0Space X) → (IndiscreteTopology X) := @rule616 X _
 
 -- gdelta-space-p-space-implies-partition-topology
-private theorem rule588 (X : Type u) [TopologicalSpace X] [TopologyByExample.GDeltaSpace X] [TopologyByExample.PSpace X] :
+private theorem rule617 (X : Type u) [TopologicalSpace X] [TopologyByExample.GDeltaSpace X] [TopologyByExample.PSpace X] :
     TopologyByExample.PartitionTopologySpace X :=
     TopologyByExample.GDeltaSpace.partition
 
 /-- pi-Base T000515. -/
 public theorem T000515 (X : Type u) [TopologicalSpace X] :
-    (TopologyByExample.GDeltaSpace X) → (TopologyByExample.PSpace X) → (TopologyByExample.PartitionTopologySpace X) := @rule588 X _
+    (TopologyByExample.GDeltaSpace X) → (TopologyByExample.PSpace X) → (TopologyByExample.PartitionTopologySpace X) := @rule617 X _
 
 -- regular-t2-second-countable-implies-metrizable
-private theorem rule589 (X : Type u) [TopologicalSpace X] [RegularSpace X] [T2Space X] [SecondCountableTopology X] :
+private theorem rule618 (X : Type u) [TopologicalSpace X] [RegularSpace X] [T2Space X] [SecondCountableTopology X] :
     TopologicalSpace.MetrizableSpace X :=
     inferInstance
 
@@ -6109,19 +6361,19 @@ public theorem T000516 (X : Type u) [TopologicalSpace X] :
   intro h2
   have h3 : RegularSpace X := Classical.byContradiction fun h ↦ h (@rule44 X _ h1)
   have h4 : T2Space X := Classical.byContradiction fun h ↦ h (@rule45 X _ h1)
-  exact h2 (@rule589 X _ h3 h4 h0)
+  exact h2 (@rule618 X _ h3 h4 h0)
 
 -- weakly-locally-compact-r1-gdelta-space-implies-first-countable
-private theorem rule590 (X : Type u) [TopologicalSpace X] [WeaklyLocallyCompactSpace X] [R1Space X] [TopologyByExample.GDeltaSpace X] :
+private theorem rule619 (X : Type u) [TopologicalSpace X] [WeaklyLocallyCompactSpace X] [R1Space X] [TopologyByExample.GDeltaSpace X] :
     FirstCountableTopology X :=
     TopologyByExample.first_of_weak_r1_gdelta
 
 /-- pi-Base T000517. -/
 public theorem T000517 (X : Type u) [TopologicalSpace X] :
-    (WeaklyLocallyCompactSpace X) → (R1Space X) → (TopologyByExample.GDeltaSpace X) → (FirstCountableTopology X) := @rule590 X _
+    (WeaklyLocallyCompactSpace X) → (R1Space X) → (TopologyByExample.GDeltaSpace X) → (FirstCountableTopology X) := @rule619 X _
 
 -- well-based-gdelta-points-implies-first-countable
-private theorem rule591 (X : Type u) [TopologicalSpace X] (h1 : ∀ x : X, IsGδ ({x} : Set X)) [TopologyByExample.RadialMore.WellBased X] :
+private theorem rule620 (X : Type u) [TopologicalSpace X] (h1 : ∀ x : X, IsGδ ({x} : Set X)) [TopologyByExample.RadialMore.WellBased X] :
     FirstCountableTopology X :=
     TopologyByExample.SatD.wellBased_gdeltaPoints_firstCountable h1
 
@@ -6131,60 +6383,60 @@ public theorem T000518 (X : Type u) [TopologicalSpace X] :
   intro h0 h1
   apply Classical.byContradiction
   intro h2
-  exact h2 (@rule591 X _ h1 h0)
+  exact h2 (@rule620 X _ h1 h0)
 
 -- r1-implies-quasi-sober
-private theorem rule592 (X : Type u) [TopologicalSpace X] [R1Space X] :
+private theorem rule621 (X : Type u) [TopologicalSpace X] [R1Space X] :
     QuasiSober X :=
     inferInstance
 
 /-- pi-Base T000519. -/
 public theorem T000519 (X : Type u) [TopologicalSpace X] :
-    (R1Space X) → (QuasiSober X) := @rule592 X _
+    (R1Space X) → (QuasiSober X) := @rule621 X _
 
 -- submetrizable-implies-gdelta-diagonal
-private theorem rule593 (X : Type u) [TopologicalSpace X] [TopologyByExample.SubmetrizableSpace X] :
+private theorem rule622 (X : Type u) [TopologicalSpace X] [TopologyByExample.SubmetrizableSpace X] :
     IsGδ (Set.diagonal X) :=
     TopologyByExample.gdeltaDiagonal_of_submetrizable
 
 /-- pi-Base T000520. -/
 public theorem T000520 (X : Type u) [TopologicalSpace X] :
-    (TopologyByExample.SubmetrizableSpace X) → (IsGδ (Set.diagonal X)) := @rule593 X _
+    (TopologyByExample.SubmetrizableSpace X) → (IsGδ (Set.diagonal X)) := @rule622 X _
 
 -- locally-pseudometrizable-implies-quasi-sober
-private theorem rule594 (X : Type u) [TopologicalSpace X] [TopologyByExample.LocallyPseudoMetrizableSpace X] :
+private theorem rule623 (X : Type u) [TopologicalSpace X] [TopologyByExample.LocallyPseudoMetrizableSpace X] :
     QuasiSober X :=
     TopologyByExample.quasiSober_of_local_pseudo
 
 /-- pi-Base T000521. -/
 public theorem T000521 (X : Type u) [TopologicalSpace X] :
-    (TopologyByExample.LocallyPseudoMetrizableSpace X) → (QuasiSober X) := @rule594 X _
+    (TopologyByExample.LocallyPseudoMetrizableSpace X) → (QuasiSober X) := @rule623 X _
 
 -- linearly-orderable-connected-implies-locally-connected
-private theorem rule595 (X : Type u) [TopologicalSpace X] (h1 : ∃ o : LinearOrder X, @OrderTopology X _ o.toPreorder) [PreconnectedSpace X] :
+private theorem rule624 (X : Type u) [TopologicalSpace X] (h1 : ∃ o : LinearOrder X, @OrderTopology X _ o.toPreorder) [PreconnectedSpace X] :
     LocallyConnectedSpace X :=
     TopologyByExample.locallyConnectedSpace_of_exists_linearOrder h1
 
 /-- pi-Base T000522. -/
 public theorem T000522 (X : Type u) [TopologicalSpace X] :
-    (∃ o : LinearOrder X, @OrderTopology X _ o.toPreorder) → (PreconnectedSpace X) → (LocallyConnectedSpace X) := @rule595 X _
+    (∃ o : LinearOrder X, @OrderTopology X _ o.toPreorder) → (PreconnectedSpace X) → (LocallyConnectedSpace X) := @rule624 X _
 
 -- linearly-orderable-path-connected-implies-locally-path-connected
-private theorem rule596 (X : Type u) [TopologicalSpace X] (h1 : ∃ o : LinearOrder X, @OrderTopology X _ o.toPreorder) [TopologyByExample.PathPreconnectedSpace X] :
+private theorem rule625 (X : Type u) [TopologicalSpace X] (h1 : ∃ o : LinearOrder X, @OrderTopology X _ o.toPreorder) [TopologyByExample.PathPreconnectedSpace X] :
     LocallyPathConnectedSpace X :=
     TopologyByExample.locallyPathConnectedSpace_of_exists_linearOrder h1
 
 /-- pi-Base T000523. -/
 public theorem T000523 (X : Type u) [TopologicalSpace X] :
-    (∃ o : LinearOrder X, @OrderTopology X _ o.toPreorder) → (TopologyByExample.PathPreconnectedSpace X) → (LocallyPathConnectedSpace X) := @rule596 X _
+    (∃ o : LinearOrder X, @OrderTopology X _ o.toPreorder) → (TopologyByExample.PathPreconnectedSpace X) → (LocallyPathConnectedSpace X) := @rule625 X _
 
 -- completely-metrizable-implies-baire
-private theorem rule597 (X : Type u) [TopologicalSpace X] [TopologicalSpace.IsCompletelyMetrizableSpace X] :
+private theorem rule626 (X : Type u) [TopologicalSpace X] [TopologicalSpace.IsCompletelyMetrizableSpace X] :
     BaireSpace X :=
     TopologyByExample.baireSpace_of_isCompletelyMetrizableSpace
 
 -- completely-metrizable-not-scattered-implies-not-cardinality-less-than-c
-private theorem rule598 (X : Type u) [TopologicalSpace X] [TopologicalSpace.IsCompletelyMetrizableSpace X] (h2 : ¬(TopologyByExample.ScatteredSpace X)) :
+private theorem rule627 (X : Type u) [TopologicalSpace X] [TopologicalSpace.IsCompletelyMetrizableSpace X] (h2 : ¬(TopologyByExample.ScatteredSpace X)) :
     ¬(Cardinal.mk X < Cardinal.continuum) :=
     not_lt.mpr (TopologyByExample.continuum_le_cardinal_of_completelyMetrizable_not_scattered h2)
 
@@ -6192,11 +6444,11 @@ private theorem rule598 (X : Type u) [TopologicalSpace X] [TopologicalSpace.IsCo
 public theorem T000524 (X : Type u) [TopologicalSpace X] :
     (TopologicalSpace.IsCompletelyMetrizableSpace X) → (¬(TopologyByExample.HasIsolatedPoint X)) → (¬(IsEmpty X)) → (¬(Cardinal.mk X < Cardinal.continuum)) := by
   intro h0 h1 h2 h3
-  have h4 : BaireSpace X := Classical.byContradiction fun h ↦ h (@rule597 X _ h0)
-  have h5 : ¬ IsMeagre (Set.univ : Set X) := Classical.byContradiction fun h ↦ h (@rule190 X _ h4 (not_isEmpty_iff.mp h2))
+  have h4 : BaireSpace X := Classical.byContradiction fun h ↦ h (@rule626 X _ h0)
+  have h5 : ¬ IsMeagre (Set.univ : Set X) := Classical.byContradiction fun h ↦ h (@rule192 X _ h4 (not_isEmpty_iff.mp h2))
   have h6 : TopologicalSpace.MetrizableSpace X := Classical.byContradiction fun h ↦ h (@rule129 X _ h0)
-  have h7 : TopologyByExample.ScatteredSpace X := Classical.byContradiction fun h ↦ @rule598 X _ h0 h h3
-  have h8 : TopologyByExample.LocallyMetrizableSpace X := Classical.byContradiction fun h ↦ h (@rule241 X _ h6)
+  have h7 : TopologyByExample.ScatteredSpace X := Classical.byContradiction fun h ↦ @rule627 X _ h0 h h3
+  have h8 : TopologyByExample.LocallyMetrizableSpace X := Classical.byContradiction fun h ↦ h (@rule244 X _ h6)
   have h9 : TopologyByExample.LocallyHausdorffSpace X := Classical.byContradiction fun h ↦ h (@rule71 X _ h8)
   have h10 : T1Space X := Classical.byContradiction fun h ↦ h (@rule70 X _ h9)
   have h11 : ¬(Countable X) := fun h ↦ h1 (@rule59 X _ h h10 h5)
@@ -6204,10 +6456,10 @@ public theorem T000524 (X : Type u) [TopologicalSpace X] :
   have h13 : 4 ≤ Cardinal.mk X := Classical.byContradiction fun h ↦ h (@rule65 X h12)
   have h14 : 3 ≤ Cardinal.mk X := Classical.byContradiction fun h ↦ h (@rule57 X h13)
   have h15 : ¬(Subsingleton X) := fun h ↦ @rule58 X h14 h
-  exact h15 (@rule382 X _ h7 h1)
+  exact h15 (@rule399 X _ h7 h1)
 
 -- corson-compact-separable-implies-metrizable
-private theorem rule599 (X : Type u) [TopologicalSpace X] [TopologyByExample.CorsonCompactSpace X] [TopologicalSpace.SeparableSpace X] :
+private theorem rule628 (X : Type u) [TopologicalSpace X] [TopologyByExample.CorsonCompactSpace X] [TopologicalSpace.SeparableSpace X] :
     TopologicalSpace.MetrizableSpace X :=
     TopologyByExample.CompactHausdorff.corsonCompact_separable_metrizable
 
@@ -6217,19 +6469,19 @@ public theorem T000525 (X : Type u) [TopologicalSpace X] :
   intro h0 h1
   apply Classical.byContradiction
   intro h2
-  exact h2 (@rule599 X _ h1 h0)
+  exact h2 (@rule628 X _ h1 h0)
 
 /-- pi-Base T000526. -/
 public theorem T000526 (X : Type u) [TopologicalSpace X] :
     (LocallyPathConnectedSpace X) → (TopologyByExample.LocallyHausdorffSpace X) → (TopologyByExample.EmbeddedArcs.Local X) := @rule136 X _
 
 -- compact-open-basis-implies-locally-compact
-private theorem rule600 (X : Type u) [TopologicalSpace X] [PrespectralSpace X] :
+private theorem rule629 (X : Type u) [TopologicalSpace X] [PrespectralSpace X] :
     LocallyCompactSpace X :=
     inferInstance
 
 -- spectral-implies-compact-open-basis
-private theorem rule601 (X : Type u) [TopologicalSpace X] [SpectralSpace X] :
+private theorem rule630 (X : Type u) [TopologicalSpace X] [SpectralSpace X] :
     PrespectralSpace X :=
     TopologyByExample.Spectral.prespectral
 
@@ -6239,26 +6491,21 @@ public theorem T000527 (X : Type u) [TopologicalSpace X] :
   intro h0
   apply Classical.byContradiction
   intro h1
-  have h2 : ¬(PrespectralSpace X) := fun h ↦ h1 (@rule600 X _ h)
-  exact h2 (@rule601 X _ h0)
-
--- compact-sober-coherent-compact-open-basis-implies-spectral
-private theorem rule602 (X : Type u) [TopologicalSpace X] [CompactSpace X] [TopologyByExample.SoberSpace X] [TopologyByExample.CoherentSpace X] [PrespectralSpace X] :
-    SpectralSpace X :=
-    TopologyByExample.Spectral.of_coherent
+  have h2 : ¬(PrespectralSpace X) := fun h ↦ h1 (@rule629 X _ h)
+  exact h2 (@rule630 X _ h0)
 
 -- noetherian-implies-coherent
-private theorem rule603 (X : Type u) [TopologicalSpace X] [TopologicalSpace.NoetherianSpace X] :
+private theorem rule631 (X : Type u) [TopologicalSpace X] [TopologicalSpace.NoetherianSpace X] :
     TopologyByExample.CoherentSpace X :=
     TopologyByExample.coherentSpace_of_noetherianSpace
 
 -- noetherian-implies-compact
-private theorem rule604 (X : Type u) [TopologicalSpace X] [TopologicalSpace.NoetherianSpace X] :
+private theorem rule632 (X : Type u) [TopologicalSpace X] [TopologicalSpace.NoetherianSpace X] :
     CompactSpace X :=
     inferInstance
 
 -- noetherian-implies-compact-open-basis
-private theorem rule605 (X : Type u) [TopologicalSpace X] [TopologicalSpace.NoetherianSpace X] :
+private theorem rule633 (X : Type u) [TopologicalSpace X] [TopologicalSpace.NoetherianSpace X] :
     PrespectralSpace X :=
     inferInstance
 
@@ -6268,57 +6515,57 @@ public theorem T000528 (X : Type u) [TopologicalSpace X] :
   intro h0 h1
   apply Classical.byContradiction
   intro h2
-  have h3 : TopologyByExample.CoherentSpace X := Classical.byContradiction fun h ↦ h (@rule603 X _ h0)
-  have h4 : CompactSpace X := Classical.byContradiction fun h ↦ h (@rule604 X _ h0)
-  have h5 : ¬(PrespectralSpace X) := fun h ↦ h2 (@rule602 X _ h4 h1 h3 h)
-  exact h5 (@rule605 X _ h0)
+  have h3 : TopologyByExample.CoherentSpace X := Classical.byContradiction fun h ↦ h (@rule631 X _ h0)
+  have h4 : CompactSpace X := Classical.byContradiction fun h ↦ h (@rule632 X _ h0)
+  have h5 : ¬(PrespectralSpace X) := fun h ↦ h2 (@rule541 X _ h4 h1 h3 h)
+  exact h5 (@rule633 X _ h0)
 
 -- conditions-imply-stone-space
-private theorem rule606 (X : Type u) [TopologicalSpace X] [CompactSpace X] [T2Space X] [TotallyDisconnectedSpace X] :
+private theorem rule634 (X : Type u) [TopologicalSpace X] [CompactSpace X] [T2Space X] [TotallyDisconnectedSpace X] :
     CompactSpace X ∧ T2Space X ∧ TotallyDisconnectedSpace X :=
     TopologyByExample.PropertyCombinations.StoneSpace.intro
 
 /-- pi-Base T000529. -/
 public theorem T000529 (X : Type u) [TopologicalSpace X] :
-    (CompactSpace X) → (T2Space X) → (TotallyDisconnectedSpace X) → (CompactSpace X ∧ T2Space X ∧ TotallyDisconnectedSpace X) := @rule606 X _
+    (CompactSpace X) → (T2Space X) → (TotallyDisconnectedSpace X) → (CompactSpace X ∧ T2Space X ∧ TotallyDisconnectedSpace X) := @rule634 X _
 
 -- compact-open-basis-regular-implies-zero-dimensional
-private theorem rule607 (X : Type u) [TopologicalSpace X] [PrespectralSpace X] [RegularSpace X] :
+private theorem rule635 (X : Type u) [TopologicalSpace X] [PrespectralSpace X] [RegularSpace X] :
     ZeroDimensionalSpace X :=
     TopologyByExample.SampleTrivialResolutions.zeroDimensional_of_prespectral_regular
 
 -- dieudonne-complete-implies-completely-regular
-private theorem rule608 (X : Type u) [TopologicalSpace X] [TopologyByExample.DieudonneCompleteSpace X] :
+private theorem rule636 (X : Type u) [TopologicalSpace X] [TopologyByExample.DieudonneCompleteSpace X] :
     CompletelyRegularSpace X :=
     TopologyByExample.completelyRegular_of_dieudonneComplete
 
 -- hemicompact-zero-dimensional-implies-ultranormal
-private theorem rule609 (X : Type u) [TopologicalSpace X] [TopologyByExample.CompactTests.Hemicompact X] [ZeroDimensionalSpace X] :
+private theorem rule637 (X : Type u) [TopologicalSpace X] [TopologyByExample.CompactTests.Hemicompact X] [ZeroDimensionalSpace X] :
     TopologyByExample.UltranormalSpace X :=
     Classical.byContradiction (fun hn ↦ @TopologyByExample.ForbiddenTriples.T298 _ _ inferInstance hn inferInstance)
 
 -- k-omega-3-space-ultraparacompact-implies-totally-separated
-private theorem rule610 (X : Type u) [TopologicalSpace X] (h1 : TopologyByExample.CompactTests.KOmega true X) [TopologyByExample.UltraparacompactSpace X] :
+private theorem rule638 (X : Type u) [TopologicalSpace X] (h1 : TopologyByExample.CompactTests.KOmega true X) [TopologyByExample.UltraparacompactSpace X] :
     TotallySeparatedSpace X :=
     Classical.byContradiction (fun hn ↦ @TopologyByExample.ForbiddenTriples.T815 _ _ h1 hn inferInstance)
 
 -- paracompact-t2-implies-dieudonne-complete
-private theorem rule611 (X : Type u) [TopologicalSpace X] [ParacompactSpace X] [T2Space X] :
+private theorem rule639 (X : Type u) [TopologicalSpace X] [ParacompactSpace X] [T2Space X] :
     TopologyByExample.DieudonneCompleteSpace X :=
     TopologyByExample.SatC.dieudonneComplete_of_paracompact_t2
 
 -- paracompact-ultranormal-implies-ultraparacompact
-private theorem rule612 (X : Type u) [TopologicalSpace X] [ParacompactSpace X] [TopologyByExample.UltranormalSpace X] :
+private theorem rule640 (X : Type u) [TopologicalSpace X] [ParacompactSpace X] [TopologyByExample.UltranormalSpace X] :
     TopologyByExample.UltraparacompactSpace X :=
     TopologyByExample.ultraparacompact_of_ultranormal
 
 -- sober-implies-well-filtered
-private theorem rule613 (X : Type u) [TopologicalSpace X] [TopologyByExample.SoberSpace X] :
+private theorem rule641 (X : Type u) [TopologicalSpace X] [TopologyByExample.SoberSpace X] :
     TopologyByExample.WellFilteredSpace X :=
     TopologyByExample.wellFilteredSpace_of_soberSpace
 
 -- spectral-implies-coherent
-private theorem rule614 (X : Type u) [TopologicalSpace X] [SpectralSpace X] :
+private theorem rule642 (X : Type u) [TopologicalSpace X] [SpectralSpace X] :
     TopologyByExample.CoherentSpace X :=
     TopologyByExample.Spectral.coherent
 
@@ -6328,44 +6575,44 @@ public theorem T000530 (X : Type u) [TopologicalSpace X] :
   intro h0 h1
   apply Classical.byContradiction
   intro h2
-  have h3 : TopologyByExample.CoherentSpace X := Classical.byContradiction fun h ↦ h (@rule614 X _ h0)
-  have h4 : CompactSpace X := Classical.byContradiction fun h ↦ h (@rule404 X _ h0)
-  have h5 : TopologyByExample.CompactTests.KOmega false X := Classical.byContradiction fun h ↦ h (@rule416 X _ h4)
+  have h3 : TopologyByExample.CoherentSpace X := Classical.byContradiction fun h ↦ h (@rule642 X _ h0)
+  have h4 : CompactSpace X := Classical.byContradiction fun h ↦ h (@rule420 X _ h0)
+  have h5 : TopologyByExample.CompactTests.KOmega false X := Classical.byContradiction fun h ↦ h (@rule318 X _ h4)
   have h6 : ParacompactSpace X := Classical.byContradiction fun h ↦ h (@rule15 X _ h4)
-  have h7 : TopologyByExample.CompactTests.Hemicompact X := Classical.byContradiction fun h ↦ h (@rule394 X _ h5)
-  have h8 : PrespectralSpace X := Classical.byContradiction fun h ↦ h (@rule601 X _ h0)
-  have h9 : LocallyCompactSpace X := Classical.byContradiction fun h ↦ h (@rule600 X _ h8)
-  have h10 : TopologyByExample.SoberSpace X := Classical.byContradiction fun h ↦ h (@rule237 X _ h0)
-  have h11 : TopologyByExample.WellFilteredSpace X := Classical.byContradiction fun h ↦ h (@rule613 X _ h10)
-  have h12 : T2Space X := Classical.byContradiction fun h ↦ h (@rule574 X _ h1 h11 h3 h9)
-  have h13 : ¬(TotallyDisconnectedSpace X) := fun h ↦ h2 (@rule606 X _ h4 h12 h)
-  have h14 : TopologyByExample.DieudonneCompleteSpace X := Classical.byContradiction fun h ↦ h (@rule611 X _ h6 h12)
-  have h15 : CompletelyRegularSpace X := Classical.byContradiction fun h ↦ h (@rule608 X _ h14)
+  have h7 : TopologyByExample.CompactTests.Hemicompact X := Classical.byContradiction fun h ↦ h (@rule330 X _ h5)
+  have h8 : PrespectralSpace X := Classical.byContradiction fun h ↦ h (@rule630 X _ h0)
+  have h9 : LocallyCompactSpace X := Classical.byContradiction fun h ↦ h (@rule629 X _ h8)
+  have h10 : TopologyByExample.SoberSpace X := Classical.byContradiction fun h ↦ h (@rule239 X _ h0)
+  have h11 : TopologyByExample.WellFilteredSpace X := Classical.byContradiction fun h ↦ h (@rule641 X _ h10)
+  have h12 : T2Space X := Classical.byContradiction fun h ↦ h (@rule603 X _ h1 h11 h3 h9)
+  have h13 : ¬(TotallyDisconnectedSpace X) := fun h ↦ h2 (@rule634 X _ h4 h12 h)
+  have h14 : TopologyByExample.DieudonneCompleteSpace X := Classical.byContradiction fun h ↦ h (@rule639 X _ h6 h12)
+  have h15 : CompletelyRegularSpace X := Classical.byContradiction fun h ↦ h (@rule636 X _ h14)
   have h16 : RegularSpace X := Classical.byContradiction fun h ↦ h (@rule50 X _ h15)
-  have h17 : ZeroDimensionalSpace X := Classical.byContradiction fun h ↦ h (@rule607 X _ h8 h16)
-  have h18 : TopologyByExample.UltranormalSpace X := Classical.byContradiction fun h ↦ h (@rule609 X _ h7 h17)
-  have h19 : TopologyByExample.UltraparacompactSpace X := Classical.byContradiction fun h ↦ h (@rule612 X _ h6 h18)
-  have h20 : TopologyByExample.CompactTests.KOneHausdorff X := Classical.byContradiction fun h ↦ h (@rule294 X _ h12)
-  have h21 : TopologyByExample.CompactTests.KOmega true X := Classical.byContradiction fun h ↦ h (@rule525 X _ h5 h20)
-  have h22 : TotallySeparatedSpace X := Classical.byContradiction fun h ↦ h (@rule610 X _ h21 h19)
+  have h17 : ZeroDimensionalSpace X := Classical.byContradiction fun h ↦ h (@rule635 X _ h8 h16)
+  have h18 : TopologyByExample.UltranormalSpace X := Classical.byContradiction fun h ↦ h (@rule637 X _ h7 h17)
+  have h19 : TopologyByExample.UltraparacompactSpace X := Classical.byContradiction fun h ↦ h (@rule640 X _ h6 h18)
+  have h20 : TopologyByExample.CompactTests.KOneHausdorff X := Classical.byContradiction fun h ↦ h (@rule298 X _ h12)
+  have h21 : TopologyByExample.CompactTests.KOmega true X := Classical.byContradiction fun h ↦ h (@rule550 X _ h5 h20)
+  have h22 : TotallySeparatedSpace X := Classical.byContradiction fun h ↦ h (@rule638 X _ h21 h19)
   exact h13 (@rule93 X _ h22)
 
 -- stone-space-implies-spectral
-private theorem rule615 (X : Type u) [TopologicalSpace X] (h1 : CompactSpace X ∧ T2Space X ∧ TotallyDisconnectedSpace X) :
+private theorem rule643 (X : Type u) [TopologicalSpace X] (h1 : CompactSpace X ∧ T2Space X ∧ TotallyDisconnectedSpace X) :
     SpectralSpace X :=
     TopologyByExample.Spectral.of_stone h1
 
 /-- pi-Base T000531. -/
 public theorem T000531 (X : Type u) [TopologicalSpace X] :
-    (CompactSpace X ∧ T2Space X ∧ TotallyDisconnectedSpace X) → (SpectralSpace X) := @rule615 X _
+    (CompactSpace X ∧ T2Space X ∧ TotallyDisconnectedSpace X) → (SpectralSpace X) := @rule643 X _
 
 -- stone-space-implies-compact
-private theorem rule616 (X : Type u) [TopologicalSpace X] (h1 : CompactSpace X ∧ T2Space X ∧ TotallyDisconnectedSpace X) :
+private theorem rule644 (X : Type u) [TopologicalSpace X] (h1 : CompactSpace X ∧ T2Space X ∧ TotallyDisconnectedSpace X) :
     CompactSpace X :=
     TopologyByExample.PropertyCombinations.StoneSpace.toCompact h1
 
 -- stone-space-implies-t2
-private theorem rule617 (X : Type u) [TopologicalSpace X] (h1 : CompactSpace X ∧ T2Space X ∧ TotallyDisconnectedSpace X) :
+private theorem rule645 (X : Type u) [TopologicalSpace X] (h1 : CompactSpace X ∧ T2Space X ∧ TotallyDisconnectedSpace X) :
     T2Space X :=
     TopologyByExample.PropertyCombinations.StoneSpace.toT2 h1
 
@@ -6375,55 +6622,55 @@ public theorem T000532 (X : Type u) [TopologicalSpace X] :
   intro h0
   apply Classical.byContradiction
   intro h1
-  have h2 : CompactSpace X := Classical.byContradiction fun h ↦ h (@rule616 X _ h0)
-  have h3 : TopologyByExample.CompactTests.KOmega false X := Classical.byContradiction fun h ↦ h (@rule416 X _ h2)
+  have h2 : CompactSpace X := Classical.byContradiction fun h ↦ h (@rule644 X _ h0)
+  have h3 : TopologyByExample.CompactTests.KOmega false X := Classical.byContradiction fun h ↦ h (@rule318 X _ h2)
   have h4 : ParacompactSpace X := Classical.byContradiction fun h ↦ h (@rule15 X _ h2)
-  have h5 : TopologyByExample.CompactTests.Hemicompact X := Classical.byContradiction fun h ↦ h (@rule394 X _ h3)
-  have h6 : SpectralSpace X := Classical.byContradiction fun h ↦ h (@rule615 X _ h0)
-  have h7 : PrespectralSpace X := Classical.byContradiction fun h ↦ h (@rule601 X _ h6)
-  have h8 : T2Space X := Classical.byContradiction fun h ↦ h (@rule617 X _ h0)
-  have h9 : TopologyByExample.DieudonneCompleteSpace X := Classical.byContradiction fun h ↦ h (@rule611 X _ h4 h8)
-  have h10 : CompletelyRegularSpace X := Classical.byContradiction fun h ↦ h (@rule608 X _ h9)
+  have h5 : TopologyByExample.CompactTests.Hemicompact X := Classical.byContradiction fun h ↦ h (@rule330 X _ h3)
+  have h6 : SpectralSpace X := Classical.byContradiction fun h ↦ h (@rule643 X _ h0)
+  have h7 : PrespectralSpace X := Classical.byContradiction fun h ↦ h (@rule630 X _ h6)
+  have h8 : T2Space X := Classical.byContradiction fun h ↦ h (@rule645 X _ h0)
+  have h9 : TopologyByExample.DieudonneCompleteSpace X := Classical.byContradiction fun h ↦ h (@rule639 X _ h4 h8)
+  have h10 : CompletelyRegularSpace X := Classical.byContradiction fun h ↦ h (@rule636 X _ h9)
   have h11 : RegularSpace X := Classical.byContradiction fun h ↦ h (@rule50 X _ h10)
-  have h12 : ZeroDimensionalSpace X := Classical.byContradiction fun h ↦ h (@rule607 X _ h7 h11)
-  have h13 : TopologyByExample.UltranormalSpace X := Classical.byContradiction fun h ↦ h (@rule609 X _ h5 h12)
-  have h14 : TopologyByExample.UltraparacompactSpace X := Classical.byContradiction fun h ↦ h (@rule612 X _ h4 h13)
-  have h15 : ¬(TopologyByExample.CompactTests.KOmega true X) := fun h ↦ h1 (@rule610 X _ h h14)
-  have h16 : ¬(TopologyByExample.CompactTests.KOneHausdorff X) := fun h ↦ h15 (@rule525 X _ h3 h)
-  exact h16 (@rule294 X _ h8)
+  have h12 : ZeroDimensionalSpace X := Classical.byContradiction fun h ↦ h (@rule635 X _ h7 h11)
+  have h13 : TopologyByExample.UltranormalSpace X := Classical.byContradiction fun h ↦ h (@rule637 X _ h5 h12)
+  have h14 : TopologyByExample.UltraparacompactSpace X := Classical.byContradiction fun h ↦ h (@rule640 X _ h4 h13)
+  have h15 : ¬(TopologyByExample.CompactTests.KOmega true X) := fun h ↦ h1 (@rule638 X _ h h14)
+  have h16 : ¬(TopologyByExample.CompactTests.KOneHausdorff X) := fun h ↦ h15 (@rule550 X _ h3 h)
+  exact h16 (@rule298 X _ h8)
 
 -- aleph-zero-space-core-compact-implies-polish
-private theorem rule618 (X : Type u) [TopologicalSpace X] (h1 : (RegularSpace X ∧ T2Space X) ∧ TopologyByExample.CountableKNetwork X) [TopologyByExample.CoreCompactSpace X] :
+private theorem rule646 (X : Type u) [TopologicalSpace X] (h1 : (RegularSpace X ∧ T2Space X) ∧ TopologyByExample.CountableKNetwork X) [TopologyByExample.CoreCompactSpace X] :
     TopologicalSpace.SeparableSpace X ∧ TopologicalSpace.IsCompletelyMetrizableSpace X :=
     Classical.byContradiction (fun hn ↦ @TopologyByExample.ForbiddenTriples.T106 _ _ h1 inferInstance hn)
 
 -- hemicompact-submetrizable-implies-countable-k-network
-private theorem rule619 (X : Type u) [TopologicalSpace X] [TopologyByExample.CompactTests.Hemicompact X] [TopologyByExample.SubmetrizableSpace X] :
+private theorem rule647 (X : Type u) [TopologicalSpace X] [TopologyByExample.CompactTests.Hemicompact X] [TopologyByExample.SubmetrizableSpace X] :
     TopologyByExample.CountableKNetwork X :=
     TopologyByExample.CountableKNetwork.of_hemicompact_submetrizable
 
 -- lindelof-developable-implies-second-countable
-private theorem rule620 (X : Type u) [TopologicalSpace X] [LindelofSpace X] [TopologyByExample.Develop.Developable X] :
+private theorem rule648 (X : Type u) [TopologicalSpace X] [LindelofSpace X] [TopologyByExample.Develop.Developable X] :
     SecondCountableTopology X :=
     TopologyByExample.Develop.second_countable
 
 -- locally-compact-implies-core-compact
-private theorem rule621 (X : Type u) [TopologicalSpace X] [LocallyCompactSpace X] :
+private theorem rule649 (X : Type u) [TopologicalSpace X] [LocallyCompactSpace X] :
     TopologyByExample.CoreCompactSpace X :=
     TopologyByExample.coreCompactSpace_of_locallyCompactSpace
 
 -- metrizable-implies-developable
-private theorem rule622 (X : Type u) [TopologicalSpace X] [TopologicalSpace.MetrizableSpace X] :
+private theorem rule650 (X : Type u) [TopologicalSpace X] [TopologicalSpace.MetrizableSpace X] :
     TopologyByExample.Develop.Developable X :=
     TopologyByExample.Develop.metric
 
 -- regular-t0-countable-network-implies-separable-compression
-private theorem rule623 (X : Type u) [TopologicalSpace X] [RegularSpace X] [T0Space X] [TopologyByExample.CountableNetwork X] :
+private theorem rule651 (X : Type u) [TopologicalSpace X] [RegularSpace X] [T0Space X] [TopologyByExample.CountableNetwork X] :
     TopologyByExample.SeparableCompression X :=
     Classical.byContradiction (fun hn ↦ @TopologyByExample.ForbiddenTriples.c7_1 _ _ inferInstance inferInstance inferInstance hn)
 
 -- t2-hereditarily-lindelof-implies-gdelta-points
-private theorem rule624 (X : Type u) [TopologicalSpace X] [T2Space X] [HereditarilyLindelofSpace X] :
+private theorem rule652 (X : Type u) [TopologicalSpace X] [T2Space X] [HereditarilyLindelofSpace X] :
     ∀ x : X, IsGδ ({x} : Set X) :=
     TopologyByExample.Cardinals.gdelta_points_of_hereditarilyLindelof
 
@@ -6433,29 +6680,29 @@ public theorem T000533 (X : Type u) [TopologicalSpace X] :
   intro h0 h1 h2
   apply Classical.byContradiction
   intro h3
-  have h4 : HereditarilyLindelofSpace X := Classical.byContradiction fun h ↦ h (@rule334 X _ h0)
-  have h5 : LindelofSpace X := Classical.byContradiction fun h ↦ h (@rule329 X _ h4)
-  have h6 : ¬(TopologyByExample.Develop.Developable X) := fun h ↦ h3 (@rule620 X _ h5 h)
+  have h4 : HereditarilyLindelofSpace X := Classical.byContradiction fun h ↦ h (@rule349 X _ h0)
+  have h5 : LindelofSpace X := Classical.byContradiction fun h ↦ h (@rule344 X _ h4)
+  have h6 : ¬(TopologyByExample.Develop.Developable X) := fun h ↦ h3 (@rule648 X _ h5 h)
   have h7 : SigmaCompactSpace X := Classical.byContradiction fun h ↦ h (@rule100 X _ h5 h1)
-  have h8 : ¬(TopologicalSpace.MetrizableSpace X) := fun h ↦ h6 (@rule622 X _ h)
+  have h8 : ¬(TopologicalSpace.MetrizableSpace X) := fun h ↦ h6 (@rule650 X _ h)
   have h9 : ¬(TopologicalSpace.IsCompletelyMetrizableSpace X) := fun h ↦ h8 (@rule129 X _ h)
-  have h10 : ¬(TopologicalSpace.SeparableSpace X ∧ TopologicalSpace.IsCompletelyMetrizableSpace X) := fun h ↦ h9 (@rule258 X _ h)
-  have h11 : ∀ x : X, IsGδ ({x} : Set X) := Classical.byContradiction fun h ↦ h (@rule624 X _ h2 h4)
+  have h10 : ¬(TopologicalSpace.SeparableSpace X ∧ TopologicalSpace.IsCompletelyMetrizableSpace X) := fun h ↦ h9 (@rule261 X _ h)
+  have h11 : ∀ x : X, IsGδ ({x} : Set X) := Classical.byContradiction fun h ↦ h (@rule652 X _ h2 h4)
   have h12 : T1Space X := Classical.byContradiction fun h ↦ h (@rule81 X _ h11)
   have h13 : T0Space X := Classical.byContradiction fun h ↦ h (@rule174 X _ h12)
   have h14 : RegularSpace X := Classical.byContradiction fun h ↦ h (@rule34 X _ h2 h1)
   have h15 : RegularSpace X ∧ T2Space X := Classical.byContradiction fun h ↦ h (@rule36 X _ h14 h2)
-  have h16 : TopologyByExample.SeparableCompression X := Classical.byContradiction fun h ↦ h (@rule623 X _ h14 h13 h0)
-  have h17 : LocallyCompactSpace X := Classical.byContradiction fun h ↦ h (@rule323 X _ h14 h1)
-  have h18 : TopologyByExample.CoreCompactSpace X := Classical.byContradiction fun h ↦ h (@rule621 X _ h17)
-  have h19 : ¬((RegularSpace X ∧ T2Space X) ∧ TopologyByExample.CountableKNetwork X) := fun h ↦ h10 (@rule618 X _ h h18)
+  have h16 : TopologyByExample.SeparableCompression X := Classical.byContradiction fun h ↦ h (@rule651 X _ h14 h13 h0)
+  have h17 : LocallyCompactSpace X := Classical.byContradiction fun h ↦ h (@rule338 X _ h14 h1)
+  have h18 : TopologyByExample.CoreCompactSpace X := Classical.byContradiction fun h ↦ h (@rule649 X _ h17)
+  have h19 : ¬((RegularSpace X ∧ T2Space X) ∧ TopologyByExample.CountableKNetwork X) := fun h ↦ h10 (@rule646 X _ h h18)
   have h20 : ¬(TopologyByExample.CountableKNetwork X) := fun h ↦ h19 (@rule179 X _ h15 h)
-  have h21 : TopologyByExample.SubmetrizableSpace X := Classical.byContradiction fun h ↦ h (@rule486 X _ h16)
-  have h22 : ¬(TopologyByExample.CompactTests.Hemicompact X) := fun h ↦ h20 (@rule619 X _ h h21)
+  have h21 : TopologyByExample.SubmetrizableSpace X := Classical.byContradiction fun h ↦ h (@rule501 X _ h16)
+  have h22 : ¬(TopologyByExample.CompactTests.Hemicompact X) := fun h ↦ h20 (@rule647 X _ h h21)
   exact h22 (@rule6 X _ h1 h7)
 
 -- submetrizable-countably-compact-implies-metrizable
-private theorem rule625 (X : Type u) [TopologicalSpace X] [TopologyByExample.SubmetrizableSpace X] [CountablyCompactSpace X] :
+private theorem rule653 (X : Type u) [TopologicalSpace X] [TopologyByExample.SubmetrizableSpace X] [CountablyCompactSpace X] :
     TopologicalSpace.MetrizableSpace X :=
     TopologyByExample.metrizableSpace_of_submetrizableSpace_of_countablyCompactSpace
 
@@ -6465,158 +6712,166 @@ public theorem T000534 (X : Type u) [TopologicalSpace X] :
   intro h0 h1
   apply Classical.byContradiction
   intro h2
-  exact h2 (@rule625 X _ h1 h0)
+  exact h2 (@rule653 X _ h1 h0)
 
 -- locally-n-euclidean-implies-locally-euclidean
-private theorem rule626 (X : Type u) [TopologicalSpace X] (h1 : TopologyByExample.LocalModels.Fixed false X) :
+private theorem rule654 (X : Type u) [TopologicalSpace X] (h1 : TopologyByExample.LocalModels.Fixed false X) :
     TopologyByExample.LocalModels.Variable false X :=
     TopologyByExample.LocalModels.Fixed.variable h1
 
 /-- pi-Base T000535. -/
 public theorem T000535 (X : Type u) [TopologicalSpace X] :
-    (TopologyByExample.LocalModels.Fixed false X) → (TopologyByExample.LocalModels.Variable false X) := @rule626 X _
+    (TopologyByExample.LocalModels.Fixed false X) → (TopologyByExample.LocalModels.Variable false X) := @rule654 X _
+
+-- locally-euclidean-connected-implies-locally-n-euclidean
+private theorem rule655 (X : Type u) [TopologicalSpace X] (h1 : TopologyByExample.LocalModels.Variable false X) [PreconnectedSpace X] :
+    TopologyByExample.LocalModels.Fixed false X :=
+    TopologyByExample.LocalModels.fixedConnected h1
+
+/-- pi-Base T000536. -/
+public theorem T000536 (X : Type u) [TopologicalSpace X] :
+    (TopologyByExample.LocalModels.Variable false X) → (PreconnectedSpace X) → (TopologyByExample.LocalModels.Fixed false X) := @rule655 X _
 
 -- locally-euclidean-half-space-homogeneous-implies-locally-n-euclidean
-private theorem rule627 (X : Type u) [TopologicalSpace X] (h1 : TopologyByExample.LocalModels.Variable true X) [TopologyByExample.HomogeneousSpace X] :
+private theorem rule656 (X : Type u) [TopologicalSpace X] (h1 : TopologyByExample.LocalModels.Variable true X) [TopologyByExample.HomogeneousSpace X] :
     TopologyByExample.LocalModels.Fixed false X :=
     TopologyByExample.LocalModels.Variable.fixed_of_homogeneous h1
 
 /-- pi-Base T000537. -/
 public theorem T000537 (X : Type u) [TopologicalSpace X] :
-    (TopologyByExample.LocalModels.Variable true X) → (TopologyByExample.HomogeneousSpace X) → (TopologyByExample.LocalModels.Fixed false X) := @rule627 X _
+    (TopologyByExample.LocalModels.Variable true X) → (TopologyByExample.HomogeneousSpace X) → (TopologyByExample.LocalModels.Fixed false X) := @rule656 X _
 
 -- pseudoradial-sequentially-discrete-implies-p-space
-private theorem rule628 (X : Type u) [TopologicalSpace X] [TopologyByExample.RadialMore.Pseudo X] [TopologyByExample.SequentiallyDiscreteSpace X] :
+private theorem rule657 (X : Type u) [TopologicalSpace X] [TopologyByExample.RadialMore.Pseudo X] [TopologyByExample.SequentiallyDiscreteSpace X] :
     TopologyByExample.PSpace X :=
     TopologyByExample.SequenceLimits.pspace
 
 /-- pi-Base T000538. -/
 public theorem T000538 (X : Type u) [TopologicalSpace X] :
-    (TopologyByExample.RadialMore.Pseudo X) → (TopologyByExample.SequentiallyDiscreteSpace X) → (TopologyByExample.PSpace X) := @rule628 X _
+    (TopologyByExample.RadialMore.Pseudo X) → (TopologyByExample.SequentiallyDiscreteSpace X) → (TopologyByExample.PSpace X) := @rule657 X _
 
 -- go-space-extremally-disconnected-implies-discrete
-private theorem rule629 (X : Type u) [TopologicalSpace X] [TopologyByExample.GeneralizedOrderedSpace X] [ExtremallyDisconnected X] :
+private theorem rule658 (X : Type u) [TopologicalSpace X] [TopologyByExample.GeneralizedOrderedSpace X] [ExtremallyDisconnected X] :
     DiscreteTopology X :=
     TopologyByExample.GeneralizedOrderedSpace.discrete_of_extremallyDisconnected
 
 /-- pi-Base T000539. -/
 public theorem T000539 (X : Type u) [TopologicalSpace X] :
-    (TopologyByExample.GeneralizedOrderedSpace X) → (ExtremallyDisconnected X) → (DiscreteTopology X) := @rule629 X _
+    (TopologyByExample.GeneralizedOrderedSpace X) → (ExtremallyDisconnected X) → (DiscreteTopology X) := @rule658 X _
 
 /-- pi-Base T000540. -/
 public theorem T000540 (X : Type u) [TopologicalSpace X] :
-    (T2Space X) → (HereditarilyLindelofSpace X) → (∀ x : X, IsGδ ({x} : Set X)) := @rule624 X _
+    (T2Space X) → (HereditarilyLindelofSpace X) → (∀ x : X, IsGδ ({x} : Set X)) := @rule652 X _
 
 /-- pi-Base T000541. -/
 public theorem T000541 (X : Type u) [TopologicalSpace X] :
-    (TopologyByExample.PathPreconnectedSpace X) → (TopologyByExample.RadialMore.SigmaConnected X) := @rule393 X _
+    (TopologyByExample.PathPreconnectedSpace X) → (TopologyByExample.RadialMore.SigmaConnected X) := @rule410 X _
 
 -- shrinking-implies-normal
-private theorem rule630 (X : Type u) [TopologicalSpace X] [TopologyByExample.ShrinkingSpace X] :
+private theorem rule659 (X : Type u) [TopologicalSpace X] [TopologyByExample.ShrinkingSpace X] :
     NormalSpace X :=
     TopologyByExample.normal_of_shrinking
 
 /-- pi-Base T000542. -/
 public theorem T000542 (X : Type u) [TopologicalSpace X] :
-    (TopologyByExample.ShrinkingSpace X) → (NormalSpace X) := @rule630 X _
+    (TopologyByExample.ShrinkingSpace X) → (NormalSpace X) := @rule659 X _
 
 -- shrinking-implies-countably-paracompact
-private theorem rule631 (X : Type u) [TopologicalSpace X] [TopologyByExample.ShrinkingSpace X] :
+private theorem rule660 (X : Type u) [TopologicalSpace X] [TopologyByExample.ShrinkingSpace X] :
     TopologyByExample.CountablyParacompactSpace X :=
     TopologyByExample.countably_paracompact_of_shrinking
 
 /-- pi-Base T000543. -/
 public theorem T000543 (X : Type u) [TopologicalSpace X] :
-    (TopologyByExample.ShrinkingSpace X) → (TopologyByExample.CountablyParacompactSpace X) := @rule631 X _
+    (TopologyByExample.ShrinkingSpace X) → (TopologyByExample.CountablyParacompactSpace X) := @rule660 X _
 
 -- metacompact-implies-submetacompact
-private theorem rule632 (X : Type u) [TopologicalSpace X] [TopologyByExample.MetacompactSpace X] :
+private theorem rule661 (X : Type u) [TopologicalSpace X] [TopologyByExample.MetacompactSpace X] :
     TopologyByExample.SubmetacompactSpace X :=
     TopologyByExample.submeta_of_metacompact
 
 /-- pi-Base T000544. -/
 public theorem T000544 (X : Type u) [TopologicalSpace X] :
-    (TopologyByExample.MetacompactSpace X) → (TopologyByExample.SubmetacompactSpace X) := @rule632 X _
+    (TopologyByExample.MetacompactSpace X) → (TopologyByExample.SubmetacompactSpace X) := @rule661 X _
+
+-- submetacompact-normal-implies-shrinking
+private theorem rule662 (X : Type u) [TopologicalSpace X] [TopologyByExample.SubmetacompactSpace X] [NormalSpace X] :
+    TopologyByExample.ShrinkingSpace X :=
+    TopologyByExample.PiShrink.shrinking
+
+/-- pi-Base T000545. -/
+public theorem T000545 (X : Type u) [TopologicalSpace X] :
+    (TopologyByExample.SubmetacompactSpace X) → (NormalSpace X) → (TopologyByExample.ShrinkingSpace X) := @rule662 X _
 
 -- hereditarily-connected-implies-hyperconnected
-private theorem rule633 (X : Type u) [TopologicalSpace X] [TopologyByExample.HereditarilyConnectedSpace X] :
+private theorem rule663 (X : Type u) [TopologicalSpace X] [TopologyByExample.HereditarilyConnectedSpace X] :
     PreirreducibleSpace X :=
     TopologyByExample.HereditarilyConnectedSpace.preirreducibleSpace
 
 /-- pi-Base T000546. -/
 public theorem T000546 (X : Type u) [TopologicalSpace X] :
-    (TopologyByExample.HereditarilyConnectedSpace X) → (PreirreducibleSpace X) := @rule633 X _
+    (TopologyByExample.HereditarilyConnectedSpace X) → (PreirreducibleSpace X) := @rule663 X _
 
 -- hereditarily-connected-implies-completely-normal
-private theorem rule634 (X : Type u) [TopologicalSpace X] [TopologyByExample.HereditarilyConnectedSpace X] :
+private theorem rule664 (X : Type u) [TopologicalSpace X] [TopologyByExample.HereditarilyConnectedSpace X] :
     CompletelyNormalSpace X :=
     TopologyByExample.HereditarilyConnectedSpace.completelyNormalSpace
 
 /-- pi-Base T000547. -/
 public theorem T000547 (X : Type u) [TopologicalSpace X] :
-    (TopologyByExample.HereditarilyConnectedSpace X) → (CompletelyNormalSpace X) := @rule634 X _
+    (TopologyByExample.HereditarilyConnectedSpace X) → (CompletelyNormalSpace X) := @rule664 X _
 
 /-- pi-Base T000548. -/
 public theorem T000548 (X : Type u) [TopologicalSpace X] :
-    (PreirreducibleSpace X) → (CompletelyNormalSpace X) → (TopologyByExample.HereditarilyConnectedSpace X) := @rule367 X _
+    (PreirreducibleSpace X) → (CompletelyNormalSpace X) → (TopologyByExample.HereditarilyConnectedSpace X) := @rule382 X _
 
 -- hereditarily-connected-implies-well-based
-private theorem rule635 (X : Type u) [TopologicalSpace X] [TopologyByExample.HereditarilyConnectedSpace X] :
+private theorem rule665 (X : Type u) [TopologicalSpace X] [TopologyByExample.HereditarilyConnectedSpace X] :
     TopologyByExample.RadialMore.WellBased X :=
     TopologyByExample.HereditarilyConnectedSpace.wellBased
 
 /-- pi-Base T000549. -/
 public theorem T000549 (X : Type u) [TopologicalSpace X] :
-    (TopologyByExample.HereditarilyConnectedSpace X) → (TopologyByExample.RadialMore.WellBased X) := @rule635 X _
+    (TopologyByExample.HereditarilyConnectedSpace X) → (TopologyByExample.RadialMore.WellBased X) := @rule665 X _
 
 -- shrinking-hyperconnected-implies-ultraparacompact
-private theorem rule636 (X : Type u) [TopologicalSpace X] [TopologyByExample.ShrinkingSpace X] [PreirreducibleSpace X] :
+private theorem rule666 (X : Type u) [TopologicalSpace X] [TopologyByExample.ShrinkingSpace X] [PreirreducibleSpace X] :
     TopologyByExample.UltraparacompactSpace X :=
     TopologyByExample.HasFocalPoint.ultra_of_shrinking_hyperconnected
 
 /-- pi-Base T000550. -/
 public theorem T000550 (X : Type u) [TopologicalSpace X] :
-    (TopologyByExample.ShrinkingSpace X) → (PreirreducibleSpace X) → (TopologyByExample.UltraparacompactSpace X) := @rule636 X _
+    (TopologyByExample.ShrinkingSpace X) → (PreirreducibleSpace X) → (TopologyByExample.UltraparacompactSpace X) := @rule666 X _
 
 -- hereditarily-connected-locally-countable-not-countable-implies-cardinality-aleph-one
-private theorem rule637 (X : Type u) [TopologicalSpace X] [TopologyByExample.HereditarilyConnectedSpace X] [TopologyByExample.LocallyCountableSpace X] (h3 : ¬(Countable X)) :
+private theorem rule667 (X : Type u) [TopologicalSpace X] [TopologyByExample.HereditarilyConnectedSpace X] [TopologyByExample.LocallyCountableSpace X] (h3 : ¬(Countable X)) :
     Cardinal.mk X = Cardinal.aleph 1 :=
     TopologyByExample.HereditarilyConnectedSpace.alephOne_of_locallyCountable h3
 
 /-- pi-Base T000551. -/
 public theorem T000551 (X : Type u) [TopologicalSpace X] :
-    (TopologyByExample.HereditarilyConnectedSpace X) → (TopologyByExample.LocallyCountableSpace X) → (¬(Countable X)) → (Cardinal.mk X = Cardinal.aleph 1) := @rule637 X _
+    (TopologyByExample.HereditarilyConnectedSpace X) → (TopologyByExample.LocallyCountableSpace X) → (¬(Countable X)) → (Cardinal.mk X = Cardinal.aleph 1) := @rule667 X _
 
 -- has-focal-point-homogeneous-implies-indiscrete
-private theorem rule638 (X : Type u) [TopologicalSpace X] [TopologyByExample.HasFocalPoint X] [TopologyByExample.HomogeneousSpace X] :
+private theorem rule668 (X : Type u) [TopologicalSpace X] [TopologyByExample.HasFocalPoint X] [TopologyByExample.HomogeneousSpace X] :
     IndiscreteTopology X :=
     TopologyByExample.HasFocalPoint.indiscrete_of_homogeneous
 
 /-- pi-Base T000552. -/
 public theorem T000552 (X : Type u) [TopologicalSpace X] :
-    (TopologyByExample.HasFocalPoint X) → (TopologyByExample.HomogeneousSpace X) → (IndiscreteTopology X) := @rule638 X _
+    (TopologyByExample.HasFocalPoint X) → (TopologyByExample.HomogeneousSpace X) → (IndiscreteTopology X) := @rule668 X _
 
 -- hereditarily-connected-implies-locally-contractible
-private theorem rule639 (X : Type u) [TopologicalSpace X] [TopologyByExample.HereditarilyConnectedSpace X] :
+private theorem rule669 (X : Type u) [TopologicalSpace X] [TopologyByExample.HereditarilyConnectedSpace X] :
     TopologyByExample.LocalHomotopy.LocalContractible (X) :=
     Classical.byContradiction (fun hn ↦ @TopologyByExample.ForbiddenTriples.a8_3 _ _ inferInstance hn)
 
 /-- pi-Base T000553. -/
 public theorem T000553 (X : Type u) [TopologicalSpace X] :
-    (TopologyByExample.HereditarilyConnectedSpace X) → (TopologyByExample.LocalHomotopy.LocalContractible (X)) := @rule639 X _
-
--- alexandrov-implies-b-space
-private theorem rule640 (X : Type u) [TopologicalSpace X] [AlexandrovDiscrete X] :
-    TopologyByExample.BSpace X :=
-    TopologyByExample.bSpace_of_alexandrovDiscrete
-
--- b-space-implies-compact-open-basis
-private theorem rule641 (X : Type u) [TopologicalSpace X] [TopologyByExample.BSpace X] :
-    PrespectralSpace X :=
-    TopologyByExample.prespectralSpace_of_bSpace
+    (TopologyByExample.HereditarilyConnectedSpace X) → (TopologyByExample.LocalHomotopy.LocalContractible (X)) := @rule669 X _
 
 -- completely-normal-implies-coherent
-private theorem rule642 (X : Type u) [TopologicalSpace X] [CompletelyNormalSpace X] :
+private theorem rule670 (X : Type u) [TopologicalSpace X] [CompletelyNormalSpace X] :
     TopologyByExample.CoherentSpace X :=
     TopologyByExample.CompletelyNormalSpace.coherentSpace
 
@@ -6626,50 +6881,50 @@ public theorem T000554 (X : Type u) [TopologicalSpace X] :
   intro h0 h1 h2 h3
   apply Classical.byContradiction
   intro h4
-  have h5 : TopologyByExample.BSpace X := Classical.byContradiction fun h ↦ h (@rule640 X _ h3)
-  have h6 : PrespectralSpace X := Classical.byContradiction fun h ↦ h (@rule641 X _ h5)
-  have h7 : ¬(TopologyByExample.CoherentSpace X) := fun h ↦ h4 (@rule602 X _ h1 h2 h h6)
-  have h8 : ¬(CompletelyNormalSpace X) := fun h ↦ h7 (@rule642 X _ h)
-  exact h8 (@rule634 X _ h0)
+  have h5 : TopologyByExample.BSpace X := Classical.byContradiction fun h ↦ h (@rule534 X _ h3)
+  have h6 : PrespectralSpace X := Classical.byContradiction fun h ↦ h (@rule538 X _ h5)
+  have h7 : ¬(TopologyByExample.CoherentSpace X) := fun h ↦ h4 (@rule541 X _ h1 h2 h h6)
+  have h8 : ¬(CompletelyNormalSpace X) := fun h ↦ h7 (@rule670 X _ h)
+  exact h8 (@rule664 X _ h0)
 
 -- hyperconnected-ultraconnected-at-least-four-points-implies-not-biconnected
-private theorem rule643 (X : Type u) [TopologicalSpace X] [PreirreducibleSpace X] [TopologyByExample.UltraconnectedSpace X] (h3 : 4 ≤ Cardinal.mk X) :
+private theorem rule671 (X : Type u) [TopologicalSpace X] [PreirreducibleSpace X] [TopologyByExample.UltraconnectedSpace X] (h3 : 4 ≤ Cardinal.mk X) :
     ¬(TopologyByExample.BiconnectedSpace X) :=
     TopologyByExample.SmallCardinalities.extremes h3
 
 /-- pi-Base T000555. -/
 public theorem T000555 (X : Type u) [TopologicalSpace X] :
-    (PreirreducibleSpace X) → (TopologyByExample.UltraconnectedSpace X) → (4 ≤ Cardinal.mk X) → (¬(TopologyByExample.BiconnectedSpace X)) := @rule643 X _
+    (PreirreducibleSpace X) → (TopologyByExample.UltraconnectedSpace X) → (4 ≤ Cardinal.mk X) → (¬(TopologyByExample.BiconnectedSpace X)) := @rule671 X _
 
 -- ultraparacompact-connected-nonempty-implies-has-focal-point
-private theorem rule644 (X : Type u) [TopologicalSpace X] [TopologyByExample.UltraparacompactSpace X] [PreconnectedSpace X] (h3 : ¬(IsEmpty X)) :
+private theorem rule672 (X : Type u) [TopologicalSpace X] [TopologyByExample.UltraparacompactSpace X] [PreconnectedSpace X] (h3 : ¬(IsEmpty X)) :
     TopologyByExample.HasFocalPoint X :=
     TopologyByExample.HasFocalPoint.of_ultraparacompact_connected h3
 
 /-- pi-Base T000556. -/
 public theorem T000556 (X : Type u) [TopologicalSpace X] :
-    (TopologyByExample.UltraparacompactSpace X) → (PreconnectedSpace X) → (¬(IsEmpty X)) → (TopologyByExample.HasFocalPoint X) := @rule644 X _
+    (TopologyByExample.UltraparacompactSpace X) → (PreconnectedSpace X) → (¬(IsEmpty X)) → (TopologyByExample.HasFocalPoint X) := @rule672 X _
 
 -- t0-alexandrov-second-countable-implies-countable
-private theorem rule645 (X : Type u) [TopologicalSpace X] [T0Space X] [AlexandrovDiscrete X] [SecondCountableTopology X] :
+private theorem rule673 (X : Type u) [TopologicalSpace X] [T0Space X] [AlexandrovDiscrete X] [SecondCountableTopology X] :
     Countable X :=
     TopologyByExample.countable_of_alexandrovDiscrete_of_secondCountableTopology
 
 /-- pi-Base T000557. -/
 public theorem T000557 (X : Type u) [TopologicalSpace X] :
-    (T0Space X) → (AlexandrovDiscrete X) → (SecondCountableTopology X) → (Countable X) := @rule645 X _
+    (T0Space X) → (AlexandrovDiscrete X) → (SecondCountableTopology X) → (Countable X) := @rule673 X _
 
 -- has-cut-point-implies-at-least-three-points
-private theorem rule646 (X : Type u) [TopologicalSpace X] [TopologyByExample.HasCutPoint X] :
+private theorem rule674 (X : Type u) [TopologicalSpace X] [TopologyByExample.HasCutPoint X] :
     3 ≤ Cardinal.mk X :=
     TopologyByExample.SmallCardinalities.three_of_hasCutPoint
 
 /-- pi-Base T000558. -/
 public theorem T000558 (X : Type u) [TopologicalSpace X] :
-    (TopologyByExample.HasCutPoint X) → (3 ≤ Cardinal.mk X) := @rule646 X _
+    (TopologyByExample.HasCutPoint X) → (3 ≤ Cardinal.mk X) := @rule674 X _
 
 -- discrete-countable-extent-implies-countable
-private theorem rule647 (X : Type u) [TopologicalSpace X] [DiscreteTopology X] (h2 : ∀ s : Set X, ¬ s.Countable → ∃ x, AccPt x (𝓟 s)) :
+private theorem rule675 (X : Type u) [TopologicalSpace X] [DiscreteTopology X] (h2 : ∀ s : Set X, ¬ s.Countable → ∃ x, AccPt x (𝓟 s)) :
     Countable X :=
     TopologyByExample.countable_of_countableExtent h2
 
@@ -6679,198 +6934,207 @@ public theorem T000559 (X : Type u) [TopologicalSpace X] :
   intro h0 h1
   apply Classical.byContradiction
   intro h2
-  exact h2 (@rule647 X _ h1 h0)
+  exact h2 (@rule675 X _ h1 h0)
 
 -- hereditarily-separable-implies-countable-spread
-private theorem rule648 (X : Type u) [TopologicalSpace X] [TopologyByExample.HereditarilySeparableSpace X] :
+private theorem rule676 (X : Type u) [TopologicalSpace X] [TopologyByExample.HereditarilySeparableSpace X] :
     TopologyByExample.CountableSpread X :=
     TopologyByExample.countableSpread_of_hereditarilySeparable
 
 /-- pi-Base T000560. -/
 public theorem T000560 (X : Type u) [TopologicalSpace X] :
-    (TopologyByExample.HereditarilySeparableSpace X) → (TopologyByExample.CountableSpread X) := @rule648 X _
+    (TopologyByExample.HereditarilySeparableSpace X) → (TopologyByExample.CountableSpread X) := @rule676 X _
 
 -- countable-spread-implies-countable-extent
-private theorem rule649 (X : Type u) [TopologicalSpace X] [TopologyByExample.CountableSpread X] :
+private theorem rule677 (X : Type u) [TopologicalSpace X] [TopologyByExample.CountableSpread X] :
     ∀ s : Set X, ¬ s.Countable → ∃ x, AccPt x (𝓟 s) :=
     TopologyByExample.countableExtent_of_countableSpread
 
 /-- pi-Base T000561. -/
 public theorem T000561 (X : Type u) [TopologicalSpace X] :
-    (TopologyByExample.CountableSpread X) → (∀ s : Set X, ¬ s.Countable → ∃ x, AccPt x (𝓟 s)) := @rule649 X _
+    (TopologyByExample.CountableSpread X) → (∀ s : Set X, ¬ s.Countable → ∃ x, AccPt x (𝓟 s)) := @rule677 X _
 
 -- lindelof-implies-countable-extent
-private theorem rule650 (X : Type u) [TopologicalSpace X] [LindelofSpace X] :
+private theorem rule678 (X : Type u) [TopologicalSpace X] [LindelofSpace X] :
     ∀ s : Set X, ¬ s.Countable → ∃ x, AccPt x (𝓟 s) :=
     TopologyByExample.countableExtent_of_lindelofSpace
 
 /-- pi-Base T000562. -/
 public theorem T000562 (X : Type u) [TopologicalSpace X] :
-    (LindelofSpace X) → (∀ s : Set X, ¬ s.Countable → ∃ x, AccPt x (𝓟 s)) := @rule650 X _
+    (LindelofSpace X) → (∀ s : Set X, ¬ s.Countable → ∃ x, AccPt x (𝓟 s)) := @rule678 X _
 
 -- countable-spread-implies-countable-chain-condition
-private theorem rule651 (X : Type u) [TopologicalSpace X] [TopologyByExample.CountableSpread X] :
+private theorem rule679 (X : Type u) [TopologicalSpace X] [TopologyByExample.CountableSpread X] :
     ∀ S : Set (Set X), (∀ s ∈ S, IsOpen s ∧ s.Nonempty) → S.PairwiseDisjoint id → S.Countable :=
     TopologyByExample.ccc_of_countableSpread
 
 /-- pi-Base T000563. -/
 public theorem T000563 (X : Type u) [TopologicalSpace X] :
-    (TopologyByExample.CountableSpread X) → (∀ S : Set (Set X), (∀ s ∈ S, IsOpen s ∧ s.Nonempty) → S.PairwiseDisjoint id → S.Countable) := @rule651 X _
+    (TopologyByExample.CountableSpread X) → (∀ S : Set (Set X), (∀ s ∈ S, IsOpen s ∧ s.Nonempty) → S.PairwiseDisjoint id → S.Countable) := @rule679 X _
 
 -- locally-finite-implies-locally-countable
-private theorem rule652 (X : Type u) [TopologicalSpace X] [TopologyByExample.LocallyFiniteSpace X] :
+private theorem rule680 (X : Type u) [TopologicalSpace X] [TopologyByExample.LocallyFiniteSpace X] :
     TopologyByExample.LocallyCountableSpace X :=
     TopologyByExample.LocallyFiniteSpace.locally_countable
 
 /-- pi-Base T000564. -/
 public theorem T000564 (X : Type u) [TopologicalSpace X] :
-    (TopologyByExample.LocallyFiniteSpace X) → (TopologyByExample.LocallyCountableSpace X) := @rule652 X _
+    (TopologyByExample.LocallyFiniteSpace X) → (TopologyByExample.LocallyCountableSpace X) := @rule680 X _
 
 -- locally-finite-implies-alexandrov
-private theorem rule653 (X : Type u) [TopologicalSpace X] [TopologyByExample.LocallyFiniteSpace X] :
+private theorem rule681 (X : Type u) [TopologicalSpace X] [TopologyByExample.LocallyFiniteSpace X] :
     AlexandrovDiscrete X :=
     TopologyByExample.LocallyFiniteSpace.alexandrov
 
 /-- pi-Base T000565. -/
 public theorem T000565 (X : Type u) [TopologicalSpace X] :
-    (TopologyByExample.LocallyFiniteSpace X) → (AlexandrovDiscrete X) := @rule653 X _
+    (TopologyByExample.LocallyFiniteSpace X) → (AlexandrovDiscrete X) := @rule681 X _
 
 -- hereditarily-connected-implies-countable-spread
-private theorem rule654 (X : Type u) [TopologicalSpace X] [TopologyByExample.HereditarilyConnectedSpace X] :
+private theorem rule682 (X : Type u) [TopologicalSpace X] [TopologyByExample.HereditarilyConnectedSpace X] :
     TopologyByExample.CountableSpread X :=
     TopologyByExample.countableSpread_of_hereditarilyConnected
 
 /-- pi-Base T000566. -/
 public theorem T000566 (X : Type u) [TopologicalSpace X] :
-    (TopologyByExample.HereditarilyConnectedSpace X) → (TopologyByExample.CountableSpread X) := @rule654 X _
+    (TopologyByExample.HereditarilyConnectedSpace X) → (TopologyByExample.CountableSpread X) := @rule682 X _
 
 -- hereditarily-connected-locally-finite-implies-countable
-private theorem rule655 (X : Type u) [TopologicalSpace X] [TopologyByExample.HereditarilyConnectedSpace X] [TopologyByExample.LocallyFiniteSpace X] :
+private theorem rule683 (X : Type u) [TopologicalSpace X] [TopologyByExample.HereditarilyConnectedSpace X] [TopologyByExample.LocallyFiniteSpace X] :
     Countable X :=
     TopologyByExample.HereditarilyConnectedSpace.countable_of_locallyFinite
 
 /-- pi-Base T000567. -/
 public theorem T000567 (X : Type u) [TopologicalSpace X] :
-    (TopologyByExample.HereditarilyConnectedSpace X) → (TopologyByExample.LocallyFiniteSpace X) → (Countable X) := @rule655 X _
+    (TopologyByExample.HereditarilyConnectedSpace X) → (TopologyByExample.LocallyFiniteSpace X) → (Countable X) := @rule683 X _
 
 -- door-hyperconnected-implies-anticompact
-private theorem rule656 (X : Type u) [TopologicalSpace X] [TopologyByExample.DoorSpace X] [PreirreducibleSpace X] :
+private theorem rule684 (X : Type u) [TopologicalSpace X] [TopologyByExample.DoorSpace X] [PreirreducibleSpace X] :
     TopologyByExample.AnticompactSpace X :=
     TopologyByExample.DoorSpace.anticompact_of_preirreducible
 
 /-- pi-Base T000568. -/
 public theorem T000568 (X : Type u) [TopologicalSpace X] :
-    (TopologyByExample.DoorSpace X) → (PreirreducibleSpace X) → (TopologyByExample.AnticompactSpace X) := @rule656 X _
+    (TopologyByExample.DoorSpace X) → (PreirreducibleSpace X) → (TopologyByExample.AnticompactSpace X) := @rule684 X _
 
 -- limit-point-compact-implies-countable-extent
-private theorem rule657 (X : Type u) [TopologicalSpace X] (h1 : ∀ s : Set X, s.Infinite → ∃ x, AccPt x (𝓟 s)) :
+private theorem rule685 (X : Type u) [TopologicalSpace X] (h1 : ∀ s : Set X, s.Infinite → ∃ x, AccPt x (𝓟 s)) :
     ∀ s : Set X, ¬ s.Countable → ∃ x, AccPt x (𝓟 s) :=
     TopologyByExample.countableExtent_of_limitPointCompact h1
 
 /-- pi-Base T000569. -/
 public theorem T000569 (X : Type u) [TopologicalSpace X] :
-    (∀ s : Set X, s.Infinite → ∃ x, AccPt x (𝓟 s)) → (∀ s : Set X, ¬ s.Countable → ∃ x, AccPt x (𝓟 s)) := @rule657 X _
+    (∀ s : Set X, s.Infinite → ∃ x, AccPt x (𝓟 s)) → (∀ s : Set X, ¬ s.Countable → ∃ x, AccPt x (𝓟 s)) := @rule685 X _
 
 -- proximal-implies-completely-regular
-private theorem rule658 (X : Type u) [TopologicalSpace X] [TopologyByExample.ProximalSpace X] :
+private theorem rule686 (X : Type u) [TopologicalSpace X] [TopologyByExample.ProximalSpace X] :
     CompletelyRegularSpace X :=
     TopologyByExample.ProximalSpace.completelyRegular
 
 /-- pi-Base T000570. -/
 public theorem T000570 (X : Type u) [TopologicalSpace X] :
-    (TopologyByExample.ProximalSpace X) → (CompletelyRegularSpace X) := @rule658 X _
+    (TopologyByExample.ProximalSpace X) → (CompletelyRegularSpace X) := @rule686 X _
 
 -- almost-discrete-implies-not-discrete
-private theorem rule659 (X : Type u) [TopologicalSpace X] [TopologyByExample.AlmostDiscreteSpace X] :
+private theorem rule687 (X : Type u) [TopologicalSpace X] [TopologyByExample.AlmostDiscreteSpace X] :
     ¬(DiscreteTopology X) :=
     TopologyByExample.AlmostDiscreteSpace.not_discreteTopology
 
 /-- pi-Base T000571. -/
 public theorem T000571 (X : Type u) [TopologicalSpace X] :
-    (TopologyByExample.AlmostDiscreteSpace X) → (¬(DiscreteTopology X)) := @rule659 X _
+    (TopologyByExample.AlmostDiscreteSpace X) → (¬(DiscreteTopology X)) := @rule687 X _
 
 -- almost-discrete-implies-door
-private theorem rule660 (X : Type u) [TopologicalSpace X] [TopologyByExample.AlmostDiscreteSpace X] :
+private theorem rule688 (X : Type u) [TopologicalSpace X] [TopologyByExample.AlmostDiscreteSpace X] :
     TopologyByExample.DoorSpace X :=
     TopologyByExample.DoorSpace.of_almostDiscrete
 
 /-- pi-Base T000572. -/
 public theorem T000572 (X : Type u) [TopologicalSpace X] :
-    (TopologyByExample.AlmostDiscreteSpace X) → (TopologyByExample.DoorSpace X) := @rule660 X _
+    (TopologyByExample.AlmostDiscreteSpace X) → (TopologyByExample.DoorSpace X) := @rule688 X _
 
 /-- pi-Base T000573. -/
 public theorem T000573 (X : Type u) [TopologicalSpace X] :
-    (TopologyByExample.AlmostDiscreteSpace X) → (TopologyByExample.ScatteredSpace X) := @rule202 X _
+    (TopologyByExample.AlmostDiscreteSpace X) → (TopologyByExample.ScatteredSpace X) := @rule204 X _
 
 -- almost-discrete-implies-ultraparacompact
-private theorem rule661 (X : Type u) [TopologicalSpace X] [TopologyByExample.AlmostDiscreteSpace X] :
+private theorem rule689 (X : Type u) [TopologicalSpace X] [TopologyByExample.AlmostDiscreteSpace X] :
     TopologyByExample.UltraparacompactSpace X :=
     TopologyByExample.AlmostDiscreteSpace.ultraparacompact
 
 /-- pi-Base T000574. -/
 public theorem T000574 (X : Type u) [TopologicalSpace X] :
-    (TopologyByExample.AlmostDiscreteSpace X) → (TopologyByExample.UltraparacompactSpace X) := @rule661 X _
+    (TopologyByExample.AlmostDiscreteSpace X) → (TopologyByExample.UltraparacompactSpace X) := @rule689 X _
 
 -- almost-discrete-implies-hereditarily-collectionwise-normal
-private theorem rule662 (X : Type u) [TopologicalSpace X] [TopologyByExample.AlmostDiscreteSpace X] :
+private theorem rule690 (X : Type u) [TopologicalSpace X] [TopologyByExample.AlmostDiscreteSpace X] :
     TopologyByExample.HereditarilyCollectionwiseNormalSpace X :=
     TopologyByExample.hereditaryCollectionwise_of_almostDiscrete
 
 /-- pi-Base T000575. -/
 public theorem T000575 (X : Type u) [TopologicalSpace X] :
-    (TopologyByExample.AlmostDiscreteSpace X) → (TopologyByExample.HereditarilyCollectionwiseNormalSpace X) := @rule662 X _
+    (TopologyByExample.AlmostDiscreteSpace X) → (TopologyByExample.HereditarilyCollectionwiseNormalSpace X) := @rule690 X _
 
 -- door-ultraconnected-not-subsingleton-implies-almost-discrete
-private theorem rule663 (X : Type u) [TopologicalSpace X] [TopologyByExample.DoorSpace X] [TopologyByExample.UltraconnectedSpace X] (h3 : ¬(Subsingleton X)) :
+private theorem rule691 (X : Type u) [TopologicalSpace X] [TopologyByExample.DoorSpace X] [TopologyByExample.UltraconnectedSpace X] (h3 : ¬(Subsingleton X)) :
     TopologyByExample.AlmostDiscreteSpace X :=
     TopologyByExample.DoorSpace.almostDiscrete_of_ultraconnected h3
 
 /-- pi-Base T000576. -/
 public theorem T000576 (X : Type u) [TopologicalSpace X] :
-    (TopologyByExample.DoorSpace X) → (TopologyByExample.UltraconnectedSpace X) → (¬(Subsingleton X)) → (TopologyByExample.AlmostDiscreteSpace X) := @rule663 X _
+    (TopologyByExample.DoorSpace X) → (TopologyByExample.UltraconnectedSpace X) → (¬(Subsingleton X)) → (TopologyByExample.AlmostDiscreteSpace X) := @rule691 X _
 
 /-- pi-Base T000577. -/
 public theorem T000577 (X : Type u) [TopologicalSpace X] :
-    (TopologyByExample.DoorSpace X) → (T2Space X) → (¬(DiscreteTopology X)) → (TopologyByExample.AlmostDiscreteSpace X) := @rule204 X _
+    (TopologyByExample.DoorSpace X) → (T2Space X) → (¬(DiscreteTopology X)) → (TopologyByExample.AlmostDiscreteSpace X) := @rule206 X _
 
 -- almost-discrete-connected-implies-has-dispersion-point
-private theorem rule664 (X : Type u) [TopologicalSpace X] [TopologyByExample.AlmostDiscreteSpace X] [PreconnectedSpace X] :
+private theorem rule692 (X : Type u) [TopologicalSpace X] [TopologyByExample.AlmostDiscreteSpace X] [PreconnectedSpace X] :
     TopologyByExample.HasDispersionPoint X :=
     TopologyByExample.AlmostDiscreteSpace.dispersion
 
 /-- pi-Base T000578. -/
 public theorem T000578 (X : Type u) [TopologicalSpace X] :
-    (TopologyByExample.AlmostDiscreteSpace X) → (PreconnectedSpace X) → (TopologyByExample.HasDispersionPoint X) := @rule664 X _
+    (TopologyByExample.AlmostDiscreteSpace X) → (PreconnectedSpace X) → (TopologyByExample.HasDispersionPoint X) := @rule692 X _
 
 /-- pi-Base T000579. -/
 public theorem T000579 (X : Type u) [TopologicalSpace X] :
-    (TopologyByExample.HasDispersionPoint X) → (3 ≤ Cardinal.mk X) → (TopologyByExample.HasCutPoint X) := @rule530 X _
+    (TopologyByExample.HasDispersionPoint X) → (3 ≤ Cardinal.mk X) → (TopologyByExample.HasCutPoint X) := @rule556 X _
 
 -- w-space-locally-countable-implies-first-countable
-private theorem rule665 (X : Type u) [TopologicalSpace X] [TopologyByExample.WSpace X] [TopologyByExample.LocallyCountableSpace X] :
+private theorem rule693 (X : Type u) [TopologicalSpace X] [TopologyByExample.WSpace X] [TopologyByExample.LocallyCountableSpace X] :
     FirstCountableTopology X :=
     TopologyByExample.WSpace.of_locally_countable
 
 /-- pi-Base T000580. -/
 public theorem T000580 (X : Type u) [TopologicalSpace X] :
-    (TopologyByExample.WSpace X) → (TopologyByExample.LocallyCountableSpace X) → (FirstCountableTopology X) := @rule665 X _
+    (TopologyByExample.WSpace X) → (TopologyByExample.LocallyCountableSpace X) → (FirstCountableTopology X) := @rule693 X _
 
 -- w-space-regular-separable-implies-first-countable
-private theorem rule666 (X : Type u) [TopologicalSpace X] [TopologyByExample.WSpace X] [RegularSpace X] [TopologicalSpace.SeparableSpace X] :
+private theorem rule694 (X : Type u) [TopologicalSpace X] [TopologyByExample.WSpace X] [RegularSpace X] [TopologicalSpace.SeparableSpace X] :
     FirstCountableTopology X :=
     TopologyByExample.SequenceLimits.first
 
 /-- pi-Base T000581. -/
 public theorem T000581 (X : Type u) [TopologicalSpace X] :
-    (TopologyByExample.WSpace X) → (RegularSpace X) → (TopologicalSpace.SeparableSpace X) → (FirstCountableTopology X) := @rule666 X _
+    (TopologyByExample.WSpace X) → (RegularSpace X) → (TopologicalSpace.SeparableSpace X) → (FirstCountableTopology X) := @rule694 X _
+
+-- w-space-t2-countable-spread-implies-gdelta-points
+private theorem rule695 (X : Type u) [TopologicalSpace X] [TopologyByExample.WSpace X] [T2Space X] [TopologyByExample.CountableSpread X] :
+    ∀ x : X, IsGδ ({x} : Set X) :=
+    TopologyByExample.WSpace.gdelta_of_spread
+
+/-- pi-Base T000582. -/
+public theorem T000582 (X : Type u) [TopologicalSpace X] :
+    (TopologyByExample.WSpace X) → (T2Space X) → (TopologyByExample.CountableSpread X) → (∀ x : X, IsGδ ({x} : Set X)) := @rule695 X _
 
 -- contractible-implies-simply-connected
-private theorem rule667 (X : Type u) [TopologicalSpace X] [ContractibleSpace X] :
+private theorem rule696 (X : Type u) [TopologicalSpace X] [ContractibleSpace X] :
     SimplyConnectedSpace X :=
     TopologyByExample.CWComplexes.contractible_simplyConnected
 
 -- simply-connected-implies-unique-path-class
-private theorem rule668 (X : Type u) [TopologicalSpace X] [SimplyConnectedSpace X] :
+private theorem rule697 (X : Type u) [TopologicalSpace X] [SimplyConnectedSpace X] :
     IsEmpty X ∨ SimplyConnectedSpace X :=
     TopologyByExample.uniquePathClass_of_simplyConnectedSpace
 
@@ -6880,100 +7144,119 @@ public theorem T000583 (X : Type u) [TopologicalSpace X] :
   intro h0
   apply Classical.byContradiction
   intro h1
-  have h2 : SimplyConnectedSpace X := Classical.byContradiction fun h ↦ h (@rule667 X _ h0)
-  exact h1 (@rule668 X _ h2)
+  have h2 : SimplyConnectedSpace X := Classical.byContradiction fun h ↦ h (@rule696 X _ h0)
+  exact h1 (@rule697 X _ h2)
 
 -- acyclic-implies-connected
-private theorem rule669 (X : Type u) [TopologicalSpace X] [TopologyByExample.AcyclicSpace X] :
+private theorem rule698 (X : Type u) [TopologicalSpace X] [TopologyByExample.AcyclicSpace X] :
     PreconnectedSpace X :=
     TopologyByExample.CWComplexes.acyclic_connected
 
 -- acyclic-implies-rationally-acyclic
-private theorem rule670 (X : Type u) [TopologicalSpace X] [TopologyByExample.AcyclicSpace X] :
+private theorem rule699 (X : Type u) [TopologicalSpace X] [TopologyByExample.AcyclicSpace X] :
     TopologyByExample.RationallyAcyclicSpace X :=
     TopologyByExample.CWComplexes.acyclic_rationallyAcyclic
 
 -- contractible-implies-acyclic
-private theorem rule671 (X : Type u) [TopologicalSpace X] [ContractibleSpace X] :
+private theorem rule700 (X : Type u) [TopologicalSpace X] [ContractibleSpace X] :
     TopologyByExample.AcyclicSpace X :=
     TopologyByExample.CWComplexes.contractible_acyclic
 
 -- cw-compact-rationally-acyclic-implies-fixed-point-property
-private theorem rule672 (X : Type u) [TopologicalSpace X] [TopologyByExample.CWComplexSpace X] [CompactSpace X] [TopologyByExample.RationallyAcyclicSpace X] :
+private theorem rule701 (X : Type u) [TopologicalSpace X] [TopologyByExample.CWComplexSpace X] [CompactSpace X] [TopologyByExample.RationallyAcyclicSpace X] :
     TopologyByExample.FixedPointProperty X :=
     TopologyByExample.CWComplexes.cw_compact_rationallyAcyclic_fixedPointProperty
+
+-- dyadic-first-countable-implies-metrizable
+private theorem rule702 (X : Type u) [TopologicalSpace X] [TopologyByExample.DyadicSpace X] [FirstCountableTopology X] :
+    TopologicalSpace.MetrizableSpace X :=
+    TopologyByExample.CompactHausdorff.dyadic_firstCountable_metrizable
+
+-- finite-t2-implies-dyadic
+private theorem rule703 (X : Type u) [TopologicalSpace X] [Finite X] [T2Space X] :
+    TopologyByExample.DyadicSpace X :=
+    TopologyByExample.CompactHausdorff.finite_t2_dyadic
 
 /-- pi-Base T000584. -/
 public theorem T000584 (X : Type u) [TopologicalSpace X] :
     (ContractibleSpace X) → (¬(IsEmpty X)) := by
   intro h0 h1
-  have h2 : TopologyByExample.AcyclicSpace X := Classical.byContradiction fun h ↦ h (@rule671 X _ h0)
-  have h3 : PreconnectedSpace X := Classical.byContradiction fun h ↦ h (@rule669 X _ h2)
-  have h4 : TopologyByExample.RationallyAcyclicSpace X := Classical.byContradiction fun h ↦ h (@rule670 X _ h2)
+  have h2 : TopologyByExample.AcyclicSpace X := Classical.byContradiction fun h ↦ h (@rule700 X _ h0)
+  have h3 : PreconnectedSpace X := Classical.byContradiction fun h ↦ h (@rule698 X _ h2)
+  have h4 : TopologyByExample.RationallyAcyclicSpace X := Classical.byContradiction fun h ↦ h (@rule699 X _ h2)
   have h5 : Subsingleton X := Classical.byContradiction fun h ↦ h (@rule60 X h1)
   have h6 : ¬(3 ≤ Cardinal.mk X) := fun h ↦ @rule58 X h h5
   have h7 : ¬(4 ≤ Cardinal.mk X) := fun h ↦ h6 (@rule57 X h)
-  have h8 : TopologyByExample.BiconnectedSpace X := Classical.byContradiction fun h ↦ h (@rule304 X _ h3 h7)
+  have h8 : TopologyByExample.BiconnectedSpace X := Classical.byContradiction fun h ↦ h (@rule308 X _ h3 h7)
   have h9 : TopologyByExample.LocalModels.Charts X ℝ := Classical.byContradiction fun h ↦ h (@rule61 X _ h1)
   have h10 : Finite X := Classical.byContradiction fun h ↦ h7 (@rule65 X h)
   have h11 : AlexandrovDiscrete X := Classical.byContradiction fun h ↦ h (@rule62 X _ h10)
-  have h12 : LocallyPathConnectedSpace X := Classical.byContradiction fun h ↦ h (@rule84 X _ h11)
-  have h13 : TopologyByExample.AnticompactSpace X := Classical.byContradiction fun h ↦ h (@rule419 X _ h10)
-  have h14 : BaireSpace X := Classical.byContradiction fun h ↦ h (@rule521 X _ h10)
-  have h15 : CompactSpace X := Classical.byContradiction fun h ↦ h (@rule268 X _ h10)
-  have h16 : TopologyByExample.CompactTests.KOmega false X := Classical.byContradiction fun h ↦ h (@rule416 X _ h15)
-  have h17 : Countable X := Classical.byContradiction fun h ↦ h (@rule63 X h10)
-  have h18 : TopologyByExample.CoverGames.Wins .point .one .current X := Classical.byContradiction fun h ↦ h (@rule406 X _ h17)
-  have h19 : SecondCountableTopology X := Classical.byContradiction fun h ↦ h (@rule522 X _ h10)
-  have h20 : TopologyByExample.LocalModels.Charts X (Set.Ici (0 : ℝ)) := Classical.byContradiction fun h ↦ h (@rule73 X _ h9)
-  have h21 : TopologyByExample.LocalModels.Fixed true X := Classical.byContradiction fun h ↦ h (@rule68 X _ h20)
-  have h22 : ¬(TopologyByExample.HasIsolatedPoint X) := fun h ↦ @rule69 X _ h20 h
-  have h23 : TopologyByExample.LocalModels.Variable true X := Classical.byContradiction fun h ↦ h (@rule72 X _ h21)
-  have h24 : TopologyByExample.LocallyMetrizableSpace X := Classical.byContradiction fun h ↦ h (@rule67 X _ h23)
-  have h25 : TopologyByExample.LocallyHausdorffSpace X := Classical.byContradiction fun h ↦ h (@rule71 X _ h24)
-  have h26 : TopologyByExample.CompactTests.KOneHausdorff X := Classical.byContradiction fun h ↦ h (@rule415 X _ h13 h25)
-  have h27 : TopologyByExample.CompactTests.KOmega true X := Classical.byContradiction fun h ↦ h (@rule525 X _ h16 h26)
-  have h28 : TopologyByExample.AbelianHomeomorphismGroup X := Classical.byContradiction fun h ↦ h (@rule520 X _ h8 h27)
-  have h29 : T2Space X := Classical.byContradiction fun h ↦ h (@rule412 X _ h21 h18)
-  have h30 : TopologyByExample.LocallyArcConnectedSpace X := Classical.byContradiction fun h ↦ h (@rule317 X _ h29 h12)
-  have h31 : DiscreteTopology X := Classical.byContradiction fun h ↦ h (@rule519 X _ h13 h30)
-  have h32 : TopologyByExample.CountableDenseHomogeneousSpace X := Classical.byContradiction fun h ↦ h (@rule418 X _ h31)
-  have h33 : TopologyByExample.HomogeneousSpace X := Classical.byContradiction fun h ↦ h (@rule417 X _ h3 h19 h14 h32)
-  have h34 : TopologyByExample.CWComplexSpace X := Classical.byContradiction fun h ↦ h (@rule267 X _ h31)
-  have h35 : TopologyByExample.FixedPointProperty X := Classical.byContradiction fun h ↦ h (@rule672 X _ h34 h15 h4)
-  have h36 : TopologyByExample.HomeomorphismFixedPointProperty X := Classical.byContradiction fun h ↦ h (@rule523 X _ h35)
-  have h37 : ¬(TopologyByExample.OpenOrbitsSpace X) := fun h ↦ h22 (@rule518 X _ h28 h h36)
-  exact h37 (@rule524 X _ h33)
+  have h12 : TopologyByExample.BSpace X := Classical.byContradiction fun h ↦ h (@rule534 X _ h11)
+  have h13 : FirstCountableTopology X := Classical.byContradiction fun h ↦ h (@rule373 X _ h11)
+  have h14 : LocallyCompactSpace X := Classical.byContradiction fun h ↦ h (@rule372 X _ h11)
+  have h15 : LocallyPathConnectedSpace X := Classical.byContradiction fun h ↦ h (@rule84 X _ h11)
+  have h16 : TopologyByExample.CSpace X := Classical.byContradiction fun h ↦ h (@rule537 X _ h12)
+  have h17 : LocallyConnectedSpace X := Classical.byContradiction fun h ↦ h (@rule540 X _ h16)
+  have h18 : TopologyByExample.AnticompactSpace X := Classical.byContradiction fun h ↦ h (@rule434 X _ h10)
+  have h19 : CompactSpace X := Classical.byContradiction fun h ↦ h (@rule272 X _ h10)
+  have h20 : TopologyByExample.CompactTests.KOmega false X := Classical.byContradiction fun h ↦ h (@rule318 X _ h19)
+  have h21 : Countable X := Classical.byContradiction fun h ↦ h (@rule63 X h10)
+  have h22 : TopologyByExample.CoverGames.Wins .point .one .current X := Classical.byContradiction fun h ↦ h (@rule422 X _ h21)
+  have h23 : TopologicalSpace.SeparableSpace X := Classical.byContradiction fun h ↦ h (@rule544 X _ h21)
+  have h24 : TopologyByExample.LocalModels.Charts X (Set.Ici (0 : ℝ)) := Classical.byContradiction fun h ↦ h (@rule73 X _ h9)
+  have h25 : TopologyByExample.LocalModels.Fixed true X := Classical.byContradiction fun h ↦ h (@rule68 X _ h24)
+  have h26 : ¬(TopologyByExample.HasIsolatedPoint X) := fun h ↦ @rule69 X _ h24 h
+  have h27 : TopologyByExample.LocalModels.Variable true X := Classical.byContradiction fun h ↦ h (@rule72 X _ h25)
+  have h28 : TopologyByExample.LocallyMetrizableSpace X := Classical.byContradiction fun h ↦ h (@rule67 X _ h27)
+  have h29 : TopologyByExample.LocallyHausdorffSpace X := Classical.byContradiction fun h ↦ h (@rule71 X _ h28)
+  have h30 : TopologyByExample.CompactTests.KOneHausdorff X := Classical.byContradiction fun h ↦ h (@rule431 X _ h18 h29)
+  have h31 : TopologyByExample.CompactTests.KOmega true X := Classical.byContradiction fun h ↦ h (@rule550 X _ h20 h30)
+  have h32 : TopologyByExample.AbelianHomeomorphismGroup X := Classical.byContradiction fun h ↦ h (@rule539 X _ h8 h31)
+  have h33 : T2Space X := Classical.byContradiction fun h ↦ h (@rule428 X _ h25 h22)
+  have h34 : ZeroDimensionalSpace X := Classical.byContradiction fun h ↦ h (@rule545 X _ h21 h14 h33)
+  have h35 : TopologyByExample.DyadicSpace X := Classical.byContradiction fun h ↦ h (@rule703 X _ h10 h33)
+  have h36 : TopologicalSpace.MetrizableSpace X := Classical.byContradiction fun h ↦ h (@rule702 X _ h35 h13)
+  have h37 : ∃ o : LinearOrder X, @OrderTopology X _ o.toPreorder := Classical.byContradiction fun h ↦ h (@rule542 X _ h19 h33 h36 h34)
+  have h38 : TopologyByExample.EmbeddableInRealLine X := Classical.byContradiction fun h ↦ h (@rule543 X _ h3 h37 h23)
+  have h39 : TopologyByExample.LocallyArcConnectedSpace X := Classical.byContradiction fun h ↦ h (@rule328 X _ h33 h15)
+  have h40 : DiscreteTopology X := Classical.byContradiction fun h ↦ h (@rule536 X _ h18 h39)
+  have h41 : TopologyByExample.CountableDenseHomogeneousSpace X := Classical.byContradiction fun h ↦ h (@rule433 X _ h40)
+  have h42 : TopologyByExample.CWComplexSpace X := Classical.byContradiction fun h ↦ h (@rule271 X _ h40)
+  have h43 : TopologyByExample.FixedPointProperty X := Classical.byContradiction fun h ↦ h (@rule701 X _ h42 h19 h4)
+  have h44 : TopologyByExample.HomeomorphismFixedPointProperty X := Classical.byContradiction fun h ↦ h (@rule547 X _ h43)
+  have h45 : ¬(TopologyByExample.OpenOrbitsSpace X) := fun h ↦ h26 (@rule533 X _ h32 h h44)
+  have h46 : ¬(TopologyByExample.HomogeneousSpace X) := fun h ↦ h45 (@rule549 X _ h)
+  exact h46 (@rule551 X _ h17 h38 h41 h26)
 
 -- hereditarily-connected-not-empty-space-property-implies-contractible
-private theorem rule673 (X : Type u) [TopologicalSpace X] [TopologyByExample.HereditarilyConnectedSpace X] (h2 : ¬(IsEmpty X)) :
+private theorem rule704 (X : Type u) [TopologicalSpace X] [TopologyByExample.HereditarilyConnectedSpace X] (h2 : ¬(IsEmpty X)) :
     ContractibleSpace X :=
     Classical.byContradiction (fun hn ↦ @TopologyByExample.ForbiddenTriples.a8_1 _ _ inferInstance h2 hn)
 
 /-- pi-Base T000585. -/
 public theorem T000585 (X : Type u) [TopologicalSpace X] :
-    (TopologyByExample.HereditarilyConnectedSpace X) → (¬(IsEmpty X)) → (ContractibleSpace X) := @rule673 X _
+    (TopologyByExample.HereditarilyConnectedSpace X) → (¬(IsEmpty X)) → (ContractibleSpace X) := @rule704 X _
 
 -- metacompact-implies-meta-lindelof
-private theorem rule674 (X : Type u) [TopologicalSpace X] [TopologyByExample.MetacompactSpace X] :
+private theorem rule705 (X : Type u) [TopologicalSpace X] [TopologyByExample.MetacompactSpace X] :
     TopologyByExample.MetaLindelofSpace X :=
     TopologyByExample.meta_of_metacompact
 
 /-- pi-Base T000586. -/
 public theorem T000586 (X : Type u) [TopologicalSpace X] :
-    (TopologyByExample.MetacompactSpace X) → (TopologyByExample.MetaLindelofSpace X) := @rule674 X _
+    (TopologyByExample.MetacompactSpace X) → (TopologyByExample.MetaLindelofSpace X) := @rule705 X _
 
 -- rothberger-weak-hausdorff-implies-totally-path-disconnected
-private theorem rule675 (X : Type u) [TopologicalSpace X] (h1 : TopologyByExample.CoverGames.Wins .point .one .sequence X) [TopologyByExample.WeakHausdorffSpace X] :
+private theorem rule706 (X : Type u) [TopologicalSpace X] (h1 : TopologyByExample.CoverGames.Wins .point .one .sequence X) [TopologyByExample.WeakHausdorffSpace X] :
     TopologyByExample.TotallyPathDisconnectedSpace X :=
     TopologyByExample.no_paths_rothberger h1
 
 /-- pi-Base T000587. -/
 public theorem T000587 (X : Type u) [TopologicalSpace X] :
-    (TopologyByExample.CoverGames.Wins .point .one .sequence X) → (TopologyByExample.WeakHausdorffSpace X) → (TopologyByExample.TotallyPathDisconnectedSpace X) := @rule675 X _
+    (TopologyByExample.CoverGames.Wins .point .one .sequence X) → (TopologyByExample.WeakHausdorffSpace X) → (TopologyByExample.TotallyPathDisconnectedSpace X) := @rule706 X _
 
 -- connected-linearly-orderable-has-cut-point
-private theorem rule676 (X : Type u) [TopologicalSpace X] [PreconnectedSpace X] (h2 : ¬(Subsingleton X)) (h3 : ∃ o : LinearOrder X, @OrderTopology X _ o.toPreorder) :
+private theorem rule707 (X : Type u) [TopologicalSpace X] [PreconnectedSpace X] (h2 : ¬(Subsingleton X)) (h3 : ∃ o : LinearOrder X, @OrderTopology X _ o.toPreorder) :
     TopologyByExample.HasCutPoint X :=
     TopologyByExample.hasCutPoint_of_linearlyOrderable h2 h3
 
@@ -6984,20 +7267,20 @@ public theorem T000588 (X : Type u) [TopologicalSpace X] :
   apply Classical.byContradiction
   intro h3
   have h4 : ¬(Subsingleton X) := fun h ↦ @rule58 X h2 h
-  exact h3 (@rule676 X _ h0 h4 h1)
+  exact h3 (@rule707 X _ h0 h4 h1)
 
 -- compact-ultraconnected-nonempty-implies-contractible
-private theorem rule677 (X : Type u) [TopologicalSpace X] [CompactSpace X] [TopologyByExample.UltraconnectedSpace X] [Nonempty X] :
+private theorem rule708 (X : Type u) [TopologicalSpace X] [CompactSpace X] [TopologyByExample.UltraconnectedSpace X] [Nonempty X] :
     ContractibleSpace X :=
     TopologyByExample.SpecializationContractions.compact_ultraconnected_contractible
 
 -- empty-implies-unique-path-class
-private theorem rule678 (X : Type u) [TopologicalSpace X] [IsEmpty X] :
+private theorem rule709 (X : Type u) [TopologicalSpace X] [IsEmpty X] :
     IsEmpty X ∨ SimplyConnectedSpace X :=
     TopologyByExample.uniquePathClass_of_isEmpty
 
 -- indiscrete-implies-ultraconnected
-private theorem rule679 (X : Type u) [TopologicalSpace X] [IndiscreteTopology X] :
+private theorem rule710 (X : Type u) [TopologicalSpace X] [IndiscreteTopology X] :
     TopologyByExample.UltraconnectedSpace X :=
     inferInstance
 
@@ -7007,51 +7290,51 @@ public theorem T000589 (X : Type u) [TopologicalSpace X] :
   intro h0
   apply Classical.byContradiction
   intro h1
-  have h2 : ¬(IsEmpty X) := fun h ↦ h1 (@rule678 X _ h)
-  have h3 : CompactSpace X := Classical.byContradiction fun h ↦ h (@rule424 X _ h0)
-  have h4 : TopologyByExample.UltraconnectedSpace X := Classical.byContradiction fun h ↦ h (@rule679 X _ h0)
-  have h5 : ContractibleSpace X := Classical.byContradiction fun h ↦ h (@rule677 X _ h3 h4 (not_isEmpty_iff.mp h2))
-  have h6 : SimplyConnectedSpace X := Classical.byContradiction fun h ↦ h (@rule667 X _ h5)
-  exact h1 (@rule668 X _ h6)
+  have h2 : ¬(IsEmpty X) := fun h ↦ h1 (@rule709 X _ h)
+  have h3 : CompactSpace X := Classical.byContradiction fun h ↦ h (@rule439 X _ h0)
+  have h4 : TopologyByExample.UltraconnectedSpace X := Classical.byContradiction fun h ↦ h (@rule710 X _ h0)
+  have h5 : ContractibleSpace X := Classical.byContradiction fun h ↦ h (@rule708 X _ h3 h4 (not_isEmpty_iff.mp h2))
+  have h6 : SimplyConnectedSpace X := Classical.byContradiction fun h ↦ h (@rule696 X _ h5)
+  exact h1 (@rule697 X _ h6)
 
 -- unique-path-class-implies-path-connected
-private theorem rule680 (X : Type u) [TopologicalSpace X] (h1 : IsEmpty X ∨ SimplyConnectedSpace X) :
+private theorem rule711 (X : Type u) [TopologicalSpace X] (h1 : IsEmpty X ∨ SimplyConnectedSpace X) :
     TopologyByExample.PathPreconnectedSpace X :=
     TopologyByExample.pathPreconnectedSpace_of_uniquePathClass h1
 
 /-- pi-Base T000590. -/
 public theorem T000590 (X : Type u) [TopologicalSpace X] :
-    (IsEmpty X ∨ SimplyConnectedSpace X) → (TopologyByExample.PathPreconnectedSpace X) := @rule680 X _
+    (IsEmpty X ∨ SimplyConnectedSpace X) → (TopologyByExample.PathPreconnectedSpace X) := @rule711 X _
 
 -- has-generic-point-implies-contractible
-private theorem rule681 (X : Type u) [TopologicalSpace X] [TopologyByExample.HasGenericPoint X] :
+private theorem rule712 (X : Type u) [TopologicalSpace X] [TopologyByExample.HasGenericPoint X] :
     ContractibleSpace X :=
     TopologyByExample.HasGenericPoint.contractible
 
 /-- pi-Base T000591. -/
 public theorem T000591 (X : Type u) [TopologicalSpace X] :
-    (TopologyByExample.HasGenericPoint X) → (ContractibleSpace X) := @rule681 X _
+    (TopologyByExample.HasGenericPoint X) → (ContractibleSpace X) := @rule712 X _
 
 -- has-generic-point-implies-separable
-private theorem rule682 (X : Type u) [TopologicalSpace X] [TopologyByExample.HasGenericPoint X] :
+private theorem rule713 (X : Type u) [TopologicalSpace X] [TopologyByExample.HasGenericPoint X] :
     TopologicalSpace.SeparableSpace X :=
     TopologyByExample.HasGenericPoint.separable
 
 /-- pi-Base T000592. -/
 public theorem T000592 (X : Type u) [TopologicalSpace X] :
-    (TopologyByExample.HasGenericPoint X) → (TopologicalSpace.SeparableSpace X) := @rule682 X _
+    (TopologyByExample.HasGenericPoint X) → (TopologicalSpace.SeparableSpace X) := @rule713 X _
 
 -- has-generic-point-implies-hyperconnected
-private theorem rule683 (X : Type u) [TopologicalSpace X] [TopologyByExample.HasGenericPoint X] :
+private theorem rule714 (X : Type u) [TopologicalSpace X] [TopologyByExample.HasGenericPoint X] :
     PreirreducibleSpace X :=
     TopologyByExample.HasGenericPoint.hyperconnected
 
 /-- pi-Base T000593. -/
 public theorem T000593 (X : Type u) [TopologicalSpace X] :
-    (TopologyByExample.HasGenericPoint X) → (PreirreducibleSpace X) := @rule683 X _
+    (TopologyByExample.HasGenericPoint X) → (PreirreducibleSpace X) := @rule714 X _
 
 -- quasi-sober-hyperconnected-implies-has-generic-point
-private theorem rule684 (X : Type u) [TopologicalSpace X] [QuasiSober X] [PreirreducibleSpace X] [Nonempty X] :
+private theorem rule715 (X : Type u) [TopologicalSpace X] [QuasiSober X] [PreirreducibleSpace X] [Nonempty X] :
     TopologyByExample.HasGenericPoint X :=
     TopologyByExample.HasGenericPoint.of_quasi_sober
 
@@ -7061,60 +7344,60 @@ public theorem T000594 (X : Type u) [TopologicalSpace X] :
   intro h0 h1 h2
   apply Classical.byContradiction
   intro h3
-  exact h3 (@rule684 X _ h0 h1 (not_isEmpty_iff.mp h2))
+  exact h3 (@rule715 X _ h0 h1 (not_isEmpty_iff.mp h2))
 
 -- has-generic-point-r0-implies-indiscrete
-private theorem rule685 (X : Type u) [TopologicalSpace X] [TopologyByExample.HasGenericPoint X] [R0Space X] :
+private theorem rule716 (X : Type u) [TopologicalSpace X] [TopologyByExample.HasGenericPoint X] [R0Space X] :
     IndiscreteTopology X :=
     TopologyByExample.HasGenericPoint.indiscrete
 
 /-- pi-Base T000595. -/
 public theorem T000595 (X : Type u) [TopologicalSpace X] :
-    (TopologyByExample.HasGenericPoint X) → (R0Space X) → (IndiscreteTopology X) := @rule685 X _
+    (TopologyByExample.HasGenericPoint X) → (R0Space X) → (IndiscreteTopology X) := @rule716 X _
 
 -- has-generic-point-homogeneous-implies-indiscrete
-private theorem rule686 (X : Type u) [TopologicalSpace X] [TopologyByExample.HasGenericPoint X] [TopologyByExample.HomogeneousSpace X] :
+private theorem rule717 (X : Type u) [TopologicalSpace X] [TopologyByExample.HasGenericPoint X] [TopologyByExample.HomogeneousSpace X] :
     IndiscreteTopology X :=
     TopologyByExample.HasGenericPoint.indiscrete_of_homogeneous
 
 /-- pi-Base T000596. -/
 public theorem T000596 (X : Type u) [TopologicalSpace X] :
-    (TopologyByExample.HasGenericPoint X) → (TopologyByExample.HomogeneousSpace X) → (IndiscreteTopology X) := @rule686 X _
+    (TopologyByExample.HasGenericPoint X) → (TopologyByExample.HomogeneousSpace X) → (IndiscreteTopology X) := @rule717 X _
 
 -- hyperconnected-has-isolated-point-implies-has-generic-point
-private theorem rule687 (X : Type u) [TopologicalSpace X] [PreirreducibleSpace X] [TopologyByExample.HasIsolatedPoint X] :
+private theorem rule718 (X : Type u) [TopologicalSpace X] [PreirreducibleSpace X] [TopologyByExample.HasIsolatedPoint X] :
     TopologyByExample.HasGenericPoint X :=
     TopologyByExample.HasGenericPoint.of_isolated
 
 /-- pi-Base T000597. -/
 public theorem T000597 (X : Type u) [TopologicalSpace X] :
-    (PreirreducibleSpace X) → (TopologyByExample.HasIsolatedPoint X) → (TopologyByExample.HasGenericPoint X) := @rule687 X _
+    (PreirreducibleSpace X) → (TopologyByExample.HasIsolatedPoint X) → (TopologyByExample.HasGenericPoint X) := @rule718 X _
 
 -- has-focal-point-implies-ultraconnected
-private theorem rule688 (X : Type u) [TopologicalSpace X] [TopologyByExample.HasFocalPoint X] :
+private theorem rule719 (X : Type u) [TopologicalSpace X] [TopologyByExample.HasFocalPoint X] :
     TopologyByExample.UltraconnectedSpace X :=
     TopologyByExample.HasFocalPoint.ultraconnected
 
 /-- pi-Base T000598. -/
 public theorem T000598 (X : Type u) [TopologicalSpace X] :
-    (TopologyByExample.HasFocalPoint X) → (TopologyByExample.UltraconnectedSpace X) := @rule688 X _
+    (TopologyByExample.HasFocalPoint X) → (TopologyByExample.UltraconnectedSpace X) := @rule719 X _
 
 -- has-focal-point-implies-ultraparacompact
-private theorem rule689 (X : Type u) [TopologicalSpace X] [TopologyByExample.HasFocalPoint X] :
+private theorem rule720 (X : Type u) [TopologicalSpace X] [TopologyByExample.HasFocalPoint X] :
     TopologyByExample.UltraparacompactSpace X :=
     TopologyByExample.HasFocalPoint.ultraparacompact
 
 /-- pi-Base T000599. -/
 public theorem T000599 (X : Type u) [TopologicalSpace X] :
-    (TopologyByExample.HasFocalPoint X) → (TopologyByExample.UltraparacompactSpace X) := @rule689 X _
+    (TopologyByExample.HasFocalPoint X) → (TopologyByExample.UltraparacompactSpace X) := @rule720 X _
 
 -- compact-ultraconnected-implies-sequentially-compact
-private theorem rule690 (X : Type u) [TopologicalSpace X] [CompactSpace X] [TopologyByExample.UltraconnectedSpace X] :
+private theorem rule721 (X : Type u) [TopologicalSpace X] [CompactSpace X] [TopologyByExample.UltraconnectedSpace X] :
     SeqCompactSpace X :=
     TopologyByExample.seqCompactSpace_of_compactSpace_of_ultraconnectedSpace
 
 -- has-focal-point-implies-compact
-private theorem rule691 (X : Type u) [TopologicalSpace X] [TopologyByExample.HasFocalPoint X] :
+private theorem rule722 (X : Type u) [TopologicalSpace X] [TopologyByExample.HasFocalPoint X] :
     CompactSpace X :=
     TopologyByExample.HasFocalPoint.compact
 
@@ -7124,48 +7407,48 @@ public theorem T000600 (X : Type u) [TopologicalSpace X] :
   intro h0
   apply Classical.byContradiction
   intro h1
-  have h2 : CompactSpace X := Classical.byContradiction fun h ↦ h (@rule691 X _ h0)
-  have h3 : ¬(TopologyByExample.UltraconnectedSpace X) := fun h ↦ h1 (@rule690 X _ h2 h)
-  exact h3 (@rule688 X _ h0)
+  have h2 : CompactSpace X := Classical.byContradiction fun h ↦ h (@rule722 X _ h0)
+  have h3 : ¬(TopologyByExample.UltraconnectedSpace X) := fun h ↦ h1 (@rule721 X _ h2 h)
+  exact h3 (@rule719 X _ h0)
 
 -- has-focal-point-implies-contractible
-private theorem rule692 (X : Type u) [TopologicalSpace X] [TopologyByExample.HasFocalPoint X] :
+private theorem rule723 (X : Type u) [TopologicalSpace X] [TopologyByExample.HasFocalPoint X] :
     ContractibleSpace X :=
     TopologyByExample.HasFocalPoint.contractible
 
 /-- pi-Base T000601. -/
 public theorem T000601 (X : Type u) [TopologicalSpace X] :
-    (TopologyByExample.HasFocalPoint X) → (ContractibleSpace X) := @rule692 X _
+    (TopologyByExample.HasFocalPoint X) → (ContractibleSpace X) := @rule723 X _
+
+-- compact-ultraconnected-implies-has-focal-point
+private theorem rule724 (X : Type u) [TopologicalSpace X] [CompactSpace X] [TopologyByExample.UltraconnectedSpace X] [Nonempty X] :
+    TopologyByExample.HasFocalPoint X :=
+    TopologyByExample.HasFocalPoint.of_compact
 
 -- locally-one-euclidean-implies-not-has-isolated-point
-private theorem rule693 (X : Type u) [TopologicalSpace X] (h1 : TopologyByExample.LocalModels.Charts X ℝ) :
+private theorem rule725 (X : Type u) [TopologicalSpace X] (h1 : TopologyByExample.LocalModels.Charts X ℝ) :
     ¬(TopologyByExample.HasIsolatedPoint X) :=
     TopologyByExample.SatV3.not_hasIsolatedPoint_of_charts h1
 
 -- path-dispersion-not-hyperconnected-implies-ultraconnected
-private theorem rule694 (X : Type u) [TopologicalSpace X] [TopologyByExample.PathPreconnectedSpace X] [TopologyByExample.HasDispersionPoint X] (h3 : ¬(PreirreducibleSpace X)) :
+private theorem rule726 (X : Type u) [TopologicalSpace X] [TopologyByExample.PathPreconnectedSpace X] [TopologyByExample.HasDispersionPoint X] (h3 : ¬(PreirreducibleSpace X)) :
     TopologyByExample.UltraconnectedSpace X :=
     TopologyByExample.ultraconnectedSpace_of_path_dispersion_not_preirreducible h3
 
 -- scattered-no-isolated-implies-not-dispersion-point
-private theorem rule695 (X : Type u) [TopologicalSpace X] [TopologyByExample.ScatteredSpace X] (h2 : ¬(TopologyByExample.HasIsolatedPoint X)) :
+private theorem rule727 (X : Type u) [TopologicalSpace X] [TopologyByExample.ScatteredSpace X] (h2 : ¬(TopologyByExample.HasIsolatedPoint X)) :
     ¬(TopologyByExample.HasDispersionPoint X) :=
     TopologyByExample.PolishSpaces.scattered_no_isolated_not_hasDispersionPoint h2
 
--- t0-has-dispersion-point-implies-has-closed-point
-private theorem rule696 (X : Type u) [TopologicalSpace X] [T0Space X] [TopologyByExample.HasDispersionPoint X] :
-    TopologyByExample.HasClosedPoint X :=
-    TopologyByExample.SampleTrivialResolutions.hasClosedPoint_of_t0_hasDispersionPoint
-
 -- t0-has-dispersion-point-implies-sober
-private theorem rule697 (X : Type u) [TopologicalSpace X] [T0Space X] [TopologyByExample.HasDispersionPoint X] :
+private theorem rule728 (X : Type u) [TopologicalSpace X] [T0Space X] [TopologyByExample.HasDispersionPoint X] :
     TopologyByExample.SoberSpace X :=
     TopologyByExample.t0_hasDispersionPoint_soberSpace
 
--- ultraconnected-has-closed-point-implies-has-focal-point
-private theorem rule698 (X : Type u) [TopologicalSpace X] [TopologyByExample.UltraconnectedSpace X] [TopologyByExample.HasClosedPoint X] :
-    TopologyByExample.HasFocalPoint X :=
-    TopologyByExample.HasFocalPoint.of_ultraconnected_closed
+-- ultraconnected-dispersion-implies-compact
+private theorem rule729 (X : Type u) [TopologicalSpace X] [TopologyByExample.UltraconnectedSpace X] [TopologyByExample.HasDispersionPoint X] :
+    CompactSpace X :=
+    TopologyByExample.compactSpace_of_ultraconnectedSpace_of_hasDispersionPoint
 
 /-- pi-Base T000602. -/
 public theorem T000602 (X : Type u) [TopologicalSpace X] :
@@ -7173,56 +7456,64 @@ public theorem T000602 (X : Type u) [TopologicalSpace X] :
   intro h0 h1 h2
   apply Classical.byContradiction
   intro h3
-  have h4 : TopologyByExample.BiconnectedSpace X := Classical.byContradiction fun h ↦ h (@rule148 X _ h1)
-  have h5 : PreconnectedSpace X := Classical.byContradiction fun h ↦ h (@rule130 X _ h4)
-  by_cases h6 : DiscreteTopology X
-  · have h7 : TopologyByExample.ScatteredSpace X := Classical.byContradiction fun h ↦ h (@rule203 X _ h6)
-    have h8 : TopologyByExample.HasIsolatedPoint X := Classical.byContradiction fun h ↦ @rule695 X _ h7 h h1
-    have h9 : ¬(TopologyByExample.LocalModels.Charts X ℝ) := fun h ↦ @rule693 X _ h h8
-    have h10 : ¬(IsEmpty X) := fun h ↦ h9 (@rule61 X _ h)
-    have h11 : ¬(TopologyByExample.UltraparacompactSpace X) := fun h ↦ h3 (@rule644 X _ h h5 h10)
-    have h12 : ¬(TopologyByExample.PartitionTopologySpace X) := fun h ↦ h11 (@rule546 X _ h)
-    have h13 : ¬(IndiscreteTopology X) := fun h ↦ h12 (@rule527 X _ h)
-    have h14 : T0Space X := Classical.byContradiction fun h ↦ h13 (@rule529 X _ h1 h)
-    have h15 : TopologyByExample.HasClosedPoint X := Classical.byContradiction fun h ↦ h (@rule696 X _ h14 h1)
-    have h16 : TopologyByExample.SoberSpace X := Classical.byContradiction fun h ↦ h (@rule697 X _ h14 h1)
-    have h17 : QuasiSober X := Classical.byContradiction fun h ↦ h (@rule585 X _ h16)
-    have h18 : ¬(PreirreducibleSpace X) := fun h ↦ h2 (@rule684 X _ h17 h (not_isEmpty_iff.mp h10))
-    have h19 : TopologyByExample.UltraconnectedSpace X := Classical.byContradiction fun h ↦ h (@rule694 X _ h0 h1 h18)
-    exact h3 (@rule698 X _ h19 h15)
-  · have h7 : ¬(Subsingleton X) := fun h ↦ h6 (@rule324 X _ h)
-    have h8 : ¬(IsEmpty X) := fun h ↦ h7 (@rule60 X h)
-    have h9 : ¬(TopologyByExample.UltraparacompactSpace X) := fun h ↦ h3 (@rule644 X _ h h5 h8)
-    have h10 : ¬(TopologyByExample.PartitionTopologySpace X) := fun h ↦ h9 (@rule546 X _ h)
-    have h11 : ¬(IndiscreteTopology X) := fun h ↦ h10 (@rule527 X _ h)
-    have h12 : T0Space X := Classical.byContradiction fun h ↦ h11 (@rule529 X _ h1 h)
-    have h13 : TopologyByExample.HasClosedPoint X := Classical.byContradiction fun h ↦ h (@rule696 X _ h12 h1)
-    have h14 : TopologyByExample.SoberSpace X := Classical.byContradiction fun h ↦ h (@rule697 X _ h12 h1)
-    have h15 : QuasiSober X := Classical.byContradiction fun h ↦ h (@rule585 X _ h14)
-    have h16 : ¬(PreirreducibleSpace X) := fun h ↦ h2 (@rule684 X _ h15 h (not_isEmpty_iff.mp h8))
-    have h17 : TopologyByExample.UltraconnectedSpace X := Classical.byContradiction fun h ↦ h (@rule694 X _ h0 h1 h16)
-    exact h3 (@rule698 X _ h17 h13)
+  by_cases h4 : DiscreteTopology X
+  · have h5 : TopologyByExample.ScatteredSpace X := Classical.byContradiction fun h ↦ h (@rule205 X _ h4)
+    have h6 : TopologyByExample.HasIsolatedPoint X := Classical.byContradiction fun h ↦ @rule727 X _ h5 h h1
+    have h7 : ¬(TopologyByExample.LocalModels.Charts X ℝ) := fun h ↦ @rule725 X _ h h6
+    have h8 : ¬(IsEmpty X) := fun h ↦ h7 (@rule61 X _ h)
+    by_cases h9 : CompactSpace X
+    · have h10 : ¬(TopologyByExample.UltraconnectedSpace X) := fun h ↦ h3 (@rule724 X _ h9 h (not_isEmpty_iff.mp h8))
+      have h11 : ¬(IndiscreteTopology X) := fun h ↦ h10 (@rule710 X _ h)
+      have h12 : T0Space X := Classical.byContradiction fun h ↦ h11 (@rule555 X _ h1 h)
+      have h13 : PreirreducibleSpace X := Classical.byContradiction fun h ↦ h10 (@rule726 X _ h0 h1 h)
+      have h14 : ¬(QuasiSober X) := fun h ↦ h2 (@rule715 X _ h h13 (not_isEmpty_iff.mp h8))
+      have h15 : ¬(TopologyByExample.SoberSpace X) := fun h ↦ h14 (@rule614 X _ h)
+      exact h15 (@rule728 X _ h12 h1)
+    · have h10 : ¬(TopologyByExample.UltraconnectedSpace X) := fun h ↦ h9 (@rule729 X _ h h1)
+      have h11 : ¬(IndiscreteTopology X) := fun h ↦ h10 (@rule710 X _ h)
+      have h12 : T0Space X := Classical.byContradiction fun h ↦ h11 (@rule555 X _ h1 h)
+      have h13 : PreirreducibleSpace X := Classical.byContradiction fun h ↦ h10 (@rule726 X _ h0 h1 h)
+      have h14 : ¬(QuasiSober X) := fun h ↦ h2 (@rule715 X _ h h13 (not_isEmpty_iff.mp h8))
+      have h15 : ¬(TopologyByExample.SoberSpace X) := fun h ↦ h14 (@rule614 X _ h)
+      exact h15 (@rule728 X _ h12 h1)
+  · have h5 : ¬(Subsingleton X) := fun h ↦ h4 (@rule339 X _ h)
+    have h6 : ¬(IsEmpty X) := fun h ↦ h5 (@rule60 X h)
+    by_cases h7 : CompactSpace X
+    · have h8 : ¬(TopologyByExample.UltraconnectedSpace X) := fun h ↦ h3 (@rule724 X _ h7 h (not_isEmpty_iff.mp h6))
+      have h9 : ¬(IndiscreteTopology X) := fun h ↦ h8 (@rule710 X _ h)
+      have h10 : T0Space X := Classical.byContradiction fun h ↦ h9 (@rule555 X _ h1 h)
+      have h11 : PreirreducibleSpace X := Classical.byContradiction fun h ↦ h8 (@rule726 X _ h0 h1 h)
+      have h12 : ¬(QuasiSober X) := fun h ↦ h2 (@rule715 X _ h h11 (not_isEmpty_iff.mp h6))
+      have h13 : ¬(TopologyByExample.SoberSpace X) := fun h ↦ h12 (@rule614 X _ h)
+      exact h13 (@rule728 X _ h10 h1)
+    · have h8 : ¬(TopologyByExample.UltraconnectedSpace X) := fun h ↦ h7 (@rule729 X _ h h1)
+      have h9 : ¬(IndiscreteTopology X) := fun h ↦ h8 (@rule710 X _ h)
+      have h10 : T0Space X := Classical.byContradiction fun h ↦ h9 (@rule555 X _ h1 h)
+      have h11 : PreirreducibleSpace X := Classical.byContradiction fun h ↦ h8 (@rule726 X _ h0 h1 h)
+      have h12 : ¬(QuasiSober X) := fun h ↦ h2 (@rule715 X _ h h11 (not_isEmpty_iff.mp h6))
+      have h13 : ¬(TopologyByExample.SoberSpace X) := fun h ↦ h12 (@rule614 X _ h)
+      exact h13 (@rule728 X _ h10 h1)
 
 -- separable-implies-density-at-most-c
-private theorem rule699 (X : Type u) [TopologicalSpace X] [TopologicalSpace.SeparableSpace X] :
+private theorem rule730 (X : Type u) [TopologicalSpace X] [TopologicalSpace.SeparableSpace X] :
     TopologyByExample.Cardinals.density X ≤ Cardinal.continuum :=
     TopologyByExample.SmallDensity.of_separable
 
 /-- pi-Base T000603. -/
 public theorem T000603 (X : Type u) [TopologicalSpace X] :
-    (TopologicalSpace.SeparableSpace X) → (TopologyByExample.Cardinals.density X ≤ Cardinal.continuum) := @rule699 X _
+    (TopologicalSpace.SeparableSpace X) → (TopologyByExample.Cardinals.density X ≤ Cardinal.continuum) := @rule730 X _
 
 -- cardinality-at-most-c-implies-density-at-most-c
-private theorem rule700 (X : Type u) [TopologicalSpace X] (h1 : Cardinal.mk X ≤ Cardinal.continuum) :
+private theorem rule731 (X : Type u) [TopologicalSpace X] (h1 : Cardinal.mk X ≤ Cardinal.continuum) :
     TopologyByExample.Cardinals.density X ≤ Cardinal.continuum :=
     TopologyByExample.SmallDensity.of_card h1
 
 /-- pi-Base T000604. -/
 public theorem T000604 (X : Type u) [TopologicalSpace X] :
-    (Cardinal.mk X ≤ Cardinal.continuum) → (TopologyByExample.Cardinals.density X ≤ Cardinal.continuum) := @rule700 X _
+    (Cardinal.mk X ≤ Cardinal.continuum) → (TopologyByExample.Cardinals.density X ≤ Cardinal.continuum) := @rule731 X _
 
 -- scattered-t0-implies-sober
-private theorem rule701 (X : Type u) [TopologicalSpace X] [TopologyByExample.ScatteredSpace X] [T0Space X] :
+private theorem rule732 (X : Type u) [TopologicalSpace X] [TopologyByExample.ScatteredSpace X] [T0Space X] :
     TopologyByExample.SoberSpace X :=
     TopologyByExample.soberSpace_of_scatteredSpace
 
@@ -7232,55 +7523,55 @@ public theorem T000605 (X : Type u) [TopologicalSpace X] :
   intro h0
   apply Classical.byContradiction
   intro h1
-  have h2 : TopologyByExample.DoorSpace X := Classical.byContradiction fun h ↦ h (@rule660 X _ h0)
-  have h3 : TopologyByExample.ScatteredSpace X := Classical.byContradiction fun h ↦ h (@rule202 X _ h0)
-  have h4 : T0Space X := Classical.byContradiction fun h ↦ h (@rule200 X _ h2)
-  exact h1 (@rule701 X _ h3 h4)
+  have h2 : TopologyByExample.DoorSpace X := Classical.byContradiction fun h ↦ h (@rule688 X _ h0)
+  have h3 : TopologyByExample.ScatteredSpace X := Classical.byContradiction fun h ↦ h (@rule204 X _ h0)
+  have h4 : T0Space X := Classical.byContradiction fun h ↦ h (@rule202 X _ h2)
+  exact h1 (@rule732 X _ h3 h4)
 
 -- almost-discrete-compact-implies-spectral
-private theorem rule702 (X : Type u) [TopologicalSpace X] [TopologyByExample.AlmostDiscreteSpace X] [CompactSpace X] :
+private theorem rule733 (X : Type u) [TopologicalSpace X] [TopologyByExample.AlmostDiscreteSpace X] [CompactSpace X] :
     SpectralSpace X :=
     TopologyByExample.AlmostDiscreteSpace.spectral
 
 /-- pi-Base T000606. -/
 public theorem T000606 (X : Type u) [TopologicalSpace X] :
-    (TopologyByExample.AlmostDiscreteSpace X) → (CompactSpace X) → (SpectralSpace X) := @rule702 X _
+    (TopologyByExample.AlmostDiscreteSpace X) → (CompactSpace X) → (SpectralSpace X) := @rule733 X _
 
 -- almost-discrete-t1-implies-strongly-kc
-private theorem rule703 (X : Type u) [TopologicalSpace X] [TopologyByExample.AlmostDiscreteSpace X] [T1Space X] :
+private theorem rule734 (X : Type u) [TopologicalSpace X] [TopologyByExample.AlmostDiscreteSpace X] [T1Space X] :
     TopologyByExample.StronglyKCSpace X :=
     TopologyByExample.stronglyKC_of_almostDiscrete_t1
 
 /-- pi-Base T000607. -/
 public theorem T000607 (X : Type u) [TopologicalSpace X] :
-    (TopologyByExample.AlmostDiscreteSpace X) → (T1Space X) → (TopologyByExample.StronglyKCSpace X) := @rule703 X _
+    (TopologyByExample.AlmostDiscreteSpace X) → (T1Space X) → (TopologyByExample.StronglyKCSpace X) := @rule734 X _
 
 -- totally-disconnected-implies-sober
-private theorem rule704 (X : Type u) [TopologicalSpace X] [TotallyDisconnectedSpace X] :
+private theorem rule735 (X : Type u) [TopologicalSpace X] [TotallyDisconnectedSpace X] :
     TopologyByExample.SoberSpace X :=
     TopologyByExample.SizeTwoGapResolutions.soberSpace_of_totallyDisconnected
 
 /-- pi-Base T000608. -/
 public theorem T000608 (X : Type u) [TopologicalSpace X] :
-    (TotallyDisconnectedSpace X) → (TopologyByExample.SoberSpace X) := @rule704 X _
+    (TotallyDisconnectedSpace X) → (TopologyByExample.SoberSpace X) := @rule735 X _
 
 -- has-generic-point-t0-alexandrov-implies-has-isolated-point
-private theorem rule705 (X : Type u) [TopologicalSpace X] [TopologyByExample.HasGenericPoint X] [T0Space X] [AlexandrovDiscrete X] :
+private theorem rule736 (X : Type u) [TopologicalSpace X] [TopologyByExample.HasGenericPoint X] [T0Space X] [AlexandrovDiscrete X] :
     TopologyByExample.HasIsolatedPoint X :=
     TopologyByExample.HasGenericPoint.isolated_of_t0_alexandrov
 
 /-- pi-Base T000609. -/
 public theorem T000609 (X : Type u) [TopologicalSpace X] :
-    (TopologyByExample.HasGenericPoint X) → (T0Space X) → (AlexandrovDiscrete X) → (TopologyByExample.HasIsolatedPoint X) := @rule705 X _
+    (TopologyByExample.HasGenericPoint X) → (T0Space X) → (AlexandrovDiscrete X) → (TopologyByExample.HasIsolatedPoint X) := @rule736 X _
 
 -- cech-complete-implies-tychonoff-space
-private theorem rule706 (X : Type u) [TopologicalSpace X] [TopologyByExample.CechCompleteSpace X] :
+private theorem rule737 (X : Type u) [TopologicalSpace X] [TopologyByExample.CechCompleteSpace X] :
     CompletelyRegularSpace X ∧ T2Space X :=
     TopologyByExample.tychonoff_of_cech
 
 /-- pi-Base T000610. -/
 public theorem T000610 (X : Type u) [TopologicalSpace X] :
-    (TopologyByExample.CechCompleteSpace X) → (CompletelyRegularSpace X ∧ T2Space X) := @rule706 X _
+    (TopologyByExample.CechCompleteSpace X) → (CompletelyRegularSpace X ∧ T2Space X) := @rule737 X _
 
 /-- pi-Base T000611. -/
 public theorem T000611 (X : Type u) [TopologicalSpace X] :
@@ -7288,28 +7579,28 @@ public theorem T000611 (X : Type u) [TopologicalSpace X] :
   intro h0 h1 h2
   apply Classical.byContradiction
   intro h3
-  exact h3 (@rule303 X _ h1 h0 (not_isEmpty_iff.mp h2))
+  exact h3 (@rule307 X _ h1 h0 (not_isEmpty_iff.mp h2))
 
 -- alexandrov-lindelof-implies-markov-rothberger
-private theorem rule707 (X : Type u) [TopologicalSpace X] [AlexandrovDiscrete X] [LindelofSpace X] :
+private theorem rule738 (X : Type u) [TopologicalSpace X] [AlexandrovDiscrete X] [LindelofSpace X] :
     TopologyByExample.CoverGames.Wins .point .one .current X :=
     TopologyByExample.CoverGames.markov_of_alexandrov_lindelof
 
 /-- pi-Base T000612. -/
 public theorem T000612 (X : Type u) [TopologicalSpace X] :
-    (AlexandrovDiscrete X) → (LindelofSpace X) → (TopologyByExample.CoverGames.Wins .point .one .current X) := @rule707 X _
+    (AlexandrovDiscrete X) → (LindelofSpace X) → (TopologyByExample.CoverGames.Wins .point .one .current X) := @rule738 X _
 
 -- has-focal-point-implies-markov-rothberger
-private theorem rule708 (X : Type u) [TopologicalSpace X] [TopologyByExample.HasFocalPoint X] :
+private theorem rule739 (X : Type u) [TopologicalSpace X] [TopologyByExample.HasFocalPoint X] :
     TopologyByExample.CoverGames.Wins .point .one .current X :=
     TopologyByExample.HasFocalPoint.markovRothberger
 
 /-- pi-Base T000613. -/
 public theorem T000613 (X : Type u) [TopologicalSpace X] :
-    (TopologyByExample.HasFocalPoint X) → (TopologyByExample.CoverGames.Wins .point .one .current X) := @rule708 X _
+    (TopologyByExample.HasFocalPoint X) → (TopologyByExample.CoverGames.Wins .point .one .current X) := @rule739 X _
 
 -- pseudoradial-gdelta-points-implies-sequential
-private theorem rule709 (X : Type u) [TopologicalSpace X] [TopologyByExample.RadialMore.Pseudo X] (h2 : ∀ x : X, IsGδ ({x} : Set X)) :
+private theorem rule740 (X : Type u) [TopologicalSpace X] [TopologyByExample.RadialMore.Pseudo X] (h2 : ∀ x : X, IsGδ ({x} : Set X)) :
     SequentialSpace X :=
     Classical.byContradiction (fun hn ↦ @TopologyByExample.ForbiddenTriples.r5_1 _ _ inferInstance h2 hn)
 
@@ -7319,18 +7610,18 @@ public theorem T000614 (X : Type u) [TopologicalSpace X] :
   intro h0 h1
   apply Classical.byContradiction
   intro h2
-  have h3 : ¬(TopologyByExample.CountablyTightSpace X) := fun h ↦ h2 (@rule276 X _ h0 h)
-  have h4 : TopologyByExample.RadialMore.Pseudo X := Classical.byContradiction fun h ↦ h (@rule269 X _ h0)
-  have h5 : SequentialSpace X := Classical.byContradiction fun h ↦ h (@rule709 X _ h4 h1)
-  exact h3 (@rule245 X _ h5)
+  have h3 : ¬(TopologyByExample.CountablyTightSpace X) := fun h ↦ h2 (@rule280 X _ h0 h)
+  have h4 : TopologyByExample.RadialMore.Pseudo X := Classical.byContradiction fun h ↦ h (@rule273 X _ h0)
+  have h5 : SequentialSpace X := Classical.byContradiction fun h ↦ h (@rule740 X _ h4 h1)
+  exact h3 (@rule248 X _ h5)
 
 -- developable-t0-implies-gdelta-diagonal
-private theorem rule710 (X : Type u) [TopologicalSpace X] [TopologyByExample.Develop.Developable X] [T0Space X] :
+private theorem rule741 (X : Type u) [TopologicalSpace X] [TopologyByExample.Develop.Developable X] [T0Space X] :
     IsGδ (Set.diagonal X) :=
     TopologyByExample.Develop.diagonal
 
 -- developable-t1-implies-semimetrizable
-private theorem rule711 (X : Type u) [TopologicalSpace X] [TopologyByExample.Develop.Developable X] [T1Space X] :
+private theorem rule742 (X : Type u) [TopologicalSpace X] [TopologyByExample.Develop.Developable X] [T1Space X] :
     TopologyByExample.Develop.Semi X :=
     TopologyByExample.Develop.semi
 
@@ -7340,83 +7631,73 @@ public theorem T000615 (X : Type u) [TopologicalSpace X] :
   intro h0 h1
   apply Classical.byContradiction
   intro h2
-  have h3 : IsGδ (Set.diagonal X) := Classical.byContradiction fun h ↦ h (@rule710 X _ h0 h1)
-  have h4 : ¬(T1Space X) := fun h ↦ h2 (@rule711 X _ h0 h)
+  have h3 : IsGδ (Set.diagonal X) := Classical.byContradiction fun h ↦ h (@rule741 X _ h0 h1)
+  have h4 : ¬(T1Space X) := fun h ↦ h2 (@rule742 X _ h0 h)
   have h5 : ∀ x : X, IsGδ ({x} : Set X) := Classical.byContradiction fun h ↦ h (@rule80 X _ h3)
   exact h4 (@rule81 X _ h5)
 
 -- semimetrizable-implies-first-countable
-private theorem rule712 (X : Type u) [TopologicalSpace X] [TopologyByExample.Develop.Semi X] :
+private theorem rule743 (X : Type u) [TopologicalSpace X] [TopologyByExample.Develop.Semi X] :
     FirstCountableTopology X :=
     TopologyByExample.Develop.semi_first
 
 /-- pi-Base T000616. -/
 public theorem T000616 (X : Type u) [TopologicalSpace X] :
-    (TopologyByExample.Develop.Semi X) → (FirstCountableTopology X) := @rule712 X _
+    (TopologyByExample.Develop.Semi X) → (FirstCountableTopology X) := @rule743 X _
 
 -- has-generic-point-implies-strongly-choquet
-private theorem rule713 (X : Type u) [TopologicalSpace X] [TopologyByExample.HasGenericPoint X] :
+private theorem rule744 (X : Type u) [TopologicalSpace X] [TopologyByExample.HasGenericPoint X] :
     TopologyByExample.StronglyChoquetSpace X :=
     TopologyByExample.StronglyChoquetSpace.generic
 
 /-- pi-Base T000617. -/
 public theorem T000617 (X : Type u) [TopologicalSpace X] :
-    (TopologyByExample.HasGenericPoint X) → (TopologyByExample.StronglyChoquetSpace X) := @rule713 X _
+    (TopologyByExample.HasGenericPoint X) → (TopologyByExample.StronglyChoquetSpace X) := @rule744 X _
 
 -- ultraconnected-has-cut-point-implies-has-closed-point
-private theorem rule714 (X : Type u) [TopologicalSpace X] [TopologyByExample.UltraconnectedSpace X] [TopologyByExample.HasCutPoint X] :
+private theorem rule745 (X : Type u) [TopologicalSpace X] [TopologyByExample.UltraconnectedSpace X] [TopologyByExample.HasCutPoint X] :
     TopologyByExample.HasClosedPoint X :=
     TopologyByExample.HasCutPoint.closed_of_ultraconnected
 
 /-- pi-Base T000618. -/
 public theorem T000618 (X : Type u) [TopologicalSpace X] :
-    (TopologyByExample.UltraconnectedSpace X) → (TopologyByExample.HasCutPoint X) → (TopologyByExample.HasClosedPoint X) := @rule714 X _
+    (TopologyByExample.UltraconnectedSpace X) → (TopologyByExample.HasCutPoint X) → (TopologyByExample.HasClosedPoint X) := @rule745 X _
 
 -- hyperconnected-has-cut-point-implies-has-isolated-point
-private theorem rule715 (X : Type u) [TopologicalSpace X] [PreirreducibleSpace X] [TopologyByExample.HasCutPoint X] :
+private theorem rule746 (X : Type u) [TopologicalSpace X] [PreirreducibleSpace X] [TopologyByExample.HasCutPoint X] :
     TopologyByExample.HasIsolatedPoint X :=
     TopologyByExample.HasCutPoint.isolated_of_hyperconnected
 
 /-- pi-Base T000619. -/
 public theorem T000619 (X : Type u) [TopologicalSpace X] :
-    (PreirreducibleSpace X) → (TopologyByExample.HasCutPoint X) → (TopologyByExample.HasIsolatedPoint X) := @rule715 X _
+    (PreirreducibleSpace X) → (TopologyByExample.HasCutPoint X) → (TopologyByExample.HasIsolatedPoint X) := @rule746 X _
 
 /-- pi-Base T000620. -/
 public theorem T000620 (X : Type u) [TopologicalSpace X] :
-    (TopologyByExample.HereditarilyConnectedSpace X) → (¬(TopologyByExample.HasCutPoint X)) := @rule531 X _
+    (TopologyByExample.HereditarilyConnectedSpace X) → (¬(TopologyByExample.HasCutPoint X)) := @rule557 X _
 
--- b-space-implies-c-space
-private theorem rule716 (X : Type u) [TopologicalSpace X] [TopologyByExample.BSpace X] :
-    TopologyByExample.CSpace X :=
-    TopologyByExample.cSpace_of_bSpace
-
--- c-space-implies-locally-connected
-private theorem rule717 (X : Type u) [TopologicalSpace X] [TopologyByExample.CSpace X] :
-    LocallyConnectedSpace X :=
-    TopologyByExample.SatF.locallyConnectedSpace_of_cSpace
-
--- countable-locally-compact-t2-implies-zero-dimensional
-private theorem rule718 (X : Type u) [TopologicalSpace X] [Countable X] [LocallyCompactSpace X] [T2Space X] :
-    ZeroDimensionalSpace X :=
-    TopologyByExample.zeroDimensionalSpace_of_countable_of_locallyCompact_of_t2
+-- door-connected-not-almost-discrete-implies-hyperconnected
+private theorem rule747 (X : Type u) [TopologicalSpace X] [TopologyByExample.DoorSpace X] [PreconnectedSpace X] (h3 : ¬(TopologyByExample.AlmostDiscreteSpace X)) :
+    PreirreducibleSpace X :=
+    TopologyByExample.DoorSpace.preirreducible_of_connected_not_almostDiscrete h3
 
 -- hyperconnected-not-has-focal-point-has-closed-point-implies-not-pseudonormal
-private theorem rule719 (X : Type u) [TopologicalSpace X] [PreirreducibleSpace X] (h2 : ¬(TopologyByExample.HasFocalPoint X)) [TopologyByExample.HasClosedPoint X] :
+private theorem rule748 (X : Type u) [TopologicalSpace X] [PreirreducibleSpace X] (h2 : ¬(TopologyByExample.HasFocalPoint X)) [TopologyByExample.HasClosedPoint X] :
     ¬(TopologyByExample.PseudonormalSpace X) :=
     TopologyByExample.PseudonormalSpace.not_of_hyperconnected h2
 
 -- k-omega-1-space-regular-implies-pseudonormal
-private theorem rule720 (X : Type u) [TopologicalSpace X] (h1 : TopologyByExample.CompactTests.KOmega false X) [RegularSpace X] :
+private theorem rule749 (X : Type u) [TopologicalSpace X] (h1 : TopologyByExample.CompactTests.KOmega false X) [RegularSpace X] :
     TopologyByExample.PseudonormalSpace X :=
     Classical.byContradiction (fun hn ↦ @TopologyByExample.ForbiddenTriples.T260 _ _ h1 hn inferInstance)
 
 -- scattered-no-isolated-implies-not-contractible
-private theorem rule721 (X : Type u) [TopologicalSpace X] [TopologyByExample.ScatteredSpace X] (h2 : ¬(TopologyByExample.HasIsolatedPoint X)) :
+private theorem rule750 (X : Type u) [TopologicalSpace X] [TopologyByExample.ScatteredSpace X] (h2 : ¬(TopologyByExample.HasIsolatedPoint X)) :
     ¬(ContractibleSpace X) :=
     TopologyByExample.PolishSpaces.scattered_no_isolated_not_contractible h2
 
 -- subsingleton-implies-arc-connected
-private theorem rule722 (X : Type u) [TopologicalSpace X] [Subsingleton X] :
+private theorem rule751 (X : Type u) [TopologicalSpace X] [Subsingleton X] :
     TopologyByExample.ArcConnectedSpace X :=
     inferInstance
 
@@ -7430,90 +7711,99 @@ public theorem T000621 (X : Type u) [TopologicalSpace X] :
   have h5 : TopologyByExample.LocalModels.Charts X ℝ := Classical.byContradiction fun h ↦ h (@rule61 X _ h1)
   have h6 : Finite X := Classical.byContradiction fun h ↦ h4 (@rule65 X h)
   have h7 : AlexandrovDiscrete X := Classical.byContradiction fun h ↦ h (@rule62 X _ h6)
-  have h8 : TopologyByExample.BSpace X := Classical.byContradiction fun h ↦ h (@rule640 X _ h7)
-  have h9 : FirstCountableTopology X := Classical.byContradiction fun h ↦ h (@rule358 X _ h7)
-  have h10 : LocallyCompactSpace X := Classical.byContradiction fun h ↦ h (@rule357 X _ h7)
-  have h11 : TopologyByExample.CSpace X := Classical.byContradiction fun h ↦ h (@rule716 X _ h8)
-  have h12 : LocallyConnectedSpace X := Classical.byContradiction fun h ↦ h (@rule717 X _ h11)
-  have h13 : CompactSpace X := Classical.byContradiction fun h ↦ h (@rule268 X _ h6)
-  have h14 : CountablyCompactSpace X := Classical.byContradiction fun h ↦ h (@rule0 X _ h13)
-  have h15 : TopologyByExample.CompactTests.KOmega false X := Classical.byContradiction fun h ↦ h (@rule416 X _ h13)
-  have h16 : Countable X := Classical.byContradiction fun h ↦ h (@rule63 X h6)
-  have h17 : TopologyByExample.CoverGames.Wins .point .one .current X := Classical.byContradiction fun h ↦ h (@rule406 X _ h16)
-  have h18 : TopologyByExample.LocalModels.Charts X (Set.Ici (0 : ℝ)) := Classical.byContradiction fun h ↦ h (@rule73 X _ h5)
-  have h19 : TopologyByExample.LocalModels.Fixed true X := Classical.byContradiction fun h ↦ h (@rule68 X _ h18)
-  have h20 : ¬(TopologyByExample.HasIsolatedPoint X) := fun h ↦ @rule69 X _ h18 h
-  have h21 : T2Space X := Classical.byContradiction fun h ↦ h (@rule412 X _ h19 h17)
-  have h22 : TopologyByExample.ScatteredSpace X := Classical.byContradiction fun h ↦ h (@rule411 X _ h13 h21 h16)
-  have h23 : ZeroDimensionalSpace X := Classical.byContradiction fun h ↦ h (@rule718 X _ h16 h10 h21)
-  have h24 : RegularSpace X := Classical.byContradiction fun h ↦ h (@rule37 X _ h9 h21 h14)
-  have h25 : TopologyByExample.PseudonormalSpace X := Classical.byContradiction fun h ↦ h (@rule720 X _ h15 h24)
-  have h26 : ExtremallyDisconnected X := Classical.byContradiction fun h ↦ h (@rule87 X _ h12 h23)
-  have h27 : ¬(ContractibleSpace X) := fun h ↦ @rule721 X _ h22 h20 h
-  have h28 : ¬(TopologyByExample.HasFocalPoint X) := fun h ↦ h27 (@rule692 X _ h)
-  have h29 : ¬(PreirreducibleSpace X) := fun h ↦ @rule719 X _ h h28 h0 h25
-  have h30 : ¬(PreconnectedSpace X) := fun h ↦ h29 (@rule153 X _ h26 h)
+  have h8 : FirstCountableTopology X := Classical.byContradiction fun h ↦ h (@rule373 X _ h7)
+  have h9 : LocallyPathConnectedSpace X := Classical.byContradiction fun h ↦ h (@rule84 X _ h7)
+  have h10 : TopologyByExample.AnticompactSpace X := Classical.byContradiction fun h ↦ h (@rule434 X _ h6)
+  have h11 : CompactSpace X := Classical.byContradiction fun h ↦ h (@rule272 X _ h6)
+  have h12 : CountablyCompactSpace X := Classical.byContradiction fun h ↦ h (@rule0 X _ h11)
+  have h13 : TopologyByExample.CompactTests.KOmega false X := Classical.byContradiction fun h ↦ h (@rule318 X _ h11)
+  have h14 : Countable X := Classical.byContradiction fun h ↦ h (@rule63 X h6)
+  have h15 : TopologyByExample.CoverGames.Wins .point .one .current X := Classical.byContradiction fun h ↦ h (@rule422 X _ h14)
+  have h16 : TopologyByExample.LocalModels.Charts X (Set.Ici (0 : ℝ)) := Classical.byContradiction fun h ↦ h (@rule73 X _ h5)
+  have h17 : TopologyByExample.LocalModels.Fixed true X := Classical.byContradiction fun h ↦ h (@rule68 X _ h16)
+  have h18 : ¬(TopologyByExample.HasIsolatedPoint X) := fun h ↦ @rule69 X _ h16 h
+  have h19 : T2Space X := Classical.byContradiction fun h ↦ h (@rule428 X _ h17 h15)
+  have h20 : TopologyByExample.ScatteredSpace X := Classical.byContradiction fun h ↦ h (@rule427 X _ h11 h19 h14)
+  have h21 : RegularSpace X := Classical.byContradiction fun h ↦ h (@rule37 X _ h8 h19 h12)
+  have h22 : TopologyByExample.LocallyArcConnectedSpace X := Classical.byContradiction fun h ↦ h (@rule328 X _ h19 h9)
+  have h23 : DiscreteTopology X := Classical.byContradiction fun h ↦ h (@rule536 X _ h10 h22)
+  have h24 : ¬(TopologyByExample.AlmostDiscreteSpace X) := fun h ↦ @rule687 X _ h h23
+  have h25 : TopologyByExample.DoorSpace X := Classical.byContradiction fun h ↦ h (@rule203 X _ h23)
+  have h26 : TopologyByExample.PseudonormalSpace X := Classical.byContradiction fun h ↦ h (@rule749 X _ h13 h21)
+  have h27 : ¬(ContractibleSpace X) := fun h ↦ @rule750 X _ h20 h18 h
+  have h28 : ¬(TopologyByExample.HasFocalPoint X) := fun h ↦ h27 (@rule723 X _ h)
+  have h29 : ¬(PreirreducibleSpace X) := fun h ↦ @rule748 X _ h h28 h0 h26
+  have h30 : ¬(PreconnectedSpace X) := fun h ↦ h29 (@rule747 X _ h25 h h24)
   have h31 : ¬(TopologyByExample.PathPreconnectedSpace X) := fun h ↦ h30 (@rule55 X _ h)
   have h32 : ¬(TopologyByExample.ArcConnectedSpace X) := fun h ↦ h31 (@rule54 X _ h)
-  exact h32 (@rule722 X _ h2)
+  exact h32 (@rule751 X _ h2)
 
 -- ultraconnected-shrinking-nonempty-implies-has-focal-point
-private theorem rule723 (X : Type u) [TopologicalSpace X] [TopologyByExample.UltraconnectedSpace X] [TopologyByExample.ShrinkingSpace X] (h3 : ¬(IsEmpty X)) :
+private theorem rule752 (X : Type u) [TopologicalSpace X] [TopologyByExample.UltraconnectedSpace X] [TopologyByExample.ShrinkingSpace X] (h3 : ¬(IsEmpty X)) :
     TopologyByExample.HasFocalPoint X :=
     TopologyByExample.HasFocalPoint.of_ultraconnected_shrinking h3
 
 /-- pi-Base T000622. -/
 public theorem T000622 (X : Type u) [TopologicalSpace X] :
-    (TopologyByExample.UltraconnectedSpace X) → (TopologyByExample.ShrinkingSpace X) → (¬(IsEmpty X)) → (TopologyByExample.HasFocalPoint X) := @rule723 X _
+    (TopologyByExample.UltraconnectedSpace X) → (TopologyByExample.ShrinkingSpace X) → (¬(IsEmpty X)) → (TopologyByExample.HasFocalPoint X) := @rule752 X _
 
 -- cech-complete-implies-k1-space
-private theorem rule724 (X : Type u) [TopologicalSpace X] [TopologyByExample.CechCompleteSpace X] :
+private theorem rule753 (X : Type u) [TopologicalSpace X] [TopologyByExample.CechCompleteSpace X] :
     CompactlyCoherentSpace X :=
     TopologyByExample.CechCompleteSpace.coherent
 
 /-- pi-Base T000623. -/
 public theorem T000623 (X : Type u) [TopologicalSpace X] :
-    (TopologyByExample.CechCompleteSpace X) → (CompactlyCoherentSpace X) := @rule724 X _
+    (TopologyByExample.CechCompleteSpace X) → (CompactlyCoherentSpace X) := @rule753 X _
 
 -- semimetrizable-implies-symmetrizable
-private theorem rule725 (X : Type u) [TopologicalSpace X] [TopologyByExample.Develop.Semi X] :
+private theorem rule754 (X : Type u) [TopologicalSpace X] [TopologyByExample.Develop.Semi X] :
     TopologyByExample.Develop.Symmetrizable X :=
     TopologyByExample.Develop.symm
 
 /-- pi-Base T000624. -/
 public theorem T000624 (X : Type u) [TopologicalSpace X] :
-    (TopologyByExample.Develop.Semi X) → (TopologyByExample.Develop.Symmetrizable X) := @rule725 X _
+    (TopologyByExample.Develop.Semi X) → (TopologyByExample.Develop.Symmetrizable X) := @rule754 X _
 
 -- symmetrizable-implies-t1
-private theorem rule726 (X : Type u) [TopologicalSpace X] [TopologyByExample.Develop.Symmetrizable X] :
+private theorem rule755 (X : Type u) [TopologicalSpace X] [TopologyByExample.Develop.Symmetrizable X] :
     T1Space X :=
     TopologyByExample.Develop.t1
 
 /-- pi-Base T000625. -/
 public theorem T000625 (X : Type u) [TopologicalSpace X] :
-    (TopologyByExample.Develop.Symmetrizable X) → (T1Space X) := @rule726 X _
+    (TopologyByExample.Develop.Symmetrizable X) → (T1Space X) := @rule755 X _
 
 -- symmetrizable-implies-weakly-first-countable
-private theorem rule727 (X : Type u) [TopologicalSpace X] [TopologyByExample.Develop.Symmetrizable X] :
+private theorem rule756 (X : Type u) [TopologicalSpace X] [TopologyByExample.Develop.Symmetrizable X] :
     TopologyByExample.RadialMore.Weak X :=
     TopologyByExample.RadialMore.weak_symm
 
 /-- pi-Base T000626. -/
 public theorem T000626 (X : Type u) [TopologicalSpace X] :
-    (TopologyByExample.Develop.Symmetrizable X) → (TopologyByExample.RadialMore.Weak X) := @rule727 X _
+    (TopologyByExample.Develop.Symmetrizable X) → (TopologyByExample.RadialMore.Weak X) := @rule756 X _
+
+-- symmetrizable-countable-extent-implies-hereditarily-lindelof
+private theorem rule757 (X : Type u) [TopologicalSpace X] [TopologyByExample.Develop.Symmetrizable X] (h2 : ∀ s : Set X, ¬ s.Countable → ∃ x, AccPt x (𝓟 s)) :
+    HereditarilyLindelofSpace X :=
+    TopologyByExample.Develop.hereditary_of_symm_extent h2
+
+/-- pi-Base T000627. -/
+public theorem T000627 (X : Type u) [TopologicalSpace X] :
+    (TopologyByExample.Develop.Symmetrizable X) → (∀ s : Set X, ¬ s.Countable → ∃ x, AccPt x (𝓟 s)) → (HereditarilyLindelofSpace X) := @rule757 X _
 
 -- frechet-urysohn-symmetrizable-t2-implies-semimetrizable
-private theorem rule728 (X : Type u) [TopologicalSpace X] [FrechetUrysohnSpace X] [TopologyByExample.Develop.Symmetrizable X] [T2Space X] :
+private theorem rule758 (X : Type u) [TopologicalSpace X] [FrechetUrysohnSpace X] [TopologyByExample.Develop.Symmetrizable X] [T2Space X] :
     TopologyByExample.Develop.Semi X :=
     TopologyByExample.SatD.frechet_t2_symmetrizable_semi
 
 -- sequential-unique-sequential-limits-implies-closed-retracts
-private theorem rule729 (X : Type u) [TopologicalSpace X] [SequentialSpace X] [TopologyByExample.UniqueSequentialLimitsSpace X] :
+private theorem rule759 (X : Type u) [TopologicalSpace X] [SequentialSpace X] [TopologyByExample.UniqueSequentialLimitsSpace X] :
     TopologyByExample.ClosedRetracts X :=
     TopologyByExample.sequential_us_closedRetracts
 
 -- t1-weakly-first-countable-frechet-urysohn-unique-sequential-limits-implies-first-countable
-private theorem rule730 (X : Type u) [TopologicalSpace X] [T1Space X] [TopologyByExample.RadialMore.Weak X] [FrechetUrysohnSpace X] [TopologyByExample.UniqueSequentialLimitsSpace X] :
+private theorem rule760 (X : Type u) [TopologicalSpace X] [T1Space X] [TopologyByExample.RadialMore.Weak X] [FrechetUrysohnSpace X] [TopologyByExample.UniqueSequentialLimitsSpace X] :
     FirstCountableTopology X :=
     Classical.byContradiction (fun hn ↦ @TopologyByExample.ForbiddenTriples.r3_1 _ _ inferInstance inferInstance inferInstance inferInstance hn)
 
@@ -7523,20 +7813,20 @@ public theorem T000628 (X : Type u) [TopologicalSpace X] :
   intro h0 h1 h2
   apply Classical.byContradiction
   intro h3
-  have h4 : SequentialSpace X := Classical.byContradiction fun h ↦ h (@rule244 X _ h1)
-  have h5 : ¬(T2Space X) := fun h ↦ h3 (@rule728 X _ h1 h0 h)
-  have h6 : ¬(FirstCountableTopology X) := fun h ↦ h5 (@rule296 X _ h h2)
-  have h7 : TopologyByExample.ClosedRetracts X := Classical.byContradiction fun h ↦ h (@rule729 X _ h4 h2)
+  have h4 : SequentialSpace X := Classical.byContradiction fun h ↦ h (@rule247 X _ h1)
+  have h5 : ¬(T2Space X) := fun h ↦ h3 (@rule758 X _ h1 h0 h)
+  have h6 : ¬(FirstCountableTopology X) := fun h ↦ h5 (@rule300 X _ h h2)
+  have h7 : TopologyByExample.ClosedRetracts X := Classical.byContradiction fun h ↦ h (@rule759 X _ h4 h2)
   have h8 : T1Space X := Classical.byContradiction fun h ↦ h (@rule42 X _ h7)
-  have h9 : TopologyByExample.RadialMore.Weak X := Classical.byContradiction fun h ↦ h (@rule727 X _ h0)
-  exact h6 (@rule730 X _ h8 h9 h1 h2)
+  have h9 : TopologyByExample.RadialMore.Weak X := Classical.byContradiction fun h ↦ h (@rule756 X _ h0)
+  exact h6 (@rule760 X _ h8 h9 h1 h2)
 
 /-- pi-Base T000629. -/
 public theorem T000629 (X : Type u) [TopologicalSpace X] :
-    (TopologyByExample.GeneralizedOrderedSpace X) → (TopologyByExample.MonotonicallyNormalSpace X) := @rule347 X _
+    (TopologyByExample.GeneralizedOrderedSpace X) → (TopologyByExample.MonotonicallyNormalSpace X) := @rule362 X _
 
 -- t1-nonempty-implies-has-closed-point
-private theorem rule731 (X : Type u) [TopologicalSpace X] [T1Space X] [Nonempty X] :
+private theorem rule761 (X : Type u) [TopologicalSpace X] [T1Space X] [Nonempty X] :
     TopologyByExample.HasClosedPoint X :=
     TopologyByExample.hasClosedPoint_of_t1Space
 
@@ -7546,42 +7836,47 @@ public theorem T000630 (X : Type u) [TopologicalSpace X] :
   intro h0 h1
   apply Classical.byContradiction
   intro h2
-  exact h2 (@rule731 X _ h0 (not_isEmpty_iff.mp h1))
+  exact h2 (@rule761 X _ h0 (not_isEmpty_iff.mp h1))
 
 -- has-cut-point-not-has-closed-point-implies-has-isolated-point
-private theorem rule732 (X : Type u) [TopologicalSpace X] [TopologyByExample.HasCutPoint X] (h2 : ¬(TopologyByExample.HasClosedPoint X)) :
+private theorem rule762 (X : Type u) [TopologicalSpace X] [TopologyByExample.HasCutPoint X] (h2 : ¬(TopologyByExample.HasClosedPoint X)) :
     TopologyByExample.HasIsolatedPoint X :=
     TopologyByExample.HasCutPoint.hasIsolatedPoint h2
 
 /-- pi-Base T000631. -/
 public theorem T000631 (X : Type u) [TopologicalSpace X] :
-    (TopologyByExample.HasCutPoint X) → (¬(TopologyByExample.HasClosedPoint X)) → (TopologyByExample.HasIsolatedPoint X) := @rule732 X _
+    (TopologyByExample.HasCutPoint X) → (¬(TopologyByExample.HasClosedPoint X)) → (TopologyByExample.HasIsolatedPoint X) := @rule762 X _
+
+-- ultraconnected-has-closed-point-implies-has-focal-point
+private theorem rule763 (X : Type u) [TopologicalSpace X] [TopologyByExample.UltraconnectedSpace X] [TopologyByExample.HasClosedPoint X] :
+    TopologyByExample.HasFocalPoint X :=
+    TopologyByExample.HasFocalPoint.of_ultraconnected_closed
 
 /-- pi-Base T000632. -/
 public theorem T000632 (X : Type u) [TopologicalSpace X] :
-    (TopologyByExample.UltraconnectedSpace X) → (TopologyByExample.HasClosedPoint X) → (TopologyByExample.HasFocalPoint X) := @rule698 X _
+    (TopologyByExample.UltraconnectedSpace X) → (TopologyByExample.HasClosedPoint X) → (TopologyByExample.HasFocalPoint X) := @rule763 X _
 
 -- homogeneous-has-closed-point-implies-t1
-private theorem rule733 (X : Type u) [TopologicalSpace X] [TopologyByExample.HomogeneousSpace X] [TopologyByExample.HasClosedPoint X] :
+private theorem rule764 (X : Type u) [TopologicalSpace X] [TopologyByExample.HomogeneousSpace X] [TopologyByExample.HasClosedPoint X] :
     T1Space X :=
     Classical.byContradiction (fun hn ↦ @TopologyByExample.ForbiddenTriples.s7_1 _ _ inferInstance inferInstance hn)
 
 /-- pi-Base T000633. -/
 public theorem T000633 (X : Type u) [TopologicalSpace X] :
-    (TopologyByExample.HomogeneousSpace X) → (TopologyByExample.HasClosedPoint X) → (T1Space X) := @rule733 X _
+    (TopologyByExample.HomogeneousSpace X) → (TopologyByExample.HasClosedPoint X) → (T1Space X) := @rule764 X _
 
 -- door-implies-has-closed-point
-private theorem rule734 (X : Type u) [TopologicalSpace X] [TopologyByExample.DoorSpace X] [Nonempty X] :
+private theorem rule765 (X : Type u) [TopologicalSpace X] [TopologyByExample.DoorSpace X] [Nonempty X] :
     TopologyByExample.HasClosedPoint X :=
     TopologyByExample.DoorSpace.hasClosedPoint
 
 -- locally-connected-totally-disconnected-implies-discrete
-private theorem rule735 (X : Type u) [TopologicalSpace X] [LocallyConnectedSpace X] [TotallyDisconnectedSpace X] :
+private theorem rule766 (X : Type u) [TopologicalSpace X] [LocallyConnectedSpace X] [TotallyDisconnectedSpace X] :
     DiscreteTopology X :=
     TopologyByExample.discreteTopology_of_locallyConnectedSpace
 
 -- locally-euclidean-half-space-ultraparacompact-implies-totally-disconnected
-private theorem rule736 (X : Type u) [TopologicalSpace X] (h1 : TopologyByExample.LocalModels.Variable true X) [TopologyByExample.UltraparacompactSpace X] :
+private theorem rule767 (X : Type u) [TopologicalSpace X] (h1 : TopologyByExample.LocalModels.Variable true X) [TopologyByExample.UltraparacompactSpace X] :
     TotallyDisconnectedSpace X :=
     Classical.byContradiction (fun hn ↦ @TopologyByExample.ForbiddenTriples.T515 _ _ h1 hn inferInstance)
 
@@ -7591,36 +7886,36 @@ public theorem T000634 (X : Type u) [TopologicalSpace X] :
   intro h0
   apply Classical.byContradiction
   intro h1
-  have h2 : TopologyByExample.DoorSpace X := Classical.byContradiction fun h ↦ h (@rule660 X _ h0)
-  have h3 : ¬(DiscreteTopology X) := fun h ↦ @rule659 X _ h0 h
-  have h4 : TopologyByExample.UltraparacompactSpace X := Classical.byContradiction fun h ↦ h (@rule661 X _ h0)
-  have h5 : IsEmpty X := Classical.byContradiction fun h ↦ h1 (@rule734 X _ h2 (not_isEmpty_iff.mp h))
+  have h2 : TopologyByExample.DoorSpace X := Classical.byContradiction fun h ↦ h (@rule688 X _ h0)
+  have h3 : ¬(DiscreteTopology X) := fun h ↦ @rule687 X _ h0 h
+  have h4 : TopologyByExample.UltraparacompactSpace X := Classical.byContradiction fun h ↦ h (@rule689 X _ h0)
+  have h5 : IsEmpty X := Classical.byContradiction fun h ↦ h1 (@rule765 X _ h2 (not_isEmpty_iff.mp h))
   have h6 : Subsingleton X := Classical.byContradiction fun h ↦ h (@rule60 X h5)
   have h7 : ¬(3 ≤ Cardinal.mk X) := fun h ↦ @rule58 X h h6
   have h8 : ¬(4 ≤ Cardinal.mk X) := fun h ↦ h7 (@rule57 X h)
   have h9 : TopologyByExample.LocalModels.Charts X ℝ := Classical.byContradiction fun h ↦ h (@rule61 X _ h5)
   have h10 : Finite X := Classical.byContradiction fun h ↦ h8 (@rule65 X h)
   have h11 : AlexandrovDiscrete X := Classical.byContradiction fun h ↦ h (@rule62 X _ h10)
-  have h12 : TopologyByExample.BSpace X := Classical.byContradiction fun h ↦ h (@rule640 X _ h11)
-  have h13 : TopologyByExample.CSpace X := Classical.byContradiction fun h ↦ h (@rule716 X _ h12)
-  have h14 : LocallyConnectedSpace X := Classical.byContradiction fun h ↦ h (@rule717 X _ h13)
-  have h15 : ¬(TotallyDisconnectedSpace X) := fun h ↦ h3 (@rule735 X _ h14 h)
-  have h16 : ¬(TopologyByExample.LocalModels.Variable true X) := fun h ↦ h15 (@rule736 X _ h h4)
+  have h12 : TopologyByExample.BSpace X := Classical.byContradiction fun h ↦ h (@rule534 X _ h11)
+  have h13 : TopologyByExample.CSpace X := Classical.byContradiction fun h ↦ h (@rule537 X _ h12)
+  have h14 : LocallyConnectedSpace X := Classical.byContradiction fun h ↦ h (@rule540 X _ h13)
+  have h15 : ¬(TotallyDisconnectedSpace X) := fun h ↦ h3 (@rule766 X _ h14 h)
+  have h16 : ¬(TopologyByExample.LocalModels.Variable true X) := fun h ↦ h15 (@rule767 X _ h h4)
   have h17 : ¬(TopologyByExample.LocalModels.Fixed true X) := fun h ↦ h16 (@rule72 X _ h)
   have h18 : ¬(TopologyByExample.LocalModels.Charts X (Set.Ici (0 : ℝ))) := fun h ↦ h17 (@rule68 X _ h)
   exact h18 (@rule73 X _ h9)
 
 -- cut-point-space-implies-has-cut-point
-private theorem rule737 (X : Type u) [TopologicalSpace X] [TopologyByExample.CutPointSpace X] :
+private theorem rule768 (X : Type u) [TopologicalSpace X] [TopologyByExample.CutPointSpace X] :
     TopologyByExample.HasCutPoint X :=
     TopologyByExample.CutPointSpace.hasCutPoint
 
 /-- pi-Base T000635. -/
 public theorem T000635 (X : Type u) [TopologicalSpace X] :
-    (TopologyByExample.CutPointSpace X) → (TopologyByExample.HasCutPoint X) := @rule737 X _
+    (TopologyByExample.CutPointSpace X) → (TopologyByExample.HasCutPoint X) := @rule768 X _
 
 -- homogeneous-has-cut-point-implies-cut-point-space
-private theorem rule738 (X : Type u) [TopologicalSpace X] [TopologyByExample.HomogeneousSpace X] [TopologyByExample.HasCutPoint X] :
+private theorem rule769 (X : Type u) [TopologicalSpace X] [TopologyByExample.HomogeneousSpace X] [TopologyByExample.HasCutPoint X] :
     TopologyByExample.CutPointSpace X :=
     TopologyByExample.HasCutPoint.cutPointSpace
 
@@ -7630,46 +7925,55 @@ public theorem T000636 (X : Type u) [TopologicalSpace X] :
   intro h0 h1
   apply Classical.byContradiction
   intro h2
-  exact h2 (@rule738 X _ h1 h0)
+  exact h2 (@rule769 X _ h1 h0)
 
 -- cut-point-space-implies-t0
-private theorem rule739 (X : Type u) [TopologicalSpace X] [TopologyByExample.CutPointSpace X] :
+private theorem rule770 (X : Type u) [TopologicalSpace X] [TopologyByExample.CutPointSpace X] :
     T0Space X :=
     TopologyByExample.ForbiddenTriples.t0Space_of_cutPointSpace
 
 /-- pi-Base T000637. -/
 public theorem T000637 (X : Type u) [TopologicalSpace X] :
-    (TopologyByExample.CutPointSpace X) → (T0Space X) := @rule739 X _
+    (TopologyByExample.CutPointSpace X) → (T0Space X) := @rule770 X _
+
+-- cut-point-space-implies-not-compact
+private theorem rule771 (X : Type u) [TopologicalSpace X] [TopologyByExample.CutPointSpace X] :
+    ¬(CompactSpace X) :=
+    TopologyByExample.ForbiddenTriples.not_compact_of_cutPointSpace
+
+/-- pi-Base T000638. -/
+public theorem T000638 (X : Type u) [TopologicalSpace X] :
+    (TopologyByExample.CutPointSpace X) → (¬(CompactSpace X)) := @rule771 X _
 
 -- cut-point-space-implies-has-closed-point
-private theorem rule740 (X : Type u) [TopologicalSpace X] [TopologyByExample.CutPointSpace X] :
+private theorem rule772 (X : Type u) [TopologicalSpace X] [TopologyByExample.CutPointSpace X] :
     TopologyByExample.HasClosedPoint X :=
     TopologyByExample.CutPointSpace.hasClosedPoint
 
 /-- pi-Base T000639. -/
 public theorem T000639 (X : Type u) [TopologicalSpace X] :
-    (TopologyByExample.CutPointSpace X) → (TopologyByExample.HasClosedPoint X) := @rule740 X _
+    (TopologyByExample.CutPointSpace X) → (TopologyByExample.HasClosedPoint X) := @rule772 X _
 
 -- para-lindelof-weakly-lindelof-implies-lindelof
-private theorem rule741 (X : Type u) [TopologicalSpace X] [TopologyByExample.ParaLindelofSpace X] [TopologyByExample.WeaklyLindelofSpace X] :
+private theorem rule773 (X : Type u) [TopologicalSpace X] [TopologyByExample.ParaLindelofSpace X] [TopologyByExample.WeaklyLindelofSpace X] :
     LindelofSpace X :=
     TopologyByExample.Refinements.lindelof_of_para_weak
 
 /-- pi-Base T000640. -/
 public theorem T000640 (X : Type u) [TopologicalSpace X] :
-    (TopologyByExample.ParaLindelofSpace X) → (TopologyByExample.WeaklyLindelofSpace X) → (LindelofSpace X) := @rule741 X _
+    (TopologyByExample.ParaLindelofSpace X) → (TopologyByExample.WeaklyLindelofSpace X) → (LindelofSpace X) := @rule773 X _
 
 -- locally-relatively-compact-t0-not-empty-space-property-implies-has-closed-point
-private theorem rule742 (X : Type u) [TopologicalSpace X] [TopologyByExample.LocallyRelativelyCompactSpace X] [T0Space X] (h3 : ¬(IsEmpty X)) :
+private theorem rule774 (X : Type u) [TopologicalSpace X] [TopologyByExample.LocallyRelativelyCompactSpace X] [T0Space X] (h3 : ¬(IsEmpty X)) :
     TopologyByExample.HasClosedPoint X :=
     TopologyByExample.hasClosedPoint_of_locallyRelativelyCompact h3
 
 /-- pi-Base T000641. -/
 public theorem T000641 (X : Type u) [TopologicalSpace X] :
-    (TopologyByExample.LocallyRelativelyCompactSpace X) → (T0Space X) → (¬(IsEmpty X)) → (TopologyByExample.HasClosedPoint X) := @rule742 X _
+    (TopologyByExample.LocallyRelativelyCompactSpace X) → (T0Space X) → (¬(IsEmpty X)) → (TopologyByExample.HasClosedPoint X) := @rule774 X _
 
 -- nonempty-cech-complete-rothberger-implies-has-isolated-point
-private theorem rule743 (X : Type u) [TopologicalSpace X] [TopologyByExample.CechCompleteSpace X] (h2 : TopologyByExample.CoverGames.Wins .point .one .sequence X) (h3 : ¬(IsEmpty X)) :
+private theorem rule775 (X : Type u) [TopologicalSpace X] [TopologyByExample.CechCompleteSpace X] (h2 : TopologyByExample.CoverGames.Wins .point .one .sequence X) (h3 : ¬(IsEmpty X)) :
     TopologyByExample.HasIsolatedPoint X :=
     TopologyByExample.CechCompleteSpace.isolated h2 h3
 
@@ -7677,52 +7981,52 @@ private theorem rule743 (X : Type u) [TopologicalSpace X] [TopologyByExample.Cec
 public theorem T000642 (X : Type u) [TopologicalSpace X] :
     (¬(IsEmpty X)) → (TopologyByExample.CechCompleteSpace X) → (¬(TopologyByExample.HasIsolatedPoint X)) → (¬(TopologyByExample.CoverGames.Wins .point .one .sequence X)) := by
   intro h0 h1 h2 h3
-  exact h2 (@rule743 X _ h1 h3 h0)
+  exact h2 (@rule775 X _ h1 h3 h0)
 
 -- t1-first-countable-almost-discrete-implies-completely-metrizable
-private theorem rule744 (X : Type u) [TopologicalSpace X] [T1Space X] [FirstCountableTopology X] [TopologyByExample.AlmostDiscreteSpace X] :
+private theorem rule776 (X : Type u) [TopologicalSpace X] [T1Space X] [FirstCountableTopology X] [TopologyByExample.AlmostDiscreteSpace X] :
     TopologicalSpace.IsCompletelyMetrizableSpace X :=
     TopologyByExample.isCompletelyMetrizableSpace_of_almostDiscreteSpace
 
 /-- pi-Base T000643. -/
 public theorem T000643 (X : Type u) [TopologicalSpace X] :
-    (T1Space X) → (FirstCountableTopology X) → (TopologyByExample.AlmostDiscreteSpace X) → (TopologicalSpace.IsCompletelyMetrizableSpace X) := @rule744 X _
+    (T1Space X) → (FirstCountableTopology X) → (TopologyByExample.AlmostDiscreteSpace X) → (TopologicalSpace.IsCompletelyMetrizableSpace X) := @rule776 X _
 
 -- almost-discrete-implies-strongly-choquet
-private theorem rule745 (X : Type u) [TopologicalSpace X] [TopologyByExample.AlmostDiscreteSpace X] :
+private theorem rule777 (X : Type u) [TopologicalSpace X] [TopologyByExample.AlmostDiscreteSpace X] :
     TopologyByExample.StronglyChoquetSpace X :=
     TopologyByExample.StronglyChoquetSpace.almost_discrete
 
 /-- pi-Base T000644. -/
 public theorem T000644 (X : Type u) [TopologicalSpace X] :
-    (TopologyByExample.AlmostDiscreteSpace X) → (TopologyByExample.StronglyChoquetSpace X) := @rule745 X _
+    (TopologyByExample.AlmostDiscreteSpace X) → (TopologyByExample.StronglyChoquetSpace X) := @rule777 X _
 
 -- cech-complete-implies-strongly-choquet
-private theorem rule746 (X : Type u) [TopologicalSpace X] [TopologyByExample.CechCompleteSpace X] :
+private theorem rule778 (X : Type u) [TopologicalSpace X] [TopologyByExample.CechCompleteSpace X] :
     TopologyByExample.StronglyChoquetSpace X :=
     TopologyByExample.StronglyChoquetSpace.cech
 
 /-- pi-Base T000645. -/
 public theorem T000645 (X : Type u) [TopologicalSpace X] :
-    (TopologyByExample.CechCompleteSpace X) → (TopologyByExample.StronglyChoquetSpace X) := @rule746 X _
+    (TopologyByExample.CechCompleteSpace X) → (TopologyByExample.StronglyChoquetSpace X) := @rule778 X _
 
 -- hereditarily-connected-not-separable-implies-strongly-choquet
-private theorem rule747 (X : Type u) [TopologicalSpace X] [TopologyByExample.HereditarilyConnectedSpace X] (h2 : ¬(TopologicalSpace.SeparableSpace X)) :
+private theorem rule779 (X : Type u) [TopologicalSpace X] [TopologyByExample.HereditarilyConnectedSpace X] (h2 : ¬(TopologicalSpace.SeparableSpace X)) :
     TopologyByExample.StronglyChoquetSpace X :=
     TopologyByExample.StronglyChoquetSpace.chain h2
 
 /-- pi-Base T000646. -/
 public theorem T000646 (X : Type u) [TopologicalSpace X] :
-    (TopologyByExample.HereditarilyConnectedSpace X) → (¬(TopologicalSpace.SeparableSpace X)) → (TopologyByExample.StronglyChoquetSpace X) := @rule747 X _
+    (TopologyByExample.HereditarilyConnectedSpace X) → (¬(TopologicalSpace.SeparableSpace X)) → (TopologyByExample.StronglyChoquetSpace X) := @rule779 X _
 
 -- locally-finite-implies-strongly-choquet
-private theorem rule748 (X : Type u) [TopologicalSpace X] [TopologyByExample.LocallyFiniteSpace X] :
+private theorem rule780 (X : Type u) [TopologicalSpace X] [TopologyByExample.LocallyFiniteSpace X] :
     TopologyByExample.StronglyChoquetSpace X :=
     TopologyByExample.StronglyChoquetSpace.locally_finite
 
 /-- pi-Base T000647. -/
 public theorem T000647 (X : Type u) [TopologicalSpace X] :
-    (TopologyByExample.LocallyFiniteSpace X) → (TopologyByExample.StronglyChoquetSpace X) := @rule748 X _
+    (TopologyByExample.LocallyFiniteSpace X) → (TopologyByExample.StronglyChoquetSpace X) := @rule780 X _
 
 /-- pi-Base T000648. -/
 public theorem T000648 (X : Type u) [TopologicalSpace X] :
@@ -7734,20 +8038,20 @@ public theorem T000649 (X : Type u) [TopologicalSpace X] :
   intro h0 h1
   apply Classical.byContradiction
   intro h2
-  exact h2 (@rule734 X _ h0 (not_isEmpty_iff.mp h1))
+  exact h2 (@rule765 X _ h0 (not_isEmpty_iff.mp h1))
 
 /-- pi-Base T000650. -/
 public theorem T000650 (X : Type u) [TopologicalSpace X] :
-    (TopologicalSpace.NoetherianSpace X) → (CompactSpace X) := @rule604 X _
+    (TopologicalSpace.NoetherianSpace X) → (CompactSpace X) := @rule632 X _
 
 -- noetherian-implies-locally-connected
-private theorem rule749 (X : Type u) [TopologicalSpace X] [TopologicalSpace.NoetherianSpace X] :
+private theorem rule781 (X : Type u) [TopologicalSpace X] [TopologicalSpace.NoetherianSpace X] :
     LocallyConnectedSpace X :=
     TopologyByExample.SizeTwoGapResolutions.locallyConnectedSpace_of_noetherian
 
 /-- pi-Base T000651. -/
 public theorem T000651 (X : Type u) [TopologicalSpace X] :
-    (TopologicalSpace.NoetherianSpace X) → (LocallyConnectedSpace X) := @rule749 X _
+    (TopologicalSpace.NoetherianSpace X) → (LocallyConnectedSpace X) := @rule781 X _
 
 /-- pi-Base T000652. -/
 public theorem T000652 (X : Type u) [TopologicalSpace X] :
@@ -7755,69 +8059,69 @@ public theorem T000652 (X : Type u) [TopologicalSpace X] :
   intro h0
   apply Classical.byContradiction
   intro h1
-  have h2 : ¬(PrespectralSpace X) := fun h ↦ h1 (@rule600 X _ h)
-  exact h2 (@rule605 X _ h0)
+  have h2 : ¬(PrespectralSpace X) := fun h ↦ h1 (@rule629 X _ h)
+  exact h2 (@rule633 X _ h0)
 
 -- paracompact-implies-para-lindelof
-private theorem rule750 (X : Type u) [TopologicalSpace X] [ParacompactSpace X] :
+private theorem rule782 (X : Type u) [TopologicalSpace X] [ParacompactSpace X] :
     TopologyByExample.ParaLindelofSpace X :=
     TopologyByExample.para_of_paracompact
 
 /-- pi-Base T000653. -/
 public theorem T000653 (X : Type u) [TopologicalSpace X] :
-    (ParacompactSpace X) → (TopologyByExample.ParaLindelofSpace X) := @rule750 X _
+    (ParacompactSpace X) → (TopologyByExample.ParaLindelofSpace X) := @rule782 X _
 
 -- lindelof-implies-para-lindelof
-private theorem rule751 (X : Type u) [TopologicalSpace X] [LindelofSpace X] :
+private theorem rule783 (X : Type u) [TopologicalSpace X] [LindelofSpace X] :
     TopologyByExample.ParaLindelofSpace X :=
     TopologyByExample.para_of_lindelof
 
 /-- pi-Base T000654. -/
 public theorem T000654 (X : Type u) [TopologicalSpace X] :
-    (LindelofSpace X) → (TopologyByExample.ParaLindelofSpace X) := @rule751 X _
+    (LindelofSpace X) → (TopologyByExample.ParaLindelofSpace X) := @rule783 X _
 
 -- para-lindelof-implies-meta-lindelof
-private theorem rule752 (X : Type u) [TopologicalSpace X] [TopologyByExample.ParaLindelofSpace X] :
+private theorem rule784 (X : Type u) [TopologicalSpace X] [TopologyByExample.ParaLindelofSpace X] :
     TopologyByExample.MetaLindelofSpace X :=
     TopologyByExample.meta_of_para
 
 /-- pi-Base T000655. -/
 public theorem T000655 (X : Type u) [TopologicalSpace X] :
-    (TopologyByExample.ParaLindelofSpace X) → (TopologyByExample.MetaLindelofSpace X) := @rule752 X _
+    (TopologyByExample.ParaLindelofSpace X) → (TopologyByExample.MetaLindelofSpace X) := @rule784 X _
 
 /-- pi-Base T000656. -/
 public theorem T000656 (X : Type u) [TopologicalSpace X] :
     (TopologyByExample.UltraconnectedSpace X) → (TopologyByExample.StronglyCollectionwiseNormalSpace X) := @rule124 X _
 
 -- noetherian-implies-hereditarily-lindelof
-private theorem rule753 (X : Type u) [TopologicalSpace X] [TopologicalSpace.NoetherianSpace X] :
+private theorem rule785 (X : Type u) [TopologicalSpace X] [TopologicalSpace.NoetherianSpace X] :
     HereditarilyLindelofSpace X :=
     TopologyByExample.SizeTwoGapResolutions.hereditarilyLindelofSpace_of_noetherian
 
 /-- pi-Base T000657. -/
 public theorem T000657 (X : Type u) [TopologicalSpace X] :
-    (TopologicalSpace.NoetherianSpace X) → (HereditarilyLindelofSpace X) := @rule753 X _
+    (TopologicalSpace.NoetherianSpace X) → (HereditarilyLindelofSpace X) := @rule785 X _
 
 -- compact-partition-topology-implies-finitely-many-open-sets
-private theorem rule754 (X : Type u) [TopologicalSpace X] [CompactSpace X] [TopologyByExample.PartitionTopologySpace X] :
+private theorem rule786 (X : Type u) [TopologicalSpace X] [CompactSpace X] [TopologyByExample.PartitionTopologySpace X] :
     Finite (TopologicalSpace.Opens X) :=
     TopologyByExample.PartitionTopologySpace.finite_opens
 
 /-- pi-Base T000658. -/
 public theorem T000658 (X : Type u) [TopologicalSpace X] :
-    (CompactSpace X) → (TopologyByExample.PartitionTopologySpace X) → (Finite (TopologicalSpace.Opens X)) := @rule754 X _
+    (CompactSpace X) → (TopologyByExample.PartitionTopologySpace X) → (Finite (TopologicalSpace.Opens X)) := @rule786 X _
 
 -- noetherian-r1-implies-partition-topology
-private theorem rule755 (X : Type u) [TopologicalSpace X] [TopologicalSpace.NoetherianSpace X] [R1Space X] :
+private theorem rule787 (X : Type u) [TopologicalSpace X] [TopologicalSpace.NoetherianSpace X] [R1Space X] :
     TopologyByExample.PartitionTopologySpace X :=
     TopologyByExample.PartitionTopologySpace.of_noetherian_r1
 
 /-- pi-Base T000659. -/
 public theorem T000659 (X : Type u) [TopologicalSpace X] :
-    (TopologicalSpace.NoetherianSpace X) → (R1Space X) → (TopologyByExample.PartitionTopologySpace X) := @rule755 X _
+    (TopologicalSpace.NoetherianSpace X) → (R1Space X) → (TopologyByExample.PartitionTopologySpace X) := @rule787 X _
 
 -- noetherian-scattered-implies-finite
-private theorem rule756 (X : Type u) [TopologicalSpace X] [TopologicalSpace.NoetherianSpace X] [TopologyByExample.ScatteredSpace X] :
+private theorem rule788 (X : Type u) [TopologicalSpace X] [TopologicalSpace.NoetherianSpace X] [TopologyByExample.ScatteredSpace X] :
     Finite X :=
     TopologyByExample.NoetherianValues.finite_of_scattered
 
@@ -7827,56 +8131,65 @@ public theorem T000660 (X : Type u) [TopologicalSpace X] :
   intro h0 h1
   apply Classical.byContradiction
   intro h2
-  have h3 : TopologyByExample.ScatteredSpace X := Classical.byContradiction fun h ↦ h (@rule202 X _ h0)
-  exact h2 (@rule756 X _ h1 h3)
+  have h3 : TopologyByExample.ScatteredSpace X := Classical.byContradiction fun h ↦ h (@rule204 X _ h0)
+  exact h2 (@rule788 X _ h1 h3)
 
 /-- pi-Base T000661. -/
 public theorem T000661 (X : Type u) [TopologicalSpace X] :
-    (TopologyByExample.CountableSpread X) → (NormalSpace X) → (TopologyByExample.CollectionwiseNormalSpace X) := @rule375 X _
+    (TopologyByExample.CountableSpread X) → (NormalSpace X) → (TopologyByExample.CollectionwiseNormalSpace X) := @rule392 X _
 
 -- countable-extent-normal-hausdorff-implies-collectionwise-normal
-private theorem rule757 (X : Type u) [TopologicalSpace X] (h1 : ∀ s : Set X, ¬ s.Countable → ∃ x, AccPt x (𝓟 s)) (h2 : NormalSpace X ∧ T2Space X) :
+private theorem rule789 (X : Type u) [TopologicalSpace X] (h1 : ∀ s : Set X, ¬ s.Countable → ∃ x, AccPt x (𝓟 s)) (h2 : NormalSpace X ∧ T2Space X) :
     TopologyByExample.CollectionwiseNormalSpace X :=
     TopologyByExample.collectionwiseNormal_of_countableExtent h1 h2
 
 /-- pi-Base T000662. -/
 public theorem T000662 (X : Type u) [TopologicalSpace X] :
-    (∀ s : Set X, ¬ s.Countable → ∃ x, AccPt x (𝓟 s)) → (NormalSpace X ∧ T2Space X) → (TopologyByExample.CollectionwiseNormalSpace X) := @rule757 X _
+    (∀ s : Set X, ¬ s.Countable → ∃ x, AccPt x (𝓟 s)) → (NormalSpace X ∧ T2Space X) → (TopologyByExample.CollectionwiseNormalSpace X) := @rule789 X _
 
 -- countable-spread-completely-normal-implies-hereditarily-collectionwise-normal
-private theorem rule758 (X : Type u) [TopologicalSpace X] [TopologyByExample.CountableSpread X] [CompletelyNormalSpace X] :
+private theorem rule790 (X : Type u) [TopologicalSpace X] [TopologyByExample.CountableSpread X] [CompletelyNormalSpace X] :
     TopologyByExample.HereditarilyCollectionwiseNormalSpace X :=
     TopologyByExample.hereditaryCollectionwiseNormal_of_countableSpread
 
 /-- pi-Base T000663. -/
 public theorem T000663 (X : Type u) [TopologicalSpace X] :
-    (TopologyByExample.CountableSpread X) → (CompletelyNormalSpace X) → (TopologyByExample.HereditarilyCollectionwiseNormalSpace X) := @rule758 X _
+    (TopologyByExample.CountableSpread X) → (CompletelyNormalSpace X) → (TopologyByExample.HereditarilyCollectionwiseNormalSpace X) := @rule790 X _
+
+-- monotonically-normal-implies-countably-paracompact
+private theorem rule791 (X : Type u) [TopologicalSpace X] [TopologyByExample.MonotonicallyNormalSpace X] :
+    TopologyByExample.CountablyParacompactSpace X :=
+    TopologyByExample.MonotoneCover.countablyParacompact
+
+/-- pi-Base T000664. -/
+public theorem T000664 (X : Type u) [TopologicalSpace X] :
+    (TopologyByExample.MonotonicallyNormalSpace X) → (TopologyByExample.CountablyParacompactSpace X) := @rule791 X _
 
 -- hereditarily-collectionwise-normal-implies-collectionwise-normal
-private theorem rule759 (X : Type u) [TopologicalSpace X] [TopologyByExample.HereditarilyCollectionwiseNormalSpace X] :
+private theorem rule792 (X : Type u) [TopologicalSpace X] [TopologyByExample.HereditarilyCollectionwiseNormalSpace X] :
     TopologyByExample.CollectionwiseNormalSpace X :=
     TopologyByExample.collectionwise_of_hereditary
 
 /-- pi-Base T000665. -/
 public theorem T000665 (X : Type u) [TopologicalSpace X] :
-    (TopologyByExample.HereditarilyCollectionwiseNormalSpace X) → (TopologyByExample.CollectionwiseNormalSpace X) := @rule759 X _
+    (TopologyByExample.HereditarilyCollectionwiseNormalSpace X) → (TopologyByExample.CollectionwiseNormalSpace X) := @rule792 X _
 
 /-- pi-Base T000666. -/
 public theorem T000666 (X : Type u) [TopologicalSpace X] :
-    (TopologyByExample.HereditarilyCollectionwiseNormalSpace X) → (CompletelyNormalSpace X) := @rule348 X _
+    (TopologyByExample.HereditarilyCollectionwiseNormalSpace X) → (CompletelyNormalSpace X) := @rule363 X _
 
 -- collectionwise-hausdorff-t1-implies-t2
-private theorem rule760 (X : Type u) [TopologicalSpace X] [TopologyByExample.CollectionwiseHausdorffSpace X] [T1Space X] :
+private theorem rule793 (X : Type u) [TopologicalSpace X] [TopologyByExample.CollectionwiseHausdorffSpace X] [T1Space X] :
     T2Space X :=
     TopologyByExample.CollectionwiseHausdorffSpace.t2Space
 
 -- collectionwise-normal-implies-collectionwise-hausdorff
-private theorem rule761 (X : Type u) [TopologicalSpace X] [TopologyByExample.CollectionwiseNormalSpace X] :
+private theorem rule794 (X : Type u) [TopologicalSpace X] [TopologyByExample.CollectionwiseNormalSpace X] :
     TopologyByExample.CollectionwiseHausdorffSpace X :=
     TopologyByExample.collectionwiseHausdorff_of_collectionwise
 
 -- monotonically-normal-implies-t1
-private theorem rule762 (X : Type u) [TopologicalSpace X] [TopologyByExample.MonotonicallyNormalSpace X] :
+private theorem rule795 (X : Type u) [TopologicalSpace X] [TopologyByExample.MonotonicallyNormalSpace X] :
     T1Space X :=
     TopologyByExample.t1_of_monotoneNormal
 
@@ -7886,83 +8199,83 @@ public theorem T000667 (X : Type u) [TopologicalSpace X] :
   intro h0
   apply Classical.byContradiction
   intro h1
-  have h2 : TopologyByExample.HereditarilyCollectionwiseNormalSpace X := Classical.byContradiction fun h ↦ h (@rule349 X _ h0)
-  have h3 : TopologyByExample.CollectionwiseNormalSpace X := Classical.byContradiction fun h ↦ h (@rule759 X _ h2)
-  have h4 : TopologyByExample.CollectionwiseHausdorffSpace X := Classical.byContradiction fun h ↦ h (@rule761 X _ h3)
-  have h5 : CompletelyNormalSpace X := Classical.byContradiction fun h ↦ h (@rule348 X _ h2)
+  have h2 : TopologyByExample.HereditarilyCollectionwiseNormalSpace X := Classical.byContradiction fun h ↦ h (@rule364 X _ h0)
+  have h3 : TopologyByExample.CollectionwiseNormalSpace X := Classical.byContradiction fun h ↦ h (@rule792 X _ h2)
+  have h4 : TopologyByExample.CollectionwiseHausdorffSpace X := Classical.byContradiction fun h ↦ h (@rule794 X _ h3)
+  have h5 : CompletelyNormalSpace X := Classical.byContradiction fun h ↦ h (@rule363 X _ h2)
   have h6 : ¬(T2Space X) := fun h ↦ h1 (@rule159 X _ h5 h)
-  have h7 : ¬(T1Space X) := fun h ↦ h6 (@rule760 X _ h4 h)
-  exact h7 (@rule762 X _ h0)
+  have h7 : ¬(T1Space X) := fun h ↦ h6 (@rule793 X _ h4 h)
+  exact h7 (@rule795 X _ h0)
 
 /-- pi-Base T000668. -/
 public theorem T000668 (X : Type u) [TopologicalSpace X] :
-    (TopologyByExample.MonotonicallyNormalSpace X) → (TopologyByExample.HereditarilyCollectionwiseNormalSpace X) := @rule349 X _
+    (TopologyByExample.MonotonicallyNormalSpace X) → (TopologyByExample.HereditarilyCollectionwiseNormalSpace X) := @rule364 X _
 
 -- metrizable-implies-monotonically-normal
-private theorem rule763 (X : Type u) [TopologicalSpace X] [TopologicalSpace.MetrizableSpace X] :
+private theorem rule796 (X : Type u) [TopologicalSpace X] [TopologicalSpace.MetrizableSpace X] :
     TopologyByExample.MonotonicallyNormalSpace X :=
     TopologyByExample.monotoneNormal_of_metrizable
 
 /-- pi-Base T000669. -/
 public theorem T000669 (X : Type u) [TopologicalSpace X] :
-    (TopologicalSpace.MetrizableSpace X) → (TopologyByExample.MonotonicallyNormalSpace X) := @rule763 X _
+    (TopologicalSpace.MetrizableSpace X) → (TopologyByExample.MonotonicallyNormalSpace X) := @rule796 X _
 
 -- countably-paracompact-hyperconnected-implies-countably-compact
-private theorem rule764 (X : Type u) [TopologicalSpace X] [TopologyByExample.CountablyParacompactSpace X] [PreirreducibleSpace X] :
+private theorem rule797 (X : Type u) [TopologicalSpace X] [TopologyByExample.CountablyParacompactSpace X] [PreirreducibleSpace X] :
     CountablyCompactSpace X :=
     TopologyByExample.countablyCompactSpace_of_countablyParacompactSpace_of_preirreducibleSpace
 
 /-- pi-Base T000670. -/
 public theorem T000670 (X : Type u) [TopologicalSpace X] :
-    (TopologyByExample.CountablyParacompactSpace X) → (PreirreducibleSpace X) → (CountablyCompactSpace X) := @rule764 X _
+    (TopologyByExample.CountablyParacompactSpace X) → (PreirreducibleSpace X) → (CountablyCompactSpace X) := @rule797 X _
 
 -- almost-discrete-not-semiregular-implies-extremally-disconnected
-private theorem rule765 (X : Type u) [TopologicalSpace X] [TopologyByExample.AlmostDiscreteSpace X] (h2 : ¬(TopologyByExample.SemiregularSpace X)) :
+private theorem rule798 (X : Type u) [TopologicalSpace X] [TopologyByExample.AlmostDiscreteSpace X] (h2 : ¬(TopologyByExample.SemiregularSpace X)) :
     ExtremallyDisconnected X :=
     TopologyByExample.extremallyDisconnected_of_almostDiscreteSpace_of_not_semiregularSpace h2
 
 /-- pi-Base T000671. -/
 public theorem T000671 (X : Type u) [TopologicalSpace X] :
-    (TopologyByExample.AlmostDiscreteSpace X) → (¬(TopologyByExample.SemiregularSpace X)) → (ExtremallyDisconnected X) := @rule765 X _
+    (TopologyByExample.AlmostDiscreteSpace X) → (¬(TopologyByExample.SemiregularSpace X)) → (ExtremallyDisconnected X) := @rule798 X _
 
 -- almost-discrete-not-semiregular-implies-locally-finite
-private theorem rule766 (X : Type u) [TopologicalSpace X] [TopologyByExample.AlmostDiscreteSpace X] (h2 : ¬(TopologyByExample.SemiregularSpace X)) :
+private theorem rule799 (X : Type u) [TopologicalSpace X] [TopologyByExample.AlmostDiscreteSpace X] (h2 : ¬(TopologyByExample.SemiregularSpace X)) :
     TopologyByExample.LocallyFiniteSpace X :=
     TopologyByExample.AlmostDiscreteSpace.locallyFinite_of_not_semiregular h2
 
 /-- pi-Base T000672. -/
 public theorem T000672 (X : Type u) [TopologicalSpace X] :
-    (TopologyByExample.AlmostDiscreteSpace X) → (¬(TopologyByExample.SemiregularSpace X)) → (TopologyByExample.LocallyFiniteSpace X) := @rule766 X _
+    (TopologyByExample.AlmostDiscreteSpace X) → (¬(TopologyByExample.SemiregularSpace X)) → (TopologyByExample.LocallyFiniteSpace X) := @rule799 X _
 
 -- basically-disconnected-implies-cozero-complemented
-private theorem rule767 (X : Type u) [TopologicalSpace X] [TopologyByExample.BasicallyDisconnectedSpace X] :
+private theorem rule800 (X : Type u) [TopologicalSpace X] [TopologyByExample.BasicallyDisconnectedSpace X] :
     TopologyByExample.CozeroComplementedSpace X :=
     TopologyByExample.basicallyDisconnected_cozeroComplemented
 
 /-- pi-Base T000673. -/
 public theorem T000673 (X : Type u) [TopologicalSpace X] :
-    (TopologyByExample.BasicallyDisconnectedSpace X) → (TopologyByExample.CozeroComplementedSpace X) := @rule767 X _
+    (TopologyByExample.BasicallyDisconnectedSpace X) → (TopologyByExample.CozeroComplementedSpace X) := @rule800 X _
 
 -- almost-discrete-t1-implies-monotonically-normal
-private theorem rule768 (X : Type u) [TopologicalSpace X] [TopologyByExample.AlmostDiscreteSpace X] [T1Space X] :
+private theorem rule801 (X : Type u) [TopologicalSpace X] [TopologyByExample.AlmostDiscreteSpace X] [T1Space X] :
     TopologyByExample.MonotonicallyNormalSpace X :=
     TopologyByExample.AlmostDiscreteSpace.monotonicallyNormal
 
 /-- pi-Base T000674. -/
 public theorem T000674 (X : Type u) [TopologicalSpace X] :
-    (TopologyByExample.AlmostDiscreteSpace X) → (T1Space X) → (TopologyByExample.MonotonicallyNormalSpace X) := @rule768 X _
+    (TopologyByExample.AlmostDiscreteSpace X) → (T1Space X) → (TopologyByExample.MonotonicallyNormalSpace X) := @rule801 X _
 
 -- hereditarily-connected-compact-sober-cardinality-less-than-c-implies-spectral
-private theorem rule769 (X : Type u) [TopologicalSpace X] [TopologyByExample.HereditarilyConnectedSpace X] [CompactSpace X] [TopologyByExample.SoberSpace X] (h4 : Cardinal.mk X < Cardinal.continuum) :
+private theorem rule802 (X : Type u) [TopologicalSpace X] [TopologyByExample.HereditarilyConnectedSpace X] [CompactSpace X] [TopologyByExample.SoberSpace X] (h4 : Cardinal.mk X < Cardinal.continuum) :
     SpectralSpace X :=
     TopologyByExample.HereditarilyConnectedSpace.spectral_of_small h4
 
 /-- pi-Base T000675. -/
 public theorem T000675 (X : Type u) [TopologicalSpace X] :
-    (TopologyByExample.HereditarilyConnectedSpace X) → (CompactSpace X) → (TopologyByExample.SoberSpace X) → (Cardinal.mk X < Cardinal.continuum) → (SpectralSpace X) := @rule769 X _
+    (TopologyByExample.HereditarilyConnectedSpace X) → (CompactSpace X) → (TopologyByExample.SoberSpace X) → (Cardinal.mk X < Cardinal.continuum) → (SpectralSpace X) := @rule802 X _
 
 -- normal-connected-locally-arc-connected-implies-arc-connected
-private theorem rule770 (X : Type u) [TopologicalSpace X] [NormalSpace X] [PreconnectedSpace X] [TopologyByExample.LocallyArcConnectedSpace X] :
+private theorem rule803 (X : Type u) [TopologicalSpace X] [NormalSpace X] [PreconnectedSpace X] [TopologyByExample.LocallyArcConnectedSpace X] :
     TopologyByExample.ArcConnectedSpace X :=
     TopologyByExample.arcConnectedSpace_of_normal_preconnected_locallyArcConnected
 
@@ -7972,51 +8285,51 @@ public theorem T000676 (X : Type u) [TopologicalSpace X] :
   intro h0 h1
   apply Classical.byContradiction
   intro h2
-  have h3 : ContractibleSpace X := Classical.byContradiction fun h ↦ h (@rule692 X _ h0)
-  have h4 : TopologyByExample.AcyclicSpace X := Classical.byContradiction fun h ↦ h (@rule671 X _ h3)
-  have h5 : PreconnectedSpace X := Classical.byContradiction fun h ↦ h (@rule669 X _ h4)
-  have h6 : TopologyByExample.UltraconnectedSpace X := Classical.byContradiction fun h ↦ h (@rule688 X _ h0)
-  have h7 : ¬(NormalSpace X) := fun h ↦ h2 (@rule770 X _ h h5 h1)
+  have h3 : ContractibleSpace X := Classical.byContradiction fun h ↦ h (@rule723 X _ h0)
+  have h4 : TopologyByExample.AcyclicSpace X := Classical.byContradiction fun h ↦ h (@rule700 X _ h3)
+  have h5 : PreconnectedSpace X := Classical.byContradiction fun h ↦ h (@rule698 X _ h4)
+  have h6 : TopologyByExample.UltraconnectedSpace X := Classical.byContradiction fun h ↦ h (@rule719 X _ h0)
+  have h7 : ¬(NormalSpace X) := fun h ↦ h2 (@rule803 X _ h h5 h1)
   exact h7 (@rule142 X _ h6)
 
 -- locally-finite-implies-sigma-locally-finite-network
-private theorem rule771 (X : Type u) [TopologicalSpace X] [TopologyByExample.LocallyFiniteSpace X] :
+private theorem rule804 (X : Type u) [TopologicalSpace X] [TopologyByExample.LocallyFiniteSpace X] :
     TopologyByExample.SigmaLocallyFiniteNetwork X :=
     TopologyByExample.LocallyFiniteSpace.network
 
 /-- pi-Base T000677. -/
 public theorem T000677 (X : Type u) [TopologicalSpace X] :
-    (TopologyByExample.LocallyFiniteSpace X) → (TopologyByExample.SigmaLocallyFiniteNetwork X) := @rule771 X _
+    (TopologyByExample.LocallyFiniteSpace X) → (TopologyByExample.SigmaLocallyFiniteNetwork X) := @rule804 X _
 
 -- anticompact-sigma-locally-finite-network-implies-sigma-locally-finite-k-network
-private theorem rule772 (X : Type u) [TopologicalSpace X] [TopologyByExample.AnticompactSpace X] [TopologyByExample.SigmaLocallyFiniteNetwork X] :
+private theorem rule805 (X : Type u) [TopologicalSpace X] [TopologyByExample.AnticompactSpace X] [TopologyByExample.SigmaLocallyFiniteNetwork X] :
     TopologyByExample.SigmaLocallyFiniteKNetwork X :=
     TopologyByExample.SigmaLocallyFiniteKNetwork.of_anticompact
 
 /-- pi-Base T000678. -/
 public theorem T000678 (X : Type u) [TopologicalSpace X] :
-    (TopologyByExample.AnticompactSpace X) → (TopologyByExample.SigmaLocallyFiniteNetwork X) → (TopologyByExample.SigmaLocallyFiniteKNetwork X) := @rule772 X _
+    (TopologyByExample.AnticompactSpace X) → (TopologyByExample.SigmaLocallyFiniteNetwork X) → (TopologyByExample.SigmaLocallyFiniteKNetwork X) := @rule805 X _
 
 /-- pi-Base T000679. -/
 public theorem T000679 (X : Type u) [TopologicalSpace X] :
-    (PreirreducibleSpace X) → (¬(TopologyByExample.HasFocalPoint X)) → (TopologyByExample.HasClosedPoint X) → (¬(TopologyByExample.PseudonormalSpace X)) := @rule719 X _
+    (PreirreducibleSpace X) → (¬(TopologyByExample.HasFocalPoint X)) → (TopologyByExample.HasClosedPoint X) → (¬(TopologyByExample.PseudonormalSpace X)) := @rule748 X _
 
 -- weakly-locally-compact-r1-implies-strongly-choquet
-private theorem rule773 (X : Type u) [TopologicalSpace X] [WeaklyLocallyCompactSpace X] [R1Space X] :
+private theorem rule806 (X : Type u) [TopologicalSpace X] [WeaklyLocallyCompactSpace X] [R1Space X] :
     TopologyByExample.StronglyChoquetSpace X :=
     TopologyByExample.StronglyChoquetSpace.weak
 
 /-- pi-Base T000680. -/
 public theorem T000680 (X : Type u) [TopologicalSpace X] :
-    (WeaklyLocallyCompactSpace X) → (R1Space X) → (TopologyByExample.StronglyChoquetSpace X) := @rule773 X _
+    (WeaklyLocallyCompactSpace X) → (R1Space X) → (TopologyByExample.StronglyChoquetSpace X) := @rule806 X _
 
 -- ultranormal-implies-normal
-private theorem rule774 (X : Type u) [TopologicalSpace X] [TopologyByExample.UltranormalSpace X] :
+private theorem rule807 (X : Type u) [TopologicalSpace X] [TopologyByExample.UltranormalSpace X] :
     NormalSpace X :=
     TopologyByExample.normal_of_ultranormal
 
 -- ultraparacompact-implies-ultranormal
-private theorem rule775 (X : Type u) [TopologicalSpace X] [TopologyByExample.UltraparacompactSpace X] :
+private theorem rule808 (X : Type u) [TopologicalSpace X] [TopologyByExample.UltraparacompactSpace X] :
     TopologyByExample.UltranormalSpace X :=
     Classical.byContradiction (fun hn ↦ @TopologyByExample.ForbiddenTriples.f7_1 _ _ inferInstance hn)
 
@@ -8026,23 +8339,23 @@ public theorem T000681 (X : Type u) [TopologicalSpace X] :
   intro h0
   apply Classical.byContradiction
   intro h1
-  have h2 : TopologyByExample.StronglyParacompactSpace X := Classical.byContradiction fun h ↦ h (@rule407 X _ h0)
-  have h3 : ParacompactSpace X := Classical.byContradiction fun h ↦ h (@rule408 X _ h2)
+  have h2 : TopologyByExample.StronglyParacompactSpace X := Classical.byContradiction fun h ↦ h (@rule423 X _ h0)
+  have h3 : ParacompactSpace X := Classical.byContradiction fun h ↦ h (@rule424 X _ h2)
   have h4 : ¬(NormalSpace X) := fun h ↦ h1 (@rule105 X _ h h3)
-  have h5 : ¬(TopologyByExample.UltranormalSpace X) := fun h ↦ h4 (@rule774 X _ h)
-  exact h5 (@rule775 X _ h0)
+  have h5 : ¬(TopologyByExample.UltranormalSpace X) := fun h ↦ h4 (@rule807 X _ h)
+  exact h5 (@rule808 X _ h0)
 
 -- noetherian-has-generic-point-t0-implies-fixed-point-property
-private theorem rule776 (X : Type u) [TopologicalSpace X] [TopologicalSpace.NoetherianSpace X] [TopologyByExample.HasGenericPoint X] [T0Space X] :
+private theorem rule809 (X : Type u) [TopologicalSpace X] [TopologicalSpace.NoetherianSpace X] [TopologyByExample.HasGenericPoint X] [T0Space X] :
     TopologyByExample.FixedPointProperty X :=
     TopologyByExample.fixedPoint_of_noetherian_generic
 
 /-- pi-Base T000682. -/
 public theorem T000682 (X : Type u) [TopologicalSpace X] :
-    (TopologicalSpace.NoetherianSpace X) → (TopologyByExample.HasGenericPoint X) → (T0Space X) → (TopologyByExample.FixedPointProperty X) := @rule776 X _
+    (TopologicalSpace.NoetherianSpace X) → (TopologyByExample.HasGenericPoint X) → (T0Space X) → (TopologyByExample.FixedPointProperty X) := @rule809 X _
 
 -- pseudoradial-almost-discrete-implies-radial
-private theorem rule777 (X : Type u) [TopologicalSpace X] [TopologyByExample.RadialMore.Pseudo X] [TopologyByExample.AlmostDiscreteSpace X] :
+private theorem rule810 (X : Type u) [TopologicalSpace X] [TopologyByExample.RadialMore.Pseudo X] [TopologyByExample.AlmostDiscreteSpace X] :
     TopologyByExample.RadialSpace X :=
     Classical.byContradiction (fun hn ↦ @TopologyByExample.ForbiddenTriples.r5_3 _ _ inferInstance inferInstance hn)
 
@@ -8052,27 +8365,54 @@ public theorem T000683 (X : Type u) [TopologicalSpace X] :
   intro h0 h1
   apply Classical.byContradiction
   intro h2
-  have h3 : TopologyByExample.CountablyTightSpace X := Classical.byContradiction fun h ↦ h (@rule245 X _ h1)
-  have h4 : ¬(TopologyByExample.RadialSpace X) := fun h ↦ h2 (@rule276 X _ h h3)
-  have h5 : ¬(TopologyByExample.RadialMore.Pseudo X) := fun h ↦ h4 (@rule777 X _ h h0)
-  exact h5 (@rule271 X _ h1)
+  have h3 : TopologyByExample.CountablyTightSpace X := Classical.byContradiction fun h ↦ h (@rule248 X _ h1)
+  have h4 : ¬(TopologyByExample.RadialSpace X) := fun h ↦ h2 (@rule280 X _ h h3)
+  have h5 : ¬(TopologyByExample.RadialMore.Pseudo X) := fun h ↦ h4 (@rule810 X _ h h0)
+  exact h5 (@rule275 X _ h1)
+
+-- locally-n-euclidean-connected-t2-implies-homogeneous
+private theorem rule811 (X : Type u) [TopologicalSpace X] (h1 : TopologyByExample.LocalModels.Fixed false X) [PreconnectedSpace X] [T2Space X] :
+    TopologyByExample.HomogeneousSpace X :=
+    TopologyByExample.LocalModels.homogeneous h1
+
+/-- pi-Base T000684. -/
+public theorem T000684 (X : Type u) [TopologicalSpace X] :
+    (TopologyByExample.LocalModels.Fixed false X) → (PreconnectedSpace X) → (T2Space X) → (TopologyByExample.HomogeneousSpace X) := @rule811 X _
+
+-- topological-manifold-compact-not-subsingleton-implies-not-contractible
+private theorem rule812 (X : Type u) [TopologicalSpace X] (h1 : TopologyByExample.LocalModels.Manifold false X) [CompactSpace X] (h3 : ¬(Subsingleton X)) :
+    ¬(ContractibleSpace X) :=
+    TopologyByExample.LocalModels.Manifold.not_contractible h1 h3
+
+/-- pi-Base T000685. -/
+public theorem T000685 (X : Type u) [TopologicalSpace X] :
+    (TopologyByExample.LocalModels.Manifold false X) → (CompactSpace X) → (¬(Subsingleton X)) → (¬(ContractibleSpace X)) := @rule812 X _
+
+-- metacompact-collectionwise-normal-regular-implies-paracompact
+private theorem rule813 (X : Type u) [TopologicalSpace X] [TopologyByExample.MetacompactSpace X] [TopologyByExample.CollectionwiseNormalSpace X] [RegularSpace X] :
+    ParacompactSpace X :=
+    TopologyByExample.Nagami.paracompact
+
+/-- pi-Base T000686. -/
+public theorem T000686 (X : Type u) [TopologicalSpace X] :
+    (TopologyByExample.MetacompactSpace X) → (TopologyByExample.CollectionwiseNormalSpace X) → (RegularSpace X) → (ParacompactSpace X) := @rule813 X _
 
 -- noetherian-countable-k-network-implies-second-countable
-private theorem rule778 (X : Type u) [TopologicalSpace X] [TopologicalSpace.NoetherianSpace X] [TopologyByExample.CountableKNetwork X] :
+private theorem rule814 (X : Type u) [TopologicalSpace X] [TopologicalSpace.NoetherianSpace X] [TopologyByExample.CountableKNetwork X] :
     SecondCountableTopology X :=
     TopologyByExample.secondCountable_of_noetherian_network
 
 /-- pi-Base T000687. -/
 public theorem T000687 (X : Type u) [TopologicalSpace X] :
-    (TopologicalSpace.NoetherianSpace X) → (TopologyByExample.CountableKNetwork X) → (SecondCountableTopology X) := @rule778 X _
+    (TopologicalSpace.NoetherianSpace X) → (TopologyByExample.CountableKNetwork X) → (SecondCountableTopology X) := @rule814 X _
 
 -- homogeneous-not-weakly-locally-compact-implies-nowhere-locally-compact
-private theorem rule779 (X : Type u) [TopologicalSpace X] [TopologyByExample.HomogeneousSpace X] (h2 : ¬(WeaklyLocallyCompactSpace X)) :
+private theorem rule815 (X : Type u) [TopologicalSpace X] [TopologyByExample.HomogeneousSpace X] (h2 : ¬(WeaklyLocallyCompactSpace X)) :
     TopologyByExample.NowhereLocallyCompactSpace X :=
     TopologyByExample.homogeneous_not_weaklyLocallyCompact_nowhereLocallyCompact h2
 
 -- sigma-compact-kc-nowhere-locally-compact-implies-first-category
-private theorem rule780 (X : Type u) [TopologicalSpace X] [SigmaCompactSpace X] [TopologyByExample.KCSpace X] [TopologyByExample.NowhereLocallyCompactSpace X] :
+private theorem rule816 (X : Type u) [TopologicalSpace X] [SigmaCompactSpace X] [TopologyByExample.KCSpace X] [TopologyByExample.NowhereLocallyCompactSpace X] :
     ¬(¬ IsMeagre (Set.univ : Set X)) :=
     not_not_intro TopologyByExample.meagre_of_sigmaCompact_kc_nowhere
 
@@ -8082,119 +8422,123 @@ public theorem T000688 (X : Type u) [TopologicalSpace X] :
   intro h0 h1 h2 h3
   apply Classical.byContradiction
   intro h4
-  have h5 : TopologyByExample.NowhereLocallyCompactSpace X := Classical.byContradiction fun h ↦ h (@rule779 X _ h1 h4)
-  exact @rule780 X _ h0 h2 h5 h3
+  have h5 : TopologyByExample.NowhereLocallyCompactSpace X := Classical.byContradiction fun h ↦ h (@rule815 X _ h1 h4)
+  exact @rule816 X _ h0 h2 h5 h3
 
 -- locally-countable-locally-pseudometrizable-locally-connected-implies-partition-topology
-private theorem rule781 (X : Type u) [TopologicalSpace X] [TopologyByExample.LocallyCountableSpace X] [TopologyByExample.LocallyPseudoMetrizableSpace X] [LocallyConnectedSpace X] :
+private theorem rule817 (X : Type u) [TopologicalSpace X] [TopologyByExample.LocallyCountableSpace X] [TopologyByExample.LocallyPseudoMetrizableSpace X] [LocallyConnectedSpace X] :
     TopologyByExample.PartitionTopologySpace X :=
     TopologyByExample.partition_of_local_countable_pseudo
 
 /-- pi-Base T000689. -/
 public theorem T000689 (X : Type u) [TopologicalSpace X] :
-    (TopologyByExample.LocallyCountableSpace X) → (TopologyByExample.LocallyPseudoMetrizableSpace X) → (LocallyConnectedSpace X) → (TopologyByExample.PartitionTopologySpace X) := @rule781 X _
+    (TopologyByExample.LocallyCountableSpace X) → (TopologyByExample.LocallyPseudoMetrizableSpace X) → (LocallyConnectedSpace X) → (TopologyByExample.PartitionTopologySpace X) := @rule817 X _
 
 -- kc-space-hereditarily-lindelof-implies-strongly-kc
-private theorem rule782 (X : Type u) [TopologicalSpace X] [TopologyByExample.KCSpace X] [HereditarilyLindelofSpace X] :
+private theorem rule818 (X : Type u) [TopologicalSpace X] [TopologyByExample.KCSpace X] [HereditarilyLindelofSpace X] :
     TopologyByExample.StronglyKCSpace X :=
     TopologyByExample.stronglyKC_of_kc_hereditarilyLindelof
 
 /-- pi-Base T000690. -/
 public theorem T000690 (X : Type u) [TopologicalSpace X] :
-    (TopologyByExample.KCSpace X) → (HereditarilyLindelofSpace X) → (TopologyByExample.StronglyKCSpace X) := @rule782 X _
+    (TopologyByExample.KCSpace X) → (HereditarilyLindelofSpace X) → (TopologyByExample.StronglyKCSpace X) := @rule818 X _
+
+-- t2-extremally-disconnected-p-space-below-measurable-implies-discrete
+private theorem rule819 (X : Type u) [TopologicalSpace X] [T2Space X] [ExtremallyDisconnected X] [TopologyByExample.PSpace X] [TopologyByExample.BelowMeasurable X] :
+    DiscreteTopology X :=
+    TopologyByExample.PiReal4.extremal_discrete
+
+/-- pi-Base T000691. -/
+public theorem T000691 (X : Type u) [TopologicalSpace X] :
+    (T2Space X) → (ExtremallyDisconnected X) → (TopologyByExample.PSpace X) → (TopologyByExample.BelowMeasurable X) → (DiscreteTopology X) := @rule819 X _
 
 -- connected-strongly-paracompact-implies-lindelof
-private theorem rule783 (X : Type u) [TopologicalSpace X] [PreconnectedSpace X] [TopologyByExample.StronglyParacompactSpace X] :
+private theorem rule820 (X : Type u) [TopologicalSpace X] [PreconnectedSpace X] [TopologyByExample.StronglyParacompactSpace X] :
     LindelofSpace X :=
     TopologyByExample.SatM.lindelofSpace_of_preconnected_stronglyParacompact
 
 /-- pi-Base T000692. -/
 public theorem T000692 (X : Type u) [TopologicalSpace X] :
-    (PreconnectedSpace X) → (TopologyByExample.StronglyParacompactSpace X) → (LindelofSpace X) := @rule783 X _
+    (PreconnectedSpace X) → (TopologyByExample.StronglyParacompactSpace X) → (LindelofSpace X) := @rule820 X _
 
 -- extremally-disconnected-implies-basically-disconnected
-private theorem rule784 (X : Type u) [TopologicalSpace X] [ExtremallyDisconnected X] :
+private theorem rule821 (X : Type u) [TopologicalSpace X] [ExtremallyDisconnected X] :
     TopologyByExample.BasicallyDisconnectedSpace X :=
     TopologyByExample.extremallyDisconnected_basicallyDisconnected
 
 /-- pi-Base T000693. -/
 public theorem T000693 (X : Type u) [TopologicalSpace X] :
-    (ExtremallyDisconnected X) → (TopologyByExample.BasicallyDisconnectedSpace X) := @rule784 X _
+    (ExtremallyDisconnected X) → (TopologyByExample.BasicallyDisconnectedSpace X) := @rule821 X _
 
 -- f-space-perfectly-normal-implies-extremally-disconnected
-private theorem rule785 (X : Type u) [TopologicalSpace X] [TopologyByExample.FSpace X] [PerfectlyNormalSpace X] :
+private theorem rule822 (X : Type u) [TopologicalSpace X] [TopologyByExample.FSpace X] [PerfectlyNormalSpace X] :
     ExtremallyDisconnected X :=
     TopologyByExample.extremal_of_perfect_f
 
 /-- pi-Base T000694. -/
 public theorem T000694 (X : Type u) [TopologicalSpace X] :
-    (TopologyByExample.FSpace X) → (PerfectlyNormalSpace X) → (ExtremallyDisconnected X) := @rule785 X _
+    (TopologyByExample.FSpace X) → (PerfectlyNormalSpace X) → (ExtremallyDisconnected X) := @rule822 X _
 
 -- p-space-implies-basically-disconnected
-private theorem rule786 (X : Type u) [TopologicalSpace X] [TopologyByExample.PSpace X] :
+private theorem rule823 (X : Type u) [TopologicalSpace X] [TopologyByExample.PSpace X] :
     TopologyByExample.BasicallyDisconnectedSpace X :=
     TopologyByExample.pSpace_basicallyDisconnected
 
 /-- pi-Base T000695. -/
 public theorem T000695 (X : Type u) [TopologicalSpace X] :
-    (TopologyByExample.PSpace X) → (TopologyByExample.BasicallyDisconnectedSpace X) := @rule786 X _
+    (TopologyByExample.PSpace X) → (TopologyByExample.BasicallyDisconnectedSpace X) := @rule823 X _
 
 -- strongly-connected-implies-basically-disconnected
-private theorem rule787 (X : Type u) [TopologicalSpace X] [TopologyByExample.StronglyConnectedSpace X] :
+private theorem rule824 (X : Type u) [TopologicalSpace X] [TopologyByExample.StronglyConnectedSpace X] :
     TopologyByExample.BasicallyDisconnectedSpace X :=
     TopologyByExample.stronglyConnected_basicallyDisconnected
 
 /-- pi-Base T000696. -/
 public theorem T000696 (X : Type u) [TopologicalSpace X] :
-    (TopologyByExample.StronglyConnectedSpace X) → (TopologyByExample.BasicallyDisconnectedSpace X) := @rule787 X _
+    (TopologyByExample.StronglyConnectedSpace X) → (TopologyByExample.BasicallyDisconnectedSpace X) := @rule824 X _
 
 -- basically-disconnected-implies-strongly-zero-dimensional
-private theorem rule788 (X : Type u) [TopologicalSpace X] [TopologyByExample.BasicallyDisconnectedSpace X] :
+private theorem rule825 (X : Type u) [TopologicalSpace X] [TopologyByExample.BasicallyDisconnectedSpace X] :
     TopologyByExample.StronglyZeroDimensionalSpace X :=
     Classical.byContradiction (fun hn ↦ @TopologyByExample.ForbiddenTriples.f2_1 _ _ inferInstance hn)
 
 /-- pi-Base T000697. -/
 public theorem T000697 (X : Type u) [TopologicalSpace X] :
-    (TopologyByExample.BasicallyDisconnectedSpace X) → (TopologyByExample.StronglyZeroDimensionalSpace X) := @rule788 X _
+    (TopologyByExample.BasicallyDisconnectedSpace X) → (TopologyByExample.StronglyZeroDimensionalSpace X) := @rule825 X _
 
 -- weakly-locally-compact-para-lindelof-connected-implies-lindelof
-private theorem rule789 (X : Type u) [TopologicalSpace X] [WeaklyLocallyCompactSpace X] [TopologyByExample.ParaLindelofSpace X] [PreconnectedSpace X] :
+private theorem rule826 (X : Type u) [TopologicalSpace X] [WeaklyLocallyCompactSpace X] [TopologyByExample.ParaLindelofSpace X] [PreconnectedSpace X] :
     LindelofSpace X :=
     TopologyByExample.CompactHausdorff.lindelof_of_para_connected
 
 /-- pi-Base T000698. -/
 public theorem T000698 (X : Type u) [TopologicalSpace X] :
-    (WeaklyLocallyCompactSpace X) → (TopologyByExample.ParaLindelofSpace X) → (PreconnectedSpace X) → (LindelofSpace X) := @rule789 X _
+    (WeaklyLocallyCompactSpace X) → (TopologyByExample.ParaLindelofSpace X) → (PreconnectedSpace X) → (LindelofSpace X) := @rule826 X _
 
 -- semimetrizable-implies-gdelta-space
-private theorem rule790 (X : Type u) [TopologicalSpace X] [TopologyByExample.Develop.Semi X] :
+private theorem rule827 (X : Type u) [TopologicalSpace X] [TopologyByExample.Develop.Semi X] :
     TopologyByExample.GDeltaSpace X :=
     TopologyByExample.SatD.semi_gdeltaSpace
 
 /-- pi-Base T000699. -/
 public theorem T000699 (X : Type u) [TopologicalSpace X] :
-    (TopologyByExample.Develop.Semi X) → (TopologyByExample.GDeltaSpace X) := @rule790 X _
+    (TopologyByExample.Develop.Semi X) → (TopologyByExample.GDeltaSpace X) := @rule827 X _
 
 -- door-not-anticompact-implies-almost-discrete
-private theorem rule791 (X : Type u) [TopologicalSpace X] [TopologyByExample.DoorSpace X] (h2 : ¬(TopologyByExample.AnticompactSpace X)) :
+private theorem rule828 (X : Type u) [TopologicalSpace X] [TopologyByExample.DoorSpace X] (h2 : ¬(TopologyByExample.AnticompactSpace X)) :
     TopologyByExample.AlmostDiscreteSpace X :=
     TopologyByExample.DoorSpace.almostDiscrete_of_not_anticompact h2
 
 /-- pi-Base T000700. -/
 public theorem T000700 (X : Type u) [TopologicalSpace X] :
-    (TopologyByExample.DoorSpace X) → (¬(TopologyByExample.AnticompactSpace X)) → (TopologyByExample.AlmostDiscreteSpace X) := @rule791 X _
-
--- door-connected-not-almost-discrete-implies-hyperconnected
-private theorem rule792 (X : Type u) [TopologicalSpace X] [TopologyByExample.DoorSpace X] [PreconnectedSpace X] (h3 : ¬(TopologyByExample.AlmostDiscreteSpace X)) :
-    PreirreducibleSpace X :=
-    TopologyByExample.DoorSpace.preirreducible_of_connected_not_almostDiscrete h3
+    (TopologyByExample.DoorSpace X) → (¬(TopologyByExample.AnticompactSpace X)) → (TopologyByExample.AlmostDiscreteSpace X) := @rule828 X _
 
 /-- pi-Base T000701. -/
 public theorem T000701 (X : Type u) [TopologicalSpace X] :
-    (TopologyByExample.DoorSpace X) → (PreconnectedSpace X) → (¬(TopologyByExample.AlmostDiscreteSpace X)) → (PreirreducibleSpace X) := @rule792 X _
+    (TopologyByExample.DoorSpace X) → (PreconnectedSpace X) → (¬(TopologyByExample.AlmostDiscreteSpace X)) → (PreirreducibleSpace X) := @rule747 X _
 
 -- biconnected-locally-arc-connected-implies-discrete
-private theorem rule793 (X : Type u) [TopologicalSpace X] [TopologyByExample.BiconnectedSpace X] [TopologyByExample.LocallyArcConnectedSpace X] :
+private theorem rule829 (X : Type u) [TopologicalSpace X] [TopologyByExample.BiconnectedSpace X] [TopologyByExample.LocallyArcConnectedSpace X] :
     DiscreteTopology X :=
     TopologyByExample.BiconnectedSpace.discreteTopology_of_locallyArcConnectedSpace
 
@@ -8202,61 +8546,79 @@ private theorem rule793 (X : Type u) [TopologicalSpace X] [TopologyByExample.Bic
 public theorem T000702 (X : Type u) [TopologicalSpace X] :
     (TopologyByExample.LocallyArcConnectedSpace X) → (¬(DiscreteTopology X)) → (¬(TopologyByExample.BiconnectedSpace X)) := by
   intro h0 h1 h2
-  exact h1 (@rule793 X _ h2 h0)
+  exact h1 (@rule829 X _ h2 h0)
 
 -- embedded-arc-connected-implies-arc-connected
-private theorem rule794 (X : Type u) [TopologicalSpace X] [TopologyByExample.EmbeddedArcs.Connected X] :
+private theorem rule830 (X : Type u) [TopologicalSpace X] [TopologyByExample.EmbeddedArcs.Connected X] :
     TopologyByExample.ArcConnectedSpace X :=
     TopologyByExample.EmbeddedArcs.arc
 
 /-- pi-Base T000703. -/
 public theorem T000703 (X : Type u) [TopologicalSpace X] :
-    (TopologyByExample.EmbeddedArcs.Connected X) → (TopologyByExample.ArcConnectedSpace X) := @rule794 X _
+    (TopologyByExample.EmbeddedArcs.Connected X) → (TopologyByExample.ArcConnectedSpace X) := @rule830 X _
 
 -- locally-embedded-arc-connected-implies-locally-arc-connected
-private theorem rule795 (X : Type u) [TopologicalSpace X] [TopologyByExample.EmbeddedArcs.Local X] :
+private theorem rule831 (X : Type u) [TopologicalSpace X] [TopologyByExample.EmbeddedArcs.Local X] :
     TopologyByExample.LocallyArcConnectedSpace X :=
     TopologyByExample.EmbeddedArcs.local_arc
 
 /-- pi-Base T000704. -/
 public theorem T000704 (X : Type u) [TopologicalSpace X] :
-    (TopologyByExample.EmbeddedArcs.Local X) → (TopologyByExample.LocallyArcConnectedSpace X) := @rule795 X _
+    (TopologyByExample.EmbeddedArcs.Local X) → (TopologyByExample.LocallyArcConnectedSpace X) := @rule831 X _
 
 -- embedded-arc-connected-implies-t1
-private theorem rule796 (X : Type u) [TopologicalSpace X] [TopologyByExample.EmbeddedArcs.Connected X] :
+private theorem rule832 (X : Type u) [TopologicalSpace X] [TopologyByExample.EmbeddedArcs.Connected X] :
     T1Space X :=
     TopologyByExample.EmbeddedArcs.t1
 
 /-- pi-Base T000705. -/
 public theorem T000705 (X : Type u) [TopologicalSpace X] :
-    (TopologyByExample.EmbeddedArcs.Connected X) → (T1Space X) := @rule796 X _
+    (TopologyByExample.EmbeddedArcs.Connected X) → (T1Space X) := @rule832 X _
 
 -- locally-embedded-arc-connected-implies-t1
-private theorem rule797 (X : Type u) [TopologicalSpace X] [TopologyByExample.EmbeddedArcs.Local X] :
+private theorem rule833 (X : Type u) [TopologicalSpace X] [TopologyByExample.EmbeddedArcs.Local X] :
     T1Space X :=
     TopologyByExample.EmbeddedArcs.local_t1
 
 /-- pi-Base T000706. -/
 public theorem T000706 (X : Type u) [TopologicalSpace X] :
-    (TopologyByExample.EmbeddedArcs.Local X) → (T1Space X) := @rule797 X _
+    (TopologyByExample.EmbeddedArcs.Local X) → (T1Space X) := @rule833 X _
+
+-- proximal-implies-collectionwise-normal
+private theorem rule834 (X : Type u) [TopologicalSpace X] [TopologyByExample.ProximalSpace X] :
+    TopologyByExample.CollectionwiseNormalSpace X :=
+    TopologyByExample.ProximalSpace.collectionwise
+
+/-- pi-Base T000707. -/
+public theorem T000707 (X : Type u) [TopologicalSpace X] :
+    (TopologyByExample.ProximalSpace X) → (TopologyByExample.CollectionwiseNormalSpace X) := @rule834 X _
+
+-- proximal-implies-countably-paracompact
+private theorem rule835 (X : Type u) [TopologicalSpace X] [TopologyByExample.ProximalSpace X] :
+    TopologyByExample.CountablyParacompactSpace X :=
+    TopologyByExample.ProximalSpace.countablyParacompact
+
+/-- pi-Base T000708. -/
+public theorem T000708 (X : Type u) [TopologicalSpace X] :
+    (TopologyByExample.ProximalSpace X) → (TopologyByExample.CountablyParacompactSpace X) := @rule835 X _
 
 -- path-connected-unique-sequential-limits-implies-arc-connected
-private theorem rule798 (X : Type u) [TopologicalSpace X] [TopologyByExample.PathPreconnectedSpace X] [TopologyByExample.UniqueSequentialLimitsSpace X] :
+private theorem rule836 (X : Type u) [TopologicalSpace X] [TopologyByExample.PathPreconnectedSpace X] [TopologyByExample.UniqueSequentialLimitsSpace X] :
     TopologyByExample.ArcConnectedSpace X :=
     TopologyByExample.arc_of_us
 
 /-- pi-Base T000709. -/
 public theorem T000709 (X : Type u) [TopologicalSpace X] :
-    (TopologyByExample.PathPreconnectedSpace X) → (TopologyByExample.UniqueSequentialLimitsSpace X) → (TopologyByExample.ArcConnectedSpace X) := @rule798 X _
+    (TopologyByExample.PathPreconnectedSpace X) → (TopologyByExample.UniqueSequentialLimitsSpace X) → (TopologyByExample.ArcConnectedSpace X) := @rule836 X _
 
 -- developable-implies-first-countable
-private theorem rule799 (X : Type u) [TopologicalSpace X] [TopologyByExample.Develop.Developable X] :
+private theorem rule837 (X : Type u) [TopologicalSpace X] [TopologyByExample.Develop.Developable X] :
     FirstCountableTopology X :=
     TopologyByExample.Develop.first
 
 /-- pi-Base T000710. -/
 public theorem T000710 (X : Type u) [TopologicalSpace X] :
-    (TopologyByExample.Develop.Developable X) → (FirstCountableTopology X) := @rule799 X _
+    (TopologyByExample.Develop.Developable X) → (FirstCountableTopology X) := @rule837 X _
 
 /-- pi-Base T000711. -/
 public theorem T000711 (X : Type u) [TopologicalSpace X] :
@@ -8272,8 +8634,8 @@ public theorem T000713 (X : Type u) [TopologicalSpace X] :
   intro h0 h1
   apply Classical.byContradiction
   intro h2
-  have h3 : TopologyByExample.SigmaLocallyFiniteBase X := Classical.byContradiction fun h ↦ h (@rule373 X _ h0 h1)
-  have h4 : NormalSpace X := Classical.byContradiction fun h ↦ h (@rule278 X _ h0)
+  have h3 : TopologyByExample.SigmaLocallyFiniteBase X := Classical.byContradiction fun h ↦ h (@rule390 X _ h0 h1)
+  have h4 : NormalSpace X := Classical.byContradiction fun h ↦ h (@rule282 X _ h0)
   have h5 : R0Space X := Classical.byContradiction fun h ↦ h (@rule86 X _ h1)
   have h6 : CompletelyRegularSpace X := Classical.byContradiction fun h ↦ h (@rule52 X _ h4 h5)
   have h7 : RegularSpace X := Classical.byContradiction fun h ↦ h (@rule50 X _ h6)
@@ -8281,28 +8643,28 @@ public theorem T000713 (X : Type u) [TopologicalSpace X] :
 
 /-- pi-Base T000714. -/
 public theorem T000714 (X : Type u) [TopologicalSpace X] :
-    (LindelofSpace X) → (TopologyByExample.Develop.Developable X) → (SecondCountableTopology X) := @rule620 X _
+    (LindelofSpace X) → (TopologyByExample.Develop.Developable X) → (SecondCountableTopology X) := @rule648 X _
 
 -- moore-space-implies-developable
-private theorem rule800 (X : Type u) [TopologicalSpace X] [TopologyByExample.Develop.Moore X] :
+private theorem rule838 (X : Type u) [TopologicalSpace X] [TopologyByExample.Develop.Moore X] :
     TopologyByExample.Develop.Developable X :=
     TopologyByExample.Develop.developable
 
 /-- pi-Base T000715. -/
 public theorem T000715 (X : Type u) [TopologicalSpace X] :
-    (TopologyByExample.Develop.Moore X) → (TopologyByExample.Develop.Developable X) := @rule800 X _
+    (TopologyByExample.Develop.Moore X) → (TopologyByExample.Develop.Developable X) := @rule838 X _
 
 -- moore-space-implies-regular-hausdorff
-private theorem rule801 (X : Type u) [TopologicalSpace X] [TopologyByExample.Develop.Moore X] :
+private theorem rule839 (X : Type u) [TopologicalSpace X] [TopologyByExample.Develop.Moore X] :
     RegularSpace X ∧ T2Space X :=
     TopologyByExample.Develop.regular
 
 /-- pi-Base T000716. -/
 public theorem T000716 (X : Type u) [TopologicalSpace X] :
-    (TopologyByExample.Develop.Moore X) → (RegularSpace X ∧ T2Space X) := @rule801 X _
+    (TopologyByExample.Develop.Moore X) → (RegularSpace X ∧ T2Space X) := @rule839 X _
 
 -- regular-hausdorff-developable-implies-moore-space
-private theorem rule802 (X : Type u) [TopologicalSpace X] (h1 : RegularSpace X ∧ T2Space X) [TopologyByExample.Develop.Developable X] :
+private theorem rule840 (X : Type u) [TopologicalSpace X] (h1 : RegularSpace X ∧ T2Space X) [TopologyByExample.Develop.Developable X] :
     TopologyByExample.Develop.Moore X :=
     TopologyByExample.Develop.moore h1
 
@@ -8312,27 +8674,36 @@ public theorem T000717 (X : Type u) [TopologicalSpace X] :
   intro h0 h1
   apply Classical.byContradiction
   intro h2
-  exact h2 (@rule802 X _ h1 h0)
+  exact h2 (@rule840 X _ h1 h0)
 
 -- countable-t1-implies-gdelta-diagonal
-private theorem rule803 (X : Type u) [TopologicalSpace X] [Countable X] [T1Space X] :
+private theorem rule841 (X : Type u) [TopologicalSpace X] [Countable X] [T1Space X] :
     IsGδ (Set.diagonal X) :=
     TopologyByExample.gdeltaDiagonal_of_countable
 
 /-- pi-Base T000718. -/
 public theorem T000718 (X : Type u) [TopologicalSpace X] :
-    (Countable X) → (T1Space X) → (IsGδ (Set.diagonal X)) := @rule803 X _
+    (Countable X) → (T1Space X) → (IsGδ (Set.diagonal X)) := @rule841 X _
 
 /-- pi-Base T000719. -/
 public theorem T000719 (X : Type u) [TopologicalSpace X] :
-    (TopologyByExample.Develop.Developable X) → (T0Space X) → (IsGδ (Set.diagonal X)) := @rule710 X _
+    (TopologyByExample.Develop.Developable X) → (T0Space X) → (IsGδ (Set.diagonal X)) := @rule741 X _
 
 /-- pi-Base T000720. -/
 public theorem T000720 (X : Type u) [TopologicalSpace X] :
     (IsGδ (Set.diagonal X)) → (∀ x : X, IsGδ ({x} : Set X)) := @rule80 X _
 
+-- linearly-orderable-gdelta-diagonal-implies-metrizable
+private theorem rule842 (X : Type u) [TopologicalSpace X] (h1 : ∃ o : LinearOrder X, @OrderTopology X _ o.toPreorder) (h2 : IsGδ (Set.diagonal X)) :
+    TopologicalSpace.MetrizableSpace X :=
+    TopologyByExample.LocallyOrderableSpace.metricDiagonal h1 h2
+
+/-- pi-Base T000721. -/
+public theorem T000721 (X : Type u) [TopologicalSpace X] :
+    (∃ o : LinearOrder X, @OrderTopology X _ o.toPreorder) → (IsGδ (Set.diagonal X)) → (TopologicalSpace.MetrizableSpace X) := @rule842 X _
+
 -- biconnected-t2-locally-connected-implies-subsingleton
-private theorem rule804 (X : Type u) [TopologicalSpace X] [TopologyByExample.BiconnectedSpace X] [T2Space X] [LocallyConnectedSpace X] :
+private theorem rule843 (X : Type u) [TopologicalSpace X] [TopologyByExample.BiconnectedSpace X] [T2Space X] [LocallyConnectedSpace X] :
     Subsingleton X :=
     TopologyByExample.BiconnectedSpace.subsingleton_of_locallyConnectedSpace
 
@@ -8341,22 +8712,22 @@ public theorem T000722 (X : Type u) [TopologicalSpace X] :
     (∃ o : LinearOrder X, @OrderTopology X _ o.toPreorder) → (¬(Subsingleton X)) → (¬(TopologyByExample.BiconnectedSpace X)) := by
   intro h0 h1 h2
   have h3 : PreconnectedSpace X := Classical.byContradiction fun h ↦ h (@rule130 X _ h2)
-  have h4 : LocallyConnectedSpace X := Classical.byContradiction fun h ↦ h (@rule595 X _ h0 h3)
-  have h5 : ¬(T2Space X) := fun h ↦ h1 (@rule804 X _ h2 h h4)
-  have h6 : ¬(TopologyByExample.GeneralizedOrderedSpace X) := fun h ↦ h5 (@rule308 X _ h)
+  have h4 : LocallyConnectedSpace X := Classical.byContradiction fun h ↦ h (@rule624 X _ h0 h3)
+  have h5 : ¬(T2Space X) := fun h ↦ h1 (@rule843 X _ h2 h h4)
+  have h6 : ¬(TopologyByExample.GeneralizedOrderedSpace X) := fun h ↦ h5 (@rule312 X _ h)
   exact h6 (@rule117 X _ h0)
 
 -- biconnected-unique-sequential-limits-implies-totally-path-disconnected
-private theorem rule805 (X : Type u) [TopologicalSpace X] [TopologyByExample.BiconnectedSpace X] [TopologyByExample.UniqueSequentialLimitsSpace X] :
+private theorem rule844 (X : Type u) [TopologicalSpace X] [TopologyByExample.BiconnectedSpace X] [TopologyByExample.UniqueSequentialLimitsSpace X] :
     TopologyByExample.TotallyPathDisconnectedSpace X :=
     TopologyByExample.totallyPathDisconnectedSpace_of_biconnectedSpace_of_uniqueSequentialLimitsSpace
 
 /-- pi-Base T000723. -/
 public theorem T000723 (X : Type u) [TopologicalSpace X] :
-    (TopologyByExample.BiconnectedSpace X) → (TopologyByExample.UniqueSequentialLimitsSpace X) → (TopologyByExample.TotallyPathDisconnectedSpace X) := @rule805 X _
+    (TopologyByExample.BiconnectedSpace X) → (TopologyByExample.UniqueSequentialLimitsSpace X) → (TopologyByExample.TotallyPathDisconnectedSpace X) := @rule844 X _
 
 -- paracompact-t2-scattered-implies-ultranormal
-private theorem rule806 (X : Type u) [TopologicalSpace X] [ParacompactSpace X] [T2Space X] [TopologyByExample.ScatteredSpace X] :
+private theorem rule845 (X : Type u) [TopologicalSpace X] [ParacompactSpace X] [T2Space X] [TopologyByExample.ScatteredSpace X] :
     TopologyByExample.UltranormalSpace X :=
     TopologyByExample.ultra_of_scattered
 
@@ -8366,305 +8737,395 @@ public theorem T000724 (X : Type u) [TopologicalSpace X] :
   intro h0 h1 h2
   apply Classical.byContradiction
   intro h3
-  have h4 : TopologyByExample.UltranormalSpace X := Classical.byContradiction fun h ↦ h (@rule806 X _ h0 h1 h2)
-  exact h3 (@rule612 X _ h0 h4)
+  have h4 : TopologyByExample.UltranormalSpace X := Classical.byContradiction fun h ↦ h (@rule845 X _ h0 h1 h2)
+  exact h3 (@rule640 X _ h0 h4)
 
 /-- pi-Base T000725. -/
 public theorem T000725 (X : Type u) [TopologicalSpace X] :
-    (TopologyByExample.RadialMore.Pseudo X) → (∀ x : X, IsGδ ({x} : Set X)) → (SequentialSpace X) := @rule709 X _
+    (TopologyByExample.RadialMore.Pseudo X) → (∀ x : X, IsGδ ({x} : Set X)) → (SequentialSpace X) := @rule740 X _
 
 -- anticompact-markov-menger-implies-markov-k-menger
-private theorem rule807 (X : Type u) [TopologicalSpace X] [TopologyByExample.AnticompactSpace X] (h2 : TopologyByExample.CoverGames.Wins .point .fin .current X) :
+private theorem rule846 (X : Type u) [TopologicalSpace X] [TopologyByExample.AnticompactSpace X] (h2 : TopologyByExample.CoverGames.Wins .point .fin .current X) :
     TopologyByExample.CoverGames.Wins .compact .fin .current X :=
     TopologyByExample.CoverGames.markovK_of_anticompact h2
 
 /-- pi-Base T000726. -/
 public theorem T000726 (X : Type u) [TopologicalSpace X] :
-    (TopologyByExample.AnticompactSpace X) → (TopologyByExample.CoverGames.Wins .point .fin .current X) → (TopologyByExample.CoverGames.Wins .compact .fin .current X) := @rule807 X _
+    (TopologyByExample.AnticompactSpace X) → (TopologyByExample.CoverGames.Wins .point .fin .current X) → (TopologyByExample.CoverGames.Wins .compact .fin .current X) := @rule846 X _
 
 -- markov-k-menger-implies-markov-menger
-private theorem rule808 (X : Type u) [TopologicalSpace X] (h1 : TopologyByExample.CoverGames.Wins .compact .fin .current X) :
+private theorem rule847 (X : Type u) [TopologicalSpace X] (h1 : TopologyByExample.CoverGames.Wins .compact .fin .current X) :
     TopologyByExample.CoverGames.Wins .point .fin .current X :=
     TopologyByExample.CoverGames.markovMenger_of_markovK h1
 
 /-- pi-Base T000727. -/
 public theorem T000727 (X : Type u) [TopologicalSpace X] :
-    (TopologyByExample.CoverGames.Wins .compact .fin .current X) → (TopologyByExample.CoverGames.Wins .point .fin .current X) := @rule808 X _
+    (TopologyByExample.CoverGames.Wins .compact .fin .current X) → (TopologyByExample.CoverGames.Wins .point .fin .current X) := @rule847 X _
 
 -- subparacompact-implies-submetacompact
-private theorem rule809 (X : Type u) [TopologicalSpace X] [TopologyByExample.SubparacompactSpace X] :
+private theorem rule848 (X : Type u) [TopologicalSpace X] [TopologyByExample.SubparacompactSpace X] :
     TopologyByExample.SubmetacompactSpace X :=
     TopologyByExample.submeta_of_subpara
 
 /-- pi-Base T000728. -/
 public theorem T000728 (X : Type u) [TopologicalSpace X] :
-    (TopologyByExample.SubparacompactSpace X) → (TopologyByExample.SubmetacompactSpace X) := @rule809 X _
+    (TopologyByExample.SubparacompactSpace X) → (TopologyByExample.SubmetacompactSpace X) := @rule848 X _
 
 -- fully-t4-implies-subparacompact
-private theorem rule810 (X : Type u) [TopologicalSpace X] [TopologyByExample.FullyT4Space X] :
+private theorem rule849 (X : Type u) [TopologicalSpace X] [TopologyByExample.FullyT4Space X] :
     TopologyByExample.SubparacompactSpace X :=
     TopologyByExample.Refinements.subpara_of_fully_t4
 
 /-- pi-Base T000729. -/
 public theorem T000729 (X : Type u) [TopologicalSpace X] :
-    (TopologyByExample.FullyT4Space X) → (TopologyByExample.SubparacompactSpace X) := @rule810 X _
+    (TopologyByExample.FullyT4Space X) → (TopologyByExample.SubparacompactSpace X) := @rule849 X _
 
 -- developable-implies-subparacompact
-private theorem rule811 (X : Type u) [TopologicalSpace X] [TopologyByExample.Develop.Developable X] :
+private theorem rule850 (X : Type u) [TopologicalSpace X] [TopologyByExample.Develop.Developable X] :
     TopologyByExample.SubparacompactSpace X :=
     TopologyByExample.Develop.subparacompact
 
 /-- pi-Base T000730. -/
 public theorem T000730 (X : Type u) [TopologicalSpace X] :
-    (TopologyByExample.Develop.Developable X) → (TopologyByExample.SubparacompactSpace X) := @rule811 X _
+    (TopologyByExample.Develop.Developable X) → (TopologyByExample.SubparacompactSpace X) := @rule850 X _
 
 -- countable-r0-implies-subparacompact
-private theorem rule812 (X : Type u) [TopologicalSpace X] [Countable X] [R0Space X] :
+private theorem rule851 (X : Type u) [TopologicalSpace X] [Countable X] [R0Space X] :
     TopologyByExample.SubparacompactSpace X :=
     TopologyByExample.Refinements.subpara_of_countable_r0
 
 /-- pi-Base T000731. -/
 public theorem T000731 (X : Type u) [TopologicalSpace X] :
-    (Countable X) → (R0Space X) → (TopologyByExample.SubparacompactSpace X) := @rule812 X _
+    (Countable X) → (R0Space X) → (TopologyByExample.SubparacompactSpace X) := @rule851 X _
 
 -- alexandrov-connected-subparacompact-implies-ultraconnected
-private theorem rule813 (X : Type u) [TopologicalSpace X] [AlexandrovDiscrete X] [PreconnectedSpace X] [TopologyByExample.SubparacompactSpace X] :
+private theorem rule852 (X : Type u) [TopologicalSpace X] [AlexandrovDiscrete X] [PreconnectedSpace X] [TopologyByExample.SubparacompactSpace X] :
     TopologyByExample.UltraconnectedSpace X :=
     TopologyByExample.Refinements.ultraconnected_of_alexandrov_subpara
 
 /-- pi-Base T000732. -/
 public theorem T000732 (X : Type u) [TopologicalSpace X] :
-    (AlexandrovDiscrete X) → (PreconnectedSpace X) → (TopologyByExample.SubparacompactSpace X) → (TopologyByExample.UltraconnectedSpace X) := @rule813 X _
+    (AlexandrovDiscrete X) → (PreconnectedSpace X) → (TopologyByExample.SubparacompactSpace X) → (TopologyByExample.UltraconnectedSpace X) := @rule852 X _
 
 -- alpha-1-implies-alpha-1-5
-private theorem rule814 (X : Type u) [TopologicalSpace X] (h1 : TopologyByExample.Alpha.Space .one X) :
+private theorem rule853 (X : Type u) [TopologicalSpace X] (h1 : TopologyByExample.Alpha.Space .one X) :
     TopologyByExample.Alpha.Space .half X :=
     TopologyByExample.Alpha.one_half h1
 
 /-- pi-Base T000733. -/
 public theorem T000733 (X : Type u) [TopologicalSpace X] :
-    (TopologyByExample.Alpha.Space .one X) → (TopologyByExample.Alpha.Space .half X) := @rule814 X _
+    (TopologyByExample.Alpha.Space .one X) → (TopologyByExample.Alpha.Space .half X) := @rule853 X _
 
 -- alpha-1-5-implies-alpha-2
-private theorem rule815 (X : Type u) [TopologicalSpace X] (h1 : TopologyByExample.Alpha.Space .half X) :
+private theorem rule854 (X : Type u) [TopologicalSpace X] (h1 : TopologyByExample.Alpha.Space .half X) :
     TopologyByExample.Alpha.Space .two X :=
     TopologyByExample.Alpha.half_two h1
 
 /-- pi-Base T000734. -/
 public theorem T000734 (X : Type u) [TopologicalSpace X] :
-    (TopologyByExample.Alpha.Space .half X) → (TopologyByExample.Alpha.Space .two X) := @rule815 X _
+    (TopologyByExample.Alpha.Space .half X) → (TopologyByExample.Alpha.Space .two X) := @rule854 X _
 
 -- alpha-2-implies-alpha-3
-private theorem rule816 (X : Type u) [TopologicalSpace X] (h1 : TopologyByExample.Alpha.Space .two X) :
+private theorem rule855 (X : Type u) [TopologicalSpace X] (h1 : TopologyByExample.Alpha.Space .two X) :
     TopologyByExample.Alpha.Space .three X :=
     TopologyByExample.Alpha.two_three h1
 
 /-- pi-Base T000735. -/
 public theorem T000735 (X : Type u) [TopologicalSpace X] :
-    (TopologyByExample.Alpha.Space .two X) → (TopologyByExample.Alpha.Space .three X) := @rule816 X _
+    (TopologyByExample.Alpha.Space .two X) → (TopologyByExample.Alpha.Space .three X) := @rule855 X _
 
 -- alpha-3-implies-alpha-4
-private theorem rule817 (X : Type u) [TopologicalSpace X] (h1 : TopologyByExample.Alpha.Space .three X) :
+private theorem rule856 (X : Type u) [TopologicalSpace X] (h1 : TopologyByExample.Alpha.Space .three X) :
     TopologyByExample.Alpha.Space .four X :=
     TopologyByExample.Alpha.three_four h1
 
 /-- pi-Base T000736. -/
 public theorem T000736 (X : Type u) [TopologicalSpace X] :
-    (TopologyByExample.Alpha.Space .three X) → (TopologyByExample.Alpha.Space .four X) := @rule817 X _
+    (TopologyByExample.Alpha.Space .three X) → (TopologyByExample.Alpha.Space .four X) := @rule856 X _
+
+-- completely-normal-hausdorff-admits-topological-group-structure-not-sequentially-discrete-implies-gdelta-diagonal
+private theorem rule857 (X : Type u) [TopologicalSpace X] (h1 : CompletelyNormalSpace X ∧ T2Space X) [TopologyByExample.AdmitsTopologicalGroupStructure X] (h3 : ¬(TopologyByExample.SequentiallyDiscreteSpace X)) :
+    IsGδ (Set.diagonal X) :=
+    TopologyByExample.GroupDiagonal.diagonal h1 h3
+
+/-- pi-Base T000737. -/
+public theorem T000737 (X : Type u) [TopologicalSpace X] :
+    (CompletelyNormalSpace X ∧ T2Space X) → (TopologyByExample.AdmitsTopologicalGroupStructure X) → (¬(TopologyByExample.SequentiallyDiscreteSpace X)) → (IsGδ (Set.diagonal X)) := @rule857 X _
 
 -- countably-compact-gdelta-diagonal-implies-compact
-private theorem rule818 (X : Type u) [TopologicalSpace X] [CountablyCompactSpace X] (h2 : IsGδ (Set.diagonal X)) :
+private theorem rule858 (X : Type u) [TopologicalSpace X] [CountablyCompactSpace X] (h2 : IsGδ (Set.diagonal X)) :
     CompactSpace X :=
     TopologyByExample.SatG.compact_of_countablyCompact_gdelta_diagonal h2
 
 /-- pi-Base T000738. -/
 public theorem T000738 (X : Type u) [TopologicalSpace X] :
-    (CountablyCompactSpace X) → (IsGδ (Set.diagonal X)) → (CompactSpace X) := @rule818 X _
+    (CountablyCompactSpace X) → (IsGδ (Set.diagonal X)) → (CompactSpace X) := @rule858 X _
+
+-- strongly-collectionwise-normal-gdelta-diagonal-implies-submetrizable
+private theorem rule859 (X : Type u) [TopologicalSpace X] [TopologyByExample.StronglyCollectionwiseNormalSpace X] (h2 : IsGδ (Set.diagonal X)) :
+    TopologyByExample.SubmetrizableSpace X :=
+    TopologyByExample.DiagonalMetric.submetrizable h2
+
+/-- pi-Base T000739. -/
+public theorem T000739 (X : Type u) [TopologicalSpace X] :
+    (TopologyByExample.StronglyCollectionwiseNormalSpace X) → (IsGδ (Set.diagonal X)) → (TopologyByExample.SubmetrizableSpace X) := @rule859 X _
 
 -- hereditarily-realcompact-implies-realcompact
-private theorem rule819 (X : Type u) [TopologicalSpace X] [TopologyByExample.HereditarilyRealcompactSpace X] :
+private theorem rule860 (X : Type u) [TopologicalSpace X] [TopologyByExample.HereditarilyRealcompactSpace X] :
     TopologyByExample.RealcompactSpace X :=
     TopologyByExample.realcompact_of_hereditary
 
 /-- pi-Base T000740. -/
 public theorem T000740 (X : Type u) [TopologicalSpace X] :
-    (TopologyByExample.HereditarilyRealcompactSpace X) → (TopologyByExample.RealcompactSpace X) := @rule819 X _
+    (TopologyByExample.HereditarilyRealcompactSpace X) → (TopologyByExample.RealcompactSpace X) := @rule860 X _
 
 -- gdelta-points-countable-spread-implies-cardinality-at-most-c
-private theorem rule820 (X : Type u) [TopologicalSpace X] (h1 : ∀ x : X, IsGδ ({x} : Set X)) [TopologyByExample.CountableSpread X] :
+private theorem rule861 (X : Type u) [TopologicalSpace X] (h1 : ∀ x : X, IsGδ ({x} : Set X)) [TopologyByExample.CountableSpread X] :
     Cardinal.mk X ≤ Cardinal.continuum :=
     TopologyByExample.PiBounds.spread h1
 
 /-- pi-Base T000741. -/
 public theorem T000741 (X : Type u) [TopologicalSpace X] :
-    (∀ x : X, IsGδ ({x} : Set X)) → (TopologyByExample.CountableSpread X) → (Cardinal.mk X ≤ Cardinal.continuum) := @rule820 X _
+    (∀ x : X, IsGδ ({x} : Set X)) → (TopologyByExample.CountableSpread X) → (Cardinal.mk X ≤ Cardinal.continuum) := @rule861 X _
+
+-- submetrizable-below-measurable-tychonoff-space-implies-hereditarily-realcompact
+private theorem rule862 (X : Type u) [TopologicalSpace X] [TopologyByExample.SubmetrizableSpace X] [TopologyByExample.BelowMeasurable X] (h3 : CompletelyRegularSpace X ∧ T2Space X) :
+    TopologyByExample.HereditarilyRealcompactSpace X :=
+    TopologyByExample.PiReal4.submetric_real h3
+
+/-- pi-Base T000742. -/
+public theorem T000742 (X : Type u) [TopologicalSpace X] :
+    (TopologyByExample.SubmetrizableSpace X) → (TopologyByExample.BelowMeasurable X) → (CompletelyRegularSpace X ∧ T2Space X) → (TopologyByExample.HereditarilyRealcompactSpace X) := @rule862 X _
+
+-- hereditarily-paracompact-t2-below-measurable-implies-hereditarily-realcompact
+private theorem rule863 (X : Type u) [TopologicalSpace X] [TopologyByExample.HereditarilyParacompactSpace X] [T2Space X] [TopologyByExample.BelowMeasurable X] :
+    TopologyByExample.HereditarilyRealcompactSpace X :=
+    TopologyByExample.PiReal4.para_real
+
+/-- pi-Base T000743. -/
+public theorem T000743 (X : Type u) [TopologicalSpace X] :
+    (TopologyByExample.HereditarilyParacompactSpace X) → (T2Space X) → (TopologyByExample.BelowMeasurable X) → (TopologyByExample.HereditarilyRealcompactSpace X) := @rule863 X _
 
 /-- pi-Base T000744. -/
 public theorem T000744 (X : Type u) [TopologicalSpace X] :
     (TopologyByExample.HereditarilyParacompactSpace X) → (ParacompactSpace X) := @rule104 X _
 
 -- paracompact-perfectly-normal-implies-hereditarily-paracompact
-private theorem rule821 (X : Type u) [TopologicalSpace X] [ParacompactSpace X] [PerfectlyNormalSpace X] :
+private theorem rule864 (X : Type u) [TopologicalSpace X] [ParacompactSpace X] [PerfectlyNormalSpace X] :
     TopologyByExample.HereditarilyParacompactSpace X :=
     TopologyByExample.hereditarilyParacompact_of_paracompact_perfectlyNormal
 
 /-- pi-Base T000745. -/
 public theorem T000745 (X : Type u) [TopologicalSpace X] :
-    (ParacompactSpace X) → (PerfectlyNormalSpace X) → (TopologyByExample.HereditarilyParacompactSpace X) := @rule821 X _
+    (ParacompactSpace X) → (PerfectlyNormalSpace X) → (TopologyByExample.HereditarilyParacompactSpace X) := @rule864 X _
 
 -- r1-hereditarily-paracompact-implies-hereditarily-collectionwise-normal
-private theorem rule822 (X : Type u) [TopologicalSpace X] [R1Space X] [TopologyByExample.HereditarilyParacompactSpace X] :
+private theorem rule865 (X : Type u) [TopologicalSpace X] [R1Space X] [TopologyByExample.HereditarilyParacompactSpace X] :
     TopologyByExample.HereditarilyCollectionwiseNormalSpace X :=
     TopologyByExample.hereditaryCollectionwise_of_r1_hereditaryParacompact
 
 /-- pi-Base T000746. -/
 public theorem T000746 (X : Type u) [TopologicalSpace X] :
-    (R1Space X) → (TopologyByExample.HereditarilyParacompactSpace X) → (TopologyByExample.HereditarilyCollectionwiseNormalSpace X) := @rule822 X _
+    (R1Space X) → (TopologyByExample.HereditarilyParacompactSpace X) → (TopologyByExample.HereditarilyCollectionwiseNormalSpace X) := @rule865 X _
 
 -- noetherian-implies-hereditarily-paracompact
-private theorem rule823 (X : Type u) [TopologicalSpace X] [TopologicalSpace.NoetherianSpace X] :
+private theorem rule866 (X : Type u) [TopologicalSpace X] [TopologicalSpace.NoetherianSpace X] :
     TopologyByExample.HereditarilyParacompactSpace X :=
     TopologyByExample.hereditarilyParacompactSpace_of_noetherianSpace
 
 /-- pi-Base T000747. -/
 public theorem T000747 (X : Type u) [TopologicalSpace X] :
-    (TopologicalSpace.NoetherianSpace X) → (TopologyByExample.HereditarilyParacompactSpace X) := @rule823 X _
+    (TopologicalSpace.NoetherianSpace X) → (TopologyByExample.HereditarilyParacompactSpace X) := @rule866 X _
 
 -- first-countable-implies-alpha-1
-private theorem rule824 (X : Type u) [TopologicalSpace X] [FirstCountableTopology X] :
+private theorem rule867 (X : Type u) [TopologicalSpace X] [FirstCountableTopology X] :
     TopologyByExample.Alpha.Space .one X :=
     TopologyByExample.Alpha.firstCountable
 
 /-- pi-Base T000748. -/
 public theorem T000748 (X : Type u) [TopologicalSpace X] :
-    (FirstCountableTopology X) → (TopologyByExample.Alpha.Space .one X) := @rule824 X _
+    (FirstCountableTopology X) → (TopologyByExample.Alpha.Space .one X) := @rule867 X _
 
 -- has-generic-point-not-has-focal-point-implies-not-subparacompact
-private theorem rule825 (X : Type u) [TopologicalSpace X] [TopologyByExample.HasGenericPoint X] (h2 : ¬(TopologyByExample.HasFocalPoint X)) :
+private theorem rule868 (X : Type u) [TopologicalSpace X] [TopologyByExample.HasGenericPoint X] (h2 : ¬(TopologyByExample.HasFocalPoint X)) :
     ¬(TopologyByExample.SubparacompactSpace X) :=
     TopologyByExample.Refinements.not_subpara_of_generic_no_focal h2
 
 /-- pi-Base T000749. -/
 public theorem T000749 (X : Type u) [TopologicalSpace X] :
-    (TopologyByExample.HasGenericPoint X) → (¬(TopologyByExample.HasFocalPoint X)) → (¬(TopologyByExample.SubparacompactSpace X)) := @rule825 X _
+    (TopologyByExample.HasGenericPoint X) → (¬(TopologyByExample.HasFocalPoint X)) → (¬(TopologyByExample.SubparacompactSpace X)) := @rule868 X _
 
 -- linearly-orderable-implies-locally-orderable
-private theorem rule826 (X : Type u) [TopologicalSpace X] (h1 : ∃ o : LinearOrder X, @OrderTopology X _ o.toPreorder) :
+private theorem rule869 (X : Type u) [TopologicalSpace X] (h1 : ∃ o : LinearOrder X, @OrderTopology X _ o.toPreorder) :
     TopologyByExample.LocallyOrderableSpace X :=
     TopologyByExample.LocallyOrderableSpace.of_orderable h1
 
 /-- pi-Base T000750. -/
 public theorem T000750 (X : Type u) [TopologicalSpace X] :
-    (∃ o : LinearOrder X, @OrderTopology X _ o.toPreorder) → (TopologyByExample.LocallyOrderableSpace X) := @rule826 X _
+    (∃ o : LinearOrder X, @OrderTopology X _ o.toPreorder) → (TopologyByExample.LocallyOrderableSpace X) := @rule869 X _
 
 -- locally-orderable-implies-locally-hausdorff
-private theorem rule827 (X : Type u) [TopologicalSpace X] [TopologyByExample.LocallyOrderableSpace X] :
+private theorem rule870 (X : Type u) [TopologicalSpace X] [TopologyByExample.LocallyOrderableSpace X] :
     TopologyByExample.LocallyHausdorffSpace X :=
     TopologyByExample.LocallyOrderableSpace.locally_hausdorff
 
 /-- pi-Base T000751. -/
 public theorem T000751 (X : Type u) [TopologicalSpace X] :
-    (TopologyByExample.LocallyOrderableSpace X) → (TopologyByExample.LocallyHausdorffSpace X) := @rule827 X _
+    (TopologyByExample.LocallyOrderableSpace X) → (TopologyByExample.LocallyHausdorffSpace X) := @rule870 X _
+
+-- locally-orderable-regular-implies-tychonoff-space
+private theorem rule871 (X : Type u) [TopologicalSpace X] [TopologyByExample.LocallyOrderableSpace X] [RegularSpace X] :
+    CompletelyRegularSpace X ∧ T2Space X :=
+    TopologyByExample.LocallyOrderableSpace.tychonoff
+
+/-- pi-Base T000752. -/
+public theorem T000752 (X : Type u) [TopologicalSpace X] :
+    (TopologyByExample.LocallyOrderableSpace X) → (RegularSpace X) → (CompletelyRegularSpace X ∧ T2Space X) := @rule871 X _
+
+-- locally-orderable-t2-paracompact-implies-completely-normal-hausdorff
+private theorem rule872 (X : Type u) [TopologicalSpace X] [TopologyByExample.LocallyOrderableSpace X] [T2Space X] [ParacompactSpace X] :
+    CompletelyNormalSpace X ∧ T2Space X :=
+    TopologyByExample.LocallyOrderableSpace.completelyNormal
+
+/-- pi-Base T000753. -/
+public theorem T000753 (X : Type u) [TopologicalSpace X] :
+    (TopologyByExample.LocallyOrderableSpace X) → (T2Space X) → (ParacompactSpace X) → (CompletelyNormalSpace X ∧ T2Space X) := @rule872 X _
 
 -- locally-orderable-locally-connected-implies-locally-compact
-private theorem rule828 (X : Type u) [TopologicalSpace X] [TopologyByExample.LocallyOrderableSpace X] [LocallyConnectedSpace X] :
+private theorem rule873 (X : Type u) [TopologicalSpace X] [TopologyByExample.LocallyOrderableSpace X] [LocallyConnectedSpace X] :
     LocallyCompactSpace X :=
     TopologyByExample.LocallyOrderableSpace.localCompact
 
 /-- pi-Base T000754. -/
 public theorem T000754 (X : Type u) [TopologicalSpace X] :
-    (TopologyByExample.LocallyOrderableSpace X) → (LocallyConnectedSpace X) → (LocallyCompactSpace X) := @rule828 X _
+    (TopologyByExample.LocallyOrderableSpace X) → (LocallyConnectedSpace X) → (LocallyCompactSpace X) := @rule873 X _
+
+-- locally-orderable-regular-connected-implies-locally-connected
+private theorem rule874 (X : Type u) [TopologicalSpace X] [TopologyByExample.LocallyOrderableSpace X] [RegularSpace X] [PreconnectedSpace X] :
+    LocallyConnectedSpace X :=
+    TopologyByExample.LocallyOrderableSpace.connectedLocal
+
+/-- pi-Base T000755. -/
+public theorem T000755 (X : Type u) [TopologicalSpace X] :
+    (TopologyByExample.LocallyOrderableSpace X) → (RegularSpace X) → (PreconnectedSpace X) → (LocallyConnectedSpace X) := @rule874 X _
+
+-- locally-orderable-gdelta-diagonal-implies-locally-metrizable
+private theorem rule875 (X : Type u) [TopologicalSpace X] [TopologyByExample.LocallyOrderableSpace X] (h2 : IsGδ (Set.diagonal X)) :
+    TopologyByExample.LocallyMetrizableSpace X :=
+    TopologyByExample.LocallyOrderableSpace.localMetricDiagonal h2
+
+/-- pi-Base T000756. -/
+public theorem T000756 (X : Type u) [TopologicalSpace X] :
+    (TopologyByExample.LocallyOrderableSpace X) → (IsGδ (Set.diagonal X)) → (TopologyByExample.LocallyMetrizableSpace X) := @rule875 X _
 
 /-- pi-Base T000757. -/
 public theorem T000757 (X : Type u) [TopologicalSpace X] :
     (IsEmpty X) → (TopologyByExample.LocalModels.Charts X ℝ) := @rule61 X _
 
+-- compact-t2-countable-implies-ordinal-space
+private theorem rule876 (X : Type u) [TopologicalSpace X] [CompactSpace X] [T2Space X] [Countable X] :
+    TopologyByExample.OrdinalTopologySpace X :=
+    TopologyByExample.OrdinalTopologySpace.countableCompact
+
+/-- pi-Base T000758. -/
+public theorem T000758 (X : Type u) [TopologicalSpace X] :
+    (CompactSpace X) → (T2Space X) → (Countable X) → (TopologyByExample.OrdinalTopologySpace X) := @rule876 X _
+
 -- locally-one-euclidean-implies-locally-n-euclidean
-private theorem rule829 (X : Type u) [TopologicalSpace X] (h1 : TopologyByExample.LocalModels.Charts X ℝ) :
+private theorem rule877 (X : Type u) [TopologicalSpace X] (h1 : TopologyByExample.LocalModels.Charts X ℝ) :
     TopologyByExample.LocalModels.Fixed false X :=
     TopologyByExample.LocalModels.real_fixed h1
 
 /-- pi-Base T000759. -/
 public theorem T000759 (X : Type u) [TopologicalSpace X] :
-    (TopologyByExample.LocalModels.Charts X ℝ) → (TopologyByExample.LocalModels.Fixed false X) := @rule829 X _
+    (TopologyByExample.LocalModels.Charts X ℝ) → (TopologyByExample.LocalModels.Fixed false X) := @rule877 X _
 
 -- locally-half-line-implies-locally-orderable
-private theorem rule830 (X : Type u) [TopologicalSpace X] (h1 : TopologyByExample.LocalModels.Charts X (Set.Ici (0 : ℝ))) :
+private theorem rule878 (X : Type u) [TopologicalSpace X] (h1 : TopologyByExample.LocalModels.Charts X (Set.Ici (0 : ℝ))) :
     TopologyByExample.LocallyOrderableSpace X :=
     TopologyByExample.LocallyOrderableSpace.halfLine h1
 
 /-- pi-Base T000760. -/
 public theorem T000760 (X : Type u) [TopologicalSpace X] :
-    (TopologyByExample.LocalModels.Charts X (Set.Ici (0 : ℝ))) → (TopologyByExample.LocallyOrderableSpace X) := @rule830 X _
+    (TopologyByExample.LocalModels.Charts X (Set.Ici (0 : ℝ))) → (TopologyByExample.LocallyOrderableSpace X) := @rule878 X _
+
+-- locally-n-euclidean-has-cut-point-implies-locally-one-euclidean
+private theorem rule879 (X : Type u) [TopologicalSpace X] (h1 : TopologyByExample.LocalModels.Fixed false X) [TopologyByExample.HasCutPoint X] :
+    TopologyByExample.LocalModels.Charts X ℝ :=
+    TopologyByExample.LocalModels.cutOne h1
+
+/-- pi-Base T000761. -/
+public theorem T000761 (X : Type u) [TopologicalSpace X] :
+    (TopologyByExample.LocalModels.Fixed false X) → (TopologyByExample.HasCutPoint X) → (TopologyByExample.LocalModels.Charts X ℝ) := @rule879 X _
 
 /-- pi-Base T000762. -/
 public theorem T000762 (X : Type u) [TopologicalSpace X] :
     (TopologyByExample.LocalModels.Charts X (Set.Ici (0 : ℝ))) → (¬(TopologyByExample.HasIsolatedPoint X)) := @rule69 X _
 
 -- ultranormal-implies-strongly-zero-dimensional
-private theorem rule831 (X : Type u) [TopologicalSpace X] [TopologyByExample.UltranormalSpace X] :
+private theorem rule880 (X : Type u) [TopologicalSpace X] [TopologyByExample.UltranormalSpace X] :
     TopologyByExample.StronglyZeroDimensionalSpace X :=
     TopologyByExample.strong_of_ultranormal
 
 /-- pi-Base T000763. -/
 public theorem T000763 (X : Type u) [TopologicalSpace X] :
-    (TopologyByExample.UltranormalSpace X) → (TopologyByExample.StronglyZeroDimensionalSpace X) := @rule831 X _
+    (TopologyByExample.UltranormalSpace X) → (TopologyByExample.StronglyZeroDimensionalSpace X) := @rule880 X _
 
 /-- pi-Base T000764. -/
 public theorem T000764 (X : Type u) [TopologicalSpace X] :
-    (TopologyByExample.UltraparacompactSpace X) → (TopologyByExample.UltranormalSpace X) := @rule775 X _
+    (TopologyByExample.UltraparacompactSpace X) → (TopologyByExample.UltranormalSpace X) := @rule808 X _
 
 /-- pi-Base T000765. -/
 public theorem T000765 (X : Type u) [TopologicalSpace X] :
-    (TopologyByExample.UltranormalSpace X) → (NormalSpace X) := @rule774 X _
+    (TopologyByExample.UltranormalSpace X) → (NormalSpace X) := @rule807 X _
 
 -- normal-strongly-zero-dimensional-implies-ultranormal
-private theorem rule832 (X : Type u) [TopologicalSpace X] [NormalSpace X] [TopologyByExample.StronglyZeroDimensionalSpace X] :
+private theorem rule881 (X : Type u) [TopologicalSpace X] [NormalSpace X] [TopologyByExample.StronglyZeroDimensionalSpace X] :
     TopologyByExample.UltranormalSpace X :=
     TopologyByExample.ultra_of_normal_strong
 
 /-- pi-Base T000766. -/
 public theorem T000766 (X : Type u) [TopologicalSpace X] :
-    (NormalSpace X) → (TopologyByExample.StronglyZeroDimensionalSpace X) → (TopologyByExample.UltranormalSpace X) := @rule832 X _
+    (NormalSpace X) → (TopologyByExample.StronglyZeroDimensionalSpace X) → (TopologyByExample.UltranormalSpace X) := @rule881 X _
 
 /-- pi-Base T000767. -/
 public theorem T000767 (X : Type u) [TopologicalSpace X] :
-    (ParacompactSpace X) → (TopologyByExample.UltranormalSpace X) → (TopologyByExample.UltraparacompactSpace X) := @rule612 X _
+    (ParacompactSpace X) → (TopologyByExample.UltranormalSpace X) → (TopologyByExample.UltraparacompactSpace X) := @rule640 X _
 
 -- functionally-hausdorff-strongly-zero-dimensional-implies-totally-separated
-private theorem rule833 (X : Type u) [TopologicalSpace X] [TopologyByExample.FunctionallyHausdorffSpace X] [TopologyByExample.StronglyZeroDimensionalSpace X] :
+private theorem rule882 (X : Type u) [TopologicalSpace X] [TopologyByExample.FunctionallyHausdorffSpace X] [TopologyByExample.StronglyZeroDimensionalSpace X] :
     TotallySeparatedSpace X :=
     TopologyByExample.totallySeparated_of_functional_strong
 
 /-- pi-Base T000768. -/
 public theorem T000768 (X : Type u) [TopologicalSpace X] :
-    (TopologyByExample.FunctionallyHausdorffSpace X) → (TopologyByExample.StronglyZeroDimensionalSpace X) → (TotallySeparatedSpace X) := @rule833 X _
+    (TopologyByExample.FunctionallyHausdorffSpace X) → (TopologyByExample.StronglyZeroDimensionalSpace X) → (TotallySeparatedSpace X) := @rule882 X _
 
 -- connected-ultranormal-implies-ultraconnected
-private theorem rule834 (X : Type u) [TopologicalSpace X] [PreconnectedSpace X] [TopologyByExample.UltranormalSpace X] :
+private theorem rule883 (X : Type u) [TopologicalSpace X] [PreconnectedSpace X] [TopologyByExample.UltranormalSpace X] :
     TopologyByExample.UltraconnectedSpace X :=
     TopologyByExample.ultraconnected_of_ultranormal
 
 /-- pi-Base T000769. -/
 public theorem T000769 (X : Type u) [TopologicalSpace X] :
-    (PreconnectedSpace X) → (TopologyByExample.UltranormalSpace X) → (TopologyByExample.UltraconnectedSpace X) := @rule834 X _
+    (PreconnectedSpace X) → (TopologyByExample.UltranormalSpace X) → (TopologyByExample.UltraconnectedSpace X) := @rule883 X _
 
 -- ultrametrizable-implies-metrizable
-private theorem rule835 (X : Type u) [TopologicalSpace X] [TopologyByExample.UltrametrizableSpace X] :
+private theorem rule884 (X : Type u) [TopologicalSpace X] [TopologyByExample.UltrametrizableSpace X] :
     TopologicalSpace.MetrizableSpace X :=
     TopologyByExample.metrizable_of_ultrametrizable
 
 /-- pi-Base T000770. -/
 public theorem T000770 (X : Type u) [TopologicalSpace X] :
-    (TopologyByExample.UltrametrizableSpace X) → (TopologicalSpace.MetrizableSpace X) := @rule835 X _
+    (TopologyByExample.UltrametrizableSpace X) → (TopologicalSpace.MetrizableSpace X) := @rule884 X _
 
 -- metrizable-implies-paracompact
-private theorem rule836 (X : Type u) [TopologicalSpace X] [TopologicalSpace.MetrizableSpace X] :
+private theorem rule885 (X : Type u) [TopologicalSpace X] [TopologicalSpace.MetrizableSpace X] :
     ParacompactSpace X :=
     TopologyByExample.paracompactSpace_of_pseudoMetrizableSpace
 
 -- ultrametrizable-implies-ultranormal
-private theorem rule837 (X : Type u) [TopologicalSpace X] [TopologyByExample.UltrametrizableSpace X] :
+private theorem rule886 (X : Type u) [TopologicalSpace X] [TopologyByExample.UltrametrizableSpace X] :
     TopologyByExample.UltranormalSpace X :=
     TopologyByExample.ultranormal_of_ultrametrizable
 
@@ -8674,22 +9135,22 @@ public theorem T000771 (X : Type u) [TopologicalSpace X] :
   intro h0
   apply Classical.byContradiction
   intro h1
-  have h2 : TopologicalSpace.MetrizableSpace X := Classical.byContradiction fun h ↦ h (@rule835 X _ h0)
-  have h3 : ParacompactSpace X := Classical.byContradiction fun h ↦ h (@rule836 X _ h2)
-  have h4 : ¬(TopologyByExample.UltranormalSpace X) := fun h ↦ h1 (@rule612 X _ h3 h)
-  exact h4 (@rule837 X _ h0)
+  have h2 : TopologicalSpace.MetrizableSpace X := Classical.byContradiction fun h ↦ h (@rule884 X _ h0)
+  have h3 : ParacompactSpace X := Classical.byContradiction fun h ↦ h (@rule885 X _ h2)
+  have h4 : ¬(TopologyByExample.UltranormalSpace X) := fun h ↦ h1 (@rule640 X _ h3 h)
+  exact h4 (@rule886 X _ h0)
 
 -- metrizable-ultraparacompact-implies-ultrametrizable
-private theorem rule838 (X : Type u) [TopologicalSpace X] [TopologicalSpace.MetrizableSpace X] [TopologyByExample.UltraparacompactSpace X] :
+private theorem rule887 (X : Type u) [TopologicalSpace X] [TopologicalSpace.MetrizableSpace X] [TopologyByExample.UltraparacompactSpace X] :
     TopologyByExample.UltrametrizableSpace X :=
     TopologyByExample.ultrametrizable_of_ultraparacompact
 
 /-- pi-Base T000772. -/
 public theorem T000772 (X : Type u) [TopologicalSpace X] :
-    (TopologicalSpace.MetrizableSpace X) → (TopologyByExample.UltraparacompactSpace X) → (TopologyByExample.UltrametrizableSpace X) := @rule838 X _
+    (TopologicalSpace.MetrizableSpace X) → (TopologyByExample.UltraparacompactSpace X) → (TopologyByExample.UltrametrizableSpace X) := @rule887 X _
 
 -- locally-countable-locally-metrizable-implies-locally-orderable
-private theorem rule839 (X : Type u) [TopologicalSpace X] [TopologyByExample.LocallyCountableSpace X] [TopologyByExample.LocallyMetrizableSpace X] :
+private theorem rule888 (X : Type u) [TopologicalSpace X] [TopologyByExample.LocallyCountableSpace X] [TopologyByExample.LocallyMetrizableSpace X] :
     TopologyByExample.LocallyOrderableSpace X :=
     TopologyByExample.LocallyOrderableSpace.of_countable_metrizable
 
@@ -8699,100 +9160,100 @@ public theorem T000773 (X : Type u) [TopologicalSpace X] :
   intro h0 h1
   apply Classical.byContradiction
   intro h2
-  exact h2 (@rule839 X _ h1 h0)
+  exact h2 (@rule888 X _ h1 h0)
 
 -- locally-euclidean-implies-locally-euclidean-half-space
-private theorem rule840 (X : Type u) [TopologicalSpace X] (h1 : TopologyByExample.LocalModels.Variable false X) :
+private theorem rule889 (X : Type u) [TopologicalSpace X] (h1 : TopologyByExample.LocalModels.Variable false X) :
     TopologyByExample.LocalModels.Variable true X :=
     TopologyByExample.LocalModels.Variable.withBoundary h1
 
 /-- pi-Base T000774. -/
 public theorem T000774 (X : Type u) [TopologicalSpace X] :
-    (TopologyByExample.LocalModels.Variable false X) → (TopologyByExample.LocalModels.Variable true X) := @rule840 X _
+    (TopologyByExample.LocalModels.Variable false X) → (TopologyByExample.LocalModels.Variable true X) := @rule889 X _
 
 -- locally-n-euclidean-implies-locally-n-euclidean-half-space
-private theorem rule841 (X : Type u) [TopologicalSpace X] (h1 : TopologyByExample.LocalModels.Fixed false X) :
+private theorem rule890 (X : Type u) [TopologicalSpace X] (h1 : TopologyByExample.LocalModels.Fixed false X) :
     TopologyByExample.LocalModels.Fixed true X :=
     TopologyByExample.LocalModels.Fixed.withBoundary h1
 
 /-- pi-Base T000775. -/
 public theorem T000775 (X : Type u) [TopologicalSpace X] :
-    (TopologyByExample.LocalModels.Fixed false X) → (TopologyByExample.LocalModels.Fixed true X) := @rule841 X _
+    (TopologyByExample.LocalModels.Fixed false X) → (TopologyByExample.LocalModels.Fixed true X) := @rule890 X _
 
 /-- pi-Base T000776. -/
 public theorem T000776 (X : Type u) [TopologicalSpace X] :
     (TopologyByExample.LocalModels.Fixed true X) → (TopologyByExample.LocalModels.Variable true X) := @rule72 X _
 
 -- topological-manifold-implies-topological-manifold-with-boundary
-private theorem rule842 (X : Type u) [TopologicalSpace X] (h1 : TopologyByExample.LocalModels.Manifold false X) :
+private theorem rule891 (X : Type u) [TopologicalSpace X] (h1 : TopologyByExample.LocalModels.Manifold false X) :
     TopologyByExample.LocalModels.Manifold true X :=
     TopologyByExample.LocalModels.Manifold.withBoundary h1
 
 /-- pi-Base T000777. -/
 public theorem T000777 (X : Type u) [TopologicalSpace X] :
-    (TopologyByExample.LocalModels.Manifold false X) → (TopologyByExample.LocalModels.Manifold true X) := @rule842 X _
+    (TopologyByExample.LocalModels.Manifold false X) → (TopologyByExample.LocalModels.Manifold true X) := @rule891 X _
 
 -- almost-discrete-implies-hereditarily-paracompact
-private theorem rule843 (X : Type u) [TopologicalSpace X] [TopologyByExample.AlmostDiscreteSpace X] :
+private theorem rule892 (X : Type u) [TopologicalSpace X] [TopologyByExample.AlmostDiscreteSpace X] :
     TopologyByExample.HereditarilyParacompactSpace X :=
     TopologyByExample.SizeTwoGapResolutions.hereditarilyParacompactSpace_of_almostDiscrete
 
 /-- pi-Base T000778. -/
 public theorem T000778 (X : Type u) [TopologicalSpace X] :
-    (TopologyByExample.AlmostDiscreteSpace X) → (TopologyByExample.HereditarilyParacompactSpace X) := @rule843 X _
+    (TopologyByExample.AlmostDiscreteSpace X) → (TopologyByExample.HereditarilyParacompactSpace X) := @rule892 X _
 
 -- has-cofinite-topology-implies-t1
-private theorem rule844 (X : Type u) [TopologicalSpace X] [TopologyByExample.HasCofiniteTopology X] :
+private theorem rule893 (X : Type u) [TopologicalSpace X] [TopologyByExample.HasCofiniteTopology X] :
     T1Space X :=
     TopologyByExample.HasCofiniteTopology.t1
 
 /-- pi-Base T000779. -/
 public theorem T000779 (X : Type u) [TopologicalSpace X] :
-    (TopologyByExample.HasCofiniteTopology X) → (T1Space X) := @rule844 X _
+    (TopologyByExample.HasCofiniteTopology X) → (T1Space X) := @rule893 X _
 
 -- has-cofinite-topology-implies-homogeneous
-private theorem rule845 (X : Type u) [TopologicalSpace X] [TopologyByExample.HasCofiniteTopology X] :
+private theorem rule894 (X : Type u) [TopologicalSpace X] [TopologyByExample.HasCofiniteTopology X] :
     TopologyByExample.HomogeneousSpace X :=
     TopologyByExample.HasCofiniteTopology.homogeneous
 
 /-- pi-Base T000780. -/
 public theorem T000780 (X : Type u) [TopologicalSpace X] :
-    (TopologyByExample.HasCofiniteTopology X) → (TopologyByExample.HomogeneousSpace X) := @rule845 X _
+    (TopologyByExample.HasCofiniteTopology X) → (TopologyByExample.HomogeneousSpace X) := @rule894 X _
 
 -- has-cofinite-topology-not-finite-implies-not-closed-retracts
-private theorem rule846 (X : Type u) [TopologicalSpace X] [TopologyByExample.HasCofiniteTopology X] (h2 : ¬(Finite X)) :
+private theorem rule895 (X : Type u) [TopologicalSpace X] [TopologyByExample.HasCofiniteTopology X] (h2 : ¬(Finite X)) :
     ¬(TopologyByExample.ClosedRetracts X) :=
     TopologyByExample.HasCofiniteTopology.not_closed_retracts h2
 
 /-- pi-Base T000781. -/
 public theorem T000781 (X : Type u) [TopologicalSpace X] :
-    (TopologyByExample.HasCofiniteTopology X) → (¬(Finite X)) → (¬(TopologyByExample.ClosedRetracts X)) := @rule846 X _
+    (TopologyByExample.HasCofiniteTopology X) → (¬(Finite X)) → (¬(TopologyByExample.ClosedRetracts X)) := @rule895 X _
 
 -- discrete-finite-implies-has-cofinite-topology
-private theorem rule847 (X : Type u) [TopologicalSpace X] [DiscreteTopology X] [Finite X] :
+private theorem rule896 (X : Type u) [TopologicalSpace X] [DiscreteTopology X] [Finite X] :
     TopologyByExample.HasCofiniteTopology X :=
     TopologyByExample.HasCofiniteTopology.of_finite_discrete
 
 /-- pi-Base T000782. -/
 public theorem T000782 (X : Type u) [TopologicalSpace X] :
-    (DiscreteTopology X) → (Finite X) → (TopologyByExample.HasCofiniteTopology X) := @rule847 X _
+    (DiscreteTopology X) → (Finite X) → (TopologyByExample.HasCofiniteTopology X) := @rule896 X _
 
 -- has-cofinite-topology-not-finite-implies-hyperconnected
-private theorem rule848 (X : Type u) [TopologicalSpace X] [TopologyByExample.HasCofiniteTopology X] (h2 : ¬(Finite X)) :
+private theorem rule897 (X : Type u) [TopologicalSpace X] [TopologyByExample.HasCofiniteTopology X] (h2 : ¬(Finite X)) :
     PreirreducibleSpace X :=
     TopologyByExample.HasCofiniteTopology.hyperconnected h2
 
 /-- pi-Base T000783. -/
 public theorem T000783 (X : Type u) [TopologicalSpace X] :
-    (TopologyByExample.HasCofiniteTopology X) → (¬(Finite X)) → (PreirreducibleSpace X) := @rule848 X _
+    (TopologyByExample.HasCofiniteTopology X) → (¬(Finite X)) → (PreirreducibleSpace X) := @rule897 X _
 
 -- not-has-nontrivial-convergent-sequence-implies-alpha-1
-private theorem rule849 (X : Type u) [TopologicalSpace X] (h1 : ¬(TopologyByExample.HasNontrivialConvergentSequence X)) :
+private theorem rule898 (X : Type u) [TopologicalSpace X] (h1 : ¬(TopologyByExample.HasNontrivialConvergentSequence X)) :
     TopologyByExample.Alpha.Space .one X :=
     TopologyByExample.Alpha.of_no_sequence h1
 
 -- sequentially-discrete-implies-not-has-nontrivial-convergent-sequence
-private theorem rule850 (X : Type u) [TopologicalSpace X] [TopologyByExample.SequentiallyDiscreteSpace X] :
+private theorem rule899 (X : Type u) [TopologicalSpace X] [TopologyByExample.SequentiallyDiscreteSpace X] :
     ¬(TopologyByExample.HasNontrivialConvergentSequence X) :=
     TopologyByExample.CompactHausdorff.sequentiallyDiscrete_not_hasNontrivialConvergentSequence
 
@@ -8802,11 +9263,11 @@ public theorem T000784 (X : Type u) [TopologicalSpace X] :
   intro h0
   apply Classical.byContradiction
   intro h1
-  have h2 : TopologyByExample.HasNontrivialConvergentSequence X := Classical.byContradiction fun h ↦ h1 (@rule849 X _ h)
-  exact @rule850 X _ h0 h2
+  have h2 : TopologyByExample.HasNontrivialConvergentSequence X := Classical.byContradiction fun h ↦ h1 (@rule898 X _ h)
+  exact @rule899 X _ h0 h2
 
 -- anticompact-implies-no-injective-convergent-sequence
-private theorem rule851 (X : Type u) [TopologicalSpace X] [TopologyByExample.AnticompactSpace X] :
+private theorem rule900 (X : Type u) [TopologicalSpace X] [TopologyByExample.AnticompactSpace X] :
     ¬(TopologyByExample.HasNontrivialConvergentSequence X) :=
     TopologyByExample.not_hasNontrivialConvergentSequence_of_anticompactSpace
 
@@ -8816,20 +9277,20 @@ public theorem T000785 (X : Type u) [TopologicalSpace X] :
   intro h0
   apply Classical.byContradiction
   intro h1
-  have h2 : ¬(TopologyByExample.HasNontrivialConvergentSequence X) := fun h ↦ @rule851 X _ h0 h
-  exact h1 (@rule849 X _ h2)
+  have h2 : ¬(TopologyByExample.HasNontrivialConvergentSequence X) := fun h ↦ @rule900 X _ h0 h
+  exact h1 (@rule898 X _ h2)
 
 -- hereditarily-paracompact-hyperconnected-implies-noetherian
-private theorem rule852 (X : Type u) [TopologicalSpace X] [TopologyByExample.HereditarilyParacompactSpace X] [PreirreducibleSpace X] :
+private theorem rule901 (X : Type u) [TopologicalSpace X] [TopologyByExample.HereditarilyParacompactSpace X] [PreirreducibleSpace X] :
     TopologicalSpace.NoetherianSpace X :=
     TopologyByExample.noetherianSpace_of_hereditarilyParacompactSpace_of_preirreducibleSpace
 
 /-- pi-Base T000786. -/
 public theorem T000786 (X : Type u) [TopologicalSpace X] :
-    (TopologyByExample.HereditarilyParacompactSpace X) → (PreirreducibleSpace X) → (TopologicalSpace.NoetherianSpace X) := @rule852 X _
+    (TopologyByExample.HereditarilyParacompactSpace X) → (PreirreducibleSpace X) → (TopologicalSpace.NoetherianSpace X) := @rule901 X _
 
 -- functionally-hausdorff-f-space-implies-sequentially-discrete
-private theorem rule853 (X : Type u) [TopologicalSpace X] [TopologyByExample.FunctionallyHausdorffSpace X] [TopologyByExample.FSpace X] :
+private theorem rule902 (X : Type u) [TopologicalSpace X] [TopologyByExample.FunctionallyHausdorffSpace X] [TopologyByExample.FSpace X] :
     TopologyByExample.SequentiallyDiscreteSpace X :=
     Classical.byContradiction (fun hn ↦ @TopologyByExample.ForbiddenTriples.f1_1 _ _ inferInstance inferInstance hn)
 
@@ -8839,37 +9300,37 @@ public theorem T000787 (X : Type u) [TopologicalSpace X] :
   intro h0 h1
   apply Classical.byContradiction
   intro h2
-  exact h2 (@rule853 X _ h1 h0)
+  exact h2 (@rule902 X _ h1 h0)
 
 -- developable-implies-sigma-locally-finite-network
-private theorem rule854 (X : Type u) [TopologicalSpace X] [TopologyByExample.Develop.Developable X] :
+private theorem rule903 (X : Type u) [TopologicalSpace X] [TopologyByExample.Develop.Developable X] :
     TopologyByExample.SigmaLocallyFiniteNetwork X :=
     TopologyByExample.Develop.network
 
 /-- pi-Base T000788. -/
 public theorem T000788 (X : Type u) [TopologicalSpace X] :
-    (TopologyByExample.Develop.Developable X) → (TopologyByExample.SigmaLocallyFiniteNetwork X) := @rule854 X _
+    (TopologyByExample.Develop.Developable X) → (TopologyByExample.SigmaLocallyFiniteNetwork X) := @rule903 X _
 
 -- not-has-closed-point-implies-limit-point-compact
-private theorem rule855 (X : Type u) [TopologicalSpace X] (h1 : ¬(TopologyByExample.HasClosedPoint X)) :
+private theorem rule904 (X : Type u) [TopologicalSpace X] (h1 : ¬(TopologyByExample.HasClosedPoint X)) :
     ∀ s : Set X, s.Infinite → ∃ x, AccPt x (𝓟 s) :=
     TopologyByExample.limitPointCompact_of_no_closed_point h1
 
 /-- pi-Base T000789. -/
 public theorem T000789 (X : Type u) [TopologicalSpace X] :
-    (¬(TopologyByExample.HasClosedPoint X)) → (∀ s : Set X, s.Infinite → ∃ x, AccPt x (𝓟 s)) := @rule855 X _
+    (¬(TopologyByExample.HasClosedPoint X)) → (∀ s : Set X, s.Infinite → ∃ x, AccPt x (𝓟 s)) := @rule904 X _
 
 -- locally-countable-t1-implies-gdelta-points
-private theorem rule856 (X : Type u) [TopologicalSpace X] [TopologyByExample.LocallyCountableSpace X] [T1Space X] :
+private theorem rule905 (X : Type u) [TopologicalSpace X] [TopologyByExample.LocallyCountableSpace X] [T1Space X] :
     ∀ x : X, IsGδ ({x} : Set X) :=
     TopologyByExample.gdeltaPoints_of_locallyCountable
 
 /-- pi-Base T000790. -/
 public theorem T000790 (X : Type u) [TopologicalSpace X] :
-    (TopologyByExample.LocallyCountableSpace X) → (T1Space X) → (∀ x : X, IsGδ ({x} : Set X)) := @rule856 X _
+    (TopologyByExample.LocallyCountableSpace X) → (T1Space X) → (∀ x : X, IsGδ ({x} : Set X)) := @rule905 X _
 
 -- countably-compact-regular-gdelta-points-implies-first-countable
-private theorem rule857 (X : Type u) [TopologicalSpace X] [CountablyCompactSpace X] [RegularSpace X] (h3 : ∀ x : X, IsGδ ({x} : Set X)) :
+private theorem rule906 (X : Type u) [TopologicalSpace X] [CountablyCompactSpace X] [RegularSpace X] (h3 : ∀ x : X, IsGδ ({x} : Set X)) :
     FirstCountableTopology X :=
     TopologyByExample.firstCountable_of_countablyCompact_of_gdeltaPoints h3
 
@@ -8879,43 +9340,52 @@ public theorem T000791 (X : Type u) [TopologicalSpace X] :
   intro h0 h1 h2
   apply Classical.byContradiction
   intro h3
-  have h4 : ¬(RegularSpace X) := fun h ↦ h3 (@rule857 X _ h0 h h2)
+  have h4 : ¬(RegularSpace X) := fun h ↦ h3 (@rule906 X _ h0 h h2)
   exact h4 (@rule44 X _ h1)
 
 -- countable-extent-t1-gdelta-space-implies-countable-spread
-private theorem rule858 (X : Type u) [TopologicalSpace X] (h1 : ∀ s : Set X, ¬ s.Countable → ∃ x, AccPt x (𝓟 s)) [T1Space X] [TopologyByExample.GDeltaSpace X] :
+private theorem rule907 (X : Type u) [TopologicalSpace X] (h1 : ∀ s : Set X, ¬ s.Countable → ∃ x, AccPt x (𝓟 s)) [T1Space X] [TopologyByExample.GDeltaSpace X] :
     TopologyByExample.CountableSpread X :=
     TopologyByExample.GDeltaSpace.countableSpread h1
 
 /-- pi-Base T000792. -/
 public theorem T000792 (X : Type u) [TopologicalSpace X] :
-    (∀ s : Set X, ¬ s.Countable → ∃ x, AccPt x (𝓟 s)) → (T1Space X) → (TopologyByExample.GDeltaSpace X) → (TopologyByExample.CountableSpread X) := @rule858 X _
+    (∀ s : Set X, ¬ s.Countable → ∃ x, AccPt x (𝓟 s)) → (T1Space X) → (TopologyByExample.GDeltaSpace X) → (TopologyByExample.CountableSpread X) := @rule907 X _
 
 -- countable-sets-closed-implies-strongly-kc
-private theorem rule859 (X : Type u) [TopologicalSpace X] [TopologyByExample.CountableSetsClosed X] :
+private theorem rule908 (X : Type u) [TopologicalSpace X] [TopologyByExample.CountableSetsClosed X] :
     TopologyByExample.StronglyKCSpace X :=
     TopologyByExample.stronglyKC_of_countableSetsClosed
 
 /-- pi-Base T000793. -/
 public theorem T000793 (X : Type u) [TopologicalSpace X] :
-    (TopologyByExample.CountableSetsClosed X) → (TopologyByExample.StronglyKCSpace X) := @rule859 X _
+    (TopologyByExample.CountableSetsClosed X) → (TopologyByExample.StronglyKCSpace X) := @rule908 X _
+
+-- locally-orderable-totally-disconnected-regular-implies-zero-dimensional
+private theorem rule909 (X : Type u) [TopologicalSpace X] [TopologyByExample.LocallyOrderableSpace X] [TotallyDisconnectedSpace X] [RegularSpace X] :
+    ZeroDimensionalSpace X :=
+    TopologyByExample.LocallyOrderableSpace.zeroDimensional
+
+/-- pi-Base T000794. -/
+public theorem T000794 (X : Type u) [TopologicalSpace X] :
+    (TopologyByExample.LocallyOrderableSpace X) → (TotallyDisconnectedSpace X) → (RegularSpace X) → (ZeroDimensionalSpace X) := @rule909 X _
 
 -- has-cofinite-topology-implies-noetherian
-private theorem rule860 (X : Type u) [TopologicalSpace X] [TopologyByExample.HasCofiniteTopology X] :
+private theorem rule910 (X : Type u) [TopologicalSpace X] [TopologyByExample.HasCofiniteTopology X] :
     TopologicalSpace.NoetherianSpace X :=
     TopologyByExample.HasCofiniteTopology.noetherian
 
 /-- pi-Base T000795. -/
 public theorem T000795 (X : Type u) [TopologicalSpace X] :
-    (TopologyByExample.HasCofiniteTopology X) → (TopologicalSpace.NoetherianSpace X) := @rule860 X _
+    (TopologyByExample.HasCofiniteTopology X) → (TopologicalSpace.NoetherianSpace X) := @rule910 X _
 
 -- homeomorphism-fixed-point-property-has-cofinite-topology-implies-not-nondegenerate
-private theorem rule861 (X : Type u) [TopologicalSpace X] [TopologyByExample.HomeomorphismFixedPointProperty X] [TopologyByExample.HasCofiniteTopology X] :
+private theorem rule911 (X : Type u) [TopologicalSpace X] [TopologyByExample.HomeomorphismFixedPointProperty X] [TopologyByExample.HasCofiniteTopology X] :
     ¬(Nontrivial X) :=
     (fun hn ↦ @TopologyByExample.ForbiddenTriples.s11_1 _ _ inferInstance inferInstance hn)
 
 -- not-subsingleton-implies-nondegenerate
-private theorem rule862 (X : Type u) (h1 : ¬(Subsingleton X)) :
+private theorem rule912 (X : Type u) (h1 : ¬(Subsingleton X)) :
     Nontrivial X :=
     not_subsingleton_iff_nontrivial.1 ‹¬ Subsingleton X›
 
@@ -8923,39 +9393,39 @@ private theorem rule862 (X : Type u) (h1 : ¬(Subsingleton X)) :
 public theorem T000796 (X : Type u) [TopologicalSpace X] :
     (TopologyByExample.HasCofiniteTopology X) → (¬(Subsingleton X)) → (¬(TopologyByExample.FixedPointProperty X)) := by
   intro h0 h1 h2
-  have h3 : TopologyByExample.HomeomorphismFixedPointProperty X := Classical.byContradiction fun h ↦ h (@rule523 X _ h2)
-  have h4 : ¬(Nontrivial X) := fun h ↦ @rule861 X _ h3 h0 h
-  exact h4 (@rule862 X h1)
+  have h3 : TopologyByExample.HomeomorphismFixedPointProperty X := Classical.byContradiction fun h ↦ h (@rule547 X _ h2)
+  have h4 : ¬(Nontrivial X) := fun h ↦ @rule911 X _ h3 h0 h
+  exact h4 (@rule912 X h1)
 
 -- has-cofinite-topology-not-finite-implies-not-k3-space
-private theorem rule863 (X : Type u) [TopologicalSpace X] [TopologyByExample.HasCofiniteTopology X] (h2 : ¬(Finite X)) :
+private theorem rule913 (X : Type u) [TopologicalSpace X] [TopologyByExample.HasCofiniteTopology X] (h2 : ¬(Finite X)) :
     ¬(TopologyByExample.CompactTests.KThree X) :=
     TopologyByExample.HasCofiniteTopology.not_k_three h2
 
 /-- pi-Base T000797. -/
 public theorem T000797 (X : Type u) [TopologicalSpace X] :
-    (TopologyByExample.HasCofiniteTopology X) → (¬(Finite X)) → (¬(TopologyByExample.CompactTests.KThree X)) := @rule863 X _
+    (TopologyByExample.HasCofiniteTopology X) → (¬(Finite X)) → (¬(TopologyByExample.CompactTests.KThree X)) := @rule913 X _
 
 -- has-cofinite-topology-implies-w-space
-private theorem rule864 (X : Type u) [TopologicalSpace X] [TopologyByExample.HasCofiniteTopology X] :
+private theorem rule914 (X : Type u) [TopologicalSpace X] [TopologyByExample.HasCofiniteTopology X] :
     TopologyByExample.WSpace X :=
     TopologyByExample.WSpace.cofinite
 
 /-- pi-Base T000798. -/
 public theorem T000798 (X : Type u) [TopologicalSpace X] :
-    (TopologyByExample.HasCofiniteTopology X) → (TopologyByExample.WSpace X) := @rule864 X _
+    (TopologyByExample.HasCofiniteTopology X) → (TopologyByExample.WSpace X) := @rule914 X _
 
 -- has-cofinite-topology-subparacompact-implies-countable
-private theorem rule865 (X : Type u) [TopologicalSpace X] [TopologyByExample.HasCofiniteTopology X] [TopologyByExample.SubparacompactSpace X] :
+private theorem rule915 (X : Type u) [TopologicalSpace X] [TopologyByExample.HasCofiniteTopology X] [TopologyByExample.SubparacompactSpace X] :
     Countable X :=
     TopologyByExample.Refinements.countable_of_cofinite_subpara
 
 /-- pi-Base T000799. -/
 public theorem T000799 (X : Type u) [TopologicalSpace X] :
-    (TopologyByExample.HasCofiniteTopology X) → (TopologyByExample.SubparacompactSpace X) → (Countable X) := @rule865 X _
+    (TopologyByExample.HasCofiniteTopology X) → (TopologyByExample.SubparacompactSpace X) → (Countable X) := @rule915 X _
 
 -- w-space-implies-alpha-1
-private theorem rule866 (X : Type u) [TopologicalSpace X] [TopologyByExample.WSpace X] :
+private theorem rule916 (X : Type u) [TopologicalSpace X] [TopologyByExample.WSpace X] :
     TopologyByExample.Alpha.Space .one X :=
     TopologyByExample.WSpace.alpha
 
@@ -8965,40 +9435,35 @@ public theorem T000800 (X : Type u) [TopologicalSpace X] :
   intro h0
   apply Classical.byContradiction
   intro h1
-  have h2 : TopologyByExample.WSpace X := Classical.byContradiction fun h ↦ h (@rule864 X _ h0)
-  exact h1 (@rule866 X _ h2)
+  have h2 : TopologyByExample.WSpace X := Classical.byContradiction fun h ↦ h (@rule914 X _ h0)
+  exact h1 (@rule916 X _ h2)
 
 /-- pi-Base T000801. -/
 public theorem T000801 (X : Type u) [TopologicalSpace X] :
-    (SecondCountableTopology X) → (Countable X) → (R0Space X) → (TopologyByExample.Develop.Developable X) := @rule378 X _
+    (SecondCountableTopology X) → (Countable X) → (R0Space X) → (TopologyByExample.Develop.Developable X) := @rule395 X _
 
 -- basically-disconnected-normal-hausdorff-implies-punctiform
-private theorem rule867 (X : Type u) [TopologicalSpace X] [TopologyByExample.BasicallyDisconnectedSpace X] (h2 : NormalSpace X ∧ T2Space X) :
+private theorem rule917 (X : Type u) [TopologicalSpace X] [TopologyByExample.BasicallyDisconnectedSpace X] (h2 : NormalSpace X ∧ T2Space X) :
     TopologyByExample.PunctiformSpace X :=
     Classical.byContradiction (fun hn ↦ @TopologyByExample.ForbiddenTriples.T632 _ _ inferInstance h2 hn)
 
 -- compact-punctiform-implies-totally-disconnected
-private theorem rule868 (X : Type u) [TopologicalSpace X] [CompactSpace X] [TopologyByExample.PunctiformSpace X] :
+private theorem rule918 (X : Type u) [TopologicalSpace X] [CompactSpace X] [TopologyByExample.PunctiformSpace X] :
     TotallyDisconnectedSpace X :=
     TopologyByExample.compact_punctiform_totallyDisconnected
 
--- compact-t2-implies-normal
-private theorem rule869 (X : Type u) [TopologicalSpace X] [CompactSpace X] [T2Space X] :
-    NormalSpace X :=
-    inferInstance
-
 -- stonean-implies-compact
-private theorem rule870 (X : Type u) [TopologicalSpace X] (h1 : CompactSpace X ∧ T2Space X ∧ ExtremallyDisconnected X) :
+private theorem rule919 (X : Type u) [TopologicalSpace X] (h1 : CompactSpace X ∧ T2Space X ∧ ExtremallyDisconnected X) :
     CompactSpace X :=
     TopologyByExample.PropertyCombinations.Stonean.toCompact h1
 
 -- stonean-implies-extremally-disconnected
-private theorem rule871 (X : Type u) [TopologicalSpace X] (h1 : CompactSpace X ∧ T2Space X ∧ ExtremallyDisconnected X) :
+private theorem rule920 (X : Type u) [TopologicalSpace X] (h1 : CompactSpace X ∧ T2Space X ∧ ExtremallyDisconnected X) :
     ExtremallyDisconnected X :=
     TopologyByExample.PropertyCombinations.Stonean.toExtremallyDisconnected h1
 
 -- stonean-implies-t2
-private theorem rule872 (X : Type u) [TopologicalSpace X] (h1 : CompactSpace X ∧ T2Space X ∧ ExtremallyDisconnected X) :
+private theorem rule921 (X : Type u) [TopologicalSpace X] (h1 : CompactSpace X ∧ T2Space X ∧ ExtremallyDisconnected X) :
     T2Space X :=
     TopologyByExample.PropertyCombinations.Stonean.toT2 h1
 
@@ -9008,67 +9473,77 @@ public theorem T000802 (X : Type u) [TopologicalSpace X] :
   intro h0
   apply Classical.byContradiction
   intro h1
-  have h2 : CompactSpace X := Classical.byContradiction fun h ↦ h (@rule870 X _ h0)
-  have h3 : ExtremallyDisconnected X := Classical.byContradiction fun h ↦ h (@rule871 X _ h0)
-  have h4 : TopologyByExample.BasicallyDisconnectedSpace X := Classical.byContradiction fun h ↦ h (@rule784 X _ h3)
-  have h5 : T2Space X := Classical.byContradiction fun h ↦ h (@rule872 X _ h0)
-  have h6 : NormalSpace X := Classical.byContradiction fun h ↦ h (@rule869 X _ h2 h5)
-  have h7 : NormalSpace X ∧ T2Space X := Classical.byContradiction fun h ↦ h (@rule30 X _ h6 h5)
-  have h8 : TopologyByExample.PunctiformSpace X := Classical.byContradiction fun h ↦ h (@rule867 X _ h4 h7)
-  have h9 : TotallyDisconnectedSpace X := Classical.byContradiction fun h ↦ h (@rule868 X _ h2 h8)
-  exact h1 (@rule606 X _ h2 h5 h9)
+  have h2 : CompactSpace X := Classical.byContradiction fun h ↦ h (@rule919 X _ h0)
+  have h3 : ParacompactSpace X := Classical.byContradiction fun h ↦ h (@rule15 X _ h2)
+  have h4 : ExtremallyDisconnected X := Classical.byContradiction fun h ↦ h (@rule920 X _ h0)
+  have h5 : TopologyByExample.BasicallyDisconnectedSpace X := Classical.byContradiction fun h ↦ h (@rule821 X _ h4)
+  have h6 : T2Space X := Classical.byContradiction fun h ↦ h (@rule921 X _ h0)
+  have h7 : ¬(TotallyDisconnectedSpace X) := fun h ↦ h1 (@rule634 X _ h2 h6 h)
+  have h8 : ¬(TopologyByExample.PunctiformSpace X) := fun h ↦ h7 (@rule918 X _ h2 h)
+  have h9 : ¬(NormalSpace X ∧ T2Space X) := fun h ↦ h8 (@rule917 X _ h5 h)
+  have h10 : ¬(NormalSpace X) := fun h ↦ h9 (@rule30 X _ h h6)
+  exact h10 (@rule31 X _ h3 h6)
 
 /-- pi-Base T000803. -/
 public theorem T000803 (X : Type u) [TopologicalSpace X] :
-    (CompactSpace X ∧ T2Space X ∧ ExtremallyDisconnected X) → (ExtremallyDisconnected X) := @rule871 X _
+    (CompactSpace X ∧ T2Space X ∧ ExtremallyDisconnected X) → (ExtremallyDisconnected X) := @rule920 X _
+
+-- weakly-locally-compact-regular-countable-spread-implies-countable-tightness
+private theorem rule922 (X : Type u) [TopologicalSpace X] [WeaklyLocallyCompactSpace X] [RegularSpace X] [TopologyByExample.CountableSpread X] :
+    TopologyByExample.CountablyTightSpace X :=
+    TopologyByExample.CountableSpread.tight
+
+/-- pi-Base T000804. -/
+public theorem T000804 (X : Type u) [TopologicalSpace X] :
+    (WeaklyLocallyCompactSpace X) → (RegularSpace X) → (TopologyByExample.CountableSpread X) → (TopologyByExample.CountablyTightSpace X) := @rule922 X _
 
 -- compact-hereditarily-lindelof-implies-sequentially-compact
-private theorem rule873 (X : Type u) [TopologicalSpace X] [CompactSpace X] [HereditarilyLindelofSpace X] :
+private theorem rule923 (X : Type u) [TopologicalSpace X] [CompactSpace X] [HereditarilyLindelofSpace X] :
     SeqCompactSpace X :=
     TopologyByExample.SequenceLimits.compactHL
 
 /-- pi-Base T000806. -/
 public theorem T000806 (X : Type u) [TopologicalSpace X] :
-    (CompactSpace X) → (HereditarilyLindelofSpace X) → (SeqCompactSpace X) := @rule873 X _
+    (CompactSpace X) → (HereditarilyLindelofSpace X) → (SeqCompactSpace X) := @rule923 X _
 
 -- ordinal-space-hereditarily-paracompact-implies-countable
-private theorem rule874 (X : Type u) [TopologicalSpace X] [TopologyByExample.OrdinalTopologySpace X] [TopologyByExample.HereditarilyParacompactSpace X] :
+private theorem rule924 (X : Type u) [TopologicalSpace X] [TopologyByExample.OrdinalTopologySpace X] [TopologyByExample.HereditarilyParacompactSpace X] :
     Countable X :=
     TopologyByExample.OrdinalTopologySpace.countable_paracompact
 
 /-- pi-Base T000807. -/
 public theorem T000807 (X : Type u) [TopologicalSpace X] :
-    (TopologyByExample.OrdinalTopologySpace X) → (TopologyByExample.HereditarilyParacompactSpace X) → (Countable X) := @rule874 X _
+    (TopologyByExample.OrdinalTopologySpace X) → (TopologyByExample.HereditarilyParacompactSpace X) → (Countable X) := @rule924 X _
 
 -- locally-orderable-implies-alpha-1
-private theorem rule875 (X : Type u) [TopologicalSpace X] [TopologyByExample.LocallyOrderableSpace X] :
+private theorem rule925 (X : Type u) [TopologicalSpace X] [TopologyByExample.LocallyOrderableSpace X] :
     TopologyByExample.Alpha.Space .one X :=
     TopologyByExample.LocallyOrderableSpace.alphaOne
 
 /-- pi-Base T000808. -/
 public theorem T000808 (X : Type u) [TopologicalSpace X] :
-    (TopologyByExample.LocallyOrderableSpace X) → (TopologyByExample.Alpha.Space .one X) := @rule875 X _
+    (TopologyByExample.LocallyOrderableSpace X) → (TopologyByExample.Alpha.Space .one X) := @rule925 X _
 
 -- go-space-implies-alpha-1
-private theorem rule876 (X : Type u) [TopologicalSpace X] [TopologyByExample.GeneralizedOrderedSpace X] :
+private theorem rule926 (X : Type u) [TopologicalSpace X] [TopologyByExample.GeneralizedOrderedSpace X] :
     TopologyByExample.Alpha.Space .one X :=
     TopologyByExample.GeneralizedOrderedSpace.alphaOne
 
 /-- pi-Base T000809. -/
 public theorem T000809 (X : Type u) [TopologicalSpace X] :
-    (TopologyByExample.GeneralizedOrderedSpace X) → (TopologyByExample.Alpha.Space .one X) := @rule876 X _
+    (TopologyByExample.GeneralizedOrderedSpace X) → (TopologyByExample.Alpha.Space .one X) := @rule926 X _
 
 -- ordinal-space-hereditarily-realcompact-implies-countable
-private theorem rule877 (X : Type u) [TopologicalSpace X] [TopologyByExample.OrdinalTopologySpace X] [TopologyByExample.HereditarilyRealcompactSpace X] :
+private theorem rule927 (X : Type u) [TopologicalSpace X] [TopologyByExample.OrdinalTopologySpace X] [TopologyByExample.HereditarilyRealcompactSpace X] :
     Countable X :=
     TopologyByExample.OrdinalTopologySpace.countable_realcompact
 
 /-- pi-Base T000810. -/
 public theorem T000810 (X : Type u) [TopologicalSpace X] :
-    (TopologyByExample.OrdinalTopologySpace X) → (TopologyByExample.HereditarilyRealcompactSpace X) → (Countable X) := @rule877 X _
+    (TopologyByExample.OrdinalTopologySpace X) → (TopologyByExample.HereditarilyRealcompactSpace X) → (Countable X) := @rule927 X _
 
 -- noetherian-biconnected-implies-finite
-private theorem rule878 (X : Type u) [TopologicalSpace X] [TopologicalSpace.NoetherianSpace X] [TopologyByExample.BiconnectedSpace X] :
+private theorem rule928 (X : Type u) [TopologicalSpace X] [TopologicalSpace.NoetherianSpace X] [TopologyByExample.BiconnectedSpace X] :
     Finite X :=
     TopologyByExample.BiconnectedSpace.finite_of_noetherianSpace
 
@@ -9076,19 +9551,19 @@ private theorem rule878 (X : Type u) [TopologicalSpace X] [TopologicalSpace.Noet
 public theorem T000811 (X : Type u) [TopologicalSpace X] :
     (TopologicalSpace.NoetherianSpace X) → (¬(Finite X)) → (¬(TopologyByExample.BiconnectedSpace X)) := by
   intro h0 h1 h2
-  exact h1 (@rule878 X _ h0 h2)
+  exact h1 (@rule928 X _ h0 h2)
 
 -- weakly-locally-compact-para-lindelof-regular-implies-strongly-paracompact
-private theorem rule879 (X : Type u) [TopologicalSpace X] [WeaklyLocallyCompactSpace X] [TopologyByExample.ParaLindelofSpace X] [RegularSpace X] :
+private theorem rule929 (X : Type u) [TopologicalSpace X] [WeaklyLocallyCompactSpace X] [TopologyByExample.ParaLindelofSpace X] [RegularSpace X] :
     TopologyByExample.StronglyParacompactSpace X :=
     TopologyByExample.CompactHausdorff.strong_of_para_regular
 
 /-- pi-Base T000812. -/
 public theorem T000812 (X : Type u) [TopologicalSpace X] :
-    (WeaklyLocallyCompactSpace X) → (TopologyByExample.ParaLindelofSpace X) → (RegularSpace X) → (TopologyByExample.StronglyParacompactSpace X) := @rule879 X _
+    (WeaklyLocallyCompactSpace X) → (TopologyByExample.ParaLindelofSpace X) → (RegularSpace X) → (TopologyByExample.StronglyParacompactSpace X) := @rule929 X _
 
 -- sequentially-discrete-scattered-implies-anticompact
-private theorem rule880 (X : Type u) [TopologicalSpace X] [TopologyByExample.SequentiallyDiscreteSpace X] [TopologyByExample.ScatteredSpace X] :
+private theorem rule930 (X : Type u) [TopologicalSpace X] [TopologyByExample.SequentiallyDiscreteSpace X] [TopologyByExample.ScatteredSpace X] :
     TopologyByExample.AnticompactSpace X :=
     TopologyByExample.SequentiallyDiscreteSpace.anticompactSpace_of_scatteredSpace
 
@@ -9098,172 +9573,190 @@ public theorem T000813 (X : Type u) [TopologicalSpace X] :
   intro h0 h1 h2
   apply Classical.byContradiction
   intro h3
-  exact h3 (@rule880 X _ h0 h1)
+  exact h3 (@rule930 X _ h0 h1)
 
 -- indiscrete-implies-toronto
-private theorem rule881 (X : Type u) [TopologicalSpace X] [IndiscreteTopology X] :
+private theorem rule931 (X : Type u) [TopologicalSpace X] [IndiscreteTopology X] :
     TopologyByExample.TorontoSpace X :=
     TopologyByExample.TorontoSpace.of_indiscrete
 
 /-- pi-Base T000814. -/
 public theorem T000814 (X : Type u) [TopologicalSpace X] :
-    (IndiscreteTopology X) → (TopologyByExample.TorontoSpace X) := @rule881 X _
+    (IndiscreteTopology X) → (TopologyByExample.TorontoSpace X) := @rule931 X _
 
 -- toronto-not-finite-implies-not-has-cut-point
-private theorem rule882 (X : Type u) [TopologicalSpace X] [TopologyByExample.TorontoSpace X] (h2 : ¬(Finite X)) :
+private theorem rule932 (X : Type u) [TopologicalSpace X] [TopologyByExample.TorontoSpace X] (h2 : ¬(Finite X)) :
     ¬(TopologyByExample.HasCutPoint X) :=
     TopologyByExample.TorontoSpace.no_cut_point h2
 
 /-- pi-Base T000815. -/
 public theorem T000815 (X : Type u) [TopologicalSpace X] :
-    (TopologyByExample.TorontoSpace X) → (¬(Finite X)) → (¬(TopologyByExample.HasCutPoint X)) := @rule882 X _
+    (TopologyByExample.TorontoSpace X) → (¬(Finite X)) → (¬(TopologyByExample.HasCutPoint X)) := @rule932 X _
 
 -- has-cofinite-topology-implies-toronto
-private theorem rule883 (X : Type u) [TopologicalSpace X] [TopologyByExample.HasCofiniteTopology X] :
+private theorem rule933 (X : Type u) [TopologicalSpace X] [TopologyByExample.HasCofiniteTopology X] :
     TopologyByExample.TorontoSpace X :=
     TopologyByExample.HasCofiniteTopology.toronto
 
 /-- pi-Base T000816. -/
 public theorem T000816 (X : Type u) [TopologicalSpace X] :
-    (TopologyByExample.HasCofiniteTopology X) → (TopologyByExample.TorontoSpace X) := @rule883 X _
+    (TopologyByExample.HasCofiniteTopology X) → (TopologyByExample.TorontoSpace X) := @rule933 X _
 
 -- discrete-implies-toronto
-private theorem rule884 (X : Type u) [TopologicalSpace X] [DiscreteTopology X] :
+private theorem rule934 (X : Type u) [TopologicalSpace X] [DiscreteTopology X] :
     TopologyByExample.TorontoSpace X :=
     TopologyByExample.TorontoSpace.of_discrete
 
 /-- pi-Base T000817. -/
 public theorem T000817 (X : Type u) [TopologicalSpace X] :
-    (DiscreteTopology X) → (TopologyByExample.TorontoSpace X) := @rule884 X _
+    (DiscreteTopology X) → (TopologyByExample.TorontoSpace X) := @rule934 X _
 
 -- finite-implies-toronto
-private theorem rule885 (X : Type u) [TopologicalSpace X] [Finite X] :
+private theorem rule935 (X : Type u) [TopologicalSpace X] [Finite X] :
     TopologyByExample.TorontoSpace X :=
     TopologyByExample.TorontoSpace.of_finite
 
 /-- pi-Base T000818. -/
 public theorem T000818 (X : Type u) [TopologicalSpace X] :
-    (Finite X) → (TopologyByExample.TorontoSpace X) := @rule885 X _
+    (Finite X) → (TopologyByExample.TorontoSpace X) := @rule935 X _
 
 -- toronto-not-t1-not-finite-implies-hereditarily-connected
-private theorem rule886 (X : Type u) [TopologicalSpace X] [TopologyByExample.TorontoSpace X] (h2 : ¬(T1Space X)) (h3 : ¬(Finite X)) :
+private theorem rule936 (X : Type u) [TopologicalSpace X] [TopologyByExample.TorontoSpace X] (h2 : ¬(T1Space X)) (h3 : ¬(Finite X)) :
     TopologyByExample.HereditarilyConnectedSpace X :=
     TopologyByExample.TorontoSpace.hereditarilyConnected_of_not_t1 h2 h3
 
 /-- pi-Base T000819. -/
 public theorem T000819 (X : Type u) [TopologicalSpace X] :
-    (TopologyByExample.TorontoSpace X) → (¬(T1Space X)) → (¬(Finite X)) → (TopologyByExample.HereditarilyConnectedSpace X) := @rule886 X _
+    (TopologyByExample.TorontoSpace X) → (¬(T1Space X)) → (¬(Finite X)) → (TopologyByExample.HereditarilyConnectedSpace X) := @rule936 X _
+
+-- regular-first-countable-sigma-locally-finite-k-network-implies-pseudometrizable
+private theorem rule937 (X : Type u) [TopologicalSpace X] [RegularSpace X] [FirstCountableTopology X] [TopologyByExample.SigmaLocallyFiniteKNetwork X] :
+    TopologicalSpace.PseudoMetrizableSpace X :=
+    TopologyByExample.NetworkMetric.pseudo
+
+/-- pi-Base T000820. -/
+public theorem T000820 (X : Type u) [TopologicalSpace X] :
+    (RegularSpace X) → (FirstCountableTopology X) → (TopologyByExample.SigmaLocallyFiniteKNetwork X) → (TopologicalSpace.PseudoMetrizableSpace X) := @rule937 X _
 
 -- ordinal-space-fully-t4-implies-sigma-compact
-private theorem rule887 (X : Type u) [TopologicalSpace X] [TopologyByExample.OrdinalTopologySpace X] [TopologyByExample.FullyT4Space X] :
+private theorem rule938 (X : Type u) [TopologicalSpace X] [TopologyByExample.OrdinalTopologySpace X] [TopologyByExample.FullyT4Space X] :
     SigmaCompactSpace X :=
     TopologyByExample.OrdinalTopologySpace.sigmaCompact
 
 /-- pi-Base T000821. -/
 public theorem T000821 (X : Type u) [TopologicalSpace X] :
-    (TopologyByExample.OrdinalTopologySpace X) → (TopologyByExample.FullyT4Space X) → (SigmaCompactSpace X) := @rule887 X _
+    (TopologyByExample.OrdinalTopologySpace X) → (TopologyByExample.FullyT4Space X) → (SigmaCompactSpace X) := @rule938 X _
+
+-- go-space-implies-strongly-collectionwise-normal
+private theorem rule939 (X : Type u) [TopologicalSpace X] [TopologyByExample.GeneralizedOrderedSpace X] :
+    TopologyByExample.StronglyCollectionwiseNormalSpace X :=
+    TopologyByExample.LocallyOrderableSpace.strongCollectionwise
+
+/-- pi-Base T000822. -/
+public theorem T000822 (X : Type u) [TopologicalSpace X] :
+    (TopologyByExample.GeneralizedOrderedSpace X) → (TopologyByExample.StronglyCollectionwiseNormalSpace X) := @rule939 X _
 
 -- finitely-many-open-sets-t0-implies-finite
-private theorem rule888 (X : Type u) [TopologicalSpace X] (h1 : Finite (TopologicalSpace.Opens X)) [T0Space X] :
+private theorem rule940 (X : Type u) [TopologicalSpace X] (h1 : Finite (TopologicalSpace.Opens X)) [T0Space X] :
     Finite X :=
     TopologyByExample.FiniteOpens.finite h1
 
 /-- pi-Base T000823. -/
 public theorem T000823 (X : Type u) [TopologicalSpace X] :
-    (Finite (TopologicalSpace.Opens X)) → (T0Space X) → (Finite X) := @rule888 X _
+    (Finite (TopologicalSpace.Opens X)) → (T0Space X) → (Finite X) := @rule940 X _
 
 -- artinian-t1-implies-finite
-private theorem rule889 (X : Type u) [TopologicalSpace X] [TopologyByExample.ArtinianSpace X] [T1Space X] :
+private theorem rule941 (X : Type u) [TopologicalSpace X] [TopologyByExample.ArtinianSpace X] [T1Space X] :
     Finite X :=
     TopologyByExample.ArtinianSpace.finite
 
 /-- pi-Base T000824. -/
 public theorem T000824 (X : Type u) [TopologicalSpace X] :
-    (TopologyByExample.ArtinianSpace X) → (T1Space X) → (Finite X) := @rule889 X _
+    (TopologyByExample.ArtinianSpace X) → (T1Space X) → (Finite X) := @rule941 X _
 
 -- finitely-many-open-sets-implies-artinian
-private theorem rule890 (X : Type u) [TopologicalSpace X] (h1 : Finite (TopologicalSpace.Opens X)) :
+private theorem rule942 (X : Type u) [TopologicalSpace X] (h1 : Finite (TopologicalSpace.Opens X)) :
     TopologyByExample.ArtinianSpace X :=
     TopologyByExample.FiniteOpens.artinian h1
 
 /-- pi-Base T000825. -/
 public theorem T000825 (X : Type u) [TopologicalSpace X] :
-    (Finite (TopologicalSpace.Opens X)) → (TopologyByExample.ArtinianSpace X) := @rule890 X _
+    (Finite (TopologicalSpace.Opens X)) → (TopologyByExample.ArtinianSpace X) := @rule942 X _
 
 -- artinian-implies-alexandrov
-private theorem rule891 (X : Type u) [TopologicalSpace X] [TopologyByExample.ArtinianSpace X] :
+private theorem rule943 (X : Type u) [TopologicalSpace X] [TopologyByExample.ArtinianSpace X] :
     AlexandrovDiscrete X :=
     TopologyByExample.ArtinianSpace.alexandrov
 
 /-- pi-Base T000826. -/
 public theorem T000826 (X : Type u) [TopologicalSpace X] :
-    (TopologyByExample.ArtinianSpace X) → (AlexandrovDiscrete X) := @rule891 X _
+    (TopologyByExample.ArtinianSpace X) → (AlexandrovDiscrete X) := @rule943 X _
 
 -- artinian-almost-discrete-implies-finite
-private theorem rule892 (X : Type u) [TopologicalSpace X] [TopologyByExample.ArtinianSpace X] [TopologyByExample.AlmostDiscreteSpace X] :
+private theorem rule944 (X : Type u) [TopologicalSpace X] [TopologyByExample.ArtinianSpace X] [TopologyByExample.AlmostDiscreteSpace X] :
     Finite X :=
     TopologyByExample.ArtinianSpace.finite_of_almostDiscrete
 
 /-- pi-Base T000827. -/
 public theorem T000827 (X : Type u) [TopologicalSpace X] :
-    (TopologyByExample.ArtinianSpace X) → (TopologyByExample.AlmostDiscreteSpace X) → (Finite X) := @rule892 X _
+    (TopologyByExample.ArtinianSpace X) → (TopologyByExample.AlmostDiscreteSpace X) → (Finite X) := @rule944 X _
 
 -- artinian-implies-limit-point-compact
-private theorem rule893 (X : Type u) [TopologicalSpace X] [TopologyByExample.ArtinianSpace X] :
+private theorem rule945 (X : Type u) [TopologicalSpace X] [TopologyByExample.ArtinianSpace X] :
     ∀ s : Set X, s.Infinite → ∃ x, AccPt x (𝓟 s) :=
     TopologyByExample.ArtinianSpace.limitPointCompact
 
 /-- pi-Base T000828. -/
 public theorem T000828 (X : Type u) [TopologicalSpace X] :
-    (TopologyByExample.ArtinianSpace X) → (∀ s : Set X, s.Infinite → ∃ x, AccPt x (𝓟 s)) := @rule893 X _
+    (TopologyByExample.ArtinianSpace X) → (∀ s : Set X, s.Infinite → ∃ x, AccPt x (𝓟 s)) := @rule945 X _
 
 -- artinian-has-dispersion-point-implies-finite
-private theorem rule894 (X : Type u) [TopologicalSpace X] [TopologyByExample.ArtinianSpace X] [TopologyByExample.HasDispersionPoint X] :
+private theorem rule946 (X : Type u) [TopologicalSpace X] [TopologyByExample.ArtinianSpace X] [TopologyByExample.HasDispersionPoint X] :
     Finite X :=
     TopologyByExample.ArtinianSpace.finite_of_dispersion
 
 /-- pi-Base T000829. -/
 public theorem T000829 (X : Type u) [TopologicalSpace X] :
-    (TopologyByExample.ArtinianSpace X) → (TopologyByExample.HasDispersionPoint X) → (Finite X) := @rule894 X _
+    (TopologyByExample.ArtinianSpace X) → (TopologyByExample.HasDispersionPoint X) → (Finite X) := @rule946 X _
 
 -- artinian-partition-topology-implies-compact
-private theorem rule895 (X : Type u) [TopologicalSpace X] [TopologyByExample.ArtinianSpace X] [TopologyByExample.PartitionTopologySpace X] :
+private theorem rule947 (X : Type u) [TopologicalSpace X] [TopologyByExample.ArtinianSpace X] [TopologyByExample.PartitionTopologySpace X] :
     CompactSpace X :=
     TopologyByExample.PartitionTopologySpace.compact_of_artinian
 
 /-- pi-Base T000830. -/
 public theorem T000830 (X : Type u) [TopologicalSpace X] :
-    (TopologyByExample.ArtinianSpace X) → (TopologyByExample.PartitionTopologySpace X) → (CompactSpace X) := @rule895 X _
+    (TopologyByExample.ArtinianSpace X) → (TopologyByExample.PartitionTopologySpace X) → (CompactSpace X) := @rule947 X _
 
 -- artinian-t0-implies-scattered
-private theorem rule896 (X : Type u) [TopologicalSpace X] [TopologyByExample.ArtinianSpace X] [T0Space X] :
+private theorem rule948 (X : Type u) [TopologicalSpace X] [TopologyByExample.ArtinianSpace X] [T0Space X] :
     TopologyByExample.ScatteredSpace X :=
     TopologyByExample.ArtinianSpace.scattered
 
 /-- pi-Base T000831. -/
 public theorem T000831 (X : Type u) [TopologicalSpace X] :
-    (TopologyByExample.ArtinianSpace X) → (T0Space X) → (TopologyByExample.ScatteredSpace X) := @rule896 X _
+    (TopologyByExample.ArtinianSpace X) → (T0Space X) → (TopologyByExample.ScatteredSpace X) := @rule948 X _
 
 -- artinian-implies-hereditarily-separable
-private theorem rule897 (X : Type u) [TopologicalSpace X] [TopologyByExample.ArtinianSpace X] :
+private theorem rule949 (X : Type u) [TopologicalSpace X] [TopologyByExample.ArtinianSpace X] :
     TopologyByExample.HereditarilySeparableSpace X :=
     TopologyByExample.ArtinianSpace.hereditarilySeparable
 
 /-- pi-Base T000832. -/
 public theorem T000832 (X : Type u) [TopologicalSpace X] :
-    (TopologyByExample.ArtinianSpace X) → (TopologyByExample.HereditarilySeparableSpace X) := @rule897 X _
+    (TopologyByExample.ArtinianSpace X) → (TopologyByExample.HereditarilySeparableSpace X) := @rule949 X _
 
 -- closed-discrete-continuum-implies-not-countable-extent
-private theorem rule898 (X : Type u) [TopologicalSpace X] (h1 : ∃ s : Set X, IsClosed s ∧ IsDiscrete s ∧ Cardinal.continuum ≤ Cardinal.mk s) :
+private theorem rule950 (X : Type u) [TopologicalSpace X] (h1 : ∃ s : Set X, IsClosed s ∧ IsDiscrete s ∧ Cardinal.continuum ≤ Cardinal.mk s) :
     ¬(∀ s : Set X, ¬ s.Countable → ∃ x, AccPt x (𝓟 s)) :=
     TopologyByExample.not_countableExtent_of_exists_closed_discrete_continuum_le h1
 
 /-- pi-Base T000833. -/
 public theorem T000833 (X : Type u) [TopologicalSpace X] :
-    (∃ s : Set X, IsClosed s ∧ IsDiscrete s ∧ Cardinal.continuum ≤ Cardinal.mk s) → (¬(∀ s : Set X, ¬ s.Countable → ∃ x, AccPt x (𝓟 s))) := @rule898 X _
+    (∃ s : Set X, IsClosed s ∧ IsDiscrete s ∧ Cardinal.continuum ≤ Cardinal.mk s) → (¬(∀ s : Set X, ¬ s.Countable → ∃ x, AccPt x (𝓟 s))) := @rule950 X _
 
 -- cardinality-less-than-c-implies-not-closed-discrete-continuum
-private theorem rule899 (X : Type u) [TopologicalSpace X] (h1 : Cardinal.mk X < Cardinal.continuum) :
+private theorem rule951 (X : Type u) [TopologicalSpace X] (h1 : Cardinal.mk X < Cardinal.continuum) :
     ¬(∃ s : Set X, IsClosed s ∧ IsDiscrete s ∧ Cardinal.continuum ≤ Cardinal.mk s) :=
     TopologyByExample.SizeTwoGapResolutions.not_closedDiscreteContinuum_of_cardinalityLessThanContinuum h1
 
@@ -9271,53 +9764,53 @@ private theorem rule899 (X : Type u) [TopologicalSpace X] (h1 : Cardinal.mk X < 
 public theorem T000834 (X : Type u) [TopologicalSpace X] :
     (∃ s : Set X, IsClosed s ∧ IsDiscrete s ∧ Cardinal.continuum ≤ Cardinal.mk s) → (¬(Cardinal.mk X < Cardinal.continuum)) := by
   intro h0 h1
-  exact @rule899 X _ h1 h0
+  exact @rule951 X _ h1 h0
 
 -- discrete-not-cardinality-less-than-c-implies-closed-discrete-continuum
-private theorem rule900 (X : Type u) [TopologicalSpace X] [DiscreteTopology X] (h2 : ¬(Cardinal.mk X < Cardinal.continuum)) :
+private theorem rule952 (X : Type u) [TopologicalSpace X] [DiscreteTopology X] (h2 : ¬(Cardinal.mk X < Cardinal.continuum)) :
     ∃ s : Set X, IsClosed s ∧ IsDiscrete s ∧ Cardinal.continuum ≤ Cardinal.mk s :=
     TopologyByExample.closedDiscreteContinuum_of_large_discrete h2
 
 /-- pi-Base T000835. -/
 public theorem T000835 (X : Type u) [TopologicalSpace X] :
-    (DiscreteTopology X) → (¬(Cardinal.mk X < Cardinal.continuum)) → (∃ s : Set X, IsClosed s ∧ IsDiscrete s ∧ Cardinal.continuum ≤ Cardinal.mk s) := @rule900 X _
+    (DiscreteTopology X) → (¬(Cardinal.mk X < Cardinal.continuum)) → (∃ s : Set X, IsClosed s ∧ IsDiscrete s ∧ Cardinal.continuum ≤ Cardinal.mk s) := @rule952 X _
 
 -- jones-lemma-implies-not-normal
-private theorem rule901 (X : Type u) [TopologicalSpace X] [TopologicalSpace.SeparableSpace X] (h2 : ∃ s : Set X, IsClosed s ∧ IsDiscrete s ∧ Cardinal.continuum ≤ Cardinal.mk s) :
+private theorem rule953 (X : Type u) [TopologicalSpace X] [TopologicalSpace.SeparableSpace X] (h2 : ∃ s : Set X, IsClosed s ∧ IsDiscrete s ∧ Cardinal.continuum ≤ Cardinal.mk s) :
     ¬(NormalSpace X) :=
     TopologyByExample.not_normalSpace_of_exists_closed_discrete_continuum_le h2
 
 /-- pi-Base T000836. -/
 public theorem T000836 (X : Type u) [TopologicalSpace X] :
-    (TopologicalSpace.SeparableSpace X) → (∃ s : Set X, IsClosed s ∧ IsDiscrete s ∧ Cardinal.continuum ≤ Cardinal.mk s) → (¬(NormalSpace X)) := @rule901 X _
+    (TopologicalSpace.SeparableSpace X) → (∃ s : Set X, IsClosed s ∧ IsDiscrete s ∧ Cardinal.continuum ≤ Cardinal.mk s) → (¬(NormalSpace X)) := @rule953 X _
 
 -- artinian-implies-quasi-sober
-private theorem rule902 (X : Type u) [TopologicalSpace X] [TopologyByExample.ArtinianSpace X] :
+private theorem rule954 (X : Type u) [TopologicalSpace X] [TopologyByExample.ArtinianSpace X] :
     QuasiSober X :=
     TopologyByExample.ArtinianSpace.quasiSober
 
 -- compact-t0-nonempty-implies-has-closed-point
-private theorem rule903 (X : Type u) [TopologicalSpace X] [CompactSpace X] [T0Space X] [Nonempty X] :
+private theorem rule955 (X : Type u) [TopologicalSpace X] [CompactSpace X] [T0Space X] [Nonempty X] :
     TopologyByExample.HasClosedPoint X :=
     TopologyByExample.hasClosedPoint_of_compactSpace_t0Space
 
 -- contractible-implies-rationally-acyclic
-private theorem rule904 (X : Type u) [TopologicalSpace X] [ContractibleSpace X] :
+private theorem rule956 (X : Type u) [TopologicalSpace X] [ContractibleSpace X] :
     TopologyByExample.RationallyAcyclicSpace X :=
     TopologyByExample.CWComplexes.contractible_rationallyAcyclic
 
 -- quasi-sober-implies-well-filtered
-private theorem rule905 (X : Type u) [TopologicalSpace X] [QuasiSober X] :
+private theorem rule957 (X : Type u) [TopologicalSpace X] [QuasiSober X] :
     TopologyByExample.WellFilteredSpace X :=
     TopologyByExample.SatF.wellFilteredSpace_of_quasiSober
 
 -- ultraconnected-closed-point-d-space-implies-fixed-point-property
-private theorem rule906 (X : Type u) [TopologicalSpace X] [TopologyByExample.UltraconnectedSpace X] [TopologyByExample.HasClosedPoint X] [TopologyByExample.DSpace X] :
+private theorem rule958 (X : Type u) [TopologicalSpace X] [TopologyByExample.UltraconnectedSpace X] [TopologyByExample.HasClosedPoint X] [TopologyByExample.DSpace X] :
     TopologyByExample.FixedPointProperty X :=
     TopologyByExample.SpecializationContractions.ultraconnected_closedPoint_fixedPoint
 
 -- well-filtered-t0-implies-d-space
-private theorem rule907 (X : Type u) [TopologicalSpace X] [T0Space X] [TopologyByExample.WellFilteredSpace X] :
+private theorem rule959 (X : Type u) [TopologicalSpace X] [T0Space X] [TopologyByExample.WellFilteredSpace X] :
     TopologyByExample.DSpace X :=
     TopologyByExample.dSpace_of_wellFilteredSpace
 
@@ -9327,80 +9820,89 @@ public theorem T000837 (X : Type u) [TopologicalSpace X] :
   intro h0 h1 h2
   apply Classical.byContradiction
   intro h3
-  have h4 : QuasiSober X := Classical.byContradiction fun h ↦ h (@rule902 X _ h0)
-  have h5 : CompactSpace X := Classical.byContradiction fun h ↦ h (@rule691 X _ h1)
-  have h6 : ContractibleSpace X := Classical.byContradiction fun h ↦ h (@rule692 X _ h1)
-  have h7 : TopologyByExample.AcyclicSpace X := Classical.byContradiction fun h ↦ h (@rule671 X _ h6)
-  have h8 : PreconnectedSpace X := Classical.byContradiction fun h ↦ h (@rule669 X _ h7)
-  have h9 : TopologyByExample.RationallyAcyclicSpace X := Classical.byContradiction fun h ↦ h (@rule904 X _ h6)
-  have h10 : ¬(TopologyByExample.CWComplexSpace X) := fun h ↦ h3 (@rule672 X _ h h5 h9)
-  have h11 : ¬(DiscreteTopology X) := fun h ↦ h10 (@rule267 X _ h)
-  have h12 : ¬(TotallyDisconnectedSpace X) := fun h ↦ h11 (@rule305 X _ h8 h)
-  have h13 : TopologyByExample.UltraconnectedSpace X := Classical.byContradiction fun h ↦ h (@rule688 X _ h1)
-  have h14 : TopologyByExample.UltraparacompactSpace X := Classical.byContradiction fun h ↦ h (@rule689 X _ h1)
-  have h15 : ¬(TopologyByExample.LocalModels.Variable true X) := fun h ↦ h12 (@rule736 X _ h h14)
+  have h4 : QuasiSober X := Classical.byContradiction fun h ↦ h (@rule954 X _ h0)
+  have h5 : CompactSpace X := Classical.byContradiction fun h ↦ h (@rule722 X _ h1)
+  have h6 : ContractibleSpace X := Classical.byContradiction fun h ↦ h (@rule723 X _ h1)
+  have h7 : TopologyByExample.AcyclicSpace X := Classical.byContradiction fun h ↦ h (@rule700 X _ h6)
+  have h8 : PreconnectedSpace X := Classical.byContradiction fun h ↦ h (@rule698 X _ h7)
+  have h9 : TopologyByExample.RationallyAcyclicSpace X := Classical.byContradiction fun h ↦ h (@rule956 X _ h6)
+  have h10 : ¬(TopologyByExample.CWComplexSpace X) := fun h ↦ h3 (@rule701 X _ h h5 h9)
+  have h11 : ¬(DiscreteTopology X) := fun h ↦ h10 (@rule271 X _ h)
+  have h12 : ¬(TotallyDisconnectedSpace X) := fun h ↦ h11 (@rule309 X _ h8 h)
+  have h13 : TopologyByExample.UltraconnectedSpace X := Classical.byContradiction fun h ↦ h (@rule719 X _ h1)
+  have h14 : TopologyByExample.UltraparacompactSpace X := Classical.byContradiction fun h ↦ h (@rule720 X _ h1)
+  have h15 : ¬(TopologyByExample.LocalModels.Variable true X) := fun h ↦ h12 (@rule767 X _ h h14)
   have h16 : ¬(TopologyByExample.LocalModels.Fixed true X) := fun h ↦ h15 (@rule72 X _ h)
   have h17 : ¬(TopologyByExample.LocalModels.Charts X (Set.Ici (0 : ℝ))) := fun h ↦ h16 (@rule68 X _ h)
   have h18 : ¬(TopologyByExample.LocalModels.Charts X ℝ) := fun h ↦ h17 (@rule73 X _ h)
   have h19 : ¬(IsEmpty X) := fun h ↦ h18 (@rule61 X _ h)
-  have h20 : TopologyByExample.HasClosedPoint X := Classical.byContradiction fun h ↦ h (@rule903 X _ h5 h2 (not_isEmpty_iff.mp h19))
-  have h21 : TopologyByExample.WellFilteredSpace X := Classical.byContradiction fun h ↦ h (@rule905 X _ h4)
-  have h22 : ¬(TopologyByExample.DSpace X) := fun h ↦ h3 (@rule906 X _ h13 h20 h)
-  exact h22 (@rule907 X _ h2 h21)
+  have h20 : TopologyByExample.HasClosedPoint X := Classical.byContradiction fun h ↦ h (@rule955 X _ h5 h2 (not_isEmpty_iff.mp h19))
+  have h21 : TopologyByExample.WellFilteredSpace X := Classical.byContradiction fun h ↦ h (@rule957 X _ h4)
+  have h22 : ¬(TopologyByExample.DSpace X) := fun h ↦ h3 (@rule958 X _ h13 h20 h)
+  exact h22 (@rule959 X _ h2 h21)
 
 -- jones-lemma-implies-not-countably-paracompact
-private theorem rule908 (X : Type u) [TopologicalSpace X] [TopologicalSpace.SeparableSpace X] (h2 : ∃ s : Set X, IsClosed s ∧ IsDiscrete s ∧ Cardinal.continuum ≤ Cardinal.mk s) :
+private theorem rule960 (X : Type u) [TopologicalSpace X] [TopologicalSpace.SeparableSpace X] (h2 : ∃ s : Set X, IsClosed s ∧ IsDiscrete s ∧ Cardinal.continuum ≤ Cardinal.mk s) :
     ¬(TopologyByExample.CountablyParacompactSpace X) :=
     TopologyByExample.not_countablyParacompactSpace_of_exists_closed_discrete_continuum_le h2
 
 /-- pi-Base T000838. -/
 public theorem T000838 (X : Type u) [TopologicalSpace X] :
-    (TopologicalSpace.SeparableSpace X) → (∃ s : Set X, IsClosed s ∧ IsDiscrete s ∧ Cardinal.continuum ≤ Cardinal.mk s) → (¬(TopologyByExample.CountablyParacompactSpace X)) := @rule908 X _
+    (TopologicalSpace.SeparableSpace X) → (∃ s : Set X, IsClosed s ∧ IsDiscrete s ∧ Cardinal.continuum ≤ Cardinal.mk s) → (¬(TopologyByExample.CountablyParacompactSpace X)) := @rule960 X _
 
 -- locally-orderable-implies-radial
-private theorem rule909 (X : Type u) [TopologicalSpace X] [TopologyByExample.LocallyOrderableSpace X] :
+private theorem rule961 (X : Type u) [TopologicalSpace X] [TopologyByExample.LocallyOrderableSpace X] :
     TopologyByExample.RadialSpace X :=
     TopologyByExample.LocallyOrderableSpace.radial
 
 /-- pi-Base T000839. -/
 public theorem T000839 (X : Type u) [TopologicalSpace X] :
-    (TopologyByExample.LocallyOrderableSpace X) → (TopologyByExample.RadialSpace X) := @rule909 X _
+    (TopologyByExample.LocallyOrderableSpace X) → (TopologyByExample.RadialSpace X) := @rule961 X _
 
 -- weakly-first-countable-implies-sequential
-private theorem rule910 (X : Type u) [TopologicalSpace X] [TopologyByExample.RadialMore.Weak X] :
+private theorem rule962 (X : Type u) [TopologicalSpace X] [TopologyByExample.RadialMore.Weak X] :
     SequentialSpace X :=
     TopologyByExample.RadialMore.sequential
 
 /-- pi-Base T000840. -/
 public theorem T000840 (X : Type u) [TopologicalSpace X] :
-    (TopologyByExample.RadialMore.Weak X) → (SequentialSpace X) := @rule910 X _
+    (TopologyByExample.RadialMore.Weak X) → (SequentialSpace X) := @rule962 X _
 
 -- toronto-closed-discrete-continuum-cardinality-c-implies-discrete
-private theorem rule911 (X : Type u) [TopologicalSpace X] [TopologyByExample.TorontoSpace X] (h2 : ∃ s : Set X, IsClosed s ∧ IsDiscrete s ∧ Cardinal.continuum ≤ Cardinal.mk s) (h3 : Cardinal.mk X = Cardinal.continuum) :
+private theorem rule963 (X : Type u) [TopologicalSpace X] [TopologyByExample.TorontoSpace X] (h2 : ∃ s : Set X, IsClosed s ∧ IsDiscrete s ∧ Cardinal.continuum ≤ Cardinal.mk s) (h3 : Cardinal.mk X = Cardinal.continuum) :
     DiscreteTopology X :=
     TopologyByExample.TorontoSpace.discrete_of_continuum h2 h3
 
 /-- pi-Base T000841. -/
 public theorem T000841 (X : Type u) [TopologicalSpace X] :
-    (TopologyByExample.TorontoSpace X) → (∃ s : Set X, IsClosed s ∧ IsDiscrete s ∧ Cardinal.continuum ≤ Cardinal.mk s) → (Cardinal.mk X = Cardinal.continuum) → (DiscreteTopology X) := @rule911 X _
+    (TopologyByExample.TorontoSpace X) → (∃ s : Set X, IsClosed s ∧ IsDiscrete s ∧ Cardinal.continuum ≤ Cardinal.mk s) → (Cardinal.mk X = Cardinal.continuum) → (DiscreteTopology X) := @rule963 X _
+
+-- locally-euclidean-half-space-connected-implies-locally-n-euclidean-half-space
+private theorem rule964 (X : Type u) [TopologicalSpace X] (h1 : TopologyByExample.LocalModels.Variable true X) [PreconnectedSpace X] :
+    TopologyByExample.LocalModels.Fixed true X :=
+    TopologyByExample.LocalModels.fixedConnectedBoundary h1
+
+/-- pi-Base T000842. -/
+public theorem T000842 (X : Type u) [TopologicalSpace X] :
+    (TopologyByExample.LocalModels.Variable true X) → (PreconnectedSpace X) → (TopologyByExample.LocalModels.Fixed true X) := @rule964 X _
 
 -- toronto-not-countable-spread-cardinality-aleph-one-implies-discrete
-private theorem rule912 (X : Type u) [TopologicalSpace X] [TopologyByExample.TorontoSpace X] (h2 : ¬(TopologyByExample.CountableSpread X)) (h3 : Cardinal.mk X = Cardinal.aleph 1) :
+private theorem rule965 (X : Type u) [TopologicalSpace X] [TopologyByExample.TorontoSpace X] (h2 : ¬(TopologyByExample.CountableSpread X)) (h3 : Cardinal.mk X = Cardinal.aleph 1) :
     DiscreteTopology X :=
     TopologyByExample.TorontoSpace.discrete_of_uncountable_spread h2 h3
 
 /-- pi-Base T000843. -/
 public theorem T000843 (X : Type u) [TopologicalSpace X] :
-    (TopologyByExample.TorontoSpace X) → (¬(TopologyByExample.CountableSpread X)) → (Cardinal.mk X = Cardinal.aleph 1) → (DiscreteTopology X) := @rule912 X _
+    (TopologyByExample.TorontoSpace X) → (¬(TopologyByExample.CountableSpread X)) → (Cardinal.mk X = Cardinal.aleph 1) → (DiscreteTopology X) := @rule965 X _
 
 -- toronto-almost-discrete-implies-finite
-private theorem rule913 (X : Type u) [TopologicalSpace X] [TopologyByExample.TorontoSpace X] [TopologyByExample.AlmostDiscreteSpace X] :
+private theorem rule966 (X : Type u) [TopologicalSpace X] [TopologyByExample.TorontoSpace X] [TopologyByExample.AlmostDiscreteSpace X] :
     Finite X :=
     TopologyByExample.TorontoSpace.finite_of_almostDiscrete
 
 /-- pi-Base T000844. -/
 public theorem T000844 (X : Type u) [TopologicalSpace X] :
-    (TopologyByExample.TorontoSpace X) → (TopologyByExample.AlmostDiscreteSpace X) → (Finite X) := @rule913 X _
+    (TopologyByExample.TorontoSpace X) → (TopologyByExample.AlmostDiscreteSpace X) → (Finite X) := @rule966 X _
 
 /-- pi-Base T000845. -/
 public theorem T000845 (X : Type u) [TopologicalSpace X] :
@@ -9408,10 +9910,19 @@ public theorem T000845 (X : Type u) [TopologicalSpace X] :
   intro h0 h1 h2
   apply Classical.byContradiction
   intro h3
-  have h4 : SequentialSpace X := Classical.byContradiction fun h ↦ h (@rule244 X _ h1)
-  have h5 : TopologyByExample.ClosedRetracts X := Classical.byContradiction fun h ↦ h (@rule729 X _ h4 h2)
+  have h4 : SequentialSpace X := Classical.byContradiction fun h ↦ h (@rule247 X _ h1)
+  have h5 : TopologyByExample.ClosedRetracts X := Classical.byContradiction fun h ↦ h (@rule759 X _ h4 h2)
   have h6 : T1Space X := Classical.byContradiction fun h ↦ h (@rule42 X _ h5)
-  exact h3 (@rule730 X _ h6 h0 h1 h2)
+  exact h3 (@rule760 X _ h6 h0 h1 h2)
+
+-- locally-orderable-locally-path-connected-not-has-isolated-point-implies-locally-half-line
+private theorem rule967 (X : Type u) [TopologicalSpace X] [TopologyByExample.LocallyOrderableSpace X] [LocallyPathConnectedSpace X] (h3 : ¬(TopologyByExample.HasIsolatedPoint X)) :
+    TopologyByExample.LocalModels.Charts X (Set.Ici (0 : ℝ)) :=
+    TopologyByExample.LocallyOrderableSpace.pathHalfLine h3
+
+/-- pi-Base T000846. -/
+public theorem T000846 (X : Type u) [TopologicalSpace X] :
+    (TopologyByExample.LocallyOrderableSpace X) → (LocallyPathConnectedSpace X) → (¬(TopologyByExample.HasIsolatedPoint X)) → (TopologyByExample.LocalModels.Charts X (Set.Ici (0 : ℝ))) := @rule967 X _
 
 /-- pi-Base T000847. -/
 public theorem T000847 (X : Type u) [TopologicalSpace X] :
@@ -9422,103 +9933,103 @@ public theorem T000848 (X : Type u) [TopologicalSpace X] :
     (AlexandrovDiscrete X) → (TopologyByExample.LocalHomotopy.LocalContractible (X)) := @rule56 X _
 
 -- totally-path-disconnected-implies-semilocally-simply-connected
-private theorem rule914 (X : Type u) [TopologicalSpace X] [TopologyByExample.TotallyPathDisconnectedSpace X] :
+private theorem rule968 (X : Type u) [TopologicalSpace X] [TopologyByExample.TotallyPathDisconnectedSpace X] :
     TopologyByExample.LocalHomotopy.SemiSimple (X) :=
     TopologyByExample.LocalHomotopy.semiSimple_of_disconnected
 
 /-- pi-Base T000849. -/
 public theorem T000849 (X : Type u) [TopologicalSpace X] :
-    (TopologyByExample.TotallyPathDisconnectedSpace X) → (TopologyByExample.LocalHomotopy.SemiSimple (X)) := @rule914 X _
+    (TopologyByExample.TotallyPathDisconnectedSpace X) → (TopologyByExample.LocalHomotopy.SemiSimple (X)) := @rule968 X _
 
 -- linearly-orderable-path-connected-implies-unique-path-class
-private theorem rule915 (X : Type u) [TopologicalSpace X] (h1 : ∃ o : LinearOrder X, @OrderTopology X _ o.toPreorder) [TopologyByExample.PathPreconnectedSpace X] :
+private theorem rule969 (X : Type u) [TopologicalSpace X] (h1 : ∃ o : LinearOrder X, @OrderTopology X _ o.toPreorder) [TopologyByExample.PathPreconnectedSpace X] :
     IsEmpty X ∨ SimplyConnectedSpace X :=
     TopologyByExample.LocallyOrderableSpace.unique h1
 
 /-- pi-Base T000850. -/
 public theorem T000850 (X : Type u) [TopologicalSpace X] :
-    (∃ o : LinearOrder X, @OrderTopology X _ o.toPreorder) → (TopologyByExample.PathPreconnectedSpace X) → (IsEmpty X ∨ SimplyConnectedSpace X) := @rule915 X _
+    (∃ o : LinearOrder X, @OrderTopology X _ o.toPreorder) → (TopologyByExample.PathPreconnectedSpace X) → (IsEmpty X ∨ SimplyConnectedSpace X) := @rule969 X _
 
 -- locally-orderable-implies-semilocally-simply-connected
-private theorem rule916 (X : Type u) [TopologicalSpace X] [TopologyByExample.LocallyOrderableSpace X] :
+private theorem rule970 (X : Type u) [TopologicalSpace X] [TopologyByExample.LocallyOrderableSpace X] :
     TopologyByExample.LocalHomotopy.SemiSimple (X) :=
     TopologyByExample.LocallyOrderableSpace.semi
 
 /-- pi-Base T000851. -/
 public theorem T000851 (X : Type u) [TopologicalSpace X] :
-    (TopologyByExample.LocallyOrderableSpace X) → (TopologyByExample.LocalHomotopy.SemiSimple (X)) := @rule916 X _
+    (TopologyByExample.LocallyOrderableSpace X) → (TopologyByExample.LocalHomotopy.SemiSimple (X)) := @rule970 X _
 
 -- go-space-implies-semilocally-simply-connected
-private theorem rule917 (X : Type u) [TopologicalSpace X] [TopologyByExample.GeneralizedOrderedSpace X] :
+private theorem rule971 (X : Type u) [TopologicalSpace X] [TopologyByExample.GeneralizedOrderedSpace X] :
     TopologyByExample.LocalHomotopy.SemiSimple (X) :=
     TopologyByExample.LocallyOrderableSpace.semiGO
 
 /-- pi-Base T000852. -/
 public theorem T000852 (X : Type u) [TopologicalSpace X] :
-    (TopologyByExample.GeneralizedOrderedSpace X) → (TopologyByExample.LocalHomotopy.SemiSimple (X)) := @rule917 X _
+    (TopologyByExample.GeneralizedOrderedSpace X) → (TopologyByExample.LocalHomotopy.SemiSimple (X)) := @rule971 X _
 
 -- locally-simply-connected-implies-weakly-locally-simply-connected
-private theorem rule918 (X : Type u) [TopologicalSpace X] (h1 : TopologyByExample.LocalHomotopy.LocalSimple (X)) :
+private theorem rule972 (X : Type u) [TopologicalSpace X] (h1 : TopologyByExample.LocalHomotopy.LocalSimple (X)) :
     TopologyByExample.LocalHomotopy.WeakLocalSimple (X) :=
     TopologyByExample.LocalHomotopy.weak_of_localSimple h1
 
 /-- pi-Base T000853. -/
 public theorem T000853 (X : Type u) [TopologicalSpace X] :
-    (TopologyByExample.LocalHomotopy.LocalSimple (X)) → (TopologyByExample.LocalHomotopy.WeakLocalSimple (X)) := @rule918 X _
+    (TopologyByExample.LocalHomotopy.LocalSimple (X)) → (TopologyByExample.LocalHomotopy.WeakLocalSimple (X)) := @rule972 X _
 
 -- locally-simply-connected-implies-lc-one
-private theorem rule919 (X : Type u) [TopologicalSpace X] (h1 : TopologyByExample.LocalHomotopy.LocalSimple (X)) :
+private theorem rule973 (X : Type u) [TopologicalSpace X] (h1 : TopologyByExample.LocalHomotopy.LocalSimple (X)) :
     TopologyByExample.LocalHomotopy.LCOne (X) :=
     TopologyByExample.LocalHomotopy.one_of_simple h1
 
 /-- pi-Base T000854. -/
 public theorem T000854 (X : Type u) [TopologicalSpace X] :
-    (TopologyByExample.LocalHomotopy.LocalSimple (X)) → (TopologyByExample.LocalHomotopy.LCOne (X)) := @rule919 X _
+    (TopologyByExample.LocalHomotopy.LocalSimple (X)) → (TopologyByExample.LocalHomotopy.LCOne (X)) := @rule973 X _
 
 -- weakly-locally-simply-connected-implies-semilocally-simply-connected
-private theorem rule920 (X : Type u) [TopologicalSpace X] (h1 : TopologyByExample.LocalHomotopy.WeakLocalSimple (X)) :
+private theorem rule974 (X : Type u) [TopologicalSpace X] (h1 : TopologyByExample.LocalHomotopy.WeakLocalSimple (X)) :
     TopologyByExample.LocalHomotopy.SemiSimple (X) :=
     TopologyByExample.LocalHomotopy.semiSimple_of_weak h1
 
 /-- pi-Base T000855. -/
 public theorem T000855 (X : Type u) [TopologicalSpace X] :
-    (TopologyByExample.LocalHomotopy.WeakLocalSimple (X)) → (TopologyByExample.LocalHomotopy.SemiSimple (X)) := @rule920 X _
+    (TopologyByExample.LocalHomotopy.WeakLocalSimple (X)) → (TopologyByExample.LocalHomotopy.SemiSimple (X)) := @rule974 X _
 
 -- lc-one-implies-semilocally-simply-connected
-private theorem rule921 (X : Type u) [TopologicalSpace X] (h1 : TopologyByExample.LocalHomotopy.LCOne (X)) :
+private theorem rule975 (X : Type u) [TopologicalSpace X] (h1 : TopologyByExample.LocalHomotopy.LCOne (X)) :
     TopologyByExample.LocalHomotopy.SemiSimple (X) :=
     TopologyByExample.LocalHomotopy.semiSimple_of_one h1
 
 /-- pi-Base T000856. -/
 public theorem T000856 (X : Type u) [TopologicalSpace X] :
-    (TopologyByExample.LocalHomotopy.LCOne (X)) → (TopologyByExample.LocalHomotopy.SemiSimple (X)) := @rule921 X _
+    (TopologyByExample.LocalHomotopy.LCOne (X)) → (TopologyByExample.LocalHomotopy.SemiSimple (X)) := @rule975 X _
 
 -- lc-one-implies-locally-path-connected
-private theorem rule922 (X : Type u) [TopologicalSpace X] (h1 : TopologyByExample.LocalHomotopy.LCOne (X)) :
+private theorem rule976 (X : Type u) [TopologicalSpace X] (h1 : TopologyByExample.LocalHomotopy.LCOne (X)) :
     LocallyPathConnectedSpace X :=
     TopologyByExample.LocalHomotopy.local_of_one h1
 
 /-- pi-Base T000857. -/
 public theorem T000857 (X : Type u) [TopologicalSpace X] :
-    (TopologyByExample.LocalHomotopy.LCOne (X)) → (LocallyPathConnectedSpace X) := @rule922 X _
+    (TopologyByExample.LocalHomotopy.LCOne (X)) → (LocallyPathConnectedSpace X) := @rule976 X _
 
 -- locally-contractible-implies-locally-simply-connected
-private theorem rule923 (X : Type u) [TopologicalSpace X] (h1 : TopologyByExample.LocalHomotopy.LocalContractible (X)) :
+private theorem rule977 (X : Type u) [TopologicalSpace X] (h1 : TopologyByExample.LocalHomotopy.LocalContractible (X)) :
     TopologyByExample.LocalHomotopy.LocalSimple (X) :=
     TopologyByExample.LocalHomotopy.simple_of_local h1
 
 -- locally-euclidean-implies-locally-contractible
-private theorem rule924 (X : Type u) [TopologicalSpace X] (h1 : TopologyByExample.LocalModels.Variable false X) :
+private theorem rule978 (X : Type u) [TopologicalSpace X] (h1 : TopologyByExample.LocalModels.Variable false X) :
     TopologyByExample.LocalHomotopy.LocalContractible (X) :=
     Classical.byContradiction (fun hn ↦ @TopologyByExample.ForbiddenTriples.a11_3 _ _ h1 hn)
 
 -- nonempty-unique-path-class-implies-simply-connected
-private theorem rule925 (X : Type u) [TopologicalSpace X] (h1 : IsEmpty X ∨ SimplyConnectedSpace X) (h2 : ¬(IsEmpty X)) :
+private theorem rule979 (X : Type u) [TopologicalSpace X] (h1 : IsEmpty X ∨ SimplyConnectedSpace X) (h2 : ¬(IsEmpty X)) :
     SimplyConnectedSpace X :=
     TopologyByExample.simplyConnectedSpace_of_uniquePathClass h1 h2
 
 -- simply-connected-implies-weakly-locally-simply-connected
-private theorem rule926 (X : Type u) [TopologicalSpace X] [SimplyConnectedSpace X] :
+private theorem rule980 (X : Type u) [TopologicalSpace X] [SimplyConnectedSpace X] :
     TopologyByExample.LocalHomotopy.WeakLocalSimple (X) :=
     TopologyByExample.LocalHomotopy.weak_of_simple
 
@@ -9528,68 +10039,68 @@ public theorem T000858 (X : Type u) [TopologicalSpace X] :
   intro h0
   apply Classical.byContradiction
   intro h1
-  have h2 : ¬(TopologyByExample.LocalHomotopy.LocalSimple (X)) := fun h ↦ h1 (@rule918 X _ h)
-  have h3 : ¬(TopologyByExample.LocalHomotopy.LocalContractible (X)) := fun h ↦ h2 (@rule923 X _ h)
-  have h4 : ¬(TopologyByExample.LocalModels.Variable false X) := fun h ↦ h3 (@rule924 X _ h)
-  have h5 : ¬(TopologyByExample.LocalModels.Fixed false X) := fun h ↦ h4 (@rule626 X _ h)
-  have h6 : ¬(TopologyByExample.LocalModels.Charts X ℝ) := fun h ↦ h5 (@rule829 X _ h)
+  have h2 : ¬(TopologyByExample.LocalHomotopy.LocalSimple (X)) := fun h ↦ h1 (@rule972 X _ h)
+  have h3 : ¬(TopologyByExample.LocalHomotopy.LocalContractible (X)) := fun h ↦ h2 (@rule977 X _ h)
+  have h4 : ¬(TopologyByExample.LocalModels.Variable false X) := fun h ↦ h3 (@rule978 X _ h)
+  have h5 : ¬(TopologyByExample.LocalModels.Fixed false X) := fun h ↦ h4 (@rule654 X _ h)
+  have h6 : ¬(TopologyByExample.LocalModels.Charts X ℝ) := fun h ↦ h5 (@rule877 X _ h)
   have h7 : ¬(IsEmpty X) := fun h ↦ h6 (@rule61 X _ h)
-  have h8 : SimplyConnectedSpace X := Classical.byContradiction fun h ↦ h (@rule925 X _ h0 h7)
-  exact h1 (@rule926 X _ h8)
+  have h8 : SimplyConnectedSpace X := Classical.byContradiction fun h ↦ h (@rule979 X _ h0 h7)
+  exact h1 (@rule980 X _ h8)
 
 -- weakly-locally-simply-connected-implies-open-path-components
-private theorem rule927 (X : Type u) [TopologicalSpace X] (h1 : TopologyByExample.LocalHomotopy.WeakLocalSimple (X)) :
+private theorem rule981 (X : Type u) [TopologicalSpace X] (h1 : TopologyByExample.LocalHomotopy.WeakLocalSimple (X)) :
     TopologyByExample.LocalHomotopy.OpenPathComponents (X) :=
     TopologyByExample.LocalHomotopy.paths_of_weak h1
 
 /-- pi-Base T000859. -/
 public theorem T000859 (X : Type u) [TopologicalSpace X] :
-    (TopologyByExample.LocalHomotopy.WeakLocalSimple (X)) → (TopologyByExample.LocalHomotopy.OpenPathComponents (X)) := @rule927 X _
+    (TopologyByExample.LocalHomotopy.WeakLocalSimple (X)) → (TopologyByExample.LocalHomotopy.OpenPathComponents (X)) := @rule981 X _
 
 -- path-connected-implies-open-path-components
-private theorem rule928 (X : Type u) [TopologicalSpace X] [TopologyByExample.PathPreconnectedSpace X] :
+private theorem rule982 (X : Type u) [TopologicalSpace X] [TopologyByExample.PathPreconnectedSpace X] :
     TopologyByExample.LocalHomotopy.OpenPathComponents (X) :=
     TopologyByExample.LocalHomotopy.paths_of_connected
 
 /-- pi-Base T000860. -/
 public theorem T000860 (X : Type u) [TopologicalSpace X] :
-    (TopologyByExample.PathPreconnectedSpace X) → (TopologyByExample.LocalHomotopy.OpenPathComponents (X)) := @rule928 X _
+    (TopologyByExample.PathPreconnectedSpace X) → (TopologyByExample.LocalHomotopy.OpenPathComponents (X)) := @rule982 X _
 
 -- locally-path-connected-implies-open-path-components
-private theorem rule929 (X : Type u) [TopologicalSpace X] [LocallyPathConnectedSpace X] :
+private theorem rule983 (X : Type u) [TopologicalSpace X] [LocallyPathConnectedSpace X] :
     TopologyByExample.LocalHomotopy.OpenPathComponents (X) :=
     TopologyByExample.LocalHomotopy.paths_of_local
 
 /-- pi-Base T000861. -/
 public theorem T000861 (X : Type u) [TopologicalSpace X] :
-    (LocallyPathConnectedSpace X) → (TopologyByExample.LocalHomotopy.OpenPathComponents (X)) := @rule929 X _
+    (LocallyPathConnectedSpace X) → (TopologyByExample.LocalHomotopy.OpenPathComponents (X)) := @rule983 X _
 
 -- open-path-components-implies-open-components
-private theorem rule930 (X : Type u) [TopologicalSpace X] (h1 : TopologyByExample.LocalHomotopy.OpenPathComponents (X)) :
+private theorem rule984 (X : Type u) [TopologicalSpace X] (h1 : TopologyByExample.LocalHomotopy.OpenPathComponents (X)) :
     TopologyByExample.LocalHomotopy.OpenComponents (X) :=
     TopologyByExample.LocalHomotopy.components_of_paths h1
 
 /-- pi-Base T000862. -/
 public theorem T000862 (X : Type u) [TopologicalSpace X] :
-    (TopologyByExample.LocalHomotopy.OpenPathComponents (X)) → (TopologyByExample.LocalHomotopy.OpenComponents (X)) := @rule930 X _
+    (TopologyByExample.LocalHomotopy.OpenPathComponents (X)) → (TopologyByExample.LocalHomotopy.OpenComponents (X)) := @rule984 X _
 
 -- locally-connected-implies-open-components
-private theorem rule931 (X : Type u) [TopologicalSpace X] [LocallyConnectedSpace X] :
+private theorem rule985 (X : Type u) [TopologicalSpace X] [LocallyConnectedSpace X] :
     TopologyByExample.LocalHomotopy.OpenComponents (X) :=
     TopologyByExample.LocalHomotopy.components_of_local
 
 /-- pi-Base T000863. -/
 public theorem T000863 (X : Type u) [TopologicalSpace X] :
-    (LocallyConnectedSpace X) → (TopologyByExample.LocalHomotopy.OpenComponents (X)) := @rule931 X _
+    (LocallyConnectedSpace X) → (TopologyByExample.LocalHomotopy.OpenComponents (X)) := @rule985 X _
 
 -- connected-implies-open-components
-private theorem rule932 (X : Type u) [TopologicalSpace X] [PreconnectedSpace X] :
+private theorem rule986 (X : Type u) [TopologicalSpace X] [PreconnectedSpace X] :
     TopologyByExample.LocalHomotopy.OpenComponents (X) :=
     TopologyByExample.LocalHomotopy.components_of_connected
 
 /-- pi-Base T000864. -/
 public theorem T000864 (X : Type u) [TopologicalSpace X] :
-    (PreconnectedSpace X) → (TopologyByExample.LocalHomotopy.OpenComponents (X)) := @rule932 X _
+    (PreconnectedSpace X) → (TopologyByExample.LocalHomotopy.OpenComponents (X)) := @rule986 X _
 
 /-- pi-Base T000865. -/
 public theorem T000865 (X : Type u) [TopologicalSpace X] :
@@ -9597,21 +10108,21 @@ public theorem T000865 (X : Type u) [TopologicalSpace X] :
   intro h0
   apply Classical.byContradiction
   intro h1
-  have h2 : T0Space X := Classical.byContradiction fun h ↦ h (@rule223 X _ h0)
-  exact h1 (@rule701 X _ h0 h2)
+  have h2 : T0Space X := Classical.byContradiction fun h ↦ h (@rule225 X _ h0)
+  exact h1 (@rule732 X _ h0 h2)
 
 /-- pi-Base T000866. -/
 public theorem T000866 (X : Type u) [TopologicalSpace X] :
-    (TopologyByExample.ArtinianSpace X) → (QuasiSober X) := @rule902 X _
+    (TopologyByExample.ArtinianSpace X) → (QuasiSober X) := @rule954 X _
 
 -- locally-contractible-implies-weakly-locally-contractible
-private theorem rule933 (X : Type u) [TopologicalSpace X] (h1 : TopologyByExample.LocalHomotopy.LocalContractible (X)) :
+private theorem rule987 (X : Type u) [TopologicalSpace X] (h1 : TopologyByExample.LocalHomotopy.LocalContractible (X)) :
     TopologyByExample.LocalHomotopy.WeakLocalContractible (X) :=
     TopologyByExample.LocalHomotopy.weak_of_local h1
 
 /-- pi-Base T000867. -/
 public theorem T000867 (X : Type u) [TopologicalSpace X] :
-    (TopologyByExample.LocalHomotopy.LocalContractible (X)) → (TopologyByExample.LocalHomotopy.WeakLocalContractible (X)) := @rule933 X _
+    (TopologyByExample.LocalHomotopy.LocalContractible (X)) → (TopologyByExample.LocalHomotopy.WeakLocalContractible (X)) := @rule987 X _
 
 /-- pi-Base T000868. -/
 public theorem T000868 (X : Type u) [TopologicalSpace X] :
@@ -9619,73 +10130,73 @@ public theorem T000868 (X : Type u) [TopologicalSpace X] :
 
 /-- pi-Base T000869. -/
 public theorem T000869 (X : Type u) [TopologicalSpace X] :
-    (TopologyByExample.LocalHomotopy.LocalContractible (X)) → (TopologyByExample.LocalHomotopy.LocalSimple (X)) := @rule923 X _
+    (TopologyByExample.LocalHomotopy.LocalContractible (X)) → (TopologyByExample.LocalHomotopy.LocalSimple (X)) := @rule977 X _
 
 -- weakly-locally-contractible-implies-weakly-locally-simply-connected
-private theorem rule934 (X : Type u) [TopologicalSpace X] (h1 : TopologyByExample.LocalHomotopy.WeakLocalContractible (X)) :
+private theorem rule988 (X : Type u) [TopologicalSpace X] (h1 : TopologyByExample.LocalHomotopy.WeakLocalContractible (X)) :
     TopologyByExample.LocalHomotopy.WeakLocalSimple (X) :=
     TopologyByExample.LocalHomotopy.simple_of_weak h1
 
 /-- pi-Base T000870. -/
 public theorem T000870 (X : Type u) [TopologicalSpace X] :
-    (TopologyByExample.LocalHomotopy.WeakLocalContractible (X)) → (TopologyByExample.LocalHomotopy.WeakLocalSimple (X)) := @rule934 X _
+    (TopologyByExample.LocalHomotopy.WeakLocalContractible (X)) → (TopologyByExample.LocalHomotopy.WeakLocalSimple (X)) := @rule988 X _
 
 -- lc-implies-lc-one
-private theorem rule935 (X : Type u) [TopologicalSpace X] (h1 : LocallyContractibleSpace (X)) :
+private theorem rule989 (X : Type u) [TopologicalSpace X] (h1 : LocallyContractibleSpace (X)) :
     TopologyByExample.LocalHomotopy.LCOne (X) :=
     Classical.byContradiction (fun hn ↦ @TopologyByExample.ForbiddenTriples.a5_3 _ _ h1 hn)
 
 /-- pi-Base T000871. -/
 public theorem T000871 (X : Type u) [TopologicalSpace X] :
-    (LocallyContractibleSpace (X)) → (TopologyByExample.LocalHomotopy.LCOne (X)) := @rule935 X _
+    (LocallyContractibleSpace (X)) → (TopologyByExample.LocalHomotopy.LCOne (X)) := @rule989 X _
 
 -- contractible-implies-weakly-locally-contractible
-private theorem rule936 (X : Type u) [TopologicalSpace X] [ContractibleSpace X] :
+private theorem rule990 (X : Type u) [TopologicalSpace X] [ContractibleSpace X] :
     TopologyByExample.LocalHomotopy.WeakLocalContractible (X) :=
     TopologyByExample.LocalHomotopy.weak_of_contractible
 
 /-- pi-Base T000872. -/
 public theorem T000872 (X : Type u) [TopologicalSpace X] :
-    (ContractibleSpace X) → (TopologyByExample.LocalHomotopy.WeakLocalContractible (X)) := @rule936 X _
+    (ContractibleSpace X) → (TopologyByExample.LocalHomotopy.WeakLocalContractible (X)) := @rule990 X _
 
 -- semilocally-contractible-implies-open-path-components
-private theorem rule937 (X : Type u) [TopologicalSpace X] (h1 : TopologyByExample.LocalHomotopy.SemiContractible (X)) :
+private theorem rule991 (X : Type u) [TopologicalSpace X] (h1 : TopologyByExample.LocalHomotopy.SemiContractible (X)) :
     TopologyByExample.LocalHomotopy.OpenPathComponents (X) :=
     Classical.byContradiction (fun hn ↦ @TopologyByExample.ForbiddenTriples.a2_4 _ _ h1 hn)
 
 /-- pi-Base T000873. -/
 public theorem T000873 (X : Type u) [TopologicalSpace X] :
-    (TopologyByExample.LocalHomotopy.SemiContractible (X)) → (TopologyByExample.LocalHomotopy.OpenPathComponents (X)) := @rule937 X _
+    (TopologyByExample.LocalHomotopy.SemiContractible (X)) → (TopologyByExample.LocalHomotopy.OpenPathComponents (X)) := @rule991 X _
 
 -- semilocally-contractible-implies-semilocally-simply-connected
-private theorem rule938 (X : Type u) [TopologicalSpace X] (h1 : TopologyByExample.LocalHomotopy.SemiContractible (X)) :
+private theorem rule992 (X : Type u) [TopologicalSpace X] (h1 : TopologyByExample.LocalHomotopy.SemiContractible (X)) :
     TopologyByExample.LocalHomotopy.SemiSimple (X) :=
     TopologyByExample.LocalHomotopy.semi_simple h1
 
 /-- pi-Base T000874. -/
 public theorem T000874 (X : Type u) [TopologicalSpace X] :
-    (TopologyByExample.LocalHomotopy.SemiContractible (X)) → (TopologyByExample.LocalHomotopy.SemiSimple (X)) := @rule938 X _
+    (TopologyByExample.LocalHomotopy.SemiContractible (X)) → (TopologyByExample.LocalHomotopy.SemiSimple (X)) := @rule992 X _
 
 -- weakly-locally-contractible-implies-semilocally-contractible
-private theorem rule939 (X : Type u) [TopologicalSpace X] (h1 : TopologyByExample.LocalHomotopy.WeakLocalContractible (X)) :
+private theorem rule993 (X : Type u) [TopologicalSpace X] (h1 : TopologyByExample.LocalHomotopy.WeakLocalContractible (X)) :
     TopologyByExample.LocalHomotopy.SemiContractible (X) :=
     TopologyByExample.LocalHomotopy.semi_of_weak h1
 
 /-- pi-Base T000875. -/
 public theorem T000875 (X : Type u) [TopologicalSpace X] :
-    (TopologyByExample.LocalHomotopy.WeakLocalContractible (X)) → (TopologyByExample.LocalHomotopy.SemiContractible (X)) := @rule939 X _
+    (TopologyByExample.LocalHomotopy.WeakLocalContractible (X)) → (TopologyByExample.LocalHomotopy.SemiContractible (X)) := @rule993 X _
 
 -- lc-implies-semilocally-contractible
-private theorem rule940 (X : Type u) [TopologicalSpace X] (h1 : LocallyContractibleSpace (X)) :
+private theorem rule994 (X : Type u) [TopologicalSpace X] (h1 : LocallyContractibleSpace (X)) :
     TopologyByExample.LocalHomotopy.SemiContractible (X) :=
     TopologyByExample.LocalHomotopy.semi_of_lc h1
 
 /-- pi-Base T000876. -/
 public theorem T000876 (X : Type u) [TopologicalSpace X] :
-    (LocallyContractibleSpace (X)) → (TopologyByExample.LocalHomotopy.SemiContractible (X)) := @rule940 X _
+    (LocallyContractibleSpace (X)) → (TopologyByExample.LocalHomotopy.SemiContractible (X)) := @rule994 X _
 
 -- real-tvs-topology-implies-arc-connected
-private theorem rule941 (X : Type u) [TopologicalSpace X] [TopologyByExample.RealVectorTopologySpace X] :
+private theorem rule995 (X : Type u) [TopologicalSpace X] [TopologyByExample.RealVectorTopologySpace X] :
     TopologyByExample.ArcConnectedSpace X :=
     TopologyByExample.arcConnected_of_vector
 
@@ -9694,60 +10205,60 @@ public theorem T000877 (X : Type u) [TopologicalSpace X] :
     (TopologyByExample.RealVectorTopologySpace X) → (¬(Subsingleton X)) → (¬(Cardinal.mk X < Cardinal.continuum)) := by
   intro h0 h1 h2
   have h3 : ¬(TopologyByExample.ArcConnectedSpace X) := fun h ↦ h1 (@rule127 X _ h h2)
-  exact h3 (@rule941 X _ h0)
+  exact h3 (@rule995 X _ h0)
 
 -- real-tvs-topology-implies-admits-topological-group-structure
-private theorem rule942 (X : Type u) [TopologicalSpace X] [TopologyByExample.RealVectorTopologySpace X] :
+private theorem rule996 (X : Type u) [TopologicalSpace X] [TopologyByExample.RealVectorTopologySpace X] :
     TopologyByExample.AdmitsTopologicalGroupStructure X :=
     TopologyByExample.group_of_vector
 
 /-- pi-Base T000878. -/
 public theorem T000878 (X : Type u) [TopologicalSpace X] :
-    (TopologyByExample.RealVectorTopologySpace X) → (TopologyByExample.AdmitsTopologicalGroupStructure X) := @rule942 X _
+    (TopologyByExample.RealVectorTopologySpace X) → (TopologyByExample.AdmitsTopologicalGroupStructure X) := @rule996 X _
 
 -- real-tvs-topology-implies-contractible
-private theorem rule943 (X : Type u) [TopologicalSpace X] [TopologyByExample.RealVectorTopologySpace X] :
+private theorem rule997 (X : Type u) [TopologicalSpace X] [TopologyByExample.RealVectorTopologySpace X] :
     ContractibleSpace X :=
     TopologyByExample.contractible_of_vector
 
 /-- pi-Base T000879. -/
 public theorem T000879 (X : Type u) [TopologicalSpace X] :
-    (TopologyByExample.RealVectorTopologySpace X) → (ContractibleSpace X) := @rule943 X _
+    (TopologyByExample.RealVectorTopologySpace X) → (ContractibleSpace X) := @rule997 X _
 
 -- real-tvs-topology-implies-locally-contractible
-private theorem rule944 (X : Type u) [TopologicalSpace X] [TopologyByExample.RealVectorTopologySpace X] :
+private theorem rule998 (X : Type u) [TopologicalSpace X] [TopologyByExample.RealVectorTopologySpace X] :
     TopologyByExample.LocalHomotopy.LocalContractible (X) :=
     TopologyByExample.RealVectorTopologySpace.local_contractible
 
 /-- pi-Base T000880. -/
 public theorem T000880 (X : Type u) [TopologicalSpace X] :
-    (TopologyByExample.RealVectorTopologySpace X) → (TopologyByExample.LocalHomotopy.LocalContractible (X)) := @rule944 X _
+    (TopologyByExample.RealVectorTopologySpace X) → (TopologyByExample.LocalHomotopy.LocalContractible (X)) := @rule998 X _
 
 -- not-cardinality-less-than-c-indiscrete-implies-real-tvs-topology
-private theorem rule945 (X : Type u) [TopologicalSpace X] (h1 : ¬(Cardinal.mk X < Cardinal.continuum)) [IndiscreteTopology X] :
+private theorem rule999 (X : Type u) [TopologicalSpace X] (h1 : ¬(Cardinal.mk X < Cardinal.continuum)) [IndiscreteTopology X] :
     TopologyByExample.RealVectorTopologySpace X :=
     TopologyByExample.RealVectorTopologySpace.of_large h1
 
 /-- pi-Base T000881. -/
 public theorem T000881 (X : Type u) [TopologicalSpace X] :
-    (¬(Cardinal.mk X < Cardinal.continuum)) → (IndiscreteTopology X) → (TopologyByExample.RealVectorTopologySpace X) := @rule945 X _
+    (¬(Cardinal.mk X < Cardinal.continuum)) → (IndiscreteTopology X) → (TopologyByExample.RealVectorTopologySpace X) := @rule999 X _
 
 -- subsingleton-not-empty-space-property-implies-real-tvs-topology
-private theorem rule946 (X : Type u) [TopologicalSpace X] [Subsingleton X] (h2 : ¬(IsEmpty X)) :
+private theorem rule1000 (X : Type u) [TopologicalSpace X] [Subsingleton X] (h2 : ¬(IsEmpty X)) :
     TopologyByExample.RealVectorTopologySpace X :=
     TopologyByExample.RealVectorTopologySpace.of_singleton h2
 
 /-- pi-Base T000882. -/
 public theorem T000882 (X : Type u) [TopologicalSpace X] :
-    (Subsingleton X) → (¬(IsEmpty X)) → (TopologyByExample.RealVectorTopologySpace X) := @rule946 X _
+    (Subsingleton X) → (¬(IsEmpty X)) → (TopologyByExample.RealVectorTopologySpace X) := @rule1000 X _
 
 -- cw-complex-implies-locally-path-connected
-private theorem rule947 (X : Type u) [TopologicalSpace X] [TopologyByExample.CWComplexSpace X] :
+private theorem rule1001 (X : Type u) [TopologicalSpace X] [TopologyByExample.CWComplexSpace X] :
     LocallyPathConnectedSpace X :=
     TopologyByExample.CWComplexes.cw_locallyPathConnected
 
 -- locally-arc-connected-t2-implies-locally-embedded-arc-connected
-private theorem rule948 (X : Type u) [TopologicalSpace X] [TopologyByExample.LocallyArcConnectedSpace X] [T2Space X] :
+private theorem rule1002 (X : Type u) [TopologicalSpace X] [TopologyByExample.LocallyArcConnectedSpace X] [T2Space X] :
     TopologyByExample.EmbeddedArcs.Local X :=
     TopologyByExample.EmbeddedArcs.of_local_arc
 
@@ -9757,31 +10268,40 @@ public theorem T000883 (X : Type u) [TopologicalSpace X] :
   intro h0
   apply Classical.byContradiction
   intro h1
-  have h2 : LocallyPathConnectedSpace X := Classical.byContradiction fun h ↦ h (@rule947 X _ h0)
-  have h3 : PerfectlyNormalSpace X := Classical.byContradiction fun h ↦ h (@rule264 X _ h0)
-  have h4 : ¬(T1Space X) := fun h ↦ h1 (@rule208 X _ h3 h)
-  have h5 : T2Space X := Classical.byContradiction fun h ↦ h (@rule265 X _ h0)
-  have h6 : TopologyByExample.LocallyArcConnectedSpace X := Classical.byContradiction fun h ↦ h (@rule317 X _ h5 h2)
-  have h7 : TopologyByExample.EmbeddedArcs.Local X := Classical.byContradiction fun h ↦ h (@rule948 X _ h6 h5)
-  exact h4 (@rule797 X _ h7)
+  have h2 : LocallyPathConnectedSpace X := Classical.byContradiction fun h ↦ h (@rule1001 X _ h0)
+  have h3 : PerfectlyNormalSpace X := Classical.byContradiction fun h ↦ h (@rule268 X _ h0)
+  have h4 : ¬(T1Space X) := fun h ↦ h1 (@rule210 X _ h3 h)
+  have h5 : T2Space X := Classical.byContradiction fun h ↦ h (@rule269 X _ h0)
+  have h6 : TopologyByExample.LocallyArcConnectedSpace X := Classical.byContradiction fun h ↦ h (@rule328 X _ h5 h2)
+  have h7 : TopologyByExample.EmbeddedArcs.Local X := Classical.byContradiction fun h ↦ h (@rule1002 X _ h6 h5)
+  exact h4 (@rule833 X _ h7)
+
+-- cw-complex-implies-locally-contractible
+private theorem rule1003 (X : Type u) [TopologicalSpace X] [TopologyByExample.CWComplexSpace X] :
+    TopologyByExample.LocalHomotopy.LocalContractible (X) :=
+    TopologyByExample.CWComplexes.Local.localContractible
+
+/-- pi-Base T000884. -/
+public theorem T000884 (X : Type u) [TopologicalSpace X] :
+    (TopologyByExample.CWComplexSpace X) → (TopologyByExample.LocalHomotopy.LocalContractible (X)) := @rule1003 X _
 
 -- cw-complex-implies-paracompact
-private theorem rule949 (X : Type u) [TopologicalSpace X] [TopologyByExample.CWComplexSpace X] :
+private theorem rule1004 (X : Type u) [TopologicalSpace X] [TopologyByExample.CWComplexSpace X] :
     ParacompactSpace X :=
     TopologyByExample.CWComplexes.cw_paracompact
 
 /-- pi-Base T000885. -/
 public theorem T000885 (X : Type u) [TopologicalSpace X] :
-    (TopologyByExample.CWComplexSpace X) → (ParacompactSpace X) := @rule949 X _
+    (TopologyByExample.CWComplexSpace X) → (ParacompactSpace X) := @rule1004 X _
 
 -- cw-complex-implies-sequential
-private theorem rule950 (X : Type u) [TopologicalSpace X] [TopologyByExample.CWComplexSpace X] :
+private theorem rule1005 (X : Type u) [TopologicalSpace X] [TopologyByExample.CWComplexSpace X] :
     SequentialSpace X :=
     TopologyByExample.CWComplexes.cw_sequential
 
 /-- pi-Base T000886. -/
 public theorem T000886 (X : Type u) [TopologicalSpace X] :
-    (TopologyByExample.CWComplexSpace X) → (SequentialSpace X) := @rule950 X _
+    (TopologyByExample.CWComplexSpace X) → (SequentialSpace X) := @rule1005 X _
 
 /-- pi-Base T000887. -/
 public theorem T000887 (X : Type u) [TopologicalSpace X] :
@@ -9793,104 +10313,113 @@ public theorem T000888 (X : Type u) [TopologicalSpace X] :
 
 /-- pi-Base T000889. -/
 public theorem T000889 (X : Type u) [TopologicalSpace X] :
-    (DiscreteTopology X) → (TopologyByExample.CWComplexSpace X) := @rule267 X _
+    (DiscreteTopology X) → (TopologyByExample.CWComplexSpace X) := @rule271 X _
 
 -- weakly-contractible-implies-unique-path-class
-private theorem rule951 (X : Type u) [TopologicalSpace X] (h1 : TopologyByExample.LocalHomotopy.WeakContractible (X)) :
+private theorem rule1006 (X : Type u) [TopologicalSpace X] (h1 : TopologyByExample.LocalHomotopy.WeakContractible (X)) :
     IsEmpty X ∨ SimplyConnectedSpace X :=
     TopologyByExample.LocalHomotopy.unique_paths h1
 
 /-- pi-Base T000890. -/
 public theorem T000890 (X : Type u) [TopologicalSpace X] :
-    (TopologyByExample.LocalHomotopy.WeakContractible (X)) → (IsEmpty X ∨ SimplyConnectedSpace X) := @rule951 X _
+    (TopologyByExample.LocalHomotopy.WeakContractible (X)) → (IsEmpty X ∨ SimplyConnectedSpace X) := @rule1006 X _
 
 -- weakly-contractible-implies-not-empty-space-property
-private theorem rule952 (X : Type u) [TopologicalSpace X] (h1 : TopologyByExample.LocalHomotopy.WeakContractible (X)) :
+private theorem rule1007 (X : Type u) [TopologicalSpace X] (h1 : TopologyByExample.LocalHomotopy.WeakContractible (X)) :
     ¬(IsEmpty X) :=
     (fun hn ↦ @TopologyByExample.ForbiddenTriples.a12_2 _ _ h1 hn)
 
 /-- pi-Base T000891. -/
 public theorem T000891 (X : Type u) [TopologicalSpace X] :
-    (TopologyByExample.LocalHomotopy.WeakContractible (X)) → (¬(IsEmpty X)) := @rule952 X _
+    (TopologyByExample.LocalHomotopy.WeakContractible (X)) → (¬(IsEmpty X)) := @rule1007 X _
 
 -- contractible-implies-weakly-contractible
-private theorem rule953 (X : Type u) [TopologicalSpace X] [ContractibleSpace X] :
+private theorem rule1008 (X : Type u) [TopologicalSpace X] [ContractibleSpace X] :
     TopologyByExample.LocalHomotopy.WeakContractible (X) :=
     TopologyByExample.LocalHomotopy.weakContractible_of_contractible
 
 /-- pi-Base T000892. -/
 public theorem T000892 (X : Type u) [TopologicalSpace X] :
-    (ContractibleSpace X) → (TopologyByExample.LocalHomotopy.WeakContractible (X)) := @rule953 X _
+    (ContractibleSpace X) → (TopologyByExample.LocalHomotopy.WeakContractible (X)) := @rule1008 X _
+
+-- cw-complex-weakly-contractible-implies-contractible
+private theorem rule1009 (X : Type u) [TopologicalSpace X] [TopologyByExample.CWComplexSpace X] (h2 : TopologyByExample.LocalHomotopy.WeakContractible (X)) :
+    ContractibleSpace X :=
+    TopologyByExample.WeakCW.contractible h2
+
+/-- pi-Base T000893. -/
+public theorem T000893 (X : Type u) [TopologicalSpace X] :
+    (TopologyByExample.CWComplexSpace X) → (TopologyByExample.LocalHomotopy.WeakContractible (X)) → (ContractibleSpace X) := @rule1009 X _
 
 -- locally-countable-p-space-implies-alexandrov
-private theorem rule954 (X : Type u) [TopologicalSpace X] [TopologyByExample.LocallyCountableSpace X] [TopologyByExample.PSpace X] :
+private theorem rule1010 (X : Type u) [TopologicalSpace X] [TopologyByExample.LocallyCountableSpace X] [TopologyByExample.PSpace X] :
     AlexandrovDiscrete X :=
     TopologyByExample.LocallyCountableSpace.alexandrovDiscrete
 
 /-- pi-Base T000894. -/
 public theorem T000894 (X : Type u) [TopologicalSpace X] :
-    (TopologyByExample.LocallyCountableSpace X) → (TopologyByExample.PSpace X) → (AlexandrovDiscrete X) := @rule954 X _
+    (TopologyByExample.LocallyCountableSpace X) → (TopologyByExample.PSpace X) → (AlexandrovDiscrete X) := @rule1010 X _
 
 -- well-based-implies-alpha-1
-private theorem rule955 (X : Type u) [TopologicalSpace X] [TopologyByExample.RadialMore.WellBased X] :
+private theorem rule1011 (X : Type u) [TopologicalSpace X] [TopologyByExample.RadialMore.WellBased X] :
     TopologyByExample.Alpha.Space .one X :=
     TopologyByExample.RadialMore.WellBased.alphaOne
 
 /-- pi-Base T000895. -/
 public theorem T000895 (X : Type u) [TopologicalSpace X] :
-    (TopologyByExample.RadialMore.WellBased X) → (TopologyByExample.Alpha.Space .one X) := @rule955 X _
+    (TopologyByExample.RadialMore.WellBased X) → (TopologyByExample.Alpha.Space .one X) := @rule1011 X _
 
 -- p-space-implies-alpha-1
-private theorem rule956 (X : Type u) [TopologicalSpace X] [TopologyByExample.PSpace X] :
+private theorem rule1012 (X : Type u) [TopologicalSpace X] [TopologyByExample.PSpace X] :
     TopologyByExample.Alpha.Space .one X :=
     TopologyByExample.PSpace.alphaOne
 
 /-- pi-Base T000896. -/
 public theorem T000896 (X : Type u) [TopologicalSpace X] :
-    (TopologyByExample.PSpace X) → (TopologyByExample.Alpha.Space .one X) := @rule956 X _
+    (TopologyByExample.PSpace X) → (TopologyByExample.Alpha.Space .one X) := @rule1012 X _
 
 /-- pi-Base T000897. -/
 public theorem T000897 (X : Type u) [TopologicalSpace X] :
-    (TopologyByExample.WSpace X) → (TopologyByExample.Alpha.Space .one X) := @rule866 X _
+    (TopologyByExample.WSpace X) → (TopologyByExample.Alpha.Space .one X) := @rule916 X _
 
 -- toronto-not-hyperconnected-not-finite-implies-has-isolated-point
-private theorem rule957 (X : Type u) [TopologicalSpace X] [TopologyByExample.TorontoSpace X] (h2 : ¬(PreirreducibleSpace X)) (h3 : ¬(Finite X)) :
+private theorem rule1013 (X : Type u) [TopologicalSpace X] [TopologyByExample.TorontoSpace X] (h2 : ¬(PreirreducibleSpace X)) (h3 : ¬(Finite X)) :
     TopologyByExample.HasIsolatedPoint X :=
     TopologyByExample.TorontoSpace.isolated_of_not_hyperconnected h2 h3
 
 /-- pi-Base T000898. -/
 public theorem T000898 (X : Type u) [TopologicalSpace X] :
-    (TopologyByExample.TorontoSpace X) → (¬(PreirreducibleSpace X)) → (¬(Finite X)) → (TopologyByExample.HasIsolatedPoint X) := @rule957 X _
+    (TopologyByExample.TorontoSpace X) → (¬(PreirreducibleSpace X)) → (¬(Finite X)) → (TopologyByExample.HasIsolatedPoint X) := @rule1013 X _
 
 -- countable-pi-weight-implies-countable-pi-character
-private theorem rule958 (X : Type u) [TopologicalSpace X] [TopologyByExample.CountablePiWeight X] :
+private theorem rule1014 (X : Type u) [TopologicalSpace X] [TopologyByExample.CountablePiWeight X] :
     TopologyByExample.CountablePiCharacter X :=
     TopologyByExample.CountablePiWeight.character
 
 /-- pi-Base T000899. -/
 public theorem T000899 (X : Type u) [TopologicalSpace X] :
-    (TopologyByExample.CountablePiWeight X) → (TopologyByExample.CountablePiCharacter X) := @rule958 X _
+    (TopologyByExample.CountablePiWeight X) → (TopologyByExample.CountablePiCharacter X) := @rule1014 X _
 
 -- countable-pi-weight-implies-separable
-private theorem rule959 (X : Type u) [TopologicalSpace X] [TopologyByExample.CountablePiWeight X] :
+private theorem rule1015 (X : Type u) [TopologicalSpace X] [TopologyByExample.CountablePiWeight X] :
     TopologicalSpace.SeparableSpace X :=
     TopologyByExample.CountablePiWeight.separable
 
 /-- pi-Base T000900. -/
 public theorem T000900 (X : Type u) [TopologicalSpace X] :
-    (TopologyByExample.CountablePiWeight X) → (TopologicalSpace.SeparableSpace X) := @rule959 X _
+    (TopologyByExample.CountablePiWeight X) → (TopologicalSpace.SeparableSpace X) := @rule1015 X _
 
 -- first-countable-implies-countable-pi-character
-private theorem rule960 (X : Type u) [TopologicalSpace X] [FirstCountableTopology X] :
+private theorem rule1016 (X : Type u) [TopologicalSpace X] [FirstCountableTopology X] :
     TopologyByExample.CountablePiCharacter X :=
     TopologyByExample.CountablePiCharacter.of_first
 
 /-- pi-Base T000901. -/
 public theorem T000901 (X : Type u) [TopologicalSpace X] :
-    (FirstCountableTopology X) → (TopologyByExample.CountablePiCharacter X) := @rule960 X _
+    (FirstCountableTopology X) → (TopologyByExample.CountablePiCharacter X) := @rule1016 X _
 
 -- separable-countable-pi-character-implies-countable-pi-weight
-private theorem rule961 (X : Type u) [TopologicalSpace X] [TopologicalSpace.SeparableSpace X] [TopologyByExample.CountablePiCharacter X] :
+private theorem rule1017 (X : Type u) [TopologicalSpace X] [TopologicalSpace.SeparableSpace X] [TopologyByExample.CountablePiCharacter X] :
     TopologyByExample.CountablePiWeight X :=
     TopologyByExample.Cardinals.countablePiWeight_of_separable
 
@@ -9900,73 +10429,96 @@ public theorem T000902 (X : Type u) [TopologicalSpace X] :
   intro h0 h1
   apply Classical.byContradiction
   intro h2
-  exact h2 (@rule961 X _ h1 h0)
+  exact h2 (@rule1017 X _ h1 h0)
 
 -- regular-countable-chain-condition-gdelta-points-countable-pi-character-implies-cardinality-at-most-c
-private theorem rule962 (X : Type u) [TopologicalSpace X] [RegularSpace X] (h2 : ∀ S : Set (Set X), (∀ s ∈ S, IsOpen s ∧ s.Nonempty) → S.PairwiseDisjoint id → S.Countable) (h3 : ∀ x : X, IsGδ ({x} : Set X)) [TopologyByExample.CountablePiCharacter X] :
+private theorem rule1018 (X : Type u) [TopologicalSpace X] [RegularSpace X] (h2 : ∀ S : Set (Set X), (∀ s ∈ S, IsOpen s ∧ s.Nonempty) → S.PairwiseDisjoint id → S.Countable) (h3 : ∀ x : X, IsGδ ({x} : Set X)) [TopologyByExample.CountablePiCharacter X] :
     Cardinal.mk X ≤ Cardinal.continuum :=
     TopologyByExample.PiBounds.piCharacter h2 h3
 
 /-- pi-Base T000903. -/
 public theorem T000903 (X : Type u) [TopologicalSpace X] :
-    (RegularSpace X) → (∀ S : Set (Set X), (∀ s ∈ S, IsOpen s ∧ s.Nonempty) → S.PairwiseDisjoint id → S.Countable) → (∀ x : X, IsGδ ({x} : Set X)) → (TopologyByExample.CountablePiCharacter X) → (Cardinal.mk X ≤ Cardinal.continuum) := @rule962 X _
+    (RegularSpace X) → (∀ S : Set (Set X), (∀ s ∈ S, IsOpen s ∧ s.Nonempty) → S.PairwiseDisjoint id → S.Countable) → (∀ x : X, IsGδ ({x} : Set X)) → (TopologyByExample.CountablePiCharacter X) → (Cardinal.mk X ≤ Cardinal.continuum) := @rule1018 X _
 
 -- admits-topological-group-structure-countable-pi-character-implies-first-countable
-private theorem rule963 (X : Type u) [TopologicalSpace X] [TopologyByExample.AdmitsTopologicalGroupStructure X] [TopologyByExample.CountablePiCharacter X] :
+private theorem rule1019 (X : Type u) [TopologicalSpace X] [TopologyByExample.AdmitsTopologicalGroupStructure X] [TopologyByExample.CountablePiCharacter X] :
     FirstCountableTopology X :=
     TopologyByExample.first_of_group_pi
 
 /-- pi-Base T000904. -/
 public theorem T000904 (X : Type u) [TopologicalSpace X] :
-    (TopologyByExample.AdmitsTopologicalGroupStructure X) → (TopologyByExample.CountablePiCharacter X) → (FirstCountableTopology X) := @rule963 X _
+    (TopologyByExample.AdmitsTopologicalGroupStructure X) → (TopologyByExample.CountablePiCharacter X) → (FirstCountableTopology X) := @rule1019 X _
 
 -- r1-compact-countable-tightness-implies-countable-pi-character
-private theorem rule964 (X : Type u) [TopologicalSpace X] [R1Space X] [CompactSpace X] [TopologyByExample.CountablyTightSpace X] :
+private theorem rule1020 (X : Type u) [TopologicalSpace X] [R1Space X] [CompactSpace X] [TopologyByExample.CountablyTightSpace X] :
     TopologyByExample.CountablePiCharacter X :=
     TopologyByExample.pi_of_compact_r1
 
 /-- pi-Base T000905. -/
 public theorem T000905 (X : Type u) [TopologicalSpace X] :
-    (R1Space X) → (CompactSpace X) → (TopologyByExample.CountablyTightSpace X) → (TopologyByExample.CountablePiCharacter X) := @rule964 X _
+    (R1Space X) → (CompactSpace X) → (TopologyByExample.CountablyTightSpace X) → (TopologyByExample.CountablePiCharacter X) := @rule1020 X _
+
+-- collectionwise-normal-t1-developable-implies-metrizable
+private theorem rule1021 (X : Type u) [TopologicalSpace X] [TopologyByExample.CollectionwiseNormalSpace X] [T1Space X] [TopologyByExample.Develop.Developable X] :
+    TopologicalSpace.MetrizableSpace X :=
+    TopologyByExample.metrizable_of_collectionwise_developable
+
+/-- pi-Base T000906. -/
+public theorem T000906 (X : Type u) [TopologicalSpace X] :
+    ((RegularSpace X ∧ T2Space X) ∧ TopologyByExample.SigmaLocallyFiniteKNetwork X) → (FirstCountableTopology X) → (TopologicalSpace.MetrizableSpace X) := by
+  intro h0 h1
+  apply Classical.byContradiction
+  intro h2
+  have h3 : RegularSpace X ∧ T2Space X := Classical.byContradiction fun h ↦ h (@rule337 X _ h0)
+  have h4 : TopologyByExample.SigmaLocallyFiniteKNetwork X := Classical.byContradiction fun h ↦ h (@rule245 X _ h0)
+  have h5 : RegularSpace X := Classical.byContradiction fun h ↦ h (@rule44 X _ h3)
+  have h6 : TopologicalSpace.PseudoMetrizableSpace X := Classical.byContradiction fun h ↦ h (@rule937 X _ h5 h1 h4)
+  have h7 : TopologyByExample.Develop.Developable X := Classical.byContradiction fun h ↦ h (@rule91 X _ h6)
+  have h8 : TopologyByExample.ProximalSpace X := Classical.byContradiction fun h ↦ h (@rule240 X _ h6)
+  have h9 : TopologyByExample.CollectionwiseNormalSpace X := Classical.byContradiction fun h ↦ h (@rule834 X _ h8)
+  have h10 : ¬(T1Space X) := fun h ↦ h2 (@rule1021 X _ h9 h h7)
+  have h11 : ¬(TopologyByExample.ClosedRetracts X) := fun h ↦ h10 (@rule42 X _ h)
+  have h12 : T2Space X := Classical.byContradiction fun h ↦ h (@rule45 X _ h3)
+  exact h11 (@rule48 X _ h12)
 
 -- ordinal-space-toronto-implies-discrete
-private theorem rule965 (X : Type u) [TopologicalSpace X] [TopologyByExample.OrdinalTopologySpace X] [TopologyByExample.TorontoSpace X] :
+private theorem rule1022 (X : Type u) [TopologicalSpace X] [TopologyByExample.OrdinalTopologySpace X] [TopologyByExample.TorontoSpace X] :
     DiscreteTopology X :=
     TopologyByExample.TorontoSpace.discrete_of_ordinal
 
 /-- pi-Base T000907. -/
 public theorem T000907 (X : Type u) [TopologicalSpace X] :
-    (TopologyByExample.OrdinalTopologySpace X) → (TopologyByExample.TorontoSpace X) → (DiscreteTopology X) := @rule965 X _
+    (TopologyByExample.OrdinalTopologySpace X) → (TopologyByExample.TorontoSpace X) → (DiscreteTopology X) := @rule1022 X _
 
 -- almost-discrete-countable-chain-condition-implies-countable
-private theorem rule966 (X : Type u) [TopologicalSpace X] [TopologyByExample.AlmostDiscreteSpace X] (h2 : ∀ S : Set (Set X), (∀ s ∈ S, IsOpen s ∧ s.Nonempty) → S.PairwiseDisjoint id → S.Countable) :
+private theorem rule1023 (X : Type u) [TopologicalSpace X] [TopologyByExample.AlmostDiscreteSpace X] (h2 : ∀ S : Set (Set X), (∀ s ∈ S, IsOpen s ∧ s.Nonempty) → S.PairwiseDisjoint id → S.Countable) :
     Countable X :=
     TopologyByExample.AlmostDiscreteSpace.countable h2
 
 /-- pi-Base T000908. -/
 public theorem T000908 (X : Type u) [TopologicalSpace X] :
-    (TopologyByExample.AlmostDiscreteSpace X) → (∀ S : Set (Set X), (∀ s ∈ S, IsOpen s ∧ s.Nonempty) → S.PairwiseDisjoint id → S.Countable) → (Countable X) := @rule966 X _
+    (TopologyByExample.AlmostDiscreteSpace X) → (∀ S : Set (Set X), (∀ s ∈ S, IsOpen s ∧ s.Nonempty) → S.PairwiseDisjoint id → S.Countable) → (Countable X) := @rule1023 X _
 
 -- well-based-countable-pi-character-r0-implies-first-countable
-private theorem rule967 (X : Type u) [TopologicalSpace X] [TopologyByExample.RadialMore.WellBased X] [TopologyByExample.CountablePiCharacter X] [R0Space X] :
+private theorem rule1024 (X : Type u) [TopologicalSpace X] [TopologyByExample.RadialMore.WellBased X] [TopologyByExample.CountablePiCharacter X] [R0Space X] :
     FirstCountableTopology X :=
     TopologyByExample.RadialMore.WellBased.firstCountable
 
 /-- pi-Base T000909. -/
 public theorem T000909 (X : Type u) [TopologicalSpace X] :
-    (TopologyByExample.RadialMore.WellBased X) → (TopologyByExample.CountablePiCharacter X) → (R0Space X) → (FirstCountableTopology X) := @rule967 X _
+    (TopologyByExample.RadialMore.WellBased X) → (TopologyByExample.CountablePiCharacter X) → (R0Space X) → (FirstCountableTopology X) := @rule1024 X _
 
 -- has-cofinite-topology-countable-pi-character-implies-countable
-private theorem rule968 (X : Type u) [TopologicalSpace X] [TopologyByExample.HasCofiniteTopology X] [TopologyByExample.CountablePiCharacter X] :
+private theorem rule1025 (X : Type u) [TopologicalSpace X] [TopologyByExample.HasCofiniteTopology X] [TopologyByExample.CountablePiCharacter X] :
     Countable X :=
     TopologyByExample.HasCofiniteTopology.countable_of_pi
 
 /-- pi-Base T000910. -/
 public theorem T000910 (X : Type u) [TopologicalSpace X] :
-    (TopologyByExample.HasCofiniteTopology X) → (TopologyByExample.CountablePiCharacter X) → (Countable X) := @rule968 X _
+    (TopologyByExample.HasCofiniteTopology X) → (TopologyByExample.CountablePiCharacter X) → (Countable X) := @rule1025 X _
 
 -- scattered-tightness-pi-character
-private theorem rule969 (X : Type u) [TopologicalSpace X] [TopologyByExample.ScatteredSpace X] [TopologyByExample.CountablyTightSpace X] :
+private theorem rule1026 (X : Type u) [TopologicalSpace X] [TopologyByExample.ScatteredSpace X] [TopologyByExample.CountablyTightSpace X] :
     TopologyByExample.CountablePiCharacter X :=
     TopologyByExample.Cardinals.Standard.countablePiCharacter_of_scattered
 
@@ -9976,20 +10528,20 @@ public theorem T000911 (X : Type u) [TopologicalSpace X] :
   intro h0 h1
   apply Classical.byContradiction
   intro h2
-  have h3 : TopologyByExample.ScatteredSpace X := Classical.byContradiction fun h ↦ h (@rule202 X _ h0)
-  exact h2 (@rule969 X _ h3 h1)
+  have h3 : TopologyByExample.ScatteredSpace X := Classical.byContradiction fun h ↦ h (@rule204 X _ h0)
+  exact h2 (@rule1026 X _ h3 h1)
 
 -- almost-discrete-not-sequentially-discrete-implies-countable-pi-character
-private theorem rule970 (X : Type u) [TopologicalSpace X] [TopologyByExample.AlmostDiscreteSpace X] (h2 : ¬(TopologyByExample.SequentiallyDiscreteSpace X)) :
+private theorem rule1027 (X : Type u) [TopologicalSpace X] [TopologyByExample.AlmostDiscreteSpace X] (h2 : ¬(TopologyByExample.SequentiallyDiscreteSpace X)) :
     TopologyByExample.CountablePiCharacter X :=
     TopologyByExample.AlmostDiscreteSpace.piCharacter h2
 
 /-- pi-Base T000912. -/
 public theorem T000912 (X : Type u) [TopologicalSpace X] :
-    (TopologyByExample.AlmostDiscreteSpace X) → (¬(TopologyByExample.SequentiallyDiscreteSpace X)) → (TopologyByExample.CountablePiCharacter X) := @rule970 X _
+    (TopologyByExample.AlmostDiscreteSpace X) → (¬(TopologyByExample.SequentiallyDiscreteSpace X)) → (TopologyByExample.CountablePiCharacter X) := @rule1027 X _
 
 -- countable-sets-closed-countable-pi-character-implies-discrete
-private theorem rule971 (X : Type u) [TopologicalSpace X] [TopologyByExample.CountableSetsClosed X] [TopologyByExample.CountablePiCharacter X] :
+private theorem rule1028 (X : Type u) [TopologicalSpace X] [TopologyByExample.CountableSetsClosed X] [TopologyByExample.CountablePiCharacter X] :
     DiscreteTopology X :=
     TopologyByExample.CountableSetsClosed.discreteTopology_of_countablePiCharacter
 
@@ -9997,23 +10549,32 @@ private theorem rule971 (X : Type u) [TopologicalSpace X] [TopologyByExample.Cou
 public theorem T000913 (X : Type u) [TopologicalSpace X] :
     (TopologyByExample.CountableSetsClosed X) → (¬(DiscreteTopology X)) → (¬(TopologyByExample.CountablePiCharacter X)) := by
   intro h0 h1 h2
-  exact h1 (@rule971 X _ h0 h2)
+  exact h1 (@rule1028 X _ h0 h2)
 
 /-- pi-Base T000914. -/
 public theorem T000914 (X : Type u) [TopologicalSpace X] :
-    (TopologyByExample.DieudonneCompleteSpace X) → (CompletelyRegularSpace X) := @rule608 X _
+    (TopologyByExample.DieudonneCompleteSpace X) → (CompletelyRegularSpace X) := @rule636 X _
 
 -- realcompact-implies-dieudonne-complete
-private theorem rule972 (X : Type u) [TopologicalSpace X] [TopologyByExample.RealcompactSpace X] :
+private theorem rule1029 (X : Type u) [TopologicalSpace X] [TopologyByExample.RealcompactSpace X] :
     TopologyByExample.DieudonneCompleteSpace X :=
     TopologyByExample.dieudonneComplete_of_realcompact
 
 /-- pi-Base T000915. -/
 public theorem T000915 (X : Type u) [TopologicalSpace X] :
-    (TopologyByExample.RealcompactSpace X) → (TopologyByExample.DieudonneCompleteSpace X) := @rule972 X _
+    (TopologyByExample.RealcompactSpace X) → (TopologyByExample.DieudonneCompleteSpace X) := @rule1029 X _
+
+-- t0-below-measurable-dieudonne-complete-implies-realcompact
+private theorem rule1030 (X : Type u) [TopologicalSpace X] [T0Space X] [TopologyByExample.BelowMeasurable X] [TopologyByExample.DieudonneCompleteSpace X] :
+    TopologyByExample.RealcompactSpace X :=
+    TopologyByExample.PiReal4.real_of_complete
+
+/-- pi-Base T000916. -/
+public theorem T000916 (X : Type u) [TopologicalSpace X] :
+    (T0Space X) → (TopologyByExample.BelowMeasurable X) → (TopologyByExample.DieudonneCompleteSpace X) → (TopologyByExample.RealcompactSpace X) := @rule1030 X _
 
 -- fully-t4-r0-implies-dieudonne-complete
-private theorem rule973 (X : Type u) [TopologicalSpace X] [TopologyByExample.FullyT4Space X] [R0Space X] :
+private theorem rule1031 (X : Type u) [TopologicalSpace X] [TopologyByExample.FullyT4Space X] [R0Space X] :
     TopologyByExample.DieudonneCompleteSpace X :=
     TopologyByExample.SatC.dieudonneComplete_of_fullyT4_r0
 
@@ -10023,84 +10584,93 @@ public theorem T000917 (X : Type u) [TopologicalSpace X] :
   intro h0 h1
   apply Classical.byContradiction
   intro h2
-  have h3 : R0Space X := Classical.byContradiction fun h ↦ h (@rule359 X _ h0)
-  have h4 : ¬(TopologyByExample.FullyT4Space X) := fun h ↦ h2 (@rule973 X _ h h3)
-  exact h4 (@rule224 X _ h0 h1)
+  have h3 : R0Space X := Classical.byContradiction fun h ↦ h (@rule374 X _ h0)
+  have h4 : ¬(TopologyByExample.FullyT4Space X) := fun h ↦ h2 (@rule1031 X _ h h3)
+  exact h4 (@rule226 X _ h0 h1)
 
 /-- pi-Base T000918. -/
 public theorem T000918 (X : Type u) [TopologicalSpace X] :
-    (TopologyByExample.CollectionwiseNormalSpace X) → (TopologyByExample.CollectionwiseHausdorffSpace X) := @rule761 X _
+    (TopologyByExample.CollectionwiseNormalSpace X) → (TopologyByExample.CollectionwiseHausdorffSpace X) := @rule794 X _
 
 /-- pi-Base T000919. -/
 public theorem T000919 (X : Type u) [TopologicalSpace X] :
-    (TopologyByExample.CollectionwiseHausdorffSpace X) → (T1Space X) → (T2Space X) := @rule760 X _
+    (TopologyByExample.CollectionwiseHausdorffSpace X) → (T1Space X) → (T2Space X) := @rule793 X _
 
 -- collectionwise-hausdorff-countable-chain-condition-implies-countable-extent
-private theorem rule974 (X : Type u) [TopologicalSpace X] [TopologyByExample.CollectionwiseHausdorffSpace X] (h2 : ∀ S : Set (Set X), (∀ s ∈ S, IsOpen s ∧ s.Nonempty) → S.PairwiseDisjoint id → S.Countable) :
+private theorem rule1032 (X : Type u) [TopologicalSpace X] [TopologyByExample.CollectionwiseHausdorffSpace X] (h2 : ∀ S : Set (Set X), (∀ s ∈ S, IsOpen s ∧ s.Nonempty) → S.PairwiseDisjoint id → S.Countable) :
     ∀ s : Set X, ¬ s.Countable → ∃ x, AccPt x (𝓟 s) :=
     TopologyByExample.countableExtent_of_collectionwiseHausdorff h2
 
 /-- pi-Base T000920. -/
 public theorem T000920 (X : Type u) [TopologicalSpace X] :
-    (TopologyByExample.CollectionwiseHausdorffSpace X) → (∀ S : Set (Set X), (∀ s ∈ S, IsOpen s ∧ s.Nonempty) → S.PairwiseDisjoint id → S.Countable) → (∀ s : Set X, ¬ s.Countable → ∃ x, AccPt x (𝓟 s)) := @rule974 X _
+    (TopologyByExample.CollectionwiseHausdorffSpace X) → (∀ S : Set (Set X), (∀ s ∈ S, IsOpen s ∧ s.Nonempty) → S.PairwiseDisjoint id → S.Countable) → (∀ s : Set X, ¬ s.Countable → ∃ x, AccPt x (𝓟 s)) := @rule1032 X _
 
 -- countably-compact-t2-implies-collectionwise-hausdorff
-private theorem rule975 (X : Type u) [TopologicalSpace X] [CountablyCompactSpace X] [T2Space X] :
+private theorem rule1033 (X : Type u) [TopologicalSpace X] [CountablyCompactSpace X] [T2Space X] :
     TopologyByExample.CollectionwiseHausdorffSpace X :=
     TopologyByExample.collectionwiseHausdorff_of_countablyCompact
 
 /-- pi-Base T000921. -/
 public theorem T000921 (X : Type u) [TopologicalSpace X] :
-    (CountablyCompactSpace X) → (T2Space X) → (TopologyByExample.CollectionwiseHausdorffSpace X) := @rule975 X _
+    (CountablyCompactSpace X) → (T2Space X) → (TopologyByExample.CollectionwiseHausdorffSpace X) := @rule1033 X _
 
 -- no-closed-point-implies-collectionwise-hausdorff
-private theorem rule976 (X : Type u) [TopologicalSpace X] (h1 : ¬(TopologyByExample.HasClosedPoint X)) :
+private theorem rule1034 (X : Type u) [TopologicalSpace X] (h1 : ¬(TopologyByExample.HasClosedPoint X)) :
     TopologyByExample.CollectionwiseHausdorffSpace X :=
     TopologyByExample.collectionwiseHausdorff_of_no_closed_point h1
 
 /-- pi-Base T000922. -/
 public theorem T000922 (X : Type u) [TopologicalSpace X] :
-    (¬(TopologyByExample.HasClosedPoint X)) → (TopologyByExample.CollectionwiseHausdorffSpace X) := @rule976 X _
+    (¬(TopologyByExample.HasClosedPoint X)) → (TopologyByExample.CollectionwiseHausdorffSpace X) := @rule1034 X _
+
+-- submetrizable-tychonoff-space-implies-dieudonne-complete
+private theorem rule1035 (X : Type u) [TopologicalSpace X] [TopologyByExample.SubmetrizableSpace X] (h2 : CompletelyRegularSpace X ∧ T2Space X) :
+    TopologyByExample.DieudonneCompleteSpace X :=
+    TopologyByExample.PiReal4.submetric_dieudonne h2
+
+/-- pi-Base T000923. -/
+public theorem T000923 (X : Type u) [TopologicalSpace X] :
+    (TopologyByExample.SubmetrizableSpace X) → (CompletelyRegularSpace X ∧ T2Space X) → (TopologyByExample.DieudonneCompleteSpace X) := @rule1035 X _
 
 /-- pi-Base T000925. -/
 public theorem T000925 (X : Type u) [TopologicalSpace X] :
-    (TopologyByExample.RealVectorTopologySpace X) → (TopologyByExample.ArcConnectedSpace X) := @rule941 X _
+    (TopologyByExample.RealVectorTopologySpace X) → (TopologyByExample.ArcConnectedSpace X) := @rule995 X _
 
 -- real-tvs-topology-implies-locally-arc-connected
-private theorem rule977 (X : Type u) [TopologicalSpace X] [TopologyByExample.RealVectorTopologySpace X] :
+private theorem rule1036 (X : Type u) [TopologicalSpace X] [TopologyByExample.RealVectorTopologySpace X] :
     TopologyByExample.LocallyArcConnectedSpace X :=
     TopologyByExample.RealVectorTopologySpace.local_arc
 
 /-- pi-Base T000926. -/
 public theorem T000926 (X : Type u) [TopologicalSpace X] :
-    (TopologyByExample.RealVectorTopologySpace X) → (TopologyByExample.LocallyArcConnectedSpace X) := @rule977 X _
+    (TopologyByExample.RealVectorTopologySpace X) → (TopologyByExample.LocallyArcConnectedSpace X) := @rule1036 X _
 
 -- collectionwise-hausdorff-locally-relatively-compact-alexandrov-t0-implies-normal
-private theorem rule978 (X : Type u) [TopologicalSpace X] [TopologyByExample.CollectionwiseHausdorffSpace X] [TopologyByExample.LocallyRelativelyCompactSpace X] [AlexandrovDiscrete X] [T0Space X] :
+private theorem rule1037 (X : Type u) [TopologicalSpace X] [TopologyByExample.CollectionwiseHausdorffSpace X] [TopologyByExample.LocallyRelativelyCompactSpace X] [AlexandrovDiscrete X] [T0Space X] :
     NormalSpace X :=
     TopologyByExample.normal_of_collectionwise_alexandrov
 
 /-- pi-Base T000927. -/
 public theorem T000927 (X : Type u) [TopologicalSpace X] :
-    (TopologyByExample.CollectionwiseHausdorffSpace X) → (TopologyByExample.LocallyRelativelyCompactSpace X) → (AlexandrovDiscrete X) → (T0Space X) → (NormalSpace X) := @rule978 X _
+    (TopologyByExample.CollectionwiseHausdorffSpace X) → (TopologyByExample.LocallyRelativelyCompactSpace X) → (AlexandrovDiscrete X) → (T0Space X) → (NormalSpace X) := @rule1037 X _
 
 -- has-dispersion-point-implies-not-cut-point-space
-private theorem rule979 (X : Type u) [TopologicalSpace X] [TopologyByExample.HasDispersionPoint X] :
+private theorem rule1038 (X : Type u) [TopologicalSpace X] [TopologyByExample.HasDispersionPoint X] :
     ¬(TopologyByExample.CutPointSpace X) :=
     TopologyByExample.HasDispersionPoint.not_cutPointSpace
 
 /-- pi-Base T000928. -/
 public theorem T000928 (X : Type u) [TopologicalSpace X] :
-    (TopologyByExample.HasDispersionPoint X) → (¬(TopologyByExample.CutPointSpace X)) := @rule979 X _
+    (TopologyByExample.HasDispersionPoint X) → (¬(TopologyByExample.CutPointSpace X)) := @rule1038 X _
 
 -- sober-alexandrov-implies-scattered
-private theorem rule980 (X : Type u) [TopologicalSpace X] [TopologyByExample.SoberSpace X] [AlexandrovDiscrete X] :
+private theorem rule1039 (X : Type u) [TopologicalSpace X] [TopologyByExample.SoberSpace X] [AlexandrovDiscrete X] :
     TopologyByExample.ScatteredSpace X :=
     TopologyByExample.scattered_of_sober_alexandrov
 
 /-- pi-Base T000929. -/
 public theorem T000929 (X : Type u) [TopologicalSpace X] :
-    (TopologyByExample.SoberSpace X) → (AlexandrovDiscrete X) → (TopologyByExample.ScatteredSpace X) := @rule980 X _
+    (TopologyByExample.SoberSpace X) → (AlexandrovDiscrete X) → (TopologyByExample.ScatteredSpace X) := @rule1039 X _
 
 /-- pi-Base T000930. -/
 public theorem T000930 (X : Type u) [TopologicalSpace X] :
@@ -10108,96 +10678,96 @@ public theorem T000930 (X : Type u) [TopologicalSpace X] :
   intro h0 h1
   apply Classical.byContradiction
   intro h2
-  exact h2 (@rule756 X _ h1 h0)
+  exact h2 (@rule788 X _ h1 h0)
 
 -- quasi-sober-alexandrov-noetherian-implies-finitely-many-open-sets
-private theorem rule981 (X : Type u) [TopologicalSpace X] [QuasiSober X] [AlexandrovDiscrete X] [TopologicalSpace.NoetherianSpace X] :
+private theorem rule1040 (X : Type u) [TopologicalSpace X] [QuasiSober X] [AlexandrovDiscrete X] [TopologicalSpace.NoetherianSpace X] :
     Finite (TopologicalSpace.Opens X) :=
     TopologyByExample.finite_opens_of_quasiSober_alexandrov_noetherian
 
 /-- pi-Base T000931. -/
 public theorem T000931 (X : Type u) [TopologicalSpace X] :
-    (QuasiSober X) → (AlexandrovDiscrete X) → (TopologicalSpace.NoetherianSpace X) → (Finite (TopologicalSpace.Opens X)) := @rule981 X _
+    (QuasiSober X) → (AlexandrovDiscrete X) → (TopologicalSpace.NoetherianSpace X) → (Finite (TopologicalSpace.Opens X)) := @rule1040 X _
 
 -- open-components-implies-connected-quasicomponents
-private theorem rule982 (X : Type u) [TopologicalSpace X] (h1 : TopologyByExample.LocalHomotopy.OpenComponents (X)) :
+private theorem rule1041 (X : Type u) [TopologicalSpace X] (h1 : TopologyByExample.LocalHomotopy.OpenComponents (X)) :
     TopologyByExample.ConnectedQuasicomponents X :=
     TopologyByExample.ConnectedQuasicomponents.of_openComponents h1
 
 /-- pi-Base T000932. -/
 public theorem T000932 (X : Type u) [TopologicalSpace X] :
-    (TopologyByExample.LocalHomotopy.OpenComponents (X)) → (TopologyByExample.ConnectedQuasicomponents X) := @rule982 X _
+    (TopologyByExample.LocalHomotopy.OpenComponents (X)) → (TopologyByExample.ConnectedQuasicomponents X) := @rule1041 X _
 
 -- compact-t2-implies-connected-quasicomponents
-private theorem rule983 (X : Type u) [TopologicalSpace X] [CompactSpace X] [T2Space X] :
+private theorem rule1042 (X : Type u) [TopologicalSpace X] [CompactSpace X] [T2Space X] :
     TopologyByExample.ConnectedQuasicomponents X :=
     TopologyByExample.ConnectedQuasicomponents.of_compact
 
 /-- pi-Base T000933. -/
 public theorem T000933 (X : Type u) [TopologicalSpace X] :
-    (CompactSpace X) → (T2Space X) → (TopologyByExample.ConnectedQuasicomponents X) := @rule983 X _
+    (CompactSpace X) → (T2Space X) → (TopologyByExample.ConnectedQuasicomponents X) := @rule1042 X _
 
 -- totally-separated-implies-connected-quasicomponents
-private theorem rule984 (X : Type u) [TopologicalSpace X] [TotallySeparatedSpace X] :
+private theorem rule1043 (X : Type u) [TopologicalSpace X] [TotallySeparatedSpace X] :
     TopologyByExample.ConnectedQuasicomponents X :=
     TopologyByExample.ConnectedQuasicomponents.of_totallySeparated
 
 /-- pi-Base T000934. -/
 public theorem T000934 (X : Type u) [TopologicalSpace X] :
-    (TotallySeparatedSpace X) → (TopologyByExample.ConnectedQuasicomponents X) := @rule984 X _
+    (TotallySeparatedSpace X) → (TopologyByExample.ConnectedQuasicomponents X) := @rule1043 X _
 
 -- zero-dimensional-implies-connected-quasicomponents
-private theorem rule985 (X : Type u) [TopologicalSpace X] [ZeroDimensionalSpace X] :
+private theorem rule1044 (X : Type u) [TopologicalSpace X] [ZeroDimensionalSpace X] :
     TopologyByExample.ConnectedQuasicomponents X :=
     TopologyByExample.ConnectedQuasicomponents.of_zeroDimensional
 
 /-- pi-Base T000935. -/
 public theorem T000935 (X : Type u) [TopologicalSpace X] :
-    (ZeroDimensionalSpace X) → (TopologyByExample.ConnectedQuasicomponents X) := @rule985 X _
+    (ZeroDimensionalSpace X) → (TopologyByExample.ConnectedQuasicomponents X) := @rule1044 X _
 
 -- totally-disconnected-connected-quasicomponents-implies-totally-separated
-private theorem rule986 (X : Type u) [TopologicalSpace X] [TotallyDisconnectedSpace X] [TopologyByExample.ConnectedQuasicomponents X] :
+private theorem rule1045 (X : Type u) [TopologicalSpace X] [TotallyDisconnectedSpace X] [TopologyByExample.ConnectedQuasicomponents X] :
     TotallySeparatedSpace X :=
     TopologyByExample.ConnectedQuasicomponents.totallySeparated
 
 /-- pi-Base T000936. -/
 public theorem T000936 (X : Type u) [TopologicalSpace X] :
-    (TotallyDisconnectedSpace X) → (TopologyByExample.ConnectedQuasicomponents X) → (TotallySeparatedSpace X) := @rule986 X _
+    (TotallyDisconnectedSpace X) → (TopologyByExample.ConnectedQuasicomponents X) → (TotallySeparatedSpace X) := @rule1045 X _
 
 -- basically-disconnected-implies-zero-set-f-space
-private theorem rule987 (X : Type u) [TopologicalSpace X] [TopologyByExample.BasicallyDisconnectedSpace X] :
+private theorem rule1046 (X : Type u) [TopologicalSpace X] [TopologyByExample.BasicallyDisconnectedSpace X] :
     TopologyByExample.ZeroSetFSpace X :=
     TopologyByExample.basicallyDisconnected_zeroSetF
 
 /-- pi-Base T000937. -/
 public theorem T000937 (X : Type u) [TopologicalSpace X] :
-    (TopologyByExample.BasicallyDisconnectedSpace X) → (TopologyByExample.ZeroSetFSpace X) := @rule987 X _
+    (TopologyByExample.BasicallyDisconnectedSpace X) → (TopologyByExample.ZeroSetFSpace X) := @rule1046 X _
 
 -- f-space-cozero-complemented-implies-basically-disconnected
-private theorem rule988 (X : Type u) [TopologicalSpace X] [TopologyByExample.FSpace X] [TopologyByExample.CozeroComplementedSpace X] :
+private theorem rule1047 (X : Type u) [TopologicalSpace X] [TopologyByExample.FSpace X] [TopologyByExample.CozeroComplementedSpace X] :
     TopologyByExample.BasicallyDisconnectedSpace X :=
     TopologyByExample.fSpace_cozeroComplemented_basicallyDisconnected
 
 /-- pi-Base T000938. -/
 public theorem T000938 (X : Type u) [TopologicalSpace X] :
-    (TopologyByExample.FSpace X) → (TopologyByExample.CozeroComplementedSpace X) → (TopologyByExample.BasicallyDisconnectedSpace X) := @rule988 X _
+    (TopologyByExample.FSpace X) → (TopologyByExample.CozeroComplementedSpace X) → (TopologyByExample.BasicallyDisconnectedSpace X) := @rule1047 X _
 
 -- zero-set-f-space-implies-f-space
-private theorem rule989 (X : Type u) [TopologicalSpace X] [TopologyByExample.ZeroSetFSpace X] :
+private theorem rule1048 (X : Type u) [TopologicalSpace X] [TopologyByExample.ZeroSetFSpace X] :
     TopologyByExample.FSpace X :=
     TopologyByExample.zeroSetF_fSpace
 
 /-- pi-Base T000939. -/
 public theorem T000939 (X : Type u) [TopologicalSpace X] :
-    (TopologyByExample.ZeroSetFSpace X) → (TopologyByExample.FSpace X) := @rule989 X _
+    (TopologyByExample.ZeroSetFSpace X) → (TopologyByExample.FSpace X) := @rule1048 X _
 
 -- contains-beta-nat-implies-not-countable-tightness
-private theorem rule990 (X : Type u) [TopologicalSpace X] [TopologyByExample.ContainsBetaNat X] :
+private theorem rule1049 (X : Type u) [TopologicalSpace X] [TopologyByExample.ContainsBetaNat X] :
     ¬(TopologyByExample.CountablyTightSpace X) :=
     TopologyByExample.CompactHausdorff.containsBetaNat_not_countablyTight
 
 -- f-space-compact-t2-infinite-implies-contains-beta-nat
-private theorem rule991 (X : Type u) [TopologicalSpace X] [TopologyByExample.FSpace X] [CompactSpace X] [T2Space X] (h4 : ¬(Finite X)) :
+private theorem rule1050 (X : Type u) [TopologicalSpace X] [TopologyByExample.FSpace X] [CompactSpace X] [T2Space X] (h4 : ¬(Finite X)) :
     TopologyByExample.ContainsBetaNat X :=
     TopologyByExample.CompactHausdorff.fSpace_compact_t2_infinite_containsBetaNat h4
 
@@ -10205,12 +10775,30 @@ private theorem rule991 (X : Type u) [TopologicalSpace X] [TopologyByExample.FSp
 public theorem T000940 (X : Type u) [TopologicalSpace X] :
     (CompactSpace X) → (T2Space X) → (TopologyByExample.ZeroSetFSpace X) → (¬(Finite X)) → (¬(TopologyByExample.CountablyTightSpace X)) := by
   intro h0 h1 h2 h3 h4
-  have h5 : ¬(TopologyByExample.ContainsBetaNat X) := fun h ↦ @rule990 X _ h h4
-  have h6 : ¬(TopologyByExample.FSpace X) := fun h ↦ h5 (@rule991 X _ h h0 h1 h3)
-  exact h6 (@rule989 X _ h2)
+  have h5 : ¬(TopologyByExample.ContainsBetaNat X) := fun h ↦ @rule1049 X _ h h4
+  have h6 : ¬(TopologyByExample.FSpace X) := fun h ↦ h5 (@rule1050 X _ h h0 h1 h3)
+  exact h6 (@rule1048 X _ h2)
+
+-- compact-t2-zero-set-f-space-not-finite-implies-not-homogeneous
+private theorem rule1051 (X : Type u) [TopologicalSpace X] [CompactSpace X] [T2Space X] [TopologyByExample.ZeroSetFSpace X] (h4 : ¬(Finite X)) :
+    ¬(TopologyByExample.HomogeneousSpace X) :=
+    TopologyByExample.ZeroSetFSpace.not_homogeneous h4
+
+/-- pi-Base T000941. -/
+public theorem T000941 (X : Type u) [TopologicalSpace X] :
+    (CompactSpace X) → (T2Space X) → (TopologyByExample.ZeroSetFSpace X) → (¬(Finite X)) → (¬(TopologyByExample.HomogeneousSpace X)) := @rule1051 X _
+
+-- compact-t2-zero-set-f-space-not-finite-implies-not-cardinality-less-than-2-to-c
+private theorem rule1052 (X : Type u) [TopologicalSpace X] [CompactSpace X] [T2Space X] [TopologyByExample.ZeroSetFSpace X] (h4 : ¬(Finite X)) :
+    ¬(Cardinal.mk X < 2 ^ Cardinal.continuum) :=
+    TopologyByExample.ZeroSetFSpace.large h4
+
+/-- pi-Base T000942. -/
+public theorem T000942 (X : Type u) [TopologicalSpace X] :
+    (CompactSpace X) → (T2Space X) → (TopologyByExample.ZeroSetFSpace X) → (¬(Finite X)) → (¬(Cardinal.mk X < 2 ^ Cardinal.continuum)) := @rule1052 X _
 
 -- contains-beta-nat-implies-not-completely-normal
-private theorem rule992 (X : Type u) [TopologicalSpace X] [TopologyByExample.ContainsBetaNat X] :
+private theorem rule1053 (X : Type u) [TopologicalSpace X] [TopologyByExample.ContainsBetaNat X] :
     ¬(CompletelyNormalSpace X) :=
     TopologyByExample.CompactHausdorff.containsBetaNat_not_completelyNormal
 
@@ -10219,44 +10807,53 @@ public theorem T000943 (X : Type u) [TopologicalSpace X] :
     (CompactSpace X) → (T2Space X) → (TopologyByExample.ZeroSetFSpace X) → (¬(Finite X)) → (¬(CompletelyNormalSpace X ∧ T2Space X)) := by
   intro h0 h1 h2 h3 h4
   have h5 : CompletelyNormalSpace X := Classical.byContradiction fun h ↦ h (@rule170 X _ h4)
-  have h6 : ¬(TopologyByExample.ContainsBetaNat X) := fun h ↦ @rule992 X _ h h5
-  have h7 : ¬(TopologyByExample.FSpace X) := fun h ↦ h6 (@rule991 X _ h h0 h1 h3)
-  exact h7 (@rule989 X _ h2)
+  have h6 : ¬(TopologyByExample.ContainsBetaNat X) := fun h ↦ @rule1053 X _ h h5
+  have h7 : ¬(TopologyByExample.FSpace X) := fun h ↦ h6 (@rule1050 X _ h h0 h1 h3)
+  exact h7 (@rule1048 X _ h2)
+
+-- compact-t2-zero-set-f-space-not-finite-implies-not-hereditarily-realcompact
+private theorem rule1054 (X : Type u) [TopologicalSpace X] [CompactSpace X] [T2Space X] [TopologyByExample.ZeroSetFSpace X] (h4 : ¬(Finite X)) :
+    ¬(TopologyByExample.HereditarilyRealcompactSpace X) :=
+    TopologyByExample.ZeroSetFSpace.not_hereditarilyRealcompact h4
+
+/-- pi-Base T000944. -/
+public theorem T000944 (X : Type u) [TopologicalSpace X] :
+    (CompactSpace X) → (T2Space X) → (TopologyByExample.ZeroSetFSpace X) → (¬(Finite X)) → (¬(TopologyByExample.HereditarilyRealcompactSpace X)) := @rule1054 X _
 
 -- cardinality-less-than-2-to-c-implies-cardinality-at-most-2-to-c
-private theorem rule993 (X : Type u) (h1 : Cardinal.mk X < 2 ^ Cardinal.continuum) :
+private theorem rule1055 (X : Type u) (h1 : Cardinal.mk X < 2 ^ Cardinal.continuum) :
     Cardinal.mk X ≤ 2 ^ Cardinal.continuum :=
     Classical.byContradiction (fun hn ↦ @TopologyByExample.ForbiddenTriples.c1_4 _ h1 hn)
 
 /-- pi-Base T000945. -/
 public theorem T000945 (X : Type u) :
-    (Cardinal.mk X < 2 ^ Cardinal.continuum) → (Cardinal.mk X ≤ 2 ^ Cardinal.continuum) := @rule993 X
+    (Cardinal.mk X < 2 ^ Cardinal.continuum) → (Cardinal.mk X ≤ 2 ^ Cardinal.continuum) := @rule1055 X
 
 -- cardinality-2-to-c-implies-cardinality-at-most-2-to-c
-private theorem rule994 (X : Type u) (h1 : Cardinal.mk X = 2 ^ Cardinal.continuum) :
+private theorem rule1056 (X : Type u) (h1 : Cardinal.mk X = 2 ^ Cardinal.continuum) :
     Cardinal.mk X ≤ 2 ^ Cardinal.continuum :=
     Classical.byContradiction (fun hn ↦ @TopologyByExample.ForbiddenTriples.c1_2 _ h1 hn)
 
 /-- pi-Base T000946. -/
 public theorem T000946 (X : Type u) :
-    (Cardinal.mk X = 2 ^ Cardinal.continuum) → (Cardinal.mk X ≤ 2 ^ Cardinal.continuum) := @rule994 X
+    (Cardinal.mk X = 2 ^ Cardinal.continuum) → (Cardinal.mk X ≤ 2 ^ Cardinal.continuum) := @rule1056 X
 
 -- cardinality-2-to-c-implies-not-cardinality-less-than-2-to-c
-private theorem rule995 (X : Type u) (h1 : Cardinal.mk X = 2 ^ Cardinal.continuum) :
+private theorem rule1057 (X : Type u) (h1 : Cardinal.mk X = 2 ^ Cardinal.continuum) :
     ¬(Cardinal.mk X < 2 ^ Cardinal.continuum) :=
     (fun hn ↦ @TopologyByExample.ForbiddenTriples.c1_3 _ h1 hn)
 
 /-- pi-Base T000947. -/
 public theorem T000947 (X : Type u) :
-    (Cardinal.mk X = 2 ^ Cardinal.continuum) → (¬(Cardinal.mk X < 2 ^ Cardinal.continuum)) := @rule995 X
+    (Cardinal.mk X = 2 ^ Cardinal.continuum) → (¬(Cardinal.mk X < 2 ^ Cardinal.continuum)) := @rule1057 X
 
 -- cardinality-at-most-2-to-c-not-less-implies-cardinality-2-to-c
-private theorem rule996 (X : Type u) (h1 : Cardinal.mk X ≤ 2 ^ Cardinal.continuum) (h2 : ¬(Cardinal.mk X < 2 ^ Cardinal.continuum)) :
+private theorem rule1058 (X : Type u) (h1 : Cardinal.mk X ≤ 2 ^ Cardinal.continuum) (h2 : ¬(Cardinal.mk X < 2 ^ Cardinal.continuum)) :
     Cardinal.mk X = 2 ^ Cardinal.continuum :=
     TopologyByExample.Cardinals.power_eq_of_le_not_lt h1 h2
 
 /-- pi-Base T000948. -/
 public theorem T000948 (X : Type u) :
-    (Cardinal.mk X ≤ 2 ^ Cardinal.continuum) → (¬(Cardinal.mk X < 2 ^ Cardinal.continuum)) → (Cardinal.mk X = 2 ^ Cardinal.continuum) := @rule996 X
+    (Cardinal.mk X ≤ 2 ^ Cardinal.continuum) → (¬(Cardinal.mk X < 2 ^ Cardinal.continuum)) → (Cardinal.mk X = 2 ^ Cardinal.continuum) := @rule1058 X
 
 end TopologyByExample.Generated.ContentCheck.PiBase
